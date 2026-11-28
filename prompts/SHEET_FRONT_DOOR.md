@@ -32,13 +32,13 @@ devices, the same file (the ERP is the authority - is that enough); what is NOT 
 Give a verdict - sound / sound with changes / rethink - and the changes, as a numbered section here, BEFORE taking the next slice.
 **In flight when the session closed (2026-11-29) - check these first, nothing below is merged unless a RESULT section says so:**
 - §31 the window-host fix (stale Find panel, dropped zoom filter; 26 of 202 windows, 130 of 177 change their record set): a builder was working in
-  , branch , to open a DRAFT PR on bim-ootb. Re-run  yourself before marking it ready.
-- The films re-rendered with "ERP" spoken as letters (owner: "pronounce ERP clearly"): branch  on bim-compiler, files
-   and  if the build finished. Scan the frames; merge the scripts PR.
+  `/tmp/wt-erp-zoom-reopen`, branch `fix/erp-zoom-reopen`, to open a DRAFT PR on bim-ootb. Re-run `erp/tests/witness_zoom_reopen.js` yourself before marking it ready.
+- The films re-rendered with "ERP" spoken as letters (owner: "pronounce ERP clearly"): branch `film/voice-erp` on bim-compiler, files
+  `~/Videos/PDF_and_Excel_are_killer_apps_INTO_THE_ERP_FILM2_EN_rc2.mp4` and `~/Videos/PDF_and_Excel_are_killer_apps_ONE_PAGE_FILM1_EN_rc3.mp4` if the build finished. Scan the frames; merge the scripts PR.
 - §32 the Donate panel out of the ERP home (owner: "Remove donate page from our Kernel ERP"): SPECCED, NOT started.
 **Live and verified (each has its RESULT section):** §20 the review fixes · §21 number cells · §22 + §26.3 PDF 1.5+ files and two real-file defects · §24 A File it
 stops at a draft · §28 no blank flash · §29.7 a tagged workbook dropped on the ERP -> draft + attachment · §29.10 master data at the drop after an OK ·
-§30.4 totals follow an edit · the guide lightbulb and  (run it on localhost, proven). Films in ~/Videos: FILM1 rc2 (PDF handler alone), FILM2 rc1
+§30.4 totals follow an edit · the guide lightbulb and bim-ootb `pdf/README.md` (run it on localhost, proven). Films in ~/Videos: FILM1 rc2 (PDF handler alone), FILM2 rc1
 (into the ERP, review cut).
 **Build order after the vision review:** 3 PDF marks + "mark my invoice" (a new partner needs a COUNTRY in the file, §29.10; weigh Factur-X first) -> 4 the ERP
 reads a dropped PDF (then FILM 2 is re-shot with a PDF) -> 5 same file again / update / completed -> 6 unqualified opens /pdf -> 7 deletion (File it page, the
