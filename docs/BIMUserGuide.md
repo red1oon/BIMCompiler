@@ -850,18 +850,22 @@ with a phone, does each job and reports it; the office sees the progress in the 
 
 **At the office.**
 
-1. **Make the task.** A task is a *Request* on the Project Order. The viewer has no button of its own to create one: it
-   is created in the **Request** window of the built-in ERP. Give it the Request Type **Site Task**, the Project Order, and
-   the **Product** it is for: a product that is one element makes a task for that element; a product that is an item class
-   makes a task for every element of that class that was pushed with the Project Order. Keep its status at **New**:
-   only a **New** Request is picked up in step 3.
+1. **Make the task.** A task is a *Request* on the Project Order. In the built-in ERP, open the Project, then in the
+   toolbar choose **More**, **Check Requests**, **Create New Request**. The new Request opens already linked to that
+   Project. (Started from a project line instead, it is linked to the line only, and you pick the Project and the Product
+   by hand.) Give it the Request Type **Site Task** and the **Product** it is for: a product that is one element makes a
+   task for that element; a product that is an item class makes a task for every element of that class that was pushed
+   with the Project Order. Keep its status at **New**: only a **New** Request is picked up in step 3.
 2. **Pick the checklist.** In the same window, choose a **Standard Response** on the Request. Each line of its text
    becomes one tick box on the phone. A Request without one gets a form with no checklist.
 3. In the **Find** panel, **› ERP** pushes the selection as a Project Order. Next to it, **Prepare site mission** takes
    every Request of that Project Order that is still **New**, works out where each element is and in what order to visit
    them, and writes one mission file (one per role, when the Requests have different roles). The Requests move to
    **Prepared**. A Request that has no element in the open model is left **New**, and the reason is listed under the
-   button. The file is also saved to your computer.
+   button. The file is also saved to your computer. Beside the button is the field **Arrival distance (m)**. Empty (the
+   default), the task's card opens only by **I'm here** or the code. A number greater than 0 also makes the card open
+   when the person on the walk comes within that distance of the element, on the same floor; anything else is refused with
+   one line and nothing is prepared. The field remembers the last value you used.
 4. **Send to site** appears under the result. It puts the mission, sealed, in the team folder. With no signal it waits
    in the outbox and goes when you are online. A browser that is not in a team cannot send; the status line says so.
 
@@ -873,7 +877,10 @@ with a phone, does each job and reports it; the office sees the progress in the 
 2. A strip at the top of the screen reads **task n of m** with the task's name. The route to the next spot is drawn in the
    model. **Start walk** begins the walk; the strip also has **I'm here**, **Scan QR**, **Skip** and **Can't proceed**.
 3. **Arrival.** The task's card opens when you tap **I'm here**, or when you scan the task's QR code or type its code
-   (**Scan QR**, then **Check**). The card names the task and offers **Fill in the form**, **Can't proceed** and **Later**.
+   (**Scan QR**, then **Check**). If the office set an **Arrival distance (m)**, it also opens by itself when, on the walk
+   (**Start walk**), you come within that distance of the task's element on the same floor; it opens once, and again only
+   after you have walked out of the distance and back. The card names the task and offers **Fill in the form**,
+   **Can't proceed** and **Later**.
 4. **The form** has the same shape for every task:
    - **Outcome**: one pick from the list (required when the list is not empty);
    - **What I found**: your own words;
@@ -890,7 +897,7 @@ with a phone, does each job and reports it; the office sees the progress in the 
 **Back at the office.**
 
 1. In the Issue Log, **Get from team** reads the phones' reports (the same button as in Send to HQ). A mission that was
-   picked up moves its Requests to **On site**. Each report becomes a row of the Issue Log and an **update** on the
+   picked up moves its Requests that are still **Prepared** to **On site**. Each report becomes a row of the Issue Log and an **update** on the
    Request: the result you typed, the ticks, the names of the photos, the start and end time, and the material and
    quantity. A report of **Done** moves the Request to **Reported**; a **Can't proceed** report leaves it open, with the
    reason written on it. The same report is never applied twice.
@@ -912,10 +919,10 @@ with a phone, does each job and reports it; the office sees the progress in the 
 
 **Good to know.**
 
-- The route is drawn through the rooms only where the model has compiled rooms. Elsewhere, or when an element sits in no
-  room, the route is a straight line.
-- Tasks prepared today have no arrival distance, so the card opens by **I'm here** or by the code, not by walking
-  within a distance.
+- The route is drawn through the rooms where the model has rooms (**Prepare site mission** makes them when it can).
+  Elsewhere, or when an element sits in no room, the route is a straight line.
+- The arrival distance is set per mission by the office. Indoors, position drifts by metres, so **I'm here** and the
+  code stay available.
 - A task for an item class covers the elements that were pushed with the Project Order. The Find list pushes at most 50
   at a time.
 - A mission names its model. If you open it in another model, the strip warns you.
@@ -924,7 +931,8 @@ with a phone, does each job and reports it; the office sees the progress in the 
 - Photos stay in the team folder. The update on the Request names them.
 - This runs in the built-in ERP of the viewer. It is not yet sent to an external iDempiere server.
 
-*Written from the code and its witnesses, 2026-11-28. No screenshot yet.*
+*Written from the code and its witnesses, 2026-11-28; checked again against the code the same day (new Request from the
+record, arrival by walking). No screenshot yet.*
 
 #### GI Preview (AO)
 
