@@ -2429,3 +2429,17 @@ totals followed, re-read "adds up" with only those cells changed and poppler ope
 applies, and it applies to FEW real documents: the reader judges 6 of 48 real tables. **Widening the reader (P2, and §30.3's formulas - running balance first)
 is what makes this feature reach real files; that is the next lever, ahead of more editor features.**
 Not done: followed cells lit on a touch screen and the 3 s timing not checked on a phone; §30.3 not built.
+
+### 29.11 What FILM 2's review cut found in the ERP (2026-11-29; "Looks wrong" list of its builder - each from a log line, none yet investigated or fixed)
+FILM 2 rc1 (bim-compiler #1427; `~/Videos/PDF_and_Excel_are_killer_apps_INTO_THE_ERP_FILM2_EN_rc1.mp4`, 1:56; all build checks PASS, new checks WIN = each
+ERP still holds the record its facts name, and TOP = no still crops through a line at its top edge, owner: "its sheet got a bit cut off at the top").
+1. **Opening the Invoice window a second time on the same record shows the "Lookup Record" panel over the form** (4 of 4 attempts: `formVisible=true
+   lookupVisible=1`, `logs_film2_rc1/lookup_state_excerpt.log`). The film completes in the window already open to avoid it. Not the drop's code: the window's.
+2. The Invoice Line grid is wider than the window: Price and Line Net are off screen until scrolled.
+3. Complete logs `facts=6` for a 3-line invoice: GardenWorld has TWO accounting schemas and the second holds another amount (25.5 / 25.5 against 30 / 30); the
+   Posted view shows one schema's 3 lines. A bookkeeper may question it; legacy's behaviour for a second schema is to be read before calling it right or wrong.
+4. The Attachment dialog says 18.24 KB for the 18,679-byte file while `§DOOR-DROP-ATTACH` logs bytes=4262 (the zip legacy stores, most likely; unconfirmed).
+5. The login card defaults to organisation `*`, so a user who logs in and drops meets the refusal first (the refusal is the twin's own rule).
+Also for the lane: the films' last card now carries "Run it on your own computer" (bim-ootb `pdf/README.md`, #3540, proven from a clean download: PDF page,
+Sheet history and the ERP with the drop all run on 127.0.0.1 with other hosts blocked; `§LOCAL-VERDICT PASS judged=17`); a lightbulb on the PDF page's bar and
+on Sheet history opens the guide (#3539); the README sends users to the File it page for a sample invoice - give the sample another home before that page is deleted.
