@@ -1638,6 +1638,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#set-up-mailboxes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up mailboxes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-standard-flow-order-to-cash-procure-to-pay-books-to-reports" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4395,6 +4406,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#set-up-mailboxes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up mailboxes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-standard-flow-order-to-cash-procure-to-pay-books-to-reports" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5812,6 +5834,21 @@ The op-log is append-only: every change has a timestamp, a hash chain, and a rev
 No traditional row-update happens; the current state is the fold of all ops on that record.</p>
 <p><strong>Unregistered classnames</strong> show an honest "absent handler" card (the 333-falsifier) — 454 of the
 476 <code>SvrProcess</code> handlers are named-deferred; the 5 registered ones cover the demo flows.</p>
+<h2 id="set-up-mailboxes">Set up mailboxes<a class="headerlink" href="#set-up-mailboxes" title="Permanent link">&para;</a></h2>
+<p><strong>What it does.</strong> The ERP page can read your office mailbox <strong>itself</strong> and turn the replies that belong to a Request into Updates on that Request. There is no server in between: the page asks the mail provider's web service for the messages, once you have signed in on the page. The messages go through the same code that legacy iDempiere's <em>Request EMail Processor</em> uses (a reply is matched to its Request by the DocumentNo in the subject, or by "Re:" plus the Request's subject from the same sender; a mail from a stranger makes a new Request; a mail with no sender is an error).</p>
+<p><strong>Until you set it up, the action tells you so.</strong> Open the menu leaf <strong>Request EMail Processor</strong> (under <strong>Server</strong>) and press <strong>Run</strong>. With nothing set up on this device the page shows exactly <strong>"Set up mailboxes. Read the guide."</strong> (this section) and does nothing else: it sends nothing and loads nothing from the mail provider. The dialog is legacy's own: it asks for an IMAP host, user, password and three folder names because legacy does. In a browser only the <strong>host</strong> is used (it names the provider: type <code>imap.gmail.com</code> for Gmail); type anything in the other fields (the password field is not used and nothing you type there is read). The Request Type, User, Business Partner and the other parameters are the processor's own and work as in legacy.</p>
+<p><strong>One-time registration with the mail provider (Gmail).</strong> The page needs a <em>sign-in id</em> (the provider calls it an OAuth client ID) for the address the ERP page is served from. Steps as Google documents them (<a href="https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid">https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid</a>):</p>
+<ol>
+<li>In the Google Cloud console, open <strong>Clients</strong>; create a project or pick one.</li>
+<li><strong>Create client</strong>, application type <strong>Web application</strong>.</li>
+<li>Under <strong>Authorized JavaScript origins</strong> add the origin of the ERP page: the scheme and host only, for example <code>https://erp.your-office.example</code> (no path). For a trial on your own machine add <code>http://localhost</code> and <code>http://localhost:&lt;port&gt;</code>.</li>
+<li>Leave <strong>redirect URIs</strong> empty: the page uses Google's sign-in for web apps in its token form, which needs none (<a href="https://developers.google.com/identity/oauth2/web/guides/use-token-model">https://developers.google.com/identity/oauth2/web/guides/use-token-model</a>).</li>
+<li>Save, and copy the <strong>client ID</strong> (it ends in <code>.apps.googleusercontent.com</code>). The console also creates a <em>client secret</em>: the page never uses it. <strong>Do not paste it anywhere.</strong></li>
+</ol>
+<p><strong>Where to paste the id.</strong> Once, open the ERP page with the id added to its address, for example <code>https://erp.your-office.example/erp/idempiere.html?mailbox_signin_id=&lt;the client ID&gt;</code>. The page keeps it <strong>on this device only</strong> (the browser's storage for this page) and removes it from the address bar. Nothing is sent to anyone and nothing is written to the ERP's books. On another device repeat this step; to remove it, clear the site's storage.</p>
+<p><strong>What the read-only permission means.</strong> The first time you press Run after that, Google's own sign-in window asks you to let the page <strong>read</strong> your mail (the scope <code>https://www.googleapis.com/auth/gmail.readonly</code>). The page can read messages; it cannot send, change, label or delete anything. Because it cannot mark a message, the page remembers <strong>on this device</strong> which messages it has already handled, and a message listed twice is applied once. The messages stay as they are in your mailbox (legacy would move them to a <em>Request</em> folder). The sign-in lasts about an hour; when it runs out the page asks once more. The access token is held in the page's memory only: it is never stored and never logged.</p>
+<p><strong>Which messages are read.</strong> Only messages whose subject carries a Request's DocumentNo or the Request's own subject (what Gmail's search can find for the Requests this ERP client has). Other mail is not fetched.</p>
+<p><strong>Honest status.</strong> Built and tested against a <strong>stand-in of the provider's service</strong> (a local double that answers the same requests with the same shapes). The real sign-in has <strong>not</strong> been exercised: it will be the first time an office registers its own id. If something differs there, the page lists the message it got from the provider under <em>Errors</em> in the result; nothing is applied silently.</p>
 <hr />
 <h2 id="the-standard-flow-order-to-cash-procure-to-pay-books-to-reports">The standard flow — order to cash, procure to pay, books to reports<a class="headerlink" href="#the-standard-flow-order-to-cash-procure-to-pay-books-to-reports" title="Permanent link">&para;</a></h2>
 <p>Everything above (§3-§6) is <em>mechanism</em> — the pill bar, the menu, the form, the process button. This
