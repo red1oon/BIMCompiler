@@ -622,6 +622,28 @@ No traditional row-update happens; the current state is the fold of all ops on t
 **Unregistered classnames** show an honest "absent handler" card (the 333-falsifier) — 454 of the
 476 `SvrProcess` handlers are named-deferred; the 5 registered ones cover the demo flows.
 
+## Set up mailboxes
+
+**What it does.** The ERP page can read your office mailbox **itself** and turn the replies that belong to a Request into Updates on that Request. There is no server in between: the page asks the mail provider's web service for the messages, once you have signed in on the page. The messages go through the same code that legacy iDempiere's *Request EMail Processor* uses (a reply is matched to its Request by the DocumentNo in the subject, or by "Re:" plus the Request's subject from the same sender; a mail from a stranger makes a new Request; a mail with no sender is an error).
+
+**Until you set it up, the action tells you so.** Open the menu leaf **Request EMail Processor** (under **Server**) and press **Run**. With nothing set up on this device the page shows exactly **"Set up mailboxes. Read the guide."** (this section) and does nothing else: it sends nothing and loads nothing from the mail provider. The dialog is legacy's own: it asks for an IMAP host, user, password and three folder names because legacy does. In a browser only the **host** is used (it names the provider: type `imap.gmail.com` for Gmail); type anything in the other fields (the password field is not used and nothing you type there is read). The Request Type, User, Business Partner and the other parameters are the processor's own and work as in legacy.
+
+**One-time registration with the mail provider (Gmail).** The page needs a *sign-in id* (the provider calls it an OAuth client ID) for the address the ERP page is served from. Steps as Google documents them (<https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid>):
+
+1. In the Google Cloud console, open **Clients**; create a project or pick one.
+2. **Create client**, application type **Web application**.
+3. Under **Authorized JavaScript origins** add the origin of the ERP page: the scheme and host only, for example `https://erp.your-office.example` (no path). For a trial on your own machine add `http://localhost` and `http://localhost:<port>`.
+4. Leave **redirect URIs** empty: the page uses Google's sign-in for web apps in its token form, which needs none (<https://developers.google.com/identity/oauth2/web/guides/use-token-model>).
+5. Save, and copy the **client ID** (it ends in `.apps.googleusercontent.com`). The console also creates a *client secret*: the page never uses it. **Do not paste it anywhere.**
+
+**Where to paste the id.** Once, open the ERP page with the id added to its address, for example `https://erp.your-office.example/erp/idempiere.html?mailbox_signin_id=<the client ID>`. The page keeps it **on this device only** (the browser's storage for this page) and removes it from the address bar. Nothing is sent to anyone and nothing is written to the ERP's books. On another device repeat this step; to remove it, clear the site's storage.
+
+**What the read-only permission means.** The first time you press Run after that, Google's own sign-in window asks you to let the page **read** your mail (the scope `https://www.googleapis.com/auth/gmail.readonly`). The page can read messages; it cannot send, change, label or delete anything. Because it cannot mark a message, the page remembers **on this device** which messages it has already handled, and a message listed twice is applied once. The messages stay as they are in your mailbox (legacy would move them to a *Request* folder). The sign-in lasts about an hour; when it runs out the page asks once more. The access token is held in the page's memory only: it is never stored and never logged.
+
+**Which messages are read.** Only messages whose subject carries a Request's DocumentNo or the Request's own subject (what Gmail's search can find for the Requests this ERP client has). Other mail is not fetched.
+
+**Honest status.** Built and tested against a **stand-in of the provider's service** (a local double that answers the same requests with the same shapes). The real sign-in has **not** been exercised: it will be the first time an office registers its own id. If something differs there, the page lists the message it got from the provider under *Errors* in the result; nothing is applied silently.
+
 ---
 
 ## The standard flow — order to cash, procure to pay, books to reports
