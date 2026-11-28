@@ -1,0 +1,6 @@
+§SCAN WHITE-SHEET t=4.25s still=e1_001.png beat=e1 white=0.151 ink=0.00017
+§SCAN WHITE-SHEET t=4.75s still=e1_006.png beat=e1 white=0.151 ink=0.00017
+§SCAN WHITE-SHEET t=5.25s still=e1_018.png beat=e1 white=0.151 ink=0.00017
+§SCAN WHITE-SHEET t=5.75s still=e1_030.png beat=e1 white=0.151 ink=0.00017
+§SCAN frames=231 step=0.5s frames_with_a_white_area=174 deliberate_empty=0 white_sheets_without_ink=4
+§SCAN_VERDICT FAIL frames=231 bad=4

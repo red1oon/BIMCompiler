@@ -1,0 +1,13 @@
+§FILM_OUT file=/home/red1/Videos/PDF_and_Excel_are_killer_apps_INTO_THE_ERP_FILM2_EN_rc1.mp4 duration_s=115.708 resolution=1920x1080 fps=24/1 frames=2777 audio=aac,48000,1,115.633000 silent_picture_s=115.708
+§FILM beat=cover start=0.000 end=4.000 planned_frames=96 measured_frames=95
+§FILM beat=e1 start=4.000 end=20.750 planned_frames=402 measured_frames=402
+§FILM beat=e2 start=20.750 end=28.500 planned_frames=186 measured_frames=186
+§FILM beat=e3 start=28.500 end=40.667 planned_frames=292 measured_frames=292
+§FILM beat=e4a start=40.667 end=52.458 planned_frames=283 measured_frames=283
+§FILM beat=e4b start=52.458 end=69.917 planned_frames=419 measured_frames=419
+§FILM beat=e5 start=69.917 end=87.875 planned_frames=431 measured_frames=431
+§FILM beat=e6 start=87.875 end=104.333 planned_frames=395 measured_frames=395
+§FILM beat=close start=104.333 end=110.208 planned_frames=141 measured_frames=141
+§FILM beat=prior start=110.208 end=115.708 planned_frames=132 measured_frames=132
+§FILM total planned_frames=2777 measured=2777
+§FILM_VERDICT PASS beats=10 bad=0

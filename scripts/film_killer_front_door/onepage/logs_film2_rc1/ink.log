@@ -1,0 +1,62 @@
+§INK_CONTROL blank canvas rejected=true not-drawn rejected=true blank picture of a drawn canvas rejected=true good page accepted=true (the check can fail)
+§INK_VERDICT N/A stills=0 bad=0 (no PDF-page still was judged)
+§BANNER_CONTROL a cropped-out, an undrawn and a blank-picture banner are rejected: true
+§BANNER_VERDICT N/A stills=0 bad=0
+§LIT_CONTROL fewer than three lit cells are rejected: true
+§LIT_VERDICT N/A stills=0 bad=0
+§WIN OK   still=l1_login tries=1 {"ok":true,"what":"login card with the client list","pictureStdev":0.273,"clip":[0,0,1700,540]}
+§WIN OK   still=l2_org_default tries=1 {"ok":true,"org":"* (All accessible)","pictureStdev":0.26,"clip":[0,0,1700,540]}
+§WIN OK   still=l3_org_hq tries=1 {"ok":true,"org":"HQ","pictureStdev":0.261,"clip":[0,0,1700,540]}
+§WIN OK   still=h0_home tries=1 {"ok":true,"homeCount":0,"expect":0,"pictureStdev":0.182,"clip":[0,0,1700,540]}
+§WIN OK   still=f_file tries=1 {"ok":true,"opened":"Opened invoice.xlsx (1 sheet, 27 cells).","cells":168,"pictureStdev":0.1,"clip":[0,0,1700,540]}
+§WIN OK   still=d1_drafted tries=1 {"ok":true,"note":"invoice.xlsx: Drafted: AR Invoice DROP-0001, In Progress. Open it and press Complete.","form":["DROP-0001","IP","153.5"],"pictureStdev":0.202,"clip":[0,0,1700,540]}
+§WIN OK   still=d2_lines tries=1 {"ok":true,"tab":"Invoice Line","rows":[["C_InvoiceLine","-9"],["C_InvoiceLine","-11"]],"pictureStdev":0.196,"clip":[0,0,1700,540]}
+§WIN OK   still=d3_attach tries=1 {"ok":true,"list":["invoice.xlsx"],"size":"18.24 KB","pictureStdev":0.192,"clip":[0,174,1700,546]}
+§WIN OK   still=d4_home tries=1 {"ok":true,"homeCount":1,"expect":1,"pictureStdev":0.2,"clip":[0,0,1700,540]}
+§WIN OK   still=r_dup tries=1 {"ok":true,"note":{"file":"invoice_again.xlsx","state":"refused","text":"invoice_again.xlsx: Not filed: document number DROP-0001 already exists for this business partner and document type."},"picture
+§WIN OK   still=r_nomarks tries=1 {"ok":true,"note":{"file":"plain.xlsx","state":"refused","text":"plain.xlsx: This file is not marked for the ERP yet."},"pictureStdev":0.195,"clip":[0,0,1700,540]}
+§WIN OK   still=m1_ask tries=1 {"ok":true,"text":"invoice_new_partner.xlsx: This document needs 1 new Business Partner (MD New Partner Sdn Bhd) and 2 new Products (MD-PRD-1, MD-PRD-2). Create them and draft the invoice?","focus":"c
+§WIN OK   still=m2_cancel tries=1 {"ok":true,"note":{"file":"invoice_new_partner.xlsx","state":"cancelled","text":"invoice_new_partner.xlsx: Cancelled: nothing was created."},"pictureStdev":0.196,"clip":[0,0,1700,540]}
+§WIN OK   still=m3_created tries=1 {"ok":true,"note":"invoice_new_partner.xlsx: Drafted: AR Invoice MD-0001, In Progress. Created: 1 Business Partner (MD New Partner Sdn Bhd) and 2 Products (MD-PRD-1, MD-PRD-2). Open it and press Compl
+§WIN OK   still=m3b_home tries=1 {"ok":true,"homeCount":2,"expect":2,"pictureStdev":0.218,"clip":[0,0,1700,540]}
+§WIN OK   still=m4_bp tries=1 {"ok":true,"form":["MD-NEWBP","MD New Partner Sdn Bhd"],"status":"Business Partner › Business Partner  ·  Record 1 of 1","pictureStdev":0.219,"clip":[0,0,1700,540]}
+§WIN OK   still=m5_bp_loc tries=1 {"ok":true,"tab":"Location","rows":[["C_BPartner_Location","-44","Testville"]],"pictureStdev":0.218,"clip":[0,0,1700,540]}
+§WIN OK   still=m6_bp_contact tries=1 {"ok":true,"tab":"Contact (User)","rows":[["AD_User","-45","Mia Contact"]],"pictureStdev":0.214,"clip":[0,0,1700,540]}
+§WIN OK   still=m7_product tries=1 {"ok":true,"form":["MD-PRD-1","MD Product One"],"status":"Product › Product  ·  Record 1 of 1","pictureStdev":0.218,"clip":[0,0,1700,540]}
+§WIN OK   still=m8_invoice tries=1 {"ok":true,"form":["MD-0001","IP","-34"],"partner":-34,"pictureStdev":0.219,"clip":[0,0,1700,540]}
+§WIN OK   still=c0_draft tries=1 {"ok":true,"form":["MD-0001","IP"],"posted":"Not Posted","buttons":["CO:Complete","PR:Prepare","VO:Void"],"pictureStdev":0.219,"clip":[0,0,1700,540]}
+§WIN OK   still=c1_completed tries=1 {"ok":true,"form":["MD-0001","CO"],"pictureStdev":0.219,"clip":[0,0,1700,540]}
+§WIN OK   still=c2_refreshed tries=1 {"ok":true,"posted":"Posted","docstatus":"CO","formVisible":true,"lookup":0,"pictureStdev":0.216,"clip":[0,0,1700,540]}
+§WIN OK   still=c3_posted tries=1 {"ok":true,"lines":3,"pictureStdev":0.056,"clip":[0,2,1700,540]}
+§WIN OK   still=c4_home tries=1 {"ok":true,"homeCount":1,"expect":1,"pictureStdev":0.218,"clip":[0,0,1700,540]}
+§WIN OK   still=r_org tries=1 {"ok":true,"note":{"file":"invoice_org_star.xlsx","state":"refused","text":"invoice_org_star.xlsx: Choose an organisation at login: a document cannot be filed under *."},"pictureStdev":0.196,"clip":[0
+§WIN_CONTROL a window that does not hold the named record, and a blank picture, are rejected: true
+§WIN_VERDICT PASS stills=26 bad=0
+§TOP OK   still=l1_login kind=dom cutThrough=0
+§TOP OK   still=l2_org_default kind=dom cutThrough=0
+§TOP OK   still=l3_org_hq kind=dom cutThrough=0
+§TOP OK   still=h0_home kind=dom cutThrough=0
+§TOP OK   still=f_file kind=dom cutThrough=0
+§TOP OK   still=d1_drafted kind=dom cutThrough=0
+§TOP OK   still=d2_lines kind=dom cutThrough=0
+§TOP OK   still=d3_attach kind=dom cutThrough=0 REFRAMED y 180 -> 174
+§TOP OK   still=d4_home kind=dom cutThrough=0
+§TOP OK   still=r_dup kind=dom cutThrough=0
+§TOP OK   still=r_nomarks kind=dom cutThrough=0
+§TOP OK   still=m1_ask kind=dom cutThrough=0
+§TOP OK   still=m2_cancel kind=dom cutThrough=0
+§TOP OK   still=m3_created kind=dom cutThrough=0
+§TOP OK   still=m3b_home kind=dom cutThrough=0
+§TOP OK   still=m4_bp kind=dom cutThrough=0
+§TOP OK   still=m5_bp_loc kind=dom cutThrough=0
+§TOP OK   still=m6_bp_contact kind=dom cutThrough=0
+§TOP OK   still=m7_product kind=dom cutThrough=0
+§TOP OK   still=m8_invoice kind=dom cutThrough=0
+§TOP OK   still=c0_draft kind=dom cutThrough=0
+§TOP OK   still=c1_completed kind=dom cutThrough=0
+§TOP OK   still=c2_refreshed kind=dom cutThrough=0
+§TOP OK   still=c3_posted kind=dom cutThrough=0
+§TOP OK   still=c4_home kind=dom cutThrough=0
+§TOP OK   still=r_org kind=dom cutThrough=0
+§TOP_CONTROL a deliberately mis-cropped still is measured as cut: true [["dom",6]]
+§TOP_VERDICT PASS stills=26 bad=0 reframed=1

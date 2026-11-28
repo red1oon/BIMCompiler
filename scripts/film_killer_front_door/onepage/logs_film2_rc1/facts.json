@@ -1,0 +1,1284 @@
+{
+ "states": {
+  "l1_login": {
+   "file": "shots/l1_login.png",
+   "note": "the ERP login card",
+   "clip": "rect"
+  },
+  "l2_org_default": {
+   "file": "shots/l2_org_default.png",
+   "note": "the login card, organisation by default: * (All accessible)",
+   "clip": "rect"
+  },
+  "l3_org_hq": {
+   "file": "shots/l3_org_hq.png",
+   "note": "the login card, organisation chosen: HQ",
+   "clip": "rect"
+  },
+  "h0_home": {
+   "file": "shots/h0_home.png",
+   "note": "the ERP home: Unprocessed Documents 0",
+   "clip": "rect"
+  },
+  "f_file": {
+   "file": "shots/f_file.png",
+   "note": "the invoice workbook invoice.xlsx as the Sheet history page shows its cells",
+   "clip": "rect"
+  },
+  "d1_drafted": {
+   "file": "shots/d1_drafted.png",
+   "note": "the page says: Drafted: AR Invoice DROP-0001, In Progress. Open it and press Complete.",
+   "clip": "rect"
+  },
+  "d2_lines": {
+   "file": "shots/d2_lines.png",
+   "note": "the window's line tab on that record, no Save pressed",
+   "clip": "rect"
+  },
+  "d3_attach": {
+   "file": "shots/d3_attach.png",
+   "note": "the Attachment dialog of that record lists the dropped file",
+   "clip": "rect"
+  },
+  "d4_home": {
+   "file": "shots/d4_home.png",
+   "note": "the home: Unprocessed Documents 1",
+   "clip": "rect"
+  },
+  "r_dup": {
+   "file": "shots/r_dup.png",
+   "note": "the same document number again",
+   "clip": "rect"
+  },
+  "r_nomarks": {
+   "file": "shots/r_nomarks.png",
+   "note": "a workbook with no marks",
+   "clip": "rect"
+  },
+  "m1_ask": {
+   "file": "shots/m1_ask.png",
+   "note": "the dialog, focus on Cancel",
+   "clip": "rect"
+  },
+  "m2_cancel": {
+   "file": "shots/m2_cancel.png",
+   "note": "Cancel: the page says nothing was created",
+   "clip": "rect"
+  },
+  "m3_created": {
+   "file": "shots/m3_created.png",
+   "note": "the page names what was created",
+   "clip": "rect"
+  },
+  "m3b_home": {
+   "file": "shots/m3b_home.png",
+   "note": "the home: Unprocessed Documents 2",
+   "clip": "rect"
+  },
+  "m4_bp": {
+   "file": "shots/m4_bp.png",
+   "note": "the Business Partner window on the created partner",
+   "clip": "rect"
+  },
+  "m5_bp_loc": {
+   "file": "shots/m5_bp_loc.png",
+   "note": "its Location tab: Testville",
+   "clip": "rect"
+  },
+  "m6_bp_contact": {
+   "file": "shots/m6_bp_contact.png",
+   "note": "its Contact tab: Mia Contact",
+   "clip": "rect"
+  },
+  "m7_product": {
+   "file": "shots/m7_product.png",
+   "note": "the Product window on a created product: MD-PRD-1, category Standard, unit Each",
+   "clip": "rect"
+  },
+  "m8_invoice": {
+   "file": "shots/m8_invoice.png",
+   "note": "the draft invoice MD-0001 on that partner",
+   "clip": "rect"
+  },
+  "c0_draft": {
+   "file": "shots/c0_draft.png",
+   "note": "the draft before Complete: its own buttons CO:Complete, PR:Prepare, VO:Void",
+   "clip": "rect"
+  },
+  "c1_completed": {
+   "file": "shots/c1_completed.png",
+   "note": "the window after its own Complete",
+   "clip": "rect"
+  },
+  "c2_refreshed": {
+   "file": "shots/c2_refreshed.png",
+   "note": "after the window's own Refresh the row says Posted (the books hold posted Y)",
+   "clip": "rect"
+  },
+  "c3_posted": {
+   "file": "shots/c3_posted.png",
+   "note": "its accounting entries: debit equals credit",
+   "clip": "rect"
+  },
+  "c4_home": {
+   "file": "shots/c4_home.png",
+   "note": "the home: Unprocessed Documents 1",
+   "clip": "rect"
+  },
+  "r_org": {
+   "file": "shots/r_org.png",
+   "note": "logged in under organisation * (AD_Org_ID 0)",
+   "clip": "rect"
+  }
+ },
+ "net": {},
+ "made": "2026-11-28T19:03:11.034Z",
+ "base": "https://red1oon.github.io/bim-ootb/",
+ "ootb": "8a626d53b04cb9861871c6cebc46fac50c2ca283",
+ "ootbShort": "8a626d53",
+ "d": {
+  "f2LoginHq": true,
+  "f2FileMarked": true,
+  "f2DraftOne": true,
+  "f2Attached": true,
+  "f2AskOk": true,
+  "f2CancelNothing": true,
+  "f2Created": true,
+  "f2DraftOnPartner": true,
+  "f2Completed": true,
+  "f2RefreshPosted": true,
+  "f2Balanced": true,
+  "f2HomeMoves": true,
+  "f2Refusals": true,
+  "f2WinStills": true,
+  "f2NoErrors": true
+ },
+ "liveEqMain": {
+  "files": {},
+  "differ": [],
+  "minifiedMarkers": {
+   "door_drop": true,
+   "erp_page": true
+  },
+  "at": "2026-11-28T19:03:12.032Z",
+  "overlayHash": "86a6e1a7/2e9d4156"
+ },
+ "ink": [],
+ "banner": [],
+ "top": [
+  {
+   "still": "l1_login",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "l2_org_default",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "l3_org_hq",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "h0_home",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "f_file",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "d1_drafted",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "d2_lines",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "d3_attach",
+   "kind": "dom",
+   "y0": 180,
+   "y1": 174,
+   "reframed": true,
+   "cutBefore": 2,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "d4_home",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "r_dup",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "r_nomarks",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "m1_ask",
+   "kind": "dom",
+   "y0": 180,
+   "y1": 180,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "m2_cancel",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "m3_created",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "m3b_home",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "m4_bp",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "m5_bp_loc",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "m6_bp_contact",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "m7_product",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "m8_invoice",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "c0_draft",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "c1_completed",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "c2_refreshed",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "c3_posted",
+   "kind": "dom",
+   "y0": 2,
+   "y1": 2,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "c4_home",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "r_org",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  }
+ ],
+ "topControl": [
+  {
+   "kind": "dom",
+   "what": "a crop whose top edge runs through the middle of a line of text on the ERP page",
+   "y": 162,
+   "cutThrough": 6,
+   "sample": [
+    "▸",
+    "📁",
+    "Partner Relations"
+   ]
+  }
+ ],
+ "win": [
+  {
+   "still": "l1_login",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "what": "login card with the client list",
+    "pictureStdev": 0.273,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "l2_org_default",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "org": "* (All accessible)",
+    "pictureStdev": 0.26,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "l3_org_hq",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "org": "HQ",
+    "pictureStdev": 0.261,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "h0_home",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "homeCount": 0,
+    "expect": 0,
+    "pictureStdev": 0.182,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "f_file",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "opened": "Opened invoice.xlsx (1 sheet, 27 cells).",
+    "cells": 168,
+    "pictureStdev": 0.1,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "d1_drafted",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "note": "invoice.xlsx: Drafted: AR Invoice DROP-0001, In Progress. Open it and press Complete.",
+    "form": [
+     "DROP-0001",
+     "IP",
+     "153.5"
+    ],
+    "pictureStdev": 0.202,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "d2_lines",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "tab": "Invoice Line",
+    "rows": [
+     [
+      "C_InvoiceLine",
+      "-9"
+     ],
+     [
+      "C_InvoiceLine",
+      "-11"
+     ]
+    ],
+    "pictureStdev": 0.196,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "d3_attach",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "list": [
+     "invoice.xlsx"
+    ],
+    "size": "18.24 KB",
+    "pictureStdev": 0.192,
+    "clip": [
+     0,
+     174,
+     1700,
+     546
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "d4_home",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "homeCount": 1,
+    "expect": 1,
+    "pictureStdev": 0.2,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "r_dup",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "note": {
+     "file": "invoice_again.xlsx",
+     "state": "refused",
+     "text": "invoice_again.xlsx: Not filed: document number DROP-0001 already exists for this business partner and document type."
+    },
+    "pictureStdev": 0.22,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "r_nomarks",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "note": {
+     "file": "plain.xlsx",
+     "state": "refused",
+     "text": "plain.xlsx: This file is not marked for the ERP yet."
+    },
+    "pictureStdev": 0.195,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "m1_ask",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "text": "invoice_new_partner.xlsx: This document needs 1 new Business Partner (MD New Partner Sdn Bhd) and 2 new Products (MD-PRD-1, MD-PRD-2). Create them and draft the invoice?",
+    "focus": "cancel",
+    "pictureStdev": 0.113,
+    "clip": [
+     0,
+     180,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "m2_cancel",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "note": {
+     "file": "invoice_new_partner.xlsx",
+     "state": "cancelled",
+     "text": "invoice_new_partner.xlsx: Cancelled: nothing was created."
+    },
+    "pictureStdev": 0.196,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "m3_created",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "note": "invoice_new_partner.xlsx: Drafted: AR Invoice MD-0001, In Progress. Created: 1 Business Partner (MD New Partner Sdn Bhd) and 2 Products (MD-PRD-1, MD-PRD-2). Open it and press Complete.",
+    "form": [
+     "MD-0001",
+     "IP"
+    ],
+    "pictureStdev": 0.219,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "m3b_home",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "homeCount": 2,
+    "expect": 2,
+    "pictureStdev": 0.218,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "m4_bp",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "form": [
+     "MD-NEWBP",
+     "MD New Partner Sdn Bhd"
+    ],
+    "status": "Business Partner › Business Partner  ·  Record 1 of 1",
+    "pictureStdev": 0.219,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "m5_bp_loc",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "tab": "Location",
+    "rows": [
+     [
+      "C_BPartner_Location",
+      "-44",
+      "Testville"
+     ]
+    ],
+    "pictureStdev": 0.218,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "m6_bp_contact",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "tab": "Contact (User)",
+    "rows": [
+     [
+      "AD_User",
+      "-45",
+      "Mia Contact"
+     ]
+    ],
+    "pictureStdev": 0.214,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "m7_product",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "form": [
+     "MD-PRD-1",
+     "MD Product One"
+    ],
+    "status": "Product › Product  ·  Record 1 of 1",
+    "pictureStdev": 0.218,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "m8_invoice",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "form": [
+     "MD-0001",
+     "IP",
+     "-34"
+    ],
+    "partner": -34,
+    "pictureStdev": 0.219,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "c0_draft",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "form": [
+     "MD-0001",
+     "IP"
+    ],
+    "posted": "Not Posted",
+    "buttons": [
+     "CO:Complete",
+     "PR:Prepare",
+     "VO:Void"
+    ],
+    "pictureStdev": 0.219,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "c1_completed",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "form": [
+     "MD-0001",
+     "CO"
+    ],
+    "pictureStdev": 0.219,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "c2_refreshed",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "posted": "Posted",
+    "docstatus": "CO",
+    "formVisible": true,
+    "lookup": 0,
+    "pictureStdev": 0.216,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "c3_posted",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "lines": 3,
+    "pictureStdev": 0.056,
+    "clip": [
+     0,
+     2,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "c4_home",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "homeCount": 1,
+    "expect": 1,
+    "pictureStdev": 0.218,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "r_org",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "note": {
+     "file": "invoice_org_star.xlsx",
+     "state": "refused",
+     "text": "invoice_org_star.xlsx: Choose an organisation at login: a document cannot be filed under *."
+    },
+    "pictureStdev": 0.196,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  }
+ ],
+ "f2": {
+  "file": {
+   "name": "invoice.xlsx",
+   "bytes": 18679,
+   "sheets": [
+    "Invoice",
+    "_door_tags"
+   ],
+   "hiddenSheets": [
+    "_door_tags"
+   ],
+   "marks": {
+    "partner": "B3",
+    "date": "F3",
+    "docno": "F2",
+    "subtotal": "G20",
+    "grandtotal": "G22",
+    "status": "G24"
+   },
+   "lineRows": "8-18",
+   "kind": "invoice",
+   "partner": "C&W",
+   "docno": "DROP-0001",
+   "subtotal": 153.5,
+   "grandtotal": 153.5,
+   "lines": [
+    {
+     "product": "Oak",
+     "qty": 2,
+     "price": 61.75
+    },
+    {
+     "product": "Elm",
+     "qty": 3,
+     "price": 10
+    }
+   ],
+   "marked": true
+  },
+  "login": {
+   "orgDefault": {
+    "value": "0",
+    "text": "* (All accessible)",
+    "options": [
+     "0:* (All accessible)",
+     "11:HQ",
+     "12:Store Central",
+     "50000:Furniture",
+     "50001:Fertilizer",
+     "50002:Store North",
+     "50004:Store South",
+     "50005:Store East",
+     "50006:Store West",
+     "50007:Stores"
+    ]
+   },
+   "orgChosen": {
+    "value": "11",
+    "text": "HQ",
+    "options": [
+     "0:* (All accessible)",
+     "11:HQ",
+     "12:Store Central",
+     "50000:Furniture",
+     "50001:Fertilizer",
+     "50002:Store North",
+     "50004:Store South",
+     "50005:Store East",
+     "50006:Store West",
+     "50007:Stores"
+    ]
+   },
+   "session": {
+    "actor": 101,
+    "client": 11,
+    "org": 11,
+    "orgName": null
+   }
+  },
+  "known": {
+   "say": "§DOOR-DROP-SAY file=\"invoice.xlsx\" state=drafted text=\"Drafted: AR Invoice DROP-0001, In Progress. Open it and press Complete.\"",
+   "draft": "§DOOR-DROP-DRAFT file=\"invoice.xlsx\" table=c_invoice record=-8 documentno=DROP-0001 window=167 shown=true attached=true ops=11 gid=92fe686f-d912-4abd-8638-d4090650bc8c groups=1 created=-",
+   "attach": "§DOOR-DROP-ATTACH file=\"invoice.xlsx\" record=-8 ok=true op=create bytes=4262 store=0",
+   "cost": "§DOOR-DROP-COST first=Y files=1 requests=37 bytes=132096 ms=1358 heapMB=56 loaded=xlsx.mini.min.js,sheet_door.js,excel_host.js,xlsx_host.js,host_shim.js,ad_attachment.js,Refresh24.png,Find24.png,Multi24.png,Customize24.png,New24.png,Copy24.png,Save24.png,Delete24.png,Ignore24.png,Attachment24.png,ZoomAcross24.png,Report24.png,Process24.png,Print24.png,Parent24.png,Detail24.png,Label24.png,ShowMore24.png,Help24.png,Chat24.png,SaveCreate24.png,PostIt24.png,Archive24.png,Lock24.png,WorkFlow24.png,AttributeForm24.png,Request24.png,Export24.png,QuickForm24.png,FileImport24.png,CSVImport24.png",
+   "asked": 0,
+   "taken": {
+    "dragenter": false,
+    "dragover": true,
+    "drop": true
+   },
+   "record": -8,
+   "docstatus": "IP",
+   "posted": "N",
+   "processed": "N",
+   "facts": 0,
+   "invoicesBefore": 20,
+   "invoicesAfter": 21,
+   "grand": 153.5,
+   "lines": 2,
+   "lineRows": [
+    {
+     "id": "-9",
+     "table": "C_InvoiceLine",
+     "product": "Oak Tree",
+     "qty": "2",
+     "net": "123.5"
+    },
+    {
+     "id": "-11",
+     "table": "C_InvoiceLine",
+     "product": "Elm Tree",
+     "qty": "3",
+     "net": "30"
+    }
+   ],
+   "attachment": {
+    "opts": [
+     "invoice.xlsx"
+    ],
+    "size": "18.24 KB"
+   },
+   "id": -8
+  },
+  "ask": {
+   "shown": "§DOOR-DROP-ASK-SHOWN file=\"invoice_new_partner.xlsx\" partners=1 products=2 text=\"invoice_new_partner.xlsx: This document needs 1 new Business Partner (MD New Partner Sdn Bhd) and 2 new Products (MD-PRD-1, MD-PRD-2). Create them and draft the invoice?\"",
+   "now": {
+    "text": "invoice_new_partner.xlsx: This document needs 1 new Business Partner (MD New Partner Sdn Bhd) and 2 new Products (MD-PRD-1, MD-PRD-2). Create them and draft the invoice?",
+    "focus": "cancel",
+    "buttons": [
+     "cancel:Cancel",
+     "ok:OK"
+    ]
+   },
+   "groupsWhileOpen": 0,
+   "booksUnchangedWhileOpen": true,
+   "expectText": "invoice_new_partner.xlsx: This document needs 1 new Business Partner (MD New Partner Sdn Bhd) and 2 new Products (MD-PRD-1, MD-PRD-2). Create them and draft the invoice?"
+  },
+  "md": {
+   "cancel": {
+    "say": "§DOOR-DROP-SAY file=\"invoice_new_partner.xlsx\" state=cancelled text=\"Cancelled: nothing was created.\"",
+    "ask": "§DOOR-DROP-ASK file=\"invoice_new_partner.xlsx\" answer=Cancel",
+    "unchanged": true,
+    "partners": 0,
+    "products": 0,
+    "invoices": 0,
+    "groups": 0,
+    "sigBefore": "{\"c_invoice\":21,\"c_invoiceline\":58,\"fact_acct\":600,\"i_invoice\":2,\"ad_attachment\":3,\"c_bpartner\":107,\"m_product\":311,\"ops\":17}",
+    "sigAfter": "{\"c_invoice\":21,\"c_invoiceline\":58,\"fact_acct\":600,\"i_invoice\":2,\"ad_attachment\":3,\"c_bpartner\":107,\"m_product\":311,\"ops\":17}"
+   },
+   "ok": {
+    "say": "§DOOR-DROP-SAY file=\"invoice_new_partner.xlsx\" state=drafted text=\"Drafted: AR Invoice MD-0001, In Progress. Created: 1 Business Partner (MD New Partner Sdn Bhd) and 2 Products (MD-PRD-1, MD-PRD-2). Open it and press Complete.\"",
+    "draft": "§DOOR-DROP-DRAFT file=\"invoice_new_partner.xlsx\" table=c_invoice record=-48 documentno=MD-0001 window=167 shown=true attached=true ops=10 gid=c583f068-003f-4c6f-a9dc-24f4b611b8af groups=3 created=1 Business Partner (MD New Partner Sdn Bhd) and 2 Products (MD-PRD-1, MD-PRD-2)",
+    "groups": [
+     16,
+     12,
+     10,
+     1
+    ],
+    "bp": {
+     "id": -34,
+     "value": "MD-NEWBP",
+     "name": "MD New Partner Sdn Bhd",
+     "customer": "Y"
+    },
+    "locations": [
+     "Testville"
+    ],
+    "contacts": [
+     "Mia Contact"
+    ],
+    "products": [
+     {
+      "id": -20,
+      "value": "MD-PRD-1",
+      "name": "MD Product One",
+      "category": "Standard",
+      "unit": "Each",
+      "type": "I"
+     },
+     {
+      "id": -26,
+      "value": "MD-PRD-2",
+      "name": "MD Product Two",
+      "category": "Standard",
+      "unit": "Each",
+      "type": "I"
+     }
+    ],
+    "invoice": {
+     "id": -48,
+     "status": "IP",
+     "posted": "N",
+     "partner": -34,
+     "facts": 0
+    }
+   },
+   "bpWindow": {
+    "window": 123,
+    "tabs": [
+     "Business Partner",
+     "Contact (User)",
+     "Interest Area",
+     "BP Access",
+     "Location",
+     "Bank Account",
+     "Shipping Accounts",
+     "Customer Accounting",
+     "Vendor Accounting"
+    ]
+   },
+   "locTab": "Location",
+   "conTab": "Contact (User)",
+   "productForm": {
+    "value": "MD-PRD-1",
+    "name": "MD Product One"
+   }
+  },
+  "complete": {
+   "openAttempts": 0,
+   "buttons": [
+    "CO:Complete",
+    "PR:Prepare",
+    "VO:Void"
+   ],
+   "postedBefore": "Not Posted",
+   "docAction": "§MODEL-DOCACTION table=c_invoice id=-48 action=CO ok=true status=CO ops=19 tables={\"ad_wf_process:CREATE\":1,\"ad_wf_activity:CREATE\":3,\"ad_wf_eventaudit:CREATE\":3,\"c_invoice:UPDATE\":1,\"c_bpartner:UPDATE\":1,\"ad_user:UPDATE\":1,\"c_invoiceline:UPDATE\":2,\"c_invoicetax:UPDATE\":1,\"fact_acct:CREATE\":6}",
+   "post": "§MODEL-POST table=c_invoice id=-48 posted=Y facts=6",
+   "dbAfterComplete": {
+    "posted": "Y",
+    "docstatus": "CO",
+    "processed": "Y"
+   },
+   "afterRefresh1": "Posted",
+   "viewAfterRefresh": {
+    "formVisible": true,
+    "lookupVisible": 0,
+    "status": "Sales Invoice and Credit/Debit Note › Invoice  ·  Record 1 of 1"
+   },
+   "postedAfterRefresh": "Posted",
+   "dbAfterRefresh": {
+    "posted": "Y",
+    "docstatus": "CO",
+    "processed": "Y"
+   },
+   "refreshMismatch": false,
+   "posted": {
+    "lines": [
+     [
+      "41000 · Trade Revenue",
+      "0.00",
+      "20.00"
+     ],
+     [
+      "41000 · Trade Revenue",
+      "0.00",
+      "10.00"
+     ],
+     [
+      "12110 · Accounts Receivable - Trade",
+      "30.00",
+      "0.00"
+     ]
+    ],
+    "log": "§POSTED-FACTS table=C_Invoice rec=-48 schema=101 lines=3 schemas=2 dr=30 cr=30 balanced=true selector=101,200000 of=6 all=200000:3:25.5:25.5,101:3:30:30",
+    "balancedWord": true
+   }
+  },
+  "refusals": {
+   "duplicate": {
+    "say": "§DOOR-DROP-SAY file=\"invoice_again.xlsx\" state=refused text=\"Not filed: document number DROP-0001 already exists for this business partner and document type.\"",
+    "unchanged": true,
+    "groups": 0
+   },
+   "nomarks": {
+    "say": "§DOOR-DROP-SAY file=\"plain.xlsx\" state=refused text=\"This file is not marked for the ERP yet.\"",
+    "unchanged": true,
+    "groups": 0
+   },
+   "orgStar": {
+    "orgId": 0,
+    "say": "§DOOR-DROP-SAY file=\"invoice_org_star.xlsx\" state=refused text=\"Choose an organisation at login: a document cannot be filed under *.\"",
+    "unchanged": true,
+    "groups": 0
+   }
+  },
+  "zoomLog": [
+   {
+    "label": "c_bpartner",
+    "attempt": 1,
+    "ok": true,
+    "lookup": 0,
+    "formVisible": true,
+    "status": "Business Partner › Business Partner  ·  Record 1 of 1"
+   },
+   {
+    "label": "m_product",
+    "attempt": 1,
+    "ok": true,
+    "lookup": 0,
+    "formVisible": true,
+    "status": "Product › Product  ·  Record 1 of 1"
+   },
+   {
+    "label": "c_invoice",
+    "attempt": 1,
+    "ok": true,
+    "lookup": 0,
+    "formVisible": true,
+    "status": "Sales Invoice and Credit/Debit Note › Invoice  ·  Record 1 of 1"
+   }
+  ],
+  "invoiceWindow": 167,
+  "invoiceTabs": [
+   "Invoice",
+   "Invoice Line",
+   "Invoice Tax",
+   "Payment Schedule",
+   "Allocation"
+  ],
+  "u0": 0,
+  "u1": 1,
+  "u2": 2,
+  "u3": 1,
+  "entries": 6,
+  "nProducts": 2,
+  "errors": []
+ },
+ "liveEqMainEnd": {
+  "files": {},
+  "differ": [],
+  "minifiedMarkers": {
+   "door_drop": true,
+   "erp_page": true
+  },
+  "at": "2026-11-28T19:04:51.736Z",
+  "overlayHash": "86a6e1a7/2e9d4156"
+ }
+}

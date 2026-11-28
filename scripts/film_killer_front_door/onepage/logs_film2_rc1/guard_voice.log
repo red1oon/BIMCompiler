@@ -1,0 +1,26 @@
+§GUARD OK   beat=e1 d.f2LoginHq=true expect=true spoken="hq organisation"
+§GUARD OK   beat=e1 f2.u0=0 expect=0 spoken="zero"
+§GUARD OK   beat=e2 d.f2FileMarked=true expect=true spoken="marked"
+§GUARD OK   beat=e3 d.f2DraftOne=true expect=true spoken="one draft"
+§GUARD OK   beat=e3 d.f2Attached=true expect=true spoken="attached"
+§GUARD OK   beat=e3 f2.u1=1 expect=1 spoken="one"
+§GUARD OK   beat=e4a d.f2AskOk=true expect=true spoken="it asks"
+§GUARD OK   beat=e4a d.f2CancelNothing=true expect=true spoken="writes nothing"
+§GUARD OK   beat=e4b d.f2Created=true expect=true spoken="partner"
+§GUARD OK   beat=e4b f2.nProducts=2 expect=2 spoken="two"
+§GUARD OK   beat=e4b d.f2DraftOnPartner=true expect=true spoken="draft"
+§GUARD OK   beat=e5 d.f2Completed=true expect=true spoken="complete"
+§GUARD OK   beat=e5 d.f2Balanced=true expect=true spoken="entries"
+§GUARD OK   beat=e5 f2.u3=1 expect=1 spoken="one"
+§GUARD OK   beat=e5 d.f2RefreshPosted=true expect=true spoken="says posted"
+§GUARD OK   beat=e5 d.f2Balanced=true expect=true spoken="debit equals credit"
+§GUARD OK   beat=e6 d.f2Refusals=true expect=true spoken="plain words"
+§GUARD digits in the voice (numbers are spelled in words): none
+§GUARD proof talk or first/novel/unique: none
+§GUARD not-said N (a network or security claim, another product, Excel, many users / speed claims / compliance, price or licence detail, a real phone): none
+§GUARD "uploaded" spoken in: none ; measured over the PDF-page sessions: non-GET=0, external=0, page errors=0
+§GUARD network claim only over the PDF-page sessions (non-GET 0, external 0); the ERP pages are not claimed (other-host requests there: 0)
+§GUARD offline claim spoken in: none ; §FILM_OFFLINE reloadOk=undefined openOk=undefined editOk=undefined requestsWhileOffline=undefined failedWhileOffline=undefined serviceWorkerActive=undefined
+§GUARD closing line is the owner's, verbatim: yes
+§GUARD_CONTROL planted number 7777.77 is REJECTED (the guard can fail)
+§GUARD_VERDICT voice PASS facts=18 bad=0

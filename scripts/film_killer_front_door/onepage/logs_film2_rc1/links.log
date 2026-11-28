@@ -1,0 +1,4 @@
+§FILM_LINK id=erp url=https://red1oon.github.io/bim-ootb/erp/idempiere.html http=200 SHOWN
+§FILM_LINK id=pdf url=https://red1oon.github.io/bim-ootb/pdf/ http=200 SHOWN
+§FILM_LINK id=install url=https://github.com/red1oon/bim-ootb/blob/main/pdf/README.md http=200 SHOWN
+§FILM_LINK_VERDICT PASS shown=3 dropped=0
