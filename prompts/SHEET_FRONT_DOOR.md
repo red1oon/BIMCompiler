@@ -1,151 +1,125 @@
 # ⚠ DO NOT REMOVE — SHEET FRONT DOOR ('resume killer'): the user's own PDF or spreadsheet is the way in to the ERP
-# Scope: three browser pages (PDF one-page editor, Sheet history, File it) + thin Excel/WPS menus over ONE engine: read, check, edit, remember, and — when the user
-# chooses — file REAL iDempiere documents. Spec first (a numbered section here BEFORE code), witness first, EXTRACT ONLY.
+# Scope: TWO products that meet through a FILE - (1) the PDF handler (one browser page: read, check, edit in place, remember; with Sheet history beside it) and
+# (2) the ERP drop-in (a qualified PDF / spreadsheet dragged onto the Kernel ERP becomes a DRAFT iDempiere document by legacy's own rules). The File it page and
+# the menus' File it action are being retired. Spec first (a numbered section here BEFORE code), witness first, EXTRACT ONLY.
 # READ THE LOG after every run (§-tagged lines); the exit code is not evidence.
-# Code: bim-ootb `pdf/`, `erp/sheet_door.js`, `erp/sheet_history.js`, `erp/sheet_addin/`. This file: the resume block, then dated spec + results sections.
+# Code: bim-ootb `pdf/`, `erp/overlay/door_drop.js`, `erp/sheet_door.js`, `erp/sheet_history.js`, `erp/sheet_addin/`. This file: the resume block, then dated spec + results sections.
 
-## ▶▶ RESUME HERE — call sign **'resume killer'** (consolidated 2026-11-28; read this block, then the section it points to)
+## ▶▶ RESUME HERE — call sign **'resume killer'** (consolidated 2026-11-29 at the session close; read this block, then the sections it names)
 
-### ✅ The review the owner asked for (2026-11-28) is DONE for the editor and the pages: §20
-**Read §20.1 (the table of findings) and §20.7 (results).** A cold read of the 2026-11-28 code, three readers, every finding reproduced before it was believed.
-Fixed and LIVE (bim-ootb #3509 `a16077a4`, live run `§EDSHEET-VERDICT PASS judged=55 failed=0`): hidden scan text was editable unseen; a glyph a subset font lacks was
-written at width 0; a page offered runs the writer refused; every edit re-read every page (1.3 s at 600 pages); undo memory had no limit; two opens that overlap
-mixed two files; a turned phone drew every page; a text edit outside the table made Sheet history list 37 changes nobody made; a drag off the page broke the next drag.
-**The report engine (§20.6) is fixed and LIVE too (§20.8): bim-compiler #1386, bim-ootb #3510** - a number too wide for its column printed as a different,
-smaller number (now `####`); the font was parsed again for every cell (1,800 cells: 7,300 ms -> 150 ms); no page break (now cut at rows, 14,400 pt a page);
-text in a script with no font vanished silently (now counted and said on the pill).
-**Delegation (owner, 2026-11-28, verbatim: "tell it to assign well scoped Sonnet agents if needed to do easier tasks"):** the Fable session keeps the judgment —
-the review, the design calls, the specs — and hands EASIER, well-scoped work to **Sonnet** agents (Agent tool, `model: sonnet`). One bounded task per agent, its own
-`/tmp/wt-*` worktree, the spec section to read named in the brief, the rules of "How to run things" restated (a fresh agent has no memory), and the coordinator
-re-runs the agent's witness itself before believing its report.
-### ▶ FIRST for the next session (owner, 2026-11-29, verbatim: "wrap up resume in new session - ask new session to review if our vision of drop PDF/Excel into Kernel ERP to trigger new doc is OK")
-**A review of the VISION, cold, before more is built on it.** Read §27 (no scaffolding: the user sees the PDF sheet or the iDempiere model), §29.1 (the PDF page
-SAVES a qualified file; the ERP takes a DRAGGED file and makes a DRAFT in the standard window; the File it page and the menus' File it action are to be
-deleted), §29.6 (sanitized twice; missing partner / products created at the drop after an OK, by legacy's own imports), §25 (ERP drafted / ERP posted; Unlock =
-void), §29.9 (prior art: Odoo, Business Central, Factur-X, zonal OCR) and §29.10-29.11 (what is live, what legacy overruled, what the review film found).
-Questions to answer, each with a reason and where it bites: is "a file dropped on the ERP triggers a new document" SOUND against the two laws (the ERP stays
-the legacy twin, L&F included; ONE generic AD engine, no per-window code) - the drop is an overlay, but it creates master data and documents; is the engine's
-invoice-only shape (§29.4) a dead end for "any window with a template", and is legacy's own AD_ImpFormat the generic form to build on instead; is a format of
-our own for the marks right, or should a qualified PDF simply BE Factur-X (§29.9); what does the user lose when the File it page and the signed ledger line
-go; is master data created from a file's spelling acceptable with only an OK (the "use existing" choice is not built); what happens with two people, two
-devices, the same file (the ERP is the authority - is that enough); what is NOT yet proven (a real drag from a file manager; the legacy comparison D12L).
-Give a verdict - sound / sound with changes / rethink - and the changes, as a numbered section here, BEFORE taking the next slice.
-**State of the work that was in flight, at the close (2026-11-29; both agents wrapped up, nothing is running):**
-- **§31 the window-host fix is a WIP DRAFT, NOT merged: bim-ootb PR #3544** (branch `fix/erp-zoom-reopen`, `erp/idempiere.html` +34 −28: the first-open decision used once, the Find
-  panel owned by its window, the zoom filter kept per window; new `erp/tests/witness_zoom_reopen.js`). Latest X of N (N = 178 windows where a zoom lands on a row):
-  claim i Find 161 -> 178 of 178, record kept 62 -> 178 of 178; claim ii about half swept (84 of 84 after); ii-owned / iii / iv on a 9-window sample only; mutants NOT run;
-  bump, the CI steps, the regression set NOT run. First for whoever takes it (the PR body and its top lines say the commands): rebase on main, fix the witness's stale
-  form-id artefact on windows 128 / 162 / 223, resume the sweep (`ZOOMREOPEN_RESUME=1`), then bump, CI steps, regressions, mutants; re-run it yourself before `gh pr ready`.
-  One design point to judge: a menu click on an already-open zoomed window now keeps its zoom; legacy would open a second, unfiltered window.
-- **The films with "ERP" spoken as letters are DONE and merged (bim-compiler #1436):** `~/Videos/PDF_and_Excel_are_killer_apps_INTO_THE_ERP_FILM2_EN_rc2.mp4` (1:57) and
-  `~/Videos/PDF_and_Excel_are_killer_apps_ONE_PAGE_FILM1_EN_rc3.mp4` (2:03). The voice is fed "E. R. P." (three voiced bursts against two for the slurred word; +0.41 s on the
-  closing line), the screen keeps "ERP"; `§VOICE_ERP ... ok=true` in both; TOP check PASS (Film 1 re-framed 5 stills); the install line is on both credentials cards.
-  The coordinator's own blank-sheet scan of both files: 0 (but the deliberate empty browser at 0:04 of Film 1). Film 1's phone timing was taken on a loaded machine.
-- §32 the Donate panel out of the ERP home (owner: "Remove donate page from our Kernel ERP"): SPECCED, NOT started.
-**Live and verified (each has its RESULT section):** §20 the review fixes · §21 number cells · §22 + §26.3 PDF 1.5+ files and two real-file defects · §24 A File it
-stops at a draft · §28 no blank flash · §29.7 a tagged workbook dropped on the ERP -> draft + attachment · §29.10 master data at the drop after an OK ·
-§30.4 totals follow an edit · the guide lightbulb and bim-ootb `pdf/README.md` (run it on localhost, proven). Films in ~/Videos: FILM1 rc3 (PDF handler alone), FILM2 rc2
-(into the ERP, review cut).
-**Build order after the vision review:** 3 PDF marks + "mark my invoice" (a new partner needs a COUNTRY in the file, §29.10; weigh Factur-X first) -> 4 the ERP
-reads a dropped PDF (then FILM 2 is re-shot with a PDF) -> 5 same file again / update / completed -> 6 unqualified opens /pdf -> 7 deletion (File it page, the
-hand-over, the menus' File it action; give the sample invoice another home first - the README points at that page).
-**The lever on real files (measured, §26.2, §30.4):** the reader judges 6 of 48 real tables "adds up"; turned pages lock 19 of 128 PDFs. Widening the reader
-(§30.3: running balance, quantity x price, subtotal-tax-total) and turned pages reach more real documents than any new editor feature.
-**Decided by the owner (2026-11-29, verbatim: "I think need not have legacy check because prior we are sure our Kernel ERP docs are parity with legacy"):** the
-comparison of the new partner / product rows against a running legacy (§29.10 D12L) is NOT required; no WebService type is added on the pilot. D12L stays
-printed as not judged (never PASS) and the source citations stand in.
-**Waiting on the owner:** §25 Unlock with the network off: wait, or free with a void pending (coordinator: wait) · §26.5 (2)-(5) for the Request · the films' cover
-lines. **From the review film, not yet looked at (§29.11):** the invoice line grid wider than its window; the attachment size shown vs stored; the login
-card defaulting to organisation *. **Latent (§31.1):** two copies of "which accounting schemas does this client have".
-**How this lane was run, for the next coordinator:** one bounded slice per Sonnet agent, spec section first, the coordinator re-runs every witness itself
-before a merge; bim-ootb's bot auto-merges any green NON-draft PR, so builders open DRAFT PRs; a builder's brief must say "run every step of the CI
-fast-checks job locally"; made fixtures passed twice while REAL PDFs broke the engine - measure on the PDFs of this machine by COUNT only, baseline pinned to
-a commit; a film agent dies of a full context after about five builds - start a fresh one with a handover.
-**Left open by the review (each small, none started):** ⛔ the report takes the LOWEST client id - can the live page's database hold more than one tenant? (§20.6);
-the `_door_text` tab is visible in the .xlsx (hiding it = the Sheet-history reader, three hosts); the undo limit (128 MB) is chosen, not measured on a phone;
-the link row / download helper / 760 px breakpoint are each written 3-4 times; `witness_pdf_mobile.js` rests three gates on the one multi-page corpus file;
-four "plausible, not reproduced" items at the end of §20.5.
+### What this lane is now (the shape changed on 2026-11-28/29 - §27, §29)
+**Two products that meet through a FILE.** (1) **The PDF handler** - one page, alone, light (about 260 KB), works with the network off: open a PDF, edit its
+text where it stands, totals follow like a spreadsheet, nothing else in the file is touched, history travels inside the file; it SAVES. (2) **The ERP drop-in** -
+a qualified file DRAGGED onto the Kernel ERP becomes a DRAFT document in the standard iDempiere window, the file attached; a missing partner or product is
+created by legacy's own imports after an OK. The ERP stays the legacy twin and gains no viewer; the drop is an overlay. Owner: *"It only sees PDF sheet or
+iDempiere model"* · *"PDF handler to spin off as a killer on its own with the ERP drop in as another killer method"* · the selling point is *"fast ... light,
+easy, air-gap ops"*, never a novelty claim.
 
-### What this lane is (one paragraph)
-**Start from the user's own file, not from an ERP window.** A PDF report or a spreadsheet the user already has is opened in our browser pages, read, checked
-("does it add up"), edited, given a memory (history inside the file), and — only when the user chooses — filed into the ERP's books. Nothing is uploaded,
-nothing is installed, it runs on a phone. Owner's words: a harmless "Trojan horse" (*"the entry point as simple as their own Excel"*), *"ERP in Excel format,
-without some baggage"*, *"a good back door entry to the ERP when user choses"*; stage 1 is standalone and borrows single ERP pieces (*"sharding of pieces"*).
-Sister files: `prompts/PDF_EDITOR.md` (the PDF side: clean-room rule, KillerPDF's 14 feature groups as the yardstick), `prompts/FILM_KILLER_FRONT_DOOR.md`
-(the film), `prompts/ERP_IDEMPIERE_UX_PARITY.md` §ACCT-VIEWER (the posting view).
+### ▶ FIRST (owner, 2026-11-29, verbatim: "wrap up resume in new session - ask new session to review if our vision of drop PDF/Excel into Kernel ERP to trigger new doc is OK")
+**A cold review of the VISION before more is built on it.** Read §27, §29.1, §29.4, §29.6, §25, §29.9 (prior art), §29.10-29.11. Answer, each with a reason and
+where it bites: is "a file dropped on the ERP triggers a new document" SOUND against the two laws (the ERP = legacy twin, L&F included; ONE generic AD engine,
+no per-window code) - the drop is an overlay, yet it creates master data and documents; is the engine's invoice-only shape (§29.4: `sheet_door.js` hard-codes
+I_Invoice and process 207) a dead end for "any window with a template", and is legacy's own `AD_ImpFormat` / `AD_ImpFormat_Row` the generic form to build on;
+should a qualified PDF simply BE Factur-X (a PDF with the invoice embedded as XML, §29.9) rather than marks of our own; what does the user lose when the
+File it page and the signed ledger line go; is master data created from a file's spelling acceptable with only an OK ("use existing" is not built); two
+people, two devices, the same file - is "the ERP is the authority" enough; what is unproven (a REAL drag from a file manager). Give a verdict - sound / sound
+with changes / rethink - as a numbered section, BEFORE the next slice.
 
-### Where it stands (live on https://red1oon.github.io/bim-ootb/)
-| Page (short address) | Does today | Spec / results |
+### ▶ THEN, small and already decided (owner, 2026-11-29, verbatim: "Just remove it in our actual codebase as Kernel ERP will not carry any request for donation advert")
+**The Donate panel leaves the Kernel ERP home** (§32; NOT started). Found: the row is put in by OUR OWN seed patch - bim-ootb `erp/patches/ad_seed.db.sql:3039`
+(`INSERT OR IGNORE INTO pa_dashboardcontent ... 'Donate' ...`), a file GENERATED by `erp/patches/build_ad_seed_patch.sh` from the legacy database and applied to
+`ad_seed.db` on every load. So: the generator stops carrying that row (state the exclusion and the owner's words in the script), and books already on a user's
+device lose it by one idempotent statement in the same patch; no `if name === 'Donate'` in the home overlay. Witness per §32 (fresh AND existing books; 0
+requests to idempiere.org; W-LOCAL-INSTALL's allowed outside request removed; the README sentence about the Donate panel removed). The films still show the
+panel in one frame - the owner: "it is OK".
+
+### In flight - NOT merged
+**§31 the window-host fix: bim-ootb DRAFT PR #3544, WIP** (branch `fix/erp-zoom-reopen`; `erp/idempiere.html` +34 −28; new `erp/tests/witness_zoom_reopen.js`).
+After a jump to a record, a stray Find panel of an EARLIER window stayed on screen and re-activating a window dropped its filter (26 of 202 windows raise Find;
+130 of 177 change their record set). Latest, N = 178: Find gone 161 -> 178 of 178, record kept 62 -> 178 of 178; the second claim about half swept; menu-open
+behaviour on a 9-window sample only; mutants, bump, the CI steps and the regression set NOT run. The PR body's first lines give the commands: rebase, fix the
+witness's stale form-id artefact (windows 128 / 162 / 223), resume the sweep (`ZOOMREOPEN_RESUME=1`), bump, CI steps, regressions, mutants; re-run it yourself
+before `gh pr ready`. To judge: a menu click on an already-open zoomed window now keeps its zoom; legacy would open a second, unfiltered window.
+
+### Where it stands (live on https://red1oon.github.io/bim-ootb/ ; each line has its RESULT section)
+| Piece | Does today | Sections |
 |---|---|---|
-| **PDF** `/pdf` | view, find, outline, password; Read as sheet with the adds-up check; change a NUMBER in place in the same PDF; history inside the PDF and the .xlsx; a sample report; works offline; on a phone: page 1 in ≤ 2.4 s on 25 real PDFs (2,499 pages: 1.3 s), ≤ 5 pages drawn, the page on screen is the page read | §7, PDF_EDITOR §4.2-4.6, §16, §17 |
-| **Sheet history** `/history` | any .xlsx gets a memory: Stamp, a cell's story, rewind, merge two copies; a sample with 3 stamps | §14, §16 |
-| **File it** `/file-it` | files a marked invoice workbook into the demo books (GardenWorld), hands the workbook back with a signed ledger line; Open in the ERP (Invoice window + posting) | §9, §10, §16 |
-| Excel / WPS menu | built and witnessed on stand-in hosts only; real Excel never run, real WPS menu cannot load here | §8, §11, §13 |
-The three pages link to each other (row PDF · Sheet history · File it). User guide: https://red1oon.github.io/BIMCompiler/PdfPageGuide/ (§15-§16 state).
+| **PDF page** `/pdf` | edit text and numbers on the page; **totals follow an edit** (a total that added up is a formula; exact decimals; one Undo); a wrong total is never repaired; number cells take numbers only; locked text says why in plain words; red "font not same" box; PDF 1.5+ files (cross-reference streams) editable; no blank flash; undo bounded; phone layout; lightbulb -> guide | §18, §20, §21, §22, §26, §28, §30 |
+| **Sheet history** `/history` | any .xlsx gets a memory: stamp, a cell's story, rewind, merge | §14, §16 |
+| **ERP drop** (overlay `erp/overlay/door_drop.js`) | a MARKED WORKBOOK dropped on the ERP -> one draft invoice (In Progress, nothing posted), the standard window, the file attached, "Unprocessed Documents" +1; an OK dialog before a new partner / products are created by legacy's Import Invoice / Import Product; refusals in plain words. **A dropped PDF is not built.** | §29.5, §29.7, §29.8, §29.10 |
+| **File it** `/file-it` + the menus' File it | still live, stops at a draft (§24); **to be DELETED** with the tab hand-over once the drop takes PDFs (about 1,900 lines, §29.4 list) | §24, §29.1 |
+| Guide · README | https://red1oon.github.io/BIMCompiler/PdfPageGuide/ (does NOT yet cover totals-follow or the ERP drop - update it); run-on-localhost README `pdf/README.md`, proven from a clean download | §16, §29.11 |
+| Films (in `~/Videos`, never pushed) | **FILM 1** `PDF_and_Excel_are_killer_apps_ONE_PAGE_FILM1_EN_rc3.mp4` (the PDF handler alone, 2:03) · **FILM 2** `..._INTO_THE_ERP_FILM2_EN_rc2.mp4` (a file dropped into the ERP, 1:57) - owner: "Film is good". Pipeline `scripts/film_killer_front_door/onepage/` with a `FILM=` switch; plan and every RESULT in `prompts/FILM_KILLER_FRONT_DOOR.md` | §28, §29.11 |
 
-### Done at the 2026-11-28 close (both verified by the coordinating session itself, live, logs read) — and what the film still waits for
-1. ✅ **§18 slice A, the one-page editor** — bim-ootb #3500 `4a38ab58`; results §18.4. Re-run by the coordinator on the LIVE page:
-   `§EDSHEET-VERDICT PASS judged=46 failed=0`; locally with mutants `§EDSHEET-MUTANTS killed=7/7`. Edit layer over writable runs (trial balance: 139 writable,
-   46 locked Thai), live totals on the page, closest font + red box (Helvetica for a sans run), undo/redo byte-identical, untouched objects + images byte-identical.
-2. ✅ **§19 the report engine in the live app** — bim-compiler #1375 `614583fe`, bim-ootb #3501 `03f67130` + #3502 `8537a5be`; results §19.1 and the end of
-   `prompts/NINJAEXCEL_TEMPLATE_ENGINE.md` (now on master). Re-run by the coordinator LIVE: `§NINJAPDF-VERDICT PASS N1..N3,N5,N6=PASS judged=21 failed=0`
-   (N4 = the lane's `run_all.sh`, local only: the builder reports 54 gates ok). The ERP's "Excel Report" pill prints the trial balance as a PDF that reads back
-   144/144 and adds up; Thai SARA AM right (`จำนวนเอกสาร`); that PDF edits on the one page; PDFKit + 6 fonts in `common/pdfwriter/` (slice B will reuse them).
-3. **FILM v2 "ONE PAGE"** (`FILM_KILLER_FRONT_DOOR.md`, last section): prerequisites (1) ✅ (2) ✅; **(3) the guide is NOT yet updated** for the one-page editor and
-   the ERP report print — do that, then shoot. Old Parts 1-3 are scrubbed.
-**Biggest next levers found today (numbers in §18.4):** only 9 of the owner's 24 openable PDFs have writable text on page 1, decided by FILE STRUCTURE — 8
-cross-reference streams (PDF 1.5+), 1 encrypted, 4 turned pages, 1 text in a form XObject, 1 scan. Cross-reference-stream support is the single largest unlock.
-Thai stays locked until an embedded font (slice B, the PDFKit fonts are in place). Layer covers page 1 only; drag-sum is mouse-only; Times/Courier/bold/italic
-substitution coded, not witnessed; prose edits (outside tables) sit in `_door_text`, which the open-time binding check skips. bim-compiler branch `ninja-xtab2`
-is fully contained in master (deletable by its lane's owner rule). Overlay report files are not precached (offline report run not claimed).
+### Build order after the vision review (each: spec section first, one bounded slice, witness, live check)
+1. Donate panel out (above). 2. Finish §31 from its draft. 3. **PDF marks + "mark my invoice"** on the PDF page (marks are page BOXES with a date format and
+decimal style; a new partner needs a COUNTRY in the file, §29.10; decide Factur-X first, §29.9). 4. **The ERP reads a dropped PDF** (then FILM 2 is re-shot with
+a PDF). 5. Same file again / an edited copy -> update / a completed document refused (the file's identity = the first hash of its history, on the attachment).
+6. An unqualified file opens `/pdf` (needs same-origin storage; a popup from a drop may be blocked - untested). 7. Deletion: the File it page, the hand-over,
+the menus' File it action; give the sample invoice another home first (`pdf/README.md` points at that page and its witness will fail when it goes).
+**The lever on REAL files (measured by count on the PDFs of this machine, §26.2, §30.4):** the reader judges only 6 of 48 real tables "adds up", and turned pages
+lock 19 of 128 PDFs. Widening the reader (§30.3: running balance, quantity × price, subtotal-tax-total, group subtotals) and writing turned pages reach more
+real documents than any new editor feature. After those: the designer overlay (§23: move a picture, shift a page, move a column, sequence numbers on insert).
 
-### Owner rulings that still bind (dated, verbatim where short)
-- Two stages: standalone first, the ERP when the user chooses (2026-11-27). History belongs in the file (*"has to be in the file anyway"*).
-- The films delivered the idea; focus on usability (2026-11-28). Old films scrubbed; ONE new film, own-file first, the ERP closes the loop (2026-11-28).
-- One page, edit where understood, keep the original around it; substitute the closest font with a red "font not same" box and Ctrl-Z rather than lock (2026-11-28).
-- Novelty: the general idea is NOT new (Word PDF Reflow since 2013; Acrobat edits text without touching images and warns on font substitution). Say "may be new
-  as a combination" only; **no novelty claim until a prior-art search is done** (§18.1, item P8 below).
-- Privacy: the owner's PDFs on this machine are measured by number only; no name, path or content in any commit, log, PR, film or card (§17).
-- Clean-room: never read KillerPDF's (GPLv3) source.
+### Owner rulings that bind (dated, verbatim where short)
+- Two stages: standalone first, the ERP when the user chooses (2026-11-27). History belongs in the file. Clean-room: never read KillerPDF's (GPLv3) source.
+- One page, edit where understood, keep the original around it; a missing glyph takes the closest font with a red "font not same" box and Ctrl-Z (2026-11-28).
+- **No novelty claim** until a prior-art search is done; a first look is §29.9 (drop-to-draft, Factur-X and zonal OCR all exist). Sell fast / light / easy / offline.
+- **Totals behave like Excel** (2026-11-28, §30): *"it is intelligent in predicting and knowing what formulas are behind"*.
+- **File it stops at a draft** (2026-11-28): what comes through the door is an unposted source document, by the same rules as a user in the window.
+- **No scaffolding** (2026-11-28, §27): the PDF page is the door; a qualified file may be dropped on the ERP and becomes our UI shape at once; otherwise the
+  ERP opens `/pdf` to sanitize it; *"save instead of file it. Then in iDempiere just drag the file into it"*. The menus' File it action goes too.
+- **Master data on the fly, after a dialog** (2026-11-28, §29.6). **The legacy comparison for it is NOT required** (2026-11-29: *"need not have legacy check
+  because prior we are sure our Kernel ERP docs are parity with legacy"*) - it stays printed as not judged, never PASS.
+- **The file knows its ERP state: 'ERP drafted', 'ERP posted'; Unlock = the ERP voids the linked document**, started from the ERP or from the file after the
+  notice "Unlock will mark document as void" (§25). Not specced.
+- **No Donate advert in the Kernel ERP** (2026-11-29). **Films:** two films; "ERP" is spoken as its letters; no still may crop through a line at its top edge;
+  the lightbulb need not be shown; the install line sits below the prior-art credentials on the last card.
+- Privacy: the owner's PDFs on this machine are measured by NUMBER only; no name, path or content in any commit, log, PR, film or card (§17).
 
-### Pending, in the order a user meets it (WORK-TO-ZERO; mark `✅ DONE (witness)` or `⛔ BLOCKED: <question>`; `OL-n` = the 2026-11-28 list number it replaces)
-- **P1 File it files only the sample** — marking one's own invoice layout (S7 "Mark my invoice", §4) is not built. First wall a real user hits. (§16.4-1)
-- **P2 The reader judges few outside layouts** — of 16 table PDFs on this machine: 2 add up, 3 "do NOT add up" (two look like misreads), 9 not judged. Widen it on
-  real statements/reports: running-balance column, tables over several pages, ruling lines as grid evidence. The users' top wish (§17.5). (OL-21)
-- **P3 Free organise and sign** — merge / split / reorder / fill / sign without a paywall: high demand, cheap with pdf-lib (PDF_EDITOR P1/P2). (§17.5)
-- **P4 File it weight and offline** — 11.3 MB first visit; no offline reload (no service worker over `erp/sheet_addin/`); never on a real phone. (OL-29, OL-19)
-- **P5 Open file across pages** — owner's call: it keeps a copy in browser storage (§15.2-3).
-- **P6 Real applications** — real Excel never run (needs a machine or Excel on the web) (OL-15); a WPS build that loads add-ins (OL-16); LibreOffice Calc not
-  installed (OL-18); viewers beyond poppler and pdf.js (OL-20).
-- **P7 Plain words** — font names in edit messages; File it's engine still says "_door_tags" (§16.4-5).
-- **P8 Prior-art search** for the front door / one-page editor (OL-24; §18.1) before any film card or page says "new".
-- **P9 Correctness under the hood** — entry time outside the hash (OL-9); one verifier, not kernel + SheetHistory (OL-10); merge base (OL-11); noisy formula results
-  from writers that store none (OL-12); `_door_break` stamped as cleared (OL-13); emoji in an inline string (OL-14).
-- **P10 ERP side** — Account Viewer parity gaps (OL-25); two workbooks into one set of books refused (OL-26); signing / removed history / same-origin hand-over
-  (OL-27); demo books only (OL-28); the outside request to idempiere.org (OL-30); red ERP witnesses never triaged (OL-31); one shared SHA-256 (OL-32).
-- **P11 CI** — none of this lane's witnesses run in CI; node ones first (OL-33). **P12** history-page grid limits and styles (OL-34). **P13** PDF write-back
-  limits: missing digit in a subset, one-byte fonts, xref streams, forms (OL-23) — largely absorbed by §18. **P14** WPS writes the OS user name into files:
-  told in the guide ✅; never commit such files (OL-17).
-- **Docs deploy trap:** a fresh checkout lacks git-ignored `docs/glassbowl_data.db` (live on the site) and the seatbelt aborts: restore it with
-  `git show origin/gh-pages:glassbowl_data.db > docs/glassbowl_data.db` first; a permanent home for it is still undecided.
+### Open
+- **With the owner:** §25 Unlock with the network off - wait, or free with a void pending (coordinator: wait) · §26.5 (2)-(5) for a Request on the draft
+  (type, next-action date, close on Complete, port the Calendar) · the films' cover lines ("ONE PAGE / Editable where text is." · "INTO THE ERP / Drag the file in.").
+- **Seen, not looked at (§29.11):** the invoice line grid wider than its window; the attachment size shown vs stored; the login card defaulting to
+  organisation `*` (a drop is then refused first). **Latent (§31.1):** two copies of "which accounting schemas does this client have" (`model_post.js` lacks
+  two of legacy's conditions). A followed total may show a red font box when its bold subset lacks a digit (§30.4; kept: hiding a font change is worse).
+- **Not understood:** one real hybrid PDF is refused ("object stream 2652 is missing", §26.3); U6 fails on two real multi-page files in `witness_pdf_mobile.js`
+  with a list ("page 3 on screen, Read as sheet read page 2"); the Thai title of the sample report draws clipped at its top.
+- **Older pending list, still true where not replaced above (OL-n = the 2026-11-28 morning list):** P3 free organise and sign (merge / split / fill, pdf-lib);
+  P4 File it weight and offline (moot when the page is deleted; the ERP's own offline install remains); P5 an open file across pages; P6 real Excel never run, a
+  WPS build that loads add-ins, LibreOffice; P8 the full prior-art search; P9 history internals (entry time outside the hash, one verifier, merge base, noisy
+  formula results, `_door_break`, emoji); P10 ERP side (Account Viewer parity gaps, two workbooks into one set of books, demo books only); P11 none of this
+  lane's witnesses runs in CI; P12 history-page grid limits; P14 WPS writes the OS user name into files.
 
-### How to run things
-- Witnesses (bim-ootb, from a `/tmp/wt-*` worktree off `origin/main`, never the shared checkout; deps by git-ignored symlinks
-  `ln -sfn ~/bim-ootb/node_modules node_modules; ln -sfn ~/bim-ootb/tests/node_modules tests/node_modules`; puppeteer from `~/bim-compiler/node_modules`):
-  node: `pdf/tests/witness_sheet_reader.js` (`SREAD_MUTANTS=1`), `witness_pdfed_p0.js`, `witness_pdf_write.js`, `witness_pdf_history.js`;
-  `erp/tests/witness_sheet_door.js`, `witness_sheet_history.js`, `witness_sheet_addin.js`, `witness_sheet_wps.js`, `witness_door_urls.js`.
-  Browser (`env -u DBUS_SESSION_BUS_ADDRESS node <file>`, headless): `pdf/tests/witness_pdfed_page.js`, `witness_pdf_write_page.js`, `witness_pdf_history_page.js`,
-  `witness_pdf_mobile.js` (`PDFM_LIST=<file>` for local PDFs, `PDFM_URL=` for the live page), `erp/tests/witness_file_it.js`, `witness_door_erp*.js`,
-  `witness_history_page.js`, `witness_acct_viewer.js`, `witness_sheet_wps_page.js`, `witness_sheet_wps_real.js` (real WPS under Xvfb),
-  `witness_killer_usability.js` (`USE_URL=` live), `witness_door_urls_page.js` (`DOORURL_URL=` live). Read the log, not the exit code.
-- Changed `erp/` JS needs `node scripts/bump.js <file> --write` (runs the legacy-parity gate first, ~10 min; run it in the background) and
-  `node scripts/gen_manifest.js --check` PASS. `pdf/` is network-first (no version to bump).
-- Independent PDF readers here: poppler (`pdfinfo`, `pdftotext -raw` — default mode drops accounting dashes, `pdfdetach`, `pdftoppm`), ghostscript, pdfminer.
-  WPS is a snap (`/snap/bin/wps-office.et`), fixtures under `$HOME`; LibreOffice Calc is not installed.
-- Live: `https://red1oon.github.io/bim-ootb/pdf/` · `/history/` · `/file-it/` · WPS add-in base `/erp/sheet_addin/wps/` · Excel manifest
-  `/erp/sheet_addin/manifest.xml` · guide `https://red1oon.github.io/BIMCompiler/PdfPageGuide/`. Docs publish only with `scripts/safe_gh_deploy.sh`.
-- Way of working (owner: *"Use agents to speed up work"*): one bounded slice per agent, own worktree, spec appended as its own numbered section here BEFORE
-  code, results under it; the owner's PDFs only through `PDFM_LIST`. The full 34-item list of 2026-11-28 morning is in git history of this file (before PR "consolidate").
+### How this lane is run (what the two sessions learned - keep doing it)
+- **Fable keeps the judgment** (review, design, the spec section); **Sonnet agents build** one bounded slice each (owner: "assign well scoped Sonnet agents").
+  Spec section here BEFORE code; results under it; the coordinator RE-RUNS every witness itself (local, then the LIVE site) before a merge.
+- **bim-ootb's bot auto-merges any green NON-draft PR**: builders open DRAFT PRs (`gh pr create --draft`), the coordinator marks them ready. bim-compiler has no
+  auto-merge: `gh pr merge --squash`.
+- A builder's brief must say: **run every step of the CI `fast-checks` job locally** (`.github/workflows/ci.yml`; the manifest round-trip runs as
+  `node scripts/tests/witness_manifest_roundtrip.js --skip-c7 --skip-c9`); changed `erp/` runtime JS needs `node scripts/bump.js --changed --write` (a parity gate
+  runs first) and `node scripts/gen_manifest.js --check`; `pdf/` is network-first (no bump). Worktrees: one per agent under `/tmp/wt-*`, deps by symlink
+  (`ln -sfn ~/bim-ootb/node_modules node_modules; ln -sfn ~/bim-ootb/tests/node_modules tests/node_modules`; puppeteer in `~/bim-compiler/node_modules`), browser
+  runs headless with `env -u DBUS_SESSION_BUS_ADDRESS`, never `git worktree remove --force`.
+- **Made fixtures lie; real files do not.** Twice a green witness shipped a defect only REAL PDFs showed (a hybrid file written without its header; word gaps
+  closing up). Before trusting an engine change: run it over the PDFs on this machine by COUNT only (the baseline engine pinned to a COMMIT, not `origin/main`),
+  edit one thing per newly reachable file, and read the result with poppler and ghostscript (the probes are in the session scratchpad; rebuild them from §26.2).
+- **A witness must be able to fail for the thing it names**: a guard needs a check timed to the await it protects (§20.7); "the form is there" is true under
+  a stray panel (§31); a verdict with a not-judged claim says so (PASS-PARTIAL / INCONCLUSIVE). Mutants in child runs; a crash is not a kill.
+- **Films:** the same `onepage/` pipeline; checks INK (a page still holds ink), BANNER, LIT, WIN (an ERP still holds its record), TOP, Z, T, K2, keys, links,
+  credits, the white-sheet scan, `LIVE_EQ_MAIN` at both ends, `§VOICE_ERP`. The coordinator scans the finished file for blank sheets and looks at two frames.
+  A film agent dies of a full context after about five builds: start a fresh one with a handover naming the worktree. Never kill by pattern.
+- **Witness commands** (bim-ootb worktree): node `pdf/tests/witness_pdf_write.js` (`PDFWR_MUTANTS=1`), `witness_sheet_reader.js`, `witness_pdfed_p0.js`,
+  `witness_pdf_history.js`, `witness_local_install.js`; browser `pdf/tests/witness_edit_sheet.js` (`EDSHEET_MUTANTS=1`, `EDSHEET_URL=<live>`),
+  `witness_pdfed_page.js`, `witness_pdf_write_page.js`, `witness_pdf_history_page.js`, `witness_pdf_mobile.js` (`PDFM_LIST=<file>` for local PDFs, numbers only);
+  `erp/tests/witness_door_drop.js` (`DOORDROP_MUTANTS=1`, `DOORDROP_BASE=<live>`), `witness_sheet_door.js`, `witness_import_invoice.js`, `witness_file_it.js`,
+  `witness_door_erp.js`, `witness_killer_usability.js`, `witness_acct_viewer.js`, `witness_ninja_pdf.js`. Read the log, not the exit code.
+- Docs publish only with `scripts/safe_gh_deploy.sh` (a fresh checkout first needs `git show origin/gh-pages:glassbowl_data.db > docs/glassbowl_data.db`).
+  Independent PDF readers here: poppler (`pdftotext -raw`), ghostscript; no tool here writes PDF 1.5 files (the witness has its own converter).
+- **Section map:** §0-§19 the first build (door engine, history, reader, menus, pages, phone, one-page editor, report engine) · §20 the code review · §21
+  number cells · §22 + §26 PDF 1.5+ and real files · §23 / §25 / §27 owner direction · §24 File it at a draft · §28 no blank flash · §29 the ERP drop (29.4
+  what the read found, 29.5 / 29.8 build specs, 29.7 / 29.10 results, 29.9 prior art, 29.11 the review film's findings) · §30 totals follow (30.3 the other
+  formulas) · §31 the window host · §32 Donate.
 
 ## 0. Why (owner, 2026-11-27)
 The owner wants a harmless "Trojan horse": users start from what they already use, their own Excel or PDF, with a simple
