@@ -3,6 +3,7 @@
 # Usage: OOTB=<bim-ootb worktree at origin/main> LOGD=<dir> ./witnesses.sh        (headless, CPU only, DBUS unset, no paid call)
 set -u; OOTB=${OOTB:?set OOTB}; LOGD=${LOGD:?set LOGD}; mkdir -p $LOGD; cd $OOTB
 LIVE=https://red1oon.github.io/bim-ootb/
+if [ "${FILM:-}" = 2 ]; then env -u DBUS_SESSION_BUS_ADDRESS DOORDROP_BASE=$LIVE node erp/tests/witness_door_drop.js > $LOGD/w_doordrop_live.log 2>&1; echo "§WITNESSES_DONE" > $LOGD/w_done.flag; exit 0; fi
 env -u DBUS_SESSION_BUS_ADDRESS EDSHEET_URL=${LIVE}pdf/ node pdf/tests/witness_edit_sheet.js > $LOGD/w_edsheet_live.log 2>&1
 [ "${FILM:-}" = 1 ] || env -u DBUS_SESSION_BUS_ADDRESS NINJAPDF_LIVE=$LIVE node erp/tests/witness_ninja_pdf.js > $LOGD/w_ninjapdf_live.log 2>&1
 env -u DBUS_SESSION_BUS_ADDRESS PDFM_URL=${LIVE}pdf/ node pdf/tests/witness_pdf_mobile.js > $LOGD/w_pdfm_live.log 2>&1

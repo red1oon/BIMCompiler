@@ -12,7 +12,7 @@ exports.words = words; exports.secs = secs;
 const upload = d.noUpload ? ' Nothing is uploaded.' : '';
 // FILM=1 selects FILM 1 (the PDF handler alone: no ERP beats, no chapter card); unset = the combined film of rc1/rc2. Film 2 will add its own list here.
 const FILM = process.env.FILM || 'all', erp = (fn) => FILM === '1' ? null : fn();
-exports.beats = [
+const film1 = () => [
   { id: 'cover', hold: 4.0 },
   { id: 'b1', text: 'F: I open the page, and choose a report. | M: It is a table of ' + words(d.cells) + ' cells, and the totals add up.' + upload,
     says: [['d.cells', String(d.cells), words(d.cells)], ['d.addsUp', 'true', 'totals add up']].concat(d.noUpload ? [['d.noUpload', 'true', 'nothing is uploaded']] : []) },
@@ -33,4 +33,20 @@ exports.beats = [
   { id: 'close', text: 'M: ERP is now a utility, no longer a luxury. It is granted free.', says: [] },   // the owner's line, verbatim
   { id: 'prior', hold: 5.5 }   // the final silent "Prior art / credentials" card; its lines come from out/credits.json (credits.js)
 ].filter(Boolean);
+
+// FILM 2 (a file dragged into the ERP: a REVIEW cut for the owner, exactly what is live): numbers spelled in words from the build's own facts (d2.*); no novelty word in the voice (the page's own dialog words are quoted on screen only)
+const f2 = F.f2 || {};
+const film2 = () => [
+  { id: 'cover', hold: 4.0 },
+  { id: 'e1', text: 'F: Where are we? | M: The ERP, logged in as the demo administrator, under the HQ organisation. Unprocessed documents: ' + words(f2.u0) + '.', says: [['d.f2LoginHq', 'true', 'hq organisation'], ['f2.u0', String(f2.u0), words(f2.u0)]] },
+  { id: 'e2', text: 'M: A spreadsheet file, with its invoice cells marked. I drag it onto the ERP.', says: [['d.f2FileMarked', 'true', 'marked']] },
+  { id: 'e3', text: 'M: Everything in it is known, so one draft appears: In Progress, nothing posted, and the file is attached. Unprocessed documents: ' + words(f2.u1) + '.', says: [['d.f2DraftOne', 'true', 'one draft'], ['d.f2Attached', 'true', 'attached'], ['f2.u1', String(f2.u1), words(f2.u1)]] },
+  { id: 'e4a', text: 'F: And if the partner is not in the books? | M: It asks before anything is written. Cancel writes nothing.', says: [['d.f2AskOk', 'true', 'it asks'], ['d.f2CancelNothing', 'true', 'writes nothing']] },
+  { id: 'e4b', text: 'M: Drop it again and press OK. The partner and the ' + words(f2.nProducts) + ' products are made, then the draft, on that partner.', says: [['d.f2Created', 'true', 'partner'], ['f2.nProducts', String(f2.nProducts), words(f2.nProducts)], ['d.f2DraftOnPartner', 'true', 'draft']] },
+  { id: 'e5', text: 'M: The window\'s own Complete posts that draft, and its entries are made. ' + ((f2.complete || {}).refreshMismatch ? 'After Refresh the row still says Not Posted here, and says Posted when the record is opened again. ' : 'After Refresh the row says Posted, and debit equals credit. ') + 'Unprocessed documents: ' + words(f2.u3) + '.', says: [['d.f2Completed', 'true', 'complete'], ['d.f2Balanced', 'true', 'entries'], ['f2.u3', String(f2.u3), words(f2.u3)]].concat((f2.complete || {}).refreshMismatch ? [['d.f2RefreshMismatchShown', 'true', 'still says not posted']] : [['d.f2RefreshPosted', 'true', 'says posted'], ['d.f2Balanced', 'true', 'debit equals credit']]) },
+  { id: 'e6', text: 'M: Refusals are in plain words, and nothing is written: no organisation, no marks, the same number again.', says: [['d.f2Refusals', 'true', 'plain words']] },
+  { id: 'close', text: 'M: ERP is now a utility, no longer a luxury. It is granted free.', says: [] },
+  { id: 'prior', hold: 5.5 }
+];
+exports.beats = (FILM === '2' ? film2() : film1()).filter(Boolean);
 exports.lang = 'en';
