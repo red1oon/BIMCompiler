@@ -5199,18 +5199,22 @@ with a phone, does each job and reports it; the office sees the progress in the 
 <a href="#send-to-hq">Send to HQ</a>, so the phone and the office browser must both be in the same team.</p>
 <p><strong>At the office.</strong></p>
 <ol>
-<li><strong>Make the task.</strong> A task is a <em>Request</em> on the Project Order. The viewer has no button of its own to create one: it
-   is created in the <strong>Request</strong> window of the built-in ERP. Give it the Request Type <strong>Site Task</strong>, the Project Order, and
-   the <strong>Product</strong> it is for: a product that is one element makes a task for that element; a product that is an item class
-   makes a task for every element of that class that was pushed with the Project Order. Keep its status at <strong>New</strong>:
-   only a <strong>New</strong> Request is picked up in step 3.</li>
+<li><strong>Make the task.</strong> A task is a <em>Request</em> on the Project Order. In the built-in ERP, open the Project, then in the
+   toolbar choose <strong>More</strong>, <strong>Check Requests</strong>, <strong>Create New Request</strong>. The new Request opens already linked to that
+   Project. (Started from a project line instead, it is linked to the line only, and you pick the Project and the Product
+   by hand.) Give it the Request Type <strong>Site Task</strong> and the <strong>Product</strong> it is for: a product that is one element makes a
+   task for that element; a product that is an item class makes a task for every element of that class that was pushed
+   with the Project Order. Keep its status at <strong>New</strong>: only a <strong>New</strong> Request is picked up in step 3.</li>
 <li><strong>Pick the checklist.</strong> In the same window, choose a <strong>Standard Response</strong> on the Request. Each line of its text
    becomes one tick box on the phone. A Request without one gets a form with no checklist.</li>
 <li>In the <strong>Find</strong> panel, <strong>› ERP</strong> pushes the selection as a Project Order. Next to it, <strong>Prepare site mission</strong> takes
    every Request of that Project Order that is still <strong>New</strong>, works out where each element is and in what order to visit
    them, and writes one mission file (one per role, when the Requests have different roles). The Requests move to
    <strong>Prepared</strong>. A Request that has no element in the open model is left <strong>New</strong>, and the reason is listed under the
-   button. The file is also saved to your computer.</li>
+   button. The file is also saved to your computer. Beside the button is the field <strong>Arrival distance (m)</strong>. Empty (the
+   default), the task's card opens only by <strong>I'm here</strong> or the code. A number greater than 0 also makes the card open
+   when the person on the walk comes within that distance of the element, on the same floor; anything else is refused with
+   one line and nothing is prepared. The field remembers the last value you used.</li>
 <li><strong>Send to site</strong> appears under the result. It puts the mission, sealed, in the team folder. With no signal it waits
    in the outbox and goes when you are online. A browser that is not in a team cannot send; the status line says so.</li>
 </ol>
@@ -5222,7 +5226,10 @@ with a phone, does each job and reports it; the office sees the progress in the 
 <li>A strip at the top of the screen reads <strong>task n of m</strong> with the task's name. The route to the next spot is drawn in the
    model. <strong>Start walk</strong> begins the walk; the strip also has <strong>I'm here</strong>, <strong>Scan QR</strong>, <strong>Skip</strong> and <strong>Can't proceed</strong>.</li>
 <li><strong>Arrival.</strong> The task's card opens when you tap <strong>I'm here</strong>, or when you scan the task's QR code or type its code
-   (<strong>Scan QR</strong>, then <strong>Check</strong>). The card names the task and offers <strong>Fill in the form</strong>, <strong>Can't proceed</strong> and <strong>Later</strong>.</li>
+   (<strong>Scan QR</strong>, then <strong>Check</strong>). If the office set an <strong>Arrival distance (m)</strong>, it also opens by itself when, on the walk
+   (<strong>Start walk</strong>), you come within that distance of the task's element on the same floor; it opens once, and again only
+   after you have walked out of the distance and back. The card names the task and offers <strong>Fill in the form</strong>,
+   <strong>Can't proceed</strong> and <strong>Later</strong>.</li>
 <li><strong>The form</strong> has the same shape for every task:</li>
 <li><strong>Outcome</strong>: one pick from the list (required when the list is not empty);</li>
 <li><strong>What I found</strong>: your own words;</li>
@@ -5238,7 +5245,7 @@ with a phone, does each job and reports it; the office sees the progress in the 
 <p><strong>Back at the office.</strong></p>
 <ol>
 <li>In the Issue Log, <strong>Get from team</strong> reads the phones' reports (the same button as in Send to HQ). A mission that was
-   picked up moves its Requests to <strong>On site</strong>. Each report becomes a row of the Issue Log and an <strong>update</strong> on the
+   picked up moves its Requests that are still <strong>Prepared</strong> to <strong>On site</strong>. Each report becomes a row of the Issue Log and an <strong>update</strong> on the
    Request: the result you typed, the ticks, the names of the photos, the start and end time, and the material and
    quantity. A report of <strong>Done</strong> moves the Request to <strong>Reported</strong>; a <strong>Can't proceed</strong> report leaves it open, with the
    reason written on it. The same report is never applied twice.</li>
@@ -5259,10 +5266,10 @@ with a phone, does each job and reports it; the office sees the progress in the 
    updates it.</p>
 <p><strong>Good to know.</strong></p>
 <ul>
-<li>The route is drawn through the rooms only where the model has compiled rooms. Elsewhere, or when an element sits in no
-  room, the route is a straight line.</li>
-<li>Tasks prepared today have no arrival distance, so the card opens by <strong>I'm here</strong> or by the code, not by walking
-  within a distance.</li>
+<li>The route is drawn through the rooms where the model has rooms (<strong>Prepare site mission</strong> makes them when it can).
+  Elsewhere, or when an element sits in no room, the route is a straight line.</li>
+<li>The arrival distance is set per mission by the office. Indoors, position drifts by metres, so <strong>I'm here</strong> and the
+  code stay available.</li>
 <li>A task for an item class covers the elements that were pushed with the Project Order. The Find list pushes at most 50
   at a time.</li>
 <li>A mission names its model. If you open it in another model, the strip warns you.</li>
@@ -5271,7 +5278,8 @@ with a phone, does each job and reports it; the office sees the progress in the 
 <li>Photos stay in the team folder. The update on the Request names them.</li>
 <li>This runs in the built-in ERP of the viewer. It is not yet sent to an external iDempiere server.</li>
 </ul>
-<p><em>Written from the code and its witnesses, 2026-11-28. No screenshot yet.</em></p>
+<p><em>Written from the code and its witnesses, 2026-11-28; checked again against the code the same day (new Request from the
+record, arrival by walking). No screenshot yet.</em></p>
 <h4 id="gi-preview-ao">GI Preview (AO)<a class="headerlink" href="#gi-preview-ao" title="Permanent link">&para;</a></h4>
 <p><strong>GI Preview (AO)</strong> (<strong>Alt+G</strong>, desktop only) turns on an ambient-occlusion preview using the N8AO effect. The help lists
 it as a research spike, and it is disabled on mobile because of memory. It sits in the
