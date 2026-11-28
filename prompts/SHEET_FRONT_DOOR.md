@@ -2484,3 +2484,16 @@ every step; (iii) a high-volume window opened from the MENU (no zoom) still rais
 transaction window opened from the menu still starts only-current-rows. Verdict lines print X of N; N = 0 is INCONCLUSIVE. Before: (i) fails on 26 of 202 for
 Find and 130 of 177 for the record set, (ii) on 26 of 26. Mutants: the flag re-armed under a zoom; the panel left on close; the filter cleared on activation;
 the menu-open Find suppressed (iii must then fail). W-DOOR-DROP D2 and the film's window check gain "no Find panel over the form".
+
+## 32. The "Donate" panel leaves the Kernel ERP's home (owner 2026-11-29, verbatim: "Remove donate page from our Kernel ERP"; spec before code)
+**Today:** the ERP home shows a "Donate" gadget, a dashboard-content row of the seed that embeds `https://www.idempiere.org/short-donate/` (the one request
+the local-install proof found leaving 127.0.0.1; §29.11, `pdf/README.md` "What works with no internet").
+**Rule:** it goes by DATA, the way an administrator of legacy would do it - the dashboard content row is made inactive (`PA_DashboardContent.IsActive = 'N'`)
+- not by code that hides it: no `if name === 'Donate'` in the home overlay, no row deleted (AD-layer law; a difference from the stock seed that exists in
+the owner's own words above, which is what the twin rule requires for one). It ships as a small SQL patch with the loader that applies it to books already
+on a user's device (CLAUDE.md "DB changes = migration script + self-heal loader"), never as a rebuilt database file.
+**Witness:** on a fresh profile AND on a profile that already holds the old books: the home shows no Donate gadget (count of gadgets of that name = 0, read
+from the page), the other gadgets and their order unchanged (the dictionary's active rows, in order), 0 requests to idempiere.org from the ERP home, the row
+is still in the table with IsActive N. W-LOCAL-INSTALL's allowed outside request is removed (0 other hosts for the ERP too) and the README's sentence about
+the Donate panel goes. Mutant: the patch not applied -> the gadget is back and the witness fails. Any parity witness that expected the gadget is re-stated
+with the owner's words, not deleted.
