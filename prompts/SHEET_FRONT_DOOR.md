@@ -45,8 +45,10 @@ reads a dropped PDF (then FILM 2 is re-shot with a PDF) -> 5 same file again / u
 hand-over, the menus' File it action; give the sample invoice another home first - the README points at that page).
 **The lever on real files (measured, §26.2, §30.4):** the reader judges 6 of 48 real tables "adds up"; turned pages lock 19 of 128 PDFs. Widening the reader
 (§30.3: running balance, quantity x price, subtotal-tax-total) and turned pages reach more real documents than any new editor feature.
-**Waiting on the owner:** may a WebService type be added on the local legacy pilot so the new partner / product rows can be compared with real iDempiere
-(§29.10 D12L)? · §25 Unlock with the network off: wait, or free with a void pending (coordinator: wait) · §26.5 (2)-(5) for the Request · the films' cover
+**Decided by the owner (2026-11-29, verbatim: "I think need not have legacy check because prior we are sure our Kernel ERP docs are parity with legacy"):** the
+comparison of the new partner / product rows against a running legacy (§29.10 D12L) is NOT required; no WebService type is added on the pilot. D12L stays
+printed as not judged (never PASS) and the source citations stand in.
+**Waiting on the owner:** §25 Unlock with the network off: wait, or free with a void pending (coordinator: wait) · §26.5 (2)-(5) for the Request · the films' cover
 lines. **From the review film, not yet looked at (§29.11):** the invoice line grid wider than its window; the attachment size shown vs stored; the login
 card defaulting to organisation *. **Latent (§31.1):** two copies of "which accounting schemas does this client have".
 **How this lane was run, for the next coordinator:** one bounded slice per Sonnet agent, spec section first, the coordinator re-runs every witness itself
