@@ -18,13 +18,41 @@ text in a script with no font vanished silently (now counted and said on the pil
 the review, the design calls, the specs — and hands EASIER, well-scoped work to **Sonnet** agents (Agent tool, `model: sonnet`). One bounded task per agent, its own
 `/tmp/wt-*` worktree, the spec section to read named in the brief, the rules of "How to run things" restated (a fresh agent has no memory), and the coordinator
 re-runs the agent's witness itself before believing its report.
-**▶ NEXT (2026-11-28 night; read §27 then §29 - the shape changed):** two products that meet through a FILE: the PDF handler (alone, light, network off) and the ERP
-drop-in. The PDF page SAVES a qualified file; the ERP takes a dragged file and makes a DRAFT in the standard window, the file attached; the File it page, the
-tab hand-over and the menus' File it action are to be DELETED (§29.1, §29.4 list). **Slice 1+2 is LIVE (§29.7): a tagged workbook dropped on the ERP.** Build
-order: 2b master data at the drop after an OK (§29.6) -> 3 PDF marks + "mark my invoice" -> 4 the ERP reads a dropped PDF -> 5 same file again / update /
-completed -> 6 unqualified opens /pdf -> 7 deletion. FILM v2: rc2 in ~/Videos is the review cut; beat 7 is re-shot when the drop takes a PDF (owner).
-Still open with the owner: §25 Unlock with the network off (wait / pending void); §26.5 (2)-(5) for the Request; the cover line. Also open: turned pages are
-the largest lock on real files (19 of 128); one real hybrid PDF is refused ("object stream 2652 is missing", not understood); U6 on two real multi-page files.
+### ▶ FIRST for the next session (owner, 2026-11-29, verbatim: "wrap up resume in new session - ask new session to review if our vision of drop PDF/Excel into Kernel ERP to trigger new doc is OK")
+**A review of the VISION, cold, before more is built on it.** Read §27 (no scaffolding: the user sees the PDF sheet or the iDempiere model), §29.1 (the PDF page
+SAVES a qualified file; the ERP takes a DRAGGED file and makes a DRAFT in the standard window; the File it page and the menus' File it action are to be
+deleted), §29.6 (sanitized twice; missing partner / products created at the drop after an OK, by legacy's own imports), §25 (ERP drafted / ERP posted; Unlock =
+void), §29.9 (prior art: Odoo, Business Central, Factur-X, zonal OCR) and §29.10-29.11 (what is live, what legacy overruled, what the review film found).
+Questions to answer, each with a reason and where it bites: is "a file dropped on the ERP triggers a new document" SOUND against the two laws (the ERP stays
+the legacy twin, L&F included; ONE generic AD engine, no per-window code) - the drop is an overlay, but it creates master data and documents; is the engine's
+invoice-only shape (§29.4) a dead end for "any window with a template", and is legacy's own AD_ImpFormat the generic form to build on instead; is a format of
+our own for the marks right, or should a qualified PDF simply BE Factur-X (§29.9); what does the user lose when the File it page and the signed ledger line
+go; is master data created from a file's spelling acceptable with only an OK (the "use existing" choice is not built); what happens with two people, two
+devices, the same file (the ERP is the authority - is that enough); what is NOT yet proven (a real drag from a file manager; the legacy comparison D12L).
+Give a verdict - sound / sound with changes / rethink - and the changes, as a numbered section here, BEFORE taking the next slice.
+**In flight when the session closed (2026-11-29) - check these first, nothing below is merged unless a RESULT section says so:**
+- §31 the window-host fix (stale Find panel, dropped zoom filter; 26 of 202 windows, 130 of 177 change their record set): a builder was working in
+  , branch , to open a DRAFT PR on bim-ootb. Re-run  yourself before marking it ready.
+- The films re-rendered with "ERP" spoken as letters (owner: "pronounce ERP clearly"): branch  on bim-compiler, files
+   and  if the build finished. Scan the frames; merge the scripts PR.
+- §32 the Donate panel out of the ERP home (owner: "Remove donate page from our Kernel ERP"): SPECCED, NOT started.
+**Live and verified (each has its RESULT section):** §20 the review fixes · §21 number cells · §22 + §26.3 PDF 1.5+ files and two real-file defects · §24 A File it
+stops at a draft · §28 no blank flash · §29.7 a tagged workbook dropped on the ERP -> draft + attachment · §29.10 master data at the drop after an OK ·
+§30.4 totals follow an edit · the guide lightbulb and  (run it on localhost, proven). Films in ~/Videos: FILM1 rc2 (PDF handler alone), FILM2 rc1
+(into the ERP, review cut).
+**Build order after the vision review:** 3 PDF marks + "mark my invoice" (a new partner needs a COUNTRY in the file, §29.10; weigh Factur-X first) -> 4 the ERP
+reads a dropped PDF (then FILM 2 is re-shot with a PDF) -> 5 same file again / update / completed -> 6 unqualified opens /pdf -> 7 deletion (File it page, the
+hand-over, the menus' File it action; give the sample invoice another home first - the README points at that page).
+**The lever on real files (measured, §26.2, §30.4):** the reader judges 6 of 48 real tables "adds up"; turned pages lock 19 of 128 PDFs. Widening the reader
+(§30.3: running balance, quantity x price, subtotal-tax-total) and turned pages reach more real documents than any new editor feature.
+**Waiting on the owner:** may a WebService type be added on the local legacy pilot so the new partner / product rows can be compared with real iDempiere
+(§29.10 D12L)? · §25 Unlock with the network off: wait, or free with a void pending (coordinator: wait) · §26.5 (2)-(5) for the Request · the films' cover
+lines. **From the review film, not yet looked at (§29.11):** the invoice line grid wider than its window; the attachment size shown vs stored; the login
+card defaulting to organisation *. **Latent (§31.1):** two copies of "which accounting schemas does this client have".
+**How this lane was run, for the next coordinator:** one bounded slice per Sonnet agent, spec section first, the coordinator re-runs every witness itself
+before a merge; bim-ootb's bot auto-merges any green NON-draft PR, so builders open DRAFT PRs; a builder's brief must say "run every step of the CI
+fast-checks job locally"; made fixtures passed twice while REAL PDFs broke the engine - measure on the PDFs of this machine by COUNT only, baseline pinned to
+a commit; a film agent dies of a full context after about five builds - start a fresh one with a handover.
 **Left open by the review (each small, none started):** ⛔ the report takes the LOWEST client id - can the live page's database hold more than one tenant? (§20.6);
 the `_door_text` tab is visible in the .xlsx (hiding it = the Sheet-history reader, three hosts); the undo limit (128 MB) is chosen, not measured on a phone;
 the link row / download helper / 760 px breakpoint are each written 3-4 times; `witness_pdf_mobile.js` rests three gates on the one multi-page corpus file;
