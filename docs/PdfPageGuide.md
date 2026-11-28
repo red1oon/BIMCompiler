@@ -14,6 +14,8 @@ Three small pages that work on **your own files, on your own device**. Each page
 
 **No file of your own to hand?** Each page has a sample: *Try a sample report* (PDF), *Try a sample workbook* (Sheet history), *Get a sample invoice* (File it).
 
+**Rather run it on your own computer?** The pages are plain files: see [Run it on your own computer](#8-run-it-on-your-own-computer).
+
 Older, longer addresses (on our films and in the Excel menu) still work and open the same pages.
 
 ## 1. PDF: open a file and look at it
@@ -132,6 +134,12 @@ The page lists its own limits under *What to know*: if someone deletes the hidde
 3. **Open in the ERP** shows the same invoice in the ERP's own Invoice window, with its lines and its accounting entries. Opening it again, or reloading, never files it twice.
 
 Everything runs in this browser tab on the **GardenWorld demo books**, one fixed demo login. The first open downloads the books engine (about 11 MB over the network): use Wi-Fi. It has not yet been tried on a real phone.
+
+## 8. Run it on your own computer
+
+The three pages are plain files, so you can serve them from your own computer instead of using the live address. Download the files, start a small web server in that folder (Python or Node, no install of anything else), and open `http://127.0.0.1:8000/pdf/` in your browser.
+
+The steps for Windows, macOS and Linux, a smaller download for the PDF page alone, and the ERP's demo login are in the [README on GitHub](https://github.com/red1oon/bim-ootb/blob/main/pdf/README.md). Your files stay on your computer either way.
 
 ## Limits (stated plainly)
 
