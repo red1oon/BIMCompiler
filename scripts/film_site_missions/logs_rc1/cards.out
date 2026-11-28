@@ -1,0 +1,11 @@
+§CARD_ROW_DROPPED saw: light
+§PRIOR_ROW ok name="iDempiere WRequest.java (the Requests button)" cited=WRequest.java:111 read=2026-11-29
+§PRIOR_ROW ok name="iDempiere MRequest.newRequest" cited=MRequest.java:1160 read=2026-11-29
+§PR_STATES {"3511":"MERGED","3513":"MERGED","3514":"MERGED","3526":"MERGED","3536":"MERGED"}
+§CRED_ROW ok #3511 W-PHONE-AXE rules MOBILE_PERF.md:147
+§CRED_ROW ok #3513 W-PHONE-AXE film+filmsound MOBILE_PERF.md:177
+§CRED_ROW ok #3514 W-PHONE-AXE fourd MOBILE_PERF.md:178
+§CRED_ROW ok #3526 W-PHONE-AXE still MOBILE_PERF.md:179
+§CARD kind=cover kicker="SITE MISSIONS  ·  CH 0" title="From the Project Order to the site, and back" sub="The office issues the work. A person on site walks it with a phone. The office sees it in the model." background=rgb(11, 15, 23) images_behind=0 lines=3 left=160 right=1760 overflow_px=0.0 OK
+§CARD kind=last rows_saw=3 not_in_cut=10 prior_art=2/2 credential_rows=4 witnessed=4/4 cols_bottom=719 credit_top=842 wide=0.0 overflow_px=0.0 OK
+§CARDS_DONE cover=/home/red1/Videos/film_m2_work/rc1/cards/cover.png last=/home/red1/Videos/film_m2_work/rc1/cards/last.png too_tall=0 OK

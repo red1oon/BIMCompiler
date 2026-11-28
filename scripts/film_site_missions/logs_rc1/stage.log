@@ -1,0 +1,7 @@
+§M2_STAGE app=/tmp/wt-film-m2 head=aac25680ad26bc70bd1a36961ac20471a6370a7f office_db=/home/red1/Videos/film_m2_work/Office_extracted.db md5=1eb4817756c7e929367a16ad3b5bedb9
+§M2_STAGE viewer_ready=true
+  [RP-C] §PROJ_PUSH project="Office" scope="Zoom Across · 2 items" phases=+2 tasks=+2 lines=+2 products=+2 order=- plannedAmt=1630 notes=["NO_4D_SCHEDULE phases carry no dates — the programme is the 4D owner's (pass opts.schedule)","§PROJ_VERSION project=Office tag=ce314678f29c state=new","PLAN_ONLY n
+  [RP-C] §ZOOM_LINKBACK_STORE project=990001 guids=2
+  [RP-C] §PROJ_PUSH_PERSIST opfs=true store=bim_project_orders.db
+§M2_STAGE push_done=true
+§M2_STAGE standard_response saved=true §CRUD-PERSIST key=r_standardresponse id=null op=CRUD_CREATE cols=ad_client_id,ad_org_id,name,isactive,responsetext source=sidecar gid=2858919f-2ba2-49f6-b87f-d35441604e80 ops=1 sealed=1 verifyChain=ok

@@ -1,0 +1,8 @@
+§FILM_CUE beat=cover t=0.000
+§FILM_CUE beat=ask t=3.600
+§FILM_CUE beat=new t=9.900
+§FILM_CUE beat=fill t=18.933
+§FILM_CUE beat=save t=27.033
+§FILM_CUE beat=b2 t=35.267
+§FILM_CUE beat=last t=51.300
+§FILM_DONE dur=61.300
