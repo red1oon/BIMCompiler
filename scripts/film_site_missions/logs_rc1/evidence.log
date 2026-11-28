@@ -1,0 +1,11 @@
+scene=2 beat=ask §TOOLBAR_REQUESTS popup table=C_Project tableId=203 record=990001 uu=18c8d53b-14a3-49e7-9338-5e353360e16f active=0 inactive=0 where=(AD_Table_ID=203 AND Record_UU='18c8d53b-14a3-49e7-9338-5e353360e16f') OR C_Project_ID=990001 items=["Create New Request"]
+scene=3 beat=new §TOOLBAR_REQUESTS open entry=new window=232 restriction=1=2 newValues={"ad_table_id":203,"record_id":990001,"record_uu":"18c8d53b-14a3-49e7-9338-5e353360e16f","c_project_id":990001}
+scene=3 beat=fill §M2_FIELDS type="Site Task (990001)" product="IfcFlowTerminal (BIM) (1600229)" response="Site check (-2)" project="BIM: Office (990001)"
+scene=3 beat=save §CRUD-PERSIST key=r_request id=null op=CRUD_CREATE cols=ad_client_id,ad_org_id,documentno,duetype,r_requesttype_id,r_status_id,priority,priorityuser,summary,confidentialtype,isinvoiced,isescalated,isselfservice,salesrep_id,confidentialtypeentry,r_standardresponse_id,qtyspent,qtyinvoiced,c_project_id,m_product_id,requestamt,ad_table_id,record_uu,record_id,processed,IsActive,NextAction,QtyPlan sourc
+scene=4 beat=b2 §TOOLBAR_REQUESTS popup table=C_Project tableId=203 record=990001 uu=18c8d53b-14a3-49e7-9338-5e353360e16f active=1 inactive=0 where=(AD_Table_ID=203 AND Record_UU='18c8d53b-14a3-49e7-9338-5e353360e16f') OR C_Project_ID=990001 items=["Create New Request","Show active Requests (1)"]
+scene=4 beat=b2 §CRUD-PERSIST key=r_request id=null op=CRUD_CREATE cols=ad_client_id,ad_org_id,documentno,duetype,r_requesttype_id,r_status_id,priority,priorityuser,summary,confidentialtype,isinvoiced,isescalated,isselfservice,salesrep_id,confidentialtypeentry,r_standardresponse_id,qtyspent,qtyinvoiced,c_project_id,m_product_id,requestamt,ad_table_id,record_uu,record_id,processed,IsActive,NextAction,QtyPlan sourc
+scene=5 beat=prep MISSING /§MISSION_PREPARE project=\d+ requests=2 prepared=2 skipped=0 /
+scene=5 beat=prep MISSING /§MISSION_PREPARE_SCOPE .* new_requests=2 /
+scene=6 beat=light §BOOT_WEIGHT eager_bytes=4639292 eager_MB=4.42 tags=167 desk_bytes=5149879 desk_files=97 lazy_bytes=1740125 missing=0
+scene=6 beat=light MISSING /^§M2_BOOTCHK .* equal=true$/
+scene=6 beat=light §M2_GATES merged_gate_groups=rules,film+filmsound,fourd,still (each: §W-PHONE-AXE group=<name> ... verdict=PASS, MOBILE_PERF.md at origin/master)

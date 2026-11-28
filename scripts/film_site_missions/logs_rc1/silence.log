@@ -1,0 +1,4 @@
+[silencedetect @ 0x5fcf351b1fc0] silence_start: 33.3292
+[silencedetect @ 0x5fcf351b1fc0] silence_end: 39.7886 | silence_duration: 6.4594
+[silencedetect @ 0x5fcf351b1fc0] silence_start: 50.0901
+[silencedetect @ 0x5fcf351b1fc0] silence_end: 61.2267 | silence_duration: 11.1366

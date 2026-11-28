@@ -1,0 +1,26 @@
+§M2_RECORD app=/tmp/wt-film-m2 head=aac25680ad26bc70bd1a36961ac20471a6370a7f dirty=0 office_db=/home/red1/Videos/film_m2_work/Office_extracted.db md5=1eb4817756c7e929367a16ad3b5bedb9 source_md5=54bba61182d5aa4bdd82c6a1c17e3628 (the source file prefixed building label renamed to "Office" in a derived copy: the same model, only the label)
+§M2_RECORD uptime=03:04:47 up 7 days,  9:52,  1 user,  load average: 8.26, 10.94, 11.08
+§M2_RECORD gpu=394 MiB, 8188 MiB
+§M2_READY erp project=990001 url=/erp/idempiere.html?window=130&record=990001 (not filmed)
+  [ask] §TOOLBAR_REQUESTS popup table=C_Project tableId=203 record=990001 uu=18c8d53b-14a3-49e7-9338-5e353360e16f active=0 inactive=0 where=(AD_Table_ID=203 AND Record_UU='18c8d53b-14a3-49e7-9338-5e353360e16f') OR C_Project_ID=990001 items=["Create New Request"]
+§M2_BEAT id=ask scene=2 ok=true stills=6 evidence=["§TOOLBAR_REQUESTS popup table=C_Project tableId=203 record=990001 uu=18c8d53b-14a3-49e7-9338-5e353360e16f active=0 inactive=0 where=(AD_Table_ID=203 AND Record_"]
+  [new] §TOOLBAR_REQUESTS open entry=new window=232 restriction=1=2 newValues={"ad_table_id":203,"record_id":990001,"record_uu":"18c8d53b-14a3-49e7-9338-5e353360e16f","c_project_id":990001}
+§M2_BEAT id=new scene=3 ok=true stills=3 evidence=["§TOOLBAR_REQUESTS open entry=new window=232 restriction=1=2 newValues={\"ad_table_id\":203,\"record_id\":990001,\"record_uu\":\"18c8d53b-14a3-49e7-9338-5e353360e16f\",\""]
+§M2_BEAT id=fill scene=3 ok=true stills=7 evidence=["§M2_FIELDS type=\"Site Task (990001)\" product=\"IfcFlowTerminal (BIM) (1600229)\" response=\"Site check (-2)\" project=\"BIM: Office (990001)\""]
+  [status after save A] "New (990001)"
+§M2_BEAT id=save scene=3 ok=true stills=16 evidence=["§CRUD-PERSIST key=r_request id=null op=CRUD_CREATE cols=ad_client_id,ad_org_id,documentno,duetype,r_requesttype_id,r_status_id,priority,priorityuser,summary,con"]
+  [b2] §TOOLBAR_REQUESTS popup table=C_Project tableId=203 record=990001 uu=18c8d53b-14a3-49e7-9338-5e353360e16f active=1 inactive=0 where=(AD_Table_ID=203 AND Record_UU='18c8d53b-14a3-49e7-9338-5e353360e16f') OR C_Project_ID=990001 items=["Create New Request","Show active Requests (1)"]
+  [b2] §TOOLBAR_REQUESTS open entry=new window=232 restriction=1=2 newValues={"ad_table_id":203,"record_id":990001,"record_uu":"18c8d53b-14a3-49e7-9338-5e353360e16f","c_project_id":990001}
+§M2_BEAT id=b2 scene=4 ok=true stills=32 evidence=["§TOOLBAR_REQUESTS popup table=C_Project tableId=203 record=990001 uu=18c8d53b-14a3-49e7-9338-5e353360e16f active=1 inactive=0 where=(AD_Table_ID=203 AND Record_","§CRUD-PERSIST key=r_request id=null op=CRUD_CREATE cols=ad_client_id,ad_org_id,documentno,duetype,r_requesttype_id,r_status_id,priority,priorityuser,summary,con"]
+§M2_READY viewer ready=true (not filmed)
+§M2_BLOCK erp_side_requests=[{"r_request_id":-9,"documentno":"10000001","summary":"Check the electrical panel","r_status_id":990001,"c_project_id":990001,"m_product_id":990012},{"r_request_id":-5,"documentno":"10000000","summary":"Check the air diffuser","r_status_id":990001,"c_project_id":990001,"m_product_id":1600229}]
+§M2_BEAT id=prep scene=5 ok=false stills=0 evidence=[null,null]
+§M2_BLOCK scope_line=§MISSION_PREPARE_SCOPE project=990001 value=Office new_requests=0 pushed_set=2 rooms=graph(211 nodes) (ensureRooms=injected rooms=73)
+§M2_BLOCK prepare_line=§MISSION_PREPARE project=990001 requests=0 prepared=0 skipped=0 tasks=0 routed=0 straight=0 start=none missions=0 radius_m=3 (nothing to prepare: no status moves)
+§M2_BLOCK viewer_prepare_result="Site mission: 0 request(s) prepared, 0 skipped, 0 task(s)"
+§M2_BLOCK viewer_store_requests=1
+§M2_READY phone ready=true (not filmed)
+§M2_BOOTCHK tool_eager_bytes=4639292 phone_page_script_bytes=4639292 tags=167 page_fetched_tags=167 page_other_scripts=8 page_other_bytes=1844792 background_fetches_not_by_the_page=144 background_bytes=6358632 equal=false
+§M2_BOOTCHK_DETAIL page_other=["/viewer/lib/three.webgpu.min.js","/count.js","/viewer/lib/three.core.min.js","/common/lib/OrbitControls.module.js","/viewer/lib/three.module.min.js","/common/lib/three-mesh-bvh.module.js","http://localhost:18473/21729706-e861-4538-85ca-5192e3cec679","/viewer/lib/Sky.js"] background_sample=["/viewer/locales/en_US.js","/viewer/sw.js","/viewer/sky_portal.js","/viewer/sky_occlusion.js","/viewer/light_zones.js","/viewer/still_fault.js","/viewer/shadow_cascade.js","/viewer/contact_floor.js"]
+§M2_GATES merged_gate_groups=rules,film+filmsound,fourd,still (each: §W-PHONE-AXE group=<name> ... verdict=PASS, MOBILE_PERF.md at origin/master)
+§M2_BEAT id=light scene=6 ok=false stills=30 evidence=["§BOOT_WEIGHT eager_bytes=4639292 eager_MB=4.42 tags=167 desk_bytes=5149879 desk_files=97 lazy_bytes=1740125 missing=0",null,"§M2_GATES merged_gate_groups=rules,film+filmsound,fourd,still (each: §W-PHONE-AXE group=<name> ... verdict=PASS, MOBILE_PERF.md at origin/master)"]

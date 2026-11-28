@@ -1,0 +1,43 @@
+§FACTS eager_MB=4.42 groups_named=rules+film+filmsound+fourd+still voice_groups="rule check, film, four D and photoreal still"
+§BEAT_DROPPED id=prep scene=5 (recorded but its evidence line is missing: ok=false)
+§BEAT_DROPPED id=send scene=5 (not recorded)
+§BEAT_DROPPED id=light scene=6 (recorded but its evidence line is missing: ok=false)
+§BEAT_DROPPED id=get scene=7 (not recorded)
+§BEAT_DROPPED id=walk scene=8 (not recorded)
+§BEAT_DROPPED id=form scene=9 (not recorded)
+§BEAT_DROPPED id=cant scene=10 (not recorded)
+§BEAT_DROPPED id=back scene=11 (not recorded)
+§BEAT_DROPPED id=verify scene=12 (not recorded)
+§BEAT_DROPPED id=progress scene=13 (not recorded)
+§MEASURE narrated=5 speech_s={"ask":4.8,"new":7.53,"fill":6.59,"save":2.54,"b2":6.29}
+§FILM_CUE beat=ask t=3.600 frames=189 typing_until_s=- voice_at_s=0.30 speech_s=4.80
+§FILM_CUE beat=new t=9.900 frames=271 typing_until_s=- voice_at_s=0.30 speech_s=7.53
+§FILM_CUE beat=fill t=18.933 frames=243 typing_until_s=- voice_at_s=0.30 speech_s=6.59
+§FILM_CUE beat=save t=27.033 frames=247 typing_until_s=3.50 voice_at_s=3.80 speech_s=2.54
+§FILM_CUE beat=b2 t=35.267 frames=481 typing_until_s=8.23 voice_at_s=8.53 speech_s=6.29
+§PICTURE composites=61 stills=66 planned_frames=1839 panes: office 1400x880 at x=16, phone 430x880 at x=1474
+§FILM_DONE dur=61.300 frames=1839 planned=1839
+§FILM_KEYS typed=48 returns=2
+§NARR_FIT ask cue=3.90 room=5.70 dur=4.80 -> DETAIL slack=+0.90 words=16
+§NARR_FIT new cue=10.20 room=8.43 dur=7.53 -> DETAIL slack=+0.90 words=22
+§NARR_FIT fill cue=19.23 room=7.50 dur=6.59 -> DETAIL slack=+0.91 words=19
+§NARR_FIT save cue=30.83 room=4.14 dur=2.54 -> DETAIL slack=+1.60 words=7
+§NARR_FIT b2 cue=43.80 room=7.20 dur=6.29 -> DETAIL slack=+0.91 words=15
+§NARR_TONE ask#0 F WH rose=0st endDelta=-4.2st want=fall OK "Where does it start?"
+§NARR_TONE new#0 F WH rose=0st endDelta=-3.7st want=fall OK "How do I make a task?"
+§NARR_TONE fill#0 F WH rose=0st endDelta=-5.9st want=fall OK "What goes in it?"
+§NARR_TONE save#0 F YN rose=5.0st endDelta=+1.9st want=rise OK "And then?"
+§NARR_TONE b2#0 F YN rose=5.0st endDelta=+1.6st want=rise OK "Another job somewhere else?"
+§NARR_SUMMARY rows=5 detail=5 short_or_skip=0 tone_wrong=0 PASS
+§FILM_CUE_LOG beat=cover t=0.000
+§FILM_CUE_LOG beat=ask t=3.600
+§FILM_CUE_LOG beat=new t=9.900
+§FILM_CUE_LOG beat=fill t=18.933
+§FILM_CUE_LOG beat=save t=27.033
+§FILM_CUE_LOG beat=b2 t=35.267
+§FILM_CUE_LOG beat=last t=51.300
+§KEYS typed=48 of 48 returns=2 of 2 track_s=61.300 film_s=61.300 peak_before_scale=1.417
+§KEYS_VERDICT PASS
+§K2 OK   beat=b2 return=43.23 voice_start=43.80 ass_start=43.80 | voice-only track in typing window -180.0 dB vs in voice -16.4 dB (gap 163.6) | mixed in typing: peak -8.5 dBFS rms -37.6 dB
+§K2_LEVEL keys (mixed, typing windows) mean rms -37.4 dB, mean peak -8.4 dBFS; voice mean rms -16.1 dB -> keys are 21.2 dB under the voice rms
+§K2_VERDICT PASS beats=2 bad=0 audible=True

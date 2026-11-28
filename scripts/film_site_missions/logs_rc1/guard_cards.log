@@ -1,0 +1,38 @@
+§GUARD OK   O cards.log: both cards measured, none overflows (§CARDS_DONE too_tall=0 OK)
+§GUARD OK   T cover: kicker, title and sub-line as decided, plain dark background, no picture behind it
+§GUARD OK   P prior art "iDempiere WRequest.java (the Requests button)" read 2026-11-29 at line 111
+§GUARD OK   P prior art "iDempiere MRequest.newRequest" read 2026-11-29 at line 1160
+§GUARD OK   P the card shows exactly the verified sources (2 of 2)
+§GUARD_RED P made-up source FAILS as required
+§GUARD_RED P a real source with one word changed FAILS as required
+§GUARD_RED P a source citing a file that does not exist FAILS as required
+§GUARD OK   CR #3511 W-PHONE-AXE rules <- MOBILE_PERF.md:147 (PR MERGED)
+§GUARD OK   CR #3513 W-PHONE-AXE film+filmsound <- MOBILE_PERF.md:177 (PR MERGED)
+§GUARD OK   CR #3514 W-PHONE-AXE fourd <- MOBILE_PERF.md:178 (PR MERGED)
+§GUARD OK   CR #3526 W-PHONE-AXE still <- MOBILE_PERF.md:179 (PR MERGED)
+§GUARD OK   CR #3536 is MERGED (state read from GitHub: MERGED)
+§GUARD OK   CR the card prints every verified witness (4)
+§GUARD_RED CR made-up credential FAILS as required
+§GUARD_RED CR a real PR with the wrong verdict FAILS as required
+§GUARD_RED CR a real verdict whose PR is not merged FAILS as required
+§GUARD OK   F beat light is not in the film, so the card makes no phone-weight claim (no "eager_MB" on the card)
+§GUARD OK   F the cut of beat light is justified by the log: tool eager_bytes=4639292 but the phone page ALSO fetched 8 other scripts (1844792 bytes) at boot, equal=false
+§GUARD_RED F a card that still claimed eager_MB although the beat is cut must fail FAILS as required
+§GUARD OK   F requests saved on screen (§CRUD-PERSIST r_request CRUD_CREATE lines) = 2 (raw log) and on the card
+§GUARD OK   F popup count after the first request (§TOOLBAR_REQUESTS … active=) = 1 (raw log) and on the card
+§GUARD OK   N recorded screens: §M2_NAMESCAN hits = 0 (visible text of every office frame scanned)
+§GUARD OK   N the cards carry no private or internal name
+§GUARD_RED N a card line carrying the db prefix must fail the name check FAILS as required
+§GUARD OK   N the screens say "Office" (the Project of the first frames reads BIM: Office)
+§GUARD OK   E beat ask (scene 2) is in the film and has its evidence line(s): 1 line(s)
+§GUARD OK   E beat new (scene 3) is in the film and has its evidence line(s): 1 line(s)
+§GUARD OK   E beat fill (scene 3) is in the film and has its evidence line(s): 1 line(s)
+§GUARD OK   E beat save (scene 3) is in the film and has its evidence line(s): 1 line(s)
+§GUARD OK   E beat b2 (scene 4) is in the film and has its evidence line(s): 2 line(s)
+§GUARD INFO beat prep (scene 5) is NOT in the film: /§MISSION_PREPARE project=\d+ requests=2 prepared=2 skipped=0 / ; /§MISSION_PREPARE_SCOPE .* new_requests=2 /
+§GUARD INFO beat light (scene 6) is NOT in the film: /^§M2_BOOTCHK .* equal=true$/
+§GUARD OK   E the card lists exactly the beats that are not in the film (prep,light)
+§GUARD OK   E a beat with no evidence line is never in the film (ok beats with a MISSING line: 0)
+§FILM_GUIDE url=https://red1oon.github.io/BIMCompiler/BIMUserGuide/#site-missions http=200 anchor=Y stale_text=N
+§GUARD OK   G §FILM_GUIDE url=https://red1oon.github.io/BIMCompiler/BIMUserGuide/#site-missions http=200 anchor=Y stale_text=N; the card carries the link
+§GUARD_CARDS PASS judged=26 fails=0 red_controls_detected=8/8

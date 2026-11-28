@@ -1,0 +1,13 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT ask cue=3.90 room=5.70 dur=4.80 -> DETAIL slack=+0.90 words=16
+§NARR_TONE ask#0 F WH rose=0st endDelta=-4.2st want=fall OK "Where does it start?"
+§NARR_FIT new cue=10.20 room=8.43 dur=7.53 -> DETAIL slack=+0.90 words=22
+§NARR_TONE new#0 F WH rose=0st endDelta=-3.7st want=fall OK "How do I make a task?"
+§NARR_FIT fill cue=19.23 room=7.50 dur=6.59 -> DETAIL slack=+0.91 words=19
+§NARR_TONE fill#0 F WH rose=0st endDelta=-5.9st want=fall OK "What goes in it?"
+§NARR_FIT save cue=30.83 room=4.14 dur=2.54 -> DETAIL slack=+1.60 words=7
+§NARR_TONE save#0 F YN rose=5.0st endDelta=+1.9st want=rise OK "And then?"
+§NARR_FIT b2 cue=43.80 room=7.20 dur=6.29 -> DETAIL slack=+0.91 words=15
+§NARR_TONE b2#0 F YN rose=5.0st endDelta=+1.6st want=rise OK "Another job somewhere else?"
