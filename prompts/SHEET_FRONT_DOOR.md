@@ -2443,3 +2443,44 @@ ERP still holds the record its facts name, and TOP = no still crops through a li
 Also for the lane: the films' last card now carries "Run it on your own computer" (bim-ootb `pdf/README.md`, #3540, proven from a clean download: PDF page,
 Sheet history and the ERP with the drop all run on 127.0.0.1 with other hosts blocked; `§LOCAL-VERDICT PASS judged=17`); a lightbulb on the PDF page's bar and
 on Sheet history opens the guide (#3539); the README sends users to the File it page for a sample invoice - give the sample another home before that page is deleted.
+
+## 31. The ERP window host after a zoom: a stale Find panel and a dropped zoom filter (found by FILM 2; investigated 2026-11-29; spec before code)
+§29.11 item 1 ("Lookup Record over the form on re-open") and item 3 ("six entries") were read against legacy by an investigator (read-only; probes and the
+dictionary sweep in the session scratchpad `erp2/`). **Item 3 is CORRECT twin behaviour; item 1 is a DEFECT of the generic window host, wider than first seen.**
+### 31.1 Item 3 - six entries for a three-line invoice: correct, no change
+GardenWorld has two accounting schemas in legacy and in ours, identically: 101 "US/A/US Dollar" (primary) and 200000 "Second Schema GardenWorld Euro"; legacy
+posts every document to each (`DocManager.java:407-412`, `MAcctSchema.java:132-185`); the Euro schema converts at the active Spot rate 0.85 (30 x 0.85 = 25.50;
+`FactLine.java:870-905`); legacy's own Account Viewer opens on the primary schema with a selector and no "all" entry (`WAcctViewer.java:634-638`), as ours does.
+A legacy invoice (103) shows the same two-schema rows, with legacy's -0.01 currency balancing line, which our poster also ports. **For the films: say "two
+accounting schemas; the second is in Euro at 0.85", never "six entries" alone.** Latent gap seen on the way (no effect on this data, NOT in this fix):
+`erp/model_post.js:21-25 schemas()` is a second copy of `getClientAcctSchema` that lacks legacy's GL / Default EXISTS filter and drops an inactive primary;
+the viewer's `accts_posted.js:68-82` has it right - one shared function should serve both (AD-layer law 5).
+### 31.2 Item 1 - the defect (bim-ootb `erp/idempiere.html` at `2ed59c05`)
+The panel is the **Find panel of an EARLIER window, left on screen**. Two generic faults:
+- **(a) `initialQuery` stays armed after a zoom** (set `:1759`, cleared only inside an `if` that a zoom skips, `:2980-2981`). The next plain render of that
+  window - a click on its own window tab (`:1826`), or the fallback when another window is closed (`:1808-1809`) - runs the initial decision as if the window
+  had just been opened: a high-volume window raises Find over the zoomed record; a transaction window flips to only-current-rows and AutoNew.
+- **(b) the Find panel has no owner**: `#idmp-find-ov` / `#idmp-find-mask` hang on `#idmp-main`, removed only by Find itself; closing or switching the window
+  leaves them floating over whatever comes next.
+- **(c) same root: the zoom filter is ONE global**, reset on window activation (`:1751`) and on close (`:1807`), so re-activating a zoomed window silently
+  re-queries unfiltered.
+**Sweep over the dictionary (the claim is X of N, AD-layer law 2): 373 windows with a header tab; 202 zoomed (the role can open them and they hold a row).**
+First zoom clean: 202 of 202. After a click on the window's own tab: **26 of 202 raise Find over the record** (the high-volume ones: Business Partner, Product,
+User, Currency ...); in **26 of 26 the panel survives closing its window**; of 177 that landed on "Record 1 of 1", **130 change on re-activation** (16 raise
+Find, 114 silently widen to the whole table, 19 transaction windows flip to only-current - Invoice becomes "0 records" and AutoNew).
+**Legacy:** the initial decision happens ONCE, at construction (`AbstractADWindowContent.initPanel :379`, called from `ADWindow.java:146`; `initialQuery
+:749-762`, returning at once under a zoom query `:902-906`; with a result `m_onlyCurrentRows = false; gTab.setQuery(result)` `:775-779`); the Find window is
+embedded under its own window's component and dies with it (`:947-955`); each ADWindow keeps its query for its life (`AEnv.java:537-550`). No LEGACY-QUIRK.
+Why no witness saw it: W-DOOR-DROP D2 and the film judged "the form is there" (`#idmp-inline-mount input[data-col]`), which is true under a stale overlay.
+### 31.3 The fix (generic, no per-window branch; deletion stated with the result)
+1. `initialQuery` is consumed on the first render WHATEVER the path; under a zoom for that window it sets `onlyCurrentRows = false` (legacy `:775-779`).
+2. The Find panel belongs to the window that opened it: removed when that window closes; hidden with its window and shown again with it (legacy keeps it
+   under the window's component), never over another window.
+3. The zoom filter lives on the window entry for the window's life; the two global resets go.
+### 31.4 Witness W-ZOOM-REOPEN (headless, the real `erp/idempiere.html`; N from the dictionary, never a hand-picked route)
+For EVERY window of `AD_Window` the role can open that holds a row: (i) zoom -> click its own window tab: 0 Find panels (`#idmp-find-ov` count, not visible
+text), no initial-decision line, the status still "Record 1 of 1" and the same record id; (ii) zoom A, zoom B, close B, close A, zoom A again: 0 Find panels at
+every step; (iii) a high-volume window opened from the MENU (no zoom) still raises its Find first, once - legacy's own behaviour must survive the fix; (iv) a
+transaction window opened from the menu still starts only-current-rows. Verdict lines print X of N; N = 0 is INCONCLUSIVE. Before: (i) fails on 26 of 202 for
+Find and 130 of 177 for the record set, (ii) on 26 of 26. Mutants: the flag re-armed under a zoom; the panel left on close; the filter cleared on activation;
+the menu-open Find suppressed (iii must then fail). W-DOOR-DROP D2 and the film's window check gain "no Find panel over the form".
