@@ -1,0 +1,5 @@
+§VOICE_ERP_ROW row=e1 erp_on_screen=1 spelled_in_voice=1 bare_in_voice=0 voice="Where are we? | M: The E. R. P., logged in as the demo administrator, " ok=true
+§VOICE_ERP_ROW row=e2 erp_on_screen=1 spelled_in_voice=1 bare_in_voice=0 voice="A spreadsheet file, with its invoice cells marked. I drag it onto the " ok=true
+§VOICE_ERP_ROW row=close erp_on_screen=1 spelled_in_voice=1 bare_in_voice=0 voice="E. R. P. is now a utility, no longer a luxury. It is granted free." ok=true
+§VOICE_ERP_CONTROL a planted bare "ERP" row is detected as bare (1) and the rule spells it (M: E. R. P. is now a utility.): true
+§VOICE_ERP rows=3 spelled=3 ok=true

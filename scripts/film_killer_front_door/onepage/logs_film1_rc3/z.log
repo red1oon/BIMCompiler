@@ -1,0 +1,18 @@
+§Z beat=b1 step=b1_032.png->b1_033.png changed_pixels=790766 share=76.70%
+§Z beat=b1 step=b1_045.png->b1_046.png changed_pixels=947134 share=91.86%
+§Z beat=b2a step=b2a_012.png->b2a_013.png changed_pixels=407665 share=39.54%
+§Z beat=b2a2 step=b2a2_008.png->b2a2_009.png changed_pixels=3603 share=0.35%
+§Z beat=b2b step=b2b_025.png->b2b_026.png changed_pixels=3791 share=0.37%
+§Z beat=b2b step=b2b_042.png->b2b_043.png changed_pixels=12815 share=1.24%
+§Z beat=b2c step=b2c_008.png->b2c_009.png changed_pixels=10218 share=0.99%
+§Z beat=b3 step=b3_041.png->b3_042.png changed_pixels=450285 share=43.67%
+§Z beat=b3 step=b3_062.png->b3_063.png changed_pixels=467175 share=45.31%
+§Z beat=b3 step=b3_088.png->b3_089.png changed_pixels=134897 share=13.08%
+§Z beat=b3 step=b3_103.png->b3_104.png changed_pixels=2627 share=0.25%
+§Z beat=b4 step=b4_016.png->b4_017.png changed_pixels=827257 share=80.24%
+§Z beat=b4 step=b4_053.png->b4_054.png changed_pixels=849877 share=82.43%
+§Z beat=b4 step=b4_079.png->b4_080.png changed_pixels=25875 share=2.51%
+§Z beat=b5 step=b5_005.png->b5_006.png changed_pixels=903679 share=87.65%
+§Z beat=b8 step=b8_012.png->b8_013.png changed_pixels=6529 share=0.63%
+§Z beat=b8 step=b8_026.png->b8_027.png changed_pixels=288906 share=28.02%
+§Z_VERDICT PASS steps=17 no_op=0
