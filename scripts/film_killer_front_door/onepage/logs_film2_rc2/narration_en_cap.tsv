@@ -1,0 +1,8 @@
+e1	F: Where are we? | M: The ERP, logged in as the demo administrator, under the HQ organisation. Unprocessed documents: zero.
+e2	M: A spreadsheet file, with its invoice cells marked. I drag it onto the ERP.
+e3	M: Everything in it is known, so one draft appears: In Progress, nothing posted, and the file is attached. Unprocessed documents: one.
+e4a	F: And if the partner is not in the books? | M: It asks before anything is written. Cancel writes nothing.
+e4b	M: Drop it again and press OK. The partner and the two products are made, then the draft, on that partner.
+e5	M: The window's own Complete posts that draft, and its entries are made. After Refresh the row says Posted, and debit equals credit. Unprocessed documents: one.
+e6	M: Refusals are in plain words, and nothing is written: no organisation, no marks, the same number again.
+close	M: ERP is now a utility, no longer a luxury. It is granted free.

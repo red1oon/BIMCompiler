@@ -1,0 +1,13 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT e1 cue=0.00 room=998.70 dur=9.23 -> DETAIL slack=+989.47 words=20
+§NARR_TONE e1#0 F WH rose=0st endDelta=-2.5st want=fall OK "Where are we?"
+§NARR_FIT e2 cue=0.00 room=998.70 dur=5.20 -> DETAIL slack=+993.50 words=16
+§NARR_FIT e3 cue=0.00 room=998.70 dur=8.49 -> DETAIL slack=+990.21 words=21
+§NARR_FIT e4a cue=0.00 room=998.70 dur=5.47 -> DETAIL slack=+993.23 words=18
+§NARR_TONE e4a#0 F YN rose=5.0st endDelta=+1.7st want=rise OK "And if the partner is not in the books?"
+§NARR_FIT e4b cue=0.00 room=998.70 dur=6.07 -> DETAIL slack=+992.63 words=20
+§NARR_FIT e5 cue=0.00 room=998.70 dur=10.62 -> DETAIL slack=+988.08 words=25
+§NARR_FIT e6 cue=0.00 room=998.70 dur=6.51 -> DETAIL slack=+992.19 words=17
+§NARR_FIT close cue=0.00 room=998.70 dur=4.82 -> DETAIL slack=+993.88 words=15
