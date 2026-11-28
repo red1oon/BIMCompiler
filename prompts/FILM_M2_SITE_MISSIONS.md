@@ -1,4 +1,49 @@
-# FILM-M2 (working title) — the site mission loop — script + shot list, REVISED 2026-11-28 to the merged product
+# FILM-M2 — REVISION 2026-11-29 (b): THE CLASH STORY — this block is the script; everything below it (the 14-scene mission loop) is PARKED
+
+# ⚠ DO NOT REMOVE — scope: a WRITTEN script and shot list only. Nothing recorded until the owner says go, in this lane, for THIS revision.
+# Read the log after every run when it is recorded. Every on-screen word and number is read from the product at the recording commit; the code wins over this file.
+# Orders that build what it shows: bim-compiler prompts/MOBILE_PERF.md WO-41 (Go there, merged), WO-36 (Requests' one home), WO-40 (share opens the thread), WO-44 (Reply), WO-45 (this script).
+
+**Owner, 2026-11-29 (verbatim):** *"Film should begin with the graphics of small mobiles and HQ control tower. 'Mobile device can be assigned checklist from HQ' Then zoom into the HQ becomes full screen. … IN BIM VIewer of a building say Hospital Garage, show a clash detection. Then long press to Share to an email. … it will also automatically create a new Request issue tracker … Worker gets as presently zooms to that clash. But there is a button 'Go there' … Also add a third. Feedback button which is a snag back."* · *"note this is mockup without saying so. Can do the code and where Team relay is not setup just mock over as it was proven before. Code ready without running everything for the film."*
+
+**Fable's calls (owner: "decide for me"; each may be overruled):**
+1. **Opening = the owner's graphic, set in the house cover type.** One drawn card: an HQ control tower in the middle, small phones around it joined by thin lines; red kicker `SITE WORK  ·  CH 0`, white title = the owner's sentence `Mobile device can be assigned checklist from HQ`. Then a zoom into the tower that ends on the office screen full frame. This is the cover (house rule 4 keeps its two colours and type; the picture is the owner's).
+2. **Layout** after the zoom: office full frame for the office beats; split LEFT office / RIGHT phone (portrait) once the phone enters — as decided for this film on 2026-11-28.
+3. **Building:** the owner said "say Hospital Garage". The recorder uses the building of that name if the building list has one; if not, the Hospital sample, shown under the name the product shows. A pair of disciplines with clashes on a storey that has compiled rooms (so "Go there" gives room and door, `§GO_THERE level=room`).
+4. **The worker in the film** is a sample person (`Site worker`, a sample address on `example.com`). No real name, number or address on screen.
+5. **The carrier message** (scene 4) is a plain drawn message card holding the real link text the product produced. It is the only drawn thing besides the cover and the last card; the two application windows are always the real application.
+6. **The relay leg** (between scene 6 and scene 7): the recorder hands the worker's signed changes to the office ledger with a fixture under `scripts/film_site_work/` through the same intake the team sync uses. The voice says what the product does ("the team relay carries it"); it does not say how the take was made, and the last card lists no witness verdict for that leg.
+7. English only. Output `Site_work_clash_reply_EN_rc1.mp4` in `~/Videos` (never pushed; only its scripts are).
+
+## Scenes (two voices: F asks what a newcomer would ask, M answers in one or two plain sentences; seconds are derived at build time: speech + 1 to 3 s, cover 3.6 s + the zoom, last card 10 s)
+| # | on screen | evidence line to find in the take's log | what is said (the sense; final words at build time) |
+|---|---|---|---|
+| 0 | the tower-and-phones card, then the zoom into the office screen | none (drawn) | silent |
+| 1 | OFFICE: the viewer on the building; the clash matrix; one pair opened; its list | `§CCA`-family count lines of the pair, the list's total | F: where do the problems on site come from? M: the office finds them. Here two trades cross. |
+| 2 | OFFICE: long-press one clash → the share step → the worker's address typed → Send | `§CLASH_REQUEST assignee= user= request= update=1` · `§CLASH_SHARE via= to=` | F: who fixes it? M: I send it to the person. One address, and it is theirs. |
+| 3 | OFFICE: the ERP's Request window: the thread, its assignee, the first Update | the Request row read back (document no., assignee, 1 Update) | M: and the same moment a Request is open in the ERP, in that person's name. Nobody typed it. |
+| 4 | split; PHONE: the message card with the link → tap → the model opens and lands on the clash | `§HASH_PARSE … clash=… ` with `req`, the landing's fly-to line | F: what does the worker need installed? M: nothing. The link opens the model at the clash. |
+| 5 | PHONE: **Go there** → the sentence (floor · room · door · metres, side) → "Show the way" | `§GO_THERE level=room storey= room= door= ahead_m= side= side_m=` | F: but where is that in the real building? M: it says it in words. Floor, room, which door, how far, which side. |
+| 6 | PHONE: **Reply** → a photo, a short note → Send → the one-line confirmation | `§CLASH_REPLY request= thread= note_chars= photo= update=1 team=` | M: at the spot, the worker answers. A photo, a line. It is saved in their own ERP, on the phone. No signal needed. |
+| 7 | OFFICE: the same Request window: the thread now holds the second Update with the note | the Request read back: 2 Updates, the note's text equal to scene 6 | F: and the office? M: the team relay carries it. The thread has the answer. No server in between. |
+| 8 | the last card | `§FILM_GUIDE url= http=200 anchor=Y` | silent or one closing line |
+
+## Last card (house rule: prior art read, credentials from logs, guide link)
+- **Learned from (read in this lane):** iDempiere `RequestEventHandler.java:186-192` (a Request's changed fields become an Update row) and `MRequest.java` (the Request thread and its assignee, `SalesRep_ID`); the project's own team data relay (`common/comm/`, Teamwork lane).
+- **Credentials (only what a log proves at build time):** bim-ootb #3545 `W-GO-THERE 30/0, red 3/3`; the WO-36 / WO-40 / WO-44 pull requests with their verdict lines IF their witnesses ran — a piece that was cut without a run is listed by its pull request only, with no verdict. Nothing is listed for the relay leg.
+- **Guide link:** a new User Guide section (share a clash to a person → the Request → Go there → Reply) must be live first; `§FILM_GUIDE` must read `http=200 anchor=Y`.
+- Key-sound credit as in the house films, if a typed line is used (scene 2's address is typed with real key sounds, voice after the return key).
+
+## Ready to record (all true, each printed in the recording log)
+1. WO-40 and WO-44 are merged; scenes 2, 3, 6, 7 show their real screens at the recording commit.
+2. The chosen clash gives `§GO_THERE level=room` (else the voice of scene 5 names only what the line names).
+3. The guide section is live.
+4. Headless, CPU only, one browser run at a time; nothing GPU-heavy beside the owner's own work.
+5. The owner has said go for this revision.
+
+---
+
+# (PARKED 2026-11-29) FILM-M2 (working title) — the site mission loop — script + shot list, REVISED 2026-11-28 to the merged product
 
 # ⚠ DO NOT REMOVE — scope: a WRITTEN script and shot list only. Nothing recorded, baked, or published. No recording until (a) every scene below is `READY`
 # (see the READY-TO-RECORD CHECKLIST) and (b) the owner says go (MOBILE_PERF.md ▶ REVIEW LOG "FILM": *"no bake or recording without the owner's go"*).
