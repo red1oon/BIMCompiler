@@ -17,14 +17,18 @@ node guard.js voice > $OD/guard_voice.log 2>&1 || { echo "§GUARD_FAIL see $OD/g
 rm -rf $OD/cards; node cards.js $OD/cards > $OD/cards.log 2>&1 || { echo "§CARDS_FAIL see $OD/cards.log"; exit 3; }; grep -q TOO-TALL $OD/cards.log && { echo "§CARD_TOO_TALL see $OD/cards.log"; exit 3; }
 node guard.js cards > $OD/guard_cards.log 2>&1 || { echo "§GUARD_FAIL see $OD/guard_cards.log"; exit 3; }
 node tsv.js measure $OD/work > $OD/tsv_measure.log 2>&1
-cp $HEAD $OD/work/fm/ass_head.txt; (cd $OD/work/fm && rm -f *.wav && FILM_SEC=400 $PY ../../../$FIT ../narration_en.tsv m $FARG > ../../fit_measure.log 2>&1)
+node voice_erp.js text $OD > $OD/voice_erp.log 2>&1 || { echo "§VOICE_ERP_FAIL see $OD/voice_erp.log"; cat $OD/voice_erp.log | grep VOICE_ERP; exit 3; }; grep -E '^§VOICE_ERP rows' $OD/voice_erp.log
+cp $HEAD $OD/work/fm/ass_head.txt; (cd $OD/work/fm && rm -f *.wav && FILM_SEC=400 $PY ../../../$FIT ../narration_en.tsv m $FARG ../narration_en_cap.tsv > ../../fit_measure.log 2>&1)
 node ../../film_terms/beatmin.js $OD/fit_measure.log $OD/beatmin.json > $OD/beatmin.log 2>&1
 node beatlen.js $OD/beatmin.json $OD/cards/plan.json $OD/beatlen.json > $OD/beatlen.log 2>&1
 rm -rf $OD/rec; node record.js $OD/rec $OD/cards $OD/beatlen.json > $OD/record.log 2>&1
 node tsv.js build $OD/work $OD/record.log $OD/cards/plan.json > $OD/tsv_build.log 2>&1
+node voice_erp.js text $OD > $OD/voice_erp_build.log 2>&1 || { echo "§VOICE_ERP_FAIL see $OD/voice_erp_build.log"; exit 3; }; grep -E '^§VOICE_ERP rows' $OD/voice_erp_build.log
 cp $HEAD $OD/work/fit/ass_head.txt; D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $OD/rec/film_silent.mp4)
 rm -f $OD/work/film_voice.mp4
-(cd $OD/work/fit && rm -f *.wav && FILM_SEC=$D $PY ../../../$FIT ../narration_en.tsv $FTAG $FARG > ../../fit.log 2>&1 && python3 ../../../../../film_neuro/ass_noverlap.py ${FTAG}.ass > ../../ass_noverlap.log && FILM_SEC=$D python3 ../../../$MUX $FTAG ../../rec/film_silent.mp4 ../film_voice.mp4 > ../../mux.log 2>&1)
+(cd $OD/work/fit && rm -f *.wav && FILM_SEC=$D $PY ../../../$FIT ../narration_en.tsv $FTAG $FARG ../narration_en_cap.tsv > ../../fit.log 2>&1 && python3 ../../../../../film_neuro/ass_noverlap.py ${FTAG}.ass > ../../ass_noverlap.log && FILM_SEC=$D python3 ../../../$MUX $FTAG ../../rec/film_silent.mp4 ../film_voice.mp4 > ../../mux.log 2>&1)
+node voice_erp.js ass $OD > $OD/voice_erp_ass.log 2>&1 || { echo "§VOICE_ERP_ASS_FAIL see $OD/voice_erp_ass.log"; exit 3; }; grep -E 'VERDICT' $OD/voice_erp_ass.log
+$PY voice_erp_asr.py $OD > $OD/voice_erp_asr.log 2>&1 || { echo "§VOICE_ERP_ASR_FAIL see $OD/voice_erp_asr.log"; grep -E 'VOICE_ERP' $OD/voice_erp_asr.log | cut -c1-300; exit 3; }; grep -E 'VERDICT' $OD/voice_erp_asr.log
 $PY keys.py $OD/rec/keys.json $D $OD/work/keys.wav > $OD/keys.log 2>&1 || { echo "§KEYS_FAIL see $OD/keys.log"; exit 3; }
 # the key sounds under the voice: the picture and the captions are copied as they are, only the sound is mixed (KEYVOL of their own 0.5 peak)
 ffmpeg -y -v error -i $OD/work/film_voice.mp4 -i $OD/work/keys.wav -filter_complex "[1:a]volume=$KEYVOL[k];[0:a][k]amix=inputs=2:duration=first:normalize=0[a]" -map 0:v -c:v copy -map "[a]" -c:a aac -b:a 192k "$OUTMP4" > $OD/keysmix.log 2>&1
