@@ -17,14 +17,16 @@ function verifyPrior(items) { return items.map(it => { let t = null;
   if (t == null) return { it, ok: false, why: 'file not readable: ' + it.file }; const i = t.indexOf(it.text); if (i < 0) return { it, ok: false, why: 'cited words not in ' + path.basename(it.file) };
   const line = t.slice(0, i).split('\n').length; if (it.lineMin && (line < it.lineMin || line > it.lineMax)) return { it, ok: false, why: 'cited at line ' + line + ' not in ' + it.lineMin + '-' + it.lineMax };
   return { it, ok: true, line, read: READ_DATE }; }); }
-// credentials: read from the build's own logs. #3545 (WO-41 Go there): the last line of viewer/tests/witness_go_there.log on origin/main. #3547 (WO-36): verdict lines of that PR's body (gh).
-// WO-50 #3557 (opening the link makes the Request; its run also re-proved the Reply): the two logs on origin/main. (WO-40's share-to-a-person witness is retired by WO-50: no slot.)
+// credentials: read from the build's own logs, each PINNED to the merge commit of the PR it credits (a later PR rewrites the same log on main: WO-51 #3566 re-ran W-GO-THERE, W-CLASH-REPLY and
+// W-CLASH-OPEN-REQUEST; read at main the #3545 line would be WO-51's run, verdict=FAIL for its 3 known room-name failures on that machine's Duplex copy). #3547: verdict lines of the PR body (gh).
+// WO-51 #3566 (the way in from the entrance, the GPS line): W-CLASH-REPLY from its log at its merge commit (the GPS line, H3 with a geolocation); W-GO-THERE-ENTRANCE from its PR body (the witness wrote no log file).
 const CREDS = [
-  { slot: 'go-there', pr: 3545, label: 'W-GO-THERE', kind: 'log', repo: OOTB, ref: 'origin/main', file: 'viewer/tests/witness_go_there.log', re: /^§W-GO-THERE (checks=\d+ fail=\d+ reds=\d+\/\d+ detected population=\w+ verdict=PASS)$/m },
+  { slot: 'go-there', pr: 3545, label: 'W-GO-THERE', kind: 'log', repo: OOTB, ref: '17933c2e437c5ebb501c04926c54c30a3eb0b035', file: 'viewer/tests/witness_go_there.log', re: /^§W-GO-THERE (checks=\d+ fail=\d+ reds=\d+\/\d+ detected population=\w+ verdict=PASS)$/m },
   { slot: 'one-home', pr: 3547, label: 'W-REQUEST-ONE-HOME', kind: 'prbody', re: /^§W-REQUEST-ONE-HOME (checks=\d+ fail=\d+ red=\d+\/\d+) \(.*\) (verdict=PASS)$/m },
   { slot: 'ledger-core', pr: 3547, label: 'W-LEDGER-CORE', kind: 'prbody', re: /^§W-LEDGER-CORE (checks=\d+ fail=\d+ red=\d+\/\d+ verdict=PASS)\(part=all\)$/m },
-  { slot: 'wo50', pr: 3557, label: 'W-CLASH-OPEN-REQUEST', kind: 'log', repo: OOTB, ref: 'origin/main', file: 'viewer/tests/witness_clash_open_request.log', re: /^§W-CLASH-OPEN-REQUEST (checks=\d+ fail=\d+ reds=\d+\/\d+ detected population=\w+ verdict=PASS\(part=all\))$/m },
-  { slot: 'reply', pr: 3557, label: 'W-CLASH-REPLY', kind: 'log', repo: OOTB, ref: 'origin/main', file: 'viewer/tests/witness_clash_reply.log', re: /^§W-CLASH-REPLY (checks=\d+ fail=\d+ reds=\d+\/\d+ detected population=\w+ verdict=PASS\(part=all\))$/m }];
+  { slot: 'wo50', pr: 3557, label: 'W-CLASH-OPEN-REQUEST', kind: 'log', repo: OOTB, ref: 'd6dfe1d53833f4d487292eb7a4f950be177fc91c', file: 'viewer/tests/witness_clash_open_request.log', re: /^§W-CLASH-OPEN-REQUEST (checks=\d+ fail=\d+ reds=\d+\/\d+ detected population=\w+ verdict=PASS\(part=all\))$/m },
+  { slot: 'wo51-entrance', pr: 3566, label: 'W-GO-THERE-ENTRANCE', kind: 'prbody', re: /§W-GO-THERE-ENTRANCE (checks=\d+ fail=0 building=Hospital population=\S+ verdict=PASS)/ },
+  { slot: 'wo51-reply', pr: 3566, label: 'W-CLASH-REPLY', kind: 'log', repo: OOTB, ref: '7dad25ec397c5796ef455936b6644ced21c28f53', file: 'viewer/tests/witness_clash_reply.log', re: /^§W-CLASH-REPLY (checks=\d+ fail=\d+ reds=\d+\/\d+ detected population=\w+ verdict=PASS\(part=all\))$/m }];
 function prInfo(n, repo) { const r = cp.spawnSync('gh', ['pr', 'view', String(n), '-R', repo || 'red1oon/bim-ootb', '--json', 'state,body,title'], { encoding: 'utf8' }); try { return JSON.parse(r.stdout); } catch (e) { return null; } }
 function verifyCreds(items) { const cache = {}; return items.map(c => {
   if (c.kind === 'pending' || !c.pr) return { c, ok: false, empty: true, why: 'slot empty (its PR is not merged / its log does not exist yet)' };
