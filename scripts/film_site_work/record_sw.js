@@ -121,21 +121,24 @@ const fillText = (page, sel, text, link) => page.evaluate(([sel, text, link]) =>
     await O.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }); await O.mouse.move(960, 600); await O.keyboard.press('Home');
     for (let i = 0; i < 20 && !cons.O.some(t => /^§ROOM_HOME /.test(t)); i++) await O.waitForTimeout(300);
     await O.waitForTimeout(3000);
-    // the building's extent ON SCREEN: every element centre projected, the 2nd-98th percentile box (a stray tree or site object far off does not count); Home leaves it small on a wide site,
-    // so the recorder dollies in ALONG Home's own view direction (and pans) until that box is 80% of the frame height or 85% of its width — a recorder camera move, logged with both boxes
-    const cam = await O.evaluate(() => { const A = window.APP, rows = A.dbQuery('SELECT center_x, center_y, center_z FROM element_transforms'), W = innerWidth, Hh = innerHeight;
-      const V = rows.map(r => { const p = A.ifc2three(r[0], r[1], r[2]); return new THREE.Vector3(p.x, p.y, p.z); }), pc = (a, q) => a[Math.min(a.length - 1, Math.max(0, Math.round(q * (a.length - 1))))];
-      const box = () => { A.camera.updateMatrixWorld(); const xs = [], ys = []; V.forEach(v => { const q = v.clone().project(A.camera); xs.push((q.x + 1) / 2 * W); ys.push((1 - q.y) / 2 * Hh); }); xs.sort((a, b) => a - b); ys.sort((a, b) => a - b); return [pc(xs, 0.02), pc(xs, 0.98), pc(ys, 0.02), pc(ys, 0.98)]; };
+    // the building's extent ON SCREEN: the box of the element boxes (centre -/+ half size), 1st-99th percentile per axis (a stray tree or site object far off does not count), its 8 corners projected.
+    // Home leaves it small on a wide site, so the recorder dollies in ALONG Home's own view direction (and pans) until that box is 92% of the frame height or width — a recorder camera move, logged.
+    // (The take of 2026-11-29 23:00 fitted the element CENTRES to 80% height: the hull ran past the frame at the top and bottom; the corners of the box keep the whole building inside.)
+    const cam = await O.evaluate(() => { const A = window.APP, hb = !!A._hasBbox, rows = A.dbQuery(hb ? 'SELECT center_x, center_y, center_z, bbox_x, bbox_y, bbox_z FROM element_transforms' : 'SELECT center_x, center_y, center_z, 0, 0, 0 FROM element_transforms'), W = innerWidth, Hh = innerHeight;
+      const pc = (a, q) => { a.sort((x, y) => x - y); return a[Math.min(a.length - 1, Math.max(0, Math.round(q * (a.length - 1))))]; };
+      const lo = [0, 1, 2].map(k => pc(rows.map(r => r[k] - (r[k + 3] || 0) / 2), 0.01)), hi = [0, 1, 2].map(k => pc(rows.map(r => r[k] + (r[k + 3] || 0) / 2), 0.99));
+      const V = []; for (const x of [lo[0], hi[0]]) for (const y of [lo[1], hi[1]]) for (const z of [lo[2], hi[2]]) { const p = A.ifc2three(x, y, z); V.push(new THREE.Vector3(p.x, p.y, p.z)); }
+      const box = () => { A.camera.updateMatrixWorld(); const S = V.map(v => { const q = v.clone().project(A.camera); return [(q.x + 1) / 2 * W, (1 - q.y) / 2 * Hh]; }); return [Math.min(...S.map(s => s[0])), Math.max(...S.map(s => s[0])), Math.min(...S.map(s => s[1])), Math.max(...S.map(s => s[1]))]; };
       const f = a => a.toArray().map(v => v.toFixed(2)).join(','), b0 = box(), home = { pos: f(A.camera.position), tgt: f(A.controls.target) };
       const dir = A.camera.position.clone().sub(A.controls.target), tgt = A.controls.target.clone(); let dist = dir.length(); dir.normalize(); let b = b0, k = 0;
-      for (k = 0; k < 12; k++) { const ew = b[1] - b[0], eh = b[3] - b[2], r = Math.max(ew / (W * 0.85), eh / (Hh * 0.80)), cx = (b[0] + b[1]) / 2 - W / 2, cy = (b[2] + b[3]) / 2 - Hh / 2;
-        if (Math.abs(r - 1) < 0.03 && Math.abs(cx) < 8 && Math.abs(cy) < 8) break;
+      for (k = 0; k < 16; k++) { const ew = b[1] - b[0], eh = b[3] - b[2], r = Math.max(ew / (W * 0.92), eh / (Hh * 0.92)), cx = (b[0] + b[1]) / 2 - W / 2, cy = (b[2] + b[3]) / 2 - Hh / 2;
+        if (Math.abs(r - 1) < 0.02 && Math.abs(cx) < 6 && Math.abs(cy) < 6) break;
         const wpp = 2 * Math.tan(A.camera.fov * Math.PI / 360) * dist / Hh, right = new THREE.Vector3().setFromMatrixColumn(A.camera.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(A.camera.matrixWorld, 1);
-        tgt.addScaledVector(right, cx * wpp).addScaledVector(up, -cy * wpp); dist *= r; A.camera.position.copy(tgt).addScaledVector(dir, dist); A.controls.target.copy(tgt); A.controls.update(); b = box(); }
+        tgt.addScaledVector(right, cx * wpp).addScaledVector(up, -cy * wpp); dist *= Math.min(Math.max(r, 0.6), 1.6); A.camera.position.copy(tgt).addScaledVector(dir, dist); A.controls.target.copy(tgt); A.controls.update(); b = box(); }
       if (A.markDirty) A.markDirty(); const fill = bb => ((bb[1] - bb[0]) / W).toFixed(3) + 'x' + ((bb[3] - bb[2]) / Hh).toFixed(3);
-      return { home, pos: f(A.camera.position), tgt: f(A.controls.target), before: fill(b0), after: fill(b), iters: k, box: b.map(v => Math.round(v)).join(',') }; });
+      return { home, pos: f(A.camera.position), tgt: f(A.controls.target), before: fill(b0), after: fill(b), iters: k, box: b.map(v => Math.round(v)).join(','), hb }; });
     cons.O.push('§SW_CAMERA home pos=' + cam.pos + ' tgt=' + cam.tgt + ' home_pos=' + cam.home.pos + ' home_tgt=' + cam.home.tgt + ' building_fill_home=' + cam.before + ' building_fill=' + cam.after + ' box_px=' + cam.box + ' iters=' + cam.iters +
-      ' (fill = the 2nd-98th percentile box of the element centres on screen, width x height of the frame; a recorder dolly along the Home view direction)');
+      ' bbox_cols=' + cam.hb + ' (fill = the building box (1st-99th percentile of the element boxes) on screen, width x height of the frame; a recorder dolly along the Home view direction)');
     await O.waitForTimeout(2500);
     await snapL(O); still({ frames: null });
     await O.evaluate(() => window._shortcuts.c());
@@ -250,11 +253,17 @@ const fillText = (page, sel, text, link) => page.evaluate(([sel, text, link]) =>
         const right = new THREE.Vector3().setFromMatrixColumn(A.camera.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(A.camera.matrixWorld, 1); tgt.addScaledVector(right, dx).addScaledVector(up, -dy); }
       if (A.markDirty) A.markDirty(); const f = a => a.toArray().map(v => v.toFixed(2)).join(','); return { n: V.length, before, after: inView(), moved: 1, iters: k, pos: f(A.camera.position), tgt: f(A.controls.target), free_top: Math.round(free.y0) }; });
     cons.P.push('§SW_CAMERA route points=' + fr.n + ' in_view_before=' + fr.before + ' in_view_after=' + fr.after + ' moved=' + fr.moved + (fr.moved ? ' pos=' + fr.pos + ' tgt=' + fr.tgt + ' iters=' + fr.iters + ' free_top_px=' + fr.free_top + ' (a recorder camera move: the product leaves the camera on the clash)' : ''));
-    await P.waitForTimeout(2000);
+    // the route is a hairline over a busy building: the viewer's own X-ray (A.toggleXray, the one the walk mode switches on by itself, viewer/walk.js) fades the building for this shot, then goes off again
+    const xr = await P.evaluate(() => { const A = window.APP; if (A.xrayOn || typeof A.toggleXray !== 'function') return { on: !!A.xrayOn, by: 'none' }; try { A.toggleXray(); } catch (e) { return { on: false, by: 'error ' + e.message }; } if (A.markDirty) A.markDirty(); return { on: !!A.xrayOn, by: 'recorder' }; });
+    say('§SW_XRAY route shot ' + JSON.stringify(xr) + ' (the viewer\'s own X-ray for the route still; off again before the photo)');
+    await P.waitForTimeout(2500);
     const desc = await P.evaluate(() => { const e = document.getElementById('gothere-desc'); return e ? { shown: !!e.offsetWidth, text: e.textContent } : null; }); cons.P.push('§SW_DESC ' + JSON.stringify(desc));
     await snapR(P); still({ mode: 'phone', frames: null });
+    if (xr.by === 'recorder') { await P.evaluate(() => { const A = window.APP; if (A.xrayOn) A.toggleXray(); if (A.markDirty) A.markDirty(); }); await P.waitForTimeout(1500); say('§SW_XRAY off'); }
     // the camera back on the clash (where the link landed it), so the Reply's photo is the clash, not the route view
-    if (fr.moved) { await P.evaluate(s => { const A = window.APP; A.camera.position.fromArray(s.p); A.controls.target.fromArray(s.t); A.controls.update(); if (A.markDirty) A.markDirty(); }, camSave); await P.waitForTimeout(1500); say('§SW_CAMERA restored to the clash view pos=' + camSave.p.map(v => v.toFixed(2)).join(',')); } }, 'P');
+    if (fr.moved) { await P.evaluate(s => { const A = window.APP; A.camera.position.fromArray(s.p); A.controls.target.fromArray(s.t); A.controls.update(); if (A.markDirty) A.markDirty(); }, camSave); await P.waitForTimeout(1500); say('§SW_CAMERA restored to the clash view pos=' + camSave.p.map(v => v.toFixed(2)).join(',')); }
+    // done with the way: the worker taps the box's × (the product's own close: the route and the box go, §GO_THERE_DESC shown=0 why=close), so the Reply's photo is the clash itself
+    const xc = await center(P, '#gothere-desc-close'); if (xc) { await snapR(P); still({ mode: 'phone', frames: 16, tapR: xc }); await P.tap('#gothere-desc-close'); await P.waitForTimeout(1200); await snapR(P); still({ mode: 'phone', frames: 20 }); } }, 'P');
   // ---- scene 6: Reply -> a note typed -> the product's own capture as the photo -> Send -> the one-line confirmation (the phone adds where it is: gps=fix) ----
   let photoMeta = null, photoB64 = null;
   await beat('s6', 6, [wo51 ? /^§CLASH_REPLY request=\S+ thread=found note_chars=\d+ photo=[1-9]\d* voice=none update=1 .*gps=fix/ : /^§CLASH_REPLY request=\S+ thread=found note_chars=\d+ photo=[1-9]\d* voice=none update=1 /, /^§SW_REPLY_STATUS "Saved to the Request on this device\./], async () => {
