@@ -56,16 +56,30 @@ const PF = JSON.parse(C.fs.readFileSync(C.path.join(CARDS, 'phone_frame.json'), 
 const ring = (t, ox, oy) => t ? `-stroke '#FF6B78' -strokewidth 5 -fill 'rgba(255,107,120,0.18)' -draw 'circle ${Math.round(ox + t[0])},${Math.round(oy + t[1])} ${Math.round(ox + t[0] + 24)},${Math.round(oy + t[1])}' ` : '';
 const cache = {}; let nComp = 0;
 function composite(x) { const key = [x.mode, x.l, x.r, x.tap, x.tapR].join('|'); if (cache[key]) return cache[key]; const out = C.path.join(COMP, String(nComp++).padStart(5, '0') + '.png');
-  if (x.mode === 'phone') sh(`convert '${PBG}' '${C.path.join(REC, x.r)}' -geometry +${PF.x}+${PF.y} -composite ${ring(x.tapR, PF.x, PF.y)}'${out}'`);
-  else sh(`convert '${C.path.join(REC, x.l)}' ${ring(x.tap, 0, 0)}'${out}'`);
+  // every picture is written as 8-bit RGB without alpha (PNG24): the concat demuxer keeps showing the previous picture when the pixel format changes between files (rgba after rgb24 or back;
+  // measured on the first rc2 build, 2026-11-29: scene 5 played the scene-4 chat for its whole length, because a tap ring's translucent fill made those composites rgba)
+  if (x.mode === 'phone') sh(`convert '${PBG}' '${C.path.join(REC, x.r)}' -geometry +${PF.x}+${PF.y} -composite ${ring(x.tapR, PF.x, PF.y)}-alpha off 'PNG24:${out}'`);
+  else sh(`convert '${C.path.join(REC, x.l)}' ${ring(x.tap, 0, 0)}-alpha off 'PNG24:${out}'`);
   cache[key] = out; return out; }
-const list = [], planned = [];
-plan.forEach(p => p.items.forEach(it => { const img = it.img || composite(it.x); list.push("file '" + img + "'\nduration " + (it.frames / FPS).toFixed(6)); planned.push(it.frames); }));
+const list = [], planned = [], norm = {};
+// a card picture (cover, zooms, relay, last card) is used as it is when it is already RGB, else a PNG24 copy is used (same reason as above)
+const rgb = img => { if (norm[img]) return norm[img]; const pf = sh(`ffprobe -v error -show_entries stream=pix_fmt -of csv=p=0 '${img}'`).trim(); if (pf === 'rgb24') return (norm[img] = img);
+  const out = C.path.join(COMP, 'n' + String(Object.keys(norm).length).padStart(5, '0') + '.png'); sh(`convert '${img}' -alpha off 'PNG24:${out}'`); return (norm[img] = out); };
+plan.forEach(p => p.items.forEach(it => { const img = it.img ? rgb(it.img) : composite(it.x); list.push("file '" + img + "'\nduration " + (it.frames / FPS).toFixed(6)); planned.push(it.frames); }));
 const lastImg = list[list.length - 1].match(/file '([^']+)'/)[1]; C.fs.writeFileSync(C.path.join(B, 'list.txt'), list.join('\n') + "\nfile '" + lastImg + "'\n");
+const fmts = {}; new Set(list.map(l => l.match(/file '([^']+)'/)[1])).forEach(f => { const pf = sh(`ffprobe -v error -show_entries stream=pix_fmt -of csv=p=0 '${f}'`).trim(); fmts[pf] = (fmts[pf] || 0) + 1; });
+say('§PICTURE_FORMAT ' + JSON.stringify(fmts) + ' ' + (Object.keys(fmts).length === 1 && fmts.rgb24 ? 'OK one pixel format' : 'MIXED'));
+if (!(Object.keys(fmts).length === 1 && fmts.rgb24)) process.exit(1);
 say('§PICTURE composites=' + nComp + ' stills=' + planned.length + ' planned_frames=' + tot + ' office=full 1920x1080 phone_screen=' + PF.w + 'x' + PF.h + '@' + PF.x + ',' + PF.y + ' (phone_bg.png, cards_sw.js)');
 sh('ffmpeg -y -v error -f concat -safe 0 -i ' + C.path.join(B, 'list.txt') + ' -vf fps=' + FPS + ',format=yuv420p -vsync cfr -frames:v ' + tot + ' -c:v libx264 -crf 17 ' + C.path.join(B, 'film_silent.mp4'));
 const got = +sh('ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 ' + C.path.join(B, 'film_silent.mp4')).trim();
 say('§FILM_DONE dur=' + (got / FPS).toFixed(3) + ' frames=' + got + ' planned=' + tot + (got === tot ? '' : ' MISMATCH')); if (got !== tot) process.exit(1);
+// the falsifier for a frozen picture: the encoded film, decoded at the middle of every picture that lasts 3 frames or more, must show THAT picture (MAE < 0.02 after the yuv420 round trip)
+{ let at = 0, n = 0, bad = []; const chk = C.path.join(B, 'chk.png');
+  list.forEach((l, i) => { const img = l.match(/file '([^']+)'/)[1], fr = planned[i]; if (fr >= 3) { n++; sh('ffmpeg -v error -y -ss ' + ((at + fr / 2) / FPS).toFixed(4) + ' -i ' + C.path.join(B, 'film_silent.mp4') + ' -frames:v 1 ' + chk);
+      const r = cp.spawnSync('compare', ['-metric', 'MAE', chk, img, 'null:'], { encoding: 'utf8' }), m = Number((/\(([\d.e+-]+)\)/.exec(r.stderr || '') || [])[1]); if (!(m < 0.02)) bad.push({ i, t: (at / FPS).toFixed(2), img: C.path.basename(img), mae: m }); }
+    at += fr; });
+  say('§PICTURE_CHECK pictures_checked=' + n + ' wrong=' + bad.length + (bad.length ? ' first=' + JSON.stringify(bad.slice(0, 5)) : '') + ' ' + (bad.length ? 'FAIL' : 'OK')); if (bad.length) process.exit(1); }
 const typed = keys.some(k => k.k === 'r'); say('§FILM_KEYS typed=' + keys.filter(k => k.k === 'k').length + ' returns=' + keys.filter(k => k.k === 'r').length); C.fs.mkdirSync(C.path.join(B, 'rec'), { recursive: true }); C.fs.writeFileSync(C.path.join(B, 'rec', 'keys.json'), JSON.stringify(keys));
 // ---- 4 cues from the picture, fit, mux ----
 const rows = []; narr.forEach(b => { const p = plan.find(x => x.id === b.id), nx = plan[plan.indexOf(p) + 1]; rows.push({ id: b.id, a: p.start / FPS + p.voiceAt, b: (nx ? nx.start : tot) / FPS, text: b.text }); });
