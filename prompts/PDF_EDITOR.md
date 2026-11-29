@@ -4,7 +4,8 @@
 # run (§PDFED-* lines); the exit code is not evidence. Code will live in bim-ootb (`pdf/` page + engine); this file is the lane record.
 
 ## ▶ RESUME HERE (2026-11-28) — call sign **'resume killer'**: start at the ▶▶ block of `prompts/SHEET_FRONT_DOOR.md`. The PDF editor is now ONE page that edits where it understands and keeps the original around it: its current spec is SHEET_FRONT_DOOR §18.0 (it absorbs this file's P4 text-edit phase); this file keeps the clean-room rule, the KillerPDF yardstick (§2) and the write-back + history results (§4.3-4.6)
-- **P0 VIEW DONE (witness) 2026-11-27** with the S10 report reader: bim-ootb `pdf/` (PR #3470), results §4.2. **1 of 14 groups** (G1) is in part at parity:
+- **YARDSTICK SWITCHED 2026-11-29 to iLovePDF's 33 public tools (§2; owner: "The free iLovePDF is the one i was referring to as KillerPDF" ... "Yes, switch the yardstick to iLovePDF"). By it: **0 of 33 at parity, 2 in part** (Edit PDF, PDF to EXCEL).**
+- **P0 VIEW DONE (witness) 2026-11-27** with the S10 report reader: bim-ootb `pdf/` (PR #3470), results §4.2. (by the OLD 14-group KillerPDF yardstick: G1 in part):
   open, pages on demand, find, outline, password and damaged files; NOT yet: the 5 view modes, tabs, split panes, clickable links.
 - **P4 NARROW DONE (witness) 2026-11-27: numbers only**, rewritten in the box the source map names (bim-ootb #3477, #3478; spec §4.3,
   results §4.4): no reflow, right edge kept, the old run gone from the file, a digit missing from the embedded subset → refused or a
@@ -24,9 +25,16 @@ already can reverse engineer from learning?"*
 The reference product is **KillerPDF** by "Steve the Killer" (news: Neowin; GPLv3; v1.9.6 per its site, 2026-11-24; ~4.5k GitHub
 stars). It is **C# / .NET / WPF, Windows only** (README: "needs Windows 10 or later"; Linux #9 and ARM64 #270 still open). It
 cannot run in a browser, on a Mac, on Linux or on a phone. That is the opening.
+**Correction 2026-11-29 (owner, verbatim): *"The free iLovePDF is the one i was referring to as KillerPDF."* · *"Yes, switch the yardstick to iLovePDF."***
+KillerPDF (above) is a real, different product - the Windows desktop program studied first; it stays here as history. **The reference product is now
+iLovePDF** (ILOVEPDF, S.L., Barcelona; a web service with a free tier and desktop / mobile apps on Premium). Its model is the opposite of ours: files are
+UPLOADED and processed on its servers ("deleted ... within TWO (2) HOURS of being processed on ILOVEPDF's servers", its privacy policy rev. 2026-02-19,
+section 6); the free tier limits files per task and size per task (§2). Ours never sends the file anywhere and has no account or limits - that, not breadth,
+is the opening.
 
 ## 1. CLEAN-ROOM RULE (non-negotiable)
-- **Never read KillerPDF's source** (or any GPL PDF editor's source) for this lane: GPLv3 code cannot enter our MIT / GPL-2.0
+- **Never read KillerPDF's source** (or any GPL PDF editor's source), and **never copy anything of iLovePDF's** (proprietary: its public tool list and
+  pricing page are the only inputs) for this lane: GPLv3 code cannot enter our MIT / GPL-2.0
   files, and a clean room is the only defensible way to match a product's behaviour.
 - Allowed inputs: (1) its **public feature list and documentation** = WHAT to build (the denominator, §2); (2) the **PDF
   standard** ISO 32000-2:2020 (PDF 2.0), free from the PDF Association (sponsored edition, Errata Collection 2) = HOW; (3)
@@ -34,26 +42,49 @@ cannot run in a browser, on a Mac, on Linux or on a phone. That is the opening.
 - Its public bug reports are fair input as **named falsifiers** (what a correct editor must not do), e.g. #413 "editing texts
   shifts line, and keeps old texts parts".
 
-## 2. DENOMINATOR — KillerPDF's public feature list (read 2026-11-27 from killerpdf.net + README), grouped
-Claims in this lane are "X of N groups at parity", N from this table, never a hand-picked subset. Browser limits are stated, not hidden.
-
-| # | Group (their public wording, condensed) | Browser can? |
-|---|---|---|
-| G1 | View: 5 view modes, tabs, split panes, search, outline, links; open password-protected and broken-xref PDFs | yes |
-| G2 | Organise: merge, split, extract, reorder, rotate, crop, resize, straighten, page labels, bookmarks, TOC generation | yes |
-| G3 | Annotate: text boxes, drawing, highlights, shapes, stamps, images, measurements, reusable signatures (drawn) | yes |
-| G4 | Edit text in place by line or paragraph; find and replace across the document | yes (hardest, §4 P4) |
-| G5 | Images: move, resize, extract | yes |
-| G6 | Forms: create, fill, recognise fields, flatten, FDF/XFDF, XFA conversion | yes (XFA: partial, stated) |
-| G7 | Redaction: by area, text search, pattern (email, phone, card, IBAN), content removed and verified before save | yes |
-| G8 | OCR: page/region to clipboard, make scans searchable, scan words to editable text with uncertain-word review | yes (WASM OCR) |
-| G9 | Compare two PDFs: difference regions + changed percentage | yes |
-| G10 | Export: Word, Excel, PowerPoint, HTML, Markdown, text, JSON, EPUB 3, page images; DOCX/XLSX to PDF | yes (Office formats via JS writers) |
-| G11 | Security: AES-256 passwords, certificate recipients | yes (needs own encryption layer, §3) |
-| G12 | Signing: certificate (.pfx) signing, RFC 3161 timestamps, signature inspection; **Windows certificate store** | .pfx yes; **OS cert store NO**; timestamp needs a network call |
-| G13 | Quality: preflight, PDF/UA-1/2 accessibility checks, print production, 300 DPI print, colour management | partly (checks yes; colour-managed print limited) |
-| G14 | Automation: guided tasks, macros, watched folders, data merge, 73 command-line commands | partly (no CLI in a page; watched folders Chromium-only via File System Access; node CLI possible) |
-| — | Reads EPUB and DjVu; TWAIN scanning; legacy DOC/XLS via installed Office | DjVu/EPUB possible; **TWAIN NO**; **installed Office NO** |
+## 2. DENOMINATOR — iLovePDF's public tool list (read 2026-11-29 from ilovepdf.com, its "All PDF tools" menu, grouped as the site groups them)
+Claims in this lane are "X of 33 tools at parity", N from this table, never a hand-picked subset. Browser limits are stated, not hidden. The former
+denominator (KillerPDF's 14 groups, read 2026-11-27) is in this file's git history before 2026-11-29. "Free tier" = iLovePDF's own pricing page: files per
+task / size per task on its free plan; **P** = not on its free plan.
+| Group | Tool (its name) | Its free tier | Ours today | Phase |
+|---|---|---|---|---|
+| Organize | Merge PDF | 100 files / 300 MB | no | P1 |
+| Organize | Split PDF | 1 / 100 MB ("Smart" split P) | no | P1 |
+| Organize | Remove pages | - | no | P1 |
+| Organize | Extract pages | - | no | P1 |
+| Organize | Organize PDF (sort, delete, add pages) | 5 / 100 MB | no | P1 |
+| Organize | Scan to PDF (from a phone camera) | - | no | P6 |
+| Optimize | Compress PDF | 5 / 300 MB | no | P9 |
+| Optimize | Repair PDF | 1 / 100 MB | no (a damaged file is opened or NAMED, not repaired and saved) | P9 |
+| Optimize | OCR PDF | 1 / 15 MB ("Advanced" P) | no | P6 |
+| Convert to PDF | JPG to PDF | 20 / 40 MB | no | P3 |
+| Convert to PDF | WORD to PDF | 1 / 15 MB | no | P8 |
+| Convert to PDF | POWERPOINT to PDF | 1 / 15 MB | no | P8 |
+| Convert to PDF | EXCEL to PDF | 1 / 15 MB | no (the report engine prints our OWN reports, §19) | P8 |
+| Convert to PDF | HTML to PDF | - | no | P8 |
+| Convert from PDF | PDF to JPG | 2 / 25 MB | no | P3 |
+| Convert from PDF | PDF to WORD | 1 / 15 MB (OCR P) | no | P8 |
+| Convert from PDF | PDF to POWERPOINT | 1 / 15 MB (OCR P) | no | P8 |
+| Convert from PDF | PDF to EXCEL | 1 / 15 MB (OCR P) | **in part**: a page's table read as a sheet, .xlsx with its formulas and the history; page by page | S10 |
+| Convert from PDF | PDF to PDF/A | P | no | P9 |
+| Edit | Rotate PDF | 20 / 100 MB | no | P1 |
+| Edit | Add page numbers | 2 / 100 MB | no | P1 |
+| Edit | Add watermark | 2 / 100 MB | no | P2 |
+| Edit | Crop PDF | 1 / 100 MB | no | P1 |
+| Edit | Edit PDF (add text, images, shapes, drawing; existing text since 2026-02-27 by its blog) | 1 / 100 MB | **in part**: existing text and figures changed where they stand, one line at a time, in the file's own font (a missing glyph is said); totals follow; history in the file. NOT: add text, images, shapes, drawing | P4, P2 |
+| Edit | PDF Forms (detect, create, fill) | 1 / 15 MB | no | P2 |
+| Security | Unlock PDF | 2 / 100 MB | no (a password file is opened to VIEW; §38 D1) | P7 |
+| Security | Protect PDF | 2 / 100 MB | no | P7 |
+| Security | Sign PDF (self, or request others) | 3 / 50 MB | no | P2 (drawn), P7 (certificate) |
+| Security | Redact PDF | 1 / 400 MB ("Smart" P) | no | P5 |
+| Security | Compare PDF | 2 / 400 MB | no | P3 |
+| Intelligence | AI Summarizer | P | **out of scope**: no AI inside (positioning, 2026-10-02) | - |
+| Intelligence | Translate PDF | P | **out of scope**: no AI inside | - |
+| Intelligence | PDF to Markdown | 1 / 15 MB | no | P3 |
+**By count: 0 of 33 at parity, 2 in part (PDF to EXCEL, Edit PDF), 2 out of scope by our own positioning (31 judged).** What iLovePDF does NOT list and
+ours does: the file never leaves the device and works offline; no account, no limits; totals follow an edited figure; the edit history travels inside the
+file; a marked file opens as a draft in the ERP. Its own app + workflow features (desktop / mobile apps, "Create a workflow", e-signature requests via
+iLoveSign) are not PDF tools and not counted.
 
 ## 3. Architecture (decided 2026-11-27, owner delegated: "go with your best")
 - **One page, one engine, all local.** `pdf/` page in bim-ootb, PWA-cached (sw.js), works offline; the file is read with the File
@@ -73,18 +104,18 @@ Claims in this lane are "X of N groups at parity", N from this table, never a ha
   tamper check, merge two copies); the report reader (S10) turns a report's tables into a checked spreadsheet and prints it back.
 
 ## 4. Phases — each with its witness claim BEFORE code (claim → the issue it exposes → falsifier)
-| Phase | Groups | Claim | Falsifier |
+| Phase | iLovePDF tools (§2) | Claim | Falsifier |
 |---|---|---|---|
-| **P0 VIEW** | G1 | Opens the corpus (§5) with page count, text and outline equal to an independent reader (poppler `pdfinfo` / `pdftotext`) per file; a broken-xref file opens or is NAMED, never a blank page | a file reported "opened" with 0 pages; text differs |
-| **P1 ORGANISE** | G2 | merge/split/reorder/rotate/extract: page count, per-page text and per-page rotation equal the operation's arithmetic, checked by re-reading the saved bytes | swap two pages silently |
-| **P2 ANNOTATE + FORMS** | G3, G6 | an annotation or field value written, saved, reopened by an independent reader, is present with the same rect/value; flatten leaves no field and the value in the page text | annotation lost on save |
-| **P3 IMAGES + COMPARE + EXPORT(text/md/json/html/images)** | G5, G9, G10 part | compare reports 0% on identical files and the exact changed page on a one-page edit; exports re-read equal to the source text | compare says 0% after an edit |
-| **P4 EDIT TEXT IN PLACE** | G4 | after replacing a run: re-extracted text has the new string, **the old string is gone, no other run moved** (KillerPDF #413 as the named falsifier), font is the original when every glyph exists in its embedded subset, else a STATED substitution (`§PDFED-FONT-SUB`), never silent | old text left behind; neighbouring line shifted |
-| **P5 REDACT** | G7 | after redaction: the text search finds 0 hits, the raw decompressed content streams contain 0 occurrences, any image under the area is cut, and the save is refused if any check fails | text hidden under a black box but still in the stream |
-| **P6 OCR** | G8 | a scan of a known page → searchable PDF whose text matches the source within a stated character error rate, uncertain words listed | VACUOUS if no words found |
-| **P7 SECURE + SIGN (.pfx)** | G11, G12 part | an AES-256 file we write opens in an independent reader with the password only; a signature we make verifies in an independent validator; a 1-byte change after signing is reported as broken | signature "valid" after tamper |
-| **P8 OFFICE EXPORT / IMPORT** | G10 rest | DOCX/XLSX/PPTX written open in LibreOffice headless with text equal; XLSX tables via S10 with totals checked | — |
-| **P9 QUALITY + AUTOMATION** | G13, G14 part | PDF/UA and preflight findings equal veraPDF's on the same files (veraPDF as oracle); a node CLI runs the same engine | — |
+| **P0 VIEW** | (viewing: not an iLovePDF tool) | Opens the corpus (§5) with page count, text and outline equal to an independent reader (poppler `pdfinfo` / `pdftotext`) per file; a broken-xref file opens or is NAMED, never a blank page | a file reported "opened" with 0 pages; text differs |
+| **P1 ORGANISE** | Merge, Split, Remove, Extract, Organize, Rotate, Crop, Page numbers | merge/split/reorder/rotate/extract: page count, per-page text and per-page rotation equal the operation's arithmetic, checked by re-reading the saved bytes | swap two pages silently |
+| **P2 ANNOTATE + FORMS** | Edit PDF (add), PDF Forms, Watermark, Sign (drawn) | an annotation or field value written, saved, reopened by an independent reader, is present with the same rect/value; flatten leaves no field and the value in the page text | annotation lost on save |
+| **P3 IMAGES + COMPARE + EXPORT(text/md/json/html/images)** | Compare, PDF to JPG, JPG to PDF, PDF to Markdown | compare reports 0% on identical files and the exact changed page on a one-page edit; exports re-read equal to the source text | compare says 0% after an edit |
+| **P4 EDIT TEXT IN PLACE** | Edit PDF (existing text) | after replacing a run: re-extracted text has the new string, **the old string is gone, no other run moved** (KillerPDF #413 as the named falsifier), font is the original when every glyph exists in its embedded subset, else a STATED substitution (`§PDFED-FONT-SUB`), never silent | old text left behind; neighbouring line shifted |
+| **P5 REDACT** | Redact | after redaction: the text search finds 0 hits, the raw decompressed content streams contain 0 occurrences, any image under the area is cut, and the save is refused if any check fails | text hidden under a black box but still in the stream |
+| **P6 OCR** | OCR, Scan to PDF | a scan of a known page → searchable PDF whose text matches the source within a stated character error rate, uncertain words listed | VACUOUS if no words found |
+| **P7 SECURE + SIGN (.pfx)** | Protect, Unlock, Sign (certificate) | an AES-256 file we write opens in an independent reader with the password only; a signature we make verifies in an independent validator; a 1-byte change after signing is reported as broken | signature "valid" after tamper |
+| **P8 OFFICE EXPORT / IMPORT** | Word / PowerPoint / Excel / HTML to and from PDF | DOCX/XLSX/PPTX written open in LibreOffice headless with text equal; XLSX tables via S10 with totals checked | — |
+| **P9 QUALITY + AUTOMATION** | Compress, Repair, PDF/A | PDF/UA and preflight findings equal veraPDF's on the same files (veraPDF as oracle); a node CLI runs the same engine | — |
 
 Order of value for our users (reports): P0 → P1 → P2 → P4 → P5 → S10 reader; P6-P9 after.
 
@@ -96,7 +127,7 @@ Order of value for our users (reports): P0 → P1 → P2 → P4 → P5 → S10 r
 ## 6. Honest scale
 KillerPDF reports ~145,000 lines of its own C# engine, 8,508 engine tests and a 47,024-file corpus (its own figures, not
 verified). P0-P3 sit mostly on existing libraries. P4 (text edit), P5 (redaction), P7 (encryption + signing) and P9 (PDF/UA) are
-the deep parts. Claims stay "X of 14 groups", each backed by its phase witness, never "parity" in general.
+the deep parts. Claims stay "X of 33 tools" (§2), each backed by its phase witness, never "parity" in general.
 
 ## 4.1 Phase P0 in detail (spec 2026-11-27, before code) — with `SHEET_FRONT_DOOR.md` §7 (S10)
 Code (bim-ootb): `pdf/pdf_open.js` (open + describe, the one owner of "is this file open"), `pdf/index.html` (the page),

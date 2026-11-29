@@ -63,7 +63,8 @@ XML inside the file" ahead (§37.1 last paragraph - asked, not answered).
    Factur-X as an input (the public corpus holds 77 ZUGFeRD files), a layout remembered per supplier, the designer overlay (§23).
 
 ### Owner rulings that bind (dated, verbatim where short)
-- Two stages: standalone first, the ERP when the user chooses (2026-11-27). History belongs in the file. Clean-room: never read KillerPDF's (GPLv3) source.
+- Two stages: standalone first, the ERP when the user chooses (2026-11-27). History belongs in the file. Clean-room: never read KillerPDF's (GPLv3) source; never copy anything of iLovePDF's. **The yardstick is iLovePDF's 33
+  public tools** (owner 2026-11-29: *"The free iLovePDF is the one i was referring to as KillerPDF"*; table and our count in `PDF_EDITOR.md` §2).
 - One page, edit where understood, keep the original around it; a missing glyph takes the closest font with a red "font not same" box and Ctrl-Z (2026-11-28).
 - **No novelty claim** until a prior-art search is done; a first look is §29.9 (drop-to-draft, Factur-X and zonal OCR all exist). Sell fast / light / easy / offline.
 - **Totals behave like Excel** (2026-11-28, §30): *"it is intelligent in predicting and knowing what formulas are behind"*.
@@ -1574,6 +1575,7 @@ outside file add up; 3 outside files "do NOT add up" (not checked whether the mi
 `885.00`, which looks like a misread); 9 are "not judged: no total row found". The core promise works on our layout and seldom yet on other people's.
 
 ### 17.4 Where it sits for a user, against KillerPDF (the C# desktop program studied first, §2 of PDF_EDITOR.md) and Adobe Acrobat (2026-11-28)
+**Superseded 2026-11-29: the yardstick is now iLovePDF's 33 tools (PDF_EDITOR.md §2: 0 at parity, 2 in part). Kept below as history.**
 Against KillerPDF's 14 public feature groups (PDF_EDITOR §2, the denominator): ours covers **G1 in part** (view, find, outline, password; no view modes, tabs,
 split panes), a **narrow slice of G4** (numbers only, not text), a **narrow slice of G10** (.xlsx only). **0 of the other 11 groups** (organise, annotate, images,
 forms, redaction, OCR, compare, security, signing, quality, automation). KillerPDF is a Windows desktop program by its own list (Windows certificate store,
@@ -2867,3 +2869,69 @@ cell, unmarked, so the ERP minted its own). Tax, several lines and discounts wer
 **An observation for the owner (not decided, §33 said "Factur-X is a later INPUT"):** 70 of these 90 real invoices already carry the whole invoice as XML
 inside the PDF - the drop could draft from that XML with NO marking, and §37's comparison would then be exact by construction. Whether to move that ahead
 of 1-2 above is the owner's call (Malaysia's MyInvois is its own e-invoice format; the public set is German).
+
+## 38. The PDF page as a STANDALONE product: fix what it claims, test what a user meets (owner 2026-11-29: "Yes proceed"; spec before code)
+The owner asked what is pending for the PDF editor to stand alone; the coordinator's answer (from §30.4, §36.4, §36.6, §26.3, the Open list): (1) faults in
+what the page already claims, (2) what a user meets that was never tested, then (3) organise / fill / sign (P3) and (4) the guide. This section is (1) + (2),
+four slices, each its own builder, worktree and DRAFT PR; (3) and (4) get their own sections after.
+**Slice A - two writer faults (`pdf/pdf_write.js`, `pdf/report_reader.js` if the cause is there).**
+- A1 **centred column:** a column whose cells share a CENTRE (and not an edge) is centred; an edited cell is written centred on its old centre, so the next
+  read finds the same column numeric. Today `alignOf` breaks the tie of equal-width cells to the RIGHT (§36.4: `20 Stk` -> `3 Stk` sits ~2 pt off and the
+  column stops reading as numbers). Decide alignment from the column's cells of DIFFERENT widths where any exist; a column of equal-width cells is centred
+  only if the reader's band says so (its centres agree within the band tolerance and its edges do not); otherwise today's rule, stated in the log.
+- A2 **more decimals than the column prints:** a typed `2.5` in a column that prints `2` is written as typed (`2.5`), as a spreadsheet shows what was
+  typed; a followed total whose EXACT value needs more decimals than its own column prints is refused by name (`needs-more-decimals`: "B10 would be 12.375;
+  its column prints 2 decimals") - never rounded silently. The red "font not same" box on a followed total (§30.4) stays: hiding a font change is worse.
+- Witness: claims in `witness_pdf_write.js` (+ the page witness `witness_edit_sheet.js` for A1 through the real page), poppler re-read, a mutant per rule.
+**Slice B - three real-file faults not yet understood (investigate FIRST, the cause stated in a § line before any fix).** B1 one real hybrid PDF refused
+"object stream 2652 is missing" (§26.3); B2 `witness_pdf_mobile.js` U6 on two real multi-page files: "page 3 on screen, Read as sheet read page 2"; B3 the
+Thai title of the sample report draws clipped at its top. B1/B2 use the owner's PDFs by COUNT only (`PDFM_LIST`, §17) - never a name or content in git. Each:
+cause, fix, the old engine pinned to a commit vs the new over every PDF on this machine by count (no file newly refused, no edit changed elsewhere), poppler
+and ghostscript read the result.
+**Slice C - the lane's checks can fail for what they name, and run in CI.** C1 `witness_edit_sheet.js` mutant sweep: `one-sheet-only` points at text that
+left `pdf/index.html` with #3546 (re-point it at the code that now owns that rule); `open-race` is killed only by timing (make the race deterministic in the
+witness - a held response, not a sleep) -> 18/18 on three runs in a row. C2 the node-only witnesses of this lane (`witness_sheet_reader.js`,
+`witness_pdf_write.js`, `witness_pdfed_p0.js`, `witness_pdf_history.js`) join the CI fast tier the way the existing 40 do (`CI-TIER` list), with their run
+time stated; a planted red proves CI goes red.
+**Slice D - what a standalone user meets, never tested.** D1 **password-locked PDFs:** the page asks for the password (pdf.js), shows and reads the file;
+an EDIT of an encrypted file is refused by name ("this PDF is password-protected: saving an edit would remove its protection") - our writer writes no
+encryption (PDF_EDITOR.md §3, G11). Fixtures made by a real tool on this machine (LibreOffice's PDF export with an open password), not hand-made bytes.
+D2 **the saved .xlsx in a real spreadsheet program:** LibreOffice is installed here (`soffice`): a Download .xlsx of the sample and of a marked file opened
+headless (`soffice --headless --convert-to csv` per sheet, or its macro), the figures, the formulas' results and the hidden sheets' presence compared with
+the page; WPS (`/snap/bin/wps-office.et`) only if it can run headless (else stated, not faked). D3 **marking on a phone:** the marks panel driven through a
+phone viewport with touch events (as `witness_pdf_mobile.js` does), the sample marked to "Ready", the download carries the same marks as on a desktop.
+**Done = each slice's witness green locally AND on the live site where it has a live switch, re-run by the coordinator, results under this section.**
+
+### 38.1 RESULTS 2026-11-29 - slices B, C, D merged (coordinator re-ran each; slice A still building)
+**C - the lane's checks can fail for what they name, and run in CI (bim-ootb #3561 `da264ae4`).** `one-sheet-only` re-pointed at `pdf/index.html` ~479 (the
+`_door_tags` clause #3546 added); `open-race` made deterministic (the big file's read held on a controlled promise, released late; new check `H9
+late-read-superseded`): coordinator `§EDSHEET-MUTANTS killed=18/18`, `§EDSHEET-VERDICT PASS judged=73`. The four node witnesses joined `tests/ci_fast_tier.json`
+(appended, not regenerated - a regeneration would add ~95 unprobed witnesses and DROP `witness_pdf_write.js`, which is over the 10 s cutoff and listed by
+hand: a pin mechanism in `scripts/gen_ci_tier.js` is open). CI run 46251982165: `§CI_TIER_RESULT listed=44 green=44`, the four at 0.5 / 14.5 / 0.7 / 2.2 s; a
+planted red turns the tier red. **Found only on the real runner:** its ghostscript 10.06 writes xref STREAMS by default, so two witnesses' gs-made copies
+crashed (`-dCompatibilityLevel=1.4` added); a `ci.yml` step installs poppler + ghostscript if missing.
+**B - three real-file faults (bim-ootb #3563 `ea9e451e`; twin bim-compiler #1470).** B1 CAUSE: a stale `/XRefStm` whose 15,681 type-2 rows name 32 object
+streams the file does not hold (their own rows are free), only `/StructTreeRoot` points in; FIX `pdf/pdf_write.js` `load()` `/*MUT-DEADSTM*/` - rows of a
+dead stream read as null, a LIVE unreadable stream still refused. Old (`29d9af8d`) vs new over 293 distinct PDFs on this machine (counts only): writable
+after a one-word edit 200 -> 201, newly refused 0, page / sheet / run changed 0, all 200 old outputs byte-identical; poppler / ghostscript read the new one
+silently. Coordinator: `§PDFWR-VERDICT PASS judged=116` `killed=24/24`. B2 CAUSE: `track()` took the middle of `#pages` clipped to the screen, ignoring the
+sticky toolbar (99 px), so on 3 landscape pages at 390 px wide the middle fell in the gap above page 3; FIX `pdf/index.html` `track()` `/*MUT-TRACKHDR*/`;
+the three real files: old U6 fails 3 of 3, new 0 (coordinator, same list); a made 3-landscape file now always runs, mutant killed. B3 CAUSE: pdfkit puts a
+run's baseline at y + THAT font's ascender; Noto Sans Thai (1061/1000 em) vs Liberation Sans (905) put Thai runs 2.2 pt low at 14 pt - the clip cut the
+FOOT (not the top, as §38 said); FIX `erp/overlay/ninja/ninja_pdf.js` + its bim-compiler twin `build/erp/ninja_pdf.js` (#1470): each run lifted onto the
+Latin baseline (`runsOnLatinBaseline=` in `§NINJA_PDF`). Coordinator: `§NINJAPDF-C5 PASS` (Thai ink kept 0.996, was 0.735; baseline difference 0 pt),
+N6 ONE ENGINE PASS against #1470, `killed=8/8`.
+**Pre-existing, re-checked on main `29d9af8d` by the coordinator (NOT this work):** `witness_ninja_pdf` N3 FAIL judged=7 failed=3 identical on main (older
+than §30 totals-follow); `witness_pdf_mobile` M1 (first page painted within 3 s on a phone) fails on the big real files on the OLD page too (3.3-5.1 s).
+**Open from B:** the committed sample `pdf/corpus/trial_balance_th.pdf` was NOT regenerated (a binary; writer / reader witnesses pin its positions) - the
+live sample keeps the old Thai baseline until the owner says to replace it; "(Trial Balance)", the Latin half of the sample title, is clipped by its column
+(Excel would overflow it into the empty neighbour cells).
+**D - what a standalone user meets (bim-ootb #3562 `ee9e3c19`).** New `pdf/tests/witness_pdf_standalone.js`; coordinator: `§PDFSTANDALONE-VERDICT PASS
+judged=30 failed=0`, `killed=7/7`. D1: the page asks for the password in the page (Cancel lets the file go, a wrong one is said), shows it, "Read as
+sheet" equals its unlocked twin, an EDIT is refused in §38's words, Download of an unedited locked file returns its exact bytes (still encrypted); an
+owner-password-only file too; fixtures made by LibreOffice Writer's PDF export at test time. D2: the saved .xlsx (sample report with formulas, sample
+invoice, marked invoice) read by LibreOffice 24.2.7.2: figures, texts and RECALCULATED formula results equal the page's sheet; `_door_source`,
+`_door_history`, `_door_tags` present and hidden; the history re-joined verifies. D3: 390x844 touch-only phone marks the sample to Ready; its marks are
+byte-equal to the desktop run's. WPS: not judged (no headless mode here). **This machine has LibreOffice Writer + Math but NOT Calc** (the lane's earlier
+note "not installed" was right for Calc): D2 runs on a private Calc overlay in `/tmp/lo_calc_overlay` made by `pdf/tests/lo_calc_overlay.sh` (same 24.2.7
+packages, no root) - not durable; the permanent fix is `sudo apt install libreoffice-calc` (the owner's machine). Without Calc D2 prints INCONCLUSIVE.
