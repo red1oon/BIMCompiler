@@ -9,7 +9,7 @@
 **Fable's calls (owner: "decide for me"; each may be overruled):**
 1. **Opening = the owner's graphic, set in the house cover type.** One drawn card: an HQ control tower in the middle, small phones around it joined by thin lines; red kicker `SITE WORK  ·  CH 0`, white title = the owner's sentence `Mobile device can be assigned checklist from HQ`. Then a zoom into the tower that ends on the office screen full frame. This is the cover (house rule 4 keeps its two colours and type; the picture is the owner's).
 2. **Layout** after the zoom: office full frame for the office beats; split LEFT office / RIGHT phone (portrait) once the phone enters — as decided for this film on 2026-11-28.
-3. **Building: `HospitalGarage`** — the landing page's own garage building (bim-ootb `index.html:498`, `HospitalGarage_extracted.db`; owner 2026-11-29: *"There is garage on landed building."*), opened from the landing page as a user would. The clash shown is one from a pair of disciplines that has clashes; if its storey has compiled rooms "Go there" gives room and door (`§GO_THERE level=room`), else the voice of scene 5 names only what the line names.
+3. **Building: `Clinic`, else `Hospital`** — both on the landing page (bim-ootb `index.html:493-495`); owner 2026-11-29: *"use Clinic or Hospital which has rooms"* (this replaces HospitalGarage). Measured on the local files: both carry room containment (`rel_contained_in_space`: Clinic 2,133 rows, Hospital 8,474) and doors (254 / 440); Clinic is the lighter file (130 MB against 265 MB), so it is tried first. Before the take the recorder picks a clash whose log line reads `§GO_THERE level=room` with a door; if no Clinic clash gives that, it uses Hospital. Opened from the landing page as a user would.
 4. **The worker in the film** is a sample person (`Site worker`, a sample address on `example.com`). No real name, number or address on screen.
 5. **The carrier message** (scene 4) is a plain drawn message card holding the real link text the product produced. It is the only drawn thing besides the cover and the last card; the two application windows are always the real application.
 6. **The relay leg** (between scene 6 and scene 7): the recorder hands the worker's signed changes to the office ledger with a fixture under `scripts/film_site_work/` through the same intake the team sync uses. The voice says what the product does ("the team relay carries it"); it does not say how the take was made, and the last card lists no witness verdict for that leg.
@@ -36,7 +36,7 @@
 
 ## Ready to record (all true, each printed in the recording log)
 1. WO-40 and WO-44 are merged; scenes 2, 3, 6, 7 show their real screens at the recording commit.
-2. The chosen clash gives `§GO_THERE level=room` (else the voice of scene 5 names only what the line names).
+2. The chosen clash gives `§GO_THERE level=room` with a door (Clinic first, else Hospital); no take without it.
 3. The guide section is live.
 4. Headless, CPU only, one browser run at a time; nothing GPU-heavy beside the owner's own work.
 5. The owner has said go for this revision.
