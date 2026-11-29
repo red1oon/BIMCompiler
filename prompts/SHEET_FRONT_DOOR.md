@@ -2611,3 +2611,22 @@ price list's currency, as before); Price and Amount are optional and the verdict
 the network off (the lazy files are not precached); password-locked PDFs; marks on page 2+; a workbook number printed as 1.234,56 is still misread by the
 engine's `dec()` when dropped by hand; W-LOCAL-INSTALL has no mutant for a missing `pdf/` beside `erp/`; the guide does not cover marking or the drop;
 `§DOORDROP-NET pageRequestsToOtherHosts=15` in the full local run, not looked at; `witness_ci_tier.js` red on main before this work.
+
+## 35. Two witnesses that cannot judge the live site (build order 3; spec 2026-11-29, before code)
+**The defect (§34.4).** (a) W-DOOR-DROP P8 on `DOORDROP_BASE=<live>`: `cost` FAILS and `lazy`'s request count is VACUOUS. Live, `pdfFiles()`
+(`erp/tests/witness_door_drop.js:495`) reads the page's own resource timing and gets 0 PDF files after a drop that the page's own `§DOOR-DROP-COST-PDF` line says
+fetched 41. Why it reads 0 is NOT known yet (candidates to rule in or out by measurement, not by guess: the resource-timing buffer is full - 250 entries by
+default, the ERP loads more before a drop; the files come through a service worker or a `fetch` + eval path that timing does not list). (b) W-PDF-MARKS has no
+live switch at all: it only judges a page it serves itself.
+**The rule.** A count the witness cannot take is `INCONCLUSIVE`, never a 0 that PASSes `lazy` or FAILs `cost`. The fix is in the WITNESS (the instrument), not
+the page, unless the measurement shows the page really did not fetch the files.
+**Build.** (1) Measure why live timing reads 0 and print it as a `§DOORDROP-NET-INSTRUMENT` line (buffer size and entry count before/after, whether the
+page has a controlling service worker, how the PDF files arrived). (2) Make the live count real (e.g. `performance.setResourceTimingBufferSize` set from
+`evaluateOnNewDocument` before the page loads, or CDP `Network` events on the page AND its service-worker target) - whichever the measurement shows works.
+(3) If after (2) a count still cannot be taken, P8 `lazy` and `cost` print `INCONCLUSIVE <why>` and the verdict line says `PASS-PARTIAL` (not `PASS`).
+(4) W-PDF-MARKS: `PDFMARKS_URL=<site url>` judges the live `pdf/` page with the same claims; claims that need the local server (M6 byte-identity to the
+commit `BASE`, mutants) are printed `not judged live`, and the verdict says so.
+**Witness of the witness.** Live P8: `lazy` judged with a real count (the PDF files requested before the first drop = 0, after >= 5), `cost` PASS, the verdict
+`PASS judged=N failed=0`, or `PASS-PARTIAL` with the one named reason. Mutant (local): a page that loads `pdf_open.js` at boot (before any drop) -> `lazy`
+FAILS on BOTH the local and the timing instrument (proves the live instrument can see a request). W-PDF-MARKS live: the same M1-M5 claims PASS on the live
+page; with a wrong URL it says it could not open the page (no PASS).
