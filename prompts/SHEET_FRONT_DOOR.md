@@ -2867,3 +2867,35 @@ cell, unmarked, so the ERP minted its own). Tax, several lines and discounts wer
 **An observation for the owner (not decided, §33 said "Factur-X is a later INPUT"):** 70 of these 90 real invoices already carry the whole invoice as XML
 inside the PDF - the drop could draft from that XML with NO marking, and §37's comparison would then be exact by construction. Whether to move that ahead
 of 1-2 above is the owner's call (Malaysia's MyInvois is its own e-invoice format; the public set is German).
+
+## 38. The PDF page as a STANDALONE product: fix what it claims, test what a user meets (owner 2026-11-29: "Yes proceed"; spec before code)
+The owner asked what is pending for the PDF editor to stand alone; the coordinator's answer (from §30.4, §36.4, §36.6, §26.3, the Open list): (1) faults in
+what the page already claims, (2) what a user meets that was never tested, then (3) organise / fill / sign (P3) and (4) the guide. This section is (1) + (2),
+four slices, each its own builder, worktree and DRAFT PR; (3) and (4) get their own sections after.
+**Slice A - two writer faults (`pdf/pdf_write.js`, `pdf/report_reader.js` if the cause is there).**
+- A1 **centred column:** a column whose cells share a CENTRE (and not an edge) is centred; an edited cell is written centred on its old centre, so the next
+  read finds the same column numeric. Today `alignOf` breaks the tie of equal-width cells to the RIGHT (§36.4: `20 Stk` -> `3 Stk` sits ~2 pt off and the
+  column stops reading as numbers). Decide alignment from the column's cells of DIFFERENT widths where any exist; a column of equal-width cells is centred
+  only if the reader's band says so (its centres agree within the band tolerance and its edges do not); otherwise today's rule, stated in the log.
+- A2 **more decimals than the column prints:** a typed `2.5` in a column that prints `2` is written as typed (`2.5`), as a spreadsheet shows what was
+  typed; a followed total whose EXACT value needs more decimals than its own column prints is refused by name (`needs-more-decimals`: "B10 would be 12.375;
+  its column prints 2 decimals") - never rounded silently. The red "font not same" box on a followed total (§30.4) stays: hiding a font change is worse.
+- Witness: claims in `witness_pdf_write.js` (+ the page witness `witness_edit_sheet.js` for A1 through the real page), poppler re-read, a mutant per rule.
+**Slice B - three real-file faults not yet understood (investigate FIRST, the cause stated in a § line before any fix).** B1 one real hybrid PDF refused
+"object stream 2652 is missing" (§26.3); B2 `witness_pdf_mobile.js` U6 on two real multi-page files: "page 3 on screen, Read as sheet read page 2"; B3 the
+Thai title of the sample report draws clipped at its top. B1/B2 use the owner's PDFs by COUNT only (`PDFM_LIST`, §17) - never a name or content in git. Each:
+cause, fix, the old engine pinned to a commit vs the new over every PDF on this machine by count (no file newly refused, no edit changed elsewhere), poppler
+and ghostscript read the result.
+**Slice C - the lane's checks can fail for what they name, and run in CI.** C1 `witness_edit_sheet.js` mutant sweep: `one-sheet-only` points at text that
+left `pdf/index.html` with #3546 (re-point it at the code that now owns that rule); `open-race` is killed only by timing (make the race deterministic in the
+witness - a held response, not a sleep) -> 18/18 on three runs in a row. C2 the node-only witnesses of this lane (`witness_sheet_reader.js`,
+`witness_pdf_write.js`, `witness_pdfed_p0.js`, `witness_pdf_history.js`) join the CI fast tier the way the existing 40 do (`CI-TIER` list), with their run
+time stated; a planted red proves CI goes red.
+**Slice D - what a standalone user meets, never tested.** D1 **password-locked PDFs:** the page asks for the password (pdf.js), shows and reads the file;
+an EDIT of an encrypted file is refused by name ("this PDF is password-protected: saving an edit would remove its protection") - our writer writes no
+encryption (PDF_EDITOR.md §3, G11). Fixtures made by a real tool on this machine (LibreOffice's PDF export with an open password), not hand-made bytes.
+D2 **the saved .xlsx in a real spreadsheet program:** LibreOffice is installed here (`soffice`): a Download .xlsx of the sample and of a marked file opened
+headless (`soffice --headless --convert-to csv` per sheet, or its macro), the figures, the formulas' results and the hidden sheets' presence compared with
+the page; WPS (`/snap/bin/wps-office.et`) only if it can run headless (else stated, not faked). D3 **marking on a phone:** the marks panel driven through a
+phone viewport with touch events (as `witness_pdf_mobile.js` does), the sample marked to "Ready", the download carries the same marks as on a desktop.
+**Done = each slice's witness green locally AND on the live site where it has a live switch, re-run by the coordinator, results under this section.**
