@@ -42,10 +42,14 @@ table + process, `AD_ImpFormat`) when a SECOND document kind is asked for; Factu
   off (the lazy PDF files are not precached); password-locked PDFs; marks on page 2+.
 
 ### In flight - NOT merged
-Nothing in flight. Drafts kept, NOT to be merged as they stand: **R-B #3558** (§36.4) and **R-D #3559** (§36.6) - NO-OPs on real files; parts reusable.
-Public corpus: `/tmp/wt-reader-ra/corpus_public/` (re-download from `pdf/tests/corpus_public_manifest.json` if `/tmp` was cleared).
-**§37 MEASURED (§37.1): hand-marking reaches Ready on 2 of 70 real invoices.** NEXT = the build order below, unless the owner moves "draft from the
-XML inside the file" ahead (§37.1 last paragraph - asked, not answered).
+Nothing in flight. Drafts kept, NOT to be merged as they stand: **R-B #3558** (§36.4), **R-D #3559** (§36.6) - NO-OPs on real files; parts reusable.
+**§38 (1)+(2) DONE and LIVE** (§38.1, §38.2): writer faults, real-file faults, checks in CI, password PDFs / LibreOffice .xlsx / phone marking.
+**Yardstick = iLovePDF's 33 tools** (`PDF_EDITOR.md` §2, owner 2026-11-29): 0 at parity, 2 in part. **NEXT for the standalone page = §38 (3): organise
+(Merge, Split, Remove, Extract, Organize, Rotate, Crop, Page numbers - 8 of 33, pdf-lib), then fill / watermark / add text / drawn signature, then (4) the
+guide** - each its own spec section first. For the ERP side the next is §37.1's order (marks on page 2+, mark part of a cell).
+**Asked the owner, not answered (2026-11-29):** (1) `sudo apt install libreoffice-calc` (D2 runs on a /tmp overlay till then); (2) regenerate the committed
+sample `pdf/corpus/trial_balance_th.pdf` with the Thai baseline fix and re-pin its witnesses?; (3) let a cell's text overflow into empty neighbours as
+Excel does (the sample title's "(Trial Balance)")?; (4) draft from the Factur-X / ZUGFeRD XML inside a file ahead of marks on page 2+ (§37.1)?
 
 ### DONE 2026-11-29 (third session; every line re-run by the coordinator, results in the named section)
 - §32 Donate off by DATA, live (#3553, §32.1: a boot overlay, not the seed patch - the patch is hashed into the Team base). - §31 window host (#3544, §31.5).
@@ -2935,3 +2939,18 @@ invoice, marked invoice) read by LibreOffice 24.2.7.2: figures, texts and RECALC
 byte-equal to the desktop run's. WPS: not judged (no headless mode here). **This machine has LibreOffice Writer + Math but NOT Calc** (the lane's earlier
 note "not installed" was right for Calc): D2 runs on a private Calc overlay in `/tmp/lo_calc_overlay` made by `pdf/tests/lo_calc_overlay.sh` (same 24.2.7
 packages, no root) - not durable; the permanent fix is `sudo apt install libreoffice-calc` (the owner's machine). Without Calc D2 prints INCONCLUSIVE.
+
+### 38.2 RESULT 2026-11-29 - slice A merged, LIVE; §38 (1)+(2) DONE (bim-ootb #3564 `294a3538`; coordinator re-ran, local and live)
+A1 CAUSE: `alignOf` (`pdf/pdf_write.js`) judged only a column's NUMBER cells; cells of one width share left, right and centre, so the tie went right. FIX:
+when the number cells cannot decide, the whole band decides (centre only if more cells share a centre than either edge, strictly); a tie keeps today's
+rule and is logged `§PDF_WRITE-ALIGN ... basis=cells|band|tie`. A2 CAUSE: `printLike` refused any figure with more decimals than its column. FIX (narrowed
+by the builder, kept by the coordinator): a TYPED figure in a column that prints NO decimals is written as typed (`2.5`); a column that prints 2 still refuses
+a typed `1.234` (never rounded - `witness_pdf_write_page.js` `refuse-decimals` stays); a followed total needing more decimals is refused
+`needs-more-decimals` ("B7 would be 50.5; its column prints no decimals"), bytes unchanged.
+Coordinator, after merging main: `§PDFWR-VERDICT PASS judged=126` `killed=29/29` (A's band mutant renumbered M29 - B had taken M24); `§EDSHEET-VERDICT PASS
+judged=75 mutants=19/19` (E3H: centre 210.00 -> 210.00, right 250.00 -> 250.00); `§SREAD` 64 13/13; `§PDFWP` 22; `§PDFSTANDALONE` 30; `§PDFMARKS` 55.
+**LIVE** (`EDSHEET_URL=https://red1oon.github.io/bim-ootb/pdf/`): `§EDSHEET-VERDICT PASS judged=75`, E3H PASS. Real files (builder): reader counts
+unchanged on both corpora, guard all zero; on this machine 94 cells in 11 files now judged centred, 14 editable - the new engine keeps the centre on 14 of
+14, the old on 0. **Slice D LIVE:** `§PDFSTANDALONE-VERDICT PASS-PARTIAL judged=30 failed=0` (mutants local-only).
+**Deploy note (cost 20 min today):** bim-ootb's bot auto-merge is a `GITHUB_TOKEN` push, which starts NO workflow - so #3562, #3563, #3564 were merged but not
+deployed until `gh workflow run deploy-pages.yml --ref main` (the workflow's own comment says so). After a bot merge, dispatch the deploy, then judge live.
