@@ -2664,3 +2664,42 @@ an open-source invoice extraction project). (b) may be named in a commit; (a) ne
 `DoorMarks.suggest` pre-fill proved; no lever may turn a table that ADDED UP into one that does not, or change a cell of a file it does not newly reach
 (the reach probe compares every page-1 sheet byte for byte against the pinned baseline); W-PDF-WRITE, W-EDIT-SHEET, W-SHEET-READER, W-PDF-MARKS stay green.
 A lever that moves no count is reported as NO-OP, not merged.
+
+### 35.1 RESULT 2026-11-29 - both witnesses judge the live site (bim-ootb #3551, Sonnet builder; coordinator re-ran every line below)
+**Cause, measured** (`§DOORDROP-NET-INSTRUMENT`, default buffer, live): `getEntries=250 ... bufferFullEvents=49` - the resource-timing buffer was FULL before the
+drop, so the page listed 0 of the 8 PDF files it fetched; 7 of 8 came through the ERP's service worker, as script tags; CDP page events saw 1 of 8 (not an
+instrument). Fix in the witness only: a `PerformanceObserver` + `setResourceTimingBufferSize(100000)` installed by `evaluateOnNewDocument`. P8 is now `lazy`
+(globals), `lazy-server`, `lazy-timing`, `cost`, `cost-requests`; a count it cannot take prints `INCONCLUSIVE <why>` and the verdict PASS-PARTIAL.
+| Run (coordinator's) | Verdict |
+|---|---|
+| W-DOOR-DROP live | `§DOORDROP-VERDICT PASS judged=68 failed=0` (after-drop `observedPdf=9 bufferFullEvents=0`) |
+| W-DOOR-DROP local, mutants | `§DOORDROP-VERDICT PASS judged=72 failed=0`, `§DOORDROP-MUTANTS killed=14/14` (new M14: `pdf_open.js` at boot -> `lazy`, `lazy-server`, `lazy-timing` all FAIL) |
+| W-PDF-MARKS local | `§PDFMARKS-VERDICT PASS judged=55 failed=0` |
+| W-PDF-MARKS live (`PDFMARKS_URL=https://red1oon.github.io/bim-ootb/pdf/`) | `§PDFMARKS-VERDICT PASS-PARTIAL judged=47 failed=0` (M6 + mutants `not judged live`; new M1 claim: the site's `door_roles.js` == the tree's) |
+| W-PDF-MARKS, wrong URL | `INCONCLUSIVE could not open the page ... (status 404): nothing was judged`, exit 2 |
+Open: `witness_ci_tier.js` still red on main (compares against the local witness cache; not this work).
+
+### 36.1 RESULT 2026-11-29 - R-A: a figure with a currency mark is a number (bim-ootb #3552, Sonnet builder; coordinator re-ran the witnesses and the guard)
+`pdf/report_reader.js` `parseNum`: RM, Rp, S$, US$, `$ € £ ¥ ₹ ฿` and the ISO 4217 codes, before or after, with sign or brackets either side; the cell keeps
+`cur` as printed (only when a mark is there, so unmarked sheets are byte-identical); `1.234,56` still refused by name. `pdf/pdf_write.js` `withMark`: a typed
+figure and every followed total keep the mark the cell printed (without it the mark was silently dropped - found by the builder, not in this spec).
+**Public corpus (b), recorded in `pdf/tests/corpus_public_manifest.json` (URL, pinned commit, sha256, license; no PDF committed):** invoice2data (MIT, 13),
+akretion/factur-x (BSD-3, 1), ZUGFeRD/mustangproject (Apache-2.0, 77, the FeRD samples) - 90 unique, mostly German / Dutch.
+| Count (coordinator's run, `pdf/tests/reach_probe.js` + `reach_compare.js`, baseline the reader at `7cbfcccd`) | (a) this machine, 164 | (b) public, 90 |
+|---|---|---|
+| tables with a number column | 22 -> 24 | 3 -> 8 |
+| ADD UP (all / commercial documents) | 6 -> 8 / 4 -> 6 (of 13) | 0 -> 2 / 0 -> 2 (of 39) |
+| `DoorMarks.suggest` pre-fill proved | 0 -> 0 | 0 -> 0 |
+| guard: added up before, not now / sheet changed where not reached / unmarked cell changed in a reached file | 0 / 0 / 0 | 0 / 0 / 0 |
+Witnesses (coordinator's): `§SREAD-VERDICT PASS judged=52` `killed=10/10` (M9 rule off, M10 mark not kept); `§PDFWR-VERDICT PASS judged=105` `killed=21/21`
+(M21 mark dropped on write); `§PDFED-VERDICT PASS judged=12`; `§PDFHIST-VERDICT PASS judged=56`; `§PDFMARKS-VERDICT PASS judged=55`. Builder: a real edit on
+two public invoices keeps the mark, re-reads ADDS_UP, poppler shows exactly the changed lines.
+**Decisions where §36 was silent (kept):** a mark makes a figure a number even outside a number column (`$5`); English-word ISO codes (ALL, TOP, PEN, CUP,
+SOS, MAD, TRY) count only beside a figure with a decimal point; `cur` is as printed (RM -> MYR for the Currency role is a later step); the user types a plain
+figure (`RM 0.20` typed is refused); a negative is written with the sign outside the mark unless the cell printed it inside.
+**What the measure says next (re-orders §36's levers):** on the public set 42 of 51 tables still hold no number - mostly `1.234,56` / `9,99 €`, the comma
+style §36 refused. **Next lever = R-A2, ONE number style per DOCUMENT** (decided from the document's own figures: if every figure that parses one way also
+fails the other, that is the style; a mixed document is refused by name), then R-B merged figures (the two newly-adding public tables have `1.00 kg`
+quantities, R-B + R-D). Pre-fill is still proved on the made sample only.
+**Seen, not this work:** `witness_edit_sheet.js` mutant `one-sheet-only` is STALE on main - its text left `pdf/index.html` with #3546 (present at `17933c2e`,
+absent at `9c59b16e`), so `EDSHEET_MUTANTS=1` prints 17/18; `formatLike` reads a typed `0,20` as 20; a column of single-digit figures is not a number column.
