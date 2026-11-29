@@ -61,8 +61,6 @@ async function showUpdates(page) {   // the Updates tab of the Request window, a
   const wire = (page, k, tag) => { page.setDefaultTimeout(300000); page.on('console', m => cons[k].push(m.text())); page.on('pageerror', e => say('  [' + tag + ' pageerror] ' + String(e.message).slice(0, 200))); page.on('dialog', d => d.dismiss().catch(() => {})); };
   // ================= OFFICE (one context = one ledger). The office does not need the clash -> Request switch: it only shares, as always. =================
   const octx = await br.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1920, height: 1080 } });
-  // the carrier (a mail client) is outside the product: the recorder holds window.open and logs what the product handed to it (no mail client is opened by the take)
-  await octx.addInitScript(() => { if (!/\/viewer\//.test(location.pathname)) return; window.open = function (u) { console.log('§SW_CARRIER_OPEN href=' + u); return null; }; });   // viewer pages only: the landing card opens the viewer with window.open
   const E0 = await erpOpen(octx, base + '/erp/idempiere.html?login=GardenAdmin&window=232', 'office'); await E0.close();   // this device's ERP login (staging, not filmed)
   say('§SW_STAGE office device: ERP login recorded by a real ERP page (not filmed)');
   const land = await octx.newPage(); await land.goto(base + '/index.html', { waitUntil: 'load' }); await land.waitForTimeout(2500); await land.evaluate(() => openHub());
@@ -106,6 +104,8 @@ async function showUpdates(page) {   // the Updates tab of the Request window, a
     await O.evaluate(s => document.querySelector(s).click(), SHARE); for (let i = 0; i < 80 && !(await O.evaluate(() => !!document.getElementById('share-email'))); i++) await O.waitForTimeout(250);
     await O.waitForTimeout(800); await snapL(O); still({ frames: null });
     const ec = await center(O, '#share-email'); if (!ec) throw new Error('no Email button on the share panel'); await snapL(O); still({ frames: 14, tap: ec });
+    // the carrier (a mail client) is outside the product: the recorder holds window.open in this page and logs what the product handed to it (no mail client is opened by the take)
+    await O.evaluate(() => { window.open = function (u) { console.log('§SW_CARRIER_OPEN href=' + u); return null; }; });
     const n0 = cons.O.length; await O.evaluate(() => document.getElementById('share-email').click());
     for (let i = 0; i < 80 && !cons.O.slice(n0).some(t => /^§SW_CARRIER_OPEN /.test(t)); i++) await O.waitForTimeout(250); await O.waitForTimeout(1200);
     const l = cons.O.slice(n0).find(t => /^§SW_CARRIER_OPEN /.test(t)); shareHref = l ? l.replace(/^§SW_CARRIER_OPEN href=/, '') : null;
