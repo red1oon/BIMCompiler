@@ -2901,3 +2901,37 @@ headless (`soffice --headless --convert-to csv` per sheet, or its macro), the fi
 the page; WPS (`/snap/bin/wps-office.et`) only if it can run headless (else stated, not faked). D3 **marking on a phone:** the marks panel driven through a
 phone viewport with touch events (as `witness_pdf_mobile.js` does), the sample marked to "Ready", the download carries the same marks as on a desktop.
 **Done = each slice's witness green locally AND on the live site where it has a live switch, re-run by the coordinator, results under this section.**
+
+### 38.1 RESULTS 2026-11-29 - slices B, C, D merged (coordinator re-ran each; slice A still building)
+**C - the lane's checks can fail for what they name, and run in CI (bim-ootb #3561 `da264ae4`).** `one-sheet-only` re-pointed at `pdf/index.html` ~479 (the
+`_door_tags` clause #3546 added); `open-race` made deterministic (the big file's read held on a controlled promise, released late; new check `H9
+late-read-superseded`): coordinator `§EDSHEET-MUTANTS killed=18/18`, `§EDSHEET-VERDICT PASS judged=73`. The four node witnesses joined `tests/ci_fast_tier.json`
+(appended, not regenerated - a regeneration would add ~95 unprobed witnesses and DROP `witness_pdf_write.js`, which is over the 10 s cutoff and listed by
+hand: a pin mechanism in `scripts/gen_ci_tier.js` is open). CI run 46251982165: `§CI_TIER_RESULT listed=44 green=44`, the four at 0.5 / 14.5 / 0.7 / 2.2 s; a
+planted red turns the tier red. **Found only on the real runner:** its ghostscript 10.06 writes xref STREAMS by default, so two witnesses' gs-made copies
+crashed (`-dCompatibilityLevel=1.4` added); a `ci.yml` step installs poppler + ghostscript if missing.
+**B - three real-file faults (bim-ootb #3563 `ea9e451e`; twin bim-compiler #1470).** B1 CAUSE: a stale `/XRefStm` whose 15,681 type-2 rows name 32 object
+streams the file does not hold (their own rows are free), only `/StructTreeRoot` points in; FIX `pdf/pdf_write.js` `load()` `/*MUT-DEADSTM*/` - rows of a
+dead stream read as null, a LIVE unreadable stream still refused. Old (`29d9af8d`) vs new over 293 distinct PDFs on this machine (counts only): writable
+after a one-word edit 200 -> 201, newly refused 0, page / sheet / run changed 0, all 200 old outputs byte-identical; poppler / ghostscript read the new one
+silently. Coordinator: `§PDFWR-VERDICT PASS judged=116` `killed=24/24`. B2 CAUSE: `track()` took the middle of `#pages` clipped to the screen, ignoring the
+sticky toolbar (99 px), so on 3 landscape pages at 390 px wide the middle fell in the gap above page 3; FIX `pdf/index.html` `track()` `/*MUT-TRACKHDR*/`;
+the three real files: old U6 fails 3 of 3, new 0 (coordinator, same list); a made 3-landscape file now always runs, mutant killed. B3 CAUSE: pdfkit puts a
+run's baseline at y + THAT font's ascender; Noto Sans Thai (1061/1000 em) vs Liberation Sans (905) put Thai runs 2.2 pt low at 14 pt - the clip cut the
+FOOT (not the top, as §38 said); FIX `erp/overlay/ninja/ninja_pdf.js` + its bim-compiler twin `build/erp/ninja_pdf.js` (#1470): each run lifted onto the
+Latin baseline (`runsOnLatinBaseline=` in `§NINJA_PDF`). Coordinator: `§NINJAPDF-C5 PASS` (Thai ink kept 0.996, was 0.735; baseline difference 0 pt),
+N6 ONE ENGINE PASS against #1470, `killed=8/8`.
+**Pre-existing, re-checked on main `29d9af8d` by the coordinator (NOT this work):** `witness_ninja_pdf` N3 FAIL judged=7 failed=3 identical on main (older
+than §30 totals-follow); `witness_pdf_mobile` M1 (first page painted within 3 s on a phone) fails on the big real files on the OLD page too (3.3-5.1 s).
+**Open from B:** the committed sample `pdf/corpus/trial_balance_th.pdf` was NOT regenerated (a binary; writer / reader witnesses pin its positions) - the
+live sample keeps the old Thai baseline until the owner says to replace it; "(Trial Balance)", the Latin half of the sample title, is clipped by its column
+(Excel would overflow it into the empty neighbour cells).
+**D - what a standalone user meets (bim-ootb #3562 `ee9e3c19`).** New `pdf/tests/witness_pdf_standalone.js`; coordinator: `§PDFSTANDALONE-VERDICT PASS
+judged=30 failed=0`, `killed=7/7`. D1: the page asks for the password in the page (Cancel lets the file go, a wrong one is said), shows it, "Read as
+sheet" equals its unlocked twin, an EDIT is refused in §38's words, Download of an unedited locked file returns its exact bytes (still encrypted); an
+owner-password-only file too; fixtures made by LibreOffice Writer's PDF export at test time. D2: the saved .xlsx (sample report with formulas, sample
+invoice, marked invoice) read by LibreOffice 24.2.7.2: figures, texts and RECALCULATED formula results equal the page's sheet; `_door_source`,
+`_door_history`, `_door_tags` present and hidden; the history re-joined verifies. D3: 390x844 touch-only phone marks the sample to Ready; its marks are
+byte-equal to the desktop run's. WPS: not judged (no headless mode here). **This machine has LibreOffice Writer + Math but NOT Calc** (the lane's earlier
+note "not installed" was right for Calc): D2 runs on a private Calc overlay in `/tmp/lo_calc_overlay` made by `pdf/tests/lo_calc_overlay.sh` (same 24.2.7
+packages, no root) - not durable; the permanent fix is `sudo apt install libreoffice-calc` (the owner's machine). Without Calc D2 prints INCONCLUSIVE.
