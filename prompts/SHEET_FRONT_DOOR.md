@@ -2744,3 +2744,15 @@ and apostrophe groups (`1 234,56`, `1'234.56`) NOT handled; the mixed rule never
 `EDSHEET_MUTANTS=1` prints 16-17/18 by timing; with the stale `one-sheet-only` (§36.1) that witness's mutant sweep needs repair - not this lane's code.
 **Still 0 pre-fill on real files.** What blocks it next on the public set (builder's reading): quantities printed with a unit (`1.00 kg`, `2 Stk`) and two
 figures merged in one cell - lever R-B (+ R-D quantity x price).
+
+### 36.3 SPEC 2026-11-29 - R-B: merged figures and quantities with a unit (before code; extends §36 R-B by what §36.1 / §36.2 measured)
+**(i) Merged figures.** A text cell made ONLY of two or more figures in the page's style separated by spaces (`12.50 25.00`, `-9.9 9.9`) is split back into
+the column bands its runs span (the runs are still known where `report_reader.js` "place cells" joins them: `grid[a].text += ' ' + c.text`). The split is
+made only when each figure lands in its OWN band; otherwise the cell stays text and the count of such cells is printed (`mergedKept=n`).
+**(ii) A quantity with a unit.** A figure followed by a unit word in the same cell (`1.00 kg`, `2 Stk`, `3 pcs`, `10 m2`, `1 h`) is a number in a number
+column, the unit kept per cell (`unit`), exactly as R-A keeps a currency mark (the writer puts it back on a typed figure). The unit list is DATA (a short
+table in the reader: the UN/ECE Rec 20 common codes and their usual printed words, cited), not a regex that takes any letters: `2 Stk` yes, `A-1.2b` no.
+A unit never makes a figure a number OUTSIDE a number column (drawing labels stay text).
+**Measure + witness:** as §36 (both corpora, pinned baseline = main `9c560f27`, the same guard, NO-OP is a valid result) plus the pre-fill count; claims in
+`witness_sheet_reader.js` (merged split, a split refused when two figures fall in one band, a unit kept, a drawing label not read) and `witness_pdf_write.js`
+(a typed quantity keeps its unit; a followed amount); a mutant per rule.
