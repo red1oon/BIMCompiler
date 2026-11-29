@@ -3074,3 +3074,15 @@ one page / extract page 1 / split every page / merge two files -> counts of resu
 renders, that take an edit, and of what was lost (outline, links, fields) - by count, the losses said in words. Mutants: a rotation written as a redraw,
 a page dropped silently from a merge, Undo off by one, the range words skipped, the history entry not written, a loss not said. Lazy: before Organise is
 pressed the page requests no pdf-lib (resource timing, as §35.1).
+
+### 41.1 SPEC 2026-11-30 - what Organise does with a file's ATTACHMENTS (before merging #3568; owner: "Proceed here till 3rd film")
+Found by the builder's real-file run: 71 of the 90 public files lost their attached file through Organise - for an e-invoice that file IS the invoice data
+§40 drafts from. **Rule (coordinator):** (1) an Organise that keeps the SAME document - rotate, reorder, delete, insert blank, in any mix, one source file -
+writes the result by changing the source in place (pdf-lib on the loaded source, not page copies into a new document), so the document's catalog stays:
+its embedded files (`/Names /EmbeddedFiles`), their `/AF` relationship, its XMP `/Metadata`, its outline as far as pdf-lib keeps it; a ZUGFeRD / Factur-X
+file stays one (the §40 drop drafts from the organised file - witnessed). (2) Extract, Split and Merge make NEW documents: the attachments are not carried
+and the status line says it in words ("The invoice data attached to this file was not kept: it describes the whole document."). (3) Deleting pages of an
+e-invoice keeps its data (it is still that invoice) and says so ("The attached invoice data still lists every line."). Witness additions in
+W-PDF-ORGANISE: a rotate / reorder / delete of a public ZUGFeRD file keeps its attachment byte for byte and `invoice_xml.js` reads the same invoice; the
+organised file dropped on the local ERP drafts the same as the original (W-XML-DROP's comparison); extract / split / merge say the loss; mutant: the
+same-document path switched to page copies -> the attachment lost -> FAIL.
