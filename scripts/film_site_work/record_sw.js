@@ -62,7 +62,7 @@ async function showUpdates(page) {   // the Updates tab of the Request window, a
   // ================= OFFICE (one context = one ledger). The office does not need the clash -> Request switch: it only shares, as always. =================
   const octx = await br.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1920, height: 1080 } });
   // the carrier (a mail client) is outside the product: the recorder holds window.open and logs what the product handed to it (no mail client is opened by the take)
-  await octx.addInitScript(() => { window.open = function (u) { console.log('§SW_CARRIER_OPEN href=' + u); return null; }; });
+  await octx.addInitScript(() => { if (!/\/viewer\//.test(location.pathname)) return; window.open = function (u) { console.log('§SW_CARRIER_OPEN href=' + u); return null; }; });   // viewer pages only: the landing card opens the viewer with window.open
   const E0 = await erpOpen(octx, base + '/erp/idempiere.html?login=GardenAdmin&window=232', 'office'); await E0.close();   // this device's ERP login (staging, not filmed)
   say('§SW_STAGE office device: ERP login recorded by a real ERP page (not filmed)');
   const land = await octx.newPage(); await land.goto(base + '/index.html', { waitUntil: 'load' }); await land.waitForTimeout(2500); await land.evaluate(() => openHub());
