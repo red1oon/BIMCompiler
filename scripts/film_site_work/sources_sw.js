@@ -32,6 +32,6 @@ function verifyCreds(items) { const cache = {}; return items.map(c => {
   const src = c.kind === 'log' ? gitShow(c.repo, c.ref, c.file) : pi.body; if (src == null) return { c, ok: false, why: 'source not readable' };
   const m = c.re.exec(src); if (!m) return { c, ok: false, why: 'verdict line not found in ' + (c.kind === 'log' ? c.file : 'PR #' + c.pr + ' body') };
   const line = m[0].replace(/^§/, '§'); return { c, ok: true, verdict: m.slice(1).join(' ').replace(/\s+/g, ' '), line, title: pi.title }; }); }
-const GUIDE = { url: null, anchor: null };      // phase 2: the live github.io link with the section anchor, set only after the guide section is deployed (§FILM_GUIDE http=200 anchor=Y)
+const GUIDE = { url: 'https://red1oon.github.io/BIMCompiler/BIMUserGuide/#clash-open-request', anchor: 'clash-open-request' };   // deployed 2026-11-29 (safe_gh_deploy.sh); cards_sw.js re-checks it live every build (§FILM_GUIDE)
 const COVER = { kicker: 'SITE WORK  ·  CH 0', title: 'Mobile device can be assigned checklist from HQ' };
 module.exports = { PRIOR, CREDS, verifyPrior, verifyCreds, gitShow, GUIDE, COVER, READ_DATE, REPO, OOTB };

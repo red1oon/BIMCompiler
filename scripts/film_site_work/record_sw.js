@@ -75,7 +75,7 @@ async function showUpdates(page) {   // the Updates tab of the Request window, a
     const ks = await O.evaluate(() => [...APP._clashMatrixDiv.querySelectorAll('[data-pair]')].map(c => c.getAttribute('data-pair'))); await O.evaluate(() => APP._dismissClashes(true)); await O.waitForTimeout(1500); return ks[0]; })(); idx = 0; }
   // ---- scene 1: the building, the clash matrix, one pair opened, its list ----
   let listTotal = null;
-  await beat('s1', 1, [/§CLASH_MATRIX shown discs=/, /§CLASH_MATRIX_COUNT \S+ = \d+/, /§SW_LIST pair=\S+ total=\d+ rows=\d+ count_line=\d+ equal=true/], async () => {
+  await beat('s1', 1, [/§CLASH_MATRIX shown discs=/, /§CLASH_MATRIX_COUNT \S+ = \d+/, /§SW_LIST pair=\S+ total=\d+ rows=[1-9]\d* count_line=[1-9]\d* row_on_screen=true/], async () => {
     await snapL(O); still({ frames: null });
     await O.evaluate(() => window._shortcuts.c());
     for (let i = 0; i < 120 && !(await O.evaluate(() => !!(APP._clashMatrixDiv && APP._clashMatrixDiv.querySelector('[data-pair]')))); i++) await O.waitForTimeout(500);
@@ -85,8 +85,10 @@ async function showUpdates(page) {   // the Updates tab of the Request window, a
     await O.evaluate(s => { APP._clashMatrixDiv.querySelector(s).click(); }, sel);
     for (let i = 0; i < 60; i++) { await O.waitForTimeout(300); if (await O.evaluate(() => !!(APP._clashListDiv && APP._clashListDiv.querySelector('[data-clash-idx]')))) break; } await O.waitForTimeout(1500);
     const info = await O.evaluate(() => ({ total: (APP._currentClashes || []).length, rows: APP._clashListDiv ? APP._clashListDiv.querySelectorAll('[data-clash-idx]').length : -1 }));
-    const cl = [...cons.O].reverse().find(t => new RegExp('^§CLASH_MATRIX_COUNT ' + pairKey.replace(/[|]/g, '\\|') + ' = (\\d+)').test(t)), cn = cl ? Number((/ = (\d+)/.exec(cl) || [])[1]) : -1;
-    cons.O.push('§SW_LIST pair=' + pairKey + ' total=' + info.total + ' rows=' + info.rows + ' count_line=' + cn + ' equal=' + (info.total === info.rows && info.total === cn)); listTotal = info.total;
+    // the matrix names a pair in either order (§CLASH_MATRIX_COUNT ARC|FP for the cell FP|ARC); the list shows one page of rows (20) of a capped list: the film's row must be on that page
+    const pk2 = pairKey.split('|').reverse().join('|'), cl = [...cons.O].reverse().find(t => t.indexOf('§CLASH_MATRIX_COUNT ' + pairKey + ' = ') === 0 || t.indexOf('§CLASH_MATRIX_COUNT ' + pk2 + ' = ') === 0), cn = cl ? Number((/ = (\d+)/.exec(cl) || [])[1]) : -1;
+    const onScreen = await O.evaluate(i => !!(APP._clashListDiv && APP._clashListDiv.querySelector('[data-clash-idx="' + i + '"]')), idx);
+    cons.O.push('§SW_LIST pair=' + pairKey + ' total=' + info.total + ' rows=' + info.rows + ' count_line=' + cn + ' row_on_screen=' + onScreen); listTotal = cn;
     await snapL(O); still({ frames: null }); }, 'O');
   const cc = await O.evaluate(i => { const c = APP._currentClashes[i]; return c ? c.slice(0, 9) : null; }, idx);
   if (pick && cc.slice(0, 2).join('~') !== pick.c.slice(0, 2).join('~')) throw new Error('the office list row ' + idx + ' of ' + pairKey + ' is not the swept clash');
