@@ -41,13 +41,25 @@ table + process, `AD_ImpFormat`) when a SECOND document kind is asked for; Factu
 - **Not tested:** a real drag from a file manager; real Excel / WPS / LibreOffice reading the saved .xlsx; marking on a phone; a PDF drop with the network
   off (the lazy PDF files are not precached); password-locked PDFs; marks on page 2+.
 
-### In flight - NOT merged
-Nothing in flight. Drafts kept, NOT to be merged: **R-B #3558** (§36.4), **R-D #3559** (§36.6). Public corpus `/tmp/wt-reader-ra/corpus_public/`.
-**DONE since the third session's block below:** §38 all four slices LIVE (§38.1-38.2); the guide's "Before you start" (bim-compiler #1475, published);
-Excel overflow in the report engine LIVE (§39.1); **a PDF carrying its own invoice data drafts in the ERP: 44 of 47 sound real e-invoices per side, equal
-to the data except the books' tax** (§40.1). Yardstick = iLovePDF's 33 tools (`PDF_EDITOR.md` §2): 0 at parity, 2 in part.
-**NEXT:** standalone page = §38 (3) organise (8 of 33 tools, pdf-lib), then fill / watermark / add text / drawn signature, then the guide. ERP side =
-§40.1's open list (tax from the data? - ask the owner), then §37.1's order (marks on page 2+, part of a cell) for PDFs with no data.
+### In flight - NOT merged (session closed 2026-11-30 by the owner)
+**§41-A ORGANISE = bim-ootb DRAFT PR #3568 "WIP:"** (branch `feat/pdf-organise`, head `e0bf7484`, worktree `/tmp/wt-pdf-organise`; its HANDOVER is at the
+top of the PR body - read it first). Built: grid, select (click / Shift / Ctrl-Cmd / Ctrl+A / touch), reorder (drag, Alt+Left/Right, long-press), rotate
+(`/Rotate`), delete, insert blank, Extract, Split (ranges / every N / every page -> a store-only .zip of our own), Add PDF (merge), Undo / Redo, Download;
+pdf-lib 1.17.1 (MIT, unmodified, sha256 `0f9a5cad...694f`, `pdf/lib/pdf-lib/`) loaded only on the first Organise press. Builder's runs (NOT yet re-run by the
+coordinator): W-PDF-ORGANISE O0-O7 PASS, mutants 10 of 11 (`norange` fixed after, its sweep not repeated); engine witness 19/0 joined the CI tier; public
+corpus 91 files: rotate / extract / split / merge right on 91/91 by poppler and ghostscript; this machine (counts) right on every result read.
+**Before merging #3568 (coordinator, next session):** (1) **attached files are DROPPED** - 71 of the public files lose their attachment, i.e. the ZUGFeRD
+invoice data §40 drafts from: an organise that keeps the same document (rotate / reorder / insert blank) must carry the attached files; what extract /
+split / merge do with them is to be decided by convention (Acrobat keeps a document's attachments on its pages-only operations - verify publicly) and SAID;
+(2) re-run the full mutant sweep on the head, and W-PDF-STANDALONE + W-PDF-MARKS (not re-run after a CSS change); (3) a live run (`PDFORG_URL`, one ERP /
+browser at a time); (4) its decisions to review: pdf-lib NOT precached in `pdf/sw.js` (lazy kept; offline after one press is witnessed), saves with
+`useObjectStreams:false`, organise undo is its own stack, history entry per file in a `_door_organise` sheet; (5) open: ghostscript "ignoring zlib error"
+on 4 rotate / 1 extract / 9 merge results of this machine's files (pages and words right; cause unknown); 5 owner-password files counted as errors, not
+refusals; the README now says "about 4 MB". Then **41-B crop + page numbers**. Drafts kept, NOT to be merged: R-B #3558, R-D #3559.
+**Asked, not answered:** a drafted supplier invoice's tax - the books' (as legacy's import does; total matches 8 of 44) or the data's? (§40.1).
+**DONE 2026-11-29/30 (fourth session):** §38 all four slices LIVE; guide "Before you start" published (#1475); Excel overflow LIVE (§39.1); a PDF carrying
+its own invoice data drafts in the ERP, LIVE (§40.1); yardstick switched to iLovePDF (`PDF_EDITOR.md` §2). Public corpus `/tmp/wt-reader-ra/corpus_public/`;
+LibreOffice Calc overlay `/tmp/lo_calc_overlay` (owner: /tmp is fine here; the guide names Calc as a prerequisite).
 
 ### DONE 2026-11-29 (third session; every line re-run by the coordinator, results in the named section)
 - §32 Donate off by DATA, live (#3553, §32.1: a boot overlay, not the seed patch - the patch is hashed into the Team base). - §31 window host (#3544, §31.5).
