@@ -3,6 +3,11 @@
 # Usage: OOTB=<bim-ootb worktree at origin/main> LOGD=<dir> ./witnesses.sh        (headless, CPU only, DBUS unset, no paid call)
 set -u; OOTB=${OOTB:?set OOTB}; LOGD=${LOGD:?set LOGD}; mkdir -p $LOGD; cd $OOTB
 LIVE=https://red1oon.github.io/bim-ootb/
+if [ "${FILM:-}" = 3 ]; then
+  env -u DBUS_SESSION_BUS_ADDRESS PDFORG_URL=${LIVE}pdf/ node pdf/tests/witness_pdf_organise.js > $LOGD/w_pdforg_live.log 2>&1
+  env -u DBUS_SESSION_BUS_ADDRESS DOORDROP_BASE=$LIVE node erp/tests/witness_door_drop.js > $LOGD/w_doordrop_live.log 2>&1
+  env -u DBUS_SESSION_BUS_ADDRESS XD_BASE=$LIVE XD_PAR=1 XD_LIMIT=6 node erp/tests/witness_xml_drop.js > $LOGD/w_xmldrop_live.log 2>&1   # ONE ERP at a time against the live site (GitHub Pages answers 429 to several at once)
+  echo "§WITNESSES_DONE" > $LOGD/w_done.flag; exit 0; fi
 if [ "${FILM:-}" = 2 ]; then env -u DBUS_SESSION_BUS_ADDRESS DOORDROP_BASE=$LIVE node erp/tests/witness_door_drop.js > $LOGD/w_doordrop_live.log 2>&1; echo "§WITNESSES_DONE" > $LOGD/w_done.flag; exit 0; fi
 env -u DBUS_SESSION_BUS_ADDRESS EDSHEET_URL=${LIVE}pdf/ node pdf/tests/witness_edit_sheet.js > $LOGD/w_edsheet_live.log 2>&1
 [ "${FILM:-}" = 1 ] || env -u DBUS_SESSION_BUS_ADDRESS NINJAPDF_LIVE=$LIVE node erp/tests/witness_ninja_pdf.js > $LOGD/w_ninjapdf_live.log 2>&1
