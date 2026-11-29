@@ -2703,3 +2703,18 @@ fails the other, that is the style; a mixed document is refused by name), then R
 quantities, R-B + R-D). Pre-fill is still proved on the made sample only.
 **Seen, not this work:** `witness_edit_sheet.js` mutant `one-sheet-only` is STALE on main - its text left `pdf/index.html` with #3546 (present at `17933c2e`,
 absent at `9c59b16e`), so `EDSHEET_MUTANTS=1` prints 17/18; `formatLike` reads a typed `0,20` as 20; a column of single-digit figures is not a number column.
+
+### 32.1 RESULT 2026-11-29 - the Donate gadget is off BY DATA on every device (bim-ootb #3553 `b9f6c0b6`, Sonnet builder; coordinator re-ran the witnesses)
+**Where the code overruled §32 (kept, verified by the coordinator):** NOT a line of `erp/patches/ad_seed.db.sql` - that file is hashed into the Team BASE
+(`erp/team_sync.js:173` `hashBase`: the seed's sha256 + each patch's text), and a line there turns every already-paired team `base-mismatch`; the same finding
+moved the Site Task rows out (#3522, `erp/ad_site_task_overlay.js`). Instead a boot overlay `erp/ad_dashboard_overlay.js` (37 lines): `UPDATE
+pa_dashboardcontent SET isactive='N'` for row 200005 matched on id AND UU, idempotent, run on every boot after the seed patch (`erp/idempiere.html` ~1266) on
+whichever books were loaded - a fresh seed or the copy already in IndexedDB. The row and its html stay; no code names the gadget; the Home's own selection
+(`erp/overlay/dashboard_home.js` 30/32/36) already keeps only IsActive='Y'. The difference from the stock seed is cited in the owner's words in the file.
+| Run (coordinator's) | Verdict |
+|---|---|
+| W-DONATE-OUT (`erp/tests/witness_donate_out.js`, fresh profile + stored old books) | `§DONATE-VERDICT PASS judged=9`, M1 patch-not-applied KILLED (DO1-DO4 red: the gadget and the idempiere.org frame come back), M2 row-deleted KILLED |
+| W-DASH-SELECT (DS4 re-stated: absent while inactive, back at its place when set Y) | `§DS-VERDICT PASS judged=7 failed=0` |
+| W-MF-LENS (`MFL_NO_MUT=1`; MFL5 / MFL8 re-stated: absent, row N, 0 requests to idempiere.org) | `§MFL_ARMS red=none judged=9` |
+| W-LOCAL-INSTALL (the Donate exception removed; README sentence gone) | `§LOCAL-VERDICT PASS judged=18 failed=0`, `§LOCAL-NET tag=erp requests=288 otherHosts=[] failed=[]` |
+Open: `witness_mf_seed.js` B2 red on main before this work (mutant sweep not run for it); `witness_ci_tier.js` red on main (local cache).
