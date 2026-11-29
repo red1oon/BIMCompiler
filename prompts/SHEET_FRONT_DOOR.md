@@ -42,9 +42,10 @@ table + process, `AD_ImpFormat`) when a SECOND document kind is asked for; Factu
   off (the lazy PDF files are not precached); password-locked PDFs; marks on page 2+.
 
 ### In flight - NOT merged
-Nothing in flight. Drafts kept, NOT to be merged as they stand: **R-B #3558** (§36.4) and **R-D #3559** (§36.6) - both NO-OPs on real files; their
-parts may be reused. Public corpus: `/tmp/wt-reader-ra/corpus_public/` (re-download from `pdf/tests/corpus_public_manifest.json` if `/tmp` was cleared).
-**NEXT = §37** (does marking by hand reach Ready on real invoices; ZUGFeRD XML inside the file is the oracle) - specced, not started.
+Nothing in flight. Drafts kept, NOT to be merged as they stand: **R-B #3558** (§36.4) and **R-D #3559** (§36.6) - NO-OPs on real files; parts reusable.
+Public corpus: `/tmp/wt-reader-ra/corpus_public/` (re-download from `pdf/tests/corpus_public_manifest.json` if `/tmp` was cleared).
+**§37 MEASURED (§37.1): hand-marking reaches Ready on 2 of 70 real invoices.** NEXT = the build order below, unless the owner moves "draft from the
+XML inside the file" ahead (§37.1 last paragraph - asked, not answered).
 
 ### DONE 2026-11-29 (third session; every line re-run by the coordinator, results in the named section)
 - §32 Donate off by DATA, live (#3553, §32.1: a boot overlay, not the seed patch - the patch is hashed into the Team base). - §31 window host (#3544, §31.5).
@@ -53,9 +54,10 @@ parts may be reused. Public corpus: `/tmp/wt-reader-ra/corpus_public/` (re-downl
   this machine 6 -> 8; pre-fill on a REAL file still 0** (only 18 commercial PDFs exist on this machine; §34.4's "220" counted copies).
 
 ### Build order (each: spec section first, one bounded slice, witness, live check)
-1. **§37: measure hand-marking to "Ready" and the draft against the file's own XML** on the 77 ZUGFeRD public invoices. The reader levers STOPPED
-   (§36.6: R-B, R-D NO-OPs; arithmetic will not pre-fill these real invoices). Fix only what §37 counts, each in its own slice.
-2. (was: widen the reader - done as far as it reaches: R-A, R-A2 merged; R-C only if §37 shows a subtotal-stack layout blocks Ready.) 3. **The file's identity on the attachment** (same file again -> "already drafted", an
+1. **Marks on page 2+** and lines across pages (53 of 70 real invoices stop there, §37.1). Spec section first; judged by W-HAND-MARKS's Ready count.
+2. **Mark a part of a cell** (number 28, country 28, date / partner 4 of 70). Then quantity with a unit (reuse #3558's unit table). Re-run W-HAND-MARKS
+   after each: Ready count, draft equals XML.
+3. **The file's identity on the attachment** (same file again -> "already drafted", an
    edited copy -> update, a completed document -> refused; §25, §29.1). 4. An unqualified file opens `/pdf`. 5. **Deletion** of the File it page, the
    hand-over and the menus' File it action (after 3). 6. The guide (marking, the drop, totals follow). Later, by §33: a second document kind (generic engine),
    Factur-X as an input (the public corpus holds 77 ZUGFeRD files), a layout remembered per supplier, the designer overlay (§23).
@@ -2836,3 +2838,32 @@ oracle and are not counted here (no invented marks).
 **Witness:** `pdf/tests/witness_hand_marks_oracle.js` (W-HAND-MARKS): the counts above as § lines; a control (a made ZUGFeRD-style file whose XML and page
 agree -> Ready, drafted, equal) and two mutants (a mark pressed on the wrong cell -> not equal; the XML's total changed -> the draft is NOT reported equal).
 It changes no product code; any product fault it finds is reported with its count, fixed only in a separate slice with its own spec section.
+
+### 37.1 RESULT 2026-11-29 - hand-marking reaches "Ready" on 2 of 70 real invoices (bim-ootb #3560 `29d9af8d`, W-HAND-MARKS; Sonnet builder; coordinator re-ran: identical)
+`pdf/tests/witness_hand_marks_oracle.js` reads the XML inside each public file with the page's own `pdf_open.js` (pdf.js `getAttachments()`; CII incl.
+ZUGFeRD 1.0, and UBL), marks every value that a WHOLE cell of page 1 prints through the page's own `DoorMarks`, drops the Ready ones on the local ERP and
+compares the draft with the XML. `§HANDMARKS-VERDICT PASS judged=78`; control drafted and equal; `§HANDMARKS-MUTANTS killed=4/4` (quantity and price pressed
+on each other's column, number pressed on the date, the XML total changed, the XML currency changed). ~70 s, headless, 0 requests to other hosts.
+| 90 public files: 20 carry no XML (no oracle); **70 do** (69 CII, 1 UBL). First stop of the 70: | files |
+|---|---|
+| page 1 holds no table the reader reads (the lines are on a later page) | 37 |
+| lines on more than one page | 16 |
+| the XML has no line items (MINIMUM / BASIC-WL profile) | 4 |
+| date not its own cell (3 inside a longer cell, 1 two-digit year) / partner not one cell (2 split over two cells, 1 inside a longer cell) | 4 / 3 |
+| quantity merged with other figures / quantity with a unit (`20 Stk`) / no line row found | 2 / 1 / 1 |
+| **Ready** | **2** (both one-line EUR 1.00 test invoices) |
+Not printed as their own cell (optional roles, of 70): **number 28** (e.g. "Nr. 471102 vom 15.11.2024"), **country 28** (always inside an address line),
+subtotal 25, total 26, currency 6. **ERP, the 2 Ready files:** as they are -> both REFUSED "Invalid Country, No BPartner" (the country is never a cell, so a
+new partner cannot be made from a real invoice; the products were created before the stop - §29.10's legacy order, said in the refusal); with the partner
+already in the books -> both drafted In Progress, **equal to the XML on every marked field, 2 of 2; on every field 0 of 2** (the number was inside a longer
+cell, unmarked, so the ERP minted its own). Tax, several lines and discounts were never reached on a real file. The page's own verdict never named a problem
+(all stops came before it). Partner as buyer (`HM_KIND=customer`): the same 2 Ready.
+**What it says - the build order by COUNT (coordinator):**
+1. **Marks on page 2+** (and lines that run across pages): 53 of 70 stop there - by far the largest gate.
+2. **Mark a PART of a cell** (press a value inside a longer printed line): unblocks the number (28 - else no draft ever equals its file), the country (28 -
+   else no new partner from a real invoice), and date / partner (4).
+3. Quantity with a unit / merged figures (R-B's parts on #3558 are reusable): 3 on page 1, 18 more once later pages are marked.
+4. Small: a partner split over two cells (2), a two-digit year (1).
+**An observation for the owner (not decided, §33 said "Factur-X is a later INPUT"):** 70 of these 90 real invoices already carry the whole invoice as XML
+inside the PDF - the drop could draft from that XML with NO marking, and §37's comparison would then be exact by construction. Whether to move that ahead
+of 1-2 above is the owner's call (Malaysia's MyInvois is its own e-invoice format; the public set is German).
