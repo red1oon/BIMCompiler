@@ -18,6 +18,16 @@ Three small pages that work on **your own files, on your own device**. Each page
 
 Older, longer addresses (on our films and in the Excel menu) still work and open the same pages.
 
+## Before you start: what you need
+
+- **A current web browser:** Chrome, Edge, Firefox or Safari. Nothing else to install for the PDF page itself.
+- **A spreadsheet program, to open the `.xlsx` the PDF page gives you:** Microsoft Excel, LibreOffice **Calc** or WPS Spreadsheets.
+  On Linux, check that LibreOffice includes Calc: some installs carry only Writer, which cannot open a spreadsheet
+  (on Ubuntu or Debian: `sudo apt install libreoffice-calc`). Checked so far in LibreOffice Calc 24.2: the figures, the recalculated
+  formulas and the hidden tabs all come through. Excel and WPS have not been checked yet.
+- **For a password-locked PDF, its password.** The page asks for it, shows and reads the file, but does not change it: saving an
+  edit would remove its protection.
+
 ## 1. PDF: open a file and look at it
 
 1. **Open a PDF.** Press *Open a PDF* and choose the file (or drop it on the page), or press *Try a sample report*. The page is drawn on screen exactly as the file has it, page by page. The line in the top bar says the file name and how many pages it has (or "no text (a scan)" when the file is only a picture).
@@ -153,7 +163,7 @@ The steps for Windows, macOS and Linux, a smaller download for the PDF page alon
 - **PDF: any change breaks a digital signature.** The edited file is a revision of the original, not the signed original.
 - **The `_door_text` tab.** Text changed outside a table goes into an extra visible tab of the `.xlsx` called `_door_text`. If you change text in that tab, nothing checks it against the PDF.
 - **File it files only the sample layout.** A workbook of your own with marked cells is not built yet (see section 7).
-- **Checked in:** the rewritten PDF has been checked in two independent PDF readers (poppler and pdf.js), not yet in Acrobat, Preview or Chrome's own viewer. The Excel and WPS menus are not proven in the real programs: the Excel menu has not been run in real Excel, and the WPS menu has not been shown working in real WPS.
+- **Checked in:** the rewritten PDF has been checked in two independent PDF readers (poppler and pdf.js), not yet in Acrobat, Preview or Chrome's own viewer. The `.xlsx` has been checked in LibreOffice Calc 24.2. The Excel and WPS menus are not proven in the real programs: the Excel menu has not been run in real Excel, and the WPS menu has not been shown working in real WPS.
 - **WPS and your name:** when WPS saves a workbook it writes your computer's user name into the file's properties (*last modified by*). Keep that in mind before sending the file on.
 - **The ERP report:** running it offline is not claimed. The heading row is not repeated on later pages (section 4).
 - No claim is made about many users at once, about speed on very large files, or about e-invoice compliance.
