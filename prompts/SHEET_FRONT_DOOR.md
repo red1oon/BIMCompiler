@@ -63,7 +63,8 @@ XML inside the file" ahead (§37.1 last paragraph - asked, not answered).
    Factur-X as an input (the public corpus holds 77 ZUGFeRD files), a layout remembered per supplier, the designer overlay (§23).
 
 ### Owner rulings that bind (dated, verbatim where short)
-- Two stages: standalone first, the ERP when the user chooses (2026-11-27). History belongs in the file. Clean-room: never read KillerPDF's (GPLv3) source.
+- Two stages: standalone first, the ERP when the user chooses (2026-11-27). History belongs in the file. Clean-room: never read KillerPDF's (GPLv3) source; never copy anything of iLovePDF's. **The yardstick is iLovePDF's 33
+  public tools** (owner 2026-11-29: *"The free iLovePDF is the one i was referring to as KillerPDF"*; table and our count in `PDF_EDITOR.md` §2).
 - One page, edit where understood, keep the original around it; a missing glyph takes the closest font with a red "font not same" box and Ctrl-Z (2026-11-28).
 - **No novelty claim** until a prior-art search is done; a first look is §29.9 (drop-to-draft, Factur-X and zonal OCR all exist). Sell fast / light / easy / offline.
 - **Totals behave like Excel** (2026-11-28, §30): *"it is intelligent in predicting and knowing what formulas are behind"*.
@@ -1574,6 +1575,7 @@ outside file add up; 3 outside files "do NOT add up" (not checked whether the mi
 `885.00`, which looks like a misread); 9 are "not judged: no total row found". The core promise works on our layout and seldom yet on other people's.
 
 ### 17.4 Where it sits for a user, against KillerPDF (the C# desktop program studied first, §2 of PDF_EDITOR.md) and Adobe Acrobat (2026-11-28)
+**Superseded 2026-11-29: the yardstick is now iLovePDF's 33 tools (PDF_EDITOR.md §2: 0 at parity, 2 in part). Kept below as history.**
 Against KillerPDF's 14 public feature groups (PDF_EDITOR §2, the denominator): ours covers **G1 in part** (view, find, outline, password; no view modes, tabs,
 split panes), a **narrow slice of G4** (numbers only, not text), a **narrow slice of G10** (.xlsx only). **0 of the other 11 groups** (organise, annotate, images,
 forms, redaction, OCR, compare, security, signing, quality, automation). KillerPDF is a Windows desktop program by its own list (Windows certificate store,
