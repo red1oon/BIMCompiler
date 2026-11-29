@@ -83,8 +83,8 @@ if (typed) { sh(PY + ' ' + C.path.join(REPO, 'scripts/film_cli_in_action/keys.py
   const k2 = cp.spawnSync(PY, [C.path.join(REPO, 'scripts/film_cli_in_action/k2.py'), B, C.path.join(B, 'film_voice.mp4'), OUTMP4, C.path.join(FIT, 'en.ass')], { encoding: 'utf8' }); C.fs.writeFileSync(C.path.join(B, 'k2.log'), k2.stdout + k2.stderr); say((k2.stdout || '').trim().split('\n').slice(-3).join('\n'));
 } else { C.fs.copyFileSync(C.path.join(B, 'film_voice.mp4'), OUTMP4); say('§KEYS none: no typed line in this cut; K2 not applicable'); }
 // ---- 5 the numbers of the result ----
-const pr = f => cp.spawnSync('ffprobe', ['-v', 'error', '-show_entries', f, '-of', 'csv=p=0', OUTMP4], { encoding: 'utf8' }).stdout.trim();
-const vd = pr('stream=duration -select_streams v:0'), ad = pr('stream=duration -select_streams a:0'), fd = pr('format=duration');
+const pr = (f, s) => cp.spawnSync('ffprobe', ['-v', 'error'].concat(s ? ['-select_streams', s] : [], ['-show_entries', f, '-of', 'csv=p=0', OUTMP4]), { encoding: 'utf8' }).stdout.trim();
+const vd = pr('stream=duration', 'v:0'), ad = pr('stream=duration', 'a:0'), fd = pr('format=duration');
 const sil = cp.spawnSync('ffmpeg', ['-hide_banner', '-i', OUTMP4, '-af', 'silencedetect=n=-40dB:d=1', '-f', 'null', '-'], { encoding: 'utf8' }).stderr; const gaps = [...sil.matchAll(/silence_duration: ([\d.]+)/g)].map(m => +m[1]);
 say('§RESULT out=' + OUTMP4 + ' format_s=' + fd + ' video_stream_s=' + vd + ' audio_stream_s=' + ad + ' equal=' + (Math.abs(vd - ad) < 0.1) + ' longest_silence_s=' + (gaps.length ? Math.max(...gaps).toFixed(2) : '0') + ' silences>=1s=' + gaps.length);
 plan.forEach(p => say('§SCENE scene=' + p.scene + ' id=' + p.id + ' start_s=' + (p.start / FPS).toFixed(2) + ' end_s=' + ((p.start + p.frames) / FPS).toFixed(2)));
