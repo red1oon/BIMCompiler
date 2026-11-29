@@ -18,7 +18,9 @@ const OCI = 'https://objectstorage.ap-kulai-2.oraclecloud.com/n/ax3cp6tzwuy2/b/b
 const LOCAL_OF = { 'Clinic.db': 'Clinic_extracted.db', 'Clinic_extracted.db': 'Clinic_extracted.db', 'Hospital_extracted.db': 'Hospital_extracted.db' };
 // another browser run is live = a chrome-headless-shell process, or a node process of a witness_*.js; shell wrappers (bash -c, runreg.sh queue scripts) that merely carry the word are not runs
 const live = () => { try { return cp.execSync("pgrep -fa 'chrome-headless-shell|witness_' | grep -v pgrep | grep -vE 'bash -c|/bin/bash|runreg\\.sh|shell-snapshots'", { encoding: 'utf8', shell: '/bin/bash' }).trim(); } catch (e) { return ''; } };
-const waitFree = async (say) => { for (let i = 0; i < 180; i++) { const l = live(); if (!l) return true; say && say('§BROWSER_BUSY waiting 60 s: ' + l.split('\n')[0].slice(0, 120)); await new Promise(r => setTimeout(r, 60000)); } return false; };
+// SW_WAIT_MIN (default 180): after that many minutes of other runs, the recorder goes ahead BESIDE them and says so (§BROWSER_SHARED) - another lane may run witnesses back to back for hours
+const waitFree = async (say) => { const max = Number(process.env.SW_WAIT_MIN || 180); for (let i = 0; i < max; i++) { const l = live(); if (!l) return true; say && say('§BROWSER_BUSY waiting 60 s: ' + l.split('\n')[0].slice(0, 120)); await new Promise(r => setTimeout(r, 60000)); }
+  const l = live(); if (l && max < 180) { say && say('§BROWSER_SHARED proceeding beside ' + l.split('\n').length + ' other run(s) after ' + max + ' min: ' + l.split('\n')[0].slice(0, 120)); return true; } return !l; };
 const readyViewer = async (page, tmo) => { for (let i = 0; i < (tmo || 300); i++) { await page.waitForTimeout(1000);
   if (await page.evaluate(() => !!(window.APP && APP.guidMap && Object.keys(APP.guidMap).length && APP.streaming === false && window._mainPillActions && window._mainPillActions.length && APP.sheets && APP.lazy)).catch(() => false)) { await page.waitForTimeout(1500); return true; } } return false; };
 const gitHead = d => cp.execSync('git -C ' + d + ' rev-parse HEAD').toString().trim();

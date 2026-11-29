@@ -72,7 +72,9 @@ const coverHtml = href => page(`<div class="ch" id="ch"><div class="k">${esc(SRC
     const prior = [], creds = [], empties = [];
     for (const r of SRC.verifyPrior(SRC.PRIOR)) { if (r.ok) { prior.push('<b>' + esc(r.it.name) + '</b> <i>(read ' + r.read + ', line ' + r.line + ')</i><br>' + esc(r.it.does) + '<br><i>→ ' + esc(r.it.took) + '</i>'); say('§PRIOR_ROW ok name="' + r.it.name + '" line=' + r.line + ' read=' + r.read); } else { miss('prior art "' + r.it.name + '": ' + r.why); bad++; } }
     for (const v of SRC.verifyCreds(SRC.CREDS)) { if (v.ok) { creds.push('<b>#' + v.c.pr + '</b> ' + esc(v.c.label) + '<br><i>' + esc(v.line.replace(/^§/, '')) + '</i>'); say('§CRED_ROW ok #' + v.c.pr + ' ' + v.c.label + ' <- ' + v.line); } else { miss('credential "' + v.c.label + '": ' + v.why); if (v.empty) empties.push(v.c.label); else bad++; } }
-    const guide = SRC.GUIDE.url ? '<b>Guide</b><br>' + esc(SRC.GUIDE.url) : null; if (!guide) { miss('guide link: slot empty (the guide section is not live)'); empties.push('guide link'); } else creds.push(guide);
+    let gLive = false; if (SRC.GUIDE.url) { const r = C.cp.spawnSync('curl', ['-s', '-w', '\n%{http_code}', SRC.GUIDE.url.split('#')[0]], { encoding: 'utf8', maxBuffer: 1 << 26 }); const out = r.stdout || '', code = out.slice(out.lastIndexOf('\n') + 1), anc = out.indexOf('id="' + SRC.GUIDE.anchor + '"') >= 0;
+      gLive = code === '200' && anc; say('§FILM_GUIDE url=' + SRC.GUIDE.url + ' http=' + code + ' anchor=' + (anc ? 'Y' : 'N')); }
+    const guide = gLive ? '<b>Guide</b><br>' + esc(SRC.GUIDE.url) : null; if (!guide) { miss('guide link: slot empty (the guide section is not live)'); empties.push('guide link'); }
     const typed = C.fs.existsSync(C.path.join(OUT, 'typed.flag'));
     const cost = 'Pictures: the real viewer and ERP pages (bim-ootb ' + esc(C.gitHead(C.APP).slice(0, 8)) + ') recorded headless on the CPU · voices: Kokoro, run locally' + (typed ? ' · key sounds: eklee / qubodup, OpenGameArt "Single Key Press Sounds", CC BY 3.0' : '');
     const col = (h, rs) => '<div class="col"><h2>' + h + '</h2>' + rs.map(r => '<div class="r">' + r + '</div>').join('') + '</div>';

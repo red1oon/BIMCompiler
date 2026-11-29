@@ -973,6 +973,37 @@ about that specific clash instead of the general view.
 
 ![The desktop Share preview card — a live canvas snapshot, the building name, the shareable deep-link URL, and Copy Link / Cancel](img/viewer/pill-share-preview.png)
 
+<a id="clash-open-request"></a>
+#### A shared clash becomes the opener's Request — then Go there and Reply
+
+The office shares a clash link the usual way (press and hold a row of the clash list, then **Share**: email, WhatsApp, copy, QR).
+Nobody is named and nothing is written when it is sent. What happens is decided where the link is **opened**:
+
+1. **Open the link.** The model opens and the camera flies to the clash.
+2. **The Request.** If this device has the clash-to-Request switch on *and* someone is signed in to the built-in ERP on it, that
+   person's Request thread of the type **Site Task** gets this clash: their open thread is extended with one *Update*, or a new
+   Request is opened in their name with the first Update. The Update is one line `clash: <discipline A> vs <discipline B> · <floor>`
+   followed by the link. Opening the same clash again writes nothing; a second clash goes into the same thread. Without a login,
+   or with the switch off, the link is a plain clash link and nothing is written. Tapping a clash in your own clash list never
+   writes a Request. The Request is in the ERP **on that device**; open the ERP's Request window there to see it.
+3. **Go there.** A sheet says where the clash is in one line: the floor, the room, the door to enter by, and how far and to which
+   side from that door (stand in the doorway facing into the room), for example *Level 5 · a room with no name · enter by door
+   M_Single-Flush:0813 x 2134mm:583495 · 1 m ahead, 1.5 m to the right*. Names are only what the model holds. **Show the way**
+   draws a line on the floor from that door to the clash.
+4. **Reply** (beside **Go there**, shown when step 2 made or found the thread). A note, **Photo** and **Voice**, then **Send**:
+   one more Update on the same thread, written in the ERP on this device; the sheet says *Saved to the Request on this device.*
+   Picture and voice bytes are kept on the device as the Request's attachment, never inside the Update.
+
+**The switch.** The feature is **off by default** while its proper setting is being designed. Today it is on only when this
+device's browser storage holds `bim_clash_request` = `1`, or the page address has `?clashrequest=1` — never from the shared link
+itself, so sending a link can never switch it on for someone else.
+
+**Reaching the office.** The Request and its Updates are written on the device that opened the link. Carrying them to the other
+devices of the team is the team data relay's job; the hand-over of rows written in the viewer is being built.
+
+*Written from the merged code (`viewer/clash_open_request.js`, `viewer/clash_reply.js`, `viewer/go_there.js`, `viewer/config.js`
+`clashRequestOn`) and its witnesses W-CLASH-OPEN-REQUEST and W-CLASH-REPLY (bim-ootb #3557), W-GO-THERE (#3545), 2026-11-29.*
+
 ### Pick Walk — warehouse / logistics buildings
 
 A data-gated pill (only appears when the loaded building carries locator-GUID bins, e.g. a warehouse

@@ -1,16 +1,17 @@
-// ⚠ DO NOT REMOVE — FILM "Site work" recorder, scenes 1-7 (spec: bim-compiler prompts/FILM_M2_SITE_MISSIONS.md REVISION 2026-11-29 (b); the scene table's third column = the evidence line). READ <out>/record.log,
+// ⚠ DO NOT REMOVE — FILM "Site work" recorder, scenes 1-7 (spec: bim-compiler prompts/FILM_M2_SITE_MISSIONS.md REVISION 2026-11-29 (g), the settled model; the scene table's third column = the evidence line). READ <out>/record.log,
 // <out>/evidence.log and the three full console logs (console_office.log, console_phone.log, console_erp.log) after every run; the exit code is not evidence.
 // ISSUE THIS PROVES OR DISPROVES: each scene the film shows really happened in the shipped viewer + ERP pages at the recorded commit. A beat is kept only when ALL its evidence lines are found in ITS slice of the
 //   page consoles (§SW_BEAT id= ok=true|false); a beat with a missing line is ok=false and the builder drops it (never faked). Stills are screenshots of the real pages (headless, CPU only, software rendering):
-//   L/NNNN.png = the office (1920x1080), R/NNNN.png = the phone (456x933); rec.json lists the stills with frame counts and key cues. The ONLY drawn thing besides the cards: the message card of scene 4 (it holds the
-//   product's own link text, taken from the share the product made in scene 2).
-// TWO DEVICES = TWO BROWSER CONTEXTS (two IndexedDB ledgers). Hand-overs (handover.js, recorder-side): (1) before scene 4 the office's rows -> the worker device's ledger; (2) before scene 7 the worker's Update -> the office ledger.
-// Scene 3 / 7 read the Request thread back from the ERP page's ledger (rows + text) into §SW_THREAD lines and COMPARE them: scene 7's second Update must carry the note typed in scene 6, else the beat is not kept.
+//   L/NNNN.png = the office (1920x1080), R/NNNN.png = the phone (456x933); rec.json lists the stills with frame counts and key cues. The ONLY drawn thing besides the cards: the message card of scene 3 (it holds the
+//   product's own share text and link, taken from what the product handed to the carrier in scene 2; the recorder holds window.open so no mail client opens).
+// THE SETTLED MODEL (MOBILE_PERF 2026-11-29 (f), built by WO-49/WO-50): the office shares the PLAIN clash link; OPENING it on the worker's device (switch on, an ERP login there) makes the Request in that device's
+//   own ERP; Reply adds to it. TWO DEVICES = TWO BROWSER CONTEXTS (two IndexedDB ledgers). ONE hand-over (handover.js, recorder-side, the relay leg until WO-48): before scene 7 the worker's rows -> the office ledger.
+// Scene 4 / 7 read the Request thread back from an ERP page's ledger into §SW_THREAD lines: scene 7's second Update must hold the note typed in scene 6, else the beat is not kept.
 // Run: node record_sw.js <out dir> <sweep json | dry> [pickIndex]       (dry = the first clash of the first pair; evidence of Go there relaxed; only for debugging a flow, never a take)
 'use strict';
 const C = require('./common.js'), S = require('./serve.js'), H = require('./handover.js'), { chromium } = require(C.NM + 'playwright');
 const OUT = C.path.resolve(process.argv[2]), SWEEP = process.argv[3] || 'dry', PICK = Number(process.argv[4] || 0), DRY = SWEEP === 'dry';
-const BLDG = process.env.SW_BUILDING || 'Clinic', ADDR = 'site.worker@example.com', NOTE = process.env.SW_NOTE || 'Pipe moved, the clash is clear now.';
+const BLDG = process.env.SW_BUILDING || 'Hospital', NOTE = process.env.SW_NOTE || 'Pipe moved, the clash is clear now.';
 const FPS = 30, KEYF = 4, REC = [], LOG = [], EVID = [], FORBID = /HHS|Federated|JELAPANG|PJAM|ARTEX/i;
 const say = s => { LOG.push(s); console.log(s); };
 const cons = { O: [], P: [], E: [], PE: [] }; let curL = null, curR = null, nL = 0, nR = 0, BEAT = null, stills = [];
@@ -58,14 +59,10 @@ async function showUpdates(page) {   // the Updates tab of the Request window, a
   say('§SW_RECORD uptime=' + C.cp.execSync('uptime').toString().trim());
   const br = await chromium.launch({ args: C.CHROME_ARGS });
   const wire = (page, k, tag) => { page.setDefaultTimeout(300000); page.on('console', m => cons[k].push(m.text())); page.on('pageerror', e => say('  [' + tag + ' pageerror] ' + String(e.message).slice(0, 200))); page.on('dialog', d => d.dismiss().catch(() => {})); };
-  // ================= OFFICE (one context = one ledger) =================
-  const octx = await br.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1920, height: 1080 } }); await octx.addInitScript(() => { try { localStorage.setItem('bim_clash_request', '1'); } catch (e) {} });   // the clash -> Request switch of the served commit (harmless where it does not exist)
-  // staging (not filmed): the ERP login of this device and ONE assignee known to the ERP by his address, written through a real ERP page the way the people who make these rows do
-  const E0 = await erpOpen(octx, base + '/erp/idempiere.html?login=GardenAdmin&window=232', 'office'); const fxUU = require('crypto').randomUUID();
-  const made = await E0.evaluate(async ([uu, name, mail]) => { const f = { name, email: mail, isactive: 'Y', ad_user_uu: uu, notificationtype: 'X', islocked: 'N', isexpired: 'N', isinpayroll: 'N', isfullbpaccess: 'Y', issaleslead: 'N', failedlogincount: 0, isaddmailtextautomatically: 'N', issupportuser: 'N', isshipto: 'N', isbillto: 'N', isnopasswordreset: 'N', isnoexpire: 'N', isvendorlead: 'N' };
-    const r = await new Promise(res => window.__crud.applyOpGroup([{ op_type: 'CRUD_CREATE', table: 'ad_user', id: null, fields: f, cas: null, stdDefaults: { actor: window.APP.actor, clientId: window.APP.clientId, orgId: 0 } }], res));
-    return { committed: !!(r && r.committed), reason: r && r.reason, row: window.__crud.withModelTrx(q => q('SELECT ad_user_id AS id FROM ad_user WHERE ad_user_uu = ?', [uu])[0] || null) }; }, [fxUU, 'Site worker', ADDR]);
-  say('§SW_STAGE assignee "Site worker" <' + ADDR + '> written through the ERP page ' + JSON.stringify(made) + ' (not filmed)'); await E0.close();
+  // ================= OFFICE (one context = one ledger). The office does not need the clash -> Request switch: it only shares, as always. =================
+  const octx = await br.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1920, height: 1080 } });
+  const E0 = await erpOpen(octx, base + '/erp/idempiere.html?login=GardenAdmin&window=232', 'office'); await E0.close();   // this device's ERP login (staging, not filmed)
+  say('§SW_STAGE office device: ERP login recorded by a real ERP page (not filmed)');
   const land = await octx.newPage(); await land.goto(base + '/index.html', { waitUntil: 'load' }); await land.waitForTimeout(2500); await land.evaluate(() => openHub());
   await land.waitForSelector('.hub-card[data-bld="' + BLDG + '"]', { timeout: 60000 });
   const [O] = await Promise.all([octx.waitForEvent('page', { timeout: 60000 }), land.click('.hub-card[data-bld="' + BLDG + '"]')]); wire(O, 'O', 'office');
@@ -76,7 +73,7 @@ async function showUpdates(page) {   // the Updates tab of the Request window, a
     const ks = await O.evaluate(() => [...APP._clashMatrixDiv.querySelectorAll('[data-pair]')].map(c => c.getAttribute('data-pair'))); await O.evaluate(() => APP._dismissClashes(true)); await O.waitForTimeout(1500); return ks[0]; })(); idx = 0; }
   // ---- scene 1: the building, the clash matrix, one pair opened, its list ----
   let listTotal = null;
-  await beat('s1', 1, [/§CLASH_MATRIX shown discs=/, /§CLASH_MATRIX_COUNT \S+ = \d+/, /§SW_LIST pair=\S+ total=\d+ rows=\d+ count_line=\d+ equal=true/], async () => {
+  await beat('s1', 1, [/§CLASH_MATRIX shown discs=/, /§CLASH_MATRIX_COUNT \S+ = \d+/, /§SW_LIST pair=\S+ total=\d+ rows=[1-9]\d* count_line=[1-9]\d* row_on_screen=true/], async () => {
     await snapL(O); still({ frames: null });
     await O.evaluate(() => window._shortcuts.c());
     for (let i = 0; i < 120 && !(await O.evaluate(() => !!(APP._clashMatrixDiv && APP._clashMatrixDiv.querySelector('[data-pair]')))); i++) await O.waitForTimeout(500);
@@ -86,54 +83,45 @@ async function showUpdates(page) {   // the Updates tab of the Request window, a
     await O.evaluate(s => { APP._clashMatrixDiv.querySelector(s).click(); }, sel);
     for (let i = 0; i < 60; i++) { await O.waitForTimeout(300); if (await O.evaluate(() => !!(APP._clashListDiv && APP._clashListDiv.querySelector('[data-clash-idx]')))) break; } await O.waitForTimeout(1500);
     const info = await O.evaluate(() => ({ total: (APP._currentClashes || []).length, rows: APP._clashListDiv ? APP._clashListDiv.querySelectorAll('[data-clash-idx]').length : -1 }));
-    const cl = [...cons.O].reverse().find(t => new RegExp('^§CLASH_MATRIX_COUNT ' + pairKey.replace(/[|]/g, '\\|') + ' = (\\d+)').test(t)), cn = cl ? Number((/ = (\d+)/.exec(cl) || [])[1]) : -1;
-    cons.O.push('§SW_LIST pair=' + pairKey + ' total=' + info.total + ' rows=' + info.rows + ' count_line=' + cn + ' equal=' + (info.total === info.rows && info.total === cn)); listTotal = info.total;
+    // the matrix names a pair in either order (§CLASH_MATRIX_COUNT ARC|FP for the cell FP|ARC); the list shows one page of rows (20) of a capped list: the film's row must be on that page
+    const pk2 = pairKey.split('|').reverse().join('|'), cl = [...cons.O].reverse().find(t => t.indexOf('§CLASH_MATRIX_COUNT ' + pairKey + ' = ') === 0 || t.indexOf('§CLASH_MATRIX_COUNT ' + pk2 + ' = ') === 0), cn = cl ? Number((/ = (\d+)/.exec(cl) || [])[1]) : -1;
+    const onScreen = await O.evaluate(i => !!(APP._clashListDiv && APP._clashListDiv.querySelector('[data-clash-idx="' + i + '"]')), idx);
+    cons.O.push('§SW_LIST pair=' + pairKey + ' total=' + info.total + ' rows=' + info.rows + ' count_line=' + cn + ' row_on_screen=' + onScreen); listTotal = cn;
     await snapL(O); still({ frames: null }); }, 'O');
   const cc = await O.evaluate(i => { const c = APP._currentClashes[i]; return c ? c.slice(0, 9) : null; }, idx);
   if (pick && cc.slice(0, 2).join('~') !== pick.c.slice(0, 2).join('~')) throw new Error('the office list row ' + idx + ' of ' + pairKey + ' is not the swept clash');
   say('§SW_CLASH pair=' + pairKey + ' row=' + idx + ' guids=' + cc.slice(0, 2).join('~') + ' (' + (pick ? 'the swept clash: ' + pick.desc.text : 'dry') + ')');
-  // ---- scene 2: long-press the clash -> "To a person" -> the address typed -> the thread opens -> Send ----
+  // ---- scene 2: long-press the clash -> the snag preview -> Share -> Email: the plain clash link, as always (no recipient, nothing written) ----
   let shareHref = null;
-  await beat('s2', 2, [/^§CLASH_REQUEST assignee=\S+ user=found request=new update=1/, /^§CLASH_SHARE via=mailto to=\S+ req=1/], async () => {
+  await beat('s2', 2, [/^§CLASH_SNAG_SHARE_PANEL shown/, /^§SW_CARRIER_OPEN href=mailto:\?subject=/, /^§CLASH_SNAG_EMAIL$/], async () => {
     const pt = await O.evaluate(i => { const r = APP._clashListDiv.querySelector('[data-clash-idx="' + i + '"]'); if (!r) return null; r.scrollIntoView({ block: 'center' }); const b = r.getBoundingClientRect(); return [Math.round(b.left + b.width / 2), Math.round(b.top + b.height / 2)]; }, idx);
     if (!pt) throw new Error('list row not on screen: ' + idx); await O.waitForTimeout(500); await snapL(O); still({ frames: 14, tap: pt });
     await O.mouse.move(pt[0], pt[1]); await O.mouse.down();
     for (let i = 0; i < 60 && !(await O.evaluate(() => document.getElementById('site-cam-preview').classList.contains('active'))); i++) await O.waitForTimeout(250);
-    await O.mouse.up(); await O.waitForTimeout(1500); await snapL(O); still({ frames: null });
-    const bc = await center(O, '#clash-toperson-btn'); if (!bc) throw new Error('no "To a person" button on the snag preview'); await snapL(O); still({ frames: 14, tap: bc });
-    await O.evaluate(() => document.getElementById('clash-toperson-btn').click()); for (let i = 0; i < 150 && !(await O.evaluate(() => !!document.getElementById('clashreq-to'))); i++) await O.waitForTimeout(200);
-    await O.waitForTimeout(1500); await snapL(O); still({ frames: null });
-    await typeInto(O, snapL, '#clashreq-to', ADDR, 'full');
-    const gc = await center(O, '#clashreq-go'); await snapL(O); still({ frames: 12, tap: gc });
-    const n0 = cons.O.length; await O.evaluate(() => document.getElementById('clashreq-go').click());
-    for (let i = 0; i < 300 && !cons.O.slice(n0).some(t => /^§CLASH_SHARE /.test(t)); i++) await O.waitForTimeout(200); await O.waitForTimeout(1200);
-    await snapL(O); still({ frames: null });
-    shareHref = await O.evaluate(() => { const a = document.getElementById('clashreq-send'); return a ? a.href : null; }); if (!shareHref) throw new Error('no Send button after the share');
-    const sc = await center(O, '#clashreq-send'); await snapL(O); still({ frames: 14, tap: sc });
-    await O.evaluate(() => { const a = document.getElementById('clashreq-send'); a.addEventListener('click', e => { e.preventDefault(); console.log('§SW_SEND_CLICK held (no mail client is opened by the take) href_scheme=' + a.href.split(':')[0]); }, true); a.click(); });
-    await O.waitForTimeout(800); await snapL(O); still({ frames: null }); }, 'O');
+    await O.mouse.up(); for (let i = 0; i < 40 && !(await O.evaluate(() => !!window.APP._pendingClashSnag)); i++) await O.waitForTimeout(250); await O.waitForTimeout(1500); await snapL(O); still({ frames: null });
+    const SHARE = '#site-cam-preview-controls button[onclick="shareSitePhoto()"]';
+    const bc = await center(O, SHARE); if (!bc) throw new Error('no Share button on the snag preview'); await snapL(O); still({ frames: 14, tap: bc });
+    await O.evaluate(s => document.querySelector(s).click(), SHARE); for (let i = 0; i < 80 && !(await O.evaluate(() => !!document.getElementById('share-email'))); i++) await O.waitForTimeout(250);
+    await O.waitForTimeout(800); await snapL(O); still({ frames: null });
+    const ec = await center(O, '#share-email'); if (!ec) throw new Error('no Email button on the share panel'); await snapL(O); still({ frames: 14, tap: ec });
+    // the carrier (a mail client) is outside the product: the recorder holds window.open in this page and logs what the product handed to it (no mail client is opened by the take)
+    await O.evaluate(() => { window.open = function (u) { console.log('§SW_CARRIER_OPEN href=' + u); return null; }; });
+    const n0 = cons.O.length; await O.evaluate(() => document.getElementById('share-email').click());
+    for (let i = 0; i < 80 && !cons.O.slice(n0).some(t => /^§SW_CARRIER_OPEN /.test(t)); i++) await O.waitForTimeout(250); await O.waitForTimeout(1200);
+    const l = cons.O.slice(n0).find(t => /^§SW_CARRIER_OPEN /.test(t)); shareHref = l ? l.replace(/^§SW_CARRIER_OPEN href=/, '') : null;
+    await snapL(O); still({ frames: null }); }, 'O');
   if (!shareHref) throw new Error('scene 2 produced no share');
-  const mq = new URL(shareHref.replace(/^mailto:[^?]*\?/, 'http://x/?')).searchParams, MAILTO = shareHref.replace(/^mailto:/, '').split('?')[0], SUBJ = mq.get('subject') || '', BODY = mq.get('body') || '';
-  const link = (/(https?:\/\/\S+)\s*$/.exec(BODY) || [])[1]; if (!link || !/[#&]req=[0-9a-f-]{36}/.test(link)) throw new Error('the product\'s share link carries no req: ' + link);
-  const reqUU = /[#&]req=([0-9a-f-]{36})/.exec(link)[1];
-  say('§SW_LINK to=' + MAILTO + ' subject=' + JSON.stringify(SUBJ) + ' req=' + reqUU + ' link=' + link);
-  // ---- scene 3: the ERP's Request window: the thread, its assignee, the first Update ----
-  const rid = await O.evaluate(async uu => { await APP.lazy('missionproc'); const RL = await APP.requestLedger(); await RL.who(); const r = RL.rows('SELECT r_request_id AS id FROM r_request WHERE r_request_uu = ?', [uu])[0]; return r ? r.id : null; }, reqUU);
-  say('§SW_THREAD_ID request_uu=' + reqUU + ' r_request_id=' + rid);
-  const E3 = await erpOpen(octx, base + '/erp/idempiere.html?login=GardenAdmin&window=232&record=' + rid, 'office');
-  await beat('s3', 3, [/^§SW_THREAD scene=3 request=\S+ assignee="Site worker" updates=1 first=".+"/, /^§SW_ERP updates_tab rows=\d+/], async () => {
-    await E3.waitForTimeout(1500); await snapL(E3); still({ frames: null });
-    const t = await readThread(E3, reqUU); if (!t) throw new Error('the Request is not in the ERP ledger of the office');
-    cons.E.push('§SW_THREAD scene=3 request=' + t.documentno + ' assignee="' + t.assignee + '" updates=' + t.updates.length + ' first="' + String((t.updates[0] || {}).text || '').split('\n')[0].slice(0, 90) + '"');
-    const u = await showUpdates(E3); cons.E.push('§SW_ERP updates_tab rows=' + (t.updates.length) + ' tab_index=' + u.idx); await snapL(E3); still({ frames: null }); }, 'E');
-  const lastOffice3 = curL;
-  // ================= WORKER DEVICE (a second context = a second ledger) =================
-  const pctx = await br.newContext(Object.assign({ ignoreHTTPSErrors: true }, C.PHONE_CTX)); await pctx.addInitScript(() => { try { localStorage.setItem('bim_clash_request', '1'); } catch (e) {} });
-  const PE = await erpOpen(pctx, base + '/erp/idempiere.html?login=GardenAdmin&window=232', 'phone');   // this device's ERP login (not filmed)
-  say('§SW_STAGE worker device: ERP login recorded by a real ERP page (not filmed)');
-  await H.handOver(E3, PE, 0, say, 'office->worker'); await E3.close();
-  const since2 = await PE.evaluate('(' + H.maxIdInPage.toString() + ')()'); say('§SW_HANDOVER office->worker done; worker ledger max row id=' + since2); await PE.close();
-  // ---- scene 4: the message -> tap -> the model opens and lands on the clash ----
+  const mq = new URL(shareHref.replace(/^mailto:[^?]*\?/, 'http://x/?')).searchParams, SUBJ = mq.get('subject') || '', BODY = mq.get('body') || '';
+  const link = (/(https?:\/\/\S+)\s*$/.exec(BODY) || [])[1]; if (!link || !/#clash=/.test(link)) throw new Error('the product\'s share holds no clash link: ' + link);
+  if (/[#&]req=/.test(link)) throw new Error('the share link carries req (superseded by WO-50): ' + link);
+  say('§SW_LINK subject=' + JSON.stringify(SUBJ) + ' link=' + link);
+  const lastOffice2 = curL;
+  // ================= WORKER DEVICE (a second context = a second ledger), switch on, an ERP login (staging, not filmed) =================
+  const pctx = await br.newContext(Object.assign({ ignoreHTTPSErrors: true }, C.PHONE_CTX)); await pctx.addInitScript(() => { try { localStorage.setItem('bim_clash_request', '1'); } catch (e) {} });   // WO-49: this device's switch
+  const PE = await erpOpen(pctx, base + '/erp/idempiere.html?login=GardenAdmin&window=232', 'phone');
+  const sinceLogin = await PE.evaluate('(' + H.maxIdInPage.toString() + ')()'); await PE.close();
+  say('§SW_STAGE worker device: switch on, ERP login recorded by a real ERP page (not filmed); ledger max row id=' + sinceLogin);
+  // ---- scene 3: the message -> tap -> the model opens at the clash AND the opener's Request is made on this device ----
   const P = await pctx.newPage(); wire(P, 'P', 'phone');
   const esc = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), lines = BODY.replace(link, '').trim().split('\n').filter(Boolean);
   const card = `<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#0b1220;font-family:'DejaVu Sans',sans-serif;color:#e2e8f0">
@@ -141,49 +129,61 @@ async function showUpdates(page) {   // the Updates tab of the Request window, a
     <div style="margin:18px 12px;padding:14px;background:#1b2a4a;border-radius:16px;border-top-left-radius:4px"><div style="font-size:18px;font-weight:700;margin-bottom:8px">${esc(SUBJ)}</div>
       <div style="font-size:15px;line-height:1.4;margin-bottom:10px">${lines.map(esc).join('<br>')}</div>
       <a id="lnk" href="${esc(link)}" style="color:#7dd3fc;font-size:12px;line-height:1.35;word-break:break-all;text-decoration:underline">${esc(link)}</a></div></body></html>`;
-  await beat('s4', 4, [/^§HASH_PARSE keys=\S*req\S* .*clash=\S+~\S+ db=true/, /^§CLASH_DETAIL guidA=/], async () => {
-    await P.setContent(card, { waitUntil: 'load' }); await P.waitForTimeout(600); await snapR(P); still({ mode: 'split', l: lastOffice3, frames: 75 });
-    const c = await center(P, '#lnk'); await snapR(P); still({ mode: 'split', l: lastOffice3, frames: 14, tapR: c });
+  let TH = null;
+  await beat('s3', 3, [/^§HASH_PARSE keys=\S*clash\S* clash=\S+~\S+ db=true/, /^§CLASH_DETAIL guidA=/, /^§CLASH_OPEN_REQUEST flag=1 user=-?\d+ request=new update=1 why=new$/], async () => {
+    await P.setContent(card, { waitUntil: 'load' }); await P.waitForTimeout(600); await snapR(P); still({ mode: 'split', l: lastOffice2, frames: 75 });
+    const c = await center(P, '#lnk'); await snapR(P); still({ mode: 'split', l: lastOffice2, frames: 14, tapR: c });
     await Promise.all([P.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 120000 }), P.tap('#lnk')]);
     say('§SW_READY phone viewer_ready=' + await C.readyViewer(P, 400) + ' url=' + P.url().replace(/https:\/\/objectstorage[^/]*\/n\/[^/]*\/b\/[^/]*\/o\//, '<OCI>/').slice(0, 260));
-    for (let i = 0; i < 60 && !cons.P.some(t => /^§CLASH_DETAIL guidA=/.test(t)); i++) await P.waitForTimeout(500);
-    await P.waitForTimeout(3500); await snapR(P); still({ mode: 'split', l: lastOffice3, frames: null }); }, 'P');
+    for (let i = 0; i < 90 && !(cons.P.some(t => /^§CLASH_DETAIL guidA=/.test(t)) && cons.P.some(t => /^§CLASH_OPEN_REQUEST /.test(t))); i++) await P.waitForTimeout(500);
+    await P.waitForTimeout(3500); TH = await P.evaluate(() => window.APP._clashThread || null); say('§SW_THREAD_ON_PHONE ' + JSON.stringify(TH));
+    await snapR(P); still({ mode: 'split', l: lastOffice2, frames: null }); }, 'P');
+  if (!TH || !TH.uu) throw new Error('opening the link made no Request on the worker device');
+  const reqUU = TH.uu;
+  // ---- scene 4: the worker's OWN ERP (on the phone): the Request in the signed-in person's name, its first Update = this clash ----
+  const E4 = await erpOpen(pctx, base + '/erp/idempiere.html?login=GardenAdmin&window=232&record=' + TH.id, 'phone');
+  await beat('s4', 4, [/^§SW_THREAD scene=4 request=\S+ assignee="[^"]+" updates=1 first="clash: .+"/, /^§SW_ERP updates_tab rows=1/], async () => {
+    await E4.waitForTimeout(1500); await snapR(E4); still({ mode: 'split', l: lastOffice2, frames: null });
+    const t = await readThread(E4, reqUU); if (!t) throw new Error('the Request is not in the ERP ledger of the worker device');
+    cons.PE.push('§SW_THREAD scene=4 request=' + t.documentno + ' assignee="' + t.assignee + '" updates=' + t.updates.length + ' first="' + String((t.updates[0] || {}).text || '').split('\n')[0].slice(0, 90) + '"');
+    const u = await showUpdates(E4); cons.PE.push('§SW_ERP updates_tab rows=' + t.updates.length + ' tab_index=' + u.idx); await snapR(E4); still({ mode: 'split', l: lastOffice2, frames: null }); }, 'PE');
+  await E4.close(); await P.bringToFront(); await P.waitForTimeout(1000); await snapR(P);
   // ---- scene 5: Go there -> the sentence -> Show the way ----
   await beat('s5', 5, [DRY ? /^§GO_THERE level=\w+ / : /^§GO_THERE level=room storey=\S.* door=\S/, /^§GO_THERE_ROUTE door=\S.* meshes=[1-9]/], async () => {
     for (let i = 0; i < 40 && !(await P.evaluate(() => { const b = document.getElementById('clash-gothere-btn'); return !!(b && b.style.display !== 'none'); })); i++) await P.waitForTimeout(500);
-    const c = await center(P, '#clash-gothere-btn'); if (!c) throw new Error('no Go there button'); await snapR(P); still({ mode: 'split', l: lastOffice3, frames: 16, tapR: c });
+    const c = await center(P, '#clash-gothere-btn'); if (!c) throw new Error('no Go there button'); await snapR(P); still({ mode: 'split', l: lastOffice2, frames: 16, tapR: c });
     await P.tap('#clash-gothere-btn'); for (let i = 0; i < 60 && !(await P.evaluate(() => { const t = document.getElementById('gothere-text'); return !!(t && t.textContent && t.textContent.indexOf('·') > 0); })); i++) await P.waitForTimeout(300);
-    await P.waitForTimeout(800); await snapR(P); still({ mode: 'split', l: lastOffice3, frames: null });
+    await P.waitForTimeout(800); await snapR(P); still({ mode: 'split', l: lastOffice2, frames: null });
     const sentence = await P.evaluate(() => document.getElementById('gothere-text').textContent); cons.P.push('§SW_SENTENCE ' + sentence);
-    const c2 = await center(P, '#gothere-route'); if (!c2) throw new Error('no Show the way button'); await snapR(P); still({ mode: 'split', l: lastOffice3, frames: 16, tapR: c2 });
-    await P.tap('#gothere-route'); for (let i = 0; i < 40 && !cons.P.some(t => /^§GO_THERE_ROUTE /.test(t)); i++) await P.waitForTimeout(300); await P.waitForTimeout(1800); await snapR(P); still({ mode: 'split', l: lastOffice3, frames: null }); }, 'P');
+    const c2 = await center(P, '#gothere-route'); if (!c2) throw new Error('no Show the way button'); await snapR(P); still({ mode: 'split', l: lastOffice2, frames: 16, tapR: c2 });
+    await P.tap('#gothere-route'); for (let i = 0; i < 40 && !cons.P.some(t => /^§GO_THERE_ROUTE /.test(t)); i++) await P.waitForTimeout(300); await P.waitForTimeout(1800); await snapR(P); still({ mode: 'split', l: lastOffice2, frames: null }); }, 'P');
   // ---- scene 6: Reply -> a photo, a short note -> Send -> the one-line confirmation ----
   let photoMeta = null;
-  await beat('s6', 6, [/^§CLASH_REPLY request=\S+ thread=found note_chars=\d+ photo=[1-9]\d* voice=none update=1 team=\S+/], async () => {
+  await beat('s6', 6, [/^§CLASH_REPLY request=\S+ thread=found note_chars=\d+ photo=[1-9]\d* voice=none update=1 team=\S+/, /^§SW_REPLY_STATUS "Saved to the Request on this device\./], async () => {
     if (await P.evaluate(() => { const b = document.querySelector('#gothere-panel .bim-panel-close'); return !!(b && b.offsetWidth); })) { await P.tap('#gothere-panel .bim-panel-close'); await P.waitForTimeout(800); }
     for (let i = 0; i < 40 && !(await P.evaluate(() => { const b = document.getElementById('clash-reply-btn'); return !!(b && b.style.display !== 'none' && b.offsetWidth); })); i++) await P.waitForTimeout(500);
-    const rc = await center(P, '#clash-reply-btn'); if (!rc) throw new Error('no Reply button (the link carries req?)'); await snapR(P); still({ mode: 'split', l: lastOffice3, frames: 14, tapR: rc });
+    const rc = await center(P, '#clash-reply-btn'); if (!rc) throw new Error('no Reply button (no thread on this device?)'); await snapR(P); still({ mode: 'split', l: lastOffice2, frames: 14, tapR: rc });
     await P.tap('#clash-reply-btn'); for (let i = 0; i < 100 && !(await P.evaluate(() => !!document.getElementById('clash-reply-note'))); i++) await P.waitForTimeout(300); await P.waitForTimeout(1200);
-    await typeInto(P, snapR, '#clash-reply-note', NOTE, 'split', lastOffice3);
+    await typeInto(P, snapR, '#clash-reply-note', NOTE, 'split', lastOffice2);
     // the photo: the product's own capture of the model at the clash (the clash snag's JPEG), added through the function Photo calls after a capture (a headless browser has no camera)
     photoMeta = await P.evaluate(async () => { const A = window.APP; A._snagClash(0); for (let i = 0; i < 60; i++) { await new Promise(r => setTimeout(r, 250)); const mc = document.getElementById('site-cam-markup'); if (mc && mc.width > 10 && A._pendingClashSnag) break; }
       const blob = await A._getMarkupBlob(); if (A.closeSitePreview) A.closeSitePreview(); const name = 'reply_photo_' + new Date().toISOString().replace(/[-:]/g, '').replace(/\..*$/, '') + '.jpg'; await A.addClashReplyFile(blob, name); return { name, type: blob.type, bytes: blob.size }; });
-    say('§SW_PHOTO the product\'s own capture of the model at the clash: ' + JSON.stringify(photoMeta)); await P.waitForTimeout(800); await snapR(P); still({ mode: 'split', l: lastOffice3, frames: null });
-    const sc = await center(P, '#clash-reply-send'); await snapR(P); still({ mode: 'split', l: lastOffice3, frames: 14, tapR: sc });
+    say('§SW_PHOTO the product\'s own capture of the model at the clash: ' + JSON.stringify(photoMeta)); await P.waitForTimeout(800); await snapR(P); still({ mode: 'split', l: lastOffice2, frames: null });
+    const sc = await center(P, '#clash-reply-send'); await snapR(P); still({ mode: 'split', l: lastOffice2, frames: 14, tapR: sc });
     const n0 = cons.P.length; await P.tap('#clash-reply-send'); for (let i = 0; i < 200 && !cons.P.slice(n0).some(t => /^§CLASH_REPLY(_REFUSED)? /.test(t)); i++) await P.waitForTimeout(300); await P.waitForTimeout(1200);
-    const st = await P.evaluate(() => (document.getElementById('clash-reply-status') || {}).textContent); cons.P.push('§SW_REPLY_STATUS ' + JSON.stringify(st)); await snapR(P); still({ mode: 'split', l: lastOffice3, frames: null }); }, 'P');
-  const lastOffice6 = lastOffice3;
-  // ---- the worker's Update -> the office ledger (the second hand-over) ----
+    const st = await P.evaluate(() => (document.getElementById('clash-reply-status') || {}).textContent); cons.P.push('§SW_REPLY_STATUS ' + JSON.stringify(st)); await snapR(P); still({ mode: 'split', l: lastOffice2, frames: null }); }, 'P');
+  // ---- the worker's rows (the Request + its Updates) -> the office ledger: the relay leg, carried by the recorder (handover.js) until the catch-up at Visit (WO-48) is built ----
   const PE2 = await erpOpen(pctx, base + '/erp/idempiere.html?login=GardenAdmin&window=232', 'phone');   // a fresh page: it reads the ledger the viewer wrote
-  const since3 = since2;                                                                                   // rows the replay + login made are <= since2; the worker's reply is after
-  const E7 = await erpOpen(octx, base + '/erp/idempiere.html?login=GardenAdmin&window=232&record=' + rid, 'office'); await E7.waitForTimeout(500);
-  await H.handOver(PE2, E7, since3, say, 'worker->office', ['ad_session', 'ad_attachment']); await PE2.close();
-  // ---- scene 7: the same Request window: the thread now holds the second Update with the note ----
+  const E7 = await erpOpen(octx, base + '/erp/idempiere.html?login=GardenAdmin&window=232', 'office'); await E7.waitForTimeout(500);
+  await H.handOver(PE2, E7, sinceLogin, say, 'worker->office', ['ad_session', 'ad_attachment']); await PE2.close();
+  const rid = await E7.evaluate(uu => { const r = window.__crud.withModelTrx(q => q('SELECT r_request_id AS id FROM r_request WHERE r_request_uu = ?', [uu])[0]); return r ? r.id : null; }, reqUU);
+  say('§SW_THREAD_ID office request_uu=' + reqUU + ' r_request_id=' + rid);
+  // ---- scene 7: the office's Request window: the same thread, its two Updates (the clash, then the worker's note) ----
   await E7.goto(base + '/erp/idempiere.html?login=GardenAdmin&window=232&record=' + rid, { waitUntil: 'load' }); await E7.waitForFunction(() => document.querySelector('#idmp-toolbar button[data-tb="new"]') && window.IdmpGridTab && window.__crud, null, { timeout: 120000 }); await E7.waitForTimeout(2500);
-  await beat('s7', 7, [/^§SW_THREAD scene=7 request=\S+ updates=2 second_first_line_equals_note=true /, /^§SW_ERP updates_tab rows=2/], async () => {
+  await beat('s7', 7, [/^§SW_THREAD scene=7 request=\S+ updates=2 second_holds_note=true /, /^§SW_ERP updates_tab rows=2/], async () => {
     await snapL(E7); still({ frames: null });
-    const t = await readThread(E7, reqUU); if (!t) throw new Error('the Request is not in the ERP ledger of the office'); const second = (t.updates[1] || {}).text || '', eq = second.split('\n')[0] === NOTE;
-    cons.E.push('§SW_THREAD scene=7 request=' + t.documentno + ' updates=' + t.updates.length + ' second_first_line_equals_note=' + eq + ' note=' + JSON.stringify(NOTE) + ' second=' + JSON.stringify(second.slice(0, 200)));
+    const t = await readThread(E7, reqUU); if (!t) throw new Error('the Request is not in the ERP ledger of the office'); const second = (t.updates[1] || {}).text || '', eq = second.split('\n').indexOf(NOTE) >= 0;
+    cons.E.push('§SW_THREAD scene=7 request=' + t.documentno + ' updates=' + t.updates.length + ' second_holds_note=' + eq + ' note=' + JSON.stringify(NOTE) + ' second=' + JSON.stringify(second.slice(0, 200)));
     if (!eq || t.updates.length !== 2) throw new Error('the thread does not carry the worker\'s note: updates=' + t.updates.length + ' second=' + JSON.stringify(second.slice(0, 120)));
     const u = await showUpdates(E7); cons.E.push('§SW_ERP updates_tab rows=' + t.updates.length + ' tab_index=' + u.idx); await snapL(E7); still({ frames: null }); }, 'E');
   C.fs.writeFileSync(C.path.join(OUT, 'rec.json'), JSON.stringify({ fps: FPS, keyf: KEYF, head, building: BLDG, link, reqUU, note: NOTE, photo: photoMeta, pick: pick ? { pair: pick.pair, idx: pick.idx, guids: pick.c.slice(0, 2), line: pick.line, text: pick.desc && pick.desc.text } : null, listTotal, beats: REC }, null, 1));
