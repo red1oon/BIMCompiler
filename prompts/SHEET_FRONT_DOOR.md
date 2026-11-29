@@ -3021,3 +3021,7 @@ W-SHEET-DOOR 44, W-IMPORT-INVOICE 64 PASS. **EN 16931 rule ids** were written by
 against Peppol's published rule pages (docs.peppol.eu, BR-CO-10, BR-CO-13; the Peppol Japan rule set for -15 / -16) - they agree; the base CEN text
 itself was not read. **Open:** allowances / charges are refused, not carried (10 of 70); unit-of-measure mapping (1); a dropped bare UBL / MyInvois file;
 the books' tax vs the data's (a supplier invoice's tax should probably be the DATA's - needs the owner or the parallel-run oracle before changing).
+**LIVE (coordinator, after the deploy of `67e128e7`):** `XD_BASE=https://red1oon.github.io/bim-ootb/ XD_PAR=1 XD_LIMIT=6` -> `§XMLDROP-VERDICT PASS
+judged=57 failed=0`, purchase 2 / 2 and sales 2 / 2 drafted and equal to the data except the books' tax, `requestsToOtherHosts=0`. **Run live
+witnesses ONE ERP at a time:** the first live run with the default parallelism booted several ERPs at once (~550 requests each) and GitHub Pages answered
+`429 Too Many Requests` for minutes - the drops then failed "pdf.min.js could not be loaded" (the limit, not the page).
