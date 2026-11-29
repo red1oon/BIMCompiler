@@ -42,10 +42,9 @@ table + process, `AD_ImpFormat`) when a SECOND document kind is asked for; Factu
   off (the lazy PDF files are not precached); password-locked PDFs; marks on page 2+.
 
 ### In flight - NOT merged
-**§36.5 R-D** (quantity x price proves the quantity and price columns; judged by the PRE-FILL count on a real file): a Sonnet builder, worktree
-`/tmp/wt-reader-rd`, DRAFT PR when done; baseline = main at its start. **R-B (#3558) stays DRAFT, NOT merged** (§36.4: a NO-OP on commercial documents, one
-ADD_UP lost); its unit table / unit-agreement rule may be ported by R-D. Public corpus: `/tmp/wt-reader-ra/corpus_public/` (re-download from
-`pdf/tests/corpus_public_manifest.json` if `/tmp` was cleared).
+Nothing in flight. Drafts kept, NOT to be merged as they stand: **R-B #3558** (§36.4) and **R-D #3559** (§36.6) - both NO-OPs on real files; their
+parts may be reused. Public corpus: `/tmp/wt-reader-ra/corpus_public/` (re-download from `pdf/tests/corpus_public_manifest.json` if `/tmp` was cleared).
+**NEXT = §37** (does marking by hand reach Ready on real invoices; ZUGFeRD XML inside the file is the oracle) - specced, not started.
 
 ### DONE 2026-11-29 (third session; every line re-run by the coordinator, results in the named section)
 - §32 Donate off by DATA, live (#3553, §32.1: a boot overlay, not the seed patch - the patch is hashed into the Team base). - §31 window host (#3544, §31.5).
@@ -54,9 +53,9 @@ ADD_UP lost); its unit table / unit-agreement rule may be ported by R-D. Public 
   this machine 6 -> 8; pre-fill on a REAL file still 0** (only 18 commercial PDFs exist on this machine; §34.4's "220" counted copies).
 
 ### Build order (each: spec section first, one bounded slice, witness, live check)
-1. **Finish the reader levers** (§36.3 R-B in flight; then R-C totals apart from their rows / subtotal-tax-total, R-D quantity x price, R-E running balance),
-   each measured on both corpora with the pinned-baseline guard; stop when pre-fill on a real invoice moves off 0 - or report which shape still blocks it.
-2. Measure hand-marking to "Ready" on real invoices (never measured). 3. **The file's identity on the attachment** (same file again -> "already drafted", an
+1. **§37: measure hand-marking to "Ready" and the draft against the file's own XML** on the 77 ZUGFeRD public invoices. The reader levers STOPPED
+   (§36.6: R-B, R-D NO-OPs; arithmetic will not pre-fill these real invoices). Fix only what §37 counts, each in its own slice.
+2. (was: widen the reader - done as far as it reaches: R-A, R-A2 merged; R-C only if §37 shows a subtotal-stack layout blocks Ready.) 3. **The file's identity on the attachment** (same file again -> "already drafted", an
    edited copy -> update, a completed document -> refused; §25, §29.1). 4. An unqualified file opens `/pdf`. 5. **Deletion** of the File it page, the
    hand-over and the menus' File it action (after 3). 6. The guide (marking, the drop, totals follow). Later, by §33: a second document kind (generic engine),
    Factur-X as an input (the public corpus holds 77 ZUGFeRD files), a layout remembered per supplier, the designer overlay (§23).
@@ -2808,3 +2807,32 @@ proved total.
 changed by page POSITION) with the **pre-fill count as the headline** - R-D is judged by whether `DoorMarks.suggest` proves a real file. Claims: a
 single-digit quantity column proved by the product; a product that fails on one row proves nothing; a column of 1s proves nothing; a quantity edit follows to
 the amount, subtotal and total (poppler reads all four); a mutant per rule. NO-OP is reported, not merged.
+
+### 36.6 RESULT 2026-11-29 - R-D (quantity x price) is a NO-OP on both corpora: NOT merged (bim-ootb #3559 stays DRAFT); THE READER LEVERS STOP HERE
+Built and witnessed (`§SREAD-VERDICT PASS judged=77` `killed=20/20`; `§PDFWR-VERDICT PASS judged=121` `killed=25/25`: a quantity edit 2 -> 4 moves the line
+amount and the total in one writer call, poppler reads both, half-up rounding, a product that did not hold is never followed). Positive control on made
+invoices: pre-fill 0 -> 2. **On the real corpora: pre-fill 0 -> 0, proved products 0, every other count unchanged, the guard all zero.**
+**§36.4's premise was WRONG (the coordinator's reading, retracted):** quantities are not "read as codes" on these files. Of the 12 commercial tables with a
+proved total: 3 + 2 prove only the subtotal / tax stack (fewer than 2 line rows), 3 + 4 have no second figure column in the summed rows. Asked without the
+proved-block rule at all - does ANY column pair multiply to a third on all figure rows - it holds on **0 of 13** commercial tables here and **1 of 39** public.
+**What this says (coordinator):** arithmetic alone will not pre-fill real invoices on this evidence - R-C (a SUM over line rows split by description rows)
+could at most reach the 5 subtotal-stack tables, and R-D after it ~1 file. The lane's promise does not rest on pre-fill: the owner's ruling (§34) is that
+the user MARKS the file and the ERP opens it as its document. So the real question is the one never measured: **does marking by hand reach "Ready" on real
+invoices, and is the draft then right?** -> §37. Kept on the drafts for later use: R-B's unit table + unit agreement (#3558), R-D's `PROD` formula and
+`decMulRound` follow (#3559). Open (writer, both builders): `alignOf` breaks a tie to the right, so a CENTRED column of equal-width cells is rewritten
+right-aligned and stops reading as numbers; a proved quantity column with no decimals refuses a typed `2.5`.
+
+## 37. Does MARKING BY HAND reach "Ready" on real invoices, and is the ERP draft right? (spec 2026-11-29, before code; build order 2)
+**The oracle (EXTRACT, not invented):** a ZUGFeRD / Factur-X PDF carries its own invoice as XML inside the file (CII: seller / buyer name, invoice number,
+issue date, currency, each line's name, quantity, unit price, line amount; the totals). 77 of the 90 public files (§36.1) are such files. For each, the
+witness reads the XML (the attachment inside the PDF, via the PDF reader the page already has - no new library unless the page lacks one), finds the PRINTED
+cell of each XML value on page 1 (same value in the page's style, §36.2), and presses the marks the way a user would (role, then that cell) through the
+page's own `DoorMarks` API - the IDEAL hand-marking. Values it cannot find printed are counted by role, never guessed.
+**Counts (per file, by the first reason it stops):** XML not found / a role's value not printed on page 1 / lines on more than one page / the page's verdict
+names a problem (its own words, grouped) / **Ready**. For the Ready ones: the marked PDF dropped on the ERP (as `witness_door_drop.js` does, local) ->
+drafted or refused (the refusal's words); for each draft, its header (partner name, number, date, currency, grand total) and lines (quantity, price,
+amount) compared field by field against the XML -> **draft equals the file's own XML** count. The 13 other public files and this machine's PDFs have no
+oracle and are not counted here (no invented marks).
+**Witness:** `pdf/tests/witness_hand_marks_oracle.js` (W-HAND-MARKS): the counts above as § lines; a control (a made ZUGFeRD-style file whose XML and page
+agree -> Ready, drafted, equal) and two mutants (a mark pressed on the wrong cell -> not equal; the XML's total changed -> the draft is NOT reported equal).
+It changes no product code; any product fault it finds is reported with its count, fixed only in a separate slice with its own spec section.
