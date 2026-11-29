@@ -1,0 +1,37 @@
+// ⚠ DO NOT REMOVE — FILM "Site work" last-card sources (scene 8), shared by cards_sw.js (builds the card) and guard (checks it). House rule (FILM_NARRATION.md "THE LAST CARD OF EVERY FILM"):
+// prior art = only sources READ in this build, each cited at its real line; credentials = only what a log proves at build time; guide link = live (HTTP 200 + anchor) or the row stays empty and the FINAL build refuses.
+// A slot that is empty is LEFT OFF the card (§CARD_ROW_DROPPED) — never filled with a guess. No credential line for the relay leg (scene 7), by the script.
+'use strict';
+const fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process');
+const REPO = path.resolve(__dirname, '..', '..'), IDEMP = os.homedir() + '/idempiere-dev-setup/idempiere/', OOTB = os.homedir() + '/bim-ootb';
+const gitShow = (repo, ref, file) => { const r = cp.spawnSync('git', ['-C', repo, 'show', ref + ':' + file], { encoding: 'utf8', maxBuffer: 1 << 28 }); return r.status === 0 ? r.stdout : null; };
+const READ_DATE = new Date().toLocaleDateString('en-CA');
+// the script's "Learned from" line, as three sources; the cited words must be in the file the day the card is built
+const PRIOR = [
+  { name: 'iDempiere RequestEventHandler.java:186-192', file: IDEMP + 'org.adempiere.base/src/org/adempiere/base/event/RequestEventHandler.java', text: 'MRequestUpdate update = new MRequestUpdate(r);', lineMin: 186, lineMax: 192,
+    does: 'a Request\'s changed fields become an Update row', took: 'the reply is an Update on the Request thread' },
+  { name: 'iDempiere MRequest.java', file: IDEMP + 'org.adempiere.base/src/org/compiere/model/MRequest.java', text: 'public MUser getSalesRep()', does: 'the Request thread and its assignee (SalesRep_ID)', took: 'the Request is opened in the assignee\'s name' },
+  { name: 'the project\'s own team data relay (common/comm/)', repo: OOTB, ref: 'origin/main', file: 'common/comm/comm_pipe.js', text: 'the whole relay contract: put / get / list', does: 'a relay that only stores and lists bytes; every reader verifies', took: 'the Teamwork lane carries the reply, no server in between' }];
+function verifyPrior(items) { return items.map(it => { let t = null;
+  if (it.repo) t = gitShow(it.repo, it.ref, it.file); else { try { t = fs.readFileSync(it.file, 'utf8'); } catch (e) { t = null; } }
+  if (t == null) return { it, ok: false, why: 'file not readable: ' + it.file }; const i = t.indexOf(it.text); if (i < 0) return { it, ok: false, why: 'cited words not in ' + path.basename(it.file) };
+  const line = t.slice(0, i).split('\n').length; if (it.lineMin && (line < it.lineMin || line > it.lineMax)) return { it, ok: false, why: 'cited at line ' + line + ' not in ' + it.lineMin + '-' + it.lineMax };
+  return { it, ok: true, line, read: READ_DATE }; }); }
+// credentials: read from the build's own logs. #3545 (WO-41 Go there): the last line of viewer/tests/witness_go_there.log on origin/main. #3547 (WO-36): verdict lines of that PR's body (gh).
+// WO-40 / WO-44 (share -> Request, Reply): slots EMPTY until their PRs merge and their logs exist (phase 2).
+const CREDS = [
+  { slot: 'go-there', pr: 3545, label: 'W-GO-THERE', kind: 'log', repo: OOTB, ref: 'origin/main', file: 'viewer/tests/witness_go_there.log', re: /^§W-GO-THERE (checks=\d+ fail=\d+ reds=\d+\/\d+ detected population=\w+ verdict=PASS)$/m },
+  { slot: 'one-home', pr: 3547, label: 'W-REQUEST-ONE-HOME', kind: 'prbody', re: /^§W-REQUEST-ONE-HOME (checks=\d+ fail=\d+ red=\d+\/\d+) \(.*\) (verdict=PASS)$/m },
+  { slot: 'ledger-core', pr: 3547, label: 'W-LEDGER-CORE', kind: 'prbody', re: /^§W-LEDGER-CORE (checks=\d+ fail=\d+ red=\d+\/\d+ verdict=PASS)\(part=all\)$/m },
+  { slot: 'wo40', pr: null, label: 'W-CLASH-REQUEST (share -> Request)', kind: 'pending' },
+  { slot: 'wo44', pr: null, label: 'W-CLASH-REPLY (Reply)', kind: 'pending' }];
+function prInfo(n, repo) { const r = cp.spawnSync('gh', ['pr', 'view', String(n), '-R', repo || 'red1oon/bim-ootb', '--json', 'state,body,title'], { encoding: 'utf8' }); try { return JSON.parse(r.stdout); } catch (e) { return null; } }
+function verifyCreds(items) { const cache = {}; return items.map(c => {
+  if (c.kind === 'pending' || !c.pr) return { c, ok: false, empty: true, why: 'slot empty (its PR is not merged / its log does not exist yet)' };
+  const pi = cache[c.pr] || (cache[c.pr] = prInfo(c.pr)); if (!pi) return { c, ok: false, why: 'PR #' + c.pr + ' not readable' }; if (pi.state !== 'MERGED') return { c, ok: false, why: 'PR #' + c.pr + ' state=' + pi.state };
+  const src = c.kind === 'log' ? gitShow(c.repo, c.ref, c.file) : pi.body; if (src == null) return { c, ok: false, why: 'source not readable' };
+  const m = c.re.exec(src); if (!m) return { c, ok: false, why: 'verdict line not found in ' + (c.kind === 'log' ? c.file : 'PR #' + c.pr + ' body') };
+  const line = m[0].replace(/^§/, '§'); return { c, ok: true, verdict: m.slice(1).join(' ').replace(/\s+/g, ' '), line, title: pi.title }; }); }
+const GUIDE = { url: null, anchor: null };      // phase 2: the live github.io link with the section anchor, set only after the guide section is deployed (§FILM_GUIDE http=200 anchor=Y)
+const COVER = { kicker: 'SITE WORK  ·  CH 0', title: 'Mobile device can be assigned checklist from HQ' };
+module.exports = { PRIOR, CREDS, verifyPrior, verifyCreds, gitShow, GUIDE, COVER, READ_DATE, REPO, OOTB };
