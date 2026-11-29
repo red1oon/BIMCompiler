@@ -2630,3 +2630,37 @@ commit `BASE`, mutants) are printed `not judged live`, and the verdict says so.
 `PASS judged=N failed=0`, or `PASS-PARTIAL` with the one named reason. Mutant (local): a page that loads `pdf_open.js` at boot (before any drop) -> `lazy`
 FAILS on BOTH the local and the timing instrument (proves the live instrument can see a request). W-PDF-MARKS live: the same M1-M5 claims PASS on the live
 page; with a wrong URL it says it could not open the page (no PASS).
+
+## 36. Widen the reader - first MEASURE why real tables are not proved (build order 4; measured 2026-11-29, spec before code)
+**The probe** (coordinator's; numbers only, no name / path / content printed or kept; the reader pinned to bim-ootb `7cbfcccd`; the repo's own made PDFs and
+`/tmp` excluded; **duplicates removed by content hash**). Rebuild it from this section: open each PDF with `pdf_open.js`, `ReportReader.read` page 1, then
+count per table the verdict, the number columns, the number STYLES of cells the reader typed as text (digits and letters masked to `9` / `a`), and which
+relations hold anywhere (a column = x × y on the rows; a running balance; z = x ± y in the last four figures of a column; a total = all figures above it).
+| Fact | Count |
+|---|---|
+| PDFs on this machine, **unique by content** (§34.4's 220 counted copies) | **164** (10 do not open, 20 have no text on page 1) |
+| page 1 names a commercial document (invoice, receipt, quotation, statement, order, credit/debit note, amount due, (sub/grand) total) | **18** |
+| ... of those with a table on page 1 / that ADD UP today / INCONCLUSIVE "no total row found" | 13 / **4** / 9 |
+| ... tables with NO number column at all / figures printed with a currency mark (`RM 12.34`) / two figures merged in one cell (`12.50 25.00`) | 7 / 3 / 4 |
+| a column = quantity × price, on any table of the 164 | **0** |
+| the other 134 (drawings, reports, forms): tables / add up / running balance / merged-figure tables (328 cells) / currency-marked tables | 67 / 6 / 4 / 28 / 22 |
+**What it says.** (1) **This machine holds about 18 commercial documents, not 220** - reach on invoices cannot be proved here; a REAL invoice corpus not
+made by us is needed (below). (2) On the real tables the reader most often fails BEFORE any formula: it finds **no number column** (a figure with a currency
+mark is text; two figures that collide become one text cell; a column of bare quantities is read as codes). Formulas (§30.3) come after the reader can see
+the numbers. (3) Quantity × price held on 0 tables - not because the rule is wrong but because the figures were never typed as numbers.
+**Levers, in this order (each measured by COUNT before and after, the baseline pinned to a commit; one builder slice each):**
+- **R-A number styles:** a figure printed with a currency mark before or after (`RM`, `USD`, `$`, `€`, ... ; `RM 1,234.56`, `1,234.56 MYR`) is a number; the
+  mark is kept per cell (it feeds the Currency role of §34). `1.234,56` stays REFUSED by name (one style per document is a later rule, not a guess).
+- **R-B merged figures:** a text cell made only of two or more figures separated by spaces (`12.50 25.00`) is split back at the column bands it spans
+  (`grid[a].text += ' ' + c.text` at `report_reader.js` "place cells" is where they merge); a split that does not land each figure in its own band is not made.
+- **R-C totals not right under their rows:** a total row separated from its rows by text lines, and the subtotal / tax / grand total stack (z = x + y,
+  z = x - y) in the amount column.
+- **R-D quantity × price** on the line rows (the engine already checks it at filing; the reader learns it as a ROW formula with a product term).
+- **R-E running balance** (statements; 4 tables of the 164).
+**Corpus.** (a) the 18 commercial PDFs on this machine (count only, §17 privacy); (b) a PUBLIC set of real invoices not made by us, downloaded into its own
+empty folder, read as untrusted data, license checked and recorded before use (candidates: the official Factur-X / ZUGFeRD sample invoices; the test PDFs of
+an open-source invoice extraction project). (b) may be named in a commit; (a) never.
+**Witness (per lever):** the count table above before and after on (a) and (b) - tables with a number column, ADD_UP, and for invoices the §34 marks
+`DoorMarks.suggest` pre-fill proved; no lever may turn a table that ADDED UP into one that does not, or change a cell of a file it does not newly reach
+(the reach probe compares every page-1 sheet byte for byte against the pinned baseline); W-PDF-WRITE, W-EDIT-SHEET, W-SHEET-READER, W-PDF-MARKS stay green.
+A lever that moves no count is reported as NO-OP, not merged.
