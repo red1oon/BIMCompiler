@@ -42,8 +42,10 @@ table + process, `AD_ImpFormat`) when a SECOND document kind is asked for; Factu
   off (the lazy PDF files are not precached); password-locked PDFs; marks on page 2+.
 
 ### In flight - NOT merged
-**§36.3 R-B** (merged figures split back + quantities with a unit): a Sonnet builder, worktree `/tmp/wt-reader-rb`, DRAFT PR when done; baseline main `9c560f27`.
-The public invoice corpus lives at `/tmp/wt-reader-ra/corpus_public/` (90 files; `pdf/tests/corpus_public_manifest.json` re-downloads it if `/tmp` was cleared).
+**§36.5 R-D** (quantity x price proves the quantity and price columns; judged by the PRE-FILL count on a real file): a Sonnet builder, worktree
+`/tmp/wt-reader-rd`, DRAFT PR when done; baseline = main at its start. **R-B (#3558) stays DRAFT, NOT merged** (§36.4: a NO-OP on commercial documents, one
+ADD_UP lost); its unit table / unit-agreement rule may be ported by R-D. Public corpus: `/tmp/wt-reader-ra/corpus_public/` (re-download from
+`pdf/tests/corpus_public_manifest.json` if `/tmp` was cleared).
 
 ### DONE 2026-11-29 (third session; every line re-run by the coordinator, results in the named section)
 - §32 Donate off by DATA, live (#3553, §32.1: a boot overlay, not the seed patch - the patch is hashed into the Team base). - §31 window host (#3544, §31.5).
