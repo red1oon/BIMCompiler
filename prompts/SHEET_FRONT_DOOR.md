@@ -15,6 +15,7 @@ created by legacy's own imports after an OK. The ERP stays the legacy twin and g
 iDempiere model"* · *"PDF handler to spin off as a killer on its own with the ERP drop in as another killer method"* · the selling point is *"fast ... light,
 easy, air-gap ops"*, never a novelty claim.
 
+### ▶ DONE 2026-11-29 (second session): the vision review = §33 (sound, four changes); build-order items 3 + 4 = §34, LIVE (result §34.4, read its open list first). Still to do from this block: Donate out (§32), finish §31 (draft #3544), then widen the reader (§34.4: 0 of 220 real PDFs pre-fill).
 ### ▶ FIRST (owner, 2026-11-29, verbatim: "wrap up resume in new session - ask new session to review if our vision of drop PDF/Excel into Kernel ERP to trigger new doc is OK")
 **A cold review of the VISION before more is built on it.** Read §27, §29.1, §29.4, §29.6, §25, §29.9 (prior art), §29.10-29.11. Answer, each with a reason and
 where it bites: is "a file dropped on the ERP triggers a new document" SOUND against the two laws (the ERP = legacy twin, L&F included; ONE generic AD engine,
@@ -46,7 +47,7 @@ before `gh pr ready`. To judge: a menu click on an already-open zoomed window no
 |---|---|---|
 | **PDF page** `/pdf` | edit text and numbers on the page; **totals follow an edit** (a total that added up is a formula; exact decimals; one Undo); a wrong total is never repaired; number cells take numbers only; locked text says why in plain words; red "font not same" box; PDF 1.5+ files (cross-reference streams) editable; no blank flash; undo bounded; phone layout; lightbulb -> guide | §18, §20, §21, §22, §26, §28, §30 |
 | **Sheet history** `/history` | any .xlsx gets a memory: stamp, a cell's story, rewind, merge | §14, §16 |
-| **ERP drop** (overlay `erp/overlay/door_drop.js`) | a MARKED WORKBOOK dropped on the ERP -> one draft invoice (In Progress, nothing posted), the standard window, the file attached, "Unprocessed Documents" +1; an OK dialog before a new partner / products are created by legacy's Import Invoice / Import Product; refusals in plain words. **A dropped PDF is not built.** | §29.5, §29.7, §29.8, §29.10 |
+| **ERP drop** (overlay `erp/overlay/door_drop.js`) | a MARKED WORKBOOK dropped on the ERP -> one draft invoice (In Progress, nothing posted), the standard window, the file attached, "Unprocessed Documents" +1; an OK dialog before a new partner / products are created by legacy's Import Invoice / Import Product; refusals in plain words. **Since 2026-11-29 (§34.4): a PDF or .xlsx MARKED on the PDF page and dropped opens the same way; "Use <Name>" for a known partner printed by name.** | §29.5, §29.7, §29.8, §29.10, §34 |
 | **File it** `/file-it` + the menus' File it | still live, stops at a draft (§24); **to be DELETED** with the tab hand-over once the drop takes PDFs (about 1,900 lines, §29.4 list) | §24, §29.1 |
 | Guide · README | https://red1oon.github.io/BIMCompiler/PdfPageGuide/ (does NOT yet cover totals-follow or the ERP drop - update it); run-on-localhost README `pdf/README.md`, proven from a clean download | §16, §29.11 |
 | Films (in `~/Videos`, never pushed) | **FILM 1** `PDF_and_Excel_are_killer_apps_ONE_PAGE_FILM1_EN_rc3.mp4` (the PDF handler alone, 2:03) · **FILM 2** `..._INTO_THE_ERP_FILM2_EN_rc2.mp4` (a file dropped into the ERP, 1:57) - owner: "Film is good". Pipeline `scripts/film_killer_front_door/onepage/` with a `FILM=` switch; plan and every RESULT in `prompts/FILM_KILLER_FRONT_DOOR.md` | §28, §29.11 |
@@ -2580,3 +2581,33 @@ reads today (1,234.56) - another style is "not a number" in words, not guessed.
   PDFs of this machine: how many can be marked and judged ready (numbers only, §17).
 **Not in this slice:** another document kind (§33.2), Factur-X (§33.3), the same file again / update (slice 5), a layout remembered for the next PDF of
 the same supplier, lines over more than one page, the guide and the films.
+
+### 34.4 RESULT 2026-11-29 - LIVE: a PDF or .xlsx saved by the PDF page opens as its document when dropped on the ERP (bim-ootb #3546 slice A, #3548 slice B; Sonnet builders)
+**The screen.** PDF page: "Mark for the ERP" (left column; on a phone below the document) opens a panel - press a role, then the printed text or its grid
+cell; the last line says "Ready for the ERP: drag the saved file onto it." or what is missing. Download PDF carries the marks as `_door_tags.json`,
+Download .xlsx as the hidden sheet `_door_tags`. "Try a sample invoice" is the sample's new home. ERP: the dropped marked PDF is read from its PRINTED PAGE
+again and becomes a draft in the standard window (sales or purchase, by the dictionary), the PDF attached; the marked .xlsx goes through the workbook path
+with no new code.
+| Run (coordinator's own, logs read) | Verdict |
+|---|---|
+| W-PDF-MARKS, local, mutants (`pdf/tests/witness_pdf_marks.js`) | `§PDFMARKS-VERDICT PASS judged=54 failed=0`, 4 of 4 mutants killed (builder B's later run with the Currency role: 55) |
+| W-DOOR-DROP, local, mutants | `§DOORDROP-VERDICT PASS judged=69 failed=0`, `§DOORDROP-MUTANTS killed=13/13` (M10 the printed page not read again, M11 history check skipped, M12 Use still creates, M13 PDF not attached) |
+| W-DOOR-DROP, **LIVE** (`DOORDROP_BASE=https://red1oon.github.io/bim-ootb/`) | **`§DOORDROP-VERDICT FAIL judged=66 failed=1`: P1-P7, P9 and D1-D13 PASS; P8 `cost` FAILS - a WITNESS fault, not the page's** (below) |
+| builders' runs, not re-run by the coordinator | W-SHEET-DOOR 44/0, W-IMPORT-INVOICE 64/0, W-LOCAL-INSTALL 18/0 (now drops a marked PDF on the ERP from the clean download), the PDF page set, CI fast-checks |
+First PDF drop, live: `requests=41 bytes=820142 ms=1789 heapMB=51` (pdf.js, its worker, the page's own reader files; 31 are toolbar icons); nothing before a drop.
+**P8 on the live site:** the check counts PDF-file requests from the LOCAL server's log (the ERP's service worker hides script requests from the browser's
+events), so live it reads 0 and `reqsAfter >= 5` fails; by the same cause P8 `lazy`'s request count is VACUOUS live (only the page's globals judge it there).
+To fix in the witness: resource timing on the live site, and INCONCLUSIVE for a count it cannot take (`erp/tests/witness_door_drop.js:560-565`).
+**REACH on real files (numbers only, 220 PDFs on this machine): 90 have a table on page 1; 0 have a line table the page can PROVE (subtotal + amount
+column); the 6 that add up are reports, not invoices.** So no real PDF here gets a pre-fill; whether hand-marking alone reaches "Ready" on real invoices was
+NOT measured. The feature is proven on the made sample only ("made fixtures lie"): **widening the reader (§30.3) is now the first lever for this feature.**
+**Where the code overruled §34 (kept):** quantity x price is proved by the engine's line check, and the page cannot tell quantity from price (symmetric) - it
+asks; dates are STRICTER than legacy's lenient `ImpFormatRow.parseDate` (`ImpFormatRow.java:436-465`): a day that does not exist, text beyond the pattern
+and `yy` are refused in words (the door's own pre-check; nothing is rolled over); the marks are also recorded in the file's history (sheet `_door_tags`,
+A1); a marked PDF with NO history is accepted (the page is read again anyway), one with a broken or mismatched history is refused; "Use <Name>" is offered
+also where legacy refuses with "No BPartner" (no printed country - the usual known-supplier case); Currency is an optional role (unmarked = the default
+price list's currency, as before); Price and Amount are optional and the verdict then says "Not checked".
+**Open:** the P8 witness fix; a real drag from a file manager; real Excel / WPS / LibreOffice reading the saved .xlsx; marking on a phone; a PDF drop with
+the network off (the lazy files are not precached); password-locked PDFs; marks on page 2+; a workbook number printed as 1.234,56 is still misread by the
+engine's `dec()` when dropped by hand; W-LOCAL-INSTALL has no mutant for a missing `pdf/` beside `erp/`; the guide does not cover marking or the drop;
+`§DOORDROP-NET pageRequestsToOtherHosts=15` in the full local run, not looked at; `witness_ci_tier.js` red on main before this work.
