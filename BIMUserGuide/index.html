@@ -1443,6 +1443,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Share">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-shared-clash-becomes-the-openers-request-then-go-there-and-reply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A shared clash becomes the opener's Request — then Go there and Reply
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -4102,6 +4119,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Share">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-shared-clash-becomes-the-openers-request-then-go-there-and-reply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A shared clash becomes the opener's Request — then Go there and Reply
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -5308,6 +5342,33 @@ it shows a preview card — a live snapshot, the building name, the same deep-li
 <strong>Copy Link</strong> / <strong>Cancel</strong> buttons. If a clash is open when you tap Share, the shared text and photo are
 about that specific clash instead of the general view.</p>
 <p><img alt="The desktop Share preview card — a live canvas snapshot, the building name, the shareable deep-link URL, and Copy Link / Cancel" src="../img/viewer/pill-share-preview.png" /></p>
+<p><a id="clash-open-request"></a></p>
+<h4 id="a-shared-clash-becomes-the-openers-request-then-go-there-and-reply">A shared clash becomes the opener's Request — then Go there and Reply<a class="headerlink" href="#a-shared-clash-becomes-the-openers-request-then-go-there-and-reply" title="Permanent link">&para;</a></h4>
+<p>The office shares a clash link the usual way (press and hold a row of the clash list, then <strong>Share</strong>: email, WhatsApp, copy, QR).
+Nobody is named and nothing is written when it is sent. What happens is decided where the link is <strong>opened</strong>:</p>
+<ol>
+<li><strong>Open the link.</strong> The model opens and the camera flies to the clash.</li>
+<li><strong>The Request.</strong> If this device has the clash-to-Request switch on <em>and</em> someone is signed in to the built-in ERP on it, that
+   person's Request thread of the type <strong>Site Task</strong> gets this clash: their open thread is extended with one <em>Update</em>, or a new
+   Request is opened in their name with the first Update. The Update is one line <code>clash: &lt;discipline A&gt; vs &lt;discipline B&gt; · &lt;floor&gt;</code>
+   followed by the link. Opening the same clash again writes nothing; a second clash goes into the same thread. Without a login,
+   or with the switch off, the link is a plain clash link and nothing is written. Tapping a clash in your own clash list never
+   writes a Request. The Request is in the ERP <strong>on that device</strong>; open the ERP's Request window there to see it.</li>
+<li><strong>Go there.</strong> A sheet says where the clash is in one line: the floor, the room, the door to enter by, and how far and to which
+   side from that door (stand in the doorway facing into the room), for example <em>Level 5 · a room with no name · enter by door
+   M_Single-Flush:0813 x 2134mm:583495 · 1 m ahead, 1.5 m to the right</em>. Names are only what the model holds. <strong>Show the way</strong>
+   draws a line on the floor from that door to the clash.</li>
+<li><strong>Reply</strong> (beside <strong>Go there</strong>, shown when step 2 made or found the thread). A note, <strong>Photo</strong> and <strong>Voice</strong>, then <strong>Send</strong>:
+   one more Update on the same thread, written in the ERP on this device; the sheet says <em>Saved to the Request on this device.</em>
+   Picture and voice bytes are kept on the device as the Request's attachment, never inside the Update.</li>
+</ol>
+<p><strong>The switch.</strong> The feature is <strong>off by default</strong> while its proper setting is being designed. Today it is on only when this
+device's browser storage holds <code>bim_clash_request</code> = <code>1</code>, or the page address has <code>?clashrequest=1</code> — never from the shared link
+itself, so sending a link can never switch it on for someone else.</p>
+<p><strong>Reaching the office.</strong> The Request and its Updates are written on the device that opened the link. Carrying them to the other
+devices of the team is the team data relay's job; the hand-over of rows written in the viewer is being built.</p>
+<p><em>Written from the merged code (<code>viewer/clash_open_request.js</code>, <code>viewer/clash_reply.js</code>, <code>viewer/go_there.js</code>, <code>viewer/config.js</code>
+<code>clashRequestOn</code>) and its witnesses W-CLASH-OPEN-REQUEST and W-CLASH-REPLY (bim-ootb #3557), W-GO-THERE (#3545), 2026-11-29.</em></p>
 <h3 id="pick-walk-warehouse-logistics-buildings">Pick Walk — warehouse / logistics buildings<a class="headerlink" href="#pick-walk-warehouse-logistics-buildings" title="Permanent link">&para;</a></h3>
 <p>A data-gated pill (only appears when the loaded building carries locator-GUID bins, e.g. a warehouse
 building like GardenWorld) that walks a picking route over the bins: fly to the next bin in order, scan
