@@ -1,0 +1,32 @@
+§GUARD OK   beat=o1 f3.o1.pages=3 expect=3 spoken="three"
+§GUARD OK   beat=o1 d.f3Open=true expect=true spoken="sideways"
+§GUARD OK   beat=o2 d.f3Rotate=true expect=true spoken="turn it right"
+§GUARD OK   beat=o2 d.f3Delete=true expect=true spoken="delete"
+§GUARD OK   beat=o2 d.f3UndoRedo=true expect=true spoken="undo"
+§GUARD OK   beat=o3 d.f3Keys=true expect=true spoken="keyboard"
+§GUARD OK   beat=o4 f3.o4.result.pages=2 expect=2 spoken="two"
+§GUARD OK   beat=o4 d.f3InvoiceKept=true expect=true spoken="still lists every line"
+§GUARD OK   beat=o4 d.f3Downloaded=true expect=true spoken="download"
+§GUARD OK   beat=o4 d.f3History=true expect=true spoken="history"
+§GUARD OK   beat=o5 d.f3ExtractLoss=true expect=true spoken="not kept"
+§GUARD OK   beat=e1 f3.erp.session.org=11 expect=11 spoken="hq"
+§GUARD OK   beat=e1 d.f3Drafted=true expect=true spoken="drafts"
+§GUARD OK   beat=e1 d.f3DraftEqualsData=true expect=true spoken="lines"
+§GUARD OK   beat=e1 d.f3Dollars=189 expect=189 spoken="one hundred eighty-nine"
+§GUARD OK   beat=e1 d.f3Cents=50 expect=50 spoken="fifty"
+§GUARD OK   beat=e1 d.f3InvoiceValid=true expect=true spoken="same as the paper"
+§GUARD OK   beat=e2 d.f3Refused=true expect=true spoken="refused"
+§GUARD OK   beat=numbers f3.numbers.carry=70 expect=70 spoken="seventy"
+§GUARD OK   beat=numbers f3.numbers.sound=47 expect=47 spoken="forty-seven"
+§GUARD OK   beat=numbers f3.numbers.drafted=44 expect=44 spoken="forty-four"
+§GUARD OK   beat=numbers f3.numbers.organiseFiles=91 expect=91 spoken="ninety-one"
+§GUARD OK   beat=numbers d.f3NumbersOk=true expect=true spoken="real"
+§GUARD digits in the voice (numbers are spelled in words): none
+§GUARD proof talk or first/novel/unique: none
+§GUARD not-said N (a network or security claim, another product, Excel, many users / speed claims / compliance, price or licence detail, a real phone): none
+§GUARD "uploaded" spoken in: none ; measured over the PDF-page sessions: non-GET=0, external=0, page errors=0
+§GUARD network claim only over the PDF-page sessions (non-GET 0, external 0); the ERP pages are not claimed (other-host requests there: 0)
+§GUARD offline claim spoken in: none ; §FILM_OFFLINE reloadOk=undefined openOk=undefined editOk=undefined requestsWhileOffline=undefined failedWhileOffline=undefined serviceWorkerActive=undefined
+§GUARD closing line is the owner's, verbatim: yes
+§GUARD_CONTROL planted number 7777.77 is REJECTED (the guard can fail)
+§GUARD_VERDICT voice PASS facts=24 bad=0

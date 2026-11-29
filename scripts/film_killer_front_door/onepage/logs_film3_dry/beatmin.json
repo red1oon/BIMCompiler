@@ -1,0 +1,20 @@
+{
+ "o1": 8.79,
+ "o1_speech": 7.29,
+ "o2": 11.67,
+ "o2_speech": 10.17,
+ "o3": 10.02,
+ "o3_speech": 8.52,
+ "o4": 10.71,
+ "o4_speech": 9.21,
+ "o5": 11.25,
+ "o5_speech": 9.75,
+ "e1": 20.25,
+ "e1_speech": 18.75,
+ "e2": 9.7,
+ "e2_speech": 8.2,
+ "numbers": 15.09,
+ "numbers_speech": 13.59,
+ "close": 6.32,
+ "close_speech": 4.82
+}

@@ -1,0 +1,14 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT o1 cue=0.00 room=998.70 dur=7.29 -> DETAIL slack=+991.41 words=21
+§NARR_TONE o1#0 F WH rose=0st endDelta=-5.7st want=fall OK "What is in this file?"
+§NARR_FIT o2 cue=0.00 room=998.70 dur=10.17 -> DETAIL slack=+988.53 words=29
+§NARR_FIT o3 cue=0.00 room=998.70 dur=8.52 -> DETAIL slack=+990.18 words=29
+§NARR_FIT o4 cue=0.00 room=998.70 dur=9.21 -> DETAIL slack=+989.49 words=27
+§NARR_FIT o5 cue=0.00 room=998.70 dur=9.75 -> DETAIL slack=+988.95 words=26
+§NARR_FIT e1 cue=0.00 room=998.70 dur=18.75 -> DETAIL slack=+979.95 words=51
+§NARR_TONE e1#0 F YN rose=5.0st endDelta=+2.5st want=rise OK "And in the books?"
+§NARR_FIT e2 cue=0.00 room=998.70 dur=8.20 -> DETAIL slack=+990.50 words=23
+§NARR_FIT numbers cue=0.00 room=998.70 dur=13.59 -> DETAIL slack=+985.11 words=32
+§NARR_FIT close cue=0.00 room=998.70 dur=4.82 -> DETAIL slack=+993.88 words=15

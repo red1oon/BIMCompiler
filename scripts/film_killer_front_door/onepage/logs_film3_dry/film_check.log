@@ -1,0 +1,14 @@
+§FILM_OUT file=/tmp/claude-1000/-home-red1-bim-compiler/9f861f4d-3d11-41c5-ba76-5c02472e20fe/scratchpad/dry_film3.mp4 duration_s=139.625 resolution=1920x1080 fps=24/1 frames=3351 audio=aac,48000,1,139.552000 silent_picture_s=139.625
+§FILM beat=cover start=0.000 end=4.000 planned_frames=96 measured_frames=95
+§FILM beat=o1 start=4.000 end=14.208 planned_frames=245 measured_frames=245
+§FILM beat=o2 start=14.208 end=36.708 planned_frames=540 measured_frames=540
+§FILM beat=o3 start=36.708 end=50.583 planned_frames=333 measured_frames=333
+§FILM beat=o4 start=50.583 end=64.625 planned_frames=337 measured_frames=337
+§FILM beat=o5 start=64.625 end=77.833 planned_frames=317 measured_frames=317
+§FILM beat=e1 start=77.833 end=100.458 planned_frames=543 measured_frames=543
+§FILM beat=e2 start=100.458 end=112.708 planned_frames=294 measured_frames=294
+§FILM beat=numbers start=112.708 end=127.792 planned_frames=362 measured_frames=362
+§FILM beat=close start=127.792 end=134.125 planned_frames=152 measured_frames=152
+§FILM beat=prior start=134.125 end=139.625 planned_frames=132 measured_frames=132
+§FILM total planned_frames=3351 measured=3351
+§FILM_VERDICT PASS beats=11 bad=0
