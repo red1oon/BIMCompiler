@@ -2718,3 +2718,29 @@ whichever books were loaded - a fresh seed or the copy already in IndexedDB. The
 | W-MF-LENS (`MFL_NO_MUT=1`; MFL5 / MFL8 re-stated: absent, row N, 0 requests to idempiere.org) | `§MFL_ARMS red=none judged=9` |
 | W-LOCAL-INSTALL (the Donate exception removed; README sentence gone) | `§LOCAL-VERDICT PASS judged=18 failed=0`, `§LOCAL-NET tag=erp requests=288 otherHosts=[] failed=[]` |
 Open: `witness_mf_seed.js` B2 red on main before this work (mutant sweep not run for it); `witness_ci_tier.js` red on main (local cache).
+
+### 36.2 RESULT 2026-11-29 - R-A2: ONE number style per document (bim-ootb #3555 `9c560f27`, Sonnet builder; coordinator re-ran the witnesses and the guard)
+`pdf/report_reader.js` decides the page's style ONCE (`style=dot|comma|mixed-refused|undecided` in `§SHEET_READER`) from number-column cells and marked
+figures only; ambiguous `1,234` / `1.234` never vote and follow the decided style; a page with both styles is INCONCLUSIVE with an empty sheet and its reason
+("two number styles on one page ...: not read, nothing guessed"); undecided reads as dot, as before. `pdf/pdf_write.js` writes a typed figure and every
+followed total in the page's style (`1.325,60`, `10,20 MYR`); a figure typed in the other style is refused by name `wrong-style` (a typed `0,20` on a dot page
+was silently 20 - now refused). `pdf/door_marks.js` hands the engine `1000.25`, never `1.000,25`. `erp/sheet_door.js` `dec()` untouched (§34.4 still open).
+| Count (coordinator's run; baseline the reader at `45f837eb`) | (a) this machine, 164 | (b) public, 90 |
+|---|---|---|
+| pages read as comma style / mixed-refused | 0 / 0 | 23 / 0 |
+| tables with a number column | 24 -> 24 (NO-OP: no comma page here) | 8 -> 25 |
+| ADD UP (all / commercial documents) | 8 -> 8 / 6 -> 6 | 2 -> 9 / 2 -> 6 |
+| `DoorMarks.suggest` pre-fill proved | 0 -> 0 | 0 -> 0 |
+| guard: added up before, not now / sheet changed where not reached / unmarked cell changed in a reached file | 0 / 0 / 0 | 0 / 0 / 0 |
+Witnesses (coordinator's, branch): `§SREAD-VERDICT PASS judged=64` `killed=13/13` (M11 style off, M12 mixed not refused, M13 ambiguous read as dot);
+`§PDFWR-VERDICT PASS judged=114` `killed=23/23` (M22 dot written in a comma document, M23 typed comma read on a dot page); `§PDFED` 12, `§PDFHIST` 56,
+`§PDFMARKS` 55 all PASS; after the merge on main `9c560f27`: SREAD 63, PDFWR 113, PDFMARKS 55 PASS (the mutant sweep is the one extra claim). Builder: a
+real edit on 3 public German invoices - the figure and its followed total in comma style with the euro sign kept, re-read ADDS_UP, poppler shows exactly the
+2 changed lines.
+**Decisions where the rule was silent (kept):** only number-column cells and marked figures vote; thousands groups must be exactly 3 digits for a typed
+figure (`1,2,3` now refused); `0.123` on a comma page is not grouping (`0,123` on a dot page still reads 123 - an asymmetry kept for byte-identity); space
+and apostrophe groups (`1 234,56`, `1'234.56`) NOT handled; the mixed rule never fired on a real file (its false-refusal rate is unmeasured).
+**Seen:** `witness_edit_sheet.js` mutant `open-race` is RACE-DEPENDENT on main too (alone: killed 3/3 on the branch, 2/3 on the baseline `45f837eb`), so
+`EDSHEET_MUTANTS=1` prints 16-17/18 by timing; with the stale `one-sheet-only` (§36.1) that witness's mutant sweep needs repair - not this lane's code.
+**Still 0 pre-fill on real files.** What blocks it next on the public set (builder's reading): quantities printed with a unit (`1.00 kg`, `2 Stk`) and two
+figures merged in one cell - lever R-B (+ R-D quantity x price).
