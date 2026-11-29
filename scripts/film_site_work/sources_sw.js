@@ -18,13 +18,13 @@ function verifyPrior(items) { return items.map(it => { let t = null;
   const line = t.slice(0, i).split('\n').length; if (it.lineMin && (line < it.lineMin || line > it.lineMax)) return { it, ok: false, why: 'cited at line ' + line + ' not in ' + it.lineMin + '-' + it.lineMax };
   return { it, ok: true, line, read: READ_DATE }; }); }
 // credentials: read from the build's own logs. #3545 (WO-41 Go there): the last line of viewer/tests/witness_go_there.log on origin/main. #3547 (WO-36): verdict lines of that PR's body (gh).
-// WO-40 / WO-44 (share -> Request, Reply): slots EMPTY until their PRs merge and their logs exist (phase 2).
+// WO-50 #3557 (opening the link makes the Request; its run also re-proved the Reply): the two logs on origin/main. (WO-40's share-to-a-person witness is retired by WO-50: no slot.)
 const CREDS = [
   { slot: 'go-there', pr: 3545, label: 'W-GO-THERE', kind: 'log', repo: OOTB, ref: 'origin/main', file: 'viewer/tests/witness_go_there.log', re: /^§W-GO-THERE (checks=\d+ fail=\d+ reds=\d+\/\d+ detected population=\w+ verdict=PASS)$/m },
   { slot: 'one-home', pr: 3547, label: 'W-REQUEST-ONE-HOME', kind: 'prbody', re: /^§W-REQUEST-ONE-HOME (checks=\d+ fail=\d+ red=\d+\/\d+) \(.*\) (verdict=PASS)$/m },
   { slot: 'ledger-core', pr: 3547, label: 'W-LEDGER-CORE', kind: 'prbody', re: /^§W-LEDGER-CORE (checks=\d+ fail=\d+ red=\d+\/\d+ verdict=PASS)\(part=all\)$/m },
-  { slot: 'wo40', pr: 3549, label: 'W-CLASH-REQUEST', kind: 'log', repo: OOTB, ref: 'origin/main', file: 'viewer/tests/witness_clash_request.log', re: /^§W-CLASH-REQUEST (checks=\d+ fail=\d+ reds=\d+\/\d+ detected population=\w+ verdict=PASS\(part=all\))$/m },
-  { slot: 'wo44', pr: 3550, label: 'W-CLASH-REPLY', kind: 'log', repo: OOTB, ref: 'origin/main', file: 'viewer/tests/witness_clash_reply.log', re: /^§W-CLASH-REPLY (checks=\d+ fail=\d+ reds=\d+\/\d+ detected population=\w+ verdict=PASS\(part=all\))$/m }];
+  { slot: 'wo50', pr: 3557, label: 'W-CLASH-OPEN-REQUEST', kind: 'log', repo: OOTB, ref: 'origin/main', file: 'viewer/tests/witness_clash_open_request.log', re: /^§W-CLASH-OPEN-REQUEST (checks=\d+ fail=\d+ reds=\d+\/\d+ detected population=\w+ verdict=PASS\(part=all\))$/m },
+  { slot: 'reply', pr: 3557, label: 'W-CLASH-REPLY', kind: 'log', repo: OOTB, ref: 'origin/main', file: 'viewer/tests/witness_clash_reply.log', re: /^§W-CLASH-REPLY (checks=\d+ fail=\d+ reds=\d+\/\d+ detected population=\w+ verdict=PASS\(part=all\))$/m }];
 function prInfo(n, repo) { const r = cp.spawnSync('gh', ['pr', 'view', String(n), '-R', repo || 'red1oon/bim-ootb', '--json', 'state,body,title'], { encoding: 'utf8' }); try { return JSON.parse(r.stdout); } catch (e) { return null; } }
 function verifyCreds(items) { const cache = {}; return items.map(c => {
   if (c.kind === 'pending' || !c.pr) return { c, ok: false, empty: true, why: 'slot empty (its PR is not merged / its log does not exist yet)' };

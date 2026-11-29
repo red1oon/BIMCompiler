@@ -1,8 +1,11 @@
-# FILM-M2 — REVISION 2026-11-29 (b): THE CLASH STORY — this block is the script; everything below it (the 14-scene mission loop) is PARKED
+# FILM-M2 — REVISION 2026-11-29 (g): THE CLASH STORY, THE SETTLED MODEL — this block is the script; everything below it (the 14-scene mission loop) is PARKED
 
-# ⚠ DO NOT REMOVE — scope: a WRITTEN script and shot list only. Nothing recorded until the owner says go, in this lane, for THIS revision.
-# Read the log after every run when it is recorded. Every on-screen word and number is read from the product at the recording commit; the code wins over this file.
-# Orders that build what it shows: bim-compiler prompts/MOBILE_PERF.md WO-41 (Go there, merged), WO-36 (Requests' one home), WO-40 (share opens the thread), WO-44 (Reply), WO-45 (this script).
+# ⚠ DO NOT REMOVE — scope: the script and shot list of ONE film; the owner's go stands (MOBILE_PERF 2026-11-29 (f): "Just mock it up, as the concept works"; owner "Go" again 2026-11-29 after WO-50).
+# Read the log after every run. Every on-screen word and number is read from the product at the recording commit; the code wins over this file.
+# Orders that build what it shows: bim-compiler prompts/MOBILE_PERF.md WO-41 (Go there #3545), WO-36 (Requests' one home #3547), WO-49 (the switch #3556), WO-50 (opening the link makes the Request #3557), WO-44 (Reply #3550).
+# (g) REPLACES (b) wherever they differ: the office shares the PLAIN link (no recipient, nothing written); OPENING it on the worker's phone (switch on, ERP login there) makes the Request in that phone's own ERP;
+#     Reply adds to it; the office sees the thread after the relay leg (recorder-side hand-over, scripts/film_site_work/handover.js, until WO-48). Building = HOSPITAL (MOBILE_PERF (f): its Go there sentence has floor, door, metres and side).
+#     Both devices sign in as the iDempiere demo user GardenAdmin (GardenUser's role has no Request window, measured with IdmpSession.accessibleWindows on erp/ad_seed.db) — the voice never names a person.
 
 **Owner, 2026-11-29 (verbatim):** *"Film should begin with the graphics of small mobiles and HQ control tower. 'Mobile device can be assigned checklist from HQ' Then zoom into the HQ becomes full screen. … IN BIM VIewer of a building say Hospital Garage, show a clash detection. Then long press to Share to an email. … it will also automatically create a new Request issue tracker … Worker gets as presently zooms to that clash. But there is a button 'Go there' … Also add a third. Feedback button which is a snag back."* · *"note this is mockup without saying so. Can do the code and where Team relay is not setup just mock over as it was proven before. Code ready without running everything for the film."*
 
@@ -19,14 +22,14 @@
 | # | on screen | evidence line to find in the take's log | what is said (the sense; final words at build time) |
 |---|---|---|---|
 | 0 | the tower-and-phones card, then the zoom into the office screen | none (drawn) | silent |
-| 1 | OFFICE: the viewer on the building; the clash matrix; one pair opened; its list | `§CCA`-family count lines of the pair, the list's total | F: where do the problems on site come from? M: the office finds them. Here two trades cross. |
-| 2 | OFFICE: long-press one clash → the share step → the worker's address typed → Send | `§CLASH_REQUEST assignee= user= request= update=1` · `§CLASH_SHARE via= to=` | F: who fixes it? M: I send it to the person. One address, and it is theirs. |
-| 3 | OFFICE: the ERP's Request window: the thread, its assignee, the first Update | the Request row read back (document no., assignee, 1 Update) | M: and the same moment a Request is open in the ERP, in that person's name. Nobody typed it. |
-| 4 | split; PHONE: the message card with the link → tap → the model opens and lands on the clash | `§HASH_PARSE … clash=… ` with `req`, the landing's fly-to line | F: what does the worker need installed? M: nothing. The link opens the model at the clash. |
-| 5 | PHONE: **Go there** → the sentence (floor · room · door · metres, side) → "Show the way" | `§GO_THERE level=room storey= room= door= ahead_m= side= side_m=` | F: but where is that in the real building? M: it says it in words. Floor, room, which door, how far, which side. |
-| 6 | PHONE: **Reply** → a photo, a short note → Send → the one-line confirmation | `§CLASH_REPLY request= thread= note_chars= photo= update=1 team=` | M: at the spot, the worker answers. A photo, a line. It is saved in their own ERP, on the phone. No signal needed. |
-| 7 | OFFICE: the same Request window: the thread now holds the second Update with the note | the Request read back: 2 Updates, the note's text equal to scene 6 | F: and the office? M: the team relay carries it. The thread has the answer. No server in between. |
-| 8 | the last card | `§FILM_GUIDE url= http=200 anchor=Y` | silent or one closing line |
+| 1 | OFFICE: the viewer on the building; the clash matrix; one pair opened; its list | `§CLASH_MATRIX_COUNT` of the pair, `§SW_LIST … equal=true` | F: where do the problems on site come from? M: the office finds them. Here two trades cross, n times. |
+| 2 | OFFICE: long-press one clash → the snag preview → **Share** → **Email** (the product's own share; the recorder holds the mail client) | `§CLASH_SNAG_SHARE_PANEL shown` · `§SW_CARRIER_OPEN href=mailto:?subject=` · `§CLASH_SNAG_EMAIL` | F: how does it reach the site? M: I share the clash as I always do. A plain link. |
+| 3 | split; PHONE: the message card with the product's text + link → tap → the model lands on the clash | `§HASH_PARSE … clash=…` · `§CLASH_DETAIL` · `§CLASH_OPEN_REQUEST flag=1 user= request=new update=1 why=new` | F: what does the worker need installed? M: nothing. The link opens the model at the clash, and the clash becomes their Request. |
+| 4 | PHONE: the ERP on the same phone: the Request window, its Updates tab (1 Update = `clash: …` + the link) | `§SW_THREAD scene=4 … updates=1 first="clash: …"` · `§SW_ERP updates_tab rows=1` | F: who typed that Request? M: nobody. Opening the link made it, in the ERP on their own phone. |
+| 5 | PHONE: **Go there** → the sentence → **Show the way** | `§GO_THERE level=room storey= … door= …` · `§GO_THERE_ROUTE door= … meshes=` | F: where is that in the real building? M: in words: floor, room, door, how far, which side. |
+| 6 | PHONE: **Reply** → a note typed (real key sounds, voice after the return key) + the product's own capture as the photo → **Send** → *Saved to the Request on this device.* | `§CLASH_REPLY request= thread=found … photo=<bytes> update=1 team=` · `§SW_REPLY_STATUS "Saved to the Request on this device.` | F: can the worker answer from there? M: a photo and a line, added to the same Request, on the phone. |
+| 7 | OFFICE: the office ERP's Request window: the same thread, 2 Updates, the second holding the note | `§SW_HANDOVER worker->office … committed=` · `§SW_THREAD scene=7 … updates=2 second_holds_note=true` | F: and the office? M: the team relay brings the thread to the office. No server in between. |
+| 8 | the last card | `§CRED_ROW` ×5 from merged logs · `§FILM_GUIDE url= http=200 anchor=Y` | silent |
 
 ## Last card (house rule: prior art read, credentials from logs, guide link)
 - **Learned from (read in this lane):** iDempiere `RequestEventHandler.java:186-192` (a Request's changed fields become an Update row) and `MRequest.java` (the Request thread and its assignee, `SalesRep_ID`); the project's own team data relay (`common/comm/`, Teamwork lane).
@@ -35,11 +38,11 @@
 - Key-sound credit as in the house films, if a typed line is used (scene 2's address is typed with real key sounds, voice after the return key).
 
 ## Ready to record (all true, each printed in the recording log)
-1. WO-40 and WO-44 are merged; scenes 2, 3, 6, 7 show their real screens at the recording commit.
-2. The chosen clash gives `§GO_THERE level=room` with a door (Clinic first, else Hospital); no take without it.
-3. The guide section is live.
-4. Headless, CPU only, one browser run at a time; nothing GPU-heavy beside the owner's own work.
-5. The owner has said go for this revision.
+1. WO-49 + WO-50 merged (#3556, #3557); the recorder serves a clean bim-ootb checkout at origin/main (`§SW_RECORD head=`).
+2. The chosen clash gives `§GO_THERE level=room` with a door and a side (Hospital sweep, candidate 0).
+3. The guide section is live: BIMUserGuide `#clash-open-request` (`§FILM_GUIDE http=200 anchor=Y`).
+4. Headless, CPU only, one browser run at a time (`C.waitFree`).
+5. The owner has said go for this revision (2026-11-29, "Go").
 
 ---
 
