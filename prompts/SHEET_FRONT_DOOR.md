@@ -2507,3 +2507,76 @@ from the page), the other gadgets and their order unchanged (the dictionary's ac
 is still in the table with IsActive N. W-LOCAL-INSTALL's allowed outside request is removed (0 other hosts for the ERP too) and the README's sentence about
 the Donate panel goes. Mutant: the patch not applied -> the gadget is back and the witness fails. Any parity witness that expected the gadget is re-stated
 with the owner's words, not deleted.
+
+## 33. The vision, read cold (2026-11-29, the review the owner asked a new session for): "a file dropped on the ERP triggers a new document"
+**Verdict: SOUND, WITH FOUR CHANGES.** Each answer: the reason, then where it bites.
+1. **Against the two laws - sound, on one condition.** The drop runs legacy's OWN Import Invoice / Import Product through the published seams and then shows
+   the standard window; it holds no document logic. Bites where the overlay DECIDES something (the OK dialog, "use existing"): rule from here on - the overlay
+   may change only the STAGED import row (what a user does in legacy's Import Invoice window before pressing the process), never a document or a master row.
+2. **Invoice-only is a ceiling, not a dead end.** `sheet_door.js` names I_Invoice and process 207; legacy's generic form is an import table + its import
+   process, laid out by `AD_ImpFormat` / `AD_ImpFormat_Row`. Change 1: when a SECOND document kind is asked for (an order), the template becomes
+   {import table, process, role -> import column} read from the dictionary, and the arithmetic checks stay generic. Not before: one kind does not show the shape.
+3. **Factur-X is not our format; it is a later INPUT.** As a format it needs the whole PDF to conform to PDF/A-3 (an editor that keeps a stranger's file
+   as it stands cannot promise that), it is invoice-only, and it makes the embedded VALUES the truth - against our rule that the ERP reads the printed page
+   again. Change 2: a real Factur-X PDF dropped on the ERP is read into the same staged row, as its own slice. Our marks stay small: which printed text is which.
+4. **What goes with the File it page and the signed line:** the file's own proof that it was filed, and "never twice" for a file with no printed number.
+   The attachment replaces the first. Change 3: slice 5 (the file's identity on the attachment) lands BEFORE the File it page is deleted; until then a PDF
+   with no document number can be drafted twice (said here, not hidden).
+5. **Master data from a file's spelling with only an OK - not acceptable for PDFs as it stands.** Legacy finds a partner by its search key; a supplier's PDF
+   prints a NAME. Every first PDF from a known supplier would offer a duplicate partner. Change 4: with the PDF slice, when the printed name equals the Name
+   of exactly one partner in the books, the dialog offers "Use <Name>" first (exact name only, no "closest" guess). In §34.
+6. **Two people, two devices, one file:** "the ERP is the authority" holds when both drop into the SAME books. With books on each device, each drafts its own
+   and they meet at the sync, where only a printed document number stops the second. Bites in the relay lane, not solved here.
+7. **Unproven:** a real drag from a file manager (the witness makes the drop event itself); a popup from a drop; and REACH - the reader finds a table that
+   adds up in 6 of 48 real PDFs, so most real invoices will not qualify until the reader is widened (§30.3). After §34 is built this is measured again by count.
+
+## 34. BUILD SPEC (owner 2026-11-29, verbatim: "Just the PDF editor save as PDF or xlsx when dropped into Kernel ERP browser will open as normal respective document"; the films are not redone)
+**Now -> Ours.** Now: the PDF page saves a PDF or an .xlsx that the ERP refuses ("This file is not marked for the ERP yet"). Ours: on the PDF page the user
+says once which printed text is the partner, the date, the number, the lines; Download PDF and Download .xlsx then hand back a file that, dragged onto the
+ERP, opens as its document - a DRAFT in the standard window, the file attached. The PDF page still never talks to the ERP.
+### 34.1 The marks (ONE format for both files; a template is DATA)
+The existing `_door_tags` template of `sheet_door.js`, unchanged in shape: `{ kind, sheet, fixed, header:{role: cell}, lines:{from, to, cols}, formats }`.
+Cell addresses are the reader's own (`ReportReader.read` of that page; `sheet` = `Report` / `Report pN`). In an .xlsx it is the hidden sheet `_door_tags`
+(as today); in a PDF it is ONE embedded file `_door_tags.json` (`PdfWrite.embedFile`, beside `_door_history.jsonl`). New key `formats.date` (a legacy
+`AD_ImpFormat_Row.DataFormat` pattern such as `dd/MM/yyyy`): ONE normaliser in `sheet_door.js` turns a printed date into the ISO day the engine already
+takes; a date that does not fit the pattern is a refusal in words. Numbers: the reader's own exact decimal string (`parseNum().d`); only the style the reader
+reads today (1,234.56) - another style is "not a number" in words, not guessed.
+### 34.2 Slice A - the PDF page: "Mark for the ERP", then Download PDF / Download .xlsx (bim-ootb `pdf/`)
+- New pure module `pdf/door_marks.js` (UMD, node + browser, no PDF and no hashing code): the role list (GENERATED from the dictionary by a script, with a
+  witness that fails when it drifts: the I_Invoice columns the engine stages, the two invoice document types by their dictionary names); `template(picks, R)`;
+  `cells(tpl, R)` = the engine's values from the reader's sheet; `judge(SheetDoor, tpl, R)` = `SheetDoor.check` on them, in plain words.
+- The page: a button **Mark for the ERP** opens a small panel: document (a customer invoice we send / a supplier invoice we receive), then one row per role
+  (Partner, Date + its format, Number, Country - needed only for a new partner, Subtotal, Total; line columns Item, Description, Quantity, Price, Amount).
+  Press a role, then press the text on the page (or the grid cell): the role shows the printed value. A line column is marked by pressing any cell of it;
+  the line rows are the table body the reader found. What the reader's arithmetic already PROVED is pre-filled and said so (quantity x price = amount gives
+  three columns; a sum gives the subtotal); nothing else is suggested. The panel's last line is the verdict in plain words ("Ready for the ERP: drag the
+  saved file onto it." / what is missing or does not add up). The panel is loaded on first use; a page that never marks loads none of it.
+- Marking is a recorded change: it starts or continues the file's history, so a marked file always carries one. Download PDF embeds the marks; Download .xlsx
+  adds `_door_tags`. A file opened WITH marks shows them again; an edit that moves the table re-judges and says so. Marks stay off a locked or turned page.
+- A sample: "Try a sample invoice" (a PDF made by the repo's own writer, the S1 invoice: C&W, Oak 2 x 61.75, Elm 3 x 10.00) - the sample's new home (§29.11).
+- **Witness W-PDF-MARKS** (node + the real page headless): M1 the role list equals the dictionary's (drift -> FAIL); M2 on the sample: marks made by presses on
+  the page, the verdict line, Download PDF -> reopened, the marks are there, the history verifies and matches; `pdftotext` still reads the page as before
+  and ghostscript opens it; M3 Download .xlsx -> `SheetDoor.check` on it with the EXISTING workbook readers passes with the same fingerprint as the node
+  oracle; M4 a wrong mark (the total on a text, a date that does not fit its format, lines that do not add up) -> the words, and the saved file is NOT
+  called ready; M5 nothing of the panel is requested before first use (bytes in a `§` line); M6 unmarked Download PDF / .xlsx are byte-identical to before
+  this change. Mutants: marks not embedded; the verdict says ready on a wrong total; the date format ignored. INCONCLUSIVE when nothing was judged.
+### 34.3 Slice B - the ERP reads a dropped PDF; the .xlsx of slice A needs no new code (bim-ootb `erp/overlay/door_drop.js`)
+- A dropped file that starts `%PDF-`: on that first PDF drop only, load the SAME reader files the PDF page uses (pdf.js, `pdf_open.js`, `report_reader.js`,
+  `pdf_history.js`, `sheet_history.js`, `door_marks.js` - no second copy). No `_door_tags.json` -> "This file is not marked for the ERP yet." A carried history
+  that does not verify or does not match the printed page -> refused in words ("changed outside the PDF page: open it there and save again"). Else the ERP
+  READS THE PRINTED PAGE AGAIN, takes the marked cells, and runs the same `runner.file` as a workbook: same checks, same dialog, same draft, the PDF attached,
+  the standard window in front (customer invoice -> the sales window, supplier invoice -> the purchase window, from the dictionary as today).
+- **"Use <Name>" (§33 change 4):** when the document's partner is not found by search key and its printed name equals (trimmed, case-insensitive) the Name
+  of EXACTLY ONE active partner, the dialog says so and offers **Use <Name>** (focus) / Create new / Cancel; "Use" sets the staged row's partner key to
+  that partner's and nothing is created. Two or more equal names -> no offer (said in words). The import itself is unchanged.
+- No per-window code; nothing loaded before a drop; a workbook drop loads no PDF code and a PDF drop no workbook code beyond the engine.
+- **Witness W-DOOR-DROP gains P1-P8** (headless, the real `erp/idempiere.html`): P1 slice A's saved sample PDF dropped -> ONE draft, In Progress, not
+  posted, 0 Fact_Acct, the same fingerprint as the marked workbook's (D1); P2 the standard window on it, lines without Save, Complete posts the same
+  entries; P3 the PDF is attached, bytes equal; P4 slice A's saved .xlsx dropped -> the same draft fingerprint, with NO change to the workbook path; P5
+  refusals with 0 ops: an unmarked PDF, a marked PDF with one printed figure changed by another tool, a damaged PDF, organisation `*`; P6 a supplier
+  invoice -> the purchase window; P7 "Use <Name>": offered for exactly one equal name, 0 partners created, the draft on that partner; not offered for two;
+  P8 cost of the first PDF drop (requests, bytes, ms, heap) and 0 PDF requests before it. Mutants: the printed page not read again (the values taken from
+  the file's say-so); the history check skipped; "Use" still creating a partner; the PDF not attached. Then LIVE with `DOORDROP_BASE`, and by COUNT over the
+  PDFs of this machine: how many can be marked and judged ready (numbers only, §17).
+**Not in this slice:** another document kind (§33.2), Factur-X (§33.3), the same file again / update (slice 5), a layout remembered for the next PDF of
+the same supplier, lines over more than one page, the guide and the films.
