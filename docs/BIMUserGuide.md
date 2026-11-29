@@ -989,10 +989,21 @@ Nobody is named and nothing is written when it is sent. What happens is decided 
 3. **Go there.** A sheet says where the clash is in one line: the floor, the room, the door to enter by, and how far and to which
    side from that door (stand in the doorway facing into the room), for example *Level 5 · a room with no name · enter by door
    M_Single-Flush:0813 x 2134mm:583495 · 1 m ahead, 1.5 m to the right*. Names are only what the model holds. **Show the way**
-   draws a line on the floor from that door to the clash.
+   draws the walk **in from outside**: from the nearest exterior door — the one with the shortest walk to the clash's room (the
+   model marks no "main entrance", so none is guessed) — along the building's rooms and corridors, up the stairs when the clash is
+   on another floor, to the room's door and then to the clash. When the rooms give no way in from outside, the line runs from the
+   room's door to the clash, as before.
+   **The description box.** While the way is shown, the sheet steps aside so the route can be seen, and the Go there sentence stays
+   on screen in a small box under the clash buttons. Its **×** hides the way and the box; closing the clash view or asking Go there
+   again does the same.
 4. **Reply** (beside **Go there**, shown when step 2 made or found the thread). A note, **Photo** and **Voice**, then **Send**:
    one more Update on the same thread, written in the ERP on this device; the sheet says *Saved to the Request on this device.*
    Picture and voice bytes are kept on the device as the Request's attachment, never inside the Update.
+   **The GPS line.** The Update ends with one line giving where the phone was when it sent, with its accuracy and a map link, for
+   example `GPS: 3.1478°N, 101.6953°E ±12m https://maps.google.com/?q=3.1478,101.6953`. It is the Site Camera's own position when
+   that is at most two minutes old, else the phone is asked once (it waits at most about 8 seconds and never blocks the send).
+   The line is **indicative**: it shows the worker was near the site; indoors it can be tens of metres off or unavailable, and then
+   it reads `GPS: unavailable`. The browser asks the worker's permission the first time.
 
 **The switch.** The feature is **off by default** while its proper setting is being designed. Today it is on only when this
 device's browser storage holds `bim_clash_request` = `1`, or the page address has `?clashrequest=1` — never from the shared link
@@ -1002,7 +1013,9 @@ itself, so sending a link can never switch it on for someone else.
 devices of the team is the team data relay's job; the hand-over of rows written in the viewer is being built.
 
 *Written from the merged code (`viewer/clash_open_request.js`, `viewer/clash_reply.js`, `viewer/go_there.js`, `viewer/config.js`
-`clashRequestOn`) and its witnesses W-CLASH-OPEN-REQUEST and W-CLASH-REPLY (bim-ootb #3557), W-GO-THERE (#3545), 2026-11-29.*
+`clashRequestOn`) and its witnesses W-CLASH-OPEN-REQUEST and W-CLASH-REPLY (bim-ootb #3557), W-GO-THERE (#3545), 2026-11-29;
+the way in from the entrance, the description box and the GPS line from bim-ootb #3566 (WO-51: `viewer/go_there.js` `entranceRoute`,
+`#gothere-desc`; `viewer/clash_reply.js` `gpsLineOf`; witnesses W-GO-THERE-ENTRANCE and W-CLASH-REPLY), 2026-11-29.*
 
 ### Pick Walk — warehouse / logistics buildings
 
