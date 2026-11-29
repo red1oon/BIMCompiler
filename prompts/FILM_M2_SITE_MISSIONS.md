@@ -7,6 +7,8 @@
 #     Reply adds to it; the office sees the thread after the relay leg (recorder-side hand-over, scripts/film_site_work/handover.js, until WO-48). Building = HOSPITAL (MOBILE_PERF (f): its Go there sentence has floor, door, metres and side).
 #     Both devices sign in as the iDempiere demo user GardenAdmin (GardenUser's role has no Request window, measured with IdmpSession.accessibleWindows on erp/ad_seed.db) — the voice never names a person.
 
+**RESULT 2026-11-29: rc1 MADE** — `~/Videos/Site_work_clash_reply_EN_rc1.mp4` (79.3 s); evidence and numbers in MOBILE_PERF.md paragraph (h).
+
 **Owner, 2026-11-29 (verbatim):** *"Film should begin with the graphics of small mobiles and HQ control tower. 'Mobile device can be assigned checklist from HQ' Then zoom into the HQ becomes full screen. … IN BIM VIewer of a building say Hospital Garage, show a clash detection. Then long press to Share to an email. … it will also automatically create a new Request issue tracker … Worker gets as presently zooms to that clash. But there is a button 'Go there' … Also add a third. Feedback button which is a snag back."* · *"note this is mockup without saying so. Can do the code and where Team relay is not setup just mock over as it was proven before. Code ready without running everything for the film."*
 
 **Fable's calls (owner: "decide for me"; each may be overruled):**
