@@ -23,8 +23,8 @@ const CREDS = [
   { slot: 'go-there', pr: 3545, label: 'W-GO-THERE', kind: 'log', repo: OOTB, ref: 'origin/main', file: 'viewer/tests/witness_go_there.log', re: /^§W-GO-THERE (checks=\d+ fail=\d+ reds=\d+\/\d+ detected population=\w+ verdict=PASS)$/m },
   { slot: 'one-home', pr: 3547, label: 'W-REQUEST-ONE-HOME', kind: 'prbody', re: /^§W-REQUEST-ONE-HOME (checks=\d+ fail=\d+ red=\d+\/\d+) \(.*\) (verdict=PASS)$/m },
   { slot: 'ledger-core', pr: 3547, label: 'W-LEDGER-CORE', kind: 'prbody', re: /^§W-LEDGER-CORE (checks=\d+ fail=\d+ red=\d+\/\d+ verdict=PASS)\(part=all\)$/m },
-  { slot: 'wo40', pr: null, label: 'W-CLASH-REQUEST (share -> Request)', kind: 'pending' },
-  { slot: 'wo44', pr: null, label: 'W-CLASH-REPLY (Reply)', kind: 'pending' }];
+  { slot: 'wo40', pr: 3549, label: 'W-CLASH-REQUEST', kind: 'log', repo: OOTB, ref: 'origin/main', file: 'viewer/tests/witness_clash_request.log', re: /^§W-CLASH-REQUEST (checks=\d+ fail=\d+ reds=\d+\/\d+ detected population=\w+ verdict=PASS\(part=all\))$/m },
+  { slot: 'wo44', pr: 3550, label: 'W-CLASH-REPLY', kind: 'log', repo: OOTB, ref: 'origin/main', file: 'viewer/tests/witness_clash_reply.log', re: /^§W-CLASH-REPLY (checks=\d+ fail=\d+ reds=\d+\/\d+ detected population=\w+ verdict=PASS\(part=all\))$/m }];
 function prInfo(n, repo) { const r = cp.spawnSync('gh', ['pr', 'view', String(n), '-R', repo || 'red1oon/bim-ootb', '--json', 'state,body,title'], { encoding: 'utf8' }); try { return JSON.parse(r.stdout); } catch (e) { return null; } }
 function verifyCreds(items) { const cache = {}; return items.map(c => {
   if (c.kind === 'pending' || !c.pr) return { c, ok: false, empty: true, why: 'slot empty (its PR is not merged / its log does not exist yet)' };

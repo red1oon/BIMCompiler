@@ -40,7 +40,7 @@ film.forEach(b => {
   let want = Math.round(lenS * FPS); const flexEach = nflex ? Math.floor((want - fixed) / nflex) : 0; const items = []; let used = 0;
   st.forEach((x, i) => { let fr = x.frames != null ? x.frames : flexEach; const lastFlex = x.frames == null && st.slice(i + 1).every(y => y.frames != null); if (lastFlex) fr = want - used - st.slice(i + 1).reduce((s, y) => s + y.frames, 0);
     if (!nflex && i === st.length - 1) fr = want - used;
-    if (x.key) keys.push({ t: +((tot + used) / FPS).toFixed(4), k: x.key }); items.push({ x, frames: fr }); used += fr; });
+    if (x.key) keys.push({ t: +((tot + used) / FPS).toFixed(4), k: x.key }); if (x.keys) x.keys.forEach(o => keys.push({ t: +((tot + used + o) / FPS).toFixed(4), k: 'k' })); items.push({ x, frames: fr }); used += fr; });
   plan.push({ id: b.id, scene: b.scene, start: tot, frames: want, items, voiceAt, speech: sp, typed: retEnd != null }); tot += want;
   say('§FILM_CUE beat=' + b.id + ' scene=' + b.scene + ' t=' + (plan[plan.length - 1].start / FPS).toFixed(3) + ' frames=' + want + ' seconds=' + (want / FPS).toFixed(2) + ' voice_at_s=' + voiceAt.toFixed(2) + ' speech_s=' + sp.toFixed(2) + ' slack_s=' + (want / FPS - voiceAt - sp).toFixed(2));
 });
@@ -62,7 +62,7 @@ say('§PICTURE composites=' + nComp + ' stills=' + planned.length + ' planned_fr
 sh('ffmpeg -y -v error -f concat -safe 0 -i ' + C.path.join(B, 'list.txt') + ' -vf fps=' + FPS + ',format=yuv420p -vsync cfr -frames:v ' + tot + ' -c:v libx264 -crf 17 ' + C.path.join(B, 'film_silent.mp4'));
 const got = +sh('ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 ' + C.path.join(B, 'film_silent.mp4')).trim();
 say('§FILM_DONE dur=' + (got / FPS).toFixed(3) + ' frames=' + got + ' planned=' + tot + (got === tot ? '' : ' MISMATCH')); if (got !== tot) process.exit(1);
-const typed = keys.some(k => k.k === 'r'); C.fs.mkdirSync(C.path.join(B, 'rec'), { recursive: true }); C.fs.writeFileSync(C.path.join(B, 'rec', 'keys.json'), JSON.stringify(keys));
+const typed = keys.some(k => k.k === 'r'); say('§FILM_KEYS typed=' + keys.filter(k => k.k === 'k').length + ' returns=' + keys.filter(k => k.k === 'r').length); C.fs.mkdirSync(C.path.join(B, 'rec'), { recursive: true }); C.fs.writeFileSync(C.path.join(B, 'rec', 'keys.json'), JSON.stringify(keys));
 // ---- 4 cues from the picture, fit, mux ----
 const rows = []; narr.forEach(b => { const p = plan.find(x => x.id === b.id), nx = plan[plan.indexOf(p) + 1]; rows.push({ id: b.id, a: p.start / FPS + p.voiceAt, b: (nx ? nx.start : tot) / FPS, text: b.text }); });
 tsv(rows, 'cues.tsv'); const SEC = (tot / FPS).toFixed(4);
