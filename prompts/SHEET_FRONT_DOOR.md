@@ -2954,3 +2954,40 @@ unchanged on both corpora, guard all zero; on this machine 94 cells in 11 files 
 14, the old on 0. **Slice D LIVE:** `§PDFSTANDALONE-VERDICT PASS-PARTIAL judged=30 failed=0` (mutants local-only).
 **Deploy note (cost 20 min today):** bim-ootb's bot auto-merge is a `GITHUB_TOKEN` push, which starts NO workflow - so #3562, #3563, #3564 were merged but not
 deployed until `gh workflow run deploy-pages.yml --ref main` (the workflow's own comment says so). After a bot merge, dispatch the deploy, then judge live.
+
+## 39. Owner answers 2026-11-29 + the Excel overflow rule for the report engine (spec before code)
+Owner, verbatim, to the four questions of §38.2: *"1. Note in user guide as part of pre-requisite. Here /tmp is fine. 2. Need not regenerate. 3. Follow
+Excel convention. 4. Explain what embedded XML is about. Follow your advice."* So: (1) the guide lists a spreadsheet program as a prerequisite (LibreOffice
+Calc, not Writer alone, opens the .xlsx) and this machine keeps its `/tmp` Calc overlay; (2) `pdf/corpus/trial_balance_th.pdf` stays as committed; (3) this
+section; (4) §40.
+**Rule (Excel's own convention, for the report engine `erp/overlay/ninja/ninja_pdf.js` + its twin bim-compiler `build/erp/ninja_pdf.js`):** a TEXT cell
+whose text is wider than its cell runs into the neighbouring cells while they are EMPTY (no value at all; a cell holding an empty string or a space is not
+empty and stops it): left-aligned (and general-aligned text) runs to the right, right-aligned to the left, centred to both sides equally (it stops at the
+first non-empty cell on either side and is then clipped there). It never runs past the sheet's printed range or a page edge. NUMBERS never overflow (they
+keep today's `overflowNumbers` rule); wrap-text, merged, fill and justify cells keep today's behaviour. Borders and fills of the neighbours are drawn as
+before; only the text runs over. `§NINJA_PDF` gains `textOverflow=N` (cells that ran over).
+**Witness (`erp/tests/witness_ninja_pdf.js`):** the sample report's title prints whole - poppler reads "(Trial Balance)" and the ink of the title lies
+inside the row; a text next to a non-empty cell is still clipped at its own cell; right-aligned runs left; centred runs both ways; a number never runs
+over; N1 (144 cells, same address, ADDS_UP), N2, N6 ONE ENGINE and C5 stay green; a mutant per rule. The committed sample PDF is NOT regenerated (owner).
+
+## 40. A PDF that carries its own invoice data: draft from it (owner 2026-11-29: "Follow your advice"; spec before code)
+**What it is (for the owner):** an e-invoice in the European format (Factur-X in France, ZUGFeRD in Germany, both the EN 16931 standard) is a normal PDF
+with a second file tucked inside it - a small data file (XML) that lists the same invoice for a computer: seller, buyer, number, date, currency, every line
+(item, quantity, price, amount), tax and totals. A person sees only the page; the data file rides along invisibly. In those countries the data file IS the
+invoice by law. 70 of the 90 public invoices (§37.1) carry one. **Advice (coordinator, now the rule):** when a dropped PDF carries such a data file, the ERP
+drafts from THE DATA, not from marks - nothing to mark, no guessing, the exact numbers; marks stay the way for the PDFs that carry none. (Malaysia's
+MyInvois is different: an invoice is SUBMITTED to LHDN as UBL XML or JSON and the PDF a customer receives carries a QR code to it, usually not the data
+inside; a dropped MyInvois UBL file is a later slice, not this one.)
+**Rules.** (1) The drop looks for an embedded CII (Factur-X / ZUGFeRD 1 and 2) or UBL invoice (`pdf_open.js` attachments, as W-HAND-MARKS reads them).
+(2) A profile with no lines (MINIMUM, BASIC WL) is refused in words: "This invoice's data has no lines; mark it on the PDF page." (3) The data must add up by
+its OWN arithmetic (each line = quantity x price within its rounding; lines = net total; net + tax = grand total, as EN 16931's business rules state) -
+otherwise refused naming the first rule that fails; the printed page is not re-read for the numbers (the data is the invoice), but its file is attached.
+(4) Which side: if the BUYER's name or VAT id is our client / organisation's -> a supplier (purchase) invoice; if the SELLER's -> a customer (sales) invoice;
+if neither -> refused in words ("This invoice is between <seller> and <buyer>; neither is <our org>"). The window is the dictionary's for that kind, as today.
+(5) The partner, the invoice number, the date, the currency, each line and the country of a NEW partner come from the data (this is what blocked the 2
+Ready files in §37.1: the country and the number were never cells); master data on the fly keeps its OK dialog (§29.6). (6) A file with marks AND data: the
+data wins; any marked field that disagrees with it is refused by name. (7) Everything else as the PDF drop today: a draft, In Progress, nothing posted.
+**Witness `erp/tests/witness_xml_drop.js` (W-XML-DROP):** over the 70 public files with data (`/tmp/wt-reader-ra/corpus_public/`; the 90-file manifest
+re-downloads it): counts of drafted / refused by reason; for each draft, header and lines compared field by field with the data ("draft equals data" count,
+differing fields named). Controls: a made Factur-X file -> drafted, equal. Mutants: the data's grand total changed (arithmetic refused), seller and buyer
+swapped (the other side, or refused), a line dropped (not equal), the side rule off. The coordinator re-runs it local and live.
