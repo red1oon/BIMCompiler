@@ -5,7 +5,7 @@
 # READ THE LOG after every run (§-tagged lines); the exit code is not evidence.
 # Code: bim-ootb `pdf/`, `erp/overlay/door_drop.js`, `erp/sheet_door.js`, `erp/sheet_history.js`, `erp/sheet_addin/`. This file: the resume block, then dated spec + results sections.
 
-## ▶▶ RESUME HERE — call sign **'resume killer'** (rewritten 2026-11-29 after the second session; read this block, then the sections it names)
+## ▶▶ RESUME HERE — call sign **'resume killer'** (rewritten 2026-11-29 after the THIRD session; read this block, then the sections it names)
 
 ### What this lane is
 **Two products that meet through a FILE** (§27, §29). (1) **The PDF handler** - one page, alone, light, works with the network off: open a PDF, edit its
@@ -27,38 +27,37 @@ table + process, `AD_ImpFormat`) when a SECOND document kind is asked for; Factu
 | Films (in `~/Videos`, never pushed) | FILM 1 `..._ONE_PAGE_FILM1_EN_rc3.mp4`, FILM 2 `..._INTO_THE_ERP_FILM2_EN_rc2.mp4` - **owner 2026-11-29: "Need not redo film as it is good"**. Pipeline `scripts/film_killer_front_door/onepage/`; plan in `prompts/FILM_KILLER_FRONT_DOOR.md` | §28, §29.11 |
 
 ### ⚠ LIMITS of what is live (read before claiming anything; detail §34.4)
-- **Proven on the MADE sample invoice only.** Over 220 real PDFs on this machine (numbers only): 90 have a table on page 1, **0 have a line table the page
-  can prove by arithmetic** (subtotal + amount column); the 6 that add up are reports. Whether hand-marking alone gets a real invoice to "Ready" is NOT measured.
-- **Invoices only** (customer or supplier side), **lines on one page**, numbers printed as 1,234.56 only; another style is refused in words on the PDF page,
-  but a hand-made workbook with 1.234,56 is still MISREAD by the engine's `dec()`.
+- **Pre-fill proved on the MADE sample invoice only.** This machine holds 164 unique PDFs, only 18 commercial (§36); with R-A/R-A2 the reader
+  now makes 8 tables add up here and 9 of the 90 public invoices (§36.1-36.2), but `DoorMarks.suggest` pre-fills 0 real files. Hand-marking to "Ready" on real invoices is NOT measured.
+- **Invoices only** (customer or supplier side), **lines on one page**; the PDF page reads 1,234.56 or 1.234,56 (one style per document, §36.2), but a
+  hand-made WORKBOOK with 1.234,56 is still MISREAD by the engine's `dec()` (`erp/sheet_door.js`).
 - **The page cannot tell quantity from price** (symmetric): it pre-fills only the subtotal, the amount column and the line rows, and asks for the rest.
 - **Dates are stricter than legacy**: a day that does not exist, text beyond the pattern, and a two-digit year are refused in words (legacy's
   `ImpFormatRow.parseDate` is lenient and rolls over). It is the door's own pre-check; nothing of legacy's import was changed.
 - **Unmarked currency = the default price list's currency**, without a word. Price and Amount are optional; the verdict then says "Not checked".
 - **A marked PDF with no history is accepted** (the page is read again anyway); a broken or mismatched history is refused.
 - **A PDF with no printed document number can be drafted twice** until the file's identity is on the attachment (build order 3).
-- **The live witness run is not clean:** W-DOOR-DROP live = 65 of 66; P8 `cost` fails and P8 `lazy`'s request count is VACUOUS there - a WITNESS fault
-  (it counts requests from a local server log), `erp/tests/witness_door_drop.js:560-565`. W-PDF-MARKS has no live switch (run local only).
+- **Live witness runs are clean** since §35.1: W-DOOR-DROP live `PASS judged=68`, W-PDF-MARKS live `PASS-PARTIAL judged=47` (M6 + mutants local-only).
 - **Not tested:** a real drag from a file manager; real Excel / WPS / LibreOffice reading the saved .xlsx; marking on a phone; a PDF drop with the network
   off (the lazy PDF files are not precached); password-locked PDFs; marks on page 2+.
 
 ### In flight - NOT merged
-**§31 the window-host fix: bim-ootb DRAFT PR #3544, WIP** (branch `fix/erp-zoom-reopen`; `erp/idempiere.html`; `erp/tests/witness_zoom_reopen.js`). A stray Find
-panel of an EARLIER window stayed on screen after a jump to a record, and re-activating a window dropped its filter. Latest, N = 178: Find gone 178 of 178,
-record kept 178 of 178; the second claim about half swept; menu-open behaviour on a 9-window sample only; mutants, bump, CI steps and regressions NOT run. The
-PR body's first lines give the commands (rebase first - main has moved, `erp/sw.js` is now v1162; `ZOOMREOPEN_RESUME=1`); re-run it yourself before `gh pr ready`.
-Builder worktrees of 2026-11-29 left for their logs, both merged, safe to remove once read: `/tmp/wt-pdf-marks`, `/tmp/wt-erp-drop-pdf` (`logs/coord/` = the coordinator's runs).
+**§36.3 R-B** (merged figures split back + quantities with a unit): a Sonnet builder, worktree `/tmp/wt-reader-rb`, DRAFT PR when done; baseline main `9c560f27`.
+The public invoice corpus lives at `/tmp/wt-reader-ra/corpus_public/` (90 files; `pdf/tests/corpus_public_manifest.json` re-downloads it if `/tmp` was cleared).
+
+### DONE 2026-11-29 (third session; every line re-run by the coordinator, results in the named section)
+- §32 Donate off by DATA, live (#3553, §32.1: a boot overlay, not the seed patch - the patch is hashed into the Team base). - §31 window host (#3544, §31.5).
+- §35 the live P8 instrument + W-PDF-MARKS live switch (#3551, §35.1: the resource-timing buffer was full). - §36 the reader, measured (§36) then widened:
+  R-A currency marks (#3552, §36.1), R-A2 one number style per document (#3555, §36.2). **Reach so far, by count: public invoices 0 -> 9 tables add up,
+  this machine 6 -> 8; pre-fill on a REAL file still 0** (only 18 commercial PDFs exist on this machine; §34.4's "220" counted copies).
 
 ### Build order (each: spec section first, one bounded slice, witness, live check)
-1. **Small, decided: the Donate panel leaves the ERP home** (§32, NOT started; owner: "Kernel ERP will not carry any request for donation advert"). The row
-   comes from OUR seed patch (bim-ootb `erp/patches/ad_seed.db.sql`, generated by `erp/patches/build_ad_seed_patch.sh`); it goes by DATA, no `if name ===`.
-2. **Finish §31** from its draft. 3. **Fix the P8 witness** (resource timing on the live site; INCONCLUSIVE for a count it cannot take) and give W-PDF-MARKS a live switch.
-4. **Widen the reader - the first lever for the whole lane** (§30.3: quantity x price, running balance, subtotal-tax-total, group subtotals; turned pages
-   lock 19 of 128 PDFs). Measure by COUNT before and after; also measure hand-marking to "Ready" on real invoices (never measured).
-5. **The file's identity on the attachment**: same file again -> "already drafted", an edited copy -> update, a completed document -> refused (§25, §29.1).
-6. An unqualified file opens `/pdf` (same-origin storage; a popup from a drop may be blocked - untested). 7. **Deletion** of the File it page, the hand-over
-   and the menus' File it action (after 5). 8. The guide. Later, by §33: a second document kind (generic engine), Factur-X as an input, a layout remembered
-   for the next PDF of the same supplier, the designer overlay (§23).
+1. **Finish the reader levers** (§36.3 R-B in flight; then R-C totals apart from their rows / subtotal-tax-total, R-D quantity x price, R-E running balance),
+   each measured on both corpora with the pinned-baseline guard; stop when pre-fill on a real invoice moves off 0 - or report which shape still blocks it.
+2. Measure hand-marking to "Ready" on real invoices (never measured). 3. **The file's identity on the attachment** (same file again -> "already drafted", an
+   edited copy -> update, a completed document -> refused; §25, §29.1). 4. An unqualified file opens `/pdf`. 5. **Deletion** of the File it page, the
+   hand-over and the menus' File it action (after 3). 6. The guide (marking, the drop, totals follow). Later, by §33: a second document kind (generic engine),
+   Factur-X as an input (the public corpus holds 77 ZUGFeRD files), a layout remembered per supplier, the designer overlay (§23).
 
 ### Owner rulings that bind (dated, verbatim where short)
 - Two stages: standalone first, the ERP when the user chooses (2026-11-27). History belongs in the file. Clean-room: never read KillerPDF's (GPLv3) source.
@@ -2756,3 +2755,22 @@ A unit never makes a figure a number OUTSIDE a number column (drawing labels sta
 **Measure + witness:** as §36 (both corpora, pinned baseline = main `9c560f27`, the same guard, NO-OP is a valid result) plus the pre-fill count; claims in
 `witness_sheet_reader.js` (merged split, a split refused when two figures fall in one band, a unit kept, a drawing label not read) and `witness_pdf_write.js`
 (a typed quantity keeps its unit; a followed amount); a mutant per rule.
+
+### 31.5 RESULT 2026-11-29 - the window host keeps a zoom's query and its Find panel per window, LIVE (bim-ootb #3544 `25561b77`, two Sonnet builders; coordinator re-ran)
+`erp/idempiere.html` +34/-28: `initialQuery` consumed on the first render whatever the path, a zoom sets `onlyCurrentRows=false` (legacy
+`AbstractADWindowContent` :775-779, initPanel :379 once); the Find panel is owned by its window (`_openWins[w].find`, re-hosted on activation, removed with
+the window - legacy :947-955, `tabFindWindowHashMap`); the zoom filter lives on the window entry. Deleted: the global `_zoomFilter` and its two resets,
+`keepZoom`, two `!(_zoomFilter && ...)` guards, the single-panel remove. The witness's own fault (a stale form id on windows with no inline form) was fixed in
+the witness, not the host. `erp/sw.js` v1165.
+| W-ZOOM-REOPEN, N from the dictionary (373 windows with a header tab; 178 zoomable; 21 high-volume, 42 transaction menu windows) | before (main page) | after |
+|---|---|---|
+| i find / initial / record (builder, full sweep) | 161 / 0 / 50 of 178 | 178 / 178 / 178 |
+| ii steps / again / owned (builder, full sweep) | 161 / 178 of 178, 0 of 21 | 178 / 178 of 178, 21 of 21 |
+| iii menu Find first, once / iv only current rows (legacy behaviour, unchanged) | 21/21, 42/42 | 21/21, 42/42 |
+| coordinator, every 5th window after the last merge | | i 36/36/36, ii 36/36 + owned 5/5, iii 5/5, iv 9/9 - all PASS |
+Mutants (coordinator's): `§ZOOMREOPEN-MUTANTS killed=4/4`; W-DOOR-DROP `killed=14/14`, `PASS judged=72` (D2 now also asserts no Find panel over the form).
+Regressions (builder, each red re-run on main): 10 witnesses red the SAME way on main (not this change - e.g. `poc_zoom_across_hba` 5/17 both,
+`witness_udp3_find_engine` better-sqlite3 missing); `witness_udp4_initial_query` read 61/62 once on the branch - coordinator re-ran: **62/62 twice on the
+branch and on main** (a live count drift); `poc_window_sweep_live` and `witness_toolbar_requests` time out at 600 s on both (not judged).
+Design notes kept (state them if a parity run differs): (a) a menu click on an already-open ZOOMED window keeps its zoom (legacy opens a second, unfiltered
+window); (b) an unanswered initial Find of a window switched away and back stays over its rendered grid; (c) re-zoom drops that window's pending Find.
