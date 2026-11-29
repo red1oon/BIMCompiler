@@ -3025,3 +3025,40 @@ the books' tax vs the data's (a supplier invoice's tax should probably be the DA
 judged=57 failed=0`, purchase 2 / 2 and sales 2 / 2 drafted and equal to the data except the books' tax, `requestsToOtherHosts=0`. **Run live
 witnesses ONE ERP at a time:** the first live run with the default parallelism booted several ERPs at once (~550 requests each) and GitHub Pages answered
 `429 Too Many Requests` for minutes - the drops then failed "pdf.min.js could not be loaded" (the limit, not the page).
+
+## 41. ORGANISE on the PDF page - industry convention (owner 2026-11-30: "Proceed with organise tools after these land - follow industry practive / convention"; spec before code)
+The 8 Organize / Edit tools of the yardstick (`PDF_EDITOR.md` §2, iLovePDF): Merge, Split, Remove pages, Extract pages, Organize (reorder, delete, add),
+Rotate, Crop, Add page numbers. **Convention** = what iLovePDF, Adobe Acrobat's "Organize Pages" and PDF Arranger all do (their PUBLIC behaviour only - copy
+no code or artwork, PDF_EDITOR §1). Two slices: **41-A** (this order, one builder): organise mode + reorder / rotate / delete / insert blank / extract / split
+/ merge; **41-B** (after A lands): crop + page numbers.
+**The screen (convention).** An **Organise** button in the page's bar opens a GRID of page thumbnails (rendered by pdf.js on demand, released off screen -
+CLAUDE.md perf budget); the editor view comes back with **Done**. Select a page by click; **Shift**-click a range; **Ctrl/Cmd**-click to add or remove one;
+**Ctrl/Cmd+A** all; on touch, tap to select and long-press to drag. Each thumbnail on hover / focus shows **Rotate left**, **Rotate right**, **Delete**; the
+bar above the grid acts on the selection: Rotate left / right, Delete, **Extract** (the selected pages become a new PDF), **Split...**, **Add PDF** (merge),
+**Insert blank page** (the size of its neighbour), Undo / Redo (Ctrl+Z / Ctrl+Y, shared with the page's own undo), **Download**. **Drag** a thumbnail (or a
+selection) to reorder, with an insertion bar where it will land; the KEYBOARD does the same (focus a page, **Alt+Left / Alt+Right** moves it) - nothing is
+mouse-only. Page numbers under each thumbnail, the count in the bar ("12 pages, 3 selected").
+**Split... (convention):** three ways, as iLovePDF / Acrobat offer: by RANGES typed as `1-3, 5, 8-` (validated in words: "Page 14 does not exist; this PDF
+has 12"), EVERY N pages, or EVERY page; the parts download as ONE `.zip` (`<name>_split.zip`, parts `<name>_pages_1-3.pdf`), or a single part as its PDF.
+**Add PDF (merge):** other PDFs are added as more thumbnails (each file's pages in a coloured group, its name on the group), reordered like any page; one
+Download gives `<name>_merged.pdf`. Extract gives `<name>_pages_<ranges>.pdf`; organise alone `<name>_organised.pdf`. Nothing is written until Download.
+**How it writes (PDF_EDITOR §3, decided 2026-11-27):** **pdf-lib (MIT)**, vendored as its own UNMODIFIED file with its licence beside it, loaded only when
+Organise is first used (the page stays light; lazy, then cached for offline by `pdf/sw.js`). Rotation = the page's `/Rotate` (+90 / -90, never re-drawn),
+delete / reorder / extract / merge = page copies into the new document; a blank page = an empty page of the neighbour's MediaBox. A password-locked file is
+refused in words, as §38 D1 (the page cannot write encryption). The page's own engine (`pdf_write.js`) must be able to EDIT the result again (pdf-lib's
+output saved with or without object streams - whichever `pdf_write.js` and poppler both read; measured, stated).
+**History and the editor (ours, not in the yardstick):** the history inside the file (`pdf_history.js`) travels to the result and gets ONE entry per
+Download naming what was done (pages moved, rotated, removed, inserted, the merged files by their hash, the source pages of an extract / split part); a
+part of a split carries the source's history plus its own entry. After organising, the in-place editor and "Read as sheet" work on the result as on any
+PDF (its page 1 is the new first page). What pdf-lib cannot carry (the outline / bookmarks, links to other pages, form fields across a merge) is MEASURED
+on real files and SAID in the status line when it happens ("The bookmarks of this file were not kept."), never silently lost.
+**Witness `pdf/tests/witness_pdf_organise.js` (W-PDF-ORGANISE), through the real page in a headless browser + node checks of the bytes:** per tool, the
+result re-read by poppler (`pdfinfo` page count, `pdftotext -f N -l N` per page) equals the arithmetic of the operation against the SOURCE pages' text
+(reorder = permutation, rotate = `/Rotate` and poppler's page rotation, delete / extract / split / merge = the named pages in order); ghostscript renders
+every page silently; the result opens in `pdf_open.js` and takes an in-place edit (`pdf_write.js`) read back by poppler; history entry present and
+verifying; Undo restores the previous page list exactly; keyboard reorder and touch drag do what a mouse drag does; Split's three modes and its range
+words; the zip opens (`unzip -t`) with the named parts. Real files: over the PDFs on this machine (COUNT only, §17 privacy) and the public corpus, rotate
+one page / extract page 1 / split every page / merge two files -> counts of results that poppler reads with the right page count and text, that ghostscript
+renders, that take an edit, and of what was lost (outline, links, fields) - by count, the losses said in words. Mutants: a rotation written as a redraw,
+a page dropped silently from a merge, Undo off by one, the range words skipped, the history entry not written, a loss not said. Lazy: before Organise is
+pressed the page requests no pdf-lib (resource timing, as §35.1).
