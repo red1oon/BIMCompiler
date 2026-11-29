@@ -42,14 +42,12 @@ table + process, `AD_ImpFormat`) when a SECOND document kind is asked for; Factu
   off (the lazy PDF files are not precached); password-locked PDFs; marks on page 2+.
 
 ### In flight - NOT merged
-Nothing in flight. Drafts kept, NOT to be merged as they stand: **R-B #3558** (§36.4), **R-D #3559** (§36.6) - NO-OPs on real files; parts reusable.
-**§38 (1)+(2) DONE and LIVE** (§38.1, §38.2): writer faults, real-file faults, checks in CI, password PDFs / LibreOffice .xlsx / phone marking.
-**Yardstick = iLovePDF's 33 tools** (`PDF_EDITOR.md` §2, owner 2026-11-29): 0 at parity, 2 in part. **NEXT for the standalone page = §38 (3): organise
-(Merge, Split, Remove, Extract, Organize, Rotate, Crop, Page numbers - 8 of 33, pdf-lib), then fill / watermark / add text / drawn signature, then (4) the
-guide** - each its own spec section first. For the ERP side the next is §37.1's order (marks on page 2+, mark part of a cell).
-**Asked the owner, not answered (2026-11-29):** (1) `sudo apt install libreoffice-calc` (D2 runs on a /tmp overlay till then); (2) regenerate the committed
-sample `pdf/corpus/trial_balance_th.pdf` with the Thai baseline fix and re-pin its witnesses?; (3) let a cell's text overflow into empty neighbours as
-Excel does (the sample title's "(Trial Balance)")?; (4) draft from the Factur-X / ZUGFeRD XML inside a file ahead of marks on page 2+ (§37.1)?
+Nothing in flight. Drafts kept, NOT to be merged: **R-B #3558** (§36.4), **R-D #3559** (§36.6). Public corpus `/tmp/wt-reader-ra/corpus_public/`.
+**DONE since the third session's block below:** §38 all four slices LIVE (§38.1-38.2); the guide's "Before you start" (bim-compiler #1475, published);
+Excel overflow in the report engine LIVE (§39.1); **a PDF carrying its own invoice data drafts in the ERP: 44 of 47 sound real e-invoices per side, equal
+to the data except the books' tax** (§40.1). Yardstick = iLovePDF's 33 tools (`PDF_EDITOR.md` §2): 0 at parity, 2 in part.
+**NEXT:** standalone page = §38 (3) organise (8 of 33 tools, pdf-lib), then fill / watermark / add text / drawn signature, then the guide. ERP side =
+§40.1's open list (tax from the data? - ask the owner), then §37.1's order (marks on page 2+, part of a cell) for PDFs with no data.
 
 ### DONE 2026-11-29 (third session; every line re-run by the coordinator, results in the named section)
 - §32 Donate off by DATA, live (#3553, §32.1: a boot overlay, not the seed patch - the patch is hashed into the Team base). - §31 window host (#3544, §31.5).
@@ -2991,3 +2989,35 @@ data wins; any marked field that disagrees with it is refused by name. (7) Every
 re-downloads it): counts of drafted / refused by reason; for each draft, header and lines compared field by field with the data ("draft equals data" count,
 differing fields named). Controls: a made Factur-X file -> drafted, equal. Mutants: the data's grand total changed (arithmetic refused), seller and buyer
 swapped (the other side, or refused), a line dropped (not equal), the side rule off. The coordinator re-runs it local and live.
+
+### 39.1 RESULT 2026-11-29 - the report engine follows Excel's overflow convention, LIVE (bim-ootb #3565 `1f472831`, twin bim-compiler #1476; Sonnet builder; coordinator re-ran)
+`erp/overlay/ninja/ninja_pdf.js` (== `build/erp/ninja_pdf.js`, byte-identical): a text cell wider than its box runs into EMPTY neighbours on its row (left /
+general -> right, right-aligned -> left, centred -> both, each side stopping at the first non-empty cell; an empty string, a space, a merged cell or a
+hidden column holding a value stop it; never past the printed range); numbers keep `#`; wrap / merged / fill / justify / distributed / centerContinuous
+unchanged; `§NINJA_PDF textOverflow=N`. Sources: Microsoft Learn "Format Cells" (alignment kinds); the spill-until-non-empty rule only in Microsoft Q&A
+volunteer answers; "centred spills both ways" is §39's wording (no Microsoft page found) - stated, not claimed as Microsoft's.
+Coordinator: `§NINJAPDF-MUTANTS killed=19/19` (M9-M19 one per rule), O1-O9 PASS, N1 (144 cells; poppler reads "งบทดลอง (Trial Balance)"; "Read as sheet"
+144 cells, no phantom), N6 against #1476 PASS; LIVE N1 PASS; N6 on merged main PASS (`NINJAPDF_NODE_ONLY=1`, after fetching bim-compiler - a stale local
+`origin/master` made it FAIL once: fetch before judging N6). N3 FAIL / N4 INCONCLUSIVE pre-existing (§38.1). The committed sample PDF NOT regenerated (owner).
+
+### 40.1 RESULT 2026-11-30 - a PDF carrying its own invoice data is drafted from it (bim-ootb #3567 `67e128e7`; Sonnet builder; coordinator re-ran)
+ONE reader `pdf/invoice_xml.js` (CII 2.x, ZUGFeRD 1.0, UBL; lifted from W-HAND-MARKS, whose copy is deleted - a claim proves one `xmlTree` in pdf/ + erp/);
+`pdf/door_xml.js` the rules; `erp/overlay/door_drop.js` looks for the data first, then the SAME runner, OK dialog, Import Invoice and draft.
+| 90 public files: 70 carry data (69 CII, 1 UBL). The data's own verdict (EN 16931) | files |
+|---|---|
+| sound | 47 |
+| refused in words: no lines 4 · a negative total 5 · line allowance / charge 5 · document allowance / charge 5 · line net != qty x price (BT-131) 3 · no net price 1 | 23 |
+| the 47 sound ones dropped on the demo org as it is -> "This invoice is between X and Y; neither is GardenWorld (HQ)." | 47 / 47 |
+| with our org set to the buyer (purchase) / the seller (sales), through the ERP's own save path, per file: drafted | 44 / 44 (3 refused per side: 2 files whose two parties share one VAT id, 1 taxi invoice of 6.5 km that legacy's unit rounds to 7) |
+| **draft equals the data on every field judged, except the tax total** | **44 / 44 per side** |
+| ... and the grand total too | 8 / 44 (the other 36: the draft carries the BOOKS' tax - legacy computes it from its tax rules; the draft says so in words) |
+Every draft In Progress, Posted N, 0 Fact_Acct, the file attached. A NEW partner in a country with regions (DE, AT, ES, US) is refused by legacy's own
+"Invalid Region" (`ImportInvoice.java:394-403`) unless the data carries the region (BT-39) - mirrored, not softened (twin rule); with the partner already
+in the books: 42 / 43 and 44 / 45 drafted. Side rule: the buyer's or seller's name or VAT id against `AD_Client.Name`, `AD_Org.Name`, `AD_OrgInfo.TaxID`.
+Coordinator: `§XMLDROP-VERDICT PASS judged=57` `killed=8/8` (data not used, arithmetic off, side rule off, a line dropped, marks not compared, number,
+currency, country not taken); data mutants: total changed -> refused naming BR-CO-15, seller / buyer swapped -> the other side, a line dropped -> BR-CO-10;
+W-DOOR-DROP `PASS judged=72` `killed=14/14`; W-HAND-MARKS `PASS judged=78` 4/4 (it now replaces the data file in its marked page, else the data wins);
+W-SHEET-DOOR 44, W-IMPORT-INVOICE 64 PASS. **EN 16931 rule ids** were written by the builder from memory; the coordinator checked BR-CO-10 / -13 / -15 / -16
+against Peppol's published rule pages (docs.peppol.eu, BR-CO-10, BR-CO-13; the Peppol Japan rule set for -15 / -16) - they agree; the base CEN text
+itself was not read. **Open:** allowances / charges are refused, not carried (10 of 70); unit-of-measure mapping (1); a dropped bare UBL / MyInvois file;
+the books' tax vs the data's (a supplier invoice's tax should probably be the DATA's - needs the owner or the parallel-run oracle before changing).
