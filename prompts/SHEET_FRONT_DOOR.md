@@ -2774,3 +2774,35 @@ Regressions (builder, each red re-run on main): 10 witnesses red the SAME way on
 branch and on main** (a live count drift); `poc_window_sweep_live` and `witness_toolbar_requests` time out at 600 s on both (not judged).
 Design notes kept (state them if a parity run differs): (a) a menu click on an already-open ZOOMED window keeps its zoom (legacy opens a second, unfiltered
 window); (b) an unanswered initial Find of a window switched away and back stays over its rendered grid; (c) re-zoom drops that window's pending Find.
+
+### 36.4 RESULT 2026-11-29 - R-B (merged figures + units) is a NO-OP on the commercial documents: NOT merged (bim-ootb #3558 stays DRAFT; Sonnet builder)
+| Count (builder; baseline main `9c560f27`) | (a) this machine, 164 | (b) public, 90 |
+|---|---|---|
+| tables with a number column (all / commercial) | 24 -> 32 / unchanged (the 8 are reports and drawings) | 25 -> 25 |
+| ADD UP (all / commercial) | **8 -> 7** / 6 -> 6 | 9 -> 9 / 6 -> 6 |
+| pre-fill proved | 0 -> 0 | 0 -> 0 |
+| figures split / units kept / merged kept as text | 423 / 1 / 18 | 4 / 4 / 18 |
+**Why not merged (§36's own rule):** no headline count moved, and a table that added up stopped (two copies of one statement: its old ADD_UP rested on a
+one-row SUM in ONE of three number columns; the split makes it three columns and the half-columns rule drops it to INCONCLUSIVE - the old verdict was
+scope-blind, which is R-C's to fix, not a reason to hide the split). Witnesses were green (`§SREAD-VERDICT PASS judged=80` `killed=19/19`, `§PDFWR PASS
+judged=120` `killed=24/24`); the branch is kept for R-C / R-D to reuse: the band cut (all-or-nothing per band), the unit table (case-exact), and **a unit must
+agree between a column's rows and its total** (found by the builder: a German invoice's "1 Stk" equal to its bare "1,00" net total made a false "total wrong"
+and a spurious pre-fill).
+**Found (writer, pre-existing, open):** editing one of two same-width cells in a CENTRED column (`20 Stk` -> `3 Stk`) writes the line correctly but `alignOf`
+breaks the tie to the right, the new text sits ~2 pt off centre and the column stops reading as numbers on the next read.
+**What blocks pre-fill (builder's count, commercial tables on page 1; (a) 13, (b) 39):** no number column 5 / 22; a number column but no total 2 / 11;
+**a PROVED total but no quantity x price 6 / 6** - of those 12, none has two other fully numeric columns in the summed rows: the quantities are read as codes
+(bare digits outside a number column) and a column of single digits is never a number column (equal left and right edges). That is the nearest lever.
+
+### 36.5 SPEC 2026-11-29 - R-D: quantity x price PROVES the quantity and price columns (before code)
+**Rule (arithmetic, not alignment):** in the rows of a block whose total is PROVED (a SUM that held), a column of bare figures (digits, the page's style,
+optionally a unit) that the reader typed as codes or that failed the alignment test becomes a number column when, together with ONE other column, its
+product equals the summed (amount) column on EVERY row of the block where all three are printed, to the amount's decimals (half-up), on >= 2 rows, with no
+factor equal to 1 on every row (a column of 1s proves nothing). Symmetric: the page still does not say which is quantity and which is price (the marks ask).
+The relation is a ROW formula with a PRODUCT term (`E = C x D`), followed by §30's totals-follow: editing a quantity moves its line amount, then the subtotal
+and the total, in ONE writer call, exact decimals. A block where the product fails on any row is not proved (no repair). Nothing changes in a block with no
+proved total.
+**Measure + witness:** as §36 (both corpora, baseline = main at the time, the guard: no ADD_UP lost, no sheet changed where not reached, no unmarked cell
+changed by page POSITION) with the **pre-fill count as the headline** - R-D is judged by whether `DoorMarks.suggest` proves a real file. Claims: a
+single-digit quantity column proved by the product; a product that fails on one row proves nothing; a column of 1s proves nothing; a quantity edit follows to
+the amount, subtotal and total (poppler reads all four); a mutant per rule. NO-OP is reported, not merged.
