@@ -11,14 +11,13 @@
    "url": "https://red1oon.github.io/bim-ootb/erp/idempiere.html",
    "shown": "red1oon.github.io/bim-ootb/erp/idempiere.html",
    "http": 200
-  }
- ],
- "dropped": [
+  },
   {
    "id": "install",
    "url": "https://github.com/red1oon/bim-ootb/blob/main/pdf/README.md",
    "shown": "https://github.com/red1oon/bim-ootb/blob/main/pdf/README.md",
-   "http": 503
+   "http": 200
   }
- ]
+ ],
+ "dropped": []
 }
