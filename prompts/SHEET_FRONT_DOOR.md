@@ -3112,3 +3112,18 @@ form fields 0 / 0. **Witness lesson:** the first machine-run "noise" was a 79 MB
 the pairs now follow the content hash (the same on every run) and a render past 300 s is counted TIMED OUT, never a message. **Next: 41-B crop + page
 numbers** (the yardstick's last 2 of these 8 tools). Seen by the film builder, not this slice: the drafted invoice's header Description takes the first
 line's text (the import's single Description column feeds header and line - legacy's own staging; parity point, not changed).
+
+## 42. A supplier invoice keeps the TAX printed on it (owner 2026-11-30: "Don't wait on me. Give your advice."; coordinator's advice, now the rule; spec before code)
+**Today (§40.1):** a draft from a PDF's own invoice data carries the BOOKS' tax (the import computes it from the books' tax rules), so its grand total equals
+the paper on 8 of 44 real e-invoices. **Legacy has the mechanism already** (`ImportInvoice.java`): each staged row may name its tax by `TaxIndicator`
+(-> `C_Tax`, :480-488) and carry `TaxAmt`, which then OVERRIDES the computed line tax (`line.setTaxAmt(imp.getTaxAmt())`, :770-772). So no divergence from
+legacy: the door fills two columns legacy's own import already reads.
+**Rule.** (1) Each line's VAT category and rate from the data (EN 16931 BT-151 / BT-152) choose the books' `C_Tax` with that rate (and, where the books mark it,
+that category); exactly one match is required - none: refused in words ("Your books have no tax at 19 %: add it in the Tax window, then drop the file again.");
+two or more: refused naming them. (2) Each line's `TaxAmt` = line net x rate, rounded per the currency; the cents the invoice's per-rate VAT total (BG-23,
+BT-117) differs from the sum of its lines go on that rate's LAST line, so the draft's tax per rate equals BT-117 and its grand total equals BT-112 exactly.
+(3) Sales invoices (ours, issued) are NOT changed by this section - our own tax rules made them. (4) The marks path (no data) is unchanged.
+**Witness:** W-XML-DROP's comparison judges the tax and the grand total too ("draft equals data on EVERY field" - today 8 of 44 per side, the purchase side
+must reach every sound file whose rates the books hold; the rest refused in the rule's words, counted by reason); a made invoice with two rates and a cent
+of breakdown rounding; mutants: TaxAmt not staged (books' tax again), the rounding cent dropped, a missing rate taken as another tax, a sales invoice
+changed. The parallel-run oracle (`scripts/bridge/run_all.sh`) judges the same staged rows in legacy when its pilot can run Import Invoice (§29.10 D12L).
