@@ -3195,3 +3195,23 @@ hold is never repaired, exact decimals.
 Undo bytes-identical), local AND LIVE; the reach guard of §36 over both corpora (no ADD_UP lost, no sheet changed where not reached - R-D's guard was all
 zero); mutants: product off, total-equals-subtotal off, a tax line ignored, a non-holding relation followed. Also (owner, same test): the lightbulb in the
 bar gets the WORD "Guide" beside it (an icon alone was missed), as the README button carries its word (§44).
+
+## 46. A clean bar, both samples in the big panel, an ✕ that returns to the previous state (owner 2026-11-30, verbatim: "put the Sample Report same place in the big panel. Keep the menu bar clean. Also there should be 'x' exit or close buttons to return to previous state."; spec before code; built with §44 by the same builder)
+**Today (live probe 2026-11-30):** "Try a sample report" sits in the BAR, "Try a sample invoice" in the big empty panel. **Rule.** (1) Both samples are in the
+big panel, side by side, the same size and words ("Try a sample report" · "Try a sample invoice"); the bar holds only what works on an open file plus
+Guide and README at its right end (§44/§45). (2) The bar shows no control that does nothing in the current state (e.g. no edit tools before a file is open)
+- hidden, not greyed, where the convention allows; nothing is removed, only moved. (3) **Close (✕)** - convention of web apps: every panel and mode has an
+✕ at its top right and Escape: the marks panel, the grid ("Show grid"), Organise (= its Done, with the same words), the README panel, the password prompt
+(= its Cancel), Split's dialog; and the open FILE has an ✕ that returns to the empty start page (if there are unsaved edits it asks first in the page's own
+words: "Close without saving? Your edits are kept only in a download."). Each ✕ returns to EXACTLY the state before that panel or file was opened (the
+page, its scroll, its selection). **Witness (W-README extended + W-PDF-STANDALONE):** both samples in the panel (positions measured), the bar's controls in
+each state (no file / a file open) listed and judged; each ✕ and Escape returns the page to the state recorded before (DOM + scroll + the open file's
+bytes hash); the unsaved-edits question appears only when there are edits; mutants: a sample left in the bar, an ✕ that leaves the panel's state behind,
+Close without the question when edits exist.
+
+## 47. FILM 5 - "IT RECOMPUTES" (owner 2026-11-30: "If no such film before to show recompute, then do a new one, showing so with the sample invoice first then sample report.")
+No earlier film shows the sample INVOICE recomputing (Film 1 showed totals following on the sample REPORT only; the invoice did not recompute until §45).
+After §45 and §46 are merged and LIVE: one short film, the Film 3 film agent resumed (no new agent): (a) the sample invoice from the big panel - change a
+quantity: the line amount, the subtotal and the total follow, lit; change a price; Undo; (b) the sample report from the big panel - change a figure: its
+row and column totals follow; (c) close each with ✕ back to the start. House rules as Films 1-4; output
+`~/Videos/PDF_and_Excel_are_killer_apps_RECOMPUTE_FILM5_EN_rc1.mp4`, never pushed; last card: prior art / credentials + what is still concept (§44's list).
