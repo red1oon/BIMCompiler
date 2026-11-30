@@ -62,17 +62,17 @@ module.exports = async function run(C) {
     og.open = logFrom(pg, /^§PDFORG-OPEN/, n)[0]; f3.o2 = { open: og.open, say: (await ogInfo()).say };
     await ogShot('o2_grid', 'Organise: the grid of the three pages', { n: 3, sel: [false, false, false], blank: [false, false, true], land: [false, true, false] });
     await sel(1); const nR = pg.__log.length; await pg.click('#og-rr'); await waitLog(pg, /^§PDFORG-OP op="rotated/, nR, 8000); await sleep(1500); for (let t = 0; t < 40; t++) { const i = await ogInfo(); if (i.nodes.every(x => x.canvasW > 0) && !(i.nodes[1].tw > i.nodes[1].thh)) break; await sleep(250); }
-    f3.o2.rotate = { op: opLine(nR) }; L('o2 rotate: ' + f3.o2.rotate.op); await ogShot('o2_rot', 'page 2 selected, Rotate right: it is upright', { n: 3, sel: [false, true, false], blank: [false, false, true], land: [false, false, false] });
+    f3.o2.rotate = { op: opLine(nR), say: (await ogInfo()).say }; L('o2 rotate: ' + f3.o2.rotate.op); await ogShot('o2_rot', 'page 2 selected, Rotate right: it is upright', { n: 3, sel: [false, true, false], blank: [false, false, true], land: [false, false, false] });
     await sel(2); const nD = pg.__log.length; await pg.click('#og-del'); await waitLog(pg, /^§PDFORG-OP op="removed/, nD, 8000); await sleep(1200); f3.o2.del = { op: opLine(nD), say: (await ogInfo()).say };
     L('o2 delete: ' + f3.o2.del.op); await ogShot('o2_del', 'the blank page 3 selected, Delete: two pages', { n: 2, sel: [false, false], blank: [false, false], land: [false, false] });
-    const nU = pg.__log.length; await key(['Control'], 'KeyZ'); await waitLog(pg, /^§PDFORG-UNDO/, nU, 8000); await sleep(1300); f3.o2.undo = { op: opLine(nU) }; L('o2 undo: ' + f3.o2.undo.op);
+    const nU = pg.__log.length; await key(['Control'], 'KeyZ'); await waitLog(pg, /^§PDFORG-UNDO/, nU, 8000); await sleep(1300); f3.o2.undo = { op: opLine(nU), say: (await ogInfo()).say }; L('o2 undo: ' + f3.o2.undo.op);
     await ogShot('o2_undo', 'Ctrl+Z: the blank page is back', { n: 3, sel: [false, false, true], blank: [false, false, true], land: [false, false, false] });
-    const nY = pg.__log.length; await key(['Control'], 'KeyY'); await waitLog(pg, /^§PDFORG-REDO/, nY, 8000); await sleep(1300); f3.o2.redo = { op: opLine(nY) }; L('o2 redo: ' + f3.o2.redo.op);
+    const nY = pg.__log.length; await key(['Control'], 'KeyY'); await waitLog(pg, /^§PDFORG-REDO/, nY, 8000); await sleep(1300); f3.o2.redo = { op: opLine(nY), say: (await ogInfo()).say }; L('o2 redo: ' + f3.o2.redo.op);
     await ogShot('o2_redo', 'Ctrl+Y: it is gone again', { n: 2, sel: [false, false], blank: [false, false], land: [false, false] }); }
   // ---- o3: the keyboard moves a page ----
-  { await sel(1); const n1 = pg.__log.length; await key(['Alt'], 'ArrowLeft'); await waitLog(pg, /^§PDFORG-OP op="moved/, n1, 8000); await sleep(1300); f3.o3 = { first: opLine(n1) }; L('o3 Alt+Left: ' + f3.o3.first);
+  { await sel(1); const n1 = pg.__log.length; await key(['Alt'], 'ArrowLeft'); await waitLog(pg, /^§PDFORG-OP op="moved/, n1, 8000); await sleep(1300); f3.o3 = { first: opLine(n1), firstSay: (await ogInfo()).say }; L('o3 Alt+Left: ' + f3.o3.first);
     await ogShot('o3_first', 'Alt+Left: page 2 is first', { n: 2, sel: [true, false], blank: [false, false], land: [false, false] });
-    const n2 = pg.__log.length; await key(['Alt'], 'ArrowRight'); await waitLog(pg, /^§PDFORG-OP op="moved/, n2, 8000); await sleep(1300); f3.o3.back = opLine(n2); L('o3 Alt+Right: ' + f3.o3.back);
+    const n2 = pg.__log.length; await key(['Alt'], 'ArrowRight'); await waitLog(pg, /^§PDFORG-OP op="moved/, n2, 8000); await sleep(1300); f3.o3.back = opLine(n2); f3.o3.backSay = (await ogInfo()).say; L('o3 Alt+Right: ' + f3.o3.back);
     await ogShot('o3_back', 'Alt+Right: back in order', { n: 2, sel: [false, true], blank: [false, false], land: [false, false] }); }
   // ---- o4: Download (the real file), Done ----
   { const n = pg.__log.length, dl = await download(pg, '#og-dl', /_organised\.pdf$/); await sleep(500); const dlog = logFrom(pg, /^§PDFORG-DOWNLOAD/, n)[0], inpl = logFrom(pg, /^§PDFORG-INPLACE/, n)[0], hist = logFrom(pg, /^§PDFORG-HISTORY/, n)[0], i = await ogInfo();
@@ -133,6 +133,7 @@ module.exports = async function run(C) {
   d.f3InvoiceValid = valid.ok;
   d.f3Open = f3.o1.pages === 3 && /3 pages/.test(f3.o1.stat) && f3.o1.page2.landscape === true;
   d.f3Rotate = /rotated page 2 right/.test((o2.rotate.op || '')) && /order=1,2@90,3/.test(o2.rotate.op || '');
+  d.f3Says = /^Rotated page 2 right\. 3 pages\.$/.test(o2.rotate.say || '') && /^Removed page 3\. 2 pages\.$/.test(o2.del.say || '') && /^Undone: removed page 3\. 3 pages\.$/.test(o2.undo.say || '') && /^Redone/.test(o2.redo.say || '') && /^Page moved to position 1 of 2\./.test(f3.o3.firstSay || '') && /^Page moved to position 2 of 2\./.test(f3.o3.backSay || '');
   d.f3Delete = /removed page 3/.test(o2.del.op || '') && /pages=2 /.test(o2.del.op || '');
   d.f3UndoRedo = /§PDFORG-UNDO pages=3 /.test(o2.undo.op || '') && /§PDFORG-REDO pages=2 /.test(o2.redo.op || '') && / order=1,2@90,3$/.test(o2.undo.op || '') && / order=1,2@90$/.test(o2.redo.op || '');
   d.f3Keys = /moved page 2 earlier/.test(f3.o3.first || '') && / order=2@90,1$/.test(f3.o3.first || '') && /moved page 1 later/.test(f3.o3.back || '') && / order=1,2@90$/.test(f3.o3.back || '');

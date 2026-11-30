@@ -1,0 +1,1231 @@
+{
+ "cover": [
+  {
+   "file": "cover_001.png",
+   "frames": null
+  }
+ ],
+ "o1": [
+  {
+   "file": "o1_001.png",
+   "frames": 14
+  },
+  {
+   "file": "o1_002.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o1_003.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o1_004.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o1_005.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o1_006.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o1_007.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o1_008.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o1_009.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o1_010.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o1_011.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o1_012.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o1_013.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o1_014.png",
+   "frames": 8,
+   "key": "r"
+  },
+  {
+   "file": "o1_015.png",
+   "frames": null
+  },
+  {
+   "file": "o1_016.png",
+   "frames": null
+  }
+ ],
+ "o2": [
+  {
+   "file": "o2_001.png",
+   "frames": 14
+  },
+  {
+   "file": "o2_002.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_003.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_004.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_005.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_006.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_007.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_008.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_009.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_010.png",
+   "frames": 8,
+   "key": "r"
+  },
+  {
+   "file": "o2_011.png",
+   "frames": 30
+  },
+  {
+   "file": "o2_012.png",
+   "frames": 8
+  },
+  {
+   "file": "o2_013.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_014.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_015.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_016.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_017.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_018.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_019.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_020.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_021.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_022.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_023.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_024.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_025.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_026.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_027.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_028.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_029.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_030.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_031.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_032.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_033.png",
+   "frames": 8,
+   "key": "r"
+  },
+  {
+   "file": "o2_034.png",
+   "frames": 30
+  },
+  {
+   "file": "o2_035.png",
+   "frames": 8
+  },
+  {
+   "file": "o2_036.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_037.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_038.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_039.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_040.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_041.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_042.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_043.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_044.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_045.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_046.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_047.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_048.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_049.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_050.png",
+   "frames": 8,
+   "key": "r"
+  },
+  {
+   "file": "o2_051.png",
+   "frames": 30
+  },
+  {
+   "file": "o2_052.png",
+   "frames": 8
+  },
+  {
+   "file": "o2_053.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_054.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_055.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_056.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_057.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_058.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_059.png",
+   "frames": 8,
+   "key": "r"
+  },
+  {
+   "file": "o2_060.png",
+   "frames": 30
+  },
+  {
+   "file": "o2_061.png",
+   "frames": 8
+  },
+  {
+   "file": "o2_062.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_063.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_064.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_065.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_066.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_067.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o2_068.png",
+   "frames": 8,
+   "key": "r"
+  },
+  {
+   "file": "o2_069.png",
+   "frames": null
+  }
+ ],
+ "o3": [
+  {
+   "file": "o3_001.png",
+   "frames": 14
+  },
+  {
+   "file": "o3_002.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_003.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_004.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_005.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_006.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_007.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_008.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_009.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_010.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_011.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_012.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_013.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_014.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_015.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_016.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_017.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_018.png",
+   "frames": 8,
+   "key": "r"
+  },
+  {
+   "file": "o3_019.png",
+   "frames": 30
+  },
+  {
+   "file": "o3_020.png",
+   "frames": 8
+  },
+  {
+   "file": "o3_021.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_022.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_023.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_024.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_025.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_026.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_027.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_028.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_029.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o3_030.png",
+   "frames": 8,
+   "key": "r"
+  },
+  {
+   "file": "o3_031.png",
+   "frames": null
+  }
+ ],
+ "o4": [
+  {
+   "file": "o4_001.png",
+   "frames": 14
+  },
+  {
+   "file": "o4_002.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o4_003.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o4_004.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o4_005.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o4_006.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o4_007.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o4_008.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o4_009.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o4_010.png",
+   "frames": 8,
+   "key": "r"
+  },
+  {
+   "file": "o4_011.png",
+   "frames": 30
+  },
+  {
+   "file": "o4_012.png",
+   "frames": 8
+  },
+  {
+   "file": "o4_013.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o4_014.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o4_015.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o4_016.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o4_017.png",
+   "frames": 8,
+   "key": "r"
+  },
+  {
+   "file": "o4_018.png",
+   "frames": null
+  }
+ ],
+ "o5": [
+  {
+   "file": "o5_001.png",
+   "frames": 14
+  },
+  {
+   "file": "o5_002.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_003.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_004.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_005.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_006.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_007.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_008.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_009.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_010.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_011.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_012.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_013.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_014.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_015.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_016.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_017.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_018.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_019.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_020.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_021.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_022.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_023.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_024.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_025.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_026.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "o5_027.png",
+   "frames": 8,
+   "key": "r"
+  },
+  {
+   "file": "o5_028.png",
+   "frames": null
+  }
+ ],
+ "e1": [
+  {
+   "file": "e1_001.png",
+   "frames": 14
+  },
+  {
+   "file": "e1_002.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_003.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_004.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_005.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_006.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_007.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_008.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_009.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_010.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_011.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_012.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_013.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_014.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_015.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_016.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_017.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_018.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_019.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_020.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_021.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_022.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_023.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_024.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_025.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_026.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_027.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_028.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_029.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_030.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_031.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_032.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_033.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_034.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_035.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_036.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e1_037.png",
+   "frames": 8,
+   "key": "r"
+  },
+  {
+   "file": "e1_038.png",
+   "frames": null
+  },
+  {
+   "file": "e1_039.png",
+   "frames": null
+  },
+  {
+   "file": "e1_040.png",
+   "frames": null
+  }
+ ],
+ "e2": [
+  {
+   "file": "e2_001.png",
+   "frames": 14
+  },
+  {
+   "file": "e2_002.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_003.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_004.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_005.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_006.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_007.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_008.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_009.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_010.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_011.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_012.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_013.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_014.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_015.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_016.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_017.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_018.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_019.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_020.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_021.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_022.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_023.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_024.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_025.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_026.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_027.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_028.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_029.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_030.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_031.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_032.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_033.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_034.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_035.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_036.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_037.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_038.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_039.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_040.png",
+   "frames": 1,
+   "key": "k"
+  },
+  {
+   "file": "e2_041.png",
+   "frames": 8,
+   "key": "r"
+  },
+  {
+   "file": "e2_042.png",
+   "frames": null
+  }
+ ],
+ "numbers": [
+  {
+   "file": "numbers_001.png",
+   "frames": null
+  }
+ ],
+ "close": [
+  {
+   "file": "close_001.png",
+   "frames": null
+  }
+ ],
+ "prior": [
+  {
+   "file": "prior_001.png",
+   "frames": null
+  }
+ ]
+}

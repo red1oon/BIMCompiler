@@ -1,0 +1,14 @@
+§CARD beat=cover stills=1 overflow_px=0 (full card)
+§CARD beat=o1 stills=16 overflow_px=0 page_picture=2280x838 typed=12
+§CARD beat=o2 stills=69 overflow_px=0 page_picture=3000x838 typed=8+20+14+6+6
+§CARD beat=o3 stills=31 overflow_px=0 page_picture=3000x838 typed=16+9
+§CARD beat=o4 stills=18 overflow_px=0 page_picture=3000x838 typed=8+4
+§CARD beat=o5 stills=28 overflow_px=0 page_picture=3000x838 typed=25
+§CARD beat=e1 stills=40 overflow_px=0 page_picture=1920x610 typed=35
+§CARD beat=e2 stills=42 overflow_px=0 page_picture=1920x610 typed=39
+§CARD beat=numbers stills=1 overflow_px=0 (full card)
+§CARD beat=close stills=1 overflow_px=0 (full card)
+§CARD beat=prior stills=1 overflow_px=0 (full card)
+§T font sizes per class over every still: .cmd=27px .ans=27px .ok=27px .dim=27px .no=27px ; rows cut (overflow_px>0): 0
+§T_VERDICT PASS (the strip uses ONE font size for all its text in every still of the film, never shrunk per beat; no row is cut; there is no terminal emulator here: lines wrap by the page layout)
+§CARDS_DONE beats=11 stills=248 too_tall=0 key_stills=202 return_stills=13
