@@ -382,3 +382,19 @@ Pipeline `FILM=4`, `film4.js` beside `film3.js` (shared helpers). Prerequisite: 
 | q5 | ONE table of formats: public sample codes from other countries read the same way (Saudi ZATCA, India GST, Swiss QR-bill, EPC) - one line each of what the code holds | W-INVOICE-CODES facts, the format rows |
 | close | the owner's line (as Films 1-3) | - |
 | **last card: prior art / credentials + "STILL CONCEPT"** | credits as before (pdf.js, pdf-lib, the decoder and its licence, the public sample sources, the key samples); then, in plain words, **what is still concept and not production-tested**: no real supplier MyInvois invoice was read (made + public samples only); validity and cancellation are NOT checked (that needs the MyInvois portal online); India's signature is NOT verified; a QR has no lines - it checks the header and the total only; no real taxpayer login or LHDN API was used; not run by a user in production | W-INVOICE-CODES "concept vs proven" lines; the builder's limits list |
+
+## RESULT 2026-11-30 - FILM 4 (CONCEPT: codes) and FILM 5 (IT RECOMPUTES), rc1 - for the owner's review (scripts + logs bim-compiler #1497)
+Both recorded LIVE against bim-ootb `662a2604` (`LIVE_EQ_MAIN` equal at both ends), media never pushed. **FILM 4:** `~/Videos/PDF_and_Excel_are_killer_apps_CODES_CONCEPT_FILM4_EN_rc1.mp4`,
+94.6 s, 2,271 frames. MADE MyInvois-style page (strip says MADE): the Codes panel's words, the verify link shown not opened (0 requests to any MyInvois / ZATCA /
+LHDN host), a ZATCA-style code whose total disagrees with the print (a MyInvois link holds no total), the ERP draft with the code's UUID + link, the
+contradicted one refused, the formats card (incl. "India GST: not read"), the last card = credits + "STILL CONCEPT, NOT TESTED IN PRODUCTION". **FILM 5:**
+`~/Videos/PDF_and_Excel_are_killer_apps_RECOMPUTE_FILM5_EN_rc1.mp4`, 82.6 s, 1,982 frames: both samples side by side in the start panel; invoice C8 2 -> 3 (E8,
+E11, E12 follow, lit, poppler reads 215.25), D8 -> 60.00, Ctrl+Z, ✕ (asks, back to start); report D10 -> 500.09 (D28, F10, F28 follow); ✕; last card as Film 4.
+All checks PASS for both (FACTS, GUARD voice + cards, VOICE_ERP + ASS + ASR, INK, WIN, TOP, Z, T, K2, KEYS, CREDITS, FILM_LINK, FILM, SCAN, INKFILM; LIT on
+Film 5). Coordinator looked at one frame each (Film 4 q1 at 14 s; Film 5 r2 at 22 s) - both read correctly.
+**Looks wrong (product, not filmed around):** (1) Film 5: the followed amount 185.25 carries the red "font not same: LiberationSans -> Helvetica" box -
+the SAMPLE invoice's embedded font subset lacks a digit the new figure needs (the owner's 2026-11-28 ruling keeps the box for real files; for OUR sample, a
+font subset carrying every digit would avoid it - open); (2) the drafted header Description reads the first line's product (legacy staging; parity point);
+(3) the Codes panel's words are small in the narrow left column. **Pipeline:** `film3_invoice.js` updated for §42 (per-line VAT; Film 3 as recorded is
+untouched); Film 3's last card carries a STALE "bim-compiler #1375 #1386 #1390" (Film 1's PRs) - `credits.js` now drops that list for Films 3-5; an rc2 of
+Film 3 would remove it.
