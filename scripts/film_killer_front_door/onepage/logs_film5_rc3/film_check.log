@@ -1,0 +1,13 @@
+§FILM_OUT file=/home/red1/Videos/PDF_and_Excel_are_killer_apps_RECOMPUTE_FILM5_EN_rc3.mp4 duration_s=82.583 resolution=1920x1080 fps=24/1 frames=1982 audio=aac,48000,1,82.491000 silent_picture_s=82.583
+§FILM beat=cover start=0.000 end=4.000 planned_frames=96 measured_frames=95
+§FILM beat=r1 start=4.000 end=13.542 planned_frames=229 measured_frames=229
+§FILM beat=r2 start=13.542 end=25.958 planned_frames=298 measured_frames=298
+§FILM beat=r3 start=25.958 end=34.292 planned_frames=200 measured_frames=200
+§FILM beat=r4 start=34.292 end=38.958 planned_frames=112 measured_frames=112
+§FILM beat=r5 start=38.958 end=48.750 planned_frames=235 measured_frames=235
+§FILM beat=r6 start=48.750 end=59.542 planned_frames=259 measured_frames=259
+§FILM beat=r7 start=59.542 end=64.250 planned_frames=113 measured_frames=113
+§FILM beat=close start=64.250 end=70.583 planned_frames=152 measured_frames=152
+§FILM beat=prior start=70.583 end=82.583 planned_frames=288 measured_frames=288
+§FILM total planned_frames=1982 measured=1982
+§FILM_VERDICT PASS beats=10 bad=0

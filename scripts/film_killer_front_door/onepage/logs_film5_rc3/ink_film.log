@@ -1,0 +1,17 @@
+§INKFILM exempt still=r1_001.png beat=r1 (the deliberate empty start page of the beat: its typing lead-in shows the page before a file is opened, as the white-sheet scan exempts it)
+§INKFILM exempt still=r5_015.png beat=r5 (the deliberate empty start page of the beat: its typing lead-in shows the page before a file is opened, as the white-sheet scan exempts it)
+§INKFILM exempt still=r6_001.png beat=r6 (the deliberate empty start page of the beat: its typing lead-in shows the page before a file is opened, as the white-sheet scan exempts it)
+§INKFILM exempt still=r7_015.png beat=r7 (the deliberate empty start page of the beat: its typing lead-in shows the page before a file is opened, as the white-sheet scan exempts it)
+§INKFILM still=r1_023.png beat=r1 t=9.65s lower_frame_dark_share=0.01547 median=0.01547 ok
+§INKFILM still=r2_001.png beat=r2 t=13.83s lower_frame_dark_share=0.01547 median=0.01547 ok
+§INKFILM still=r2_007.png beat=r2 t=20.29s lower_frame_dark_share=0.01277 median=0.01547 ok
+§INKFILM still=r3_001.png beat=r3 t=26.25s lower_frame_dark_share=0.01277 median=0.01547 ok
+§INKFILM still=r3_011.png beat=r3 t=30.75s lower_frame_dark_share=0.01204 median=0.01547 ok
+§INKFILM still=r4_001.png beat=r4 t=34.58s lower_frame_dark_share=0.01204 median=0.01547 ok
+§INKFILM still=r4_009.png beat=r4 t=37.21s lower_frame_dark_share=0.01434 median=0.01547 ok
+§INKFILM still=r5_001.png beat=r5 t=39.25s lower_frame_dark_share=0.01434 median=0.01547 ok
+§INKFILM still=r6_022.png beat=r6 t=51.08s lower_frame_dark_share=0.02758 median=0.01547 ok
+§INKFILM still=r6_023.png beat=r6 t=51.87s lower_frame_dark_share=0.02758 median=0.01547 ok
+§INKFILM still=r6_035.png beat=r6 t=56.17s lower_frame_dark_share=0.02713 median=0.01547 ok
+§INKFILM still=r7_001.png beat=r7 t=59.83s lower_frame_dark_share=0.02713 median=0.01547 ok
+§INKFILM_VERDICT PASS stills=12 blank=0

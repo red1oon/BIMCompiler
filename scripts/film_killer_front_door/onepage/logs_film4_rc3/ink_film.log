@@ -1,0 +1,6 @@
+§INKFILM exempt still=q1_001.png beat=q1 (the deliberate empty start page of the beat: its typing lead-in shows the page before a file is opened, as the white-sheet scan exempts it)
+§INKFILM still=q1_033.png beat=q1 t=9.81s lower_frame_dark_share=0.03280 median=0.02310 ok
+§INKFILM still=q1_034.png beat=q1 t=17.13s lower_frame_dark_share=0.02310 median=0.02310 ok
+§INKFILM still=q2_001.png beat=q2 t=21.08s lower_frame_dark_share=0.02310 median=0.02310 ok
+§INKFILM still=q2_036.png beat=q2 t=26.15s lower_frame_dark_share=0.02305 median=0.02310 ok
+§INKFILM_VERDICT PASS stills=4 blank=0

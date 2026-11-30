@@ -1,0 +1,31 @@
+§INK OK   still=r1_open page=1 drawn=true ink=0.00527 ref=0.00527 picture_ink=0.0228 picture_ref=0.0228 waitedMs=853
+§INK OK   still=r2_follow page=1 drawn=true ink=0.00526 ref=0.00527 picture_ink=0.02162 picture_ref=0.0228 waitedMs=586
+§INK OK   still=r3_price page=1 drawn=true ink=0.0053 ref=0.00527 picture_ink=0.02187 picture_ref=0.0228 waitedMs=631
+§INK OK   still=r4_undo page=1 drawn=true ink=0.00526 ref=0.00527 picture_ink=0.02172 picture_ref=0.0228 waitedMs=637
+§INK OK   still=r6_open page=1 drawn=true ink=0.04301 ref=0.04301 picture_ink=0.06036 picture_ref=0.06036 waitedMs=832
+§INK OK   still=r7_follow page=1 drawn=true ink=0.04301 ref=0.04301 picture_ink=0.06031 picture_ref=0.06036 waitedMs=564
+§INK_CONTROL blank canvas rejected=true not-drawn rejected=true blank picture of a drawn canvas rejected=true good page accepted=true (the check can fail)
+§INK_VERDICT PASS stills=6 bad=0
+§BANNER_CONTROL a cropped-out, an undrawn and a blank-picture banner are rejected: true
+§BANNER_VERDICT N/A stills=0 bad=0
+§LIT OK   still=r2_follow lit=3 cells=["E8","E11","E12"]
+§LIT OK   still=r3_price lit=3 cells=["E8","E11","E12"]
+§LIT OK   still=r7_follow lit=3 cells=["D28","F10","F28"]
+§LIT_CONTROL fewer than three lit cells are rejected: true
+§LIT_VERDICT PASS stills=3 bad=0
+§WIN OK   still=r0_start tries=1 {"ok":true,"what":"start","panel":{"open":false,"drop":true,"a":[662,389,203,46],"b":[875,389,203,46],"ta":"Try a sample report","tb":"Try a sample invoice"},"pictureStdev":0.081,"clip":[0,0,1500,419]
+§WIN OK   still=r5_start tries=1 {"ok":true,"what":"the x: back to the start panel","panel":{"open":false,"drop":true,"a":[662,389,203,46],"b":[875,389,203,46],"ta":"Try a sample report","tb":"Try a sample invoice"},"pictureStdev":0.
+§WIN OK   still=r8_start tries=1 {"ok":true,"what":"the x: back to the start panel again","panel":{"open":false,"drop":true,"a":[662,389,203,46],"b":[875,389,203,46],"ta":"Try a sample report","tb":"Try a sample invoice"},"pictureStd
+§WIN_CONTROL a window that does not hold the named record, and a blank picture, are rejected: true
+§WIN_VERDICT PASS stills=3 bad=0
+§TOP OK   still=r0_start kind=dom cutThrough=0
+§TOP OK   still=r1_open kind=canvas cutThrough=0
+§TOP OK   still=r2_follow kind=canvas cutThrough=0
+§TOP OK   still=r3_price kind=canvas cutThrough=0
+§TOP OK   still=r4_undo kind=canvas cutThrough=0
+§TOP OK   still=r5_start kind=dom cutThrough=0
+§TOP OK   still=r6_open kind=canvas cutThrough=0 REFRAMED y 278 -> 262
+§TOP OK   still=r7_follow kind=canvas cutThrough=0 REFRAMED y 278 -> 262
+§TOP OK   still=r8_start kind=dom cutThrough=0
+§TOP_CONTROL a deliberately mis-cropped still is measured as cut: true [["canvas",1]]
+§TOP_VERDICT PASS stills=9 bad=0 reframed=2

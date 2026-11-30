@@ -1,0 +1,24 @@
+§GUARD OK   beat=q1 d.f4Found=true expect=true spoken="reads it"
+§GUARD OK   beat=q1 d.f4LinkShown=true expect=true spoken="not opened"
+§GUARD OK   beat=q2 d.f4Disagrees=true expect=true spoken="says so"
+§GUARD OK   beat=q3 f4.erp.session.org=11 expect=11 spoken="hq"
+§GUARD OK   beat=q3 d.f4Drafted=true expect=true spoken="drafted"
+§GUARD OK   beat=q3 d.f4CodeWords=true expect=true spoken="portal link"
+§GUARD OK   beat=q3 d.f4NotValid=true expect=true spoken="not claim"
+§GUARD OK   beat=q4 d.f4Refused=true expect=true spoken="refused"
+§GUARD OK   beat=q4 d.f4CodeDollars=199 expect=199 spoken="one hundred ninety-nine"
+§GUARD OK   beat=q4 d.f4CodeCents=50 expect=50 spoken="fifty"
+§GUARD OK   beat=q4 d.f4Dollars=189 expect=189 spoken="one hundred eighty-nine"
+§GUARD OK   beat=q4 d.f4Cents=50 expect=50 spoken="fifty"
+§GUARD OK   beat=q5 d.f4Formats=true expect=true spoken="one table"
+§GUARD OK   beat=q5 d.f4Judged=40 expect=40 spoken="forty"
+§GUARD OK   beat=prior d.f4Concept=true expect=true spoken="concept"
+§GUARD digits in the voice (numbers are spelled in words): none
+§GUARD proof talk or first/novel/unique: none
+§GUARD not-said N (a network or security claim, another product, Excel, many users / speed claims / compliance, price or licence detail, a real phone): none
+§GUARD "uploaded" spoken in: none ; measured over the PDF-page sessions: non-GET=0, external=0, page errors=0
+§GUARD network claim only over the PDF-page sessions (non-GET 0, external 0); the ERP pages are not claimed (other-host requests there: 0)
+§GUARD offline claim spoken in: none ; §FILM_OFFLINE reloadOk=undefined openOk=undefined editOk=undefined requestsWhileOffline=undefined failedWhileOffline=undefined serviceWorkerActive=undefined
+§GUARD closing line is the owner's, verbatim: yes
+§GUARD_CONTROL planted number 7777.77 is REJECTED (the guard can fail)
+§GUARD_VERDICT voice PASS facts=16 bad=0

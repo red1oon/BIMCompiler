@@ -1,0 +1,5 @@
+§Z beat=q1 step=q1_032.png->q1_033.png changed_pixels=905255 share=87.80%
+§Z beat=q2 step=q2_035.png->q2_036.png changed_pixels=56889 share=5.52%
+§Z beat=q3 step=q3_045.png->q3_046.png changed_pixels=382949 share=37.14%
+§Z beat=q4 step=q4_048.png->q4_049.png changed_pixels=87023 share=8.44%
+§Z_VERDICT PASS steps=4 no_op=0
