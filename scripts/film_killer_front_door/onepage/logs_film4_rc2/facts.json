@@ -1,0 +1,588 @@
+{
+ "states": {
+  "b1_empty": {
+   "file": "shots/b1_empty.png",
+   "note": "the PDF page, empty, before a file is opened",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "q1_page": {
+   "file": "shots/q1_page.png",
+   "note": "the invoice made for this film, with the code drawn on it: invoice_myinvois_code.pdf: 1 page",
+   "clip": {
+    "x": 300,
+    "y": 393,
+    "width": 1140,
+    "height": 419
+   }
+  },
+  "q1_codes": {
+   "file": "shots/q1_codes.png",
+   "note": "the Codes panel: 1 code read on this device.",
+   "clip": "rect"
+  },
+  "q2_codes": {
+   "file": "shots/q2_codes.png",
+   "note": "the Codes panel on the page whose total differs from its code",
+   "clip": "rect"
+  },
+  "h0_home": {
+   "file": "shots/h0_home.png",
+   "note": "the ERP home, logged in at HQ: Unprocessed Documents 0",
+   "clip": "rect"
+  },
+  "r_code": {
+   "file": "shots/r_code.png",
+   "note": "the page whose code contradicts its data, dropped",
+   "clip": "rect"
+  },
+  "d1_drafted": {
+   "file": "shots/d1_drafted.png",
+   "note": "the page says: Drafted: AP Invoice ORG-2026-0007, In Progress. The QR code on page 1 is MyInvois e-invoice (Malaysia) · UUID F9D425P6DS7D8IU · portal sandbox; verify it on the",
+   "clip": "rect"
+  },
+  "d4_home": {
+   "file": "shots/d4_home.png",
+   "note": "the home: Unprocessed Documents 1",
+   "clip": "rect"
+  }
+ },
+ "net": {},
+ "made": "2026-11-30T04:51:00.129Z",
+ "base": "https://red1oon.github.io/bim-ootb/",
+ "ootb": "662a26043e093fd3717265166d8b0476739ca02e",
+ "ootbShort": "662a2604",
+ "d": {
+  "f4Made": true,
+  "f4Found": true,
+  "f4LinkShown": true,
+  "f4NotValid": true,
+  "f4Disagrees": true,
+  "f4Refused": true,
+  "f4Drafted": true,
+  "f4CodeWords": true,
+  "f4Formats": true,
+  "f4Concept": true,
+  "f4Judged": 40,
+  "f4CodeDollars": 199,
+  "f4CodeCents": 50,
+  "f4Dollars": 189,
+  "f4Cents": 50,
+  "f4WinStills": true,
+  "f4NoErrors": true
+ },
+ "liveEqMain": {
+  "files": {
+   "pdf/index.html": "981796d1/981796d1",
+   "pdf/code_formats.js": "17b99be4/17b99be4",
+   "pdf/code_scan.js": "f7d0c60d/f7d0c60d",
+   "pdf/door_xml.js": "20889fc1/20889fc1",
+   "pdf/invoice_xml.js": "a6817267/a6817267",
+   "pdf/pdf_write.js": "03131e03/03131e03",
+   "pdf/pdf_open.js": "0ed3113d/0ed3113d",
+   "pdf/lib/jsqr/jsQR.js": "c5749c25/c5749c25"
+  },
+  "differ": [],
+  "minifiedMarkers": {
+   "door_drop": true,
+   "erp_page": true
+  },
+  "at": "2026-11-30T04:51:02.639Z",
+  "overlayHash": "77714510/d289ce79"
+ },
+ "ink": [
+  {
+   "still": "q1_page",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.01616,
+   "ref": 0.01616,
+   "pngInk": 0.04623,
+   "pngRef": 0.04623,
+   "ok": true,
+   "waitedMs": 856
+  }
+ ],
+ "banner": [],
+ "top": [
+  {
+   "still": "q1_page",
+   "kind": "canvas",
+   "y0": 393,
+   "y1": 393,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false
+  },
+  {
+   "still": "q1_codes",
+   "kind": "dom",
+   "y0": 227,
+   "y1": 211,
+   "reframed": true,
+   "cutBefore": 1,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "q2_codes",
+   "kind": "dom",
+   "y0": 227,
+   "y1": 211,
+   "reframed": true,
+   "cutBefore": 1,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "h0_home",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "r_code",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "d1_drafted",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "d4_home",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  }
+ ],
+ "topControl": [
+  {
+   "kind": "dom",
+   "what": "a crop whose top edge runs through the middle of a line of text on the ERP page",
+   "y": 162,
+   "cutThrough": 7,
+   "sample": [
+    "▸",
+    "📁",
+    "Partner Relations"
+   ]
+  }
+ ],
+ "win": [
+  {
+   "still": "q1_codes",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "cards": "Page 1 · MyInvois e-invoice (Malaysia) · UUID F9D425P6DS7D8IU · portal sandbox · Verify on the MyInvois portal | Verify on the MyInvois portal | The QR code gives the MyInvois UUID F9D425P6DS7D8IU; the page does not print it. | This code only points to the MyInvois portal. Whether the e-invoice is v",
+    "pictureStdev": 0.167,
+    "clip": [
+     0,
+     211,
+     1500,
+     435
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "q2_codes",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "cards": "Page 1 · ZATCA e-invoice (Saudi Arabia) · seller Wood, Inc · VAT no. 100025906700003 · time 2026-11-20T00:00:00Z · total (with VAT) 199.50 · VAT 0.00 | The QR code says the total is 199.50; the page prints 189.50. | The QR code gives the VAT number 100025906700003; the page does not print it. | The ",
+    "pictureStdev": 0.169,
+    "clip": [
+     0,
+     211,
+     1500,
+     435
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "h0_home",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "homeCount": 0,
+    "expect": 0,
+    "pictureStdev": 0.183,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "r_code",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "note": {
+     "file": "invoice_code_contradicts.pdf",
+     "state": "refused",
+     "text": "invoice_code_contradicts.pdf: Not filed: The QR code says the total is 199.50; the invoice data says 189.50. (the QR code on page 1 is ZATCA e-invoice (Saudi Arabia))."
+    },
+    "pictureStdev": 0.215,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "d1_drafted",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "note": "invoice_myinvois_code.pdf: Drafted: AP Invoice ORG-2026-0007, In Progress. The QR code on page 1 is MyInvois e-invoice (Malaysia) · UUID F9D425P6DS7D8IU · portal sandbox; verify it on the portal: http",
+    "form": [
+     "ORG-2026-0007",
+     "IP",
+     "189.5"
+    ],
+    "pictureStdev": 0.267,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "d4_home",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "homeCount": 1,
+    "expect": 1,
+    "pictureStdev": 0.264,
+    "clip": [
+     0,
+     0,
+     1700,
+     540
+    ]
+   },
+   "tries": 1
+  }
+ ],
+ "f4": {
+  "errors": [],
+  "erp": {
+   "session": {
+    "actor": 101,
+    "client": 11,
+    "org": 11
+   },
+   "u0": 0,
+   "refuse": {
+    "say": "§DOOR-DROP-SAY file=\"invoice_code_contradicts.pdf\" state=refused text=\"Not filed: The QR code says the total is 199.50; the invoice data says 189.50. (the QR code on page 1 is ZATCA e-invoice (Saudi Arabia)).\"",
+    "code": [
+     "§DOOR-DROP-CODES file=\"invoice_code_contradicts.pdf\" pages=1 mightCarry=1 found=1 decoder=jsQR formats=p1:zatca",
+     "§DOOR-DROP-CODE file=\"invoice_code_contradicts.pdf\" page=1 format=zatca checked=total contradicts=1 notes=\"The invoice data gives the seller no tax number to compare the QR code's (100025906700003) with.\""
+    ],
+    "unchanged": true,
+    "groups": 0
+   },
+   "draft": {
+    "say": "§DOOR-DROP-SAY file=\"invoice_myinvois_code.pdf\" state=drafted text=\"Drafted: AP Invoice ORG-2026-0007, In Progress. The QR code on page 1 is MyInvois e-invoice (Malaysia) · UUID F9D425P6DS7D8IU · portal sandbox; verify it on the portal: https://preprod.myinvois.hasil.gov.my/F9D425P6DS7D8IU/share/LIJAF97HJJKH8298KHADH09908570FDKKS2LSIUHB377373. It was read; nothing in it could be checked against this invoice. This code only points to the MyInvois portal. Whether the e-invoice is valid, or was cancelled, can be told only by the portal: use the link; this page does not say \"valid\". Open it and press Complete.\"",
+    "draft": "§DOOR-DROP-DRAFT file=\"invoice_myinvois_code.pdf\" table=c_invoice record=-10 documentno=ORG-2026-0007 window=183 shown=true attached=true ops=15 gid=e3de91e3-de55-4985-97ad-87ef5db76ca7 groups=1 created=- kind=pdf-data",
+    "code": [
+     "§DOOR-DROP-CODES file=\"invoice_myinvois_code.pdf\" pages=1 mightCarry=1 found=1 decoder=jsQR formats=p1:myinvois",
+     "§DOOR-DROP-CODE file=\"invoice_myinvois_code.pdf\" page=1 format=myinvois checked= contradicts=0"
+    ],
+    "attach": "§DOOR-DROP-ATTACH file=\"invoice_myinvois_code.pdf\" record=-10 ok=true op=create bytes=21086 store=0",
+    "record": -10,
+    "partner": "Wood, Inc",
+    "docstatus": "IP",
+    "posted": "N",
+    "grandtotal": 189.5,
+    "invoicesBefore": 20,
+    "invoicesAfter": 21
+   },
+   "u1": 1,
+   "errors": []
+  },
+  "encoder": {
+   "name": "qrcode-generator 1.4.4",
+   "ok": true,
+   "sha256": "18ae399f81182bc9de916e9c77b195df20cc58d6f2d55a62b085a299f1bf1780",
+   "licence": "MIT",
+   "role": "test-only: draws the QR of the MADE pages"
+  },
+  "books": {
+   "defaultTax": [
+    {
+     "name": "Standard",
+     "rate": 0
+    }
+   ]
+  },
+  "made": {
+   "invoice": {
+    "number": "ORG-2026-0007",
+    "seller": "Wood, Inc",
+    "buyer": "GardenWorld",
+    "total": "189.50",
+    "ratePct": 0
+   },
+   "myinvois": {
+    "file": "invoice_myinvois_code.pdf",
+    "bytes": 37721,
+    "sha": "95cb5f10e420",
+    "uuid": "F9D425P6DS7D8IU",
+    "url": "https://preprod.myinvois.hasil.gov.my/F9D425P6DS7D8IU/share/LIJAF97HJJKH8298KHADH09908570FDKKS2LSIUHB377373",
+    "source": "MADE: the SDK's own example identifiers in a link of the SDK's shape"
+   },
+   "contradicts": {
+    "file": "invoice_code_contradicts.pdf",
+    "bytes": 38123,
+    "sha": "4d2cba34cdaa",
+    "codeTotal": "199.50",
+    "printedTotal": "189.50",
+    "format": "ZATCA-style TLV, MADE"
+   }
+  },
+  "q1": {
+   "n": 3,
+   "read": "§PDFCODES-READ file=\"invoice_myinvois_code.pdf\" codes=1 p1:myinvois",
+   "show": [
+    "§PDFCODES-SHOW page=1 format=myinvois ok=true via=jsQR printedTotal=189.50 agree=0 disagree=0 notes=1 facts={\"uuid\":\"F9D425P6DS7D8IU\",\"longId\":\"LIJAF97HJJKH8298KHADH09908570FDKKS2LSIUHB377373\",\"portal\":\"sandbox\",\"host\":\"preprod.myinvois.hasil.gov.my\"} words=\"MyInvois e-invoice (Malaysia) · UUID F9D425P6DS7D8IU · portal sandbox · Verify on the MyInvois portal\""
+   ],
+   "sum": "§PDFCODES pages=1 mightCarry=1 drawn=1 found=1 decoder=jsQR fallbackLoads=1 ms=411 heapMB=41",
+   "cards": [
+    {
+     "page": 1,
+     "format": "myinvois",
+     "disagree": 0,
+     "lines": [
+      {
+       "cls": "w",
+       "text": "Page 1 · MyInvois e-invoice (Malaysia) · UUID F9D425P6DS7D8IU · portal sandbox · Verify on the MyInvois portal"
+      },
+      {
+       "cls": "",
+       "text": "Verify on the MyInvois portal"
+      },
+      {
+       "cls": "",
+       "text": "The QR code gives the MyInvois UUID F9D425P6DS7D8IU; the page does not print it."
+      },
+      {
+       "cls": "lim",
+       "text": "This code only points to the MyInvois portal. Whether the e-invoice is valid, or was cancelled, can be told only by the portal: use the link; this page does not say \"valid\"."
+      }
+     ],
+     "links": [
+      {
+       "href": "https://preprod.myinvois.hasil.gov.my/F9D425P6DS7D8IU/share/LIJAF97HJJKH8298KHADH09908570FDKKS2LSIUHB377373",
+       "text": "Verify on the MyInvois portal",
+       "rel": "noopener noreferrer",
+       "target": "_blank"
+      }
+     ]
+    }
+   ],
+   "say": "1 code read on this device.",
+   "stat": "invoice_myinvois_code.pdf: 1 page",
+   "link": {
+    "href": "https://preprod.myinvois.hasil.gov.my/F9D425P6DS7D8IU/share/LIJAF97HJJKH8298KHADH09908570FDKKS2LSIUHB377373",
+    "text": "Verify on the MyInvois portal",
+    "rel": "noopener noreferrer",
+    "target": "_blank"
+   },
+   "noPortalRequest": true,
+   "requests": 17
+  },
+  "q2": {
+   "n": 16,
+   "read": "§PDFCODES-READ file=\"invoice_code_contradicts.pdf\" codes=1 p1:zatca",
+   "show": [
+    "§PDFCODES-SHOW page=1 format=zatca ok=true via=jsQR printedTotal=189.50 agree=0 disagree=1 notes=1 says=\"The QR code says the total is 199.50; the page prints 189.50.\" facts={\"sellerName\":\"Wood, Inc\",\"sellerTaxId\":\"100025906700003\",\"time\":\"2026-11-20T00:00:00Z\",\"total\":\"199.50\",\"vatTotal\":\"0.00\",\"stamped\":\"\"} words=\"ZATCA e-invoice (Saudi Arabia) · seller Wood, Inc · VAT no. 100025906700003 · time 2026-11-20T00:00:00Z · total (with VAT) 199.50 · VAT 0.00\""
+   ],
+   "sum": "§PDFCODES pages=1 mightCarry=1 drawn=1 found=1 decoder=jsQR fallbackLoads=1 ms=414 heapMB=47",
+   "cards": [
+    {
+     "page": 1,
+     "format": "zatca",
+     "disagree": 1,
+     "lines": [
+      {
+       "cls": "w",
+       "text": "Page 1 · ZATCA e-invoice (Saudi Arabia) · seller Wood, Inc · VAT no. 100025906700003 · time 2026-11-20T00:00:00Z · total (with VAT) 199.50 · VAT 0.00"
+      },
+      {
+       "cls": "bad",
+       "text": "The QR code says the total is 199.50; the page prints 189.50."
+      },
+      {
+       "cls": "",
+       "text": "The QR code gives the VAT number 100025906700003; the page does not print it."
+      },
+      {
+       "cls": "lim",
+       "text": "The hash, signatures and public key in tags 6 to 9 (when present) are not checked here; the amounts are read from the code and compared with the printed page, not validated by ZATCA."
+      }
+     ],
+     "links": []
+    }
+   ],
+   "say": "1 code read on this device.",
+   "stat": "invoice_code_contradicts.pdf: 1 page"
+  },
+  "noPortalRequest": true,
+  "pdfErrors": [],
+  "formats": [
+   {
+    "id": "myinvois",
+    "name": "MyInvois e-invoice (Malaysia)",
+    "holds": [
+     "UUID",
+     "portal"
+    ],
+    "limits": "This code only points to the MyInvois portal. Whether the e-invoice is valid, or was cancelled, can be told only by the portal: use the link; this page does not say \"valid\".",
+    "checks": 4,
+    "ok": 4
+   },
+   {
+    "id": "zatca",
+    "name": "ZATCA e-invoice (Saudi Arabia)",
+    "holds": [
+     "seller",
+     "VAT no.",
+     "time",
+     "total (with VAT)",
+     "VAT"
+    ],
+    "limits": "The hash, signatures and public key in tags 6 to 9 (when present) are not checked here; the amounts are read from the code and compared with the printed page, not validated by ZATCA.",
+    "checks": 7,
+    "ok": 7
+   },
+   {
+    "id": "swissqr",
+    "name": "Swiss QR-bill (SIX)",
+    "holds": [
+     "pay to",
+     "IBAN",
+     "amount",
+     "reference",
+     "payer"
+    ],
+    "limits": "A QR-bill is a payment slip: it has no invoice number, date or line items, and no tax number. This page reads it; it does not pay or validate it.",
+    "checks": 5,
+    "ok": 5
+   },
+   {
+    "id": "epc",
+    "name": "EPC payment code \"GiroCode\" (SEPA credit transfer)",
+    "holds": [
+     "pay to",
+     "IBAN",
+     "amount",
+     "reference",
+     "text"
+    ],
+    "limits": "An EPC code is a payment request: it has no invoice number, date or line items. This page reads it; it does not pay it.",
+    "checks": 2,
+    "ok": 2
+   }
+  ],
+  "witness": {
+   "judged": 40,
+   "failed": 0,
+   "line": "§INVCODES-VERDICT PASS judged=40 failed=0",
+   "keys": 40
+  },
+  "concept": {
+   "readmeHeading": "What is still concept, not tested in real use",
+   "readme": "The page reads a MyInvois, ZATCA, Swiss QR-bill or EPC code on your device, checks it against the printed page, and the ERP checks it against the draft. It is a concept: it was never tried on a real MyInvois or ZATCA invoice, it does not check whether a MyInvois invoice is still valid or was cancelled (it gives you the portal's link for that), and India's GST code is not read.",
+   "headerAndTotalOnly": true,
+   "indiaNotRead": true,
+   "noPortalRequestMeasured": true,
+   "mintedBy": "made pages only: no real MyInvois or ZATCA invoice exists in this film",
+   "source": "pdf/README.md (live) and prompts/SHEET_FRONT_DOOR.md section 43",
+   "lines": [
+    {
+     "text": "QR codes on an invoice page: The page reads a MyInvois, ZATCA, Swiss QR-bill or EPC code on your device, checks it against the printed page, and the ERP checks it against the draft. It is a concept: it was never tried on a real MyInvois or ZATCA invoice, it does not check whether a MyInvois invoice is still valid or was cancelled (it gives you the portal's link for that), and India's GST code is not read.",
+     "source": "pdf/README.md, section \"What is still concept, not tested in real use\"",
+     "found": true
+    },
+    {
+     "text": "A QR code holds no lines, so it checks the header and the total, nothing more.",
+     "source": "prompts/SHEET_FRONT_DOOR.md section 43",
+     "found": true
+    },
+    {
+     "text": "No real MyInvois or ZATCA invoice was read: the invoice and the codes in this film are made, and the public examples come from the publishers' own documents.",
+     "source": "made files, said in this build (§FILM4 made)",
+     "found": true
+    },
+    {
+     "text": "No taxpayer login and no LHDN or ZATCA service was used: this recording made 0 requests to a MyInvois, ZATCA or LHDN host.",
+     "source": "the recording's own network log (§FILM4 noPortalRequest)",
+     "found": true
+    },
+    {
+     "text": "Not used by anyone in production: it is a concept, tested here and by the live witness.",
+     "source": "pdf/README.md heading \"What is still concept, not tested in real use\"",
+     "found": true
+    }
+   ]
+  }
+ },
+ "liveEqMainEnd": {
+  "files": {
+   "pdf/index.html": "981796d1/981796d1",
+   "pdf/code_formats.js": "17b99be4/17b99be4",
+   "pdf/code_scan.js": "f7d0c60d/f7d0c60d",
+   "pdf/door_xml.js": "20889fc1/20889fc1",
+   "pdf/invoice_xml.js": "a6817267/a6817267",
+   "pdf/pdf_write.js": "03131e03/03131e03",
+   "pdf/pdf_open.js": "0ed3113d/0ed3113d",
+   "pdf/lib/jsqr/jsQR.js": "c5749c25/c5749c25"
+  },
+  "differ": [],
+  "minifiedMarkers": {
+   "door_drop": true,
+   "erp_page": true
+  },
+  "at": "2026-11-30T04:51:42.286Z",
+  "overlayHash": "77714510/d289ce79"
+ }
+}

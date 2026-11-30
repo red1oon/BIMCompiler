@@ -1,0 +1,24 @@
+§INK OK   still=q1_page page=1 drawn=true ink=0.01616 ref=0.01616 picture_ink=0.04623 picture_ref=0.04623 waitedMs=856
+§INK_CONTROL blank canvas rejected=true not-drawn rejected=true blank picture of a drawn canvas rejected=true good page accepted=true (the check can fail)
+§INK_VERDICT PASS stills=1 bad=0
+§BANNER_CONTROL a cropped-out, an undrawn and a blank-picture banner are rejected: true
+§BANNER_VERDICT N/A stills=0 bad=0
+§LIT_CONTROL fewer than three lit cells are rejected: true
+§LIT_VERDICT N/A stills=0 bad=0
+§WIN OK   still=q1_codes tries=1 {"ok":true,"cards":"Page 1 · MyInvois e-invoice (Malaysia) · UUID F9D425P6DS7D8IU · portal sandbox · Verify on the MyInvois portal | Verify on the MyInvois portal | The QR code gives the MyInvois UUID
+§WIN OK   still=q2_codes tries=1 {"ok":true,"cards":"Page 1 · ZATCA e-invoice (Saudi Arabia) · seller Wood, Inc · VAT no. 100025906700003 · time 2026-11-20T00:00:00Z · total (with VAT) 199.50 · VAT 0.00 | The QR code says the total i
+§WIN OK   still=h0_home tries=1 {"ok":true,"homeCount":0,"expect":0,"pictureStdev":0.183,"clip":[0,0,1700,540]}
+§WIN OK   still=r_code tries=1 {"ok":true,"note":{"file":"invoice_code_contradicts.pdf","state":"refused","text":"invoice_code_contradicts.pdf: Not filed: The QR code says the total is 199.50; the invoice data says 189.50. (the QR 
+§WIN OK   still=d1_drafted tries=1 {"ok":true,"note":"invoice_myinvois_code.pdf: Drafted: AP Invoice ORG-2026-0007, In Progress. The QR code on page 1 is MyInvois e-invoice (Malaysia) · UUID F9D425P6DS7D8IU · portal sandbox; verify it 
+§WIN OK   still=d4_home tries=1 {"ok":true,"homeCount":1,"expect":1,"pictureStdev":0.264,"clip":[0,0,1700,540]}
+§WIN_CONTROL a window that does not hold the named record, and a blank picture, are rejected: true
+§WIN_VERDICT PASS stills=6 bad=0
+§TOP OK   still=q1_page kind=canvas cutThrough=0
+§TOP OK   still=q1_codes kind=dom cutThrough=0 REFRAMED y 227 -> 211
+§TOP OK   still=q2_codes kind=dom cutThrough=0 REFRAMED y 227 -> 211
+§TOP OK   still=h0_home kind=dom cutThrough=0
+§TOP OK   still=r_code kind=dom cutThrough=0
+§TOP OK   still=d1_drafted kind=dom cutThrough=0
+§TOP OK   still=d4_home kind=dom cutThrough=0
+§TOP_CONTROL a deliberately mis-cropped still is measured as cut: true [["dom",7]]
+§TOP_VERDICT PASS stills=7 bad=0 reframed=2

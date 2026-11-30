@@ -1,0 +1,14 @@
+§FILM_OUT file=/home/red1/Videos/PDF_and_Excel_are_killer_apps_ORGANISE_FILM3_EN_rc2.mp4 duration_s=125.042 resolution=1920x1080 fps=24/1 frames=3001 audio=aac,48000,1,124.943000 silent_picture_s=125.042
+§FILM beat=cover start=0.000 end=4.000 planned_frames=96 measured_frames=95
+§FILM beat=o1 start=4.000 end=13.500 planned_frames=228 measured_frames=228
+§FILM beat=o2 start=13.500 end=33.708 planned_frames=485 measured_frames=485
+§FILM beat=o3 start=33.708 end=45.167 planned_frames=275 measured_frames=275
+§FILM beat=o4 start=45.167 end=57.917 planned_frames=306 measured_frames=306
+§FILM beat=o5 start=57.917 end=67.292 planned_frames=225 measured_frames=225
+§FILM beat=e1 start=67.292 end=89.208 planned_frames=526 measured_frames=526
+§FILM beat=e2 start=89.208 end=100.750 planned_frames=277 measured_frames=277
+§FILM beat=numbers start=100.750 end=113.208 planned_frames=299 measured_frames=299
+§FILM beat=close start=113.208 end=119.542 planned_frames=152 measured_frames=152
+§FILM beat=prior start=119.542 end=125.042 planned_frames=132 measured_frames=132
+§FILM total planned_frames=3001 measured=3001
+§FILM_VERDICT PASS beats=11 bad=0

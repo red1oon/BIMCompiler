@@ -189,6 +189,35 @@ if (FILM4 || FILM5) {
 if (FILM4) cards.q5 = [{ html: full('<div class="ch" style="margin-top:20px"><div class="k">ONE TABLE OF FORMATS  ·  A CONCEPT</div><div class="p" style="font-size:30px;margin-top:14px;color:#F3EEE8;line-height:1.3;text-align:left;padding-left:40px">'
   + f4.formats.map(x => '<b style="color:#7dd3fc">' + esc(x.name) + '</b><br><span style="font-size:25px;color:#94a3b8">the code holds: ' + esc(x.holds.join(', ')) + ' · the live checks of this format: ' + x.ok + ' of ' + x.checks + '</span>').join('<br>')
   + '<br><b style="color:#fbbf24">India GST e-invoice</b><br><span style="font-size:25px;color:#94a3b8">not read: no row, a code of that kind is said unknown</span></div><div class="s" style="margin-top:14px">the live checks of the whole page: ' + f4.witness.judged + ' judged, ' + f4.witness.failed + ' failed · a country is one more row of the table, not a branch of code</div></div>'), frames: null }];
+// ---- the LAST card as framed TABLES, not long sentences (owner 2026-11-30: "swap the last card to be more legible, ie use proper frame table instead of
+//   long sentences"). Prior art rows come from the lane file's own prior-art sections (SHEET_FRONT_DOOR §30.5, §30.6, §43.2, §29.9, §40.1, §44, PDF_EDITOR §2):
+//   a name not found there is DROPPED and logged, never shown (the credits.js discipline). Credentials = the same sourced CRED lines; concept = the same
+//   sourced concept lines (Films 4 and 5). No novelty claim: the third column says what THIS adds.
+if (FILM3 || FILM4 || FILM5) {
+  const BC = path.join(__dirname, '..', '..', '..'), rdP = (f) => { try { return fs.readFileSync(path.join(BC, 'prompts', f), 'utf8'); } catch (e) { return ''; } }, LANE = rdP('SHEET_FRONT_DOOR.md') + '\n' + rdP('PDF_EDITOR.md');
+  const PRIOR = [
+    ['Totals that recompute', ['fillable PDF forms', 'Acrobat', 'PDF Studio', 'TaCLe', 'SpreadsheetCoder'], 'formulas found on a plain printed PDF; totals follow in the same file'],
+    ['Invoice data to a draft', ['Odoo', 'DATEV', 'Business Central'], 'an offline page and a browser ERP, by legacy iDempiere\'s rules'],
+    ['Invoice QR codes', ['ZATCA', 'Wafeq', 'Zoho', 'PostFinance', 'Business Central'], 'several countries in one table, checked against the page and the draft'],
+    ['Edit and organise a PDF', ['iLovePDF', 'Acrobat'], 'offline, nothing uploaded, the history kept inside the file']
+  ].map(r => { const LL = LANE.toLowerCase(), kept = r[1].filter(n => LL.indexOf(n.toLowerCase()) >= 0), lost = r[1].filter(n => LL.indexOf(n.toLowerCase()) < 0); if (lost.length) console.log('§PRIOR_TABLE DROP ' + r[0] + ': ' + lost.join(', ') + ' (not in the lane file)'); return kept.length ? [r[0], kept.join(', '), r[2]] : null; }).filter(Boolean);
+  console.log('§PRIOR_TABLE rows=' + PRIOR.length + ' ' + PRIOR.map(r => r[0] + '=[' + r[1] + ']').join(' | '));
+  const split2 = (t) => { const s = String(t).replace(/\.$/, ''), i = s.indexOf(': '); return i > 0 ? [s.slice(0, i), s.slice(i + 2)] : [s, '']; };
+  const td = (t, w, c) => '<td style="border:1px solid #334155;padding:3px 8px;vertical-align:top;text-align:left;' + (w ? 'width:' + w + ';' : '') + 'color:' + (c || '#F3EEE8') + '">' + esc(t) + '</td>';
+  const th = (cols) => '<tr>' + cols.map(c => '<th style="border:1px solid #334155;padding:3px 8px;text-align:left;color:#7dd3fc;font-weight:600;background:#0f172a">' + esc(c) + '</th>').join('') + '</tr>';
+  const table = (title, color, head, rows, w) => '<div style="width:' + (w || 1760) + 'px"><div class="k" style="margin-top:8px;font-size:22px;color:' + color + '">' + esc(title) + '</div><table style="margin:4px 0 0;border-collapse:collapse;width:100%;font-size:18px;line-height:1.18">' + th(head) + rows.join('') + '</table></div>';
+  const install = LINKS.links.filter(l => l.id === 'install')[0];
+  const credRows = CRED.lines.map(l => { const p = split2(l.shown); return '<tr>' + td(p[0], '230px', '#7dd3fc') + td(p[1] || '') + '</tr>'; })
+    .concat(['<tr>' + td('Key sounds', '230px', '#7dd3fc') + td('eklee, qubodup (CC BY 3.0, opengameart.org)') + '</tr>'])
+    .concat(install ? ['<tr>' + td('Run it on your own computer', '230px', '#7dd3fc') + td(install.shown) + '</tr>'] : []);
+  const conceptLines = FILM4 ? f4.concept.lines : FILM5 ? f5.concept.lines : [];
+  const conRows = conceptLines.map(l => { const p = split2(l.text); return '<tr>' + td(p[0], '300px', '#fbbf24') + td(p[1] || 'not proved yet', null, '#fde68a') + '</tr>'; });
+  Object.defineProperty(cards, 'prior', { configurable: true, value: [{ html: full('<div class="ch" style="margin-top:64px"><div class="k" style="font-size:30px">PRIOR ART  /  CREDENTIALS' + (conRows.length ? '  /  STILL CONCEPT' : '') + '</div>'
+    + '<div style="width:1760px;margin:0 auto">' + table('WHAT OTHERS ALREADY DO  ·  CREDITED, NO NOVELTY CLAIMED', '#7dd3fc', ['Area', 'Already done by', 'What this adds'], PRIOR.map(r => '<tr>' + td(r[0], '280px', '#7dd3fc') + td(r[1], '700px') + td(r[2]) + '</tr>')) + '</div>'
+    + '<div style="display:flex;gap:30px;justify-content:center;align-items:flex-start;width:1760px;margin:0 auto">'
+    + table('CREDENTIALS', '#7dd3fc', ['', ''], credRows, conRows.length ? 865 : 1760).replace(th(['', '']), '')
+    + (conRows.length ? table(FILM4 ? 'STILL CONCEPT, NOT TESTED IN PRODUCTION' : 'STILL CONCEPT: WHAT IS NOT PROVED', '#fbbf24', ['Item', 'Status'], conRows, 865) : '') + '</div></div>'), frames: null }] });
+}
 const ORDER0 = require('./narr.js').beats.map(x => x.id);
 ['b1', 'b2a', 'b2a2', 'b2b', 'b2c', 'b3', 'b4', 'b5', 'b6', 'b6u', 'b7a', 'b7b', 'b8', 'o1', 'o2', 'o3', 'o4', 'o5', 'q1', 'q2', 'q3', 'q4', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'e1', 'e2', 'e3', 'e4a', 'e4b', 'e5', 'e6'].filter(id => ORDER0.indexOf(id) >= 0).forEach(id => { cards[id] = beat(id); });
 const order = require('./narr.js').beats.map(x => x.id);
