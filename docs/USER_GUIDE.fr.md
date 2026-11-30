@@ -54,7 +54,7 @@ Vous êtes arrivé récemment ? Consultez **[Nouveautés](WhatsNew.md)** pour u
 
     Le vrai iDempiere dans le navigateur — caisse, états financiers, le Dictionnaire d'applications complet depuis SQLite. Sans Java, sans serveur, sans installation.
 
-    _Porte d'entrée → l'icône **ERP** (ci-dessus)_ · [Ouvrir](https://red1oon.github.io/bim-ootb/erp/erp.html) · [Guide](ERPUserGuide.md) · [Caisse et cuisine (POS, jumeau d'uniCenta)](TillUserGuide.md) · [Autres vues](ERPUserGuide.md#other-views-of-the-same-log-the-lens-family) · [Migrer depuis Odoo / Business Central](MigrationGuide.md) · [Ligne de commande (Fast Script)](FastScriptGuide.md) · [Teams overlay](TeamsOverlayGuide.md)
+    _Porte d'entrée → l'icône **ERP** (ci-dessus)_ · [Ouvrir](https://red1oon.github.io/bim-ootb/erp/idempiere.html) · [Guide](ERPUserGuide.md) · [Caisse et cuisine (POS, jumeau d'uniCenta)](TillUserGuide.md) · [Autres vues](ERPUserGuide.md#other-views-of-the-same-log-the-lens-family) · [Migrer depuis Odoo / Business Central](MigrationGuide.md) · [Ligne de commande (Fast Script)](FastScriptGuide.md) · [Teams overlay](TeamsOverlayGuide.md)
 
 </div>
 
@@ -72,7 +72,6 @@ petite tâche reste petite. La caisse, par exemple, ne charge jamais la visionne
 | Porte d'entrée | [red1oon.github.io/bim-ootb](https://red1oon.github.io/bim-ootb/) | environ 0.1 Mo |
 | BIM Viewer | […/viewer/viewer.html](https://red1oon.github.io/bim-ootb/viewer/viewer.html) | environ 3 Mo, plus le bâtiment que vous ouvrez |
 | DAGeVu Modeller | […/modeller/modeller.html](https://red1oon.github.io/bim-ootb/modeller/modeller.html) | environ 1.3 Mo |
-| Page de démarrage de l'ERP (bulles) | […/erp/erp.html](https://red1oon.github.io/bim-ootb/erp/erp.html) | environ 0.1 Mo |
 | Formulaires de l'ERP (l'aspect iDempiere) | […/erp/idempiere.html](https://red1oon.github.io/bim-ootb/erp/idempiere.html) | environ 1.4 Mo, plus environ 7 Mo pour la base de données de l'ERP |
 | Caisse · Écran de cuisine | […/erp/till.html](https://red1oon.github.io/bim-ootb/erp/till.html) · […/erp/kitchen.html](https://red1oon.github.io/bim-ootb/erp/kitchen.html) | environ 0.1 Mo · moins de 0.1 Mo |
 

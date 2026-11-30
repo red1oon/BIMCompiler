@@ -109,7 +109,7 @@ For a true air-gapped install where even the font request is unwanted, block or 
    self-host installer (**[guide](SYSTEMS_INSTALLER_GUIDE.md)**) to get your own local copy.
 2. **Open every building you'll need**, once each, so its `.db` lands in the permanent offline cache.
    For the Viewer, also trigger **"make available offline"** to force-cache the full app shell.
-3. **Open the ERP** (`erp/erp.html` or `idempiere.html`) once, so the Application Dictionary / seed data
+3. **Open the ERP** (`erp/idempiere.html`) once, so the Application Dictionary / seed data
    downloads and caches.
 4. **Bookmark the app pages directly** — the Viewer and ERP URLs, not the front-door landing page (see
    the warning at the top). These pages carry their own offline logic and resume where you left off.

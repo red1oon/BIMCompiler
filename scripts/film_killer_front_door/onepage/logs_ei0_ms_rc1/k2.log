@@ -1,0 +1,6 @@
+§K2 OK   beat=m1 return=31.58 voice_start=32.22 ass_start=32.22 | voice-only track in typing window -180.0 dB vs in voice -16.1 dB (gap 163.9) | mixed in typing: peak -6.4 dBFS rms -31.2 dB
+§K2 OK   beat=m2 return=59.33 voice_start=59.97 ass_start=59.97 | voice-only track in typing window -180.0 dB vs in voice -15.9 dB (gap 164.1) | mixed in typing: peak -6.4 dBFS rms -31.0 dB
+§K2 OK   beat=m3 return=71.21 voice_start=71.84 ass_start=71.84 | voice-only track in typing window -180.0 dB vs in voice -16.2 dB (gap 163.8) | mixed in typing: peak -6.5 dBFS rms -32.8 dB
+§K2 OK   beat=m4 return=90.29 voice_start=90.92 ass_start=90.92 | voice-only track in typing window -180.0 dB vs in voice -16.3 dB (gap 163.7) | mixed in typing: peak -6.3 dBFS rms -32.9 dB
+§K2_LEVEL keys (mixed, typing windows) mean rms -32.0 dB, mean peak -6.4 dBFS; voice mean rms -16.1 dB -> keys are 15.8 dB under the voice rms
+§K2_VERDICT PASS beats=4 bad=0 audible=True

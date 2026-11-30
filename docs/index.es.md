@@ -67,7 +67,7 @@ Construido sobre las convenciones del ERP [iDempiere](https://idempiere.org/) y 
 
     iDempiere real en el navegador: punto de venta, estados financieros, todo el Diccionario de Aplicación desde SQLite. Sin Java, sin servidor, sin instalación.
 
-    [:octicons-arrow-right-24: Guía de Kernel-ERP](ERPUserGuide.md) · [Caja y cocina (gemelo de uniCenta)](TillUserGuide.md) · [Todas las vistas](ERPUserGuide.md#other-views-of-the-same-log-the-lens-family) · [Abrir](https://red1oon.github.io/bim-ootb/erp/erp.html)
+    [:octicons-arrow-right-24: Guía de Kernel-ERP](ERPUserGuide.md) · [Caja y cocina (gemelo de uniCenta)](TillUserGuide.md) · [Todas las vistas](ERPUserGuide.md#other-views-of-the-same-log-the-lens-family) · [Abrir](https://red1oon.github.io/bim-ootb/erp/idempiere.html)
 
 </div>
 

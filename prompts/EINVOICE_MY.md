@@ -275,3 +275,26 @@ was restored locally from gh-pages so the publish stayed a superset - it was unt
 **Fixed while recording (the film script, not the product):** the org's tax number read back from the raw db instead of the tip; the ask dialog is position:fixed (offsetParent null) so it
 was never answered; the menu leaf's text starts with its icon glyph; my own strip words "first" (novelty list) and one strip 12 px too tall (worded shorter, font kept).
 **Open, for the owner:** the user guides (ERPUserGuide §1, USER_GUIDE.* in 8 languages) still link `erp/erp.html` as the ERP front door, while the landing now opens idempiere.html (bim-ootb #3575).
+
+## §8 PROPOSAL (2026-12-01, NOT agreed yet) — e-invoice flows from the invoice's Complete (owner's UX question)
+Owner, verbatim: *"User experience question: So E-Invoice is separate menu item? Doesn't it flow from a Invioce complete action?"*
+Today (E1) the e-invoice is ONLY a separate window (the register); nothing happens on Complete. Proposed for E2 (the iDempiere way, AD-LAYER LAW, no host code):
+1. **On Complete of a sales invoice:** the plugin registers an after-Complete model validator (legacy `ModelValidator.docValidate` TIMING_AFTER_COMPLETE; here `ctx.modelval.registerValidator`
+   on C_Invoice) that CLASSES the sale (§3): buyer with a TaxID -> an individual LHDN_EInvoice row, status Prepared; no TaxID -> queued for the month's consolidated e-invoice; above RM10,000 or
+   a Table 3.6 activity -> flagged (relaxation said). It gates nothing and posts nothing (A-4 seam: an observer after commit).
+2. **On the Invoice window:** an **e-Invoice** tab (dictionary rows, as BIM Document adds its tab to the Project window) showing that invoice's e-invoice row: status, UUID, link, cancel window.
+3. **The separate window stays** as the register and the monthly "Make this month's files" step (E2/E3b).
+**AGREED 2026-12-01.** Owner, verbatim: *"Yes as long the plugin can kick in well as an EventValidate intercept as my understanding how legacy does it."*
+Mechanism, the legacy one: iDempiere's event handler on the document's after-Complete topic (`IEventTopics.DOC_AFTER_COMPLETE`, the successor of `ModelValidator.docValidate`
+TIMING_AFTER_COMPLETE; read the local source before E2's spec cites a line). Here: the plugin's `ctx.modelval` subscription (plugin_registry.js `subscribeScoped(topic, table, ...)`, removed
+on Stop), on C_Invoice, observing after commit - it never gates the Complete. E2's spec section starts from this. Also from the owner's questions the same day: the RECEIVING drop already lands
+in the Invoice window as before (§48.3); only its LHDN details (UUID, link) move from the attachment note onto the e-Invoice tab when that tab exists.
+### 7.4 RESULT 2026-12-01 — CH 0 MALAY rc1 (`~/Videos/Integrasi_E-Invois_Malaysia_CH0_MS_rc1.mp4`, 141.6 s, 3,399 frames; NEVER pushed)
+Owner: *"Seen the film. Do a Malay version. Make a closing statement in own card, 'Masih dalam pecubaan. Penguji dipelawa. Sila hubungi <my email>' Credentials card should have my email at the license part"*.
+`FILM=ei0 FILM_LANG=ms`: the ERP recorded LIVE in Malay (`?lang=ms_MY`: the ERP's own machine translation; the menu reads "Penawaran-ke-Invoice"; the drop note, the plugin console and the plugin's own
+column names stay English - the product has no Malay for them yet), voice Edge ms-MY (Yasmin / Osman), numbers spelled in Malay from the facts, LHDN's own word "e-Invois".
+New: the **invite** card ("Masih dalam percubaan. Penguji dipelawa. Sila hubungi red1org@gmail.com"; "pecubaan" -> "percubaan"), and the owner's email in the LICENCE block of the last card
+(house rule now: FILM_NARRATION.md). Checks (logs `logs_ei0_ms_rc1/`): FACTS 23/23 · GUARD voice 22/0, cards 239/0 · WIN 8/0 · TOP 8/0 · Z 6/0 · T · K2 (keys 15.8 dB under the voice) · FILM 10 beats ·
+fit 8/8 DETAIL · VOICE_ERP text + subtitles PASS · the English-only ASR pronunciation check says N/A for ms (not judged, not PASS). Translated by the build session, not native-reviewed (said on the card).
+Same day: the guides reviewed to the new front door (ERPUserGuide quick start + map + lens row, USER_GUIDE and index in 7 languages, OFFLINE_INSTALL_GUIDE): the ERP icon opens idempiere.html;
+erp.html / Glass / Gravity named as archived prototypes (bim-ootb #3575).

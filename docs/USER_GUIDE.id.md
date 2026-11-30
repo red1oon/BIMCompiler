@@ -54,7 +54,7 @@ Baru bergabung belakangan ini? Lihat **[Yang Baru](WhatsNew.md)** untuk catatan 
 
     iDempiere asli di dalam browser — POS, laporan keuangan, seluruh Application Dictionary dari SQLite. Tanpa Java, tanpa server, tanpa instalasi.
 
-    _Pintu depan → ikon **ERP** (di atas)_ · [Buka](https://red1oon.github.io/bim-ootb/erp/erp.html) · [Panduan](ERPUserGuide.md) · [Kasir & Dapur (POS, kembaran uniCenta)](TillUserGuide.md) · [Lensa lainnya](ERPUserGuide.md#other-views-of-the-same-log-the-lens-family) · [Migrasi dari Odoo / Business Central](MigrationGuide.md) · [Baris perintah (Fast Script)](FastScriptGuide.md) · [Teams overlay](TeamsOverlayGuide.md)
+    _Pintu depan → ikon **ERP** (di atas)_ · [Buka](https://red1oon.github.io/bim-ootb/erp/idempiere.html) · [Panduan](ERPUserGuide.md) · [Kasir & Dapur (POS, kembaran uniCenta)](TillUserGuide.md) · [Lensa lainnya](ERPUserGuide.md#other-views-of-the-same-log-the-lens-family) · [Migrasi dari Odoo / Business Central](MigrationGuide.md) · [Baris perintah (Fast Script)](FastScriptGuide.md) · [Teams overlay](TeamsOverlayGuide.md)
 
 </div>
 
@@ -72,7 +72,6 @@ pekerjaan kecil tetap kecil. Kasir, misalnya, tidak pernah memuat penampil 3D.
 | Pintu depan | [red1oon.github.io/bim-ootb](https://red1oon.github.io/bim-ootb/) | sekitar 0.1 MB |
 | BIM Viewer | […/viewer/viewer.html](https://red1oon.github.io/bim-ootb/viewer/viewer.html) | sekitar 3 MB, ditambah gedung yang Anda buka |
 | DAGeVu Modeller | […/modeller/modeller.html](https://red1oon.github.io/bim-ootb/modeller/modeller.html) | sekitar 1.3 MB |
-| Halaman awal ERP (gelembung) | […/erp/erp.html](https://red1oon.github.io/bim-ootb/erp/erp.html) | sekitar 0.1 MB |
 | Formulir ERP (tampilan iDempiere) | […/erp/idempiere.html](https://red1oon.github.io/bim-ootb/erp/idempiere.html) | sekitar 1.4 MB, ditambah sekitar 7 MB untuk database ERP |
 | Kasir · Layar dapur | […/erp/till.html](https://red1oon.github.io/bim-ootb/erp/till.html) · […/erp/kitchen.html](https://red1oon.github.io/bim-ootb/erp/kitchen.html) | sekitar 0.1 MB · di bawah 0.1 MB |
 

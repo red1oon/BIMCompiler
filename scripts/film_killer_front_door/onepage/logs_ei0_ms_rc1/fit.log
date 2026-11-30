@@ -1,0 +1,13 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT r0 cue=4.30 room=23.94 dur=23.04 -> DETAIL slack=+0.90 detailDur=23.04 words=48
+§NARR_TONE r0#0 F WH own=-5.5st rose=0st endDelta=-5.5st want=any OK "Siapa yang perlu mengeluarkan e-Invois?"
+§NARR_FIT m1 cue=32.22 room=23.77 dur=22.90 -> DETAIL slack=+0.87 detailDur=22.90 words=45
+§NARR_FIT m2 cue=59.97 room=5.77 dur=4.90 -> DETAIL slack=+0.87 detailDur=4.90 words=11
+§NARR_FIT m3 cue=71.84 room=12.82 dur=11.92 -> DETAIL slack=+0.90 detailDur=11.92 words=21
+§NARR_TONE m3#0 F WH own=-3.2st rose=0st endDelta=-3.2st want=any OK "Bagaimana dengan jualan saya sendiri?"
+§NARR_FIT m4 cue=90.92 room=11.99 dur=11.10 -> DETAIL slack=+0.89 detailDur=11.10 words=22
+§NARR_FIT part2 cue=103.51 room=15.86 dur=14.97 -> DETAIL slack=+0.89 detailDur=14.97 words=26
+§NARR_FIT close cue=119.97 room=7.36 dur=6.45 -> DETAIL slack=+0.91 detailDur=6.45 words=12
+§NARR_FIT invite cue=127.92 room=4.41 dur=3.52 -> DETAIL slack=+0.89 detailDur=3.52 words=5

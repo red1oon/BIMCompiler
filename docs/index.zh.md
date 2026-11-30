@@ -67,7 +67,7 @@ lang: zh-CN
 
     浏览器里的真正 iDempiere——POS、财务报表，以及来自 SQLite 的完整应用字典。没有 Java，没有服务器，无需安装。
 
-    [:octicons-arrow-right-24: Kernel-ERP 指南](ERPUserGuide.md) · [收银台与厨房（uniCenta 孪生）](TillUserGuide.md) · [所有视角](ERPUserGuide.md#other-views-of-the-same-log-the-lens-family) · [打开](https://red1oon.github.io/bim-ootb/erp/erp.html)
+    [:octicons-arrow-right-24: Kernel-ERP 指南](ERPUserGuide.md) · [收银台与厨房（uniCenta 孪生）](TillUserGuide.md) · [所有视角](ERPUserGuide.md#other-views-of-the-same-log-the-lens-family) · [打开](https://red1oon.github.io/bim-ootb/erp/idempiere.html)
 
 </div>
 

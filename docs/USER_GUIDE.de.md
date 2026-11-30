@@ -54,7 +54,7 @@ Neu dabei? In **[Neuigkeiten](WhatsNew.md)** finden Sie ein laufendes Protokoll 
 
     Echtes iDempiere im Browser — POS, Finanzberichte, das vollständige Application Dictionary aus SQLite. Kein Java, kein Server, keine Installation.
 
-    _Eingangstür → das Symbol **ERP** (oben)_ · [Öffnen](https://red1oon.github.io/bim-ootb/erp/erp.html) · [Handbuch](ERPUserGuide.md) · [Kasse & Küche (POS, uniCenta-Zwilling)](TillUserGuide.md) · [Weitere Linsen](ERPUserGuide.md#other-views-of-the-same-log-the-lens-family) · [Von Odoo / Business Central migrieren](MigrationGuide.md) · [Kommandozeile (Fast Script)](FastScriptGuide.md) · [Team-Overlay](TeamsOverlayGuide.md)
+    _Eingangstür → das Symbol **ERP** (oben)_ · [Öffnen](https://red1oon.github.io/bim-ootb/erp/idempiere.html) · [Handbuch](ERPUserGuide.md) · [Kasse & Küche (POS, uniCenta-Zwilling)](TillUserGuide.md) · [Weitere Linsen](ERPUserGuide.md#other-views-of-the-same-log-the-lens-family) · [Von Odoo / Business Central migrieren](MigrationGuide.md) · [Kommandozeile (Fast Script)](FastScriptGuide.md) · [Team-Overlay](TeamsOverlayGuide.md)
 
 </div>
 
@@ -72,7 +72,6 @@ kleine Aufgabe klein bleibt. Die Kasse lädt zum Beispiel nie den 3D-Viewer.
 | Eingangstür | [red1oon.github.io/bim-ootb](https://red1oon.github.io/bim-ootb/) | etwa 0.1 MB |
 | BIM Viewer | […/viewer/viewer.html](https://red1oon.github.io/bim-ootb/viewer/viewer.html) | etwa 3 MB, plus das Gebäude, das Sie öffnen |
 | DAGeVu Modeller | […/modeller/modeller.html](https://red1oon.github.io/bim-ootb/modeller/modeller.html) | etwa 1.3 MB |
-| ERP-Startseite (Blasen) | […/erp/erp.html](https://red1oon.github.io/bim-ootb/erp/erp.html) | etwa 0.1 MB |
 | ERP-Formulare (der iDempiere-Look) | […/erp/idempiere.html](https://red1oon.github.io/bim-ootb/erp/idempiere.html) | etwa 1.4 MB, plus etwa 7 MB für die Datenbank des ERP |
 | Kasse · Küchenbildschirm | […/erp/till.html](https://red1oon.github.io/bim-ootb/erp/till.html) · […/erp/kitchen.html](https://red1oon.github.io/bim-ootb/erp/kitchen.html) | etwa 0.1 MB · unter 0.1 MB |
 

@@ -1,0 +1,15 @@
+§PRIOR_TABLE film=ei0 rows=4 E-invoices from the books=[SQL, AutoCount, QNE, Bukku, Qashier (Malaysian packages, mostly paid)] | Received e-invoices read in=[QNE (pulls received e-invoices)] | Issue locally, report later=[CAF, SII (Chile: authorised number ranges)] | A plugin as data=[2Pack, iDempiere (legacy iDempiere plugins)]
+§PRIOR_TABLE film=ei0 lang=ms rows=4
+§CARD beat=cover stills=1 overflow_px=0 (full card)
+§CARD beat=r0 stills=1 overflow_px=0 (full card)
+§CARD beat=m1 stills=63 overflow_px=0 page_picture=1920x610 typed=59
+§CARD beat=m2 stills=62 overflow_px=0 page_picture=1920x610 typed=59
+§CARD beat=m3 stills=70 overflow_px=0 page_picture=1920x618 typed=59+5
+§CARD beat=m4 stills=74 overflow_px=0 page_picture=1920x610 typed=48+20
+§CARD beat=part2 stills=1 overflow_px=0 (full card)
+§CARD beat=close stills=1 overflow_px=0 (full card)
+§CARD beat=invite stills=1 overflow_px=0 (full card)
+§CARD beat=prior stills=1 overflow_px=0 (full card)
+§T font sizes per class over every still: .cmd=27px .ans=27px .dim=27px .ok=27px .no=27px ; rows cut (overflow_px>0): 0
+§T_VERDICT PASS (the strip uses ONE font size for all its text in every still of the film, never shrunk per beat; no row is cut; there is no terminal emulator here: lines wrap by the page layout)
+§CARDS_DONE beats=10 stills=275 too_tall=0 key_stills=250 return_stills=6
