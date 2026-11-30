@@ -3236,3 +3236,11 @@ from its source file; **SheetJS has NO licence file in the tree** (the README sa
 `killed=11/11` (R8 re-stated when QR landed: the concept list says what QR is not proven on). Found: puppeteer `setOfflineMode` does NOT cut a service
 worker's fetches - an "offline" check can pass with nothing precached; W-README cuts the server instead; `witness_pdf_history_page.js`'s offline claim may be
 blind the same way (not changed - open).
+
+### 30.5 Prior art for "totals follow" (owner 2026-11-30: "Even recompute, i see no mention of any prior art"; a FIRST look, one search - not the full search)
+**Exists:** recalculated totals in a PDF are old and common in FILLABLE FORMS - Acrobat's form-field calculations ("value is the sum of", custom scripts,
+the calculation order), PDF Studio (Qoppa) form-field calculations, WPS's PDF tools - each only where the form's AUTHOR set the fields and their formulas.
+The usual advice for a static (non-form) PDF is to rebuild it as a form, or recompute in a spreadsheet and export again. **Not found in that search:** a tool
+that INFERS the formulas from a plain printed table (no form fields) and makes the totals follow an edit in the same PDF. **Not yet searched:** the research
+literature on inferring spreadsheet formulas / table semantics. So: no novelty claim; describe it as "totals follow, as in Excel, on a plain PDF".
+Sources: Adobe Community threads on Acrobat calculated fields; qoppa.com PDF Studio guide "Form Field Calculations"; wps.com PDF troubleshooting pages on form calculations.
