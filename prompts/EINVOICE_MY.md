@@ -12,10 +12,7 @@
 **State:** E0 study DONE (this file, §0-§3). Built so far: the RECEIVING side only (SHEET_FRONT_DOOR §48.3/§48.4: a MyInvois XML / JSON / Get Document file dropped
 on the ERP becomes a draft supplier invoice; LIVE 2026-11-30: W-MYINVOIS PASS judged=18 on red1oon.github.io/bim-ootb). **Next = E1** (§4), then E2 ... in order. One bounded slice per session/agent; each slice's
 detailed spec section is appended here BEFORE its code; results under it.
-**⛔ BLOCKED (one owner fact):** the MyInvois Portal's Batch Upload Excel TEMPLATE (portal: Drafts → Batch Upload → download template; HASiL's "MyInvois Portal
-User Guide, Chapter 13 - Batch Upload"). It sits behind a MyTax login, and no official public copy of its columns was found (2026-11-30). Owner: download it once
-from your own MyInvois account and put it at `~/Projects/einvoice/lhdn_batch_template.xlsx` (local; whether it may be committed depends on its terms). E3b waits on it;
-E1, E2, E3a, E4 do not.
+**Nothing blocked.** The batch-upload template was FOUND without a login (2026-11-30, §0.6): LHDN's portal serves it publicly; E3b can be built.
 **Read first:** §0 (what LHDN actually requires, cited), §1 (the shape), §2 (modules and loading), §4 (the slices).
 
 ## §0 What LHDN requires — read from LHDN's OWN documents (2026-11-30)
@@ -73,6 +70,38 @@ LHDN's capacity goes into product text.
 **The POS answer:** yes, and with NO till code. The till already DEPOSITS its tickets (`I_Order` / `I_Payment`), head office imports them into the books (prompts/
 POS_PLUGIN_LOCAL_FIRST.md); the plugin reads the month's completed sales from the BOOKS. A receipt is a receipt whether it came from the till or the window.
 
+### 0.6 The portal's Batch Upload template - FOUND (2026-11-30, owner: "Can't you find the excel template elsewhere?")
+**Where:** the MyInvois Portal is a browser app; its public bundle (`myinvois.hasil.gov.my/static/js/main.937d25bf.js`, read 2026-11-30) names the download as
+`/assets/docs/BatchSubmission-v2.xlsx`. Served WITHOUT a login by both `https://myinvois.hasil.gov.my/assets/docs/BatchSubmission-v2.xlsx` and the preprod host -
+the same bytes, 216,249 bytes, sha256 `4721bfe4ac449ae8369de7f3b14c34cd65ed037130b37abeaee3ee1b430d8ea6`. (Third-party blogs still name `-v1`.) No licence is stated:
+NOT committed; kept at `~/Projects/einvoice/lhdn_batch_template.xlsx`; the witness re-downloads by URL + sha256 (a manifest, as the SDK samples). The writer
+GENERATES its own file from the column facts below - no LHDN bytes are copied. A new LHDN template = a new sha256 = the witness says so before anything is written.
+**Official rules for it (MyInvois Portal FAQ, updated 9 March 2026, hasil.gov.my/media/ccwb1hnj/myinvois-portal-faqs.pdf):** Q23 the template is downloaded from
+the batch upload pop-up; Q24 the file may be renamed; **Q25 at most 100 documents and 25 MB per file**; Q26 at most 1,000 draft documents per taxpayer at a time;
+Q27 errors come back as an "Upload Result" to correct and re-upload; Q28 delete coloured empty rows (else "invalid or corrupt"); **Q29 Batch Upload times are UTC**
+(the portal shows UTC+8); **Q30 four mandatory sheets: Documents, DocumentLineItems, LineItemsTaxes, DocumentTotalTax** (TotalNetAmount optional but advised);
+Q31 accepted documents become DRAFTS, rejected ones are corrected and re-uploaded; Q32 drafts may be edited before submitting; for a consolidated e-invoice: Buyer
+TIN "EI00000000010", buyer "General Public" / "NA", classification "004".
+**The file itself (read with the ERP's own SheetJS, as data):** 11 visible sheets - Documents, ReferenceNumberCustomsForms, DocumentReferences (CN / DN / RN only),
+DocumentLineItems, LineItemsAddClassifications, LineItemsTaxes, LineItemsDiscounts, LineItemsCharges, DocumentTotalTax, DocumentDiscounts, DocumentCharges - and 10
+HIDDEN code sheets (PaymentModes, DocumentTypeVersion, CurrencyCodes, DocumentTypes, MSICSubCategoryCodes 1,176 rows, CountryCodes, TaxTypes, StateCodes,
+ClassificationCodes, UnitTypes). Each data sheet: row 1 Mandatory / Optional, row 2 length / type, row 3 LHDN's comment (the rule), **row 4 the column names**, row 5 a sample
+("Do not edit nor delete"); data starts at row 6. Rows 4, the four mandatory sheets:
+- **Documents** (74 columns, keyed by `eInvoiceNumber`, unique in the file): eInvoiceTypeCode, eInvoiceVersion, IssuanceDateTime (`yyyy-MM-ddThh:mm:ssZ`, UTC),
+  CurrencyCode, CurrencyExchangeRate, Supplier.{TIN, Name, IDType (NRIC / BRN / PASSPORT / ARMY), IDNo, SST.No, TTX.No, Email, MSIC.Code, BusinessActivityDescription,
+  Address.AddressLine0-2, Address.PostalZone, Address.CityName, Address.State, Address.CountryCode, ContactNumber}, Buyer.{the same less MSIC / activity},
+  TotalExcludingTax, TotalIncludingTax, TotalPayableAmount, TotalNetAmount, TotalDiscountValue, TotalChargeAmount, TotalRoundingAmount, TotalTaxAmount,
+  FrequencyBilling, BillingPeriod.StartDate / EndDate, PaymentMode, SupplierBankAccountNumber, PaymentTerms, PrePayment{Amount, Date, Time, ReferenceNumber},
+  BillReferenceNumber, ShippingRecipient{Name, Address.*, TIN, RegistrationNumber.Type / .Number}, Incoterms, FreeTradeAgreement, AuthorisationNumberCertifiedExporter,
+  ReferenceNumberCustomsFormNo2, DetailsOtherCharges.{eInvoiceNumber, Amount, Description}.
+- **DocumentLineItems**: eInvoiceNumber, ID (unique per document), Classification, DescriptionProductService, UnitPrice, Quantity, UnitOfMeasurement, Subtotal,
+  TotalTaxAmount, TotalExcludingTax, ProductTariffCode, CountryofOrigin.
+- **LineItemsTaxes** (one row per tax type per line): eInvoiceNumber, LineItem.ID, TaxType, **TaxRate (a FRACTION: LHDN's own sample writes 0.1 for 10 %, tax 95 on
+  950)**, TaxAmount (0 for type 06; for E = the amount exempted), PerUnitAmount, BaseUnitMeasure, DetailsTaxExemption (required when type E), TaxableAmount.
+- **DocumentTotalTax** (one row per tax type): eInvoiceNumber, TaxType, TotalTaxableAmount, TotalTaxAmount, DetailsTaxExemption.
+The hidden code sheets are a second, LHDN-issued copy of the SDK code tables: `lhdn_codes.json` (L3) is checked against them by the witness, and a difference is
+reported, never resolved by guessing.
+
 ## §1 The shape: what the user does, start to end
 1. **Every day, nothing new.** Sales are made as today: invoices in the ERP window, tickets on the till, a printed or emailed supplier PDF dropped on the ERP
    (SHEET_FRONT_DOOR §34 / §40 / §48.3).
@@ -100,8 +129,8 @@ Another country later = another pack beside `my/` (e.g. Peppol `sg/`), L1-L2 unc
 the PDF page core gain **no line**: W-CORE-PURE stays PASS and a witness counts the bytes each layer brings.
 ### 2.2 Scale
 - A month is read **by period, in pages** (SQL `LIMIT/OFFSET` over `C_Invoice` by DateInvoiced), never the whole history; consolidation streams chain by chain.
-- Output is split by LHDN's own limits (S §3.6.4: 100 documents / 5 MB / 300 KB each) and the batch Excel's (100 documents / 25 MB per third-party guides -
-  to confirm from the template, ⛔). Each file is built and released before the next (no second copy of a month in memory).
+- Output is split by LHDN's own limits (S §3.6.4: 100 documents / 5 MB / 300 KB each) and the batch Excel's (100 documents / 25 MB per file, 1,000 drafts
+  per taxpayer at a time - MyInvois Portal FAQ Q25-Q26, §0.6). Each file is built and released before the next (no second copy of a month in memory).
 - Work is **idempotent**: a source document belongs to at most ONE e-invoice (a unique index on the link table, §3); pressing "Make" twice adds only what is new.
 - Every heavy pass ends with a `§EINV-COST docs= files= bytes= ms= heapMB=` line (CLAUDE.md PERF BUDGET).
 - Phones: the panel and the month run on a phone (no Excel app needed to WRITE the file - SheetJS, already lazy in `erp/`); measured, not assumed.
@@ -130,18 +159,18 @@ A sale whose buyer gets an individual e-invoice but has no TIN in the books -> l
 | E1 | **The plugin shell**: `einvoice_my.mjs` installs / starts / stops / removes through `plugin_registry.js`; its dictionary makes the two tables + the window; the panel entry appears only for an org in MY; uninstall removes them; nothing is fetched before the panel opens | modular, lazy, legacy-shaped | W-EINV-SHELL (bytes per layer; core pure; install as SysAdmin only) |
 | E2 | **The month**: from the books (demo books + till deposits imported) a period's sales classed individual / consolidated / blocked; receipt chains per S §3.6.3(b); split by S §3.6.4; idempotent; the panel's counts | the rules from data, scale | W-EINV-MONTH (counts = an independent SQL count; a chain break; a 101st document; RM10,000.01; relaxation on/off; twice = no duplicate) |
 | E3a | **The writer, UBL 2.1 XML + JSON** per the SDK: each prepared e-invoice written, and READ BACK by the ONE reader (L0) equal on every field; the made file passes the SDK's own sample shape (the 44 samples' field set) | round trip, one reader | W-EINV-WRITE (write → read = data; mutants: a line dropped, the tax type, the TIN) |
-| E3b | **The portal's batch Excel** (⛔ the template) written from the same prepared e-invoices; column for column against the template | the free DIY route | W-EINV-BATCH |
+| E3b | **The portal's batch Excel** (format §0.6) written from the same prepared e-invoices; column for column against the template | the free DIY route | W-EINV-BATCH |
 | E4 | **The return**: validated files dropped -> matched to `LHDN_EInvoice` by number + issuer TIN; UUID / long id / time / link stored; 72 h window; a Cancelled / Rejected / Invalid answer recorded, never silently; an unknown document said so | the loop closes | W-EINV-RETURN (builds on W-MYINVOIS) |
 | E5 | **The QR**: a Valid e-invoice prints with its QR + UUID (report engine) and the PDF page stamps it on the user's own PDF (L4, `erp/qrcode.min.js`); our own QR reader (`pdf/code_scan.js`) reads it back = the link | the printed proof | W-EINV-QR |
 | E6 | **The PDF door into the month**: a sale made from a printed / scanned PDF (SHEET_FRONT_DOOR §34, marks) lands in the books and in the month like any other | "from your printed invoice" | W-EINV-MONTH case |
 | E7 | **API concept**: the settings panel (Mock default, the user's own sandbox, Production disabled) + the local mock + fetch-by-UUID (SHEET_FRONT_DOOR §48 slice B, §48.2 - specs there are the source) | concept only, 0 requests leave 127.0.0.1 in Mock | W-MYINVOIS-MOCK, W-MYINVOIS-SETTINGS |
 | E8 | **The user guide** (docs page, `scripts/safe_gh_deploy.sh` only): who must issue (§0.1, cited), the monthly loop §1 with screenshots taken by the guide pipeline, limits, what we do not claim | — | the guide witness (links, images exist) |
 | E9 | **FILM 6 "Malaysian E-Invoice Simplest App"** (prompts/FILM_KILLER_FRONT_DOOR.md pipeline; split screen + real key sounds; never pushed, scripts only): a month of receipts -> one file -> the portal shown as the user's step (no real login filmed) -> the validated file dropped back -> a QR on the invoice | — | the film checks (INK, BANNER, ...) |
-Order of value: E1 → E2 → E3a → E4 → E5 → (E3b when the template arrives) → E6 → E8 → E9; E7 only when asked.
+Order of value: E1 → E2 → E3a → E3b → E4 → E5 → E6 → E8 → E9; E7 only when asked.
 **Agents:** one Sonnet builder per slice at most (owner: cut token-wasting agents), own `/tmp/wt-*` worktree, DRAFT PR; the coordinator re-runs its witness local + live.
 
-## §5 Open questions (none blocks E1-E4)
-- ⛔ the batch template (top). - Table 3.6 by MSIC: LHDN gives activities in words; the org's MSIC code (in the e-invoice, G Appendix 1) is the only data hook - the
+## §5 Open questions (none blocks E1-E5)
+- Table 3.6 by MSIC: LHDN gives activities in words; the org's MSIC code (in the e-invoice, G Appendix 1) is the only data hook - the
 mapping words -> MSIC is a list to EXTRACT from LHDN's MSIC catalogue (SDK codes/msic-codes), not to invent; until then the org carries a flag. - Self-billed
 (S §8: foreign suppliers, agents ...) is not in E1-E9; a later slice. - Whether the portal's validated download is the same document as the API's Get Document
 (the §48.3 reader takes both) - to check on the first real file.
