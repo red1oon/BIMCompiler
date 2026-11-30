@@ -368,3 +368,31 @@ record breaks this decision.
 **Asked the same day (bigger firms, "issue first, reconcile later from the SQLite DB"):** recorded as a candidate, not decided. Facts that bound it: above RM5m there is no relaxation - each sale is
 issued immediately (G §2.3.2); the portal batch takes at most 100 documents per file and 1,000 drafts at a time (FAQ Q25-Q26), so high volume needs the API transport (E7, disabled until a
 sponsor); the reconcile against the other ERP is a matching report not built yet.
+
+## §10 E2b SPEC — the e-Invoice tab on the Invoice window, and list values shown by name (2026-12-01, written before code; Witnesses W-EINV-MONTH M11, W-REFRESOLVE-OWN, W-EINV-SHELL-LIVE L5)
+From §8.2 (AGREED) and the open item of §9.3 (the register's Status column shows `PR`, not "Prepared").
+### 10.1 Parts
+1. **The tab (dictionary rows only, AD-LAYER LAW).** The bundle adds a tab **e-Invoice** to the window **Invoice (Customer)** (AD_Window 167, after Allocation: SeqNo 55, TabLevel 1, table
+   LHDN_EInvoice, read-only, no insert), band id 9547003, its fields = the register tab's LHDN_EInvoice fields (same columns, same grid flags; field band 9547401+). The link is a WhereClause,
+   the mechanism legacy itself ships for a tab whose table has no column pointing at the parent - the Business Partner window's "Partner Invoices" (AD_Tab 553, `C_Invoice.C_BPartner_ID=@C_BPartner_ID@`,
+   TabLevel 1, no AD_Column_ID): `LHDN_EInvoice.LHDN_EInvoice_ID IN (SELECT s.LHDN_EInvoice_ID FROM LHDN_EInvoiceSource s WHERE s.AD_Table_ID=318 AND s.Record_ID=@C_Invoice_ID@)`. Legacy evaluates it as
+   GridTab.query :671-734 + GridTable :415-440 (`@ctx@` from the parent row; unresolved -> `1=2`) - our port `erp/ad_gridtab.js query`. An invoice in an individual e-invoice shows that row; a sale in a
+   consolidated month shows the month's consolidated e-invoice (the one it is in); an unfiled invoice shows none. Opening the Invoice window already wakes the bundle (idempiere.html `_windowTriggers`:
+   every tab's table is a trigger), so the tables exist before the tab queries - no host line. Stop removes the tab with the rest of the dictionary.
+2. **List values by name - a GENERIC defect, fixed in the generic layer.** Cause (read, `erp/idempiere.html fmt` :3531-3541 -> `erp/ad_data.js resolveFK` :409 -> `_colRefMeta` :331): a grid cell's label is
+   looked up by COLUMN NAME across every AD_Column of that name, not by the field's own column. `Status` also exists on AD_MigrationScript (List 53239) and MP_OT_Task (List 53407); that list wins, `PR` is not
+   in it, the raw code shows. `DocKind` is unique, so it worked. Legacy resolves each cell through ITS OWN GridField's lookup (GridFieldVO AD_Reference_ID / AD_Reference_Value_ID, the AD_Field override
+   winning; MLookupFactory.getLookup_List). Fix: `resolveFK(db, columnName, value, own)` takes the field's own `{ refId, valId }` (already on every field: ad_parser getFields `referenceId` /
+   `referenceValueId`, the AD_Field override applied); when own is a List / Table / Search with a value, or a TableDir, ONLY that reference resolves the label (a value not in the own list shows raw, as legacy -
+   never another table's label); without `own`, today's by-name lookup is unchanged (the callers that pass no field). The grid `fmt` passes it. The cache key carries the own reference.
+3. **NOT in E2b** (said): a DisplayLogic hiding the tab for an org outside Malaysia (the country is not in the window context; the tab simply shows no row); the purchase side (Invoice (Vendor)): the
+   received e-invoice's UUID / link still live in the drop's attachment note (§48.3) until E4 writes received e-invoices into LHDN_EInvoice; zoom from the tab to the register.
+### 10.2 Claims (each names its issue; INCONCLUSIVE when nothing judged)
+- **M11 TAB** (W-EINV-MONTH, Node, the real `ad_gridtab.js` over the staged dictionary): the tab row is on window 167, level 1, read-only, no insert; `AdGridTab.open` + `query` with the parent row's
+  C_Invoice_ID return exactly the e-invoice that sale is in - M3's invoice -> its individual e-invoice; an M4 invoice -> the month's consolidated one; an unfiled invoice (M2's) -> 0 rows; no parent value
+  -> `1 = 2` (0 rows). Mutant: the WhereClause dropped -> every e-invoice shows for every invoice (M11 FAIL).
+- **W-REFRESOLVE-OWN** (`erp/tests/witness_refresolve_own.js`, Node, the real `ad_data.js` over ad_seed.db): DENOMINATOR = every active grid-displayed List field of an active tab in the dictionary (N from
+  the seed, plus the plugin's Status field). For each: its own list's first value resolves to the OWN list's name (X of N). Names the defect: the count of those fields whose by-name lookup (no `own`)
+  gives a different label or none must be > 0 on this seed (else the witness proves nothing - VACUOUS), and `Status = PR` on LHDN_EInvoice must give "Prepared". Mutant: `own` ignored -> X < N.
+- **L5** (W-EINV-SHELL-LIVE, the REAL page, after L4): the Invoice (Customer) window opened on L4's sale has an "e-Invoice" tab; switching to it (no Save) shows ONE row, CONS-2026-11-11, Status
+  "Prepared"; the register window's grid shows "Prepared", not `PR`; 0 page errors.
