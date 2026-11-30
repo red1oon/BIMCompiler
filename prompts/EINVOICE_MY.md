@@ -179,7 +179,8 @@ Order of value: E1 → E2 → E3a → E3b → E4 → E5 → E6 → E8 → E9; E7
 - Table 3.6 by MSIC: LHDN gives activities in words; the org's MSIC code (in the e-invoice, G Appendix 1) is the only data hook - the
 mapping words -> MSIC is a list to EXTRACT from LHDN's MSIC catalogue (SDK codes/msic-codes), not to invent; until then the org carries a flag. - Self-billed
 (S §8: foreign suppliers, agents ...) is not in E1-E9; a later slice. - Whether the portal's validated download is the same document as the API's Get Document
-(the §48.3 reader takes both) - to check on the first real file.
+(the §48.3 reader takes both) - to check on the first real file. - (E3a, §11.2 part 4) whether LHDN's API still accepts document version 1.0 (unsigned)
+or only 1.1+ (signed with the taxpayer's own certificate): E7's question, checked against LHDN's SDK when E7 is sponsored.
 
 ## §6 E1 SPEC — the plugin shell (2026-11-30, written before code; Witness W-EINV-SHELL, `erp/tests/witness_einv_shell.js`)
 Read before writing: `erp/plugin_registry.js` (lazy Start = dictionary staged, no code run; `need({window})` activates; uninstall = stop + drop from the store, NO
@@ -417,3 +418,71 @@ Regressions: GridTab contract 265 PASS / 17 INC; tip readers 6/6 mutants; gen-ti
 machine with the baselines); UDP4 330/330 + 62/62; plugin id bands 5/0; lifecycle 18/0. **Pre-existing, identical on origin/main (re-run there):** GridTab live GAP=4 (windows 205, 233, 297, 330:
 "header left without save decision", MD-1) and `poc_refresolve_live.js` 9/16 (a stale POC: form expectations + a script-order page error). sw v1170.
 **Next = E3a** (UBL 2.1 XML + LHDN JSON writer, byte-size splitting 300 KB / 5 MB) -> E3b (the portal's batch Excel, §0.6).
+
+## §11 E3a SPEC — the writer: each prepared e-invoice as LHDN's UBL 2.1 XML + JSON, read back by the ONE reader (2026-12-01, written before code; Witness W-EINV-WRITE, `erp/tests/witness_einv_write.js`)
+### 11.0 Facts read first (extract)
+- **LHDN's own shape** = the SDK samples on disk (`erp/tests/myinvois_sdk_manifest.json`, 44 files, sha256): `1.0-Invoice-Consolidated-Sample.xml` writes the month as ONE line per receipt range
+  ("Receipt 001 - 100"), InvoicedQuantity 1, CommodityClassification CLASS 004, buyer TIN EI00000000010, buyer BRN / SST / TTX "NA", address line "NA", phone / mail "NA"; SST / TTX of a seller
+  not registered = "NA"; a line's tax = its own TaxTotal/TaxSubtotal (TaxableAmount, TaxAmount, Percent, TaxCategory ID = the LHDN tax type, TaxScheme OTH); the header TaxTotal has one TaxSubtotal per
+  tax TYPE (no Percent). Version 1.1 samples add `UBLExtensions` + `Signature` (the taxpayer's own digital certificate); 1.0 samples carry none.
+- **LHDN's template** (§0.6, sha256 4721bfe4…, the hidden code sheets = LHDN-issued code tables): DocumentTypeVersion lists 1.0, 1.1, 1.2, 1.3 ("1.3" for the SVDP programme); TaxTypes 01 Sales Tax,
+  02 Service Tax, 03 Tourism Tax, 04 High-Value Goods Tax, 05 Sales Tax on Low Value Goods, 06 Not Applicable, E Exemption; StateCodes 00-17; ClassificationCodes 001-045; MSICSubCategoryCodes 1,176;
+  UnitTypes 2,163; CountryCodes 253; ID types 'NRIC', 'BRN', 'PASSPORT', 'ARMY' (Documents!Supplier.IDType comment). Mandatory per the template's row 1: supplier TIN, name, ID type + no., MSIC,
+  business activity, address line 0, city, state, country, contact number; SST no. "for SST-registrant", TTX no. "for TTX-registrant"; buyer the same less MSIC / activity; a line: classification,
+  description, unit price, subtotal, tax amount, total excluding tax (quantity and unit OPTIONAL); a line tax: type, rate where a rate applies (a FRACTION in the Excel: 0.1 = 10 %), amount (0 for 06),
+  exemption details when E, taxable amount (except 06).
+- **What the books hold** (ad_seed.db): AD_OrgInfo.TaxID / Phone / EMail / C_Location_ID; C_BPartner.TaxID; C_BPartner_Location.Phone / C_Location_ID; C_Location Address1-3, City, Postal, C_Country
+  (CountryCode, ISOCountryCodeAlpha3); C_Tax.Rate; C_InvoiceLine Line / QtyInvoiced / PriceActual / LineNetAmt / TaxAmt / IsDescription / C_Charge_ID / C_UOM_ID; C_UOM.X12DE355; C_InvoiceTax.
+  **Not held** (legacy look-alikes mean something else: DUNS, NAICS, M_Product.Classification, C_Tax.TaxIndicator): the seller's MSIC, business activity, ID type + no. (BRN), SST / TTX no.; the
+  buyer's ID type + no., SST no.; a location's LHDN state code (the demo books have NO Malaysian C_Region); a tax rate's LHDN tax type and exemption details; a product's LHDN classification.
+### 11.1 OWNER DECISION 2026-12-01 — where the user types those facts
+Asked: *"LHDN's e-invoice needs facts the books don't hold … Where should the user type them once?"* Owner chose **"New plugin fields (Recommended)"**: *"The plugin adds its own fields to existing
+windows: Organization (MSIC, activity, BRN, SST/TTX no.), Tax Rate (LHDN tax type), Product (LHDN classification, with an org default). Same way BIM Document adds fields to Project Task. Legacy fields keep
+their meaning; the writer refuses a document with a missing fact and names it."*
+### 11.2 Parts
+1. **The fields (dictionary rows + physical columns, the BIM Document pattern `bim_document.mjs ensureTaskDateColumns`: AD_Column IsSyncDatabase Y, `ALTER TABLE ADD COLUMN` when absent, at activation).**
+   Prefix `LHDN_` (never clashes with a core column). Organization Info (AD_OrgInfo, tab 170): LHDN_IDType (List), LHDN_IDNo, LHDN_MSIC, LHDN_BusinessActivity, LHDN_SSTNo, LHDN_TTXNo,
+   LHDN_StateCode (List), LHDN_Classification (List, the org's default for a line whose product has none, or a charge). Business Partner (C_BPartner, tab 220): LHDN_IDType, LHDN_IDNo, LHDN_SSTNo.
+   Location (C_BPartner_Location, tab 222): LHDN_StateCode. Tax Rate (C_Tax, tab 174): LHDN_TaxType (List), LHDN_TaxExemption (the "details of tax exemption" LHDN requires for type E). Product
+   (M_Product, tab 180): LHDN_Classification. The five tables join the bundle's trigger tables, so opening any of these windows wakes the bundle and makes the columns BEFORE the tab reads. Stop removes
+   the fields; the typed values stay (as the e-invoice rows do).
+2. **The code tables as DATA:** `erp/einvoice/my/lhdn_codes.json`, generated by `erp/einvoice/my/build_lhdn_codes.mjs <template.xlsx>` from LHDN's template (refused unless its sha256 is §0.6's), each list
+   with its source sheet. The bundle reads it (as it reads lhdn_rules.json) for its List references; MSIC / unit / country codes are checked by the writer, not offered as lists.
+   `lhdn_rules.json` gains `consolidatedBuyer` (name "General Public", ID / address / phone "NA") — FAQ Q32 (§0.6) is LHDN's guidance; the SDK sample's "Consolidated Buyers" is a sample's text.
+3. **Prepare (the ONE document model; E3b's Excel renders the SAME object):** `erp/einvoice/my/lhdn_doc.mjs prepare(q, einvId, ctx)` (`q` = the books' read, `ctx` = { rules, codes, now }) ->
+   `{ ok: true, doc }` or `{ ok: false, missing: [{ fact, where }] }` - EVERY missing mandatory fact named with the window and field to type it; nothing is guessed, nothing written.
+   Header: number = LHDN_EInvoice.DocumentNo, type 01, version **1.0**, issue date + time = `now` in UTC (the moment the document is made, "IssuanceDateTime ... UTC"), currency = C_Currency.ISO_Code
+   (a non-MYR document is refused in E3a: the exchange rate is "mandatory, where applicable" and E3a does not convert - said). Supplier: AD_Org.Name, AD_OrgInfo facts, its location (state = the
+   org's LHDN_StateCode; country = ISOCountryCodeAlpha3). Buyer, individual: the partner + the invoice's bill location (state = the location's LHDN_StateCode; outside Malaysia LHDN's code 17
+   "Not Applicable"), phone = the location's Phone. Buyer, consolidated: rules.consolidatedBuyer + rules.generalPublicTin.
+   Lines, individual: each C_InvoiceLine (IsDescription N): classification = the product's LHDN_Classification, else the org's; description = the product's / charge's name, else the line's
+   Description; quantity, unit price = PriceActual, subtotal = LineNetAmt; unit = C_UOM.X12DE355 only when it is in LHDN's unit list (optional - never mapped by guess); tax = the line's C_Tax:
+   type LHDN_TaxType, rate C_Tax.Rate, amount C_InvoiceLine.TaxAmt, taxable = LineNetAmt (0 for 06), exemption details for E. Lines, consolidated: the sources' receipt numbers in CONTINUOUS chains
+   (einv_month.chains, S §3.6.3(b)), ONE line per chain: "Receipt <first> - <last>" (one receipt: "Receipt <no>"), quantity 1, unit price = subtotal = the chain's sum of TotalLines, classification
+   rules.consolidatedClassification, tax rows = the chain's C_InvoiceTax grouped by (LHDN tax type, rate). Header tax = the lines' tax rows grouped by type; totals: excluding = Σ subtotals,
+   tax = Σ tax, including = payable = excluding + tax - and they must equal the books (LHDN_EInvoice.TotalLines / GrandTotal, which E2 summed from C_Invoice), else refused "totals disagree".
+   All arithmetic in `erp/bigdecimal.js` (decimal strings in, decimal strings out; no Number on money).
+4. **The writers** `erp/einvoice/my/lhdn_ubl.mjs`: `tree(doc)` -> the UBL 2.1 tree in the 1.0 samples' element order; `xml(tree)`; `json(tree)` (LHDN's JSON form `{ _D, _A, _B, Invoice: [...] }`).
+   **Version 1.0, unsigned:** 1.1+ carries the taxpayer's digital signature (its own certificate), which belongs to the API transport (E7, disabled until a sponsor); the portal route (E3b) carries no
+   UBL at all. Whether LHDN's API still ACCEPTS 1.0 is not checked here (no LHDN call without a sponsor) - E7's question, added to §5.
+5. **Split** `split(docs, rules)`: a document over maxEinvoiceKB is refused by name; the rest in groups of at most maxDocsPerSubmission documents and maxSubmissionMB bytes (S §3.6.4), measured on
+   the bytes written. `§EINV-COST docs= files= bytes= ms= heapMB=` at the end.
+6. **The ONE reader extended, additive (pdf/invoice_xml.js, null when absent, existing fields unchanged):** `issueTime`; per party `regionCode` (PostalAddress/CountrySubentityCode), `ids`
+   [{scheme, id}] (every PartyIdentification: TIN, BRN, NRIC, SST, TTX ...), `industry` { code, name } (IndustryClassificationCode); per line `classifications` [{ list, code }], `taxAmount` (the line's
+   TaxTotal/TaxAmount), `taxes` [{ category, rate, basis, amount, exemption }] (EVERY line TaxSubtotal), `origin`. W-MYINVOIS and W-XML-DROP stay green.
+7. **No user interface in E3a** (said): the first file a user saves is E3b's batch Excel; the XML / JSON feed E4's matching and E7's transport.
+### 11.3 Claims (W-EINV-WRITE, Node, the real model layer + the bundle woken as the page does; each names its issue; INCONCLUSIVE when nothing judged)
+- W1 CODES: lhdn_codes.json equals the template's hidden sheets row for row (template by sha256; absent -> INCONCLUSIVE), each list names its sheet.
+- W2 FIELDS: after Start the fields are rows of tabs 170 / 220 / 222 / 174 / 180; after the first activity the physical columns exist; values typed through the books' own saves read back; after Stop
+  the fields are gone and the values stay.
+- W3 MISSING: a consolidated month and an individual invoice with NO fact typed -> refused; `missing` = exactly the facts of §11.0 not held, each with its window / field; nothing written.
+- W4 INDIVIDUAL: facts typed (books' saves), a TaxID buyer's invoice with 2 lines (an 8 % service-tax product and an exempt one) -> XML and JSON; the reader's read equals `doc` on EVERY field
+  (header, both parties incl. ids / state / MSIC, each line incl. classification and tax rows, header taxes, totals); totals = the books by an independent SQL (C_Invoice, C_InvoiceTax).
+- W5 CONSOLIDATED: a month of five no-TaxID sales whose numbers break once -> 2 lines "Receipt a - b", class 004, buyer General Public / EI00000000010 / NA; totals = Σ sources = the e-invoice row.
+- W6 XML == JSON: the reader gives the same invoice for both forms of each document.
+- W7 SHAPE: every element path the writer emits occurs in LHDN's 1.0 SDK samples (samples by sha256; absent -> INCONCLUSIVE); no `UBLExtensions` / `Signature`.
+- W8 SPLIT: 101 small documents -> groups of 100 + 1; a document over 300 KB refused by name; a group over 5 MB cut by bytes.
+- W9 DECIMALS: amounts are written as the books' decimals (no float artefact): an 8 % tax on 0.10 x 3 and on 1,234.565 rounds as the books' C_InvoiceLine.TaxAmt.
+- **Mutants (EINV_MUTANTS=1):** a line dropped -> W4 · the tax type not written -> W4 · the supplier TIN not written -> W4 · the chain break ignored -> W5 · the missing check bypassed -> W3 · a
+  Signature element emitted -> W7.
+- Kept green: W-EINV-SHELL, W-EINV-MONTH, W-EINV-SHELL-LIVE, W-MYINVOIS, W-XML-DROP, W-PLUGIN-ID-BANDS, W-PLUGIN-LIFECYCLE.
