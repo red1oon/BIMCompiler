@@ -8,12 +8,16 @@
 # Born from: prompts/SHEET_FRONT_DOOR.md §48 (MyInvois ideas, 2026-11-30) - its slice A (a dropped MyInvois file drafts) is DONE there (§48.3 spec, §48.4 result, bim-ootb #3573).
 #   This file owns the e-invoice lane from now on; §48.1 / §48.2 are folded in below (E5, E7) and not repeated.
 
-## ▶▶ RESUME HERE — call sign **'resume e-invoice'** (opened 2026-11-30)
-**State (2026-11-30 late):** E0 study DONE (§0-§3); **E1 plugin shell DONE (§6 spec + §6.1 result, bim-ootb #3574)**. Also built: the RECEIVING side (SHEET_FRONT_DOOR §48.3/§48.4: a MyInvois XML / JSON / Get Document file dropped
-on the ERP becomes a draft supplier invoice; LIVE 2026-11-30: W-MYINVOIS PASS judged=18 on red1oon.github.io/bim-ootb). **Next = E2** (the month, §4) - write its spec section (§7) first; the panel's MY-org gate lands there (§6 'Country'). One bounded slice per session/agent; each slice's
-detailed spec section is appended here BEFORE its code; results under it.
-**Nothing blocked.** The batch-upload template was FOUND without a login (2026-11-30, §0.6): LHDN's portal serves it publicly; E3b can be built.
-**Read first:** §0 (what LHDN actually requires, cited), §1 (the shape), §2 (modules and loading), §4 (the slices).
+## ▶▶ RESUME HERE — call sign **'resume e-invoice'** (opened 2026-11-30; session closed 2026-12-01)
+**State:** E0 study ✅ (§0-§3) · E1 plugin shell ✅ (§6, bim-ootb #3574) · **E2 filed at Complete ✅ (§9, #3576, live)**: a completed sales invoice of an org in Malaysia is filed in the same
+save by the plugin's after-Complete event handler (individual / the month's consolidated e-invoice), process "Prepare e-Invoices" files a period; rules are data (`erp/einvoice/my/lhdn_rules.json`).
+Also built: the RECEIVING side (SHEET_FRONT_DOOR §48.3, #3573: a dropped MyInvois file drafts a supplier invoice). Film CH 0 EN + MS built (§7, §7.3, §7.4; not pushed).
+**Owner decisions:** §8 the e-invoice flows from the invoice's Complete (legacy event intercept) - AGREED · §9.4 micro-business path = the ERP as a hidden engine ("Complete and file" on the drop
+page), with the guard that keeps every other path open · bigger firms "issue first, reconcile later" = a CANDIDATE (needs the API transport, §9.4).
+**Next, in order:** **E2b** the e-Invoice tab on the Invoice window (§8.2) + the Status column shows "PR" not "Prepared" (fix with it) -> E3a (UBL/JSON writer) -> E3b (the portal's batch Excel,
+§0.6) -> E4 (the answer back) -> E5 (QR) -> the micro-business "Complete and file" on the drop page (§9.4) -> E8 guide update -> E9 film Part II. One slice per session; spec section first.
+**Nothing blocked.** Witnesses to re-run first: `erp/tests/witness_einv_shell.js`, `witness_einv_month.js` (EINV_MUTANTS=1), `witness_einv_shell_live.js`.
+**Read first:** §0 (LHDN, cited) · §8 + §9 (the filing design and its result) · §9.4 (the decision's guard).
 
 ## §0 What LHDN requires — read from LHDN's OWN documents (2026-11-30)
 Sources (downloaded and read with `pdftotext -layout`, never from third-party summaries; those disagreed with each other and with LHDN):
