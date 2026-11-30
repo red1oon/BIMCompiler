@@ -366,3 +366,19 @@ parity point); (2) the ERP Invoice Line grid puts Quantity / Price / Line Net of
 thumbnails now fill the frame width, so the lower half of each page falls below the crop in o2-o5 - an rc2 could use the size control (shown, never used)
 to fit whole pages and show it; (4) the Extract result keeps the history file as its attachment, which the "not kept" words do not mention.
 **Owner to confirm:** the cover lines ("FILM 3 / ORGANISE" · "Pages in order. The invoice inside."), and whether to re-shoot o2-o5 with whole pages (3).
+
+## FILM 4 — CONCEPT: A CODE ON THE PAGE IS DATA (plan 2026-11-30; owner: "Build that and do a mockup film that we got QR code handling/ e-nvoice, last card prior art credentials say what is still concept and not in production test.")
+**A MOCKUP / CONCEPT film**, said as such on the cover and the last card. Cover lines (owner confirms on the cut): **"FILM 4 / CONCEPT" · "A code on the page is data."**
+House rules exactly as Films 1-3 (split screen, real keys, voice after Return, "ERP" as letters, CPU-only headless, every number from `facts.log`, no still cropping
+a line's top, recorded LIVE with `LIVE_EQ_MAIN`, English only, NEVER pushed). Output `~/Videos/PDF_and_Excel_are_killer_apps_CODES_CONCEPT_FILM4_EN_rc1.mp4`, ~1:45.
+Pipeline `FILM=4`, `film4.js` beside `film3.js` (shared helpers). Prerequisite: SHEET_FRONT_DOOR §43 merged, deployed, W-INVOICE-CODES green live.
+| beat | on screen | facts |
+|---|---|---|
+| cover | the two lines + the word CONCEPT | - |
+| q1 | a Malaysian-style invoice PDF (MADE for the film - the strip says so) with a MyInvois QR code; the PDF page finds it and says "MyInvois e-invoice · UUID … · Verify on the MyInvois portal" - the link is shown, NOT opened (a made UUID is not on the portal; the strip says so) | the page's own words; the format row |
+| q2 | the same invoice whose printed total differs from its code: the page says the disagreement in words | the disagreement words |
+| q3 | drag it onto the ERP: the draft, the supplier matched, the total checked against the code, the UUID + verify link in the drop's words | §DOOR-DROP lines |
+| q4 | the contradicted one dropped: refused in words, the books unchanged | the refusal text |
+| q5 | ONE table of formats: public sample codes from other countries read the same way (Saudi ZATCA, India GST, Swiss QR-bill, EPC) - one line each of what the code holds | W-INVOICE-CODES facts, the format rows |
+| close | the owner's line (as Films 1-3) | - |
+| **last card: prior art / credentials + "STILL CONCEPT"** | credits as before (pdf.js, pdf-lib, the decoder and its licence, the public sample sources, the key samples); then, in plain words, **what is still concept and not production-tested**: no real supplier MyInvois invoice was read (made + public samples only); validity and cancellation are NOT checked (that needs the MyInvois portal online); India's signature is NOT verified; a QR has no lines - it checks the header and the total only; no real taxpayer login or LHDN API was used; not run by a user in production | W-INVOICE-CODES "concept vs proven" lines; the builder's limits list |
