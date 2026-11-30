@@ -41,13 +41,21 @@ table + process, `AD_ImpFormat`) when a SECOND document kind is asked for; Factu
 - **Not tested:** a real drag from a file manager; real Excel / WPS / LibreOffice reading the saved .xlsx; marking on a phone; a PDF drop with the network
   off (the lazy PDF files are not precached); password-locked PDFs; marks on page 2+.
 
-### In flight - NOT merged
-**Films 4 (QR concept) and 5 (it recomputes)** being recorded LIVE by the Film 3 film agent (plans: FILM_KILLER_FRONT_DOOR "FILM 4", §47). Nothing else in
-flight. DONE 2026-11-30 and LIVE: Organise (§41.2), supplier tax (§42.1), QR codes as a concept (§43.1), the sample invoice recomputes (§45.1), README +
-Guide at the bar's right end + clean bar + ✕ (§44.1/§46.1); Film 3 rc1 delivered. **Owner rule 2026-11-30: cut token-wasting agents** (one or two builders,
-owner-asked work only, resume before spawning). **Open:** typing over a total not drawn red (§45.1); SheetJS licence file; a possibly blind offline check in
-`witness_pdf_history_page.js`; 41-B crop + page numbers; marks beyond page 1 / part of a cell (§37.1); a MyInvois data fetch with the taxpayer's login (later).
-Drafts kept, not to merge: R-B #3558, R-D #3559 (R-D now ported in #3571 - #3559 can be closed).
+### In flight - NOT merged (session closed 2026-11-30 by the owner)
+**Nothing in flight.** LIVE and coordinator-verified this session: Organise (§41.2), supplier tax (§42.1), QR codes as a CONCEPT (§43.1), the sample
+invoice recomputes like Excel (§45.1), README + Guide at the bar's right end + both samples in the start panel + ✕ on every panel (§44.1/§46.1); prior art
+searched for recompute and QR (§30.5, §30.6 + §43.2: readers and fillable-form calculations exist - no novelty claim). **Films (in ~/Videos, one copy
+each, never pushed; older cuts in the system trash):** Film 1 rc3, Film 2 rc2, Film 3 rc1, Film 4 rc3 (QR concept), Film 5 rc3 (it recomputes); Films 4
+and 5 end on a SIMPLE prior-art card (one framed row; owner: "Your last card is too busy", "DO only for these two films not more"); their live captures
+stay in `/tmp/wt-film45/scripts/film_killer_front_door/onepage/out4`, `out5` (rebuild without re-recording: `SKIP_FACTS=1`).
+**Owner rules this session:** cut token-wasting agents (one or two builders, owner-asked work only, resume before spawning); do not redo films not asked
+for; a code on the page is data (one table of formats); the supplier invoice keeps its printed tax (coordinator's advice, owner: "Don't wait on me").
+**Open, by value:** (1) MyInvois: fetch the validated e-invoice by the QR's UUID with the user's own LHDN login (the industry's way to get the lines -
+optional, online); (2) Film 5's red "font not same" box on the sample invoice's recomputed amount (the sample's font subset lacks a digit - fix the
+SAMPLE, not the rule); (3) typing over a total not drawn red (§45.1); (4) SheetJS has no licence file in the tree; (5) `witness_pdf_history_page.js`'s
+offline claim may be blind (setOfflineMode does not cut a service worker); (6) 41-B crop + page numbers; (7) marks beyond page 1 / part of a cell
+(§37.1); (8) India GST QR row (its field list only on the NIC sandbox). Drafts not to merge: R-B #3558; R-D #3559 (ported in #3571 - close it).
+Public corpus `/tmp/wt-reader-ra/corpus_public/` (re-download from `pdf/tests/corpus_public_manifest.json`).
 
 ### DONE 2026-11-29 (third session; every line re-run by the coordinator, results in the named section)
 - §32 Donate off by DATA, live (#3553, §32.1: a boot overlay, not the seed patch - the patch is hashed into the Team base). - §31 window host (#3544, §31.5).
