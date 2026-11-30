@@ -50,8 +50,8 @@ and 5 end on a SIMPLE prior-art card (one framed row; owner: "Your last card is 
 stay in `/tmp/wt-film45/scripts/film_killer_front_door/onepage/out4`, `out5` (rebuild without re-recording: `SKIP_FACTS=1`).
 **Owner rules this session:** cut token-wasting agents (one or two builders, owner-asked work only, resume before spawning); do not redo films not asked
 for; a code on the page is data (one table of formats); the supplier invoice keeps its printed tax (coordinator's advice, owner: "Don't wait on me").
-**Open, by value:** (1) MyInvois: fetch the validated e-invoice by the QR's UUID with the user's own LHDN login (the industry's way to get the lines -
-optional, online); (2) Film 5's red "font not same" box on the sample invoice's recomputed amount (the sample's font subset lacks a digit - fix the
+**Open, by value:** (1) MyInvois (§48): slice A a dropped portal XML / JSON drafts (real, no login) FIRST; slice B fetch-by-UUID as a CONCEPT against a
+local mock only - a real LHDN call only with a real sponsor (owner); (2) Film 5's red "font not same" box on the sample invoice's recomputed amount (the sample's font subset lacks a digit - fix the
 SAMPLE, not the rule); (3) typing over a total not drawn red (§45.1); (4) SheetJS has no licence file in the tree; (5) `witness_pdf_history_page.js`'s
 offline claim may be blind (setOfflineMode does not cut a service worker); (6) 41-B crop + page numbers; (7) marks beyond page 1 / part of a cell
 (§37.1); (8) India GST QR row (its field list only on the NIC sandbox). Drafts not to merge: R-B #3558; R-D #3559 (ported in #3571 - close it).
@@ -3269,3 +3269,29 @@ Sources: lirias.kuleuven.be (TaCLe paper); arxiv.org/abs/2106.15339 (Spreadsheet
 (Auto-Formula); ojs.aaai.org (SHEETPT); adobe.com PDF-to-Excel; investintech.com (Able2Extract); zatca.gov.sa "Verify the Validity of the e-invoice";
 wafeq.com QR scanner; help.zoho.com E-invoice QR Reader (KSA); postfinance.ch "How to pay QR-bills"; learn.microsoft.com Business Central QR-Bill
 Management; bexio.com QR invoice; apify.com Swiss QR-bill Reader.
+
+## 48. MyInvois: a dropped MyInvois document drafts; fetch-by-UUID is a CONCEPT with a sandbox MOCK only (owner 2026-11-30; spec before code)
+Owner, verbatim: *"note that we can do the concept code without doing actual pulling. It is only with a real sponsor we do it. Code earnest effort with
+sandbox mock testing."* - and asked whether fetching from LHDN is important and how it is done otherwise.
+**How it is done today (searched 2026-11-30):** the MyInvois PORTAL lets the supplier AND the buyer retrieve a validated e-invoice as XML / JSON (or
+metadata, a grid, a PDF); LHDN's own Q&A says a company may download it there for bookkeeping. Accounting packages with an API link pull "received
+e-invoices" (QNE AI Cloud Accounting: a per-month sync of supplier e-invoices); the API's Get Recent Documents returns only the last 31 days; Get Document
+returns the source XML / JSON with LHDN's metadata. Many small firms still type the invoice from the emailed PDF. **So fetching is useful, not essential:
+the buyer can already download the file from the portal.**
+**Slice A - REAL, no login (build first):** a MyInvois document file the buyer downloaded from the portal (UBL 2.1 XML or the JSON form, LHDN's own
+structure per the SDK's document-type pages) is DROPPED on the ERP and drafts like §40's embedded data: the same reader table (`pdf/invoice_xml.js` gains
+the MyInvois UBL / JSON rows; one reader, no second copy), the same EN 16931-style arithmetic check where the fields exist, the same side rule (buyer /
+supplier vs our org by name or TIN), §42's tax rule (the document's tax kept for a supplier invoice when the books hold the rate), the UUID + validation
+link kept in the drop's words and the attachment note (no new column). Test files: LHDN's published SDK SAMPLE documents (licence / terms recorded), plus
+made ones only where none is published - said so.
+**Slice B - CONCEPT, MOCK ONLY (no real LHDN call, ever, until a sponsor):** "Fetch by UUID" (from a §43 MyInvois QR code) through an adapter whose ONE
+transport is a local sandbox mock: a small local server that answers the SDK's Get Document / Get Recent Documents shapes (paths, fields, errors, the
+31-day limit, a cancelled document, a wrong UUID) from the SDK's published samples. The adapter is written against the SDK's documented API (login
+flow, headers, endpoints cited), but its live transport is DISABLED in code and the page says so ("Fetching from LHDN is not connected: this is a
+concept tested against a local mock."). With a real sponsor: their taxpayer / intermediary credentials, LHDN's sandbox first, then production - a
+separate, owner-approved slice.
+**Witness:** W-MYINVOIS (slice A: the SDK samples drafted, equal field by field; refusals in words; mutants) and W-MYINVOIS-MOCK (slice B: every mock
+answer handled - document, cancelled, not found, outside 31 days, login refused - and a check that NO request leaves 127.0.0.1; mutant: the live transport
+switched on -> FAIL). Both say CONCEPT where they are one.
+Sources: hasil.gov.my LHDNM e-Invoice general FAQs + IRBM e-Invoice Guideline; sdk.myinvois.hasil.gov.my (e-Invoice APIs, Get Document, document types);
+qnemy.freshdesk.com "Download and Manage Supplier e-Invoices in QNE AI Cloud Accounting (Received e-Invoice Feature)".
