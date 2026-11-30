@@ -485,4 +485,6 @@ their meaning; the writer refuses a document with a missing fact and names it."*
 - W9 DECIMALS: amounts are written as the books' decimals (no float artefact): an 8 % tax on 0.10 x 3 and on 1,234.565 rounds as the books' C_InvoiceLine.TaxAmt.
 - **Mutants (EINV_MUTANTS=1):** a line dropped -> W4 · the tax type not written -> W4 · the supplier TIN not written -> W4 · the chain break ignored -> W5 · the missing check bypassed -> W3 · a
   Signature element emitted -> W7.
+- **L6** (W-EINV-SHELL-LIVE, the REAL page, added while building - the owner's decision is fields a user SEES): the window Organization, tab Organization Info, shows the plugin's fields by name
+  ("LHDN MSIC Code", "LHDN State", ...) in its form, and the Tax Rate window's form shows "LHDN Tax Type"; 0 page errors.
 - Kept green: W-EINV-SHELL, W-EINV-MONTH, W-EINV-SHELL-LIVE, W-MYINVOIS, W-XML-DROP, W-PLUGIN-ID-BANDS, W-PLUGIN-LIFECYCLE.
