@@ -54,7 +54,7 @@ Matrix 着陆页（红 / 蓝 → 圆形选择器）。选一个入口，或者�
 
     浏览器里的真正 iDempiere——POS、财务报表，以及来自 SQLite 的完整应用字典。没有 Java，没有服务器，无需安装。
 
-    _前门 → **ERP** 图标（见上）_ · [打开](https://red1oon.github.io/bim-ootb/erp/erp.html) · [指南](ERPUserGuide.md) · [收银台与厨房（POS，uniCenta 孪生）](TillUserGuide.md) · [其他视角](ERPUserGuide.md#other-views-of-the-same-log-the-lens-family) · [从 Odoo / Business Central 迁移](MigrationGuide.md) · [命令行（Fast Script）](FastScriptGuide.md) · [团队叠加层](TeamsOverlayGuide.md)
+    _前门 → **ERP** 图标（见上）_ · [打开](https://red1oon.github.io/bim-ootb/erp/idempiere.html) · [指南](ERPUserGuide.md) · [收银台与厨房（POS，uniCenta 孪生）](TillUserGuide.md) · [其他视角](ERPUserGuide.md#other-views-of-the-same-log-the-lens-family) · [从 Odoo / Business Central 迁移](MigrationGuide.md) · [命令行（Fast Script）](FastScriptGuide.md) · [团队叠加层](TeamsOverlayGuide.md)
 
 </div>
 
@@ -72,7 +72,6 @@ Matrix 着陆页（红 / 蓝 → 圆形选择器）。选一个入口，或者�
 | 前门 | [red1oon.github.io/bim-ootb](https://red1oon.github.io/bim-ootb/) | 约 0.1 MB |
 | BIM Viewer | […/viewer/viewer.html](https://red1oon.github.io/bim-ootb/viewer/viewer.html) | 约 3 MB，外加你打开的建筑 |
 | DAGeVu Modeller | […/modeller/modeller.html](https://red1oon.github.io/bim-ootb/modeller/modeller.html) | 约 1.3 MB |
-| ERP 起始页（气泡） | […/erp/erp.html](https://red1oon.github.io/bim-ootb/erp/erp.html) | 约 0.1 MB |
 | ERP 表单（iDempiere 外观） | […/erp/idempiere.html](https://red1oon.github.io/bim-ootb/erp/idempiere.html) | 约 1.4 MB，外加 ERP 数据库的约 7 MB |
 | 收银台 · 厨房屏 | […/erp/till.html](https://red1oon.github.io/bim-ootb/erp/till.html) · […/erp/kitchen.html](https://red1oon.github.io/bim-ootb/erp/kitchen.html) | 约 0.1 MB · 不到 0.1 MB |
 

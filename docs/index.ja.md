@@ -67,7 +67,7 @@ BOM を読み取り、検証済みの 3D 座標を出力します。[ERP シス�
 
     ブラウザで動く本物の iDempiere です。POS、財務諸表、SQLite から読み込まれるアプリケーション辞書の全体があります。Java もサーバーもインストールも不要です。
 
-    [:octicons-arrow-right-24: Kernel-ERP ガイド](ERPUserGuide.md) · [レジとキッチン（uniCenta のツイン）](TillUserGuide.md) · [すべてのレンズ](ERPUserGuide.md#other-views-of-the-same-log-the-lens-family) · [開く](https://red1oon.github.io/bim-ootb/erp/erp.html)
+    [:octicons-arrow-right-24: Kernel-ERP ガイド](ERPUserGuide.md) · [レジとキッチン（uniCenta のツイン）](TillUserGuide.md) · [すべてのレンズ](ERPUserGuide.md#other-views-of-the-same-log-the-lens-family) · [開く](https://red1oon.github.io/bim-ootb/erp/idempiere.html)
 
 </div>
 

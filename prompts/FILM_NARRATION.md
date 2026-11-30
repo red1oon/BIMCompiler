@@ -228,6 +228,15 @@ Every film ends on ONE last card with what the "Immersive Software" films' last 
 3. **Measured cost where it applies** (memory with / without the feature after a forced GC, time of the slow step), never estimated; and the key-sound credit; and "translated by the build session, not reviewed by a native speaker" on a translated cut.
 Fonts and width checked by `cards.js` (no overflow: the card check measures width and height). **Films already built need not be redone** (owner): Fast Script ERP EN/ZH/MS/TH rc2 (2026-11-16) keep their end card; the rule applies from the next film or the next rebuild.
 
+## ▶ HOUSE STYLE — THE OWNER'S EMAIL ON THE LICENCE BLOCK; AN INVITATION CARD WHILE ON TRIAL (owner, 2026-12-01)
+Owner, verbatim: *"Make a closing statement in own card, 'Masih dalam pecubaan. Penguji dipelawa. Sila hubungi <my email>' Credentials card should have my email at the license part (note for future films)."*
+1. **Every future film's last card** carries the owner's contact **red1org@gmail.com in its LICENCE block** (under the MIT line and its source), in the film's own language around it.
+   One constant in the build (`CONTACT` in `scripts/film_killer_front_door/onepage/cards.js`); first used: "Integrasi E-Invois Malaysia" CH 0 MS rc1 (EINVOICE_MY.md §7.4).
+2. **While a feature is still on trial**, a film ends with the invitation as its OWN card, before the last card: in Malay *"Masih dalam percubaan. Penguji dipelawa. Sila hubungi
+   red1org@gmail.com"* (the owner's words; "pecubaan" written with the dictionary spelling "percubaan", said to the owner). The voice says the first two sentences; the address is shown, not read.
+   Other languages: the same three sentences translated (e.g. "Still on trial. Testers are welcome. Please contact ...").
+Films already built are not redone.
+
 ## ▶ HOUSE STYLE — ALWAYS GIVE A GUIDE LINK (owner, 2026-11-18: *"Note in the FILM_NARRATION to always give a guide link"* · *"No need to put in done films"*)
 Every new film carries the live user/developer guide link for what it shows: (1) on its last card, beside the credentials; (2) in the hand-over
 message to the owner, ready to paste into a posting. The link is the github.io page with the section anchor (e.g.

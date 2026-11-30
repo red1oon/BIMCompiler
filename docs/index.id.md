@@ -67,7 +67,7 @@ Dibangun di atas konvensi ERP [iDempiere](https://idempiere.org/) dan [SQLite](h
 
     iDempiere asli di dalam browser — POS, laporan keuangan, seluruh Application Dictionary dari SQLite. Tanpa Java, tanpa server, tanpa instalasi.
 
-    [:octicons-arrow-right-24: Panduan Kernel-ERP](ERPUserGuide.md) · [Kasir & Dapur (kembaran uniCenta)](TillUserGuide.md) · [Semua lensa](ERPUserGuide.md#other-views-of-the-same-log-the-lens-family) · [Buka](https://red1oon.github.io/bim-ootb/erp/erp.html)
+    [:octicons-arrow-right-24: Panduan Kernel-ERP](ERPUserGuide.md) · [Kasir & Dapur (kembaran uniCenta)](TillUserGuide.md) · [Semua lensa](ERPUserGuide.md#other-views-of-the-same-log-the-lens-family) · [Buka](https://red1oon.github.io/bim-ootb/erp/idempiere.html)
 
 </div>
 

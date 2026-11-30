@@ -1,0 +1,13 @@
+§FILM_OUT file=/home/red1/Videos/Integrasi_E-Invois_Malaysia_CH0_MS_rc1.mp4 duration_s=141.625 resolution=1920x1080 fps=24/1 frames=3399 audio=aac,48000,1,141.557000 silent_picture_s=141.625
+§FILM beat=cover start=0.000 end=4.000 planned_frames=96 measured_frames=95
+§FILM beat=r0 start=4.000 end=28.542 planned_frames=589 measured_frames=589
+§FILM beat=m1 start=28.542 end=56.292 planned_frames=666 measured_frames=666
+§FILM beat=m2 start=56.292 end=66.042 planned_frames=234 measured_frames=234
+§FILM beat=m3 start=66.042 end=84.958 planned_frames=454 measured_frames=454
+§FILM beat=m4 start=84.958 end=103.208 planned_frames=438 measured_frames=438
+§FILM beat=part2 start=103.208 end=119.667 planned_frames=395 measured_frames=395
+§FILM beat=close start=119.667 end=127.625 planned_frames=191 measured_frames=191
+§FILM beat=invite start=127.625 end=132.625 planned_frames=120 measured_frames=120
+§FILM beat=prior start=132.625 end=141.625 planned_frames=216 measured_frames=216
+§FILM total planned_frames=3399 measured=3399
+§FILM_VERDICT PASS beats=10 bad=0

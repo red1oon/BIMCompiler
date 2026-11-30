@@ -104,5 +104,27 @@ const filmEi0 = () => [
   { id: 'close', text: 'M: ERP is now a utility, no longer a luxury. It is granted free.', says: [] },
   { id: 'prior', hold: 9.0 }
 ];
-exports.beats = (FILM === 'ei0' ? filmEi0() : FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
-exports.lang = 'en';
+// Malay cut (FILM_LANG=ms, owner 2026-12-01: "Do a Malay version"): the same beats and facts, the voice in Malay (Edge ms-MY, film_narration_fit_edge.py), numbers spelled in Malay from the facts.
+//   Translated by the build session, not reviewed by a native speaker (said on the last card). "ERP" stays written ERP (the voice spells it, voice.js). LHDN's own word: e-Invois.
+const MS1 = ['kosong', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'lapan', 'sembilan'];
+const kata = (n) => { n = Math.round(n); if (n < 10) return MS1[n]; if (n === 10) return 'sepuluh'; if (n === 11) return 'sebelas'; if (n < 20) return MS1[n - 10] + ' belas';
+  if (n < 100) return MS1[Math.floor(n / 10)] + ' puluh' + (n % 10 ? ' ' + MS1[n % 10] : ''); if (n < 1000) return (n < 200 ? 'seratus' : MS1[Math.floor(n / 100)] + ' ratus') + (n % 100 ? ' ' + kata(n % 100) : '');
+  return (n < 2000 ? 'seribu' : kata(Math.floor(n / 1000)) + ' ribu') + (n % 1000 ? ' ' + kata(n % 1000) : ''); };
+exports.kata = kata;
+const filmEi0ms = () => [
+  { id: 'cover', hold: 4.0 },
+  { id: 'r0', text: 'F: Siapa yang perlu mengeluarkan e-Invois? | M: Menurut garis panduan LHDN sendiri, perniagaan di bawah ' + kata(d.ei0ExemptMillions || 0) + ' juta ringgit setahun tidak perlu. Sehingga ' + kata(d.ei0MustToM || 0) + ' juta, wajib sejak Januari ' + kata(d.ei0SinceYear || 0) + '. Dan sehingga akhir ' + kata(d.ei0RelaxYear || 0) + ', satu e-Invois gabungan sebulan sudah memadai, dalam tempoh ' + kata(d.ei0MonthlyDays || 0) + ' hari.',
+    says: [['d.ei0Rules', 'true', 'garis panduan lhdn'], ['d.ei0ExemptMillions', '3', kata(3) + ' juta'], ['d.ei0MustToM', '5', kata(5) + ' juta'], ['d.ei0SinceYear', '2026', kata(2026)], ['d.ei0RelaxYear', '2027', kata(2027)], ['d.ei0MonthlyDays', '7', kata(7) + ' hari']] },
+  { id: 'm1', text: 'F: Pembekal menghantar e-Invois yang telah disahkan. | M: Seret fail itu ke dalam ERP. Ia bertanya dahulu sebelum menambah pembekal. Kemudian draf invois belian muncul, ' + kata(d.ei0Ringgit || 0) + ' ringgit ' + kata(d.ei0Sen || 0) + ' sen, masih dalam proses, belum dipos. Pengecam LHDN dan pautan pengesahan disimpan.',
+    says: [['d.ei0Setup', 'true', 'erp'], ['d.ei0Asked', 'true', 'bertanya dahulu'], ['d.ei0Drafted', 'true', 'belum dipos'], ['d.ei0Ringgit', '361', kata(361) + ' ringgit'], ['d.ei0Sen', '50', kata(50) + ' sen'], ['d.ei0TotalEqual', 'true', 'ringgit'], ['d.ei0UuidKept', 'true', 'pautan pengesahan']] },
+  { id: 'm2', text: 'M: Yang telah dibatalkan di LHDN ditolak, dan tiada apa yang ditulis.', says: [['d.ei0CancelRefused', 'true', 'ditolak']] },
+  { id: 'm3', text: 'F: Bagaimana dengan jualan saya sendiri? | M: Itu tugas plugin e-Invois. Pentadbir sistem menghidupkannya. Belum ada yang dimuatkan, dan belum ada jadual dibuat.', says: [['d.ei0Installed', 'true', 'pentadbir sistem'], ['d.ei0Starting', 'true', 'belum ada jadual']] },
+  { id: 'm4', text: 'M: Buka tetingkapnya dari menu. Pada saat itulah ' + kata(d.ei0TablesMade || 0) + ' jadualnya dibuat. Satu jualan hanya boleh masuk satu e-Invois: pangkalan data menolak yang kedua.',
+    says: [['d.ei0Leaf', 'true', 'dari menu'], ['d.ei0TablesOnOpen', 'true', 'jadualnya dibuat'], ['d.ei0TablesMade', '2', kata(2) + ' jadualnya'], ['d.ei0Window', 'true', 'tetingkapnya'], ['d.ei0Unique', 'true', 'menolak yang kedua']] },
+  { id: 'part2', text: 'M: Bahagian kedua akan menyusul, belum dibina. Jualan bulan lepas, disusun. Satu e-Invois gabungan untuk resit. Dan fail yang diterima portal MyInvois, dibuat di komputer anda sendiri.', says: [] },
+  { id: 'close', text: 'M: ERP kini satu utiliti, bukan lagi kemewahan. Ia diberi percuma.', says: [] },
+  { id: 'invite', text: 'M: Masih dalam percubaan. Penguji dipelawa.', says: [] },
+  { id: 'prior', hold: 9.0 }
+];
+exports.beats = (FILM === 'ei0' ? (process.env.FILM_LANG === 'ms' ? filmEi0ms() : filmEi0()) : FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
+exports.lang = process.env.FILM_LANG === 'ms' ? 'ms' : 'en';

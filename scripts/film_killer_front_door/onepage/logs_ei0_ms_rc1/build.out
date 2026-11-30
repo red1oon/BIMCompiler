@@ -1,0 +1,16 @@
+§TOP OK   still=p4_window kind=dom cutThrough=0
+§TOP_CONTROL a deliberately mis-cropped still is measured as cut: true [["dom",6]]
+§TOP_VERDICT PASS stills=8 bad=0 reframed=3
+§VOICE_ERP rows=2 spelled=2 ok=true
+§VOICE_ERP rows=2 spelled=2 ok=true
+§VOICE_ERP_ASS_VERDICT rows=2 ok=true
+§K2 OK   beat=m4 return=90.29 voice_start=90.92 ass_start=90.92 | voice-only track in typing window -180.0 dB vs in voice -16.3 dB (gap 163.7) | mixed in typing: peak -6.3 dBFS rms -32.9 dB
+§K2_LEVEL keys (mixed, typing windows) mean rms -32.0 dB, mean peak -6.4 dBFS; voice mean rms -16.1 dB -> keys are 15.8 dB under the voice rms
+§K2_VERDICT PASS beats=4 bad=0 audible=True
+§FILM beat=invite start=127.625 end=132.625 planned_frames=120 measured_frames=120
+§FILM beat=prior start=132.625 end=141.625 planned_frames=216 measured_frames=216
+§FILM total planned_frames=3399 measured=3399
+§FILM_VERDICT PASS beats=10 bad=0
+§Z_VERDICT PASS steps=6 no_op=0
+§T_VERDICT PASS (the strip uses ONE font size for all its text in every still of the film, never shrunk per beat; no row is cut; there is no terminal emulator here: lines wrap by the page layout)
+§BUILD_DONE /home/red1/Videos/Integrasi_E-Invois_Malaysia_CH0_MS_rc1.mp4

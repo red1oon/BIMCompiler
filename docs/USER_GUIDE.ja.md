@@ -54,7 +54,7 @@ lang: ja
 
     ブラウザで動く本物の iDempiere です。POS、財務諸表、SQLite から読み込まれるアプリケーション辞書の全体があります。Java もサーバーもインストールも不要です。
 
-    _フロントドア → **ERP** アイコン（上）_ · [開く](https://red1oon.github.io/bim-ootb/erp/erp.html) · [ガイド](ERPUserGuide.md) · [レジとキッチン（POS、uniCenta のツイン）](TillUserGuide.md) · [ほかのレンズ](ERPUserGuide.md#other-views-of-the-same-log-the-lens-family) · [Odoo / Business Central から移行する](MigrationGuide.md) · [コマンドライン（Fast Script）](FastScriptGuide.md) · [チームオーバーレイ](TeamsOverlayGuide.md)
+    _フロントドア → **ERP** アイコン（上）_ · [開く](https://red1oon.github.io/bim-ootb/erp/idempiere.html) · [ガイド](ERPUserGuide.md) · [レジとキッチン（POS、uniCenta のツイン）](TillUserGuide.md) · [ほかのレンズ](ERPUserGuide.md#other-views-of-the-same-log-the-lens-family) · [Odoo / Business Central から移行する](MigrationGuide.md) · [コマンドライン（Fast Script）](FastScriptGuide.md) · [チームオーバーレイ](TeamsOverlayGuide.md)
 
 </div>
 
@@ -72,7 +72,6 @@ lang: ja
 | フロントドア | [red1oon.github.io/bim-ootb](https://red1oon.github.io/bim-ootb/) | 約 0.1 MB |
 | BIM Viewer | […/viewer/viewer.html](https://red1oon.github.io/bim-ootb/viewer/viewer.html) | 約 3 MB と、開く建物 |
 | DAGeVu Modeller | […/modeller/modeller.html](https://red1oon.github.io/bim-ootb/modeller/modeller.html) | 約 1.3 MB |
-| ERP スタートページ（バブル） | […/erp/erp.html](https://red1oon.github.io/bim-ootb/erp/erp.html) | 約 0.1 MB |
 | ERP フォーム（iDempiere のルック） | […/erp/idempiere.html](https://red1oon.github.io/bim-ootb/erp/idempiere.html) | 約 1.4 MB と、ERP のデータベース約 7 MB |
 | レジ · キッチン画面 | […/erp/till.html](https://red1oon.github.io/bim-ootb/erp/till.html) · […/erp/kitchen.html](https://red1oon.github.io/bim-ootb/erp/kitchen.html) | 約 0.1 MB · 0.1 MB 未満 |
 

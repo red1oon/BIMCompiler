@@ -1,0 +1,12 @@
+§FILM_CUE beat=cover t=0.000 frames=96 typing=0 answer_hold_frames=96 x1
+§FILM_CUE beat=r0 t=4.000 frames=589 typing=0 answer_hold_frames=589 x1
+§FILM_CUE beat=m1 t=28.542 frames=666 typing=81 answer_hold_frames=292 x2
+§FILM_CUE beat=m2 t=56.292 frames=234 typing=81 answer_hold_frames=153 x1
+§FILM_CUE beat=m3 t=66.042 frames=454 typing=132 answer_hold_frames=322 x1
+§FILM_CUE beat=m4 t=84.958 frames=438 typing=136 answer_hold_frames=302 x1
+§FILM_CUE beat=part2 t=103.208 frames=395 typing=0 answer_hold_frames=395 x1
+§FILM_CUE beat=close t=119.667 frames=191 typing=0 answer_hold_frames=191 x1
+§FILM_CUE beat=invite t=127.625 frames=120 typing=0 answer_hold_frames=120 x1
+§FILM_CUE beat=prior t=132.625 frames=216 typing=0 answer_hold_frames=216 x1
+§FILM_KEYS typed=250 returns=6
+§FILM_DONE dur=141.625 frames=3399 planned=3399

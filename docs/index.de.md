@@ -67,7 +67,7 @@ Aufgebaut auf den Konventionen des [iDempiere](https://idempiere.org/)-ERP und a
 
     Echtes iDempiere im Browser — POS, Finanzberichte, das vollständige Application Dictionary aus SQLite. Kein Java, kein Server, keine Installation.
 
-    [:octicons-arrow-right-24: Kernel-ERP-Handbuch](ERPUserGuide.md) · [Kasse & Küche (uniCenta-Zwilling)](TillUserGuide.md) · [Alle Linsen](ERPUserGuide.md#other-views-of-the-same-log-the-lens-family) · [Öffnen](https://red1oon.github.io/bim-ootb/erp/erp.html)
+    [:octicons-arrow-right-24: Kernel-ERP-Handbuch](ERPUserGuide.md) · [Kasse & Küche (uniCenta-Zwilling)](TillUserGuide.md) · [Alle Linsen](ERPUserGuide.md#other-views-of-the-same-log-the-lens-family) · [Öffnen](https://red1oon.github.io/bim-ootb/erp/idempiere.html)
 
 </div>
 

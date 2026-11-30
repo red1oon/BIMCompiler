@@ -14,7 +14,7 @@ if (mode === 'text') {
   const ok = rows.length > 0 && spelled === rows.length && ctl; console.log('§VOICE_ERP rows=' + rows.length + ' spelled=' + spelled + ' ok=' + ok + (rows.length ? '' : ' INCONCLUSIVE: no voice row says ERP'));
   process.exit(rows.length === 0 ? 2 : ok ? 0 : 1);
 } else {
-  const ass = fs.readFileSync(path.join(W, 'fit', 'en.ass'), 'utf8'), fit = fs.readFileSync(path.join(OD, 'fit.log'), 'utf8'); let good = 0;
+  const ass = fs.readFileSync(path.join(W, 'fit', (process.env.FTAG || 'en') + '.ass'), 'utf8'), fit = fs.readFileSync(path.join(OD, 'fit.log'), 'utf8'); let good = 0;
   rows.forEach(i => { const lines = ass.split('\n').filter(l => l.indexOf(',' + i + '#') > 0), capTxt = lines.map(l => l.replace(/^(?:[^,]*,){9}/, '')).join(' | '), shown = (capTxt.match(/(?<![A-Za-z])ERP(?![A-Za-z])/g) || []).length, spelledShown = (capTxt.match(/E\. R\. P\./g) || []).length, pick = (new RegExp('§NARR_FIT ' + i + ' .*-> (\\S+)').exec(fit) || [])[1], ok = shown === V.count(CAP[i]) && spelledShown === 0 && /^DETAIL/.test(pick || '');
     good += ok ? 1 : 0; console.log('§VOICE_ERP_ASS row=' + i + ' subtitle_ERP=' + shown + ' subtitle_spelled=' + spelledShown + ' fit=' + pick + ' ok=' + ok); });
   const ok = rows.length > 0 && good === rows.length; console.log('§VOICE_ERP_ASS_VERDICT rows=' + rows.length + ' ok=' + ok + (rows.length ? '' : ' INCONCLUSIVE')); process.exit(rows.length === 0 ? 2 : ok ? 0 : 1);

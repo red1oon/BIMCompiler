@@ -17,41 +17,17 @@ no install. This guide walks from first load to POS sale to financial report.*
 
 ---
 
-## Quick start — the bubbles front door
+## Quick start — the front door opens the ERP
 
-The ERP opens at **erp.html** — the **bubble launcher** (from the [Matrix front door](USER_GUIDE.md)
-pick the **ERP** door). It is *not* a form yet: it's a slowly-rotating constellation where **each
-bubble is an Application-Dictionary entity** — Business Partners, Products, Orders, Warehouses, and
-the rest — rendered live from the seed.
+From the [front door](USER_GUIDE.md), the **ERP** icon opens the ERP forms (**idempiere.html**) directly. A login card
+appears at once: no password, just pick a client, a user and a role.
 
-[**→ ERP bubbles (erp.html)**](https://red1oon.github.io/bim-ootb/erp/erp.html)
+[**→ Open the ERP (idempiere.html)**](https://red1oon.github.io/bim-ootb/erp/idempiere.html)
 
-![The Kernel-ERP bubbles — a rotating constellation of AD entities; tap to dive into records, long-press to open the real iDempiere window](assets/erp_bubbles.png)
-
-**How you move through it (verified in `ad_graph.js`):**
-
-| Gesture on a bubble | What happens |
-|---|---|
-| **Drag** empty space | Orbit the constellation |
-| **Tap** a table bubble | Flies in and dives into *that entity's records* — still inside the globe |
-| **Tap** a record bubble | Expands it / fans out its related records |
-| **Long-press** (~½ s) a bubble | Opens that window (or record) in the **real iDempiere renderer** — `idempiere.html` → the login card |
-| **Double-tap** a bubble | Shortcut: opens *all* records of that table in iDempiere |
-
-So a **long-press** (or double-tap) is the bridge from the playful launcher into the faithful
-iDempiere window described in the rest of this guide. A bubble with no iDempiere window just reports
-that honestly.
-
-**The `⋯` rail** (bottom-right three-dots — the only non-iDempiere chrome) reveals the two concept
-lenses over the same engine:
-
-- **Glass** (`glassbowl.html`) — the engine-as-data "glass bowl" lens.
-- **Gravity** (`glassbowl_gravity.html`) — a central-mass / orbiting-satellites view.
-
-Both are marked *CONCEPT* and run fully offline.
-
-> **Skip straight to the forms:** if you just want the classic ERP, open **idempiere.html** directly
-> (or long-press any bubble). A login card appears immediately — no credentials, just pick a role.
+> **The bubbles page and its two concept views are archived (2026-12-01).** The earlier front door `erp.html`
+> (a rotating constellation of bubbles, one per Application-Dictionary entity) and its two concept lenses,
+> **Glass** (`glassbowl.html`) and **Gravity** (`glassbowl_gravity.html`), were early experiments. Nothing links to them
+> any more. Their files stay in the repository unchanged, so they can still be opened by their own address.
 
 ---
 
@@ -62,7 +38,7 @@ surface with its own section later in this guide — this is navigation only, no
 
 ```mermaid
 flowchart TD
-    A["bubbles front door<br/>(erp.html)"] -->|long-press / double-tap| B["Login<br/>(§1) — pick a role"]
+    A["front door<br/>(the ERP icon)"] --> B["Login<br/>(§1) — pick a role"]
     B --> C["Bottom Pill Bar<br/>(§3) — the one entry point for every tool"]
     C --> D["Windows / Tabs / Fields<br/>(§4, §5) — role-pruned menu → records → forms"]
     D --> E["the Process Button<br/>(§6) — the ▶ on any doc-bearing form"]
@@ -72,9 +48,7 @@ flowchart TD
 
 **How to read it, left to right:**
 
-- **The front door** (§Quick start above) is the bubble launcher — playful, but every bubble is a real
-  AD entity. A long-press or double-tap is the bridge into the classic renderer described below; if you
-  don't want the bubbles at all, open `idempiere.html` directly and skip straight there.
+- **The front door** (§Quick start above): its ERP icon opens `idempiere.html`, the classic renderer described below.
 - **Login (§1)** picks the *role* — GardenUser, Admin, WebService — and the menu you see next is pruned
   live by that role's real `AD_Window_Access`/`AD_Process_Access` grants, not a mock.
 - **The Bottom Pill Bar (§3)** is the one control surface you return to for everything else: opening the
@@ -104,7 +78,7 @@ and have no section of their own yet, so the table below is their documentation.
 
 | Lens | What you see | Open | More |
 |---|---|---|---|
-| **Data Globe · Glass · Gravity** | The bubbles front door and its two concept views | [erp.html](https://red1oon.github.io/bim-ootb/erp/erp.html) | *Quick start*, above |
+| **Data Globe · Glass · Gravity** *(archived prototypes, not linked)* | The former bubbles front door and its two concept views | by address only: erp.html, glassbowl.html, glassbowl_gravity.html | *Quick start*, above |
 | **Dashboard** | Any window's records grouped, as donuts, a list or a timeline | the Dashboard tab of a window | §2 |
 | **Kanban** | Columns are document states; cards are real documents; dragging a card sends a status change, and only the moves that document's workflow allows are offered | [kanban_lens.html](https://red1oon.github.io/bim-ootb/erp/kanban_lens.html) | concept, demo data |
 | **Chat** | The log as a mobile-first conversation; each bubble is one real operation, and absent data is labelled *absent* | [chat_lens.html](https://red1oon.github.io/bim-ootb/erp/chat_lens.html) | concept, demo data |
