@@ -9,8 +9,8 @@
 #   This file owns the e-invoice lane from now on; §48.1 / §48.2 are folded in below (E5, E7) and not repeated.
 
 ## ▶▶ RESUME HERE — call sign **'resume e-invoice'** (opened 2026-11-30)
-**State:** E0 study DONE (this file, §0-§3). Built so far: the RECEIVING side only (SHEET_FRONT_DOOR §48.3/§48.4: a MyInvois XML / JSON / Get Document file dropped
-on the ERP becomes a draft supplier invoice; LIVE 2026-11-30: W-MYINVOIS PASS judged=18 on red1oon.github.io/bim-ootb). **Next = E1** (§4), then E2 ... in order. One bounded slice per session/agent; each slice's
+**State (2026-11-30 late):** E0 study DONE (§0-§3); **E1 plugin shell DONE (§6 spec + §6.1 result, bim-ootb #3574)**. Also built: the RECEIVING side (SHEET_FRONT_DOOR §48.3/§48.4: a MyInvois XML / JSON / Get Document file dropped
+on the ERP becomes a draft supplier invoice; LIVE 2026-11-30: W-MYINVOIS PASS judged=18 on red1oon.github.io/bim-ootb). **Next = E2** (the month, §4) - write its spec section (§7) first; the panel's MY-org gate lands there (§6 'Country'). One bounded slice per session/agent; each slice's
 detailed spec section is appended here BEFORE its code; results under it.
 **Nothing blocked.** The batch-upload template was FOUND without a login (2026-11-30, §0.6): LHDN's portal serves it publicly; E3b can be built.
 **Read first:** §0 (what LHDN actually requires, cited), §1 (the shape), §2 (modules and loading), §4 (the slices).
@@ -156,7 +156,7 @@ A sale whose buyer gets an individual e-invoice but has no TIN in the books -> l
 | # | Slice | Proves | Witness |
 |---|---|---|---|
 | E0 | Study + this spec | — | ✅ 2026-11-30 |
-| E1 | **The plugin shell**: `einvoice_my.mjs` installs / starts / stops / removes through `plugin_registry.js`; its dictionary makes the two tables + the window; the panel entry appears only for an org in MY; uninstall removes them; nothing is fetched before the panel opens | modular, lazy, legacy-shaped | W-EINV-SHELL (bytes per layer; core pure; install as SysAdmin only) |
+| E1 ✅ #3574 | **The plugin shell**: `einvoice_my.mjs` installs / starts / stops / removes through `plugin_registry.js`; its dictionary makes the two tables + the window; the panel entry appears only for an org in MY; uninstall removes them; nothing is fetched before the panel opens | modular, lazy, legacy-shaped | W-EINV-SHELL (bytes per layer; core pure; install as SysAdmin only) |
 | E2 | **The month**: from the books (demo books + till deposits imported) a period's sales classed individual / consolidated / blocked; receipt chains per S §3.6.3(b); split by S §3.6.4; idempotent; the panel's counts | the rules from data, scale | W-EINV-MONTH (counts = an independent SQL count; a chain break; a 101st document; RM10,000.01; relaxation on/off; twice = no duplicate) |
 | E3a | **The writer, UBL 2.1 XML + JSON** per the SDK: each prepared e-invoice written, and READ BACK by the ONE reader (L0) equal on every field; the made file passes the SDK's own sample shape (the 44 samples' field set) | round trip, one reader | W-EINV-WRITE (write → read = data; mutants: a line dropped, the tax type, the TIN) |
 | E3b | **The portal's batch Excel** (format §0.6) written from the same prepared e-invoices; column for column against the template | the free DIY route | W-EINV-BATCH |
@@ -174,3 +174,59 @@ Order of value: E1 → E2 → E3a → E3b → E4 → E5 → E6 → E8 → E9; E7
 mapping words -> MSIC is a list to EXTRACT from LHDN's MSIC catalogue (SDK codes/msic-codes), not to invent; until then the org carries a flag. - Self-billed
 (S §8: foreign suppliers, agents ...) is not in E1-E9; a later slice. - Whether the portal's validated download is the same document as the API's Get Document
 (the §48.3 reader takes both) - to check on the first real file.
+
+## §6 E1 SPEC — the plugin shell (2026-11-30, written before code; Witness W-EINV-SHELL, `erp/tests/witness_einv_shell.js`)
+Read before writing: `erp/plugin_registry.js` (lazy Start = dictionary staged, no code run; `need({window})` activates; uninstall = stop + drop from the store, NO
+uninstall hook), `erp/plugins/pos_integration.mjs` (a view + window as dictionary data), `erp/plugins/bim_document.mjs` (a real table made `IF NOT EXISTS` in
+`activate`), `erp/tests/witness_plugin_id_bands.js` (every band declared, no overlap, no seed collision).
+**What is built:** ONE file `erp/plugins/einvoice_my.mjs`, `manifest.id = 'org.kernel.einvoice-my'`, **Id band 9547001-9547999** (9542xxx-9545xxx are the migrate
+bundles'; 9547xxx has no seed row and no other user). Listed in `builtins.json` **installOnly** (installed, not started: the System Administrator Enables it, as legacy
+ships an inactive bundle) and in `sw.js` PRECACHE (offline-first). `activation: 'lazy'`, `triggers: { windows: [9547001], tables: ['LHDN_EInvoice', 'LHDN_EInvoiceSource'] }`.
+**manifest.dictionary (all data, staged at Start, refcounted, removed on Stop):** AD_Table ×2 (accesslevel 3, isview N), AD_Column for every column below, AD_Reference
+×2 lists (DocKind = the SDK e-invoice types 01 Invoice, 02 Credit Note, 03 Debit Note, 04 Refund Note, 11-14 Self-billed Invoice / Credit / Debit / Refund Note; Status =
+§3's states PR Prepared, FI Filed, VA Valid, RJ Rejected, CA Cancelled, IV Invalid) + their AD_Ref_List rows, AD_Window 9547001 "e-Invoice (Malaysia)" with tab
+**e-Invoice** (level 0) and tab **Sources** (level 1, parent link LHDN_EInvoice_ID), an AD_Field for every column, both tabs READ-ONLY (the rows are written by the
+plugin's own steps E2/E4, never typed: a hand-typed UUID would be a forged LHDN answer), one menu leaf under **Quote-to-Invoice (Sales)** (166) of tree 10.
+Window access: the HOST's pass (`§PLUGIN-ROLE-ACCESS`, legacy `PackInHandler.updateRoleAccess`), no access row is hand-written.
+**Columns** (§3, plus the iDempiere standard columns every table carries and `DocumentNo` = the template's `eInvoiceNumber`, unique per file, §0.6):
+- `LHDN_EInvoice`: LHDN_EInvoice_ID (key), LHDN_EInvoice_UU, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy, DocumentNo (identifier), DocKind,
+  IsConsolidated, DateFrom, DateTo, BuyerTIN, C_Currency_ID, TotalLines, TaxTotal, GrandTotal, Status, BatchFile, UUID, LongId, DateValidated, CancelUntil, ValidationURL, ErrorMsg.
+- `LHDN_EInvoiceSource`: LHDN_EInvoiceSource_ID (key), LHDN_EInvoiceSource_UU, the 7 standard columns, LHDN_EInvoice_ID (parent), AD_Table_ID, Record_ID, ReceiptNo,
+  TotalLines, TaxAmt, GrandTotal; **UNIQUE INDEX on (AD_Table_ID, Record_ID)** (§3: a sale is in at most one e-invoice - a database rule, not code).
+**activate(ctx)** (first open of the window, or a first read of either table): `CREATE TABLE IF NOT EXISTS` both + the unique index, columns from the SAME list the
+AD_Column rows come from (one list, two uses); logs `§EINV-SHELL activate tables=2 created=<n> kept=<n>`. **deactivate**: logs only. **The data tables and their rows
+STAY on Stop and on Remove** - CHANGE to §4 E1's "uninstall removes them": the dictionary (window, menu, AD rows) goes, the record of what was filed with LHDN does not;
+deleting a user's filed-tax record on an uninstall is a destructive op nobody asked for, and the registry has no uninstall hook (none is added). Re-Start finds the rows.
+**Country:** E1 decides nothing by country; the "only for an org in MY" gate belongs to the panel (E2, the first code that has something to show). Said, not hidden.
+**Claims (each a §EINV-SHELL-CHECK, verdict PASS / FAIL / INCONCLUSIVE when nothing judged):**
+- S1 BAND: the file declares 9547001-9547999; every staged numeric id lies inside it; none is a seed row (W-PLUGIN-ID-BANDS re-run must stay PASS).
+- S2 ROLE: install / start / stop / remove as role 102 is refused (`§PLUGIN-ROLE refused`) and changes nothing (band count, store); as role 0 it runs.
+- S3 LAZY: after Start the state is STARTING, the band's dictionary rows are present (window, 2 tabs, menu leaf), `activate` has NOT run (no `§EINV-SHELL activate`
+  line) and NO `lhdn_` table exists in sqlite_master.
+- S4 DEMAND: `need({window: 9547001})` -> ACTIVE; both tables exist; X of N both ways: every AD_Column of each table is a physical column AND every physical column
+  has an AD_Column; every AD_Field's column belongs to its tab's table; Sources tab's parent link column is LHDN_EInvoice_ID with IsParent Y.
+- S5 UNIQUE: a second source row with the same (AD_Table_ID, Record_ID) is refused by the database; a different Record_ID is accepted.
+- S6 STOP / REMOVE: Stop -> band rows = 0, tables and the rows of S5 still there; Remove -> not in the store; install + Start + demand again -> the same rows found,
+  band rows = the S3 count (idempotent, no duplicate dictionary row).
+- S7 PURE HOST: no host source names `lhdn_` / `einvoice` except the two LISTS (`plugins/builtins.json`, `sw.js` PRECACHE): idempiere.html, ad_*.js, plugin_registry.js,
+  plugin_overlay.js, crud_overlay.js, boot.js, till*.js, ws_kernel.js, pdf/*.js core (the door's reader `pdf/door_xml.js` / `invoice_xml.js` already reads MyInvois
+  files since #3573 and is L0 - listed, counted, not new).
+- S8 COST: `§EINV-COST layer=L1 files=1 bytes=<n>`; L2-L5 `files=0 (not built yet)` - printed as ABSENT, never as a pass.
+- S9 BASE: the seed + patches hash is unchanged by Start / demand / Stop.
+**Mutants (EINV_MUTANTS=1, each on a COPY, the rewrite proven applied once, the named check must go FAIL in a child run that prints its verdict):** M1 activation
+'lazy' removed -> S3; M2 the unique index removed -> S5; M3 one AD_Column dropped -> S4; M4 deactivate drops the tables -> S6.
+**Live:** the deployed `erp/plugins/einvoice_my.mjs` on red1oon.github.io/bim-ootb is byte-equal (sha256) to the merged file, and `builtins.json` there lists it.
+
+### §6.1 E1 RESULT (2026-11-30, bim-ootb #3574, branch feat/einvoice-e1-shell)
+Built exactly §6: `erp/plugins/einvoice_my.mjs` (11 KB, 92 dictionary rows in the six counted tables, 109 with the lists / tree node), `builtins.json` installOnly,
+`sw.js` PRECACHE through `erp/modules.json` + `node scripts/gen_manifest.js --write erp` (a hand edit of sw.js is refused by W-MANIFEST-ROUNDTRIP in CI - it was, first push; the generator owns CACHE_VERSION too and did not step it for a lazy .mjs with no ?v= tag). One change made while witnessing: Created / CreatedBy / Updated / UpdatedBy have AD_Field rows but IsDisplayed N (legacy shows them in Record Info).
+Evidence (logs read, not exit codes):
+- `node erp/tests/witness_einv_shell.js` -> `§EINV-SHELL verdict=PASS judged=28 failed=0` (S1-S9 each PASS; `§EINV-SHELL-XOFN columns=43 fields=43`;
+  `§EINV-COST layer=L1 files=1 bytes=11255`, L2..L5 ABSENT). `EINV_MUTANTS=1` -> `§EINV-SHELL-MUTANTS killed=4 of=4` (M1 lazy removed -> S3, M2 unique -> S5, M3 a column -> S4,
+  M4 Stop drops a table -> S6). S9 is stronger than the spec's seed-file hash: the 12 dictionary + access tables after Stop are byte-equal to before Start.
+- `node erp/tests/witness_einv_shell_live.js` (the REAL page, headless, added beyond §6) -> `§EINVL verdict=PASS judged=7 failed=0`: System Administrator Starts it in
+  Plugins & Releases -> STARTING, 92 of 92 declared rows, no lhdn_ table, no code run; GardenWorld Admin finds the leaf under Quote-to-Invoice (Sales), opening it is the first
+  demand (`§EINV-SHELL activate tables=2 created=2`), the generic grid shows 13 of 13 IsDisplayedGrid fields, tab strip [e-Invoice, Sources], 0 page errors.
+  First run was red 3 times, all in the WITNESS's oracles (a guessed row threshold, IsDisplayed vs IsDisplayedGrid, the tab strip's element) - fixed in the witness, not the product.
+- Unchanged: W-PLUGIN-ID-BANDS PASS (band 9547001-9547999 judged), W-PLUGIN-LIFECYCLE 18/0, W-DOOR-PLUGINS 6/0, W-MIS-MENU 6/0.
+**Live check (§6 'Live') PASS 2026-11-30:** #3574 merged (CI fast-checks / e2e / live-json-editor green); red1oon.github.io/bim-ootb/erp/plugins/einvoice_my.mjs sha256 6634d2119da3ba4d... = origin/main's; the site's builtins.json lists it, its sw.js precaches it.
