@@ -1,0 +1,147 @@
+# ⚠ DO NOT REMOVE — E-INVOICE MALAYSIA ('resume e-invoice'): a free, offline-first way for a business to meet LHDN's e-Invoice rules from its own books, till and PDFs
+# Scope: ONE plugin ("e-Invoice Malaysia", `org.kernel.einvoice-my`) on the Kernel ERP that turns what the books already hold (invoices, POS receipts, dropped PDFs) into
+#   LHDN's e-Invoice documents, hands them to LHDN through the user's OWN free MyInvois Portal account (no API, no intermediary), and takes the validated answer back.
+#   Through to its user guide and its film. Country-neutral core + a Malaysia pack, each lazy-loaded; the core ERP, the till and the PDF page gain no e-invoice code.
+# Rules: spec section here BEFORE code, witness first, EXTRACT ONLY (every LHDN rule cites LHDN's own document + version + section), TWIN CARDINAL RULE (the books stay legacy's),
+#   AD-LAYER LAW (a plugin, dictionary rows, no per-window code), no real LHDN call without a sponsor (owner), no novelty claim (§0.4), no paid model calls.
+# READ THE LOG after every run (§-tagged lines); the exit code is not evidence.
+# Born from: prompts/SHEET_FRONT_DOOR.md §48 (MyInvois ideas, 2026-11-30) - its slice A (a dropped MyInvois file drafts) is DONE there (§48.3 spec, §48.4 result, bim-ootb #3573).
+#   This file owns the e-invoice lane from now on; §48.1 / §48.2 are folded in below (E5, E7) and not repeated.
+
+## ▶▶ RESUME HERE — call sign **'resume e-invoice'** (opened 2026-11-30)
+**State:** E0 study DONE (this file, §0-§3). Built so far: the RECEIVING side only (SHEET_FRONT_DOOR §48.3/§48.4: a MyInvois XML / JSON / Get Document file dropped
+on the ERP becomes a draft supplier invoice; LIVE 2026-11-30: W-MYINVOIS PASS judged=18 on red1oon.github.io/bim-ootb). **Next = E1** (§4), then E2 ... in order. One bounded slice per session/agent; each slice's
+detailed spec section is appended here BEFORE its code; results under it.
+**⛔ BLOCKED (one owner fact):** the MyInvois Portal's Batch Upload Excel TEMPLATE (portal: Drafts → Batch Upload → download template; HASiL's "MyInvois Portal
+User Guide, Chapter 13 - Batch Upload"). It sits behind a MyTax login, and no official public copy of its columns was found (2026-11-30). Owner: download it once
+from your own MyInvois account and put it at `~/Projects/einvoice/lhdn_batch_template.xlsx` (local; whether it may be committed depends on its terms). E3b waits on it;
+E1, E2, E3a, E4 do not.
+**Read first:** §0 (what LHDN actually requires, cited), §1 (the shape), §2 (modules and loading), §4 (the slices).
+
+## §0 What LHDN requires — read from LHDN's OWN documents (2026-11-30)
+Sources (downloaded and read with `pdftotext -layout`, never from third-party summaries; those disagreed with each other and with LHDN):
+**G** = IRBM *e-Invoice Guideline* **Version 4.8**, published 30 August 2026 (hasil.gov.my/wp-content/uploads/IRBM-e-Invoice-Guideline.pdf).
+**S** = IRBM *e-Invoice Specific Guideline* **Version 4.7**, published 20 April 2026 (hasil.gov.my/wp-content/uploads/irbm-e-invoice-specific-guideline.pdf).
+**SDK** = sdk.myinvois.hasil.gov.my (codes, document types, Get Document, samples).
+LHDN revises these documents (third-party pages already quote out-of-date thresholds): every number below is DATA in the plugin's rules file (§2.3), re-read on each new version.
+### 0.1 Who must issue, and when
+| Fact | Source |
+|---|---|
+| Phases: >RM100m 1 Aug 2024 · >RM25m-100m 1 Jan 2025 · >RM5m-25m 1 Jul 2025 · **up to RM5m 1 Jan 2026** (turnover of FY2022) | G §1.5 Table 1.1 |
+| **Exempt from issuing: annual turnover or revenue below RM3,000,000** (all kinds of taxpayer), except one with a shareholder / holding / related company of RM3m+ | G §1.6.1(e), §1.6.10 |
+| New businesses: from 2023-2025 with RM3m+ -> 1 Jul 2026; from 2026 -> 1 Jul 2026 or start; below RM3m in year 1 -> 1 Jan of the 2nd year after reaching RM3m | G §1.5 |
+| The duty to ISSUE is the supplier's (the buyer's for a self-billed e-invoice); a buyer may receive normal receipts from a supplier not yet in scope | G §1.5 |
+| **Interim relaxation, up to RM5m: until 31 December 2027** (both the 1 Jan 2026 and 1 Jul 2026 groups). During it a taxpayer MAY: consolidate ALL transactions (even Table 3.6 ones), consolidate self-billed, write anything in the description, and **not issue an individual e-invoice even when the buyer asks**; no prosecution under ITA s.120 if it does (a)/(b) | S §16, Table 16.1, §16.2-16.3 |
+So: a business below RM3m does not have to issue at all (it may volunteer, G §1.6.6) but RECEIVES e-invoices from bigger suppliers; a business of RM3m-RM5m must issue since
+1 Jan 2026 and, until 31 Dec 2027, **one consolidated e-invoice a month is enough**. That is the market this plugin serves first.
+### 0.2 Consolidated e-invoice (sales to buyers who do not ask for one)
+| Fact | Source |
+|---|---|
+| The buyer gets a normal receipt; the supplier aggregates such transactions **monthly** and submits a consolidated e-invoice **within 7 calendar days after month end** | S §3.6.1-3.6.2 |
+| Lines: (a) one line per receipt summary, or (b) **one line per CONTINUOUS chain of receipt numbers** (a break starts a new line), or (c) per branch / location with (a) or (b) | S §3.6.3 |
+| Limits: 5 MB per submission, 100 e-invoices per submission, 300 KB per e-invoice -> split into several consolidated e-invoices | S §3.6.4 |
+| Buyer TIN in a consolidated e-invoice = the General Public TIN **EI00000000010** | S Appendix 1 |
+| Classification code **004 "Consolidated e-Invoice"** | SDK codes/classification-codes |
+| NOT consolidable (Table 3.6): sale of motor vehicles; flight tickets / charter; construction contracts; betting pay-outs; payments to agents / dealers / distributors; **any single transaction above RM10,000 (from 1 Jan 2026)**; electricity (2026); telco postpaid / devices (2026); luxury goods (on hold) — all lifted for RM≤5m firms during the relaxation (§0.1) | S §3.7, Table 3.6 |
+### 0.3 The life of one e-invoice (portal route)
+| Fact | Source |
+|---|---|
+| Create and submit **immediately** when the sale concludes (also debit / credit / refund notes); portal: one form, or **Batch Upload** of a pre-defined Excel | G §2.3.2 |
+| Validation is near real time; LHDN assigns the **Unique Identifier Number (UUID)**, date-time of validation and a **validation link**; the portal returns a PDF visual | G §2.3.3 |
+| The buyer may **reject** and the supplier may **cancel** within **72 hours** of validation; after that only an adjustment note (credit / debit / refund) | G §2.3.6 |
+| A visual representation shared with the buyer must carry the **QR code** of the validation link; until further notice either the e-invoice or its visual may be shared | G §2.3.5, §2.4.4 |
+| Document types 01 Invoice, 02 Credit, 03 Debit, 04 Refund, 11-14 the self-billed ones | SDK codes/e-invoice-types |
+| Using the MyInvois Portal alone is a full route (G §2.3 is the whole portal model; the API, G §2.4, is the other) | G §2.2-2.4 |
+### 0.4 What we may claim (owner rule: no novelty claim)
+May say: **free to use** (our software costs nothing and uses LHDN's own free MyInvois Portal), **offline-first**, **from your own invoice layout or a printed PDF**,
+**one file a month** for a business in the relaxation period. May NOT say: "first", "only", "certified", "LHDN-approved", or that it replaces professional tax advice.
+Malaysian packages (SQL, AutoCount, QNE, Bukku, Qashier ...) already prepare e-invoices, mostly paid; QNE pulls received e-invoices; Qashier exports the batch Excel
+(support.qashier.com) - prior art, said so.
+### 0.5 The owner's direction (verbatim, 2026-11-30) and what is taken from it
+*"Spec this anew so we can 'resume e-invoice' from here on. I know LHDN keeps delaying rollout because as a coder i know they cannot scale such an ops. Their design is
+bloated unlike what i seen in Latin America just using a dongle to fetch invoice sequence. But we can attract maarket by claiming we have free eInvoice solution that is
+hassle free from their printed Invoice etc into our PDF drop in. Just that i am not familiar. Thus take over by studying this and spec it out for implementation. Ensure
+it is modular, scale well, shard lazy load separately till its user guide and film"*; earlier: *"We already got a Unicenta POS kernel version, should we make it
+pluggable into that?"*
+**The Latin American lesson, as read (2026-11-30):** Chile's SII issues a **CAF (Código de Autorización de Folios)** - a signed file holding a RANGE of authorised
+invoice numbers (per document type) that the taxpayer loads into its own billing system, which then numbers and stamps each document LOCALLY; unused folios of an
+expired CAF are annulled on the SII portal (sii.cl instructivo_emision.pdf; SII Res. 24/2016; folios valid about 6 months per a third-party guide - unverified).
+MyInvois has NO such pre-authorised range: every document is validated by LHDN one by one (G §2.3.3). **Taken from it:** our users issue LOCALLY with the books'
+own document sequences (our "folios" - legacy `AD_Sequence`), never wait on LHDN at the counter, and reach LHDN in as few, as large, as late-as-allowed batches as the
+rules permit (the monthly consolidated file, 7 days after month end). LHDN being slow or down never blocks a sale; the plugin's queue simply waits. No claim about
+LHDN's capacity goes into product text.
+**The POS answer:** yes, and with NO till code. The till already DEPOSITS its tickets (`I_Order` / `I_Payment`), head office imports them into the books (prompts/
+POS_PLUGIN_LOCAL_FIRST.md); the plugin reads the month's completed sales from the BOOKS. A receipt is a receipt whether it came from the till or the window.
+
+## §1 The shape: what the user does, start to end
+1. **Every day, nothing new.** Sales are made as today: invoices in the ERP window, tickets on the till, a printed or emailed supplier PDF dropped on the ERP
+   (SHEET_FRONT_DOOR §34 / §40 / §48.3).
+2. **Once a month (by the 7th):** the e-Invoice panel shows last month: N receipts / invoices to consolidate, M customers who need their own e-invoice (a buyer
+   with a TIN in the books), K that cannot be consolidated after the relaxation (Table 3.6), and the files it will make. One press: **"Make this month's e-Invoice
+   files"** -> the batch Excel file(s) for the portal (≤100 documents each), saved to the user's disk. Nothing leaves the machine.
+3. **On the MyInvois Portal (the user's own login):** Drafts → Batch Upload → the file. LHDN validates.
+4. **Back in the ERP:** the user downloads the validated documents from the portal and **drops them on the ERP** (the §48.3 door, already live). The plugin matches
+   each to the books' document(s) by number and keeps UUID, long id, validation time and link; the 72-hour cancel / reject window is shown until it closes.
+5. **Printing:** a validated invoice prints with its QR code (the report engine and the PDF page stamp it); the receipt of a consolidated sale needs none.
+6. **Buying side:** a supplier's validated e-invoice dropped on the ERP drafts the purchase invoice (§48.3, live) and is recorded the same way.
+Everything in 1-6 works with the network off except step 3 (LHDN's portal) and the first load of the plugin's files.
+
+## §2 Modules, sharding, lazy loading, scale
+### 2.1 Layers (each a separate file set; arrows = "uses")
+| Layer | Files (bim-ootb) | Knows | Loaded |
+|---|---|---|---|
+| L0 the door's ONE reader (exists) | `pdf/invoice_xml.js`, `pdf/door_xml.js`, `erp/overlay/door_drop.js` | UBL / CII / MyInvois JSON, reading only | on a file drop (as today) |
+| L1 the plugin bundle | `erp/plugins/einvoice_my.mjs` (`org.kernel.einvoice-my`) | its manifest, its dictionary rows (§3), activate = register the lazy loaders; nothing else | installed by the System Administrator (plugin_registry.js role gate); 0 bytes when not installed |
+| L2 the country-NEUTRAL core | `erp/einvoice/einv_month.js` (a period's documents from the books), `einv_consolidate.js` (receipt chains, splitting by limits), `einv_state.js` (the record's states), `einv_panel.js` (the one panel) | the books and generic rules; no LHDN constant | on opening the panel or a matched drop |
+| L3 the MALAYSIA pack | `erp/einvoice/my/lhdn_rules.json` (§2.3), `lhdn_codes.json` (types, tax types, states, classification - from the SDK code pages, cited), `lhdn_ubl.js` (writer: UBL 2.1 XML + LHDN JSON), `lhdn_batch_xlsx.js` (the portal's Excel), `lhdn_return.js` (match a validated file to the books) | LHDN only | after L2, only when the org's country is MY |
+| L4 stamping | `pdf/einv_stamp.js` (QR + UUID on a PDF), reuses `erp/qrcode.min.js` (already vendored, licence `oplogpic/qrcode-generator.LICENSE`) | a link -> a QR on a page | when a validated invoice is printed or opened on the PDF page |
+| L5 transports | `erp/einvoice/transport_portal.js` (files out, files in: the DEFAULT, free) · `transport_api_mock.js` (§48 slice B, concept) · `transport_api.js` (LHDN API, **disabled** until a sponsor) | how documents reach LHDN | only the selected one |
+Another country later = another pack beside `my/` (e.g. Peppol `sg/`), L1-L2 unchanged. The core ERP pages (`erp/idempiere.html`, `boot.js`), the till (`erp/till*.js`) and
+the PDF page core gain **no line**: W-CORE-PURE stays PASS and a witness counts the bytes each layer brings.
+### 2.2 Scale
+- A month is read **by period, in pages** (SQL `LIMIT/OFFSET` over `C_Invoice` by DateInvoiced), never the whole history; consolidation streams chain by chain.
+- Output is split by LHDN's own limits (S §3.6.4: 100 documents / 5 MB / 300 KB each) and the batch Excel's (100 documents / 25 MB per third-party guides -
+  to confirm from the template, ⛔). Each file is built and released before the next (no second copy of a month in memory).
+- Work is **idempotent**: a source document belongs to at most ONE e-invoice (a unique index on the link table, §3); pressing "Make" twice adds only what is new.
+- Every heavy pass ends with a `§EINV-COST docs= files= bytes= ms= heapMB=` line (CLAUDE.md PERF BUDGET).
+- Phones: the panel and the month run on a phone (no Excel app needed to WRITE the file - SheetJS, already lazy in `erp/`); measured, not assumed.
+### 2.3 LHDN's rules are DATA, not code
+`lhdn_rules.json` holds every number of §0 with its source: `{ "exemptBelow": 3000000, "src": "G v4.8 §1.6.1(e)" }`, the phase table, the relaxation end per phase,
+the consolidation deadline (7 days), the per-transaction limit (10000 from 2026-01-01), Table 3.6's activities (by MSIC code where LHDN gives one; else by a flag on the
+org), the 72-hour window, the size limits, the General Public TIN, classification 004. A new LHDN version = a new rules file + a witness re-run, no code change.
+The panel prints which guideline version it applies ("Rules: LHDN e-Invoice Guideline v4.8, Specific Guideline v4.7").
+
+## §3 Data: where the e-invoice state lives (legacy-shaped)
+The books' documents are NOT changed (twin rule). The plugin adds its OWN tables through its dictionary (as an iDempiere plugin's 2Pack does), prefix `LHDN_`:
+- **`LHDN_EInvoice`** - one row per e-invoice we prepare: AD_Client_ID, AD_Org_ID, DocKind (01..14), IsConsolidated, DateFrom/DateTo (the month of a consolidated one),
+  BuyerTIN (EI00000000010 when consolidated), Currency, TotalLines, TaxTotal, GrandTotal, **Status** (Prepared → Filed (in batch file X) → Valid | Rejected |
+  Cancelled | Invalid), BatchFile, UUID, LongId, DateValidated, CancelUntil (= DateValidated + 72 h), ValidationURL, the LHDN error text when Invalid.
+- **`LHDN_EInvoiceSource`** - one row per source document in it: AD_Table_ID + Record_ID (a `C_Invoice` normally), the receipt number, its amounts; **unique on
+  (AD_Table_ID, Record_ID)** -> a sale is in at most one e-invoice.
+- Access: AccessLevel 3 (client + org), the plugin's own window (Header / Sources tabs) from the dictionary - the generic AD engine shows it, no window code.
+How a sale is classed (extract only, from the books): the customer's `C_BPartner.TaxID` present -> an **individual** e-invoice (the buyer asked / is a business);
+absent -> **consolidated**; above RM10,000 or in a Table 3.6 activity -> individual, unless the org is in the relaxation (§0.1) -> consolidated allowed, said so.
+A sale whose buyer gets an individual e-invoice but has no TIN in the books -> listed for the user to fill the TIN or the MyKad (S Table 3.3), never invented.
+
+## §4 Slices (in order; each: its own spec section appended here first, then code, witness, live check)
+| # | Slice | Proves | Witness |
+|---|---|---|---|
+| E0 | Study + this spec | — | ✅ 2026-11-30 |
+| E1 | **The plugin shell**: `einvoice_my.mjs` installs / starts / stops / removes through `plugin_registry.js`; its dictionary makes the two tables + the window; the panel entry appears only for an org in MY; uninstall removes them; nothing is fetched before the panel opens | modular, lazy, legacy-shaped | W-EINV-SHELL (bytes per layer; core pure; install as SysAdmin only) |
+| E2 | **The month**: from the books (demo books + till deposits imported) a period's sales classed individual / consolidated / blocked; receipt chains per S §3.6.3(b); split by S §3.6.4; idempotent; the panel's counts | the rules from data, scale | W-EINV-MONTH (counts = an independent SQL count; a chain break; a 101st document; RM10,000.01; relaxation on/off; twice = no duplicate) |
+| E3a | **The writer, UBL 2.1 XML + JSON** per the SDK: each prepared e-invoice written, and READ BACK by the ONE reader (L0) equal on every field; the made file passes the SDK's own sample shape (the 44 samples' field set) | round trip, one reader | W-EINV-WRITE (write → read = data; mutants: a line dropped, the tax type, the TIN) |
+| E3b | **The portal's batch Excel** (⛔ the template) written from the same prepared e-invoices; column for column against the template | the free DIY route | W-EINV-BATCH |
+| E4 | **The return**: validated files dropped -> matched to `LHDN_EInvoice` by number + issuer TIN; UUID / long id / time / link stored; 72 h window; a Cancelled / Rejected / Invalid answer recorded, never silently; an unknown document said so | the loop closes | W-EINV-RETURN (builds on W-MYINVOIS) |
+| E5 | **The QR**: a Valid e-invoice prints with its QR + UUID (report engine) and the PDF page stamps it on the user's own PDF (L4, `erp/qrcode.min.js`); our own QR reader (`pdf/code_scan.js`) reads it back = the link | the printed proof | W-EINV-QR |
+| E6 | **The PDF door into the month**: a sale made from a printed / scanned PDF (SHEET_FRONT_DOOR §34, marks) lands in the books and in the month like any other | "from your printed invoice" | W-EINV-MONTH case |
+| E7 | **API concept**: the settings panel (Mock default, the user's own sandbox, Production disabled) + the local mock + fetch-by-UUID (SHEET_FRONT_DOOR §48 slice B, §48.2 - specs there are the source) | concept only, 0 requests leave 127.0.0.1 in Mock | W-MYINVOIS-MOCK, W-MYINVOIS-SETTINGS |
+| E8 | **The user guide** (docs page, `scripts/safe_gh_deploy.sh` only): who must issue (§0.1, cited), the monthly loop §1 with screenshots taken by the guide pipeline, limits, what we do not claim | — | the guide witness (links, images exist) |
+| E9 | **FILM 6 "Malaysian E-Invoice Simplest App"** (prompts/FILM_KILLER_FRONT_DOOR.md pipeline; split screen + real key sounds; never pushed, scripts only): a month of receipts -> one file -> the portal shown as the user's step (no real login filmed) -> the validated file dropped back -> a QR on the invoice | — | the film checks (INK, BANNER, ...) |
+Order of value: E1 → E2 → E3a → E4 → E5 → (E3b when the template arrives) → E6 → E8 → E9; E7 only when asked.
+**Agents:** one Sonnet builder per slice at most (owner: cut token-wasting agents), own `/tmp/wt-*` worktree, DRAFT PR; the coordinator re-runs its witness local + live.
+
+## §5 Open questions (none blocks E1-E4)
+- ⛔ the batch template (top). - Table 3.6 by MSIC: LHDN gives activities in words; the org's MSIC code (in the e-invoice, G Appendix 1) is the only data hook - the
+mapping words -> MSIC is a list to EXTRACT from LHDN's MSIC catalogue (SDK codes/msic-codes), not to invent; until then the org carries a flag. - Self-billed
+(S §8: foreign suppliers, agents ...) is not in E1-E9; a later slice. - Whether the portal's validated download is the same document as the API's Get Document
+(the §48.3 reader takes both) - to check on the first real file.
