@@ -3178,3 +3178,20 @@ text equals `pdf/README.md` rendered (one source); every link answers (status re
 licence named matches it; no novelty word ("first", "only", "unique", "revolutionary") in the panel; the concept list present; the ERP page has NO README
 button (the twin rule); W-LOCAL-INSTALL still follows the README's steps from a clean download. Mutants: a library's licence misnamed, a dead link shown,
 a novelty word, the panel needing the network, a README button injected into the ERP.
+
+## 45. The sample invoice must recompute like Excel (found by the owner on the LIVE site 2026-11-30: "can edit but it does not compute again"; spec before code)
+**Measured on main `bc9c2f76`, the page's own sample invoice (`pdf/corpus/make_sample_invoice.js`), the shipped engine:** the reader proves ONE formula
+(`SUM:E11`); editing quantity C8 2 -> 3 changes C8 only; price D8 changes D8 only; amount E8 changes E8 and E11 but NOT the total E12. The sample REPORT
+follows (W-EDIT-SHEET E3 LIVE `PASS judged=12 followed=D28,F10,F28`), so the owner met the invoice. **Two relations missing:** quantity x price (R-D, built
+and witnessed on DRAFT #3559, held in §36.6 only because it moved no REACH count - wrong for the user: on a document where the product holds, an edit
+must recompute like Excel) and **total = subtotal (+ tax - discount)** (§30.3 item 2, R-C, never built).
+**Rule.** (1) Revive R-D from #3559 onto main (its `PROD` formula, `decMulRound`, the follow in `figureEdits`; rounding half-up to the amount's decimals).
+(2) R-C, the smallest correct form: below a proved SUM, a figure in the SAME column that equals that SUM (total = subtotal), or that equals the SUM plus /
+minus figures printed between them in that column (tax, discount: z = x + y, z = x - y - read from the page's own figures, exact decimals), is a formula
+of them - only when it holds as printed. (3) Then on the sample invoice: C8 or D8 edited -> E8, E11, E12 follow in ONE writer call; E8 edited -> E11, E12;
+typing over E12 stays "typed over a formula" (red if it disagrees), as §30.1. (4) The same §30 guarantees: one Undo, one history entry, a check that did not
+hold is never repaired, exact decimals.
+**Witness:** W-PDF-WRITE + W-EDIT-SHEET claims on the SAMPLE INVOICE through the real page (the three edits above, poppler reads every followed figure,
+Undo bytes-identical), local AND LIVE; the reach guard of §36 over both corpora (no ADD_UP lost, no sheet changed where not reached - R-D's guard was all
+zero); mutants: product off, total-equals-subtotal off, a tax line ignored, a non-holding relation followed. Also (owner, same test): the lightbulb in the
+bar gets the WORD "Guide" beside it (an icon alone was missed), as the README button carries its word (§44).
