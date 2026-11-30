@@ -298,3 +298,59 @@ New: the **invite** card ("Masih dalam percubaan. Penguji dipelawa. Sila hubungi
 fit 8/8 DETAIL · VOICE_ERP text + subtitles PASS · the English-only ASR pronunciation check says N/A for ms (not judged, not PASS). Translated by the build session, not native-reviewed (said on the card).
 Same day: the guides reviewed to the new front door (ERPUserGuide quick start + map + lens row, USER_GUIDE and index in 7 languages, OFFLINE_INSTALL_GUIDE): the ERP icon opens idempiere.html;
 erp.html / Glass / Gravity named as archived prototypes (bim-ootb #3575).
+
+## §9 E2 SPEC — your own sales are filed for LHDN at Complete, and by period (2026-12-01, written before code; Witness W-EINV-MONTH, `erp/tests/witness_einv_month.js`)
+Starts from §8 (AGREED): the e-invoice flows from the invoice's Complete. Built in the SAME bundle `erp/plugins/einvoice_my.mjs` (band 9547001-9547999) + its lazy L2/L3 files; no host line.
+### 9.1 Parts
+1. **The rules as DATA** `erp/einvoice/my/lhdn_rules.json` (§2.3): every number with its LHDN source: generalPublicTin EI00000000010 (S App.1), consolidatedClassification 004 (SDK),
+   perTransactionLimit 10000 MYR from 2026-01-01 (S §3.7 Table 3.6), consolidationDays 7 (S §3.6.2), relaxationUntil 2027-12-31 (S §16), docTypes 01..14 (SDK), limits 100 docs / 5 MB / 300 KB
+   (S §3.6.4), cancelHours 72 (G §2.3.6). A witness check re-reads each value against §0 of THIS file (the copy of LHDN's text), so a drift between the two is caught.
+2. **The classifier** `erp/einvoice/einv_month.js` (L2, country-neutral, pure; rules passed in, no LHDN constant): `classify(sale, org, rules)` -> `{ kind: 'individual'|'consolidated', why, flags[] }`:
+   buyer TaxID present -> individual ("the buyer has a tax number"); else consolidated; GrandTotal in MYR above perTransactionLimit -> individual, UNLESS the org is in the relaxation (§0.1) -> consolidated
+   with flag `over-limit-relaxed`; a sale in another currency with no MYR rate in the books -> consolidated with flag `no-myr-rate` (the threshold is not judged, said - never guessed).
+   `chains(receiptNos)` -> the CONTINUOUS runs of receipt numbers (S §3.6.3(b)): same prefix, consecutive integer tail; a break starts a new chain.
+   Table 3.6 activities are NOT judged in E2 (§5 open question: MSIC mapping) - said in the process result.
+3. **The after-Complete handler** (§8): the bundle subscribes `adempiere/doc/afterComplete` on `c_invoice` (GATE topic: legacy's DOC_AFTER_COMPLETE runs inside the document's trx and may write there;
+   ours writes in the SAME op group). It acts only when: IsSOTrx=Y, the doc is an invoice (DocBaseType ARI; credit notes ARC are NOT filed in E2 - said), the invoice's ORG is in Malaysia
+   (AD_OrgInfo -> C_Location -> C_Country.CountryCode = 'MY'). It NEVER returns an error (an error would block the Complete, legacy fireDocValidate :581-671): every failure is caught and logged
+   `§EINV-FILE-ERR`, the Complete goes on. Writes: individual -> one LHDN_EInvoice (DocKind 01, IsConsolidated N, BuyerTIN = the partner's TaxID, totals = the invoice's, Status PR) + one source row;
+   consolidated -> the org's open consolidated LHDN_EInvoice for that MONTH of DateInvoiced (DateFrom/DateTo = the month, BuyerTIN EI00000000010, Status PR; made on the first sale of the month)
+   gains one source row and its totals are the sum of its sources. The unique index (§3) refuses a sale twice: re-completing / re-running adds nothing. Log: `§EINV-FILE invoice=<no> kind= why= einv=<id>`.
+4. **The period process** "Prepare e-Invoices" (AD_Process in the band, params Organization + Date From + Date To; dictionary rows; class in a hot chunk `erp/einvoice/einv_process.mjs`): files every
+   COMPLETED sales invoice of the org and period that is in no e-invoice yet, through the SAME function as the handler (sales completed before the plugin was started; till sales imported).
+   Result (the AD process message, generic UI - replaces the custom panel of §2.1): `filed=<n> individual=<n> consolidated=<n> into <m> monthly e-invoice(s) · chains=<k> · flagged: <list> ·
+   already filed: <n> · not judged: Table 3.6 activities`. Idempotent.
+5. **The relaxation flag**: AD_SysConfig `LHDN_EINVOICE_RELAXATION` (Y/N), org-level (legacy MSysConfig.getValue(name, default, client, org)); default **N** (the strict rule) - the user sets Y for an
+   org of RM5m or less until 2027-12-31 (§0.1). After relaxationUntil the flag is ignored (rule date, from the rules file).
+6. **NOT in E2** (said): the e-Invoice tab on the Invoice window (§8.2) = **E2b**, next; the batch Excel = E3b; byte-size splitting (300 KB / 5 MB) = E3a (bytes exist only once written);
+   credit / debit / refund notes; self-billed.
+### 9.2 Claims (W-EINV-MONTH, Node, the real model layer + the registry; each names its issue; INCONCLUSIVE when nothing judged)
+- M1 RULES: every value of lhdn_rules.json equals the same value in §0 of this file (extracted), and carries a source.
+- M2 GATE: an org NOT in MY: completing a sales invoice files nothing (0 rows); the Complete succeeds.
+- M3 INDIVIDUAL: an MY org, a buyer WITH TaxID: Complete -> one LHDN_EInvoice (IsConsolidated N, BuyerTIN = the TaxID, GrandTotal = the invoice's, Status PR) + one source row (AD_Table_ID 318, Record_ID).
+- M4 CONSOLIDATED: three buyers without TaxID in one month -> ONE consolidated e-invoice (BuyerTIN EI00000000010, DateFrom/DateTo = the month's first/last day), 3 source rows, totals = their sum
+  (independent SQL oracle); a sale of the NEXT month -> a second consolidated e-invoice.
+- M5 LIMIT: a sale of RM 10,000.01 without TaxID -> individual (why=over-limit) with relaxation N; with LHDN_EINVOICE_RELAXATION=Y -> consolidated, flag over-limit-relaxed. RM 10,000.00 -> consolidated.
+- M6 NEVER BLOCKS: a handler fault (planted: the rules file unreadable) -> the Complete still succeeds (DocStatus CO), `§EINV-FILE-ERR` logged, nothing filed.
+- M7 IDEMPOTENT: the period process over the same month again -> filed=0, already filed = n; no new row.
+- M8 PROCESS: sales completed while the plugin was STOPPED are filed by the process (not by the handler), the same classes as M3/M4.
+- M9 CHAINS: receipt numbers 101,102,103,105,106 -> 2 chains [101-103],[105-106]; prefix change starts a chain.
+- M10 STOP: after Stop no sale is filed on Complete (the subscription is gone with the bundle); the rows filed before remain.
+**Mutants (EINV_MUTANTS=1):** the MY gate removed -> M2; TaxID ignored -> M3; the limit ignored -> M5; the handler returns its error -> M6; the unique check bypassed (insert twice) -> M7.
+**Live:** W-EINV-SHELL-LIVE extended: on the real page, an MY-configured org completes one sale -> the e-invoice row appears in the e-Invoice (Malaysia) window grid.
+### §9.3 E2 RESULT (2026-12-01, bim-ootb #3576, branch feat/einvoice-e2-month)
+Built as §9.1 with these differences, each found while witnessing: (a) the handler does NOT test DocStatus = CO - legacy fires DOC_AFTER_COMPLETE inside completeIt, before DocumentEngine sets CO;
+only the period process selects CO/CL. (b) the plugin's own rows are read with `trx.find` (base + this transaction's pending writes), never `trx.q` (base only): a period run files many sales in
+ONE transaction. (c) a fault rolls back ONLY the handler's own rows (`trx.setSavepoint` / `rollbackTo`) and the Complete goes on; `Prepare e-Invoices` files that sale later (proved in M8).
+(d) a non-MYR sale is consolidated with flag `not-myr` (the RM limit is not judged; no currency conversion in E2). (e) the process lives in the bundle's lazy activation (no separate hot chunk:
+the bundle itself is lazy); `C_Invoice` joined the bundle's trigger tables, so the first invoice activity wakes it BEFORE the save (crud_overlay `_needThen`). (f) W-EINV-SHELL S8 changed from
+"L1 under 16 KB" to "no LHDN number in code" (the bundle now carries the handler glue; §2.3 is what must hold). (g) the consolidated e-invoice's own number is `CONS-<yyyy-mm>-<org id>`.
+Evidence (logs read): `node erp/tests/witness_einv_month.js` -> `§EINV-MONTH verdict=PASS judged=29 failed=0` (M1-M10 each PASS); `EINV_MUTANTS=1` -> `killed=5 of=5` (MY gate off -> M2, TaxID
+ignored -> M3, limit ignored -> M5, handler vetoes -> M6, filed twice -> M7). `witness_einv_shell.js` 28/0 + 4/4 mutants. `witness_einv_shell_live.js` 11/0, its new L4 on the REAL page: a fresh page
+restores the plugin asleep; the window's own Complete (`__crud.process`) on a MYR sale at HQ (in MY) woke it (`§EINV-E2 ready` before `§EINV-FILE ... kind=consolidated`) and the e-Invoice window
+shows `HQ CONS-2026-11-11 ... EI00000000010 42 0 42`. W-MANIFEST-ROUNDTRIP 49/49, W-PLUGIN-ID-BANDS, W-PLUGIN-LIFECYCLE 18/0.
+**Seen, open (E2b):** the window's Status column shows the code `PR`, not the list name "Prepared" (the e-Invoice Type column shows its name) - fix with the Invoice tab.
+**Next = E2b:** the e-Invoice tab on the Invoice window (§8.2) + the Status display; then E3a (UBL/JSON writer) and E3b (the portal's batch Excel).
+**Open decision for the owner (asked 2026-12-01):** *"for micro businesses can they still operate entirely using our drop in PDF to this without iDempiere UI handling?"* Today issuing needs the
+sale as an ERP invoice (drop -> draft -> one Complete). Options: (1) keep the ERP as the engine but hidden - the drop page offers "Complete and file" itself (recommended: the books stay the
+truth); (2) an ERP-free path - the PDF page writes LHDN's batch Excel straight from dropped invoices (no ledger). Note: below RM3m a business need not issue at all (§0.1).
