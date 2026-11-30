@@ -3086,3 +3086,29 @@ e-invoice keeps its data (it is still that invoice) and says so ("The attached i
 W-PDF-ORGANISE: a rotate / reorder / delete of a public ZUGFeRD file keeps its attachment byte for byte and `invoice_xml.js` reads the same invoice; the
 organised file dropped on the local ERP drafts the same as the original (W-XML-DROP's comparison); extract / split / merge say the loss; mutant: the
 same-document path switched to page copies -> the attachment lost -> FAIL.
+
+### 41.2 RESULT 2026-11-30 - ORGANISE (41-A) merged, LIVE (bim-ootb #3568 `bc9c2f76`; Sonnet builder; coordinator re-ran each step, local + live)
+**What the user gets:** Organise in the page's bar -> a grid of page thumbnails with a SIZE control (slider, - / +, Ctrl+wheel, Ctrl+= / Ctrl+- / Ctrl+0;
+the default fits the window: 5 per row at 1400 px, 2 on a phone); select (click, Shift, Ctrl/Cmd, Ctrl+A, Space, tap); reorder by drag, Alt+Left/Right, or
+long-press; rotate (`/Rotate`, never redrawn), delete, insert blank (the neighbour's size); Extract; Split (ranges `1-3, 5, 8-` with the range words /
+every N / every page -> ONE store-only .zip of our own, ~30 lines, CRC-32 per PKWARE APPNOTE); Add PDF (merge); Undo / Redo (Organise's own stack); every
+step SAYS what it did ("Rotated page 2 right. 3 pages.", "Undone: removed page 3."); Download; Done. pdf-lib 1.17.1 (MIT) vendored UNMODIFIED at
+`pdf/lib/pdf-lib/` (sha256 `0f9a5cad...694f`; the coordinator re-downloaded the npm tarball: integrity and file hash equal), loaded only on the first
+press, not precached (lazy kept; offline after one press witnessed); saved with `useObjectStreams:false`.
+**§41.1 attachments:** same-document steps change the loaded source in place (`assembleInPlace`), so the attached invoice data, `/AF`, XMP and the outline
+stay - 71 of 71 public e-invoices keep their data byte for byte, the organised file drafts in the ERP the same as the original; extract / split / merge
+are page copies and say the loss in §41.1's words. **A pdf-lib 1.17.1 defect found and worked around in OUR code:** reading a stream whose `/Length` is an
+indirect number, it trims the end-of-line before `endstream` and takes the stream's last data byte with it when that byte is 0x0D - the flate data then
+fails its checksum (ghostscript: "ignoring zlib error: incorrect data check"); `repairStreams` puts the byte back from the source; real-file noise 14 -> 0.
+| Coordinator's runs | Verdict |
+|---|---|
+| W-PDF-ORGANISE local, mutants | `§PDFORG-VERDICT PASS-PARTIAL judged=103 failed=0`, `§PDFORG-MUTANTS killed=15/15` (redraw, dropmerge, undooff, norange, nohistory, nosaid, keydead, touchdead, zipcrc, emptysheet, copies, noinvsay, nostatus, zoomdead, eager) |
+| W-PDF-ORGANISE `PDFORG_REAL=1` (public 91 + this machine 153 readable, counts only) | `§PDFORG-VERDICT PASS judged=104 failed=0`; rotate / extract / split (757 parts) / merge (137): pages and words right on every result, ghostscript silent, 0 edits lost, 6 owner-password files refused in words |
+| engine (node, in the CI tier) | `§PDFORGE-VERDICT PASS judged=27`, `killed=5/5` |
+| **LIVE** (`PDFORG_URL`, after the deploy; live `organise.js` == main) | `§PDFORG-VERDICT PASS-PARTIAL judged=100 failed=0` (mutants and O9's ERP half local-only) |
+| keep-green | W-PDF-STANDALONE 30 (7/7), W-PDF-MARKS 55, W-EDIT-SHEET 75 (19/19), W-PDF-WRITE 126 (29/29), W-PDFED-PAGE 20, W-PDF-MOBILE 50, W-LOCAL-INSTALL 18, W-XML-DROP node 39 |
+**What it lost on real files (page-copy path, said in words):** bookmarks 7 public / 65 machine files, links to other pages 0 / 12 files (356 links),
+form fields 0 / 0. **Witness lesson:** the first machine-run "noise" was a 79 MB merge whose ghostscript render outlived the 120 s limit - not a PDF defect;
+the pairs now follow the content hash (the same on every run) and a render past 300 s is counted TIMED OUT, never a message. **Next: 41-B crop + page
+numbers** (the yardstick's last 2 of these 8 tools). Seen by the film builder, not this slice: the drafted invoice's header Description takes the first
+line's text (the import's single Description column feeds header and line - legacy's own staging; parity point, not changed).
