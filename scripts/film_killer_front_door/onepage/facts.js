@@ -14,7 +14,7 @@ const puppeteer = require(process.env.PUPPETEER_PATH || path.join(os.homedir(), 
 const XLSX = require(path.join(OOTB, 'erp/xlsx.mini.min.js'));
 const BASE = (process.env.BASE || 'https://red1oon.github.io/bim-ootb/').replace(/\/?$/, '/'), HOST = new URL(BASE).host;
 const OUT = path.join(__dirname, process.env.OUTD || 'out'), SHOTS = path.join(OUT, 'shots'); fs.mkdirSync(SHOTS, { recursive: true });
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kfd4_')), STAGES = (process.env.STAGES || (process.env.FILM === '2' ? 'erp2' : process.env.FILM === '1' ? 'pdf,offline,phone' : 'pdf,report,books,offline,phone')).split(',').reduce((a, x) => a.concat(x === 'pdf' ? ['b1', 'b2a', 'b2b', 'pic'] : [x]), []);
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kfd4_')), STAGES = (process.env.STAGES || (process.env.FILM === '3' ? 'org3' : process.env.FILM === '2' ? 'erp2' : process.env.FILM === '1' ? 'pdf,offline,phone' : 'pdf,report,books,offline,phone')).split(',').reduce((a, x) => a.concat(x === 'pdf' ? ['b1', 'b2a', 'b2b', 'pic'] : [x]), []);
 const L = (m) => console.log('§FACTS ' + m), sleep = (ms) => new Promise(r => setTimeout(r, ms)), J = JSON.stringify;
 const FACTS = path.join(OUT, 'facts.json'), out = fs.existsSync(FACTS) && process.env.KEEP ? JSON.parse(fs.readFileSync(FACTS, 'utf8')) : { states: {}, net: {} };
 out.made = new Date().toISOString(); out.base = BASE; out.ootb = cp.spawnSync('git', ['-C', OOTB, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).stdout.trim(); out.ootbShort = out.ootb.slice(0, 8); out.d = out.d || {};
@@ -33,8 +33,8 @@ function rasterDiff(A, B, boxes, pad) { if (!A || !B || A.w !== B.w || A.h !== B
 
 (async () => {
   // ===== 0. the live site is the build the tree says it is (md5 of the files the film shows)
-  const FILM2 = process.env.FILM === '2';
-  const refFiles = FILM2 ? [] : ['pdf/index.html', 'pdf/edit_layer.js', 'pdf/pdf_write.js', 'pdf/pdf_open.js', 'pdf/pdf_history.js', 'pdf/report_reader.js', 'erp/sheet_addin/file_it.html'];
+  const FILM2 = process.env.FILM === '2', FILM3 = process.env.FILM === '3';
+  const refFiles = FILM2 ? [] : FILM3 ? ['pdf/index.html', 'pdf/organise.js', 'pdf/organise_ui.js', 'pdf/door_xml.js', 'pdf/invoice_xml.js', 'pdf/pdf_write.js', 'pdf/pdf_open.js', 'pdf/pdf_history.js', 'pdf/lib/pdf-lib/pdf-lib.min.js'] : ['pdf/index.html', 'pdf/edit_layer.js', 'pdf/pdf_write.js', 'pdf/pdf_open.js', 'pdf/pdf_history.js', 'pdf/report_reader.js', 'erp/sheet_addin/file_it.html'];
   const md5 = (b) => require('crypto').createHash('md5').update(b).digest('hex').slice(0, 8);
   // taken at the START and again at the END of the recording: if the live site changed in between, the stage that ran across the change must be re-recorded
   const liveCheck = () => { const live = {}; for (const f of refFiles) { const r = cp.spawnSync('curl', ['-s', '-L', BASE + f], { maxBuffer: 1 << 27 }); live[f] = md5(r.stdout) + '/' + md5(fs.readFileSync(path.join(OOTB, f))); }
@@ -43,6 +43,7 @@ function rasterDiff(A, B, boxes, pad) { if (!A || !B || A.w !== B.w || A.h !== B
     const rp = cp.spawnSync('curl', ['-s', '-L', BASE + 'erp/overlay/ninja/report_pill.js'], { encoding: 'utf8', maxBuffer: 1 << 26 }).stdout, np = cp.spawnSync('curl', ['-s', '-L', BASE + 'erp/overlay/ninja/ninja_pdf.js'], { encoding: 'utf8', maxBuffer: 1 << 26 }).stdout;
     const fj = cp.spawnSync('curl', ['-s', '-L', BASE + 'erp/sheet_addin/file_it.js'], { encoding: 'utf8', maxBuffer: 1 << 26 }).stdout;
     const dd = cp.spawnSync('curl', ['-s', '-L', BASE + 'erp/overlay/door_drop.js'], { encoding: 'utf8', maxBuffer: 1 << 26 }).stdout, ei = cp.spawnSync('curl', ['-s', '-L', BASE + 'erp/idempiere.html'], { encoding: 'utf8', maxBuffer: 1 << 26 }).stdout;
+    if (FILM3) { const mk3 = { door_drop: /Cancelled: nothing was created\./.test(dd) && /This document needs /.test(dd) && /Choose an organisation at login/.test(dd) && /DOOR-DROP-XML-SIDE/.test(dd), erp_page: /idmp-login/.test(ei) }; if (!mk3.door_drop || !mk3.erp_page) diff.push('door markers ' + J(mk3)); return { files: live, differ: diff, minifiedMarkers: mk3, at: new Date().toISOString(), overlayHash: md5(dd) + '/' + md5(ei) }; }
     if (FILM2) { const mk2 = { door_drop: /Cancelled: nothing was created\./.test(dd) && /This document needs /.test(dd) && /not marked for the ERP yet/.test(dd) && /Choose an organisation at login/.test(dd), erp_page: /idmp-login/.test(ei) }; if (!mk2.door_drop || !mk2.erp_page) diff.push('door markers ' + J(mk2)); return { files: live, differ: diff, minifiedMarkers: mk2, at: new Date().toISOString(), overlayHash: md5(dd) + '/' + md5(ei) }; }
     const markers = { file_it_draft: /Nothing is posted to the accounts yet: open it in the ERP and press Complete\./.test(fj), report_pill: /np-dl-pdf/.test(rp) && /np-sample-/.test(rp) && /NINJA-REPORT-PILL/.test(rp), ninja_pdf: /NINJA_PDF/.test(np) && /overflowNumbers/.test(np) }; if (!markers.file_it_draft || !markers.report_pill || !markers.ninja_pdf) diff.push('erp overlay markers ' + J(markers));
     return { files: live, differ: diff, minifiedMarkers: markers, at: new Date().toISOString(), overlayHash: md5(rp) + '/' + md5(np) + '/' + md5(fj) }; };
@@ -52,7 +53,7 @@ function rasterDiff(A, B, boxes, pad) { if (!A || !B || A.w !== B.w || A.h !== B
 
   // ===== inputs made now, in the temp folder (never committed)
   const PIC = path.join(tmp, 'report_with_letterhead.pdf'), LONG = path.join(tmp, 'long_report_2400_pages.pdf');
-  if (process.env.FILM !== '2') { // the LETTERHEAD report (owner, Film 1: "craft a PDF that has an image banner ... and ensure they show up well"): a banner generated by make_letterhead.py (PIL; nothing from any brand or owner file), drawn by ghostscript ABOVE the corpus trial balance on a page made 80 pt taller; the table and its text are the corpus file's own
+  if (process.env.FILM !== '2' && process.env.FILM !== '3') { // the LETTERHEAD report (owner, Film 1: "craft a PDF that has an image banner ... and ensure they show up well"): a banner generated by make_letterhead.py (PIL; nothing from any brand or owner file), drawn by ghostscript ABOVE the corpus trial balance on a page made 80 pt taller; the table and its text are the corpus file's own
     const mk = cp.spawnSync('python3', [path.join(__dirname, 'make_letterhead.py'), path.join(tmp, 'lh')], { encoding: 'utf8' }); if (mk.status !== 0) throw new Error('the letterhead was not made: ' + mk.stderr);
     const g = cp.spawnSync('gs', ['-q', '-dNOPAUSE', '-dBATCH', '-sDEVICE=pdfwrite', '-dCompatibilityLevel=1.4', '-dDEVICEWIDTHPOINTS=681', '-dDEVICEHEIGHTPOINTS=606.5', '-dFIXEDMEDIA', '-sOutputFile=' + PIC, path.join(tmp, 'lh', 'banner.ps'), '-f', TB], { encoding: 'utf8' });
     const un = cp.spawnSync('pdfunite', Array(200).fill(MR).concat([LONG]), { encoding: 'utf8' });
@@ -125,14 +126,14 @@ function rasterDiff(A, B, boxes, pad) { if (!A || !B || A.w !== B.w || A.h !== B
   //   a canvas page: the glyph runs of the pixel rows just above and just below the crop's top edge (text above AND below = a line is cut); an ERP window: any text line whose box straddles the edge. A still that is cut is RE-FRAMED
   //   (the crop moves up to the nearest full gap / above the straddling line, its bottom stays), and if it cannot be it fails the build. The page's own edge is not a cut. One line per still: §FILM_TOP still= cutThrough= ok=.
   out.top = out.top || []; out.topControl = out.topControl || [];
-  const topCanvas = (pg, y, maxUp) => pg.evaluate((clipY, maxUp) => { const d = document.querySelector('.pg[data-p="1"]'), cv = d && d.querySelector('canvas'); if (!cv) return { canvas: false, cut: 0, edge: true, dBest: 0, above: 0, below: 0 }; const pr = d.getBoundingClientRect(), top = pr.top + scrollY;
+  const topCanvas = (pg, y, maxUp) => pg.evaluate((clipY, maxUp, N) => { const d = document.querySelector('.pg[data-p="' + N + '"]'), cv = d && d.querySelector('canvas'); if (!cv) return { canvas: false, cut: 0, edge: true, dBest: 0, above: 0, below: 0 }; const pr = d.getBoundingClientRect(), top = pr.top + scrollY;
     if (clipY <= top + 1) return { canvas: true, edge: true, cut: 0, dBest: 0, above: 0, below: 0 };
     const k = cv.height / pr.height, ctx = cv.getContext('2d'), W = cv.width;
     const runs = (r) => { if (r < 0 || r >= cv.height) return 0; const dat = ctx.getImageData(0, r, W, 1).data; let n = 0, len = 0; for (let i = 0; i <= dat.length; i += 4) { const dark = i < dat.length && dat[i + 3] > 0 && dat[i] < 140 && dat[i + 1] < 140 && dat[i + 2] < 140; if (dark) len++; else { if (len > 0 && len <= 60) n++; len = 0; } } return n; };
     const at = (yy) => { const py = Math.round((yy - top) * k), above = Math.max(runs(py - 1), runs(py - 2)), below = Math.max(runs(py), runs(py + 1)); return { above, below, cut: above >= 2 && below >= 2 ? 1 : 0 }; };
     const r0 = at(clipY); let dBest = 0;
     if (r0.cut && maxUp) { for (let dd = 1; dd <= maxUp; dd++) { if (clipY - dd <= top + 1) { dBest = Math.round(clipY - top); break; } const r = at(clipY - dd); if (r.above === 0 && r.below === 0) { dBest = dd; break; } } if (!dBest) for (let dd = 1; dd <= maxUp; dd++) { if (clipY - dd <= top + 1) { dBest = Math.round(clipY - top); break; } const r = at(clipY - dd); if (!r.cut) { dBest = dd; break; } } }
-    return { canvas: true, edge: false, cut: r0.cut, above: r0.above, below: r0.below, dBest }; }, y, maxUp || 0);
+    return { canvas: true, edge: false, cut: r0.cut, above: r0.above, below: r0.below, dBest }; }, y, maxUp || 0, pg.__N || 1);   // pg.__N: the page the still shows (film 3 shows page 2 too)
   const topDomMeasure = (pg, y, maxIter) => pg.evaluate((clipY, maxIter) => { const sy = scrollY, rects = () => { const o = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (!n.nodeValue.trim()) continue; const el = n.parentElement; if (!el || /^(SCRIPT|STYLE|OPTION)$/.test(el.tagName)) continue; const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) continue;
       const rg = document.createRange(); rg.selectNodeContents(n); for (const b of rg.getClientRects()) { if (b.width < 3 || b.height < 5 || b.height > 80 || b.right < 0 || b.left > innerWidth) continue; const cx = b.left + b.width / 2, cy = b.top + b.height / 2; if (cx < 0 || cx > innerWidth || cy < 0 || cy > innerHeight) continue; const tp = document.elementFromPoint(cx, cy); if (!tp || !(el === tp || el.contains(tp) || tp.contains(el))) continue;   // text hidden under a dialog or overlay is not on screen
         o.push({ top: b.top + sy, bottom: b.bottom + sy, text: n.nodeValue.trim().slice(0, 24) }); } } return o; };
@@ -152,7 +153,7 @@ function rasterDiff(A, B, boxes, pad) { if (!A || !B || A.w !== B.w || A.h !== B
       L('§FILM_TOP still=' + id + ' cutThrough=' + row.cutThrough + ' ok=' + row.ok + (reframed ? ' reframed from y=' + row.y0 + ' to y=' + row.y1 : '') + (r0.edge ? ' (the crop starts at the page edge)' : '') + ' textRunsAbove=' + r0.above + ' textRunsBelow=' + r0.below); if (!row.ok) throw new Error('TOP: the crop of ' + id + ' cuts through a line of the page'); };
     const take = async () => { await topFix(); if (c && (judged || /^p\d/.test(id))) await phoneShot(); else if (c) await pg.screenshot({ path: f, clip: c }); else await pg.screenshot({ path: f }); };
     if (judged) { const take0 = take; let litBefore = null, litAfter = null; const takeLit = litFn ? async () => { litBefore = await litFn(); await take0(); litAfter = await litFn(); if (litAfter.length < 3) throw new Error('LIT: fewer than three followed cells lit while the picture was taken (' + J(litAfter) + ')'); } : take0;
-        await inkStill(pg, id, 1, takeLit, f, typeof clip === 'string' ? clip : 'rect', c, dpr);
+        await inkStill(pg, id, pg.__N || 1, takeLit, f, typeof clip === 'string' ? clip : 'rect', c, dpr);
         if (litFn) { out.lit = out.lit || []; out.lit.push({ still: id, before: litBefore, after: litAfter, lit: litAfter.length, ok: litAfter.length >= 3 && litBefore.length >= 3 }); L('§FILM_LIT still=' + id + ' lit=' + litAfter.length + ' cells=' + J(litAfter) + ' ok=' + (litAfter.length >= 3)); } if (pg.__tag === 'pic' && /^b3_/.test(id)) await bannerStill(pg, id, c, f, dpr); } else await take();
     if (/^p\d/.test(id)) { // a phone page under a slow processor can be on screen before its canvas is presented: the picture must show dark text in the page area, else it is taken again (logged)
       const share = () => parseFloat(cp.spawnSync('convert', [f, '-crop', '1170x800+0+330', '+repage', '-colorspace', 'Gray', '-threshold', '35%', '-negate', '-format', '%[fx:mean]', 'info:'], { encoding: 'utf8' }).stdout) || 0;
@@ -365,6 +366,7 @@ function rasterDiff(A, B, boxes, pad) { if (!A || !B || A.w !== B.w || A.h !== B
       out.phone.long = { file: 'a file made for the film: the corpus report joined 200 times', pages: out.inputs.longPages, bytes: out.inputs.longBytes, runs, runsMs: ms, firstPagePaintedMs: med, medianOf: runs.length, firstLog: mrun.firstLog, openLog: mrun.openLog, canvasesAlive: Math.max.apply(null, runs.map(x => x.canvasesAlive)), stat: mrun.stat };
       L('phone long file: runs ms=' + J(ms) + ' median=' + med + ' ms (pages=' + out.inputs.longPages + ')');
     }
+    if (STAGES.includes('org3')) await require('./film3.js')({ br, out, L, J, sleep, BASE, OOTB, tmp, fs, path, XLSX, newPage, logFrom, waitLog, SHOTS, cp, pgRef: null, topDom, topDomMeasure, shot, pick, download, stat, centre, inkWait, VP, topCanvas, rectOf });
     if (STAGES.includes('erp2')) await require('./film2.js')({ br, out, L, J, sleep, BASE, OOTB, tmp, fs, path, XLSX, newPage, logFrom, waitLog, SHOTS, cp, pgRef: null, topDom, topDomMeasure });
   } finally { await br.close(); }
 

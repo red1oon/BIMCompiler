@@ -1,0 +1,91 @@
+§XMLDROP-LOAD tree=/tmp/wt-film3-ootb LIVE=https://red1oon.github.io/bim-ootb/ mutant=- corpus=/tmp/wt-reader-ra/corpus_public sides=purchase,sales puppeteer=yes
+  §XMLDROP-CHECK key=N3 OK rule="ONE XML reader: `function xmlTree` is defined in pdf/invoice_xml.js and nowhere else in pdf/ or erp/ (W-HAND-MARKS reads the same module)"
+  §XMLDROP-CHECK key=N3b OK rule="W-HAND-MARKS requires the shared reader (pdf/invoice_xml.js) for its oracle"
+  §XMLDROP-CHECK key=N4:buyer = our org by name OK rule="the side rule decides "buyer = our org by name" -> supplier"
+  §XMLDROP-CHECK key=N4:buyer = our client by name, case and spaces ignored OK rule="the side rule decides "buyer = our client by name, case and spaces ignored" -> supplier"
+  §XMLDROP-CHECK key=N4:buyer = our org by VAT id alone, spaces and dots ignored OK rule="the side rule decides "buyer = our org by VAT id alone, spaces and dots ignored" -> supplier"
+  §XMLDROP-CHECK key=N4:seller = our org by name OK rule="the side rule decides "seller = our org by name" -> customer"
+  §XMLDROP-CHECK key=N4:seller = our org by VAT id alone OK rule="the side rule decides "seller = our org by VAT id alone" -> customer"
+  §XMLDROP-CHECK key=N4:neither (a near name is no match) OK rule="the side rule decides "neither (a near name is no match)" -> refused in words"
+  §XMLDROP-CHECK key=N4:the books' "?" is no tax id OK rule="the side rule decides "the books' "?" is no tax id" -> refused in words"
+  §XMLDROP-CHECK key=N4:both parties are ours OK rule="the side rule decides "both parties are ours" -> refused in words"
+  §XMLDROP-CHECK key=N4:words OK rule="neither -> the spec's words: "This invoice is between <seller> and <buyer>; neither is <our org>""
+  §XMLDROP-CHECK key=N5:clean OK rule="clean EN 16931 data (2 lines, VAT 19 %) passes every rule that can run: line BR-CO-10 BR-CO-13 BR-CO-14 BR-CO-15 BR-CO-16 BR-CO-17"
+  §XMLDROP-CHECK key=N5:BT-131 OK rule="ONE changed figure breaks BT-131 and the refusal names exactly that rule"
+  §XMLDROP-CHECK key=N5:BR-CO-10 OK rule="ONE changed figure breaks BR-CO-10 and the refusal names exactly that rule"
+  §XMLDROP-CHECK key=N5:BR-CO-11 OK rule="ONE changed figure breaks BR-CO-11 and the refusal names exactly that rule"
+  §XMLDROP-CHECK key=N5:BR-CO-12 OK rule="ONE changed figure breaks BR-CO-12 and the refusal names exactly that rule"
+  §XMLDROP-CHECK key=N5:BR-CO-13 OK rule="ONE changed figure breaks BR-CO-13 and the refusal names exactly that rule"
+  §XMLDROP-CHECK key=N5:BR-CO-14 OK rule="ONE changed figure breaks BR-CO-14 and the refusal names exactly that rule"
+  §XMLDROP-CHECK key=N5:BR-CO-15 OK rule="ONE changed figure breaks BR-CO-15 and the refusal names exactly that rule"
+  §XMLDROP-CHECK key=N5:BR-CO-16 OK rule="ONE changed figure breaks BR-CO-16 and the refusal names exactly that rule"
+  §XMLDROP-CHECK key=N5:BR-CO-17 OK rule="ONE changed figure breaks BR-CO-17 and the refusal names exactly that rule"
+  §XMLDROP-CHECK key=N5:BR-22 OK rule="ONE changed figure breaks BR-22 and the refusal names exactly that rule"
+  §XMLDROP-CHECK key=N5:BR-26 OK rule="ONE changed figure breaks BR-26 and the refusal names exactly that rule"
+  §XMLDROP-CHECK key=N5:BR-25 OK rule="ONE changed figure breaks BR-25 and the refusal names exactly that rule"
+  §XMLDROP-CHECK key=N5:BR-02 OK rule="ONE changed figure breaks BR-02 and the refusal names exactly that rule"
+  §XMLDROP-CHECK key=N5:BR-05 OK rule="ONE changed figure breaks BR-05 and the refusal names exactly that rule"
+  §XMLDROP-CHECK key=N5:line-allowance OK rule="ONE changed figure breaks line-allowance and the refusal names exactly that rule"
+  §XMLDROP-CHECK key=N5:doc-allowance OK rule="ONE changed figure breaks doc-allowance and the refusal names exactly that rule"
+  §XMLDROP-CHECK key=N5:negative OK rule="ONE changed figure breaks negative and the refusal names exactly that rule"
+  §XMLDROP-CHECK key=N5:type OK rule="ONE changed figure breaks type and the refusal names exactly that rule"
+  §XMLDROP-CHECK key=N5:no-lines OK rule="ONE changed figure breaks no-lines and the refusal names exactly that rule"
+  §XMLDROP-CHECK key=N5:no-lines-words OK rule="no lines -> the spec's words: "This invoice's data has no lines; mark it on the PDF page.""
+  §XMLDROP-CHECK key=N5:rounding OK rule="3 x 0.3333 = 0.9999 is a net amount of 1.00 "within its rounding" (HALF_UP to two decimals, exact)"
+  §XMLDROP-CHECK key=N5:base-quantity OK rule="a price of 250.00 per 100 gives 3 x 2.5 = 7.50 and the draft carries the exact unit price 2.5"
+  §XMLDROP-CHECK key=N5:base-inexact OK rule="a price of 10.00 per 3 units (3 x 10 / 3 = 10.00 holds) has no exact price for one: refused naming BT-149, never rounded"
+  §XMLDROP-CHECK key=N6:plan OK rule="the data becomes a template: a supplier invoice = AP Invoice from the SELLER (key = its VAT id), a customer invoice = AR Invoice to the BUYER; lines keyed by name when no code; the date as ISO"
+  §XMLDROP-CHECK key=N5:credit-find OK rule="the reader finds an embedded .xml that is an invoice and ignores one that is not (an order / metadata file), and calls a data file that is not XML unreadable"
+§XMLDROP-CORPUS folder=/tmp/wt-reader-ra/corpus_public onDisk=91 unique=90 duplicates=1 notInManifest=0 manifest=91
+  §XMLDROP-CHECK key=N1 OK rule="every PDF in the folder is a file of the manifest by its sha256 (none unknown: nothing untracked is judged) and the set is not empty"
+§XMLDROP-COUNTS files=90 withData=70 noData=20 syntax={"CII":69,"UBL":1} byDataVerdict={"BT-131":3,"OK":47,"line-allowance":5,"doc-allowance":5,"no-lines":4,"negative":5,"BR-26":1}
+  §XMLDROP-CHECK key=N2 OK rule="every file with data has exactly ONE outcome (OK or the first failing rule): the counts add up to 70"
+§XMLDROP-CONTROL C1 state=drafted asked=["control_purchase.pdf: This document needs 1 new Business Partner (Control Seller GmbH). Create it and draft the invoice?"] text="Drafted: AP Invoice INV-2026-0042, In Progress. Created: 1 Business Partner (Control Seller GmbH). Open it and press Complete." draft={"count":1,"partner":"Control Seller GmbH","partnerValue":"DE111222333","country":"BE","number":"INV-2026-0042","date":"2026-11-20","currency":"USD","issotrx":"N","doctype":"AP Invoice","docstatus":"IP","posted":"N","processed":"N","totallines":153.5,"grandtotal":153.5,"fact":0,"lines":[{"product":"Oak","name":"Oak Tree","desc":null,"qty":2,"price":61.75,"amount":123.5},{"product":"Elm","name":"Elm Tree","desc":null,"qty":3,"price":10,"amount":30}]} judged=15 differ=[]
+  §XMLDROP-CHECK key=C1 OK rule="CONTROL purchase: a made Factur-X file (our org = the buyer by name) is drafted from its data - In Progress, nothing posted, 0 Fact_Acct, attached, a NEW partner (the seller) made after the dialog with its country BE (no regions), and the draft equals the data on every field judged (15)"
+§XMLDROP-CONTROL C2 state=drafted asked=["control_sales.pdf: The partner \"C&W Construction\" is not in the books under that key, but a Business Partner named \"C&W Construction\" is (key C&W). Use C&W Construction, or create a new partner?"] text="Drafted: AR Invoice INV-2026-0042, In Progress. Used the existing Business Partner C&W Construction (key C&W). Open it and press Complete." draft={"count":1,"partner":"C&W Construction","partnerValue":"C&W","country":"US","number":"INV-2026-0042","date":"2026-11-20","currency":"USD","issotrx":"Y","doctype":"AR Invoice","docstatus":"IP","posted":"N","processed":"N","totallines":153.5,"grandtotal":153.5,"fact":0,"lines":[{"product":"Oak","name":"Oak Tree","desc":null,"qty":2,"price":61.75,"amount":123.5},{"product":"Elm","name":"Elm Tree","desc":null,"qty":3,"price":10,"amount":30}]} judged=14 differ=[]
+  §XMLDROP-CHECK key=C2 OK rule="CONTROL sales: the seller is ours by VAT id ALONE (the org name matches nobody) -> a customer (AR) invoice to the buyer, drafted, equal to the data"
+§XMLDROP-CONTROL C3 state=refused text="This invoice is between Control Seller GmbH and C&W Construction; neither is GardenWorld (HQ)." counts={"c_invoice":20,"c_invoiceline":56,"c_bpartner":107,"m_product":311,"ad_attachment":2,"fact_acct":600}
+  §XMLDROP-CHECK key=C3 OK rule="neither party is ours -> refused in words ("This invoice is between Control Seller GmbH and C&W Construction; neither is GardenWorld (HQ)."), nothing written (counts equal before and after)"
+§XMLDROP-CONTROL C4 state=refused text="The invoice data does not add up: BR-CO-15 - the total without VAT plus the VAT gives 153.50, but it says the total with VAT is 163.50 (BT-112)."
+  §XMLDROP-CHECK key=C4 OK rule="DATA MUTANT DM1: the data's grand total changed (163.50 for 153.50) -> refused naming BR-CO-15, nothing written"
+§XMLDROP-CONTROL C5 state=drafted text="Drafted: AR Invoice INV-2026-0042, In Progress. Created: 1 Business Partner (Control Seller GmbH). Open it and press Complete." draft={"count":1,"partner":"Control Seller GmbH","partnerValue":"DE111222333","country":"BE","number":"INV-2026-0042","date":"2026-11-20","currency":"USD","issotrx":"Y","doctype":"AR Invoice","docstatus":"IP","posted":"N","processed":"N","totallines":153.5,"grandtotal":153.5,"fact":0,"lines":[{"product":"Oak","name":"Oak Tree","desc":null,"qty":2,"price":61.75,"amount":123.5},{"product":"Elm","name":"Elm Tree","desc":null,"qty":3,"price":10,"amount":30}]} differ=["side","doctype"]
+  §XMLDROP-CHECK key=C5 OK rule="DATA MUTANT DM2: seller and buyer swapped -> the OTHER side (a customer invoice, issotrx Y) or refused; NEVER the original supplier draft (its comparison with the original data names side / doctype / partner)"
+§XMLDROP-CONTROL C6 state=refused text="The invoice data does not add up: BR-CO-10 - its lines add up to 123.50, but it says the sum of line net amounts is 153.50."
+  §XMLDROP-CHECK key=C6 OK rule="DATA MUTANT DM3: a line dropped from the data (the totals still count two) -> refused naming BR-CO-10, nothing written"
+  §XMLDROP-CHECK key=C6b OK rule="DATA MUTANT DM4: a price changed in the data (2 x 62.75 is not 123.50) -> refused naming BT-131"
+§XMLDROP-CONTROL C7 state=drafted text="Drafted: AR Invoice INV-2026-0042, In Progress. Used the existing Business Partner C&W Construction (key C&W). Open it and press Complete." xml=[" file=\"control_marks_agree.pdf\" xml=factur-x.xml syntax=CII profile=\"null\" type=380 number=\"INV-2026-0042\" lines=2","ARITH file=\"control_marks_agree.pdf\" ok=true ran={\"line\":\"ran\",\"BR-CO-10\":\"ran\",\"BR-CO-13\":\"ran\",\"BR-CO-15\":\"ran\"}","SIDE file=\"control_marks_agree.pdf\" ok=true side=customer by=\"name\" seller=\"Control Seller GmbH\" buyer=\"C&W Construction\" client=\"GardenWorld\" org=\"Control Sell","MARKS file=\"control_marks_agree.pdf\" marks=agree","PLAN file=\"control_marks_agree.pdf\" side=customer partner=\"C&W Construction\" key=\"DE444555666\" country=FR lines=2 marks=agree","TOTAL file=\"control_marks_agree.pdf\" books=153.5 data=153.50 same=true"] differ=[]
+  §XMLDROP-CHECK key=C7 OK rule="marks AND data, agreeing: the marks are compared with the data (§DOOR-DROP-XML-MARKS marks=agree) and the draft is the data's, equal on every field"
+§XMLDROP-CONTROL C8 state=refused text="The mark on Number reads "INV-9999", but the invoice data says INV-2026-0042."
+  §XMLDROP-CHECK key=C8 OK rule="marks AND data, DISAGREEING (the marked Number cell prints INV-9999, the data says INV-2026-0042): refused naming the mark ("The mark on Number reads ..."), nothing written - the data wins, the mark is not silently dropped"
+  §XMLDROP-CHECK key=C9 OK rule="a profile with no lines (MINIMUM / BASIC WL) -> refused in the spec's words "This invoice's data has no lines; mark it on the PDF page.", nothing written"
+  §XMLDROP-CHECK key=C10 OK rule="a credit note (type 381) is refused in words, not drafted as an invoice"
+  §XMLDROP-CHECK key=C11 OK rule="organisation * -> "Choose an organisation at login: a document cannot be filed under *." (legacy: Import Invoice refuses AD_Org_ID 0), nothing written"
+  §XMLDROP-CHECK key=C12a OK rule="a NEW German partner with no region in the data: legacy's own refusal, in its words ("Invalid Region, No BPartner"), the draft not made, nothing half-made (counts equal)"
+  §XMLDROP-CHECK key=C12b OK rule="the same partner with BT-39 "Bayern" in the data: drafted, the new partner has country DE, equal to the data"
+§XMLDROP-PHASE refusals-by-data files=4
+§XMLDROP-FILE EN16931_1_Teilrechnung.pdf data=CII:380 node=BT-131 state=refused agree=true text="The invoice data does not add up: line 4 has a net amount of 55.46 (BT-131), but its quantity x price gives 55.40."
+§XMLDROP-FILE EXTENDED_Fremdwaehrung_wdis_fx-pdfa4.pdf data=CII:380 node=line-allowance state=refused agree=true text="The invoice data gives line 1 an allowance or charge of its own (BG-27 / BG-28), which the ERP draft has no field for; mark it on the PDF page."
+§XMLDROP-FILE MustangBeispiel20221026.pdf data=CII:380 node=doc-allowance state=refused agree=true text="The invoice data carries a document-level charge of 4.99 (BG-21), which the ERP draft has no line for; mark it on the PDF page."
+§XMLDROP-FILE ZF252_Beispiele/0. MINIMUM/MINIMUM_Buchungshilfe/MINIMUM_Buchungshilfe_fx.pdf data=CII:751 node=no-lines state=refused agree=true text="This invoice's data has no lines; mark it on the PDF page."
+  §XMLDROP-CHECK key=E:refusals-agree OK rule="every file the data's own judgement refuses (4) is REFUSED by the page with the same words and nothing written (counts equal before / after)"
+§XMLDROP-PHASE side-neither files=2
+§XMLDROP-SIDE-NEITHER files=2 refusedWithTheSpecWords=2
+  §XMLDROP-CHECK key=E:side-neither OK rule="each file with sound data, dropped on the demo org as it is (neither party is "GardenWorld (HQ)"), is refused with "This invoice is between <seller> and <buyer>; neither is GardenWorld (HQ)." and nothing written (2 files)"
+§XMLDROP-PHASE drafts sides=purchase,sales jobs=4 parallel=1
+§XMLDROP-FILE EN16931_Einfach.pdf side=purchase pass=as-is state=refused text="Not filed: Invalid Region, No BPartner. Created before this stopped: 2 Products (TB100A4, ARNR2)." (retried below with the partner already in the books)
+§XMLDROP-FILE MustangGnuaccountingBeispielRE-20170509_505.pdf side=purchase pass=as-is state=refused text="Not filed: Invalid Region, No BPartner. Created before this stopped: 3 Products (Künstlerische Gestaltung (Stunde): Einer Beispielrechnung, Luftballon: Bunt, ca. 500ml, Heiße Luft pro Liter)." (retried below with the partner already in the books)
+§XMLDROP-FILE EN16931_Einfach.pdf side=sales pass=as-is state=refused text="Not filed: Invalid Region, No BPartner. Created before this stopped: 2 Products (TB100A4, ARNR2)." (retried below with the partner already in the books)
+§XMLDROP-FILE MustangGnuaccountingBeispielRE-20170509_505.pdf side=sales pass=as-is state=refused text="Not filed: Invalid Region, No BPartner. Created before this stopped: 3 Products (Künstlerische Gestaltung (Stunde): Einer Beispielrechnung, Luftballon: Bunt, ca. 500ml, Heiße Luft pro Liter)." (retried below with the partner already in the books)
+§XMLDROP-PHASE known-partner jobs=4 (the as-is drops legacy refused for "Invalid Region")
+§XMLDROP-FILE EN16931_Einfach.pdf side=purchase pass=known-partner state=drafted equalData=true taxSame=false judged=14 differ=[] newPartner=false newProducts=2 asked=1 books=473 data=529.87
+§XMLDROP-FILE MustangGnuaccountingBeispielRE-20170509_505.pdf side=purchase pass=known-partner state=drafted equalData=true taxSame=false judged=14 differ=[] newPartner=false newProducts=3 asked=1 books=496 data=571.04
+§XMLDROP-FILE EN16931_Einfach.pdf side=sales pass=known-partner state=drafted equalData=true taxSame=false judged=14 differ=[] newPartner=false newProducts=2 asked=1 books=473 data=529.87
+§XMLDROP-FILE MustangGnuaccountingBeispielRE-20170509_505.pdf side=sales pass=known-partner state=drafted equalData=true taxSame=false judged=14 differ=[] newPartner=false newProducts=3 asked=1 books=496 data=571.04
+  §XMLDROP-CHECK key=E:draft-invariants OK rule="every draft is In Progress, Posted N, not Processed, 0 Fact_Acct rows, its file attached, and made from the data (kind=pdf-data) - 4 drafts"
+§XMLDROP-ERP side=purchase withSoundData=2 drafted=2 (of which with the partner made first: 2) refusedByBooks=0 draftEqualsData=2/2 (every field but the books' tax total) draftEqualsDataAndTotal=0/2 totalDiffersByBooksTax=2
+§XMLDROP-ERP side=sales withSoundData=2 drafted=2 (of which with the partner made first: 2) refusedByBooks=0 draftEqualsData=2/2 (every field but the books' tax total) draftEqualsDataAndTotal=0/2 totalDiffersByBooksTax=2
+§XMLDROP-DIFFERING (fields in which a draft differs from its data, counted over all drafts) {}
+§XMLDROP-REFUSAL-REASONS {"The invoice data does not add up: line N has a net amount of N (BTN), but its quantity x p":1,"The invoice data gives line N an allowance or charge of its own (BGN / BGN), which the ERP":1,"The invoice data carries a document-level charge of N (BGN), which the ERP draft has no li":1,"This invoice's data has no lines; mark it on the PDF page.":1,"purchase: Invalid Region, No BPartner. Created before this stopped: N Products (TBNAN, ARNRN).":1,"purchase: Invalid Region, No BPartner. Created before this stopped: N Products (Künstlerische Gestaltung (Stunde): Einer Beispielrechnung, Luftballon: Bunt, ca. Nml, Heiße Luft pro Liter).":1,"sales: Invalid Region, No BPartner. Created before this stopped: N Products (TBNAN, ARNRN).":1,"sales: Invalid Region, No BPartner. Created before this stopped: N Products (Künstlerische Gestaltung (Stunde): Einer Beispielrechnung, Luftballon: Bunt, ca. Nml, Heiße Luft pro Liter).":1}
+  §XMLDROP-CHECK key=E:equals-data OK rule="every draft equals its data on every field judged except the books' own tax total (differing fields named above: {})"
+§XMLDROP-NET requestsToOtherHosts=0
+§XMLDROP-VERDICT PASS judged=57 failed=0

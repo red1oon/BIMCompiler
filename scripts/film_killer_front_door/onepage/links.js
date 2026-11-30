@@ -1,9 +1,12 @@
 // ⚠ DO NOT REMOVE — film "PDF and Excel are killer apps" PART 3: the links on the closing card are shown only if they answer HTTP 200 NOW (§FILM_LINK lines). The guide page must also carry its anchor. Writes out/links.json. READ THE LOG.
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process'), OD = process.env.OUTD || 'out';
-const FILM2 = process.env.FILM === '2';
+const FILM2 = process.env.FILM === '2', FILM3 = process.env.FILM === '3';
 const INSTALL_URL = 'https://github.com/red1oon/bim-ootb/blob/main/pdf/README.md';   // ONE constant: the README for running the page on your own computer (owner 2026-11-28: "put a link to install local ... with a README. Put in credentials")
-const L = (FILM2 ? [
+const L = (FILM3 ? [
+  { id: 'pdf', url: 'https://red1oon.github.io/bim-ootb/pdf/', shown: 'red1oon.github.io/bim-ootb/pdf' },
+  { id: 'erp', url: 'https://red1oon.github.io/bim-ootb/erp/idempiere.html', shown: 'red1oon.github.io/bim-ootb/erp/idempiere.html' }
+] : FILM2 ? [
   { id: 'erp', url: 'https://red1oon.github.io/bim-ootb/erp/idempiere.html', shown: 'red1oon.github.io/bim-ootb/erp/idempiere.html' },
   { id: 'pdf', url: 'https://red1oon.github.io/bim-ootb/pdf/', shown: 'red1oon.github.io/bim-ootb/pdf  (Film 1)' }
 ] : [

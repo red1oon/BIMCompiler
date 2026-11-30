@@ -1,0 +1,24 @@
+§INKFILM still=o1_001.png beat=o1 t=4.29s lower_frame_dark_share=0.00028 median=0.00069 ok
+§INKFILM still=o1_015.png beat=o1 t=7.60s lower_frame_dark_share=0.01035 median=0.00069 ok
+§INKFILM still=o1_016.png beat=o1 t=12.00s lower_frame_dark_share=0.00549 median=0.00069 ok
+§INKFILM still=o2_001.png beat=o2 t=14.50s lower_frame_dark_share=0.00598 median=0.00069 ok
+§INKFILM still=o2_011.png beat=o2 t=16.08s lower_frame_dark_share=0.00052 median=0.00069 ok
+§INKFILM still=o2_012.png beat=o2 t=16.88s lower_frame_dark_share=0.00052 median=0.00069 ok
+§INKFILM still=o2_034.png beat=o2 t=18.83s lower_frame_dark_share=0.00081 median=0.00069 ok
+§INKFILM still=o2_035.png beat=o2 t=19.63s lower_frame_dark_share=0.00081 median=0.00069 ok
+§INKFILM still=o2_051.png beat=o2 t=21.33s lower_frame_dark_share=0.00052 median=0.00069 ok
+§INKFILM still=o2_052.png beat=o2 t=22.13s lower_frame_dark_share=0.00052 median=0.00069 ok
+§INKFILM still=o2_060.png beat=o2 t=23.50s lower_frame_dark_share=0.00083 median=0.00069 ok
+§INKFILM still=o2_061.png beat=o2 t=24.29s lower_frame_dark_share=0.00083 median=0.00069 ok
+§INKFILM still=o2_069.png beat=o2 t=30.88s lower_frame_dark_share=0.00046 median=0.00069 ok
+§INKFILM still=o3_001.png beat=o3 t=37.00s lower_frame_dark_share=0.00046 median=0.00069 ok
+§INKFILM still=o3_019.png beat=o3 t=38.92s lower_frame_dark_share=0.00069 median=0.00069 ok
+§INKFILM still=o3_020.png beat=o3 t=39.71s lower_frame_dark_share=0.00069 median=0.00069 ok
+§INKFILM still=o3_031.png beat=o3 t=45.58s lower_frame_dark_share=0.00068 median=0.00069 ok
+§INKFILM still=o4_001.png beat=o4 t=50.88s lower_frame_dark_share=0.00069 median=0.00069 ok
+§INKFILM still=o4_011.png beat=o4 t=52.46s lower_frame_dark_share=0.00069 median=0.00069 ok
+§INKFILM still=o4_012.png beat=o4 t=53.25s lower_frame_dark_share=0.00069 median=0.00069 ok
+§INKFILM still=o4_018.png beat=o4 t=59.27s lower_frame_dark_share=0.01044 median=0.00069 ok
+§INKFILM still=o5_001.png beat=o5 t=64.92s lower_frame_dark_share=0.01044 median=0.00069 ok
+§INKFILM still=o5_028.png beat=o5 t=72.21s lower_frame_dark_share=0.00073 median=0.00069 ok
+§INKFILM_VERDICT PASS stills=23 blank=0

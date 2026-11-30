@@ -1,0 +1,10 @@
+§CREDITS LINE no_ai shown="No AI inside." source=docs/USER_GUIDE.md found="There is no AI and no LLM in this app."
+§CREDITS LINE licence shown="Open source: MIT licence, except 39 ERP files under GPL-2.0-only." source=bim-ootb LICENSE ("MIT License") and the SPDX header of 39 files under erp/ and pdf/ files=MIT License; GPL-2.0-only in 39 files: PackIn.js, PackOut.js, ad_form_generic.js, ad_lens.js, friendly_ops.mjs, gen_2pack.js, libero_callouts.mjs, libero_cost.mjs, libero_dd.mjs, libero_manufacturing.mjs, libero_mto.mjs, libero_pporder.mjs, libero_sqlfn.mjs, manifest_to_xlsx.js, pg_view_sql.js, pipo
+§CREDITS LINE paper shown="Earlier work, dated: the Spatial Compilation paper, priority date " source=docs/SpatialCompilationPaper.md found="Priority date: 2026-03-30" public https://red1oon.github.io/BIMCompiler/SpatialCompilationPaper/ http=200
+§CREDITS LINE libs pdf-lib MIT, pdf.js Apache-2.0 found
+§CREDITS LINE sets found="invoice2data (MIT, 13), akretion/factur-x (BSD-3, 1), ZUGFeRD/mustangproject (Apache-2.0, 77"
+§CREDITS WITNESS W-DOOR-DROP (live site) file=w_doordrop_live.log line="§DOORDROP-VERDICT PASS judged=68 failed=0"
+§CREDITS WITNESS W-PDF-ORGANISE (live page; the mutants and the ERP half run locally) file=w_pdforg_live.log line="§PDFORG-VERDICT PASS-PARTIAL judged=100 failed=0 notJudged=O9,O8,MUTANTS"
+§CREDITS WITNESS W-XML-DROP (live site, 6 files) file=w_xmldrop_live.log line="§XMLDROP-VERDICT PASS judged=57 failed=0"
+§CREDITS PRS bim-ootb found=3567,3568 bim-compiler found=1375,1386,1390
+§CREDITS CREDITS_VERDICT PASS lines_shown=7 dropped=0
