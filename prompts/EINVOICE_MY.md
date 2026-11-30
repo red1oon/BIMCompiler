@@ -9,15 +9,17 @@
 #   This file owns the e-invoice lane from now on; §48.1 / §48.2 are folded in below (E5, E7) and not repeated.
 
 ## ▶▶ RESUME HERE — call sign **'resume e-invoice'** (opened 2026-11-30; session closed 2026-12-01)
-**State:** E0 study ✅ (§0-§3) · E1 plugin shell ✅ (§6, bim-ootb #3574) · **E2 filed at Complete ✅ (§9, #3576, live)**: a completed sales invoice of an org in Malaysia is filed in the same
+**State:** E0 study ✅ (§0-§3) · E1 plugin shell ✅ (§6, bim-ootb #3574) · E2 filed at Complete ✅ (§9, #3576, live): a completed sales invoice of an org in Malaysia is filed in the same
 save by the plugin's after-Complete event handler (individual / the month's consolidated e-invoice), process "Prepare e-Invoices" files a period; rules are data (`erp/einvoice/my/lhdn_rules.json`).
+**E2b ✅ (§10, #3577):** the e-Invoice tab on the Invoice window (dictionary rows, WhereClause link as legacy's Partner Invoices) + three GENERIC page fixes found on the way (list labels by the field's own
+reference - 30 core fields were wrong too; zoom to an unsynced record; a subquery WhereClause read over the tip).
 Also built: the RECEIVING side (SHEET_FRONT_DOOR §48.3, #3573: a dropped MyInvois file drafts a supplier invoice). Film CH 0 EN + MS built (§7, §7.3, §7.4; not pushed).
 **Owner decisions:** §8 the e-invoice flows from the invoice's Complete (legacy event intercept) - AGREED · §9.4 micro-business path = the ERP as a hidden engine ("Complete and file" on the drop
 page), with the guard that keeps every other path open · bigger firms "issue first, reconcile later" = a CANDIDATE (needs the API transport, §9.4).
-**Next, in order:** **E2b** the e-Invoice tab on the Invoice window (§8.2) + the Status column shows "PR" not "Prepared" (fix with it) -> E3a (UBL/JSON writer) -> E3b (the portal's batch Excel,
-§0.6) -> E4 (the answer back) -> E5 (QR) -> the micro-business "Complete and file" on the drop page (§9.4) -> E8 guide update -> E9 film Part II. One slice per session; spec section first.
-**Nothing blocked.** Witnesses to re-run first: `erp/tests/witness_einv_shell.js`, `witness_einv_month.js` (EINV_MUTANTS=1), `witness_einv_shell_live.js`.
-**Read first:** §0 (LHDN, cited) · §8 + §9 (the filing design and its result) · §9.4 (the decision's guard).
+**Next, in order:** **E3a** (UBL/JSON writer + byte-size splitting) -> E3b (the portal's batch Excel, §0.6) -> E4 (the answer back; also moves a RECEIVED e-invoice's UUID / link from the drop's note
+into LHDN_EInvoice, §10.1 part 4) -> E5 (QR) -> the micro-business "Complete and file" on the drop page (§9.4) -> E8 guide update -> E9 film Part II. One slice per session; spec section first.
+**Nothing blocked.** Witnesses to re-run first: `erp/tests/witness_einv_shell.js`, `witness_einv_month.js` (EINV_MUTANTS=1), `witness_refresolve_own.js`, `witness_einv_shell_live.js`.
+**Read first:** §0 (LHDN, cited) · §8 + §9 (the filing design and its result) · §9.4 (the decision's guard) · §10.3 (E2b result).
 
 ## §0 What LHDN requires — read from LHDN's OWN documents (2026-11-30)
 Sources (downloaded and read with `pdftotext -layout`, never from third-party summaries; those disagreed with each other and with LHDN):
@@ -402,3 +404,16 @@ From §8.2 (AGREED) and the open item of §9.3 (the register's Status column sho
   gives a different label or none must be > 0 on this seed (else the witness proves nothing - VACUOUS), and `Status = PR` on LHDN_EInvoice must give "Prepared". Mutant: `own` ignored -> X < N.
 - **L5** (W-EINV-SHELL-LIVE, the REAL page, after L4): the Invoice (Customer) window opened on L4's sale has an "e-Invoice" tab; switching to it (no Save) shows ONE row, CONS-2026-11-11, Status
   "Prepared"; the register window's grid shows "Prepared", not `PR`; 0 page errors. The page's rows are NOT synced (local negative ids, the change log only) - the case 3(a)/(b) name.
+### §10.3 E2b RESULT (2026-12-01, bim-ootb #3577, branch feat/einvoice-e2b-tab)
+Built as §10.1. The tab: AD_Tab 9547003 on window 167, SeqNo 55, fields 9547401-9547427 (the register's 27 LHDN_EInvoice fields). Three generic page defects fixed (§10.1 part 2, part 3 a/b),
+none naming a table. W-EINV-SHELL S7 (no host file names the plugin) caught the first draft's host comments citing this file - reworded to cite the witness.
+Evidence (logs read): `witness_einv_month.js` -> `§EINV-MONTH verdict=PASS judged=34 failed=0` (M11 5/0: `where=(LHDN_EInvoice.LHDN_EInvoice_ID IN (SELECT ... Record_ID=<id>))` individual=[1] consolidated=[1]
+unfiled=[] noParent=[]); `EINV_MUTANTS=1` -> `killed=6 of=6` (new MM6 WhereClause dropped -> M11 FAIL 3 of 5). `witness_refresolve_own.js` -> `§REFOWN verdict=PASS judged=5 denominator=708 ownResolved=708
+byNameWrong=30` - the by-name lookup was wrong on 30 CORE grid List fields too (e.g. C_Recurring.FrequencyType D "Day" for legacy's "Daily", HR_Concept.Type C "File - Code or other" for "Concept"), a twin
+L&F gain beyond e-invoice. `witness_einv_shell.js` 28/0. `witness_einv_shell_live.js` -> `§EINVL verdict=PASS judged=16 failed=0`: L5 the register shows "Prepared"; the Invoice window opened by
+`?window=167&record=-12` (an UNSYNCED sale) lands (`§ZOOM ... rows=1 landed=true`, was `C_Invoice_ID='-12'` rows=0), the e-Invoice tab is read over the tip (`§GT-TIPREAD tab=e-Invoice ... reason=subquery`;
+was `§GT-ADMIT ... admitted=0 rejected=1`) and shows `HQ CONS-2026-11-11 Invoice Y ... 42 0 42 Prepared`, saves=0.
+Regressions: GridTab contract 265 PASS / 17 INC; tip readers 6/6 mutants; gen-tipread 8/0; POS sales 43/0 and POS live arms 18/0 (`red=none`; the run hit the 900 s cap after the last arm, it shared the
+machine with the baselines); UDP4 330/330 + 62/62; plugin id bands 5/0; lifecycle 18/0. **Pre-existing, identical on origin/main (re-run there):** GridTab live GAP=4 (windows 205, 233, 297, 330:
+"header left without save decision", MD-1) and `poc_refresolve_live.js` 9/16 (a stale POC: form expectations + a script-order page error). sw v1170.
+**Next = E3a** (UBL 2.1 XML + LHDN JSON writer, byte-size splitting 300 KB / 5 MB) -> E3b (the portal's batch Excel, §0.6).
