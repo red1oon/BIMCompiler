@@ -3152,3 +3152,29 @@ no public one exists, said so. Claims per format: found on the page, decoded, fa
 whose print differs, the ERP drop's check and words; the lazy check (no decoder before a page has a code); mutants: a row removed from the table (its code
 now "unknown", said), a mismatch not said, the ERP accepting a total the QR contradicts, the page claiming "valid".
 **Order:** after §42 (supplier tax) merges - both touch the ERP drop.
+
+## 44. A README button: offline install, the important links, prior art and credentials (owner 2026-11-30: "Put a README button that also gives how to install for fully offline use and links to important usage such as installing iDempiere. Also prior art credentials."; spec before code)
+**Where:** a **README** button in the shared bar of the PDF page and Sheet history (beside the lightbulb that opens the guide). NOT in the ERP's own window:
+the Kernel ERP is the legacy twin in look and feel (CLAUDE.md TWIN CARDINAL RULE) - the README links to the ERP instead. It opens an in-page panel (Escape /
+Close), works with the network OFF, and its text is ONE source: `pdf/README.md` rendered in the page by a small renderer of our own (headings, lists,
+links, code) - the same file GitHub shows; no second copy of the words.
+**What it says (each part from a source in the tree or a link that answers; nothing invented):**
+1. **What this is** - one paragraph: the PDF page, Sheet history, the Kernel ERP; nothing uploaded.
+2. **Use it with no internet** - (a) after ONE online visit the pages keep working offline (their service workers; "Install app" in the browser's menu
+   where the browser offers it); (b) **fully offline / air-gapped**: download the files once (ZIP or `git clone --depth 1`), start a small local web server
+   (Python or Node, the existing steps), open `http://127.0.0.1:8000/pdf/` - what works and what does not (the existing sections), proven by W-LOCAL-INSTALL.
+3. **What you need** - a current browser; a spreadsheet program for the `.xlsx` (Excel, LibreOffice Calc - not Writer alone - or WPS), as the guide says.
+4. **Important links** - the guide (PdfPageGuide), the ERP user guide, the live pages, and **iDempiere itself**: the Kernel ERP is a browser twin of
+   iDempiere; to run the real iDempiere server, its official site (idempiere.org) and its own installation documentation (the iDempiere wiki /
+   its source repository) - each link checked by the witness the way a browser reaches it; a link that does not answer is not shown.
+5. **Prior art and credentials** - the libraries, each with the licence its OWN file in the tree states (pdf.js, pdf-lib, SheetJS, PDFKit, the fonts, the
+   QR decoder once §43 lands); the yardsticks (iLovePDF's public tool list; KillerPDF studied first - no code read); the standards followed (ISO 32000-2,
+   EN 16931 / Factur-X / ZUGFeRD; the QR formats' publishers); the public test sets and their licences (the corpus manifest); what others already do
+   (drop-to-draft and e-invoice import exist - Odoo add-ons, DATEV - §29.9, §40.1: NO novelty claim); earlier work, dated (the Spatial Compilation
+   paper's priority date, read from its page); "No AI inside" (docs/USER_GUIDE.md); and **what is still CONCEPT, not production-tested** (the QR codes of
+   §43; marks beyond page 1; a real drag from a file manager; real Excel / WPS), kept in step with the lane's LIMITS block.
+**Witness `pdf/tests/witness_readme.js` (W-README):** the button on both pages, the panel opens and closes (keyboard too) with the network OFF; the panel's
+text equals `pdf/README.md` rendered (one source); every link answers (status recorded); every library named has its licence file in the tree and the
+licence named matches it; no novelty word ("first", "only", "unique", "revolutionary") in the panel; the concept list present; the ERP page has NO README
+button (the twin rule); W-LOCAL-INSTALL still follows the README's steps from a clean download. Mutants: a library's licence misnamed, a dead link shown,
+a novelty word, the panel needing the network, a README button injected into the ERP.
