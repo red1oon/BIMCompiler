@@ -42,8 +42,8 @@ table + process, `AD_ImpFormat`) when a SECOND document kind is asked for; Factu
   off (the lazy PDF files are not precached); password-locked PDFs; marks on page 2+.
 
 ### In flight - NOT merged (session closed 2026-11-30 by the owner: "Close to resume in new session")
-**Nothing in flight. NEXT = §48 (MyInvois), in this order** (§48.1): (A) a MyInvois XML / JSON file downloaded from the portal, DROPPED on the ERP,
-drafts (real, no login; one reader table); (B) the e-Invoice MALAYSIA PLUGIN writes LHDN's batch-upload Excel for the long-tail DIY loop (seller uploads
+**§48 slice A DONE 2026-11-30 (§48.3 spec, §48.4 result, bim-ootb #3573): a dropped MyInvois XML / JSON / Get Document file drafts. NEXT, in this order** (§48.1):
+(A) ✅; (B) the e-Invoice MALAYSIA PLUGIN writes LHDN's batch-upload Excel for the long-tail DIY loop (seller uploads
 it in the portal themselves; the validated file dropped back; UUID kept; QR stamped on the PDF); (C) §48.2 the SETTINGS panel (the user's own LHDN
 credentials: Mock DEFAULT, LHDN sandbox for the user's own test, Production DISABLED until a real sponsor) + fetch-by-UUID against a local MOCK;
 VERIFY CORS / login flow first. Then **FILM 6 "Malaysian E-Invoice Simplest App"** (FILM_KILLER_FRONT_DOOR, planned). Owner rules: real LHDN calls only
@@ -3332,9 +3332,9 @@ mock standing in for preprod (our tests never hold real credentials) - a real pr
 Mutants: secret written to a log; production selectable; mock default off; a request leaving 127.0.0.1 in Mock mode.
 
 ### 48.3 BUILD SPEC 2026-11-30 - slice A: a MyInvois file dropped on the ERP (spec before code; coordinator = this Sonnet session, no builder agent)
-**Measured first (baseline, `origin/main` 662a2604, LHDN's 52 SDK samples = 26 XML + 26 JSON from sdk.myinvois.hasil.gov.my/sample/):** the ONE reader
-`pdf/invoice_xml.js` reads the 26 XML as UBL but every one stops at BR-25 "no item name" (MyInvois names an item in `cac:Item/cbc:Description`, not `cbc:Name`);
-the 26 JSON are "not XML"; no party carries a tax id (MyInvois puts the TIN in `cac:PartyIdentification/cbc:ID schemeID="TIN"`, not `PartyTaxScheme`); no
+**Measured first (baseline, `origin/main` 662a2604, LHDN's 44 SDK samples = 22 XML + 22 JSON from sdk.myinvois.hasil.gov.my/sample/):** the ONE reader
+`pdf/invoice_xml.js` reads the 22 XML as UBL but every one stops at BR-25 "no item name" (MyInvois names an item in `cac:Item/cbc:Description`, not `cbc:Name`);
+the 22 JSON are "not XML"; no party carries a tax id (MyInvois puts the TIN in `cac:PartyIdentification/cbc:ID schemeID="TIN"`, not `PartyTaxScheme`); no
 line carries a tax (MyInvois puts it in `cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal`, the rate in `TaxSubtotal/cbc:Percent`); and a bare .xml / .json
 dropped on the ERP is "not marked for the ERP yet" (only PDF and .xlsx are read).
 **The SDK samples are STRUCTURE samples, not sums:** e.g. 1.0-Invoice-Sample has quantity 1 x price 17 = line 1436.50 and every total 1436.50;
@@ -3372,8 +3372,8 @@ Goods Tax, 05 Sales Tax on Low Value Goods, 06 Not Applicable, E Tax exemption. 
 `InvoiceXml`, `DoorXml` are loaded (the PDF_LOAD entries, no second literal) - and goes through the SAME `readData` as a PDF's embedded data: the data's own
 arithmetic, the side, the tax, the plan, the runner, the OK dialog, the draft In Progress, the file attached. Something else: refused in words as today.
 **Witness `erp/tests/witness_myinvois.js` (W-MYINVOIS):**
-N1 the 52 samples by the manifest's sha256 (none downloaded -> INCONCLUSIVE, never PASS) · N2 every sample read (0 "not XML") · N3 XML == JSON for each of
-the 26 pairs, field by field (differing fields named; the samples' own differences, e.g. the number "XML-INV12345" vs "JSON-INV12345", are LISTED, not hidden)
+N1 the 44 samples by the manifest's sha256 (none downloaded -> INCONCLUSIVE, never PASS) · N2 every sample read (0 "not XML") · N3 XML == JSON for each of
+the 22 pairs, field by field (differing fields named; the samples' own differences, e.g. the number "XML-INV12345" vs "JSON-INV12345", are LISTED, not hidden)
 · N4 the type-code table (01 / 11 judged, the rest refused by LHDN's name) · N5 the verdict count by rule over the samples · N6 one reader (no second
 `xmlTree`/UBL parser in pdf/ erp/) · N7 the Get Document wrapper: uuid / longId / status read; Cancelled refused; the link built.
 Browser (fresh ERP per case, the books set like W-XML-DROP: the org's Name / AD_OrgInfo.TaxID made the buyer or seller through the ERP's own save path):
@@ -3384,3 +3384,25 @@ C6 an SDK sample dropped -> refused in the data's own words (no draft), books un
 Mutants (MI_MUTANTS=1, child runs, each must FAIL the claim it names): MM1 Description not read as the name · MM2 the JSON form not read · MM3 the TIN not
 read (side by tax id fails) · MM4 MyInvois type codes not refused · MM5 the alpha-3 country not turned into the books' alpha-2 · MM6 a Cancelled status
 drafted · MM7 the bare-file route off.
+
+### 48.4 RESULT 2026-11-30 - slice A built (bim-ootb #3573; coordinator = this Sonnet session, no builder agent)
+**What a user gets:** a MyInvois e-invoice file - the UBL XML or JSON the buyer downloads from the portal, or the SDK's Get Document answer - dragged onto
+the Kernel ERP becomes a draft supplier (or customer) invoice in the standard window, In Progress, nothing posted, the file attached; the words name the
+MyInvois UUID, its status and the validation link when the file carries them, and say so when it does not.
+**Measured (W-MYINVOIS `erp/tests/witness_myinvois.js`, local, `logs/myinvois_full2.log` in the worktree):** `§MYINV-VERDICT PASS judged=18 failed=0`,
+`§MYINV-MUTANTS killed=8/8`, `requestsToOtherHosts=0`. LHDN's 44 SDK samples (22 XML + 22 JSON - not 52 as first written) all READ (baseline: 22 JSON
+unreadable, 22 XML stopped at BR-25); XML == JSON on all 22 pairs, every difference the samples' own (`number` 22, `buyer.phone` 20, ... each value found
+in its own source text). The samples' own verdicts: not an invoice by LHDN's type 24, BT-131 12, BR-CO-14 4, **sound 4** (the Consolidated pair, both
+versions). C1-C8 all OK: a made XML and the same JSON drafted equal on EVERY field incl. tax per type (8 % service 24.00 + exempt 0.00) and grand total
+361.50, partner country MY from MYS; Get Document -> UUID + link in the words AND the attachment note; Cancelled, a Credit Note (02), LHDN's
+1.1-Invoice-Sample (1 x 17 != 1436.50) and a non-invoice XML refused in words with nothing written; **LHDN's own 1.1-Invoice-Consolidated-Sample
+drafted equal to its data on every field** (books given a 10 % tax and a MYR purchase price list through their own save paths). W-XML-DROP regression
+`PASS judged=76` (its shared harness gained `setMutant`, `o.priceLists`, `o.after` and rule 6b in `compare`).
+**Two things the first run found (read from the log, fixed):** the shared `readData` read `window.PdfOpen.MARKS`, which a bare-file drop never loads;
+and LHDN's header tax breakdown has NO rate (by tax type only) - §42's "one breakdown row per category + rate" would have refused every real MyInvois
+supplier invoice; `taxFor` now lets a rate-less row cover every line of its type (spec rule 6b), the cents still on the last line.
+**Limits (say these, never hide them):** no REAL MyInvois e-invoice was dropped - drafts are proved on MADE files and one LHDN sample; the demo books
+hold no MYR price list and no 8 % / 10 % tax (legacy refuses "No PriceList" / the door "no tax at 8 %" until the books have them - a Malaysian user's
+books would); the link is built for the production portal (the file does not say which portal); a per-unit tax (LHDN's PerUnitAmount, no Percent) is
+refused naming BT-152; allowances / charges stay refused as §40. `witness_ci_tier.js` is red on untouched main here (machine-local cache, §34.4) - not
+this change. **Next (§48.1 order):** the e-Invoice Malaysia plugin's batch-upload Excel for the DIY loop -> the QR stamp on the PDF -> slice B mock.
