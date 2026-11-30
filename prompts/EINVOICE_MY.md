@@ -354,3 +354,13 @@ shows `HQ CONS-2026-11-11 ... EI00000000010 42 0 42`. W-MANIFEST-ROUNDTRIP 49/49
 **Open decision for the owner (asked 2026-12-01):** *"for micro businesses can they still operate entirely using our drop in PDF to this without iDempiere UI handling?"* Today issuing needs the
 sale as an ERP invoice (drop -> draft -> one Complete). Options: (1) keep the ERP as the engine but hidden - the drop page offers "Complete and file" itself (recommended: the books stay the
 truth); (2) an ERP-free path - the PDF page writes LHDN's batch Excel straight from dropped invoices (no ledger). Note: below RM3m a business need not issue at all (§0.1).
+### §9.4 DECISION 2026-12-01 — the micro-business path (owner)
+Owner, verbatim: *"Going with your option as long it does not hamper the other options to be used later."* -> Part II builds option (1): the ERP stays the engine but hidden - the drop page offers
+"Complete and file" itself; receiving stays the everyday job of a micro business (below RM3m issuing is optional, G §1.6.1(e), §1.6.6).
+**Why it hampers nothing (the guard for later):** every path writes the SAME record - LHDN_EInvoice + LHDN_EInvoiceSource keyed on (AD_Table_ID, Record_ID) - through the ONE function
+`lhdn_file.mjs fileSale`; the source may be a window, the drop, the till import or a future import of another ERP's invoices. Transports stay a separate layer (§2.1 L5: portal file now, the API later
+when sponsored). An ERP-free writer (option 2) or an API transport can be added later without touching the record or the filing rule. Any later slice that adds a second filing path or a second
+record breaks this decision.
+**Asked the same day (bigger firms, "issue first, reconcile later from the SQLite DB"):** recorded as a candidate, not decided. Facts that bound it: above RM5m there is no relaxation - each sale is
+issued immediately (G §2.3.2); the portal batch takes at most 100 documents per file and 1,000 drafts at a time (FAQ Q25-Q26), so high volume needs the API transport (E7, disabled until a
+sponsor); the reconcile against the other ERP is a matching report not built yet.
