@@ -3315,3 +3315,19 @@ whether a taxpayer's own ERP credentials (the portal's ERP-system profile) could
 **Order:** §48 slice A (dropped portal file drafts) -> the DIY loop's batch-upload Excel (plugin) -> QR stamp on the PDF -> slice B mock.
 Sources: hasil.gov.my MyInvois Portal pages + IRBM e-Invoice Guideline + LHDNM e-Invoice general FAQs; cleartax.com/my MyInvois Portal user guide;
 newpages.asia "E-Invoice - Batch upload (An overview)"; support.qashier.com "How to export an e-invoice Excel file".
+
+### 48.2 Owner direction 2026-11-30: the mockup has a REAL settings panel for the user's own LHDN credentials (spec before code; slice B of §48)
+Owner, verbatim: *"Then mockup have actual setting where user put their LHDN credential to test out"*.
+**Settings panel (in the e-Invoice Malaysia plugin):** the user's OWN Client ID, Client Secret and TIN (issued for their ERP-system profile in the
+MyInvois portal) + **Environment**: **Mock** (DEFAULT; the local sandbox mock of §48 slice B; our own tests use ONLY this) · **LHDN sandbox (preprod)**
+(the user's own test, with their own credentials) · **Production** (shown, DISABLED, words: "Connects only with a real sponsor." - owner rule 2026-11-30).
+**Credentials:** kept in that browser on that device only; the secret masked in the field; NEVER written to a log line, a file, the history, a download,
+a witness log, git or a film; sent only to the selected LHDN host; a **Clear** button removes them. The panel says in plain words where they are kept and
+that this is a concept.
+**To verify before building (not assumed):** whether LHDN's preprod API answers a browser page on another origin (CORS) and its login flow (the SDK's
+"Login as Taxpayer System" / intermediary pages). If a browser call is refused, the panel says so in words and offers the LOCAL HELPER: a small proxy
+script in the download that runs on the user's own machine (127.0.0.1 only) and forwards to the selected LHDN host - never a server of ours.
+**Witness W-MYINVOIS-SETTINGS:** the default is Mock; with Mock, 0 requests leave 127.0.0.1; Production cannot be selected; a planted secret never appears
+in any log line, download, history entry or the page's storage dump outside its one key; Clear removes it; the sandbox path is judged ONLY against the
+mock standing in for preprod (our tests never hold real credentials) - a real preprod call is the user's own test, said as not witnessed by us.
+Mutants: secret written to a log; production selectable; mock default off; a request leaving 127.0.0.1 in Mock mode.
