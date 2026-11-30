@@ -1,0 +1,44 @@
+§INK OK   still=o1_open page=1 drawn=true ink=0.00733 ref=0.00733 picture_ink=0.01624 picture_ref=0.01624 waitedMs=849
+§INK OK   still=o1_p2 page=2 drawn=true ink=0.00458 ref=0.00458 picture_ink=0.00834 picture_ref=0.00834 waitedMs=830
+§INK OK   still=o4_done page=1 drawn=true ink=0.00733 ref=0.00733 picture_ink=0.01566 picture_ref=0.01624 waitedMs=581
+§INK_CONTROL blank canvas rejected=true not-drawn rejected=true blank picture of a drawn canvas rejected=true good page accepted=true (the check can fail)
+§INK_VERDICT PASS stills=3 bad=0
+§BANNER_CONTROL a cropped-out, an undrawn and a blank-picture banner are rejected: true
+§BANNER_VERDICT N/A stills=0 bad=0
+§LIT_CONTROL fewer than three lit cells are rejected: true
+§LIT_VERDICT N/A stills=0 bad=0
+§WIN OK   still=o2_grid tries=1 {"ok":true,"n":3,"sel":"000","ink":"0.00686/0.00358/0","land":"PLP","say":"3 pages. Click to select, drag to move, Alt+Left / Alt+Right moves the focused page.","expect":"{\"n\":3,\"sel\":[false,false
+§WIN OK   still=o2_rot tries=1 {"ok":true,"n":3,"sel":"010","ink":"0.00686/0.00473/0","land":"PPP","say":"Rotated page 2 right. 3 pages.","expect":"{\"n\":3,\"sel\":[false,true,false],\"blank\":[false,false,true],\"land\":[false,fa
+§WIN OK   still=o2_del tries=1 {"ok":true,"n":2,"sel":"00","ink":"0.00686/0.00473","land":"PP","say":"Removed page 3. 2 pages.","expect":"{\"n\":2,\"sel\":[false,false],\"blank\":[false,false],\"land\":[false,false]}","pictureStdev
+§WIN OK   still=o2_undo tries=1 {"ok":true,"n":3,"sel":"001","ink":"0.00686/0.00473/0","land":"PPP","say":"Undone: removed page 3. 3 pages.","expect":"{\"n\":3,\"sel\":[false,false,true],\"blank\":[false,false,true],\"land\":[false,
+§WIN OK   still=o2_redo tries=1 {"ok":true,"n":2,"sel":"00","ink":"0.00686/0.00473","land":"PP","say":"Redone: removed page 3. 2 pages.","expect":"{\"n\":2,\"sel\":[false,false],\"blank\":[false,false],\"land\":[false,false]}","pict
+§WIN OK   still=o3_first tries=1 {"ok":true,"n":2,"sel":"10","ink":"0.00473/0.00686","land":"PP","say":"Page moved to position 1 of 2.","expect":"{\"n\":2,\"sel\":[true,false],\"blank\":[false,false],\"land\":[false,false]}","picture
+§WIN OK   still=o3_back tries=1 {"ok":true,"n":2,"sel":"01","ink":"0.00686/0.00473","land":"PP","say":"Page moved to position 2 of 2.","expect":"{\"n\":2,\"sel\":[false,true],\"blank\":[false,false],\"land\":[false,false]}","picture
+§WIN OK   still=o4_saved tries=1 {"ok":true,"n":2,"sel":"01","ink":"0.00686/0.00473","land":"PP","say":"Saved inv_organised.pdf: 2 pages. The attached invoice data still lists every line.","expect":"{\"n\":2,\"sel\":[false,true],\"bl
+§WIN OK   still=o5_extract tries=1 {"ok":true,"n":2,"sel":"10","ink":"0.00686/0.00473","land":"PP","say":"Extracted 1 page to inv_organised_pages_1.pdf. The invoice data attached to this file was ","expect":"{\"n\":2,\"sel\":[true,fals
+§WIN OK   still=h0_home tries=1 {"ok":true,"homeCount":0,"expect":0,"pictureStdev":0.183,"clip":[0,0,1700,540]}
+§WIN OK   still=d1_drafted tries=1 {"ok":true,"note":"inv_organised.pdf: Drafted: AP Invoice ORG-2026-0007, In Progress. Open it and press Complete.","form":["ORG-2026-0007","IP","189.5"],"pictureStdev":0.203,"clip":[0,0,1700,540]}
+§WIN OK   still=d2_lines tries=1 {"ok":true,"tab":"Invoice Line","rows":3,"pictureStdev":0.198,"clip":[0,0,1700,540]}
+§WIN OK   still=d4_home tries=1 {"ok":true,"homeCount":1,"expect":1,"pictureStdev":0.197,"clip":[0,0,1700,540]}
+§WIN OK   still=r_total tries=1 {"ok":true,"note":{"file":"inv_total_changed.pdf","state":"refused","text":"inv_total_changed.pdf: The invoice data does not add up: BR-CO-15 - the total without VAT plus the VAT gives 189.50, but it 
+§WIN_CONTROL a window that does not hold the named record, and a blank picture, are rejected: true
+§WIN_VERDICT PASS stills=14 bad=0
+§TOP OK   still=o1_open kind=canvas cutThrough=0
+§TOP OK   still=o1_p2 kind=canvas cutThrough=0
+§TOP OK   still=o2_grid kind=dom cutThrough=0
+§TOP OK   still=o2_rot kind=dom cutThrough=0
+§TOP OK   still=o2_del kind=dom cutThrough=0
+§TOP OK   still=o2_undo kind=dom cutThrough=0
+§TOP OK   still=o2_redo kind=dom cutThrough=0
+§TOP OK   still=o3_first kind=dom cutThrough=0
+§TOP OK   still=o3_back kind=dom cutThrough=0
+§TOP OK   still=o4_saved kind=dom cutThrough=0
+§TOP OK   still=o4_done kind=canvas cutThrough=0
+§TOP OK   still=o5_extract kind=dom cutThrough=0
+§TOP OK   still=h0_home kind=dom cutThrough=0
+§TOP OK   still=d1_drafted kind=dom cutThrough=0
+§TOP OK   still=d2_lines kind=dom cutThrough=0
+§TOP OK   still=d4_home kind=dom cutThrough=0
+§TOP OK   still=r_total kind=dom cutThrough=0
+§TOP_CONTROL a deliberately mis-cropped still is measured as cut: true [["dom",1],["dom",7]]
+§TOP_VERDICT PASS stills=17 bad=0 reframed=0

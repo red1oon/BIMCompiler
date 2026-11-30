@@ -1,0 +1,5 @@
+§SCAN deliberate-empty-state t=4.25s still=o1_001.png beat=o1 white=0.954 ink=0.00028
+§SCAN deliberate-empty-state t=4.75s still=o1_006.png beat=o1 white=0.954 ink=0.00028
+§SCAN deliberate-empty-state t=5.25s still=o1_014.png beat=o1 white=0.954 ink=0.00028
+§SCAN frames=250 step=0.5s frames_with_a_white_area=193 deliberate_empty=3 white_sheets_without_ink=0
+§SCAN_VERDICT PASS frames=250 bad=0

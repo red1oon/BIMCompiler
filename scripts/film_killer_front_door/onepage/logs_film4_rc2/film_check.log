@@ -1,0 +1,11 @@
+§FILM_OUT file=/home/red1/Videos/PDF_and_Excel_are_killer_apps_CODES_CONCEPT_FILM4_EN_rc2.mp4 duration_s=94.625 resolution=1920x1080 fps=24/1 frames=2271 audio=aac,48000,1,94.539000 silent_picture_s=94.625
+§FILM beat=cover start=0.000 end=4.000 planned_frames=96 measured_frames=95
+§FILM beat=q1 start=4.000 end=20.792 planned_frames=403 measured_frames=403
+§FILM beat=q2 start=20.792 end=29.208 planned_frames=202 measured_frames=202
+§FILM beat=q3 start=29.208 end=48.625 planned_frames=466 measured_frames=466
+§FILM beat=q4 start=48.625 end=64.500 planned_frames=381 measured_frames=381
+§FILM beat=q5 start=64.500 end=75.292 planned_frames=259 measured_frames=259
+§FILM beat=close start=75.292 end=81.625 planned_frames=152 measured_frames=152
+§FILM beat=prior start=81.625 end=94.625 planned_frames=312 measured_frames=312
+§FILM total planned_frames=2271 measured=2271
+§FILM_VERDICT PASS beats=8 bad=0

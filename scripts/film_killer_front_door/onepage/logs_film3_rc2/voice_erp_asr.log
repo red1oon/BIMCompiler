@@ -1,0 +1,6 @@
+§VOICE_ERP_ASR row=e1 heard="And in the books, the ERP logged in at" fitted_clip=18.75s span=0.96s bursts=4 (supporting only)
+§VOICE_ERP_ASR row=close heard="ERP is now a utility no longer a luxury," fitted_clip=4.82s span=0.62s bursts=3 (supporting only)
+§VOICE_ERP_OLDNEW row=e1 occurrences=1 old_dur=18.97s new_dur=19.43s delta_per_occurrence=+0.47s (need >= +0.3) one_syllable_control_delta=+0.00s (must stay < +0.3) ok=True control_ok=True (files work/erp_old_e1.wav, work/erp_new_e1.wav; old text "The ERP, logged in at HQ. I drag the organised fil")
+§VOICE_ERP_OLDNEW row=close occurrences=1 old_dur=5.14s new_dur=5.55s delta_per_occurrence=+0.41s (need >= +0.3) one_syllable_control_delta=-0.45s (must stay < +0.3) ok=True control_ok=True (files work/erp_old_close.wav, work/erp_new_close.wav; old text "ERP is now a utility, no longer a luxury. It is gr")
+§VOICE_ERP_ASR_CONTROL the one-syllable replacement is not accepted as spelled on any row: True; the spelled form is longer by >= +0.3 s per occurrence on every row: True
+§VOICE_ERP_ASR_VERDICT PASS rows=2 failed=0 (decided by the duration delta; whisper writes "ERP" for both forms, so its transcript is supporting only)
