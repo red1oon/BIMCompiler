@@ -1,0 +1,20 @@
+{
+ "r1": 7.78,
+ "r1_speech": 6.28,
+ "r2": 11.35,
+ "r2_speech": 9.85,
+ "r3": 7.07,
+ "r3_speech": 5.57,
+ "r4": 3.48,
+ "r4_speech": 1.98,
+ "r5": 8.36,
+ "r5_speech": 6.86,
+ "r6": 6.77,
+ "r6_speech": 5.27,
+ "r7": 3.28,
+ "r7_speech": 1.78,
+ "close": 6.32,
+ "close_speech": 4.82,
+ "prior": 7.86,
+ "prior_speech": 6.36
+}

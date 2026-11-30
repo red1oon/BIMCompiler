@@ -1,0 +1,20 @@
+§GUARD OK   beat=r1 d.f5Start=true expect=true spoken="both samples"
+§GUARD OK   beat=r1 d.f5Open=true expect=true spoken="sample invoice"
+§GUARD OK   beat=r2 d.f5Qty=true expect=true spoken="follow"
+§GUARD OK   beat=r2 d.f5Dollars=215 expect=215 spoken="two hundred fifteen"
+§GUARD OK   beat=r2 d.f5Cents=25 expect=25 spoken="twenty-five"
+§GUARD OK   beat=r3 d.f5Price=true expect=true spoken="follow"
+§GUARD OK   beat=r3 d.f5Dollars2=210 expect=210 spoken="two hundred ten"
+§GUARD OK   beat=r4 d.f5Undo=true expect=true spoken="undo"
+§GUARD OK   beat=r5 d.f5Close=true expect=true spoken="asks before"
+§GUARD OK   beat=r6 d.f5ReportFollows=true expect=true spoken="totals follow"
+§GUARD OK   beat=prior d.f5Concept=true expect=true spoken="concept"
+§GUARD digits in the voice (numbers are spelled in words): none
+§GUARD proof talk or first/novel/unique: none
+§GUARD not-said N (a network or security claim, another product, Excel, many users / speed claims / compliance, price or licence detail, a real phone): none
+§GUARD "uploaded" spoken in: none ; measured over the PDF-page sessions: non-GET=0, external=0, page errors=0
+§GUARD network claim only over the PDF-page sessions (non-GET 0, external 0); the ERP pages are not claimed (other-host requests there: 0)
+§GUARD offline claim spoken in: none ; §FILM_OFFLINE reloadOk=undefined openOk=undefined editOk=undefined requestsWhileOffline=undefined failedWhileOffline=undefined serviceWorkerActive=undefined
+§GUARD closing line is the owner's, verbatim: yes
+§GUARD_CONTROL planted number 7777.77 is REJECTED (the guard can fail)
+§GUARD_VERDICT voice PASS facts=12 bad=0
