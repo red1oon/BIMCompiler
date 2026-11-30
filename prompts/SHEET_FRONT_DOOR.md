@@ -3244,3 +3244,20 @@ The usual advice for a static (non-form) PDF is to rebuild it as a form, or reco
 that INFERS the formulas from a plain printed table (no form fields) and makes the totals follow an edit in the same PDF. **Not yet searched:** the research
 literature on inferring spreadsheet formulas / table semantics. So: no novelty claim; describe it as "totals follow, as in Excel, on a plain PDF".
 Sources: Adobe Community threads on Acrobat calculated fields; qoppa.com PDF Studio guide "Form Field Calculations"; wps.com PDF troubleshooting pages on form calculations.
+
+### 30.6 + 43.2 Prior art, searched (owner 2026-11-30: "search on both"; four searches, sources below - still not an exhaustive search, so still NO novelty claim)
+**Recompute / formulas inferred from a table (§30):** (a) RESEARCH exists - TaCLe (KU Leuven, constraint-based: learns SUM / MAX / MIN / AVERAGE / PRODUCT
+/ COUNT constraints that hold over blocks of a table and proposes a "smart import" that replaces values by formulas - the closest match to what the reader
+does); SpreadsheetCoder (Google, ICML 2021: predicts a formula from the surrounding cells); FORTAP, Auto-Formula, SHEETPT (formula-aware table models).
+(b) PRODUCTS: fillable PDF FORMS recompute totals where the author set them (Acrobat, PDF Studio, WPS - §30.5); PDF-to-Excel converters (Adobe says its export
+keeps formulas in a PDF made from a spreadsheet; Able2Extract converts values - formulas rebuilt by hand). **Not found:** a product that infers the formulas
+on a PLAIN printed PDF and makes the totals follow an edit IN THE SAME PDF. The method has research prior art (TaCLe) - cite it, do not present the idea as new.
+**QR codes on invoices (§43):** Saudi ZATCA - the authority's own free verification (scan, see seller, VAT, status), free readers that decode Phase 1 and
+check Phase 2 stamps on the device (Wafeq; Zoho's E-invoice QR Reader); Swiss QR-bill - bank apps read a QR-bill PDF to pay it (PostFinance "Upload invoice",
+e-finance drag-and-drop), Business Central's Swiss localisation scans a QR-bill into an incoming document, Bexio records it, a PDF-to-JSON reader (Apify).
+MyInvois and India's GST QR were not covered by these searches. **Not found:** one offline page that reads several countries' invoice codes from ONE table and
+checks them against both the printed page and an ERP draft - again a combination, not a first.
+Sources: lirias.kuleuven.be (TaCLe paper); arxiv.org/abs/2106.15339 (SpreadsheetCoder); arxiv.org/pdf/2109.07323 (FORTAP); arxiv.org/abs/2404.12608
+(Auto-Formula); ojs.aaai.org (SHEETPT); adobe.com PDF-to-Excel; investintech.com (Able2Extract); zatca.gov.sa "Verify the Validity of the e-invoice";
+wafeq.com QR scanner; help.zoho.com E-invoice QR Reader (KSA); postfinance.ch "How to pay QR-bills"; learn.microsoft.com Business Central QR-Bill
+Management; bexio.com QR invoice; apify.com Swiss QR-bill Reader.
