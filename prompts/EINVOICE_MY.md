@@ -10,7 +10,7 @@
 
 ## ▶▶ RESUME HERE — call sign **'resume e-invoice'** (opened 2026-11-30)
 **State:** E0 study DONE (this file, §0-§3). Built so far: the RECEIVING side only (SHEET_FRONT_DOOR §48.3/§48.4: a MyInvois XML / JSON / Get Document file dropped
-on the ERP becomes a draft supplier invoice; LIVE check: see §48.4). **Next = E1** (§4), then E2 ... in order. One bounded slice per session/agent; each slice's
+on the ERP becomes a draft supplier invoice; LIVE 2026-11-30: W-MYINVOIS PASS judged=18 on red1oon.github.io/bim-ootb). **Next = E1** (§4), then E2 ... in order. One bounded slice per session/agent; each slice's
 detailed spec section is appended here BEFORE its code; results under it.
 **⛔ BLOCKED (one owner fact):** the MyInvois Portal's Batch Upload Excel TEMPLATE (portal: Drafts → Batch Upload → download template; HASiL's "MyInvois Portal
 User Guide, Chapter 13 - Batch Upload"). It sits behind a MyTax login, and no official public copy of its columns was found (2026-11-30). Owner: download it once

@@ -3406,4 +3406,6 @@ supplier invoice; `taxFor` now lets a rate-less row cover every line of its type
 hold no MYR price list and no 8 % / 10 % tax (legacy refuses "No PriceList" / the door "no tax at 8 %" until the books have them - a Malaysian user's
 books would); the link is built for the production portal (the file does not say which portal); a per-unit tax (LHDN's PerUnitAmount, no Percent) is
 refused naming BT-152; allowances / charges stay refused as §40. `witness_ci_tier.js` is red on untouched main here (machine-local cache, §34.4) - not
-this change. **Next (§48.1 order):** the e-Invoice Malaysia plugin's batch-upload Excel for the DIY loop -> the QR stamp on the PDF -> slice B mock.
+this change. **LIVE (coordinator, 2026-11-30, after `gh workflow run deploy-pages.yml` - the bot's merge started no deploy, as CODE_ARCHITECTURE_DESIGN §F.29 says):**
+`MI_BASE=https://red1oon.github.io/bim-ootb/` -> `§MYINV-VERDICT PASS judged=18 failed=0`, C1-C8 OK on the live site, `requestsToOtherHosts=0`. **Next (§48.1 order, now owned by
+`prompts/EINVOICE_MY.md`):** the e-Invoice Malaysia plugin's batch-upload Excel for the DIY loop -> the QR stamp on the PDF -> slice B mock.
