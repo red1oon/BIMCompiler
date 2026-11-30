@@ -342,3 +342,27 @@ the numbers card); page 2 a delivery note printed SIDEWAYS, page 3 a stray blank
 | close | the owner's line (as Films 1 + 2), credits: pdf-lib (MIT), pdf.js (Apache-2.0), the key samples, the public test sets (invoice2data MIT, factur-x BSD-3, Mustang Apache-2.0); "Run it on your own computer: ..."; no novelty claim | credits.js |
 **Prerequisites, each merged + witnessed LIVE before the shoot:** bim-ootb #3568 (Organise, incl. §41.1 attachments kept) merged and deployed; W-PDF-ORGANISE
 and W-XML-DROP green live; the made film invoice drafts LIVE with the drafted total equal to the paper (a §FILM3_INVOICE_VALID line in `facts.log`).
+
+## RESULT 2026-11-30 - FILM 3 (ORGANISE + THE INVOICE INSIDE), rc1 - for the owner's review
+**File (never pushed):** `~/Videos/PDF_and_Excel_are_killer_apps_ORGANISE_FILM3_EN_rc1.mp4` - 125.04 s (2:05), 1920x1080, 24 fps, 3,001 frames, AAC. (A first
+build whose install link was dropped on a GitHub 503 is kept beside it as `..._rc1_first_build_install_link_dropped.mp4`; the recording is ONE live run.)
+Scripts + text logs: bim-compiler #1487 (`FILM=3`, `film3.js`, `film3_invoice.js`, `erp_kit.js` = Film 2's ERP helpers lifted unchanged and shared).
+**Recorded LIVE against bim-ootb `bc9c2f76`** (Organise merged): `LIVE_EQ_MAIN start ... at=2026-11-30T00:32:50.907Z equal` / `end ... at=00:33:59.945Z
+equal; unchanged since the start of the recording: true`. Live witnesses on the credits card: W-PDF-ORGANISE `PASS-PARTIAL judged=100` (mutants / ERP half
+local), W-DOOR-DROP `PASS judged=68`, W-XML-DROP `PASS judged=57` (6 files, one ERP at a time).
+**Beats (s):** cover 0-4 · o1 the 3-page invoice, page 2 sideways 4-13.5 · o2 grid, rotate, delete, Ctrl+Z / Ctrl+Y 13.5-33.7 · o3 Alt+Left / Right
+33.7-45.2 · o4 Download ("The attached invoice data still lists every line."), Done 45.2-57.9 · o5 Extract (the "not kept" words) 57.9-67.3 · e1 the drop:
+"Drafted: AP Invoice ORG-2026-0007, In Progress", 3 lines, total 189.50 = the paper, nothing posted 67.3-89.2 · e2 the refusal naming BR-CO-15 89.2-100.8 ·
+numbers card 100.8-113.2 · close (the owner's line) 113.2-119.5 · credentials + install link 119.5-125.0.
+**The invoice on screen** is MADE for the film (`film3_invoice.js`, the lane's fixture maker): seller Wood, Inc (a GardenWorld vendor), buyer GardenWorld,
+Factur-X data inside, lines Oak 2 x 61.75, Elm 3 x 10.00, Azalea Bush 5 x 7.20, total 189.50, the books' default tax 0 % - so its drafted total equals the
+paper by construction (`§FILM3_INVOICE_VALID ok=true`); the real-file results appear only as counts (`§FILM3_NUMBERS`, read from §40.1's text).
+**Checks (`logs_film3_rc1/`):** FACTS 21 · GUARD voice 24 / cards 165 · VOICE_ERP rows=2 spelled=2 (+ ASS, ASR PASS) · INK 3 · WIN 14 · TOP 17 reframed=0 ·
+Z 13 · T · K2 beats=7 audible · KEYS · CREDITS lines=7 · FILM_LINK shown=3 · FILM beats=11 · ASS_NOVERLAP 0 · SCAN frames=250 · INKFILM stills=23 - all PASS
+(BANNER / LIT N/A: no letterhead, no totals-follow beat). **Coordinator:** looked at two frames (o2 at 26 s, e1 at 82 s): the grid, the size control, the
+Redo words; the drafted window with its three lines and the drop's own words - both read correctly.
+**Looks wrong (listed, not filmed around):** (1) the drafted header Description reads "Oak" (the import's single Description column - legacy's staging; a
+parity point); (2) the ERP Invoice Line grid puts Quantity / Price / Line Net off screen to the right (as Film 2; the strip prints them); (3) the larger
+thumbnails now fill the frame width, so the lower half of each page falls below the crop in o2-o5 - an rc2 could use the size control (shown, never used)
+to fit whole pages and show it; (4) the Extract result keeps the history file as its attachment, which the "not kept" words do not mention.
+**Owner to confirm:** the cover lines ("FILM 3 / ORGANISE" · "Pages in order. The invoice inside."), and whether to re-shoot o2-o5 with whole pages (3).
