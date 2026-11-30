@@ -1,0 +1,26 @@
+§INK_CONTROL blank canvas rejected=true not-drawn rejected=true blank picture of a drawn canvas rejected=true good page accepted=true (the check can fail)
+§INK_VERDICT N/A stills=0 bad=0 (no PDF-page still was judged)
+§BANNER_CONTROL a cropped-out, an undrawn and a blank-picture banner are rejected: true
+§BANNER_VERDICT N/A stills=0 bad=0
+§LIT_CONTROL fewer than three lit cells are rejected: true
+§LIT_VERDICT N/A stills=0 bad=0
+§WIN OK   still=m0_home tries=1 {"ok":true,"pictureStdev":0.183,"clip":[0,0,1700,540]}
+§WIN OK   still=m1_ask tries=1 {"ok":true,"text":"kedai_contoh_MI-2026-0007_validated.json: This document needs 1 new Business Partner (Kedai Contoh Sdn. Bhd.) and 2 new Products (Site survey service, Printed survey report). Create
+§WIN OK   still=m1_drafted tries=1 {"ok":true,"note":"kedai_contoh_MI-2026-0007_validated.json: Drafted: AP Invoice MI-2026-0007, In Progress. MyInvois e-invoice UUID F9D425P6DS7D8IU, status Valid when this file was downloaded, validat
+§WIN OK   still=m2_refused tries=1 {"ok":true,"note":{"file":"kedai_contoh_MI-2026-0008_cancelled.json","state":"refused","text":"kedai_contoh_MI-2026-0008_cancelled.json: LHDN's status of this e-invoice is Cancelled; only a Valid e-in
+§WIN OK   still=p1_installed tries=1 {"ok":true,"row":{"status":"Installed","text":"21 e-Invoice Malaysia (org.kernel.einvoice-my) 0.1.0 Installed ▶■↻✕","cy":954},"pictureStdev":0.26,"clip":[0,356,1700,544]}
+§WIN OK   still=p2_starting tries=1 {"ok":true,"row":{"status":"Starting","text":"21 e-Invoice Malaysia (org.kernel.einvoice-my) 0.1.0 Starting ▶■↻✕","cy":735},"tables":[],"pictureStdev":0.263,"clip":[0,353,1700,547]}
+§WIN OK   still=p3_menu tries=1 {"ok":true,"leaf":{"parent":"Quote-to-Invoice (Sales)","text":"e-Invoice (Malaysia)","cy":370.5,"x":0},"pictureStdev":0.09,"clip":[0,79,1700,562]}
+§WIN OK   still=p4_window tries=1 {"ok":true,"grid":{"head":["Organization","e-Invoice No","e-Invoice Type","Consolidated","Date From","Date To","Buyer TIN","Total Lines","Tax Total","Grand Total","Status","LHDN UUID","Date Validated"
+§WIN_CONTROL a window that does not hold the named record, and a blank picture, are rejected: true
+§WIN_VERDICT PASS stills=8 bad=0
+§TOP OK   still=m0_home kind=dom cutThrough=0
+§TOP OK   still=m1_ask kind=dom cutThrough=0
+§TOP OK   still=m1_drafted kind=dom cutThrough=0
+§TOP OK   still=m2_refused kind=dom cutThrough=0
+§TOP OK   still=p1_installed kind=dom cutThrough=0 REFRAMED y 360 -> 356
+§TOP OK   still=p2_starting kind=dom cutThrough=0 REFRAMED y 360 -> 353
+§TOP OK   still=p3_menu kind=dom cutThrough=0 REFRAMED y 101 -> 79
+§TOP OK   still=p4_window kind=dom cutThrough=0
+§TOP_CONTROL a deliberately mis-cropped still is measured as cut: true [["dom",7]]
+§TOP_VERDICT PASS stills=8 bad=0 reframed=3

@@ -3,6 +3,11 @@
 # Usage: OOTB=<bim-ootb worktree at origin/main> LOGD=<dir> ./witnesses.sh        (headless, CPU only, DBUS unset, no paid call)
 set -u; OOTB=${OOTB:?set OOTB}; LOGD=${LOGD:?set LOGD}; mkdir -p $LOGD; cd $OOTB
 LIVE=https://red1oon.github.io/bim-ootb/
+if [ "${FILM:-}" = ei0 ]; then   # Malaysian E-Invoice Integration CH 0 (EINVOICE_MY §7): the receiving side on the LIVE site; the plugin shell in node (with its mutants) and on the real page served from this tree
+  env -u DBUS_SESSION_BUS_ADDRESS MI_BASE=$LIVE node erp/tests/witness_myinvois.js > $LOGD/w_myinvois_live.log 2>&1
+  EINV_MUTANTS=1 node erp/tests/witness_einv_shell.js > $LOGD/w_einvshell_local.log 2>&1
+  env -u DBUS_SESSION_BUS_ADDRESS node erp/tests/witness_einv_shell_live.js > $LOGD/w_einvshell_live_local.log 2>&1
+  echo "§WITNESSES_DONE" > $LOGD/w_done.flag; exit 0; fi
 if [ "${FILM:-}" = 4 ]; then
   env -u DBUS_SESSION_BUS_ADDRESS INVCODES_URL=$LIVE INVCODES_CORPUS=$HOME/.cache/bim_film4_codes node pdf/tests/witness_invoice_codes.js > $LOGD/w_invcodes_live.log 2>&1   # the site ROOT, not /pdf/
   echo "§WITNESSES_DONE" > $LOGD/w_done.flag; exit 0; fi

@@ -1,0 +1,12 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT r0 cue=4.30 room=18.57 dur=17.65 -> DETAIL slack=+0.92 words=42
+§NARR_TONE r0#0 F WH rose=0st endDelta=-6.5st want=fall OK "Who has to issue e-invoices?"
+§NARR_FIT m1 cue=26.80 room=19.57 dur=18.67 -> DETAIL slack=+0.90 words=46
+§NARR_FIT m2 cue=50.30 room=5.48 dur=4.60 -> DETAIL slack=+0.88 words=12
+§NARR_FIT m3 cue=61.72 room=9.48 dur=8.57 -> DETAIL slack=+0.91 words=24
+§NARR_TONE m3#0 F YN rose=5.0st endDelta=+1.9st want=rise OK "And for my own sales?"
+§NARR_FIT m4 cue=77.55 room=10.28 dur=9.38 -> DETAIL slack=+0.90 words=28
+§NARR_FIT part2 cue=88.42 room=12.16 dur=11.25 -> DETAIL slack=+0.91 words=29
+§NARR_FIT close cue=101.17 room=5.74 dur=4.82 -> DETAIL slack=+0.92 words=15

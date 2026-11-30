@@ -1,0 +1,12 @@
+§FILM_OUT file=/home/red1/Videos/Malaysian_E-Invoice_Integration_CH0_EN_rc1.mp4 duration_s=116.208 resolution=1920x1080 fps=24/1 frames=2789 audio=aac,48000,1,116.145000 silent_picture_s=116.208
+§FILM beat=cover start=0.000 end=4.000 planned_frames=96 measured_frames=95
+§FILM beat=r0 start=4.000 end=23.167 planned_frames=460 measured_frames=460
+§FILM beat=m1 start=23.167 end=46.667 planned_frames=564 measured_frames=564
+§FILM beat=m2 start=46.667 end=56.083 planned_frames=226 measured_frames=226
+§FILM beat=m3 start=56.083 end=71.500 planned_frames=370 measured_frames=370
+§FILM beat=m4 start=71.500 end=88.125 planned_frames=399 measured_frames=399
+§FILM beat=part2 start=88.125 end=100.875 planned_frames=306 measured_frames=306
+§FILM beat=close start=100.875 end=107.208 planned_frames=152 measured_frames=152
+§FILM beat=prior start=107.208 end=116.208 planned_frames=216 measured_frames=216
+§FILM total planned_frames=2789 measured=2789
+§FILM_VERDICT PASS beats=9 bad=0
