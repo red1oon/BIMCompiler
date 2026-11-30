@@ -1366,10 +1366,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#quick-start-the-bubbles-front-door" class="md-nav__link">
+  <a href="#quick-start-the-front-door-opens-the-erp" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Quick start — the bubbles front door
+        Quick start — the front door opens the ERP
       
     </span>
   </a>
@@ -4184,10 +4184,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#quick-start-the-bubbles-front-door" class="md-nav__link">
+  <a href="#quick-start-the-front-door-opens-the-erp" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Quick start — the bubbles front door
+        Quick start — the front door opens the ERP
       
     </span>
   </a>
@@ -5142,64 +5142,22 @@ the Roadmap section for POS and warehouse-walk. The paper is the architectural r
 is the operating manual.</p>
 </blockquote>
 <hr />
-<h2 id="quick-start-the-bubbles-front-door">Quick start — the bubbles front door<a class="headerlink" href="#quick-start-the-bubbles-front-door" title="Permanent link">&para;</a></h2>
-<p>The ERP opens at <strong>erp.html</strong> — the <strong>bubble launcher</strong> (from the <a href="../USER_GUIDE/">Matrix front door</a>
-pick the <strong>ERP</strong> door). It is <em>not</em> a form yet: it's a slowly-rotating constellation where <strong>each
-bubble is an Application-Dictionary entity</strong> — Business Partners, Products, Orders, Warehouses, and
-the rest — rendered live from the seed.</p>
-<p><a href="https://red1oon.github.io/bim-ootb/erp/erp.html"><strong>→ ERP bubbles (erp.html)</strong></a></p>
-<p><img alt="The Kernel-ERP bubbles — a rotating constellation of AD entities; tap to dive into records, long-press to open the real iDempiere window" src="../../assets/erp_bubbles.png" /></p>
-<p><strong>How you move through it (verified in <code>ad_graph.js</code>):</strong></p>
-<table>
-<thead>
-<tr>
-<th>Gesture on a bubble</th>
-<th>What happens</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Drag</strong> empty space</td>
-<td>Orbit the constellation</td>
-</tr>
-<tr>
-<td><strong>Tap</strong> a table bubble</td>
-<td>Flies in and dives into <em>that entity's records</em> — still inside the globe</td>
-</tr>
-<tr>
-<td><strong>Tap</strong> a record bubble</td>
-<td>Expands it / fans out its related records</td>
-</tr>
-<tr>
-<td><strong>Long-press</strong> (~½ s) a bubble</td>
-<td>Opens that window (or record) in the <strong>real iDempiere renderer</strong> — <code>idempiere.html</code> → the login card</td>
-</tr>
-<tr>
-<td><strong>Double-tap</strong> a bubble</td>
-<td>Shortcut: opens <em>all</em> records of that table in iDempiere</td>
-</tr>
-</tbody>
-</table>
-<p>So a <strong>long-press</strong> (or double-tap) is the bridge from the playful launcher into the faithful
-iDempiere window described in the rest of this guide. A bubble with no iDempiere window just reports
-that honestly.</p>
-<p><strong>The <code>⋯</code> rail</strong> (bottom-right three-dots — the only non-iDempiere chrome) reveals the two concept
-lenses over the same engine:</p>
-<ul>
-<li><strong>Glass</strong> (<code>glassbowl.html</code>) — the engine-as-data "glass bowl" lens.</li>
-<li><strong>Gravity</strong> (<code>glassbowl_gravity.html</code>) — a central-mass / orbiting-satellites view.</li>
-</ul>
-<p>Both are marked <em>CONCEPT</em> and run fully offline.</p>
+<h2 id="quick-start-the-front-door-opens-the-erp">Quick start — the front door opens the ERP<a class="headerlink" href="#quick-start-the-front-door-opens-the-erp" title="Permanent link">&para;</a></h2>
+<p>From the <a href="../USER_GUIDE/">front door</a>, the <strong>ERP</strong> icon opens the ERP forms (<strong>idempiere.html</strong>) directly. A login card
+appears at once: no password, just pick a client, a user and a role.</p>
+<p><a href="https://red1oon.github.io/bim-ootb/erp/idempiere.html"><strong>→ Open the ERP (idempiere.html)</strong></a></p>
 <blockquote>
-<p><strong>Skip straight to the forms:</strong> if you just want the classic ERP, open <strong>idempiere.html</strong> directly
-(or long-press any bubble). A login card appears immediately — no credentials, just pick a role.</p>
+<p><strong>The bubbles page and its two concept views are archived (2026-12-01).</strong> The earlier front door <code>erp.html</code>
+(a rotating constellation of bubbles, one per Application-Dictionary entity) and its two concept lenses,
+<strong>Glass</strong> (<code>glassbowl.html</code>) and <strong>Gravity</strong> (<code>glassbowl_gravity.html</code>), were early experiments. Nothing links to them
+any more. Their files stay in the repository unchanged, so they can still be opened by their own address.</p>
 </blockquote>
 <hr />
 <h2 id="the-lay-of-the-land">The lay of the land<a class="headerlink" href="#the-lay-of-the-land" title="Permanent link">&para;</a></h2>
 <p>Before the window-by-window detail, here is the map: what's where, and why. Every box below is a real
 surface with its own section later in this guide — this is navigation only, not a feature tour.</p>
 <pre class="mermaid"><code>flowchart TD
-    A["bubbles front door&lt;br/&gt;(erp.html)"] --&gt;|long-press / double-tap| B["Login&lt;br/&gt;(§1) — pick a role"]
+    A["front door&lt;br/&gt;(the ERP icon)"] --&gt; B["Login&lt;br/&gt;(§1) — pick a role"]
     B --&gt; C["Bottom Pill Bar&lt;br/&gt;(§3) — the one entry point for every tool"]
     C --&gt; D["Windows / Tabs / Fields&lt;br/&gt;(§4, §5) — role-pruned menu → records → forms"]
     D --&gt; E["the Process Button&lt;br/&gt;(§6) — the ▶ on any doc-bearing form"]
@@ -5207,9 +5165,7 @@ surface with its own section later in this guide — this is navigation only, no
     F --&gt; G["where the books live&lt;br/&gt;Posting Preview · Trial Balance · Financial Reports (§8)"]</code></pre>
 <p><strong>How to read it, left to right:</strong></p>
 <ul>
-<li><strong>The front door</strong> (§Quick start above) is the bubble launcher — playful, but every bubble is a real
-  AD entity. A long-press or double-tap is the bridge into the classic renderer described below; if you
-  don't want the bubbles at all, open <code>idempiere.html</code> directly and skip straight there.</li>
+<li><strong>The front door</strong> (§Quick start above): its ERP icon opens <code>idempiere.html</code>, the classic renderer described below.</li>
 <li><strong>Login (§1)</strong> picks the <em>role</em> — GardenUser, Admin, WebService — and the menu you see next is pruned
   live by that role's real <code>AD_Window_Access</code>/<code>AD_Process_Access</code> grants, not a mock.</li>
 <li><strong>The Bottom Pill Bar (§3)</strong> is the one control surface you return to for everything else: opening the
@@ -5245,9 +5201,9 @@ and have no section of their own yet, so the table below is their documentation.
 </thead>
 <tbody>
 <tr>
-<td><strong>Data Globe · Glass · Gravity</strong></td>
-<td>The bubbles front door and its two concept views</td>
-<td><a href="https://red1oon.github.io/bim-ootb/erp/erp.html">erp.html</a></td>
+<td><strong>Data Globe · Glass · Gravity</strong> <em>(archived prototypes, not linked)</em></td>
+<td>The former bubbles front door and its two concept views</td>
+<td>by address only: erp.html, glassbowl.html, glassbowl_gravity.html</td>
 <td><em>Quick start</em>, above</td>
 </tr>
 <tr>
