@@ -1,0 +1,76 @@
+§EINV-SHELL-LOAD plugins=/tmp/wt-ootb-ei0/erp/plugins mutant=none seedPatch ok=3836 failed=3
+  §EINV-SHELL-CHECK case=S1 key=declared OK rule="Id band 9547001-9547999 in the source"
+  §EINV-SHELL-CHECK case=S1 key=inside OK rule="every staged numeric id (109) lies in the band"
+  §EINV-SHELL-CHECK case=S1 key=no-seed OK rule="no seed row in the band before Start (all 9 dictionary tables)"
+    §PLUGIN-ROLE refused role=102 action=install bundle=einvoice_my.mjs
+  §EINV-SHELL-CHECK case=S2 key=install-refused OK rule="install as role 102 refused, store still empty, band rows 0"
+    §PLUGIN-INSTALL id=org.kernel.einvoice-my version=0.1.0 opId=1
+    §PLUGIN_UNSIGNED id=org.kernel.einvoice-my version=0.1.0 source=einvoice_my.mjs
+    §PLUGIN-ROLE ok role=0 user=100 action=install bundle=org.kernel.einvoice-my
+    §PLUGIN-ROLE refused role=102 action=start bundle=org.kernel.einvoice-my
+    §PLUGIN-ROLE refused role=102 action=stop bundle=org.kernel.einvoice-my
+    §PLUGIN-ROLE refused role=102 action=remove bundle=org.kernel.einvoice-my
+  §EINV-SHELL-CHECK case=S2 key=others-refused OK rule="start / stop / remove as role 102: 3 of 3 refused; state still INSTALLED, band rows 0"
+  §EINV-SHELL-CHECK case=S2 key=logged OK rule="each refusal printed §PLUGIN-ROLE refused role=102 (4)"
+    §PLUGIN-ROLE-ACCESS bundle=org.kernel.einvoice-my roles=12 rows=+10 other=3222 (PackInHandler.updateRoleAccess: every active non-manual role, MRole.updateAccessRecords)
+    §PLUGIN-START   id=org.kernel.einvoice-my state=STARTING (lazy: activates on first demand)
+    §PLUGIN-ROLE ok role=0 user=100 action=start bundle=org.kernel.einvoice-my
+  §EINV-SHELL-CHECK case=S3 key=starting OK rule="Start answers STARTING (lazy)"
+  §EINV-SHELL-CHECK case=S3 key=window OK rule="window "e-Invoice (Malaysia)" with 2 tabs (levels 0, 1) and a menu leaf under Quote-to-Invoice (166)"
+  §EINV-SHELL-CHECK case=S3 key=no-code OK rule="activate() has NOT run (no §EINV-SHELL activate line)"
+  §EINV-SHELL-CHECK case=S3 key=no-table OK rule="no lhdn_ table in sqlite_master before the window is opened"
+§EINV-SHELL-STAGED rows=109
+    §EINV-SHELL activate tables=2 created=2 kept=0 unique=(ad_table_id,record_id)
+    §PLUGIN-ACTIVATE id=org.kernel.einvoice-my state=ACTIVE contributions=0
+  §EINV-SHELL-CHECK case=S4 key=active OK rule="need({window: 9547001}) -> ACTIVE, activate ran once"
+  §EINV-SHELL-CHECK case=S4 key=tables OK rule="both lhdn_ tables exist"
+  §EINV-SHELL-CHECK case=S4 key=cols-lhdn_einvoice OK rule="lhdn_einvoice: every AD_Column (27) is a physical column AND every physical column (27) has an AD_Column"
+  §EINV-SHELL-CHECK case=S4 key=cols-lhdn_einvoicesource OK rule="lhdn_einvoicesource: every AD_Column (16) is a physical column AND every physical column (16) has an AD_Column"
+  §EINV-SHELL-CHECK case=S4 key=fields OK rule="every AD_Field (43) of the window names an AD_Column of its tab's table"
+  §EINV-SHELL-CHECK case=S4 key=parent OK rule="the Sources tab's parent link is LHDN_EInvoice_ID (IsParent Y), and only it"
+§EINV-SHELL-XOFN columns=43 fields=43
+  §EINV-SHELL-CHECK case=S5 key=second-refused OK rule="the same sale (318, 101) into a second e-invoice is refused by a UNIQUE constraint"
+  §EINV-SHELL-CHECK case=S5 key=other-accepted OK rule="a different sale (318, 102) is accepted"
+    §EINV-SHELL stop dictionary removed by the host; tables LHDN_EInvoice,LHDN_EInvoiceSource and their rows kept
+    §PLUGIN-STOP    id=org.kernel.einvoice-my state=STOPPED undone=0
+    §PLUGIN-ROLE ok role=0 user=100 action=stop bundle=org.kernel.einvoice-my
+  §EINV-SHELL-CHECK case=S6 key=band-zero OK rule="after Stop: band dictionary rows = 0"
+  §EINV-SHELL-CHECK case=S6 key=record-kept OK rule="after Stop: both tables and the 2 source rows are still there"
+  §EINV-SHELL-CHECK case=S9 key=dictionary-back OK rule="after Stop the dictionary (12 tables, incl. access) is byte-equal to before Start"
+    §PLUGIN-UNINSTALL id=org.kernel.einvoice-my
+    §PLUGIN-ROLE ok role=0 user=100 action=remove bundle=org.kernel.einvoice-my
+  §EINV-SHELL-CHECK case=S6 key=removed OK rule="Remove: no longer in the store"
+    §PLUGIN-INSTALL id=org.kernel.einvoice-my version=0.1.0 opId=1
+    §PLUGIN_UNSIGNED id=org.kernel.einvoice-my version=0.1.0 source=einvoice_my.mjs
+    §PLUGIN-ROLE ok role=0 user=100 action=install bundle=org.kernel.einvoice-my
+    §PLUGIN-ROLE-ACCESS bundle=org.kernel.einvoice-my roles=12 rows=+10 other=3222 (PackInHandler.updateRoleAccess: every active non-manual role, MRole.updateAccessRecords)
+    §PLUGIN-START   id=org.kernel.einvoice-my state=STARTING (lazy: activates on first demand)
+    §PLUGIN-ROLE ok role=0 user=100 action=start bundle=org.kernel.einvoice-my
+    §EINV-SHELL activate tables=2 created=0 kept=2 unique=(ad_table_id,record_id)
+    §PLUGIN-ACTIVATE id=org.kernel.einvoice-my state=ACTIVE contributions=0
+  §EINV-SHELL-CHECK case=S6 key=again OK rule="install + Start + open again: ACTIVE, band rows = 109 (no duplicate), the 2 rows found"
+  §EINV-SHELL-CHECK case=S6 key=kept-logged OK rule="the second activation says created=0 kept=2"
+    §EINV-SHELL stop dictionary removed by the host; tables LHDN_EInvoice,LHDN_EInvoiceSource and their rows kept
+    §PLUGIN-STOP    id=org.kernel.einvoice-my state=STOPPED undone=0
+    §PLUGIN-ROLE ok role=0 user=100 action=stop bundle=org.kernel.einvoice-my
+  §EINV-SHELL-CHECK case=S9 key=dictionary-back-2 OK rule="after the second Stop the dictionary is again byte-equal to before Start"
+  §EINV-SHELL-CHECK case=S7 key=no-host-code OK rule="host files scanned 505: none names the plugin outside the lists"
+  §EINV-SHELL-CHECK case=S7 key=lists OK rule="builtins.json installOnly lists it (not builtin) and sw.js precaches it"
+§EINV-COST layer=L1 files=1 bytes=11396
+§EINV-COST layer=L2..L5 files=0 ABSENT (not built yet; nothing to judge)
+  §EINV-SHELL-CHECK case=S8 key=L1 OK rule="L1 is one file, under 16 KB (a shell, not the product)"
+§EINV-SHELL-S1 verdict=PASS judged=3 failed=0
+§EINV-SHELL-S2 verdict=PASS judged=3 failed=0
+§EINV-SHELL-S3 verdict=PASS judged=4 failed=0
+§EINV-SHELL-S4 verdict=PASS judged=6 failed=0
+§EINV-SHELL-S5 verdict=PASS judged=2 failed=0
+§EINV-SHELL-S6 verdict=PASS judged=5 failed=0
+§EINV-SHELL-S7 verdict=PASS judged=2 failed=0
+§EINV-SHELL-S8 verdict=PASS judged=1 failed=0
+§EINV-SHELL-S9 verdict=PASS judged=2 failed=0
+§EINV-SHELL verdict=PASS judged=28 failed=0
+§EINV-SHELL-MUTANT M1 target=S3 KILLED child="§EINV-SHELL-S3 verdict=FAIL judged=4 failed=3 mutant=M1"
+§EINV-SHELL-MUTANT M2 target=S5 KILLED child="§EINV-SHELL-S5 verdict=FAIL judged=2 failed=1 mutant=M2"
+§EINV-SHELL-MUTANT M3 target=S4 KILLED child="§EINV-SHELL-S4 verdict=FAIL judged=6 failed=2 mutant=M3"
+§EINV-SHELL-MUTANT M4 target=S6 KILLED child="§EINV-SHELL-S6 verdict=FAIL judged=5 failed=3 mutant=M4"
+§EINV-SHELL-MUTANTS killed=4 of=4 verdict=PASS

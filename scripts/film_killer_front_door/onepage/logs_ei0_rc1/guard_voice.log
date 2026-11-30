@@ -1,0 +1,31 @@
+§GUARD OK   beat=r0 d.ei0Rules=true expect=true spoken="own guideline"
+§GUARD OK   beat=r0 d.ei0ExemptMillions=3 expect=3 spoken="three million"
+§GUARD OK   beat=r0 d.ei0MustToM=5 expect=5 spoken="five million"
+§GUARD OK   beat=r0 d.ei0SinceYear=2026 expect=2026 spoken="twenty twenty-six"
+§GUARD OK   beat=r0 d.ei0RelaxYear=2027 expect=2027 spoken="twenty twenty-seven"
+§GUARD OK   beat=r0 d.ei0MonthlyDays=7 expect=7 spoken="seven days"
+§GUARD OK   beat=m1 d.ei0Setup=true expect=true spoken="erp"
+§GUARD OK   beat=m1 d.ei0Asked=true expect=true spoken="it asks"
+§GUARD OK   beat=m1 d.ei0Drafted=true expect=true spoken="nothing posted"
+§GUARD OK   beat=m1 d.ei0Ringgit=361 expect=361 spoken="three hundred sixty-one ringgit"
+§GUARD OK   beat=m1 d.ei0Sen=50 expect=50 spoken="fifty"
+§GUARD OK   beat=m1 d.ei0TotalEqual=true expect=true spoken="ringgit"
+§GUARD OK   beat=m1 d.ei0UuidKept=true expect=true spoken="validation link"
+§GUARD OK   beat=m2 d.ei0CancelRefused=true expect=true spoken="refused"
+§GUARD OK   beat=m3 d.ei0Installed=true expect=true spoken="system administrator"
+§GUARD OK   beat=m3 d.ei0Starting=true expect=true spoken="no table is made"
+§GUARD OK   beat=m4 d.ei0Leaf=true expect=true spoken="from the menu"
+§GUARD OK   beat=m4 d.ei0TablesOnOpen=true expect=true spoken="tables are made"
+§GUARD OK   beat=m4 d.ei0TablesMade=2 expect=2 spoken="two tables"
+§GUARD OK   beat=m4 d.ei0Window=true expect=true spoken="its window"
+§GUARD OK   beat=m4 d.ei0Unique=true expect=true spoken="refuses a second"
+§GUARD digits in the voice (numbers are spelled in words): none
+§GUARD proof talk or first/novel/unique: none
+§GUARD not-said list for FILM=ei0 allows e-invoice: true
+§GUARD not-said N (a network or security claim, another product, Excel, many users / speed claims / compliance, price or licence detail, a real phone): none
+§GUARD "uploaded" spoken in: none ; measured over the PDF-page sessions: non-GET=0, external=0, page errors=0
+§GUARD network claim only over the PDF-page sessions (non-GET 0, external 0); the ERP pages are not claimed (other-host requests there: 0)
+§GUARD offline claim spoken in: none ; §FILM_OFFLINE reloadOk=undefined openOk=undefined editOk=undefined requestsWhileOffline=undefined failedWhileOffline=undefined serviceWorkerActive=undefined
+§GUARD closing line is the owner's, verbatim: yes
+§GUARD_CONTROL planted number 7777.77 is REJECTED (the guard can fail)
+§GUARD_VERDICT voice PASS facts=22 bad=0

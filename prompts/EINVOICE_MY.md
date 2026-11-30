@@ -230,3 +230,48 @@ Evidence (logs read, not exit codes):
   First run was red 3 times, all in the WITNESS's oracles (a guessed row threshold, IsDisplayed vs IsDisplayedGrid, the tab strip's element) - fixed in the witness, not the product.
 - Unchanged: W-PLUGIN-ID-BANDS PASS (band 9547001-9547999 judged), W-PLUGIN-LIFECYCLE 18/0, W-DOOR-PLUGINS 6/0, W-MIS-MENU 6/0.
 **Live check (§6 'Live') PASS 2026-11-30:** #3574 merged (CI fast-checks / e2e / live-json-editor green); red1oon.github.io/bim-ootb/erp/plugins/einvoice_my.mjs sha256 6634d2119da3ba4d... = origin/main's; the site's builtins.json lists it, its sw.js precaches it.
+
+## §7 FILM CH 0 — "Malaysian E-Invoice Integration" (plan 2026-12-01, written before the shoot)
+Owner, verbatim (2026-12-01): *"Make this into a film, and note what be Part II next. Last card prior-art MIT License credentials as other films but keep it well organised. CH 0, 'Malaysian E-Invoice Integration'"*.
+CH 0 shows ONLY what is built, merged and live: the RECEIVING side (SHEET_FRONT_DOOR §48.3, bim-ootb #3573, W-MYINVOIS live) and the E1 shell (§6, #3574, W-EINV-SHELL +
+W-EINV-SHELL-LIVE). The former "FILM 6 'Malaysian E-Invoice Simplest App'" plan (FILM_KILLER_FRONT_DOOR.md) becomes this lane's **PART II** (§7.2), shot when E2-E5 are live.
+**House rules exactly as Films 1-5** (FILM_NARRATION HOUSE STYLE + FILM_KILLER_FRONT_DOOR): split screen, the step typed with REAL key sounds, voice after Return, "ERP" as letters,
+headless CPU-only Chrome on the LIVE site (`LIVE_EQ_MAIN` at both ends), every number from `facts.log` / the witness logs (guard), two-colour cover, English only, NEVER pushed
+(`~/Videos/Malaysian_E-Invoice_Integration_CH0_EN_rc1.mp4`). Pipeline: `scripts/film_killer_front_door/onepage/` with `FILM=ei0` (stage `ei0`, driver `film_ei0.js`).
+**Made data, said so on screen:** the e-invoice dropped is `erp/tests/myinvois_fixture.js` (LHDN's shape, invented names and TINs: Kedai Contoh Sdn. Bhd. -> C&W Construction,
+RM 361.50, the SDK's own example UUID). Before the shot the demo books get, through the ERP's own save paths (W-MYINVOIS SETUP): an 8 % service tax, a MYR purchase price list,
+and HQ's tax number = the buyer TIN of the made file (C99000000002). The strip says so.
+### 7.1 Beats
+| id | on screen | voice (plain) | facts |
+|---|---|---|---|
+| cover | kicker `E-INVOICE MALAYSIA · CH 0`, title "Malaysian E-Invoice / Integration", line "From your own books. Free to use." (§0.4 allowed words) | - | - |
+| r0 | card WHO MUST ISSUE: the §0.1 rows (exempt below RM3m · RM3m-5m since 1 Jan 2026 · relaxation to 31 Dec 2027: one consolidated e-invoice a month, by the 7th), each with its LHDN source | "Who has to issue? LHDN's own guideline: below three million ringgit a year, nobody. ..." | read from §0.1 of this file (the rows cite G v4.8 / S v4.7) |
+| m1 | ERP at HQ; drag the validated file (Get Document answer); the ask for the new supplier; OK; the drop's words with UUID + validation link; the draft form In Progress | "A supplier's validated e-invoice ... a draft purchase invoice, in progress, nothing posted; LHDN's identifier and link kept" | §DOOR-DROP lines, the draft's DB row |
+| m2 | the same document with status Cancelled: refused in words, books unchanged | "Cancelled at LHDN: refused, nothing written" | §DOOR-DROP-SAY, sig before = after |
+| m3 | System Administrator, Plugins & Releases: e-Invoice Malaysia Installed -> Start -> Starting; no lhdn_ table | "For your own sales: the e-Invoice plugin. Started, nothing loaded yet" | registry state, sqlite_master |
+| m4 | GardenWorld Admin, menu Quote-to-Invoice -> e-Invoice (Malaysia): tabs e-Invoice / Sources, the grid's columns; the tables made now | "Open its window: only now are its two tables made. A sale goes into one e-invoice only" | §EINV-SHELL activate, W-EINV-SHELL S5 |
+| part2 | card PART II · NEXT, NOT BUILT YET (§7.2) | "Part two, not built yet: ..." | - |
+| close | the owner's line + the guide link + the limits | owner's line | links.json |
+| prior | the LAST CARD, organised in framed blocks: PRIOR ART (table: area · already done by · what this adds, names checked against §0.4/§0.5) · LICENCE (MIT, the GPL-2.0-only count of erp/) · CREDENTIALS (PRs, witness verdicts from the logs, LHDN sources) · key-sound credit | - | credits.json |
+### 7.2 PART II — next (the film of E2 + E3b + E4 + E5, shot when they are live; title kept from the owner's 2026-11-30 note: "Malaysian E-Invoice Simplest App")
+1. **The month (E2):** last month's sales from the books - receipts consolidated (receipt chains, S §3.6.3(b)), buyers with a TIN listed for their own e-invoice, the blocked ones named; the panel only for an org in MY.
+2. **The portal's batch Excel (E3b):** "Make this month's e-Invoice files" -> the four mandatory sheets, ≤100 documents per file, saved on the user's disk; the upload is the user's own step on their own MyInvois login (shown as a step, no real login filmed).
+3. **The answer back (E4):** the validated file dropped on the ERP -> matched to its LHDN_EInvoice row: UUID, validation time, link, the 72-hour cancel window.
+4. **The QR (E5):** a Valid invoice prints with its QR; our own reader reads it back to the same link.
+Guide: the ERP guide gains a section for what CH 0 shows (house rule: a film links a guide that covers it) - `docs/ERPUserGuide.md` §"e-Invoice Malaysia", published only by `scripts/safe_gh_deploy.sh`.
+### 7.3 RESULT 2026-12-01 — CH 0 rc1 built (English; NEVER pushed: `~/Videos/Malaysian_E-Invoice_Integration_CH0_EN_rc1.mp4`, 116.2 s, 2,789 frames)
+Recorded LIVE against bim-ootb `9d5fe01b` (#3574), `LIVE_EQ_MAIN` equal at both ends. Build: `FILM=ei0 OOTB=<bim-ootb at origin/main> WITD=<witness logs> OUTD=out_ei0 ./build.sh`
+in `scripts/film_killer_front_door/onepage/` (new stage `film_ei0.js`); text logs in `logs_ei0_rc1/`.
+**Checks (logs read):** FACTS PASS 23/23 derived · GUARD voice 22/0 (the not-said list allows "e-invoice" for ei0 only) · GUARD cards 237 numbers/0 · WIN 8 stills/0 · TOP 8/0 · Z 6 steps, 0 no-op ·
+T PASS · K2 PASS (keys 18.2 dB under the voice) · FILM 9 beats, frames equal · VOICE_ERP + ASR PASS · voice fit 7/7 DETAIL · CREDITS 6 lines, 0 dropped · LINKS 2/2 (the guide anchor live).
+**What the film shows (all from the take):** LHDN's rules card (read from §0.1, cited per row); the made validated file -> the page asks before creating 1 supplier + 2 products -> drafted AP Invoice
+MI-2026-0007, In Progress, posted N, 0 accounting entries, RM 361.50 = the file, the drop's words carry UUID F9D425P6DS7D8IU + the validation link; MI-2026-0008 status Cancelled -> refused,
+books unchanged; System Administrator: e-Invoice Malaysia Installed -> Start -> Starting, 92 dictionary rows, 0 lhdn_ tables, 0 activations; GardenWorld Admin: the leaf under Quote-to-Invoice
+(Sales), opening it = `§EINV-SHELL activate tables=2 created=2`, tabs e-Invoice / Sources, 13 of 13 grid columns; the PART II card (§7.2); the owner's closing line; the last card in three framed
+blocks (PRIOR ART 4 rows, names checked against §0.4/§0.5 · LICENCE: MIT, 39 ERP files GPL-2.0-only · CREDENTIALS: no AI, the dated paper, LHDN G 4.8 / S 4.7 / Portal FAQ, W-MYINVOIS live 18/0,
+W-EINV-SHELL 28/0 with 4 planted faults caught, W-EINV-SHELL-LIVE 7/0, bim-ootb #3573 #3574, bim-compiler #1511, key sounds) + the guide link.
+**Guide gap closed first:** `docs/ERPUserGuide.md` §16 "e-Invoice Malaysia (MyInvois)" published by `scripts/safe_gh_deploy.sh` (guard PASS, canaries 200; the live-only `glassbowl_data.db`
+was restored locally from gh-pages so the publish stayed a superset - it was untracked 2026-09-01 but is still served).
+**Fixed while recording (the film script, not the product):** the org's tax number read back from the raw db instead of the tip; the ask dialog is position:fixed (offsetParent null) so it
+was never answered; the menu leaf's text starts with its icon glyph; my own strip words "first" (novelty list) and one strip 12 px too tall (worded shorter, font kept).
+**Open, for the owner:** the user guides (ERPUserGuide §1, USER_GUIDE.* in 8 languages) still link `erp/erp.html` as the ERP front door, while the landing now opens idempiere.html (bim-ootb #3575).

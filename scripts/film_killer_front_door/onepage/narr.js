@@ -87,5 +87,22 @@ const film5 = () => [
   { id: 'close', text: 'M: ERP is now a utility, no longer a luxury. It is granted free.', says: [] },
   { id: 'prior', hold: 12.0, text: 'M: Recompute is shown on the two samples, not on real invoices.', says: [['d.f5Concept', 'true', 'samples']] }   // owner 2026-11-30: "Concept does not arise on Recompute" - the concept sentence cut
 ];
-exports.beats = (FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
+// FILM "Malaysian E-Invoice Integration" CH 0 (FILM=ei0; bim-compiler prompts/EINVOICE_MY.md §7): figures in words from the build's own facts (ei0.*, d.ei0*). "e-invoice" IS this film's subject (the guard allows it for ei0 only);
+//   no compliance word, no novelty word, no "only"/"new"/"first" (the guard's lists). LHDN's rules are said as LHDN's own words, read from the lane file that cites LHDN's PDFs.
+const ei = F.ei0 || {}, eir = ei.rules || {};
+const filmEi0 = () => [
+  { id: 'cover', hold: 4.0 },
+  { id: 'r0', text: 'F: Who has to issue e-invoices? | M: LHDN\'s own guideline. Below ' + words(d.ei0ExemptMillions || 0) + ' million ringgit a year, nobody has to. Up to ' + words(d.ei0MustToM || 0) + ' million, since January twenty twenty-six. And until the end of twenty twenty-seven, one combined e-invoice a month is enough, within ' + words(d.ei0MonthlyDays || 0) + ' days.',
+    says: [['d.ei0Rules', 'true', 'own guideline'], ['d.ei0ExemptMillions', '3', words(d.ei0ExemptMillions || 0) + ' million'], ['d.ei0MustToM', '5', words(d.ei0MustToM || 0) + ' million'], ['d.ei0SinceYear', '2026', 'twenty twenty-six'], ['d.ei0RelaxYear', '2027', 'twenty twenty-seven'], ['d.ei0MonthlyDays', '7', words(d.ei0MonthlyDays || 0) + ' days']] },
+  { id: 'm1', text: 'F: A supplier sends me a validated e-invoice. | M: Drag the file onto the ERP. It asks before it adds the supplier. Then a draft purchase invoice appears, for ' + words(d.ei0Ringgit || 0) + ' ringgit ' + words(d.ei0Sen || 0) + ', in progress, nothing posted. It keeps LHDN\'s identifier and the validation link.',
+    says: [['d.ei0Setup', 'true', 'erp'], ['d.ei0Asked', 'true', 'it asks'], ['d.ei0Drafted', 'true', 'nothing posted'], ['d.ei0Ringgit', '361', words(d.ei0Ringgit || 0) + ' ringgit'], ['d.ei0Sen', '50', words(d.ei0Sen || 0)], ['d.ei0TotalEqual', 'true', 'ringgit'], ['d.ei0UuidKept', 'true', 'validation link']] },
+  { id: 'm2', text: 'M: One that LHDN shows as cancelled is refused, and nothing is written.', says: [['d.ei0CancelRefused', 'true', 'refused']] },
+  { id: 'm3', text: 'F: And for my own sales? | M: That is the e-Invoice plugin. The system administrator starts it. Nothing is loaded yet, and no table is made.', says: [['d.ei0Installed', 'true', 'system administrator'], ['d.ei0Starting', 'true', 'no table is made']] },
+  { id: 'm4', text: 'M: Open its window from the menu. That is when its ' + words(d.ei0TablesMade || 0) + ' tables are made. A sale can go into one e-invoice at most: the database refuses a second.',
+    says: [['d.ei0Leaf', 'true', 'from the menu'], ['d.ei0TablesOnOpen', 'true', 'tables are made'], ['d.ei0TablesMade', '2', words(d.ei0TablesMade || 0) + ' tables'], ['d.ei0Window', 'true', 'its window'], ['d.ei0Unique', 'true', 'refuses a second']] },
+  { id: 'part2', text: 'M: Part two is next, not built yet. Last month\'s sales, sorted. One combined e-invoice for the receipts. And the file the MyInvois portal takes, made on your own computer.', says: [] },
+  { id: 'close', text: 'M: ERP is now a utility, no longer a luxury. It is granted free.', says: [] },
+  { id: 'prior', hold: 9.0 }
+];
+exports.beats = (FILM === 'ei0' ? filmEi0() : FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
 exports.lang = 'en';

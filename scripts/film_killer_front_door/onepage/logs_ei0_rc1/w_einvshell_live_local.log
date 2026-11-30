@@ -1,0 +1,14 @@
+  §EINVL-CHECK L0 OK fresh profile: bundle INSTALLED (install-only), no lhdn_ table, 0 band rows
+    §PLUGIN-START   id=org.kernel.einvoice-my state=STARTING (lazy: activates on first demand)
+  §EINVL-CHECK L1 OK System Administrator (role 0) Starts it in Plugins & Releases: STARTING, 92 of the 92 declared band rows staged, no lhdn_ table, no code run
+  §EINVL-CHECK L2 OK as GardenWorld Admin the menu has the leaf under "▸
+📁
+Quote-to-Invoice (Sales)"
+    §EINV-SHELL activate tables=2 created=2 kept=0 unique=(ad_table_id,record_id)
+    §PLUGIN-ACTIVATE id=org.kernel.einvoice-my state=ACTIVE contributions=0
+  §EINVL-CHECK L2 OK opening the window is the first demand: ACTIVE, tables ["lhdn_einvoice","lhdn_einvoicesource"], "§EINV-SHELL activate tables=2 created=2 kept=0 unique=(ad_table_id,record_id)"
+§EINVL-GRID head=["Organization","e-Invoice No","e-Invoice Type","Consolidated","Date From","Date To","Buyer TIN","Total Lines","Tax Total","Grand Total","Status","LHDN UUID","Date Validated"] displayed=13 covered=13
+  §EINVL-CHECK L2 OK the generic grid shows the window: headers cover 13 of 13 grid AD_Field names (IsDisplayedGrid Y)
+  §EINVL-CHECK L2 OK the tab strip offers ["e-Invoice","Sources"] (the window's 2 tabs, in order)
+  §EINVL-CHECK L3 OK 0 page errors
+§EINVL verdict=PASS judged=7 failed=0 red=none

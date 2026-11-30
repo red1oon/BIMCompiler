@@ -1354,6 +1354,46 @@ go live or **discard** to try again. Nothing provisional ever reaches the offici
 
 ---
 
+## 16. e-Invoice Malaysia (MyInvois)
+
+Malaysia's tax office, LHDN, asks businesses to issue e-invoices through its MyInvois system. This section covers the two parts that work today: **receiving** a supplier's validated e-invoice, and the **e-Invoice Malaysia plugin** that will keep the record of your own. Nothing here calls LHDN; you use your own MyInvois Portal login for anything that goes to LHDN.
+
+### Who must issue (LHDN's own guidelines)
+
+| Your yearly turnover | What LHDN asks | Source |
+|---|---|---|
+| Below RM 3,000,000 | Not required to issue (you still receive e-invoices from bigger suppliers) | e-Invoice Guideline v4.8 §1.6.1(e) |
+| Up to RM 5 million | Must issue since 1 January 2026 | Guideline v4.8 §1.5 Table 1.1 |
+| Up to RM 5 million, until 31 December 2027 | One consolidated e-invoice a month is enough | Specific Guideline v4.7 §16 |
+| The monthly consolidated e-invoice | Within 7 days after the month ends | Specific Guideline v4.7 §3.6 |
+
+LHDN revises these documents. Read the newest version on hasil.gov.my before relying on a number. This guide is not tax advice.
+
+### Receiving a validated e-invoice
+
+1. Download the validated e-invoice from the MyInvois Portal: the XML, LHDN's JSON, or the "Get Document" answer.
+2. Log in to the ERP under your organisation (for example HQ), then drag the file onto the ERP window.
+3. If the supplier is not in your books yet, the page **asks first**. Cancel writes nothing.
+4. A **draft purchase invoice** appears: In Progress, nothing posted. Its note keeps LHDN's **UUID**, the status and the **validation link**. You press Complete yourself when you are ready.
+
+The page matches your organisation as the buyer by its name or by its tax number (Organization Info). It refuses, in words and without writing anything: an e-invoice whose LHDN status is not Valid (for example Cancelled), credit, debit and refund notes (not drafted yet), and a file whose own sums do not add up.
+
+### The e-Invoice Malaysia plugin
+
+The plugin ships switched off.
+
+1. Log in as **System Administrator**, open **Plugins & Releases**, and press **Start** on *e-Invoice Malaysia*. It shows **Starting**. Nothing is loaded yet.
+2. Log in as your company's administrator. The menu **Quote-to-Invoice (Sales)** now has **e-Invoice (Malaysia)**. Opening it makes the plugin's two tables. The window has two tabs: **e-Invoice** and **Sources** (the sales inside each e-invoice). It is read-only, because the plugin's own steps fill it.
+3. A sale can be in **one e-invoice at most**. The database refuses a second.
+4. **Stop** removes the window and the menu entry. The e-invoice records stay.
+
+### Not built yet (Part II)
+
+- **The month:** last month's sales, sorted. Receipts are combined into one consolidated e-invoice. Buyers with a tax number are listed for their own e-invoice.
+- **The portal file:** the batch Excel file the MyInvois Portal takes, made on your computer. You upload it with your own login.
+- **The answer back:** you drop the validated file on the ERP, and its UUID, the link and the 72-hour cancel window are recorded.
+- **The QR:** a validated invoice prints with its QR code.
+
 ## Appendix — maintenance cost, a rough 5-year comparison
 
 **This is a planning estimate, not a measurement.** Unlike the witness-cited claims throughout this
