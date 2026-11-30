@@ -3,6 +3,12 @@
 # Usage: OOTB=<bim-ootb worktree at origin/main> LOGD=<dir> ./witnesses.sh        (headless, CPU only, DBUS unset, no paid call)
 set -u; OOTB=${OOTB:?set OOTB}; LOGD=${LOGD:?set LOGD}; mkdir -p $LOGD; cd $OOTB
 LIVE=https://red1oon.github.io/bim-ootb/
+if [ "${FILM:-}" = 4 ]; then
+  env -u DBUS_SESSION_BUS_ADDRESS INVCODES_URL=$LIVE INVCODES_CORPUS=$HOME/.cache/bim_film4_codes node pdf/tests/witness_invoice_codes.js > $LOGD/w_invcodes_live.log 2>&1   # the site ROOT, not /pdf/
+  echo "§WITNESSES_DONE" > $LOGD/w_done.flag; exit 0; fi
+if [ "${FILM:-}" = 5 ]; then
+  env -u DBUS_SESSION_BUS_ADDRESS EDSHEET_URL=${LIVE}pdf/ node pdf/tests/witness_edit_sheet.js > $LOGD/w_edsheet_live.log 2>&1
+  echo "§WITNESSES_DONE" > $LOGD/w_done.flag; exit 0; fi
 if [ "${FILM:-}" = 3 ]; then
   env -u DBUS_SESSION_BUS_ADDRESS PDFORG_URL=${LIVE}pdf/ node pdf/tests/witness_pdf_organise.js > $LOGD/w_pdforg_live.log 2>&1
   env -u DBUS_SESSION_BUS_ADDRESS DOORDROP_BASE=$LIVE node erp/tests/witness_door_drop.js > $LOGD/w_doordrop_live.log 2>&1

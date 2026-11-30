@@ -1,0 +1,17 @@
+{
+ "links": [
+  {
+   "id": "pdf",
+   "url": "https://red1oon.github.io/bim-ootb/pdf/",
+   "shown": "red1oon.github.io/bim-ootb/pdf",
+   "http": 200
+  },
+  {
+   "id": "install",
+   "url": "https://github.com/red1oon/bim-ootb/blob/main/pdf/README.md",
+   "shown": "https://github.com/red1oon/bim-ootb/blob/main/pdf/README.md",
+   "http": 200
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,17 @@
+§TOP OK   still=r8_start kind=dom cutThrough=0
+§TOP_CONTROL a deliberately mis-cropped still is measured as cut: true [["canvas",1]]
+§TOP_VERDICT PASS stills=9 bad=0 reframed=2
+§VOICE_ERP rows=1 spelled=1 ok=true
+§VOICE_ERP rows=1 spelled=1 ok=true
+§VOICE_ERP_ASS_VERDICT rows=1 ok=true
+§VOICE_ERP_ASR_VERDICT PASS rows=1 failed=0 (decided by the duration delta; whisper writes "ERP" for both forms, so its transcript is supporting only)
+§K2 OK   beat=r7 return=60.62 voice_start=61.26 ass_start=61.26 | voice-only track in typing window -180.0 dB vs in voice -16.2 dB (gap 163.8) | mixed in typing: peak -9.5 dBFS rms -32.8 dB
+§K2_LEVEL keys (mixed, typing windows) mean rms -33.2 dB, mean peak -9.0 dBFS; voice mean rms -16.8 dB -> keys are 16.4 dB under the voice rms
+§K2_VERDICT PASS beats=7 bad=0 audible=True
+§FILM beat=close start=64.250 end=70.583 planned_frames=152 measured_frames=152
+§FILM beat=prior start=70.583 end=82.583 planned_frames=288 measured_frames=288
+§FILM total planned_frames=1982 measured=1982
+§FILM_VERDICT PASS beats=10 bad=0
+§Z_VERDICT PASS steps=8 no_op=0
+§T_VERDICT PASS (the strip uses ONE font size for all its text in every still of the film, never shrunk per beat; no row is cut; there is no terminal emulator here: lines wrap by the page layout)
+§BUILD_DONE /home/red1/Videos/PDF_and_Excel_are_killer_apps_RECOMPUTE_FILM5_EN_rc1.mp4

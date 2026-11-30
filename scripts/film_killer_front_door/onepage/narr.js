@@ -63,5 +63,29 @@ const film3 = () => [
   { id: 'close', text: 'M: ERP is now a utility, no longer a luxury. It is granted free.', says: [] },
   { id: 'prior', hold: 5.5 }
 ];
-exports.beats = (FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
+// FILM 4 (CONCEPT: a code on the page is data) and FILM 5 (IT RECOMPUTES): figures in words from the build's own facts (f4.*, f5.*, d.f4*, d.f5*); the guard's not-said list applies (no "e-invoice", no compliance, no novelty word)
+const f4 = F.f4 || {}, f5 = F.f5 || {};
+const film4 = () => [
+  { id: 'cover', hold: 4.0 },
+  { id: 'q1', text: 'F: What is this square on an invoice? | M: A code. The page reads it on this device and says what it is: a MyInvois link with its identifier. The link is shown, and it is not opened. The invoice is made for this film.', says: [['d.f4Found', 'true', 'reads it'], ['d.f4LinkShown', 'true', 'not opened']] },
+  { id: 'q2', text: 'M: When the printed total is not the total in the code, the page says so in words.', says: [['d.f4Disagrees', 'true', 'says so']] },
+  { id: 'q3', text: 'F: And in the books? | M: The ERP, logged in at HQ. I drag the invoice onto it. It is drafted, in progress, nothing posted, and the draft carries the code\'s identifier and the portal link. It does not claim the code is valid.', says: [['f4.erp.session.org', '11', 'hq'], ['d.f4Drafted', 'true', 'drafted'], ['d.f4CodeWords', 'true', 'portal link'], ['d.f4NotValid', 'true', 'not claim']] },
+  { id: 'q4', text: 'M: A code that contradicts the invoice data is refused. The code says ' + words(d.f4CodeDollars || 0) + ' dollars ' + words(d.f4CodeCents || 0) + ', the invoice says ' + words(d.f4Dollars || 0) + ' dollars ' + words(d.f4Cents || 0) + ', and nothing is written.', says: [['d.f4Refused', 'true', 'refused'], ['d.f4CodeDollars', '199', words(d.f4CodeDollars || 0)], ['d.f4CodeCents', '50', words(d.f4CodeCents || 0)], ['d.f4Dollars', '189', words(d.f4Dollars || 0)], ['d.f4Cents', '50', words(d.f4Cents || 0)]] },
+  { id: 'q5', text: 'M: The formats are rows in one table, and a country is one more row. The checks run on the live site judged ' + words(d.f4Judged || 0) + ' claims. India is not read.', says: [['d.f4Formats', 'true', 'one table'], ['d.f4Judged', String(d.f4Judged), words(d.f4Judged || 0)]] },
+  { id: 'close', text: 'M: ERP is now a utility, no longer a luxury. It is granted free.', says: [] },
+  { id: 'prior', hold: 13.0, text: 'M: This is a concept. It was shown on made invoices and public examples, not on real invoices, and not in production.', says: [['d.f4Concept', 'true', 'concept']] }
+];
+const film5 = () => [
+  { id: 'cover', hold: 4.0 },
+  { id: 'r1', text: 'F: Where do I start? | M: The start panel offers both samples side by side. I open the sample invoice.', says: [['d.f5Start', 'true', 'both samples'], ['d.f5Open', 'true', 'sample invoice']] },
+  { id: 'r2', text: 'M: I change a quantity. The line amount, the subtotal and the total follow, and the page lights them. The total is now ' + words(d.f5Dollars || 0) + ' dollars ' + words(d.f5Cents || 0) + '.', says: [['d.f5Qty', 'true', 'follow'], ['d.f5Dollars', String(d.f5Dollars), words(d.f5Dollars || 0)], ['d.f5Cents', String(d.f5Cents), words(d.f5Cents || 0)]] },
+  { id: 'r3', text: 'M: I change the amount per unit, and they follow again. The total is ' + words(d.f5Dollars2 || 0) + ' dollars.', says: [['d.f5Price', 'true', 'follow'], ['d.f5Dollars2', String(d.f5Dollars2), words(d.f5Dollars2 || 0)]] },
+  { id: 'r4', text: 'M: One undo takes that change back.', says: [['d.f5Undo', 'true', 'undo']] },
+  { id: 'r5', text: 'M: The cross closes the file. It asks before it closes, because the edits are not saved. Then it is back at the start.', says: [['d.f5Close', 'true', 'asks before']] },
+  { id: 'r6', text: 'M: Now the sample report. I change one figure, and its row and column totals follow.', says: [['d.f5ReportFollows', 'true', 'totals follow']] },
+  { id: 'r7', text: 'M: The cross again, back to the start.', says: [] },
+  { id: 'close', text: 'M: ERP is now a utility, no longer a luxury. It is granted free.', says: [] },
+  { id: 'prior', hold: 12.0, text: 'M: What is still a concept is listed here. Recompute is shown on the two samples, not on real invoices.', says: [['d.f5Concept', 'true', 'concept']] }
+];
+exports.beats = (FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
 exports.lang = 'en';

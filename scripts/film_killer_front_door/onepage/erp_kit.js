@@ -2,7 +2,7 @@
 // (winShot: a still of an ERP window / dialog / tile is taken only when what is on screen holds the record the facts name, judged before and after the picture, the picture not blank) with check TOP (topDom) inside it. kit(C) -> the helpers; C is the facts.js context.
 'use strict';
 module.exports = function kit(C) {
-  const { out, L, J, sleep, tmp, fs, path, SHOTS, cp, waitLog } = C; const TOPH = 540;
+  const { out, L, J, sleep, tmp, fs, path, SHOTS, cp, waitLog, newPage } = C; const TOPH = 540;
   const erpQ = (page) => (sql, params) => page.evaluate((s, p) => { const st = window.__idmpDb.prepare(s), o = []; try { if (p && p.length) st.bind(p); while (st.step()) { const r = st.getAsObject(), x = {}; for (const k in r) x[k.toLowerCase()] = r[k]; o.push(x); } } finally { st.free(); } return o; }, sql, params || []);
   const erpQT = (page) => (sql, params) => page.evaluate((s, p) => window.__crud.withTipQuery(q => q(s, p || [])), sql, params || []);
   const snap = (page) => page.evaluate(() => {
@@ -40,5 +40,11 @@ module.exports = function kit(C) {
 
   const topControlDom = async (pg) => { const y = await pg.evaluate(() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (!n.nodeValue.trim() || !n.parentElement || /^(SCRIPT|STYLE|OPTION)$/.test(n.parentElement.tagName)) continue; const rg = document.createRange(); rg.selectNodeContents(n); const b = rg.getBoundingClientRect(); if (b.top > 150 && b.top < 700 && b.height > 6 && b.height < 40 && b.width > 20) return b.top + scrollY + b.height / 2; } return null; }); const r = await C.topDomMeasure(pg, y, 0);
     out.topControl.push({ kind: 'dom', what: 'a crop whose top edge runs through the middle of a line of text on the ERP page', y: Math.round(y), cutThrough: r.cutBefore, sample: r.sample }); L('§FILM_TOP_CONTROL dom: a deliberately mis-cropped still (top edge through the middle of the text "' + (r.sample[0] || '') + '") measures cutThrough=' + r.cutBefore + ' (must be above 0)'); };
-  return { erpQ, erpQT, snap, grid, tabTo, homeCount, closeWindow, dropFiles, sig, doneRe, waitAsk, winShot, clipTop, clipAround, noteIs, topControlDom, stdev };
+  const erpLogin = async (tag) => { const A = await newPage('erp/idempiere.html', { width: 1700, height: 900, deviceScaleFactor: 1920 / 1700 }, tag); await waitLog(A, /^§IDEMPIERE boot db=/, 0, 240000); await waitLog(A, /^§DOOR-DROP overlay ready/, 0, 90000).catch(() => { out.noOverlay = true; });
+    const pk = (list, nm) => A.evaluate((l, n) => { const e = Array.prototype.filter.call(document.querySelectorAll(l + ' .idmp-login-user'), x => { const m = x.querySelector('.nm'); return m && m.textContent.trim() === n; })[0]; if (e) e.click(); return !!e; }, list, nm);
+    await A.waitForFunction(() => document.getElementById('idmp-login').style.display === 'flex', { timeout: 90000 }); await sleep(600); if (await pk('#idmp-login-clients', 'GardenWorld')) await sleep(400); await A.waitForFunction(() => document.querySelectorAll('#idmp-login-users .idmp-login-user').length > 0, { timeout: 30000 });
+    if (!(await pk('#idmp-login-users', 'GardenAdmin'))) throw new Error('GardenAdmin is not on the login card'); await A.waitForFunction(() => { const e = document.getElementById('idmp-login-step2'); return e && e.style.display !== 'none'; }, { timeout: 30000 });
+    await A.evaluate(() => { const s = document.getElementById('idmp-login-org'); s.value = '11'; s.dispatchEvent(new Event('change')); }); await sleep(400); await A.click('#idmp-login-ok'); await A.waitForFunction(() => { const t = document.getElementById('idmp-tree'); return t && t.children.length > 0; }, { timeout: 90000 });
+    await A.evaluate(() => new Promise(r => { window.__crud.withSidecar(() => r(1)); })); await sleep(1800); return A; };
+  return { erpLogin, erpQ, erpQT, snap, grid, tabTo, homeCount, closeWindow, dropFiles, sig, doneRe, waitAsk, winShot, clipTop, clipAround, noteIs, topControlDom, stdev };
 };
