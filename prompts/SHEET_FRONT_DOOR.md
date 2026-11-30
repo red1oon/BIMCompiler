@@ -3127,3 +3127,28 @@ BT-117) differs from the sum of its lines go on that rate's LAST line, so the dr
 must reach every sound file whose rates the books hold; the rest refused in the rule's words, counted by reason); a made invoice with two rates and a cent
 of breakdown rounding; mutants: TaxAmt not staged (books' tax again), the rounding cent dropped, a missing rate taken as another tax, a sales invoice
 changed. The parallel-run oracle (`scripts/bridge/run_all.sh`) judges the same staged rows in legacy when its pilot can run Import Invoice (§29.10 D12L).
+
+## 43. CONCEPT - "a code on the page is data": invoice QR codes (owner 2026-11-30: "Can we also handle the QR code as user may have to when posting such PDF? Is there such a use case? If so, this can be concept feature to prove it versatility for anything else similar."; spec before code)
+**The use case (sourced 2026-11-30, see the session's search):** a validated Malaysian e-invoice (MyInvois) carries a QR code whose content is the
+portal's validation link `{envbaseurl}/<UUID>/share/<longId>` (LHDN SDK "Get Document" page; EY tax alert 2/2024: the QR validates "the existence and status
+of the e-Invoice via the MyInvois Portal"). A buyer posting the supplier's PDF needs that UUID as the validated e-invoice's reference, and should confirm it on
+the portal (a QR on paper is not proof by itself; a cancelled invoice gets a new UUID). Elsewhere the QR carries the data ITSELF, readable offline: Saudi
+ZATCA (TLV in Base64: seller, VAT no., time, total, VAT), India GST e-invoice (the IRP's signed payload: GSTINs, number, date, total, line count, IRN),
+Swiss QR-bill (SIX Implementation Guidelines v2.4: the payment slip), EPC "GiroCode" (a SEPA payment).
+**The concept (the same rule as §40):** a code printed on the page is data - read it ON THE DEVICE, check it against the printed page, use it.
+(1) **ONE table of formats** (`pdf/code_formats.js`, data rows: name, how to recognise the payload, its parser, the facts it yields, the words to show) - a
+new country is a new ROW, no `if (country)` branch; rows at first: MyInvois link, ZATCA TLV, India signed QR (payload decoded, signature NOT verified -
+said), Swiss QR-bill, EPC. (2) **PDF page:** every QR code on the page is found (the page drawn by pdf.js, decoded locally - a vendored unmodified
+Apache-2.0 / MIT decoder, lazy, or the browser's `BarcodeDetector` where present; no network) and shown in plain words beside it ("MyInvois e-invoice ·
+UUID ... · Verify on the MyInvois portal"); a fact that disagrees with the printed page is said ("The QR code says the total is 189.50; the page prints
+199.50."). (3) **ERP drop:** the code's facts are used like the embedded data's - the supplier matched by its tax number, the total checked (a mismatch
+refused in words); a MyInvois UUID and its verify link go with the draft in the drop's own words and the attached file - NO new column in the books (twin
+rule: legacy has none; a Malaysian localisation field is the owner's call later). (4) **Limits, said, never claimed:** validity / cancellation (MyInvois)
+and India's signature need an online check - the page offers the link, it does not say "valid"; a QR has no line items, so it checks the header and
+total, it does not draft the lines (lines still come from the embedded data or the marks).
+**Corpus + witness `pdf/tests/witness_invoice_codes.js` (W-INVOICE-CODES):** PUBLIC sample files of each format (ZATCA's published samples, SIX's QR-bill
+examples, the GST portal's samples, LHDN's sample visual representation if published - licence recorded per file, as §36.1's manifest); a MADE file only where
+no public one exists, said so. Claims per format: found on the page, decoded, facts equal the format's own example values, the disagreement words on a page
+whose print differs, the ERP drop's check and words; the lazy check (no decoder before a page has a code); mutants: a row removed from the table (its code
+now "unknown", said), a mismatch not said, the ERP accepting a total the QR contradicts, the page claiming "valid".
+**Order:** after §42 (supplier tax) merges - both touch the ERP drop.
