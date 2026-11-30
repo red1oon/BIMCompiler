@@ -41,25 +41,13 @@ table + process, `AD_ImpFormat`) when a SECOND document kind is asked for; Factu
 - **Not tested:** a real drag from a file manager; real Excel / WPS / LibreOffice reading the saved .xlsx; marking on a phone; a PDF drop with the network
   off (the lazy PDF files are not precached); password-locked PDFs; marks on page 2+.
 
-### In flight - NOT merged (session closed 2026-11-30 by the owner)
-**§41-A ORGANISE = bim-ootb DRAFT PR #3568 "WIP:"** (branch `feat/pdf-organise`, head `e0bf7484`, worktree `/tmp/wt-pdf-organise`; its HANDOVER is at the
-top of the PR body - read it first). Built: grid, select (click / Shift / Ctrl-Cmd / Ctrl+A / touch), reorder (drag, Alt+Left/Right, long-press), rotate
-(`/Rotate`), delete, insert blank, Extract, Split (ranges / every N / every page -> a store-only .zip of our own), Add PDF (merge), Undo / Redo, Download;
-pdf-lib 1.17.1 (MIT, unmodified, sha256 `0f9a5cad...694f`, `pdf/lib/pdf-lib/`) loaded only on the first Organise press. Builder's runs (NOT yet re-run by the
-coordinator): W-PDF-ORGANISE O0-O7 PASS, mutants 10 of 11 (`norange` fixed after, its sweep not repeated); engine witness 19/0 joined the CI tier; public
-corpus 91 files: rotate / extract / split / merge right on 91/91 by poppler and ghostscript; this machine (counts) right on every result read.
-**Before merging #3568 (coordinator, next session):** (1) **attached files are DROPPED** - 71 of the public files lose their attachment, i.e. the ZUGFeRD
-invoice data §40 drafts from: an organise that keeps the same document (rotate / reorder / insert blank) must carry the attached files; what extract /
-split / merge do with them is to be decided by convention (Acrobat keeps a document's attachments on its pages-only operations - verify publicly) and SAID;
-(2) re-run the full mutant sweep on the head, and W-PDF-STANDALONE + W-PDF-MARKS (not re-run after a CSS change); (3) a live run (`PDFORG_URL`, one ERP /
-browser at a time); (4) its decisions to review: pdf-lib NOT precached in `pdf/sw.js` (lazy kept; offline after one press is witnessed), saves with
-`useObjectStreams:false`, organise undo is its own stack, history entry per file in a `_door_organise` sheet; (5) open: ghostscript "ignoring zlib error"
-on 4 rotate / 1 extract / 9 merge results of this machine's files (pages and words right; cause unknown); 5 owner-password files counted as errors, not
-refusals; the README now says "about 4 MB". Then **41-B crop + page numbers**. Drafts kept, NOT to be merged: R-B #3558, R-D #3559.
-**Asked, not answered:** a drafted supplier invoice's tax - the books' (as legacy's import does; total matches 8 of 44) or the data's? (§40.1).
-**DONE 2026-11-29/30 (fourth session):** §38 all four slices LIVE; guide "Before you start" published (#1475); Excel overflow LIVE (§39.1); a PDF carrying
-its own invoice data drafts in the ERP, LIVE (§40.1); yardstick switched to iLovePDF (`PDF_EDITOR.md` §2). Public corpus `/tmp/wt-reader-ra/corpus_public/`;
-LibreOffice Calc overlay `/tmp/lo_calc_overlay` (owner: /tmp is fine here; the guide names Calc as a prerequisite).
+### In flight - NOT merged
+**Films 4 (QR concept) and 5 (it recomputes)** being recorded LIVE by the Film 3 film agent (plans: FILM_KILLER_FRONT_DOOR "FILM 4", §47). Nothing else in
+flight. DONE 2026-11-30 and LIVE: Organise (§41.2), supplier tax (§42.1), QR codes as a concept (§43.1), the sample invoice recomputes (§45.1), README +
+Guide at the bar's right end + clean bar + ✕ (§44.1/§46.1); Film 3 rc1 delivered. **Owner rule 2026-11-30: cut token-wasting agents** (one or two builders,
+owner-asked work only, resume before spawning). **Open:** typing over a total not drawn red (§45.1); SheetJS licence file; a possibly blind offline check in
+`witness_pdf_history_page.js`; 41-B crop + page numbers; marks beyond page 1 / part of a cell (§37.1); a MyInvois data fetch with the taxpayer's login (later).
+Drafts kept, not to merge: R-B #3558, R-D #3559 (R-D now ported in #3571 - #3559 can be closed).
 
 ### DONE 2026-11-29 (third session; every line re-run by the coordinator, results in the named section)
 - §32 Donate off by DATA, live (#3553, §32.1: a boot overlay, not the seed patch - the patch is hashed into the Team base). - §31 window host (#3544, §31.5).
@@ -3215,3 +3203,36 @@ After §45 and §46 are merged and LIVE: one short film, the Film 3 film agent r
 quantity: the line amount, the subtotal and the total follow, lit; change a price; Undo; (b) the sample report from the big panel - change a figure: its
 row and column totals follow; (c) close each with ✕ back to the start. House rules as Films 1-4; output
 `~/Videos/PDF_and_Excel_are_killer_apps_RECOMPUTE_FILM5_EN_rc1.mp4`, never pushed; last card: prior art / credentials + what is still concept (§44's list).
+
+### 42.1-46.1 RESULTS 2026-11-30 - supplier tax, QR codes, README, invoice recompute: all merged and LIVE (coordinator re-ran each; live files == main `662a2604`)
+**§42 supplier tax (bim-ootb #3569 `617cb3da`).** A supplier invoice drafted from a PDF's own data keeps its printed tax via legacy's `C_Tax_ID` + `TaxAmt`
+(`ImportInvoice.java:479-488, :763-772`; `MInvoiceLine.java:945-946` a purchase line's TaxAmt is kept; `MInvoiceTax.java:338-339`). Found and fixed:
+`erp/model_invoice.js` recomputed every line's tax and dropped the manual purchase TaxAmt legacy keeps (`MInvoiceTax.calculateTaxFromLines` ported; claim P3T).
+Coordinator's full run: `§XMLDROP-VERDICT PASS judged=81` `killed=13/13`; purchase, demo books as they are: 10 drafted, 10/10 equal on EVERY field, the rest
+refused "Your books have no tax at 19 %: add it in the Tax window, then drop the file again."; with a 19 % tax made through the Tax window: 44 drafted, 44/44
+equal on every field (tax per rate, tax total, grand total); sales unchanged (44/44 but tax, 8/44 with it); W-IMPORT-INVOICE 65.
+**§43 QR codes - CONCEPT (bim-ootb #3570 `f4ddb36a`).** ONE table `pdf/code_formats.js`: MyInvois link (LHDN SDK), ZATCA TLV (Security Features Standard
+v1.2 §4.1), Swiss QR-bill (SIX IG v2.4 §4.2.2), EPC (EPC069-12 v3.0 §2.2); **India: NO row** (its field names are published only on the NIC sandbox, which
+refused the connection - not guessed; such a code is "unknown"). Decoder: the browser's `BarcodeDetector` where present, else jsQR 1.4.0 (Apache-2.0,
+vendored unmodified, registry integrity verified), lazy. The Codes panel says each code in words, the disagreement with the print, the verify link - never
+"valid"; the ERP drop checks total / currency / seller tax number (a contradiction refused), matches a supplier by tax number, keeps a MyInvois UUID + link
+in the drop's words and `AD_Attachment.TextMsg` (no new column). Coordinator: `§INVCODES-VERDICT PASS judged=40` `killed=8/8` (after merging §42 the made
+controls needed VAT lines - the witness fixed, not the product); LIVE `PASS judged=40` (`INVCODES_URL` = the site ROOT). Public codes read: SIX's 8
+QR-bills, EPC's 3; MADE: the MyInvois and ZATCA pages (no public sample found; hasil.gov.my answers an anti-bot page). **Concept, not proven:** never a real
+MyInvois / ZATCA invoice; MyInvois validity / cancellation not checked; ZATCA hash / signature and India not verified; a real `BarcodeDetector` never run
+(headless has none); a QR checks header + total, never lines.
+**§45 the sample invoice recomputes (bim-ootb #3571 `0be41abe`).** R-D ported from #3559 (`PROD`, `decMulRound`) + R-C `provedStacks` (a figure below a
+proved SUM equal to it, or to it +/- the figures between = `TOTAL`, exact BigInt, ambiguity never guessed). Sample invoice: C8 2->3 -> `E8=185.25, E11=215.25,
+E12=215.25`; D8 -> E8, E11, E12; E8 -> E11, E12; one writer call, one history entry, Undo bytes-identical. Coordinator: `§SREAD PASS judged=90` 24/24, `§PDFWR
+PASS judged=145` 34/34, `§EDSHEET PASS judged=86` 24/24 (E3I through the real "Try a sample invoice"); **LIVE** `§EDSHEET-E3I PASS judged=11`. Reach guard:
+0 ADD_UP lost, 0 sheets changed where not reached; TOTAL formulas on 6 + 4 real tables. **Differs from §45:** typing over E12 is flagged "typed over a
+formula" in the history but not drawn red (needs the page to carry the previous formula into the marks - open).
+**§44 + §46 README, Guide, clean bar, ✕ (bim-ootb #3572 `662a2604`).** README panel from ONE source `pdf/README.md` (offline: precached; Sheet history has no
+service worker, so the panel keeps the text in Cache Storage); Guide (lightbulb + word) and README the LAST two items at the bar's right end on both pages
+(owner); words from 1260 px, icon + aria-label below; both samples side by side in the start panel; edit tools hidden until a file is open; ✕ + Escape on
+README, grid, marks, Organise, Split, password prompt; "✕ Close file" asks "Close without saving? Your edits are kept only in a download." only with unsaved
+edits. 29 links checked (all 200; wiki.idempiere.org refuses scripts -> the iDempiere install docs page docs.idempiere.org is linked instead). Credits each
+from its source file; **SheetJS has NO licence file in the tree** (the README says so - a real gap to fill). Coordinator: `§README-VERDICT PASS judged=48`
+`killed=11/11` (R8 re-stated when QR landed: the concept list says what QR is not proven on). Found: puppeteer `setOfflineMode` does NOT cut a service
+worker's fetches - an "offline" check can pass with nothing precached; W-README cuts the server instead; `witness_pdf_history_page.js`'s offline claim may be
+blind the same way (not changed - open).
