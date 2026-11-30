@@ -398,3 +398,10 @@ font subset carrying every digit would avoid it - open); (2) the drafted header 
 (3) the Codes panel's words are small in the narrow left column. **Pipeline:** `film3_invoice.js` updated for §42 (per-line VAT; Film 3 as recorded is
 untouched); Film 3's last card carries a STALE "bim-compiler #1375 #1386 #1390" (Film 1's PRs) - `credits.js` now drops that list for Films 3-5; an rc2 of
 Film 3 would remove it.
+
+## FILM 6 (planned 2026-11-30, NOT built) - "Malaysian E-Invoice Simplest App"
+Owner, verbatim: *"Note that the film for this shall new title 'Malaysian E-Invoice Simplest App'."* The film of SHEET_FRONT_DOOR §48 / §48.1 / §48.2:
+the long-tail DIY loop (make or mark the invoice offline -> the plugin writes LHDN's batch-upload Excel -> the seller uploads it in the MyInvois portal ->
+the validated file dropped back -> draft + UUID + the QR on the PDF) and the settings panel (Mock default; the user's own sandbox credentials; production
+off until a sponsor). Shot only after those slices are built, merged and witnessed live; house rules as Films 1-5; a concept is said as one; the last
+card SIMPLE (one framed prior-art row about the film's feature, as Films 4 and 5 rc3 - owner); NEVER pushed. Plan beats before the shoot.
