@@ -16,12 +16,7 @@ module.exports = async function run(C) {
 
   // ================= the made file, and what it must be (§FILM3_INVOICE_VALID is printed at the end, once the books have drafted it) =================
   // the books' own default tax rate, read from the ERP in part 2; the file needs it first, so a probe session reads it (the same login the film uses, no still taken)
-  const erpLogin = async (tag) => { const A = await newPage('erp/idempiere.html', { width: 1700, height: 900, deviceScaleFactor: 1920 / 1700 }, tag); await waitLog(A, /^§IDEMPIERE boot db=/, 0, 240000); await waitLog(A, /^§DOOR-DROP overlay ready/, 0, 90000).catch(() => { f3.noOverlay = true; });
-    const pk = (list, nm) => A.evaluate((l, n) => { const e = Array.prototype.filter.call(document.querySelectorAll(l + ' .idmp-login-user'), x => { const m = x.querySelector('.nm'); return m && m.textContent.trim() === n; })[0]; if (e) e.click(); return !!e; }, list, nm);
-    await A.waitForFunction(() => document.getElementById('idmp-login').style.display === 'flex', { timeout: 90000 }); await sleep(600); if (await pk('#idmp-login-clients', 'GardenWorld')) await sleep(400); await A.waitForFunction(() => document.querySelectorAll('#idmp-login-users .idmp-login-user').length > 0, { timeout: 30000 });
-    if (!(await pk('#idmp-login-users', 'GardenAdmin'))) throw new Error('GardenAdmin is not on the login card'); await A.waitForFunction(() => { const e = document.getElementById('idmp-login-step2'); return e && e.style.display !== 'none'; }, { timeout: 30000 });
-    await A.evaluate(() => { const s = document.getElementById('idmp-login-org'); s.value = '11'; s.dispatchEvent(new Event('change')); }); await sleep(400); await A.click('#idmp-login-ok'); await A.waitForFunction(() => { const t = document.getElementById('idmp-tree'); return t && t.children.length > 0; }, { timeout: 90000 });
-    await A.evaluate(() => new Promise(r => { window.__crud.withSidecar(() => r(1)); })); await sleep(1800); return A; };
+  const erpLogin = K.erpLogin;   // shared (erp_kit.js)
   const P0 = await erpLogin('erp3probe'); const taxRows = await erpQT(P0)("SELECT name, rate FROM c_tax WHERE isdefault='Y' AND ad_client_id=11", []); f3.defaultTax = taxRows.map(r => ({ name: r.name, rate: Number(r.rate) }));
   const vend = await erpQT(P0)("SELECT name, isvendor FROM c_bpartner WHERE ad_client_id=11 AND name=?", [FI.BASE.seller]); const prods = await erpQT(P0)("SELECT value FROM m_product WHERE ad_client_id=11 AND value IN ('Oak','Elm','Azalea Bush')", []);
   f3.booksKnow = { seller: vend.length === 1 && vend[0].isvendor === 'Y', products: prods.map(r => r.value).sort() }; await P0.close();
