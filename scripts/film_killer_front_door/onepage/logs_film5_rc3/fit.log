@@ -1,0 +1,13 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT r1 cue=6.05 room=7.19 dur=6.28 -> DETAIL slack=+0.91 words=18
+§NARR_TONE r1#0 F WH rose=0st endDelta=-7.8st want=fall OK "Where do I start?"
+§NARR_FIT r2 cue=14.93 room=10.73 dur=9.85 -> DETAIL slack=+0.88 words=27
+§NARR_FIT r3 cue=27.51 room=6.48 dur=5.57 -> DETAIL slack=+0.91 words=17
+§NARR_FIT r4 cue=35.76 room=2.90 dur=1.98 -> DETAIL slack=+0.92 words=6
+§NARR_FIT r5 cue=40.67 room=7.78 dur=6.86 -> DETAIL slack=+0.92 words=23
+§NARR_FIT r6 cue=53.09 room=6.15 dur=5.27 -> DETAIL slack=+0.88 words=15
+§NARR_FIT r7 cue=61.26 room=2.69 dur=1.78 -> DETAIL slack=+0.91 words=7
+§NARR_FIT close cue=64.55 room=5.73 dur=4.82 -> DETAIL slack=+0.91 words=15
+§NARR_FIT prior cue=70.88 room=11.40 dur=3.98 -> DETAIL slack=+7.42 words=11

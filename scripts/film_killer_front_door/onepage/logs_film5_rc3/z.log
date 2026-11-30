@@ -1,0 +1,9 @@
+§Z beat=r1 step=r1_022.png->r1_023.png changed_pixels=933163 share=90.51%
+§Z beat=r2 step=r2_006.png->r2_007.png changed_pixels=34171 share=3.31%
+§Z beat=r3 step=r3_010.png->r3_011.png changed_pixels=7688 share=0.75%
+§Z beat=r4 step=r4_008.png->r4_009.png changed_pixels=13312 share=1.29%
+§Z beat=r5 step=r5_014.png->r5_015.png changed_pixels=933163 share=90.51%
+§Z beat=r6 step=r6_021.png->r6_022.png changed_pixels=987050 share=95.73%
+§Z beat=r6 step=r6_034.png->r6_035.png changed_pixels=4202 share=0.41%
+§Z beat=r7 step=r7_014.png->r7_015.png changed_pixels=987228 share=95.75%
+§Z_VERDICT PASS steps=8 no_op=0

@@ -218,6 +218,26 @@ if (FILM3 || FILM4 || FILM5) {
     + table('CREDENTIALS', '#7dd3fc', ['', ''], credRows, conRows.length ? 865 : 1760).replace(th(['', '']), '')
     + (conRows.length ? table(FILM4 ? 'STILL CONCEPT, NOT TESTED IN PRODUCTION' : 'STILL CONCEPT: WHAT IS NOT PROVED', '#fbbf24', ['Item', 'Status'], conRows, 865) : '') + '</div></div>'), frames: null }] });
 }
+// Films 4 and 5's last card, SIMPLE (owner: "DO only for these two films not more") (owner 2026-11-30: "Your last card is too busy. Redo it to more simple - leave out what this is about on the left (blue),
+//   still concept details frame on right. Already done frame just talk about the feature in the film ... Already narrating and title saying 'concept' is
+//   enough."). ONE framed row about this film's feature. Its words follow the prior-art search (SHEET_FRONT_DOOR §43.2): code READERS exist (ZATCA's
+//   verifier, Wafeq, Zoho, QR-bill bank apps); checking the code against the printed page AND the ERP draft, offline, was not found in those searches -
+//   said as found, never as "first". The key-sound credit stays (CC BY 3.0 asks for it).
+if (FILM4 || FILM5) {
+  const LL4 = (rdLane4 => rdLane4)((() => { try { return fs.readFileSync(path.join(__dirname, '..', '..', '..', 'prompts', 'SHEET_FRONT_DOOR.md'), 'utf8'); } catch (e) { return ''; } })());
+  const LLl = LL4.toLowerCase(), has = (names) => names.filter(n => LLl.indexOf(n.toLowerCase()) >= 0);
+  const who = has(FILM4 ? ['ZATCA', 'Wafeq', 'Zoho', 'PostFinance'] : ['Acrobat', 'PDF Studio']), research = FILM5 ? has(['TaCLe', 'SpreadsheetCoder']) : [];
+  const ROW = FILM4 ? ['Checkable QR code', 'QR code readers exist (' + who.join(', ') + ').', 'Checking the code against the printed page and the ERP draft, on the device, was not found elsewhere in our searches.']
+    : ['Totals that recompute', 'Fillable PDF forms recompute the totals their author set (' + who.join(', ') + '); research infers formulas from tables (' + research.join(', ') + ').', 'Recomputing a plain printed PDF, in the same file, was not found elsewhere in our searches.'];
+  console.log('§PRIOR_SIMPLE film=' + (FILM4 ? 4 : 5) + ' foundInLane=' + who.concat(research).join(','));
+  const cell = (t, st) => '<td style="border:2px solid #475569;padding:14px 22px;text-align:left;vertical-align:top;' + st + '">' + t + '</td>';
+  Object.defineProperty(cards, 'prior', { configurable: true, value: [{ html: full('<div class="ch" style="margin-top:150px"><div class="k" style="font-size:34px">PRIOR ART</div>'
+    + '<table style="margin:26px auto 0;border-collapse:collapse;width:1500px;font-size:34px;line-height:1.3"><tr>'
+    + cell('<b style="color:#7dd3fc">' + esc(ROW[0]) + '</b>', 'width:430px;color:#F3EEE8')
+    + cell(esc(ROW[1]) + '<br>' + esc(ROW[2]), 'color:#F3EEE8')
+    + '</tr></table>'
+    + '<div class="s" style="margin-top:40px;font-size:22px">Key sounds: eklee, qubodup (CC BY 3.0, opengameart.org)</div></div>'), frames: null }] });
+}
 const ORDER0 = require('./narr.js').beats.map(x => x.id);
 ['b1', 'b2a', 'b2a2', 'b2b', 'b2c', 'b3', 'b4', 'b5', 'b6', 'b6u', 'b7a', 'b7b', 'b8', 'o1', 'o2', 'o3', 'o4', 'o5', 'q1', 'q2', 'q3', 'q4', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'e1', 'e2', 'e3', 'e4a', 'e4b', 'e5', 'e6'].filter(id => ORDER0.indexOf(id) >= 0).forEach(id => { cards[id] = beat(id); });
 const order = require('./narr.js').beats.map(x => x.id);

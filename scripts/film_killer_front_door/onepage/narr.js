@@ -85,7 +85,7 @@ const film5 = () => [
   { id: 'r6', text: 'M: Now the sample report. I change one figure, and its row and column totals follow.', says: [['d.f5ReportFollows', 'true', 'totals follow']] },
   { id: 'r7', text: 'M: The cross again, back to the start.', says: [] },
   { id: 'close', text: 'M: ERP is now a utility, no longer a luxury. It is granted free.', says: [] },
-  { id: 'prior', hold: 12.0, text: 'M: What is still a concept is listed here. Recompute is shown on the two samples, not on real invoices.', says: [['d.f5Concept', 'true', 'concept']] }
+  { id: 'prior', hold: 12.0, text: 'M: Recompute is shown on the two samples, not on real invoices.', says: [['d.f5Concept', 'true', 'samples']] }   // owner 2026-11-30: "Concept does not arise on Recompute" - the concept sentence cut
 ];
 exports.beats = (FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
 exports.lang = 'en';

@@ -1,0 +1,15 @@
+§PRIOR_TABLE rows=4 Totals that recompute=[fillable PDF forms, Acrobat, PDF Studio, TaCLe, SpreadsheetCoder] | Invoice data to a draft=[Odoo, DATEV, Business Central] | Invoice QR codes=[ZATCA, Wafeq, Zoho, PostFinance, Business Central] | Edit and organise a PDF=[iLovePDF, Acrobat]
+§PRIOR_SIMPLE film=5 foundInLane=Acrobat,PDF Studio,TaCLe,SpreadsheetCoder
+§CARD beat=cover stills=1 overflow_px=0 (full card)
+§CARD beat=r1 stills=23 overflow_px=0 page_picture=2200x410 typed=20
+§CARD beat=r2 stills=7 overflow_px=0 page_picture=2200x410 typed=4
+§CARD beat=r3 stills=11 overflow_px=0 page_picture=2200x410 typed=8
+§CARD beat=r4 stills=9 overflow_px=0 page_picture=2200x410 typed=6
+§CARD beat=r5 stills=15 overflow_px=0 page_picture=3000x838 typed=12
+§CARD beat=r6 stills=35 overflow_px=0 page_picture=2200x1000 typed=19+10
+§CARD beat=r7 stills=15 overflow_px=0 page_picture=3000x838 typed=12
+§CARD beat=close stills=1 overflow_px=0 (full card)
+§CARD beat=prior stills=1 overflow_px=0 (full card)
+§T font sizes per class over every still: .cmd=27px .ans=27px .dim=27px .ok=27px ; rows cut (overflow_px>0): 0
+§T_VERDICT PASS (the strip uses ONE font size for all its text in every still of the film, never shrunk per beat; no row is cut; there is no terminal emulator here: lines wrap by the page layout)
+§CARDS_DONE beats=10 stills=118 too_tall=0 key_stills=91 return_stills=8

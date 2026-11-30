@@ -1,0 +1,2 @@
+§SCAN frames=165 step=0.5s frames_with_a_white_area=120 deliberate_empty=0 white_sheets_without_ink=0
+§SCAN_VERDICT PASS frames=165 bad=0

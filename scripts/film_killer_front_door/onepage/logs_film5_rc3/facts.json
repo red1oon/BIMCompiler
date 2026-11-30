@@ -1,0 +1,645 @@
+{
+ "states": {
+  "r0_start": {
+   "file": "shots/r0_start.png",
+   "note": "the start panel: both samples, side by side",
+   "clip": "rect"
+  },
+  "r1_open": {
+   "file": "shots/r1_open.png",
+   "note": "the sample invoice, as the page opens it: sample_invoice.pdf: 1 page",
+   "clip": {
+    "x": 320,
+    "y": 391.546875,
+    "width": 1100,
+    "height": 205.140625
+   }
+  },
+  "r2_follow": {
+   "file": "shots/r2_follow.png",
+   "note": "C8 = 3: the line amount, the subtotal and the total follow: C8 is now 3; E8, E11 and E12 followed. Page 1 adds up: 1 totals agree with their rows. Ctrl+Z undoes it.",
+   "clip": {
+    "x": 320,
+    "y": 391.546875,
+    "width": 1100,
+    "height": 205.140625
+   }
+  },
+  "r3_price": {
+   "file": "shots/r3_price.png",
+   "note": "D8 = 60.00: they follow again: D8 is now 60.00; E8, E11 and E12 followed. Page 1 adds up: 1 totals agree with their rows. Ctrl+Z undoes it.",
+   "clip": {
+    "x": 320,
+    "y": 391.546875,
+    "width": 1100,
+    "height": 205.140625
+   }
+  },
+  "r4_undo": {
+   "file": "shots/r4_undo.png",
+   "note": "Ctrl+Z, one step: D8 is \"61.75\" again (undo); E8, E11 and E12 went with it. Page 1 adds up: 1 totals agree with their rows.",
+   "clip": {
+    "x": 320,
+    "y": 391.546875,
+    "width": 1100,
+    "height": 205.140625
+   }
+  },
+  "r5_start": {
+   "file": "shots/r5_start.png",
+   "note": "the x: back to the start panel",
+   "clip": "rect"
+  },
+  "r6_open": {
+   "file": "shots/r6_open.png",
+   "note": "the sample report, as the page opens it: sample_trial_balance.pdf: 1 page",
+   "clip": {
+    "x": 320,
+    "y": 261.640625,
+    "width": 1100,
+    "height": 500.0625
+   }
+  },
+  "r7_follow": {
+   "file": "shots/r7_follow.png",
+   "note": "D10 = 500.09: its totals follow: D10 is now 500.09; D28, F10 and F28 followed. Page 1 adds up: 4 totals agree with their rows. Ctrl+Z undoes it.",
+   "clip": {
+    "x": 320,
+    "y": 261.640625,
+    "width": 1100,
+    "height": 500.0625
+   }
+  },
+  "r8_start": {
+   "file": "shots/r8_start.png",
+   "note": "the x: back to the start panel again",
+   "clip": "rect"
+  }
+ },
+ "net": {},
+ "made": "2026-11-30T05:09:33.426Z",
+ "base": "https://red1oon.github.io/bim-ootb/",
+ "ootb": "662a26043e093fd3717265166d8b0476739ca02e",
+ "ootbShort": "662a2604",
+ "d": {
+  "f5Start": true,
+  "f5Open": true,
+  "f5Qty": true,
+  "f5Price": true,
+  "f5Undo": true,
+  "f5ReportFollows": true,
+  "f5Close": true,
+  "f5Concept": true,
+  "f5WinStills": true,
+  "f5NoErrors": true,
+  "f5Dollars": 215,
+  "f5Cents": 25,
+  "f5Dollars2": 210,
+  "f5Cents2": 0
+ },
+ "liveEqMain": {
+  "files": {
+   "pdf/index.html": "981796d1/981796d1",
+   "pdf/edit_layer.js": "381a36b8/381a36b8",
+   "pdf/pdf_write.js": "03131e03/03131e03",
+   "pdf/pdf_open.js": "0ed3113d/0ed3113d",
+   "pdf/report_reader.js": "78bf90d3/78bf90d3",
+   "pdf/readme_panel.js": "572b6e89/572b6e89"
+  },
+  "differ": [],
+  "minifiedMarkers": {
+   "erp": "not used by this film"
+  },
+  "at": "2026-11-30T05:09:34.120Z",
+  "overlayHash": "none"
+ },
+ "ink": [
+  {
+   "still": "r1_open",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00527,
+   "ref": 0.00527,
+   "pngInk": 0.0228,
+   "pngRef": 0.0228,
+   "ok": true,
+   "waitedMs": 853
+  },
+  {
+   "still": "r2_follow",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00526,
+   "ref": 0.00527,
+   "pngInk": 0.02162,
+   "pngRef": 0.0228,
+   "ok": true,
+   "waitedMs": 586
+  },
+  {
+   "still": "r3_price",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.0053,
+   "ref": 0.00527,
+   "pngInk": 0.02187,
+   "pngRef": 0.0228,
+   "ok": true,
+   "waitedMs": 631
+  },
+  {
+   "still": "r4_undo",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00526,
+   "ref": 0.00527,
+   "pngInk": 0.02172,
+   "pngRef": 0.0228,
+   "ok": true,
+   "waitedMs": 637
+  },
+  {
+   "still": "r6_open",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.04301,
+   "ref": 0.04301,
+   "pngInk": 0.06036,
+   "pngRef": 0.06036,
+   "ok": true,
+   "waitedMs": 832
+  },
+  {
+   "still": "r7_follow",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.04301,
+   "ref": 0.04301,
+   "pngInk": 0.06031,
+   "pngRef": 0.06036,
+   "ok": true,
+   "waitedMs": 564
+  }
+ ],
+ "banner": [],
+ "top": [
+  {
+   "still": "r0_start",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "r1_open",
+   "kind": "canvas",
+   "y0": 392,
+   "y1": 392,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false
+  },
+  {
+   "still": "r2_follow",
+   "kind": "canvas",
+   "y0": 392,
+   "y1": 392,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false
+  },
+  {
+   "still": "r3_price",
+   "kind": "canvas",
+   "y0": 392,
+   "y1": 392,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false
+  },
+  {
+   "still": "r4_undo",
+   "kind": "canvas",
+   "y0": 392,
+   "y1": 392,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false
+  },
+  {
+   "still": "r5_start",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  },
+  {
+   "still": "r6_open",
+   "kind": "canvas",
+   "y0": 278,
+   "y1": 262,
+   "reframed": true,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false
+  },
+  {
+   "still": "r7_follow",
+   "kind": "canvas",
+   "y0": 278,
+   "y1": 262,
+   "reframed": true,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false
+  },
+  {
+   "still": "r8_start",
+   "kind": "dom",
+   "y0": 0,
+   "y1": 0,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true
+  }
+ ],
+ "topControl": [
+  {
+   "kind": "canvas",
+   "what": "a crop whose top edge runs through the middle of invoice row 8",
+   "y": 444,
+   "cutThrough": 1,
+   "above": 34,
+   "below": 34
+  }
+ ],
+ "win": [
+  {
+   "still": "r0_start",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "what": "start",
+    "panel": {
+     "open": false,
+     "drop": true,
+     "a": [
+      662,
+      389,
+      203,
+      46
+     ],
+     "b": [
+      875,
+      389,
+      203,
+      46
+     ],
+     "ta": "Try a sample report",
+     "tb": "Try a sample invoice"
+    },
+    "pictureStdev": 0.081,
+    "clip": [
+     0,
+     0,
+     1500,
+     419
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "r5_start",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "what": "the x: back to the start panel",
+    "panel": {
+     "open": false,
+     "drop": true,
+     "a": [
+      662,
+      389,
+      203,
+      46
+     ],
+     "b": [
+      875,
+      389,
+      203,
+      46
+     ],
+     "ta": "Try a sample report",
+     "tb": "Try a sample invoice"
+    },
+    "pictureStdev": 0.081,
+    "clip": [
+     0,
+     0,
+     1500,
+     419
+    ]
+   },
+   "tries": 1
+  },
+  {
+   "still": "r8_start",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "what": "the x: back to the start panel again",
+    "panel": {
+     "open": false,
+     "drop": true,
+     "a": [
+      662,
+      389,
+      203,
+      46
+     ],
+     "b": [
+      875,
+      389,
+      203,
+      46
+     ],
+     "ta": "Try a sample report",
+     "tb": "Try a sample invoice"
+    },
+    "pictureStdev": 0.082,
+    "clip": [
+     0,
+     0,
+     1500,
+     419
+    ]
+   },
+   "tries": 1
+  }
+ ],
+ "f5": {
+  "errors": [],
+  "dialogs": [
+   {
+    "type": "confirm",
+    "message": "Close without saving? Your edits are kept only in a download."
+   },
+   {
+    "type": "confirm",
+    "message": "Close without saving? Your edits are kept only in a download."
+   }
+  ],
+  "start": {
+   "open": false,
+   "drop": true,
+   "a": [
+    662,
+    389,
+    203,
+    46
+   ],
+   "b": [
+    875,
+    389,
+    203,
+    46
+   ],
+   "ta": "Try a sample report",
+   "tb": "Try a sample invoice"
+  },
+  "inv": {
+   "open": "§PDFED-OPEN ok=true file=\"sample_invoice.pdf\" bytes=26998 pages=1 chars=151 outline=0 ms=256",
+   "reader": "§SHEET_READER verdict=ADDS_UP ok=true page=1 items=26 lines=9 cols=5 cells=26 blankRows=3 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=1 prodCells=0 prodAmbiguous=0 stackTotals=1 stackAmbiguous=0 style=dot checks=3 ms=8 reason=\"1 totals agree with their rows\"",
+   "stat": "sample_invoice.pdf: 1 page",
+   "before": {
+    "C8": "2",
+    "D8": "61.75",
+    "E8": "123.50",
+    "E9": "30.00",
+    "E11": "153.50",
+    "E12": "153.50"
+   },
+   "expect1": {
+    "E8": "185.25",
+    "E11": "215.25",
+    "E12": "215.25"
+   },
+   "expect2": {
+    "E8": "180.00",
+    "E11": "210.00",
+    "E12": "210.00"
+   }
+  },
+  "q": {
+   "n": 15,
+   "edit": "§EDSHEET-EDIT id=cC8 cell=C8 kind=cell ok=true old=\"2\" new=\"3\" font=LiberationSans sub=none verdict=ADDS_UP entries=2 bytes=27141 edits=1",
+   "follow": "§EDSHEET-FOLLOW cell=C8 followed=[E8,E11,E12] ops=4 ok=true",
+   "write": "§PDF_WRITE ok=true edits=4 applied=4 refused=0 bytesIn=26998 bytesOut=27141 ms=4 xref=table objStreams=0 decodedKB=0.0 cells=C8:\"2\"->\"3\",E8:\"123.50\"->\"185.25\",E11:\"153.50\"->\"215.25\",E12:\"153.50\"->\"215.25\"",
+   "stat": "C8 is now 3; E8, E11 and E12 followed. Page 1 adds up: 1 totals agree with their rows. Ctrl+Z undoes it.",
+   "lit": [
+    "E8",
+    "E11",
+    "E12"
+   ],
+   "after": {
+    "C8": "3",
+    "D8": "61.75",
+    "E8": "185.25",
+    "E9": "30.00",
+    "E11": "215.25",
+    "E12": "215.25"
+   },
+   "text": "INVOICE\n\nCustomer   C&W\nNumber     INV-2026-0042\nDate       20/11/2026\n\n\nItem       Description     Qty             Price   Amount\nOak        Oak tree, 2m     3              61.75    185.25\nElm        Elm tree         3              10.00     30.00\n\n\n                                Subtotal            215.25\n                                Total               215.25\n\f"
+  },
+  "p": {
+   "n": 33,
+   "edit": "§EDSHEET-EDIT id=cD8 cell=D8 kind=cell ok=true old=\"61.75\" new=\"60.00\" font=LiberationSans sub=none verdict=ADDS_UP entries=3 bytes=27139 edits=2",
+   "follow": "§EDSHEET-FOLLOW cell=D8 followed=[E8,E11,E12] ops=4 ok=true",
+   "write": "§PDF_WRITE ok=true edits=4 applied=4 refused=0 bytesIn=27141 bytesOut=27139 ms=2 xref=table objStreams=0 decodedKB=0.0 cells=D8:\"61.75\"->\"60.00\",E8:\"185.25\"->\"180.00\",E11:\"215.25\"->\"210.00\",E12:\"215.25\"->\"210.00\"",
+   "stat": "D8 is now 60.00; E8, E11 and E12 followed. Page 1 adds up: 1 totals agree with their rows. Ctrl+Z undoes it.",
+   "lit": [
+    "E8",
+    "E11",
+    "E12"
+   ],
+   "after": {
+    "C8": "3",
+    "D8": "60.00",
+    "E8": "180.00",
+    "E9": "30.00",
+    "E11": "210.00",
+    "E12": "210.00"
+   },
+   "text": "INVOICE\n\nCustomer   C&W\nNumber     INV-2026-0042\nDate       20/11/2026\n\n\nItem       Description     Qty             Price   Amount\nOak        Oak tree, 2m     3              60.00    180.00\nElm        Elm tree         3              10.00     30.00\n\n\n                                Subtotal            210.00\n                                Total               210.00\n\f"
+  },
+  "u": {
+   "log": "§EDSHEET-UNDO cell=D8 text=\"61.75\" bytes=27141 undo=1 redo=1 entries=4 verdict=ADDS_UP",
+   "stat": "D8 is \"61.75\" again (undo); E8, E11 and E12 went with it. Page 1 adds up: 1 totals agree with their rows.",
+   "after": {
+    "C8": "3",
+    "D8": "61.75",
+    "E8": "185.25",
+    "E9": "30.00",
+    "E11": "215.25",
+    "E12": "215.25"
+   }
+  },
+  "closeInv": {
+   "lines": [
+    "§PDFCLOSE file=\"sample_invoice.pdf\" unsaved=true"
+   ],
+   "stat": "Closed sample_invoice.pdf. No file is open: the file stays on this device."
+  },
+  "rep": {
+   "open": "§PDFED-OPEN ok=true file=\"sample_trial_balance.pdf\" bytes=74945 pages=1 chars=1017 outline=0 ms=252",
+   "reader": "§SHEET_READER verdict=ADDS_UP ok=true page=1 items=152 lines=27 cols=6 cells=144 blankRows=3 edgeSplits=0 bandsMerged=0 boxesTrimmed=18 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=dot checks=5 ms=6 reason=\"4 totals agree with their rows\"",
+   "stat": "sample_trial_balance.pdf: 1 page",
+   "before": {
+    "D10": "498.09",
+    "D28": "40,392.44",
+    "F10": "1,018.16",
+    "F28": "0.00"
+   }
+  },
+  "r": {
+   "n": 71,
+   "edit": "§EDSHEET-EDIT id=cD10 cell=D10 kind=cell ok=true old=\"498.09\" new=\"500.09\" font=LiberationSans sub=none verdict=ADDS_UP entries=2 bytes=74933 edits=1",
+   "follow": "§EDSHEET-FOLLOW cell=D10 followed=[D28,F10,F28] ops=4 ok=true",
+   "write": "§PDF_WRITE ok=true edits=4 applied=4 refused=0 bytesIn=74945 bytesOut=74933 ms=5 xref=table objStreams=0 decodedKB=0.0 cells=D10:\"498.09\"->\"500.09\",D28:\"40,392.44\"->\"40,394.44\",F10:\"1,018.16\"->\"1,020.16\",F28:\"0.00\"->\"2.00\"",
+   "stat": "D10 is now 500.09; D28, F10 and F28 followed. Page 1 adds up: 4 totals agree with their rows. Ctrl+Z undoes it.",
+   "lit": [
+    "D28",
+    "F10",
+    "F28"
+   ],
+   "after": {
+    "D10": "500.09",
+    "D28": "40,394.44",
+    "F10": "1,020.16",
+    "F28": "2.00"
+   },
+   "text": "งบทดลอง (Trial Balance)\nบริษัท :       GardenWorld\nช่วงวันที่ :   01/01/2003 - 31/12/2003\n\n   รหัสบัญชี                        ชื่อบัญชี      ยอดยกมา          เดบิต         เครดิต        ยอดคงเหลือ\n11100          Checking Account                           273.80              -             -           273.80\n11110          Checking In-Transfer                     1,373.65              -             -         1,373.65\n11130          Checking Unallocated Receipts          (1,466.15)              -             -       (1,466.15)\n11910          Petty Cash In-Transfer                       93.15             -             -             93.15\n12110          Accounts Receivable - Trade                520.07         500.09             -         1,020.16\n12800          Intercompany Due From                      185.00              -             -           185.00\n14120          Product asset                              925.00      15,815.66        439.38       16,301.28\n21100          Accounts Payable Trade                           -             -      5,053.28       (5,053.28)\n21101          Tree Farm Payable                      (1,036.00)              -      6,766.38       (7,802.38)\n21190          Not invoiced receipts                            -     11,819.65     15,815.66       (3,996.01)\n21610          Tax due                                    (32.56)             -         28.19           (60.75)\n21800          Intercompany Due To                      (185.00)              -             -         (185.00)\n41000          Trade Revenue                            (766.84)              -        469.90       (1,236.74)\n51100          Product CoGs                               166.50         439.38             -           605.88\n51400          Inventory Clearing                               -     11,819.65     11,819.65                 -\n58800          Average Cost Variance                      (55.50)             -             -           (55.50)\n59201          Payment discount revenue                      3.41             -             -              3.41\n78100          Bad Debts Write-off                           0.54             -             -              0.54\n79600          Charge expense                                0.46             -             -              0.46\n82100          Interest Expense                              0.46             -             -              0.46\n82550          Currency balancing                            0.01          0.01             -              0.02\n\nรวม                                                        0.00      40,394.44      40,392.44            2.00\n\n               ผลต่างเดบิต - เครดิต (ต้องเป็น 0)                              -\n\f"
+  },
+  "closeRep": {
+   "lines": [
+    "§PDFCLOSE file=\"sample_trial_balance.pdf\" unsaved=true"
+   ],
+   "stat": "Closed sample_trial_balance.pdf. No file is open: the file stays on this device."
+  },
+  "pdfErrors": [],
+  "concept": {
+   "heading": "What is still concept, not tested in real use",
+   "titles": [
+    "QR codes on an invoice page.",
+    "Marks on page 2 and later.",
+    "Pre-filling the marks on real invoices.",
+    "A real drag of a file from your file manager",
+    "Excel and WPS opening the saved `.xlsx`.",
+    "Marking on a phone",
+    "A PDF that is password-locked",
+    "Invoices, not other documents."
+   ],
+   "lines": [
+    {
+     "text": "Recompute is shown on the two samples this page makes, and the saved file was read back by poppler; it is not shown on real invoices or reports.",
+     "source": "this build (§FILM5)",
+     "found": true
+    },
+    {
+     "text": "QR codes on an invoice page.",
+     "source": "pdf/README.md, section \"What is still concept, not tested in real use\"",
+     "found": true
+    },
+    {
+     "text": "Marks on page 2 and later.",
+     "source": "pdf/README.md, section \"What is still concept, not tested in real use\"",
+     "found": true
+    },
+    {
+     "text": "Pre-filling the marks on real invoices.",
+     "source": "pdf/README.md, section \"What is still concept, not tested in real use\"",
+     "found": true
+    },
+    {
+     "text": "A real drag of a file from your file manager",
+     "source": "pdf/README.md, section \"What is still concept, not tested in real use\"",
+     "found": true
+    }
+   ]
+  }
+ },
+ "lit": [
+  {
+   "still": "r2_follow",
+   "before": [
+    "E8",
+    "E11",
+    "E12"
+   ],
+   "after": [
+    "E8",
+    "E11",
+    "E12"
+   ],
+   "lit": 3,
+   "ok": true
+  },
+  {
+   "still": "r3_price",
+   "before": [
+    "E8",
+    "E11",
+    "E12"
+   ],
+   "after": [
+    "E8",
+    "E11",
+    "E12"
+   ],
+   "lit": 3,
+   "ok": true
+  },
+  {
+   "still": "r7_follow",
+   "before": [
+    "D28",
+    "F10",
+    "F28"
+   ],
+   "after": [
+    "D28",
+    "F10",
+    "F28"
+   ],
+   "lit": 3,
+   "ok": true
+  }
+ ],
+ "liveEqMainEnd": {
+  "files": {
+   "pdf/index.html": "981796d1/981796d1",
+   "pdf/edit_layer.js": "381a36b8/381a36b8",
+   "pdf/pdf_write.js": "03131e03/03131e03",
+   "pdf/pdf_open.js": "0ed3113d/0ed3113d",
+   "pdf/report_reader.js": "78bf90d3/78bf90d3",
+   "pdf/readme_panel.js": "572b6e89/572b6e89"
+  },
+  "differ": [],
+  "minifiedMarkers": {
+   "erp": "not used by this film"
+  },
+  "at": "2026-11-30T05:10:11.855Z",
+  "overlayHash": "none"
+ }
+}

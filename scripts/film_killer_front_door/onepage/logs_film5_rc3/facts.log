@@ -1,0 +1,132 @@
+§FACTS LIVE_EQ_MAIN start (erp overlay files are minified on the site: markers {"erp":"not used by this film"}) ootb=662a2604 files=6 differ=[] at=2026-11-30T05:09:34.120Z equal
+  PG[rec5] §PDFED-BOOT pdfjs=3.11.174 reader=function sheetjs=0.18.5 writer=function history=function inFile=function chunks=function
+  PG[rec5] §README-WARM via=network bytes=13336
+  PG[rec5] §PDFED-OFFLINE ready=true
+§FACTS §FILM_TOP still=r0_start cutThrough=0 ok=true
+§FACTS §FILM_WIN still=r0_start ok=true tries=1 {"ok":true,"what":"start","panel":{"open":false,"drop":true,"a":[662,389,203,46],"b":[875,389,203,46],"ta":"Try a sample report","tb":"Try a sample invoice"},"pictureStdev":0.081,"clip":[0,0,1500,419]}
+§FACTS shot r0_start the start panel: both samples, side by side
+§FACTS start panel: {"open":false,"drop":true,"a":[662,389,203,46],"b":[875,389,203,46],"ta":"Try a sample report","tb":"Try a sample invoice"}
+  PG[rec5] §PDFED-LAYOUT pages=1 observedAgainst=pages-panel
+  PG[rec5] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=1 releases=0 heapMB=4
+  PG[rec5] §PDFED-FIRST page=1 drawn=true ms=224 pages=1 canvasesAlive=1
+  PG[rec5] §PDFHIST-OPEN state=none entries=0 continued=false
+  PG[rec5] §PDFHIST-STATE entries=0 verified=nothing-to-verify carried=none restarted=false text="No history yet. Your first change, or Show grid, starts one; it is kept inside the PDF and the .xlsx you download."
+  PG[rec5] §SHEET_READER verdict=ADDS_UP ok=true page=1 items=26 lines=9 cols=5 cells=26 blankRows=3 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=1 prodCells=0 prodAmbiguous=0 stackTotals=1 stackAmbiguous=0 style=dot checks=3 ms=8 reason="1 totals agree with their rows"
+  PG[rec5] §EDSHEET-LAYER page=1 runs=26 writableRuns=26 lockedRuns=0 cells=26 cellTargets=26 runTargets=0 locked=0 images=0 reasons={} file=writable forms=0 table=ADDS_UP redBoxes=0 ms=24 heapMB=5
+  PG[rec5] §PDFED-OPEN ok=true file="sample_invoice.pdf" bytes=26998 pages=1 chars=151 outline=0 ms=256
+  PG[rec5] §PDFPW-OPEN protected=false passwordGiven=false file="sample_invoice.pdf"
+  PG[rec5] §PDFED-SAMPLE ok=true kind=invoice
+  PG[rec5] §PDFCODES pages=1 mightCarry=0 drawn=0 found=0 decoder=none fallbackLoads=0 ms=1 heapMB=5
+  PG[rec5] §PDFCODES-READ file="sample_invoice.pdf" codes=0 
+§FACTS invoice open: §PDFED-OPEN ok=true file="sample_invoice.pdf" bytes=26998 pages=1 chars=151 outline=0 ms=256 | §SHEET_READER verdict=ADDS_UP ok=true page=1 items=26 lines=9 cols=5 cells=26 blankRows=3 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=1 prodCells=0 prodAmbiguous=0 stackTotals=1 stackAmbiguous=0 style=dot checks=3 ms=8 reason="1 totals agree with their rows" | {"C8":"2","D8":"61.75","E8":"123.50","E9":"30.00","E11":"153.50","E12":"153.50"}
+§FACTS §FILM_TOP_CONTROL canvas: a deliberately mis-cropped still (top edge through the middle of row 8) measures cutThrough=1 (must be above 0) textRunsAbove=34 textRunsBelow=34
+§FACTS §FILM_TOP still=r1_open cutThrough=0 ok=true textRunsAbove=0 textRunsBelow=0
+§FACTS §FILM_INK still=r1_open page=1 drawn=true ink=0.00527 ref=0.00527 picture_ink=0.0228 picture_ref=0.0228 ok=true waitedMs=853
+§FACTS shot r1_open the sample invoice, as the page opens it: sample_invoice.pdf: 1 page clip=320,392,1100,205
+  PG[rec5] §EDSHEET-EDITOR id=cC8 cell=C8 kind=cell windowScrolled=0
+  PG[rec5] §PDF_WRITE-ALIGN cell=C8 align=right decided=false basis=tie numberCells=2 right=2 centre=2 left=2
+  PG[rec5] §PDFWR-HISTORY entries=1 ops=26 genesis=true page=1
+  PG[rec5] §PDFHIST-STATE entries=1 verified=true carried=none restarted=false text="History: 1 entry, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[rec5] §PDFED-FONT-SUB cell=E8 page=1 from=LiberationSans to=Helvetica missing="8" new="185.25" stated=true
+  PG[rec5] §EDSHEET-FONT cell=E8 page=1 from=LiberationSans to=Helvetica standard=true why="no face of LiberationSans in this file holds them; closest standard PDF font: described as sans-serif, old text width 1.00 of the original"
+  PG[rec5] §PDF_WRITE-FONT-ADDED page=1 fonts=DoorStd1:Helvetica holder=6
+  PG[rec5] §PDF_WRITE ok=true edits=4 applied=4 refused=0 bytesIn=26998 bytesOut=27141 ms=4 xref=table objStreams=0 decodedKB=0.0 cells=C8:"2"->"3",E8:"123.50"->"185.25",E11:"153.50"->"215.25",E12:"153.50"->"215.25"
+  PG[rec5] §PDFED-REOPEN page=1 pagesRead=1 of=1 ms=162
+  PG[rec5] §EDSHEET-UNDO-MEM steps=1 withBytes=1 heldMB=0.03 budgetMB=128.00 dropped=0 heapMB=57
+  PG[rec5] §SHEET_READER verdict=ADDS_UP ok=true page=1 items=26 lines=9 cols=5 cells=26 blankRows=3 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=1 prodCells=0 prodAmbiguous=0 stackTotals=1 stackAmbiguous=0 style=dot checks=3 ms=1 reason="1 totals agree with their rows"
+  PG[rec5] §PDFHIST-STATE entries=2 verified=true carried=none restarted=false text="History: 2 entries, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[rec5] §PDFWR-HISTORY entries=2 ops=4 cell=C8 before=2 after=3 typedOverFormula=false typedOver=0 actor=you sheet=Report
+  PG[rec5] §SHEET_READER verdict=ADDS_UP ok=true page=1 items=26 lines=9 cols=5 cells=26 blankRows=3 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=1 prodCells=0 prodAmbiguous=0 stackTotals=1 stackAmbiguous=0 style=dot checks=3 ms=1 reason="1 totals agree with their rows"
+  PG[rec5] §EDSHEET-LAYER page=1 runs=26 writableRuns=26 lockedRuns=0 cells=26 cellTargets=26 runTargets=0 locked=0 images=0 reasons={} file=writable forms=0 table=ADDS_UP redBoxes=1 ms=28 heapMB=57
+  PG[rec5] §EDSHEET-FOLLOW cell=C8 followed=[E8,E11,E12] ops=4 ok=true
+  PG[rec5] §EDSHEET-EDIT id=cC8 cell=C8 kind=cell ok=true old="2" new="3" font=LiberationSans sub=none verdict=ADDS_UP entries=2 bytes=27141 edits=1
+  PG[rec5] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=2 releases=1 heapMB=57
+§FACTS quantity C8 3: §EDSHEET-FOLLOW cell=C8 followed=[E8,E11,E12] ops=4 ok=true | §EDSHEET-EDIT id=cC8 cell=C8 kind=cell ok=true old="2" new="3" font=LiberationSans sub=none verdict=ADDS_UP entries=2 bytes=27141 edits=1 | lit ["E8","E11","E12"] | {"C8":"3","D8":"61.75","E8":"185.25","E9":"30.00","E11":"215.25","E12":"215.25"}
+§FACTS §FILM_TOP still=r2_follow cutThrough=0 ok=true textRunsAbove=0 textRunsBelow=0
+§FACTS §FILM_INK still=r2_follow page=1 drawn=true ink=0.00526 ref=0.00527 picture_ink=0.02162 picture_ref=0.0228 ok=true waitedMs=586
+§FACTS §FILM_LIT still=r2_follow lit=3 cells=["E8","E11","E12"] ok=true
+§FACTS shot r2_follow C8 = 3: the line amount, the subtotal and the total follow: C8 is now 3; E8, E11 and E12 followed. Page 1 adds up: 1 totals agree with their rows. Ctrl+Z undoes it. clip=320,392,1100,205
+  PG[rec5] §PDFHIST-STORY cell=D8 sheet="Report" values=1 text="#1 2026-11-30 05:09 report-reader: (empty) -> 61.75"
+  PG[rec5] §EDSHEET-EDITOR id=cD8 cell=D8 kind=cell windowScrolled=0
+  PG[rec5] §PDF_WRITE-ALIGN cell=D8 align=right decided=false basis=tie numberCells=2 right=2 centre=2 left=2
+  PG[rec5] §PDFHIST-CONTINUE entries=2 page=1 recorded=nothing
+  PG[rec5] §PDF_WRITE ok=true edits=4 applied=4 refused=0 bytesIn=27141 bytesOut=27139 ms=2 xref=table objStreams=0 decodedKB=0.0 cells=D8:"61.75"->"60.00",E8:"185.25"->"180.00",E11:"215.25"->"210.00",E12:"215.25"->"210.00"
+  PG[rec5] §PDFED-REOPEN page=1 pagesRead=1 of=1 ms=246
+  PG[rec5] §EDSHEET-UNDO-MEM steps=2 withBytes=2 heldMB=0.05 budgetMB=128.00 dropped=0 heapMB=58
+  PG[rec5] §SHEET_READER verdict=ADDS_UP ok=true page=1 items=26 lines=9 cols=5 cells=26 blankRows=3 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=1 prodCells=0 prodAmbiguous=0 stackTotals=1 stackAmbiguous=0 style=dot checks=3 ms=1 reason="1 totals agree with their rows"
+  PG[rec5] §PDFHIST-STATE entries=3 verified=true carried=none restarted=false text="History: 3 entries, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[rec5] §PDFWR-HISTORY entries=3 ops=4 cell=D8 before=61.75 after=60 typedOverFormula=false typedOver=0 actor=you sheet=Report
+  PG[rec5] §SHEET_READER verdict=ADDS_UP ok=true page=1 items=26 lines=9 cols=5 cells=26 blankRows=3 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=1 prodCells=0 prodAmbiguous=0 stackTotals=1 stackAmbiguous=0 style=dot checks=3 ms=1 reason="1 totals agree with their rows"
+  PG[rec5] §EDSHEET-LAYER page=1 runs=26 writableRuns=26 lockedRuns=0 cells=26 cellTargets=26 runTargets=0 locked=0 images=0 reasons={} file=writable forms=0 table=ADDS_UP redBoxes=1 ms=26 heapMB=57
+  PG[rec5] §EDSHEET-FOLLOW cell=D8 followed=[E8,E11,E12] ops=4 ok=true
+  PG[rec5] §EDSHEET-EDIT id=cD8 cell=D8 kind=cell ok=true old="61.75" new="60.00" font=LiberationSans sub=none verdict=ADDS_UP entries=3 bytes=27139 edits=2
+  PG[rec5] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=3 releases=2 heapMB=57
+§FACTS price D8 60.00: §EDSHEET-FOLLOW cell=D8 followed=[E8,E11,E12] ops=4 ok=true | §EDSHEET-EDIT id=cD8 cell=D8 kind=cell ok=true old="61.75" new="60.00" font=LiberationSans sub=none verdict=ADDS_UP entries=3 bytes=27139 edits=2 | lit ["E8","E11","E12"] | {"C8":"3","D8":"60.00","E8":"180.00","E9":"30.00","E11":"210.00","E12":"210.00"}
+§FACTS §FILM_TOP still=r3_price cutThrough=0 ok=true textRunsAbove=0 textRunsBelow=0
+§FACTS §FILM_INK still=r3_price page=1 drawn=true ink=0.0053 ref=0.00527 picture_ink=0.02187 picture_ref=0.0228 ok=true waitedMs=631
+§FACTS §FILM_LIT still=r3_price lit=3 cells=["E8","E11","E12"] ok=true
+§FACTS shot r3_price D8 = 60.00: they follow again: D8 is now 60.00; E8, E11 and E12 followed. Page 1 adds up: 1 totals agree with their rows. Ctrl+Z undoes it. clip=320,392,1100,205
+  PG[rec5] §PDFED-REOPEN page=1 pagesRead=1 of=1 ms=167
+  PG[rec5] §SHEET_READER verdict=ADDS_UP ok=true page=1 items=26 lines=9 cols=5 cells=26 blankRows=3 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=1 prodCells=0 prodAmbiguous=0 stackTotals=1 stackAmbiguous=0 style=dot checks=3 ms=1 reason="1 totals agree with their rows"
+  PG[rec5] §PDFHIST-STATE entries=4 verified=true carried=none restarted=false text="History: 4 entries, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[rec5] §PDFWR-HISTORY entries=4 ops=4 cell=D8 before=60 after=61.75 typedOverFormula=false typedOver=0 actor=you (undo) sheet=Report
+  PG[rec5] §SHEET_READER verdict=ADDS_UP ok=true page=1 items=26 lines=9 cols=5 cells=26 blankRows=3 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=1 prodCells=0 prodAmbiguous=0 stackTotals=1 stackAmbiguous=0 style=dot checks=3 ms=1 reason="1 totals agree with their rows"
+  PG[rec5] §EDSHEET-LAYER page=1 runs=26 writableRuns=26 lockedRuns=0 cells=26 cellTargets=26 runTargets=0 locked=0 images=0 reasons={} file=writable forms=0 table=ADDS_UP redBoxes=1 ms=26 heapMB=58
+  PG[rec5] §EDSHEET-UNDO cell=D8 text="61.75" bytes=27141 undo=1 redo=1 entries=4 verdict=ADDS_UP
+  PG[rec5] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=4 releases=3 heapMB=58
+§FACTS undo: §EDSHEET-UNDO cell=D8 text="61.75" bytes=27141 undo=1 redo=1 entries=4 verdict=ADDS_UP | {"C8":"3","D8":"61.75","E8":"185.25","E9":"30.00","E11":"215.25","E12":"215.25"}
+§FACTS §FILM_TOP still=r4_undo cutThrough=0 ok=true textRunsAbove=0 textRunsBelow=0
+§FACTS §FILM_INK still=r4_undo page=1 drawn=true ink=0.00526 ref=0.00527 picture_ink=0.02172 picture_ref=0.0228 ok=true waitedMs=637
+§FACTS shot r4_undo Ctrl+Z, one step: D8 is "61.75" again (undo); E8, E11 and E12 went with it. Page 1 adds up: 1 totals agree with their rows. clip=320,392,1100,205
+  PG[rec5] §PDFCLOSE file="sample_invoice.pdf" unsaved=true
+§FACTS dialog confirm: Close without saving? Your edits are kept only in a download.
+  PG[rec5] §PDFPW-CANCEL open=none bytesKept=no via=file
+§FACTS §FILM_TOP still=r5_start cutThrough=0 ok=true
+§FACTS §FILM_WIN still=r5_start ok=true tries=1 {"ok":true,"what":"the x: back to the start panel","panel":{"open":false,"drop":true,"a":[662,389,203,46],"b":[875,389,203,46],"ta":"Try a sample report","tb":"Try a sample invoice"},"pictureStdev":0.081,"clip":[0,0,1500,419]}
+§FACTS shot r5_start the x: back to the start panel
+  PG[rec5] §PDFED-LAYOUT pages=1 observedAgainst=window
+  PG[rec5] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=5 releases=3 heapMB=31
+  PG[rec5] §PDFED-FIRST page=1 drawn=true ms=221 pages=1 canvasesAlive=1
+  PG[rec5] §PDFHIST-OPEN state=none entries=0 continued=false
+  PG[rec5] §PDFHIST-STATE entries=0 verified=nothing-to-verify carried=none restarted=false text="No history yet. Your first change, or Show grid, starts one; it is kept inside the PDF and the .xlsx you download."
+  PG[rec5] §SHEET_READER verdict=ADDS_UP ok=true page=1 items=152 lines=27 cols=6 cells=144 blankRows=3 edgeSplits=0 bandsMerged=0 boxesTrimmed=18 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=dot checks=5 ms=6 reason="4 totals agree with their rows"
+  PG[rec5] §EDSHEET-LAYER page=1 runs=185 writableRuns=139 lockedRuns=46 cells=144 cellTargets=133 runTargets=6 locked=46 images=0 reasons={"script-not-supported":46} file=writable forms=0 table=ADDS_UP redBoxes=0 ms=20 heapMB=33
+  PG[rec5] §PDFED-OPEN ok=true file="sample_trial_balance.pdf" bytes=74945 pages=1 chars=1017 outline=0 ms=252
+  PG[rec5] §PDFPW-OPEN protected=false passwordGiven=false file="sample_trial_balance.pdf"
+  PG[rec5] §PDFED-SAMPLE ok=true
+  PG[rec5] §PDFCODES-PAGE page=1 images=0 paths=220 size=1800x1392 found=0 via=jsQR
+  PG[rec5] §PDFCODES pages=1 mightCarry=1 drawn=1 found=0 decoder=jsQR fallbackLoads=1 ms=292 heapMB=25
+  PG[rec5] §PDFCODES-READ file="sample_trial_balance.pdf" codes=0 
+§FACTS report open: §PDFED-OPEN ok=true file="sample_trial_balance.pdf" bytes=74945 pages=1 chars=1017 outline=0 ms=252 | §SHEET_READER verdict=ADDS_UP ok=true page=1 items=152 lines=27 cols=6 cells=144 blankRows=3 edgeSplits=0 bandsMerged=0 boxesTrimmed=18 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=dot checks=5 ms=6 reason="4 totals agree with their rows" | {"D10":"498.09","D28":"40,392.44","F10":"1,018.16","F28":"0.00"}
+§FACTS §FILM_TOP still=r6_open cutThrough=0 ok=true reframed from y=278 to y=262 textRunsAbove=67 textRunsBelow=54
+§FACTS §FILM_INK still=r6_open page=1 drawn=true ink=0.04301 ref=0.04301 picture_ink=0.06036 picture_ref=0.06036 ok=true waitedMs=832
+§FACTS shot r6_open the sample report, as the page opens it: sample_trial_balance.pdf: 1 page clip=320,262,1100,500
+  PG[rec5] §EDSHEET-EDITOR id=cD10 cell=D10 kind=cell windowScrolled=0
+  PG[rec5] §PDF_WRITE-ALIGN cell=D10 align=right decided=true basis=cells numberCells=23 right=23 centre=16 left=16
+  PG[rec5] §PDFWR-HISTORY entries=1 ops=144 genesis=true page=1
+  PG[rec5] §PDFHIST-STATE entries=1 verified=true carried=none restarted=false text="History: 1 entry, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[rec5] §PDF_WRITE ok=true edits=4 applied=4 refused=0 bytesIn=74945 bytesOut=74933 ms=5 xref=table objStreams=0 decodedKB=0.0 cells=D10:"498.09"->"500.09",D28:"40,392.44"->"40,394.44",F10:"1,018.16"->"1,020.16",F28:"0.00"->"2.00"
+  PG[rec5] §PDFED-REOPEN page=1 pagesRead=1 of=1 ms=256
+  PG[rec5] §EDSHEET-UNDO-MEM steps=1 withBytes=1 heldMB=0.07 budgetMB=128.00 dropped=0 heapMB=37
+  PG[rec5] §SHEET_READER verdict=ADDS_UP ok=true page=1 items=152 lines=27 cols=6 cells=144 blankRows=3 edgeSplits=0 bandsMerged=0 boxesTrimmed=18 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=dot checks=5 ms=3 reason="4 totals agree with their rows"
+  PG[rec5] §PDFHIST-STATE entries=2 verified=true carried=none restarted=false text="History: 2 entries, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[rec5] §PDFWR-HISTORY entries=2 ops=4 cell=D10 before=498.09 after=500.09 typedOverFormula=false typedOver=0 actor=you sheet=Report
+  PG[rec5] §SHEET_READER verdict=ADDS_UP ok=true page=1 items=152 lines=27 cols=6 cells=144 blankRows=3 edgeSplits=0 bandsMerged=0 boxesTrimmed=18 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=dot checks=5 ms=2 reason="4 totals agree with their rows"
+  PG[rec5] §EDSHEET-LAYER page=1 runs=185 writableRuns=139 lockedRuns=46 cells=144 cellTargets=133 runTargets=6 locked=46 images=0 reasons={"script-not-supported":46} file=writable forms=0 table=ADDS_UP redBoxes=0 ms=54 heapMB=39
+  PG[rec5] §EDSHEET-FOLLOW cell=D10 followed=[D28,F10,F28] ops=4 ok=true
+  PG[rec5] §EDSHEET-EDIT id=cD10 cell=D10 kind=cell ok=true old="498.09" new="500.09" font=LiberationSans sub=none verdict=ADDS_UP entries=2 bytes=74933 edits=1
+  PG[rec5] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=6 releases=4 heapMB=39
+§FACTS report D10 500.09: §EDSHEET-FOLLOW cell=D10 followed=[D28,F10,F28] ops=4 ok=true | lit ["D28","F10","F28"] | {"D10":"500.09","D28":"40,394.44","F10":"1,020.16","F28":"2.00"}
+§FACTS §FILM_TOP still=r7_follow cutThrough=0 ok=true reframed from y=278 to y=262 textRunsAbove=67 textRunsBelow=54
+§FACTS §FILM_INK still=r7_follow page=1 drawn=true ink=0.04301 ref=0.04301 picture_ink=0.06031 picture_ref=0.06036 ok=true waitedMs=564
+§FACTS §FILM_LIT still=r7_follow lit=3 cells=["D28","F10","F28"] ok=true
+§FACTS shot r7_follow D10 = 500.09: its totals follow: D10 is now 500.09; D28, F10 and F28 followed. Page 1 adds up: 4 totals agree with their rows. Ctrl+Z undoes it. clip=320,262,1100,500
+  PG[rec5] §PDFCLOSE file="sample_trial_balance.pdf" unsaved=true
+§FACTS dialog confirm: Close without saving? Your edits are kept only in a download.
+  PG[rec5] §PDFPW-CANCEL open=none bytesKept=no via=file
+§FACTS §FILM_TOP still=r8_start cutThrough=0 ok=true
+§FACTS §FILM_WIN still=r8_start ok=true tries=1 {"ok":true,"what":"the x: back to the start panel again","panel":{"open":false,"drop":true,"a":[662,389,203,46],"b":[875,389,203,46],"ta":"Try a sample report","tb":"Try a sample invoice"},"pictureStdev":0.082,"clip":[0,0,1500,419]}
+§FACTS shot r8_start the x: back to the start panel again
+§FACTS LIVE_EQ_MAIN end differ=[] at=2026-11-30T05:10:11.855Z equal; unchanged since the start of the recording: true
+§FACTS DERIVED {"f5Start":true,"f5Open":true,"f5Qty":true,"f5Price":true,"f5Undo":true,"f5ReportFollows":true,"f5Close":true,"f5Concept":true,"f5WinStills":true,"f5NoErrors":true,"f5Dollars":215,"f5Cents":25,"f5Dollars2":210,"f5Cents2":0}
+§FACTS FACTS_VERDICT PASS (judged: 14 derived facts)
