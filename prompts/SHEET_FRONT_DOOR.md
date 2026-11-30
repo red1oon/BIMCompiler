@@ -42,7 +42,8 @@ table + process, `AD_ImpFormat`) when a SECOND document kind is asked for; Factu
   off (the lazy PDF files are not precached); password-locked PDFs; marks on page 2+.
 
 ### In flight - NOT merged (session closed 2026-11-30 by the owner: "Close to resume in new session")
-**§48 slice A DONE 2026-11-30 (§48.3 spec, §48.4 result, bim-ootb #3573): a dropped MyInvois XML / JSON / Get Document file drafts. NEXT, in this order** (§48.1):
+**§48 slice A DONE 2026-11-30 (§48.3 spec, §48.4 result, bim-ootb #3573): a dropped MyInvois XML / JSON / Get Document file drafts. THE E-INVOICE LANE MOVED to its own file
+`prompts/EINVOICE_MY.md` ('resume e-invoice', owner 2026-11-30) - it owns (B), (C) and Film 6 below; read it, not this paragraph.** Former order (§48.1):
 (A) ✅; (B) the e-Invoice MALAYSIA PLUGIN writes LHDN's batch-upload Excel for the long-tail DIY loop (seller uploads
 it in the portal themselves; the validated file dropped back; UUID kept; QR stamped on the PDF); (C) §48.2 the SETTINGS panel (the user's own LHDN
 credentials: Mock DEFAULT, LHDN sandbox for the user's own test, Production DISABLED until a real sponsor) + fetch-by-UUID against a local MOCK;
