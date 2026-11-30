@@ -3295,3 +3295,23 @@ answer handled - document, cancelled, not found, outside 31 days, login refused 
 switched on -> FAIL). Both say CONCEPT where they are one.
 Sources: hasil.gov.my LHDNM e-Invoice general FAQs + IRBM e-Invoice Guideline; sdk.myinvois.hasil.gov.my (e-Invoice APIs, Get Document, document types);
 qnemy.freshdesk.com "Download and Manage Supplier e-Invoices in QNE AI Cloud Accounting (Received e-Invoice Feature)".
+
+### 48.1 Owner direction 2026-11-30: an e-Invoice PLUGIN, and the long-tail DIY loop (ideas recorded + order; each slice gets its own spec before code)
+Owner, verbatim: *"Should that be one via an e-Invoice plugin proper? But if random users merely wana place their invoice, submit then retrieve then this
+can be a killer for long tail DIY?"*
+**Plugin (coordinator, by CLAUDE.md AD-LAYER LAW 6: core = trade cycle + accounting; everything else via Ninja / plugins):** MyInvois is a COUNTRY
+compliance module -> an "e-Invoice Malaysia" plugin: C_Invoice -> LHDN's document (UBL 2.1 / JSON per the SDK), submission, retrieval, the validation
+QR stamped on our printed invoice. What stays in the core door: the ONE table of readable formats (§40 / §43 / §48 slice A rows) - a plugin adds its rows
+and its flows, never a second reader. It is also the real-world proof of "Ninja / plugin is the ONE core extension enabler".
+**The long-tail DIY loop - REAL, no API credentials, no intermediary, no sponsor (searched 2026-11-30):** LHDN's free MyInvois portal has a BATCH UPLOAD of
+a pre-defined Excel template (up to 100 documents per file, 25 MB), meant for businesses whose software has no MyInvois integration; portal login is via
+MyTax; portal and API may both be used "as long as there is no duplication". Loop: (1) the seller makes / marks the invoice on the PDF page or in the ERP,
+offline, their own layout; (2) the plugin writes LHDN's batch-upload Excel from it (fields from HASiL's OWN template and guideline - never a third-party
+copy); (3) the seller uploads it in the portal themselves; (4) they download the validated XML / JSON and drop it back: the ERP records the UUID +
+validation link (§48 slice A), and the PDF page can stamp the QR on their PDF. **Value:** free, offline, own layout, books in step - strong for micro
+businesses; **not unique** (Malaysian packages - SQL, AutoCount, QNE and others - submit, usually paid): no novelty claim.
+**API submission / fetch-by-UUID** stays §48 slice B: a concept against a local MOCK; real LHDN calls only with a real sponsor (owner). Open to verify:
+whether a taxpayer's own ERP credentials (the portal's ERP-system profile) could let a browser app call the API directly (CORS, terms) - not assumed.
+**Order:** §48 slice A (dropped portal file drafts) -> the DIY loop's batch-upload Excel (plugin) -> QR stamp on the PDF -> slice B mock.
+Sources: hasil.gov.my MyInvois Portal pages + IRBM e-Invoice Guideline + LHDNM e-Invoice general FAQs; cleartax.com/my MyInvois Portal user guide;
+newpages.asia "E-Invoice - Batch upload (An overview)"; support.qashier.com "How to export an e-invoice Excel file".
