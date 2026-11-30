@@ -3330,3 +3330,57 @@ script in the download that runs on the user's own machine (127.0.0.1 only) and 
 in any log line, download, history entry or the page's storage dump outside its one key; Clear removes it; the sandbox path is judged ONLY against the
 mock standing in for preprod (our tests never hold real credentials) - a real preprod call is the user's own test, said as not witnessed by us.
 Mutants: secret written to a log; production selectable; mock default off; a request leaving 127.0.0.1 in Mock mode.
+
+### 48.3 BUILD SPEC 2026-11-30 - slice A: a MyInvois file dropped on the ERP (spec before code; coordinator = this Sonnet session, no builder agent)
+**Measured first (baseline, `origin/main` 662a2604, LHDN's 52 SDK samples = 26 XML + 26 JSON from sdk.myinvois.hasil.gov.my/sample/):** the ONE reader
+`pdf/invoice_xml.js` reads the 26 XML as UBL but every one stops at BR-25 "no item name" (MyInvois names an item in `cac:Item/cbc:Description`, not `cbc:Name`);
+the 26 JSON are "not XML"; no party carries a tax id (MyInvois puts the TIN in `cac:PartyIdentification/cbc:ID schemeID="TIN"`, not `PartyTaxScheme`); no
+line carries a tax (MyInvois puts it in `cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal`, the rate in `TaxSubtotal/cbc:Percent`); and a bare .xml / .json
+dropped on the ERP is "not marked for the ERP yet" (only PDF and .xlsx are read).
+**The SDK samples are STRUCTURE samples, not sums:** e.g. 1.0-Invoice-Sample has quantity 1 x price 17 = line 1436.50 and every total 1436.50;
+1.1-Invoice-ForeignCurrency has PayableAmount "abc". So the witness can NOT claim "the samples drafted". It claims: every sample READ, XML and JSON of the
+same sample read to the SAME invoice field by field, and judged in the data's own words (most refused by the first failing rule - counted by rule). A draft
+is proved on MADE files (said so): a MyInvois-shaped invoice whose sums hold, in XML and in JSON. **Licence:** the SDK pages say only "Copyright 2024 -
+Lembaga Hasil Dalam Negeri Malaysia" - no licence to redistribute, so the samples are NOT committed: a manifest (URL + sha256) re-downloads them, like
+`pdf/tests/corpus_public_manifest.json`.
+**Rules.**
+(1) ONE reader. `invoice_xml.js` `parse` takes UBL 2.1 XML (as today) AND LHDN's JSON form of the same document (`{"_D": <ns>, "_A", "_B", "Invoice": [ {...} ]}`:
+each element an array of objects, `"_"` the text, other plain keys the attributes - per the SDK's JSON samples) by turning the JSON into the SAME tree the XML
+reader makes, then the SAME `parseUBL`. No second UBL reader.
+(2) What MyInvois puts elsewhere than EN 16931's UBL, read generically (a UBL file of either kind benefits): item name = `Item/Name`, else `Item/Description`;
+line tax = `Item/ClassifiedTaxCategory`, else `InvoiceLine/TaxTotal/TaxSubtotal` (category `TaxCategory/ID`, rate `TaxCategory/Percent` else
+`TaxSubtotal/Percent`); the header breakdown's rate the same way; a party's `PartyIdentification/ID` with `schemeID="TIN"` is a tax id (scheme TIN), with
+`schemeID="BRN"` its legal id; an address without `StreetName` takes its `AddressLine/Line`s (first -> address1, the rest joined -> address2). Nothing
+else is guessed; "NA" ids stay as given (the side rule's normTax already ignores ids under 4 characters).
+(3) MyInvois document types are LHDN's own list (sdk.myinvois.hasil.gov.my/codes/e-invoice-types/): 01 Invoice, 02 Credit Note, 03 Debit Note, 04 Refund
+Note, 11 Self-billed Invoice, 12 Self-billed Credit Note, 13 Self-billed Debit Note, 14 Self-billed Refund Note. The reader marks a UBL invoice whose
+`InvoiceTypeCode` is one of these codes `scheme: 'MyInvois'` (UNTDID 1001's codes are 3 digits except 81 / 83, which are not in this list - no collision).
+Only 01 and 11 are drafted; the others are refused naming LHDN's own name ("This is a MyInvois Credit Note (type 02); the ERP drafts invoices from data,
+not credit notes, debit notes or refund notes.").
+(4) **The SDK's Get Document answer** (sdk.myinvois.hasil.gov.my/einvoicingapi/07-get-document/: `uuid`, `longId`, `status`, `typeName`, `document` = the
+original submitted XML or JSON string) dropped as a .json file: its `document` is read by (1); `uuid`, `longId`, `status` and `dateTimeValidated` are kept
+as `inv.myinvois`. A status other than **Valid** is refused in words ("LHDN's status of this e-invoice is Cancelled; only a Valid e-invoice is drafted.").
+The validation link is built as the SDK says, `{envbaseurl}/{uuid}/share/{longId}` - the file does not say which portal it came from, so the words give the
+production portal's link and say so. A bare UBL file carries no UUID (the portal mints it after submission): the words say "This file does not carry its
+MyInvois UUID; the QR code on its PDF does." Both go into the drop's words and the attachment's text note (§43's channel, no new column).
+(5) **Country:** MyInvois writes ISO 3166 alpha-3 (`MYS`); legacy's Import Invoice matches `I_Invoice.CountryCode` against `C_Country.CountryCode`
+(alpha-2). The books themselves hold `C_Country.ISOCountryCodeAlpha3` (249 of 249 rows in the seed, `MY`/`MYS`), so the overlay turns a 3-letter code into
+the books' 2-letter code BY THE BOOKS before staging; a code the books do not hold is refused in words. Malaysia has no regions in the books (HasRegion N).
+(6) **The tax of a supplier invoice (§42):** MyInvois tax types are LHDN's (codes/tax-types/): 01 Sales Tax, 02 Service Tax, 03 Tourism Tax, 04 High-Value
+Goods Tax, 05 Sales Tax on Low Value Goods, 06 Not Applicable, E Tax exemption. `E` and `06` prefer a books' tax marked exempt (as UNTDID E / O do).
+(7) **The drop:** a dropped file that is not PDF / zip and whose text starts `<` or `{` is read by (1) - only `SheetDoor`, `DoorRoles`, `DoorMarks`,
+`InvoiceXml`, `DoorXml` are loaded (the PDF_LOAD entries, no second literal) - and goes through the SAME `readData` as a PDF's embedded data: the data's own
+arithmetic, the side, the tax, the plan, the runner, the OK dialog, the draft In Progress, the file attached. Something else: refused in words as today.
+**Witness `erp/tests/witness_myinvois.js` (W-MYINVOIS):**
+N1 the 52 samples by the manifest's sha256 (none downloaded -> INCONCLUSIVE, never PASS) · N2 every sample read (0 "not XML") · N3 XML == JSON for each of
+the 26 pairs, field by field (differing fields named; the samples' own differences, e.g. the number "XML-INV12345" vs "JSON-INV12345", are LISTED, not hidden)
+· N4 the type-code table (01 / 11 judged, the rest refused by LHDN's name) · N5 the verdict count by rule over the samples · N6 one reader (no second
+`xmlTree`/UBL parser in pdf/ erp/) · N7 the Get Document wrapper: uuid / longId / status read; Cancelled refused; the link built.
+Browser (fresh ERP per case, the books set like W-XML-DROP: the org's Name / AD_OrgInfo.TaxID made the buyer or seller through the ERP's own save path):
+C1 a MADE MyInvois XML (2 lines, sums hold, MYS, TIN) as a supplier invoice -> drafted, In Progress, nothing posted, attached, new partner country MY, equal
+to the data on every field incl. tax (books get a tax at the data's rate) · C2 the same as JSON -> the same draft · C3 the Get Document wrapper -> drafted,
+words and attachment note carry the UUID and link · C4 wrapper with status Cancelled -> refused, books unchanged · C5 a credit note (02) -> refused by name ·
+C6 an SDK sample dropped -> refused in the data's own words (no draft), books unchanged · C7 a .txt / random bytes -> "not marked" as before.
+Mutants (MI_MUTANTS=1, child runs, each must FAIL the claim it names): MM1 Description not read as the name · MM2 the JSON form not read · MM3 the TIN not
+read (side by tax id fails) · MM4 MyInvois type codes not refused · MM5 the alpha-3 country not turned into the books' alpha-2 · MM6 a Cancelled status
+drafted · MM7 the bare-file route off.
