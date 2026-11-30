@@ -385,7 +385,13 @@ From §8.2 (AGREED) and the open item of §9.3 (the register's Status column sho
    winning; MLookupFactory.getLookup_List). Fix: `resolveFK(db, columnName, value, own)` takes the field's own `{ refId, valId }` (already on every field: ad_parser getFields `referenceId` /
    `referenceValueId`, the AD_Field override applied); when own is a List / Table / Search with a value, or a TableDir, ONLY that reference resolves the label (a value not in the own list shows raw, as legacy -
    never another table's label); without `own`, today's by-name lookup is unchanged (the callers that pass no field). The grid `fmt` passes it. The cache key carries the own reference.
-3. **NOT in E2b** (said): a DisplayLogic hiding the tab for an org outside Malaysia (the country is not in the window context; the tab simply shows no row); the purchase side (Invoice (Vendor)): the
+3. **Found while witnessing L5 (2026-12-01), two GENERIC page defects, fixed in the generic layer (no table named):** (a) a zoom / `?record=` deep link to a record not yet synced (a LOCAL
+   negative id, e.g. -12) quoted the id as text (`erp/idempiere.html _lit`: `/^[0-9]+$/`), `C_Invoice_ID='-12'` matched nothing, the window opened empty - fixed: `-?`. (b) A tab whose WhereClause
+   READS ANOTHER TABLE (a subquery - ours, and any legacy tab of that shape) was read over the BASE only, both in the tab's SELECT and in the check that admits this session's created rows
+   (`AdGridTab.admit`, §GT-ADMIT): a source row not yet synced was invisible to the subquery, so the tab showed "No records". Fixed as §VIEW-TIP already reads a VIEW tab: such a tab's SELECT
+   goes through the ONE tip reader (`_tipDb()` -> `_sqlRows`, which shadows every session-written table it names), and its admit check runs inside `__crud.withTipQuery` (the same shadows).
+   A WhereClause with no subquery reads exactly as before. Logged `§GT-TIPREAD tab= reason=subquery`.
+4. **NOT in E2b** (said): a DisplayLogic hiding the tab for an org outside Malaysia (the country is not in the window context; the tab simply shows no row); the purchase side (Invoice (Vendor)): the
    received e-invoice's UUID / link still live in the drop's attachment note (§48.3) until E4 writes received e-invoices into LHDN_EInvoice; zoom from the tab to the register.
 ### 10.2 Claims (each names its issue; INCONCLUSIVE when nothing judged)
 - **M11 TAB** (W-EINV-MONTH, Node, the real `ad_gridtab.js` over the staged dictionary): the tab row is on window 167, level 1, read-only, no insert; `AdGridTab.open` + `query` with the parent row's
@@ -395,4 +401,4 @@ From §8.2 (AGREED) and the open item of §9.3 (the register's Status column sho
   the seed, plus the plugin's Status field). For each: its own list's first value resolves to the OWN list's name (X of N). Names the defect: the count of those fields whose by-name lookup (no `own`)
   gives a different label or none must be > 0 on this seed (else the witness proves nothing - VACUOUS), and `Status = PR` on LHDN_EInvoice must give "Prepared". Mutant: `own` ignored -> X < N.
 - **L5** (W-EINV-SHELL-LIVE, the REAL page, after L4): the Invoice (Customer) window opened on L4's sale has an "e-Invoice" tab; switching to it (no Save) shows ONE row, CONS-2026-11-11, Status
-  "Prepared"; the register window's grid shows "Prepared", not `PR`; 0 page errors.
+  "Prepared"; the register window's grid shows "Prepared", not `PR`; 0 page errors. The page's rows are NOT synced (local negative ids, the change log only) - the case 3(a)/(b) name.
