@@ -13,13 +13,16 @@
 save by the plugin's after-Complete event handler (individual / the month's consolidated e-invoice), process "Prepare e-Invoices" files a period; rules are data (`erp/einvoice/my/lhdn_rules.json`).
 **E2b ✅ (§10, #3577):** the e-Invoice tab on the Invoice window (dictionary rows, WhereClause link as legacy's Partner Invoices) + three GENERIC page fixes found on the way (list labels by the field's own
 reference - 30 core fields were wrong too; zoom to an unsynced record; a subquery WhereClause read over the tip).
+**E3a ✅ (§11, #3578):** each prepared e-invoice as LHDN's UBL 2.1 XML + JSON (v1.0 unsigned), read back by the ONE reader on every field; the LHDN facts the books lack are the plugin's
+fields on Organization Info / Business Partner / Location / Tax Rate / Product (owner decision §11.1); a missing fact refuses the document and is named with where to type it.
 Also built: the RECEIVING side (SHEET_FRONT_DOOR §48.3, #3573: a dropped MyInvois file drafts a supplier invoice). Film CH 0 EN + MS built (§7, §7.3, §7.4; not pushed).
 **Owner decisions:** §8 the e-invoice flows from the invoice's Complete (legacy event intercept) - AGREED · §9.4 micro-business path = the ERP as a hidden engine ("Complete and file" on the drop
 page), with the guard that keeps every other path open · bigger firms "issue first, reconcile later" = a CANDIDATE (needs the API transport, §9.4).
-**Next, in order:** **E3a** (UBL/JSON writer + byte-size splitting) -> E3b (the portal's batch Excel, §0.6) -> E4 (the answer back; also moves a RECEIVED e-invoice's UUID / link from the drop's note
-into LHDN_EInvoice, §10.1 part 4) -> E5 (QR) -> the micro-business "Complete and file" on the drop page (§9.4) -> E8 guide update -> E9 film Part II. One slice per session; spec section first.
-**Nothing blocked.** Witnesses to re-run first: `erp/tests/witness_einv_shell.js`, `witness_einv_month.js` (EINV_MUTANTS=1), `witness_refresolve_own.js`, `witness_einv_shell_live.js`.
-**Read first:** §0 (LHDN, cited) · §8 + §9 (the filing design and its result) · §9.4 (the decision's guard) · §10.3 (E2b result).
+**Next, in order:** **E3b** (the portal's batch Excel, §0.6, rendered from `lhdn_doc.prepare()`) -> E4 (the answer back; also moves a RECEIVED e-invoice's UUID / link from the drop's note into
+LHDN_EInvoice, §10.1 part 4) -> E5 (QR) -> the micro-business "Complete and file" on the drop page (§9.4; needs a one-time LHDN-facts step, §11.4) -> E8 guide update -> E9 film Part II. One slice per
+session; spec section first.
+**Nothing blocked.** Witnesses to re-run first: `erp/tests/witness_einv_shell.js`, `witness_einv_month.js` (EINV_MUTANTS=1), `witness_refresolve_own.js`, `witness_einv_write.js` (EINV_MUTANTS=1), `witness_einv_shell_live.js`.
+**Read first:** §0 (LHDN, cited) · §8 + §9 (the filing design and its result) · §9.4 (the decision's guard) · §10.3 (E2b result) · §11 (E3a: the document model, the plugin fields, LHDN's codes).
 
 ## §0 What LHDN requires — read from LHDN's OWN documents (2026-11-30)
 Sources (downloaded and read with `pdftotext -layout`, never from third-party summaries; those disagreed with each other and with LHDN):
@@ -488,3 +491,21 @@ their meaning; the writer refuses a document with a missing fact and names it."*
 - **L6** (W-EINV-SHELL-LIVE, the REAL page, added while building - the owner's decision is fields a user SEES): the window Organization, tab Organization Info, shows the plugin's fields by name
   ("LHDN MSIC Code", "LHDN State", ...) in its form, and the Tax Rate window's form shows "LHDN Tax Type"; 0 page errors.
 - Kept green: W-EINV-SHELL, W-EINV-MONTH, W-EINV-SHELL-LIVE, W-MYINVOIS, W-XML-DROP, W-PLUGIN-ID-BANDS, W-PLUGIN-LIFECYCLE.
+### §11.4 E3a RESULT (2026-12-01, bim-ootb #3578, branch feat/einvoice-e3a-writer)
+Built as §11.2, with these differences found while witnessing: (a) LHDN writes `TaxExemptionReason` on a LINE only (all ten 1.0 samples that carry one) - the header TaxSubtotal now carries the type alone
+(W7 caught the first draft); the document model keeps the header exemption for E3b's optional DocumentTotalTax column. (b) LHDN's MSIC sheet has ONE row without a code ("Manufacture of non-metallic
+mineral products n.e.c.") - recorded in `lhdn_codes.json msic.blankInTemplate`, never given a code (1,175 codes). (c) The plugin reads `lhdn_codes.json` (46 KB, precached) when the bundle is LOADED,
+because its four dictionary lists are LHDN's data - so a Start now reads one data file (still no table, no activation). (d) A missing fact is named once however many receipts lack it.
+(e) The month witness's mutant mirror needed the codes file (its children crashed -> 0 of 6 until fixed). (f) The ERP CACHE_VERSION is the manifest tool's (`scripts/bump.js`), not a hand edit: a hand
+bump broke C8 / C10 / C17 and was reverted; the press found no `?v=`-coded file changed.
+Evidence (logs read): `witness_einv_write.js` -> `§EINV-WRITE verdict=PASS judged=37 failed=0`: W1 11 code lists = the template; W2 15 field rows on tabs 170 / 220 / 222 / 174 / 180, physical 0 -> 15 at
+activation, values typed by the books' saves read back, Stop removes the rows and keeps the values; W3 nothing typed -> consolidated refused with exactly 7 facts, individual with exactly 13, each with its
+window / field, nothing written; W4 Joe Block's invoice (8 % service tax + exempt line) round-trips XML and JSON on 86 fields with 0 diffs, totals = C_Invoice / C_InvoiceTax by SQL; W5 receipts
+100002-100004 and 100006-100007 (100005 went to the US org) -> 2 lines "Receipt 100002 - 100004" / "Receipt 100006 - 100007", class 004, General Public / EI00000000010 / NA, totals 371.00 / 400.68 =
+the five C_Invoice = the e-invoice row; W6 XML == JSON; W7 79 and 82 element paths, all inside LHDN's 11 1.0 samples (145 paths), no Signature; W8 101 -> 100 + 1, 300 KB + 1 refused by name, 20 x 300 KB ->
+17 + 3; W9 line tax = C_InvoiceLine.TaxAmt (0.02, 98.77), 17 money values all 2-decimal. `EINV_MUTANTS=1` -> `killed=6 of=6`. `witness_einv_shell_live.js` -> `§EINVL verdict=PASS judged=19 failed=0`
+incl. L6: Organization > Organization Info shows the 8 LHDN fields by name, Tax Rate the 2, 0 page errors. Kept green: W-EINV-MONTH 34/0 + 6/6, W-EINV-SHELL 28/0, W-MYINVOIS 18/0, W-XML-DROP 81/0,
+W-REFRESOLVE-OWN 5/0, plugin id bands 5/0, lifecycle 18/0, sw precache audit 326/326; manifest round-trip 52/53 (C9, identical on origin/main locally).
+**Asked by a peer session the same day (the micro user, §9.4):** the hidden-engine "Complete and file" must offer a one-time "your LHDN facts" step on the drop page (or show prepare()'s refusal list in
+plain words) - a user who never opens the ERP windows would otherwise stop at the refusal. To be specced in that slice; nothing in E3a changes for it.
+**Next = E3b** (the portal's batch Excel, §0.6) rendered from `prepare()`'s doc.
