@@ -23,7 +23,7 @@ LHDN_EInvoice, §10.1 part 4) -> E5 (QR) -> the micro-business "Complete and fil
 session; spec section first.
 **NEW 2026-12-01 (owner, read §12 next): the small-business doorway "e-Invois Mudah" - ERP-less to the user, the same pure core underneath.** §12 is a spec OUTLINE: the next session
 continues its research and writes each slice's spec (D0 + D1 can start now, in parallel with E3b; S1 = the browser-to-LHDN API spike; owner inputs listed in §12.7).
-**2026-12-01 later: research done + specs written (§12.8 research, §12.9 D0, §12.10 D1, §12.11 S1 - S1 step 1 waits for the owner's OK to send two preflights to LHDN's sandbox).** D2-D7 are
+**2026-12-01 later: research done + specs written (§12.8 research, §12.9 D0, §12.10 D1, §12.11 S1 - S1 step 1 DONE: LHDN's sandbox API answers a browser preflight with 404 and no CORS header - a web page cannot call it; the counter scan needs an owner choice, §12.11).** D2-D7 are
 specced when their dependency lands (D2: E3b; D3: E4 + E5; D6: the owner's payment exports).
 **Nothing blocked.** Witnesses to re-run first: `erp/tests/witness_einv_shell.js`, `witness_einv_month.js` (EINV_MUTANTS=1), `witness_refresolve_own.js`, `witness_einv_write.js` (EINV_MUTANTS=1), `witness_einv_shell_live.js`.
 **Read first:** §0 (LHDN, cited) · §8 + §9 (the filing design and its result) · §9.4 (the decision's guard) · §10.3 (E2b result) · §11 (E3a: the document model, the plugin fields, LHDN's codes) · §11.5 (prepare() is pure; the books are one adapter).
@@ -669,3 +669,15 @@ no credentials, no body) to the SANDBOX hosts named by the SDK - the identity to
 the browser, never in a repo or a log.
 **If LHDN does not allow it (owner decides then):** (a) the user's OWN relay - the Kernel ERP's localhost server or a tiny local helper the user runs, so no middleman exists; (b) no counter scan, the
 buyer's details typed once and kept; (c) the non-LHDN "Kad e-Invois" QR (§12.4 (3)). The result goes in this section with the headers as evidence.
+**S1 step 1 RESULT (2026-12-01T00:39Z; owner's OK: "Yes, send the two (Recommended)").** Hosts from the SDK FAQ "What are the environment URLs?": SANDBOX System API = Identity Service =
+`preprod-api.myinvois.hasil.gov.my`; token `POST /connect/token` (SDK "Login as Taxpayer System"); `GET /api/v1.0/taxpayers/qrcodeinfo/{qrCodeText}` (SDK 11-qr-code). Exactly two preflights sent
+(`OPTIONS`, `Origin: http://localhost:8399`, no credentials, no body), headers verbatim:
+- `OPTIONS /connect/token` (Request-Method POST, Request-Headers content-type) -> **HTTP/2 404**, content-type application/json, x-frame-options deny, strict-transport-security, x-content-type-options nosniff,
+  content-security-policy script-src 'self' - **no `Access-Control-Allow-*` header**.
+- `OPTIONS /api/v1.0/taxpayers/qrcodeinfo/x` (Request-Method GET, Request-Headers authorization) -> **HTTP/2 404**, the same headers + `client-id: unknown` - **no `Access-Control-Allow-*` header**.
+**Reading (said exactly, no more):** a browser refuses a preflighted call whose preflight is not 2xx with an allowing origin, so a web page CANNOT call `qrcodeinfo` (it needs an Authorization header ->
+always preflighted) - from this origin, and with no ACAO returned at all, from none that we can know of. The token POST as form data needs no preflight, but its answer is unreadable to a page without
+ACAO on the real response; that was NOT tested (it needs credentials - step 2 - and is moot while qrcodeinfo is refused). Step 2 is therefore not run.
+**Consequence for the counter scan (§12.4): the doorway alone cannot do it.** Open for the owner (§12.11 options): (a) the user's OWN relay (the Kernel ERP's localhost server, or a small local helper
+the user runs - not a middleman); (b) the buyer's details typed once and kept on the device; (c) the non-LHDN "Kad e-Invois" QR. Recommended: (b) first (no new moving part), (a) when the user already
+runs the ERP. D0-D2 do not depend on it.
