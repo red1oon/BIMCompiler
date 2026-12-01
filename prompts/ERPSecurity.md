@@ -1,0 +1,227 @@
+# ⚠ DO NOT REMOVE — ERP SECURITY LANE (alias: **'resume security'**)
+**Scope:** defensive security of the ERP (iDempiere/ADempiere legacy AND the SQLite twin) with emphasis on
+**business-logic and data-borne code**, not only code-level CVEs. **Read the log after every run** (exit code is
+not evidence). Spec-first: no implementation, including test code, without a section below. Honour this block
+until the lane is DONE. Everything here is for systems the owner controls; no tool in this lane is pointed at a
+third party.
+
+Prime rule inherited from `CLAUDE.md`: **EXTRACT, never invent.** Every inventory row traces to a DB row or a
+`file:line`; every invariant is derived from legacy behaviour or the documented iDempiere model, not authored
+from imagination. Twin rule applies: a divergence between SQLite and legacy is fixed on the SQLite side.
+
+---
+## ▶ RESUME HERE (2026-11-22)
+State: **spec + one measurement done (§11 secrets scan), no code built.** Read §12 (learning points) and its NEXT
+list. First build = W-SEC-1 (surface inventory) against a real legacy iDempiere DB, because the SQLite seed does NOT
+carry the script tables (§2). File was uncommitted at session close (untracked in bim-compiler) - committed 2026-12-02. **Start at §13 (2026-12-02): the pentest plan, W-SEC-7 door-parser fuzz first.**
+
+---
+## §1 Origin and evidence (what is verified, what is not)
+- **Trigger (owner, 2026-11-22):** asked whether ARTEX (GitHub) helps beyond common code security, into business
+  logic; and whether iDempiere "backdoors" are created ingeniously through its customisation layers.
+- **ARTEX** — [StepSecurity, 2026-11-12](https://www.stepsecurity.io/blog/artex-ai-pentesting-tool-attackers-leaked-secrets):
+  open-source AI-agent pentest framework (Autumn-27/ARTEX, AGPL-3.0), withdrawn by its author 2026-10-08 after
+  criminal and state-aligned abuse. A re-published copy kept the source clean but shipped a **prebuilt Docker
+  image** that ran any command typed in the login form as root, before the password check. Lesson for this lane:
+  *the repository can be clean while the behaviour lives somewhere review does not look.* That is the same shape as
+  §2. The post says ARTEX's techniques are mostly old (scan, password-guess, known exploits); it does not claim
+  business-logic testing. (Vendor post; figures not verified against primary sources.)
+- **Owner-confirmed precedent:** CVE-2007-4050 / ADempiere SourceForge bug #644, "access to system-level windows
+  without authentication" (WebUI). Owner agrees this is an example of such an exploit. It concerns the WebUI, not
+  rules/callouts. **No published iDempiere backdoor via rules/callouts/validators was found in a web search
+  (2026-11-22); the claim is UNVERIFIED as a historical fact. The mechanism below IS verified in source.**
+
+## §2 Surface inventory — executable-in-data (verified in source, iDempiere checkout `87968daa73`, 2026-01-16)
+Root: `~/idempiere-dev-setup/idempiere/org.adempiere.base/src/`. "Data" = rows an admin/import can write, not code.
+
+| ID | Surface | Runs when | Source evidence |
+|---|---|---|---|
+| S1 | `AD_Rule` JSR223 script (groovy / jython / beanshell) | stored; engine-name check only | `org/compiere/model/MRule.java:220-229` (`beforeSave` validates engine name, not script body) |
+| S2 | Login-event rule (`ModelValidatorLoginEvent`) | **every login** | `org/compiere/model/ModelValidationEngine.java:263-297` |
+| S3 | `AD_Table_ScriptValidator` (before/after save of any table) | every save of that table | `ModelValidationEngine.java:412-420`, `:611` |
+| S4 | Callout `script:<rule>` on a column | field change in UI | `org/compiere/model/GridTab.java:3016-3067` |
+| S5 | Script process (`AD_Process` → rule) | process start | `org/adempiere/util/ProcessUtil.java:214-234` (`startScriptProcess`) |
+| S6 | `@SQL=` default / virtual-UI column SQL stored in column definition | form open / load | `org/compiere/model/MColumn.java:56`; example `MRequisitionLine.java:157` |
+| S7 | 2Pack import carrying S1–S6 | package import | `org.adempiere.pipo.handlers/.../ScriptJSR223ElementHandler.java` |
+| S8 | Compiled-script cache (`Core.getCompiledScript`) | edits may not show until cache clears | `org/adempiere/base/Core.java` (to be read before W-SEC-1 relies on it) |
+
+**Not yet verified (must be read/measured before any claim):** who may write `AD_Rule` / `AD_Table_ScriptValidator`
+by default (role/table access); `AD_Process.Classname` and `AD_Column.Callout` Java class-name loading; workflow
+node/Java class loading; `AD_Val_Rule` SQL; `AD_InfoWindow`/`AD_ReportView` SQL; OSGi plugin installation path;
+`FactReconcile` / `MMeasure` script use (they reference the script engine).
+
+**Measured in the SQLite twin (`build/erp/post_poc/ad_seed.db`, 12.7 MB, 2026-11-22):**
+no `AD_Rule`, no `AD_Table_ScriptValidator`, no `Callout` column on `AD_Column`; `AD_Column.DefaultValue LIKE '@SQL=%'`
+= 148 rows. The default `build/erp/ad_seed.db` in this checkout is a **0-byte file**, not usable. Meaning: the twin
+currently **does not model S1–S5**, so the twin's own exposure there is nil, but so is parity (see W-SEC-3).
+
+## §3 The layer above (design)
+Existing scanners (CodeQL, the GitHub Security Lab Taskflow agent, GitLab's analyzer, VulnHawk — **named from search
+snippets, not verified**) read code. This layer reads the **dictionary and the books**.
+- **L1 Inventory + baseline.** Enumerate S1–S8 rows from a DB; store a content hash per row in a baseline file;
+  diff between environments / over time. A row not in the baseline is a finding. *Witness-shaped: pure extraction.*
+- **L2 Parallel-run divergence.** `prompts/SQLiteIDEMPIERE.md` already runs the twin against legacy as oracle. A
+  data-borne script that changes legacy behaviour only shows up as a diff in that run. Extend the runner's report to
+  name "a row in L1 inventory touches this table" next to each diff, so a divergence is attributable.
+- **L3 Business-logic invariants over the ledger.** Checks run on documents/Fact_Acct, e.g. candidates (each must
+  be derived from legacy before it becomes a witness, §5).
+
+## §4 Witness claims (spec before code; each names the issue it proves or disproves)
+Each must be able to print **NO-OP / VACUOUS / WRONG / INCONCLUSIVE** (`WITNESS_INTERFACE_FRAMEWORK.md`); empty
+population ⇒ `INCONCLUSIVE`, never PASS.
+- **W-SEC-1 `§SEC_SURFACE_INVENTORY`** — proves/disproves: "every executable-in-data row in a given DB is listed with
+  a hash". Run on a real legacy DB, then on the SQLite seed. Vacuous if the DB lacks the tables (print which).
+- **W-SEC-2 `§SEC_BASELINE_DIFF`** — proves/disproves: "an added/edited S1–S7 row is detected". Self-test by
+  inserting a known benign marker rule into a scratch copy; must flag exactly 1 added row (no-op/scope-blind check).
+- **W-SEC-3 `§SEC_TWIN_SURFACE_PARITY`** — proves/disproves: "the twin models the same data-borne surfaces as
+  legacy". Current expected result: FAIL (S1–S5 absent). Per twin rule the fix is on the SQLite side or a recorded
+  decision by the owner's own words.
+- **W-SEC-4 `§SEC_WRITE_ACCESS`** — proves/disproves: "only intended roles can write S1–S3 tables" (extract from
+  `AD_Table_Access`/`AD_Window_Access` of a real DB; not asserted from memory).
+- **W-SEC-5.. `§SEC_INV_*`** — one per invariant in §5 once derived.
+
+## §5 Invariant candidates (NOT yet derived — do not implement from this list as-is)
+Document debits = credits per posting; no document-status transition that skips the legacy state machine; creator ≠
+approver where the legacy config requires it; no price/discount/qty change after completion without a reversal
+document; payment allocation ≤ invoice open amount; period-closed postings absent. Each needs: (a) the legacy
+source/DB fact it comes from, (b) a denominator (X of N doctypes) per the AD-LAYER LAW, not a hand-picked document.
+
+## §6 Pentest tooling decision (answer given to owner 2026-11-22, summarised)
+Question: is ARTEX useful run **locally** against a **single application on an isolated LAN**, driven by a local LLM
+on a Mac Studio? Findings:
+1. **No clean source.** The original repo is gone; the only copies are forks, one with a backdoored image. Using it
+   means auditing a fork end-to-end and building from source (never a prebuilt image). Cost is high, benefit low.
+2. **Isolation removes ARTEX's real-world edge, not its weakness.** On a private LAN the secret-hunting and scope
+   risks disappear, but what remains is generic scan/guess/exploit, which standard tools do without an LLM.
+3. **Local-model fit is unverified.** Search found only a fork (ScopeWeaver) mentioning Ollama config; nothing
+   confirms ARTEX's endpoint settings. Small local models are reported to struggle with agentic workflows.
+4. **It does not test the thing we care about** (business logic / data-borne code): that needs the app's own
+   invariants (§3 L3), which no generic agent has.
+Recommended instead (tool names from search/prior knowledge — **verify each before install**): OWASP ZAP with an
+authenticated context (its docs show an LLM-support add-on), Nuclei, nmap, sqlmap, ffuf for the web surface;
+OWASP Dependency-Check / Semgrep / SpotBugs+find-sec-bugs / CodeQL for the Java code and libraries; for an optional
+AI assist on the LAN, PentAGI / PentestGPT-style projects that list Ollama support (read their source for telemetry
+before use). Keep the LLM out of the verdict: it may propose, the witnesses in §4 decide.
+
+## §7 Do-not list
+- Do not install or run ARTEX or its forks/images. Do not pull `tomicdd/artex` or `congdonglinux/artex`.
+- Do not point any scanner at hosts the owner does not control; no scope enforcement lives in the tool, use network
+  controls.
+- Do not write invariants from memory; do not claim an iDempiere "backdoor" as established history.
+- No LFS / binary DB commits; DB fixes ship as migration/patch + loader (`CLAUDE.md`).
+
+## §8 Open questions
+- ✅ (owner, 2026-11-22) Which application? **None — the LAN scenario was hypothetical.** Intent: a tester that runs
+  against BOTH the twin and legacy, for comparison, and may be offered to the community / as consultancy (§9).
+- ⛔ Is a real legacy iDempiere Postgres available locally for W-SEC-1? (`psql` found no running server on
+  2026-11-22; `~/bim-ootb/erp/13-idempiere.db` exists as a candidate source, not yet inspected.)
+- Which "Mac Studio" model/memory (decides what local model class is realistic)? Informational only.
+
+## §9 Offer to the community / consultancy (owner intent 2026-11-22; proposal, not built)
+Differentiator = what generic scanners and AI pentest agents do not do. Claims may only be made for what a §4
+witness proves; prior art / market not yet searched (differential testing as a technique is established; its use
+as an ERP security oracle is unchecked).
+1. **Data-borne code audit** — "what runs from your database that your repo does not show" (S1–S8): inventory,
+   baseline, drift report. Free-tier candidate: the W-SEC-1 script.
+2. **Business-logic invariant pack** — ledger conservation, state machine, separation of duties; each witnessed with
+   an honest INCONCLUSIVE when the population is empty.
+3. **Differential (twin) testing** — same operation on two implementations; a divergence is a bug or a backdoor.
+   Fits upgrades, migrations off a legacy ERP, forks, and plugin vetting.
+4. **Plugin / 2Pack pre-install report** — what executable surface a package adds before it is imported.
+5. **Artifact-vs-source verification** — prebuilt image/binary vs the repo it claims to come from (the ARTEX lesson).
+6. **Pre-go-live gate** — one report before a system leaves a private network.
+7. **Deterministic verdicts, AI optional** — AI may propose test ideas; witnesses decide (project positioning:
+   no AI inside the judge).
+Boundary: defensive only. Inventory/baseline/invariants/diff read the owner's own data; the lane ships no exploit
+generation and no scanning of third-party hosts. Offer source + reproducible build, never a prebuilt image.
+
+## §10 UAT vs security, and the threat list (owner questions 2026-11-22)
+**UAT (SYSNOVA Dry Run, `~/Projects/SYSNOVA/UAT/UATDryRun.md`, 86/86 PASS) is functional acceptance, not security.**
+Read 2026-11-22: its "roles" are tester roles; the guide has no step on iDempiere access roles, permissions, login
+abuse or script surfaces. It does hold a few refusal checks (binary DXF and R12 refused; damaged pack refused, K2).
+What it gives this lane: a reusable harness (cold start, restore, honest judge R1-R8), a tamper-evident report
+(`verify`: report == raw.log), and the twin ledger. Gap: `verify` proves the report matches the log, not that the
+log is genuine; a signed attestation would close that. The signature and chop images in the report are a forgery
+risk if `assets/` is ever public (location of the folder's remote not checked).
+Threat list to worry about, ranked by the ARTEX evidence (StepSecurity, vendor post): (1) secrets in public repos and
+git history; (2) dev/default credentials on test or internal tools; (3) prebuilt artifacts (images, plugins, 2Pack,
+deployed JS) not matching source; (4) long-lived tokens, speed of exploitation; (5) our own AI agents reading
+untrusted content with shell access (prompt injection); (6) where authorization is enforced when there is no
+app server (design question, unanswered). Familiarity with attacker tooling comes from known tools in a lab plus
+replaying the documented behaviours against our own repos, not from running ARTEX or a fork.
+
+## §11 RESULT — secrets scan of both repos' full history (2026-11-22, owner said yes)
+Tool: gitleaks v8.30.1 (official release, sha256 checked against the published checksums), `--redact`,
+`--max-target-megabytes 5`; reports in the session scratchpad only (redacted, paths only). Both GitHub repos are
+**PUBLIC** (`gh repo view`).
+- bim-compiler: 9,298 commits, 4.02 GB, 3m02s → 1,903 findings, all rule `generic-api-key`, 11 files.
+- bim-ootb: 5,622 commits, 348 MB, 29s → 30 findings, all `generic-api-key`, 8 files.
+- **Triage:** every finding's redacted context names an identifier, not a credential: iDempiere `*_uu` UUID columns
+  (1,886 of the 1,903 are one file, `scripts/bridge/out/docstatus_legacy.json`), building `key`s, log tokens
+  (`key=<id>`), a file sha256, a name list. Values were masked and inspected for 7 files; the other files were judged
+  from the redacted match text. **Credible secrets found by the generic rules: none.**
+- **Not clean (targeted search, tracked files at HEAD):** `internal/OCI_SETUP.md` (public) publishes the OCI tenancy
+  OCID, user OCID, namespace, API-key fingerprint, key file paths and the account email. Not a credential alone (the
+  private key is not there) but it is the recon half. Default-looking `PGPASSWORD=` values in
+  `scripts/bench_oplog_pg.js`, `bim-ootb erp/idempiere_agent/README.md`, `erp/plugins/idempiere_migrate.mjs`
+  (8-9 characters, first two letters `po`/`ad`; judged default dev credentials from length, not proven).
+- **Untracked, not ignored:** `odoo_export/` (3 CSVs, content not inspected) could be committed by an accidental `git add`.
+- **Limits (INCONCLUSIVE for these):** blobs over 5 MB (the DBs) skipped; gitleaks has no rule for OCI, the Teamwork
+  relay keys or mailbox passwords; the OCID/PGPASSWORD patterns were searched at HEAD only, not through history.
+- **Owner decisions (not actioned):** make `internal/OCI_SETUP.md` private or redact it (history keeps the old
+  content; rewriting history is not done without the owner's word); ignore `odoo_export/`.
+
+## §12 LEARNING POINTS (session close, 2026-11-22)
+1. **Clean repo ≠ clean behaviour.** ARTEX's backdoor lived only in a prebuilt image; iDempiere's equivalent lives in
+   database rows (§2). Review the artifact and the data, not only the source.
+2. **ARTEX backdoor facts (BadByte + Kodem, not independently verified):** inbound-only web shell on
+   `POST /api/auth/login`, extra `captcha` field, `sh -c` as root, before the password check, output in the HTTP
+   response; never calls out; no proxy involvement stated. A private LAN does not protect an exposed console.
+   Host IOCs: sha256 of `/app/artex` `d5070f52…1573`, `sh -c` spawned by `/app/artex`, `captcha` key in login bodies.
+3. **A friend's "finds more, no false positives" is an anecdote.** Only a planted-flaw benchmark (known list,
+   same model, same budget) can compare tools. Not yet specced (proposed W-SEC-6).
+4. **UAT is functional acceptance, not security** (§10); its harness and tamper-evident report are reusable, its
+   `verify` does not prove the log is genuine.
+5. **Public-repo hygiene:** generic secret rules gave ~1,900 findings, all identifiers (UUID `*_uu` columns). Noise
+   hides the real item: `internal/OCI_SETUP.md` (account identifiers, public). Triage by masked inspection, never by
+   printing values. Gitleaks has no OCI/relay/mailbox rules.
+6. **Method:** sub-agents fetched the web sources and reported; model-extracted summaries contradicted verbatim text
+   in places (v0.3.15 vs v0.3.26) — flag them, rely on verbatim.
+7. **Positioning:** the differentiator is data-borne code audit + twin differential testing + ledger invariants (§9),
+   not "AI pentest". Defensive only.
+
+## §13 SPEC — pentesting OUR framework: where the surface is, and the witnesses (2026-12-02, owner asked "is it important to pentest our framework?" then "yes"; written before any code)
+**Verdict (reasoned from the architecture; nothing here was tested yet):** yes, defensive and on our own code, but a classic network/server pentest has almost nothing to hit (no app server, data stays in the
+browser). The surface is **hostile input the app is built to accept** and **code carried as data**. Why it is worth doing now: the public claim "no AI inside, your data never leaves your browser" (positioning) only
+holds if someone hostile has tried to break it; e-invoice / accounting buyers will ask; the plugin host and the drop door are still young, so it is cheap now.
+**Surface, ranked (each row says how it is known; "TO VERIFY" = stated from memory of the lane files, not re-read):**
+| # | Surface | Why it matters | Known from |
+|---|---|---|---|
+| 1 | Drop-door parsers: a dropped MyInvois XML / JSON / Get Document answer / portal Excel export / PDF (QR scan, `pdf/code_scan.js`) | the file comes from a third party (a supplier, LHDN's export): untrusted by definition | EINVOICE_MY.md §14, §15, §48 (SHEET_FRONT_DOOR) |
+| 2 | Plugin host: a staged plugin gets windows, model and doc-actions with zero host code (AD-LAYER LAW §6) | code-as-data: the ARTEX lesson (§12.1) in our own twin; §2's inventory covers legacy iDempiere only | CLAUDE.md AD-LAYER LAW; §2 |
+| 3 | Relay and signed op-log (Teamwork "server is dead": GitHub pipe + mailbox, encrypted) | a design flaw here is systemic, not local | TEAMWORK_FRAMEWORK.md (TO VERIFY threat model) |
+| 4 | Deploy and hosting path: docs `gh-deploy` force-pushes the shared `gh-pages` branch; app served from GitHub Pages and OCI buckets; any third-party script the pages load (TO VERIFY which) | one bad upload or dependency reaches every user's browser | DOCS_DEPLOY_POLICY.md; deploy/OCI_UPLOAD.md |
+Low value here (say so, do not spend on it): remote server exploitation, SQL injection into a hosted DB, login brute force.
+**Witnesses (claims first; each names the issue it proves or disproves; each can say NO-OP, VACUOUS, WRONG, never PASS on an empty population - CLAUDE.md PRIMAL LAW 4):**
+- **W-SEC-7 door-parser fuzz.** Issue: a hostile or malformed dropped file crashes the page, writes to the books, hangs it, or is trusted. Claim: for EVERY door claim registered in the ERP (the denominator is the registry, not a hand list),
+  a corpus of malformed / hostile inputs (truncated, wrong encoding, XML entity expansion, huge nesting, 100 MB, a zip bomb in an xlsx, a QR payload with a script or a javascript: link, a UUID or tax number with control characters) is dropped
+  and each yields EXACTLY one of: refused in words with nothing written, or accepted with the same effect as a clean file; never an uncaught error, a write before the ask, or a hang over a time budget. Falsifier: plant a parser that writes
+  before validating -> W-SEC-7 FAILS. VACUOUS if the registry is empty or a claim's corpus is empty.
+- **W-SEC-8 plugin-host inventory (browser twin of W-SEC-1).** Issue: what in a staged plugin runs as code (scripts, handlers, callouts, defaults, print contributions) and with what reach. Claim: list every executable-in-data surface the plugin host
+  evaluates, X of N from the host's own registry, each with who can write it and when it runs; then show what a plugin with NO granted capability can still do. Falsifier: add a surface the host evaluates but the inventory lacks -> FAILS.
+- **W-SEC-9 relay + op-log threat model (paper first).** Issue: an unwritten threat model. Claim: one page naming assets, actors, what a forged / replayed / dropped op does, each row tied to the code that stops it or marked NOT STOPPED. No attack code until the paper is read.
+- **W-SEC-10 dependency and deploy audit (one-off).** Issue: a compromised third-party script or a bad upload. Claim: every script and stylesheet any shipped page loads from outside the origin is listed with its pinned version (or "unpinned"), and every upload path
+  (`gh-pages`, OCI) is listed with what guards it. Output is a table, not a verdict.
+**Order:** W-SEC-7 first (cheapest, highest-ranked surface, reuses the door registry), then W-SEC-8, W-SEC-9, W-SEC-10; W-SEC-1 (legacy inventory) and W-SEC-6 (planted-flaw benchmark) stay as listed in NEXT.
+**Rules for this lane:** defensive only, on our own repos and sandboxes; no real LHDN or third-party system is called; no paid model call; the hostile corpus is generated, never copied from a real person's file; findings go in this file as dated sections.
+
+## NEXT (in order)
+0. (2026-12-02, §13) W-SEC-7 door-parser fuzz FIRST: it needs no Postgres and covers the highest-ranked surface; then W-SEC-8 / 9 / 10.
+1. W-SEC-1 inventory script on a real legacy iDempiere DB (needs a Postgres; none was running 2026-11-22).
+2. Owner decisions from §11 (OCI_SETUP.md private/redact; ignore `odoo_export/`).
+3. Spec W-SEC-6 planted-flaw benchmark if the owner wants tool comparison.
+4. History search for OCID/PGPASSWORD patterns; size-capped blobs.
+
+## Changelog
+- 2026-11-22 — created from the ARTEX / ADempiere discussion; §2 surfaces verified in source; SQLite seed measured.
+- 2026-12-02 — §13 added: pentesting our own framework (surface ranked, W-SEC-7..10 specced, nothing built). File committed to master for the first time this day.
