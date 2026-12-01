@@ -18,15 +18,18 @@ fields on Organization Info / Business Partner / Location / Tax Rate / Product (
 Also built: the RECEIVING side (SHEET_FRONT_DOOR §48.3, #3573: a dropped MyInvois file drafts a supplier invoice). Film CH 0 EN + MS built (§7, §7.3, §7.4; not pushed).
 **Owner decisions:** §8 the e-invoice flows from the invoice's Complete (legacy event intercept) - AGREED · §9.4 micro-business path = the ERP as a hidden engine ("Complete and file" on the drop
 page), with the guard that keeps every other path open · bigger firms "issue first, reconcile later" = a CANDIDATE (needs the API transport, §9.4).
-**Next, in order:** **E3b** (the portal's batch Excel, §0.6, rendered from `lhdn_doc.prepare()`'s doc - pure, like the UBL writer, so the PDF page can reuse it too) -> E4 (the answer back; also moves a RECEIVED e-invoice's UUID / link from the drop's note into
+**E3b ✅ (§13, #3581): "Make e-Invoice batch file"** - a period's Prepared e-invoices -> LHDN's batch upload Excel (pure writer, no SheetJS, 11 sheets as LHDN's template) handed over as a real
+download, each filed e-invoice Status Filed + BatchFile; a missing fact leaves that one out and names it; a month not over is held back; a late sale gets CONS-…-2. Live L7 proves it on the real page. §12's D2 (needs E3b) can now be specced.
+**OWNER INPUT (§13.5): upload one generated file to the PREPROD MyInvois Portal with your own login** - the only check of LHDN's acceptance we cannot run.
+**Next, in order:** E4 (the answer back; also moves a RECEIVED e-invoice's UUID / link from the drop's note into
 LHDN_EInvoice, §10.1 part 4) -> E5 (QR) -> the micro-business "Complete and file" on the drop page (§9.4; needs a one-time LHDN-facts step, §11.4) -> E8 guide update -> E9 film Part II. One slice per
 session; spec section first.
 **NEW 2026-12-01 (owner, read §12 next): the small-business doorway "e-Invois Mudah" - ERP-less to the user, the same pure core underneath.** §12 is a spec OUTLINE: the next session
 continues its research and writes each slice's spec (D0 + D1 can start now, in parallel with E3b; S1 = the browser-to-LHDN API spike; owner inputs listed in §12.7).
 **2026-12-01 later: research done + specs written (§12.8 research, §12.9 D0, §12.10 D1, §12.11 S1 - S1 step 1 DONE: LHDN's sandbox API answers a browser preflight with 404 and no CORS header - a web page cannot call it; the counter scan needs an owner choice, §12.11).** D2-D7 are
 specced when their dependency lands (D2: E3b; D3: E4 + E5; D6: the owner's payment exports).
-**Nothing blocked.** Witnesses to re-run first: `erp/tests/witness_einv_shell.js`, `witness_einv_month.js` (EINV_MUTANTS=1), `witness_refresolve_own.js`, `witness_einv_write.js` (EINV_MUTANTS=1), `witness_einv_shell_live.js`.
-**Read first:** §0 (LHDN, cited) · §8 + §9 (the filing design and its result) · §9.4 (the decision's guard) · §10.3 (E2b result) · §11 (E3a: the document model, the plugin fields, LHDN's codes) · §11.5 (prepare() is pure; the books are one adapter).
+**Nothing blocked.** Witnesses to re-run first: `erp/tests/witness_einv_shell.js`, `witness_einv_month.js` (EINV_MUTANTS=1), `witness_refresolve_own.js`, `witness_einv_write.js` (EINV_MUTANTS=1), `witness_einv_batch.js` (EINV_MUTANTS=1), `witness_einv_shell_live.js`.
+**Read first:** §0 (LHDN, cited) · §8 + §9 (the filing design and its result) · §9.4 (the decision's guard) · §10.3 (E2b result) · §11 (E3a: the document model, the plugin fields, LHDN's codes) · §11.5 (prepare() is pure; the books are one adapter) · §13 (E3b: the batch file, §13.3 result, §13.5 what only an upload can tell).
 
 ## §0 What LHDN requires — read from LHDN's OWN documents (2026-11-30)
 Sources (downloaded and read with `pdftotext -layout`, never from third-party summaries; those disagreed with each other and with LHDN):
@@ -681,3 +684,88 @@ ACAO on the real response; that was NOT tested (it needs credentials - step 2 - 
 **Consequence for the counter scan (§12.4): the doorway alone cannot do it.** Open for the owner (§12.11 options): (a) the user's OWN relay (the Kernel ERP's localhost server, or a small local helper
 the user runs - not a middleman); (b) the buyer's details typed once and kept on the device; (c) the non-LHDN "Kad e-Invois" QR. Recommended: (b) first (no new moving part), (a) when the user already
 runs the ERP. D0-D2 do not depend on it.
+
+## §13 E3b SPEC — the portal's batch Excel, rendered from prepare()'s doc (2026-12-01, written before code; Witness W-EINV-BATCH, `erp/tests/witness_einv_batch.js`)
+### 13.0 Facts read first (extract; template = §0.6, sha256 4721bfe4…, re-read this session with the ERP's SheetJS; FAQ = MyInvois Portal FAQ sha256 7e9b1bae…)
+- **Layout:** column A carries the row labels ("Mandatory" / "Length/Type" / "Comments" / "Header" / "Sample only (Do not edit nor delete)"); the data columns start at B; row 4 = the column names, row 5 =
+  LHDN's sample, data from row 6. 21 sheets: 11 visible (Documents ... DocumentCharges), 10 hidden code sheets. FAQ Q30: four mandatory sheets; Q25: ≤ 100 documents and ≤ 25 MB per file; Q24 any file
+  name; Q28 no formatted empty rows; Q29 times in UTC; Q15 **the portal signs** (no taxpayer certificate on the portal route).
+- **Cell types, from LHDN's own sample row:** text columns are text cells formatted `@` (eInvoiceNumber, codes like "01" / "002", TINs); money is a NUMBER cell (Documents totals formatted `0.00000`,
+  line amounts `General`); **IssuanceDateTime is a DATE cell** (serial, format `yyyy-mm-ddThh:mm:ssZ`); PrePaymentDate a date cell `yyyy-mm-dd`; **TaxRate a number cell holding the FRACTION** (0.1,
+  format `0%`, shown "10%").
+- **Per-column rules (row 3, verbatim meaning):** TaxRate empty for type E; TaxAmount 0 for 06, for E "the Amount of Tax exempted"; TaxableAmount 0 / empty for 06, for E "the Amount Exempted";
+  DetailsTaxExemption only for E; PerUnitAmount / BaseUnitMeasure only for a per-unit tax (we write rates only); AddressLine0 may be "NA", then "all other address fields would not be provided except
+  the state"; eInvoiceVersion "an existing and ACTIVE document type version", the sample writes **1.1**; DocumentLineItems.ID unique per document.
+- **Not stated anywhere read:** which State the consolidated buyer carries (the template says State is mandatory; LHDN's own 1.0 consolidated SDK sample leaves CountrySubentityCode, CityName and the
+  country EMPTY); whether the portal limits how old IssuanceDateTime may be at upload (G / S / FAQ say nothing; only the 72 h cancel / reject window after validation, G §2.3.6). Both = §13.5.
+### 13.1 Parts
+1. **Column facts as DATA** `erp/einvoice/my/lhdn_batch_columns.json`, generated by `build_lhdn_codes.mjs` (the same tool, the same sha256 refusal) from the template: per visible sheet in order, per
+   column `{ name (row 4), need (row 1), len (row 2), t (the sample cell's type n / s, null when the sample is empty), z (its number format) }`. Row 3's comments and row 5's sample VALUES are not copied.
+   A column with no sample cell: a number when row 2 says Decimal / Number, else text `@`. **One inference, said:** BillingPeriod.StartDate / EndDate have no sample; they are written as the template's
+   only other 10-character date column is (PrePaymentDate: a date cell, `yyyy-mm-dd`).
+2. **The writer** `erp/einvoice/my/lhdn_batch.mjs` — PURE like `lhdn_ubl.mjs`, **imports nothing** (no SheetJS: 250 KB stays out; the PDF doorway reuses it at its own few KB):
+   `rows(docs, ctx)` -> `{ <sheet>: [[cell ...] ...] }` (the mapping, testable alone) · `xlsx(rows, cols)` -> `Uint8Array` (a minimal OOXML workbook: shared strings, one styles part with the
+   template's formats, a STORED zip with CRC-32 - Excel / LibreOffice / SheetJS read it) · `files(docs, ctx)` -> `{ files: [{ name, bytes, numbers[] }], refused[] }`, ≤ `batchMaxDocs` (100) documents
+   per file and ≤ `batchMaxMB` (25 MB) bytes (measured on the bytes written; a single document over it refused by name), FAQ Q25 in `lhdn_rules.json`.
+   All 11 visible sheets are written (rows 1, 2, 4 = the facts; row 3 = only its column-A label; row 5 = only "Sample only (Do not edit nor delete)" in column A, so the data starts at row 6 as in
+   LHDN's file); the 10 hidden code sheets are NOT written (LHDN's data; the portal validates against its own tables). Nothing is formatted beyond the last data row (Q28).
+3. **The mapping (the doc is the ONE model; the writer decides no fact):** Documents: eInvoiceNumber = number, TypeCode = type, **eInvoiceVersion = `rules.portalDocumentVersion` "1.1"** (src: the
+   template's sample + FAQ Q15 the portal signs; the UBL writer keeps 1.0 unsigned for E7), IssuanceDateTime = issueDate + issueTime (a date cell, UTC), CurrencyCode, supplier / buyer (TIN, Name,
+   IDType, IDNo, SST.No, TTX.No (supplier), Email, MSIC.Code + BusinessActivityDescription (supplier), AddressLine0-2 = address lines 1-3 (a 4th+ line joined into AddressLine2 with ", "), PostalZone,
+   CityName, State, CountryCode, ContactNumber) exactly as prepare() made them (NA, state 17, the consolidated buyer: prepare()'s), TotalExcludingTax = excl, TotalIncludingTax = incl,
+   TotalPayableAmount = payable, **TotalNetAmount = excl** (FAQ Q30 advises it; no document-level discount / charge exists in the model), TotalTaxAmount = tax, FrequencyBilling "Monthly" +
+   BillingPeriod from / to when the doc has a period. DocumentLineItems: ID, Classification, Description, UnitPrice = price, Quantity = qty, UnitOfMeasurement = unit (when LHDN lists it),
+   Subtotal = TotalExcludingTax = subtotal (no line discount in the model), TotalTaxAmount = the line's tax. LineItemsTaxes: one row per line tax: TaxType, **TaxRate = rate / 100** (decimal-string
+   shift, no float; EMPTY for E), TaxAmount, DetailsTaxExemption (E only), TaxableAmount. DocumentTotalTax: one row per header tax type: TotalTaxableAmount, TotalTaxAmount, DetailsTaxExemption (E).
+   Money cells carry the doc's decimal string as the cell value text (no Number on money).
+4. **The process "Make e-Invoice batch file"** (`LHDN_MakeBatchFile`, AD_Process 9547502, params Organization / Date From / Date To, a menu leaf beside "Prepare e-Invoices"; dictionary rows only):
+   the org's Prepared (`PR`) e-invoices whose DateFrom is in the period -> `prepareFromBooks` each -> a refused one is named in the result with its missing facts' labels and ERP places (never in a
+   file) -> `files()` -> each file handed to the user by `processUI.download` (legacy IProcessUI.download, ad_process.js; the ONE way a process hands a file over) -> the filed e-invoices set
+   `Status = FI`, `BatchFile = <file name>` in the process transaction. **A consolidated e-invoice whose month has not ended (DateTo ≥ today, the page's clock) is held back** and named ("its month
+   is not over", S §3.6.2: the month is submitted after it ends). File name `LHDN-eInvoice-<org value>-<from>-<to>-<k>of<n>.xlsx` (Q24: any name). Running it again finds nothing Prepared.
+   The writer modules load at the bundle's activation with the filing step (already lazy, §6); their bytes go in `§EINV-COST`.
+5. **E2 fix found by this slice:** a sale completed AFTER its month's consolidated e-invoice was filed made a second consolidated row with the SAME DocumentNo `CONS-<yyyymm>-<org>` (fileSale looks
+   for an open `PR` row only) -> two documents with one eInvoiceNumber. Fix in `lhdn_file.mjs`: the new row's number gets `-<n+1>` when the month already has n consolidated rows.
+6. **`§` lines:** `§EINV-BATCH org= from= to= prepared= refused= heldBack= files= docs= bytes=` (the process) · `§EINV-BATCH-FILE name= docs= bytes= sheets=` per file · `§EINV-COST` at the end.
+### 13.2 Claims (W-EINV-BATCH, Node: the real model layer + the bundle woken as the page does + the real process engine; the file READ BACK by SheetJS, a reader the writer does not use; each names
+its issue; INCONCLUSIVE when nothing judged)
+- B1 COLUMNS: `lhdn_batch_columns.json` = the template (by sha256; absent -> INCONCLUSIVE): the 11 visible sheets in order; each column's name / need / len / t / z.
+- B2 STRUCTURE: a written file has the 11 sheets in the template's order and no other; row 4 of each = the template's row 4 cell for cell (B..); A5 = "Sample only (Do not edit nor delete)"; data
+  from row 6; no row after the last data row.
+- B3 INDIVIDUAL: W-EINV-WRITE's Joe Block invoice (8 % service tax + exempt line), read back column by column = the doc on every field the mapping names (Documents 1 row, DocumentLineItems 2,
+  LineItemsTaxes 2: rate 0.08 / EMPTY for E + its exemption text, DocumentTotalTax 2 with the E exemption), totals = the books by SQL.
+- B4 CONSOLIDATED: the November month: 2 lines "Receipt a - b", class 004, buyer General Public / EI00000000010 / NA, FrequencyBilling Monthly, BillingPeriod 2026-11-01 .. 2026-11-30.
+- B5 TYPES: every written cell's type = its column's (t from the sample; text codes stay text, "01" not 1); IssuanceDateTime reads back as the doc's UTC date-time to the second; every money cell
+  equals the doc's decimal (BigDecimal compare), none has a float artefact; version 1.1.
+- B6 SPLIT: 101 small documents -> 2 files (100 + 1); eInvoiceNumber unique inside each file; each file ≤ 25 MB; a document alone over 25 MB refused by name.
+- B7 PURE: a bare Node child importing only lhdn_doc + lhdn_batch writes the SAME bytes as the ERP path for the hand-built facts; lhdn_batch.mjs has no import.
+- B8 PROCESS: through the real process engine: an e-invoice with a missing fact is refused and named (not in the file, still PR); the rest -> one file downloaded (`§PROC-DOWNLOAD`), its
+  numbers = the PR rows' numbers, each now FI with BatchFile = the file name; a consolidated month not yet over is held back and named; a second run -> nothing to file, no download.
+- B9 LATE SALE: a November sale completed after November's consolidated e-invoice is FI goes into a NEW consolidated e-invoice numbered `CONS-2026-11-<org>-2`; the filed one is untouched.
+- **Mutants (EINV_MUTANTS=1):** two Documents columns swapped -> B3 · the rate written as a percent (8 not 0.08) -> B3 · the date written as text -> B5 · 101 documents in one file -> B6 · a planted
+  import in lhdn_batch -> B7 · status not set to FI -> B8 · the late sale reuses the filed number -> B9.
+- Kept green: W-EINV-WRITE, W-EINV-MONTH (+ mutants), W-EINV-SHELL, W-EINV-SHELL-LIVE, plugin id bands, lifecycle, sw precache audit.
+### 13.5 Open until a real upload (owner input: one file uploaded to the PREPROD portal with the owner's own login; nothing we can witness from here)
+(a) the portal ACCEPTS the generated file (structure, 1.1, the date cell); (b) the consolidated buyer's State (empty, as LHDN's own SDK sample, vs the template's "mandatory"); (c) any age limit on
+IssuanceDateTime at upload. The witness proves the file equals the template's structure and the document's values - acceptance is LHDN's, and is said so in the process help.
+### §13.3 E3b RESULT (2026-12-01, bim-ootb #3581, branch feat/einvoice-e3b-batch)
+Built as §13.1. `lhdn_batch.mjs` (pure, no import: `rows`, `xlsx`, `files`, `kinds`, `percentToFraction`, `excelSerial`, a STORED zip with CRC-32), `lhdn_batch_columns.json` (11 sheets, written by
+`build_lhdn_codes.mjs readColumns`, same sha256 refusal; `lhdn_codes.json` regenerated byte-identical), rules `portalDocumentVersion` 1.1 / `batchMaxDocs` 100 / `batchMaxMB` 25, the process
+"Make e-Invoice batch file" (AD_Process 9547502, menu leaf 9547003, params 9547521-23), the late-sale number fix in `lhdn_file.mjs`, two precache entries through `erp/modules.json` (gen_manifest).
+Found while witnessing: (a) **a duplicated number refused BOTH copies** (the first draft marked the number bad) - now only the second is left out (B6 "duplicate"); (b) **W-EINV-MONTH's mutant mirror was
+stale again** (0 of 6 children ran: its fixed file list lacked the three files the bundle now loads; the same class as §11.4 (e)) - the mirror now copies the whole `einvoice/` folder; (c) a hand edit of
+`erp/sw.js` fails `gen_manifest --check` - the precache list is generated from `erp/modules.json`; (d) the SW re-`add`s every precached URL when `sw.js` changes, so the changed plugin reaches a
+returning user without a CACHE_VERSION step (`bump.js --changed`: nothing ?v=-coded changed, nothing to bump). Not available here: LibreOffice (could not load even LHDN's own template in this
+sandbox) and openpyxl - the second reader is SheetJS; the package itself checks clean (`python -m zipfile -t`, all 17 parts well-formed XML).
+Evidence (logs read): `witness_einv_batch.js` -> `§EINV-BATCH verdict=PASS judged=41 failed=0`: B1 11 sheets + every column = the template; B2 row 4 = the template cell for cell, A5 only in row 5, data from
+row 6, no trailing row; B3 Joe Block's 100001 = the document on 85 fields, the 8 % rate read back 0.08 ("8%"), the exempt line no rate + its text, totals = C_Invoice; B4 CONS-2026-11-11 on 83 fields, lines
+"Receipt 100002 - 100004" / "Receipt 100006 - 100007" class 004, General Public / EI00000000010 / NA, Monthly, 2026-11-01 .. 2026-11-30; B5 every cell its column's type + format, IssuanceDateTime a date cell
+= 2026-11-25T02:00:00Z, money ≤ 2 decimals, version 1.1; B6 101 -> 100 + 1, unique, ≤ 25 MB, a 25 MB+ document refused by name, a duplicate's second refused; B7 `§EINV-BATCH-PURE child ok=true
+modules=["bigdecimal.js"] bytesSame=true bytes=32025`, no import; B8 run 1 (clock 2026-11-25): one file with 100001 (now FI + BatchFile), 100008 left out and named ("The buyer's registration type ...
+(Business Partner > Business Partner > LHDN ID Type)"), November held back; run 2 (2026-12-01): CONS-2026-11-11 filed; run 4: no file; B9 a late November sale -> CONS-2026-11-11-2, the filed one
+untouched, run 3 files it alone. `EINV_MUTANTS=1` -> `killed=7 of=7`. **Live page** `witness_einv_shell_live.js` -> `§EINVL verdict=PASS judged=23 failed=0` incl. new **L7**: facts saved by the page's
+own save path, the menu leaf opened the generic parameter form, Run gave a REAL browser download `LHDN-eInvoice-HQ-2026-11-01-2026-11-30-1of1.xlsx` (31,148 B; SheetJS: 11 sheets, CONS-2026-11-11, MSIC
+46510, buyer EI00000000010), the row FI with BatchFile = that name, the page said "Filed 1 e-invoice(s) ...", 0 page errors. Kept green: W-EINV-WRITE 42/0 + 7/7, W-EINV-MONTH 34/0 + 6/6, W-EINV-SHELL 28/0,
+W-REFRESOLVE-OWN 5/0, plugin id bands 5/0, lifecycle 18/0, W-MYINVOIS 18/0, sw precache audit 326/326, gen_manifest --check: erp clean (the remaining FAIL lines are modeller/viewer owner gaps, as on main).
+**Still open (§13.5):** a first upload of a generated file to the PREPROD MyInvois Portal with the owner's own login - acceptance, the consolidated buyer's State, any IssuanceDateTime age limit.
+**Next = E4** (the answer back) - or D0 / D1 of §12 (independent of E4).
