@@ -24,13 +24,15 @@ download, each filed e-invoice Status Filed + BatchFile; a missing fact leaves t
 **E4 ✅ (§14, #3583): LHDN's answer back** - the portal's Documents export (en / ms), the batch Upload Result, or a Get Document answer of ours, DROPPED on the ERP, updates the e-invoices
 (Valid / Cancelled / Invalid / rejection requested, UUID, link; the 72 h window from Get Document) through a NEW GENERIC door claim any plugin can use (`ctx.door`, `triggers.door`); a supplier's file still
 drafts as before. Live L8 proves it on the real page.
-**Next, in order:** E4b (received e-invoices into LHDN_EInvoice, §10.1 part 4) -> E5 (QR) -> the micro-business "Complete and file" on the drop page (§9.4; needs a one-time LHDN-facts step, §11.4) -> E8 guide update -> E9 film Part II. One slice per
+**E4b ✅ (§15, #3584): received e-invoices in the register** (owner: "as long it's part of plugin") - a supplier's MyInvois file the door drafts is also RECORDED (direction N, supplier TIN, UUID,
+link, LHDN's status), shown on the purchase invoice's e-Invoice tab, and LHDN's later answers follow it (a supplier's cancellation reaches the books). Generic door notice `filed`. Live L9.
+**Next, in order:** E5 (QR) -> the micro-business "Complete and file" on the drop page (§9.4; needs a one-time LHDN-facts step, §11.4) -> E8 guide update -> E9 film Part II. One slice per
 session; spec section first.
 **NEW 2026-12-01 (owner, read §12 next): the small-business doorway "e-Invois Mudah" - ERP-less to the user, the same pure core underneath.** §12 is a spec OUTLINE: the next session
 continues its research and writes each slice's spec (D0 + D1 can start now, in parallel with E3b; S1 = the browser-to-LHDN API spike; owner inputs listed in §12.7).
 **2026-12-01 later: research done + specs written (§12.8 research, §12.9 D0, §12.10 D1, §12.11 S1 - S1 step 1 DONE: LHDN's sandbox API answers a browser preflight with 404 and no CORS header - a web page cannot call it; the counter scan needs an owner choice, §12.11).** D2-D7 are
 specced when their dependency lands (D2: E3b; D3: E4 + E5; D6: the owner's payment exports).
-**Nothing blocked.** Witnesses to re-run first: `erp/tests/witness_einv_shell.js`, `witness_einv_month.js` (EINV_MUTANTS=1), `witness_refresolve_own.js`, `witness_einv_write.js` (EINV_MUTANTS=1), `witness_einv_batch.js` (EINV_MUTANTS=1), `witness_einv_return.js` (EINV_MUTANTS=1), `witness_einv_shell_live.js`.
+**Nothing blocked.** Witnesses to re-run first: `erp/tests/witness_einv_shell.js`, `witness_einv_month.js` (EINV_MUTANTS=1), `witness_refresolve_own.js`, `witness_einv_write.js` (EINV_MUTANTS=1), `witness_einv_batch.js` (EINV_MUTANTS=1), `witness_einv_return.js` (EINV_MUTANTS=1), `witness_einv_receive.js` (EINV_MUTANTS=1), `witness_einv_shell_live.js`.
 **Read first:** §0 (LHDN, cited) · §8 + §9 (the filing design and its result) · §9.4 (the decision's guard) · §10.3 (E2b result) · §11 (E3a: the document model, the plugin fields, LHDN's codes) · §11.5 (prepare() is pure; the books are one adapter) · §13 (E3b: the batch file, §13.3 result, §13.5 what only an upload can tell) · §14 (E4: the portal's return files read from LHDN's own code, the generic door claim).
 
 ## §0 What LHDN requires — read from LHDN's OWN documents (2026-11-30)
@@ -858,3 +860,66 @@ gone on Stop, the door's claim block names no table and no LHDN word. **Live** `
 `§DOOR-DROP-BARE` (the door read it as before); 0 page errors. Kept green: W-EINV-BATCH 41/0 + 7/7, W-EINV-WRITE 42/0 + 7/7, W-EINV-MONTH 34/0 + 6/6, W-EINV-SHELL 28/0, W-MYINVOIS 18/0, W-DOOR-DROP 72/0,
 plugin lifecycle 18/0, id bands 5/0, W-REFRESOLVE-OWN 5/0, sw precache audit 326/326, gen_manifest --check 0 FAIL.
 **Next:** E4b (received e-invoices into LHDN_EInvoice, §10.1 part 4) or E5 (QR on the printed invoice) - or §12's D0 / D1 / D2.
+
+## §15 E4b SPEC — received e-invoices in the plugin's register (2026-12-01, written before code; Witness W-EINV-RECEIVE, `erp/tests/witness_einv_receive.js`)
+**Owner, 2026-12-01:** *"I thot we can load received invoices before this.. but if you say so, proceed, as long it's part of plugin."* - Receiving already works (SHEET_FRONT_DOOR §48.3, bim-ootb #3573:
+a supplier's MyInvois file dropped on the ERP drafts the purchase invoice; its UUID / link go into the attachment's text note). E4b only adds the PLUGIN side, so a received e-invoice can be followed:
+### 15.0 Facts read first (code)
+- The door (`overlay/door_drop.js one`) knows, right after a draft: the record (`rec.table`, `at.id`, `rec.documentno`), the invoice data (`pdf.data.inv`, its `myinvois { uuid, longId, status,
+  validated }` from a Get Document answer) and a PDF's QR codes (`CUR.codes`: `dec.id 'myinvois'`, `facts { uuid, longId, host, portal }`, `pdf/code_formats.js`). Nothing reaches a plugin.
+- `LHDN_EInvoice` has no direction and no seller TIN; E4's `match` names a supplier's row of an export "received (not recorded)". A supplier may CANCEL within 72 h of validation (G §2.3.6):
+  the buyer learns it from the portal (export / Get Document), and today nothing in the books says so.
+- Purchase invoice window = AD_Window 183 (tabs up to Allocation, SeqNo 90).
+### 15.1 Parts
+1. **GENERIC, the door's second notice: `filed`.** A claimer registered with `PluginDoor` may add `filed(file, record, api) -> Promise<null | { text }>`; after the door has DRAFTED a record from a dropped
+   file (state drafted, record committed, attached), every claimer of that file's kind that has `filed` is told `file = { name, kind, inv (the invoice data, when the draft came from data), codes (the
+   decoded QR codes of a PDF: `[{ id, facts }]`) }`, `record = { table, id, documentno }`, `api` = the same write path; a returned text is appended to the drop's words. A throw is logged
+   (`§DOOR-FILED-ERR`), never undoes the draft. Logged `§DOOR-FILED file= by= said=`. The door names no table and no LHDN word in this block (as §14).
+2. **The register knows direction:** `LHDN_EInvoice` gains `IsSOTrx` (Y issued / N received, legacy's own name for the sales side) and `SellerTIN`. The physical columns are added when absent (an
+   earlier install's tables: `ALTER TABLE ADD COLUMN`, as `ensureFields` does for the plugin's fields on legacy tabs); an issued row has IsSOTrx Y (E2's filing writes it; a row with none = Y).
+   Fields shown on the register and on both e-Invoice tabs.
+3. **Recording** (`einvoice/my/lhdn_return.mjs receivedRow(file, invoiceRow, ctx)`, pure; the plugin's `filed` writes it): only when ALL hold - the drafted record is a `C_Invoice` with IsSOTrx N (a
+   purchase invoice), the data is a MyInvois document (`inv.scheme === 'MyInvois'`) or a PDF's QR is a MyInvois link, and a UUID is known (Get Document or QR). The row: DocumentNo = the supplier's
+   number (`inv.number`, else the drafted invoice's), DocKind = the data's LHDN type code, IsSOTrx N, IsConsolidated N, DateFrom = DateTo = the data's issue date (else the invoice's DateInvoiced),
+   BuyerTIN = the data's buyer TIN, SellerTIN = the data's seller TIN, currency + totals = the drafted C_Invoice's, UUID, LongId, ValidationURL (the QR's own host when it came from a QR - sandbox
+   stays sandbox; else `portalBaseUrl`), Status = LHDN's status from a Get Document answer (VA / CA / IV / FI for Submitted), EMPTY from a QR (a QR does not say valid, `code_formats.js` limits),
+   DateValidated + CancelUntil from a Get Document. Source = AD_Table 318 + the drafted invoice. A UUID already recorded -> no second row (said). A bare UBL file without UUID -> not recorded (said in
+   the drop's words: "not recorded in the e-Invoice register: the file carries no MyInvois UUID").
+4. **E4's answers follow received ones:** `match` looks a supplier's row up by UUID among received rows (`books.received(uuid)`); found -> the same changes as an issued row (a CANCELLED received
+   e-invoice is the case that matters: the words say "Cancelled by the supplier"); not found -> "received (not recorded)" as today. A Get Document answer of an ALREADY-RECORDED received e-invoice is
+   claimed (a status update, never a second purchase draft); an unrecorded one is not claimed (the door drafts it, then `filed` records it).
+5. **The tab:** "e-Invoice" on the purchase invoice window (AD_Window 183, SeqNo 95, TabLevel 1, read-only, the same WhereClause as E2b's tab), dictionary rows only, band 9547004 / fields 9547601+.
+6. **Not in E4b (said):** the files dropped BEFORE E4b (their UUID stays in the attachment note; no back-fill); a received credit / debit note (the door refuses them, §48.3 rule 3).
+### 15.2 Claims (W-EINV-RECEIVE, Node: the real model layer + bundle; a purchase invoice drafted through the books' own saves stands in for the door's draft, the plugin's `filed` called as the
+door calls it; each names its issue; INCONCLUSIVE when nothing judged)
+- V1 GET DOCUMENT: a supplier's Get Document (Valid, validated) filed on a drafted purchase invoice -> ONE LHDN_EInvoice row IsSOTrx N, SellerTIN = the supplier's, BuyerTIN = ours, UUID / LongId /
+  production link, VA, DateValidated / CancelUntil (+72 h, Malaysia time), totals = the drafted C_Invoice by SQL; its source = that invoice.
+- V2 QR: a PDF's MyInvois QR on the SANDBOX host + data without a UUID -> recorded with the sandbox link and NO status.
+- V3 NOT RECORDED: a sales invoice filed, a bare UBL without UUID, a non-MyInvois invoice -> nothing written (and the words for the bare UBL say why).
+- V4 TWICE: the same UUID filed again -> no second row.
+- V5 FOLLOWED: a Documents export whose supplier row (that UUID) says Cancelled -> the received row CA, words "Cancelled by the supplier"; a Get Document of it (Cancelled) is CLAIMED (status update,
+  no second draft); an unrecorded supplier's Get Document is still not claimed (E4 R6 unchanged).
+- V6 UPGRADE: tables made by the E4 shape (no IsSOTrx / SellerTIN) gain the two columns at activation; their rows keep their values; an E2 filing writes IsSOTrx Y.
+- V7 TAB + GENERIC: the purchase window's e-Invoice tab rows (183, SeqNo 95, the WhereClause) staged at Start and gone at Stop; the door's `filed` block names no table and no LHDN word.
+- **Live** (W-EINV-SHELL-LIVE L9): a supplier's Get Document dropped on the real page (books given the purchase price list + 8 % tax through their own saves, as W-MYINVOIS) DRAFTS the purchase
+  invoice and `§DOOR-FILED by=lhdn-answer` records it (words name the register); the purchase invoice window opened on it offers the e-Invoice tab showing it; then an export saying Cancelled for that
+  UUID dropped -> the row CA; 0 page errors. Kept green: all of §14.2's list + W-EINV-RETURN.
+- **Mutants:** a sales invoice recorded -> V3 · the QR's host ignored -> V2 · the UUID-twice guard off -> V4 · received rows not looked up by UUID -> V5 · the column upgrade off -> V6 · `filed` not
+  called by the door's registry (`PluginDoor.filers` empty) -> V7.
+### §15.3 E4b RESULT (2026-12-01, bim-ootb #3584, branch feat/einvoice-e4b-received)
+Built as §15.1: the door's generic `filed` notice (`door_drop.js tellFiled`, `PluginDoor.filers`); `LHDN_EInvoice.IsSOTrx` + `SellerTIN` APPENDED to the column list (no earlier dictionary id moved; the
+physical columns added when absent - an E4-shape table upgraded in place); `lhdn_return.mjs receivedRow` + `match` follows a received row by UUID ("Cancelled by the supplier"); the plugin's
+`recordReceived` (one transaction, never twice per UUID); the e-Invoice tab on the purchase invoice window (183, SeqNo 95); E2's filing writes IsSOTrx Y. The plugin's door kinds are now xlsx, json,
+xml, pdf (it must hear about a drafted PDF too) - so a PDF drop wakes it; its claim answers null at once for those.
+Found while witnessing: (a) E4's R8 asserted "not woken by a PDF" - now it is, by design; its negative case moved to an undeclared kind (csv). (b) Two earlier mutants (MM6, MR4) stopped applying - the
+snippets they cut now occur twice (the purchase tab's WhereClause, receivedRow's +72 h) - re-anchored on a unique line each; both kill again. (c) The privacy guard refused the new witness while its
+header carried the account's email beside test names: the new witness's header carries the name only (as several witnesses already do). (d) CACHE_VERSION v1173 (the manifest press).
+Evidence (logs read): `witness_einv_receive.js` -> `§EINV-RECEIVE verdict=PASS judged=17 failed=0`, `EINV_MUTANTS=1` -> `killed=6 of=6`: V1 SUP-INV-1 recorded N / C99000000777 / C99000000001 / VA / production link /
+DateValidated 2026-11-20 10:00:00 / CancelUntil 2026-11-23 10:00:00, source = the drafted purchase invoice, totals = its C_Invoice; V2 a PDF's QR on preprod -> the sandbox link, no status; V3 a sales
+invoice, a bare UBL (words: "the file carries no MyInvois UUID") and a non-MyInvois invoice -> nothing; V4 the same UUID again -> no second row; V5 an export Cancelled -> CA "Cancelled by the supplier:
+SUP-INV-1", a Get Document of it claimed (C_Invoice count unchanged), an unrecorded one not claimed; V6 an E4-shape table 27 -> 29 columns, its row kept; V7 the tab rows, the listeners for json / xml /
+pdf, the `filed` block names no LHDN word, Stop removes both. **Live** `witness_einv_shell_live.js` -> `§EINVL verdict=PASS judged=32 failed=0` incl. **L9**: a supplier's Get Document dropped on the real
+page -> "Drafted: AP Invoice SUP-L9 ... Recorded in the e-Invoice register as a received e-invoice (LHDN status Valid)" (`§DOOR-DROP-DRAFT`, `§EINV-RECEIVE recorded=SUP-L9`, `§DOOR-FILED said=Y`); the
+purchase invoice window opened on the draft shows the e-Invoice tab with SUP-L9 (N, C99000000888, Valid); an export saying Cancelled -> CA "Cancelled by the supplier: SUP-L9"; 0 page errors.
+Kept green: W-EINV-RETURN 20/0 + 7/7, W-EINV-BATCH 41/0 + 7/7, W-EINV-WRITE 42/0 + 7/7, W-EINV-MONTH 34/0 + 6/6, W-EINV-SHELL 28/0, plugin lifecycle 18/0, id bands 5/0, W-REFRESOLVE-OWN 5/0,
+sw precache 326/326, gen_manifest --check 0 FAIL, W-MYINVOIS 18/0, W-DOOR-DROP 72/0, W-XML-DROP 81/0.
