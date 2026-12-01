@@ -1,0 +1,32 @@
+§INK OK   still=s1_page page=1 drawn=true ink=0.02138 ref=0.02138 picture_ink=0.10198 picture_ref=0.10198 waitedMs=858
+§INK OK   still=s1_bubble page=1 drawn=true ink=0.02138 ref=0.02138 picture_ink=0.08275 picture_ref=0.10198 waitedMs=582
+§INK OK   still=s2_page page=1 drawn=true ink=0.0202 ref=0.0202 picture_ink=0.0962 picture_ref=0.0962 waitedMs=860
+§INK OK   still=s2_bubble page=1 drawn=true ink=0.0202 ref=0.0202 picture_ink=0.08334 picture_ref=0.0962 waitedMs=574
+§INK OK   still=s3a_page page=1 drawn=true ink=0.0195 ref=0.0195 picture_ink=0.09319 picture_ref=0.09319 waitedMs=865
+§INK OK   still=s3a_bubble page=1 drawn=true ink=0.0195 ref=0.0195 picture_ink=0.07289 picture_ref=0.09319 waitedMs=577
+§INK OK   still=s3b_bubble page=1 drawn=true ink=0.01927 ref=0.01927 picture_ink=0.06477 picture_ref=0.06477 waitedMs=849
+§INK OK   still=s4_page page=1 drawn=true ink=0.01724 ref=0.01724 picture_ink=0.08179 picture_ref=0.08179 waitedMs=852
+§INK OK   still=s4_bubble page=1 drawn=true ink=0.01724 ref=0.01724 picture_ink=0.09037 picture_ref=0.08179 waitedMs=579
+§INK OK   still=s5_page page=1 drawn=true ink=0.0175 ref=0.0175 picture_ink=0.08306 picture_ref=0.08306 waitedMs=858
+§INK OK   still=s5_bubble page=1 drawn=true ink=0.0175 ref=0.0175 picture_ink=0.0902 picture_ref=0.08306 waitedMs=575
+§INK_CONTROL blank canvas rejected=true not-drawn rejected=true blank picture of a drawn canvas rejected=true good page accepted=true (the check can fail)
+§INK_VERDICT PASS stills=11 bad=0
+§BANNER_CONTROL a cropped-out, an undrawn and a blank-picture banner are rejected: true
+§BANNER_VERDICT N/A stills=0 bad=0
+§LIT_CONTROL fewer than three lit cells are rejected: true
+§LIT_VERDICT N/A stills=0 bad=0
+§WIN_CONTROL a window that does not hold the named record, and a blank picture, are rejected: true
+§WIN_VERDICT N/A stills=0 bad=0
+§TOP OK   still=s1_page kind=canvas cutThrough=0
+§TOP OK   still=s1_bubble kind=canvas cutThrough=0
+§TOP OK   still=s2_page kind=canvas cutThrough=0
+§TOP OK   still=s2_bubble kind=canvas cutThrough=0
+§TOP OK   still=s3a_page kind=canvas cutThrough=0
+§TOP OK   still=s3a_bubble kind=canvas cutThrough=0
+§TOP OK   still=s3b_bubble kind=canvas cutThrough=0
+§TOP OK   still=s4_page kind=canvas cutThrough=0
+§TOP OK   still=s4_bubble kind=canvas cutThrough=0
+§TOP OK   still=s5_page kind=canvas cutThrough=0
+§TOP OK   still=s5_bubble kind=canvas cutThrough=0
+§TOP_CONTROL a deliberately mis-cropped still is measured as cut: true [["canvas",1]]
+§TOP_VERDICT PASS stills=11 bad=0 reframed=0
