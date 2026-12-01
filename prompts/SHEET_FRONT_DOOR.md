@@ -3756,3 +3756,45 @@ tiles rescued 0. **Both rescued pages hold exactly ONE PICTURE** (`images=1`; `p
 0.12 s each (1,834 retries, +219 s over 154 files); the older scanner's slowest file (164 s) was slower than the new one's (138 s), so the extra 180-s timeout in §49.8 is not shown to be the retry's. The scan runs behind the page, which is already usable.
 (3) The only lever left that would not lose recall is a square-picture test (retry a picture page only if some picture is about square and QR-sized, from the operator list's transform), worth about 0.1 s a page. **Decision: no change** - a recall risk for a saving
 nobody feels. Reopen only if a real file's scan time becomes the complaint; then measure picture shapes on this machine's 154 files before any limit.
+
+## 50. MARKS ON ANY PAGE, AND LINES ACROSS PAGES (build order 1; owner 2026-12-02: *"Go"*; spec before code)
+**Why, by count (§37.1):** 53 of the 70 real invoices that carry their own XML stop at the one-page rule (37 have no line table on page 1, 16 have lines over several pages). **Caveat said honestly:** since §40.1 a file that carries its XML drafts
+WITHOUT marks, so those 70 are the yardstick for what the MARKS can express, not the whole demand; the demand is a printed invoice with NO XML whose lines run to page 2+ (this machine holds 18 commercial PDFs, so the count of that case here is small).
+**Facts read this session (file:line):** a template names ONE page - `tpl.sheet` is `Report` or `Report pN` (`pdf/pdf_history.js:16-17` `sheetOf/pageOf`); the drop reads exactly that page (`erp/overlay/door_drop.js:249-250`); `DoorMarks.cells/judge/template`
+take ONE reader result `R` (`pdf/door_marks.js:50,68,78`); the engine treats a cell address as an OPAQUE key into the values it is handed - only line cells are built as `cols[role] + row` over `from..to` (`erp/sheet_door.js:99,105,120-121`).
+**So the engine needs no change.** The new work is in `pdf/door_marks.js` (pure), the panel, the drop's page reads.
+### 50.1 The data (all keys optional; a template without them is byte-for-byte today's)
+- a header address may carry its page: `"p2!C5"` = page 2, cell C5; unqualified = the page of `tpl.sheet`.
+- `lines.page` = the page of `lines.from..to` and `lines.cols` (default: the page of `tpl.sheet`);
+- `lines.more` = `[{ page, from, to, cols }]` = the table CONTINUES on those pages, in this order; `cols` = that page's own column letters for the same roles (the reader letters each page by itself).
+### 50.2 The model (pure, `pdf/door_marks.js`)
+`assemble(tpl, rd)`: `rd` = one reader result (the page of `tpl.sheet`; the old call) OR a function `page -> reader result`. No page key in the template -> returns `{ tpl, R: rd }` UNCHANGED (identity: same objects, M6 byte-identical stays true). Otherwise returns the engine's
+view: header cells copied from their pages under their qualified key; the line blocks laid into ONE virtual run of rows (block 1 rows, then each `more` block's rows, re-keyed to block 1's column letters, row numbers 1..N); the template given to the engine has `lines:{from:1,to:N,cols: block 1's letters}`.
+A page that cannot be read, or a block whose role has no column -> a problem in words (page number named), never a guess. **One number style per use:** the pages a template reads must share the reader's style (1,234.56 vs 1.234,56) - else refused in words naming both pages.
+`cells`, `judge`, `value`, `template`, `picksOf` take `rd` and call `assemble` first; messages that name a row name `page n, row m` when the template spans pages.
+`continueBlock(R1, block1cols, R2)`: for a continuation page, each role's column is found BY POSITION - the column of page 2 whose x-centre (from the reader's own `map[cell].box`) is nearest the x-centre of the role's column on block 1, within half a column width; a role with no such column is
+reported (the user presses it); the result is written into the template as explicit `cols` (data, not a rule applied later). `bodyRows` runs on the continuation page for its from..to.
+**Found by the first run of the witness (spec amended before the fix, 2026-12-02):** (a) every header cell of the assembled view is stored under its PAGE-QUALIFIED key (`p1!B3`), also on the base page - an unqualified `B3` collided with the virtual line cell `B3` and the engine read an item as the date;
+(b) the assembled template carries `__assembled` so assembling it again (the ERP's XML-agreement check does) changes nothing; (c) a single-page template given a reader FUNCTION is asked for its one page.
+### 50.2b A page with NO table still gives its text as cells (opt-in) - found necessary by the same run
+`ReportReader.read` returns an EMPTY sheet for a page with fewer than two lines of three or more cells (`pdf/report_reader.js:150`). A cover page that holds only the header block (customer, number, date) therefore cannot be marked at all - which is exactly the
+37-of-70 first stop of §37.1 ("page 1 holds no table"). **Rule:** `read(pages, { page, textCells: true })`: on such a page, the page's printed lines become cells, one row per line in reading order, the cells of a line lettered left to right (A, B, ...), numbers typed by the
+rule used outside a number column (only a figure printed AS a figure); the verdict stays INCONCLUSIVE, no total is looked for, `stats.textPage = true`. **Opt-in:** the default read is untouched (every witness and every marked file reads as before); a page WITH a table reads identically either way.
+The marks panel and the drop read with the option on. Nothing is added to what the page prints.
+### 50.3 The drop (`erp/overlay/door_drop.js`)
+`DoorMarks.pagesOf(tpl)` = the pages the marks name (sorted, unique). The drop refuses with the existing words if any page is above `r.pages` ("The marks name a page this PDF does not have (...)"), reads every named page again (`ReportReader.read(r.items, {page})`),
+passes `rd(page)` to `judge` / `cells`. History check, code check and the rest are unchanged (the carried history already binds each page's snapshot, `pdf_history.js:33-35`).
+### 50.4 Witness W-MARKS-PAGES (`pdf/tests/witness_marks_pages.js`, node over the REAL reader on MADE multi-page PDFs written with the repo's own writer; every claim names its issue)
+G1 IDENTITY: no page key -> `assemble` returns the same objects; `cells`/`judge` equal today's on the made sample (the single-page path is untouched).
+G2 HEADER p1, LINES p2: ready; the staged cells equal the SAME invoice made on ONE page (two layouts, identical engine input - W-SHEET-DOOR D2's idea); the issue: marks tied to page 1 only.
+G3 LINES OVER 3 PAGES: rows in order across pages, quantity x price proved on every page, subtotal (printed on the last page) = the sum of ALL pages; one amount altered on page 2 -> refused, the words say `page 2, row n`; the issue: a continuation silently dropped.
+G4 COLUMNS BY POSITION: page 2 has a column page 1 lacks (the reader's letters shift) -> roles still land on the right columns; a role with no column at that x -> said in words, nothing guessed.
+G5 STYLE: page 2 prints 1.234,56 and page 1 1,234.56 -> refused in words naming both pages.
+G6 A template naming page 5 of a 3-page file -> not ready, words naming page 5 (the drop's own pre-check is W-DOOR-DROP P10).
+G7 The reader's opt-in text cells: a page with no table -> default read EMPTY, opt-in read its text as cells (still INCONCLUSIVE); a page WITH a table -> identical either way (sheet, boxes, style, verdict).
+Mutants (`MARKPAGES_MUTANTS=1`, a CHILD run must print FAIL for the named claim; a crash is not a kill): only block 1 read (G3), every address read from page 1 (G2), columns matched by letter not position (G4), style check off (G5), the opt-in text cells ignored (G7). INCONCLUSIVE when nothing was judged.
+**W-DOOR-DROP P10 (local, the real ERP page):** a MADE 3-page invoice (header + 2 lines on page 1, 2 on each of pages 2-3, totals on page 3; marks over all three pages, made the way a person marks it - `marks_fixture.makeMulti`) dropped -> ONE draft with all 6 lines equal to the oracle's (the same rows declared straight into I_Invoice, AD_Process 207); a figure on page 3 changed by another tool (line 6 and the totals together) -> refused naming `Page 3, row 3`, 0 groups; marks naming page 5 -> refused in words, 0 groups. Mutant M15: only the first page read (P10).
+### 50.5 Slices (each: spec above, witness, live check)
+**A (this):** 50.1-50.4 + the drop (W-DOOR-DROP gains a made 3-page marked PDF -> ONE draft, all lines, equal to the made invoice; page 3 changed outside -> refused). **B:** the panel - pressing marks on any page (a role's value shows its page), "the table continues on this page"
+(calls `continueBlock`), the verdict names pages; W-PDF-MARKS gains the made 3-page invoice marked by presses. **C:** W-HAND-MARKS re-run over the 70 public XML files: the Ready count (was 2) and draft-equals-XML, by first stop; numbers only.
+Out of scope here: marks over a part of a cell (build order 2), a table that does not repeat its columns by position (said in words, user presses).
