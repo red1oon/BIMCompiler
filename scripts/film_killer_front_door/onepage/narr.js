@@ -186,5 +186,30 @@ const filmEi0ms = () => [
   { id: 'invite', text: 'M: Masih dalam percubaan. Penguji dipelawa.', says: [] },
   { id: 'prior', hold: 9.0 }
 ];
-exports.beats = (FILM === '7' ? (process.env.FILM_LANG === 'ms' ? film7ms() : film7()) : FILM === 'ei1' ? filmEi1() : FILM === 'ei0' ? (process.env.FILM_LANG === 'ms' ? filmEi0ms() : filmEi0()) : FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
+// FILM "When do I need E-Invoice?" CH 0, MALAY cut (FILM=ei1 FILM_LANG=ms, owner 2026-12-02: "Do Malay version"): the same beats and facts, the voice in Malay (Edge ms-MY), numbers spelled in Malay (kata) from the facts,
+//   LHDN's own word "e-Invois". The owner is a native Malay speaker: no "not reviewed" line. "ERP" stays written ERP (the voice spells it). The portal step is a MOCK-UP: the voice says "dilukis, tidak dirakam".
+const filmEi1ms = () => [
+  { id: 'cover', hold: 4.0 },
+  { id: 'w1', text: 'F: Bila saya perlu e-Invois? | M: Tanya halaman ini. Gerai yang jualannya di bawah ' + kata(d.ei1ExemptMillions || 0) + ' juta ringgit setahun tidak perlu mengeluarkannya. Ia tetap menerima e-Invois daripada pembekal yang lebih besar, dan LHDN menyemak perkara ini dari semasa ke semasa.',
+    says: [['d.ei1Page', 'true', 'tanya halaman'], ['d.ei1Stall', 'true', 'tidak perlu mengeluarkannya'], ['d.ei1ExemptMillions', '3', kata(d.ei1ExemptMillions || 0) + ' juta']] },
+  { id: 'w2', text: 'F: Bagaimana dengan kedai yang jualannya lebih sedikit, sehingga lima juta? | M: Maka wajib, sejak Januari ' + kata(d.ei1SmallYear || 0) + '. Tetapi sehingga akhir ' + kata(d.ei1RelaxYear || 0) + ', satu e-Invois gabungan sebulan sudah memadai.',
+    says: [['d.ei1Small', 'true', 'satu e-invois gabungan sebulan'], ['d.ei1SmallYear', '2026', kata(2026)], ['d.ei1RelaxYear', '2027', kata(2027)]] },
+  { id: 'w3', text: 'M: Firma yang lebih besar, sejak Julai ' + kata(d.ei1BiggerYear || 0) + '. Dan jualan melebihi ' + kata(d.ei1PerSale || 0) + ' ringgit mendapat e-Invois sendiri.',
+    says: [['d.ei1Bigger', 'true', 'firma yang lebih besar'], ['d.ei1BiggerYear', '2025', kata(2025)], ['d.ei1PerSale', '10000', kata(10000) + ' ringgit']] },
+  { id: 'loop', text: 'F: Jadi bagaimana saya lakukannya dengan mudah? | M: Daripada buku anda sendiri, satu fail sebulan.', says: [] },
+  { id: 'n1', text: 'M: Jual seperti biasa dalam ERP. Apabila anda melengkapkan sesuatu jualan, ia difailkan untuk LHDN dalam simpanan yang sama. Pembeli yang ada nombor cukai mendapat e-Invois sendiri. Jualan tunai masuk ke dalam e-Invois gabungan bulan itu.',
+    says: [['d.ei1Filed', 'true', 'dalam simpanan yang sama'], ['d.ei1Sales', '3', 'jualan']] },
+  { id: 'n2', text: 'M: Selepas bulan berakhir, satu tekanan menghasilkan fail yang diterima portal MyInvois. ' + kata(d.ei1FileDocs || 0).replace(/^./, (c) => c.toUpperCase()) + ' e-Invois, satu fail.',
+    says: [['d.ei1Made', 'true', 'satu tekanan'], ['d.ei1FileDocs', '2', kata(d.ei1FileDocs || 0) + ' e-invois']] },
+  { id: 'mock', text: 'F: Kemudian? | M: Anda serahkannya kepada LHDN sendiri, di portal MyInvois, dengan log masuk anda sendiri. Langkah ini dilukis di sini, tidak dirakam.', says: [] },
+  { id: 'n3', text: 'M: Bawa jawapan LHDN kembali. Seret failnya ke tetingkap ERP, dan kedua-dua e-Invois itu sah, masing-masing dengan pengecam LHDN.',
+    says: [['d.ei1Answer', 'true', 'jawapan lhdn kembali'], ['d.ei1Valid', '2', 'kedua-dua']] },
+  { id: 'n4', text: 'M: Cetak invois itu. Kod QR LHDN ada pada invois anda sendiri, dan ia dibaca kembali ke pautan pengesahan.',
+    says: [['d.ei1Qr', 'true', 'dibaca kembali ke pautan pengesahan'], ['d.ei1NoErrors', 'true', 'cetak']] },
+  { id: 'close', text: 'M: ERP kini satu utiliti, bukan lagi kemewahan. Ia diberi percuma.', says: [] },
+  { id: 'invite', text: 'M: Masih dalam percubaan. Penguji dipelawa.', says: [] },
+  { id: 'vs', hold: 15.0, text: 'M: Dan inilah apa yang setiap langkah perlukan, di tempat lain dan di sini. Satu langkah masih milik anda: menyerahkan fail kepada LHDN.', says: [] },
+  { id: 'prior', hold: 9.0 }
+];
+exports.beats = (FILM === '7' ? (process.env.FILM_LANG === 'ms' ? film7ms() : film7()) : FILM === 'ei1' ? (process.env.FILM_LANG === 'ms' ? filmEi1ms() : filmEi1()) : FILM === 'ei0' ? (process.env.FILM_LANG === 'ms' ? filmEi0ms() : filmEi0()) : FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
 exports.lang = process.env.FILM_LANG === 'ms' ? 'ms' : 'en';
