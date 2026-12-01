@@ -135,6 +135,7 @@ check in `witness_pdf_history_page.js`; 41-B crop + page numbers; marks beyond p
   what the read found, 29.5 / 29.8 build specs, 29.7 / 29.10 results, 29.9 prior art, 29.11 the review film's findings) · §30 totals follow (30.3 the other
   formulas) · §31 the window host · §32 Donate · §33 the vision review · §34 marks on the PDF page + the ERP reads a dropped PDF (34.4 result and open list).
 
+**2026-12-01: §49 BUILT (§49.1 spec, §49.2 result, bim-ootb #3580): a bubble on any QR code says what it holds - the anti-phishing case. Two scanner defects fixed on the way (several codes on a page; phantom codes from drawings, 7 of 91 public invoices). Next: FILM 7 "Anti Phishing QR scanner" (FILM_KILLER_FRONT_DOOR). Earlier note, superseded:**
 **NEW 2026-12-01 (owner): §49 CONCEPT - point at ANY code on a PDF page, a bubble says what it holds (general QR rows + the code's box; the safety case: see where a link goes before it opens). Spec
 only, NOT built; after the e-invoice lane's E3b. For e-invoices §43 already suffices.**
 
@@ -3433,3 +3434,49 @@ shown); the scanner knows each code's box (jsQR `location`, used to blank it bef
    parse of the same bytes, the unknown code's raw text shown, 0 requests on pointing, a web address never opened by pointing; mutants: a row removed (its code now "does not know" + raw), the box
    not returned (no target drawn), a link opened on hover.
 **Order:** after the e-invoice lane's E3b (owner 2026-12-01: finish the ERP loop first); small: the decoder, table and side list exist - this adds the box, the bubble and the rows.
+**Owner 2026-12-01 (later): built now in a separate session; then a FILM "Anti Phishing QR scanner" - "We protect you with not just open source code, but anti scam scanning" (plan in FILM_KILLER_FRONT_DOOR.md).**
+
+### 49.1 BUILD SPEC (2026-12-01, the 'resume killer' session the owner spawned for §49; spec before code)
+**Sources read this session (a row is written ONLY from a source read; none is guessed):**
+| Row | Publisher read | Status |
+|---|---|---|
+| `emvco` payment code (DuitNow and its EMVCo family) | PayNet DuitNow QR, Merchant-Presented Mode V1.5 (docs.developer.paynet.my .../merchant-presented-mode/qr-data-object, /overview, /example): root IDs 00 "02" first, 01 11 static / 12 dynamic, 26 (00 AID, 01 acquirer, 02 QR id, 03 descriptor, 04 mobile), 52 MCC, 53 ISO 4217 numeric (458 = MYR), 54 amount (digits and "."), 58 country, 59 name, 60 city, 61 postal, 62 (01 bill no., 05 reference, 07 terminal, 08 purpose, 10 merchant tax id), 63 CRC last: ISO/IEC 13239 poly 1021 init FFFF over everything incl. "6304"; ID 2 chars + length 2 digits | written. **Self-check: the example's CRC recomputed = 343F, PayNet prints 343F** |
+| `url` web address | WHATWG URL Standard (the browser's own `URL` parser) - http / https only | written |
+| `mailto` / `tel` / `sms` / `geo` | RFC 6068 / RFC 3966 / RFC 5724 / RFC 5870 | written |
+| `wifi` join code | ZXing wiki "Barcode Contents" (WIFI: T / S / P / H, E / A / I / PH2 for EAP; `\` escapes `\ ; , " :`; order free). IANA's `wifi` registration points to WPA3 spec §7 - that file is a login-walled download, NOT read | written from ZXing; the WPA3 text not read - said in the row |
+| `vcard` contact card | RFC 6350 (BEGIN:VCARD ... END:VCARD, FN / N / ORG / TEL / EMAIL / ADR / URL, line folding) | written |
+| `text` plain text | - (UTF-8 text with no `scheme:` prefix) | written |
+| MECARD, SMSTO, MATMSG | NTT DoCoMo's page is gone (404; the archive could not be fetched); SMSTO has no spec (ZXing says so) | **NO row**: such a code is "a code this page does not know" + its raw text |
+**Facts of the general rows never use the invoice vocabulary** (`total`, `currency`, `sellerTaxId`): the payment row says `amount`, `ccy`, `merchantTaxId`. So `erpCheck`, `codeHint` and the ERP drop's total check are UNCHANGED by these rows (no `erp/` code is touched; a general code dropped with a file is only SAID in the drop's note, in its own words). A general row's address is in `opens`, not `links` (the ERP's note reads `links[0]` as the portal link).
+**Changes (bim-ootb, `pdf/` only):**
+1. `code_scan.js`: each code carries `box` = { x, y, w, h } as FRACTIONS of the page (0..1, top-left origin), from jsQR's `location` corners or BarcodeDetector's `cornerPoints`; `§PDFCODES-BOX page= box=`.
+2. `code_formats.js`: the rows above, after the invoice rows (an invoice row still wins). `decode()` also returns `raw` (the full text, or "(binary, n bytes)") and `rows` (label, value pairs for the bubble; a secret - the Wi-Fi password - flagged `secret`).
+   A web address shows: the FULL address, the host, and facts said plainly (not a verdict): the host is an IP number; the host is punycode (`xn--`) and how it reads; the address carries a user name before `@`; it is `http` (not encrypted); the visible text is longer than 200 characters.
+3. `index.html`: per code a transparent target (`.codehit`, % of the page box, so a relayout keeps it on the code) laid over its page; hover / focus / tap opens ONE bubble (`#code-bubble`) with the side list's words + the rows + the raw text (copyable) + the links (opened only by a CLICK, `rel=noopener noreferrer`); the Wi-Fi password masked until "Show" is pressed; Esc / ✕ / a tap elsewhere closes it. The side list entry and the target select each other (`.sel`). `§CODE-BUBBLE page= format= words=` on each open.
+4. Nothing new is fetched: pointing makes no request; no link is followed by pointing.
+**Witness W-CODE-BUBBLE `pdf/tests/witness_code_bubble.js`** (node + headless browser; THE ISSUES: the bubble sits on the code, says what the code holds, follows nothing):
+N1 each new row decodes the publisher's example (PayNet example 1 -> merchant QRCSDNBHD, BANGI, MYR 10.00, CRC ok; a bad CRC said) · N2 a MECARD and a `javascript:` code are "does not know" + raw, no link · N3 URL facts (IP host, punycode, user@, http) said ·
+B1 a MADE page with 6 codes (url, wifi, vcard, emvco, text, MECARD) at known places: each target's box within ONE MODULE (at least 2 px) of the drawn code (amended after the first run: jsQR places corners to about one module - 4.25 px measured with 6 px modules; ±2 px was tighter than the decoder) · B2 the bubble's words equal `decode()` of the same bytes · B3 the unknown code's raw text shown · B4 0 network requests while pointing at every target · B5 no new tab/navigation by pointing; a link only on click · B6 the Wi-Fi password not in the bubble's text until Show.
+Mutants (`CODEBUB_MUTANTS=1`): M1 the `url` row removed (B2 fails: the code becomes "does not know") · M2 the box not returned (B1: no target) · M3 the link opened on hover (B5) · M4 the password shown unmasked (B6).
+
+### 49.2 RESULT (2026-12-01; bim-ootb #3580, branch `feat/code-bubble`; logs read, numbers from them)
+**Built as §49.1:** a target over each code (box from the scanner, fractions of the page, kept through a relayout), ONE bubble (hover / focus / tap), the general rows
+(payment code from PayNet DuitNow V1.5, web address, mailto / tel / sms / geo, Wi-Fi, vCard, plain text); MECARD / SMSTO stay "does not know" + raw. No `erp/` file touched.
+**Two scanner defects found by the work, both fixed in `pdf/code_scan.js` (both predate §49; §49 would have made them visible):**
+1. **Several codes on one page:** jsQR reads one code a call and pairs finder patterns of DIFFERENT codes - a MADE page with 6 codes gave 2. A second pass over overlapping tiles
+   (half the page's short side) now reads them: 7 of 7 on the made 2-page file. It runs ONLY on a page that already held a code: tiling every page took SIX's 70-page
+   guideline from 29 s to 110 s and read 6 empty "codes" out of drawings; restricted, SIX gives exactly main's 8 Swiss QR-bills again.
+2. **Phantom codes from drawings (on main today):** 7 of the 91 PUBLIC invoices (`pdf/tests/corpus_public_manifest.json`) showed an EMPTY "code" from the whole-page pass.
+   Every pass (whole page, tiles, BarcodeDetector) now drops a read that holds nothing or is not square (aspect 0.8-1.25). After: **0 of 91**; the codes found on the
+   corpus are otherwise identical file for file to main (count-only probe, old scanner pinned to `origin/main`'s file).
+**Witnesses (local, run alone - four parallel browser runs gave CRASHED children that were kills when re-run alone):**
+- **W-CODE-BUBBLE** (new, `pdf/tests/witness_code_bubble.js`): `PASS judged=13`, mutants **5/5** (M1 url row removed -> B2, M2 no box -> B1, M3 link on hover -> B5,
+  M4 password unmasked -> B6, M5 empty read accepted -> B7). B1 bound AMENDED to one module (jsQR's corner precision; max error 4.25 px with 6 px modules, 2.47 px after relayout).
+  B4: 0 requests while pointing at 7 targets; B5: 0 tabs, no navigation. N1: the witness's own CRC of PayNet's Example 1 = 343F = PayNet's print.
+- **W-INVOICE-CODES**: `PASS judged=40`, mutants 8/8. U1, P3, Y1b, Y2b RESTATED for the general rows (a plain URL is now a "Web address" with its own address as the one link,
+  never a portal link; a MyInvois-shaped link on another host is NOT MyInvois; cut ZATCA Base64 is plain text, no invoice check).
+- pdfed_p0 12/12, pdfed_page 20/20, readme 48/48, pdf_marks 55/55, pdf_write_page 22/22. CI fast-checks steps all pass locally except `witness_ci_tier.js`
+  committed=DIFFERS - the local results cache, not this change (the generated list adds hundreds of unrelated witnesses; already red on main, §34.4).
+**NOT done / limits:** the PDFs on this machine were NOT probed (the sweep of the home folder was refused by the session's permission check; the owner decides) -
+public corpus + made files only. BarcodeDetector's path is not exercised by W-CODE-BUBBLE (headless Linux has none; W-INVOICE-CODES B1 stubs it). The bubble does not say
+"safe"; it does not check a payee with a bank; the payment row names DuitNow's AID only (other EMVCo schemes show as "scheme <AID>").

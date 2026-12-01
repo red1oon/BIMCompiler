@@ -405,3 +405,24 @@ the long-tail DIY loop (make or mark the invoice offline -> the plugin writes LH
 the validated file dropped back -> draft + UUID + the QR on the PDF) and the settings panel (Mock default; the user's own sandbox credentials; production
 off until a sponsor). Shot only after those slices are built, merged and witnessed live; house rules as Films 1-5; a concept is said as one; the last
 card SIMPLE (one framed prior-art row about the film's feature, as Films 4 and 5 rc3 - owner); NEVER pushed. Plan beats before the shoot.
+
+## FILM 7 — "ANTI PHISHING QR SCANNER" (plan 2026-12-01; owner, verbatim: *"THen do a film, 'Anti Phishing QR scanner', We protect you with not just open source code, but anti scam scanning"*)
+The film of SHEET_FRONT_DOOR **§49 / §49.1** (a bubble on any code says what it holds, before anything opens). Numbered 7: Film 6 (e-invoice) is planned in its own lane.
+**Cover lines (owner confirms on the cut):** "ANTI PHISHING QR SCANNER" · "We protect you with not just open source code, but anti scam scanning."
+**House rules exactly as Films 1-5:** split screen with REAL key sounds, voice after Return; local Kokoro voice, CPU-only headless; every number / word on screen or in the voice from
+`facts.log` of the same build (guard); recorded LIVE with `LIVE_EQ_MAIN` at both ends (§49 merged + deployed first); English only; NEVER pushed (scripts, logs, this plan only).
+Output `~/Videos/PDF_and_Excel_are_killer_apps_ANTI_PHISHING_FILM7_EN_rc1.mp4`, about 1:30. Pipeline `FILM=7`, `film7.js` beside `film4.js`.
+**Honesty rules for this film (from §49 itself):** the page states FACTS, never "safe" / "unsafe" / "scam detected"; nothing is opened, joined or paid on screen; the
+codes and PDFs are MADE for the film (the strip says MADE); all addresses are reserved test names / addresses (`192.0.2.x` TEST-NET, `.example`), never a real brand's
+domain or a real person; no novelty claim (phone cameras already show a link before opening it - said on the last card as prior art).
+| beat | on screen (the real live PDF page, real keys) | facts it needs |
+|---|---|---|
+| cover | the two lines | - |
+| p1 the lure | a MADE "missed delivery - scan to pay the re-delivery fee" letter, one QR; the pointer rests on the code -> the bubble: the FULL address, **http, not https**, **a bare IP number**, **a user name before "@" and the real host**; the link is shown, NOT clicked | the bubble's words (§CODE-BUBBLE), 0 requests while pointing (W-CODE-BUBBLE B4) |
+| p2 the look-alike | a MADE letter whose code goes to a punycode host: the bubble says how it READS ("pаypal.example") and that letters from another alphabet can look like familiar ones | §CODE-BUBBLE notes |
+| p3 the payment code | a MADE invoice with a DuitNow-style payment QR (PayNet's own published example): pay to, city, amount, check digits match; then the SAME code with its amount changed: "check digits DO NOT match: damaged or altered" | N1 / N1b facts |
+| p4 the Wi-Fi flyer | a MADE café flyer: network name, password masked until Show; "a network's NAME says nothing about who runs it" | B6 |
+| p5 does not know | a code no row knows: "a code this page does not know" + its raw text, nothing opened | B3 |
+| close | the owner's line from the request ("We protect you with not just open source code, but anti scam scanning") | - |
+| **last card SIMPLE** (as Films 4 / 5 rc3): one framed prior-art row - phone camera apps already preview a QR link before opening it; QR phishing in documents is a known lure; what is NEW here is only where it runs (inside the PDF page, offline, every code kind) - no novelty claim; credits (pdf.js, jsQR Apache-2.0, qrcode-generator MIT test-only, PayNet's DuitNow V1.5 example, the key samples); and in plain words what it does NOT do: it does not judge safe, it does not check a payee with a bank, it does not detect every lure | W-CODE-BUBBLE verdict line |
+**Prerequisite:** bim-ootb §49 PR merged and live; W-CODE-BUBBLE green on the LIVE site (`CODEBUB_URL=<live>`).
