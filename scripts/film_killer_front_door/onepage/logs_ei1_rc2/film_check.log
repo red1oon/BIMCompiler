@@ -1,0 +1,16 @@
+§FILM_OUT file=/home/red1/Videos/When_do_I_need_E-Invoice_CH0_EN_rc2.mp4 duration_s=133.208 resolution=1920x1080 fps=24/1 frames=3197 audio=aac,48000,1,133.126000 silent_picture_s=133.208
+§FILM beat=cover start=0.000 end=4.000 planned_frames=96 measured_frames=95
+§FILM beat=w1 start=4.000 end=22.000 planned_frames=432 measured_frames=432
+§FILM beat=w2 start=22.000 end=36.542 planned_frames=349 measured_frames=349
+§FILM beat=w3 start=36.542 end=47.750 planned_frames=269 measured_frames=269
+§FILM beat=loop start=47.750 end=53.125 planned_frames=129 measured_frames=129
+§FILM beat=n1 start=53.125 end=70.583 planned_frames=419 measured_frames=419
+§FILM beat=n2 start=70.583 end=80.958 planned_frames=249 measured_frames=249
+§FILM beat=mock start=80.958 end=91.083 planned_frames=243 measured_frames=243
+§FILM beat=n3 start=91.083 end=104.792 planned_frames=329 measured_frames=329
+§FILM beat=n4 start=104.792 end=114.167 planned_frames=225 measured_frames=225
+§FILM beat=close start=114.167 end=120.500 planned_frames=152 measured_frames=152
+§FILM beat=invite start=120.500 end=124.208 planned_frames=89 measured_frames=89
+§FILM beat=prior start=124.208 end=133.208 planned_frames=216 measured_frames=216
+§FILM total planned_frames=3197 measured=3197
+§FILM_VERDICT PASS beats=13 bad=0

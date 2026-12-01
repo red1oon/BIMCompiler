@@ -1,0 +1,28 @@
+§EINV-PERLU-LOAD mutant=none bands=lt3m,3to5m,5to25m,25to100m,gt100m
+§EINV-PERLU-P1 combinations=60 differ=0
+  §EINV-PERLU-CHECK case=P1 key=oracle OK rule="all 60 answer combinations give the oracle's outcome, date, relaxation end, gaps and date rule (written from G v4.8 §1.5-§1.6 and S v4.7 §16)"
+  §EINV-PERLU-CHECK case=P1 key=cites OK rule="every answer cites G §1.6.8 (reviewed from time to time); a >RM5m firm cites Table 16.1 and gets the per-transaction note; a RM3-5m firm cites S §16.2 + §16.3"
+  §EINV-PERLU-CHECK case=P1 key=when OK rule="the date is said in the future on 2025-12-31 and in the past on 2026-01-01; the relaxation is over only after 2027-12-31"
+  §EINV-PERLU-CHECK case=P2 key=bands OK rule="RM2,999,999.99 exempt ("less than RM3,000,000"), RM3,000,000 not; RM5,000,000 still "up to RM5 million"; RM5,000,000.01 the next band; RM100,000,000.01 "more than RM100 million""
+  §EINV-PERLU-CHECK case=P3 key=override OK rule="below RM3m: exempt without, but WAJIB_RELAKSASI from 1 Jan 2026 WITH a related company / shareholder / holding / JV of RM3m+ (G §1.6.10), citing it"
+  §EINV-PERLU-CHECK case=P4 key=ids OK rule="BM and EN carry the same 53 ids, every one with text"
+  §EINV-PERLU-CHECK case=P4 key=bm-words OK rule="the BM texts use none of ["akunting","debet"] (the ERP pack's non-Malaysian words, §12.1 (6))"
+  §EINV-PERLU-CHECK case=P4 key=cited OK rule="every one of the 19 rule texts names its LHDN section (src), in both languages"
+§EINV-PERLU-P4 sources=["G §1.6.1(b)","G §1.5","G §1.6.10","G §1.6.1(e)","S §16.2","S §16.3","S §16","S §3.7","G §1.6.6","G §1.6.3","G §1.6.2","G §1.6.8"] missing=[]
+  §EINV-PERLU-CHECK case=P4 key=sections OK rule="every one of the 12 cited sections exists in LHDN's own text (G v4.8 / S v4.7 by sha256), with its sub-item"
+§EINV-PERLU-P5 ms="Anda wajib mengeluarkan e-Invois sejak 1 Januari 2026." en="You must issue e-Invoices since 1 January 2026." erpFiles=["/erp/einvoice/my/lhdn_rules.json"] other=0 load=["§EINVOIS-LOAD lang=ms files=[\"/einvois/perlu.mjs\",\"/erp/einvoice/my/lhdn_rules.json\",\"/einvois/help_ms.json\",\"/einvois/help_en.json\"] bytes=24372"]
+  §EINV-PERLU-CHECK case=P5 key=bm-first OK rule="a browser in ms-MY opens the page in Bahasa Malaysia (html lang ms, title "Perlu ke saya?"), the result asks for all answers first"
+  §EINV-PERLU-CHECK case=P5 key=answer-ms OK rule="answering Ya / Sebelum 2023 / RM3 juta hingga RM5 juta / Tidak shows WAJIB_RELAKSASI "Anda wajib mengeluarkan e-Invois sejak 1 Januari 2026." with the relaxation to 31 Disember 2027 and its sections"
+  §EINV-PERLU-CHECK case=P5 key=answer-en OK rule="the same answers in English: "You must issue e-Invoices since 1 January 2026.""
+  §EINV-PERLU-CHECK case=P5 key=nothing-else OK rule="no request to any other host (0); the only erp/ file fetched is the rules file (["/erp/einvoice/my/lhdn_rules.json"]); nothing of the PDF editor; 0 page errors"
+§EINV-PERLU-P1 verdict=PASS judged=3 failed=0
+§EINV-PERLU-P2 verdict=PASS judged=1 failed=0
+§EINV-PERLU-P3 verdict=PASS judged=1 failed=0
+§EINV-PERLU-P4 verdict=PASS judged=4 failed=0
+§EINV-PERLU-P5 verdict=PASS judged=4 failed=0
+§EINV-PERLU verdict=PASS judged=13 failed=0
+§EINV-PERLU-MUTANT MP1-related-ignored target=P3 KILLED child="§EINV-PERLU-P3 verdict=FAIL judged=1 failed=1 mutant=MP1-related-ignored"
+§EINV-PERLU-MUTANT MP2-less-than-as-up-to target=P2 KILLED child="§EINV-PERLU-P2 verdict=FAIL judged=1 failed=1 mutant=MP2-less-than-as-up-to"
+§EINV-PERLU-MUTANT MP3-relaxation-dropped target=P1 KILLED child="§EINV-PERLU-P1 verdict=FAIL judged=3 failed=2 mutant=MP3-relaxation-dropped"
+§EINV-PERLU-MUTANT MP4-new-business-date-dropped target=P1 KILLED child="§EINV-PERLU-P1 verdict=FAIL judged=3 failed=1 mutant=MP4-new-business-date-dropped"
+§EINV-PERLU-MUTANTS killed=4 of=4 verdict=PASS

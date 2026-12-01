@@ -1054,3 +1054,18 @@ card, the last card organised (prior art · licence with the owner's contact · 
 | prior | the last card: PRIOR ART · LICENCE (MIT, the owner's contact) · CREDENTIALS (LHDN G 4.8 / S 4.7 / Portal FAQ, the PRs, witness verdicts from the logs) | - | credits.json |
 **Guide (house rule: the film links a guide that covers it):** `docs/ERPUserGuide.md` §16 gains "Do I have to?", "Your own sales: one file a month" (Complete, the batch file, your upload, the answer back,
 the QR) and "Received e-invoices" before the shoot; published only by `scripts/safe_gh_deploy.sh`.
+### §18.2 RESULT 2026-12-02 — CH 0 "When do I need E-Invoice?" rc2 built (English; NEVER pushed: `~/Videos/When_do_I_need_E-Invoice_CH0_EN_rc2.mp4`, 133.2 s, 3,197 frames)
+Recorded LIVE against bim-ootb `6b7f9152` (`LIVE_EQ_MAIN` equal at both ends: 12 files + the E4 / E5 minified markers). Build: `FILM=ei1 OOTB=<bim-ootb at origin/main> WITD=<witness logs> OUTD=out_ei1 ./build.sh`
+in `scripts/film_killer_front_door/onepage/` (new stage `film_ei1.js`; logs in `logs_ei1_rc2/`). rc1 was removed unviewed: it failed check Z (a step whose picture did not change); rc2 passes.
+**Checks (logs read):** FACTS PASS 17/17 derived · GUARD voice 18/0, cards 282/0 · WIN 13 stills/0 · TOP 13/0 · Z 7 steps, 0 no-op · T PASS · K2 PASS (keys 14.9 dB under the voice) · FILM 13 beats, frames equal to plan ·
+VOICE_ERP + ASR PASS (n3 reworded so "ERP" sits mid-sentence: the spelled form was 0.17 s longer than a one-syllable control, 0.3 s needed) · CREDITS 6 lines, 0 dropped · LINKS 3/3 (Do-I-have-to page, ERP, the guide anchor).
+**What the film shows (all from the take):** the live "Do I have to?" page in English answered for a stall (<RM3m: not required, still receives, LHDN reviews it), RM3-5m (since 1 Jan 2026, relaxation to 31 Dec 2027),
+RM5-25m (since 1 Jul 2025, a sale above RM10,000 gets its own); the loop card; the ERP: three November sales completed -> 100001 (its own e-invoice) + CONS-2026-11-11 (two cash sales), Prepared; "Make e-Invoice batch file"
+-> `LHDN-eInvoice-HQ-2026-11-01-2026-11-30-1of1.xlsx`, 33,350 bytes, 11 sheets, 2 documents, both Filed; LHDN's Documents export dropped -> "2 e-invoice(s) updated (2 Valid)", each with its UUID; Print on 100001 -> the "LHDN e-Invoice"
+block, its QR decoded IN THE PAGE (jsQR) = the validation link; the owner's line; the invite; the last card (prior art, licence with the owner's contact, credentials: W-EINV-PERLU 13/0, BATCH 41/0, RETURN 20/0, QR 12/0, SHELL-LIVE 35/0, PRs).
+**Gaps closed MOCKED UP, said on screen (owner: "close it mocked up"):** (1) the MyInvois Portal step - a MOCK-UP card (dashed frame, "NOT FILMED", each step citing its Portal FAQ question: Q23, Q25, Q31, Q20), not LHDN's look; (2) LHDN's export -
+MADE as the portal's own code writes it, INVENTED UUIDs (`FILMEI1UUID...`), named "MADE" on the strip; (3) LHDN's facts typed through the ERP's own saves before the shoot, said in the strip. The voice says "drawn here, not filmed".
+**Honest limits (on the closing card):** LHDN's acceptance of the generated batch file is still not confirmed by a real upload (§13.5); demo books (posting shows "No conversion rate MYR to USD" - the film claims nothing about posting); synthetic drop event; not tax advice.
+**Guide gap closed first:** `docs/ERPUserGuide.md` §16 now covers "Do I have to?", the monthly loop (Complete, the batch file, your own upload, the answer back, the QR), received e-invoices and what is not covered; published by `scripts/safe_gh_deploy.sh`
+(guard PASS, canaries 200; `glassbowl_data.db` copied from the local copy as the policy says).
+**Not checked by a person:** the build judged pictures by numbers (WIN / TOP / T / Z), never by eye; the owner's viewing is the first human look.

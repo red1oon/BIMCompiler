@@ -1,0 +1,8 @@
+§VOICE_ERP_ASR row=n1 heard="Sell as usual in the ERP. When you complete" fitted_clip=13.54s span=1.02s bursts=4 (supporting only)
+§VOICE_ERP_ASR row=n3 heard="Bring LHDN answer back. Drop its file on the" fitted_clip=9.44s span=0.90s bursts=4 (supporting only)
+§VOICE_ERP_ASR row=close heard="ERP is now a utility no longer a luxury," fitted_clip=4.82s span=0.62s bursts=3 (supporting only)
+§VOICE_ERP_OLDNEW row=n1 occurrences=1 old_dur=14.66s new_dur=14.98s delta_per_occurrence=+0.32s (need >= +0.3) one_syllable_control_delta=-0.64s (must stay < +0.3) ok=True control_ok=True (files work/erp_old_n1.wav, work/erp_new_n1.wav; old text "Sell as usual in the ERP. When you complete a sale")
+§VOICE_ERP_OLDNEW row=n3 occurrences=1 old_dur=10.03s new_dur=10.41s delta_per_occurrence=+0.38s (need >= +0.3) one_syllable_control_delta=-0.53s (must stay < +0.3) ok=True control_ok=True (files work/erp_old_n3.wav, work/erp_new_n3.wav; old text "Bring LHDN's answer back. Drop its file on the ERP")
+§VOICE_ERP_OLDNEW row=close occurrences=1 old_dur=5.14s new_dur=5.55s delta_per_occurrence=+0.41s (need >= +0.3) one_syllable_control_delta=-0.45s (must stay < +0.3) ok=True control_ok=True (files work/erp_old_close.wav, work/erp_new_close.wav; old text "ERP is now a utility, no longer a luxury. It is gr")
+§VOICE_ERP_ASR_CONTROL the one-syllable replacement is not accepted as spelled on any row: True; the spelled form is longer by >= +0.3 s per occurrence on every row: True
+§VOICE_ERP_ASR_VERDICT PASS rows=3 failed=0 (decided by the duration delta; whisper writes "ERP" for both forms, so its transcript is supporting only)

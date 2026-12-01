@@ -1,0 +1,27 @@
+§GUARD OK   beat=w1 d.ei1Page=true expect=true spoken="ask the page"
+§GUARD OK   beat=w1 d.ei1Stall=true expect=true spoken="does not have to issue"
+§GUARD OK   beat=w1 d.ei1ExemptMillions=3 expect=3 spoken="three million"
+§GUARD OK   beat=w2 d.ei1Small=true expect=true spoken="one combined e-invoice a month"
+§GUARD OK   beat=w2 d.ei1SmallYear=2026 expect=2026 spoken="twenty twenty-six"
+§GUARD OK   beat=w2 d.ei1RelaxYear=2027 expect=2027 spoken="twenty twenty-seven"
+§GUARD OK   beat=w3 d.ei1Bigger=true expect=true spoken="bigger firms"
+§GUARD OK   beat=w3 d.ei1BiggerYear=2025 expect=2025 spoken="twenty twenty-five"
+§GUARD OK   beat=w3 d.ei1PerSale=10000 expect=10000 spoken="ten thousand"
+§GUARD OK   beat=n1 d.ei1Filed=true expect=true spoken="in the same save"
+§GUARD OK   beat=n1 d.ei1Sales=3 expect=3 spoken="sale"
+§GUARD OK   beat=n2 d.ei1Made=true expect=true spoken="one press"
+§GUARD OK   beat=n2 d.ei1FileDocs=2 expect=2 spoken="two e-invoices"
+§GUARD OK   beat=n3 d.ei1Answer=true expect=true spoken="answer back"
+§GUARD OK   beat=n3 d.ei1Valid=2 expect=2 spoken="both"
+§GUARD OK   beat=n4 d.ei1Qr=true expect=true spoken="reads back to the validation link"
+§GUARD OK   beat=n4 d.ei1NoErrors=true expect=true spoken="print"
+§GUARD digits in the voice (numbers are spelled in words): none
+§GUARD proof talk or first/novel/unique: none
+§GUARD not-said list for FILM=ei1 allows e-invoice: true
+§GUARD not-said N (a network or security claim, another product, Excel, many users / speed claims / compliance, price or licence detail, a real phone): none
+§GUARD "uploaded" spoken in: none ; measured over the PDF-page sessions: non-GET=0, external=0, page errors=0
+§GUARD network claim only over the PDF-page sessions (non-GET 0, external 0); the ERP pages are not claimed (other-host requests there: 0)
+§GUARD offline claim spoken in: none ; §FILM_OFFLINE reloadOk=undefined openOk=undefined editOk=undefined requestsWhileOffline=undefined failedWhileOffline=undefined serviceWorkerActive=undefined
+§GUARD closing line is the owner's, verbatim: yes
+§GUARD_CONTROL planted number 7777.77 is REJECTED (the guard can fail)
+§GUARD_VERDICT voice PASS facts=18 bad=0
