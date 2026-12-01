@@ -1,0 +1,25 @@
+    §PRINT-CONTRIB-REG id=lhdn-qr tables=c_invoice owner=org.kernel.einvoice-my
+§EINV-QR-LOAD mutant=none contributor=true
+§EINV-QR-Q1 va=QR rj=QR ca=words cons=none received=none fi=none iv=none old=QR none=none
+  §EINV-QR-CHECK case=Q1 key=valid OK rule="our own individual e-invoice, Valid: a block with the UUID, the validation time, "Status Valid" and the QR = the validation link"
+  §EINV-QR-CHECK case=Q1 key=rejection OK rule="rejection requested (still valid until cancelled, G §2.3.6): the same block with a QR, the status said"
+  §EINV-QR-CHECK case=Q1 key=cancelled OK rule="CANCELLED: a block with the words "cancelled with LHDN" and NO QR (a QR must never make it look valid)"
+  §EINV-QR-CHECK case=Q1 key=none OK rule="no block for a receipt in a CONSOLIDATED e-invoice, a RECEIVED (purchase) one, a Filed / Invalid one, or an invoice in no e-invoice"
+  §EINV-QR-CHECK case=Q1 key=old-row OK rule="a row filed before E4b (no IsSOTrx) counts as issued: it gets its block"
+§EINV-QR-Q2 modules=41 decoded="https://myinvois.hasil.gov.my/QRCASEUUID00000000000000/share/QRCASELONGID00000000000000000000" format=myinvois facts={"uuid":"QRCASEUUID00000000000000","longId":"QRCASELONGID00000000000000000000","portal":"production","host":"myinvois.hasil.gov.my"}
+  §EINV-QR-CHECK case=Q2 key=decode OK rule="jsQR (vendored) decodes the drawn QR to exactly the validation link https://myinvois.hasil.gov.my/QRCASEUUID00000000000000/share/QRCASELONGID00000000000000000000 (rebuilt, NOT the stored free text "https://evil.example/...")"
+  §EINV-QR-CHECK case=Q2 key=reader OK rule="our own reader (pdf/code_formats.js) recognises it as a MyInvois link with that UUID and long id on the production portal"
+  §EINV-QR-CHECK case=Q2 key=html OK rule="the receipt's block HTML carries the image with data-qr = the link, the title and the caption"
+  §EINV-QR-CHECK case=Q3 key=empty OK rule="no contributor -> the receipt gains nothing (contribHtml([]) is the empty string)"
+  §EINV-QR-CHECK case=Q3 key=no-lhdn OK rule="the generic print code (3905 chars) names no LHDN word"
+  §EINV-QR-CHECK case=Q3 key=asked OK rule="the receipt's render asks the contributors after its totals (render calls contribHtml(contribBlocks(rec), qrImg))"
+  §EINV-QR-CHECK case=Q3 key=stop OK rule="Stop removes the plugin's contributor (0 left)"
+§EINV-QR-Q1 verdict=PASS judged=5 failed=0
+§EINV-QR-Q2 verdict=PASS judged=3 failed=0
+§EINV-QR-Q3 verdict=PASS judged=4 failed=0
+§EINV-QR verdict=PASS judged=12 failed=0
+§EINV-QR-MUTANT MQ1-cancelled-given-qr target=Q1 KILLED child="§EINV-QR-Q1 verdict=FAIL judged=5 failed=1 mutant=MQ1-cancelled-given-qr"
+§EINV-QR-MUTANT MQ2-consolidated-given-block target=Q1 KILLED child="§EINV-QR-Q1 verdict=FAIL judged=5 failed=1 mutant=MQ2-consolidated-given-block"
+§EINV-QR-MUTANT MQ3-stored-url-used target=Q2 KILLED child="§EINV-QR-Q2 verdict=FAIL judged=3 failed=3 mutant=MQ3-stored-url-used"
+§EINV-QR-MUTANT MQ4-receipt-not-asking target=Q3 KILLED child="§EINV-QR-Q3 verdict=FAIL judged=4 failed=1 mutant=MQ4-receipt-not-asking"
+§EINV-QR-MUTANTS killed=4 of=4 verdict=PASS

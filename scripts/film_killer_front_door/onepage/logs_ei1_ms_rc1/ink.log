@@ -1,0 +1,36 @@
+§INK_CONTROL blank canvas rejected=true not-drawn rejected=true blank picture of a drawn canvas rejected=true good page accepted=true (the check can fail)
+§INK_VERDICT N/A stills=0 bad=0 (no PDF-page still was judged)
+§BANNER_CONTROL a cropped-out, an undrawn and a blank-picture banner are rejected: true
+§BANNER_VERDICT N/A stills=0 bad=0
+§LIT_CONTROL fewer than three lit cells are rejected: true
+§LIT_VERDICT N/A stills=0 bad=0
+§WIN OK   still=w0_page tries=1 {"ok":true,"pictureStdev":0.104,"clip":[0,55,850,458]}
+§WIN OK   still=w1_q tries=1 {"ok":true,"pictureStdev":0.144,"clip":[0,184,850,677]}
+§WIN OK   still=w1_r tries=1 {"ok":true,"outcome":"TIDAK_WAJIB","pictureStdev":0.194,"clip":[0,867,850,389]}
+§WIN OK   still=w2_q tries=1 {"ok":true,"pictureStdev":0.144,"clip":[0,184,850,677]}
+§WIN OK   still=w2_r tries=1 {"ok":true,"outcome":"WAJIB_RELAKSASI","pictureStdev":0.204,"clip":[0,867,850,277]}
+§WIN OK   still=w3_q tries=1 {"ok":true,"pictureStdev":0.144,"clip":[0,184,850,677]}
+§WIN OK   still=w3_r tries=1 {"ok":true,"outcome":"WAJIB","pictureStdev":0.196,"clip":[0,867,850,232]}
+§WIN OK   still=n0_home tries=1 {"ok":true,"pictureStdev":0.184,"clip":[0,0,1700,540]}
+§WIN OK   still=n1_register tries=1 {"ok":true,"rows":["Organization e-Invoice No e-Invoice Type Consolidated Date From Date To Buyer TIN Total Lines Tax Total Grand Total Status LHDN UUID Date Validated Sales Transaction Seller TIN","H
+§WIN OK   still=n2_made tries=1 {"ok":true,"pictureStdev":0.188,"clip":[0,0,1700,540]}
+§WIN OK   still=n3_answer tries=1 {"ok":true,"note":{"file":"Documents_export_MADE.xlsx","state":"recorded","text":"Documents_export_MADE.xlsx: LHDN's answer from the portal's Documents export (en): 2 e-invoice(s) updated (2 Valid)"},
+§WIN OK   still=n3_register tries=1 {"ok":true,"rows":["Organization e-Invoice No e-Invoice Type Consolidated Date From Date To Buyer TIN Total Lines Tax Total Grand Total Status LHDN UUID Date Validated Sales Transaction Seller TIN","H
+§WIN OK   still=n4_print tries=1 {"ok":true,"pictureStdev":0.369,"clip":[0,9,1700,508]}
+§WIN_CONTROL a window that does not hold the named record, and a blank picture, are rejected: true
+§WIN_VERDICT PASS stills=13 bad=0
+§TOP OK   still=w0_page kind=dom cutThrough=0
+§TOP OK   still=w1_q kind=dom cutThrough=0
+§TOP OK   still=w1_r kind=dom cutThrough=0
+§TOP OK   still=w2_q kind=dom cutThrough=0
+§TOP OK   still=w2_r kind=dom cutThrough=0
+§TOP OK   still=w3_q kind=dom cutThrough=0
+§TOP OK   still=w3_r kind=dom cutThrough=0
+§TOP OK   still=n0_home kind=dom cutThrough=0
+§TOP OK   still=n1_register kind=dom cutThrough=0
+§TOP OK   still=n2_made kind=dom cutThrough=0
+§TOP OK   still=n3_answer kind=dom cutThrough=0
+§TOP OK   still=n3_register kind=dom cutThrough=0
+§TOP OK   still=n4_print kind=dom cutThrough=0 REFRAMED y 60 -> 9
+§TOP_CONTROL a deliberately mis-cropped still is measured as cut: true [["dom",6]]
+§TOP_VERDICT PASS stills=13 bad=0 reframed=1
