@@ -7,6 +7,20 @@
 
 ## ▶▶ RESUME HERE — call sign **'resume killer'** (rewritten 2026-11-29 after the THIRD session; read this block, then the sections it names)
 
+### ▶ NEXT SESSION - WORK TO ZERO (owner 2026-12-01: *"Films are ok. Just solve the rest for new session"*)
+Films 7 EN + MS are ACCEPTED - no rc2. Work this list top to bottom (spec section first, witness, live check, mark ✅ here); the facts behind each item are in §49.2 / §49.3.
+1. **Scan progress + early bubbles:** while a long PDF is searched, the Codes line says "Looking for codes: page n of m" (it is one fixed line today, `pdf/index.html` scanCodes);
+   each code gets its target and bubble AS IT IS FOUND (the scanner's `onCode` exists, the page does not use it). Witness: a long made PDF - the line counts up, a page-1 code's bubble opens before the scan ends.
+2. **The bubble must not cover the page's text:** when the side of the code would cover text, open it above or below the code (§49.3 item 1). Witness: on the FILM 7 letters, the bubble's box overlaps no text run of the page.
+3. **The payment bubble reads small / its title wraps "page / 1"** (§49.3 item 2): fit the title on one line, a readable size.
+4. **Log wording:** a code no row knows is logged `p1:unknown:unreadable` in `§PDFCODES-READ` - log `unknown`, keep `unreadable` for a known row whose parse failed.
+5. **The word "safe" in the web-address limit line** ("It does not say the site is safe or genuine"): reword without the word (the films avoid it) - same meaning: the bubble states facts, not a verdict.
+6. **BarcodeDetector's path in W-CODE-BUBBLE** (headless Linux has none): stub it as W-INVOICE-CODES B1 does and judge the box + bubble through it.
+7. **Prior-art search across the WHOLE SUITE** (owner 2026-12-01: *"as a whole system and suite framework we arrange together"* - the novelty is the suite, not one piece): the full P8 search
+   (one-page PDF editor + totals that follow + history inside the file + drop-to-ERP draft + code bubble, light and offline) BEFORE any public "novel" claim. Write it as a section here.
+8. ⛔ **BLOCKED - the one question for the owner:** the count-only probe of the PDFs on this machine (§17 privacy rules: numbers only) was REFUSED by the session's permission check
+   on 2026-12-01. Ask: "May a session scan your home-folder PDFs by count only for the QR reader (no names, paths or content kept)?" - then run it, or skip it.
+
 ### What this lane is
 **Two products that meet through a FILE** (§27, §29). (1) **The PDF handler** - one page, alone, light, works with the network off: open a PDF, edit its
 text where it stands, totals follow like a spreadsheet, history travels inside the file; it SAVES, and it never talks to the ERP. (2) **The ERP drop-in** -
