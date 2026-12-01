@@ -3710,7 +3710,7 @@
 <p>If a page carries an invoice QR code, the <strong>Codes</strong> panel reads it on your device and says what it holds: a <strong>MyInvois</strong> validation link (Malaysia, with the invoice's UUID and a <em>Verify on the MyInvois portal</em> link), a <strong>ZATCA</strong> code (Saudi Arabia: seller, VAT number, time, total, VAT), a Swiss <strong>QR-bill</strong> or an <strong>EPC</strong> payment code. If the code and the printed page disagree, it says so: "The QR code says the total is 199.50; the page prints 189.50." It never says an invoice is "valid": only the authority's portal can, so it gives you the link.</p>
 <p><strong>This is a concept.</strong> It was never tried on a real MyInvois or ZATCA invoice, it does not check validity or cancellation, and India's GST code is not read. A QR code holds no lines: it checks the header and the total only.</p>
 <h3 id="point-at-any-code-see-where-it-goes-before-anything-opens">Point at any code: see where it goes before anything opens<a class="headerlink" href="#point-at-any-code-see-where-it-goes-before-anything-opens" title="Permanent link">&para;</a></h3>
-<p><img alt="A made delivery letter: the pointer rests on its QR code and the bubble shows the whole address - plain http, a bare IP number, a user name before &quot;@&quot; - with the link opened only by a click" src="../img/pdf_guide/code_bubble.png" /></p>
+<p><img alt="A made delivery letter: the pointer rests on its QR code and the bubble, opened below the code clear of the letter's text, shows the whole address - plain http, a bare IP number, a user name before &quot;@&quot; - with the link opened only by a click" src="../img/pdf_guide/code_bubble.png" /></p>
 <p>A QR code in a PDF is a link you cannot read with your eyes, and a phone opens it in one tap. On this page, <strong>rest the pointer on any code</strong> (or tap it on a phone) and a bubble says what it holds <strong>before anything opens</strong>:</p>
 <ul>
 <li><strong>A web address:</strong> the whole address and the site it really goes to, with plain facts a lure tends to hide: <em>plain http, not https</em>; <em>a bare IP number, not a name</em>; <em>a user name before "@", so the site is not what it seems</em>; <em>letters from another alphabet that look like familiar ones</em> (it shows how the name reads).</li>
@@ -3719,7 +3719,7 @@
 <li><strong>A contact card, an e-mail, a phone number, a text message, a map point, plain text:</strong> what it holds, in words.</li>
 <li><strong>Anything else:</strong> <em>"a code this page does not know"</em>, with its raw text to copy.</li>
 </ul>
-<p>Pointing opens nothing and sends nothing: a link opens only when you <strong>click</strong> it. The bubble states facts; it does not say a site is safe, it does not check who owns a bank account (your bank app shows the real account holder before you pay), and it does not catch every lure.</p>
+<p>Pointing opens nothing and sends nothing: a link opens only when you <strong>click</strong> it. The bubble states facts, not a verdict on a site; it does not check who owns a bank account (your bank app shows the real account holder before you pay), and it does not catch every lure.</p>
 <h2 id="7-into-the-books-drop-the-file-on-the-erp">7. Into the books: drop the file on the ERP<a class="headerlink" href="#7-into-the-books-drop-the-file-on-the-erp" title="Permanent link">&para;</a></h2>
 <p><img alt="A PDF carrying its own invoice data, dropped on the ERP: a draft supplier invoice, In Progress, nothing posted" src="../img/pdf_guide/erp_draft.png" /></p>
 <p>The ERP is a browser twin of iDempiere. A file dropped on it becomes a <strong>draft</strong> document in the standard window, the file attached; <strong>nothing is posted</strong> until you press Complete yourself, as with any document typed by hand.</p>
@@ -3755,7 +3755,7 @@
 <ul>
 <li><strong>Totals follow</strong> on documents where the page understood the table; on many real PDFs it finds no table it can prove, and then nothing follows.</li>
 <li><strong>Marks for the ERP</strong> are made on page 1, and an invoice's lines must be on one page. Pre-filled marks are proved on the sample invoice, not on real ones.</li>
-<li><strong>Codes on the page</strong> are a concept (section 6). The bubble was tested on codes made for the purpose and on public sample documents, not yet on real lures; on a long document the bubbles appear only when the whole file has been searched.</li>
+<li><strong>Codes on the page</strong> are a concept (section 6). The bubble was tested on codes made for the purpose and on public sample documents, not yet on real lures; on a long document the Codes line counts the pages as it searches ("page 12 of 70"), and each code's bubble works as soon as that code is found. The bubble opens beside the code where that covers no text of the page, else below or above it.</li>
 <li><strong>Not yet checked:</strong> Excel and WPS opening the saved <code>.xlsx</code>; a real drag of a file from your file manager onto the ERP; marking on a phone; dropping a PDF on the ERP with the network off.</li>
 <li><strong>A digital signature</strong> in a PDF is broken by any change: the edited file is a revision, not the signed original.</li>
 <li><strong>The ERP runs on demo books</strong> with one fixed demo login.</li>
