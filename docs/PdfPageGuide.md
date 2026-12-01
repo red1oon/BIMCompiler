@@ -84,6 +84,20 @@ If a page carries an invoice QR code, the **Codes** panel reads it on your devic
 
 **This is a concept.** It was never tried on a real MyInvois or ZATCA invoice, it does not check validity or cancellation, and India's GST code is not read. A QR code holds no lines: it checks the header and the total only.
 
+### Point at any code: see where it goes before anything opens
+
+![A made delivery letter: the pointer rests on its QR code and the bubble shows the whole address - plain http, a bare IP number, a user name before "@" - with the link opened only by a click](img/pdf_guide/code_bubble.png)
+
+A QR code in a PDF is a link you cannot read with your eyes, and a phone opens it in one tap. On this page, **rest the pointer on any code** (or tap it on a phone) and a bubble says what it holds **before anything opens**:
+
+- **A web address:** the whole address and the site it really goes to, with plain facts a lure tends to hide: *plain http, not https*; *a bare IP number, not a name*; *a user name before "@", so the site is not what it seems*; *letters from another alphabet that look like familiar ones* (it shows how the name reads).
+- **A payment code** (DuitNow and the EMVCo family): who gets the money, the amount, and whether the code's check digits match. A code whose amount was changed says *"the code was damaged or altered"*.
+- **A Wi-Fi code:** the network name; the password stays hidden until you press **Show**.
+- **A contact card, an e-mail, a phone number, a text message, a map point, plain text:** what it holds, in words.
+- **Anything else:** *"a code this page does not know"*, with its raw text to copy.
+
+Pointing opens nothing and sends nothing: a link opens only when you **click** it. The bubble states facts; it does not say a site is safe, it does not check who owns a bank account (your bank app shows the real account holder before you pay), and it does not catch every lure.
+
 ## 7. Into the books: drop the file on the ERP
 
 ![A PDF carrying its own invoice data, dropped on the ERP: a draft supplier invoice, In Progress, nothing posted](img/pdf_guide/erp_draft.png)
@@ -129,7 +143,7 @@ The ERP's **Excel Report** pill runs a report (two Thai samples are built in) an
 
 - **Totals follow** on documents where the page understood the table; on many real PDFs it finds no table it can prove, and then nothing follows.
 - **Marks for the ERP** are made on page 1, and an invoice's lines must be on one page. Pre-filled marks are proved on the sample invoice, not on real ones.
-- **Codes on the page** are a concept (section 6).
+- **Codes on the page** are a concept (section 6). The bubble was tested on codes made for the purpose and on public sample documents, not yet on real lures; on a long document the bubbles appear only when the whole file has been searched.
 - **Not yet checked:** Excel and WPS opening the saved `.xlsx`; a real drag of a file from your file manager onto the ERP; marking on a phone; dropping a PDF on the ERP with the network off.
 - **A digital signature** in a PDF is broken by any change: the edited file is a revision, not the signed original.
 - **The ERP runs on demo books** with one fixed demo login.
