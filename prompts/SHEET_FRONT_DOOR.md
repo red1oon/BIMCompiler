@@ -135,6 +135,9 @@ check in `witness_pdf_history_page.js`; 41-B crop + page numbers; marks beyond p
   what the read found, 29.5 / 29.8 build specs, 29.7 / 29.10 results, 29.9 prior art, 29.11 the review film's findings) · §30 totals follow (30.3 the other
   formulas) · §31 the window host · §32 Donate · §33 the vision review · §34 marks on the PDF page + the ERP reads a dropped PDF (34.4 result and open list).
 
+**NEW 2026-12-01 (owner): §49 CONCEPT - point at ANY code on a PDF page, a bubble says what it holds (general QR rows + the code's box; the safety case: see where a link goes before it opens). Spec
+only, NOT built; after the e-invoice lane's E3b. For e-invoices §43 already suffices.**
+
 ## 0. Why (owner, 2026-11-27)
 The owner wants a harmless "Trojan horse": users start from what they already use, their own Excel or PDF, with a simple
 promise like *Prepare an Invoice*, not from an ERP window. Owner: *"the entry point as simple as their own Excel, and they
@@ -3409,3 +3412,24 @@ refused naming BT-152; allowances / charges stay refused as §40. `witness_ci_ti
 this change. **LIVE (coordinator, 2026-11-30, after `gh workflow run deploy-pages.yml` - the bot's merge started no deploy, as CODE_ARCHITECTURE_DESIGN §F.29 says):**
 `MI_BASE=https://red1oon.github.io/bim-ootb/` -> `§MYINV-VERDICT PASS judged=18 failed=0`, C1-C8 OK on the live site, `requestsToOtherHosts=0`. **Next (§48.1 order, now owned by
 `prompts/EINVOICE_MY.md`):** the e-Invoice Malaysia plugin's batch-upload Excel for the DIY loop -> the QR stamp on the PDF -> slice B mock.
+
+## 49. CONCEPT - point at ANY code on the page and a bubble says what it holds (owner 2026-12-01; spec before code; NOT built)
+Owner, verbatim: *"So what we did so far on PDF to recognise and check an e-invoice QR code is sufficient? Should we make QR read more general where a hover it will give a bubble giving its contents?
+Just a killer idea to wrap up for the pdf editor prompt"*.
+**Measured first (bim-ootb `pdf/index.html` showCodes, `pdf/code_scan.js`, `pdf/code_formats.js`, as merged with §43):** every code on a page is found and decoded ON THE DEVICE; a KNOWN format
+(MyInvois link, ZATCA TLV, Swiss QR-bill, EPC) is explained in a SIDE LIST by page number, with its links and the printed-total check; an UNKNOWN code says only "Unknown code" (its content is not
+shown); the scanner knows each code's box (jsQR `location`, used to blank it before looking for the next) but does not RETURN it, so nothing can be drawn on the code itself.
+**For e-invoices §43 is enough** (found, explained, LHDN's verify link, the total cross-checked). This section makes the SAME reading general and puts it where the eye already is.
+1. **Where:** the scanner returns each code's box (page coordinates); the page lays a transparent target over it. Pointing at it (hover; a TAP on a phone) opens a bubble; the side list stays and the
+   two select each other. Nothing is decoded twice (the scan's result is the bubble's).
+2. **What the bubble says - EVERY code, in plain words, nothing hidden:** a known format = its §43 words + links + checks; a GENERAL code = new ROWS of the ONE table (no `if`), each read from its
+   publisher: a web address (the FULL address and its host shown plainly; never opened by pointing, only by a click on the shown link), plain text, a Wi-Fi join code (network name; the password
+   masked until asked), a contact card (vCard / MECARD), mail / phone / SMS, a map point; a payment code (EMVCo merchant-presented QR - DuitNow's family; the row is written only from PayNet's / EMVCo's
+   published specification, read first, never guessed); anything else = "a code this page does not know" + its raw text (shortened, copyable).
+3. **Why it matters (the honest case):** a QR in a PDF is a link you cannot read with your eyes; phone scanners open it in one tap. The bubble shows WHERE it goes BEFORE anything opens - the safety
+   gain (QR phishing in documents is a known lure; the page states facts, it does not judge "safe"). Second, convenience: copy a Wi-Fi password, a contact, an account number off a page.
+4. **Limits, said:** a bubble shows what the code CONTAINS, not whether it is genuine (validity stays the issuer's: LHDN's link, a bank's app); no network call; no code is followed by pointing.
+5. **Witness W-CODE-BUBBLE (when built):** a MADE PDF with one code of each new row + an unknown one + the §43 corpus -> each target sits on its code's box (± 2 px), the bubble's words equal the row's
+   parse of the same bytes, the unknown code's raw text shown, 0 requests on pointing, a web address never opened by pointing; mutants: a row removed (its code now "does not know" + raw), the box
+   not returned (no target drawn), a link opened on hover.
+**Order:** after the e-invoice lane's E3b (owner 2026-12-01: finish the ERP loop first); small: the decoder, table and side list exist - this adds the box, the bubble and the rows.
