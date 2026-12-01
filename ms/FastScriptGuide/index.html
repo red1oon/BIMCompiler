@@ -1,0 +1,4833 @@
+
+<!doctype html>
+<html lang="ms" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Construction is manufacturing. A building IS its Bill of Materials.">
+      
+      
+        <meta name="author" content="Redhuan D. Oon">
+      
+      
+        <link rel="canonical" href="https://red1oon.github.io/BIMCompiler/FastScriptGuide/">
+      
+      
+        <link rel="prev" href="../ProposerGuide/">
+      
+      
+        <link rel="next" href="../FastScriptReference/">
+      
+      
+        
+          <link rel="alternate" href="../../FastScriptGuide/" hreflang="en">
+        
+          <link rel="alternate" href="../../es/FastScriptGuide/" hreflang="es">
+        
+          <link rel="alternate" href="../../fr/FastScriptGuide/" hreflang="fr">
+        
+          <link rel="alternate" href="../../de/FastScriptGuide/" hreflang="de">
+        
+          <link rel="alternate" href="../../id/FastScriptGuide/" hreflang="id">
+        
+          <link rel="alternate" href="../../ja/FastScriptGuide/" hreflang="ja">
+        
+          <link rel="alternate" href="../../zh/FastScriptGuide/" hreflang="zh">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Fast Script Guide (one door: commands and scripts) - BIM Intent Compiler</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  <script data-goatcounter="https://red1oon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  
+  <meta name="robots" content="noindex">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fast-script-user-guide" class="md-skip">
+          Langkau tajuk talian
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Pengepala">
+    <a href="../" title="BIM Intent Compiler" class="md-header__button md-logo" aria-label="BIM Intent Compiler" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BIM Intent Compiler
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Fast Script Guide (one door: commands and scripts)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Pilih bahasa">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../FastScriptGuide/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../es/FastScriptGuide/" hreflang="es" class="md-select__link">
+              Español (Latinoamérica)
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../fr/FastScriptGuide/" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../de/FastScriptGuide/" hreflang="de" class="md-select__link">
+              Deutsch
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../id/FastScriptGuide/" hreflang="id" class="md-select__link">
+              Bahasa Indonesia
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../ja/FastScriptGuide/" hreflang="ja" class="md-select__link">
+              日本語
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../zh/FastScriptGuide/" hreflang="zh" class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cari" placeholder="Cari" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Carian">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Padam" aria-label="Padam" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Siap carian
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source md-header__source--stacked">
+        <a href="https://github.com/red1oon/bim-ootb" title="red1oon/bim-ootb on GitHub" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    OOTB
+  </div>
+</a>
+        <a href="https://github.com/red1oon/BIMCompiler" title="red1oon/BIMCompiler on GitHub" class="md-source" id="bim-compiler-source" target="_blank" rel="noopener">
+          <div class="md-source__icon md-icon">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+          </div>
+          <div class="md-source__repository" id="bim-compiler-repository">
+            Compiler
+          </div>
+        </a>
+        <span id="repo-totals" class="md-source-totals" title="Combined stars / forks across both repos"></span>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tab" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start Here
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../BIMUserGuide/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  The 3 Apps
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../DeveloperGuide/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Go Deeper
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../SpatialCompilationPaper/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Papers & Positioning
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../HalalTrace/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Prototypes & Demos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../PROJECT_CHRONOLOGY/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  History & Legacy
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="BIM Intent Compiler" class="md-nav__button md-logo" aria-label="BIM Intent Compiler" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    BIM Intent Compiler
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/red1oon/bim-ootb" title="red1oon/bim-ootb on GitHub" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    OOTB
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start Here
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start Here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📖 User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BIMToolsGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🧰 BIM Tools — User Manual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OFFLINE_INSTALL_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🔒 Fully Offline / Air-Gapped Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../WhatsNew/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🆕 What's New
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AboutMore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About BIM OOTB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FeatureComparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature Comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MigrateComparisonPaper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrate & Compare (ERP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TwoAppsOneKernel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two Apps, One Kernel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../TwoAppsOneKernelInfographicLandscape.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One Page InfoGraphics - Landscape
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bench_suite.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmark Comparison (live)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../age_demo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Does Your ERP Age? (live)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MANIFESTO/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The ERP World View
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribute
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The 3 Apps
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The 3 Apps
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BIMUserGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BIM Viewer Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AskFirstSteps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewer Ask — First Steps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ModellerFirstSteps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modeller — First Steps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ModellerGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DAGeVu Modeller — User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ProposerGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Proposer Guide (propose an edit, get the proof)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fast Script Guide (one door: commands and scripts)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fast Script Guide (one door: commands and scripts)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Jadual kandungan">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Jadual kandungan
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-install" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to install
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-with-red1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start with red1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-words-you-use-most" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The words you use most
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The words you use most">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bim-buildings-and-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bim: buildings and models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mis-records-tables-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mis: records, tables, files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erp-documents-and-processes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        erp: documents and processes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-a-building-to-its-order-cost-the-offer-post" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From a building to its order: cost, the offer, post
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#all-the-words" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        All the words
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-not-checked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is not checked
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#for-developers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For developers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-verbs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The verbs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-this-page-stays-true" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How this page stays true
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FastScriptReference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fast Script Reference (every command with its output)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DXF2BIMGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2D Drawings → BIM (DXF2BIM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DXF2BIM_Yellow_List/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DXF2BIM — the yellow list (what you fill in, defaults used)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DXF2BIM_Prior_Art/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DXF2BIM — prior art (what is new, what we learned, cost of using others)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DXF2BIM_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DXF2BIM — format contract (marks, outputs, registry, codes; generated)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ERPUserGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kernel-ERP User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EInvoiceMalaysia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    e-Invoice Malaysia (MyInvois)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TillUserGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    uniCenta-style Till & Kitchen Screen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CapexDashboardGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BIM → ERP and CAPEX Dashboard — for iDempiere users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CapexUATGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAPEX UAT Guide — step-by-step test script
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ERP_FirstSetup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kernel-ERP — Your First Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MigrationGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration User Guide (Odoo · Business Central · SAP Business One)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OdooMigration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moving from Odoo — how it works, what is proven
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NinjaExcelReport_UserManual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NinjaExcel Report — User Manual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PdfPageGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The PDF page: change, check, organise, into the books
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HRBIMAssetGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HR / Tenancy / Operate Module
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CivilWorksGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Civil Works — Step by Step
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TeamsOverlayGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teams Overlay — Collaboration & Optics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Go Deeper
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Go Deeper
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DeveloperGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer Guide (read first if you will change the code)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ArchitectureOverview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Overview (for reviewers)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../FoldEngineBlackBook.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fold Engine Black Book (dev manual)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HolyGrail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Holy Grail (editable rules, live)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ERPConceptRosetta.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-ERP Rosetta Stone (concept + cost)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BIM_Modeller_OOTB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BIM Modeller OOTB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SpatialERP_OOTB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spatial ERP — Every Record Has a Place
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SpatialERPIntegration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spatial ERP × BIM × HR — One Building, One Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DistributedERP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed ERP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TermsHowToVerify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to verify the terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ERP_AI_ADVISORY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Letting an AI work on the ERP, safely
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SQLiteWasmArchitectureActual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the Database Works (big picture)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ViewerComponentModel.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewer Component Model (dev architecture)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CLASH_DETECTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clash Detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../JKR_SKATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset Classification & JKR/SKATA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IFC_ExportGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IFC Export Guide (for the BIM author)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TimeMachine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time Machine (4D Scheduling & Editing)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4D5DAnalysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4D/5D Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BIMtoProject/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BIM → Project Order (ERP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ModellerKernelFold/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometry as a Signed-Log Fold
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers & Positioning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Papers & Positioning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SpatialCompilationPaper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deterministic Spatial Compilation (academic paper)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AIProposerDefensiveDisclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Defensive Disclosure: an Outside AI Proposes, the App Decides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DXF2BIM_TechnicalNote/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DXF2BIM — Deterministic 2D ⇄ BIM Round Trip (technical note)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BrowserScaleBenchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser-Scale Benchmark (one tab, local first)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EnterpriseAuthentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enterprise Authentication (security)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../StrategicIndustryPositioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategic Positioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LocalFirstPriorArt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local-First Prior Art
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LegacyOracleAdapterSpec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Legacy-as-Oracle Adapter (migrate / test an ERP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ShipYard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beyond Buildings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RouteTemplate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Find & Navigate (wayfinding)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../halal/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prototypes & Demos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Prototypes & Demos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HalalTrace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Halalan Thayiban — halal track & trace (paper)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glassbowl.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glassbowl — the ERP engine as data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glassbowl_gravity.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glassbowl · Gravity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RetailScaleStory.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retail at Scale — two messages a day (benchmark story)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bim_architecture_viz.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How it works — interactive architecture tour
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    History & Legacy
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    History & Legacy
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROJECT_CHRONOLOGY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Chronology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../VibeProgramming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vibe Programming — AI + Domain Expertise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4DGenerator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The 4D Generator — Failure Catalogue & AI Findings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EnablingTechTimeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enabling-Tech Timeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RED_PILL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Red Pill — Design From Grammar (origin)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LAST_MILE_PROBLEM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Last Mile — drift tracking (Java era)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BIMERPPaper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Construction Economy / ERP Wave (Java era)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SYSTEMS_INSTALLER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Self-Host the Java toolchain (legacy installer)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Jadual kandungan">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Jadual kandungan
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-install" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to install
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-with-red1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start with red1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-words-you-use-most" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The words you use most
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The words you use most">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bim-buildings-and-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bim: buildings and models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mis-records-tables-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mis: records, tables, files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erp-documents-and-processes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        erp: documents and processes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-a-building-to-its-order-cost-the-offer-post" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From a building to its order: cost, the offer, post
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#all-the-words" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        All the words
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-not-checked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is not checked
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#for-developers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For developers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-verbs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The verbs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-this-page-stays-true" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How this page stays true
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  <p class="i18n-note"><small>Halaman ini belum diterjemahkan; dipaparkan dalam bahasa Inggeris. <a href="https://red1oon.github.io/BIMCompiler/FastScriptGuide/">Halaman bahasa Inggeris</a>.</small></p>
+  
+                  
+
+
+  
+  
+
+
+<h1 id="fast-script-user-guide">Fast Script User Guide<a class="headerlink" href="#fast-script-user-guide" title="Permanent link">&para;</a></h1>
+<p><strong>One short command at a time, for BIM and ERP, with the app's own answer back. The same words work for you at a terminal and for an AI.</strong></p>
+<p>Think of it as SQL on steroids: one line reads or changes records, but every line goes through the same rules the windows use, and prints what it did. You type short words at one prompt, <code>red1</code>. Each word prints the full line it runs (after <code>→</code>), so you learn the long form as you go. There is no AI in it.</p>
+<div class="admonition warning">
+<p class="admonition-title">What a good answer does not mean</p>
+<p>An answer with no problem <strong>never means safe, compliant or good</strong>. Each answer lists what was not checked, and <a href="#what-is-not-checked">What is not checked</a> says so again. A structural engineer has the last word.</p>
+</div>
+<h2 id="how-to-install">How to install<a class="headerlink" href="#how-to-install" title="Permanent link">&para;</a></h2>
+<p>You need Node 18 or newer (these steps ran on Node 18.19). There are two ways in.</p>
+<p><strong>The full checkout</strong> gives you red1, BIM, ERP, the Viewer and everything below. Clone it, then start red1 from its top folder:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/red1oon/bim-ootb
+<span class="nb">cd</span><span class="w"> </span>bim-ootb
+node<span class="w"> </span>common/door/red1.js
+</code></pre></div>
+<p>Type <code>exit</code> to leave. To type just <code>red1</code> from anywhere, run <code>npm link</code> once in that folder. To check that it works, ask for its version line:</p>
+<!-- run: red1_version -->
+<div class="highlight"><pre><span></span><code>$ node common/door/red1.js --version | sed -e &#39;s/^Copyright[^·]*· //&#39; -e &#39;s/ · [0-9a-f]\{8\}$//&#39;
+red1 1.0.0 · 78 verbs · 30 words
+</code></pre></div>
+<p><strong>The six-file download</strong> is for the door alone with the Modeller verbs, no checkout. Make an empty folder, install the browser engine the Modeller needs, and fetch the six files:</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>fastscript<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>fastscript
+npm<span class="w"> </span>init<span class="w"> </span>-y
+npm<span class="w"> </span>install<span class="w"> </span>puppeteer@24
+curl<span class="w"> </span>-O<span class="w"> </span>https://red1oon.github.io/bim-ootb/modeller/tools/edit_cli.js
+curl<span class="w"> </span>-O<span class="w"> </span>https://red1oon.github.io/bim-ootb/modeller/tools/bim_mcp.js
+curl<span class="w"> </span>-O<span class="w"> </span>https://red1oon.github.io/bim-ootb/common/door/door.js
+curl<span class="w"> </span>-O<span class="w"> </span>https://red1oon.github.io/bim-ootb/common/door/verbs.json
+curl<span class="w"> </span>-O<span class="w"> </span>https://red1oon.github.io/bim-ootb/common/door/msg_core.js
+curl<span class="w"> </span>-O<span class="w"> </span>https://red1oon.github.io/bim-ootb/common/door/vocab/messages.json
+</code></pre></div>
+<p>Keep all six in one folder. <code>door.js</code> reads the verb list from <code>verbs.json</code> and its messages from <code>messages.json</code> (through <code>msg_core.js</code>), and runs <code>edit_cli.js</code>, which opens the live Modeller page with no window. If a file is missing the door says which one and prints its <code>curl</code> line. Everything else on this page needs the checkout; the <a href="#the-verbs">verb table</a> says which verb needs which.</p>
+<h2 id="start-with-red1">Start with red1<a class="headerlink" href="#start-with-red1" title="Permanent link">&para;</a></h2>
+<p>On a terminal <code>red1</code> greets you once, then waits at its prompt. This is exactly what it prints (the commit at the end of the version line is cut off, because it changes with every commit):</p>
+<!-- run: greet -->
+<div class="highlight"><pre><span></span><code>$ (sleep 4; printf &#39;exit\r&#39;) | RED1_LOG=/tmp/fast_guide_greet.log RED1_HISTORY=/tmp/fast_guide_greet.hist BIM_DOOR_JOURNAL=/tmp/fast_guide_greet.journal script -qec &#39;node common/door/red1.js&#39; /dev/null | tr -d &#39;\r&#39; | sed -e &#39;s/\x1b\[[0-9;?]*[a-zA-Z]//g&#39; -e &#39;s/ · [0-9a-f]\{8\}$//&#39;
+Welcome to red1, the scripting door into BIM and ERP, stored in SQLite.
+REMEMBER THE NAME.
+Copyright (c) 2026 Redhuan D. OON · red1 1.0.0 · 78 verbs · 30 words
+Type help for the list of commands (or bim, mis, erp for one group).
+Tip: type level student for fuller help on each word (red1 --fast opens without tips).
+
+red1&gt; exit
+</code></pre></div>
+<p><strong>How to read the blocks on this page.</strong> The line after <code>$</code> is how the page's test runs the command: it uses scratch files (emptied first, so a run never touches your own data), cuts the timings and hides the log. At your own prompt you type only the words, such as <code>cd Duplex</code>. Under it is exactly what red1 printed.</p>
+<p>Read it as a map. The version line says how many door verbs (the long form) and short words red1 has. <code>help</code> shows the short words in three groups; <code>help bim</code>, <code>help mis</code> or <code>help erp</code> shows one group:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>What it is for</th>
+<th>Start with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>bim</strong></td>
+<td>buildings and models: count, clash, cost, schedule, the Modeller</td>
+<td><code>cd Duplex</code></td>
+</tr>
+<tr>
+<td><strong>mis</strong></td>
+<td>records, tables, files and Ninja workbooks: list, create, change, load</td>
+<td><code>cd Order</code></td>
+</tr>
+<tr>
+<td><strong>erp</strong></td>
+<td>documents and processes: complete, void, close, run a process, post a building to its order</td>
+<td><code>cd Order</code></td>
+</tr>
+</tbody>
+</table>
+<!-- run: red1_help -->
+<div class="highlight"><pre><span></span><code>$ node common/door/red1.js help 2&gt;/dev/null
+red1: type a short word; red1 prints the full line it runs (→ …), then runs it.
+  bim   buildings and models            start with: cd Duplex   (16 words)
+  mis   records, tables, files, Ninja   start with: cd Order   (11 words)
+  erp   documents and processes         start with: cd Order   (8 words)
+  everywhere: cd &lt;place&gt; · #&lt;number&gt; · pwd · role &lt;id&gt; · login &lt;user&gt; · history [N] · report · exit
+Type bim, mis or erp for its words · help &lt;word&gt; for one word (level student first for the full explanation) · help verbs for the full door lines.
+</code></pre></div>
+<p>One group lists its words, each with an example you can type. <code>erp</code> is the shortest:</p>
+<!-- run: red1_help_erp -->
+<div class="highlight"><pre><span></span><code>$ node common/door/red1.js &#39;help erp&#39; 2&gt;/dev/null
+erp: documents and processes (start with: cd Order)
+ in a building:
+  post discipline=ARC  post the building&#39;s priced selection to its ERP Project Order
+  vo discipline=ARC    issue the change between the model and the Project Order as a Variation Order
+ in an ERP kind:
+  status                                              a Project&#39;s earned value (PV, EV, AC, SPI, CPI per phase)
+  claim                                               bill the project&#39;s completed phases not yet billed
+  do CO 50000                                         a document action
+  run &quot;Set Project Type&quot; 990000 C_ProjectType_ID=103  run a process of the dictionary
+  next 50000                                          what a document may do next
+  ask &quot;How do I close a Sales Order?&quot;                 ask the help a question, in your language
+</code></pre></div>
+<p>A group's name typed alone (<code>bim</code>, <code>mis</code> or <code>erp</code>) prints the same list and takes you into the group: the prompt reads <code>red1 erp&gt;</code>, and help, Tab and the grey suggestions offer only that group's words. It never stops a line from running: a full door line still runs from any group. <code>cd ..</code> backs out one step (out of a place, then out of the group), and Shift+Tab does the same (red1 prints <code>→ cd ..</code>, so the session reads as text).</p>
+<p><code>help</code> prints no door verbs, only the words. <code>help verbs</code> lists every door verb with its full line. For fuller help on one word, switch to the Student level: <code>level student</code> in a session, or <code>--level student</code> on one line, then <code>help &lt;word&gt;</code> tells you what the word does, what you type, what red1 takes from where you are, and an example. The text is the verb's own description, so it cannot drift from the table at the end:</p>
+<!-- run: red1_help_student cut=170 -->
+<div class="highlight"><pre><span></span><code>$ node common/door/red1.js --level student &#39;help cost&#39; 2&gt;/dev/null
+cost: the cost of a selection: cost [phase|task|storey|discipline|class] [column=value …]
+  in a building: cost discipline   → viewer.cost
+    what it does: Price a selection of a building&#39;s elements as the Viewer&#39;s Find panel does: quantities from the model × the rate pack, grouped by 4D phase, task, storey…
+    you type: by (phase (default), task, storey, discipline or class.)
+    taken from where you are: building
+    e.g. in Duplex: viewer.cost building=Duplex by=discipline
+</code></pre></div>
+<p><strong>Help in your own language.</strong> <code>ask "&lt;question&gt;"</code> puts a question to the same help as the browser ERP's question box, in plain words, and works in an ERP kind (<code>cd Order</code>). The answer names the window, a process or report of your menu when one matches (as the browser's box does), the document action and the statuses it is allowed from, the command line that does it, and the guide section. It is read from the dictionary and the published iDempiere language packs; there is no AI inside, and it only reads. The language is the one you chose with <code>lang=zh_CN</code>, else your saved preference when you are logged in (<code>login</code>), else your terminal's <code>LANG</code>, else the system's. A text the pack does not cover stays in English, as in legacy (the action's description below). Here the terminal is Chinese:</p>
+<!-- run: red1_ask_zh -->
+<div class="highlight"><pre><span></span><code>$ printf &#39;cd Order\nask &quot;如何关闭销售订单？&quot;\n&#39; | LANG=zh_CN.UTF-8 node common/door/red1.js 2&gt;/dev/null | sed &#39;s/ · [0-9]* ms//&#39;
+→ mis.describe kind=Order
+Order: 93 properties; ls shows C_Order_ID, DocumentNo, DocStatus, Processed, POReference, Description
+→ erp.ask question=如何关闭销售订单？
+ok · erp.ask
+窗口: 销售订单
+进程: 由费用产生销售订单
+文档动作: 结束 — Finally close this transaction. It cannot be re-activated.
+  单据处于以下状态时可用: 完成, 等候付款
+CLI: erp.close kind=Order number=&lt;Document No&gt;
+指南: 1 · 销售订单 https://red1oon.github.io/BIMCompiler/ERPUserGuide/#1-sales-order
+
+从菜单（⌂ → 销售）打开销售订单，建一两行，然后按处理按钮（§6）→ 完成。完成不只是改变状态：completeIt 会在同一个已签名的操作组里，接着生成后面的出货单和发票。
+(由构建会话翻译，未经母语者审校)
+</code></pre></div>
+<p>The browser ERP has the same help on every field, the How To steps and the question box, in the language you choose in its header: see <a href="../ERPUserGuide/#help-on-every-field-and-a-question-box-live">Help on every field, and a question box</a> in the ERP User Guide.</p>
+<p>Now one word. <code>cd</code> says where you are, so you do not repeat it. After <code>cd Duplex</code> and <code>cd Element</code>, a <code>count</code> needs only the one thing that is new. The <code>→</code> line is what red1 sent to the door; that line is the long form of the word:</p>
+<!-- run: red1_lines -->
+<div class="highlight"><pre><span></span><code>$ node common/door/red1.js &#39;cd Duplex; cd Element; count discipline=ARC&#39; 2&gt;&amp;1 | grep &#39;^→&#39;
+→ object.describe building=Duplex kind=Element
+→ object.count building=Duplex kind=Element discipline=ARC
+</code></pre></div>
+<p>Grey text appears after your cursor while you type a word, a place or a column: a suggestion from the dictionary. <strong>Tab</strong> or <strong>→</strong> takes it; <strong>Return always runs what you typed</strong>, never the suggestion. A misspelling gets a hint, never a silent fix (<code>ls Valu=…</code> is refused and names <code>Value</code>).</p>
+<h2 id="the-words-you-use-most">The words you use most<a class="headerlink" href="#the-words-you-use-most" title="Permanent link">&para;</a></h2>
+<p>Each part below says what you are about to do and why, then shows a real run and what to look at in it.</p>
+<h3 id="bim-buildings-and-models">bim: buildings and models<a class="headerlink" href="#bim-buildings-and-models" title="Permanent link">&para;</a></h3>
+<p><strong>Count, by a column.</strong> <code>cd Duplex</code> then <code>cd Element</code> goes to the building's elements; <code>group storey</code> counts them by a column. Look at the groups and their counts, and at the <code>→</code> lines that show the door verbs behind the words:</p>
+<!-- run: red1_group -->
+<div class="highlight"><pre><span></span><code>$ printf &#39;cd Duplex\ncd Element\ngroup storey\n&#39; | node common/door/red1.js 2&gt;/dev/null | sed &#39;s/ · [0-9]* ms//&#39;
+building Duplex
+→ object.describe building=Duplex kind=Element
+Duplex/Element: 9 properties; ls shows elements_meta_uu, guid, ifc_class, element_name
+→ object.group building=Duplex kind=Element by=storey
+ok · object.group
+5 groups over 1193 Element
+storey   count
+Unknown  1026
+Level 2  83
+Level 1  62
+T/FDN    14
+Roof     8
+</code></pre></div>
+<p><strong>Find, with wildcards.</strong> <code>ls</code> lists what is here; add <code>column=value</code> to narrow it. <code>*</code> is any run of characters, <code>?</code> one character, <code>[abc]</code> one of them; capitals do not matter. Look at <code>shown 6 of 6</code>: red1 says how many rows matched and how many it shows.</p>
+<!-- run: red1_find -->
+<div class="highlight"><pre><span></span><code>$ printf &#39;cd Duplex\ncd Element\nls element_name=*bath*\n&#39; | node common/door/red1.js 2&gt;/dev/null | sed &#39;s/ · [0-9]* ms//&#39;
+building Duplex
+→ object.describe building=Duplex kind=Element
+Duplex/Element: 9 properties; ls shows elements_meta_uu, guid, ifc_class, element_name
+→ object.list building=Duplex kind=Element columns=elements_meta_uu,guid,ifc_class,element_name limit=20 element_name=*bath*
+ok · object.list
+shown 6 of 6 Element
+elements_meta_uu        guid                    ifc_class        element_name
+0BTBFw6f90Nfh9rP1dlXre  0BTBFw6f90Nfh9rP1dlXre  IfcSpace         Bathroom 2
+0BTBFw6f90Nfh9rP1dlXru  0BTBFw6f90Nfh9rP1dlXru  IfcSpace         Bathroom 1
+0BTBFw6f90Nfh9rP1dl_3C  0BTBFw6f90Nfh9rP1dl_3C  IfcSpace         Bathroom 2
+0BTBFw6f90Nfh9rP1dl_3P  0BTBFw6f90Nfh9rP1dl_3P  IfcSpace         Bathroom 1
+1YLPoi73z0fvdanmaXQreg  1YLPoi73z0fvdanmaXQreg  IfcFlowTerminal  M_Bath Tub:1525 mmx760 mm - Private:1525 mmx760 mm - Private:582924
+2h405XijT83A$BX7w5ki4b  2h405XijT83A$BX7w5ki4b  IfcFlowTerminal  M_Bath Tub:1525 mmx760 mm - Private:1525 mmx760 mm - Private:582931
+</code></pre></div>
+<p><strong>Clashes.</strong> <code>clash ARC MEP</code> asks the Viewer for the overlaps between two disciplines and draws the answer's own numbers as a funnel. Typed alone, <code>clash</code> opens a menu of the building's disciplines. <code>ls</code> then lists the 393 rows from the same answer, without asking again. Look at how the parts add up: 393 = 291 + 102.</p>
+<!-- run: red1_clash -->
+<div class="highlight"><pre><span></span><code>$ printf &#39;cd Duplex\nclash ARC MEP\n&#39; | node common/door/red1.js 2&gt;/dev/null | sed &#39;s/ · [0-9]* ms//&#39;
+building Duplex
+→ viewer.clashes building=Duplex discA=ARC discB=MEP rows=all
+ok · viewer.clashes
+393 box overlaps  ARC x MEP  (at 25 mm)
+├─ 291 clash at mesh level
+│    └─ 156 of them one inside the other
+├─ 102 cleared by the shape tests
+│    ├─  76 turned boxes do not touch
+│    └─  26 triangles do not touch
+└─   0 not judged
+ls lists the 393 rows
+</code></pre></div>
+<p><strong>Cost.</strong> <code>cost discipline</code> prices the building's elements the way the Viewer's Find panel does: quantities from the model times the rate pack. Its run is in <a href="#from-a-building-to-its-order-cost-the-offer-post">From a building to its order</a>, where it leads on to the order.</p>
+<h3 id="mis-records-tables-files">mis: records, tables, files<a class="headerlink" href="#mis-records-tables-files" title="Permanent link">&para;</a></h3>
+<p><strong>Look for records.</strong> In an ERP kind such as <code>Business Partner</code> the same words work as in a building: <code>ls</code>, <code>count</code>, <code>cat</code>, with the same wildcards. <code>cd</code> takes a kind's name, quoted when it has a space.</p>
+<p><strong>Make one and change one.</strong> <code>new</code> creates a record the way the window does: you give the columns you know, the engine fills the rest (defaults, the sequence number), and a column the dictionary does not have is refused with the real ones listed. <code>set &lt;id&gt; Column=value</code> changes one. Look at the <code>id</code> in the <code>new</code> answer, which is what <code>set</code> uses next, at <code>changed</code> in the second answer, and at the list at the end. (An answer also lists every column it filled and the changes it made; those lines are left out here.)</p>
+<!-- run: mis_edit -->
+<div class="highlight"><pre><span></span><code>$ printf &#39;cd &quot;Business Partner&quot;\nnew Value=GD100 Name=&quot;Guide Partner One&quot;\nset 1600010 Description=&quot;first supplier&quot;\nls Value=GD*\n&#39; | BIM_OBJECT_OPLOG=/tmp/fast_guide_mis2.ops node common/door/red1.js 2&gt;/dev/null | sed &#39;s/ · [0-9]* ms//&#39; | grep -E &#39;^(→|ok|refused|id|changed|shown|C_BPartner_ID|[0-9]{7} )&#39;
+→ mis.describe kind=&quot;Business Partner&quot;
+→ mis.new kind=&quot;Business Partner&quot; Value=GD100 Name=&quot;Guide Partner One&quot;
+ok · mis.new
+id: 1600010
+→ mis.update kind=&quot;Business Partner&quot; id=1600010 Description=&quot;first supplier&quot;
+ok · mis.update
+id: 1600010
+changed: [&quot;description&quot;]
+→ mis.list kind=&quot;Business Partner&quot; columns=C_BPartner_ID,Value,Name,Logo_ID,C_BP_Group_ID limit=20 names=Y Value=GD*
+ok · mis.list
+shown 1 of 1 Business Partner
+C_BPartner_ID  Value  Name               Logo_ID  C_BP_Group_ID
+1600010        GD100  Guide Partner One           Standard Customers
+</code></pre></div>
+<p><code>rm &lt;id&gt;</code> deletes one, and <code>load &lt;file.csv&gt;</code> and <code>diff &lt;file.csv&gt;</code> load rows from a file and compare a file with the records. <a href="../FastScriptReference/">The reference</a> shows each with its output.</p>
+<h3 id="erp-documents-and-processes">erp: documents and processes<a class="headerlink" href="#erp-documents-and-processes" title="Permanent link">&para;</a></h3>
+<p><strong>Make a document and complete it.</strong> <code>new</code> in <code>Order</code> makes a draft order and prints its number. A full door line works at the prompt too, so the order's line is added with <code>mis.new</code> (a product and a quantity). <code>next &lt;number&gt;</code> draws what the document may do now, and points each action that has a word at the line that runs it. <code>do CO &lt;number&gt;</code> completes it; the legacy DocAction codes are <code>CO</code> complete, <code>PR</code> prepare, <code>VO</code> void, <code>CL</code> close, <code>RC</code> reverse, <code>RE</code> re-activate (<code>do complete</code>, <code>do void</code> … work too). Look at the number <code>new</code> prints, at the status in each <code>next</code> tree, and at the actions that moved on after <code>CO</code>. (The <code>grep</code> keeps only those lines; the full answers also list every column filled.)</p>
+<!-- run: erp_order -->
+<div class="highlight"><pre><span></span><code>$ printf &#39;cd Order\nnew issotrx=Y C_DocTypeTarget_ID=132 C_BPartner_ID=112 SalesRep_ID=101\nmis.new kind=C_OrderLine order=50000 m_product_id=137 qtyentered=2\nnext 50000\ndo CO 50000\nnext 50000\n&#39; | BIM_OBJECT_OPLOG=/tmp/fast_guide_erp.ops node common/door/red1.js 2&gt;/dev/null | sed &#39;s/ · [0-9]* ms//&#39; | grep -E &#39;^(→|ok|refused|number|Order [0-9]|[├└])&#39;
+→ mis.describe kind=Order
+→ mis.new kind=Order issotrx=Y C_DocTypeTarget_ID=132 C_BPartner_ID=112 SalesRep_ID=101
+ok · mis.new
+number: 50000
+→ mis.new kind=C_OrderLine order=50000 m_product_id=137 qtyentered=2
+ok · mis.new
+→ erp.actions kind=Order number=50000
+ok · erp.actions
+Order 50000  status DR
+├─ CO  → do complete 50000
+├─ PR  → do prepare 50000
+└─ VO  → do void 50000
+→ erp.complete kind=Order number=50000
+ok · erp.complete
+→ erp.actions kind=Order number=50000
+ok · erp.actions
+Order 50000  status CO
+├─ CL  → do close 50000
+├─ VO  → do void 50000
+└─ RE  → do reactivate 50000
+</code></pre></div>
+<p><strong>Run a process.</strong> <code>run "&lt;process&gt;"</code> runs one process of the ERP dictionary, as its window button does. A parameter you do not type is asked, one at a time, in the order of the process's own parameter rows (Return keeps the default; a lookup opens a pick list narrowed by the column's validation rule; <code>(leave it out)</code> skips an optional one). Then red1 prints the full <code>→ erp.process …</code> line and runs it. The summary names the documents made and the process log, as the legacy process dialog does. Here the project is typed and the three other questions are answered with Return. (On a terminal each question draws its pick list; the <code>grep</code> keeps the questions and answers only.) Look at the honest answer: the seed's Hospital project has no vendor prices, so <strong>no purchase order is made</strong>, and the log says why for each line:</p>
+<!-- run: erp_po -->
+<div class="highlight"><pre><span></span><code>$ printf &#39;cd Project\nrun &quot;Generate PO from Project&quot; C_Project_ID=990000\n\n\n\n&#39; | BIM_OBJECT_OPLOG=/tmp/fast_guide_erp2.ops node common/door/red1.js 2&gt;/dev/null | sed &#39;s/ · [0-9]* ms//&#39; | grep -E &#39;^(→|run:|C_|Consolidate|ok|refused|Generate|  Product)&#39;
+→ mis.describe kind=Project
+→ mis.list kind=AD_Process_Para columns=ColumnName,Name,IsMandatory,DefaultValue,SeqNo,AD_Reference_ID sort=SeqNo limit=50 master=&quot;Process/Generate PO from Project&quot;
+→ mis.lookup column=C_ProjectPhase_ID process=&quot;Generate PO from Project&quot; limit=50 C_Project_ID=990000
+run: pick Project Phase (C_ProjectPhase_ID, 7)
+C_ProjectPhase_ID: left out
+→ mis.lookup column=C_ProjectLine_ID process=&quot;Generate PO from Project&quot; limit=50 C_Project_ID=990000
+run: pick Project Line (C_ProjectLine_ID, 28)
+C_ProjectLine_ID: left out
+Consolidate to one Document (ConsolidateDocument)? [Y]
+→ erp.process name=&quot;Generate PO from Project&quot; kind=Project C_Project_ID=990000 ConsolidateDocument=Y
+ok · erp.process
+Generate PO from Project: done · no document made
+  Product has no PO record  (×28)
+</code></pre></div>
+<p>In a one-shot line, or for an AI, nothing is asked: a missing mandatory parameter is a refusal that names it. A process the twin has no port for yet is refused with the name of its class, and red1 says so.</p>
+<p><strong>The menu, and records as places.</strong> <code>menu</code> shows the ERP menu as places: <code>cd &lt;folder&gt;</code> goes in (the start of its name is enough when only one entry starts that way), a window entry takes you to its kind, and <code>cd ..</code> (or Shift+Tab) goes back up one folder. The prompt shows the path. Each entry is marked: ▸ a folder (how many entries it holds), W a window (and its table), P a process, R a report, X a form, F a workflow. <code>red1 menu</code> on its own still opens the menu on a full screen.</p>
+<!-- run: red1_menu_walk -->
+<div class="highlight"><pre><span></span><code>$ printf &#39;menu\ncd Quote\ncd &quot;Sales Orders&quot;\ncd &quot;Sales Order&quot;\npwd\n&#39; | node common/door/red1.js 2&gt;/dev/null
+→ mis.menu
+menu: 15 entries; cd &lt;name&gt; goes in, cd .. goes back
+  ▸ System Admin (6)
+  ▸ Application Dictionary (40)
+  ▸ Partner Relations (7)
+  ▸ Quote-to-Invoice (Sales) (6)
+  ▸ Requisition-to-Invoice (Purchasing) (16)
+  ▸ Returns (5)
+  ▸ Open Items (Financial Movements and Aging) (32)
+  ▸ Material Management and Pricing (22)
+  ▸ Project Management (14)
+  ▸ Performance Analysis and Accounting (17)
+  ▸ Assets (6)
+  ▸ Manufacturing (10)
+  ▸ Maintenance Request (3)
+  W Cost Center · C_CostCenter
+  W Department · C_Department
+Quote-to-Invoice (Sales): 6 entries; cd &lt;name&gt; goes in, cd .. goes back
+  ▸ Sales and Marketing (9)
+  ▸ Sales Orders (13)
+  ▸ Shipments (7)
+  ▸ Sales Invoices (5)
+  ▸ Invoice Inquiry (13)
+  ▸ Sales Management (6)
+Quote-to-Invoice (Sales)/Sales Orders: 13 entries; cd &lt;name&gt; goes in, cd .. goes back
+  W Sales Order · C_Order
+  R Order Detail
+  R Open Orders
+  R Order Transactions
+  P Quote convert
+  P RePrice Order/Invoice
+  P Generate PO from Sales Order
+  P Reopen Order
+  P Order Batch Process
+  W POS Key Layout · C_POSKeyLayout
+  P POS Key Generate
+  W POS Terminal · C_POS
+  W POS Payment · C_POSPayment
+→ mis.describe kind=C_Order
+Order: 93 properties; ls shows C_Order_ID, DocumentNo, DocStatus, Processed, POReference, Description
+menu=&quot;Quote-to-Invoice (Sales)/Sales Orders&quot; kind=Order
+</code></pre></div>
+<p>In a kind, <code>cd &lt;number&gt;</code> enters that record and the prompt keeps the menu path; <code>cd ..</code> steps back out (from anywhere, <code>cd Order 100</code> does the same). Inside a record, what red1 offers is that record's, read from the dictionary for its window: after <code>do</code>, only the actions it may take now, for your role, in the order of the window's own buttons; after <code>cd</code>, its tabs; after <code>run</code>, its own process buttons (<code>run Co</code> completes to <code>"Copy Lines"</code>); and its fields as <code>Column=</code> keys. <code>do</code> and <code>next</code> name the record by its id, so a number that two records share (here 80000) is never a problem. An action prints what it did: the status change, the documents it touched, how many changes it kept, and what the record may do now; Tab after <code>do</code> then offers those new codes. The folder listings are left out of the block below:</p>
+<!-- run: red1_walk_record -->
+<div class="highlight"><pre><span></span><code>$ rm -f /tmp/fast_guide_walkrec.ops; printf &#39;menu\ncd Quote\ncd &quot;Sales Orders&quot;\ncd &quot;Sales Order&quot;\ncd 100\npwd\ndo RE\ndo CO\n&#39; | BIM_OBJECT_OPLOG=/tmp/fast_guide_walkrec.ops BIM_DOOR_JOURNAL=/tmp/fast_guide_walkrec.journal node common/door/red1.js 2&gt;/dev/null | sed &#39;s/ · [0-9]* ms//&#39; | grep -vE &#39;^  [▸WRPXF] &#39;
+→ mis.menu
+menu: 15 entries; cd &lt;name&gt; goes in, cd .. goes back
+Quote-to-Invoice (Sales): 6 entries; cd &lt;name&gt; goes in, cd .. goes back
+Quote-to-Invoice (Sales)/Sales Orders: 13 entries; cd &lt;name&gt; goes in, cd .. goes back
+→ mis.describe kind=C_Order
+Order: 93 properties; ls shows C_Order_ID, DocumentNo, DocStatus, Processed, POReference, Description
+→ mis.read kind=Order id=100
+Order 80000: 4 tabs (Order Line, Order Tax, Payment Schedule, POS Payment); ls shows them, cd &lt;tab&gt; opens one, cat reads the record
+→ erp.actions kind=Order id=100
+it may do: CL, VO, RE (do &lt;code&gt;; next shows the tree)
+menu=&quot;Quote-to-Invoice (Sales)/Sales Orders&quot; kind=Order id=100
+→ erp.reactivate kind=Order id=100
+ok · erp.reactivate
+Re-activate: done · Order 80000 CO → IP (In Progress) · grand total 50.35
+  related: Invoice 2 (RE 2) · Shipment/Receipt 2 (RE 2)
+86 change(s) kept · it may do: CO, PR, VO
+→ erp.complete kind=Order id=100
+ok · erp.complete
+Complete: done · Order 80000 IP → CO (Completed) · grand total 50.35
+  related: Invoice 3 (RE 2, CO 1) · Shipment/Receipt 3 (RE 2, CO 1)
+59 change(s) kept · it may do: CL, VO, RE
+</code></pre></div>
+<p><strong><code>#</code> finds a document by its number.</strong> <code>#80000</code> is iDempiere's Document Search (its Global Search box takes <code>/80000</code>; here <code>/</code> is the path, so it is <code>#</code>). It works from any place. The number matches as a prefix, in your login's client, and only in the windows your role may open. One document found is opened. When several are found, each one is listed under its window with the line that opens it, so a sales and a purchase order are never confused. A code in front picks another search: <code>#O 80000</code> orders, <code>#BP Joe</code> business partners. <code>@</code> is reserved. In bash, quote the line: <code>#</code> starts a comment there.</p>
+<!-- run: red1_hash -->
+<div class="highlight"><pre><span></span><code>$ rm -f /tmp/fast_guide_hash.ops; BIM_OBJECT_OPLOG=/tmp/fast_guide_hash.ops node common/door/red1.js &#39;#80000&#39; 2&gt;&amp;1 | grep -v &#39;^§&#39;
+→ erp.search text=80000
+#80000: 4 documents in 2 window(s); none is opened, enter one with its line:
+  Sales Order window (Order, Order Search):
+    Order 80000  →  cd Order 100
+  Purchase Order window (Order, Order Search):
+    Order 800000  →  cd Order 104
+    Order 800001  →  cd Order 105
+    Order 800002  →  cd Order 106
+</code></pre></div>
+<p><strong>Report a gap.</strong> Some answers say that red1 lacks something, as opposed to you having mistyped. The engine marks those, and in a session red1 prints one line after the answer. A typo or a legacy refusal is not a gap and prints nothing extra. <code>report</code> then shows a draft (the line, the reason, the red1 version, the platform, the last log lines, your paths masked) and offers a GitHub issue or an email; red1 sends nothing itself, your own browser or mail program does:</p>
+<!-- run: red1_gap -->
+<div class="highlight"><pre><span></span><code>$ printf &#39;cd Project\nrun &quot;Renumber&quot;\n&#39; | node common/door/red1.js 2&gt;/dev/null | sed &#39;s/ · [0-9]* ms//&#39;
+→ mis.describe kind=Project
+Project: 48 properties; ls shows C_Project_ID, Value, Name, Processed, SalesRep_ID
+→ mis.list kind=AD_Process_Para columns=ColumnName,Name,IsMandatory,DefaultValue,SeqNo,AD_Reference_ID sort=SeqNo limit=50 master=Process/Renumber
+run: Renumber has no parameter to ask (none in the dictionary)
+→ erp.process name=Renumber kind=Project
+refused · erp.process · Renumber was not run: it has no JS port yet (class org.compiere.process.DiscountSchemaReSeq)
+This is a gap in red1, not your mistake. Type report to send it to us (email or GitHub issue).
+</code></pre></div>
+<h3 id="from-a-building-to-its-order-cost-the-offer-post">From a building to its order: cost, the offer, post<a class="headerlink" href="#from-a-building-to-its-order-cost-the-offer-post" title="Permanent link">&para;</a></h3>
+<p>This is the chain that carries a building into its ERP Project Order. <code>cost discipline</code> prints the groups first, then the count and total; <code>ls</code> lists the priced rows, and a cost can also be grouped by <code>phase</code>, <code>task</code>, <code>storey</code> or <code>class</code>. Because the building has no ERP order yet, it ends with an offer, <code>Ready to post to ERP Project Order? y/N</code>, followed by the exact line it would run. The offer is the engine's own next step, never typed by hand. In a session <code>y</code> runs exactly that line, and <code>n</code> or an empty Return runs nothing; in a one-shot line or for an AI nothing is asked and the line is in the answer's <code>next</code>. Answering <code>y</code> is <code>post</code>: it folds the building's priced selection into a Project Order, with its phases and tasks taken from the building's 4D programme and the project lines, as one group of changes or none. Look at what was made, and at the second offer, which is <code>cd project</code>:</p>
+<!-- run: chain_post -->
+<div class="highlight"><pre><span></span><code>$ rm -f /tmp/fast_guide_chain.ops; printf &#39;cd Duplex\ncost discipline\ny\nn\n&#39; | BIM_OBJECT_OPLOG=/tmp/fast_guide_chain.ops BIM_DOOR_JOURNAL=/tmp/fast_guide_chain.journal node common/door/red1.js 2&gt;/dev/null | sed &#39;s/ · [0-9]* ms//&#39;
+building Duplex
+→ viewer.cost building=Duplex by=discipline
+ok · viewer.cost
+1190 elements · 1054482.08 total (71 with no rate); 3 with no size, not priced
+discipline  elements  cost
+ARC         267       532431.14
+ELEC        81        283500.00
+MEP         809       153825.40
+PLB         14        49000.00
+STR         19        35725.55
+ls lists the 49 priced rows
+Ready to post to ERP Project Order? y/N → erp.process name=&quot;Fold from BIM&quot; Building=Duplex
+→ erp.process name=&quot;Fold from BIM&quot; Building=Duplex
+ok · erp.process
+Posted Duplex: Project 990001, PlannedAmt 1054482.08284, 81 change(s) · no document made
+81 change(s) kept: create:c_project 1, create:c_projectphase 8, create:c_projecttask 19, create:c_projectline 43, create:m_product 7, create:m_product_category 1, create:m_product_category_acct 2
+Open the project? y/N → cd project
+not done: cd project
+</code></pre></div>
+<p>The posted amount, 1054482.08284, is the order's own line rule (price times quantity, unrounded). <code>cost</code> prices on the same lines and shows the figure to the cent of the order's currency (1054482.08), so what you see before <code>post</code> is what the order holds. The word <code>post</code> does the same without the <code>cost</code> before it and asks <code>run it? y/N</code> first; posting a building that is already in its order changes nothing. From the new project, <code>run "Generate PO from Project"</code> is the purchase side, and answers as the Hospital project did above: the products the post created carry no vendor price. Those steps, with their output, are in <a href="../FastScriptReference/">the reference</a>.</p>
+<h2 id="all-the-words">All the words<a class="headerlink" href="#all-the-words" title="Permanent link">&para;</a></h2>
+<p>The words above are the ones to learn first. The rest, each a short form of a door verb (<code>help &lt;word&gt;</code> shows its line):</p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pwd</code> · <code>cd ..</code> · <code>history</code> · <code>!!</code> · <code>!3</code> · <code>role &lt;id&gt;</code> · <code>login &lt;user&gt;</code></td>
+<td>where you are; back; the lines typed (earlier sessions too, numbered); run the last line again; run line 3; act as a role; say who you are (asked only in a client with more than one user with an email; new records carry your user)</td>
+</tr>
+<tr>
+<td><code>sum &lt;column&gt;</code> · <code>cat &lt;id&gt;</code> · <code>rm &lt;id&gt;</code></td>
+<td>add a column; show one record; delete one</td>
+</tr>
+<tr>
+<td><code>ninja &lt;file&gt;</code> · <code>load &lt;file.csv&gt;</code> · <code>diff &lt;file.csv&gt;</code></td>
+<td>stage a Ninja workbook or CSV; load rows from a file; compare a file with the records</td>
+</tr>
+<tr>
+<td><code>bim</code> · <code>mis</code> · <code>erp</code></td>
+<td>go into a group: help, Tab and the suggestions offer only its words (<code>cd ..</code> or Shift+Tab backs out)</td>
+</tr>
+<tr>
+<td><code>menu</code></td>
+<td>the ERP menu, walked like folders with <code>cd</code>; <code>red1 menu</code> opens it on a full screen</td>
+</tr>
+<tr>
+<td><code>cd Project 990000</code> · <code>cd 100</code> · <code>ls</code> · <code>cd Phase</code></td>
+<td>enter a record as a place (<code>cd &lt;number&gt;</code> inside its kind, also from the menu walk): <code>ls</code> lists its tabs with their record counts, <code>cd &lt;tab&gt;</code> opens one, <code>cd ..</code> goes back up</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>in a project: its earned value (PV, EV, AC, SPI and CPI per phase)</td>
+</tr>
+<tr>
+<td><code>vo</code></td>
+<td>in a building: the change between the model and its Project Order, issued as a Variation Order (asks y/N; approve it with <code>do CO &lt;number&gt;</code>)</td>
+</tr>
+<tr>
+<td><code>claim</code></td>
+<td>in a project: bill the completed phases not yet billed, a draft invoice and the preview of its accounting (asks y/N)</td>
+</tr>
+<tr>
+<td><code>grid</code> · <code>walk FP</code> · <code>day 5</code> · <code>compare 24</code></td>
+<td>the building's grid lines; walk a discipline; the schedule on a day; two days compared</td>
+</tr>
+<tr>
+<td><code>open marked</code> · <code>bay high</code> · <code>undo</code> · <code>save shed.db</code> · <code>close</code></td>
+<td>the Modeller kept open between lines</td>
+</tr>
+<tr>
+<td><code>help &lt;word&gt;</code> · <code>help verbs</code> · <code>level student</code> · <code>report</code> · <code>exit</code></td>
+<td>help; every door verb; fuller help; a gap to the owner; leave</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-is-not-checked">What is not checked<a class="headerlink" href="#what-is-not-checked" title="Permanent link">&para;</a></h2>
+<p>A reply lists what its check did not cover. The same words apply to any answer: overlaps are bounding boxes first, a check covers only what moved, and <strong>load capacity is never checked</strong>. A reply with no red never means safe. The full list for the Modeller's edit report is in <a href="../FastScriptReference/#what-is-not-checked">the reference</a>.</p>
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>edit_cli is not at …</code></td>
+<td>One of the six files is missing. The message prints the <code>curl</code> line</td>
+</tr>
+<tr>
+<td><code>puppeteer not found</code></td>
+<td>Run <code>npm install puppeteer@24</code> in the same folder</td>
+</tr>
+<tr>
+<td><code>unknown verb</code></td>
+<td>The message lists every verb. Check the spelling against the <a href="#the-verbs">table</a></td>
+</tr>
+<tr>
+<td><code>missing input: …</code></td>
+<td>The verb needs that key. The table lists the inputs</td>
+</tr>
+<tr>
+<td><code>The Viewer tools need a bim-ootb checkout</code></td>
+<td>Run it as <code>node common/door/door.js</code> from a full checkout</td>
+</tr>
+<tr>
+<td><code>exit 1</code> with a Chrome message</td>
+<td>Chrome's system libraries are missing on Linux. Puppeteer's troubleshooting page lists them</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Limits to plan for.</strong> Each Modeller call opens the whole building: about 10 to 40 seconds on the HospitalGarage. This is a measuring tool, not a service with uptime. A script with several Modeller lines opens the building once per line. <strong>What you make at <code>red1&gt;</code> stays in red1's own change log for now:</strong> an order made at the prompt does not show in the browser ERP window, and one made in the window is not seen at the prompt. Joining the two is the next step.</p>
+<h2 id="for-developers">For developers<a class="headerlink" href="#for-developers" title="Permanent link">&para;</a></h2>
+<p><strong>The door line.</strong> Every word becomes one door line, <code>app.verb key=value key=value</code>, and red1 prints it after <code>→</code>. You can type a door line straight at the prompt, or one-shot: <code>red1 'object.count building=Duplex kind=Element'</code> prints the answer, and <code>--json</code> prints the whole envelope. Several words in one shot are separated by <code>;</code> (<code>red1 'cd Duplex; count'</code>); <code>red1 -f FILE</code> runs a file of lines, a line that starts with <code>--</code> is a comment, and <code>--dry</code> tries it first. The door checks every line against a fixed list of verbs, calls the app's own code, and hands the answer back with what was not checked. A line that matches no verb is never guessed at; it comes back as a question.</p>
+<p><img alt="One door. Actors on the left speak the same verbs; the door parses, checks, binds, calls and replies; the app's own checks decide." src="../../figs/one_door.svg" /></p>
+<p>Read the picture from left to right: the <strong>actor</strong> (a person at a terminal, or an AI through a tool connection); the <strong>channel</strong>, one list of verbs, each with a plain description, its inputs and a <em>harm</em> class; the <strong>door</strong>, which parses, checks, binds the line to who is asking, calls and replies; the <strong>app</strong>, whose own checks decide, and a change that adds a new problem is undone with the reason. Connecting an AI is in the <a href="../ProposerGuide/#connect-your-ai">AI Proposer Guide</a>.</p>
+<p>Each verb has a <strong>harm class</strong>: <code>read</code> (changes nothing), <code>trial</code> (a change made on a throwaway copy, judged, never saved), <code>writes</code>, <code>posts</code> or <code>sends</code>. The class is written once, in the verb list, so no actor can talk its way around it. A person at the terminal is trusted for every class; an AI for <code>read</code> and <code>trial</code> only, so a <code>writes</code> or <code>posts</code> line from an AI is held as a claim for a person to confirm (<a href="../FastScriptReference/">the reference</a> shows one).</p>
+<p><strong>From JavaScript</strong> the same verbs are one object, generated from the vocabulary (a new verb needs no new code):</p>
+<!-- run: red1_api -->
+<div class="highlight"><pre><span></span><code>$ node -e &quot;require(&#39;./common/door/red1.js&#39;).api().object.count({building:&#39;Duplex&#39;,kind:&#39;Element&#39;}).then(e=&gt;{console.log(e.line+&#39; -&gt; &#39;+e.answer.summary);process.exit(0)})&quot; 2&gt;/dev/null
+object.count building=Duplex kind=Element -&gt; 1193 Element
+</code></pre></div>
+<p><strong>Limits.</strong> Object words (<code>cd Element</code>, <code>ls</code>, <code>group</code>) need a model that carries the object dictionary; of the buildings here, only Duplex does. A list taller than the terminal stops each page (Space, q); a pipe gets every row.</p>
+<p><strong>The reference.</strong> Every command with its real output, the Modeller story (a 13 m bay refused with the app's own reason), scripts with named results, Ninja workbooks, the MIS terminal, the legacy comparison and the claim and confirm flow are in the <a href="../FastScriptReference/">Fast Script Reference</a>.</p>
+<h2 id="the-verbs">The verbs<a class="headerlink" href="#the-verbs" title="Permanent link">&para;</a></h2>
+<p>This table is <strong>generated from the vocabulary file</strong> (<code>common/door/verbs.json</code>) and a test checks that it matches, verb for verb. It is the same list the AI's tool menu is built from. <em>Harm</em> is explained above; <em>Needs</em> says which of the two downloads runs the verb.</p>
+<!-- GEN:verbs -->
+<table>
+<thead>
+<tr>
+<th>Verb</th>
+<th>What it does</th>
+<th>Inputs</th>
+<th>Harm</th>
+<th>Who may use it</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>modeller.lines</code></td>
+<td>Read the grid</td>
+<td><code>building</code></td>
+<td>read</td>
+<td>human, ai</td>
+<td>the 6-file download</td>
+</tr>
+<tr>
+<td><code>modeller.try_shift</code></td>
+<td>Try shifting a grid line</td>
+<td><code>building</code>, <code>line</code>, <code>move</code> (metres)</td>
+<td>trial</td>
+<td>human, ai</td>
+<td>the 6-file download</td>
+</tr>
+<tr>
+<td><code>viewer.counts</code></td>
+<td>Count elements</td>
+<td><code>building</code>, <code>by</code> (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>the 6 files + the 2 Viewer files</td>
+</tr>
+<tr>
+<td><code>viewer.clashes</code></td>
+<td>List clashes between two disciplines</td>
+<td><code>building</code>, <code>discA</code>, <code>discB</code>, <code>rows</code> (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>the 6 files + the 2 Viewer files</td>
+</tr>
+<tr>
+<td><code>viewer.film_path</code></td>
+<td>Film path visibility</td>
+<td><code>db</code>, <code>path</code> (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>viewer.schedule_at</code></td>
+<td>Schedule state at a day</td>
+<td><code>building</code>, <code>day</code> (day number)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>viewer.schedule_compare</code></td>
+<td>Schedule engine against its reference</td>
+<td><code>building</code>, <code>shift_hours</code> (hours) (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>modeller.widen_bay</code></td>
+<td>Widen a bay to a target width</td>
+<td><code>building</code>, <code>from</code>, <code>to</code>, <code>target</code> (metres)</td>
+<td>trial</td>
+<td>human, ai</td>
+<td>the 6-file download</td>
+</tr>
+<tr>
+<td><code>modeller.walk</code></td>
+<td>What the walker would place</td>
+<td><code>building</code>, <code>discipline</code></td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>object.describe</code></td>
+<td>Describe an object kind</td>
+<td><code>building</code>, <code>kind</code>, <code>uu</code> (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>object.read</code></td>
+<td>Read an object</td>
+<td><code>building</code>, <code>kind</code>, <code>uu</code></td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>object.history</code></td>
+<td>History of an object</td>
+<td><code>building</code>, <code>kind</code>, <code>uu</code></td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>object.update</code></td>
+<td>Change one property of an object</td>
+<td><code>building</code>, <code>kind</code>, <code>uu</code>, <code>column</code>, <code>value</code></td>
+<td>writes</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>object.attach</code></td>
+<td>Attach a file or note to an object</td>
+<td><code>building</code>, <code>kind</code>, <code>uu</code>, <code>file</code> (optional), <code>text</code> (optional)</td>
+<td>writes</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>object.count</code></td>
+<td>Count the records of a kind</td>
+<td><code>building</code>, <code>kind</code>, further <code>column=value</code> filters (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>object.list</code></td>
+<td>List records of a kind</td>
+<td><code>building</code>, <code>kind</code>, <code>columns</code> (optional), <code>sort</code> (optional), <code>limit</code> (optional), <code>offset</code> (optional), further <code>column=value</code> filters (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>object.sum</code></td>
+<td>Add up a column</td>
+<td><code>building</code>, <code>kind</code>, <code>column</code>, further <code>column=value</code> filters (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>object.group</code></td>
+<td>Count by a column</td>
+<td><code>building</code>, <code>kind</code>, <code>by</code>, further <code>column=value</code> filters (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>witness.run</code></td>
+<td>Run a witness and read its verdict</td>
+<td><code>name</code></td>
+<td>trial</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>witness.last</code></td>
+<td>Read the last recorded witness run</td>
+<td><code>name</code></td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>legacy.status</code></td>
+<td>Is the legacy test stack up</td>
+<td>none</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>legacy.query</code></td>
+<td>Read rows of a legacy table</td>
+<td><code>table</code>, <code>columns</code> (optional), <code>sort</code> (optional), <code>limit</code> (optional), further <code>column=value</code> filters (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>mis.column</code></td>
+<td>Who fills a column: twin and legacy side by side</td>
+<td><code>kind</code>, <code>column</code></td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>legacy.compare</code></td>
+<td>Compare one record on the twin and on legacy</td>
+<td><code>kind</code>, <code>number</code>, <code>legacy</code> (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>idempiere.where</code></td>
+<td>Find a name in the iDempiere source</td>
+<td><code>symbol</code>, <code>in</code> (optional), <code>limit</code> (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>mis.pack</code></td>
+<td>Make the 2Pack zip from a data-model workbook</td>
+<td><code>book</code>, <code>version</code>, <code>out</code> (optional), <code>java</code> (optional), <code>package</code> (optional)</td>
+<td>writes</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>legacy.up</code></td>
+<td>Start the shared docker Postgres for the legacy test stack</td>
+<td>none</td>
+<td>writes</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>legacy.refresh</code></td>
+<td>Refresh the legacy test instance from the base seed</td>
+<td>none</td>
+<td>writes</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>legacy.witness</code></td>
+<td>Run the in-server witness on the legacy test instance</td>
+<td>none</td>
+<td>trial</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>legacy.check</code></td>
+<td>Check a workbook's rows in the legacy test database</td>
+<td><code>book</code>, <code>version</code> (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>legacy.plugin</code></td>
+<td>Put a data-model plugin on the legacy test instance and check it there</td>
+<td><code>book</code>, <code>version</code></td>
+<td>writes</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>model.open</code></td>
+<td>Open 2D sheets in the Modeller</td>
+<td><code>sheets</code>, <code>type</code> (optional), <code>file</code> (optional)</td>
+<td>trial</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>model.convert</code></td>
+<td>Convert the open sheets to a 3D model</td>
+<td>none</td>
+<td>trial</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>model.addbay</code></td>
+<td>Add a bay to the model</td>
+<td><code>end</code></td>
+<td>trial</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>model.undo</code></td>
+<td>Undo the last model change</td>
+<td>none</td>
+<td>trial</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>model.save</code></td>
+<td>Save the open model</td>
+<td><code>file</code> (optional)</td>
+<td>writes</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>model.close</code></td>
+<td>Close the Modeller session</td>
+<td><code>discard</code> (optional)</td>
+<td>trial</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>erp.process</code></td>
+<td>Run a dictionary process</td>
+<td><code>name</code>, <code>record</code> (optional), <code>kind</code> (optional), <code>dry</code> (optional), <code>role</code> (optional), further <code>column=value</code> filters (optional)</td>
+<td>writes</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>erp.order_state</code></td>
+<td>What the ERP holds for a building's selection, and what is legal next</td>
+<td><code>building</code>, further <code>column=value</code> filters (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>erp.project_status</code></td>
+<td>The earned-value status of a Project</td>
+<td><code>id</code> (optional), <code>number</code> (optional), <code>asof</code> (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>erp.ask</code></td>
+<td>Ask the help a question</td>
+<td><code>question</code>, <code>lang</code> (optional), <code>role</code> (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>mis.lookup</code></td>
+<td>The legal values of a column or a process parameter</td>
+<td><code>column</code>, <code>kind</code> (optional), <code>process</code> (optional), <code>id</code> (optional), <code>limit</code> (optional), <code>role</code> (optional), further <code>column=value</code> filters (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>viewer.cost</code></td>
+<td>The cost of a selection of a building</td>
+<td><code>building</code>, <code>by</code> (optional), further <code>column=value</code> filters (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>erp.find</code></td>
+<td>Find a document</td>
+<td><code>kind</code>, <code>number</code></td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>erp.search</code></td>
+<td>Search documents by number</td>
+<td><code>text</code>, <code>role</code> (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>erp.actions</code></td>
+<td>What can be done to a document</td>
+<td><code>kind</code>, <code>id</code> (optional), <code>number</code> (optional), <code>role</code> (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>erp.complete</code></td>
+<td>Complete a document</td>
+<td><code>kind</code>, <code>id</code> (optional), <code>number</code> (optional), <code>role</code> (optional)</td>
+<td>posts</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>erp.void</code></td>
+<td>Void a document</td>
+<td><code>kind</code>, <code>id</code> (optional), <code>number</code> (optional), <code>role</code> (optional)</td>
+<td>writes</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>erp.close</code></td>
+<td>Close a document</td>
+<td><code>kind</code>, <code>id</code> (optional), <code>number</code> (optional), <code>role</code> (optional)</td>
+<td>writes</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>erp.reverse</code></td>
+<td>Reverse - Correct a document</td>
+<td><code>kind</code>, <code>id</code> (optional), <code>number</code> (optional), <code>role</code> (optional)</td>
+<td>posts</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>erp.prepare</code></td>
+<td>Prepare a document</td>
+<td><code>kind</code>, <code>id</code> (optional), <code>number</code> (optional), <code>role</code> (optional)</td>
+<td>writes</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>erp.reactivate</code></td>
+<td>Re-activate a document</td>
+<td><code>kind</code>, <code>id</code> (optional), <code>number</code> (optional), <code>role</code> (optional)</td>
+<td>writes</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>mis.describe</code></td>
+<td>Describe a kind of ERP record</td>
+<td><code>kind</code>, <code>role</code> (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>mis.read</code></td>
+<td>Read an ERP record</td>
+<td><code>kind</code>, <code>id</code> (optional), <code>number</code> (optional), <code>role</code> (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>mis.list</code></td>
+<td>List records</td>
+<td><code>kind</code>, <code>columns</code> (optional), <code>sort</code> (optional), <code>limit</code> (optional), <code>offset</code> (optional), <code>names</code> (optional), <code>role</code> (optional), further <code>column=value</code> filters (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>mis.sum</code></td>
+<td>Add up a column</td>
+<td><code>kind</code>, <code>column</code>, <code>role</code> (optional), further <code>column=value</code> filters (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>mis.group</code></td>
+<td>Count by a column</td>
+<td><code>kind</code>, <code>by</code>, <code>role</code> (optional), <code>window</code> (optional), further <code>column=value</code> filters (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>mis.new</code></td>
+<td>Create a record</td>
+<td><code>kind</code>, <code>dry</code> (optional), <code>role</code> (optional), <code>window</code> (optional), further <code>column=value</code> filters (optional)</td>
+<td>writes</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>mis.update</code></td>
+<td>Change a record</td>
+<td><code>kind</code>, <code>id</code> (optional), <code>number</code> (optional), <code>role</code> (optional), <code>window</code> (optional), further <code>column=value</code> filters (optional)</td>
+<td>writes</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>mis.delete</code></td>
+<td>Delete a record</td>
+<td><code>kind</code>, <code>id</code> (optional), <code>number</code> (optional), <code>role</code> (optional), <code>window</code> (optional)</td>
+<td>writes</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>mis.load</code></td>
+<td>Load records from a CSV</td>
+<td><code>kind</code>, <code>file</code>, <code>dry</code> (optional)</td>
+<td>writes</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>mis.add_window</code></td>
+<td>Add a window from a CSV</td>
+<td><code>file</code>, <code>table</code> (optional), <code>workflow</code> (optional), <code>dry</code> (optional), <code>master</code> (optional)</td>
+<td>writes</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>ninja.exec</code></td>
+<td>Run a Ninja workbook</td>
+<td><code>file</code>, <code>dry</code> (optional), <code>data</code> (optional), <code>table</code> (optional)</td>
+<td>writes</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>ninja.workflow</code></td>
+<td>Give a table the document columns</td>
+<td><code>table</code>, <code>dry</code> (optional)</td>
+<td>writes</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>mis.diff</code></td>
+<td>Compare a CSV with the table</td>
+<td><code>kind</code>, <code>file</code>, <code>key</code> (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>mis.menu</code></td>
+<td>Read the menu</td>
+<td><code>role</code> (optional), <code>find</code> (optional)</td>
+<td>read</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>ninja.rollback</code></td>
+<td>Undo a Ninja bundle</td>
+<td><code>bundle</code>, <code>dry</code> (optional)</td>
+<td>writes</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+<tr>
+<td><code>ninja.export</code></td>
+<td>Write a Ninja bundle back as a workbook</td>
+<td><code>bundle</code> (optional), <code>window</code> (optional), <code>table</code> (optional), <code>file</code></td>
+<td>writes</td>
+<td>human, ai</td>
+<td>a bim-ootb checkout</td>
+</tr>
+</tbody>
+</table>
+<p>Old names that still run, each the same as the verb it points at: <code>erp.column</code> → <code>mis.column</code> · <code>erp.compare</code> → <code>legacy.compare</code> · <code>erp.pack</code> → <code>mis.pack</code> · <code>erp.legacy_plugin</code> → <code>legacy.plugin</code> · <code>erp.describe</code> → <code>mis.describe</code> · <code>erp.read</code> → <code>mis.read</code> · <code>erp.list</code> → <code>mis.list</code> · <code>erp.sum</code> → <code>mis.sum</code> · <code>erp.group</code> → <code>mis.group</code> · <code>erp.new</code> → <code>mis.new</code></p>
+<!-- /GEN:verbs -->
+
+<p><strong>Coverage today.</strong> The list is small on purpose: 68 verbs cover the Modeller's grid edits, its walker and a Modeller kept open between lines, a few Viewer questions, the schedule, generic object reading, counting and writing, the cost of a selection, the ERP document verbs, and any process of the ERP dictionary that has a port. The Viewer has 64 actions a person can press, and the door offers 6 Viewer verbs. The ERP has 1158 documents and processes, and the door offers 13 ERP verbs for a document's life and 15 MIS verbs that work on any table, and keeps 10 old names so earlier lines still run (the version line's count includes them). So this is a start, not the whole menu.</p>
+<h2 id="how-this-page-stays-true">How this page stays true<a class="headerlink" href="#how-this-page-stays-true" title="Permanent link">&para;</a></h2>
+<p>Every command in a grey block on this page and on the <a href="../FastScriptReference/">reference</a> was run, and the output under it is what the command printed. A test, <strong>W-FAST-SCRIPT-GUIDE</strong> in the <code>bim-ootb</code> repository, runs them again from the download and the checkout, checks every number on this page against the runs, and checks that the verb table equals <code>verbs.json</code>. If a number here goes stale, that test fails.</p>
+<p>Related: the <a href="../ProposerGuide/">AI Proposer Guide</a> (connect an AI to the same door, and what an AI did with the checks), and the <a href="../ModellerGuide/">Modeller guide</a>.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+
+
+                
+  <h2 id="__comments">Feedback and questions</h2>
+  <p><small>Anyone can read these. To write, sign in with GitHub.</small></p>
+  <script src="https://giscus.app/client.js" data-repo="red1oon/BIMCompiler" data-repo-id="R_kgDORA12Lg" data-category="Announcements" data-category-id="DIC_kwDORA12Ls4DL3LB"
+    data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme"
+    data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
+  
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/red1oon/bim-ootb" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.linkedin.com/in/red1oon/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "toc.follow", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Disalin ke papan keratan", "clipboard.copy": "Salin ke papan keratan", "search.result.more.one": "1 lagi di halaman ini", "search.result.more.other": "# lagi di halaman ini", "search.result.none": "Tiada dokumen yang sepadan", "search.result.one": "1 dokumen yang sepadan", "search.result.other": "# dokumen yang sepadan", "search.result.placeholder": "Taip untuk mula mencari", "search.result.term.missing": "Hilang", "select.version": "Pilih versi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/fold-footnotes.js"></script>
+      
+        <script src="../../javascripts/bim_compiler_source.js"></script>
+      
+    
+  </body>
+</html>
