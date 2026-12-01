@@ -21,15 +21,17 @@ page), with the guard that keeps every other path open · bigger firms "issue fi
 **E3b ✅ (§13, #3581): "Make e-Invoice batch file"** - a period's Prepared e-invoices -> LHDN's batch upload Excel (pure writer, no SheetJS, 11 sheets as LHDN's template) handed over as a real
 download, each filed e-invoice Status Filed + BatchFile; a missing fact leaves that one out and names it; a month not over is held back; a late sale gets CONS-…-2. Live L7 proves it on the real page. §12's D2 (needs E3b) can now be specced.
 **OWNER INPUT (§13.5): upload one generated file to the PREPROD MyInvois Portal with your own login** - the only check of LHDN's acceptance we cannot run.
-**Next, in order:** E4 (the answer back; also moves a RECEIVED e-invoice's UUID / link from the drop's note into
-LHDN_EInvoice, §10.1 part 4) -> E5 (QR) -> the micro-business "Complete and file" on the drop page (§9.4; needs a one-time LHDN-facts step, §11.4) -> E8 guide update -> E9 film Part II. One slice per
+**E4 ✅ (§14, #3583): LHDN's answer back** - the portal's Documents export (en / ms), the batch Upload Result, or a Get Document answer of ours, DROPPED on the ERP, updates the e-invoices
+(Valid / Cancelled / Invalid / rejection requested, UUID, link; the 72 h window from Get Document) through a NEW GENERIC door claim any plugin can use (`ctx.door`, `triggers.door`); a supplier's file still
+drafts as before. Live L8 proves it on the real page.
+**Next, in order:** E4b (received e-invoices into LHDN_EInvoice, §10.1 part 4) -> E5 (QR) -> the micro-business "Complete and file" on the drop page (§9.4; needs a one-time LHDN-facts step, §11.4) -> E8 guide update -> E9 film Part II. One slice per
 session; spec section first.
 **NEW 2026-12-01 (owner, read §12 next): the small-business doorway "e-Invois Mudah" - ERP-less to the user, the same pure core underneath.** §12 is a spec OUTLINE: the next session
 continues its research and writes each slice's spec (D0 + D1 can start now, in parallel with E3b; S1 = the browser-to-LHDN API spike; owner inputs listed in §12.7).
 **2026-12-01 later: research done + specs written (§12.8 research, §12.9 D0, §12.10 D1, §12.11 S1 - S1 step 1 DONE: LHDN's sandbox API answers a browser preflight with 404 and no CORS header - a web page cannot call it; the counter scan needs an owner choice, §12.11).** D2-D7 are
 specced when their dependency lands (D2: E3b; D3: E4 + E5; D6: the owner's payment exports).
-**Nothing blocked.** Witnesses to re-run first: `erp/tests/witness_einv_shell.js`, `witness_einv_month.js` (EINV_MUTANTS=1), `witness_refresolve_own.js`, `witness_einv_write.js` (EINV_MUTANTS=1), `witness_einv_batch.js` (EINV_MUTANTS=1), `witness_einv_shell_live.js`.
-**Read first:** §0 (LHDN, cited) · §8 + §9 (the filing design and its result) · §9.4 (the decision's guard) · §10.3 (E2b result) · §11 (E3a: the document model, the plugin fields, LHDN's codes) · §11.5 (prepare() is pure; the books are one adapter) · §13 (E3b: the batch file, §13.3 result, §13.5 what only an upload can tell).
+**Nothing blocked.** Witnesses to re-run first: `erp/tests/witness_einv_shell.js`, `witness_einv_month.js` (EINV_MUTANTS=1), `witness_refresolve_own.js`, `witness_einv_write.js` (EINV_MUTANTS=1), `witness_einv_batch.js` (EINV_MUTANTS=1), `witness_einv_return.js` (EINV_MUTANTS=1), `witness_einv_shell_live.js`.
+**Read first:** §0 (LHDN, cited) · §8 + §9 (the filing design and its result) · §9.4 (the decision's guard) · §10.3 (E2b result) · §11 (E3a: the document model, the plugin fields, LHDN's codes) · §11.5 (prepare() is pure; the books are one adapter) · §13 (E3b: the batch file, §13.3 result, §13.5 what only an upload can tell) · §14 (E4: the portal's return files read from LHDN's own code, the generic door claim).
 
 ## §0 What LHDN requires — read from LHDN's OWN documents (2026-11-30)
 Sources (downloaded and read with `pdftotext -layout`, never from third-party summaries; those disagreed with each other and with LHDN):
@@ -769,3 +771,90 @@ own save path, the menu leaf opened the generic parameter form, Run gave a REAL 
 W-REFRESOLVE-OWN 5/0, plugin id bands 5/0, lifecycle 18/0, W-MYINVOIS 18/0, sw precache audit 326/326, gen_manifest --check: erp clean (the remaining FAIL lines are modeller/viewer owner gaps, as on main).
 **Still open (§13.5):** a first upload of a generated file to the PREPROD MyInvois Portal with the owner's own login - acceptance, the consolidated buyer's State, any IssuanceDateTime age limit.
 **Next = E4** (the answer back) - or D0 / D1 of §12 (independent of E4).
+
+## §14 E4 SPEC — LHDN's answer back: the portal's files dropped on the ERP update the e-invoices (2026-12-01, written before code; Witness W-EINV-RETURN, `erp/tests/witness_einv_return.js`)
+### 14.0 Facts read first (extract; LHDN's own portal code and locale files, fetched 2026-12-01 as static files - no API call: `myinvois.hasil.gov.my/static/js/main.937d25bf.js` sha256 35bf9518…,
+`/locales/en/documents.json` bb80db9e…, `/locales/ms/documents.json` 2c2f2a42…; not committed, re-fetched by URL + sha256 like §0.6)
+- **What a portal user can bring back** (FAQ Q20, Q21, Q27): the Documents menu **Export** (≤ 100 documents) - an .xlsx; the **Print** PDF of a portal-submitted document; the batch **Upload
+  Result** - an .xlsx. A JSON document comes back only from the API's Get Document (SDK), which our door already reads (SHEET_FRONT_DOOR §48.3 rule 4).
+- **The Documents export** (main.js: `json_to_sheet` then row 1 overwritten by translated labels; one sheet): 19 columns in this order - UUID · e-Invoice Code / Number (= the batch file's
+  eInvoiceNumber, our DocumentNo) · Status · Date And Time Received · Date And Time Issued · Request for Rejection Date · Type · Version · Currency ("RM" for MYR) · Total Amount (a localized
+  number TEXT) · Supplier Name · Supplier TIN · Buyer Name · Buyer TIN · Submission ID · Submission Channel · Intermediary Name · Intermediary TIN · Validation Link (cell text "View", the hyperlink
+  target `https://<portal host>/{uuid}/share/{longId}?lang=..`) (+ Classification Code under "Search All"). **Labels are the user's language:** en as above; ms "UUID", "Kod / Nombor e-Invois",
+  "Status", "Tarikh dan Masa Diterima", ... "Pautan Awam" / "Lihat". **Status words:** Valid / Sah, Invalid / Tidak Sah, Cancelled / Dibatalkan, Submitted / Dihantar; LHDN's "Rejected" has NO word
+  in the export (blank). **Dates** are TEXT `d/m/yyyy \n h:mm AM` in the exporting browser's own time zone, minutes only (`toLocaleString(["ban","id"] | "ms-MY")` + `toLocaleTimeString("en-US")`).
+- **The Upload Result** (main.js `BatchSubmissionReports`): sheet "DataEntry", one row per error of each document: InvoiceInternalID, BatchSubmissionStatus (5 = the code the portal colours
+  red), BatchSubmissionGuid, Error (the error split on ";"; an accepted document carries an empty Error).
+- **The Get Document answer** (SDK; our reader `pdf/invoice_xml.js` keeps `myinvois { uuid, longId, status, validated (dateTimeValidated, UTC ISO), typeName }`): the ONLY return file that
+  carries the validation time - so the 72 h window (G §2.3.6) is computed only from it.
+- **The door today** (`erp/overlay/door_drop.js`): an .xlsx without `_door_tags` is refused "not marked"; a Get Document answer of OUR OWN sent e-invoice would be DRAFTED as a new customer invoice
+  (a duplicate of the books' own). No way exists for a plugin to claim a dropped file.
+### 14.1 Parts
+1. **GENERIC: a plugin may claim a dropped file (the door's extension point; no LHDN name in it).** `door_drop.js` gains `DoorDrop.claims` (a LayeredRegistry, owner-removed like `ad_lens.js`):
+   `register(id, { kinds: ['xlsx'|'json'|'xml'|'pdf'], claim(file, api) -> Promise<null | { state, text }> }, owner)`. Per dropped file, after the login check and BEFORE the door's own readers:
+   the file's kind is decided as today (PDF / text '<' '{' / zip); a STARTING bundle whose manifest declares `triggers.door` with that kind is woken first (`PluginEngine.need({ door: kind })`, the
+   registry's `matching` gains `door`); each registered claimer of the kind is asked in turn with `file = { name, bytes, kind, workbook (xlsx: read by the door's SheetJS), inv (json/xml: the ONE
+   reader's parse) }` and `api = { save(fn(trx, ML)) -> commit result }` (the door's own write path: `__crud.withModelTrx` + `applyOpGroup`, one signed group); the first non-null answer is the
+   drop's result (its words shown as any drop's); null from all = the door goes on exactly as before. A claimer that throws is logged (`§DOOR-CLAIM-ERR`) and skipped. `plugin_registry.js` gives a
+   bundle `ctx.door.register` (undone on Stop) and `plugin_overlay.js` forwards to `DoorDrop.claims` (no door on the page -> `§DOOR-CLAIM-NONE`, the bundle still activates). Logged
+   `§DOOR-CLAIM file= kind= by= state=`.
+2. **Labels as DATA** `erp/einvoice/my/lhdn_portal_labels.json`, written by `erp/einvoice/my/build_lhdn_portal_labels.mjs <en documents.json> <ms documents.json>` (each refused unless its
+   sha256 is §14.0's): per language the 19 export header labels (keys as main.js names them), the status words, "View"; plus the Upload Result's four header names and sheet "DataEntry" (main.js
+   literals, cited). No other LHDN text copied.
+3. **The reader** `erp/einvoice/my/lhdn_return.mjs` (PURE, imports nothing): `readAnswer(file, labels)` -> `null` (not an LHDN answer file) | `{ kind: 'export'|'upload'|'document', lang, rows: [{
+   number, uuid, longId, status: 'VA'|'IV'|'CA'|'SU'|'RJ'|null, rejected, supplierTin, buyerTin, validated, link, errors[] }], skipped: [{ row, why }] }`.
+   Export: row 1 must equal ONE language's 19 labels in order (a 20th "Classification Code" column allowed); status by that language's words; **a Request for Rejection Date -> RJ** (LHDN keeps the
+   document Valid until the supplier cancels; "rejection requested" is what the buyer did); UUID and longId from the Validation Link's hyperlink target (`/{uuid}/share/{longId}`, the form
+   `pdf/code_formats.js` already reads) - a row with no link keeps its UUID column and no longId. The export's dates are NOT stored (local text, minutes, zone unknown to the file: said).
+   Upload Result: sheet DataEntry with the four headers; rows grouped by InvoiceInternalID; non-empty Errors -> IV with the errors; status 5 with no error text -> IV "refused at upload".
+   Document: `file.inv` with `myinvois.uuid` -> one row: status Valid/Invalid/Cancelled/Submitted (API words) -> VA/IV/CA/SU, validated = dateTimeValidated, number = the document's own number
+   (ID), supplierTin = the seller's TIN id.
+   `match(answer, books)` (books = `{ orgTins: [...], einv(number) -> row | null }`) -> per row `{ number, einvId, changes, words }`: our e-invoice = DocumentNo equal AND supplier TIN one of our
+   orgs' TaxID; **a row whose supplier TIN is not ours is a RECEIVED e-invoice -> not touched here** (E4b: the purchase side, said); a number we do not hold -> named "not in your e-invoices";
+   changes = { Status, UUID, LongId, ValidationURL (`https://myinvois.hasil.gov.my/{uuid}/share/{longId}`, the production host as §48.3 rule 4; sandbox said), DateValidated + CancelUntil
+   (= validated + rules.cancelHours, ONLY from a Get Document answer), ErrorMsg (upload errors / Invalid) }; a row whose values equal the stored ones -> no change ("already recorded").
+   SU (Submitted) keeps Status FI and records the UUID. Status is never moved BACKWARD from a final answer (VA -> FI by an older export is refused by name: the newer answer stands).
+4. **The plugin's claim** (kinds xlsx, json; `triggers.door`): readAnswer -> null => null (the door goes on; a SUPPLIER's MyInvois JSON still drafts, §48.3 unchanged); an answer whose rows
+   are ALL received e-invoices => null too (the door drafts the purchase invoice as today); else match + ONE `api.save` writing every change through `ML.po(...).set(...).saveEx()`; the words:
+   "LHDN's answer recorded: N Valid, N Cancelled, ... · not in your e-invoices: ... · received (not yours): ..." `§EINV-RETURN kind= lang= rows= changed= same= unknown= received= backward=`.
+   A Get Document answer of OUR OWN e-invoice is therefore claimed - never drafted as a second customer invoice.
+5. **Re-filing:** "Make e-Invoice batch file" takes Prepared AND Invalid e-invoices (an Invalid one is fixed - a fact typed - and filed again); ErrorMsg is cleared when it is filed again.
+6. **Not in E4 (said):** received e-invoices into LHDN_EInvoice (E4b, §10.1 part 4); the Print PDF as an answer (its QR = UUID + longId but the internal number is only printed text - E5 reads
+   QR codes; matching by the printed number is a later slice); the 72 h window from an export (no validation time in it).
+### 14.2 Claims (W-EINV-RETURN, Node: the real model layer + bundle; the export / upload files BUILT with SheetJS exactly as main.js builds them - `json_to_sheet` then the translated row 1, the
+link cell `{ v: "View", l: { Target } }`; each names its issue; INCONCLUSIVE when nothing judged)
+- R1 LABELS: lhdn_portal_labels.json = LHDN's two locale files (by sha256; absent -> INCONCLUSIVE) and the main.js literals (absent -> INCONCLUSIVE).
+- R2 EXPORT (en): five of our filed e-invoices answered Valid / Cancelled / Submitted / Invalid / rejection requested -> VA / CA / FI+UUID / IV / RJ, UUID + LongId + link from the hyperlink; one
+  row with a number we do not hold -> named, nothing written for it; one row with another supplier's TIN -> "received", untouched.
+- R3 EXPORT (ms): the same answers in Malay labels and words -> the same changes.
+- R4 UPLOAD RESULT: a document with two errors -> IV + both errors in ErrorMsg; an accepted one -> unchanged (FI); "Make e-Invoice batch file" then files the Invalid one again (once its fact is
+  typed) and clears ErrorMsg.
+- R5 GET DOCUMENT of ours: Valid + dateTimeValidated -> VA, DateValidated, CancelUntil = +72 h; it is CLAIMED, no customer invoice drafted; a Cancelled answer later -> CA.
+- R6 NOT OURS: a supplier's Get Document answer and a non-LHDN workbook -> the claim answers null (the door goes on).
+- R7 IDEMPOTENT + NO BACKWARD: the same export twice -> 0 changes the second time ("already recorded"); an older export saying Submitted after Valid -> refused by name, VA stays.
+- R8 GENERIC DOOR (Node over door_drop.js's registry + plugin_registry): a STARTING bundle declaring `triggers.door: ['xlsx']` is woken by `need({ door: 'xlsx' })`; Stop removes its claimer;
+  door_drop.js names no table and no LHDN word (grep).
+- **Live** (W-EINV-SHELL-LIVE L8): on the real page, after L7's file, an en export answering CONS-2026-11-11 Valid is DROPPED on the ERP -> the drop's words say it was recorded, the register row is
+  VA with UUID / link; a supplier's MyInvois JSON dropped after it still drafts (the door goes on); 0 page errors. Kept green: W-MYINVOIS, W-XML-DROP, W-DOOR-DROP, W-EINV-BATCH, W-EINV-WRITE,
+  W-EINV-MONTH, W-EINV-SHELL, W-PLUGIN-LIFECYCLE, W-PLUGIN-ID-BANDS.
+- **Mutants (EINV_MUTANTS=1):** the rejection date ignored -> R2 · Malay labels not read -> R3 · upload errors not recorded -> R4 · CancelUntil not +72 h -> R5 · a supplier's answer claimed -> R6 ·
+  status moved backward -> R7 · `need({door})` not matched -> R8.
+### §14.3 E4 RESULT (2026-12-01, bim-ootb #3583, branch feat/einvoice-e4-return)
+Built as §14.1: **generic door claims** - `plugin_overlay.js` `PluginDoor` (the registry lives with the bundles' host, loaded before any bundle activates), `plugin_registry.js` `ctx.door.register` +
+`triggers.door` + `need({ door })`, `overlay/door_drop.js askClaims` (asked after the login check, before the door's own readers; nothing loaded when nobody claims the kind); the plugin's claim
+`claimAnswer` (one transaction through the door's write path); `einvoice/my/lhdn_return.mjs` (pure reader + matcher + words); `lhdn_portal_labels.json` + `build_lhdn_portal_labels.mjs` (LHDN's en / ms
+locale files + five main.js literals, all checked by sha256); rules `portalBaseUrl`, `localUtcOffsetHours` (FAQ Q29); "Make e-Invoice batch file" re-files Invalid ones and clears their error.
+Found while witnessing: (a) the shell witness's no-host-code scan (S7) caught my spec citations naming the plugin's file in the three generic files - reworded to "the e-invoice lane file §14.1"
+(a generic extension point names no plugin, not even in a comment); (b) **W-EINV-BATCH's own mutant mirror went stale the same way** (a fixed file list; the bundle now loads lhdn_return + labels:
+0 of 7 children ran) - it now copies the whole `einvoice/` folder as W-EINV-MONTH's does; (c) the drop's words said "1 details" for a Submitted row and repeated "not in your e-invoices" - fixed;
+(d) the manifest press stepped CACHE_VERSION twice (v1170 -> v1172), once per press, by its rule.
+Evidence (logs read): `witness_einv_return.js` -> `§EINV-RETURN verdict=PASS judged=20 failed=0`, `EINV_MUTANTS=1` -> `killed=7 of=7`: R1 labels = LHDN's two locale files + main.js; R2 the English export ->
+VA / CA / FI (UUID kept) / IV / RJ / VA, UUID + longId from the hyperlink, link rebuilt, "999999" named not ours, SUP-1 named received; R3 the Malay export reads to the same rows, then "already recorded";
+R4 two upload errors -> IV "Buyer TIN is invalid; Supplier MSIC is not active", the accepted one unchanged, the batch process re-files both Invalid ones (docs=2) and clears the error; R5 a Get Document
+of ours -> VA, DateValidated 2026-12-01 13:00:00, CancelUntil 2026-12-04 13:00:00, C_Invoice 27 -> 27 (no draft), later Cancelled -> CA; R6 a supplier's Get Document, an unfiled number of ours and a plain
+workbook are NOT claimed; R7 the same export again changed=0, an older "Submitted" refused, VA stays; R8 STARTING -> ACTIVE by `need({ door: 'xlsx' })` (not by pdf), claim "lhdn-answer" for xlsx + json,
+gone on Stop, the door's claim block names no table and no LHDN word. **Live** `witness_einv_shell_live.js` -> `§EINVL verdict=PASS judged=27 failed=0` incl. **L8**: the export dropped on the real page
+-> `§DOOR-CLAIM ... by=lhdn-answer state=recorded`, words "1 e-invoice(s) updated (1 Valid)", CONS-2026-11-11 VA with UUID / longId / link; a supplier's Get Document after it -> `state=passed` and
+`§DOOR-DROP-BARE` (the door read it as before); 0 page errors. Kept green: W-EINV-BATCH 41/0 + 7/7, W-EINV-WRITE 42/0 + 7/7, W-EINV-MONTH 34/0 + 6/6, W-EINV-SHELL 28/0, W-MYINVOIS 18/0, W-DOOR-DROP 72/0,
+plugin lifecycle 18/0, id bands 5/0, W-REFRESOLVE-OWN 5/0, sw precache audit 326/326, gen_manifest --check 0 FAIL.
+**Next:** E4b (received e-invoices into LHDN_EInvoice, §10.1 part 4) or E5 (QR on the printed invoice) - or §12's D0 / D1 / D2.
