@@ -1,0 +1,14 @@
+§TOP OK   still=s5_bubble kind=canvas cutThrough=0
+§TOP_CONTROL a deliberately mis-cropped still is measured as cut: true [["canvas",1]]
+§TOP_VERDICT PASS stills=11 bad=0 reframed=0
+§K2 OK   beat=p5 return=93.83 voice_start=94.47 ass_start=94.47 | voice-only track in typing window -180.0 dB vs in voice -16.6 dB (gap 163.4) | mixed in typing: peak -7.4 dBFS rms -31.3 dB
+§K2_LEVEL keys (mixed, typing windows) mean rms -31.5 dB, mean peak -7.2 dBFS; voice mean rms -16.3 dB -> keys are 15.2 dB under the voice rms
+§K2_VERDICT PASS beats=6 bad=0 audible=True
+§FILM beat=invite start=115.917 end=120.917 planned_frames=120 measured_frames=120
+§FILM beat=prior start=120.917 end=132.917 planned_frames=288 measured_frames=288
+§FILM total planned_frames=3190 measured=3190
+§FILM_VERDICT PASS beats=10 bad=0
+§Z_VERDICT PASS steps=6 no_op=0
+§T_VERDICT PASS (the strip uses ONE font size for all its text in every still of the film, never shrunk per beat; no row is cut; there is no terminal emulator here: lines wrap by the page layout)
+§BUILD_DONE /home/red1/Videos/PDF_and_Excel_are_killer_apps_ANTI_PHISHING_FILM7_MS_rc1.mp4
+exit=0

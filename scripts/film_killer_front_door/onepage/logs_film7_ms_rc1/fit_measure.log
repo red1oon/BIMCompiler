@@ -1,0 +1,25 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§EDGE_CALL voice=ms-MY-YasminNeural rate=+3% chars=64 -> 61c5d8609a
+§EDGE_CALL voice=ms-MY-OsmanNeural rate=-3% chars=220 -> 983b0a06e9
+§NARR_FIT p1 cue=0.00 room=998.70 dur=21.87 -> DETAIL slack=+976.83 detailDur=21.87 words=41
+§EDGE_CALL voice=ms-MY-YasminNeural rate=+3% chars=20 -> 89a40cde1f
+§EDGE_CALL voice=ms-MY-OsmanNeural rate=-3% chars=148 -> cf5be4327c
+§NARR_FIT p2 cue=0.00 room=998.70 dur=12.02 -> DETAIL slack=+986.68 detailDur=12.02 words=25
+§NARR_TONE p2#0 F YN own=-3.2st rose=8.0st endDelta=+3.3st want=rise OK "Dan surat log masuk?"
+§EDGE_CALL voice=ms-MY-OsmanNeural rate=-3% chars=134 -> 925c7ce1e0
+§NARR_FIT p3a cue=0.00 room=998.70 dur=10.35 -> DETAIL slack=+988.35 detailDur=10.35 words=17
+§EDGE_CALL voice=ms-MY-OsmanNeural rate=-3% chars=142 -> 5d805f8b95
+§NARR_FIT p3b cue=0.00 room=998.70 dur=9.67 -> DETAIL slack=+989.03 detailDur=9.67 words=22
+§EDGE_CALL voice=ms-MY-YasminNeural rate=+3% chars=17 -> e477362f6f
+§EDGE_CALL voice=ms-MY-OsmanNeural rate=-3% chars=165 -> 9065db7f81
+§NARR_FIT p4 cue=0.00 room=998.70 dur=13.33 -> DETAIL slack=+985.37 detailDur=13.33 words=23
+§NARR_TONE p4#0 F YN own=-6.4st rose=5.0st endDelta=+2.7st want=rise OK "Dan risalah kafe?"
+§EDGE_CALL voice=ms-MY-OsmanNeural rate=-3% chars=172 -> 75249e4a89
+§NARR_FIT p5 cue=0.00 room=998.70 dur=12.53 -> DETAIL slack=+986.17 detailDur=12.53 words=25
+§EDGE_CALL voice=ms-MY-OsmanNeural rate=-3% chars=103 -> fbc9d95cb7
+§NARR_FIT close cue=0.00 room=998.70 dur=6.20 -> DETAIL slack=+992.50 detailDur=6.20 words=15
+§NARR_FIT invite cue=0.00 room=998.70 dur=3.52 -> DETAIL slack=+995.18 detailDur=3.52 words=5
+§EDGE_CALL voice=ms-MY-OsmanNeural rate=-3% chars=136 -> 4254bdbe6a
+§NARR_FIT prior cue=0.00 room=998.70 dur=9.25 -> DETAIL slack=+989.45 detailDur=9.25 words=21

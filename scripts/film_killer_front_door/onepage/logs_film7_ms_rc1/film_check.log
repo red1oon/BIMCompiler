@@ -1,0 +1,13 @@
+§FILM_OUT file=/home/red1/Videos/PDF_and_Excel_are_killer_apps_ANTI_PHISHING_FILM7_MS_rc1.mp4 duration_s=132.917 resolution=1920x1080 fps=24/1 frames=3190 audio=aac,48000,1,132.819000 silent_picture_s=132.917
+§FILM beat=cover start=0.000 end=4.000 planned_frames=96 measured_frames=95
+§FILM beat=p1 start=4.000 end=30.042 planned_frames=625 measured_frames=625
+§FILM beat=p2 start=30.042 end=46.167 planned_frames=387 measured_frames=387
+§FILM beat=p3a start=46.167 end=60.500 planned_frames=344 measured_frames=344
+§FILM beat=p3b start=60.500 end=74.375 planned_frames=333 measured_frames=333
+§FILM beat=p4 start=74.375 end=91.625 planned_frames=414 measured_frames=414
+§FILM beat=p5 start=91.625 end=108.208 planned_frames=398 measured_frames=398
+§FILM beat=close start=108.208 end=115.917 planned_frames=185 measured_frames=185
+§FILM beat=invite start=115.917 end=120.917 planned_frames=120 measured_frames=120
+§FILM beat=prior start=120.917 end=132.917 planned_frames=288 measured_frames=288
+§FILM total planned_frames=3190 measured=3190
+§FILM_VERDICT PASS beats=10 bad=0
