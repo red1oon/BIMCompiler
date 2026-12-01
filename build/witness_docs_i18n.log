@@ -1,0 +1,129 @@
+§W-DOCS-I18N languages=["en","es","fr","de","id","ja","zh","ms"] ui rows=["es","fr","de","id","ja","zh","ms"]
+§W-DOCS-I18N translated pages=19 ["EInvoiceMalaysia.ms","FastScriptGuide.de","FastScriptGuide.es","FastScriptGuide.fr","FastScriptGuide.id","FastScriptGuide.ja","FastScriptGuide.zh","USER_GUIDE.de","USER_GUIDE.es","USER_GUIDE.fr","USER_GUIDE.id","USER_GUIDE.ja","USER_GUIDE.zh","index.de","index.es","index.fr","index.id","index.ja","index.zh"]
+§W-DOCS-I18N I1 guard exit=1 offenders=["CapexUATGuide.pdf","glassbowl_data.db",".nojekyll"] added-by-the-deploy=[".nojekyll","glassbowl_data.db","CapexUATGuide.pdf"] other=[] §STEP4 GUARD: live=1014 files, new=1094 files, tol=5%
+  ✅ I1 no English path moves or shrinks: the real guard's only offenders are files the deploy itself adds (3, named)
+§W-DOCS-I18N I11 EInvoiceMalaysia.ms body lines en=56 tr=56 same structure
+§W-DOCS-I18N I2 EInvoiceMalaysia.ms blocks en=0 tr=0 comments en=0 tr=0
+§W-DOCS-I18N I3 EInvoiceMalaysia.ms code spans en=0 tr=0 § tags en=4 tr=4 diff=0
+§W-DOCS-I18N I4 EInvoiceMalaysia.ms digit runs en=47 tr=47 diff=[]
+§W-DOCS-I18N I5 EInvoiceMalaysia.ms headings en={"1":1,"2":7} tr={"1":1,"2":7} links judged=10 broken=[]
+§W-DOCS-I18N I6 EInvoiceMalaysia.ms review=machine source_sha=88f5b6f11d830c5c english=88f5b6f11d830c5c stale=false line shown=true
+§W-DOCS-I18N I11 FastScriptGuide.de body lines en=571 tr=571 same structure
+§W-DOCS-I18N I2 FastScriptGuide.de blocks en=21 tr=21 comments en=21 tr=21
+§W-DOCS-I18N I3 FastScriptGuide.de code spans en=517 tr=517 § tags en=1 tr=1 diff=0
+§W-DOCS-I18N I4 FastScriptGuide.de digit runs en=52 tr=52 diff=[]
+§W-DOCS-I18N I5 FastScriptGuide.de headings en={"1":1,"2":9,"3":4} tr={"1":1,"2":9,"3":4} links judged=28 broken=[]
+§W-DOCS-I18N I6 FastScriptGuide.de review=machine source_sha=b6044f3db00e8cee english=b6044f3db00e8cee stale=false line shown=true
+§W-DOCS-I18N I11 FastScriptGuide.es body lines en=571 tr=571 same structure
+§W-DOCS-I18N I2 FastScriptGuide.es blocks en=21 tr=21 comments en=21 tr=21
+§W-DOCS-I18N I3 FastScriptGuide.es code spans en=517 tr=517 § tags en=1 tr=1 diff=0
+§W-DOCS-I18N I4 FastScriptGuide.es digit runs en=52 tr=52 diff=[]
+§W-DOCS-I18N I5 FastScriptGuide.es headings en={"1":1,"2":9,"3":4} tr={"1":1,"2":9,"3":4} links judged=28 broken=[]
+§W-DOCS-I18N I6 FastScriptGuide.es review=machine source_sha=b6044f3db00e8cee english=b6044f3db00e8cee stale=false line shown=true
+§W-DOCS-I18N I11 FastScriptGuide.fr body lines en=571 tr=571 same structure
+§W-DOCS-I18N I2 FastScriptGuide.fr blocks en=21 tr=21 comments en=21 tr=21
+§W-DOCS-I18N I3 FastScriptGuide.fr code spans en=517 tr=517 § tags en=1 tr=1 diff=0
+§W-DOCS-I18N I4 FastScriptGuide.fr digit runs en=52 tr=52 diff=[]
+§W-DOCS-I18N I5 FastScriptGuide.fr headings en={"1":1,"2":9,"3":4} tr={"1":1,"2":9,"3":4} links judged=28 broken=[]
+§W-DOCS-I18N I6 FastScriptGuide.fr review=machine source_sha=b6044f3db00e8cee english=b6044f3db00e8cee stale=false line shown=true
+§W-DOCS-I18N I11 FastScriptGuide.id body lines en=571 tr=571 same structure
+§W-DOCS-I18N I2 FastScriptGuide.id blocks en=21 tr=21 comments en=21 tr=21
+§W-DOCS-I18N I3 FastScriptGuide.id code spans en=517 tr=517 § tags en=1 tr=1 diff=0
+§W-DOCS-I18N I4 FastScriptGuide.id digit runs en=52 tr=52 diff=[]
+§W-DOCS-I18N I5 FastScriptGuide.id headings en={"1":1,"2":9,"3":4} tr={"1":1,"2":9,"3":4} links judged=28 broken=[]
+§W-DOCS-I18N I6 FastScriptGuide.id review=machine source_sha=b6044f3db00e8cee english=b6044f3db00e8cee stale=false line shown=true
+§W-DOCS-I18N I11 FastScriptGuide.ja body lines en=571 tr=571 same structure
+§W-DOCS-I18N I2 FastScriptGuide.ja blocks en=21 tr=21 comments en=21 tr=21
+§W-DOCS-I18N I3 FastScriptGuide.ja code spans en=517 tr=517 § tags en=1 tr=1 diff=0
+§W-DOCS-I18N I4 FastScriptGuide.ja digit runs en=52 tr=52 diff=[]
+§W-DOCS-I18N I5 FastScriptGuide.ja headings en={"1":1,"2":9,"3":4} tr={"1":1,"2":9,"3":4} links judged=28 broken=[]
+§W-DOCS-I18N I6 FastScriptGuide.ja review=machine source_sha=b6044f3db00e8cee english=b6044f3db00e8cee stale=false line shown=true
+§W-DOCS-I18N I11 FastScriptGuide.zh body lines en=571 tr=571 same structure
+§W-DOCS-I18N I2 FastScriptGuide.zh blocks en=21 tr=21 comments en=21 tr=21
+§W-DOCS-I18N I3 FastScriptGuide.zh code spans en=517 tr=517 § tags en=1 tr=1 diff=0
+§W-DOCS-I18N I4 FastScriptGuide.zh digit runs en=52 tr=52 diff=[]
+§W-DOCS-I18N I5 FastScriptGuide.zh headings en={"1":1,"2":9,"3":4} tr={"1":1,"2":9,"3":4} links judged=28 broken=[]
+§W-DOCS-I18N I6 FastScriptGuide.zh review=machine source_sha=b6044f3db00e8cee english=b6044f3db00e8cee stale=false line shown=true
+§W-DOCS-I18N I11 USER_GUIDE.de body lines en=107 tr=107 same structure
+§W-DOCS-I18N I2 USER_GUIDE.de blocks en=0 tr=0 comments en=0 tr=0
+§W-DOCS-I18N I3 USER_GUIDE.de code spans en=3 tr=3 § tags en=0 tr=0 diff=0
+§W-DOCS-I18N I4 USER_GUIDE.de digit runs en=231 tr=231 diff=[]
+§W-DOCS-I18N I5 USER_GUIDE.de headings en={"1":1,"2":4} tr={"1":1,"2":4} links judged=25 broken=[]
+§W-DOCS-I18N I6 USER_GUIDE.de review=machine source_sha=d3494de4a72ae85a english=8051df744a1d42ec stale=true line shown=true
+§W-DOCS-I18N I11 USER_GUIDE.es body lines en=107 tr=107 same structure
+§W-DOCS-I18N I2 USER_GUIDE.es blocks en=0 tr=0 comments en=0 tr=0
+§W-DOCS-I18N I3 USER_GUIDE.es code spans en=3 tr=3 § tags en=0 tr=0 diff=0
+§W-DOCS-I18N I4 USER_GUIDE.es digit runs en=231 tr=231 diff=[]
+§W-DOCS-I18N I5 USER_GUIDE.es headings en={"1":1,"2":4} tr={"1":1,"2":4} links judged=25 broken=[]
+§W-DOCS-I18N I6 USER_GUIDE.es review=machine source_sha=d3494de4a72ae85a english=8051df744a1d42ec stale=true line shown=true
+§W-DOCS-I18N I11 USER_GUIDE.fr body lines en=107 tr=107 same structure
+§W-DOCS-I18N I2 USER_GUIDE.fr blocks en=0 tr=0 comments en=0 tr=0
+§W-DOCS-I18N I3 USER_GUIDE.fr code spans en=3 tr=3 § tags en=0 tr=0 diff=0
+§W-DOCS-I18N I4 USER_GUIDE.fr digit runs en=231 tr=231 diff=[]
+§W-DOCS-I18N I5 USER_GUIDE.fr headings en={"1":1,"2":4} tr={"1":1,"2":4} links judged=25 broken=[]
+§W-DOCS-I18N I6 USER_GUIDE.fr review=machine source_sha=d3494de4a72ae85a english=8051df744a1d42ec stale=true line shown=true
+§W-DOCS-I18N I11 USER_GUIDE.id body lines en=107 tr=107 same structure
+§W-DOCS-I18N I2 USER_GUIDE.id blocks en=0 tr=0 comments en=0 tr=0
+§W-DOCS-I18N I3 USER_GUIDE.id code spans en=3 tr=3 § tags en=0 tr=0 diff=0
+§W-DOCS-I18N I4 USER_GUIDE.id digit runs en=231 tr=231 diff=[]
+§W-DOCS-I18N I5 USER_GUIDE.id headings en={"1":1,"2":4} tr={"1":1,"2":4} links judged=25 broken=[]
+§W-DOCS-I18N I6 USER_GUIDE.id review=machine source_sha=d3494de4a72ae85a english=8051df744a1d42ec stale=true line shown=true
+§W-DOCS-I18N I11 USER_GUIDE.ja body lines en=107 tr=107 same structure
+§W-DOCS-I18N I2 USER_GUIDE.ja blocks en=0 tr=0 comments en=0 tr=0
+§W-DOCS-I18N I3 USER_GUIDE.ja code spans en=3 tr=3 § tags en=0 tr=0 diff=0
+§W-DOCS-I18N I4 USER_GUIDE.ja digit runs en=231 tr=231 diff=[]
+§W-DOCS-I18N I5 USER_GUIDE.ja headings en={"1":1,"2":4} tr={"1":1,"2":4} links judged=25 broken=[]
+§W-DOCS-I18N I6 USER_GUIDE.ja review=machine source_sha=d3494de4a72ae85a english=8051df744a1d42ec stale=true line shown=true
+§W-DOCS-I18N I11 USER_GUIDE.zh body lines en=107 tr=107 same structure
+§W-DOCS-I18N I2 USER_GUIDE.zh blocks en=0 tr=0 comments en=0 tr=0
+§W-DOCS-I18N I3 USER_GUIDE.zh code spans en=3 tr=3 § tags en=0 tr=0 diff=0
+§W-DOCS-I18N I4 USER_GUIDE.zh digit runs en=231 tr=231 diff=[]
+§W-DOCS-I18N I5 USER_GUIDE.zh headings en={"1":1,"2":4} tr={"1":1,"2":4} links judged=25 broken=[]
+§W-DOCS-I18N I6 USER_GUIDE.zh review=machine source_sha=d3494de4a72ae85a english=8051df744a1d42ec stale=true line shown=true
+§W-DOCS-I18N I11 index.de body lines en=143 tr=143 same structure
+§W-DOCS-I18N I2 index.de blocks en=0 tr=0 comments en=0 tr=0
+§W-DOCS-I18N I3 index.de code spans en=1 tr=1 § tags en=0 tr=0 diff=0
+§W-DOCS-I18N I4 index.de digit runs en=91 tr=91 diff=[]
+§W-DOCS-I18N I5 index.de headings en={"1":1,"2":3} tr={"1":1,"2":3} links judged=54 broken=[]
+§W-DOCS-I18N I6 index.de review=machine source_sha=eb68687f38713eb7 english=b8439885af37b797 stale=true line shown=true
+§W-DOCS-I18N I11 index.es body lines en=143 tr=143 same structure
+§W-DOCS-I18N I2 index.es blocks en=0 tr=0 comments en=0 tr=0
+§W-DOCS-I18N I3 index.es code spans en=1 tr=1 § tags en=0 tr=0 diff=0
+§W-DOCS-I18N I4 index.es digit runs en=91 tr=91 diff=[]
+§W-DOCS-I18N I5 index.es headings en={"1":1,"2":3} tr={"1":1,"2":3} links judged=54 broken=[]
+§W-DOCS-I18N I6 index.es review=machine source_sha=eb68687f38713eb7 english=b8439885af37b797 stale=true line shown=true
+§W-DOCS-I18N I11 index.fr body lines en=143 tr=143 same structure
+§W-DOCS-I18N I2 index.fr blocks en=0 tr=0 comments en=0 tr=0
+§W-DOCS-I18N I3 index.fr code spans en=1 tr=1 § tags en=0 tr=0 diff=0
+§W-DOCS-I18N I4 index.fr digit runs en=91 tr=91 diff=[]
+§W-DOCS-I18N I5 index.fr headings en={"1":1,"2":3} tr={"1":1,"2":3} links judged=54 broken=[]
+§W-DOCS-I18N I6 index.fr review=machine source_sha=eb68687f38713eb7 english=b8439885af37b797 stale=true line shown=true
+§W-DOCS-I18N I11 index.id body lines en=143 tr=143 same structure
+§W-DOCS-I18N I2 index.id blocks en=0 tr=0 comments en=0 tr=0
+§W-DOCS-I18N I3 index.id code spans en=1 tr=1 § tags en=0 tr=0 diff=0
+§W-DOCS-I18N I4 index.id digit runs en=91 tr=91 diff=[]
+§W-DOCS-I18N I5 index.id headings en={"1":1,"2":3} tr={"1":1,"2":3} links judged=54 broken=[]
+§W-DOCS-I18N I6 index.id review=machine source_sha=eb68687f38713eb7 english=b8439885af37b797 stale=true line shown=true
+§W-DOCS-I18N I11 index.ja body lines en=143 tr=143 same structure
+§W-DOCS-I18N I2 index.ja blocks en=0 tr=0 comments en=0 tr=0
+§W-DOCS-I18N I3 index.ja code spans en=1 tr=1 § tags en=0 tr=0 diff=0
+§W-DOCS-I18N I4 index.ja digit runs en=91 tr=91 diff=[]
+§W-DOCS-I18N I5 index.ja headings en={"1":1,"2":3} tr={"1":1,"2":3} links judged=54 broken=[]
+§W-DOCS-I18N I6 index.ja review=machine source_sha=eb68687f38713eb7 english=b8439885af37b797 stale=true line shown=true
+§W-DOCS-I18N I11 index.zh body lines en=143 tr=143 same structure
+§W-DOCS-I18N I2 index.zh blocks en=0 tr=0 comments en=0 tr=0
+§W-DOCS-I18N I3 index.zh code spans en=1 tr=1 § tags en=0 tr=0 diff=0
+§W-DOCS-I18N I4 index.zh digit runs en=91 tr=91 diff=[]
+§W-DOCS-I18N I5 index.zh headings en={"1":1,"2":3} tr={"1":1,"2":3} links judged=54 broken=[]
+§W-DOCS-I18N I6 index.zh review=machine source_sha=eb68687f38713eb7 english=b8439885af37b797 stale=true line shown=true
+§W-DOCS-I18N I6 front matter YAML judged=19 bad=[]
+§W-DOCS-I18N I6 fallback copies judged=513 bad=[]
+  ✅ I2 every translated page keeps every fenced block and comment byte for byte (19 pages)
+  ✅ I3 every inline code span and § tag is kept (19 pages)
+  ✅ I4 every number in the prose is kept (19 pages)
+  ✅ I11 every translated page keeps the English line structure, so an English edit can be carried line by line (19 pages)
+  ✅ I5 same headings per level, and every link and #anchor of the built page resolves (19 pages)
+  ✅ I6 translated pages carry review + source_sha and show their line; 513 fallback copies show "not translated yet", noindex and an English canonical
+§W-DOCS-I18N I7 pages judged=608 with a chooser=32 bad=[]
+  ✅ I7 every page lists exactly the languages it exists in, and every alternate link is built (608 pages, 32 with a chooser)
+§WITNESS_DOCS_I18N pass=8 fail=0 inconclusive=0 verdict=PASS
