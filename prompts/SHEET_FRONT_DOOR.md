@@ -3480,3 +3480,20 @@ Mutants (`CODEBUB_MUTANTS=1`): M1 the `url` row removed (B2 fails: the code beco
 **NOT done / limits:** the PDFs on this machine were NOT probed (the sweep of the home folder was refused by the session's permission check; the owner decides) -
 public corpus + made files only. BarcodeDetector's path is not exercised by W-CODE-BUBBLE (headless Linux has none; W-INVOICE-CODES B1 stubs it). The bubble does not say
 "safe"; it does not check a payee with a bank; the payment row names DuitNow's AID only (other EMVCo schemes show as "scheme <AID>").
+
+### 49.3 FILM 7's findings, and a fix: a code missed at one render size (2026-12-01; bim-ootb #3582)
+FILM 7 "Anti Phishing QR scanner" rc1 was built and recorded LIVE (bim-compiler #1527; RESULT in FILM_KILLER_FRONT_DOOR.md; media in ~/Videos only). Its builder reported product
+defects, not filmed around. The first one is FIXED here; the rest are OPEN.
+**FIXED - a vector-drawn code got no bubble.** Reproduced with made letters: 2 of 5 placements of one vector QR were not read. Measured in the browser with the page's own pdf.js +
+jsQR: missed at 1800 px across (the scanner's only size), read at 1500 / 1200 / 900 / 600 px. Fix (`pdf/code_scan.js`): a page that could hold a code but gave none is drawn
+ONCE more at 1200 px and read again (`§PDFCODES-RETRY`). After: 5 of 5; **SIX's guideline 10 codes (was 8)** - pages 42 and 50 are real QR-bills, each read independently with poppler
++ jsQR (page 50 at 100 / 120 / 200 / 300 dpi); 91 public invoices identical, 0 phantoms; SIX scan 35.7 s -> 48.1 s (alone, back to back; the scan runs behind the page).
+W-CODE-BUBBLE B8 + mutant M6: PASS 14/14, mutants 6/6. W-INVOICE-CODES P2a restated to the 10 pages (P2a / P2b / P2c PASS).
+**OPEN (from the film, in the order a user meets them):**
+1. **The bubble covers the letter's text** when the code sits at the right of the page (it opens to the left). Place it above / below the code when the side would cover text.
+2. **The payment bubble reads small** in a 1080p frame (13 px, tall) and its title wraps ("page / 1").
+3. **The guide does not describe the bubble** (PdfPageGuide §6, `pdf/README.md`): the film's guide link was dropped for it. Close before the film is posted.
+4. A code no row knows is logged `p1:unknown:unreadable` in `§PDFCODES-READ` (unknown is never `ok`); the bubble itself is right. Log wording only.
+5. The web-address bubble's limit line contains the word "safe" ("It does not say the site is safe or genuine") - accurate, but the film avoids the word; owner's call.
+6. Headless capture shows no mouse arrow (the code's blue hover frame marks it; the close card says so).
+**Still not done:** the PDFs on this machine (refused by the session's permission check - the owner decides); BarcodeDetector's path in W-CODE-BUBBLE.
