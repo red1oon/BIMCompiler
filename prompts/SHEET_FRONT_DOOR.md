@@ -9,14 +9,14 @@
 
 ### ▶ NEXT SESSION - WORK TO ZERO (owner 2026-12-01: *"Films are ok. Just solve the rest for new session"*)
 Films 7 EN + MS are ACCEPTED - no rc2. Work this list top to bottom (spec section first, witness, live check, mark ✅ here); the facts behind each item are in §49.2 / §49.3.
-1. **Scan progress + early bubbles:** while a long PDF is searched, the Codes line says "Looking for codes: page n of m" (it is one fixed line today, `pdf/index.html` scanCodes);
+1. ✅ DONE (§49.5, W-CODE-BUBBLE B9) **Scan progress + early bubbles:** while a long PDF is searched, the Codes line says "Looking for codes: page n of m" (it is one fixed line today, `pdf/index.html` scanCodes);
    each code gets its target and bubble AS IT IS FOUND (the scanner's `onCode` exists, the page does not use it). Witness: a long made PDF - the line counts up, a page-1 code's bubble opens before the scan ends.
-2. **The bubble must not cover the page's text:** when the side of the code would cover text, open it above or below the code (§49.3 item 1). Witness: on the FILM 7 letters, the bubble's box overlaps no text run of the page.
-3. **The payment bubble reads small / its title wraps "page / 1"** (§49.3 item 2): fit the title on one line, a readable size.
-4. **Log wording:** a code no row knows is logged `p1:unknown:unreadable` in `§PDFCODES-READ` - log `unknown`, keep `unreadable` for a known row whose parse failed.
-5. **The word "safe" in the web-address limit line** ("It does not say the site is safe or genuine"): reword without the word (the films avoid it) - same meaning: the bubble states facts, not a verdict.
-6. **BarcodeDetector's path in W-CODE-BUBBLE** (headless Linux has none): stub it as W-INVOICE-CODES B1 does and judge the box + bubble through it.
-7. **Prior-art search across the WHOLE SUITE** (owner 2026-12-01: *"as a whole system and suite framework we arrange together"* - the novelty is the suite, not one piece): the full P8 search
+2. ✅ DONE (§49.5, B10) **The bubble must not cover the page's text:** when the side of the code would cover text, open it above or below the code (§49.3 item 1). Witness: on the FILM 7 letters, the bubble's box overlaps no text run of the page.
+3. ✅ DONE (§49.5, B11) **The payment bubble reads small / its title wraps "page / 1"** (§49.3 item 2): fit the title on one line, a readable size.
+4. ✅ DONE (§49.5, B3b) **Log wording:** a code no row knows is logged `p1:unknown:unreadable` in `§PDFCODES-READ` - log `unknown`, keep `unreadable` for a known row whose parse failed.
+5. ✅ DONE (§49.5, N6) **The word "safe" in the web-address limit line** ("It does not say the site is safe or genuine"): reword without the word (the films avoid it) - same meaning: the bubble states facts, not a verdict.
+6. ✅ DONE (§49.5, B12) **BarcodeDetector's path in W-CODE-BUBBLE** (headless Linux has none): stub it as W-INVOICE-CODES B1 does and judge the box + bubble through it.
+7. ✅ DONE (§49.6: each piece alone has prior art; no source found for the combinations in 39 searches - still NO novelty claim) **Prior-art search across the WHOLE SUITE** (owner 2026-12-01: *"as a whole system and suite framework we arrange together"* - the novelty is the suite, not one piece): the full P8 search
    (one-page PDF editor + totals that follow + history inside the file + drop-to-ERP draft + code bubble, light and offline) BEFORE any public "novel" claim. Write it as a section here.
 8. ⛔ **BLOCKED - the one question for the owner:** the count-only probe of the PDFs on this machine (§17 privacy rules: numbers only) was REFUSED by the session's permission check
    on 2026-12-01. Ask: "May a session scan your home-folder PDFs by count only for the QR reader (no names, paths or content kept)?" - then run it, or skip it.
@@ -3511,3 +3511,205 @@ W-CODE-BUBBLE B8 + mutant M6: PASS 14/14, mutants 6/6. W-INVOICE-CODES P2a resta
 5. The web-address bubble's limit line contains the word "safe" ("It does not say the site is safe or genuine") - accurate, but the film avoids the word; owner's call.
 6. Headless capture shows no mouse arrow (the code's blue hover frame marks it; the close card says so).
 **Still not done:** the PDFs on this machine (refused by the session's permission check - the owner decides); BarcodeDetector's path in W-CODE-BUBBLE.
+
+### 49.4 BUILD SPEC (2026-12-01, the WORK-TO-ZERO list items 1-6; spec before code; one bim-ootb branch `fix/code-bubble-zero`, `pdf/` only)
+Facts read this session: `pdf/index.html` scanCodes awaits `PdfCodes.scan` and draws nothing until it returns; `code_scan.js` already calls `opts.onCode(code)` for every code it keeps (a kept code is never
+removed later); the bubble's place is "right of the target, else left of it" (bubbleOpen), with no look at the page's text; `pdf_open.js` items = the page's text runs in page points, y down `{ x0, x1, top, bot }`.
+1. **Scan progress + early bubbles.** `scan()` gains `opts.onPage(p, n)` (called before page p is looked at). The page's Codes line reads `Looking for codes: page p of n` (+ `, k found so far` once k > 0)
+   while the scan runs; each code from `onCode` is decoded at once and gets its side-list card and its target AT ONCE (added, not a redraw: an open bubble stays open while later codes arrive).
+   When the scan ends the line says what it says today. `§PDFCODES-PROGRESS page= of= found=` per page; `§PDFCODES-EARLY i= page= format=` per code as it is added.
+   Witness (W-CODE-BUBBLE B9): a MADE 30-page PDF, a code on page 1 and every page carrying a picture (so every page is drawn): the line was seen counting up (at least 3 distinct "page p of 30" values,
+   increasing), and the page-1 code's bubble OPENED before `§PDFCODES-READ` (the scan's end). Mutant M7: the early add removed (codes appear only at the end) -> B9 FAILS.
+2. **The bubble must not cover the page's text.** Places tried in order: right of the code, left, below, above; each clamped into the window; the first that overlaps NO text run of the code's page
+   (the runs mapped to the screen from page points) and does not cover the code wins; if none is clear, the one with the least covered text area. `§CODE-BUBBLE-PLACE i= side= overlapPx2= tried=`.
+   Witness (B10): the FILM 7 letters (made again here exactly as `film7.js` makes them: text at the left, a 150 pt code at x 395 / y 625) in a window where the right side has no room
+   (the case the film met): the bubble's box overlaps 0 px² of the page's text runs. The witness gets the runs ITSELF (its own `getTextContent` through the page's pdf.js, mapped with its own
+   viewport), independent of the placement code.
+   Mutant M8: the old "right else left" placement -> B10 FAILS.
+3. **The payment bubble's title fits one line and reads at a normal size.** Bubble text 14 px (was 13), the title `name` and `· page n` kept together (no break inside "page n"); the bubble is as wide
+   as the title needs up to the window's limit. Witness (B11): for every bubble opened in B2 the title is ONE line (its height <= 1.6 x its line height) and the computed font size >= 14 px.
+   Mutant M9: the title allowed to break (`white-space: normal`, 13 px) -> B11 FAILS on the payment code.
+4. **Log wording.** `§PDFCODES-READ` writes `p1:unknown` for a code no row knows; `:unreadable` only for a KNOWN row whose parse failed. Witness (B3 extended): the made page's MECARD logs `:unknown`
+   with no `:unreadable`; N1b's changed-byte payment code (a known row) is still unreadable in decode() (node).
+5. **"safe" leaves the limit lines.** The web address: "This shows where the code points BEFORE anything opens. It states facts about the address, not a verdict on the site; it opens only if you click
+   the link." The general rows: "This bubble shows what the code CONTAINS - facts, not a verdict on who made it; nothing is opened, joined, called or paid by pointing at it." Witness (N6): no row's
+   `limits` nor any decode() words of the made codes contain safe / unsafe / genuine-as-verdict (`/\b(safe|unsafe)\b/i`), and each limit still says it opens nothing by pointing.
+6. **BarcodeDetector's path in W-CODE-BUBBLE.** As W-INVOICE-CODES B1: a STUB `BarcodeDetector` injected by the witness that returns the made page's codes WITH `cornerPoints` (the stub's corners = the
+   witness's own symbol boxes in canvas pixels, scaled by the canvas size it is handed). Claim B12: every code read `via=BarcodeDetector`, jsQR NOT fetched (0 requests for `jsQR.js`), each target within
+   one module of its code, the bubble's words = decode(). Said in the log: a stub, so only our use of the detector's answer is judged, not a real detector. Mutant M10: the detector's `cornerPoints`
+   ignored (box null) -> B12 FAILS.
+Not in this slice: item 7 (the prior-art search: its own section), item 8 (the owner's question).
+
+### 49.5 RESULT (2026-12-01; bim-ootb #3587, branch `fix/code-bubble-zero`; every number from a log read in this session)
+**Built as §49.4, items 1-6.** `pdf/code_scan.js` +onPage; `pdf/index.html` early cards / targets / bubbles + `placeBubble` + one-line title; `pdf/code_formats.js` two limit lines; `pdf/README.md` the bubble + its sources.
+- **(1) progress + early bubbles:** a 30-page made file: the Codes line read page 1 ... 30 (30 distinct, increasing), 30 `§PDFCODES-PROGRESS` lines, the page-1 code's bubble opened at log line 23, the
+  search ended at line 136, the bubble still open after it, 0 closes. Found on the way: an edit DURING a search would have wiped the early cards (showCodes returned before drawing them) - fixed.
+- **(2) placement:** FILM 7's three letters (url, payment, Wi-Fi) at 1400 px: right of the code never fits; LEFT would cover 19,905 / 6,705 / 5,048 px² of text; the page now opens the bubble BELOW
+  (0 px² of text, 0 of the code) - `§CODE-BUBBLE-PLACE ... tried=right:nofit,left:19905,below:0,above:nofit`. The witness measures text with the runs IT drew, not the page's reader.
+- **(3) title:** all 7 bubbles one line (title height 19.6 px = one line), 14 px, name not cut - the payment code's "Payment code (EMVCo merchant QR, e.g. DuitNow) · page 1" included.
+- **(4)** `§PDFCODES-READ ... p1:unknown` (no `:unreadable`). **(5)** no limit / words / note of 12 decoded codes says safe or unsafe; the web / mail / phone / map / unknown limits still say nothing opens by pointing.
+- **(6)** a STUB BarcodeDetector with corner points: 7 of 7 codes via BarcodeDetector, 0 requests for jsQR.js, 7 targets within one module (error 0.02-0.03 px), 7 bubbles' words = decode().
+**Witnesses (local, run one after another):** W-CODE-BUBBLE `PASS judged=20`, mutants **10/10** (M7 no early cards -> B9, M8 old place -> B10, M9 old title -> B11, M10 corners ignored -> B12, + M1-M6).
+W-INVOICE-CODES PASS 40 · pdfed_p0 PASS 12 · pdfed_page PASS 20 · pdf_marks PASS 55 · pdf_write_page PASS 22 · pdf_organise PASS-PARTIAL 103/103 (O8 = this machine's PDFs, item 8) ·
+readme 47/48 (R5: odoo.com's digitization page answers 503 today, a link already on main - outside, not this change). CI fast-check steps (precache, script tags, spec paths, boot weight,
+manifest round-trip, proof map) PASS locally.
+**Guide:** PdfPageGuide §6 text (no "safe"; the long-file and placement lines) and its picture captured again from this branch (the old one showed the bubble over the letter's text and the
+old limit line). LIVE check: see the line added under this section once the PR is merged and Pages deployed.
+
+### 49.6 PRIOR ART - the whole suite (WORK-TO-ZERO item 7 = the P8 search; 2026-12-01, one Sonnet research agent, web only; read by the coordinator before filing)
+**Owner rule unchanged: NO public "novel" claim.** What the search allows to be SAID, as facts: each of the five pieces alone has prior art; for the five COMBINATIONS no source was found in 39 searches (keyword patent search only, not a claim-by-claim review - a patent attorney's search is the next step before any claim). The selling line stays fast / light / easy / offline.
+
+Scope: web search only (39 searches, 8 page fetches, of which 4 failed). Every row cites the page that says it.
+"Not confirmed" means the source did not say it. Rows are summarised from the search tool's reading of each page.
+Only the pages listed as fetched were opened directly. KillerPDF source was not read. iLovePDF is only named.
+
+#### Piece 1 - Edit PDF text in place (keep the file, closest-font fallback, flag)
+
+| Product/patent | What it does | Offline/in-browser? | Source URL |
+|---|---|---|---|
+| Apryse WebViewer (content edit, since 10.3) | Edits text and images directly in a PDF, in the browser. The engine is the C++ SDK built to WebAssembly. Paid add-on. | In-browser (WASM). Vendor says document content never goes to Apryse and air-gapped use works. A fully offline run after first load is not confirmed. | https://docs.apryse.com/web/guides/edit/text-edit , https://docs.apryse.com/web/guides/overview |
+| BentoPDF (AGPL-3.0) | Browser toolkit with an "Edit PDF Text" tool. Each text block gets an outline and a format sidebar. | Client-side, self-hostable. Full offline not confirmed. | https://itsfoss.com/bentopdf/ , https://github.com/fivor/bentopdf |
+| FVJohnny/pdf-editor (open source) | Click any text to select and replace it. Replaces with Helvetica, so formatting may shift. | Runs from a local Node server, not a static page. | https://github.com/FVJohnny/pdf-editor |
+| Aerialist2 (Chrome extension) | Claims true content-stream text editing. | Says it works offline after first load. Open source not confirmed. | https://chromewebstore.google.com/detail/eolpdeagjjcofgdnpjoohmolfpchggbo |
+| RevPDF (desktop) | Inline text editing. | Offline desktop app, not browser. | https://www.neowin.net/software/revpdf-450/ |
+| Acrobat, Foxit, PDF-XChange, Sejda, iLovePDF, Stirling-PDF | Desktop or web PDF text editors (from the first look). | Mixed. | (first look; not re-checked here) |
+| Qoppa PDF Studio, FlexiPDF, Acrobat | Warn when an embedded subset font lacks a typed glyph. FlexiPDF lets you substitute a font or ignore it. Acrobat errors with "No available system font". | Desktop. | https://kbpdfstudio.qoppa.com/text-content-editing-with-subsetted-fonts/ , https://help.softmaker.com/flexipdf2019/en/FontProblems.html , https://helpx.adobe.com/acrobat/kb/error-no-available-system-font.html |
+
+Fact: in-place PDF text editing in the browser, client-side, is clearly prior art (Apryse, BentoPDF). Missing-glyph warning plus substitution is prior art in desktop editors.
+
+#### Piece 2 - "Totals follow" (edit a printed number, dependent totals recompute, formulas inferred)
+
+| Product/patent/paper | What it does | Offline/in-browser? | Source URL |
+|---|---|---|---|
+| Fillable PDF forms (AcroForm calculated fields) | Totals recompute, but only when an author has set up form fields and their calculation order. Not inferred. | Any PDF viewer with forms. | https://www.wps.com/office-quick-solution/pdf-troubleshooting/how-to-fix-incorrect-pdf-form-totals-by-setting-calculation-order/ |
+| Flat-PDF editors (Flipsnack, Sejda guides) | Edit text, but update totals by hand. "PDF editors do not automatically recalculate". | Mixed. | https://blog.flipsnack.com/how-to-edit-a-pdf-invoice-without-redoing-it-from-scratch/ |
+| ReflowPDF | Adding an invoice row moves subtotal/tax/total down. Says positions recalculate. Recomputing values is not confirmed. | Web. | https://reflowpdf.com/use-cases/invoice |
+| US 5,469,538 (1995) | Document editor keeps a dependency graph of expressions. Editing one recalculates the dependent ones. Expressions are declared, not inferred, and it is not a PDF. | n/a | https://patents.google.com/patent/US5469538A/en |
+| US 8,032,822 | A new value in a document's data container propagates to dependent sections. | n/a | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8032822 |
+| US 2008/0154854 | A value entered in one field determines another field. The rule is stored with the document. | n/a | https://insight.rpxcorp.com/pat/US20080154854A1 |
+| US 11,210,506 | OCR of invoice images. Uses an expression to compute total from sub-totals to check OCR results. A check, not an edit. | n/a | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11210506 |
+| Rossum AP Checks Extension | Rule checks such as "total equals sum of line totals" and "tax = base x rate" on extracted invoice data. Rules are configured, not inferred. | Cloud. | https://knowledge-base.rossum.ai/docs/accounts-payable-checks-extension |
+| Kolb et al., "Learning constraints from spreadsheet data" (Machine Learning, 2017); KU Leuven CIKM | Discovers formulas and constraints from plain values without prior formula info. Proposes a "smart import" that replaces values with formulas. | Research code. | https://link.springer.com/article/10.1007/s10994-017-5640-x/fulltext.html , https://lirias.kuleuven.be/bitstream/123456789/591414/1//cikm_template.pdf |
+| TaFor (Luo et al. 2021), SpreadsheetCoder (2021), FORTAP (2021), Auto-Formula (2024) | Predict or recognise formulas among table cells, mostly from headers/context. | Research. | https://ping-luo.github.io/files/2021_Numerical%20Formula%20Recognition%20from%20Tables.pdf , https://arxiv.org/abs/2106.15339 , https://arxiv.org/pdf/2109.07323 , https://arxiv.org/html/2404.12608v1 |
+
+Fact: inferring formulas from plain values is prior art in research. Recompute-on-edit is prior art in forms and document editors. No source found that infers the formulas from a flat printed PDF and recomputes on an in-place edit.
+
+#### Piece 3 - History travels inside the file (stamp, cell story, rewind, merge)
+
+| Product/patent/spec | What it does | Offline/in-browser? | Source URL |
+|---|---|---|---|
+| PDF incremental updates (ISO 32000) | Each save appends a revision. Earlier states stay in the file and can be rebuilt. Fewer tools still save this way. | Format feature. | https://pdfa.org/presentation/in-defense-of-the-incremental-save/ , https://libpdf.documenso.com/docs/concepts/incremental-saves |
+| revpdf (Python CLI) | Inspects incremental revisions inside a PDF and extracts the file as of any earlier revision (rewind). | Local CLI, not browser. | https://pypi.org/project/revpdf/ (fetched) |
+| IronPDF revision history (C#) | Saves and signs revisions in the PDF. Lists branching from an earlier version as a use case. | Server/desktop library. | https://ironpdf.com/how-to/revision-history |
+| KhervePDF (Windows, open source) | Per-document Git repository; view, compare, roll back. History location on disk not stated; optional GitHub sync. Not inside the PDF. Annotations, not text edit. | Desktop. | https://sourceforge.net/projects/khervepdf/ (fetched, listing only) |
+| Univer PDF | Undo/redo while editing. "Cannot retrieve versions from previous sessions". | Browser SDK. Not in the file. | https://docs.univer.ai/guides/pdfs/features/edit-history (fetched) |
+| Excel legacy Track Changes / revision log parts (MS-XLSX `rcc`) | Cell-level old/new values stored inside the workbook. 30-day default; lost when turned off or on Save As. | Desktop Excel. | https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-xlsb/821e3fa4-3683-480a-add9-17e887af5a92 , https://www.icaew.com/technical/technology/excel-community/excel-community-articles/2023/excel-tips-and-tricks-475 |
+| Excel "Show Changes" (M365) | Per-cell change list (who, old/new) for about 60 days. Cloud file only. | Cloud. | https://www.sfmagazine.com/articles/2021/august/excel-show-changes-debuts |
+| US 8,209,308 | Retrieves revision history from the electronic document and animates how it changed. | n/a | https://uspto.report/patent/grant/8209308 |
+| US 8,566,301 | Replay a document's revision history with a slider. | n/a | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8566301 |
+| US 9,372,833 / US 8,533,593 | Store edit events tied to parts of a document; present them. | n/a | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9372833 , https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8533593 |
+
+Fact: history inside the file, rewind, and per-cell history are prior art (PDF format, revpdf, Excel revision log, patents). Merge of two in-file histories: no source found.
+
+#### Piece 4 - Mark fields, drag the PDF/.xlsx onto a browser ERP, get a DRAFT invoice with the file attached
+
+| Product | What it does | Offline/in-browser? | Source URL |
+|---|---|---|---|
+| Odoo Accounting (digitization) | Drop PDFs on a purchase journal, Odoo reads them and creates a draft vendor bill for review before posting. | Web ERP. Extraction is an Odoo service; offline not confirmed. Page fetch failed (503), from search summary. | https://www.odoo.com/documentation/18.0/applications/finance/accounting/vendor_bills/invoice_digitization.html |
+| OCA `account_invoice_import` / `invoice2data` | Creates a draft supplier invoice and attaches the PDF. invoice2data uses per-vendor YAML templates (a field template, not drawn on screen). | Server module. | https://apps.odoo.com/apps/modules/18.0/account_invoice_import , https://www.GitHub.com/OCA/edi/blob/14.0/account_invoice_import_invoice2data |
+| Odoo "AI/OCR Invoice & Bill Digitization" | PDF/image to draft; local Tesseract OCR option; nothing created until user confirms. | Server module; local OCR possible. | https://apps.odoo.com/apps/modules/18.0/account_ai_ocr |
+| Eagle Doc (Odoo), Prilk (ERPNext) | Draft invoice / draft Purchase Invoice with the original attached. | Cloud. | https://www.cybrosys.com/odoo-erp-integration/eagle-doc/ , https://prilk.frappe.cloud/solutions/intelligent-doc |
+| Business Central Payables Agent / Inbound E-Documents | PDF attachment becomes an inbound e-document and a purchase document draft. | Cloud, preview. | https://learn.microsoft.com/en-us/dynamics365/business-central/payables-agent |
+| Ramp Bill Pay | Drag-and-drop creates draft bills and syncs the PDF to the ERP. | Cloud. | https://support.ramp.com/hc/en-us/articles/27542443251987-Creating-draft-bills-on-Bill-Pay |
+| Docparser, Parseur | Zonal templates: user draws boxes on a sample document; data pushed to an ERP by webhook/API. | Cloud. | https://docparser.com/blog/zonal-ocr , https://parseur.com/zonal-ocr |
+| DocHub | Saves edited documents into Odoo Invoicing (storage, not drafting). | Cloud. | https://www.dochub.com/en/integrations/billing/save-documents-to-odoo-invoicing-using-dochub-integration-easy-to-set-up-and-run |
+| iDempiere | No public plugin found for PDF-to-draft-invoice. | - | (search 18, no hit) |
+
+Fact: drop-to-draft-with-attachment and user-drawn field zones are clearly prior art. Every hit is server/cloud. No source found doing it fully client-side, offline, into an iDempiere-style window.
+
+#### Piece 5 - "Code bubble": point at a QR in a PDF, see what it holds before anything opens
+
+| Product/patent | What it does | Offline/in-browser? | Source URL |
+|---|---|---|---|
+| QReaderX (Chrome) | Hover a QR on a web page to see its content; warns if unsafe. PDFs not mentioned. | Extension. How "unsafe" is decided not confirmed (store page fetch failed). | https://chrome.google.com/webstore/detail/qreaderx-qr-code-reader/ehldnpongcmddeadpnmoikamdpjmfjph |
+| Firefox "QRDecoder" add-on | Hover shows the text in a QR. No PDF or phishing mention. | Extension. | https://addons.mozilla.org/en-US/firefox/addon/qrdecoder/ |
+| PhiShark (Chromium, v1.0.0, ~30 users) | Says it checks websites, email links, QR codes and PDFs for phishing. Discloses collecting web history and site content. | Extension; analysis method not confirmed local. | https://chromewebstore.google.com/detail/phishark-browser-phishing/mfegmmnkbalapbgilfchfdmkleopddhl , https://s4e.io/research-hub/phishark |
+| Kod (Chrome), "QR Code Scanner" (Chrome) | Read QR codes in PDFs open in Chrome and list them by page. No phishing checks mentioned. | Extension. | https://chromewebstore.google.com/detail/hiimmlknfpjhehchmgphddapoddiphmg , https://chromewebstore.google.com/detail/opeaigbglpojgmplbcglfilnhnekpkfn |
+| sniffQR | Shows QR contents before you act; entry and final URL of redirects. | Extension (Firefox/Chrome/Edge). | https://addons.mozilla.org/firefox/addon/sniffqr/ |
+| MalwareTips "Quishing scanner · client-side" | Title says client-side quishing scanner. Page refused fetch (403); PDF support and host checks not confirmed. | Web, client-side per title. | https://tools.malwaretips.com/qr-scan |
+| Media Atelier QR-Code Validator | Validates Swiss QR-bill; "all data is processed exclusively in your browser". | In-browser. Offline not confirmed. | https://www.mediaatelier.com/en/Tools/QRValidator/ |
+| smartive swiss-qr-bill-decoder, swiss_qr_bill gem | Read Swiss QR-bill from image or PDF and decode. | Local CLI/library. | https://awesome.ecosyste.ms/projects/github.com%2Fsmartive%2Fswiss-qr-bill-decoder , https://www.rubydoc.info/gems/swiss_qr_bill/file/README.md |
+| EMVCo parsers: emvco-qr-sdk (browser, CRC-16 check), emvqr-parser, mcp-qris (QRIS, CRC, no network) | Parse merchant payment QR fields and check CRC. No DuitNow/PayNow-specific tool found. | Libraries; browser for emvco-qr-sdk. | https://socket.dev/npm/package/emvco-qr-sdk , https://npmjs.com/package/emvqr-parser , https://mcpservers.org/servers/ezkielynagroup/mcp-qris |
+| ZATCA QR libs (@talha7k/zatca-qr browser-first; @axenda/zatca) | Encode (and helpers for) ZATCA TLV/Base64 QR. Decoder page not found. | Libraries. | https://www.pkgstats.com/pkg:@talha7k/zatca-qr , https://github.com/axenda/zatca |
+| MyInvois | Validated e-invoice carries a QR link to the IRBM portal. No offline decoder tool found. | - | https://sdk.myinvois.hasil.gov.my/einvoicingapi/11-qr-code/ |
+| pdf-qr.js, pdf-image-qr-scanner | Libraries: render PDF pages with pdf.js, decode QR with jsQR. | Browser libraries. | https://awesome.ecosyste.ms/projects/github.com%2Frexshijaku%2Fpdf-qr.js , https://www.npmjs.com/package/@openhealthnz-credentials/pdf-image-qr-scanner |
+| Email gateways: Proofpoint, Mimecast (URL Protect, attachment QR scan Aug 2025), Microsoft Defender for O365, Kaspersky SMG, Check Point (PDFGuard) | Extract QR codes from PDF attachments and analyse the URL before delivery. | Cloud/server, network lookup. Not a viewer. | https://www.proofpoint.com/us/blog/email-and-cloud-threats/malicious-qr-code-detection-takes-giant-leap-forward , https://mimecastsupport.zendesk.com/hc/en-us/articles/43099658664211-URL-Protect-Enhanced-Attachment-Scanning-for-QR-Codes-Aug-2025 , https://techcommunity.microsoft.com/t5/microsoft-defender-for-office/protect-your-organizations-against-qr-code-phishing-with/ba-p/4007041 , https://www.kaspersky.co.uk/blog/qr-phishing-protection-technology/28775 , https://blog.checkpoint.com/research/pdfguard-ai-engine-against-growing-threats-in-pdfs/ |
+| Abnormal | Blog on QR under PDF annotations; detection method not described. | Cloud. | https://abnormal.ai/blog/pdf-annotations-mask-malicious-qr-codes (fetched) |
+| US 8,632,013 / US 9,117,000 | Parse an electronic document, decode a QR image in it, add a link element to the decoded address, display the referenced info. No warning step seen in excerpts. | n/a | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8632013 , https://uspto.report/patent/grant/9,117,000 |
+| Acrobat, Foxit, Okular, Chrome/Firefox/Edge built-in viewers | No QR decode found. Acrobat warns on internet links (not QR). Foxit 2026.1 "PDF Action Inspector" scans JavaScript, not QR. Okular and Firefox have open wish/idea requests for it. | - | https://helpx.adobe.com/acrobat/current/allow-or-block-links-internet.html , https://www.helpnetsecurity.com/2026/03/31/foxit-pdf-action-inspector-windows-macos/ , https://bugs.kde.org/show_bug.cgi?id=453079 , https://connect.mozilla.org/t5/ideas/qr-code-decode-firefox/idi-p/105653 |
+
+Fact: decoding QR codes inside PDFs is prior art (extensions, libraries, gateways, a patent). Hover-to-preview QR content is prior art on web pages (QReaderX, QRDecoder). Payment/e-invoice QR parsers with CRC exist, one scheme each.
+
+#### Combinations
+
+| Combination | Closest found | Gap (what it does NOT do) | Source |
+|---|---|---|---|
+| (a) In-place PDF edit + totals recompute | AcroForm calculated fields; ReflowPDF row reflow; US 5,469,538 live recalculation | Forms need author-built fields. ReflowPDF moves positions; value recompute not confirmed. Patent is not PDF and formulas are declared, not inferred from print. | wps.com (above); https://reflowpdf.com/use-cases/invoice ; https://patents.google.com/patent/US5469538A/en |
+| (b) In-place PDF edit + history inside the file | PDF incremental save (Acrobat-style), revpdf rewind, IronPDF revisions | revpdf does not edit text. IronPDF is a code library. No browser editor found that shows a per-value story or merges histories. | https://pdfa.org/presentation/in-defense-of-the-incremental-save/ ; https://pypi.org/project/revpdf/ ; https://ironpdf.com/how-to/revision-history |
+| (c) PDF editor hands off to ERP as a draft | DocHub to Odoo (stores document); Odoo/BC/Ramp drop-to-draft (no editor); Docparser zones to ERP by webhook | No source where the same tool edits the PDF and then drops it as a draft into a browser ERP window. All cloud. | dochub.com (above); odoo.com (above); docparser.com (above) |
+| (d) QR preview inside a PDF viewer/editor (anti-quishing) | PhiShark (QR + PDF phishing, extension); Kod (QR in Chrome PDFs, no safety); email gateways (server) | No mainstream viewer (Acrobat, Foxit, PDF-XChange, Okular, browser built-ins) found doing it. Extensions found are not confirmed on-device, or have no safety facts. None found parsing payment/e-invoice QR with CRC in the PDF. | chromewebstore PhiShark; Kod; vendor pages above |
+| (e) One product doing 3+ of the 5 | None found. Apryse/Nutrient SDKs offer edit + version control (Nutrient: "full version control and audit logs", app-level, not in the file) | No QR inspection, no total inference, no ERP draft in the same product. | https://www.nutrient.io/sdk/solutions/editing/ ; https://docs.apryse.com/web/guides/overview |
+
+#### Verdict, stated as facts
+
+- Each of the 5 pieces, taken alone, has clear prior art. In-browser in-place PDF text edit: Apryse WebViewer, BentoPDF. Formula inference from values: Kolb et al. 2017 and later papers. Recompute on edit: AcroForm, US 5,469,538. History inside the file with rewind: PDF incremental updates, revpdf, Excel revision log. Drop-to-draft with attachment and drawn field zones: Odoo, OCA, Business Central, Ramp, Docparser, Parseur. QR in PDF decode: Kod, PhiShark, pdf-qr.js, email gateways, US 8,632,013. Hover QR preview: QReaderX (web pages).
+- Most prior art for pieces 4 and 5 is cloud or server. Client-side or offline examples exist for piece 1 (Apryse, BentoPDF) and for single-scheme QR parsing (Media Atelier, emvco-qr-sdk). No source was found that does pieces 4 or 5 fully on-device and offline.
+- For combination (a), inferring formulas from a flat printed PDF and recomputing after an in-place edit: no source found in 39 searches.
+- For (b), a browser PDF editor whose history lives in the file, with a per-value story and merge: no source found in 39 searches.
+- For (c), one tool that edits the PDF and hands it to an ERP as a draft with the file attached: no source found in 39 searches.
+- For (d), on-device QR preview inside a PDF viewer showing host facts and payment/e-invoice parsing with CRC: no source found in 39 searches. Nearest are PhiShark (method not confirmed local) and the email gateways (server-side).
+- For (e), one product doing 3 or more of the 5, offline in a static page: no source found in 39 searches.
+- Limits: web search only. Patent search was by keyword, not by classification or claim-by-claim review. Several Chrome Web Store pages and the Odoo doc page could not be fetched. "No source found" is not proof that none exists.
+
+Search queries used (39):
+1. edit PDF invoice number totals recalculate automatically
+2. PDF viewer preview QR code URL before opening quishing
+3. edit history embedded inside PDF file audit trail incremental update rewind
+4. open source browser PDF editor edit existing text in place client-side offline
+5. email security scan QR codes in PDF attachments quishing Proofpoint Mimecast Abnormal Check Point
+6. Adobe Acrobat QR code detection warning in PDF link preview
+7. inferring spreadsheet formulas from printed table numbers infer arithmetic relations document
+8. patent editing value in a document image automatically recalculating dependent totals invoice
+9. xlsx embedded cell change history audit trail stored inside workbook custom XML part
+10. EMVCo merchant QR CRC decoder DuitNow PayNow QR parser offline web tool
+11. Foxit PDF editor QR code phishing detection scan QR in document
+12. browser extension decode QR code in PDF hover show URL anti-phishing
+13. Abnormal Security QR code PDF attachment decode detection; Mimecast QR code attachment scanning; Check Point Harmony Email QR code PDF
+14. Swiss QR-bill decoder validate in browser offline; ZATCA QR TLV decoder online; MyInvois QR validation link
+15. drag and drop PDF invoice into ERP creates draft vendor bill attachment Odoo Business Central e-documents
+16. PDF editor "recalculate" totals when line item edited flat PDF invoice spreadsheet-like (extended)
+17. patent QR code in electronic document viewer decode display destination URL before navigation warning
+18. iDempiere import PDF invoice attachment create draft invoice OCR plugin
+19. in-browser template zonal extraction draw boxes on PDF fields client-side no upload invoice data
+20. PDF text editing substitute missing glyph closest font warning flag edit text without embedded font
+21. Chrome Edge Firefox built-in PDF viewer detect QR code show contents
+22. Okular OR "PDF-XChange" barcode QR recognition read QR code in PDF
+23. PDF editor send document to ERP create draft invoice integration plugin Acrobat Foxit SAP Dynamics
+24. patent document change history stored within the document file itself replay edits rewind embedded revision log
+25. Factur-X ZUGFeRD editor in browser client-side edit invoice data visual PDF
+26. Apryse WebViewer content editing edit PDF text in browser WebAssembly offline
+27. Microsoft Defender for Office 365 QR code detection PDF attachment
+28. ZATCA e-invoice QR code TLV base64 decoder tool open source browser
+29. infer formulas from spreadsheet values without formulas recover relationships sum detection tool
+30. Excel cell history add-in track every change per cell stored in workbook
+31. Mimecast QR code detection attachments PDF
+32. Check Point Harmony Email QR code inside PDF attachment detection
+33. PDF editor built-in QR code scanner shows QR content inside document
+34. MyInvois validated e-invoice QR code link format myinvois.hasil.gov.my share verify
+35. PDF editor with embedded version history branch merge edits travel with file
+36. invoice extraction validation line items sum equals total check Rossum Nanonets math validation
+37. pdf.js QR code detection feature request decode QR in viewer
+38. PhiShark browser extension QR codes PDFs phishing protection
+39. patent modifying a numeric value in a PDF document automatically updating dependent computed values inferred relationships among numbers in the page (extended)
+
+Pages fetched: Univer edit-history doc, revpdf (PyPI), KhervePDF (SourceForge listing only), Abnormal blog. Fetch failed: QReaderX and PhiShark Chrome Web Store pages (consent redirect), MalwareTips QR scanner (403), Odoo 18 digitization doc (503).

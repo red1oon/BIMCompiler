@@ -86,7 +86,7 @@ If a page carries an invoice QR code, the **Codes** panel reads it on your devic
 
 ### Point at any code: see where it goes before anything opens
 
-![A made delivery letter: the pointer rests on its QR code and the bubble shows the whole address - plain http, a bare IP number, a user name before "@" - with the link opened only by a click](img/pdf_guide/code_bubble.png)
+![A made delivery letter: the pointer rests on its QR code and the bubble, opened below the code clear of the letter's text, shows the whole address - plain http, a bare IP number, a user name before "@" - with the link opened only by a click](img/pdf_guide/code_bubble.png)
 
 A QR code in a PDF is a link you cannot read with your eyes, and a phone opens it in one tap. On this page, **rest the pointer on any code** (or tap it on a phone) and a bubble says what it holds **before anything opens**:
 
@@ -96,7 +96,7 @@ A QR code in a PDF is a link you cannot read with your eyes, and a phone opens i
 - **A contact card, an e-mail, a phone number, a text message, a map point, plain text:** what it holds, in words.
 - **Anything else:** *"a code this page does not know"*, with its raw text to copy.
 
-Pointing opens nothing and sends nothing: a link opens only when you **click** it. The bubble states facts; it does not say a site is safe, it does not check who owns a bank account (your bank app shows the real account holder before you pay), and it does not catch every lure.
+Pointing opens nothing and sends nothing: a link opens only when you **click** it. The bubble states facts, not a verdict on a site; it does not check who owns a bank account (your bank app shows the real account holder before you pay), and it does not catch every lure.
 
 ## 7. Into the books: drop the file on the ERP
 
@@ -143,7 +143,7 @@ The ERP's **Excel Report** pill runs a report (two Thai samples are built in) an
 
 - **Totals follow** on documents where the page understood the table; on many real PDFs it finds no table it can prove, and then nothing follows.
 - **Marks for the ERP** are made on page 1, and an invoice's lines must be on one page. Pre-filled marks are proved on the sample invoice, not on real ones.
-- **Codes on the page** are a concept (section 6). The bubble was tested on codes made for the purpose and on public sample documents, not yet on real lures; on a long document the bubbles appear only when the whole file has been searched.
+- **Codes on the page** are a concept (section 6). The bubble was tested on codes made for the purpose and on public sample documents, not yet on real lures; on a long document the Codes line counts the pages as it searches ("page 12 of 70"), and each code's bubble works as soon as that code is found. The bubble opens beside the code where that covers no text of the page, else below or above it.
 - **Not yet checked:** Excel and WPS opening the saved `.xlsx`; a real drag of a file from your file manager onto the ERP; marking on a phone; dropping a PDF on the ERP with the network off.
 - **A digital signature** in a PDF is broken by any change: the edited file is a revision, not the signed original.
 - **The ERP runs on demo books** with one fixed demo login.
