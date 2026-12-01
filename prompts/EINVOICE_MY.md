@@ -8,7 +8,7 @@
 # Born from: prompts/SHEET_FRONT_DOOR.md §48 (MyInvois ideas, 2026-11-30) - its slice A (a dropped MyInvois file drafts) is DONE there (§48.3 spec, §48.4 result, bim-ootb #3573).
 #   This file owns the e-invoice lane from now on; §48.1 / §48.2 are folded in below (E5, E7) and not repeated.
 
-## ▶▶ RESUME HERE — call sign **'resume e-invoice'** (opened 2026-11-30; session closed 2026-12-01)
+## ▶▶ RESUME HERE — call sign **'resume e-invoice'** (opened 2026-11-30; last session closed 2026-12-02: E3b, E4, E4b, D0, E5 merged, then PARKED pending a real user case)
 **State:** E0 study ✅ (§0-§3) · E1 plugin shell ✅ (§6, bim-ootb #3574) · E2 filed at Complete ✅ (§9, #3576, live): a completed sales invoice of an org in Malaysia is filed in the same
 save by the plugin's after-Complete event handler (individual / the month's consolidated e-invoice), process "Prepare e-Invoices" files a period; rules are data (`erp/einvoice/my/lhdn_rules.json`).
 **E2b ✅ (§10, #3577):** the e-Invoice tab on the Invoice window (dictionary rows, WhereClause link as legacy's Partner Invoices) + three GENERIC page fixes found on the way (list labels by the field's own
@@ -28,7 +28,9 @@ drafts as before. Live L8 proves it on the real page.
 link, LHDN's status), shown on the purchase invoice's e-Invoice tab, and LHDN's later answers follow it (a supplier's cancellation reaches the books). Generic door notice `filed`. Live L9.
 **D0 ✅ (§16, #3585): "Perlu ke saya?"** - the small-business page `einvois/` (BM first): four questions -> LHDN's own answer, cited, gaps said. **E5 ✅ (§17, #3586): the firm's OWN printed invoice carries LHDN's QR**
 (generic print contribution; Print now also reads unsynced records - a generic fix). Live L10.
-**Next, in order:** E5b (QR on the user's own PDF) / D1 (Semak e-Invois) -> the micro-business "Complete and file" on the drop page (§9.4; needs a one-time LHDN-facts step, §11.4) -> E8 guide update -> E9 film Part II. One slice per
+**PARKED 2026-12-02 (owner, verbatim): *"we need not do that last part yet until there is a real user case. For now, we leave the code as a stub."*** - E5b (the QR stamped onto the user's own PDF)
+and D1 (Semak e-Invois) are NOT to be built until a real user asks; the code stays as merged (the generic door claim / filed notice / print contribution are the stubs they would plug into).
+**Next only when a real user case arrives:** E5b (QR on the user's own PDF) / D1 (Semak e-Invois) -> the micro-business "Complete and file" on the drop page (§9.4; needs a one-time LHDN-facts step, §11.4) -> E8 guide update -> E9 film Part II. One slice per
 session; spec section first.
 **NEW 2026-12-01 (owner, read §12 next): the small-business doorway "e-Invois Mudah" - ERP-less to the user, the same pure core underneath.** §12 is a spec OUTLINE: the next session
 continues its research and writes each slice's spec (D0 + D1 can start now, in parallel with E3b; S1 = the browser-to-LHDN API spike; owner inputs listed in §12.7).
