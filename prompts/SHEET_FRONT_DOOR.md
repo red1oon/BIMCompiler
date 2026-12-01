@@ -18,7 +18,7 @@ Films 7 EN + MS are ACCEPTED - no rc2. Work this list top to bottom (spec sectio
 6. ✅ DONE (§49.5, B12) **BarcodeDetector's path in W-CODE-BUBBLE** (headless Linux has none): stub it as W-INVOICE-CODES B1 does and judge the box + bubble through it.
 7. ✅ DONE (§49.6: each piece alone has prior art; no source found for the combinations in 39 searches - still NO novelty claim) **Prior-art search across the WHOLE SUITE** (owner 2026-12-01: *"as a whole system and suite framework we arrange together"* - the novelty is the suite, not one piece): the full P8 search
    (one-page PDF editor + totals that follow + history inside the file + drop-to-ERP draft + code bubble, light and offline) BEFORE any public "novel" claim. Write it as a section here.
-8. ⛔ **BLOCKED - the one question for the owner:** the count-only probe of the PDFs on this machine (§17 privacy rules: numbers only) was REFUSED by the session's permission check
+8. ✅ DONE (owner 2026-12-02 "yes u may"; §49.7 spec, §49.8 result: 167 PDFs, 0 crashes, no real code lost, 12 old phantoms gone; OPEN: the retry render costs +21 % and found 0 here) ~~BLOCKED - the one question for the owner:~~ the count-only probe of the PDFs on this machine (§17 privacy rules: numbers only) was REFUSED by the session's permission check
    on 2026-12-01. Ask: "May a session scan your home-folder PDFs by count only for the QR reader (no names, paths or content kept)?" - then run it, or skip it.
 
 ### What this lane is
@@ -3716,3 +3716,33 @@ Search queries used (39):
 39. patent modifying a numeric value in a PDF document automatically updating dependent computed values inferred relationships among numbers in the page (extended)
 
 Pages fetched: Univer edit-history doc, revpdf (PyPI), KhervePDF (SourceForge listing only), Abnormal blog. Fetch failed: QReaderX and PhiShark Chrome Web Store pages (consent redirect), MalwareTips QR scanner (403), Odoo 18 digitization doc (503).
+
+### 49.7 SPEC (2026-12-02) - item 8: the QR reader over the PDFs on this machine, by COUNT only (owner 2026-12-02, verbatim: *"yes u may"*)
+**Privacy (§17):** numbers only. No file name, path, content or decoded payload is printed, logged to git, put in a PR, a film or a card; the page's own § lines (which carry the file name) are read in memory and dropped.
+**The set:** the same as W-PDF-ORGANISE O8 `machineFiles()`: every `*.pdf` under `$HOME` (not node_modules / .git / .cache / .npm / .claude / test corpora), one per distinct content (sha1).
+**The probe** (scratchpad, not committed; the page served from a bim-ootb worktree at `origin/main`): each file opened in the real `/pdf` page in headless Chromium (jsQR path - headless has no BarcodeDetector), twice:
+NEW = `pdf/code_scan.js` as live (§49.1-§49.4) and OLD = the scanner before §49 (`662a2604`), the rest of the page the same. Counted per engine: files opened / refused (password, broken) / timed out (180 s);
+files that could hold a code; files and codes found, by format; empty or stretched reads REJECTED (phantoms); retry renders and what they found; scan time (sum, max). NEW only: every code's bubble
+opened by pointing - its place (`§CODE-BUBBLE-PLACE` side) and how much page text it covers (the page's own number, overlapPx2); codes with no target.
+**Issues it exposes:** a real file that crashes or hangs the scanner; a code OLD found and NEW lost (or the reverse, said); a phantom on a real file; a bubble that must cover text on a real layout.
+It is a measurement, not a witness: no PASS is claimed; the numbers go in §49.8.
+
+### 49.8 RESULT (2026-12-02) - item 8 DONE: the QR reader over the 167 PDFs on this machine, count only (probe in the session scratchpad; page at bim-ootb `origin/main` = live `6b7f9152`)
+| | NEW (live, §49.1-§49.4) | OLD (before §49, `662a2604`) |
+|---|---|---|
+| files (distinct by content) | 167 | 167 |
+| opened / refused (password, broken) / timed out at 180 s | 153 / 10 / 4 | 154 / 10 / 3 |
+| crashes, page errors | 0, 0 | 0, 0 |
+| files with a page that could hold a code | 121 | 122 |
+| files with codes / codes said | **1 / 6** | 10 / 18 |
+| of those: EMPTY reads shown as a code (phantoms) | **0** | **12** (in 9 files) |
+| reads rejected as empty or stretched | 13 | (no filter) |
+| smaller retry renders / codes they found | 1,834 / 0 | - |
+| scan time, sum / max | 1,282 s / 138 s | 1,063 s / 164 s |
+**What it shows:** (1) **No real code was lost.** OLD's 18 = 12 empty phantoms + 6 real codes; NEW shows the same 6 (each 63 printable characters, one file) and none of the 12 phantoms - the §49.1 filter is
+right on real files, not only on the public corpus. (2) **The 6 real codes are a kind no row knows**: "a code this page does not know" + raw text, by design. Whether that kind deserves a row is the owner's
+call (the owner can open the file; its kind is not named here, §17). (3) **Bubbles on real codes:** 6 of 6 opened, each placed ABOVE its code, covering 0 px² of page text; 0 codes without a target.
+(4) **Cost found - OPEN:** the §49.3 smaller retry render ran on 1,834 pages here and found NOTHING; scan time +21 % (sum) and one more file over the 180 s limit (4 vs 3). It earned its place on
+made letters and SIX's guideline (2 real QR-bills). Next lever, MEASURE first: are SIX pages 42 / 50 vector (paths) or pictures? If vector, retry only pages whose `paths >= PATHS`; if not, cap the retry by page
+count or time. Not changed in this session.
+**Not covered:** the 10 refused files (password / broken - the page refuses them before any scan); the 4 timeouts were not scanned to the end; BarcodeDetector's real behaviour (headless has none).
