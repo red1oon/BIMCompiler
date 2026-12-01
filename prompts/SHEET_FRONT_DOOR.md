@@ -5,21 +5,19 @@
 # READ THE LOG after every run (§-tagged lines); the exit code is not evidence.
 # Code: bim-ootb `pdf/`, `erp/overlay/door_drop.js`, `erp/sheet_door.js`, `erp/sheet_history.js`, `erp/sheet_addin/`. This file: the resume block, then dated spec + results sections.
 
-## ▶▶ RESUME HERE — call sign **'resume killer'** (rewritten 2026-11-29 after the THIRD session; read this block, then the sections it names)
+## ▶▶ RESUME HERE — call sign **'resume killer'** (CONSOLIDATED 2026-12-02: the stale parts of the earlier block are archived verbatim in `prompts/archive/SHEET_FRONT_DOOR_resume_block_2026-12-02.md`; read this block, then the sections it names)
 
-### ▶ NEXT SESSION - WORK TO ZERO (owner 2026-12-01: *"Films are ok. Just solve the rest for new session"*)
-Films 7 EN + MS are ACCEPTED - no rc2. Work this list top to bottom (spec section first, witness, live check, mark ✅ here); the facts behind each item are in §49.2 / §49.3.
-1. ✅ DONE (§49.5, W-CODE-BUBBLE B9) **Scan progress + early bubbles:** while a long PDF is searched, the Codes line says "Looking for codes: page n of m" (it is one fixed line today, `pdf/index.html` scanCodes);
-   each code gets its target and bubble AS IT IS FOUND (the scanner's `onCode` exists, the page does not use it). Witness: a long made PDF - the line counts up, a page-1 code's bubble opens before the scan ends.
-2. ✅ DONE (§49.5, B10) **The bubble must not cover the page's text:** when the side of the code would cover text, open it above or below the code (§49.3 item 1). Witness: on the FILM 7 letters, the bubble's box overlaps no text run of the page.
-3. ✅ DONE (§49.5, B11) **The payment bubble reads small / its title wraps "page / 1"** (§49.3 item 2): fit the title on one line, a readable size.
-4. ✅ DONE (§49.5, B3b) **Log wording:** a code no row knows is logged `p1:unknown:unreadable` in `§PDFCODES-READ` - log `unknown`, keep `unreadable` for a known row whose parse failed.
-5. ✅ DONE (§49.5, N6) **The word "safe" in the web-address limit line** ("It does not say the site is safe or genuine"): reword without the word (the films avoid it) - same meaning: the bubble states facts, not a verdict.
-6. ✅ DONE (§49.5, B12) **BarcodeDetector's path in W-CODE-BUBBLE** (headless Linux has none): stub it as W-INVOICE-CODES B1 does and judge the box + bubble through it.
-7. ✅ DONE (§49.6: each piece alone has prior art; no source found for the combinations in 39 searches - still NO novelty claim) **Prior-art search across the WHOLE SUITE** (owner 2026-12-01: *"as a whole system and suite framework we arrange together"* - the novelty is the suite, not one piece): the full P8 search
-   (one-page PDF editor + totals that follow + history inside the file + drop-to-ERP draft + code bubble, light and offline) BEFORE any public "novel" claim. Write it as a section here.
-8. ✅ DONE (owner 2026-12-02 "yes u may"; §49.7 spec, §49.8 result: 167 PDFs, 0 crashes, no real code lost, 12 old phantoms gone; OPEN: the retry render costs +21 % and found 0 here) ~~BLOCKED - the one question for the owner:~~ the count-only probe of the PDFs on this machine (§17 privacy rules: numbers only) was REFUSED by the session's permission check
-   on 2026-12-01. Ask: "May a session scan your home-folder PDFs by count only for the QR reader (no names, paths or content kept)?" - then run it, or skip it.
+### State in one paragraph (what is live on https://red1oon.github.io/bim-ootb/, 2026-12-02)
+The PDF page (`/pdf`) edits text and numbers where they stand, totals follow, undo, phone layout, Organise (merge / split / rotate), **a bubble on any QR code that says what it holds (§49)**, and **"Mark for the ERP" on ANY page with a table that continues over later pages (§50)**; Download PDF / .xlsx. Sheet history (`/history`). The ERP drop: a marked PDF or workbook, a PDF that carries its own invoice data (§40) or a MyInvois file (§48) becomes ONE draft invoice (In Progress, nothing posted), the file attached. The e-invoice lane has its own file (`prompts/EINVOICE_MY.md`, 'resume e-invoice'). Films 1-5 and 7 (EN + MS) are accepted, in `~/Videos`, never pushed. The File it page and menus' File it action still exist and are to be DELETED after the file's identity is on the attachment.
+**Key measured facts to carry:** the work-to-zero list of 2026-12-01 (code bubble progress / placement / title / wording, the prior-art search §49.6, the sweep of this machine's PDFs §49.8) is DONE; marks on any page is built and live but **Ready stays 2 of 70 public invoices** (§50.8) - page count was not the binding gate; **a quantity printed with a unit is NOT shown to be real demand through marks** (0 of 7 here; the 36 German files that print it already draft from their XML, §50.9-50.10).
+
+### ▶ NEXT (ranked by the coordinator 2026-12-02; the owner picks) - note: sources for "what users value" are in §51
+1. **The same file dropped twice makes two drafts** (a PDF with no printed document number): put the file's identity on the attachment - same file again = "already drafted", an edited copy = update, a completed document = refused (§25, §29.1, §33.4). A known live defect, small. Unblocks deleting the File it page.
+2. **Verify the offline promise:** a PDF drop on the ERP with the network OFF (the lazy PDF reader files are not precached - listed "not tested" below). Offline / air-gap is what we sell; check first, fix only if it fails.
+3. **A layout remembered per supplier** (§33 "later"): today every invoice is marked from scratch. Ask a real user first whether the tedium is real.
+Lower: real Excel / WPS / LibreOffice reading the saved .xlsx (never run) · scanned PDFs (no text is refused; OCR clashes with "no AI inside" - ask the owner before touching) · a second document kind (the generic engine of §33, only when asked) · deleting the File it page (after item 1).
+**PARKED by measurement (§50.9-50.10):** quantity with a unit, and marking a PART of a cell (number inside a longer cell 64/70, country 65/70) - both counted on files that already draft from their XML. Build them when a real invoice PDF WITHOUT XML needs them (the owner's own supplier invoices, counted by number only); the cheap design is known (read the number, keep the unit word - the extraction tools do the same; the draft PR #3558 holds a unit table).
+**Owner decisions open:** a row for the 6 real QR codes of a kind the page does not know (§49.8; the kind is not named, §17) · an optional FILM 7 rc2 so the film matches the live bubble · the mainstream wants that are NOT ours today - e-sign, compress, fill forms, PDF-to-Word (§51): do we stay a niche tool or add the basics?
 
 ### What this lane is
 **Two products that meet through a FILE** (§27, §29). (1) **The PDF handler** - one page, alone, light, works with the network off: open a PDF, edit its
@@ -30,61 +28,28 @@ legacy twin and gains no viewer; the drop is an overlay. The selling point is *"
 table + process, `AD_ImpFormat`) when a SECOND document kind is asked for; Factur-X is a later INPUT, not our format; a partner printed by NAME gets "Use
 <Name>" (built). Do not re-open the review; build on it.
 
-### Where it stands (live on https://red1oon.github.io/bim-ootb/ ; each line has its RESULT section)
+
+### Where it stands (each line has its RESULT section)
 | Piece | Does today | Sections |
 |---|---|---|
-| **PDF page** `/pdf` | edit text and numbers on the page; totals follow an edit; a wrong total is never repaired; locked text says why; PDF 1.5+ files editable; undo; phone layout; **"Mark for the ERP"** (left column; on a phone below the document): press a role, then the printed text; the last line says "Ready for the ERP" or what is missing; Download PDF / Download .xlsx carry the marks; "Try a sample invoice" | §18, §20-22, §26, §28, §30, **§34** |
+| **PDF page** `/pdf` | edit text and numbers on the page; totals follow; locked text says why; PDF 1.5+ files editable; undo; phone layout; Organise; **QR code bubble**; **Mark for the ERP on any page, a table over several pages**; Download PDF / .xlsx; sample invoice | §18, §20-22, §26, §28, §30, §34, §41, §43, §49, **§50** |
 | **Sheet history** `/history` | any .xlsx gets a memory: stamp, a cell's story, rewind, merge | §14, §16 |
-| **ERP drop** (`erp/overlay/door_drop.js`) | a marked WORKBOOK or a marked PDF dropped on the ERP -> one draft invoice (In Progress, nothing posted), the sales or purchase window by the dictionary, the file attached; a PDF is read from its PRINTED PAGE again; an OK dialog before a new partner / products are created by legacy's own imports; "Use <Name>" when exactly one partner has the printed name; refusals in plain words | §29.5-29.10, **§34.3-34.4** |
-| **File it** `/file-it` + the menus' File it | still live, stops at a draft (§24); **to be DELETED** (about 1,900 lines, §29.4 list) - but only AFTER the file's identity is on the attachment (§33.4) | §24, §29.1 |
-| Guide · README | https://red1oon.github.io/BIMCompiler/PdfPageGuide/ does NOT cover totals-follow, marking, or the ERP drop - update it; `pdf/README.md` proven from a clean download, incl. a marked PDF dropped on the ERP | §16, §29.11 |
-| Films (in `~/Videos`, never pushed) | FILM 1 `..._ONE_PAGE_FILM1_EN_rc3.mp4`, FILM 2 `..._INTO_THE_ERP_FILM2_EN_rc2.mp4` - **owner 2026-11-29: "Need not redo film as it is good"**. Pipeline `scripts/film_killer_front_door/onepage/`; plan in `prompts/FILM_KILLER_FRONT_DOOR.md` | §28, §29.11 |
+| **ERP drop** (`erp/overlay/door_drop.js`) | a marked workbook or PDF (marks on any page), a PDF carrying invoice data, a MyInvois file -> one draft invoice (In Progress), the window by the dictionary, the file attached; OK dialog before a new partner / products; "Use <Name>"; refusals in plain words | §29, §34.3, §40, §48, **§50.3** |
+| **File it** `/file-it` + the menus' File it | still live, stops at a draft (§24); **to be DELETED** (about 1,900 lines, §29.4) AFTER the file's identity is on the attachment (§33.4) | §24, §29.1 |
+| Guide · README | PdfPageGuide (marking incl. pages, the code bubble, limits) and `pdf/README.md` are current as of 2026-12-02 | §16, §44, §49, §50 |
+| Films (`~/Videos`, never pushed) | 1-5 and 7 (EN + MS) accepted; plan `prompts/FILM_KILLER_FRONT_DOOR.md`; FILM 7 predates the bubble placement fix | §28, §47, §49.3 |
 
-### ⚠ LIMITS of what is live (read before claiming anything; detail §34.4)
-- **Pre-fill proved on the MADE sample invoice only.** This machine holds 164 unique PDFs, only 18 commercial (§36); with R-A/R-A2 the reader
-  now makes 8 tables add up here and 9 of the 90 public invoices (§36.1-36.2), but `DoorMarks.suggest` pre-fills 0 real files. Hand-marking to "Ready" on real invoices is NOT measured.
-- **Invoices only** (customer or supplier side), **lines on one page**; the PDF page reads 1,234.56 or 1.234,56 (one style per document, §36.2), but a
-  hand-made WORKBOOK with 1.234,56 is still MISREAD by the engine's `dec()` (`erp/sheet_door.js`).
-- **The page cannot tell quantity from price** (symmetric): it pre-fills only the subtotal, the amount column and the line rows, and asks for the rest.
-- **Dates are stricter than legacy**: a day that does not exist, text beyond the pattern, and a two-digit year are refused in words (legacy's
-  `ImpFormatRow.parseDate` is lenient and rolls over). It is the door's own pre-check; nothing of legacy's import was changed.
+### ⚠ LIMITS of what is live (read before claiming anything; detail §34.4, §50.8)
+- **Pre-fill proved on the MADE sample invoice only.** This machine holds 164 unique PDFs, only 18 commercial (§36); `DoorMarks.suggest` pre-fills 0 real files. **Hand-marking to "Ready" on the 90 public invoices: 2 of 70** (before and after marks on any page, §37.1, §50.8); the stops are the reader's, not the page count.
+- **Invoices only** (customer or supplier side). **Marks over several pages** work on made invoices (W-MARKS-PAGES, W-MARKS-PAGES-PAGE, W-DOOR-DROP P10), travel in the PDF only (a .xlsx carries none), and need ONE number style (1,234.56 or 1.234,56) across the pages. A hand-made WORKBOOK with 1.234,56 is still MISREAD by the engine's `dec()` (`erp/sheet_door.js`).
+- **The page cannot tell quantity from price** (symmetric): it pre-fills only the subtotal, the amount column and the line rows, and asks for the rest. **A quantity printed with a unit ("20 Stk") is read as text**, so it cannot be marked as a Quantity (editable as text; totals do not follow it).
+- **Dates are stricter than legacy**: a day that does not exist, text beyond the pattern, and a two-digit year are refused in words (legacy's `ImpFormatRow.parseDate` is lenient and rolls over). It is the door's own pre-check; nothing of legacy's import was changed.
 - **Unmarked currency = the default price list's currency**, without a word. Price and Amount are optional; the verdict then says "Not checked".
 - **A marked PDF with no history is accepted** (the page is read again anyway); a broken or mismatched history is refused.
-- **A PDF with no printed document number can be drafted twice** until the file's identity is on the attachment (build order 3).
-- **Live witness runs are clean** since §35.1: W-DOOR-DROP live `PASS judged=68`, W-PDF-MARKS live `PASS-PARTIAL judged=47` (M6 + mutants local-only).
-- **Not tested:** a real drag from a file manager; real Excel / WPS / LibreOffice reading the saved .xlsx; marking on a phone; a PDF drop with the network
-  off (the lazy PDF files are not precached); password-locked PDFs; marks on page 2+.
-
-### In flight - NOT merged (session closed 2026-11-30 by the owner: "Close to resume in new session")
-**§48 slice A DONE 2026-11-30 (§48.3 spec, §48.4 result, bim-ootb #3573): a dropped MyInvois XML / JSON / Get Document file drafts. THE E-INVOICE LANE MOVED to its own file
-`prompts/EINVOICE_MY.md` ('resume e-invoice', owner 2026-11-30) - it owns (B), (C) and Film 6 below; read it, not this paragraph.** Former order (§48.1):
-(A) ✅; (B) the e-Invoice MALAYSIA PLUGIN writes LHDN's batch-upload Excel for the long-tail DIY loop (seller uploads
-it in the portal themselves; the validated file dropped back; UUID kept; QR stamped on the PDF); (C) §48.2 the SETTINGS panel (the user's own LHDN
-credentials: Mock DEFAULT, LHDN sandbox for the user's own test, Production DISABLED until a real sponsor) + fetch-by-UUID against a local MOCK;
-VERIFY CORS / login flow first. Then **FILM 6 "Malaysian E-Invoice Simplest App"** (FILM_KILLER_FRONT_DOOR, planned). Owner rules: real LHDN calls only
-with a sponsor (users may test their own sandbox credentials); cut token-wasting agents (one or two builders, owner-asked work only, resume first); do not
-redo films not asked for.
-**LIVE and verified (2026-11-29/30):** Organise (§41.2), supplier tax (§42.1), QR codes as a concept (§43.1), invoice recompute (§45.1), README + Guide
-at the bar's right end + samples in the panel + ✕ (§44.1/§46.1); the PdfPageGuide consolidated with 7 images (bim-compiler #1504, published). Films in
-~/Videos, one copy each: Film 1 rc3, 2 rc2, 3 rc1, 4 rc3, 5 rc3 (captures for rebuilds: `/tmp/wt-film45/.../out4`, `out5`; `SKIP_FACTS=1`).
-**Also open:** the sample invoice's font subset (Film 5's red box); typing over a total not red (§45.1); SheetJS licence file; a possibly blind offline
-check in `witness_pdf_history_page.js`; 41-B crop + page numbers; marks beyond page 1 / part of a cell (§37.1); India GST QR row. Public corpus:
-`/tmp/wt-reader-ra/corpus_public/` (re-download from `pdf/tests/corpus_public_manifest.json`).
-
-### DONE 2026-11-29 (third session; every line re-run by the coordinator, results in the named section)
-- §32 Donate off by DATA, live (#3553, §32.1: a boot overlay, not the seed patch - the patch is hashed into the Team base). - §31 window host (#3544, §31.5).
-- §35 the live P8 instrument + W-PDF-MARKS live switch (#3551, §35.1: the resource-timing buffer was full). - §36 the reader, measured (§36) then widened:
-  R-A currency marks (#3552, §36.1), R-A2 one number style per document (#3555, §36.2). **Reach so far, by count: public invoices 0 -> 9 tables add up,
-  this machine 6 -> 8; pre-fill on a REAL file still 0** (only 18 commercial PDFs exist on this machine; §34.4's "220" counted copies).
-
-### Build order (each: spec section first, one bounded slice, witness, live check)
-1. **Marks on page 2+** and lines across pages (53 of 70 real invoices stop there, §37.1). Spec section first; judged by W-HAND-MARKS's Ready count.
-2. **Mark a part of a cell** (number 28, country 28, date / partner 4 of 70). Then quantity with a unit (reuse #3558's unit table). Re-run W-HAND-MARKS
-   after each: Ready count, draft equals XML.
-3. **The file's identity on the attachment** (same file again -> "already drafted", an
-   edited copy -> update, a completed document -> refused; §25, §29.1). 4. An unqualified file opens `/pdf`. 5. **Deletion** of the File it page, the
-   hand-over and the menus' File it action (after 3). 6. The guide (marking, the drop, totals follow). Later, by §33: a second document kind (generic engine),
-   Factur-X as an input (the public corpus holds 77 ZUGFeRD files), a layout remembered per supplier, the designer overlay (§23).
+- **A PDF with no printed document number can be drafted twice** until the file's identity is on the attachment (NEXT item 1).
+- **The code bubble** states what a code holds, never "valid" or a verdict on a site; tested on made pages, public documents and this machine's PDFs (6 real codes, all of a kind no row knows), NOT on real lures; a real BarcodeDetector was not exercised (headless has none).
+- **Live witness runs are clean**: W-DOOR-DROP live (incl. P10), W-MARKS-PAGES-PAGE live PASS 5, W-CODE-BUBBLE live PASS 20.
+- **Not tested:** a real drag from a file manager; real Excel / WPS / LibreOffice reading the saved .xlsx; marking on a phone; a PDF drop with the network off (the lazy PDF files are not precached); password-locked PDFs.
 
 ### Owner rulings that bind (dated, verbatim where short)
 - Two stages: standalone first, the ERP when the user chooses (2026-11-27). History belongs in the file. Clean-room: never read KillerPDF's (GPLv3) source; never copy anything of iLovePDF's. **The yardstick is iLovePDF's 33
@@ -104,7 +69,8 @@ check in `witness_pdf_history_page.js`; 41-B crop + page numbers; marks beyond p
   the lightbulb need not be shown; the install line sits below the prior-art credentials on the last card.
 - Privacy: the owner's PDFs on this machine are measured by NUMBER only; no name, path or content in any commit, log, PR, film or card (§17).
 
-### Open
+
+### Open (carried from the earlier block; each line is still true unless a section above says otherwise)
 - **With the owner:** §25 Unlock with the network off - wait, or free with a void pending (coordinator: wait) · §26.5 (2)-(5) for a Request on the draft
   (type, next-action date, close on Complete, port the Calendar) · the films' cover lines ("ONE PAGE / Editable where text is." · "INTO THE ERP / Drag the file in.").
 - **From §34.4:** `§DOORDROP-NET pageRequestsToOtherHosts=15` in the full local run, not looked at; W-LOCAL-INSTALL has no mutant for a missing `pdf/` beside `erp/`; `witness_ci_tier.js` is red on main (before this work).
@@ -118,6 +84,7 @@ check in `witness_pdf_history_page.js`; 41-B crop + page numbers; marks beyond p
   WPS build that loads add-ins, LibreOffice; P8 the full prior-art search; P9 history internals (entry time outside the hash, one verifier, merge base, noisy
   formula results, `_door_break`, emoji); P10 ERP side (Account Viewer parity gaps, two workbooks into one set of books, demo books only); P11 none of this
   lane's witnesses runs in CI; P12 history-page grid limits; P14 WPS writes the OS user name into files.
+
 
 ### How this lane is run (what the two sessions learned - keep doing it)
 - **Fable keeps the judgment** (review, design, the spec section); **Sonnet agents build** one bounded slice each (owner: "assign well scoped Sonnet agents").
@@ -141,17 +108,13 @@ check in `witness_pdf_history_page.js`; 41-B crop + page numbers; marks beyond p
   `witness_pdf_history.js`, `witness_local_install.js`; browser `pdf/tests/witness_pdf_marks.js` (mutants on by default; the marked sample for other witnesses: `require('pdf/tests/marks_fixture.js').make()`), `pdf/tests/witness_edit_sheet.js` (`EDSHEET_MUTANTS=1`, `EDSHEET_URL=<live>`),
   `witness_pdfed_page.js`, `witness_pdf_write_page.js`, `witness_pdf_history_page.js`, `witness_pdf_mobile.js` (`PDFM_LIST=<file>` for local PDFs, numbers only);
   `erp/tests/witness_door_drop.js` (`DOORDROP_MUTANTS=1`, `DOORDROP_BASE=<live>`), `witness_sheet_door.js`, `witness_import_invoice.js`, `witness_file_it.js`,
-  `witness_door_erp.js`, `witness_killer_usability.js`, `witness_acct_viewer.js`, `witness_ninja_pdf.js`. Read the log, not the exit code.
+  `witness_door_erp.js`, `witness_killer_usability.js`, `witness_acct_viewer.js`, `witness_ninja_pdf.js`; since 2026-12-02 also `pdf/tests/witness_code_bubble.js` (`CODEBUB_MUTANTS=1`, `CODEBUB_URL=<live>`), `witness_marks_pages.js` (node, `MARKPAGES_MUTANTS=1`), `witness_marks_pages_page.js` (real page, `MARKPAGESP_MUTANTS=1`, `MARKPAGESP_URL=<live>`), `witness_hand_marks_oracle.js` (`HM_CORPUS=<dir>` of the public corpus - re-fetchable from `pdf/tests/corpus_public_manifest.json` - and `HM_PAGES=0` for the single-page baseline); `erp/tests/witness_door_drop.js` case P10 (`DOORDROP_ONLY=P10`). Read the log, not the exit code.
 - Docs publish only with `scripts/safe_gh_deploy.sh` (a fresh checkout first needs `git show origin/gh-pages:glassbowl_data.db > docs/glassbowl_data.db`).
   Independent PDF readers here: poppler (`pdftotext -raw`), ghostscript; no tool here writes PDF 1.5 files (the witness has its own converter).
 - **Section map:** §0-§19 the first build (door engine, history, reader, menus, pages, phone, one-page editor, report engine) · §20 the code review · §21
   number cells · §22 + §26 PDF 1.5+ and real files · §23 / §25 / §27 owner direction · §24 File it at a draft · §28 no blank flash · §29 the ERP drop (29.4
   what the read found, 29.5 / 29.8 build specs, 29.7 / 29.10 results, 29.9 prior art, 29.11 the review film's findings) · §30 totals follow (30.3 the other
-  formulas) · §31 the window host · §32 Donate · §33 the vision review · §34 marks on the PDF page + the ERP reads a dropped PDF (34.4 result and open list).
-
-**2026-12-01: §49 BUILT (§49.1 spec, §49.2 result, bim-ootb #3580): a bubble on any QR code says what it holds - the anti-phishing case. Two scanner defects fixed on the way (several codes on a page; phantom codes from drawings, 7 of 91 public invoices). Next: FILM 7 "Anti Phishing QR scanner" (FILM_KILLER_FRONT_DOOR). Earlier note, superseded:**
-**NEW 2026-12-01 (owner): §49 CONCEPT - point at ANY code on a PDF page, a bubble says what it holds (general QR rows + the code's box; the safety case: see where a link goes before it opens). Spec
-only, NOT built; after the e-invoice lane's E3b. For e-invoices §43 already suffices.**
+  formulas) · §31 the window host · §32 Donate · §33 the vision review · §34 marks on the PDF page + the ERP reads a dropped PDF (34.4 result and open list). · §35 the live P8 instrument · §36 reader levers measured (they stop) · §37 hand-marking reach · §38 the page as a standalone product · §39-§47 overflow rule, data inside a PDF, Organise, supplier tax, QR codes as a concept, README, recompute, Film 5 · §48 MyInvois drop (lane moved to `prompts/EINVOICE_MY.md`) · §49 the code bubble (49.1-49.9) · §50 marks on any page (50.1-50.10) · §51 what users value in PDF editing.
 
 ## 0. Why (owner, 2026-11-27)
 The owner wants a harmless "Trojan horse": users start from what they already use, their own Excel or PDF, with a simple
@@ -3844,3 +3807,16 @@ Sources: docs.peppol.eu (BR-23, BT-130, PINT-MY ibt-130), sdk.myinvois.hasil.gov
 | this machine (167) | 7 files plain / 0 with a unit | 0 / 0 |
 **What it says:** among public invoice PDFs WITHOUT XML there are **2 real files with a quantity column, both plain**, and a synthetic set of plain integers: **no evidence of a no-XML PDF printing a quantity with a unit - and almost no evidence either way**. The only place a unit is printed is the German set that carries its XML. Public data cannot answer the question; the quantity-with-a-unit
 decision of §50.9 stands (demoted). To decide it, real invoice PDFs from the owner's own suppliers (a handful, counted by number only) are the one source that would.
+
+## 51. What users value in PDF editing (research 2026-12-02; owner: *"Research first what users value in PDF editing"*; web search only, SOURCES ARE MOSTLY VENDORS - directional, not a ranking; no neutral survey found)
+**What the sources say**
+- **Pain (Smallpdf survey of U.S. workers, a vendor's own):** 81% rank *editing limitations* in their top 3 PDF frustrations, form filling 57%, conversion / formatting failures 50%. Usage on Smallpdf's own base: compression 34%, e-signing 19%, PDF-to-Word 16%. Adobe (finance professionals): 61% regularly edit a PDF, 64% regularly sign one.
+- **Valued features (Capterra reviewers; G2; Foxit's blog):** annotation and comments, e-signature, full-text search, merge / append, rearranging, deleting and rotating pages; EASE OF USE first (G2, Foxit); then OCR for scans, password protection, mobile viewing. Complaints on G2: missing features in free versions, hard-to-find advanced tools.
+- **Complaints about editing itself (vendor guides, indicative):** an edit becomes a NEW text box in the editor's own font, so it stands out; fixed text boxes make one extra word push a line over and the layout has to be repaired by hand; missing font data garbles characters.
+- **Upload and cost:** browser tools send the file to a server (some guides tell you to check how long they keep it); Acrobat Pro lists at $19.99 a month; alternatives sell lifetime licences; some are Windows-only (PDF24, EaseUS) or online-only (DocHub). Nothing found on privacy concern as a measured share of users.
+**How we line up (coordinator's reading, not a finding):**
+- **Match:** editing text where it stands with a flagged substitute font (the top-listed pain); offline and no upload; free; Organise (merge, split, rotate); a one-page tool is easy to learn.
+- **Not available to a user who wants the basics:** e-signature, compression, filling forms, annotation / comments, OCR for scans, password protection (a locked file is read and saved as it came, never edited), PDF-to-Word. These are what the sources most often name.
+- **Our headline features appear in NONE of the sources' value lists:** totals that follow an edit, the drop onto the ERP, history inside the file, the QR-code bubble. They serve people whose PDFs feed accounting - a niche, which is the stated product (§27), but not what general PDF users ask for.
+**So:** "users want but not available" = the basics list above. Whether to add any (e-sign and fill-forms are the two the sources name with a number) or stay the niche tool is the OWNER's call (NEXT, owner decisions). Before building one: a clean-room spec, `PDF_EDITOR.md` §2's iLovePDF yardstick, and a user to ask.
+**Sources:** [Smallpdf: the hidden PDF tax on the American workforce](https://smallpdf.com/blog/hidden-pdf-tax-on-american-workforce) · [Smallpdf PDF statistics](https://smallpdf.com/pdf-statistics) · [Capterra: PDF editor software](https://www.capterra.com/pdf-editor-software/) · [G2: Foxit PDF Editor reviews](https://www.g2.com/products/foxit-pdf-editor/details) · [Foxit: considerations for choosing PDF software](https://foxit.com/blog/the-most-important-considerations-for-choosing-pdf-software) · [Adobe: financial professionals and PDFs](https://business.adobe.com/blog/more-financial-professionals-trust-acrobat) · [UPDF editor page (vendor)](https://updf.com/edit-pdfs/pdf-editor/) · [DocHub: how PDF text editing works](https://www.dochub.com/blog/how-pdf-text-editing-and-addition-work/) · [TechRadar: Acrobat alternatives](https://www.techradar.com/best/adobe-acrobat-alternatives) · [Xodo: Acrobat pricing explained](https://xodo.com/blog/adobe-acrobat-pricing-explained)
