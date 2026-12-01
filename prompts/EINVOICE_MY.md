@@ -1024,3 +1024,33 @@ generic code names no LHDN word, render asks the contributors, Stop removes it. 
 the validation link (`§PRINT-CONTRIB ... block=Y qr=Y`, `§REPORT-PRINT-READ via=tip`); 0 page errors. Kept green: W-EINV-MONTH 34/0, W-EINV-WRITE 42/0, W-EINV-BATCH 41/0, W-EINV-RETURN 20/0,
 W-EINV-RECEIVE 17/0, W-EINV-SHELL 28/0, W-REPSCOPE 20/0, plugin lifecycle 18/0, id bands 5/0, gen_manifest --check 0 FAIL (CACHE_VERSION v1175: two presses), W-MYINVOIS 18/0, W-DOOR-DROP 72/0, W-XML-DROP 81/0; after merging main: W-EINV-PERLU 13/0, W-EINV-QR 12/0.
 **Next:** E5b (the QR stamped onto the user's OWN PDF on the PDF page) or §12's D1 (Semak e-Invois) - and still open: the owner's preprod upload (§13.5).
+
+## §18 FILM CH 0 — "When do I need E-Invoice?" (and how to do it easily) — plan 2026-12-02, written before the shoot (FILM=ei1)
+Owner, verbatim (2026-12-02): *"Make a film, CH 0: 'When do I need E-Invoice?' - and how to do it easily. Any gaps, close it mocked up."*
+**House rules exactly as §7 (ei0):** split screen, the plain step typed with REAL key sounds, voice after Return, "ERP" said as letters, headless CPU-only Chrome on the LIVE site (`LIVE_EQ_MAIN` at both
+ends), every number from `facts.json` / the witness logs (guard), English, two-colour cover, NEVER pushed (`~/Videos/When_do_I_need_E-Invoice_CH0_EN_rc1.mp4`), the owner's closing line, the invite
+card, the last card organised (prior art · licence with the owner's contact · credentials). Pipeline `scripts/film_killer_front_door/onepage/`, `FILM=ei1`, stage `film_ei1.js`.
+**What is REAL (live, merged):** D0 the "Do I have to?" page (#3585); E2 filing at Complete (#3576); E3b "Make e-Invoice batch file" (#3581); E4 LHDN's answer dropped back (#3583); E5 the printed QR (#3586).
+**The GAPS, closed MOCKED UP and said so on screen (owner: "close it mocked up"):**
+1. **The MyInvois Portal step** (log in, Batch Upload, LHDN validates, submit, export) - no real login is filmed and no LHDN system is called: a neutral STEP CARD labelled "MOCK-UP · YOUR OWN STEP ON THE
+   MYINVOIS PORTAL", each step citing the MyInvois Portal FAQ question it is read from (Q23-Q25, Q31, Q20). It never imitates LHDN's screens or marks.
+2. **LHDN's answer file** - MADE for the film exactly as the portal's own code writes its Documents export (§14.0), with INVENTED UUIDs: said in the strip.
+3. **The books' LHDN facts** (MSIC, registration, state, tax type, a buyer's tax number) - typed before the shoot through the ERP's own saves: said in the strip.
+### 18.1 Beats
+| id | on screen | voice (plain) | facts |
+|---|---|---|---|
+| cover | kicker `E-INVOICE MALAYSIA · CH 0`, title "When do I need / E-Invoice?", line "And how to do it easily. Free to use." | - | - |
+| a1 | the live "Do I have to?" page (English), four answers of a stall: Yes · before 2023 · less than RM3 million · No -> "You do not have to issue e-Invoices" + its notes | a stall below three million ringgit a year does not have to issue; it still receives them; LHDN reviews this from time to time | §EINVOIS-PERLU of the page, the result's text |
+| a2 | the same page, turnover RM3-5 million -> "You must issue e-Invoices since 1 January 2026" + the relaxation to 31 Dec 2027 | must since January twenty twenty-six; until the end of twenty twenty-seven one combined e-invoice a month is enough | the same |
+| a3 | more than RM5 million -> since 1 July 2025 + the per-sale note | bigger firms since July twenty twenty-five; a sale above ten thousand ringgit gets its own | the same |
+| loop | card IF YOU MUST: ONE FILE A MONTH, FROM YOUR OWN BOOKS (sell -> the file -> your upload -> LHDN's answer back -> print with the QR) | "the easy way: from your own books, one file a month" | - |
+| e1 | the ERP: a sale to a buyer with a tax number and two cash sales, completed -> the register "e-Invoice (Malaysia)": the buyer's own e-invoice + the month's combined one, Prepared | complete a sale as usual; the e-invoice is filed in the same save | register rows by SQL |
+| e2 | "Make e-Invoice batch file", November -> the page's answer + the file it hands over (read back: sheets, documents) | one press makes the file the portal takes | the process answer, the file read by SheetJS |
+| mock | MOCK-UP card: the portal step | "on the MyInvois portal, with your own login, you upload it; this step is drawn, not filmed" | FAQ numbers |
+| e3 | LHDN's Documents export (MADE, invented UUIDs) dropped on the ERP -> "2 e-invoice(s) updated (2 Valid)"; the register shows Valid + UUID | drop LHDN's answer back; each e-invoice gets its identifier | §EINV-RETURN, register |
+| e4 | Print on the buyer's invoice -> the "LHDN e-Invoice" block + QR; the QR decoded IN THE PAGE = the validation link | print it: LHDN's QR is on your own invoice | §PRINT-CONTRIB, the decoded text |
+| close | the owner's line | owner's line | - |
+| invite | "Still on trial. Testers are welcome." + contact | the same | - |
+| prior | the last card: PRIOR ART · LICENCE (MIT, the owner's contact) · CREDENTIALS (LHDN G 4.8 / S 4.7 / Portal FAQ, the PRs, witness verdicts from the logs) | - | credits.json |
+**Guide (house rule: the film links a guide that covers it):** `docs/ERPUserGuide.md` §16 gains "Do I have to?", "Your own sales: one file a month" (Complete, the batch file, your upload, the answer back,
+the QR) and "Received e-invoices" before the shoot; published only by `scripts/safe_gh_deploy.sh`.
