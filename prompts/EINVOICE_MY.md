@@ -509,3 +509,23 @@ W-REFRESOLVE-OWN 5/0, plugin id bands 5/0, lifecycle 18/0, sw precache audit 326
 **Asked by a peer session the same day (the micro user, §9.4):** the hidden-engine "Complete and file" must offer a one-time "your LHDN facts" step on the drop page (or show prepare()'s refusal list in
 plain words) - a user who never opens the ERP windows would otherwise stop at the refusal. To be specced in that slice; nothing in E3a changes for it.
 **Next = E3b** (the portal's batch Excel, §0.6) rendered from `prepare()`'s doc.
+## §11.5 E3a-2 SPEC — prepare() from a PLAIN facts object; the books are one adapter (2026-12-01, written before code; Witness W-EINV-WRITE W10)
+**Owner direction, relayed by the E1/E2 session (bim-compiler-61) the same day, verbatim:** *"keeps things loosely coupled but tightly cohesive ... lazily load e-invoice handling ... drop and forget
+kind of thing that can grow"* - so the PDF page can make an e-invoice WITHOUT the ERP (its own marks + "My LHDN details" kept in the browser), from the same code.
+**Measured on E3a as merged (#3578):** the writers (`lhdn_ubl.mjs`) already take only the prepared document and import nothing; `lhdn_doc.prepare(q, einvId, ctx)` runs SQL itself, and its refusal is
+free text naming ERP windows; its BigDecimal loader (`await import('module')`) fails in a browser that has not loaded `bigdecimal.js`.
+1. **`prepare(facts, { rules, codes, now })` is PURE**: no SQL, no model layer, no window name. `facts` = { number, kind, consolidated, period { from, to } | null, currency, seller { name, tin, idType,
+   idNo, sst, ttx, msic, activity, phone, email, address { lines[], city, postal, state, countryIso2, country (alpha-3) } }, buyer (the same; null for a consolidated document - the rules make it),
+   lines[] (individual: { id, description, qty, price, subtotal, unit, classification, tax { name, type, rate, amount, exemption } }) | receipts[] (consolidated: { no, subtotal, taxes[{ name, type,
+   rate, taxable, amount, exemption }] }), books { excl, incl } | null (the totals the source already holds, checked) }. A blank is null; nothing is defaulted by the adapter - every rule (NA for no
+   SST, state 17 outside Malaysia, the unit kept only when LHDN lists it, the chains, the consolidated buyer) stays in prepare().
+2. **The refusal is STRUCTURED:** `{ ok: false, missing: [{ fact, label }] }` - `fact` a stable key (`seller.msic`, `buyer.idNo`, `tax:<name>.type`, `line:<description>.classification` ...), `label` the
+   plain words ("Your business activity code (MSIC)"). Each source adds where to type it: the ERP adapter adds `erp: { window, field }` from ONE map keyed by fact; the PDF page will ask inline.
+3. **The books adapter** `erp/einvoice/my/lhdn_facts_books.mjs`: `factsFromBooks(q, einvId)` (SQL reads only, no judgement) + `whereInErp(missing)` (the map). `prepareFromBooks(q, einvId, ctx)` =
+   both, so the ERP path stays one call.
+4. **Browser-safe imports:** `lhdn_doc.mjs` and the writers import only `../einv_month.mjs` and `../../bigdecimal.js` (in a browser by `import()`, which sets `self.BigDecimal`; in Node by
+   `createRequire`). No model_layer / ws_kernel / crud / window global.
+5. **W10 PURE (new arm of W-EINV-WRITE):** (a) the books adapter's facts for the individual sale equal a HAND-BUILT facts literal in the witness (field for field, the database ids aside); (b) a bare Node
+   child imports ONLY lhdn_doc + lhdn_ubl, prepares the hand-built facts, and writes XML / JSON byte-identical to the ERP path's; (c) the child's loaded modules contain no ERP engine (model_layer,
+   ws_kernel, crud_*, plugin_registry, ad_*); (d) the import specifiers of lhdn_doc / lhdn_ubl / einv_month are inside { ../einv_month.mjs, ../../bigdecimal.js, module }. Mutant: a planted
+   `import '../../ws_kernel.js'` in lhdn_doc -> W10 FAIL. W3 keeps its 7 / 13 facts, now as keys + labels, each with an `erp` place from the adapter.
