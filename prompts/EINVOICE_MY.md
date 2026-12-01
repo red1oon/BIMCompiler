@@ -26,13 +26,15 @@ download, each filed e-invoice Status Filed + BatchFile; a missing fact leaves t
 drafts as before. Live L8 proves it on the real page.
 **E4b ✅ (§15, #3584): received e-invoices in the register** (owner: "as long it's part of plugin") - a supplier's MyInvois file the door drafts is also RECORDED (direction N, supplier TIN, UUID,
 link, LHDN's status), shown on the purchase invoice's e-Invoice tab, and LHDN's later answers follow it (a supplier's cancellation reaches the books). Generic door notice `filed`. Live L9.
-**Next, in order:** E5 (QR) -> the micro-business "Complete and file" on the drop page (§9.4; needs a one-time LHDN-facts step, §11.4) -> E8 guide update -> E9 film Part II. One slice per
+**D0 ✅ (§16, #3585): "Perlu ke saya?"** - the small-business page `einvois/` (BM first): four questions -> LHDN's own answer, cited, gaps said. **E5 ✅ (§17, #3586): the firm's OWN printed invoice carries LHDN's QR**
+(generic print contribution; Print now also reads unsynced records - a generic fix). Live L10.
+**Next, in order:** E5b (QR on the user's own PDF) / D1 (Semak e-Invois) -> the micro-business "Complete and file" on the drop page (§9.4; needs a one-time LHDN-facts step, §11.4) -> E8 guide update -> E9 film Part II. One slice per
 session; spec section first.
 **NEW 2026-12-01 (owner, read §12 next): the small-business doorway "e-Invois Mudah" - ERP-less to the user, the same pure core underneath.** §12 is a spec OUTLINE: the next session
 continues its research and writes each slice's spec (D0 + D1 can start now, in parallel with E3b; S1 = the browser-to-LHDN API spike; owner inputs listed in §12.7).
 **2026-12-01 later: research done + specs written (§12.8 research, §12.9 D0, §12.10 D1, §12.11 S1 - S1 step 1 DONE: LHDN's sandbox API answers a browser preflight with 404 and no CORS header - a web page cannot call it; the counter scan needs an owner choice, §12.11).** D2-D7 are
 specced when their dependency lands (D2: E3b; D3: E4 + E5; D6: the owner's payment exports).
-**Nothing blocked.** Witnesses to re-run first: `erp/tests/witness_einv_shell.js`, `witness_einv_month.js` (EINV_MUTANTS=1), `witness_refresolve_own.js`, `witness_einv_write.js` (EINV_MUTANTS=1), `witness_einv_batch.js` (EINV_MUTANTS=1), `witness_einv_return.js` (EINV_MUTANTS=1), `witness_einv_receive.js` (EINV_MUTANTS=1), `witness_einv_shell_live.js`.
+**Nothing blocked.** Witnesses to re-run first: `erp/tests/witness_einv_shell.js`, `witness_einv_month.js` (EINV_MUTANTS=1), `witness_refresolve_own.js`, `witness_einv_write.js` (EINV_MUTANTS=1), `witness_einv_batch.js` (EINV_MUTANTS=1), `witness_einv_return.js` (EINV_MUTANTS=1), `witness_einv_receive.js` (EINV_MUTANTS=1), `witness_einv_qr.js` (EINV_MUTANTS=1), `einvois/tests/witness_einv_perlu.js` (EINV_MUTANTS=1), `witness_einv_shell_live.js`.
 **Read first:** §0 (LHDN, cited) · §8 + §9 (the filing design and its result) · §9.4 (the decision's guard) · §10.3 (E2b result) · §11 (E3a: the document model, the plugin fields, LHDN's codes) · §11.5 (prepare() is pure; the books are one adapter) · §13 (E3b: the batch file, §13.3 result, §13.5 what only an upload can tell) · §14 (E4: the portal's return files read from LHDN's own code, the generic door claim).
 
 ## §0 What LHDN requires — read from LHDN's OWN documents (2026-11-30)
@@ -923,3 +925,100 @@ page -> "Drafted: AP Invoice SUP-L9 ... Recorded in the e-Invoice register as a 
 purchase invoice window opened on the draft shows the e-Invoice tab with SUP-L9 (N, C99000000888, Valid); an export saying Cancelled -> CA "Cancelled by the supplier: SUP-L9"; 0 page errors.
 Kept green: W-EINV-RETURN 20/0 + 7/7, W-EINV-BATCH 41/0 + 7/7, W-EINV-WRITE 42/0 + 7/7, W-EINV-MONTH 34/0 + 6/6, W-EINV-SHELL 28/0, plugin lifecycle 18/0, id bands 5/0, W-REFRESOLVE-OWN 5/0,
 sw precache 326/326, gen_manifest --check 0 FAIL, W-MYINVOIS 18/0, W-DOOR-DROP 72/0, W-XML-DROP 81/0.
+
+## §16 D0 BUILD NOTES — "Perlu ke saya?" (2026-12-01; refines §12.9 before code, after re-reading G v4.8 §1.5-§1.6 and S v4.7 §16 verbatim; owner: "Yes, and for qualified firms, having own QR" -> D0 now, E5 next)
+### 16.0 Facts re-read (verbatim meaning)
+- G §1.5 Table 1.1: > RM100m 1 Aug 2024 · > RM25m-RM100m 1 Jan 2025 · > RM5m-RM25m 1 Jul 2025 · up to RM5m 1 Jan 2026; basis FY2022 audited statement, else the YA2022 return; later changes in
+  turnover do not change the date. New businesses 2023-2025 "with an annual turnover or revenue of at least RM3,000,000" -> 1 Jul 2026. From 2026: 1 Jul 2026 or the commencement date; first
+  year expected < RM3m -> 1 January of the second year after the year turnover reached RM3m.
+- G §1.6.1 "currently exempted": (b) an individual not conducting business; (e) turnover < RM3,000,000. §1.6.2 their receipts remain proof of expense. §1.6.3 suppliers TO them still issue.
+  §1.6.6 voluntary. **§1.6.8 "will be reviewed and updated from time to time".** §1.6.10 (e) does not apply with a non-individual shareholder / holding company / related company or JV of >= RM3m.
+- S §16 Table 16.1: relaxation of the first three phases ENDED (31 Jan 2025 / 30 Jun 2025 / 31 Dec 2025); **row 4: up to RM5m, both the 1 Jan 2026 and the 1 Jul 2026 implementation dates,
+  until 31 Dec 2027**; §16.2 (a)-(d) what is allowed (consolidate all, any description, no individual e-invoice even on request); §16.3 no prosecution under ITA s.120 while (a)/(b) are kept.
+### 16.1 The page and its files (bim-ootb)
+`einvois/index.html` (BM first: `?lang=ms` or a browser language starting `ms`; a BM | EN switch), `einvois/perlu.mjs` (PURE, imports nothing), `einvois/help_ms.json` + `help_en.json`. The rules are the
+ONE rules file `erp/einvoice/my/lhdn_rules.json` (data; §12.9's "0 bytes of erp/" is refined to: **nothing of the ERP engine or the PDF editor** - the only file under `erp/` fetched is that rules file,
+bytes logged). No service worker in D0 (offline arrives with D1's lists; said). No storage unless "Ingat jawapan saya" is ticked (localStorage, one key).
+### 16.2 The rule as data + the pure function
+`lhdn_rules.json` gains `bands` (lt3m `< 3,000,000` · 3to5m `3,000,000-5,000,000` · 5to25m `> 5,000,000-25,000,000` · 25to100m `> 25,000,000-100,000,000` · gt100m `> 100,000,000`, each with its
+G / S source), `phases` (band -> date, Table 1.1), `relaxation` (row 4: bands up to RM5m, dates 2026-01-01 / 2026-07-01, until 2027-12-31), `newBusiness` (the three §1.5 sentences as data).
+`perlu(answers, rules, today)` -> `{ outcome: 'TIDAK_WAJIB'|'WAJIB_RELAKSASI'|'WAJIB'|'BARU', date, dateRule, relaxedUntil, cites: [...], gaps: [...] }`; answers = `{ business: Y|N, started: pre2023 |
+y2023to2025 | y2026on, band, related: Y|N }`; `bandOf(amount, rules)` the boundary function. **The table (every row cites):**
+- business N -> TIDAK_WAJIB (§1.6.1(b)).
+- pre2023, band lt3m, related N -> TIDAK_WAJIB (§1.6.1(e)) + gap A (G does not say which year's turnover the RM3m exemption is measured on).
+- pre2023, (band lt3m AND related Y) or band 3to5m -> WAJIB_RELAKSASI, date 2026-01-01, until 2027-12-31 (Table 1.1 row 4, §1.6.10, Table 16.1 row 4(i)).
+- pre2023, 5to25m / 25to100m / gt100m -> WAJIB, date 2025-07-01 / 2025-01-01 / 2024-08-01; their relaxation ended (Table 16.1 rows 1-3).
+- y2023to2025, lt3m, related N -> TIDAK_WAJIB (§1.6.1(e)) + gap B (G gives no later date rule for this group if it reaches RM3m).
+- y2023to2025, (lt3m AND related Y) -> BARU, date null + gap C (exemption lost by §1.6.10, but §1.5's date is written for >= RM3m only).
+- y2023to2025, 3to5m -> BARU, 2026-07-01, until 2027-12-31 (§1.5, Table 16.1 row 4(ii)); 5to25m and up -> BARU, 2026-07-01, no relaxation (row 4 is up to RM5m).
+- y2026on, lt3m (first year expected < RM3m), related N -> TIDAK_WAJIB now + dateRule "1 January of the second year after the year turnover reaches RM3m" (§1.5).
+- y2026on, lt3m, related Y -> BARU, date null, dateRule the same §1.5 sentence + gap C.
+- y2026on, 3to5m -> BARU, "1 Jul 2026 or the commencement date", until 2027-12-31 for the 1 Jul 2026 date + gap D (Table 16.1 names no relaxation for a commencement after 1 Jul 2026); 5to25m and up ->
+  BARU, the same date, no relaxation.
+Every outcome also carries: §1.6.8 (rules are reviewed from time to time), "not tax advice" (§0.4), and for TIDAK_WAJIB §1.6.6 (may volunteer) + §1.6.3 (still RECEIVES e-invoices from suppliers in scope)
++ §1.6.2 (own receipts remain proof of expense). The date is said in the past ("sejak") or future ("mulai") against `today`.
+### 16.3 Witness W-EINV-PERLU (`einvois/tests/witness_einv_perlu.js`) - as §12.9 P1-P5, made exact
+P1 the 60 combinations against an ORACLE written in the witness from §16.0's sentences (each row quoting its source) - 60 of 60 · P2 bandOf: 2,999,999.99 -> lt3m, 3,000,000 -> 3to5m, 5,000,000 ->
+3to5m, 5,000,000.01 -> 5to25m, 25,000,000 -> 5to25m, 100,000,000.01 -> gt100m · P3 related Y removes the exemption (pre2023 lt3m -> WAJIB_RELAKSASI) · P4 every help / outcome `src` names a section
+that occurs in G / S text (the PDFs by sha256 in ~/Projects/einvoice/; absent -> INCONCLUSIVE), the BM file holds none of the blacklisted words ("akunting", "debet"), BM and EN carry the same
+ids · P5 the real page (Playwright): BM by default under `ms`, EN under `en`, answering four questions shows the oracle's outcome text and its sections, 0 requests to any other host, the only
+`erp/` file fetched is lhdn_rules.json, 0 page errors. Mutants: related ignored -> P3; "less than" read as "up to" -> P2; the relaxation date ignored -> P1; a new-business rule dropped -> P1.
+### §16.4 D0 RESULT (2026-12-01, bim-ootb #3585, branch feat/einvois-d0-perlu)
+Built as §16.1-§16.2: `einvois/index.html` (BM first, BM | EN switch, radio answers only, result live, "Ingat jawapan saya" = one localStorage key), `einvois/perlu.mjs` (pure, no import, exact cents at
+the boundaries), `einvois/help_ms.json` + `help_en.json` (49 ids each, every rule text with its LHDN section), `lhdn_rules.json` gains `bands`, `phases`, `relaxation`, `newBusiness`,
+`exemptionsReviewed` (the ERP plugin's existing keys untouched). Not in D0 (said): a service worker (offline comes with D1's lists); the PDF editor's link to the page (§12.7, the owner's call).
+Note: the ERP's service worker precaches `lhdn_rules.json` cache-first; the new keys are read only by this page, which that worker does not control (its scope is /erp/), so no ERP user is affected.
+Evidence (logs read): `einvois/tests/witness_einv_perlu.js` -> `§EINV-PERLU verdict=PASS judged=13 failed=0`, `EINV_MUTANTS=1` -> `killed=4 of=4`: P1 60 of 60 combinations = the oracle (outcome, date,
+relaxation end, gaps, date rule), every answer cites G §1.6.8, "since / from" by today; P2 RM2,999,999.99 exempt, RM3,000,000 not, RM5,000,000 in the up-to-RM5m band, RM5,000,000.01 the next, RM100,000,000.01
+"more than RM100 million"; P3 a related company of RM3m+ turns "exempt" into WAJIB_RELAKSASI from 1 Jan 2026 (G §1.6.10); P4 BM = EN ids, no blacklisted word, the 12 cited sections all found in LHDN's own
+text (G v4.8 / S v4.7 by sha256, with sub-items); P5 the real page in ms-MY: html lang ms, "Perlu ke saya?", the four answers -> "Anda wajib mengeluarkan e-Invois sejak 1 Januari 2026." + relaxation to
+31 Disember 2027 (S §16.2); in English "You must issue e-Invoices since 1 January 2026."; requests: only the page's own files + `/erp/einvoice/my/lhdn_rules.json` (24,372 bytes in all), 0 to other hosts,
+nothing of the PDF editor, 0 page errors. Kept green (the rules file changed): W-EINV-MONTH 34/0, W-EINV-WRITE 42/0, W-EINV-BATCH 41/0, W-EINV-RETURN 20/0, W-EINV-RECEIVE 17/0, W-EINV-SHELL 28/0;
+bump.js nothing to bump; gen_manifest --check 0 FAIL.
+
+## §17 E5 SPEC — the firm's OWN printed invoice carries LHDN's QR (2026-12-01, written before code; owner: "for qualified firms, having own QR"; Witness W-EINV-QR, `erp/tests/witness_einv_qr.js`)
+### 17.0 Facts read first
+- **LHDN (G v4.8):** §2.3.3 a validated e-invoice gets the UUID, the date and time of validation and a validation link; §2.3.5 the portal's own PDF "will include a QR code, which can be used to validate
+  the existence and status of the e-Invoice via the MyInvois Portal"; **§2.4.4 "In the event the Supplier shares the visual representation of the e-Invoice to the Buyer, the Supplier is required to
+  ensure that the QR code is embedded accordingly"**; until further notice either the e-invoice or its visual may be shared. The QR's content = the validation link `{envbaseurl}/{uuid}/share/{longId}`
+  (SDK; `pdf/code_formats.js` already reads it). A consolidated e-invoice covers many receipts; a receipt of a consolidated sale carries no QR (§1 step 5).
+- **Ours:** the window's Print (toolbar btnPrint) = `report_overlay.js printRecord -> render`: a receipt panel (header, lines, totals, foot); no plugin can add to it. `erp/qrcode.min.js`
+  (qrcode-generator, MIT, vendored, already loaded by idempiere.html) encodes; `pdf/lib/jsqr/jsQR.js` (Apache-2.0, vendored) decodes. The register knows Status, UUID, LongId, ValidationURL,
+  DateValidated (E4).
+### 17.1 Parts
+1. **GENERIC: print contributions.** `plugin_overlay.js` gains `PluginPrint` (the registry with the bundles' host, as `PluginDoor`): `register(id, { tables: [...], block(record, q) -> null | { title,
+   lines: [string], qr: string|null, caption } }, owner)`; `plugin_registry.js` `ctx.print.register` (undone on Stop). The receipt's `render` asks every contributor of the record's table after the
+   totals (`q` = the tip reader `__crud.withTipQuery`, so a row not yet synced is seen), and draws each block; a `qr` is drawn by the HOST with `qrcode.min.js` (error correction M) as an image with
+   `data-qr` holding the text - one QR drawer for any plugin (another country's e-invoice QR is the same block). A contributor that throws is logged (`§PRINT-CONTRIB-ERR`) and skipped. Logged
+   `§PRINT-CONTRIB table= id= by= qr=Y|N`. No LHDN word in the generic code.
+2. **The plugin's block** (`einvoice/my/lhdn_print.mjs`, pure: rows in, block out; the plugin reads the rows): a SALES invoice (`C_Invoice`) whose OWN e-invoice (IsSOTrx Y, not consolidated) is
+   Valid or rejection-requested and has UUID + LongId -> title "LHDN e-Invoice", lines "UUID <uuid>", "Validated <DateValidated>" (when known), "Status Valid", qr = the link rebuilt from
+   `portalBaseUrl` + uuid + longId (never a stored free text), caption "Scan to verify on the MyInvois Portal"; **Cancelled -> a block WITHOUT a QR saying "This e-invoice was cancelled with LHDN"**
+   (never a QR that would verify a cancelled document as if valid); a sale in a CONSOLIDATED e-invoice, a purchase invoice, Prepared / Filed / Invalid -> no block.
+3. **Not in E5 (said):** the "⎙ iDempiere format" print (foldPrint over AD_PrintFormat) - a second print path, a later slice if wanted; stamping the QR onto the user's OWN PDF on the PDF page (E5b:
+   the page needs the UUID from a dropped LHDN answer); a received e-invoice's QR on a purchase invoice print.
+### 17.2 Claims (W-EINV-QR; Node for the registry + the block + the QR round trip; live L10 on the real page)
+- Q1 BLOCK: Valid individual e-invoice -> a block with the UUID, validation time, status, the rebuilt link as qr; RJ -> the same with "Rejection requested"; CA -> a block with NO qr and the cancelled
+  words; consolidated, purchase, PR / FI / IV, an invoice in no e-invoice -> null.
+- Q2 ROUND TRIP: the QR the host draws (qrcode.min.js, level M) decoded by jsQR = the link, character for character; `pdf/code_formats.js` recognises it as MyInvois with that uuid / longId.
+- Q3 GENERIC: Stop removes the contributor; the receipt with no contributor renders exactly as before (the same HTML); the generic code names no LHDN word.
+- **Live L10:** an individual sale (a TaxID buyer with its facts) filed by "Make e-Invoice batch file", answered Valid by a dropped export (E4) -> Print on its Invoice (Customer) window shows the
+  "LHDN e-Invoice" block whose QR image, drawn to a canvas IN THE PAGE and decoded by the vendored jsQR, equals the validation link; 0 page errors.
+- **Mutants:** a cancelled one given a QR -> Q1 · a consolidated sale given a block -> Q1 · the stored URL used instead of the rebuilt link -> Q2 (a planted wrong stored URL) · the receipt not asking
+  contributors -> Q3/L10.
+### §17.3 E5 RESULT (2026-12-01, bim-ootb #3586, branch feat/einvoice-e5-qr)
+Built as §17.1: the generic print contribution (`plugin_overlay.js PluginPrint`, `plugin_registry.js ctx.print`, `report_overlay.js contribHtml` + `contribBlocks` + `qrImg` - the HOST draws any plugin's QR
+with qrcode.min.js level M); the plugin's block `einvoice/my/lhdn_print.mjs` (pure) registered for C_Invoice; the QR is the link REBUILT from portalBaseUrl + uuid + longId.
+**Found by the live arm, fixed in the generic layer:** the window's Print read the printed record from the BASE database, so a record not yet synced (a LOCAL id; every new document on this page)
+printed nothing ("§REPORT-PRINT supported=Y" and no receipt) - for ANY document, not only e-invoices. `printRecord` now reads through the ONE tip reader (`tipDb` over `__crud.withTipQuery`, as
+E2b's tabs do); no tip reader -> the base as before; logged `§REPORT-PRINT-READ via=tip|base`.
+Pre-existing, not E5's: `erp/tests/poc_print_toolbar_live.js` times out waiting for `table.idmp-grid` - identically on a clean origin/main (run 2026-12-01): a stale selector in that probe.
+Evidence (logs read): `witness_einv_qr.js` -> `§EINV-QR verdict=PASS judged=12 failed=0`, `EINV_MUTANTS=1` -> `killed=4 of=4`: Q1 Valid -> UUID / validated / "Status Valid" / QR; rejection requested -> QR + said;
+CANCELLED -> words, NO QR; consolidated / received / Filed / Invalid / no e-invoice -> none; a pre-E4b row (no IsSOTrx) -> its block; Q2 the drawn QR (41 modules) decoded by jsQR = exactly the rebuilt link
+(not the planted stored "https://evil.example/..."), `code_formats.js` -> myinvois, that uuid / longId, production; the block's HTML carries data-qr; Q3 no contributor -> '' (receipt unchanged), the
+generic code names no LHDN word, render asks the contributors, Stop removes it. **Live** `witness_einv_shell_live.js` -> `§EINVL verdict=PASS judged=35 failed=0` incl. **L10**: Joe Block's sale
+(TaxID + facts typed through the page's saves) -> its own e-invoice (PR, individual) -> filed by the menu's process (a real download, FI) -> an export dropped -> VA with its UUID -> Print on Invoice
+(Customer): "LHDN e-Invoice UUID L10OWNUUID00000000000001 Status Valid Scan to verify on the MyInvois Portal", the 180 x 180 QR image drawn to a canvas IN THE PAGE and decoded by the vendored jsQR =
+the validation link (`§PRINT-CONTRIB ... block=Y qr=Y`, `§REPORT-PRINT-READ via=tip`); 0 page errors. Kept green: W-EINV-MONTH 34/0, W-EINV-WRITE 42/0, W-EINV-BATCH 41/0, W-EINV-RETURN 20/0,
+W-EINV-RECEIVE 17/0, W-EINV-SHELL 28/0, W-REPSCOPE 20/0, plugin lifecycle 18/0, id bands 5/0, gen_manifest --check 0 FAIL (CACHE_VERSION v1175: two presses), W-MYINVOIS 18/0, W-DOOR-DROP 72/0, W-XML-DROP 81/0; after merging main: W-EINV-PERLU 13/0, W-EINV-QR 12/0.
+**Next:** E5b (the QR stamped onto the user's OWN PDF on the PDF page) or §12's D1 (Semak e-Invois) - and still open: the owner's preprod upload (§13.5).
