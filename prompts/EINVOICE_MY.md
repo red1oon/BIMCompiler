@@ -23,6 +23,8 @@ LHDN_EInvoice, §10.1 part 4) -> E5 (QR) -> the micro-business "Complete and fil
 session; spec section first.
 **NEW 2026-12-01 (owner, read §12 next): the small-business doorway "e-Invois Mudah" - ERP-less to the user, the same pure core underneath.** §12 is a spec OUTLINE: the next session
 continues its research and writes each slice's spec (D0 + D1 can start now, in parallel with E3b; S1 = the browser-to-LHDN API spike; owner inputs listed in §12.7).
+**2026-12-01 later: research done + specs written (§12.8 research, §12.9 D0, §12.10 D1, §12.11 S1 - S1 step 1 waits for the owner's OK to send two preflights to LHDN's sandbox).** D2-D7 are
+specced when their dependency lands (D2: E3b; D3: E4 + E5; D6: the owner's payment exports).
 **Nothing blocked.** Witnesses to re-run first: `erp/tests/witness_einv_shell.js`, `witness_einv_month.js` (EINV_MUTANTS=1), `witness_refresolve_own.js`, `witness_einv_write.js` (EINV_MUTANTS=1), `witness_einv_shell_live.js`.
 **Read first:** §0 (LHDN, cited) · §8 + §9 (the filing design and its result) · §9.4 (the decision's guard) · §10.3 (E2b result) · §11 (E3a: the document model, the plugin fields, LHDN's codes) · §11.5 (prepare() is pure; the books are one adapter).
 
@@ -603,3 +605,67 @@ Witness ideas (each slice names its own): plain PDF editing fetches 0 e-invoice 
 but the site (and LHDN only in S1, with the user's own credentials); the lists survive a reload; save -> restore = the same folder; every BM help text cites its LHDN section.
 ### 12.7 Open for the owner
 Name + address of the doorway · real merchant payment exports (§12.3) · sandbox API credentials for S1 · whether a non-LHDN "Kad e-Invois" fallback is wanted (§12.4 (3)) · the PDF editor's link to the doorway.
+
+### 12.8 Research, 2026-12-01 (this session took §12 over from bim-compiler-61) — read from LHDN's own documents, re-downloaded
+Sources re-read with `pdftotext -layout` (not committed): G v4.8 (sha256 af55b6a7…), S v4.7 (98b21c60…), MyInvois Portal FAQ (7e9b1bae…).
+1. **Who must issue** (G §1.5 Table 1.1, verbatim bands): > RM100m 1 Aug 2024 · > RM25m-100m 1 Jan 2025 · > RM5m-25m 1 Jul 2025 · up to RM5m 1 Jan 2026. The turnover is FY2022's audited statement
+   of comprehensive income, else the YA2022 tax return, pro-rated to 12 months when the accounting year changed; "any changes ... in subsequent years will not change the taxpayer's obligations"
+   (G §1.5). New businesses: 2023-2025 with ≥ RM3m -> 1 Jul 2026; from 2026 -> 1 Jul 2026 or commencement; first year expected < RM3m -> 1 January of the second year after the year it reached RM3m.
+2. **Exempt** (G §1.6.1): (a) foreign diplomatic office; (b) an individual not conducting business; (c)/(d) statutory bodies, international organisations (limited, before 1 Jul 2025); **(e) turnover
+   or revenue < RM3,000,000** - for every category (G §1.6.10) EXCEPT a taxpayer with a non-individual shareholder, a holding company, or a related company / joint venture of ≥ RM3m. Suppliers TO
+   exempt persons still issue (G §1.6.3); an exempt person MAY issue voluntarily (G §1.6.6); not required at all for employment income, pension, alimony, some dividends, zakat, listed securities,
+   some share disposals, donations (G §1.6.7).
+3. **GAP, said, never guessed:** G v4.8 does NOT say which year's turnover the RM3m exemption (§1.6.1(e)) is measured on. Under the earlier RM1m rule LHDN's general e-Invoice FAQ
+   (hasil.gov.my/wp-content/uploads/lhdnm-e-invoice-general-faqs.pdf, found by a web search) used YA2022; trade press (VATupdate) reports no transitional guidance for RM1m-RM3m firms already issuing.
+   The doorway shows both texts and says "sahkan dengan LHDN (HASiL Care) atau ejen cukai anda" - it never decides that point.
+4. **Relaxation** (S §16, Table 16.1): up to RM5m (1 Jan 2026 AND 1 Jul 2026 groups) until **31 Dec 2027**; meanwhile (S §16.2) consolidate ALL transactions (incl. Table 3.6), consolidated self-billed,
+   any description, and NO individual e-invoice even when the buyer asks; no prosecution under ITA s.120 when (a)/(b) are kept (S §16.3).
+5. **The validated e-invoice's QR** = the validation link "used to validate the existence and status of the e-Invoice via MyInvois Portal" (G §2.3.5, §2.4.4); its form `{envbaseurl}/{uuid}/share/{longId}`
+   (SDK FAQ + Get Document) is ALREADY recognised by `pdf/code_formats.js` (bim-ootb, W-MYINVOIS) with the production / sandbox hosts.
+6. **CORS (S1): no public answer.** Searches (LHDN SDK, developer forums) found no statement and no report either way; only a request to LHDN's host can settle it - see §12.11.
+7. Already built and reusable for the doorway (bim-ootb): `pdf/code_scan.js` (QR / barcodes in a PDF, lazy decoder), `pdf/code_formats.js` (the MyInvois link -> uuid, longId, portal + "Verify on the
+   MyInvois portal"), `pdf/invoice_xml.js` + `pdf/door_xml.js` (UBL / LHDN JSON / Get Document answer, sums judged), the pure core (§11.5). D0 needs none of them.
+
+### 12.9 D0 SPEC — "Perlu ke saya?" (do I have to?) + the doorway's BM / EN help (2026-12-01, written before code; Witness W-EINV-PERLU, `einvois/tests/witness_einv_perlu.js`)
+1. **The page** `einvois/index.html` (working address; the owner names it, §12.7): Bahasa Malaysia first (browser locale ms / `?lang=ms`, a BM | EN switch), no account, no request to any host but the
+   site, nothing of the ERP or the PDF editor loaded. D0 shows ONLY "Perlu ke saya?" and the help; later slices add their cards.
+2. **The rule as DATA**: `lhdn_rules.json` gains `phases` (G §1.5 Table 1.1, each row: from / up to, date, src), `newBusiness` (the three G §1.5 rules), `exemptions` (G §1.6.1 (a)-(e), §1.6.10 (a)-(c),
+   §1.6.6, §1.6.7), reusing `exemptBelow`, `relaxationUpTo`, `relaxationUntil`. One pure function `einvois/perlu.mjs perlu(answers, rules)` -> `{ outcome, date, relaxedUntil, cites[], gaps[] }`, no clock
+   (today is an input).
+3. **The questions (each with its help text and the section it cites):** Q1 "Adakah anda menjalankan perniagaan?" (G §1.6.1(b)) · Q2 "Bila perniagaan bermula?" (before 2023 / 2023-2025 / 2026 or
+   later; G §1.5) · Q3 "Jualan / hasil tahunan" in G's bands, with the basis (FY2022 audited, else YA2022 return) shown for a business before 2023 · Q4 "Ada pemegang saham bukan individu, syarikat induk,
+   syarikat berkaitan atau usaha sama dengan hasil RM3 juta atau lebih?" (G §1.6.10). Answers only from the choices: nothing typed, nothing stored unless the user chooses "Ingat jawapan saya".
+4. **Outcomes (each states its rule and cites it; none is tax advice, said once on the page, §0.4):** TIDAK_WAJIB (exempt: §1.6.1(b) or (e)) + "anda boleh secara sukarela" (§1.6.6) + "anda tetap
+   MENERIMA e-invois daripada pembekal" (§1.5, §1.6.3) + the gap of §12.8 (3) whenever (e) decided it · WAJIB_RELAKSASI (up to RM5m: required from its date; until 31 Dec 2027 one consolidated
+   e-invoice a month is enough, S §16.2) + the next step "Fail bulanan" (D4; disabled until built, said) · WAJIB (> RM5m: from its phase date; relaxation over; a sale above RM10,000 or a Table 3.6
+   activity gets its own e-invoice, S §3.7) + an honest pointer: LHDN's free MyInvois Portal / app / e-POS may suit better (§12.2) · BARU (new business: the G §1.5 date rule, computed from Q2 + Q3).
+5. **Help texts as DATA** `einvois/help_ms.json` + `help_en.json`: one entry per question / outcome, `{ id, text, src }`, `src` = a section of G / S that exists. Written in BM by this session from LHDN's
+   own BM terms (e-Invois, TIN, MSIC, hasil); NOT the ERP's ms_MY pack (§12.1 (6)).
+6. **Witness W-EINV-PERLU** (Node + one Playwright page): P1 every one of the 2 x 3 x 5 x 2 = 60 answer combinations gets the outcome of an ORACLE table written in the witness from G / S text (each
+   case quoting its sentence), 60 of 60; P2 the RM boundaries: RM2,999,999 -> exempt, RM3,000,000 -> not exempt (G "less than RM3,000,000"), RM5,000,000 -> relaxation (S "up to RM5 million"),
+   RM5,000,001 -> not; P3 Q4 = yes overrides the exemption (§1.6.10); P4 every help / outcome text has a `src` that occurs in the guideline text (G / S downloaded by URL + sha256; absent ->
+   INCONCLUSIVE) and the BM file has no word of a blacklist taken from §12.1 (6) ("akunting", "debet"); P5 the page in a browser: BM by default under `ms`, 0 requests to any other host, 0 bytes of
+   `erp/` or the PDF editor fetched (bytes logged), 0 page errors. Mutants: Q4 ignored -> P3; "less than" read as "up to" -> P2; the relaxation date ignored -> P1.
+
+### 12.10 D1 SPEC — "Semak e-Invois" (check a received e-invoice) + the Received list (2026-12-01, written before code; Witness W-EINV-SEMAK, `einvois/tests/witness_einv_semak.js`)
+1. **In:** a file dropped / picked / shared to the page: a PDF (its QR codes by `pdf/code_scan.js`, its embedded XML by `invoice_xml.find`), a MyInvois XML / JSON, or the SDK's Get Document answer. All
+   readers are LAZY: imported on the first file, never at page load (bytes logged `§EINVOIS-LAZY before= after=`).
+2. **What it shows (BM / EN), only what the file holds:** seller (name, TIN), buyer, date, total, tax, the UUID, LHDN's status when the file is a Get Document answer, and "Sahkan di portal MyInvois"
+   = the link rebuilt by `code_formats.js` (the user's click opens LHDN; the page calls nothing). Offline checks it CAN make, each named: the sums hold (`door_xml.js`, as the ERP drop); the QR's UUID equals
+   the document's UUID when both are present; the document type (an invoice, a credit note ...). It never says "valid" on its own: validity is LHDN's, behind the link. A file that is not an e-invoice:
+   "Ini bukan e-invois" + why (the reader's own words).
+3. **Kept:** the list **Diterima** (Received) in the browser (IndexedDB: the file's bytes + the read facts + when), survives a reload; delete one; no upload. The other two lists arrive with D2 / D3.
+4. **Witness W-EINV-SEMAK** (Playwright on the real page, made files from `erp/tests/myinvois_fixture.js`, LHDN's samples by manifest): S1 a made MyInvois XML -> the card's fields equal the fixture's
+   (seller, buyer TIN, total, tax, date); S2 the same as JSON -> the same card; S3 a PDF carrying the made XML + a QR of a made validation link -> the same card + the link + "QR = dokumen" (UUID equal);
+   S4 a Get Document answer with status Valid / Cancelled -> the status shown in words; S5 a plain PDF -> "Ini bukan e-invois"; S6 reload -> the Received list still holds S1-S4, delete removes one;
+   S7 0 requests to any host but the site, the readers fetched only after the first drop (bytes logged), 0 page errors. Mutants: the QR UUID check skipped -> S3; the list not persisted -> S6.
+
+### 12.11 S1 SPEC — the SPIKE: LHDN's API from a web page (2026-12-01; ASKS THE OWNER before any request)
+**The question:** can the doorway, as a plain web page, call LHDN's API with the user's OWN credentials (identity token, then `GET /api/v1.0/taxpayers/qrcodeinfo/{id}` for the counter scan,
+§12.4)? A browser allows it only when LHDN's API answers a CORS preflight with `Access-Control-Allow-Origin` (and the headers the call needs); no document says (§12.8 (6)).
+**Step 1 (needs the owner's OK: it is a request to LHDN's host, against "no real LHDN call without a sponsor"):** from a localhost page, TWO preflights (`OPTIONS`, `Origin: http://localhost:8399`,
+no credentials, no body) to the SANDBOX hosts named by the SDK - the identity token endpoint and `/api/v1.0/taxpayers/qrcodeinfo/x`; record the `Access-Control-*` headers verbatim. Nothing else.
+**Step 2 (needs the owner's sandbox credentials, §12.7):** only if step 1 allows the origin - a token with the owner's own client id, then `qrcodeinfo` on the owner's own taxpayer QR; the secret stays in
+the browser, never in a repo or a log.
+**If LHDN does not allow it (owner decides then):** (a) the user's OWN relay - the Kernel ERP's localhost server or a tiny local helper the user runs, so no middleman exists; (b) no counter scan, the
+buyer's details typed once and kept; (c) the non-LHDN "Kad e-Invois" QR (§12.4 (3)). The result goes in this section with the headers as evidence.
