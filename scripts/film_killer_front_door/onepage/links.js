@@ -7,6 +7,10 @@ const FILM45 = process.env.FILM === '4' || process.env.FILM === '5';
 const L = (process.env.FILM === 'ei0' ? [
   { id: 'erp', url: 'https://red1oon.github.io/bim-ootb/erp/idempiere.html', shown: 'red1oon.github.io/bim-ootb/erp/idempiere.html' },
   { id: 'guide', url: 'https://red1oon.github.io/BIMCompiler/ERPUserGuide/', anchor: '16-e-invoice-malaysia-myinvois', needs: /Receiving a validated e-invoice[\s\S]*The e-Invoice Malaysia plugin/, shown: 'red1oon.github.io/BIMCompiler/ERPUserGuide/#16-e-invoice-malaysia-myinvois' }
+] : process.env.FILM === '7' ? [
+  { id: 'pdf', url: 'https://red1oon.github.io/bim-ootb/pdf/', shown: 'red1oon.github.io/bim-ootb/pdf' },
+  // the guide is linked only if its codes section describes the BUBBLE this film shows (house style: never link a page that does not cover it; a gap is said, not hidden)
+  { id: 'guide', url: 'https://red1oon.github.io/BIMCompiler/PdfPageGuide/', anchor: '6-codes-on-the-page-a-concept', needs: /bubble/i, shown: 'red1oon.github.io/BIMCompiler/PdfPageGuide/#6-codes-on-the-page-a-concept' }
 ] : FILM45 ? [
   { id: 'pdf', url: 'https://red1oon.github.io/bim-ootb/pdf/', shown: 'red1oon.github.io/bim-ootb/pdf' }
 ].concat(process.env.FILM === '4' ? [{ id: 'erp', url: 'https://red1oon.github.io/bim-ootb/erp/idempiere.html', shown: 'red1oon.github.io/bim-ootb/erp/idempiere.html' }] : []) : FILM3 ? [

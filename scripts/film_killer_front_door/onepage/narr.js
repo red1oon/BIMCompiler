@@ -87,6 +87,23 @@ const film5 = () => [
   { id: 'close', text: 'M: ERP is now a utility, no longer a luxury. It is granted free.', says: [] },
   { id: 'prior', hold: 12.0, text: 'M: Recompute is shown on the two samples, not on real invoices.', says: [['d.f5Concept', 'true', 'samples']] }   // owner 2026-11-30: "Concept does not arise on Recompute" - the concept sentence cut
 ];
+// FILM 7 (ANTI PHISHING QR SCANNER, SHEET_FRONT_DOOR §49): every figure in words from the build's own facts (f7.*, d.f7*). The page states FACTS: the voice never says "safe", "unsafe", "scam detected", "blocked" (guard.js, FILM 7 list);
+//   no novelty word. "Pointing opens nothing" rests on d.f7NoRequests (0 requests and 0 tabs while pointing at all six codes). The close is the owner's own line, verbatim.
+const CLOSE7 = 'M: We protect you with not just open source code, but anti scam scanning.';
+exports.CLOSE7 = CLOSE7;
+const film7 = () => [
+  { id: 'cover', hold: 4.0 },
+  { id: 'p1', text: 'F: A letter says, scan to pay the re-delivery fee. | M: Point at the code. Before anything opens, the page shows the whole address. It is plain http, it goes to a bare number, and the name before the at sign is not where it goes. Pointing opens nothing.',
+    says: [['d.f7P1', 'true', 'whole address'], ['d.f7NoRequests', 'true', 'pointing opens nothing'], ['d.f7Requests', '0', 'opens nothing']] },
+  { id: 'p2', text: 'F: And a login letter? | M: This address is written in another alphabet. The page shows how it reads, and says that such letters can look like familiar ones.', says: [['d.f7P2', 'true', 'another alphabet']] },
+  { id: 'p3a', text: 'M: An invoice with a payment code. The page reads who gets paid, the city, and the amount: ' + words(d.f7Ringgit || 0) + ' ringgit. Its check digits match.', says: [['d.f7P3', 'true', 'check digits match'], ['d.f7Ringgit', '10', words(d.f7Ringgit || 0) + ' ringgit']] },
+  { id: 'p3b', text: 'M: The same code, with its amount changed to ' + words(d.f7RinggitChanged || 0) + '. The check digits no longer match, and the page says the code was damaged or altered.', says: [['d.f7P3b', 'true', 'no longer match'], ['d.f7RinggitChanged', '90', words(d.f7RinggitChanged || 0)]] },
+  { id: 'p4', text: 'F: And a cafe flyer? | M: A Wi-Fi code. The page shows the network name, and keeps the password hidden until you ask. A network\'s name says nothing about who runs it.', says: [['d.f7P4', 'true', 'password hidden']] },
+  { id: 'p5', text: 'M: A code the page does not know is shown as plain text, as written. This one says, reply yes to claim your prize. Nothing is opened from it.', says: [['d.f7P5', 'true', 'does not know'], ['d.f7NoRequests', 'true', 'nothing is opened']] },
+  { id: 'close', text: CLOSE7, says: [] },
+  { id: 'invite', text: 'M: Still on trial. Testers are welcome.', says: [] },
+  { id: 'prior', hold: 11.0, text: 'M: It shows what a code holds. It does not judge the code, it does not check a payee with a bank, and it does not catch every lure.', says: [['d.f7Witness', 'true', 'what a code holds']] }
+];
 // FILM "Malaysian E-Invoice Integration" CH 0 (FILM=ei0; bim-compiler prompts/EINVOICE_MY.md §7): figures in words from the build's own facts (ei0.*, d.ei0*). "e-invoice" IS this film's subject (the guard allows it for ei0 only);
 //   no compliance word, no novelty word, no "only"/"new"/"first" (the guard's lists). LHDN's rules are said as LHDN's own words, read from the lane file that cites LHDN's PDFs.
 const ei = F.ei0 || {}, eir = ei.rules || {};
@@ -126,5 +143,5 @@ const filmEi0ms = () => [
   { id: 'invite', text: 'M: Masih dalam percubaan. Penguji dipelawa.', says: [] },
   { id: 'prior', hold: 9.0 }
 ];
-exports.beats = (FILM === 'ei0' ? (process.env.FILM_LANG === 'ms' ? filmEi0ms() : filmEi0()) : FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
+exports.beats = (FILM === '7' ? film7() : FILM === 'ei0' ? (process.env.FILM_LANG === 'ms' ? filmEi0ms() : filmEi0()) : FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
 exports.lang = process.env.FILM_LANG === 'ms' ? 'ms' : 'en';

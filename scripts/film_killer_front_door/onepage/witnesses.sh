@@ -8,6 +8,9 @@ if [ "${FILM:-}" = ei0 ]; then   # Malaysian E-Invoice Integration CH 0 (EINVOIC
   EINV_MUTANTS=1 node erp/tests/witness_einv_shell.js > $LOGD/w_einvshell_local.log 2>&1
   env -u DBUS_SESSION_BUS_ADDRESS node erp/tests/witness_einv_shell_live.js > $LOGD/w_einvshell_live_local.log 2>&1
   echo "§WITNESSES_DONE" > $LOGD/w_done.flag; exit 0; fi
+if [ "${FILM:-}" = 7 ]; then   # FILM 7 ANTI PHISHING QR SCANNER (SHEET_FRONT_DOOR §49): W-CODE-BUBBLE against the LIVE site (the PDF page served by GitHub Pages), its own made files
+  env -u DBUS_SESSION_BUS_ADDRESS CODEBUB_URL=$LIVE CODEBUB_CORPUS=$HOME/.cache/bim_film4_codes node pdf/tests/witness_code_bubble.js > $LOGD/w_codebub_live.log 2>&1
+  echo "§WITNESSES_DONE" > $LOGD/w_done.flag; exit 0; fi
 if [ "${FILM:-}" = 4 ]; then
   env -u DBUS_SESSION_BUS_ADDRESS INVCODES_URL=$LIVE INVCODES_CORPUS=$HOME/.cache/bim_film4_codes node pdf/tests/witness_invoice_codes.js > $LOGD/w_invcodes_live.log 2>&1   # the site ROOT, not /pdf/
   echo "§WITNESSES_DONE" > $LOGD/w_done.flag; exit 0; fi
