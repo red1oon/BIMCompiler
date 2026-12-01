@@ -1,0 +1,14 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT p1 cue=0.00 room=998.70 dur=15.58 -> DETAIL slack=+983.12 words=47
+§NARR_FIT p2 cue=0.00 room=998.70 dur=9.26 -> DETAIL slack=+989.44 words=27
+§NARR_TONE p2#0 F YN rose=5.0st endDelta=+2.9st want=rise OK "And a login letter?"
+§NARR_FIT p3a cue=0.00 room=998.70 dur=8.00 -> DETAIL slack=+990.70 words=23
+§NARR_FIT p3b cue=0.00 room=998.70 dur=8.44 -> DETAIL slack=+990.26 words=25
+§NARR_FIT p4 cue=0.00 room=998.70 dur=10.35 -> DETAIL slack=+988.35 words=30
+§NARR_TONE p4#0 F YN rose=5.0st endDelta=+3.6st want=rise OK "And a cafe flyer?"
+§NARR_FIT p5 cue=0.00 room=998.70 dur=8.93 -> DETAIL slack=+989.77 words=28
+§NARR_FIT close cue=0.00 room=998.70 dur=4.25 -> DETAIL slack=+994.45 words=13
+§NARR_FIT invite cue=0.00 room=998.70 dur=2.20 -> DETAIL slack=+996.50 words=6
+§NARR_FIT prior cue=0.00 room=998.70 dur=7.39 -> DETAIL slack=+991.31 words=28

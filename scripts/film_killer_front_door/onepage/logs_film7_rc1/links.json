@@ -1,0 +1,25 @@
+{
+ "links": [
+  {
+   "id": "pdf",
+   "url": "https://red1oon.github.io/bim-ootb/pdf/",
+   "shown": "red1oon.github.io/bim-ootb/pdf",
+   "http": 200
+  },
+  {
+   "id": "install",
+   "url": "https://github.com/red1oon/bim-ootb/blob/main/pdf/README.md",
+   "shown": "https://github.com/red1oon/bim-ootb/blob/main/pdf/README.md",
+   "http": 200
+  }
+ ],
+ "dropped": [
+  {
+   "id": "guide",
+   "url": "https://red1oon.github.io/BIMCompiler/PdfPageGuide/",
+   "shown": "red1oon.github.io/BIMCompiler/PdfPageGuide/#6-codes-on-the-page-a-concept",
+   "http": 200,
+   "anchor": true
+  }
+ ]
+}
