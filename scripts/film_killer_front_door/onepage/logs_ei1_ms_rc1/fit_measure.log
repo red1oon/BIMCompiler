@@ -1,0 +1,24 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT w1 cue=0.00 room=998.70 dur=18.01 -> DETAIL slack=+980.69 detailDur=18.01 words=37
+§NARR_TONE w1#0 F WH own=-5.9st rose=0st endDelta=-5.9st want=any OK "Bila saya perlu e-Invois?"
+§EDGE_RETRY attempt=1 voice=ms-MY-YasminNeural text="Bagaimana dengan kedai yang jualannya lebih sedikit, sehingga lima juta?"
+§EDGE_RETRY attempt=2 voice=ms-MY-YasminNeural text="Bagaimana dengan kedai yang jualannya lebih sedikit, sehingga lima juta?"
+§EDGE_RETRY attempt=3 voice=ms-MY-YasminNeural text="Bagaimana dengan kedai yang jualannya lebih sedikit, sehingga lima juta?"
+§EDGE_RETRY attempt=4 voice=ms-MY-YasminNeural text="Bagaimana dengan kedai yang jualannya lebih sedikit, sehingga lima juta?"
+§EDGE_CALL voice=ms-MY-YasminNeural rate=+3% chars=72 -> ab91092bb6
+§NARR_FIT w2 cue=0.00 room=998.70 dur=15.45 -> DETAIL slack=+983.25 detailDur=15.45 words=33
+§NARR_TONE w2#0 F WH own=-3.5st rose=0st endDelta=-3.5st want=any OK "Bagaimana dengan kedai yang jualannya lebih sedikit, sehingga lima juta?"
+§NARR_FIT w3 cue=0.00 room=998.70 dur=8.64 -> DETAIL slack=+990.06 detailDur=8.64 words=20
+§NARR_FIT loop cue=0.00 room=998.70 dur=6.32 -> DETAIL slack=+992.38 detailDur=6.32 words=13
+§NARR_TONE loop#0 F WH own=+0.1st rose=0st endDelta=+0.1st want=any OK "Jadi bagaimana saya lakukannya dengan mudah?"
+§NARR_FIT n1 cue=0.00 room=998.70 dur=18.87 -> DETAIL slack=+979.83 detailDur=18.87 words=37
+§NARR_FIT n2 cue=0.00 room=998.70 dur=8.90 -> DETAIL slack=+989.80 detailDur=8.90 words=15
+§NARR_FIT mock cue=0.00 room=998.70 dur=11.70 -> DETAIL slack=+987.00 detailDur=11.70 words=21
+§NARR_TONE mock#0 F YN own=+1.6st rose=0st endDelta=+1.6st want=rise OK "Kemudian?"
+§NARR_FIT n3 cue=0.00 room=998.70 dur=11.43 -> DETAIL slack=+987.27 detailDur=11.43 words=20
+§NARR_FIT n4 cue=0.00 room=998.70 dur=9.15 -> DETAIL slack=+989.55 detailDur=9.15 words=18
+§NARR_FIT close cue=0.00 room=998.70 dur=6.45 -> DETAIL slack=+992.25 detailDur=6.45 words=12
+§NARR_FIT invite cue=0.00 room=998.70 dur=3.52 -> DETAIL slack=+995.18 detailDur=3.52 words=5
+§NARR_FIT vs cue=0.00 room=998.70 dur=10.21 -> DETAIL slack=+988.49 detailDur=10.21 words=22

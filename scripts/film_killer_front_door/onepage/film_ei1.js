@@ -8,16 +8,17 @@
 'use strict';
 module.exports = async function run(C) {
   const { out, L, J, sleep, BASE, OOTB, fs, path, XLSX, newPage, logFrom, waitLog } = C;
+  const MS = process.env.FILM_LANG === 'ms';   // the Malay cut (owner 2026-12-02 "Do Malay version"): the page in Bahasa Malaysia, the ERP in its own machine translation (?lang=ms_MY); the plugin's own words stay English, as in ei0
   const K = require('./erp_kit.js')(C), { erpQ, erpQT, snap, closeWindow, dropFiles, doneRe, winShot, clipTop, clipAround, noteIs, topControlDom } = K;
   const e = out.ei1 = { errors: [] };
   // ---- (1) the "Do I have to?" page, English, three businesses ----
-  const W = await newPage('einvois/index.html?lang=en', { width: 850, height: 1000, deviceScaleFactor: 2 }, 'ei1perlu'); C.pgRef = W;
+  const W = await newPage('einvois/index.html?lang=' + (MS ? 'ms' : 'en'), { width: 850, height: 1000, deviceScaleFactor: 2 }, 'ei1perlu'); C.pgRef = W;
   await W.waitForFunction(() => { const t = document.getElementById('t-title'); return t && t.textContent.length > 0 && document.querySelector('#qs fieldset'); }, { timeout: 60000 }); await sleep(800);
   e.page = await W.evaluate(() => ({ title: document.getElementById('t-title').textContent, lang: document.documentElement.lang, wait: document.getElementById('result').textContent }));
   const labels = await W.evaluate(() => { const o = {}; document.querySelectorAll('#qs input').forEach((i) => { o[i.name + '=' + i.value] = i.parentElement.textContent.trim(); }); return o; });
   const clipOf = (sel, pad) => async () => W.evaluate((s, p) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: 0, y: Math.max(0, r.top + window.scrollY - p), width: 850, height: Math.round(r.height + p * 2) }; }, sel, pad || 8);
   const result = () => W.evaluate(() => { const h = document.querySelector('#result .head'); return { outcome: h ? h.dataset.outcome : null, head: h ? h.textContent : null, items: Array.prototype.map.call(document.querySelectorAll('#result li'), (li) => ({ id: li.dataset.id, text: li.textContent })), gaps: Array.prototype.map.call(document.querySelectorAll('#result [data-gap]'), (g) => g.dataset.gap) }; });
-  await winShot(W, 'w0_page', 'the "Do I have to?" page, live, in English, nothing answered', async () => { const r = await result(); return { ok: !r.outcome && /Answer every question/.test(await W.evaluate(() => document.getElementById('result').textContent)) }; }, clipOf('main', 0));
+  await winShot(W, 'w0_page', 'the "Do I have to?" page, live, in ' + (MS ? 'Bahasa Malaysia' : 'English') + ', nothing answered', async () => { const r = await result(); return { ok: !r.outcome && /Answer every question|Jawab semua soalan/.test(await W.evaluate(() => document.getElementById('result').textContent)) }; }, clipOf('main', 0));
   async function answer(tag, picks, want) {
     const n0 = W.__log.length;
     for (const [k, v] of picks) { await W.click('input[name="' + k + '"][value="' + v + '"]'); await sleep(250); }
@@ -36,7 +37,7 @@ module.exports = async function run(C) {
   // ---- (2) the ERP: start the plugin (System Administrator), then HQ ----
   const RULES = JSON.parse(fs.readFileSync(path.join(OOTB, 'erp/einvoice/my/lhdn_rules.json'), 'utf8')), LAB = JSON.parse(fs.readFileSync(path.join(OOTB, 'erp/einvoice/my/lhdn_portal_labels.json'), 'utf8'));
   const BUNDLE = 'org.kernel.einvoice-my', LEAF_REG = 9547001, LEAF_BATCH = 9547003;
-  const P = await newPage('erp/idempiere.html', { width: 1700, height: 900, deviceScaleFactor: 1920 / 1700 }, 'ei1erp'); C.pgRef = P; await waitLog(P, /^§IDEMPIERE boot db=/, 0, 240000);
+  const P = await newPage('erp/idempiere.html' + (MS ? '?lang=ms_MY' : ''), { width: 1700, height: 900, deviceScaleFactor: 1920 / 1700 }, 'ei1erp'); C.pgRef = P; await waitLog(P, /^§IDEMPIERE boot db=/, 0, 240000);
   await P.waitForFunction(() => document.getElementById('idmp-login').style.display === 'flex', { timeout: 90000 }); await sleep(2500);
   const PQ = erpQ(P), EQT = erpQT(P), state = () => P.evaluate((id) => { const r = window.PluginEngine && window.PluginEngine._reg(); const b = r && r.list().filter((x) => x.id === id)[0]; return b ? b.state : null; }, BUNDLE);
   const pick = (list, nm) => P.evaluate((l, n) => { const x = Array.prototype.filter.call(document.querySelectorAll(l + ' .idmp-login-user'), (y) => { const m = y.querySelector('.nm'); return m && m.textContent.trim() === n; })[0]; if (x) x.click(); return !!x; }, list, nm);
@@ -144,11 +145,11 @@ module.exports = async function run(C) {
   e.mock = { maxDocs: RULES.batchMaxDocs.value, maxMB: RULES.batchMaxMB.value, faq: { template: 23, limits: 25, drafts: 31, export: 20, exportMax: 100, print: 21 } };
   // ---- derived ----
   const d = out.d, yr = (s) => Number((/(\d{4})/.exec(s || '') || [])[1] || 0), itemText = (r, id) => ((r.items || []).filter((x) => x.id === id)[0] || {}).text || '';
-  d.ei1Page = e.page.title === 'Do I have to?' && e.page.lang === 'en';
-  d.ei1Stall = r1.outcome === 'TIDAK_WAJIB' && /do not have to issue e-Invoices/.test(r1.head || '') && /less than RM3,000,000/.test(r1.head || '') && /still receive/.test(itemText(r1, 'note.stillReceive')) && /from time to time/.test(itemText(r1, 'note.reviewed'));
-  d.ei1ExemptMillions = /less than RM3,000,000/.test(r1.head || '') ? 3 : 0;
-  d.ei1Small = r2.outcome === 'WAJIB_RELAKSASI' && /1 January 2026/.test(r2.head || '') && /31 December 2027/.test(itemText(r2, 'relax')); d.ei1SmallYear = yr(r2.head); d.ei1RelaxYear = yr(itemText(r2, 'relax'));
-  d.ei1Bigger = r3.outcome === 'WAJIB' && /1 July 2025/.test(r3.head || '') && /RM10,000/.test(itemText(r3, 'note.perTransaction')); d.ei1BiggerYear = yr(r3.head); d.ei1PerSale = /RM10,000/.test(itemText(r3, 'note.perTransaction')) ? 10000 : 0;
+  d.ei1Page = e.page.title === (MS ? 'Perlu ke saya?' : 'Do I have to?') && e.page.lang === (MS ? 'ms' : 'en');
+  d.ei1Stall = r1.outcome === 'TIDAK_WAJIB' && /RM3,000,000/.test(r1.head || '') && !!itemText(r1, 'note.stillReceive') && !!itemText(r1, 'note.reviewed') && !!itemText(r1, 'note.voluntary');   // the page's own text ids (BM or EN)
+  d.ei1ExemptMillions = /RM3,000,000/.test(r1.head || '') ? 3 : 0;
+  d.ei1Small = r2.outcome === 'WAJIB_RELAKSASI' && /1 (January|Januari) 2026/.test(r2.head || '') && /31 (December|Disember) 2027/.test(itemText(r2, 'relax')); d.ei1SmallYear = yr(r2.head); d.ei1RelaxYear = yr(itemText(r2, 'relax'));
+  d.ei1Bigger = r3.outcome === 'WAJIB' && /1 (July|Julai) 2025/.test(r3.head || '') && /RM10,000/.test(itemText(r3, 'note.perTransaction')); d.ei1BiggerYear = yr(r3.head); d.ei1PerSale = /RM10,000/.test(itemText(r3, 'note.perTransaction')) ? 10000 : 0;
   d.ei1Sales = e.sales.filter((s) => s.st === 'CO' && /^§EINV-FILE /.test(s.filed)).length;
   d.ei1Filed = d.ei1Sales === 3 && /kind=individual/.test(e.sales[0].filed) && e.sales.slice(1).every((s) => /kind=consolidated/.test(s.filed)) && e.reg1.length === 2 && e.reg1.every((r) => r.status === 'PR');
   d.ei1Made = !!e.file && e.file.sheets === 11 && e.file.numbers.length === 2 && e.reg2.every((r) => r.status === 'FI' && r.batchfile === e.file.name) && / files=1 docs=2 /.test(e.batchLine || ''); d.ei1FileDocs = e.file ? e.file.numbers.length : 0;

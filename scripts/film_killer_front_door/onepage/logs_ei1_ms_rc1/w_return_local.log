@@ -1,0 +1,56 @@
+    §DOOR-CLAIM-REG id=lhdn-answer kinds=xlsx,json,xml,pdf owner=org.kernel.einvoice-my
+§EINV-RETURN-R8 states=["STARTING","ACTIVE"] pendingXlsx=true pendingUndeclared=false claimers=[0,["lhdn-answer"],0] woke=["org.kernel.einvoice-my"]
+  §EINV-RETURN-CHECK case=R8 key=wake OK rule="a STARTING bundle declaring triggers.door [xlsx, json, xml, pdf] is pending for a dropped xlsx (not for an undeclared kind, csv), has no claim before; need({ door: "xlsx" }) activates it and its claim "lhdn-answer" answers xlsx and json"
+  §EINV-RETURN-CHECK case=R8 key=stop OK rule="Stop removes the claim (0 claimers left)"
+  §EINV-RETURN-CHECK case=R8 key=generic OK rule="the door's claim block (4017 chars) names no table and no LHDN word (the spec's citation aside): []"
+    §DOOR-CLAIM-REG id=lhdn-answer kinds=xlsx,json,xml,pdf owner=org.kernel.einvoice-my
+§EINV-RETURN-LOAD mutant=none claim=true langs=en,ms
+    §EINV-BATCH org=11 from=2026-11-01 to=2026-11-30 prepared=6 refused=0 heldBack=0 files=1 docs=6 bytes=41216
+§EINV-RETURN-BOOKS setup=true typed=true sales=100001,100002,100003,100004,100005,100006,100007 einv=["100001","100002","100003","100004","100005","CONS-2026-11-11"] filed=true status=["FI","FI","FI","FI","FI","FI"]
+  §EINV-RETURN-CHECK case=R1 key=langs OK rule="lhdn_portal_labels.json = LHDN's en + ms locale files (19 export labels, 4 status words, "View" each) and the main.js literals (the key order, DataEntry, the 4 upload headers, status 5 red)"
+    §EINV-RETURN kind=export lang=en rows=8 changed=6 same=0 unknown=1 received=1 backward=0 skipped=0 claimed=true committed=true
+§EINV-RETURN-R2 answer="recorded" words="LHDN's answer from the portal's Documents export (en): 6 e-invoice(s) updated (2 Valid, 1 Cancelled, 1 UUID / link recorded, 1 Invalid, 1 Rejection requested) · not in your e-invoices: 999999 · received (not yours, not recorded here): SUP-1 (supplier TIN C99000000777 is not yours: a received e-invoice not in your register)" rows=["VA","CA","FI","IV","RJ","VA"]
+  §EINV-RETURN-CHECK case=R2 key=claimed OK rule="the dropped export is CLAIMED (state recorded) and its words name what was done"
+  §EINV-RETURN-CHECK case=R2 key=status OK rule="Valid / Cancelled / Submitted / Invalid / Valid + rejection date / Valid -> VA / CA / FI / IV / RJ / VA"
+  §EINV-RETURN-CHECK case=R2 key=ids OK rule="each row's UUID, the long id from the Validation Link's hyperlink, and the link rebuilt on https://myinvois.hasil.gov.my/ (Submitted keeps FI and records the UUID)"
+  §EINV-RETURN-CHECK case=R2 key=unknown OK rule="a number we do not hold (999999) is named "not in your e-invoices", and another supplier's row (SUP-1, TIN C99000000777) is named "received", neither written"
+  §EINV-RETURN-CHECK case=R3 key=read OK rule="the Malay export (labels "Kod / Nombor e-Invois", "Pautan Awam", words Sah / Dibatalkan / Dihantar / Tidak Sah) reads to the SAME rows as the English one"
+    §EINV-RETURN kind=export lang=ms rows=8 changed=0 same=6 unknown=1 received=1 backward=0 skipped=0 claimed=true committed=false
+  §EINV-RETURN-CHECK case=R3 key=same OK rule="dropped after the English one, it changes nothing: all six "already recorded""
+    §EINV-RETURN kind=export lang=en rows=8 changed=0 same=6 unknown=1 received=1 backward=0 skipped=0 claimed=true committed=false
+  §EINV-RETURN-CHECK case=R7 key=twice OK rule="the same English export again -> changed=0 (§EINV-RETURN rows=8 changed=0 same=6 unknown=1 received=1 backward=0 skipped=0 claimed=true committed=false)"
+    §EINV-RETURN kind=export lang=en rows=1 changed=0 same=0 unknown=0 received=0 backward=1 skipped=0 claimed=true committed=false
+  §EINV-RETURN-CHECK case=R7 key=backward OK rule="an older export saying Submitted for 100001 (already Valid) is refused by name and VA stays"
+    §EINV-RETURN kind=upload lang=- rows=2 changed=1 same=1 unknown=0 received=0 backward=0 skipped=0 claimed=true committed=true
+§EINV-RETURN-R4 words="LHDN's answer from the portal's Upload Result: 1 e-invoice(s) updated (1 Invalid) · already recorded: 100001" e3=["IV","Buyer TIN is invalid; Supplier MSIC is not active"] e1=VA
+  §EINV-RETURN-CHECK case=R4 key=errors OK rule="100003 with two errors -> Invalid with both errors in LHDN Error; 100001 (accepted, no error) unchanged"
+    §EINV-BATCH org=11 from=2026-11-01 to=2026-11-30 prepared=2 refused=0 heldBack=0 files=1 docs=2 bytes=33120
+  §EINV-RETURN-CHECK case=R4 key=refile OK rule=""Make e-Invoice batch file" files the two Invalid ones again (100003, 100004): Filed, LHDN Error cleared (prepared=2 refused=0 heldBack=0 files=1 docs=2 bytes=33120)"
+    §EINV-RETURN kind=document lang=- rows=1 changed=1 same=0 unknown=0 received=0 backward=0 skipped=0 claimed=true committed=true
+§EINV-RETURN-R5 answer="recorded" row=["VA","2026-12-01 13:00:00","2026-12-04 13:00:00"] invoices=27->27
+  §EINV-RETURN-CHECK case=R5 key=valid OK rule="LHDN's Get Document of 100003 (Valid, validated 2026-12-01T05:00:00Z) is CLAIMED -> VA, DateValidated 2026-12-01 13:00:00 (Malaysia time, FAQ Q29), CancelUntil 2026-12-04 13:00:00 (+72 h, G §2.3.6)"
+  §EINV-RETURN-CHECK case=R5 key=no-draft OK rule="no customer invoice was drafted from it (C_Invoice 27 -> 27)"
+    §EINV-RETURN kind=document lang=- rows=1 changed=1 same=0 unknown=0 received=0 backward=0 skipped=0 claimed=true committed=true
+  §EINV-RETURN-CHECK case=R5 key=cancelled OK rule="a later Get Document saying Cancelled -> CA"
+    §EINV-RETURN kind=document lang=- rows=1 changed=0 same=0 unknown=0 received=1 backward=0 skipped=0 claimed=false committed=false
+    §EINV-RETURN kind=document lang=- rows=1 changed=0 same=0 unknown=1 received=0 backward=0 skipped=0 claimed=false committed=false
+  §EINV-RETURN-CHECK case=R6 key=supplier OK rule="a supplier's Get Document answer (seller TIN C99000000777) is NOT claimed (null: the door drafts it as §48.3 does)"
+  §EINV-RETURN-CHECK case=R6 key=unfiled OK rule="a Get Document of our TIN but a number not in our e-invoices is NOT claimed (the door goes on)"
+  §EINV-RETURN-CHECK case=R6 key=plain OK rule="a workbook that is no LHDN file is NOT claimed"
+§EINV-RETURN-R1 verdict=PASS judged=1 failed=0
+§EINV-RETURN-R2 verdict=PASS judged=4 failed=0
+§EINV-RETURN-R3 verdict=PASS judged=2 failed=0
+§EINV-RETURN-R4 verdict=PASS judged=2 failed=0
+§EINV-RETURN-R5 verdict=PASS judged=3 failed=0
+§EINV-RETURN-R6 verdict=PASS judged=3 failed=0
+§EINV-RETURN-R7 verdict=PASS judged=2 failed=0
+§EINV-RETURN-R8 verdict=PASS judged=3 failed=0
+§EINV-RETURN verdict=PASS judged=20 failed=0
+§EINV-RETURN-MUTANT MR1-rejection-ignored target=R2 KILLED child="§EINV-RETURN-R2 verdict=FAIL judged=4 failed=1 mutant=MR1-rejection-ignored"
+§EINV-RETURN-MUTANT MR2-malay-not-read target=R3 KILLED child="§EINV-RETURN-R3 verdict=FAIL judged=2 failed=2 mutant=MR2-malay-not-read"
+§EINV-RETURN-MUTANT MR3-upload-errors-dropped target=R4 KILLED child="§EINV-RETURN-R4 verdict=FAIL judged=2 failed=1 mutant=MR3-upload-errors-dropped"
+§EINV-RETURN-MUTANT MR4-cancel-not-72h target=R5 KILLED child="§EINV-RETURN-R5 verdict=FAIL judged=3 failed=1 mutant=MR4-cancel-not-72h"
+§EINV-RETURN-MUTANT MR5-supplier-claimed target=R6 KILLED child="§EINV-RETURN-R6 verdict=FAIL judged=3 failed=2 mutant=MR5-supplier-claimed"
+§EINV-RETURN-MUTANT MR6-status-backward target=R7 KILLED child="§EINV-RETURN-R7 verdict=FAIL judged=2 failed=1 mutant=MR6-status-backward"
+§EINV-RETURN-MUTANT MR7-door-not-matched target=R8 KILLED child="§EINV-RETURN-R8 verdict=FAIL judged=3 failed=1 mutant=MR7-door-not-matched"
+§EINV-RETURN-MUTANTS killed=7 of=7 verdict=PASS

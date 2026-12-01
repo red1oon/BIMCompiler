@@ -1,0 +1,27 @@
+§GUARD OK   beat=w1 d.ei1Page=true expect=true spoken="tanya halaman"
+§GUARD OK   beat=w1 d.ei1Stall=true expect=true spoken="tidak perlu mengeluarkannya"
+§GUARD OK   beat=w1 d.ei1ExemptMillions=3 expect=3 spoken="tiga juta"
+§GUARD OK   beat=w2 d.ei1Small=true expect=true spoken="satu e-invois gabungan sebulan"
+§GUARD OK   beat=w2 d.ei1SmallYear=2026 expect=2026 spoken="dua ribu dua puluh enam"
+§GUARD OK   beat=w2 d.ei1RelaxYear=2027 expect=2027 spoken="dua ribu dua puluh tujuh"
+§GUARD OK   beat=w3 d.ei1Bigger=true expect=true spoken="firma yang lebih besar"
+§GUARD OK   beat=w3 d.ei1BiggerYear=2025 expect=2025 spoken="dua ribu dua puluh lima"
+§GUARD OK   beat=w3 d.ei1PerSale=10000 expect=10000 spoken="sepuluh ribu ringgit"
+§GUARD OK   beat=n1 d.ei1Filed=true expect=true spoken="dalam simpanan yang sama"
+§GUARD OK   beat=n1 d.ei1Sales=3 expect=3 spoken="jualan"
+§GUARD OK   beat=n2 d.ei1Made=true expect=true spoken="satu tekanan"
+§GUARD OK   beat=n2 d.ei1FileDocs=2 expect=2 spoken="dua e-invois"
+§GUARD OK   beat=n3 d.ei1Answer=true expect=true spoken="jawapan lhdn kembali"
+§GUARD OK   beat=n3 d.ei1Valid=2 expect=2 spoken="kedua-dua"
+§GUARD OK   beat=n4 d.ei1Qr=true expect=true spoken="dibaca kembali ke pautan pengesahan"
+§GUARD OK   beat=n4 d.ei1NoErrors=true expect=true spoken="cetak"
+§GUARD digits in the voice (numbers are spelled in words): none
+§GUARD proof talk or first/novel/unique: none
+§GUARD not-said list for FILM=ei1 allows e-invoice: true
+§GUARD not-said N (a network or security claim, another product, Excel, many users / speed claims / compliance, price or licence detail, a real phone): none
+§GUARD "uploaded" spoken in: none ; measured over the PDF-page sessions: non-GET=0, external=0, page errors=0
+§GUARD network claim only over the PDF-page sessions (non-GET 0, external 0); the ERP pages are not claimed (other-host requests there: 0)
+§GUARD offline claim spoken in: none ; §FILM_OFFLINE reloadOk=undefined openOk=undefined editOk=undefined requestsWhileOffline=undefined failedWhileOffline=undefined serviceWorkerActive=undefined
+§GUARD closing line is the owner's, verbatim: yes
+§GUARD_CONTROL planted number 7777.77 is REJECTED (the guard can fail)
+§GUARD_VERDICT voice PASS facts=18 bad=0

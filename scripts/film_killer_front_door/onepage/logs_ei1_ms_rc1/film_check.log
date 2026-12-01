@@ -1,0 +1,17 @@
+§FILM_OUT file=/home/red1/Videos/Bila_saya_perlu_E-Invois_BAB0_MS_rc1.mp4 duration_s=179.083 resolution=1920x1080 fps=24/1 frames=4298 audio=aac,48000,1,179.003000 silent_picture_s=179.083
+§FILM beat=cover start=0.000 end=4.000 planned_frames=96 measured_frames=95
+§FILM beat=w1 start=4.000 end=26.583 planned_frames=542 measured_frames=542
+§FILM beat=w2 start=26.583 end=45.458 planned_frames=453 measured_frames=453
+§FILM beat=w3 start=45.458 end=57.792 planned_frames=296 measured_frames=296
+§FILM beat=loop start=57.792 end=65.625 planned_frames=188 measured_frames=188
+§FILM beat=n1 start=65.625 end=88.500 planned_frames=549 measured_frames=549
+§FILM beat=n2 start=88.500 end=101.417 planned_frames=310 measured_frames=310
+§FILM beat=mock start=101.417 end=114.625 planned_frames=317 measured_frames=317
+§FILM beat=n3 start=114.625 end=130.333 planned_frames=377 measured_frames=377
+§FILM beat=n4 start=130.333 end=142.125 planned_frames=283 measured_frames=283
+§FILM beat=close start=142.125 end=150.083 planned_frames=191 measured_frames=191
+§FILM beat=invite start=150.083 end=155.083 planned_frames=120 measured_frames=120
+§FILM beat=vs start=155.083 end=170.083 planned_frames=360 measured_frames=360
+§FILM beat=prior start=170.083 end=179.083 planned_frames=216 measured_frames=216
+§FILM total planned_frames=4298 measured=4298
+§FILM_VERDICT PASS beats=14 bad=0

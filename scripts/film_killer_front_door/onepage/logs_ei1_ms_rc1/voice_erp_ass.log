@@ -1,0 +1,4 @@
+§VOICE_ERP_ASS row=n1 subtitle_ERP=1 subtitle_spelled=0 fit=DETAIL ok=true
+§VOICE_ERP_ASS row=n3 subtitle_ERP=1 subtitle_spelled=0 fit=DETAIL ok=true
+§VOICE_ERP_ASS row=close subtitle_ERP=1 subtitle_spelled=0 fit=DETAIL ok=true
+§VOICE_ERP_ASS_VERDICT rows=3 ok=true
