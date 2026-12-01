@@ -1,0 +1,19 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT w1 cue=7.13 room=14.57 dur=13.68 -> DETAIL slack=+0.89 words=37
+§NARR_TONE w1#0 F WH rose=0st endDelta=-3.1st want=fall OK "When do I need e-invoice?"
+§NARR_FIT w2 cue=24.30 room=11.94 dur=11.05 -> DETAIL slack=+0.89 words=32
+§NARR_TONE w2#0 F YN rose=5.0st endDelta=+2.7st want=rise OK "And a shop selling a bit more, up to five million?"
+§NARR_FIT w3 cue=39.47 room=7.98 dur=7.08 -> DETAIL slack=+0.90 words=17
+§NARR_FIT loop cue=48.05 room=4.78 dur=3.88 -> DETAIL slack=+0.90 words=15
+§NARR_TONE loop#0 F WH rose=0st endDelta=-0.6st want=fall OK "So how do I do it easily?"
+§NARR_FIT n1 cue=55.84 room=14.44 dur=13.54 -> DETAIL slack=+0.90 words=41
+§NARR_FIT n2 cue=73.30 room=7.36 dur=6.47 -> DETAIL slack=+0.89 words=17
+§NARR_FIT mock cue=81.26 room=9.52 dur=8.63 -> DETAIL slack=+0.89 words=23
+§NARR_TONE mock#0 F YN rose=5.0st endDelta=+1.9st want=rise OK "And then?"
+§NARR_FIT n3 cue=94.13 room=10.36 dur=9.44 -> DETAIL slack=+0.92 words=22
+§NARR_FIT n4 cue=106.22 room=7.65 dur=6.76 -> DETAIL slack=+0.89 words=19
+§NARR_FIT close cue=114.47 room=5.73 dur=4.82 -> DETAIL slack=+0.91 words=15
+§NARR_FIT invite cue=120.80 room=3.11 dur=2.20 -> DETAIL slack=+0.91 words=6
+§NARR_FIT vs cue=124.51 room=14.40 dur=6.68 -> DETAIL slack=+7.72 words=20

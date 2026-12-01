@@ -143,6 +143,7 @@ const filmEi1 = () => [
     says: [['d.ei1Qr', 'true', 'reads back to the validation link'], ['d.ei1NoErrors', 'true', 'print']] },
   { id: 'close', text: 'M: ERP is now a utility, no longer a luxury. It is granted free.', says: [] },
   { id: 'invite', text: 'M: Still on trial. Testers are welcome.', says: [] },
+  { id: 'vs', hold: 15.0, text: 'M: And here is what each step takes, elsewhere and here. One step is still yours: handing the file to LHDN.', says: [] },
   { id: 'prior', hold: 9.0 }
 ];
 // Malay cut (FILM_LANG=ms, owner 2026-12-01: "Do a Malay version"): the same beats and facts, the voice in Malay (Edge ms-MY, film_narration_fit_edge.py), numbers spelled in Malay from the facts.

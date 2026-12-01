@@ -1,0 +1,82 @@
+§EINV-BATCH-LOAD mutant=none sheets=11 clock=2026-11-25T02:00:00Z
+§EINV-BATCH-SALES setup=true typed=true individual=100001 consolidated=100002,100003,100004,100006,100007 break=100005 lacking=100008 einv={"indE":1000001,"conE":1000002,"lackE":1000003}
+    §EINV-BATCH-FILE name=LHDN-eInvoice-HQ-2026-11-01-2026-11-30-1of1.xlsx docs=1 bytes=32025 sheets=11
+    §EINV-BATCH org=11 from=2026-11-01 to=2026-11-30 prepared=3 refused=1 heldBack=1 files=1 docs=1 bytes=32025
+    §EINV-COST docs=1 files=1 bytes=32025 ms=13
+    §PROC-DOWNLOAD process=- file=LHDN-eInvoice-HQ-2026-11-01-2026-11-30-1of1.xlsx bytes=32025 sha256=568e929e2e605f058ed2a366d14427125fb39820e74a8db7ac4c5f0c43f47dc6
+§EINV-BATCH-RUN nov25 ok=true downloads=1 file=LHDN-eInvoice-HQ-2026-11-01-2026-11-30-1of1.xlsx 32025B summary="Filed 1 e-invoice(s) in LHDN-eInvoice-HQ-2026-11-01-2026-11-30-1of1.xlsx. Upload on the MyInvois Portal (Drafts > Batch Upload) with your own login. · Left out (fill and run again): 100008: The buyer's registration type (BRN, NRIC ...) (Business Partner > Business Partner > LHDN ID Type); The buyer's registration number (Business Partner > Business Partner > LHDN ID No.); The buyer's contact numbe"
+    §EINV-BATCH-FILE name=LHDN-eInvoice-HQ-2026-11-01-2026-11-30-1of1.xlsx docs=1 bytes=31726 sheets=11
+    §EINV-BATCH org=11 from=2026-11-01 to=2026-11-30 prepared=2 refused=1 heldBack=0 files=1 docs=1 bytes=31726
+    §EINV-COST docs=1 files=1 bytes=31726 ms=5
+    §PROC-DOWNLOAD process=- file=LHDN-eInvoice-HQ-2026-11-01-2026-11-30-1of1.xlsx bytes=31726 sha256=f34a1194508c74c51432aff4ab5e48f0c00df30e9af4b3aac3f372024ba83432
+§EINV-BATCH-RUN dec01 ok=true downloads=1 file=LHDN-eInvoice-HQ-2026-11-01-2026-11-30-1of1.xlsx 31726B summary="Filed 1 e-invoice(s) in LHDN-eInvoice-HQ-2026-11-01-2026-11-30-1of1.xlsx. Upload on the MyInvois Portal (Drafts > Batch Upload) with your own login. · Left out (fill and run again): 100008: The buyer's registration type (BRN, NRIC ...) (Business Partner > Business Partner > LHDN ID Type); The buyer's registration number (Business Partner > Business Partner > LHDN ID No.); The buyer's contact numbe"
+    §EINV-BATCH-FILE name=LHDN-eInvoice-HQ-2026-11-01-2026-11-30-1of1.xlsx docs=1 bytes=31211 sheets=11
+    §EINV-BATCH org=11 from=2026-11-01 to=2026-11-30 prepared=2 refused=1 heldBack=0 files=1 docs=1 bytes=31211
+    §EINV-COST docs=1 files=1 bytes=31211 ms=4
+    §PROC-DOWNLOAD process=- file=LHDN-eInvoice-HQ-2026-11-01-2026-11-30-1of1.xlsx bytes=31211 sha256=6c44f166574447f071267ae04b1da681726be3cab5f132c50adca144bda18a9c
+§EINV-BATCH-RUN dec01-late ok=true downloads=1 file=LHDN-eInvoice-HQ-2026-11-01-2026-11-30-1of1.xlsx 31211B summary="Filed 1 e-invoice(s) in LHDN-eInvoice-HQ-2026-11-01-2026-11-30-1of1.xlsx. Upload on the MyInvois Portal (Drafts > Batch Upload) with your own login. · Left out (fill and run again): 100008: The buyer's registration type (BRN, NRIC ...) (Business Partner > Business Partner > LHDN ID Type); The buyer's registration number (Business Partner > Business Partner > LHDN ID No.); The buyer's contact numbe"
+    §EINV-BATCH org=11 from=2026-11-01 to=2026-11-30 prepared=1 refused=1 heldBack=0 files=0 docs=0 bytes=0
+    §EINV-COST docs=0 files=0 bytes=0 ms=3
+§EINV-BATCH-RUN dec01-again ok=true downloads=0 file=- summary="No file made. · Left out (fill and run again): 100008: The buyer's registration type (BRN, NRIC ...) (Business Partner > Business Partner > LHDN ID Type); The buyer's registration number (Business Partner > Business Partner > LHDN ID No.); The buyer's contact number (Business Partner > Location > Phone)"
+  §EINV-BATCH-CHECK case=B1 key=sheets OK rule="the 11 visible sheets in the template's order: Documents,ReferenceNumberCustomsForms,DocumentReferences,DocumentLineItems,LineItemsAddClassifications,LineItemsTaxes,LineItemsDiscounts,LineItemsCharges,DocumentTotalTax,DocumentDiscounts,DocumentCharges"
+  §EINV-BATCH-CHECK case=B1 key=Documents OK rule="Documents: 74 columns, each name / need / length / sample type / format = the template"
+  §EINV-BATCH-CHECK case=B1 key=ReferenceNumberCustomsForms OK rule="ReferenceNumberCustomsForms: 3 columns, each name / need / length / sample type / format = the template"
+  §EINV-BATCH-CHECK case=B1 key=DocumentReferences OK rule="DocumentReferences: 4 columns, each name / need / length / sample type / format = the template"
+  §EINV-BATCH-CHECK case=B1 key=DocumentLineItems OK rule="DocumentLineItems: 12 columns, each name / need / length / sample type / format = the template"
+  §EINV-BATCH-CHECK case=B1 key=LineItemsAddClassifications OK rule="LineItemsAddClassifications: 3 columns, each name / need / length / sample type / format = the template"
+  §EINV-BATCH-CHECK case=B1 key=LineItemsTaxes OK rule="LineItemsTaxes: 9 columns, each name / need / length / sample type / format = the template"
+  §EINV-BATCH-CHECK case=B1 key=LineItemsDiscounts OK rule="LineItemsDiscounts: 5 columns, each name / need / length / sample type / format = the template"
+  §EINV-BATCH-CHECK case=B1 key=LineItemsCharges OK rule="LineItemsCharges: 5 columns, each name / need / length / sample type / format = the template"
+  §EINV-BATCH-CHECK case=B1 key=DocumentTotalTax OK rule="DocumentTotalTax: 5 columns, each name / need / length / sample type / format = the template"
+  §EINV-BATCH-CHECK case=B1 key=DocumentDiscounts OK rule="DocumentDiscounts: 3 columns, each name / need / length / sample type / format = the template"
+  §EINV-BATCH-CHECK case=B1 key=DocumentCharges OK rule="DocumentCharges: 3 columns, each name / need / length / sample type / format = the template"
+  §EINV-BATCH-CHECK case=B1 key=labels OK rule="column A's row labels = the template's ["Mandatory","Length/Type","Comments","Header","Sample only (Do not edit nor delete)"]"
+  §EINV-BATCH-CHECK case=B2 key=sheets OK rule="the written file has the 11 sheets in the template's order and no other"
+  §EINV-BATCH-CHECK case=B2 key=row4 OK rule="row 4 of every sheet = the template's row 4 cell for cell; row 5 holds only A5 "Sample only (Do not edit nor delete)""
+  §EINV-BATCH-CHECK case=B2 key=rows OK rule="data from row 6, no row after the last data row (FAQ Q28): Documents ends at row 6 (1 document), DocumentLineItems at 7 (2 lines)"
+§EINV-BATCH-VALUES individual number=100001 fields=85 diffs=0
+  §EINV-BATCH-CHECK case=B3 key=values OK rule="Joe Block's invoice 100001 read back column by column = the document on every one of 85 fields (Documents 1, DocumentLineItems 2, LineItemsTaxes 2, DocumentTotalTax 2)"
+  §EINV-BATCH-CHECK case=B3 key=rate OK rule="the 8 % tax's rate is the FRACTION 0.08 (shown 8%); the exempt line has NO rate and its exemption text"
+  §EINV-BATCH-CHECK case=B3 key=books OK rule="TotalExcludingTax / TotalIncludingTax = the books by SQL (337.5 / 361.5)"
+§EINV-BATCH-VALUES consolidated number=CONS-2026-11-11 fields=83 diffs=0 lines=["Receipt 100002 - 100004","Receipt 100006 - 100007"]
+  §EINV-BATCH-CHECK case=B4 key=values OK rule="the November consolidated e-invoice read back = the document on every one of 83 fields"
+  §EINV-BATCH-CHECK case=B4 key=chains OK rule="two lines "Receipt 100002 - 100004", "Receipt 100006 - 100007", class 004"
+  §EINV-BATCH-CHECK case=B4 key=buyer OK rule="buyer General Public / EI00000000010 / NA; FrequencyBilling Monthly; BillingPeriod 2026-11-01 .. 2026-11-30"
+  §EINV-BATCH-CHECK case=B5 key=types OK rule="each of 149 cells written has its column's type (LHDN's sample cell: text codes stay text, "01" not 1) and number format"
+  §EINV-BATCH-CHECK case=B5 key=date OK rule="IssuanceDateTime is a DATE cell reading back as the moment the file was made, UTC: 2026-11-25T02:00:00Z (got 2026-11-25T02:00:00Z, serial 46351.0833333333)"
+  §EINV-BATCH-CHECK case=B5 key=no-float OK rule="every one of 40 money cells reads back with at most 2 decimals (no float artefact)"
+  §EINV-BATCH-CHECK case=B5 key=version OK rule="eInvoiceVersion = 1.1 (EINVOICE_MY §13.1 part 3: the batch template's own sample (D...)"
+  §EINV-BATCH-CHECK case=B6 key=count OK rule="101 documents -> 100 + 1 in two files, eInvoiceNumber unique in each, each file under 25 MB (FAQ Q25): [{"n":100,"uniq":100,"bytes":302871},{"n":1,"uniq":1,"bytes":32023}]"
+  §EINV-BATCH-CHECK case=B6 key=too-big OK rule="a document alone over 25 MB is refused by name, the other kept in one file"
+  §EINV-BATCH-CHECK case=B6 key=duplicate OK rule="the same eInvoiceNumber twice -> the second refused by name (unique in the file)"
+§EINV-BATCH-PURE child ok=true modules=["bigdecimal.js"] bytesSame=true bytes=32025
+  §EINV-BATCH-CHECK case=B7 key=bytes OK rule="a bare Node child importing ONLY lhdn_doc + lhdn_batch writes the hand-built facts' file byte-identical to the ERP path (32025 B)"
+  §EINV-BATCH-CHECK case=B7 key=no-erp OK rule="the child loaded no ERP engine and no SheetJS: ["bigdecimal.js"]"
+  §EINV-BATCH-CHECK case=B7 key=imports OK rule="lhdn_batch.mjs imports nothing: []"
+  §EINV-BATCH-CHECK case=B8 key=run1 OK rule="run 1 (clock 2026-11-25T02:00:00Z): ONE file downloaded holding only Joe Block's 100001; Joe Block's e-invoice Filed in it"
+  §EINV-BATCH-CHECK case=B8 key=refused OK rule="the TaxID buyer with no LHDN facts (100008) is NOT in the file, still Prepared, and named with what is missing and where to type it"
+  §EINV-BATCH-CHECK case=B8 key=held OK rule="the November consolidated e-invoice is held back while November is not over (clock 2026-11-25T02:00:00Z), still Prepared, and named"
+  §EINV-BATCH-CHECK case=B8 key=run2 OK rule="run 2 (clock 2026-12-01T03:04:05Z): ONE file holding the November consolidated e-invoice CONS-2026-11-11, now Filed with BatchFile = that file"
+  §EINV-BATCH-CHECK case=B8 key=again OK rule="run 4 (nothing new Prepared but the refused one): no file, no download; the refused one still named"
+  §EINV-BATCH-CHECK case=B8 key=log OK rule="each run printed its §EINV-BATCH line (prepared / refused / heldBack / files / docs / bytes) and §EINV-COST"
+  §EINV-BATCH-CHECK case=B9 key=number OK rule="a November sale completed after November was filed (100009) goes into a NEW consolidated e-invoice numbered CONS-2026-11-11-2 (got CONS-2026-11-11-2)"
+  §EINV-BATCH-CHECK case=B9 key=untouched OK rule="the filed one is untouched (status FI, totals 371 / 400.68)"
+  §EINV-BATCH-CHECK case=B9 key=filed OK rule="run 3 files it alone, in its own file: ["CONS-2026-11-11-2"]"
+§EINV-BATCH-B1 verdict=PASS judged=13 failed=0
+§EINV-BATCH-B2 verdict=PASS judged=3 failed=0
+§EINV-BATCH-B3 verdict=PASS judged=3 failed=0
+§EINV-BATCH-B4 verdict=PASS judged=3 failed=0
+§EINV-BATCH-B5 verdict=PASS judged=4 failed=0
+§EINV-BATCH-B6 verdict=PASS judged=3 failed=0
+§EINV-BATCH-B7 verdict=PASS judged=3 failed=0
+§EINV-BATCH-B8 verdict=PASS judged=6 failed=0
+§EINV-BATCH-B9 verdict=PASS judged=3 failed=0
+§EINV-BATCH verdict=PASS judged=41 failed=0
+§EINV-BATCH-MUTANT MB1-columns-swapped target=B3 KILLED child="§EINV-BATCH-B3 verdict=FAIL judged=3 failed=1 mutant=MB1-columns-swapped"
+§EINV-BATCH-MUTANT MB2-rate-as-percent target=B3 KILLED child="§EINV-BATCH-B3 verdict=FAIL judged=3 failed=2 mutant=MB2-rate-as-percent"
+§EINV-BATCH-MUTANT MB3-date-as-text target=B5 KILLED child="§EINV-BATCH-B5 verdict=FAIL judged=4 failed=1 mutant=MB3-date-as-text"
+§EINV-BATCH-MUTANT MB4-101-in-one-file target=B6 KILLED child="§EINV-BATCH-B6 verdict=FAIL judged=3 failed=1 mutant=MB4-101-in-one-file"
+§EINV-BATCH-MUTANT MB5-import-planted target=B7 KILLED child="§EINV-BATCH-B7 verdict=FAIL judged=3 failed=1 mutant=MB5-import-planted"
+§EINV-BATCH-MUTANT MB6-status-not-set target=B8 KILLED child="§EINV-BATCH-B8 verdict=FAIL judged=6 failed=3 mutant=MB6-status-not-set"
+§EINV-BATCH-MUTANT MB7-late-sale-reuses-number target=B9 KILLED child="§EINV-BATCH-B9 verdict=FAIL judged=3 failed=2 mutant=MB7-late-sale-reuses-number"
+§EINV-BATCH-MUTANTS killed=7 of=7 verdict=PASS

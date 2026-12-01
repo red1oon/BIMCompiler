@@ -1051,6 +1051,7 @@ card, the last card organised (prior art · licence with the owner's contact · 
 | e4 | Print on the buyer's invoice -> the "LHDN e-Invoice" block + QR; the QR decoded IN THE PAGE = the validation link | print it: LHDN's QR is on your own invoice | §PRINT-CONTRIB, the decoded text |
 | close | the owner's line | owner's line | - |
 | invite | "Still on trial. Testers are welcome." + contact | the same | - |
+| vs | (owner 2026-12-02: "Before credentials, a card showing what steps we resolved in ours vs others") a framed table, one row per step - Step · Others (credited: only what §0.4 / §12.2 / the Portal FAQ record; a name not found there is DROPPED) · Ours (as this film showed it), each ours-cell marked RESOLVED or NOT DONE BY US (the upload and any API are not ours) | "here is what each step takes, elsewhere and here; one step is still yours" | the cells' sources, e1.mock |
 | prior | the last card: PRIOR ART · LICENCE (MIT, the owner's contact) · CREDENTIALS (LHDN G 4.8 / S 4.7 / Portal FAQ, the PRs, witness verdicts from the logs) | - | credits.json |
 **Guide (house rule: the film links a guide that covers it):** `docs/ERPUserGuide.md` §16 gains "Do I have to?", "Your own sales: one file a month" (Complete, the batch file, your upload, the answer back,
 the QR) and "Received e-invoices" before the shoot; published only by `scripts/safe_gh_deploy.sh`.
@@ -1069,3 +1070,12 @@ MADE as the portal's own code writes it, INVENTED UUIDs (`FILMEI1UUID...`), name
 **Guide gap closed first:** `docs/ERPUserGuide.md` §16 now covers "Do I have to?", the monthly loop (Complete, the batch file, your own upload, the answer back, the QR), received e-invoices and what is not covered; published by `scripts/safe_gh_deploy.sh`
 (guard PASS, canaries 200; `glassbowl_data.db` copied from the local copy as the policy says).
 **Not checked by a person:** the build judged pictures by numbers (WIN / TOP / T / Z), never by eye; the owner's viewing is the first human look.
+### §18.3 RESULT 2026-12-02 — CH 0 rc3: the "ours vs others" card (`~/Videos/When_do_I_need_E-Invoice_CH0_EN_rc3.mp4`, 148.2 s, 3,557 frames; rc2 kept; NEVER pushed)
+Owner: *"Before credentials, a card showing what steps we resolved in ours vs others."* New beat `vs` (15 s, a short voice line) between the invite and the credentials card. A framed table, seven steps - Know if you must ·
+Make the e-invoice · The portal's batch file · Hand it to LHDN · LHDN's answer back · The QR on your invoice · Received e-invoices - three columns: Step · Others (credited) · Ours (as this film showed it).
+**Others** is built ONLY from what this file already records (§0.4, §12.2) and the Portal FAQ it cites: LHDN's guideline documents and FAQ; the MyInvois Portal form; MyInvois e-POS (free for small firms, issues on the buyer's request, needs internet);
+the packages SQL, AutoCount, QNE, Bukku, Qashier (mostly paid); LHDN's blank batch template (Q23); Qashier's batch Excel; the portal's export of up to 100 documents (Q20); the portal's PDF with the QR for documents sent through the portal, none for
+one sent through an ERP (Q21); QNE pulling received e-invoices. A name not found in this file is DROPPED and logged (`§VS_CARD DROP`; none dropped). No test of anyone's product; no novelty word.
+**Ours** is tagged: 6 RESOLVED (the film showed each) and 1 **NOT DONE BY US - Hand it to LHDN**: the portal login stays the user's own (a mock-up in the film); no direct link to LHDN yet; LHDN's acceptance of our file is not confirmed by a real upload.
+Checks (logs `logs_ei1_rc3/`): GUARD cards 287/0 (voice 18/0), FACTS 17/17, WIN 13/0, TOP 13/0, Z 7 steps 0 no-op, T, K2, FILM 14 beats frames equal to plan, VOICE_ERP + ASR, CREDITS 6/0, LINKS 3/3; the card overflows 0 px;
+`§VS_CARD rows=7 resolved=6 notDoneByUs=1`. The live site equalled main at both ends of the take (bim-ootb `6b7f9152`, unchanged since the rc2 witnesses, which are reused: W-EINV-PERLU 13/0, BATCH 41/0, RETURN 20/0, QR 12/0, SHELL-LIVE 35/0).

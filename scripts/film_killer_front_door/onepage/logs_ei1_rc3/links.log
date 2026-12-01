@@ -1,0 +1,4 @@
+§FILM_LINK id=perlu url=https://red1oon.github.io/bim-ootb/einvois/ http=200 page_covers_the_history_page=true SHOWN
+§FILM_LINK id=erp url=https://red1oon.github.io/bim-ootb/erp/idempiere.html http=200 SHOWN
+§FILM_LINK id=guide url=https://red1oon.github.io/BIMCompiler/ERPUserGuide/ http=200 anchor=16-e-invoice-malaysia-myinvois found=true page_covers_the_history_page=true SHOWN
+§FILM_LINK_VERDICT PASS shown=3 dropped=0

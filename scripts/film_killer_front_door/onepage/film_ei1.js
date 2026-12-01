@@ -141,7 +141,7 @@ module.exports = async function run(C) {
     live: (/§EINVL verdict=(\w+) judged=(\d+) failed=(\d+)/.exec(rd('w_einvshell_live_local.log')) || []).slice(1) };
   L('witnesses: ' + J(e.w));
   // ---- the mock-up card's facts (the portal step, from the MyInvois Portal FAQ, EINVOICE_MY §0.6 / §14.0) ----
-  e.mock = { maxDocs: RULES.batchMaxDocs.value, maxMB: RULES.batchMaxMB.value, faq: { template: 23, limits: 25, drafts: 31, export: 20, exportMax: 100 } };
+  e.mock = { maxDocs: RULES.batchMaxDocs.value, maxMB: RULES.batchMaxMB.value, faq: { template: 23, limits: 25, drafts: 31, export: 20, exportMax: 100, print: 21 } };
   // ---- derived ----
   const d = out.d, yr = (s) => Number((/(\d{4})/.exec(s || '') || [])[1] || 0), itemText = (r, id) => ((r.items || []).filter((x) => x.id === id)[0] || {}).text || '';
   d.ei1Page = e.page.title === 'Do I have to?' && e.page.lang === 'en';
