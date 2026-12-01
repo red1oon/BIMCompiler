@@ -21,6 +21,8 @@ page), with the guard that keeps every other path open · bigger firms "issue fi
 **Next, in order:** **E3b** (the portal's batch Excel, §0.6, rendered from `lhdn_doc.prepare()`'s doc - pure, like the UBL writer, so the PDF page can reuse it too) -> E4 (the answer back; also moves a RECEIVED e-invoice's UUID / link from the drop's note into
 LHDN_EInvoice, §10.1 part 4) -> E5 (QR) -> the micro-business "Complete and file" on the drop page (§9.4; needs a one-time LHDN-facts step, §11.4) -> E8 guide update -> E9 film Part II. One slice per
 session; spec section first.
+**NEW 2026-12-01 (owner, read §12 next): the small-business doorway "e-Invois Mudah" - ERP-less to the user, the same pure core underneath.** §12 is a spec OUTLINE: the next session
+continues its research and writes each slice's spec (D0 + D1 can start now, in parallel with E3b; S1 = the browser-to-LHDN API spike; owner inputs listed in §12.7).
 **Nothing blocked.** Witnesses to re-run first: `erp/tests/witness_einv_shell.js`, `witness_einv_month.js` (EINV_MUTANTS=1), `witness_refresolve_own.js`, `witness_einv_write.js` (EINV_MUTANTS=1), `witness_einv_shell_live.js`.
 **Read first:** §0 (LHDN, cited) · §8 + §9 (the filing design and its result) · §9.4 (the decision's guard) · §10.3 (E2b result) · §11 (E3a: the document model, the plugin fields, LHDN's codes) · §11.5 (prepare() is pure; the books are one adapter).
 
@@ -538,3 +540,66 @@ xmlSame=true jsonSame=true erpGlobals=[] pageErrors=0` (a blank page of this tre
 ws_kernel import -> W10 FAIL 2 of 4). Kept green: W-EINV-MONTH 34/0 + 6/6, W-EINV-SHELL 28/0, sw precache audit 326/326, manifest round-trip 52/53 (C9 local-only, identical on origin/main).
 **For the PDF page's own e-invoice mode (to be specced with the owner, bim-compiler-61):** it needs only `lhdn_doc.mjs` + `lhdn_ubl.mjs` (+ `einv_month.mjs`, `bigdecimal.js`, `lhdn_rules.json`,
 `lhdn_codes.json`), a facts adapter of its own, and the `label`s of a refusal to ask the user inline.
+
+## §12 "e-Invois Mudah" — the door for small businesses, ERP-less to the user (owner direction 2026-12-01; SPEC OUTLINE, research + slice specs continue in the next session)
+Owner, verbatim, in order: *"My intent of PDF drop is to make life easy while editing up to docs with ERP on the back silently lazily ... i am concerned of the small simple non ERP users that has
+to process or issue such."* · *"My vision is to be 'ERP-less' kinda paradox as i am an ERP maker, but i care for the man on the street, not to be charged, or struggle with this new legality."* ·
+*"keeps things loosely coupled but tightly cohesive. I want to keep the killer PDF simplest, non hassle as well as lazily load e-invoice handling ... drop and forget kind of thing that can grow and
+extend as needed."* · *"a minimalist app without charge that can also offer CtxHelp in Bahasa Malaysia when Malaysia locale selected"* · *"I am native. U need not put any caveat."* ·
+*"i agree with a different doorway to this reusing where we can."* · *"How do small businesses really operate? Via their mobile QR code payment system? ... That can be a viral killer."*
+### 12.1 Principles (agreed in discussion 2026-12-01)
+1. **A job-named doorway, not the PDF editor.** A small page of its own (working name **"e-Invois Mudah"**, address e.g. `/einvois`; owner may rename), Bahasa Malaysia first when the Malaysia locale is
+   chosen. The PDF editor STAYS its own simplest product (no e-invoice screens inside it; at most a link "Ada e-invois? Semak di sini"). The PDF engine is reused INSIDE the doorway.
+2. **ERP-less to the user, the same core underneath.** The doorway feeds the PURE core built by E3a-2 (§11.5-§11.6, bim-ootb #3579): `erp/einvoice/my/lhdn_doc.mjs` (prepare(facts)),
+   `lhdn_ubl.mjs`, `einv_month.mjs`, `erp/bigdecimal.js` (import() sets self.BigDecimal), `lhdn_rules.json`, `lhdn_codes.json`, and E3b's batch Excel writer (pure, next). The doorway brings ONLY
+   its own facts adapter (its sources -> the facts object). The Kernel ERP is an optional upgrade ("send to my books"), never the entry. §9.4's guard holds: one record shape, one filing rule.
+3. **Lazy, zero cost when unused**: nothing e-invoice loads until a dropped/shared/scanned file is an e-invoice, the user opens the doorway, or saved "Maklumat LHDN saya" exist (bytes logged).
+4. **Drop and forget**: the page decides from the input what it is and offers ONE next step; a form only for a MISSING fact, asked in plain words (the core's refusal labels, §11.5 part 2).
+5. **Sends nothing** but what the user uploads with their OWN MyInvois login (or, later, submits through LHDN's API with their OWN credentials). Measured, not claimed. MIT, no account, offline.
+6. **Bahasa Malaysia help at each step** (owner is native: no translation caveat), LHDN's own terms (e-Invois, TIN, MSIC), each help text citing its LHDN section. NOT the ERP's ms_MY help pack
+   (parts are English or Indonesian, e.g. "akunting", "debet").
+### 12.2 The market it enters (web scan 2026-12-01; re-verify before any claim)
+LHDN, free: the **MyInvois Portal** (form + batch upload), the **MyInvois app** (Oct 2024, iOS/Android/Huawei), **MyInvois e-POS** (free POS for MSMEs up to RM5m: sales, accounting, stock;
+issues the e-invoice on the buyer's request; needs internet). Private: Xero, QuickBooks, Shopify add-ons (envoice free to 50 docs/month; BizCare from US$15/month), the local packages of §0.4.
+Pain points reported: knowing what applies (KPMG Oct 2026 "knowledge gap"; rules moved: RM3m exemption Aug 2026), getting buyers' correct TIN, rejections from data errors (a vendor's ~1/3 figure,
+UNVERIFIED), portal access and file-size limits at launch, and RETYPING every sale into LHDN's screens.
+**Where ours must win, or not bother:** no retyping (from the user's own invoice / Excel / payment export / a scan); the user's OWN PDF back with LHDN's QR; a PRE-CHECK before upload (the core's
+refusal list in BM) so the common rejections never reach LHDN; "Perlu ke saya?" first; receiving + checking in the same place; offline, data on the device. NOT another POS: where e-POS fits
+the user better, "Perlu ke saya?" says so (honesty is the trust).
+### 12.3 How they take money, and the payment-export route
+DuitNow QR: over 3 million acceptance points; 267,780 new MSME points in 2025; QR transactions doubled to 3 billion in 2025 (PayNet press release 2026-04-23). Also cash, bank transfer, WhatsApp
+orders, marketplaces (Shopee runs its own e-invoicing). **The route:** "drop last month's payment export -> LHDN's monthly consolidated file" (for the RM3-5m group in the relaxation, §0.1).
+**Bounds (said before any build):** (a) NO merchant API found (PayNet's DuitNow reconciliation report is for participants, not merchants): read the EXPORT a bank / e-wallet merchant app gives,
+one small template per provider = DATA; (b) payments are not sales (refunds, personal transfers, deposits; cash absent) -> the user sees and unticks lines, never fully automatic; (c) payments
+carry no tax breakdown (fine for a non-SST seller: tax type "not applicable"; else one more step); (d) **we only READ exports, we never process payments** (a payment service is BNM-licensed
+territory); (e) it serves the RM3-5m group, not the exempt micro majority. **OWNER INPUT NEEDED:** real monthly export files from 1-2 merchant accounts (a bank's DuitNow QR merchant app, TNG).
+### 12.4 The counter scan — LHDN's taxpayer QR, READ FROM LHDN'S OWN SDK PAGE (2026-12-01)
+Buyers generate a taxpayer QR from their MyInvois profile (portal / app); LHDN's app scans it (third-party guides; menu labels vary). The SDK page `sdk.myinvois.hasil.gov.my/einvoicingapi/11-qr-code/`
+states: the QR holds **only a Base64 string of an opaque id** (example `NGUxYmM5MDct...` -> `4e1bc907-25b7-45b1-9620-2d671a6f9cae`); the details come from an **AUTHENTICATED** call
+`GET /api/v1.0/taxpayers/qrcodeinfo/{qrCodeText}` (standard e-Invoice API headers = the caller's OWN client credentials; 60 requests/minute per client ID recommended) returning tin, name, idType,
+idNumber, sst, email, contactNumber, ttx, businessActivityDescriptionBM/EN, msic, addressLine0-2, postalZone, city, state, country, generatedTimestamp; 404 "QR Code Not Found".
+**Consequences:** (1) the counter scan CANNOT be offline from LHDN's QR: it needs the seller's own API credentials (E7) and a browser -> LHDN call - **SPIKE FIRST: does LHDN's API accept calls
+from a web page (CORS)?** If not, the doorway cannot make the call without a relay, and a relay is a middleman (against principle 5) unless it is the user's own. (2) The same API fills "Maklumat LHDN
+saya" from the user's OWN QR (scan once, every seller fact filled: MSIC, BRN, address...). (3) Fallback without API: our own "Kad e-Invois" QR carrying the buyer's details in clear text (offline,
+phone to phone, no server) - NOT official; only if the owner wants it; must never imitate LHDN's QR.
+### 12.5 The page
+"Perlu ke saya?" (three turnover / related-company questions -> LHDN's rule, cited; not tax advice) · **Semak e-Invois** (drop / share a received e-invoice: real? who, how much, the verify link;
+kept) · **Buat e-Invois** from: the counter scan (§12.4) · my payment export (§12.3) · my Excel · my PDF · a quick form (exact; makes a PDF with the data inside) -> the pre-check -> LHDN's file ->
+the user uploads with their own login -> drop LHDN's answer back -> their OWN PDF with LHDN's QR · **Fail bulanan** (only if the user chose monthly) · three lists kept in the browser: **Diterima /
+Untuk difailkan / Sah** (Received / To file / Valid) · "Simpan folder e-Invois saya" (save + restore one file; browser storage can be wiped) · a reminder on opening: "last month's file is due by the 7th".
+### 12.6 Slices (each: its own spec section first, then code + witness; order = owner's priorities as discussed)
+| # | Slice | Needs |
+|---|---|---|
+| D0 | "Perlu ke saya?" + the BM/EN context-help texts of the doorway | §0 only; can start now |
+| D1 | Semak e-Invois: detect + receive + the three lists' Received + lazy loading measured | the existing reader (pdf/door_xml.js, invoice_xml.js, code_scan.js) |
+| D2 | Maklumat LHDN saya + Untuk difailkan + pre-check + LHDN's file | §11.5 core + E3b |
+| D3 | LHDN's answer back + QR on the user's own PDF | E4 + E5 shared parts |
+| D4 | Fail bulanan + reminder + save / restore the folder | D2 |
+| D5 | the quick form (invoice maker) | D2 |
+| D6 | payment export -> monthly file (per-provider templates as data) | D4 + the owner's sample exports |
+| S1 | SPIKE: LHDN API from the browser (CORS) with the user's own credentials; then the counter scan + "scan my own QR" | owner's sandbox credentials (E7) |
+| D7 | "send to my books" (the Kernel ERP, the existing drop) | D2 |
+Witness ideas (each slice names its own): plain PDF editing fetches 0 e-invoice bytes; the doorway with NO ERP produces the ERP path's bytes for the same facts (W10 pattern); 0 requests to any host
+but the site (and LHDN only in S1, with the user's own credentials); the lists survive a reload; save -> restore = the same folder; every BM help text cites its LHDN section.
+### 12.7 Open for the owner
+Name + address of the doorway · real merchant payment exports (§12.3) · sandbox API credentials for S1 · whether a non-LHDN "Kad e-Invois" fallback is wanted (§12.4 (3)) · the PDF editor's link to the doorway.
