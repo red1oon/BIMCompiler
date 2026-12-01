@@ -3,6 +3,13 @@
 # Usage: OOTB=<bim-ootb worktree at origin/main> LOGD=<dir> ./witnesses.sh        (headless, CPU only, DBUS unset, no paid call)
 set -u; OOTB=${OOTB:?set OOTB}; LOGD=${LOGD:?set LOGD}; mkdir -p $LOGD; cd $OOTB
 LIVE=https://red1oon.github.io/bim-ootb/
+if [ "${FILM:-}" = ei1 ]; then   # When do I need E-Invoice? CH 0 (EINVOICE_MY §18): the Do-I-have-to page (node + its page, with its planted faults), the batch file, the answer back, the QR (node, with planted faults), the real ERP page served from this tree (L7-L10)
+  EINV_MUTANTS=1 env -u DBUS_SESSION_BUS_ADDRESS node einvois/tests/witness_einv_perlu.js > $LOGD/w_perlu_local.log 2>&1
+  EINV_MUTANTS=1 node erp/tests/witness_einv_batch.js > $LOGD/w_batch_local.log 2>&1
+  EINV_MUTANTS=1 node erp/tests/witness_einv_return.js > $LOGD/w_return_local.log 2>&1
+  EINV_MUTANTS=1 node erp/tests/witness_einv_qr.js > $LOGD/w_qr_local.log 2>&1
+  env -u DBUS_SESSION_BUS_ADDRESS node erp/tests/witness_einv_shell_live.js > $LOGD/w_einvshell_live_local.log 2>&1
+  echo "§WITNESSES_DONE" > $LOGD/w_done.flag; exit 0; fi
 if [ "${FILM:-}" = ei0 ]; then   # Malaysian E-Invoice Integration CH 0 (EINVOICE_MY §7): the receiving side on the LIVE site; the plugin shell in node (with its mutants) and on the real page served from this tree
   env -u DBUS_SESSION_BUS_ADDRESS MI_BASE=$LIVE node erp/tests/witness_myinvois.js > $LOGD/w_myinvois_live.log 2>&1
   EINV_MUTANTS=1 node erp/tests/witness_einv_shell.js > $LOGD/w_einvshell_local.log 2>&1

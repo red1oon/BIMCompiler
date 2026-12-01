@@ -121,6 +121,30 @@ const filmEi0 = () => [
   { id: 'close', text: 'M: ERP is now a utility, no longer a luxury. It is granted free.', says: [] },
   { id: 'prior', hold: 9.0 }
 ];
+// FILM "When do I need E-Invoice?" CH 0 (FILM=ei1; bim-compiler prompts/EINVOICE_MY.md §18): the "Do I have to?" page answered for three businesses, then the monthly loop in the ERP. Figures in words from
+//   d.ei1* (facts.json). The portal step is a MOCK-UP and the voice says so ("drawn, not filmed"); no "upload" word (the guard ties that word to a measurement of the PDF page only); no compliance word.
+const filmEi1 = () => [
+  { id: 'cover', hold: 4.0 },
+  { id: 'w1', text: 'F: When do I need e-invoice? | M: Ask the page. A stall selling under ' + words(d.ei1ExemptMillions || 0) + ' million ringgit a year does not have to issue. It still receives e-invoices from bigger suppliers, and LHDN reviews this from time to time.',
+    says: [['d.ei1Page', 'true', 'ask the page'], ['d.ei1Stall', 'true', 'does not have to issue'], ['d.ei1ExemptMillions', '3', words(d.ei1ExemptMillions || 0) + ' million']] },
+  { id: 'w2', text: 'F: And a shop selling a bit more, up to five million? | M: Then it must, since January twenty twenty-six. But until the end of twenty twenty-seven, one combined e-invoice a month is enough.',
+    says: [['d.ei1Small', 'true', 'one combined e-invoice a month'], ['d.ei1SmallYear', '2026', 'twenty twenty-six'], ['d.ei1RelaxYear', '2027', 'twenty twenty-seven']] },
+  { id: 'w3', text: 'M: Bigger firms, since July twenty twenty-five. And a sale above ' + words(d.ei1PerSale ? d.ei1PerSale / 1000 : 0) + ' thousand ringgit gets its own e-invoice.',
+    says: [['d.ei1Bigger', 'true', 'bigger firms'], ['d.ei1BiggerYear', '2025', 'twenty twenty-five'], ['d.ei1PerSale', '10000', words(d.ei1PerSale ? d.ei1PerSale / 1000 : 0) + ' thousand']] },
+  { id: 'loop', text: 'F: So how do I do it easily? | M: From your own books, one file a month.', says: [] },
+  { id: 'n1', text: 'M: Sell as usual in the ERP. When you complete a sale, it is filed for LHDN in the same save. The buyer with a tax number gets its own e-invoice. The cash sales go into the month\'s combined one.',
+    says: [['d.ei1Filed', 'true', 'in the same save'], ['d.ei1Sales', '3', 'sale']] },
+  { id: 'n2', text: 'M: After the month ends, one press makes the file the MyInvois portal takes. ' + words(d.ei1FileDocs || 0).replace(/^./, (c) => c.toUpperCase()) + ' e-invoices, one file.',
+    says: [['d.ei1Made', 'true', 'one press'], ['d.ei1FileDocs', '2', words(d.ei1FileDocs || 0) + ' e-invoices']] },
+  { id: 'mock', text: 'F: And then? | M: You hand it to LHDN yourself, on the MyInvois portal, with your own login. This step is drawn here, not filmed.', says: [] },
+  { id: 'n3', text: 'M: Bring LHDN\'s answer back. Drop its file on the ERP window, and both e-invoices are valid, each with LHDN\'s identifier.',
+    says: [['d.ei1Answer', 'true', 'answer back'], ['d.ei1Valid', '2', 'both']] },
+  { id: 'n4', text: 'M: Print the invoice. LHDN\'s QR code is on your own invoice, and it reads back to the validation link.',
+    says: [['d.ei1Qr', 'true', 'reads back to the validation link'], ['d.ei1NoErrors', 'true', 'print']] },
+  { id: 'close', text: 'M: ERP is now a utility, no longer a luxury. It is granted free.', says: [] },
+  { id: 'invite', text: 'M: Still on trial. Testers are welcome.', says: [] },
+  { id: 'prior', hold: 9.0 }
+];
 // Malay cut (FILM_LANG=ms, owner 2026-12-01: "Do a Malay version"): the same beats and facts, the voice in Malay (Edge ms-MY, film_narration_fit_edge.py), numbers spelled in Malay from the facts.
 //   Translated by the build session, not reviewed by a native speaker (said on the last card). "ERP" stays written ERP (the voice spells it, voice.js). LHDN's own word: e-Invois.
 const MS1 = ['kosong', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'lapan', 'sembilan'];
@@ -161,5 +185,5 @@ const filmEi0ms = () => [
   { id: 'invite', text: 'M: Masih dalam percubaan. Penguji dipelawa.', says: [] },
   { id: 'prior', hold: 9.0 }
 ];
-exports.beats = (FILM === '7' ? (process.env.FILM_LANG === 'ms' ? film7ms() : film7()) : FILM === 'ei0' ? (process.env.FILM_LANG === 'ms' ? filmEi0ms() : filmEi0()) : FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
+exports.beats = (FILM === '7' ? (process.env.FILM_LANG === 'ms' ? film7ms() : film7()) : FILM === 'ei1' ? filmEi1() : FILM === 'ei0' ? (process.env.FILM_LANG === 'ms' ? filmEi0ms() : filmEi0()) : FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
 exports.lang = process.env.FILM_LANG === 'ms' ? 'ms' : 'en';
