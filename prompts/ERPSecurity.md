@@ -215,6 +215,21 @@ Low value here (say so, do not spend on it): remote server exploitation, SQL inj
 **Order:** W-SEC-7 first (cheapest, highest-ranked surface, reuses the door registry), then W-SEC-8, W-SEC-9, W-SEC-10; W-SEC-1 (legacy inventory) and W-SEC-6 (planted-flaw benchmark) stay as listed in NEXT.
 **Rules for this lane:** defensive only, on our own repos and sandboxes; no real LHDN or third-party system is called; no paid model call; the hostile corpus is generated, never copied from a real person's file; findings go in this file as dated sections.
 
+## §14 SPEC - W-SEC-7 slice 1: the e-invoice reader fuzzed (2026-12-02, written before code)
+**Finding that changes §13:** there is NO door-claim registry to take a denominator from (searched bim-ootb `common/door` = the CLI verb door, not file drops; `pdf/`, `erp/`: no list of file parsers).
+So the denominator is derived mechanically, and the witness prints how much of it it did NOT cover, so narrowing the target cannot make it green.
+**Slice 1 target:** `pdf/invoice_xml.js` (`parse`, `find`, `decode`, `xmlTree`): it reads a dropped XML / JSON / Get Document answer from a third party; its own XML reader is hand-written (no library).
+**Read-only suspects, stated from reading the code, NOT yet run (each is what the corpus must confirm or clear):** `String.fromCodePoint` on a numeric entity above U+10FFFF (RangeError); recursion in `descs` / `jsonTree`
+on deep nesting (stack overflow); `parse` re-entered through a Get Document answer whose `document` is itself a Get Document answer (unbounded depth).
+**Witness `pdf/tests/witness_sec_door_fuzz.js` (bim-ootb), verdict `§SEC7-VERDICT PASS|FAIL|INCONCLUSIVE judged=N failed=M uncovered=U of T`.**
+Corpus = GENERATED in the witness (never a real person's file): truncated at every tenth byte of a valid sample; wrong encoding labels; numeric entities 0 / surrogate / 0x110000 / 99999999; nesting depth 10, 1e3, 1e5 (XML and JSON);
+Get-Document-in-Get-Document depth 50 / 5000; 5 MB of `<a>` siblings; unclosed quote and unclosed comment / CDATA; control characters in an ID; a billion-laughs-shaped entity DOCTYPE; a `<script>` and `javascript:` value in a text field.
+**Rule per input (the claim):** the call returns an object (`error` set = refused in words, or a parsed invoice) within a 2 s budget and throws nothing; a thrown error or a budget overrun is FAILED. For a parsed result with a hostile
+string, the string must come back as DATA (equal to the input), never evaluated. **Falsifier (mutant, must flip FAIL):** a copy of the reader with `parse` made to write to a global before validating. **Control:** the clean sample must parse
+(a witness that refuses everything proves nothing). **VACUOUS/INCONCLUSIVE:** empty corpus, or the clean control fails to parse.
+**Coverage line (anti scope-blind):** `T` = files under `pdf/` and `erp/` (not tests) containing a text-to-structure sink (`JSON.parse(`, `DOMParser`, `xmlTree(`, `new Uint8Array(` from a dropped file is NOT counted); `U` = those not exercised by this
+witness, listed by name. Slice 1 is expected to print a large `U`; later slices (report_reader, sheet_door, code_scan, the migrate plugins) bring it down. Nothing here calls the network or a model.
+
 ## NEXT (in order)
 0. (2026-12-02, §13) W-SEC-7 door-parser fuzz FIRST: it needs no Postgres and covers the highest-ranked surface; then W-SEC-8 / 9 / 10.
 1. W-SEC-1 inventory script on a real legacy iDempiere DB (needs a Postgres; none was running 2026-11-22).
@@ -225,3 +240,4 @@ Low value here (say so, do not spend on it): remote server exploitation, SQL inj
 ## Changelog
 - 2026-11-22 — created from the ARTEX / ADempiere discussion; §2 surfaces verified in source; SQLite seed measured.
 - 2026-12-02 — §13 added: pentesting our own framework (surface ranked, W-SEC-7..10 specced, nothing built). File committed to master for the first time this day.
+- 2026-12-02 - §14 added: W-SEC-7 slice 1 spec (e-invoice reader fuzz); no door registry exists, denominator derived + uncovered count printed.
