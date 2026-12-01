@@ -230,8 +230,18 @@ string, the string must come back as DATA (equal to the input), never evaluated.
 **Coverage line (anti scope-blind):** `T` = files under `pdf/` and `erp/` (not tests) containing a text-to-structure sink (`JSON.parse(`, `DOMParser`, `xmlTree(`, `new Uint8Array(` from a dropped file is NOT counted); `U` = those not exercised by this
 witness, listed by name. Slice 1 is expected to print a large `U`; later slices (report_reader, sheet_door, code_scan, the migrate plugins) bring it down. Nothing here calls the network or a model.
 
+## §15 RESULT - W-SEC-7 slice 1 (2026-12-02; log read: `§SEC7-*` lines, 47 cases judged, run from bim-ootb branch `sec/w-sec-7-door-fuzz`, `pdf/tests/witness_sec_door_fuzz.js`)
+`§SEC7-VERDICT FAIL judged=47 failed=4 uncovered=82 of 83`. Control (clean CII parses) = true; mutant (writes a global before validating) caught = true, so the witness can say NO. Four REAL defects in `pdf/invoice_xml.js`, each an uncaught throw on a hostile dropped file:
+| Case | Throw | Where (read in source) | Effect |
+|---|---|---|---|
+| `entity-cp-0x110000`, `entity-cp-99999999` | `RangeError: Invalid code point` | `xmlTree` `un()`: `String.fromCodePoint(parseInt(...))` with no range check | one `&#x110000;` in any text or attribute makes the whole read throw instead of refuse in words |
+| `xml-nest-1e5` | `RangeError: Maximum call stack size exceeded` | recursive `descs` / `at` on a 100,000-deep tree (~600 KB file) | uncaught throw |
+| `json-nest-1e5` | same | recursive `jsonTree` (JSON.parse itself survives it) | uncaught throw |
+Cleared (judged ok): numeric entities 0 and a surrogate; entity in an attribute; 1e3 nesting both formats; Get-Document-in-Get-Document at depth 10 and 18 (my first corpus used 50 / 5000 and failed on its OWN generator: JSON escaping doubles per level, so the depth is bounded by file size; corrected, spec §14 numbers superseded); 5 MB of siblings (658 ms); unclosed quote / comment / CDATA; DOCTYPE entity bomb (entities are not expanded: "&c;" stays literal); control and bidi characters in an ID; `<script>` / `javascript:` text returned as DATA; `__proto__` key (no pollution); 19 truncations; three lying encoding labels. No hang, no global written, no prototype pollution.
+**Not fixed in this entry** (production reader; the fix is: range-check the code point, make the two walks iterative or cap depth with a refusal in words; each fix needs its mutant). **Coverage honesty:** 83 files under `pdf/` and `erp/` contain a `JSON.parse`/`xmlTree` sink; this slice exercises 1. Many of the 82 read the app's OWN stored data, not a dropped file; separating "dropped file" from "own data" is the next derivation step, not yet done.
+
 ## NEXT (in order)
-0. (2026-12-02, §13) W-SEC-7 door-parser fuzz FIRST: it needs no Postgres and covers the highest-ranked surface; then W-SEC-8 / 9 / 10.
+0. (2026-12-02, §15) W-SEC-7 slice 1 built, 4 defects found in `pdf/invoice_xml.js` (not fixed). Next: fix them with mutants; slice 2 = `pdf/report_reader.js`, `erp/sheet_door.js`, `pdf/code_scan.js`, migrate plugins; classify the 82 uncovered sinks dropped-file vs own-data; then W-SEC-8 / 9 / 10.
 1. W-SEC-1 inventory script on a real legacy iDempiere DB (needs a Postgres; none was running 2026-11-22).
 2. Owner decisions from §11 (OCI_SETUP.md private/redact; ignore `odoo_export/`).
 3. Spec W-SEC-6 planted-flaw benchmark if the owner wants tool comparison.
@@ -241,3 +251,4 @@ witness, listed by name. Slice 1 is expected to print a large `U`; later slices 
 - 2026-11-22 — created from the ARTEX / ADempiere discussion; §2 surfaces verified in source; SQLite seed measured.
 - 2026-12-02 — §13 added: pentesting our own framework (surface ranked, W-SEC-7..10 specced, nothing built). File committed to master for the first time this day.
 - 2026-12-02 - §14 added: W-SEC-7 slice 1 spec (e-invoice reader fuzz); no door registry exists, denominator derived + uncovered count printed.
+- 2026-12-02 - §15: W-SEC-7 slice 1 result, 4 real defects (code point range, two recursion depths), witness can fail (control + mutant).
