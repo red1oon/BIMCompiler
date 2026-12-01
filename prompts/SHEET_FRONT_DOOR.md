@@ -3742,7 +3742,17 @@ It is a measurement, not a witness: no PASS is claimed; the numbers go in §49.8
 **What it shows:** (1) **No real code was lost.** OLD's 18 = 12 empty phantoms + 6 real codes; NEW shows the same 6 (each 63 printable characters, one file) and none of the 12 phantoms - the §49.1 filter is
 right on real files, not only on the public corpus. (2) **The 6 real codes are a kind no row knows**: "a code this page does not know" + raw text, by design. Whether that kind deserves a row is the owner's
 call (the owner can open the file; its kind is not named here, §17). (3) **Bubbles on real codes:** 6 of 6 opened, each placed ABOVE its code, covering 0 px² of page text; 0 codes without a target.
-(4) **Cost found - OPEN:** the §49.3 smaller retry render ran on 1,834 pages here and found NOTHING; scan time +21 % (sum) and one more file over the 180 s limit (4 vs 3). It earned its place on
+(4) **Cost found - measured and CLOSED in §49.9 (keep as is):** the §49.3 smaller retry render ran on 1,834 pages here and found NOTHING; scan time +21 % (sum) and one more file over the 180 s limit (4 vs 3). It earned its place on
 made letters and SIX's guideline (2 real QR-bills). Next lever, MEASURE first: are SIX pages 42 / 50 vector (paths) or pictures? If vector, retry only pages whose `paths >= PATHS`; if not, cap the retry by page
 count or time. Not changed in this session.
 **Not covered:** the 10 refused files (password / broken - the page refuses them before any scan); the 4 timeouts were not scanned to the end; BarcodeDetector's real behaviour (headless has none).
+
+### 49.9 RESULT (2026-12-02) - the retry render, measured: KEEP it as it is; the limit proposed in §49.8 (4) is REFUTED (owner "Go"; no code changed, so no witness)
+**Spec (measure first, §49.8 (4)):** which pages does the §49.3 retry render rescue, and are they drawn as shapes or as pictures? If shapes, retry only pages with many paths.
+**Measured** (probe in the session scratchpad over SIX's 70-page QR-bill guideline, the page at live `6b7f9152`): 69 pages might carry a code; 10 gave a code on the first look; the retry ran on 61 pages and rescued **2** (pages 42 and 50);
+tiles rescued 0. **Both rescued pages hold exactly ONE PICTURE** (`images=1`; `paths` 274 and 195) - they are picture QR codes, not shapes. Of the 61 retried pages, 41 had no picture (paths only: drawn table lines) and the retry found 0 there;
+20 had a picture and found 2.
+**So:** (1) "retry only pages with many paths" would have LOST both real QR-bills - the opposite of the cost it was meant to cut. (2) The cost is small per page: SIX 35.7 s -> 48.1 s (§49.3) for 61 retries = 0.2 s each; on this machine
+0.12 s each (1,834 retries, +219 s over 154 files); the older scanner's slowest file (164 s) was slower than the new one's (138 s), so the extra 180-s timeout in §49.8 is not shown to be the retry's. The scan runs behind the page, which is already usable.
+(3) The only lever left that would not lose recall is a square-picture test (retry a picture page only if some picture is about square and QR-sized, from the operator list's transform), worth about 0.1 s a page. **Decision: no change** - a recall risk for a saving
+nobody feels. Reopen only if a real file's scan time becomes the complaint; then measure picture shapes on this machine's 154 files before any limit.
