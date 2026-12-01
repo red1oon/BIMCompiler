@@ -1,0 +1,20 @@
+{
+ "p1": 23.37,
+ "p1_speech": 21.87,
+ "p2": 13.52,
+ "p2_speech": 12.02,
+ "p3a": 11.85,
+ "p3a_speech": 10.35,
+ "p3b": 11.17,
+ "p3b_speech": 9.67,
+ "p4": 14.83,
+ "p4_speech": 13.33,
+ "p5": 14.03,
+ "p5_speech": 12.53,
+ "close": 7.7,
+ "close_speech": 6.2,
+ "invite": 5.02,
+ "invite_speech": 3.52,
+ "prior": 10.75,
+ "prior_speech": 9.25
+}

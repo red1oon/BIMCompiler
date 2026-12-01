@@ -10,7 +10,7 @@ const L = (process.env.FILM === 'ei0' ? [
 ] : process.env.FILM === '7' ? [
   { id: 'pdf', url: 'https://red1oon.github.io/bim-ootb/pdf/', shown: 'red1oon.github.io/bim-ootb/pdf' },
   // the guide is linked only if its codes section describes the BUBBLE this film shows (house style: never link a page that does not cover it; a gap is said, not hidden)
-  { id: 'guide', url: 'https://red1oon.github.io/BIMCompiler/PdfPageGuide/', anchor: '6-codes-on-the-page-a-concept', needs: /bubble/i, shown: 'red1oon.github.io/BIMCompiler/PdfPageGuide/#6-codes-on-the-page-a-concept' }
+  { id: 'guide', url: 'https://red1oon.github.io/BIMCompiler/PdfPageGuide/', anchor: 'point-at-any-code-see-where-it-goes-before-anything-opens', needs: /bubble/i, shown: 'red1oon.github.io/BIMCompiler/PdfPageGuide/#point-at-any-code-see-where-it-goes-before-anything-opens' }   // §6 subsection added by bim-compiler #1529
 ] : FILM45 ? [
   { id: 'pdf', url: 'https://red1oon.github.io/bim-ootb/pdf/', shown: 'red1oon.github.io/bim-ootb/pdf' }
 ].concat(process.env.FILM === '4' ? [{ id: 'erp', url: 'https://red1oon.github.io/bim-ootb/erp/idempiere.html', shown: 'red1oon.github.io/bim-ootb/erp/idempiere.html' }] : []) : FILM3 ? [

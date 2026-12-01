@@ -128,6 +128,24 @@ const kata = (n) => { n = Math.round(n); if (n < 10) return MS1[n]; if (n === 10
   if (n < 100) return MS1[Math.floor(n / 10)] + ' puluh' + (n % 10 ? ' ' + MS1[n % 10] : ''); if (n < 1000) return (n < 200 ? 'seratus' : MS1[Math.floor(n / 100)] + ' ratus') + (n % 100 ? ' ' + kata(n % 100) : '');
   return (n < 2000 ? 'seribu' : kata(Math.floor(n / 1000)) + ' ribu') + (n % 1000 ? ' ' + kata(n % 1000) : ''); };
 exports.kata = kata;
+// FILM 7 MALAY cut (FILM=7 FILM_LANG=ms, owner 2026-12-01): the same beats and facts, the voice and every word of ours in Malay (Edge ms-MY Yasmin / Osman, film_narration_fit_edge.py), numbers spelled in Malay (kata) from the facts.
+//   The product page stays English (it has no Malay UI): the strip quotes its words as written. No verdict word (selamat, tidak selamat, penipuan dikesan, disekat, dikesan): guard.js FILM 7 list. The close is the owner's line, translated faithfully.
+const CLOSE7MS = 'M: Kami melindungi anda bukan sekadar dengan kod sumber terbuka, tetapi juga dengan imbasan anti penipuan.';
+exports.CLOSE7MS = CLOSE7MS;
+const film7ms = () => [
+  { id: 'cover', hold: 4.0 },
+  { id: 'p1', text: 'F: Surat ini berkata, imbas untuk membayar caj penghantaran semula. | M: Halakan penunjuk pada kod. Sebelum apa-apa dibuka, halaman menunjukkan alamat penuhnya. Ia http biasa, ia menuju terus ke satu nombor, dan nama di hadapan tanda a-keong bukan destinasinya. Menunjuk tidak membuka apa-apa.',
+    says: [['d.f7P1', 'true', 'alamat penuhnya'], ['d.f7NoRequests', 'true', 'menunjuk tidak membuka apa-apa'], ['d.f7Requests', '0', 'tidak membuka']] },
+  { id: 'p2', text: 'F: Dan surat log masuk? | M: Alamat ini ditulis dengan huruf abjad lain. Halaman menunjukkan bagaimana ia dibaca, dan berkata huruf sebegini boleh kelihatan seperti huruf biasa.', says: [['d.f7P2', 'true', 'abjad lain']] },
+  { id: 'p3a', text: 'M: Invois dengan kod pembayaran. Halaman membaca siapa yang dibayar, bandarnya, dan jumlahnya: ' + kata(d.f7Ringgit || 0) + ' ringgit. Digit semakannya sepadan.', says: [['d.f7P3', 'true', 'digit semakannya sepadan'], ['d.f7Ringgit', '10', kata(10) + ' ringgit']] },
+  { id: 'p3b', text: 'M: Kod yang sama, jumlahnya ditukar kepada ' + kata(d.f7RinggitChanged || 0) + '. Digit semakan tidak lagi sepadan, dan halaman berkata kod itu rosak atau telah diubah.', says: [['d.f7P3b', 'true', 'tidak lagi sepadan'], ['d.f7RinggitChanged', '90', kata(90)]] },
+  { id: 'p4', text: 'F: Dan risalah kafe? | M: Kod Wi-Fi. Halaman menunjukkan nama rangkaian, dan menyembunyikan kata laluan sehingga anda memintanya. Nama rangkaian tidak memberitahu siapa yang mengendalikannya.', says: [['d.f7P4', 'true', 'menyembunyikan kata laluan']] },
+  { id: 'p5', text: 'M: Kod yang tidak dikenali halaman ditunjukkan sebagai teks biasa, seperti yang tertulis. Yang ini berkata, reply yes untuk menuntut hadiah. Tiada apa yang dibuka daripadanya.', says: [['d.f7P5', 'true', 'tidak dikenali'], ['d.f7NoRequests', 'true', 'tiada apa yang dibuka']] },
+  { id: 'close', text: CLOSE7MS, says: [] },
+  { id: 'invite', text: 'M: Masih dalam percubaan. Penguji dipelawa.', says: [] },
+  { id: 'prior', hold: 12.0, text: 'M: Ia menunjukkan isi sesuatu kod. Ia tidak menilai kod itu, tidak menyemak penerima bayaran dengan bank, dan tidak menangkap setiap umpan.', says: [['d.f7Witness', 'true', 'isi sesuatu kod']] }
+];
+
 const filmEi0ms = () => [
   { id: 'cover', hold: 4.0 },
   { id: 'r0', text: 'F: Siapa yang perlu mengeluarkan e-Invois? | M: Menurut garis panduan LHDN sendiri, perniagaan di bawah ' + kata(d.ei0ExemptMillions || 0) + ' juta ringgit setahun tidak perlu. Sehingga ' + kata(d.ei0MustToM || 0) + ' juta, wajib sejak Januari ' + kata(d.ei0SinceYear || 0) + '. Dan sehingga akhir ' + kata(d.ei0RelaxYear || 0) + ', satu e-Invois gabungan sebulan sudah memadai, dalam tempoh ' + kata(d.ei0MonthlyDays || 0) + ' hari.',
@@ -143,5 +161,5 @@ const filmEi0ms = () => [
   { id: 'invite', text: 'M: Masih dalam percubaan. Penguji dipelawa.', says: [] },
   { id: 'prior', hold: 9.0 }
 ];
-exports.beats = (FILM === '7' ? film7() : FILM === 'ei0' ? (process.env.FILM_LANG === 'ms' ? filmEi0ms() : filmEi0()) : FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
+exports.beats = (FILM === '7' ? (process.env.FILM_LANG === 'ms' ? film7ms() : film7()) : FILM === 'ei0' ? (process.env.FILM_LANG === 'ms' ? filmEi0ms() : filmEi0()) : FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
 exports.lang = process.env.FILM_LANG === 'ms' ? 'ms' : 'en';

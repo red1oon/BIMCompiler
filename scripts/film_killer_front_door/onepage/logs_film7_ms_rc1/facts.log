@@ -1,0 +1,165 @@
+§FACTS LIVE_EQ_MAIN start (erp overlay files are minified on the site: markers {"erp":"not used by this film"}) ootb=bcfee827 files=5 differ=[] at=2026-12-01T08:06:22.636Z equal
+§FACTS made: [["p1","delivery_notice.pdf",4332,"http://redelivery.example@192.0.2.10/pay-fee"],["p2","account_notice.pdf",3722,"https://xn--mybnk-6ve.example/login"],["p3a","invoice_pay.pdf",5588,"00020201021126410014A000000615000101065016640209123456789520499995303458540510.005802MY5909QRCSDNBHD6005BANGI6304343F"],["p3b","invoice_pay_copy.pdf",5617,"00020201021126410014A000000615000101065016640209123456789520499995303458540590.005802MY5909QRCSDNBHD6005BANGI6304343F"],["p4","cafe_wifi.pdf",3587,"WIFI:T:WPA;S:Cafe Guest;P:s3cret-pass-9;;"],["p5","prize_notice.pdf",4089,"SMSTO:+15555550100:Reply YES to claim your prize"]]
+  PG[pdf7] §PDFED-BOOT pdfjs=3.11.174 reader=function sheetjs=0.18.5 writer=function history=function inFile=function chunks=function
+  PG[pdf7] §README-WARM via=network bytes=13336
+  PG[pdf7] §PDFED-OFFLINE ready=true
+§FACTS shot b1_empty the PDF page, empty, before a file is opened clip=0,0,1500,419
+  PG[pdf7] §PDFED-LAYOUT pages=1 observedAgainst=pages-panel
+  PG[pdf7] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=1 releases=0 heapMB=4
+  PG[pdf7] §PDFED-FIRST page=1 drawn=true ms=222 pages=1 canvasesAlive=1
+  PG[pdf7] §PDFHIST-OPEN state=none entries=0 continued=false
+  PG[pdf7] §PDFHIST-STATE entries=0 verified=nothing-to-verify carried=none restarted=false text="No history yet. Your first change, or Show grid, starts one; it is kept inside the PDF and the .xlsx you download."
+  PG[pdf7] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=7 lines=7 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=1 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf7] §EDSHEET-LAYER page=1 runs=7 writableRuns=7 lockedRuns=0 cells=0 cellTargets=0 runTargets=7 locked=1 images=1 reasons={"image":1} file=writable forms=1 table=INCONCLUSIVE redBoxes=0 ms=11 heapMB=5
+  PG[pdf7] §PDFED-OPEN ok=true file="delivery_notice.pdf" bytes=4332 pages=1 chars=218 outline=0 ms=239
+  PG[pdf7] §PDFPW-OPEN protected=false passwordGiven=false file="delivery_notice.pdf"
+  PG[pdf7] §PDFCODES-TILES page=1 tile=900px tiles=18 foundInTiles=0 rejected=0 rejectedWholePage=0
+  PG[pdf7] §PDFCODES-BOX page=1 via=jsQR box={"x":0.68842,"y":0.09684,"w":0.20311,"h":0.14354}
+  PG[pdf7] §PDFCODES-PAGE page=1 images=1 paths=0 size=1800x2547 found=1 via=jsQR
+  PG[pdf7] §PDFCODES pages=1 mightCarry=1 drawn=1 found=1 decoder=jsQR fallbackLoads=1 ms=1375 heapMB=28
+  PG[pdf7] §PDFCODES-READ file="delivery_notice.pdf" codes=1 p1:url
+  PG[pdf7] §PDFCODES-SHOW page=1 box={"x":0.68842,"y":0.09684,"w":0.20311,"h":0.14354} format=url ok=true via=jsQR printedTotal=null agree=0 disagree=0 notes=0 facts={"address":"http://redelivery.example@192.0.2.10/pay-fee","host":"192.0.2.10","scheme":"http","notes":["It is http, not https: what you send to it travels unencrypted.","Its host is a bare IP number (192.0.2.10), not a name.","It carries a user name before \"@\" (\"redelivery.example\"); the site it really goes to is 192.0.2.10."]} words="Web address · address http://redelivery.example@192.0.2.10/pay-fee · goes to 192.0.2.10"
+  PG[pdf7] §CODE-TARGETS placed=1 codes=1 noBox=0
+§FACTS p1 opened: §PDFCODES-READ file="delivery_notice.pdf" codes=1 p1:url | targets ["url"] | §PDFCODES-SHOW page=1 box={"x":0.68842,"y":0.09684,"w":0.20311,"h":0.14354} format=url ok=true via=jsQR printedTotal=null agree=0 disagree=0 notes=0 facts={"address":"http://redelivery.example@192.0.2.10/pay-fee","host":"192.0.2.10","scheme":"http","notes":["It is http, not https: what you send to i
+§FACTS §FILM_TOP still=s1_page cutThrough=0 ok=true textRunsAbove=0 textRunsBelow=0
+§FACTS §FILM_INK still=s1_page page=1 drawn=true ink=0.02138 ref=0.02138 picture_ink=0.10198 picture_ref=0.10198 ok=true waitedMs=850
+§FACTS shot s1_page the page made for this film: Delivery notice clip=310,148,1120,313
+§FACTS §FILM_TOP_CONTROL canvas: a deliberately mis-cropped still (top edge through the middle of the title) measures cutThrough=1 (must be above 0) textRunsAbove=23 textRunsBelow=22
+  PG[pdf7] §CODE-BUBBLE i=0 page=1 format=url pinned=false rows=2 notes=3 links=1 words="Web address · address http://redelivery.example@192.0.2.10/pay-fee · goes to 192.0.2.10"
+§FACTS §FILM_TOP still=s1_bubble cutThrough=0 ok=true textRunsAbove=0 textRunsBelow=0
+§FACTS §FILM_INK still=s1_bubble page=1 drawn=true ink=0.02138 ref=0.02138 picture_ink=0.08275 picture_ref=0.10198 ok=true waitedMs=574
+§FACTS shot s1_bubble the pointer rests on the code: the bubble says Web address · page 1 clip=310,148,1190,354
+§FACTS §FILM7_POINT beat=p1 format=url requestsWhilePointing=0 tabs=0 urlSame=true wordsEqualDecode=true notes=["It is http, not https: what you send to it travels unencrypted.","Its host is a bare IP number (192.0.2.10), not a name.","It carries a user name before \"@\" (\"redelivery.example\"); the site it really goes to is 192.0.2.10."] links=[{"href":"http://redelivery.example@192.0.2.10/pay-fee","text":"Open 192.0.2.10 ↗","target":"_blank","rel":"noopener noreferrer"}]
+  PG[pdf7] §CODE-BUBBLE-CLOSE i=0 why=left
+  PG[pdf7] §PDFED-LAYOUT pages=1 observedAgainst=pages-panel
+  PG[pdf7] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=2 releases=0 heapMB=5
+  PG[pdf7] §PDFED-FIRST page=1 drawn=true ms=196 pages=1 canvasesAlive=1
+  PG[pdf7] §PDFHIST-OPEN state=none entries=0 continued=false
+  PG[pdf7] §PDFHIST-STATE entries=0 verified=nothing-to-verify carried=none restarted=false text="No history yet. Your first change, or Show grid, starts one; it is kept inside the PDF and the .xlsx you download."
+  PG[pdf7] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=5 lines=5 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf7] §EDSHEET-LAYER page=1 runs=5 writableRuns=5 lockedRuns=0 cells=0 cellTargets=0 runTargets=5 locked=1 images=1 reasons={"image":1} file=writable forms=1 table=INCONCLUSIVE redBoxes=0 ms=7 heapMB=5
+  PG[pdf7] §PDFED-OPEN ok=true file="account_notice.pdf" bytes=3722 pages=1 chars=196 outline=0 ms=210
+  PG[pdf7] §PDFPW-OPEN protected=false passwordGiven=false file="account_notice.pdf"
+  PG[pdf7] §PDFCODES-TILES page=1 tile=900px tiles=18 foundInTiles=0 rejected=0 rejectedWholePage=0
+  PG[pdf7] §PDFCODES-BOX page=1 via=jsQR box={"x":0.6911,"y":0.09874,"w":0.19776,"h":0.13976}
+  PG[pdf7] §PDFCODES-PAGE page=1 images=1 paths=0 size=1800x2547 found=1 via=jsQR
+  PG[pdf7] §PDFCODES pages=1 mightCarry=1 drawn=1 found=1 decoder=jsQR fallbackLoads=1 ms=1199 heapMB=29
+  PG[pdf7] §PDFCODES-READ file="account_notice.pdf" codes=1 p1:url
+  PG[pdf7] §PDFCODES-SHOW page=1 box={"x":0.6911,"y":0.09874,"w":0.19776,"h":0.13976} format=url ok=true via=jsQR printedTotal=null agree=0 disagree=0 notes=0 facts={"address":"https://xn--mybnk-6ve.example/login","host":"xn--mybnk-6ve.example","scheme":"https","hostReads":"mybаnk.example","notes":["Its host is written in punycode (xn--mybnk-6ve.example); on screen it reads \"mybаnk.example\" - letters from another alphabet can look like familiar ones."]} words="Web address · address https://xn--mybnk-6ve.example/login · goes to xn--mybnk-6ve.example (reads "mybаnk.example")"
+  PG[pdf7] §CODE-TARGETS placed=1 codes=1 noBox=0
+§FACTS p2 opened: §PDFCODES-READ file="account_notice.pdf" codes=1 p1:url | targets ["url"] | §PDFCODES-SHOW page=1 box={"x":0.6911,"y":0.09874,"w":0.19776,"h":0.13976} format=url ok=true via=jsQR printedTotal=null agree=0 disagree=0 notes=0 facts={"address":"https://xn--mybnk-6ve.example/login","host":"xn--mybnk-6ve.example","scheme":"https","hostReads":"mybаnk.example","notes":["Its host i
+§FACTS §FILM_TOP still=s2_page cutThrough=0 ok=true textRunsAbove=0 textRunsBelow=0
+§FACTS §FILM_INK still=s2_page page=1 drawn=true ink=0.0202 ref=0.0202 picture_ink=0.0962 picture_ref=0.0962 ok=true waitedMs=857
+§FACTS shot s2_page the page made for this film: Account notice clip=310,148,1120,313
+  PG[pdf7] §CODE-BUBBLE i=0 page=1 format=url pinned=false rows=2 notes=1 links=1 words="Web address · address https://xn--mybnk-6ve.example/login · goes to xn--mybnk-6ve.example (reads "mybаnk.example")"
+§FACTS §FILM_TOP still=s2_bubble cutThrough=0 ok=true textRunsAbove=0 textRunsBelow=0
+§FACTS §FILM_INK still=s2_bubble page=1 drawn=true ink=0.0202 ref=0.0202 picture_ink=0.08334 picture_ref=0.0962 ok=true waitedMs=579
+§FACTS shot s2_bubble the pointer rests on the code: the bubble says Web address · page 1 clip=310,148,1190,332
+§FACTS §FILM7_POINT beat=p2 format=url requestsWhilePointing=0 tabs=0 urlSame=true wordsEqualDecode=true notes=["Its host is written in punycode (xn--mybnk-6ve.example); on screen it reads \"mybаnk.example\" - letters from another alphabet can look like familiar ones."] links=[{"href":"https://xn--mybnk-6ve.example/login","text":"Open xn--mybnk-6ve.example ↗","target":"_blank","rel":"noopener noreferrer"}]
+  PG[pdf7] §CODE-BUBBLE-CLOSE i=0 why=left
+  PG[pdf7] §PDFED-LAYOUT pages=1 observedAgainst=pages-panel
+  PG[pdf7] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=3 releases=0 heapMB=5
+  PG[pdf7] §PDFED-FIRST page=1 drawn=true ms=197 pages=1 canvasesAlive=1
+  PG[pdf7] §PDFHIST-OPEN state=none entries=0 continued=false
+  PG[pdf7] §PDFHIST-STATE entries=0 verified=nothing-to-verify carried=none restarted=false text="No history yet. Your first change, or Show grid, starts one; it is kept inside the PDF and the .xlsx you download."
+  PG[pdf7] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=5 lines=5 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf7] §EDSHEET-LAYER page=1 runs=5 writableRuns=5 lockedRuns=0 cells=0 cellTargets=0 runTargets=5 locked=1 images=1 reasons={"image":1} file=writable forms=1 table=INCONCLUSIVE redBoxes=0 ms=6 heapMB=5
+  PG[pdf7] §PDFED-OPEN ok=true file="invoice_pay.pdf" bytes=5588 pages=1 chars=132 outline=0 ms=208
+  PG[pdf7] §PDFPW-OPEN protected=false passwordGiven=false file="invoice_pay.pdf"
+  PG[pdf7] §PDFCODES-TILES page=1 tile=900px tiles=18 foundInTiles=0 rejected=0 rejectedWholePage=0
+  PG[pdf7] §PDFCODES-BOX page=1 via=jsQR box={"x":0.68291,"y":0.09309,"w":0.21454,"h":0.15122}
+  PG[pdf7] §PDFCODES-PAGE page=1 images=1 paths=0 size=1800x2547 found=1 via=jsQR
+  PG[pdf7] §PDFCODES pages=1 mightCarry=1 drawn=1 found=1 decoder=jsQR fallbackLoads=1 ms=1170 heapMB=30
+  PG[pdf7] §PDFCODES-READ file="invoice_pay.pdf" codes=1 p1:emvco
+  PG[pdf7] §PDFCODES-SHOW page=1 box={"x":0.68291,"y":0.09309,"w":0.21454,"h":0.15122} format=emvco ok=true via=jsQR printedTotal=10.00 agree=0 disagree=0 notes=0 facts={"accounts":[{"template":"26","fields":[["acquirer","501664"],["QR id","123456789"]],"scheme":"A0000006150001","name":"DuitNow (PayNet, Malaysia)"}],"initiation":"static (the payer types the amount, or it is printed)","mcc":"9999","ccy":"MYR","amount":"10.00","country":"MY","merchantName":"QRCSDNBHD","city":"BANGI","crc":"343F","crcOk":true} words="Payment code (EMVCo merchant QR, e.g. DuitNow) · pay to QRCSDNBHD · city BANGI · country MY
+  PG[pdf7] §CODE-TARGETS placed=1 codes=1 noBox=0
+§FACTS p3a opened: §PDFCODES-READ file="invoice_pay.pdf" codes=1 p1:emvco | targets ["emvco"] | §PDFCODES-SHOW page=1 box={"x":0.68291,"y":0.09309,"w":0.21454,"h":0.15122} format=emvco ok=true via=jsQR printedTotal=10.00 agree=0 disagree=0 notes=0 facts={"accounts":[{"template":"26","fields":[["acquirer","501664"],["QR id","123456789"]],"scheme":"A0000006150001","name":"DuitNow (PayNet, Malays
+§FACTS §FILM_TOP still=s3a_page cutThrough=0 ok=true textRunsAbove=0 textRunsBelow=0
+§FACTS §FILM_INK still=s3a_page page=1 drawn=true ink=0.0195 ref=0.0195 picture_ink=0.09319 picture_ref=0.09319 ok=true waitedMs=859
+§FACTS shot s3a_page the page made for this film: Invoice clip=310,148,1120,313
+  PG[pdf7] §CODE-BUBBLE i=0 page=1 format=emvco pinned=false rows=7 notes=0 links=0 words="Payment code (EMVCo merchant QR, e.g. DuitNow) · pay to QRCSDNBHD · city BANGI · country MY · amount MYR 10.00 · account DuitNow (PayNet, Malaysia): acquirer 501664, QR id 123456789 · kind static (the payer types the amount, or it is printed) · check digits match its content"
+§FACTS §FILM_TOP still=s3a_bubble cutThrough=0 ok=true textRunsAbove=0 textRunsBelow=0
+§FACTS §FILM_INK still=s3a_bubble page=1 drawn=true ink=0.0195 ref=0.0195 picture_ink=0.07289 picture_ref=0.09319 ok=true waitedMs=579
+§FACTS shot s3a_bubble the pointer rests on the code: the bubble says Payment code (EMVCo merchant QR, e.g. DuitNow) · page 1 clip=310,148,1190,434
+§FACTS §FILM7_POINT beat=p3a format=emvco requestsWhilePointing=0 tabs=0 urlSame=true wordsEqualDecode=true notes=[] links=[]
+  PG[pdf7] §CODE-BUBBLE-CLOSE i=0 why=left
+  PG[pdf7] §PDFED-LAYOUT pages=1 observedAgainst=pages-panel
+  PG[pdf7] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=4 releases=0 heapMB=110
+  PG[pdf7] §PDFED-FIRST page=1 drawn=true ms=187 pages=1 canvasesAlive=1
+  PG[pdf7] §PDFHIST-OPEN state=none entries=0 continued=false
+  PG[pdf7] §PDFHIST-STATE entries=0 verified=nothing-to-verify carried=none restarted=false text="No history yet. Your first change, or Show grid, starts one; it is kept inside the PDF and the .xlsx you download."
+  PG[pdf7] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=5 lines=5 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf7] §EDSHEET-LAYER page=1 runs=5 writableRuns=5 lockedRuns=0 cells=0 cellTargets=0 runTargets=5 locked=1 images=1 reasons={"image":1} file=writable forms=1 table=INCONCLUSIVE redBoxes=0 ms=10 heapMB=5
+  PG[pdf7] §PDFED-OPEN ok=true file="invoice_pay_copy.pdf" bytes=5617 pages=1 chars=132 outline=0 ms=201
+  PG[pdf7] §PDFPW-OPEN protected=false passwordGiven=false file="invoice_pay_copy.pdf"
+  PG[pdf7] §PDFCODES-TILES page=1 tile=900px tiles=18 foundInTiles=0 rejected=0 rejectedWholePage=0
+  PG[pdf7] §PDFCODES-BOX page=1 via=jsQR box={"x":0.68291,"y":0.09309,"w":0.21454,"h":0.15122}
+  PG[pdf7] §PDFCODES-PAGE page=1 images=1 paths=0 size=1800x2547 found=1 via=jsQR
+  PG[pdf7] §PDFCODES pages=1 mightCarry=1 drawn=1 found=1 decoder=jsQR fallbackLoads=1 ms=1137 heapMB=30
+  PG[pdf7] §PDFCODES-READ file="invoice_pay_copy.pdf" codes=1 p1:emvco
+  PG[pdf7] §PDFCODES-SHOW page=1 box={"x":0.68291,"y":0.09309,"w":0.21454,"h":0.15122} format=emvco ok=true via=jsQR printedTotal=10.00 agree=0 disagree=0 notes=0 facts={"accounts":[{"template":"26","fields":[["acquirer","501664"],["QR id","123456789"]],"scheme":"A0000006150001","name":"DuitNow (PayNet, Malaysia)"}],"initiation":"static (the payer types the amount, or it is printed)","mcc":"9999","ccy":"MYR","amount":"90.00","country":"MY","merchantName":"QRCSDNBHD","city":"BANGI","crc":"343F","crcOk":false} words="Payment code (EMVCo merchant QR, e.g. DuitNow) · pay to QRCSDNBHD · city BANGI · country M
+  PG[pdf7] §CODE-TARGETS placed=1 codes=1 noBox=0
+§FACTS p3b opened: §PDFCODES-READ file="invoice_pay_copy.pdf" codes=1 p1:emvco | targets ["emvco"] | §PDFCODES-SHOW page=1 box={"x":0.68291,"y":0.09309,"w":0.21454,"h":0.15122} format=emvco ok=true via=jsQR printedTotal=10.00 agree=0 disagree=0 notes=0 facts={"accounts":[{"template":"26","fields":[["acquirer","501664"],["QR id","123456789"]],"scheme":"A0000006150001","name":"DuitNow (PayNet, Malays
+  PG[pdf7] §CODE-BUBBLE i=0 page=1 format=emvco pinned=false rows=7 notes=1 links=0 words="Payment code (EMVCo merchant QR, e.g. DuitNow) · pay to QRCSDNBHD · city BANGI · country MY · amount MYR 90.00 · account DuitNow (PayNet, Malaysia): acquirer 501664, QR id 123456789 · kind static (the payer types the amount, or it is printed) · check digits DO NOT match its content: the code was damaged or altered"
+§FACTS §FILM_TOP still=s3b_bubble cutThrough=0 ok=true textRunsAbove=0 textRunsBelow=0
+§FACTS §FILM_INK still=s3b_bubble page=1 drawn=true ink=0.01927 ref=0.01927 picture_ink=0.06477 picture_ref=0.06477 ok=true waitedMs=847
+§FACTS shot s3b_bubble the pointer rests on the code: the bubble says Payment code (EMVCo merchant QR, e.g. DuitNow) · page 1 clip=310,148,1190,491
+§FACTS §FILM7_POINT beat=p3b format=emvco requestsWhilePointing=0 tabs=0 urlSame=true wordsEqualDecode=true notes=["Its check digits (CRC 343F) do not match its content: the code was damaged or altered after it was made."] links=[]
+  PG[pdf7] §CODE-BUBBLE-CLOSE i=0 why=left
+  PG[pdf7] §PDFED-LAYOUT pages=1 observedAgainst=pages-panel
+  PG[pdf7] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=5 releases=0 heapMB=83
+  PG[pdf7] §PDFED-FIRST page=1 drawn=true ms=187 pages=1 canvasesAlive=1
+  PG[pdf7] §PDFHIST-OPEN state=none entries=0 continued=false
+  PG[pdf7] §PDFHIST-STATE entries=0 verified=nothing-to-verify carried=none restarted=false text="No history yet. Your first change, or Show grid, starts one; it is kept inside the PDF and the .xlsx you download."
+  PG[pdf7] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=4 lines=4 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf7] §EDSHEET-LAYER page=1 runs=4 writableRuns=4 lockedRuns=0 cells=0 cellTargets=0 runTargets=4 locked=1 images=1 reasons={"image":1} file=writable forms=1 table=INCONCLUSIVE redBoxes=0 ms=7 heapMB=84
+  PG[pdf7] §PDFED-OPEN ok=true file="cafe_wifi.pdf" bytes=3587 pages=1 chars=115 outline=0 ms=202
+  PG[pdf7] §PDFPW-OPEN protected=false passwordGiven=false file="cafe_wifi.pdf"
+  PG[pdf7] §PDFCODES-TILES page=1 tile=900px tiles=18 foundInTiles=0 rejected=0 rejectedWholePage=0
+  PG[pdf7] §PDFCODES-BOX page=1 via=jsQR box={"x":0.6911,"y":0.09874,"w":0.19776,"h":0.13976}
+  PG[pdf7] §PDFCODES-PAGE page=1 images=1 paths=0 size=1800x2547 found=1 via=jsQR
+  PG[pdf7] §PDFCODES pages=1 mightCarry=1 drawn=1 found=1 decoder=jsQR fallbackLoads=1 ms=1152 heapMB=30
+  PG[pdf7] §PDFCODES-READ file="cafe_wifi.pdf" codes=1 p1:wifi
+  PG[pdf7] §PDFCODES-SHOW page=1 box={"x":0.6911,"y":0.09874,"w":0.19776,"h":0.13976} format=wifi ok=true via=jsQR printedTotal=null agree=0 disagree=0 notes=0 facts={"ssid":"Cafe Guest","auth":"WPA","password":"s3cret-pass-9"} words="Wi-Fi join code · network Cafe Guest · security WPA · password (hidden)"
+  PG[pdf7] §CODE-TARGETS placed=1 codes=1 noBox=0
+§FACTS p4 opened: §PDFCODES-READ file="cafe_wifi.pdf" codes=1 p1:wifi | targets ["wifi"] | §PDFCODES-SHOW page=1 box={"x":0.6911,"y":0.09874,"w":0.19776,"h":0.13976} format=wifi ok=true via=jsQR printedTotal=null agree=0 disagree=0 notes=0 facts={"ssid":"Cafe Guest","auth":"WPA","password":"s3cret-pass-9"} words="Wi-Fi join code · network Cafe Guest · security WPA · password (hidden)"
+§FACTS §FILM_TOP still=s4_page cutThrough=0 ok=true textRunsAbove=0 textRunsBelow=0
+§FACTS §FILM_INK still=s4_page page=1 drawn=true ink=0.01724 ref=0.01724 picture_ink=0.08179 picture_ref=0.08179 ok=true waitedMs=852
+§FACTS shot s4_page the page made for this film: Free Wi-Fi clip=310,148,1120,313
+  PG[pdf7] §CODE-BUBBLE i=0 page=1 format=wifi pinned=false rows=3 notes=0 links=0 words="Wi-Fi join code · network Cafe Guest · security WPA · password (hidden)"
+§FACTS §FILM_TOP still=s4_bubble cutThrough=0 ok=true textRunsAbove=0 textRunsBelow=0
+§FACTS §FILM_INK still=s4_bubble page=1 drawn=true ink=0.01724 ref=0.01724 picture_ink=0.09037 picture_ref=0.08179 ok=true waitedMs=585
+§FACTS shot s4_bubble the pointer rests on the code: the bubble says Wi-Fi join code · page 1 clip=425,148,1075,300
+§FACTS §FILM7_POINT beat=p4 format=wifi requestsWhilePointing=0 tabs=0 urlSame=true wordsEqualDecode=true notes=[] links=[]
+  PG[pdf7] §CODE-BUBBLE-CLOSE i=0 why=left
+  PG[pdf7] §PDFED-LAYOUT pages=1 observedAgainst=pages-panel
+  PG[pdf7] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=6 releases=0 heapMB=110
+  PG[pdf7] §PDFED-FIRST page=1 drawn=true ms=185 pages=1 canvasesAlive=1
+  PG[pdf7] §PDFHIST-OPEN state=none entries=0 continued=false
+  PG[pdf7] §PDFHIST-STATE entries=0 verified=nothing-to-verify carried=none restarted=false text="No history yet. Your first change, or Show grid, starts one; it is kept inside the PDF and the .xlsx you download."
+  PG[pdf7] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=4 lines=4 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf7] §EDSHEET-LAYER page=1 runs=4 writableRuns=4 lockedRuns=0 cells=0 cellTargets=0 runTargets=4 locked=1 images=1 reasons={"image":1} file=writable forms=1 table=INCONCLUSIVE redBoxes=0 ms=21 heapMB=5
+  PG[pdf7] §PDFED-OPEN ok=true file="prize_notice.pdf" bytes=4089 pages=1 chars=110 outline=0 ms=213
+  PG[pdf7] §PDFPW-OPEN protected=false passwordGiven=false file="prize_notice.pdf"
+  PG[pdf7] §PDFCODES-TILES page=1 tile=900px tiles=18 foundInTiles=0 rejected=0 rejectedWholePage=0
+  PG[pdf7] §PDFCODES-BOX page=1 via=jsQR box={"x":0.68842,"y":0.09684,"w":0.20311,"h":0.14354}
+  PG[pdf7] §PDFCODES-PAGE page=1 images=1 paths=0 size=1800x2547 found=1 via=jsQR
+  PG[pdf7] §PDFCODES pages=1 mightCarry=1 drawn=1 found=1 decoder=jsQR fallbackLoads=1 ms=1128 heapMB=41
+  PG[pdf7] §PDFCODES-READ file="prize_notice.pdf" codes=1 p1:unknown:unreadable
+  PG[pdf7] §PDFCODES-SHOW page=1 box={"x":0.68842,"y":0.09684,"w":0.20311,"h":0.14354} format=unknown ok=false via=jsQR printedTotal=null agree=0 disagree=0 notes=0 facts={} words="A code this page does not know: SMSTO:+15555550100:Reply YES to claim your prize. It is shown as text only; nothing is opened from it."
+  PG[pdf7] §CODE-TARGETS placed=1 codes=1 noBox=0
+§FACTS p5 opened: §PDFCODES-READ file="prize_notice.pdf" codes=1 p1:unknown:unreadable | targets ["unknown"] | §PDFCODES-SHOW page=1 box={"x":0.68842,"y":0.09684,"w":0.20311,"h":0.14354} format=unknown ok=false via=jsQR printedTotal=null agree=0 disagree=0 notes=0 facts={} words="A code this page does not know: SMSTO:+15555550100:Reply YES to claim your prize. It is shown as text only; nothing is opened from
+§FACTS §FILM_TOP still=s5_page cutThrough=0 ok=true textRunsAbove=0 textRunsBelow=0
+§FACTS §FILM_INK still=s5_page page=1 drawn=true ink=0.0175 ref=0.0175 picture_ink=0.08306 picture_ref=0.08306 ok=true waitedMs=865
+§FACTS shot s5_page the page made for this film: You have won clip=310,148,1120,313
+  PG[pdf7] §CODE-BUBBLE i=0 page=1 format=unknown pinned=false rows=0 notes=0 links=0 words="A code this page does not know: SMSTO:+15555550100:Reply YES to claim your prize. It is shown as text only; nothing is opened from it."
+§FACTS §FILM_TOP still=s5_bubble cutThrough=0 ok=true textRunsAbove=0 textRunsBelow=0
+§FACTS §FILM_INK still=s5_bubble page=1 drawn=true ink=0.0175 ref=0.0175 picture_ink=0.0902 picture_ref=0.08306 ok=true waitedMs=588
+§FACTS shot s5_bubble the pointer rests on the code: the bubble says Unknown code · page 1 clip=415,148,1085,303
+§FACTS §FILM7_POINT beat=p5 format=unknown requestsWhilePointing=0 tabs=0 urlSame=true wordsEqualDecode=true notes=[] links=[]
+  PG[pdf7] §CODE-BUBBLE-CLOSE i=0 why=left
+§FACTS §FILM7_WITNESS {"judged":14,"failed":0,"line":"§CODEBUB-VERDICT PASS judged=14 failed=0","b4":"pointing at all 7 targets made 0 network requests (none to this site, none to any other host)","live":true}
+§FACTS §FILM7_FACTS {"pointed":6,"requestsWhilePointing":0,"tabs":0,"wordsEqual":true,"p1":true,"p2":true,"p3":true,"p3b":true,"p4":true,"p5":true,"witness":"§CODEBUB-VERDICT PASS judged=14 failed=0"}
+§FACTS LIVE_EQ_MAIN end differ=[] at=2026-12-01T08:07:23.553Z equal; unchanged since the start of the recording: true
+§FACTS DERIVED {"f7Made":true,"f7Pointed":6,"f7Requests":0,"f7Tabs":0,"f7NoRequests":true,"f7WordsEqual":true,"f7P1":true,"f7P2":true,"f7P3":true,"f7P3b":true,"f7P4":true,"f7P5":true,"f7Ringgit":10,"f7RinggitChanged":90,"f7Judged":14,"f7Witness":true,"f7NoErrors":true}
+§FACTS FACTS_VERDICT PASS (judged: 17 derived facts)

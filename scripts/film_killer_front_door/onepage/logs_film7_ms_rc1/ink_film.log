@@ -1,0 +1,18 @@
+§INKFILM exempt still=p1_001.png beat=p1 (the deliberate empty start page of the beat: its typing lead-in shows the page before a file is opened, as the white-sheet scan exempts it)
+§INKFILM still=p1_045.png beat=p1 t=12.50s lower_frame_dark_share=0.09781 median=0.01730 ok
+§INKFILM still=p1_046.png beat=p1 t=24.19s lower_frame_dark_share=0.01837 median=0.01730 ok
+§INKFILM still=p2_001.png beat=p2 t=30.33s lower_frame_dark_share=0.01730 median=0.01730 ok
+§INKFILM still=p2_044.png beat=p2 t=36.04s lower_frame_dark_share=0.09232 median=0.01730 ok
+§INKFILM still=p2_045.png beat=p2 t=42.79s lower_frame_dark_share=0.01657 median=0.01730 ok
+§INKFILM still=p3a_001.png beat=p3a t=46.46s lower_frame_dark_share=0.01768 median=0.01730 ok
+§INKFILM still=p3a_041.png beat=p3a t=51.63s lower_frame_dark_share=0.08730 median=0.01730 ok
+§INKFILM still=p3a_042.png beat=p3a t=57.54s lower_frame_dark_share=0.01068 median=0.01730 ok
+§INKFILM still=p3b_001.png beat=p3b t=60.79s lower_frame_dark_share=0.01060 median=0.01730 ok
+§INKFILM still=p3b_046.png beat=p3b t=68.79s lower_frame_dark_share=0.00928 median=0.01730 ok
+§INKFILM still=p4_001.png beat=p4 t=74.67s lower_frame_dark_share=0.00939 median=0.01730 ok
+§INKFILM still=p4_039.png beat=p4 t=80.50s lower_frame_dark_share=0.07918 median=0.01730 ok
+§INKFILM still=p4_040.png beat=p4 t=87.92s lower_frame_dark_share=0.01346 median=0.01730 ok
+§INKFILM still=p5_001.png beat=p5 t=91.92s lower_frame_dark_share=0.01346 median=0.01730 ok
+§INKFILM still=p5_042.png beat=p5 t=97.67s lower_frame_dark_share=0.08059 median=0.01730 ok
+§INKFILM still=p5_043.png beat=p5 t=104.69s lower_frame_dark_share=0.01354 median=0.01730 ok
+§INKFILM_VERDICT PASS stills=16 blank=0

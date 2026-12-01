@@ -1,0 +1,24 @@
+§GUARD OK   beat=p1 d.f7P1=true expect=true spoken="alamat penuhnya"
+§GUARD OK   beat=p1 d.f7NoRequests=true expect=true spoken="menunjuk tidak membuka apa-apa"
+§GUARD OK   beat=p1 d.f7Requests=0 expect=0 spoken="tidak membuka"
+§GUARD OK   beat=p2 d.f7P2=true expect=true spoken="abjad lain"
+§GUARD OK   beat=p3a d.f7P3=true expect=true spoken="digit semakannya sepadan"
+§GUARD OK   beat=p3a d.f7Ringgit=10 expect=10 spoken="sepuluh ringgit"
+§GUARD OK   beat=p3b d.f7P3b=true expect=true spoken="tidak lagi sepadan"
+§GUARD OK   beat=p3b d.f7RinggitChanged=90 expect=90 spoken="sembilan puluh"
+§GUARD OK   beat=p4 d.f7P4=true expect=true spoken="menyembunyikan kata laluan"
+§GUARD OK   beat=p5 d.f7P5=true expect=true spoken="tidak dikenali"
+§GUARD OK   beat=p5 d.f7NoRequests=true expect=true spoken="tiada apa yang dibuka"
+§GUARD OK   beat=prior d.f7Witness=true expect=true spoken="isi sesuatu kod"
+§GUARD digits in the voice (numbers are spelled in words): none
+§GUARD proof talk or first/novel/unique: none
+§GUARD not-said list for FILM=7 allows e-invoice: false
+§GUARD not-said N (a network or security claim, another product, Excel, many users / speed claims / compliance, price or licence detail, a real phone): none
+§GUARD "uploaded" spoken in: none ; measured over the PDF-page sessions: non-GET=0, external=0, page errors=0
+§GUARD network claim only over the PDF-page sessions (non-GET 0, external 0); the ERP pages are not claimed (other-host requests there: 0)
+§GUARD offline claim spoken in: none ; §FILM_OFFLINE reloadOk=undefined openOk=undefined editOk=undefined requestsWhileOffline=undefined failedWhileOffline=undefined serviceWorkerActive=undefined
+§GUARD closing line is the owner's, verbatim: yes
+§GUARD_CONTROL planted number 7777.77 is REJECTED (the guard can fail)
+§GUARD FILM 7 verdict words (safe, unsafe, scam detected, blocked, detect; Malay: selamat, penipuan dikesan, disekat, dikesan, mengesan) in the voice: none
+§GUARD_CONTROL FILM 7: a planted "this link is safe" is REJECTED
+§GUARD_VERDICT voice PASS facts=14 bad=0
