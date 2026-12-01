@@ -24,3 +24,7 @@ zh:
   not_translated: '本页尚未翻译，以英文显示。<a href="{en}">英文页面</a>。'
   translated: '译自英文页面；以英文页面为准。<a href="{en}">查看英文</a>。'
   stale: '英文页面在本译文之后已更改，因此本译文可能已过时。<a href="{en}">查看英文</a>。'
+ms:
+  not_translated: 'Halaman ini belum diterjemahkan; dipaparkan dalam bahasa Inggeris. <a href="{en}">Halaman bahasa Inggeris</a>.'
+  translated: 'Diterjemahkan daripada halaman bahasa Inggeris; halaman bahasa Inggeris ialah rujukannya. <a href="{en}">Lihat dalam bahasa Inggeris</a>.'
+  stale: 'Halaman bahasa Inggeris telah berubah sejak terjemahan ini, jadi terjemahan ini mungkin sudah lapuk. <a href="{en}">Lihat dalam bahasa Inggeris</a>.'

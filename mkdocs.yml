@@ -125,6 +125,7 @@ nav:
       - "DXF2BIM — prior art (what is new, what we learned, cost of using others)": DXF2BIM_Prior_Art.md
       - "DXF2BIM — format contract (marks, outputs, registry, codes; generated)": DXF2BIM_FORMAT.md
       - "Kernel-ERP User Guide": ERPUserGuide.md
+      - "e-Invoice Malaysia (MyInvois)": EInvoiceMalaysia.md
       - "uniCenta-style Till & Kitchen Screen": TillUserGuide.md
       - "BIM → ERP and CAPEX Dashboard — for iDempiere users": CapexDashboardGuide.md
       - "CAPEX UAT Guide — step-by-step test script": CapexUATGuide.md
@@ -220,6 +221,9 @@ plugins:
           build: true
         - locale: zh
           name: 简体中文
+          build: true
+        - locale: ms
+          name: Bahasa Melayu
           build: true
 hooks:
   - hooks/i18n_pages.py
