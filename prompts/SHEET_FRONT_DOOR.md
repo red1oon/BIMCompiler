@@ -3554,7 +3554,10 @@ W-INVOICE-CODES PASS 40 · pdfed_p0 PASS 12 · pdfed_page PASS 20 · pdf_marks P
 readme 47/48 (R5: odoo.com's digitization page answers 503 today, a link already on main - outside, not this change). CI fast-check steps (precache, script tags, spec paths, boot weight,
 manifest round-trip, proof map) PASS locally.
 **Guide:** PdfPageGuide §6 text (no "safe"; the long-file and placement lines) and its picture captured again from this branch (the old one showed the bubble over the letter's text and the
-old limit line). LIVE check: see the line added under this section once the PR is merged and Pages deployed.
+old limit line).
+**LIVE (2026-12-01):** #3587 merged `6b7f9152` (bot, checks green), Pages deployed by hand (run 46660983276, success); live `pdf/index.html`, `code_scan.js`, `code_formats.js` byte-equal to `6b7f9152`;
+W-CODE-BUBBLE `CODEBUB_URL=<live>` **PASS judged=20** - the same placement numbers (below, 0 px²), early bubble at log line 24 before the end at 137, 7/7 via the stub detector.
+**Still open from §49.3:** item 6 (headless capture shows no mouse arrow - film-only). Item 8 of the list waits on the owner.
 
 ### 49.6 PRIOR ART - the whole suite (WORK-TO-ZERO item 7 = the P8 search; 2026-12-01, one Sonnet research agent, web only; read by the coordinator before filing)
 **Owner rule unchanged: NO public "novel" claim.** What the search allows to be SAID, as facts: each of the five pieces alone has prior art; for the five COMBINATIONS no source was found in 39 searches (keyword patent search only, not a claim-by-claim review - a patent attorney's search is the next step before any claim). The selling line stays fast / light / easy / offline.
