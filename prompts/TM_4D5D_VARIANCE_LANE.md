@@ -26,6 +26,7 @@ missing 4D, then deepen to manufacturing-grade cost — each layer a peer linked
    documented deterministic generator, carrying a 'generated' marker, byte-identical across runs.
 
 ## §STATE
+- S10 ⬜ SPEC'D 2026-12-02, NOT BUILT — the CHANGE LEDGER: session-total edits · cost · labour-days · gate RED/ORANGE on the Modeller history bar, click → S9 panel on all edited parts (see §S10).
 - S7 ⬜ SPEC'D 2026-09-13, NOT BUILT — "when + what it costs on the thing itself": the persisted 4D window
   (`tasks`⋈`task_elements`, read via `schedule_read_4d.js`) beside S2's cost block in `#info-panel`, plus one
   extra line on the existing `hover_name.js` label and a data-gated pill toggle. Grain decided up front (date =
@@ -875,6 +876,61 @@ Amounts: the selection's parts price via `pricedRowsFor` — the SAME `(disc,cls
 
 ### §S9-RESULT — LIVE 2026-09-30 (log `/tmp/claude-1000/gs/s9_LIVE2.log`)
 Duplex, two above-grade walls (#18, #16, `IfcWallStandardCase`), real clicks, three real pages (Modeller, Viewer, ERP): P1 button, owners NOT loaded before the click · P2 not generated (parts price at $765) · P3 Generate → project #990001 `Value=Ifc2x3_Duplex_Federated`, plannedAmt **765 == independent 765** · P4 the Viewer's own › ERP fold of the same guids: plannedAmt **765**, `lines=+0` (it found the Modeller's order), `#find-erp-open` → record 990001, same building key · P5 clicked link == `https://red1oon.github.io/bim-ootb/erp/idempiere.html?client=garden&window=130&record=990001`; the ERP page (auto-login) logged `§BIM_OVERLAY rows=460` and `§IDEMPIERE-DEEPLINK record=990001 landed` · P6 wall #18 stretched (fy ×1.25): variant, A and B offered, parts cost **508 → 635** == independent · P7 A: `projectRows 1->1`, plannedAmt 765 → **635** == independent post-edit, `scopeNote=more` said · P8 Ctrl+Z: parts cost back to **508** · P9 completed sub-PO (fixture) → committed from records, **A disabled: "committed to a vendor (purchase order #991001 is CO) - issue a Variation Order instead"**, B enabled · P10 B: `VO-…-001` GrandTotal **81.90 == 48 × 1.3 × 1.3125**, the Viewer reads the same order from OPFS (`vos=1`, committed). Defects the witness caught IN THE BUILD: (1) the Find/Navigate bundle is lazy (`APP.loadNavigate()` before `applyFindScope`); (2) the building-label mismatch above; (3) A re-issues from the SELECTION, so the panel now says when the order holds more than the selected parts (`scopeNote`).
+
+## §S10 — CHANGE LEDGER: the running total of a Modeller session's edits, on the history bar   ⬜ SPEC'D 2026-12-02, NOT BUILT
+```
+# ⚠ DO NOT REMOVE — scope + log mandate
+SCOPE: one line, visible whenever the Modeller holds an edit: how many parts the session changed, what that changes in material cost and
+labour-days, and how many RED/ORANGE gate findings the edits leave standing. Click opens the S9 panel on ALL the edited parts. It DISPLAYS
+numbers the S8/S9 owners already compute; it adds no rate, no duration formula, no rule and no second price. Read the `§S10-*` log after
+every run; a witness that judged nothing prints INCONCLUSIVE, never PASS.
+```
+Idea + go-ahead: red1, 2026-12-02 ("Agree, proceed" after a review of what the shipped features leave unconnected). Why: the "generate, then edit minimally"
+thesis (MODELLER_MASTER §STRATEGY) has no number on screen; S8 gives one element's Δ on hover, S9 prices the SELECTED parts — nothing shows the whole session.
+
+### §S10-GROUND — what exists (verified in bim-ootb `main`, 2026-12-02) — nothing below is invented
+- **The edit list:** `Bonsai.oplog` (`modeller/bonsai_oplog.js`); `EditDelta.netEdits(ops)` (`viewer/edit_delta.js:23`) nets each guid's ops; undone ops are not active.
+- **One element's Δ:** `EditDelta.deltaForEdit(db, guid, net, env)` (`:140`) — S8.
+- **The class-grain sum, ONE price basis:** `ProjOrderState.voRowsFromEdit(db, guids, env, edits, fallback, existing)` (`viewer/proj_order_state.js:255`) + `rowsAmount` — S9; the
+  §S8/§S9-ANSWERS Q1 invariant already holds for it (PO + VO == a fresh fold of the edited parts, to the cent). The ledger's cost IS this sum over ALL edited guids.
+- **Findings:** `SdgGate.evaluate(before, after, moved, rel, opts)` (`modeller/sdg_gate.js`) is DELTA-based (a pre-existing as-extracted overlap is not a finding). `modeller.html` `_runGate`
+  runs it per committed edit and keeps only the LAST result (`window.__lastGateDetail`); there is NO session tally. `revertRed` and `acceptOrange` exist (one-click revert of a RED, accept of healable ORANGE).
+- **Sanity (egress / structural) is NOT per-edit:** it runs only at export (`reg_report_ui.js` → `RegReport.fromModel`). The ledger's findings column is the conformity GATE and is labelled "gate", never "Sanity".
+- **Host:** `common/history_bar.js` (loaded by `modeller.html`). The §S8 Δ pin (`edit_delta_ui.js`, fixed bottom:122px) shares the corner — the ledger must not overlap it.
+
+### §S10-RULE
+1. **Shown only when ≥1 net-edited part exists** (active ops). Zero edits → no ledger, not "0 edits".
+2. **Cost** = `rowsAmount(voRowsFromEdit(all net-edited guids))`. Labelled **projected — active rate pack, this session's net edits** (the S8 label, session scope).
+3. **Labour** = Σ the S8 `labourSecsΔ` ÷ the owner's 28,800 s/day, shown as **labour-days**, with the S8 label **finish date not re-solved** (§S8-SCHED BLOCKED stays blocked: the ledger never says "+N days" of programme).
+   A moved/flat-class edit contributes 0 and says so, as S8 does.
+4. **Gate** = `SdgGate.evaluate(baselineBoxes, nowBoxes, allEditedFids, rel)` — the AABB snapshot taken at Open vs now. Computed from the CURRENT state, not accumulated per commit, so an undo, a `revertRed` or an `acceptOrange` lowers it without any bookkeeping. Shown as `RED k · ORANGE m`.
+5. **Refresh** after every commit / undo / redo, debounced; never on hover. A failed owner load shows `—`, never `0`.
+6. **Click** opens the existing S9 panel with every edited part selected. No second path to the ERP.
+7. **Lazy:** nothing loads at Open (same lazy owners as `edit_delta_ui.js`); the ledger calls the existing `EditDeltaUI.ensure()`, it is not a new loader.
+8. Log: `§S10-LEDGER edits=<n> costDelta=<amt> labourDays=<d> red=<k> orange=<m> ms=<t>`.
+
+### §S10-WITNESS (each NAMES what it proves or disproves; RED first — on today's main no ledger exists)
+- **W-S10-PURE** (node, real Duplex DB via sql.js) — scripted op list: two walls stretched + one moved. `ledger.costDelta` equals `rowsAmount(voRowsFromEdit(...all three...))` EXACTLY; the moved-only
+  wall adds 0 and the ledger still counts 3 edits; an empty op list returns `null`.
+  *Disproves: a ledger with its own pricing path; "0 edits" shown; a move billed as a quantity change.*
+- **W-S10-UNDO** (Modeller, headless vs LIVE) — stretch a wall → ledger shows 1 edit and cost X → Ctrl+Z → ledger gone → redo → X again, byte-equal.
+  *Disproves: an accumulate-only tally that survives an undo.*
+- **W-S10-GATE** (Modeller) — drag a wall into its neighbour so the gate raises a RED: ledger `red` equals, independently recomputed in the witness, `SdgGate.evaluate(baseline, now, edited).red.length`;
+  `revertRed` → `red=0` and the ledger hides. A pre-existing as-extracted overlap in the baseline is NOT counted.
+  *Disproves: a tally that survives a revert; counting what the building shipped with.* INCONCLUSIVE if the drag raised no RED.
+- **W-S10-OPEN** (Modeller → S9 panel) — click the ledger: the S9 panel lists all edited parts and its VO amount is byte-equal to the ledger's cost.
+  *Disproves: two numbers for one edit set (§S8/§S9-ANSWERS Q1: "one number everywhere").*
+- **W-S10-LAZY** — before the first edit no S8/S9 owner script is loaded; Open time unchanged.
+- Neighbours re-run unchanged: W-S8-PURE, W-S9-PURE, W-S9-MODELLER-PROJECT, the conformity-gate witnesses.
+
+### §S10-QUESTIONS (honest gaps — built around, not guessed)
+1. Should the egress / structural Sanity engines run per edit? Today export-time only and the per-edit cost is unmeasured. Default: no; the ledger says "gate". Measure one run on Terminal before asking red1.
+2. Gate re-evaluation over ALL edited fids at Terminal scale: `pairsOver` has `MAX_PAIRS`-style caps in `edit_report.js`; the witness must record `ms=` on a large resident before the debounce is chosen.
+
+### §S10-NEXT — W2 slice 1 (spec'd AFTER S10 is measured, not before)
+`§WEDGE-STRATEGY` W2 (a certified progress claim carrying its provenance) is the buyer-visible half of the same loop. Verified 2026-12-02: `viewer/proj_claim.js` `progressClaim` (F6: phase-granularity,
+idempotent, invoice + `postingPreview`) EXISTS; what is absent is the certify step and the provenance seal (BIM guids/QTO, rate-pack id, op-log tip) — no `W-CLAIM-CERT`, `W-EAC` or `W-COCKPIT-LOOP` witness file exists in bim-ootb.
+Read first, before writing that slice: `ProjOrderState.issueVO`, `KernelOps.verifyChain`, `proj_claim.progressClaim`. The ledger's click-through is where a sealed VO would start.
 
 ## §WEDGE-STRATEGY (decided 2026-06-22 after the "is it a killer?" analysis)
 VERDICT of the analysis: the one-op-log BIM↔ERP twin is a killer *architecture* + killer *demo*; it is NOT yet a
