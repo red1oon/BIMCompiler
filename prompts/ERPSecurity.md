@@ -10,10 +10,9 @@ Prime rule inherited from `CLAUDE.md`: **EXTRACT, never invent.** Every inventor
 from imagination. Twin rule applies: a divergence between SQLite and legacy is fixed on the SQLite side.
 
 ---
-## ▶ RESUME HERE (2026-11-22)
-State (2026-12-02): **W-SEC-1/2 built and run on a real legacy DB (§17), reader crashes fixed (§16); next = W-SEC-8 on Pack In.** Older: spec + one measurement (§11 secrets scan). Read §12 (learning points) and its NEXT
-list. First build = W-SEC-1 (surface inventory) against a real legacy iDempiere DB, because the SQLite seed does NOT
-carry the script tables (§2). File was uncommitted at session close (untracked in bim-compiler) - committed 2026-12-02. **Start at §13 (2026-12-02): the pentest plan, W-SEC-7 door-parser fuzz first.**
+## ▶ RESUME HERE (2026-12-02)
+State: **built and witnessed:** W-SEC-7 slice 1 (e-invoice reader fuzz, 4 defects found and fixed, §15-§16, bim-ootb PR #3592); W-SEC-1/2 inventory + baseline diff on a real legacy Postgres (`scripts/security/sec_surface_inventory.sh`, §17); sink map (83 sinks, 14 take dropped files, §17); W-SEC-4 access extracted (§17). **Next = W-SEC-8 on the Pack In path (§17 claims a, b, c), then W-SEC-7 slice 2 over the 14 DROP files, then W-SEC-9 / W-SEC-10 (§13).** Read §13 for the plan, §17 for the latest numbers, the NEXT list at the end for order. Film lane that rides on this: `prompts/FILM_AI_TROJAN.md`.
+Docker `postgres` (databases `idempiere`, `idempiere_pilot`, ...) was up 2026-12-02: read-only SELECTs only.
 
 ---
 ## §1 Origin and evidence (what is verified, what is not)
