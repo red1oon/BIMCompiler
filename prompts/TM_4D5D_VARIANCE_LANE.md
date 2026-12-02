@@ -1008,6 +1008,41 @@ red1: *"Another session is doing team relay security, relegate related there whi
 1. Should the seal also be written to the ERP side as a first-class field (an `AD_Column` on `C_Order`) so ERP-side reports can show it? Needs a dictionary change; not done here.
 2. A real signing key (the user's own, per `team_keys.js`) would turn tamper-evident into authenticated. Out of scope until red1 chooses whose key.
 
+## §S12 — PRODUCTIVITY LINE: what the Walk generated, what it flagged, what YOU edited — on the ledger line   ⬜ SPEC'D 2026-12-02, NOT BUILT
+```
+# ⚠ DO NOT REMOVE — scope + log mandate
+SCOPE: MODELLER_MASTER §STRATEGY's "productivity number (generated vs edits needed)" gets a surface. The §S10 ledger line already says how much YOU edited; it now also says how much a Walk
+GENERATED and how many of those it FLAGGED for review. Counts only — no ratio, no "x times faster": there is no hand-modelling baseline (the honest §PRODUCTIVITY, bim-ootb #1768: "this proves
+little is left to fix, not X times faster"). No new rate, rule or gate. Read the `§S12-*` log after every run; a witness that judged nothing prints INCONCLUSIVE.
+```
+Why: the thesis (generate, then edit minimally) is proven today only as a witness printout (`witness_mep_openpath.js` `§PRODUCTIVITY`: Duplex 206 generated / 29 flagged, Terminal 7,854 / 60). The person at the Modeller sees none of it, and the best case — a Walk
+with ZERO edits needed — shows nothing at all under §S10 rule 1.
+
+### §S12-GROUND (verified in bim-ootb main, 2026-12-02)
+- Every walk-generated part is an op-log row carrying `parameters._dw = {disc, fit?}`: `GEOM_INSERT` (a fixture, or a bend fitting when `_dw.fit`) and `GEOM_SWEEP` (a drawn run). Undone rows stay in `kernel_ops` with `undone=1`.
+- `window.__dwWalks[disc]` = the placed fixtures with `clash` / `gated` flags; `window.__dwChains[disc]` = the run segments. In-memory only (empty after a reload).
+- §S10: `ChangeLedger.compose` (pure, `viewer/change_ledger.js`) and `refreshLedger` (`modeller/proj_order_ui.js`) own the line; edits are keyed by op id (`netEdits` -> fid = the op's id).
+- The witness census (`witness_mep_openpath.js` ~l.96) already counts placed / segs / fits / clash independently of the op-log: the cross-check for this spec.
+
+### §S12-RULE
+1. **generated** = the number of ACTIVE (`undone=0`) op-log rows with `_dw`: split into **fixtures** (`GEOM_INSERT` without `_dw.fit`) and **runs and fittings** (`GEOM_SWEEP` + `GEOM_INSERT` with `_dw.fit`). Persisted and undo-true: undoing a Walk lowers it.
+2. **flagged** = the placed fixtures with `clash` summed over `__dwWalks`. Session-only: when `__dwWalks` is empty (a reloaded page) flagged is `null` and shown `—`, never 0.
+3. **edited on generated** = the edited parts of the ledger whose op id is one of the `_dw` rows. It is the "edits needed" half of the thesis; the ledger's own `edits` still counts every edited part.
+4. **Line:** `Walk generated G (F fixtures · R runs and fittings) · flagged K for review · you edited E (k of the generated)` ahead of the existing §S10 text. No ratio, no percentage of "automation".
+5. **Shown when G > 0 or E > 0.** With G > 0 and E = 0 it reads `… · you edited 0`; the §S10 cost / labour / gate figures appear only when E > 0 (unchanged).
+6. **One owner:** `ChangeLedger.productivity(rows, walks, editedFids)` (pure, `viewer/change_ledger.js`); `proj_order_ui.js` reads the rows / walks and shows it. `disc_walker.js` and the gate are UNCHANGED.
+7. Log: `§S12-PRODUCTIVITY generated=<G> fixtures=<F> runs=<R> flagged=<K|-> edited=<E> onGenerated=<k>`.
+
+### §S12-WITNESS (each NAMES what it proves or disproves; RED first — on today's main no productivity figure exists)
+- **W-S12-PURE** (node): from a scripted op-row list with `_dw` rows (fixtures, runs, fittings, an undone row, rows without `_dw`): generated/fixtures/runs equal an independent recount; an undone row is excluded; non-`_dw` rows are never counted; `flagged` is null when `walks` is empty and the sum when not; `onGenerated` counts only edited ids that are `_dw` rows.
+  *Disproves: counting ARC parts as generated; counting undone rows; flagged 0 where it is unknown.*
+- **W-S12-LIVE** (Modeller, real UI, Duplex): click `Walk ALL Services`; the line shows `Walk generated G` with **G equal to the witness's own census** (`__dwWalks` placed + `__dwChains` segs + fittings — a source independent of the op-log) and K equal to the census's clash count; E = 0 reads `you edited 0`; move one generated fixture (`__commitMove`) -> `you edited 1 (1 of the generated)`; Ctrl+Z -> back to 0; undo the Walk (one Ctrl+Z, S-L4) -> the line goes.
+  *Disproves: a figure from one source only; a Walk that shows nothing; an edit that is not attributed.* INCONCLUSIVE if the Walk placed nothing.
+- Neighbours re-run unchanged: W-S10-PURE, W-S10-LEDGER, W-MEP-OPENPATH (its `§PRODUCTIVITY` line must still print the same G and K).
+
+### §S12-QUESTIONS (honest gaps)
+1. Should "flagged" also show after a reload? It needs the clash flags persisted with the op (`_dw.clash`): a `disc_walker.js` change, out of this lane's remit; until then it reads `—`.
+
 ## §WEDGE-STRATEGY (decided 2026-06-22 after the "is it a killer?" analysis)
 VERDICT of the analysis: the one-op-log BIM↔ERP twin is a killer *architecture* + killer *demo*; it is NOT yet a
 killer *product* because (a) it is demo-grade on the seed (990000), (b) "unifies 4 tools" is a feature list, not a
