@@ -1,0 +1,6137 @@
+{
+ "states": {
+  "b1_empty": {
+   "file": "shots/b1_empty.png",
+   "note": "the PDF page, empty, before a file is opened",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b1_open": {
+   "file": "shots/b1_open.png",
+   "note": "the saved file opened: one tick for each step of its own history, on the left border of the panel",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_dbl_to_001": {
+   "file": "shots/a_b1_dbl_to_001.png",
+   "note": "an action frame: b1_dbl_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_dbl_click_002": {
+   "file": "shots/a_b1_dbl_click_002.png",
+   "note": "an action frame: b1_dbl_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_dbl_click2_003": {
+   "file": "shots/a_b1_dbl_click2_003.png",
+   "note": "an action frame: b1_dbl_click2",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_type_key_004": {
+   "file": "shots/a_b1_type_key_004.png",
+   "note": "an action frame: b1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_type_key_005": {
+   "file": "shots/a_b1_type_key_005.png",
+   "note": "an action frame: b1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_type_key_006": {
+   "file": "shots/a_b1_type_key_006.png",
+   "note": "an action frame: b1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_type_key_007": {
+   "file": "shots/a_b1_type_key_007.png",
+   "note": "an action frame: b1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_type_key_008": {
+   "file": "shots/a_b1_type_key_008.png",
+   "note": "an action frame: b1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_type_key_009": {
+   "file": "shots/a_b1_type_key_009.png",
+   "note": "an action frame: b1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_type_key_010": {
+   "file": "shots/a_b1_type_key_010.png",
+   "note": "an action frame: b1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_type_key_011": {
+   "file": "shots/a_b1_type_key_011.png",
+   "note": "an action frame: b1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_ret_012": {
+   "file": "shots/a_b1_ret_012.png",
+   "note": "an action frame: b1_ret",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_cell_013": {
+   "file": "shots/a_b1_cell_013.png",
+   "note": "an action frame: b1_cell",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b1_edit": {
+   "file": "shots/b1_edit.png",
+   "note": "a figure typed: the total follows and a tick is added on the border",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_tick_to_014": {
+   "file": "shots/a_b1_tick_to_014.png",
+   "note": "an action frame: b1_tick_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_tick_click_015": {
+   "file": "shots/a_b1_tick_click_015.png",
+   "note": "an action frame: b1_tick_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_out0_016": {
+   "file": "shots/a_b1_out0_016.png",
+   "note": "an action frame: b1_out0",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_card_017": {
+   "file": "shots/a_b1_card_017.png",
+   "note": "an action frame: b1_card",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b1_view2": {
+   "file": "shots/b1_view2.png",
+   "note": "a tick clicked: the document as it was at step 2, read-only; the changed items outlined with before and after",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_drag_to_018": {
+   "file": "shots/a_b1_drag_to_018.png",
+   "note": "an action frame: b1_drag_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_drag_press_019": {
+   "file": "shots/a_b1_drag_press_019.png",
+   "note": "an action frame: b1_drag_press",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_drag_drag_020": {
+   "file": "shots/a_b1_drag_drag_020.png",
+   "note": "an action frame: b1_drag_drag",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_drag_drag_021": {
+   "file": "shots/a_b1_drag_drag_021.png",
+   "note": "an action frame: b1_drag_drag",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_drag_drag_022": {
+   "file": "shots/a_b1_drag_drag_022.png",
+   "note": "an action frame: b1_drag_drag",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_drag_drag_023": {
+   "file": "shots/a_b1_drag_drag_023.png",
+   "note": "an action frame: b1_drag_drag",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_drag_drag_024": {
+   "file": "shots/a_b1_drag_drag_024.png",
+   "note": "an action frame: b1_drag_drag",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_drag_drag_025": {
+   "file": "shots/a_b1_drag_drag_025.png",
+   "note": "an action frame: b1_drag_drag",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_drag_release_026": {
+   "file": "shots/a_b1_drag_release_026.png",
+   "note": "an action frame: b1_drag_release",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_banner_027": {
+   "file": "shots/a_b1_banner_027.png",
+   "note": "an action frame: b1_banner",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b1_view1": {
+   "file": "shots/b1_view1.png",
+   "note": "the handle dragged back to step 1: the document as it was, read-only",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_rest_to_028": {
+   "file": "shots/a_b1_rest_to_028.png",
+   "note": "an action frame: b1_rest_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_rest_click_029": {
+   "file": "shots/a_b1_rest_click_029.png",
+   "note": "an action frame: b1_rest_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_rest_030": {
+   "file": "shots/a_b1_rest_030.png",
+   "note": "an action frame: b1_rest",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b1_restored": {
+   "file": "shots/b1_restored.png",
+   "note": "Restore to this step: one more step at the end; the earlier steps are all still there",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_ctrl_031": {
+   "file": "shots/a_b1_ctrl_031.png",
+   "note": "an action frame: b1_ctrl",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_z_032": {
+   "file": "shots/a_b1_z_032.png",
+   "note": "an action frame: b1_z",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b1_undone": {
+   "file": "shots/b1_undone.png",
+   "note": "Ctrl+Z: the restore is taken back, the document is as before it, the history keeps both steps",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_btn_to_033": {
+   "file": "shots/a_b2_btn_to_033.png",
+   "note": "an action frame: b2_btn_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_btn_click_034": {
+   "file": "shots/a_b2_btn_click_034.png",
+   "note": "an action frame: b2_btn_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_linked_035": {
+   "file": "shots/a_b2_linked_035.png",
+   "note": "an action frame: b2_linked",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b2_hist": {
+   "file": "shots/b2_hist.png",
+   "note": "Verify this file on the saved file: the record inside it, the printed figures against it",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_plain_to_036": {
+   "file": "shots/a_b2_plain_to_036.png",
+   "note": "an action frame: b2_plain_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_plain_click_037": {
+   "file": "shots/a_b2_plain_click_037.png",
+   "note": "an action frame: b2_plain_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_copy_to_038": {
+   "file": "shots/a_b2_copy_to_038.png",
+   "note": "an action frame: b2_copy_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_copy_click_039": {
+   "file": "shots/a_b2_copy_click_039.png",
+   "note": "an action frame: b2_copy_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_sha_040": {
+   "file": "shots/a_b2_sha_040.png",
+   "note": "an action frame: b2_sha",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b2_plain": {
+   "file": "shots/b2_plain.png",
+   "note": "Verify this file on a plain PDF: its SHA-256 and a Copy button; the panel says what it does not show",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b3_open": {
+   "file": "shots/b3_open.png",
+   "note": "copy A open; the Merge panel waits for the other copy",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_load_to_041": {
+   "file": "shots/a_b3_load_to_041.png",
+   "note": "an action frame: b3_load_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_load_click_042": {
+   "file": "shots/a_b3_load_click_042.png",
+   "note": "an action frame: b3_load_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_theirs_043": {
+   "file": "shots/a_b3_theirs_043.png",
+   "note": "an action frame: b3_theirs",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b3_plan": {
+   "file": "shots/b3_plan.png",
+   "note": "the other copy loaded: the page lists what each side changed",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_go_to_044": {
+   "file": "shots/a_b3_go_to_044.png",
+   "note": "an action frame: b3_go_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_go_click_045": {
+   "file": "shots/a_b3_go_click_045.png",
+   "note": "an action frame: b3_go_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_say_046": {
+   "file": "shots/a_b3_say_046.png",
+   "note": "an action frame: b3_say",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_p3_047": {
+   "file": "shots/a_b3_p3_047.png",
+   "note": "an action frame: b3_p3",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b3_done": {
+   "file": "shots/b3_done.png",
+   "note": "merged: both figures and their totals are in the file",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b4_click_to_048": {
+   "file": "shots/a_b4_click_to_048.png",
+   "note": "an action frame: b4_click_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b4_click_click_049": {
+   "file": "shots/a_b4_click_click_049.png",
+   "note": "an action frame: b4_click_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b4_boxes_050": {
+   "file": "shots/a_b4_boxes_050.png",
+   "note": "an action frame: b4_boxes",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b4_res_051": {
+   "file": "shots/a_b4_res_051.png",
+   "note": "an action frame: b4_res",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b4_explain": {
+   "file": "shots/b4_explain.png",
+   "note": "a total clicked: the rows it adds, each figure boxed where it stands",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b5_files": {
+   "file": "shots/b5_files.png",
+   "note": "the merged invoice, page 1",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  }
+ },
+ "net": {
+  "pdfNonGet": [],
+  "pdfExternal": []
+ },
+ "made": "2026-12-02T13:46:03.454Z",
+ "base": "https://red1oon.github.io/bim-ootb/",
+ "ootb": "3db356d08eaee769252ef05ddf33dafbd9ea0466",
+ "ootbShort": "3db356d0",
+ "d": {
+  "f9Controls": true,
+  "f9Made": true,
+  "f9Ticks": true,
+  "f9TicksN": 6,
+  "f9Edit": true,
+  "f9EditTotal": "12,422.58",
+  "f9TickClick": true,
+  "f9Drag": true,
+  "f9Restore": true,
+  "f9Undo": true,
+  "f9HistEntries": 9,
+  "f9SavedHist": true,
+  "f9VerifyHist": true,
+  "f9VerifyEntries": 9,
+  "f9VerifyPlain": true,
+  "f9MergePlan": true,
+  "f9Merged": true,
+  "f9MergeRead": true,
+  "f9Explain": true,
+  "f9ExplainTotal": "12,322.58",
+  "f9Witnesses": true,
+  "f9MutantsAll": true,
+  "f9HsPerStep": true,
+  "f9HsSteps": 10,
+  "f9HsBudget": true,
+  "f9HsBudgetMs": 5,
+  "f9HsBudgetN": 1000,
+  "f9Corpus": true,
+  "f9HsScrubbed": 477,
+  "f9HsFiles": 90,
+  "f9McForked": 85,
+  "f9McMerged": 85,
+  "f9McAgree": 84,
+  "f9ExFigures": 1242,
+  "f9ExExplained": 48,
+  "f9ExFilesWith": 25,
+  "f9ExFiles": 91,
+  "f9McFiles": 90,
+  "f9HsEqual": 353,
+  "f9HsRefused": 124,
+  "f9NoUpload": true,
+  "f9NonGet": 0,
+  "f9External": 0,
+  "noUpload": true,
+  "f9Offline": true,
+  "f9NoDigSig": true,
+  "f9NoRefusal": true,
+  "f9Acts": true
+ },
+ "liveEqMain": {
+  "files": {
+   "pdf/index.html": "8f320ebc/8f320ebc",
+   "pdf/timeline.js": "7f96f3bf/7f96f3bf",
+   "pdf/timeline_ui.js": "d6f69a07/d6f69a07",
+   "pdf/verify.js": "d0145750/d0145750",
+   "pdf/verify_ui.js": "47bfa071/47bfa071",
+   "pdf/explain.js": "65c48969/65c48969",
+   "pdf/explain_ui.js": "c54e8307/c54e8307",
+   "pdf/merge_copies.js": "6d72e753/6d72e753",
+   "pdf/merge_copies_ui.js": "218d49d3/218d49d3",
+   "pdf/edit_layer.js": "32f44e3b/32f44e3b",
+   "pdf/pdf_write.js": "d41dda1e/d41dda1e",
+   "pdf/pdf_history.js": "1b4af154/1b4af154",
+   "pdf/pdf_open.js": "0ed3113d/0ed3113d",
+   "pdf/sw.js": "d90fe093/d90fe093"
+  },
+  "differ": [],
+  "minifiedMarkers": {
+   "erp": "not used by this film"
+  },
+  "at": "2026-12-02T13:46:07.176Z",
+  "overlayHash": "none"
+ },
+ "ink": [
+  {
+   "still": "b1_open",
+   "page": 2,
+   "drawn": true,
+   "ink": 0.00527,
+   "ref": 0.00527,
+   "pngInk": 0.01685,
+   "pngRef": 0.01685,
+   "ok": true,
+   "waitedMs": 942
+  },
+  {
+   "still": "b1_edit",
+   "page": 2,
+   "drawn": true,
+   "ink": 0.00527,
+   "ref": 0.00527,
+   "pngInk": 0.01897,
+   "pngRef": 0.01897,
+   "ok": true,
+   "waitedMs": 671
+  },
+  {
+   "still": "b1_view2",
+   "page": 2,
+   "drawn": true,
+   "ink": 0.00527,
+   "ref": 0.00527,
+   "pngInk": 0.01979,
+   "pngRef": 0.01979,
+   "ok": true,
+   "waitedMs": 627
+  },
+  {
+   "still": "b1_view1",
+   "page": 2,
+   "drawn": true,
+   "ink": 0.00527,
+   "ref": 0.00527,
+   "pngInk": 0.0202,
+   "pngRef": 0.0202,
+   "ok": true,
+   "waitedMs": 650
+  },
+  {
+   "still": "b1_restored",
+   "page": 2,
+   "drawn": true,
+   "ink": 0.00526,
+   "ref": 0.00527,
+   "pngInk": 0.01904,
+   "pngRef": 0.01904,
+   "ok": true,
+   "waitedMs": 601
+  },
+  {
+   "still": "b1_undone",
+   "page": 2,
+   "drawn": true,
+   "ink": 0.00527,
+   "ref": 0.00527,
+   "pngInk": 0.01921,
+   "pngRef": 0.01921,
+   "ok": true,
+   "waitedMs": 601
+  },
+  {
+   "still": "b2_hist",
+   "page": 2,
+   "drawn": true,
+   "ink": 0.00527,
+   "ref": 0.00527,
+   "pngInk": 0.02528,
+   "pngRef": 0.02528,
+   "ok": true,
+   "waitedMs": 895
+  },
+  {
+   "still": "b2_plain",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00363,
+   "ref": 0.00363,
+   "pngInk": 0.01995,
+   "pngRef": 0.01995,
+   "ok": true,
+   "waitedMs": 947
+  },
+  {
+   "still": "b3_open",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00363,
+   "ref": 0.00363,
+   "pngInk": 0.01135,
+   "pngRef": 0.01135,
+   "ok": true,
+   "waitedMs": 929
+  },
+  {
+   "still": "b3_plan",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00363,
+   "ref": 0.00363,
+   "pngInk": 0.01468,
+   "pngRef": 0.01468,
+   "ok": true,
+   "waitedMs": 639
+  },
+  {
+   "still": "b3_done",
+   "page": 2,
+   "drawn": true,
+   "ink": 0.00527,
+   "ref": 0.00527,
+   "pngInk": 0.01449,
+   "pngRef": 0.01449,
+   "ok": true,
+   "waitedMs": 967
+  },
+  {
+   "still": "b4_explain",
+   "page": 2,
+   "drawn": true,
+   "ink": 0.00527,
+   "ref": 0.00527,
+   "pngInk": 0.01683,
+   "pngRef": 0.01683,
+   "ok": true,
+   "waitedMs": 631
+  },
+  {
+   "still": "b5_files",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00363,
+   "ref": 0.00363,
+   "pngInk": 0.00698,
+   "pngRef": 0.00698,
+   "ok": true,
+   "waitedMs": 636
+  }
+ ],
+ "banner": [],
+ "top": [
+  {
+   "still": "b1_open",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b1_open",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b1_open",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b1_edit",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b1_edit",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b1_edit",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b1_view2",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b1_view2",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b1_view2",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b1_view1",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b1_view1",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b1_view1",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b1_restored",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b1_restored",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b1_restored",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b1_undone",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b1_undone",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b1_undone",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b2_hist",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b2_hist",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b2_hist",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b2_plain",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b2_plain",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b2_plain",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b3_open",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b3_open",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b3_open",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b3_plan",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b3_plan",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b3_plan",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b3_done",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b3_done",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b3_done",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b4_pos",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b4_pos",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b4_pos",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b4_explain",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b4_explain",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b4_explain",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b5_home",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b5_home",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b5_home",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b5_files",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b5_files",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b5_files",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  }
+ ],
+ "topControl": [
+  {
+   "kind": "canvas",
+   "what": "a crop whose top edge runs through the middle of the Consulting row of page 2",
+   "y": 130,
+   "cutThrough": 1,
+   "above": 31,
+   "below": 31
+  }
+ ],
+ "f8": {
+  "files": {
+   "inv": {
+    "file": "inv.pdf",
+    "bytes": 7405,
+    "sha": "d1e3029e46b1",
+    "what": "a MADE 3-page invoice, never saved by the page: a plain PDF",
+    "made": "MADE for this film (repo test fixture + vendored pdf-lib, temp folder, never committed); saved by the page where it says so"
+   },
+   "hist0": {
+    "file": "hist0.pdf",
+    "bytes": 9506,
+    "sha": "c0be0e2e2893",
+    "what": "the same invoice saved by the page in four edits (figure, table word, added word, picture moved)",
+    "made": "MADE for this film (repo test fixture + vendored pdf-lib, temp folder, never committed); saved by the page where it says so"
+   },
+   "fa": {
+    "file": "copy_A.pdf",
+    "bytes": 8885,
+    "sha": "7ff1b987ed1e",
+    "what": "copy A: the shared start plus one figure of page 2",
+    "made": "MADE for this film (repo test fixture + vendored pdf-lib, temp folder, never committed); saved by the page where it says so"
+   },
+   "fb": {
+    "file": "copy_B.pdf",
+    "bytes": 8635,
+    "sha": "032a26441fd1",
+    "what": "copy B: the shared start plus one figure of page 3",
+    "made": "MADE for this film (repo test fixture + vendored pdf-lib, temp folder, never committed); saved by the page where it says so"
+   }
+  },
+  "beats": {
+   "b1": {
+    "open": "§PDFED-OPEN ok=true file=\"hist0.pdf\" bytes=9506 pages=3 chars=410 outline=0 ms=467",
+    "budget0": "§TL-BUDGET entries=6 mode=ok ticksInDom=6 ms=5 heapMB=5",
+    "ticks0": [
+     {
+      "step": 1,
+      "words": "Step 1: p2 first read (20 cells)"
+     },
+     {
+      "step": 2,
+      "words": "Step 2: p2 C6: 3281.31 -> 3481.31 (+1 followed)"
+     },
+     {
+      "step": 3,
+      "words": "Step 3: p3 first read (20 cells)"
+     },
+     {
+      "step": 4,
+      "words": "Step 4: p3 B6: Review time -> Review hours"
+     },
+     {
+      "step": 5,
+      "words": "Step 5: p1 text added: \"Reviewed and approved\""
+     },
+     {
+      "step": 6,
+      "words": "Step 6: p1 picture 11 moved (10, 0 pt)"
+     }
+    ],
+    "hist": "§PDFHIST-STATE entries=6 verified=true carried=ok restarted=false text=\"History: 6 entries, verified, carried inside this file and continued. It is kept inside the PDF and the .xlsx you download.\"",
+    "before": "2,430.40",
+    "cells0": {
+     "C5": "2,430.40",
+     "C6": "3,481.31",
+     "C7": "3,404.23",
+     "C8": "3,006.64",
+     "C9": "12,322.58"
+    },
+    "sha0": "c0be0e2e2893",
+    "ptr": {
+     "x": 1241.8,
+     "y": 130.2
+    },
+    "editLog": "§EDSHEET-EDIT id=cC5 cell=C5 kind=cell ok=true old=\"2,430.40\" new=\"2,530.40\" font=Helvetica sub=none verdict=ADDS_UP entries=7 bytes=9510 edits=1",
+    "after": "2,530.40",
+    "cellsAfter": {
+     "C5": "2,530.40",
+     "C6": "3,481.31",
+     "C7": "3,404.23",
+     "C8": "3,006.64",
+     "C9": "12,422.58"
+    },
+    "ticks1": [
+     {
+      "step": 1,
+      "words": "Step 1: p2 first read (20 cells)"
+     },
+     {
+      "step": 2,
+      "words": "Step 2: p2 C6: 3281.31 -> 3481.31 (+1 followed)"
+     },
+     {
+      "step": 3,
+      "words": "Step 3: p3 first read (20 cells)"
+     },
+     {
+      "step": 4,
+      "words": "Step 4: p3 B6: Review time -> Review hours"
+     },
+     {
+      "step": 5,
+      "words": "Step 5: p1 text added: \"Reviewed and approved\""
+     },
+     {
+      "step": 6,
+      "words": "Step 6: p1 picture 11 moved (10, 0 pt)"
+     },
+     {
+      "step": 7,
+      "words": "Step 7: p2 C5: 2430.4 -> 2530.4 (+1 followed)"
+     }
+    ],
+    "sha1": "21ea72433400",
+    "tickWords": "Step 7: p2 C5: 2430.4 -> 2530.4 (+1 followed)",
+    "ptr2": {
+     "x": 229.5,
+     "y": 90
+    },
+    "view2": {
+     "step": 2,
+     "ok": true,
+     "n": 7,
+     "mode": "ok",
+     "running": false,
+     "banner": "Viewing step 2 of 7 - read-onlyBack to nowRestore to this stepyou, 2026-12-02 13:46 UTC (as recorded: this device's clock, not proof)",
+     "canvases": [
+      "1:2",
+      "2:2"
+     ]
+    },
+    "titles2": [
+     "C6: 3281.31 -> 3481.31",
+     "C9: 12122.58 -> 12322.58"
+    ],
+    "outline2": "§TL-OUTLINE step=2 boxes=2 of=2 p2:C6@477.2,142.1,520,152.3 p2:C9@471.1,202.1,520,212.3",
+    "card2": "Step 2 of 7: p2 C6: 3281.31 -> 3481.31 (+1 followed)you, 2026-12-02 13:46 UTC - as recorded (this device's clock, not proof)",
+    "cardLog": "§TL-CARD step=2 text=\"Step 2 of 7: p2 C6: 3281.31 -> 3481.31 (+1 followed)you, 2026-12-02 13:46 UTC - as recorded (this device's clock, not proof)\"",
+    "ptr3": {
+     "x": 229.5,
+     "y": 64
+    },
+    "view1": {
+     "step": 1,
+     "ok": true,
+     "n": 7,
+     "mode": "ok",
+     "running": false,
+     "banner": "Viewing step 1 of 7 - read-onlyBack to nowRestore to this stepreport-reader, 2026-12-02 13:46 UTC (as recorded: this device's clock, not proof)",
+     "canvases": [
+      "1:1",
+      "2:1"
+     ]
+    },
+    "view1Log": "§TL-VIEW step=1 of=7 ok=true inverses=0 fromStep=1 ms=881 bytes=9499 heapMB=33",
+    "dragLog": "§TL-DRAG end step=1",
+    "scrubs": 12,
+    "step1": {
+     "bytes": 9499,
+     "textEqual": [
+      true,
+      true,
+      true
+     ],
+     "pixelsDiffer": [
+      0,
+      0,
+      0
+     ]
+    },
+    "fig": {
+     "c6": true,
+     "tot": true,
+     "c5": true
+    },
+    "ptr4": {
+     "x": 629.8,
+     "y": 71
+    },
+    "restoreLog": "§TL-RESTORE step=1 ok=true entries=7->8 ops=27 bytes=9499 actor=\"you (restore to step 1)\"",
+    "restoreStat": "Restored to step 1 as step 8. Nothing was lost; Ctrl+Z takes it back.",
+    "ticks2": [
+     {
+      "step": 1,
+      "words": "Step 1: p2 first read (20 cells)"
+     },
+     {
+      "step": 2,
+      "words": "Step 2: p2 C6: 3281.31 -> 3481.31 (+1 followed)"
+     },
+     {
+      "step": 3,
+      "words": "Step 3: p3 first read (20 cells)"
+     },
+     {
+      "step": 4,
+      "words": "Step 4: p3 B6: Review time -> Review hours"
+     },
+     {
+      "step": 5,
+      "words": "Step 5: p1 text added: \"Reviewed and approved\""
+     },
+     {
+      "step": 6,
+      "words": "Step 6: p1 picture 11 moved (10, 0 pt)"
+     },
+     {
+      "step": 7,
+      "words": "Step 7: p2 C5: 2430.4 -> 2530.4 (+1 followed)"
+     },
+     {
+      "step": 8,
+      "words": "Step 8: restored to step 1 (27 changes) - no preview for this kind (a picture unreadable); steps before it cannot be shown"
+     }
+    ],
+    "st2": {
+     "layer": 2,
+     "current": 2,
+     "undo": 2,
+     "redo": 0,
+     "entries": 8,
+     "ep": "2"
+    },
+    "cellsRest": {
+     "C5": "2,430.40",
+     "C6": "3,281.31",
+     "C9": "12,122.58"
+    },
+    "undoLog": "§TL-UNDO restoreOf=1 entries=9 bytes=9510 recorded=true",
+    "sha2": "21ea72433400",
+    "ticks3": [
+     {
+      "step": 1,
+      "words": "Step 1: p2 first read (20 cells)"
+     },
+     {
+      "step": 2,
+      "words": "Step 2: p2 C6: 3281.31 -> 3481.31 (+1 followed)"
+     },
+     {
+      "step": 3,
+      "words": "Step 3: p3 first read (20 cells)"
+     },
+     {
+      "step": 4,
+      "words": "Step 4: p3 B6: Review time -> Review hours"
+     },
+     {
+      "step": 5,
+      "words": "Step 5: p1 text added: \"Reviewed and approved\""
+     },
+     {
+      "step": 6,
+      "words": "Step 6: p1 picture 11 moved (10, 0 pt)"
+     },
+     {
+      "step": 7,
+      "words": "Step 7: p2 C5: 2430.4 -> 2530.4 (+1 followed)"
+     },
+     {
+      "step": 8,
+      "words": "Step 8: restored to step 1 (27 changes) - no preview for this kind (a picture unreadable); steps before it cannot be shown"
+     },
+     {
+      "step": 9,
+      "words": "Step 9: undo: p2 C5: 2430.4 -> 2530.4 (+2 followed) - no preview for this kind (a figure edited before the text it printed was recorded (a file saved before the scrubber): its earlier print cannot be put back exactly); steps before it cannot be shown"
+     }
+    ],
+    "cellsUndo": {
+     "C5": "2,530.40",
+     "C6": "3,481.31",
+     "C9": "12,422.58"
+    },
+    "st3": {
+     "layer": 2,
+     "current": 2,
+     "undo": 1,
+     "redo": 1,
+     "entries": 9,
+     "ep": "2"
+    },
+    "dlName": "hist0_edited.pdf",
+    "dlHist": {
+     "lines": [
+      "{\"seq\":1,\"actor\":\"report-reader\",\"at\":\"2026-12-02T13:46:10.758Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"genesis\":true},\"ops\":20,\"opsDigest\":\"0210ce36f7e6471a0a0a3a52fbfac989f1f9a48c29861c371920c640a5deaf79\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"hash\":\"98f7c9e0db9374b84cd5d11f7a820caaffe40ce880df544c1a9173919b2ec56e\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A1\",\"before\":null,\"after\":{\"v\":\"Invoice lines, part 1\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A4\",\"before\":null,\"after\":{\"v\":\"Item\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B4\",\"before\":null,\"after\":{\"v\":\"Description\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C4\",\"before\":null,\"after\":{\"v\":\"Amount\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A5\",\"before\":null,\"after\":{\"v\":\"2010\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B5\",\"before\":null,\"after\":{\"v\":\"Consulting\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C5\",\"before\":null,\"after\":{\"v\":2430.4,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A6\",\"before\":null,\"after\":{\"v\":\"2020\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B6\",\"before\":null,\"after\":{\"v\":\"Training days\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C6\",\"before\":null,\"after\":{\"v\":3281.31,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A7\",\"before\":null,\"after\":{\"v\":\"2100\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B7\",\"before\":null,\"after\":{\"v\":\"Materials\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C7\",\"before\":null,\"after\":{\"v\":3404.23,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A8\",\"before\":null,\"after\":{\"v\":\"2200\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B8\",\"before\":null,\"after\":{\"v\":\"Courier\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C8\",\"before\":null,\"after\":{\"v\":3006.64,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B9\",\"before\":null,\"after\":{\"v\":\"Total\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C9\",\"before\":null,\"after\":{\"v\":12122.58,\"f\":\"SUM(C5:C8)\"}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A12\",\"before\":null,\"after\":{\"v\":\"Prepared for the board\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B39\",\"before\":null,\"after\":{\"v\":\"Page 2 of 3\",\"f\":null}}]}}",
+      "{\"seq\":2,\"actor\":\"you\",\"at\":\"2026-12-02T13:46:11.077Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"was\":{\"Report p2\":{\"C6\":\"3,281.31\",\"C9\":\"12,122.58\"}}},\"ops\":2,\"opsDigest\":\"e94525fe7cfdf3e5b888ef629e13ff8b2b6f2ec2aa0dff9dc70498db696f5336\",\"prev\":\"98f7c9e0db9374b84cd5d11f7a820caaffe40ce880df544c1a9173919b2ec56e\",\"hash\":\"7ae7499004e466810ba069b4468e6d928c64f5154acaeb679bd6a275ce15aece\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C6\",\"before\":{\"v\":3281.31,\"f\":null},\"after\":{\"v\":3481.31,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C9\",\"before\":{\"v\":12122.58,\"f\":\"SUM(C5:C8)\"},\"after\":{\"v\":12322.58,\"f\":\"SUM(C5:C8)\"}}]}}",
+      "{\"seq\":3,\"actor\":\"report-reader\",\"at\":\"2026-12-02T13:46:12.166Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1},\"ops\":20,\"opsDigest\":\"f94385390f8f1bc6869b4c287b4f163ce583a3f5d3f4296fe18837ee53559d13\",\"prev\":\"7ae7499004e466810ba069b4468e6d928c64f5154acaeb679bd6a275ce15aece\",\"hash\":\"00bb9002b57811044d83c871ef8f3900e80c58e7a4be12a063aed59e1d715a9b\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A1\",\"before\":null,\"after\":{\"v\":\"Invoice lines, part 2\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A4\",\"before\":null,\"after\":{\"v\":\"Item\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B4\",\"before\":null,\"after\":{\"v\":\"Description\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C4\",\"before\":null,\"after\":{\"v\":\"Amount\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A5\",\"before\":null,\"after\":{\"v\":\"3010\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B5\",\"before\":null,\"after\":{\"v\":\"Design work\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C5\",\"before\":null,\"after\":{\"v\":6835.46,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A6\",\"before\":null,\"after\":{\"v\":\"3020\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B6\",\"before\":null,\"after\":{\"v\":\"Review time\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C6\",\"before\":null,\"after\":{\"v\":4531,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A7\",\"before\":null,\"after\":{\"v\":\"3100\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B7\",\"before\":null,\"after\":{\"v\":\"Setup\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C7\",\"before\":null,\"after\":{\"v\":2144.45,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A8\",\"before\":null,\"after\":{\"v\":\"3200\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B8\",\"before\":null,\"after\":{\"v\":\"Handling\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C8\",\"before\":null,\"after\":{\"v\":2555.61,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B9\",\"before\":null,\"after\":{\"v\":\"Total\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C9\",\"before\":null,\"after\":{\"v\":16066.52,\"f\":\"SUM(C5:C8)\"}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A12\",\"before\":null,\"after\":{\"v\":\"Payment due in thirty days\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B39\",\"before\":null,\"after\":{\"v\":\"Page 3 of 3\",\"f\":null}}]}}",
+      "{\"seq\":4,\"actor\":\"you\",\"at\":\"2026-12-02T13:46:12.497Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"was\":{\"Report p3\":{\"B6\":\"Review time\"}}},\"ops\":1,\"opsDigest\":\"f164188c33da2b4ec4bfdc368f5f1b6292098f8d79b8016db17bd26a0ce5fd5c\",\"prev\":\"00bb9002b57811044d83c871ef8f3900e80c58e7a4be12a063aed59e1d715a9b\",\"hash\":\"188834e3867bc105bda33ec79aa4da8d3922b8d4817755647069bcce1661b835\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B6\",\"before\":{\"v\":\"Review time\",\"f\":null},\"after\":{\"v\":\"Review hours\",\"f\":null}}]}}",
+      "{\"seq\":5,\"actor\":\"you\",\"at\":\"2026-12-02T13:46:13.757Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1},\"ops\":2,\"opsDigest\":\"ce5c9a9af09ef1d0f9003663cf842795073ca7aee9eb4a23735ab75e753dc078\",\"prev\":\"188834e3867bc105bda33ec79aa4da8d3922b8d4817755647069bcce1661b835\",\"hash\":\"c002d12bd890bd78019ee743bab12e75b0d2e40a81b62da2ce6dc9577f40ffdf\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_add\",\"cell\":\"A1\",\"before\":null,\"after\":{\"v\":\"Reviewed and approved\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_add\",\"cell\":\"B1\",\"before\":null,\"after\":{\"v\":\"99.53 269.18 Helvetica 12 #000000\",\"f\":null}}]}}",
+      "{\"seq\":6,\"actor\":\"you\",\"at\":\"2026-12-02T13:46:15.015Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1},\"ops\":2,\"opsDigest\":\"1b0920f8780474be5a4d440d353b3f6b627145f72721ed5ba7d1e6e9538374cc\",\"prev\":\"c002d12bd890bd78019ee743bab12e75b0d2e40a81b62da2ce6dc9577f40ffdf\",\"hash\":\"210b7591e6547a3e0196e5cc9316334cf98d7e01c151a2cd0b831c4d86d70fd5\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_pic\",\"cell\":\"A11\",\"before\":null,\"after\":{\"v\":\"box 370,104,498,200; crop none; image 11\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_pic\",\"cell\":\"B11\",\"before\":null,\"after\":{\"v\":\"\\\"box 360,104,488,200; crop none; image 11\\\"\",\"f\":null}}]}}",
+      "{\"seq\":7,\"actor\":\"you\",\"at\":\"2026-12-02T13:46:47.451Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"was\":{\"Report p2\":{\"C5\":\"2,430.40\",\"C9\":\"12,322.58\"}}},\"ops\":2,\"opsDigest\":\"8bd2b21016bb275621f34f6620f797e1dd17dc60474cea80d3a5188a4ea0012c\",\"prev\":\"210b7591e6547a3e0196e5cc9316334cf98d7e01c151a2cd0b831c4d86d70fd5\",\"hash\":\"9b6c6b59d2ee1f193861021f7726c1bbb21edd1cb36637130e72c70ee2a6752a\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C5\",\"before\":{\"v\":2430.4,\"f\":null},\"after\":{\"v\":2530.4,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C9\",\"before\":{\"v\":12322.58,\"f\":\"SUM(C5:C8)\"},\"after\":{\"v\":12422.58,\"f\":\"SUM(C5:C8)\"}}]}}",
+      "{\"seq\":8,\"actor\":\"you (restore to step 1)\",\"at\":\"2026-12-02T13:47:34.523Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"was\":{\"Report p2\":{\"C5\":\"2,530.40\",\"C6\":\"3,481.31\",\"C9\":\"12,422.58\"},\"Report p3\":{\"C5\":\"6,835.46\",\"C6\":\"4,531.00\",\"C7\":\"2,144.45\",\"C8\":\"2,555.61\",\"C9\":\"16,066.52\"}}},\"ops\":27,\"opsDigest\":\"d169561ad50c9293a4f324e70516930bbc6e93ae5706d92c3a5745c367a65a1d\",\"prev\":\"9b6c6b59d2ee1f193861021f7726c1bbb21edd1cb36637130e72c70ee2a6752a\",\"hash\":\"0799b92917ae17d270337e558f33c4e81eaa7e45c4d730eb1d42e163b5d7943d\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C5\",\"before\":{\"v\":2530.4,\"f\":null},\"after\":{\"v\":2430.4,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C6\",\"before\":{\"v\":3481.31,\"f\":null},\"after\":{\"v\":3281.31,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C9\",\"before\":{\"v\":12422.58,\"f\":\"SUM(C5:C8)\"},\"after\":{\"v\":12122.58,\"f\":\"SUM(C5:C8)\"}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A1\",\"before\":{\"v\":\"Invoice lines, part 2\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A4\",\"before\":{\"v\":\"Item\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B4\",\"before\":{\"v\":\"Description\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C4\",\"before\":{\"v\":\"Amount\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A5\",\"before\":{\"v\":\"3010\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B5\",\"before\":{\"v\":\"Design work\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C5\",\"before\":{\"v\":6835.46,\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A6\",\"before\":{\"v\":\"3020\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B6\",\"before\":{\"v\":\"Review hours\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C6\",\"before\":{\"v\":4531,\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A7\",\"before\":{\"v\":\"3100\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B7\",\"before\":{\"v\":\"Setup\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C7\",\"before\":{\"v\":2144.45,\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A8\",\"before\":{\"v\":\"3200\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B8\",\"before\":{\"v\":\"Handling\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C8\",\"before\":{\"v\":2555.61,\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B9\",\"before\":{\"v\":\"Total\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C9\",\"before\":{\"v\":16066.52,\"f\":\"SUM(C5:C8)\"},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A12\",\"before\":{\"v\":\"Payment due in thirty days\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B39\",\"before\":{\"v\":\"Page 3 of 3\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_add\",\"cell\":\"A1\",\"before\":{\"v\":\"Reviewed and approved\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_add\",\"cell\":\"B1\",\"before\":{\"v\":\"99.53 269.18 Helvetica 12 #000000\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_pic\",\"cell\":\"A11\",\"before\":{\"v\":\"box 370,104,498,200; crop none; image 11\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_pic\",\"cell\":\"B11\",\"before\":{\"v\":\"\\\"box 360,104,488,200; crop none; image 11\\\"\",\"f\":null},\"after\":null}]}}",
+      "{\"seq\":9,\"actor\":\"you (undo)\",\"at\":\"2026-12-02T13:47:44.674Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1},\"ops\":27,\"opsDigest\":\"d6d7d8af0c805c17c4234ee818c05d6da4b24e5248e28e1063accb70b7d2b488\",\"prev\":\"0799b92917ae17d270337e558f33c4e81eaa7e45c4d730eb1d42e163b5d7943d\",\"hash\":\"f9dce2f512392c049c3ffae8f4b7a0974a21f39549408679d828dcdde3d70188\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C5\",\"before\":{\"v\":2430.4,\"f\":null},\"after\":{\"v\":2530.4,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C6\",\"before\":{\"v\":3281.31,\"f\":null},\"after\":{\"v\":3481.31,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C9\",\"before\":{\"v\":12122.58,\"f\":\"SUM(C5:C8)\"},\"after\":{\"v\":12422.58,\"f\":\"SUM(C5:C8)\"}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A1\",\"before\":null,\"after\":{\"v\":\"Invoice lines, part 2\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A4\",\"before\":null,\"after\":{\"v\":\"Item\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B4\",\"before\":null,\"after\":{\"v\":\"Description\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C4\",\"before\":null,\"after\":{\"v\":\"Amount\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A5\",\"before\":null,\"after\":{\"v\":\"3010\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B5\",\"before\":null,\"after\":{\"v\":\"Design work\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C5\",\"before\":null,\"after\":{\"v\":6835.46,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A6\",\"before\":null,\"after\":{\"v\":\"3020\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B6\",\"before\":null,\"after\":{\"v\":\"Review hours\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C6\",\"before\":null,\"after\":{\"v\":4531,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A7\",\"before\":null,\"after\":{\"v\":\"3100\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B7\",\"before\":null,\"after\":{\"v\":\"Setup\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C7\",\"before\":null,\"after\":{\"v\":2144.45,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A8\",\"before\":null,\"after\":{\"v\":\"3200\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B8\",\"before\":null,\"after\":{\"v\":\"Handling\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C8\",\"before\":null,\"after\":{\"v\":2555.61,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B9\",\"before\":null,\"after\":{\"v\":\"Total\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C9\",\"before\":null,\"after\":{\"v\":16066.52,\"f\":\"SUM(C5:C8)\"}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A12\",\"before\":null,\"after\":{\"v\":\"Payment due in thirty days\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B39\",\"before\":null,\"after\":{\"v\":\"Page 3 of 3\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_add\",\"cell\":\"A1\",\"before\":null,\"after\":{\"v\":\"Reviewed and approved\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_add\",\"cell\":\"B1\",\"before\":null,\"after\":{\"v\":\"99.53 269.18 Helvetica 12 #000000\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_pic\",\"cell\":\"A11\",\"before\":null,\"after\":{\"v\":\"box 370,104,498,200; crop none; image 11\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_pic\",\"cell\":\"B11\",\"before\":null,\"after\":{\"v\":\"\\\"box 360,104,488,200; crop none; image 11\\\"\",\"f\":null}}]}}"
+     ],
+     "ok": true,
+     "entries": 9,
+     "first": {
+      "seq": 1,
+      "actor": "report-reader",
+      "at": "2026-12-02T13:46:10.758Z",
+      "meta": {
+       "kind": "sheet-history",
+       "v": 1,
+       "genesis": true
+      },
+      "ops": 20,
+      "opsDigest": "0210ce36f7e6471a0a0a3a52fbfac989f1f9a48c29861c371920c640a5deaf79",
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "98f7c9e0db9374b84cd5d11f7a820caaffe40ce880df544c1a9173919b2ec56e",
+      "payload": {
+       "ops": [
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "A1",
+         "before": null,
+         "after": {
+          "v": "Invoice lines, part 1",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "A4",
+         "before": null,
+         "after": {
+          "v": "Item",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "B4",
+         "before": null,
+         "after": {
+          "v": "Description",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "C4",
+         "before": null,
+         "after": {
+          "v": "Amount",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "A5",
+         "before": null,
+         "after": {
+          "v": "2010",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "B5",
+         "before": null,
+         "after": {
+          "v": "Consulting",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "C5",
+         "before": null,
+         "after": {
+          "v": 2430.4,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "A6",
+         "before": null,
+         "after": {
+          "v": "2020",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "B6",
+         "before": null,
+         "after": {
+          "v": "Training days",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "C6",
+         "before": null,
+         "after": {
+          "v": 3281.31,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "A7",
+         "before": null,
+         "after": {
+          "v": "2100",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "B7",
+         "before": null,
+         "after": {
+          "v": "Materials",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "C7",
+         "before": null,
+         "after": {
+          "v": 3404.23,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "A8",
+         "before": null,
+         "after": {
+          "v": "2200",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "B8",
+         "before": null,
+         "after": {
+          "v": "Courier",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "C8",
+         "before": null,
+         "after": {
+          "v": 3006.64,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "B9",
+         "before": null,
+         "after": {
+          "v": "Total",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "C9",
+         "before": null,
+         "after": {
+          "v": 12122.58,
+          "f": "SUM(C5:C8)"
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "A12",
+         "before": null,
+         "after": {
+          "v": "Prepared for the board",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "B39",
+         "before": null,
+         "after": {
+          "v": "Page 2 of 3",
+          "f": null
+         }
+        }
+       ]
+      }
+     },
+     "last": {
+      "seq": 9,
+      "actor": "you (undo)",
+      "at": "2026-12-02T13:47:44.674Z",
+      "meta": {
+       "kind": "sheet-history",
+       "v": 1
+      },
+      "ops": 27,
+      "opsDigest": "d6d7d8af0c805c17c4234ee818c05d6da4b24e5248e28e1063accb70b7d2b488",
+      "prev": "0799b92917ae17d270337e558f33c4e81eaa7e45c4d730eb1d42e163b5d7943d",
+      "hash": "f9dce2f512392c049c3ffae8f4b7a0974a21f39549408679d828dcdde3d70188",
+      "payload": {
+       "ops": [
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "C5",
+         "before": {
+          "v": 2430.4,
+          "f": null
+         },
+         "after": {
+          "v": 2530.4,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "C6",
+         "before": {
+          "v": 3281.31,
+          "f": null
+         },
+         "after": {
+          "v": 3481.31,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "C9",
+         "before": {
+          "v": 12122.58,
+          "f": "SUM(C5:C8)"
+         },
+         "after": {
+          "v": 12422.58,
+          "f": "SUM(C5:C8)"
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A1",
+         "before": null,
+         "after": {
+          "v": "Invoice lines, part 2",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A4",
+         "before": null,
+         "after": {
+          "v": "Item",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B4",
+         "before": null,
+         "after": {
+          "v": "Description",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C4",
+         "before": null,
+         "after": {
+          "v": "Amount",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A5",
+         "before": null,
+         "after": {
+          "v": "3010",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B5",
+         "before": null,
+         "after": {
+          "v": "Design work",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C5",
+         "before": null,
+         "after": {
+          "v": 6835.46,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A6",
+         "before": null,
+         "after": {
+          "v": "3020",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B6",
+         "before": null,
+         "after": {
+          "v": "Review hours",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C6",
+         "before": null,
+         "after": {
+          "v": 4531,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A7",
+         "before": null,
+         "after": {
+          "v": "3100",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B7",
+         "before": null,
+         "after": {
+          "v": "Setup",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C7",
+         "before": null,
+         "after": {
+          "v": 2144.45,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A8",
+         "before": null,
+         "after": {
+          "v": "3200",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B8",
+         "before": null,
+         "after": {
+          "v": "Handling",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C8",
+         "before": null,
+         "after": {
+          "v": 2555.61,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B9",
+         "before": null,
+         "after": {
+          "v": "Total",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C9",
+         "before": null,
+         "after": {
+          "v": 16066.52,
+          "f": "SUM(C5:C8)"
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A12",
+         "before": null,
+         "after": {
+          "v": "Payment due in thirty days",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B39",
+         "before": null,
+         "after": {
+          "v": "Page 3 of 3",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "_door_add",
+         "cell": "A1",
+         "before": null,
+         "after": {
+          "v": "Reviewed and approved",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "_door_add",
+         "cell": "B1",
+         "before": null,
+         "after": {
+          "v": "99.53 269.18 Helvetica 12 #000000",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "_door_pic",
+         "cell": "A11",
+         "before": null,
+         "after": {
+          "v": "box 370,104,498,200; crop none; image 11",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "_door_pic",
+         "cell": "B11",
+         "before": null,
+         "after": {
+          "v": "\"box 360,104,488,200; crop none; image 11\"",
+          "f": null
+         }
+        }
+       ]
+      }
+     }
+    },
+    "wantTot": [
+     "12,322.58",
+     "12,422.58"
+    ]
+   },
+   "b2": {
+    "open": "§PDFED-OPEN ok=true file=\"pdf9_hist0_edited.pdf\" bytes=10208 pages=3 chars=410 outline=0 ms=283",
+    "fileSha": "216ad5f07972aecc6bf15ae8b65c34528df6f419f3efc935e865f62979121704",
+    "hist": {
+     "lines": [
+      "{\"seq\":1,\"actor\":\"report-reader\",\"at\":\"2026-12-02T13:46:10.758Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"genesis\":true},\"ops\":20,\"opsDigest\":\"0210ce36f7e6471a0a0a3a52fbfac989f1f9a48c29861c371920c640a5deaf79\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"hash\":\"98f7c9e0db9374b84cd5d11f7a820caaffe40ce880df544c1a9173919b2ec56e\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A1\",\"before\":null,\"after\":{\"v\":\"Invoice lines, part 1\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A4\",\"before\":null,\"after\":{\"v\":\"Item\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B4\",\"before\":null,\"after\":{\"v\":\"Description\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C4\",\"before\":null,\"after\":{\"v\":\"Amount\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A5\",\"before\":null,\"after\":{\"v\":\"2010\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B5\",\"before\":null,\"after\":{\"v\":\"Consulting\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C5\",\"before\":null,\"after\":{\"v\":2430.4,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A6\",\"before\":null,\"after\":{\"v\":\"2020\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B6\",\"before\":null,\"after\":{\"v\":\"Training days\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C6\",\"before\":null,\"after\":{\"v\":3281.31,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A7\",\"before\":null,\"after\":{\"v\":\"2100\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B7\",\"before\":null,\"after\":{\"v\":\"Materials\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C7\",\"before\":null,\"after\":{\"v\":3404.23,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A8\",\"before\":null,\"after\":{\"v\":\"2200\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B8\",\"before\":null,\"after\":{\"v\":\"Courier\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C8\",\"before\":null,\"after\":{\"v\":3006.64,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B9\",\"before\":null,\"after\":{\"v\":\"Total\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C9\",\"before\":null,\"after\":{\"v\":12122.58,\"f\":\"SUM(C5:C8)\"}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A12\",\"before\":null,\"after\":{\"v\":\"Prepared for the board\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B39\",\"before\":null,\"after\":{\"v\":\"Page 2 of 3\",\"f\":null}}]}}",
+      "{\"seq\":2,\"actor\":\"you\",\"at\":\"2026-12-02T13:46:11.077Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"was\":{\"Report p2\":{\"C6\":\"3,281.31\",\"C9\":\"12,122.58\"}}},\"ops\":2,\"opsDigest\":\"e94525fe7cfdf3e5b888ef629e13ff8b2b6f2ec2aa0dff9dc70498db696f5336\",\"prev\":\"98f7c9e0db9374b84cd5d11f7a820caaffe40ce880df544c1a9173919b2ec56e\",\"hash\":\"7ae7499004e466810ba069b4468e6d928c64f5154acaeb679bd6a275ce15aece\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C6\",\"before\":{\"v\":3281.31,\"f\":null},\"after\":{\"v\":3481.31,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C9\",\"before\":{\"v\":12122.58,\"f\":\"SUM(C5:C8)\"},\"after\":{\"v\":12322.58,\"f\":\"SUM(C5:C8)\"}}]}}",
+      "{\"seq\":3,\"actor\":\"report-reader\",\"at\":\"2026-12-02T13:46:12.166Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1},\"ops\":20,\"opsDigest\":\"f94385390f8f1bc6869b4c287b4f163ce583a3f5d3f4296fe18837ee53559d13\",\"prev\":\"7ae7499004e466810ba069b4468e6d928c64f5154acaeb679bd6a275ce15aece\",\"hash\":\"00bb9002b57811044d83c871ef8f3900e80c58e7a4be12a063aed59e1d715a9b\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A1\",\"before\":null,\"after\":{\"v\":\"Invoice lines, part 2\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A4\",\"before\":null,\"after\":{\"v\":\"Item\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B4\",\"before\":null,\"after\":{\"v\":\"Description\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C4\",\"before\":null,\"after\":{\"v\":\"Amount\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A5\",\"before\":null,\"after\":{\"v\":\"3010\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B5\",\"before\":null,\"after\":{\"v\":\"Design work\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C5\",\"before\":null,\"after\":{\"v\":6835.46,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A6\",\"before\":null,\"after\":{\"v\":\"3020\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B6\",\"before\":null,\"after\":{\"v\":\"Review time\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C6\",\"before\":null,\"after\":{\"v\":4531,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A7\",\"before\":null,\"after\":{\"v\":\"3100\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B7\",\"before\":null,\"after\":{\"v\":\"Setup\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C7\",\"before\":null,\"after\":{\"v\":2144.45,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A8\",\"before\":null,\"after\":{\"v\":\"3200\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B8\",\"before\":null,\"after\":{\"v\":\"Handling\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C8\",\"before\":null,\"after\":{\"v\":2555.61,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B9\",\"before\":null,\"after\":{\"v\":\"Total\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C9\",\"before\":null,\"after\":{\"v\":16066.52,\"f\":\"SUM(C5:C8)\"}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A12\",\"before\":null,\"after\":{\"v\":\"Payment due in thirty days\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B39\",\"before\":null,\"after\":{\"v\":\"Page 3 of 3\",\"f\":null}}]}}",
+      "{\"seq\":4,\"actor\":\"you\",\"at\":\"2026-12-02T13:46:12.497Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"was\":{\"Report p3\":{\"B6\":\"Review time\"}}},\"ops\":1,\"opsDigest\":\"f164188c33da2b4ec4bfdc368f5f1b6292098f8d79b8016db17bd26a0ce5fd5c\",\"prev\":\"00bb9002b57811044d83c871ef8f3900e80c58e7a4be12a063aed59e1d715a9b\",\"hash\":\"188834e3867bc105bda33ec79aa4da8d3922b8d4817755647069bcce1661b835\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B6\",\"before\":{\"v\":\"Review time\",\"f\":null},\"after\":{\"v\":\"Review hours\",\"f\":null}}]}}",
+      "{\"seq\":5,\"actor\":\"you\",\"at\":\"2026-12-02T13:46:13.757Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1},\"ops\":2,\"opsDigest\":\"ce5c9a9af09ef1d0f9003663cf842795073ca7aee9eb4a23735ab75e753dc078\",\"prev\":\"188834e3867bc105bda33ec79aa4da8d3922b8d4817755647069bcce1661b835\",\"hash\":\"c002d12bd890bd78019ee743bab12e75b0d2e40a81b62da2ce6dc9577f40ffdf\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_add\",\"cell\":\"A1\",\"before\":null,\"after\":{\"v\":\"Reviewed and approved\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_add\",\"cell\":\"B1\",\"before\":null,\"after\":{\"v\":\"99.53 269.18 Helvetica 12 #000000\",\"f\":null}}]}}",
+      "{\"seq\":6,\"actor\":\"you\",\"at\":\"2026-12-02T13:46:15.015Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1},\"ops\":2,\"opsDigest\":\"1b0920f8780474be5a4d440d353b3f6b627145f72721ed5ba7d1e6e9538374cc\",\"prev\":\"c002d12bd890bd78019ee743bab12e75b0d2e40a81b62da2ce6dc9577f40ffdf\",\"hash\":\"210b7591e6547a3e0196e5cc9316334cf98d7e01c151a2cd0b831c4d86d70fd5\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_pic\",\"cell\":\"A11\",\"before\":null,\"after\":{\"v\":\"box 370,104,498,200; crop none; image 11\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_pic\",\"cell\":\"B11\",\"before\":null,\"after\":{\"v\":\"\\\"box 360,104,488,200; crop none; image 11\\\"\",\"f\":null}}]}}",
+      "{\"seq\":7,\"actor\":\"you\",\"at\":\"2026-12-02T13:46:47.451Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"was\":{\"Report p2\":{\"C5\":\"2,430.40\",\"C9\":\"12,322.58\"}}},\"ops\":2,\"opsDigest\":\"8bd2b21016bb275621f34f6620f797e1dd17dc60474cea80d3a5188a4ea0012c\",\"prev\":\"210b7591e6547a3e0196e5cc9316334cf98d7e01c151a2cd0b831c4d86d70fd5\",\"hash\":\"9b6c6b59d2ee1f193861021f7726c1bbb21edd1cb36637130e72c70ee2a6752a\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C5\",\"before\":{\"v\":2430.4,\"f\":null},\"after\":{\"v\":2530.4,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C9\",\"before\":{\"v\":12322.58,\"f\":\"SUM(C5:C8)\"},\"after\":{\"v\":12422.58,\"f\":\"SUM(C5:C8)\"}}]}}",
+      "{\"seq\":8,\"actor\":\"you (restore to step 1)\",\"at\":\"2026-12-02T13:47:34.523Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"was\":{\"Report p2\":{\"C5\":\"2,530.40\",\"C6\":\"3,481.31\",\"C9\":\"12,422.58\"},\"Report p3\":{\"C5\":\"6,835.46\",\"C6\":\"4,531.00\",\"C7\":\"2,144.45\",\"C8\":\"2,555.61\",\"C9\":\"16,066.52\"}}},\"ops\":27,\"opsDigest\":\"d169561ad50c9293a4f324e70516930bbc6e93ae5706d92c3a5745c367a65a1d\",\"prev\":\"9b6c6b59d2ee1f193861021f7726c1bbb21edd1cb36637130e72c70ee2a6752a\",\"hash\":\"0799b92917ae17d270337e558f33c4e81eaa7e45c4d730eb1d42e163b5d7943d\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C5\",\"before\":{\"v\":2530.4,\"f\":null},\"after\":{\"v\":2430.4,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C6\",\"before\":{\"v\":3481.31,\"f\":null},\"after\":{\"v\":3281.31,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C9\",\"before\":{\"v\":12422.58,\"f\":\"SUM(C5:C8)\"},\"after\":{\"v\":12122.58,\"f\":\"SUM(C5:C8)\"}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A1\",\"before\":{\"v\":\"Invoice lines, part 2\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A4\",\"before\":{\"v\":\"Item\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B4\",\"before\":{\"v\":\"Description\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C4\",\"before\":{\"v\":\"Amount\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A5\",\"before\":{\"v\":\"3010\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B5\",\"before\":{\"v\":\"Design work\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C5\",\"before\":{\"v\":6835.46,\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A6\",\"before\":{\"v\":\"3020\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B6\",\"before\":{\"v\":\"Review hours\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C6\",\"before\":{\"v\":4531,\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A7\",\"before\":{\"v\":\"3100\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B7\",\"before\":{\"v\":\"Setup\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C7\",\"before\":{\"v\":2144.45,\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A8\",\"before\":{\"v\":\"3200\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B8\",\"before\":{\"v\":\"Handling\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C8\",\"before\":{\"v\":2555.61,\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B9\",\"before\":{\"v\":\"Total\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C9\",\"before\":{\"v\":16066.52,\"f\":\"SUM(C5:C8)\"},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A12\",\"before\":{\"v\":\"Payment due in thirty days\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B39\",\"before\":{\"v\":\"Page 3 of 3\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_add\",\"cell\":\"A1\",\"before\":{\"v\":\"Reviewed and approved\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_add\",\"cell\":\"B1\",\"before\":{\"v\":\"99.53 269.18 Helvetica 12 #000000\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_pic\",\"cell\":\"A11\",\"before\":{\"v\":\"box 370,104,498,200; crop none; image 11\",\"f\":null},\"after\":null},{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_pic\",\"cell\":\"B11\",\"before\":{\"v\":\"\\\"box 360,104,488,200; crop none; image 11\\\"\",\"f\":null},\"after\":null}]}}",
+      "{\"seq\":9,\"actor\":\"you (undo)\",\"at\":\"2026-12-02T13:47:44.674Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1},\"ops\":27,\"opsDigest\":\"d6d7d8af0c805c17c4234ee818c05d6da4b24e5248e28e1063accb70b7d2b488\",\"prev\":\"0799b92917ae17d270337e558f33c4e81eaa7e45c4d730eb1d42e163b5d7943d\",\"hash\":\"f9dce2f512392c049c3ffae8f4b7a0974a21f39549408679d828dcdde3d70188\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C5\",\"before\":{\"v\":2430.4,\"f\":null},\"after\":{\"v\":2530.4,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C6\",\"before\":{\"v\":3281.31,\"f\":null},\"after\":{\"v\":3481.31,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C9\",\"before\":{\"v\":12122.58,\"f\":\"SUM(C5:C8)\"},\"after\":{\"v\":12422.58,\"f\":\"SUM(C5:C8)\"}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A1\",\"before\":null,\"after\":{\"v\":\"Invoice lines, part 2\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A4\",\"before\":null,\"after\":{\"v\":\"Item\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B4\",\"before\":null,\"after\":{\"v\":\"Description\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C4\",\"before\":null,\"after\":{\"v\":\"Amount\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A5\",\"before\":null,\"after\":{\"v\":\"3010\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B5\",\"before\":null,\"after\":{\"v\":\"Design work\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C5\",\"before\":null,\"after\":{\"v\":6835.46,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A6\",\"before\":null,\"after\":{\"v\":\"3020\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B6\",\"before\":null,\"after\":{\"v\":\"Review hours\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C6\",\"before\":null,\"after\":{\"v\":4531,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A7\",\"before\":null,\"after\":{\"v\":\"3100\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B7\",\"before\":null,\"after\":{\"v\":\"Setup\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C7\",\"before\":null,\"after\":{\"v\":2144.45,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A8\",\"before\":null,\"after\":{\"v\":\"3200\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B8\",\"before\":null,\"after\":{\"v\":\"Handling\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C8\",\"before\":null,\"after\":{\"v\":2555.61,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B9\",\"before\":null,\"after\":{\"v\":\"Total\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C9\",\"before\":null,\"after\":{\"v\":16066.52,\"f\":\"SUM(C5:C8)\"}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A12\",\"before\":null,\"after\":{\"v\":\"Payment due in thirty days\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B39\",\"before\":null,\"after\":{\"v\":\"Page 3 of 3\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_add\",\"cell\":\"A1\",\"before\":null,\"after\":{\"v\":\"Reviewed and approved\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_add\",\"cell\":\"B1\",\"before\":null,\"after\":{\"v\":\"99.53 269.18 Helvetica 12 #000000\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_pic\",\"cell\":\"A11\",\"before\":null,\"after\":{\"v\":\"box 370,104,498,200; crop none; image 11\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_pic\",\"cell\":\"B11\",\"before\":null,\"after\":{\"v\":\"\\\"box 360,104,488,200; crop none; image 11\\\"\",\"f\":null}}]}}"
+     ],
+     "ok": true,
+     "entries": 9,
+     "first": {
+      "seq": 1,
+      "actor": "report-reader",
+      "at": "2026-12-02T13:46:10.758Z",
+      "meta": {
+       "kind": "sheet-history",
+       "v": 1,
+       "genesis": true
+      },
+      "ops": 20,
+      "opsDigest": "0210ce36f7e6471a0a0a3a52fbfac989f1f9a48c29861c371920c640a5deaf79",
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "98f7c9e0db9374b84cd5d11f7a820caaffe40ce880df544c1a9173919b2ec56e",
+      "payload": {
+       "ops": [
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "A1",
+         "before": null,
+         "after": {
+          "v": "Invoice lines, part 1",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "A4",
+         "before": null,
+         "after": {
+          "v": "Item",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "B4",
+         "before": null,
+         "after": {
+          "v": "Description",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "C4",
+         "before": null,
+         "after": {
+          "v": "Amount",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "A5",
+         "before": null,
+         "after": {
+          "v": "2010",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "B5",
+         "before": null,
+         "after": {
+          "v": "Consulting",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "C5",
+         "before": null,
+         "after": {
+          "v": 2430.4,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "A6",
+         "before": null,
+         "after": {
+          "v": "2020",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "B6",
+         "before": null,
+         "after": {
+          "v": "Training days",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "C6",
+         "before": null,
+         "after": {
+          "v": 3281.31,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "A7",
+         "before": null,
+         "after": {
+          "v": "2100",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "B7",
+         "before": null,
+         "after": {
+          "v": "Materials",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "C7",
+         "before": null,
+         "after": {
+          "v": 3404.23,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "A8",
+         "before": null,
+         "after": {
+          "v": "2200",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "B8",
+         "before": null,
+         "after": {
+          "v": "Courier",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "C8",
+         "before": null,
+         "after": {
+          "v": 3006.64,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "B9",
+         "before": null,
+         "after": {
+          "v": "Total",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "C9",
+         "before": null,
+         "after": {
+          "v": 12122.58,
+          "f": "SUM(C5:C8)"
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "A12",
+         "before": null,
+         "after": {
+          "v": "Prepared for the board",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "B39",
+         "before": null,
+         "after": {
+          "v": "Page 2 of 3",
+          "f": null
+         }
+        }
+       ]
+      }
+     },
+     "last": {
+      "seq": 9,
+      "actor": "you (undo)",
+      "at": "2026-12-02T13:47:44.674Z",
+      "meta": {
+       "kind": "sheet-history",
+       "v": 1
+      },
+      "ops": 27,
+      "opsDigest": "d6d7d8af0c805c17c4234ee818c05d6da4b24e5248e28e1063accb70b7d2b488",
+      "prev": "0799b92917ae17d270337e558f33c4e81eaa7e45c4d730eb1d42e163b5d7943d",
+      "hash": "f9dce2f512392c049c3ffae8f4b7a0974a21f39549408679d828dcdde3d70188",
+      "payload": {
+       "ops": [
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "C5",
+         "before": {
+          "v": 2430.4,
+          "f": null
+         },
+         "after": {
+          "v": 2530.4,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "C6",
+         "before": {
+          "v": 3281.31,
+          "f": null
+         },
+         "after": {
+          "v": 3481.31,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "C9",
+         "before": {
+          "v": 12122.58,
+          "f": "SUM(C5:C8)"
+         },
+         "after": {
+          "v": 12422.58,
+          "f": "SUM(C5:C8)"
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A1",
+         "before": null,
+         "after": {
+          "v": "Invoice lines, part 2",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A4",
+         "before": null,
+         "after": {
+          "v": "Item",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B4",
+         "before": null,
+         "after": {
+          "v": "Description",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C4",
+         "before": null,
+         "after": {
+          "v": "Amount",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A5",
+         "before": null,
+         "after": {
+          "v": "3010",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B5",
+         "before": null,
+         "after": {
+          "v": "Design work",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C5",
+         "before": null,
+         "after": {
+          "v": 6835.46,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A6",
+         "before": null,
+         "after": {
+          "v": "3020",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B6",
+         "before": null,
+         "after": {
+          "v": "Review hours",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C6",
+         "before": null,
+         "after": {
+          "v": 4531,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A7",
+         "before": null,
+         "after": {
+          "v": "3100",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B7",
+         "before": null,
+         "after": {
+          "v": "Setup",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C7",
+         "before": null,
+         "after": {
+          "v": 2144.45,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A8",
+         "before": null,
+         "after": {
+          "v": "3200",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B8",
+         "before": null,
+         "after": {
+          "v": "Handling",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C8",
+         "before": null,
+         "after": {
+          "v": 2555.61,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B9",
+         "before": null,
+         "after": {
+          "v": "Total",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C9",
+         "before": null,
+         "after": {
+          "v": 16066.52,
+          "f": "SUM(C5:C8)"
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A12",
+         "before": null,
+         "after": {
+          "v": "Payment due in thirty days",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B39",
+         "before": null,
+         "after": {
+          "v": "Page 3 of 3",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "_door_add",
+         "cell": "A1",
+         "before": null,
+         "after": {
+          "v": "Reviewed and approved",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "_door_add",
+         "cell": "B1",
+         "before": null,
+         "after": {
+          "v": "99.53 269.18 Helvetica 12 #000000",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "_door_pic",
+         "cell": "A11",
+         "before": null,
+         "after": {
+          "v": "box 370,104,498,200; crop none; image 11",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "_door_pic",
+         "cell": "B11",
+         "before": null,
+         "after": {
+          "v": "\"box 360,104,488,200; crop none; image 11\"",
+          "f": null
+         }
+        }
+       ]
+      }
+     }
+    },
+    "panelLog": "§VERIFY-PANEL state=ok file=\"pdf9_hist0_edited.pdf\" lines=7 text=\"The history inside this file has 9 entries, each linked to the one before. | First entry: report-reader, 2026-12-02 13:46:10Z (as recorded). Last entry: you (undo), 2026-12-02 13:47:44Z (as recorded). | Fingerprints: first entry 98f7c9e0db93, last entry f9dce2f51239. | The figures printed on the pages now equal the latest recorded state (40 cells compared on pages 2, 3). | No signature fields or /ByteRange were found in the file as stored (/FT /Sig, /Type /Sig, /ByteRange). This page does not check certificates. | SHA-256 of the file as opened: 216ad5f07972aecc6bf15ae8b65c34528df6f419f3efc935e865f62979121704 | This shows whether the file agrees with its own record. It does not show who made it: the names in the record are as typed.\"",
+    "ptr": {
+     "x": 108.5,
+     "y": 108
+    },
+    "vlog": "§VERIFY state=ok entries=9 genesis=98f7c9e0db93 head=f9dce2f51239 first=\"report-reader, 2026-12-02 13:46:10Z\" last=\"you (undo), 2026-12-02 13:47:44Z\" sha256=216ad5f07972aecc6bf15ae8b65c34528df6f419f3efc935e865f62979121704 sigFields=0 sigDicts=0 byteRanges=0 compressed=false bytes=10208",
+    "lines": [
+     "The history inside this file has 9 entries, each linked to the one before.",
+     "First entry: report-reader, 2026-12-02 13:46:10Z (as recorded). Last entry: you (undo), 2026-12-02 13:47:44Z (as recorded).",
+     "Fingerprints: first entry 98f7c9e0db93, last entry f9dce2f51239.",
+     "The figures printed on the pages now equal the latest recorded state (40 cells compared on pages 2, 3).",
+     "No signature fields or /ByteRange were found in the file as stored (/FT /Sig, /Type /Sig, /ByteRange). This page does not check certificates.",
+     "SHA-256 of the file as opened:216ad5f07972aecc6bf15ae8b65c34528df6f419f3efc935e865f62979121704Copy",
+     "This shows whether the file agrees with its own record. It does not show who made it: the names in the record are as typed."
+    ],
+    "shaShown": "216ad5f07972aecc6bf15ae8b65c34528df6f419f3efc935e865f62979121704",
+    "topScroll": 0,
+    "open2": "§PDFED-OPEN ok=true file=\"inv.pdf\" bytes=7405 pages=3 chars=390 outline=0 ms=392",
+    "plainLog": "§VERIFY-PANEL state=none file=\"inv.pdf\" lines=5 text=\"This file carries no history of its own (an ordinary PDF carries none), so there is no record inside it to compare with. | To compare it with a number someone gave you, ask them for the SHA-256 of the same file: equal numbers mean the same bytes; one changed byte gives a different number. | No signature fields or /ByteRange were found in the file as stored (/FT /Sig, /Type /Sig, /ByteRange). This page does not check certificates. | SHA-256 of the file as opened: d1e3029e46b19102beb6d89a7fee2d90d4b12090be46e0f9ddd73433fd4d059f | This shows whether the file agrees with its own record. It does not show who made it: the names in the record are as typed.\"",
+    "ptr2": {
+     "x": 119.5,
+     "y": 164.4
+    },
+    "plainV": "§VERIFY state=none entries=0 sha256=d1e3029e46b19102beb6d89a7fee2d90d4b12090be46e0f9ddd73433fd4d059f sigFields=0 sigDicts=0 byteRanges=0 compressed=false bytes=7405",
+    "plainSha": "d1e3029e46b19102beb6d89a7fee2d90d4b12090be46e0f9ddd73433fd4d059f",
+    "plainFile": "d1e3029e46b19102beb6d89a7fee2d90d4b12090be46e0f9ddd73433fd4d059f",
+    "plainLines": [
+     "This file carries no history of its own (an ordinary PDF carries none), so there is no record inside it to compare with.",
+     "To compare it with a number someone gave you, ask them for the SHA-256 of the same file: equal numbers mean the same bytes; one changed byte gives a different number.",
+     "No signature fields or /ByteRange were found in the file as stored (/FT /Sig, /Type /Sig, /ByteRange). This page does not check certificates.",
+     "SHA-256 of the file as opened:d1e3029e46b19102beb6d89a7fee2d90d4b12090be46e0f9ddd73433fd4d059fCopy",
+     "This shows whether the file agrees with its own record. It does not show who made it: the names in the record are as typed."
+    ],
+    "endScroll": 7,
+    "copyLog": "§VERIFY-COPY ok=true via=execCommand length=64",
+    "ptr3": {
+     "x": 512.4,
+     "y": 332.3
+    },
+    "copyLabel": "Copied",
+    "clip": "d1e3029e46b19102beb6d89a7fee2d90d4b12090be46e0f9ddd73433fd4d059f"
+   },
+   "b3": {
+    "open": "§PDFED-OPEN ok=true file=\"copy_A.pdf\" bytes=8885 pages=3 chars=391 outline=0 ms=409",
+    "say0": "No file open",
+    "histA": {
+     "lines": [
+      "{\"seq\":1,\"actor\":\"report-reader\",\"at\":\"2026-12-02T13:46:17.674Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"genesis\":true},\"ops\":20,\"opsDigest\":\"f94385390f8f1bc6869b4c287b4f163ce583a3f5d3f4296fe18837ee53559d13\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"hash\":\"f1a4a94d2bc950348364b0a48fb8cc2625d9069e3f641d957d437508c520f51c\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A1\",\"before\":null,\"after\":{\"v\":\"Invoice lines, part 2\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A4\",\"before\":null,\"after\":{\"v\":\"Item\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B4\",\"before\":null,\"after\":{\"v\":\"Description\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C4\",\"before\":null,\"after\":{\"v\":\"Amount\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A5\",\"before\":null,\"after\":{\"v\":\"3010\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B5\",\"before\":null,\"after\":{\"v\":\"Design work\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C5\",\"before\":null,\"after\":{\"v\":6835.46,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A6\",\"before\":null,\"after\":{\"v\":\"3020\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B6\",\"before\":null,\"after\":{\"v\":\"Review time\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C6\",\"before\":null,\"after\":{\"v\":4531,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A7\",\"before\":null,\"after\":{\"v\":\"3100\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B7\",\"before\":null,\"after\":{\"v\":\"Setup\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C7\",\"before\":null,\"after\":{\"v\":2144.45,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A8\",\"before\":null,\"after\":{\"v\":\"3200\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B8\",\"before\":null,\"after\":{\"v\":\"Handling\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C8\",\"before\":null,\"after\":{\"v\":2555.61,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B9\",\"before\":null,\"after\":{\"v\":\"Total\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C9\",\"before\":null,\"after\":{\"v\":16066.52,\"f\":\"SUM(C5:C8)\"}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A12\",\"before\":null,\"after\":{\"v\":\"Payment due in thirty days\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B39\",\"before\":null,\"after\":{\"v\":\"Page 3 of 3\",\"f\":null}}]}}",
+      "{\"seq\":2,\"actor\":\"you\",\"at\":\"2026-12-02T13:46:18.032Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"was\":{\"Report p3\":{\"B6\":\"Review time\"}}},\"ops\":1,\"opsDigest\":\"f164188c33da2b4ec4bfdc368f5f1b6292098f8d79b8016db17bd26a0ce5fd5c\",\"prev\":\"f1a4a94d2bc950348364b0a48fb8cc2625d9069e3f641d957d437508c520f51c\",\"hash\":\"6645bba7a408eff8263497dbdd70f0cfb077097e12b843d473fd5a0bdf252188\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B6\",\"before\":{\"v\":\"Review time\",\"f\":null},\"after\":{\"v\":\"Review hours\",\"f\":null}}]}}",
+      "{\"seq\":3,\"actor\":\"report-reader\",\"at\":\"2026-12-02T13:46:20.405Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1},\"ops\":20,\"opsDigest\":\"0210ce36f7e6471a0a0a3a52fbfac989f1f9a48c29861c371920c640a5deaf79\",\"prev\":\"6645bba7a408eff8263497dbdd70f0cfb077097e12b843d473fd5a0bdf252188\",\"hash\":\"25032c6e93df75050fac4eb9254d66dc129ef2938192ffa858de7ac384d2868b\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A1\",\"before\":null,\"after\":{\"v\":\"Invoice lines, part 1\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A4\",\"before\":null,\"after\":{\"v\":\"Item\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B4\",\"before\":null,\"after\":{\"v\":\"Description\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C4\",\"before\":null,\"after\":{\"v\":\"Amount\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A5\",\"before\":null,\"after\":{\"v\":\"2010\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B5\",\"before\":null,\"after\":{\"v\":\"Consulting\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C5\",\"before\":null,\"after\":{\"v\":2430.4,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A6\",\"before\":null,\"after\":{\"v\":\"2020\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B6\",\"before\":null,\"after\":{\"v\":\"Training days\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C6\",\"before\":null,\"after\":{\"v\":3281.31,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A7\",\"before\":null,\"after\":{\"v\":\"2100\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B7\",\"before\":null,\"after\":{\"v\":\"Materials\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C7\",\"before\":null,\"after\":{\"v\":3404.23,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A8\",\"before\":null,\"after\":{\"v\":\"2200\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B8\",\"before\":null,\"after\":{\"v\":\"Courier\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C8\",\"before\":null,\"after\":{\"v\":3006.64,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B9\",\"before\":null,\"after\":{\"v\":\"Total\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C9\",\"before\":null,\"after\":{\"v\":12122.58,\"f\":\"SUM(C5:C8)\"}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A12\",\"before\":null,\"after\":{\"v\":\"Prepared for the board\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B39\",\"before\":null,\"after\":{\"v\":\"Page 2 of 3\",\"f\":null}}]}}",
+      "{\"seq\":4,\"actor\":\"you\",\"at\":\"2026-12-02T13:46:20.720Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"was\":{\"Report p2\":{\"C5\":\"2,430.40\",\"C9\":\"12,122.58\"}}},\"ops\":2,\"opsDigest\":\"731543bae475feaffb3a8e9d2c45d748a918757173ff406c0c061bad3214fa2b\",\"prev\":\"25032c6e93df75050fac4eb9254d66dc129ef2938192ffa858de7ac384d2868b\",\"hash\":\"6826ffd056c5e69bcc3b020cabad90e9584792740934e64a6dcb03f2f5ef48c5\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C5\",\"before\":{\"v\":2430.4,\"f\":null},\"after\":{\"v\":2630.4,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C9\",\"before\":{\"v\":12122.58,\"f\":\"SUM(C5:C8)\"},\"after\":{\"v\":12322.58,\"f\":\"SUM(C5:C8)\"}}]}}"
+     ],
+     "ok": true,
+     "entries": 4,
+     "first": {
+      "seq": 1,
+      "actor": "report-reader",
+      "at": "2026-12-02T13:46:17.674Z",
+      "meta": {
+       "kind": "sheet-history",
+       "v": 1,
+       "genesis": true
+      },
+      "ops": 20,
+      "opsDigest": "f94385390f8f1bc6869b4c287b4f163ce583a3f5d3f4296fe18837ee53559d13",
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f1a4a94d2bc950348364b0a48fb8cc2625d9069e3f641d957d437508c520f51c",
+      "payload": {
+       "ops": [
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A1",
+         "before": null,
+         "after": {
+          "v": "Invoice lines, part 2",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A4",
+         "before": null,
+         "after": {
+          "v": "Item",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B4",
+         "before": null,
+         "after": {
+          "v": "Description",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C4",
+         "before": null,
+         "after": {
+          "v": "Amount",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A5",
+         "before": null,
+         "after": {
+          "v": "3010",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B5",
+         "before": null,
+         "after": {
+          "v": "Design work",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C5",
+         "before": null,
+         "after": {
+          "v": 6835.46,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A6",
+         "before": null,
+         "after": {
+          "v": "3020",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B6",
+         "before": null,
+         "after": {
+          "v": "Review time",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C6",
+         "before": null,
+         "after": {
+          "v": 4531,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A7",
+         "before": null,
+         "after": {
+          "v": "3100",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B7",
+         "before": null,
+         "after": {
+          "v": "Setup",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C7",
+         "before": null,
+         "after": {
+          "v": 2144.45,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A8",
+         "before": null,
+         "after": {
+          "v": "3200",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B8",
+         "before": null,
+         "after": {
+          "v": "Handling",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C8",
+         "before": null,
+         "after": {
+          "v": 2555.61,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B9",
+         "before": null,
+         "after": {
+          "v": "Total",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C9",
+         "before": null,
+         "after": {
+          "v": 16066.52,
+          "f": "SUM(C5:C8)"
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A12",
+         "before": null,
+         "after": {
+          "v": "Payment due in thirty days",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B39",
+         "before": null,
+         "after": {
+          "v": "Page 3 of 3",
+          "f": null
+         }
+        }
+       ]
+      }
+     },
+     "last": {
+      "seq": 4,
+      "actor": "you",
+      "at": "2026-12-02T13:46:20.720Z",
+      "meta": {
+       "kind": "sheet-history",
+       "v": 1,
+       "was": {
+        "Report p2": {
+         "C5": "2,430.40",
+         "C9": "12,122.58"
+        }
+       }
+      },
+      "ops": 2,
+      "opsDigest": "731543bae475feaffb3a8e9d2c45d748a918757173ff406c0c061bad3214fa2b",
+      "prev": "25032c6e93df75050fac4eb9254d66dc129ef2938192ffa858de7ac384d2868b",
+      "hash": "6826ffd056c5e69bcc3b020cabad90e9584792740934e64a6dcb03f2f5ef48c5",
+      "payload": {
+       "ops": [
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "C5",
+         "before": {
+          "v": 2430.4,
+          "f": null
+         },
+         "after": {
+          "v": 2630.4,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p2",
+         "cell": "C9",
+         "before": {
+          "v": 12122.58,
+          "f": "SUM(C5:C8)"
+         },
+         "after": {
+          "v": 12322.58,
+          "f": "SUM(C5:C8)"
+         }
+        }
+       ]
+      }
+     }
+    },
+    "histB": {
+     "lines": [
+      "{\"seq\":1,\"actor\":\"report-reader\",\"at\":\"2026-12-02T13:46:17.674Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"genesis\":true},\"ops\":20,\"opsDigest\":\"f94385390f8f1bc6869b4c287b4f163ce583a3f5d3f4296fe18837ee53559d13\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"hash\":\"f1a4a94d2bc950348364b0a48fb8cc2625d9069e3f641d957d437508c520f51c\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A1\",\"before\":null,\"after\":{\"v\":\"Invoice lines, part 2\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A4\",\"before\":null,\"after\":{\"v\":\"Item\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B4\",\"before\":null,\"after\":{\"v\":\"Description\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C4\",\"before\":null,\"after\":{\"v\":\"Amount\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A5\",\"before\":null,\"after\":{\"v\":\"3010\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B5\",\"before\":null,\"after\":{\"v\":\"Design work\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C5\",\"before\":null,\"after\":{\"v\":6835.46,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A6\",\"before\":null,\"after\":{\"v\":\"3020\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B6\",\"before\":null,\"after\":{\"v\":\"Review time\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C6\",\"before\":null,\"after\":{\"v\":4531,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A7\",\"before\":null,\"after\":{\"v\":\"3100\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B7\",\"before\":null,\"after\":{\"v\":\"Setup\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C7\",\"before\":null,\"after\":{\"v\":2144.45,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A8\",\"before\":null,\"after\":{\"v\":\"3200\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B8\",\"before\":null,\"after\":{\"v\":\"Handling\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C8\",\"before\":null,\"after\":{\"v\":2555.61,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B9\",\"before\":null,\"after\":{\"v\":\"Total\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C9\",\"before\":null,\"after\":{\"v\":16066.52,\"f\":\"SUM(C5:C8)\"}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A12\",\"before\":null,\"after\":{\"v\":\"Payment due in thirty days\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B39\",\"before\":null,\"after\":{\"v\":\"Page 3 of 3\",\"f\":null}}]}}",
+      "{\"seq\":2,\"actor\":\"you\",\"at\":\"2026-12-02T13:46:18.032Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"was\":{\"Report p3\":{\"B6\":\"Review time\"}}},\"ops\":1,\"opsDigest\":\"f164188c33da2b4ec4bfdc368f5f1b6292098f8d79b8016db17bd26a0ce5fd5c\",\"prev\":\"f1a4a94d2bc950348364b0a48fb8cc2625d9069e3f641d957d437508c520f51c\",\"hash\":\"6645bba7a408eff8263497dbdd70f0cfb077097e12b843d473fd5a0bdf252188\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B6\",\"before\":{\"v\":\"Review time\",\"f\":null},\"after\":{\"v\":\"Review hours\",\"f\":null}}]}}",
+      "{\"seq\":3,\"actor\":\"you\",\"at\":\"2026-12-02T13:46:23.431Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"was\":{\"Report p3\":{\"C6\":\"4,531.00\",\"C9\":\"16,066.52\"}}},\"ops\":2,\"opsDigest\":\"56b92804b3154752161abc711f1b80159aaa05a0791461a929b7cf343b24db48\",\"prev\":\"6645bba7a408eff8263497dbdd70f0cfb077097e12b843d473fd5a0bdf252188\",\"hash\":\"c246c501ccd1fa183c0bea201fb986c1b42312d51819c1168581ffb08380870c\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C6\",\"before\":{\"v\":4531,\"f\":null},\"after\":{\"v\":4731,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C9\",\"before\":{\"v\":16066.52,\"f\":\"SUM(C5:C8)\"},\"after\":{\"v\":16266.52,\"f\":\"SUM(C5:C8)\"}}]}}"
+     ],
+     "ok": true,
+     "entries": 3,
+     "first": {
+      "seq": 1,
+      "actor": "report-reader",
+      "at": "2026-12-02T13:46:17.674Z",
+      "meta": {
+       "kind": "sheet-history",
+       "v": 1,
+       "genesis": true
+      },
+      "ops": 20,
+      "opsDigest": "f94385390f8f1bc6869b4c287b4f163ce583a3f5d3f4296fe18837ee53559d13",
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f1a4a94d2bc950348364b0a48fb8cc2625d9069e3f641d957d437508c520f51c",
+      "payload": {
+       "ops": [
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A1",
+         "before": null,
+         "after": {
+          "v": "Invoice lines, part 2",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A4",
+         "before": null,
+         "after": {
+          "v": "Item",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B4",
+         "before": null,
+         "after": {
+          "v": "Description",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C4",
+         "before": null,
+         "after": {
+          "v": "Amount",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A5",
+         "before": null,
+         "after": {
+          "v": "3010",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B5",
+         "before": null,
+         "after": {
+          "v": "Design work",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C5",
+         "before": null,
+         "after": {
+          "v": 6835.46,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A6",
+         "before": null,
+         "after": {
+          "v": "3020",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B6",
+         "before": null,
+         "after": {
+          "v": "Review time",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C6",
+         "before": null,
+         "after": {
+          "v": 4531,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A7",
+         "before": null,
+         "after": {
+          "v": "3100",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B7",
+         "before": null,
+         "after": {
+          "v": "Setup",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C7",
+         "before": null,
+         "after": {
+          "v": 2144.45,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A8",
+         "before": null,
+         "after": {
+          "v": "3200",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B8",
+         "before": null,
+         "after": {
+          "v": "Handling",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C8",
+         "before": null,
+         "after": {
+          "v": 2555.61,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B9",
+         "before": null,
+         "after": {
+          "v": "Total",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C9",
+         "before": null,
+         "after": {
+          "v": 16066.52,
+          "f": "SUM(C5:C8)"
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A12",
+         "before": null,
+         "after": {
+          "v": "Payment due in thirty days",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B39",
+         "before": null,
+         "after": {
+          "v": "Page 3 of 3",
+          "f": null
+         }
+        }
+       ]
+      }
+     },
+     "last": {
+      "seq": 3,
+      "actor": "you",
+      "at": "2026-12-02T13:46:23.431Z",
+      "meta": {
+       "kind": "sheet-history",
+       "v": 1,
+       "was": {
+        "Report p3": {
+         "C6": "4,531.00",
+         "C9": "16,066.52"
+        }
+       }
+      },
+      "ops": 2,
+      "opsDigest": "56b92804b3154752161abc711f1b80159aaa05a0791461a929b7cf343b24db48",
+      "prev": "6645bba7a408eff8263497dbdd70f0cfb077097e12b843d473fd5a0bdf252188",
+      "hash": "c246c501ccd1fa183c0bea201fb986c1b42312d51819c1168581ffb08380870c",
+      "payload": {
+       "ops": [
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C6",
+         "before": {
+          "v": 4531,
+          "f": null
+         },
+         "after": {
+          "v": 4731,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C9",
+         "before": {
+          "v": 16066.52,
+          "f": "SUM(C5:C8)"
+         },
+         "after": {
+          "v": 16266.52,
+          "f": "SUM(C5:C8)"
+         }
+        }
+       ]
+      }
+     }
+    },
+    "planLog": "§MERGE-UI-PLAN ok=true 1 write 1 same 0 conflicts 0 notMerged refused=0 totalsFollow=0",
+    "ptr": {
+     "x": 108.5,
+     "y": 100.2
+    },
+    "say1": "Other copy \"copy_B.pdf\": 1 entry since the shared start. 1 to write, 1 already the same, 0 to pick, 0 not merged. Press Merge to write them here.",
+    "rows": [
+     {
+      "cls": "mc-h",
+      "text": "Changed in the other copy, will be written here (1)"
+     },
+     {
+      "cls": "mc-r mc-w",
+      "text": "Page 3, figure C6: 4,531.00 -> 4,731.00 (you, 2026-12-02 13:46)"
+     },
+     {
+      "cls": "mc-h",
+      "text": "Already in this file: 2 changes of this copy since the shared start"
+     },
+     {
+      "cls": "mc-r mc-m",
+      "text": "Page 2, figure C5: (empty) -> 2630.4 (you, 2026-12-02 13:46)"
+     },
+     {
+      "cls": "mc-r mc-m",
+      "text": "Page 2, figure C9: (empty) -> 12322.58 (you, 2026-12-02 13:46)"
+     }
+    ],
+    "doneLog": "§MERGE-UI-DONE ok=true writes=1 pages=3 entries=5 followed=0 bytes=8893 edits=1",
+    "ptr2": {
+     "x": 108.5,
+     "y": 354.4
+    },
+    "say2": "Merged: 1 change from the other copy written here. 1 of its entries are carried in this file's history. Ctrl+Z undoes it.",
+    "st": {
+     "layer": 3,
+     "current": 3,
+     "undo": 1,
+     "redo": 0,
+     "entries": 5,
+     "ep": "3"
+    },
+    "cell3": "4,731.00",
+    "tot3": "16,266.52",
+    "cell2": "2,630.40",
+    "tot2": "12,322.58",
+    "dlName": "copy_A_edited.pdf",
+    "want": {
+     "p2": [
+      "2,630.40",
+      "12,322.58"
+     ],
+     "p3": [
+      "4,731.00",
+      "16,266.52"
+     ],
+     "gone": [
+      "2,430.40",
+      "12,122.58",
+      "4,531.00",
+      "16,066.52"
+     ]
+    },
+    "read": {
+     "p2": {
+      "poppler": {
+       "a": true,
+       "tot": true,
+       "goneA": false,
+       "goneTot": false
+      },
+      "ghostscript": {
+       "a": true,
+       "tot": true,
+       "goneA": false,
+       "goneTot": false
+      },
+      "pdfminer": {
+       "a": true,
+       "tot": true,
+       "goneA": false,
+       "goneTot": false
+      }
+     },
+     "p3": {
+      "poppler": {
+       "b": true,
+       "tot": true,
+       "goneB": false,
+       "goneTot": false
+      },
+      "ghostscript": {
+       "b": true,
+       "tot": true,
+       "goneB": false,
+       "goneTot": false
+      },
+      "pdfminer": {
+       "b": true,
+       "tot": true,
+       "goneB": false,
+       "goneTot": false
+      }
+     }
+    },
+    "p1same": [
+     true
+    ],
+    "hist": {
+     "lines": [
+      "{\"seq\":1,\"actor\":\"report-reader\",\"at\":\"2026-12-02T13:46:17.674Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"genesis\":true},\"ops\":20,\"opsDigest\":\"f94385390f8f1bc6869b4c287b4f163ce583a3f5d3f4296fe18837ee53559d13\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"hash\":\"f1a4a94d2bc950348364b0a48fb8cc2625d9069e3f641d957d437508c520f51c\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A1\",\"before\":null,\"after\":{\"v\":\"Invoice lines, part 2\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A4\",\"before\":null,\"after\":{\"v\":\"Item\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B4\",\"before\":null,\"after\":{\"v\":\"Description\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C4\",\"before\":null,\"after\":{\"v\":\"Amount\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A5\",\"before\":null,\"after\":{\"v\":\"3010\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B5\",\"before\":null,\"after\":{\"v\":\"Design work\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C5\",\"before\":null,\"after\":{\"v\":6835.46,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A6\",\"before\":null,\"after\":{\"v\":\"3020\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B6\",\"before\":null,\"after\":{\"v\":\"Review time\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C6\",\"before\":null,\"after\":{\"v\":4531,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A7\",\"before\":null,\"after\":{\"v\":\"3100\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B7\",\"before\":null,\"after\":{\"v\":\"Setup\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C7\",\"before\":null,\"after\":{\"v\":2144.45,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A8\",\"before\":null,\"after\":{\"v\":\"3200\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B8\",\"before\":null,\"after\":{\"v\":\"Handling\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C8\",\"before\":null,\"after\":{\"v\":2555.61,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B9\",\"before\":null,\"after\":{\"v\":\"Total\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C9\",\"before\":null,\"after\":{\"v\":16066.52,\"f\":\"SUM(C5:C8)\"}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"A12\",\"before\":null,\"after\":{\"v\":\"Payment due in thirty days\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B39\",\"before\":null,\"after\":{\"v\":\"Page 3 of 3\",\"f\":null}}]}}",
+      "{\"seq\":2,\"actor\":\"you\",\"at\":\"2026-12-02T13:46:18.032Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"was\":{\"Report p3\":{\"B6\":\"Review time\"}}},\"ops\":1,\"opsDigest\":\"f164188c33da2b4ec4bfdc368f5f1b6292098f8d79b8016db17bd26a0ce5fd5c\",\"prev\":\"f1a4a94d2bc950348364b0a48fb8cc2625d9069e3f641d957d437508c520f51c\",\"hash\":\"6645bba7a408eff8263497dbdd70f0cfb077097e12b843d473fd5a0bdf252188\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"B6\",\"before\":{\"v\":\"Review time\",\"f\":null},\"after\":{\"v\":\"Review hours\",\"f\":null}}]}}",
+      "{\"seq\":3,\"actor\":\"report-reader\",\"at\":\"2026-12-02T13:46:20.405Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1},\"ops\":20,\"opsDigest\":\"0210ce36f7e6471a0a0a3a52fbfac989f1f9a48c29861c371920c640a5deaf79\",\"prev\":\"6645bba7a408eff8263497dbdd70f0cfb077097e12b843d473fd5a0bdf252188\",\"hash\":\"25032c6e93df75050fac4eb9254d66dc129ef2938192ffa858de7ac384d2868b\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A1\",\"before\":null,\"after\":{\"v\":\"Invoice lines, part 1\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A4\",\"before\":null,\"after\":{\"v\":\"Item\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B4\",\"before\":null,\"after\":{\"v\":\"Description\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C4\",\"before\":null,\"after\":{\"v\":\"Amount\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A5\",\"before\":null,\"after\":{\"v\":\"2010\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B5\",\"before\":null,\"after\":{\"v\":\"Consulting\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C5\",\"before\":null,\"after\":{\"v\":2430.4,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A6\",\"before\":null,\"after\":{\"v\":\"2020\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B6\",\"before\":null,\"after\":{\"v\":\"Training days\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C6\",\"before\":null,\"after\":{\"v\":3281.31,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A7\",\"before\":null,\"after\":{\"v\":\"2100\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B7\",\"before\":null,\"after\":{\"v\":\"Materials\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C7\",\"before\":null,\"after\":{\"v\":3404.23,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A8\",\"before\":null,\"after\":{\"v\":\"2200\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B8\",\"before\":null,\"after\":{\"v\":\"Courier\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C8\",\"before\":null,\"after\":{\"v\":3006.64,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B9\",\"before\":null,\"after\":{\"v\":\"Total\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C9\",\"before\":null,\"after\":{\"v\":12122.58,\"f\":\"SUM(C5:C8)\"}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"A12\",\"before\":null,\"after\":{\"v\":\"Prepared for the board\",\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"B39\",\"before\":null,\"after\":{\"v\":\"Page 2 of 3\",\"f\":null}}]}}",
+      "{\"seq\":4,\"actor\":\"you\",\"at\":\"2026-12-02T13:46:20.720Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"was\":{\"Report p2\":{\"C5\":\"2,430.40\",\"C9\":\"12,122.58\"}}},\"ops\":2,\"opsDigest\":\"731543bae475feaffb3a8e9d2c45d748a918757173ff406c0c061bad3214fa2b\",\"prev\":\"25032c6e93df75050fac4eb9254d66dc129ef2938192ffa858de7ac384d2868b\",\"hash\":\"6826ffd056c5e69bcc3b020cabad90e9584792740934e64a6dcb03f2f5ef48c5\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C5\",\"before\":{\"v\":2430.4,\"f\":null},\"after\":{\"v\":2630.4,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p2\",\"cell\":\"C9\",\"before\":{\"v\":12122.58,\"f\":\"SUM(C5:C8)\"},\"after\":{\"v\":12322.58,\"f\":\"SUM(C5:C8)\"}}]}}",
+      "{\"seq\":5,\"actor\":\"you\",\"at\":\"2026-12-02T13:48:54.146Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"merge\":{\"fork\":2,\"other\":\"c246c501ccd1fa183c0bea201fb986c1b42312d51819c1168581ffb08380870c\",\"otherEntries\":1,\"picks\":[]}},\"ops\":2,\"opsDigest\":\"56b92804b3154752161abc711f1b80159aaa05a0791461a929b7cf343b24db48\",\"prev\":\"6826ffd056c5e69bcc3b020cabad90e9584792740934e64a6dcb03f2f5ef48c5\",\"hash\":\"bd0113e49645689edf328c7d2742da0fd83357141c9a4fe10dd08851ccdbb49b\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C6\",\"before\":{\"v\":4531,\"f\":null},\"after\":{\"v\":4731,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C9\",\"before\":{\"v\":16066.52,\"f\":\"SUM(C5:C8)\"},\"after\":{\"v\":16266.52,\"f\":\"SUM(C5:C8)\"}}],\"theirs\":[{\"seq\":3,\"actor\":\"you\",\"at\":\"2026-12-02T13:46:23.431Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"was\":{\"Report p3\":{\"C6\":\"4,531.00\",\"C9\":\"16,066.52\"}}},\"ops\":2,\"opsDigest\":\"56b92804b3154752161abc711f1b80159aaa05a0791461a929b7cf343b24db48\",\"prev\":\"6645bba7a408eff8263497dbdd70f0cfb077097e12b843d473fd5a0bdf252188\",\"hash\":\"c246c501ccd1fa183c0bea201fb986c1b42312d51819c1168581ffb08380870c\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C6\",\"before\":{\"v\":4531,\"f\":null},\"after\":{\"v\":4731,\"f\":null}},{\"op_type\":\"CELL_SET\",\"sheet\":\"Report p3\",\"cell\":\"C9\",\"before\":{\"v\":16066.52,\"f\":\"SUM(C5:C8)\"},\"after\":{\"v\":16266.52,\"f\":\"SUM(C5:C8)\"}}]}}]}}"
+     ],
+     "ok": true,
+     "entries": 5,
+     "first": {
+      "seq": 1,
+      "actor": "report-reader",
+      "at": "2026-12-02T13:46:17.674Z",
+      "meta": {
+       "kind": "sheet-history",
+       "v": 1,
+       "genesis": true
+      },
+      "ops": 20,
+      "opsDigest": "f94385390f8f1bc6869b4c287b4f163ce583a3f5d3f4296fe18837ee53559d13",
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f1a4a94d2bc950348364b0a48fb8cc2625d9069e3f641d957d437508c520f51c",
+      "payload": {
+       "ops": [
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A1",
+         "before": null,
+         "after": {
+          "v": "Invoice lines, part 2",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A4",
+         "before": null,
+         "after": {
+          "v": "Item",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B4",
+         "before": null,
+         "after": {
+          "v": "Description",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C4",
+         "before": null,
+         "after": {
+          "v": "Amount",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A5",
+         "before": null,
+         "after": {
+          "v": "3010",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B5",
+         "before": null,
+         "after": {
+          "v": "Design work",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C5",
+         "before": null,
+         "after": {
+          "v": 6835.46,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A6",
+         "before": null,
+         "after": {
+          "v": "3020",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B6",
+         "before": null,
+         "after": {
+          "v": "Review time",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C6",
+         "before": null,
+         "after": {
+          "v": 4531,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A7",
+         "before": null,
+         "after": {
+          "v": "3100",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B7",
+         "before": null,
+         "after": {
+          "v": "Setup",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C7",
+         "before": null,
+         "after": {
+          "v": 2144.45,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A8",
+         "before": null,
+         "after": {
+          "v": "3200",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B8",
+         "before": null,
+         "after": {
+          "v": "Handling",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C8",
+         "before": null,
+         "after": {
+          "v": 2555.61,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B9",
+         "before": null,
+         "after": {
+          "v": "Total",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C9",
+         "before": null,
+         "after": {
+          "v": 16066.52,
+          "f": "SUM(C5:C8)"
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "A12",
+         "before": null,
+         "after": {
+          "v": "Payment due in thirty days",
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "B39",
+         "before": null,
+         "after": {
+          "v": "Page 3 of 3",
+          "f": null
+         }
+        }
+       ]
+      }
+     },
+     "last": {
+      "seq": 5,
+      "actor": "you",
+      "at": "2026-12-02T13:48:54.146Z",
+      "meta": {
+       "kind": "sheet-history",
+       "v": 1,
+       "merge": {
+        "fork": 2,
+        "other": "c246c501ccd1fa183c0bea201fb986c1b42312d51819c1168581ffb08380870c",
+        "otherEntries": 1,
+        "picks": []
+       }
+      },
+      "ops": 2,
+      "opsDigest": "56b92804b3154752161abc711f1b80159aaa05a0791461a929b7cf343b24db48",
+      "prev": "6826ffd056c5e69bcc3b020cabad90e9584792740934e64a6dcb03f2f5ef48c5",
+      "hash": "bd0113e49645689edf328c7d2742da0fd83357141c9a4fe10dd08851ccdbb49b",
+      "payload": {
+       "ops": [
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C6",
+         "before": {
+          "v": 4531,
+          "f": null
+         },
+         "after": {
+          "v": 4731,
+          "f": null
+         }
+        },
+        {
+         "op_type": "CELL_SET",
+         "sheet": "Report p3",
+         "cell": "C9",
+         "before": {
+          "v": 16066.52,
+          "f": "SUM(C5:C8)"
+         },
+         "after": {
+          "v": 16266.52,
+          "f": "SUM(C5:C8)"
+         }
+        }
+       ],
+       "theirs": [
+        {
+         "seq": 3,
+         "actor": "you",
+         "at": "2026-12-02T13:46:23.431Z",
+         "meta": {
+          "kind": "sheet-history",
+          "v": 1,
+          "was": {
+           "Report p3": {
+            "C6": "4,531.00",
+            "C9": "16,066.52"
+           }
+          }
+         },
+         "ops": 2,
+         "opsDigest": "56b92804b3154752161abc711f1b80159aaa05a0791461a929b7cf343b24db48",
+         "prev": "6645bba7a408eff8263497dbdd70f0cfb077097e12b843d473fd5a0bdf252188",
+         "hash": "c246c501ccd1fa183c0bea201fb986c1b42312d51819c1168581ffb08380870c",
+         "payload": {
+          "ops": [
+           {
+            "op_type": "CELL_SET",
+            "sheet": "Report p3",
+            "cell": "C6",
+            "before": {
+             "v": 4531,
+             "f": null
+            },
+            "after": {
+             "v": 4731,
+             "f": null
+            }
+           },
+           {
+            "op_type": "CELL_SET",
+            "sheet": "Report p3",
+            "cell": "C9",
+            "before": {
+             "v": 16066.52,
+             "f": "SUM(C5:C8)"
+            },
+            "after": {
+             "v": 16266.52,
+             "f": "SUM(C5:C8)"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    "stFinal": {
+     "lines": 5,
+     "mergeEntry": [
+      "you",
+      "merge other=c246c501ccd1"
+     ]
+    }
+   },
+   "b4": {
+    "boxes": {
+     "C5": {
+      "x0": 1202.2,
+      "y0": 61.8,
+      "x1": 1281.3,
+      "y1": 80.6
+     },
+     "C6": {
+      "x0": 1202.2,
+      "y0": 98.8,
+      "x1": 1281.3,
+      "y1": 117.6
+     },
+     "C7": {
+      "x0": 1202.2,
+      "y0": 135.8,
+      "x1": 1281.3,
+      "y1": 154.6
+     },
+     "C8": {
+      "x0": 1202.2,
+      "y0": 172.7,
+      "x1": 1281.3,
+      "y1": 191.5
+     },
+     "C9": {
+      "x0": 1190.9,
+      "y0": 209.7,
+      "x1": 1281.3,
+      "y1": 228.5
+     }
+    },
+    "panelLog": "§EXPLAIN-PANEL page=2 cell=C9 kind=SUM boxes=5 pages=2 text=\"12,322.58 (C9) = sum of rows 5 to 8 of Amount (4 figures) | row 5 (2010): 2,630.40 [C5] | row 6 (2020): 3,281.31 [C6] | row 7 (2100): 3,404.23 [C7] | row 8 (2200): 3,006.64 [C8] | Worked out: 12,322.58. The page prints 12,322.58. It adds up.\"",
+    "ptr": {
+     "x": 1236.1,
+     "y": 219.1
+    },
+    "exLog": "§EXPLAIN page=2 cell=C9 ok=true source=page kind=SUM terms=4 printed=12,322.58 computed=12,322.58 holds=true",
+    "panel": {
+     "box": {
+      "x0": 1058,
+      "y0": 239.765625,
+      "x1": 1488,
+      "y1": 412
+     },
+     "eq": "12,322.58 (C9) = sum of rows 5 to 8 of Amount (4 figures)",
+     "res": "Worked out: 12,322.58. The page prints 12,322.58. It adds up.",
+     "rows": [
+      {
+       "cell": "C5",
+       "text": "row 5 (2010)2,630.40"
+      },
+      {
+       "cell": "C6",
+       "text": "row 6 (2020)3,281.31"
+      },
+      {
+       "cell": "C7",
+       "text": "row 7 (2100)3,404.23"
+      },
+      {
+       "cell": "C8",
+       "text": "row 8 (2200)3,006.64"
+      }
+     ],
+     "kind": "SUM",
+     "holds": "true"
+    },
+    "hl": [
+     {
+      "cell": "C9",
+      "page": 2,
+      "boxPt": [
+       471.07,
+       202.1,
+       520,
+       212.28
+      ],
+      "css": {
+       "x0": 1190.875,
+       "y0": 209.703125,
+       "x1": 1281.328125,
+       "y1": 228.515625
+      },
+      "self": true
+     },
+     {
+      "cell": "C5",
+      "page": 2,
+      "boxPt": [
+       477.19,
+       122.1,
+       520,
+       132.28
+      ],
+      "css": {
+       "x0": 1202.1875,
+       "y0": 61.78125,
+       "x1": 1281.328125,
+       "y1": 80.59375
+      },
+      "self": false
+     },
+     {
+      "cell": "C6",
+      "page": 2,
+      "boxPt": [
+       477.19,
+       142.1,
+       520,
+       152.28
+      ],
+      "css": {
+       "x0": 1202.1875,
+       "y0": 98.765625,
+       "x1": 1281.328125,
+       "y1": 117.578125
+      },
+      "self": false
+     },
+     {
+      "cell": "C7",
+      "page": 2,
+      "boxPt": [
+       477.19,
+       162.1,
+       520,
+       172.28
+      ],
+      "css": {
+       "x0": 1202.1875,
+       "y0": 135.75,
+       "x1": 1281.328125,
+       "y1": 154.5625
+      },
+      "self": false
+     },
+     {
+      "cell": "C8",
+      "page": 2,
+      "boxPt": [
+       477.19,
+       182.1,
+       520,
+       192.28
+      ],
+      "css": {
+       "x0": 1202.1875,
+       "y0": 172.71875,
+       "x1": 1281.328125,
+       "y1": 191.53125
+      },
+      "self": false
+     }
+    ],
+    "indep": [
+     {
+      "cell": "C9",
+      "self": true,
+      "words": [
+       "12,322.58"
+      ]
+     },
+     {
+      "cell": "C5",
+      "self": false,
+      "words": [
+       "2,630.40"
+      ]
+     },
+     {
+      "cell": "C6",
+      "self": false,
+      "words": [
+       "3,281.31"
+      ]
+     },
+     {
+      "cell": "C7",
+      "self": false,
+      "words": [
+       "3,404.23"
+      ]
+     },
+     {
+      "cell": "C8",
+      "self": false,
+      "words": [
+       "3,006.64"
+      ]
+     }
+    ],
+    "indepSum": "12,322.58",
+    "indepTotal": "12,322.58",
+    "panelVals": [
+     "2,630.40",
+     "3,281.31",
+     "3,404.23",
+     "3,006.64"
+    ],
+    "closed": {
+     "panelHidden": true,
+     "boxes": 0
+    }
+   },
+   "b5": {}
+  },
+  "typedWant": {
+   "b1_type": 8
+  },
+  "onscreen": [
+   {
+    "still": "b1_open",
+    "nodes": 28,
+    "chars": 512,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b1_edit",
+    "nodes": 31,
+    "chars": 671,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b1_view2",
+    "nodes": 36,
+    "chars": 927,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b1_view1",
+    "nodes": 36,
+    "chars": 937,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b1_restored",
+    "nodes": 31,
+    "chars": 642,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b1_undone",
+    "nodes": 31,
+    "chars": 616,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b2_hist",
+    "nodes": 40,
+    "chars": 1218,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b2_plain",
+    "nodes": 38,
+    "chars": 1125,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b3_open",
+    "nodes": 29,
+    "chars": 441,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b3_plan",
+    "nodes": 29,
+    "chars": 634,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b3_done",
+    "nodes": 29,
+    "chars": 602,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b4_explain",
+    "nodes": 41,
+    "chars": 739,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b5_files",
+    "nodes": 28,
+    "chars": 520,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   }
+  ],
+  "probe": {},
+  "sigpix": {},
+  "acts": {
+   "b1": [
+    {
+     "state": "a_b1_dbl_to_001",
+     "frames": 6,
+     "key": null,
+     "tag": "b1_dbl_to",
+     "info": {},
+     "act": "b1_dbl",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_dbl_click_002",
+     "frames": 5,
+     "key": "c",
+     "tag": "b1_dbl_click",
+     "info": {},
+     "act": "b1_dbl",
+     "kind": "click",
+     "pointerPixels": 1717
+    },
+    {
+     "state": "a_b1_dbl_click2_003",
+     "frames": 5,
+     "key": "c",
+     "tag": "b1_dbl_click2",
+     "info": {},
+     "act": "b1_dbl",
+     "kind": "click",
+     "pointerPixels": 1717
+    },
+    {
+     "state": "a_b1_type_key_004",
+     "frames": 4,
+     "key": "k",
+     "tag": "b1_type_key",
+     "info": {},
+     "act": "b1_type",
+     "kind": "key",
+     "ch": "2",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_type_key_005",
+     "frames": 4,
+     "key": "k",
+     "tag": "b1_type_key",
+     "info": {},
+     "act": "b1_type",
+     "kind": "key",
+     "ch": ",",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_type_key_006",
+     "frames": 4,
+     "key": "k",
+     "tag": "b1_type_key",
+     "info": {},
+     "act": "b1_type",
+     "kind": "key",
+     "ch": "5",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_type_key_007",
+     "frames": 4,
+     "key": "k",
+     "tag": "b1_type_key",
+     "info": {},
+     "act": "b1_type",
+     "kind": "key",
+     "ch": "3",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_type_key_008",
+     "frames": 4,
+     "key": "k",
+     "tag": "b1_type_key",
+     "info": {},
+     "act": "b1_type",
+     "kind": "key",
+     "ch": "0",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_type_key_009",
+     "frames": 4,
+     "key": "k",
+     "tag": "b1_type_key",
+     "info": {},
+     "act": "b1_type",
+     "kind": "key",
+     "ch": ".",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_type_key_010",
+     "frames": 4,
+     "key": "k",
+     "tag": "b1_type_key",
+     "info": {},
+     "act": "b1_type",
+     "kind": "key",
+     "ch": "4",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_type_key_011",
+     "frames": 4,
+     "key": "k",
+     "tag": "b1_type_key",
+     "info": {},
+     "act": "b1_type",
+     "kind": "key",
+     "ch": "0",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_ret_012",
+     "frames": 8,
+     "key": "r",
+     "tag": "b1_ret",
+     "info": {},
+     "act": "b1",
+     "kind": "return",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_cell_013",
+     "frames": 24,
+     "key": null,
+     "tag": "b1_cell",
+     "info": {
+      "cap": {
+       "x0": 1202.2,
+       "y0": 88.8,
+       "x1": 1361.5,
+       "y1": 114.8
+      }
+     },
+     "act": "b1_cell",
+     "kind": "hl",
+     "box": {
+      "x0": 1202.2,
+      "y0": 120.8,
+      "x1": 1281.3,
+      "y1": 139.6
+     },
+     "caption": "2,430.40 -> 2,530.40",
+     "pointerPixels": 652
+    }
+   ],
+   "b1_tick": [
+    {
+     "state": "a_b1_tick_to_014",
+     "frames": 6,
+     "key": null,
+     "tag": "b1_tick_to",
+     "info": {},
+     "act": "b1_tick",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_tick_click_015",
+     "frames": 5,
+     "key": "c",
+     "tag": "b1_tick_click",
+     "info": {},
+     "act": "b1_tick",
+     "kind": "click",
+     "pointerPixels": 1713
+    },
+    {
+     "state": "a_b1_out0_016",
+     "frames": 24,
+     "key": null,
+     "tag": "b1_out0",
+     "info": {
+      "cap": {
+       "x0": 1202.2,
+       "y0": 125.8,
+       "x1": 1432.2,
+       "y1": 151.8
+      }
+     },
+     "act": "b1_out0",
+     "kind": "hl",
+     "box": {
+      "x0": 1202.2,
+      "y0": 157.8,
+      "x1": 1281.3,
+      "y1": 176.6
+     },
+     "caption": "step 2: C6: 3281.31 -> 3481.31",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_card_017",
+     "frames": 24,
+     "key": null,
+     "tag": "b1_card",
+     "info": {
+      "cap": {
+       "x0": 248,
+       "y0": 139.6,
+       "x1": 470.9,
+       "y1": 165.6
+      }
+     },
+     "act": "b1_card",
+     "kind": "hl",
+     "box": {
+      "x0": 248,
+      "y0": 71,
+      "x1": 588,
+      "y1": 133.6
+     },
+     "caption": "who and when, as recorded",
+     "pointerPixels": 652
+    }
+   ],
+   "b1_drag": [
+    {
+     "state": "a_b1_drag_to_018",
+     "frames": 6,
+     "key": null,
+     "tag": "b1_drag_to",
+     "info": {},
+     "act": "b1_drag",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_drag_press_019",
+     "frames": 4,
+     "key": "p",
+     "tag": "b1_drag_press",
+     "info": {},
+     "act": "b1_drag",
+     "kind": "press",
+     "pointerPixels": 1713
+    },
+    {
+     "state": "a_b1_drag_drag_020",
+     "frames": 3,
+     "key": null,
+     "tag": "b1_drag_drag",
+     "info": {},
+     "act": "b1_drag",
+     "kind": "drag",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_drag_drag_021",
+     "frames": 3,
+     "key": null,
+     "tag": "b1_drag_drag",
+     "info": {},
+     "act": "b1_drag",
+     "kind": "drag",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_drag_drag_022",
+     "frames": 3,
+     "key": null,
+     "tag": "b1_drag_drag",
+     "info": {},
+     "act": "b1_drag",
+     "kind": "drag",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_drag_drag_023",
+     "frames": 3,
+     "key": null,
+     "tag": "b1_drag_drag",
+     "info": {},
+     "act": "b1_drag",
+     "kind": "drag",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_drag_drag_024",
+     "frames": 3,
+     "key": null,
+     "tag": "b1_drag_drag",
+     "info": {},
+     "act": "b1_drag",
+     "kind": "drag",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_drag_drag_025",
+     "frames": 3,
+     "key": null,
+     "tag": "b1_drag_drag",
+     "info": {},
+     "act": "b1_drag",
+     "kind": "drag",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_drag_release_026",
+     "frames": 4,
+     "key": "u",
+     "tag": "b1_drag_release",
+     "info": {},
+     "act": "b1_drag",
+     "kind": "release",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_banner_027",
+     "frames": 24,
+     "key": null,
+     "tag": "b1_banner",
+     "info": {
+      "cap": {
+       "x0": 250,
+       "y0": 86.1,
+       "x1": 589.5,
+       "y1": 112.1
+      }
+     },
+     "act": "b1_banner",
+     "kind": "hl",
+     "box": {
+      "x0": 250,
+      "y0": 61.9,
+      "x1": 443.7,
+      "y1": 80.1
+     },
+     "caption": "read-only: the document as it was at step 1",
+     "pointerPixels": 652
+    }
+   ],
+   "b1_rest": [
+    {
+     "state": "a_b1_rest_to_028",
+     "frames": 6,
+     "key": null,
+     "tag": "b1_rest_to",
+     "info": {},
+     "act": "b1_rest",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_rest_click_029",
+     "frames": 5,
+     "key": "c",
+     "tag": "b1_rest_click",
+     "info": {},
+     "act": "b1_rest",
+     "kind": "click",
+     "pointerPixels": 1709
+    },
+    {
+     "state": "a_b1_rest_030",
+     "frames": 24,
+     "key": null,
+     "tag": "b1_rest",
+     "info": {
+      "cap": {
+       "x0": 221,
+       "y0": 209,
+       "x1": 483.1,
+       "y1": 235
+      }
+     },
+     "act": "b1_rest",
+     "kind": "hl",
+     "box": {
+      "x0": 221,
+      "y0": 241,
+      "x1": 238,
+      "y1": 251
+     },
+     "caption": "restored as step 8: nothing is cut",
+     "pointerPixels": 652
+    }
+   ],
+   "b1_undo": [
+    {
+     "state": "a_b1_ctrl_031",
+     "frames": 4,
+     "key": "k",
+     "tag": "b1_ctrl",
+     "info": {},
+     "act": "b1_ctrl",
+     "kind": "key",
+     "ch": "Control"
+    },
+    {
+     "state": "a_b1_z_032",
+     "frames": 4,
+     "key": "k",
+     "tag": "b1_z",
+     "info": {},
+     "act": "b1_z",
+     "kind": "key",
+     "ch": "Z"
+    }
+   ],
+   "b2_btn": [
+    {
+     "state": "a_b2_btn_to_033",
+     "frames": 6,
+     "key": null,
+     "tag": "b2_btn_to",
+     "info": {},
+     "act": "b2_btn",
+     "kind": "move",
+     "pointerPixels": 651
+    },
+    {
+     "state": "a_b2_btn_click_034",
+     "frames": 5,
+     "key": "c",
+     "tag": "b2_btn_click",
+     "info": {},
+     "act": "b2_btn",
+     "kind": "click",
+     "pointerPixels": 1713
+    },
+    {
+     "state": "a_b2_linked_035",
+     "frames": 24,
+     "key": null,
+     "tag": "b2_linked",
+     "info": {
+      "cap": {
+       "x0": 485,
+       "y0": 76.8,
+       "x1": 930.5,
+       "y1": 102.8
+      }
+     },
+     "act": "b2_linked",
+     "kind": "hl",
+     "box": {
+      "x0": 485,
+      "y0": 108.8,
+      "x1": 1015,
+      "y1": 129
+     },
+     "caption": "the record inside: 9 entries, each linked to the one before",
+     "pointerPixels": 652
+    }
+   ],
+   "b2_plain": [
+    {
+     "state": "a_b2_plain_to_036",
+     "frames": 6,
+     "key": null,
+     "tag": "b2_plain_to",
+     "info": {},
+     "act": "b2_plain",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_plain_click_037",
+     "frames": 5,
+     "key": "c",
+     "tag": "b2_plain_click",
+     "info": {},
+     "act": "b2_plain",
+     "kind": "click",
+     "pointerPixels": 1714
+    }
+   ],
+   "b2_copy": [
+    {
+     "state": "a_b2_copy_to_038",
+     "frames": 6,
+     "key": null,
+     "tag": "b2_copy_to",
+     "info": {},
+     "act": "b2_copy",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_copy_click_039",
+     "frames": 5,
+     "key": "c",
+     "tag": "b2_copy_click",
+     "info": {},
+     "act": "b2_copy",
+     "kind": "click",
+     "pointerPixels": 1709
+    },
+    {
+     "state": "a_b2_sha_040",
+     "frames": 24,
+     "key": null,
+     "tag": "b2_sha",
+     "info": {
+      "cap": {
+       "x0": 485,
+       "y0": 256.1,
+       "x1": 830,
+       "y1": 282.1
+      }
+     },
+     "act": "b2_sha",
+     "kind": "hl",
+     "box": {
+      "x0": 485,
+      "y0": 288.1,
+      "x1": 961.4,
+      "y1": 312.3
+     },
+     "caption": "SHA-256 as opened: the number to compare",
+     "pointerPixels": 652
+    }
+   ],
+   "b3_load": [
+    {
+     "state": "a_b3_load_to_041",
+     "frames": 6,
+     "key": null,
+     "tag": "b3_load_to",
+     "info": {},
+     "act": "b3_load",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b3_load_click_042",
+     "frames": 5,
+     "key": "c",
+     "tag": "b3_load_click",
+     "info": {},
+     "act": "b3_load",
+     "kind": "click",
+     "pointerPixels": 1708
+    },
+    {
+     "state": "a_b3_theirs_043",
+     "frames": 24,
+     "key": null,
+     "tag": "b3_theirs",
+     "info": {
+      "cap": {
+       "x0": 8,
+       "y0": 153.8,
+       "x1": 417.3,
+       "y1": 179.8
+      }
+     },
+     "act": "b3_theirs",
+     "kind": "hl",
+     "box": {
+      "x0": 8,
+      "y0": 185.8,
+      "x1": 209,
+      "y1": 221.8
+     },
+     "caption": "the other copy: Page 3, figure C6: 4,531.00 -> 4,731.00",
+     "pointerPixels": 650
+    }
+   ],
+   "b3_go": [
+    {
+     "state": "a_b3_go_to_044",
+     "frames": 6,
+     "key": null,
+     "tag": "b3_go_to",
+     "info": {},
+     "act": "b3_go",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b3_go_click_045",
+     "frames": 5,
+     "key": "c",
+     "tag": "b3_go_click",
+     "info": {},
+     "act": "b3_go",
+     "kind": "click",
+     "pointerPixels": 1710
+    },
+    {
+     "state": "a_b3_say_046",
+     "frames": 24,
+     "key": null,
+     "tag": "b3_say",
+     "info": {
+      "cap": {
+       "x0": 8,
+       "y0": 132.2,
+       "x1": 414.4,
+       "y1": 158.2
+      }
+     },
+     "act": "b3_say",
+     "kind": "hl",
+     "box": {
+      "x0": 8,
+      "y0": 62.2,
+      "x1": 209,
+      "y1": 126.2
+     },
+     "caption": "Merged: 1 change from the other copy written here.",
+     "pointerPixels": 650
+    },
+    {
+     "state": "a_b3_p3_047",
+     "frames": 24,
+     "key": null,
+     "tag": "b3_p3",
+     "info": {
+      "cap": {
+       "x0": 1202.2,
+       "y0": 125.8,
+       "x1": 1458.6,
+       "y1": 151.8
+      }
+     },
+     "act": "b3_p3",
+     "kind": "hl",
+     "box": {
+      "x0": 1202.2,
+      "y0": 157.8,
+      "x1": 1281.3,
+      "y1": 176.6
+     },
+     "caption": "from copy B: 4,531.00 -> 4,731.00",
+     "pointerPixels": 652
+    }
+   ],
+   "b4_click": [
+    {
+     "state": "a_b4_click_to_048",
+     "frames": 6,
+     "key": null,
+     "tag": "b4_click_to",
+     "info": {},
+     "act": "b4_click",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b4_click_click_049",
+     "frames": 5,
+     "key": "c",
+     "tag": "b4_click_click",
+     "info": {},
+     "act": "b4_click",
+     "kind": "click",
+     "pointerPixels": 1717
+    },
+    {
+     "state": "a_b4_boxes_050",
+     "frames": 24,
+     "key": null,
+     "tag": "b4_boxes",
+     "info": {
+      "cap": {
+       "x0": 1178,
+       "y0": 234.5,
+       "x1": 1494,
+       "y1": 260.5
+      }
+     },
+     "act": "b4_boxes",
+     "kind": "hl",
+     "box": {
+      "x0": 1190.875,
+      "y0": 61.78125,
+      "x1": 1281.328125,
+      "y1": 228.515625
+     },
+     "caption": "sum of rows 5 to 8 of Amount (4 figures)",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b4_res_051",
+     "frames": 24,
+     "key": null,
+     "tag": "b4_res",
+     "info": {
+      "cap": {
+       "x0": 1069,
+       "y0": 350.1,
+       "x1": 1334.5,
+       "y1": 376.1
+      }
+     },
+     "act": "b4_res",
+     "kind": "hl",
+     "box": {
+      "x0": 1069,
+      "y0": 382.1,
+      "x1": 1477,
+      "y1": 401
+     },
+     "caption": "Worked out: 12,322.58. It adds up",
+     "pointerPixels": 652
+    }
+   ]
+  },
+  "hl": [
+   {
+    "act": "b1_cell",
+    "still": "a_b1_cell_013",
+    "box": {
+     "x0": 1202.2,
+     "y0": 120.8,
+     "x1": 1281.3,
+     "y1": 139.6
+    },
+    "caption": "2,430.40 -> 2,530.40",
+    "cap": {
+     "x0": 1202.2,
+     "y0": 88.8,
+     "x1": 1361.5,
+     "y1": 114.8
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 2069,
+     "ext": {
+      "x0": 2404,
+      "x1": 2562,
+      "y0": 242,
+      "y1": 280
+     },
+     "want": {
+      "x0": 2404.4,
+      "x1": 2562.6,
+      "y0": 241.6,
+      "y1": 279.2
+     },
+     "gap": {
+      "x0": 0.4,
+      "x1": 0.6,
+      "y0": 0.4,
+      "y1": 0.8
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b1_out0",
+    "still": "a_b1_out0_016",
+    "box": {
+     "x0": 1202.2,
+     "y0": 157.8,
+     "x1": 1281.3,
+     "y1": 176.6
+    },
+    "caption": "step 2: C6: 3281.31 -> 3481.31",
+    "cap": {
+     "x0": 1202.2,
+     "y0": 125.8,
+     "x1": 1432.2,
+     "y1": 151.8
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 2208,
+     "ext": {
+      "x0": 2404,
+      "x1": 2562,
+      "y0": 316,
+      "y1": 354
+     },
+     "want": {
+      "x0": 2404.4,
+      "x1": 2562.6,
+      "y0": 315.6,
+      "y1": 353.2
+     },
+     "gap": {
+      "x0": 0.4,
+      "x1": 0.6,
+      "y0": 0.4,
+      "y1": 0.8
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b1_card",
+    "still": "a_b1_card_017",
+    "box": {
+     "x0": 248,
+     "y0": 71,
+     "x1": 588,
+     "y1": 133.6
+    },
+    "caption": "who and when, as recorded",
+    "cap": {
+     "x0": 248,
+     "y0": 139.6,
+     "x1": 470.9,
+     "y1": 165.6
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 9482,
+     "ext": {
+      "x0": 496,
+      "x1": 1176,
+      "y0": 142,
+      "y1": 268
+     },
+     "want": {
+      "x0": 496,
+      "x1": 1176,
+      "y0": 142,
+      "y1": 267.2
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0,
+      "y0": 0,
+      "y1": 0.8
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b1_banner",
+    "still": "a_b1_banner_027",
+    "box": {
+     "x0": 250,
+     "y0": 61.9,
+     "x1": 443.7,
+     "y1": 80.1
+    },
+    "caption": "read-only: the document as it was at step 1",
+    "cap": {
+     "x0": 250,
+     "y0": 86.1,
+     "x1": 589.5,
+     "y1": 112.1
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 4944,
+     "ext": {
+      "x0": 500,
+      "x1": 888,
+      "y0": 124,
+      "y1": 160
+     },
+     "want": {
+      "x0": 500,
+      "x1": 887.4,
+      "y0": 123.8,
+      "y1": 160.2
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0.6,
+      "y0": 0.2,
+      "y1": 0.2
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b1_rest",
+    "still": "a_b1_rest_030",
+    "box": {
+     "x0": 221,
+     "y0": 241,
+     "x1": 238,
+     "y1": 251
+    },
+    "caption": "restored as step 8: nothing is cut",
+    "cap": {
+     "x0": 221,
+     "y0": 209,
+     "x1": 483.1,
+     "y1": 235
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 504,
+     "ext": {
+      "x0": 442,
+      "x1": 476,
+      "y0": 482,
+      "y1": 502
+     },
+     "want": {
+      "x0": 442,
+      "x1": 476,
+      "y0": 482,
+      "y1": 502
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0,
+      "y0": 0,
+      "y1": 0
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b2_linked",
+    "still": "a_b2_linked_035",
+    "box": {
+     "x0": 485,
+     "y0": 108.8,
+     "x1": 1015,
+     "y1": 129
+    },
+    "caption": "the record inside: 9 entries, each linked to the one before",
+    "cap": {
+     "x0": 485,
+     "y0": 76.8,
+     "x1": 930.5,
+     "y1": 102.8
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 13056,
+     "ext": {
+      "x0": 970,
+      "x1": 2030,
+      "y0": 218,
+      "y1": 258
+     },
+     "want": {
+      "x0": 970,
+      "x1": 2030,
+      "y0": 217.6,
+      "y1": 258
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0,
+      "y0": 0.4,
+      "y1": 0
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b2_sha",
+    "still": "a_b2_sha_040",
+    "box": {
+     "x0": 485,
+     "y0": 288.1,
+     "x1": 961.4,
+     "y1": 312.3
+    },
+    "caption": "SHA-256 as opened: the number to compare",
+    "cap": {
+     "x0": 485,
+     "y0": 256.1,
+     "x1": 830,
+     "y1": 282.1
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 11856,
+     "ext": {
+      "x0": 970,
+      "x1": 1922,
+      "y0": 576,
+      "y1": 624
+     },
+     "want": {
+      "x0": 970,
+      "x1": 1922.8,
+      "y0": 576.2,
+      "y1": 624.6
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0.8,
+      "y0": 0.2,
+      "y1": 0.6
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b3_theirs",
+    "still": "a_b3_theirs_043",
+    "box": {
+     "x0": 8,
+     "y0": 185.8,
+     "x1": 209,
+     "y1": 221.8
+    },
+    "caption": "the other copy: Page 3, figure C6: 4,531.00 -> 4,731.00",
+    "cap": {
+     "x0": 8,
+     "y0": 153.8,
+     "x1": 417.3,
+     "y1": 179.8
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 5544,
+     "ext": {
+      "x0": 16,
+      "x1": 418,
+      "y0": 372,
+      "y1": 444
+     },
+     "want": {
+      "x0": 16,
+      "x1": 418,
+      "y0": 371.6,
+      "y1": 443.6
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0,
+      "y0": 0.4,
+      "y1": 0.4
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b3_say",
+    "still": "a_b3_say_046",
+    "box": {
+     "x0": 8,
+     "y0": 62.2,
+     "x1": 209,
+     "y1": 126.2
+    },
+    "caption": "Merged: 1 change from the other copy written here.",
+    "cap": {
+     "x0": 8,
+     "y0": 132.2,
+     "x1": 414.4,
+     "y1": 158.2
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 6216,
+     "ext": {
+      "x0": 16,
+      "x1": 418,
+      "y0": 124,
+      "y1": 252
+     },
+     "want": {
+      "x0": 16,
+      "x1": 418,
+      "y0": 124.4,
+      "y1": 252.4
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0,
+      "y0": 0.4,
+      "y1": 0.4
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b3_p3",
+    "still": "a_b3_p3_047",
+    "box": {
+     "x0": 1202.2,
+     "y0": 157.8,
+     "x1": 1281.3,
+     "y1": 176.6
+    },
+    "caption": "from copy B: 4,531.00 -> 4,731.00",
+    "cap": {
+     "x0": 1202.2,
+     "y0": 125.8,
+     "x1": 1458.6,
+     "y1": 151.8
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 2208,
+     "ext": {
+      "x0": 2404,
+      "x1": 2562,
+      "y0": 316,
+      "y1": 354
+     },
+     "want": {
+      "x0": 2404.4,
+      "x1": 2562.6,
+      "y0": 315.6,
+      "y1": 353.2
+     },
+     "gap": {
+      "x0": 0.4,
+      "x1": 0.6,
+      "y0": 0.4,
+      "y1": 0.8
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b4_boxes",
+    "still": "a_b4_boxes_050",
+    "box": {
+     "x0": 1190.875,
+     "y0": 61.78125,
+     "x1": 1281.328125,
+     "y1": 228.515625
+    },
+    "caption": "sum of rows 5 to 8 of Amount (4 figures)",
+    "cap": {
+     "x0": 1178,
+     "y0": 234.5,
+     "x1": 1494,
+     "y1": 260.5
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 5885,
+     "ext": {
+      "x0": 2382,
+      "x1": 2562,
+      "y0": 124,
+      "y1": 458
+     },
+     "want": {
+      "x0": 2381.8,
+      "x1": 2562.7,
+      "y0": 123.6,
+      "y1": 457
+     },
+     "gap": {
+      "x0": 0.3,
+      "x1": 0.7,
+      "y0": 0.4,
+      "y1": 1
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b4_res",
+    "still": "a_b4_res_051",
+    "box": {
+     "x0": 1069,
+     "y0": 382.1,
+     "x1": 1477,
+     "y1": 401
+    },
+    "caption": "Worked out: 12,322.58. It adds up",
+    "cap": {
+     "x0": 1069,
+     "y0": 350.1,
+     "x1": 1334.5,
+     "y1": 376.1
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 10104,
+     "ext": {
+      "x0": 2138,
+      "x1": 2954,
+      "y0": 764,
+      "y1": 802
+     },
+     "want": {
+      "x0": 2138,
+      "x1": 2954,
+      "y0": 764.2,
+      "y1": 802
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0,
+      "y0": 0.2,
+      "y1": 0
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   }
+  ],
+  "actions": [
+   {
+    "id": "a_b1_dbl_to_001",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 1241.8,
+     "y": 130.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_dbl_click_002",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 1241.8,
+     "y": 130.2
+    },
+    "pointerPixels": 1717
+   },
+   {
+    "id": "a_b1_dbl_click2_003",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 1241.8,
+     "y": 130.2
+    },
+    "pointerPixels": 1717
+   },
+   {
+    "id": "a_b1_type_key_004",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 1241.8,
+     "y": 130.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_type_key_005",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 1241.8,
+     "y": 130.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_type_key_006",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 1241.8,
+     "y": 130.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_type_key_007",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 1241.8,
+     "y": 130.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_type_key_008",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 1241.8,
+     "y": 130.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_type_key_009",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 1241.8,
+     "y": 130.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_type_key_010",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 1241.8,
+     "y": 130.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_type_key_011",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 1241.8,
+     "y": 130.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_ret_012",
+    "kind": "return",
+    "key": "r",
+    "pointer": {
+     "x": 1241.8,
+     "y": 130.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_cell_013",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 1241.8,
+     "y": 130.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_tick_to_014",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 229.5,
+     "y": 90
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_tick_click_015",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 229.5,
+     "y": 90
+    },
+    "pointerPixels": 1713
+   },
+   {
+    "id": "a_b1_out0_016",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 229.5,
+     "y": 90
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_card_017",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 229.5,
+     "y": 90
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_drag_to_018",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 229.5,
+     "y": 90
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_drag_press_019",
+    "kind": "press",
+    "key": "p",
+    "pointer": {
+     "x": 229.5,
+     "y": 90
+    },
+    "pointerPixels": 1713
+   },
+   {
+    "id": "a_b1_drag_drag_020",
+    "kind": "drag",
+    "key": null,
+    "pointer": {
+     "x": 229.5,
+     "y": 85.7
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_drag_drag_021",
+    "kind": "drag",
+    "key": null,
+    "pointer": {
+     "x": 229.5,
+     "y": 81.3
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_drag_drag_022",
+    "kind": "drag",
+    "key": null,
+    "pointer": {
+     "x": 229.5,
+     "y": 77
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_drag_drag_023",
+    "kind": "drag",
+    "key": null,
+    "pointer": {
+     "x": 229.5,
+     "y": 72.7
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_drag_drag_024",
+    "kind": "drag",
+    "key": null,
+    "pointer": {
+     "x": 229.5,
+     "y": 68.3
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_drag_drag_025",
+    "kind": "drag",
+    "key": null,
+    "pointer": {
+     "x": 229.5,
+     "y": 64
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_drag_release_026",
+    "kind": "release",
+    "key": "u",
+    "pointer": {
+     "x": 229.5,
+     "y": 64
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_banner_027",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 229.5,
+     "y": 64
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_rest_to_028",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 629.8,
+     "y": 71
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_rest_click_029",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 629.8,
+     "y": 71
+    },
+    "pointerPixels": 1709
+   },
+   {
+    "id": "a_b1_rest_030",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 629.8,
+     "y": 71
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_btn_to_033",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 108.5,
+     "y": 108
+    },
+    "pointerPixels": 651
+   },
+   {
+    "id": "a_b2_btn_click_034",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 108.5,
+     "y": 108
+    },
+    "pointerPixels": 1713
+   },
+   {
+    "id": "a_b2_linked_035",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 108.5,
+     "y": 108
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_plain_to_036",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 119.5,
+     "y": 164.4
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_plain_click_037",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 119.5,
+     "y": 164.4
+    },
+    "pointerPixels": 1714
+   },
+   {
+    "id": "a_b2_copy_to_038",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 512.4,
+     "y": 332.3
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_copy_click_039",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 512.4,
+     "y": 332.3
+    },
+    "pointerPixels": 1709
+   },
+   {
+    "id": "a_b2_sha_040",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 512.4,
+     "y": 332.3
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_load_to_041",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 108.5,
+     "y": 100.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_load_click_042",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 108.5,
+     "y": 100.2
+    },
+    "pointerPixels": 1708
+   },
+   {
+    "id": "a_b3_theirs_043",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 108.5,
+     "y": 100.2
+    },
+    "pointerPixels": 650
+   },
+   {
+    "id": "a_b3_go_to_044",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 108.5,
+     "y": 354.4
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_go_click_045",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 108.5,
+     "y": 354.4
+    },
+    "pointerPixels": 1710
+   },
+   {
+    "id": "a_b3_say_046",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 108.5,
+     "y": 354.4
+    },
+    "pointerPixels": 650
+   },
+   {
+    "id": "a_b3_p3_047",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 108.5,
+     "y": 354.4
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b4_click_to_048",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 1236.1,
+     "y": 219.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b4_click_click_049",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 1236.1,
+     "y": 219.1
+    },
+    "pointerPixels": 1717
+   },
+   {
+    "id": "a_b4_boxes_050",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 1236.1,
+     "y": 219.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b4_res_051",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 1236.1,
+     "y": 219.1
+    },
+    "pointerPixels": 652
+   }
+  ],
+  "drags": [
+   {
+    "act": "b1_drag",
+    "steps": 6,
+    "from": {
+     "x": 229.5,
+     "y": 90
+    },
+    "to": {
+     "x": 229.5,
+     "y": 64
+    },
+    "film_frames": 32,
+    "film_seconds": 1.33
+   }
+  ],
+  "requests": {
+   "total": 62,
+   "nonGet": [],
+   "external": [],
+   "tabs": 0,
+   "tabList": [
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo"
+   ],
+   "errors": []
+  },
+  "witness": {
+   "hs": {
+    "line": "§HS-VERDICT PASS judged=77 failed=0 mutants=10/10",
+    "judged": 77,
+    "failed": 0,
+    "mutantsKilled": 10,
+    "mutants": 10
+   },
+   "vf": {
+    "line": "§VF-VERDICT PASS judged=57 failed=0 mutants=6/6",
+    "judged": 57,
+    "failed": 0,
+    "mutantsKilled": 6,
+    "mutants": 6
+   },
+   "ex": {
+    "line": "§EX-VERDICT PASS judged=44 failed=0 mutants=6/6",
+    "judged": 44,
+    "failed": 0,
+    "mutantsKilled": 6,
+    "mutants": 6
+   },
+   "mc": {
+    "line": "§MC-VERDICT PASS judged=158 failed=0 mutants=11/11",
+    "judged": 158,
+    "failed": 0,
+    "mutantsKilled": 11,
+    "mutants": 11
+   }
+  },
+  "hs": {
+   "perStep": {
+    "steps": 10,
+    "equal": 10,
+    "worstPx": 0
+   },
+   "budget": [
+    {
+     "N": 1000,
+     "buildMs": 5,
+     "heapDeltaMB": 3.5,
+     "domTicks": 80
+    },
+    {
+     "N": 5000,
+     "buildMs": 11,
+     "heapDeltaMB": 9.4,
+     "domTicks": 80
+    }
+   ],
+   "kinds": "{\"cell\":{\"exercised\":5,\"equal\":5},\"form\":{\"exercised\":3,\"equal\":3},\"pic\":{\"exercised\":1,\"equal\":1},\"add\":{\"exercised\":1,\"equal\":1}}"
+  },
+  "corpus": {
+   "source": "prompts/PDF_EDITING_BASICS.md F4.6 (§HSC-COUNTS, both runs), F3.6 (§MCC-COUNTS, §MCC-VERDICT), F2.5 (§EXC-COUNTS): the witnesses' own logged corpus lines",
+   "hsFiles": 90,
+   "hsScrubbed": 477,
+   "hsEqual": 353,
+   "hsRefused": 124,
+   "hsDisagree": 0,
+   "hsCrashes": 0,
+   "hsTimeout": 0,
+   "mcFiles": 90,
+   "mcForked": 85,
+   "mcMerged": 85,
+   "mcAgreeBoth": 84,
+   "mcSumDisagree": 0,
+   "mcCrashes": 0,
+   "mcHistoryOk": 85,
+   "exFiles": 91,
+   "exFigures": 1242,
+   "exExplained": 48,
+   "exFilesWith": 25,
+   "exDisagree": 0,
+   "exCrashes": 0,
+   "mcVerdictLine": "§MCC-VERDICT PASS files=90 forked=85 merged=85 agreeBoth=84 wordOnlyDisagree=1 sumDisagree=0 crashes=0"
+  },
+  "offline": {
+   "line": "§PDFOFFLINE-VERDICT PASS judged=40",
+   "judged": 40,
+   "control": "§PDFOFFLINE-CONTROL status=ERR"
+  },
+  "actSummary": {
+   "actions": [
+    "b1",
+    "b1_tick",
+    "b1_drag",
+    "b1_rest",
+    "b1_undo",
+    "b2_btn",
+    "b2_plain",
+    "b2_copy",
+    "b3_load",
+    "b3_go",
+    "b4_click"
+   ],
+   "frames_with_pointer": 49,
+   "min_pointer_pixels": 650,
+   "typed_keys": 10,
+   "returns": 1,
+   "clicks": 10,
+   "presses": 1,
+   "releases": 1,
+   "highlights": 12,
+   "highlights_ok": 12,
+   "drags": [
+    {
+     "act": "b1_drag",
+     "steps": 6,
+     "from": {
+      "x": 229.5,
+      "y": 90
+     },
+     "to": {
+      "x": 229.5,
+      "y": 64
+     },
+     "film_frames": 32,
+     "film_seconds": 1.33
+    }
+   ],
+   "act_frames": 472
+  }
+ },
+ "pdfErrors": [],
+ "liveEqMainEnd": {
+  "files": {
+   "pdf/index.html": "8f320ebc/8f320ebc",
+   "pdf/timeline.js": "7f96f3bf/7f96f3bf",
+   "pdf/timeline_ui.js": "d6f69a07/d6f69a07",
+   "pdf/verify.js": "d0145750/d0145750",
+   "pdf/verify_ui.js": "47bfa071/47bfa071",
+   "pdf/explain.js": "65c48969/65c48969",
+   "pdf/explain_ui.js": "c54e8307/c54e8307",
+   "pdf/merge_copies.js": "6d72e753/6d72e753",
+   "pdf/merge_copies_ui.js": "218d49d3/218d49d3",
+   "pdf/edit_layer.js": "32f44e3b/32f44e3b",
+   "pdf/pdf_write.js": "d41dda1e/d41dda1e",
+   "pdf/pdf_history.js": "1b4af154/1b4af154",
+   "pdf/pdf_open.js": "0ed3113d/0ed3113d",
+   "pdf/sw.js": "d90fe093/d90fe093"
+  },
+  "differ": [],
+  "minifiedMarkers": {
+   "erp": "not used by this film"
+  },
+  "at": "2026-12-02T13:49:36.507Z",
+  "overlayHash": "none"
+ }
+}
