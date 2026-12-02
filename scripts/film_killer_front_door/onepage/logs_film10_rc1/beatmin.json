@@ -1,0 +1,16 @@
+{
+ "b1": 10.96,
+ "b1_speech": 9.46,
+ "b2": 22.49,
+ "b2_speech": 20.99,
+ "b3": 15.5,
+ "b3_speech": 14,
+ "b4": 9.45,
+ "b4_speech": 7.95,
+ "close": 6.69,
+ "close_speech": 5.19,
+ "invite": 3.7,
+ "invite_speech": 2.2,
+ "prior": 6.99,
+ "prior_speech": 5.49
+}

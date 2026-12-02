@@ -1,0 +1,64 @@
+Warning: Cannot polyfill `DOMMatrix`, rendering may be broken: "Error: Cannot find module 'canvas'
+Require stack:
+- /tmp/wt-film8-ootb/modeller/lib/pdfjs/pdf.min.js
+- /tmp/wt-film8-ootb/pdf/tests/witness_audit.js".
+Warning: Cannot polyfill `Path2D`, rendering may be broken: "Error: Cannot find module 'canvas'
+Require stack:
+- /tmp/wt-film8-ootb/modeller/lib/pdfjs/pdf.min.js
+- /tmp/wt-film8-ootb/pdf/tests/witness_audit.js".
+  §AUD-CHECK case=AU1 key=ok OK rule="the audit reads the made file (ok, 2 pages)"
+  §AUD-CHECK case=AU1 key=known-counts OK rule="every kind equals the number the fixture was MADE with: {"info":7,"xmp":1,"id":1,"embedded":2,"javascript":1,"links":1,"annots":1,"forms":1,"layers":1,"bookmarks":2,"pagelabels":1,"thumbs":1,"alt":1,"appdata":1,"revisions":0,"unreferenced":2,"objstreams":0,"trailing":0}"
+  §AUD-CHECK case=AU1 key=details OK rule="the facts under the counts: the link target, the comment author, the valued field, the hidden layer, the history entries are those the fixture holds"
+  §AUD-CHECK case=AU1 key=pdfdetach OK rule="pdfdetach lists the same number of embedded files (2)"
+  §AUD-CHECK case=AU1 key=pdfinfo OK rule="pdfinfo reads the same Author and Title as the information item, and the XMP block exists (-meta prints it)"
+  §AUD-CHECK case=AU1 key=pdfjs OK rule="pdf.js (a different parser) agrees: 2 bookmarks, 2 attachments, 1 JavaScript, page labels ["Zorblat-1","Zorblat-2"], a hidden layer, a link url, a comment, the field "client""
+  §AUD-CHECK case=AU1 key=unreferenced OK rule="the witness's own graph walk (raw objects, refs found by pattern, from /Root and /Info) finds the same number of unreferenced objects: 2"
+  §AUD-CHECK case=AU1 key=objstreams OK rule="a file written with object streams: 1 object stream, with the objects it packs counted"
+  §AUD-CHECK case=AU1 key=revisions OK rule="one incremental update: 1 extra cross-reference section, 2 end-of-file markers (own scan: 2), 1 older object version (the Info, which appears 2 times in the bytes)"
+  §AUD-CHECK case=AU1 key=trailing OK rule="bytes after the last %%EOF are counted (1 item, 40+ bytes)"
+  §AUD-CHECK case=AU1 key=not-a-pdf OK rule="a file that is not a PDF: ok=false with a reason, no crash"
+  §AUD-CHECK case=AU2 key=rewrite-ok OK rule="a plain full rewrite (no kind dropped) succeeds and keeps every kind but revisions / unreferenced / object streams"
+  §AUD-CHECK case=AU2 key=rewrite-counts OK rule="after the plain rewrite: unreferenced 0, revisions 0, object streams 0, and every other kind unchanged (17 of 18 equal)"
+  §AUD-CHECK case=AU2 key=info OK rule="Remove "info": its count 7 -> 0, every other kind as in the plain rewrite; the raw scan finds its string 1 places before, 0 after; page text equal, rasters equal"
+  §AUD-CHECK case=AU2 key=xmp OK rule="Remove "xmp": its count 1 -> 0, every other kind as in the plain rewrite; the raw scan finds its string 2 places before, 0 after; page text equal, rasters equal"
+  §AUD-CHECK case=AU2 key=id OK rule="Remove "id": its count 1 -> 0, every other kind as in the plain rewrite; the raw scan finds its string 2 places before, 0 after; page text equal, rasters equal"
+  §AUD-CHECK case=AU2 key=embedded OK rule="Remove "embedded": its count 2 -> 0, every other kind as in the plain rewrite; the raw scan finds its string 2 places before, 0 after; page text equal, rasters equal"
+  §AUD-CHECK case=AU2 key=history OK rule="Remove "history": its count 2 -> 1, every other kind as in the plain rewrite; the raw scan finds its string 2 places before, 0 after; page text equal, rasters equal"
+  §AUD-CHECK case=AU2 key=javascript OK rule="Remove "javascript": its count 1 -> 0, every other kind as in the plain rewrite; the raw scan finds its string 2 places before, 0 after; page text equal, rasters equal"
+  §AUD-CHECK case=AU2 key=links OK rule="Remove "links": its count 1 -> 0, every other kind as in the plain rewrite; the raw scan finds its string 2 places before, 0 after; page text equal, rasters equal"
+  §AUD-CHECK case=AU2 key=annots OK rule="Remove "annots": its count 1 -> 0, every other kind as in the plain rewrite; the raw scan finds its string 2 places before, 0 after; page text equal, rasters equal (page 2; page 1 loses the comment's icon)"
+  §AUD-CHECK case=AU2 key=bookmarks OK rule="Remove "bookmarks": its count 2 -> 0, every other kind as in the plain rewrite; the raw scan finds its string 2 places before, 0 after; page text equal, rasters equal"
+  §AUD-CHECK case=AU2 key=pagelabels OK rule="Remove "pagelabels": its count 1 -> 0, every other kind as in the plain rewrite; the raw scan finds its string 1 places before, 0 after; page text equal, rasters equal"
+  §AUD-CHECK case=AU2 key=thumbs OK rule="Remove "thumbs": its count 1 -> 0, every other kind as in the plain rewrite; page text equal, rasters equal"
+  §AUD-CHECK case=AU2 key=alt OK rule="Remove "alt": its count 1 -> 0, every other kind as in the plain rewrite; the raw scan finds its string 2 places before, 0 after; page text equal, rasters equal"
+  §AUD-CHECK case=AU2 key=appdata OK rule="Remove "appdata": its count 1 -> 0, every other kind as in the plain rewrite; the raw scan finds its string 1 places before, 0 after; page text equal, rasters equal"
+  §AUD-CHECK case=AU2 key=all OK rule="all removable kinds at once: every one of them 0 (forms 1 and layers 1 are listed only and stay)"
+  §AUD-CHECK case=AU2 key=all-text OK rule="after Remove all the text of both pages still reads back (poppler) exactly"
+  §AUD-CHECK case=AU3 key=counted OK rule="the audit counts the update: 1 revision, 2 older objects (the Info and page 2's content), 757 bytes; the file ends with 2 %%EOF"
+  §AUD-CHECK case=AU3 key=poppler-blind OK rule="poppler (and ghostscript) read only the CURRENT version: the new title "Plain note" and the new page-2 text, never the old ones"
+  §AUD-CHECK case=AU3 key=raw-sees-old OK rule="the raw scan DOES find the old title (1 places) and the old page text (2 places): the old versions are still readable inside the file"
+  §AUD-CHECK case=AU3 key=clean-ok OK rule="the clean copy is made"
+  §AUD-CHECK case=AU3 key=gone OK rule="after the clean copy: 0 revisions, 1 %%EOF, the raw scan finds neither the old title nor the old page text (0, 0), and the current title and page 2 text still read back"
+  §AUD-CHECK case=AU4 key=panel=engine OK rule="the panel lists exactly the kinds the engine found, with the same counts: {"info":2,"xmp":1,"id":1,"embedded":1,"javascript":1,"links":1,"annots":1,"forms":1,"layers":1,"bookmarks":2,"pagelabels":1,"thumbs":1,"alt":1,"appdata":1,"revisions":1,"unreferenced":2}"
+  §AUD-CHECK case=AU4 key=facts-only OK rule="the panel's words state facts only: none of the verdict words (safe, unsafe, clean, leak, secure, risk, sensitive, ok, ...) appears in it"
+  §AUD-CHECK case=AU4 key=buttons OK rule="every removable kind has a Remove button, forms and layers have none (listed only), "Remove all" exists"
+  §AUD-CHECK case=AU4 key=remove-xmp OK rule="Remove on "Metadata block (XMP)": its row is gone, the downloaded file's audit has xmp 0, pdfinfo -meta shows no XMP, and the other kinds are as before (info, embedded, links unchanged; revisions and unreferenced rewritten away)"
+  §AUD-CHECK case=AU4 key=edit OK rule="an ordinary edit is made so the page has a history of its own"
+  §AUD-CHECK case=AU4 key=history-listed OK rule="the embedded files item lists this page's own history with its entries: "Attached files: 2Remove_door_history.jsonl (486 bytes, this page's own history, 1 entries); zorblat_notes.txt (23 bytes)""
+  §AUD-CHECK case=AU4 key=history-removed OK rule="Remove on the attached files removes the history too: undo steps 0, the history is a new chain of one cell saying "history removed at <time>", and none of the edited text is in it"
+  §AUD-CHECK case=AU4 key=download-after OK rule="the downloaded file carries no zorblat_notes.txt and no edited text in its history (only the new note chain)"
+  §AUD-CHECK case=AU4 key=remove-all OK rule="Remove all: what is still listed is only what cannot be removed here (forms, layers) and this page's own new history note (embedded) - ["embedded","forms","layers"]"
+  §AUD-CHECK case=AU4 key=no-page-errors OK rule="no page error during the whole flow"
+§AUD-LOG shippedScans=24 cleanWrites=16
+§AUD-AU1 verdict=PASS judged=11 failed=0
+§AUD-AU2 verdict=PASS judged=17 failed=0
+§AUD-AU3 verdict=PASS judged=5 failed=0
+§AUD-AU4 verdict=PASS judged=10 failed=0
+§AUD-VERDICT PASS judged=43 failed=0 cases=4 inconclusive=0
+§AUD-MUTANT xmp-not-removed kills=AU2 KILLED (verdict=FAIL judged=17 failed=2 mutant=xmp-not-removed)
+§AUD-MUTANT revisions-kept kills=AU3 KILLED (verdict=FAIL judged=5 failed=1 mutant=revisions-kept)
+§AUD-MUTANT audit-misses-revisions kills=AU3 KILLED (verdict=FAIL judged=5 failed=1 mutant=audit-misses-revisions)
+§AUD-MUTANT audit-misses-history kills=AU4 KILLED (verdict=FAIL judged=10 failed=2 mutant=audit-misses-history)
+§AUD-MUTANT remove-leaves-orphans kills=AU2 KILLED (verdict=FAIL judged=17 failed=11 mutant=remove-leaves-orphans)
+§AUD-MUTANT panel-says-safe kills=AU4 KILLED (verdict=FAIL judged=10 failed=1 mutant=panel-says-safe)
+§AUD-MUTANTS killed=6/6

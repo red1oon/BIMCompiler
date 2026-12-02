@@ -1,0 +1,34 @@
+§GUARD OK   beat=b1 d.f10EditOk=true expect=true spoken="type another word"
+§GUARD OK   beat=b1 d.f10Leak=true expect=true spoken="still holds it"
+§GUARD OK   beat=b1 d.f10HistEntries=2 expect=2 spoken="two"
+§GUARD OK   beat=b2 d.f10Counted=true expect=true spoken="draw a box"
+§GUARD OK   beat=b2 d.f10SaysRemoved=true expect=true spoken="what it removed"
+§GUARD OK   beat=b2 d.f10Named=true expect=true spoken="name that says redacted"
+§GUARD OK   beat=b2 d.f10Removed=true expect=true spoken="in no place of the file"
+§GUARD OK   beat=b2 d.f10Kept0=true expect=true spoken="stayed where it was"
+§GUARD OK   beat=b2 d.f10NewChain=true expect=true spoken="history starts again"
+§GUARD OK   beat=b3 d.f10AuditKinds=true expect=true spoken="attached file"
+§GUARD OK   beat=b3 d.f10AuditNone=true expect=true spoken="removes what can be removed"
+§GUARD OK   beat=b3 d.f10TextSame=true expect=true spoken="words on the page do not change"
+§GUARD OK   beat=b4 d.f10CorpusRedacted=80 expect=80 spoken="eighty"
+§GUARD OK   beat=b4 d.f10CorpusWithText=84 expect=84 spoken="eighty-four"
+§GUARD OK   beat=b4 d.f10CorpusInfo=89 expect=89 spoken="eighty-nine"
+§GUARD OK   beat=b4 d.f10CorpusFiles=90 expect=90 spoken="ninety"
+§GUARD OK   beat=close d.f10NoUpload=true expect=true spoken="nothing is uploaded"
+§GUARD OK   beat=prior d.f10Witnesses=true expect=true spoken="limits are on the card"
+§GUARD digits in the voice (numbers are spelled in words): none
+§GUARD proof talk or first/novel/unique: none
+§GUARD not-said list for FILM=10 allows e-invoice: false
+§GUARD not-said N (a network or security claim, another product, Excel, many users / speed claims / compliance, price or licence detail, a real phone): none
+§GUARD "uploaded" spoken in: close ; measured over the PDF-page sessions: non-GET=0, external=0, page errors=0
+§GUARD network claim only over the PDF-page sessions (non-GET 0, external 0); the ERP pages are not claimed (other-host requests there: 0)
+§GUARD offline claim spoken in: none ; §FILM_OFFLINE reloadOk=undefined openOk=undefined editOk=undefined requestsWhileOffline=undefined failedWhileOffline=undefined serviceWorkerActive=undefined
+§GUARD closing line is the owner's, verbatim: yes
+§GUARD_CONTROL planted number 7777.77 is REJECTED (the guard can fail)
+§GUARD FILM 8 claim words (perfect, just like Word, legal / valid / certified / binding signature, signed, every / any / all pdf, fully) in the voice: none
+§GUARD FILM 8 "digital signature" / "legal signature" words in the voice: none
+§GUARD FILM 8 offline / network-off claim in the voice: none
+§GUARD_CONTROL FILM 8: planted "works just like Word", "a legal signature", "perfect", "a digital signature", "not a legal digital signature" and "Works offline" are REJECTED (the guard can fail)
+§GUARD FILM 10 promise words (guarantee, secure, safe, permanent, unrecoverable, cannot be recovered, impossible, foolproof, anonymise, completely, 100%) in the voice: none
+§GUARD_CONTROL FILM 10: planted "this is secure", "it cannot be recovered" and "a guarantee" are REJECTED (the guard can fail)
+§GUARD_VERDICT voice PASS facts=23 bad=0

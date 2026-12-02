@@ -7,11 +7,11 @@ const [mp4, bl, od] = process.argv.slice(2), len = JSON.parse(fs.readFileSync(bl
 const SC = 1920 / 1500, EDGE = Math.round(312 + 51 * SC), ROWS = 4;
 const dark = (file, y, h) => parseFloat(cp.spawnSync('convert', [file, '-crop', '1920x' + h + '+0+' + y, '+repage', '-fx', '(u.r<0.47&&u.g<0.47&&u.b<0.47)?1:0', '-format', '%[fx:mean]', 'info:'], { encoding: 'utf8' }).stdout) || 0;
 let t = 0, rows = [], bad = 0; const spans = {}; order.forEach(id => { const L = hold[id] || len[id]; if (!L) return; spans[id] = [t, t + L]; t += L; });
-const beats = order.filter(id => /^g\d$/.test(id) && spans[id]);
+const beats = order.filter(id => (process.env.TOPEDGE_BEATS ? process.env.TOPEDGE_BEATS.split(',').indexOf(id) >= 0 : /^g\d$/.test(id)) && spans[id]);   // FILM 10: TOPEDGE_BEATS=b1,b2,b3 and TOPEDGE_STILL=b1_audit (the control still)
 beats.forEach(id => { const [a, z] = spans[id]; for (let s = a + 0.5; s < z - 0.2; s += 1.0) { const f = path.join(tmp, 'f.png'); cp.spawnSync('ffmpeg', ['-y', '-v', 'error', '-ss', s.toFixed(3), '-i', mp4, '-frames:v', '1', f]); const k = dark(f, EDGE + 1, ROWS); rows.push({ beat: id, t: +s.toFixed(2), ink: k }); if (k > 0) { bad++; console.log('§TOPEDGE FAIL beat=' + id + ' t=' + s.toFixed(2) + ' dark_share_below_edge=' + k.toFixed(5)); } } });
 console.log('§TOPEDGE frames=' + rows.length + ' beats=' + beats.join(',') + ' edge_row=' + EDGE + ' rows_checked=' + ROWS + ' bad=' + bad);
 // control: the band through the middle of the Payables row of g1_after (the still's own text), same width and height as the measured band
-const sh = path.join(__dirname, od, 'shots', 'g1_after.png'), idk = JSON.parse(fs.readFileSync(path.join(__dirname, od, 'facts.json'), 'utf8')), meta = idk.states.g1_after; let ctl = null;
+const sh = path.join(__dirname, od, 'shots', (process.env.TOPEDGE_STILL || 'g1_after') + '.png'), idk = JSON.parse(fs.readFileSync(path.join(__dirname, od, 'facts.json'), 'utf8')), meta = idk.states[process.env.TOPEDGE_STILL || 'g1_after']; let ctl = null;
 if (fs.existsSync(sh)) { const sc = 2; for (let y = 140; y < 420 * 1 && ctl === null; y += 4) { const k = parseFloat(cp.spawnSync('convert', [sh, '-crop', '1500x' + ROWS * 1 + '+0+' + y * 1, '+repage', '-fx', '(u.r<0.47&&u.g<0.47&&u.b<0.47)?1:0', '-format', '%[fx:mean]', 'info:'], { encoding: 'utf8' }).stdout) || 0; if (k > 0.003) ctl = { y, ink: k }; } }
 console.log('§TOPEDGE_CONTROL a 4-row band through a text row of a real still sees ink: ' + (ctl ? 'true (row ' + ctl.y + ', dark share ' + ctl.ink.toFixed(5) + ')' : 'false'));
 console.log('§TOPEDGE_VERDICT ' + (!rows.length ? 'INCONCLUSIVE' : (bad || !ctl) ? 'FAIL' : 'PASS') + ' frames=' + rows.length + ' bad=' + bad); process.exit(!rows.length ? 2 : (bad || !ctl) ? 1 : 0);

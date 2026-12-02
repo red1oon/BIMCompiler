@@ -120,6 +120,23 @@ const film8 = () => [
   { id: 'invite', text: 'M: Still on trial. Testers are welcome.', says: [] },
   { id: 'prior', hold: 10.0, text: 'M: It is not a word processor: it keeps your file\'s own text and fonts. The limits are on the card.', says: [['d.f8Witnesses', 'true', 'not a word processor']] }
 ];
+// FILM 10 (REDACTION, PDF_EDITING_BASICS F1): every figure spelled from the build's facts; no "perfect", no "guarantee", no "secure" / "safe", no "digital signature" in OUR words (guard.js FILM 8 + FILM 10 lists); "nothing is uploaded" only because d.noUpload was measured.
+const CLOSE10 = 'M: Delete is not redact. Redact it for real, and look inside. Nothing is uploaded.';
+exports.CLOSE10 = CLOSE10;
+const film10 = () => [
+  { id: 'cover', hold: 4.0 },
+  { id: 'b1', text: 'F: I type another word over an old one. | M: The page shows it, and three readers cannot find the old word. But the file still holds it, in its own history: ' + words(d.f10HistEntries || 0) + ' entries.',
+    says: [['d.f10EditOk', 'true', 'type another word'], ['d.f10Leak', 'true', 'still holds it'], ['d.f10HistEntries', String(d.f10HistEntries), words(d.f10HistEntries || 0)]] },
+  { id: 'b2', text: 'F: So I take it out for real. | M: I type a word, draw a box over a figure, and press Redact. The page says what it removed, page by page. The saved copy has a name that says redacted. The old word, the removed word and the figure are in no place of the file. Every kept word stayed where it was, and the history starts again with one line.',
+    says: [['d.f10Counted', 'true', 'draw a box'], ['d.f10SaysRemoved', 'true', 'what it removed'], ['d.f10Named', 'true', 'name that says redacted'], ['d.f10Removed', 'true', 'in no place of the file'], ['d.f10Kept0', 'true', 'stayed where it was'], ['d.f10NewChain', 'true', 'history starts again']] },
+  { id: 'b3', text: 'F: What else does a file carry? | M: Look inside. Information fields, a metadata block, an attached file, a comment, a link, an older save. One press removes what can be removed, and the words on the page do not change.',
+    says: [['d.f10AuditKinds', 'true', 'attached file'], ['d.f10AuditNone', 'true', 'removes what can be removed'], ['d.f10TextSame', 'true', 'words on the page do not change']] },
+  { id: 'b4', text: 'M: On public files, ' + words(d.f10CorpusRedacted || 0) + ' of ' + words(d.f10CorpusWithText || 0) + ' with text were redacted and read back, and ' + words(d.f10CorpusInfo || 0) + ' of ' + words(d.f10CorpusFiles || 0) + ' carry information fields.',
+    says: [['d.f10CorpusRedacted', String(d.f10CorpusRedacted), words(d.f10CorpusRedacted || 0)], ['d.f10CorpusWithText', String(d.f10CorpusWithText), words(d.f10CorpusWithText || 0)], ['d.f10CorpusInfo', String(d.f10CorpusInfo), words(d.f10CorpusInfo || 0)], ['d.f10CorpusFiles', String(d.f10CorpusFiles), words(d.f10CorpusFiles || 0)]] },
+  { id: 'close', text: CLOSE10, says: [['d.f10NoUpload', 'true', 'nothing is uploaded']] },
+  { id: 'invite', text: 'M: Still on trial. Testers are welcome.', says: [] },
+  { id: 'prior', hold: 10.0, text: 'M: Redaction exists in other tools. What is here is where it runs. The limits are on the card.', says: [['d.f10Witnesses', 'true', 'limits are on the card']] }
+];
 // FILM "Malaysian E-Invoice Integration" CH 0 (FILM=ei0; bim-compiler prompts/EINVOICE_MY.md §7): figures in words from the build's own facts (ei0.*, d.ei0*). "e-invoice" IS this film's subject (the guard allows it for ei0 only);
 //   no compliance word, no novelty word, no "only"/"new"/"first" (the guard's lists). LHDN's rules are said as LHDN's own words, read from the lane file that cites LHDN's PDFs.
 const ei = F.ei0 || {}, eir = ei.rules || {};
@@ -227,5 +244,5 @@ const filmEi1ms = () => [
   { id: 'vs', hold: 15.0, text: 'M: Dan inilah apa yang setiap langkah perlukan, di tempat lain dan di sini. Satu langkah masih milik anda: menyerahkan fail kepada LHDN.', says: [] },
   { id: 'prior', hold: 9.0 }
 ];
-exports.beats = (FILM === '8' ? film8() : FILM === '7' ? (process.env.FILM_LANG === 'ms' ? film7ms() : film7()) : FILM === 'ei1' ? (process.env.FILM_LANG === 'ms' ? filmEi1ms() : filmEi1()) : FILM === 'ei0' ? (process.env.FILM_LANG === 'ms' ? filmEi0ms() : filmEi0()) : FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
+exports.beats = (FILM === '10' ? film10() : FILM === '8' ? film8() : FILM === '7' ? (process.env.FILM_LANG === 'ms' ? film7ms() : film7()) : FILM === 'ei1' ? (process.env.FILM_LANG === 'ms' ? filmEi1ms() : filmEi1()) : FILM === 'ei0' ? (process.env.FILM_LANG === 'ms' ? filmEi0ms() : filmEi0()) : FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
 exports.lang = process.env.FILM_LANG === 'ms' ? 'ms' : 'en';

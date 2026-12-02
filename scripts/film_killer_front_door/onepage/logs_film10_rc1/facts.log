@@ -1,0 +1,242 @@
+§FACTS LIVE_EQ_MAIN start (erp overlay files are minified on the site: markers {"erp":"not used by this film"}) ootb=d55c510b files=10 differ=[] at=2026-12-02T12:07:54.547Z equal
+§FACTS §FILM10_MADE [["ledger","ledger.pdf",33927,"146ca0d3cf8c"],["letter","letter.pdf",4663,"97f42d7fc499"]]
+  PG[pdf10] §MERGE-UI-SAY class=none text="No file open"
+  PG[pdf10] §PDFED-BOOT pdfjs=3.11.174 reader=function sheetjs=0.18.5 writer=function history=function inFile=function chunks=function
+  PG[pdf10] §README-WARM via=network bytes=14643
+  PG[pdf10] §PDFED-OFFLINE ready=true
+§FACTS shot b1_empty the PDF page, empty, before a file is opened clip=0,0,1500,419
+§FACTS §FILM10_CONTROLS redact + audit controls present in the live DOM=true
+  PG[pdf10] §MERGE-UI-SAY class=none text="No file open"
+  PG[pdf10] §PDFED-LAYOUT pages=3 observedAgainst=pages-panel
+  PG[pdf10] §PDFED-COST why=draw-p1 pages=3 canvasesAlive=1 renders=1 releases=0 heapMB=5
+  PG[pdf10] §PDFED-FIRST page=1 drawn=true ms=285 pages=3 canvasesAlive=2
+  PG[pdf10] §PDFED-COST why=draw-p2 pages=3 canvasesAlive=2 renders=2 releases=0 heapMB=5
+  PG[pdf10] §PDFHIST-OPEN state=none entries=0 continued=false
+  PG[pdf10] §PDFHIST-STATE entries=0 verified=nothing-to-verify carried=none restarted=false text="No history yet. Your first change, or Show grid, starts one; it is kept inside the PDF and the .xlsx you download."
+  PG[pdf10] §SHEET_READER verdict=ADDS_UP ok=true page=1 items=20 lines=9 cols=3 cells=20 blankRows=29 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=dot checks=1 ms=10 reason="1 totals agree with their rows"
+  PG[pdf10] §PIC-LAYER page=1 pictures=0 adjustable=0 locked={} inline=0 forms=0 pdfjsBoxes=0
+  PG[pdf10] §EDSHEET-LAYER page=1 runs=20 writableRuns=20 lockedRuns=0 cells=20 cellTargets=20 runTargets=0 locked=0 images=0 reasons={} file=writable forms=0 table=ADDS_UP redBoxes=0 ms=44 heapMB=6
+  PG[pdf10] §FORM_LIST ok=false fields=0 kinds={} locked={} file=no-form message="this PDF has no form fields (no AcroForm)"
+  PG[pdf10] §PDFCODES-PROGRESS page=1 of=3 found=0
+  PG[pdf10] §PDFED-OPEN ok=true file="ledger.pdf" bytes=33927 pages=3 chars=457 outline=0 ms=389
+  PG[pdf10] §PDFPW-OPEN protected=false passwordGiven=false file="ledger.pdf"
+  PG[pdf10] §FORM-SAY hidden=true text=""
+  PG[pdf10] §FORM-LAYER page=1 controls=0 file=no-form
+  PG[pdf10] §PDFCODES-PROGRESS page=2 of=3 found=0
+  PG[pdf10] §PDFCODES-PROGRESS page=3 of=3 found=0
+  PG[pdf10] §PDFCODES pages=3 mightCarry=0 drawn=0 found=0 decoder=none fallbackLoads=0 ms=14 heapMB=6
+  PG[pdf10] §PDFCODES-READ file="ledger.pdf" codes=0 
+  PG[pdf10] §CODE-TARGETS placed=0 codes=0 noBox=0 early=true
+§FACTS §FILM10_BOXES {"B4":{"x0":578.8,"y0":174.4,"x1":698.6,"y1":197.1},"B5":{"x0":578.8,"y0":211.4,"x1":673.8,"y1":234.1},"C5":{"x0":1202.2,"y0":211.4,"x1":1281.3,"y1":234.1},"B6":{"x0":578.8,"y0":248.3,"x1":689.6,"y1":271.1},"C6":{"x0":1202.2,"y0":248.3,"x1":1281.3,"y1":271.1},"B7":{"x0":578.8,"y0":285.3,"x1":629.7,"y1":308},"B8":{"x0":578.8,"y0":322.3,"x1":625.9,"y1":345}}
+§FACTS §FILM_TOP_CONTROL canvas: a deliberately mis-cropped still (top edge through the middle of a table row) measures cutThrough=1 (must be above 0)
+§FACTS §FILM_TOP still=b1_before cutThrough=0 ok=true scrollerTop=51 tries=1 (page canvas and side panel)
+§FACTS §FILM_TOP still=b1_before cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":8,"moved":16},"pages":{"ink":0,"tries":16,"moved":32}}
+§FACTS §FILM10_ONSCREEN still=b1_before text_nodes=32 chars=450 hits_digital_signature=0 refusal_words=0
+§FACTS §FILM_INK still=b1_before page=1 drawn=true ink=0.00537 ref=0.00537 picture_ink=0.01521 picture_ref=0.01521 ok=true waitedMs=872
+§FACTS shot b1_before the ledger before the edit clip=0,0,1500,419
+§FACTS §FILM_TOP_POST still=b1_before attempt=1 ink_after_picture=[0,0]
+  PG[pdf10] §EDSHEET-EDITOR id=cB5 cell=B5 kind=cell windowScrolled=0
+§FACTS §FILM10_TYPING act=b1_type text="Cash box" keys=8 frames_per_key=4 (6.0 keys a second) film_seconds=1.33 live_ms=6531
+  PG[pdf10] §PDFWR-HISTORY entries=1 ops=20 genesis=true page=1
+  PG[pdf10] §PDFHIST-STATE entries=1 verified=true carried=none restarted=false text="History: 1 entry, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[pdf10] §PDF_WRITE ok=true edits=1 applied=1 refused=0 bytesIn=33927 bytesOut=33925 ms=6 xref=table objStreams=0 decodedKB=0.0 cells=B5:"Petty cash"->"Cash box"
+  PG[pdf10] §PDFED-REOPEN page=1 pagesRead=1 of=3 ms=236
+  PG[pdf10] §CODE-TARGETS placed=0 codes=0 noBox=0
+  PG[pdf10] §EDSHEET-UNDO-MEM steps=1 withBytes=1 heldMB=0.03 budgetMB=128.00 dropped=0 heapMB=57
+  PG[pdf10] §SHEET_READER verdict=ADDS_UP ok=true page=1 items=20 lines=9 cols=3 cells=20 blankRows=29 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=dot checks=1 ms=1 reason="1 totals agree with their rows"
+  PG[pdf10] §PDFHIST-STATE entries=2 verified=true carried=none restarted=false text="History: 2 entries, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[pdf10] §PDFWR-HISTORY entries=2 ops=1 cell=B5 before=Petty cash after=Cash box typedOverFormula=false typedOver=0 actor=you sheet=Report
+  PG[pdf10] §SHEET_READER verdict=ADDS_UP ok=true page=1 items=20 lines=9 cols=3 cells=20 blankRows=29 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=dot checks=1 ms=0 reason="1 totals agree with their rows"
+  PG[pdf10] §PIC-LAYER page=1 pictures=0 adjustable=0 locked={} inline=0 forms=0 pdfjsBoxes=0
+  PG[pdf10] §EDSHEET-LAYER page=1 runs=20 writableRuns=20 lockedRuns=0 cells=20 cellTargets=20 runTargets=0 locked=0 images=0 reasons={} file=writable forms=0 table=ADDS_UP redBoxes=0 ms=37 heapMB=57
+  PG[pdf10] §FORM_LIST ok=false fields=0 kinds={} locked={} file=no-form message="this PDF has no form fields (no AcroForm)"
+  PG[pdf10] §EDSHEET-EDIT id=cB5 cell=B5 kind=cell ok=true old="Petty cash" new="Cash box" font=LiberationSans sub=none verdict=ADDS_UP entries=2 bytes=33925 edits=1
+  PG[pdf10] §FORM-SAY hidden=true text=""
+  PG[pdf10] §FORM-LAYER page=1 controls=0 file=no-form
+  PG[pdf10] §PDFED-COST why=draw-p1 pages=3 canvasesAlive=2 renders=3 releases=1 heapMB=57
+  PG[pdf10] §PDFED-COST why=draw-p2 pages=3 canvasesAlive=2 renders=4 releases=2 heapMB=57
+§FACTS §FILM10_B1 edit=§EDSHEET-EDIT id=cB5 cell=B5 kind=cell ok=true old="Petty cash" new="Cash box" font=LiberationSans sub=none verdict=ADDS_UP entries=2 bytes=33925 edits=1 B5 Petty cash -> Cash box undo_steps=1
+§FACTS §FILM10_HL act=b1_cell caption="Petty cash -> Cash box" live_box={"x0":578.8,"y0":179.4,"x1":664.7,"y1":202.1} inside_window_with_6px=true caption_box={"x0":578.8,"y0":147.4,"x1":762.8,"y1":173.4} caption_inside=true | picture: orange_extents={"x0":1158,"x1":1330,"y0":358,"y1":404} gap_px={"x0":0.4,"x1":0.6,"y0":0.8,"y1":0.2} sides=true | control(box shifted 150 px) ok=false => ok=true
+  PG[pdf10] §PDF_EMBED ok=true name=_door_history.jsonl bytesIn=33925 bytesOut=34959 data=2848 stored=664 replaced=false
+  PG[pdf10] §PDFHIST-SAVE ok=true entries=2 lineBytes=2848 bytesIn=33925 bytesOut=34959 added=1034 replaced=false
+  PG[pdf10] §AUDIT-SCAN ok=true bytes=34959 pages=3 ms=3 info=5 xmp=0 id=1 embedded=1 javascript=0 links=0 annots=0 forms=0 layers=0 bookmarks=0 pagelabels=0 thumbs=0 alt=0 appdata=0 revisions=0 unreferenced=1 objstreams=0 trailing=0
+  PG[pdf10] §AUDIT-PANEL kinds=info=5,id=1,embedded=1,unreferenced=1 bytes=34959
+§FACTS §FILM10_B1 audit=§AUDIT-PANEL kinds=info=5,id=1,embedded=1,unreferenced=1 bytes=34959 embedded_row="Attached files: 1 Remove _door_history.jsonl (2.8 KB, this page's own history, 2 entries)" history_entries=2
+§FACTS §FILM10_ACT_NUDGE b1_hist ink_below_header_edge=[0.0709821,0] (a line was cut by a scroller edge: nudged by a few px as for the stills)
+§FACTS §FILM_TOP still=b1_hist cutThrough=0 ok=true scrollerTop=51 tries=1 (page canvas and side panel)
+§FACTS §FILM_TOP still=b1_hist cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":49,"moved":-18},"pages":{"ink":0,"tries":0,"moved":0}}
+§FACTS §FILM10_HL act=b1_hist caption="inside the file: its own history, 2 entries" live_box={"x0":8,"y0":169.8,"x1":231,"y1":243.4} inside_window_with_6px=true caption_box={"x0":8,"y0":137.8,"x1":319.9,"y1":163.8} caption_inside=true | picture: orange_extents={"x0":16,"x1":462,"y0":340,"y1":486} gap_px={"x0":0,"x1":0,"y0":0.4,"y1":0.8} sides=true | control(box shifted 150 px) ok=false => ok=true
+§FACTS §FILM_TOP still=b1_audit cutThrough=0 ok=true scrollerTop=51 tries=1 (page canvas and side panel)
+§FACTS §FILM_TOP still=b1_audit cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":42,"moved":-4},"pages":{"ink":0,"tries":0,"moved":0}}
+§FACTS §FILM10_ONSCREEN still=b1_audit text_nodes=32 chars=848 hits_digital_signature=0 refusal_words=0
+§FACTS §FILM_INK still=b1_audit page=1 drawn=true ink=0.00534 ref=0.00537 picture_ink=0.01704 picture_ref=0.01704 ok=true waitedMs=601
+§FACTS shot b1_audit the audit panel lists the page's own history inside the file clip=0,0,1500,419
+§FACTS §FILM_TOP_POST still=b1_audit attempt=1 ink_after_picture=[0,0]
+  PG[pdf10] §PDF_EMBED ok=true name=_door_history.jsonl bytesIn=33925 bytesOut=34959 data=2848 stored=664 replaced=false
+  PG[pdf10] §PDFHIST-SAVE ok=true entries=2 lineBytes=2848 bytesIn=33925 bytesOut=34959 added=1034 replaced=false
+  PG[pdf10] §PDFWR-DOWNLOAD file="ledger_edited.pdf" bytes=34959 edits=1 historyEntries=2 verdict= historyInFile=true
+  PG[pdf10] §EDSHEET-EXPORT bytes=34959 edits=1 substituted=0 list=[]
+§FACTS §FILM10_EXP file=ledger edit="Petty cash"->"Cash box" original: raw=[] readers=["poppler","ghostscript","pdfminer"] edited: raw=["stream 30 (inflated):latin1","stream 30 (inflated):utf8"] readers=["pdfdetach:_door_history.jsonl"] historyBytes=2848 (the same independent readers as the witness RDX-EXP line)
+§FACTS §FILM10_LEAK text readers that see "Petty cash" in the original=["poppler","ghostscript","pdfminer"] in the edited file=[] | raw scan places in the edited file=2 | pdfdetach finds it in _door_history.jsonl=true
+§FACTS §FILM10_ACT_NUDGE b2_txt ink_below_header_edge=[0.013244,0.020148] (a line was cut by a scroller edge: nudged by a few px as for the stills)
+§FACTS §FILM_TOP still=b2_txt cutThrough=0 ok=true scrollerTop=51 tries=1 (page canvas and side panel)
+§FACTS §FILM_TOP still=b2_txt cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":0,"moved":0},"pages":{"ink":0,"tries":16,"moved":32}}
+§FACTS §FILM10_TYPING act=b2_type text="Receivables" keys=11 frames_per_key=4 (6.0 keys a second) film_seconds=1.83 live_ms=8275
+  PG[pdf10] §RDX-WRITE ok=true targets=1 items=1 pages=1 glyphs=11 marker=0 scope=all cleaned={"objectsLive":29,"objectsWritten":28} notReached=0 bytesIn=33925 bytesOut=33792 ms=16
+  PG[pdf10] §RDX-FIND ok=true items=1 pages=1 refused=
+  PG[pdf10] §RDX-PANEL item=text ok=true items=1 found=p1:1 notReached=0
+§FACTS §FILM10_B2 panel item 0=""Receivables": 1 on page 1" log=§RDX-PANEL item=text ok=true items=1 found=p1:1 notReached=0
+§FACTS §FILM10_HL act=b2_item0 caption="counted before anything is removed" live_box={"x0":34.9,"y0":234.3,"x1":182.7,"y1":251} inside_window_with_6px=true caption_box={"x0":34.9,"y0":202.3,"x1":324.7,"y1":228.3} caption_inside=true | picture: orange_extents={"x0":70,"x1":366,"y0":468,"y1":502} gap_px={"x0":0.2,"x1":0.6,"y0":0.6,"y1":0} sides=true | control(box shifted 150 px) ok=false => ok=true
+  PG[pdf10] §RDX-MODE on=true overlays=3
+  PG[pdf10] §RDX-UI draw page=1 box=475.57,168.93,521.6,183.42
+  PG[pdf10] §RDX-WRITE ok=true targets=1 items=1 pages=1 glyphs=8 marker=0 scope=meta cleaned={"objectsLive":29,"objectsWritten":28} notReached=0 bytesIn=33925 bytesOut=33804 ms=7
+  PG[pdf10] §RDX-FIND ok=true items=1 pages=1 refused=
+  PG[pdf10] §RDX-PANEL item=box page=1 ok=true items=1 found=p1:1 notReached=0
+§FACTS §FILM10_DRAG act=b2_drag from={"x":1199.2,"y":214.3} to={"x":1284.3,"y":241.1} stepped_moves=7 (each 2 mouse-move sub-steps, 3 frames) press_frame=4 release_frame=4 film_seconds=1.46
+§FACTS §FILM10_B2 panel item 1="Page 1 box: 1 on page 1" draw=§RDX-UI draw page=1 box=475.57,168.93,521.6,183.42
+§FACTS §FILM10_HL act=b2_item1 caption="the box is counted too" live_box={"x0":34.9,"y0":289.4,"x1":169.2,"y1":306.2} inside_window_with_6px=true caption_box={"x0":34.9,"y0":257.4,"x1":219.6,"y1":283.4} caption_inside=true | picture: orange_extents={"x0":70,"x1":338,"y0":578,"y1":612} gap_px={"x0":0.2,"x1":0.4,"y0":0.8,"y1":0.4} sides=true | control(box shifted 150 px) ok=false => ok=true
+  PG[pdf10] §PDF_APPEND ok=true jobs=1 pages=1 bytesIn=33768 bytesOut=33986 ms=2 p1:stream=30,depth=0,inText=false,ctmId=false,fontReused
+  PG[pdf10] §RDX-WRITE ok=true targets=2 items=2 pages=1 glyphs=19 marker=1 scope=all cleaned={"objectsLive":29,"objectsWritten":28} notReached=0 bytesIn=33925 bytesOut=33986 ms=14
+  PG[pdf10] §RDX-MODE on=false overlays=0
+  PG[pdf10] §MERGE-UI-SAY class=none text="No file open"
+  PG[pdf10] §PDFED-LAYOUT pages=3 observedAgainst=pages-panel
+  PG[pdf10] §PDFED-COST why=draw-p1 pages=3 canvasesAlive=1 renders=5 releases=2 heapMB=6
+  PG[pdf10] §PDFED-FIRST page=1 drawn=true ms=262 pages=3 canvasesAlive=2
+  PG[pdf10] §PDFED-COST why=draw-p2 pages=3 canvasesAlive=2 renders=6 releases=2 heapMB=6
+  PG[pdf10] §PDFHIST-OPEN state=none entries=0 continued=false
+  PG[pdf10] §PDFHIST-STATE entries=0 verified=nothing-to-verify carried=none restarted=false text="No history yet. Your first change, or Show grid, starts one; it is kept inside the PDF and the .xlsx you download."
+  PG[pdf10] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=18 lines=9 cols=3 cells=18 blankRows=29 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=dot checks=0 ms=1 reason="no total row found: nothing was judged"
+  PG[pdf10] §PIC-LAYER page=1 pictures=0 adjustable=0 locked={} inline=0 forms=0 pdfjsBoxes=0
+  PG[pdf10] §EDSHEET-LAYER page=1 runs=18 writableRuns=18 lockedRuns=0 cells=18 cellTargets=18 runTargets=0 locked=0 images=0 reasons={} file=writable forms=0 table=INCONCLUSIVE redBoxes=0 ms=4 heapMB=6
+  PG[pdf10] §FORM_LIST ok=false fields=0 kinds={} locked={} file=no-form message="this PDF has no form fields (no AcroForm)"
+  PG[pdf10] §PDFCODES-PROGRESS page=1 of=3 found=0
+  PG[pdf10] §PDFED-OPEN ok=true file="ledger.pdf" bytes=33986 pages=3 chars=436 outline=0 ms=286
+  PG[pdf10] §PDFPW-OPEN protected=false passwordGiven=false file="ledger.pdf"
+  PG[pdf10] §FORM-SAY hidden=true text=""
+  PG[pdf10] §FORM-LAYER page=1 controls=0 file=no-form
+  PG[pdf10] §PDFCODES-PROGRESS page=2 of=3 found=0
+  PG[pdf10] §PDFHIST-STATE entries=1 verified=true carried=none restarted=false text="History: 1 entry, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[pdf10] §RDX-PAGE reopened=true bytes=33986 undo=0 redo=0 entries=1 note="redacted 2 items on page 1 at 2026-12-02T12:09:44Z"
+  PG[pdf10] §PDFCODES-PROGRESS page=3 of=3 found=0
+  PG[pdf10] §PDFCODES pages=3 mightCarry=0 drawn=0 found=0 decoder=none fallbackLoads=0 ms=3 heapMB=6
+  PG[pdf10] §PDFCODES-READ file="ledger.pdf" codes=0 
+  PG[pdf10] §CODE-TARGETS placed=0 codes=0 noBox=0 early=true
+§FACTS §FILM10_ACT_NUDGE b2_go_click ink_below_header_edge=[0.0933036,0] (a line was cut by a scroller edge: nudged by a few px as for the stills)
+§FACTS §FILM_TOP still=b2_go_click cutThrough=0 ok=true scrollerTop=51 tries=1 (page canvas and side panel)
+§FACTS §FILM_TOP still=b2_go_click cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":0,"moved":0},"pages":{"ink":0,"tries":0,"moved":0}}
+§FACTS §FILM10_B2 say="Removed 2 items (2 on page 1). The text is gone from the file; the history and undo steps from before are gone too." page=§RDX-PAGE reopened=true bytes=33986 undo=0 redo=0 entries=1 note="redacted 2 items on page 1 at 2026-12-02T12:09:44Z" write=§RDX-WRITE ok=true targets=2 items=2 pages=1 glyphs=19 marker=1 scope=all cleaned={"objectsLive":29,"objectsWritten":28} notReached=0 bytesIn=33925 bytesOut=33986 ms=14 undo=0 redo=0 history_lines=1
+§FACTS §FILM10_ACT_NUDGE b2_say ink_below_header_edge=[0.0174107,0.020148] (a line was cut by a scroller edge: nudged by a few px as for the stills)
+§FACTS §FILM_TOP still=b2_say cutThrough=0 ok=true scrollerTop=51 tries=1 (page canvas and side panel)
+§FACTS §FILM_TOP still=b2_say cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":42,"moved":-4},"pages":{"ink":0,"tries":16,"moved":32}}
+§FACTS §FILM10_HL act=b2_say caption="removed 2 items: 2 on page 1" live_box={"x0":8,"y0":309.7,"x1":231,"y1":376.8} inside_window_with_6px=true caption_box={"x0":8,"y0":277.7,"x1":243.6,"y1":303.7} caption_inside=true | picture: orange_extents={"x0":16,"x1":462,"y0":620,"y1":754} gap_px={"x0":0,"x1":0,"y0":0.6,"y1":0.4} sides=true | control(box shifted 150 px) ok=false => ok=true
+§FACTS §FILM_TOP still=b2_done cutThrough=0 ok=true scrollerTop=51 tries=0 (page canvas and side panel)
+§FACTS §FILM_TOP still=b2_done cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":0,"moved":0},"pages":{"ink":0,"tries":0,"moved":0}}
+§FACTS §FILM10_ONSCREEN still=b2_done text_nodes=31 chars=481 hits_digital_signature=0 refusal_words=0
+§FACTS §FILM_INK still=b2_done page=1 drawn=true ink=0.00774 ref=0.00774 picture_ink=0.02222 picture_ref=0.02222 ok=true waitedMs=872
+§FACTS shot b2_done after Redact: the black boxes, the page says what it removed clip=0,0,1500,419
+§FACTS §FILM_TOP_POST still=b2_done attempt=1 ink_after_picture=[0,0]
+  PG[pdf10] §PDF_EMBED ok=true name=_door_history.jsonl bytesIn=33986 bytesOut=34682 data=512 stored=327 replaced=false
+  PG[pdf10] §PDFHIST-SAVE ok=true entries=1 lineBytes=512 bytesIn=33986 bytesOut=34682 added=696 replaced=false
+  PG[pdf10] §PDFWR-DOWNLOAD file="ledger_redacted.pdf" bytes=34682 edits=0 historyEntries=1 verdict= historyInFile=true
+  PG[pdf10] §EDSHEET-EXPORT bytes=34682 edits=0 substituted=0 list=[]
+§FACTS §FILM10_REDACTED file="ledger_redacted.pdf" places each removed text is found in the saved copy (raw scan, poppler, ghostscript, pdfminer, pdfdetach, pdfinfo; three letter cases) vs in the file before Redact: {"Petty cash":{"raw":0,"readers":0,"before_raw":2,"before_readers":1},"Receivables":{"raw":0,"readers":0,"before_raw":2,"before_readers":4},"1,333.01":{"raw":0,"readers":0,"before_raw":0,"before_readers":9}}
+§FACTS §FILM10_KEPT page 1: kept words compared=29 max shift=0.0000 pt (pdftotext -bbox, before Redact vs after)
+§FACTS §FILM10_TOKENS [{"page":1,"removed":["1,333.01","Receivables"],"added":[]},{"page":2,"removed":[],"added":[]},{"page":3,"removed":[],"added":[]}]
+§FACTS §FILM10_CHAIN {"lines":1,"ops":[["_door_redact","A1","redacted 2 items on page 1 at <time>"]],"verified":true,"needleInChain":[]} undo=0 redo=0 undo_button_disabled=true
+  PG[pdf10] §PDFED-COST why=release-p2 pages=3 canvasesAlive=1 renders=6 releases=3 heapMB=57
+  PG[pdf10] §MERGE-UI-SAY class=none text="No file open"
+  PG[pdf10] §PDFED-LAYOUT pages=2 observedAgainst=pages-panel
+  PG[pdf10] §PDFED-COST why=draw-p1 pages=2 canvasesAlive=1 renders=7 releases=3 heapMB=58
+  PG[pdf10] §PDFED-FIRST page=1 drawn=true ms=266 pages=2 canvasesAlive=1
+  PG[pdf10] §PDFHIST-OPEN state=none entries=0 continued=false
+  PG[pdf10] §PDFHIST-STATE entries=0 verified=nothing-to-verify carried=none restarted=false text="No history yet. Your first change, or Show grid, starts one; it is kept inside the PDF and the .xlsx you download."
+  PG[pdf10] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=5 lines=4 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf10] §PIC-LAYER page=1 pictures=0 adjustable=0 locked={} inline=0 forms=0 pdfjsBoxes=0
+  PG[pdf10] §EDSHEET-LAYER page=1 runs=5 writableRuns=5 lockedRuns=0 cells=0 cellTargets=0 runTargets=5 locked=0 images=0 reasons={} file=writable forms=0 table=INCONCLUSIVE redBoxes=0 ms=7 heapMB=58
+  PG[pdf10] §FORM_LIST ok=false fields=0 kinds={} locked={} file=no-form message="this PDF has no form fields (no AcroForm)"
+  PG[pdf10] §PDFCODES-PROGRESS page=1 of=2 found=0
+  PG[pdf10] §PDFED-OPEN ok=true file="letter.pdf" bytes=4663 pages=2 chars=191 outline=2 ms=282
+  PG[pdf10] §PDFPW-OPEN protected=false passwordGiven=false file="letter.pdf"
+  PG[pdf10] §FORM-SAY hidden=true text=""
+  PG[pdf10] §FORM-LAYER page=1 controls=0 file=no-form
+  PG[pdf10] §PDFCODES-PROGRESS page=2 of=2 found=0
+  PG[pdf10] §PDFCODES pages=2 mightCarry=0 drawn=0 found=0 decoder=none fallbackLoads=0 ms=1 heapMB=58
+  PG[pdf10] §PDFCODES-READ file="letter.pdf" codes=0 
+  PG[pdf10] §CODE-TARGETS placed=0 codes=0 noBox=0 early=true
+§FACTS §FILM10_ACT_NUDGE b3_look ink_below_header_edge=[0.00610119,0] (a line was cut by a scroller edge: nudged by a few px as for the stills)
+§FACTS §FILM_TOP still=b3_look cutThrough=0 ok=true scrollerTop=51 tries=1 (page canvas and side panel)
+§FACTS §FILM_TOP still=b3_look cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":0,"moved":0},"pages":{"ink":0,"tries":0,"moved":0}}
+  PG[pdf10] §AUDIT-SCAN ok=true bytes=4663 pages=2 ms=15 info=2 xmp=1 id=0 embedded=1 javascript=0 links=1 annots=1 forms=0 layers=0 bookmarks=2 pagelabels=0 thumbs=0 alt=0 appdata=0 revisions=1 unreferenced=1 objstreams=0 trailing=0
+  PG[pdf10] §AUDIT-PANEL kinds=info=2,xmp=1,embedded=1,links=1,annots=1,bookmarks=2,revisions=1,unreferenced=1 bytes=4663
+§FACTS §FILM10_B3 panel kinds={"info":2,"xmp":1,"embedded":1,"links":1,"annots":1,"bookmarks":2,"revisions":1,"unreferenced":1} boxes(top,bottom)=[["info",121,178],["xmp",182,289],["embedded",293,350],["links",354,428],["annots",432,488],["bookmarks",492,549],["revisions",553,666],["unreferenced",670,750],["all",754,788]] log=§AUDIT-PANEL kinds=info=2,xmp=1,embedded=1,links=1,annots=1,bookmarks=2,revisions=1,unreferenced=1 bytes=4663
+§AUDIT-SCAN ok=true bytes=4663 pages=2 ms=43 info=2 xmp=1 id=0 embedded=1 javascript=0 links=1 annots=1 forms=0 layers=0 bookmarks=2 pagelabels=0 thumbs=0 alt=0 appdata=0 revisions=1 unreferenced=1 objstreams=0 trailing=0
+§FACTS §FILM10_B3 the panel lists the same kinds and counts as the engine on the file: true engine={"info":2,"xmp":1,"id":0,"embedded":1,"javascript":0,"links":1,"annots":1,"forms":0,"layers":0,"bookmarks":2,"pagelabels":0,"thumbs":0,"alt":0,"appdata":0,"revisions":1,"unreferenced":1,"objstreams":0,"trailing":0}
+§FACTS §FILM10_HL act=b3_top caption="listed: Document information 2" live_box={"x0":8,"y0":100.2,"x1":231,"y1":157} inside_window_with_6px=true caption_box={"x0":8,"y0":68.2,"x1":260.3,"y1":94.2} caption_inside=true | picture: orange_extents={"x0":16,"x1":462,"y0":200,"y1":314} gap_px={"x0":0,"x1":0,"y0":0.4,"y1":0} sides=true | control(box shifted 150 px) ok=false => ok=true
+§FACTS §FILM_TOP still=b3_list cutThrough=0 ok=true scrollerTop=51 tries=1 (page canvas and side panel)
+§FACTS §FILM_TOP still=b3_list cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":0,"moved":0},"pages":{"ink":0,"tries":0,"moved":0}}
+§FACTS §FILM10_ONSCREEN still=b3_list text_nodes=35 chars=625 hits_digital_signature=0 refusal_words=0
+§FACTS §FILM_INK still=b3_list page=1 drawn=true ink=0.00478 ref=0.00478 picture_ink=0.01922 picture_ref=0.01922 ok=true waitedMs=882
+§FACTS shot b3_list the audit panel on a made letter: the kinds and their counts (top) clip=0,0,1500,419
+§FACTS §FILM_TOP_POST still=b3_list attempt=1 ink_after_picture=[0,0]
+§FACTS §FILM10_HL act=b3_rev caption="listed: Earlier saves kept inside" live_box={"x0":8,"y0":221.2,"x1":231,"y1":334.4} inside_window_with_6px=true caption_box={"x0":8,"y0":189.2,"x1":256.8,"y1":215.2} caption_inside=true | picture: orange_extents={"x0":16,"x1":462,"y0":442,"y1":668} gap_px={"x0":0,"x1":0,"y0":0.4,"y1":0.8} sides=true | control(box shifted 150 px) ok=false => ok=true
+§FACTS §FILM_TOP still=b3_list2 cutThrough=0 ok=true scrollerTop=51 tries=0 (page canvas and side panel)
+§FACTS §FILM_TOP still=b3_list2 cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":0,"moved":0},"pages":{"ink":0,"tries":0,"moved":0}}
+§FACTS §FILM10_ONSCREEN still=b3_list2 text_nodes=34 chars=491 hits_digital_signature=0 refusal_words=0
+§FACTS §FILM_INK still=b3_list2 page=1 drawn=true ink=0.00478 ref=0.00478 picture_ink=0.01931 picture_ref=0.01931 ok=true waitedMs=593
+§FACTS shot b3_list2 the audit panel on a made letter: the kinds and their counts (lower) clip=0,0,1500,419
+§FACTS §FILM_TOP_POST still=b3_list2 attempt=1 ink_after_picture=[0,0]
+§FACTS §FILM10_ACT_NUDGE b3_all_to ink_below_header_edge=[0.0154762,0] (a line was cut by a scroller edge: nudged by a few px as for the stills)
+§FACTS §FILM_TOP still=b3_all_to cutThrough=0 ok=true scrollerTop=51 tries=0 (page canvas and side panel)
+§FACTS §FILM_TOP still=b3_all_to cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":6,"moved":12},"pages":{"ink":0,"tries":0,"moved":0}}
+  PG[pdf10] §RDX-CLEAN ok=true drop=info,xmp,embedded,links,annots,bookmarks cleaned={"info":1,"xmp":1,"bookmarks":1,"embedded":2,"annots":1,"links":1,"objectsLive":18,"objectsWritten":8} bytesIn=4663 bytesOut=1748 ms=2
+  PG[pdf10] §MERGE-UI-SAY class=none text="No file open"
+  PG[pdf10] §PDFED-LAYOUT pages=2 observedAgainst=pages-panel
+  PG[pdf10] §PDFED-COST why=draw-p1 pages=2 canvasesAlive=1 renders=8 releases=3 heapMB=32
+  PG[pdf10] §PDFED-FIRST page=1 drawn=true ms=245 pages=2 canvasesAlive=1
+  PG[pdf10] §PDFHIST-OPEN state=none entries=0 continued=false
+  PG[pdf10] §PDFHIST-STATE entries=0 verified=nothing-to-verify carried=none restarted=false text="No history yet. Your first change, or Show grid, starts one; it is kept inside the PDF and the .xlsx you download."
+  PG[pdf10] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=5 lines=4 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf10] §PIC-LAYER page=1 pictures=0 adjustable=0 locked={} inline=0 forms=0 pdfjsBoxes=0
+  PG[pdf10] §EDSHEET-LAYER page=1 runs=5 writableRuns=5 lockedRuns=0 cells=0 cellTargets=0 runTargets=5 locked=0 images=0 reasons={} file=writable forms=0 table=INCONCLUSIVE redBoxes=0 ms=3 heapMB=32
+  PG[pdf10] §FORM_LIST ok=false fields=0 kinds={} locked={} file=no-form message="this PDF has no form fields (no AcroForm)"
+  PG[pdf10] §PDFCODES-PROGRESS page=1 of=2 found=0
+  PG[pdf10] §PDFED-OPEN ok=true file="letter.pdf" bytes=1748 pages=2 chars=191 outline=0 ms=254
+  PG[pdf10] §PDFPW-OPEN protected=false passwordGiven=false file="letter.pdf"
+  PG[pdf10] §FORM-SAY hidden=true text=""
+  PG[pdf10] §FORM-LAYER page=1 controls=0 file=no-form
+  PG[pdf10] §RDX-PAGE reopened=true bytes=1748 undo=0 redo=0 entries=0 note=""
+  PG[pdf10] §PDFCODES-PROGRESS page=2 of=2 found=0
+  PG[pdf10] §AUDIT-SCAN ok=true bytes=1748 pages=2 ms=0 info=0 xmp=0 id=0 embedded=0 javascript=0 links=0 annots=0 forms=0 layers=0 bookmarks=0 pagelabels=0 thumbs=0 alt=0 appdata=0 revisions=0 unreferenced=0 objstreams=0 trailing=0
+  PG[pdf10] §AUDIT-PANEL kinds= bytes=1748
+  PG[pdf10] §AUDIT-REMOVE kind=all drop=info,xmp,embedded,links,annots,bookmarks bytesBefore=4663 bytesAfter=1748
+  PG[pdf10] §PDFCODES pages=2 mightCarry=0 drawn=0 found=0 decoder=none fallbackLoads=0 ms=2 heapMB=32
+  PG[pdf10] §PDFCODES-READ file="letter.pdf" codes=0 
+  PG[pdf10] §CODE-TARGETS placed=0 codes=0 noBox=0 early=true
+§FACTS §FILM10_ACT_NUDGE b3_all_click ink_below_header_edge=[0.0212798,0] (a line was cut by a scroller edge: nudged by a few px as for the stills)
+§FACTS §FILM_TOP still=b3_all_click cutThrough=0 ok=true scrollerTop=51 tries=0 (page canvas and side panel)
+§FACTS §FILM_TOP still=b3_all_click cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":42,"moved":-4},"pages":{"ink":0,"tries":0,"moved":0}}
+§FACTS §FILM10_B3 Remove all: §AUDIT-REMOVE kind=all drop=info,xmp,embedded,links,annots,bookmarks bytesBefore=4663 bytesAfter=1748 | kinds still listed={} removable kinds left=0 say="Removed: everything listed that can be removed. Looked at: 1748 bytes, 2 pages. Found none of: Document information, Metadata block (XMP), File identifier, Attached files, JavaScript, Links, Comments and marks, Form fields with a value, Layers, Bookmarks, Page labels, Page thumbnails, Alt text, Application data, Earlier saves kept inside, Objects nothing refers to, Packed object streams, Bytes after the end of the file."
+§FACTS §FILM10_HL act=b3_none caption="removable kinds left: 0" live_box={"x0":8,"y0":108.6,"x1":226.9,"y1":142.4} inside_window_with_6px=true caption_box={"x0":8,"y0":76.6,"x1":196.6,"y1":102.6} caption_inside=true | picture: orange_extents={"x0":16,"x1":454,"y0":218,"y1":284} gap_px={"x0":0,"x1":0.2,"y0":0.8,"y1":0.8} sides=true | control(box shifted 150 px) ok=false => ok=true
+§FACTS §FILM_TOP still=b3_after cutThrough=0 ok=true scrollerTop=51 tries=1 (page canvas and side panel)
+§FACTS §FILM_TOP still=b3_after cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":0,"moved":0},"pages":{"ink":0,"tries":0,"moved":0}}
+§FACTS §FILM10_ONSCREEN still=b3_after text_nodes=27 chars=638 hits_digital_signature=0 refusal_words=0
+§FACTS §FILM_INK still=b3_after page=1 drawn=true ink=0.00478 ref=0.00478 picture_ink=0.02107 picture_ref=0.02107 ok=true waitedMs=587
+§FACTS shot b3_after after Remove all: nothing removable is listed clip=0,0,1500,419
+§FACTS §FILM_TOP_POST still=b3_after attempt=1 ink_after_picture=[0,0]
+  PG[pdf10] §PDFWR-DOWNLOAD file="letter_redacted.pdf" bytes=1748 edits=0 historyEntries=0 verdict= historyInFile=false
+  PG[pdf10] §EDSHEET-EXPORT bytes=1748 edits=0 substituted=0 list=[]
+§AUDIT-SCAN ok=true bytes=1748 pages=2 ms=1 info=0 xmp=0 id=0 embedded=0 javascript=0 links=0 annots=0 forms=0 layers=0 bookmarks=0 pagelabels=0 thumbs=0 alt=0 appdata=0 revisions=0 unreferenced=0 objstreams=0 trailing=0
+  PG[pdf10] §PDFED-COST why=draw-p2 pages=2 canvasesAlive=2 renders=9 releases=3 heapMB=58
+§FACTS §FILM10_B3 file after Remove all (letter_redacted.pdf): engine re-audit removable kinds left=[] pdfdetach="0 embedded files" xmp_left=false pdfinfo Title "Plain note" -> "" Author "" -> "" | pages [2,2] text equal per page [true,true] | page 1 pixels (60 dpi) differing=226 outside the comment icon box=0
+§FACTS §FILM10_NET requests=37 nonGet=0 external=0 targetsCreated=0 {"other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo":5} pageErrors=0
+§FACTS §FILM10_WITNESS rdx §RDX-VERDICT PASS judged=79 failed=0 cases=7 inconclusive=0 | §RDX-MUTANTS killed=8/8
+§FACTS §FILM10_WITNESS aud §AUD-VERDICT PASS judged=43 failed=0 cases=4 inconclusive=0 | §AUD-MUTANTS killed=6/6
+§FACTS §FILM10_CORPUS {"source":"prompts/PDF_EDITING_BASICS.md F1.6 (the witnesses' own logged corpus lines §RDXC-COUNTS, §RDXC-VERDICT, §RDXC-PAGE-VERDICT)","files":90,"withText":84,"redactOk":80,"refused":4,"gone":80,"notGone":0,"info":89,"xmp":78,"embedded":70,"cleanOk":90,"cleanKindsLeft":0,"cleanTextOk":90,"pixelTried":88,"pixelSame":88,"pageTried":84,"pageRedacted":80,"pageUndoEmpty":80,"attachTried":4,"attachThenOk":3,"crashes":0,"verdictLine":"§RDXC-VERDICT PASS files=90 redacted=80/84 gone=80 notGone=0 textDiffers=0 pagesDiffer=0 crashes=0 cleanOk=90/90 cleanKindsLeft=0 cleanTextDiffers=0","pageVerdictLine":"§RDXC-PAGE-VERDICT PASS tried=84 redactedThroughPage=80 gone=80 textOk=80 undoEmpty=80 newChainOk=80 crashes=0 pageErrors=0"}
+§FACTS §FILM10_OFFLINE §PDFOFFLINE-VERDICT PASS judged=38 | §PDFOFFLINE-CONTROL status=ERR
+§FACTS §FILM10_ONSCREEN_SUMMARY stills_scanned=6 with_digital_signature=0 | §FILM10_NOREFUSAL stills_with_a_refusal_word=0 [] ok=true
+§FACTS §FILM10_ACTS {"actions":["b1","b1_audit","b2_txt","b2_boxbtn","b2_drag","b2_go","b3_look","b3_rev","b3_all"],"frames_with_pointer":54,"min_pointer_pixels":179,"typed_keys":19,"returns":2,"clicks":8,"presses":1,"releases":1,"highlights":8,"highlights_ok":8,"drags":[{"act":"b2_drag","steps":7,"from":{"x":1199.2,"y":214.3},"to":{"x":1284.3,"y":241.1},"film_frames":35,"film_seconds":1.46}],"act_frames":401}
+§FACTS §FILM10_POINTER frames=54 min_magenta_pixels_near_the_pointer=179
+§FACTS §FILM10_NEEDS {"f10Controls":true,"f10EditOk":true,"f10HistListed":true,"f10Leak":true,"f10Counted":true,"f10SaysRemoved":true,"f10Removed":true,"f10Kept0":true,"f10OnlyRemoved":true,"f10NewChain":true,"f10Named":true,"f10AuditKinds":true,"f10AuditNone":true,"f10TextSame":true,"f10PixSame":true,"f10NoUpload":true,"f10Witnesses":true,"f10MutantsAll":true,"f10Offline":true,"f10NoDigSig":true,"f10NoRefusal":true,"f10Acts":true}
+§FACTS LIVE_EQ_MAIN end differ=[] at=2026-12-02T12:11:03.477Z equal; unchanged since the start of the recording: true
+§FACTS DERIVED {"f10Controls":true,"f10Made":true,"f10EditOk":true,"f10HistListed":true,"f10HistEntries":2,"f10Leak":true,"f10Counted":true,"f10SaysRemoved":true,"f10Items":2,"f10Removed":true,"f10Kept0":true,"f10KeptN":29,"f10OnlyRemoved":true,"f10NewChain":true,"f10Named":true,"f10Kinds":8,"f10AuditKinds":true,"f10AuditNone":true,"f10TextSame":true,"f10PixSame":true,"f10Corpus":true,"f10CorpusFiles":90,"f10CorpusWithText":84,"f10CorpusRedacted":80,"f10CorpusInfo":89,"f10CorpusXmp":78,"f10CorpusAttached":70,"f10CorpusCleanOk":90,"f10CorpusPage":80,"f10NoUpload":true,"f10NonGet":0,"f10External":0,"noUpload":true,"f10Witnesses":true,"f10MutantsAll":true,"f10Offline":true,"f10NoDigSig":true,"f10NoRefusal":true,"f10Acts":true}
+§FACTS FACTS_VERDICT PASS (judged: 39 derived facts)
