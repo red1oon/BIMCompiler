@@ -1,0 +1,65 @@
+{
+ "lines": [
+  {
+   "id": "no_ai",
+   "shown": "No AI inside.",
+   "source": "docs/USER_GUIDE.md",
+   "found": "There is no AI and no LLM in this app."
+  },
+  {
+   "id": "licence",
+   "shown": "Open source: MIT licence, except 38 ERP files under GPL-2.0-only.",
+   "source": "bim-ootb LICENSE (\"MIT License\") and the SPDX header of 38 files under erp/ and pdf/",
+   "found": "MIT License; GPL-2.0-only in 38 files: PackIn.js, PackOut.js, ad_form_generic.js, ad_lens.js, friendly_ops.mjs, gen_2pack.js, libero_callouts.mjs, libero_cost.mjs, libero_dd.mjs, libero_manufacturing.mjs, libero_mto.mjs, libero_pporder.mjs, libero_sqlfn.mjs, manifest_to_xlsx.js, pg_view_sql.js, pipo_packgen.js, pipo_packin.js, pipo_packout.js, webservices.mjs, witness_event_seq.js, witness_libero_activity.js, witness_libero_backflush.js, witness_libero_bundle.js, witness_libero_corehooks.js, witness_libero_cost.js, witness_libero_dashboard.js, witness_libero_mto.js, witness_libero_orderend.js, witness_mfg_trace.js, witness_view_window_first.js, ws_adinterface.js, ws_agent.js, ws_json.js, ws_kernel.js, ws_password.js, ws_policy.js, ws_server.js, xlsx_pack.js",
+   "gplFiles": 38
+  },
+  {
+   "id": "paper",
+   "shown": "Earlier work, dated: the Spatial Compilation paper, priority date 2026-03-30",
+   "source": "docs/SpatialCompilationPaper.md",
+   "found": "Priority date: 2026-03-30",
+   "url": "https://red1oon.github.io/BIMCompiler/SpatialCompilationPaper/",
+   "http": 200,
+   "pageHasText": true,
+   "date": "2026-03-30",
+   "link": "red1oon.github.io/BIMCompiler/SpatialCompilationPaper/"
+  },
+  {
+   "id": "libs",
+   "shown": "The page uses no library: its zip, deflate and formula code are its own, 11 files in all, every one loaded from its own origin.",
+   "source": "xls/index.html of bim-ootb (only own script files) and w_xls_offline.log",
+   "found": "script tags of xls/index.html own files only | §XLSOFF-PRECACHE missingAfterInstall=[] of=11"
+  },
+  {
+   "id": "fixtures",
+   "shown": "Made file: openpyxl 3.1.5 (MIT) writes the budget with a table, a conditional format, a bar chart and formulas.",
+   "source": "the openpyxl package of this build (version, LICENCE.rst)",
+   "found": "openpyxl 3.1.5 | MIT Licence"
+  },
+  {
+   "id": "readers",
+   "shown": "Independent readers: python zipfile, openpyxl 3.1.5, and LibreOffice Calc 24.2.7 recalculating; SheetJS 0.18.5 (Apache-2.0) for the usual-way contrast.",
+   "source": "the packages of this build (versions, LICENSE)",
+   "found": "zipfile | openpyxl 3.1.5 | LibreOffice 24.2.7 | SheetJS 0.18.5 Apache License"
+  },
+  {
+   "id": "offline",
+   "shown": "Works with the network off: W-XLS-OFFLINE stops the server, then 11 files of the page answer from the service worker and a cell is edited, with its history.",
+   "source": "w_xls_offline.log of this build",
+   "found": "§XLSOFF-VERDICT PASS judged=11 precached=11 offlineEdit=ok | §XLSOFF-CONTROL status=ERR (offline is seen)"
+  },
+  {
+   "id": "witnesses",
+   "shown": "Checked by witnesses, run for this film: W-XLS-PAGE 13 cases, 0 failed (8 of 8 planted faults caught) · W-XLS-CALC 3 cases, 0 failed (3 of 3 planted faults caught) · W-XLSX-PATCH 14 cases, 0 failed (11 of 11 planted faults caught) · W-SHEET-CHECKPOINT 4 cases, 0 failed (3 of 3 planted faults caught) · W-XLS-OFFLINE 11 judged, 0 failed (1 of 1 planted fault caught)",
+   "source": "the witness logs of this build (/tmp/wt-film11/scripts/film_killer_front_door/onepage/logs_film11_rc1/w)",
+   "found": "W-XLS-PAGE 13 cases, 0 failed (8 of 8 planted faults caught) | W-XLS-CALC 3 cases, 0 failed (3 of 3 planted faults caught) | W-XLSX-PATCH 14 cases, 0 failed (11 of 11 planted faults caught) | W-SHEET-CHECKPOINT 4 cases, 0 failed (3 of 3 planted faults caught) | W-XLS-OFFLINE 11 judged, 0 failed (1 of 1 planted fault caught)"
+  },
+  {
+   "id": "prs",
+   "shown": "Built in the open: bim-ootb #3607 #3611",
+   "source": "git log of origin/main (bim-ootb) and origin/master (bim-compiler), subjects naming each PR",
+   "found": "bim-ootb 3607,3611 bim-compiler "
+  }
+ ],
+ "dropped": []
+}

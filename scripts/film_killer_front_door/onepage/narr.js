@@ -120,6 +120,24 @@ const film8 = () => [
   { id: 'invite', text: 'M: Still on trial. Testers are welcome.', says: [] },
   { id: 'prior', hold: 10.0, text: 'M: It is not a word processor: it keeps your file\'s own text and fonts. The limits are on the card.', says: [['d.f8Witnesses', 'true', 'not a word processor']] }
 ];
+// FILM 11 (XLS, XLS_LOCAL_EDITOR X6): every figure spelled from the build's facts; no "perfect", "guarantee", "secure", "safe", "tamper-proof", "authentic", "genuine", "unrecoverable", no "digital signature" in OUR words (guard.js FILM 8 + FILM 11 lists); no product named in the voice (the cards name the readers);
+// "nothing is uploaded" only because d.noUpload was measured; the page is never called offline in the voice (the cover and the last card say it, behind the XLSOFF verdict line).
+const CLOSE11 = 'M: Your spreadsheet, edited where it stands. Nothing is uploaded.';
+exports.CLOSE11 = CLOSE11;
+const film11 = () => [
+  { id: 'cover', hold: 4.0 },
+  { id: 'b1', text: 'F: I change one number in my budget. | M: The cells that depend on it follow. The page names the parts it changed, and what it kept as it was: the chart, the table, the conditional format.',
+    says: [['d.f11EditOk', 'true', 'change one number'], ['d.f11Dependents', 'true', 'depend on it'], ['d.f11Changed', 'true', 'names the parts'], ['d.f11Kept', 'true', 'chart']] },
+  { id: 'b2', text: 'F: Is it still my file? | M: I download it and read it with other tools. ' + words(d.f11RawIdentical || 0) + ' of ' + words(d.f11RawTotal || 0) + ' parts are byte for byte the same, and two readers show the typed number and the totals. The usual way loses the chart and the table, or the stored results.',
+    says: [['d.f11RawEq', 'true', 'byte for byte'], ['d.f11RawIdentical', String(d.f11RawIdentical), words(d.f11RawIdentical || 0)], ['d.f11RawTotal', String(d.f11RawTotal), words(d.f11RawTotal || 0)], ['d.f11Readers', 'true', 'two readers'], ['d.f11Usual', 'true', 'usual way']] },
+  { id: 'b3', text: 'F: Who changed what? | M: Editing adds a hidden sheet inside the file: its history. Each entry has the cell, before and after, the name I typed, and the time. Rewind adds a step, nothing is cut. A checkpoint squashes old steps within a size budget. A clean copy has no history.',
+    says: [['d.f11HistHidden', 'true', 'hidden sheet'], ['d.f11HistWho', 'true', 'name i typed'], ['d.f11HistStory', 'true', 'before and after'], ['d.f11Rewind', 'true', 'adds a step'], ['d.f11Checkpoint', 'true', 'size budget'], ['d.f11Clean', 'true', 'no history']] },
+  { id: 'b4', text: 'M: It is light: about ' + words(d.f11OpenMsPerMBr || 0) + ' milliseconds a megabyte to open, ' + words(d.f11EditMsPerMBr || 0) + ' to edit. It works with the server stopped. On public workbooks, ' + words(d.f11CorpusOpened || 0) + ' opened, ' + words(d.f11CorpusEdited || 0) + ' edited, undo gave the original back each time.',
+    says: [['d.f11Budget', 'true', 'light'], ['d.f11OpenMsPerMBr', String(d.f11OpenMsPerMBr), words(d.f11OpenMsPerMBr || 0)], ['d.f11EditMsPerMBr', String(d.f11EditMsPerMBr), words(d.f11EditMsPerMBr || 0)], ['d.f11Offline', 'true', 'server stopped'], ['d.f11CorpusOpened', String(d.f11CorpusOpened), words(d.f11CorpusOpened || 0)], ['d.f11CorpusEdited', String(d.f11CorpusEdited), words(d.f11CorpusEdited || 0)], ['d.f11Corpus', 'true', 'undo gave the original back']] },
+  { id: 'close', text: CLOSE11, says: [['d.f11NoUpload', 'true', 'nothing is uploaded']] },
+  { id: 'invite', text: 'M: Still on trial. Testers are welcome.', says: [] },
+  { id: 'prior', hold: 8.0, text: 'M: Spreadsheet apps exist. What is here is where it runs. The limits are on the card.', says: [['d.f11Witnesses', 'true', 'limits are on the card']] }
+];
 // FILM 10 (REDACTION, PDF_EDITING_BASICS F1): every figure spelled from the build's facts; no "perfect", no "guarantee", no "secure" / "safe", no "digital signature" in OUR words (guard.js FILM 8 + FILM 10 lists); "nothing is uploaded" only because d.noUpload was measured.
 const CLOSE10 = 'M: Delete is not redact. Redact it for real, and look inside. Nothing is uploaded.';
 exports.CLOSE10 = CLOSE10;
@@ -264,5 +282,5 @@ const filmEi1ms = () => [
   { id: 'vs', hold: 15.0, text: 'M: Dan inilah apa yang setiap langkah perlukan, di tempat lain dan di sini. Satu langkah masih milik anda: menyerahkan fail kepada LHDN.', says: [] },
   { id: 'prior', hold: 9.0 }
 ];
-exports.beats = (FILM === '9' ? film9() : FILM === '10' ? film10() : FILM === '8' ? film8() : FILM === '7' ? (process.env.FILM_LANG === 'ms' ? film7ms() : film7()) : FILM === 'ei1' ? (process.env.FILM_LANG === 'ms' ? filmEi1ms() : filmEi1()) : FILM === 'ei0' ? (process.env.FILM_LANG === 'ms' ? filmEi0ms() : filmEi0()) : FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
+exports.beats = (FILM === '11' ? film11() : FILM === '9' ? film9() : FILM === '10' ? film10() : FILM === '8' ? film8() : FILM === '7' ? (process.env.FILM_LANG === 'ms' ? film7ms() : film7()) : FILM === 'ei1' ? (process.env.FILM_LANG === 'ms' ? filmEi1ms() : filmEi1()) : FILM === 'ei0' ? (process.env.FILM_LANG === 'ms' ? filmEi0ms() : filmEi0()) : FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
 exports.lang = process.env.FILM_LANG === 'ms' ? 'ms' : 'en';
