@@ -1,0 +1,65 @@
+{
+ "lines": [
+  {
+   "id": "no_ai",
+   "shown": "No AI inside.",
+   "source": "docs/USER_GUIDE.md",
+   "found": "There is no AI and no LLM in this app."
+  },
+  {
+   "id": "licence",
+   "shown": "Open source: MIT licence, except 38 ERP files under GPL-2.0-only.",
+   "source": "bim-ootb LICENSE (\"MIT License\") and the SPDX header of 38 files under erp/ and pdf/",
+   "found": "MIT License; GPL-2.0-only in 38 files: PackIn.js, PackOut.js, ad_form_generic.js, ad_lens.js, friendly_ops.mjs, gen_2pack.js, libero_callouts.mjs, libero_cost.mjs, libero_dd.mjs, libero_manufacturing.mjs, libero_mto.mjs, libero_pporder.mjs, libero_sqlfn.mjs, manifest_to_xlsx.js, pg_view_sql.js, pipo_packgen.js, pipo_packin.js, pipo_packout.js, webservices.mjs, witness_event_seq.js, witness_libero_activity.js, witness_libero_backflush.js, witness_libero_bundle.js, witness_libero_corehooks.js, witness_libero_cost.js, witness_libero_dashboard.js, witness_libero_mto.js, witness_libero_orderend.js, witness_mfg_trace.js, witness_view_window_first.js, ws_adinterface.js, ws_agent.js, ws_json.js, ws_kernel.js, ws_password.js, ws_policy.js, ws_server.js, xlsx_pack.js",
+   "gplFiles": 38
+  },
+  {
+   "id": "paper",
+   "shown": "Earlier work, dated: the Spatial Compilation paper, priority date 2026-03-30",
+   "source": "docs/SpatialCompilationPaper.md",
+   "found": "Priority date: 2026-03-30",
+   "url": "https://red1oon.github.io/BIMCompiler/SpatialCompilationPaper/",
+   "http": 200,
+   "pageHasText": true,
+   "date": "2026-03-30",
+   "link": "red1oon.github.io/BIMCompiler/SpatialCompilationPaper/"
+  },
+  {
+   "id": "libs",
+   "shown": "Libraries, as they are: pdf-lib (MIT), pdf.js (Apache-2.0).",
+   "source": "pdf/lib/pdf-lib/LICENSE.md and modeller/lib/pdfjs/LICENSE of bim-ootb",
+   "found": "MIT License | Apache License"
+  },
+  {
+   "id": "fixtures",
+   "shown": "Made files: PDFKit (MIT) and Liberation Sans (SIL Open Font License 1.1), drawn with pdf-lib.",
+   "source": "common/pdfwriter/pdfkit.LICENSE and README.md of bim-ootb",
+   "found": "MIT LICENSE | SIL Open Font License 1.1"
+  },
+  {
+   "id": "readers",
+   "shown": "Independent readers in the witnesses: poppler, Ghostscript, pdfminer.six.",
+   "source": "pdf/tests/witness_edit_pages.js header of bim-ootb",
+   "found": "Independent readers: poppler (pdftotext -raw / -bbox, pdftoppm), ghostscript (txtwrite), pdfminer.six"
+  },
+  {
+   "id": "offline",
+   "shown": "Works with the network off: W-PDF-OFFLINE stops the server, then 28 files of the PDF page answer from the service worker.",
+   "source": "w_pdf_offline.log of this build",
+   "found": "§PDFOFFLINE-VERDICT PASS judged=28 | §PDFOFFLINE-CONTROL status=ERR (offline is seen)"
+  },
+  {
+   "id": "witnesses",
+   "shown": "Checked by witnesses, run for this film: W-EDIT-PAGES 107 judged, 0 failed (8 of 8 planted faults caught) · W-ADD-TEXT 162 judged, 0 failed (11 of 11 planted faults caught) · W-PICTURES-A 174 judged, 0 failed (14 of 14 planted faults caught) · W-PICTURES-B 69 judged, 0 failed (12 of 12 planted faults caught) · W-FORM-FILL 106 judged, 0 failed (14 of 14 planted faults caught)",
+   "source": "the witness logs of this build (/tmp/wt-film8/scripts/film_killer_front_door/onepage/logs_film8_rc2/w)",
+   "found": "W-EDIT-PAGES 107 judged, 0 failed (8 of 8 planted faults caught) | W-ADD-TEXT 162 judged, 0 failed (11 of 11 planted faults caught) | W-PICTURES-A 174 judged, 0 failed (14 of 14 planted faults caught) | W-PICTURES-B 69 judged, 0 failed (12 of 12 planted faults caught) | W-FORM-FILL 106 judged, 0 failed (14 of 14 planted faults caught)"
+  },
+  {
+   "id": "prs",
+   "shown": "Built in the open: bim-ootb #3595 #3598 #3599 #3600 #3601 #3602",
+   "source": "git log of origin/main (bim-ootb) and origin/master (bim-compiler), subjects naming each PR",
+   "found": "bim-ootb 3595,3598,3599,3600,3601,3602 bim-compiler "
+  }
+ ],
+ "dropped": []
+}
