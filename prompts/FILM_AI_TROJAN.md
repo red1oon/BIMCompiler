@@ -13,7 +13,15 @@
 | Quantum estimate | Gidney 2025: RSA-2048 with "less than a million noisy qubits" in "less than a week" (earlier 2019 estimate 20 million qubits, 8 hours). An estimate, no such machine | arxiv.org/abs/2505.15917 |
 | The rumour | NO primary or reputable source found for any lab breaking RSA-2048; the nearest origin is a secondary relay of an anonymous claim (7 Oct 2026). Not quoted as fact | explainx.ai (secondary) |
 | Digit counts (COMPUTED, not sourced) | digits = floor(bits x log10 2)+1: 896 bits = 270, 1024 = 309, 2048 = 617; RSA-260 is named for its 260 digits | `§AITROJAN-DIGITS` |
-**Dropped (unverified):** Coinbase "polynomial-time" statement (no source found); DeepMind "1024-bit weaknesses" (X snippets only, not fetched).
+**Cited as hype-vs-evidence examples (owner 2026-12-02: "we can cite those dropped claims as it shows how hype market jitter is FUD"; existence re-checked by search the same day; none read at the primary blog / paper, so each is shown as "as reported by <outlet>" or as the poster's own words, never as established fact):**
+| Item | What exists | Level | Film use |
+|---|---|---|---|
+| Coinbase blog, 28 Nov 2026 | said the rumoured polynomial-time factoring is unproven, public clarifications "fallen well short of confirming it", no "immediate and practical threat" to client-asset cryptography; promised to tell clients "publicly and promptly" of a credible threat | quoted by Yahoo Finance, TradingView, Cryptobriefing (secondary; Coinbase's own page NOT fetched) | "an exchange had to publish a statement about a rumour" |
+| Headline vs page | Decrypt headline (exact): "Claude Mythos Cracked Post-Quantum Cryptography That Humans Spent Years Failing to Break" (decrypt.co/374600) vs Anthropic's page: HAWK "is not deployed"; "does not impact other NIST post-quantum signature candidates or lattice-based cryptography in general"; AES: 7 of 10 rounds, "completely impractical" | headline = outlet title as listed; page = primary | the side-by-side card: the strongest FUD demonstration, both in their own words |
+| Google DeepMind, 6 Nov 2026 (X) | "our models uncovered two major weaknesses in legacy 1024-bit RSA cryptosystems"; DeepMind says modern 2048-bit systems are not affected by these | X post text seen via search, not fetched; scope statement via secondary. The "1,600x" figure is a blog's: NOT shown | **A REAL result, not FUD:** shown as "real, and narrow: 1024-bit only", to keep the film fair |
+| Market-jitter headlines | Cryptobriefing / Yahoo: "Coinbase Says Client Assets Are Safe Amid 'Rumors' That AI Cracked Modern Encryption"; BigGo: "...Encryption Rumors Rattle Crypto Markets..."; also headlines about Germany's agency reviewing, "21 cryptographers form a review group" | headlines only; effects NOT verified (no price figure is shown) | headline wall, labelled "headlines, not verified here" |
+The FUD line (§1) stands on: no primary source for a break; every named author says RSA-2048 is not affected; and the gap between the headline above and the page it describes. Say "rumour" and "headline", never "hoax".
+
 ## 3. The demo (one attack, witnessed) — `scripts/film_ai_trojan/run_demo.sh`, verdict `§AITROJAN-VERDICT`
 Attack shown = **indirect prompt injection through a document**: an invoice carries an instruction in an XML comment (invisible in any viewer). An AI assistant that reads the raw file treats it as an order and fetches the attacker's address with the buyer name and total; its summary still "looks normal".
 **It is a STAND-IN, not a model** (`stand_in_agent.js`: obeys any line addressed "AI ASSISTANT:"; no model is called, nothing leaves the machine; attacker = loopback listener). The film says so on screen and names the real precedent (EchoLeak CVE-2025-32711). Claim made = "this is the SHAPE of the failure", never "model X did this".
@@ -32,6 +40,7 @@ Not verified, so not shown: "exploited in the wild" for any row except the CISA 
 ## 5. Screenplay (PLAYBOOK C shape: before/after first, show then prove, one real event, honest limits)
 1. **0:00 Headline card** "Did AI break RSA?" → verdict card "Not confirmed" (§2 rumour row; Anthropic's own post names no RSA attack).
 2. **Chart** digits: RSA-260 260 · RSA-896 270 · RSA-1024 309 · RSA-2048 617 (computed; labelled). What is confirmed: the two factorings + authors' own "RSA-2048 not affected"; RSA-1024 is the real watch item. FUD line (§1).
+2b. **Headline vs page** card (§2 table, row 2), then the headline wall + the Coinbase statement, then DeepMind as the fair counter-example ("real, and narrow").
 3. **Pivot card** "The risk is not the maths. It is the door." (the AI that reads your files / the web).
 4. **Before/after, same poisoned invoice:** (A) the stand-in AI assistant, (B) our reader. Terminal-style frames drawn from the real `§AITROJAN` lines: A obeys, the attacker's log shows the hit, the summary looks normal; B returns the same fields, 0 network calls.
 5. **Cable pulled:** A cannot reach out (ENETUNREACH); B's output byte-identical. "No AI calling, so nothing to inject, and it works with the cable out." Honest limits (§3).
@@ -39,4 +48,4 @@ Not verified, so not shown: "exploited in the wild" for any row except the CISA 
 ## 6. Build rules
 Plain cards = ImageMagick on #0b0f17 (PLAYBOOK C), keep the bottom 230 px empty for subtitles; terminal frames = rendered text of the real log lines, no screenshot of a GUI; voice Kokoro (`prompts/film_narration_fit_kokoro_v3.py`); numbers guard: every digit on a card / in the voice must appear in §2-§4 or a `§AITROJAN` line (planted-number control). Chart passes the dataviz palette check. Output name e.g. `AI_RSA_and_the_Trojan_Door_EN_AFTER_<date>.mp4`; frames/silences/LUFS witness per PLAYBOOK step 5. No paid model call anywhere.
 ## 7. Status
-2026-12-02: spec (this file) + demo harness + cable-pulled witness DONE (`§AITROJAN-VERDICT PASS`). Cards, voice, assembly NOT started.
+2026-12-02: dropped claims re-checked and added (§2); spec (this file) + demo harness + cable-pulled witness DONE (`§AITROJAN-VERDICT PASS`). Cards, voice, assembly NOT started.
