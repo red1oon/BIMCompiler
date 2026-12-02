@@ -1,0 +1,112 @@
+═══ W-PHONE-PAGE — laptop + phone, real clicks, real GitHub (TEAMWORK_FRAMEWORK §12.13) ═══
+
+
+§PHONE-EARLY
+   🟢 while loading: Save disabled + progress shown; when ready: enabled, progress gone, Save works — disabled=true progress=true enabled-after=true progress-gone=true saved=true
+     [laptop] §PHONE_BOOT device=12bbb6cf5805ae4f space=none resumed=false
+     [laptop] §PHONE token saved (40 chars)
+     [laptop] §COMM_SYNC kid=12bbb6cf5805ae4f pipe=gh:red1oon/bim-teams-pipe+opaque-ring sent=2 fetched=0 received=0 placed=2 parked=0 refused=0 gaps=0 equivocations=0
+     [laptop] §PHONE_OPQ opened=2 known=2
+     [laptop] §PHONE founded space 7ae7733155d5
+     [laptop] §PHONE_JOIN new single-use invite (24 h)
+   §PHONE laptop founded; invite link = …hVVMgFvRSr5cpl4fFf5Q
+     [phone] §PHONE_BOOT device=797c25fb9ae3df63 space=none resumed=false
+     [phone] §PHONE token saved (40 chars)
+     [phone] §PHONE join request posted, code 583-206
+   §PHONE phone joined (invite prefilled from link: true, 87 characters), code 583-206
+
+§PHONE-PAIR
+     [laptop] §PHONE requests listed: 1
+   🟢 the laptop lists exactly the phone's code 583-206 (requests from other spaces ignored) — 583-206
+     [laptop] §COMM_SYNC kid=12bbb6cf5805ae4f pipe=gh:red1oon/bim-teams-pipe+opaque-ring sent=3 fetched=0 received=0 placed=5 parked=0 refused=0 gaps=0 equivocations=0
+     [laptop] §PHONE_OPQ opened=4 known=5
+     [laptop] §PHONE_JOIN response written, invite spent
+     [laptop] §PHONE approved 583-206 as role 103
+     [laptop] §PHONE_JOIN new single-use invite (24 h)
+     [phone] §PHONE_JOIN response received, epochs 1
+     [phone] §COMM_SYNC kid=797c25fb9ae3df63 pipe=gh:red1oon/bim-teams-pipe+opaque-ring sent=0 fetched=2 received=5 placed=5 parked=0 refused=0 gaps=0 equivocations=0
+     [phone] §PHONE_OPQ opened=5 known=5
+     [phone] §PHONE_JOIN admitted: join lane no longer needed
+   🟢 after one visit the phone says it is in the team and shows Work — ✓ enrolled — you are in the team
+
+§PHONE-SYNC
+     [phone] §PHONE new order O-797C-1 org 11
+     [phone] §COMM_SYNC kid=797c25fb9ae3df63 pipe=gh:red1oon/bim-teams-pipe+opaque-ring sent=1 fetched=0 received=0 placed=6 parked=0 refused=0 gaps=0 equivocations=0
+     [phone] §PHONE_OPQ opened=6 known=6
+     [laptop] §COMM_SYNC kid=12bbb6cf5805ae4f pipe=gh:red1oon/bim-teams-pipe+opaque-ring sent=0 fetched=1 received=1 placed=6 parked=0 refused=0 gaps=0 equivocations=0
+     [laptop] §PHONE_OPQ opened=6 known=7
+   🟢 the phone's order appears on the laptop — O-797C-1
+     [laptop] §PHONE edit d6c5f326 100→150
+     [laptop] §COMM_SYNC kid=12bbb6cf5805ae4f pipe=gh:red1oon/bim-teams-pipe+opaque-ring sent=1 fetched=0 received=0 placed=7 parked=0 refused=0 gaps=0 equivocations=0
+     [laptop] §PHONE_OPQ opened=7 known=8
+     [phone] §COMM_SYNC kid=797c25fb9ae3df63 pipe=gh:red1oon/bim-teams-pipe+opaque-ring sent=0 fetched=1 received=1 placed=7 parked=0 refused=0 gaps=0 equivocations=0
+     [phone] §PHONE_OPQ opened=7 known=7
+   🟢 the laptop's edit (150) reaches the phone — phone shows 150
+     [laptop] §PHONE edit skipped — value unchanged (150)
+   🟢 a Save that changes nothing writes no op — my ops 6 → my ops 6
+   🟢 buttons show the hand pointer — cursor=pointer
+
+§PHONE-CONFLICT
+     [laptop] §PHONE edit d6c5f326 150→200
+     [phone] §PHONE edit d6c5f326 150→300
+     [laptop] §COMM_SYNC kid=12bbb6cf5805ae4f pipe=gh:red1oon/bim-teams-pipe+opaque-ring sent=1 fetched=0 received=0 placed=8 parked=0 refused=0 gaps=0 equivocations=0
+     [laptop] §PHONE_OPQ opened=8 known=9
+     [phone] §COMM_SYNC kid=797c25fb9ae3df63 pipe=gh:red1oon/bim-teams-pipe+opaque-ring sent=1 fetched=1 received=1 placed=9 parked=0 refused=0 gaps=0 equivocations=0
+     [phone] §PHONE_OPQ opened=9 known=9
+     [laptop] §COMM_SYNC kid=12bbb6cf5805ae4f pipe=gh:red1oon/bim-teams-pipe+opaque-ring sent=0 fetched=1 received=1 placed=9 parked=0 refused=0 gaps=0 equivocations=0
+     [laptop] §PHONE_OPQ opened=9 known=10
+   §PHONE conflict laptop=["⚠ grandtotal conflict on an order: before 150, values 200 / 300 — Current record was changed by another user"] total=150  phone=["⚠ grandtotal conflict on an order: before 150, values 200 / 300 — Current record was changed by another user"] total=150
+   🟢 both screens show one conflict naming 200 and 300
+   🟢 both keep the last agreed total (150) — 150/150
+
+§PHONE-ROLE
+     [phone] §PHONE new order O-797C-2 org 12
+     [phone] §COMM_SYNC kid=797c25fb9ae3df63 pipe=gh:red1oon/bim-teams-pipe+opaque-ring sent=1 fetched=0 received=0 placed=9 parked=0 refused=1 gaps=0 equivocations=0
+     [phone] §PHONE_OPQ opened=10 known=10
+     [laptop] §COMM_SYNC kid=12bbb6cf5805ae4f pipe=gh:red1oon/bim-teams-pipe+opaque-ring sent=0 fetched=1 received=1 placed=9 parked=0 refused=1 gaps=0 equivocations=0
+     [laptop] §PHONE_OPQ opened=10 known=11
+     [phone] §COMM_SYNC kid=797c25fb9ae3df63 pipe=gh:red1oon/bim-teams-pipe+opaque-ring sent=0 fetched=0 received=0 placed=9 parked=0 refused=1 gaps=0 equivocations=0
+     [phone] §PHONE_OPQ opened=10 known=10
+   §PHONE refused on phone: ["⛔ O-797C-2 (Store Central) refused — access:missing=W"]   laptop orders: O-797C-1
+   🟢 the phone (role 103) is told its Store Central order was refused, and why
+   🟢 the refused order is not on the laptop (only the allowed one is) — O-797C-1
+   🟢 the allowed order shows its organisation (HQ) — HQ
+
+§PHONE-RESUME
+     [phone] §PHONE_BOOT device=797c25fb9ae3df63 space=7ae7733155d5 resumed=true
+   🟢 after a reload the phone keeps its code, team and order — 583-206 orders=1
+     [phone] §COMM_SYNC kid=797c25fb9ae3df63 pipe=gh:red1oon/bim-teams-pipe+opaque-ring sent=0 fetched=0 received=0 placed=9 parked=0 refused=1 gaps=0 equivocations=0
+     [phone] §PHONE_OPQ opened=0 known=10
+     [phone] §PHONE_BOOT device=797c25fb9ae3df63 space=7ae7733155d5 resumed=true
+     [phone] §COMM_SYNC kid=797c25fb9ae3df63 pipe=gh:red1oon/bim-teams-pipe+opaque-ring sent=0 fetched=0 received=0 placed=9 parked=0 refused=1 gaps=0 equivocations=0
+     [phone] §PHONE_OPQ opened=10 known=10
+   §PHONE name map: objects opened before the reload 10, after a reload that kept the map 0, after a reload that lost it 10
+   🟢 a reload that keeps the saved name map opens only new objects (0 against 10); the same reload with the map cleared opens them all again (10) — before 10, kept 0, lost 10
+   §PHONE laptop delivery: last visit 9:46:08 PM · my ops 7 · seen by others 7 · refused 0 · waiting on 0 · GitHub writes 37
+
+§PHONE-VISITLOG
+   ⚪ INCONCLUSIVE — no ~/.config/bim-teams/postbox.json, visit log not judged
+
+§PHONE-SLIM
+   §PHONE seed requests: ad_seed.db=0 access_seed.sql=4
+   🟢 no device downloaded the 27 MB seed; both loaded the slim one — {"big":0,"slim":4}
+
+§PHONE-OPAQUE
+   §PHONE opaque carrier: lane branches found=2 blobs=12 distinct sizes=16384 path leaks=0 branch leaks=0 blobs with plaintext=0
+   🟢 the real repo holds both devices' opaque lanes with objects in them (not an empty check) — lanes 2, blobs 12
+   🟢 no tree path and no branch name carries a device kid, the invite secret, or anything but s/<space>/x/<64 hex> — path leaks 0, branch leaks 0
+   🟢 every object on the carrier is exactly 16,384 bytes — 16384
+   🟢 no object holds a device kid, the words "device " or "dh_jwk", or the invite secret in the clear (the join request is sealed) — blobs with plaintext 0
+
+§PHONE-STARTOVER
+     [laptop] §PHONE started over — same device 12BB-B6CF, no space
+   🟢 Start over needs two taps, returns to step 2, keeps the device code — Tap again to start over · 12BB-B6CF→12BB-B6CF
+
+§PHONE-NOERR
+   🟢 zero page errors on both devices — errors=0
+   §PHONE cleanup dev/a45f8cf04ae0009a262593c6bfbca83a3f57a6cc239130ef00eaf538cf609340 → 204
+   §PHONE cleanup dev/acd37d7bb8bef1da118cb2954760f68bdcb47780c55f6e461bb3ed587309dcc0 → 204
+
+──────────────────────────────────────────────
+§W-PHONE-PAGE PASS judged=21 fails=0
+opaque exit=0

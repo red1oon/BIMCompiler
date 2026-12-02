@@ -1,0 +1,13 @@
+§RELMETA-WORLD mode=CURRENT devices=5 rounds=2 objects=18 bytes=211143
+§RELMETA-SAMPLE s/7abcc984f81d47cb722505ecb7ab77e9455b28a4edfa35634add6d6ca00bf0a0/h/1a6a004f17c31d6e | s/7abcc984f81d47cb722505ecb7ab77e9455b28a4edfa35634add6d6ca00bf0a0/h/2288a7380083c525 | s/7abcc984f81d47cb722505ecb7ab77e9455b28a4edfa35634add6d6ca00bf0a0/h/2dd8926c9ce02733 | s/7abcc984f81d47cb722505ecb7ab77e9455b28a4edfa35634add6d6ca00bf0a0/h/e5630b671ecd04da
+§RELMETA-CONTROL scanner finds a planted canary as text, hex and base64 at 3 offsets, and finds nothing in a clean object; kid-name test works: true
+   FAIL §RELMETA-C1 no object name carries a device key id - 18 of 18 names carry one of the 5 device kids (e.g. s/7abcc984f81d47cb722505ecb7ab77e9455b28a4edfa35634add6d6ca00bf0a0/h/1a6a004f17c)  [expected on the current relay]
+   FAIL §RELMETA-C2 object sizes fall in at most 3 distinct values (size carries no information) - 5 distinct sizes over 18 objects, min 395 max 61440 bytes  [expected on the current relay]
+   PASS §RELMETA-C3 a planted BUSINESS field value is in no stored byte (text, base64, hex) - 0 of 18 objects contain it
+§RELMETA-MUTANT one business field stored in clear is caught by C3: true (hits 1)
+   FAIL §RELMETA-C4 a planted PERSON NAME is in no stored byte - 1 of 18 objects contain it (s/7abcc984f81d47cb722505ecb7ab77e9455b28a4edfa3563)  [expected on the current relay]
+   PASS §RELMETA-D1 the hub rebuilt from its keys + a copy of the carrier == its own fold before (the layout loses no history) - ops 37/37
+   PASS §RELMETA-D2 station 1 rebuilt from its keys + the carrier copy == its fold before - ops 29/29
+   PASS §RELMETA-D3 the deputy hub device rebuilt from its keys + the carrier copy == its fold before - ops 31/31
+§RELMETA-INFO plaintext keys the carrier can read (count of objects/levels): (not JSON)=13 v=5 space=5 author=5 seq=5 hash=5 frontier=5 e5dedd6f6334b9af=5 ts=5 boxes=5 sig=5 1a6a004f17c31d6e=3 hub=3 2288a7380083c525=3 2dd8926c9ce02733=3 p_6280c953-f2d7-49de-b04a-ed7fdc01d125=1
+§RELMETA-VERDICT FAIL judged=7 failed=3 (CURRENT relay: C3 must pass; C1, C2, C4 are expected FAIL and are what D-1 must fix)

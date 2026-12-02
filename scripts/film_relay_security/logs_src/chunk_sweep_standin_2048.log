@@ -1,0 +1,10 @@
+§GHM-HEADER chunk=2048 STAND-IN DRY RUN (request and byte counts are protocol-determined; latency and rate are NOT GitHub's) measure_opaque_github repo=red1oon/bim-teams-pipe gap_ms=3000 node=v18.19.1 at=2026-12-02T07:45:09.115Z
+§GHM plain chunk=n/a ops_hub/X/Y=19/17/16 history_ok=true wall_ms=9457 requests=146 writes=45 commits=10 puts=15 gets=35 lists=32 bytesPut=94340 bytesGet=230568 core_rate_used=0
+§GHM plain carrier: objects=8 distinct_sizes=4 (422,522,12288,40960) kid_in_tree_paths=8 kid_in_branch_names=3 branches=dev/435f3ba78eb678f6 | dev/7f967569abd42e38 | dev/766a084fd2985ef0
+§GHM plain cold_start: fresh device, empty store: ms=3057 requests=32 gets=8 bytesGet=67846 folds_equal=true
+§GHM opaque chunk=2048 ops_hub/X/Y=19/17/16 history_ok=true wall_ms=9530 requests=337 writes=89 commits=10 puts=59 gets=299 lists=32 bytesPut=120832 bytesGet=608256 core_rate_used=0
+§GHM opaque carrier: objects=52 distinct_sizes=1 (2048) kid_in_tree_paths=0 kid_in_branch_names=0 branches=dev/e9cc0fc92362b13fbfcba1a2... | dev/24ee30dfe87515ef2f3c94e8... | dev/81b9f6b3eaff2313965fd137...
+§GHM opaque cold_start: fresh device, empty store: ms=3181 requests=81 gets=92 bytesGet=188416 folds_equal=true
+§GHM cleanup deleted_only_own_branches={"standin":8} of 8
+§GHM-RATIO opaque/plain: requests x2.31 writes x1.98 bytesPut x1.28 bytesGet x2.64 wall x1.01 cold_requests x2.53 cold_ms x1.04
+§GHM-VERDICT MEASURED

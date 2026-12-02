@@ -1,0 +1,18 @@
+   PASS §OPQ-O1 round trip at 9 size boundaries - all equal
+   PASS §OPQ-O1b an absent name reads null
+   PASS §OPQ-O2 every stored object is exactly 4096 bytes - 40 objects, distinct sizes: 4096
+   PASS §OPQ-O3 every name is s/<space>/x/<64 hex> and carries no kid, no logical segment, no o/h/r/m path - 0 of 40 leak
+   PASS §OPQ-O3b the same logical name under two lane keys gives names that agree only by chance (no key-independent part) - equal hex positions 152 of 2560 (chance 160 +- 12.2, limit 221)
+   PASS §OPQ-CTL the name detector flags a plaintext-named object
+   PASS §OPQ-O4 a wrong laneKey reads nothing - get null, list empty
+   PASS §OPQ-O5 a flipped byte in any chunk reads as absent, never as wrong data - 4 chunks tried, absent 4, wrong data 0
+   PASS §OPQ-O5b after restoring the bytes the value reads again
+   PASS §OPQ-O6 putIfAbsent: first writer wins, loser gets false, and the winner still reads intact - first true second false
+   PASS §OPQ-O7 list(prefix) returns exactly the logical names under the prefix, sorted, once - 9 of 9
+   PASS §OPQ-O7b list with a prefix that matches nothing is empty
+   PASS §OPQ-O8 a withheld chunk reads as absent (never partial)
+   PASS §OPQ-O9 after a reload with the saved name map only NEW objects are opened (12 opened cold; 0 after reload; 1 for one new object; a pipe without the map opens all 13 again) - cold 12, reload 0, +1 new 1, no-map control 13, map entries 13
+   PASS §OPQ-G1 device B reads device A's multi-chunk object through GitHub and lists both logical names - read true, listed 2
+   PASS §OPQ-G2 on the GitHub carrier no tree path and no BRANCH name contains a device kid or an o/h/r/m path - 4 tree paths, 2 branches, leaks 0
+   PASS §OPQ-G3 without opts.opaque the unchanged ghPipe still refuses names outside the kid prefix (default behaviour is untouched) - refused: ghPipe: <name> is not under my prefix (4308c1987dfae7a8)
+§OPQ-VERDICT PASS judged=17 failed=0
