@@ -137,6 +137,26 @@ const film10 = () => [
   { id: 'invite', text: 'M: Still on trial. Testers are welcome.', says: [] },
   { id: 'prior', hold: 10.0, text: 'M: Redaction exists in other tools. What is here is where it runs. The limits are on the card.', says: [['d.f10Witnesses', 'true', 'limits are on the card']] }
 ];
+// FILM 9 (HISTORY, PDF_EDITING_BASICS F2 / F3 / F4): every figure spelled from the build's facts; the voice makes no promise (no "guarantee", "secure", "safe", "tamper-proof", "authentic", "genuine", "unrecoverable": guard.js FILM 9 list) and says no "digital signature" (FILM 8 list);
+// "nothing is uploaded" only because d.f9NoUpload was measured; Verify is said to show "the file against its own record, not who made it" (the page's own sentence).
+const CLOSE9 = 'M: Your PDF remembers every step. Nothing is uploaded.';
+exports.CLOSE9 = CLOSE9;
+const film9 = () => [
+  { id: 'cover', hold: 4.0 },
+  { id: 'b1', text: 'F: I changed a figure. | M: Every save is a tick. Click one: what changed, before and after. Drag back: the file as it was. Restore adds a step; nothing is cut. Undo takes it back.',
+    says: [['d.f9Edit', 'true', 'changed a figure'], ['d.f9TickClick', 'true', 'before and after'], ['d.f9Drag', 'true', 'as it was'], ['d.f9Restore', 'true', 'restore adds a step'], ['d.f9Undo', 'true', 'undo takes it back']] },
+  { id: 'b2', text: 'F: Is this my file? | M: Verify this file: its record is linked, ' + words(d.f9VerifyEntries || 0) + ' entries, the printed figures match. A plain PDF gets its S H A number. This shows the file against its own record, not who made it.',
+    says: [['d.f9VerifyHist', 'true', 'record is linked'], ['d.f9VerifyEntries', String(d.f9VerifyEntries), words(d.f9VerifyEntries || 0)], ['d.f9VerifyPlain', 'true', 'plain pdf gets']] },
+  { id: 'b3', text: 'F: Two people edited one file. | M: Load the other copy. The page lists what each side changed. Merge: both figures are in, and three readers agree.',
+    says: [['d.f9MergePlan', 'true', 'lists what each side changed'], ['d.f9Merged', 'true', 'both figures are in'], ['d.f9MergeRead', 'true', 'three readers agree']] },
+  { id: 'b4', text: 'F: Where is this total from? | M: Click it: the sum, row by row, each figure boxed. It covers the totals it can work out: ' + words(d.f9ExExplained || 0) + ' of ' + words(d.f9ExFigures || 0) + ' figures.',
+    says: [['d.f9Explain', 'true', 'row by row'], ['d.f9ExExplained', String(d.f9ExExplained), words(d.f9ExExplained || 0)], ['d.f9ExFigures', String(d.f9ExFigures), words(d.f9ExFigures || 0)]] },
+  { id: 'b5', text: 'M: On public files: ' + words(d.f9HsScrubbed || 0) + ' steps, none disagreed; ' + words(d.f9McMerged || 0) + ' copies merged, ' + words(d.f9McAgree || 0) + ' read back the same.',
+    says: [['d.f9HsScrubbed', String(d.f9HsScrubbed), words(d.f9HsScrubbed || 0)], ['d.f9Corpus', 'true', 'none disagreed'], ['d.f9McMerged', String(d.f9McMerged), words(d.f9McMerged || 0)], ['d.f9McAgree', String(d.f9McAgree), words(d.f9McAgree || 0)]] },
+  { id: 'close', text: CLOSE9, says: [['d.f9NoUpload', 'true', 'nothing is uploaded']] },
+  { id: 'invite', text: 'M: Still on trial. Testers are welcome.', says: [] },
+  { id: 'prior', hold: 8.5, text: 'M: Other tools keep versions and comments. What is here is where it runs. The limits are on the card.', says: [['d.f9Witnesses', 'true', 'limits are on the card']] }
+];
 // FILM "Malaysian E-Invoice Integration" CH 0 (FILM=ei0; bim-compiler prompts/EINVOICE_MY.md §7): figures in words from the build's own facts (ei0.*, d.ei0*). "e-invoice" IS this film's subject (the guard allows it for ei0 only);
 //   no compliance word, no novelty word, no "only"/"new"/"first" (the guard's lists). LHDN's rules are said as LHDN's own words, read from the lane file that cites LHDN's PDFs.
 const ei = F.ei0 || {}, eir = ei.rules || {};
@@ -244,5 +264,5 @@ const filmEi1ms = () => [
   { id: 'vs', hold: 15.0, text: 'M: Dan inilah apa yang setiap langkah perlukan, di tempat lain dan di sini. Satu langkah masih milik anda: menyerahkan fail kepada LHDN.', says: [] },
   { id: 'prior', hold: 9.0 }
 ];
-exports.beats = (FILM === '10' ? film10() : FILM === '8' ? film8() : FILM === '7' ? (process.env.FILM_LANG === 'ms' ? film7ms() : film7()) : FILM === 'ei1' ? (process.env.FILM_LANG === 'ms' ? filmEi1ms() : filmEi1()) : FILM === 'ei0' ? (process.env.FILM_LANG === 'ms' ? filmEi0ms() : filmEi0()) : FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
+exports.beats = (FILM === '9' ? film9() : FILM === '10' ? film10() : FILM === '8' ? film8() : FILM === '7' ? (process.env.FILM_LANG === 'ms' ? film7ms() : film7()) : FILM === 'ei1' ? (process.env.FILM_LANG === 'ms' ? filmEi1ms() : filmEi1()) : FILM === 'ei0' ? (process.env.FILM_LANG === 'ms' ? filmEi0ms() : filmEi0()) : FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
 exports.lang = process.env.FILM_LANG === 'ms' ? 'ms' : 'en';

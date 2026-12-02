@@ -1,0 +1,14 @@
+§TOP OK   still=b5_files kind=pixels cutThrough=0
+§TOP_CONTROL a deliberately mis-cropped still is measured as cut: true [["canvas",1]]
+§TOP_VERDICT PASS stills=45 bad=0 reframed=0
+§DURATION_VERDICT PASS 119.583333s <= 120 (rc2: owner, target 1:30-2:00)
+§K2 OK   beat=b5 return=92.33 voice_start=92.97 ass_start=92.97 | voice-only track in typing window -180.0 dB vs in voice -16.5 dB (gap 163.5) | mixed in typing: peak -7.3 dBFS rms -31.7 dB
+§K2_LEVEL keys (mixed, typing windows) mean rms -32.6 dB, mean peak -7.0 dBFS; voice mean rms -17.0 dB -> keys are 15.5 dB under the voice rms
+§K2_VERDICT PASS beats=5 bad=0 audible=True
+§FILM beat=invite start=107.375 end=111.083 planned_frames=89 measured_frames=89
+§FILM beat=prior start=111.083 end=119.583 planned_frames=204 measured_frames=204
+§FILM total planned_frames=2870 measured=2870
+§FILM_VERDICT PASS beats=9 bad=0
+§Z_VERDICT PASS steps=6 no_op=0
+§T_VERDICT PASS (the strip uses ONE font size for all its text in every still of the film, never shrunk per beat; no row is cut; there is no terminal emulator here: lines wrap by the page layout)
+§BUILD_DONE /home/red1/Videos/PDF_and_Excel_are_killer_apps_HISTORY_FILM9_EN_rc1.mp4
