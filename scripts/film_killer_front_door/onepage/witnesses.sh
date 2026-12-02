@@ -17,6 +17,7 @@ if [ "${FILM:-}" = ei0 ]; then   # Malaysian E-Invoice Integration CH 0 (EINVOIC
   echo "§WITNESSES_DONE" > $LOGD/w_done.flag; exit 0; fi
 if [ "${FILM:-}" = 8 ]; then   # FILM 8 EDITING BASICS (PDF_EDITING_BASICS E1-E4): the five witnesses serve the page from THIS main checkout (none takes a *_URL); the build's own LIVE_EQ_MAIN proves the live site serves the same files
   for w in edit_pages:EPG add_text:ATX pictures_a:PICA pictures_b:PICB form_fill:FF; do n=${w%%:*}; P=${w##*:}; env -u DBUS_SESSION_BUS_ADDRESS ${P}_MUTANTS=1 node pdf/tests/witness_$n.js > $LOGD/w_$n.log 2>&1; done
+  env -u DBUS_SESSION_BUS_ADDRESS node pdf/tests/witness_pdf_offline.js > $LOGD/w_pdf_offline.log 2>&1   # rc2: W-PDF-OFFLINE (server stopped, the page's files answer from the service worker): the verdict line is the only thing that lets a card say the network can be off
   echo "§WITNESSES_DONE" > $LOGD/w_done.flag; exit 0; fi
 if [ "${FILM:-}" = 7 ]; then   # FILM 7 ANTI PHISHING QR SCANNER (SHEET_FRONT_DOOR §49): W-CODE-BUBBLE against the LIVE site (the PDF page served by GitHub Pages), its own made files
   env -u DBUS_SESSION_BUS_ADDRESS CODEBUB_URL=$LIVE CODEBUB_CORPUS=$HOME/.cache/bim_film4_codes node pdf/tests/witness_code_bubble.js > $LOGD/w_codebub_live.log 2>&1

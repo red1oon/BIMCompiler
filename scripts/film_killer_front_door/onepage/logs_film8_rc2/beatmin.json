@@ -1,0 +1,20 @@
+{
+ "g1": 15.9,
+ "g1_speech": 14.4,
+ "g2": 8.48,
+ "g2_speech": 6.98,
+ "g3": 3.77,
+ "g3_speech": 2.27,
+ "g4": 3.82,
+ "g4_speech": 2.32,
+ "g5": 7.15,
+ "g5_speech": 5.65,
+ "g6": 8.1,
+ "g6_speech": 6.6,
+ "close": 6.77,
+ "close_speech": 5.27,
+ "invite": 3.7,
+ "invite_speech": 2.2,
+ "prior": 7.27,
+ "prior_speech": 5.77
+}

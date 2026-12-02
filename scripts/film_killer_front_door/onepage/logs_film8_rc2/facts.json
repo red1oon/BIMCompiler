@@ -1,0 +1,4041 @@
+{
+ "states": {
+  "b1_empty": {
+   "file": "shots/b1_empty.png",
+   "note": "the PDF page, empty, before a file is opened",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g1_before": {
+   "file": "shots/g1_before.png",
+   "note": "page 2 of the ledger, before the edit",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g1_dbl_to_001": {
+   "file": "shots/a_g1_dbl_to_001.png",
+   "note": "an action frame: g1_dbl_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g1_dbl_click_002": {
+   "file": "shots/a_g1_dbl_click_002.png",
+   "note": "an action frame: g1_dbl_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g1_dbl_click2_003": {
+   "file": "shots/a_g1_dbl_click2_003.png",
+   "note": "an action frame: g1_dbl_click2",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g1_type_key_004": {
+   "file": "shots/a_g1_type_key_004.png",
+   "note": "an action frame: g1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g1_type_key_005": {
+   "file": "shots/a_g1_type_key_005.png",
+   "note": "an action frame: g1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g1_type_key_006": {
+   "file": "shots/a_g1_type_key_006.png",
+   "note": "an action frame: g1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g1_type_key_007": {
+   "file": "shots/a_g1_type_key_007.png",
+   "note": "an action frame: g1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g1_type_key_008": {
+   "file": "shots/a_g1_type_key_008.png",
+   "note": "an action frame: g1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g1_type_key_009": {
+   "file": "shots/a_g1_type_key_009.png",
+   "note": "an action frame: g1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g1_type_key_010": {
+   "file": "shots/a_g1_type_key_010.png",
+   "note": "an action frame: g1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g1_type_key_011": {
+   "file": "shots/a_g1_type_key_011.png",
+   "note": "an action frame: g1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g1_ret_012": {
+   "file": "shots/a_g1_ret_012.png",
+   "note": "an action frame: g1_ret",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g1_c4_013": {
+   "file": "shots/a_g1_c4_013.png",
+   "note": "an action frame: g1_c4",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g1_c8_014": {
+   "file": "shots/a_g1_c8_014.png",
+   "note": "an action frame: g1_c8",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g1_after": {
+   "file": "shots/g1_after.png",
+   "note": "page 2 of the ledger, after the edit: the total follows",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g2_btn_to_015": {
+   "file": "shots/a_g2_btn_to_015.png",
+   "note": "an action frame: g2_btn_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g2_btn_click_016": {
+   "file": "shots/a_g2_btn_click_016.png",
+   "note": "an action frame: g2_btn_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g2_pg_to_017": {
+   "file": "shots/a_g2_pg_to_017.png",
+   "note": "an action frame: g2_pg_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g2_pg_click_018": {
+   "file": "shots/a_g2_pg_click_018.png",
+   "note": "an action frame: g2_pg_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g2_type_key_019": {
+   "file": "shots/a_g2_type_key_019.png",
+   "note": "an action frame: g2_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g2_type_key_020": {
+   "file": "shots/a_g2_type_key_020.png",
+   "note": "an action frame: g2_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g2_type_key_021": {
+   "file": "shots/a_g2_type_key_021.png",
+   "note": "an action frame: g2_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g2_type_key_022": {
+   "file": "shots/a_g2_type_key_022.png",
+   "note": "an action frame: g2_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g2_ret_023": {
+   "file": "shots/a_g2_ret_023.png",
+   "note": "an action frame: g2_ret",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g2_word_024": {
+   "file": "shots/a_g2_word_024.png",
+   "note": "an action frame: g2_word",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g2_added": {
+   "file": "shots/g2_added.png",
+   "note": "page 2 after adding a simple word",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g3_ctrl_025": {
+   "file": "shots/a_g3_ctrl_025.png",
+   "note": "an action frame: g3_ctrl",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g3_z_026": {
+   "file": "shots/a_g3_z_026.png",
+   "note": "an action frame: g3_z",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g3_gone_027": {
+   "file": "shots/a_g3_gone_027.png",
+   "note": "an action frame: g3_gone",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g3_undone": {
+   "file": "shots/g3_undone.png",
+   "note": "page 2 after one Undo: the added text is gone",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g4_sel_to_028": {
+   "file": "shots/a_g4_sel_to_028.png",
+   "note": "an action frame: g4_sel_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g4_sel_click_029": {
+   "file": "shots/a_g4_sel_click_029.png",
+   "note": "an action frame: g4_sel_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g4_selbox_030": {
+   "file": "shots/a_g4_selbox_030.png",
+   "note": "an action frame: g4_selbox",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g4_selected": {
+   "file": "shots/g4_selected.png",
+   "note": "a click on the picture: its box, four corner handles and the Picture panel",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g4_drag_to_031": {
+   "file": "shots/a_g4_drag_to_031.png",
+   "note": "an action frame: g4_drag_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g4_drag_press_032": {
+   "file": "shots/a_g4_drag_press_032.png",
+   "note": "an action frame: g4_drag_press",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g4_drag_drag_033": {
+   "file": "shots/a_g4_drag_drag_033.png",
+   "note": "an action frame: g4_drag_drag",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g4_drag_drag_034": {
+   "file": "shots/a_g4_drag_drag_034.png",
+   "note": "an action frame: g4_drag_drag",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g4_drag_drag_035": {
+   "file": "shots/a_g4_drag_drag_035.png",
+   "note": "an action frame: g4_drag_drag",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g4_drag_drag_036": {
+   "file": "shots/a_g4_drag_drag_036.png",
+   "note": "an action frame: g4_drag_drag",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g4_drag_drag_037": {
+   "file": "shots/a_g4_drag_drag_037.png",
+   "note": "an action frame: g4_drag_drag",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g4_drag_drag_038": {
+   "file": "shots/a_g4_drag_drag_038.png",
+   "note": "an action frame: g4_drag_drag",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g4_drag_drag_039": {
+   "file": "shots/a_g4_drag_drag_039.png",
+   "note": "an action frame: g4_drag_drag",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g4_drag_drag_040": {
+   "file": "shots/a_g4_drag_drag_040.png",
+   "note": "an action frame: g4_drag_drag",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g4_drag_release_041": {
+   "file": "shots/a_g4_drag_release_041.png",
+   "note": "an action frame: g4_drag_release",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g4_movedbox_042": {
+   "file": "shots/a_g4_movedbox_042.png",
+   "note": "an action frame: g4_movedbox",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g4_moved": {
+   "file": "shots/g4_moved.png",
+   "note": "the picture dragged to a new place",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g5_add_to_043": {
+   "file": "shots/a_g5_add_to_043.png",
+   "note": "an action frame: g5_add_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g5_add_click_044": {
+   "file": "shots/a_g5_add_click_044.png",
+   "note": "an action frame: g5_add_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g5_picbox_045": {
+   "file": "shots/a_g5_picbox_045.png",
+   "note": "an action frame: g5_picbox",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g5_added": {
+   "file": "shots/g5_added.png",
+   "note": "a made signature picture added high on the page, its white made see-through, the panel beside it",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g5_keep_to_046": {
+   "file": "shots/a_g5_keep_to_046.png",
+   "note": "an action frame: g5_keep_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g5_keep_click_047": {
+   "file": "shots/a_g5_keep_click_047.png",
+   "note": "an action frame: g5_keep_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g5_saybox_048": {
+   "file": "shots/a_g5_saybox_048.png",
+   "note": "an action frame: g5_saybox",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g5_kept": {
+   "file": "shots/g5_kept.png",
+   "note": "the signature is kept on this device only",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g6_empty": {
+   "file": "shots/g6_empty.png",
+   "note": "the form, before filling",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g6_name_to_049": {
+   "file": "shots/a_g6_name_to_049.png",
+   "note": "an action frame: g6_name_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g6_name_click_050": {
+   "file": "shots/a_g6_name_click_050.png",
+   "note": "an action frame: g6_name_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g6_type_key_051": {
+   "file": "shots/a_g6_type_key_051.png",
+   "note": "an action frame: g6_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g6_type_key_052": {
+   "file": "shots/a_g6_type_key_052.png",
+   "note": "an action frame: g6_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g6_type_key_053": {
+   "file": "shots/a_g6_type_key_053.png",
+   "note": "an action frame: g6_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g6_ret_054": {
+   "file": "shots/a_g6_ret_054.png",
+   "note": "an action frame: g6_ret",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g6_namebox_055": {
+   "file": "shots/a_g6_namebox_055.png",
+   "note": "an action frame: g6_namebox",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g6_agree_to_056": {
+   "file": "shots/a_g6_agree_to_056.png",
+   "note": "an action frame: g6_agree_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g6_agree_click_057": {
+   "file": "shots/a_g6_agree_click_057.png",
+   "note": "an action frame: g6_agree_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g6_agreebox_058": {
+   "file": "shots/a_g6_agreebox_058.png",
+   "note": "an action frame: g6_agreebox",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g6_visit_to_059": {
+   "file": "shots/a_g6_visit_to_059.png",
+   "note": "an action frame: g6_visit_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g6_visit_click_060": {
+   "file": "shots/a_g6_visit_click_060.png",
+   "note": "an action frame: g6_visit_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_g6_visitbox_061": {
+   "file": "shots/a_g6_visitbox_061.png",
+   "note": "an action frame: g6_visitbox",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g6_filled": {
+   "file": "shots/g6_filled.png",
+   "note": "the form filled: a name, a ticked box, a chosen visit",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  }
+ },
+ "net": {
+  "pdfNonGet": [],
+  "pdfExternal": []
+ },
+ "made": "2026-12-02T08:29:19.543Z",
+ "base": "https://red1oon.github.io/bim-ootb/",
+ "ootb": "221ef4dd8610e9306a51d06f1109a99addada2a0",
+ "ootbShort": "221ef4dd",
+ "d": {
+  "f8Made": true,
+  "f8Pages": 3,
+  "f8PageTwo": true,
+  "f8E1Edit": true,
+  "f8E1Follow": true,
+  "f8E1Others": true,
+  "f8E2Word": true,
+  "f8E2Add": true,
+  "f8UndoByteSame": true,
+  "f8E3Move": true,
+  "f8E3bAdd": true,
+  "f8E3bBox": true,
+  "f8NoDigSig": true,
+  "f8NoRefusal": true,
+  "f8Offline": true,
+  "f8E3bKeep": true,
+  "f8E4Fill": true,
+  "f8NoUpload": true,
+  "f8NonGet": 0,
+  "f8External": 0,
+  "f8E4Undo": true,
+  "f8Corpus": true,
+  "f8CorpusMulti": 64,
+  "f8CorpusEditable": 63,
+  "f8CorpusPictures": 28,
+  "f8CorpusAdjustable": 14,
+  "f8CorpusLocked": 14,
+  "f8IrsXfa": 19,
+  "f8IrsLooked": 20,
+  "noUpload": true,
+  "f8Witnesses": true,
+  "f8MutantsAll": true,
+  "f8Acts": true
+ },
+ "liveEqMain": {
+  "files": {
+   "pdf/index.html": "18e6eb64/18e6eb64",
+   "pdf/add_text.js": "e9ee1388/e9ee1388",
+   "pdf/add_text_ui.js": "d6b67d7b/d6b67d7b",
+   "pdf/pictures.js": "1ddb6c58/1ddb6c58",
+   "pdf/pictures_ui.js": "30ec93b3/30ec93b3",
+   "pdf/pictures_add.js": "bde6ea77/bde6ea77",
+   "pdf/forms.js": "bd2c39d3/bd2c39d3",
+   "pdf/forms_ui.js": "2ef29bd7/2ef29bd7",
+   "pdf/edit_layer.js": "32f44e3b/32f44e3b",
+   "pdf/pdf_write.js": "c19ae581/c19ae581",
+   "pdf/pdf_history.js": "899ade09/899ade09",
+   "pdf/pdf_open.js": "0ed3113d/0ed3113d",
+   "pdf/sw.js": "1e79884e/1e79884e"
+  },
+  "differ": [],
+  "minifiedMarkers": {
+   "erp": "not used by this film"
+  },
+  "at": "2026-12-02T08:29:22.974Z",
+  "overlayHash": "none"
+ },
+ "ink": [
+  {
+   "still": "g1_before",
+   "page": 2,
+   "drawn": true,
+   "ink": 0.0053,
+   "ref": 0.0053,
+   "pngInk": 0.01858,
+   "pngRef": 0.01858,
+   "ok": true,
+   "waitedMs": 854
+  },
+  {
+   "still": "g1_after",
+   "page": 2,
+   "drawn": true,
+   "ink": 0.00531,
+   "ref": 0.0053,
+   "pngInk": 0.01905,
+   "pngRef": 0.01905,
+   "ok": true,
+   "waitedMs": 582
+  },
+  {
+   "still": "g2_added",
+   "page": 2,
+   "drawn": true,
+   "ink": 0.00545,
+   "ref": 0.0053,
+   "pngInk": 0.01774,
+   "pngRef": 0.01774,
+   "ok": true,
+   "waitedMs": 573
+  },
+  {
+   "still": "g3_undone",
+   "page": 2,
+   "drawn": true,
+   "ink": 0.00531,
+   "ref": 0.0053,
+   "pngInk": 0.02012,
+   "pngRef": 0.02012,
+   "ok": true,
+   "waitedMs": 581
+  },
+  {
+   "still": "g4_selected",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00389,
+   "ref": 0.00389,
+   "pngInk": 0.01111,
+   "pngRef": 0.01111,
+   "ok": true,
+   "waitedMs": 863
+  },
+  {
+   "still": "g4_moved",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00399,
+   "ref": 0.00389,
+   "pngInk": 0.01198,
+   "pngRef": 0.01198,
+   "ok": true,
+   "waitedMs": 594
+  },
+  {
+   "still": "g5_added",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00434,
+   "ref": 0.00434,
+   "pngInk": 0.01043,
+   "pngRef": 0.01043,
+   "ok": true,
+   "waitedMs": 860
+  },
+  {
+   "still": "g5_kept",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00434,
+   "ref": 0.00434,
+   "pngInk": 0.01243,
+   "pngRef": 0.01243,
+   "ok": true,
+   "waitedMs": 590
+  },
+  {
+   "still": "g6_empty",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00498,
+   "ref": 0.00498,
+   "pngInk": 0.01457,
+   "pngRef": 0.01457,
+   "ok": true,
+   "waitedMs": 852
+  },
+  {
+   "still": "g6_filled",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.0052,
+   "ref": 0.00498,
+   "pngInk": 0.01515,
+   "pngRef": 0.01515,
+   "ok": true,
+   "waitedMs": 578
+  }
+ ],
+ "banner": [],
+ "top": [
+  {
+   "still": "g1_before",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g1_before",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g1_before",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g1_after",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g1_after",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g1_after",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g2",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g2",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g2",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":42,\"moved\":-4},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g2_added",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g2_added",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g2_added",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g3_undone",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g3_undone",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g3_undone",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g4_start",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g4_start",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g4_start",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":11,\"moved\":22}}"
+  },
+  {
+   "still": "g4_selected",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g4_selected",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g4_selected",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g4_moved",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g4_moved",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g4_moved",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g5_added",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g5_added",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g5_added",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g5_saybox",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g5_saybox",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g5_saybox",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g5_kept",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g5_kept",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g5_kept",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g6_empty",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g6_empty",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g6_empty",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g6_ret",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g6_ret",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g6_ret",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":51,\"moved\":-22},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g6_filled",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g6_filled",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g6_filled",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  }
+ ],
+ "topControl": [
+  {
+   "kind": "canvas",
+   "what": "a crop whose top edge runs through the middle of the Payables row",
+   "y": 122,
+   "cutThrough": 1,
+   "above": 28,
+   "below": 27
+  }
+ ],
+ "f8": {
+  "files": {
+   "ledger": {
+    "file": "ledger.pdf",
+    "bytes": 33927,
+    "sha": "146ca0d3cf8c",
+    "what": "a 3-page ledger, one table and total per page",
+    "made": "MADE for this film (repo test fixtures + vendored pdf-lib, temp folder, never committed)"
+   },
+   "order": {
+    "file": "order_form.pdf",
+    "bytes": 1644,
+    "sha": "0df0d837ede3",
+    "what": "a one-page order form with a picture, a pale band and a signature line",
+    "made": "MADE for this film (repo test fixtures + vendored pdf-lib, temp folder, never committed)"
+   },
+   "sig": {
+    "file": "signature.png",
+    "bytes": 532,
+    "sha": "ddb6aca1e795",
+    "what": "a PNG of a made scribble on near-white paper",
+    "made": "MADE for this film (repo test fixtures + vendored pdf-lib, temp folder, never committed)"
+   },
+   "form": {
+    "file": "visitor_form.pdf",
+    "bytes": 7486,
+    "sha": "026851ecf02e",
+    "what": "a one-page fillable form: text, check box, choice",
+    "made": "MADE for this film (repo test fixtures + vendored pdf-lib, temp folder, never committed)"
+   }
+  },
+  "beats": {
+   "g1": {
+    "open": "§PDFED-OPEN ok=true file=\"ledger.pdf\" bytes=33927 pages=3 chars=457 outline=0 ms=228",
+    "fileState": {
+     "layer": 1,
+     "current": 1,
+     "undo": 0,
+     "redo": 0,
+     "entries": 0,
+     "ep": "1"
+    },
+    "at2": {
+     "layer": 2,
+     "current": 2,
+     "undo": 0,
+     "redo": 0,
+     "entries": 0,
+     "ep": "2"
+    },
+    "c4Before": "2,430.40",
+    "c8Before": "12,122.58",
+    "shaOpen": "146ca0d3cf8c",
+    "ptr": {
+     "x": 1241.8,
+     "y": 121.8
+    },
+    "editLog": "§EDSHEET-EDIT id=cC4 cell=C4 kind=cell ok=true old=\"2,430.40\" new=\"2,530.40\" font=LiberationSans sub=none verdict=ADDS_UP entries=2 bytes=33919 edits=1",
+    "followLog": "§EDSHEET-FOLLOW cell=C4 followed=[C8] ops=2 ok=true",
+    "layerLog": "§EDSHEET-LAYER page=2 runs=20 writableRuns=20 lockedRuns=0 cells=20 cellTargets=20 runTargets=0 locked=0 images=0 reasons={} file=writable forms=0 table=ADDS_UP redBoxes=0 ms=21 heapMB=57",
+    "c4After": "2,530.40",
+    "c8After": "12,222.58",
+    "marks": [
+     {
+      "cell": "C8",
+      "ok": true
+     }
+    ],
+    "shaEdited": "ae7595b1cd5a",
+    "after": {
+     "layer": 2,
+     "current": 2,
+     "undo": 1,
+     "redo": 0,
+     "entries": 2,
+     "ep": "2"
+    },
+    "download": "ok",
+    "page": [
+     {
+      "page": 1,
+      "same": true,
+      "has": false,
+      "hasTotal": false,
+      "hadOld": false
+     },
+     {
+      "page": 2,
+      "same": false,
+      "has": true,
+      "hasTotal": true,
+      "hadOld": false
+     },
+     {
+      "page": 3,
+      "same": true,
+      "has": false,
+      "hasTotal": false,
+      "hadOld": false
+     }
+    ]
+   },
+   "g2": {
+    "shaBefore": "ae7595b1cd5a",
+    "undoBefore": 1,
+    "mode": "§ADDTEXT-MODE on=true overlays=3",
+    "word": "PAID",
+    "wordBox": {
+     "x0": 578,
+     "y0": 310,
+     "x1": 711.1,
+     "y1": 338.6
+    },
+    "ptr": {
+     "x": 578.8,
+     "y": 310
+    },
+    "addLog": "§ADDTEXT-PAGE ok=true page=2 cell=_door_add p2!A1 text=\"PAID\" at=139.55 247.54 Helvetica 12 #000000 bytes=34244 verdict=ADDS_UP entries=3 undo=2",
+    "uiLog": "§ADDTEXT-UI page=2 click=139.55,237.94 baseline=247.54 font=Helvetica size=12 color=#000000 chars=4",
+    "say": "Added \"PAID\" on page 2 in Helvetica 12 pt. Page 2 adds up: 1 totals agree with their rows. Ctrl+Z undoes it.",
+    "shaAdded": "8f18e94cc3b4",
+    "undoAdded": 2,
+    "download": "ok",
+    "page": [
+     {
+      "page": 1,
+      "has": false
+     },
+     {
+      "page": 2,
+      "has": true
+     },
+     {
+      "page": 3,
+      "has": false
+     }
+    ]
+   },
+   "g3": {
+    "undoLog": "§EDSHEET-UNDO cell=A1 text=\"{\"A1\":\"\",\"B1\":\"\"}\" bytes=33919 undo=1 redo=1 entries=4 verdict=ADDS_UP",
+    "shaAfter": "ae7595b1cd5a",
+    "after": {
+     "layer": 2,
+     "current": 2,
+     "undo": 1,
+     "redo": 1,
+     "entries": 4,
+     "ep": "2"
+    },
+    "cellAfter": "2,530.40",
+    "stat": "The text added on page 2 is taken back (undo). Page 2 adds up: 1 totals agree with their rows."
+   },
+   "g4": {
+    "layer": "§PIC-LAYER page=1 pictures=1 adjustable=1 locked={} inline=0 forms=0 pdfjsBoxes=1",
+    "selLog": "§PIC-SELECT page=1 pic=7 box=100,146,228,242 crop=none lock=none",
+    "panel": "Page 1, picture 7: at 100, 146 pt, 128 x 96 pt. | Turn leftTurn rightFlip acrossFlip up-downCropReplace…DeleteDone | Drag the picture to move it; drag a corner to resize it (Shift: free, no proportions). Arrow keys nudge 1 pt (Shift: 10). | Nothing is uploaded: a picture you choose is read on this device.",
+    "moveLog": "§PIC-EDIT page=1 pic=7 op=move ok=true before=100,146,228,242 after=242.8,163.31,370.8,259.31 crop=none image=7 cell=A7 entries=1 bytes=1632 edits=1",
+    "moveStat": "The picture moved by 142.8 pt across and 17.31 pt down. Ctrl+Z undoes it."
+   },
+   "g5": {
+    "ptr": {
+     "x": 119.5,
+     "y": 186.9
+    },
+    "addLog": "§PIC-ADD kind=signature name=\"signature.png\" page=1 px=120x48 rect=252.5,482,342.5,518 cutoff=200 saved=false",
+    "editLog": "§PIC-EDIT page=1 pic=- op=insert ok=true before=none after=252.5,482,342.5,518 crop=none image=8 cell=A8 entries=1 bytes=2594 edits=1",
+    "stat": "The picture was added (signature.png), white made see-through at cut-off 200. Drag it to place it, drag a corner to resize it, or use the arrow keys. Ctrl+Z undoes it.",
+    "panelNotes": {
+     "rule": "See-through rule for a signature or stamp: a pixel at least as bright as the cut-off becomes see-through, one at least 32 darker stays solid, between the two it fades; the colours are never changed.",
+     "local": "Nothing is uploaded: a picture is read on this device. A kept signature stays in this browser on this device only."
+    },
+    "pageScroll": 797,
+    "panelFull": "Picture | Page 1, picture 8: at 252.5, 482 pt, 90 x 36 pt.Turn leftTurn rightFlip acrossFlip up-downCropReplace…DeleteDoneDrag the picture to move it; drag a corner to resize it (Shift: free, no proportions). Arrow keys nudge 1 pt (Shift: 10).Nothing is uploaded: a picture you choose is read on this device.  | Add a picture | Add picture…Add signature or stamp…See-through cut-off (50 to 255) Keep my signature on this deviceUse my saved signatureForget my saved signatureNo signature is kept on this device.See-through rule for a signature or stamp: a pixel at least as bright as the cut-off becomes see-through, one at least 32 darker stays solid, between the two it fades; the colours are never changed.Nothing is uploaded: a picture is read on this device. A kept signature stays in this browser on this device only.",
+    "panelHasDigitalSignature": false,
+    "asideHasDigitalSignature": false,
+    "req1": [
+     "#pa-sig",
+     "#pa-th",
+     "#pa-keep"
+    ],
+    "keepLog": "§PIC-KEEP ok=true key=pdfpage.signature.v1 bytes=532 cutoff=200",
+    "keepSay": "A signature is kept on this device (signature.png, cut-off 200). Nothing is uploaded.",
+    "req2": [
+     "#pa-keep",
+     "#pa-use",
+     "#pa-forget",
+     "#pa-say"
+    ]
+   },
+   "g6": {
+    "say": "3 form fields (1 text, 1 checkbox, 1 radio). Type in a field on the page and press Enter; Ctrl+Z undoes it.",
+    "listLog": "§FORM_LIST ok=true fields=3 kinds={\"text\":1,\"checkbox\":1,\"radio\":1} locked={}",
+    "layerLog": "§FORM-LAYER page=1 controls=4 locked=0 skipped=0 fields=3 file=ok ms=2",
+    "shaOpen": "026851ecf02e",
+    "nameLog": "§FORM-FILL-PAGE field=\"name\" kind=text ok=true page=1 before=\"\" after=\"Ada\" entries=1 bytes=7928 edits=1",
+    "agreeLog": "§FORM-FILL-PAGE field=\"agree\" kind=checkbox ok=true page=1 before=\"false\" after=\"true\" entries=2 bytes=7938 edits=2",
+    "visitLog": "§FORM-FILL-PAGE field=\"visit\" kind=radio ok=true page=1 before=\"\" after=\"1\" entries=3 bytes=7923 edits=3",
+    "stat": "\"visit\" is now \"1\". Ctrl+Z undoes it.",
+    "shaFilled": "c7d8c6a708e5",
+    "undoSteps": 3,
+    "download": "ok",
+    "filledText": "Visitor registration Name Ada I agree to the house rules Visit short long Made for a film. Every name in it is invented.",
+    "hasName": true,
+    "shaUndone": "026851ecf02e"
+   }
+  },
+  "onscreen": [
+   {
+    "still": "g1_before",
+    "nodes": 26,
+    "chars": 579,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "g1_after",
+    "nodes": 26,
+    "chars": 658,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "g2_added",
+    "nodes": 33,
+    "chars": 517,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "g3_undone",
+    "nodes": 26,
+    "chars": 654,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "g4_selected",
+    "nodes": 31,
+    "chars": 440,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "g4_moved",
+    "nodes": 31,
+    "chars": 496,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "g5_added",
+    "nodes": 28,
+    "chars": 725,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "g5_kept",
+    "nodes": 27,
+    "chars": 621,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "g6_empty",
+    "nodes": 25,
+    "chars": 605,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "g6_filled",
+    "nodes": 25,
+    "chars": 645,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   }
+  ],
+  "probe": {
+   "g5_added": {
+    "ok": true,
+    "fails": [],
+    "box": {
+     "x0": 780.8,
+     "y0": 151.2,
+     "x1": 959.2,
+     "y1": 229.8
+    },
+    "parts": {
+     "#pa-sig": {
+      "x0": 8,
+      "y0": 85.8,
+      "x1": 196.3,
+      "y1": 119.8
+     },
+     "#pa-th": {
+      "x0": 8,
+      "y0": 139.3,
+      "x1": 72,
+      "y1": 160.3
+     },
+     "#pa-keep": {
+      "x0": 8,
+      "y0": 160.3,
+      "x1": 231,
+      "y1": 213.5
+     },
+     "bottomCut": 0
+    },
+    "margin": {
+     "y": 20,
+     "x": 8
+    }
+   },
+   "g5_kept": {
+    "ok": true,
+    "fails": [],
+    "box": {
+     "x0": 780.8,
+     "y0": 151.2,
+     "x1": 959.2,
+     "y1": 229.8
+    },
+    "parts": {
+     "#pa-keep": {
+      "x0": 8,
+      "y0": 132.3,
+      "x1": 231,
+      "y1": 185.5
+     },
+     "#pa-use": {
+      "x0": 8,
+      "y0": 185.5,
+      "x1": 186.7,
+      "y1": 219.5
+     },
+     "#pa-forget": {
+      "x0": 8,
+      "y0": 219.5,
+      "x1": 204.8,
+      "y1": 253.5
+     },
+     "#pa-say": {
+      "x0": 8,
+      "y0": 253.5,
+      "x1": 231,
+      "y1": 312.3
+     },
+     "bottomCut": 1
+    },
+    "margin": {
+     "y": 20,
+     "x": 8
+    }
+   }
+  },
+  "sigpix": {},
+  "acts": {
+   "g1": [
+    {
+     "state": "a_g1_dbl_to_001",
+     "frames": 6,
+     "key": null,
+     "tag": "g1_dbl_to",
+     "info": {},
+     "act": "g1_dbl",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g1_dbl_click_002",
+     "frames": 5,
+     "key": "c",
+     "tag": "g1_dbl_click",
+     "info": {},
+     "act": "g1_dbl",
+     "kind": "click",
+     "pointerPixels": 1761
+    },
+    {
+     "state": "a_g1_dbl_click2_003",
+     "frames": 5,
+     "key": "c",
+     "tag": "g1_dbl_click2",
+     "info": {},
+     "act": "g1_dbl",
+     "kind": "click",
+     "pointerPixels": 1761
+    },
+    {
+     "state": "a_g1_type_key_004",
+     "frames": 4,
+     "key": "k",
+     "tag": "g1_type_key",
+     "info": {},
+     "act": "g1_type",
+     "kind": "key",
+     "ch": "2",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g1_type_key_005",
+     "frames": 4,
+     "key": "k",
+     "tag": "g1_type_key",
+     "info": {},
+     "act": "g1_type",
+     "kind": "key",
+     "ch": ",",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g1_type_key_006",
+     "frames": 4,
+     "key": "k",
+     "tag": "g1_type_key",
+     "info": {},
+     "act": "g1_type",
+     "kind": "key",
+     "ch": "5",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g1_type_key_007",
+     "frames": 4,
+     "key": "k",
+     "tag": "g1_type_key",
+     "info": {},
+     "act": "g1_type",
+     "kind": "key",
+     "ch": "3",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g1_type_key_008",
+     "frames": 4,
+     "key": "k",
+     "tag": "g1_type_key",
+     "info": {},
+     "act": "g1_type",
+     "kind": "key",
+     "ch": "0",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g1_type_key_009",
+     "frames": 4,
+     "key": "k",
+     "tag": "g1_type_key",
+     "info": {},
+     "act": "g1_type",
+     "kind": "key",
+     "ch": ".",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g1_type_key_010",
+     "frames": 4,
+     "key": "k",
+     "tag": "g1_type_key",
+     "info": {},
+     "act": "g1_type",
+     "kind": "key",
+     "ch": "4",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g1_type_key_011",
+     "frames": 4,
+     "key": "k",
+     "tag": "g1_type_key",
+     "info": {},
+     "act": "g1_type",
+     "kind": "key",
+     "ch": "0",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g1_ret_012",
+     "frames": 8,
+     "key": "r",
+     "tag": "g1_ret",
+     "info": {},
+     "act": "g1",
+     "kind": "return",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g1_c4_013",
+     "frames": 24,
+     "key": null,
+     "tag": "g1_c4",
+     "info": {
+      "cap": {
+       "x0": 1202.2,
+       "y0": 78.4,
+       "x1": 1436.1,
+       "y1": 104.4
+      }
+     },
+     "act": "g1_c4",
+     "kind": "hl",
+     "box": {
+      "x0": 1202.2,
+      "y0": 110.4,
+      "x1": 1281.3,
+      "y1": 133.1
+     },
+     "caption": "Payables: 2,430.40 -> 2,530.40",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g1_c8_014",
+     "frames": 24,
+     "key": null,
+     "tag": "g1_c8",
+     "info": {
+      "cap": {
+       "x0": 1190.9,
+       "y0": 226.3,
+       "x1": 1412.6,
+       "y1": 252.3
+      }
+     },
+     "act": "g1_c8",
+     "kind": "hl",
+     "box": {
+      "x0": 1190.9,
+      "y0": 258.3,
+      "x1": 1281.3,
+      "y1": 281
+     },
+     "caption": "Total: 12,122.58 -> 12,222.58",
+     "pointerPixels": 652
+    }
+   ],
+   "g2": [
+    {
+     "state": "a_g2_btn_to_015",
+     "frames": 6,
+     "key": null,
+     "tag": "g2_btn_to",
+     "info": {},
+     "act": "g2_btn",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g2_btn_click_016",
+     "frames": 5,
+     "key": "c",
+     "tag": "g2_btn_click",
+     "info": {},
+     "act": "g2_btn",
+     "kind": "click",
+     "pointerPixels": 1713
+    },
+    {
+     "state": "a_g2_pg_to_017",
+     "frames": 6,
+     "key": null,
+     "tag": "g2_pg_to",
+     "info": {},
+     "act": "g2_pg",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g2_pg_click_018",
+     "frames": 5,
+     "key": "c",
+     "tag": "g2_pg_click",
+     "info": {},
+     "act": "g2_pg",
+     "kind": "click",
+     "pointerPixels": 1711
+    },
+    {
+     "state": "a_g2_type_key_019",
+     "frames": 4,
+     "key": "k",
+     "tag": "g2_type_key",
+     "info": {},
+     "act": "g2_type",
+     "kind": "key",
+     "ch": "P",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g2_type_key_020",
+     "frames": 4,
+     "key": "k",
+     "tag": "g2_type_key",
+     "info": {},
+     "act": "g2_type",
+     "kind": "key",
+     "ch": "A",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g2_type_key_021",
+     "frames": 4,
+     "key": "k",
+     "tag": "g2_type_key",
+     "info": {},
+     "act": "g2_type",
+     "kind": "key",
+     "ch": "I",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g2_type_key_022",
+     "frames": 4,
+     "key": "k",
+     "tag": "g2_type_key",
+     "info": {},
+     "act": "g2_type",
+     "kind": "key",
+     "ch": "D",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g2_ret_023",
+     "frames": 8,
+     "key": "r",
+     "tag": "g2_ret",
+     "info": {},
+     "act": "g2",
+     "kind": "return",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g2_word_024",
+     "frames": 24,
+     "key": null,
+     "tag": "g2_word",
+     "info": {
+      "cap": {
+       "x0": 578,
+       "y0": 278,
+       "x1": 728.6,
+       "y1": 304
+      }
+     },
+     "act": "g2_word",
+     "kind": "hl",
+     "box": {
+      "x0": 578,
+      "y0": 310,
+      "x1": 711.1,
+      "y1": 338.6
+     },
+     "caption": "word added: PAID",
+     "pointerPixels": 652
+    }
+   ],
+   "g3": [
+    {
+     "state": "a_g3_ctrl_025",
+     "frames": 4,
+     "key": "k",
+     "tag": "g3_ctrl",
+     "info": {},
+     "act": "g3_ctrl",
+     "kind": "key",
+     "ch": "Control"
+    },
+    {
+     "state": "a_g3_z_026",
+     "frames": 4,
+     "key": "k",
+     "tag": "g3_z",
+     "info": {},
+     "act": "g3_z",
+     "kind": "key",
+     "ch": "Z"
+    },
+    {
+     "state": "a_g3_gone_027",
+     "frames": 24,
+     "key": null,
+     "tag": "g3_gone",
+     "info": {
+      "cap": {
+       "x0": 578,
+       "y0": 278,
+       "x1": 773.5,
+       "y1": 304
+      }
+     },
+     "act": "g3_gone",
+     "kind": "hl",
+     "box": {
+      "x0": 578,
+      "y0": 310,
+      "x1": 711.1,
+      "y1": 338.6
+     },
+     "caption": "Ctrl+Z: the word is gone"
+    }
+   ],
+   "g4_sel": [
+    {
+     "state": "a_g4_sel_to_028",
+     "frames": 6,
+     "key": null,
+     "tag": "g4_sel_to",
+     "info": {},
+     "act": "g4_sel",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g4_sel_click_029",
+     "frames": 5,
+     "key": "c",
+     "tag": "g4_sel_click",
+     "info": {},
+     "act": "g4_sel",
+     "kind": "click",
+     "pointerPixels": 1758
+    },
+    {
+     "state": "a_g4_selbox_030",
+     "frames": 24,
+     "key": null,
+     "tag": "g4_selbox",
+     "info": {
+      "cap": {
+       "x0": 504.9,
+       "y0": 86,
+       "x1": 642.7,
+       "y1": 112
+      }
+     },
+     "act": "g4_selbox",
+     "kind": "hl",
+     "box": {
+      "x0": 504.9,
+      "y0": 118,
+      "x1": 741.5,
+      "y1": 295.5
+     },
+     "caption": "picture selected",
+     "pointerPixels": 652
+    }
+   ],
+   "g4_drag": [
+    {
+     "state": "a_g4_drag_to_031",
+     "frames": 6,
+     "key": null,
+     "tag": "g4_drag_to",
+     "info": {},
+     "act": "g4_drag",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g4_drag_press_032",
+     "frames": 4,
+     "key": "p",
+     "tag": "g4_drag_press",
+     "info": {},
+     "act": "g4_drag",
+     "kind": "press",
+     "pointerPixels": 1758
+    },
+    {
+     "state": "a_g4_drag_drag_033",
+     "frames": 3,
+     "key": null,
+     "tag": "g4_drag_drag",
+     "info": {},
+     "act": "g4_drag",
+     "kind": "drag",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g4_drag_drag_034",
+     "frames": 3,
+     "key": null,
+     "tag": "g4_drag_drag",
+     "info": {},
+     "act": "g4_drag",
+     "kind": "drag",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g4_drag_drag_035",
+     "frames": 3,
+     "key": null,
+     "tag": "g4_drag_drag",
+     "info": {},
+     "act": "g4_drag",
+     "kind": "drag",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g4_drag_drag_036",
+     "frames": 3,
+     "key": null,
+     "tag": "g4_drag_drag",
+     "info": {},
+     "act": "g4_drag",
+     "kind": "drag",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g4_drag_drag_037",
+     "frames": 3,
+     "key": null,
+     "tag": "g4_drag_drag",
+     "info": {},
+     "act": "g4_drag",
+     "kind": "drag",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g4_drag_drag_038",
+     "frames": 3,
+     "key": null,
+     "tag": "g4_drag_drag",
+     "info": {},
+     "act": "g4_drag",
+     "kind": "drag",
+     "pointerPixels": 651
+    },
+    {
+     "state": "a_g4_drag_drag_039",
+     "frames": 3,
+     "key": null,
+     "tag": "g4_drag_drag",
+     "info": {},
+     "act": "g4_drag",
+     "kind": "drag",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g4_drag_drag_040",
+     "frames": 3,
+     "key": null,
+     "tag": "g4_drag_drag",
+     "info": {},
+     "act": "g4_drag",
+     "kind": "drag",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g4_drag_release_041",
+     "frames": 4,
+     "key": "u",
+     "tag": "g4_drag_release",
+     "info": {},
+     "act": "g4_drag",
+     "kind": "release",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g4_movedbox_042",
+     "frames": 24,
+     "key": null,
+     "tag": "g4_movedbox",
+     "info": {
+      "cap": {
+       "x0": 768.9,
+       "y0": 118,
+       "x1": 894.9,
+       "y1": 144
+      }
+     },
+     "act": "g4_movedbox",
+     "kind": "hl",
+     "box": {
+      "x0": 768.9,
+      "y0": 150,
+      "x1": 1005.5,
+      "y1": 327.5
+     },
+     "caption": "picture moved",
+     "pointerPixels": 650
+    }
+   ],
+   "g5_add": [
+    {
+     "state": "a_g5_add_to_043",
+     "frames": 6,
+     "key": null,
+     "tag": "g5_add_to",
+     "info": {},
+     "act": "g5_add",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g5_add_click_044",
+     "frames": 5,
+     "key": "c",
+     "tag": "g5_add_click",
+     "info": {},
+     "act": "g5_add",
+     "kind": "click",
+     "pointerPixels": 1756
+    },
+    {
+     "state": "a_g5_picbox_045",
+     "frames": 24,
+     "key": null,
+     "tag": "g5_picbox",
+     "info": {
+      "cap": {
+       "x0": 786.8,
+       "y0": 125.2,
+       "x1": 984.7,
+       "y1": 151.2
+      }
+     },
+     "act": "g5_picbox",
+     "kind": "hl",
+     "box": {
+      "x0": 786.8,
+      "y0": 157.2,
+      "x1": 953.2,
+      "y1": 223.8
+     },
+     "caption": "signature picture added",
+     "pointerPixels": 652
+    }
+   ],
+   "g5_keep": [
+    {
+     "state": "a_g5_keep_to_046",
+     "frames": 6,
+     "key": null,
+     "tag": "g5_keep_to",
+     "info": {},
+     "act": "g5_keep",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g5_keep_click_047",
+     "frames": 5,
+     "key": "c",
+     "tag": "g5_keep_click",
+     "info": {},
+     "act": "g5_keep",
+     "kind": "click",
+     "pointerPixels": 1758
+    },
+    {
+     "state": "a_g5_saybox_048",
+     "frames": 24,
+     "key": null,
+     "tag": "g5_saybox",
+     "info": {
+      "cap": {
+       "x0": 8,
+       "y0": 221.5,
+       "x1": 243.2,
+       "y1": 247.5
+      }
+     },
+     "act": "g5_saybox",
+     "kind": "hl",
+     "box": {
+      "x0": 8,
+      "y0": 253.5,
+      "x1": 231,
+      "y1": 312.3
+     },
+     "caption": "signature kept on this device",
+     "pointerPixels": 652
+    }
+   ],
+   "g6": [
+    {
+     "state": "a_g6_name_to_049",
+     "frames": 6,
+     "key": null,
+     "tag": "g6_name_to",
+     "info": {},
+     "act": "g6_name",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g6_name_click_050",
+     "frames": 5,
+     "key": "c",
+     "tag": "g6_name_click",
+     "info": {},
+     "act": "g6_name",
+     "kind": "click",
+     "pointerPixels": 1708
+    },
+    {
+     "state": "a_g6_type_key_051",
+     "frames": 4,
+     "key": "k",
+     "tag": "g6_type_key",
+     "info": {},
+     "act": "g6_type",
+     "kind": "key",
+     "ch": "A",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g6_type_key_052",
+     "frames": 4,
+     "key": "k",
+     "tag": "g6_type_key",
+     "info": {},
+     "act": "g6_type",
+     "kind": "key",
+     "ch": "d",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g6_type_key_053",
+     "frames": 4,
+     "key": "k",
+     "tag": "g6_type_key",
+     "info": {},
+     "act": "g6_type",
+     "kind": "key",
+     "ch": "a",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g6_ret_054",
+     "frames": 8,
+     "key": "r",
+     "tag": "g6_ret",
+     "info": {},
+     "act": "g6",
+     "kind": "return",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g6_namebox_055",
+     "frames": 24,
+     "key": null,
+     "tag": "g6_namebox",
+     "info": {
+      "cap": {
+       "x0": 522.4,
+       "y0": 96,
+       "x1": 661.8,
+       "y1": 122
+      }
+     },
+     "act": "g6_namebox",
+     "kind": "hl",
+     "box": {
+      "x0": 522.4,
+      "y0": 128,
+      "x1": 894,
+      "y1": 170.5
+     },
+     "caption": "name filled: Ada",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g6_agree_to_056",
+     "frames": 6,
+     "key": null,
+     "tag": "g6_agree_to",
+     "info": {},
+     "act": "g6_agree",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g6_agree_click_057",
+     "frames": 5,
+     "key": "c",
+     "tag": "g6_agree_click",
+     "info": {},
+     "act": "g6_agree",
+     "kind": "click",
+     "pointerPixels": 1753
+    },
+    {
+     "state": "a_g6_agreebox_058",
+     "frames": 24,
+     "key": null,
+     "tag": "g6_agreebox",
+     "info": {
+      "cap": {
+       "x0": 430,
+       "y0": 181,
+       "x1": 525.5,
+       "y1": 207
+      }
+     },
+     "act": "g6_agreebox",
+     "kind": "hl",
+     "box": {
+      "x0": 430,
+      "y0": 213,
+      "x1": 461.4,
+      "y1": 244.5
+     },
+     "caption": "box ticked",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g6_visit_to_059",
+     "frames": 6,
+     "key": null,
+     "tag": "g6_visit_to",
+     "info": {},
+     "act": "g6_visit",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_g6_visit_click_060",
+     "frames": 5,
+     "key": "c",
+     "tag": "g6_visit_click",
+     "info": {},
+     "act": "g6_visit",
+     "kind": "click",
+     "pointerPixels": 1760
+    },
+    {
+     "state": "a_g6_visitbox_061",
+     "frames": 24,
+     "key": null,
+     "tag": "g6_visitbox",
+     "info": {
+      "cap": {
+       "x0": 707.3,
+       "y0": 255,
+       "x1": 813.9,
+       "y1": 281
+      }
+     },
+     "act": "g6_visitbox",
+     "kind": "hl",
+     "box": {
+      "x0": 707.3,
+      "y0": 287,
+      "x1": 735,
+      "y1": 314.7
+     },
+     "caption": "visit chosen",
+     "pointerPixels": 652
+    }
+   ]
+  },
+  "hl": [
+   {
+    "act": "g1_c4",
+    "still": "a_g1_c4_013",
+    "box": {
+     "x0": 1202.2,
+     "y0": 110.4,
+     "x1": 1281.3,
+     "y1": 133.1
+    },
+    "caption": "Payables: 2,430.40 -> 2,530.40",
+    "cap": {
+     "x0": 1202.2,
+     "y0": 78.4,
+     "x1": 1436.1,
+     "y1": 104.4
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 2151,
+     "ext": {
+      "x0": 2404,
+      "x1": 2562,
+      "y0": 220,
+      "y1": 266
+     },
+     "want": {
+      "x0": 2404.4,
+      "x1": 2562.6,
+      "y0": 220.8,
+      "y1": 266.2
+     },
+     "gap": {
+      "x0": 0.4,
+      "x1": 0.6,
+      "y0": 0.8,
+      "y1": 0.2
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "g1_c8",
+    "still": "a_g1_c8_014",
+    "box": {
+     "x0": 1190.9,
+     "y0": 258.3,
+     "x1": 1281.3,
+     "y1": 281
+    },
+    "caption": "Total: 12,122.58 -> 12,222.58",
+    "cap": {
+     "x0": 1190.9,
+     "y0": 226.3,
+     "x1": 1412.6,
+     "y1": 252.3
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 2568,
+     "ext": {
+      "x0": 2382,
+      "x1": 2562,
+      "y0": 516,
+      "y1": 562
+     },
+     "want": {
+      "x0": 2381.8,
+      "x1": 2562.6,
+      "y0": 516.6,
+      "y1": 562
+     },
+     "gap": {
+      "x0": 0.2,
+      "x1": 0.6,
+      "y0": 0.6,
+      "y1": 0
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "g2_word",
+    "still": "a_g2_word_024",
+    "box": {
+     "x0": 578,
+     "y0": 310,
+     "x1": 711.1,
+     "y1": 338.6
+    },
+    "caption": "word added: PAID",
+    "cap": {
+     "x0": 578,
+     "y0": 278,
+     "x1": 728.6,
+     "y1": 304
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 3416,
+     "ext": {
+      "x0": 1156,
+      "x1": 1422,
+      "y0": 620,
+      "y1": 678
+     },
+     "want": {
+      "x0": 1156,
+      "x1": 1422.2,
+      "y0": 620,
+      "y1": 677.2
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0.2,
+      "y0": 0,
+      "y1": 0.8
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "g3_gone",
+    "still": "a_g3_gone_027",
+    "box": {
+     "x0": 578,
+     "y0": 310,
+     "x1": 711.1,
+     "y1": 338.6
+    },
+    "caption": "Ctrl+Z: the word is gone",
+    "cap": {
+     "x0": 578,
+     "y0": 278,
+     "x1": 773.5,
+     "y1": 304
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 3744,
+     "ext": {
+      "x0": 1156,
+      "x1": 1422,
+      "y0": 620,
+      "y1": 678
+     },
+     "want": {
+      "x0": 1156,
+      "x1": 1422.2,
+      "y0": 620,
+      "y1": 677.2
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0.2,
+      "y0": 0,
+      "y1": 0.8
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "g4_selbox",
+    "still": "a_g4_selbox_030",
+    "box": {
+     "x0": 504.9,
+     "y0": 118,
+     "x1": 741.5,
+     "y1": 295.5
+    },
+    "caption": "picture selected",
+    "cap": {
+     "x0": 504.9,
+     "y0": 86,
+     "x1": 642.7,
+     "y1": 112
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 9792,
+     "ext": {
+      "x0": 1010,
+      "x1": 1482,
+      "y0": 236,
+      "y1": 592
+     },
+     "want": {
+      "x0": 1009.8,
+      "x1": 1483,
+      "y0": 236,
+      "y1": 591
+     },
+     "gap": {
+      "x0": 0.2,
+      "x1": 1,
+      "y0": 0,
+      "y1": 1
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "g4_movedbox",
+    "still": "a_g4_movedbox_042",
+    "box": {
+     "x0": 768.9,
+     "y0": 150,
+     "x1": 1005.5,
+     "y1": 327.5
+    },
+    "caption": "picture moved",
+    "cap": {
+     "x0": 768.9,
+     "y0": 118,
+     "x1": 894.9,
+     "y1": 144
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 9792,
+     "ext": {
+      "x0": 1538,
+      "x1": 2010,
+      "y0": 300,
+      "y1": 656
+     },
+     "want": {
+      "x0": 1537.8,
+      "x1": 2011,
+      "y0": 300,
+      "y1": 655
+     },
+     "gap": {
+      "x0": 0.2,
+      "x1": 1,
+      "y0": 0,
+      "y1": 1
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "g5_picbox",
+    "still": "a_g5_picbox_045",
+    "box": {
+     "x0": 786.8,
+     "y0": 157.2,
+     "x1": 953.2,
+     "y1": 223.8
+    },
+    "caption": "signature picture added",
+    "cap": {
+     "x0": 786.8,
+     "y0": 125.2,
+     "x1": 984.7,
+     "y1": 151.2
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 5448,
+     "ext": {
+      "x0": 1574,
+      "x1": 1906,
+      "y0": 314,
+      "y1": 448
+     },
+     "want": {
+      "x0": 1573.6,
+      "x1": 1906.4,
+      "y0": 314.4,
+      "y1": 447.6
+     },
+     "gap": {
+      "x0": 0.4,
+      "x1": 0.4,
+      "y0": 0.4,
+      "y1": 0.4
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "g5_saybox",
+    "still": "a_g5_saybox_048",
+    "box": {
+     "x0": 8,
+     "y0": 253.5,
+     "x1": 231,
+     "y1": 312.3
+    },
+    "caption": "signature kept on this device",
+    "cap": {
+     "x0": 8,
+     "y0": 221.5,
+     "x1": 243.2,
+     "y1": 247.5
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 6600,
+     "ext": {
+      "x0": 16,
+      "x1": 462,
+      "y0": 508,
+      "y1": 624
+     },
+     "want": {
+      "x0": 16,
+      "x1": 462,
+      "y0": 507,
+      "y1": 624.6
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0,
+      "y0": 1,
+      "y1": 0.6
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "g6_namebox",
+    "still": "a_g6_namebox_055",
+    "box": {
+     "x0": 522.4,
+     "y0": 128,
+     "x1": 894,
+     "y1": 170.5
+    },
+    "caption": "name filled: Ada",
+    "cap": {
+     "x0": 522.4,
+     "y0": 96,
+     "x1": 661.8,
+     "y1": 122
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 9645,
+     "ext": {
+      "x0": 1044,
+      "x1": 1788,
+      "y0": 256,
+      "y1": 342
+     },
+     "want": {
+      "x0": 1044.8,
+      "x1": 1788,
+      "y0": 256,
+      "y1": 341
+     },
+     "gap": {
+      "x0": 0.8,
+      "x1": 0,
+      "y0": 0,
+      "y1": 1
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "g6_agreebox",
+    "still": "a_g6_agreebox_058",
+    "box": {
+     "x0": 430,
+     "y0": 213,
+     "x1": 461.4,
+     "y1": 244.5
+    },
+    "caption": "box ticked",
+    "cap": {
+     "x0": 430,
+     "y0": 181,
+     "x1": 525.5,
+     "y1": 207
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 1154,
+     "ext": {
+      "x0": 860,
+      "x1": 922,
+      "y0": 426,
+      "y1": 490
+     },
+     "want": {
+      "x0": 860,
+      "x1": 922.8,
+      "y0": 426,
+      "y1": 489
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0.8,
+      "y0": 0,
+      "y1": 1
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "g6_visitbox",
+    "still": "a_g6_visitbox_061",
+    "box": {
+     "x0": 707.3,
+     "y0": 287,
+     "x1": 735,
+     "y1": 314.7
+    },
+    "caption": "visit chosen",
+    "cap": {
+     "x0": 707.3,
+     "y0": 255,
+     "x1": 813.9,
+     "y1": 281
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 1011,
+     "ext": {
+      "x0": 1414,
+      "x1": 1470,
+      "y0": 574,
+      "y1": 630
+     },
+     "want": {
+      "x0": 1414.6,
+      "x1": 1470,
+      "y0": 574,
+      "y1": 629.4
+     },
+     "gap": {
+      "x0": 0.6,
+      "x1": 0,
+      "y0": 0,
+      "y1": 0.6
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   }
+  ],
+  "actions": [
+   {
+    "id": "a_g1_dbl_to_001",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 1241.8,
+     "y": 121.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g1_dbl_click_002",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 1241.8,
+     "y": 121.8
+    },
+    "pointerPixels": 1761
+   },
+   {
+    "id": "a_g1_dbl_click2_003",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 1241.8,
+     "y": 121.8
+    },
+    "pointerPixels": 1761
+   },
+   {
+    "id": "a_g1_type_key_004",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 1241.8,
+     "y": 121.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g1_type_key_005",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 1241.8,
+     "y": 121.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g1_type_key_006",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 1241.8,
+     "y": 121.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g1_type_key_007",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 1241.8,
+     "y": 121.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g1_type_key_008",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 1241.8,
+     "y": 121.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g1_type_key_009",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 1241.8,
+     "y": 121.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g1_type_key_010",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 1241.8,
+     "y": 121.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g1_type_key_011",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 1241.8,
+     "y": 121.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g1_ret_012",
+    "kind": "return",
+    "key": "r",
+    "pointer": {
+     "x": 1241.8,
+     "y": 121.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g1_c4_013",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 1241.8,
+     "y": 121.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g1_c8_014",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 1241.8,
+     "y": 121.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g2_btn_to_015",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 46.5,
+     "y": 183.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g2_btn_click_016",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 46.5,
+     "y": 183.1
+    },
+    "pointerPixels": 1713
+   },
+   {
+    "id": "a_g2_pg_to_017",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 578.8,
+     "y": 310
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g2_pg_click_018",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 578.8,
+     "y": 310
+    },
+    "pointerPixels": 1711
+   },
+   {
+    "id": "a_g2_type_key_019",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 578.8,
+     "y": 310
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g2_type_key_020",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 578.8,
+     "y": 310
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g2_type_key_021",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 578.8,
+     "y": 310
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g2_type_key_022",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 578.8,
+     "y": 310
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g2_ret_023",
+    "kind": "return",
+    "key": "r",
+    "pointer": {
+     "x": 578.8,
+     "y": 310
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g2_word_024",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 578.8,
+     "y": 310
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g4_sel_to_028",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 623.2,
+     "y": 206.7
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g4_sel_click_029",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 623.2,
+     "y": 206.7
+    },
+    "pointerPixels": 1758
+   },
+   {
+    "id": "a_g4_selbox_030",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 623.2,
+     "y": 206.7
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g4_drag_to_031",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 623.2,
+     "y": 206.7
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g4_drag_press_032",
+    "kind": "press",
+    "key": "p",
+    "pointer": {
+     "x": 623.2,
+     "y": 206.7
+    },
+    "pointerPixels": 1758
+   },
+   {
+    "id": "a_g4_drag_drag_033",
+    "kind": "drag",
+    "key": null,
+    "pointer": {
+     "x": 656.2,
+     "y": 210.7
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g4_drag_drag_034",
+    "kind": "drag",
+    "key": null,
+    "pointer": {
+     "x": 689.2,
+     "y": 214.7
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g4_drag_drag_035",
+    "kind": "drag",
+    "key": null,
+    "pointer": {
+     "x": 722.2,
+     "y": 218.7
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g4_drag_drag_036",
+    "kind": "drag",
+    "key": null,
+    "pointer": {
+     "x": 755.2,
+     "y": 222.7
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g4_drag_drag_037",
+    "kind": "drag",
+    "key": null,
+    "pointer": {
+     "x": 788.2,
+     "y": 226.7
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g4_drag_drag_038",
+    "kind": "drag",
+    "key": null,
+    "pointer": {
+     "x": 821.2,
+     "y": 230.7
+    },
+    "pointerPixels": 651
+   },
+   {
+    "id": "a_g4_drag_drag_039",
+    "kind": "drag",
+    "key": null,
+    "pointer": {
+     "x": 854.2,
+     "y": 234.7
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g4_drag_drag_040",
+    "kind": "drag",
+    "key": null,
+    "pointer": {
+     "x": 887.2,
+     "y": 238.7
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g4_drag_release_041",
+    "kind": "release",
+    "key": "u",
+    "pointer": {
+     "x": 887.2,
+     "y": 238.7
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g4_movedbox_042",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 887.2,
+     "y": 238.7
+    },
+    "pointerPixels": 650
+   },
+   {
+    "id": "a_g5_add_to_043",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 102.2,
+     "y": 67.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g5_add_click_044",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 102.2,
+     "y": 67.8
+    },
+    "pointerPixels": 1756
+   },
+   {
+    "id": "a_g5_picbox_045",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 102.2,
+     "y": 102.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g5_keep_to_046",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 119.5,
+     "y": 186.9
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g5_keep_click_047",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 119.5,
+     "y": 186.9
+    },
+    "pointerPixels": 1758
+   },
+   {
+    "id": "a_g5_saybox_048",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 119.5,
+     "y": 166.9
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g6_name_to_049",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 708.2,
+     "y": 149.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g6_name_click_050",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 708.2,
+     "y": 149.2
+    },
+    "pointerPixels": 1708
+   },
+   {
+    "id": "a_g6_type_key_051",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 708.2,
+     "y": 149.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g6_type_key_052",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 708.2,
+     "y": 149.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g6_type_key_053",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 708.2,
+     "y": 149.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g6_ret_054",
+    "kind": "return",
+    "key": "r",
+    "pointer": {
+     "x": 708.2,
+     "y": 149.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g6_namebox_055",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 708.2,
+     "y": 149.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g6_agree_to_056",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 445.7,
+     "y": 228.7
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g6_agree_click_057",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 445.7,
+     "y": 228.7
+    },
+    "pointerPixels": 1753
+   },
+   {
+    "id": "a_g6_agreebox_058",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 445.7,
+     "y": 228.7
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g6_visit_to_059",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 721.2,
+     "y": 300.9
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_g6_visit_click_060",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 721.2,
+     "y": 300.9
+    },
+    "pointerPixels": 1760
+   },
+   {
+    "id": "a_g6_visitbox_061",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 721.2,
+     "y": 300.9
+    },
+    "pointerPixels": 652
+   }
+  ],
+  "drags": [
+   {
+    "act": "g4_drag",
+    "steps": 8,
+    "from": {
+     "x": 623.2,
+     "y": 206.7
+    },
+    "to": {
+     "x": 887.2,
+     "y": 238.7
+    },
+    "film_frames": 38,
+    "film_seconds": 1.58
+   }
+  ],
+  "requests": {
+   "total": 38,
+   "nonGet": [],
+   "external": [],
+   "tabs": 0,
+   "tabList": [
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo"
+   ],
+   "errors": []
+  },
+  "witness": {
+   "epg": {
+    "line": "§EPG-VERDICT PASS judged=107 failed=0 mutants=8/8",
+    "judged": 107,
+    "failed": 0,
+    "mutantsKilled": 8,
+    "mutants": 8
+   },
+   "atx": {
+    "line": "§ATX-VERDICT PASS judged=162 failed=0 mutants=11/11",
+    "judged": 162,
+    "failed": 0,
+    "mutantsKilled": 11,
+    "mutants": 11
+   },
+   "pica": {
+    "line": "§PICA-VERDICT PASS judged=174 failed=0 mutants=14/14",
+    "judged": 174,
+    "failed": 0,
+    "mutantsKilled": 14,
+    "mutants": 14
+   },
+   "picb": {
+    "line": "§PICB-VERDICT PASS judged=69 failed=0 mutants=12/12",
+    "judged": 69,
+    "failed": 0,
+    "mutantsKilled": 12,
+    "mutants": 12
+   },
+   "ff": {
+    "line": "§FF-VERDICT PASS judged=106 failed=0 mutants=14/14",
+    "judged": 106,
+    "failed": 0,
+    "mutantsKilled": 14,
+    "mutants": 14
+   }
+  },
+  "corpus": {
+   "source": "prompts/PDF_EDITING_BASICS.md E1.6 / E3a.6 / E4.5 (the witnesses' own logged corpus lines)",
+   "multi": 64,
+   "newlyEditable": 63,
+   "pictures": 28,
+   "adjustable": 14,
+   "locked": 14,
+   "masked": 7,
+   "clipped": 4,
+   "usedTwice": 3,
+   "irsXfa": 19,
+   "irsLooked": 20
+  },
+  "offline": {
+   "line": "§PDFOFFLINE-VERDICT PASS judged=28",
+   "judged": 28,
+   "control": "§PDFOFFLINE-CONTROL status=ERR"
+  },
+  "sigbox": {
+   "g5_added": {
+    "live": {
+     "box": {
+      "x0": 780.8,
+      "y0": 151.2,
+      "x1": 959.2,
+      "y1": 229.8
+     },
+     "clip": {
+      "x0": 245,
+      "y0": 52,
+      "x1": 1500,
+      "y1": 419
+     },
+     "margin_css_px": 20,
+     "margin_x_css_px": 8,
+     "inside": true,
+     "parts": {
+      "#pa-sig": {
+       "x0": 8,
+       "y0": 85.8,
+       "x1": 196.3,
+       "y1": 119.8
+      },
+      "#pa-th": {
+       "x0": 8,
+       "y0": 139.3,
+       "x1": 72,
+       "y1": 160.3
+      },
+      "#pa-keep": {
+       "x0": 8,
+       "y0": 160.3,
+       "x1": 231,
+       "y1": 213.5
+      },
+      "bottomCut": 0
+     }
+    },
+    "pixels": {
+     "found": true,
+     "pixels": 4752,
+     "ext": {
+      "x0": 1562,
+      "x1": 1918,
+      "y0": 302,
+      "y1": 460
+     },
+     "want": {
+      "x0": 1561.6,
+      "x1": 1918.4,
+      "y0": 302.4,
+      "y1": 459.6
+     },
+     "gap": {
+      "x0": 0.4,
+      "x1": 0.4,
+      "y0": 0.4,
+      "y1": 0.4
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 530,
+      "y0": 144,
+      "x1": 2960,
+      "y1": 798
+     },
+     "margin_px": 40,
+     "ok": true
+    },
+    "control": {
+     "found": false,
+     "ok": false,
+     "why": "no pixel of the overlay blue in the window",
+     "win": [
+      1501,
+      902,
+      1979,
+      838
+     ]
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   "g5_kept": {
+    "live": {
+     "box": {
+      "x0": 780.8,
+      "y0": 151.2,
+      "x1": 959.2,
+      "y1": 229.8
+     },
+     "clip": {
+      "x0": 245,
+      "y0": 52,
+      "x1": 1500,
+      "y1": 419
+     },
+     "margin_css_px": 20,
+     "margin_x_css_px": 8,
+     "inside": true,
+     "parts": {
+      "#pa-keep": {
+       "x0": 8,
+       "y0": 132.3,
+       "x1": 231,
+       "y1": 185.5
+      },
+      "#pa-use": {
+       "x0": 8,
+       "y0": 185.5,
+       "x1": 186.7,
+       "y1": 219.5
+      },
+      "#pa-forget": {
+       "x0": 8,
+       "y0": 219.5,
+       "x1": 204.8,
+       "y1": 253.5
+      },
+      "#pa-say": {
+       "x0": 8,
+       "y0": 253.5,
+       "x1": 231,
+       "y1": 312.3
+      },
+      "bottomCut": 1
+     }
+    },
+    "pixels": {
+     "found": true,
+     "pixels": 4752,
+     "ext": {
+      "x0": 1562,
+      "x1": 1918,
+      "y0": 302,
+      "y1": 460
+     },
+     "want": {
+      "x0": 1561.6,
+      "x1": 1918.4,
+      "y0": 302.4,
+      "y1": 459.6
+     },
+     "gap": {
+      "x0": 0.4,
+      "x1": 0.4,
+      "y0": 0.4,
+      "y1": 0.4
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 530,
+      "y0": 144,
+      "x1": 2960,
+      "y1": 798
+     },
+     "margin_px": 40,
+     "ok": true
+    },
+    "control": {
+     "found": false,
+     "ok": false,
+     "why": "no pixel of the overlay blue in the window",
+     "win": [
+      1501,
+      902,
+      1979,
+      838
+     ]
+    },
+    "controlRejected": true,
+    "ok": true
+   }
+  },
+  "witnessMutantsAll": true,
+  "actSummary": {
+   "actions": [
+    "g1",
+    "g2",
+    "g3",
+    "g4_sel",
+    "g4_drag",
+    "g5_add",
+    "g5_keep",
+    "g6"
+   ],
+   "frames_with_pointer": 58,
+   "min_pointer_pixels": 650,
+   "typed_keys": 17,
+   "returns": 3,
+   "clicks": 10,
+   "presses": 1,
+   "releases": 1,
+   "highlights": 11,
+   "highlights_ok": 11,
+   "drags": [
+    {
+     "act": "g4_drag",
+     "steps": 8,
+     "from": {
+      "x": 623.2,
+      "y": 206.7
+     },
+     "to": {
+      "x": 887.2,
+      "y": 238.7
+     },
+     "film_frames": 38,
+     "film_seconds": 1.58
+    }
+   ],
+   "act_frames": 498
+  }
+ },
+ "pdfErrors": [],
+ "liveEqMainEnd": {
+  "files": {
+   "pdf/index.html": "18e6eb64/18e6eb64",
+   "pdf/add_text.js": "e9ee1388/e9ee1388",
+   "pdf/add_text_ui.js": "d6b67d7b/d6b67d7b",
+   "pdf/pictures.js": "1ddb6c58/1ddb6c58",
+   "pdf/pictures_ui.js": "30ec93b3/30ec93b3",
+   "pdf/pictures_add.js": "bde6ea77/bde6ea77",
+   "pdf/forms.js": "bd2c39d3/bd2c39d3",
+   "pdf/forms_ui.js": "2ef29bd7/2ef29bd7",
+   "pdf/edit_layer.js": "32f44e3b/32f44e3b",
+   "pdf/pdf_write.js": "c19ae581/c19ae581",
+   "pdf/pdf_history.js": "899ade09/899ade09",
+   "pdf/pdf_open.js": "0ed3113d/0ed3113d",
+   "pdf/sw.js": "1e79884e/1e79884e"
+  },
+  "differ": [],
+  "minifiedMarkers": {
+   "erp": "not used by this film"
+  },
+  "at": "2026-12-02T08:32:16.999Z",
+  "overlayHash": "none"
+ }
+}
