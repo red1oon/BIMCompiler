@@ -1,0 +1,16 @@
+§JOIN-WORLD founder ops=7 carrier_objects=3 chunk=16384
+   PASS §JOIN-J0 the invite is <space>.<J> (87 characters) and parses back to the same space and J - length 87
+   PASS §JOIN-J1b before approval the invitee reads NOTHING from the main lane with what the invite gives (list empty, get null) - visible logical names under the space: 1 (its own request only)
+   PASS §JOIN-J1 the new device, given only the invite, joins and folds to the founder's ledger (order and verdicts equal) - ops 10/10 (founder had 7 before the approval), epochs received 1, SAS 041793
+   PASS §JOIN-J1c both sides compute the same short code from J and the kid - 041793
+   PASS §JOIN-J2 after approval J alone reads no main-lane object (positive control: the true lane key lists 5) - J lists 0 main-lane names
+§JOIN-MUTANT M1 lane key placed in the invite: the J2 measurement would list 3 main-lane names -> J2 FAILS as it must
+   PASS §JOIN-J3 whole carrier incl. the join lane: one object size, every name s/<space>/x/<64 hex> with no kid, the joiner's name / key / kid in no byte - 8 objects, sizes 16384, name leaks 0, canary hits 0
+   PASS §JOIN-J4a 20 bogus requests and 1 kid/key mismatch (named like the invited person) enrol nobody and add no op - approved 0, ops 10 -> 10
+   PASS §JOIN-J4b the short code is bound to the invite: the same kid under two invites shows two codes (20 fresh invites: 20 distinct) - 041793 vs 364306
+   PASS §JOIN-J4c the approved invite is consumed (only the spam invite stays open) - open invites 1
+§JOIN-MUTANT M2 J not consumed after approval: open invites after approval = 1 -> J4c FAILS as it must (it expects 0 for the approved one)
+   PASS §JOIN-J5 rotation: a member with [new, old] reads both; a removed member with [old] reads the old and NOT the new (delivered data stays readable: stated limit) - member old/new true/true, removed old/new true/false, removed lists 1
+   PASS §JOIN-J5b a device with no key yet reads nothing and cannot write
+   PASS §JOIN-J6 a plain 64-hex invite (and its #join= link) parses as a classic space (J null); garbage parses to null
+§JOIN-VERDICT PASS judged=12 failed=0 mutants=2/2

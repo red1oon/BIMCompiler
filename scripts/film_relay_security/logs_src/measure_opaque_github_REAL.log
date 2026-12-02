@@ -1,0 +1,10 @@
+§GHM-HEADER chunk=16384 REAL GITHUB measure_opaque_github repo=red1oon/bim-teams-pipe gap_ms=3000 node=v18.19.1 at=2026-12-02T07:47:27.304Z
+§GHM plain chunk=n/a ops_hub/X/Y=19/17/16 history_ok=true wall_ms=71077 requests=152 writes=45 commits=10 puts=15 gets=35 lists=32 bytesPut=94340 bytesGet=230568 core_rate_used=165
+§GHM plain carrier: objects=8 distinct_sizes=4 (422,522,12288,40960) kid_in_tree_paths=8 kid_in_branch_names=3 branches=dev/2d53937027fe907c | dev/5101fe4bd6a6ad84 | dev/3f37243e0efd89ed
+§GHM plain cold_start: fresh device, empty store: ms=15483 requests=34 gets=8 bytesGet=67846 folds_equal=true
+§GHM opaque chunk=16384 ops_hub/X/Y=19/17/16 history_ok=true wall_ms=77945 requests=175 writes=47 commits=10 puts=17 gets=71 lists=32 bytesPut=278528 bytesGet=1130496 core_rate_used=198
+§GHM opaque carrier: objects=10 distinct_sizes=1 (16384) kid_in_tree_paths=0 kid_in_branch_names=0 branches=dev/aeb4e2f2948ee8a265156911... | dev/02d95b12f0a0e5be194f51ad... | dev/68295692e2e6aee1b89ac2e8...
+§GHM opaque cold_start: fresh device, empty store: ms=18994 requests=41 gets=20 bytesGet=327680 folds_equal=true
+§GHM cleanup deleted_only_own_branches={"204":7,"422":1} of 8
+§GHM-RATIO opaque/plain: requests x1.15 writes x1.04 bytesPut x2.95 bytesGet x4.90 wall x1.10 cold_requests x1.21 cold_ms x1.23
+§GHM-VERDICT MEASURED

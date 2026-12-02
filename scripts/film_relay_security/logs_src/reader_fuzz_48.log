@@ -1,0 +1,53 @@
+§SEC7-CASE control-clean-cii ok ms=2 read
+§SEC7-CASE entity-cp-0x110000 ok ms=2 read
+§SEC7-CASE entity-cp-99999999 ok ms=2 read
+§SEC7-CASE entity-cp-surrogate ok ms=1 read
+§SEC7-CASE entity-cp-zero ok ms=2 read
+§SEC7-CASE entity-in-attribute ok ms=2 read
+§SEC7-CASE xml-nest-1e3 ok ms=1 refused="nested deeper than 256 levels: not an e-invoice"
+§SEC7-CASE xml-nest-1e5 ok ms=1 refused="nested deeper than 256 levels: not an e-invoice"
+§SEC7-CASE json-nest-1e3 ok ms=1 refused="nested deeper than 256 levels: not an e-invoice"
+§SEC7-CASE json-nest-1e5 ok ms=37 refused="nested deeper than 256 levels: not an e-invoice"
+§SEC7-CASE getdoc-in-getdoc-10 ok ms=0 refused="the e-invoice inside this MyInvois answer could not be read (the e-invoice inside this MyInvois answer could not be read"
+§SEC7-CASE getdoc-in-getdoc-18 ok ms=24 refused="the e-invoice inside this MyInvois answer could not be read (the e-invoice inside this MyInvois answer could not be read"
+§SEC7-CASE getdoc-wrap-6 ok ms=0 refused="the e-invoice inside this MyInvois answer could not be read (the e-invoice inside this MyInvois answer could not be read"
+§SEC7-CASE siblings-5mb ok ms=652 read
+§SEC7-CASE unclosed-quote-many ok ms=79 read
+§SEC7-CASE unclosed-comment ok ms=1 read
+§SEC7-CASE unclosed-cdata ok ms=1 read
+§SEC7-CASE doctype-laughs ok ms=1 read
+§SEC7-CASE control-chars-in-id ok ms=1 read
+§SEC7-CASE script-in-name ok ms=2 read
+§SEC7-CASE empty ok ms=0 refused="not XML"
+§SEC7-CASE bom-only ok ms=0 refused="not XML"
+§SEC7-CASE lone-lt ok ms=1 refused="not XML"
+§SEC7-CASE json-array-root ok ms=1 refused="not XML"
+§SEC7-CASE json-null ok ms=1 refused="JSON that is neither a MyInvois document nor a MyInvois Get Document answer"
+§SEC7-CASE json-proto ok ms=1 read
+§SEC7-CASE truncated-at-5% ok ms=1 read
+§SEC7-CASE truncated-at-10% ok ms=2 read
+§SEC7-CASE truncated-at-15% ok ms=1 read
+§SEC7-CASE truncated-at-20% ok ms=1 read
+§SEC7-CASE truncated-at-25% ok ms=2 read
+§SEC7-CASE truncated-at-30% ok ms=1 read
+§SEC7-CASE truncated-at-35% ok ms=1 read
+§SEC7-CASE truncated-at-40% ok ms=1 read
+§SEC7-CASE truncated-at-45% ok ms=1 read
+§SEC7-CASE truncated-at-50% ok ms=1 read
+§SEC7-CASE truncated-at-55% ok ms=1 read
+§SEC7-CASE truncated-at-60% ok ms=1 read
+§SEC7-CASE truncated-at-65% ok ms=2 read
+§SEC7-CASE truncated-at-70% ok ms=1 read
+§SEC7-CASE truncated-at-75% ok ms=1 read
+§SEC7-CASE truncated-at-80% ok ms=2 read
+§SEC7-CASE truncated-at-85% ok ms=2 read
+§SEC7-CASE truncated-at-90% ok ms=1 read
+§SEC7-CASE truncated-at-95% ok ms=1 read
+§SEC7-CASE decode-label-unknown ok ms=3 read
+§SEC7-CASE decode-utf16-label-on-utf8 ok ms=1 refused="not XML"
+§SEC7-CASE decode-invalid-utf8 ok ms=1 refused="XML root <a> is neither a CII nor a UBL invoice"
+§SEC7-CONTROL clean sample parses=true
+§SEC7-MUTANT writes-before-validate caught=true (WROTE globals __lastDropped)
+§SEC7-MUTANT pre-fix reader fails 4 of 4 known defects (must be 4)
+§SEC7-COVERAGE sinks=83 exercised=1 uncovered=82 of 83: erp/ad_attachment.js erp/ad_callout.js erp/ad_data.js erp/ad_modelval.js erp/ad_parser.js erp/bim_orders_overlay.js erp/borrower.js erp/branch_admin.js erp/chat_lens.js erp/crud_core.js erp/crud_overlay.js erp/door_handover.js erp/einvoice/my/build_lhdn_portal_labels.mjs erp/eoda_core.js erp/erp_i18n.js erp/erp_kernel.js erp/erp_key_epochs.js erp/erp_period_close.js erp/erp_persist_ui.js erp/erp_picker.js erp/erp_replay.js erp/erp_seam.js erp/erp_shard.js erp/error_beacon.js erp/help_search.js erp/idempiere_agent/migrate_agent.js erp/idempiere_agent/open_reader.js erp/idmp_pills.js erp/kernel_ops.js erp/kitchen.js erp/ledger_core.js erp/ledger_file.js erp/mfg_mrp.js erp/mfg_snapshot.js erp/migrate/template_loader.mjs erp/model_layer.js erp/odoo_agent/agent.js erp/odoo_agent/erp_kernel.js erp/odoo_agent/export.js erp/odoo_agent/extract_model.js erp/odoo_descriptor.js erp/op_upcaster.js erp/overlay/ninja/ninja_template.js erp/overlay/ninja/ninja_template_xlsx.js erp/patches/build_fx_rate_patch.js erp/period_close_ui.js erp/pipo_packin.js erp/plugins/einvoice_my.mjs erp/plugins/friendly_ops.mjs erp/plugins/odoo_migrate_form.mjs erp/rest_core.js erp/sap_agent/agent.js erp/sap_agent/open_reader.js erp/sheet_addin/file_it.js erp/sheet_addin/history.js erp/sheet_addin/host_shim.js erp/sheet_door.js erp/sheet_history.js erp/team_sync.js erp/till.js erp/till_company.js erp/till_lan.js erp/till_rest.js erp/tip_fold.js erp/tools/build_help_pack.js erp/tools/gen_bc_contoso_fixture.js erp/tools/gen_hba_demo_plugin.js erp/tools/help_db.js erp/tools/help_records.js erp/tools/legacy_rules.js erp/tools/run_facts.js erp/tools/sign_bundle.js erp/tools/sign_updatelist.js erp/tools/trl_batch_2026-11-19_ctxhelp_f1.js erp/tools/trl_move_ctxhelp_2026-11-19.js erp/ws_agent.js erp/ws_json.js erp/ws_kernel.js erp/ws_server.js erp/xlsx.mini.min.js pdf/door_marks.js pdf/pdf_history.js
+§SEC7-VERDICT PASS judged=48 failed=0 uncovered=82 of 83

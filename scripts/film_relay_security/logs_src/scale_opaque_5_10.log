@@ -1,0 +1,16 @@
+§SCALEOPQ-HEADER n=5,10 chunk=16384 box_min=15 node=v18.19.1 at=2026-12-02T13:50:16.276Z
+§SCALEOPQ plain N=5 history_ok=true ms=1436 carrier_objects=17 carrier_bytes=195336 hub_ops=39
+§SCALEOPQ plain N=5 HUB    gets=11 lists=3 bytesGet=64050   | ST first gets=3 lists=3 bytesGet=13424   | ST last gets=3 lists=3 bytesGet=13424
+§SCALEOPQ plain N=5 COLD   gets=8 lists=7 bytesGet=96902   | STEADY (station, map kept) gets=3 lists=3 bytesGet=13424   | STEADY hub gets=6 lists=3 bytesGet=2824
+§SCALEOPQ opaque N=5 history_ok=true ms=1532 carrier_objects=21 carrier_bytes=344064 hub_ops=39
+§SCALEOPQ opaque N=5 HUB    gets=21 lists=3 bytesGet=344064   | ST first gets=12 lists=3 bytesGet=196608   | ST last gets=8 lists=3 bytesGet=131072
+§SCALEOPQ opaque N=5 COLD   gets=33 lists=7 bytesGet=540672 opened=21   | STEADY (station, map kept) gets=5 lists=3 bytesGet=81920   | STEADY hub gets=6 lists=3 bytesGet=98304
+§SCALEOPQ plain N=10 history_ok=true ms=2908 carrier_objects=32 carrier_bytes=373894 hub_ops=74
+§SCALEOPQ plain N=10 HUB    gets=21 lists=3 bytesGet=127705   | ST first gets=3 lists=3 bytesGet=13744   | ST last gets=3 lists=3 bytesGet=13744
+§SCALEOPQ plain N=10 COLD   gets=8 lists=7 bytesGet=150790   | STEADY (station, map kept) gets=3 lists=3 bytesGet=13744   | STEADY hub gets=11 lists=3 bytesGet=5254
+§SCALEOPQ opaque N=10 history_ok=true ms=2741 carrier_objects=39 carrier_bytes=638976 hub_ops=74
+§SCALEOPQ opaque N=10 HUB    gets=41 lists=3 bytesGet=671744   | ST first gets=22 lists=3 bytesGet=360448   | ST last gets=13 lists=3 bytesGet=212992
+§SCALEOPQ opaque N=10 COLD   gets=54 lists=7 bytesGet=884736 opened=39   | STEADY (station, map kept) gets=5 lists=3 bytesGet=81920   | STEADY hub gets=11 lists=3 bytesGet=180224
+§SCALEOPQ-FIT plain N=5->10 slope of gets (0=flat, 1=linear, 2=quadratic): HUB 0.93 | ST last 0.00 | COLD 0.00 | STEADY 0.00   bytesGet: ST last 0.03 COLD 0.64 STEADY 0.03
+§SCALEOPQ-FIT opaque N=5->10 slope of gets (0=flat, 1=linear, 2=quadratic): HUB 0.97 | ST last 0.70 | COLD 0.71 | STEADY 0.00   bytesGet: ST last 0.70 COLD 0.71 STEADY 0.00
+§SCALEOPQ-VERDICT MEASURED points_bad=0

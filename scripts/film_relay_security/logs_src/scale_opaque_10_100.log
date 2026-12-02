@@ -1,0 +1,16 @@
+§SCALEOPQ-HEADER n=10,100 chunk=16384 box_min=25 node=v18.19.1 at=2026-12-02T13:50:33.493Z
+§SCALEOPQ plain N=10 history_ok=true ms=3785 carrier_objects=32 carrier_bytes=373894 hub_ops=74
+§SCALEOPQ plain N=10 HUB    gets=21 lists=3 bytesGet=127705   | ST first gets=3 lists=3 bytesGet=13744   | ST last gets=3 lists=3 bytesGet=13744
+§SCALEOPQ plain N=10 COLD   gets=8 lists=7 bytesGet=150790   | STEADY (station, map kept) gets=3 lists=3 bytesGet=13744   | STEADY hub gets=11 lists=3 bytesGet=5254
+§SCALEOPQ opaque N=10 history_ok=true ms=3666 carrier_objects=39 carrier_bytes=638976 hub_ops=74
+§SCALEOPQ opaque N=10 HUB    gets=41 lists=3 bytesGet=671744   | ST first gets=22 lists=3 bytesGet=360448   | ST last gets=13 lists=3 bytesGet=212992
+§SCALEOPQ opaque N=10 COLD   gets=54 lists=7 bytesGet=884736 opened=39   | STEADY (station, map kept) gets=5 lists=3 bytesGet=81920   | STEADY hub gets=11 lists=3 bytesGet=180224
+§SCALEOPQ plain N=100 history_ok=true ms=163635 carrier_objects=302 carrier_bytes=3592136 hub_ops=704
+§SCALEOPQ plain N=100 HUB    gets=201 lists=3 bytesGet=1273597   | ST first gets=3 lists=3 bytesGet=19507   | ST last gets=3 lists=3 bytesGet=19507
+§SCALEOPQ plain N=100 COLD   gets=8 lists=7 bytesGet=1124877   | STEADY (station, map kept) gets=3 lists=3 bytesGet=19507   | STEADY hub gets=101 lists=3 bytesGet=49096
+§SCALEOPQ opaque N=100 history_ok=true ms=120378 carrier_objects=368 carrier_bytes=6029312 hub_ops=704
+§SCALEOPQ opaque N=100 HUB    gets=401 lists=3 bytesGet=6569984   | ST first gets=202 lists=3 bytesGet=3309568   | ST last gets=103 lists=3 bytesGet=1687552
+§SCALEOPQ opaque N=100 COLD   gets=442 lists=7 bytesGet=7241728 opened=368   | STEADY (station, map kept) gets=5 lists=3 bytesGet=81920   | STEADY hub gets=101 lists=3 bytesGet=1654784
+§SCALEOPQ-FIT plain N=10->100 slope of gets (0=flat, 1=linear, 2=quadratic): HUB 0.98 | ST last 0.00 | COLD 0.00 | STEADY 0.00   bytesGet: ST last 0.15 COLD 0.87 STEADY 0.15
+§SCALEOPQ-FIT opaque N=10->100 slope of gets (0=flat, 1=linear, 2=quadratic): HUB 0.99 | ST last 0.90 | COLD 0.91 | STEADY 0.00   bytesGet: ST last 0.90 COLD 0.91 STEADY 0.00
+§SCALEOPQ-VERDICT MEASURED points_bad=0

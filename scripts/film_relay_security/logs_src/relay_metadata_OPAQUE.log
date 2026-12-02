@@ -1,0 +1,13 @@
+§RELMETA-WORLD mode=OPAQUE(D-1) chunk=16384 devices=5 rounds=2 objects=21 bytes=344064
+§RELMETA-SAMPLE s/6ee48f89cc6747c881b7b807115d0a77fb524f44c5aa97b84c57acc78748d085/x/1008aeb20992cf7e0762f... | s/6ee48f89cc6747c881b7b807115d0a77fb524f44c5aa97b84c57acc78748d085/x/103cc2d1f9bc7bc15df4b... | s/6ee48f89cc6747c881b7b807115d0a77fb524f44c5aa97b84c57acc78748d085/x/17a737111d4cd19c38e22... | s/6ee48f89cc6747c881b7b807115d0a77fb524f44c5aa97b84c57acc78748d085/x/297cf53714283e89fbd12...
+§RELMETA-CONTROL scanner finds a planted canary as text, hex and base64 at 3 offsets, and finds nothing in a clean object; kid-name test works: true
+   PASS §RELMETA-C1 no object name carries a device key id - 0 of 21 names carry one of the 5 device kids (e.g. none)
+   PASS §RELMETA-C2 object sizes fall in at most 3 distinct values (size carries no information) - 1 distinct sizes over 21 objects, min 16384 max 16384 bytes
+   PASS §RELMETA-C3 a planted BUSINESS field value is in no stored byte (text, base64, hex) - 0 of 21 objects contain it
+§RELMETA-MUTANT one business field stored in clear is caught by C3: true (hits 1)
+   PASS §RELMETA-C4 a planted PERSON NAME is in no stored byte - 0 of 21 objects contain it ()
+   PASS §RELMETA-D1 the hub rebuilt from its keys + a copy of the carrier == its own fold before (the layout loses no history) - ops 37/37
+   PASS §RELMETA-D2 station 1 rebuilt from its keys + the carrier copy == its fold before - ops 29/29
+   PASS §RELMETA-D3 the deputy hub device rebuilt from its keys + the carrier copy == its fold before - ops 31/31
+§RELMETA-INFO plaintext keys the carrier can read (count of objects/levels): (not JSON)=21
+§RELMETA-VERDICT PASS judged=7 failed=0 (D-1: all four must PASS)

@@ -1,0 +1,4 @@
+# evidence logs ARE committed (text only; the film itself never is). The repo-wide *.log rule would hide them.
+!logs_src/*.log
+out/
+out_*/
