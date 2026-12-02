@@ -998,6 +998,12 @@ NOT an authenticated signature. The word is **sealed**, never "certified" or "si
 - **Not covered live:** `cannot-check` (a fresh session with the same persisted ERP store): pure case 5 only. **Ops added AFTER the tip do not break the seal** (only ops up to the tip are part of what the VO was made from; pure case 4).
 - **Unchanged:** `vo_fold.js`, `proj_fold.js`, the ERP. `proj_order_state.readState().vos` gained `desc`. S9 live 10/0 with the seal in place.
 
+### §S11-HANDOFF — team relay security is another session's lane (red1, 2026-12-02)
+red1: *"Another session is doing team relay security, relegate related there while here focus on main direction."* Everything about KEYS and SIGNING leaves this lane:
+- **Handed over (not done here):** whose key signs a seal; turning the seal from tamper-evident into authenticated (`common/comm/team_keys.js`: ECDSA keys, `publish` role, `cosigs` quorum, signed time anchor, no device clock); whether the private key is held in the browser session when a VO is sent; the signed form of any progress-claim seal; third-party key revocation.
+- **What this lane leaves for them, so they need not re-read it:** the seal is `viewer/vo_seal.js` (pure; the hasher is a parameter), suffix `| SEAL v1 <16hex> tip=<8hex> n=<n>` on `C_Order.Description`; verify has five outcomes; an authenticated version would add a signature over the same canonical input (`VoSeal.canonical`) and a sixth outcome. Witness `viewer/tests/witness_s11_pure.js`, live K6 in `modeller/tests/witness_s10_ledger.js`.
+- **This lane will NOT touch** `team_keys.js`, `comm_*`, the relay, or the trust list. The word stays "sealed", never "certified".
+
 ### §S11-QUESTIONS (honest gaps)
 1. Should the seal also be written to the ERP side as a first-class field (an `AD_Column` on `C_Order`) so ERP-side reports can show it? Needs a dictionary change; not done here.
 2. A real signing key (the user's own, per `team_keys.js`) would turn tamper-evident into authenticated. Out of scope until red1 chooses whose key.
