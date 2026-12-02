@@ -1,0 +1,3477 @@
+{
+ "states": {
+  "b1_empty": {
+   "file": "shots/b1_empty.png",
+   "note": "the PDF page, empty, before a file is opened",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b1_before": {
+   "file": "shots/b1_before.png",
+   "note": "the ledger before the edit",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_dbl_to_001": {
+   "file": "shots/a_b1_dbl_to_001.png",
+   "note": "an action frame: b1_dbl_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_dbl_click_002": {
+   "file": "shots/a_b1_dbl_click_002.png",
+   "note": "an action frame: b1_dbl_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_dbl_click2_003": {
+   "file": "shots/a_b1_dbl_click2_003.png",
+   "note": "an action frame: b1_dbl_click2",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_type_key_004": {
+   "file": "shots/a_b1_type_key_004.png",
+   "note": "an action frame: b1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_type_key_005": {
+   "file": "shots/a_b1_type_key_005.png",
+   "note": "an action frame: b1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_type_key_006": {
+   "file": "shots/a_b1_type_key_006.png",
+   "note": "an action frame: b1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_type_key_007": {
+   "file": "shots/a_b1_type_key_007.png",
+   "note": "an action frame: b1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_type_key_008": {
+   "file": "shots/a_b1_type_key_008.png",
+   "note": "an action frame: b1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_type_key_009": {
+   "file": "shots/a_b1_type_key_009.png",
+   "note": "an action frame: b1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_type_key_010": {
+   "file": "shots/a_b1_type_key_010.png",
+   "note": "an action frame: b1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_type_key_011": {
+   "file": "shots/a_b1_type_key_011.png",
+   "note": "an action frame: b1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_ret_012": {
+   "file": "shots/a_b1_ret_012.png",
+   "note": "an action frame: b1_ret",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_cell_013": {
+   "file": "shots/a_b1_cell_013.png",
+   "note": "an action frame: b1_cell",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_look_to_014": {
+   "file": "shots/a_b1_look_to_014.png",
+   "note": "an action frame: b1_look_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_look_click_015": {
+   "file": "shots/a_b1_look_click_015.png",
+   "note": "an action frame: b1_look_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_hist_016": {
+   "file": "shots/a_b1_hist_016.png",
+   "note": "an action frame: b1_hist",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b1_audit": {
+   "file": "shots/b1_audit.png",
+   "note": "the audit panel lists the page's own history inside the file",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_txt_to_017": {
+   "file": "shots/a_b2_txt_to_017.png",
+   "note": "an action frame: b2_txt_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_txt_click_018": {
+   "file": "shots/a_b2_txt_click_018.png",
+   "note": "an action frame: b2_txt_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_type_key_019": {
+   "file": "shots/a_b2_type_key_019.png",
+   "note": "an action frame: b2_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_type_key_020": {
+   "file": "shots/a_b2_type_key_020.png",
+   "note": "an action frame: b2_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_type_key_021": {
+   "file": "shots/a_b2_type_key_021.png",
+   "note": "an action frame: b2_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_type_key_022": {
+   "file": "shots/a_b2_type_key_022.png",
+   "note": "an action frame: b2_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_type_key_023": {
+   "file": "shots/a_b2_type_key_023.png",
+   "note": "an action frame: b2_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_type_key_024": {
+   "file": "shots/a_b2_type_key_024.png",
+   "note": "an action frame: b2_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_type_key_025": {
+   "file": "shots/a_b2_type_key_025.png",
+   "note": "an action frame: b2_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_type_key_026": {
+   "file": "shots/a_b2_type_key_026.png",
+   "note": "an action frame: b2_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_type_key_027": {
+   "file": "shots/a_b2_type_key_027.png",
+   "note": "an action frame: b2_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_type_key_028": {
+   "file": "shots/a_b2_type_key_028.png",
+   "note": "an action frame: b2_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_type_key_029": {
+   "file": "shots/a_b2_type_key_029.png",
+   "note": "an action frame: b2_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_txt_ret_030": {
+   "file": "shots/a_b2_txt_ret_030.png",
+   "note": "an action frame: b2_txt_ret",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_item0_031": {
+   "file": "shots/a_b2_item0_031.png",
+   "note": "an action frame: b2_item0",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_boxbtn_to_032": {
+   "file": "shots/a_b2_boxbtn_to_032.png",
+   "note": "an action frame: b2_boxbtn_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_boxbtn_click_033": {
+   "file": "shots/a_b2_boxbtn_click_033.png",
+   "note": "an action frame: b2_boxbtn_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_drag_to_034": {
+   "file": "shots/a_b2_drag_to_034.png",
+   "note": "an action frame: b2_drag_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_drag_press_035": {
+   "file": "shots/a_b2_drag_press_035.png",
+   "note": "an action frame: b2_drag_press",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_drag_drag_036": {
+   "file": "shots/a_b2_drag_drag_036.png",
+   "note": "an action frame: b2_drag_drag",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_drag_drag_037": {
+   "file": "shots/a_b2_drag_drag_037.png",
+   "note": "an action frame: b2_drag_drag",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_drag_drag_038": {
+   "file": "shots/a_b2_drag_drag_038.png",
+   "note": "an action frame: b2_drag_drag",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_drag_drag_039": {
+   "file": "shots/a_b2_drag_drag_039.png",
+   "note": "an action frame: b2_drag_drag",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_drag_drag_040": {
+   "file": "shots/a_b2_drag_drag_040.png",
+   "note": "an action frame: b2_drag_drag",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_drag_drag_041": {
+   "file": "shots/a_b2_drag_drag_041.png",
+   "note": "an action frame: b2_drag_drag",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_drag_drag_042": {
+   "file": "shots/a_b2_drag_drag_042.png",
+   "note": "an action frame: b2_drag_drag",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_drag_release_043": {
+   "file": "shots/a_b2_drag_release_043.png",
+   "note": "an action frame: b2_drag_release",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_item1_044": {
+   "file": "shots/a_b2_item1_044.png",
+   "note": "an action frame: b2_item1",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_go_to_045": {
+   "file": "shots/a_b2_go_to_045.png",
+   "note": "an action frame: b2_go_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_go_click_046": {
+   "file": "shots/a_b2_go_click_046.png",
+   "note": "an action frame: b2_go_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_say_047": {
+   "file": "shots/a_b2_say_047.png",
+   "note": "an action frame: b2_say",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b2_done": {
+   "file": "shots/b2_done.png",
+   "note": "after Redact: the black boxes, the page says what it removed",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_look_to_048": {
+   "file": "shots/a_b3_look_to_048.png",
+   "note": "an action frame: b3_look_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_look_click_049": {
+   "file": "shots/a_b3_look_click_049.png",
+   "note": "an action frame: b3_look_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_top_050": {
+   "file": "shots/a_b3_top_050.png",
+   "note": "an action frame: b3_top",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b3_list": {
+   "file": "shots/b3_list.png",
+   "note": "the audit panel on a made letter: the kinds and their counts (top)",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_rev_051": {
+   "file": "shots/a_b3_rev_051.png",
+   "note": "an action frame: b3_rev",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b3_list2": {
+   "file": "shots/b3_list2.png",
+   "note": "the audit panel on a made letter: the kinds and their counts (lower)",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_all_to_052": {
+   "file": "shots/a_b3_all_to_052.png",
+   "note": "an action frame: b3_all_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_all_click_053": {
+   "file": "shots/a_b3_all_click_053.png",
+   "note": "an action frame: b3_all_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_none_054": {
+   "file": "shots/a_b3_none_054.png",
+   "note": "an action frame: b3_none",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b3_after": {
+   "file": "shots/b3_after.png",
+   "note": "after Remove all: nothing removable is listed",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  }
+ },
+ "net": {
+  "pdfNonGet": [],
+  "pdfExternal": []
+ },
+ "made": "2026-12-02T12:07:51.292Z",
+ "base": "https://red1oon.github.io/bim-ootb/",
+ "ootb": "d55c510b500017fe7aa169b2b6a056ef4e93442e",
+ "ootbShort": "d55c510b",
+ "d": {
+  "f10Controls": true,
+  "f10Made": true,
+  "f10EditOk": true,
+  "f10HistListed": true,
+  "f10HistEntries": 2,
+  "f10Leak": true,
+  "f10Counted": true,
+  "f10SaysRemoved": true,
+  "f10Items": 2,
+  "f10Removed": true,
+  "f10Kept0": true,
+  "f10KeptN": 29,
+  "f10OnlyRemoved": true,
+  "f10NewChain": true,
+  "f10Named": true,
+  "f10Kinds": 8,
+  "f10AuditKinds": true,
+  "f10AuditNone": true,
+  "f10TextSame": true,
+  "f10PixSame": true,
+  "f10Corpus": true,
+  "f10CorpusFiles": 90,
+  "f10CorpusWithText": 84,
+  "f10CorpusRedacted": 80,
+  "f10CorpusInfo": 89,
+  "f10CorpusXmp": 78,
+  "f10CorpusAttached": 70,
+  "f10CorpusCleanOk": 90,
+  "f10CorpusPage": 80,
+  "f10NoUpload": true,
+  "f10NonGet": 0,
+  "f10External": 0,
+  "noUpload": true,
+  "f10Witnesses": true,
+  "f10MutantsAll": true,
+  "f10Offline": true,
+  "f10NoDigSig": true,
+  "f10NoRefusal": true,
+  "f10Acts": true
+ },
+ "liveEqMain": {
+  "files": {
+   "pdf/index.html": "1fdd3b15/1fdd3b15",
+   "pdf/redact.js": "82fa19c4/82fa19c4",
+   "pdf/redact_ui.js": "b571d9ea/b571d9ea",
+   "pdf/audit.js": "60ec67f9/60ec67f9",
+   "pdf/audit_ui.js": "6631d037/6631d037",
+   "pdf/edit_layer.js": "32f44e3b/32f44e3b",
+   "pdf/pdf_write.js": "f3f2cff9/f3f2cff9",
+   "pdf/pdf_history.js": "a499c4d5/a499c4d5",
+   "pdf/pdf_open.js": "0ed3113d/0ed3113d",
+   "pdf/sw.js": "31cec05f/31cec05f"
+  },
+  "differ": [],
+  "minifiedMarkers": {
+   "erp": "not used by this film"
+  },
+  "at": "2026-12-02T12:07:54.547Z",
+  "overlayHash": "none"
+ },
+ "ink": [
+  {
+   "still": "b1_before",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00537,
+   "ref": 0.00537,
+   "pngInk": 0.01521,
+   "pngRef": 0.01521,
+   "ok": true,
+   "waitedMs": 872
+  },
+  {
+   "still": "b1_audit",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00534,
+   "ref": 0.00537,
+   "pngInk": 0.01704,
+   "pngRef": 0.01704,
+   "ok": true,
+   "waitedMs": 601
+  },
+  {
+   "still": "b2_done",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00774,
+   "ref": 0.00774,
+   "pngInk": 0.02222,
+   "pngRef": 0.02222,
+   "ok": true,
+   "waitedMs": 872
+  },
+  {
+   "still": "b3_list",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00478,
+   "ref": 0.00478,
+   "pngInk": 0.01922,
+   "pngRef": 0.01922,
+   "ok": true,
+   "waitedMs": 882
+  },
+  {
+   "still": "b3_list2",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00478,
+   "ref": 0.00478,
+   "pngInk": 0.01931,
+   "pngRef": 0.01931,
+   "ok": true,
+   "waitedMs": 593
+  },
+  {
+   "still": "b3_after",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00478,
+   "ref": 0.00478,
+   "pngInk": 0.02107,
+   "pngRef": 0.02107,
+   "ok": true,
+   "waitedMs": 587
+  }
+ ],
+ "banner": [],
+ "top": [
+  {
+   "still": "b1_before",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b1_before",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b1_before",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":8,\"moved\":16},\"pages\":{\"ink\":0,\"tries\":16,\"moved\":32}}"
+  },
+  {
+   "still": "b1_hist",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b1_hist",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b1_hist",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":49,\"moved\":-18},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b1_audit",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b1_audit",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b1_audit",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":42,\"moved\":-4},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b2_txt",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b2_txt",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b2_txt",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":16,\"moved\":32}}"
+  },
+  {
+   "still": "b2_go_click",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b2_go_click",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b2_go_click",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b2_say",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b2_say",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b2_say",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":42,\"moved\":-4},\"pages\":{\"ink\":0,\"tries\":16,\"moved\":32}}"
+  },
+  {
+   "still": "b2_done",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b2_done",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b2_done",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b3_look",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b3_look",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b3_look",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b3_list",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b3_list",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b3_list",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b3_list2",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b3_list2",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b3_list2",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b3_all_to",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b3_all_to",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b3_all_to",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":6,\"moved\":12},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b3_all_click",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b3_all_click",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b3_all_click",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":42,\"moved\":-4},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "b3_after",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "b3_after",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "b3_after",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  }
+ ],
+ "topControl": [
+  {
+   "kind": "canvas",
+   "what": "a crop whose top edge runs through the middle of the Petty cash row",
+   "y": 223,
+   "cutThrough": 1,
+   "above": 28,
+   "below": 27
+  }
+ ],
+ "f8": {
+  "files": {
+   "ledger": {
+    "file": "ledger.pdf",
+    "bytes": 33927,
+    "sha": "146ca0d3cf8c",
+    "what": "a 3-page ledger, one table per page",
+    "made": "MADE for this film (repo test fixtures + vendored pdf-lib, temp folder, never committed)"
+   },
+   "letter": {
+    "file": "letter.pdf",
+    "bytes": 4663,
+    "sha": "97f42d7fc499",
+    "what": "a one-page letter with information fields, a metadata block, an attached file, a comment, a link and an older save",
+    "made": "MADE for this film (repo test fixtures + vendored pdf-lib, temp folder, never committed)"
+   }
+  },
+  "beats": {
+   "b1": {
+    "open": "§PDFED-OPEN ok=true file=\"ledger.pdf\" bytes=33927 pages=3 chars=457 outline=0 ms=389",
+    "before": "Petty cash",
+    "boxes": {
+     "B4": {
+      "x0": 578.8,
+      "y0": 174.4,
+      "x1": 698.6,
+      "y1": 197.1
+     },
+     "B5": {
+      "x0": 578.8,
+      "y0": 211.4,
+      "x1": 673.8,
+      "y1": 234.1
+     },
+     "C5": {
+      "x0": 1202.2,
+      "y0": 211.4,
+      "x1": 1281.3,
+      "y1": 234.1
+     },
+     "B6": {
+      "x0": 578.8,
+      "y0": 248.3,
+      "x1": 689.6,
+      "y1": 271.1
+     },
+     "C6": {
+      "x0": 1202.2,
+      "y0": 248.3,
+      "x1": 1281.3,
+      "y1": 271.1
+     },
+     "B7": {
+      "x0": 578.8,
+      "y0": 285.3,
+      "x1": 629.7,
+      "y1": 308
+     },
+     "B8": {
+      "x0": 578.8,
+      "y0": 322.3,
+      "x1": 625.9,
+      "y1": 345
+     }
+    },
+    "ptr": {
+     "x": 626.3,
+     "y": 190.8
+    },
+    "editLog": "§EDSHEET-EDIT id=cB5 cell=B5 kind=cell ok=true old=\"Petty cash\" new=\"Cash box\" font=LiberationSans sub=none verdict=ADDS_UP entries=2 bytes=33925 edits=1",
+    "after": "Cash box",
+    "undoAfterEdit": 1,
+    "auditLog": "§AUDIT-PANEL kinds=info=5,id=1,embedded=1,unreferenced=1 bytes=34959",
+    "ptr2": {
+     "x": 56.3,
+     "y": 406.8
+    },
+    "rows": [
+     {
+      "kind": "info",
+      "text": "Document information: 5 Remove Producer: PDFKit; Creator: bim-ootb pdf/tests/pages_fixture.js; CreationDate: D:19700101000000Z; Title: Ledger in three pages; ModDate: D:19700101000000Z"
+     },
+     {
+      "kind": "id",
+      "text": "File identifier: 1 Remove"
+     },
+     {
+      "kind": "embedded",
+      "text": "Attached files: 1 Remove _door_history.jsonl (2.8 KB, this page's own history, 2 entries)"
+     },
+     {
+      "kind": "unreferenced",
+      "text": "Objects nothing refers to: 1 Remove 21 bytes"
+     },
+     {
+      "kind": "all",
+      "text": "Remove all that can be removed"
+     }
+    ],
+    "emb": "Attached files: 1 Remove _door_history.jsonl (2.8 KB, this page's own history, 2 entries)",
+    "histEntries": 2,
+    "dlName": "ledger_edited.pdf",
+    "exp": {
+     "original": {
+      "raw": [],
+      "readers": [
+       "poppler",
+       "ghostscript",
+       "pdfminer"
+      ]
+     },
+     "edited": {
+      "raw": [
+       "stream 30 (inflated):latin1",
+       "stream 30 (inflated):utf8"
+      ],
+      "readers": [
+       "pdfdetach:_door_history.jsonl"
+      ]
+     },
+     "historyBytes": 2848
+    },
+    "textReadersSeeOldInEdited": [],
+    "textReadersSeeOldInOriginal": [
+     "poppler",
+     "ghostscript",
+     "pdfminer"
+    ],
+    "rawSeesOldInEdited": 2,
+    "detachSeesHistory": true
+   },
+   "b2": {
+    "undoBefore": 1,
+    "ptr": {
+     "x": 41.4,
+     "y": 221.8
+    },
+    "item0": "\"Receivables\": 1 on page 1",
+    "panelLog0": "§RDX-PANEL item=text ok=true items=1 found=p1:1 notReached=0",
+    "modeLog": "§RDX-MODE on=true overlays=3",
+    "figBox": {
+     "x0": 1202.2,
+     "y0": 216.3,
+     "x1": 1281.3,
+     "y1": 239.1
+    },
+    "drawLog": "§RDX-UI draw page=1 box=475.57,168.93,521.6,183.42",
+    "item1": "Page 1 box: 1 on page 1",
+    "pageLog": "§RDX-PAGE reopened=true bytes=33986 undo=0 redo=0 entries=1 note=\"redacted 2 items on page 1 at 2026-12-02T12:09:44Z\"",
+    "say": "Removed 2 items (2 on page 1). The text is gone from the file; the history and undo steps from before are gone too.",
+    "writeLog": "§RDX-WRITE ok=true targets=2 items=2 pages=1 glyphs=19 marker=1 scope=all cleaned={\"objectsLive\":29,\"objectsWritten\":28} notReached=0 bytesIn=33925 bytesOut=33986 ms=14",
+    "st": {
+     "undo": 0,
+     "redo": 0,
+     "lines": [
+      "{\"seq\":1,\"actor\":\"you\",\"at\":\"2026-12-02T12:09:44.343Z\",\"meta\":{\"kind\":\"sheet-history\",\"v\":1,\"genesis\":true},\"ops\":1,\"opsDigest\":\"71a37c151f2d6a48a325d8ab6c28c06a2464a70a56c488ea9220316d0dbdf4dc\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"hash\":\"916e159c34ec1ca5fda63fd981e34fb740d82ace067ec175a684af3c1583bc02\",\"payload\":{\"ops\":[{\"op_type\":\"CELL_SET\",\"sheet\":\"_door_redact\",\"cell\":\"A1\",\"before\":null,\"after\":{\"v\":\"redacted 2 items on page 1 at 2026-12-02T12:09:44Z\",\"f\":null}}]}}"
+     ],
+     "entries": 1,
+     "undoDisabled": true
+    },
+    "items": 2,
+    "perPage": "2 on page 1",
+    "dlName": "ledger_redacted.pdf",
+    "nowhere": {
+     "Petty cash": {
+      "raw": 0,
+      "readers": 0,
+      "before_raw": 2,
+      "before_readers": 1
+     },
+     "Receivables": {
+      "raw": 0,
+      "readers": 0,
+      "before_raw": 2,
+      "before_readers": 4
+     },
+     "1,333.01": {
+      "raw": 0,
+      "readers": 0,
+      "before_raw": 0,
+      "before_readers": 9
+     }
+    },
+    "kept": {
+     "maxStr": "0.0000",
+     "n": 29,
+     "max": 0
+    },
+    "tokens": [
+     {
+      "page": 1,
+      "removed": [
+       "1,333.01",
+       "Receivables"
+      ],
+      "added": []
+     },
+     {
+      "page": 2,
+      "removed": [],
+      "added": []
+     },
+     {
+      "page": 3,
+      "removed": [],
+      "added": []
+     }
+    ],
+    "chain": {
+     "lines": 1,
+     "ops": [
+      [
+       "_door_redact",
+       "A1",
+       "redacted 2 items on page 1 at <time>"
+      ]
+     ],
+     "verified": true,
+     "needleInChain": []
+    }
+   },
+   "b3": {
+    "open": "§PDFED-OPEN ok=true file=\"letter.pdf\" bytes=4663 pages=2 chars=191 outline=2 ms=282",
+    "auditLog": "§AUDIT-PANEL kinds=info=2,xmp=1,embedded=1,links=1,annots=1,bookmarks=2,revisions=1,unreferenced=1 bytes=4663",
+    "ptr": {
+     "x": 107.3,
+     "y": 237
+    },
+    "rows": [
+     {
+      "kind": "info",
+      "text": "Document information: 2 Remove Title: Plain note; Producer: other tool"
+     },
+     {
+      "kind": "xmp",
+      "text": "Metadata block (XMP): 1 Remove title: Zorblat quarterly note; creator: Zorblat Dana; tool: redact_fixture; producer: made by redact_fixture; 627 bytes"
+     },
+     {
+      "kind": "embedded",
+      "text": "Attached files: 1 Remove zorblat_notes.txt (23 bytes)"
+     },
+     {
+      "kind": "links",
+      "text": "Links: 1 Remove page 1 URI https://example.com/zorblat/contract"
+     },
+     {
+      "kind": "annots",
+      "text": "Comments and marks: 1 Remove Text x1 (page 1); by Dana Reviewer"
+     },
+     {
+      "kind": "bookmarks",
+      "text": "Bookmarks: 2 Remove Zorblat section, Budget"
+     },
+     {
+      "kind": "revisions",
+      "text": "Earlier saves kept inside: 1 Remove 2 cross-reference sections, 2 end-of-file markers; 1 older object versions still in the file (499 bytes)"
+     },
+     {
+      "kind": "unreferenced",
+      "text": "Objects nothing refers to: 1 Remove 93 bytes"
+     },
+     {
+      "kind": "all",
+      "text": "Remove all that can be removed"
+     }
+    ],
+    "counts": {
+     "info": 2,
+     "xmp": 1,
+     "embedded": 1,
+     "links": 1,
+     "annots": 1,
+     "bookmarks": 2,
+     "revisions": 1,
+     "unreferenced": 1
+    },
+    "listBoxes": [
+     [
+      "info",
+      121,
+      178
+     ],
+     [
+      "xmp",
+      182,
+      289
+     ],
+     [
+      "embedded",
+      293,
+      350
+     ],
+     [
+      "links",
+      354,
+      428
+     ],
+     [
+      "annots",
+      432,
+      488
+     ],
+     [
+      "bookmarks",
+      492,
+      549
+     ],
+     [
+      "revisions",
+      553,
+      666
+     ],
+     [
+      "unreferenced",
+      670,
+      750
+     ],
+     [
+      "all",
+      754,
+      788
+     ]
+    ],
+    "sayBefore": "Looked at: 4663 bytes, 2 pages. Found none of: File identifier, JavaScript, Form fields with a value, Layers, Page labels, Page thumbnails, Alt text, Application data, Packed object streams, Bytes after the end of the file.",
+    "eng": {
+     "info": 2,
+     "xmp": 1,
+     "id": 0,
+     "embedded": 1,
+     "javascript": 0,
+     "links": 1,
+     "annots": 1,
+     "forms": 0,
+     "layers": 0,
+     "bookmarks": 2,
+     "pagelabels": 0,
+     "thumbs": 0,
+     "alt": 0,
+     "appdata": 0,
+     "revisions": 1,
+     "unreferenced": 1,
+     "objstreams": 0,
+     "trailing": 0
+    },
+    "panelIsEngine": true,
+    "hl1": "info",
+    "revText": "Earlier saves kept inside: 1 Remove 2 cross-reference sections, 2 end-of-file markers; 1 older object versions still in the file (499 bytes)",
+    "kinds": 8,
+    "kindNames": [
+     "info",
+     "xmp",
+     "embedded",
+     "links",
+     "annots",
+     "bookmarks",
+     "revisions",
+     "unreferenced"
+    ],
+    "removeLog": "§AUDIT-REMOVE kind=all drop=info,xmp,embedded,links,annots,bookmarks bytesBefore=4663 bytesAfter=1748",
+    "rowsAfter": [
+     {
+      "kind": "all",
+      "text": "Remove all that can be removed"
+     }
+    ],
+    "countsAfter": {},
+    "sayAfter": "Removed: everything listed that can be removed. Looked at: 1748 bytes, 2 pages. Found none of: Document information, Metadata block (XMP), File identifier, Attached files, JavaScript, Links, Comments and marks, Form fields with a value, Layers, Bookmarks, Page labels, Page thumbnails, Alt text, Application data, Earlier saves kept inside, Objects nothing refers to, Packed object streams, Bytes after the end of the file.",
+    "removableLeft": [],
+    "sayBox": {
+     "x0": 8,
+     "y0": 108.6,
+     "x1": 226.9,
+     "y1": 142.4
+    },
+    "dlName": "letter_redacted.pdf",
+    "engAfter": {
+     "info": 0,
+     "xmp": 0,
+     "id": 0,
+     "embedded": 0,
+     "javascript": 0,
+     "links": 0,
+     "annots": 0,
+     "forms": 0,
+     "layers": 0,
+     "bookmarks": 0,
+     "pagelabels": 0,
+     "thumbs": 0,
+     "alt": 0,
+     "appdata": 0,
+     "revisions": 0,
+     "unreferenced": 0,
+     "objstreams": 0,
+     "trailing": 0
+    },
+    "removableEngineLeft": [],
+    "indep": {
+     "pdfdetach_after": "0 embedded files",
+     "xmp_in_pdfinfo_meta": false,
+     "title_before": "Plain note",
+     "author_before": "",
+     "title_after": "",
+     "author_after": ""
+    },
+    "pages": [
+     2,
+     2
+    ],
+    "textSame": [
+     true,
+     true
+    ],
+    "pixels": {
+     "page": 1,
+     "dpi": 60,
+     "differing": 226,
+     "outside_the_removed_comment_icon_box": 0,
+     "comment_box_px": {
+      "x0": 327.33333333333337,
+      "x1": 356,
+      "y0": 95.66666666666667,
+      "y1": 124.33333333333334
+     },
+     "size": [
+      496,
+      702
+     ]
+    }
+   }
+  },
+  "typedWant": {
+   "b1_type": 8,
+   "b2_type": 11
+  },
+  "onscreen": [
+   {
+    "still": "b1_before",
+    "nodes": 32,
+    "chars": 450,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b1_audit",
+    "nodes": 32,
+    "chars": 848,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b2_done",
+    "nodes": 31,
+    "chars": 481,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b3_list",
+    "nodes": 35,
+    "chars": 625,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b3_list2",
+    "nodes": 34,
+    "chars": 491,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b3_after",
+    "nodes": 27,
+    "chars": 638,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   }
+  ],
+  "probe": {},
+  "sigpix": {},
+  "acts": {
+   "b1": [
+    {
+     "state": "a_b1_dbl_to_001",
+     "frames": 6,
+     "key": null,
+     "tag": "b1_dbl_to",
+     "info": {},
+     "act": "b1_dbl",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_dbl_click_002",
+     "frames": 5,
+     "key": "c",
+     "tag": "b1_dbl_click",
+     "info": {},
+     "act": "b1_dbl",
+     "kind": "click",
+     "pointerPixels": 1760
+    },
+    {
+     "state": "a_b1_dbl_click2_003",
+     "frames": 5,
+     "key": "c",
+     "tag": "b1_dbl_click2",
+     "info": {},
+     "act": "b1_dbl",
+     "kind": "click",
+     "pointerPixels": 1760
+    },
+    {
+     "state": "a_b1_type_key_004",
+     "frames": 4,
+     "key": "k",
+     "tag": "b1_type_key",
+     "info": {},
+     "act": "b1_type",
+     "kind": "key",
+     "ch": "C",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_type_key_005",
+     "frames": 4,
+     "key": "k",
+     "tag": "b1_type_key",
+     "info": {},
+     "act": "b1_type",
+     "kind": "key",
+     "ch": "a",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_type_key_006",
+     "frames": 4,
+     "key": "k",
+     "tag": "b1_type_key",
+     "info": {},
+     "act": "b1_type",
+     "kind": "key",
+     "ch": "s",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_type_key_007",
+     "frames": 4,
+     "key": "k",
+     "tag": "b1_type_key",
+     "info": {},
+     "act": "b1_type",
+     "kind": "key",
+     "ch": "h",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_type_key_008",
+     "frames": 4,
+     "key": "k",
+     "tag": "b1_type_key",
+     "info": {},
+     "act": "b1_type",
+     "kind": "key",
+     "ch": " ",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_type_key_009",
+     "frames": 4,
+     "key": "k",
+     "tag": "b1_type_key",
+     "info": {},
+     "act": "b1_type",
+     "kind": "key",
+     "ch": "b",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_type_key_010",
+     "frames": 4,
+     "key": "k",
+     "tag": "b1_type_key",
+     "info": {},
+     "act": "b1_type",
+     "kind": "key",
+     "ch": "o",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_type_key_011",
+     "frames": 4,
+     "key": "k",
+     "tag": "b1_type_key",
+     "info": {},
+     "act": "b1_type",
+     "kind": "key",
+     "ch": "x",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_ret_012",
+     "frames": 8,
+     "key": "r",
+     "tag": "b1_ret",
+     "info": {},
+     "act": "b1",
+     "kind": "return",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_cell_013",
+     "frames": 24,
+     "key": null,
+     "tag": "b1_cell",
+     "info": {
+      "cap": {
+       "x0": 578.8,
+       "y0": 147.4,
+       "x1": 762.8,
+       "y1": 173.4
+      }
+     },
+     "act": "b1_cell",
+     "kind": "hl",
+     "box": {
+      "x0": 578.8,
+      "y0": 179.4,
+      "x1": 664.7,
+      "y1": 202.1
+     },
+     "caption": "Petty cash -> Cash box",
+     "pointerPixels": 652
+    }
+   ],
+   "b1_audit": [
+    {
+     "state": "a_b1_look_to_014",
+     "frames": 6,
+     "key": null,
+     "tag": "b1_look_to",
+     "info": {},
+     "act": "b1_look",
+     "kind": "move",
+     "pointerPixels": 179
+    },
+    {
+     "state": "a_b1_look_click_015",
+     "frames": 5,
+     "key": "c",
+     "tag": "b1_look_click",
+     "info": {},
+     "act": "b1_look",
+     "kind": "click",
+     "pointerPixels": 1107
+    },
+    {
+     "state": "a_b1_hist_016",
+     "frames": 24,
+     "key": null,
+     "tag": "b1_hist",
+     "info": {
+      "cap": {
+       "x0": 8,
+       "y0": 137.8,
+       "x1": 319.9,
+       "y1": 163.8
+      }
+     },
+     "act": "b1_hist",
+     "kind": "hl",
+     "box": {
+      "x0": 8,
+      "y0": 169.8,
+      "x1": 231,
+      "y1": 243.4
+     },
+     "caption": "inside the file: its own history, 2 entries",
+     "pointerPixels": 179
+    }
+   ],
+   "b2_txt": [
+    {
+     "state": "a_b2_txt_to_017",
+     "frames": 6,
+     "key": null,
+     "tag": "b2_txt_to",
+     "info": {},
+     "act": "b2_txt",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_txt_click_018",
+     "frames": 5,
+     "key": "c",
+     "tag": "b2_txt_click",
+     "info": {},
+     "act": "b2_txt",
+     "kind": "click",
+     "pointerPixels": 1709
+    },
+    {
+     "state": "a_b2_type_key_019",
+     "frames": 4,
+     "key": "k",
+     "tag": "b2_type_key",
+     "info": {},
+     "act": "b2_type",
+     "kind": "key",
+     "ch": "R",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_type_key_020",
+     "frames": 4,
+     "key": "k",
+     "tag": "b2_type_key",
+     "info": {},
+     "act": "b2_type",
+     "kind": "key",
+     "ch": "e",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_type_key_021",
+     "frames": 4,
+     "key": "k",
+     "tag": "b2_type_key",
+     "info": {},
+     "act": "b2_type",
+     "kind": "key",
+     "ch": "c",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_type_key_022",
+     "frames": 4,
+     "key": "k",
+     "tag": "b2_type_key",
+     "info": {},
+     "act": "b2_type",
+     "kind": "key",
+     "ch": "e",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_type_key_023",
+     "frames": 4,
+     "key": "k",
+     "tag": "b2_type_key",
+     "info": {},
+     "act": "b2_type",
+     "kind": "key",
+     "ch": "i",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_type_key_024",
+     "frames": 4,
+     "key": "k",
+     "tag": "b2_type_key",
+     "info": {},
+     "act": "b2_type",
+     "kind": "key",
+     "ch": "v",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_type_key_025",
+     "frames": 4,
+     "key": "k",
+     "tag": "b2_type_key",
+     "info": {},
+     "act": "b2_type",
+     "kind": "key",
+     "ch": "a",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_type_key_026",
+     "frames": 4,
+     "key": "k",
+     "tag": "b2_type_key",
+     "info": {},
+     "act": "b2_type",
+     "kind": "key",
+     "ch": "b",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_type_key_027",
+     "frames": 4,
+     "key": "k",
+     "tag": "b2_type_key",
+     "info": {},
+     "act": "b2_type",
+     "kind": "key",
+     "ch": "l",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_type_key_028",
+     "frames": 4,
+     "key": "k",
+     "tag": "b2_type_key",
+     "info": {},
+     "act": "b2_type",
+     "kind": "key",
+     "ch": "e",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_type_key_029",
+     "frames": 4,
+     "key": "k",
+     "tag": "b2_type_key",
+     "info": {},
+     "act": "b2_type",
+     "kind": "key",
+     "ch": "s",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_txt_ret_030",
+     "frames": 8,
+     "key": "r",
+     "tag": "b2_txt_ret",
+     "info": {},
+     "act": "b2_txt",
+     "kind": "return",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_item0_031",
+     "frames": 24,
+     "key": null,
+     "tag": "b2_item0",
+     "info": {
+      "cap": {
+       "x0": 34.9,
+       "y0": 202.3,
+       "x1": 324.7,
+       "y1": 228.3
+      }
+     },
+     "act": "b2_item0",
+     "kind": "hl",
+     "box": {
+      "x0": 34.9,
+      "y0": 234.3,
+      "x1": 182.7,
+      "y1": 251
+     },
+     "caption": "counted before anything is removed",
+     "pointerPixels": 652
+    }
+   ],
+   "b2_boxbtn": [
+    {
+     "state": "a_b2_boxbtn_to_032",
+     "frames": 6,
+     "key": null,
+     "tag": "b2_boxbtn_to",
+     "info": {},
+     "act": "b2_boxbtn",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_boxbtn_click_033",
+     "frames": 5,
+     "key": "c",
+     "tag": "b2_boxbtn_click",
+     "info": {},
+     "act": "b2_boxbtn",
+     "kind": "click",
+     "pointerPixels": 1779
+    }
+   ],
+   "b2_drag": [
+    {
+     "state": "a_b2_drag_to_034",
+     "frames": 6,
+     "key": null,
+     "tag": "b2_drag_to",
+     "info": {},
+     "act": "b2_drag",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_drag_press_035",
+     "frames": 4,
+     "key": "p",
+     "tag": "b2_drag_press",
+     "info": {},
+     "act": "b2_drag",
+     "kind": "press",
+     "pointerPixels": 1713
+    },
+    {
+     "state": "a_b2_drag_drag_036",
+     "frames": 3,
+     "key": null,
+     "tag": "b2_drag_drag",
+     "info": {},
+     "act": "b2_drag",
+     "kind": "drag",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_drag_drag_037",
+     "frames": 3,
+     "key": null,
+     "tag": "b2_drag_drag",
+     "info": {},
+     "act": "b2_drag",
+     "kind": "drag",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_drag_drag_038",
+     "frames": 3,
+     "key": null,
+     "tag": "b2_drag_drag",
+     "info": {},
+     "act": "b2_drag",
+     "kind": "drag",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_drag_drag_039",
+     "frames": 3,
+     "key": null,
+     "tag": "b2_drag_drag",
+     "info": {},
+     "act": "b2_drag",
+     "kind": "drag",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_drag_drag_040",
+     "frames": 3,
+     "key": null,
+     "tag": "b2_drag_drag",
+     "info": {},
+     "act": "b2_drag",
+     "kind": "drag",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_drag_drag_041",
+     "frames": 3,
+     "key": null,
+     "tag": "b2_drag_drag",
+     "info": {},
+     "act": "b2_drag",
+     "kind": "drag",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_drag_drag_042",
+     "frames": 3,
+     "key": null,
+     "tag": "b2_drag_drag",
+     "info": {},
+     "act": "b2_drag",
+     "kind": "drag",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_drag_release_043",
+     "frames": 4,
+     "key": "u",
+     "tag": "b2_drag_release",
+     "info": {},
+     "act": "b2_drag",
+     "kind": "release",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_item1_044",
+     "frames": 24,
+     "key": null,
+     "tag": "b2_item1",
+     "info": {
+      "cap": {
+       "x0": 34.9,
+       "y0": 257.4,
+       "x1": 219.6,
+       "y1": 283.4
+      }
+     },
+     "act": "b2_item1",
+     "kind": "hl",
+     "box": {
+      "x0": 34.9,
+      "y0": 289.4,
+      "x1": 169.2,
+      "y1": 306.2
+     },
+     "caption": "the box is counted too",
+     "pointerPixels": 652
+    }
+   ],
+   "b2_go": [
+    {
+     "state": "a_b2_go_to_045",
+     "frames": 6,
+     "key": null,
+     "tag": "b2_go_to",
+     "info": {},
+     "act": "b2_go",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_go_click_046",
+     "frames": 5,
+     "key": "c",
+     "tag": "b2_go_click",
+     "info": {},
+     "act": "b2_go",
+     "kind": "click",
+     "pointerPixels": 1754
+    },
+    {
+     "state": "a_b2_say_047",
+     "frames": 24,
+     "key": null,
+     "tag": "b2_say",
+     "info": {
+      "cap": {
+       "x0": 8,
+       "y0": 277.7,
+       "x1": 243.6,
+       "y1": 303.7
+      }
+     },
+     "act": "b2_say",
+     "kind": "hl",
+     "box": {
+      "x0": 8,
+      "y0": 309.7,
+      "x1": 231,
+      "y1": 376.8
+     },
+     "caption": "removed 2 items: 2 on page 1",
+     "pointerPixels": 652
+    }
+   ],
+   "b3_look": [
+    {
+     "state": "a_b3_look_to_048",
+     "frames": 6,
+     "key": null,
+     "tag": "b3_look_to",
+     "info": {},
+     "act": "b3_look",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b3_look_click_049",
+     "frames": 5,
+     "key": "c",
+     "tag": "b3_look_click",
+     "info": {},
+     "act": "b3_look",
+     "kind": "click",
+     "pointerPixels": 1709
+    },
+    {
+     "state": "a_b3_top_050",
+     "frames": 24,
+     "key": null,
+     "tag": "b3_top",
+     "info": {
+      "cap": {
+       "x0": 8,
+       "y0": 68.2,
+       "x1": 260.3,
+       "y1": 94.2
+      }
+     },
+     "act": "b3_top",
+     "kind": "hl",
+     "box": {
+      "x0": 8,
+      "y0": 100.2,
+      "x1": 231,
+      "y1": 157
+     },
+     "caption": "listed: Document information 2",
+     "pointerPixels": 652
+    }
+   ],
+   "b3_rev": [
+    {
+     "state": "a_b3_rev_051",
+     "frames": 24,
+     "key": null,
+     "tag": "b3_rev",
+     "info": {
+      "cap": {
+       "x0": 8,
+       "y0": 189.2,
+       "x1": 256.8,
+       "y1": 215.2
+      }
+     },
+     "act": "b3_rev",
+     "kind": "hl",
+     "box": {
+      "x0": 8,
+      "y0": 221.2,
+      "x1": 231,
+      "y1": 334.4
+     },
+     "caption": "listed: Earlier saves kept inside",
+     "pointerPixels": 652
+    }
+   ],
+   "b3_all": [
+    {
+     "state": "a_b3_all_to_052",
+     "frames": 6,
+     "key": null,
+     "tag": "b3_all_to",
+     "info": {},
+     "act": "b3_all",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b3_all_click_053",
+     "frames": 5,
+     "key": "c",
+     "tag": "b3_all_click",
+     "info": {},
+     "act": "b3_all",
+     "kind": "click",
+     "pointerPixels": 1708
+    },
+    {
+     "state": "a_b3_none_054",
+     "frames": 24,
+     "key": null,
+     "tag": "b3_none",
+     "info": {
+      "cap": {
+       "x0": 8,
+       "y0": 76.6,
+       "x1": 196.6,
+       "y1": 102.6
+      }
+     },
+     "act": "b3_none",
+     "kind": "hl",
+     "box": {
+      "x0": 8,
+      "y0": 108.6,
+      "x1": 226.9,
+      "y1": 142.4
+     },
+     "caption": "removable kinds left: 0",
+     "pointerPixels": 652
+    }
+   ]
+  },
+  "hl": [
+   {
+    "act": "b1_cell",
+    "still": "a_b1_cell_013",
+    "box": {
+     "x0": 578.8,
+     "y0": 179.4,
+     "x1": 664.7,
+     "y1": 202.1
+    },
+    "caption": "Petty cash -> Cash box",
+    "cap": {
+     "x0": 578.8,
+     "y0": 147.4,
+     "x1": 762.8,
+     "y1": 173.4
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 2319,
+     "ext": {
+      "x0": 1158,
+      "x1": 1330,
+      "y0": 358,
+      "y1": 404
+     },
+     "want": {
+      "x0": 1157.6,
+      "x1": 1329.4,
+      "y0": 358.8,
+      "y1": 404.2
+     },
+     "gap": {
+      "x0": 0.4,
+      "x1": 0.6,
+      "y0": 0.8,
+      "y1": 0.2
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b1_hist",
+    "still": "a_b1_hist_016",
+    "box": {
+     "x0": 8,
+     "y0": 169.8,
+     "x1": 231,
+     "y1": 243.4
+    },
+    "caption": "inside the file: its own history, 2 entries",
+    "cap": {
+     "x0": 8,
+     "y0": 137.8,
+     "x1": 319.9,
+     "y1": 163.8
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 6960,
+     "ext": {
+      "x0": 16,
+      "x1": 462,
+      "y0": 340,
+      "y1": 486
+     },
+     "want": {
+      "x0": 16,
+      "x1": 462,
+      "y0": 339.6,
+      "y1": 486.8
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0,
+      "y0": 0.4,
+      "y1": 0.8
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b2_item0",
+    "still": "a_b2_item0_031",
+    "box": {
+     "x0": 34.9,
+     "y0": 234.3,
+     "x1": 182.7,
+     "y1": 251
+    },
+    "caption": "counted before anything is removed",
+    "cap": {
+     "x0": 34.9,
+     "y0": 202.3,
+     "x1": 324.7,
+     "y1": 228.3
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 3816,
+     "ext": {
+      "x0": 70,
+      "x1": 366,
+      "y0": 468,
+      "y1": 502
+     },
+     "want": {
+      "x0": 69.8,
+      "x1": 365.4,
+      "y0": 468.6,
+      "y1": 502
+     },
+     "gap": {
+      "x0": 0.2,
+      "x1": 0.6,
+      "y0": 0.6,
+      "y1": 0
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b2_item1",
+    "still": "a_b2_item1_044",
+    "box": {
+     "x0": 34.9,
+     "y0": 289.4,
+     "x1": 169.2,
+     "y1": 306.2
+    },
+    "caption": "the box is counted too",
+    "cap": {
+     "x0": 34.9,
+     "y0": 257.4,
+     "x1": 219.6,
+     "y1": 283.4
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 3480,
+     "ext": {
+      "x0": 70,
+      "x1": 338,
+      "y0": 578,
+      "y1": 612
+     },
+     "want": {
+      "x0": 69.8,
+      "x1": 338.4,
+      "y0": 578.8,
+      "y1": 612.4
+     },
+     "gap": {
+      "x0": 0.2,
+      "x1": 0.4,
+      "y0": 0.8,
+      "y1": 0.4
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b2_say",
+    "still": "a_b2_say_047",
+    "box": {
+     "x0": 8,
+     "y0": 309.7,
+     "x1": 231,
+     "y1": 376.8
+    },
+    "caption": "removed 2 items: 2 on page 1",
+    "cap": {
+     "x0": 8,
+     "y0": 277.7,
+     "x1": 243.6,
+     "y1": 303.7
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 6816,
+     "ext": {
+      "x0": 16,
+      "x1": 462,
+      "y0": 620,
+      "y1": 754
+     },
+     "want": {
+      "x0": 16,
+      "x1": 462,
+      "y0": 619.4,
+      "y1": 753.6
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0,
+      "y0": 0.6,
+      "y1": 0.4
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b3_top",
+    "still": "a_b3_top_050",
+    "box": {
+     "x0": 8,
+     "y0": 100.2,
+     "x1": 231,
+     "y1": 157
+    },
+    "caption": "listed: Document information 2",
+    "cap": {
+     "x0": 8,
+     "y0": 68.2,
+     "x1": 260.3,
+     "y1": 94.2
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 6508,
+     "ext": {
+      "x0": 16,
+      "x1": 462,
+      "y0": 200,
+      "y1": 314
+     },
+     "want": {
+      "x0": 16,
+      "x1": 462,
+      "y0": 200.4,
+      "y1": 314
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0,
+      "y0": 0.4,
+      "y1": 0
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b3_rev",
+    "still": "a_b3_rev_051",
+    "box": {
+     "x0": 8,
+     "y0": 221.2,
+     "x1": 231,
+     "y1": 334.4
+    },
+    "caption": "listed: Earlier saves kept inside",
+    "cap": {
+     "x0": 8,
+     "y0": 189.2,
+     "x1": 256.8,
+     "y1": 215.2
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 7920,
+     "ext": {
+      "x0": 16,
+      "x1": 462,
+      "y0": 442,
+      "y1": 668
+     },
+     "want": {
+      "x0": 16,
+      "x1": 462,
+      "y0": 442.4,
+      "y1": 668.8
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0,
+      "y0": 0.4,
+      "y1": 0.8
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b3_none",
+    "still": "a_b3_none_054",
+    "box": {
+     "x0": 8,
+     "y0": 108.6,
+     "x1": 226.9,
+     "y1": 142.4
+    },
+    "caption": "removable kinds left: 0",
+    "cap": {
+     "x0": 8,
+     "y0": 76.6,
+     "x1": 196.6,
+     "y1": 102.6
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 5904,
+     "ext": {
+      "x0": 16,
+      "x1": 454,
+      "y0": 218,
+      "y1": 284
+     },
+     "want": {
+      "x0": 16,
+      "x1": 453.8,
+      "y0": 217.2,
+      "y1": 284.8
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0.2,
+      "y0": 0.8,
+      "y1": 0.8
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   }
+  ],
+  "actions": [
+   {
+    "id": "a_b1_dbl_to_001",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 626.3,
+     "y": 190.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_dbl_click_002",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 626.3,
+     "y": 190.8
+    },
+    "pointerPixels": 1760
+   },
+   {
+    "id": "a_b1_dbl_click2_003",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 626.3,
+     "y": 190.8
+    },
+    "pointerPixels": 1760
+   },
+   {
+    "id": "a_b1_type_key_004",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 626.3,
+     "y": 190.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_type_key_005",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 626.3,
+     "y": 190.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_type_key_006",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 626.3,
+     "y": 190.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_type_key_007",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 626.3,
+     "y": 190.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_type_key_008",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 626.3,
+     "y": 190.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_type_key_009",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 626.3,
+     "y": 190.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_type_key_010",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 626.3,
+     "y": 190.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_type_key_011",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 626.3,
+     "y": 190.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_ret_012",
+    "kind": "return",
+    "key": "r",
+    "pointer": {
+     "x": 626.3,
+     "y": 190.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_cell_013",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 626.3,
+     "y": 190.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_look_to_014",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 56.3,
+     "y": 406.8
+    },
+    "pointerPixels": 179
+   },
+   {
+    "id": "a_b1_look_click_015",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 56.3,
+     "y": 406.8
+    },
+    "pointerPixels": 1107
+   },
+   {
+    "id": "a_b1_hist_016",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 56.3,
+     "y": 406.8
+    },
+    "pointerPixels": 179
+   },
+   {
+    "id": "a_b2_txt_to_017",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 91.4,
+     "y": 139.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_txt_click_018",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 91.4,
+     "y": 139.1
+    },
+    "pointerPixels": 1709
+   },
+   {
+    "id": "a_b2_type_key_019",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 91.4,
+     "y": 139.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_type_key_020",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 91.4,
+     "y": 139.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_type_key_021",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 91.4,
+     "y": 139.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_type_key_022",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 91.4,
+     "y": 139.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_type_key_023",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 91.4,
+     "y": 139.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_type_key_024",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 91.4,
+     "y": 139.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_type_key_025",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 91.4,
+     "y": 139.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_type_key_026",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 91.4,
+     "y": 139.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_type_key_027",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 91.4,
+     "y": 139.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_type_key_028",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 91.4,
+     "y": 139.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_type_key_029",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 91.4,
+     "y": 139.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_txt_ret_030",
+    "kind": "return",
+    "key": "r",
+    "pointer": {
+     "x": 91.4,
+     "y": 139.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_item0_031",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 91.4,
+     "y": 139.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_boxbtn_to_032",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 56,
+     "y": 101.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_boxbtn_click_033",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 56,
+     "y": 101.1
+    },
+    "pointerPixels": 1779
+   },
+   {
+    "id": "a_b2_drag_to_034",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 1199.2,
+     "y": 214.3
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_drag_press_035",
+    "kind": "press",
+    "key": "p",
+    "pointer": {
+     "x": 1199.2,
+     "y": 214.3
+    },
+    "pointerPixels": 1713
+   },
+   {
+    "id": "a_b2_drag_drag_036",
+    "kind": "drag",
+    "key": null,
+    "pointer": {
+     "x": 1211.4,
+     "y": 218.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_drag_drag_037",
+    "kind": "drag",
+    "key": null,
+    "pointer": {
+     "x": 1223.5,
+     "y": 222
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_drag_drag_038",
+    "kind": "drag",
+    "key": null,
+    "pointer": {
+     "x": 1235.7,
+     "y": 225.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_drag_drag_039",
+    "kind": "drag",
+    "key": null,
+    "pointer": {
+     "x": 1247.8,
+     "y": 229.6
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_drag_drag_040",
+    "kind": "drag",
+    "key": null,
+    "pointer": {
+     "x": 1260,
+     "y": 233.4
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_drag_drag_041",
+    "kind": "drag",
+    "key": null,
+    "pointer": {
+     "x": 1272.1,
+     "y": 237.3
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_drag_drag_042",
+    "kind": "drag",
+    "key": null,
+    "pointer": {
+     "x": 1284.3,
+     "y": 241.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_drag_release_043",
+    "kind": "release",
+    "key": "u",
+    "pointer": {
+     "x": 1284.3,
+     "y": 241.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_item1_044",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 1284.3,
+     "y": 241.1
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_go_to_045",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 41.4,
+     "y": 221.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_go_click_046",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 41.4,
+     "y": 221.8
+    },
+    "pointerPixels": 1754
+   },
+   {
+    "id": "a_b2_say_047",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 41.4,
+     "y": 221.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_look_to_048",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 56.3,
+     "y": 98.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_look_click_049",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 56.3,
+     "y": 98.2
+    },
+    "pointerPixels": 1709
+   },
+   {
+    "id": "a_b3_top_050",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 56.3,
+     "y": 98.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_rev_051",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 56.3,
+     "y": 98.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_all_to_052",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 107.3,
+     "y": 237
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_all_click_053",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 107.3,
+     "y": 237
+    },
+    "pointerPixels": 1708
+   },
+   {
+    "id": "a_b3_none_054",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 107.3,
+     "y": 237
+    },
+    "pointerPixels": 652
+   }
+  ],
+  "drags": [
+   {
+    "act": "b2_drag",
+    "steps": 7,
+    "from": {
+     "x": 1199.2,
+     "y": 214.3
+    },
+    "to": {
+     "x": 1284.3,
+     "y": 241.1
+    },
+    "film_frames": 35,
+    "film_seconds": 1.46
+   }
+  ],
+  "requests": {
+   "total": 37,
+   "nonGet": [],
+   "external": [],
+   "tabs": 0,
+   "tabList": [
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo"
+   ],
+   "errors": []
+  },
+  "witness": {
+   "rdx": {
+    "line": "§RDX-VERDICT PASS judged=79 failed=0 cases=7 inconclusive=0",
+    "mutantsLine": "§RDX-MUTANTS killed=8/8",
+    "judged": 79,
+    "failed": 0,
+    "cases": 7,
+    "inconclusive": 0,
+    "mutantsKilled": 8,
+    "mutants": 8
+   },
+   "aud": {
+    "line": "§AUD-VERDICT PASS judged=43 failed=0 cases=4 inconclusive=0",
+    "mutantsLine": "§AUD-MUTANTS killed=6/6",
+    "judged": 43,
+    "failed": 0,
+    "cases": 4,
+    "inconclusive": 0,
+    "mutantsKilled": 6,
+    "mutants": 6
+   }
+  },
+  "corpus": {
+   "source": "prompts/PDF_EDITING_BASICS.md F1.6 (the witnesses' own logged corpus lines §RDXC-COUNTS, §RDXC-VERDICT, §RDXC-PAGE-VERDICT)",
+   "files": 90,
+   "withText": 84,
+   "redactOk": 80,
+   "refused": 4,
+   "gone": 80,
+   "notGone": 0,
+   "info": 89,
+   "xmp": 78,
+   "embedded": 70,
+   "cleanOk": 90,
+   "cleanKindsLeft": 0,
+   "cleanTextOk": 90,
+   "pixelTried": 88,
+   "pixelSame": 88,
+   "pageTried": 84,
+   "pageRedacted": 80,
+   "pageUndoEmpty": 80,
+   "attachTried": 4,
+   "attachThenOk": 3,
+   "crashes": 0,
+   "verdictLine": "§RDXC-VERDICT PASS files=90 redacted=80/84 gone=80 notGone=0 textDiffers=0 pagesDiffer=0 crashes=0 cleanOk=90/90 cleanKindsLeft=0 cleanTextDiffers=0",
+   "pageVerdictLine": "§RDXC-PAGE-VERDICT PASS tried=84 redactedThroughPage=80 gone=80 textOk=80 undoEmpty=80 newChainOk=80 crashes=0 pageErrors=0"
+  },
+  "offline": {
+   "line": "§PDFOFFLINE-VERDICT PASS judged=38",
+   "judged": 38,
+   "control": "§PDFOFFLINE-CONTROL status=ERR"
+  },
+  "witnessMutantsAll": true,
+  "actSummary": {
+   "actions": [
+    "b1",
+    "b1_audit",
+    "b2_txt",
+    "b2_boxbtn",
+    "b2_drag",
+    "b2_go",
+    "b3_look",
+    "b3_rev",
+    "b3_all"
+   ],
+   "frames_with_pointer": 54,
+   "min_pointer_pixels": 179,
+   "typed_keys": 19,
+   "returns": 2,
+   "clicks": 8,
+   "presses": 1,
+   "releases": 1,
+   "highlights": 8,
+   "highlights_ok": 8,
+   "drags": [
+    {
+     "act": "b2_drag",
+     "steps": 7,
+     "from": {
+      "x": 1199.2,
+      "y": 214.3
+     },
+     "to": {
+      "x": 1284.3,
+      "y": 241.1
+     },
+     "film_frames": 35,
+     "film_seconds": 1.46
+    }
+   ],
+   "act_frames": 401
+  }
+ },
+ "pdfErrors": [],
+ "liveEqMainEnd": {
+  "files": {
+   "pdf/index.html": "1fdd3b15/1fdd3b15",
+   "pdf/redact.js": "82fa19c4/82fa19c4",
+   "pdf/redact_ui.js": "b571d9ea/b571d9ea",
+   "pdf/audit.js": "60ec67f9/60ec67f9",
+   "pdf/audit_ui.js": "6631d037/6631d037",
+   "pdf/edit_layer.js": "32f44e3b/32f44e3b",
+   "pdf/pdf_write.js": "f3f2cff9/f3f2cff9",
+   "pdf/pdf_history.js": "a499c4d5/a499c4d5",
+   "pdf/pdf_open.js": "0ed3113d/0ed3113d",
+   "pdf/sw.js": "31cec05f/31cec05f"
+  },
+  "differ": [],
+  "minifiedMarkers": {
+   "erp": "not used by this film"
+  },
+  "at": "2026-12-02T12:11:03.477Z",
+  "overlayHash": "none"
+ }
+}

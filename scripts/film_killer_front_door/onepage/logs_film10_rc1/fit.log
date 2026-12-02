@@ -1,0 +1,11 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT b1 cue=13.97 room=10.36 dur=9.46 -> DETAIL slack=+0.90 words=32
+§NARR_FIT b2 cue=36.38 room=21.90 dur=20.99 -> DETAIL slack=+0.91 words=69
+§NARR_FIT b3 cue=69.17 room=14.91 dur=14.00 -> DETAIL slack=+0.91 words=39
+§NARR_TONE b3#0 F WH rose=0st endDelta=-2.2st want=fall OK "What else does a file carry?"
+§NARR_FIT b4 cue=87.34 room=8.86 dur=7.95 -> DETAIL slack=+0.91 words=20
+§NARR_FIT close cue=96.80 room=6.11 dur=5.19 -> DETAIL slack=+0.92 words=14
+§NARR_FIT invite cue=103.51 room=3.11 dur=2.20 -> DETAIL slack=+0.91 words=6
+§NARR_FIT prior cue=107.22 room=9.40 dur=5.49 -> DETAIL slack=+3.91 words=18

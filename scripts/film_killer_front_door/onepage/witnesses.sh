@@ -15,6 +15,11 @@ if [ "${FILM:-}" = ei0 ]; then   # Malaysian E-Invoice Integration CH 0 (EINVOIC
   EINV_MUTANTS=1 node erp/tests/witness_einv_shell.js > $LOGD/w_einvshell_local.log 2>&1
   env -u DBUS_SESSION_BUS_ADDRESS node erp/tests/witness_einv_shell_live.js > $LOGD/w_einvshell_live_local.log 2>&1
   echo "§WITNESSES_DONE" > $LOGD/w_done.flag; exit 0; fi
+if [ "${FILM:-}" = 10 ]; then   # FILM 10 REDACTION (PDF_EDITING_BASICS F1): W-REDACT and W-AUDIT on THIS main checkout (none takes a *_URL; the build's LIVE_EQ_MAIN proves the live site serves the same files), mutants on, and W-PDF-OFFLINE
+  env -u DBUS_SESSION_BUS_ADDRESS RDX_MUTANTS=1 node pdf/tests/witness_redact.js > $LOGD/w_redact.log 2>&1
+  env -u DBUS_SESSION_BUS_ADDRESS AUD_MUTANTS=1 node pdf/tests/witness_audit.js > $LOGD/w_audit.log 2>&1
+  env -u DBUS_SESSION_BUS_ADDRESS node pdf/tests/witness_pdf_offline.js > $LOGD/w_pdf_offline.log 2>&1
+  echo "§WITNESSES_DONE" > $LOGD/w_done.flag; exit 0; fi
 if [ "${FILM:-}" = 8 ]; then   # FILM 8 EDITING BASICS (PDF_EDITING_BASICS E1-E4): the five witnesses serve the page from THIS main checkout (none takes a *_URL); the build's own LIVE_EQ_MAIN proves the live site serves the same files
   for w in edit_pages:EPG add_text:ATX pictures_a:PICA pictures_b:PICB form_fill:FF; do n=${w%%:*}; P=${w##*:}; env -u DBUS_SESSION_BUS_ADDRESS ${P}_MUTANTS=1 node pdf/tests/witness_$n.js > $LOGD/w_$n.log 2>&1; done
   env -u DBUS_SESSION_BUS_ADDRESS node pdf/tests/witness_pdf_offline.js > $LOGD/w_pdf_offline.log 2>&1   # rc2: W-PDF-OFFLINE (server stopped, the page's files answer from the service worker): the verdict line is the only thing that lets a card say the network can be off

@@ -1,0 +1,55 @@
+§INK OK   still=b1_before page=1 drawn=true ink=0.00537 ref=0.00537 picture_ink=0.01521 picture_ref=0.01521 waitedMs=872
+§INK OK   still=b1_audit page=1 drawn=true ink=0.00534 ref=0.00537 picture_ink=0.01704 picture_ref=0.01704 waitedMs=601
+§INK OK   still=b2_done page=1 drawn=true ink=0.00774 ref=0.00774 picture_ink=0.02222 picture_ref=0.02222 waitedMs=872
+§INK OK   still=b3_list page=1 drawn=true ink=0.00478 ref=0.00478 picture_ink=0.01922 picture_ref=0.01922 waitedMs=882
+§INK OK   still=b3_list2 page=1 drawn=true ink=0.00478 ref=0.00478 picture_ink=0.01931 picture_ref=0.01931 waitedMs=593
+§INK OK   still=b3_after page=1 drawn=true ink=0.00478 ref=0.00478 picture_ink=0.02107 picture_ref=0.02107 waitedMs=587
+§INK_CONTROL blank canvas rejected=true not-drawn rejected=true blank picture of a drawn canvas rejected=true good page accepted=true (the check can fail)
+§INK_VERDICT PASS stills=6 bad=0
+§BANNER_CONTROL a cropped-out, an undrawn and a blank-picture banner are rejected: true
+§BANNER_VERDICT N/A stills=0 bad=0
+§LIT_CONTROL fewer than three lit cells are rejected: true
+§LIT_VERDICT N/A stills=0 bad=0
+§WIN_CONTROL a window that does not hold the named record, and a blank picture, are rejected: true
+§WIN_VERDICT N/A stills=0 bad=0
+§TOP OK   still=b1_before kind=canvas cutThrough=0
+§TOP OK   still=b1_before kind=dom cutThrough=0
+§TOP OK   still=b1_before kind=pixels cutThrough=0
+§TOP OK   still=b1_hist kind=canvas cutThrough=0
+§TOP OK   still=b1_hist kind=dom cutThrough=0
+§TOP OK   still=b1_hist kind=pixels cutThrough=0
+§TOP OK   still=b1_audit kind=canvas cutThrough=0
+§TOP OK   still=b1_audit kind=dom cutThrough=0
+§TOP OK   still=b1_audit kind=pixels cutThrough=0
+§TOP OK   still=b2_txt kind=canvas cutThrough=0
+§TOP OK   still=b2_txt kind=dom cutThrough=0
+§TOP OK   still=b2_txt kind=pixels cutThrough=0
+§TOP OK   still=b2_go_click kind=canvas cutThrough=0
+§TOP OK   still=b2_go_click kind=dom cutThrough=0
+§TOP OK   still=b2_go_click kind=pixels cutThrough=0
+§TOP OK   still=b2_say kind=canvas cutThrough=0
+§TOP OK   still=b2_say kind=dom cutThrough=0
+§TOP OK   still=b2_say kind=pixels cutThrough=0
+§TOP OK   still=b2_done kind=canvas cutThrough=0
+§TOP OK   still=b2_done kind=dom cutThrough=0
+§TOP OK   still=b2_done kind=pixels cutThrough=0
+§TOP OK   still=b3_look kind=canvas cutThrough=0
+§TOP OK   still=b3_look kind=dom cutThrough=0
+§TOP OK   still=b3_look kind=pixels cutThrough=0
+§TOP OK   still=b3_list kind=canvas cutThrough=0
+§TOP OK   still=b3_list kind=dom cutThrough=0
+§TOP OK   still=b3_list kind=pixels cutThrough=0
+§TOP OK   still=b3_list2 kind=canvas cutThrough=0
+§TOP OK   still=b3_list2 kind=dom cutThrough=0
+§TOP OK   still=b3_list2 kind=pixels cutThrough=0
+§TOP OK   still=b3_all_to kind=canvas cutThrough=0
+§TOP OK   still=b3_all_to kind=dom cutThrough=0
+§TOP OK   still=b3_all_to kind=pixels cutThrough=0
+§TOP OK   still=b3_all_click kind=canvas cutThrough=0
+§TOP OK   still=b3_all_click kind=dom cutThrough=0
+§TOP OK   still=b3_all_click kind=pixels cutThrough=0
+§TOP OK   still=b3_after kind=canvas cutThrough=0
+§TOP OK   still=b3_after kind=dom cutThrough=0
+§TOP OK   still=b3_after kind=pixels cutThrough=0
+§TOP_CONTROL a deliberately mis-cropped still is measured as cut: true [["canvas",1]]
+§TOP_VERDICT PASS stills=39 bad=0 reframed=0

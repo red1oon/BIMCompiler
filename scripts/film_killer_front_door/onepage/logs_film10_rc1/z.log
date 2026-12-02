@@ -1,0 +1,7 @@
+§Z beat=b1 step=b1_067.png->b1_068.png changed_pixels=707056 share=68.58%
+§Z beat=b1 step=b1_080.png->b1_081.png changed_pixels=9128 share=0.89%
+§Z beat=b2 step=b2_063.png->b2_064.png changed_pixels=41881 share=4.06%
+§Z beat=b2 step=b2_077.png->b2_078.png changed_pixels=14240 share=1.38%
+§Z beat=b3 step=b3_073.png->b3_074.png changed_pixels=106636 share=10.34%
+§Z beat=b4 step=b4_044.png->b4_045.png changed_pixels=116617 share=11.31%
+§Z_VERDICT PASS steps=6 no_op=0

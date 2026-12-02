@@ -1,0 +1,11 @@
+§GUARD novelty words (new, first, unique, only; the licence name GPL-2.0-only is an SPDX id, not a claim) on any card or strip: none
+§GUARD cards: 78 numbers printed on the cards and in the strip, each a number of facts.json / credits.json (0 of them are a half-typed prefix of such a number, while the keys are still being pressed): yes
+§GUARD_CONTROL planted number on a card is REJECTED
+§GUARD FILM 8 claim words (perfect, just like Word, legal / valid / certified / binding signature, signed, every / any / all pdf, fully) in the cards: none
+§GUARD FILM 8 "digital signature" / "legal signature" words in the cards: none
+§GUARD FILM 8 "digital signature" words in the text captured from the live page (facts.json f8): none ; stills whose visible text was scanned: 6 with the words: 0
+§GUARD FILM 8 offline / network-off claim in the cards: yes, with §PDFOFFLINE-VERDICT PASS judged=38 behind it
+§GUARD_CONTROL FILM 8: planted "works just like Word", "a legal signature", "perfect", "a digital signature", "not a legal digital signature" and "Works offline" are REJECTED (the guard can fail)
+§GUARD FILM 10 promise words (guarantee, secure, safe, permanent, unrecoverable, cannot be recovered, impossible, foolproof, anonymise, completely, 100%) in the cards: none
+§GUARD_CONTROL FILM 10: planted "this is secure", "it cannot be recovered" and "a guarantee" are REJECTED (the guard can fail)
+§GUARD_VERDICT cards PASS facts=84 bad=0

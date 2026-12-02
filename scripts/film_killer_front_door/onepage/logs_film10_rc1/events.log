@@ -1,0 +1,40 @@
+§EVAUDIO a1 cues=274 onset_after_cue_ms: worst=22.90 {'k': 7.57, 'r': 11.37, 'c': 1.52, 'p': 0.75, 'u': 0.94} tolerance=25.0 bad=0
+§EVAUDIO a2 key_track_in_film_audio lag_ms=0.00 peak_over_next_ms_window=13.20
+§EVENTS cue_for_every_keyed_act_still: acts_with_a_key=31 missing_cue=0
+§EVENTS act=ans:b1_before typed=0 clicks=0 returns=0 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS act=b1_dbl typed=0 clicks=2 returns=0 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS act=b1_type typed=8 clicks=0 returns=0 presses=0 releases=0 drag_steps=0 key_gap_s=0.1666 constant=true ok=true
+§EVENTS act=b1 typed=0 clicks=0 returns=1 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS act=b1_cell typed=0 clicks=0 returns=0 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS act=b1_look typed=0 clicks=1 returns=0 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS act=b1_hist typed=0 clicks=0 returns=0 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS act=ans:b1_audit typed=0 clicks=0 returns=0 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS act=b2_txt typed=0 clicks=1 returns=1 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS act=b2_type typed=11 clicks=0 returns=0 presses=0 releases=0 drag_steps=0 key_gap_s=0.1666 constant=true ok=true
+§EVENTS act=b2_item0 typed=0 clicks=0 returns=0 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS act=b2_boxbtn typed=0 clicks=1 returns=0 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS act=b2_drag typed=0 clicks=0 returns=0 presses=1 releases=1 drag_steps=7 press_before_release=true held_s=1.04 ok=true
+§EVENTS act=b2_item1 typed=0 clicks=0 returns=0 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS act=b2_go typed=0 clicks=1 returns=0 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS act=b2_say typed=0 clicks=0 returns=0 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS act=ans:b2_done typed=0 clicks=0 returns=0 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS act=b3_look typed=0 clicks=1 returns=0 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS act=b3_top typed=0 clicks=0 returns=0 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS act=ans:b3_list typed=0 clicks=0 returns=0 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS act=b3_rev typed=0 clicks=0 returns=0 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS act=ans:b3_list2 typed=0 clicks=0 returns=0 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS act=b3_all typed=0 clicks=1 returns=0 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS act=b3_none typed=0 clicks=0 returns=0 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS act=ans:b3_after typed=0 clicks=0 returns=0 presses=0 releases=0 drag_steps=0 ok=true
+§EVENTS typed_keys act=b1_type stills=8 characters=8 ok=true
+§EVENTS typed_keys act=b2_type stills=11 characters=11 ok=true
+§EVENTS sound_cues clicks facts=8 cues=8 | presses 1/1 | releases 1/1 ok=true
+§EVENTS_HL act=b1_cell t=11.71s live_box_inside_window_with_6px=true caption_inside=true frame_box={"x0":740.9,"x1":850.8,"y0":541.6,"y1":570.7} orange_extents={"x0":742,"x1":851,"y0":542,"y1":570} gap_px={"x0":1.1,"x1":0.2,"y0":0.4,"y1":0.7} (tolerance 8) sides=true control(shifted 150 css px) equal=false ok=true
+§EVENTS_HL act=b1_hist t=13.17s live_box_inside_window_with_6px=true caption_inside=true frame_box={"x0":10.2,"x1":295.7,"y0":529.3,"y1":623.6} orange_extents={"x0":10,"x1":296,"y0":530,"y1":623} gap_px={"x0":0.2,"x1":0.3,"y0":0.7,"y1":0.6} (tolerance 8) sides=true control(shifted 150 css px) equal=false ok=true
+§EVENTS_HL act=b2_item0 t=31.21s live_box_inside_window_with_6px=true caption_inside=true frame_box={"x0":44.7,"x1":233.9,"y0":611.9,"y1":633.3} orange_extents={"x0":46,"x1":234,"y0":612,"y1":634} gap_px={"x0":1.3,"x1":0.1,"y0":0.1,"y1":0.7} (tolerance 8) sides=true control(shifted 150 css px) equal=false ok=true
+§EVENTS_HL act=b2_item1 t=34.13s live_box_inside_window_with_6px=true caption_inside=true frame_box={"x0":44.7,"x1":216.6,"y0":682.4,"y1":703.9} orange_extents={"x0":46,"x1":216,"y0":683,"y1":704} gap_px={"x0":1.3,"x1":0.6,"y0":0.6,"y1":0.1} (tolerance 8) sides=true control(shifted 150 css px) equal=false ok=true
+§EVENTS_HL act=b2_say t=35.58s live_box_inside_window_with_6px=true caption_inside=true frame_box={"x0":10.2,"x1":295.7,"y0":708.4,"y1":794.3} orange_extents={"x0":10,"x1":296,"y0":710,"y1":794} gap_px={"x0":0.2,"x1":0.3,"y0":1.6,"y1":0.3} (tolerance 8) sides=true control(shifted 150 css px) equal=false ok=true
+§EVENTS_HL act=b3_top t=63.42s live_box_inside_window_with_6px=true caption_inside=true frame_box={"x0":10.2,"x1":295.7,"y0":440.3,"y1":513} orange_extents={"x0":10,"x1":296,"y0":440,"y1":512} gap_px={"x0":0.2,"x1":0.3,"y0":0.3,"y1":1} (tolerance 8) sides=true control(shifted 150 css px) equal=false ok=true
+§EVENTS_HL act=b3_rev t=65.67s live_box_inside_window_with_6px=true caption_inside=true frame_box={"x0":10.2,"x1":295.7,"y0":595.1,"y1":740} orange_extents={"x0":10,"x1":296,"y0":596,"y1":740} gap_px={"x0":0.2,"x1":0.3,"y0":0.9,"y1":0} (tolerance 8) sides=true control(shifted 150 css px) equal=false ok=true
+§EVENTS_HL act=b3_none t=68.38s live_box_inside_window_with_6px=true caption_inside=true frame_box={"x0":10.2,"x1":290.4,"y0":451,"y1":494.3} orange_extents={"x0":10,"x1":290,"y0":452,"y1":494} gap_px={"x0":0.2,"x1":0.4,"y0":1,"y1":0.3} (tolerance 8) sides=true control(shifted 150 css px) equal=false ok=true
+§EVENTS_VERDICT PASS judged=38 bad=0 audio: cues=274 worst_onset_ms=22.9 lag_ms=0 highlights=8

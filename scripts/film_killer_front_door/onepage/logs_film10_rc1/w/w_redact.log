@@ -1,0 +1,106 @@
+Warning: Cannot polyfill `DOMMatrix`, rendering may be broken: "Error: Cannot find module 'canvas'
+Require stack:
+- /tmp/wt-film8-ootb/modeller/lib/pdfjs/pdf.min.js
+- /tmp/wt-film8-ootb/pdf/tests/witness_redact.js".
+Warning: Cannot polyfill `Path2D`, rendering may be broken: "Error: Cannot find module 'canvas'
+Require stack:
+- /tmp/wt-film8-ootb/modeller/lib/pdfjs/pdf.min.js
+- /tmp/wt-film8-ootb/pdf/tests/witness_redact.js".
+  §RDX-CHECK case=RD2 key=positive-control OK rule="the raw scan finds the word in the input in several places (drawn text of both pages, the history stream, the file's own strings): 10 places, readers ["poppler","ghostscript","pdfminer","pdfdetach:_door_history.jsonl","pdfinfo"]"
+  §RDX-CHECK case=RD2 key=negative-control OK rule="the same scan finds a string that is not in the file nowhere (so "nowhere" can be said)"
+  §RDX-CHECK case=RD2 key=edited-only-leaks OK rule="a file only EDITED (the title line replaced, history embedded): the same scan still finds the word in 11 places (Info, XMP, bookmark, history, page 2)"
+  §RDX-CHECK case=RD2 key=ok-classi OK rule="Redact "Zorblat" everywhere (classic + incremental revision + history): ok, 3 items on pages 1 and 2"
+  §RDX-CHECK case=RD2 key=nowhere-classi OK rule="the raw scan (every stream inflated; raw, UTF-16, hex, drawn text) AND poppler, ghostscript, pdfminer, pdfdetach, pdfinfo find "Zorblat" (any case) NOWHERE in the redacted file"
+  §RDX-CHECK case=RD2 key=text-kept-classi OK rule="every other word still reads back: the only words gone are pieces of the secret (["Zorblat","Zorblat","Zorblat"]), none added"
+  §RDX-CHECK case=RD2 key=ok-object OK rule="Redact "Zorblat" everywhere (object streams + history): ok, 3 items on pages 1 and 2"
+  §RDX-CHECK case=RD2 key=nowhere-object OK rule="the raw scan (every stream inflated; raw, UTF-16, hex, drawn text) AND poppler, ghostscript, pdfminer, pdfdetach, pdfinfo find "Zorblat" (any case) NOWHERE in the redacted file"
+  §RDX-CHECK case=RD2 key=text-kept-object OK rule="every other word still reads back: the only words gone are pieces of the secret (["Zorblat","Zorblat","Zorblat"]), none added"
+  §RDX-CHECK case=RD2 key=rect-ok OK rule="a rectangle drawn over the word on page 1: ok, 1 item"
+  §RDX-CHECK case=RD2 key=rect-outside-content OK rule="no copy outside the page content is left: every place the raw scan still finds the word is a page content stream (the occurrences that were not selected): ["stream 8 (drawn text)","stream 9 (inflated):HEX","stream 9 (drawn text)"]"
+  §RDX-CHECK case=RD3 key=ok OK rule="Redact "Zorblat" on page 1 of the plain kitchen file: ok"
+  §RDX-CHECK case=RD3 key=untouched OK rule="the fonts (4,5), the page tree (1) and page 2 (object 7) are byte-for-byte the input's objects of the same number"
+  §RDX-CHECK case=RD3 key=page2-content OK rule="page 2's content stream (object 9) is byte-identical to the input's"
+  §RDX-CHECK case=RD3 key=changed-set OK rule="the objects that changed are only page 1's content (8) and those that held the word or must change with it (the page object for its annotations, the catalog for the dropped metadata, the info, a bookmark): 2,3,6,8,11,14"
+  §RDX-CHECK case=RD3 key=page2-pixels OK rule="page 2 renders pixel-identical (poppler 80 dpi)"
+  §RDX-CHECK case=RD3 key=page1-pixels OK rule="page 1: 1747 pixels differ, 0 of them outside the removed words' boxes and the removed comment's icon (must be 0, and some must differ)"
+  §RDX-CHECK case=RD4 key=span-ok OK rule="the word split over two text operators ("Zor" + "blat") and once whole on page 1: ok, 2 items"
+  §RDX-CHECK case=RD4 key=span-line OK rule="the split occurrence is gone from BOTH operators: the line now reads "Quasar plan: to lead the work" (poppler) and nothing of the word is left on page 1"
+  §RDX-CHECK case=RD4 key=span-kept-in-place OK rule="every kept word of page 1 stays where it was: 22 words compared, largest shift 0.0000 pt (< 0.01)"
+  §RDX-CHECK case=RD4 key=part-of-run OK rule="only the word "cash" goes out of "Petty cash" and "Cash at bank" (a subset font): ["Cash","cash"]"
+  §RDX-CHECK case=RD4 key=part-kept-in-place OK rule="the rest of those two lines stays in place: 29 words, largest shift 0.0000 pt"
+  §RDX-CHECK case=RD4 key=half-run-rect OK rule="a rectangle over "bank" removes "bank" and nothing else from "Cash at bank": {"removed":["bank"],"added":[]}"
+  §RDX-CHECK case=RD4 key=half-kept-in-place OK rule=""Cash" and "at" stay in place: 30 words, largest shift 0.0000"
+  §RDX-CHECK case=RD4 key=other-page OK rule="a target on page 1 leaves page 2 pixel-identical"
+  §RDX-CHECK case=RD5 key=rotated-text OK rule="rotated-text: refused "rotated-text", ok=false, the bytes are the input's (sha256 equal), a message is given"
+  §RDX-CHECK case=RD5 key=unreadable-text OK rule="unreadable-text: refused "unreadable-text", ok=false, the bytes are the input's (sha256 equal), a message is given"
+  §RDX-CHECK case=RD5 key=form-field-under-box OK rule="form-field-under-box: refused "form-field-under-box", ok=false, the bytes are the input's (sha256 equal), a message is given"
+  §RDX-CHECK case=RD5 key=form-field-text OK rule="form-field-text: refused "form-field-under-box", ok=false, the bytes are the input's (sha256 equal), a message is given"
+  §RDX-CHECK case=RD5 key=picture-under-box OK rule="picture-under-box: refused "picture-under-box", ok=false, the bytes are the input's (sha256 equal), a message is given"
+  §RDX-CHECK case=RD5 key=picture-allowed OK rule="with allowPictures the text goes and the picture stays, said as notReached "picture-under-box" (text only)"
+  §RDX-CHECK case=RD5 key=attachment-holds-it OK rule="attachment-holds-it: refused "still-in-file", ok=false, the bytes are the input's (sha256 equal), a message is given"
+  §RDX-CHECK case=RD5 key=form-xobject-text OK rule="form-xobject-text: refused "still-in-file", ok=false, the bytes are the input's (sha256 equal), a message is given"
+  §RDX-CHECK case=RD5 key=rotated-page OK rule="rotated-page: refused "rotated-page", ok=false, the bytes are the input's (sha256 equal), a message is given"
+  §RDX-CHECK case=RD5 key=shared-content OK rule="shared-content: refused "shared-content", ok=false, the bytes are the input's (sha256 equal), a message is given"
+  §RDX-CHECK case=RD5 key=no-text-found-box OK rule="no-text-found-box: refused "no-text-found", ok=false, the bytes are the input's (sha256 equal), a message is given"
+  §RDX-CHECK case=RD5 key=no-text-found-text OK rule="no-text-found-text: refused "no-text-found", ok=false, the bytes are the input's (sha256 equal), a message is given"
+  §RDX-CHECK case=RD5 key=bad-target-empty OK rule="bad-target-empty: refused "bad-target", ok=false, the bytes are the input's (sha256 equal), a message is given"
+  §RDX-CHECK case=RD5 key=bad-target-box OK rule="bad-target-box: refused "bad-target", ok=false, the bytes are the input's (sha256 equal), a message is given"
+  §RDX-CHECK case=RD5 key=no-such-page OK rule="no-such-page: refused "no-such-page", ok=false, the bytes are the input's (sha256 equal), a message is given"
+  §RDX-CHECK case=RD5 key=all-or-nothing OK rule="one good target (a word that exists) + one refused target (page 9) in one call: the whole call is refused, nothing written, bytes = the input"
+  §RDX-CHECK case=RD5 key=not-a-pdf OK rule="bytes that are not a PDF: refused by name, no crash"
+  §RDX-CHECK case=RD6 key=before-class OK rule="the input had what the copy must lose (classic + incremental): revisions 1, object streams 0, unreferenced 1, /ID 1, history file"
+  §RDX-CHECK case=RD6 key=after-class OK rule="the copy: 0 revisions, 0 object streams, 0 unreferenced, no /ID, no embedded history, no trailing bytes"
+  §RDX-CHECK case=RD6 key=opens-class OK rule="poppler (pdfinfo), ghostscript and pdf.js open the copy with the input's 2 pages; pdfdetach lists no history file"
+  §RDX-CHECK case=RD6 key=header-class OK rule="the copy begins %PDF-1., ends %%EOF, one cross-reference (one startxref)"
+  §RDX-CHECK case=RD6 key=before-objec OK rule="the input had what the copy must lose (object streams): revisions 0, object streams 1, unreferenced 1, /ID 1, history file"
+  §RDX-CHECK case=RD6 key=after-objec OK rule="the copy: 0 revisions, 0 object streams, 0 unreferenced, no /ID, no embedded history, no trailing bytes"
+  §RDX-CHECK case=RD6 key=opens-objec OK rule="poppler (pdfinfo), ghostscript and pdf.js open the copy with the input's 2 pages; pdfdetach lists no history file"
+  §RDX-CHECK case=RD6 key=header-objec OK rule="the copy begins %PDF-1., ends %%EOF, one cross-reference (one startxref)"
+  §RDX-CHECK case=RD1 key=positive-control OK rule="the raw scan finds a known string ("Zorblat") in a file that holds it, in drawn text and in the file's own strings"
+  §RDX-CHECK case=RD1 key=negative-control OK rule="it finds a string that is not there nowhere"
+  §RDX-CHECK case=RD1 key=target OK rule="the page offers "Petty cash" (cell B5) as an editable target"
+  §RDX-CHECK case=RD1 key=del-refused OK rule="Delete + Enter in the cell editor is REFUSED by name (reason=empty-text) and the file is unchanged (sha256 equal): deleting a word is not possible, so DEL cannot redact"
+  §RDX-CHECK case=RD1 key=replace-ok OK rule="typing "Cash box" over it is accepted (ok=true): this is the only way to remove a word in the editor"
+  §RDX-CHECK case=RD1 key=download OK rule="Download PDF hands over the edited file with the history inside it (historyInFile=true)"
+  §RDX-CHECK case=RD1 key=original OK rule="the ORIGINAL file: the text readers see "Petty cash" (poppler, ghostscript, pdfminer); the raw scan finds none (the font subset stores glyph numbers, not letters)"
+  §RDX-CHECK case=RD1 key=edited-page-clean OK rule="the EDITED file: no text reader sees "Petty cash" any more (poppler, ghostscript, pdfminer) - the content stream really was rewritten"
+  §RDX-CHECK case=RD1 key=edited-history-leaks OK rule="the EDITED file still holds "Petty cash": the raw scan finds it inside an inflated stream and pdfdetach finds it in _door_history.jsonl"
+  §RDX-CHECK case=RD1 key=history-is-a-copy OK rule="the history is a second copy of the WHOLE page, not only of the edit: its genesis holds the other cells as first read (Cash at bank, Receivables, Stock)"
+  §RDX-CHECK case=RD1 key=one-run-edit OK rule="a text RUN edited once: the original sentence is NOT in the history (the cell's before is empty), the replacement is"
+  §RDX-CHECK case=RD1 key=edit-undo-edit-leaks OK rule="edit, Ctrl+Z, edit again: the original sentence is in the history inside the downloaded file (raw scan: 2 places) while no text reader finds it in the pages"
+§RDX-EXP file=ledger edit="Petty cash"->"Cash box" delRefused=true original: raw=[] readers=["poppler","ghostscript","pdfminer"] edited: raw=["stream 30 (inflated):latin1","stream 30 (inflated):utf8"] readers=["pdfdetach:_door_history.jsonl"] historyBytes=2848
+  §RDX-CHECK case=RD7 key=edit-first OK rule="an ordinary edit first ("Cash at bank" -> "Cash box"): ok, one undo step, the history holds the page's cells (so "Petty cash" is in S.lines)"
+  §RDX-CHECK case=RD7 key=precondition OK rule="before Redact: undo steps = 1 and the history text contains "Petty cash" (the leak the page must remove)"
+  §RDX-CHECK case=RD7 key=panel-counts OK rule="the panel says what the words would remove before anything is done: "×"Petty cash": 1 on page 1""
+  §RDX-CHECK case=RD7 key=drag-box OK rule="a real mouse drag over the figure adds a second item with its count, and its box is shown on the page: ["\"Petty cash\": 1 on page 1","Page 1 box: 1 on page 1"]"
+  §RDX-CHECK case=RD7 key=reopened OK rule="Redact removed 2 items and the page reopened the copy (§RDX-PAGE logged)"
+  §RDX-CHECK case=RD7 key=undo-gone OK rule="the undo and redo steps are gone (they held the unredacted file): undo=0 redo=0, the Undo button is disabled"
+  §RDX-CHECK case=RD7 key=new-chain OK rule="the history is a NEW chain of one entry, one cell "_door_redact!A1" that says what was done and when, and the kernel verifies it"
+  §RDX-CHECK case=RD7 key=no-needle-in-history OK rule="nothing of the removed text (nor the figure) is in the new chain's lines (bytes searched), and none of the page's old cells either"
+  §RDX-CHECK case=RD7 key=say OK rule="the panel says it in words: what was removed and that the history and undo steps from before are gone"
+  §RDX-CHECK case=RD7 key=ctrl-z-nothing OK rule="Ctrl+Z after Redact changes nothing: the file is the redacted one (no text reader finds "Petty cash"), no undo was logged"
+  §RDX-CHECK case=RD7 key=download-name OK rule="Download PDF names the file *_redacted.pdf and carries the new history"
+  §RDX-CHECK case=RD7 key=readers-downloaded OK rule="the DOWNLOADED file: no reader and no raw scan finds "Petty cash" or the redacted figure "1,333.01"; every other word reads back: the only words gone are those two removals and the words the earlier edit replaced (["1,333.01","Petty","at","bank","cash"]), the only word added is "box""
+  §RDX-CHECK case=RD7 key=history-in-file OK rule="the history inside the downloaded file is the new chain: it verifies and holds no "Petty cash", no "1,333.01" and no "Receivables""
+  §RDX-CHECK case=RD7 key=edit-after OK rule="an ordinary edit after the redaction works (ok=true) and has its own undo step"
+  §RDX-CHECK case=RD7 key=still-nothing OK rule="after that edit the downloaded file still holds nothing of the removed text (raw scan + readers + history), and its history (the redaction note + the edit) verifies"
+  §RDX-CHECK case=RD7 key=preview-refuses OK rule="a file whose ATTACHED FILE holds the word: the panel says it before anything is done (""Zorblat": the removed text is still in the file: object 18 (EmbeddedFile). An attached file holds it: remove the attach...") and the Redact button is disabled"
+  §RDX-CHECK case=RD7 key=no-page-errors OK rule="no page error was raised during the whole flow"
+§RDX-LOG shippedWriteOk=10 refusedLines=16 sample="§RDX-WRITE ok=true targets=1 items=3 pages=1,2 glyphs=21 marker=2 scope=all cleaned={\"strings\":6,\"xmp\":1,\"history\":1,\"annots\":1,\"links\":1,\"objectsLive\":23,\"objectsWritten\":15} notReached=0 bytesIn=3764 bytesOut=3291 ms=31"
+§RDX-RD1 verdict=PASS judged=12 failed=0
+§RDX-RD2 verdict=PASS judged=11 failed=0
+§RDX-RD3 verdict=PASS judged=6 failed=0
+§RDX-RD4 verdict=PASS judged=8 failed=0
+§RDX-RD5 verdict=PASS judged=17 failed=0
+§RDX-RD6 verdict=PASS judged=8 failed=0
+§RDX-RD7 verdict=PASS judged=17 failed=0
+§RDX-VERDICT PASS judged=79 failed=0 cases=7 inconclusive=0
+§RDX-MUTANT history-kept kills=RD2 KILLED (verdict=FAIL judged=6 failed=3 mutant=history-kept)
+§RDX-MUTANT box-only kills=RD2 KILLED (verdict=FAIL judged=11 failed=4 mutant=box-only)
+§RDX-MUTANT first-run-only kills=RD4 KILLED (verdict=FAIL judged=8 failed=1 mutant=first-run-only)
+§RDX-MUTANT kern-ignored kills=RD4 KILLED (verdict=FAIL judged=8 failed=2 mutant=kern-ignored)
+§RDX-MUTANT orphans-kept kills=RD6 KILLED (verdict=FAIL judged=8 failed=3 mutant=orphans-kept)
+§RDX-MUTANT meta-kept kills=RD2 KILLED (verdict=FAIL judged=11 failed=3 mutant=meta-kept)
+§RDX-MUTANT undo-kept kills=RD7 KILLED (verdict=FAIL judged=17 failed=5 mutant=undo-kept)
+§RDX-MUTANT genesis-keeps-page kills=RD7 KILLED (verdict=FAIL judged=17 failed=5 mutant=genesis-keeps-page)
+§RDX-MUTANTS killed=8/8
