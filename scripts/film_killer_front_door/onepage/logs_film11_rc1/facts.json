@@ -1,0 +1,3196 @@
+{
+ "states": {
+  "b1_empty": {
+   "file": "shots/b1_empty.png",
+   "note": "the /xls page, empty, before a file is opened",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_open_to_001": {
+   "file": "shots/a_b1_open_to_001.png",
+   "note": "an action frame: b1_open_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_open_click_002": {
+   "file": "shots/a_b1_open_click_002.png",
+   "note": "an action frame: b1_open_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b1_grid": {
+   "file": "shots/b1_grid.png",
+   "note": "the made budget opened as a light grid",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_cell_to_003": {
+   "file": "shots/a_b1_cell_to_003.png",
+   "note": "an action frame: b1_cell_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_cell_click_004": {
+   "file": "shots/a_b1_cell_click_004.png",
+   "note": "an action frame: b1_cell_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_type_key_005": {
+   "file": "shots/a_b1_type_key_005.png",
+   "note": "an action frame: b1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_type_key_006": {
+   "file": "shots/a_b1_type_key_006.png",
+   "note": "an action frame: b1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_type_key_007": {
+   "file": "shots/a_b1_type_key_007.png",
+   "note": "an action frame: b1_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_ret_008": {
+   "file": "shots/a_b1_ret_008.png",
+   "note": "an action frame: b1_ret",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_cell_hl_009": {
+   "file": "shots/a_b1_cell_hl_009.png",
+   "note": "an action frame: b1_cell_hl",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_dep1_010": {
+   "file": "shots/a_b1_dep1_010.png",
+   "note": "an action frame: b1_dep1",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_dep2_011": {
+   "file": "shots/a_b1_dep2_011.png",
+   "note": "an action frame: b1_dep2",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b1_changed_012": {
+   "file": "shots/a_b1_changed_012.png",
+   "note": "an action frame: b1_changed",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b1_after": {
+   "file": "shots/b1_after.png",
+   "note": "the cell and the cells that depend on it, refreshed",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_dl_to_013": {
+   "file": "shots/a_b2_dl_to_013.png",
+   "note": "an action frame: b2_dl_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_dl_click_014": {
+   "file": "shots/a_b2_dl_click_014.png",
+   "note": "an action frame: b2_dl_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b2_say_015": {
+   "file": "shots/a_b2_say_015.png",
+   "note": "an action frame: b2_say",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b2_done": {
+   "file": "shots/b2_done.png",
+   "note": "after the download",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_open_to_016": {
+   "file": "shots/a_b3_open_to_016.png",
+   "note": "an action frame: b3_open_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_open_click_017": {
+   "file": "shots/a_b3_open_click_017.png",
+   "note": "an action frame: b3_open_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b3_open": {
+   "file": "shots/b3_open.png",
+   "note": "the History panel: one entry, kept inside the file",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_who_to_018": {
+   "file": "shots/a_b3_who_to_018.png",
+   "note": "an action frame: b3_who_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_who_click_019": {
+   "file": "shots/a_b3_who_click_019.png",
+   "note": "an action frame: b3_who_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_who_type_key_020": {
+   "file": "shots/a_b3_who_type_key_020.png",
+   "note": "an action frame: b3_who_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_who_type_key_021": {
+   "file": "shots/a_b3_who_type_key_021.png",
+   "note": "an action frame: b3_who_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_who_type_key_022": {
+   "file": "shots/a_b3_who_type_key_022.png",
+   "note": "an action frame: b3_who_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_who_type_key_023": {
+   "file": "shots/a_b3_who_type_key_023.png",
+   "note": "an action frame: b3_who_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_cell_to_024": {
+   "file": "shots/a_b3_cell_to_024.png",
+   "note": "an action frame: b3_cell_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_cell_click_025": {
+   "file": "shots/a_b3_cell_click_025.png",
+   "note": "an action frame: b3_cell_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_type_key_026": {
+   "file": "shots/a_b3_type_key_026.png",
+   "note": "an action frame: b3_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_type_key_027": {
+   "file": "shots/a_b3_type_key_027.png",
+   "note": "an action frame: b3_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_type_key_028": {
+   "file": "shots/a_b3_type_key_028.png",
+   "note": "an action frame: b3_type_key",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_ret_029": {
+   "file": "shots/a_b3_ret_029.png",
+   "note": "an action frame: b3_ret",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_pick_to_030": {
+   "file": "shots/a_b3_pick_to_030.png",
+   "note": "an action frame: b3_pick_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_pick_click_031": {
+   "file": "shots/a_b3_pick_click_031.png",
+   "note": "an action frame: b3_pick_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_detail_032": {
+   "file": "shots/a_b3_detail_032.png",
+   "note": "an action frame: b3_detail",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b3_detail": {
+   "file": "shots/b3_detail.png",
+   "note": "one entry opened: the cell, before and after",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_rewind_to_033": {
+   "file": "shots/a_b3_rewind_to_033.png",
+   "note": "an action frame: b3_rewind_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_rewind_click_034": {
+   "file": "shots/a_b3_rewind_click_034.png",
+   "note": "an action frame: b3_rewind_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_newentry_035": {
+   "file": "shots/a_b3_newentry_035.png",
+   "note": "an action frame: b3_newentry",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_cppick_to_036": {
+   "file": "shots/a_b3_cppick_to_036.png",
+   "note": "an action frame: b3_cppick_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_cppick_click_037": {
+   "file": "shots/a_b3_cppick_click_037.png",
+   "note": "an action frame: b3_cppick_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_cp_to_038": {
+   "file": "shots/a_b3_cp_to_038.png",
+   "note": "an action frame: b3_cp_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_cp_click_039": {
+   "file": "shots/a_b3_cp_click_039.png",
+   "note": "an action frame: b3_cp_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_size_040": {
+   "file": "shots/a_b3_size_040.png",
+   "note": "an action frame: b3_size",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_clean_to_041": {
+   "file": "shots/a_b3_clean_to_041.png",
+   "note": "an action frame: b3_clean_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_clean_click_042": {
+   "file": "shots/a_b3_clean_click_042.png",
+   "note": "an action frame: b3_clean_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b3_clean_043": {
+   "file": "shots/a_b3_clean_043.png",
+   "note": "an action frame: b3_clean",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b3_end": {
+   "file": "shots/b3_end.png",
+   "note": "the clean copy was saved",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b4_close_to_044": {
+   "file": "shots/a_b4_close_to_044.png",
+   "note": "an action frame: b4_close_to",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "a_b4_close_click_045": {
+   "file": "shots/a_b4_close_click_045.png",
+   "note": "an action frame: b4_close_click",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "b4_end": {
+   "file": "shots/b4_end.png",
+   "note": "the page at rest: everything stayed on this device",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  }
+ },
+ "net": {
+  "pdfNonGet": [],
+  "pdfExternal": []
+ },
+ "made": "2026-12-02T14:54:38.900Z",
+ "base": "https://red1oon.github.io/bim-ootb/",
+ "ootb": "a9f0857d28c5d20d041811d5caa608449e125e42",
+ "ootbShort": "a9f0857d",
+ "d": {
+  "f11Controls": true,
+  "f11Made": true,
+  "f11EditOk": true,
+  "f11Dependents": true,
+  "f11DepCount": 3,
+  "f11Changed": true,
+  "f11Identical": 10,
+  "f11Parts": 15,
+  "f11Kept": true,
+  "f11RawEq": true,
+  "f11RawIdentical": 10,
+  "f11RawTotal": 14,
+  "f11RawChanged": 4,
+  "f11RawAdded": 1,
+  "f11Readers": true,
+  "f11Holds": true,
+  "f11UsualSheetjs": true,
+  "f11UsualOpenpyxl": true,
+  "f11UsualOpenpyxlKept": true,
+  "f11Usual": true,
+  "f11UsualIdentOurs": 10,
+  "f11UsualIdentOpenpyxl": 12,
+  "f11UsualIdentSheetjs": 0,
+  "f11UsualEntries": 14,
+  "f11UsualSheetjsEntries": 10,
+  "f11UsualFormulas": 8,
+  "f11HistHidden": true,
+  "f11HistWho": true,
+  "f11HistStory": true,
+  "f11Rewind": true,
+  "f11Checkpoint": true,
+  "f11SizeKiB": "1.2",
+  "f11LimitKiB": "512",
+  "f11Lines": 2,
+  "f11LimitLines": "1000",
+  "f11Clean": true,
+  "f11Four": true,
+  "f11BytesPerEdit": 450,
+  "f11Budget": true,
+  "f11OpenMsPerMB": 63.1,
+  "f11OpenMsPerMBr": 63,
+  "f11EditMsPerMBr": 110,
+  "f11EditMsPerMB": 110.4,
+  "f11HeapPerMB": 9.1,
+  "f11PerfRows": 100000,
+  "f11PerfMs": 1552,
+  "f11Offline": true,
+  "f11OfflineFiles": 11,
+  "f11Corpus": true,
+  "f11CorpusOpened": 404,
+  "f11CorpusEdited": 389,
+  "f11CorpusUndo": 389,
+  "f11CorpusSubsetCells": 11034,
+  "f11CorpusFormulaCells": 21257,
+  "f11CorpusSubsetPct": "51.9",
+  "f11CorpusOpenpyxlPct": "28.4",
+  "f11CorpusSheetjsPct": "49.1",
+  "f11NoUpload": true,
+  "f11NonGet": 0,
+  "f11External": 0,
+  "noUpload": true,
+  "f11Witnesses": true,
+  "f11MutantsAll": true,
+  "f11NoDigSig": true,
+  "f11NoRefusal": true,
+  "f11Acts": true
+ },
+ "liveEqMain": {
+  "files": {
+   "xls/index.html": "b1766d1e/b1766d1e",
+   "xls/xhost.js": "81aea553/81aea553",
+   "xls/xlsx_patch.js": "8556d79d/8556d79d",
+   "xls/xlsx_features.js": "577c6d44/577c6d44",
+   "xls/sheetread.js": "f17eab23/f17eab23",
+   "xls/calc.js": "c6ca7c76/c6ca7c76",
+   "xls/recalc.js": "5bfc0ec7/5bfc0ec7",
+   "xls/history.js": "d3885867/d3885867",
+   "xls/grid.js": "7e541aa1/7e541aa1",
+   "xls/app.js": "819f8dd3/819f8dd3",
+   "xls/sw.js": "99270b56/99270b56",
+   "erp/sheet_history.js": "2d7f2ad2/2d7f2ad2",
+   "erp/sheet_addin/host_shim.js": "e056dec3/e056dec3"
+  },
+  "differ": [],
+  "minifiedMarkers": {
+   "erp": "not used by this film"
+  },
+  "at": "2026-12-02T14:54:45.773Z",
+  "overlayHash": "none"
+ },
+ "ink": [],
+ "banner": [],
+ "top": [],
+ "topControl": [],
+ "f8": {
+  "files": {
+   "budget": {
+    "file": "budget.xlsx",
+    "bytes": 7316,
+    "sha": "81efb1244fdd",
+    "what": "a small budget: five lines and a total, a table, a conditional format, a bar chart and formulas",
+    "made": "MADE for this film (openpyxl, temp folder, never committed)"
+   }
+  },
+  "beats": {
+   "b1": {
+    "ptrOpen": {
+     "x": 210.8,
+     "y": 23.8
+    },
+    "openLog": "§XLS-OPEN name=withheld zipBytes=7316 sheetBytes=2298 rows=7 sheets=1 history=none:0 openMs=18.1 msPerSheetMB=8259 heapMB=2.6 domNodes=231 keptAsIs=1 chart, 1 table, 1 drawing, 1 conditional format",
+    "keptAsIs": "1 chart, 1 table, 1 drawing, 1 conditional format",
+    "kept": "Kept as is (this page does not edit them): 1 chart, 1 table, 1 drawing, 1 conditional format.",
+    "before": {
+     "C4": "520",
+     "D4": "70",
+     "C7": "8620",
+     "D7": "-30"
+    },
+    "status0": "Opened budget.xlsx. Click a cell to see its value; type to change it. Enter, Tab and the arrow keys move; Esc cancels.",
+    "ptr": {
+     "x": 292,
+     "y": 183.2
+    },
+    "sel": "C4",
+    "editLog": "§XLS-EDIT source=typed cells=1 recalculated=3 stale=0 changed=xl/worksheets/sheet1.xml history=#1 zipBytes=8327 ms=38 msPerSheetMB=17384.8 heapMB=4.2 undoDepth=1",
+    "after": {
+     "C4": "610",
+     "D4": "160",
+     "C7": "8710",
+     "D7": "60"
+    },
+    "recalc": "§XLS-RECALC edited=1 dependents=3 recalculated=3 updated=3 stale=0 formulasOnSheet=8 ms=5",
+    "changedLine": "Changed in your file: [Content_Types].xml, workbook.xml.rels, workbook.xml, sheet1.xml (4 cells), the hidden history sheet. Everything else (10 of 15 parts) is byte-for-byte yours.",
+    "status1": "Changed 1 cell and refreshed 3 formulas that depend on it. Ctrl+Z undoes it.",
+    "fx": "C5"
+   },
+   "b2": {
+    "ptr": {
+     "x": 460.3,
+     "y": 23.8
+    },
+    "file": "/tmp/kfd4_hMXKo1/x11_budget_edited.xlsx",
+    "dlName": "budget_edited.xlsx",
+    "dlLog": "§XLS-DOWNLOAD bytes=8327 history=1",
+    "say": "Downloaded budget_edited.xlsx with its history inside. To share without the history, use Save a clean copy.",
+    "raw": {
+     "a_entries": 14,
+     "b_entries": 15,
+     "identical": 10,
+     "changed": [
+      "[Content_Types].xml",
+      "xl/_rels/workbook.xml.rels",
+      "xl/workbook.xml",
+      "xl/worksheets/sheet1.xml"
+     ],
+     "added": [
+      "xl/worksheets/sheet2.xml"
+     ],
+     "removed": [],
+     "identical_names": [
+      "_rels/.rels",
+      "docProps/app.xml",
+      "docProps/core.xml",
+      "xl/charts/chart1.xml",
+      "xl/drawings/_rels/drawing1.xml.rels",
+      "xl/drawings/drawing1.xml",
+      "xl/styles.xml",
+      "xl/tables/table1.xml",
+      "xl/theme/theme1.xml",
+      "xl/worksheets/_rels/sheet1.xml.rels"
+     ]
+    },
+    "read": {
+     "sheets": [
+      [
+       "Budget",
+       "visible"
+      ],
+      [
+       "_door_history",
+       "veryHidden"
+      ]
+     ],
+     "cells": {
+      "C3": {
+       "value": 5200,
+       "formula": null
+      },
+      "C4": {
+       "value": 610,
+       "formula": null
+      },
+      "C5": {
+       "value": 760,
+       "formula": null
+      },
+      "D4": {
+       "value": 160,
+       "formula": "=C4-B4"
+      },
+      "D5": {
+       "value": -140,
+       "formula": "=C5-B5"
+      },
+      "C7": {
+       "value": 8710,
+       "formula": "=SUM(C2:C6)"
+      },
+      "D7": {
+       "value": 60,
+       "formula": "=C7-B7"
+      }
+     },
+     "holds": {
+      "chart_parts": 1,
+      "table_parts": 1,
+      "drawing_parts": 1,
+      "conditional_format": true,
+      "entries": 15,
+      "formula_cells": 8,
+      "formula_cells_with_stored_result": 8
+     }
+    },
+    "lo": {
+     "C4": "610",
+     "D4": "160",
+     "C7": "8710",
+     "D7": "60"
+    },
+    "hist": {
+     "needle": "_door_history",
+     "parts": [
+      "xl/workbook.xml"
+     ]
+    },
+    "holdsBefore": {
+     "chart_parts": 1,
+     "table_parts": 1,
+     "drawing_parts": 1,
+     "conditional_format": true,
+     "entries": 14,
+     "formula_cells": 8,
+     "formula_cells_with_stored_result": 8
+    },
+    "holdsAfter": {
+     "chart_parts": 1,
+     "table_parts": 1,
+     "drawing_parts": 1,
+     "conditional_format": true,
+     "entries": 15,
+     "formula_cells": 8,
+     "formula_cells_with_stored_result": 8
+    },
+    "usualOpenpyxl": {
+     "a_entries": 14,
+     "b_entries": 14,
+     "identical": 12,
+     "changed": [
+      "docProps/core.xml",
+      "xl/worksheets/sheet1.xml"
+     ],
+     "added": [],
+     "removed": [],
+     "holds": {
+      "chart_parts": 1,
+      "table_parts": 1,
+      "drawing_parts": 1,
+      "conditional_format": true,
+      "entries": 14,
+      "formula_cells": 8,
+      "formula_cells_with_stored_result": 0
+     },
+     "holds_before": {
+      "chart_parts": 1,
+      "table_parts": 1,
+      "drawing_parts": 1,
+      "conditional_format": true,
+      "entries": 14,
+      "formula_cells": 8,
+      "formula_cells_with_stored_result": 8
+     },
+     "tool": "openpyxl 3.1.5 load + save"
+    },
+    "usualSheetjs": {
+     "tool": "SheetJS 0.18.5 read + write",
+     "holds": {
+      "chart_parts": 0,
+      "table_parts": 0,
+      "drawing_parts": 0,
+      "conditional_format": false,
+      "entries": 10,
+      "formula_cells": 8,
+      "formula_cells_with_stored_result": 8
+     },
+     "a_entries": 14,
+     "b_entries": 10,
+     "identical": 0,
+     "changed": [
+      "[Content_Types].xml",
+      "_rels/.rels",
+      "docProps/app.xml",
+      "docProps/core.xml",
+      "xl/_rels/workbook.xml.rels",
+      "xl/styles.xml",
+      "xl/theme/theme1.xml",
+      "xl/workbook.xml",
+      "xl/worksheets/sheet1.xml"
+     ],
+     "added": [
+      "xl/metadata.xml"
+     ],
+     "removed": [
+      "xl/charts/chart1.xml",
+      "xl/drawings/_rels/drawing1.xml.rels",
+      "xl/drawings/drawing1.xml",
+      "xl/tables/table1.xml",
+      "xl/worksheets/_rels/sheet1.xml.rels"
+     ]
+    }
+   },
+   "b3": {
+    "ptr": {
+     "x": 599.3,
+     "y": 23.8
+    },
+    "head": "History: 1 line (1 edits), verified, kept inside the file as the hidden sheet _door_history. Times are as recorded by this device's clock.",
+    "headLines": 1,
+    "headEdits": 1,
+    "sheetName": "_door_history",
+    "ptrWho": {
+     "x": 925.7,
+     "y": 23.8
+    },
+    "who": "Dana",
+    "before2": {
+     "C5": "760",
+     "D5": "-140",
+     "C7": "8710",
+     "D7": "60"
+    },
+    "editLog2": "§XLS-EDIT source=typed cells=1 recalculated=3 stale=0 changed=xl/worksheets/sheet1.xml history=#2 zipBytes=8502 ms=15.3 msPerSheetMB=7021.1 heapMB=3.9 undoDepth=2",
+    "after2": {
+     "C5": "700",
+     "D5": "-200",
+     "C7": "8650",
+     "D7": "0"
+    },
+    "list2": [
+     {
+      "seq": 2,
+      "text": "#2 Dana 2026-12-02 14:55:12 1 cell"
+     },
+     {
+      "seq": 1,
+      "text": "#1 unknown 2026-12-02 14:54:55 1 cell"
+     }
+    ],
+    "detail": "#1 by unknown, recorded by this device's clock at 2026-12-02 14:54:55Budget!C4: 520 → 610",
+    "detailBefore": "520",
+    "detailAfter": "610",
+    "rewLog": "§XLS-EDIT source=rewind to #1 cells=1 recalculated=3 stale=0 changed=xl/worksheets/sheet1.xml history=#3 zipBytes=8667 ms=13.9 msPerSheetMB=6375.9 heapMB=4.1 undoDepth=3",
+    "afterRew": {
+     "C5": "760",
+     "D5": "-140",
+     "C7": "8710",
+     "D7": "60"
+    },
+    "statusRew": "Rewound to after entry #1 as a NEW entry; the earlier entries are all still there.",
+    "list3": [
+     {
+      "seq": 3,
+      "text": "#3 Dana 2026-12-02 14:55:16 1 cell"
+     },
+     {
+      "seq": 2,
+      "text": "#2 Dana 2026-12-02 14:55:12 1 cell"
+     },
+     {
+      "seq": 1,
+      "text": "#1 unknown 2026-12-02 14:54:55 1 cell"
+     }
+    ],
+    "cpLog": "§XLS-CHECKPOINT squashed=2 linesBefore=3 linesAfter=2 bytes=1232",
+    "statusCp": "Squashed the first 2 entries into one checkpoint. Rewinding to a point inside them is no longer possible; later entries are unchanged. Ctrl+Z undoes it.",
+    "size": "Size: 1.2 KiB of 512 KiB, 2 of 1000 lines.",
+    "sizeKiB": "1.2",
+    "limitKiB": "512",
+    "lines": 2,
+    "limitLines": "1000",
+    "list4": [
+     {
+      "seq": 3,
+      "text": "#3 Dana 2026-12-02 14:55:16 1 cell"
+     },
+     {
+      "seq": 2,
+      "text": "#2 Dana 2026-12-02 14:55:20 Checkpoint: 2 earlier entries squashed (unknown, Dana; 2026-12-02 to 2026-12-02), net change of 2 cells; head hash was ef9cd07f18d7"
+     }
+    ],
+    "cleanFile": "/tmp/kfd4_hMXKo1/x11_budget_clean.xlsx",
+    "cleanName": "budget_clean.xlsx",
+    "cleanLog": "§XLS-CLEAN-COPY bytes=7609 historyRemoved=true orphanStringsBlanked=0",
+    "statusClean": "Saved a clean copy: the history sheet is not in it. Its history starts a new chain. Your open session is unchanged.",
+    "cleanRead": {
+     "sheets": [
+      [
+       "Budget",
+       "visible"
+      ]
+     ],
+     "cells": {
+      "C3": {
+       "value": 5200,
+       "formula": null
+      },
+      "C4": {
+       "value": 610,
+       "formula": null
+      },
+      "C5": {
+       "value": 760,
+       "formula": null
+      },
+      "D4": {
+       "value": 160,
+       "formula": "=C4-B4"
+      },
+      "D5": {
+       "value": -140,
+       "formula": "=C5-B5"
+      },
+      "C7": {
+       "value": 8710,
+       "formula": "=SUM(C2:C6)"
+      },
+      "D7": {
+       "value": 60,
+       "formula": "=C7-B7"
+      }
+     },
+     "holds": {
+      "chart_parts": 1,
+      "table_parts": 1,
+      "drawing_parts": 1,
+      "conditional_format": true,
+      "entries": 14,
+      "formula_cells": 8,
+      "formula_cells_with_stored_result": 8
+     }
+    },
+    "cleanHist": {
+     "needle": "_door_history",
+     "parts": []
+    },
+    "cleanRaw": {
+     "a_entries": 15,
+     "b_entries": 14,
+     "identical": 10,
+     "changed": [
+      "[Content_Types].xml",
+      "xl/_rels/workbook.xml.rels",
+      "xl/workbook.xml",
+      "xl/worksheets/sheet1.xml"
+     ],
+     "added": [],
+     "removed": [
+      "xl/worksheets/sheet2.xml"
+     ],
+     "identical_names": [
+      "_rels/.rels",
+      "docProps/app.xml",
+      "docProps/core.xml",
+      "xl/charts/chart1.xml",
+      "xl/drawings/_rels/drawing1.xml.rels",
+      "xl/drawings/drawing1.xml",
+      "xl/styles.xml",
+      "xl/tables/table1.xml",
+      "xl/theme/theme1.xml",
+      "xl/worksheets/_rels/sheet1.xml.rels"
+     ]
+    },
+    "cleanLo": {
+     "C4": "610",
+     "C5": "760",
+     "D5": "-140",
+     "C7": "8710",
+     "D7": "60"
+    }
+   },
+   "b4": {
+    "panelClosed": true
+   }
+  },
+  "typedWant": {
+   "b1_type": 3,
+   "b3_who_type": 4,
+   "b3_type": 3
+  },
+  "madeOracle": {
+   "cells": 8,
+   "equal": true,
+   "lo": [
+    "0",
+    "0",
+    "70",
+    "-140",
+    "40",
+    "8650",
+    "8620",
+    "-30"
+   ]
+  },
+  "edges": [
+   {
+    "tag": "b1_empty",
+    "sideTop": null,
+    "gridTop": null,
+    "listTop": null
+   },
+   {
+    "tag": "b1_open",
+    "sideTop": null,
+    "gridTop": null,
+    "listTop": null
+   },
+   {
+    "tag": "b1_open_to",
+    "sideTop": null,
+    "gridTop": null,
+    "listTop": null
+   },
+   {
+    "tag": "b1_open_click",
+    "sideTop": null,
+    "gridTop": 0,
+    "listTop": null
+   },
+   {
+    "tag": "b1_grid",
+    "sideTop": null,
+    "gridTop": 0,
+    "listTop": null
+   },
+   {
+    "tag": "b1_edit",
+    "sideTop": null,
+    "gridTop": 0,
+    "listTop": null
+   },
+   {
+    "tag": "b1_cell_to",
+    "sideTop": null,
+    "gridTop": 0,
+    "listTop": null
+   },
+   {
+    "tag": "b1_cell_click",
+    "sideTop": null,
+    "gridTop": 0,
+    "listTop": null
+   },
+   {
+    "tag": "b1_type_key",
+    "sideTop": null,
+    "gridTop": 0,
+    "listTop": null
+   },
+   {
+    "tag": "b1_ret",
+    "sideTop": null,
+    "gridTop": 0,
+    "listTop": null
+   },
+   {
+    "tag": "b1_cell_hl",
+    "sideTop": null,
+    "gridTop": 0,
+    "listTop": null
+   },
+   {
+    "tag": "b1_dep1",
+    "sideTop": null,
+    "gridTop": 0,
+    "listTop": null
+   },
+   {
+    "tag": "b1_dep2",
+    "sideTop": null,
+    "gridTop": 0,
+    "listTop": null
+   },
+   {
+    "tag": "b1_changed",
+    "sideTop": null,
+    "gridTop": 0,
+    "listTop": null
+   },
+   {
+    "tag": "b1_after",
+    "sideTop": null,
+    "gridTop": 0,
+    "listTop": null
+   },
+   {
+    "tag": "b2_dl",
+    "sideTop": null,
+    "gridTop": 0,
+    "listTop": null
+   },
+   {
+    "tag": "b2_dl_to",
+    "sideTop": null,
+    "gridTop": 0,
+    "listTop": null
+   },
+   {
+    "tag": "b2_dl_click",
+    "sideTop": null,
+    "gridTop": 0,
+    "listTop": null
+   },
+   {
+    "tag": "b2_say",
+    "sideTop": null,
+    "gridTop": 0,
+    "listTop": null
+   },
+   {
+    "tag": "b2_done",
+    "sideTop": null,
+    "gridTop": 0,
+    "listTop": null
+   },
+   {
+    "tag": "b3_open",
+    "sideTop": null,
+    "gridTop": 0,
+    "listTop": null
+   },
+   {
+    "tag": "b3_open_to",
+    "sideTop": null,
+    "gridTop": 0,
+    "listTop": null
+   },
+   {
+    "tag": "b3_open_click",
+    "sideTop": 0,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_open",
+    "sideTop": 0,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_who",
+    "sideTop": 0,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_who_to",
+    "sideTop": 0,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_who_click",
+    "sideTop": 0,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_who_type_key",
+    "sideTop": 0,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_edit",
+    "sideTop": 0,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_cell_to",
+    "sideTop": 0,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_cell_click",
+    "sideTop": 0,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_type_key",
+    "sideTop": 0,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_ret",
+    "sideTop": 0,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_pick",
+    "sideTop": 0,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_pick_to",
+    "sideTop": 0,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_pick_click",
+    "sideTop": 0,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_detail",
+    "sideTop": 110,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_rewind",
+    "sideTop": 110,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_rewind_to",
+    "sideTop": 110,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_rewind_click",
+    "sideTop": 110,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_newentry",
+    "sideTop": 110,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_cp",
+    "sideTop": 110,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_cppick_to",
+    "sideTop": 110,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_cppick_click",
+    "sideTop": 110,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_cp_to",
+    "sideTop": 110,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_cp_click",
+    "sideTop": 110,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_size",
+    "sideTop": 88,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_clean",
+    "sideTop": 88,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_clean_to",
+    "sideTop": 88,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_clean_click",
+    "sideTop": 88,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_clean",
+    "sideTop": 88,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b3_end",
+    "sideTop": 88,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b4_close",
+    "sideTop": 88,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b4_close_to",
+    "sideTop": 88,
+    "gridTop": 0,
+    "listTop": 0
+   },
+   {
+    "tag": "b4_close_click",
+    "sideTop": null,
+    "gridTop": 0,
+    "listTop": null
+   },
+   {
+    "tag": "b4_end",
+    "sideTop": null,
+    "gridTop": 0,
+    "listTop": null
+   }
+  ],
+  "onscreen": [
+   {
+    "still": "b1_empty",
+    "nodes": 12,
+    "chars": 393,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b1_grid",
+    "nodes": 70,
+    "chars": 523,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b1_after",
+    "nodes": 70,
+    "chars": 606,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b2_done",
+    "nodes": 70,
+    "chars": 637,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b3_open",
+    "nodes": 84,
+    "chars": 1344,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b3_detail",
+    "nodes": 89,
+    "chars": 1353,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b3_end",
+    "nodes": 86,
+    "chars": 1498,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   },
+   {
+    "still": "b4_end",
+    "nodes": 69,
+    "chars": 644,
+    "hits": 0,
+    "refusals": 0,
+    "refusalWords": []
+   }
+  ],
+  "acts": {
+   "b1_open": [
+    {
+     "state": "a_b1_open_to_001",
+     "frames": 6,
+     "key": null,
+     "tag": "b1_open_to",
+     "info": {},
+     "act": "b1_open",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_open_click_002",
+     "frames": 5,
+     "key": "c",
+     "tag": "b1_open_click",
+     "info": {},
+     "act": "b1_open",
+     "kind": "click",
+     "pointerPixels": 1759
+    }
+   ],
+   "b1_edit": [
+    {
+     "state": "a_b1_cell_to_003",
+     "frames": 6,
+     "key": null,
+     "tag": "b1_cell_to",
+     "info": {},
+     "act": "b1_cell",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_cell_click_004",
+     "frames": 5,
+     "key": "c",
+     "tag": "b1_cell_click",
+     "info": {},
+     "act": "b1_cell",
+     "kind": "click",
+     "pointerPixels": 1708
+    },
+    {
+     "state": "a_b1_type_key_005",
+     "frames": 4,
+     "key": "k",
+     "tag": "b1_type_key",
+     "info": {},
+     "act": "b1_type",
+     "kind": "key",
+     "ch": "6",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_type_key_006",
+     "frames": 4,
+     "key": "k",
+     "tag": "b1_type_key",
+     "info": {},
+     "act": "b1_type",
+     "kind": "key",
+     "ch": "1",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_type_key_007",
+     "frames": 4,
+     "key": "k",
+     "tag": "b1_type_key",
+     "info": {},
+     "act": "b1_type",
+     "kind": "key",
+     "ch": "0",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_ret_008",
+     "frames": 8,
+     "key": "r",
+     "tag": "b1_ret",
+     "info": {},
+     "act": "b1",
+     "kind": "return",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_cell_hl_009",
+     "frames": 24,
+     "key": null,
+     "tag": "b1_cell_hl",
+     "info": {
+      "cap": {
+       "x0": 244,
+       "y0": 140.2,
+       "x1": 386.7,
+       "y1": 166.2
+      }
+     },
+     "act": "b1_cell_hl",
+     "kind": "hl",
+     "box": {
+      "x0": 244,
+      "y0": 172.2,
+      "x1": 340,
+      "y1": 194.2
+     },
+     "caption": "Actual 520 -> 610",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_dep1_010",
+     "frames": 24,
+     "key": null,
+     "tag": "b1_dep1",
+     "info": {
+      "cap": {
+       "x0": 340,
+       "y0": 140.2,
+       "x1": 571.8,
+       "y1": 166.2
+      }
+     },
+     "act": "b1_dep1",
+     "kind": "hl",
+     "box": {
+      "x0": 340,
+      "y0": 172.2,
+      "x1": 436,
+      "y1": 194.2
+     },
+     "caption": "refreshed: Variance 70 -> 160",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_dep2_011",
+     "frames": 24,
+     "key": null,
+     "tag": "b1_dep2",
+     "info": {
+      "cap": {
+       "x0": 244,
+       "y0": 206.2,
+       "x1": 548.1,
+       "y1": 232.2
+      }
+     },
+     "act": "b1_dep2",
+     "kind": "hl",
+     "box": {
+      "x0": 244,
+      "y0": 238.2,
+      "x1": 436,
+      "y1": 260.2
+     },
+     "caption": "refreshed: totals 8620 -> 8710, -30 -> 60",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b1_changed_012",
+     "frames": 24,
+     "key": null,
+     "tag": "b1_changed",
+     "info": {
+      "cap": {
+       "x0": 12,
+       "y0": 338.6,
+       "x1": 287.1,
+       "y1": 364.6
+      }
+     },
+     "act": "b1_changed",
+     "kind": "hl",
+     "box": {
+      "x0": 12,
+      "y0": 370.6,
+      "x1": 1087.8,
+      "y1": 388.6
+     },
+     "caption": "only the changed parts are named",
+     "pointerPixels": 652
+    }
+   ],
+   "b2_dl": [
+    {
+     "state": "a_b2_dl_to_013",
+     "frames": 6,
+     "key": null,
+     "tag": "b2_dl_to",
+     "info": {},
+     "act": "b2_dl",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b2_dl_click_014",
+     "frames": 5,
+     "key": "c",
+     "tag": "b2_dl_click",
+     "info": {},
+     "act": "b2_dl",
+     "kind": "click",
+     "pointerPixels": 1754
+    },
+    {
+     "state": "a_b2_say_015",
+     "frames": 24,
+     "key": null,
+     "tag": "b2_say",
+     "info": {
+      "cap": {
+       "x0": 12,
+       "y0": 318.4,
+       "x1": 293.1,
+       "y1": 344.4
+      }
+     },
+     "act": "b2_say",
+     "kind": "hl",
+     "box": {
+      "x0": 12,
+      "y0": 350.4,
+      "x1": 659,
+      "y1": 368.4
+     },
+     "caption": "downloaded, history inside: 1 entry",
+     "pointerPixels": 652
+    }
+   ],
+   "b3_open": [
+    {
+     "state": "a_b3_open_to_016",
+     "frames": 6,
+     "key": null,
+     "tag": "b3_open_to",
+     "info": {},
+     "act": "b3_open",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b3_open_click_017",
+     "frames": 5,
+     "key": "c",
+     "tag": "b3_open_click",
+     "info": {},
+     "act": "b3_open",
+     "kind": "click",
+     "pointerPixels": 1754
+    }
+   ],
+   "b3_who": [
+    {
+     "state": "a_b3_who_to_018",
+     "frames": 6,
+     "key": null,
+     "tag": "b3_who_to",
+     "info": {},
+     "act": "b3_who",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b3_who_click_019",
+     "frames": 5,
+     "key": "c",
+     "tag": "b3_who_click",
+     "info": {},
+     "act": "b3_who",
+     "kind": "click",
+     "pointerPixels": 1755
+    },
+    {
+     "state": "a_b3_who_type_key_020",
+     "frames": 4,
+     "key": "k",
+     "tag": "b3_who_type_key",
+     "info": {},
+     "act": "b3_who_type",
+     "kind": "key",
+     "ch": "D",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b3_who_type_key_021",
+     "frames": 4,
+     "key": "k",
+     "tag": "b3_who_type_key",
+     "info": {},
+     "act": "b3_who_type",
+     "kind": "key",
+     "ch": "a",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b3_who_type_key_022",
+     "frames": 4,
+     "key": "k",
+     "tag": "b3_who_type_key",
+     "info": {},
+     "act": "b3_who_type",
+     "kind": "key",
+     "ch": "n",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b3_who_type_key_023",
+     "frames": 4,
+     "key": "k",
+     "tag": "b3_who_type_key",
+     "info": {},
+     "act": "b3_who_type",
+     "kind": "key",
+     "ch": "a",
+     "pointerPixels": 652
+    }
+   ],
+   "b3_edit": [
+    {
+     "state": "a_b3_cell_to_024",
+     "frames": 6,
+     "key": null,
+     "tag": "b3_cell_to",
+     "info": {},
+     "act": "b3_cell",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b3_cell_click_025",
+     "frames": 5,
+     "key": "c",
+     "tag": "b3_cell_click",
+     "info": {},
+     "act": "b3_cell",
+     "kind": "click",
+     "pointerPixels": 1708
+    },
+    {
+     "state": "a_b3_type_key_026",
+     "frames": 4,
+     "key": "k",
+     "tag": "b3_type_key",
+     "info": {},
+     "act": "b3_type",
+     "kind": "key",
+     "ch": "7",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b3_type_key_027",
+     "frames": 4,
+     "key": "k",
+     "tag": "b3_type_key",
+     "info": {},
+     "act": "b3_type",
+     "kind": "key",
+     "ch": "0",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b3_type_key_028",
+     "frames": 4,
+     "key": "k",
+     "tag": "b3_type_key",
+     "info": {},
+     "act": "b3_type",
+     "kind": "key",
+     "ch": "0",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b3_ret_029",
+     "frames": 8,
+     "key": "r",
+     "tag": "b3_ret",
+     "info": {},
+     "act": "b3",
+     "kind": "return",
+     "pointerPixels": 652
+    }
+   ],
+   "b3_pick": [
+    {
+     "state": "a_b3_pick_to_030",
+     "frames": 6,
+     "key": null,
+     "tag": "b3_pick_to",
+     "info": {},
+     "act": "b3_pick",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b3_pick_click_031",
+     "frames": 5,
+     "key": "c",
+     "tag": "b3_pick_click",
+     "info": {},
+     "act": "b3_pick",
+     "kind": "click",
+     "pointerPixels": 1717
+    },
+    {
+     "state": "a_b3_detail_032",
+     "frames": 24,
+     "key": null,
+     "tag": "b3_detail",
+     "info": {
+      "cap": {
+       "x0": 1153,
+       "y0": 127.7,
+       "x1": 1457.8,
+       "y1": 153.7
+      }
+     },
+     "act": "b3_detail",
+     "kind": "hl",
+     "box": {
+      "x0": 1153,
+      "y0": 159.7,
+      "x1": 1488,
+      "y1": 214.9
+     },
+     "caption": "entry #1: C4 520 -> 610 (before -> after)",
+     "pointerPixels": 652
+    }
+   ],
+   "b3_rewind": [
+    {
+     "state": "a_b3_rewind_to_033",
+     "frames": 6,
+     "key": null,
+     "tag": "b3_rewind_to",
+     "info": {},
+     "act": "b3_rewind",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b3_rewind_click_034",
+     "frames": 5,
+     "key": "c",
+     "tag": "b3_rewind_click",
+     "info": {},
+     "act": "b3_rewind",
+     "kind": "click",
+     "pointerPixels": 1756
+    },
+    {
+     "state": "a_b3_newentry_035",
+     "frames": 24,
+     "key": null,
+     "tag": "b3_newentry",
+     "info": {
+      "cap": {
+       "x0": 1154,
+       "y0": 109.3,
+       "x1": 1396.6,
+       "y1": 135.3
+      }
+     },
+     "act": "b3_newentry",
+     "kind": "hl",
+     "box": {
+      "x0": 1154,
+      "y0": 55.9,
+      "x1": 1487,
+      "y1": 103.3
+     },
+     "caption": "entry #3 added: nothing is cut",
+     "pointerPixels": 650
+    }
+   ],
+   "b3_cp": [
+    {
+     "state": "a_b3_cppick_to_036",
+     "frames": 6,
+     "key": null,
+     "tag": "b3_cppick_to",
+     "info": {},
+     "act": "b3_cppick",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b3_cppick_click_037",
+     "frames": 5,
+     "key": "c",
+     "tag": "b3_cppick_click",
+     "info": {},
+     "act": "b3_cppick",
+     "kind": "click",
+     "pointerPixels": 1714
+    },
+    {
+     "state": "a_b3_cp_to_038",
+     "frames": 6,
+     "key": null,
+     "tag": "b3_cp_to",
+     "info": {},
+     "act": "b3_cp",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b3_cp_click_039",
+     "frames": 5,
+     "key": "c",
+     "tag": "b3_cp_click",
+     "info": {},
+     "act": "b3_cp",
+     "kind": "click",
+     "pointerPixels": 1755
+    },
+    {
+     "state": "a_b3_size_040",
+     "frames": 24,
+     "key": null,
+     "tag": "b3_size",
+     "info": {
+      "cap": {
+       "x0": 1153,
+       "y0": 78.8,
+       "x1": 1444.5,
+       "y1": 104.8
+      }
+     },
+     "act": "b3_size",
+     "kind": "hl",
+     "box": {
+      "x0": 1153,
+      "y0": 54.8,
+      "x1": 1388.2,
+      "y1": 72.8
+     },
+     "caption": "budget: 1.2 of 512 KiB, 2 of 1000 lines",
+     "pointerPixels": 652
+    }
+   ],
+   "b3_clean": [
+    {
+     "state": "a_b3_clean_to_041",
+     "frames": 6,
+     "key": null,
+     "tag": "b3_clean_to",
+     "info": {},
+     "act": "b3_clean",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b3_clean_click_042",
+     "frames": 5,
+     "key": "c",
+     "tag": "b3_clean_click",
+     "info": {},
+     "act": "b3_clean",
+     "kind": "click",
+     "pointerPixels": 1756
+    },
+    {
+     "state": "a_b3_clean_043",
+     "frames": 24,
+     "key": null,
+     "tag": "b3_clean",
+     "info": {
+      "cap": {
+       "x0": 12,
+       "y0": 318.4,
+       "x1": 323.3,
+       "y1": 344.4
+      }
+     },
+     "act": "b3_clean",
+     "kind": "hl",
+     "box": {
+      "x0": 12,
+      "y0": 350.4,
+      "x1": 687.4,
+      "y1": 368.4
+     },
+     "caption": "clean copy: the history sheet is not in it",
+     "pointerPixels": 652
+    }
+   ],
+   "b4_close": [
+    {
+     "state": "a_b4_close_to_044",
+     "frames": 6,
+     "key": null,
+     "tag": "b4_close_to",
+     "info": {},
+     "act": "b4_close",
+     "kind": "move",
+     "pointerPixels": 652
+    },
+    {
+     "state": "a_b4_close_click_045",
+     "frames": 5,
+     "key": "c",
+     "tag": "b4_close_click",
+     "info": {},
+     "act": "b4_close",
+     "kind": "click",
+     "pointerPixels": 1754
+    }
+   ]
+  },
+  "hl": [
+   {
+    "act": "b1_cell_hl",
+    "still": "a_b1_cell_hl_009",
+    "box": {
+     "x0": 244,
+     "y0": 172.2,
+     "x1": 340,
+     "y1": 194.2
+    },
+    "caption": "Actual 520 -> 610",
+    "cap": {
+     "x0": 244,
+     "y0": 140.2,
+     "x1": 386.7,
+     "y1": 166.2
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 2535,
+     "ext": {
+      "x0": 488,
+      "x1": 680,
+      "y0": 344,
+      "y1": 388
+     },
+     "want": {
+      "x0": 488,
+      "x1": 680,
+      "y0": 344.4,
+      "y1": 388.4
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0,
+      "y0": 0.4,
+      "y1": 0.4
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b1_dep1",
+    "still": "a_b1_dep1_010",
+    "box": {
+     "x0": 340,
+     "y0": 172.2,
+     "x1": 436,
+     "y1": 194.2
+    },
+    "caption": "refreshed: Variance 70 -> 160",
+    "cap": {
+     "x0": 340,
+     "y0": 140.2,
+     "x1": 571.8,
+     "y1": 166.2
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 2688,
+     "ext": {
+      "x0": 680,
+      "x1": 872,
+      "y0": 344,
+      "y1": 388
+     },
+     "want": {
+      "x0": 680,
+      "x1": 872,
+      "y0": 344.4,
+      "y1": 388.4
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0,
+      "y0": 0.4,
+      "y1": 0.4
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b1_dep2",
+    "still": "a_b1_dep2_011",
+    "box": {
+     "x0": 244,
+     "y0": 238.2,
+     "x1": 436,
+     "y1": 260.2
+    },
+    "caption": "refreshed: totals 8620 -> 8710, -30 -> 60",
+    "cap": {
+     "x0": 244,
+     "y0": 206.2,
+     "x1": 548.1,
+     "y1": 232.2
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 4992,
+     "ext": {
+      "x0": 488,
+      "x1": 872,
+      "y0": 476,
+      "y1": 520
+     },
+     "want": {
+      "x0": 488,
+      "x1": 872,
+      "y0": 476.4,
+      "y1": 520.4
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0,
+      "y0": 0.4,
+      "y1": 0.4
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b1_changed",
+    "still": "a_b1_changed_012",
+    "box": {
+     "x0": 12,
+     "y0": 370.6,
+     "x1": 1087.8,
+     "y1": 388.6
+    },
+    "caption": "only the changed parts are named",
+    "cap": {
+     "x0": 12,
+     "y0": 338.6,
+     "x1": 287.1,
+     "y1": 364.6
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 26112,
+     "ext": {
+      "x0": 24,
+      "x1": 2176,
+      "y0": 742,
+      "y1": 778
+     },
+     "want": {
+      "x0": 24,
+      "x1": 2175.6,
+      "y0": 741.2,
+      "y1": 777.2
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0.4,
+      "y0": 0.8,
+      "y1": 0.8
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b2_say",
+    "still": "a_b2_say_015",
+    "box": {
+     "x0": 12,
+     "y0": 350.4,
+     "x1": 659,
+     "y1": 368.4
+    },
+    "caption": "downloaded, history inside: 1 entry",
+    "cap": {
+     "x0": 12,
+     "y0": 318.4,
+     "x1": 293.1,
+     "y1": 344.4
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 15816,
+     "ext": {
+      "x0": 24,
+      "x1": 1318,
+      "y0": 700,
+      "y1": 736
+     },
+     "want": {
+      "x0": 24,
+      "x1": 1318,
+      "y0": 700.8,
+      "y1": 736.8
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0,
+      "y0": 0.8,
+      "y1": 0.8
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b3_detail",
+    "still": "a_b3_detail_032",
+    "box": {
+     "x0": 1153,
+     "y0": 159.7,
+     "x1": 1488,
+     "y1": 214.9
+    },
+    "caption": "entry #1: C4 520 -> 610 (before -> after)",
+    "cap": {
+     "x0": 1153,
+     "y0": 127.7,
+     "x1": 1457.8,
+     "y1": 153.7
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 9216,
+     "ext": {
+      "x0": 2306,
+      "x1": 2976,
+      "y0": 320,
+      "y1": 430
+     },
+     "want": {
+      "x0": 2306,
+      "x1": 2976,
+      "y0": 319.4,
+      "y1": 429.8
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0,
+      "y0": 0.6,
+      "y1": 0.2
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b3_newentry",
+    "still": "a_b3_newentry_035",
+    "box": {
+     "x0": 1154,
+     "y0": 55.9,
+     "x1": 1487,
+     "y1": 103.3
+    },
+    "caption": "entry #3 added: nothing is cut",
+    "cap": {
+     "x0": 1154,
+     "y0": 109.3,
+     "x1": 1396.6,
+     "y1": 135.3
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 8976,
+     "ext": {
+      "x0": 2308,
+      "x1": 2974,
+      "y0": 112,
+      "y1": 206
+     },
+     "want": {
+      "x0": 2308,
+      "x1": 2974,
+      "y0": 111.8,
+      "y1": 206.6
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0,
+      "y0": 0.2,
+      "y1": 0.6
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b3_size",
+    "still": "a_b3_size_040",
+    "box": {
+     "x0": 1153,
+     "y0": 54.8,
+     "x1": 1388.2,
+     "y1": 72.8
+    },
+    "caption": "budget: 1.2 of 512 KiB, 2 of 1000 lines",
+    "cap": {
+     "x0": 1153,
+     "y0": 78.8,
+     "x1": 1444.5,
+     "y1": 104.8
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 5928,
+     "ext": {
+      "x0": 2306,
+      "x1": 2776,
+      "y0": 110,
+      "y1": 146
+     },
+     "want": {
+      "x0": 2306,
+      "x1": 2776.4,
+      "y0": 109.6,
+      "y1": 145.6
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0.4,
+      "y0": 0.4,
+      "y1": 0.4
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   },
+   {
+    "act": "b3_clean",
+    "still": "a_b3_clean_043",
+    "box": {
+     "x0": 12,
+     "y0": 350.4,
+     "x1": 687.4,
+     "y1": 368.4
+    },
+    "caption": "clean copy: the history sheet is not in it",
+    "cap": {
+     "x0": 12,
+     "y0": 318.4,
+     "x1": 323.3,
+     "y1": 344.4
+    },
+    "boxInside": true,
+    "capInside": true,
+    "margin_css_px": 6,
+    "pixels": {
+     "found": true,
+     "pixels": 16488,
+     "ext": {
+      "x0": 24,
+      "x1": 1374,
+      "y0": 700,
+      "y1": 736
+     },
+     "want": {
+      "x0": 24,
+      "x1": 1374.8,
+      "y0": 700.8,
+      "y1": 736.8
+     },
+     "gap": {
+      "x0": 0,
+      "x1": 0.8,
+      "y0": 0.8,
+      "y1": 0.8
+     },
+     "sides": true,
+     "inside": true,
+     "limit_px": {
+      "x0": 12,
+      "y0": 12,
+      "x1": 2988,
+      "y1": 826
+     },
+     "margin_px": 12,
+     "ok": true
+    },
+    "controlRejected": true,
+    "ok": true
+   }
+  ],
+  "actions": [
+   {
+    "id": "a_b1_open_to_001",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 210.8,
+     "y": 23.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_open_click_002",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 210.8,
+     "y": 23.8
+    },
+    "pointerPixels": 1759
+   },
+   {
+    "id": "a_b1_cell_to_003",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 292,
+     "y": 183.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_cell_click_004",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 292,
+     "y": 183.2
+    },
+    "pointerPixels": 1708
+   },
+   {
+    "id": "a_b1_type_key_005",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 292,
+     "y": 183.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_type_key_006",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 292,
+     "y": 183.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_type_key_007",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 292,
+     "y": 183.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_ret_008",
+    "kind": "return",
+    "key": "r",
+    "pointer": {
+     "x": 292,
+     "y": 183.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_cell_hl_009",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 292,
+     "y": 183.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_dep1_010",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 292,
+     "y": 183.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_dep2_011",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 292,
+     "y": 183.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b1_changed_012",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 292,
+     "y": 183.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_dl_to_013",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 460.3,
+     "y": 23.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b2_dl_click_014",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 460.3,
+     "y": 23.8
+    },
+    "pointerPixels": 1754
+   },
+   {
+    "id": "a_b2_say_015",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 460.3,
+     "y": 23.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_open_to_016",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 722.2,
+     "y": 23.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_open_click_017",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 722.2,
+     "y": 23.8
+    },
+    "pointerPixels": 1754
+   },
+   {
+    "id": "a_b3_who_to_018",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 925.7,
+     "y": 23.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_who_click_019",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 925.7,
+     "y": 23.8
+    },
+    "pointerPixels": 1755
+   },
+   {
+    "id": "a_b3_who_type_key_020",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 925.7,
+     "y": 23.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_who_type_key_021",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 925.7,
+     "y": 23.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_who_type_key_022",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 925.7,
+     "y": 23.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_who_type_key_023",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 925.7,
+     "y": 23.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_cell_to_024",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 292,
+     "y": 205.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_cell_click_025",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 292,
+     "y": 205.2
+    },
+    "pointerPixels": 1708
+   },
+   {
+    "id": "a_b3_type_key_026",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 292,
+     "y": 205.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_type_key_027",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 292,
+     "y": 205.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_type_key_028",
+    "kind": "key",
+    "key": "k",
+    "pointer": {
+     "x": 292,
+     "y": 205.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_ret_029",
+    "kind": "return",
+    "key": "r",
+    "pointer": {
+     "x": 292,
+     "y": 205.2
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_pick_to_030",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 1320.5,
+     "y": 237
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_pick_click_031",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 1320.5,
+     "y": 237
+    },
+    "pointerPixels": 1717
+   },
+   {
+    "id": "a_b3_detail_032",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 1320.5,
+     "y": 237
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_rewind_to_033",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 1242.2,
+     "y": 237.9
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_rewind_click_034",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 1242.2,
+     "y": 237.9
+    },
+    "pointerPixels": 1756
+   },
+   {
+    "id": "a_b3_newentry_035",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 1242.2,
+     "y": 237.9
+    },
+    "pointerPixels": 650
+   },
+   {
+    "id": "a_b3_cppick_to_036",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 1320.5,
+     "y": 127
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_cppick_click_037",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 1320.5,
+     "y": 127
+    },
+    "pointerPixels": 1714
+   },
+   {
+    "id": "a_b3_cp_to_038",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 1247.6,
+     "y": 313.9
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_cp_click_039",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 1247.6,
+     "y": 313.9
+    },
+    "pointerPixels": 1755
+   },
+   {
+    "id": "a_b3_size_040",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 1247.6,
+     "y": 313.9
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_clean_to_041",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 599.3,
+     "y": 23.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b3_clean_click_042",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 599.3,
+     "y": 23.8
+    },
+    "pointerPixels": 1756
+   },
+   {
+    "id": "a_b3_clean_043",
+    "kind": "hl",
+    "key": null,
+    "pointer": {
+     "x": 599.3,
+     "y": 23.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b4_close_to_044",
+    "kind": "move",
+    "key": null,
+    "pointer": {
+     "x": 722.2,
+     "y": 23.8
+    },
+    "pointerPixels": 652
+   },
+   {
+    "id": "a_b4_close_click_045",
+    "kind": "click",
+    "key": "c",
+    "pointer": {
+     "x": 722.2,
+     "y": 23.8
+    },
+    "pointerPixels": 1754
+   }
+  ],
+  "drags": [],
+  "requests": {
+   "total": 12,
+   "nonGet": [],
+   "external": [],
+   "tabs": 0,
+   "tabList": [],
+   "errors": []
+  },
+  "witness": {
+   "xls": {
+    "line": "§XLS-VERDICT PASS cases=13 failed=0 inconclusive=0",
+    "mutantsLine": "§XLS-MUTANTS killed=8/8",
+    "a": 13,
+    "b": 0,
+    "c": "0",
+    "mutantsKilled": 8,
+    "mutants": 8
+   },
+   "xlc": {
+    "line": "§XLC-VERDICT PASS cases=3 failed=0 inconclusive=0",
+    "mutantsLine": "§XLC-MUTANTS killed=3/3",
+    "a": 3,
+    "b": 0,
+    "c": "0",
+    "mutantsKilled": 3,
+    "mutants": 3
+   },
+   "xlsoff": {
+    "line": "§XLSOFF-VERDICT PASS judged=11 precached=11 offlineEdit=ok",
+    "mutantsLine": "§XLSOFF-MUTANTS killed=1/1",
+    "a": 11,
+    "b": 11,
+    "c": "ok",
+    "mutantsKilled": 1,
+    "mutants": 1
+   },
+   "xlp": {
+    "line": "§XLP-VERDICT PASS cases=14 failed=0 inconclusive=0",
+    "mutantsLine": "§XLP-MUTANTS killed=11/11",
+    "a": 14,
+    "b": 0,
+    "c": "0",
+    "mutantsKilled": 11,
+    "mutants": 11
+   },
+   "shcp": {
+    "line": "§SHCP-VERDICT PASS cases=4 failed=0 inconclusive=0",
+    "mutantsLine": "§SHCP-MUTANTS killed=3/3",
+    "a": 4,
+    "b": 0,
+    "c": "0",
+    "mutantsKilled": 3,
+    "mutants": 3
+   }
+  },
+  "offline": {
+   "line": "§XLSOFF-VERDICT PASS judged=11 precached=11 offlineEdit=ok",
+   "judged": 11
+  },
+  "budget": {
+   "open": {
+    "rows": 60000,
+    "sheetMB": 16.1,
+    "msPerMB": 63.1,
+    "heapMB": 113.2,
+    "heapPerMB": 7.02,
+    "line": "§XLS-BUDGET-OPEN rows=60000 sheetMB=16.1 msPerSheetMB=63.1 heapMB=113.2 heapMBperSheetMB=7.02"
+   },
+   "edit": {
+    "sheetMB": 16.1,
+    "editMs": 1781.1,
+    "msPerMB": 110.4,
+    "heapMB": 146.9,
+    "heapPerMB": 9.11,
+    "line": "§XLS-BUDGET-EDIT sheetMB=16.1 editMs=1781.1 msPerSheetMB=110.4 heapMB=146.9 heapMBperSheetMB=9.11"
+   },
+   "perf": {
+    "rows": 100000,
+    "sheetMB": 31.8,
+    "patchMs": 1552,
+    "line": "§XLP-PERF rows=100000 sheetMB=31.8 zipMB=6.9 patchMs=1552 msPerSheetMB=48.8"
+   },
+   "precache": {
+    "files": 11,
+    "line": "§XLSOFF-PRECACHE missingAfterInstall=[] of=11",
+    "session": "§XLSOFF-SESSION booted=true edited=",
+    "control": "§XLSOFF-CONTROL status=ERR"
+   },
+   "subset": {
+    "n": 56,
+    "line": "§XLC-SUBSET formulas=56 judgedAgainstLibreOffice=56 disagree=0"
+   },
+   "requests": {
+    "count": 12,
+    "line": "§XLS-REQUESTS count=12 distinct=12 nonGetOrOtherOrigin=0"
+   },
+   "four": {
+    "added": "xl/worksheets/sheet4.xml",
+    "modified": "[Content_Types].xml,xl/_rels/workbook.xml.rels,xl/workbook.xml,xl/worksheets/sheet1.xml",
+    "line": "§XLS-HISTORY-FOUR-PARTS added=xl/worksheets/sheet4.xml modified=[Content_Types].xml,xl/_rels/workbook.xml.rels,xl/workbook.xml,xl/worksheets/sheet1.xml"
+   },
+   "cases": {
+    "XP3": true,
+    "XP4": true,
+    "XP6": true,
+    "XP8": true,
+    "XP9": true
+   }
+  },
+  "corpus": {
+   "source": "prompts/XLS_LOCAL_EDITOR.md X4.3 / X6.5 (the witnesses' own logged corpus lines §XLSC-*, §XLSF-COVERAGE, §XLPC-COMMON-*, §XLPC-HISTORY)",
+   "files": 479,
+   "opened": 404,
+   "edited": 389,
+   "untouchedOk": 389,
+   "violations": 0,
+   "undoEqual": 389,
+   "undoBad": 0,
+   "historyOk": 389,
+   "cleanOk": 389,
+   "opAgree": 383,
+   "opDisagree": 0,
+   "cellsInSubset": 11034,
+   "formulaCells": 21257,
+   "subsetPct": "51.9",
+   "openpyxlLoss": 112,
+   "openpyxlMeasured": 394,
+   "openpyxlPct": "28.4",
+   "sheetjsLoss": 196,
+   "sheetjsMeasured": 399,
+   "sheetjsPct": "49.1",
+   "bytesPerEdit": 450,
+   "verdictLine": "§XLSC-VERDICT PASS opened=404 edited=389 violations=0"
+  },
+  "actSummary": {
+   "actions": [
+    "b1_open",
+    "b1_edit",
+    "b2_dl",
+    "b3_open",
+    "b3_who",
+    "b3_edit",
+    "b3_pick",
+    "b3_rewind",
+    "b3_cp",
+    "b3_clean",
+    "b4_close"
+   ],
+   "frames_with_pointer": 45,
+   "min_pointer_pixels": 650,
+   "typed_keys": 10,
+   "returns": 2,
+   "clicks": 12,
+   "presses": 0,
+   "releases": 0,
+   "highlights": 9,
+   "highlights_ok": 9,
+   "drags": [],
+   "act_frames": 404
+  }
+ },
+ "pdfErrors": [],
+ "liveEqMainEnd": {
+  "files": {
+   "xls/index.html": "b1766d1e/b1766d1e",
+   "xls/xhost.js": "81aea553/81aea553",
+   "xls/xlsx_patch.js": "8556d79d/8556d79d",
+   "xls/xlsx_features.js": "577c6d44/577c6d44",
+   "xls/sheetread.js": "f17eab23/f17eab23",
+   "xls/calc.js": "c6ca7c76/c6ca7c76",
+   "xls/recalc.js": "5bfc0ec7/5bfc0ec7",
+   "xls/history.js": "d3885867/d3885867",
+   "xls/grid.js": "7e541aa1/7e541aa1",
+   "xls/app.js": "819f8dd3/819f8dd3",
+   "xls/sw.js": "99270b56/99270b56",
+   "erp/sheet_history.js": "2d7f2ad2/2d7f2ad2",
+   "erp/sheet_addin/host_shim.js": "e056dec3/e056dec3"
+  },
+  "differ": [],
+  "minifiedMarkers": {
+   "erp": "not used by this film"
+  },
+  "at": "2026-12-02T14:55:32.892Z",
+  "overlayHash": "none"
+ }
+}

@@ -19,6 +19,15 @@ if [ "${FILM:-}" = 9 ]; then   # FILM 9 HISTORY (PDF_EDITING_BASICS F2/F3/F4): W
   for w in history_scrub:HS verify:VF explain:EX merge_copies:MC; do n=${w%%:*}; P=${w##*:}; env -u DBUS_SESSION_BUS_ADDRESS ${P}_MUTANTS=1 node pdf/tests/witness_$n.js > $LOGD/w_$n.log 2>&1; done
   env -u DBUS_SESSION_BUS_ADDRESS node pdf/tests/witness_pdf_offline.js > $LOGD/w_pdf_offline.log 2>&1
   echo "§WITNESSES_DONE" > $LOGD/w_done.flag; exit 0; fi
+if [ "${FILM:-}" = 11 ]; then   # FILM 11 XLS (XLS_LOCAL_EDITOR X6): the /xls witnesses on THIS main checkout (none takes a *_URL; the build's LIVE_EQ_MAIN proves the live site serves the same files), mutants on; LibreOffice Calc from xls/tests/lo_setup.sh (private temp dir; if it cannot run the witnesses print INCONCLUSIVE)
+  export XLP_LO_RUN=$(sh xls/tests/lo_setup.sh 2>$LOGD/w_lo_setup.err | tail -1); echo "§FILM11_LO_RUN $XLP_LO_RUN" > $LOGD/w_lo_setup.log
+  env -u DBUS_SESSION_BUS_ADDRESS XLS_MUTANTS=1 node xls/tests/witness_xls_page.js > $LOGD/w_xls_page.log 2>&1
+  env -u DBUS_SESSION_BUS_ADDRESS XLS_MUTANTS=1 node xls/tests/witness_xls_offline.js > $LOGD/w_xls_offline.log 2>&1
+  env -u DBUS_SESSION_BUS_ADDRESS XLS_MUTANTS=1 node xls/tests/witness_xls_calc.js > $LOGD/w_xls_calc.log 2>&1
+  node xls/tests/witness_xlsx_patch.js > $LOGD/w_xlsx_patch.log 2>&1   # the witness itself (its verdict + the 100,000-row §XLP-PERF line); with XLP_MUTANTS=1 it prints only the mutant sweep, kept in its own log
+  XLP_MUTANTS=1 node xls/tests/witness_xlsx_patch.js > $LOGD/w_xlsx_patch_mut.log 2>&1
+  XLS_MUTANTS=1 node erp/tests/witness_sheet_checkpoint.js > $LOGD/w_sheet_checkpoint.log 2>&1
+  echo "§WITNESSES_DONE" > $LOGD/w_done.flag; exit 0; fi
 if [ "${FILM:-}" = 10 ]; then   # FILM 10 REDACTION (PDF_EDITING_BASICS F1): W-REDACT and W-AUDIT on THIS main checkout (none takes a *_URL; the build's LIVE_EQ_MAIN proves the live site serves the same files), mutants on, and W-PDF-OFFLINE
   env -u DBUS_SESSION_BUS_ADDRESS RDX_MUTANTS=1 node pdf/tests/witness_redact.js > $LOGD/w_redact.log 2>&1
   env -u DBUS_SESSION_BUS_ADDRESS AUD_MUTANTS=1 node pdf/tests/witness_audit.js > $LOGD/w_audit.log 2>&1
