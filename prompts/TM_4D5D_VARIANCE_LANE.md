@@ -941,7 +941,58 @@ thesis (MODELLER_MASTER §STRATEGY) has no number on screen; S8 gives one elemen
 ### §S10-NEXT — W2 slice 1 (spec'd AFTER S10 is measured, not before)
 `§WEDGE-STRATEGY` W2 (a certified progress claim carrying its provenance) is the buyer-visible half of the same loop. Verified 2026-12-02: `viewer/proj_claim.js` `progressClaim` (F6: phase-granularity,
 idempotent, invoice + `postingPreview`) EXISTS; what is absent is the certify step and the provenance seal (BIM guids/QTO, rate-pack id, op-log tip) — no `W-CLAIM-CERT`, `W-EAC` or `W-COCKPIT-LOOP` witness file exists in bim-ootb.
-Read first, before writing that slice: `ProjOrderState.issueVO`, `KernelOps.verifyChain`, `proj_claim.progressClaim`. The ledger's click-through is where a sealed VO would start.
+**Read 2026-12-02:** `issueVO` (a VO is a `C_Order`, Description-keyed), the oplog's demo edge signer, and `progressClaim`. Certify is ERP-side by S9 Q2, so slice 1 is the provenance SEAL — spec'd as **§S11**; sealing progress claims and W-EAC stay open.
+
+## §S11 — SEALED VARIATION ORDER: a VO issued from the Modeller carries a seal over what it was issued from, and the panel re-checks it   ⬜ SPEC'D 2026-12-02, NOT BUILT
+```
+# ⚠ DO NOT REMOVE — scope + log mandate
+SCOPE: W2 slice 1 (§WEDGE-STRATEGY "git for your claims", the part the Modeller can own). A VO sent from the S9 panel gets a short SEAL appended to its Description — a SHA-256 over
+{building, rate pack, the VO amount, the op-hash of every ACTIVE edit op up to the tip}. The S9 panel re-computes it and says matches / edits changed / amount-or-pack changed / cannot be checked here /
+not sealed. It adds no approval step (S9 Q2: approval is ERP-side), no new column, no new table, no rate and no price. Read the `§S11-*` log after every run; a witness that judged nothing prints INCONCLUSIVE.
+```
+Why: red1's S9 flow already sends the VO; nothing ties it to the edits it came from, so a later undo or a changed amount is invisible. The signed op-log already holds each edit's `op_hash`.
+**Honest limit, stated on screen and in the guide:** the op-log's edge signer is the DEMO key (`bonsai_oplog.js` SECRET `bonsai-modeller-demo-signer`). The seal is tamper-EVIDENT (a silent change shows),
+NOT an authenticated signature. The word is **sealed**, never "certified" or "signed". Certify = the ERP DocAction (S9 Q2), unchanged.
+
+### §S11-GROUND (verified in bim-ootb main, 2026-12-02)
+- A VO is a `C_Order` whose `Description` starts `BIM VO: <building>`, found by `Description LIKE 'BIM VO: <building>%'` (vo_fold.js:117,124; proj_order_state.js:188). `Description` is 255 chars (AD_Column FieldLength); `POReference` (20) holds the delta digest.
+  So the seal is a short SUFFIX; the prefix the lookups use is never touched.
+- `ProjOrderState.issueVO(db, building, voRows, env, now, cur)` returns `{docNo, orderId, grandTotal, …}` (proj_order_state.js:~270); the Modeller calls it from `proj_order_ui.js act('issueVO')`.
+- Every Modeller edit is a `kernel_ops` row with an `op_hash`; undone rows stay in the table with `undone=1` (`bonsai_oplog.js` `_geomOps()` reads `undone=0`). The active edit ops are `GEOM_MOVE | GEOM_SCALE | GEOM_ROTATE | GEOM_GRID_MOVE`.
+- sha256: `crypto.subtle` (the oplog already uses it, `sha256hex`). The pure module takes the hasher as a parameter so node can run it.
+
+### §S11-RULE
+1. **Seal input** (canonical JSON, keys sorted, no whitespace): `{v:1, building, pack, cost, ops:[op_hash …]}` — `pack` = the active rate pack name, `cost` = the VO `GrandTotal` string as written to the order,
+   `ops` = the `op_hash` of every active edit op with id ≤ the tip, in id order. `seal = sha256hex(canonical)`.
+2. **Stored as a suffix** on that VO's `Description`: ` | SEAL v1 <first 16 hex of seal> tip=<first 8 hex of the tip op_hash> n=<number of ops>`. Written by `UPDATE C_Order SET Description = Description || ? WHERE C_Order_ID = ?`
+   in the same store write as `issueVO`, before `persist`. The total length stays <= 255 for any n (hash + counts only).
+3. **Verify** (`VoSeal.verify(description, grandTotal, building, pack, opLog)`), five outcomes, never a guess:
+   - `none`: no SEAL suffix (a VO from before S11) -> "not sealed".
+   - `cannot-check`: the tip's op_hash is not in this op-log (another browser / a cleared session) -> "sealed — cannot be checked in this session".
+   - `edits-changed`: the number of active edit ops up to the tip != `n` -> "the edits behind this VO have changed since it was sent (undone or added)".
+   - `amount-or-pack-changed`: same op count, seal differs -> "the amount or the rate pack differs from when it was sent".
+   - `match`: seal equal -> "sealed — matches the edits and amount it was sent with".
+4. **Display:** the S9 panel's VO line (`#s9-vos`) appends the outcome after the status; the Modeller only reads and displays. Re-checked on every panel render (so after an undo / redo the line follows).
+5. **One owner:** `viewer/vo_seal.js` (pure, dual-export; compose + verify + suffix parse). `proj_order_ui.js` calls it; `vo_fold.js`, `proj_fold.js` and the ERP are UNCHANGED.
+6. **Not in this slice:** certify/approve (ERP-side), an authenticated signature (needs a real key; the demo signer is named above), sealing progress claims (`proj_claim.progressClaim`) and W-EAC / W-COCKPIT-LOOP.
+7. Log: `§S11-SEAL issued doc=<docNo> seal=<16hex> tip=<8hex> n=<n>` and `§S11-VERIFY doc=<docNo> outcome=<…>`.
+
+### §S11-WITNESS (each NAMES what it proves or disproves; RED first — on today's main no seal exists)
+- **W-S11-PURE** (node, real `vo_fold` on the real `ad_seed.db`, a scripted op list with real-shaped hashes):
+  1. COMPOSE-DETERMINISTIC: the same input -> the same seal; key order in the input object is irrelevant. *Disproves a seal that depends on insertion order.*
+  2. MATCH: issue a VO through the real `vo_fold`, append the suffix, `verify` -> `match`.
+  3. AMOUNT: change the stored `GrandTotal` by 0.01 -> `amount-or-pack-changed`; change the pack name -> the same. *Disproves a seal that ignores the amount or the pack.*
+  4. EDITS: drop the last active op (an undo) -> `edits-changed`; add one -> `edits-changed`. *Disproves a seal that survives an undo.*
+  5. CANNOT-CHECK: an op-log without the tip hash -> `cannot-check` (never `match`). *Disproves a false OK in another session.*
+  6. NONE: a description with no suffix -> `none`.
+  7. LOOKUP-SAFE: after the suffix, the real find-or-create (`Description LIKE 'BIM VO: <b>%'`) still finds the SAME order and a re-fold of the same delta adds 0 rows; `readState().vos` still counts 1. *Disproves a suffix that breaks idempotency.*
+  8. LENGTH: Description <= 255 with n = 5000 ops.
+- **W-S11-LIVE** (Modeller, real UI; extends W-S10-LEDGER as K6): after the VO is sent the panel line says `sealed — matches …`; Ctrl+Z -> the line says the edits changed; Ctrl+Shift+Z -> matches again; a fresh page (session cleared, the same persisted ERP store) -> `cannot be checked in this session`.
+- Neighbours re-run unchanged: W-S9-PURE, W-S9-MODELLER-PROJECT, W-S10-PURE, W-S10-LEDGER, W-VO-FOLD.
+
+### §S11-QUESTIONS (honest gaps)
+1. Should the seal also be written to the ERP side as a first-class field (an `AD_Column` on `C_Order`) so ERP-side reports can show it? Needs a dictionary change; not done here.
+2. A real signing key (the user's own, per `team_keys.js`) would turn tamper-evident into authenticated. Out of scope until red1 chooses whose key.
 
 ## §WEDGE-STRATEGY (decided 2026-06-22 after the "is it a killer?" analysis)
 VERDICT of the analysis: the one-op-log BIM↔ERP twin is a killer *architecture* + killer *demo*; it is NOT yet a
