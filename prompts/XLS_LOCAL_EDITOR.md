@@ -228,12 +228,58 @@ Real headless Chromium on the page served from this tree; every claim is a value
 | XP9 | CONTROL: the edited file holds the overwritten text in sharedStrings and the history; the clean copy has no history sheet and the text is in NO part; content intact; LibreOffice opens it; only registrations + string table differ | "the clean copy keeps history / leftovers" | clean-copy-keeps-history |
 | XP10 | every request GET to the page's own origin, none other; no page error; no network-send code | "something leaves the page" | - |
 | `witness_xls_offline.js` | after install and BEFORE a reload every file is in the precache; server stopped, the page reloads, boots, opens a workbook and edits a cell with history; every file 200; negative control | "offline file missing" | offline-file-missing |
-| `witness_xls_calc.js` XC1 | 55 subset formulas (precedence, text, comparisons, IF, ROUND half cases, ranges, errors) equal LibreOffice's | "the evaluator is wrong on what it claims" | wrong-precedence |
+| `witness_xls_calc.js` XC1 | 56 subset formulas (precedence, text, comparisons, IF, ROUND half cases, ranges, errors) equal LibreOffice's | "the evaluator is wrong on what it claims" | wrong-precedence |
 | XC2 | 4,885 in-subset formulas with typed inputs equal the value the file's OWN writer cached | same, on real files | - |
 | XC3 | made chain + corpus edits: after an edit every formula LibreOffice (cached values stripped) would compute differently is REPORTED stale; none silently wrong | "a dependent keeps an old value without a flag" | dependents-not-refreshed, stale-not-reported |
 | `corpus_xls_page.js` | the PAGE's own open/edit/undo/clean path over the public corpus, counts only | "made fixtures passed, real files broke" | - |
+| XP11 | a Cyrillic/accented sheet name and typed text with an emoji survive tab, history and file exactly | "real files broke what fixtures did not" | - |
+| XP12 | a prefixed-namespace workbook whose relationship prefix is declared on a sheet element only stays well-formed after the history sheet is added | same | prefix-unbound |
 | `erp/tests/witness_sheet_checkpoint.js` K1-K4 | net ops, head hash, re-chain, verify, only-first, tamper refused, refusals, W-SHEET-HISTORY unchanged | "squash loses or forges history" | net-keeps-first-after, rechain-skipped, checkpoint-anywhere |
 | `witness_xlsx_patch.js` (Phase 0) | unchanged, 14 cases + 11 mutants, now with LibreOffice from `lo_setup.sh` | regression of the engine | the 11 of §X2 |
 
 ### X6.4 Not done (stated)
 Timestamp anchor (§X5.4(c)); `/sql`; opening from the ERP; number-format rendering beyond stored values and ISO dates (a rendering witness does not exist); column widths, frozen panes, selection of ranges, copy/paste, fill; more than one sheet edited per action in the UI (the engine and the recalc plan support it: rewind uses it); formulas typed with functions outside the subset keep no cached value (the file recalculates on load; the cell shows empty and is marked stale); real Excel was NOT run (LibreOffice and openpyxl are the oracles); a phone tab was not measured (§PERF BUDGET). Clean copy removes the history and orphan shared strings only (R13).
+
+### X6.5 RESULTS (2026-12-02; bim-ootb PR from `feat/xls-phase1`; every line is copied from a `§` log of the run named; Chromium 147 headless, node 18, openpyxl 3.1.5, LibreOffice 24.2.7 Calc via `lo_setup.sh`)
+
+**What the corpus run found that the made fixtures did not (fixed, each now a witness case):** (1) a sheet name with non-ASCII characters came out as mojibake in the history (the engine decoded `workbook.xml` names as one byte per character, and the history sheet was UTF-8 encoded twice): `XP11`; (2) a workbook whose namespace is a prefix and whose relationship prefix is declared on a `<sheet>` element only got a new `<sheet>` with an unbound prefix (not well-formed XML): `XP12`; (3) a formula that names its own sheet (`Sheet1!A2` on Sheet1) was not followed as a dependent and kept an old value with no stale flag: `XC3` corpus (silentWrong 1 -> 0); (4) a cached `<v/>` (empty string result) was read as no value; (5) ranges in a scalar position (implicit intersection) and row 0 references are now OUTSIDE the subset instead of mis-evaluated.
+
+**Formula subset and its measured coverage** (`node xls/tests/corpus_xls_formulas.js <corpus>`, 445 readable packages of the 479-file public set, counts only):
+```
+§XLSF-COUNTS packages=445 unreadable=11 filesWithFormulas=105 formulaCells=21257 (sharedFollowersAndMasters=9976 arrayOrDataTable=211)
+§XLSF-COVERAGE cellsInSubset=11034 of=21257 pct=51.9  filesAllInSubset=25 of=105 pct=23.8  filesNoneInSubset=56  meanPerFileShare=36.1%
+§XLSF-OUT-REASONS-BY-FILES (files holding at least one such formula): range-in-scalar-context:22 structured-ref:18 cross-sheet:17 parse:17 name:14 array-formula:10 function:SUBTOTAL:10 function:VLOOKUP:8 function:TEXT:5 function:ROW:5 array-or-spill:5 function:CONCATENATE:5 function:INDIRECT:4 function:ISNA:4 whole-column:4
+§XLSF-IN-FEATURES (inside in-subset cells): string:3207 comparison:2703 fn:IF:2396 fn:SUM:1160 fn:ROUND:885 fn:MAX:738 fn:MIN:733 fn:AVERAGE:593 fn:COUNT:565 concat:120 boolean:23 percent:18 power:11 fn:ABS:11
+```
+Plainly: the subset covers a bare MAJORITY of formula CELLS by occurrence (51.9%), dominated by IF and SUM in a few large files; by FILE it is thinner: it covers every formula in 1 of 4 formula-bearing files (23.8%) and none in 56 of 105. The charter's "20% of the 80%" is met only in the cell-weighted sense; the rest is the stale flag (R7), which the witnesses prove is never silent. Cut decision recorded: implement (cells > 50%), do not grow it (the next candidates by files are table references 18, other-sheet references 17, defined names 14, array formulas 10, SUBTOTAL 10, VLOOKUP 8: each a different tool).
+
+**`witness_xls_calc.js`** (`§XLC-*`, with LibreOffice from `lo_setup.sh`):
+```
+§XLC-SUBSET formulas=56 judgedAgainstLibreOffice=56 disagree=0
+§XLC-CORPUS-CACHE formulasCompared=4885 agree=4885 disagree=0 filesJudged=38 inSubsetWithoutCachedValue=0 cachedValueNotAnExcelError=1 inSubsetWithFormulaInputsNotJudgedHere(XC3 covers chains)=2445
+§XLC-CORPUS-EDIT filesEdited=27 triedFiles=417 skipped={"no-edit-point":378,"refused:not-an-xlsx":3,"refused:not-a-zip":6,"refused:password-encrypted":2,"no-formulas":1} cellsJudged=7374 silentWrong=0 dependentsRefreshed=71 reportedStale=103 cellsWithoutAgreedBaseline=6508
+§XLC-XC1 PASS judged=56 failed=0      §XLC-XC2 PASS judged=2 failed=0      §XLC-XC3 PASS judged=5 failed=0
+§XLC-VERDICT PASS cases=3 failed=0 inconclusive=0      §XLC-MUTANTS killed=3/3 survived=[] crashed=[]   (wrong-precedence, dependents-not-refreshed, stale-not-reported)
+```
+Where LibreOffice and Excel differ the page follows Excel (a boolean inside a range is ignored; text numerals in direct arguments are coerced): those inputs are kept out of XC1 and judged by XC2, against what Excel and the other writers cached. `cellsWithoutAgreedBaseline` = cells whose writer-cached value is not what LibreOffice computes on the ORIGINAL (no verdict is taken on them).
+
+**`witness_xls_page.js`** (real Chromium): `§XLS-XP1 .. XP12 PASS` (judged 7, 2, 2, 6, 4, 3, 2, 8, 15, 5, 3, 3, 2), `§XLS-VERDICT PASS cases=13 failed=0 inconclusive=0`; `§XLS-MUTANTS killed=8/8 survived=[] crashed=[]` (touches-other-cell, drops-a-part, history-not-recorded, forged-accepted, clean-copy-keeps-history, rewind-truncates, prefix-unbound, dependents-not-refreshed)`. The four-part line: `§XLS-HISTORY-FOUR-PARTS added=xl/worksheets/sheet4.xml modified=[Content_Types].xml,xl/_rels/workbook.xml.rels,xl/workbook.xml,xl/worksheets/sheet1.xml`. Requests: `§XLS-REQUESTS count=12 distinct=12 nonGetOrOtherOrigin=0` (the page's own 12 files). Budget lines (60,000 rows x 8 columns, a 16.1 MB sheet):
+```
+§XLS-BUDGET-OPEN rows=60000 sheetMB=16.1 msPerSheetMB=42.7 heapMB=120.6 heapMBperSheetMB=7.48 domCellNodes=231
+§XLS-BUDGET-EDIT sheetMB=16.1 editMs=1195.8 msPerSheetMB=74.1 heapMB=146.8 heapMBperSheetMB=9.10 zipBytesAfter=2600482
+```
+Open: ~43 ms and ~7.5 MB heap per MB of sheet; one edit (inflate, patch, deflate in the page's own JS, history, re-open; the previous bytes kept for undo): ~74 ms and ~9.1 MB per MB (the stated bounds are 250 and 10: the heap bound is tight; at the 32 MiB bound the extrapolation is ~2.4 s and ~290 MB, a phone tab was not measured). The page's own deflate (LZ77 + fixed Huffman) writes sheets 1.39x the size of zlib level 6 on the corpus' 27 sheets of >= 20 KB (2.35 MB against 1.69 MB, 36 ms per MB): a patched part is plainer than the original's, never wrong; a dynamic-table deflate is the known improvement, not built.
+
+**`witness_xls_offline.js`:** `§XLSOFF-PRECACHE missingAfterInstall=[] of=11`, `§XLSOFF-CONTROL status=ERR (offline is seen)`, `§XLSOFF-SESSION booted=true edited={"b3":"42","hist":1}`, `§XLSOFF-VERDICT PASS judged=11 precached=11 offlineEdit=ok`, `§XLSOFF-MUTANTS killed=1/1 survived=[] crashed=[]` (offline-file-missing).
+
+**`corpus_xls_page.js`** (the page's own open / edit / undo / clean path over the 479-file public corpus, counts only):
+```
+§XLSC-COUNTS files=479 opened=404 refusedAtOpen={"not-an-xlsx":3,"not-a-zip":6,"password-encrypted":3,"sheet-full":4,"macro-enabled":25,"xlsb-binary":15,"legacy-xls-binary":18,"not-a-worksheet":1} editRefused={"array-formula-cell":1,"sheet-protected":6,"pivot-output-cell":8} editedOK=389
+§XLSC-PARTS untouchedPartsByteIdenticalAndOnlyNamedPartsChanged=389 violations=0
+§XLSC-ORACLES openpyxlReadsTheEdits=383 disagree=0 unreadableByOpenpyxl=6 historyVerifiesAndVeryHidden=389 historyBad=0 undoSha256Equal=389 undoBad=0 cleanCopyHasNoHistory=389 cleanBad=0
+§XLSC-RECALC editsThatRefreshedDependents=21 editsThatMarkedStale=26 editMsP50=29 editMsP95=67 pageErrors=0 crashes=0
+§XLSC-VERDICT PASS opened=404 edited=389 violations=0 pageErrors=0 crashes=0
+```
+(Each edited file got four edits: an existing number +1, a number, a text and a formula in a new last row. The 6 files openpyxl cannot read are unreadable for it in the ORIGINAL too; their history is read by python zipfile + ElementTree instead.)
+
+**`erp/tests/witness_sheet_checkpoint.js`:** `§SHCP-K1 PASS judged=7`, `K2 PASS judged=4`, `K3 PASS judged=1`, `K4 PASS judged=1`, `§SHCP-VERDICT PASS cases=4 failed=0 inconclusive=0`, `§SHCP-MUTANTS killed=3/3 survived=[] crashed=[]`. **Regression:** `§XLP-VERDICT PASS cases=14 failed=0 inconclusive=0` and `§XLP-MUTANTS killed=11/11` (Phase 0 witness, now with LibreOffice from `lo_setup.sh`, engine extended by recache / setHiddenSheet / cleanCopy / partsDiff / adds); `§SHIST-VERDICT PASS judged=20 failed=0`; `§HPAGE-VERDICT PASS judged=91 failed=0`; `gen_manifest.js --check` verdict=PASS and `tests/audit_sw_precache.js` 0 missing (after `node scripts/bump.js erp/sheet_history.js --write`: erp/sw.js v1180, history.html and taskpane.html `?v=`).
