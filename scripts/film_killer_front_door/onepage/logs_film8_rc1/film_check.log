@@ -1,0 +1,13 @@
+§FILM_OUT file=/home/red1/Videos/PDF_and_Excel_are_killer_apps_EDITING_BASICS_FILM8_EN_rc1.mp4 duration_s=133.708 resolution=1920x1080 fps=24/1 frames=3209 audio=aac,48000,1,133.638000 silent_picture_s=133.708
+§FILM beat=cover start=0.000 end=4.000 planned_frames=96 measured_frames=95
+§FILM beat=g1 start=4.000 end=22.750 planned_frames=450 measured_frames=450
+§FILM beat=g2 start=22.750 end=39.292 planned_frames=397 measured_frames=397
+§FILM beat=g3 start=39.292 end=44.708 planned_frames=130 measured_frames=130
+§FILM beat=g4 start=44.708 end=68.417 planned_frames=569 measured_frames=569
+§FILM beat=g5 start=68.417 end=86.000 planned_frames=422 measured_frames=422
+§FILM beat=g6 start=86.000 end=111.250 planned_frames=606 measured_frames=606
+§FILM beat=close start=111.250 end=118.000 planned_frames=162 measured_frames=162
+§FILM beat=invite start=118.000 end=121.708 planned_frames=89 measured_frames=89
+§FILM beat=prior start=121.708 end=133.708 planned_frames=288 measured_frames=288
+§FILM total planned_frames=3209 measured=3209
+§FILM_VERDICT PASS beats=10 bad=0

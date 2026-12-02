@@ -85,7 +85,7 @@ const film5 = () => [
   { id: 'r6', text: 'M: Now the sample report. I change one figure, and its row and column totals follow.', says: [['d.f5ReportFollows', 'true', 'totals follow']] },
   { id: 'r7', text: 'M: The cross again, back to the start.', says: [] },
   { id: 'close', text: 'M: ERP is now a utility, no longer a luxury. It is granted free.', says: [] },
-  { id: 'prior', hold: 12.0, text: 'M: Recompute is shown on the two samples, not on real invoices.', says: [['d.f5Concept', 'true', 'samples']] }   // owner 2026-11-30: "Concept does not arise on Recompute" - the concept sentence cut
+  { id: 'prior', hold: 10.0, text: 'M: Recompute is shown on the two samples, not on real invoices.', says: [['d.f5Concept', 'true', 'samples']] }   // owner 2026-11-30: "Concept does not arise on Recompute" - the concept sentence cut
 ];
 // FILM 7 (ANTI PHISHING QR SCANNER, SHEET_FRONT_DOOR §49): every figure in words from the build's own facts (f7.*, d.f7*). The page states FACTS: the voice never says "safe", "unsafe", "scam detected", "blocked" (guard.js, FILM 7 list);
 //   no novelty word. "Pointing opens nothing" rests on d.f7NoRequests (0 requests and 0 tabs while pointing at all six codes). The close is the owner's own line, verbatim.
@@ -103,6 +103,22 @@ const film7 = () => [
   { id: 'close', text: CLOSE7, says: [] },
   { id: 'invite', text: 'M: Still on trial. Testers are welcome.', says: [] },
   { id: 'prior', hold: 11.0, text: 'M: It shows what a code holds. It does not judge the code, it does not check a payee with a bank, and it does not catch every lure.', says: [['d.f7Witness', 'true', 'what a code holds']] }
+];
+// FILM 8 (EDITING BASICS, PDF_EDITING_BASICS E1-E4): every figure spelled from the build's facts; no "perfect", no "just like Word", no "legal signature" in OUR words (guard.js FILM 8 list); "nothing is uploaded" only because d.noUpload was measured.
+const CLOSE8 = 'M: Add text. Move a picture. Add a picture of a signature. Fill a form. Nothing is uploaded.';
+exports.CLOSE8 = CLOSE8;
+const film8 = () => [
+  { id: 'cover', hold: 4.0 },
+  { id: 'g1', text: 'F: A ledger of ' + words(d.f8Pages || 0) + ' pages. I go to page two, and change a figure. | M: The total on that page follows. The other pages stay as they were. Of ' + words(d.f8CorpusMulti || 0) + ' public files with more than one page, ' + words(d.f8CorpusEditable || 0) + ' can now be edited past page one.',
+    says: [['d.f8Pages', '3', words(d.f8Pages || 0) + ' pages'], ['d.f8PageTwo', 'true', 'page two'], ['d.f8E1Edit', 'true', 'change a figure'], ['d.f8E1Follow', 'true', 'total on that page follows'], ['d.f8E1Others', 'true', 'other pages stay as they were'], ['d.f8CorpusMulti', '64', words(d.f8CorpusMulti || 0)], ['d.f8CorpusEditable', '63', words(d.f8CorpusEditable || 0)]] },
+  { id: 'g2', text: 'F: Can I add words of my own? | M: Click where the text should start, and type a word. It is drawn on the page, in a standard font.', says: [['d.f8E2Add', 'true', 'standard font'], ['d.f8E2Word', 'true', 'a word']] },
+  { id: 'g3', text: 'M: One undo takes it back, byte for byte.', says: [['d.f8UndoByteSame', 'true', 'byte for byte']] },
+  { id: 'g4', text: 'F: And a picture? | M: Click it, and drag it.', says: [['d.f8E3Move', 'true', 'drag it']] },
+  { id: 'g5', text: 'M: A picture of a signature can be added, with its white made see-through, and kept on this device.', says: [['d.f8E3bAdd', 'true', 'see-through'], ['d.f8E3bKeep', 'true', 'kept on this device']] },
+  { id: 'g6', text: 'F: And a form? | M: Type in a field, tick a box, choose a visit. Three steps, and three undos bring the form back.', says: [['d.f8E4Fill', 'true', 'tick a box'], ['d.f8E4Undo', 'true', 'three undos']] },
+  { id: 'close', text: CLOSE8, says: [['d.f8NoUpload', 'true', 'nothing is uploaded']] },
+  { id: 'invite', text: 'M: Still on trial. Testers are welcome.', says: [] },
+  { id: 'prior', hold: 10.0, text: 'M: It is not a word processor: it keeps your file\'s own text and fonts. The limits are on the card.', says: [['d.f8Witnesses', 'true', 'not a word processor']] }
 ];
 // FILM "Malaysian E-Invoice Integration" CH 0 (FILM=ei0; bim-compiler prompts/EINVOICE_MY.md §7): figures in words from the build's own facts (ei0.*, d.ei0*). "e-invoice" IS this film's subject (the guard allows it for ei0 only);
 //   no compliance word, no novelty word, no "only"/"new"/"first" (the guard's lists). LHDN's rules are said as LHDN's own words, read from the lane file that cites LHDN's PDFs.
@@ -168,7 +184,7 @@ const film7ms = () => [
   { id: 'p5', text: 'M: Kod yang tidak dikenali halaman ditunjukkan sebagai teks biasa, seperti yang tertulis. Yang ini berkata, reply yes untuk menuntut hadiah. Tiada apa yang dibuka daripadanya.', says: [['d.f7P5', 'true', 'tidak dikenali'], ['d.f7NoRequests', 'true', 'tiada apa yang dibuka']] },
   { id: 'close', text: CLOSE7MS, says: [] },
   { id: 'invite', text: 'M: Masih dalam percubaan. Penguji dipelawa.', says: [] },
-  { id: 'prior', hold: 12.0, text: 'M: Ia menunjukkan isi sesuatu kod. Ia tidak menilai kod itu, tidak menyemak penerima bayaran dengan bank, dan tidak menangkap setiap umpan.', says: [['d.f7Witness', 'true', 'isi sesuatu kod']] }
+  { id: 'prior', hold: 10.0, text: 'M: Ia menunjukkan isi sesuatu kod. Ia tidak menilai kod itu, tidak menyemak penerima bayaran dengan bank, dan tidak menangkap setiap umpan.', says: [['d.f7Witness', 'true', 'isi sesuatu kod']] }
 ];
 
 const filmEi0ms = () => [
@@ -211,5 +227,5 @@ const filmEi1ms = () => [
   { id: 'vs', hold: 15.0, text: 'M: Dan inilah apa yang setiap langkah perlukan, di tempat lain dan di sini. Satu langkah masih milik anda: menyerahkan fail kepada LHDN.', says: [] },
   { id: 'prior', hold: 9.0 }
 ];
-exports.beats = (FILM === '7' ? (process.env.FILM_LANG === 'ms' ? film7ms() : film7()) : FILM === 'ei1' ? (process.env.FILM_LANG === 'ms' ? filmEi1ms() : filmEi1()) : FILM === 'ei0' ? (process.env.FILM_LANG === 'ms' ? filmEi0ms() : filmEi0()) : FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
+exports.beats = (FILM === '8' ? film8() : FILM === '7' ? (process.env.FILM_LANG === 'ms' ? film7ms() : film7()) : FILM === 'ei1' ? (process.env.FILM_LANG === 'ms' ? filmEi1ms() : filmEi1()) : FILM === 'ei0' ? (process.env.FILM_LANG === 'ms' ? filmEi0ms() : filmEi0()) : FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
 exports.lang = process.env.FILM_LANG === 'ms' ? 'ms' : 'en';

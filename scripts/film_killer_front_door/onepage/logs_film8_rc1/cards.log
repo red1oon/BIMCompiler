@@ -1,0 +1,15 @@
+§PRIOR_SIMPLE film=8 sentence="Adding text, moving pictures and filling forms in a PDF are long-standing features of desktop PDF editors." foundInLane=true
+§PRIOR_SIMPLE film=8 sentence="Filling in form fields is common in browser PDF viewers." foundInLane=true
+§CARD beat=cover stills=1 overflow_px=0 (full card)
+§CARD beat=g1 stills=50 overflow_px=0 page_picture=3000x838 typed=46
+§CARD beat=g2 stills=76 overflow_px=0 page_picture=3000x838 typed=41+29
+§CARD beat=g3 stills=20 overflow_px=0 page_picture=3000x838 typed=17
+§CARD beat=g4 stills=125 overflow_px=0 page_picture=3000x838 typed=38+20+16+39
+§CARD beat=g5 stills=94 overflow_px=0 page_picture=3000x838 typed=50+38
+§CARD beat=g6 stills=96 overflow_px=0 page_picture=3000x838 typed=21+41+25
+§CARD beat=close stills=1 overflow_px=0 (full card)
+§CARD beat=invite stills=1 overflow_px=0 (full card)
+§CARD beat=prior stills=1 overflow_px=0 (full card)
+§T font sizes per class over every still: .cmd=27px .ans=27px .dim=27px .ok=27px .no=27px ; rows cut (overflow_px>0): 0
+§T_VERDICT PASS (the strip uses ONE font size for all its text in every still of the film, never shrunk per beat; no row is cut; there is no terminal emulator here: lines wrap by the page layout)
+§CARDS_DONE beats=10 stills=465 too_tall=0 key_stills=421 return_stills=13

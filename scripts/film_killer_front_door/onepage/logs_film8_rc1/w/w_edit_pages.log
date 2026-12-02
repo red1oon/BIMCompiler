@@ -1,0 +1,145 @@
+Warning: Cannot polyfill `DOMMatrix`, rendering may be broken: "Error: Cannot find module 'canvas'
+Require stack:
+- /tmp/wt-film8-ootb/modeller/lib/pdfjs/pdf.min.js
+- /tmp/wt-film8-ootb/pdf/tests/witness_edit_pages.js".
+Warning: Cannot polyfill `Path2D`, rendering may be broken: "Error: Cannot find module 'canvas'
+Require stack:
+- /tmp/wt-film8-ootb/modeller/lib/pdfjs/pdf.min.js
+- /tmp/wt-film8-ootb/pdf/tests/witness_edit_pages.js".
+§EPG-SITE poppler=true ghostscript=true pdfminer=true puppeteer=true
+§EPG-FIXTURES ledger=33927 prose=26058 sha=146ca0d3cf8c,757d851457d1
+  §EPG-CHECK case=EP1 key=ledger-p1-locks OK rule="ledger page 1: every locked target names its reason (none expected on this made file)"
+  §EPG-CHECK case=EP1 key=ledger-p1-offered OK rule="ledger page 1 offers more than 0 targets (the §52 limit was: none above page 1)"
+  §EPG-CHECK case=EP1 key=ledger-p2-locks OK rule="ledger page 2: every locked target names its reason (none expected on this made file)"
+  §EPG-CHECK case=EP1 key=ledger-p2-offered OK rule="ledger page 2 offers more than 0 targets (the §52 limit was: none above page 1)"
+  §EPG-CHECK case=EP1 key=ledger-p3-locks OK rule="ledger page 3: every locked target names its reason (none expected on this made file)"
+  §EPG-CHECK case=EP1 key=ledger-p3-offered OK rule="ledger page 3 offers more than 0 targets (the §52 limit was: none above page 1)"
+  §EPG-CHECK case=EP1 key=prose-p1-locks OK rule="prose page 1: every locked target names its reason (none expected on this made file)"
+  §EPG-CHECK case=EP1 key=prose-p1-offered OK rule="prose page 1 offers more than 0 targets (the §52 limit was: none above page 1)"
+  §EPG-CHECK case=EP1 key=prose-p2-locks OK rule="prose page 2: every locked target names its reason (none expected on this made file)"
+  §EPG-CHECK case=EP1 key=prose-p2-offered OK rule="prose page 2 offers more than 0 targets (the §52 limit was: none above page 1)"
+  §EPG-CHECK case=EP1 key=prose-p3-locks OK rule="prose page 3: every locked target names its reason (none expected on this made file)"
+  §EPG-CHECK case=EP1 key=prose-p3-offered OK rule="prose page 3 offers more than 0 targets (the §52 limit was: none above page 1)"
+  §EPG-CHECK case=EP1 key=every-word-covered OK rule="every one of the 159 words poppler finds on the six pages lies under a target of that page's layer"
+§EPG-REACH words=159 offered={"ledger1":20,"ledger2":20,"ledger3":20,"prose1":4,"prose2":4,"prose3":4} missed=0
+  §EPG-CHECK case=EP2 key=targets-found OK rule="the layers of page 2 and page 3 offer "Accrued costs" and "Reserves""
+  §EPG-CHECK case=EP2 key=one-write-ok OK rule="ONE rewriteText call holding an edit on page 2 and one on page 3 succeeds"
+  §EPG-CHECK case=EP2 key=pages-recorded OK rule="the changes say page 2 and page 3"
+  §EPG-CHECK case=EP2 key=poppler-p1 OK rule="poppler reads page 1: removed [] added [] and nothing else"
+  §EPG-CHECK case=EP2 key=poppler-p2 OK rule="poppler reads page 2: removed ["costs"] added ["fees"] and nothing else"
+  §EPG-CHECK case=EP2 key=poppler-p3 OK rule="poppler reads page 3: removed ["Reserves"] added ["Surplus"] and nothing else"
+  §EPG-CHECK case=EP2 key=gs-p1 OK rule="gs reads page 1: removed [] added [] and nothing else"
+  §EPG-CHECK case=EP2 key=gs-p2 OK rule="gs reads page 2: removed ["costs"] added ["fees"] and nothing else"
+  §EPG-CHECK case=EP2 key=gs-p3 OK rule="gs reads page 3: removed ["Reserves"] added ["Surplus"] and nothing else"
+  §EPG-CHECK case=EP2 key=pdfminer-p1 OK rule="pdfminer reads page 1: removed [] added [] and nothing else"
+  §EPG-CHECK case=EP2 key=pdfminer-p2 OK rule="pdfminer reads page 2: removed ["costs"] added ["fees"] and nothing else"
+  §EPG-CHECK case=EP2 key=pdfminer-p3 OK rule="pdfminer reads page 3: removed ["Reserves"] added ["Surplus"] and nothing else"
+  §EPG-CHECK case=EP2 key=place OK rule="poppler finds "fees" on page 2 where "costs" stood (its box starts within 1.5 pt of the old one; same baseline)"
+  §EPG-CHECK case=EP2 key=pdfjs OK rule="the repo's pdf.js reads page 2 with "Accrued fees" and page 3 with "Surplus", page 1 unchanged"
+§EPG-OBJECTS before=29 after=29 changed=10,13 pageContents=5,10,13 gone=0
+  §EPG-CHECK case=EP3 key=objects OK rule="every object except the content streams of pages 2 and 3 is byte-identical (changed = 10,13; allowed 10,13)"
+  §EPG-CHECK case=EP3 key=both-changed OK rule="the content streams of page 2 and page 3 did change (the edit is in them)"
+  §EPG-CHECK case=EP3 key=raster-p1 OK rule="poppler's raster of page 1 (untouched) differs in 0 pixels"
+  §EPG-CHECK case=EP3 key=raster-p2 OK rule="poppler's raster of page 2: 126 pixels differ, all inside the edited cell's box (outside: 0)"
+  §EPG-CHECK case=EP3 key=raster-p3 OK rule="poppler's raster of page 3: 211 pixels differ, all inside the edited cell's box (outside: 0)"
+  §EPG-CHECK case=EP4 key=verdict OK rule="page 2 as read ADDS_UP (its own total is a held SUM)"
+  §EPG-CHECK case=EP4 key=follow-set OK rule="typing 2,630.40 over 2,430.40 makes TWO edits (the figure and the total that held), both on page 2"
+  §EPG-CHECK case=EP4 key=written OK rule="one write of both edits succeeds"
+  §EPG-CHECK case=EP4 key=p1 OK rule="poppler and ghostscript read page 1: removed [] added []"
+  §EPG-CHECK case=EP4 key=p2 OK rule="poppler and ghostscript read page 2: removed ["12,122.58","2,430.40"] added ["12,322.58","2,630.40"]"
+  §EPG-CHECK case=EP4 key=p3 OK rule="poppler and ghostscript read page 3: removed [] added []"
+  §EPG-CHECK case=EP4 key=reread OK rule="the re-read page 2 still ADDS_UP (12,322.58 = the new rows)"
+  §EPG-CHECK case=EP4 key=broken-read OK rule="the made page 2 whose printed total is 1.00 too high is NOT read as adding up (the reader finds no total that holds: nothing is judged)"
+  §EPG-CHECK case=EP4 key=broken-not-repaired OK rule="typing a row figure on it makes ONE edit: the total that does not hold is not touched, nothing is invented"
+  §EPG-CHECK case=EP6 key=turned-p1-open OK rule="turned: page 1 stays editable (no page reason, targets offered, none locked)"
+  §EPG-CHECK case=EP6 key=turned-p2-locked OK rule="turned: page 2 has the page-level reason "rotated-page", offers nothing writable, and every target it lists is locked with it (a turned page lists none: the viewer reads no upright text there)"
+  §EPG-CHECK case=EP6 key=turned-p3-open OK rule="turned: page 3 stays editable (no page reason, targets offered, none locked)"
+  §EPG-CHECK case=EP6 key=turned-refused OK rule="turned: an edit typed on page 2 is refused with the reason "rotated-page" (page 2 is not editable in a turned file) and writes nothing"
+  §EPG-CHECK case=EP6 key=turned-neighbour OK rule="turned: page 3 of the same file still takes an edit"
+  §EPG-CHECK case=EP6 key=shared-p1-locked OK rule="shared: page 1 has the page-level reason "shared-content", offers nothing writable, and every target it lists is locked with it (a turned page lists none: the viewer reads no upright text there)"
+  §EPG-CHECK case=EP6 key=shared-p2-locked OK rule="shared: page 2 has the page-level reason "shared-content", offers nothing writable, and every target it lists is locked with it (a turned page lists none: the viewer reads no upright text there)"
+  §EPG-CHECK case=EP6 key=shared-p3-open OK rule="shared: page 3 stays editable (no page reason, targets offered, none locked)"
+  §EPG-CHECK case=EP6 key=shared-refused OK rule="shared: an edit typed on page 2 is refused with the reason "shared-content" (page 2 is not editable in a shared file) and writes nothing"
+  §EPG-CHECK case=EP6 key=shared-neighbour OK rule="shared: page 3 of the same file still takes an edit"
+  §EPG-CHECK case=EP7 key=open OK rule="the made 3-page ledger opens in the real page"
+  §EPG-CHECK case=EP7 key=start OK rule="after opening: one layer, on page 1, the selector shows 1 of 3 and is visible"
+  §EPG-CHECK case=EP7 key=follows-scroll OK rule="a real scroll to page 2: the layer follows (§EDSHEET-LAYER page=2 within 10 s), ONE layer, on page 2, none left on page 1"
+  §EPG-CHECK case=EP7 key=target-count OK rule="the layer of page 2 has exactly the log's count of targets (20)"
+  §EPG-CHECK case=EP7 key=selector-shows OK rule="the selector shows 2"
+  §EPG-CHECK case=EP7 key=scroll-3 OK rule="scroll to page 3: one layer, on page 3; selector 3"
+  §EPG-CHECK case=EP7 key=selector-sets OK rule="typing 2 in the selector and Enter takes the layer to page 2 (§EDSHEET-PAGE-SELECT logged)"
+  §EPG-CHECK case=EP7 key=selector-refuses OK rule="a page that does not exist (9) moves nothing and the selector shows the layer's page again"
+  §EPG-CHECK case=EP8 key=target-2 OK rule="page 2's layer holds "Accrued costs" as an editable target"
+  §EPG-CHECK case=EP8 key=edit-2 OK rule="a double-click on it, typing, Enter: §EDSHEET-EDIT ok=true (page 2)"
+  §EPG-CHECK case=EP8 key=target-3 OK rule="page 3's layer holds the figure 6,835.46 as an editable target"
+  §EPG-CHECK case=EP8 key=edit-3 OK rule="typing 6,835.50 over it: §EDSHEET-EDIT ok=true (page 3), the total followed (§EDSHEET-FOLLOW followed=[...])"
+  §EPG-CHECK case=EP8 key=download OK rule="Download PDF hands over the file (§PDFWR-DOWNLOAD, history inside)"
+  §EPG-CHECK case=EP8 key=poppler-p1 OK rule="poppler reads the DOWNLOADED file, page 1: removed [] added [] and nothing else"
+  §EPG-CHECK case=EP8 key=poppler-p2 OK rule="poppler reads the DOWNLOADED file, page 2: removed ["costs"] added ["fees"] and nothing else"
+  §EPG-CHECK case=EP8 key=poppler-p3 OK rule="poppler reads the DOWNLOADED file, page 3: removed ["16,066.52","6,835.46"] added ["16,066.56","6,835.50"] and nothing else"
+  §EPG-CHECK case=EP8 key=gs-p1 OK rule="gs reads the DOWNLOADED file, page 1: removed [] added [] and nothing else"
+  §EPG-CHECK case=EP8 key=gs-p2 OK rule="gs reads the DOWNLOADED file, page 2: removed ["costs"] added ["fees"] and nothing else"
+  §EPG-CHECK case=EP8 key=gs-p3 OK rule="gs reads the DOWNLOADED file, page 3: removed ["16,066.52","6,835.46"] added ["16,066.56","6,835.50"] and nothing else"
+  §EPG-CHECK case=EP8 key=pdfminer-p1 OK rule="pdfminer reads the DOWNLOADED file, page 1: removed [] added [] and nothing else"
+  §EPG-CHECK case=EP8 key=pdfminer-p2 OK rule="pdfminer reads the DOWNLOADED file, page 2: removed ["costs"] added ["fees"] and nothing else"
+  §EPG-CHECK case=EP8 key=pdfminer-p3 OK rule="pdfminer reads the DOWNLOADED file, page 3: removed ["16,066.52","6,835.46"] added ["16,066.56","6,835.50"] and nothing else"
+  §EPG-CHECK case=EP8 key=history-in-file OK rule="the downloaded file carries its history: 4 entries, the kernel verifies the chain, and it matches the pages (check state ok)"
+  §EPG-CHECK case=EP8 key=history-sheets OK rule="the edits are recorded on "Report p2" and "Report p3" (the pages they were made on)"
+§EPG-DOWNLOAD bytes=35330 historyEntries=4 sheets={"Report p2":21,"Report p3":22}
+  §EPG-CHECK case=EP9 key=undo-1 OK rule="Ctrl+Z undoes the page 3 edit (§EDSHEET-UNDO), the layer is on page 3"
+  §EPG-CHECK case=EP9 key=goes-to-page-2 OK rule="the view was on page 1; undoing the page 2 edit brings page 2 into view and its layer (S.current = 2, layer page 2, one layer, selector 2)"
+  §EPG-CHECK case=EP9 key=sha-original OK rule="after both undos the file is byte-identical to the file opened (sha256 146ca0d3cf8c)"
+  §EPG-CHECK case=EP9 key=history-undo OK rule="the history holds the two undos as their own entries (actor "you (undo)") and still verifies"
+  §EPG-CHECK case=EP9 key=redo-1 OK rule="Ctrl+Shift+Z re-applies page 2's edit: the file equals the one after the first edit only (byte-identical to the state before page 3's undo, differs from the original; page 2 reads "fees", page 3 still reads 6,835.46)"
+  §EPG-CHECK case=EP9 key=redo-2 OK rule="a second Ctrl+Shift+Z gives back the file as it was before the undos (byte-identical to the one that was current: sha256 equal)"
+  §EPG-CHECK case=EP10 key=target OK rule="page 2 offers 2,430.40"
+  §EPG-CHECK case=EP10 key=sub-logged OK rule="a 7 that this document's font has never drawn: the edit succeeds and §EDSHEET-FONT page=2 says which font replaced it"
+  §EPG-CHECK case=EP10 key=red-box-on-2 OK rule="one red "font not same" box per substituted change (2: the figure, and its total in the bold face that lacks a 4), all inside the layer of page 2 and none elsewhere"
+  §EPG-CHECK case=EP10 key=poppler-reads OK rule="the exported file: poppler reads 2,730.40 on page 2 and the total 12,422.58"
+  §EPG-CHECK case=EP10 key=box-not-in-file OK rule="the red box is not in the exported file: page 2's content stream draws no stroke colour (no " RG")"
+  §EPG-CHECK case=EP5 key=names OK rule="PdfHistory.textSheetOf(1) = "_door_text" (as before), (2) = "_door_text p2", (3) = "_door_text p3"; sheetOf unchanged"
+  §EPG-CHECK case=EP5 key=edit-p1 OK rule="page 1: the sentence is edited (ok=true)"
+  §EPG-CHECK case=EP5 key=edit-p2 OK rule="page 2: the sentence is edited (ok=true)"
+  §EPG-CHECK case=EP5 key=edit-p3 OK rule="page 3: the sentence is edited (ok=true)"
+  §EPG-CHECK case=EP5 key=same-index OK rule="the three runs have the SAME run index on their pages (the collision case): [1,1,1]"
+  §EPG-CHECK case=EP5 key=three-sheets OK rule="the history holds the three edits as _door_text!A2, _door_text p2!A2, _door_text p3!A2 (three sheets, one cell address)"
+  §EPG-CHECK case=EP5 key=verifies OK rule="the chain of 3 entries verifies (kernel)"
+  §EPG-CHECK case=EP5 key=poppler-p1 OK rule="poppler reads the downloaded prose file, page 1: ["early"] -> ["late"] and nothing else"
+  §EPG-CHECK case=EP5 key=poppler-p2 OK rule="poppler reads the downloaded prose file, page 2: ["builders"] -> ["committee"] and nothing else"
+  §EPG-CHECK case=EP5 key=poppler-p3 OK rule="poppler reads the downloaded prose file, page 3: ["north"] -> ["lower"] and nothing else"
+  §EPG-CHECK case=EP5 key=gs-p1 OK rule="gs reads the downloaded prose file, page 1: ["early"] -> ["late"] and nothing else"
+  §EPG-CHECK case=EP5 key=gs-p2 OK rule="gs reads the downloaded prose file, page 2: ["builders"] -> ["committee"] and nothing else"
+  §EPG-CHECK case=EP5 key=gs-p3 OK rule="gs reads the downloaded prose file, page 3: ["north"] -> ["lower"] and nothing else"
+  §EPG-CHECK case=EP5 key=pdfminer-p1 OK rule="pdfminer reads the downloaded prose file, page 1: ["early"] -> ["late"] and nothing else"
+  §EPG-CHECK case=EP5 key=pdfminer-p2 OK rule="pdfminer reads the downloaded prose file, page 2: ["builders"] -> ["committee"] and nothing else"
+  §EPG-CHECK case=EP5 key=pdfminer-p3 OK rule="pdfminer reads the downloaded prose file, page 3: ["north"] -> ["lower"] and nothing else"
+  §EPG-CHECK case=EP5 key=saved-history OK rule="the saved prose file's own history verifies and is bound to its pages (check state ok; _door_ sheets are not pages)"
+  §EPG-CHECK case=EP11 key=base OK rule="the turned-page-3 ledger opens; the page-1 base layer is page 1"
+  §EPG-CHECK case=EP11 key=said-in-words OK rule="the status line says page 3 cannot be edited and why (turned)"
+  §EPG-CHECK case=EP11 key=layer-on-turned OK rule="with the view on the turned page 3 the layer there is locked by the page reason (rotated-page) and the base is still page 1"
+  §EPG-CHECK case=EP11 key=panel-reads-page-1 OK rule="the marks panel opened with the layer on turned page 3 does not say "cannot carry marks" and holds the same text as with the layer on page 1"
+§EPG-PAGE-ERRORS count=0
+§EPG-EP1 verdict=PASS judged=13 failed=0
+§EPG-EP2 verdict=PASS judged=14 failed=0
+§EPG-EP3 verdict=PASS judged=5 failed=0
+§EPG-EP4 verdict=PASS judged=9 failed=0
+§EPG-EP5 verdict=PASS judged=17 failed=0
+§EPG-EP6 verdict=PASS judged=10 failed=0
+§EPG-EP7 verdict=PASS judged=8 failed=0
+§EPG-EP8 verdict=PASS judged=16 failed=0
+§EPG-EP9 verdict=PASS judged=6 failed=0
+§EPG-EP10 verdict=PASS judged=5 failed=0
+§EPG-EP11 verdict=PASS judged=4 failed=0
+§EPG-SHIPPED-LOG node-side tags={"§SHEET_READER":20,"§PDF_WRITE":6,"§PDF_WRITE-ALIGN":2,"§PDF_WRITE-REFUSED":2}
+  §PDF_WRITE-REFUSED cell=B3 page=2 reason=rotated-page message="page 2 is turned (/Rotate 90): this page cannot write back on a turned page yet"
+  §PDF_WRITE-REFUSED cell=B3 page=2 reason=shared-content message="page 2 shares its content stream with another page"
+§EPG-MUTANT name=layer-page1-only kills=EP7 KILLED failedChecks=follows-scroll,target-count,selector-shows,scroll-3,selector-sets,selector-refuses child="§EPG-EP7 verdict=FAIL judged=8 failed=6 mutant=layer-page1-only"
+§EPG-MUTANT name=text-sheet-shared kills=EP5 KILLED failedChecks=three-sheets child="§EPG-EP5 verdict=FAIL judged=17 failed=1 mutant=text-sheet-shared"
+§EPG-MUTANT name=undo-stays-put kills=EP9 KILLED failedChecks=goes-to-page-2 child="§EPG-EP9 verdict=FAIL judged=6 failed=1 mutant=undo-stays-put"
+§EPG-MUTANT name=marks-read-current-layer kills=EP11 KILLED failedChecks=panel-reads-page-1 child="§EPG-EP11 verdict=FAIL judged=4 failed=1 mutant=marks-read-current-layer"
+§EPG-MUTANT name=edit-written-on-page-1 kills=EP8 KILLED failedChecks=edit-2,poppler-p2,gs-p2,pdfminer-p2 child="§EPG-EP8 verdict=FAIL judged=16 failed=4 mutant=edit-written-on-page-1"
+§EPG-MUTANT name=selector-stale kills=EP7 KILLED failedChecks=selector-shows,scroll-3 child="§EPG-EP7 verdict=FAIL judged=8 failed=2 mutant=selector-stale"
+§EPG-MUTANT name=turned-page-not-refused kills=EP6 KILLED failedChecks=turned-p2-locked,turned-refused child="§EPG-EP6 verdict=FAIL judged=10 failed=2 mutant=turned-page-not-refused"
+§EPG-MUTANT name=layer-does-not-follow kills=EP7 KILLED failedChecks=follows-scroll,target-count,selector-shows,scroll-3,selector-sets,selector-refuses child="§EPG-EP7 verdict=FAIL judged=8 failed=6 mutant=layer-does-not-follow"
+§EPG-MUTANTS killed=8/8
+§EPG-VERDICT PASS judged=107 failed=0 mutants=8/8
