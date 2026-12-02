@@ -11,6 +11,10 @@ const L = (process.env.FILM === 'ei1' ? [
 ] : process.env.FILM === 'ei0' ? [
   { id: 'erp', url: 'https://red1oon.github.io/bim-ootb/erp/idempiere.html', shown: 'red1oon.github.io/bim-ootb/erp/idempiere.html' },
   { id: 'guide', url: 'https://red1oon.github.io/BIMCompiler/EInvoiceMalaysia/', needs: /Receiving a validated e-invoice[\s\S]*The e-Invoice Malaysia plugin/, shown: 'red1oon.github.io/BIMCompiler/EInvoiceMalaysia/' }
+] : process.env.FILM === '8' ? [
+  { id: 'pdf', url: 'https://red1oon.github.io/bim-ootb/pdf/', shown: 'red1oon.github.io/bim-ootb/pdf' },
+  // the guide is linked only if it covers adding text, pictures and forms (house style: a gap is said, not hidden)
+  { id: 'guide', url: 'https://red1oon.github.io/BIMCompiler/PdfPageGuide/', needs: /Add text[\s\S]*(Add signature|signature)[\s\S]*form field/i, shown: 'red1oon.github.io/BIMCompiler/PdfPageGuide' }
 ] : process.env.FILM === '7' ? [
   { id: 'pdf', url: 'https://red1oon.github.io/bim-ootb/pdf/', shown: 'red1oon.github.io/bim-ootb/pdf' },
   // the guide is linked only if its codes section describes the BUBBLE this film shows (house style: never link a page that does not cover it; a gap is said, not hidden)

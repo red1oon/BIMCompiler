@@ -1,0 +1,431 @@
+§FACTS LIVE_EQ_MAIN start (erp overlay files are minified on the site: markers {"erp":"not used by this film"}) ootb=4c9c7d48 files=13 differ=[] at=2026-12-02T06:31:58.119Z equal
+§FACTS §FILM8_MADE [["ledger","ledger.pdf",33927,"146ca0d3cf8c"],["order","order_form.pdf",1643,"5c6c16ba3204"],["alpha","logo_masked.pdf",15332,"efed49cfe081"],["sig","signature.png",532,"ddb6aca1e795"],["form","visitor_form.pdf",7486,"026851ecf02e"],["xfa","visitor_form_xfa.pdf",8130,"1c182f9e52e7"]]
+  PG[pdf8] §PDFED-BOOT pdfjs=3.11.174 reader=function sheetjs=0.18.5 writer=function history=function inFile=function chunks=function
+  PG[pdf8] §README-WARM via=network bytes=14643
+  PG[pdf8] §PDFED-OFFLINE ready=true
+§FACTS shot b1_empty the PDF page, empty, before a file is opened clip=0,0,1500,419
+  PG[pdf8] §PDFED-LAYOUT pages=3 observedAgainst=pages-panel
+  PG[pdf8] §PDFED-COST why=draw-p1 pages=3 canvasesAlive=1 renders=1 releases=0 heapMB=4
+  PG[pdf8] §PDFED-COST why=draw-p2 pages=3 canvasesAlive=2 renders=2 releases=0 heapMB=4
+  PG[pdf8] §PDFED-FIRST page=1 drawn=true ms=396 pages=3 canvasesAlive=2
+  PG[pdf8] §PDFHIST-OPEN state=none entries=0 continued=false
+  PG[pdf8] §PDFHIST-STATE entries=0 verified=nothing-to-verify carried=none restarted=false text="No history yet. Your first change, or Show grid, starts one; it is kept inside the PDF and the .xlsx you download."
+  PG[pdf8] §SHEET_READER verdict=ADDS_UP ok=true page=1 items=20 lines=9 cols=3 cells=20 blankRows=29 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=dot checks=1 ms=11 reason="1 totals agree with their rows"
+  PG[pdf8] §PIC-LAYER page=1 pictures=0 adjustable=0 locked={} inline=0 forms=0 pdfjsBoxes=0
+  PG[pdf8] §EDSHEET-LAYER page=1 runs=20 writableRuns=20 lockedRuns=0 cells=20 cellTargets=20 runTargets=0 locked=0 images=0 reasons={} file=writable forms=0 table=ADDS_UP redBoxes=0 ms=50 heapMB=6
+  PG[pdf8] §FORM_LIST ok=false fields=0 kinds={} locked={} file=no-form message="this PDF has no form fields (no AcroForm)"
+  PG[pdf8] §PDFCODES-PROGRESS page=1 of=3 found=0
+  PG[pdf8] §PDFED-OPEN ok=true file="ledger.pdf" bytes=33927 pages=3 chars=457 outline=0 ms=461
+  PG[pdf8] §PDFPW-OPEN protected=false passwordGiven=false file="ledger.pdf"
+  PG[pdf8] §FORM-SAY hidden=true text=""
+  PG[pdf8] §FORM-LAYER page=1 controls=0 file=no-form
+  PG[pdf8] §PDFCODES-PROGRESS page=2 of=3 found=0
+  PG[pdf8] §PDFCODES-PROGRESS page=3 of=3 found=0
+  PG[pdf8] §PDFCODES pages=3 mightCarry=0 drawn=0 found=0 decoder=none fallbackLoads=0 ms=18 heapMB=6
+  PG[pdf8] §PDFCODES-READ file="ledger.pdf" codes=0 
+  PG[pdf8] §CODE-TARGETS placed=0 codes=0 noBox=0 early=true
+  PG[pdf8] §PDFED-COST why=draw-p3 pages=3 canvasesAlive=3 renders=3 releases=0 heapMB=5
+  PG[pdf8] §SHEET_READER verdict=ADDS_UP ok=true page=2 items=20 lines=9 cols=3 cells=20 blankRows=29 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=dot checks=1 ms=1 reason="1 totals agree with their rows"
+  PG[pdf8] §FORM-LAYER page=2 controls=0 file=no-form
+  PG[pdf8] §PIC-LAYER page=2 pictures=0 adjustable=0 locked={} inline=0 forms=0 pdfjsBoxes=0
+  PG[pdf8] §EDSHEET-LAYER page=2 runs=20 writableRuns=20 lockedRuns=0 cells=20 cellTargets=20 runTargets=0 locked=0 images=0 reasons={} file=writable forms=0 table=ADDS_UP redBoxes=0 ms=5 heapMB=6
+  PG[pdf8] §EDSHEET-FOLLOW-PAGE page=2 layerPage=2 ms=5
+§FACTS §FILM8_G1 page selector: {"layer":2,"current":2,"undo":0,"redo":0,"entries":0,"ep":"2"} C4=2,430.40 C8=12,122.58
+§FACTS §FILM_TOP_CONTROL canvas: a deliberately mis-cropped still (top edge through the middle of a table row) measures cutThrough=1 (must be above 0)
+§FACTS §FILM_TOP still=g1_before cutThrough=0 ok=true scrollerTop=51 tries=0 (page canvas and side panel)
+§FACTS §FILM_TOP still=g1_before cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":42,"moved":-4},"pages":{"ink":0,"tries":0,"moved":0}}
+§FACTS §FILM_INK still=g1_before page=2 drawn=true ink=0.0053 ref=0.0053 picture_ink=0.02176 picture_ref=0.02176 ok=true waitedMs=932
+§FACTS shot g1_before page 2 of the ledger, before the edit clip=0,0,1500,419
+§FACTS §FILM_TOP_POST still=g1_before attempt=1 ink_after_picture=[0,0]
+  PG[pdf8] §EDSHEET-EDITOR id=cC4 cell=C4 kind=cell windowScrolled=0
+  PG[pdf8] §PDF_WRITE-ALIGN cell=C4 align=right decided=true basis=cells numberCells=5 right=5 centre=4 left=4
+  PG[pdf8] §PDFWR-HISTORY entries=1 ops=20 genesis=true page=2
+  PG[pdf8] §PDFHIST-STATE entries=1 verified=true carried=none restarted=false text="History: 1 entry, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[pdf8] §PDF_WRITE ok=true edits=2 applied=2 refused=0 bytesIn=33927 bytesOut=33919 ms=4 xref=table objStreams=0 decodedKB=0.0 cells=C4:"2,430.40"->"2,530.40",C8:"12,122.58"->"12,222.58"
+  PG[pdf8] §PDFED-REOPEN page=2 pagesRead=1 of=3 ms=284
+  PG[pdf8] §CODE-TARGETS placed=0 codes=0 noBox=0
+  PG[pdf8] §EDSHEET-UNDO-MEM steps=1 withBytes=1 heldMB=0.03 budgetMB=128.00 dropped=0 heapMB=57
+  PG[pdf8] §SHEET_READER verdict=ADDS_UP ok=true page=2 items=20 lines=9 cols=3 cells=20 blankRows=29 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=dot checks=1 ms=1 reason="1 totals agree with their rows"
+  PG[pdf8] §PDFHIST-STATE entries=2 verified=true carried=none restarted=false text="History: 2 entries, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[pdf8] §PDFWR-HISTORY entries=2 ops=2 cell=C4 before=2430.4 after=2530.4 typedOverFormula=false typedOver=0 actor=you sheet=Report p2
+  PG[pdf8] §SHEET_READER verdict=ADDS_UP ok=true page=2 items=20 lines=9 cols=3 cells=20 blankRows=29 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=dot checks=1 ms=1 reason="1 totals agree with their rows"
+  PG[pdf8] §PIC-LAYER page=2 pictures=0 adjustable=0 locked={} inline=0 forms=0 pdfjsBoxes=0
+  PG[pdf8] §EDSHEET-LAYER page=2 runs=20 writableRuns=20 lockedRuns=0 cells=20 cellTargets=20 runTargets=0 locked=0 images=0 reasons={} file=writable forms=0 table=ADDS_UP redBoxes=0 ms=37 heapMB=57
+  PG[pdf8] §FORM_LIST ok=false fields=0 kinds={} locked={} file=no-form message="this PDF has no form fields (no AcroForm)"
+  PG[pdf8] §EDSHEET-FOLLOW cell=C4 followed=[C8] ops=2 ok=true
+  PG[pdf8] §EDSHEET-EDIT id=cC4 cell=C4 kind=cell ok=true old="2,430.40" new="2,530.40" font=LiberationSans sub=none verdict=ADDS_UP entries=2 bytes=33919 edits=1
+  PG[pdf8] §FORM-SAY hidden=true text=""
+  PG[pdf8] §FORM-LAYER page=2 controls=0 file=no-form
+  PG[pdf8] §PDFED-COST why=draw-p1 pages=3 canvasesAlive=3 renders=4 releases=1 heapMB=57
+  PG[pdf8] §PDFED-COST why=draw-p2 pages=3 canvasesAlive=3 renders=5 releases=2 heapMB=57
+  PG[pdf8] §PDFED-COST why=draw-p3 pages=3 canvasesAlive=3 renders=6 releases=3 heapMB=57
+§FACTS §FILM8_G1 edit=§EDSHEET-EDIT id=cC4 cell=C4 kind=cell ok=true old="2,430.40" new="2,530.40" font=LiberationSans sub=none verdict=ADDS_UP entries=2 bytes=33919 edits=1 follow=§EDSHEET-FOLLOW cell=C4 followed=[C8] ops=2 ok=true C4=2,530.40 C8=12,222.58 marks=[{"cell":"C8","ok":true}]
+§FACTS §FILM_TOP still=g1_after cutThrough=0 ok=true scrollerTop=51 tries=0 (page canvas and side panel)
+§FACTS §FILM_TOP still=g1_after cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":52,"moved":-24},"pages":{"ink":0,"tries":0,"moved":0}}
+§FACTS §FILM_INK still=g1_after page=2 drawn=true ink=0.00531 ref=0.0053 picture_ink=0.02241 picture_ref=0.02241 ok=true waitedMs=630
+§FACTS shot g1_after page 2 of the ledger, after the edit: the total follows clip=0,0,1500,419
+§FACTS §FILM_TOP_POST still=g1_after attempt=1 ink_after_picture=[0,0]
+  PG[pdf8] §PDF_EMBED ok=true name=_door_history.jsonl bytesIn=33919 bytesOut=34958 data=3031 stored=669 replaced=false
+  PG[pdf8] §PDFHIST-SAVE ok=true entries=2 lineBytes=3031 bytesIn=33919 bytesOut=34958 added=1039 replaced=false
+  PG[pdf8] §PDFWR-DOWNLOAD file="ledger_edited.pdf" bytes=34958 edits=1 historyEntries=2 verdict= historyInFile=true
+  PG[pdf8] §EDSHEET-EXPORT bytes=34958 edits=1 substituted=0 list=[]
+§FACTS §FILM8_G1 file read by pdftotext per page: [{"page":1,"same":true,"has":false,"hasTotal":false,"hadOld":false},{"page":2,"same":false,"has":true,"hasTotal":true,"hadOld":false},{"page":3,"same":true,"has":false,"hasTotal":false,"hadOld":false}]
+  PG[pdf8] §ADDTEXT-MODE on=true overlays=3
+  PG[pdf8] §ADDTEXT-EDITOR page=2 windowScrolled=0
+  PG[pdf8] §ADDTEXT-UI page=2 click=139.55,237.94 baseline=247.54 font=Helvetica size=12 color=#000000 chars=20
+  PG[pdf8] §PDF_WRITE-FONT-ADDED page=2 fonts=DoorStd1:Helvetica holder=11
+  PG[pdf8] §PDF_APPEND ok=true jobs=1 pages=2 bytesIn=33919 bytesOut=34260 ms=3 p2:stream=30,depth=0,inText=false,ctmId=false,fonts=DoorStd1:Helvetica
+  PG[pdf8] §ADDTEXT ok=true items=1 pages=2 bytesIn=33919 bytesOut=34260 p2:"Checked by the board" Helvetica 12pt #000000 at 139.55,247.54
+  PG[pdf8] §PDFED-REOPEN page=2 pagesRead=1 of=3 ms=284
+  PG[pdf8] §CODE-TARGETS placed=0 codes=0 noBox=0
+  PG[pdf8] §EDSHEET-UNDO-MEM steps=2 withBytes=2 heldMB=0.06 budgetMB=128.00 dropped=0 heapMB=58
+  PG[pdf8] §SHEET_READER verdict=ADDS_UP ok=true page=2 items=21 lines=10 cols=3 cells=21 blankRows=28 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=dot checks=1 ms=0 reason="1 totals agree with their rows"
+  PG[pdf8] §PDFHIST-STATE entries=3 verified=true carried=none restarted=false text="History: 3 entries, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[pdf8] §PDFWR-HISTORY entries=3 ops=2 cell=A1 before= after=Checked by the board typedOverFormula=false typedOver=0 actor=you sheet=_door_add p2
+  PG[pdf8] §SHEET_READER verdict=ADDS_UP ok=true page=2 items=21 lines=10 cols=3 cells=21 blankRows=28 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=dot checks=1 ms=1 reason="1 totals agree with their rows"
+  PG[pdf8] §PIC-LAYER page=2 pictures=0 adjustable=0 locked={} inline=0 forms=0 pdfjsBoxes=0
+  PG[pdf8] §EDSHEET-LAYER page=2 runs=21 writableRuns=21 lockedRuns=0 cells=21 cellTargets=21 runTargets=0 locked=0 images=0 reasons={} file=writable forms=0 table=ADDS_UP redBoxes=0 ms=36 heapMB=58
+  PG[pdf8] §FORM_LIST ok=false fields=0 kinds={} locked={} file=no-form message="this PDF has no form fields (no AcroForm)"
+  PG[pdf8] §ADDTEXT-PAGE ok=true page=2 cell=_door_add p2!A1 text="Checked by the board" at=139.55 247.54 Helvetica 12 #000000 bytes=34260 verdict=ADDS_UP entries=3 undo=2
+  PG[pdf8] §FORM-SAY hidden=true text=""
+  PG[pdf8] §FORM-LAYER page=2 controls=0 file=no-form
+  PG[pdf8] §PDFED-COST why=draw-p1 pages=3 canvasesAlive=3 renders=7 releases=4 heapMB=58
+  PG[pdf8] §PDFED-COST why=draw-p2 pages=3 canvasesAlive=3 renders=8 releases=5 heapMB=58
+  PG[pdf8] §PDFED-COST why=draw-p3 pages=3 canvasesAlive=3 renders=9 releases=6 heapMB=58
+§FACTS §FILM8_G2 add=§ADDTEXT-PAGE ok=true page=2 cell=_door_add p2!A1 text="Checked by the board" at=139.55 247.54 Helvetica 12 #000000 bytes=34260 verdict=ADDS_UP entries=3 undo=2 ui=§ADDTEXT-UI page=2 click=139.55,237.94 baseline=247.54 font=Helvetica size=12 color=#000000 chars=20 say="Added "Checked by the board" on page 2 in Helvetica 12 pt. Page 2 adds up: 1 totals agree with their rows. Ctrl+Z undoes it."
+§FACTS §FILM_TOP still=g2_added cutThrough=0 ok=true scrollerTop=51 tries=0 (page canvas and side panel)
+§FACTS §FILM_TOP still=g2_added cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":7,"moved":14},"pages":{"ink":0,"tries":0,"moved":0}}
+§FACTS §FILM_INK still=g2_added page=2 drawn=true ink=0.00587 ref=0.0053 picture_ink=0.02308 picture_ref=0.02308 ok=true waitedMs=647
+§FACTS shot g2_added page 2 after adding a line of text clip=0,0,1500,419
+§FACTS §FILM_TOP_POST still=g2_added attempt=1 ink_after_picture=[0,0]
+  PG[pdf8] §PDF_EMBED ok=true name=_door_history.jsonl bytesIn=34260 bytesOut=35455 data=3630 stored=825 replaced=false
+  PG[pdf8] §PDFHIST-SAVE ok=true entries=3 lineBytes=3630 bytesIn=34260 bytesOut=35455 added=1195 replaced=false
+  PG[pdf8] §PDFWR-DOWNLOAD file="ledger_edited.pdf" bytes=35455 edits=2 historyEntries=3 verdict= historyInFile=true
+  PG[pdf8] §EDSHEET-EXPORT bytes=35455 edits=2 substituted=0 list=[]
+§FACTS §FILM8_G2 file read by pdftotext per page: [{"page":1,"has":false},{"page":2,"has":true},{"page":3,"has":false}]
+  PG[pdf8] §ADDTEXT-EDITOR page=2 windowScrolled=0
+  PG[pdf8] §ADDTEXT-UI page=2 click=329.95,237.94 baseline=247.54 font=Helvetica size=12 color=#000000 chars=6
+  PG[pdf8] §ADDTEXT-REFUSED page=2 reason=script-not-supported message="Thai text: its letters are shaped by the font and no standard PDF font has them"
+  PG[pdf8] §ADDTEXT ok=false items=1 refused=1 bytesIn=34260
+  PG[pdf8] §ADDTEXT-PAGE ok=false page=2 reason=script-not-supported message="Thai text: its letters are shaped by the font and no standard PDF font has them"
+§FACTS §FILM8_G2 refusal log=§ADDTEXT-PAGE ok=false page=2 reason=script-not-supported message="Thai text: its letters are shaped by the font and no standard PDF font has them" say="Nothing was added: Thai text: its letters are shaped by the font and no standard PDF font has them." stat="Nothing was added: Thai text: its letters are shaped by the font and no standard PDF font has them." undoSteps 2 -> 2
+§FACTS §FILM_TOP still=g2_refused cutThrough=0 ok=true scrollerTop=51 tries=1 (page canvas and side panel)
+§FACTS §FILM_TOP still=g2_refused cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":42,"moved":-4},"pages":{"ink":0,"tries":0,"moved":0}}
+§FACTS §FILM_INK still=g2_refused page=2 drawn=true ink=0.00587 ref=0.0053 picture_ink=0.02307 picture_ref=0.02307 ok=true waitedMs=616
+§FACTS shot g2_refused a Thai word is refused in words clip=0,0,1500,419
+§FACTS §FILM_TOP_POST still=g2_refused attempt=1 ink_after_picture=[0,0]
+  PG[pdf8] §ADDTEXT-MODE on=false overlays=0
+  PG[pdf8] §PDFED-REOPEN page=2 pagesRead=1 of=3 ms=287
+  PG[pdf8] §CODE-TARGETS placed=0 codes=0 noBox=0
+  PG[pdf8] §SHEET_READER verdict=ADDS_UP ok=true page=2 items=20 lines=9 cols=3 cells=20 blankRows=29 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=dot checks=1 ms=1 reason="1 totals agree with their rows"
+  PG[pdf8] §PDFHIST-STATE entries=4 verified=true carried=none restarted=false text="History: 4 entries, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[pdf8] §PDFWR-HISTORY entries=4 ops=2 cell=A1 before=Checked by the board after= typedOverFormula=false typedOver=0 actor=you (undo) sheet=_door_add p2
+  PG[pdf8] §SHEET_READER verdict=ADDS_UP ok=true page=2 items=20 lines=9 cols=3 cells=20 blankRows=29 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=dot checks=1 ms=6 reason="1 totals agree with their rows"
+  PG[pdf8] §PIC-LAYER page=2 pictures=0 adjustable=0 locked={} inline=0 forms=0 pdfjsBoxes=0
+  PG[pdf8] §EDSHEET-LAYER page=2 runs=20 writableRuns=20 lockedRuns=0 cells=20 cellTargets=20 runTargets=0 locked=0 images=0 reasons={} file=writable forms=0 table=ADDS_UP redBoxes=0 ms=44 heapMB=84
+  PG[pdf8] §FORM_LIST ok=false fields=0 kinds={} locked={} file=no-form message="this PDF has no form fields (no AcroForm)"
+  PG[pdf8] §EDSHEET-UNDO cell=A1 text="{"A1":"","B1":""}" bytes=33919 undo=1 redo=1 entries=4 verdict=ADDS_UP
+  PG[pdf8] §FORM-SAY hidden=true text=""
+  PG[pdf8] §FORM-LAYER page=2 controls=0 file=no-form
+  PG[pdf8] §PDFED-COST why=draw-p1 pages=3 canvasesAlive=3 renders=10 releases=7 heapMB=84
+  PG[pdf8] §PDFED-COST why=draw-p2 pages=3 canvasesAlive=3 renders=11 releases=8 heapMB=84
+  PG[pdf8] §PDFED-COST why=draw-p3 pages=3 canvasesAlive=3 renders=12 releases=9 heapMB=84
+§FACTS §FILM8_G3 undo=§EDSHEET-UNDO cell=A1 text="{"A1":"","B1":""}" bytes=33919 undo=1 redo=1 entries=4 verdict=ADDS_UP sha before the add ae7595b1cd5a after the undo ae7595b1cd5a stat="The text added on page 2 is taken back (undo). Page 2 adds up: 1 totals agree with their rows."
+§FACTS §FILM_TOP still=g3_undone cutThrough=0 ok=true scrollerTop=51 tries=0 (page canvas and side panel)
+§FACTS §FILM_TOP still=g3_undone cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":52,"moved":-24},"pages":{"ink":0,"tries":0,"moved":0}}
+§FACTS §FILM_INK still=g3_undone page=2 drawn=true ink=0.00531 ref=0.0053 picture_ink=0.02348 picture_ref=0.02348 ok=true waitedMs=626
+§FACTS shot g3_undone page 2 after one Undo: the added text is gone clip=0,0,1500,419
+§FACTS §FILM_TOP_POST still=g3_undone attempt=1 ink_after_picture=[0,0]
+  PG[pdf8] §PDFED-LAYOUT pages=1 observedAgainst=pages-panel
+  PG[pdf8] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=13 releases=9 heapMB=31
+  PG[pdf8] §PDFED-FIRST page=1 drawn=true ms=387 pages=1 canvasesAlive=1
+  PG[pdf8] §PDFHIST-OPEN state=none entries=0 continued=false
+  PG[pdf8] §PDFHIST-STATE entries=0 verified=nothing-to-verify carried=none restarted=false text="No history yet. Your first change, or Show grid, starts one; it is kept inside the PDF and the .xlsx you download."
+  PG[pdf8] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=6 lines=6 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf8] §PIC-LAYER page=1 pictures=1 adjustable=1 locked={} inline=0 forms=0 pdfjsBoxes=1
+  PG[pdf8] §EDSHEET-LAYER page=1 runs=6 writableRuns=6 lockedRuns=0 cells=0 cellTargets=0 runTargets=6 locked=0 images=1 reasons={} file=writable forms=1 table=INCONCLUSIVE redBoxes=0 ms=7 heapMB=31
+  PG[pdf8] §FORM_LIST ok=false fields=0 kinds={} locked={} file=no-form message="this PDF has no form fields (no AcroForm)"
+  PG[pdf8] §PDFCODES-PROGRESS page=1 of=1 found=0
+  PG[pdf8] §PDFED-OPEN ok=true file="order_form.pdf" bytes=1643 pages=1 chars=144 outline=0 ms=401
+  PG[pdf8] §PDFPW-OPEN protected=false passwordGiven=false file="order_form.pdf"
+  PG[pdf8] §FORM-SAY hidden=true text=""
+  PG[pdf8] §FORM-LAYER page=1 controls=0 file=no-form
+  PG[pdf8] §PDFCODES-TILES page=1 tile=900px tiles=0 foundInTiles=0 rejected=0 rejectedWholePage=0 (skipped: the whole page held no code)
+  PG[pdf8] §PDFCODES-RETRY page=1 width=1200 found=0
+  PG[pdf8] §PDFCODES-PAGE page=1 images=1 paths=5 size=1800x2547 found=0 via=jsQR
+  PG[pdf8] §PDFCODES pages=1 mightCarry=1 drawn=1 found=0 decoder=jsQR fallbackLoads=1 ms=1241 heapMB=36
+  PG[pdf8] §PDFCODES-READ file="order_form.pdf" codes=0 
+  PG[pdf8] §CODE-TARGETS placed=0 codes=0 noBox=0 early=true
+  PG[pdf8] §PIC-SELECT page=1 pic=7 box=100,146,228,242 crop=none lock=none
+§FACTS §FILM_TOP still=g4_selected cutThrough=0 ok=true scrollerTop=51 tries=0 (page canvas and side panel)
+§FACTS §FILM_TOP still=g4_selected cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":0,"moved":0},"pages":{"ink":0,"tries":11,"moved":22}}
+§FACTS §FILM_INK still=g4_selected page=1 drawn=true ink=0.00462 ref=0.00462 picture_ink=0.01165 picture_ref=0.01165 ok=true waitedMs=937
+§FACTS shot g4_selected a click on the picture: its box, four corner handles and the Picture panel clip=0,0,1500,419
+§FACTS §FILM_TOP_POST still=g4_selected attempt=1 ink_after_picture=[0,0]
+  PG[pdf8] §PIC-WRITE ok=true edits=1 applied=1 refused=0 bytesIn=1643 bytesOut=1629 ms=3 move:7 100,146,228,242->242.8,163.31,370.8,259.31
+  PG[pdf8] §PDFED-REOPEN page=1 pagesRead=1 of=1 ms=193
+  PG[pdf8] §CODE-TARGETS placed=0 codes=0 noBox=0
+  PG[pdf8] §EDSHEET-UNDO-MEM steps=1 withBytes=1 heldMB=0.00 budgetMB=128.00 dropped=0 heapMB=84
+  PG[pdf8] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=6 lines=6 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf8] §PDFHIST-STATE entries=1 verified=true carried=none restarted=false text="History: 1 entry, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[pdf8] §PDFWR-HISTORY entries=1 ops=1 cell=A7 before= after=box 242.8,163.31,370.8,259.31; crop none; image 7 typedOverFormula=false typedOver=0 actor=you sheet=_door_pic
+  PG[pdf8] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=6 lines=6 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf8] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=14 releases=10 heapMB=85
+  PG[pdf8] §PIC-LAYER page=1 pictures=1 adjustable=1 locked={} inline=0 forms=0 pdfjsBoxes=1
+  PG[pdf8] §EDSHEET-LAYER page=1 runs=6 writableRuns=6 lockedRuns=0 cells=0 cellTargets=0 runTargets=6 locked=0 images=1 reasons={} file=writable forms=1 table=INCONCLUSIVE redBoxes=0 ms=53 heapMB=85
+  PG[pdf8] §FORM_LIST ok=false fields=0 kinds={} locked={} file=no-form message="this PDF has no form fields (no AcroForm)"
+  PG[pdf8] §PIC-EDIT page=1 pic=7 op=move ok=true before=100,146,228,242 after=242.8,163.31,370.8,259.31 crop=none image=7 cell=A7 entries=1 bytes=1629 edits=1
+  PG[pdf8] §PIC-SELECT page=1 pic=7 box=242.8,163.3,370.8,259.3 crop=none lock=none
+  PG[pdf8] §FORM-SAY hidden=true text=""
+  PG[pdf8] §FORM-LAYER page=1 controls=0 file=no-form
+§FACTS §FILM_TOP still=g4_moved cutThrough=0 ok=true scrollerTop=51 tries=0 (page canvas and side panel)
+§FACTS §FILM_TOP still=g4_moved cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":0,"moved":0},"pages":{"ink":0,"tries":0,"moved":0}}
+§FACTS §FILM_INK still=g4_moved page=1 drawn=true ink=0.00473 ref=0.00462 picture_ink=0.01251 picture_ref=0.01251 ok=true waitedMs=640
+§FACTS shot g4_moved the picture dragged to a new place clip=0,0,1500,419
+§FACTS §FILM_TOP_POST still=g4_moved attempt=1 ink_after_picture=[0,0]
+  PG[pdf8] §PIC-WRITE ok=true edits=1 applied=1 refused=0 bytesIn=1629 bytesOut=1632 ms=16 rotate:7 242.8,163.3,370.8,259.3->258.8,147.3,354.8,275.3
+  PG[pdf8] §PDFED-REOPEN page=1 pagesRead=1 of=1 ms=292
+  PG[pdf8] §CODE-TARGETS placed=0 codes=0 noBox=0
+  PG[pdf8] §EDSHEET-UNDO-MEM steps=2 withBytes=2 heldMB=0.00 budgetMB=128.00 dropped=0 heapMB=110
+  PG[pdf8] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=6 lines=6 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf8] §PDFHIST-STATE entries=2 verified=true carried=none restarted=false text="History: 2 entries, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[pdf8] §PDFWR-HISTORY entries=2 ops=1 cell=A7 before=box 242.8,163.31,370.8,259.31; crop none; image 7 after=box 258.8,147.3,354.8,275.3; crop none; image 7 typedOverFormula=false typedOver=0 actor=you sheet=_door_pic
+  PG[pdf8] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=6 lines=6 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf8] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=15 releases=11 heapMB=110
+  PG[pdf8] §PIC-LAYER page=1 pictures=1 adjustable=1 locked={} inline=0 forms=0 pdfjsBoxes=1
+  PG[pdf8] §EDSHEET-LAYER page=1 runs=6 writableRuns=6 lockedRuns=0 cells=0 cellTargets=0 runTargets=6 locked=0 images=1 reasons={} file=writable forms=1 table=INCONCLUSIVE redBoxes=0 ms=86 heapMB=111
+  PG[pdf8] §FORM_LIST ok=false fields=0 kinds={} locked={} file=no-form message="this PDF has no form fields (no AcroForm)"
+  PG[pdf8] §PIC-EDIT page=1 pic=7 op=rotate ok=true before=242.8,163.3,370.8,259.3 after=258.8,147.3,354.8,275.3 crop=none image=7 cell=A7 entries=2 bytes=1632 edits=2
+  PG[pdf8] §PIC-SELECT page=1 pic=7 box=258.8,147.3,354.8,275.3 crop=none lock=none
+  PG[pdf8] §FORM-SAY hidden=true text=""
+  PG[pdf8] §FORM-LAYER page=1 controls=0 file=no-form
+§FACTS §FILM_TOP still=g4_turned cutThrough=0 ok=true scrollerTop=51 tries=0 (page canvas and side panel)
+§FACTS §FILM_TOP still=g4_turned cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":0,"moved":0},"pages":{"ink":0,"tries":0,"moved":0}}
+§FACTS §FILM_INK still=g4_turned page=1 drawn=true ink=0.00473 ref=0.00462 picture_ink=0.01236 picture_ref=0.01236 ok=true waitedMs=648
+§FACTS shot g4_turned the same picture turned right clip=0,0,1500,419
+§FACTS §FILM_TOP_POST still=g4_turned attempt=1 ink_after_picture=[0,0]
+§FACTS §FILM8_G4 select=§PIC-SELECT page=1 pic=7 box=100,146,228,242 crop=none lock=none move=§PIC-EDIT page=1 pic=7 op=move ok=true before=100,146,228,242 after=242.8,163.31,370.8,259.31 crop=none image=7 cell=A7 entries=1 bytes=1629 edits=1 turn=§PIC-EDIT page=1 pic=7 op=rotate ok=true before=242.8,163.3,370.8,259.3 after=258.8,147.3,354.8,275.3 crop=none image=7 cell=A7 entries=2 bytes=1632 edits=2 stat="The picture was turned right 90 degrees. Ctrl+Z undoes it."
+  PG[pdf8] §PDFED-LAYOUT pages=1 observedAgainst=pages-panel
+  PG[pdf8] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=16 releases=11 heapMB=110
+  PG[pdf8] §PDFED-FIRST page=1 drawn=true ms=348 pages=1 canvasesAlive=1
+  PG[pdf8] §PDFHIST-OPEN state=none entries=0 continued=false
+  PG[pdf8] §PDFHIST-STATE entries=0 verified=nothing-to-verify carried=none restarted=false text="No history yet. Your first change, or Show grid, starts one; it is kept inside the PDF and the .xlsx you download."
+  PG[pdf8] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=2 lines=2 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf8] §PIC-SELECT none=true
+  PG[pdf8] §PIC-LAYER page=1 pictures=1 adjustable=0 locked={"masked-image":1} inline=0 forms=0 pdfjsBoxes=1
+  PG[pdf8] §EDSHEET-LAYER page=1 runs=2 writableRuns=2 lockedRuns=0 cells=0 cellTargets=0 runTargets=2 locked=1 images=1 reasons={"masked-image":1} file=writable forms=1 table=INCONCLUSIVE redBoxes=0 ms=12 heapMB=111
+  PG[pdf8] §FORM_LIST ok=false fields=0 kinds={} locked={} file=no-form message="this PDF has no form fields (no AcroForm)"
+  PG[pdf8] §PDFCODES-PROGRESS page=1 of=1 found=0
+  PG[pdf8] §PDFED-OPEN ok=true file="logo_masked.pdf" bytes=15332 pages=1 chars=24 outline=0 ms=366
+  PG[pdf8] §PDFPW-OPEN protected=false passwordGiven=false file="logo_masked.pdf"
+  PG[pdf8] §FORM-SAY hidden=true text=""
+  PG[pdf8] §FORM-LAYER page=1 controls=0 file=no-form
+  PG[pdf8] §PDFCODES-TILES page=1 tile=900px tiles=0 foundInTiles=0 rejected=0 rejectedWholePage=0 (skipped: the whole page held no code)
+  PG[pdf8] §PDFCODES-RETRY page=1 width=1200 found=0
+  PG[pdf8] §PDFCODES-PAGE page=1 images=1 paths=1 size=1800x2547 found=0 via=jsQR
+  PG[pdf8] §PDFCODES pages=1 mightCarry=1 drawn=1 found=0 decoder=jsQR fallbackLoads=1 ms=883 heapMB=37
+  PG[pdf8] §PDFCODES-READ file="logo_masked.pdf" codes=0 
+  PG[pdf8] §CODE-TARGETS placed=0 codes=0 noBox=0 early=true
+  PG[pdf8] §EDSHEET-LOCKED id=m0 kind=image lock=masked-image why="the picture has a mask or a soft mask (transparency): masks stay locked in this slice"
+§FACTS §FILM8_G4 locked=§EDSHEET-LOCKED id=m0 kind=image lock=masked-image why="the picture has a mask or a soft mask (transparency): masks stay locked in this slice" stat="Locked: the picture has a mask or a soft mask (transparency): masks stay locked in this slice."
+§FACTS §FILM_TOP still=g4_locked cutThrough=0 ok=true scrollerTop=51 tries=0 (page canvas and side panel)
+§FACTS §FILM_TOP still=g4_locked cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":0,"moved":0},"pages":{"ink":0,"tries":0,"moved":0}}
+§FACTS §FILM_INK still=g4_locked page=1 drawn=true ink=0.0008 ref=0.0008 picture_ink=0.00655 picture_ref=0.00655 ok=true waitedMs=928
+§FACTS shot g4_locked a picture with a soft mask is locked, and the page says why clip=0,0,1500,419
+§FACTS §FILM_TOP_POST still=g4_locked attempt=1 ink_after_picture=[0,0]
+  PG[pdf8] §PDFED-LAYOUT pages=1 observedAgainst=pages-panel
+  PG[pdf8] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=17 releases=11 heapMB=84
+  PG[pdf8] §PDFED-FIRST page=1 drawn=true ms=354 pages=1 canvasesAlive=1
+  PG[pdf8] §PDFHIST-OPEN state=none entries=0 continued=false
+  PG[pdf8] §PDFHIST-STATE entries=0 verified=nothing-to-verify carried=none restarted=false text="No history yet. Your first change, or Show grid, starts one; it is kept inside the PDF and the .xlsx you download."
+  PG[pdf8] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=6 lines=6 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf8] §PIC-LAYER page=1 pictures=1 adjustable=1 locked={} inline=0 forms=0 pdfjsBoxes=1
+  PG[pdf8] §EDSHEET-LAYER page=1 runs=6 writableRuns=6 lockedRuns=0 cells=0 cellTargets=0 runTargets=6 locked=0 images=1 reasons={} file=writable forms=1 table=INCONCLUSIVE redBoxes=0 ms=10 heapMB=85
+  PG[pdf8] §FORM_LIST ok=false fields=0 kinds={} locked={} file=no-form message="this PDF has no form fields (no AcroForm)"
+  PG[pdf8] §PDFCODES-PROGRESS page=1 of=1 found=0
+  PG[pdf8] §PDFED-OPEN ok=true file="order_form.pdf" bytes=1643 pages=1 chars=144 outline=0 ms=371
+  PG[pdf8] §PDFPW-OPEN protected=false passwordGiven=false file="order_form.pdf"
+  PG[pdf8] §FORM-SAY hidden=true text=""
+  PG[pdf8] §FORM-LAYER page=1 controls=0 file=no-form
+  PG[pdf8] §PDFCODES-TILES page=1 tile=900px tiles=0 foundInTiles=0 rejected=0 rejectedWholePage=0 (skipped: the whole page held no code)
+  PG[pdf8] §PDFCODES-RETRY page=1 width=1200 found=0
+  PG[pdf8] §PDFCODES-PAGE page=1 images=1 paths=5 size=1800x2547 found=0 via=jsQR
+  PG[pdf8] §PDFCODES pages=1 mightCarry=1 drawn=1 found=0 decoder=jsQR fallbackLoads=1 ms=1164 heapMB=39
+  PG[pdf8] §PDFCODES-READ file="order_form.pdf" codes=0 
+  PG[pdf8] §CODE-TARGETS placed=0 codes=0 noBox=0 early=true
+  PG[pdf8] §PIC-ADD kind=signature name="signature.png" page=1 px=120x48 rect=252.5,403,342.5,439 cutoff=200 saved=false
+  PG[pdf8] §PIC-WRITE ok=true edits=1 applied=1 refused=0 bytesIn=1643 bytesOut=2592 ms=10 insert:8 none->252.5,403,342.5,439
+  PG[pdf8] §PDFED-REOPEN page=1 pagesRead=1 of=1 ms=275
+  PG[pdf8] §CODE-TARGETS placed=0 codes=0 noBox=0
+  PG[pdf8] §EDSHEET-UNDO-MEM steps=1 withBytes=1 heldMB=0.00 budgetMB=128.00 dropped=0 heapMB=38
+  PG[pdf8] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=6 lines=6 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf8] §PDFHIST-STATE entries=1 verified=true carried=none restarted=false text="History: 1 entry, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[pdf8] §PDFWR-HISTORY entries=1 ops=1 cell=A8 before= after=box 252.5,403,342.5,439; crop none; image 8 typedOverFormula=false typedOver=0 actor=you sheet=_door_pic
+  PG[pdf8] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=6 lines=6 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf8] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=18 releases=12 heapMB=38
+  PG[pdf8] §PIC-LAYER page=1 pictures=2 adjustable=2 locked={} inline=0 forms=0 pdfjsBoxes=2
+  PG[pdf8] §EDSHEET-LAYER page=1 runs=6 writableRuns=6 lockedRuns=0 cells=0 cellTargets=0 runTargets=6 locked=0 images=2 reasons={} file=writable forms=2 table=INCONCLUSIVE redBoxes=0 ms=73 heapMB=38
+  PG[pdf8] §FORM_LIST ok=false fields=0 kinds={} locked={} file=no-form message="this PDF has no form fields (no AcroForm)"
+  PG[pdf8] §PIC-EDIT page=1 pic=- op=insert ok=true before=none after=252.5,403,342.5,439 crop=none image=8 cell=A8 entries=1 bytes=2592 edits=1
+  PG[pdf8] §PIC-SELECT page=1 pic=8 box=252.5,403,342.5,439 crop=none lock=none
+  PG[pdf8] §FORM-SAY hidden=true text=""
+  PG[pdf8] §FORM-LAYER page=1 controls=0 file=no-form
+§FACTS §FILM_TOP still=g5_added cutThrough=0 ok=true scrollerTop=51 tries=1 (page canvas and side panel)
+§FACTS §FILM_TOP still=g5_added cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":8,"moved":16},"pages":{"ink":0,"tries":0,"moved":0}}
+§FACTS §FILM_INK still=g5_added page=1 drawn=true ink=0.00514 ref=0.00514 picture_ink=0.01151 picture_ref=0.01151 ok=true waitedMs=863
+§FACTS shot g5_added a made signature picture added to the page, its white made see-through; the panel says it is not a legal digital signature clip=0,0,1500,419
+§FACTS §FILM_TOP_POST still=g5_added attempt=1 ink_after_picture=[0,0]
+  PG[pdf8] §PIC-KEEP ok=true key=pdfpage.signature.v1 bytes=532 cutoff=200
+§FACTS §FILM8_G5 add=§PIC-ADD kind=signature name="signature.png" page=1 px=120x48 rect=252.5,403,342.5,439 cutoff=200 saved=false edit=§PIC-EDIT page=1 pic=- op=insert ok=true before=none after=252.5,403,342.5,439 crop=none image=8 cell=A8 entries=1 bytes=2592 edits=1 keep=§PIC-KEEP ok=true key=pdfpage.signature.v1 bytes=532 cutoff=200 say="A signature is kept on this device (signature.png, cut-off 200). Nothing is uploaded." legal="A picture of a signature is not a legal digital signature: it cannot be verified (a real one needs a certificate). Any change made here breaks a real digital signature the document already carries."
+§FACTS §FILM_TOP still=g5_kept cutThrough=0 ok=true scrollerTop=51 tries=0 (page canvas and side panel)
+§FACTS §FILM_TOP still=g5_kept cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":0,"moved":0},"pages":{"ink":0,"tries":0,"moved":0}}
+§FACTS §FILM_INK still=g5_kept page=1 drawn=true ink=0.00514 ref=0.00514 picture_ink=0.01225 picture_ref=0.01225 ok=true waitedMs=637
+§FACTS shot g5_kept the signature is kept on this device only clip=0,0,1500,419
+§FACTS §FILM_TOP_POST still=g5_kept attempt=1 ink_after_picture=[0,0]
+  PG[pdf8] §PDFED-LAYOUT pages=1 observedAgainst=pages-panel
+  PG[pdf8] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=19 releases=12 heapMB=111
+  PG[pdf8] §PDFED-FIRST page=1 drawn=true ms=275 pages=1 canvasesAlive=1
+  PG[pdf8] §PDFHIST-OPEN state=none entries=0 continued=false
+  PG[pdf8] §PDFHIST-STATE entries=0 verified=nothing-to-verify carried=none restarted=false text="No history yet. Your first change, or Show grid, starts one; it is kept inside the PDF and the .xlsx you download."
+  PG[pdf8] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=7 lines=5 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf8] §PIC-SELECT none=true
+  PG[pdf8] §PIC-LAYER page=1 pictures=0 adjustable=0 locked={} inline=0 forms=0 pdfjsBoxes=0
+  PG[pdf8] §EDSHEET-LAYER page=1 runs=7 writableRuns=7 lockedRuns=0 cells=0 cellTargets=0 runTargets=7 locked=0 images=0 reasons={} file=writable forms=0 table=INCONCLUSIVE redBoxes=0 ms=9 heapMB=111
+  PG[pdf8] §PDFCODES-PROGRESS page=1 of=1 found=0
+  PG[pdf8] §PDFED-OPEN ok=true file="visitor_form.pdf" bytes=7486 pages=1 chars=95 outline=0 ms=291
+  PG[pdf8] §PDFPW-OPEN protected=false passwordGiven=false file="visitor_form.pdf"
+  PG[pdf8] §PDFCODES pages=1 mightCarry=0 drawn=0 found=0 decoder=none fallbackLoads=1 ms=1 heapMB=111
+  PG[pdf8] §FORM_LIST ok=true fields=3 kinds={"text":1,"checkbox":1,"radio":1} locked={}
+  PG[pdf8] §PDFCODES-READ file="visitor_form.pdf" codes=0 
+  PG[pdf8] §CODE-TARGETS placed=0 codes=0 noBox=0 early=true
+  PG[pdf8] §FORM-SAY hidden=false text="3 form fields (1 text, 1 checkbox, 1 radio). Type in a field on the page and press Enter; Ctrl+Z undoes it."
+  PG[pdf8] §FORM-LAYER page=1 controls=4 locked=0 skipped=0 fields=3 file=ok ms=2
+§FACTS §FILM_TOP still=g6_empty cutThrough=0 ok=true scrollerTop=51 tries=1 (page canvas and side panel)
+§FACTS §FILM_TOP still=g6_empty cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":71,"moved":-62},"pages":{"ink":0,"tries":0,"moved":0}}
+§FACTS §FILM_INK still=g6_empty page=1 drawn=true ink=0.00498 ref=0.00498 picture_ink=0.01606 picture_ref=0.01606 ok=true waitedMs=935
+§FACTS shot g6_empty the form, before filling clip=0,0,1500,419
+§FACTS §FILM_TOP_POST still=g6_empty attempt=1 ink_after_picture=[0,0]
+  PG[pdf8] §FORM_FILL-AP field=name kind=text widget=0 font=Helvetica(standard) size=12 lines=1 comb=false obj=30
+  PG[pdf8] §FORM_FILL ok=true fills=1 applied=1 refused=0 bytesIn=7486 bytesOut=7956 ms=4 fields=name:text
+  PG[pdf8] §PDFED-REOPEN page=1 pagesRead=1 of=1 ms=270
+  PG[pdf8] §CODE-TARGETS placed=0 codes=0 noBox=0
+  PG[pdf8] §EDSHEET-UNDO-MEM steps=1 withBytes=1 heldMB=0.01 budgetMB=128.00 dropped=0 heapMB=33
+  PG[pdf8] §PDFHIST-STATE entries=1 verified=true carried=none restarted=false text="History: 1 entry, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[pdf8] §PDFWR-HISTORY entries=1 ops=2 sheet=_door_form field="name" actor="you" verdict=RECORDED
+  PG[pdf8] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=7 lines=5 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf8] §PIC-LAYER page=1 pictures=0 adjustable=0 locked={} inline=0 forms=0 pdfjsBoxes=0
+  PG[pdf8] §EDSHEET-LAYER page=1 runs=7 writableRuns=7 lockedRuns=0 cells=0 cellTargets=0 runTargets=7 locked=0 images=0 reasons={} file=writable forms=0 table=INCONCLUSIVE redBoxes=0 ms=20 heapMB=33
+  PG[pdf8] §FORM-FILL-PAGE field="name" kind=text ok=true page=1 before="" after="Ada Hopper" entries=1 bytes=7956 edits=1
+  PG[pdf8] §FORM_LIST ok=true fields=3 kinds={"text":1,"checkbox":1,"radio":1} locked={}
+  PG[pdf8] §FORM-SAY hidden=false text="3 form fields (1 text, 1 checkbox, 1 radio). Type in a field on the page and press Enter; Ctrl+Z undoes it."
+  PG[pdf8] §FORM-LAYER page=1 controls=4 locked=0 skipped=0 fields=3 file=ok ms=1
+  PG[pdf8] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=20 releases=13 heapMB=33
+  PG[pdf8] §FORM_FILL ok=true fills=1 applied=1 refused=0 bytesIn=7956 bytesOut=7966 ms=2 fields=agree:checkbox
+  PG[pdf8] §PDFED-REOPEN page=1 pagesRead=1 of=1 ms=276
+  PG[pdf8] §CODE-TARGETS placed=0 codes=0 noBox=0
+  PG[pdf8] §EDSHEET-UNDO-MEM steps=2 withBytes=2 heldMB=0.01 budgetMB=128.00 dropped=0 heapMB=33
+  PG[pdf8] §PDFHIST-STATE entries=2 verified=true carried=none restarted=false text="History: 2 entries, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[pdf8] §PDFWR-HISTORY entries=2 ops=2 sheet=_door_form field="agree" actor="you" verdict=RECORDED
+  PG[pdf8] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=7 lines=5 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf8] §PIC-LAYER page=1 pictures=0 adjustable=0 locked={} inline=0 forms=0 pdfjsBoxes=0
+  PG[pdf8] §EDSHEET-LAYER page=1 runs=7 writableRuns=7 lockedRuns=0 cells=0 cellTargets=0 runTargets=7 locked=0 images=0 reasons={} file=writable forms=0 table=INCONCLUSIVE redBoxes=0 ms=28 heapMB=33
+  PG[pdf8] §FORM-FILL-PAGE field="agree" kind=checkbox ok=true page=1 before="false" after="true" entries=2 bytes=7966 edits=2
+  PG[pdf8] §FORM_LIST ok=true fields=3 kinds={"text":1,"checkbox":1,"radio":1} locked={}
+  PG[pdf8] §FORM-SAY hidden=false text="3 form fields (1 text, 1 checkbox, 1 radio). Type in a field on the page and press Enter; Ctrl+Z undoes it."
+  PG[pdf8] §FORM-LAYER page=1 controls=4 locked=0 skipped=0 fields=3 file=ok ms=1
+  PG[pdf8] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=21 releases=14 heapMB=33
+  PG[pdf8] §FORM_FILL ok=true fills=1 applied=1 refused=0 bytesIn=7966 bytesOut=7951 ms=1 fields=visit:radio
+  PG[pdf8] §PDFED-REOPEN page=1 pagesRead=1 of=1 ms=172
+  PG[pdf8] §CODE-TARGETS placed=0 codes=0 noBox=0
+  PG[pdf8] §EDSHEET-UNDO-MEM steps=3 withBytes=3 heldMB=0.02 budgetMB=128.00 dropped=0 heapMB=33
+  PG[pdf8] §PDFHIST-STATE entries=3 verified=true carried=none restarted=false text="History: 3 entries, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[pdf8] §PDFWR-HISTORY entries=3 ops=2 sheet=_door_form field="visit" actor="you" verdict=RECORDED
+  PG[pdf8] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=7 lines=5 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf8] §PIC-LAYER page=1 pictures=0 adjustable=0 locked={} inline=0 forms=0 pdfjsBoxes=0
+  PG[pdf8] §EDSHEET-LAYER page=1 runs=7 writableRuns=7 lockedRuns=0 cells=0 cellTargets=0 runTargets=7 locked=0 images=0 reasons={} file=writable forms=0 table=INCONCLUSIVE redBoxes=0 ms=20 heapMB=33
+  PG[pdf8] §FORM-FILL-PAGE field="visit" kind=radio ok=true page=1 before="" after="1" entries=3 bytes=7951 edits=3
+  PG[pdf8] §FORM_LIST ok=true fields=3 kinds={"text":1,"checkbox":1,"radio":1} locked={}
+  PG[pdf8] §FORM-SAY hidden=false text="3 form fields (1 text, 1 checkbox, 1 radio). Type in a field on the page and press Enter; Ctrl+Z undoes it."
+  PG[pdf8] §FORM-LAYER page=1 controls=4 locked=0 skipped=0 fields=3 file=ok ms=1
+  PG[pdf8] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=22 releases=15 heapMB=33
+§FACTS §FILM8_G6 name=§FORM-FILL-PAGE field="name" kind=text ok=true page=1 before="" after="Ada Hopper" entries=1 bytes=7956 edits=1 agree=§FORM-FILL-PAGE field="agree" kind=checkbox ok=true page=1 before="false" after="true" entries=2 bytes=7966 edits=2 visit=§FORM-FILL-PAGE field="visit" kind=radio ok=true page=1 before="" after="1" entries=3 bytes=7951 edits=3
+§FACTS §FILM_TOP still=g6_filled cutThrough=0 ok=true scrollerTop=51 tries=0 (page canvas and side panel)
+§FACTS §FILM_TOP still=g6_filled cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":0,"moved":0},"pages":{"ink":0,"tries":0,"moved":0}}
+§FACTS §FILM_INK still=g6_filled page=1 drawn=true ink=0.0054 ref=0.00498 picture_ink=0.01677 picture_ref=0.01677 ok=true waitedMs=656
+§FACTS shot g6_filled the form filled: a name, a ticked box, a chosen visit clip=0,0,1500,419
+§FACTS §FILM_TOP_POST still=g6_filled attempt=1 ink_after_picture=[0,0]
+  PG[pdf8] §PDF_EMBED ok=true name=_door_history.jsonl bytesIn=7951 bytesOut=8896 data=1667 stored=560 replaced=false
+  PG[pdf8] §PDFHIST-SAVE ok=true entries=3 lineBytes=1667 bytesIn=7951 bytesOut=8896 added=945 replaced=false
+  PG[pdf8] §PDFWR-DOWNLOAD file="visitor_form_edited.pdf" bytes=8896 edits=3 historyEntries=3 verdict= historyInFile=true
+  PG[pdf8] §EDSHEET-EXPORT bytes=8896 edits=3 substituted=0 list=[]
+  PG[pdf8] §PDFED-REOPEN page=1 pagesRead=1 of=1 ms=260
+  PG[pdf8] §CODE-TARGETS placed=0 codes=0 noBox=0
+  PG[pdf8] §PDFHIST-STATE entries=4 verified=true carried=none restarted=false text="History: 4 entries, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[pdf8] §PDFWR-HISTORY entries=4 ops=1 sheet=_door_form field="visit" actor="you (undo)" verdict=RECORDED
+  PG[pdf8] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=7 lines=5 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf8] §PIC-LAYER page=1 pictures=0 adjustable=0 locked={} inline=0 forms=0 pdfjsBoxes=0
+  PG[pdf8] §EDSHEET-LAYER page=1 runs=7 writableRuns=7 lockedRuns=0 cells=0 cellTargets=0 runTargets=7 locked=0 images=0 reasons={} file=writable forms=0 table=INCONCLUSIVE redBoxes=0 ms=29 heapMB=59
+  PG[pdf8] §FORM-UNDO field="visit" page=1 bytes=7966 undo=2 redo=1 entries=4
+  PG[pdf8] §FORM_LIST ok=true fields=3 kinds={"text":1,"checkbox":1,"radio":1} locked={}
+  PG[pdf8] §FORM-SAY hidden=false text="3 form fields (1 text, 1 checkbox, 1 radio). Type in a field on the page and press Enter; Ctrl+Z undoes it."
+  PG[pdf8] §FORM-LAYER page=1 controls=4 locked=0 skipped=0 fields=3 file=ok ms=1
+  PG[pdf8] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=23 releases=16 heapMB=59
+  PG[pdf8] §PDFED-REOPEN page=1 pagesRead=1 of=1 ms=251
+  PG[pdf8] §CODE-TARGETS placed=0 codes=0 noBox=0
+  PG[pdf8] §PDFHIST-STATE entries=5 verified=true carried=none restarted=false text="History: 5 entries, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[pdf8] §PDFWR-HISTORY entries=5 ops=1 sheet=_door_form field="agree" actor="you (undo)" verdict=RECORDED
+  PG[pdf8] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=7 lines=5 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf8] §PIC-LAYER page=1 pictures=0 adjustable=0 locked={} inline=0 forms=0 pdfjsBoxes=0
+  PG[pdf8] §EDSHEET-LAYER page=1 runs=7 writableRuns=7 lockedRuns=0 cells=0 cellTargets=0 runTargets=7 locked=0 images=0 reasons={} file=writable forms=0 table=INCONCLUSIVE redBoxes=0 ms=39 heapMB=59
+  PG[pdf8] §FORM-UNDO field="agree" page=1 bytes=7956 undo=1 redo=2 entries=5
+  PG[pdf8] §FORM_LIST ok=true fields=3 kinds={"text":1,"checkbox":1,"radio":1} locked={}
+  PG[pdf8] §FORM-SAY hidden=false text="3 form fields (1 text, 1 checkbox, 1 radio). Type in a field on the page and press Enter; Ctrl+Z undoes it."
+  PG[pdf8] §FORM-LAYER page=1 controls=4 locked=0 skipped=0 fields=3 file=ok ms=1
+  PG[pdf8] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=24 releases=17 heapMB=59
+  PG[pdf8] §PDFED-REOPEN page=1 pagesRead=1 of=1 ms=253
+  PG[pdf8] §CODE-TARGETS placed=0 codes=0 noBox=0
+  PG[pdf8] §PDFHIST-STATE entries=6 verified=true carried=none restarted=false text="History: 6 entries, verified. It is kept inside the PDF and the .xlsx you download."
+  PG[pdf8] §PDFWR-HISTORY entries=6 ops=1 sheet=_door_form field="name" actor="you (undo)" verdict=RECORDED
+  PG[pdf8] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=7 lines=5 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf8] §PIC-LAYER page=1 pictures=0 adjustable=0 locked={} inline=0 forms=0 pdfjsBoxes=0
+  PG[pdf8] §EDSHEET-LAYER page=1 runs=7 writableRuns=7 lockedRuns=0 cells=0 cellTargets=0 runTargets=7 locked=0 images=0 reasons={} file=writable forms=0 table=INCONCLUSIVE redBoxes=0 ms=35 heapMB=7
+  PG[pdf8] §FORM-UNDO field="name" page=1 bytes=7486 undo=0 redo=3 entries=6
+  PG[pdf8] §FORM_LIST ok=true fields=3 kinds={"text":1,"checkbox":1,"radio":1} locked={}
+  PG[pdf8] §FORM-SAY hidden=false text="3 form fields (1 text, 1 checkbox, 1 radio). Type in a field on the page and press Enter; Ctrl+Z undoes it."
+  PG[pdf8] §FORM-LAYER page=1 controls=4 locked=0 skipped=0 fields=3 file=ok ms=1
+  PG[pdf8] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=25 releases=18 heapMB=7
+§FACTS §FILM8_G6 file read by pdftotext hasName=true | three Ctrl+Z: sha 026851ecf02e -> 026851ecf02e
+  PG[pdf8] §PDFED-LAYOUT pages=1 observedAgainst=pages-panel
+  PG[pdf8] §PDFED-COST why=draw-p1 pages=1 canvasesAlive=1 renders=26 releases=18 heapMB=7
+  PG[pdf8] §PDFED-FIRST page=1 drawn=true ms=213 pages=1 canvasesAlive=1
+  PG[pdf8] §PDFHIST-OPEN state=none entries=0 continued=false
+  PG[pdf8] §PDFHIST-STATE entries=0 verified=nothing-to-verify carried=none restarted=false text="No history yet. Your first change, or Show grid, starts one; it is kept inside the PDF and the .xlsx you download."
+  PG[pdf8] §SHEET_READER verdict=INCONCLUSIVE ok=false page=1 items=7 lines=5 cols=0 cells=0 blankRows=0 edgeSplits=0 bandsMerged=0 boxesTrimmed=0 collisions=0 prodTables=0 prodCells=0 prodAmbiguous=0 stackTotals=0 stackAmbiguous=0 style=undecided checks=0 ms=0 reason="no table found (fewer than 2 lines with 3 or more cells)"
+  PG[pdf8] §PIC-LAYER page=1 pictures=0 adjustable=0 locked={} inline=0 forms=0 pdfjsBoxes=0
+  PG[pdf8] §EDSHEET-LAYER page=1 runs=7 writableRuns=7 lockedRuns=0 cells=0 cellTargets=0 runTargets=7 locked=0 images=0 reasons={} file=writable forms=0 table=INCONCLUSIVE redBoxes=0 ms=11 heapMB=6
+  PG[pdf8] §FORM_LIST ok=false fields=0 kinds={} locked={} file=xfa message="this PDF's form is an XFA form: its fields live in XML this page does not edit"
+  PG[pdf8] §PDFCODES-PROGRESS page=1 of=1 found=0
+  PG[pdf8] §PDFED-OPEN ok=true file="visitor_form_xfa.pdf" bytes=8130 pages=1 chars=95 outline=0 ms=229
+  PG[pdf8] §PDFPW-OPEN protected=false passwordGiven=false file="visitor_form_xfa.pdf"
+  PG[pdf8] §FORM-SAY hidden=false text="this PDF's form is an XFA form: its fields live in XML this page does not edit. The fields are not offered for filling."
+  PG[pdf8] §FORM-LAYER page=1 controls=0 file=xfa
+  PG[pdf8] §PDFCODES pages=1 mightCarry=0 drawn=0 found=0 decoder=none fallbackLoads=1 ms=1 heapMB=6
+  PG[pdf8] §PDFCODES-READ file="visitor_form_xfa.pdf" codes=0 
+  PG[pdf8] §CODE-TARGETS placed=0 codes=0 noBox=0 early=true
+§FACTS §FILM8_G6 xfa say="this PDF's form is an XFA form: its fields live in XML this page does not edit. The fields are not offered for filling." controls=0
+§FACTS §FILM_TOP still=g6_xfa cutThrough=0 ok=true scrollerTop=51 tries=1 (page canvas and side panel)
+§FACTS §FILM_TOP still=g6_xfa cutThrough=0 ok=true kind=pixels {"aside":{"ink":0,"tries":71,"moved":-62},"pages":{"ink":0,"tries":0,"moved":0}}
+§FACTS §FILM_INK still=g6_xfa page=1 drawn=true ink=0.00498 ref=0.00498 picture_ink=0.02382 picture_ref=0.02382 ok=true waitedMs=939
+§FACTS shot g6_xfa a form that is an XFA form is refused whole, in words clip=0,0,1500,419
+§FACTS §FILM_TOP_POST still=g6_xfa attempt=1 ink_after_picture=[0,0]
+§FACTS §FILM8_NET requests=41 nonGet=0 external=0 targetsCreated=0 {"other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo":18} pageErrors=0
+§FACTS §FILM8_WITNESS epg §EPG-VERDICT PASS judged=107 failed=0 mutants=8/8
+§FACTS §FILM8_WITNESS atx §ATX-VERDICT PASS judged=162 failed=0 mutants=11/11
+§FACTS §FILM8_WITNESS pica §PICA-VERDICT FAIL judged=174 failed=0 mutants=13/14
+§FACTS §FILM8_WITNESS picb §PICB-VERDICT PASS judged=69 failed=0 mutants=12/12
+§FACTS §FILM8_WITNESS ff §FF-VERDICT PASS judged=106 failed=0 mutants=14/14
+§FACTS §FILM8_CORPUS {"source":"prompts/PDF_EDITING_BASICS.md E1.6 / E3a.6 / E4.5 (the witnesses' own logged corpus lines)","multi":64,"newlyEditable":63,"pictures":28,"adjustable":14,"locked":14,"masked":7,"clipped":4,"usedTwice":3,"irsXfa":19,"irsLooked":20}
+§FACTS §FILM8_FACTS {"e1":[true,true,true],"e2":[true,true],"undo":true,"e3":[true,true],"e3b":[true,true,true],"e4":[true,true,true],"noUpload":true,"corpus":true,"witnesses":true}
+§FACTS LIVE_EQ_MAIN end differ=[] at=2026-12-02T06:36:16.236Z equal; unchanged since the start of the recording: true
+§FACTS DERIVED {"f8Made":true,"f8Pages":3,"f8PageTwo":true,"f8E1Edit":true,"f8E1Follow":true,"f8E1Others":true,"f8E2Add":true,"f8E2Refused":true,"f8UndoByteSame":true,"f8E3Move":true,"f8E3Locked":true,"f8E3bAdd":true,"f8E3bLegal":true,"f8E3bKeep":true,"f8E4Fill":true,"f8E4Xfa":true,"f8NoUpload":true,"f8NonGet":0,"f8External":0,"f8E4Undo":true,"f8Corpus":true,"f8CorpusMulti":64,"f8CorpusEditable":63,"f8CorpusPictures":28,"f8CorpusAdjustable":14,"f8CorpusLocked":14,"f8IrsXfa":19,"f8IrsLooked":20,"noUpload":true,"f8Witnesses":true}
+§FACTS FACTS_VERDICT PASS (judged: 30 derived facts)

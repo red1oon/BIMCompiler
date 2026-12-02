@@ -1,0 +1,66 @@
+§INK OK   still=g1_before page=2 drawn=true ink=0.0053 ref=0.0053 picture_ink=0.02176 picture_ref=0.02176 waitedMs=932
+§INK OK   still=g1_after page=2 drawn=true ink=0.00531 ref=0.0053 picture_ink=0.02241 picture_ref=0.02241 waitedMs=630
+§INK OK   still=g2_added page=2 drawn=true ink=0.00587 ref=0.0053 picture_ink=0.02308 picture_ref=0.02308 waitedMs=647
+§INK OK   still=g2_refused page=2 drawn=true ink=0.00587 ref=0.0053 picture_ink=0.02307 picture_ref=0.02307 waitedMs=616
+§INK OK   still=g3_undone page=2 drawn=true ink=0.00531 ref=0.0053 picture_ink=0.02348 picture_ref=0.02348 waitedMs=626
+§INK OK   still=g4_selected page=1 drawn=true ink=0.00462 ref=0.00462 picture_ink=0.01165 picture_ref=0.01165 waitedMs=937
+§INK OK   still=g4_moved page=1 drawn=true ink=0.00473 ref=0.00462 picture_ink=0.01251 picture_ref=0.01251 waitedMs=640
+§INK OK   still=g4_turned page=1 drawn=true ink=0.00473 ref=0.00462 picture_ink=0.01236 picture_ref=0.01236 waitedMs=648
+§INK OK   still=g4_locked page=1 drawn=true ink=0.0008 ref=0.0008 picture_ink=0.00655 picture_ref=0.00655 waitedMs=928
+§INK OK   still=g5_added page=1 drawn=true ink=0.00514 ref=0.00514 picture_ink=0.01151 picture_ref=0.01151 waitedMs=863
+§INK OK   still=g5_kept page=1 drawn=true ink=0.00514 ref=0.00514 picture_ink=0.01225 picture_ref=0.01225 waitedMs=637
+§INK OK   still=g6_empty page=1 drawn=true ink=0.00498 ref=0.00498 picture_ink=0.01606 picture_ref=0.01606 waitedMs=935
+§INK OK   still=g6_filled page=1 drawn=true ink=0.0054 ref=0.00498 picture_ink=0.01677 picture_ref=0.01677 waitedMs=656
+§INK OK   still=g6_xfa page=1 drawn=true ink=0.00498 ref=0.00498 picture_ink=0.02382 picture_ref=0.02382 waitedMs=939
+§INK_CONTROL blank canvas rejected=true not-drawn rejected=true blank picture of a drawn canvas rejected=true good page accepted=true (the check can fail)
+§INK_VERDICT PASS stills=14 bad=0
+§BANNER_CONTROL a cropped-out, an undrawn and a blank-picture banner are rejected: true
+§BANNER_VERDICT N/A stills=0 bad=0
+§LIT_CONTROL fewer than three lit cells are rejected: true
+§LIT_VERDICT N/A stills=0 bad=0
+§WIN_CONTROL a window that does not hold the named record, and a blank picture, are rejected: true
+§WIN_VERDICT N/A stills=0 bad=0
+§TOP OK   still=g1_before kind=canvas cutThrough=0
+§TOP OK   still=g1_before kind=dom cutThrough=0
+§TOP OK   still=g1_before kind=pixels cutThrough=0
+§TOP OK   still=g1_after kind=canvas cutThrough=0
+§TOP OK   still=g1_after kind=dom cutThrough=0
+§TOP OK   still=g1_after kind=pixels cutThrough=0
+§TOP OK   still=g2_added kind=canvas cutThrough=0
+§TOP OK   still=g2_added kind=dom cutThrough=0
+§TOP OK   still=g2_added kind=pixels cutThrough=0
+§TOP OK   still=g2_refused kind=canvas cutThrough=0
+§TOP OK   still=g2_refused kind=dom cutThrough=0
+§TOP OK   still=g2_refused kind=pixels cutThrough=0
+§TOP OK   still=g3_undone kind=canvas cutThrough=0
+§TOP OK   still=g3_undone kind=dom cutThrough=0
+§TOP OK   still=g3_undone kind=pixels cutThrough=0
+§TOP OK   still=g4_selected kind=canvas cutThrough=0
+§TOP OK   still=g4_selected kind=dom cutThrough=0
+§TOP OK   still=g4_selected kind=pixels cutThrough=0
+§TOP OK   still=g4_moved kind=canvas cutThrough=0
+§TOP OK   still=g4_moved kind=dom cutThrough=0
+§TOP OK   still=g4_moved kind=pixels cutThrough=0
+§TOP OK   still=g4_turned kind=canvas cutThrough=0
+§TOP OK   still=g4_turned kind=dom cutThrough=0
+§TOP OK   still=g4_turned kind=pixels cutThrough=0
+§TOP OK   still=g4_locked kind=canvas cutThrough=0
+§TOP OK   still=g4_locked kind=dom cutThrough=0
+§TOP OK   still=g4_locked kind=pixels cutThrough=0
+§TOP OK   still=g5_added kind=canvas cutThrough=0
+§TOP OK   still=g5_added kind=dom cutThrough=0
+§TOP OK   still=g5_added kind=pixels cutThrough=0
+§TOP OK   still=g5_kept kind=canvas cutThrough=0
+§TOP OK   still=g5_kept kind=dom cutThrough=0
+§TOP OK   still=g5_kept kind=pixels cutThrough=0
+§TOP OK   still=g6_empty kind=canvas cutThrough=0
+§TOP OK   still=g6_empty kind=dom cutThrough=0
+§TOP OK   still=g6_empty kind=pixels cutThrough=0
+§TOP OK   still=g6_filled kind=canvas cutThrough=0
+§TOP OK   still=g6_filled kind=dom cutThrough=0
+§TOP OK   still=g6_filled kind=pixels cutThrough=0
+§TOP OK   still=g6_xfa kind=canvas cutThrough=0
+§TOP OK   still=g6_xfa kind=dom cutThrough=0
+§TOP OK   still=g6_xfa kind=pixels cutThrough=0
+§TOP_CONTROL a deliberately mis-cropped still is measured as cut: true [["canvas",1]]
+§TOP_VERDICT PASS stills=42 bad=0 reframed=0
