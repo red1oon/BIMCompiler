@@ -26,7 +26,7 @@ missing 4D, then deepen to manufacturing-grade cost — each layer a peer linked
    documented deterministic generator, carrying a 'generated' marker, byte-identical across runs.
 
 ## §STATE
-- S10 ⬜ SPEC'D 2026-12-02, NOT BUILT — the CHANGE LEDGER: session-total edits · cost · labour-days · gate RED/ORANGE on the Modeller history bar, click → S9 panel on all edited parts (see §S10).
+- S10 🟡 BUILT + WITNESSED LOCALLY 2026-12-02, not merged — the CHANGE LEDGER: session-total edits · cost · labour-days · gate RED/ORANGE on the Modeller history bar, click → S9 panel on all edited parts (see §S10).
 - S7 ⬜ SPEC'D 2026-09-13, NOT BUILT — "when + what it costs on the thing itself": the persisted 4D window
   (`tasks`⋈`task_elements`, read via `schedule_read_4d.js`) beside S2's cost block in `#info-panel`, plus one
   extra line on the existing `hover_name.js` label and a data-gated pill toggle. Grain decided up front (date =
@@ -877,7 +877,7 @@ Amounts: the selection's parts price via `pricedRowsFor` — the SAME `(disc,cls
 ### §S9-RESULT — LIVE 2026-09-30 (log `/tmp/claude-1000/gs/s9_LIVE2.log`)
 Duplex, two above-grade walls (#18, #16, `IfcWallStandardCase`), real clicks, three real pages (Modeller, Viewer, ERP): P1 button, owners NOT loaded before the click · P2 not generated (parts price at $765) · P3 Generate → project #990001 `Value=Ifc2x3_Duplex_Federated`, plannedAmt **765 == independent 765** · P4 the Viewer's own › ERP fold of the same guids: plannedAmt **765**, `lines=+0` (it found the Modeller's order), `#find-erp-open` → record 990001, same building key · P5 clicked link == `https://red1oon.github.io/bim-ootb/erp/idempiere.html?client=garden&window=130&record=990001`; the ERP page (auto-login) logged `§BIM_OVERLAY rows=460` and `§IDEMPIERE-DEEPLINK record=990001 landed` · P6 wall #18 stretched (fy ×1.25): variant, A and B offered, parts cost **508 → 635** == independent · P7 A: `projectRows 1->1`, plannedAmt 765 → **635** == independent post-edit, `scopeNote=more` said · P8 Ctrl+Z: parts cost back to **508** · P9 completed sub-PO (fixture) → committed from records, **A disabled: "committed to a vendor (purchase order #991001 is CO) - issue a Variation Order instead"**, B enabled · P10 B: `VO-…-001` GrandTotal **81.90 == 48 × 1.3 × 1.3125**, the Viewer reads the same order from OPFS (`vos=1`, committed). Defects the witness caught IN THE BUILD: (1) the Find/Navigate bundle is lazy (`APP.loadNavigate()` before `applyFindScope`); (2) the building-label mismatch above; (3) A re-issues from the SELECTION, so the panel now says when the order holds more than the selected parts (`scopeNote`).
 
-## §S10 — CHANGE LEDGER: the running total of a Modeller session's edits, on the history bar   ⬜ SPEC'D 2026-12-02, NOT BUILT
+## §S10 — CHANGE LEDGER: the running total of a Modeller session's edits, on the history bar   🟡 BUILT + WITNESSED LOCALLY 2026-12-02 (bim-ootb branch feat/s10-change-ledger @790931ab, NOT pushed / merged / live)
 ```
 # ⚠ DO NOT REMOVE — scope + log mandate
 SCOPE: one line, visible whenever the Modeller holds an edit: how many parts the session changed, what that changes in material cost and
@@ -922,6 +922,17 @@ thesis (MODELLER_MASTER §STRATEGY) has no number on screen; S8 gives one elemen
   *Disproves: two numbers for one edit set (§S8/§S9-ANSWERS Q1: "one number everywhere").*
 - **W-S10-LAZY** — before the first edit no S8/S9 owner script is loaded; Open time unchanged.
 - Neighbours re-run unchanged: W-S8-PURE, W-S9-PURE, W-S9-MODELLER-PROJECT, the conformity-gate witnesses.
+
+### §S10-RESULT — MEASURED 2026-12-02 (local harness server on the worktree; logs `scratchpad/s10_green.log`, `s10_live2.log`)
+- **W-S10-PURE** (node, real Duplex DB): L1-L6 PASS; RED first (module absent). Mutant "price each part, not the class rows" FAILS L1 (5766 vs 5766.505) — the reason the ledger must use the S9 class basis.
+- **W-S10-LEDGER** (live Modeller, real scale cube, real Ctrl+Z / Ctrl+Shift+Z): K0 LAZY+BASELINE · K1 SCALE · K2 UNDO-REDO · K3 GATE · K3b GATE-UNDO · K4 OPEN · K5 LAYOUT all PASS.
+  K1: `Δ 1 edit · material +127.056 … · +0 labour-days (finish date not re-solved) · gate RED 1 · ORANGE 0` (the part's §S8 hover Δ was 127; band <=1 is the S8 0-dp vs class-exact basis).
+  K3: after a wall is pushed into a neighbour the ledger shows RED 5 · ORANGE 13 = an independent `SdgGate.evaluate(baseline taken in the witness, now, every edited fid)`; undo returns it to RED 1 · ORANGE 0. K4: the S9 panel opens on exactly the edited part; the Variation Order sent = 127.06 = the ledger cost. Refresh ms=7-12 on Duplex.
+- **What these do NOT show:** K3 compares the ledger with the SAME gate engine, so it proves the tally is correct and undo-true, not that each finding is a real defect (the gate's own correctness is its own witnesses'). The single stretch raising RED 1 is what the gate says for that edit.
+- **Placement:** `#s10-ledger` left:252px bottom:92px, one line (nowrap, ellipsis). First try at bottom:84px overlapped the `#hist-dots` chips — K5 caught it. K5 judges the chips (children), since `#hist-dots` is a full-width pointer-events:none strip.
+- **Not measured:** Terminal-scale refresh time (§S10-QUESTIONS 2 still open); the live site; a user `.ifc` opened straight from disk (no opened DB: the line shows "cost —" and the gate, by design, untested).
+- **Neighbours:** W-S8-PURE 9/0, W-S9-PURE 8/0, W-S8-EDIT-DELTA live 10/0, `gen_manifest --check` + sw audit clean.
+- **PRE-EXISTING, found not caused:** `W-S9-MODELLER-PROJECT` live is **7 PASS / 3 FAIL on clean origin/main** (P3 GENERATE, P7 OPTION-A, P10 OPTION-B): its oracle still rounds the plan to whole units (independent=1004) while the order now carries the exact class amount (plannedAmt=1004.112, restated 2026-11-02, CAPEX_DASHBOARD §12.4). The witness is stale, the product is not known to be wrong. Also one flaky open (`§OPEN-SETTLE candidates=0 waitedMs=6077`) made one run INCONCLUSIVE; the re-run was identical to the control. Not touched — red1 decides.
 
 ### §S10-QUESTIONS (honest gaps — built around, not guessed)
 1. Should the egress / structural Sanity engines run per edit? Today export-time only and the per-edit cost is unmeasured. Default: no; the ledger says "gate". Measure one run on Terminal before asking red1.
