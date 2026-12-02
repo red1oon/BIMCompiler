@@ -83,6 +83,37 @@ is ours" ⇒ aligned; move it from ⛔ to the queue after the catalog rebind.
 **Queue impact:** C1+C2 join row 14 (catalog rebind) and move up — they are live no-box violations, ahead of §SLOPE-HANDLES.
 C3 lands with the REPLACE verb.
 
+## ▶ §RESUME 2026-12-02 — START HERE for "resume modeller" (topmost; it supersedes the ORDER of the 2026-11-10 block below, whose content still stands)
+> Written at the close of a long session that shipped the §S10-§S12 lane (below). red1 asked that a fresh session pick up the advice given there. **Read "VERIFIED" and "NOT RE-VERIFIED" separately: only the first was checked on 2026-12-02.**
+
+**VERIFIED 2026-12-02 (bim-ootb main a4886d12, deployed modeller sw v339; BIMCompiler master):**
+- **§S10 change ledger, §S11 sealed Variation Order, §S12 productivity line: all MERGED + live.** One line above the history bar: `Walk generated G (F fixtures · R runs and fittings) · flagged K for review · you edited E (k of the generated) · material Δ · labour-days (finish date not re-solved) · gate RED/ORANGE`; click opens the S9 panel on the edited parts; a VO sent from there carries a tamper-evident seal. Spec + results: `TM_4D5D_VARIANCE_LANE.md` §S10, §S11 (+§S11-HANDOFF), §S12. Code: `viewer/change_ledger.js`, `viewer/vo_seal.js`, the ledger block in `modeller/proj_order_ui.js`. Witnesses (all PASS locally AND on the deployed page): `viewer/tests/witness_s{10,11,12}_pure.js`, `modeller/tests/witness_s10_ledger.js` (K0-K6), `witness_s12_walk.js` (W0-W4), `witness_s10_scale.js` (Terminal 35,552 parts: refresh 219-829 ms).
+- `W-S9-MODELLER-PROJECT` is **10/0** again (oracle fixed, #3615). `W-MEP-OPENPATH Duplex` exit 0: `§PRODUCTIVITY generated=211 (fixtures 177 + runs 31 + fittings 3) flaggedForReview=29` — engine-test mode (`__dwKeepPatternStubs`).
+- **A real user Walk on Duplex = 177 fixtures / 0 runs / 29 flagged** (§WALK-MAINS: no pattern routing on ACMV/FP/PLB). 177 vs 211 is by design: do not "fix" either.
+- The 11-10 NEXT #1 (§12d R1 `device.kind`) was **never built** (no commit mentions it since 2026-11-10); `MODELLER_MASTER.md` itself has not changed since.
+
+**NOT RE-VERIFIED (carried, treat as stale until re-run):** the whole 2026-11-10 NEXT list items 2-5; the "reds on main, untraced" list (W-E2E-ZOOMSEL K5/K7, W-SCHED-SOURCE 35/1, W-BAND-NO-HOST P3, `test_json_to_schema`, W-MEP-OPENPATH M5/M7, W-DISC-DENSITY D3); the 09-26b items (retarget W-ROUTE-PATTERN-BRIDGE, pattern rows into IFCtoERP.java, HospitalGarage grid). The DXF2BIM lane (§L41-§L51, German Einfamilienhaus, to 2026-11-25) moved on in `DXF2BIM_*` files — its own state is NOT summarised here.
+
+**ADVICE given to red1 on the open items (2026-12-02; red1's ruling in bold):**
+1. **Keys / signing / relay → NOT this lane.** *"Another session is doing team relay security, relegate related there while here focus on main direction."* Recorded as §S11-HANDOFF. Do not touch `common/comm/team_keys.js`, `comm_*`, the relay or the trust list. The seal is tamper-evident only (demo signer); the word is "sealed", never "certified". If that session wants an authenticated seal: reuse `team_keys.js` (`publish` role, `cosigs`), sign over `VoSeal.canonical(...)`, add a sixth verify outcome.
+2. **Sealing progress claims: only after item 1 is decided** (sign once, the same way); cheap then — copy the §S11 pattern (`proj_claim.progressClaim` is phase-granular). **W-EAC and W-COCKPIT-LOOP: stay parked** (spec'd 2026-06, never built, drift toward the scheduler the spec itself calls a trap) until a real use asks.
+3. **No `AD_Column` for the seal on `C_Order`: declined** — the ERP kernel mirrors iDempiere's dictionary and twin extras are to be resolved, not added. The suffix on `Description` works (lookups use `LIKE 'BIM VO:%'`). ERP-side display, if ever wanted, goes in a plugin layer.
+4. **Live coverage of the `cannot-check` outcome (a fresh session, same persisted ERP store):** low priority; pure case 5 covers the logic; the S9 witness already has a 3-page pattern to copy.
+
+**NEXT, in this order (my recommendation; red1 decides):**
+1. **Re-verify before building:** run, ALONE and in this order, `witness_s8_pure`, `witness_s9_pure`, `witness_s10_pure/11/12`, then live `witness_s10_ledger.js`, `witness_s12_walk.js`, `witness_mep_openpath.js Duplex`, `witness_s9_modeller_project.js`; then the "reds" list above, to learn which still fail on main.
+2. **S12's one gap — persist `_dw.clash` on the op** so "flagged" survives a reload (today a dash). A `disc_walker.js` change: spec it in `TM_4D5D_VARIANCE_LANE.md` §S12-QUESTIONS 1 first.
+3. **§12d R1 `device.kind`** (the 2026-11-10 NEXT #1; `bim-ootb prompts/DISC_WALK_DRAWN_INTEGRATION.md` §12d) — spec first; it lists the owner decisions each needs.
+4. Then the 2026-11-10 NEXT #2-#5 (register hand-over end-to-end; a Modeller button for the pre-processor — owner's go first; I-4 order of trust; the older buildable list).
+5. Small and unmeasured: cost of the §S12 `_dw` LIKE scan at Terminal scale (the §S10 ledger measured 219-829 ms with it absent).
+
+**HOW (hard-won this session — each one cost a rerun):**
+- The main checkout `/home/red1/bim-ootb` is read-only by hook AND stale: run witnesses from a fresh `git -C ~/bim-ootb worktree add --detach /tmp/wt-x origin/main`, then `ln -s /home/red1/bim-ootb/node_modules /tmp/wt-x/node_modules` (also needed for `scripts/bump.js`, `gen_manifest.js --check`). Edit in `/tmp/wt-<feature>` worktrees; PR to main.
+- **Run browser witnesses ALONE** (two jobs at once made P4/P5 INCONCLUSIVE). **Wait on conditions, never fixed sleeps** (three live fixes: the first ERP click fetches a 27 MB seed; the first edit lazy-loads six owner scripts). An INCONCLUSIVE after `§OPEN-SETTLE candidates=0` is a flaky open: re-run once before believing it.
+- `E2E_URL=https://red1oon.github.io/bim-ootb/modeller/modeller.html` points any `modeller/tests/*` witness at the deployed page. `S9_LOCAL=1` / `S8_LOCAL=1` for the S8/S9 ones.
+- bim-ootb PRs auto-merge after CI (~2 min, `gh pr merge N --squash --auto`); **BIMCompiler has NO auto-merge** (`gh pr merge N --squash`). After a merge: GitHub Pages deploys by itself; fetch `…/modeller/sw.js` for the new `CACHE_VERSION` and a new file for 200 before saying "live". After any edit to a precached file: `node scripts/bump.js <file> --write` then `node scripts/gen_manifest.js --check`.
+- Do not use `pgrep` to wait on a job (it matches its own shell): wait on a log marker.
+
 ## ▶ START HERE — state at 2026-11-10 (bim-ootb main after #2828, modeller sw v272; BIMCompiler master). The one entry point.
 > Cut down on 2026-11-10 (owner: *"review the specs, remove stale"*). The two resume blocks of 2026-11-09c and 2026-11-10b and the finished specs of that stint (§SH-ROOMS, §MINER-DISC, §QUEUE-STATE, §BAND-MIX, §NO-MESH-RESIDENTIAL) are verbatim in `prompts/archive/MODELLER_MASTER_stint_2026-11-09_to_10.md`; older resume blocks are in `prompts/archive/MODELLER_MASTER_resume_history_2026-09_to_11.md`. **Not reviewed in that pass, and old:** §SWEEP 2026-09-15, THE DISPATCH and the 📌 §OPEN LIST of 2026-07-30 further down. Treat their status columns as dated; verify a row before acting on it.
 
