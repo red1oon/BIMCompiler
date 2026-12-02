@@ -1,0 +1,38 @@
+§GUARD OK   beat=g1 d.f8Pages=3 expect=3 spoken="three pages"
+§GUARD OK   beat=g1 d.f8PageTwo=true expect=true spoken="page two"
+§GUARD OK   beat=g1 d.f8E1Edit=true expect=true spoken="change a figure"
+§GUARD OK   beat=g1 d.f8E1Follow=true expect=true spoken="total on that page follows"
+§GUARD OK   beat=g1 d.f8E1Others=true expect=true spoken="other pages stay as they were"
+§GUARD OK   beat=g1 d.f8CorpusMulti=64 expect=64 spoken="sixty-four"
+§GUARD OK   beat=g1 d.f8CorpusEditable=63 expect=63 spoken="sixty-three"
+§GUARD OK   beat=g2 d.f8E2Add=true expect=true spoken="standard font"
+§GUARD OK   beat=g2 d.f8E2Refused=true expect=true spoken="refused"
+§GUARD OK   beat=g3 d.f8UndoByteSame=true expect=true spoken="byte for byte"
+§GUARD OK   beat=g4 d.f8E3Move=true expect=true spoken="drag it"
+§GUARD OK   beat=g4 d.f8E3Locked=true expect=true spoken="locked"
+§GUARD OK   beat=g4 d.f8CorpusPictures=28 expect=28 spoken="twenty-eight"
+§GUARD OK   beat=g4 d.f8CorpusAdjustable=14 expect=14 spoken="fourteen"
+§GUARD OK   beat=g4 d.f8CorpusLocked=14 expect=14 spoken="fourteen"
+§GUARD OK   beat=g5 d.f8E3bAdd=true expect=true spoken="see-through"
+§GUARD OK   beat=g5 d.f8E3bKeep=true expect=true spoken="kept on this device"
+§GUARD OK   beat=g5 d.f8E3bLegal=true expect=true spoken="not a legal digital signature"
+§GUARD OK   beat=g6 d.f8E4Fill=true expect=true spoken="tick a box"
+§GUARD OK   beat=g6 d.f8E4Undo=true expect=true spoken="three undos"
+§GUARD OK   beat=g6 d.f8E4Xfa=true expect=true spoken="refused whole"
+§GUARD OK   beat=g6 d.f8IrsXfa=19 expect=19 spoken="nineteen"
+§GUARD OK   beat=g6 d.f8IrsLooked=20 expect=20 spoken="twenty"
+§GUARD OK   beat=close d.f8NoUpload=true expect=true spoken="nothing is uploaded"
+§GUARD OK   beat=prior d.f8Witnesses=true expect=true spoken="not a word processor"
+§GUARD digits in the voice (numbers are spelled in words): none
+§GUARD proof talk or first/novel/unique: none
+§GUARD not-said list for FILM=8 allows e-invoice: false
+§GUARD not-said N (a network or security claim, another product, Excel, many users / speed claims / compliance, price or licence detail, a real phone): none
+§GUARD "uploaded" spoken in: close ; measured over the PDF-page sessions: non-GET=0, external=0, page errors=0
+§GUARD network claim only over the PDF-page sessions (non-GET 0, external 0); the ERP pages are not claimed (other-host requests there: 0)
+§GUARD offline claim spoken in: none ; §FILM_OFFLINE reloadOk=undefined openOk=undefined editOk=undefined requestsWhileOffline=undefined failedWhileOffline=undefined serviceWorkerActive=undefined
+§GUARD closing line is the owner's, verbatim: yes
+§GUARD_CONTROL planted number 7777.77 is REJECTED (the guard can fail)
+§GUARD FILM 8 claim words (perfect, just like Word, legal / valid / certified / binding signature, signed, every / any / all pdf, fully) in the voice: none
+§GUARD FILM 8 "legal digital signature" only ever after "not a": yes
+§GUARD_CONTROL FILM 8: planted "works just like Word", "a legal signature", "perfect" and an unqualified "legal digital signature" are REJECTED
+§GUARD_VERDICT voice PASS facts=28 bad=0

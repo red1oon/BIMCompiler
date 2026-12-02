@@ -104,6 +104,24 @@ const film7 = () => [
   { id: 'invite', text: 'M: Still on trial. Testers are welcome.', says: [] },
   { id: 'prior', hold: 11.0, text: 'M: It shows what a code holds. It does not judge the code, it does not check a payee with a bank, and it does not catch every lure.', says: [['d.f7Witness', 'true', 'what a code holds']] }
 ];
+// FILM 8 (EDITING BASICS, PDF_EDITING_BASICS E1-E4): every figure spelled from the build's facts; no "perfect", no "just like Word", no "legal signature" in OUR words (guard.js FILM 8 list); "nothing is uploaded" only because d.noUpload was measured.
+const CLOSE8 = 'M: Add text. Move a picture. Add a picture of a signature. Fill a form. Nothing is uploaded.';
+exports.CLOSE8 = CLOSE8;
+const film8 = () => [
+  { id: 'cover', hold: 4.0 },
+  { id: 'g1', text: 'F: A ledger of ' + words(d.f8Pages || 0) + ' pages. I go to page two, and change a figure. | M: The total on that page follows. The other pages stay as they were. Of ' + words(d.f8CorpusMulti || 0) + ' public files with more than one page, ' + words(d.f8CorpusEditable || 0) + ' can now be edited past page one.',
+    says: [['d.f8Pages', '3', words(d.f8Pages || 0) + ' pages'], ['d.f8PageTwo', 'true', 'page two'], ['d.f8E1Edit', 'true', 'change a figure'], ['d.f8E1Follow', 'true', 'total on that page follows'], ['d.f8E1Others', 'true', 'other pages stay as they were'], ['d.f8CorpusMulti', '64', words(d.f8CorpusMulti || 0)], ['d.f8CorpusEditable', '63', words(d.f8CorpusEditable || 0)]] },
+  { id: 'g2', text: 'F: Can I add words of my own? | M: Click where the text should start, and type. It uses a standard font. A Thai word is refused, in words, and nothing is written.', says: [['d.f8E2Add', 'true', 'standard font'], ['d.f8E2Refused', 'true', 'refused']] },
+  { id: 'g3', text: 'M: One undo takes it back, byte for byte.', says: [['d.f8UndoByteSame', 'true', 'byte for byte']] },
+  { id: 'g4', text: 'F: And a picture? | M: Click it, drag it, turn it. Some pictures are locked, and the page says why. Of ' + words(d.f8CorpusPictures || 0) + ' in public files, ' + words(d.f8CorpusAdjustable || 0) + ' can be adjusted, and ' + words(d.f8CorpusLocked || 0) + ' are locked.',
+    says: [['d.f8E3Move', 'true', 'drag it'], ['d.f8E3Locked', 'true', 'locked'], ['d.f8CorpusPictures', '28', words(d.f8CorpusPictures || 0)], ['d.f8CorpusAdjustable', '14', words(d.f8CorpusAdjustable || 0)], ['d.f8CorpusLocked', '14', words(d.f8CorpusLocked || 0)]] },
+  { id: 'g5', text: 'M: A picture of a signature can be added, with its white made see-through, and kept on this device. It is not a legal digital signature, and the page says so.', says: [['d.f8E3bAdd', 'true', 'see-through'], ['d.f8E3bKeep', 'true', 'kept on this device'], ['d.f8E3bLegal', 'true', 'not a legal digital signature']] },
+  { id: 'g6', text: 'F: And a form? | M: Type in a field, tick a box, choose a visit. Three steps, and three undos bring the form back. A form of the XFA kind is refused whole. ' + words(d.f8IrsXfa || 0) + ' of ' + words(d.f8IrsLooked || 0) + ' United States tax forms looked at are of that kind.',
+    says: [['d.f8E4Fill', 'true', 'tick a box'], ['d.f8E4Undo', 'true', 'three undos'], ['d.f8E4Xfa', 'true', 'refused whole'], ['d.f8IrsXfa', '19', words(d.f8IrsXfa || 0)], ['d.f8IrsLooked', '20', words(d.f8IrsLooked || 0)]] },
+  { id: 'close', text: CLOSE8, says: [['d.f8NoUpload', 'true', 'nothing is uploaded']] },
+  { id: 'invite', text: 'M: Still on trial. Testers are welcome.', says: [] },
+  { id: 'prior', hold: 12.0, text: 'M: It is not a word processor: it keeps your file\'s own text and fonts. A picture of a signature is not a legal digital signature. Forms of the XFA kind are refused.', says: [['d.f8Witnesses', 'true', 'not a word processor']] }
+];
 // FILM "Malaysian E-Invoice Integration" CH 0 (FILM=ei0; bim-compiler prompts/EINVOICE_MY.md §7): figures in words from the build's own facts (ei0.*, d.ei0*). "e-invoice" IS this film's subject (the guard allows it for ei0 only);
 //   no compliance word, no novelty word, no "only"/"new"/"first" (the guard's lists). LHDN's rules are said as LHDN's own words, read from the lane file that cites LHDN's PDFs.
 const ei = F.ei0 || {}, eir = ei.rules || {};
@@ -211,5 +229,5 @@ const filmEi1ms = () => [
   { id: 'vs', hold: 15.0, text: 'M: Dan inilah apa yang setiap langkah perlukan, di tempat lain dan di sini. Satu langkah masih milik anda: menyerahkan fail kepada LHDN.', says: [] },
   { id: 'prior', hold: 9.0 }
 ];
-exports.beats = (FILM === '7' ? (process.env.FILM_LANG === 'ms' ? film7ms() : film7()) : FILM === 'ei1' ? (process.env.FILM_LANG === 'ms' ? filmEi1ms() : filmEi1()) : FILM === 'ei0' ? (process.env.FILM_LANG === 'ms' ? filmEi0ms() : filmEi0()) : FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
+exports.beats = (FILM === '8' ? film8() : FILM === '7' ? (process.env.FILM_LANG === 'ms' ? film7ms() : film7()) : FILM === 'ei1' ? (process.env.FILM_LANG === 'ms' ? filmEi1ms() : filmEi1()) : FILM === 'ei0' ? (process.env.FILM_LANG === 'ms' ? filmEi0ms() : filmEi0()) : FILM === '5' ? film5() : FILM === '4' ? film4() : FILM === '3' ? film3() : FILM === '2' ? film2() : film1()).filter(Boolean);
 exports.lang = process.env.FILM_LANG === 'ms' ? 'ms' : 'en';

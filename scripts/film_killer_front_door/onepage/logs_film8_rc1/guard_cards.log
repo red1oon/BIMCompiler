@@ -1,0 +1,7 @@
+§GUARD novelty words (new, first, unique, only; the licence name GPL-2.0-only is an SPDX id, not a claim) on any card or strip: none
+§GUARD cards: 139 numbers printed on the cards and in the strip, each a number of facts.json / credits.json (0 of them are a half-typed prefix of such a number, while the keys are still being pressed): yes
+§GUARD_CONTROL planted number on a card is REJECTED
+§GUARD FILM 8 claim words (perfect, just like Word, legal / valid / certified / binding signature, signed, every / any / all pdf, fully) in the cards: none
+§GUARD FILM 8 "legal digital signature" only ever after "not a": yes
+§GUARD_CONTROL FILM 8: planted "works just like Word", "a legal signature", "perfect" and an unqualified "legal digital signature" are REJECTED
+§GUARD_VERDICT cards PASS facts=141 bad=0

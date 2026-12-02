@@ -1,0 +1,1144 @@
+{
+ "states": {
+  "b1_empty": {
+   "file": "shots/b1_empty.png",
+   "note": "the PDF page, empty, before a file is opened",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g1_before": {
+   "file": "shots/g1_before.png",
+   "note": "page 2 of the ledger, before the edit",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g1_after": {
+   "file": "shots/g1_after.png",
+   "note": "page 2 of the ledger, after the edit: the total follows",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g2_added": {
+   "file": "shots/g2_added.png",
+   "note": "page 2 after adding a line of text",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g2_refused": {
+   "file": "shots/g2_refused.png",
+   "note": "a Thai word is refused in words",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g3_undone": {
+   "file": "shots/g3_undone.png",
+   "note": "page 2 after one Undo: the added text is gone",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g4_selected": {
+   "file": "shots/g4_selected.png",
+   "note": "a click on the picture: its box, four corner handles and the Picture panel",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g4_moved": {
+   "file": "shots/g4_moved.png",
+   "note": "the picture dragged to a new place",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g4_turned": {
+   "file": "shots/g4_turned.png",
+   "note": "the same picture turned right",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g4_locked": {
+   "file": "shots/g4_locked.png",
+   "note": "a picture with a soft mask is locked, and the page says why",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g5_added": {
+   "file": "shots/g5_added.png",
+   "note": "a made signature picture added to the page, its white made see-through; the panel says it is not a legal digital signature",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g5_kept": {
+   "file": "shots/g5_kept.png",
+   "note": "the signature is kept on this device only",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g6_empty": {
+   "file": "shots/g6_empty.png",
+   "note": "the form, before filling",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g6_filled": {
+   "file": "shots/g6_filled.png",
+   "note": "the form filled: a name, a ticked box, a chosen visit",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  },
+  "g6_xfa": {
+   "file": "shots/g6_xfa.png",
+   "note": "a form that is an XFA form is refused whole, in words",
+   "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1500,
+    "height": 419
+   }
+  }
+ },
+ "net": {
+  "pdfNonGet": [],
+  "pdfExternal": []
+ },
+ "made": "2026-12-02T06:31:56.822Z",
+ "base": "https://red1oon.github.io/bim-ootb/",
+ "ootb": "4c9c7d48a2fda098448d38781647e1e91b8d75a6",
+ "ootbShort": "4c9c7d48",
+ "d": {
+  "f8Made": true,
+  "f8Pages": 3,
+  "f8PageTwo": true,
+  "f8E1Edit": true,
+  "f8E1Follow": true,
+  "f8E1Others": true,
+  "f8E2Add": true,
+  "f8E2Refused": true,
+  "f8UndoByteSame": true,
+  "f8E3Move": true,
+  "f8E3Locked": true,
+  "f8E3bAdd": true,
+  "f8E3bLegal": true,
+  "f8E3bKeep": true,
+  "f8E4Fill": true,
+  "f8E4Xfa": true,
+  "f8NoUpload": true,
+  "f8NonGet": 0,
+  "f8External": 0,
+  "f8E4Undo": true,
+  "f8Corpus": true,
+  "f8CorpusMulti": 64,
+  "f8CorpusEditable": 63,
+  "f8CorpusPictures": 28,
+  "f8CorpusAdjustable": 14,
+  "f8CorpusLocked": 14,
+  "f8IrsXfa": 19,
+  "f8IrsLooked": 20,
+  "noUpload": true,
+  "f8Witnesses": true
+ },
+ "liveEqMain": {
+  "files": {
+   "pdf/index.html": "18e6eb64/18e6eb64",
+   "pdf/add_text.js": "e9ee1388/e9ee1388",
+   "pdf/add_text_ui.js": "d6b67d7b/d6b67d7b",
+   "pdf/pictures.js": "1ddb6c58/1ddb6c58",
+   "pdf/pictures_ui.js": "87ba19b1/87ba19b1",
+   "pdf/pictures_add.js": "118cc7ac/118cc7ac",
+   "pdf/forms.js": "bd2c39d3/bd2c39d3",
+   "pdf/forms_ui.js": "2ef29bd7/2ef29bd7",
+   "pdf/edit_layer.js": "32f44e3b/32f44e3b",
+   "pdf/pdf_write.js": "c19ae581/c19ae581",
+   "pdf/pdf_history.js": "899ade09/899ade09",
+   "pdf/pdf_open.js": "0ed3113d/0ed3113d",
+   "pdf/sw.js": "8ddff2ea/8ddff2ea"
+  },
+  "differ": [],
+  "minifiedMarkers": {
+   "erp": "not used by this film"
+  },
+  "at": "2026-12-02T06:31:58.119Z",
+  "overlayHash": "none"
+ },
+ "ink": [
+  {
+   "still": "g1_before",
+   "page": 2,
+   "drawn": true,
+   "ink": 0.0053,
+   "ref": 0.0053,
+   "pngInk": 0.02176,
+   "pngRef": 0.02176,
+   "ok": true,
+   "waitedMs": 932
+  },
+  {
+   "still": "g1_after",
+   "page": 2,
+   "drawn": true,
+   "ink": 0.00531,
+   "ref": 0.0053,
+   "pngInk": 0.02241,
+   "pngRef": 0.02241,
+   "ok": true,
+   "waitedMs": 630
+  },
+  {
+   "still": "g2_added",
+   "page": 2,
+   "drawn": true,
+   "ink": 0.00587,
+   "ref": 0.0053,
+   "pngInk": 0.02308,
+   "pngRef": 0.02308,
+   "ok": true,
+   "waitedMs": 647
+  },
+  {
+   "still": "g2_refused",
+   "page": 2,
+   "drawn": true,
+   "ink": 0.00587,
+   "ref": 0.0053,
+   "pngInk": 0.02307,
+   "pngRef": 0.02307,
+   "ok": true,
+   "waitedMs": 616
+  },
+  {
+   "still": "g3_undone",
+   "page": 2,
+   "drawn": true,
+   "ink": 0.00531,
+   "ref": 0.0053,
+   "pngInk": 0.02348,
+   "pngRef": 0.02348,
+   "ok": true,
+   "waitedMs": 626
+  },
+  {
+   "still": "g4_selected",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00462,
+   "ref": 0.00462,
+   "pngInk": 0.01165,
+   "pngRef": 0.01165,
+   "ok": true,
+   "waitedMs": 937
+  },
+  {
+   "still": "g4_moved",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00473,
+   "ref": 0.00462,
+   "pngInk": 0.01251,
+   "pngRef": 0.01251,
+   "ok": true,
+   "waitedMs": 640
+  },
+  {
+   "still": "g4_turned",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00473,
+   "ref": 0.00462,
+   "pngInk": 0.01236,
+   "pngRef": 0.01236,
+   "ok": true,
+   "waitedMs": 648
+  },
+  {
+   "still": "g4_locked",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.0008,
+   "ref": 0.0008,
+   "pngInk": 0.00655,
+   "pngRef": 0.00655,
+   "ok": true,
+   "waitedMs": 928
+  },
+  {
+   "still": "g5_added",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00514,
+   "ref": 0.00514,
+   "pngInk": 0.01151,
+   "pngRef": 0.01151,
+   "ok": true,
+   "waitedMs": 863
+  },
+  {
+   "still": "g5_kept",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00514,
+   "ref": 0.00514,
+   "pngInk": 0.01225,
+   "pngRef": 0.01225,
+   "ok": true,
+   "waitedMs": 637
+  },
+  {
+   "still": "g6_empty",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00498,
+   "ref": 0.00498,
+   "pngInk": 0.01606,
+   "pngRef": 0.01606,
+   "ok": true,
+   "waitedMs": 935
+  },
+  {
+   "still": "g6_filled",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.0054,
+   "ref": 0.00498,
+   "pngInk": 0.01677,
+   "pngRef": 0.01677,
+   "ok": true,
+   "waitedMs": 656
+  },
+  {
+   "still": "g6_xfa",
+   "page": 1,
+   "drawn": true,
+   "ink": 0.00498,
+   "ref": 0.00498,
+   "pngInk": 0.02382,
+   "pngRef": 0.02382,
+   "ok": true,
+   "waitedMs": 939
+  }
+ ],
+ "banner": [],
+ "top": [
+  {
+   "still": "g1_before",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g1_before",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g1_before",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":42,\"moved\":-4},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g1_after",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g1_after",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g1_after",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":52,\"moved\":-24},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g2_added",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g2_added",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g2_added",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":7,\"moved\":14},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g2_refused",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g2_refused",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g2_refused",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":42,\"moved\":-4},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g3_undone",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g3_undone",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g3_undone",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":52,\"moved\":-24},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g4_selected",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g4_selected",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g4_selected",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":11,\"moved\":22}}"
+  },
+  {
+   "still": "g4_moved",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g4_moved",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g4_moved",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g4_turned",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g4_turned",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g4_turned",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g4_locked",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g4_locked",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g4_locked",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g5_added",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g5_added",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g5_added",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":8,\"moved\":16},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g5_kept",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g5_kept",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g5_kept",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g6_empty",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g6_empty",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g6_empty",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":71,\"moved\":-62},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g6_filled",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g6_filled",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g6_filled",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":0,\"moved\":0},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  },
+  {
+   "still": "g6_xfa",
+   "kind": "canvas",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "edge": false,
+   "note": "scroller top edge (page canvas)"
+  },
+  {
+   "still": "g6_xfa",
+   "kind": "dom",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutBefore": 0,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "side panel top edge"
+  },
+  {
+   "still": "g6_xfa",
+   "kind": "pixels",
+   "y0": 51,
+   "y1": 51,
+   "reframed": false,
+   "cutThrough": 0,
+   "ok": true,
+   "note": "rows 52-55 below the header edge: no dark pixel, {\"aside\":{\"ink\":0,\"tries\":71,\"moved\":-62},\"pages\":{\"ink\":0,\"tries\":0,\"moved\":0}}"
+  }
+ ],
+ "topControl": [
+  {
+   "kind": "canvas",
+   "what": "a crop whose top edge runs through the middle of the Payables row",
+   "y": 122,
+   "cutThrough": 1,
+   "above": 28,
+   "below": 27
+  }
+ ],
+ "f8": {
+  "files": {
+   "ledger": {
+    "file": "ledger.pdf",
+    "bytes": 33927,
+    "sha": "146ca0d3cf8c",
+    "what": "a 3-page ledger, one table and total per page",
+    "made": "MADE for this film (repo test fixtures + vendored pdf-lib, temp folder, never committed)"
+   },
+   "order": {
+    "file": "order_form.pdf",
+    "bytes": 1643,
+    "sha": "5c6c16ba3204",
+    "what": "a one-page order form with a picture, a pale band and a signature line",
+    "made": "MADE for this film (repo test fixtures + vendored pdf-lib, temp folder, never committed)"
+   },
+   "alpha": {
+    "file": "logo_masked.pdf",
+    "bytes": 15332,
+    "sha": "efed49cfe081",
+    "what": "a page whose picture has a soft mask",
+    "made": "MADE for this film (repo test fixtures + vendored pdf-lib, temp folder, never committed)"
+   },
+   "sig": {
+    "file": "signature.png",
+    "bytes": 532,
+    "sha": "ddb6aca1e795",
+    "what": "a PNG of a made scribble on near-white paper",
+    "made": "MADE for this film (repo test fixtures + vendored pdf-lib, temp folder, never committed)"
+   },
+   "form": {
+    "file": "visitor_form.pdf",
+    "bytes": 7486,
+    "sha": "026851ecf02e",
+    "what": "a one-page fillable form: text, check box, choice",
+    "made": "MADE for this film (repo test fixtures + vendored pdf-lib, temp folder, never committed)"
+   },
+   "xfa": {
+    "file": "visitor_form_xfa.pdf",
+    "bytes": 8130,
+    "sha": "1c182f9e52e7",
+    "what": "the same form with an XFA entry added",
+    "made": "MADE for this film (repo test fixtures + vendored pdf-lib, temp folder, never committed)"
+   }
+  },
+  "beats": {
+   "g1": {
+    "open": "§PDFED-OPEN ok=true file=\"ledger.pdf\" bytes=33927 pages=3 chars=457 outline=0 ms=461",
+    "fileState": {
+     "layer": 1,
+     "current": 1,
+     "undo": 0,
+     "redo": 0,
+     "entries": 0,
+     "ep": "1"
+    },
+    "at2": {
+     "layer": 2,
+     "current": 2,
+     "undo": 0,
+     "redo": 0,
+     "entries": 0,
+     "ep": "2"
+    },
+    "c4Before": "2,430.40",
+    "c8Before": "12,122.58",
+    "shaOpen": "146ca0d3cf8c",
+    "editLog": "§EDSHEET-EDIT id=cC4 cell=C4 kind=cell ok=true old=\"2,430.40\" new=\"2,530.40\" font=LiberationSans sub=none verdict=ADDS_UP entries=2 bytes=33919 edits=1",
+    "followLog": "§EDSHEET-FOLLOW cell=C4 followed=[C8] ops=2 ok=true",
+    "layerLog": "§EDSHEET-LAYER page=2 runs=20 writableRuns=20 lockedRuns=0 cells=20 cellTargets=20 runTargets=0 locked=0 images=0 reasons={} file=writable forms=0 table=ADDS_UP redBoxes=0 ms=37 heapMB=57",
+    "c4After": "2,530.40",
+    "c8After": "12,222.58",
+    "marks": [
+     {
+      "cell": "C8",
+      "ok": true
+     }
+    ],
+    "shaEdited": "ae7595b1cd5a",
+    "after": {
+     "layer": 2,
+     "current": 2,
+     "undo": 1,
+     "redo": 0,
+     "entries": 2,
+     "ep": "2"
+    },
+    "download": "ok",
+    "page": [
+     {
+      "page": 1,
+      "same": true,
+      "has": false,
+      "hasTotal": false,
+      "hadOld": false
+     },
+     {
+      "page": 2,
+      "same": false,
+      "has": true,
+      "hasTotal": true,
+      "hadOld": false
+     },
+     {
+      "page": 3,
+      "same": true,
+      "has": false,
+      "hasTotal": false,
+      "hadOld": false
+     }
+    ]
+   },
+   "g2": {
+    "shaBefore": "ae7595b1cd5a",
+    "undoBefore": 1,
+    "mode": "§ADDTEXT-MODE on=true overlays=3",
+    "addLog": "§ADDTEXT-PAGE ok=true page=2 cell=_door_add p2!A1 text=\"Checked by the board\" at=139.55 247.54 Helvetica 12 #000000 bytes=34260 verdict=ADDS_UP entries=3 undo=2",
+    "uiLog": "§ADDTEXT-UI page=2 click=139.55,237.94 baseline=247.54 font=Helvetica size=12 color=#000000 chars=20",
+    "say": "Added \"Checked by the board\" on page 2 in Helvetica 12 pt. Page 2 adds up: 1 totals agree with their rows. Ctrl+Z undoes it.",
+    "shaAdded": "93bc28f66356",
+    "undoAdded": 2,
+    "download": "ok",
+    "page": [
+     {
+      "page": 1,
+      "has": false
+     },
+     {
+      "page": 2,
+      "has": true
+     },
+     {
+      "page": 3,
+      "has": false
+     }
+    ],
+    "thaiTyped": "สวัสดี",
+    "refuseLog": "§ADDTEXT-PAGE ok=false page=2 reason=script-not-supported message=\"Thai text: its letters are shaped by the font and no standard PDF font has them\"",
+    "refuseSay": "Nothing was added: Thai text: its letters are shaped by the font and no standard PDF font has them.",
+    "refuseStat": "Nothing was added: Thai text: its letters are shaped by the font and no standard PDF font has them.",
+    "undoAfterRefusal": 2,
+    "shaAfterRefusal": "93bc28f66356"
+   },
+   "g3": {
+    "undoLog": "§EDSHEET-UNDO cell=A1 text=\"{\"A1\":\"\",\"B1\":\"\"}\" bytes=33919 undo=1 redo=1 entries=4 verdict=ADDS_UP",
+    "shaAfter": "ae7595b1cd5a",
+    "after": {
+     "layer": 2,
+     "current": 2,
+     "undo": 1,
+     "redo": 1,
+     "entries": 4,
+     "ep": "2"
+    },
+    "cellAfter": "2,530.40",
+    "stat": "The text added on page 2 is taken back (undo). Page 2 adds up: 1 totals agree with their rows."
+   },
+   "g4": {
+    "layer": "§PIC-LAYER page=1 pictures=1 adjustable=1 locked={} inline=0 forms=0 pdfjsBoxes=1",
+    "selLog": "§PIC-SELECT page=1 pic=7 box=100,146,228,242 crop=none lock=none",
+    "panel": "Page 1, picture 7: at 100, 146 pt, 128 x 96 pt. | Turn leftTurn rightFlip acrossFlip up-downCropReplace…DeleteDone | Drag the picture to move it; drag a corner to resize it (Shift: free, no proportions). Arrow keys nudge 1 pt (Shift: 10). | Nothing is uploaded: a picture you choose is read on this device. Any change to the file breaks a real digital signature it carries (a picture of a signature is not one).",
+    "moveLog": "§PIC-EDIT page=1 pic=7 op=move ok=true before=100,146,228,242 after=242.8,163.31,370.8,259.31 crop=none image=7 cell=A7 entries=1 bytes=1629 edits=1",
+    "moveStat": "The picture moved by 142.8 pt across and 17.31 pt down. Ctrl+Z undoes it.",
+    "turnLog": "§PIC-EDIT page=1 pic=7 op=rotate ok=true before=242.8,163.3,370.8,259.3 after=258.8,147.3,354.8,275.3 crop=none image=7 cell=A7 entries=2 bytes=1632 edits=2",
+    "turnStat": "The picture was turned right 90 degrees. Ctrl+Z undoes it.",
+    "sha": "984c62f8b815",
+    "lockedTarget": {
+     "x": 623.171875,
+     "y": 228.7265625,
+     "lock": "masked-image"
+    },
+    "lockLog": "§EDSHEET-LOCKED id=m0 kind=image lock=masked-image why=\"the picture has a mask or a soft mask (transparency): masks stay locked in this slice\"",
+    "lockStat": "Locked: the picture has a mask or a soft mask (transparency): masks stay locked in this slice.",
+    "lockLayer": "§PIC-LAYER page=1 pictures=1 adjustable=0 locked={\"masked-image\":1} inline=0 forms=0 pdfjsBoxes=1"
+   },
+   "g5": {
+    "addLog": "§PIC-ADD kind=signature name=\"signature.png\" page=1 px=120x48 rect=252.5,403,342.5,439 cutoff=200 saved=false",
+    "editLog": "§PIC-EDIT page=1 pic=- op=insert ok=true before=none after=252.5,403,342.5,439 crop=none image=8 cell=A8 entries=1 bytes=2592 edits=1",
+    "stat": "The picture was added (signature.png), white made see-through at cut-off 200. Drag it to place it, drag a corner to resize it, or use the arrow keys. Ctrl+Z undoes it.",
+    "panelNotes": {
+     "rule": "See-through rule for a signature or stamp: a pixel at least as bright as the cut-off becomes see-through, one at least 32 darker stays solid, between the two it fades; the colours are never changed.",
+     "legal": "A picture of a signature is not a legal digital signature: it cannot be verified (a real one needs a certificate). Any change made here breaks a real digital signature the document already carries.",
+     "local": "Nothing is uploaded: a picture is read on this device. A kept signature stays in this browser on this device only."
+    },
+    "keepLog": "§PIC-KEEP ok=true key=pdfpage.signature.v1 bytes=532 cutoff=200",
+    "keepSay": "A signature is kept on this device (signature.png, cut-off 200). Nothing is uploaded."
+   },
+   "g6": {
+    "say": "3 form fields (1 text, 1 checkbox, 1 radio). Type in a field on the page and press Enter; Ctrl+Z undoes it.",
+    "listLog": "§FORM_LIST ok=true fields=3 kinds={\"text\":1,\"checkbox\":1,\"radio\":1} locked={}",
+    "layerLog": "§FORM-LAYER page=1 controls=4 locked=0 skipped=0 fields=3 file=ok ms=2",
+    "shaOpen": "026851ecf02e",
+    "nameLog": "§FORM-FILL-PAGE field=\"name\" kind=text ok=true page=1 before=\"\" after=\"Ada Hopper\" entries=1 bytes=7956 edits=1",
+    "agreeLog": "§FORM-FILL-PAGE field=\"agree\" kind=checkbox ok=true page=1 before=\"false\" after=\"true\" entries=2 bytes=7966 edits=2",
+    "visitLog": "§FORM-FILL-PAGE field=\"visit\" kind=radio ok=true page=1 before=\"\" after=\"1\" entries=3 bytes=7951 edits=3",
+    "stat": "\"visit\" is now \"1\". Ctrl+Z undoes it.",
+    "shaFilled": "547b9c5ecc0b",
+    "undoSteps": 3,
+    "download": "ok",
+    "filledText": "Visitor registration Name Ada Hopper I agree to the house rules Visit short long Made for a film. Every name in it is invented.",
+    "hasName": true,
+    "shaUndone": "026851ecf02e",
+    "xfaSay": "this PDF's form is an XFA form: its fields live in XML this page does not edit. The fields are not offered for filling.",
+    "xfaControls": 0,
+    "xfaLog": "§FORM-SAY hidden=false text=\"this PDF's form is an XFA form: its fields live in XML this page does not edit. The fields are not offered for filling.\""
+   }
+  },
+  "requests": {
+   "total": 41,
+   "nonGet": [],
+   "external": [],
+   "tabs": 0,
+   "tabList": [
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo",
+    "other https://red1oon.github.io/bim-ootb/modeller/lib/pdfjs/pdf.wo"
+   ],
+   "errors": []
+  },
+  "witness": {
+   "epg": {
+    "line": "§EPG-VERDICT PASS judged=107 failed=0 mutants=8/8",
+    "judged": 107,
+    "failed": 0,
+    "mutantsKilled": 8,
+    "mutants": 8
+   },
+   "atx": {
+    "line": "§ATX-VERDICT PASS judged=162 failed=0 mutants=11/11",
+    "judged": 162,
+    "failed": 0,
+    "mutantsKilled": 11,
+    "mutants": 11
+   },
+   "pica": {
+    "line": "§PICA-VERDICT FAIL judged=174 failed=0 mutants=13/14",
+    "judged": 174,
+    "failed": 0,
+    "mutantsKilled": 13,
+    "mutants": 14
+   },
+   "picb": {
+    "line": "§PICB-VERDICT PASS judged=69 failed=0 mutants=12/12",
+    "judged": 69,
+    "failed": 0,
+    "mutantsKilled": 12,
+    "mutants": 12
+   },
+   "ff": {
+    "line": "§FF-VERDICT PASS judged=106 failed=0 mutants=14/14",
+    "judged": 106,
+    "failed": 0,
+    "mutantsKilled": 14,
+    "mutants": 14
+   }
+  },
+  "corpus": {
+   "source": "prompts/PDF_EDITING_BASICS.md E1.6 / E3a.6 / E4.5 (the witnesses' own logged corpus lines)",
+   "multi": 64,
+   "newlyEditable": 63,
+   "pictures": 28,
+   "adjustable": 14,
+   "locked": 14,
+   "masked": 7,
+   "clipped": 4,
+   "usedTwice": 3,
+   "irsXfa": 19,
+   "irsLooked": 20
+  },
+  "witnessMutantsAll": false
+ },
+ "pdfErrors": [],
+ "liveEqMainEnd": {
+  "files": {
+   "pdf/index.html": "18e6eb64/18e6eb64",
+   "pdf/add_text.js": "e9ee1388/e9ee1388",
+   "pdf/add_text_ui.js": "d6b67d7b/d6b67d7b",
+   "pdf/pictures.js": "1ddb6c58/1ddb6c58",
+   "pdf/pictures_ui.js": "87ba19b1/87ba19b1",
+   "pdf/pictures_add.js": "118cc7ac/118cc7ac",
+   "pdf/forms.js": "bd2c39d3/bd2c39d3",
+   "pdf/forms_ui.js": "2ef29bd7/2ef29bd7",
+   "pdf/edit_layer.js": "32f44e3b/32f44e3b",
+   "pdf/pdf_write.js": "c19ae581/c19ae581",
+   "pdf/pdf_history.js": "899ade09/899ade09",
+   "pdf/pdf_open.js": "0ed3113d/0ed3113d",
+   "pdf/sw.js": "8ddff2ea/8ddff2ea"
+  },
+  "differ": [],
+  "minifiedMarkers": {
+   "erp": "not used by this film"
+  },
+  "at": "2026-12-02T06:36:16.236Z",
+  "overlayHash": "none"
+ }
+}

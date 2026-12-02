@@ -1,0 +1,103 @@
+Warning: Cannot polyfill `DOMMatrix`, rendering may be broken: "Error: Cannot find module 'canvas'
+Require stack:
+- /tmp/wt-film8-ootb/modeller/lib/pdfjs/pdf.min.js
+- /tmp/wt-film8-ootb/pdf/tests/witness_pictures_b.js".
+Warning: Cannot polyfill `Path2D`, rendering may be broken: "Error: Cannot find module 'canvas'
+Require stack:
+- /tmp/wt-film8-ootb/modeller/lib/pdfjs/pdf.min.js
+- /tmp/wt-film8-ootb/pdf/tests/witness_pictures_b.js".
+§PICB-SITE poppler=true ghostscript=true pdfminer=true puppeteer=true
+§PICB-FIXTURES base=2369 sha=5554c5abca43
+  §PICB-CHECK case=PB1 key=png-written OK rule="a 64x48 PNG inserted on page 2: ok"
+  §PICB-CHECK case=PB1 key=png-miner OK rule="pdfminer (another parser) finds a NEW 64x48 image on page 2 at the asked rect within 0.02 pt, and the original two pictures where they were"
+  §PICB-CHECK case=PB1 key=png-poppler OK rule="poppler sees R G B Y in the quadrants of the new picture"
+  §PICB-CHECK case=PB1 key=png-gs OK rule="gs sees R G B Y in the quadrants of the new picture"
+  §PICB-CHECK case=PB1 key=poppler-list OK rule="pdfimages: page 2 lists one more picture than before, page 1 the same"
+  §PICB-CHECK case=PB1 key=pdfjs OK rule="pdf.js lists the new picture box too"
+  §PICB-CHECK case=PB1 key=second-insert OK rule="a SECOND insert on the same page (a later call) takes its own resource name: pdfminer finds both new pictures at their rects (the first is not taken over), the L.list names are DoorImg1 and DoorImg2"
+  §PICB-CHECK case=PB1 key=replace-after-insert OK rule="a replace after two inserts takes a THIRD name (DoorImg3), the second inserted picture is not touched"
+  §PICB-CHECK case=PB1 key=jpeg OK rule="an 80x60 JPEG inserted (written as it is, DCTDecode): pdfminer reads 80x60 at the rect; poppler and ghostscript see RGBY"
+  §PICB-CHECK case=PB1 key=blank-page OK rule="a page with NO content stream gets one: pdfminer reads the picture at the rect, ghostscript sees RGBY"
+  §PICB-CHECK case=PB1 key=scaledpage OK rule="scaledpage (its content ends scaled / flipped): the new picture lands at the asked rect in pdfminer and ghostscript sees RGBY there"
+  §PICB-CHECK case=PB1 key=flippedpage OK rule="flippedpage (its content ends scaled / flipped): the new picture lands at the asked rect in pdfminer and ghostscript sees RGBY there"
+  §PICB-CHECK case=PB1 key=partly-off-page OK rule="a rect partly off the page is written (only the part on the page shows): pdfminer reads the full box"
+  §PICB-CHECK case=PB2 key=table OK rule="the rule on 15 (R,G,B,T) rows: Y and alpha are exactly the stated values, in the code and in the witness's own copy of the rule (e.g. white at 200 = 0, black = 255, Y 184 at 200 = 128, Y 200 = 0)"
+  §PICB-CHECK case=PB2 key=written OK rule="the signature PNG inserted with cut-off 200: ok"
+  §PICB-CHECK case=PB2 key=soft-mask-every-pixel OK rule="the FILE's soft mask (read with the witness's own zlib) equals the stated rule at ALL 5760 pixels of the signature (0 wrong; 5052 fully see-through)"
+  §PICB-CHECK case=PB2 key=colours-kept OK rule="the picture's RGB bytes are exactly the signature's (0 differ): only the alpha was made"
+  §PICB-CHECK case=PB2 key=monotonic OK rule="lowering the cut-off never makes fewer pixels see-through: [5292,5292,5052,252] for 100, 150, 200, 255 (the witness's own rule: [5292,5292,5052,252])"
+  §PICB-CHECK case=PB2 key=poppler-bar-shows OK rule="poppler: over the pale bar the paper of the signature is SEE-THROUGH (the bar colour shows: [217,229,255]), the stroke stays ink ([20,30,110]); without the rule the paper hides the bar ([240,240,240])"
+  §PICB-CHECK case=PB2 key=gs-bar-shows OK rule="gs: over the pale bar the paper of the signature is SEE-THROUGH (the bar colour shows: [217,229,255]), the stroke stays ink ([20,30,110]); without the rule the paper hides the bar ([236,236,236])"
+  §PICB-CHECK case=PB2 key=smaller-alpha-wins OK rule="a PNG that has its own alpha keeps the SMALLER of the two: black (rule 255) with its own alpha 100 on the left half and 255 on the right stays 100 / 255 (all 64 pixels); a fully opaque-alpha signature equals the one without alpha (same)"
+  §PICB-CHECK case=PB2 key=cutoff-range OK rule="a cut-off of 40 or 200.5 is refused bad-edit (50..255, whole numbers), bytes unchanged"
+  §PICB-CHECK case=PB3 key=listed-adjustable OK rule="the inserted picture (it HAS a soft mask) is listed ADJUSTABLE: not masked-image"
+  §PICB-CHECK case=PB3 key=moves OK rule="it moves: pdfminer reads it 30 right and 20 up"
+  §PICB-CHECK case=PB3 key=resizes OK rule="it resizes keeping proportions: half size, aspect 2.5 to 1e-6"
+  §PICB-CHECK case=PB3 key=deletes OK rule="it can be deleted (and undo is the earlier file: the delete is one more step)"
+  §PICB-CHECK case=PB3 key=foreign-still-locked OK rule="a masked picture that is NOT ours (the alpha fixture) is still locked masked-image"
+  §PICB-CHECK case=PB4 key=objects OK rule="changed objects = exactly the page's LAST content stream (10) and its resource holder (9); 2 objects added (the picture and its soft mask); none gone"
+  §PICB-CHECK case=PB4 key=raster OK rule="page 1 is pixel-identical; page 2 differs only inside the new box (poppler, 0 outside); the text of both pages is identical"
+  §PICB-CHECK case=PB4 key=two-streams OK rule="a page with TWO content streams (20, 60): ONLY the last one (60) and the page object (its resource holder 10) change; the picture is drawn after everything else (ghostscript sees RGBY)"
+  §PICB-CHECK case=PB4 key=blank-objects OK rule="blank page: the changed objects are ONLY its page object (4), the added ones the content stream and the picture"
+  §PICB-CHECK case=PB5 key=interlaced-png OK rule="interlaced-png: refused "image-not-supported" with a message, and the bytes are the input (a copy is never half written)"
+  §PICB-CHECK case=PB5 key=not-an-image OK rule="not-an-image: refused "image-not-supported" with a message, and the bytes are the input (a copy is never half written)"
+  §PICB-CHECK case=PB5 key=cmyk-jpeg OK rule="cmyk-jpeg: refused "image-not-supported" with a message, and the bytes are the input (a copy is never half written)"
+  §PICB-CHECK case=PB5 key=jpeg-see-through-in-node OK rule="jpeg-see-through-in-node: refused "image-not-supported" with a message, and the bytes are the input (a copy is never half written)"
+  §PICB-CHECK case=PB5 key=turned-page OK rule="turned-page: refused "rotated-page" with a message, and the bytes are the input (a copy is never half written)"
+  §PICB-CHECK case=PB5 key=shared-content OK rule="shared-content: refused "shared-content" with a message, and the bytes are the input (a copy is never half written)"
+  §PICB-CHECK case=PB5 key=unbalanced-q OK rule="unbalanced-q: refused "content-not-balanced" with a message, and the bytes are the input (a copy is never half written)"
+  §PICB-CHECK case=PB5 key=clip-at-end OK rule="clip-at-end: refused "content-not-balanced" with a message, and the bytes are the input (a copy is never half written)"
+  §PICB-CHECK case=PB5 key=rect-off-page OK rule="rect-off-page: refused "bad-edit" with a message, and the bytes are the input (a copy is never half written)"
+  §PICB-CHECK case=PB5 key=rect-half-point OK rule="rect-half-point: refused "bad-edit" with a message, and the bytes are the input (a copy is never half written)"
+  §PICB-CHECK case=PB5 key=rect-not-numbers OK rule="rect-not-numbers: refused "bad-edit" with a message, and the bytes are the input (a copy is never half written)"
+  §PICB-CHECK case=PB5 key=no-such-page OK rule="no-such-page: refused "no-such-page" with a message, and the bytes are the input (a copy is never half written)"
+  §PICB-CHECK case=PB5 key=all-or-nothing OK rule="a good insert and a refused one in ONE call: refused whole (bad-edit), the good one NOT written, sha256 = the input"
+  §PICB-CHECK case=PB5 key=bytes-unchanged OK rule="the refused turned page comes back byte-identical (sha256)"
+  §PICB-CHECK case=PB6 key=open OK rule="the 2-page picture file opens in the real page"
+  §PICB-CHECK case=PB6 key=says-it OK rule="the Add section SAYS, in the page: a picture of a signature is not a legal digital signature, any change breaks a real digital signature, nothing is uploaded, and the see-through rule"
+  §PICB-CHECK case=PB6 key=default-cutoff OK rule="the cut-off control shows the default 200"
+  §PICB-CHECK case=PB6 key=inserted OK rule="a signature PNG chosen through the real file chooser at cut-off 200: §PIC-ADD logged, §PIC-EDIT op=insert ok=true, pdfminer finds a NEW 120x48 image on page 2 at the box the page reports within 0.05 pt, centred on the page"
+  §PICB-CHECK case=PB6 key=selected OK rule="the new picture is SELECTED (one .pic-sel box) and the status line says drag it to place it"
+  §PICB-CHECK case=PB6 key=drag-to-place OK rule="a real drag moves it by the dragged distance (-97.50, 351.00 pt) onto the bar: pdfminer reads it within 0.1 pt of that"
+  §PICB-CHECK case=PB6 key=drag-resize OK rule="a corner drag resizes it KEEPING proportions: pdfminer reads aspect 2.5 to 1e-6, smaller than before, top-left fixed within 0.1 pt"
+  §PICB-CHECK case=PB6 key=nudge OK rule="ArrowRight nudges it exactly 1 pt (pdfminer, 0.02)"
+  §PICB-CHECK case=PB6 key=poppler-bar OK rule="poppler reads the page's bytes: over the bar the paper is see-through (bar colour [217,229,255]) and the stroke is ink ([20,30,110])"
+  §PICB-CHECK case=PB6 key=gs-bar OK rule="gs reads the page's bytes: over the bar the paper is see-through (bar colour [217,229,255]) and the stroke is ink ([20,30,110])"
+  §PICB-CHECK case=PB6 key=text-intact OK rule="the text of both pages is identical to the original (poppler)"
+  §PICB-CHECK case=PB6 key=no-page-errors OK rule="no uncaught error in the page"
+  §PICB-CHECK case=PB6 key=jpeg-canvas-rule OK rule="a JPEG signature (the browser decodes it): pdfminer finds a 100x40 image, and the file's soft mask equals the stated rule at EVERY pixel of the file's own RGB (0 wrong of 4000; 3704 see-through)"
+  §PICB-CHECK case=PB7 key=undo-all OK rule="Ctrl+Z 5 times (insert, drag, resize, nudge, JPEG insert): after EACH the page's bytes have the sha256 of the file before that step; at the end = the original"
+  §PICB-CHECK case=PB7 key=history OK rule="the history (10 entries) verifies; the insert is a cell on "_door_pic p2" (A<image object>) and the undos are "you (undo)" entries"
+  §PICB-CHECK case=PB7 key=redo-all OK rule="Ctrl+Shift+Z 5 times re-applies every step exactly (sha256 equal at each)"
+  §PICB-CHECK case=PB7 key=download-history OK rule="the downloaded file carries its history inside, the kernel verifies it, it matches the pages (§PDFWR-DOWNLOAD historyInFile=true)"
+  §PICB-CHECK case=PB8 key=keep-enabled OK rule="after adding a signature "Keep my signature on this device" is enabled"
+  §PICB-CHECK case=PB8 key=stored OK rule="localStorage["pdfpage.signature.v1"] holds the signature: its bytes decode to the very file chosen (sha256 equal), the cut-off 200, the name; the page says so"
+  §PICB-CHECK case=PB8 key=survives-reload OK rule="after reloading the page (a NEW session, no file open) the signature is still stored"
+  §PICB-CHECK case=PB8 key=use-enabled OK rule="in the next document "Use my saved signature" is enabled, "Forget" too"
+  §PICB-CHECK case=PB8 key=use-same-picture OK rule="the saved signature is added to the next document with the SAME rule (cut-off 200 from the store, not the control's 90): the embedded colours + soft mask are byte-identical to the first insertion's"
+  §PICB-CHECK case=PB8 key=forget OK rule=""Forget my saved signature" removes the key (no signature key left in localStorage) and disables "Use""
+  §PICB-CHECK case=PB8 key=nothing-uploaded OK rule="during the WHOLE session (67 requests: choose, add, keep, reload, use, forget) every request is a GET to the page's own origin: 0 that is not"
+§PICB-PAGE-ERRORS count=0
+§PICB-PB1 verdict=PASS judged=13 failed=0
+§PICB-PB2 verdict=PASS judged=9 failed=0
+§PICB-PB3 verdict=PASS judged=5 failed=0
+§PICB-PB4 verdict=PASS judged=4 failed=0
+§PICB-PB5 verdict=PASS judged=14 failed=0
+§PICB-PB6 verdict=PASS judged=13 failed=0
+§PICB-PB7 verdict=PASS judged=4 failed=0
+§PICB-PB8 verdict=PASS judged=7 failed=0
+§PICB-SHIPPED-LOG node-side tags={"§PIC-WRITE":39,"§PIC-NOTE":2,"§PIC-REFUSED":16}
+§PICB-MUTANT name=threshold-inverted kills=PB2 KILLED failedChecks=table,soft-mask-every-pixel,monotonic,poppler-bar-shows,gs-bar-shows,smaller-alpha-wins child="§PICB-PB2 verdict=FAIL judged=9 failed=6"
+§PICB-MUTANT name=luma-red-only kills=PB2 KILLED failedChecks=table child="§PICB-PB2 verdict=FAIL judged=9 failed=1"
+§PICB-MUTANT name=alpha-ignores-existing kills=PB2 KILLED failedChecks=smaller-alpha-wins child="§PICB-PB2 verdict=FAIL judged=9 failed=1"
+§PICB-MUTANT name=insert-y-flipped kills=PB1 KILLED failedChecks=png-poppler,png-gs,jpeg,blank-page,scaledpage,flippedpage child="§PICB-PB1 verdict=FAIL judged=13 failed=6"
+§PICB-MUTANT name=end-matrix-ignored kills=PB1 KILLED failedChecks=scaledpage,flippedpage child="§PICB-PB1 verdict=FAIL judged=13 failed=2"
+§PICB-MUTANT name=insert-touches-first-stream kills=PB4 KILLED failedChecks=two-streams child="§PICB-PB4 verdict=FAIL judged=4 failed=1"
+§PICB-MUTANT name=doorimg-lock-removed kills=PB3 KILLED failedChecks=listed-adjustable,moves,resizes,deletes child="§PICB-PB3 verdict=FAIL judged=5 failed=4"
+§PICB-MUTANT name=mask-lock-for-all-lifted kills=PB3 KILLED failedChecks=foreign-still-locked child="§PICB-PB3 verdict=FAIL judged=5 failed=1"
+§PICB-MUTANT name=balanced-check-missed kills=PB5 KILLED failedChecks=unbalanced-q,clip-at-end child="§PICB-PB5 verdict=FAIL judged=14 failed=2"
+§PICB-MUTANT name=keep-uploads kills=PB8 KILLED failedChecks=nothing-uploaded child="§PICB-PB8 verdict=FAIL judged=7 failed=1"
+§PICB-MUTANT name=forget-keeps-key kills=PB8 KILLED failedChecks=forget child="§PICB-PB8 verdict=FAIL judged=7 failed=1"
+§PICB-MUTANT name=use-saved-other-threshold kills=PB8 KILLED failedChecks=use-same-picture child="§PICB-PB8 verdict=FAIL judged=7 failed=1"
+§PICB-MUTANTS killed=12/12
+§PICB-VERDICT PASS judged=69 failed=0 mutants=12/12
