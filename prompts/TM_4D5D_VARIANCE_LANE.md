@@ -26,6 +26,7 @@ missing 4D, then deepen to manufacturing-grade cost — each layer a peer linked
    documented deterministic generator, carrying a 'generated' marker, byte-identical across runs.
 
 ## §STATE
+- S12 ✅ BUILT 2026-12-02 — productivity line: Walk generated / flagged / you edited on the ledger line (see §S12).
 - S11 ✅ BUILT 2026-12-02 — sealed Variation Order (see §S11).
 - S10 ✅ BUILT + LIVE 2026-12-02 — the CHANGE LEDGER: session-total edits · cost · labour-days · gate RED/ORANGE on the Modeller history bar, click → S9 panel on all edited parts (see §S10).
 - S7 ⬜ SPEC'D 2026-09-13, NOT BUILT — "when + what it costs on the thing itself": the persisted 4D window
@@ -1008,7 +1009,7 @@ red1: *"Another session is doing team relay security, relegate related there whi
 1. Should the seal also be written to the ERP side as a first-class field (an `AD_Column` on `C_Order`) so ERP-side reports can show it? Needs a dictionary change; not done here.
 2. A real signing key (the user's own, per `team_keys.js`) would turn tamper-evident into authenticated. Out of scope until red1 chooses whose key.
 
-## §S12 — PRODUCTIVITY LINE: what the Walk generated, what it flagged, what YOU edited — on the ledger line   ⬜ SPEC'D 2026-12-02, NOT BUILT
+## §S12 — PRODUCTIVITY LINE: what the Walk generated, what it flagged, what YOU edited — on the ledger line   ✅ BUILT + WITNESSED 2026-12-02 (bim-ootb #3619)
 ```
 # ⚠ DO NOT REMOVE — scope + log mandate
 SCOPE: MODELLER_MASTER §STRATEGY's "productivity number (generated vs edits needed)" gets a surface. The §S10 ledger line already says how much YOU edited; it now also says how much a Walk
@@ -1032,6 +1033,7 @@ with ZERO edits needed — shows nothing at all under §S10 rule 1.
 5. **Shown when G > 0 or E > 0.** With G > 0 and E = 0 it reads `… · you edited 0`; the §S10 cost / labour / gate figures appear only when E > 0 (unchanged).
 6. **One owner:** `ChangeLedger.productivity(rows, walks, editedFids)` (pure, `viewer/change_ledger.js`); `proj_order_ui.js` reads the rows / walks and shows it. `disc_walker.js` and the gate are UNCHANGED.
 7. Log: `§S12-PRODUCTIVITY generated=<G> fixtures=<F> runs=<R> flagged=<K|-> edited=<E> onGenerated=<k>`.
+8. **(added after W-S12-LIVE W2 went RED, 2026-12-02)** An edited part with NO building record (a Walk's fixtures, a library insert) is COUNTED and labelled `cost — (no building record to price these parts)`; it never hides the line. Before this, §S10 hid the whole line (`compose` prices guid-keyed parts only and returned null). A mixed set says `N of M parts priced`.
 
 ### §S12-WITNESS (each NAMES what it proves or disproves; RED first — on today's main no productivity figure exists)
 - **W-S12-PURE** (node): from a scripted op-row list with `_dw` rows (fixtures, runs, fittings, an undone row, rows without `_dw`): generated/fixtures/runs equal an independent recount; an undone row is excluded; non-`_dw` rows are never counted; `flagged` is null when `walks` is empty and the sum when not; `onGenerated` counts only edited ids that are `_dw` rows.
@@ -1039,6 +1041,14 @@ with ZERO edits needed — shows nothing at all under §S10 rule 1.
 - **W-S12-LIVE** (Modeller, real UI, Duplex): click `Walk ALL Services`; the line shows `Walk generated G` with **G equal to the witness's own census** (`__dwWalks` placed + `__dwChains` segs + fittings — a source independent of the op-log) and K equal to the census's clash count; E = 0 reads `you edited 0`; move one generated fixture (`__commitMove`) -> `you edited 1 (1 of the generated)`; Ctrl+Z -> back to 0; undo the Walk (one Ctrl+Z, S-L4) -> the line goes.
   *Disproves: a figure from one source only; a Walk that shows nothing; an edit that is not attributed.* INCONCLUSIVE if the Walk placed nothing.
 - Neighbours re-run unchanged: W-S10-PURE, W-S10-LEDGER, W-MEP-OPENPATH (its `§PRODUCTIVITY` line must still print the same G and K).
+
+### §S12-RESULT — MEASURED 2026-12-02 (bim-ootb #3619; logs scratchpad `s12_live3.log`, `openpath_duplex.log`)
+- **W-S12-PURE** 7/7, RED first (`productivity` absent). Mutants killed: "ignores undone" (P1/P2/P5/P6), "flagged 0 when unknown" (P4), "any edit counted as generated" (P5/P6).
+- **W-S12-LIVE** (Duplex, real `Walk ALL Services` button): W0 quiet · W1 `Walk generated 177 (177 fixtures · 0 runs and fittings) · flagged 29 for review · you edited 0` equals the witness's own census (placed 177 + runs 0 + fittings 0; clashes 29), read after the census held still for 5 s · W2 moving a generated fixture -> `you edited 1 (1 of the generated) · cost — (no building record to price these parts) · gate RED 0 · ORANGE 0` · W3 Ctrl+Z -> `you edited 0`, generated unchanged · W4 a second Ctrl+Z undoes the whole Walk and the line goes. All PASS.
+- **The bug it found:** the first W2 run was RED (`text=null`): moving a generated fixture hid the line. Fixed = rule 8.
+- **177 versus 211 is by design.** A real user Walk gives 177 fixtures / 0 runs (§WALK-MAINS: no pattern routing on ACMV, FP, PLB). `witness_mep_openpath.js` sets `__dwKeepPatternStubs` to test the pattern ENGINE and prints `generated=211 (fixtures 177 + runs 31 + fittings 3) … flaggedForReview=29`; its fixtures and flags equal the user path's. The ledger shows the user's figure.
+- **Neighbours:** S8 pure 9/0, S9 pure 8/0, S10 pure 6/6, S11 pure 9/9, S10 live K0-K6 PASS, `gen_manifest --check` clean, `witness_mep_openpath.js Duplex` exit 0.
+- **Not measured:** the line after a reload (flagged reads a dash, by rule 2; the live witness does not reload); Terminal-scale cost of the `_dw` LIKE scan.
 
 ### §S12-QUESTIONS (honest gaps)
 1. Should "flagged" also show after a reload? It needs the clash flags persisted with the op (`_dw.clash`): a `disc_walker.js` change, out of this lane's remit; until then it reads `—`.
