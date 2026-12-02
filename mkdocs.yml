@@ -134,6 +134,7 @@ nav:
       - "Moving from Odoo — how it works, what is proven": OdooMigration.md
       - "NinjaExcel Report — User Manual": NinjaExcelReport_UserManual.md
       - "The PDF page: change, check, organise, into the books": PdfPageGuide.md
+      - "The /xls page: change a number in your own spreadsheet": XlsPageGuide.md
       - "HR / Tenancy / Operate Module": HRBIMAssetGuide.md
       - "Civil Works — Step by Step": CivilWorksGuide.md
       - "Teams Overlay — Collaboration & Optics": TeamsOverlayGuide.md

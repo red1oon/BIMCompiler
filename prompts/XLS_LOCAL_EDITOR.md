@@ -284,6 +284,22 @@ Open: ~43 ms and ~7.5 MB heap per MB of sheet; one edit (inflate, patch, deflate
 
 **`erp/tests/witness_sheet_checkpoint.js`:** `§SHCP-K1 PASS judged=7`, `K2 PASS judged=4`, `K3 PASS judged=1`, `K4 PASS judged=1`, `§SHCP-VERDICT PASS cases=4 failed=0 inconclusive=0`, `§SHCP-MUTANTS killed=3/3 survived=[] crashed=[]`. **Regression:** `§XLP-VERDICT PASS cases=14 failed=0 inconclusive=0` and `§XLP-MUTANTS killed=11/11` (Phase 0 witness, now with LibreOffice from `lo_setup.sh`, engine extended by recache / setHiddenSheet / cleanCopy / partsDiff / adds); `§SHIST-VERDICT PASS judged=20 failed=0`; `§HPAGE-VERDICT PASS judged=91 failed=0`; `gen_manifest.js --check` verdict=PASS and `tests/audit_sw_precache.js` 0 missing (after `node scripts/bump.js erp/sheet_history.js --write`: erp/sw.js v1180, history.html and taskpane.html `?v=`).
 
+## X7. The /xls guide (2026-12-02; bim-compiler `docs/XlsPageGuide.md`, bim-ootb PR for the Guide link)
+
+**Issue exposed:** the page had no user guide and no Guide link ("the XLS, where will be its guide?"). A guide that claims something the page does not do is worse than none, so every claim in it is tied to the page's own text or to a witness line.
+
+**Covers (sections of the guide):** what it is and what is needed; 1 open a workbook and the refusal sentences (copied from `XP.REFUSALS` in `xls/xlsx_patch.js` and the panel text in `xls/app.js refusal()`); 2 editing (keys from `app.js` keydown handlers; what typing becomes from `typed()`); 3 the two result lines ("Changed ..." from `doApply`, "Changed in your file ..." from `renderNotice`), the formula subset (R5, `calc.js`) and what is stale (R6/R7, §X6.5 `§XLSF-*` numbers); 4 history (R8-R13, panel wording from `renderPanel/renderDetail`, size from `§XLPC-HISTORY`); 5 download and the programs (checked: LibreOffice Calc 24.2, openpyxl, zip tools; NOT checked: Excel, WPS); 6 offline and nothing uploaded (`§XLS-REQUESTS count=12 ... nonGetOrOtherOrigin=0`, `§XLSOFF-VERDICT PASS`); 7 limits (§X6.4).
+
+**How each claim was checked (the guide's own words are quotes of what the page printed):** the page was served from the bim-ootb tree and driven in headless Chromium (puppeteer, `env -u DBUS_SESSION_BUS_ADDRESS`) with a MADE four-line quotation workbook (no owner file): the messages in the guide are the DOM text read back (`#status`, `#changed`, `#hist-head`, `#hist-size`, `#hist-detail`, `#fx-stale`, `#refusal`); the `§XLS-EDIT` / `§XLS-CHANGED` lines of that run say `recalculated=4 stale=2` and 5 cells in sheet1.xml; a typed `=VLOOKUP(...)` showed value `(empty)` and the stale line; undo returned "No changes yet". Screenshots (`docs/img/xls_guide/`: start, opened, edit, history) were taken once from that run; they illustrate, they are not evidence. No number was invented: corpus and budget numbers are copied from §X4.3 and §X6.5; the 1.4 ratio and 192 MB bound from §X6.5 / R1.
+
+**Words rules kept:** facts not verdicts; the history is "a convenience, not proof", the time "your computer's clock"; no signing term; no novelty claim; Excel/WPS stated as not run.
+
+**Link:** `/xls` bar gets a "Guide" anchor at the right end (bim-ootb PR #3620 `feat/xls-guide-link`): a plain anchor, no request by the page, `witness_xls_page.js` PASS (13 cases) and `witness_xls_offline.js` PASS after the change.
+
+**Published:** https://red1oon.github.io/BIMCompiler/XlsPageGuide/ (nav entry beside the PDF page guide in `mkdocs.yml`; deploy by `scripts/safe_gh_deploy.sh`; verification lines are in the PR that adds this section).
+
+**Not covered by the guide:** a phone, Firefox/Safari, Excel/WPS, the PDF-to-ERP drop, the ERP link (not built), the SQL tools.
+
 ## ▶ RESUME HERE - 'resume xls' / 'resume sql' / 'resume doctor' (rewritten 2026-12-02 late, updated again for the owner's priority = the SysAdmin SQL op-log inspector; read this, then §X0, §X4, §X5, §X6)
 **Paste to start a new session (any of these phrases works; memory file `reference_resume_xls_sql.md` points here):** *"resume xls — read the RESUME block at the end of prompts/XLS_LOCAL_EDITOR.md from origin/master, then check the two Phase 0 reports (SQL_LOCAL_EDITOR.md and SQL_DOCTOR.md) and tell me where they stand before building anything."*
 **1. What exists (all merged to bim-ootb main + deployed; every witness re-run by the coordinator):**
