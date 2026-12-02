@@ -26,7 +26,8 @@ missing 4D, then deepen to manufacturing-grade cost — each layer a peer linked
    documented deterministic generator, carrying a 'generated' marker, byte-identical across runs.
 
 ## §STATE
-- S10 🟡 BUILT + WITNESSED LOCALLY 2026-12-02, not merged — the CHANGE LEDGER: session-total edits · cost · labour-days · gate RED/ORANGE on the Modeller history bar, click → S9 panel on all edited parts (see §S10).
+- S11 ✅ BUILT 2026-12-02 — sealed Variation Order (see §S11).
+- S10 ✅ BUILT + LIVE 2026-12-02 — the CHANGE LEDGER: session-total edits · cost · labour-days · gate RED/ORANGE on the Modeller history bar, click → S9 panel on all edited parts (see §S10).
 - S7 ⬜ SPEC'D 2026-09-13, NOT BUILT — "when + what it costs on the thing itself": the persisted 4D window
   (`tasks`⋈`task_elements`, read via `schedule_read_4d.js`) beside S2's cost block in `#info-panel`, plus one
   extra line on the existing `hover_name.js` label and a data-gated pill toggle. Grain decided up front (date =
@@ -877,7 +878,7 @@ Amounts: the selection's parts price via `pricedRowsFor` — the SAME `(disc,cls
 ### §S9-RESULT — LIVE 2026-09-30 (log `/tmp/claude-1000/gs/s9_LIVE2.log`)
 Duplex, two above-grade walls (#18, #16, `IfcWallStandardCase`), real clicks, three real pages (Modeller, Viewer, ERP): P1 button, owners NOT loaded before the click · P2 not generated (parts price at $765) · P3 Generate → project #990001 `Value=Ifc2x3_Duplex_Federated`, plannedAmt **765 == independent 765** · P4 the Viewer's own › ERP fold of the same guids: plannedAmt **765**, `lines=+0` (it found the Modeller's order), `#find-erp-open` → record 990001, same building key · P5 clicked link == `https://red1oon.github.io/bim-ootb/erp/idempiere.html?client=garden&window=130&record=990001`; the ERP page (auto-login) logged `§BIM_OVERLAY rows=460` and `§IDEMPIERE-DEEPLINK record=990001 landed` · P6 wall #18 stretched (fy ×1.25): variant, A and B offered, parts cost **508 → 635** == independent · P7 A: `projectRows 1->1`, plannedAmt 765 → **635** == independent post-edit, `scopeNote=more` said · P8 Ctrl+Z: parts cost back to **508** · P9 completed sub-PO (fixture) → committed from records, **A disabled: "committed to a vendor (purchase order #991001 is CO) - issue a Variation Order instead"**, B enabled · P10 B: `VO-…-001` GrandTotal **81.90 == 48 × 1.3 × 1.3125**, the Viewer reads the same order from OPFS (`vos=1`, committed). Defects the witness caught IN THE BUILD: (1) the Find/Navigate bundle is lazy (`APP.loadNavigate()` before `applyFindScope`); (2) the building-label mismatch above; (3) A re-issues from the SELECTION, so the panel now says when the order holds more than the selected parts (`scopeNote`).
 
-## §S10 — CHANGE LEDGER: the running total of a Modeller session's edits, on the history bar   🟡 BUILT + WITNESSED LOCALLY 2026-12-02 (bim-ootb branch feat/s10-change-ledger @790931ab, NOT pushed / merged / live)
+## §S10 — CHANGE LEDGER: the running total of a Modeller session's edits, on the history bar   ✅ BUILT + LIVE 2026-12-02 (bim-ootb #3605 + #3606; sw v336; live witness K0-K5 PASS on the deployed page)
 ```
 # ⚠ DO NOT REMOVE — scope + log mandate
 SCOPE: one line, visible whenever the Modeller holds an edit: how many parts the session changed, what that changes in material cost and
@@ -932,18 +933,19 @@ thesis (MODELLER_MASTER §STRATEGY) has no number on screen; S8 gives one elemen
 - **Placement:** `#s10-ledger` left:252px bottom:92px, one line (nowrap, ellipsis). First try at bottom:84px overlapped the `#hist-dots` chips — K5 caught it. K5 judges the chips (children), since `#hist-dots` is a full-width pointer-events:none strip.
 - **Not measured:** Terminal-scale refresh time (§S10-QUESTIONS 2 still open); the live site; a user `.ifc` opened straight from disk (no opened DB: the line shows "cost —" and the gate, by design, untested).
 - **Neighbours:** W-S8-PURE 9/0, W-S9-PURE 8/0, W-S8-EDIT-DELTA live 10/0, `gen_manifest --check` + sw audit clean.
+- **RESOLVED 2026-12-02 (bim-ootb #3615):** the stale `W-S9-MODELLER-PROJECT` oracle below now follows the exact class basis and compares the VO at the cent: live 10 PASS / 0 FAIL / 0 INCONCLUSIVE. Original note:
 - **PRE-EXISTING, found not caused:** `W-S9-MODELLER-PROJECT` live is **7 PASS / 3 FAIL on clean origin/main** (P3 GENERATE, P7 OPTION-A, P10 OPTION-B): its oracle still rounds the plan to whole units (independent=1004) while the order now carries the exact class amount (plannedAmt=1004.112, restated 2026-11-02, CAPEX_DASHBOARD §12.4). The witness is stale, the product is not known to be wrong. Also one flaky open (`§OPEN-SETTLE candidates=0 waitedMs=6077`) made one run INCONCLUSIVE; the re-run was identical to the control. Not touched — red1 decides.
 
 ### §S10-QUESTIONS (honest gaps — built around, not guessed)
 1. Should the egress / structural Sanity engines run per edit? Today export-time only and the per-edit cost is unmeasured. Default: no; the ledger says "gate". Measure one run on Terminal before asking red1.
-2. Gate re-evaluation over ALL edited fids at Terminal scale: `pairsOver` has `MAX_PAIRS`-style caps in `edit_report.js`; the witness must record `ms=` on a large resident before the debounce is chosen.
+2. ✅ ANSWERED 2026-12-02 (W-S10-SCALE, Terminal 35,552 parts): gate snapshot 140-189 ms; first ledger refresh 775-829 ms (one-time lazy owner load), warm 219-334 ms for 10 edits and for undo; all within the 1,000 ms budget chosen in the witness (`S10_BUDGET_MS`, red1 may move it). The 80 ms post-commit debounce stays. Undo follows the right op: a wall whose stretch changes no area (22.120 -> 22.120 m2) drops cost by 0, verified, not assumed.
 
 ### §S10-NEXT — W2 slice 1 (spec'd AFTER S10 is measured, not before)
 `§WEDGE-STRATEGY` W2 (a certified progress claim carrying its provenance) is the buyer-visible half of the same loop. Verified 2026-12-02: `viewer/proj_claim.js` `progressClaim` (F6: phase-granularity,
 idempotent, invoice + `postingPreview`) EXISTS; what is absent is the certify step and the provenance seal (BIM guids/QTO, rate-pack id, op-log tip) — no `W-CLAIM-CERT`, `W-EAC` or `W-COCKPIT-LOOP` witness file exists in bim-ootb.
 **Read 2026-12-02:** `issueVO` (a VO is a `C_Order`, Description-keyed), the oplog's demo edge signer, and `progressClaim`. Certify is ERP-side by S9 Q2, so slice 1 is the provenance SEAL — spec'd as **§S11**; sealing progress claims and W-EAC stay open.
 
-## §S11 — SEALED VARIATION ORDER: a VO issued from the Modeller carries a seal over what it was issued from, and the panel re-checks it   ⬜ SPEC'D 2026-12-02, NOT BUILT
+## §S11 — SEALED VARIATION ORDER: a VO issued from the Modeller carries a seal over what it was issued from, and the panel re-checks it   ✅ BUILT + WITNESSED 2026-12-02 (bim-ootb #3616; viewer/vo_seal.js)
 ```
 # ⚠ DO NOT REMOVE — scope + log mandate
 SCOPE: W2 slice 1 (§WEDGE-STRATEGY "git for your claims", the part the Modeller can own). A VO sent from the S9 panel gets a short SEAL appended to its Description — a SHA-256 over
@@ -989,6 +991,12 @@ NOT an authenticated signature. The word is **sealed**, never "certified" or "si
   8. LENGTH: Description <= 255 with n = 5000 ops.
 - **W-S11-LIVE** (Modeller, real UI; extends W-S10-LEDGER as K6): after the VO is sent the panel line says `sealed — matches …`; Ctrl+Z -> the line says the edits changed; Ctrl+Shift+Z -> matches again; a fresh page (session cleared, the same persisted ERP store) -> `cannot be checked in this session`.
 - Neighbours re-run unchanged: W-S9-PURE, W-S9-MODELLER-PROJECT, W-S10-PURE, W-S10-LEDGER, W-VO-FOLD.
+
+### §S11-RESULT — MEASURED 2026-12-02 (bim-ootb #3616; logs scratchpad `s11_live1.log`)
+- **W-S11-PURE** 9/9 on the real `vo_fold` + `ad_seed.db`; RED first (module absent). Mutant A "seal ignores the amount" FAILS case 3 (`amount+0.01=match`); mutant B "verify ignores the op count" FAILS cases 4 and 9. The suffix is `BIM VO: … | SEAL v1 <16hex> tip=<8hex> n=<n>`: 82 characters in the test, constant for n=5000.
+- **Live K6** (inside W-S10-LEDGER): after the VO is sent the panel reads "sealed — matches the edits and amount it was sent with"; Ctrl+Z -> "the edits behind this VO have changed since it was sent"; Ctrl+Shift+Z -> matches again; `§S11-SEAL issued doc=VO-Ifc2x3_Duplex_Federated-001 seal=339c80d4e58f4bec tip=4739dcb0 n=1` logged.
+- **Not covered live:** `cannot-check` (a fresh session with the same persisted ERP store): pure case 5 only. **Ops added AFTER the tip do not break the seal** (only ops up to the tip are part of what the VO was made from; pure case 4).
+- **Unchanged:** `vo_fold.js`, `proj_fold.js`, the ERP. `proj_order_state.readState().vos` gained `desc`. S9 live 10/0 with the seal in place.
 
 ### §S11-QUESTIONS (honest gaps)
 1. Should the seal also be written to the ERP side as a first-class field (an `AD_Column` on `C_Order`) so ERP-side reports can show it? Needs a dictionary change; not done here.
