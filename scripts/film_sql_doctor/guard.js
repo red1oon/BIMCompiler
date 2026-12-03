@@ -8,6 +8,8 @@ const R = (f) => { try { return fs.readFileSync(path.join(OUT, f), 'utf8'); } ca
 const OOTB = path.join(os.homedir(), '.cache', 'film_sql_doctor', 'ootb'), PA = JSON.parse(fs.readFileSync(path.join(__dirname, 'priorart.json'), 'utf8'));
 let fails = 0, oks = 0; const ok = (key, rule, cond, info) => { if (cond) oks++; else fails++; console.log('§FILM_GUARD ' + (cond ? 'OK  ' : 'FAIL') + ' ' + key + ' ' + rule + (cond ? '' : ' got=' + JSON.stringify(info).slice(0, 300))); };
 const PFL = R('page_facts.log'), A = g(PFL, /§PAGEFACTS A (.*)/) || '', B = g(PFL, /§PAGEFACTS B (.*)/) || '', C = g(PFL, /§PAGEFACTS C (.*)/) || '', SRC = R('cmd_source.log'), VER = R('cmd_w_verb.log'), STO = R('cmd_w_story.log'), EDI = R('cmd_story_edited.log');
+let SHOOT = null; try { SHOOT = JSON.parse(R('stills/plan.json')); } catch (e) { /* S fails for dom targets */ }
+const shotHas = (nm) => !!SHOOT && Object.keys(SHOOT.shots).some((k) => { const s = SHOOT.shots[k]; return s.verdict === 'PASS' && (s.boxed || []).indexOf(nm) >= 0 && s.rects && s.rects[nm]; });
 let PLAN = null; try { PLAN = JSON.parse(R('cards/plan.json')); } catch (e) { /* K and S fail */ }
 let PJ = {}; try { PJ = JSON.parse(R('page_facts.json')); } catch (e) { /* R:fix fails */ }   // the page run's own raw output (page_facts.js writes it next to the log)
 const runL = g(B, /(§DOCTOR-RUN [^"]*)/) || '', rn = (k) => g(runL, new RegExp(k + '=(\\d+)'));
@@ -38,8 +40,8 @@ N.EN.forEach((b) => {
   // S: every says has a target; every target has kind + rect; card targets are measured in plan.json
   (b.says || []).forEach(([key]) => ok('S:' + b.id + '/' + key, 'a highlighted target for the spoken fact', (b.targets || []).some((x) => x.key === key), {}));
   (b.targets || []).forEach((x) => { targetsN++; const names = x.target.split('+'); const okRect = !!x.rect && ['dom', 'card', 'overlay', 'terminal', 'editor'].indexOf(x.kind) >= 0;
-    const measured = x.kind !== 'card' || (PLAN && names.every((nm) => Object.keys(PLAN.targets).some((k) => k === nm || k.indexOf(nm + ':') === 0)));
-    ok('S:' + b.id + '/' + x.target, 'target "' + x.target + '" (' + x.kind + ') has a rectangle source' + (x.kind === 'card' ? ' and is MEASURED in out/cards/plan.json' : ''), okRect && measured, { okRect, measured }); });
+    const measured = x.kind === 'dom' ? names.every(shotHas) : x.kind === 'overlay' ? !!(SHOOT && SHOOT.inset && names.every((nm) => SHOOT.inset.target === nm)) : x.kind !== 'card' || (PLAN && names.every((nm) => Object.keys(PLAN.targets).some((k) => k === nm || k.indexOf(nm + ':') === 0)));
+    ok('S:' + b.id + '/' + x.target, 'target "' + x.target + '" (' + x.kind + ') has a rectangle source' + (x.kind === 'card' ? ' and is MEASURED in out/cards/plan.json' : x.kind === 'dom' ? ' and is MEASURED + BOXED in a PASS shot of out/stills/plan.json (shoot_erp.js)' : x.kind === 'overlay' ? ' and is placed in out/stills/plan.json' : ''), okRect && measured, { okRect, measured }); });
   if (b.text && !(b.targets || []).length) ok('S:' + b.id, 'a voiced beat has at least one highlighted target', false, {});
 });
 // F: the script does not narrate what the facts could not show (the repair beat)

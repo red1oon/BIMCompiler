@@ -1,0 +1,55 @@
+§SHOOT A before state=INSTALLED button=Start
+§SHOOT FILM_LEGIBLE beat=before shot=before_row smallest_px=10.5 scale=2.286 effective_px=24 verdict=PASS
+§SHOOT FILM_LAYOUT beat=before shot=before_row top=220 bar=30 mh=660 caption=170 picture=1920x660 verdict=PASS
+§SHOOT shot=before_row role=System / System crop={"x":220,"y":349,"w":840,"h":289} boxed=plugins_row_chip rect_ok=true coral_on_border=1/1 verdict=PASS
+§SHOOT A after-click state=ACTIVE button=Stop
+§SHOOT FILM_LEGIBLE beat=after shot=after_start smallest_px=10.5 scale=2.286 effective_px=24 verdict=PASS
+§SHOOT FILM_LAYOUT beat=after shot=after_start top=220 bar=30 mh=660 caption=170 picture=1920x660 verdict=PASS
+§SHOOT shot=after_start role=System / System crop={"x":220,"y":349,"w":840,"h":289} boxed=plugins_row_chip_after rect_ok=true coral_on_border=1/1 verdict=PASS
+§SHOOT A menu folders=[218,155] order=seqcheck-then-doctor doctor={"x":0,"y":556,"w":290.015625,"h":26} seqcheck={"x":0,"y":400,"w":290.015625,"h":26}
+§SHOOT FILM_LEGIBLE beat=after shot=after_leaf smallest_px=12 scale=2.286 effective_px=27.4 verdict=PASS
+§SHOOT FILM_LAYOUT beat=after shot=after_leaf top=220 bar=30 mh=660 caption=170 picture=1920x660 verdict=PASS
+§SHOOT shot=after_leaf role=System / System crop={"x":0,"y":347,"w":840,"h":289} boxed=leaf_doctor+leaf_seqcheck rect_ok=true coral_on_border=2/2 verdict=PASS
+§SHOOT B role header=GardenWorld · GardenWorld Admin · HQ
+§SHOOT FILM_LEGIBLE beat=after shot=after_role smallest_px=11 scale=2.286 effective_px=25.1 verdict=PASS
+§SHOOT FILM_LAYOUT beat=after shot=after_role top=220 bar=30 mh=660 caption=170 picture=1920x660 verdict=PASS
+§SHOOT shot=after_role role=GardenWorld Admin crop={"x":440,"y":0,"w":840,"h":289} boxed=login_gardenworld rect_ok=true coral_on_border=1/1 verdict=PASS
+§SHOOT B run §DOCTOR-RUN ran=13 skipped=2 findings=56 inconclusive=2 ms=2152 asOf=none ops=0
+§SHOOT B summary=SQL Doctor: 13 checks ran (2 inconclusive), 2 skipped, 56 findings. Nothing was changed.
+§SHOOT FILM_LEGIBLE beat=run shot=run_dialog smallest_px=11 scale=2 effective_px=22 verdict=PASS
+§SHOOT FILM_LAYOUT beat=run shot=run_dialog top=220 bar=30 mh=660 caption=170 picture=1920x660 verdict=PASS
+§SHOOT shot=run_dialog role=GardenWorld Admin crop={"x":171,"y":89,"w":960,"h":330} boxed= rect_ok=true coral_on_border=0/0 verdict=PASS
+§SHOOT FILM_LEGIBLE beat=run shot=run_result smallest_px=11 scale=2.286 effective_px=25.1 verdict=PASS
+§SHOOT FILM_LAYOUT beat=run shot=run_result top=220 bar=30 mh=660 caption=170 picture=1920x660 verdict=PASS
+§SHOOT shot=run_result role=GardenWorld Admin crop={"x":231,"y":74,"w":840,"h":289} boxed=result_summary_ran+result_summary_findings rect_ok=true coral_on_border=2/2 verdict=PASS
+§SHOOT B finding=[DOC-TOTALS] TotalLines null but its c_orderline lines sum to 41.88 (c_order 1500003)
+§SHOOT FILM_LEGIBLE beat=finding shot=finding_row smallest_px=11 scale=2.286 effective_px=25.1 verdict=PASS
+§SHOOT FILM_LAYOUT beat=finding shot=finding_row top=220 bar=30 mh=660 caption=170 picture=1920x660 verdict=PASS
+§SHOOT shot=finding_row role=GardenWorld Admin crop={"x":231,"y":128,"w":840,"h":289} boxed=finding_row rect_ok=true coral_on_border=1/1 verdict=PASS
+§SHOOT B inconclusive rows=2 y=439,463 skipped rows=2
+§SHOOT FILM_LEGIBLE beat=honest shot=honest smallest_px=12 scale=2.286 effective_px=27.4 verdict=PASS
+§SHOOT FILM_LAYOUT beat=honest shot=honest top=220 bar=30 mh=660 caption=170 picture=1920x660 verdict=PASS
+§SHOOT shot=honest role=GardenWorld Admin crop={"x":231,"y":411,"w":840,"h":289} boxed=inconclusive_rows+inconclusive_note rect_ok=true coral_on_border=4/4 verdict=PASS
+§SHOOT FILM_LEGIBLE beat=fix shot=fix_row smallest_px=11 scale=2.286 effective_px=25.1 verdict=PASS
+§SHOOT FILM_LAYOUT beat=fix shot=fix_row top=220 bar=30 mh=660 caption=170 picture=1920x660 verdict=PASS
+§SHOOT shot=fix_row role=GardenWorld Admin crop={"x":231,"y":201,"w":840,"h":289} boxed=repair_row+repair_row_tail rect_ok=true coral_on_border=2/2 verdict=PASS
+§SHOOT B zoom=§ZOOM window=143 C_Order.C_Order_ID=1500003 rows=1 landed=true from=proc-log
+§SHOOT B record doc_no_row={"x":276,"y":164,"w":750,"h":32} status=Sales Order › Order  ·  Record 1 of 1
+§SHOOT FILM_LEGIBLE beat=finding shot=finding_open smallest_px=12 scale=2.286 effective_px=27.4 verdict=PASS
+§SHOOT FILM_LAYOUT beat=finding shot=finding_open top=220 bar=30 mh=660 caption=170 picture=1920x660 verdict=PASS
+§SHOOT shot=finding_open role=GardenWorld Admin crop={"x":231,"y":36,"w":840,"h":289} boxed=record_open rect_ok=true coral_on_border=1/1 verdict=PASS
+§SHOOT B record total_field={"x":276,"y":598,"w":750,"h":32}
+§SHOOT FILM_LEGIBLE beat=finding shot=finding_record smallest_px=12 scale=2.286 effective_px=27.4 verdict=PASS
+§SHOOT FILM_LAYOUT beat=finding shot=finding_record top=220 bar=30 mh=660 caption=170 picture=1920x660 verdict=PASS
+§SHOOT shot=finding_record role=GardenWorld Admin crop={"x":231,"y":470,"w":840,"h":289} boxed=record_total rect_ok=true coral_on_border=1/1 verdict=PASS
+§SHOOT B lines figure finding_says=41.88 page_db_lines=7 page_db_sum=41.88 verdict=PASS
+§SHOOT FILM_LEGIBLE beat=event shot=event_before smallest_px=11 scale=2.286 effective_px=25.1 verdict=PASS
+§SHOOT FILM_LAYOUT beat=event shot=event_before top=220 bar=30 mh=660 caption=170 picture=1920x660 verdict=PASS
+§SHOOT shot=event_before role=GardenWorld Admin crop={"x":231,"y":78,"w":840,"h":289} boxed=summary_before rect_ok=true coral_on_border=1/1 verdict=PASS
+§SHOOT C before=SQL Doctor: 1 checks ran (0 inconclusive), 0 skipped, 1 findings. Nothing was changed. | planted=SQL Doctor: 1 checks ran (0 inconclusive), 0 skipped, 2 findings. Nothing was changed. | order=100
+§SHOOT FILM_LEGIBLE beat=event shot=event_planted smallest_px=11 scale=2.286 effective_px=25.1 verdict=PASS
+§SHOOT FILM_LAYOUT beat=event shot=event_planted top=220 bar=30 mh=660 caption=170 picture=1920x660 verdict=PASS
+§SHOOT shot=event_planted role=GardenWorld Admin crop={"x":231,"y":106,"w":840,"h":289} boxed=summary_planted+planted_row rect_ok=true coral_on_border=2/2 verdict=PASS
+§SHOOT C event before=1 planted=2 facts_before=1 facts_planted=2 verdict=PASS
+§SHOOT X facts summary=SQL Doctor: 13 checks ran (2 inconclusive), 2 skipped, 56 findings. Nothing was changed.
+§SHOOT DONE shots=13 pass=13 bad=0 page_errors=0 VERDICT PASS -> out/stills/plan.json
