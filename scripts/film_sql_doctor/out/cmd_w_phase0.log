@@ -1,0 +1,126 @@
+$ node sql/doctor/tests/witness_doctor.js
+§DOC-BUILD history groups=24 steps=24 failedSteps=0 tablesDigested=33 ms=6345
+  §DOC-CHECK case=R key=every-step OK rule="rewound state == captured digest at every n"
+  §DOC-CHECK case=R key=limits-named OK rule="every cell the rewind could not restore is a named before-image gap: only the kernel-stamped updated/updatedby columns (+ the seed-row delete)"
+§DOC-REWIND steps=25 unrestorableCells=44 seedRowDeletes=1 businessColumnsLost=0
+  §DOC-CHECK case=R key=forward OK rule="forward replay == tip digest (full columns)"
+  §DOC-CHECK case=R key=source-bytes OK rule="sha256 of the bytes handed in is unchanged"
+  §DOC-CHECK case=R key=kernel-untouched OK rule="the live kernel digest is unchanged (same tables, same hashes)"
+  §DOC-CHECK case=R key=journal-delete-restored OK rule="the order line the log created and deleted is back with its recorded values"
+  §DOC-CHECK case=R key=seed-delete-named OK rule="the seed row stays gone and is named {table, id, no before-image}"
+§DOC-R PASS judged=7 failed=0 threw=0
+  §DOC-CHECK case=I key=every-record OK rule="journal story == SQL walk for 202 records"
+§DOC-INSPECT records=202 recordsWithDelete=6 groups=24 kernelOpsRows=278
+  §DOC-CHECK case=I key=delete-visible OK rule="the books hold CRUD_DELETE ops and each shows in its record's story"
+  §DOC-CHECK case=I key=formats OK rule="two op-log formats, one story (before/after included) for 202 records"
+  §DOC-CHECK case=I key=planted-story OK rule="tamper group shows grandtotal 185.25 -> 285.25, before recorded, actor doctor:books"
+  §DOC-CHECK case=I key=chain-clean OK rule="the clean log verifies (hash chain + every payload digest)"
+  §DOC-CHECK case=I key=chain-edit OK rule="an edited recorded amount in group 13 is caught at line 13"
+  §DOC-CHECK case=I key=chain-remove OK rule="a removed group 6 is caught at line 6"
+  §DOC-CHECK case=I key=chain-reorder OK rule="two swapped groups (8,9) are caught at line 8"
+§DOC-I PASS judged=8 failed=0 threw=0
+§DOC-BISECT case=amount verdict=FOUND firstBad=13 linearScan=13 planted=13 groups=24 probes=6 ms=85 (linear would probe 24)
+  §DOC-CHECK case=B key=amount OK rule="bisect == linear scan == planted group (13); probes <= 7"
+§DOC-BISECT case=price verdict=FOUND firstBad=16 linearScan=16 planted=16 groups=24 probes=6 ms=89 (linear would probe 24)
+  §DOC-CHECK case=B key=price OK rule="bisect == linear scan == planted group (16); probes <= 7"
+§DOC-BISECT case=status verdict=FOUND firstBad=18 linearScan=18 planted=18 groups=24 probes=7 ms=60 (linear would probe 24)
+  §DOC-CHECK case=B key=status OK rule="bisect == linear scan == planted group (18); probes <= 7"
+  §DOC-CHECK case=B key=inconclusive OK rule="two bad predicates say INCONCLUSIVE and name no group"
+§DOC-B PASS judged=4 failed=0 threw=0
+§DOC-CHECK-SEED checksRan=14 skipped=["STORAGE-VS-MOVEMENTS"] findings=84 ms=2725 perCheck=["DOC-TOTALS:1/65","DOC-GRAND:0/64","LINE-ORPHAN:23/22997","FACT-BALANCE:0/98","POSTED-VS-FACT:24/60","DOC-STATUS-PROCESSED:5/115","DOC-STUCK:24/24","SEQ-DOCNO:5/57","DUP-DOCNO:0/110","PERIOD-CLOSED-UNPOSTED:0/52","DUP-TAXID:0/0","IMPORT-ERROR:0/0","PAID-VS-ALLOC:2/20","DOC-NO-LINES:0/53"]
+§DOC-BUILD plant-base steps=["s1:order:true","s1:ship:true","s1:invoice:true","s1:payment:true","p1:po:true","p1:apinvoice:true","m1:movement:true","i1:import:true","v1:void:true"] purchase={"poId":1500005,"apInvoiceId":1300111}
+§DOC-CHECK-CLEAN checksRan=15 skipped=[] verdicts=["DOC-TOTALS:FOUND(1/71)","DOC-GRAND:CLEAN(0/70)","LINE-ORPHAN:FOUND(23/23034)","FACT-BALANCE:CLEAN(0/114)","POSTED-VS-FACT:FOUND(24/71)","DOC-STATUS-PROCESSED:FOUND(5/126)","DOC-STUCK:FOUND(24/24)","SEQ-DOCNO:FOUND(4/66)","DUP-DOCNO:FOUND(1/121)","PERIOD-CLOSED-UNPOSTED:CLEAN(0/62)","DUP-TAXID:INCONCLUSIVE(0/0)","IMPORT-ERROR:INCONCLUSIVE(0/0)","STORAGE-VS-MOVEMENTS:CLEAN(0/2)","PAID-VS-ALLOC:FOUND(2/22)","DOC-NO-LINES:CLEAN(0/59)"] ms=2705
+§DOC-CHECK-CLEAN newFindings=1 explainedTrue=1 unexplained=0 ["DUP-DOCNO|m_movement|100|documentno <= two m_movement rows number 10000000; the seed sequence DocumentNo_M_Movement already stood at it (SEQ-DOCNO on the seed)"]
+  §DOC-CHECK case=C key=clean-no-new-finding OK rule="falsePositives=0: every finding on honest books that the seed did not have is re-derived true from the rows (none unexplained)"
+  §DOC-CHECK case=C key=clean-crash OK rule="no check crashed on clean books"
+  §DOC-CHECK case=C key=clean-judged OK rule="every check that ran judged something, except those the books hold no population for (named INCONCLUSIVE)"
+§DOC-CHECK-PLANTED plants=15 checksRan=15 skipped=[] ms=2700 (clean books ran in 2705 ms)
+§DOC-CHECK id=DOC-TOTALS planted=Y found=Y newFindings=1 bystanders=[] judged=73 falsePositives=0
+  §DOC-CHECK case=C key=DOC-TOTALS OK rule="planted found exactly, no bystander check accuses anything new (DOC-TOTALS)"
+§DOC-CHECK id=DOC-GRAND planted=Y found=Y newFindings=1 bystanders=[] judged=72 falsePositives=0
+  §DOC-CHECK case=C key=DOC-GRAND OK rule="planted found exactly, no bystander check accuses anything new (DOC-GRAND)"
+§DOC-CHECK id=LINE-ORPHAN planted=Y found=Y newFindings=1 bystanders=[] judged=23036 falsePositives=0
+  §DOC-CHECK case=C key=LINE-ORPHAN OK rule="planted found exactly, no bystander check accuses anything new (LINE-ORPHAN)"
+§DOC-CHECK id=FACT-BALANCE planted=Y found=Y newFindings=1 bystanders=[] judged=114 falsePositives=0
+  §DOC-CHECK case=C key=FACT-BALANCE OK rule="planted found exactly, no bystander check accuses anything new (FACT-BALANCE)"
+§DOC-CHECK id=POSTED-VS-FACT planted=Y found=Y newFindings=1 bystanders=[] judged=73 falsePositives=0
+  §DOC-CHECK case=C key=POSTED-VS-FACT OK rule="planted found exactly, no bystander check accuses anything new (POSTED-VS-FACT)"
+§DOC-CHECK id=DOC-STATUS-PROCESSED planted=Y found=Y newFindings=1 bystanders=[] judged=128 falsePositives=0
+  §DOC-CHECK case=C key=DOC-STATUS-PROCESSED OK rule="planted found exactly, no bystander check accuses anything new (DOC-STATUS-PROCESSED)"
+§DOC-CHECK id=DOC-STUCK planted=Y found=Y newFindings=1 bystanders=[] judged=25 falsePositives=0
+  §DOC-CHECK case=C key=DOC-STUCK OK rule="planted found exactly, no bystander check accuses anything new (DOC-STUCK)"
+§DOC-CHECK id=SEQ-DOCNO planted=Y found=Y newFindings=1 bystanders=[] judged=67 falsePositives=0
+  §DOC-CHECK case=C key=SEQ-DOCNO OK rule="planted found exactly, no bystander check accuses anything new (SEQ-DOCNO)"
+§DOC-CHECK id=DUP-DOCNO planted=Y found=Y newFindings=1 bystanders=[] judged=123 falsePositives=0
+  §DOC-CHECK case=C key=DUP-DOCNO OK rule="planted found exactly, no bystander check accuses anything new (DUP-DOCNO)"
+§DOC-CHECK id=PERIOD-CLOSED-UNPOSTED planted=Y found=Y newFindings=1 bystanders=[] judged=63 falsePositives=0
+  §DOC-CHECK case=C key=PERIOD-CLOSED-UNPOSTED OK rule="planted found exactly, no bystander check accuses anything new (PERIOD-CLOSED-UNPOSTED)"
+§DOC-CHECK id=DUP-TAXID planted=Y found=Y newFindings=1 bystanders=[] judged=2 falsePositives=0
+  §DOC-CHECK case=C key=DUP-TAXID OK rule="planted found exactly, no bystander check accuses anything new (DUP-TAXID)"
+§DOC-CHECK id=IMPORT-ERROR planted=Y found=Y newFindings=1 bystanders=[] judged=1 falsePositives=0
+  §DOC-CHECK case=C key=IMPORT-ERROR OK rule="planted found exactly, no bystander check accuses anything new (IMPORT-ERROR)"
+§DOC-CHECK id=STORAGE-VS-MOVEMENTS planted=Y found=Y newFindings=1 bystanders=[] judged=2 falsePositives=0
+  §DOC-CHECK case=C key=STORAGE-VS-MOVEMENTS OK rule="planted found exactly, no bystander check accuses anything new (STORAGE-VS-MOVEMENTS)"
+§DOC-CHECK id=PAID-VS-ALLOC planted=Y found=Y newFindings=1 bystanders=[] judged=23 falsePositives=0
+  §DOC-CHECK case=C key=PAID-VS-ALLOC OK rule="planted found exactly, no bystander check accuses anything new (PAID-VS-ALLOC)"
+§DOC-CHECK id=DOC-NO-LINES planted=Y found=Y newFindings=1 bystanders=[] judged=60 falsePositives=0
+  §DOC-CHECK case=C key=DOC-NO-LINES OK rule="planted found exactly, no bystander check accuses anything new (DOC-NO-LINES)"
+  §DOC-CHECK case=C key=no-stray OK rule="new findings per check == its planted count (15 checks, 15 plants)"
+§DOC-C PASS judged=19 failed=0 threw=0
+§DOC-TXN inside-states judged=87 violating=59 boundaries=5 boundaryViolations=0 examples={"DOC-TOTALS":{"tx":1,"afterOp":2,"ofOps":6,"detail":"TotalLines 185.25 but its c_orderline lines sum to 0"},"DOC-NO-LINES":{"tx":1,"afterOp":2,"ofOps":6,"detail":"Completed with no lines"},"POSTED-VS-FACT":{"tx":2,"afterOp":2,"ofOps":30,"detail":"Posted=Y but the ledger holds no rows for it"},"FACT-BALANCE":{"tx":2,"afterOp":27,"ofOps":30,"detail":"accounted Dr 154.35 <> Cr 0"}}
+  §DOC-CHECK case=T key=inside-invalid OK rule="interior states of transactions 1,2,3,4,9 violate invariants (59 of 87) while their 5 boundaries add none"
+  §DOC-CHECK case=T key=inside-named-kinds OK rule="both named kinds occur inside: posting rows not yet balanced (FACT-BALANCE) and a header whose totals/lines are not yet consistent (DOC-TOTALS or DOC-NO-LINES)"
+  §DOC-CHECK case=T key=boundary-only OK rule="goto(n) lands on boundary n; a copy flagged "inside" refuses goto()"
+  §DOC-CHECK case=T key=blame-inconclusive OK rule="a finding that never appears is INCONCLUSIVE, not a culprit"
+  §DOC-CHECK case=T key=bisect-is-transaction OK rule="the bisect answer is a transaction: it carries seq/actor/at/ws/ops-count and no op index"
+§DOC-TXN labels transactions=24 metaWs=24 (books.js names every call; shipped callers: see spec §D1) derivedBusiness=20 derivedGeneric=4 derivedBusinessShare=83% proposedMetaBytesPerTxn=80 avgJournalLineBytes=7608
+§DOC-TXN sample ["1: Create and Complete c_order 50000","2: Create and Complete m_inout 500000","3: Create and Complete c_invoice 100001","4: Create and Complete c_payment 400001 + Create and Complete c_allocationhdr 1000002","5: Create and Complete c_order 800003","6: Create and Complete c_invoice 10000010","7: Create and Complete m_movement 10000000","8: Import i_invoice (1 row) -> Create and Complete c_invoice DOC-IMP-1","9: Reverse c_allocationhdr 1000002 + Reverse c_invoice 100001 + Create and Reverse c_invoice 100002 (+1 more)","10: Create and Complete c_order 50001","11: Create and Complete m_inout 500001","12: Create and Complete c_invoice 100003"]
+§DOC-TXN card {"seq":2,"actor":"doctor:books","at":"2026-12-03T14:23:53.550Z","label":"doctor:s1:ship - Create and Complete m_inout 500000","source":"meta.ws","ops":30,"tables":["ad_sequence:0/1/0","m_inout:1/0/0","m_inoutline:1/0/0","c_acctschema:0/1/0","m_inoutlinema:1/0/0","m_storageonhand:0/1/0","m_transaction:1/0/0","m_storagereservation:0/1/0"]}
+  §DOC-CHECK case=T key=card-shape OK rule="a card names actor, recorded time, label and per-table counts that add up to its op count"
+  §DOC-CHECK case=T key=derived-order OK rule="order transaction (meta ignored) derives "Create and Complete c_order <DocumentNo>""
+  §DOC-CHECK case=T key=derived-payment OK rule="payment transaction derives a Complete/Create label on c_payment"
+  §DOC-CHECK case=T key=derived-void OK rule="void transaction derives a Reverse/Void label on c_invoice"
+  §DOC-CHECK case=T key=derived-import OK rule="import transaction derives "Import i_invoice (1 row) -> ... c_invoice DOC-IMP-1""
+  §DOC-CHECK case=T key=derived-share OK rule="at least 80% of the transactions get a business label from the ops alone"
+§DOC-BLAME check=DOC-TOTALS introducedBy=#10 actor=doctor:books at=2026-12-03T14:24:15.549Z label="planted:plant-DOC-TOTALS" planted=#10 probes=6 ms=452
+  §DOC-CHECK case=T key=blame-DOC-TOTALS OK rule="finding of DOC-TOTALS is attributed to the transaction #10 that planted it, with its actor and time"
+§DOC-BLAME check=DOC-GRAND introducedBy=#11 actor=doctor:books at=2026-12-03T14:24:15.709Z label="planted:plant-DOC-GRAND" planted=#11 probes=7 ms=485
+  §DOC-CHECK case=T key=blame-DOC-GRAND OK rule="finding of DOC-GRAND is attributed to the transaction #11 that planted it, with its actor and time"
+§DOC-BLAME check=LINE-ORPHAN introducedBy=#12 actor=doctor:books at=2026-12-03T14:24:15.870Z label="planted:plant-LINE-ORPHAN" planted=#12 probes=7 ms=16457
+  §DOC-CHECK case=T key=blame-LINE-ORPHAN OK rule="finding of LINE-ORPHAN is attributed to the transaction #12 that planted it, with its actor and time"
+§DOC-BLAME check=FACT-BALANCE introducedBy=#13 actor=doctor:books at=2026-12-03T14:24:16.029Z label="planted:plant-FACT-BALANCE" planted=#13 probes=6 ms=98
+  §DOC-CHECK case=T key=blame-FACT-BALANCE OK rule="finding of FACT-BALANCE is attributed to the transaction #13 that planted it, with its actor and time"
+§DOC-BLAME check=POSTED-VS-FACT introducedBy=#14 actor=doctor:books at=2026-12-03T14:24:16.189Z label="planted:plant-POSTED-VS-FACT" planted=#14 probes=7 ms=409
+  §DOC-CHECK case=T key=blame-POSTED-VS-FACT OK rule="finding of POSTED-VS-FACT is attributed to the transaction #14 that planted it, with its actor and time"
+§DOC-BLAME check=DOC-STATUS-PROCESSED introducedBy=#15 actor=doctor:books at=2026-12-03T14:24:16.349Z label="planted:plant-DOC-STATUS-PROCESSED" planted=#15 probes=7 ms=371
+  §DOC-CHECK case=T key=blame-DOC-STATUS-PROCESSED OK rule="finding of DOC-STATUS-PROCESSED is attributed to the transaction #15 that planted it, with its actor and time"
+§DOC-BLAME check=DOC-STUCK introducedBy=#16 actor=doctor:books at=2026-12-03T14:24:16.508Z label="planted:plant-DOC-STUCK" planted=#16 probes=6 ms=1113
+  §DOC-CHECK case=T key=blame-DOC-STUCK OK rule="finding of DOC-STUCK is attributed to the transaction #16 that planted it, with its actor and time"
+§DOC-BLAME check=SEQ-DOCNO introducedBy=#17 actor=doctor:books at=2026-12-03T14:24:16.668Z label="planted:plant-SEQ-DOCNO" planted=#17 probes=7 ms=382
+  §DOC-CHECK case=T key=blame-SEQ-DOCNO OK rule="finding of SEQ-DOCNO is attributed to the transaction #17 that planted it, with its actor and time"
+§DOC-BLAME check=DUP-DOCNO introducedBy=#18 actor=doctor:books at=2026-12-03T14:24:16.828Z label="planted:plant-DUP-DOCNO" planted=#18 probes=7 ms=367
+  §DOC-CHECK case=T key=blame-DUP-DOCNO OK rule="finding of DUP-DOCNO is attributed to the transaction #18 that planted it, with its actor and time"
+§DOC-BLAME check=PERIOD-CLOSED-UNPOSTED introducedBy=#19 actor=doctor:books at=2026-12-03T14:24:16.988Z label="planted:plant-PERIOD-CLOSED-UNPOSTED" planted=#19 probes=6 ms=448
+  §DOC-CHECK case=T key=blame-PERIOD-CLOSED-UNPOSTED OK rule="finding of PERIOD-CLOSED-UNPOSTED is attributed to the transaction #19 that planted it, with its actor and time"
+§DOC-BLAME check=DUP-TAXID introducedBy=#20 actor=doctor:books at=2026-12-03T14:24:17.147Z label="planted:plant-DUP-TAXID" planted=#20 probes=7 ms=251
+  §DOC-CHECK case=T key=blame-DUP-TAXID OK rule="finding of DUP-TAXID is attributed to the transaction #20 that planted it, with its actor and time"
+§DOC-BLAME check=IMPORT-ERROR introducedBy=#21 actor=doctor:books at=2026-12-03T14:24:17.306Z label="planted:plant-IMPORT-ERROR" planted=#21 probes=7 ms=317
+  §DOC-CHECK case=T key=blame-IMPORT-ERROR OK rule="finding of IMPORT-ERROR is attributed to the transaction #21 that planted it, with its actor and time"
+§DOC-BLAME check=STORAGE-VS-MOVEMENTS introducedBy=#22 actor=doctor:books at=2026-12-03T14:24:17.475Z label="planted:plant-STORAGE-VS-MOVEMENTS" planted=#22 probes=6 ms=50
+  §DOC-CHECK case=T key=blame-STORAGE-VS-MOVEMENTS OK rule="finding of STORAGE-VS-MOVEMENTS is attributed to the transaction #22 that planted it, with its actor and time"
+§DOC-BLAME check=PAID-VS-ALLOC introducedBy=#23 actor=doctor:books at=2026-12-03T14:24:17.634Z label="planted:plant-PAID-VS-ALLOC" planted=#23 probes=7 ms=450
+  §DOC-CHECK case=T key=blame-PAID-VS-ALLOC OK rule="finding of PAID-VS-ALLOC is attributed to the transaction #23 that planted it, with its actor and time"
+§DOC-BLAME check=DOC-NO-LINES introducedBy=#24 actor=doctor:books at=2026-12-03T14:24:17.796Z label="planted:plant-DOC-NO-LINES" planted=#24 probes=7 ms=1594
+  §DOC-CHECK case=T key=blame-DOC-NO-LINES OK rule="finding of DOC-NO-LINES is attributed to the transaction #24 that planted it, with its actor and time"
+§DOC-BLAME summary attributed=15 of 15 maxProbes=7 transactions=24
+§DOC-T PASS judged=26 failed=0 threw=0
+§DOC-LEGACY rules-on-legacy-books DOC-TOTALS found=0 judged=321 FACT-BALANCE found=0 judged=82 DOC-STATUS-PROCESSED(c_invoice) found=0
+  §DOC-CHECK case=L key=clean-reference OK rule="on legacy iDempiere GardenWorld the three rules find nothing (the rule is not a false positive against the oracle books)"
+§DOC-LEGACY SEQ-DOCNO twinSeed=["DocumentNo_M_InOutConfirm","DocumentNo_M_Inventory","DocumentNo_M_Movement","DocumentNo_S_TimeExpense","Return Material"] legacy=["DocumentNo_M_InOutConfirm","DocumentNo_M_Inventory","DocumentNo_M_Movement","DocumentNo_S_TimeExpense","Return Material"] common=["DocumentNo_M_InOutConfirm","DocumentNo_M_Inventory","DocumentNo_M_Movement","DocumentNo_S_TimeExpense","Return Material"]
+  §DOC-CHECK case=L key=seq-docno OK rule="the sequences the doctor flags on the twin seed are flagged by an independent psql implementation of the rule on the legacy books (every twin finding is also a legacy finding)"
+§DOC-LEGACY twin-vs-oracle POSTED-VS-FACT(c_invoice facts-but-not-posted) legacy=0 twinSeed=8 DIVERGENCE (twin seed fixture rows; to be fixed on the twin side)
+  §DOC-CHECK case=L key=divergence-named OK rule="a difference between the twin seed and legacy found by a doctor rule is reported, not hidden (informational: counts printed above)"
+§DOC-L PASS judged=3 failed=0 threw=0
+§DOC-WITNESS-ALL judged=67 failed=0 ms=92368
+
+§CMD_EXIT 0

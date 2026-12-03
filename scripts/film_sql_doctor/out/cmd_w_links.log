@@ -1,0 +1,27 @@
+$ node sql/doctor/tests/witness_doctor_links.js
+§DOC-LINKS case=L1-all-checks-linked PASS checks=15 legacyLinks=16 notes=8
+§DOC-LINK check=DOC-TOTALS file=org.adempiere.base/src/org/compiere/model/MOrderLine.java line=1070 symbol="public boolean updateHeaderTax"
+§DOC-LINK check=DOC-TOTALS file=org.adempiere.base/src/org/compiere/model/MInvoiceLine.java line=1053 symbol="public boolean updateHeaderTax"
+§DOC-LINK check=DOC-GRAND file=org.adempiere.base/src/org/compiere/model/MInvoiceLine.java line=1053 symbol="public boolean updateHeaderTax"
+§DOC-LINK check=FACT-BALANCE file=org.adempiere.base/src/org/compiere/acct/Fact.java line=506 symbol="public boolean isAcctBalanced"
+§DOC-LINK check=FACT-BALANCE file=org.adempiere.base/src/org/compiere/acct/Doc.java line=868 symbol="fact.isAcctBalanced()"
+§DOC-LINK check=POSTED-VS-FACT file=org.adempiere.base.process/src/org/compiere/process/FactAcctReset.java line=63 symbol="public class FactAcctReset"
+§DOC-LINK check=POSTED-VS-FACT file=org.adempiere.base/src/org/compiere/acct/Doc.java line=808 symbol="private final String postLogic"
+§DOC-LINK check=DOC-STATUS-PROCESSED file=org.adempiere.base/src/org/compiere/process/DocumentEngine.java line=249 symbol="public boolean processIt (String processAction, String docAction)"
+§DOC-LINK check=SEQ-DOCNO file=org.adempiere.base/src/org/compiere/model/MSequence.java line=1016 symbol="public String validateTableIDValue"
+§DOC-LINK check=PERIOD-CLOSED-UNPOSTED file=org.adempiere.base/src/org/compiere/model/MPeriod.java line=711 symbol="public boolean isOpen (String DocBaseType, Timestamp dateAcct)"
+§DOC-LINK check=IMPORT-ERROR file=org.adempiere.base.process/src/org/compiere/process/ImportInvoice.java line=122 symbol="SET I_IsImported='E', I_ErrorMsg"
+§DOC-LINK check=STORAGE-VS-MOVEMENTS file=org.adempiere.base/src/org/compiere/model/MStorageOnHand.java line=42 symbol="public class MStorageOnHand"
+§DOC-LINK check=STORAGE-VS-MOVEMENTS file=org.adempiere.base/src/org/compiere/model/MTransaction.java line=33 symbol="public class MTransaction"
+§DOC-LINK check=PAID-VS-ALLOC file=org.adempiere.base/src/org/compiere/model/MInvoice.java line=1461 symbol="public boolean testAllocation()"
+§DOC-LINK check=PAID-VS-ALLOC file=org.adempiere.base/src/org/compiere/model/MInvoice.java line=1508 symbol="public BigDecimal getOpenAmt ()"
+§DOC-LINK check=DOC-NO-LINES file=org.adempiere.base/src/org/compiere/model/MOrder.java line=1567 symbol="@NoLines@"
+§DOC-LINKS case=L2-every-legacy-link-resolves PASS problems=[]
+§DOC-LINKS case=L3-notes-are-text-only-never-linked PASS notes=8
+§DOC-LINKS case=L4-mutant-wrong-file-caught PASS expected=DOC-GRAND:MInvoice.java:symbol-not-found got=["DOC-GRAND:MInvoice.java:symbol-not-found"]
+§DOC-LINKS case=L4-mutant-renamed-symbol-caught PASS expected=SEQ-DOCNO:MSequence.java:symbol-not-found got=["SEQ-DOCNO:MSequence.java:symbol-not-found"]
+§DOC-LINKS case=L4-mutant-missing-file-caught PASS expected=FACT-BALANCE:Fact.java.gone:file-missing got=["FACT-BALANCE:Fact.java.gone:file-missing"]
+§DOC-LINKS case=L4-mutant-dropped-links-caught PASS expected=no-links:PAID-VS-ALLOC got=["no-links:PAID-VS-ALLOC"]
+§DOC-LINKS verdict=PASS judged=7 failed=0 legacyRoot=/home/red1/idempiere-dev-setup/idempiere
+
+§CMD_EXIT 0

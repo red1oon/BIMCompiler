@@ -1,0 +1,4 @@
+$ node devtools/hover/gen_erp_index.js --root /home/red1/.cache/film_sql_doctor/ootb
+§ERP_HOVER_INDEX entries=317 kinds={"callout":18,"callout-method":44,"validator":69,"handler":18,"column-callout":14,"model":75,"docaction":18,"process":61} legacy_files=182 parsed=368 skipped=0 root=/home/red1/.cache/film_sql_doctor/ootb
+
+§CMD_EXIT 0

@@ -1,0 +1,17 @@
+$ node devtools/code-facts/code-facts.js doctor erp/ad_seed.db --check DOC-TOTALS --as-of 2026-12-03 --limit 1
+§DOCTOR_VERB db=/home/red1/.cache/film_sql_doctor/ootb/erp/ad_seed.db bytes=27193344 checks=DOC-TOTALS asOf=2026-12-03 legacyTree=/home/red1/idempiere-dev-setup/idempiere
+[DOC-TOTALS] FOUND judged=65 found=1
+  [DOC-TOTALS] TotalLines null but its c_orderline lines sum to 41.88 (c_order 1500003)
+  rule: MOrderLine.java:1070 public boolean updateHeaderTax  vscode://file/home/red1/idempiere-dev-setup/idempiere/org.adempiere.base/src/org/compiere/model/MOrderLine.java:1070
+  rule: MInvoiceLine.java:1053 public boolean updateHeaderTax  vscode://file/home/red1/idempiere-dev-setup/idempiere/org.adempiere.base/src/org/compiere/model/MInvoiceLine.java:1053
+  code: c_order: (17 registrations, the first 6 shown; 11 more)
+  code: c_order: validator MOrder.issotrxFromWindow erp/ad_modelval.js:272  vscode://file/home/red1/.cache/film_sql_doctor/ootb/erp/ad_modelval.js:272
+  code: c_order: validator MOrder.clientNotZero erp/ad_modelval.js:298  vscode://file/home/red1/.cache/film_sql_doctor/ootb/erp/ad_modelval.js:298
+  code: c_order: validator MOrder.warehouseMandatory erp/ad_modelval.js:301  vscode://file/home/red1/.cache/film_sql_doctor/ootb/erp/ad_modelval.js:301
+  code: c_order: validator MOrder.warehouseOrgCheck erp/ad_modelval.js:306  vscode://file/home/red1/.cache/film_sql_doctor/ootb/erp/ad_modelval.js:306
+  code: c_order: validator MOrder.bpLocationConsistency erp/ad_modelval.js:311  vscode://file/home/red1/.cache/film_sql_doctor/ootb/erp/ad_modelval.js:311
+  code: c_order: validator MOrder.bpLocationDefault erp/ad_modelval.js:324  vscode://file/home/red1/.cache/film_sql_doctor/ootb/erp/ad_modelval.js:324
+  repair through: re-save a line in its window; Void and re-enter if Completed (the doctor changes nothing)
+§DOCTOR_VERB_SUMMARY ran=1 skipped=0 findings=1 inconclusive=0 verdict=DONE (read-only: the file was not opened for writing)
+
+§CMD_EXIT 0

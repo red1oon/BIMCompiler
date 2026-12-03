@@ -1,0 +1,27 @@
+§FACTS tree b9f40292 erp: SQL Doctor reachable only by System (0, 1000000) and GardenWorld Admin (102); genesis grantFull
+§FACTS page section A PASS
+§FACTS page section B PASS
+§FACTS page section D INCONCLUSIVE
+§FACTS page section C PASS
+§FACTS cmd source exit=0 lines=8 $ node devtools/code-facts/code-facts.js doctor erp/ad_seed.db --check DOC-TOTALS --as-of 2026-12-03 --limit 1
+§FACTS source rule_lines=2 code_lines=1 legacy_ok=2/2
+§FACTS journal 
+§FACTS cmd story_good exit=0 lines=12 $ node devtools/code-facts/code-facts.js story /tmp/wt-film7g/scripts/film_sql_doctor/out/journal/good.jsonl
+§FACTS cmd story_edited exit=0 lines=12 $ node devtools/code-facts/code-facts.js story /tmp/wt-film7g/scripts/film_sql_doctor/out/journal/edited.jsonl
+§FACTS tamper good=true edited=line 4 kernel={"ok":false,"brokenAt":4} same
+§FACTS cmd w_plugin exit=0 lines=34 $ node erp/tests/witness_sql_doctor_plugin.js
+§FACTS witness plugin §DOCP-ALL judged=22 failed=0 verdict=PASS
+§FACTS cmd w_verb exit=0 lines=28 $ node devtools/code-facts/tests/witness_doctor_verb.js
+§FACTS witness verb §DOCV verdict=PASS judged=24 failed=0
+§FACTS cmd w_story exit=0 lines=14 $ node devtools/code-facts/tests/witness_doctor_story.js
+§FACTS witness story §DOCS verdict=PASS judged=12 failed=0
+§FACTS cmd w_proclogs exit=0 lines=11 $ node erp/tests/witness_proc_logs.js
+§FACTS witness proclogs §PLG verdict=PASS judged=9 failed=0
+§FACTS cmd w_links exit=0 lines=24 $ node sql/doctor/tests/witness_doctor_links.js
+§FACTS witness links §DOC-LINKS verdict=PASS judged=7 failed=0
+§FACTS cmd w_access exit=0 lines=6 $ node erp/tests/witness_doctor_access_page.js
+§FACTS witness access §DAP verdict=PASS judged=4 failed=0
+§FACTS cmd w_phase0 exit=0 lines=123 $ node sql/doctor/tests/witness_doctor.js
+§FACTS witness phase0 §DOC-WITNESS-ALL judged=67 failed=0
+§FACTS proof {"links":[8,8],"pairs":[16,16],"stories":[97,97]}
+§FACTS VERDICT PARTIAL inconclusive_beats=["page D: model.beforeSave: ProductNotOnPriceList"] -> out/facts.json

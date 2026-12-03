@@ -1,0 +1,14 @@
+$ node erp/tests/witness_proc_logs.js
+§PLG-RUN summary="SQL Doctor: 13 checks ran (2 inconclusive), 2 skipped, 56 findings. Nothing was changed." dom_rows=83 linked=56 log=§PROC_LOGS process=SQL Doctor lines=83 linked=56 shown=83
+  §PLG-CHECK key=PL1-lines-shown OK rule="every produced line is drawn (DOM rows 83 = min(lines 83, 500)) and there are at least as many lines as the 56 findings the summary counts"
+  §PLG-CHECK key=PL3-no-dead-link-no-missed-link OK rule="every link row's table has the zoom window the link names (56 links, 0 wrong) and no finding row with a numeric key on a table that HAS a window is plain text (0 plain finding rows, 0 missed)"
+  §PLG-CHECK key=PL2a-click-routes-to-zoom OK rule="clicking a finding link calls the page's zoom with that window and that record (3 of 3 sampled; the System role has no access to tenant windows, so "refused" is the legacy role gate speaking, not a failure)"
+  §PLG-CHECK key=PL2b-lands OK rule="a log line for ad_table 100 opens window 100 on that record (landed=true)"
+  §PLG-CHECK key=PL4-text-only OK rule="a line containing markup is shown as text"
+  §PLG-CHECK key=PL6-other-shapes-unchanged OK rule="a result with the old "lines" shape renders its table and NO log box; an empty log list adds no box; a non-empty one adds the box"
+  §PLG-CHECK key=PL5-generic-no-doctor-branch OK rule="the render code holds no process id, class or check name (one render for every Java process)"
+  §PLG-CHECK key=PL7-no-page-errors OK rule="0 page errors across the run"
+  §PLG-CHECK key=PL1-mutant-caught OK rule="the page WITHOUT the render draws 0 lines (0): the same judge PL1 fails on it, so it can fail"
+§PLG verdict=PASS judged=9 failed=0
+
+§CMD_EXIT 0
