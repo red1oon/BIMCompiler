@@ -292,6 +292,31 @@ fix, never a silent skip, and `verdict=FAIL` (exit 1) only when something you as
 Without `--install`, VS Code runs from a throwaway extensions and settings folder under `<folder>/.setup/` (git-ignored): you see Code Facts and nothing else of yours,
 and your own profile is untouched (W-SETUP T4 checks that nothing is created under your home).
 
+#### 3.1 One command to start working: `node scripts/dev.js`
+
+After the first setup, one command does the rest. It is plain node and idempotent (a second run changes nothing and says `skipped=present`):
+
+```
+node scripts/dev.js [--install] [--port N] [--no-code] [--dry-run]
+```
+
+| Step | Does |
+|---|---|
+| D1 | runs `scripts/setup.js` (dependencies, tools, Code Facts) |
+| D2 | writes the hover indexes of THIS tree (`devtools/hover/erp_index.json`, `trace_index.json`: they hold your folder path, so they are git-ignored) |
+| D3 | a server for this tree on the port (default 8000): started in the background when the port is free, left alone when it already serves this tree, and **named, not taken over** when it serves another tree |
+| D4 | `code <folder>/bim.code-workspace`: focuses the VS Code window that holds it, otherwise opens one, **starting VS Code when it is not running** |
+| D5 | prints the three page URLs |
+
+| Flag | Does |
+|---|---|
+| `--install` | work in your normal VS Code profile (Code Facts + ESLint installed there). **Use this when you want the hover keys to land in the window you work in:** a `vscode://` link only ever reaches the default profile (§4.3 table) |
+| `--port N` | the port (default 8000) |
+| `--no-code` | do not touch VS Code |
+| `--dry-run` | print every step, change nothing |
+
+It prints one `§DEV_*` line per step and ends with `§DEV steps=5 gaps=0 verdict=PASS`; a problem is a `§DEV_GAP` line with the fix. From the ERP page, **System Admin > General Rules > Developer Tools (VS Code)** (a plugin, enable it once under Plugins & Releases) does the browser half: it loads the field hover into the page and opens VS Code on the tree the page is served from, on `localhost` only (§4.3). Proved by `scripts/tests/witness_dev_start.js` (W-DEV-START) and `erp/tests/witness_dev_tools_plugin.js` (W-DEV-TOOLS-PLUGIN); spec bim-compiler `prompts/CODE_ARCHITECTURE_DESIGN.md` §F.42.
+
 **2. Serve it:** `node scripts/setup.js --serve` (or `python3 -m http.server 8000`, or the VS Code task **Serve repo**).
 
 **3. Open the apps** in your browser:
@@ -642,9 +667,12 @@ wall's two drawn pieces into one.
 
 #### In the ERP: every layer of code behind a field
 
-1. Run `node devtools/hover/gen_erp_index.js` (writes the git-ignored `devtools/hover/erp_index.json`).
-2. Serve the repo, open `/erp/idempiere.html`, log in and open a window.
-3. Bookmark: `javascript:(function(){var s=document.createElement('script');s.src='/devtools/hover/erp_hover.js?'+Date.now();document.head.appendChild(s)})()`
+1. Run `node scripts/dev.js` (§3.1). It writes the git-ignored `devtools/hover/erp_index.json`, serves the tree and opens VS Code. (By hand: `node devtools/hover/gen_erp_index.js`.)
+2. Open `http://localhost:8000/erp/idempiere.html`, log in as the System Administrator. Once: **Plugins & Releases**, enable **Developer Tools (VS Code)**.
+3. Open **System Admin > General Rules > Developer Tools (VS Code)** and press Start. It loads the hover into this page (no bookmark, no console paste) and opens VS Code on this tree
+   (VS Code is started when it is not running). It works only on a page served from `localhost` and says so on any other host name. Run it again after each page reload.
+   *Fallback by hand:* the bookmark `javascript:(function(){var s=document.createElement('script');s.src='/devtools/hover/erp_hover.js?'+Date.now();document.head.appendChild(s)})()`.
+   Pasting the same line into the Chrome console works only after you type `allow pasting` and press Enter (Chrome's own protection), which is why the process exists.
 4. Hover a field. You get its layers in the order they fire: the field's dictionary row, then on change its callouts, then the picker's
    validation rule, then on save the model hooks, doc action and validators, then the button's process. Each layer shows its owner, the
    line that registered it, and the iDempiere Java file it was ported from. A layer with nothing registered says `UNPORTED`.
@@ -659,7 +687,7 @@ wall's two drawn pieces into one.
 | *line not in the index* | the index is older than your edit | run the index command (step 1) again |
 | a number key does nothing | that layer names no line (data, or not recorded) | read the layer's text: it says why |
 | VS Code does not open | your system has no handler for `vscode://` links | on Linux, check `xdg-mime query default x-scheme-handler/vscode` |
-| A hover key opens a SECOND VS Code window (no folder, Restricted Mode, Sign In) instead of the one you are working in | the window you started with `node scripts/setup.js --open` runs on a throwaway profile (`--user-data-dir <folder>/.setup/vscode-user`); a `vscode://` link is always handed to the DEFAULT profile, never to a window on another profile (measured 2026-12-03: the link opened a no-folder window of the normal profile) | work in the normal profile: `node scripts/setup.js --install` (the opt-in that installs Code Facts there), then `code <folder>/bim.code-workspace`; the links then land in that window |
+| A hover key opens a SECOND VS Code window (no folder, Restricted Mode, Sign In) instead of the one you are working in | the window you started with `node scripts/setup.js --open` runs on a throwaway profile (`--user-data-dir <folder>/.setup/vscode-user`); a `vscode://` link is always handed to the DEFAULT profile, never to a window on another profile (measured 2026-12-03: the link opened a no-folder window of the normal profile) | work in the normal profile: `node scripts/dev.js --install` (§3.1; the opt-in that installs Code Facts there and opens `bim.code-workspace`); the links then land in that window |
 
 **What proves it** (bim-ootb, node unless marked): `devtools/hover/tests/witness_bim_layers.js` checks every body of the sample shed against a
 separate converter run (W-BIM-LAYERS); `devtools/hover/tests/witness_dxf_hover.js` moves a real mouse over the real Modeller page, headless,
