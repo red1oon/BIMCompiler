@@ -659,6 +659,7 @@ wall's two drawn pieces into one.
 | *line not in the index* | the index is older than your edit | run the index command (step 1) again |
 | a number key does nothing | that layer names no line (data, or not recorded) | read the layer's text: it says why |
 | VS Code does not open | your system has no handler for `vscode://` links | on Linux, check `xdg-mime query default x-scheme-handler/vscode` |
+| A hover key opens a SECOND VS Code window (no folder, Restricted Mode, Sign In) instead of the one you are working in | the window you started with `node scripts/setup.js --open` runs on a throwaway profile (`--user-data-dir <folder>/.setup/vscode-user`); a `vscode://` link is always handed to the DEFAULT profile, never to a window on another profile (measured 2026-12-03: the link opened a no-folder window of the normal profile) | work in the normal profile: `node scripts/setup.js --install` (the opt-in that installs Code Facts there), then `code <folder>/bim.code-workspace`; the links then land in that window |
 
 **What proves it** (bim-ootb, node unless marked): `devtools/hover/tests/witness_bim_layers.js` checks every body of the sample shed against a
 separate converter run (W-BIM-LAYERS); `devtools/hover/tests/witness_dxf_hover.js` moves a real mouse over the real Modeller page, headless,
