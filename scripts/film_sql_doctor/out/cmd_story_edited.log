@@ -1,5 +1,5 @@
-$ node devtools/code-facts/code-facts.js story /tmp/wt-film7g/scripts/film_sql_doctor/out/journal/edited.jsonl
-§DOCTOR_STORY entries=9 chain=BROKEN(line 4, content) file=/tmp/wt-film7g/scripts/film_sql_doctor/out/journal/edited.jsonl
+$ node devtools/code-facts/code-facts.js story /tmp/wt-film7h/scripts/film_sql_doctor/out/journal/edited.jsonl
+§DOCTOR_STORY entries=9 chain=BROKEN(line 4, content) file=/tmp/wt-film7h/scripts/film_sql_doctor/out/journal/edited.jsonl
 records touched: 107 (most-touched first; --record <table:key> for one story)
   c_bpartner:112  4 op(s)
   c_invoice:1300110  4 op(s)

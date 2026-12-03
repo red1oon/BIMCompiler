@@ -1,0 +1,86 @@
+{
+ "note": "Only sources this lane READ. A web row names the URL and the copy fetched into out/prior/ (2026-12-03) and a text that must be in that copy; a local row names a file, a line and the text that line holds. guard.js check P fails a row whose text is not there. Nothing from memory. Pernosco and the DBOS debugger were searched but never opened here: they are NOT on the card.",
+ "items": [
+  {
+   "name": "Dolt, cell history",
+   "where": {
+    "url": "https://dolthub.com/blog/2020-06-05-introducing-cell-history",
+    "saved": "out/prior/dolt_cellhistory.html",
+    "text": "history of changes in a row or cell with just a click"
+   },
+   "does": "a row's or cell's history of changes",
+   "took": "one record's history on request: code-facts story"
+  },
+  {
+   "name": "Temporal, VS Code debugger",
+   "where": {
+    "url": "https://github.com/temporalio/vscode-debugger-plugin",
+    "saved": "out/prior/temporal_vscode.md",
+    "text": "Set breakpoints in code or on history events."
+   },
+   "does": "history events and code in one editor",
+   "took": "events and code side by side: a finding next to the line that owns it"
+  },
+  {
+   "name": "vue-click-to-component",
+   "where": {
+    "url": "https://github.com/click-to-component/vue-click-to-component",
+    "saved": "out/prior/vue_c2c.md",
+    "text": "goto the source in your editor"
+   },
+   "does": "a click in the browser goes to the source in the editor",
+   "took": "a finding links to its source line in the editor"
+  },
+  {
+   "name": "Redux DevTools",
+   "where": {
+    "url": "https://github.com/reduxjs/redux-devtools",
+    "saved": "out/prior/redux_devtools.md",
+    "text": "any other architecture which handles the state change"
+   },
+   "does": "inspect the log of state changes",
+   "took": "reading a log of changes to find where a value went wrong"
+  },
+  {
+   "name": "iDempiere AEnv.zoom",
+   "where": {
+    "file": "~/idempiere-dev-setup/idempiere/org.adempiere.ui.zk/WEB-INF/src/org/adempiere/webui/apps/AEnv.java",
+    "line": 161,
+    "text": "public static void zoom (int AD_Table_ID, int Record_ID)"
+   },
+   "does": "open the window of a table on a record",
+   "took": "a log line with a table and a record opens that record"
+  },
+  {
+   "name": "iDempiere Env.getZoomWindowID",
+   "where": {
+    "file": "~/idempiere-dev-setup/idempiere/org.adempiere.base/src/org/compiere/util/Env.java",
+    "line": 2461,
+    "text": "public static int getZoomWindowID(int AD_Table_ID, int Record_ID, int windowNo)"
+   },
+   "does": "which window a table opens (the PO window when not a sales transaction)",
+   "took": "the rule for which window a finding opens"
+  },
+  {
+   "name": "iDempiere MInvoiceLine.updateHeaderTax",
+   "where": {
+    "file": "~/idempiere-dev-setup/idempiere/org.adempiere.base/src/org/compiere/model/MInvoiceLine.java",
+    "line": 1053,
+    "text": "public boolean updateHeaderTax()"
+   },
+   "does": "recompute a document's header from its lines",
+   "took": "the rule behind DOC-TOTALS, cited with its line"
+  },
+  {
+   "name": "this repo, the field hover",
+   "where": {
+    "file": "~/.cache/film_sql_doctor/ootb/devtools/hover/erp_hover.js",
+    "line": 17,
+    "text": "function sitesOf(index, kind, pred)"
+   },
+   "does": "lists the ERP code that owns a table",
+   "took": "the ERP code lines under a finding are the hover's own list"
+  }
+ ],
+ "notFound": "In this search we did not find a tool that checks an ERP's books against the rules its own dictionary carries and shows, for each finding, the original source line of the rule. Searched, not exhaustive."
+}
