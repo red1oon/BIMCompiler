@@ -1,0 +1,8 @@
+§GUARD_RED control=none exit=0 fails=0 expect=0 verdict=PASS
+§GUARD_RED control=ran exit=1 caught_by=["R:run/run.ran"] expect=/^R:run\/run\.ran$/ verdict=DETECTED
+§GUARD_RED control=amount exit=1 caught_by=["R:finding/finding.amount"] expect=/^R:finding\/finding\.amount$/ verdict=DETECTED
+§GUARD_RED control=notarget exit=1 caught_by=["S:finding/finding.amount","S:finding/zoom.landed"] expect=/^S:finding\/(finding\.amount|zoom\.landed)$/ verdict=DETECTED
+§GUARD_RED control=jargon exit=1 caught_by=["T:idea"] expect=/^T:idea$/ verdict=DETECTED
+§GUARD_RED control=number exit=1 caught_by=["N:honest"] expect=/^N:honest$/ verdict=DETECTED
+§GUARD_RED control=repair exit=1 caught_by=["F:repair"] expect=/^F:repair$/ verdict=DETECTED
+§GUARD_RED_DONE controls=7 bad=0

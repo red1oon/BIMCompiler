@@ -1,0 +1,13 @@
+§CARD id=cover voiced=false targets=0 overflow=0 lowest=692 verdict=PASS
+§CARD id=idea voiced=true targets=4 overflow=0 lowest=751 caption_band_top=910 band_mean=0.0577554 verdict=PASS
+§CARD id=proof voiced=true targets=2 overflow=0 lowest=797 caption_band_top=910 band_mean=0.0577554 verdict=PASS
+§CARD id=five voiced=true targets=5 overflow=0 lowest=723 caption_band_top=910 band_mean=0.0577554 verdict=PASS
+§CARD id=roadmap voiced=true targets=4 overflow=0 lowest=688 caption_band_top=910 band_mean=0.0577554 verdict=PASS
+§CARD id=invite voiced=true targets=2 overflow=0 lowest=746 caption_band_top=910 band_mean=0.0577554 verdict=PASS
+§CARD id=close voiced=false targets=0 overflow=0 lowest=717 verdict=PASS
+§CARD_BAND id=idea mean=0.0577554 blank=0.0577554 empty=true
+§CARD_BAND id=proof mean=0.0577554 blank=0.0577554 empty=true
+§CARD_BAND id=five mean=0.0577554 blank=0.0577554 empty=true
+§CARD_BAND id=roadmap mean=0.0577554 blank=0.0577554 empty=true
+§CARD_BAND id=invite mean=0.0577554 blank=0.0577554 empty=true
+§CARDS_DONE cards=7 targets=17 bad=0 contact=red1org@gmail.com
