@@ -1,0 +1,31 @@
+$ node devtools/code-facts/tests/witness_doctor_verb.js
+§DOCV-RUN exit=0 lines=75 checks_lib=14 checks_verb=14 summary=§DOCTOR_VERB_SUMMARY ran=14 skipped=1 findings=74 inconclusive=2 verdict=DONE (read-only: the file was not opened for writing)
+  §DOCV-CHECK key=V4-same-answer OK rule="per check, verdict:judged:found of the verb equal the library run on the same bytes (X of N = 14)"
+  §DOCV-CHECK key=V4-total OK rule="the summary line's finding count equals the library's (74)"
+  §DOCV-CHECK key=V5-no-write OK rule="the database file hashes the same and keeps its modification time after the verb ran"
+  §DOCV-CHECK key=V1b-link-lands-on-symbol OK rule="every vscode:// link names an existing file and a line whose text holds the cited symbol (8 of 8)"
+§DOCV-V2 checks_with_code_lines=7 (check,table) pairs=16 none_registered=5
+  §DOCV-CHECK key=V2a-code-lines-equal-the-hover-relation OK rule="for every (check, table) pair the verb names (X of N = 16 of 16), the registrations shown are in, and counted against, the hover lane's own sitesOf for that table (capped at 6, the rest counted)"
+  §DOCV-CHECK key=V2b-links-land OK rule="every vscode:// code link names an existing file with that line (50 of 50)"
+  §DOCV-CHECK key=V2c-none-and-missing-index-said OK rule="a table with no registration prints `none registered` (5 of 5 agree with the oracle, and at least one occurs); with no index the verb prints its own line and no file"
+  §DOCV-CHECK key=V6-missing OK rule="a missing file says INCONCLUSIVE and names the file"
+  §DOCV-CHECK key=V6-not-sqlite OK rule="a file that is not SQLite says INCONCLUSIVE"
+  §DOCV-CHECK key=V6-no-dictionary OK rule="a database without the dictionary says INCONCLUSIVE and why"
+  §DOCV-CHECK key=V6-unknown-check OK rule="an unknown --check id is an error naming it, no check runs"
+  §DOCV-CHECK key=V6-no-clock OK rule="without --as-of DOC-STUCK is SKIPPED with its reason (the tool never reads the clock)"
+  §DOCV-CHECK key=V8-visible OK rule="the verb is in `code-facts help` and the tool in the server's tools/list"
+  §DOCV-CHECK key=V8-no-network OK rule="doctor_run.js requires no network module"
+  §DOCV-CHECK key=V7-M5-j2-control OK rule="the unmutated copy is not caught by V2a (so a catch means something)"
+  §DOCV-CHECK key=V7-M5-j2-prefix-key OK rule="ownerSites matching a table-name PREFIX (c_invoice also takes c_invoiceline ...) is killed by V2a"
+  §DOCV-CHECK key=V7-M1-link-line-off-by-one-control OK rule="the unmutated mirror is not caught by V1b (so a catch below means something)"
+  §DOCV-CHECK key=V7-M1-link-line-off-by-one OK rule="killed by V1b"
+  §DOCV-CHECK key=V7-M2-first-check-dropped-control OK rule="the unmutated mirror is not caught by V4 (so a catch below means something)"
+  §DOCV-CHECK key=V7-M2-first-check-dropped OK rule="killed by V4"
+  §DOCV-CHECK key=V7-M3-writes-the-file-control OK rule="the unmutated mirror is not caught by V5 (so a catch below means something)"
+  §DOCV-CHECK key=V7-M3-writes-the-file OK rule="killed by V5"
+  §DOCV-CHECK key=V7-M4-dictionary-check-removed-control OK rule="the unmutated mirror is not caught by V6 (so a catch below means something)"
+  §DOCV-CHECK key=V7-M4-dictionary-check-removed OK rule="killed by V6"
+§DOCV-MUTANTS killed=4 of 4 crashed=0
+§DOCV verdict=PASS judged=24 failed=0 inconclusive=0
+
+§CMD_EXIT 0

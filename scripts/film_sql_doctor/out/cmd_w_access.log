@@ -1,0 +1,9 @@
+$ node erp/tests/witness_doctor_access_page.js
+  §DAP-CHECK key=A4a-admin-sees-leaf OK rule="logged in as GardenWorld Admin (role 102) the SQL Doctor leaf is in the menu"
+§DAP-RUN {"summary":"SQL Doctor: 13 checks ran (2 inconclusive), 2 skipped, 56 findings. Nothing was changed.","links":56,"w":"143","rid":"1500003","text":"[DOC-TOTALS] TotalLines null but its c_orderline lines sum to 41.88 (c_order 150"}
+  §DAP-CHECK key=A4b-finding-opens-the-record OK rule="clicking the finding opens window 143 on record 1500003 (landed=true) as GardenWorld Admin: the click-to-record of the film"
+  §DAP-CHECK key=A5-user-no-leaf OK rule="logged in as GardenWorld User (role 103) there is NO SQL Doctor leaf"
+  §DAP-CHECK key=DAP-no-page-errors OK rule="0 page errors across the run"
+§DAP verdict=PASS judged=4 failed=0
+
+§CMD_EXIT 0

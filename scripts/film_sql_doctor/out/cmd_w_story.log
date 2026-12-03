@@ -1,0 +1,17 @@
+$ node devtools/code-facts/tests/witness_doctor_story.js
+  §DOCS-CHECK key=S1-untouched-verifies OK rule="the untouched journal reports chain=ok"
+  §DOCS-CHECK key=S1-edited-seen OK rule="a journal with edited content is reported BROKEN at the line the kernel's own verifier names (line 4)"
+  §DOCS-CHECK key=S1-removed-seen OK rule="a journal with removed content is reported BROKEN at the line the kernel's own verifier names (line 4)"
+  §DOCS-CHECK key=S1-swapped-seen OK rule="a journal with swapped content is reported BROKEN at the line the kernel's own verifier names (line 4)"
+§DOCS-S2 records_touched_explicit_id=97 equal=97 columns_compared=2632 opref_values_not_judged=2 tables_with_opref_ids_not_judged=c_invoicetax,c_ordertax,i_invoice,m_inoutlinema,m_movementlinema,m_storageonhand,t_fact_acct_history
+  §DOCS-CHECK key=S2-story-equals-independent-walk OK rule="for every record whose ops carry explicit ids the printed story (transactions, kinds, every column's after value) equals the walk of the raw journal (97 of 97 records; 2632 column values)"
+  §DOCS-CHECK key=S3-missing OK rule="a missing file says INCONCLUSIVE"
+  §DOCS-CHECK key=S3-not-jsonl OK rule="a file that is not JSONL says INCONCLUSIVE"
+  §DOCS-CHECK key=S3-unknown-record OK rule="a record nothing touched says so, listing no transaction"
+  §DOCS-CHECK key=S3-bad-record OK rule="a malformed --record is an error naming the form"
+  §DOCS-CHECK key=S4-no-write OK rule="the journal file's sha256 and mtime are unchanged after the verb ran"
+  §DOCS-CHECK key=S5-control OK rule="the unmutated copy passes the same S2 judge (so a catch means something)"
+  §DOCS-CHECK key=S5-mutant-killed OK rule="a copy that drops the first transaction of a record is KILLED by S2 (0 of 97 still equal)"
+§DOCS verdict=PASS judged=12 failed=0
+
+§CMD_EXIT 0

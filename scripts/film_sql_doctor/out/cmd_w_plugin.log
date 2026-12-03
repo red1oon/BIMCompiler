@@ -1,0 +1,37 @@
+$ node erp/tests/witness_sql_doctor_plugin.js
+§DOCP-LIB ["§DOCTOR-LIB checks=15 links=15"]
+  §DOCP-CHECK case=PLUG key=starts OK rule="the bundle loads and starts ACTIVE through the generic extension points"
+  §DOCP-CHECK case=PLUG key=class OK rule="AD_Process 9550001 names org.kernel.doctor.SQLDoctor and that class is registered"
+  §DOCP-CHECK case=PLUG key=paras OK rule="the AD_Process_Para are exactly what prepare() reads (X of N = 3 of 3)"
+§DOCP-ACCESS roles_with_access=[0,102,1000000] of 14 active roles
+  §DOCP-CHECK case=PLUG key=menu OK rule="one menu leaf in the same folder as Sequence Check"
+  §DOCP-CHECK case=PLUG key=access OK rule="A1: the doctor has access rows for exactly the roles 0, 1000000 and 102 (3 of 14 active roles) and for no other role"
+  §DOCP-CHECK case=PLUG key=wiring OK rule="installed STOPPED (builtins.json installOnly) and both files in the precache list (sw.js) - file names only"
+  §DOCP-CHECK case=PLUG key=lib OK rule="the library (checks.js + check_links.js) loaded in activate: 15 checks, 15 links"
+§DOCP-PLUG verdict=PASS judged=7 failed=0
+  §DOCP-CHECK case=ACCESS key=A2-new-client-no-doctor OK rule="the admin role of a client born after the plugin started (role 1700003, UserLevel " CO") has NO access row for the doctor"
+§DOCP-ACCESS born_role=1700003 level=" CO" processes_allowed_by_level=383 granted=383 lacking=0 extra=0
+  §DOCP-CHECK case=ACCESS key=A3-level-rule-both-ways OK rule="the born role gets exactly the processes its UserLevel allows (383 of 383 granted, none of AccessLevel 4: Sequence Check granted=false, 0 extra)"
+  §DOCP-CHECK case=ACCESS key=A2-red-control OK rule="with the OLD rule (every active process granted) the same judge sees the doctor reachable, so A2 can fail"
+§DOCP-ACCESS verdict=PASS judged=3 failed=0
+§DOCP-RUN ok=true ops=0 lines=113 summary=SQL Doctor: 14 checks ran (2 inconclusive), 1 skipped, 84 findings. Nothing was changed.
+  §DOCP-CHECK case=CLEAN key=ok OK rule="the process answers ok with a summary that says nothing was changed"
+  §DOCP-CHECK case=CLEAN key=same-as-library OK rule="per check, verdict + judged + found equal the node library on the same books (X of N checks = 14)"
+  §DOCP-CHECK case=CLEAN key=no-write OK rule="no op committed and the touched tables hash the same after the run (the doctor never writes)"
+  §DOCP-CHECK case=CLEAN key=inconclusive-said OK rule="a check whose population is empty is reported INCONCLUSIVE in the log, not clean"
+§DOCP-CLEAN verdict=PASS judged=4 failed=0
+  §DOCP-CHECK case=PLANT key=target OK rule="a consistent invoice with lines exists to plant on (population not empty)"
+§DOCP-PLANT invoice=100 before={"v":"FOUND","judged":65,"found":1} after={"v":"FOUND","judged":65,"found":2} zoom={"tableId":318,"recordId":100}
+  §DOCP-CHECK case=PLANT key=one-more OK rule="DOC-TOTALS found rose by exactly 1 (1 -> 2) and no other check was run"
+  §DOCP-CHECK case=PLANT key=zoom OK rule="the finding line carries AD_Table_ID (c_invoice) + Record_ID = the planted invoice (an independent SELECT names it)"
+  §DOCP-CHECK case=PLANT key=links OK rule="the log says where the rule comes from (legacy file + symbol) and which process repairs it, and that the doctor changes nothing"
+  §DOCP-CHECK case=PLANT key=undone OK rule="with the plant removed the count returns to 1 (the finding was the plant, not noise)"
+§DOCP-PLANT verdict=PASS judged=5 failed=0
+  §DOCP-CHECK case=SKIP key=no-date OK rule="without an As-Of date DOC-STUCK is SKIPPED with its reason and judges nothing"
+  §DOCP-CHECK case=SKIP key=with-date OK rule="with an As-Of date it runs (verdict printed, judged > 0 or INCONCLUSIVE)"
+§DOCP-SKIP verdict=PASS judged=2 failed=0
+  §DOCP-CHECK case=REFUSE key=unknown-id OK rule="an unknown check id fails the process naming it, nothing written"
+§DOCP-REFUSE verdict=PASS judged=1 failed=0
+§DOCP-ALL judged=22 failed=0 verdict=PASS
+
+§CMD_EXIT 0
