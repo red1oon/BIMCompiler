@@ -1,0 +1,21 @@
+§FILM_CUE beat=cover t=0.000 frames=86 typing=0 answer_hold_frames=86 x1
+§FILM_CUE beat=c1a t=3.583 frames=314 typing=0 answer_hold_frames=314 x1
+§FILM_CUE beat=c1b t=16.667 frames=411 typing=0 answer_hold_frames=411 x1
+§FILM_CUE beat=c1b2 t=33.792 frames=334 typing=0 answer_hold_frames=334 x1
+§FILM_CUE beat=c1c t=47.708 frames=415 typing=0 answer_hold_frames=415 x1
+§FILM_CUE beat=c2 t=65.000 frames=432 typing=102 answer_hold_frames=330 x1
+§FILM_CUE beat=c3 t=83.000 frames=433 typing=153 answer_hold_frames=280 x1
+§FILM_CUE beat=c4a t=101.042 frames=267 typing=84 answer_hold_frames=183 x1
+§FILM_CUE beat=c4b t=112.167 frames=331 typing=67 answer_hold_frames=264 x1
+§FILM_CUE beat=c5a t=125.958 frames=367 typing=94 answer_hold_frames=273 x1
+§FILM_CUE beat=c5b t=141.250 frames=431 typing=139 answer_hold_frames=292 x1
+§FILM_CUE beat=c6a t=159.208 frames=579 typing=185 answer_hold_frames=394 x1
+§FILM_CUE beat=c6b t=183.333 frames=318 typing=50 answer_hold_frames=268 x1
+§FILM_CUE beat=c6c t=196.583 frames=501 typing=110 answer_hold_frames=391 x1
+§FILM_CUE beat=c7 t=217.458 frames=493 typing=176 answer_hold_frames=317 x1
+§FILM_CUE beat=c7b t=238.000 frames=662 typing=0 answer_hold_frames=662 x1
+§FILM_CUE beat=close t=265.583 frames=242 typing=0 answer_hold_frames=242 x1
+§FILM_CUE beat=invite t=275.667 frames=89 typing=0 answer_hold_frames=89 x1
+§FILM_CUE beat=last t=279.375 frames=122 typing=0 answer_hold_frames=122 x1
+§FILM_KEYS typed=940 returns=10
+§FILM_DONE dur=284.458 frames=6827 planned=6827
