@@ -50,6 +50,7 @@
 | 31 | Post-quantum hybrid grants | SPEC | ML-KEM-768 + ECDH P-256; W-PQ1-6; positioning rule "build -> witness -> say" | - | archive §31 |
 | 32 | Post-quantum result | RESULT | W-PQ PASS 9/9, 2 mutants; KEYGRANT 1,470 -> 2,934 B; team_keys PASS 46, mutants 9/9 | #3684 | archive §32 |
 | 33 | KEMKEY: upgrade devices enrolled before §31 | SPEC + RESULT | W-PQ-KEMKEY PASS 6/6, 2 mutants; pre-#3684 engine reads the new ledger with 0 differences | #3689 | §33 below |
+| 34 | Hybrid seal on closed books (ECDSA + hash-based SLH-DSA) | SPEC | W-PQ-SEAL S1-S5; this week's lattice news read | - | §34 below |
 
 ## §33 KEMKEY: upgrading devices enrolled before §31 (2026-12-04; owner: "proceed"; spec written before code, result below)
 - **Issue:** a device enrolled before #3684 has no roster KEM key, so every grant to it stays classic, and a classic grant opens with the ECDH key alone (W-PQ PQ4).
@@ -74,8 +75,37 @@
 - **Regressions:** unchanged (W-PQ 9, join 12, rotation 6, unwrap_memo 5, read_scope 41, opaque 17, cl3 16, team_keys 46 with the old engine, relay_metadata the same rows). The stand-in hosts of unwrap_memo and read_scope now enroll with `kemPub`, as the real hosts have since #3684.
 - **Limit (printed by the witness, `§PQK-LIMIT`):** a key period already granted classic stays exposed to anyone who copied it; only periods after a `pqRotate` (or a revoke rotation, which is now hybrid for upgraded devices) are protected.
 
+## §34 SPEC - the hybrid seal on closed books (2026-12-04; owner: "proceed with the signature slice"; written before code)
+**This week's news, read (owner: "link to the big news today"):**
+- Anthropic published four lattice papers on 2026-11-30. The repo is `github.com/anthropics/formal-math/tree/main/lattices`; per its README the results were "discovered by an internal research Claude model" and formalised in Lean 4. The Cryptography Incident Review Group's statement of the same day is `cirg.org/statements/1/`.
+- **What it is:** a QUANTUM, quasi-polynomial-time algorithm for some module-lattice problems, the family behind ML-KEM and ML-DSA. It finds "no improvement in classical attacks". Against the real parameter sets it "requires vastly more computation than the best previously known attacks" (it is "galactic"). The open question, in CIRG's words: "whether such improvements will actually reduce the cost of breaking the NIST standards".
+- **What CIRG advises:** keep migrating to post-quantum; "choose the highest security level each application can support"; "hybrids that combine schemes based on different mathematical foundations"; "agile systems so that individual schemes can be replaced quickly".
+- **Reported, not read:** Tom's Hardware (2026-12-03) reports an NSA advisory of 2026-12-02 urging an immediate move to post-quantum. The nsa.gov page refused the fetch (403), so nothing in it may be quoted.
+- **What it means for us:** our grants (§31) already combine two foundations, elliptic curve (ECDH) and lattice (ML-KEM), so a lattice break leaves today's ECDH strength. For signatures we therefore pick a HASH-BASED scheme, not the lattice ML-DSA: **SLH-DSA (FIPS 205), SHA2-256s**, the highest level. Its security rests only on the hash function, a third foundation, with no lattice and no curve. Moving the grants to ML-KEM-1024 (the highest level) is an owner decision, listed under Pending: about +400 B per grant, a new key format, agility already built (`kem_ct` and the key are typed by length).
+**Issue, read in code (bim-ootb `origin/main`):**
+- Every op of the books is signed with ECDSA P-256 by the edge key (`erp/erp_signer.js:14`), and the period close signs the new chain tip (`erp/erp_period_close.js:159`).
+- A forger with a quantum computer could re-sign an edited history under ECDSA.
+- **AND the period-close signature is never stored:** `closePeriod` returns `sig`, and `period_close_ui.js` only logs `signed=Y`. The closed books carry no seal at all today.
+**Design:**
+- **One hybrid seal per closed period, not per op.** The chain tip commits to every op of the period through the SHA-256 hash chain, so one seal covers the whole period. Daily ops keep their fast ECDSA. Message: `bim-erp-period-seal|v1|<period>|<tip>`, signed by BOTH the edge ECDSA key and an SLH-DSA-SHA2-256s key. The seal is valid only if BOTH verify (AND).
+- **Library:** `common/lib/noble-slh-dsa.js` (vendored `@noble/post-quantum` 0.7.1, SLH-DSA SHA2 128s/192s/256s, same provenance header as §31; not independently audited).
+- **Module `erp/erp_pq_seal.js`:** `ensureKey(store)`, `sealPeriod(db, closeResult, ecdsaSigner, key)` and `verifySeals(db, kernel, opts)`. Measured in Node 18: sign 6.3 s, verify 14 ms, signature 29,792 B, public key 64 B. In the browser it signs in a Web Worker, so the page does not freeze, with an inline fallback.
+- **Stored in the books:** table `pq_period_seal(period, tip, alg, ecdsa_pub, ecdsa_sig, slh_pub, slh_sig, sealed_at)` in the same sidecar DB, persisted with it. The seal is also offered as a small download `period-<n>-seal.json` beside the existing archive, which gives an offline copy.
+- **Key pinning, stated:** the SLH-DSA public key of the FIRST seal in the books is the pin, and a later seal under another SLH key is refused (key rotation signed by the old key is a later slice). This is trust on first seal: a forger must have planted their key before the first close, which is exactly when the ECDSA key was still unbroken.
+- **Host:** `period_close_ui.js` seals after `closePeriod` returns. Its page (`glassbowl.html`) loads the lib and the module, and `scripts/bump.js` handles the cache versions. No screen changes (twin rule: nothing the user sees differs).
+**Witness W-PQ-SEAL (`erp/tests/witness_pq_seal.js`):**
+- S1: a closed period gets a seal row in the books with both signatures valid.
+- S2, the post-quantum forger: holding the ECDSA private key, it edits one closing balance, re-seals the chain and re-signs with ECDSA. The hybrid verifier REFUSES it (the SLH-DSA check fails). CONTROL: an ECDSA-only verifier ACCEPTS the same forgery, which shows the threat is real.
+- S3: a forger with its OWN SLH-DSA key, re-sealing everything, is refused by the first-seal pin.
+- S4: one changed op inside the period breaks the chain, so the seal no longer matches.
+- S5: two closes give two seals under the same pinned key.
+- Cost: `§PQSEAL_COST` sign/verify ms and bytes.
+- Mutants: M1 the verifier ignores the SLH-DSA result -> S2 must FAIL; M2 the verifier takes the SLH-DSA key from the seal itself -> S3 must FAIL.
+**Out of scope (stated):** per-op signatures stay ECDSA. Release-bundle signing (`tools/sign_bundle.js`) and the relay envelopes are a later slice. The demo `PINNED_PUBKEY` in `erp_snapshot_sign.js` is untouched.
+
 ---
 ## OPEN ITEMS and owner decisions pending (in full)
+- **(2026-12-04, §34) Grants to ML-KEM-1024?** CIRG advises the highest security level each application can support. Our grants use ML-KEM-768 inside a hybrid with ECDH. Moving to 1024 costs about +400 B per grant and a new key format. Owner decides; recommended: yes, as the next agile step, after the seal.
 **Owner decisions pending (none actioned):**
 - **F2b lane tags (§30):** scalability versus a pseudonymous per-recipient volume. A coarse tag per class (HMAC of the lane key) lets a device list only its own lane. The carrier would then see how many objects sit under each tag (one pseudonymous group per recipient box and its message count; no identity, no kid). It does not remove the O(N) heads list. Alternative if that leak is unacceptable: an encrypted index object per writer (more writes, no group sizes visible).
 - **Legacy hardening (§18):** change the passwords of `system`, `superusr`, `gardenad`, `gardenusr` (and the web-service user's if default) and set `USER_PASSWORD_HASH=Y`; set `USER_LOCKING_MAX_LOGIN_ATTEMPT` and a password age; bind Jetty and Hazelcast to loopback or switch the host firewall on; publish Postgres on loopback or turn SSL on; keep the §17 role grants. None applied: they change the live pilot, and the parallel run `scripts/bridge/run_all.sh` logs in to legacy over web services, so a password change breaks the oracle until the runner config is updated. Owner's call.
@@ -127,7 +157,7 @@
 ---
 ## NEXT (in order)
 1. ~~KEMKEY~~ DONE (§33, #3689). Left for later: an admin button for `pqRotate` comes with F4 (the opaque relay needs the rollover note first).
-2. **Hybrid ML-DSA signatures**, books first (period-close snapshots must stay provable for years). Only then reconsider the positioning claim.
+2. **Hybrid seal on closed books (§34, IN PROGRESS 2026-12-04): ECDSA + hash-based SLH-DSA, chosen over ML-DSA after this week's lattice news.** Originally listed as hybrid ML-DSA signatures, books first (period-close snapshots must stay provable for years). Only then reconsider the positioning claim.
 3. **F2b lane tags:** get the owner decision (see Pending), then build and re-measure; until then the film keeps the interim line.
 4. **F3 fuzz** the parsers a hostile carrier or member reaches: `team_sync.js`, bundle reading, join and rollover bodies; then the 14 DROP files (pipo_packin first, then ledger_file, file_it, xlsx.mini.min.js, sap_agent).
 5. **F4 wire `publishRollover`/`pollRollover`** into `comm_phone.html` with a remove-member screen (admin calls `publishRollover` after the rotating visit; every visit calls `pollRollover` before its sync); then the cadence number.
@@ -145,3 +175,4 @@
 - 2026-12-04 — §31 spec and §32 result: post-quantum hybrid key grants (#3684), W-PQ PASS 9/9, 2 mutants.
 - 2026-12-04 — compacted; full history in prompts/archive/ERPSecurity_full_2026-12-04.md.
 - 2026-12-04 — §33 KEMKEY spec + result (#3689): W-PQ-KEMKEY PASS 6/6, 2 mutants; two defects found and fixed before merge; FILM_QUANTUM_HARVEST.md plan written.
+- 2026-12-04 — §34 spec: the hybrid seal on closed books (ECDSA + SLH-DSA-SHA2-256s), after reading this week's lattice papers and the CIRG statement; finding: the period-close signature is never stored today.
