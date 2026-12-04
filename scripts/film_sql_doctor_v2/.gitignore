@@ -21,3 +21,5 @@ out/film/work/
 out/film/verify*/
 out/vsc/
 out/profile_v7/
+out/chrome_profile/
+out/*.run.log
