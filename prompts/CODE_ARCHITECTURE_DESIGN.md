@@ -1471,8 +1471,14 @@ first. C is long and best done slowly, module by module, after B/D make ownershi
 | D | nothing new; the multi-publisher list already exists (`types/globals.gen.d.ts`) | D-1 where the questions list lives | needs B's `owner` field |
 | E | nothing; E0 done | E-1 the `PROVES:` header format | |
 | F | the F-1 headless Fetch-back button (browser-run go given 2026-11-16) | none (F-2 ceilings on 2026-11-30) | |
+| F+ | doctor / lens stubs: **DONE 2026-12-04** (§DOCTOR-STUBS, bim-ootb #3658) | none | |
 
 Ask the owner **one decision per message, with the recommendation** (START HERE 2). The recommendations are in each part and in ADVICE A.
+
+## §DOCTOR-STUBS — editor stubs for the SQL Doctor and the SQL lens (owner decision 2026-12-04)
+**Context:** the SQL lens (`prompts/SQL_DOCTOR.md` §D11) hands authoring to VS Code on the backend (owner, 2026-12-04: *"Proceed with such clear dichotomy"*) and asked to *"harden what we done on VSC ie ready witness logging stubs etc (as we been doing under resume VSC before)"*. **The one decision asked (with the recommendation):** may the doctor-rule stub refuse to let a rule ship without its planted fault? **Owner: *"Agree"* (2026-12-04).**
+**Built (bim-ootb PR #3658; editor-only files, nothing reaches the browser, §13 minimalism guard kept):** (1) `§DOC-GATE` in `sql/doctor/tests/witness_doctor.js`: the hard-coded `ids.length === 15` is replaced by a gate that READS the rules from `checks.js` and fails when a rule has no planted fault, a plant has no rule, or a rule id repeats; **control** `DOCTOR_GATE_CONTROL=1` adds a rule with no plant and the gate FAILS naming it (exit 1); normal run `§DOC-GATE rules=15 plants=15`, `§DOC-WITNESS-ALL judged=65 failed=0`. (2) four snippets in `.vscode/witness.code-snippets`: `doctorrule` (a `def({ id, statement, fix, legacy, run })` whose `judged === 0` means INCONCLUSIVE, with the reminder that it is not done until its plant exists), `doctorplant` (the `PL[...]` entry), `lenswitness` (OFF / ON / COVER with the independent count and the determinism control; **unedited it prints INCONCLUSIVE and exits 2**), `preflight` (the `// Implementing SPEC §X - Witness: W-NAME` line the Pre-Flight Citation rule asks for). (3) `scripts/tests/witness_editor_zero_code.js` `§EZC_DOCTOR_SNIPPETS`: the snippets exist, parse, carry their markers, the lens skeleton is INCONCLUSIVE unedited and PASSes once filled (the red control).
+**Why a gate and not only a snippet:** a snippet can be deleted from a file; a witness that counts rules from the code cannot be satisfied by editing a number. **Not done:** the same gate for the lens (its own witness list, step 2+); `W-LENS-*` stubs beyond the skeleton. **Pre-existing, not mine:** `§EZC_WORKSPACE ... verdict=INCONCLUSIVE` when run from a `/tmp/wt-*` worktree (identical on the untouched baseline).
 
 ## §M — re-measure before quoting
 
