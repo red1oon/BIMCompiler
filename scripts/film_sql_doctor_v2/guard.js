@@ -18,6 +18,9 @@ const plantedLine = hit[1] ? planted.split('\n')[Number(hit[1]) - 1] || '' : '';
 const resolved = {
   'find.diff': fnum.every((x) => !isNaN(x)) ? String(Math.round((fnum[0] - fnum[1]) * 100) / 100) : null,
   // the opened invoice's own fields (read from the page DOM by the shoot), each CROSS-CHECKED against the finding row's two numbers (an independent source in the same run)
+  // the verdict row the page printed: how many totals were judged and found; the found count is CROSS-CHECKED against the finding rows themselves
+  'how.judged': g((PB.findRows || [])[0], /^\[DOC-TOTALS\] FOUND judged=(\d+) found=\d+/), 'how.found': (() => { const k = g((PB.findRows || [])[0], /found=(\d+)/), n = (PB.findRows || []).filter((r) => /^\[DOC-TOTALS\] TotalLines /.test(r)).length; return k != null && Number(k) === n ? k : 'verdict ' + k + ' vs rows ' + n; })(),
+  'find.one': (PB.findRows || []).filter((r) => r.indexOf('(c_invoice ' + PB.invoice + ')') >= 0).length === 1 ? '1' : 'not one',
   'open.total': PB.open && Number(PB.open.total) === fnum[0] ? String(Number(PB.open.total)) : 'field ' + (PB.open && PB.open.total) + ' vs finding ' + fnum[0],
   'open.line': PB.openLine && Number(PB.openLine.value) === fnum[1] ? String(Number(PB.openLine.value)) : 'field ' + (PB.openLine && PB.openLine.value) + ' vs finding ' + fnum[1],
   'blame.found': /verdict=FOUND culprit=\d+ of=\d+/.test(PB.blame || '') && (PB.blameRows || []).some((r) => /changed by it: c_invoice /.test(r)) ? 'Y' : 'N',
