@@ -74,10 +74,14 @@ async function shoot(p, spec) {
     const strip = (o, drop) => { const c = {}; Object.keys(o).forEach((k) => { if (drop.indexOf(k) < 0 && o[k] != null) c[k] = o[k]; }); return c; };
     const hf = Object.assign(strip(tpl.h, ['c_invoice_id', 'c_invoice_uu', 'documentno', 'created', 'updated', 'dateprinted', 'ref_invoice_id', 'reversal_id', 'c_payment_id', 'c_cashline_id']), { docstatus: 'DR', docaction: 'CO', processed: 'N', posted: 'N', ispaid: 'N', totallines: 0, grandtotal: 0, documentno: 'FLY-1' });
     const ch = await apply({ op_type: 'CRUD_CREATE', key: 'c_invoice', table: 'c_invoice', verb: 'create', fields: hf, stdDefaults: { actor: 100, clientId: 11, orgId: hf.ad_org_id || 11 } });
-    FACTS.invoice = -ch.last;
+    // the header's key = -<its OWN kernel_ops row id>, found by its document number (the login commits rows of its own at the same time: "the newest row" is not the header; a race seen 2026-12-04)
+    const rowOf = (sql) => R(p, (q) => new Promise((res) => { let k = 0; const t = setInterval(() => { const r = window.__crud.kernelDb().exec(q); if ((r.length && r[0].values.length) || ++k > 150) { clearInterval(t); res(r.length && r[0].values.length ? r[0].values[0][0] : null); } }, 100); }), sql);
+    const hid = await rowOf("SELECT id FROM kernel_ops WHERE op_type='CRUD_CREATE' AND json_extract(parameters,'$.table')='c_invoice' AND json_extract(parameters,'$.fields.documentno')='FLY-1' ORDER BY id DESC LIMIT 1");
+    FACTS.invoice = -hid; L('header row id=' + hid + ' (by its document number) apply=' + JSON.stringify(ch));
     const lf = Object.assign(strip(tpl.l, ['c_invoiceline_id', 'c_invoiceline_uu', 'created', 'updated', 'c_invoice_id', 'm_inoutline_id', 'c_orderline_id', 'processed']), { c_invoice_id: FACTS.invoice, processed: 'N' });
     const sv = await apply({ op_type: 'CRUD_CREATE', key: 'c_invoiceline', table: 'c_invoiceline', verb: 'create', fields: lf, stdDefaults: { actor: 100, clientId: 11, orgId: lf.ad_org_id || 11 } });
-    FACTS.line = { linenetamt: lf.linenetamt, rows: sv, after_save: logs.filter((t) => /§MODEL-AFTER-SAVE/.test(t)).slice(-1)[0] || null };
+    const lid = await rowOf("SELECT id FROM kernel_ops WHERE op_type='CRUD_CREATE' AND json_extract(parameters,'$.table')='c_invoiceline' AND json_extract(parameters,'$.fields.c_invoice_id')=" + FACTS.invoice + ' ORDER BY id DESC LIMIT 1'); await W(800);
+    FACTS.line = { linenetamt: lf.linenetamt, rows: sv, row_id: lid, after_save: logs.filter((t) => /§MODEL-AFTER-SAVE table=c_invoiceline/.test(t)).slice(-1)[0] || null };
     L('draft invoice=' + FACTS.invoice + ' line rows=' + JSON.stringify(sv) + ' ' + FACTS.line.after_save);
   } else FACTS.invoice = JSON.parse(fs.readFileSync(path.join(OUT, 'page_before.json'), 'utf8')).invoice;
   const filterTree = (v) => R(p, (t) => { const f = document.getElementById('idmp-menu-filter'); f.value = t; f.dispatchEvent(new Event('input', { bubbles: true })); return new Promise((r) => setTimeout(r, 500)); }, v);

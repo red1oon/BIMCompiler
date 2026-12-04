@@ -1,37 +1,38 @@
 {
  "phase": "before",
- "tree": "4ffab7c3",
+ "tree": "a9794f98",
  "line47": "trx.update('c_invoice', inv, { totallines: N(total.add(D(10))), grandtotal: N(grand) });",
- "invoice": -6,
+ "invoice": -7,
  "line": {
   "linenetamt": 47.5,
   "rows": {
-   "first": 7,
-   "last": 9
+   "first": 8,
+   "last": 10
   },
+  "row_id": 8,
   "after_save": "§MODEL-AFTER-SAVE table=c_invoiceline ops=2 tables={\"c_invoicetax\":1,\"c_invoice\":1}"
  },
- "run": "§DOCTOR-RUN ran=1 skipped=0 findings=2 inconclusive=0 ms=82 asOf=none ops=0",
+ "run": "§DOCTOR-RUN ran=1 skipped=0 findings=2 inconclusive=0 ms=60 asOf=none ops=0",
  "findRows": [
   "[DOC-TOTALS] FOUND judged=66 found=2",
-  "[DOC-TOTALS] TotalLines 57.5 but its c_invoiceline lines sum to 47.5 (c_invoice -6)Blame",
+  "[DOC-TOTALS] TotalLines 57.5 but its c_invoiceline lines sum to 47.5 (c_invoice -7)Blame",
   "[DOC-TOTALS] TotalLines null but its c_orderline lines sum to 41.88 (c_order 1500003)Blame",
   "[DOC-TOTALS] rule from: MOrderLine.java public boolean updateHeaderTax | MInvoiceLine.java public boolean updateHeaderTax",
   "[DOC-TOTALS] repair through: re-save a line in its window; Void and re-enter if Completed - the doctor itself changes nothing"
  ],
- "blame": "§DOCTOR-BLAME check=DOC-TOTALS target=c_invoice|-6|totallines seen=Y verdict=FOUND culprit=4 of=5 probes=5 bound=5 books=page-fold folds=5 ms=418 baseBytes=34562048 ops=0",
+ "blame": "§DOCTOR-BLAME check=DOC-TOTALS target=c_invoice|-7|totallines seen=Y verdict=FOUND culprit=5 of=6 probes=5 bound=5 books=page-fold folds=5 ms=444 baseBytes=34562048 ops=0",
  "blameRows": [
-  "[DOC-TOTALS] made by transaction 4 of 5: Create c_invoiceline (new) (+2 ops) (by local, at 2026-12-04 07:02:28): 3 ops on c_invoiceline, c_invoicetax, c_invoiceProve",
-  "[DOC-TOTALS] created by it: c_invoiceline -7 (ad_client_id, ad_org_id, isactive, createdby, line, m_product_id)",
-  "[DOC-TOTALS] changed by it: c_invoice -6 (totallines, grandtotal, isfixedassetinvoice)",
-  "[DOC-TOTALS] 5 probes (bound 5) over 5 transactions on a copy, 418 ms. Nothing was changed."
+  "[DOC-TOTALS] made by transaction 5 of 6: Create c_invoiceline (new) (+2 ops) (by local, at 2026-12-04 07:11:44): 3 ops on c_invoiceline, c_invoicetax, c_invoiceProve",
+  "[DOC-TOTALS] created by it: c_invoiceline -8 (ad_client_id, ad_org_id, isactive, createdby, line, m_product_id)",
+  "[DOC-TOTALS] changed by it: c_invoice -7 (totallines, grandtotal, isfixedassetinvoice)",
+  "[DOC-TOTALS] 5 probes (bound 5) over 6 transactions on a copy, 444 ms. Nothing was changed."
  ],
- "prove": "§DOCTOR-PROVE check=DOC-TOTALS target=c_invoice|-6|totallines txn=4 verdict=NOT-OK gone=N new=0 changed=[] derived=2 of=5 ms=4723 ops=0",
+ "prove": "§DOCTOR-PROVE check=DOC-TOTALS target=c_invoice|-7|totallines txn=5 verdict=NOT-OK gone=N new=0 changed=[] derived=2 of=6 ms=4649 ops=0",
  "proveRows": [
-  "[DOC-TOTALS] Prove: transaction 4 of 5 re-derived with the code running now: the finding is STILL THERE (the code derives the same values: the wrong value comes with the saved record itself)",
+  "[DOC-TOTALS] Prove: transaction 5 of 6 re-derived with the code running now: the finding is STILL THERE (the code running now derives the same values as when it was saved)",
   "[DOC-TOTALS] what the code changed: nothing (the same ops as recorded)",
   "[DOC-TOTALS] new findings: 0",
-  "[DOC-TOTALS] NOT OK. Checked on a copy in 4723 ms; nothing was changed."
+  "[DOC-TOTALS] NOT OK. Checked on a copy in 4649 ms; nothing was changed."
  ],
  "errors": []
 }

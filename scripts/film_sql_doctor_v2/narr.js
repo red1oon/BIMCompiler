@@ -1,61 +1,51 @@
-// ⚠ DO NOT REMOVE — film 7 "CH 0 · The SQL Doctor" (prompts/FILM_IMMERSIVE_SOFTWARE.md FILM 7 SCRIPT v1, RULE shown-and-highlighted, ROLES), ENGLISH ONLY: the beats, what the voice says (F asks, M answers: the pictures explain) and, for each claim the voice makes,
-//   (a) the FACT it speaks: `says: [fact key, value, the words the voice uses]` and (b) the TARGET on screen that is HIGHLIGHTED while it is spoken: `targets: [{ key|claim, target, kind, rect }]`. Every figure in the words is built from out/facts.json (never typed here);
-//   guard.js resolves every `says` INDEPENDENTLY from the raw logs and FAILS the build if one is not as stated, if a number in the voice is not covered by a `says`, or if a spoken fact has no highlighted target (check S, structural half).
+// ⚠ DO NOT REMOVE — film 7 v2 "The Flying Doctor" (prompts/FILM_IMMERSIVE_SOFTWARE.md FILM 7 v2 SCRIPT; v1's RULE shown-and-highlighted, ROLES, house style), ENGLISH ONLY: the beats, what the voice says (F asks, M answers) and, for each claim,
+//   (a) the FACT it speaks: `says: [fact key, value, the words the voice uses]` and (b) the TARGET highlighted while it is spoken. Every figure is built from the SHOOT's own files (out/page_before.json, out/page_after.json,
+//   out/cmd_*.log, out/vsc.log), never typed here; guard.js resolves every `says` INDEPENDENTLY from those files and FAILS the build if one is not as stated or a number in the voice is not covered.
 'use strict';
-const fs = require('fs'), path = require('path');
-let F = null; try { F = JSON.parse(fs.readFileSync(path.join(__dirname, 'out', 'facts.json'), 'utf8')); } catch (e) { /* guard fails when facts.json is missing */ }
+const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, 'out');
+const J = (f) => { try { return JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')); } catch (e) { return {}; } }, T = (f) => { try { return fs.readFileSync(path.join(OUT, f), 'utf8'); } catch (e) { return ''; } };
 const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'], TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
-const W = (n) => { n = Math.round(n); if (n < 20) return ONES[n]; if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : ''); if (n < 1000) return ONES[Math.floor(n / 100)] + ' hundred' + (n % 100 ? ' ' + W(n % 100) : ''); return String(n); };
-const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1), digits = (s) => String(s).split('').map((c) => (c === '.' ? 'point' : ONES[+c])).join(' ');
-const S = (F && F.page && F.page.sections) || { A: { menu: [] }, B: {}, C: {} }, runM = /§DOCTOR-RUN ran=(\d+) skipped=(\d+) findings=(\d+) inconclusive=(\d+) ms=(\d+)/.exec(S.B.run || '') || [0, 0, 0, 0, 0, 0];
-const f = { ran: +runM[1], skipped: +runM[2], findings: +runM[3], inconclusive: +runM[4], ms: +runM[5], amount: ((/sum to ([\d.]+) /.exec((S.B.finding || {}).text || '')) || [0, ''])[1], links: ((F && F.proof) || { links: [0, 0] }).links[0], pairs: ((F && F.proof) || { pairs: [0, 0] }).pairs[0],
-  stories: ((F && F.proof) || { stories: [0, 0] }).stories[0], line: +(((F && F.tamper && /BROKEN\(line (\d+)/.exec(F.tamper.edited || '')) || [0, 0])[1]), plantBefore: +(S.C.beforeFound || 0), plantAfter: +(S.C.plantedFound || 0) };
-const BRK = process.env.NARR_BREAK || '';   // RED CONTROLS (guard_controls.js): each plants ONE defect that the guard must catch
-if (BRK === 'ran') f.ran += 1; if (BRK === 'amount') f.amount = '41.80';
-const secs = Math.round(f.ms / 1000);
-// a beat: id, F and M lines, says (fact -> words), targets (what is HIGHLIGHTED while the claim is spoken, and where its rectangle comes from)
+const W = (n) => { n = Math.round(n); if (n < 20) return ONES[n]; if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : ''); return String(n); };
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const PB = J('page_before.json'), PA = J('page_after.json'), GREP = T('cmd_grep.log'), inv = String(PB.invoice || '');
+const fr = ((PB.findRows || []).find((r) => r.indexOf('(c_invoice ' + inv + ')') >= 0) || ''), fm = /TotalLines ([\d.]+) but its c_invoiceline lines sum to ([\d.]+)/.exec(fr) || [0, 0, 0];
+const hit = (/^(\d+):.*\.add\(D\((\d+)\)\)/m.exec(GREP) || [0, 0, 0]), ms = (l) => +((/ ms=(\d+)/.exec(l || '') || [0, 0])[1]);
+const f = { diff: Math.round((+fm[1] - +fm[2]) * 100) / 100, hits: GREP.split('\n').filter((l) => /^\d+:/.test(l)).length, line: +hit[1], adds: +hit[2], blameMs: ms(PB.blame), proveMs: ms(PA.prove), invoice: inv };
+const BRK = process.env.NARR_BREAK || '';   // RED CONTROLS (guard_controls.js): each plants ONE defect the guard must catch
+if (BRK === 'line') f.line += 1;
+const blameWords = f.blameMs < 1000 ? 'under a second' : 'about ' + W(f.blameMs / 1000) + ' seconds', proveWords = 'about ' + W(f.proveMs / 1000) + ' seconds';
 const EN = [
   { id: 'cover', hold: 4.2, text: null },
-  { id: 'before', text: 'F: Sooner or later a total looks wrong. Where do you start? | M: Here, with a menu entry. It is installed, but switched off.',
-    says: [['plugin.before', 'INSTALLED', 'installed, but switched off']], targets: [{ key: 'plugin.before', claim: 'installed, but switched off', target: 'plugins_row_chip', kind: 'dom', rect: 'getBoundingClientRect of the SQL Doctor row .pe-chip / .oc-chip (out/shots)' }] },
-  { id: 'after', text: 'F: And switched on? | M: Switch it on, and it joins the menu, in the same folder as Sequence Check. It is for the people who debug the system: the system users and the reference company.',
-    says: [['menu.beside', 'Y', 'in the same folder as Sequence Check'], ['role.admin', '102', 'the reference company']], targets: [{ key: 'menu.beside', claim: 'in the same folder as Sequence Check', target: 'leaf_doctor+leaf_seqcheck', kind: 'dom', rect: 'the two #idmp-tree .idmp-row.leaf rects, in menu order (Sequence Check seqno 25, then SQL Doctor seqno 31; same folder, not adjacent)' }, { key: 'role.admin', claim: 'the reference company', target: 'login_gardenworld', kind: 'dom', rect: 'the GardenWorld Admin login row / header context' }] },
-  { id: 'idea', text: 'F: What does it do? | M: It reads your books against the rules the ERP already keeps, and shows what does not add up. It only reads. Nothing is changed.',
-    says: [['ops.zero', '0', 'only reads']], targets: [{ key: 'ops.zero', claim: 'It only reads. Nothing is changed.', target: 'card_idea_footnote', kind: 'card', rect: 'the card footnote box (cards.js plan.json)' }, { claim: 'reads your books against the rules', target: 'card_idea_boxes', kind: 'card', rect: 'the three boxes of the card in turn (plan.json)' }] },
-  { id: 'run', text: 'F: Does it take long? | M: On this sample company, about ' + W(secs) + ' seconds for ' + W(f.ran) + ' rules. It found ' + W(f.findings) + ' things to look at.',
-    says: [['run.ms', String(f.ms), 'about ' + W(secs) + ' seconds'], ['run.ran', String(f.ran), W(f.ran) + ' rules'], ['run.findings', String(f.findings), W(f.findings) + ' things to look at']],
-    targets: [{ key: 'run.ms', claim: 'about ' + W(secs) + ' seconds', target: 'inset_measured_time', kind: 'overlay', rect: 'the film\'s labelled inset "measured: ' + (f.ms / 1000).toFixed(1) + ' s (§DOCTOR-RUN)" (the page prints no time)' }, { key: 'run.ran', claim: W(f.ran) + ' rules', target: 'result_summary_ran', kind: 'dom', rect: 'the ".idmp-procresult .msg" number "' + f.ran + ' checks ran"' }, { key: 'run.findings', claim: W(f.findings) + ' things', target: 'result_summary_findings', kind: 'dom', rect: 'the ".msg" number "' + f.findings + ' findings"' }] },
-  { id: 'finding', text: 'F: Which one first? | M: A total that is empty, while its lines add up to ' + digits(f.amount) + '. Click it, and the order opens. No hunting for the number.',
-    says: [['finding.amount', f.amount, 'its lines add up to ' + digits(f.amount)], ['zoom.landed', 'Y', 'the order opens']],
-    targets: [{ key: 'finding.amount', claim: 'a total that is empty, while its lines add up to ' + digits(f.amount), target: 'finding_row', kind: 'dom', rect: 'the DOC-TOTALS .pl-row: it says TotalLines null and the sum 41.88 (a sum: no single field shows it)' }, { key: 'zoom.landed', claim: 'the order opens', target: 'record_open', kind: 'dom', rect: 'the opened Sales Order header (window 143, record 1500003): its Document No row' }, { claim: 'No hunting for the number', target: 'record_total', kind: 'dom', rect: 'the empty Total Lines field of the opened order' }] },
-  { id: 'honest', text: 'F: And the rules that found nothing? | M: ' + cap(W(f.inconclusive)) + ' had nothing to look at. It says so. It does not call that clean.',
-    says: [['run.inconclusive', String(f.inconclusive), W(f.inconclusive) + ' had nothing to look at']], targets: [{ key: 'run.inconclusive', claim: W(f.inconclusive) + ' had nothing to look at', target: 'inconclusive_rows', kind: 'dom', rect: 'the two INCONCLUSIVE .pl-row rects (DUP-TAXID, IMPORT-ERROR)' }, { claim: 'It does not call that clean', target: 'inconclusive_note', kind: 'dom', rect: 'the words "(nothing to look at: not clean)" in those rows' }] },
-  { id: 'source', text: 'F: Why should I trust a rule? | M: Each one points to where it comes from in the original iDempiere code: the file, the method, the line. Open the link, and you are on that method.',
-    says: [['source.ok', 'Y', 'you are on that method']], targets: [{ key: 'source.ok', claim: 'the file, the method, the line', target: 'term_rule_line', kind: 'terminal', rect: 'the typed command\'s "rule:" output line (terminal strip cell rect)' }, { claim: 'you are on that method', target: 'editor_method', kind: 'editor', rect: 'the method name in the opened Java file (revealRange rect)' }] },
-  { id: 'owner', text: 'F: And in this ERP? | M: It names the code here that owns the table, the same list you get when you point at a field.',
-    says: [['owner.lines', 'Y', 'the code here that owns the table']], targets: [{ key: 'owner.lines', claim: 'the code here that owns the table', target: 'term_code_lines+editor_erp_line', kind: 'terminal', rect: 'the "code:" output lines, then the opened ERP line' }] },
-  { id: 'proof', text: 'F: Is that checked, or just claimed? | M: Checked. ' + cap(W(f.links)) + ' of ' + W(f.links) + ' links land on their method. ' + cap(W(f.pairs)) + ' of ' + W(f.pairs) + ' code lists match the field list.',
-    says: [['proof.links', String(f.links), W(f.links) + ' of ' + W(f.links) + ' links'], ['proof.pairs', String(f.pairs), W(f.pairs) + ' of ' + W(f.pairs) + ' code lists']],
-    targets: [{ key: 'proof.links', claim: W(f.links) + ' of ' + W(f.links) + ' links land', target: 'card_proof_fig1', kind: 'card', rect: 'the first figure of the proof card (plan.json)' }, { key: 'proof.pairs', claim: W(f.pairs) + ' of ' + W(f.pairs) + ' code lists', target: 'card_proof_fig2', kind: 'card', rect: 'the second figure of the proof card (plan.json)' }] },
-  { id: 'fix', text: 'F: Can it fix the problem? | M: It never changes anything. It names the ERP\'s own repair: for a wrong total, re-save a line, or void and re-enter.',
-    says: [['fix.line', 'Y', 'names the ERP\'s own repair']], targets: [{ key: 'fix.line', claim: 'It names the ERP\'s own repair', target: 'repair_row', kind: 'dom', rect: 'the "[DOC-TOTALS] repair through:" .pl-row' }, { claim: 'It never changes anything', target: 'repair_row_tail', kind: 'dom', rect: 'the words "the doctor itself changes nothing" at the end of that row' }] },
-  { id: 'event', text: 'F: Does it cry wolf? | M: We plant a mistake on a copy of an order. One more finding, and only that one.',
-    says: [['plant.delta', String(f.plantAfter - f.plantBefore), 'One more finding'], ['plant.delta', String(f.plantAfter - f.plantBefore), 'only that one']],
-    targets: [{ key: 'plant.delta', claim: 'One more finding', target: 'summary_before+summary_planted', kind: 'dom', rect: 'the findings count in the two summaries, boxed in turn' }, { claim: 'only that one', target: 'planted_row', kind: 'dom', rect: 'the planted DOC-TOTALS .pl-row (c_order 100)' }] },
-  { id: 'tamper', text: 'F: And if someone edits the change log? | M: Same file, a number changed. It stops at line ' + W(f.line) + ', and the ERP\'s own checker agrees.',
-    says: [['tamper.line', String(f.line), 'stops at line ' + W(f.line)], ['tamper.kernel', 'same', 'the ERP\'s own checker agrees']],
-    targets: [{ claim: 'a number changed', target: 'term_edited_digit', kind: 'terminal', rect: 'the edited number in the diff of the two files (the "seq":N token of the > line)' }, { key: 'tamper.line', claim: 'stops at line ' + W(f.line), target: 'term_broken_line', kind: 'terminal', rect: 'the "chain=BROKEN(line ' + f.line + '" output line of the typed command' }, { key: 'tamper.kernel', claim: 'the ERP\'s own checker agrees', target: 'term_kernel_line', kind: 'terminal', rect: 'the kernel verifier\'s own output line (lower panel)' }] },
-  { id: 'five', text: 'M: So: what is wrong, which record, why it is a rule, how to repair it safely, and whether the log was touched. Five answers. Read-only.',
-    says: [['five.count', '5', 'Five answers']], targets: [{ key: 'five.count', claim: 'what is wrong ... whether the log was touched', target: 'card_five_lines', kind: 'card', rect: 'each of the five lines of the card in order (plan.json)' }] },
-  { id: 'roadmap', text: 'F: What is not there yet? | M: Going back to an earlier moment inside the page. A history window. A label on every saved change. Not built yet.',
-    says: [], targets: [{ claim: 'going back ... a history window ... a label ... not built yet', target: 'card_roadmap_lines', kind: 'card', rect: 'each roadmap line, then the label "not built yet" (plan.json)' }] },
-  { id: 'invite', text: 'M: Still on trial. Testers are welcome.', says: [], targets: [{ claim: 'Still on trial. Testers are welcome.', target: 'card_invite_lines', kind: 'card', rect: 'the two sentences of the invitation card (plan.json)' }] },
+  { id: 'find', text: 'F: This invoice total is ' + W(f.diff) + ' too high. Which save did that? | M: The doctor finds it. Click Blame, next to it.',
+    says: [['find.diff', String(f.diff), W(f.diff) + ' too high']],
+    targets: [{ key: 'find.diff', claim: W(f.diff) + ' too high', target: 'finding_row', kind: 'dom', rect: 'the DOC-TOTALS .pl-row of the Draft invoice: TotalLines vs the sum of its lines' }, { claim: 'Click Blame', target: 'blame_link', kind: 'dom', rect: 'the Blame follow-up link on that row' }] },
+  { id: 'blame', text: 'M: Blame names the save: a new invoice line. That same save wrote the invoice total.',
+    says: [['blame.found', 'Y', 'names the save']],
+    targets: [{ key: 'blame.found', claim: 'names the save: a new invoice line', target: 'culprit_row', kind: 'dom', rect: 'the "made by transaction" row' }, { claim: 'That same save wrote the invoice total', target: 'changed_row', kind: 'dom', rect: 'the "changed by it: c_invoice" row (totallines)' }] },
+  { id: 'control', text: 'F: With the code we run now, is it still wrong? | M: Press Prove. Still there.',
+    says: [['control.still', 'Y', 'Still there']],
+    targets: [{ claim: 'Press Prove', target: 'control_verdict', kind: 'dom', rect: 'the NOT OK row of Prove' }, { key: 'control.still', claim: 'Still there', target: 'control_row', kind: 'dom', rect: 'the "the finding is STILL THERE" row' }] },
+  { id: 'line', text: 'F: Which code writes that total? | M: Search for it. ' + cap(W(f.hits)) + ' line: line ' + W(f.line) + '. It adds ' + W(f.adds) + '. We planted that bug for this film.',
+    says: [['line.hits', String(f.hits), cap(W(f.hits)) + ' line'], ['line.no', String(f.line), 'line ' + W(f.line)], ['line.adds', String(f.adds), 'It adds ' + W(f.adds)]],
+    targets: [{ key: 'line.hits', claim: cap(W(f.hits)) + ' line', target: 'term_grep_line', kind: 'terminal', rect: 'the one output line of the typed search' }, { key: 'line.no', claim: 'line ' + W(f.line), target: 'term_grep_line', kind: 'terminal', rect: 'the same line, its number' }, { key: 'line.adds', claim: 'It adds ' + W(f.adds), target: 'editor_bug', kind: 'editor', rect: 'the planted .add(D(10)) in VS Code (vsc_rects.js)' }] },
+  { id: 'fix', text: 'M: Take out the ' + W(f.adds) + '. Save the file.',
+    says: [['fix.removed', String(f.adds), 'Take out the ' + W(f.adds)], ['fix.saved', 'Y', 'Save the file']],
+    targets: [{ key: 'fix.removed', claim: 'Take out the ' + W(f.adds), target: 'editor_fix', kind: 'editor', rect: 'the fixed totallines: N(total) in VS Code (vsc_rects.js)' }, { key: 'fix.saved', claim: 'Save the file', target: 'editor_fix', kind: 'editor', rect: 'the same, after the save (out/vsc.log §VSC_FIX saved=true)' }] },
+  { id: 'prove', text: 'F: Is it really fixed? | M: Reload, and press Prove. It replays that same save on a copy, with the fixed code. Gone. Nothing new. Your books were not touched.',
+    says: [['prove.gone', 'Y', 'Gone'], ['prove.new', '0', 'Nothing new'], ['prove.ops', '0', 'Your books were not touched']],
+    targets: [{ claim: 'with the fixed code', target: 'prove_changed', kind: 'dom', rect: 'the "what the code changed" row: totallines recorded -> re-derived' }, { key: 'prove.gone', claim: 'Gone', target: 'prove_gone', kind: 'dom', rect: 'the "the finding is GONE" row' }, { key: 'prove.new', claim: 'Nothing new', target: 'prove_new', kind: 'dom', rect: 'the "new findings: 0" row' }, { key: 'prove.ops', claim: 'Your books were not touched', target: 'prove_ok', kind: 'dom', rect: 'the "OK ... nothing was changed" row' }] },
+  { id: 'git', text: 'M: Then the usual. The test passes. Commit.',
+    says: [['git.test', 'PASS', 'The test passes'], ['git.commit', 'Y', 'Commit']],
+    targets: [{ claim: 'Then the usual', target: 'term_diff_lines', kind: 'terminal', rect: 'the one-line diff (- / + lines)' }, { key: 'git.test', claim: 'The test passes', target: 'term_test_line', kind: 'terminal', rect: 'the §PRV verdict=PASS line' }, { key: 'git.commit', claim: 'Commit', target: 'term_commit_line', kind: 'terminal', rect: 'the commit line (hash + message)' }] },
+  { id: 'speed', text: 'F: How long did that take? | M: Blame, ' + blameWords + '. Prove, ' + proveWords + '.',
+    says: [['speed.blame', String(f.blameMs), blameWords], ['speed.prove', String(f.proveMs), proveWords]],
+    targets: [{ key: 'speed.blame', claim: blameWords, target: 'card_speed_lines', kind: 'card', rect: 'the Blame line of the speed card (plan.json)' }, { key: 'speed.prove', claim: proveWords, target: 'card_speed_lines', kind: 'card', rect: 'the Prove line of the speed card (plan.json)' }] },
+  { id: 'limits', text: 'M: Prove replays saves made in a window. A process run is not recorded yet, and Prove says so.',
+    says: [], targets: [{ claim: 'Prove replays saves made in a window ... Prove says so', target: 'card_limits_lines', kind: 'card', rect: 'each line of the limits card in turn (plan.json)' }] },
   { id: 'close', hold: 14, text: null }
 ];
-if (BRK === 'notarget') EN.find((b) => b.id === 'finding').targets = [];            // a spoken fact with no highlighted target
-if (BRK === 'jargon') EN.find((b) => b.id === 'idea').text = EN.find((b) => b.id === 'idea').text.replace('rules', 'invariants');   // a banned word in the voice
-if (BRK === 'number') EN.find((b) => b.id === 'honest').text = EN.find((b) => b.id === 'honest').text.replace('had nothing', 'had nothing, out of seventeen');   // a number the voice says that no fact covers
-if (BRK === 'unmeasured') EN.find((b) => b.id === 'fix').targets.forEach((t) => { if (t.target === 'repair_row') t.target = 'repair_row_unmeasured'; });   // a DOM target the shoot never measured
-if (BRK === 'repair') EN.find((b) => b.id === 'event').text += ' We repair it, and the count is back where it started.';   // narrating what the facts could not show
-// the figures the CARDS print (cards.js reads these; never typed there)
-module.exports = { EN, W, cap, digits, f, S, secs };
+if (BRK === 'notarget') EN.find((b) => b.id === 'prove').targets = [];
+if (BRK === 'jargon') EN.find((b) => b.id === 'blame').text = EN.find((b) => b.id === 'blame').text.replace('save', 'transaction');
+if (BRK === 'number') EN.find((b) => b.id === 'limits').text += ' We tested it twelve times.';
+if (BRK === 'unmeasured') EN.find((b) => b.id === 'prove').targets.forEach((t) => { if (t.target === 'prove_gone') t.target = 'prove_gone_unmeasured'; });
+module.exports = { EN, W, cap, f, blameWords, proveWords };

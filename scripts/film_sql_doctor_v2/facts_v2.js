@@ -16,7 +16,7 @@ if (STEP === 'line') {
   const d = T('diff', 'git diff --stat && git diff -U0 erp/model_invoice.js | grep "^[-+] "');
   if (!/1 file changed, 1 insertion\(\+\), 1 deletion\(-\)/.test(d.out) || !/^- .*total\.add\(D\(10\)\)/m.test(d.out) || !/^\+ .*totallines: N\(total\),/m.test(d.out)) { bad++; L('FAIL the diff is not the one-line fix'); }
   const w = T('test', 'node erp/tests/witness_prove_page.js 2>&1 | grep -E "§PRV verdict"'); if (!/§PRV verdict=PASS judged=\d+ failed=0/.test(w.out)) { bad++; L('FAIL the test line'); }
-  const c = T('commit', 'git -c user.name=film -c user.email=film@localhost commit -qam "fix: the invoice header total is the sum of its lines (model_invoice.js:47)" && git log --oneline -1');
+  const c = T('commit', 'git commit -qam "fix: invoice total = the sum of its lines" && git log --oneline -1');
   if (c.r.status !== 0) { bad++; L('FAIL the commit'); }
 }
 L('VERDICT step=' + STEP + ' ' + (bad ? 'FAIL' : 'PASS')); process.exit(bad ? 1 : 0);

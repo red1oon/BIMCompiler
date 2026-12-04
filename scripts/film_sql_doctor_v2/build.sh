@@ -1,13 +1,13 @@
 #!/bin/bash
-# ⚠ DO NOT REMOVE — build the film "CH 0 · The SQL Doctor" (prompts/FILM_IMMERSIVE_SOFTWARE.md FILM 7; pattern of scripts/film_immersive_software/build.sh) end to end, English only, CPU only (CUDA hidden from the voice, Chrome --disable-gpu). No paid call. No server is asked anything.
-# READ every log under out/film/ after the run; an exit code is not evidence. Needs, in order: facts.js (out/facts.json) -> shoot_erp.js (out/stills) -> vsc_shoot.sh + vsc_rects.js (out/vsc) -> cards.js (out/cards) -> scenes.js (out/film/scenes.json).
+# ⚠ DO NOT REMOVE — build the film "CH 0 · The Flying Doctor" (prompts/FILM_IMMERSIVE_SOFTWARE.md FILM 7 v2 SCRIPT; pattern of scripts/film_immersive_software/build.sh) end to end, English only, CPU only (CUDA hidden from the voice, Chrome --disable-gpu). No paid call. No server is asked anything.
+# READ every log under out/film/ after the run; an exit code is not evidence. Needs, in order: ./shoot_all.sh (out/page_*.json, out/stills, out/vsc, out/cmd_*.log) -> cards.js (out/cards) -> scenes.js (out/film/scenes.json).
 # steps: guard -> measure the voice -> beat lengths -> the narration with real cues -> fit the voice -> word times (faster-whisper) -> the picture (claims -> highlight windows) -> mux + captions -> the key sounds -> checks (K2, shown pixels in the ENCODED file).
 # Usage: [OUTMP4=...] ./build.sh        Refuses to overwrite an existing output.
 set -e; cd "$(dirname "$0")"; HERE="$PWD"; OD="$HERE/out/film"; W="$OD/work"; mkdir -p "$W/fm" "$W/fit"
-OUTMP4="${OUTMP4:-$HOME/Videos/SQL_Doctor_CH0_EN_AFTER_$(date +%F)_v1.mp4}"; [ -e "$OUTMP4" ] && { echo "§REFUSED $OUTMP4 exists (never overwritten); set OUTMP4="; exit 5; }
+OUTMP4="${OUTMP4:-$HOME/Videos/SQL_Doctor_FlyingDoctor_EN_AFTER_$(date +%F)_v1.mp4}"; [ -e "$OUTMP4" ] && { echo "§REFUSED $OUTMP4 exists (never overwritten); set OUTMP4="; exit 5; }
 PY=~/.local/share/film_narration/venv/bin/python; FITD="$HERE/../film_replication_engine/film6/fit6"; FIT="$FITD/fit_kokoro_v3_k.py"; MUX="$FITD/mux_two_pass.py"; HEAD="$HERE/../../prompts/film_narration_ass_head.txt"; KEYVOL="${KEYVOL:-0.8}"
 export CUDA_VISIBLE_DEVICES=""
-for f in facts.json stills/plan.json vsc/rects.json cards/plan.json film/scenes.json; do [ -s "out/$f" ] || { echo "§MISSING out/$f (run the earlier steps)"; exit 3; }; done
+for f in page_before.json page_after.json stills/plan.json vsc/rects.json cards/plan.json film/scenes.json; do [ -s "out/$f" ] || { echo "§MISSING out/$f (run the earlier steps)"; exit 3; }; done
 if [ -z "${REUSE_VOICE:-}" ]; then
 node guard.js > $OD/guard.log 2>&1 || { echo "§GUARD_FAIL see $OD/guard.log"; exit 3; }; grep VERDICT $OD/guard.log
 node timeline.js tsv measure > $OD/tsv_measure.log 2>&1
