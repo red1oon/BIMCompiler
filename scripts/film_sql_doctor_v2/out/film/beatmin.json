@@ -1,0 +1,20 @@
+{
+ "find": 7.34,
+ "find_speech": 5.84,
+ "blame": 6.8,
+ "blame_speech": 5.3,
+ "control": 5.16,
+ "control_speech": 3.66,
+ "line": 9.25,
+ "line_speech": 7.75,
+ "fix": 3.54,
+ "fix_speech": 2.04,
+ "prove": 10.93,
+ "prove_speech": 9.43,
+ "git": 3.76,
+ "git_speech": 2.26,
+ "speed": 6.06,
+ "speed_speech": 4.56,
+ "limits": 7.58,
+ "limits_speech": 6.08
+}

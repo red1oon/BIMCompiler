@@ -1,0 +1,71 @@
+{
+ "beats": [
+  {
+   "id": "cover",
+   "start_f": 0,
+   "frames": 101,
+   "typing_f": 0
+  },
+  {
+   "id": "find",
+   "start_f": 101,
+   "frames": 176,
+   "typing_f": 0
+  },
+  {
+   "id": "blame",
+   "start_f": 277,
+   "frames": 163,
+   "typing_f": 0
+  },
+  {
+   "id": "control",
+   "start_f": 440,
+   "frames": 124,
+   "typing_f": 0
+  },
+  {
+   "id": "line",
+   "start_f": 564,
+   "frames": 393,
+   "typing_f": 171
+  },
+  {
+   "id": "fix",
+   "start_f": 957,
+   "frames": 85,
+   "typing_f": 0
+  },
+  {
+   "id": "prove",
+   "start_f": 1042,
+   "frames": 262,
+   "typing_f": 0
+  },
+  {
+   "id": "git",
+   "start_f": 1304,
+   "frames": 453,
+   "typing_f": 363
+  },
+  {
+   "id": "speed",
+   "start_f": 1757,
+   "frames": 145,
+   "typing_f": 0
+  },
+  {
+   "id": "limits",
+   "start_f": 1902,
+   "frames": 182,
+   "typing_f": 0
+  },
+  {
+   "id": "close",
+   "start_f": 2084,
+   "frames": 336,
+   "typing_f": 0
+  }
+ ],
+ "total_f": 2420
+}

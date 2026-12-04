@@ -1,0 +1,461 @@
+[
+ {
+  "beat": "find",
+  "claim": "ten too high",
+  "scene": "find",
+  "key": "finding_row",
+  "turn": false,
+  "rects": [
+   {
+    "x": 233,
+    "y": 703,
+    "w": 1454,
+    "h": 55
+   }
+  ],
+  "on_f": 125,
+  "off_f": 156,
+  "on_s": 5.208,
+  "off_s": 6.5,
+  "word_on_s": 5.51,
+  "word_off_s": 6.21
+ },
+ {
+  "beat": "find",
+  "claim": "Click Blame",
+  "scene": "find",
+  "key": "blame_link",
+  "turn": false,
+  "rects": [
+   {
+    "x": 1301,
+    "y": 714,
+    "w": 73,
+    "h": 34
+   }
+  ],
+  "on_f": 211,
+  "off_f": 239,
+  "on_s": 8.792,
+  "off_s": 9.958,
+  "word_on_s": 9.11,
+  "word_off_s": 9.65
+ },
+ {
+  "beat": "blame",
+  "claim": "names the save: a new invoice line",
+  "scene": "blame",
+  "key": "culprit_row",
+  "turn": false,
+  "rects": [
+   {
+    "x": 233,
+    "y": 600,
+    "w": 1454,
+    "h": 94
+   }
+  ],
+  "on_f": 285,
+  "off_f": 356,
+  "on_s": 11.875,
+  "off_s": 14.833,
+  "word_on_s": 12.16,
+  "word_off_s": 14.52
+ },
+ {
+  "beat": "blame",
+  "claim": "That same save wrote the invoice total",
+  "scene": "blame",
+  "key": "changed_row",
+  "turn": false,
+  "rects": [
+   {
+    "x": 233,
+    "y": 748,
+    "w": 1454,
+    "h": 55
+   }
+  ],
+  "on_f": 354,
+  "off_f": 414,
+  "on_s": 14.75,
+  "off_s": 17.25,
+  "word_on_s": 15.04,
+  "word_off_s": 16.94
+ },
+ {
+  "beat": "control",
+  "claim": "Press Prove",
+  "scene": "control",
+  "key": "control_verdict",
+  "turn": false,
+  "rects": [
+   {
+    "x": 233,
+    "y": 778,
+    "w": 1454,
+    "h": 53
+   }
+  ],
+  "on_f": 498,
+  "off_f": 523,
+  "on_s": 20.75,
+  "off_s": 21.792,
+  "word_on_s": 21.07,
+  "word_off_s": 21.51
+ },
+ {
+  "beat": "control",
+  "claim": "Still there",
+  "scene": "control",
+  "key": "control_row",
+  "turn": false,
+  "rects": [
+   {
+    "x": 233,
+    "y": 575,
+    "w": 1454,
+    "h": 94
+   }
+  ],
+  "on_f": 509,
+  "off_f": 539,
+  "on_s": 21.208,
+  "off_s": 22.458,
+  "word_on_s": 21.51,
+  "word_off_s": 22.15
+ },
+ {
+  "beat": "line",
+  "claim": "One line: line forty-seven",
+  "scene": "line_end",
+  "key": "term_grep_line",
+  "turn": false,
+  "rects": [
+   {
+    "x": 34,
+    "y": 50,
+    "w": 1852,
+    "h": 36
+   }
+  ],
+  "on_f": 802,
+  "off_f": 849,
+  "on_s": 33.417,
+  "off_s": 35.375,
+  "word_on_s": 33.71,
+  "word_off_s": 35.07
+ },
+ {
+  "beat": "line",
+  "claim": "It adds ten",
+  "scene": "line_end",
+  "key": "editor_bug",
+  "turn": false,
+  "rects": [
+   {
+    "x": 1113,
+    "y": 609,
+    "w": 196,
+    "h": 41
+   }
+  ],
+  "on_f": 849,
+  "off_f": 882,
+  "on_s": 35.375,
+  "off_s": 36.75,
+  "word_on_s": 35.69,
+  "word_off_s": 36.43
+ },
+ {
+  "beat": "fix",
+  "claim": "Take out the ten. Save the file",
+  "scene": "fix_end",
+  "key": "editor_fix",
+  "turn": false,
+  "rects": [
+   {
+    "x": 775,
+    "y": 609,
+    "w": 357,
+    "h": 41
+   }
+  ],
+  "on_f": 957,
+  "off_f": 1016,
+  "on_s": 39.875,
+  "off_s": 42.333,
+  "word_on_s": 40.17,
+  "word_off_s": 42.05
+ },
+ {
+  "beat": "prove",
+  "claim": "with the fixed code",
+  "scene": "prove",
+  "key": "prove_changed",
+  "turn": false,
+  "rects": [
+   {
+    "x": 233,
+    "y": 648,
+    "w": 1454,
+    "h": 55
+   }
+  ],
+  "on_f": 1164,
+  "off_f": 1203,
+  "on_s": 48.5,
+  "off_s": 50.125,
+  "word_on_s": 48.82,
+  "word_off_s": 49.82
+ },
+ {
+  "beat": "prove",
+  "claim": "Gone",
+  "scene": "prove",
+  "key": "prove_gone",
+  "turn": false,
+  "rects": [
+   {
+    "x": 233,
+    "y": 593,
+    "w": 1454,
+    "h": 55
+   }
+  ],
+  "on_f": 1188,
+  "off_f": 1221,
+  "on_s": 49.5,
+  "off_s": 50.875,
+  "word_on_s": 49.82,
+  "word_off_s": 50.56
+ },
+ {
+  "beat": "prove",
+  "claim": "Nothing new",
+  "scene": "prove",
+  "key": "prove_new",
+  "turn": false,
+  "rects": [
+   {
+    "x": 233,
+    "y": 703,
+    "w": 1454,
+    "h": 55
+   }
+  ],
+  "on_f": 1206,
+  "off_f": 1243,
+  "on_s": 50.25,
+  "off_s": 51.792,
+  "word_on_s": 50.56,
+  "word_off_s": 51.48
+ },
+ {
+  "beat": "prove",
+  "claim": "Your books were not touched",
+  "scene": "prove",
+  "key": "prove_ok",
+  "turn": false,
+  "rects": [
+   {
+    "x": 233,
+    "y": 757,
+    "w": 1454,
+    "h": 53
+   }
+  ],
+  "on_f": 1228,
+  "off_f": 1276,
+  "on_s": 51.167,
+  "off_s": 53.167,
+  "word_on_s": 51.48,
+  "word_off_s": 52.86
+ },
+ {
+  "beat": "git",
+  "claim": "Then the usual",
+  "scene": "git_end",
+  "key": "term_diff_lines",
+  "turn": false,
+  "rects": [
+   {
+    "x": 34,
+    "y": 86,
+    "w": 1852,
+    "h": 36
+   },
+   {
+    "x": 34,
+    "y": 122,
+    "w": 1852,
+    "h": 36
+   }
+  ],
+  "on_f": 1668,
+  "off_f": 1698,
+  "on_s": 69.5,
+  "off_s": 70.75,
+  "word_on_s": 69.8,
+  "word_off_s": 70.46
+ },
+ {
+  "beat": "git",
+  "claim": "The test passes",
+  "scene": "git_end",
+  "key": "term_test_line",
+  "turn": false,
+  "rects": [
+   {
+    "x": 34,
+    "y": 194,
+    "w": 1852,
+    "h": 36
+   }
+  ],
+  "on_f": 1684,
+  "off_f": 1724,
+  "on_s": 70.167,
+  "off_s": 71.833,
+  "word_on_s": 70.46,
+  "word_off_s": 71.52
+ },
+ {
+  "beat": "git",
+  "claim": "Commit",
+  "scene": "git_end",
+  "key": "term_commit_line",
+  "turn": false,
+  "rects": [
+   {
+    "x": 34,
+    "y": 266,
+    "w": 1852,
+    "h": 36
+   }
+  ],
+  "on_f": 1709,
+  "off_f": 1731,
+  "on_s": 71.208,
+  "off_s": 72.125,
+  "word_on_s": 71.52,
+  "word_off_s": 71.84
+ },
+ {
+  "beat": "speed",
+  "claim": "under a second",
+  "scene": "card_speed",
+  "key": "card_speed_lines",
+  "turn": false,
+  "rects": [
+   {
+    "x": 300,
+    "y": 346,
+    "w": 1320,
+    "h": 100
+   },
+   {
+    "x": 300,
+    "y": 462,
+    "w": 1320,
+    "h": 100
+   }
+  ],
+  "on_f": 1804,
+  "off_f": 1834,
+  "on_s": 75.167,
+  "off_s": 76.417,
+  "word_on_s": 75.45,
+  "word_off_s": 76.11
+ },
+ {
+  "beat": "speed",
+  "claim": "about five seconds",
+  "scene": "card_speed",
+  "key": "card_speed_lines",
+  "turn": false,
+  "rects": [
+   {
+    "x": 300,
+    "y": 346,
+    "w": 1320,
+    "h": 100
+   },
+   {
+    "x": 300,
+    "y": 462,
+    "w": 1320,
+    "h": 100
+   }
+  ],
+  "on_f": 1839,
+  "off_f": 1875,
+  "on_s": 76.625,
+  "off_s": 78.125,
+  "word_on_s": 76.91,
+  "word_off_s": 77.83
+ },
+ {
+  "beat": "limits",
+  "claim": "Prove replays saves made in a window ... Prove says so",
+  "scene": "card_limits",
+  "key": "card_limits_lines#0",
+  "turn": true,
+  "rects": [
+   {
+    "x": 300,
+    "y": 356,
+    "w": 1320,
+    "h": 100
+   }
+  ],
+  "on_f": 1902,
+  "off_f": 1957,
+  "on_s": 79.25,
+  "off_s": 81.542,
+  "word_on_s": 79.55,
+  "word_off_s": 85.53
+ },
+ {
+  "beat": "limits",
+  "claim": "Prove replays saves made in a window ... Prove says so",
+  "scene": "card_limits",
+  "key": "card_limits_lines#1",
+  "turn": true,
+  "rects": [
+   {
+    "x": 300,
+    "y": 472,
+    "w": 1320,
+    "h": 100
+   }
+  ],
+  "on_f": 1957,
+  "off_f": 2005,
+  "on_s": 81.542,
+  "off_s": 83.542,
+  "word_on_s": 79.55,
+  "word_off_s": 85.53
+ },
+ {
+  "beat": "limits",
+  "claim": "Prove replays saves made in a window ... Prove says so",
+  "scene": "card_limits",
+  "key": "card_limits_lines#2",
+  "turn": true,
+  "rects": [
+   {
+    "x": 300,
+    "y": 588,
+    "w": 1320,
+    "h": 100
+   }
+  ],
+  "on_f": 2005,
+  "off_f": 2060,
+  "on_s": 83.542,
+  "off_s": 85.833,
+  "word_on_s": 79.55,
+  "word_off_s": 85.53
+ }
+]
