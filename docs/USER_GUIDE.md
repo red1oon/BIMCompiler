@@ -85,7 +85,8 @@ trial place lets you try one full cycle without setting anything up.
 
 [:octicons-arrow-right-24: Team guide](https://red1oon.github.io/bim-ootb/erp/team_guide.html) ·
 [How to verify the terms](TermsHowToVerify.md) ·
-[Teams overlay (ALPHA demonstrator: who-did-what dots, chat, graphs)](TeamsOverlayGuide.md)
+[Teams overlay (ALPHA demonstrator: who-did-what dots, chat, graphs)](TeamsOverlayGuide.md) ·
+[Post Quantum Security? Checked! (keys locked twice, closed books sealed twice)](PostQuantumSecurity.md)
 
 ## Also on the front door
 

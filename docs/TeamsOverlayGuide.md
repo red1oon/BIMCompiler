@@ -19,6 +19,7 @@ grammar, whether you are authoring a building or posting an invoice.
 
 This is a **task-oriented manual**. If you just want to *use* it, read **Getting started** and **Common
 tasks**. If you want to know *how it works* (or why every number is trustworthy), read **Under the hood**.
+How the team relay's keys are locked against a future quantum computer: [Post Quantum Security? Checked!](PostQuantumSecurity.md).
 
 ---
 
