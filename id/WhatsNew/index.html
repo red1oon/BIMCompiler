@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://red1oon.github.io/BIMCompiler/WhatsNew/">
       
       
-        <link rel="prev" href="../OFFLINE_INSTALL_GUIDE/">
+        <link rel="prev" href="../PostQuantumSecurity/">
       
       
         <link rel="next" href="../AboutMore/">
@@ -463,6 +463,8 @@
       
         
       
+        
+      
     
     
     
@@ -608,6 +610,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../PostQuantumSecurity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🔐 Post Quantum Security? Checked!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -669,6 +699,17 @@
       Daftar isi
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#2026-12-04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-12-04
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#2026-11-15" class="md-nav__link">
@@ -3598,6 +3639,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#2026-12-04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-12-04
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#2026-11-15" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3899,6 +3951,13 @@
 <p>A running log of shipped, user-visible changes across the Modeller, Viewer, ERP/POS, and HBA facilities
 module. Internal engineering work (kernel hardening, data-model migrations, CI fixes) isn't listed here —
 only things you'd actually notice using the app. See each app's guide for full how-to detail.</p>
+<h2 id="2026-12-04">2026-12-04<a class="headerlink" href="#2026-12-04" title="Permanent link">&para;</a></h2>
+<p><strong>Post Quantum Security? Checked!</strong> (<a href="../PostQuantumSecurity/">the page</a>)
+- The keys the team relay stores are now locked twice: the usual elliptic curve plus ML-KEM-1024, the highest level of the
+  post-quantum standard. Devices made earlier upgrade themselves on their next visit.
+- Every closed accounting period is sealed twice in the books: the usual signature plus a hash-based one (SLH-DSA). When you
+  close a period, keep the <code>period-&lt;n&gt;-seal.json</code> file the browser offers.
+- Nothing else changes on screen. What is not covered yet is listed on the page.</p>
 <h2 id="2026-11-15">2026-11-15<a class="headerlink" href="#2026-11-15" title="Permanent link">&para;</a></h2>
 <p><em>Catch-up for 3–15 November, read from the merged change log. Each item names the guide that covers it.</em></p>
 <p><strong>Command line — the one door</strong> (<a href="../FastScriptGuide/">Fast Script Guide</a>)
