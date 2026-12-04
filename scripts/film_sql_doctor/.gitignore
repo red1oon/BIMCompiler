@@ -14,3 +14,10 @@ out/cli/
 out/*.mp4
 out/*.wav
 out/journal/
+out/film/scenes/
+out/film/hl/
+out/film/rec/
+out/film/work/
+out/film/verify*/
+out/vsc/
+out/profile_v7/

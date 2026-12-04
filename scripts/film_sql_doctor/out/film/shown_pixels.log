@@ -1,0 +1,82 @@
+§FILM_SHOWN_PIXELS beat=before target=plugins_row_chip t=9.75 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=before target=plugins_row_chip t=11.69 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=after target=leaf_doctor t=15.92 border_points=3 informative=3 coral_added_by_box=3 verdict=PASS
+§FILM_SHOWN_OFF beat=after target=leaf_doctor t=17.36 points=3 back_to_clean=3 verdict=PASS
+§FILM_SHOWN_PIXELS beat=after target=leaf_seqcheck t=17.46 border_points=3 informative=3 coral_added_by_box=3 verdict=PASS
+§FILM_SHOWN_OFF beat=after target=leaf_seqcheck t=18.90 points=3 back_to_clean=3 verdict=PASS
+§FILM_SHOWN_PIXELS beat=after target=login_gardenworld t=22.83 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=after target=login_gardenworld t=24.11 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=idea target=card_idea_boxes#0 t=26.56 border_points=4 informative=3 coral_added_by_box=3 verdict=PASS
+§FILM_SHOWN_OFF beat=idea target=card_idea_boxes#0 t=27.36 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=idea target=card_idea_boxes#1 t=27.21 border_points=4 informative=2 coral_added_by_box=2 verdict=PASS
+§FILM_SHOWN_OFF beat=idea target=card_idea_boxes#1 t=27.86 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=idea target=card_idea_boxes#2 t=27.88 border_points=4 informative=3 coral_added_by_box=3 verdict=PASS
+§FILM_SHOWN_OFF beat=idea target=card_idea_boxes#2 t=28.69 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=idea target=card_idea_footnote t=32.00 border_points=2 informative=2 coral_added_by_box=2 verdict=PASS
+§FILM_SHOWN_OFF beat=idea target=card_idea_footnote t=34.69 points=2 back_to_clean=2 verdict=PASS
+§FILM_SHOWN_PIXELS beat=run target=inset t=38.92 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=run target=inset t=40.27 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=run target=result_summary_ran t=40.00 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=run target=result_summary_ran t=41.44 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=run target=result_summary_findings t=41.96 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=run target=result_summary_findings t=43.40 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=finding target=finding_row t=46.50 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=finding target=finding_row t=51.15 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=finding target=record_open t=51.92 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=finding target=record_total t=53.25 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=finding target=record_total t=54.77 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=honest target=inconclusive_rows t=57.92 border_points=8 informative=8 coral_added_by_box=8 verdict=PASS
+§FILM_SHOWN_OFF beat=honest target=inconclusive_rows t=59.57 points=8 back_to_clean=8 verdict=PASS
+§FILM_SHOWN_PIXELS beat=honest target=inconclusive_note t=60.33 border_points=8 informative=8 coral_added_by_box=8 verdict=PASS
+§FILM_SHOWN_OFF beat=honest target=inconclusive_note t=62.07 points=8 back_to_clean=8 verdict=PASS
+§FILM_SHOWN_PIXELS beat=source target=term_rule_line t=81.88 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=source target=term_rule_line t=84.15 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=source target=editor_method t=85.17 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=source target=editor_method t=86.69 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=owner target=term_code_lines t=93.33 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=owner target=term_code_lines t=94.40 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=owner target=editor_erp_line t=94.50 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=owner target=editor_erp_line t=95.61 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=proof target=card_proof_fig1 t=102.00 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=proof target=card_proof_fig1 t=103.57 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=proof target=card_proof_fig2 t=104.54 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=proof target=card_proof_fig2 t=106.44 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=fix target=repair_row t=111.96 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=fix target=repair_row t=114.40 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=fix target=repair_row_tail t=110.21 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=fix target=repair_row_tail t=111.90 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=event target=summary_before t=123.25 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=event target=summary_before t=124.03 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=event target=summary_planted t=124.00 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=event target=summary_planted t=124.78 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=event target=planted_row t=124.58 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=event target=planted_row t=125.90 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=tamper target=term_edited_digit t=142.54 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=tamper target=term_edited_digit t=143.82 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=tamper target=term_broken_line t=144.08 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=tamper target=term_broken_line t=145.65 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=tamper target=term_kernel_line t=145.42 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=tamper target=term_kernel_line t=147.73 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=five target=card_five_lines#0 t=149.29 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=five target=card_five_lines#0 t=150.61 points=3 back_to_clean=3 verdict=PASS
+§FILM_SHOWN_PIXELS beat=five target=card_five_lines#1 t=150.71 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=five target=card_five_lines#1 t=151.73 points=3 back_to_clean=3 verdict=PASS
+§FILM_SHOWN_PIXELS beat=five target=card_five_lines#2 t=151.83 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=five target=card_five_lines#2 t=152.82 points=3 back_to_clean=3 verdict=PASS
+§FILM_SHOWN_PIXELS beat=five target=card_five_lines#3 t=152.92 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=five target=card_five_lines#3 t=153.94 points=3 back_to_clean=3 verdict=PASS
+§FILM_SHOWN_PIXELS beat=five target=card_five_lines#4 t=154.04 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=five target=card_five_lines#4 t=155.36 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=roadmap target=card_roadmap_lines#0 t=160.25 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=roadmap target=card_roadmap_lines#0 t=162.28 points=3 back_to_clean=3 verdict=PASS
+§FILM_SHOWN_PIXELS beat=roadmap target=card_roadmap_lines#1 t=162.38 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=roadmap target=card_roadmap_lines#1 t=164.15 points=3 back_to_clean=3 verdict=PASS
+§FILM_SHOWN_PIXELS beat=roadmap target=card_roadmap_lines#2 t=164.25 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=roadmap target=card_roadmap_lines#2 t=165.98 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=roadmap target=card_roadmap_lines#3 t=166.08 border_points=2 informative=2 coral_added_by_box=2 verdict=PASS
+§FILM_SHOWN_OFF beat=roadmap target=card_roadmap_lines#3 t=168.15 points=2 back_to_clean=2 verdict=PASS
+§FILM_SHOWN_PIXELS beat=invite target=card_invite_lines#0 t=169.17 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=invite target=card_invite_lines#0 t=170.36 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS beat=invite target=card_invite_lines#1 t=170.46 border_points=4 informative=4 coral_added_by_box=4 verdict=PASS
+§FILM_SHOWN_OFF beat=invite target=card_invite_lines#1 t=171.65 points=4 back_to_clean=4 verdict=PASS
+§FILM_SHOWN_PIXELS_DONE highlights=41 on_ok=41 off_checked=40 off_ok=40 VERDICT PASS

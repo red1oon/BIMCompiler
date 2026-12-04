@@ -1,0 +1,4 @@
+§FILM_RED control=none verdict_line=PASS PASS
+§FILM_RED control=shift exit=1 highlights=41 on_ok=2 verdict=DETECTED
+§FILM_RED control=late exit=1 highlights=41 on_ok=1 verdict=DETECTED
+§FILM_RED_DONE controls=2 bad=0

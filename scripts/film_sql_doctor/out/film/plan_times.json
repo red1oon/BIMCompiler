@@ -1,0 +1,107 @@
+{
+ "beats": [
+  {
+   "id": "cover",
+   "start_f": 0,
+   "frames": 101,
+   "typing_f": 0
+  },
+  {
+   "id": "before",
+   "start_f": 101,
+   "frames": 196,
+   "typing_f": 0
+  },
+  {
+   "id": "after",
+   "start_f": 297,
+   "frames": 300,
+   "typing_f": 0
+  },
+  {
+   "id": "idea",
+   "start_f": 597,
+   "frames": 255,
+   "typing_f": 0
+  },
+  {
+   "id": "run",
+   "start_f": 852,
+   "frames": 217,
+   "typing_f": 0
+  },
+  {
+   "id": "finding",
+   "start_f": 1069,
+   "frames": 262,
+   "typing_f": 0
+  },
+  {
+   "id": "honest",
+   "start_f": 1331,
+   "frames": 175,
+   "typing_f": 0
+  },
+  {
+   "id": "source",
+   "start_f": 1506,
+   "frames": 590,
+   "typing_f": 308
+  },
+  {
+   "id": "owner",
+   "start_f": 2096,
+   "frames": 283,
+   "typing_f": 86
+  },
+  {
+   "id": "proof",
+   "start_f": 2379,
+   "frames": 216,
+   "typing_f": 0
+  },
+  {
+   "id": "fix",
+   "start_f": 2595,
+   "frames": 261,
+   "typing_f": 0
+  },
+  {
+   "id": "event",
+   "start_f": 2856,
+   "frames": 179,
+   "typing_f": 0
+  },
+  {
+   "id": "tamper",
+   "start_f": 3035,
+   "frames": 530,
+   "typing_f": 306
+  },
+  {
+   "id": "five",
+   "start_f": 3565,
+   "frames": 232,
+   "typing_f": 0
+  },
+  {
+   "id": "roadmap",
+   "start_f": 3797,
+   "frames": 251,
+   "typing_f": 0
+  },
+  {
+   "id": "invite",
+   "start_f": 4048,
+   "frames": 89,
+   "typing_f": 0
+  },
+  {
+   "id": "close",
+   "start_f": 4137,
+   "frames": 336,
+   "typing_f": 0
+  }
+ ],
+ "total_f": 4473
+}

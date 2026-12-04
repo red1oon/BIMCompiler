@@ -1,0 +1,4 @@
+§VSC_RECT name=source rect={"x":355,"y":454,"w":200,"h":31} window=1440x900 token=updateHeaderTax charW=13.33 magenta_px=4432 in_film_still=0 verdict=PASS
+§VSC_RECT name=owner rect={"x":234,"y":454,"w":321,"h":30} window=1440x900 token=MOrder.issotrxFromWindow charW=13.38 magenta_px=7011 in_film_still=0 verdict=PASS
+§VSC_RECT char_width source=13.33 owner=13.38 same_within_1px=true (the box spans the token, not a guess)
+§VSC_RECT_DONE bad=0 VERDICT PASS

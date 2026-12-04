@@ -1,0 +1,31 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT before cue=0.00 room=998.70 dur=6.66 -> DETAIL slack=+992.04 words=22
+§NARR_TONE before#0 F WH rose=0st endDelta=-6.2st want=fall OK "Where do you start?"
+§NARR_FIT after cue=0.00 room=998.70 dur=11.00 -> DETAIL slack=+987.70 words=34
+§NARR_TONE after#0 F YN rose=5.0st endDelta=+3.2st want=rise OK "And switched on?"
+§NARR_FIT idea cue=0.00 room=998.70 dur=9.13 -> DETAIL slack=+989.57 words=28
+§NARR_TONE idea#0 F WH rose=0st endDelta=-4.6st want=fall OK "What does it do?"
+§NARR_FIT run cue=0.00 room=998.70 dur=7.56 -> DETAIL slack=+991.14 words=21
+§NARR_TONE run#0 F YN rose=5.0st endDelta=+4.1st want=rise OK "Does it take long?"
+§NARR_FIT finding cue=0.00 room=998.70 dur=9.42 -> DETAIL slack=+989.28 words=30
+§NARR_TONE finding#0 F WH rose=0st endDelta=-7.4st want=fall OK "Which one first?"
+§NARR_FIT honest cue=0.00 room=998.70 dur=5.81 -> DETAIL slack=+992.89 words=21
+§NARR_TONE honest#0 F YN rose=11.0st endDelta=+1.1st want=rise OK "And the rules that found nothing?"
+§NARR_FIT source cue=0.00 room=998.70 dur=10.27 -> DETAIL slack=+988.43 words=34
+§NARR_TONE source#0 F WH rose=0st endDelta=-5.9st want=fall OK "Why should I trust a rule?"
+§NARR_FIT owner cue=0.00 room=998.70 dur=6.70 -> DETAIL slack=+992.00 words=24
+§NARR_TONE owner#0 F YN rose=8.0st endDelta=+1.2st want=rise OK "And in this ERP?"
+§NARR_FIT proof cue=0.00 room=998.70 dur=7.52 -> DETAIL slack=+991.18 words=24
+§NARR_TONE proof#0 F YN rose=11.0st endDelta=+1.7st want=rise OK "Is that checked, or just claimed?"
+§NARR_FIT fix cue=0.00 room=998.70 dur=9.38 -> DETAIL slack=+989.32 words=26
+§NARR_TONE fix#0 F YN rose=5.0st endDelta=+2.8st want=rise OK "Can it fix the problem?"
+§NARR_FIT event cue=0.00 room=998.70 dur=5.97 -> DETAIL slack=+992.73 words=21
+§NARR_TONE event#0 F YN rose=5.0st endDelta=+2.6st want=rise OK "Does it cry wolf?"
+§NARR_FIT tamper cue=0.00 room=998.70 dur=7.84 -> DETAIL slack=+990.86 words=23
+§NARR_TONE tamper#0 F YN rose=5.0st endDelta=+1.7st want=rise OK "And if someone edits the change log?"
+§NARR_FIT five cue=0.00 room=998.70 dur=8.15 -> DETAIL slack=+990.55 words=25
+§NARR_FIT roadmap cue=0.00 room=998.70 dur=8.95 -> DETAIL slack=+989.75 words=26
+§NARR_TONE roadmap#0 F WH rose=0st endDelta=-6.7st want=fall OK "What is not there yet?"
+§NARR_FIT invite cue=0.00 room=998.70 dur=2.20 -> DETAIL slack=+996.50 words=6

@@ -1,0 +1,124 @@
+§FILM_GUARD OK   R:before/plugin.before "installed, but switched off" = INSTALLED (raw logs say INSTALLED)
+§FILM_GUARD OK   N:before every number the voice says is covered by a fact it says
+§FILM_GUARD OK   T:before no banned word (jargon, "free", "no cost") in the voice
+§FILM_GUARD OK   S:before/plugin.before a highlighted target for the spoken fact
+§FILM_GUARD OK   S:before/plugins_row_chip target "plugins_row_chip" (dom) has a rectangle source and is MEASURED + BOXED in a PASS shot of out/stills/plan.json (shoot_erp.js)
+§FILM_GUARD OK   R:after/menu.beside "in the same folder as Sequence Check" = Y (raw logs say Y)
+§FILM_GUARD OK   R:after/role.admin "the reference company" = 102 (raw logs say 102)
+§FILM_GUARD OK   N:after every number the voice says is covered by a fact it says
+§FILM_GUARD OK   T:after no banned word (jargon, "free", "no cost") in the voice
+§FILM_GUARD OK   S:after/menu.beside a highlighted target for the spoken fact
+§FILM_GUARD OK   S:after/role.admin a highlighted target for the spoken fact
+§FILM_GUARD OK   S:after/leaf_doctor+leaf_seqcheck target "leaf_doctor+leaf_seqcheck" (dom) has a rectangle source and is MEASURED + BOXED in a PASS shot of out/stills/plan.json (shoot_erp.js)
+§FILM_GUARD OK   S:after/login_gardenworld target "login_gardenworld" (dom) has a rectangle source and is MEASURED + BOXED in a PASS shot of out/stills/plan.json (shoot_erp.js)
+§FILM_GUARD OK   R:idea/ops.zero "only reads" = 0 (raw logs say 0)
+§FILM_GUARD OK   N:idea every number the voice says is covered by a fact it says
+§FILM_GUARD OK   T:idea no banned word (jargon, "free", "no cost") in the voice
+§FILM_GUARD OK   S:idea/ops.zero a highlighted target for the spoken fact
+§FILM_GUARD OK   S:idea/card_idea_footnote target "card_idea_footnote" (card) has a rectangle source and is MEASURED in out/cards/plan.json
+§FILM_GUARD OK   S:idea/card_idea_boxes target "card_idea_boxes" (card) has a rectangle source and is MEASURED in out/cards/plan.json
+§FILM_GUARD OK   R:run/run.ms "about two seconds" = 2121 (raw logs say 2121)
+§FILM_GUARD OK   R:run/run.ran "thirteen rules" = 13 (raw logs say 13)
+§FILM_GUARD OK   R:run/run.findings "fifty-six things to look at" = 56 (raw logs say 56)
+§FILM_GUARD OK   N:run every number the voice says is covered by a fact it says
+§FILM_GUARD OK   T:run no banned word (jargon, "free", "no cost") in the voice
+§FILM_GUARD OK   S:run/run.ms a highlighted target for the spoken fact
+§FILM_GUARD OK   S:run/run.ran a highlighted target for the spoken fact
+§FILM_GUARD OK   S:run/run.findings a highlighted target for the spoken fact
+§FILM_GUARD OK   S:run/inset_measured_time target "inset_measured_time" (overlay) has a rectangle source and is placed in out/stills/plan.json
+§FILM_GUARD OK   S:run/result_summary_ran target "result_summary_ran" (dom) has a rectangle source and is MEASURED + BOXED in a PASS shot of out/stills/plan.json (shoot_erp.js)
+§FILM_GUARD OK   S:run/result_summary_findings target "result_summary_findings" (dom) has a rectangle source and is MEASURED + BOXED in a PASS shot of out/stills/plan.json (shoot_erp.js)
+§FILM_GUARD OK   R:finding/finding.amount "its lines add up to four one point eight eight" = 41.88 (raw logs say 41.88)
+§FILM_GUARD OK   R:finding/zoom.landed "the order opens" = Y (raw logs say Y)
+§FILM_GUARD OK   N:finding every number the voice says is covered by a fact it says
+§FILM_GUARD OK   T:finding no banned word (jargon, "free", "no cost") in the voice
+§FILM_GUARD OK   S:finding/finding.amount a highlighted target for the spoken fact
+§FILM_GUARD OK   S:finding/zoom.landed a highlighted target for the spoken fact
+§FILM_GUARD OK   S:finding/finding_row target "finding_row" (dom) has a rectangle source and is MEASURED + BOXED in a PASS shot of out/stills/plan.json (shoot_erp.js)
+§FILM_GUARD OK   S:finding/record_open target "record_open" (dom) has a rectangle source and is MEASURED + BOXED in a PASS shot of out/stills/plan.json (shoot_erp.js)
+§FILM_GUARD OK   S:finding/record_total target "record_total" (dom) has a rectangle source and is MEASURED + BOXED in a PASS shot of out/stills/plan.json (shoot_erp.js)
+§FILM_GUARD OK   R:honest/run.inconclusive "two had nothing to look at" = 2 (raw logs say 2)
+§FILM_GUARD OK   N:honest every number the voice says is covered by a fact it says
+§FILM_GUARD OK   T:honest no banned word (jargon, "free", "no cost") in the voice
+§FILM_GUARD OK   S:honest/run.inconclusive a highlighted target for the spoken fact
+§FILM_GUARD OK   S:honest/inconclusive_rows target "inconclusive_rows" (dom) has a rectangle source and is MEASURED + BOXED in a PASS shot of out/stills/plan.json (shoot_erp.js)
+§FILM_GUARD OK   S:honest/inconclusive_note target "inconclusive_note" (dom) has a rectangle source and is MEASURED + BOXED in a PASS shot of out/stills/plan.json (shoot_erp.js)
+§FILM_GUARD OK   R:source/source.ok "you are on that method" = Y (raw logs say Y)
+§FILM_GUARD OK   N:source every number the voice says is covered by a fact it says
+§FILM_GUARD OK   T:source no banned word (jargon, "free", "no cost") in the voice
+§FILM_GUARD OK   S:source/source.ok a highlighted target for the spoken fact
+§FILM_GUARD OK   S:source/term_rule_line target "term_rule_line" (terminal) has a rectangle source
+§FILM_GUARD OK   S:source/editor_method target "editor_method" (editor) has a rectangle source
+§FILM_GUARD OK   R:owner/owner.lines "the code here that owns the table" = Y (raw logs say Y)
+§FILM_GUARD OK   N:owner every number the voice says is covered by a fact it says
+§FILM_GUARD OK   T:owner no banned word (jargon, "free", "no cost") in the voice
+§FILM_GUARD OK   S:owner/owner.lines a highlighted target for the spoken fact
+§FILM_GUARD OK   S:owner/term_code_lines+editor_erp_line target "term_code_lines+editor_erp_line" (terminal) has a rectangle source
+§FILM_GUARD OK   R:proof/proof.links "eight of eight links" = 8 (raw logs say 8)
+§FILM_GUARD OK   R:proof/proof.pairs "sixteen of sixteen code lists" = 16 (raw logs say 16)
+§FILM_GUARD OK   N:proof every number the voice says is covered by a fact it says
+§FILM_GUARD OK   T:proof no banned word (jargon, "free", "no cost") in the voice
+§FILM_GUARD OK   S:proof/proof.links a highlighted target for the spoken fact
+§FILM_GUARD OK   S:proof/proof.pairs a highlighted target for the spoken fact
+§FILM_GUARD OK   S:proof/card_proof_fig1 target "card_proof_fig1" (card) has a rectangle source and is MEASURED in out/cards/plan.json
+§FILM_GUARD OK   S:proof/card_proof_fig2 target "card_proof_fig2" (card) has a rectangle source and is MEASURED in out/cards/plan.json
+§FILM_GUARD OK   R:fix/fix.line "names the ERP's own repair" = Y (raw logs say Y)
+§FILM_GUARD OK   N:fix every number the voice says is covered by a fact it says
+§FILM_GUARD OK   T:fix no banned word (jargon, "free", "no cost") in the voice
+§FILM_GUARD OK   S:fix/fix.line a highlighted target for the spoken fact
+§FILM_GUARD OK   S:fix/repair_row target "repair_row" (dom) has a rectangle source and is MEASURED + BOXED in a PASS shot of out/stills/plan.json (shoot_erp.js)
+§FILM_GUARD OK   S:fix/repair_row_tail target "repair_row_tail" (dom) has a rectangle source and is MEASURED + BOXED in a PASS shot of out/stills/plan.json (shoot_erp.js)
+§FILM_GUARD OK   R:event/plant.delta "One more finding" = 1 (raw logs say 1)
+§FILM_GUARD OK   R:event/plant.delta "only that one" = 1 (raw logs say 1)
+§FILM_GUARD OK   N:event every number the voice says is covered by a fact it says
+§FILM_GUARD OK   T:event no banned word (jargon, "free", "no cost") in the voice
+§FILM_GUARD OK   S:event/plant.delta a highlighted target for the spoken fact
+§FILM_GUARD OK   S:event/plant.delta a highlighted target for the spoken fact
+§FILM_GUARD OK   S:event/summary_before+summary_planted target "summary_before+summary_planted" (dom) has a rectangle source and is MEASURED + BOXED in a PASS shot of out/stills/plan.json (shoot_erp.js)
+§FILM_GUARD OK   S:event/planted_row target "planted_row" (dom) has a rectangle source and is MEASURED + BOXED in a PASS shot of out/stills/plan.json (shoot_erp.js)
+§FILM_GUARD OK   R:tamper/tamper.line "stops at line four" = 4 (raw logs say 4)
+§FILM_GUARD OK   R:tamper/tamper.kernel "the ERP's own checker agrees" = same (raw logs say same)
+§FILM_GUARD OK   N:tamper every number the voice says is covered by a fact it says
+§FILM_GUARD OK   T:tamper no banned word (jargon, "free", "no cost") in the voice
+§FILM_GUARD OK   S:tamper/tamper.line a highlighted target for the spoken fact
+§FILM_GUARD OK   S:tamper/tamper.kernel a highlighted target for the spoken fact
+§FILM_GUARD OK   S:tamper/term_edited_digit target "term_edited_digit" (terminal) has a rectangle source
+§FILM_GUARD OK   S:tamper/term_broken_line target "term_broken_line" (terminal) has a rectangle source
+§FILM_GUARD OK   S:tamper/term_kernel_line target "term_kernel_line" (terminal) has a rectangle source
+§FILM_GUARD OK   R:five/five.count "Five answers" = 5 (raw logs say 5)
+§FILM_GUARD OK   N:five every number the voice says is covered by a fact it says
+§FILM_GUARD OK   T:five no banned word (jargon, "free", "no cost") in the voice
+§FILM_GUARD OK   S:five/five.count a highlighted target for the spoken fact
+§FILM_GUARD OK   S:five/card_five_lines target "card_five_lines" (card) has a rectangle source and is MEASURED in out/cards/plan.json
+§FILM_GUARD OK   N:roadmap every number the voice says is covered by a fact it says
+§FILM_GUARD OK   T:roadmap no banned word (jargon, "free", "no cost") in the voice
+§FILM_GUARD OK   S:roadmap/card_roadmap_lines target "card_roadmap_lines" (card) has a rectangle source and is MEASURED in out/cards/plan.json
+§FILM_GUARD OK   N:invite every number the voice says is covered by a fact it says
+§FILM_GUARD OK   T:invite no banned word (jargon, "free", "no cost") in the voice
+§FILM_GUARD OK   S:invite/card_invite_lines target "card_invite_lines" (card) has a rectangle source and is MEASURED in out/cards/plan.json
+§FILM_GUARD OK   F:repair no sentence claims a repair was done or a count came back (facts section D was INCONCLUSIVE: ProductNotOnPriceList)
+§FILM_GUARD OK   P:Dolt, cell history the quoted text is where the row says (out/prior/dolt_cellhistory.html (42183 bytes))
+§FILM_GUARD OK   P:Temporal, VS Code debugger the quoted text is where the row says (out/prior/temporal_vscode.md (2787 bytes))
+§FILM_GUARD OK   P:vue-click-to-component the quoted text is where the row says (out/prior/vue_c2c.md (6946 bytes))
+§FILM_GUARD OK   P:Redux DevTools the quoted text is where the row says (out/prior/redux_devtools.md (14160 bytes))
+§FILM_GUARD OK   P:iDempiere AEnv.zoom the quoted text is where the row says (AEnv.java:161)
+§FILM_GUARD OK   P:iDempiere Env.getZoomWindowID the quoted text is where the row says (Env.java:2461)
+§FILM_GUARD OK   P:iDempiere MInvoiceLine.updateHeaderTax the quoted text is where the row says (MInvoiceLine.java:1053)
+§FILM_GUARD OK   P:this repo, the field hover the quoted text is where the row says (erp_hover.js:17)
+§FILM_GUARD OK   W:plugin the witness verdict line is in its raw log and says PASS / failed=0
+§FILM_GUARD OK   W:verb the witness verdict line is in its raw log and says PASS / failed=0
+§FILM_GUARD OK   W:story the witness verdict line is in its raw log and says PASS / failed=0
+§FILM_GUARD OK   W:proclogs the witness verdict line is in its raw log and says PASS / failed=0
+§FILM_GUARD OK   W:links the witness verdict line is in its raw log and says PASS / failed=0
+§FILM_GUARD OK   W:access the witness verdict line is in its raw log and says PASS / failed=0
+§FILM_GUARD OK   W:phase0 the witness verdict line is in its raw log and says PASS / failed=0
+§FILM_GUARD OK   K:cover no overflow
+§FILM_GUARD OK   K:idea no overflow, the 170 px caption band is empty (mean 0.0577554 = blank 0.0577554)
+§FILM_GUARD OK   K:proof no overflow, the 170 px caption band is empty (mean 0.0577554 = blank 0.0577554)
+§FILM_GUARD OK   K:five no overflow, the 170 px caption band is empty (mean 0.0577554 = blank 0.0577554)
+§FILM_GUARD OK   K:roadmap no overflow, the 170 px caption band is empty (mean 0.0577554 = blank 0.0577554)
+§FILM_GUARD OK   K:invite no overflow, the 170 px caption band is empty (mean 0.0577554 = blank 0.0577554)
+§FILM_GUARD OK   K:close no overflow
+§FILM_GUARD OK   R:logins before/after as System (role 0), run and finding as GardenWorld Admin (role 102)
+§FILM_GUIDE url=https://red1oon.github.io/BIMCompiler/DeveloperGuide/ http=200 anchor=Y doctor_section=N   GUIDE_BLOCKER=Y (the live guide does not describe the doctor yet: docs deploy is held by the owner; the film is not posted until this reads doctor_section=Y)
+§FILM_GUARD VERDICT PASS ok=122 fail=0 says=20 targets=28 beats=17

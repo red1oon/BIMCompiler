@@ -1,0 +1,19 @@
+§FILM_CUE beat=cover t=0.000 frames=101 typing=0
+§FILM_CUE beat=before t=4.208 frames=196 typing=0
+§FILM_CUE beat=after t=12.375 frames=300 typing=0
+§FILM_CUE beat=idea t=24.875 frames=255 typing=0
+§FILM_CUE beat=run t=35.500 frames=217 typing=0
+§FILM_CUE beat=finding t=44.542 frames=262 typing=0
+§FILM_CUE beat=honest t=55.458 frames=175 typing=0
+§FILM_CUE beat=source t=62.750 frames=590 typing=308
+§FILM_CUE beat=owner t=87.333 frames=283 typing=86
+§FILM_CUE beat=proof t=99.125 frames=216 typing=0
+§FILM_CUE beat=fix t=108.125 frames=261 typing=0
+§FILM_CUE beat=event t=119.000 frames=179 typing=0
+§FILM_CUE beat=tamper t=126.458 frames=530 typing=306
+§FILM_CUE beat=five t=148.542 frames=232 typing=0
+§FILM_CUE beat=roadmap t=158.208 frames=251 typing=0
+§FILM_CUE beat=invite t=168.667 frames=89 typing=0
+§FILM_CUE beat=close t=172.375 frames=336 typing=0
+§FILM_KEYS typed=494 returns=5
+§FILM_DONE dur=186.375 frames=4473 planned=4473
