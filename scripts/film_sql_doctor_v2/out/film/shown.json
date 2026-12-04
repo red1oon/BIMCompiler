@@ -63,25 +63,115 @@
   "word_off_s": 11.27
  },
  {
+  "beat": "how",
+  "claim": "every total in the books: sixty-six here",
+  "scene": "checked",
+  "key": "judged_row",
+  "turn": false,
+  "rects": [
+   {
+    "x": 233,
+    "y": 572,
+    "w": 1454,
+    "h": 55
+   }
+  ],
+  "on_f": 340,
+  "off_f": 417,
+  "on_s": 14.167,
+  "off_s": 17.375,
+  "word_on_s": 14.45,
+  "word_off_s": 17.07
+ },
+ {
+  "beat": "how",
+  "claim": "it adds up the lines and compares them with the total",
+  "scene": "card_rule",
+  "key": "rule_formula",
+  "turn": false,
+  "rects": [
+   {
+    "x": 300,
+    "y": 316,
+    "w": 1320,
+    "h": 100
+   }
+  ],
+  "on_f": 430,
+  "off_f": 506,
+  "on_s": 17.917,
+  "off_s": 21.083,
+  "word_on_s": 18.23,
+  "word_off_s": 20.79
+ },
+ {
+  "beat": "how",
+  "claim": "That is iDempiere's own rule",
+  "scene": "card_rule",
+  "key": "rule_source",
+  "turn": false,
+  "rects": [
+   {
+    "x": 0,
+    "y": 640,
+    "w": 1920,
+    "h": 44
+   }
+  ],
+  "on_f": 504,
+  "off_f": 565,
+  "on_s": 21,
+  "off_s": 23.542,
+  "word_on_s": 21.29,
+  "word_off_s": 23.25
+ },
+ {
   "beat": "find",
-  "claim": "an invoice whose total does not match its lines",
+  "claim": "Two do not match",
+  "scene": "find",
+  "key": "finding_rows",
+  "turn": false,
+  "rects": [
+   {
+    "x": 233,
+    "y": 675,
+    "w": 1454,
+    "h": 55
+   },
+   {
+    "x": 233,
+    "y": 730,
+    "w": 1454,
+    "h": 55
+   }
+  ],
+  "on_f": 592,
+  "off_f": 629,
+  "on_s": 24.667,
+  "off_s": 26.208,
+  "word_on_s": 24.947,
+  "word_off_s": 25.92
+ },
+ {
+  "beat": "find",
+  "claim": "This invoice is one of them",
   "scene": "find",
   "key": "finding_row",
   "turn": false,
   "rects": [
    {
     "x": 233,
-    "y": 703,
+    "y": 675,
     "w": 1454,
     "h": 55
    }
   ],
-  "on_f": 313,
-  "off_f": 391,
-  "on_s": 13.042,
-  "off_s": 16.292,
-  "word_on_s": 13.35,
-  "word_off_s": 16.01
+  "on_f": 627,
+  "off_f": 671,
+  "on_s": 26.125,
+  "off_s": 27.958,
+  "word_on_s": 26.44,
+  "word_off_s": 27.66
  },
  {
   "beat": "find",
@@ -92,17 +182,17 @@
   "rects": [
    {
     "x": 233,
-    "y": 703,
+    "y": 675,
     "w": 1454,
     "h": 55
    }
   ],
-  "on_f": 393,
-  "off_f": 415,
-  "on_s": 16.375,
-  "off_s": 17.292,
-  "word_on_s": 16.67,
-  "word_off_s": 17.01
+  "on_f": 663,
+  "off_f": 685,
+  "on_s": 27.625,
+  "off_s": 28.542,
+  "word_on_s": 27.94,
+  "word_off_s": 28.24
  },
  {
   "beat": "open",
@@ -118,12 +208,12 @@
     "h": 73
    }
   ],
-  "on_f": 476,
-  "off_f": 540,
-  "on_s": 19.833,
-  "off_s": 22.5,
-  "word_on_s": 20.13,
-  "word_off_s": 22.21
+  "on_f": 739,
+  "off_f": 803,
+  "on_s": 30.792,
+  "off_s": 33.458,
+  "word_on_s": 31.09,
+  "word_off_s": 33.17
  },
  {
   "beat": "open",
@@ -139,12 +229,12 @@
     "h": 73
    }
   ],
-  "on_f": 568,
-  "off_f": 613,
-  "on_s": 23.667,
-  "off_s": 25.542,
-  "word_on_s": 23.95,
-  "word_off_s": 25.23
+  "on_f": 831,
+  "off_f": 876,
+  "on_s": 34.625,
+  "off_s": 36.5,
+  "word_on_s": 34.91,
+  "word_off_s": 36.19
  },
  {
   "beat": "open",
@@ -155,17 +245,17 @@
   "rects": [
    {
     "x": 233,
-    "y": 703,
+    "y": 675,
     "w": 1454,
     "h": 55
    }
   ],
-  "on_f": 619,
-  "off_f": 655,
-  "on_s": 25.792,
-  "off_s": 27.292,
-  "word_on_s": 26.09,
-  "word_off_s": 27.01
+  "on_f": 882,
+  "off_f": 918,
+  "on_s": 36.75,
+  "off_s": 38.25,
+  "word_on_s": 37.05,
+  "word_off_s": 37.97
  },
  {
   "beat": "open",
@@ -176,17 +266,17 @@
   "rects": [
    {
     "x": 1301,
-    "y": 714,
+    "y": 687,
     "w": 73,
     "h": 34
    }
   ],
-  "on_f": 677,
-  "off_f": 705,
-  "on_s": 28.208,
-  "off_s": 29.375,
-  "word_on_s": 28.49,
-  "word_off_s": 29.07
+  "on_f": 940,
+  "off_f": 968,
+  "on_s": 39.167,
+  "off_s": 40.333,
+  "word_on_s": 39.45,
+  "word_off_s": 40.03
  },
  {
   "beat": "blame",
@@ -202,12 +292,12 @@
     "h": 94
    }
   ],
-  "on_f": 771,
-  "off_f": 842,
-  "on_s": 32.125,
-  "off_s": 35.083,
-  "word_on_s": 32.41,
-  "word_off_s": 34.77
+  "on_f": 1034,
+  "off_f": 1105,
+  "on_s": 43.083,
+  "off_s": 46.042,
+  "word_on_s": 43.37,
+  "word_off_s": 45.73
  },
  {
   "beat": "blame",
@@ -223,12 +313,12 @@
     "h": 55
    }
   ],
-  "on_f": 840,
-  "off_f": 900,
-  "on_s": 35,
-  "off_s": 37.5,
-  "word_on_s": 35.29,
-  "word_off_s": 37.19
+  "on_f": 1103,
+  "off_f": 1163,
+  "on_s": 45.958,
+  "off_s": 48.458,
+  "word_on_s": 46.25,
+  "word_off_s": 48.15
  },
  {
   "beat": "control",
@@ -244,12 +334,12 @@
     "h": 34
    }
   ],
-  "on_f": 984,
-  "off_f": 1008,
-  "on_s": 41,
-  "off_s": 42,
-  "word_on_s": 41.32,
-  "word_off_s": 41.74
+  "on_f": 1248,
+  "off_f": 1271,
+  "on_s": 52,
+  "off_s": 52.958,
+  "word_on_s": 52.28,
+  "word_off_s": 52.7
  },
  {
   "beat": "control",
@@ -265,12 +355,12 @@
     "h": 94
    }
   ],
-  "on_f": 1008,
-  "off_f": 1037,
-  "on_s": 42,
-  "off_s": 43.208,
-  "word_on_s": 42.28,
-  "word_off_s": 42.9
+  "on_f": 1271,
+  "off_f": 1300,
+  "on_s": 52.958,
+  "off_s": 54.167,
+  "word_on_s": 53.24,
+  "word_off_s": 53.86
  },
  {
   "beat": "line",
@@ -286,12 +376,12 @@
     "h": 36
    }
   ],
-  "on_f": 1300,
-  "off_f": 1347,
-  "on_s": 54.167,
-  "off_s": 56.125,
-  "word_on_s": 54.45,
-  "word_off_s": 55.81
+  "on_f": 1563,
+  "off_f": 1610,
+  "on_s": 65.125,
+  "off_s": 67.083,
+  "word_on_s": 65.41,
+  "word_off_s": 66.77
  },
  {
   "beat": "line",
@@ -307,12 +397,12 @@
     "h": 41
    }
   ],
-  "on_f": 1347,
-  "off_f": 1379,
-  "on_s": 56.125,
-  "off_s": 57.458,
-  "word_on_s": 56.43,
-  "word_off_s": 57.17
+  "on_f": 1610,
+  "off_f": 1642,
+  "on_s": 67.083,
+  "off_s": 68.417,
+  "word_on_s": 67.39,
+  "word_off_s": 68.13
  },
  {
   "beat": "fix",
@@ -328,12 +418,12 @@
     "h": 41
    }
   ],
-  "on_f": 1455,
-  "off_f": 1514,
-  "on_s": 60.625,
-  "off_s": 63.083,
-  "word_on_s": 60.92,
-  "word_off_s": 62.8
+  "on_f": 1718,
+  "off_f": 1777,
+  "on_s": 71.583,
+  "off_s": 74.042,
+  "word_on_s": 71.88,
+  "word_off_s": 73.76
  },
  {
   "beat": "prove",
@@ -349,12 +439,12 @@
     "h": 55
    }
   ],
-  "on_f": 1662,
-  "off_f": 1701,
-  "on_s": 69.25,
-  "off_s": 70.875,
-  "word_on_s": 69.57,
-  "word_off_s": 70.57
+  "on_f": 1925,
+  "off_f": 1964,
+  "on_s": 80.208,
+  "off_s": 81.833,
+  "word_on_s": 80.52,
+  "word_off_s": 81.52
  },
  {
   "beat": "prove",
@@ -370,12 +460,12 @@
     "h": 55
    }
   ],
-  "on_f": 1686,
-  "off_f": 1719,
-  "on_s": 70.25,
-  "off_s": 71.625,
-  "word_on_s": 70.57,
-  "word_off_s": 71.31
+  "on_f": 1949,
+  "off_f": 1981,
+  "on_s": 81.208,
+  "off_s": 82.542,
+  "word_on_s": 81.52,
+  "word_off_s": 82.26
  },
  {
   "beat": "prove",
@@ -391,12 +481,12 @@
     "h": 55
    }
   ],
-  "on_f": 1704,
-  "off_f": 1741,
-  "on_s": 71,
-  "off_s": 72.542,
-  "word_on_s": 71.31,
-  "word_off_s": 72.23
+  "on_f": 1967,
+  "off_f": 2004,
+  "on_s": 81.958,
+  "off_s": 83.5,
+  "word_on_s": 82.26,
+  "word_off_s": 83.18
  },
  {
   "beat": "prove",
@@ -412,12 +502,12 @@
     "h": 53
    }
   ],
-  "on_f": 1726,
-  "off_f": 1774,
-  "on_s": 71.917,
-  "off_s": 73.917,
-  "word_on_s": 72.23,
-  "word_off_s": 73.61
+  "on_f": 1989,
+  "off_f": 2037,
+  "on_s": 82.875,
+  "off_s": 84.875,
+  "word_on_s": 83.18,
+  "word_off_s": 84.56
  },
  {
   "beat": "git",
@@ -439,12 +529,12 @@
     "h": 36
    }
   ],
-  "on_f": 2166,
-  "off_f": 2196,
-  "on_s": 90.25,
-  "off_s": 91.5,
-  "word_on_s": 90.55,
-  "word_off_s": 91.21
+  "on_f": 2429,
+  "off_f": 2459,
+  "on_s": 101.208,
+  "off_s": 102.458,
+  "word_on_s": 101.51,
+  "word_off_s": 102.17
  },
  {
   "beat": "git",
@@ -460,12 +550,12 @@
     "h": 36
    }
   ],
-  "on_f": 2182,
-  "off_f": 2222,
-  "on_s": 90.917,
-  "off_s": 92.583,
-  "word_on_s": 91.21,
-  "word_off_s": 92.27
+  "on_f": 2445,
+  "off_f": 2485,
+  "on_s": 101.875,
+  "off_s": 103.542,
+  "word_on_s": 102.17,
+  "word_off_s": 103.23
  },
  {
   "beat": "git",
@@ -481,12 +571,12 @@
     "h": 36
    }
   ],
-  "on_f": 2207,
-  "off_f": 2229,
-  "on_s": 91.958,
-  "off_s": 92.875,
-  "word_on_s": 92.27,
-  "word_off_s": 92.59
+  "on_f": 2470,
+  "off_f": 2492,
+  "on_s": 102.917,
+  "off_s": 103.833,
+  "word_on_s": 103.23,
+  "word_off_s": 103.55
  },
  {
   "beat": "speed",
@@ -508,12 +598,12 @@
     "h": 100
    }
   ],
-  "on_f": 2301,
-  "off_f": 2331,
-  "on_s": 95.875,
-  "off_s": 97.125,
-  "word_on_s": 96.18,
-  "word_off_s": 96.84
+  "on_f": 2564,
+  "off_f": 2594,
+  "on_s": 106.833,
+  "off_s": 108.083,
+  "word_on_s": 107.14,
+  "word_off_s": 107.8
  },
  {
   "beat": "speed",
@@ -535,12 +625,12 @@
     "h": 100
    }
   ],
-  "on_f": 2336,
-  "off_f": 2371,
-  "on_s": 97.333,
-  "off_s": 98.792,
-  "word_on_s": 97.64,
-  "word_off_s": 98.5
+  "on_f": 2599,
+  "off_f": 2634,
+  "on_s": 108.292,
+  "off_s": 109.75,
+  "word_on_s": 108.6,
+  "word_off_s": 109.46
  },
  {
   "beat": "limits",
@@ -556,12 +646,12 @@
     "h": 100
    }
   ],
-  "on_f": 2399,
-  "off_f": 2454,
-  "on_s": 99.958,
-  "off_s": 102.25,
-  "word_on_s": 100.26,
-  "word_off_s": 106.24
+  "on_f": 2662,
+  "off_f": 2717,
+  "on_s": 110.917,
+  "off_s": 113.208,
+  "word_on_s": 111.22,
+  "word_off_s": 117.2
  },
  {
   "beat": "limits",
@@ -577,12 +667,12 @@
     "h": 100
    }
   ],
-  "on_f": 2454,
-  "off_f": 2502,
-  "on_s": 102.25,
-  "off_s": 104.25,
-  "word_on_s": 100.26,
-  "word_off_s": 106.24
+  "on_f": 2717,
+  "off_f": 2765,
+  "on_s": 113.208,
+  "off_s": 115.208,
+  "word_on_s": 111.22,
+  "word_off_s": 117.2
  },
  {
   "beat": "limits",
@@ -598,11 +688,11 @@
     "h": 100
    }
   ],
-  "on_f": 2502,
-  "off_f": 2557,
-  "on_s": 104.25,
-  "off_s": 106.542,
-  "word_on_s": 100.26,
-  "word_off_s": 106.24
+  "on_f": 2765,
+  "off_f": 2820,
+  "on_s": 115.208,
+  "off_s": 117.5,
+  "word_on_s": 111.22,
+  "word_off_s": 117.2
  }
 ]

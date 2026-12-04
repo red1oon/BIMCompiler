@@ -3,7 +3,7 @@
  "tree": "c1beaea9",
  "line47": "trx.update('c_invoice', inv, { totallines: N(total), grandtotal: N(grand) });",
  "invoice": -7,
- "run": "§DOCTOR-RUN ran=1 skipped=0 findings=2 inconclusive=0 ms=60 asOf=none ops=0",
+ "run": "§DOCTOR-RUN ran=1 skipped=0 findings=2 inconclusive=0 ms=56 asOf=none ops=0",
  "findRows": [
   "[DOC-TOTALS] FOUND judged=66 found=2",
   "[DOC-TOTALS] TotalLines 57.5 but its c_invoiceline lines sum to 47.5 (c_invoice -7)Blame",
@@ -11,19 +11,20 @@
   "[DOC-TOTALS] rule from: MOrderLine.java public boolean updateHeaderTax | MInvoiceLine.java public boolean updateHeaderTax",
   "[DOC-TOTALS] repair through: re-save a line in its window; Void and re-enter if Completed - the doctor itself changes nothing"
  ],
- "blame": "§DOCTOR-BLAME check=DOC-TOTALS target=c_invoice|-7|totallines seen=Y verdict=FOUND culprit=5 of=9 probes=5 bound=6 books=page-fold folds=5 ms=429 baseBytes=34562048 ops=0",
+ "findingRows": 0,
+ "blame": "§DOCTOR-BLAME check=DOC-TOTALS target=c_invoice|-7|totallines seen=Y verdict=FOUND culprit=5 of=9 probes=5 bound=6 books=page-fold folds=5 ms=425 baseBytes=34562048 ops=0",
  "blameRows": [
-  "[DOC-TOTALS] made by transaction 5 of 9: Create c_invoiceline (new) (+2 ops) (by local, at 2026-12-04 08:14:28): 3 ops on c_invoiceline, c_invoicetax, c_invoiceProve",
+  "[DOC-TOTALS] made by transaction 5 of 9: Create c_invoiceline (new) (+2 ops) (by local, at 2026-12-04 08:59:44): 3 ops on c_invoiceline, c_invoicetax, c_invoiceProve",
   "[DOC-TOTALS] created by it: c_invoiceline -8 (ad_client_id, ad_org_id, isactive, createdby, line, m_product_id)",
   "[DOC-TOTALS] changed by it: c_invoice -7 (totallines, grandtotal, isfixedassetinvoice)",
-  "[DOC-TOTALS] 5 probes (bound 6) over 9 transactions on a copy, 429 ms. Nothing was changed."
+  "[DOC-TOTALS] 5 probes (bound 6) over 9 transactions on a copy, 425 ms. Nothing was changed."
  ],
- "prove": "§DOCTOR-PROVE check=DOC-TOTALS target=c_invoice|-7|totallines txn=5 verdict=OK gone=Y new=0 changed=[\"c_invoice -7 totallines: 57.5 -> 47.5\"] derived=2 of=9 ms=4393 ops=0",
+ "prove": "§DOCTOR-PROVE check=DOC-TOTALS target=c_invoice|-7|totallines txn=5 verdict=OK gone=Y new=0 changed=[\"c_invoice -7 totallines: 57.5 -> 47.5\"] derived=2 of=9 ms=4421 ops=0",
  "proveRows": [
   "[DOC-TOTALS] Prove: transaction 5 of 9 re-derived with the code running now: the finding is GONE",
   "[DOC-TOTALS] what the code changed: c_invoice -7 totallines: 57.5 -> 47.5",
   "[DOC-TOTALS] new findings: 0",
-  "[DOC-TOTALS] OK. Checked on a copy in 4393 ms; nothing was changed."
+  "[DOC-TOTALS] OK. Checked on a copy in 4421 ms; nothing was changed."
  ],
  "errors": []
 }

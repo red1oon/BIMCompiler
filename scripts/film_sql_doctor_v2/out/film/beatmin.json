@@ -1,8 +1,10 @@
 {
  "arrive": 8.4,
  "arrive_speech": 6.9,
- "find": 7.22,
- "find_speech": 5.72,
+ "how": 11.96,
+ "how_speech": 10.46,
+ "find": 6.2,
+ "find_speech": 4.7,
  "open": 11.94,
  "open_speech": 10.44,
  "blame": 6.8,

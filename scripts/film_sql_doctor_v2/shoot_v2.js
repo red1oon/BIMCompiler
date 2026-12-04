@@ -60,7 +60,8 @@ async function shoot(p, spec) {
   const FACTS = { phase: PHASE, tree: cp.spawnSync('git', ['-C', OOTB, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).stdout.trim(), line47: fs.readFileSync(path.join(OOTB, 'erp', 'model_invoice.js'), 'utf8').split('\n')[46].trim() };
   L('phase=' + PHASE + ' tree=' + FACTS.tree + ' line47=' + JSON.stringify(FACTS.line47));
   if (PHASE === 'before') {   // the administrator starts the plugin once (System), as in v1
-    const p = await mk(); await p.goto(base, { waitUntil: 'networkidle', timeout: 90000 }); await p.waitForSelector('#idmp-login-clients .idmp-login-user', { timeout: 40000 });
+    const t0 = Date.now(), p = await mk(); await p.goto(base, { waitUntil: 'networkidle', timeout: 180000 }); await p.waitForSelector('#idmp-login-clients .idmp-login-user', { timeout: 150000 });   // a FRESH profile loads the whole seed + wasm (no cache, no-store): 40 s timed out twice under load (2026-12-04)
+    L('first page ready ms=' + (Date.now() - t0));
     await p.click("#idmp-login-clients .idmp-login-user:has(.nm:text-is('System'))"); await p.waitForSelector('#idmp-login-step1:visible'); await p.click("#idmp-login-users .idmp-login-user:has(.nm:text-is('System'))"); await p.waitForSelector('#idmp-login-step2:visible'); await p.click('#idmp-login-ok');
     await p.waitForFunction(() => document.querySelector('#idmp-tree') && document.querySelector('#idmp-tree').children.length > 0, null, { timeout: 40000 });
     await R(p, async () => { await window.PluginEngine._reg().startBundle('org.kernel.doctor'); await window.PluginEngine.persist(); }); await p.close(); }
@@ -106,7 +107,14 @@ async function shoot(p, spec) {
   const inv = String(FACTS.invoice), fre = '^\\[DOC-TOTALS\\] TotalLines .*\\(c_invoice ' + inv.replace('-', '\\-') + '\\)';
   FACTS.run = await runDoctor(PHASE === 'before'); FACTS.findRows = await rows(); await R(p, INST);
   const findRow = await rowR(fre);
-  if (PHASE === 'before') await shoot(p, { id: 'find', beat: 'find', role: 'GardenWorld Admin', rects: { finding_row: findRow, blame_link: await linkR(fre, 'Blame') }, boxed: ['finding_row', 'blame_link'], ctx: [await head()] });
+  // HOW (v2 edit 3, owner 2026-12-04: "In between is missing"): the verdict row (how many totals were checked, how many do not match) and the row naming the rule's source in iDempiere
+  if (PHASE === 'before') { const vr = await rowR('^\\[DOC-TOTALS\\] FOUND judged='), rr = await rowR('^\\[DOC-TOTALS\\] rule from:');
+    await shoot(p, { id: 'checked', beat: 'how', role: 'GardenWorld Admin', rects: { judged_row: vr, rule_row: rr }, boxed: ['judged_row', 'rule_row'], ctx: [await head()] }); }
+  const allFind = PHASE === 'before' ? await R(p, () => window.__R.els('.idmp-procresult .pl-row', '^\\[DOC-TOTALS\\] TotalLines ').map((e) => window.__R.rc(e.getBoundingClientRect()))) : [];
+  if (PHASE === 'before') await R(p, (r) => { const e = window.__R.els('.idmp-procresult .pl-row', r)[0]; if (e) e.scrollIntoView({ block: 'center' }); }, fre);
+  const findRow2 = PHASE === 'before' ? await rowR(fre) : findRow, allFind2 = PHASE === 'before' ? await R(p, () => window.__R.els('.idmp-procresult .pl-row', '^\\[DOC-TOTALS\\] TotalLines ').map((e) => window.__R.rc(e.getBoundingClientRect()))) : [];
+  FACTS.findingRows = allFind2.length;
+  if (PHASE === 'before') await shoot(p, { id: 'find', beat: 'find', role: 'GardenWorld Admin', rects: { finding_row: findRow2, finding_rows: allFind2, blame_link: await linkR(fre, 'Blame') }, boxed: ['finding_row', 'finding_rows', 'blame_link'], ctx: [await head()] });
   if (PHASE === 'before') {   // OPEN (v2 edit 2, owner 2026-12-04: "it does not show any on the screen"): the finding's link opens the invoice: its Total Lines, then its line's amount; back to the doctor
     const z0 = logs.length; FACTS.openLink = await R(p, (iv) => { const row = [].find.call(document.querySelectorAll('.idmp-procresult .pl-row'), (r) => r.textContent.indexOf('(c_invoice ' + iv + ')') >= 0), a = row && row.querySelector('a.pl-link'); if (!a) return null; const z = { w: a.dataset.zoomWindow, r: a.dataset.zoomRecord }; a.click(); return z; }, inv);
     for (let i = 0; i < 100 && !logs.slice(z0).some((t) => /§ZOOM /.test(t)); i++) await W(100); await W(1800); await R(p, INST);

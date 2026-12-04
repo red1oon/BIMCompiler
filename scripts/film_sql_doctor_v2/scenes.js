@@ -38,6 +38,7 @@ const erpScene = (id, shot, lines, step) => { const sh = SP.shots[shot]; if (!sh
 const tl = (l) => cut(String(l || '').replace(/ baseBytes=\d+/, ''), 118);
 erpScene('menu', 'menu', ['§ the menu, filtered on the name: SQL Doctor, SQL Doctor Blame, SQL Doctor Prove (System Admin > General Rules)'], 'how the user arrives: the menu');
 erpScene('dialog', 'dialog', ['§ the process dialog of SQL Doctor: the check to run, then Run'], 'how the user arrives: the dialog');
+erpScene('checked', 'checked', [tl(PB.run)], 'how it knows: every total checked, and where the rule comes from');
 erpScene('invoice', 'invoice', ['§ ' + (PB.zoom || '').replace(/ from=proc-log$/, '') + '   (the finding\'s link)'], 'the invoice the finding names: its Total Lines');
 erpScene('invoice_line', 'invoice_line', ['§ the Invoice Line tab of invoice ' + ((PB.open || {}).docno || '') + ': its one line'], 'its line: Line Amount');
 erpScene('find', 'find', [tl(PB.run), '§ the bug is in the code: line 47 adds 10 to the total (planted for this film)'], 'the finding, with its Blame link');
@@ -72,14 +73,15 @@ ENT.git = [];
   push('git', 'g3_', typedSeq('g3', b2, CMD.commit.cmd, low, TBAR('the fixed file, as VS Code saved it', 'typing')));
   addScene('git_end', page(termHtml(b3, null), FR.term.top, TBAR('the fixed file, as VS Code saved it', 'the commit (local, in the film\'s copy)'), low, FR.term.mh), 'term'); SC.git_end.frame = 'term'; SC.git_end.legible = { effective_px: 25, from: 'terminal font 25 px, 1:1' }; ENT.git.push({ type: 'scene', scene: 'git_end' }); }
 // cards
-['cover', 'speed', 'limits', 'close'].forEach((c) => { SC['card_' + c] = { file: '../cards/' + c + '.png', rects: {}, turn: [], frame: 'card' }; ENT[c] = [{ type: 'scene', scene: 'card_' + c }]; });
+['cover', 'rule', 'speed', 'limits', 'close'].forEach((c) => { SC['card_' + c] = { file: '../cards/' + c + '.png', rects: {}, turn: [], frame: 'card' }; ENT[c] = [{ type: 'scene', scene: 'card_' + c }]; });
 Object.keys(CP.targets).forEach((k) => { const [nm, ix] = k.split(':'), t = CP.targets[k], sc = SC['card_' + t.card]; (sc.rects[nm] = sc.rects[nm] || [])[+ix || 0] = { x: t.x, y: t.y, w: t.w, h: t.h }; });
 SC.card_limits.turn.push('card_limits_lines');
 const sc1 = (...ids) => ids.map((x) => ({ type: 'scene', scene: x }));
-Object.assign(ENT, { arrive: sc1('menu', 'dialog'), find: sc1('find'), open: sc1('invoice', 'invoice_line', 'find'), blame: sc1('blame'), control: sc1('blame', 'control'), prove: sc1('prove') });
+delete ENT.rule; Object.assign(ENT, { arrive: sc1('menu', 'dialog'), how: sc1('checked', 'card_rule'), find: sc1('find'), open: sc1('invoice', 'invoice_line', 'find'), blame: sc1('blame'), control: sc1('blame', 'control'), prove: sc1('prove') });
 const M = (claim, parts, turn) => ({ claim, parts: parts.map(([scene, key]) => ({ scene, key })), turn: !!turn });
 Object.assign(MARKS, {
-  find: [M('an invoice whose total does not match its lines', [['find', 'finding_row']]), M('Click it', [['find', 'finding_row']])],
+  how: [M('every total in the books: ' + N.W(N.f.judged) + ' here', [['checked', 'judged_row']]), M('it adds up the lines and compares them with the total', [['card_rule', 'rule_formula']]), M('That is iDempiere\'s own rule', [['card_rule', 'rule_source']])],
+  find: [M(N.cap(N.W(N.f.found)) + ' do not match', [['find', 'finding_rows']]), M('This invoice is one of them', [['find', 'finding_row']]), M('Click it', [['find', 'finding_row']])],
   open: [M('The total says ' + N.dec(N.f.total), [['invoice', 'inv_total']]), M(N.dec(N.f.lineAmt), [['invoice_line', 'line_amount']]), M(N.W(N.f.diff) + ' too high', [['find', 'finding_row']]), M('click Blame', [['find', 'blame_link']])],
   blame: [M('names the save: a new invoice line', [['blame', 'culprit_row']]), M('That same save wrote the invoice total', [['blame', 'changed_row']])],
   arrive: [M('In the menu, open SQL Doctor', [['menu', 'leaf_doctor']]), M('Choose the totals check', [['dialog', 'param_check']]), M('press Run', [['dialog', 'run_button']])],

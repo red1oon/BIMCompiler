@@ -13,71 +13,77 @@
    "typing_f": 0
   },
   {
-   "id": "find",
+   "id": "how",
    "start_f": 303,
-   "frames": 173,
+   "frames": 287,
+   "typing_f": 0
+  },
+  {
+   "id": "find",
+   "start_f": 590,
+   "frames": 149,
    "typing_f": 0
   },
   {
    "id": "open",
-   "start_f": 476,
+   "start_f": 739,
    "frames": 287,
    "typing_f": 0
   },
   {
    "id": "blame",
-   "start_f": 763,
+   "start_f": 1026,
    "frames": 163,
    "typing_f": 0
   },
   {
    "id": "control",
-   "start_f": 926,
+   "start_f": 1189,
    "frames": 136,
    "typing_f": 0
   },
   {
    "id": "line",
-   "start_f": 1062,
+   "start_f": 1325,
    "frames": 393,
    "typing_f": 171
   },
   {
    "id": "fix",
-   "start_f": 1455,
+   "start_f": 1718,
    "frames": 85,
    "typing_f": 0
   },
   {
    "id": "prove",
-   "start_f": 1540,
+   "start_f": 1803,
    "frames": 262,
    "typing_f": 0
   },
   {
    "id": "git",
-   "start_f": 1802,
+   "start_f": 2065,
    "frames": 453,
    "typing_f": 363
   },
   {
    "id": "speed",
-   "start_f": 2255,
+   "start_f": 2518,
    "frames": 144,
    "typing_f": 0
   },
   {
    "id": "limits",
-   "start_f": 2399,
+   "start_f": 2662,
    "frames": 182,
    "typing_f": 0
   },
   {
    "id": "close",
-   "start_f": 2581,
+   "start_f": 2844,
    "frames": 336,
    "typing_f": 0
   }
  ],
- "total_f": 2917
+ "total_f": 3180
 }
