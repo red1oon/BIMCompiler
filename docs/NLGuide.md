@@ -1,0 +1,82 @@
+---
+title: Talk to your building and your books — the NL tab
+description: One box, one tree. Type or say what you need about your BIM model or your ERP; the answer, the next step and what it touches appear around the box. No language model, no server.
+---
+
+# Talk to your building and your books — the NL tab
+
+*← Back to [User Guide](USER_GUIDE.md) · [BIM Viewer Guide](BIMUserGuide.md) · [ERP guide](ERPUserGuide.md) · [What's New](WhatsNew.md)*
+
+!!! tip "In one minute"
+    - **One box in the middle, one tree around it.** Type (or say) a few letters: the branches that match open around the box, each already showing its answer.
+    - **The tree is read from your own file** — the building's storeys, element types and materials, or the ERP's own menu for your role. Nothing is written per question, and nothing leaves your machine: there is **no language model and no server**.
+    - **It answers, it acts, and it says what it cannot do.** A question gets a counted answer; a feature runs in the app; anything outside the tree is refused with alternatives you *can* ask.
+    - **Every number below was checked against the database** in the project's automated tests and in a recorded take on the public HHS Office sample.
+
+## Open it
+
+1. Open the **viewer** (a building) or the **ERP**, as usual.
+2. In the same browser, open the **NL tab**: `…/nl/index.html` next to the viewer (on this site: [the NL tab](https://red1oon.github.io/bim-ootb/nl/)).
+3. It finds the open app by itself and says so: *"linked to the viewer: HHS Office · 6,880 elements"* or *"linked to the erp: GardenWorld · 467 menu entries"*. Close the app and open the other one: the NL tab follows.
+
+The **One** tab is the box-in-the-middle view described here; **Talk** and **Map** are the same tree laid out the classic way.
+
+## Reading the tree at a glance
+
+| What you see | What it means |
+|---|---|
+| A **colour band** on a node | how much is there: red = nothing, then orange → green → blue → violet = the whole building |
+| An **outline** (white on dark, black on light) | an **action** — it does something in the app |
+| A **thicker** outline | it takes longer (measured on your own device: instant · seconds · a minute or more) |
+| A **fill** on an action | its reach: *view only* · *this model* (undoable on the history timeline) · *beyond this device* (exported, shared, posted) |
+| A small **dot**, blue or brown | a setting that is ON (blue) or OFF (brown) |
+| An **amber** label | a match for what you are typing |
+| A **glow** | what the action you point at **touches** — measured from the app's own operation log |
+
+## Examples — the building (HHS Office, the public sample)
+
+**1. Just start typing.** Type `sla`: the slab branches unfold around the box (6 matches). ↓ to *how many slabs*, Enter → **83**. The answer grows its next step as an outlined offshoot: *show slabs*.
+
+**2. A conversation, not a form.** *how many doors on level 2* → **39** · *and on level 3* → **34** · *what about level 1* → **43**. Say only what changes; the rest is kept, and every answer says it is a follow-up.
+
+**3. Compare two things.** *compare walls vs stairs* → walls **193**, stairs **20** in one answer.
+
+**4. Work it out from the shapes.** The file has no volume take-off, so *what is the volume of the slabs* is **measured from the geometry**: **2,517 m³** from 83 closed meshes. *volume of the columns* is **refused**, with the reason: **249 of 257** column meshes are not closed — it does not guess.
+
+**5. Find one element by its id.** `#07Ny9J` (a hash and the first characters of an IFC GlobalId) → the **19** elements whose id starts so, highlighted in 3D.
+
+**6. Ask what to fix.** *model health* opens a branch: **No storey 2,120** · **No material 4,251** · **No geometry 41** — each a set you can open.
+
+**7. See what an action touches before you run it.** After *how many slabs*, point at the outlined *show slabs*: the **Slab** node and its path (*Element types*) glow — 83 of 83 elements. After a feature has run once, pointing at it lights what it really changed last time, read from the operation log.
+
+**8. Change a setting without hunting for its panel.** Type `sun palette` → the *Sun* setting of the Palette appears as a twig; set it and the 3D lighting follows. *Night* shows a **blue** dot when on, **brown** when off — press `n` on the canvas and the dot flips too.
+
+**9. When it does not understand.** *which walls are next to the stairs* is refused (a relation it cannot answer soundly) — and offers questions it **can** answer, built from your own words, e.g. *compare walls vs stairs*.
+
+**10. Help.** Say or type **help me**: the viewer opens *Find › Ask*, and the NL tab lists what you can say right here.
+
+## Examples — the ERP
+
+**11. Open a window by name.** With the ERP open, type `sales order` + Enter: the **Sales Order** window opens in the ERP. Every menu entry your role can see is in the tree (folders are branches you can type).
+
+**12. Reports, processes and what is final.** Reports are *view only*; processes are *this model*; document actions such as *Complete* are **final**. A process opens its parameter dialog **in the ERP**, where you confirm it.
+
+**13. What did that change?** After a process runs, the windows whose records it really changed light up — read from the ERP's operation log, not guessed from a schema.
+
+**14. Help in the ERP.** **help me** opens the ERP's *How To* panel for the window you are in, with its question box ready.
+
+## By voice
+
+Press **Listen** under the box and say any item on the list. Speech is recognised **on your device** by an open-source engine whose vocabulary is exactly the current list: what you say is matched to an item before anything happens, and anything else is answered *"not one of the choices"* — **nothing runs**. A **final** action (for example *Export*) waits for you to say **yes**. The English speech model (39 MB) downloads **once**, the first time you press Listen, and then stays in your browser.
+
+## What it does not do (yet)
+
+- It answers only what is in the tree. A genuinely new kind of question is refused, never guessed.
+- With the viewer and the ERP **both** open, the NL tab stays with the first one until it closes (one tree with two roots is the next step).
+- Voice has been tested with clean recorded speech; a noisy room is not yet measured.
+
+## Prior art
+
+This builds on known ideas, and we name them: menu-based natural language (NLMenu, Texas Instruments, 1983), per-dialog speech grammars (VoiceXML / SRGS), offline voice on fixed sentence lists (Rhasspy), "what can I say" (Windows Voice Access, Talon), suggestions from the data's own words (ThoughtSpot, Power BI Q&A), answer-or-refuse (PRECISE), typed schema trees (GraphQL), focus+context trees (the hyperbolic browser, Xerox PARC 1995), impact highlighting (data-lineage tools), and patents on voice commands tied to the menu on screen (US5890122, US20060136221, US20150279389, US10019993). What we combine: the tree is read from **your own model and dictionary**, the same tree is typed, drawn and spoken, impact is **measured** from your own operation log, and it all runs in your browser with no server.
+
+If any fact here is not correct, please contact the author: red1org@gmail.com

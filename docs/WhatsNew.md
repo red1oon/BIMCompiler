@@ -8,6 +8,8 @@ only things you'd actually notice using the app. See each app's guide for full h
 
 ## 2026-12-04
 
+**Talk to your building and your books — the NL tab** ([the page](NLGuide.md)) — one box, one tree: type or say a few words and the answer, the next step and what it touches appear around the box; the BIM model and the ERP the same way; offline, no language model.
+
 **Post Quantum Security? Checked!** ([the page](PostQuantumSecurity.md))
 - The keys the team relay stores are now locked twice: the usual elliptic curve plus ML-KEM-1024, the highest level of the
   post-quantum standard. Devices made earlier upgrade themselves on their next visit.
