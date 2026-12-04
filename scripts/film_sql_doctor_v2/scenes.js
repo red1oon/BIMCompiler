@@ -36,6 +36,8 @@ const erpScene = (id, shot, lines, step) => { const sh = SP.shots[shot]; if (!sh
   const R = {}; Object.keys(sh.rects).forEach((k) => { const v = Array.isArray(sh.rects[k]) ? sh.rects[k] : [sh.rects[k]]; R[k] = v.map((r) => ({ x: r.x, y: r.y + off, w: r.w, h: r.h })); });
   SC[id].rects = R; SC[id].frame = 'erp'; SC[id].legible = { effective_px: sh.effective_px, from: 'shoot_v2.js ' + shot }; };
 const tl = (l) => cut(String(l || '').replace(/ baseBytes=\d+/, ''), 118);
+erpScene('menu', 'menu', ['§ the menu, filtered on the name: SQL Doctor, SQL Doctor Blame, SQL Doctor Prove (System Admin > General Rules)'], 'how the user arrives: the menu');
+erpScene('dialog', 'dialog', ['§ the process dialog of SQL Doctor: the check to run, then Run'], 'how the user arrives: the dialog');
 erpScene('find', 'find', [tl(PB.run), '§ the bug is in the code: line 47 adds 10 to the total (planted for this film)'], 'the finding, with its Blame link');
 erpScene('blame', 'blame', [tl(PB.blame)], 'Blame: the save that made it');
 erpScene('control', 'control', [tl(PB.prove)], 'Prove, before the fix');
@@ -72,12 +74,13 @@ ENT.git = [];
 Object.keys(CP.targets).forEach((k) => { const [nm, ix] = k.split(':'), t = CP.targets[k], sc = SC['card_' + t.card]; (sc.rects[nm] = sc.rects[nm] || [])[+ix || 0] = { x: t.x, y: t.y, w: t.w, h: t.h }; });
 SC.card_limits.turn.push('card_limits_lines');
 const sc1 = (...ids) => ids.map((x) => ({ type: 'scene', scene: x }));
-Object.assign(ENT, { find: sc1('find'), blame: sc1('blame'), control: sc1('control'), prove: sc1('prove') });
+Object.assign(ENT, { arrive: sc1('menu', 'dialog'), find: sc1('find'), blame: sc1('blame'), control: sc1('blame', 'control'), prove: sc1('prove') });
 const M = (claim, parts, turn) => ({ claim, parts: parts.map(([scene, key]) => ({ scene, key })), turn: !!turn });
 Object.assign(MARKS, {
   find: [M(N.W(N.f.diff) + ' too high', [['find', 'finding_row']]), M('Click Blame', [['find', 'blame_link']])],
   blame: [M('names the save: a new invoice line', [['blame', 'culprit_row']]), M('That same save wrote the invoice total', [['blame', 'changed_row']])],
-  control: [M('Press Prove', [['control', 'control_verdict']]), M('Still there', [['control', 'control_row']])],
+  arrive: [M('In the menu, open SQL Doctor', [['menu', 'leaf_doctor']]), M('Choose the totals check', [['dialog', 'param_check']]), M('press Run', [['dialog', 'run_button']])],
+  control: [M('Press Prove', [['blame', 'prove_link']]), M('still there', [['control', 'control_row']])],
   line: [M(N.cap(N.W(N.f.hits)) + ' line: line ' + N.W(N.f.line), [['line_end', 'term_grep_line']]), M('It adds ' + N.W(N.f.adds), [['line_end', 'editor_bug']])],
   fix: [M('Take out the ' + N.W(N.f.adds) + '. Save the file', [['fix_end', 'editor_fix']])],
   prove: [M('with the fixed code', [['prove', 'prove_changed']]), M('Gone', [['prove', 'prove_gone']]), M('Nothing new', [['prove', 'prove_new']]), M('Your books were not touched', [['prove', 'prove_ok']])],

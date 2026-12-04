@@ -16,15 +16,17 @@ if (BRK === 'line') f.line += 1;
 const blameWords = f.blameMs < 1000 ? 'under a second' : 'about ' + W(f.blameMs / 1000) + ' seconds', proveWords = 'about ' + W(f.proveMs / 1000) + ' seconds';
 const EN = [
   { id: 'cover', hold: 4.2, text: null },
-  { id: 'find', text: 'F: This invoice total is ' + W(f.diff) + ' too high. Which save did that? | M: The doctor finds it. Click Blame, next to it.',
+  { id: 'arrive', text: 'F: An invoice total looks wrong. Where do I start? | M: In the menu, open SQL Doctor. Choose the totals check, and press Run.',   // v2 edit 1 (owner 2026-12-04): how the user ARRIVES
+    says: [], targets: [{ claim: 'In the menu, open SQL Doctor', target: 'leaf_doctor', kind: 'dom', rect: 'the SQL Doctor leaf of the filtered menu' }, { claim: 'Choose the totals check', target: 'param_check', kind: 'dom', rect: 'the Check parameter = DOC-TOTALS' }, { claim: 'press Run', target: 'run_button', kind: 'dom', rect: 'the Run button of the dialog' }] },
+  { id: 'find', text: 'F: Here it is: ' + W(f.diff) + ' too high. Which save did that? | M: Click Blame, next to it.',
     says: [['find.diff', String(f.diff), W(f.diff) + ' too high']],
     targets: [{ key: 'find.diff', claim: W(f.diff) + ' too high', target: 'finding_row', kind: 'dom', rect: 'the DOC-TOTALS .pl-row of the Draft invoice: TotalLines vs the sum of its lines' }, { claim: 'Click Blame', target: 'blame_link', kind: 'dom', rect: 'the Blame follow-up link on that row' }] },
   { id: 'blame', text: 'M: Blame names the save: a new invoice line. That same save wrote the invoice total.',
     says: [['blame.found', 'Y', 'names the save']],
     targets: [{ key: 'blame.found', claim: 'names the save: a new invoice line', target: 'culprit_row', kind: 'dom', rect: 'the "made by transaction" row' }, { claim: 'That same save wrote the invoice total', target: 'changed_row', kind: 'dom', rect: 'the "changed by it: c_invoice" row (totallines)' }] },
-  { id: 'control', text: 'F: With the code we run now, is it still wrong? | M: Press Prove. Still there.',
-    says: [['control.still', 'Y', 'Still there']],
-    targets: [{ claim: 'Press Prove', target: 'control_verdict', kind: 'dom', rect: 'the NOT OK row of Prove' }, { key: 'control.still', claim: 'Still there', target: 'control_row', kind: 'dom', rect: 'the "the finding is STILL THERE" row' }] },
+  { id: 'control', text: 'F: With the code we run now, is it still wrong? | M: Press Prove. It says: still there.',
+    says: [['control.still', 'Y', 'still there']],
+    targets: [{ claim: 'Press Prove', target: 'prove_link', kind: 'dom', rect: 'the Prove link on Blame\'s answer (how the user arrives at Prove)' }, { key: 'control.still', claim: 'still there', target: 'control_row', kind: 'dom', rect: 'the "the finding is STILL THERE" row' }] },
   { id: 'line', text: 'F: Which code writes that total? | M: Search for it. ' + cap(W(f.hits)) + ' line: line ' + W(f.line) + '. It adds ' + W(f.adds) + '. We planted that bug for this film.',
     says: [['line.hits', String(f.hits), cap(W(f.hits)) + ' line'], ['line.no', String(f.line), 'line ' + W(f.line)], ['line.adds', String(f.adds), 'It adds ' + W(f.adds)]],
     targets: [{ key: 'line.hits', claim: cap(W(f.hits)) + ' line', target: 'term_grep_line', kind: 'terminal', rect: 'the one output line of the typed search' }, { key: 'line.no', claim: 'line ' + W(f.line), target: 'term_grep_line', kind: 'terminal', rect: 'the same line, its number' }, { key: 'line.adds', claim: 'It adds ' + W(f.adds), target: 'editor_bug', kind: 'editor', rect: 'the planted .add(D(10)) in VS Code (vsc_rects.js)' }] },

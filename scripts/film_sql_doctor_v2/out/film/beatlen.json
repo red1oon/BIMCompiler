@@ -1,8 +1,9 @@
 {
  "cover": 4.208,
- "find": 7.333,
+ "arrive": 8.75,
+ "find": 5.667,
  "blame": 6.792,
- "control": 5.167,
+ "control": 5.667,
  "line": 16.375,
  "fix": 3.542,
  "prove": 10.917,
