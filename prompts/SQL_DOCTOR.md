@@ -807,6 +807,34 @@ Whether the lens ships inside the doctor's System Admin process or as a develope
   - I3 lens off -> INCONCLUSIVE;
   - mutant: the ranking by shared frame removed (I1 FAILS when another 0-row SELECT comes first).
 
+**RESULT P1-P4 (2026-12-05, bim-ootb #3723, branch `feat/doctor-u2-checkup`; every number below is copied from the § logs named):**
+- **P1 built, plus one more generic gap the measurement found:**
+  - A model refusal now carries legacy's `(AD_Message, info)` through `CLogger.saveErrorp`. The ProductNotOnPriceList site builds `ProductNotOnPriceListException.buildMessage`'s text and logs PO.save's `beforeSave -` WARNING with its trace.
+  - The window's save path reads `retrieveError()` and writes the status line, error style, plus the error popup (`toast`), formatted as `dataStatusChanged` does. It logs `GridTable.fireDataStatusEEvent` WARNING `AD_Message - info`.
+  - **The second gap:** a new line started at Line 0. The pure fold gave `Line` its datatype default (stage 6) before the host's `@SQL=` stage (2) could run (`§GRIDFIELD-EXPR-DEFAULT ... unresolved [line="@SQL=..."]`). Now `§GRIDFIELD-SQL-DEFAULT-DEFERRED key=c_orderline n=2 [c_bpartner_id,line]`, and Line is 10 as in legacy. This is generic: every `@SQL=` default on every tab (a §P7-NOT-BUILT item of `ERP_IDEMPIERE_UX_PARITY.md`).
+  - **The AD_Message rows** the screens show (the About window's 15 + Error, SaveError, Date, ProductNotOnPriceList) moved into ONE boot overlay, `erp/ad_message_overlay.js`. It is extracted from the legacy DB with legacy's ids and UUs, and stays outside the team base hash.
+  - **W-SAVE-REFUSAL-STATUS** (`SRS_MUTANTS=1 node erp/tests/witness_save_refusal_status.js`): `§SRS VERDICT PASS judged=8 failed=0 mutants=2/2`. The status line is `Error: Product is not on Price List -> Line No:10, Product: Fertilizer - Lawn Fertilizer, Price List: Standard, Date: 12/05/2026`, built in the witness from the legacy DB's own words.
+- **P2 built:** `CLog.RuntimeCollector`, a third handler, keeps every WARNING / SEVERE record with a stable `seq`. Each record keeps its code path (`rec.stack`). The context hook adds `lensSeq` and `lensFrom` (the lens count at the last click / change / Enter).
+- **P3 built:** KERNEL-LOG, RECENT and RUNTIME run before the rules (async, the host's `pi.then`). A buffered rule line keeps its Blame follow-up on the right line. W-SQL-DOCTOR-PLUGIN now awaits the host's `then` as the page does: 30/0.
+- **P4 built:**
+  - `SqlLens.inspectWindow` and the process SQL Doctor Inspect (AD_Process 9550004, a follow-up only, the same access list). The lens panel has an Inspect mode.
+  - **Two ranking rules were measured WRONG before the right one.** (1) Counting shared frames put a shallow `SELECT * FROM main.ad_recentitem` near the save's entry first (10 shared frames). (2) The join rule alone put an `AD_Message` lookup made WHILE WRITING the error first.
+  - **The rule kept:** rank by where a read JOINS the refusal's own stack (the frame nearest the failure). Set aside the message-text reads (`erp/ad_callout.js _dbText`), counted but never ranked.
+- **W-CHECKUP + W-INSPECT-NOROW** (`CHK_MUTANTS=1 node erp/tests/witness_checkup_inspect.js`): `§CHK VERDICT PASS judged=8 failed=0 mutants=3/3`.
+  - C0 at the default WARNING, Errors tab 0, runtime 4.
+  - C1 `[KERNEL-LOG] intact: 7 signed operations, 5 saves` == count(kernel_ops) when it ran (the run's own AD_PInstance = 2 ops, as legacy records a process). An edited copy fails (`brokeAt=2 why=group torn`).
+  - C2 RECENT 5..1 == the independent walk.
+  - C3 both refusals, each with Inspect.
+  - I1 `first=#47 tables=m_product,m_productprice,m_pricelist_version,m_pricelist join=1:olBeforeSavePricing`: the MProductPricing price lookup, args `[50008,101]`, 0 rows. The lens panel shows it rank 1.
+  - I3 lens off -> `verdict=INCONCLUSIVE why=lens-off`.
+  - I2 after the Product Price row, the same line saves.
+  - Mutants: collector removed, message reads not set aside, and rank by shared count were all caught.
+- **Also re-run green:** W-ERRORS-TAB 11/0 + 3/3, W-LOG-LEVELS 18/0.
+- **Found on the way (hand-over, not this lane):** every new Sales Order logs `§VALRULE col=c_cashplanline_id vr=52100 ... verdict=engine-error:Cannot read properties of undefined (reading 'n')`. That is a real NPE-class defect of the validation-rule engine, caught and logged, on every order (`ERP_IDEMPIERE_UX_PARITY.md`'s lane).
+- **Not done (stated):**
+  - Refusals whose port does not save an error yet keep their old text (one site ported here, ProductNotOnPriceList).
+  - The `beforeSave -` record names `MOrderLine[id, Line, Ordered]` only (legacy's toString has more fields).
+  - Inspect needs the lens on before the action (said, INCONCLUSIVE otherwise).
 **The film (journey 2), written after P1-P4 pass:** `scripts/film_sql_doctor_v3/` (v1 / v2 untouched), the same house style, layout, shown-and-highlighted RULE and guard.
 - Beats: cover -> the order line refused (the status line) -> Help > About > Errors (empty at the default level, said plainly) -> SQL Doctor Checkup (kernel log intact, recent saves, **Runtime since login: the refusal**) -> Inspect -> the lens: the price lookup that found no row, its code line -> the fix: the Product Price row in the Price List window -> the retry saves -> limits -> close.
 - Every number from the shoot's own § lines; no claim of "novel", time saved, or AI.
