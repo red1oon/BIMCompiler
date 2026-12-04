@@ -1,0 +1,164 @@
+═══ W-TEAM-SO — the real Sales Order window in team mode, two real browsers (TEAMWORK_FRAMEWORK §13.1) ═══
+
+§TEAM-OFF
+   🟢 without ?team=1: no chip, no conflict box, no TeamSync/CommStore global, no comm_*/team_sync script tags — {"chip":false,"conf":false,"ts":"undefined","cs":"undefined","scripts":0}
+   🟢 without ?team=1 the page emits no §TEAM log line — lines=0
+
+§TEAM-PAIR
+     [A] §PQ_GRANT mode=hybrid from=3141a09dd6ea to=3141a09dd6ea epoch=1
+     [A] §COMM_SYNC kid=3141a09dd6ea3f19 pipe=gh:red1oon/bim-teams-pipe sent=2 fetched=0 received=0 placed=2 parked=0 refused=0 gaps=0 equivocations=0
+     [A] §PQ_GRANT mode=hybrid from=3141a09dd6ea to=4e6e00251c29 epoch=1
+     [A] §COMM_SYNC kid=3141a09dd6ea3f19 pipe=gh:red1oon/bim-teams-pipe sent=3 fetched=0 received=0 placed=5 parked=0 refused=0 gaps=0 equivocations=0
+     [B] §COMM_SYNC kid=4e6e00251c29d00b pipe=gh:red1oon/bim-teams-pipe sent=0 fetched=2 received=5 placed=5 parked=0 refused=0 gaps=0 equivocations=0
+   🟢 phone pages paired: founder A approved B's code 4E6E-0025, B says enrolled — 4E6E-0025 | ✓ enrolled — you are in the team
+     [A] §TEAM_VERSIONS appV=CRUD_CREATE:1,CRUD_UPDATE:1,CRUD_DELETE:1,SET_STATUS:1 sets=0/0
+     [A] §TEAM_PLAN hash=276308d4ef15 tables=855 local=7
+     [A] §TEAM_PLAN_SIG state=unsigned
+     [A] §TEAM_REPLICA_BASELINE already-received=0 (taken as fired: replica timings run only for rows received from now on)
+     [A] §TEAM_BOOT device=3141a09dd6ea3f19 space=9f881fd961cb store=seeded-from-phone-page pipe=http://127.0.0.1:46685/pipe sent=0 localOnly=0
+     [A] §TEAM_BASE state=none (this space has no base: unchanged behaviour, seeded edits stay local-only)
+     [A] §TEAM_DOCNO_PREFIX applied=31 kept=1 format=@AD_Org_ID.Value/K@-@#AD_User_Value/K@- valueless_users=0 shared_values=0 (boot overlay, live DB only, base hash unchanged)
+     [A] §TEAM_STATION_LOCAL op=CRUD_CREATE station-owned ad_session (not shared by design)
+     [B] §TEAM_VERSIONS appV=CRUD_CREATE:1,CRUD_UPDATE:1,CRUD_DELETE:1,SET_STATUS:1 sets=0/0
+     [B] §TEAM_PLAN hash=276308d4ef15 tables=855 local=7
+     [B] §TEAM_PLAN_SIG state=unsigned
+     [B] §TEAM_REPLICA_BASELINE already-received=0 (taken as fired: replica timings run only for rows received from now on)
+     [B] §TEAM_BOOT device=4e6e00251c29d00b space=9f881fd961cb store=seeded-from-phone-page pipe=http://127.0.0.1:46685/pipe sent=0 localOnly=0
+     [B] §TEAM_BASE state=none (this space has no base: unchanged behaviour, seeded edits stay local-only)
+     [B] §TEAM_DOCNO_PREFIX applied=31 kept=1 format=@AD_Org_ID.Value/K@-@#AD_User_Value/K@- valueless_users=0 shared_values=0 (boot overlay, live DB only, base hash unchanged)
+     [B] §TEAM_STATION_LOCAL op=CRUD_CREATE station-owned ad_session (not shared by design)
+   🟢 the ERP chip shows device code · team devices 2 · a Visit button with the hand cursor (A) — {"text":"Team · 3141-A09D · team devices 2 Visit my ops 5 · seen 0 · refused 0 · waiting on 0 · last visit never SeatbeltTerms","cursor":"pointer","conflicts":0,"localonly":0}
+   🟢 the ERP chip reads B's identity from the phone page storage (B) — {"text":"Team · 4E6E-0025 · team devices 2 Visit my ops 0 · seen 0 · refused 0 · waiting on 0 · last visit never SeatbeltTerms","cursor":"pointer","conflicts":0,"localonly":0}
+
+§TEAM-SO-SYNC
+     [A] §TEAM_OUT op=CRUD_CREATE table=c_order uu=e1dc52ed seq=6 refs=0 hash=8f838a207a2e
+     [A] §TEAM_STATION_LOCAL op=CRUD_CREATE station-owned ad_sequence_no (not shared by design)
+     [A] §TEAM_STATION_LOCAL op=CRUD_CREATE station-owned ad_recentitem (not shared by design)
+     [A] §TEAM_OUT op=CRUD_CREATE table=c_orderline uu=c6b76ec6 seq=7 refs=1 hash=c9a1e57f0a17
+     [A] §TEAM_OUT op=CRUD_UPDATE table=c_order uu=e1dc52ed seq=8 refs=0 hash=b5932ef96069
+     [A] §TEAM_STATION_LOCAL op=CRUD_UPDATE station-owned ad_recentitem (not shared by design)
+   §TEAM A created order pk=-3 (header op lines=2, line op lines=1)
+   🟢 A: the header CREATE and the line CREATE were each turned into a v3 envelope; the line carries its header as a ref (CL1b FK rule) — 2 header op(s), line: §TEAM_OUT op=CRUD_CREATE table=c_orderline uu=c6b76ec6 seq=7 refs=1 hash=c9a1e57f0a17
+   §TEAM A chip after save: {"text":"Team · 3141-A09D · team devices 2 Visit my ops 8 · seen 0 · refused 0 · waiting on 0 · last visit never SeatbeltTerms","cursor":"pointer","conflicts":0,"localonly":0}
+     [A] §COMM_SYNC kid=3141a09dd6ea3f19 pipe=http://127.0.0.1:46685/pipe sent=3 fetched=0 received=0 placed=8 parked=0 refused=0 gaps=0 equivocations=0
+     [A] §TEAM-REBUILD rows=11 was=8 tombstoned=0 verifyChain=ok
+     [A] §TEAM_VISIT sent=3 fetched=0 received=0 placed=8 parked=0 refused=0 gaps=0 | projection kept=5 projected=3 skipped=0 groupHeld=0 rebuild=ok verifyChain=ok refresh=sent replicaIn=0/0
+     [A] §TEAM-REFRESH rekeyed=4 tables=c_order,c_orderline view=form
+     [B] §COMM_SYNC kid=4e6e00251c29d00b pipe=http://127.0.0.1:46685/pipe sent=0 fetched=3 received=3 placed=8 parked=0 refused=0 gaps=0 equivocations=0
+     [B] §TEAM-REBUILD rows=4 was=1 tombstoned=0 verifyChain=ok
+     [B] §TEAM_REPLICA_IN received=3 new=2 fired=3 exceptions=0 listenerOps=0
+     [B] §TEAM_VISIT sent=0 fetched=3 received=3 placed=8 parked=0 refused=0 gaps=0 | projection kept=1 projected=3 skipped=0 groupHeld=0 rebuild=ok verifyChain=ok refresh=sent replicaIn=3/3
+     [B] §TEAM-REFRESH rekeyed=0 tables= view=grid
+   🟢 B's grid shows the order A created (rows 5 → 6) — §TEAM_VISIT sent=0 fetched=3 received=3 placed=8 parked=0 refused=0 gaps=0 | projection kept=1 projected=3 skipped=0 groupHeld=0 rebuild=ok verifyChain=ok refresh=sent replicaIn=3/3
+   🟢 B's header form carries A's Description — description=W1-A-one
+   §TEAM B Order Line tab: rows=1 pks=[-4] link(c_order_id)=-2 header pk=-2
+   🟢 B: Order Line tab shows exactly 1 row, filtered by the header's CURRENT pk (parent id per row = -2) — rows=1 link=-2
+   🟢 B: every projected line row carries the header's local pk as its c_order_id (FK {uu} → local pk) — lines with c_order_id=-2: 1
+   🟢 B: header → Order Line → header → Order Line WITHOUT Save keeps 1 row on the same parent — rows=1 link=-2
+
+§TEAM-EDIT
+     [B] §TEAM_OUT op=CRUD_UPDATE table=c_order uu=e1dc52ed seq=1 refs=0 hash=9500c60e2306
+     [B] §TEAM_STATION_LOCAL op=CRUD_CREATE station-owned ad_recentitem (not shared by design)
+     [B] §COMM_SYNC kid=4e6e00251c29d00b pipe=http://127.0.0.1:46685/pipe sent=1 fetched=0 received=0 placed=9 parked=0 refused=0 gaps=0 equivocations=0
+     [B] §TEAM-REBUILD rows=10 was=6 tombstoned=0 verifyChain=ok
+     [B] §TEAM_VISIT sent=1 fetched=0 received=0 placed=9 parked=0 refused=0 gaps=0 | projection kept=2 projected=4 skipped=0 groupHeld=0 rebuild=ok verifyChain=ok refresh=sent replicaIn=0/0
+     [B] §TEAM-REFRESH rekeyed=3 tables=c_order,c_orderline view=form
+     [A] §COMM_SYNC kid=3141a09dd6ea3f19 pipe=http://127.0.0.1:46685/pipe sent=0 fetched=1 received=1 placed=9 parked=0 refused=0 gaps=0 equivocations=0
+     [A] §TEAM-REBUILD rows=12 was=11 tombstoned=0 verifyChain=ok
+     [A] §TEAM_REPLICA_IN received=1 new=0 fired=1 exceptions=0 listenerOps=0
+     [A] §TEAM_VISIT sent=0 fetched=1 received=1 placed=9 parked=0 refused=0 gaps=0 | projection kept=5 projected=4 skipped=0 groupHeld=0 rebuild=ok verifyChain=ok refresh=sent replicaIn=1/1
+     [A] §TEAM-REFRESH rekeyed=2 tables=c_order,c_orderline view=form
+   🟢 A shows B's edit of the header Description after both Visit — A description=W1-A-one edited-by-B
+
+§TEAM-CL1
+     [A] §TEAM_OUT op=CRUD_CREATE table=c_order uu=6e759cf7 seq=9 refs=0 hash=144217fc1c2b
+     [A] §TEAM_STATION_LOCAL op=CRUD_UPDATE station-owned ad_sequence_no (not shared by design)
+     [A] §TEAM_STATION_LOCAL op=CRUD_CREATE station-owned ad_recentitem (not shared by design)
+     [B] §TEAM_OUT op=CRUD_CREATE table=c_order uu=88467238 seq=2 refs=0 hash=91eb47307e12
+     [B] §TEAM_STATION_LOCAL op=CRUD_CREATE station-owned ad_sequence_no (not shared by design)
+     [B] §TEAM_STATION_LOCAL op=CRUD_CREATE station-owned ad_recentitem (not shared by design)
+   §TEAM-CL1 synthetic pks at creation: A=-13 B=-11  (differ)
+     [A] §TEAM_OUT op=CRUD_UPDATE table=c_order uu=6e759cf7 seq=10 refs=0 hash=b47b68fcca6f
+     [A] §TEAM_STATION_LOCAL op=CRUD_UPDATE station-owned ad_recentitem (not shared by design)
+     [B] §TEAM_OUT op=CRUD_UPDATE table=c_order uu=88467238 seq=3 refs=0 hash=19ea15610a66
+     [B] §TEAM_STATION_LOCAL op=CRUD_UPDATE station-owned ad_recentitem (not shared by design)
+     [A] §COMM_SYNC kid=3141a09dd6ea3f19 pipe=http://127.0.0.1:46685/pipe sent=2 fetched=0 received=0 placed=11 parked=0 refused=0 gaps=0 equivocations=0
+     [A] §TEAM-REBUILD rows=23 was=17 tombstoned=0 verifyChain=ok
+     [A] §TEAM_VISIT sent=2 fetched=0 received=0 placed=11 parked=0 refused=0 gaps=0 | projection kept=8 projected=6 skipped=0 groupHeld=0 rebuild=ok verifyChain=ok refresh=sent replicaIn=0/0
+     [A] §TEAM-REFRESH rekeyed=3 tables=c_order,c_orderline view=form
+     [B] §COMM_SYNC kid=4e6e00251c29d00b pipe=http://127.0.0.1:46685/pipe sent=2 fetched=1 received=2 placed=13 parked=0 refused=0 gaps=0 equivocations=0
+     [B] §TEAM-REBUILD rows=23 was=15 tombstoned=0 verifyChain=ok
+     [B] §TEAM_REPLICA_IN received=2 new=1 fired=2 exceptions=0 listenerOps=0
+     [B] §TEAM_VISIT sent=2 fetched=1 received=2 placed=13 parked=0 refused=0 gaps=0 | projection kept=5 projected=8 skipped=0 groupHeld=0 rebuild=ok verifyChain=ok refresh=sent replicaIn=2/2
+     [B] §TEAM-REFRESH rekeyed=3 tables=c_order,c_orderline view=form
+     [A] §COMM_SYNC kid=3141a09dd6ea3f19 pipe=http://127.0.0.1:46685/pipe sent=0 fetched=1 received=2 placed=13 parked=0 refused=0 gaps=0 equivocations=0
+     [A] §TEAM-REBUILD rows=25 was=23 tombstoned=0 verifyChain=ok
+     [A] §TEAM_REPLICA_IN received=2 new=1 fired=2 exceptions=0 listenerOps=0
+     [A] §TEAM_VISIT sent=0 fetched=1 received=2 placed=13 parked=0 refused=0 gaps=0 | projection kept=8 projected=8 skipped=0 groupHeld=0 rebuild=ok verifyChain=ok refresh=sent replicaIn=2/2
+     [A] §TEAM-REFRESH rekeyed=1 tables=c_order,c_orderline view=form
+     [B] §COMM_SYNC kid=4e6e00251c29d00b pipe=http://127.0.0.1:46685/pipe sent=0 fetched=0 received=0 placed=13 parked=0 refused=0 gaps=0 equivocations=0
+     [B] §TEAM-REBUILD rows=23 was=23 tombstoned=0 verifyChain=ok
+     [B] §TEAM_VISIT sent=0 fetched=0 received=0 placed=13 parked=0 refused=0 gaps=0 | projection kept=5 projected=8 skipped=0 groupHeld=0 rebuild=ok verifyChain=ok refresh=sent replicaIn=0/0
+     [B] §TEAM-REFRESH rekeyed=0 tables=c_order,c_orderline view=form
+   §TEAM-CL1 A sees ["CL1-A edited","CL1-B edited","W1-A-one edited-by-B"]  B sees ["CL1-A edited","CL1-B edited","W1-A-one edited-by-B"]
+   🟢 both devices hold the SAME three orders, each carrying its OWN edit (no edit landed on another device's record) — A=["CL1-A edited","CL1-B edited","W1-A-one edited-by-B"] B=["CL1-A edited","CL1-B edited","W1-A-one edited-by-B"]
+
+§TEAM-CONFLICT
+     [A] §TEAM_OUT op=CRUD_UPDATE table=c_order uu=6e759cf7 seq=11 refs=0 hash=febafdadcd9e
+     [A] §TEAM_STATION_LOCAL op=CRUD_UPDATE station-owned ad_recentitem (not shared by design)
+     [B] §TEAM_OUT op=CRUD_UPDATE table=c_order uu=6e759cf7 seq=4 refs=0 hash=204687c92a2c
+     [B] §TEAM_STATION_LOCAL op=CRUD_CREATE station-owned ad_recentitem (not shared by design)
+     [A] §COMM_SYNC kid=3141a09dd6ea3f19 pipe=http://127.0.0.1:46685/pipe sent=1 fetched=0 received=0 placed=14 parked=0 refused=0 gaps=0 equivocations=0
+     [A] §TEAM-REBUILD rows=36 was=27 tombstoned=0 verifyChain=ok
+     [A] §TEAM_VISIT sent=1 fetched=0 received=0 placed=14 parked=0 refused=0 gaps=0 | projection kept=9 projected=9 skipped=0 groupHeld=0 rebuild=ok verifyChain=ok refresh=sent replicaIn=0/0
+     [A] §TEAM-REFRESH rekeyed=3 tables=c_order,c_orderline view=form
+     [B] §COMM_SYNC kid=4e6e00251c29d00b pipe=http://127.0.0.1:46685/pipe sent=1 fetched=1 received=1 placed=15 parked=0 refused=0 gaps=0 equivocations=0
+     [B] §TEAM-REBUILD rows=33 was=25 tombstoned=0 verifyChain=ok
+     [B] §TEAM_VISIT sent=1 fetched=1 received=1 placed=15 parked=0 refused=0 gaps=0 | projection kept=6 projected=8 skipped=0 groupHeld=0 rebuild=ok verifyChain=ok refresh=sent replicaIn=0/0
+     [B] §TEAM-REFRESH rekeyed=3 tables=c_order,c_orderline view=form
+     [A] §COMM_SYNC kid=3141a09dd6ea3f19 pipe=http://127.0.0.1:46685/pipe sent=0 fetched=1 received=1 placed=15 parked=0 refused=0 gaps=0 equivocations=0
+     [A] §TEAM-REBUILD rows=36 was=36 tombstoned=0 verifyChain=ok
+     [A] §TEAM_VISIT sent=0 fetched=1 received=1 placed=15 parked=0 refused=0 gaps=0 | projection kept=9 projected=8 skipped=0 groupHeld=0 rebuild=ok verifyChain=ok refresh=sent replicaIn=0/0
+     [A] §TEAM-REFRESH rekeyed=0 tables=c_order,c_orderline view=form
+     [B] §COMM_SYNC kid=4e6e00251c29d00b pipe=http://127.0.0.1:46685/pipe sent=0 fetched=0 received=0 placed=15 parked=0 refused=0 gaps=0 equivocations=0
+     [B] §TEAM-REBUILD rows=33 was=33 tombstoned=0 verifyChain=ok
+     [B] §TEAM_VISIT sent=0 fetched=0 received=0 placed=15 parked=0 refused=0 gaps=0 | projection kept=6 projected=8 skipped=0 groupHeld=0 rebuild=ok verifyChain=ok refresh=sent replicaIn=0/0
+     [B] §TEAM-REFRESH rekeyed=0 tables=c_order,c_orderline view=form
+   §TEAM-CONFLICT A=["⚠ c_order HQ-gardenad-50001 (6e759cf7) · description: values \"CROSS-from-B\" / \"CROSS-from-A\", kept \"CL1-A edited\" — Current record was changed by another user, please ReQuery"]
+   §TEAM-CONFLICT B=["⚠ c_order HQ-gardenad-50001 (6e759cf7) · description: values \"CROSS-from-B\" / \"CROSS-from-A\", kept \"CL1-A edited\" — Current record was changed by another user, please ReQuery"]
+   🟢 both devices show ONE conflict naming both values, with iDempiere's CurrentRecordModified text — A=1 B=1
+   §TEAM-CONFLICT-MSG ad_message A="Current record was changed by another user, please ReQuery" B="Current record was changed by another user, please ReQuery" literalInPlugin=false
+   🟢 the conflict line ends with the page's OWN AD_Message CurrentRecordModified text and team_sync.js carries no copy of it (the core shows its message, §8.3 A4) — A="Current record was changed by another user, please ReQuery" B="Current record was changed by another user, please ReQuery"
+
+§TEAM-SEATBELT
+     [A] §TEAM_SEATBELT open verdict=ADVISE advise=[S7,S9] S1=OK S2=OK S3=OK S4=OK S5=OK S6=OK S7=ADVISE S8=OK S9=ADVISE
+   §TEAM-SEATBELT A={"verdict":"ADVISE","rows":[{"id":"S1","st":"OK","t":"S1shared baseOKbase none"},{"id":"S2","st":"OK","t":"S2enrolledOKapproved in the roster"},{"id":"S3","st":"OK","t":"S3unsent changesOK0 not sent · last Visit 0 min ago (contract 15 min)"},{"id":"S4","st":"OK","t":"S4refused on my trailOKnone refused"},{"id":"S5","st":"OK","t":"S5waiting onOK0 gaps"},{"id":"S6","st":"OK","t":"S6parked for a versionOKnone parked"},{"id":"S7","st":"ADVISE","t":"S7changed by another deviceADVISE1 recordsReQuery the record before you Process it"},{"id":"S8","st":"OK","t":"S8local-onlyOK0 ops not shared"},{"id":"S9","st":"ADVISE","t":"S9local numberingADVISEdevice NOT bound to a user · login Search Key gardenadbind this device to its login user at approval, and give each station user its own Search Key (User window)"}]} chip.conflicts=1
+   🟢 A clicks the real Seatbelt button: 9 rows, S7 (changed by another device) ADVISE with the SAME count the chip shows; advisory only — verdict=ADVISE S7=S7changed by another deviceADVISE1 recordsReQuery the record before you Process it
+🔴 CRASH page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#team-seatbelt')[22m
+[2m    - locator resolved to <button type="button" id="team-seatbelt" title="Before you Process: will it reach the team as you expect? (advisory)">Seatbelt</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <p>…</p> from <div data-verdict="ADVISE" id="team-seatbelt-panel">…</div> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <p>…</p> from <div data-verdict="ADVISE" id="team-seatbelt-panel">…</div> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    58 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <p>…</p> from <div data-verdict="ADVISE" id="team-seatbelt-panel">…</div> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at /tmp/wt-pq-keygrant/erp/tests/witness_team_so.js:280:27

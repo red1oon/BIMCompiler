@@ -12,4 +12,6 @@ Kept here because the scratchpad they were produced in is not durable. Re-run th
 | scale_opaque_5_10.log, scale_opaque_10_100.log | `node common/tests/measure_opaque_scale.js --n 10,100` | what a station pays to discover, plain vs opaque (ERPSecurity §30) |
 | reader_fuzz_48.log | `node pdf/tests/witness_sec_door_fuzz.js` | the e-invoice reader refuses hostile files (48/0) |
 | aitrojan_demo.log | `scripts/film_ai_trojan/run_demo.sh` (bim-compiler) | a hidden order obeyed by a stand-in agent, ours: 0 network calls, identical with the cable pulled |
-Provenance of the PRs: bim-ootb #3592 (reader fix + fuzz), #3596 (executors witness needle), #3597 (opaque pipe, join lane, measurement), #3603 (phone page), #3613 (rollover), #3614 (name map), #3618 (scale measurement, open at the time of writing).
+| pq_witness_keygrant.log | `node common/tests/witness_pq_keygrant.js` | hybrid key grants: harvest attacker with the ECDH key opens 0, control opens the classic grant; 9/9 + 2 mutants (ERPSecurity §32) |
+| pq_team_so_browser.log, pq_team_so_browser_origin_main.log | `node erp/tests/witness_team_so.js` (this branch / origin/main) | real ERP page: `§PQ_GRANT mode=hybrid`, same 16 green as main; the Seatbelt click timeout is pre-existing |
+Provenance of the PRs: bim-ootb #3592 (reader fix + fuzz), #3596 (executors witness needle), #3597 (opaque pipe, join lane, measurement), #3603 (phone page), #3613 (rollover), #3614 (name map), #3618 (scale measurement, open at the time of writing), #3684 (post-quantum hybrid key grants).
