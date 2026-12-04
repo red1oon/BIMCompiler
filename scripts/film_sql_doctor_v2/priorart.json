@@ -1,0 +1,56 @@
+{
+ "note": "Film 7 v2: every row is quoted from its saved copy or source line (guard check P); the METHOD of blame / bisect / replay on data is prior art (prompts/SQL_DOCTOR.md §D1), so the film claims none of it as new.",
+ "items": [
+  {
+   "name": "Dolt, cell history",
+   "where": {
+    "url": "https://dolthub.com/blog/2020-06-05-introducing-cell-history",
+    "saved": "out/prior/dolt_cellhistory.html",
+    "text": "history of changes in a row or cell with just a click"
+   },
+   "does": "a row's or cell's history of changes",
+   "took": "who made a value: Blame names the save that wrote it"
+  },
+  {
+   "name": "git bisect",
+   "where": {
+    "url": "https://git-scm.com/docs/git-bisect",
+    "saved": "out/prior/git_bisect.html",
+    "text": "Use binary search to find the commit that introduced a bug"
+   },
+   "does": "binary search for the change that broke it",
+   "took": "Blame bisects the saves, not the commits"
+  },
+  {
+   "name": "Redux DevTools",
+   "where": {
+    "url": "https://github.com/reduxjs/redux-devtools",
+    "saved": "out/prior/redux_devtools.md",
+    "text": "any other architecture which handles the state change"
+   },
+   "does": "inspect the log of state changes",
+   "took": "replay what happened: Prove replays one save"
+  },
+  {
+   "name": "Temporal, VS Code debugger",
+   "where": {
+    "url": "https://github.com/temporalio/vscode-debugger-plugin",
+    "saved": "out/prior/temporal_vscode.md",
+    "text": "Set breakpoints in code or on history events."
+   },
+   "does": "history events and code in one editor",
+   "took": "replay a recorded history beside the editor"
+  },
+  {
+   "name": "iDempiere MInvoiceLine.updateHeaderTax",
+   "where": {
+    "file": "~/idempiere-dev-setup/idempiere/org.adempiere.base/src/org/compiere/model/MInvoiceLine.java",
+    "line": 1053,
+    "text": "public boolean updateHeaderTax()"
+   },
+   "does": "recompute a document's header from its lines",
+   "took": "the rule behind DOC-TOTALS; line 47 is its port"
+  }
+ ],
+ "notFound": "In this search we did not find a tool that checks an ERP's books against the rules its own dictionary carries and shows, for each finding, the original source line of the rule. Searched, not exhaustive."
+}

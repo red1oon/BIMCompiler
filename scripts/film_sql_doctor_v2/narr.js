@@ -1,0 +1,51 @@
+// ⚠ DO NOT REMOVE — film 7 v2 "The Flying Doctor" (prompts/FILM_IMMERSIVE_SOFTWARE.md FILM 7 v2 SCRIPT; v1's RULE shown-and-highlighted, ROLES, house style), ENGLISH ONLY: the beats, what the voice says (F asks, M answers) and, for each claim,
+//   (a) the FACT it speaks: `says: [fact key, value, the words the voice uses]` and (b) the TARGET highlighted while it is spoken. Every figure is built from the SHOOT's own files (out/page_before.json, out/page_after.json,
+//   out/cmd_*.log, out/vsc.log), never typed here; guard.js resolves every `says` INDEPENDENTLY from those files and FAILS the build if one is not as stated or a number in the voice is not covered.
+'use strict';
+const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, 'out');
+const J = (f) => { try { return JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')); } catch (e) { return {}; } }, T = (f) => { try { return fs.readFileSync(path.join(OUT, f), 'utf8'); } catch (e) { return ''; } };
+const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'], TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const W = (n) => { n = Math.round(n); if (n < 20) return ONES[n]; if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : ''); return String(n); };
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const PB = J('page_before.json'), PA = J('page_after.json'), GREP = T('cmd_grep.log'), inv = String(PB.invoice || '');
+const fr = ((PB.findRows || []).find((r) => r.indexOf('(c_invoice ' + inv + ')') >= 0) || ''), fm = /TotalLines ([\d.]+) but its c_invoiceline lines sum to ([\d.]+)/.exec(fr) || [0, 0, 0];
+const hit = (/^(\d+):.*\.add\(D\((\d+)\)\)/m.exec(GREP) || [0, 0, 0]), ms = (l) => +((/ ms=(\d+)/.exec(l || '') || [0, 0])[1]);
+const f = { diff: Math.round((+fm[1] - +fm[2]) * 100) / 100, hits: GREP.split('\n').filter((l) => /^\d+:/.test(l)).length, line: +hit[1], adds: +hit[2], blameMs: ms(PB.blame), proveMs: ms(PA.prove), invoice: inv };
+const BRK = process.env.NARR_BREAK || '';   // RED CONTROLS (guard_controls.js): each plants ONE defect the guard must catch
+if (BRK === 'line') f.line += 1;
+const blameWords = f.blameMs < 1000 ? 'under a second' : 'about ' + W(f.blameMs / 1000) + ' seconds', proveWords = 'about ' + W(f.proveMs / 1000) + ' seconds';
+const EN = [
+  { id: 'cover', hold: 4.2, text: null },
+  { id: 'find', text: 'F: This invoice total is ' + W(f.diff) + ' too high. Which save did that? | M: The doctor finds it. Click Blame, next to it.',
+    says: [['find.diff', String(f.diff), W(f.diff) + ' too high']],
+    targets: [{ key: 'find.diff', claim: W(f.diff) + ' too high', target: 'finding_row', kind: 'dom', rect: 'the DOC-TOTALS .pl-row of the Draft invoice: TotalLines vs the sum of its lines' }, { claim: 'Click Blame', target: 'blame_link', kind: 'dom', rect: 'the Blame follow-up link on that row' }] },
+  { id: 'blame', text: 'M: Blame names the save: a new invoice line. That same save wrote the invoice total.',
+    says: [['blame.found', 'Y', 'names the save']],
+    targets: [{ key: 'blame.found', claim: 'names the save: a new invoice line', target: 'culprit_row', kind: 'dom', rect: 'the "made by transaction" row' }, { claim: 'That same save wrote the invoice total', target: 'changed_row', kind: 'dom', rect: 'the "changed by it: c_invoice" row (totallines)' }] },
+  { id: 'control', text: 'F: With the code we run now, is it still wrong? | M: Press Prove. Still there.',
+    says: [['control.still', 'Y', 'Still there']],
+    targets: [{ claim: 'Press Prove', target: 'control_verdict', kind: 'dom', rect: 'the NOT OK row of Prove' }, { key: 'control.still', claim: 'Still there', target: 'control_row', kind: 'dom', rect: 'the "the finding is STILL THERE" row' }] },
+  { id: 'line', text: 'F: Which code writes that total? | M: Search for it. ' + cap(W(f.hits)) + ' line: line ' + W(f.line) + '. It adds ' + W(f.adds) + '. We planted that bug for this film.',
+    says: [['line.hits', String(f.hits), cap(W(f.hits)) + ' line'], ['line.no', String(f.line), 'line ' + W(f.line)], ['line.adds', String(f.adds), 'It adds ' + W(f.adds)]],
+    targets: [{ key: 'line.hits', claim: cap(W(f.hits)) + ' line', target: 'term_grep_line', kind: 'terminal', rect: 'the one output line of the typed search' }, { key: 'line.no', claim: 'line ' + W(f.line), target: 'term_grep_line', kind: 'terminal', rect: 'the same line, its number' }, { key: 'line.adds', claim: 'It adds ' + W(f.adds), target: 'editor_bug', kind: 'editor', rect: 'the planted .add(D(10)) in VS Code (vsc_rects.js)' }] },
+  { id: 'fix', text: 'M: Take out the ' + W(f.adds) + '. Save the file.',
+    says: [['fix.removed', String(f.adds), 'Take out the ' + W(f.adds)], ['fix.saved', 'Y', 'Save the file']],
+    targets: [{ key: 'fix.removed', claim: 'Take out the ' + W(f.adds), target: 'editor_fix', kind: 'editor', rect: 'the fixed totallines: N(total) in VS Code (vsc_rects.js)' }, { key: 'fix.saved', claim: 'Save the file', target: 'editor_fix', kind: 'editor', rect: 'the same, after the save (out/vsc.log §VSC_FIX saved=true)' }] },
+  { id: 'prove', text: 'F: Is it really fixed? | M: Reload, and press Prove. It replays that same save on a copy, with the fixed code. Gone. Nothing new. Your books were not touched.',
+    says: [['prove.gone', 'Y', 'Gone'], ['prove.new', '0', 'Nothing new'], ['prove.ops', '0', 'Your books were not touched']],
+    targets: [{ claim: 'with the fixed code', target: 'prove_changed', kind: 'dom', rect: 'the "what the code changed" row: totallines recorded -> re-derived' }, { key: 'prove.gone', claim: 'Gone', target: 'prove_gone', kind: 'dom', rect: 'the "the finding is GONE" row' }, { key: 'prove.new', claim: 'Nothing new', target: 'prove_new', kind: 'dom', rect: 'the "new findings: 0" row' }, { key: 'prove.ops', claim: 'Your books were not touched', target: 'prove_ok', kind: 'dom', rect: 'the "OK ... nothing was changed" row' }] },
+  { id: 'git', text: 'M: Then the usual. The test passes. Commit.',
+    says: [['git.test', 'PASS', 'The test passes'], ['git.commit', 'Y', 'Commit']],
+    targets: [{ claim: 'Then the usual', target: 'term_diff_lines', kind: 'terminal', rect: 'the one-line diff (- / + lines)' }, { key: 'git.test', claim: 'The test passes', target: 'term_test_line', kind: 'terminal', rect: 'the §PRV verdict=PASS line' }, { key: 'git.commit', claim: 'Commit', target: 'term_commit_line', kind: 'terminal', rect: 'the commit line (hash + message)' }] },
+  { id: 'speed', text: 'F: How long did that take? | M: Blame, ' + blameWords + '. Prove, ' + proveWords + '.',
+    says: [['speed.blame', String(f.blameMs), blameWords], ['speed.prove', String(f.proveMs), proveWords]],
+    targets: [{ key: 'speed.blame', claim: blameWords, target: 'card_speed_lines', kind: 'card', rect: 'the Blame line of the speed card (plan.json)' }, { key: 'speed.prove', claim: proveWords, target: 'card_speed_lines', kind: 'card', rect: 'the Prove line of the speed card (plan.json)' }] },
+  { id: 'limits', text: 'M: Prove replays saves made in a window. A process run is not recorded yet, and Prove says so.',
+    says: [], targets: [{ claim: 'Prove replays saves made in a window ... Prove says so', target: 'card_limits_lines', kind: 'card', rect: 'each line of the limits card in turn (plan.json)' }] },
+  { id: 'close', hold: 14, text: null }
+];
+if (BRK === 'notarget') EN.find((b) => b.id === 'prove').targets = [];
+if (BRK === 'jargon') EN.find((b) => b.id === 'blame').text = EN.find((b) => b.id === 'blame').text.replace('save', 'transaction');
+if (BRK === 'number') EN.find((b) => b.id === 'limits').text += ' We tested it twelve times.';
+if (BRK === 'unmeasured') EN.find((b) => b.id === 'prove').targets.forEach((t) => { if (t.target === 'prove_gone') t.target = 'prove_gone_unmeasured'; });
+module.exports = { EN, W, cap, f, blameWords, proveWords };
