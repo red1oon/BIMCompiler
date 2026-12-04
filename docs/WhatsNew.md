@@ -6,6 +6,15 @@ A running log of shipped, user-visible changes across the Modeller, Viewer, ERP/
 module. Internal engineering work (kernel hardening, data-model migrations, CI fixes) isn't listed here —
 only things you'd actually notice using the app. See each app's guide for full how-to detail.
 
+## 2026-12-04
+
+**Post Quantum Security? Checked!** ([the page](PostQuantumSecurity.md))
+- The keys the team relay stores are now locked twice: the usual elliptic curve plus ML-KEM-1024, the highest level of the
+  post-quantum standard. Devices made earlier upgrade themselves on their next visit.
+- Every closed accounting period is sealed twice in the books: the usual signature plus a hash-based one (SLH-DSA). When you
+  close a period, keep the `period-<n>-seal.json` file the browser offers.
+- Nothing else changes on screen. What is not covered yet is listed on the page.
+
 ## 2026-11-15
 
 *Catch-up for 3–15 November, read from the merged change log. Each item names the guide that covers it.*

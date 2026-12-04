@@ -269,6 +269,11 @@ hands back logs — it holds no business logic and makes no accounting decisions
 person its URL, and everyone keeps logging in as their own real user. The relay carries only the *log*;
 the accounting still folds from that log on each device, identical to single-user.
 
+> **Locked against a future quantum computer (2026-12-04).** The keys the relay stores are locked twice, by two different
+> kinds of maths, and every closed period is sealed twice in the books. When you close a period, keep the
+> `period-<n>-seal.json` file the browser offers. What was checked, and what is not covered yet:
+> [**Post Quantum Security? Checked!**](PostQuantumSecurity.md)
+
 > **Where the attribution trail stands — read this before you rely on it for approvals.** Every device
 > now signs its own edits with its own device key, and that signature survives a cross-device sync intact
 > — proven with two real devices, real edits, real sync: each edit is independently verifiable back to

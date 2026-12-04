@@ -85,6 +85,7 @@ The sum reconciles at the cadence the business actually runs: close-of-day, over
 
 **3. Secure the fact, not the container.** *(trust)*
 A fact signed at its point of origin is authentic *anywhere*, so it needs no trusted store. Durability attaches to something the user already keeps — their email or social account (§5.2b). The "back up the backup of the backup…" regress *terminates*, because every durable thing is either the user's own existing channel or rebuildable from self-securing facts.
+Since 2026-12-04 the facts that must stay provable for years, the closed periods, carry a second, hash-based seal, and the relay's keys are locked twice: [Post Quantum Security? Checked!](PostQuantumSecurity.md).
 
 **4. The system can't prevent — only witness.** *(the floor)*
 Fraud and overspend are **not solvable** (a CAP partition; the offline witness; the bearer token; the lying insider — these are impossibilities, not bugs). Every system that claims to "solve" fraud is quietly doing record-and-consequence and charging you for the costume. So we don't pay to prevent the unpreventable. We **witness** it cheaply (a signed chain), **record** it permanently (the ledger), and **consequence** it (blacklist, receivable). *We reduced the cost of a non-solution.*
