@@ -1960,6 +1960,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3. Start from scratch: download, run, set up VS Code">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-one-command-to-start-working-node-scriptsdevjs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 One command to start working: node scripts/dev.js
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3842,6 +3859,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3. Start from scratch: download, run, set up VS Code">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-one-command-to-start-working-node-scriptsdevjs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 One command to start working: node scripts/dev.js
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4722,6 +4756,67 @@ fix, never a silent skip, and <code>verdict=FAIL</code> (exit 1) only when somet
 </table>
 <p>Without <code>--install</code>, VS Code runs from a throwaway extensions and settings folder under <code>&lt;folder&gt;/.setup/</code> (git-ignored): you see Code Facts and nothing else of yours,
 and your own profile is untouched (W-SETUP T4 checks that nothing is created under your home).</p>
+<h4 id="31-one-command-to-start-working-node-scriptsdevjs">3.1 One command to start working: <code>node scripts/dev.js</code><a class="headerlink" href="#31-one-command-to-start-working-node-scriptsdevjs" title="Permanent link">&para;</a></h4>
+<p>After the first setup, one command does the rest. It is plain node and idempotent (a second run changes nothing and says <code>skipped=present</code>):</p>
+<div class="highlight"><pre><span></span><code>node scripts/dev.js [--install] [--port N] [--no-code] [--dry-run]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>runs <code>scripts/setup.js</code> (dependencies, tools, Code Facts)</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>writes the hover indexes of THIS tree (<code>devtools/hover/erp_index.json</code>, <code>trace_index.json</code>: they hold your folder path, so they are git-ignored)</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>a server for this tree on the port (default 8000): started in the background when the port is free, left alone when it already serves this tree, and <strong>named, not taken over</strong> when it serves another tree</td>
+</tr>
+<tr>
+<td>D4</td>
+<td><code>code &lt;folder&gt;/bim.code-workspace</code>: focuses the VS Code window that holds it, otherwise opens one, <strong>starting VS Code when it is not running</strong></td>
+</tr>
+<tr>
+<td>D5</td>
+<td>prints the three page URLs</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--install</code></td>
+<td>work in your normal VS Code profile (Code Facts + ESLint installed there). <strong>Use this when you want the hover keys to land in the window you work in:</strong> a <code>vscode://</code> link only ever reaches the default profile (§4.3 table)</td>
+</tr>
+<tr>
+<td><code>--port N</code></td>
+<td>the port (default 8000)</td>
+</tr>
+<tr>
+<td><code>--no-code</code></td>
+<td>do not touch VS Code</td>
+</tr>
+<tr>
+<td><code>--dry-run</code></td>
+<td>print every step, change nothing</td>
+</tr>
+</tbody>
+</table>
+<p>It prints one <code>§DEV_*</code> line per step and ends with <code>§DEV steps=5 gaps=0 verdict=PASS</code>; a problem is a <code>§DEV_GAP</code> line with the fix. From the ERP page, <strong>System Admin &gt; General Rules &gt; Developer Tools (VS Code)</strong> (a plugin, enable it once under Plugins &amp; Releases) does the browser half: it loads the field hover into the page and opens VS Code on the tree the page is served from, on <code>localhost</code> only (§4.3). Proved by <code>scripts/tests/witness_dev_start.js</code> (W-DEV-START) and <code>erp/tests/witness_dev_tools_plugin.js</code> (W-DEV-TOOLS-PLUGIN); spec bim-compiler <code>prompts/CODE_ARCHITECTURE_DESIGN.md</code> §F.42.</p>
 <p><strong>2. Serve it:</strong> <code>node scripts/setup.js --serve</code> (or <code>python3 -m http.server 8000</code>, or the VS Code task <strong>Serve repo</strong>).</p>
 <p><strong>3. Open the apps</strong> in your browser:</p>
 <table>
@@ -5084,9 +5179,10 @@ nothing to commit and nothing to conflict on. <strong>Do not regenerate and comm
 <p>For bim-compiler specs to show in a <code>§TAG</code> hover, keep the two clones side by side (<code>bim-ootb/</code> next to <code>bim-compiler/</code>), or set
 <code>bimDevtools.compilerRoot</code>. Its witnesses (node only, no VS Code needed) are listed in its <code>README.md</code>.</p>
 <p><strong>The same facts in a terminal: <code>code-facts</code>.</strong> <code>node devtools/code-facts/code-facts.js help</code> lists its verbs: <code>where &lt;field&gt;</code>, <code>uses &lt;field&gt;</code>, <code>tag &lt;§TAG&gt;</code>,
-<code>loaded &lt;file&gt;</code>, <code>cost [base]</code>, <code>last &lt;file&gt;</code>, <code>context &lt;file&gt;</code>, <code>check [base]</code>, <code>pure</code>, <code>bump …</code>. It runs the same code as Code Facts and the
+<code>loaded &lt;file&gt;</code>, <code>cost [base]</code>, <code>last &lt;file&gt;</code>, <code>context &lt;file&gt;</code>, <code>check [base]</code>, <code>doctor &lt;db&gt;</code>, <code>story &lt;journal&gt;</code>, <code>pure</code>, <code>bump …</code>. It runs the same code as Code Facts and the
 code-facts server, so all three give the same answer (W-CODEFACTS-CLI checks each verb against the server). It is read-only except <code>bump</code>, which is
 <code>scripts/bump.js</code>. No page loads it. A shorter way to type it, optional (the repo adds no alias and puts nothing on your PATH): from inside <code>devtools/code-facts/</code>, <code>node code-facts.js where camera</code>; or add <code>alias code-facts='node devtools/code-facts/code-facts.js'</code> to your shell.</p>
+<p><strong>The SQL Doctor in your terminal and editor (read-only).</strong> <code>code-facts doctor &lt;file.db&gt; [--as-of YYYY-MM-DD] [--check ID,ID] [--limit N] [--legacy-root DIR]</code> runs the doctor's 15 invariant checks over any SQLite file that carries the AD dictionary (for example <code>erp/ad_seed.db</code>, or a tenant you saved). For each rule that found something it prints the findings, <strong>the iDempiere source line the rule comes from</strong> (with a <code>vscode://</code> link; the line is found by searching for the method, so it survives upstream edits), <strong>the ERP code that owns the table</strong> (the same registrations the field hover lists, from <code>devtools/hover/erp_index.json</code>: run <code>node scripts/dev.js</code> to write it), and the ERP process that repairs it. A check that had nothing to look at says <code>INCONCLUSIVE</code>, never clean; <code>DOC-STUCK</code> needs <code>--as-of</code> (the tool never reads the clock). <code>code-facts story &lt;journal.jsonl&gt; [--record table:key]</code> shows one record's transactions from a kernel journal (who, when as recorded, each column before -&gt; after) and whether the hash chain verifies; it needs the journal only, no database. Both write nothing and use no network; the same answers come from the code-facts server (<code>doctor_findings</code>, <code>doctor_story</code>). The same checks run inside the ERP as <strong>System Admin &gt; General Rules &gt; SQL Doctor</strong> (enable the plugin as the System Administrator). Proved by <code>devtools/code-facts/tests/witness_doctor_verb.js</code> (W-DOCTOR-VERB: same answer as the library, 8 of 8 source links land on the cited symbol, every ERP code line equals the hover's own, the file is never written) and <code>witness_doctor_story.js</code> (W-DOCTOR-STORY: 97 of 97 stories equal an independent walk of the raw journal, tampering is seen); spec bim-compiler <code>prompts/SQL_DOCTOR.md</code> §D10.</p>
 <h3 id="42-working-with-an-ai-assistant-in-vs-code-optional">4.2 Working with an AI assistant in VS Code (optional)<a class="headerlink" href="#42-working-with-an-ai-assistant-in-vs-code-optional" title="Permanent link">&para;</a></h3>
 <p>Nothing in this project needs an AI assistant, and Code Facts never calls one. If you choose to use one, this is how it fits. The facts
 about Claude Code are from its documentation (code.claude.com/docs, read 2026-11-14).</p>
@@ -5281,9 +5377,12 @@ wall's two drawn pieces into one.</p>
 <p><img alt="The provenance hover on a truss bar: its width is a default, &quot;which default is not recorded on the body&quot;" src="../figs/hover/03_bar_default_not_recorded.png" /></p>
 <h4 id="in-the-erp-every-layer-of-code-behind-a-field">In the ERP: every layer of code behind a field<a class="headerlink" href="#in-the-erp-every-layer-of-code-behind-a-field" title="Permanent link">&para;</a></h4>
 <ol>
-<li>Run <code>node devtools/hover/gen_erp_index.js</code> (writes the git-ignored <code>devtools/hover/erp_index.json</code>).</li>
-<li>Serve the repo, open <code>/erp/idempiere.html</code>, log in and open a window.</li>
-<li>Bookmark: <code>javascript:(function(){var s=document.createElement('script');s.src='/devtools/hover/erp_hover.js?'+Date.now();document.head.appendChild(s)})()</code></li>
+<li>Run <code>node scripts/dev.js</code> (§3.1). It writes the git-ignored <code>devtools/hover/erp_index.json</code>, serves the tree and opens VS Code. (By hand: <code>node devtools/hover/gen_erp_index.js</code>.)</li>
+<li>Open <code>http://localhost:8000/erp/idempiere.html</code>, log in as the System Administrator. Once: <strong>Plugins &amp; Releases</strong>, enable <strong>Developer Tools (VS Code)</strong>.</li>
+<li>Open <strong>System Admin &gt; General Rules &gt; Developer Tools (VS Code)</strong> and press Start. It loads the hover into this page (no bookmark, no console paste) and opens VS Code on this tree
+   (VS Code is started when it is not running). It works only on a page served from <code>localhost</code> and says so on any other host name. Run it again after each page reload.
+   <em>Fallback by hand:</em> the bookmark <code>javascript:(function(){var s=document.createElement('script');s.src='/devtools/hover/erp_hover.js?'+Date.now();document.head.appendChild(s)})()</code>.
+   Pasting the same line into the Chrome console works only after you type <code>allow pasting</code> and press Enter (Chrome's own protection), which is why the process exists.</li>
 <li>Hover a field. You get its layers in the order they fire: the field's dictionary row, then on change its callouts, then the picker's
    validation rule, then on save the model hooks, doc action and validators, then the button's process. Each layer shows its owner, the
    line that registered it, and the iDempiere Java file it was ported from. A layer with nothing registered says <code>UNPORTED</code>.</li>
@@ -5323,6 +5422,11 @@ wall's two drawn pieces into one.</p>
 <td>VS Code does not open</td>
 <td>your system has no handler for <code>vscode://</code> links</td>
 <td>on Linux, check <code>xdg-mime query default x-scheme-handler/vscode</code></td>
+</tr>
+<tr>
+<td>A hover key opens a SECOND VS Code window (no folder, Restricted Mode, Sign In) instead of the one you are working in</td>
+<td>the window you started with <code>node scripts/setup.js --open</code> runs on a throwaway profile (<code>--user-data-dir &lt;folder&gt;/.setup/vscode-user</code>); a <code>vscode://</code> link is always handed to the DEFAULT profile, never to a window on another profile (measured 2026-12-03: the link opened a no-folder window of the normal profile)</td>
+<td>work in the normal profile: <code>node scripts/dev.js --install</code> (§3.1; the opt-in that installs Code Facts there and opens <code>bim.code-workspace</code>); the links then land in that window</td>
 </tr>
 </tbody>
 </table>
