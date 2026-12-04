@@ -12,6 +12,7 @@ export CUDA_VISIBLE_DEVICES=""; FTAG=en; FARG=1.15; KEYVOL="${KEYVOL:-0.8}"
 HL="env -u DBUS_SESSION_BUS_ADDRESS xvfb-run -a"
 [ -n "$SKIP_CAPTURE" ] || { $HL env OOTB="$OOTB" node capture_ootb.js $OD/ootb > $OD/capture.log 2>&1 || { echo "§CAPTURE_FAIL see $OD/capture.log"; exit 3; }; }
 [ -n "$SKIP_FACTS" ] || { $HL env OOTB="$OOTB" node facts.js > $OD/facts.log 2>&1 || { echo "§FACTS_FAIL see $OD/facts.log"; exit 3; }; }
+node guide_check.js > $OD/guide.log 2>&1 || { echo "§GUIDE_FAIL see $OD/guide.log"; exit 3; }
 rm -rf $OD/cards; node cards.js $OD/cards > $OD/cards.log 2>&1 || { echo "§CARDS_FAIL see $OD/cards.log"; exit 3; }
 node guard.js > $OD/guard.log 2>&1 || { echo "§GUARD_FAIL see $OD/guard.log"; exit 3; }
 node tsv.js measure $OD/work > $OD/tsv_measure.log 2>&1

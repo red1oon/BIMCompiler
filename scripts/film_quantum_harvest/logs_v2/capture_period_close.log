@@ -1,0 +1,19 @@
+§WIRE-SIDECAR initSqlJs+sidecar-built=true
+§WIRE-SEED ops=2 ok=true
+§FILM_SHOT pc_seeded viewport=1400x900 chip=-
+§WIRE-CLOSE ok=true period=1 archived=2 liveLen=1 signed=Y closing={"101":0,"108":43413,"400":-43413}
+§WIRE-PQSEAL rows=1 {"n":1,"ok":1,"results":[{"period":1,"tip":"45850a2dcdefa42d97b7bb000190ec5f5091563574190686be47bbafd623be9f","ecdsa":true,"slh":true,"pinned":true,"chain":"live","verdict":"OK"}],"anchor":"external"} log=§PQSEAL period=1 tip=45850a2dcdef… alg=ecdsa-p256+slh-dsa-sha2-256s slh_sig_bytes=29792 ms=5021 stored=op#4 (PERIOD_SEAL) newTip=6065259b6012…
+§FILM_SHOT pc_sealed viewport=1400x900 chip=-
+§WIRE-RELOAD §PCLOSE-BF-LIVE fromCheckpoint=Y period=1 accounts=3 balances={"101":0,"108":43413,"400":-43413}
+§FILM_SHOT pc_reload viewport=1400x900 chip=-
+§WIRE-PQSEAL afterReload rows=1
+§WIRE-BF afterReload fromCheckpoint=true period=1 balances={"101":0,"108":43413,"400":-43413}
+   🟢 W1 substrate wired into app (PeriodClose/ErpPeriodClose/KernelOps/ErpSigner/__crud) renderInto=true
+   🟢 W2 close folds real POST ops → closing balances == expected net DR−CR (AR settles to 0)
+   🟢 W3 checkpoint signed by the app edge signer (signed=Y)
+   🟢 W4 compaction: pre-checkpoint ops archived, live log = 1 (checkpoint anchor)
+   🟢 W5 RELOAD bootstraps from checkpoint — opening balances == balance b/f (no genesis re-fold)
+   🟢 W6 boot emitted §PCLOSE-BF-LIVE fromCheckpoint=Y
+   🟢 W7 §34 the close stored ONE hybrid seal in the books (a PERIOD_SEAL op); ECDSA + SLH-DSA verify in the page under the device pin
+   🟢 W8 §34 the seal row survives the reload (persisted with the books)
+§INTEG-WIRE-RESULT PASS pageErrors=0

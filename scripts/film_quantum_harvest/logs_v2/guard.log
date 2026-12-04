@@ -1,0 +1,42 @@
+§GUARD G1 OK   beat=c3 pq.ctrl_opened=true spoken="true" reads as true
+§GUARD G1 OK   beat=c4a pq.hyb_grants=2 spoken="two" reads as 2
+§GUARD G1 OK   beat=c4a pq.hyb_opened=0 spoken="zero" reads as 0
+§GUARD G1 OK   beat=c4b pq.pq1_hybrid=3 spoken="three" reads as 3
+§GUARD G1 OK   beat=c4b pq.pq1_total=3 spoken="three" reads as 3
+§GUARD G1 OK   beat=c5a br.grants_hybrid=2 spoken="two" reads as 2
+§GUARD G1 OK   beat=c5a br.grants_hybrid=2 spoken="two" reads as 2
+§GUARD G1 OK   beat=c5b br.green_new=16 spoken="sixteen" reads as 16
+§GUARD G1 OK   beat=c5b br.green_old=16 spoken="sixteen" reads as 16
+§GUARD G1 OK   beat=c6a k.k3_opened=0 spoken="zero" reads as 0
+§GUARD G1 OK   beat=c7 cost.grant_extra_bytes=2104 spoken="two thousand one hundred and four" reads as 2104
+§GUARD G1 OK   beat=c7 cost.enc_ms=1.16 spoken="one" reads as 1
+§GUARD G1 OK   beat=c7 seal.sign_ms=6780 spoken="seven" reads as 7
+§GUARD G1 OK   beat=c7b pq.older_level=768 spoken="seven sixty-eight" reads as 768
+§GUARD G1 spoken figures judged=14 bad=0
+§GUARD G2 beats scanned for unsourced numbers=18 bad=0 (design phrases allowed: 6)
+§GUARD G3 texts scanned=47 banned/other hits=0
+§GUARD G4 OK   limit spoken: (a) day-to-day signatures, release bundles, relay messages still signed the usual way
+§GUARD G4 OK   limit spoken: (b) key periods already sealed under old keys stay exposed
+§GUARD G4 OK   limit spoken: (c) library open source, not independently audited, only beside the old lock
+§GUARD G4 OK   limit spoken: (d) our own test run, not an outside audit
+§GUARD G4 OK   claim still true in the logs: the guide link on the last card answers 200 and carries the film's title (§FILM_GUIDE)
+§GUARD G4 OK   claim still true in the logs: the carrier holds no key and no kid of the joiner (join lane J3, the keyphrase line): PASS, name leaks 0, canary hits 0
+§GUARD G4 OK   claim still true in the logs: the three witness verdicts are PASS with 0 failed
+§GUARD G4 OK   claim still true in the logs: the old-style grant is opened by the broken-key attacker (control)
+§GUARD G4 OK   claim still true in the logs: the hybrid grants are opened by 0
+§GUARD G4 OK   claim still true in the logs: after pqRotate the attacker opens 0 and the old device left classic_newest
+§GUARD G4 OK   claim still true in the logs: the seal: hybrid REFUSES, the ECDSA-only control ACCEPTS
+§GUARD G4 OK   claim still true in the logs: the same green count before and after, and 0 hybrid grants before
+§GUARD G4 OK   claim still true in the logs: the same known timeout on both runs
+§GUARD G4 OK   claim still true in the logs: the browser period close is PASS
+§GUARD G4 OK   claim still true in the logs: the fake fix (mutant M1) is caught
+§GUARD G4 OK   claim still true in the logs: the old period stays exposed (the log says so)
+§GUARD G4 OK   claim still true in the logs: the pre-change engine folds the new ledger with 0 differences
+§GUARD G4 OK   claim still true in the logs: the lattice level is 1024 as logged
+§GUARD G4 OK   claim still true in the logs: live run == evidence (facts.js check E)
+§GUARD G5 cards scanned=19 with unsourced digits=0
+§GUARD_CONTROL CAUGHT a planted wrong figure (seventeen for zero) is caught by G1
+§GUARD_CONTROL CAUGHT a planted unsourced number ("seventeen tries") is caught by G2
+§GUARD_CONTROL CAUGHT a planted banned word ("quantum-safe", "first") is caught by G3
+§GUARD_CONTROL CAUGHT a clean text is not flagged (the control is not trivially red)
+§GUARD_VERDICT PASS judged=121 bad=0 unsourced_figures=0 banned_words=0
