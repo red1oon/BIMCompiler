@@ -14,8 +14,9 @@ import os
 # Voice switch (owner 2026-11-01, film/vox-switch): env FILM_VOX_F / FILM_VOX_M pick the Kokoro voices (defaults unchanged: af_heart / am_michael),
 # FILM_VOX_SPEED (default 1.0) multiplies the base speed; a b* voice (bf_*/bm_*) is Kokoro's British English, voiced with lang='en-gb'.
 src,tag,base=sys.argv[1],sys.argv[2],float(sys.argv[3])*float(os.environ.get('FILM_VOX_SPEED','1.0')); VOX={'F':os.environ.get('FILM_VOX_F','af_heart'),'M':os.environ.get('FILM_VOX_M','am_michael')}
-print(f'§VOX F={VOX["F"]} M={VOX["M"]} speed_mult={os.environ.get("FILM_VOX_SPEED","1.0")} base={base:.3f}',flush=True)
-FILM=float(__import__('os').environ.get('FILM_SEC','206.79')); PAD=float(__import__('os').environ.get('FIT_PAD','0.3')); SR=24000; SPK={'F':1.03,'M':0.97}; RISE_ST=5.0; RISE_SPAN=0.6; CHUNK_GAP=0.12
+
+FILM=float(__import__('os').environ.get('FILM_SEC','206.79')); PAD=float(__import__('os').environ.get('FIT_PAD','0.3')); SR=24000; SPK={'F':float(os.environ.get('FILM_SPK_F','1.03')),'M':float(os.environ.get('FILM_SPK_M','0.97'))}; RISE_ST=5.0; RISE_SPAN=0.6; CHUNK_GAP=0.12
+print(f'§VOX F={VOX["F"]} M={VOX["M"]} speed_mult={os.environ.get("FILM_VOX_SPEED","1.0")} base={base:.3f} spk_F={SPK["F"]} spk_M={SPK["M"]}',flush=True)
 WH=re.compile(r'\b(what|why|how|where|who|whom|which|when)\b',re.I)
 def gap(prev):
     p=prev.rstrip(); return 0.40 if p.endswith('?') else 0.35 if p.endswith('...') else 0.28 if p.endswith('!') else 0.22
