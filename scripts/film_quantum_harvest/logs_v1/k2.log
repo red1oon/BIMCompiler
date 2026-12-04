@@ -1,0 +1,12 @@
+§K2 OK   beat=c2 return=68.92 voice_start=69.55 ass_start=69.55 | voice-only track in typing window -180.0 dB vs in voice -16.6 dB (gap 163.4) | mixed in typing: peak -9.2 dBFS rms -33.9 dB
+§K2 OK   beat=c3 return=89.04 voice_start=89.67 ass_start=89.67 | voice-only track in typing window -180.0 dB vs in voice -16.1 dB (gap 163.9) | mixed in typing: peak -8.4 dBFS rms -33.4 dB
+§K2 OK   beat=c4a return=104.21 voice_start=104.84 ass_start=104.84 | voice-only track in typing window -180.0 dB vs in voice -16.2 dB (gap 163.8) | mixed in typing: peak -8.8 dBFS rms -33.7 dB
+§K2 OK   beat=c4b return=114.62 voice_start=115.26 ass_start=115.26 | voice-only track in typing window -180.0 dB vs in voice -16.4 dB (gap 163.6) | mixed in typing: peak -8.5 dBFS rms -33.7 dB
+§K2 OK   beat=c5a return=129.54 voice_start=130.17 ass_start=130.17 | voice-only track in typing window -180.0 dB vs in voice -16.4 dB (gap 163.6) | mixed in typing: peak -9.6 dBFS rms -34.3 dB
+§K2 OK   beat=c5b return=146.71 voice_start=147.34 ass_start=147.34 | voice-only track in typing window -180.0 dB vs in voice -16.5 dB (gap 163.5) | mixed in typing: peak -9.1 dBFS rms -33.8 dB
+§K2 OK   beat=c6a return=166.58 voice_start=167.22 ass_start=167.22 | voice-only track in typing window -180.0 dB vs in voice -16.6 dB (gap 163.4) | mixed in typing: peak -8.7 dBFS rms -33.6 dB
+§K2 OK   beat=c6b return=185.08 voice_start=185.72 ass_start=185.72 | voice-only track in typing window -180.0 dB vs in voice -16.7 dB (gap 163.3) | mixed in typing: peak -8.9 dBFS rms -33.2 dB
+§K2 OK   beat=c6c return=200.83 voice_start=201.47 ass_start=201.47 | voice-only track in typing window -180.0 dB vs in voice -16.7 dB (gap 163.3) | mixed in typing: peak -9.1 dBFS rms -33.5 dB
+§K2 OK   beat=c7 return=224.46 voice_start=225.09 ass_start=225.09 | voice-only track in typing window -180.0 dB vs in voice -16.5 dB (gap 163.5) | mixed in typing: peak -9.2 dBFS rms -33.9 dB
+§K2_LEVEL keys (mixed, typing windows) mean rms -33.7 dB, mean peak -9.0 dBFS; voice mean rms -16.5 dB -> keys are 17.2 dB under the voice rms
+§K2_VERDICT PASS beats=10 bad=0 audible=True

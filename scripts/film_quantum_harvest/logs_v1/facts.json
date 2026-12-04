@@ -1,0 +1,474 @@
+{
+ "made": "2026-12-04T10:36:20.931Z",
+ "ootb": "5a3929b1",
+ "bc": "d281bf1b1",
+ "v": {
+  "pq.ctrl_grants": "1",
+  "pq.ctrl_opened": "true",
+  "pq.hyb_grants": "2",
+  "pq.hyb_opened": "0",
+  "pq.pq1_hybrid": "3",
+  "pq.pq1_total": "3",
+  "pq.m1_caught": "§PQ-MUTANT M1 the KEK drops the ML-KEM secret: the harvest attacker opened 2 of 2 \"hybrid\" grants (hybrid-1024 formula, ECDH bits only) -> PQ2 FAILS as it must",
+  "pq.judged": "11",
+  "pq.failed": "0",
+  "cost.grant_extra_bytes": "2104",
+  "cost.enc_ms": "1.16",
+  "cost.dec_ms": "1.32",
+  "cost.classic_bytes": "1470",
+  "cost.hybrid_bytes": "3574",
+  "pq.lib": "common/lib/noble-ml-kem.js",
+  "pq.kem_level": "1024",
+  "pq.older_level": "768",
+  "cost.hybrid_older_bytes": "2935",
+  "pq.pq7_opened": "0",
+  "pq.pq8_refused": "bad-kem-ct",
+  "k.k1_v1": "1",
+  "k.k1_v2": "1",
+  "k.k3_from": "1",
+  "k.k3_to": "3",
+  "k.k3_opened": "0",
+  "k.limit_grants": "1",
+  "k.judged": "5",
+  "k.k5a_diff": "0",
+  "k.failed": "0",
+  "seal.s2_hybrid": "REFUSED",
+  "seal.s2_control": "OK",
+  "seal.alg": "ecdsa-p256+slh-dsa-sha2-256s",
+  "seal.sign_ms": "6780",
+  "seal.verify_ms": "15.0",
+  "seal.sig_bytes": "29792",
+  "seal.judged": "6",
+  "seal.failed": "0",
+  "br.green_new": "16",
+  "br.green_old": "16",
+  "br.grants_hybrid": "2",
+  "br.grants_hybrid_old": "0",
+  "br.crash_new": "1",
+  "br.crash_old": "1",
+  "pc.green": "8",
+  "pc.result": "PASS",
+  "pr.keygrant": "3684",
+  "pr.kemkey": "3689",
+  "pr.seal": "3699",
+  "pr.mlkem1024": "3700",
+  "pr.mlkem1024_state": "merged"
+ },
+ "src": {
+  "pq.ctrl_grants": "pq_witness_keygrant_1024.log:4",
+  "pq.ctrl_opened": "pq_witness_keygrant_1024.log:4",
+  "pq.hyb_grants": "pq_witness_keygrant_1024.log:4",
+  "pq.hyb_opened": "pq_witness_keygrant_1024.log:4",
+  "pq.pq1_hybrid": "pq_witness_keygrant_1024.log:3",
+  "pq.pq1_total": "pq_witness_keygrant_1024.log:3",
+  "pq.m1_caught": "pq_witness_keygrant_1024.log:15",
+  "pq.judged": "pq_witness_keygrant_1024.log:17",
+  "pq.failed": "pq_witness_keygrant_1024.log:17",
+  "cost.grant_extra_bytes": "pq_witness_keygrant_1024.log:14",
+  "cost.enc_ms": "pq_witness_keygrant_1024.log:14",
+  "cost.dec_ms": "pq_witness_keygrant_1024.log:14",
+  "cost.classic_bytes": "pq_witness_keygrant_1024.log:14",
+  "cost.hybrid_bytes": "pq_witness_keygrant_1024.log:14",
+  "pq.kem_level": "pq_witness_keygrant_1024.log:14",
+  "pq.older_level": "pq_witness_keygrant_1024.log:12",
+  "cost.hybrid_older_bytes": "pq_witness_keygrant_1024.log:14",
+  "pq.pq7_opened": "pq_witness_keygrant_1024.log:12",
+  "pq.pq8_refused": "pq_witness_keygrant_1024.log:13",
+  "k.k1_v1": "pq_witness_kemkey_1024.log:3",
+  "k.k1_v2": "pq_witness_kemkey_1024.log:3",
+  "k.k3_from": "pq_witness_kemkey_1024.log:7",
+  "k.k3_to": "pq_witness_kemkey_1024.log:7",
+  "k.k3_opened": "pq_witness_kemkey_1024.log:7",
+  "k.limit_grants": "pq_witness_kemkey_1024.log:8",
+  "k.judged": "pq_witness_kemkey_1024.log:34",
+  "k.k5a_diff": "pq_witness_kemkey_1024.log:30",
+  "k.failed": "pq_witness_kemkey_1024.log:34",
+  "seal.s2_hybrid": "pq_witness_seal.log:29",
+  "seal.s2_control": "pq_witness_seal.log:29",
+  "seal.alg": "pq_witness_seal.log:19",
+  "seal.sign_ms": "pq_witness_seal.log:105",
+  "seal.verify_ms": "pq_witness_seal.log:105",
+  "seal.sig_bytes": "pq_witness_seal.log:105",
+  "seal.judged": "pq_witness_seal.log:112",
+  "seal.failed": "pq_witness_seal.log:112",
+  "br.green_new": "pq_team_so_browser_1024.log (count of /🟢/g)",
+  "br.green_old": "pq_team_so_browser_origin_main.log (count of /🟢/g)",
+  "br.grants_hybrid": "pq_team_so_browser_1024.log (count of /§PQ_GRANT mode=hybrid/g)",
+  "br.grants_hybrid_old": "pq_team_so_browser_origin_main.log (count of /§PQ_GRANT mode=hybrid/g)",
+  "br.crash_new": "pq_team_so_browser_1024.log (count of /CRASH page\\.click: Timeout/g)",
+  "br.crash_old": "pq_team_so_browser_origin_main.log (count of /CRASH page\\.click: Timeout/g)",
+  "pc.green": "pq_period_close_browser.log (count of /🟢/g)",
+  "pc.result": "pq_period_close_browser.log:16",
+  "pr.keygrant": "prompts/ERPSecurity.md table row 32",
+  "pr.kemkey": "prompts/ERPSecurity.md table row 33",
+  "pr.seal": "git log of bim-ootb: 86e70934 sec: hybrid seal on closed books - ECDSA + hash-bas",
+  "pr.mlkem1024": "git log of bim-ootb: 5a3929b1 sec: key grants move to ML-KEM-1024 for new devices"
+ },
+ "beats": {
+  "c2": {
+   "cmd": "git show 8b1a2a13~1:common/comm/comm_store.js | grep -n \"name: 'ECDH'\" | head -2",
+   "cwd": "ootb",
+   "status": 0,
+   "out": "64:    var pub = await _sub().importKey('jwk', ROS.dhOf(pubJwk), { name: 'ECDH', namedCurve: 'P-256' }, false, []);\n65:    var bits = await _sub().deriveBits({ name: 'ECDH', public: pub }, priv, 256);",
+   "rows": [
+    "64:    var pub = await _sub().importKey('jwk', ROS.dhOf(pubJwk), { name: 'ECDH', namedCurve: 'P-256'",
+    " }, false, []);",
+    "65:    var bits = await _sub().deriveBits({ name: 'ECDH', public: pub }, priv, 256);"
+   ],
+   "shot": "team_A_open",
+   "after": "team_A_open",
+   "hl": [
+    "deriveBits"
+   ],
+   "secs": 0
+  },
+  "c3": {
+   "cmd": "node common/tests/witness_pq_keygrant.js > pq_keygrant.log; grep -oE \"control classic grants [0-9]+, opened [a-z]+\" pq_keygrant.log",
+   "cwd": "ootb",
+   "status": 0,
+   "out": "control classic grants 1, opened true",
+   "rows": [
+    "control classic grants 1, opened true"
+   ],
+   "shot": "team_A_open",
+   "after": "team_A_open",
+   "hl": [
+    "opened true"
+   ],
+   "secs": 3.6
+  },
+  "c4a": {
+   "cmd": "grep -oE \"hybrid grants [0-9]+, opened [0-9]+\" pq_keygrant.log",
+   "cwd": "ootb",
+   "status": 0,
+   "out": "hybrid grants 2, opened 0",
+   "rows": [
+    "hybrid grants 2, opened 0"
+   ],
+   "shot": "team_B_open",
+   "after": "team_B_open",
+   "hl": [
+    "opened 0"
+   ],
+   "secs": 0
+  },
+  "c4b": {
+   "cmd": "grep -E \"PQ-PQ1|PQ-MUTANT M1\" pq_keygrant.log",
+   "cwd": "ootb",
+   "status": 0,
+   "out": "   PASS §PQ-PQ1 every KEYGRANT to a device with a KEM key carries kem_ct - 3 of 3 hybrid\n§PQ-MUTANT M1 the KEK drops the ML-KEM secret: the harvest attacker opened 2 of 2 \"hybrid\" grants (hybrid-1024 formula, ECDH bits only) -> PQ2 FAILS as it must",
+   "rows": [
+    "   PASS §PQ-PQ1 every KEYGRANT to a device with a KEM key carries kem_ct - 3 of 3 hybrid",
+    "§PQ-MUTANT M1 the KEK drops the ML-KEM secret: the harvest attacker opened 2 of 2 \"hybrid\" grants (h",
+    "ybrid-1024 formula, ECDH bits only) -> PQ2 FAILS as it must"
+   ],
+   "shot": "team_B_open",
+   "after": "team_B_open",
+   "hl": [
+    "3 of 3 hybrid",
+    "FAILS as it must"
+   ],
+   "secs": 0
+  },
+  "c5a": {
+   "cmd": "node erp/tests/witness_team_so.js 2>&1 | tee team_so.log | grep PQ_GRANT",
+   "cwd": "ootb",
+   "status": 0,
+   "out": "     [A] §PQ_GRANT mode=hybrid from=43873fb14367 to=43873fb14367 epoch=1\n     [A] §PQ_GRANT mode=hybrid from=43873fb14367 to=f57db239ffcb epoch=1",
+   "rows": [
+    "     [A] §PQ_GRANT mode=hybrid from=43873fb14367 to=43873fb14367 epoch=1",
+    "     [A] §PQ_GRANT mode=hybrid from=43873fb14367 to=f57db239ffcb epoch=1"
+   ],
+   "shot": "team_B_open",
+   "after": "team_B_synced",
+   "hl": [
+    "mode=hybrid"
+   ],
+   "secs": 316.4
+  },
+  "c5b": {
+   "cmd": "cd scripts/film_relay_security/logs_src && grep -c \"🟢\" pq_team_so_browser_1024.log pq_team_so_browser_origin_main.log",
+   "cwd": "bc",
+   "status": 0,
+   "out": "pq_team_so_browser_1024.log:16\npq_team_so_browser_origin_main.log:16",
+   "rows": [
+    "pq_team_so_browser_1024.log:16",
+    "pq_team_so_browser_origin_main.log:16"
+   ],
+   "shot": "team_B_synced",
+   "after": "team_A_edited",
+   "hl": [
+    ":16"
+   ],
+   "secs": 0
+  },
+  "c6a": {
+   "cmd": "node common/tests/witness_pq_kemkey.js > pq_kemkey.log; grep -oE \"old device is in classic_newest|no longer in classic_newest|attacker opened [0-9]+\" pq_kemkey.log",
+   "cwd": "ootb",
+   "status": 0,
+   "out": "old device is in classic_newest\nno longer in classic_newest\nattacker opened 0",
+   "rows": [
+    "old device is in classic_newest",
+    "no longer in classic_newest",
+    "attacker opened 0"
+   ],
+   "shot": "team_A_edited",
+   "after": "team_A_edited",
+   "hl": [
+    "classic_newest",
+    "attacker opened 0"
+   ],
+   "secs": 3.4
+  },
+  "c6b": {
+   "cmd": "grep PQK-LIMIT pq_kemkey.log",
+   "cwd": "ootb",
+   "status": 0,
+   "out": "§PQK-LIMIT the old epoch 1 grant to the upgraded device is still classic on the carrier (1 grant): data sealed under epoch 1 stays exposed to a P-256 break; only epoch 3 onward is protected",
+   "rows": [
+    "§PQK-LIMIT the old epoch 1 grant to the upgraded device is still classic on the carrier (1 grant): d",
+    "ata sealed under epoch 1 stays exposed to a P-256 break; only epoch 3 onward is protected"
+   ],
+   "shot": "team_A_edited",
+   "after": "team_A_edited",
+   "hl": [
+    "still classic",
+    "stays exposed"
+   ],
+   "secs": 0
+  },
+  "c6c": {
+   "cmd": "node erp/tests/witness_pq_seal.js > pq_seal.log; grep -oE \"hybrid REFUSED.*\" pq_seal.log",
+   "cwd": "ootb",
+   "status": 0,
+   "out": "hybrid REFUSED (ecdsa true, slh false, chain live); ECDSA-only OK",
+   "rows": [
+    "hybrid REFUSED (ecdsa true, slh false, chain live); ECDSA-only OK"
+   ],
+   "shot": "pc_seeded",
+   "after": "pc_reload",
+   "hl": [
+    "hybrid REFUSED",
+    "ECDSA-only OK"
+   ],
+   "secs": 22.7
+  },
+  "c7": {
+   "cmd": "cd scripts/film_relay_security/logs_src && grep -ohE \"\\(\\+[0-9]+\\)|encapsulate_ms=[0-9.]+|sign_ms=[0-9]+\" pq_witness_keygrant_1024.log pq_witness_seal.log",
+   "cwd": "bc",
+   "status": 0,
+   "out": "(+2104)\nencapsulate_ms=1.16\nsign_ms=6780",
+   "rows": [
+    "(+2104)",
+    "encapsulate_ms=1.16",
+    "sign_ms=6780"
+   ],
+   "shot": "pc_reload",
+   "after": "pc_reload",
+   "hl": [
+    "(+",
+    "encapsulate_ms",
+    "sign_ms"
+   ],
+   "secs": 0
+  }
+ },
+ "shots": {
+  "team_A_open": {
+   "file": "erp/team_A_open.png",
+   "caption": "ERP Sales Order · team mode · device A, just opened",
+   "vw": 1400,
+   "vh": 900,
+   "chip": {
+    "x": 409.21875,
+    "y": 876,
+    "w": 726.609375,
+    "h": 23,
+    "text": "Team · D02A-00B8 · team devices 2 Visit my ops 5 · seen 0 · refused 0 · waiting on 0 · last visit never SeatbeltTerms"
+   },
+   "conflicts": {
+    "x": 337.515625,
+    "y": 900,
+    "w": 822.484375,
+    "h": 0,
+    "text": ""
+   },
+   "text": "Team · D02A-00B8 · team devices 2 Visit my ops 5 · seen 0 · refused 0 · waiting on 0 · last visit never SeatbeltTerms"
+  },
+  "team_B_open": {
+   "file": "erp/team_B_open.png",
+   "caption": "ERP Sales Order · team mode · device B, just opened",
+   "vw": 1400,
+   "vh": 900,
+   "chip": {
+    "x": 409.21875,
+    "y": 876,
+    "w": 724.40625,
+    "h": 23,
+    "text": "Team · 94C8-36C4 · team devices 2 Visit my ops 0 · seen 0 · refused 0 · waiting on 0 · last visit never SeatbeltTerms"
+   },
+   "conflicts": {
+    "x": 337.515625,
+    "y": 900,
+    "w": 822.484375,
+    "h": 0,
+    "text": ""
+   },
+   "text": "Team · 94C8-36C4 · team devices 2 Visit my ops 0 · seen 0 · refused 0 · waiting on 0 · last visit never SeatbeltTerms"
+  },
+  "team_B_synced": {
+   "file": "erp/team_B_synced.png",
+   "caption": "ERP Sales Order · device B after its visit: A’s order is in its grid",
+   "vw": 1400,
+   "vh": 900,
+   "chip": {
+    "x": 409.21875,
+    "y": 876,
+    "w": 754.65625,
+    "h": 23,
+    "text": "Team · 94C8-36C4 · team devices 2 Visit my ops 0 · seen 0 · refused 0 · waiting on 0 · last visit 6:31:39 PM SeatbeltTerms"
+   },
+   "conflicts": {
+    "x": 337.515625,
+    "y": 900,
+    "w": 822.484375,
+    "h": 0,
+    "text": ""
+   },
+   "text": "Team · 94C8-36C4 · team devices 2 Visit my ops 0 · seen 0 · refused 0 · waiting on 0 · last visit 6:31:39 PM SeatbeltTerms"
+  },
+  "team_A_edited": {
+   "file": "erp/team_A_edited.png",
+   "caption": "ERP Sales Order · device A after B’s edit came back",
+   "vw": 1400,
+   "vh": 900,
+   "chip": {
+    "x": 409.21875,
+    "y": 876,
+    "w": 756.859375,
+    "h": 23,
+    "text": "Team · D02A-00B8 · team devices 2 Visit my ops 8 · seen 8 · refused 0 · waiting on 0 · last visit 6:32:07 PM SeatbeltTerms"
+   },
+   "conflicts": {
+    "x": 337.515625,
+    "y": 900,
+    "w": 822.484375,
+    "h": 0,
+    "text": ""
+   },
+   "text": "Team · D02A-00B8 · team devices 2 Visit my ops 8 · seen 8 · refused 0 · waiting on 0 · last visit 6:32:07 PM SeatbeltTerms"
+  },
+  "team_A_conflict": {
+   "file": "erp/team_A_conflict.png",
+   "caption": "ERP Sales Order · device A after two conflicting edits: the page says so",
+   "vw": 1400,
+   "vh": 900,
+   "chip": {
+    "x": 409.21875,
+    "y": 842,
+    "w": 770.59375,
+    "h": 23,
+    "text": "Team · D02A-00B8 · team devices 2 Visit my ops 11 · seen 11 · refused 0 · waiting on 0 · last visit 6:35:55 PM SeatbeltTerms"
+   },
+   "conflicts": {
+    "x": 337.515625,
+    "y": 866,
+    "w": 822.484375,
+    "h": 34,
+    "text": "⚠ c_order HQ-gardenad-50001 (24046143) · description: values \"CROSS-from-B\" / \"CROSS-from-A\", kept \"CL1-A edited\" — Current record was changed by another user, "
+   },
+   "text": "Team · D02A-00B8 · team devices 2 Visit my ops 11 · seen 11 · refused 0 · waiting on 0 · last visit 6:35:55 PM SeatbeltTerms"
+  },
+  "pc_seeded": {
+   "file": "erp/pc_seeded.png",
+   "caption": "glassbowl period close · before the close",
+   "vw": 1400,
+   "vh": 900,
+   "chip": null,
+   "conflicts": null,
+   "text": ""
+  },
+  "pc_reload": {
+   "file": "erp/pc_reload.png",
+   "caption": "glassbowl period close · after the close and a page reload",
+   "vw": 1400,
+   "vh": 900,
+   "chip": null,
+   "conflicts": null,
+   "text": ""
+  }
+ },
+ "checkE": {
+  "ok": 15,
+  "bad": 0
+ },
+ "live": {
+  "pq": "§PQ-VERDICT PASS judged=11 failed=0 mutants=2/2",
+  "k": "§PQK-VERDICT PASS judged=5 failed=0 mutants=2/2",
+  "seal": "§PQSEAL-VERDICT PASS judged=6 failed=0 mutants=2/2",
+  "green": 16,
+  "red": 1,
+  "crash": 1,
+  "grantHybrid": 2
+ },
+ "news": {
+  "sources": {
+   "cirg": {
+    "url": "https://cirg.org/statements/1/",
+    "http": "200",
+    "chars": 4939
+   },
+   "repo": {
+    "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+    "http": "200",
+    "chars": 9287
+   }
+  },
+  "quotes": [
+   {
+    "source": "cirg",
+    "text": "a quantum, quasi-polynomial-time algorithm for attacking certain module-lattice problems",
+    "found": true
+   },
+   {
+    "source": "cirg",
+    "text": "the scale of the new attack is galactic.",
+    "found": true
+   },
+   {
+    "source": "cirg",
+    "text": "Anthropic said it found no improvement in classical (non-quantum) attacks on any mainstream lattice cryptosystems of either flavor",
+    "found": true
+   },
+   {
+    "source": "cirg",
+    "text": "We recommend continuing the transition to post-quantum cryptography",
+    "found": true
+   },
+   {
+    "source": "cirg",
+    "text": "choose the highest security level each application can support",
+    "found": true
+   },
+   {
+    "source": "cirg",
+    "text": "hybrids that combine schemes based on different mathematical foundations",
+    "found": true
+   },
+   {
+    "source": "cirg",
+    "text": "November 30, 2026",
+    "found": true
+   },
+   {
+    "source": "repo",
+    "text": "the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA",
+    "found": true
+   }
+  ]
+ },
+ "licence": {
+  "files": 11,
+  "gpl": []
+ }
+}
