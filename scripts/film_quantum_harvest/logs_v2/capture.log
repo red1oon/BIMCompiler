@@ -1,0 +1,3 @@
+§CAPTURE team_so exit=0 log=/tmp/wt-bc-film-pqc2/scripts/film_quantum_harvest/out/ootb/capture_team_so.log
+§CAPTURE period_close exit=0 log=/tmp/wt-bc-film-pqc2/scripts/film_quantum_harvest/out/ootb/capture_period_close.log
+§CAPTURE_DONE team_so=0 period_close=0 shots=8

@@ -1,0 +1,19 @@
+§FFPROBE format_duration=284.458333 streams=video h264 1920x1080 24/1 | audio aac -x- 0/0
+§FRAME_CONTROL a flat background frame: stddev=0.000 -> BLANK (caught)
+§FRAME OK    beat=c1a t=10.12 lower-frame stddev=0.397 non-background=72.3% 
+§FRAME OK    beat=c1b t=25.23 lower-frame stddev=0.397 non-background=72.3% 
+§FRAME OK    beat=c1b2 t=40.75 lower-frame stddev=0.397 non-background=72.3% 
+§FRAME OK    beat=c1c t=56.35 lower-frame stddev=0.397 non-background=72.3% 
+§FRAME OK    beat=c2 t=74.00 lower-frame stddev=0.397 non-background=72.3% 
+§FRAME OK    beat=c3 t=92.02 lower-frame stddev=0.397 non-background=72.3% 
+§FRAME OK    beat=c4a t=106.60 lower-frame stddev=0.397 non-background=72.3% 
+§FRAME OK    beat=c4b t=119.06 lower-frame stddev=0.397 non-background=72.3% 
+§FRAME OK    beat=c5a t=133.60 lower-frame stddev=0.324 non-background=86.2% 
+§FRAME OK    beat=c5b t=150.23 lower-frame stddev=0.397 non-background=72.3% 
+§FRAME OK    beat=c6a t=171.27 lower-frame stddev=0.397 non-background=72.3% 
+§FRAME OK    beat=c6b t=189.96 lower-frame stddev=0.397 non-background=72.3% 
+§FRAME OK    beat=c6c t=207.02 lower-frame stddev=0.119 non-background=30.9% 
+§FRAME OK    beat=c7 t=227.73 lower-frame stddev=0.119 non-background=30.9% 
+§FRAME OK    beat=c7b t=251.79 lower-frame stddev=0.151 non-background=32.7% 
+§FRAME OK    beat=close t=270.62 lower-frame stddev=0.119 non-background=30.8% 
+§FRAME_VERDICT PASS beats=16 blank=0

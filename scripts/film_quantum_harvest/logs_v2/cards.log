@@ -1,0 +1,38 @@
+§CARD beat=cover kind=full stills=1 overflow_px=0
+§CARD_Z beat=c1a (first lower frame)
+§CARD beat=c1a kind=plain stills=1 overflow_px=0
+§CARD_Z beat=c1b vs previous beat: 0.00% of the lower frame changed HELD (same capture, by plan)
+§CARD beat=c1b kind=plain stills=1 overflow_px=0
+§CARD_Z beat=c1b2 vs previous beat: 0.00% of the lower frame changed HELD (same capture, by plan)
+§CARD beat=c1b2 kind=plain stills=1 overflow_px=0
+§CARD_Z beat=c1c vs previous beat: 0.00% of the lower frame changed HELD (same capture, by plan)
+§CARD beat=c1c kind=plain stills=1 overflow_px=0
+§CARD_Z beat=c2 vs previous beat: 0.00% of the lower frame changed HELD (same capture, by plan) ; typing -> answer: 0.00% HELD (same capture, by plan)
+§CARD beat=c2 kind=typed stills=83 overflow_px=0 answer_rows=3 strip_rows=7
+§CARD_Z beat=c3 vs previous beat: 0.00% of the lower frame changed HELD (same capture, by plan) ; typing -> answer: 0.00% HELD (same capture, by plan)
+§CARD beat=c3 kind=typed stills=134 overflow_px=0 answer_rows=1 strip_rows=7
+§CARD_Z beat=c4a vs previous beat: 2.36% of the lower frame changed ; typing -> answer: 0.00% HELD (same capture, by plan)
+§CARD beat=c4a kind=typed stills=65 overflow_px=0 answer_rows=1 strip_rows=7
+§CARD_Z beat=c4b vs previous beat: 0.00% of the lower frame changed HELD (same capture, by plan) ; typing -> answer: 0.00% HELD (same capture, by plan)
+§CARD beat=c4b kind=typed stills=48 overflow_px=0 answer_rows=3 strip_rows=7
+§CARD_Z beat=c5a vs previous beat: 0.00% of the lower frame changed HELD (same capture, by plan) ; typing -> answer: 74.59%
+§CARD beat=c5a kind=typed stills=75 overflow_px=0 answer_rows=2 strip_rows=7
+§CARD_Z beat=c5b vs previous beat: 0.00% of the lower frame changed HELD (same capture, by plan) ; typing -> answer: 74.61%
+§CARD beat=c5b kind=typed stills=120 overflow_px=0 answer_rows=2 strip_rows=7
+§CARD_Z beat=c6a vs previous beat: 0.00% of the lower frame changed HELD (same capture, by plan) ; typing -> answer: 0.00% HELD (same capture, by plan)
+§CARD beat=c6a kind=typed stills=166 overflow_px=0 answer_rows=3 strip_rows=7
+§CARD_Z beat=c6b vs previous beat: 0.00% of the lower frame changed HELD (same capture, by plan) ; typing -> answer: 0.00% HELD (same capture, by plan)
+§CARD beat=c6b kind=typed stills=31 overflow_px=0 answer_rows=2 strip_rows=7
+§CARD_Z beat=c6c vs previous beat: 85.18% of the lower frame changed ; typing -> answer: 47.76%
+§CARD beat=c6c kind=typed stills=91 overflow_px=0 answer_rows=1 strip_rows=7
+§CARD_Z beat=c7 vs previous beat: 0.00% of the lower frame changed HELD (same capture, by plan) ; typing -> answer: 0.00% HELD (same capture, by plan)
+§CARD beat=c7 kind=typed stills=157 overflow_px=0 answer_rows=3 strip_rows=7
+§CARD_Z beat=c7b vs previous beat: 0.00% of the lower frame changed HELD (same capture, by plan)
+§CARD beat=c7b kind=plain stills=1 overflow_px=0
+§CARD_Z beat=close vs previous beat: 0.00% of the lower frame changed HELD (same capture, by plan)
+§CARD beat=close kind=plain stills=1 overflow_px=0
+§CARD beat=invite kind=full stills=1 overflow_px=0
+§CARD beat=last kind=full stills=1 overflow_px=0
+§CARD_T checked=970 stills, bad=0 (100 columns of the one terminal font fit the strip; no row is cut)
+§CARD_Z_VERDICT PASS beats=16 typing-to-answer NO-OP=0
+§CARDS_DONE beats=19 stills=979 too_tall=0 key_stills=940 return_stills=10

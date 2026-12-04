@@ -1,0 +1,36 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT c1a cue=3.88 room=12.49 dur=11.60 -> DETAIL slack=+0.89 words=33
+§NARR_TONE c1a#0 F WH rose=0st endDelta=-1.7st want=fall OK "In plain words, what is the threat?"
+§NARR_FIT c1b cue=16.97 room=16.52 dur=15.64 -> DETAIL slack=+0.88 words=47
+§NARR_TONE c1b#0 F WH rose=0st endDelta=-5.1st want=fall OK "What is this week’s news?"
+§NARR_FIT c1b2 cue=34.09 room=13.32 dur=12.40 -> DETAIL slack=+0.92 words=29
+§NARR_TONE c1b2#0 F WH rose=0st endDelta=-1.8st want=fall OK "And what do the reviewers advise?"
+§NARR_FIT c1c cue=48.01 room=16.69 dur=15.78 -> DETAIL slack=+0.91 words=47
+§NARR_TONE c1c#0 F WH rose=0st endDelta=-4.7st want=fall OK "So what did we do?"
+§NARR_FIT c2 cue=69.55 room=13.15 dur=12.25 -> DETAIL slack=+0.90 words=37
+§NARR_TONE c2#0 F WH rose=0st endDelta=-7.1st want=fall OK "Where were we exposed?"
+§NARR_FIT c3 cue=89.67 room=11.07 dur=10.17 -> DETAIL slack=+0.90 words=30
+§NARR_TONE c3#0 F YN rose=8.0st endDelta=+1.4st want=rise OK "Can that attack really be run?"
+§NARR_FIT c4a cue=104.84 room=7.03 dur=6.14 -> DETAIL slack=+0.89 words=16
+§NARR_TONE c4a#0 F YN rose=5.0st endDelta=+2.9st want=rise OK "And against the new grants?"
+§NARR_FIT c4b cue=115.26 room=10.40 dur=9.49 -> DETAIL slack=+0.91 words=35
+§NARR_TONE c4b#0 F WH rose=0st endDelta=-6.4st want=fall OK "What if our fix were a fake?"
+§NARR_FIT c5a cue=130.17 room=10.78 dur=9.86 -> DETAIL slack=+0.92 words=30
+§NARR_TONE c5a#0 F YN rose=5.0st endDelta=+6.4st want=rise OK "Does anyone using the E R P notice?"
+§NARR_FIT c5b cue=147.34 room=11.57 dur=10.65 -> DETAIL slack=+0.92 words=31
+§NARR_TONE c5b#0 F YN rose=5.0st endDelta=+2.5st want=rise OK "And the checks?"
+§NARR_FIT c6a cue=167.22 room=15.81 dur=14.91 -> DETAIL slack=+0.90 words=43
+§NARR_TONE c6a#0 F WH rose=0st endDelta=-0.7st want=fall OK "What about devices enrolled before?"
+§NARR_FIT c6b cue=185.72 room=10.56 dur=9.66 -> DETAIL slack=+0.90 words=27
+§NARR_TONE c6b#0 F YN rose=5.0st endDelta=+3.5st want=rise OK "And the old key period?"
+§NARR_FIT c6c cue=201.47 room=15.69 dur=14.79 -> DETAIL slack=+0.90 words=40
+§NARR_TONE c6c#0 F WH rose=0st endDelta=-4.2st want=fall OK "What about the closed books?"
+§NARR_FIT c7 cue=225.09 room=12.61 dur=11.73 -> DETAIL slack=+0.88 words=33
+§NARR_TONE c7#0 F WH rose=0st endDelta=-5.4st want=fall OK "What does it cost?"
+§NARR_FIT c7b cue=238.30 room=26.98 dur=26.08 -> DETAIL slack=+0.90 words=71
+§NARR_TONE c7b#0 F WH rose=0st endDelta=-1.7st want=fall OK "And what is not covered?"
+§NARR_FIT close cue=265.88 room=9.49 dur=8.59 -> DETAIL slack=+0.90 words=27
+§NARR_FIT invite cue=275.97 room=3.11 dur=2.20 -> DETAIL slack=+0.91 words=6
+§NARR_FIT last cue=279.68 room=4.48 dur=3.58 -> DETAIL slack=+0.90 words=12
