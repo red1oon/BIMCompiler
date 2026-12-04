@@ -17,6 +17,9 @@ const hit = /^(\d+):(.*)$/m.exec(GREP.split('\n').slice(1).join('\n')) || [], pl
 const plantedLine = hit[1] ? planted.split('\n')[Number(hit[1]) - 1] || '' : '';
 const resolved = {
   'find.diff': fnum.every((x) => !isNaN(x)) ? String(Math.round((fnum[0] - fnum[1]) * 100) / 100) : null,
+  // the opened invoice's own fields (read from the page DOM by the shoot), each CROSS-CHECKED against the finding row's two numbers (an independent source in the same run)
+  'open.total': PB.open && Number(PB.open.total) === fnum[0] ? String(Number(PB.open.total)) : 'field ' + (PB.open && PB.open.total) + ' vs finding ' + fnum[0],
+  'open.line': PB.openLine && Number(PB.openLine.value) === fnum[1] ? String(Number(PB.openLine.value)) : 'field ' + (PB.openLine && PB.openLine.value) + ' vs finding ' + fnum[1],
   'blame.found': /verdict=FOUND culprit=\d+ of=\d+/.test(PB.blame || '') && (PB.blameRows || []).some((r) => /changed by it: c_invoice /.test(r)) ? 'Y' : 'N',
   'control.still': /verdict=NOT-OK gone=N/.test(PB.prove || '') ? 'Y' : 'N',
   'line.hits': String(GREP.split('\n').filter((l) => /^\d+:/.test(l)).length), 'line.no': hit[1] || null,

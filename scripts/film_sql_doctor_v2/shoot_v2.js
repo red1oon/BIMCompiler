@@ -55,7 +55,7 @@ async function shoot(p, spec) {
   const srv = await new Promise((r) => { const s = http.createServer((req, res) => { const p = decodeURIComponent(req.url.split('?')[0]); fs.readFile(path.join(OOTB, p), (e, b) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); res.end(b); }); }); s.listen(Number(process.env.PORT || 8471), () => r(s)); }), base = 'http://localhost:' + srv.address().port + '/erp/idempiere.html?seed=ad_seed.db';
   const PROF = path.join(OUT, 'chrome_profile'); if (PHASE === 'before') fs.rmSync(PROF, { recursive: true, force: true });
   const ctx = await PW.chromium.launchPersistentContext(PROF, { headless: true, args: ['--disable-gpu'], viewport: { width: VW, height: VH }, deviceScaleFactor: 2, serviceWorkers: 'block' }), logs = [], errs = [];
-  const mk = async () => { const p = await ctx.newPage(); p.on('console', (m) => { const t = m.text(); if (/§DOCTOR-|§PROC-FOLLOWUP|§MODEL-AFTER-SAVE|§CRUD/.test(t)) logs.push(t); }); p.on('pageerror', (e) => errs.push(e.message)); return p; };
+  const mk = async () => { const p = await ctx.newPage(); p.on('console', (m) => { const t = m.text(); if (/§DOCTOR-|§PROC-FOLLOWUP|§MODEL-AFTER-SAVE|§CRUD|§ZOOM /.test(t)) logs.push(t); }); p.on('pageerror', (e) => errs.push(e.message)); return p; };
   const R = (p, fn, a) => p.evaluate(fn, a);
   const FACTS = { phase: PHASE, tree: cp.spawnSync('git', ['-C', OOTB, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).stdout.trim(), line47: fs.readFileSync(path.join(OOTB, 'erp', 'model_invoice.js'), 'utf8').split('\n')[46].trim() };
   L('phase=' + PHASE + ' tree=' + FACTS.tree + ' line47=' + JSON.stringify(FACTS.line47));
@@ -107,6 +107,31 @@ async function shoot(p, spec) {
   FACTS.run = await runDoctor(PHASE === 'before'); FACTS.findRows = await rows(); await R(p, INST);
   const findRow = await rowR(fre);
   if (PHASE === 'before') await shoot(p, { id: 'find', beat: 'find', role: 'GardenWorld Admin', rects: { finding_row: findRow, blame_link: await linkR(fre, 'Blame') }, boxed: ['finding_row', 'blame_link'], ctx: [await head()] });
+  if (PHASE === 'before') {   // OPEN (v2 edit 2, owner 2026-12-04: "it does not show any on the screen"): the finding's link opens the invoice: its Total Lines, then its line's amount; back to the doctor
+    const z0 = logs.length; FACTS.openLink = await R(p, (iv) => { const row = [].find.call(document.querySelectorAll('.idmp-procresult .pl-row'), (r) => r.textContent.indexOf('(c_invoice ' + iv + ')') >= 0), a = row && row.querySelector('a.pl-link'); if (!a) return null; const z = { w: a.dataset.zoomWindow, r: a.dataset.zoomRecord }; a.click(); return z; }, inv);
+    for (let i = 0; i < 100 && !logs.slice(z0).some((t) => /§ZOOM /.test(t)); i++) await W(100); await W(1800); await R(p, INST);
+    FACTS.zoom = logs.slice(z0).find((t) => /§ZOOM /.test(t)) || null; L('open link=' + JSON.stringify(FACTS.openLink) + ' ' + FACTS.zoom);
+    // a field = its visible LABEL (own text matches) + the nearest ancestor holding an input/select/textarea (the form's own row), whatever classes the form uses; the value is read from that control
+    const fld = (src, notTh) => R(p, (a) => { const rx = new RegExp(a.src), lab = [].find.call(document.querySelectorAll('body *'), (x) => x.offsetParent && (!a.notTh || x.tagName !== 'TH') && [].some.call(x.childNodes, (k) => k.nodeType === 3 && rx.test(k.nodeValue.trim())));
+      if (!lab) return null; let row = lab; while (row && row !== document.body && !row.querySelector('input, select, textarea')) row = row.parentElement; if (!row || row === document.body) return null; row.scrollIntoView({ block: 'center' });
+      const v = row.querySelector('input, select, textarea'); return { rect: window.__R.rc(row.getBoundingClientRect()), value: v ? (v.value != null && v.value !== '' ? v.value : (v.textContent || '').trim()) : null, tag: row.tagName + '.' + row.className }; }, { src, notTh });
+    const dno = await fld('^Document No'); await fld('^Total Lines'); await R(p, INST); const tot = await fld('^Total Lines');   // the TARGET is measured LAST: nothing scrolls after it (a later scroll left the box on Date Ordered, 2026-12-04)
+    // ON-TARGET check (numeric, not by eye): the element at the box's centre must be inside the row whose label is the target's
+    const onTarget = (rect, src) => R(p, (a) => { const e = document.elementFromPoint(a.r.x + a.r.w / 2, a.r.y + a.r.h / 2); let n = e; while (n && n !== document.body) { if ([].some.call(n.querySelectorAll('*'), (x) => [].some.call(x.childNodes, (k) => k.nodeType === 3 && new RegExp(a.src).test(k.nodeValue.trim())))) return (n.innerText || '').replace(/\s+/g, ' ').slice(0, 60); if (n.querySelectorAll('input, select, textarea').length > 1) break; n = n.parentElement; } return null; }, { r: rect, src });
+    const okT = tot ? await onTarget(tot.rect, '^Total Lines') : null; L('open on_target total=' + JSON.stringify(okT)); if (!okT) bad++;
+    FACTS.open = { total: tot && tot.value, docno: dno && dno.value }; L('open field rows total=' + JSON.stringify(tot) + ' docno=' + JSON.stringify(dno && dno.value));
+    await shoot(p, { id: 'invoice', beat: 'open', role: 'GardenWorld Admin', rects: { inv_total: tot && tot.rect }, boxed: ['inv_total'], ctx: [] });
+    const tabs = await R(p, () => [].map.call(document.querySelectorAll('#idmp-tabstrip .idmp-adtab'), (t) => t.textContent.trim())); L('open tabs ' + JSON.stringify(tabs));
+    await R(p, () => { const t = [].find.call(document.querySelectorAll('#idmp-tabstrip .idmp-adtab'), (x) => /^Invoice Line$/.test(x.textContent.trim())); if (t) t.click(); }); await W(2200); await R(p, INST);
+    // the line tab: a form row "Line Amount" or a grid column "Line Amount" with the cell under it: whichever the page shows, measured, said in the log
+    const grid = () => R(p, () => { const th = [].find.call(document.querySelectorAll('th'), (x) => x.offsetParent && /^Line Amount/.test(x.textContent.trim())); if (!th) return null; const tr = th.closest('table').querySelector('tbody tr'), td = tr && tr.children[th.cellIndex]; if (!td) return { mode: 'grid-empty' };
+      td.scrollIntoView({ block: 'center', inline: 'center' }); return { mode: 'grid', rect: window.__R.rc(td.getBoundingClientRect()), head: window.__R.rc(th.getBoundingClientRect()), value: td.textContent.trim() }; });
+    let la = await grid(); if (la && la.mode === 'grid') { await R(p, INST); la = await grid(); } else { await fld('^Line Amount', true); await R(p, INST); const f = await fld('^Line Amount', true); la = f ? Object.assign({ mode: 'form' }, f) : { mode: 'none', diag: await R(p, () => ((document.body.innerText || '').replace(/\s+/g, ' ')).slice(0, 600)) }; }
+    FACTS.openLine = { mode: la && la.mode, value: la && la.value, diag: la && la.diag }; L('open line ' + JSON.stringify(FACTS.openLine).slice(0, 900));
+    const okL = la && la.rect ? await onTarget(la.rect, '^Line Amount') : null; L('open on_target line_amount=' + JSON.stringify(okL)); if (!okL) bad++;
+    await shoot(p, { id: 'invoice_line', beat: 'open', role: 'GardenWorld Admin', rects: { line_amount: la && la.rect }, boxed: ['line_amount'], ctx: la && la.head ? [la.head] : [] });
+    FACTS.run2 = await runDoctor(false); await R(p, INST);   // back to the doctor (its result again) for Blame
+  }
   const bl = await follow(fre, 'Blame', 'Blame', '§DOCTOR-BLAME '); FACTS.blame = bl.line; FACTS.blameRows = await rows(); L('blame ' + bl.line);
   if (PHASE === 'before') await shoot(p, { id: 'blame', beat: 'blame', role: 'GardenWorld Admin', rects: { culprit_row: await rowR('made by transaction'), changed_row: await rowR('changed by it: c_invoice '), prove_link: await linkR('made by transaction', 'Prove') }, boxed: ['culprit_row', 'changed_row', 'prove_link'], ctx: [await head()] });
   const pv = await follow('made by transaction', 'Prove', 'Prove', '§DOCTOR-PROVE '); FACTS.prove = pv.line; FACTS.proveRows = await rows(); L('prove ' + pv.line);

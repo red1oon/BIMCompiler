@@ -1,14 +1,15 @@
 {
  "cover": 4.208,
- "arrive": 8.75,
- "find": 5.667,
+ "arrive": 8.417,
+ "find": 7.208,
+ "open": 11.958,
  "blame": 6.792,
  "control": 5.667,
  "line": 16.375,
  "fix": 3.542,
  "prove": 10.917,
  "git": 18.875,
- "speed": 6.042,
+ "speed": 6,
  "limits": 7.583,
  "close": 14
 }
