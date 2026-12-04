@@ -1,0 +1,10 @@
+{
+ "note": "Film 8 'The Doctor on Call': what it learned from. Every row is QUOTED from the local iDempiere source at the line named (guard check P re-reads that line); the twin follows legacy here, it does not claim to invent it.",
+ "items": [
+  { "name": "iDempiere Help > About > Errors", "where": { "file": "~/idempiere-dev-setup/idempiere/org.adempiere.ui.zk/WEB-INF/src/org/adempiere/webui/window/AboutWindow.java", "line": 216, "text": "tab.setLabel(\"Errors\");" }, "does": "the session's log in the About window", "took": "the same tab, the same columns, the same trace-level gate" },
+  { "name": "iDempiere CLogErrorBuffer", "where": { "file": "~/idempiere-dev-setup/idempiere/org.adempiere.base/src/org/compiere/util/CLogErrorBuffer.java", "line": 79, "text": "return CLogMgt.getLevelAsInt() <= Level.INFO.intValue();" }, "does": "keeps records only at INFO or finer", "took": "why the Errors tab is empty at the normal level" },
+  { "name": "iDempiere MOrderLine.beforeSave", "where": { "file": "~/idempiere-dev-setup/idempiere/org.adempiere.base/src/org/compiere/model/MOrderLine.java", "line": 848, "text": "throw new ProductNotOnPriceListException(m_productPrice, getLine());" }, "does": "refuses a line whose product has no price", "took": "the refusal in this film, ported as is" },
+  { "name": "iDempiere GridTable.dataSavePO", "where": { "file": "~/idempiere-dev-setup/idempiere/org.adempiere.base/src/org/compiere/model/GridTable.java", "line": 1790, "text": "ValueNamePair ppE = CLogger.retrieveError();" }, "does": "shows the saved error on the status line", "took": "the message the user sees" }
+ ],
+ "notFound": []
+}

@@ -1,0 +1,83 @@
+{
+ "beats": [
+  {
+   "id": "cover",
+   "start_f": 0,
+   "frames": 101,
+   "typing_f": 0
+  },
+  {
+   "id": "refused",
+   "start_f": 101,
+   "frames": 242,
+   "typing_f": 0
+  },
+  {
+   "id": "errors",
+   "start_f": 343,
+   "frames": 253,
+   "typing_f": 0
+  },
+  {
+   "id": "lens",
+   "start_f": 596,
+   "frames": 237,
+   "typing_f": 0
+  },
+  {
+   "id": "arrive",
+   "start_f": 833,
+   "frames": 116,
+   "typing_f": 0
+  },
+  {
+   "id": "checkup",
+   "start_f": 949,
+   "frames": 223,
+   "typing_f": 0
+  },
+  {
+   "id": "inspect",
+   "start_f": 1172,
+   "frames": 269,
+   "typing_f": 0
+  },
+  {
+   "id": "panel",
+   "start_f": 1441,
+   "frames": 130,
+   "typing_f": 0
+  },
+  {
+   "id": "fix",
+   "start_f": 1571,
+   "frames": 201,
+   "typing_f": 0
+  },
+  {
+   "id": "retry",
+   "start_f": 1772,
+   "frames": 131,
+   "typing_f": 0
+  },
+  {
+   "id": "test",
+   "start_f": 1903,
+   "frames": 193,
+   "typing_f": 63
+  },
+  {
+   "id": "limits",
+   "start_f": 2096,
+   "frames": 247,
+   "typing_f": 0
+  },
+  {
+   "id": "close",
+   "start_f": 2343,
+   "frames": 336,
+   "typing_f": 0
+  }
+ ],
+ "total_f": 2679
+}

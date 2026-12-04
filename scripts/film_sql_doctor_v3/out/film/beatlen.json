@@ -1,0 +1,15 @@
+{
+ "cover": 4.208,
+ "refused": 10.083,
+ "errors": 10.542,
+ "lens": 9.875,
+ "arrive": 4.833,
+ "checkup": 9.292,
+ "inspect": 11.208,
+ "panel": 5.417,
+ "fix": 8.375,
+ "retry": 5.458,
+ "test": 8.042,
+ "limits": 10.292,
+ "close": 14
+}
