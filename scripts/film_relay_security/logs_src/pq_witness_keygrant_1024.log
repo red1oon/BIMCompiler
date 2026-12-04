@@ -1,0 +1,17 @@
+§PQ-ENV node=v18.19.1 lib=common/lib/noble-ml-kem.js sha256=a0005fa07ed9f652
+§PQ-WORLD grants_on_carrier=4 ops_H=15 roster_kem H/B/C=true/true/false
+   PASS §PQ-PQ1 every KEYGRANT to a device with a KEM key carries kem_ct - 3 of 3 hybrid
+   PASS §PQ-PQ2 harvest: ECDH private key + carrier opens NO hybrid grant (5 formulas tried each); CONTROL the same attacker opens a classic grant - hybrid grants 2, opened 0; control classic grants 1, opened true
+   PASS §PQ-PQ3 the hybrid device folds the founder's ledger (order + verdicts equal), holds epoch 1, nothing left sealed - ops 15/15, epochs 1, sealed 0
+   PASS §PQ-PQ3b the classic device (no KEM key) still folds the same ledger and holds epoch 1 (no regression for old devices) - ops 15
+   PASS §PQ-PQ4 a device with no KEM key gets classic grants and every one is logged (§PQ_GRANT mode=classic reason=recipient-no-kem) - classic grants to C 1, hybrid 0, log lines 1
+   PASS §PQ-PQ5 a valid but SWAPPED kem_ct does not open the grant (CONTROL: the original opens); a malformed KEM key is not a roster key - original true, swapped false, malformed accepted 0
+   PASS §PQ-PQ6a join response: every entry hybrid, the invitee opens all, the ECDH-only attacker (entry read as classic) opens none - 2 entries, attacker opened 0
+   PASS §PQ-PQ6b a hybrid rollover note verifies and opens for its member; an old CLASSIC note still verifies and opens (back-compat) - B [{"epoch":2,"from":"7240a5f4"}], C [{"epoch":2,"from":"7240a5f4"}]
+   PASS §PQ-PQ6c the note's kem_ct is under its signature: a note with a swapped kem_ct is REFUSED - [{"epoch":2,"refused":"7240a5f4"}]
+   PASS §PQ-PQ7 mixed levels: the new device holds an ML-KEM-1024 key and its grant ciphertext is 1024-size; the older device holds 768; both read the ledger; the harvest attacker opens neither - B ml-kem-1024 ct 2092 chars, D 768 ct 1452 chars, D ops 15/15, attacker opened 0+0
+   PASS §PQ-PQ8 a grant whose ciphertext is the wrong size for its recipient is REFUSED by the roster (bad-kem-ct) and by the recipient's unwrap - roster {"verdict":"REFUSED","reason":"bad-kem-ct"}, unwrap refused true
+§PQ_COST level=ML-KEM-1024 keygrant_op_bytes classic=1470 hybrid=3574 (+2104) hybrid_768=2935 encapsulate_ms=1.16 decapsulate_ms=1.32 join_response_bytes(2 epochs) classic=312 hybrid=4520 kem_pk_b64=2092
+§PQ-MUTANT M1 the KEK drops the ML-KEM secret: the harvest attacker opened 2 of 2 "hybrid" grants (hybrid-1024 formula, ECDH bits only) -> PQ2 FAILS as it must
+§PQ-MUTANT M2 the sender ignores the recipient's KEM key: 0 of 3 grants to KEM devices hybrid -> PQ1 FAILS as it must
+§PQ-VERDICT PASS judged=11 failed=0 mutants=2/2
