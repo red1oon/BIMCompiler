@@ -50,7 +50,7 @@
 | 31 | Post-quantum hybrid grants | SPEC | ML-KEM-768 + ECDH P-256; W-PQ1-6; positioning rule "build -> witness -> say" | - | archive §31 |
 | 32 | Post-quantum result | RESULT | W-PQ PASS 9/9, 2 mutants; KEYGRANT 1,470 -> 2,934 B; team_keys PASS 46, mutants 9/9 | #3684 | archive §32 |
 | 33 | KEMKEY: upgrade devices enrolled before §31 | SPEC + RESULT | W-PQ-KEMKEY PASS 6/6, 2 mutants; pre-#3684 engine reads the new ledger with 0 differences | #3689 | §33 below |
-| 34 | Hybrid seal on closed books (ECDSA + hash-based SLH-DSA) | SPEC | W-PQ-SEAL S1-S5; this week's lattice news read | - | §34 below |
+| 34 | Hybrid seal on closed books (ECDSA + hash-based SLH-DSA) | SPEC + RESULT | W-PQ-SEAL PASS 6/6, 2 mutants; browser period-close 8/8 incl. the seal surviving a reload | (bim-ootb PR, see §34) | §34 below |
 
 ## §33 KEMKEY: upgrading devices enrolled before §31 (2026-12-04; owner: "proceed"; spec written before code, result below)
 - **Issue:** a device enrolled before #3684 has no roster KEM key, so every grant to it stays classic, and a classic grant opens with the ECDH key alone (W-PQ PQ4).
@@ -90,8 +90,8 @@
 - **One hybrid seal per closed period, not per op.** The chain tip commits to every op of the period through the SHA-256 hash chain, so one seal covers the whole period. Daily ops keep their fast ECDSA. Message: `bim-erp-period-seal|v1|<period>|<tip>`, signed by BOTH the edge ECDSA key and an SLH-DSA-SHA2-256s key. The seal is valid only if BOTH verify (AND).
 - **Library:** `common/lib/noble-slh-dsa.js` (vendored `@noble/post-quantum` 0.7.1, SLH-DSA SHA2 128s/192s/256s, same provenance header as §31; not independently audited).
 - **Module `erp/erp_pq_seal.js`:** `ensureKey(store)`, `sealPeriod(db, closeResult, ecdsaSigner, key)` and `verifySeals(db, kernel, opts)`. Measured in Node 18: sign 6.3 s, verify 14 ms, signature 29,792 B, public key 64 B. In the browser it signs in a Web Worker, so the page does not freeze, with an inline fallback.
-- **Stored in the books:** table `pq_period_seal(period, tip, alg, ecdsa_pub, ecdsa_sig, slh_pub, slh_sig, sealed_at)` in the same sidecar DB, persisted with it. The seal is also offered as a small download `period-<n>-seal.json` beside the existing archive, which gives an offline copy.
-- **Key pinning, stated:** the SLH-DSA public key of the FIRST seal in the books is the pin, and a later seal under another SLH key is refused (key rotation signed by the old key is a later slice). This is trust on first seal: a forger must have planted their key before the first close, which is exactly when the ECDSA key was still unbroken.
+- **Stored in the books** (AS BUILT; the first design, a side table, was dropped, see RESULT): a control op `PERIOD_SEAL {period, sealed_tip, alg, ecdsa_pub, ecdsa_sig, slh_pub, slh_sig}` committed right after the `PERIOD_CLOSE` checkpoint. `foldBalances` skips it like the checkpoint. The seal is also offered as a download `period-<n>-seal.json` beside the existing archive.
+- **Key pinning (AS BUILT):** the pin comes from OUTSIDE the books: the device's own SLH-DSA key in IndexedDB, or the `period-<n>-seal.json` file an auditor keeps. With no pin the verdict is `UNANCHORED`, never OK. The first design, which pinned "the first seal in the books", was dropped: a forger who rewrites the only seal would set its own pin. Key rotation signed by the old key is a later slice.
 - **Host:** `period_close_ui.js` seals after `closePeriod` returns. Its page (`glassbowl.html`) loads the lib and the module, and `scripts/bump.js` handles the cache versions. No screen changes (twin rule: nothing the user sees differs).
 **Witness W-PQ-SEAL (`erp/tests/witness_pq_seal.js`):**
 - S1: a closed period gets a seal row in the books with both signatures valid.
@@ -101,6 +101,22 @@
 - S5: two closes give two seals under the same pinned key.
 - Cost: `§PQSEAL_COST` sign/verify ms and bytes.
 - Mutants: M1 the verifier ignores the SLH-DSA result -> S2 must FAIL; M2 the verifier takes the SLH-DSA key from the seal itself -> S3 must FAIL.
+**RESULT (2026-12-04, logs `scripts/film_relay_security/logs_src/pq_witness_seal.log` and `pq_period_close_browser.log`, read):**
+- **W-PQ-SEAL (`erp/tests/witness_pq_seal.js`): PASS judged=6, mutants 2/2.**
+  - S1: one `PERIOD_SEAL` op, right after its checkpoint; both signatures verify.
+  - S1b: the brought-forward balances are unchanged by the seal op.
+  - **S2:** the forger holding the ECDSA key adds +1,000.00 to account 101, re-hashes and re-signs the chain. The hybrid verifier REFUSES it (`slh=false`); the ECDSA-only CONTROL ACCEPTS the same forgery.
+  - S3: a forger re-sealing with its own SLH-DSA key is REFUSED by the pin, and is `UNANCHORED` with no pin.
+  - S4: one op changed without re-sealing gives `chain-broken`, REFUSED.
+  - S5: two closes, two seals, both OK.
+  - Mutants: ignoring the SLH-DSA result is caught by S2; not checking the pin is caught by S3.
+- **Browser (`erp/tests/poc_period_close_wire.js`, the real ERP glassbowl page, headless): `§INTEG-WIRE-RESULT PASS` 8/8, 0 page errors.**
+  - W7: the seal is stored and verifies in the page under the device's key; signed in the Worker, 4,587 ms.
+  - W8: the seal survives the reload.
+  - **W8 failed first:** the sidecar is rebuilt from op rows, so a side table was lost on reload. That is why the seal is now an op.
+- **Cost (`§PQSEAL_COST`):** signing 4.5-6.8 s (once per close), verifying 10-15 ms, SLH-DSA signature 29,792 B, public key 64 B, seal op about 60 KB. Each change was checked against the old behaviour: `witness_pclose_archive` 11 green, `witness_pclose_race` PASS.
+- **Finding, fixed by this slice:** before it, the period-close signature was computed and discarded. Now the closed books carry the seal.
+- **Limits:** a seal sealed into the live log is removed by the NEXT close's compaction like every pre-close op; it then lives in that close's downloaded archive file. Per-op signatures stay ECDSA. A forger who controls the device AND its key store can mint seals (device compromise, §20 T10).
 **Out of scope (stated):** per-op signatures stay ECDSA. Release-bundle signing (`tools/sign_bundle.js`) and the relay envelopes are a later slice. The demo `PINNED_PUBKEY` in `erp_snapshot_sign.js` is untouched.
 
 ---
@@ -148,7 +164,7 @@
 - **Shipped-module checklist (§28):** before pushing an edit of a shipped bim-ootb module run `node scripts/bump.js <file> --write` and `node scripts/gen_manifest.js --check` (needs `espree` at `<repo>/node_modules`; symlink the shared checkout's). `gh pr edit --base` fails here; use `gh api -X PATCH repos/<o>/<r>/pulls/<n> -f base=main`.
 
 ## Limits on what may be CLAIMED
-- **No "quantum-safe" or "safe haven" line** until the signature slice is witnessed too (KEMKEY is, §33) (§31 positioning rule: **build -> witness -> say**). What §32 allows: a KEY GRANT written by an upgraded device to an upgraded device stays closed to someone who copies the carrier today and later breaks P-256 (W-PQ PQ2). NOT covered: devices enrolled before #3684 (classic until KEMKEY), signatures (ECDSA), data already granted classically (protected only after the next epoch rotation), and the lib is not independently audited.
+- **No "quantum-safe" or "safe haven" line.** KEMKEY (§33) and the closed-books seal (§34) are witnessed; per-op signatures, release bundles and relay envelopes are still ECDSA, so the line stays banned. What §34 allows: a closed period's books carry a seal that a forger able to fake ECDSA cannot forge (W-PQ-SEAL S2) (§31 positioning rule: **build -> witness -> say**). What §32 allows: a KEY GRANT written by an upgraded device to an upgraded device stays closed to someone who copies the carrier today and later breaks P-256 (W-PQ PQ2). NOT covered: devices enrolled before #3684 (classic until KEMKEY), signatures (ECDSA), data already granted classically (protected only after the next epoch rotation), and the lib is not independently audited.
 - **"Scalability" may NOT be printed** (§30, film sub-line). Allowed: the STEADY visit stays flat as stations grow; a first visit and a cold start grow linearly (442 reads and 7.2 MB at 100 stations). A figure for N = 1,000 (about 4,400 reads) is an extrapolation, not measured. The film cover keeps the interim line until F2b is built and re-measured, or the owner chooses the narrower true statement.
 - The §18 critical chain is reasoned, NOT exercised (no login attempted). The §17 2Pack finding and every `SRC` row are unwitnessed leads. No published iDempiere backdoor via rules/callouts was found; do not state one as history. The ARTEX backdoor facts and the outside post-quantum figures ("PostShor", "NSEA 92 %", "Nexus\Crypto") are unverified; do not cite them.
 - A removed member keeps what it already read; rotation cannot recall delivered data (§20 T9, §29). Device compromise is inherent to local-first (T10). The §30 steady-state "5 reads" is witnessed only for that scripted day.
@@ -157,7 +173,7 @@
 ---
 ## NEXT (in order)
 1. ~~KEMKEY~~ DONE (§33, #3689). Left for later: an admin button for `pqRotate` comes with F4 (the opaque relay needs the rollover note first).
-2. **Hybrid seal on closed books (§34, IN PROGRESS 2026-12-04): ECDSA + hash-based SLH-DSA, chosen over ML-DSA after this week's lattice news.** Originally listed as hybrid ML-DSA signatures, books first (period-close snapshots must stay provable for years). Only then reconsider the positioning claim.
+2. ~~Hybrid seal on closed books~~ DONE (§34): ECDSA + hash-based SLH-DSA, chosen over ML-DSA after this week's lattice news. Next signature work: release bundles (`tools/sign_bundle.js`) and relay envelopes. Originally listed as hybrid ML-DSA signatures, books first (period-close snapshots must stay provable for years). Only then reconsider the positioning claim.
 3. **F2b lane tags:** get the owner decision (see Pending), then build and re-measure; until then the film keeps the interim line.
 4. **F3 fuzz** the parsers a hostile carrier or member reaches: `team_sync.js`, bundle reading, join and rollover bodies; then the 14 DROP files (pipo_packin first, then ledger_file, file_it, xlsx.mini.min.js, sap_agent).
 5. **F4 wire `publishRollover`/`pollRollover`** into `comm_phone.html` with a remove-member screen (admin calls `publishRollover` after the rotating visit; every visit calls `pollRollover` before its sync); then the cadence number.
@@ -176,3 +192,4 @@
 - 2026-12-04 — compacted; full history in prompts/archive/ERPSecurity_full_2026-12-04.md.
 - 2026-12-04 — §33 KEMKEY spec + result (#3689): W-PQ-KEMKEY PASS 6/6, 2 mutants; two defects found and fixed before merge; FILM_QUANTUM_HARVEST.md plan written.
 - 2026-12-04 — §34 spec: the hybrid seal on closed books (ECDSA + SLH-DSA-SHA2-256s), after reading this week's lattice papers and the CIRG statement; finding: the period-close signature is never stored today.
+- 2026-12-04 — §34 RESULT: W-PQ-SEAL PASS 6/6 + 2 mutants; browser period-close 8/8 (seal survives reload); design corrected twice (op not table; pin from outside the books).
