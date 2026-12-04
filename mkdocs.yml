@@ -102,6 +102,7 @@ nav:
       - "🧰 BIM Tools — User Manual": BIMToolsGuide.md
       - "🔒 Fully Offline / Air-Gapped Install": OFFLINE_INSTALL_GUIDE.md
       - "🔐 Post Quantum Security? Checked!": PostQuantumSecurity.md
+      - "🗣 Talk to your building and your books (NL tab)": NLGuide.md
       - "🆕 What's New": WhatsNew.md
       - About BIM OOTB: AboutMore.md
       - Feature Comparison: FeatureComparison.md

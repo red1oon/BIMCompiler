@@ -88,6 +88,8 @@ trial place lets you try one full cycle without setting anything up.
 [Teams overlay (ALPHA demonstrator: who-did-what dots, chat, graphs)](TeamsOverlayGuide.md) ·
 [Post Quantum Security? Checked! (keys locked twice, closed books sealed twice)](PostQuantumSecurity.md)
 
+[Talk to your building and your books — the NL tab (type or say it; no language model, no server)](NLGuide.md)
+
 ## Also on the front door
 
 <div class="grid cards" markdown>

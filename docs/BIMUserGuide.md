@@ -1,4 +1,6 @@
 # BIM OOTB — Browser Viewer User Guide
+
+*New: [talk to it — the NL tab](NLGuide.md) (type or say what you need; the answer and the next step appear around the box).*
 *[← Back to the **User Guide**](USER_GUIDE.md) · [Home](index.md)*
 
 
