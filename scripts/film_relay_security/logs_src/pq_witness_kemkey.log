@@ -1,0 +1,16 @@
+§PQK-ENV node=v18.19.1 engine=copy of common/comm pqAvailable=true
+§PQK-WORLD devices=4 roster_kem H/O/R3=true/false/false grants=4
+   PASS §PQK-K1 an old device given a KEM key publishes exactly ONE KEMKEY at its next visit, the roster takes ITS key, another visit adds none - after visit 1: 1, after visit 2: 1, roster kem = the device's own key: true; log 1 §PQ_KEMKEY line(s)
+§PQK-K2 verdicts: admin-for-other={"verdict":"REFUSED","reason":"kem-not-self"} second={"verdict":"REFUSED","reason":"kem-exists"} malformed={"verdict":"REFUSED","reason":"bad-kem"} revoked={"verdict":"REFUSED","reason":"revoked"}
+   PASS §PQK-K2 the roster REFUSES a KEMKEY by another device, a second one, a malformed key, one from a revoked device; none changes a roster key - reasons kem-not-self / kem-exists / bad-kem / revoked
+§PQK-K3-NOTE the revoke in K2 already rotated to epoch 2 (autoKeys REKEY); its grant to the upgraded device was HYBRID - a revoke-rotation after KEMKEY is hybrid too
+   PASS §PQK-K3 before: the old device is in classic_newest; after pqRotate its grant of the new epoch is hybrid, the harvest attacker opens none, it reads the op written after the rotation, it is no longer in classic_newest - epoch 1 -> 3, grants 3 (hybrid 2), attacker opened 0, sealed 0, ops 24/24, newest_hybrid false
+§PQK-LIMIT the old epoch 1 grant to the upgraded device is still classic on the carrier (1 grant): data sealed under epoch 1 stays exposed to a P-256 break; only epoch 3 onward is protected
+   PASS §PQK-K4 a device with no KEM seed stays in devices_no_kem; pqRotate grants it classic and logs it; newest_hybrid stays false (the status does not overclaim) - grants 2 hybrid 1, classic log lines for it 1, newest_hybrid false
+§PQK-K5-DIFF ref=8b1a2a13 f7d6ca265e13 KEYGRANT to=8669ce hybrid (KEMKEY-upgraded device) new=MERGED old=ABSENT
+§PQK-K5-DIFF ref=8b1a2a13 74b5e5123b4f KEYGRANT to=8669ce hybrid (KEMKEY-upgraded device) new=MERGED old=ABSENT
+   PASS §PQK-K5a the engine every device ran BEFORE the hybrid grants (0c84e814, pre-#3684) folds the new ledger without throwing; every non-KEMKEY op keeps its verdict; it places NO KEMKEY op, so its host page never projects one - ops new/old 24/23, differing 0, KEMKEY ops 5, placed by the old engine 0
+   PASS §PQK-K5b the #3684 engine (8b1a2a13, hybrid grants without KEMKEY) differs ONLY on hybrid grants to KEMKEY-upgraded devices (its roster wants a kem it cannot learn): a stated, transient limit until those pages reload - 2 differing op(s), all hybrid grants to upgraded devices: true
+§PQK-MUTANT M1 roster accepts a KEMKEY from any author: the admin's KEMKEY for another device -> {"verdict":"MERGED","reason":"kemkey"} -> K2 FAILS as it must
+§PQK-MUTANT M2 the engine skips the self-publish: KEMKEY ops after a visit = 0, roster kem set = false -> K1 FAILS as it must
+§PQK-VERDICT PASS judged=6 failed=0 mutants=2/2
