@@ -1,0 +1,61 @@
+§ALIGN_BEAT beat=before matched=22/22
+§FILM_SHOWN beat=before claim="installed, but switched off" target=plugins_row_chip scene=before on=9.25 off=11.29 word_on=9.57 word_off=10.99 rects=1 min_wh=46 verdict=PASS
+§ALIGN_BEAT beat=after matched=33/34
+§FILM_SHOWN beat=after claim="in the same folder as Sequence Check" target=leaf_doctor scene=after_leaf on=15.42 off=16.96 word_on=15.72 word_off=18.18 rects=1 min_wh=59 verdict=PASS
+§FILM_SHOWN beat=after claim="in the same folder as Sequence Check" target=leaf_seqcheck scene=after_leaf on=16.96 off=18.50 word_on=15.72 word_off=18.18 rects=1 min_wh=59 verdict=PASS
+§FILM_SHOWN beat=after claim="the reference company" target=login_gardenworld scene=after_role on=22.33 off=23.71 word_on=22.64 word_off=23.42 rects=1 min_wh=39 verdict=PASS
+§ALIGN_BEAT beat=idea matched=28/28
+§FILM_SHOWN beat=idea claim="reads your books against the rules" target=card_idea_boxes scene=card_idea on=26.17 off=26.96 word_on=26.46 word_off=27.98 rects=1 min_wh=250 verdict=PASS
+§FILM_SHOWN beat=idea claim="reads your books against the rules" target=card_idea_boxes scene=card_idea on=26.96 off=27.46 word_on=26.46 word_off=27.98 rects=1 min_wh=250 verdict=PASS
+§FILM_SHOWN beat=idea claim="reads your books against the rules" target=card_idea_boxes scene=card_idea on=27.46 off=28.29 word_on=26.46 word_off=27.98 rects=1 min_wh=250 verdict=PASS
+§FILM_SHOWN beat=idea claim="It only reads. Nothing is changed." target=card_idea_footnote scene=card_idea on=31.50 off=34.29 word_on=31.78 word_off=33.98 rects=1 min_wh=51 verdict=PASS
+§ALIGN_BEAT beat=run matched=22/22
+§FILM_SHOWN beat=run claim="about two seconds" target=inset scene=run_result on=38.42 off=39.88 word_on=38.72 word_off=39.58 rects=1 min_wh=60 verdict=PASS
+§FILM_SHOWN beat=run claim="thirteen rules" target=result_summary_ran scene=run_result on=39.50 off=41.04 word_on=39.82 word_off=40.74 rects=1 min_wh=34 verdict=PASS
+§FILM_SHOWN beat=run claim="fifty-six things" target=result_summary_findings scene=run_result on=41.46 off=43.00 word_on=41.74 word_off=42.70 rects=1 min_wh=41 verdict=PASS
+§ALIGN_BEAT beat=finding matched=28/30
+§FILM_SHOWN beat=finding claim="a total that is empty, while its lines add up to four one point eight eight" target=finding_row scene=finding_row on=46.00 off=50.75 word_on=46.30 word_off=50.46 rects=1 min_wh=55 verdict=PASS
+§FILM_SHOWN beat=finding claim="the order opens" target=record_open scene=finding_open on=51.42 off=52.75 word_on=51.70 word_off=52.44 rects=1 min_wh=73 verdict=PASS
+§FILM_SHOWN beat=finding claim="No hunting for the number" target=record_total scene=finding_record on=52.75 off=54.38 word_on=53.04 word_off=54.06 rects=1 min_wh=73 verdict=PASS
+§ALIGN_BEAT beat=honest matched=21/21
+§FILM_SHOWN beat=honest claim="two had nothing to look at" target=inconclusive_rows scene=honest on=57.42 off=59.17 word_on=57.72 word_off=58.86 rects=2 min_wh=55 verdict=PASS
+§FILM_SHOWN beat=honest claim="It does not call that clean" target=inconclusive_note scene=honest on=59.83 off=61.67 word_on=60.12 word_off=61.36 rects=2 min_wh=39 verdict=PASS
+§ALIGN_BEAT beat=source matched=33/34
+§FILM_SHOWN beat=source claim="the file, the method, the line" target=term_rule_line scene=source_end on=81.38 off=83.75 word_on=81.68 word_off=83.46 rects=1 min_wh=36 verdict=PASS
+§FILM_SHOWN beat=source claim="you are on that method" target=editor_method scene=source_end on=84.67 off=86.29 word_on=84.98 word_off=86.00 rects=1 min_wh=41 verdict=PASS
+§ALIGN_BEAT beat=owner matched=24/24
+§FILM_SHOWN beat=owner claim="the code here that owns the table" target=term_code_lines scene=owner_end on=92.83 off=94.00 word_on=93.12 word_off=94.92 rects=1 min_wh=216 verdict=PASS
+§FILM_SHOWN beat=owner claim="the code here that owns the table" target=editor_erp_line scene=owner_end on=94.00 off=95.21 word_on=93.12 word_off=94.92 rects=1 min_wh=40 verdict=PASS
+§ALIGN_BEAT beat=proof matched=24/24
+§FILM_SHOWN beat=proof claim="eight of eight links land" target=card_proof_fig1 scene=card_proof on=101.50 off=103.17 word_on=101.80 word_off=102.88 rects=1 min_wh=304 verdict=PASS
+§FILM_SHOWN beat=proof claim="sixteen of sixteen code lists" target=card_proof_fig2 scene=card_proof on=104.04 off=106.04 word_on=104.34 word_off=105.76 rects=1 min_wh=494 verdict=PASS
+§ALIGN_BEAT beat=fix matched=24/28
+§FILM_SHOWN beat=fix claim="It names the ERP's own repair" target=repair_row scene=fix_row on=111.46 off=114.00 word_on=111.74 word_off=113.72 rects=1 min_wh=94 verdict=PASS
+§FILM_SHOWN beat=fix claim="It never changes anything" target=repair_row_tail scene=fix_row on=109.71 off=111.50 word_on=110.00 word_off=111.22 rects=1 min_wh=78 verdict=PASS
+§ALIGN_BEAT beat=event matched=20/21
+§FILM_SHOWN beat=event claim="One more finding" target=summary_before scene=event_before on=122.88 off=123.63 word_on=123.16 word_off=124.06 rects=1 min_wh=41 verdict=PASS
+§FILM_SHOWN beat=event claim="One more finding" target=summary_planted scene=event_planted on=123.63 off=124.38 word_on=123.16 word_off=124.06 rects=1 min_wh=41 verdict=PASS
+§FILM_SHOWN beat=event claim="only that one" target=planted_row scene=event_planted on=124.08 off=125.50 word_on=124.40 word_off=125.18 rects=1 min_wh=55 verdict=PASS
+§ALIGN_BEAT beat=tamper matched=23/23
+§FILM_SHOWN beat=tamper claim="a number changed" target=term_edited_digit scene=tamper_end on=142.04 off=143.42 word_on=142.33 word_off=143.13 rects=1 min_wh=29 verdict=PASS
+§FILM_SHOWN beat=tamper claim="stops at line four" target=term_broken_line scene=tamper_end on=143.58 off=145.25 word_on=143.87 word_off=144.97 rects=1 min_wh=36 verdict=PASS
+§FILM_SHOWN beat=tamper claim="the ERP's own checker agrees" target=term_kernel_line scene=tamper_end on=144.92 off=147.33 word_on=145.21 word_off=147.05 rects=1 min_wh=36 verdict=PASS
+§ALIGN_BEAT beat=five matched=26/27
+§FILM_SHOWN beat=five claim="what is wrong ... whether the log was touched" target=card_five_lines scene=card_five on=148.79 off=150.21 word_on=149.10 word_off=154.64 rects=1 min_wh=88 verdict=PASS
+§FILM_SHOWN beat=five claim="what is wrong ... whether the log was touched" target=card_five_lines scene=card_five on=150.21 off=151.33 word_on=149.10 word_off=154.64 rects=1 min_wh=88 verdict=PASS
+§FILM_SHOWN beat=five claim="what is wrong ... whether the log was touched" target=card_five_lines scene=card_five on=151.33 off=152.42 word_on=149.10 word_off=154.64 rects=1 min_wh=88 verdict=PASS
+§FILM_SHOWN beat=five claim="what is wrong ... whether the log was touched" target=card_five_lines scene=card_five on=152.42 off=153.54 word_on=149.10 word_off=154.64 rects=1 min_wh=88 verdict=PASS
+§FILM_SHOWN beat=five claim="what is wrong ... whether the log was touched" target=card_five_lines scene=card_five on=153.54 off=154.96 word_on=149.10 word_off=154.64 rects=1 min_wh=88 verdict=PASS
+§ALIGN_BEAT beat=roadmap matched=25/26
+§FILM_SHOWN beat=roadmap claim="going back ... a history window ... a label ... not built yet" target=card_roadmap_lines scene=card_roadmap on=159.75 off=161.88 word_on=160.03 word_off=167.43 rects=1 min_wh=100 verdict=PASS
+§FILM_SHOWN beat=roadmap claim="going back ... a history window ... a label ... not built yet" target=card_roadmap_lines scene=card_roadmap on=161.88 off=163.75 word_on=160.03 word_off=167.43 rects=1 min_wh=100 verdict=PASS
+§FILM_SHOWN beat=roadmap claim="going back ... a history window ... a label ... not built yet" target=card_roadmap_lines scene=card_roadmap on=163.75 off=165.58 word_on=160.03 word_off=167.43 rects=1 min_wh=100 verdict=PASS
+§FILM_SHOWN beat=roadmap claim="going back ... a history window ... a label ... not built yet" target=card_roadmap_lines scene=card_roadmap on=165.58 off=167.75 word_on=160.03 word_off=167.43 rects=1 min_wh=51 verdict=PASS
+§ALIGN_BEAT beat=invite matched=6/7
+§FILM_SHOWN beat=invite claim="Still on trial. Testers are welcome." target=card_invite_lines scene=card_invite on=168.67 off=169.96 word_on=168.97 word_off=170.93 rects=1 min_wh=108 verdict=PASS
+§FILM_SHOWN beat=invite claim="Still on trial. Testers are welcome." target=card_invite_lines scene=card_invite on=169.96 off=171.25 word_on=168.97 word_off=170.93 rects=1 min_wh=108 verdict=PASS
+§FILM_FORMAT pictures=573 not_plain_RGB=0 verdict=PASS
+§FILM_LAYOUT_ALL pictures=573 not_1920x1080=0 caption_band_not_empty=0 verdict=PASS
+§FILM_KEYS typed=494 returns=5
+§FILM_DONE dur=186.375 frames=4473 planned=4473
+§TIMELINE_DONE segments=590 highlight_variants=45 shown=41 bad=0 VERDICT PASS

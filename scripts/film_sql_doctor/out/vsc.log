@@ -1,0 +1,12 @@
+§VSC_TREE tree=b9f40292 display=:97 profile=out/profile_v7 dbus=unset
+§VSC_GOTO via=code-cli exit=0 file=MInvoiceLine.java line=1053 active_ok=true err="/snap/core20/current/lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.38' not found (required by /usr/lib/x86_64-linux-gnu/gio/modules/libgvfsdbus.so)\nFailed to"
+§VSC_STILL name=source_m geometry=1440x900+240+90 bytes=218155
+§VSC_SHOT name=source_m {"file":"MInvoiceLine.java","line":1053,"token":"updateHeaderTax","goto":"code-cli","sel_text":"updateHeaderTax","line_text":"public boolean updateHeaderTax()","link_line":"rule: MInvoiceLine.java:1053 public boolean updateHeaderTax  vscode://file/home/red1/idempiere-dev-setup/idempiere/org.adempiere.base/src/org/compiere/model/MInvoiceLine.java:1053","fontSize":16,"zoom":1.8}
+§VSC_STILL name=source geometry=1440x900+240+90 bytes=218892
+§VSC_SHOT name=source {"file":"MInvoiceLine.java","line":1053,"token":"updateHeaderTax","goto":"code-cli","sel_text":"updateHeaderTax","line_text":"public boolean updateHeaderTax()","link_line":"rule: MInvoiceLine.java:1053 public boolean updateHeaderTax  vscode://file/home/red1/idempiere-dev-setup/idempiere/org.adempiere.base/src/org/compiere/model/MInvoiceLine.java:1053","fontSize":16,"zoom":1.8}
+§VSC_GOTO via=code-cli exit=0 file=ad_modelval.js line=272 active_ok=true err="/snap/core20/current/lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.38' not found (required by /usr/lib/x86_64-linux-gnu/gio/modules/libgvfsdbus.so)\nFailed to"
+§VSC_STILL name=owner_m geometry=1440x900+240+90 bytes=351724
+§VSC_SHOT name=owner_m {"file":"ad_modelval.js","line":272,"token":"MOrder.issotrxFromWindow","goto":"code-cli","sel_text":"MOrder.issotrxFromWindow","line_text":"['MOrder.issotrxFromWindow', function (ctx, info) {","link_line":"code: c_order: validator MOrder.issotrxFromWindow erp/ad_modelval.js:272  vscode://file/home/red1/.cache/film_sql_doctor/ootb/erp/ad_modelval.js:272","fontSize":16,"zoom":1.8}
+§VSC_STILL name=owner geometry=1440x900+240+90 bytes=352475
+§VSC_SHOT name=owner {"file":"ad_modelval.js","line":272,"token":"MOrder.issotrxFromWindow","goto":"code-cli","sel_text":"MOrder.issotrxFromWindow","line_text":"['MOrder.issotrxFromWindow', function (ctx, info) {","link_line":"code: c_order: validator MOrder.issotrxFromWindow erp/ad_modelval.js:272  vscode://file/home/red1/.cache/film_sql_doctor/ootb/erp/ad_modelval.js:272","fontSize":16,"zoom":1.8}
+§VSC_SHOOT stills=4 errors=0

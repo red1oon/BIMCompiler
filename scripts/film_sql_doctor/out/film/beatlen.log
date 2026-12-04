@@ -1,0 +1,18 @@
+§BEATLEN beat=cover voice=0 speech=0 typing=0.00 -> 4.21s (101 frames) start=0.000
+§BEATLEN beat=before voice=8.16 speech=6.66 typing=0.00 -> 8.17s (196 frames) start=4.208
+§BEATLEN beat=after voice=12.5 speech=11 typing=0.00 -> 12.50s (300 frames) start=12.375
+§BEATLEN beat=idea voice=10.63 speech=9.13 typing=0.00 -> 10.63s (255 frames) start=24.875
+§BEATLEN beat=run voice=9.06 speech=7.56 typing=0.00 -> 9.04s (217 frames) start=35.500
+§BEATLEN beat=finding voice=10.92 speech=9.42 typing=0.00 -> 10.92s (262 frames) start=44.542
+§BEATLEN beat=honest voice=7.31 speech=5.81 typing=0.00 -> 7.29s (175 frames) start=55.458
+§BEATLEN beat=source voice=11.77 speech=10.27 typing=12.83 -> 24.58s (590 frames) start=62.750
+§BEATLEN beat=owner voice=8.2 speech=6.7 typing=3.58 -> 11.79s (283 frames) start=87.333
+§BEATLEN beat=proof voice=9.02 speech=7.52 typing=0.00 -> 9.00s (216 frames) start=99.125
+§BEATLEN beat=fix voice=10.88 speech=9.38 typing=0.00 -> 10.88s (261 frames) start=108.125
+§BEATLEN beat=event voice=7.47 speech=5.97 typing=0.00 -> 7.46s (179 frames) start=119.000
+§BEATLEN beat=tamper voice=9.34 speech=7.84 typing=12.75 -> 22.08s (530 frames) start=126.458
+§BEATLEN beat=five voice=9.65 speech=8.15 typing=0.00 -> 9.67s (232 frames) start=148.542
+§BEATLEN beat=roadmap voice=10.45 speech=8.95 typing=0.00 -> 10.46s (251 frames) start=158.208
+§BEATLEN beat=invite voice=3.7 speech=2.2 typing=0.00 -> 3.71s (89 frames) start=168.667
+§BEATLEN beat=close voice=0 speech=0 typing=0.00 -> 14.00s (336 frames) start=172.375
+§BEATLEN_DONE beats=17 total=186.38s frames=4473

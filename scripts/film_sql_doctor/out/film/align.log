@@ -1,0 +1,16 @@
+§ALIGN beat=before clip_start=4.51 words=22 first=4.51 last=10.99
+§ALIGN beat=after clip_start=12.68 words=35 first=12.68 last=23.42
+§ALIGN beat=idea clip_start=25.18 words=28 first=25.18 last=33.98
+§ALIGN beat=run clip_start=35.80 words=21 first=35.8 last=43.34
+§ALIGN beat=finding clip_start=44.84 words=28 first=44.84 last=54.06
+§ALIGN beat=honest clip_start=55.76 words=21 first=55.76 last=61.36
+§ALIGN beat=source clip_start=75.88 words=34 first=75.88 last=86.0
+§ALIGN beat=owner clip_start=91.22 words=24 first=91.22 last=97.64
+§ALIGN beat=proof clip_start=99.42 words=24 first=99.42 last=106.8
+§ALIGN beat=fix clip_start=108.42 words=26 first=108.42 last=117.62
+§ALIGN beat=event clip_start=119.30 words=21 first=119.3 last=125.18
+§ALIGN beat=tamper clip_start=139.51 words=23 first=139.51 last=147.05
+§ALIGN beat=five clip_start=148.84 words=26 first=148.84 last=156.88
+§ALIGN beat=roadmap clip_start=158.51 words=26 first=158.51 last=167.43
+§ALIGN beat=invite clip_start=168.97 words=6 first=168.97 last=170.93
+§ALIGN_DONE beats=15 -> ../../words.json

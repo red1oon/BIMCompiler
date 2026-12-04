@@ -1,0 +1,4569 @@
+{
+ "scenes": {
+  "before": {
+   "file": "scenes/before.png",
+   "rects": {
+    "plugins_row_chip": [
+     {
+      "x": 1112,
+      "y": 559,
+      "w": 174,
+      "h": 46
+     }
+    ]
+   },
+   "turn": [],
+   "frame": "erp",
+   "legible": {
+    "effective_px": 24,
+    "from": "shoot_erp.js before_row"
+   }
+  },
+  "after_start": {
+   "file": "scenes/after_start.png",
+   "rects": {
+    "plugins_row_chip_after": [
+     {
+      "x": 1162,
+      "y": 559,
+      "w": 126,
+      "h": 46
+     }
+    ]
+   },
+   "turn": [],
+   "frame": "erp",
+   "legible": {
+    "effective_px": 24,
+    "from": "shoot_erp.js after_start"
+   }
+  },
+  "after_leaf": {
+   "file": "scenes/after_leaf.png",
+   "rects": {
+    "leaf_doctor": [
+     {
+      "x": 0,
+      "y": 728,
+      "w": 663,
+      "h": 59
+     }
+    ],
+    "leaf_seqcheck": [
+     {
+      "x": 0,
+      "y": 371,
+      "w": 663,
+      "h": 59
+     }
+    ]
+   },
+   "turn": [],
+   "frame": "erp",
+   "legible": {
+    "effective_px": 27.4,
+    "from": "shoot_erp.js after_leaf"
+   }
+  },
+  "after_role": {
+   "file": "scenes/after_role.png",
+   "rects": {
+    "login_gardenworld": [
+     {
+      "x": 970,
+      "y": 283,
+      "w": 521,
+      "h": 39
+     }
+    ]
+   },
+   "turn": [],
+   "frame": "erp",
+   "legible": {
+    "effective_px": 25.1,
+    "from": "shoot_erp.js after_role"
+   }
+  },
+  "run_dialog": {
+   "file": "scenes/run_dialog.png",
+   "rects": {
+    "dialog": [
+     {
+      "x": 280,
+      "y": 296,
+      "w": 1360,
+      "h": 566
+     }
+    ]
+   },
+   "turn": [],
+   "frame": "erp",
+   "legible": {
+    "effective_px": 22,
+    "from": "shoot_erp.js run_dialog"
+   }
+  },
+  "run_result": {
+   "file": "scenes/run_result.png",
+   "rects": {
+    "result_summary_ran": [
+     {
+      "x": 404,
+      "y": 559,
+      "w": 34,
+      "h": 41
+     }
+    ],
+    "result_summary_findings": [
+     {
+      "x": 981,
+      "y": 559,
+      "w": 155,
+      "h": 41
+     }
+    ],
+    "inset": [
+     {
+      "x": 1336,
+      "y": 834,
+      "w": 560,
+      "h": 60
+     }
+    ]
+   },
+   "turn": [],
+   "frame": "erp",
+   "legible": {
+    "effective_px": 25.1,
+    "from": "shoot_erp.js run_result"
+   }
+  },
+  "finding_row": {
+   "file": "scenes/finding_row.png",
+   "rects": {
+    "finding_row": [
+     {
+      "x": 233,
+      "y": 552,
+      "w": 1454,
+      "h": 55
+     }
+    ]
+   },
+   "turn": [],
+   "frame": "erp",
+   "legible": {
+    "effective_px": 25.1,
+    "from": "shoot_erp.js finding_row"
+   }
+  },
+  "finding_open": {
+   "file": "scenes/finding_open.png",
+   "rects": {
+    "record_open": [
+     {
+      "x": 103,
+      "y": 543,
+      "w": 1714,
+      "h": 73
+     }
+    ]
+   },
+   "turn": [],
+   "frame": "erp",
+   "legible": {
+    "effective_px": 27.4,
+    "from": "shoot_erp.js finding_open"
+   }
+  },
+  "finding_record": {
+   "file": "scenes/finding_record.png",
+   "rects": {
+    "record_total": [
+     {
+      "x": 103,
+      "y": 543,
+      "w": 1714,
+      "h": 73
+     }
+    ]
+   },
+   "turn": [],
+   "frame": "erp",
+   "legible": {
+    "effective_px": 27.4,
+    "from": "shoot_erp.js finding_record"
+   }
+  },
+  "honest": {
+   "file": "scenes/honest.png",
+   "rects": {
+    "inconclusive_rows": [
+     {
+      "x": 233,
+      "y": 314,
+      "w": 1454,
+      "h": 55
+     },
+     {
+      "x": 233,
+      "y": 369,
+      "w": 1454,
+      "h": 55
+     }
+    ],
+    "inconclusive_note": [
+     {
+      "x": 865,
+      "y": 321,
+      "w": 379,
+      "h": 39
+     },
+     {
+      "x": 925,
+      "y": 376,
+      "w": 379,
+      "h": 39
+     }
+    ]
+   },
+   "turn": [],
+   "frame": "erp",
+   "legible": {
+    "effective_px": 27.4,
+    "from": "shoot_erp.js honest"
+   }
+  },
+  "fix_row": {
+   "file": "scenes/fix_row.png",
+   "rects": {
+    "repair_row": [
+     {
+      "x": 233,
+      "y": 533,
+      "w": 1454,
+      "h": 94
+     }
+    ],
+    "repair_row_tail": [
+     {
+      "x": 251,
+      "y": 540,
+      "w": 1380,
+      "h": 78
+     }
+    ]
+   },
+   "turn": [],
+   "frame": "erp",
+   "legible": {
+    "effective_px": 25.1,
+    "from": "shoot_erp.js fix_row"
+   }
+  },
+  "event_before": {
+   "file": "scenes/event_before.png",
+   "rects": {
+    "summary_before": [
+     {
+      "x": 964,
+      "y": 559,
+      "w": 138,
+      "h": 41
+     }
+    ]
+   },
+   "turn": [],
+   "frame": "erp",
+   "legible": {
+    "effective_px": 25.1,
+    "from": "shoot_erp.js event_before"
+   }
+  },
+  "event_planted": {
+   "file": "scenes/event_planted.png",
+   "rects": {
+    "summary_planted": [
+     {
+      "x": 964,
+      "y": 495,
+      "w": 138,
+      "h": 41
+     }
+    ],
+    "planted_row": [
+     {
+      "x": 233,
+      "y": 611,
+      "w": 1454,
+      "h": 55
+     }
+    ]
+   },
+   "turn": [],
+   "frame": "erp",
+   "legible": {
+    "effective_px": 25.1,
+    "from": "shoot_erp.js event_planted"
+   }
+  },
+  "source_end": {
+   "file": "scenes/source_end.png",
+   "rects": {
+    "editor_method": [
+     {
+      "x": 473,
+      "y": 609,
+      "w": 267,
+      "h": 41
+     }
+    ],
+    "term_rule_line": [
+     {
+      "x": 34,
+      "y": 158,
+      "w": 1852,
+      "h": 36
+     }
+    ]
+   },
+   "turn": [],
+   "frame": "term",
+   "legible": {
+    "effective_px": 29.6,
+    "from": "vsc font 16 x zoom 1.2^1.8 x 1.333"
+   }
+  },
+  "owner_end": {
+   "file": "scenes/owner_end.png",
+   "rects": {
+    "editor_erp_line": [
+     {
+      "x": 312,
+      "y": 610,
+      "w": 428,
+      "h": 40
+     }
+    ],
+    "term_code_lines": [
+     {
+      "x": 34,
+      "y": 14,
+      "w": 1852,
+      "h": 216
+     }
+    ]
+   },
+   "turn": [],
+   "frame": "term",
+   "legible": {
+    "effective_px": 29.6,
+    "from": "vsc font 16 x zoom 1.2^1.8 x 1.333"
+   }
+  },
+  "tamper_end": {
+   "file": "scenes/tamper_end.png",
+   "rects": {
+    "term_broken_line": [
+     {
+      "x": 34,
+      "y": 194,
+      "w": 1852,
+      "h": 36
+     }
+    ],
+    "term_edited_digit": [
+     {
+      "x": 79,
+      "y": 479,
+      "w": 105,
+      "h": 29
+     }
+    ],
+    "term_kernel_line": [
+     {
+      "x": 34,
+      "y": 584,
+      "w": 1852,
+      "h": 36
+     }
+    ]
+   },
+   "turn": [],
+   "frame": "term",
+   "legible": {
+    "effective_px": 25,
+    "from": "terminal font 25 px, 1:1"
+   }
+  },
+  "card_cover": {
+   "file": "../cards/cover.png",
+   "rects": {},
+   "turn": [],
+   "frame": "card"
+  },
+  "card_idea": {
+   "file": "../cards/idea.png",
+   "rects": {
+    "card_idea_boxes": [
+     {
+      "x": 120,
+      "y": 330,
+      "w": 520,
+      "h": 250
+     },
+     {
+      "x": 700,
+      "y": 330,
+      "w": 520,
+      "h": 250
+     },
+     {
+      "x": 1280,
+      "y": 330,
+      "w": 520,
+      "h": 250
+     }
+    ],
+    "card_idea_footnote": [
+     {
+      "x": 0,
+      "y": 700,
+      "w": 1920,
+      "h": 51
+     }
+    ]
+   },
+   "turn": [
+    "card_idea_boxes"
+   ],
+   "frame": "card"
+  },
+  "card_proof": {
+   "file": "../cards/proof.png",
+   "rects": {
+    "card_proof_fig1": [
+     {
+      "x": 120,
+      "y": 300,
+      "w": 760,
+      "h": 304
+     }
+    ],
+    "card_proof_fig2": [
+     {
+      "x": 1040,
+      "y": 300,
+      "w": 760,
+      "h": 494
+     }
+    ]
+   },
+   "turn": [],
+   "frame": "card"
+  },
+  "card_five": {
+   "file": "../cards/five.png",
+   "rects": {
+    "card_five_lines": [
+     {
+      "x": 260,
+      "y": 260,
+      "w": 1400,
+      "h": 88
+     },
+     {
+      "x": 260,
+      "y": 358,
+      "w": 1400,
+      "h": 88
+     },
+     {
+      "x": 260,
+      "y": 456,
+      "w": 1400,
+      "h": 88
+     },
+     {
+      "x": 260,
+      "y": 554,
+      "w": 1400,
+      "h": 88
+     },
+     {
+      "x": 260,
+      "y": 652,
+      "w": 1400,
+      "h": 88
+     }
+    ]
+   },
+   "turn": [
+    "card_five_lines"
+   ],
+   "frame": "card"
+  },
+  "card_roadmap": {
+   "file": "../cards/roadmap.png",
+   "rects": {
+    "card_roadmap_lines": [
+     {
+      "x": 300,
+      "y": 356,
+      "w": 1320,
+      "h": 100
+     },
+     {
+      "x": 300,
+      "y": 472,
+      "w": 1320,
+      "h": 100
+     },
+     {
+      "x": 300,
+      "y": 588,
+      "w": 1320,
+      "h": 100
+     },
+     {
+      "x": 0,
+      "y": 230,
+      "w": 1920,
+      "h": 51
+     }
+    ]
+   },
+   "turn": [
+    "card_roadmap_lines"
+   ],
+   "frame": "card"
+  },
+  "card_invite": {
+   "file": "../cards/invite.png",
+   "rects": {
+    "card_invite_lines": [
+     {
+      "x": 653,
+      "y": 362,
+      "w": 615,
+      "h": 108
+     },
+     {
+      "x": 462,
+      "y": 514,
+      "w": 997,
+      "h": 108
+     }
+    ]
+   },
+   "turn": [
+    "card_invite_lines"
+   ],
+   "frame": "card"
+  },
+  "card_close": {
+   "file": "../cards/close.png",
+   "rects": {},
+   "turn": [],
+   "frame": "card"
+  }
+ },
+ "beats": {
+  "source": [
+   {
+    "type": "typing",
+    "ref": "src1_0",
+    "frames": 14,
+    "file": "scenes/x_0013.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_1",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0014.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_2",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0015.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_3",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0016.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_4",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0017.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_5",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0018.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_6",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0019.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_7",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0020.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_8",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0021.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_9",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0022.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_10",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0023.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_11",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0024.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_12",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0025.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_13",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0026.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_14",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0027.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_15",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0028.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_16",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0029.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_17",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0030.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_18",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0031.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_19",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0032.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_20",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0033.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_21",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0034.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_22",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0035.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_23",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0036.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_24",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0037.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_25",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0038.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_26",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0039.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_27",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0040.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_28",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0041.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_29",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0042.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_30",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0043.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_31",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0044.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_32",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0045.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_33",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0046.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_34",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0047.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_35",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0048.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_36",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0049.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_37",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0050.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_38",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0051.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_39",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0052.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_40",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0053.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_41",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0054.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_42",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0055.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_43",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0056.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_44",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0057.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_45",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0058.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_46",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0059.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_47",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0060.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_48",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0061.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_49",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0062.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_50",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0063.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_51",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0064.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_52",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0065.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_53",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0066.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_54",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0067.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_55",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0068.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_56",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0069.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_57",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0070.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_58",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0071.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_59",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0072.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_60",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0073.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_61",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0074.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_62",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0075.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_63",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0076.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_64",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0077.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_65",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0078.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_66",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0079.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_67",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0080.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_68",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0081.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_69",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0082.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_70",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0083.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_71",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0084.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_72",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0085.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_73",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0086.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_74",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0087.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_75",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0088.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_76",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0089.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_77",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0090.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_78",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0091.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_79",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0092.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_80",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0093.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_81",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0094.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_82",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0095.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_83",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0096.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_84",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0097.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_85",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0098.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_86",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0099.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_87",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0100.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_88",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0101.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_89",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0102.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_90",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0103.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_91",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0104.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_92",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0105.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_93",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0106.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_94",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0107.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_95",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0108.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_96",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0109.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_97",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0110.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_98",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0111.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_99",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0112.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_100",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0113.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_101",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0114.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_102",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0115.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_103",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0116.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_104",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0117.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_105",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0118.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_106",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0119.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_107",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0120.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_108",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0121.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_109",
+    "frames": 8,
+    "key": "r",
+    "file": "scenes/x_0122.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src1_out",
+    "frames": 48,
+    "file": "scenes/x_0123.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_0",
+    "frames": 14,
+    "file": "scenes/x_0124.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_1",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0125.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_2",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0126.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_3",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0127.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_4",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0128.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_5",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0129.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_6",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0130.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_7",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0131.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_8",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0132.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_9",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0133.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_10",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0134.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_11",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0135.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_12",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0136.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_13",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0137.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_14",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0138.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_15",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0139.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_16",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0140.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_17",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0141.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_18",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0142.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_19",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0143.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_20",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0144.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_21",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0145.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_22",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0146.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_23",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0147.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_24",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0148.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_25",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0149.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_26",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0150.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_27",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0151.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_28",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0152.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_29",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0153.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_30",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0154.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_31",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0155.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_32",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0156.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_33",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0157.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_34",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0158.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_35",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0159.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_36",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0160.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_37",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0161.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_38",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0162.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_39",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0163.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_40",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0164.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_41",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0165.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_42",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0166.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_43",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0167.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_44",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0168.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_45",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0169.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_46",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0170.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_47",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0171.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_48",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0172.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_49",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0173.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_50",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0174.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_51",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0175.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_52",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0176.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_53",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0177.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_54",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0178.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_55",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0179.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_56",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0180.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_57",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0181.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_58",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0182.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_59",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0183.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_60",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0184.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_61",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0185.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_62",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0186.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_63",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0187.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_64",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0188.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_65",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0189.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_66",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0190.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_67",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0191.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_68",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0192.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_69",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0193.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_70",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0194.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_71",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0195.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_72",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0196.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_73",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0197.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_74",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0198.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_75",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0199.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_76",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0200.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_77",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0201.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_78",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0202.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_79",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0203.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_80",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0204.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_81",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0205.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_82",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0206.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_83",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0207.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_84",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0208.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_85",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0209.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_86",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0210.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_87",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0211.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_88",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0212.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_89",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0213.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_90",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0214.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_91",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0215.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_92",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0216.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_93",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0217.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_94",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0218.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_95",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0219.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_96",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0220.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_97",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0221.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_98",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0222.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_99",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0223.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_100",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0224.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_101",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0225.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_102",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0226.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_103",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0227.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_104",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0228.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_105",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0229.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_106",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0230.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_107",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0231.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_108",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0232.png"
+   },
+   {
+    "type": "typing",
+    "ref": "src2_109",
+    "frames": 8,
+    "key": "r",
+    "file": "scenes/x_0233.png"
+   },
+   {
+    "type": "scene",
+    "scene": "source_end"
+   }
+  ],
+  "owner": [
+   {
+    "type": "typing",
+    "ref": "own_0",
+    "frames": 14,
+    "file": "scenes/x_0235.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_1",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0236.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_2",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0237.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_3",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0238.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_4",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0239.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_5",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0240.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_6",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0241.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_7",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0242.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_8",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0243.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_9",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0244.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_10",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0245.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_11",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0246.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_12",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0247.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_13",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0248.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_14",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0249.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_15",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0250.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_16",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0251.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_17",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0252.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_18",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0253.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_19",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0254.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_20",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0255.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_21",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0256.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_22",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0257.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_23",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0258.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_24",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0259.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_25",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0260.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_26",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0261.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_27",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0262.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_28",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0263.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_29",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0264.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_30",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0265.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_31",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0266.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_32",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0267.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_33",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0268.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_34",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0269.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_35",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0270.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_36",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0271.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_37",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0272.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_38",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0273.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_39",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0274.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_40",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0275.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_41",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0276.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_42",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0277.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_43",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0278.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_44",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0279.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_45",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0280.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_46",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0281.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_47",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0282.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_48",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0283.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_49",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0284.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_50",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0285.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_51",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0286.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_52",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0287.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_53",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0288.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_54",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0289.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_55",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0290.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_56",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0291.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_57",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0292.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_58",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0293.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_59",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0294.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_60",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0295.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_61",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0296.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_62",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0297.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_63",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0298.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_64",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0299.png"
+   },
+   {
+    "type": "typing",
+    "ref": "own_65",
+    "frames": 8,
+    "key": "r",
+    "file": "scenes/x_0300.png"
+   },
+   {
+    "type": "scene",
+    "scene": "owner_end"
+   }
+  ],
+  "tamper": [
+   {
+    "type": "typing",
+    "ref": "tam1_0",
+    "frames": 14,
+    "file": "scenes/x_0302.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_1",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0303.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_2",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0304.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_3",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0305.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_4",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0306.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_5",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0307.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_6",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0308.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_7",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0309.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_8",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0310.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_9",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0311.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_10",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0312.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_11",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0313.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_12",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0314.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_13",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0315.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_14",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0316.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_15",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0317.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_16",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0318.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_17",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0319.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_18",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0320.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_19",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0321.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_20",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0322.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_21",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0323.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_22",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0324.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_23",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0325.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_24",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0326.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_25",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0327.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_26",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0328.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_27",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0329.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_28",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0330.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_29",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0331.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_30",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0332.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_31",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0333.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_32",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0334.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_33",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0335.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_34",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0336.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_35",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0337.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_36",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0338.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_37",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0339.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_38",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0340.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_39",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0341.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_40",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0342.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_41",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0343.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_42",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0344.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_43",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0345.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_44",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0346.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_45",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0347.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_46",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0348.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_47",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0349.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_48",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0350.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_49",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0351.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_50",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0352.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_51",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0353.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_52",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0354.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_53",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0355.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_54",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0356.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_55",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0357.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_56",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0358.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_57",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0359.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_58",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0360.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_59",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0361.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_60",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0362.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_61",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0363.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_62",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0364.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_63",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0365.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_64",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0366.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_65",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0367.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_66",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0368.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_67",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0369.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_68",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0370.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_69",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0371.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_70",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0372.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_71",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0373.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_72",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0374.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_73",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0375.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_74",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0376.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_75",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0377.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_76",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0378.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_77",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0379.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_78",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0380.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_79",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0381.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_80",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0382.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_81",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0383.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_82",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0384.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_83",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0385.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_84",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0386.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_85",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0387.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_86",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0388.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_87",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0389.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_88",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0390.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_89",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0391.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_90",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0392.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_91",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0393.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_92",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0394.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_93",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0395.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_94",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0396.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_95",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0397.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_96",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0398.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_97",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0399.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_98",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0400.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_99",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0401.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_100",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0402.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_101",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0403.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_102",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0404.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_103",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0405.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_104",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0406.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_105",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0407.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_106",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0408.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_107",
+    "frames": 8,
+    "key": "r",
+    "file": "scenes/x_0409.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam1_out",
+    "frames": 48,
+    "file": "scenes/x_0410.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_0",
+    "frames": 14,
+    "file": "scenes/x_0411.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_1",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0412.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_2",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0413.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_3",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0414.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_4",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0415.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_5",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0416.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_6",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0417.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_7",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0418.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_8",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0419.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_9",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0420.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_10",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0421.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_11",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0422.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_12",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0423.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_13",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0424.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_14",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0425.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_15",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0426.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_16",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0427.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_17",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0428.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_18",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0429.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_19",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0430.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_20",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0431.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_21",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0432.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_22",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0433.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_23",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0434.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_24",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0435.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_25",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0436.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_26",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0437.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_27",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0438.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_28",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0439.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_29",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0440.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_30",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0441.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_31",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0442.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_32",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0443.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_33",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0444.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_34",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0445.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_35",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0446.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_36",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0447.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_37",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0448.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_38",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0449.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_39",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0450.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_40",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0451.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_41",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0452.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_42",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0453.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_43",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0454.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_44",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0455.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_45",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0456.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_46",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0457.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_47",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0458.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_48",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0459.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_49",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0460.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_50",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0461.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_51",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0462.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_52",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0463.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_53",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0464.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_54",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0465.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_55",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0466.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_56",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0467.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_57",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0468.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_58",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0469.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_59",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0470.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_60",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0471.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_61",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0472.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_62",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0473.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_63",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0474.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_64",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0475.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_65",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0476.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_66",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0477.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_67",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0478.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_68",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0479.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_69",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0480.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_70",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0481.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_71",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0482.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_72",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0483.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_73",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0484.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_74",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0485.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_75",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0486.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_76",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0487.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_77",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0488.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_78",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0489.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_79",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0490.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_80",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0491.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_81",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0492.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_82",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0493.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_83",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0494.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_84",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0495.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_85",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0496.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_86",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0497.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_87",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0498.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_88",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0499.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_89",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0500.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_90",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0501.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_91",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0502.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_92",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0503.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_93",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0504.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_94",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0505.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_95",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0506.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_96",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0507.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_97",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0508.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_98",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0509.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_99",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0510.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_100",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0511.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_101",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0512.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_102",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0513.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_103",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0514.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_104",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0515.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_105",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0516.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_106",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0517.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_107",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0518.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_108",
+    "frames": 1,
+    "key": "k",
+    "file": "scenes/x_0519.png"
+   },
+   {
+    "type": "typing",
+    "ref": "tam2_109",
+    "frames": 8,
+    "key": "r",
+    "file": "scenes/x_0520.png"
+   },
+   {
+    "type": "scene",
+    "scene": "tamper_end"
+   }
+  ],
+  "cover": [
+   {
+    "type": "scene",
+    "scene": "card_cover"
+   }
+  ],
+  "idea": [
+   {
+    "type": "scene",
+    "scene": "card_idea"
+   }
+  ],
+  "proof": [
+   {
+    "type": "scene",
+    "scene": "card_proof"
+   }
+  ],
+  "five": [
+   {
+    "type": "scene",
+    "scene": "card_five"
+   }
+  ],
+  "roadmap": [
+   {
+    "type": "scene",
+    "scene": "card_roadmap"
+   }
+  ],
+  "invite": [
+   {
+    "type": "scene",
+    "scene": "card_invite"
+   }
+  ],
+  "close": [
+   {
+    "type": "scene",
+    "scene": "card_close"
+   }
+  ],
+  "before": [
+   {
+    "type": "scene",
+    "scene": "before"
+   }
+  ],
+  "after": [
+   {
+    "type": "scene",
+    "scene": "after_start"
+   },
+   {
+    "type": "scene",
+    "scene": "after_leaf"
+   },
+   {
+    "type": "scene",
+    "scene": "after_role"
+   }
+  ],
+  "run": [
+   {
+    "type": "scene",
+    "scene": "run_dialog"
+   },
+   {
+    "type": "scene",
+    "scene": "run_result"
+   }
+  ],
+  "finding": [
+   {
+    "type": "scene",
+    "scene": "finding_row"
+   },
+   {
+    "type": "scene",
+    "scene": "finding_open"
+   },
+   {
+    "type": "scene",
+    "scene": "finding_record"
+   }
+  ],
+  "honest": [
+   {
+    "type": "scene",
+    "scene": "honest"
+   }
+  ],
+  "fix": [
+   {
+    "type": "scene",
+    "scene": "fix_row"
+   }
+  ],
+  "event": [
+   {
+    "type": "scene",
+    "scene": "event_before"
+   },
+   {
+    "type": "scene",
+    "scene": "event_planted"
+   }
+  ]
+ },
+ "marks": {
+  "before": [
+   {
+    "claim": "installed, but switched off",
+    "parts": [
+     {
+      "scene": "before",
+      "key": "plugins_row_chip"
+     }
+    ],
+    "turn": false
+   }
+  ],
+  "after": [
+   {
+    "claim": "in the same folder as Sequence Check",
+    "parts": [
+     {
+      "scene": "after_leaf",
+      "key": "leaf_doctor"
+     },
+     {
+      "scene": "after_leaf",
+      "key": "leaf_seqcheck"
+     }
+    ],
+    "turn": true
+   },
+   {
+    "claim": "the reference company",
+    "parts": [
+     {
+      "scene": "after_role",
+      "key": "login_gardenworld"
+     }
+    ],
+    "turn": false
+   }
+  ],
+  "idea": [
+   {
+    "claim": "reads your books against the rules",
+    "parts": [
+     {
+      "scene": "card_idea",
+      "key": "card_idea_boxes"
+     }
+    ],
+    "turn": true
+   },
+   {
+    "claim": "It only reads. Nothing is changed.",
+    "parts": [
+     {
+      "scene": "card_idea",
+      "key": "card_idea_footnote"
+     }
+    ],
+    "turn": false
+   }
+  ],
+  "run": [
+   {
+    "claim": "about two seconds",
+    "parts": [
+     {
+      "scene": "run_result",
+      "key": "inset"
+     }
+    ],
+    "turn": false
+   },
+   {
+    "claim": "thirteen rules",
+    "parts": [
+     {
+      "scene": "run_result",
+      "key": "result_summary_ran"
+     }
+    ],
+    "turn": false
+   },
+   {
+    "claim": "fifty-six things",
+    "parts": [
+     {
+      "scene": "run_result",
+      "key": "result_summary_findings"
+     }
+    ],
+    "turn": false
+   }
+  ],
+  "finding": [
+   {
+    "claim": "a total that is empty, while its lines add up to four one point eight eight",
+    "parts": [
+     {
+      "scene": "finding_row",
+      "key": "finding_row"
+     }
+    ],
+    "turn": false
+   },
+   {
+    "claim": "the order opens",
+    "parts": [
+     {
+      "scene": "finding_open",
+      "key": "record_open"
+     }
+    ],
+    "turn": false
+   },
+   {
+    "claim": "No hunting for the number",
+    "parts": [
+     {
+      "scene": "finding_record",
+      "key": "record_total"
+     }
+    ],
+    "turn": false
+   }
+  ],
+  "honest": [
+   {
+    "claim": "two had nothing to look at",
+    "parts": [
+     {
+      "scene": "honest",
+      "key": "inconclusive_rows"
+     }
+    ],
+    "turn": false
+   },
+   {
+    "claim": "It does not call that clean",
+    "parts": [
+     {
+      "scene": "honest",
+      "key": "inconclusive_note"
+     }
+    ],
+    "turn": false
+   }
+  ],
+  "source": [
+   {
+    "claim": "the file, the method, the line",
+    "parts": [
+     {
+      "scene": "source_end",
+      "key": "term_rule_line"
+     }
+    ],
+    "turn": false
+   },
+   {
+    "claim": "you are on that method",
+    "parts": [
+     {
+      "scene": "source_end",
+      "key": "editor_method"
+     }
+    ],
+    "turn": false
+   }
+  ],
+  "owner": [
+   {
+    "claim": "the code here that owns the table",
+    "parts": [
+     {
+      "scene": "owner_end",
+      "key": "term_code_lines"
+     },
+     {
+      "scene": "owner_end",
+      "key": "editor_erp_line"
+     }
+    ],
+    "turn": true
+   }
+  ],
+  "proof": [
+   {
+    "claim": "eight of eight links land",
+    "parts": [
+     {
+      "scene": "card_proof",
+      "key": "card_proof_fig1"
+     }
+    ],
+    "turn": false
+   },
+   {
+    "claim": "sixteen of sixteen code lists",
+    "parts": [
+     {
+      "scene": "card_proof",
+      "key": "card_proof_fig2"
+     }
+    ],
+    "turn": false
+   }
+  ],
+  "fix": [
+   {
+    "claim": "It names the ERP's own repair",
+    "parts": [
+     {
+      "scene": "fix_row",
+      "key": "repair_row"
+     }
+    ],
+    "turn": false
+   },
+   {
+    "claim": "It never changes anything",
+    "parts": [
+     {
+      "scene": "fix_row",
+      "key": "repair_row_tail"
+     }
+    ],
+    "turn": false
+   }
+  ],
+  "event": [
+   {
+    "claim": "One more finding",
+    "parts": [
+     {
+      "scene": "event_before",
+      "key": "summary_before"
+     },
+     {
+      "scene": "event_planted",
+      "key": "summary_planted"
+     }
+    ],
+    "turn": true
+   },
+   {
+    "claim": "only that one",
+    "parts": [
+     {
+      "scene": "event_planted",
+      "key": "planted_row"
+     }
+    ],
+    "turn": false
+   }
+  ],
+  "tamper": [
+   {
+    "claim": "a number changed",
+    "parts": [
+     {
+      "scene": "tamper_end",
+      "key": "term_edited_digit"
+     }
+    ],
+    "turn": false
+   },
+   {
+    "claim": "stops at line four",
+    "parts": [
+     {
+      "scene": "tamper_end",
+      "key": "term_broken_line"
+     }
+    ],
+    "turn": false
+   },
+   {
+    "claim": "the ERP's own checker agrees",
+    "parts": [
+     {
+      "scene": "tamper_end",
+      "key": "term_kernel_line"
+     }
+    ],
+    "turn": false
+   }
+  ],
+  "five": [
+   {
+    "claim": "what is wrong ... whether the log was touched",
+    "parts": [
+     {
+      "scene": "card_five",
+      "key": "card_five_lines"
+     }
+    ],
+    "turn": true
+   }
+  ],
+  "roadmap": [
+   {
+    "claim": "going back ... a history window ... a label ... not built yet",
+    "parts": [
+     {
+      "scene": "card_roadmap",
+      "key": "card_roadmap_lines"
+     }
+    ],
+    "turn": true
+   }
+  ],
+  "invite": [
+   {
+    "claim": "Still on trial. Testers are welcome.",
+    "parts": [
+     {
+      "scene": "card_invite",
+      "key": "card_invite_lines"
+     }
+    ],
+    "turn": true
+   }
+  ]
+ },
+ "inset": {
+  "text": "measured: 2.2 s (§DOCTOR-RUN)",
+  "ms": 2152
+ },
+ "commands": {
+  "verb": "node devtools/code-facts/code-facts.js doctor erp/ad_seed.db --check DOC-TOTALS --as-of 2026-12-03 --limit 1",
+  "goto1": "code --goto ~/idempiere-dev-setup/idempiere/org.adempiere.base/src/org/compiere/model/MInvoiceLine.java:1053",
+  "goto2": "code --goto ~/.cache/film_sql_doctor/ootb/erp/ad_modelval.js:272",
+  "story_good": "node devtools/code-facts/code-facts.js story /tmp/wt-doctor/scripts/film_sql_doctor/out/journal/good.jsonl",
+  "story_edited": "node devtools/code-facts/code-facts.js story /tmp/wt-doctor/scripts/film_sql_doctor/out/journal/edited.jsonl"
+ }
+}

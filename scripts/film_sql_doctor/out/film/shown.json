@@ -1,0 +1,875 @@
+[
+ {
+  "beat": "before",
+  "claim": "installed, but switched off",
+  "scene": "before",
+  "key": "plugins_row_chip",
+  "turn": false,
+  "rects": [
+   {
+    "x": 1112,
+    "y": 559,
+    "w": 174,
+    "h": 46
+   }
+  ],
+  "on_f": 222,
+  "off_f": 271,
+  "on_s": 9.25,
+  "off_s": 11.292,
+  "word_on_s": 9.57,
+  "word_off_s": 10.99
+ },
+ {
+  "beat": "after",
+  "claim": "in the same folder as Sequence Check",
+  "scene": "after_leaf",
+  "key": "leaf_doctor",
+  "turn": true,
+  "rects": [
+   {
+    "x": 0,
+    "y": 728,
+    "w": 663,
+    "h": 59
+   }
+  ],
+  "on_f": 370,
+  "off_f": 407,
+  "on_s": 15.417,
+  "off_s": 16.958,
+  "word_on_s": 15.72,
+  "word_off_s": 18.18
+ },
+ {
+  "beat": "after",
+  "claim": "in the same folder as Sequence Check",
+  "scene": "after_leaf",
+  "key": "leaf_seqcheck",
+  "turn": true,
+  "rects": [
+   {
+    "x": 0,
+    "y": 371,
+    "w": 663,
+    "h": 59
+   }
+  ],
+  "on_f": 407,
+  "off_f": 444,
+  "on_s": 16.958,
+  "off_s": 18.5,
+  "word_on_s": 15.72,
+  "word_off_s": 18.18
+ },
+ {
+  "beat": "after",
+  "claim": "the reference company",
+  "scene": "after_role",
+  "key": "login_gardenworld",
+  "turn": false,
+  "rects": [
+   {
+    "x": 970,
+    "y": 283,
+    "w": 521,
+    "h": 39
+   }
+  ],
+  "on_f": 536,
+  "off_f": 569,
+  "on_s": 22.333,
+  "off_s": 23.708,
+  "word_on_s": 22.64,
+  "word_off_s": 23.42
+ },
+ {
+  "beat": "idea",
+  "claim": "reads your books against the rules",
+  "scene": "card_idea",
+  "key": "card_idea_boxes#0",
+  "turn": true,
+  "rects": [
+   {
+    "x": 120,
+    "y": 330,
+    "w": 520,
+    "h": 250
+   }
+  ],
+  "on_f": 628,
+  "off_f": 647,
+  "on_s": 26.167,
+  "off_s": 26.958,
+  "word_on_s": 26.46,
+  "word_off_s": 27.98
+ },
+ {
+  "beat": "idea",
+  "claim": "reads your books against the rules",
+  "scene": "card_idea",
+  "key": "card_idea_boxes#1",
+  "turn": true,
+  "rects": [
+   {
+    "x": 700,
+    "y": 330,
+    "w": 520,
+    "h": 250
+   }
+  ],
+  "on_f": 647,
+  "off_f": 659,
+  "on_s": 26.958,
+  "off_s": 27.458,
+  "word_on_s": 26.46,
+  "word_off_s": 27.98
+ },
+ {
+  "beat": "idea",
+  "claim": "reads your books against the rules",
+  "scene": "card_idea",
+  "key": "card_idea_boxes#2",
+  "turn": true,
+  "rects": [
+   {
+    "x": 1280,
+    "y": 330,
+    "w": 520,
+    "h": 250
+   }
+  ],
+  "on_f": 659,
+  "off_f": 679,
+  "on_s": 27.458,
+  "off_s": 28.292,
+  "word_on_s": 26.46,
+  "word_off_s": 27.98
+ },
+ {
+  "beat": "idea",
+  "claim": "It only reads. Nothing is changed.",
+  "scene": "card_idea",
+  "key": "card_idea_footnote",
+  "turn": false,
+  "rects": [
+   {
+    "x": 0,
+    "y": 700,
+    "w": 1920,
+    "h": 51
+   }
+  ],
+  "on_f": 756,
+  "off_f": 823,
+  "on_s": 31.5,
+  "off_s": 34.292,
+  "word_on_s": 31.78,
+  "word_off_s": 33.98
+ },
+ {
+  "beat": "run",
+  "claim": "about two seconds",
+  "scene": "run_result",
+  "key": "inset",
+  "turn": false,
+  "rects": [
+   {
+    "x": 1336,
+    "y": 834,
+    "w": 560,
+    "h": 60
+   }
+  ],
+  "on_f": 922,
+  "off_f": 957,
+  "on_s": 38.417,
+  "off_s": 39.875,
+  "word_on_s": 38.72,
+  "word_off_s": 39.58
+ },
+ {
+  "beat": "run",
+  "claim": "thirteen rules",
+  "scene": "run_result",
+  "key": "result_summary_ran",
+  "turn": false,
+  "rects": [
+   {
+    "x": 404,
+    "y": 559,
+    "w": 34,
+    "h": 41
+   }
+  ],
+  "on_f": 948,
+  "off_f": 985,
+  "on_s": 39.5,
+  "off_s": 41.042,
+  "word_on_s": 39.82,
+  "word_off_s": 40.74
+ },
+ {
+  "beat": "run",
+  "claim": "fifty-six things",
+  "scene": "run_result",
+  "key": "result_summary_findings",
+  "turn": false,
+  "rects": [
+   {
+    "x": 981,
+    "y": 559,
+    "w": 155,
+    "h": 41
+   }
+  ],
+  "on_f": 995,
+  "off_f": 1032,
+  "on_s": 41.458,
+  "off_s": 43,
+  "word_on_s": 41.74,
+  "word_off_s": 42.7
+ },
+ {
+  "beat": "finding",
+  "claim": "a total that is empty, while its lines add up to four one point eight eight",
+  "scene": "finding_row",
+  "key": "finding_row",
+  "turn": false,
+  "rects": [
+   {
+    "x": 233,
+    "y": 552,
+    "w": 1454,
+    "h": 55
+   }
+  ],
+  "on_f": 1104,
+  "off_f": 1218,
+  "on_s": 46,
+  "off_s": 50.75,
+  "word_on_s": 46.3,
+  "word_off_s": 50.46
+ },
+ {
+  "beat": "finding",
+  "claim": "the order opens",
+  "scene": "finding_open",
+  "key": "record_open",
+  "turn": false,
+  "rects": [
+   {
+    "x": 103,
+    "y": 543,
+    "w": 1714,
+    "h": 73
+   }
+  ],
+  "on_f": 1234,
+  "off_f": 1266,
+  "on_s": 51.417,
+  "off_s": 52.75,
+  "word_on_s": 51.7,
+  "word_off_s": 52.44
+ },
+ {
+  "beat": "finding",
+  "claim": "No hunting for the number",
+  "scene": "finding_record",
+  "key": "record_total",
+  "turn": false,
+  "rects": [
+   {
+    "x": 103,
+    "y": 543,
+    "w": 1714,
+    "h": 73
+   }
+  ],
+  "on_f": 1266,
+  "off_f": 1305,
+  "on_s": 52.75,
+  "off_s": 54.375,
+  "word_on_s": 53.04,
+  "word_off_s": 54.06
+ },
+ {
+  "beat": "honest",
+  "claim": "two had nothing to look at",
+  "scene": "honest",
+  "key": "inconclusive_rows",
+  "turn": false,
+  "rects": [
+   {
+    "x": 233,
+    "y": 314,
+    "w": 1454,
+    "h": 55
+   },
+   {
+    "x": 233,
+    "y": 369,
+    "w": 1454,
+    "h": 55
+   }
+  ],
+  "on_f": 1378,
+  "off_f": 1420,
+  "on_s": 57.417,
+  "off_s": 59.167,
+  "word_on_s": 57.72,
+  "word_off_s": 58.86
+ },
+ {
+  "beat": "honest",
+  "claim": "It does not call that clean",
+  "scene": "honest",
+  "key": "inconclusive_note",
+  "turn": false,
+  "rects": [
+   {
+    "x": 865,
+    "y": 321,
+    "w": 379,
+    "h": 39
+   },
+   {
+    "x": 925,
+    "y": 376,
+    "w": 379,
+    "h": 39
+   }
+  ],
+  "on_f": 1436,
+  "off_f": 1480,
+  "on_s": 59.833,
+  "off_s": 61.667,
+  "word_on_s": 60.12,
+  "word_off_s": 61.36
+ },
+ {
+  "beat": "source",
+  "claim": "the file, the method, the line",
+  "scene": "source_end",
+  "key": "term_rule_line",
+  "turn": false,
+  "rects": [
+   {
+    "x": 34,
+    "y": 158,
+    "w": 1852,
+    "h": 36
+   }
+  ],
+  "on_f": 1953,
+  "off_f": 2010,
+  "on_s": 81.375,
+  "off_s": 83.75,
+  "word_on_s": 81.68,
+  "word_off_s": 83.46
+ },
+ {
+  "beat": "source",
+  "claim": "you are on that method",
+  "scene": "source_end",
+  "key": "editor_method",
+  "turn": false,
+  "rects": [
+   {
+    "x": 473,
+    "y": 609,
+    "w": 267,
+    "h": 41
+   }
+  ],
+  "on_f": 2032,
+  "off_f": 2071,
+  "on_s": 84.667,
+  "off_s": 86.292,
+  "word_on_s": 84.98,
+  "word_off_s": 86
+ },
+ {
+  "beat": "owner",
+  "claim": "the code here that owns the table",
+  "scene": "owner_end",
+  "key": "term_code_lines",
+  "turn": true,
+  "rects": [
+   {
+    "x": 34,
+    "y": 14,
+    "w": 1852,
+    "h": 216
+   }
+  ],
+  "on_f": 2228,
+  "off_f": 2256,
+  "on_s": 92.833,
+  "off_s": 94,
+  "word_on_s": 93.12,
+  "word_off_s": 94.92
+ },
+ {
+  "beat": "owner",
+  "claim": "the code here that owns the table",
+  "scene": "owner_end",
+  "key": "editor_erp_line",
+  "turn": true,
+  "rects": [
+   {
+    "x": 312,
+    "y": 610,
+    "w": 428,
+    "h": 40
+   }
+  ],
+  "on_f": 2256,
+  "off_f": 2285,
+  "on_s": 94,
+  "off_s": 95.208,
+  "word_on_s": 93.12,
+  "word_off_s": 94.92
+ },
+ {
+  "beat": "proof",
+  "claim": "eight of eight links land",
+  "scene": "card_proof",
+  "key": "card_proof_fig1",
+  "turn": false,
+  "rects": [
+   {
+    "x": 120,
+    "y": 300,
+    "w": 760,
+    "h": 304
+   }
+  ],
+  "on_f": 2436,
+  "off_f": 2476,
+  "on_s": 101.5,
+  "off_s": 103.167,
+  "word_on_s": 101.8,
+  "word_off_s": 102.88
+ },
+ {
+  "beat": "proof",
+  "claim": "sixteen of sixteen code lists",
+  "scene": "card_proof",
+  "key": "card_proof_fig2",
+  "turn": false,
+  "rects": [
+   {
+    "x": 1040,
+    "y": 300,
+    "w": 760,
+    "h": 494
+   }
+  ],
+  "on_f": 2497,
+  "off_f": 2545,
+  "on_s": 104.042,
+  "off_s": 106.042,
+  "word_on_s": 104.34,
+  "word_off_s": 105.76
+ },
+ {
+  "beat": "fix",
+  "claim": "It names the ERP's own repair",
+  "scene": "fix_row",
+  "key": "repair_row",
+  "turn": false,
+  "rects": [
+   {
+    "x": 233,
+    "y": 533,
+    "w": 1454,
+    "h": 94
+   }
+  ],
+  "on_f": 2675,
+  "off_f": 2736,
+  "on_s": 111.458,
+  "off_s": 114,
+  "word_on_s": 111.74,
+  "word_off_s": 113.72
+ },
+ {
+  "beat": "fix",
+  "claim": "It never changes anything",
+  "scene": "fix_row",
+  "key": "repair_row_tail",
+  "turn": false,
+  "rects": [
+   {
+    "x": 251,
+    "y": 540,
+    "w": 1380,
+    "h": 78
+   }
+  ],
+  "on_f": 2633,
+  "off_f": 2676,
+  "on_s": 109.708,
+  "off_s": 111.5,
+  "word_on_s": 110,
+  "word_off_s": 111.22
+ },
+ {
+  "beat": "event",
+  "claim": "One more finding",
+  "scene": "event_before",
+  "key": "summary_before",
+  "turn": true,
+  "rects": [
+   {
+    "x": 964,
+    "y": 559,
+    "w": 138,
+    "h": 41
+   }
+  ],
+  "on_f": 2949,
+  "off_f": 2967,
+  "on_s": 122.875,
+  "off_s": 123.625,
+  "word_on_s": 123.16,
+  "word_off_s": 124.06
+ },
+ {
+  "beat": "event",
+  "claim": "One more finding",
+  "scene": "event_planted",
+  "key": "summary_planted",
+  "turn": true,
+  "rects": [
+   {
+    "x": 964,
+    "y": 495,
+    "w": 138,
+    "h": 41
+   }
+  ],
+  "on_f": 2967,
+  "off_f": 2985,
+  "on_s": 123.625,
+  "off_s": 124.375,
+  "word_on_s": 123.16,
+  "word_off_s": 124.06
+ },
+ {
+  "beat": "event",
+  "claim": "only that one",
+  "scene": "event_planted",
+  "key": "planted_row",
+  "turn": false,
+  "rects": [
+   {
+    "x": 233,
+    "y": 611,
+    "w": 1454,
+    "h": 55
+   }
+  ],
+  "on_f": 2978,
+  "off_f": 3012,
+  "on_s": 124.083,
+  "off_s": 125.5,
+  "word_on_s": 124.4,
+  "word_off_s": 125.18
+ },
+ {
+  "beat": "tamper",
+  "claim": "a number changed",
+  "scene": "tamper_end",
+  "key": "term_edited_digit",
+  "turn": false,
+  "rects": [
+   {
+    "x": 79,
+    "y": 479,
+    "w": 105,
+    "h": 29
+   }
+  ],
+  "on_f": 3409,
+  "off_f": 3442,
+  "on_s": 142.042,
+  "off_s": 143.417,
+  "word_on_s": 142.33,
+  "word_off_s": 143.13
+ },
+ {
+  "beat": "tamper",
+  "claim": "stops at line four",
+  "scene": "tamper_end",
+  "key": "term_broken_line",
+  "turn": false,
+  "rects": [
+   {
+    "x": 34,
+    "y": 194,
+    "w": 1852,
+    "h": 36
+   }
+  ],
+  "on_f": 3446,
+  "off_f": 3486,
+  "on_s": 143.583,
+  "off_s": 145.25,
+  "word_on_s": 143.87,
+  "word_off_s": 144.97
+ },
+ {
+  "beat": "tamper",
+  "claim": "the ERP's own checker agrees",
+  "scene": "tamper_end",
+  "key": "term_kernel_line",
+  "turn": false,
+  "rects": [
+   {
+    "x": 34,
+    "y": 584,
+    "w": 1852,
+    "h": 36
+   }
+  ],
+  "on_f": 3478,
+  "off_f": 3536,
+  "on_s": 144.917,
+  "off_s": 147.333,
+  "word_on_s": 145.21,
+  "word_off_s": 147.05
+ },
+ {
+  "beat": "five",
+  "claim": "what is wrong ... whether the log was touched",
+  "scene": "card_five",
+  "key": "card_five_lines#0",
+  "turn": true,
+  "rects": [
+   {
+    "x": 260,
+    "y": 260,
+    "w": 1400,
+    "h": 88
+   }
+  ],
+  "on_f": 3571,
+  "off_f": 3605,
+  "on_s": 148.792,
+  "off_s": 150.208,
+  "word_on_s": 149.1,
+  "word_off_s": 154.64
+ },
+ {
+  "beat": "five",
+  "claim": "what is wrong ... whether the log was touched",
+  "scene": "card_five",
+  "key": "card_five_lines#1",
+  "turn": true,
+  "rects": [
+   {
+    "x": 260,
+    "y": 358,
+    "w": 1400,
+    "h": 88
+   }
+  ],
+  "on_f": 3605,
+  "off_f": 3632,
+  "on_s": 150.208,
+  "off_s": 151.333,
+  "word_on_s": 149.1,
+  "word_off_s": 154.64
+ },
+ {
+  "beat": "five",
+  "claim": "what is wrong ... whether the log was touched",
+  "scene": "card_five",
+  "key": "card_five_lines#2",
+  "turn": true,
+  "rects": [
+   {
+    "x": 260,
+    "y": 456,
+    "w": 1400,
+    "h": 88
+   }
+  ],
+  "on_f": 3632,
+  "off_f": 3658,
+  "on_s": 151.333,
+  "off_s": 152.417,
+  "word_on_s": 149.1,
+  "word_off_s": 154.64
+ },
+ {
+  "beat": "five",
+  "claim": "what is wrong ... whether the log was touched",
+  "scene": "card_five",
+  "key": "card_five_lines#3",
+  "turn": true,
+  "rects": [
+   {
+    "x": 260,
+    "y": 554,
+    "w": 1400,
+    "h": 88
+   }
+  ],
+  "on_f": 3658,
+  "off_f": 3685,
+  "on_s": 152.417,
+  "off_s": 153.542,
+  "word_on_s": 149.1,
+  "word_off_s": 154.64
+ },
+ {
+  "beat": "five",
+  "claim": "what is wrong ... whether the log was touched",
+  "scene": "card_five",
+  "key": "card_five_lines#4",
+  "turn": true,
+  "rects": [
+   {
+    "x": 260,
+    "y": 652,
+    "w": 1400,
+    "h": 88
+   }
+  ],
+  "on_f": 3685,
+  "off_f": 3719,
+  "on_s": 153.542,
+  "off_s": 154.958,
+  "word_on_s": 149.1,
+  "word_off_s": 154.64
+ },
+ {
+  "beat": "roadmap",
+  "claim": "going back ... a history window ... a label ... not built yet",
+  "scene": "card_roadmap",
+  "key": "card_roadmap_lines#0",
+  "turn": true,
+  "rects": [
+   {
+    "x": 300,
+    "y": 356,
+    "w": 1320,
+    "h": 100
+   }
+  ],
+  "on_f": 3834,
+  "off_f": 3885,
+  "on_s": 159.75,
+  "off_s": 161.875,
+  "word_on_s": 160.03,
+  "word_off_s": 167.43
+ },
+ {
+  "beat": "roadmap",
+  "claim": "going back ... a history window ... a label ... not built yet",
+  "scene": "card_roadmap",
+  "key": "card_roadmap_lines#1",
+  "turn": true,
+  "rects": [
+   {
+    "x": 300,
+    "y": 472,
+    "w": 1320,
+    "h": 100
+   }
+  ],
+  "on_f": 3885,
+  "off_f": 3930,
+  "on_s": 161.875,
+  "off_s": 163.75,
+  "word_on_s": 160.03,
+  "word_off_s": 167.43
+ },
+ {
+  "beat": "roadmap",
+  "claim": "going back ... a history window ... a label ... not built yet",
+  "scene": "card_roadmap",
+  "key": "card_roadmap_lines#2",
+  "turn": true,
+  "rects": [
+   {
+    "x": 300,
+    "y": 588,
+    "w": 1320,
+    "h": 100
+   }
+  ],
+  "on_f": 3930,
+  "off_f": 3974,
+  "on_s": 163.75,
+  "off_s": 165.583,
+  "word_on_s": 160.03,
+  "word_off_s": 167.43
+ },
+ {
+  "beat": "roadmap",
+  "claim": "going back ... a history window ... a label ... not built yet",
+  "scene": "card_roadmap",
+  "key": "card_roadmap_lines#3",
+  "turn": true,
+  "rects": [
+   {
+    "x": 0,
+    "y": 230,
+    "w": 1920,
+    "h": 51
+   }
+  ],
+  "on_f": 3974,
+  "off_f": 4026,
+  "on_s": 165.583,
+  "off_s": 167.75,
+  "word_on_s": 160.03,
+  "word_off_s": 167.43
+ },
+ {
+  "beat": "invite",
+  "claim": "Still on trial. Testers are welcome.",
+  "scene": "card_invite",
+  "key": "card_invite_lines#0",
+  "turn": true,
+  "rects": [
+   {
+    "x": 653,
+    "y": 362,
+    "w": 615,
+    "h": 108
+   }
+  ],
+  "on_f": 4048,
+  "off_f": 4079,
+  "on_s": 168.667,
+  "off_s": 169.958,
+  "word_on_s": 168.97,
+  "word_off_s": 170.93
+ },
+ {
+  "beat": "invite",
+  "claim": "Still on trial. Testers are welcome.",
+  "scene": "card_invite",
+  "key": "card_invite_lines#1",
+  "turn": true,
+  "rects": [
+   {
+    "x": 462,
+    "y": 514,
+    "w": 997,
+    "h": 108
+   }
+  ],
+  "on_f": 4079,
+  "off_f": 4110,
+  "on_s": 169.958,
+  "off_s": 171.25,
+  "word_on_s": 168.97,
+  "word_off_s": 170.93
+ }
+]
