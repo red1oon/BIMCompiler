@@ -8,8 +8,8 @@
 ## ▶ RESUME HERE (2026-12-04) — keywords **'resume security'** (this file) and **'resume relay'** (relay + film; memory `reference_resume_relay.md`)
 - **Built, witnessed, merged on bim-ootb main:** e-invoice reader fuzz + 4 crash fixes (#3592); legacy witness repair (#3596); opaque pipe, join lane, key ring, real-GitHub measurement (#3597); phone-page switch (#3603); signed rollover note after a deadlock was found (#3613); persistent name map F1 (#3614); scale measurement F2 (#3618, merged 2026-12-02, state checked 2026-12-04); post-quantum hybrid key grants (#3684, merged 2026-12-04).
 - **Open PRs:** none known on this lane (re-check with `gh pr list` before trusting this line).
-- **In progress 2026-12-04:** KEMKEY, so devices enrolled before #3684 can get hybrid grants. Then hybrid ML-DSA signatures, books first.
-- **Spec-only on this side:** §20-§30 relay design, `prompts/FILM_RELAY_SECURITY.md` (film spec, nothing built), `scripts/film_relay_security/logs_src/` (evidence logs; its README gives the command per log).
+- **2026-12-04:** KEMKEY built and witnessed (§33, bim-ootb #3689): devices enrolled before #3684 publish their own KEM key; the admin's explicit `pqRotate()` opens a hybrid key period. Next: hybrid ML-DSA signatures, books first.
+- **Spec-only on this side:** §20-§30 relay design, `prompts/FILM_RELAY_SECURITY.md` (film spec, nothing built), `prompts/FILM_QUANTUM_HARVEST.md` (post-quantum film plan, waits on the owner's go and title), `scripts/film_relay_security/logs_src/` (evidence logs; its README gives the command per log).
 - **Claim limit now:** no "quantum-safe", "safe haven" or "scalability" line may be printed (see Limits).
 - Docker `postgres` (databases `idempiere`, `idempiere_pilot`) was up 2026-12-02: read-only SELECTs only. Real GitHub test relay: private `red1oon/bim-teams-pipe` (token from `gh auth token`, never written to a file; delete only the branches a run created).
 
@@ -49,6 +49,30 @@
 | 30 | F1 name map, F2 scale | RESULT | F1 reload 10 -> 0 opened; steady visit flat (5 reads); cold start linear (442 reads, 7.2 MB at 100 stations) | #3614 #3618 | archive §30 |
 | 31 | Post-quantum hybrid grants | SPEC | ML-KEM-768 + ECDH P-256; W-PQ1-6; positioning rule "build -> witness -> say" | - | archive §31 |
 | 32 | Post-quantum result | RESULT | W-PQ PASS 9/9, 2 mutants; KEYGRANT 1,470 -> 2,934 B; team_keys PASS 46, mutants 9/9 | #3684 | archive §32 |
+| 33 | KEMKEY: upgrade devices enrolled before §31 | SPEC + RESULT | W-PQ-KEMKEY PASS 6/6, 2 mutants; pre-#3684 engine reads the new ledger with 0 differences | #3689 | §33 below |
+
+## §33 KEMKEY: upgrading devices enrolled before §31 (2026-12-04; owner: "proceed"; spec written before code, result below)
+- **Issue:** a device enrolled before #3684 has no roster KEM key, so every grant to it stays classic, and a classic grant opens with the ECDH key alone (W-PQ PQ4).
+- **Design (as built, bim-ootb #3689):**
+  - Identity op `KEMKEY {kid, kem_pk}`. Only the device itself may write it, once, while not revoked and with a valid key. Refusal reasons: `kem-not-self`, `no-device`, `revoked`, `bad-kem`, `kem-exists`.
+  - It sits on its OWN record (`kemUU`) and reads the device record, so the fold places it after the device's ENROLL, and nothing on the device record chains after it.
+  - The engine publishes it once per device at a visit (`§PQ_KEMKEY`).
+  - `pqStatus()` (`§PQ_STATUS`) says whether ANY classic grant exposes the newest key period.
+  - `pqRotate()` (`§PQ_ROTATE`) is admin-only and **explicit, not automatic**: on the opaque relay a rotation needs the rollover note, which is not wired yet (NEXT, F4).
+  - **Correction to §32:** the roster no longer requires the recipient's roster KEM key before a hybrid grant (only the recipient can use `kem_ct`), so no grant depends on a KEMKEY.
+- **Two defects found while building, both fixed before merge:**
+  - **(a)** On the device record, an engine that predates KEMKEY dropped every later grant (and would have dropped a later revoke) to that device. Moved to its own record.
+  - **(b)** On its own record with no read of the device record, a KEMKEY could fold BEFORE the ENROLL and be refused `no-device`. It now reads the device record.
+- **W-PQ-KEMKEY** (`common/tests/witness_pq_kemkey.js`, log `scripts/film_relay_security/logs_src/pq_witness_kemkey.log`, read): **PASS judged=6, mutants 2/2.**
+  - K1: exactly one KEMKEY per visit sequence.
+  - K2: the four refusals, each with its reason.
+  - K3: after `pqRotate` the harvest attacker opens 0 grants of the new period.
+  - K4: a device with no KEM seed stays classic, is logged, and `newest_hybrid` stays false.
+  - K5a: the pre-#3684 engine (0c84e814) syncs the new ledger with 0 differing verdicts and places no KEMKEY.
+  - K5b: the #3684 engine (8b1a2a13) differs ONLY on hybrid grants to upgraded devices, a transient limit until those pages reload.
+  - Mutants: the roster accepting any author is caught by K2; skipping the self-publish is caught by K1.
+- **Regressions:** unchanged (W-PQ 9, join 12, rotation 6, unwrap_memo 5, read_scope 41, opaque 17, cl3 16, team_keys 46 with the old engine, relay_metadata the same rows). The stand-in hosts of unwrap_memo and read_scope now enroll with `kemPub`, as the real hosts have since #3684.
+- **Limit (printed by the witness, `§PQK-LIMIT`):** a key period already granted classic stays exposed to anyone who copied it; only periods after a `pqRotate` (or a revoke rotation, which is now hybrid for upgraded devices) are protected.
 
 ---
 ## OPEN ITEMS and owner decisions pending (in full)
@@ -94,7 +118,7 @@
 - **Shipped-module checklist (§28):** before pushing an edit of a shipped bim-ootb module run `node scripts/bump.js <file> --write` and `node scripts/gen_manifest.js --check` (needs `espree` at `<repo>/node_modules`; symlink the shared checkout's). `gh pr edit --base` fails here; use `gh api -X PATCH repos/<o>/<r>/pulls/<n> -f base=main`.
 
 ## Limits on what may be CLAIMED
-- **No "quantum-safe" or "safe haven" line** until KEMKEY AND the signature slice are witnessed (§31 positioning rule: **build -> witness -> say**). What §32 allows: a KEY GRANT written by an upgraded device to an upgraded device stays closed to someone who copies the carrier today and later breaks P-256 (W-PQ PQ2). NOT covered: devices enrolled before #3684 (classic until KEMKEY), signatures (ECDSA), data already granted classically (protected only after the next epoch rotation), and the lib is not independently audited.
+- **No "quantum-safe" or "safe haven" line** until the signature slice is witnessed too (KEMKEY is, §33) (§31 positioning rule: **build -> witness -> say**). What §32 allows: a KEY GRANT written by an upgraded device to an upgraded device stays closed to someone who copies the carrier today and later breaks P-256 (W-PQ PQ2). NOT covered: devices enrolled before #3684 (classic until KEMKEY), signatures (ECDSA), data already granted classically (protected only after the next epoch rotation), and the lib is not independently audited.
 - **"Scalability" may NOT be printed** (§30, film sub-line). Allowed: the STEADY visit stays flat as stations grow; a first visit and a cold start grow linearly (442 reads and 7.2 MB at 100 stations). A figure for N = 1,000 (about 4,400 reads) is an extrapolation, not measured. The film cover keeps the interim line until F2b is built and re-measured, or the owner chooses the narrower true statement.
 - The §18 critical chain is reasoned, NOT exercised (no login attempted). The §17 2Pack finding and every `SRC` row are unwitnessed leads. No published iDempiere backdoor via rules/callouts was found; do not state one as history. The ARTEX backdoor facts and the outside post-quantum figures ("PostShor", "NSEA 92 %", "Nexus\Crypto") are unverified; do not cite them.
 - A removed member keeps what it already read; rotation cannot recall delivered data (§20 T9, §29). Device compromise is inherent to local-first (T10). The §30 steady-state "5 reads" is witnessed only for that scripted day.
@@ -102,7 +126,7 @@
 
 ---
 ## NEXT (in order)
-1. **KEMKEY** for already-enrolled devices (IN PROGRESS 2026-12-04): a device publishes its KEM key, signed by itself; grants re-issued hybrid at the next rotation.
+1. ~~KEMKEY~~ DONE (§33, #3689). Left for later: an admin button for `pqRotate` comes with F4 (the opaque relay needs the rollover note first).
 2. **Hybrid ML-DSA signatures**, books first (period-close snapshots must stay provable for years). Only then reconsider the positioning claim.
 3. **F2b lane tags:** get the owner decision (see Pending), then build and re-measure; until then the film keeps the interim line.
 4. **F3 fuzz** the parsers a hostile carrier or member reaches: `team_sync.js`, bundle reading, join and rollover bodies; then the 14 DROP files (pipo_packin first, then ledger_file, file_it, xlsx.mini.min.js, sap_agent).
@@ -120,3 +144,4 @@
 - 2026-12-02 — §13-§30: own-framework pentest spec; reader fuzz (4 crashes fixed #3592); legacy sweep and reset audit (§18, §19); relay threat model, opaque pipe, join lane, real-GitHub measurement, phone page, rotation deadlock fix, F1/F2 (#3596 #3597 #3603 #3613 #3614 #3618).
 - 2026-12-04 — §31 spec and §32 result: post-quantum hybrid key grants (#3684), W-PQ PASS 9/9, 2 mutants.
 - 2026-12-04 — compacted; full history in prompts/archive/ERPSecurity_full_2026-12-04.md.
+- 2026-12-04 — §33 KEMKEY spec + result (#3689): W-PQ-KEMKEY PASS 6/6, 2 mutants; two defects found and fixed before merge; FILM_QUANTUM_HARVEST.md plan written.
