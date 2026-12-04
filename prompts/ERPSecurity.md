@@ -51,6 +51,7 @@
 | 32 | Post-quantum result | RESULT | W-PQ PASS 9/9, 2 mutants; KEYGRANT 1,470 -> 2,934 B; team_keys PASS 46, mutants 9/9 | #3684 | archive §32 |
 | 33 | KEMKEY: upgrade devices enrolled before §31 | SPEC + RESULT | W-PQ-KEMKEY PASS 6/6, 2 mutants; pre-#3684 engine reads the new ledger with 0 differences | #3689 | §33 below |
 | 34 | Hybrid seal on closed books (ECDSA + hash-based SLH-DSA) | SPEC + RESULT | W-PQ-SEAL PASS 6/6, 2 mutants; browser period-close 8/8 incl. the seal surviving a reload | (bim-ootb PR, see §34) | §34 below |
+| 35 | Key grants to ML-KEM-1024 (highest level) | SPEC | W-PQ-1024 | - | §35 below |
 
 ## §33 KEMKEY: upgrading devices enrolled before §31 (2026-12-04; owner: "proceed"; spec written before code, result below)
 - **Issue:** a device enrolled before #3684 has no roster KEM key, so every grant to it stays classic, and a classic grant opens with the ECDH key alone (W-PQ PQ4).
@@ -119,9 +120,21 @@
 - **Limits:** a seal sealed into the live log is removed by the NEXT close's compaction like every pre-close op; it then lives in that close's downloaded archive file. Per-op signatures stay ECDSA. A forger who controls the device AND its key store can mint seals (device compromise, §20 T10).
 **Out of scope (stated):** per-op signatures stay ECDSA. Release-bundle signing (`tools/sign_bundle.js`) and the relay envelopes are a later slice. The demo `PINNED_PUBKEY` in `erp_snapshot_sign.js` is untouched.
 
+## §35 SPEC - key grants move to ML-KEM-1024 (2026-12-04; owner: "Go, as long as the film can be as I penned its title"; written before code)
+- **Why:** CIRG (§34) advises "choose the highest security level each application can support". Our grants used ML-KEM-768. 1024 is the highest level and costs about +1,000 B per hybrid grant: public key 1,568 B, ciphertext 1,568 B, against 1,184 / 1,088 B at 768.
+- **Design (agility):**
+  - NEW devices get an ML-KEM-1024 key (`dev.kemAlg = 'ml-kem-1024'`). Devices that already hold a 768 key keep it: their grants stay hybrid, at the lower level, and `pqStatus` counts them.
+  - The algorithm follows the key. The sender reads it from the recipient's key length; the recipient decapsulates with its own `kemAlg`. A ciphertext whose length does not match the recipient's algorithm is refused.
+  - The roster accepts both key sizes and both ciphertext sizes, nothing else.
+  - The 1024 KEK uses its own salt (`-pq2`), separate from the 768 one; the 768 formula is unchanged, so every existing grant still opens.
+  - Same rules for the join lane and the rollover notes.
+- **Library:** `common/lib/noble-ml-kem.js` rebuilt to export `ml_kem768` and `ml_kem1024` (same package, same provenance header).
+- **Witness W-PQ-1024:** `witness_pq_keygrant.js` extended. PQ7: a 1024 device and a 768 device in one space both open their hybrid grants, and the harvest attacker opens neither. PQ8: a ciphertext of the wrong size for its recipient is refused by the roster. Plus every PQ1-PQ6 check re-run with 1024 devices, the KEMKEY witness, and the regressions.
+- **Limit:** a device enrolled with a 768 key stays at 768 (upgrading an existing key in place is not built: KEMKEY is once per device).
+
 ---
 ## OPEN ITEMS and owner decisions pending (in full)
-- **(2026-12-04, §34) Grants to ML-KEM-1024?** CIRG advises the highest security level each application can support. Our grants use ML-KEM-768 inside a hybrid with ECDH. Moving to 1024 costs about +400 B per grant and a new key format. Owner decides; recommended: yes, as the next agile step, after the seal.
+- ~~(§34) Grants to ML-KEM-1024?~~ DECIDED 2026-12-04, owner "Go": §35.
 **Owner decisions pending (none actioned):**
 - **F2b lane tags (§30):** scalability versus a pseudonymous per-recipient volume. A coarse tag per class (HMAC of the lane key) lets a device list only its own lane. The carrier would then see how many objects sit under each tag (one pseudonymous group per recipient box and its message count; no identity, no kid). It does not remove the O(N) heads list. Alternative if that leak is unacceptable: an encrypted index object per writer (more writes, no group sizes visible).
 - **Legacy hardening (§18):** change the passwords of `system`, `superusr`, `gardenad`, `gardenusr` (and the web-service user's if default) and set `USER_PASSWORD_HASH=Y`; set `USER_LOCKING_MAX_LOGIN_ATTEMPT` and a password age; bind Jetty and Hazelcast to loopback or switch the host firewall on; publish Postgres on loopback or turn SSL on; keep the §17 role grants. None applied: they change the live pilot, and the parallel run `scripts/bridge/run_all.sh` logs in to legacy over web services, so a password change breaks the oracle until the runner config is updated. Owner's call.
