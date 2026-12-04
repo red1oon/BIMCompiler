@@ -1,0 +1,476 @@
+[
+ {
+  "beat": "refused",
+  "claim": "I sell Lawn Fertilizer on a sales order",
+  "scene": "refused_form",
+  "key": "product_field",
+  "turn": false,
+  "rects": [
+   {
+    "x": 189,
+    "y": 380,
+    "w": 1542,
+    "h": 101
+   }
+  ],
+  "on_f": 101,
+  "off_f": 163,
+  "on_s": 4.208,
+  "off_s": 6.792,
+  "word_on_s": 4.51,
+  "word_off_s": 6.51
+ },
+ {
+  "beat": "refused",
+  "claim": "It is refused: product is not on price list",
+  "scene": "refused_status",
+  "key": "status_line",
+  "turn": false,
+  "rects": [
+   {
+    "x": 221,
+    "y": 865,
+    "w": 1478,
+    "h": 34
+   }
+  ],
+  "on_f": 181,
+  "off_f": 254,
+  "on_s": 7.542,
+  "off_s": 10.583,
+  "word_on_s": 7.83,
+  "word_off_s": 10.29
+ },
+ {
+  "beat": "errors",
+  "claim": "click the logo, then Errors. Zero",
+  "scene": "errors_tab",
+  "key": "errors_label",
+  "turn": false,
+  "rects": [
+   {
+    "x": 995,
+    "y": 511,
+    "w": 212,
+    "h": 73
+   }
+  ],
+  "on_f": 407,
+  "off_f": 474,
+  "on_s": 16.958,
+  "off_s": 19.75,
+  "word_on_s": 17.27,
+  "word_off_s": 19.45
+ },
+ {
+  "beat": "lens",
+  "claim": "switches on the SQL lens",
+  "scene": "lens_on",
+  "key": "lens_title",
+  "turn": false,
+  "rects": [
+   {
+    "x": 553,
+    "y": 786,
+    "w": 872,
+    "h": 35
+   }
+  ],
+  "on_f": 610,
+  "off_f": 669,
+  "on_s": 25.417,
+  "off_s": 27.875,
+  "word_on_s": 25.73,
+  "word_off_s": 27.59
+ },
+ {
+  "beat": "lens",
+  "claim": "Same answer",
+  "scene": "refused_again",
+  "key": "status_line",
+  "turn": false,
+  "rects": [
+   {
+    "x": 221,
+    "y": 865,
+    "w": 1478,
+    "h": 34
+   }
+  ],
+  "on_f": 702,
+  "off_f": 730,
+  "on_s": 29.25,
+  "off_s": 30.417,
+  "word_on_s": 29.53,
+  "word_off_s": 30.13
+ },
+ {
+  "beat": "arrive",
+  "claim": "open SQL Doctor from the menu",
+  "scene": "menu",
+  "key": "leaf_doctor",
+  "turn": false,
+  "rects": [
+   {
+    "x": 0,
+    "y": 549,
+    "w": 597,
+    "h": 59
+   }
+  ],
+  "on_f": 838,
+  "off_f": 901,
+  "on_s": 34.917,
+  "off_s": 37.542,
+  "word_on_s": 35.23,
+  "word_off_s": 37.25
+ },
+ {
+  "beat": "checkup",
+  "claim": "The kernel log is intact: six signed operations",
+  "scene": "checkup",
+  "key": "kernel_row",
+  "turn": false,
+  "rects": [
+   {
+    "x": 233,
+    "y": 335,
+    "w": 1454,
+    "h": 55
+   }
+  ],
+  "on_f": 949,
+  "off_f": 1034,
+  "on_s": 39.542,
+  "off_s": 43.083,
+  "word_on_s": 39.84,
+  "word_off_s": 42.8
+ },
+ {
+  "beat": "checkup",
+  "claim": "here is the error, on an order line that was not saved",
+  "scene": "checkup",
+  "key": "runtime_error",
+  "turn": false,
+  "rects": [
+   {
+    "x": 233,
+    "y": 609,
+    "w": 1454,
+    "h": 133
+   }
+  ],
+  "on_f": 1036,
+  "off_f": 1119,
+  "on_s": 43.167,
+  "off_s": 46.625,
+  "word_on_s": 43.46,
+  "word_off_s": 46.32
+ },
+ {
+  "beat": "checkup",
+  "claim": "Click Inspect",
+  "scene": "checkup",
+  "key": "inspect_link",
+  "turn": false,
+  "rects": [
+   {
+    "x": 585,
+    "y": 792,
+    "w": 85,
+    "h": 34
+   }
+  ],
+  "on_f": 1115,
+  "off_f": 1139,
+  "on_s": 46.458,
+  "off_s": 47.458,
+  "word_on_s": 46.76,
+  "word_off_s": 47.16
+ },
+ {
+  "beat": "inspect",
+  "claim": "Sixty statements ran for that save",
+  "scene": "inspect",
+  "key": "inspect_summary",
+  "turn": false,
+  "rects": [
+   {
+    "x": 233,
+    "y": 467,
+    "w": 1454,
+    "h": 94
+   }
+  ],
+  "on_f": 1206,
+  "off_f": 1263,
+  "on_s": 50.25,
+  "off_s": 52.625,
+  "word_on_s": 50.55,
+  "word_off_s": 52.33
+ },
+ {
+  "beat": "inspect",
+  "claim": "Four found nothing",
+  "scene": "inspect",
+  "key": "inspect_summary",
+  "turn": false,
+  "rects": [
+   {
+    "x": 233,
+    "y": 467,
+    "w": 1454,
+    "h": 94
+   }
+  ],
+  "on_f": 1266,
+  "off_f": 1298,
+  "on_s": 52.75,
+  "off_s": 54.083,
+  "word_on_s": 53.05,
+  "word_off_s": 53.77
+ },
+ {
+  "beat": "inspect",
+  "claim": "The first is the price lookup",
+  "scene": "inspect",
+  "key": "norow_first",
+  "turn": false,
+  "rects": [
+   {
+    "x": 233,
+    "y": 561,
+    "w": 1454,
+    "h": 133
+   }
+  ],
+  "on_f": 1297,
+  "off_f": 1346,
+  "on_s": 54.042,
+  "off_s": 56.083,
+  "word_on_s": 54.35,
+  "word_off_s": 55.79
+ },
+ {
+  "beat": "inspect",
+  "claim": "for this product, on the Standard list. No row",
+  "scene": "inspect",
+  "key": "norow_first",
+  "turn": false,
+  "rects": [
+   {
+    "x": 233,
+    "y": 561,
+    "w": 1454,
+    "h": 133
+   }
+  ],
+  "on_f": 1332,
+  "off_f": 1413,
+  "on_s": 55.5,
+  "off_s": 58.875,
+  "word_on_s": 55.79,
+  "word_off_s": 58.57
+ },
+ {
+  "beat": "panel",
+  "claim": "The lens shows the same statement",
+  "scene": "lens_panel",
+  "key": "panel_norow",
+  "turn": false,
+  "rects": [
+   {
+    "x": 553,
+    "y": 413,
+    "w": 1326,
+    "h": 337
+   }
+  ],
+  "on_f": 1441,
+  "off_f": 1495,
+  "on_s": 60.042,
+  "off_s": 62.292,
+  "word_on_s": 60.34,
+  "word_off_s": 62
+ },
+ {
+  "beat": "panel",
+  "claim": "the line of code that asked for it",
+  "scene": "lens_panel",
+  "key": "panel_link",
+  "turn": false,
+  "rects": [
+   {
+    "x": 689,
+    "y": 462,
+    "w": 333,
+    "h": 30
+   }
+  ],
+  "on_f": 1493,
+  "off_f": 1548,
+  "on_s": 62.208,
+  "off_s": 64.5,
+  "word_on_s": 62.5,
+  "word_off_s": 64.22
+ },
+ {
+  "beat": "fix",
+  "claim": "the Standard list",
+  "scene": "fix",
+  "key": "version_field",
+  "turn": false,
+  "rects": [
+   {
+    "x": 103,
+    "y": 353,
+    "w": 1714,
+    "h": 101
+   }
+  ],
+  "on_f": 1677,
+  "off_f": 1707,
+  "on_s": 69.875,
+  "off_s": 71.125,
+  "word_on_s": 70.18,
+  "word_off_s": 70.84
+ },
+ {
+  "beat": "fix",
+  "claim": "and its prices. Save",
+  "scene": "fix",
+  "key": "price_fields",
+  "turn": false,
+  "rects": [
+   {
+    "x": 103,
+    "y": 552,
+    "w": 1714,
+    "h": 73
+   },
+   {
+    "x": 103,
+    "y": 643,
+    "w": 1714,
+    "h": 73
+   },
+   {
+    "x": 103,
+    "y": 735,
+    "w": 1714,
+    "h": 73
+   }
+  ],
+  "on_f": 1696,
+  "off_f": 1745,
+  "on_s": 70.667,
+  "off_s": 72.708,
+  "word_on_s": 70.96,
+  "word_off_s": 72.42
+ },
+ {
+  "beat": "retry",
+  "claim": "Saved: record one of one",
+  "scene": "retry",
+  "key": "status_line",
+  "turn": false,
+  "rects": [
+   {
+    "x": 626,
+    "y": 865,
+    "w": 478,
+    "h": 34
+   }
+  ],
+  "on_f": 1830,
+  "off_f": 1878,
+  "on_s": 76.25,
+  "off_s": 78.25,
+  "word_on_s": 76.53,
+  "word_off_s": 77.97
+ },
+ {
+  "beat": "test",
+  "claim": "It passes",
+  "scene": "test_end",
+  "key": "term_test_line",
+  "turn": false,
+  "rects": [
+   {
+    "x": 34,
+    "y": 50,
+    "w": 1852,
+    "h": 36
+   }
+  ],
+  "on_f": 2041,
+  "off_f": 2067,
+  "on_s": 85.042,
+  "off_s": 86.125,
+  "word_on_s": 85.36,
+  "word_off_s": 85.82
+ },
+ {
+  "beat": "limits",
+  "claim": "Inspect needs the lens ... never changes the books",
+  "scene": "card_limits",
+  "key": "card_limits_lines#0",
+  "turn": true,
+  "rects": [
+   {
+    "x": 300,
+    "y": 356,
+    "w": 1320,
+    "h": 100
+   }
+  ],
+  "on_f": 2096,
+  "off_f": 2171,
+  "on_s": 87.333,
+  "off_s": 90.458,
+  "word_on_s": 87.63,
+  "word_off_s": 96.13
+ },
+ {
+  "beat": "limits",
+  "claim": "Inspect needs the lens ... never changes the books",
+  "scene": "card_limits",
+  "key": "card_limits_lines#1",
+  "turn": true,
+  "rects": [
+   {
+    "x": 300,
+    "y": 472,
+    "w": 1320,
+    "h": 100
+   }
+  ],
+  "on_f": 2171,
+  "off_f": 2239,
+  "on_s": 90.458,
+  "off_s": 93.292,
+  "word_on_s": 87.63,
+  "word_off_s": 96.13
+ },
+ {
+  "beat": "limits",
+  "claim": "Inspect needs the lens ... never changes the books",
+  "scene": "card_limits",
+  "key": "card_limits_lines#2",
+  "turn": true,
+  "rects": [
+   {
+    "x": 300,
+    "y": 588,
+    "w": 1320,
+    "h": 100
+   }
+  ],
+  "on_f": 2239,
+  "off_f": 2314,
+  "on_s": 93.292,
+  "off_s": 96.417,
+  "word_on_s": 87.63,
+  "word_off_s": 96.13
+ }
+]

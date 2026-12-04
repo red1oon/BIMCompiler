@@ -463,3 +463,44 @@ The doctor is for **SuperUser / System and the GardenWorld Admin only** (parity 
 **BUILT (2026-12-04): `~/Videos/SQL_Doctor_FlyingDoctor_EN_AFTER_2026-12-04_v1.mp4`, English, 100.8 s, kept local, not posted anywhere (no channel was named), never pushed.** One command re-shoots from the planted state: `./shoot_all.sh` (refuses unless line 47 is the planted bug), then `node cards.js out/cards && node scenes.js && ./build.sh`. **Measured on the encoded file (every line a § in `out/film/*.log`):** `§FILM_GUARD VERDICT PASS ok=83 fail=0 says=15 targets=21 beats=11` (red controls 6/6 DETECTED: `guard_controls.js`); `§TIMELINE_DONE segments=357 highlight_variants=27 shown=21 bad=0`; **`§FILM_SHOWN_PIXELS_DONE highlights=21 on_ok=21 off_checked=20 off_ok=20 VERDICT PASS`** (red controls 2/2 DETECTED: `film_controls.js`, boxes shifted 300 px on_ok 1/21, highlights late on_ok 0/21); `§SUB_FIT_DONE captions=15 outside_band_or_width=0`; `§K2_VERDICT PASS` (keys 19.7 dB under the voice); voice fit 9/9 DETAIL; `§KEYSMIX frames=2420 audio_s=100.76`. Every number the voice says was resolved by the guard from the shoot's raw files: ten too high (57.5 vs 47.5), one line, line forty-seven, it adds ten, Blame under a second (444 ms), Prove about five seconds (4,650 ms). The pinned tree `~/.cache/film_sql_doctor/ootb_v2` (detached; the planted commit `3fc581d7`, the film's fix commit) and `~/.cache/film_sql_doctor/film7v2_out` must NOT be deleted (`shoot_all.sh` needs the tree reset to `a9794f98` to re-shoot).
 **Two shoot mistakes of mine, caught by the checks, not by looking:** (1) the header key was read as "the newest kernel_ops row", which raced with the login's own commits (`-2` for `-7`): now found by its document number; (2) the headless browser profile was committed once to the film branch (a throwaway local test profile, no credentials): removed from the tree and git-ignored; the squash merge carries only the final tree.
  **Done when:** guard PASS, every highlight proven on the ENCODED file (v1's check S), K2 PASS, captions in band; the film stays in `~/Videos`, never pushed (`feedback_films_never_pushed_only_scripts`).
+
+# FILM 8 — "CH 0 · The Doctor on Call: why was my save refused?" (owner 2026-12-05: *"Resume till film done"*; the runtime doctor of `prompts/SQL_DOCTOR.md` §D12, journey 2; D12-Q4 decided by the owner: *"Real missing data"*)
+**The idea (owner, 2026-12-04, §D12):** *"show a NPE on the panel, click on Doctor, it shows the usual standard console logging similar to what we see in legacy done by log.error etc, and the panel similar to browser inspector but specific to the kernel SQLite oplog"*. The record shows the legacy NPEs came from DATA that was missing (G-SD6: `MOrder.java:910`). So the film shows a REAL missing-data refusal. GardenWorld's Lawn Fertilizer (M_Product 50008) is sold but has no price on the Standard list (version 104) in the seed. Nothing is planted, and the voice never says it was (guard F).
+**Built on (all merged, each witnessed):**
+- bim-ootb #3701, the twin logger;
+- bim-ootb #3718, About > Errors as legacy;
+- bim-ootb #3723, the Checkup sections + Inspect + the refusal shown as legacy shows it + `@SQL=` defaults before the datatype default.
+- Spec + results: `prompts/SQL_DOCTOR.md` §D12.1-§D12.3.
+
+## FILM 8 SCRIPT (written 2026-12-05 after P1-P4 passed; `scripts/film_sql_doctor_v3/`, v1 / v2 untouched; the house style, layout, roles and the shown-and-highlighted RULE are v1's)
+Beats (F asks, M answers; every number from the shoot's own `out/page.json`, guard-checked):
+1. **cover** (card): CH 0 · THE DOCTOR ON CALL. *Why was my save refused?*
+2. **refused:** the Order Line with Lawn Fertilizer, then the status line in red, legacy's own text.
+3. **errors:** the logo opens About. Errors (0): at the normal level iDempiere keeps nothing here either (`CLogErrorBuffer.java:79`).
+4. **lens:** the developer switches the SQL lens on and saves again. The same answer, now recorded.
+5. **arrive:** the menu, SQL Doctor, Run.
+6. **checkup:** the kernel log intact (N signed operations); RUNTIME names the refusal on an order line not saved; Inspect.
+7. **inspect:** N statements ran for that save, K found nothing; the first is the price lookup for this product on the Standard list.
+8. **panel:** the lens panel shows the same statement and its code line.
+9. **fix:** Product > Price > the Standard list and its prices (copied from Fertilizer #50's row on the same list, the seed's own data), Save.
+10. **retry:** the same line saves.
+11. **test** (typed, real key sounds): `node erp/tests/witness_checkup_inspect.js`, its PASS line.
+12. **limits** (card).
+13. **close** (card: prior art = the four legacy source lines the twin follows, credentials, measured lines, licence, guide).
+
+**Claims NOT made:** "novel", any time saved, "AI" (none in the loop); "planted" (nothing is).
+
+## FILM 8 BUILD STATUS (2026-12-05): BUILT, English, 111.6 s, `~/Videos/SQL_Doctor_DoctorOnCall_EN_AFTER_2026-12-05_v1.mp4`, kept local, never pushed, not posted (no channel was named; the docs deploy hold stands)
+- **Shoot** (`OOTB=~/.cache/film_sql_doctor/ootb_v3 ./shoot_all.sh`; the pinned tree = bim-ootb `7c1ff34d`, the merge of #3723, detached, clean):
+  - `§SHOOT VERDICT story=AS-EXPECTED shots_bad=0 page_errors=0`. 12 stills, all PASS on L / H / R / P.
+  - The refusal text: `Error: Product is not on Price List -> Line No:10, Product: Fertilizer - Lawn Fertilizer, Price List: Standard, Date: 12/05/2026`; About `Errors (0)` at WARNING.
+  - `§DOCTOR-KERNEL-LOG ok=Y len=6 saves=4`; `§DOCTOR-INSPECT verdict=NOROW statements=60 norow=4 first=#47 tables=m_product,m_productprice,... join=1:olBeforeSavePricing panel=Y`.
+  - The price row saved (`§CRUD-PERSIST key=m_productprice ... verifyChain=ok`, prices copied from Fertilizer #50's row: 20 / 20 / 18); the retry saved (`Record 1 of 1`, `§CRUD-PERSIST key=c_orderline`).
+  - The typed test ran in the same tree: `§CHK VERDICT PASS judged=8 failed=0`.
+- **Measured on the build** (every line a § in `out/film/*.log`):
+  - `§FILM_GUARD VERDICT PASS ok=83 fail=0 says=15 targets=20 beats=13`, red controls 5/5 DETECTED (`guard_controls.js`: count, notarget, jargon, number, planted).
+  - `§TIMELINE_DONE shown=22 bad=0`; **`§FILM_SHOWN_PIXELS_DONE highlights=22 on_ok=22 off_checked=20 off_ok=20 VERDICT PASS`** on the ENCODED file, red controls 2/2 DETECTED (`film_controls.js`: shift, late).
+  - `§SUB_FIT_DONE captions=14 outside_band_or_width=0`; `§K2_VERDICT PASS` (keys 16.6 dB under the voice); voice fit 11/11 DETAIL; `§KEYSMIX frames=2679 audio_s=111.563`.
+- **Re-shoot:** `./shoot_all.sh && node cards.js out/cards && node scenes.js && ./build.sh` (set `OUTMP4=` for a new file; the build refuses to overwrite).
+- **Kept, must NOT be deleted:** the tree `~/.cache/film_sql_doctor/ootb_v3` and `~/.cache/film_sql_doctor/film8_out`.
+- **One look, then numbers:** two stills were looked at ONCE (checkup, lens panel: legible, on target). Every other claim is a number above.
