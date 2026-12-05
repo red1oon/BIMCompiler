@@ -747,6 +747,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#talk-in-the-erps-own-help-panel-no-extra-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Talk in the ERP's own help panel — no extra tab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#by-voice" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3504,6 +3515,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#talk-in-the-erps-own-help-panel-no-extra-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Talk in the ERP's own help panel — no extra tab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#by-voice" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3587,7 +3609,7 @@
 <tbody>
 <tr>
 <td>A <strong>colour band</strong> on a node</td>
-<td>how much is there: red = nothing, then orange → green → blue → violet = the whole building</td>
+<td>how much is there: red = nothing, then orange → green → blue → violet = the whole building (in the ERP: a window's records for your client)</td>
 </tr>
 <tr>
 <td>An <strong>outline</strong> (white on dark, black on light)</td>
@@ -3631,13 +3653,21 @@
 <p><strong>12. Reports, processes and what is final.</strong> Reports are <em>view only</em>; processes are <em>this model</em>; document actions such as <em>Complete</em> are <strong>final</strong>. A process opens its parameter dialog <strong>in the ERP</strong>, where you confirm it.</p>
 <p><strong>13. What did that change?</strong> After a process runs, the windows whose records it really changed light up — read from the ERP's operation log, not guessed from a schema.</p>
 <p><strong>14. Help in the ERP.</strong> <strong>help me</strong> opens the ERP's <em>How To</em> panel for the window you are in, with its question box ready.</p>
+<h2 id="talk-in-the-erps-own-help-panel-no-extra-tab">Talk in the ERP's own help panel — no extra tab<a class="headerlink" href="#talk-in-the-erps-own-help-panel-no-extra-tab" title="Permanent link">&para;</a></h2>
+<p>If you only use the ERP, you do not need the NL tab. The ERP's <strong>How To</strong> panel (the <code>?</code> help door, on the right) carries the useful parts of the tree. The ERP's windows and menu look and work exactly as before; Talk lives only in that help panel.</p>
+<p><strong>15. Type a few letters.</strong> Type <code>inv</code> in the How To box. A short list opens under it: the menu entries and how-tos of your role that match, at most 8, each with its colour band. In the recorded take, <em>Import Invoice</em> and <em>Import Inventory</em> showed red (0 records), <em>Invoice Schedule</em> yellow (1 record), <em>Expenses (to be invoiced)</em> green (18 records), and three actions, such as <em>Generate Invoices (manual)</em>, drawn outlined. Move with ↓ ↑, pick with Enter, or tap a row.</p>
+<p><strong>16. The answer shows where it lives.</strong> Pick <em>Invoice Schedule</em>. The answer card fills, the <strong>Invoice Schedule</strong> row in the menu on the left <strong>glows</strong> (its folder opens), and the answer's links become buttons under the card: <strong>Open Invoice Schedule</strong> · <strong>New Invoice Schedule</strong>. Tapping a button is the same as saying it: <em>New Invoice Schedule</em> opens the window on a new, unsaved record.</p>
+<p><strong>17. Talk.</strong> Press <strong>Talk</strong> above the box (it turns to <em>Listening</em>, with a moving waveform) and say a menu name, for example <em>Open Requisitions</em>. The ERP answers in one short sentence, <em>"Open Requisitions: a report."</em>, then offers the next step: <em>"Do you want to run Open Requisitions?"</em> <strong>yes</strong> runs it (its parameter dialog opens, where you confirm), <strong>no</strong> moves to the next offer. Later offers are short keywords (<em>"New?"</em>). Something already done is not offered again. While Talk is on, a question you <strong>type</strong> is answered aloud too.</p>
+<p><strong>18. A document by its number.</strong> Type <code>#200000</code>: that sales invoice opens, read-only. With Talk on, the ERP says <em>"Document 200000: opened."</em> No match says <em>"No document …"</em>; several matches are listed for you to pick.</p>
+<p><strong>19. Words that always work.</strong> <strong>what can I say</strong> lists the choices for the current answer · <strong>Menu</strong> puts the cursor in the menu's own filter box · <strong>reset</strong> or <strong>start over</strong> clears the box · <strong>shutdown</strong> or <strong>close all</strong>, said <strong>twice</strong> within 20 seconds, closes everything (once is never enough).</p>
 <h2 id="by-voice">By voice<a class="headerlink" href="#by-voice" title="Permanent link">&para;</a></h2>
-<p>Press <strong>Listen</strong> under the box and say any item on the list. Speech is recognised <strong>on your device</strong> by an open-source engine whose vocabulary is exactly the current list: what you say is matched to an item before anything happens, and anything else is answered <em>"not one of the choices"</em> — <strong>nothing runs</strong>. A <strong>final</strong> action (for example <em>Export</em>) waits for you to say <strong>yes</strong>. The English speech model (39 MB) downloads <strong>once</strong>, the first time you press Listen, and then stays in your browser.</p>
+<p>Press <strong>Listen</strong> under the box (in the ERP: <strong>Talk</strong> in the How To panel) and say any item on the list. Speech is recognised <strong>on your device</strong>: by the browser's own on-device recogniser when it has one (nothing to download), otherwise by an open-source engine whose vocabulary is exactly the current list. A network recogniser is never used. Either way, what you say is matched to an item before anything happens, and anything else is answered <em>"not one of the choices"</em> — <strong>nothing runs</strong>. A <strong>final</strong> action (for example <em>Export</em>) waits for you to say <strong>yes</strong>. When the open-source engine is needed, its English speech model (39 MB) downloads <strong>once</strong>, the first time you press Listen, and then stays in your browser. Replies are spoken by your device's own voice; a speaker button turns them off.</p>
 <h2 id="what-it-does-not-do-yet">What it does not do (yet)<a class="headerlink" href="#what-it-does-not-do-yet" title="Permanent link">&para;</a></h2>
 <ul>
 <li>It answers only what is in the tree. A genuinely new kind of question is refused, never guessed.</li>
 <li>With the viewer and the ERP <strong>both</strong> open, the NL tab stays with the first one until it closes (one tree with two roots is the next step).</li>
 <li>Voice has been tested with clean recorded speech; a noisy room is not yet measured.</li>
+<li>In the viewer, Talk is still in the separate NL tab; moving it into the viewer's own <em>Find › Ask</em> panel is the next step.</li>
 </ul>
 <h2 id="prior-art">Prior art<a class="headerlink" href="#prior-art" title="Permanent link">&para;</a></h2>
 <p>This builds on known ideas, and we name them: menu-based natural language (NLMenu, Texas Instruments, 1983), per-dialog speech grammars (VoiceXML / SRGS), offline voice on fixed sentence lists (Rhasspy), "what can I say" (Windows Voice Access, Talon), suggestions from the data's own words (ThoughtSpot, Power BI Q&amp;A), answer-or-refuse (PRECISE), typed schema trees (GraphQL), focus+context trees (the hyperbolic browser, Xerox PARC 1995), impact highlighting (data-lineage tools), and patents on voice commands tied to the menu on screen (US5890122, US20060136221, US20150279389, US10019993). What we combine: the tree is read from <strong>your own model and dictionary</strong>, the same tree is typed, drawn and spoken, impact is <strong>measured</strong> from your own operation log, and it all runs in your browser with no server.</p>
