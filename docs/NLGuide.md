@@ -25,7 +25,7 @@ The **One** tab is the box-in-the-middle view described here; **Talk** and **Map
 
 | What you see | What it means |
 |---|---|
-| A **colour band** on a node | how much is there: red = nothing, then orange → green → blue → violet = the whole building |
+| A **colour band** on a node | how much is there: red = nothing, then orange → green → blue → violet = the whole building (in the ERP: a window's records for your client) |
 | An **outline** (white on dark, black on light) | an **action** — it does something in the app |
 | A **thicker** outline | it takes longer (measured on your own device: instant · seconds · a minute or more) |
 | A **fill** on an action | its reach: *view only* · *this model* (undoable on the history timeline) · *beyond this device* (exported, shared, posted) |
@@ -65,15 +65,30 @@ The **One** tab is the box-in-the-middle view described here; **Talk** and **Map
 
 **14. Help in the ERP.** **help me** opens the ERP's *How To* panel for the window you are in, with its question box ready.
 
+## Talk in the ERP's own help panel — no extra tab
+
+If you only use the ERP, you do not need the NL tab. The ERP's **How To** panel (the `?` help door, on the right) carries the useful parts of the tree. The ERP's windows and menu look and work exactly as before; Talk lives only in that help panel.
+
+**15. Type a few letters.** Type `inv` in the How To box. A short list opens under it: the menu entries and how-tos of your role that match, at most 8, each with its colour band. In the recorded take, *Import Invoice* and *Import Inventory* showed red (0 records), *Invoice Schedule* yellow (1 record), *Expenses (to be invoiced)* green (18 records), and three actions, such as *Generate Invoices (manual)*, drawn outlined. Move with ↓ ↑, pick with Enter, or tap a row.
+
+**16. The answer shows where it lives.** Pick *Invoice Schedule*. The answer card fills, the **Invoice Schedule** row in the menu on the left **glows** (its folder opens), and the answer's links become buttons under the card: **Open Invoice Schedule** · **New Invoice Schedule**. Tapping a button is the same as saying it: *New Invoice Schedule* opens the window on a new, unsaved record.
+
+**17. Talk.** Press **Talk** above the box (it turns to *Listening*, with a moving waveform) and say a menu name, for example *Open Requisitions*. The ERP answers in one short sentence, *"Open Requisitions: a report."*, then offers the next step: *"Do you want to run Open Requisitions?"* **yes** runs it (its parameter dialog opens, where you confirm), **no** moves to the next offer. Later offers are short keywords (*"New?"*). Something already done is not offered again. While Talk is on, a question you **type** is answered aloud too.
+
+**18. A document by its number.** Type `#200000`: that sales invoice opens, read-only. With Talk on, the ERP says *"Document 200000: opened."* No match says *"No document …"*; several matches are listed for you to pick.
+
+**19. Words that always work.** **what can I say** lists the choices for the current answer · **Menu** puts the cursor in the menu's own filter box · **reset** or **start over** clears the box · **shutdown** or **close all**, said **twice** within 20 seconds, closes everything (once is never enough).
+
 ## By voice
 
-Press **Listen** under the box and say any item on the list. Speech is recognised **on your device** by an open-source engine whose vocabulary is exactly the current list: what you say is matched to an item before anything happens, and anything else is answered *"not one of the choices"* — **nothing runs**. A **final** action (for example *Export*) waits for you to say **yes**. The English speech model (39 MB) downloads **once**, the first time you press Listen, and then stays in your browser.
+Press **Listen** under the box (in the ERP: **Talk** in the How To panel) and say any item on the list. Speech is recognised **on your device**: by the browser's own on-device recogniser when it has one (nothing to download), otherwise by an open-source engine whose vocabulary is exactly the current list. A network recogniser is never used. Either way, what you say is matched to an item before anything happens, and anything else is answered *"not one of the choices"* — **nothing runs**. A **final** action (for example *Export*) waits for you to say **yes**. When the open-source engine is needed, its English speech model (39 MB) downloads **once**, the first time you press Listen, and then stays in your browser. Replies are spoken by your device's own voice; a speaker button turns them off.
 
 ## What it does not do (yet)
 
 - It answers only what is in the tree. A genuinely new kind of question is refused, never guessed.
 - With the viewer and the ERP **both** open, the NL tab stays with the first one until it closes (one tree with two roots is the next step).
 - Voice has been tested with clean recorded speech; a noisy room is not yet measured.
+- In the viewer, Talk is still in the separate NL tab; moving it into the viewer's own *Find › Ask* panel is the next step.
 
 ## Prior art
 
