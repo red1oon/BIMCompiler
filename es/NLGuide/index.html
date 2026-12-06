@@ -769,6 +769,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#on-the-phone-the-arrow-cue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On the phone: the arrow cue
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#by-voice" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3548,6 +3559,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#on-the-phone-the-arrow-cue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On the phone: the arrow cue
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#by-voice" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3688,6 +3710,19 @@
 <p><strong>21. A category by voice.</strong> Say a storey or a discipline, e.g. <em>Level 1</em>: it does exactly what tapping it does — the elements are selected and the cost bar appears — and Talk reads the bar back: <em>"Level 1: 1505 elements, cost USD 3,011,829.51."</em></p>
 <p><strong>22. Send it to the ERP.</strong> With the cost bar showing, say <strong>send to ERP</strong>. This writes records in another system, so Talk first asks <em>"Say yes to run send to ERP"</em> — only <strong>yes</strong> sends it; <strong>no</strong> sends nothing. Then it reads the page's own result, e.g. <em>"Project Order: 13 lines, contract USD 3,011,830 (saved). Linked as HHS_Office_Federated #990001."</em> Its <strong>open ↗</strong> link opens the ERP straight on that order when you are already signed in to the ERP on this device (otherwise the ERP's login screen comes first). In the ERP, <em>number nine nine zero zero zero one</em> finds it too (item 18).</p>
 <p><strong>23. Three sizes.</strong> The panel can be <strong>open</strong>, folded to just the <strong>Talk</strong> pill, or <strong>audio only</strong>: the panel is put away, answers and choices are spoken, and the only thing on screen is a small dot while the microphone is on (a live microphone is never invisible). Your device remembers the size you chose.</p>
+<p><strong>24. "And on level two" — right after a count.</strong> Ask <em>how many doors</em> (<em>"There are 133 doors."</em>), then say <strong>and on level two</strong>: the answer keeps your question and changes only the storey — <em>"There are 39 doors on Level 2 (follow-up of how many doors)."</em> (HHS Office). Every storey of the open model is offered this way, in its own name. The phrase is <strong>heard only right after a count</strong>: after a list, a storey you picked, a refusal or a reset it is not listened for, so it can never be mistaken for something else. Saying just <strong>Level 2</strong> still does what tapping it does — it selects the storey. Typing <em>and on level 2</em> works too.</p>
+<p><strong>25. Leave walk mode?</strong> Walk mode no longer ends by accident. Pressing the <strong>Walk</strong> button while you are walking asks <em>"Leave walk mode?"</em> with two buttons, <strong>Stay</strong> and <strong>Leave</strong>. With Talk listening it is also said aloud, and only <strong>yes</strong> leaves. <strong>No</strong>, <strong>Stay</strong> or the <strong>Escape</strong> key keeps you walking (by voice: <em>"Staying in walk mode."</em>). Opening <strong>Find</strong> does not leave the walk — Find now opens beside it. A route started during your own walk, then stopped, does not end the walk either.</p>
+<p><strong>26. A category said while walking.</strong> Say <em>Level 1</em> while you are walking: the elements are selected and the cost bar appears as usual, but the camera <strong>stays where you are</strong> — it does not fly out to the building overview. (Not walking, the camera frames the selection as before.)</p>
+<p><strong>27. Send to ERP with no network.</strong> The first time you select something in Find (or send to ERP) while online, the ERP's data is downloaded and <strong>kept on this device</strong>. After that, <em>send to ERP</em> works without a connection. If you go offline <strong>before</strong> it was ever downloaded, you are told at once — <em>"The ERP data is not on this device yet. Connect once to download it."</em> — instead of waiting. If the network is only cut while the phone still thinks it is online, the browser's own waiting time applies: that case is not shortened yet.</p>
+<h2 id="on-the-phone-the-arrow-cue">On the phone: the arrow cue<a class="headerlink" href="#on-the-phone-the-arrow-cue" title="Permanent link">&para;</a></h2>
+<p>A small arrow at the top of the viewer that points to what you selected and says how far away it is. It is <strong>off by default</strong>; turn it on by adding <code>?hud=1</code> to the viewer's address. Nothing extra is downloaded when it is off.</p>
+<ul>
+<li><strong>What it shows:</strong> an arrow, a distance such as <em>12 m</em> (under 10 m, one decimal, e.g. <em>5.5 m</em>), and a short name of at most three words. Arrow straight up = straight ahead; to the right = on your right; down = behind you.</li>
+<li><strong>What it points at:</strong> whatever you selected in Find — a storey or discipline you tapped or said, or a list. Nothing selected, no cue.</li>
+<li><strong>Walking:</strong> the target is the <strong>nearest selected element</strong>, and the name is its type, for example <em>Door · 12 m</em> (say <em>doors</em> to point at doors). The nearest is judged along the floor. Not walking, it points to the middle of the whole selection and names it, for example <em>Level 2</em>.</li>
+<li><strong>It follows you:</strong> turn the phone and the arrow turns; walk and the distance changes. It redraws only when the arrow moves by about 2 degrees or the distance by half a metre.</li>
+</ul>
+<p><strong>Honest edges.</strong> The arrow is relative to <strong>the model's own north</strong>, which on a site with a rotated project is not compass north. The distance is <strong>horizontal</strong>; a target on another floor shows the same distance as one beside it. The phone's compass has only been tried with simulated turns, <strong>not yet on a real phone</strong>. Only a Find selection can be a target — not a clash or a route. Viewed from the orbit camera, a whole-building selection is tens of metres away and reads as a demo; the cue is meant for walk mode.</p>
 <h2 id="by-voice">By voice<a class="headerlink" href="#by-voice" title="Permanent link">&para;</a></h2>
 <p>Press <strong>Listen</strong> under the box (in the ERP and in Find › Ask: <strong>Talk</strong>) and speak in <strong>single words</strong>. Speech is recognised <strong>on your device</strong>: by the browser's own on-device recogniser when it has one (nothing to download), otherwise by an open-source engine that downloads its English model (39 MB) <strong>once</strong> and then works offline. A network recogniser is never used. Replies are spoken by your device's own voice; a speaker button turns them off.</p>
 <p><strong>The words.</strong> At any moment the recogniser listens only for the words that make sense right then — that is what makes it reliable:</p>
@@ -3730,6 +3765,7 @@
 <li>It answers only what is in the tree. A genuinely new kind of question is refused, never guessed.</li>
 <li>With the viewer and the ERP <strong>both</strong> open, the NL tab stays with the first one until it closes (one tree with two roots is the next step).</li>
 <li>Voice has been tested with clean recorded speech; a noisy room is not yet measured.</li>
+<li>The arrow cue's compass has not yet been tried on a real phone (see <em>On the phone: the arrow cue</em>).</li>
 </ul>
 <h2 id="prior-art">Prior art<a class="headerlink" href="#prior-art" title="Permanent link">&para;</a></h2>
 <p>This builds on known ideas, and we name them: menu-based natural language (NLMenu, Texas Instruments, 1983), per-dialog speech grammars (VoiceXML / SRGS), offline voice on fixed sentence lists (Rhasspy), "what can I say" (Windows Voice Access, Talon), suggestions from the data's own words (ThoughtSpot, Power BI Q&amp;A), answer-or-refuse (PRECISE), typed schema trees (GraphQL), focus+context trees (the hyperbolic browser, Xerox PARC 1995), impact highlighting (data-lineage tools), and patents on voice commands tied to the menu on screen (US5890122, US20060136221, US20150279389, US10019993). What we combine: the tree is read from <strong>your own model and dictionary</strong>, the same tree is typed, drawn and spoken, impact is <strong>measured</strong> from your own operation log, and it all runs in your browser with no server.</p>
