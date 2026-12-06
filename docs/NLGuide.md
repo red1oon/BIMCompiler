@@ -91,6 +91,25 @@ In the viewer you no longer need the NL tab either: **Find › Ask** has the sam
 
 **23. Three sizes.** The panel can be **open**, folded to just the **Talk** pill, or **audio only**: the panel is put away, answers and choices are spoken, and the only thing on screen is a small dot while the microphone is on (a live microphone is never invisible). Your device remembers the size you chose.
 
+**24. "And on level two" — right after a count.** Ask *how many doors* (*"There are 133 doors."*), then say **and on level two**: the answer keeps your question and changes only the storey — *"There are 39 doors on Level 2 (follow-up of how many doors)."* (HHS Office). Every storey of the open model is offered this way, in its own name. The phrase is **heard only right after a count**: after a list, a storey you picked, a refusal or a reset it is not listened for, so it can never be mistaken for something else. Saying just **Level 2** still does what tapping it does — it selects the storey. Typing *and on level 2* works too.
+
+**25. Leave walk mode?** Walk mode no longer ends by accident. Pressing the **Walk** button while you are walking asks *"Leave walk mode?"* with two buttons, **Stay** and **Leave**. With Talk listening it is also said aloud, and only **yes** leaves. **No**, **Stay** or the **Escape** key keeps you walking (by voice: *"Staying in walk mode."*). Opening **Find** does not leave the walk — Find now opens beside it. A route started during your own walk, then stopped, does not end the walk either.
+
+**26. A category said while walking.** Say *Level 1* while you are walking: the elements are selected and the cost bar appears as usual, but the camera **stays where you are** — it does not fly out to the building overview. (Not walking, the camera frames the selection as before.)
+
+**27. Send to ERP with no network.** The first time you select something in Find (or send to ERP) while online, the ERP's data is downloaded and **kept on this device**. After that, *send to ERP* works without a connection. If you go offline **before** it was ever downloaded, you are told at once — *"The ERP data is not on this device yet. Connect once to download it."* — instead of waiting. If the network is only cut while the phone still thinks it is online, the browser's own waiting time applies: that case is not shortened yet.
+
+## On the phone: the arrow cue
+
+A small arrow at the top of the viewer that points to what you selected and says how far away it is. It is **off by default**; turn it on by adding `?hud=1` to the viewer's address. Nothing extra is downloaded when it is off.
+
+- **What it shows:** an arrow, a distance such as *12 m* (under 10 m, one decimal, e.g. *5.5 m*), and a short name of at most three words. Arrow straight up = straight ahead; to the right = on your right; down = behind you.
+- **What it points at:** whatever you selected in Find — a storey or discipline you tapped or said, or a list. Nothing selected, no cue.
+- **Walking:** the target is the **nearest selected element**, and the name is its type, for example *Door · 12 m* (say *doors* to point at doors). The nearest is judged along the floor. Not walking, it points to the middle of the whole selection and names it, for example *Level 2*.
+- **It follows you:** turn the phone and the arrow turns; walk and the distance changes. It redraws only when the arrow moves by about 2 degrees or the distance by half a metre.
+
+**Honest edges.** The arrow is relative to **the model's own north**, which on a site with a rotated project is not compass north. The distance is **horizontal**; a target on another floor shows the same distance as one beside it. The phone's compass has only been tried with simulated turns, **not yet on a real phone**. Only a Find selection can be a target — not a clash or a route. Viewed from the orbit camera, a whole-building selection is tens of metres away and reads as a demo; the cue is meant for walk mode.
+
 ## By voice
 
 Press **Listen** under the box (in the ERP and in Find › Ask: **Talk**) and speak in **single words**. Speech is recognised **on your device**: by the browser's own on-device recogniser when it has one (nothing to download), otherwise by an open-source engine that downloads its English model (39 MB) **once** and then works offline. A network recogniser is never used. Replies are spoken by your device's own voice; a speaker button turns them off.
@@ -118,6 +137,7 @@ While it is reading you choices, say **stop** first if you want to ask something
 - It answers only what is in the tree. A genuinely new kind of question is refused, never guessed.
 - With the viewer and the ERP **both** open, the NL tab stays with the first one until it closes (one tree with two roots is the next step).
 - Voice has been tested with clean recorded speech; a noisy room is not yet measured.
+- The arrow cue's compass has not yet been tried on a real phone (see *On the phone: the arrow cue*).
 
 ## Prior art
 
