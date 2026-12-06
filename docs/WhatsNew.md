@@ -6,6 +6,15 @@ A running log of shipped, user-visible changes across the Modeller, Viewer, ERP/
 module. Internal engineering work (kernel hardening, data-model migrations, CI fixes) isn't listed here —
 only things you'd actually notice using the app. See each app's guide for full how-to detail.
 
+## 2026-12-06
+
+**Talk where you already work** ([the page](NLGuide.md)) — no extra tab needed:
+- **ERP, the How To panel:** a short list as you type, with colour bands (how many records); the answer's row lights up in the menu; its links become buttons; **Talk** answers in one short sentence and offers the next step (yes / no / next).
+- **ERP, any record by its number:** type `#990001` or say *number nine nine zero zero zero one* — a document number first, then the record number in any window your role can open.
+- **Viewer, Find › Ask:** **Talk** asks out loud; say a storey or discipline to select it and hear its cost; say *send to ERP* and then *yes* to make a Project Order.
+- **Three sizes:** open, just the Talk button, or audio only (a small dot shows whenever the microphone is on).
+- **The viewer's link to a Project Order** opens the ERP straight on it when you are already signed in on this device.
+
 ## 2026-12-04
 
 **Talk to your building and your books — the NL tab** ([the page](NLGuide.md)) — one box, one tree: type or say a few words and the answer, the next step and what it touches appear around the box; the BIM model and the ERP the same way; offline, no language model.

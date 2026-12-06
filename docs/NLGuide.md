@@ -79,6 +79,18 @@ If you only use the ERP, you do not need the NL tab. The ERP's **How To** panel 
 
 **19. Words that always work.** **what can I say** lists the choices for the current answer · **Menu** puts the cursor in the menu's own filter box · **reset** or **start over** clears the box · **shutdown** or **close all**, said **twice** within 20 seconds, closes everything (once is never enough).
 
+## Talk in the viewer's own Find › Ask
+
+In the viewer you no longer need the NL tab either: **Find › Ask** has the same **Talk** button.
+
+**20. Ask out loud.** Open Find › Ask, press **Talk** and say *how many doors*: the answer shows as usual and is spoken as one sentence, *"There are 133 doors."* (HHS Office, the whole building). Suggestions in the list carry the same colour bands as the tree (how much of the building each covers); actions are outlined.
+
+**21. A category by voice.** Say a storey or a discipline, e.g. *Level 1*: it does exactly what tapping it does — the elements are selected and the cost bar appears — and Talk reads the bar back: *"Level 1: 1505 elements, cost USD 3,011,829.51."*
+
+**22. Send it to the ERP.** With the cost bar showing, say **send to ERP**. This writes records in another system, so Talk first asks *"Say yes to run send to ERP"* — only **yes** sends it; **no** sends nothing. Then it reads the page's own result, e.g. *"Project Order: 13 lines, contract USD 3,011,830 (saved). Linked as HHS_Office_Federated #990001."* Its **open ↗** link opens the ERP straight on that order when you are already signed in to the ERP on this device (otherwise the ERP's login screen comes first). In the ERP, *number nine nine zero zero zero one* finds it too (item 18).
+
+**23. Three sizes.** The panel can be **open**, folded to just the **Talk** pill, or **audio only**: the panel is put away, answers and choices are spoken, and the only thing on screen is a small dot while the microphone is on (a live microphone is never invisible). Your device remembers the size you chose.
+
 ## By voice
 
 Press **Listen** under the box (in the ERP: **Talk** in the How To panel) and say any item on the list. Speech is recognised **on your device**: by the browser's own on-device recogniser when it has one (nothing to download), otherwise by an open-source engine whose vocabulary is exactly the current list. A network recogniser is never used. Either way, what you say is matched to an item before anything happens, and anything else is answered *"not one of the choices"* — **nothing runs**. A **final** action (for example *Export*) waits for you to say **yes**. When the open-source engine is needed, its English speech model (39 MB) downloads **once**, the first time you press Listen, and then stays in your browser. Replies are spoken by your device's own voice; a speaker button turns them off.
@@ -88,7 +100,6 @@ Press **Listen** under the box (in the ERP: **Talk** in the How To panel) and sa
 - It answers only what is in the tree. A genuinely new kind of question is refused, never guessed.
 - With the viewer and the ERP **both** open, the NL tab stays with the first one until it closes (one tree with two roots is the next step).
 - Voice has been tested with clean recorded speech; a noisy room is not yet measured.
-- In the viewer, Talk is still in the separate NL tab; moving it into the viewer's own *Find › Ask* panel is the next step.
 
 ## Prior art
 
