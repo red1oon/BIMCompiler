@@ -53,7 +53,7 @@ The **One** tab is the box-in-the-middle view described here; **Talk** and **Map
 
 **9. When it does not understand.** *which walls are next to the stairs* is refused (a relation it cannot answer soundly) — and offers questions it **can** answer, built from your own words, e.g. *compare walls vs stairs*.
 
-**10. Help.** Say or type **help me**: the viewer opens *Find › Ask*, and the NL tab lists what you can say right here.
+**10. Help.** Type **help me**: the viewer opens *Find › Ask*, and the NL tab lists what you can say right here. Say **help** to hear what you can say.
 
 ## Examples — the ERP
 
@@ -63,7 +63,7 @@ The **One** tab is the box-in-the-middle view described here; **Talk** and **Map
 
 **13. What did that change?** After a process runs, the windows whose records it really changed light up — read from the ERP's operation log, not guessed from a schema.
 
-**14. Help in the ERP.** **help me** opens the ERP's *How To* panel for the window you are in, with its question box ready.
+**14. Help in the ERP.** Type **help me**: the ERP's *How To* panel opens for the window you are in, with its question box ready.
 
 ## Talk in the ERP's own help panel — no extra tab
 
@@ -77,7 +77,7 @@ If you only use the ERP, you do not need the NL tab. The ERP's **How To** panel 
 
 **18. A document or a record by its number.** Type `#200000`, or say **number** and the digits (*"number two zero zero zero zero zero"*): that sales invoice opens, read-only, and the ERP says *"Document 200000: opened."* A document number is tried first; if there is none, the number is looked up as the record number of every window your role can open. One match opens it (*"Project 990001: opened."*); if several windows hold that number you get a list and say **open** and the window's name, for example *"open Project"*. No match says *"No document or record …"*.
 
-**19. Words that always work.** **what can I say** lists the choices for the current answer · **Menu** puts the cursor in the menu's own filter box · **reset** or **start over** clears the box · **shutdown** or **close all**, said **twice** within 20 seconds, closes everything (once is never enough).
+**19. Words that always work.** **help** says the choices for the current answer · **menu** puts the cursor in the menu's own filter box · **clear** empties the box · **shutdown**, said **twice** within 20 seconds, closes everything (once is never enough) · **thanks** stops listening (*"You're welcome. Tap Talk when you want to speak again."*). Typing still accepts the longer forms (*what can I say*, *reset*, *start over*, *close all*).
 
 ## Talk in the viewer's own Find › Ask
 
@@ -93,7 +93,25 @@ In the viewer you no longer need the NL tab either: **Find › Ask** has the sam
 
 ## By voice
 
-Press **Listen** under the box (in the ERP: **Talk** in the How To panel) and say any item on the list. Speech is recognised **on your device**: by the browser's own on-device recogniser when it has one (nothing to download), otherwise by an open-source engine whose vocabulary is exactly the current list. A network recogniser is never used. Either way, what you say is matched to an item before anything happens, and anything else is answered *"not one of the choices"* — **nothing runs**. A **final** action (for example *Export*) waits for you to say **yes**. When the open-source engine is needed, its English speech model (39 MB) downloads **once**, the first time you press Listen, and then stays in your browser. Replies are spoken by your device's own voice; a speaker button turns them off.
+Press **Listen** under the box (in the ERP and in Find › Ask: **Talk**) and speak in **single words**. Speech is recognised **on your device**: by the browser's own on-device recogniser when it has one (nothing to download), otherwise by an open-source engine that downloads its English model (39 MB) **once** and then works offline. A network recogniser is never used. Replies are spoken by your device's own voice; a speaker button turns them off.
+
+**The words.** At any moment the recogniser listens only for the words that make sense right then — that is what makes it reliable:
+
+| When | Say |
+|---|---|
+| it offers you a choice | **yes** · **no** (or **next**) · **more** · **repeat** · **back** · **stop** |
+| any time | **help** · **menu** · **clear** · **shutdown** (twice) · **thanks** |
+| sound | **louder** · **softer** · **slower** · **faster** (remembered on this device) |
+| a record by number (ERP) | **number**, then the digits |
+| a final step (send to ERP, close, share) | only **yes** runs it; **no** cancels |
+
+While it is reading you choices, say **stop** first if you want to ask something new.
+
+**When it does not catch you,** it says so and shows the same line: *"Sorry, I didn't catch that. Say it again, or say help."* After a second miss it suggests a quieter place or typing, and offers to take your words **letter by letter**: say **yes**, then spell with **alpha, bravo, charlie** …; each letter narrows the list, and when a few names are left it offers them. (The letter X cannot be heard yet: the offline model has no "x-ray".) A word it is unsure of is treated as a miss, never guessed; nothing ever runs on a miss.
+
+**Interrupt it:** hold the **Talk** button — its voice stops at once and it listens; let go to send. A tap still turns listening on and off.
+
+**Honest limits:** the voice tests so far used clean synthetic speech; real voices, accents and a noisy site are not yet measured.
 
 ## What it does not do (yet)
 
