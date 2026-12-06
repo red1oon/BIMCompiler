@@ -1,6 +1,6 @@
 # BIM OOTB — Browser Viewer User Guide
 
-*New: [talk to it — the NL tab](NLGuide.md) (type or say what you need; the answer and the next step appear around the box).*
+*New: [talk to it — the NL tab](NLGuide.md) (type or say what you need; the answer and the next step appear around the box). Now also inside **Find › Ask**: press **Talk**, ask out loud, say a storey or discipline to price it, and say "send to ERP" (then "yes") to make a Project Order — see [Talk in Find › Ask](NLGuide.md#talk-in-the-viewers-own-find-ask).*
 *[← Back to the **User Guide**](USER_GUIDE.md) · [Home](index.md)*
 
 
@@ -184,6 +184,8 @@ The command line itself is explained in the [Fast Script Guide](FastScriptGuide.
 
 > **New: Ask.** Pick a question, get a computed answer, save the answers as one Excel file for your own AI —
 > **[Viewer Ask — First Steps](AskFirstSteps.md)** (5 minutes).
+>
+> **New: Talk in Ask.** The **Talk** button in Ask lets you say the question, a storey or discipline (it selects it and reads the cost), or *send to ERP* (only after you say *yes*). The panel can fold to the Talk button or to audio only — **[Talk in Find › Ask](NLGuide.md#talk-in-the-viewers-own-find-ask)**.
 
 The **Find** panel is the Viewer's search/navigate surface: a text or voice query box up top, and a
 single axis toggle underneath that re-groups the whole element tree (by storey, discipline, room,
