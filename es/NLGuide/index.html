@@ -758,6 +758,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#talk-in-the-viewers-own-find-ask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Talk in the viewer's own Find › Ask
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#by-voice" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3526,6 +3537,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#talk-in-the-viewers-own-find-ask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Talk in the viewer's own Find › Ask
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#by-voice" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3660,6 +3682,12 @@
 <p><strong>17. Talk.</strong> Press <strong>Talk</strong> above the box (it turns to <em>Listening</em>, with a moving waveform) and say a menu name, for example <em>Open Requisitions</em>. The ERP answers in one short sentence, <em>"Open Requisitions: a report."</em>, then offers the next step: <em>"Do you want to run Open Requisitions?"</em> <strong>yes</strong> runs it (its parameter dialog opens, where you confirm), <strong>no</strong> or <strong>next</strong> moves to the next offer. Later offers are short keywords (<em>"New?"</em>). Something already done is not offered again. While Talk is on, a question you <strong>type</strong> is answered aloud too.</p>
 <p><strong>18. A document or a record by its number.</strong> Type <code>#200000</code>, or say <strong>number</strong> and the digits (<em>"number two zero zero zero zero zero"</em>): that sales invoice opens, read-only, and the ERP says <em>"Document 200000: opened."</em> A document number is tried first; if there is none, the number is looked up as the record number of every window your role can open. One match opens it (<em>"Project 990001: opened."</em>); if several windows hold that number you get a list and say <strong>open</strong> and the window's name, for example <em>"open Project"</em>. No match says <em>"No document or record …"</em>.</p>
 <p><strong>19. Words that always work.</strong> <strong>what can I say</strong> lists the choices for the current answer · <strong>Menu</strong> puts the cursor in the menu's own filter box · <strong>reset</strong> or <strong>start over</strong> clears the box · <strong>shutdown</strong> or <strong>close all</strong>, said <strong>twice</strong> within 20 seconds, closes everything (once is never enough).</p>
+<h2 id="talk-in-the-viewers-own-find-ask">Talk in the viewer's own Find › Ask<a class="headerlink" href="#talk-in-the-viewers-own-find-ask" title="Permanent link">&para;</a></h2>
+<p>In the viewer you no longer need the NL tab either: <strong>Find › Ask</strong> has the same <strong>Talk</strong> button.</p>
+<p><strong>20. Ask out loud.</strong> Open Find › Ask, press <strong>Talk</strong> and say <em>how many doors</em>: the answer shows as usual and is spoken as one sentence, <em>"There are 133 doors."</em> (HHS Office, the whole building). Suggestions in the list carry the same colour bands as the tree (how much of the building each covers); actions are outlined.</p>
+<p><strong>21. A category by voice.</strong> Say a storey or a discipline, e.g. <em>Level 1</em>: it does exactly what tapping it does — the elements are selected and the cost bar appears — and Talk reads the bar back: <em>"Level 1: 1505 elements, cost USD 3,011,829.51."</em></p>
+<p><strong>22. Send it to the ERP.</strong> With the cost bar showing, say <strong>send to ERP</strong>. This writes records in another system, so Talk first asks <em>"Say yes to run send to ERP"</em> — only <strong>yes</strong> sends it; <strong>no</strong> sends nothing. Then it reads the page's own result, e.g. <em>"Project Order: 13 lines, contract USD 3,011,830 (saved). Linked as HHS_Office_Federated #990001."</em> Its <strong>open ↗</strong> link opens the ERP straight on that order when you are already signed in to the ERP on this device (otherwise the ERP's login screen comes first). In the ERP, <em>number nine nine zero zero zero one</em> finds it too (item 18).</p>
+<p><strong>23. Three sizes.</strong> The panel can be <strong>open</strong>, folded to just the <strong>Talk</strong> pill, or <strong>audio only</strong>: the panel is put away, answers and choices are spoken, and the only thing on screen is a small dot while the microphone is on (a live microphone is never invisible). Your device remembers the size you chose.</p>
 <h2 id="by-voice">By voice<a class="headerlink" href="#by-voice" title="Permanent link">&para;</a></h2>
 <p>Press <strong>Listen</strong> under the box (in the ERP: <strong>Talk</strong> in the How To panel) and say any item on the list. Speech is recognised <strong>on your device</strong>: by the browser's own on-device recogniser when it has one (nothing to download), otherwise by an open-source engine whose vocabulary is exactly the current list. A network recogniser is never used. Either way, what you say is matched to an item before anything happens, and anything else is answered <em>"not one of the choices"</em> — <strong>nothing runs</strong>. A <strong>final</strong> action (for example <em>Export</em>) waits for you to say <strong>yes</strong>. When the open-source engine is needed, its English speech model (39 MB) downloads <strong>once</strong>, the first time you press Listen, and then stays in your browser. Replies are spoken by your device's own voice; a speaker button turns them off.</p>
 <h2 id="what-it-does-not-do-yet">What it does not do (yet)<a class="headerlink" href="#what-it-does-not-do-yet" title="Permanent link">&para;</a></h2>
@@ -3667,7 +3695,6 @@
 <li>It answers only what is in the tree. A genuinely new kind of question is refused, never guessed.</li>
 <li>With the viewer and the ERP <strong>both</strong> open, the NL tab stays with the first one until it closes (one tree with two roots is the next step).</li>
 <li>Voice has been tested with clean recorded speech; a noisy room is not yet measured.</li>
-<li>In the viewer, Talk is still in the separate NL tab; moving it into the viewer's own <em>Find › Ask</em> panel is the next step.</li>
 </ul>
 <h2 id="prior-art">Prior art<a class="headerlink" href="#prior-art" title="Permanent link">&para;</a></h2>
 <p>This builds on known ideas, and we name them: menu-based natural language (NLMenu, Texas Instruments, 1983), per-dialog speech grammars (VoiceXML / SRGS), offline voice on fixed sentence lists (Rhasspy), "what can I say" (Windows Voice Access, Talon), suggestions from the data's own words (ThoughtSpot, Power BI Q&amp;A), answer-or-refuse (PRECISE), typed schema trees (GraphQL), focus+context trees (the hyperbolic browser, Xerox PARC 1995), impact highlighting (data-lineage tools), and patents on voice commands tied to the menu on screen (US5890122, US20060136221, US20150279389, US10019993). What we combine: the tree is read from <strong>your own model and dictionary</strong>, the same tree is typed, drawn and spoken, impact is <strong>measured</strong> from your own operation log, and it all runs in your browser with no server.</p>
