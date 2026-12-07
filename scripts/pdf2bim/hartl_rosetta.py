@@ -1,7 +1,10 @@
 # ⚠ DO NOT REMOVE — PDF2BIM_VECTOR_PROBE.md §57: a published German house plan read against the answers it prints (room areas, overall size). Read the log after every run (§HR lines).
-# Implementing PDF2BIM_VECTOR_PROBE.md §57 — Witness: W-S57a (per plan: scale axes agree, labels matched, area error), falsifier (labels of another plan must not fit)
-# Usage: python3 -P hartl_rosetta.py <plan.png> [<labels_from.png>] [--outline] [--shuffle]   -> one JSON line '§HR_JSON {...}' + § lines
+# Implementing PDF2BIM_VECTOR_PROBE.md §57 + §64.1 — Witness: W-S57a, W-S64a/b/c (per plan: scale axes agree, labels matched, area error), falsifier (labels of another plan must not fit)
+# Usage: python3 -P hartl_rosetta.py <plan.png> [<labels_from.png>] [--outline] [--shuffle] [--openings] [--shuffle-openings] [--open-values-from=<plan>]   -> one JSON line '§HR_JSON {...}' + § lines
 #   §57.2: when the overall-size path does not give a scale, the scale comes from a CONSENSUS of (size label x outline segment) pairs; --shuffle = the falsifier (label values shuffled among the plan's own labels)
+#   §64 R1 (--openings): a scale from the printed opening sizes '<w>/<h>' cm, each label paired by POSITION with the wall gap at its leader stroke; consensus of
+#   gap_px / w over >= 3 labels. Falsifiers: --shuffle-openings (values shuffled among the plan's own labels), --open-values-from=<plan> (another plan's values).
+#   Both scales present and > 4 % apart -> INCONCLUSIVE 'two scale sources disagree' (room areas never choose a scale).
 #   READ (OCR, tesseract as §43/§54.2): the overall size labels 'x,xx m' outside the house (horizontal = width, vertical = depth), the room area labels 'xx,xx m2' inside it.
 #   MEASURED (geometry, no OCR): walls = dark ink (grey < WALL_CUT) after removing strokes thinner than 3 px (text, leaders); the house = the largest wall body; scale = its
 #   outer bbox / the READ size per axis; rooms = regions of the house interior the walls enclose once door gaps (<= DOOR_M along a wall line) are bridged. A region holding
@@ -10,64 +13,22 @@ import sys, os, re, json, subprocess, tempfile
 import numpy as np
 from PIL import Image
 from collections import deque
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # -P drops the script's own folder; the helpers live beside it
+from hartl_common import ocr, morph, opening3, close_line, components, runlen, house_walls, silhouette, wall_thickness_px, bridge_gaps
 
 WALL_CUT, DOOR_M, ZOOM = 140, 1.0, 4
 def log(*a): print(*a, flush=True)
 SHUFFLE = '--shuffle' in sys.argv; OUTLINE = '--outline' in sys.argv or SHUFFLE  # §57.2 RESULT: the outline consensus FAILED its falsifier -> opt-in only
+SHUF_OPEN = '--shuffle-openings' in sys.argv; OPEN_FROM = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--open-values-from=')), None)
+OPENINGS = '--openings' in sys.argv or SHUF_OPEN or OPEN_FROM is not None   # §64.1: default OFF until §64.3 passes
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 src = ARGS[0]; lab_src = ARGS[1] if len(ARGS) > 1 else src
 name = os.path.basename(src)
 
-def ocr(img, psm='11', cut=WALL_CUT):
-    """tesseract tsv on an upscaled copy, thresholded at `cut` (None = the grey page): [(text, x0, y0, x1, y1) in the copy's px / ZOOM]"""
-    big = img.resize((img.width * ZOOM, img.height * ZOOM), Image.LANCZOS)
-    if cut: big = big.point(lambda v: 0 if v < cut else 255)
-    fd, p = tempfile.mkstemp(suffix='.png'); os.close(fd); big.save(p)
-    r = subprocess.run(['tesseract', p, '-', '--psm', psm, 'tsv'], capture_output=True, text=True); os.remove(p)
-    out = []
-    for ln in r.stdout.splitlines()[1:]:
-        f = ln.split('\t')
-        if len(f) == 12 and f[11].strip() and float(f[10]) > 30:
-            x, y, w, h = (int(f[i]) / ZOOM for i in (6, 7, 8, 9)); out.append((f[11].strip(), x, y, x + w, y + h))
-    return out
-
-def morph(M, k, axis, op):
-    """1-D dilation / erosion of a bool mask with a line of k px along axis (0 = vertical, 1 = horizontal), numpy only"""
-    R = M.copy(); r = k // 2
-    for s in range(-r, k - r):
-        if s == 0: continue
-        S = np.roll(M, s, axis=axis)
-        if s > 0: (S.__setitem__((slice(0, s),) if axis == 0 else (slice(None), slice(0, s)), op == 'erode'))
-        else: (S.__setitem__((slice(s, None),) if axis == 0 else (slice(None), slice(s, None)), op == 'erode'))
-        R = (R | S) if op == 'dilate' else (R & S)
-    return R
-def opening3(M): return morph(morph(morph(morph(M, 3, 0, 'erode'), 3, 1, 'erode'), 3, 0, 'dilate'), 3, 1, 'dilate')
-def close_line(M, k, axis): return morph(morph(M, k, axis, 'dilate'), k, axis, 'erode')
-
-def components(M):
-    H, W = M.shape; lab = np.zeros((H, W), np.int32); n = 0; info = []
-    for y in range(H):
-        for x in np.where(M[y] & (lab[y] == 0))[0]:
-            if lab[y, x]: continue
-            n += 1; q = deque([(y, x)]); lab[y, x] = n; cnt = 0; edge = False; y0 = y1 = y; x0 = x1 = x
-            while q:
-                cy, cx = q.popleft(); cnt += 1; y0 = min(y0, cy); y1 = max(y1, cy); x0 = min(x0, cx); x1 = max(x1, cx)
-                for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                    yy, xx = cy + dy, cx + dx
-                    if 0 <= yy < H and 0 <= xx < W:
-                        if M[yy, xx] and not lab[yy, xx]: lab[yy, xx] = n; q.append((yy, xx))
-                    else: edge = True
-            info.append(dict(n=n, px=cnt, edge=edge, box=(x0, y0, x1, y1)))
-    return lab, info
-
 img = Image.open(src).convert('L'); g = np.asarray(img).astype(int); H, W = g.shape
-walls = opening3(g < WALL_CUT)
-lab, info = components(walls)
+walls, lab, info, big_c, hw, (X0, Y0, X1, Y1) = house_walls(g, WALL_CUT)
 if not info: sys.exit(log(f'§HR {name} verdict=INCONCLUSIVE no wall ink'))
-# the house = every wall piece of at least 3 % of the wall ink (windows split the outer walls into pieces; posts, arrows, symbols are small)
-tot = sum(c['px'] for c in info); big_c = [c for c in info if c['px'] >= 0.03 * tot]
-X0 = min(c['box'][0] for c in big_c); Y0 = min(c['box'][1] for c in big_c); X1 = max(c['box'][2] for c in big_c); Y1 = max(c['box'][3] for c in big_c)
-hw = np.isin(lab, [c['n'] for c in big_c])
+tot = sum(c['px'] for c in info)
 log(f"§HR_WALLS {name} wall_components={len(info)} house_pieces={len(big_c)} ({sum(c['px'] for c in big_c)} of {tot} px) outer_bbox_px=({X0},{Y0})-({X1},{Y1}) = {X1 - X0 + 1} x {Y1 - Y0 + 1}")
 
 # READ the overall size: 'x,xx m' tokens outside the house bbox; horizontal pass -> width, the 90°-rotated pass -> depth
@@ -90,19 +51,10 @@ oh = overall(TH, inside_h); ov = overall(TCW, in_cw) + overall(TCCW, in_ccw)
 # the OVERALL size is the largest size label on each axis (measured: an L-shaped plan also prints its segment sizes, e.g. 13,30 m with 7,20 / 5,62 / 3,99 m)
 oh = sorted(oh, key=lambda o: -o[0]); ov = sorted(ov, key=lambda o: -o[0])
 log(f"§HR_SIZE_LABELS {name} horizontal={[o[0] for o in oh]} vertical={[o[0] for o in ov]} -> width=max, depth=max")
-def runlen(M, axis):
-    """per pixel: length of the run of M through it along axis"""
-    A = M if axis == 0 else M.T; R = np.zeros(A.shape, int)
-    for j in range(A.shape[1]):
-        col = A[:, j].astype(np.int8); d = np.diff(np.concatenate(([0], col, [0]))); st = np.where(d == 1)[0]; en = np.where(d == -1)[0]
-        for a_, b_ in zip(st, en): R[a_:b_, j] = b_ - a_
-    return R if axis == 0 else R.T
 def outline_scale():
     """§57.2: scale = consensus of (size label value x outline segment length) pairs. Returns (scale or None, why, detail)."""
     import random
-    hwc = close_line(close_line(hw, 9, 0), 9, 1); olab, oinfo = components(~hwc); sil = hwc.copy()
-    for c in oinfo:
-        if not c['edge']: sil[olab == c['n']] = True
+    sil = silhouette(hw)
     ys, xs = np.where(sil)
     if not len(xs): return None, 'no silhouette', {}
     def plateaus(profile, minlen):
@@ -160,7 +112,7 @@ def outline_scale():
         clusters.append((len(sup), s0, mem))
     # PLAUSIBILITY (measured, not typed from the plan): the drawn wall thickness in px = median over the house's wall ink of min(horizontal run, vertical run); a wall of the
     # chain vocabulary is 0.115 .. 0.50 m (DEFAULT, §55.3: 0.115 / 0.175 / 0.365 and exterior up to 0.5), so the scale lies in [t_px / 0.50, t_px / 0.115]. A cluster outside it is chance agreement.
-    hr_, vr_ = runlen(hw, 1), runlen(hw, 0); thick = np.minimum(hr_, vr_)[hw]; t_px = float(np.median(thick)) if len(thick) else 0.0; lo, hi = t_px / 0.50, t_px / 0.115
+    t_px = wall_thickness_px(hw); lo, hi = t_px / 0.50, t_px / 0.115
     log(f"§HR_WALLTHICK {name} median wall thickness {t_px:.1f} px -> plausible scale {lo:.1f}..{hi:.1f} px/m")
     nraw = len(clusters); clusters = [c for c in clusters if lo <= c[1] <= hi]
     log(f"§HR_OUTLINE_BAND {name} clusters {nraw} -> {len(clusters)} inside the plausible band")
@@ -173,15 +125,114 @@ def outline_scale():
     if rivals: return None, 'ambiguous', {}
     return med, '', dict(support=top[0])
 
+# §64.1 R1 — the opening labels and their wall gaps
+def passes(tokens):
+    """ocr3 output -> its passes (split at the empty separator token)"""
+    out, cur = [], []
+    for t in tokens:
+        if t[0] == '': out.append(cur); cur = []
+        else: cur.append(t)
+    return out + ([cur] if cur else [])
+def open_labels(th, tcw, tccw, H_, W_):
+    """READ '<w>' over '<h>' (stacked, same pass) and one-line '<w>/<h>' tokens -> [dict(w, h, wall 'V'|'H', along, perp)] in page px, deduped by position (8 px)"""
+    to_page = {0: lambda x, y: (x, y), -90: lambda x, y: (y, H_ - 1 - x), 90: lambda x, y: (W_ - 1 - y, x)}
+    labs = []
+    for rot, toks in ((0, th), (-90, tcw), (90, tccw)):
+        for ps in passes(toks):
+            ints = [t for t in ps if re.fullmatch(r'\d{2,3}', t[0])]
+            for a in ints:
+                lh = a[4] - a[2]; ax = (a[1] + a[3]) / 2
+                for b in ints:
+                    if b is a or not (abs(ax - (b[1] + b[3]) / 2) < 1.5 * lh and 0.8 * lh < b[2] - a[2] < 2.6 * lh): continue
+                    (wx, wy), (hx, hy) = to_page[rot](ax, (a[2] + a[4]) / 2), to_page[rot]((b[1] + b[3]) / 2, (b[2] + b[4]) / 2)
+                    # stacked: the fraction stroke runs perpendicular to the wall; upright text -> a vertical wall, rotated -> a horizontal wall
+                    labs.append(dict(w=int(a[0]), h=int(b[0]), wall='V' if rot == 0 else 'H', along=(wy + hy) / 2 if rot == 0 else (wx + hx) / 2, perp=(wx + hx) / 2 if rot == 0 else (wy + hy) / 2))
+            for t in ps:
+                m = re.fullmatch(r'(\d{2,3})/(\d{2,3})', t[0])
+                if not m: continue
+                cx, cy = to_page[rot]((t[1] + t[3]) / 2, (t[2] + t[4]) / 2)
+                # one line: the label runs along the wall
+                labs.append(dict(w=int(m.group(1)), h=int(m.group(2)), wall='H' if rot == 0 else 'V', along=cx if rot == 0 else cy, perp=cy if rot == 0 else cx))
+    out = []
+    for L in labs:
+        if not 40 <= L['w'] <= 400: continue
+        if not any(abs(L['along'] - q['along']) <= 8 and abs(L['perp'] - q['perp']) <= 8 and L['wall'] == q['wall'] for q in out): out.append(L)
+    return out
+def gap_of(L):
+    """MEASURED: march from the label perpendicular to the wall; the first wall band with ink on both sides of the stroke and none on it -> gap px (median over the band)"""
+    M = walls if L['wall'] == 'V' else walls.T          # columns of M are steps of the march
+    a = int(round(L['along'])); R = int(0.3 * max(H, W)); best = None
+    if not 0 <= a < M.shape[0]: return None, 'stroke off the page'
+    for d in (1, -1):
+        gaps = []
+        for k in range(int(0.35 * max(H, W))):
+            p = int(round(L['perp'])) + d * k
+            if not 0 <= p < M.shape[1] or M[a, p]: break
+            up = np.where(M[max(0, a - R):a, p])[0]; dn = np.where(M[a + 1:a + 1 + R, p])[0]
+            if len(up) and len(dn): e0 = max(0, a - R) + up[-1]; e1 = a + 1 + dn[0]; gaps.append((k, e1 - e0 - 1, (e0 + e1) / 2))
+            elif gaps: break
+        if gaps:
+            band = [x for x in gaps if x[0] - gaps[0][0] < 25]
+            gp = float(np.median([x[1] for x in band])); c = float(np.median([x[2] for x in band]))
+            if best is None or gaps[0][0] < best[0]: best = (gaps[0][0], gp, c)
+    if best is None: return None, 'no wall gap at the stroke'
+    if abs(best[2] - a) > 0.25 * best[1]: return None, f'gap centre off the stroke by {best[2] - a:+.1f} px (gap {best[1]:.0f})'
+    return best[1], ''
+def opening_scale():
+    """§64.1: -> (scale or None, why, detail)"""
+    import random
+    labs = open_labels(TH, TCW, TCCW, H, W)
+    det = dict(labels=len(labs))
+    if OPEN_FROM or SHUF_OPEN:
+        vals = [L['w'] for L in labs]
+        if OPEN_FROM:
+            oi = Image.open(OPEN_FROM).convert('L'); o = open_labels(ocr3(oi), ocr3(oi.rotate(-90, expand=True)), ocr3(oi.rotate(90, expand=True)), oi.height, oi.width)
+            nv = [q['w'] for q in o]; nv = [nv[i % len(nv)] for i in range(len(vals))] if nv else []
+        else: nv = vals[:]; random.Random(64).shuffle(nv)
+        changed = sum(1 for x, y in zip(vals, nv) if x != y); det.update(changed=changed)
+        log(f"§HR_OPEN_FALSIFIER {name} mode={'other-plan' if OPEN_FROM else 'shuffle'} values {vals} -> {nv} changed={changed} of {len(vals)}")
+        if not nv or changed * 2 < len(vals): det.update(vacuous=True); return None, 'VACUOUS falsifier (values barely changed)', det
+        for L, x in zip(labs, nv): L['w'] = x
+    t_px = wall_thickness_px(hw); lo, hi = t_px / 0.50, t_px / 0.115
+    S = []
+    for L in labs:
+        gp, why = gap_of(L)
+        if gp is None: log(f"§HR_OPEN_MISS {name} {L['w']}/{L['h']} wall={L['wall']} at along={L['along']:.0f} perp={L['perp']:.0f}: {why}"); continue
+        S.append((gp / (L['w'] / 100), L, gp))
+    det.update(measured=len(S))
+    log(f"§HR_OPEN_LABELS {name} read={len(labs)} measured={len(S)} plausible band {lo:.1f}..{hi:.1f} px/m (wall {t_px:.1f} px)")
+    S = [q for q in S if lo <= q[0] <= hi]
+    clusters = sorted(((sum(1 for q in S if abs(q[0] - s0[0]) / s0[0] <= 0.04), s0[0], [q for q in S if abs(q[0] - s0[0]) / s0[0] <= 0.04]) for s0 in S), key=lambda c: (-c[0], c[1]))
+    if not clusters or clusters[0][0] < 3: return None, f"opening consensus < 3 (best support {clusters[0][0] if clusters else 0})", det
+    top = clusters[0]; med = float(np.median([q[0] for q in top[2]]))
+    rivals = [c for c in clusters if c[0] >= top[0] and abs(c[1] - med) / med > 0.05]
+    for q in sorted(top[2], key=lambda q: q[0]): log(f"§HR_OPEN_PAIR {name} {q[1]['w']}/{q[1]['h']} wall={q[1]['wall']} gap={q[2]:.0f} px -> {q[0]:.2f} px/m")
+    spread = (max(q[0] for q in top[2]) - min(q[0] for q in top[2])) / med
+    log(f"§HR_OPEN_SCALE {name} support={top[0]} of {len(S)} scale={med:.2f} px/m spread={spread:.1%} rivals={len(rivals)}")
+    det.update(support=top[0], spread=round(spread, 4))
+    if rivals: return None, 'opening consensus ambiguous', det
+    return med, '', det
+
 SCALE_SRC = 'overall'; OLD_WHY = None
 if not oh or not ov: sx = sy = None; OLD_WHY = f"overall size not read (width tokens {[o[0] for o in oh]}, depth tokens {[o[0] for o in ov]})"
 else:
     WX, WY = oh[0][0], ov[0][0]; sx, sy = (X1 - X0 + 1) / WX, (Y1 - Y0 + 1) / WY; agree = abs(sx - sy) / max(sx, sy)
     log(f"§HR_SCALE {name} READ width={WX} m depth={WY} m -> px_per_m x={sx:.2f} y={sy:.2f} disagreement={agree:.1%} ({'PASS' if agree <= 0.02 else 'FAIL'} <= 2 %)")
     if agree > 0.02: sx = sy = None; OLD_WHY = f'scale axes disagree {agree:.1%}'
+OPEN = dict(); CONFLICT = None
+if OPENINGS:
+    so, owhy, odet = opening_scale(); OPEN = dict(open_scale=round(so, 3) if so else None, open_why=owhy, **odet)
+    if SHUF_OPEN or OPEN_FROM:   # W-S64a falsifier: only the acceptance and its scale matter
+        log(f"§HR_OPEN_FALSIFIER_RESULT {name} accepted={so is not None} scale={so} ({owhy or 'support ' + str(odet.get('support'))})")
+        print('§HR_JSON ' + json.dumps(dict(plan=name, verdict='OPEN_FALSIFIER', accepted=so is not None, **OPEN))); sys.exit(0)
+    if so and sx is not None:
+        k_o = (sx + sy) / 2; dd = abs(so - k_o) / k_o
+        log(f"§HR_SCALE_XCHECK {name} overall={k_o:.2f} openings={so:.2f} px/m diff={dd:.1%} ({'AGREE' if dd <= 0.04 else 'DISAGREE'} <= 4 %)")
+        if dd > 0.04: CONFLICT = so
+    elif so: sx = sy = so; SCALE_SRC = 'openings'; WX = (X1 - X0 + 1) / so; WY = (Y1 - Y0 + 1) / so; OLD_WHY = None
 if sx is None and not OUTLINE:
     log(f"§HR {name} verdict=INCONCLUSIVE {OLD_WHY}")
-    print('§HR_JSON ' + json.dumps(dict(plan=name, verdict='INCONCLUSIVE', why=OLD_WHY))); sys.exit(0)
+    print('§HR_JSON ' + json.dumps(dict(plan=name, verdict='INCONCLUSIVE', why=OLD_WHY, **OPEN))); sys.exit(0)
 if sx is None or SHUFFLE:
     s_, why, det = outline_scale()
     if SHUFFLE:   # W-S57c falsifier: does the consensus accept SHUFFLED values? (it should almost never)
@@ -196,17 +247,7 @@ if sx is None or SHUFFLE:
 # 0.5 m across the row (a horizontal wall, not the thick side of a perpendicular one) and the gap is <= 4 m; the same down each column. A room's interior row ends on
 # perpendicular walls (long runs across the row), so it is never bridged. Footprint = the bridged walls with their holes filled, inside the outer wall faces.
 K = (sx + sy) / 2; TMAX, GMAX = 0.5 * K, 4.0 * K
-def bridge(M):
-    out = M.copy(); vr = runlen(M, 0); hr = runlen(M, 1); nb = 0
-    for y in range(M.shape[0]):   # horizontal openings
-        xs = np.where(M[y])[0]
-        for a_, b_ in zip(xs[:-1], xs[1:]):
-            if 1 < b_ - a_ <= GMAX and vr[y, a_] <= TMAX and vr[y, b_] <= TMAX: out[y, a_:b_] = True; nb += 1
-    for x in range(M.shape[1]):   # vertical openings
-        ys = np.where(M[:, x])[0]
-        for a_, b_ in zip(ys[:-1], ys[1:]):
-            if 1 < b_ - a_ <= GMAX and hr[a_, x] <= TMAX and hr[b_, x] <= TMAX: out[a_:b_, x] = True; nb += 1
-    return out, nb
+def bridge(M): return bridge_gaps(M, TMAX, GMAX)   # hartl_common, ink=None: the §57 rule unchanged
 bb = np.zeros_like(hw); bb[Y0:Y1 + 1, X0:X1 + 1] = True
 wr, nbr = bridge(walls & bb)
 out_lab, out_info = components(~wr); fp = bb.copy()
@@ -249,8 +290,13 @@ for n, areas in by.items():
     rooms.append(dict(labels=areas, printed=round(pr, 2), measured=round(m2, 2), err=round(err, 4)))
     log(f"§HR_ROOM {name} labels={areas} printed={pr:.2f} m2 measured={m2:.2f} m2 err={err:+.1%}" + (' (open-plan zone: sum of labels)' if len(areas) > 1 else ''))
 errs = [abs(r['err']) for r in rooms]
+if CONFLICT:   # diagnostic only: the same regions under the opening scale (the bridge used the overall scale); the verdict is INCONCLUSIVE either way
+    f = (sx * sy) / CONFLICT ** 2
+    for r in rooms: log(f"§HR_ROOM_DIAG {name} under openings scale: printed={r['printed']} measured={r['measured'] * f:.2f} err={(r['measured'] * f - r['printed']) / r['printed']:+.1%}")
 v = dict(plan=name, labels_from=os.path.basename(lab_src), verdict='JUDGED' if rooms else 'INCONCLUSIVE', scale_src=SCALE_SRC, width=round(WX, 2), depth=round(WY, 2), sx=round(sx, 3), sy=round(sy, 3),
          labels=len(labels), labels_matched=sum(len(r['labels']) for r in rooms), rooms=rooms,
          median_abs_err=round(float(np.median(errs)), 4) if errs else None, worst_abs_err=round(max(errs), 4) if errs else None)
+v.update(OPEN)
+if CONFLICT: v.update(verdict='INCONCLUSIVE', why='two scale sources disagree')
 log(f"§HR_W-S57a {name} labels={v['labels']} matched={v['labels_matched']} regions={len(rooms)} median|err|={v['median_abs_err']} worst|err|={v['worst_abs_err']} verdict={v['verdict']}")
 print('§HR_JSON ' + json.dumps(v))
