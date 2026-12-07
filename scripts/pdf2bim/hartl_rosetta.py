@@ -1,6 +1,6 @@
 # ⚠ DO NOT REMOVE — PDF2BIM_VECTOR_PROBE.md §57: a published German house plan read against the answers it prints (room areas, overall size). Read the log after every run (§HR lines).
-# Implementing PDF2BIM_VECTOR_PROBE.md §57 + §64.1 — Witness: W-S57a, W-S64a/b/c (per plan: scale axes agree, labels matched, area error), falsifier (labels of another plan must not fit)
-# Usage: python3 -P hartl_rosetta.py <plan.png> [<labels_from.png>] [--outline] [--shuffle] [--openings] [--shuffle-openings] [--open-values-from=<plan>]   -> one JSON line '§HR_JSON {...}' + § lines
+# Implementing PDF2BIM_VECTOR_PROBE.md §57 + §64.1 + §65.1 — Witness: W-S57a, W-S64a/b/c, W-S65a/c (style constants from types/plan_styles.json, resolution normalised) (per plan: scale axes agree, labels matched, area error), falsifier (labels of another plan must not fit)
+# Usage: python3 -P hartl_rosetta.py <plan.png> [<labels_from.png>] [--style=<plan_styles.json entry, default hartl>] [--outline] [--shuffle] [--openings] [--shuffle-openings] [--open-values-from=<plan>]   -> one JSON line '§HR_JSON {...}' + § lines
 #   §57.2: when the overall-size path does not give a scale, the scale comes from a CONSENSUS of (size label x outline segment) pairs; --shuffle = the falsifier (label values shuffled among the plan's own labels)
 #   §64 R1 (--openings): a scale from the printed opening sizes '<w>/<h>' cm, each label paired by POSITION with the wall gap at its leader stroke; consensus of
 #   gap_px / w over >= 3 labels. Falsifiers: --shuffle-openings (values shuffled among the plan's own labels), --open-values-from=<plan> (another plan's values).
@@ -14,30 +14,37 @@ import numpy as np
 from PIL import Image
 from collections import deque
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # -P drops the script's own folder; the helpers live beside it
-from hartl_common import ocr, morph, opening3, close_line, components, runlen, house_walls, silhouette, wall_thickness_px, bridge_gaps
+from hartl_common import ocr, morph, opening3, close_line, components, runlen, house_walls, silhouette, wall_thickness_px, bridge_gaps, normalize
 
 WALL_CUT, DOOR_M, ZOOM = 140, 1.0, 4
 def log(*a): print(*a, flush=True)
 SHUFFLE = '--shuffle' in sys.argv; OUTLINE = '--outline' in sys.argv or SHUFFLE  # §57.2 RESULT: the outline consensus FAILED its falsifier -> opt-in only
+STYLE_NAME = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--style=')), 'hartl')   # §65.1: the drawing office's constants
+STYLE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'types', 'plan_styles.json')))[STYLE_NAME]
 SHUF_OPEN = '--shuffle-openings' in sys.argv; OPEN_FROM = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--open-values-from=')), None)
 OPENINGS = '--openings' in sys.argv or SHUF_OPEN or OPEN_FROM is not None   # §64.1: default OFF until §64.3 passes
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 src = ARGS[0]; lab_src = ARGS[1] if len(ARGS) > 1 else src
 name = os.path.basename(src)
 
-img = Image.open(src).convert('L'); g = np.asarray(img).astype(int); H, W = g.shape
-walls, lab, info, big_c, hw, (X0, Y0, X1, Y1) = house_walls(g, WALL_CUT)
+img, g, _hwr, _t, _note = normalize(Image.open(src).convert('L')); H, W = g.shape
+if _note: log(f"§HR_RESAMPLE {name} {'; '.join(_note)} -> wall {_t:.1f} px, page {W} x {H} (style {STYLE_NAME})")
+walls, lab, info, big_c, hw, _box = _hwr
 if not info: sys.exit(log(f'§HR {name} verdict=INCONCLUSIVE no wall ink'))
+X0, Y0, X1, Y1 = _box
 tot = sum(c['px'] for c in info)
 log(f"§HR_WALLS {name} wall_components={len(info)} house_pieces={len(big_c)} ({sum(c['px'] for c in big_c)} of {tot} px) outer_bbox_px=({X0},{Y0})-({X1},{Y1}) = {X1 - X0 + 1} x {Y1 - Y0 + 1}")
 
 # READ the overall size: 'x,xx m' tokens outside the house bbox; horizontal pass -> width, the 90°-rotated pass -> depth
-NUM = re.compile(r'^(\d{1,2})[,.](\d{2})$')
+NUM = re.compile(r'^(\d{1,2})[,.](\d{2})$')   # §57.2 outline route (opt-in) only; the overall size uses the style's grammar
+SIZE_RULES = [(re.compile(r_['value']), r_['unit']) for r_ in STYLE['overall_size']]
 def overall(tokens, inside):
     out = []
     for i, (t, x0, y0, x1, y1) in enumerate(tokens):
-        m = NUM.match(t.rstrip('.,')); nxt = tokens[i + 1][0] if i + 1 < len(tokens) else ''
-        if m and re.match(r'^m\b|^m$|^mM', nxt) and not inside(x0, y0, x1, y1): out.append((float(f'{m.group(1)}.{m.group(2)}'), (x0, y0, x1, y1)))
+        nxt = tokens[i + 1][0] if i + 1 < len(tokens) else ''
+        for rx, unit in SIZE_RULES:
+            m = rx.match(t.rstrip('.,') if unit == 'next_token' else t)
+            if m and (unit == 'attached' or re.match(r'^m\b|^m$|^mM', nxt)) and not inside(x0, y0, x1, y1): out.append((float(f'{m.group(1)}.{m.group(2)}'), (x0, y0, x1, y1))); break
     return out
 inside_h = lambda x0, y0, x1, y1: X0 < (x0 + x1) / 2 < X1 and Y0 < (y0 + y1) / 2 < Y1
 CUTS = (WALL_CUT, 200, None)   # size text on a JPEG plan is lighter than the wall cut (measured, Avantgarde 95 F): three passes, merged
@@ -133,26 +140,33 @@ def passes(tokens):
         if t[0] == '': out.append(cur); cur = []
         else: cur.append(t)
     return out + ([cur] if cur else [])
+def cm_of(tok):
+    """an opening label token -> cm, by the style's unit rule (§65.1): cm_int '121' -> 121; din1356 '1.53' -> 153, '1.15⁵'/'1.155' -> 115.5, '80' -> 80"""
+    if STYLE['opening_value'] == 'cm_int': return int(tok) if re.fullmatch(r'\d{2,3}', tok) else None
+    m = re.fullmatch(r'(\d)\.(\d{2})(5|⁵)?', tok)
+    if m: return int(m.group(1)) * 100 + int(m.group(2)) + (0.5 if m.group(3) else 0)
+    m = re.fullmatch(r'(\d{2})(5|⁵)?', tok)
+    return int(m.group(1)) + (0.5 if m.group(2) else 0) if m else None
 def open_labels(th, tcw, tccw, H_, W_):
     """READ '<w>' over '<h>' (stacked, same pass) and one-line '<w>/<h>' tokens -> [dict(w, h, wall 'V'|'H', along, perp)] in page px, deduped by position (8 px)"""
     to_page = {0: lambda x, y: (x, y), -90: lambda x, y: (y, H_ - 1 - x), 90: lambda x, y: (W_ - 1 - y, x)}
     labs = []
     for rot, toks in ((0, th), (-90, tcw), (90, tccw)):
         for ps in passes(toks):
-            ints = [t for t in ps if re.fullmatch(r'\d{2,3}', t[0])]
+            ints = [t for t in ps if cm_of(t[0]) is not None]
             for a in ints:
                 lh = a[4] - a[2]; ax = (a[1] + a[3]) / 2
                 for b in ints:
                     if b is a or not (abs(ax - (b[1] + b[3]) / 2) < 1.5 * lh and 0.8 * lh < b[2] - a[2] < 2.6 * lh): continue
                     (wx, wy), (hx, hy) = to_page[rot](ax, (a[2] + a[4]) / 2), to_page[rot]((b[1] + b[3]) / 2, (b[2] + b[4]) / 2)
                     # stacked: the fraction stroke runs perpendicular to the wall; upright text -> a vertical wall, rotated -> a horizontal wall
-                    labs.append(dict(w=int(a[0]), h=int(b[0]), wall='V' if rot == 0 else 'H', along=(wy + hy) / 2 if rot == 0 else (wx + hx) / 2, perp=(wx + hx) / 2 if rot == 0 else (wy + hy) / 2))
+                    labs.append(dict(w=cm_of(a[0]), h=cm_of(b[0]), wall='V' if rot == 0 else 'H', along=(wy + hy) / 2 if rot == 0 else (wx + hx) / 2, perp=(wx + hx) / 2 if rot == 0 else (wy + hy) / 2))
             for t in ps:
-                m = re.fullmatch(r'(\d{2,3})/(\d{2,3})', t[0])
-                if not m: continue
+                m = re.fullmatch(r'([\d.⁵]+)/([\d.⁵]+)', t[0])
+                if not m or cm_of(m.group(1)) is None or cm_of(m.group(2)) is None: continue
                 cx, cy = to_page[rot]((t[1] + t[3]) / 2, (t[2] + t[4]) / 2)
                 # one line: the label runs along the wall
-                labs.append(dict(w=int(m.group(1)), h=int(m.group(2)), wall='H' if rot == 0 else 'V', along=cx if rot == 0 else cy, perp=cy if rot == 0 else cx))
+                labs.append(dict(w=cm_of(m.group(1)), h=cm_of(m.group(2)), wall='H' if rot == 0 else 'V', along=cx if rot == 0 else cy, perp=cy if rot == 0 else cx))
     out = []
     for L in labs:
         if not 40 <= L['w'] <= 400: continue
@@ -186,7 +200,7 @@ def opening_scale():
     if OPEN_FROM or SHUF_OPEN:
         vals = [L['w'] for L in labs]
         if OPEN_FROM:
-            oi = Image.open(OPEN_FROM).convert('L'); o = open_labels(ocr3(oi), ocr3(oi.rotate(-90, expand=True)), ocr3(oi.rotate(90, expand=True)), oi.height, oi.width)
+            oi = normalize(Image.open(OPEN_FROM).convert('L'))[0]; o = open_labels(ocr3(oi), ocr3(oi.rotate(-90, expand=True)), ocr3(oi.rotate(90, expand=True)), oi.height, oi.width)
             nv = [q['w'] for q in o]; nv = [nv[i % len(nv)] for i in range(len(vals))] if nv else []
         else: nv = vals[:]; random.Random(64).shuffle(nv)
         changed = sum(1 for x, y in zip(vals, nv) if x != y); det.update(changed=changed)
@@ -261,12 +275,12 @@ log(f"§HR_BRIDGE {name} opening rows/columns bridged={nbr} (gap <= 4 m, both en
 rlab, rinfo = components(fp & ~wr)
 
 # READ the room area labels: 'xx,xx' followed by 'm2' / 'm²' / 'm' inside the house, from the LABEL plan (the plan itself, or another for the falsifier)
-L_img = Image.open(lab_src).convert('L') if lab_src != src else img
+L_img = normalize(Image.open(lab_src).convert('L'))[0] if lab_src != src else img
 # room text is anti-aliased grey (measured: 108..232 on Classic 132 S), lighter than the wall cut: three passes (grey page, cut 200, cut 180), merged by position
 labels = []
 for TL in (ocr(L_img, cut=None), ocr(L_img, cut=200), ocr(L_img, cut=180)):
     for i, (t, x0, y0, x1, y1) in enumerate(TL):
-        m = re.match(r'^[^\d]?(\d{1,3})[,.](\d{2})', t); nxt = TL[i + 1][0] if i + 1 < len(TL) else ''
+        m = re.match(STYLE['area_label'], t); nxt = TL[i + 1][0] if i + 1 < len(TL) else ''
         if not (m and (re.match(r'^m', nxt) or re.search(r'm[2²?]?$', t)) and inside_h(x0, y0, x1, y1)): continue
         a = float(f'{m.group(1)}.{m.group(2)}'); c = ((x0 + x1) / 2, (y0 + y1) / 2)
         if any(abs(L['at'][0] - c[0]) <= 10 and abs(L['at'][1] - c[1]) <= 6 for L in labels):

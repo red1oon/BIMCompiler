@@ -94,3 +94,18 @@ def bridge_gaps(M, tmax, gmax, ink=None):
         for a_, b_ in zip(ys[:-1], ys[1:]):
             if 1 < b_ - a_ and hr[a_, x] <= tmax and hr[b_, x] <= tmax and (b_ - a_ <= gmax or (ink is not None and ink[a_:b_, x].mean() >= 0.9)): out[a_:b_, x] = True; nb += 1
     return out, nb
+
+def normalize(img, band=(3, 31), target=16, cap=3300, cheap=1600):
+    """§65.1 resolution rule, generic (not a style entry): the raster rules were measured on Hartl plans (width <= 3230 px, wall 3..31 px, median 16).
+    A plan wider than cap is first reduced to `cheap` px wide (a full-res BFS over 40+ Mpx is not affordable); then, when its measured wall thickness lies
+    outside `band`, it is resampled so the wall is `target` px. A plan inside both limits is returned UNCHANGED (Hartl stays byte-identical).
+    -> (img, g, house_walls result, wall px, note)"""
+    note = []
+    if img.width > cap:
+        w0 = img.width; img = img.resize((cheap, round(img.height * cheap / img.width)), Image.LANCZOS); note.append(f'cap {w0}->{cheap} px wide')
+    g = np.asarray(img).astype(int); r = house_walls(g); t = wall_thickness_px(r[4]) if r[4] is not None else 0.0
+    if t and not band[0] <= t <= band[1]:
+        f = target / t; w0 = img.width
+        img = img.resize((max(1, round(img.width * f)), max(1, round(img.height * f))), Image.LANCZOS); note.append(f'wall {t:.1f} px outside {band} -> x{f:.3f} ({w0}->{img.width} px wide)')
+        g = np.asarray(img).astype(int); r = house_walls(g); t = wall_thickness_px(r[4]) if r[4] is not None else 0.0
+    return img, g, r, t, note
