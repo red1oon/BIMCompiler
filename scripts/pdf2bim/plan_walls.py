@@ -30,7 +30,28 @@ def row_rects(M):
 def rects_of(M):
     hr, vr = runlen(M, 1), runlen(M, 0)
     H = M & (hr > vr); V = M & ~H
-    return [(r, 'H') for r in row_rects(H)] + [((r[1], r[0], r[3], r[2]), 'V') for r in row_rects(V.T)]
+    return [(r, 'H') for r in joined(row_rects(H))] + [((r[1], r[0], r[3], r[2]), 'V') for r in joined(row_rects(V.T))]
+
+def joined(R):
+    """§71.1: strips of one wall become one rectangle. Each R is (along0, across0, along1, across1). First: both faces agree within 3 px and the break along is <= 3 px
+    (a line of another colour crossing the wall). Then: strips that touch across (<= 1 px) AND whose both ends agree within 3 px (so the union paints no floor)"""
+    R = [list(r) for r in R]; changed = True; across_too = False
+    while changed or not across_too:
+        if not changed: across_too = True
+        changed = False; R.sort(key=lambda r: (r[0], r[1])); i = 0
+        while i < len(R):
+            a = R[i]; j = i + 1
+            while j < len(R):
+                b = R[j]
+                if b[0] > a[2] + 3: break   # sorted by start: nothing further can reach a
+                over = min(a[2], b[2]) - max(a[0], b[0])
+                touch = across_too and max(a[1], b[1]) - min(a[3], b[3]) <= 1 and abs(a[0] - b[0]) <= 3 and abs(a[2] - b[2]) <= 3
+                split = abs(a[1] - b[1]) <= 3 and abs(a[3] - b[3]) <= 3 and -3 <= over <= 0
+                if touch or split:
+                    a[0], a[1], a[2], a[3] = min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3]); del R[j]; changed = True
+                else: j += 1
+            i += 1
+    return [tuple(int(v) for v in r) for r in R]
 
 def paint(shape, rects):
     P = np.zeros(shape, bool)
@@ -72,15 +93,122 @@ def judge(npz, name, out=None):
                        rooms=[dict(labels=json.loads(str(l)), seed_m=[round(float(x) / K, 3), round(float(y) / K, 3)]) for l, (y, x, _) in zip(z['labels'], z['seeds'])]), open(out, 'w'))
     return v
 
+# ---- §71: the scanned house's closing rules (raster_rooms.py §43.3 / §43.4, ported to these rectangles) — Witness: W-S71 ----
+FACE_TOL_PX, MIN_PIECE_M, MAX_GAP_M = 3, 0.1, 4.0
+
+def pieces_of(W, K):
+    return [(r, ax) for r, ax in W if ((r[3] - r[1]) if ax == 'H' else (r[2] - r[0])) / K >= MIN_PIECE_M]
+
+def collinear(P, box, K):
+    """-> (closures [(rect, ax)], widest outer gap m, gaps skipped as wider than it)"""
+    X0, Y0, X1, Y1 = box; gaps = []
+    for ax in 'HV':
+        # (face0, face1, start, end) in the wall's own frame
+        Q = [((r[1], r[3], r[0], r[2]) if ax == 'H' else (r[0], r[2], r[1], r[3])) for r, a in P if a == ax]
+        lo, hi = (Y0, Y1 + 1) if ax == 'H' else (X0, X1 + 1)
+        for f0, f1, s, e in Q:
+            after = [q for q in Q if abs(q[0] - f0) <= FACE_TOL_PX and abs(q[1] - f1) <= FACE_TOL_PX and q[2] > e]
+            if not after: continue
+            q = min(after, key=lambda q: q[2])
+            if any(abs(m[0] - f0) <= FACE_TOL_PX and m[2] < q[2] and m[3] > e for m in Q if m is not q and m != (f0, f1, s, e)): continue
+            a0, a1 = min(f0, q[0]), max(f1, q[1]); outer = a0 <= lo + FACE_TOL_PX or a1 >= hi - FACE_TOL_PX
+            rect = (e, a0, q[2], a1) if ax == 'H' else (a0, e, a1, q[2])
+            gaps.append(((q[2] - e) / K, outer, (rect, ax)))
+    ext = [g[0] for g in gaps if g[1] and g[0] <= MAX_GAP_M]
+    limit = max(ext) if ext else 0.0
+    return [g[2] for g in gaps if g[0] <= limit + 1e-9], limit, sum(g[0] > limit + 1e-9 for g in gaps)
+
+def label_regions(z, solid):
+    X0, Y0, X1, Y1 = z['box']; lab, info = components(~solid)
+    inside = {c['n']: c for c in info if not (c['box'][0] <= X0 or c['box'][1] <= Y0 or c['box'][2] >= X1 or c['box'][3] >= Y1)}
+    def region(x, y):   # the reader's own rule: the nearest region within 12 px of the label's centre
+        cx, cy = int(x), int(y)
+        for r in range(12):
+            v = lab[max(0, cy - r):cy + r + 1, max(0, cx - r):cx + r + 1]; v = v[v > 0]
+            if len(v): n = int(np.bincount(v).argmax()); return n if n in inside else 0
+        return 0
+    return lab, inside, [region(x, y) for _, x, y in z['at']]
+
+def pass_through(z, P, solid):
+    """§43.4.1: only a region holding >= 2 labels is cut, by the shortest wall-band strip that separates them -> (solid, [widths px], unseparated)"""
+    H, W = solid.shape; solid = solid.copy(); done, stuck = [], set()
+    for _ in range(len(z['at'])):
+        lab, inside, reg = label_regions(z, solid)
+        shared = {}
+        for i, n in enumerate(reg):
+            if n: shared.setdefault(n, []).append(i)
+        todo = [(n, ids) for n, ids in shared.items() if len(ids) >= 2 and tuple(ids) not in stuck]
+        if not todo: break
+        n, ids = todo[0]; x0, y0, x1, y1 = inside[n]['box']; reg_m = lab[y0:y1 + 1, x0:x1 + 1] == n
+        C = []
+        for (px0, py0, px1, py1), ax in P:
+            M, S_, a0, a1, s, e = (lab, solid, py0, py1, px0, px1) if ax == 'H' else (lab.T, solid.T, px0, px1, py0, py1)
+            for start, step in ((s - 1, -1), (e, 1)):
+                x = start; L = 0
+                if not (0 <= x < M.shape[1]) or not (M[a0:a1, x] == n).any(): continue
+                while 0 <= x < M.shape[1] and not S_[a0:a1, x].any(): x += step; L += 1
+                if 0 <= x < M.shape[1] and L:
+                    b0, b1 = min(start, x - step), max(start, x - step) + 1
+                    C.append((L, (b0, a0, b1, a1) if ax == 'H' else (a0, b0, a1, b1)))
+        for L, (cx0, cy0, cx1, cy1) in sorted(C):
+            t = reg_m.copy(); t[max(0, cy0 - y0):max(0, cy1 - y0), max(0, cx0 - x0):max(0, cx1 - x0)] = False
+            sub, _i = components(t); got = []
+            for i in ids:
+                _, x, y = z['at'][i]; cx, cy = int(x) - x0, int(y) - y0; m = 0
+                for r in range(12):
+                    v = sub[max(0, cy - r):max(0, cy + r + 1), max(0, cx - r):max(0, cx + r + 1)]; v = v[v > 0]
+                    if len(v): m = int(np.bincount(v).argmax()); break
+                got.append(m)
+            if 0 not in got and len(set(got)) == len(got):
+                solid[cy0:cy1, cx0:cx1] = True; done.append(L); break
+        else: stuck.add(tuple(ids))
+    return solid, done, len(stuck)
+
+def score(z, solid):
+    """-> (reproduced bools vs the reader's rooms, abs errors of labels alone in a region vs the printed area)"""
+    want = [int(px) for _, _, px in z['seeds']]
+    rep = [abs(a - w) / w <= 0.03 for a, w in zip(rooms_again(z, solid), want)]
+    lab, inside, reg = label_regions(z, solid); sx, sy = z['K']
+    err = [abs(inside[n]['px'] / (sx * sy) - z['at'][i][0]) / z['at'][i][0] for i, n in enumerate(reg) if n and reg.count(n) == 1]
+    return rep, err
+
+def batch71(runs):
+    for name, run in runs:
+        rows = {k: ([], []) for k in ('none', 'collinear', 'collinear+pass')}; reader_err = []; n_pass = n_stuck = n_skip = 0
+        prev = json.load(open(os.path.join(run, 'results.json')))['results']; seen = set()
+        for v in prev:
+            if v['verdict'] != 'JUDGED' or v['plan'] in seen: continue
+            seen.add(v['plan']); z = np.load(os.path.join(run, 'walls', v['plan'] + '.npz'))
+            reader_err += [abs(r['err']) for r in v['rooms'] if len(r['labels']) == 1]
+            K = float(sum(z['K']) / 2); P = pieces_of(rects_of(z['walls']), K); base = paint(z['walls'].shape, rects_of(z['walls']))
+            cl, limit, skipped = collinear(P, z['box'], K); solid = base | paint(base.shape, cl)
+            solid2, widths, stuck = pass_through(z, P, solid); n_pass += len(widths); n_stuck += stuck; n_skip += skipped
+            for k, s_ in (('none', base), ('collinear', solid), ('collinear+pass', solid2)):
+                rep, err = score(z, s_); rows[k][0].extend(rep); rows[k][1].extend(err)
+            print(f"§S71 {name} {v['plan']} closures={len(cl)} limit={limit:.2f}m wider_skipped={skipped} pass_cuts={[round(w / K, 3) for w in widths]} unseparated={stuck}")
+        w5 = lambda e: sum(x <= 0.05 for x in e); med = lambda e: statistics.median(e) if e else float('nan')
+        n = len(rows['none'][0]); print(f"§S71_READER {name} plans={len(seen)} rooms={n} labels_alone={len(reader_err)} within5={w5(reader_err)} median={med(reader_err):.4f}")
+        f = sum(rows['none'][0]) / n
+        for k in ('none', 'collinear', 'collinear+pass'):
+            rep, err = rows[k]; r = sum(rep) / n
+            line = f"§S71_W {name} {k}: W2 reproduced={r:.1%} W3 labels_alone={len(err)} within5={w5(err)} median={med(err):.4f}"
+            if k != 'none': line += f" -> W2 {'PASS' if r >= 0.9 else 'FAIL'} | W3 {'PASS' if w5(err) >= w5(reader_err) and med(err) <= med(reader_err) else 'FAIL'} | W-F {'PASS' if f <= r / 2 else 'FAIL'}"
+            print(line)
+        print(f"§S71_N {name} pass_cuts={n_pass} unseparated={n_stuck} wider_gaps_skipped={n_skip}")
+
 if __name__ == '__main__':
+    if sys.argv[1] == '--s71':
+        batch71([(os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(r)))), os.path.abspath(r)) for r in sys.argv[2:]]); sys.exit(0)
     if sys.argv[1] != '--batch':
         judge(sys.argv[1], os.path.basename(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else None); sys.exit(0)
     src, run = os.path.abspath(sys.argv[2]), os.path.abspath(sys.argv[3]); flags = [a for a in sys.argv[4:]]
     prev = json.load(open(os.path.join(run, 'results.json')))['results']
     plans = sorted({v['plan'] for v in prev if v['verdict'] == 'JUDGED'}); mdir = os.path.join(run, 'walls'); os.makedirs(mdir, exist_ok=True)
     here = os.path.dirname(os.path.abspath(__file__))
+    cached = '--cached' in flags; flags = [a for a in flags if a != '--cached']   # the masks of an earlier read: the reader (OCR) is not run again
     def read(p):
         f = os.path.join(mdir, p + '.npz')
+        if cached and os.path.exists(f): return p, f
         subprocess.run([sys.executable, '-P', os.path.join(here, 'hartl_rosetta.py'), os.path.join(src, 'plans', p), '--masks=' + f] + flags, capture_output=True, text=True, timeout=900)
         return p, f if os.path.exists(f) else None
     with ThreadPoolExecutor(4) as ex: got = list(ex.map(read, plans))
