@@ -16,6 +16,7 @@ Usage: project_rule_placement_mix.py <rules_db> <building_extracted_db> [--sql <
 Read the §PLACEMENT-MIX lines: the exit code is not the evidence.
 """
 import os
+import re
 import sqlite3
 import sys
 
@@ -116,7 +117,14 @@ def main():
             src_b = os.path.basename(a[1]).replace("_extracted.db", "")
             for h, v, f in geo:
                 L.append(f"INSERT OR REPLACE INTO component_geometries (geometry_hash, vertices, faces, building) VALUES ('{h}', X'{v.hex()}', X'{f.hex()}', '{src_b}');")
-        with open(sql_out, "w") as fh:
+        # A patch file may also carry hand-kept blocks (bim-ootb PDF2BIM_VECTOR_PROBE.md §67): keep them across a regeneration.
+        if os.path.exists(sql_out):
+            with open(sql_out, encoding="utf-8") as fh:
+                kept = re.findall(r"^-- BEGIN (§\S+)\n(.*?)^-- END \1$", fh.read(), re.M | re.S)
+            for name, body in kept:
+                L.append(f"-- BEGIN {name}\n{body}-- END {name}")
+                print(f"§PLACEMENT-MIX kept block {name}")
+        with open(sql_out, "w", encoding="utf-8") as fh:
             fh.write("\n".join(L) + "\n")
         print(f"§PLACEMENT-MIX wrote {sql_out} ({len(rows)} rows)")
     else:

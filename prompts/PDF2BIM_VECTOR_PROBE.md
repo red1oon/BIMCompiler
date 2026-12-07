@@ -1,1 +1,249 @@
 <!-- COPY of the master: bim-ootb prompts/PDF2BIM_VECTOR_PROBE.md (compacted 2026-12-06). Edit the master, then re-copy. -->
+
+# ⚠ DO NOT REMOVE — PDF2BIM: 2D drawings (vector PDF, scanned PDF, published floor plans) → DXF → Modeller → IFC/DB. Spec first, extract only, read the log after every run.
+
+> **MASTER copy** (bim-ootb). bim-compiler holds a copy (`prompts/PDF2BIM_VECTOR_PROBE.md`): edit here, then re-copy. The reader's paths (`scripts/pdf2bim/`, `types/`) and the archive are **bim-compiler** paths; `modeller/` paths are bim-ootb.
+> Compacted 2026-12-06 (owner: *"consolidate and compact it removing stale"*). This file is now the current summary only. The full evidence trail §1-§63 (unedited, what code headers such as `# Implementing PDF2BIM_VECTOR_PROBE.md §58.3` cite) is in bim-compiler **`prompts/archive/PDF2BIM_VECTOR_PROBE_full_before_consolidation_2026-11-25.md`**: a `§N` citation resolves there. Never renumber it; new work continues at **§64** in this file.
+
+## ▶▶ RESUME HERE — call sign **'resume 2D'**
+
+**The idea in one line:** a drawing prints its own answers (words, dimensions, areas, pitch). The reader **measures independently and compares** against them. A dimension nobody prints gets a **registry default with a stated source**. The Modeller (bim-ootb) turns the result into a 3D model.
+
+### The German house: done (2026-11-25)
+A **scanned 4-page German house plan set ("DE-1", 200 dpi: title, views + section, ground floor, upper floor)** becomes a complete 3D model with **one command** and no hand tracing:
+
+`scan2dxf.py` (34 steps) → 7 standard DXF sheets → Modeller (gate **qualifies, 0 blocking**) → Viewer DB (**page witness 10 / 10, Convert 94 inserts, 0 errors**).
+
+What the model contains, each item measured from the scan or a stated default:
+
+| Part | How it got there |
+|---|---|
+| Walls, both storeys, incl. walls only the upper plan shows | traced from the ink; the upper plan says where to look on the lower scan (§51) |
+| Openings with library families, corner windows, the entrance door + side light | measured jamb to jamb, sized to DIN 4172 / 18101 where the scan is unclear (§43.16, §43.21, §48, §53) |
+| 9 sanitary fixtures, glass that renders see-through | from the plan marks; glass style taken from a real extracted IFC (§52) |
+| Stair (15 treads, rise 178.4 mm vs printed 179) + stairwell hole | the stair rule (§50) |
+| **Open void over the hall ("LUFTRAUM")** 3.40 x 2.25 m | the printed word found, the cell walked to its nearest lines, checked against the section's printed 2.25: **2.253, PASS** (§58.3) |
+| **Guard wall at the void's edge** 180 mm, top 3.75 m | next line beyond the void; top read once from the owner's screenshot into the type file (§63) |
+| **Two gable walls, each with a 0.47 x 0.56 m window** | the roof sheet draws them; window size = this house's own (§59.5) |
+| **Roof at 22°**, eaves **0.75 m** past the walls | pitch printed `22 GRAD` = model 22.00°; the printed `-30` answered: it is the eave's 0.30 m drop (measured 0.305), not the overhang (§59.1, §63) |
+
+**Public proof (2026-12-07):** the 7 DE-1 sheets, sanitised (geometry + drawing marks only, no names / addresses / title block), are in bim-ootb `samples/german_house_scan/` with a how-to-prove guide; the page witness on those exact files with the published library: `§RESULT judged=12 fails=0 PASS` (Convert 94 / 33 / 33). The scan itself stays private (owner allows test-bed use).
+
+Every importer change was checked on the **real Modeller page with the live library**, not only by unit witnesses. The library is live at `3dcb16af81b1` (204 / 204 shards verified).
+
+### Also done
+- **Vector PDF** (a low-cost single-storey house set): live in the Modeller as *"Open 2D drawings from PDF drawing"* (§1-§42; bim-ootb `modeller/pdf2dxf/`).
+- **One maker's catalogue (Hartl Haus, public)**: 135 plan images / 72 house pages harvested. The plan reader judges 22 plans at **2.15 % median room-area error** (falsifier 55.8 %). House pages: roof form 72/72, net area 72/72, pitch 63/72 printed (§57, §60).
+- **German house type in the Modeller registry** (`modeller/element_defaults.json`): overhang 0.5 m, pitch 22°, wall height 2.63, slab 0.225, gable window 0.47 x 0.56; 102 keys, none PLANNED. Precedence: drawing `@DEFAULT` > editor > type > base (§61, §62).
+- **Reserved words** `types/reserved_words.json`: LUFTRAUM (slab void), DACHNEIGUNG (`<n> GRAD`) (§58, §59.1).
+
+### Next: GO HORIZONTAL: an abstraction layer over 3 drawing offices, not deeper on one (owner 2026-12-07: *"Go with your advice. Those that we cannot obtain, we leave it first."*; H0-H2 DONE, H3 parked; ▶ NEXT = R5, see the box below)
+**Why (the insight, keep it):** an abstraction layer cannot be built from ONE source. With Hartl alone every reader constant looks universal: the `<w>/<h>` cm opening labels, `xx,xx m²` areas, solid black walls, the storey words, the page's "Hausdetails" fields. Only a 2nd and 3rd maker show which constants are a STYLE (template data) and which are GENERAL (code). Going deeper on Hartl now means fitting one maker's habits: the next deep fix (corner windows, 58 / 122 footprints INCONCLUSIVE, §64.2a) must first be checked against another maker's drawings. It also serves the end product: the plan-only house (R5) fills pitch / overhang from defaults whose evidence is ONE maker (22°) or forum practice (0.5 m); three makers make them conventions with sources (that was R6).
+**The measure of success (R7, now the headline witness):** a new source costs **template entries, not code lines**. Each pilot reports `code lines changed` vs `template entries added`, plus the same per-source witnesses (W-S57b room-area band + falsifier, W-S64a opening-scale falsifiers). Zero code lines = the abstraction holds; code lines = the layer is wrong, fix the layer, not the source.
+
+**Sources (researched 2026-12-07: one sample house page per source opened, nothing harvested; V = verified on a page):**
+| Source | What it prints | Access | Role |
+|---|---|---|---|
+| **Hartl Haus (DE)** https://www.hartlhaus.de/alle-hauser.html, 72 houses / 135 plans | room areas + `w/h` openings on the image, sometimes overall size; page: net area DIN 277, roof form, pitch (§57, §60) | harvested, private `~/Projects/HartlHaus/` | source 1, the reference |
+| **Bien-Zenker (DE)** https://www.bien-zenker.de/haeuser/, 217 houses | page: room areas (text), net area DIN 277, Dachform, Dachneigung, footprint (V on `/haeuser/bungalow/compact-42.html`); whether the IMAGE prints `w/h` / areas NOT yet checked | robots.txt blocks only `/typo3/` (V); no ToS found | **source 2 first**: same language and fields, different office = the cheapest test of the layer |
+| **Archon+ (PL)** https://www.archon.pl/projekty-domow, 3,244 designs | image: `w/h` openings (80/230, 220/140 …) + dimension chains + overall size, numbered rooms; page: room-area table, roof pitch (V on `projekt-dom-w-bakopach-g2e-mbb9288266b05e`); 853 px GIF with a diagonal watermark | robots.txt allows project pages (V); **ToS not found** (/regulamin 404) | **source 3**: other country / language / numbering; its dimension chains are a 2nd INDEPENDENT scale to check R1 against. ⛔ ToS must be settled before bulk use |
+| Swiss Dwellings v3 https://zenodo.org/records/7788422, CC BY 4.0, ~45k apartments | exact WKT geometry in metres (walls, openings, rooms); prints nothing | open | later: render to a known style = a ground-truth bench (R3 has no ground truth today) |
+| fertighaus.de (portal, >300 makers) | page: Wohnfläche, roof, outer size; 640 x 480 images, no room areas | `/haeuser/` allowed | weak for measuring; roof / footprint statistics at most |
+| ✗ Extradom (PL) | rich | **ToS §14.10 forbids scraping / TDM** | skip |
+| ✗ ceskestavby.cz (CZ) | — | **robots.txt `Disallow: /` for generic bots** | skip |
+| ✗ CubiCasa5K (FI) | — | **CC BY-NC-SA (non-commercial)** | skip unless the owner says the use is non-commercial |
+| ✗ Okal (DE) | dimensioned plans behind a login | — | skip |
+No usable NL / FR / Scandinavian catalogue was found.
+
+**Order (each step: spec + witness + falsifier before code, as always):**
+| # | Step | Witness |
+|---|---|---|
+| **H0** | ✅ DONE 2026-12-07 (§64.1 RESULT): R1 falsifiers PASS, accuracy FAIL, default OFF. Scale stays the shared problem of plan-only sources → Archon's dimension chains (H3) are the second, independent scale route | the §64.3 rows |
+| **H1** | ✅ DONE 2026-12-07 (§65 RESULT): `scripts/pdf2bim/types/plan_styles.json` (entries `hartl`, `bienzenker`: overall-size grammar, area-label grammar, opening unit rule); resolution = ONE generic rule (`hartl_common.normalize`: cap > 3300 px wide, resample to a 16 px wall when outside 3..31 px); `--style=<entry>` | W-S65a PASS: Hartl 135 / 135 logs byte-identical, footprints equal |
+| **H2** | ✅ DONE 2026-12-07 (§65 RESULT): 20 Bien-Zenker houses / 33 plans; page block 20 / 20; plans judged 27 / 33 but room areas **8.1 % median (FAIL)**, diagnosed as ROOM TRACING, not scale; the page room list = a clean answer key (73 % of plan labels found on it, 0 % on another house's page) | W-S65b PASS, W-S65c FAIL (band) / PASS (page copy), W-S65d 0 rotation mismatches |
+| **H3** | ⛔ PARKED (owner: "those that we cannot obtain, we leave it first"): Archon's terms of use not found. Resume only when the owner says they are known | — |
+| **H4** | Back to depth with 3 styles: corner windows (§64.2a), R2 page join, R4 storeys, R5 plan-only house end to end | each fix witnessed on all three sources |
+
+**Owner answers 2026-12-07:** (1) horizontal = yes, in this order; (2) Archon = leave until obtainable.
+
+**▶ NEXT, stated by the owner's own question 2026-12-07** (*"Are such material helping in our overall 2D conversion?"*): **only indirectly so far.** The catalogue gives the conversion a scale route for plan-only inputs, a measuring test on drawings the reader was not built on, defaults with sources (pitch, roof form, knee wall) and roof-template counts. But the catalogue reader only MEASURES (`hartl_rosetta.py` writes JSON, no DXF), and no catalogue plan has reached the Modeller. **So stop widening; prove the material in the conversion:** (a) **R5**: one Hartl + one Bien-Zenker plan → DXF → Modeller → Viewer DB, every non-drawn value a yellow default row, page witness passes (first find out whether `scan2dxf.py` can take a single marketing plan, or what the shortest emit path is: not tried); (b) the room-tracing fault Bien-Zenker exposed (§65 RESULT: rooms off both ways in 11 of 24 plans, 18 labels in no room) is a reader defect that R5 will hit too; (c) the two-maker defaults (pitch, knee wall) into the registry with sources. A third drawing office only if R5 shows a gap more styles would close. **Owner 2026-12-07: "Yes and MEP walker test too"** → §66: MEP walker test DONE on DE-1 (walker bug fixed, bim-ootb #3794); **M1 DONE 2026-12-07 (§67 RESULT)**; ▶ NEXT = the rest of the §66.3 order **M2 → T1 → R5a → R5b** (German room words, rooms → IfcSpace in the importer, BZ room tracing, catalogue wall tracer + emitter adapter, walk the converted catalogue houses).
+
+**Catalogue status (R1-R7, the earlier plan; still the depth items for H4):**
+| # | Goal | Status |
+|---|---|---|
+| **R1** | Scale from the printed `<w>/<h>` cm opening labels | §64.1 built, **§64.1 RESULT: falsifiers PASS (real signal), accuracy FAIL → stays OFF (`--openings` opt-in).** Judged 22 → 69 plans with it, but the 50 new ones read a 3.48 % median room error (bar ≤ 3 %) with named gross misses, and on the overall path's plans it disagrees on 5 of 18, twice where the overall scale is the right one. Kept as an ALARM: it caught Classic 192 W's wrong overall scale (rooms −45 %). Next for R1 = H3 (Archon's dimension chains as an independent check), not more tuning on Hartl |
+| **R2** | Join each plan to its house page (Σ room areas vs net area ≤ 3 %) | not started |
+| **R3** | Footprint classes | §64.2 built (`hartl_footprint.py`), instrument PASS 8 shapes x 2 rotations, 0 rotation mismatches on 122 plans; run f2: **53 classed (RECT 36, U 3, T 3, L 2, Z 1, OTHER 8), 11 UNSTABLE, 58 INCONCLUSIVE LEAK (corner windows)**; 28 houses with a classed ground plan, RECT x Satteldach 12 the largest cell |
+| **R4** | Storeys registered by the stair outline | not started |
+| **R5** | Plan-only house end to end | **▶ the next step** (box above) |
+| **R6** | Second maker pilot | ✅ = H2 (Bien-Zenker); Archon parked |
+| **R7** | Constants into type templates | ✅ = H1; score in §65 RESULT (the real zero-code test = a 3rd office) |
+
+### Open items (stated, not blocking)
+- DE-1: right eave measures 0.19 m shorter than the left (the larger is used); fascia hook and guard handrail not modelled; chimney measured but the importer has no chimney body (§55.2); sill heights (`BRH`) need a 300-400 dpi rescan from the owner.
+- Convention evidence: overhang 0.5 m = forum practice (LOW), pitch 22° = one maker (MEDIUM); no citable convention for storey height, knee wall, gable window. H2 / H3 are the test.
+- Hartl corner windows: a wall line with one end cannot be bridged, the outside floods a room (§64.2a); fix in H4 after checking how makers 2 / 3 draw them.
+
+### How to run
+- **Reader** (this repo): `python3 -P scripts/pdf2bim/scan2dxf.py ~/Projects/DeutchesHaus/source/<scan>.pdf <out>` (~7 min). Read `<out>/logs/NN_*.log` (`§SCAN_STEP`, `§VOID_*`, `§EAVE_*`, `§RASTER_EMIT_*`).
+- **Convert + DB** (bim-ootb, in a `/tmp/wt-*` worktree on `origin/main`, `ln -s ~/bim-ootb/node_modules`): `NODE_PATH=~/bim-compiler/node_modules SCAN_SET_DIR=<out>/std SCAN_DB_OUT=<file.db> node modeller/tests/witness_dxf_scan_set_page.js` (add `SCAN_LIB_DIR=<lib/>` for a local library). **Run it before merging any importer change.**
+- **Importer regression:** `modeller/tests/run_all_witnesses.js` on base and on the change; diff per-witness statuses (only the new witness may differ). Importer change ⇒ bump `modeller/modules.json` cacheVersion + `gen_manifest.js --write modeller`.
+- **Catalogue:** `hartl_harvest.py` / `bz_harvest.py <dir> [20]` (1 request / 2 s, generic client), `hartl_pages.py`, `hartl_rosetta.py <plan.png> [--openings]`, `hartl_batch.py <dir> <run> [<prev>] [--openings]` (logs `§HB_W-S64a*`, `§HB_W-S64b`), `hartl_footprint.py --selftest | <plan> | --batch <dir> <out>` (`§HF_*`); shared helpers `hartl_common.py`. Any reader / batch takes `--style=<plan_styles.json entry>` (default `hartl`). Runs: `~/Projects/HartlHaus/runs/` (r1-r5 §57, r6-r8 §64 R1, f1-f3 §64 R3, r9 / f4 §65 regression), `~/Projects/BienZenker/runs/` (b2 reader, bf1 footprints; `harvest2.log`). Code branch: bim-compiler `pdf2bim/r1-r3-catalogue`.
+- **Where:** reader = bim-compiler `scripts/pdf2bim/` + this file; importer, registry, witnesses = bim-ootb `modeller/` + lane file `prompts/DXF2BIM_MODELLER_LANE.md` (§L44-§L51 are DE-1's importer side).
+- **Private data, never committed, no client or contact names in any diff:** `~/Projects/DeutchesHaus/` (`source/` scan, `model/` current sheets + Viewer DB with every earlier version kept as `*_before_*`, `sessions/s47-s56/`), `~/Projects/HartlHaus/`.
+
+### Method rules (learned in this lane)
+1. Extract or measure, never invent. An unread value is a registry default whose row names its kind (stated / nearest occurrence / common sense) and source.
+2. A witness must be able to fail (INCONCLUSIVE / VACUOUS / falsifier). A consensus over many pairings needs the shuffled-value run first (§57.2: shuffled labels were accepted on 22 plans).
+3. Compare printed answer vs measured geometry; never tune the measurement to the answer.
+4. The real Modeller page decides importer changes (unit witnesses passed once while the page refused, §L50). One owner per responsibility.
+5. OCR at 200 dpi cannot read dimension text or triangle level marks reliably: use geometry, or read the value once from an owner screenshot into a type file with its source.
+6. Defaults live only in the registry; a derived value (the eave drop) is not a key.
+7. Read the `§` log after every run; a full witness-set status diff beats "my witness passed".
+8. **A second source before a deep fix.** One source makes every constant look universal; a fix that only one drawing office needs is fitting, not reading (2026-12-07, §64 / H0-H4).
+9. **An instrument witness runs before the count.** R3's synthetic shapes failed three times before any plan was classed (§64.2a); a count from an untested instrument is not data.
+
+### Where to read in the evidence trail (archive file above)
+Catalogue boost R1 / R3: **§64**; horizontal (style template, Bien-Zenker): **§65**; R5 design + MEP walker test: **§66**; German room words: **§67**, all in THIS file. Vector lane §1-§42 · scanned path §43-§56 (one command §44, Modeller §46, stair §50, stacked walls §51, owner's walks §52-§53, defaults §54, chimney §55) · catalogue + conventions §57, §57.2, §60-§62 · void / roof / gable / eave §58-§59.5, §63.
+
+---
+
+## §64 SPEC — CATALOGUE BOOST R1 (A SCALE FROM THE PRINTED OPENING SIZES) + R3 (FOOTPRINT CLASSES) (owner 2026-12-07: *"Yes."* to "start R1 and R3, spec first, with the shuffled-label falsifier before any code is wired in"; source = Hartl Haus public catalogue https://www.hartlhaus.de/alle-hauser.html, private copy `~/Projects/HartlHaus/`, never committed)
+
+### §64.0 Measured first (2026-12-07; probes in a session scratchpad, not shipped; nothing typed from a plan)
+- **What a plan prints for an opening:** `<width>` over `<height>` in cm, stacked with a fraction stroke that runs as a leader to the opening's centre, outside the wall (e.g. `141` / `85`). On a horizontal wall the label reads rotated 90°, on a vertical wall upright; the entrance door sometimes prints one line `90/203`. Ambition 100 P prints **no overall size at all** but 10 opening labels, all 10 OCR'd right (rotated passes included).
+- **The opening is a gap in the wall mask** (the existing `opening3` wall mask: thin glazing / leader strokes are removed). From the label, march perpendicular to its fraction stroke until the first wall band that has ink on both sides of the stroke's along-coordinate and none on it; the gap = the run between those two ink ends, median over the band's columns. The gap's centre sits on the stroke within -0.2 .. -2.5 px on every probed label (the label is centred on its opening): the pairing is **positional, one gap per label**, no value is used to choose it.
+- **Calibration on the 21 plans the overall-size path already judges (r2), ratio = gap_m / printed width_m with the r2 scale:** 160 labels; per plan the ratios form one tight cluster (e.g. Ambition 129 W 0.978..0.998 x 8, Avantgarde 113 F 0.992..1.035 x 9, Elegance 128 W 0.971..0.996 x 10), median over all 1.02; outliers are gaps spanning two adjacent windows (ratio ~2, ~3.7, ~4: a mullion thinner than 3 px is removed with the glazing). Spread inside a cluster is ±1 px of quantisation (an 81 cm window is ~33 px at 40 px/m: 1 px = 3 %).
+- **Finding: Classic 192 W (EG):** all 10 labels agree at ratio **0.73 (0.722..0.747)**, i.e. the overall-size scale is 37 % too large; r2's own room comparison on that plan reads **-45 % median** (the plan was "judged" but wrong). The opening labels are an independent source that catches a wrong overall scale.
+
+### §64.1 R1 rule (`hartl_rosetta.py`, flag `--openings`, default OFF until §64.3 passes)
+1. **READ** opening labels: OCR passes at 0° / 90° CW / 90° CCW x (grey page, cut 200); integer tokens of 2-3 digits; a label = token A with token B directly below it in the same pass (x-centres within 1.5 line heights, B's top 0.8..2.6 line heights below A's top) → width = A cm, height = B cm; plus one-line `w/h` tokens. Deduped by page position (8 px). Plausible width 40..400 cm (DIN 4172 / 18101 range covers 50..300; the band is wide on purpose, logged). Area labels (`xx,xx`) never match (integers only).
+2. **MEASURE** each label's gap as in §64.0; a label whose stroke lands on ink, or whose gap centre is off the stroke by more than 25 % of the gap, is logged `§HR_OPEN_MISS` and not used.
+3. **Per label** s_i = gap_px / width_m. **Consensus:** clusters of s within ±4 % of a seed (the measured ±1 px spread plus margin); support = distinct labels; the plausibility band of §57.2 (wall thickness 0.115..0.50 m) applies first. Accept the top cluster when support ≥ 3 AND every rival cluster (> 5 % away) has lower support; scale = the cluster median. Each pair logged `§HR_OPEN_PAIR`, the result `§HR_OPEN_SCALE support= spread= rivals=`.
+4. **Precedence:** overall-size scale first (unchanged). The opening scale is used when the overall path gives none. When BOTH exist they are compared, `§HR_SCALE_XCHECK overall= openings= diff=`: agreement ≤ 4 % keeps the overall verdict; a disagreement > 4 % makes the plan **INCONCLUSIVE `two scale sources disagree`**, with the room comparison logged under both scales as a diagnostic only. **The room areas never choose a scale** (§57.2 lesson: that is selecting on the answer).
+
+### §64.2 R3 rule (`hartl_footprint.py`, scale-free; one plan → `§HF_JSON`)
+Silhouette = the house wall pieces (same ≥ 3 % rule), closed and hole-filled (the §57.2 silhouette). Resampled to a grid of cell b = 2 x the measured wall thickness px (a cell is in when ≥ 50 % filled). **Notches** = connected regions of (grid bbox − silhouette) that touch the bbox edge, ignored when smaller than 2 cells on either side (~1 m at a 0.25 m wall: below a roof-template decision). Classes: **RECT** 0 notches; **L** 1 notch touching two adjacent edges (a corner); **U** 1 notch touching one edge; **T** 2 corner notches sharing one edge; **Z** 2 corner notches at opposite corners; **OTHER** anything else (count logged). Join to the house page (`pages_index.json`: roof form, pitch) → table footprint class x roof form.
+
+### §64.3 Witnesses (written before code; each can fail)
+| # | Claim | Falsifier / fail condition |
+|---|---|---|
+| **W-S64a** | R1 on the 21 overall-judged plans: opening scale exists and agrees ≤ 4 % with the overall scale on ≥ 15; every disagreement is listed with its r2 room error | the same pairing with values **shuffled among the plan's own labels** (plans where the shuffle changes < half the values = VACUOUS, counted apart) and with **another plan's label values**: a falsifier acceptance whose scale differs > 4 % from the real one is a FALSE accept; false accepts must be ≤ 1/4 of the real acceptances, else R1 FAILS like §57.2 and stays off |
+| **W-S64b** | plans newly judged by the opening scale: single-label room error median ≤ 3 % and ≥ 50 % of rooms within 5 % (the W-S57b band) | a median above 5 % = the opening scale is wrong, R1 stays off |
+| **W-S64c** | regression: with `--openings` off the run equals r5 (verdicts + errors) | any change = FAIL |
+| **W-S64d** | R3 instrument: synthetic RECT / L / U / T / Z (+ a 1-cell bump that must stay RECT) classify right; every plan rotated 90° gets the same class | a synthetic misclass or a rotation mismatch = instrument FAIL; plans whose class changes between b and 1.5 b are `UNSTABLE`, listed, not counted |
+| **W-S64e** | R3 over the set: counts per class and class x roof form; INCONCLUSIVE with reason when no silhouette | VACUOUS if every plan is OTHER or INCONCLUSIVE |
+
+### §64.2a R3 rule AMENDED by its own instrument witness before any count was taken (2026-12-07; W-S64d is what failed, each fix is a stated rule, none reads a class)
+1. **Cell grid dropped.** Cells of 2 x wall rounded a 0.9 m bay (synthetic `RECT+bump`) up to a notch: T instead of RECT. A notch is now defined in px: a region of (bbox − footprint) that survives a **morphological opening by a 4 t square** (t = drawn wall thickness px, ~1 m), padded with "not notch" beyond the bbox (morph's erosion treats the off-array as set, so a shallow recess open to the air never eroded), with the dilation by the **reflected** line (the shared line morphology is asymmetric for even sizes: the opening shifted 1 px off the edge, every L read U).
+2. **Footprint = bridged walls, not the closed silhouette.** The §57.2 silhouette (9 px closing) leaks through every window: Classic 132 S read a 2 x 15-cell wall strip. Now: the house walls with openings bridged (the §57 bridge in wall units: band ≤ 2 t, gap ≤ 16 t ~ 4 m), outside = what reaches the page edge, footprint = the largest remaining piece. **Glazed facade:** a gap of any length is also bridged when ≥ 90 % of its pixels are ink (g < 200: the glazing lines): Ambition 100 P's west facade is glazing over > 16 t (read U, now RECT 390 x 586 px). A U's open mouth has no ink across it and stays open (synthetic `U wide`, mouth 240 px > 16 t).
+3. **Leak self-check** (after batch f1: 31 OTHER, most with the footprint filling 5..40 % of its bbox): a true notch lies on the bbox edge along its whole side; a room flooded through one unbridged opening touches the edge only through that gap. A notch whose contact with each touched edge is < 80 % makes the plan **INCONCLUSIVE `LEAK`**, never classed. Diagnosed cause on the highest-fill leaks (Ambition 129 W / 157 S Duo OG): **corner windows** (`162/123` meeting `101/123` at the corner) leave a wall line with only one end, which the bridge cannot close.
+Synthetic set now 8 shapes (RECT, L, U, T, Z, RECT+bump, U wide, RECT glazed) x 2 rotations.
+
+### §64.2 RESULT — R3 run f2 (2026-12-07; logs `~/Projects/HartlHaus/runs/f2_selftest.log`, `f2.log`, `f2/footprints.json`)
+- **W-S64d PASS:** synthetic 8 shapes x 2 rotations, 0 failures; real plans: **0 rotation mismatches of 122**; 11 UNSTABLE (class differs at 4 t vs 6 t notch size: a notch of 1..1.5 m), listed in the log, not counted.
+- **W-S64e READ:** 53 classed: **RECT 36, OTHER 8, U 3, T 3, L 2, Z 1**; **58 INCONCLUSIVE `LEAK`** (the leak self-check; run f1 without it had classed 31 of those as OTHER / L / T from a footprint filling 5..40 % of its bbox). Houses with a classed ground plan: 28; class x roof form: RECT x Satteldach 12, RECT x Walmdach 4, RECT x Pultdach 2, U x Satteldach 2, OTHER x Satteldach 2, one each RECT x Flachdach, T x Walmdach, L x Walmdach, L x Flachdach, Z x Walmdach, T x Satteldach.
+- **Reading:** on what is classed, a rectangle under a gable roof dominates; the L / T share is UNDER-counted because those shapes carry more corner glazing (the LEAK cause). Not a template decision yet: H4 re-runs it on three makers after the corner-window fix.
+
+### §64.1 RESULT — R1 runs r6 / r7 (2026-12-07; logs `~/Projects/HartlHaus/runs/r6.log`, `r7.log`, `r7/results.json`, per-plan `r7/logs/`)
+- **W-S64c PASS:** r6 (default, `--openings` off) vs r5: `§HB_REGRESSION ... changed or lost: 0 -> PASS`; judged 22, room median 2.15 %, falsifier 55.8 %, identical to r2 / r5.
+- **W-S64a falsifiers PASS (the opening pairing is NOT chance, unlike §57.2):** population 103 plans with ≥ 3 measured labels; values shuffled among the plan's own labels: 18 VACUOUS, **2 false accepts** vs 68 real acceptances; another plan's values: 13 VACUOUS, **7 false accepts** vs 68 (bar: ≤ 1/4).
+- **W-S64a agreement FAIL:** on the overall path's plans (18 unique with an opening scale; the r7 log line "71 plans" also counted the opening-judged plans, a witness-count bug fixed in `hartl_batch.py`, number recomputed from `r7/results.json`): agree ≤ 4 % on **13** (bar ≥ 15). The 5 disagreements, with the room error under the OVERALL scale: Avantgarde 95 F EG (openings 60.44 vs overall 56.94, rooms 1.2 % → the overall scale is right), Avantgarde 181 F OG (71.61 vs 48.39, rooms 0.7 % → overall right), Classic 173 W EG (48.94 vs 46.87, 6.3 %), Style 163 W EG (37.80 vs 42.53, 21.8 % → overall likely wrong), Classic 192 W EG (41.87 vs 57.61, 45.3 % → overall wrong; §64.0).
+- **W-S64b FAIL:** 50 plans newly judged by the opening scale (69 judged in all), single-label rooms n = 282 (deduped by plan file; 284 with the shared files), **median 3.48 %** (bar ≤ 3 %), 158 within 5 % (56 %, bar ≥ 50 % met). Gross misses named: Trend 146 S 24 / 38 EG (support 3, one room, 99.6 %), MFH 377 W 01 / 02 (scale 75.3 / 97.8 px/m, 78 % / 87 %), Ambition 138 W Duo 01 (45 %), Classic 180 S DG (22 %). Good ones exist: Ambition 115 S Dreispänner 02 (support 15, 1.6 %), MFH 495 S 03 (0.7 %), Classic 170 S EG (0.2 %).
+- **Decision (by the spec, not re-tuned after seeing the numbers):** R1 stays **OFF by default**; `--openings` remains for the cross-check. The thresholds (support 3, ±4 %) are NOT moved to make it pass: a lower bar chosen now would be selecting on the answer (method rule 3). What it is good for today: an **alarm** on the overall scale (192 W, likely 163 W EG). The next independent evidence is a second scale source (Archon's dimension chains, H3), which also tells which of two disagreeing scales is right without reading the room areas.
+
+## §65 SPEC — GO HORIZONTAL: H1 (STYLE TEMPLATE) + H2 (BIEN-ZENKER PILOT, ~20 HOUSES) (owner 2026-12-07: *"Go with your advice. Those that we cannot obtain, we leave it first."* → H3 Archon PARKED until its terms of use are known; H1 → H2 now)
+
+### §65.0 Measured first (2026-12-07; one house page + one plan, `~/Projects/BienZenker/raw/`, private, never committed; robots.txt `Disallow: /typo3/` only)
+- **Page** (`/haeuser/bungalow/compact-42.html`) prints a fixed block: `DACHART` Satteldach, `DACHNEIGUNG` 5°, **`KNIESTOCK` 20 cm** (Hartl prints no knee wall), **`RÄUME EG` = every room with its area** (Technikraum 3,17 m² …), `Nettogrundfläche nach DIN 277` 41,75 m². The page's room list is a second, independent copy of the plan's printed areas (R2 for free on this source).
+- **Plan image** = the lightbox link `<a class="img_block" href="/fileadmin/_processed_/…/csm_<MODEL>_EG_….jpg">`, **6540 x 5627 px**, 0.7 MB. Same family of style as Hartl (solid black walls, grey furniture) but different notation:
+
+| | Hartl (style 1) | Bien-Zenker (style 2) |
+|---|---|---|
+| opening label | `121` over `123`, both **cm integers** | **DIN 1356 mixed units**: `1.53` over `62`, `80` over `2.21`, `1.15⁵` over `2.32` (≥ 1 m in metres with a point, < 1 m in cm, superscript 5 = + 0.5 cm) |
+| room area | `10,41 m²` (comma), name in normal case | `11.99 m²` (point), name in SPACED CAPITALS, some rotated 90° |
+| overall size | `8,95 m` (comma, separate `m` token) | `8.807m` (point, 3 decimals, `m` attached), arrows, one per axis |
+| resolution | 600..1000 px wide, wall **16 px** median (p10 11, p90 20, 122 plans) | 6540 px wide; at 1308 px the wall is **33 px** (≈ 0.34 m at 95.7 px/m) |
+
+### §65.1 H1 rule — ONE style file, the reader reads it (no behaviour change for Hartl)
+1. **`types/plan_styles.json`** (bim-compiler, beside `reserved_words.json`): one entry per drawing office, each value with its source (`§57` / `§65.0`). Fields = every constant that differs between the two measured styles: the decimal separator, the overall-size token grammar, the area-label grammar, the opening-label unit rule (`cm` | `din1356`), the page's field names. **Not** in the file (physical or generic, same for every office): wall band 0.115..0.50 m, bridge limits 0.5 m / 4 m, house pieces ≥ 3 %, notch 4 t, consensus ±4 % / support 3.
+2. **Resolution is NOT a style entry: one generic rule.** The raster rules were measured at a wall of ~16 px (Hartl median). Every plan is resampled so its measured wall thickness is 16 px (measure t at a cheap working width, scale by 16 / t, LANCZOS) before anything else; plans already within 11..20 px (Hartl p10..p90) are NOT resampled, so Hartl's runs stay byte-identical. Logged `§HR_RESAMPLE from=… to=… wall_px=…`.
+3. `hartl_rosetta.py` / `hartl_footprint.py` / `hartl_batch.py` take `--style=<entry>` (default `hartl`). File names stay `hartl_*` (renaming = churn; the style file is the abstraction).
+4. **Honest limit, stated before the run:** this template is designed knowing BOTH styles, so style 2 costing "zero code" afterwards proves less than it sounds. The real zero-code test is the THIRD office (Archon when its terms are known, or another that can be obtained); H2 still counts its code lines and template entries.
+
+### §65.2 H2 rule — the Bien-Zenker pilot
+- `bz_harvest.py`: the 11 listing pages (`/haeuser/?page=1..11`), ~217 house links; **20 houses chosen deterministically** (sorted by category then slug, every k-th, k = N / 20) so every category is represented; per house the page block of §65.0 (roof form, pitch, knee wall, rooms per storey, net area) and the lightbox plan images; 1 request / 2 s, generic client, `~/Projects/BienZenker/` (private, never committed); same `index.json` / `pages_index.json` schema as Hartl.
+- Reader: `--style=bienzenker`.
+
+### §65.3 Witnesses (before code)
+| # | Claim | Fail / falsifier |
+|---|---|---|
+| **W-S65a** | H1 moved the constants: Hartl default run (r9) per-plan logs byte-identical to r8 (135 / 135), footprints == f3 | any diff = FAIL |
+| **W-S65b** | the page block is READ on ≥ 18 / 20 BZ houses (roof form, pitch, knee wall, net area, rooms per storey); Σ page room areas vs printed net area within 3 % (R2's check on the page alone) | a field that does not exist (`Dachfarbe-XYZ`) must read 0 / 20 |
+| **W-S65c** | BZ plans judged by the reader (any scale route): room areas measured vs printed, the W-S57b band (median ≤ 3 %, ≥ 50 % within 5 %); also the PLAN's printed areas vs the PAGE's room list (two printed copies must agree, exact match expected) | another plan's labels must fail (the §57 falsifier); a plan judged on 0 rooms = VACUOUS |
+| **W-S65d** | footprint classes on BZ (W-S64d instrument re-used): rotation mismatches 0 | as W-S64d |
+| **W-S65e** | the abstraction score: reader code lines changed to add style 2 vs `plan_styles.json` entries added, both printed in the result | stated, not a pass/fail (see §65.1 point 4) |
+
+### §65 RESULT — H1 + H2 (2026-12-07; logs `~/Projects/HartlHaus/runs/r9.log`, `f4.log`; `~/Projects/BienZenker/harvest2.log`, `runs/b2.log` (b1 = same § lines, its `results.json` was lost to a batch bug, fixed), `runs/b2/results.json`, `runs/bf1.log`)
+- **W-S65a PASS (H1 changed nothing for Hartl):** r9 vs r8 per-plan logs 135 / 135 byte-identical, batch log identical, `§HB_REGRESSION 0 changed`; footprints f4 == f3.
+- **Harvest:** 217 houses listed (bungalow, doppelhaus, einfamilienhaus, zweifamilienhaus), 20 picked every 10th; **33 plans from 17 houses** (two file-name styles: `csm_<MODEL>_EG_…` and `csm_Bien-Zenker-Haeuser-…-Grundriss-EG_…`; 3 houses link their plans another way, not fetched), 0 failures.
+- **W-S65b PASS:** page block READ on 20 / 20: roof form 20, pitch 19, **knee wall 11** (20 / 160 / 269 cm), rooms per storey 20, net area 20; falsifier `DACHFARBE-XYZ` 0 / 20; Σ page room areas = printed net area within 3 % on **19 / 20** (17 exact; Smart 123 +3.7 %).
+- **W-S65c FAIL on the band, PASS on the page copy:** 27 / 33 plans judged (Hartl's overall path: 22 / 135), single-label rooms n = 83, **median 10.1 %** (all regions 8.1 %; Hartl 2.2 %); the §57 falsifier still separates (another plan's labels: 50.8 %). **Page copy:** of 127 area labels read on the plans, **93 (73 %) equal a room on the house's own page, 0 (0 %) on another house's page**: the page list is a clean answer key and the plan OCR of areas is mostly right.
+- **Diagnosis (measured from `b1/logs`, not a fix): the failure is ROOM TRACING, not the scale.** A wrong scale would push all rooms of a plan the same way; in **11 of 24** plans with ≥ 2 rooms the rooms are off BOTH ways (> 5 % over and > 5 % under), only 1 plan is off one way only, most plans have at least one room within 5 %. Also **18 area labels land in no room region** and **11 regions are open-plan merges**. Candidates, untested: Bien-Zenker's interior walls are thin relative to its 0.34 m outer walls, so after the 16 px wall normalisation they are ~5 px and close to the 3 px stroke removal; rotated room labels (WOHNEN, SCHLAFEN) are not read (the area pass reads the upright page only).
+- **Scale on Bien-Zenker:** the overall-size path read a scale on only 2 plans, both agreeing with the opening scale (≤ 4 %); the opening scale carried 25 plans. Opening falsifiers PASS (shuffle 0 false / 28; other plan 3 / 28). W-S64b on this source FAILS for the same room-tracing reason, so it says nothing about the opening scale here.
+- **W-S65d:** footprints 33 plans: 15 classed (RECT 11, L 3, U 1), 7 UNSTABLE, 11 INCONCLUSIVE, **0 rotation mismatches**.
+- **W-S65e, the abstraction score (stated, see §65.1 point 4):** H1 = reader code **+48 / −19 lines** (`hartl_rosetta.py` +30 / −16, `hartl_common.py` +15, `hartl_footprint.py` +3 / −3), written knowing both styles; adding Bien-Zenker AFTER H1 = **1 template entry (8 lines of `plan_styles.json`), 0 reader code lines**. Witness code (batch) +23 / −3 and the source's harvester (87 lines) are plumbing, not the reader. The real zero-code test is a third office.
+- **What it means for the conversion:** a second office's NOTATION is now data (DIN 1356 opening units, point decimals, attached `m`), and its scale route works; its ROOM tracing does not yet, and that is a reader defect any plan-only input will hit. Next = the ▶ NEXT box in RESUME (R5 end to end; the tracing fault on the way).
+
+## §66 SPEC + RESULT — R5 (A CATALOGUE PLAN THROUGH THE CONVERSION) + THE MEP WALKER TEST (owner 2026-12-07: *"Yes and MEP walker test too"*)
+
+### §66.1 MEP walker test on the converted German house (DONE 2026-12-07)
+- **Path (measured):** `modeller/tests/witness_dxf_scan_set_page.js` on `samples/german_house_scan` (12 / 12 PASS, Convert 94 / 33 / 33, `SCAN_DB_OUT` keeps the Viewer DB) → headless walk through `modeller/tools/walk_node.js` (`loadStack`, `openBuildingRules`, `walkLive`, `summarize`, the page's own order). **Rules:** a single-family house walks `duplex_rules.db` (WalkerDoctrine; routed by name in `common/walk_rules.js` `RESIDENTIAL_RE`: the probe names it `GermanHouse_SH`); FP is borrowed from `terminal_rules.db` (`§WALKNODE rules=duplex_rules.db … borrowFP=terminal_rules.db`). No CLI takes a DB path (`walk_cli.js` takes manifest keys only): the witness is the driver.
+- **FINDING 1, a walker bug, FIXED (bim-ootb PR #3794, cache v341):** PLB / ELEC / ACMV threw `no such column: center_x`. The Modeller's Viewer-DB export writes `spatial_structure` WITHOUT room boxes (`modeller/dxf2bim/ifc_extract_core.js:1021`: guid, type, name, parent_guid, object_type, predefined_type, elevation); the walker's third room source (`disc_walker.js` `spacesOf`) queried `center_x … size_z` there. §SS-COLS probes the columns as the table is probed, logs `§DW-SPACE-SOURCE spatial_structure has no room boxes`, and reaches the measured-band walk. **W-DW-SSCOLS** (`modeller/tests/witness_dw_scan_house_walk.js`, `WALK_DB=<db>`): 6 / 6 PASS; fix reverted: 5 / 6 FAIL. Regression: `witness_space_record` 13 / 13, `witness_modeller_walk` 27 / 27, logs identical before / after.
+- **Result on DE-1 (residential rules):** PLB 8 provisional (6 IfcFlowTerminal, 2 IfcFlowController, float band), ELEC 42 provisional (39 terminals, 3 controllers, bound), **ACMV refused honestly** ("4 duct or pipe pieces with no main"), FP 5 provisional IfcAlarm. **Placed 0 everywhere: every item is provisional**, because the converted house has NO ROOMS.
+- **FINDING 2, why there are no rooms (measured):** the DXF importer has **no room / space layer type** (`dxf2marks.js` PLAN layer types: wall, wallline, slab, component, opening, glazing, ignore), so a converted house carries no IfcSpace; `ifc_open_db.js:14` also drops IfcSpace. The walker's schedule path (rooms → fixtures per room type) cannot start.
+- **FINDING 3, German room words (read in `duplex_rules.db`, not yet run):** `rule_space_alias` holds Malay + English aliases, **no German** (BAD, KÜCHE, WOHNEN, SCHLAFEN, DIELE, WC …); the room-word split `/[^A-Z0-9]+/` (`disc_walker.js:411`) cuts "KÜCHE" into "K" / "CHE". Fix = a `modeller/patches/duplex_rules.db.sql` patch (self-heal loader exists) + an umlaut-safe split; spec first; the German words come from the plans' own printed room names (Hartl + Bien-Zenker, 2 offices), never invented.
+- **Open, to check:** the house already HAS 9 drawn sanitary fixtures (IfcSanitaryTerminal from the plan marks, P8); whether the PLB walk uses them as its terminals or places its own 6 beside them is not yet judged.
+
+### §66.2 R5 design (measured, before code)
+- **What the Modeller needs (read in `dxf2qualify.js:221-235`):** ≥ 1 `@VIEW=PLAN` sheet, exactly one `@VIEW=ROOF` sheet (`QF:set_no_roof` blocks), and an `@VIEW=ELEV` sheet for EVERY building face (`QF:face_no_elev` blocks). A plan-only house must therefore still emit 4 elevations + a roof, heights `@DEFAULT` from the registry (the yellow rows).
+- **The emitter that already writes them:** `raster_emit.py` (DE-1). It reads ~15 work files in DE-1's own schemas: `chains.json` (GREEN dimension chains, `scale_px_per_m`, `overall`), `walls.json` / `walls_all.json` (wall axes, `faces_mm`, `thk_chain_m`, runs), `openings.json`, `doors.json`, `fixtures.json`, `stair.json`, `voids.json`, `notch.json`, `brh.json`, … The catalogue reader measures rooms and a scale; it does **not** yet trace walls as axes with thicknesses.
+- **Recommended route (one owner per responsibility: the emitter owns the STD sheets):** (1) a catalogue **wall tracer** (axes + thickness from the same wall mask, scale from the §64 / §65 routes); (2) an **adapter** writing the emitter's work files where every field carries its source (`READ` overall label / opening labels, `MEASURED` mask, `DEFAULT` registry): **no fake chain ticks**: if `raster_emit.py` cannot run without a printed chain, the emitter gets an explicit `scale source` input instead (a small emitter change, spec'd, not a forged file); (3) **rooms → IfcSpace**: the catalogue rooms carry printed names + areas, exactly what the walker lacks (FINDING 2): a PLAN layer type `space` in the importer (bim-ootb DXF2BIM lane, spec first) — this is where catalogue material and the MEP walker meet.
+- **Upstream defect first:** Bien-Zenker's room tracing (§65 RESULT: rooms off both ways in 11 / 24 plans, 18 labels in no room) feeds (1) and (3).
+
+### §66.3 Order (each: spec → witness + falsifier → code → § log)
+| # | Step | Witness |
+|---|---|---|
+| **M1** | German room aliases (from the plans' printed names) + umlaut-safe room-word split, as a `duplex_rules.db.sql` patch | a German-named space resolves to its type; a non-room word does not; Malay / English aliases unchanged |
+| **M2** | Importer PLAN layer `space` → IfcSpace (bim-ootb DXF2BIM lane) | the walker logs `§DW-SPACE-SOURCE` with rooms > 0 on a converted house; placed > 0 |
+| **T1** | Room tracing on Bien-Zenker (thin interior walls after normalisation; rotated room labels) | W-S65c band on BZ without moving Hartl (r-run byte-identical) |
+| **R5a** | Catalogue wall tracer + emitter adapter (sources per field) | one Hartl + one BZ plan: gate qualifies, Convert > 0, every non-drawn value a yellow default row, page witness passes |
+| **R5b** | Walk the converted catalogue houses (W-DW-SSCOLS driver) | placed > 0 once M1 + M2 are in |
+
+## §67 SPEC — M1: GERMAN ROOM WORDS FOR THE WALKER (§66.3; 2026-12-07)
+**Issue:** `rule_space_alias` has no German, and the word split `/[^A-Z0-9]+/` cuts "Küche" into "K" / "CHE", so a German-named room gets no type and the schedule walk places nothing in it.
+**Source of the words (two offices):** Bien-Zenker house pages' room lists (20 houses, 41 distinct names, page text); Hartl plan images (102 read by OCR, `~/Projects/HartlHaus/runs/words1/words.log`, private; "Windfang" confirmed on the image). A row exists only for a word one of the two prints.
+**Mapping rule:** a row only where an existing space type names the same room.
+| Type | Printed words |
+|---|---|
+| KITCHEN | KÜCHE, KOCHEN, KOCHEN_ESSEN (the run "Kochen/Essen": the kitchen keeps its sink and exhaust) |
+| OPEN_PLAN | WOHNEN_ESSEN |
+| LIVING / DINING | WOHNEN, WOHNZIMMER / ESSEN, ESSZIMMER |
+| BEDROOM | SCHLAFZIMMER, KINDERZIMMER |
+| BATHROOM | BAD, DUSCHE (WC is already an alias) |
+| CORRIDOR / LOBBY / STAIR | DIELE, FLUR / WINDFANG / TREPPE |
+| OFFICE | ARBEITSZIMMER |
+| STORAGE | ABSTELLRAUM, ABSTELL, SPEIS, SPK |
+| MECHANICAL | TECHNIKRAUM, TECHNIK, HZG |
+**Printed but NOT mapped** (stay untyped, listed by `§DW-SPACE-TYPE left=`): Zimmer (generic; Hartl's most frequent room word), Ankleide, Schrankraum, Garderobe, Empore, Galerie, Sauna, Bibliothek, Kaminzimmer, WIFA, Balkon, Dachterrasse, Terrasse, Atrium, Luftraum.
+**Code:** the word split becomes letter-aware (`\p{L}`) after NFC; the exact step normalises NFC too. No German word enters code: rows only.
+**Data:** a marked block `§DE-ROOM-WORDS` in `modeller/patches/duplex_rules.db.sql`, idempotent (delete by provenance, insert). The patch generator (bim-compiler `build/project_rule_placement_mix.py`) keeps marked blocks when it rewrites the file.
+**Witness `modeller/tests/witness_dw_german_room_words.js`:** G1 printed names type as the table says; G2 unmapped / non-room words stay untyped; G3 every type value and every earlier alias resolves the same with and without the patch; G4 red control: without the patch German names are untyped; G5 patch twice = same row count; G6 decomposed umlaut input types; G7 `placeSchedule` on a synthetic German-named house places PLB with the patch and none without.
+
+### §67 RESULT (2026-12-07)
+- **W-DW-DEWORDS PASS 53 / 0.** Red control: the old `disc_walker.js` against the same rows fails 3 (a longer name with an umlaut, and both decomposed-umlaut inputs). `§DEWORDS_WALK` on a synthetic four-room German-named house: PLB 3 → 6 placed, ELEC 3 → 22, untyped 3 → 0.
+- **Nothing else moved:** every earlier type value and alias resolves the same with and without the block (G3); `witness_space_type_words` 34 / 0 (census 910 labels, 0 changed), `witness_disc_room_type_weight` 7 / 0, `witness_space_record` 13 / 13, `witness_modeller_walk` 27 / 0, `witness_walk_rules_mesh` PASS. `witness_dw_livewire` 10 / 12 (L3, L4), the same two on untouched `origin/main`.
+- **Generator:** regenerating over the shipped patch is byte-identical (`§PLACEMENT-MIX kept block §DE-ROOM-WORDS`).
+- **Not proven:** no converted house has rooms yet, so no German name has reached a real walk (= M2).
+- **Open for the owner:** "Zimmer" (Hartl's most frequent room word) stays untyped. Typing it BEDROOM would be a guess about the room's use.
+
