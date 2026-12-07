@@ -1,10 +1,11 @@
 # ⚠ DO NOT REMOVE — PDF2BIM_VECTOR_PROBE.md §70 (R5a slice a): wall rectangles + openings from the catalogue reader's masks. Read the log after every run (§PW lines).
 # Implementing §70 — Witness: W-S70 (W1 cover, W2 rooms survive vectorisation, W-F without openings they must not)
+# §72 (--s72 <run> ...): the combined opening set, each entry named by its rule — Witness: W-S72
 # Usage: python3 -P plan_walls.py <masks.npz> [<out.json>]            one plan
 #        python3 -P plan_walls.py --batch <harvest dir> <run dir> --style=<entry> [--openings]   read every plan the run judged, trace it, judge W-S70
 import sys, os, json, subprocess, statistics
 import numpy as np
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hartl_common import runlen, components
 
@@ -129,15 +130,28 @@ def label_regions(z, solid):
         return 0
     return lab, inside, [region(x, y) for _, x, y in z['at']]
 
+def separates(z, region, ids, origin):
+    """region = bool mask (bbox crop at origin) -> True when every label of ids sits in its own piece of it"""
+    x0, y0 = origin; sub, _i = components(region); got = []
+    for i in ids:
+        _, x, y = z['at'][i]; cx, cy = int(x) - x0, int(y) - y0; m = 0
+        for r in range(12):
+            v = sub[max(0, cy - r):max(0, cy + r + 1), max(0, cx - r):max(0, cx + r + 1)]; v = v[v > 0]
+            if len(v): m = int(np.bincount(v).argmax()); break
+        got.append(m)
+    return 0 not in got and len(set(got)) == len(got)
+
+def shared_regions(z, solid, stuck):
+    lab, inside, reg = label_regions(z, solid); shared = {}
+    for i, n in enumerate(reg):
+        if n: shared.setdefault(n, []).append(i)
+    return lab, inside, [(n, ids) for n, ids in shared.items() if len(ids) >= 2 and tuple(ids) not in stuck]
+
 def pass_through(z, P, solid):
-    """§43.4.1: only a region holding >= 2 labels is cut, by the shortest wall-band strip that separates them -> (solid, [widths px], unseparated)"""
-    H, W = solid.shape; solid = solid.copy(); done, stuck = [], set()
+    """§43.4.1: only a region holding >= 2 labels is cut, by the shortest wall-band strip that separates them -> (solid, [widths px], unseparated, [cuts])"""
+    solid = solid.copy(); done, stuck, cuts = [], set(), []
     for _ in range(len(z['at'])):
-        lab, inside, reg = label_regions(z, solid)
-        shared = {}
-        for i, n in enumerate(reg):
-            if n: shared.setdefault(n, []).append(i)
-        todo = [(n, ids) for n, ids in shared.items() if len(ids) >= 2 and tuple(ids) not in stuck]
+        lab, inside, todo = shared_regions(z, solid, stuck)
         if not todo: break
         n, ids = todo[0]; x0, y0, x1, y1 = inside[n]['box']; reg_m = lab[y0:y1 + 1, x0:x1 + 1] == n
         C = []
@@ -149,20 +163,13 @@ def pass_through(z, P, solid):
                 while 0 <= x < M.shape[1] and not S_[a0:a1, x].any(): x += step; L += 1
                 if 0 <= x < M.shape[1] and L:
                     b0, b1 = min(start, x - step), max(start, x - step) + 1
-                    C.append((L, (b0, a0, b1, a1) if ax == 'H' else (a0, b0, a1, b1)))
-        for L, (cx0, cy0, cx1, cy1) in sorted(C):
+                    C.append((L, (b0, a0, b1, a1) if ax == 'H' else (a0, b0, a1, b1), ax))
+        for L, (cx0, cy0, cx1, cy1), cax in sorted(C):
             t = reg_m.copy(); t[max(0, cy0 - y0):max(0, cy1 - y0), max(0, cx0 - x0):max(0, cx1 - x0)] = False
-            sub, _i = components(t); got = []
-            for i in ids:
-                _, x, y = z['at'][i]; cx, cy = int(x) - x0, int(y) - y0; m = 0
-                for r in range(12):
-                    v = sub[max(0, cy - r):max(0, cy + r + 1), max(0, cx - r):max(0, cx + r + 1)]; v = v[v > 0]
-                    if len(v): m = int(np.bincount(v).argmax()); break
-                got.append(m)
-            if 0 not in got and len(set(got)) == len(got):
-                solid[cy0:cy1, cx0:cx1] = True; done.append(L); break
+            if separates(z, t, ids, (x0, y0)):
+                solid[cy0:cy1, cx0:cx1] = True; done.append(L); cuts.append(((cx0, cy0, cx1, cy1), cax)); break
         else: stuck.add(tuple(ids))
-    return solid, done, len(stuck)
+    return solid, done, len(stuck), cuts
 
 def score(z, solid):
     """-> (reproduced bools vs the reader's rooms, abs errors of labels alone in a region vs the printed area)"""
@@ -182,7 +189,7 @@ def batch71(runs):
             reader_err += [abs(r['err']) for r in v['rooms'] if len(r['labels']) == 1]
             K = float(sum(z['K']) / 2); P = pieces_of(rects_of(z['walls']), K); base = paint(z['walls'].shape, rects_of(z['walls']))
             cl, limit, skipped = collinear(P, z['box'], K); solid = base | paint(base.shape, cl)
-            solid2, widths, stuck = pass_through(z, P, solid); n_pass += len(widths); n_stuck += stuck; n_skip += skipped
+            solid2, widths, stuck, _c = pass_through(z, P, solid); n_pass += len(widths); n_stuck += stuck; n_skip += skipped
             for k, s_ in (('none', base), ('collinear', solid), ('collinear+pass', solid2)):
                 rep, err = score(z, s_); rows[k][0].extend(rep); rows[k][1].extend(err)
             print(f"§S71 {name} {v['plan']} closures={len(cl)} limit={limit:.2f}m wider_skipped={skipped} pass_cuts={[round(w / K, 3) for w in widths]} unseparated={stuck}")
@@ -196,9 +203,84 @@ def batch71(runs):
             print(line)
         print(f"§S71_N {name} pass_cuts={n_pass} unseparated={n_stuck} wider_gaps_skipped={n_skip}")
 
+# ---- §72: the combined opening set — Witness: W-S72 ----
+STEPS = ('none', 'collinear', '+bridge', '+hairline', '+pass')
+
+def hairline_split(z, solid, thin):
+    """§72 rule 3: inside a region with >= 2 labels, all its thin bridges, then remove longest first while the labels stay apart -> (solid, [used])"""
+    solid = solid.copy(); used, stuck = [], set()
+    for _ in range(len(z['at'])):
+        lab, inside, todo = shared_regions(z, solid, stuck)
+        if not todo: break
+        n, ids = todo[0]; x0, y0, x1, y1 = inside[n]['box']; reg = lab[y0:y1 + 1, x0:x1 + 1] == n
+        C = [(r, ax) for r, ax in thin if (lab[r[1]:r[3], r[0]:r[2]] == n).any()]
+        def cut(S):
+            t = reg.copy()
+            for (a0, b0, a1, b1), _ax in S: t[max(0, b0 - y0):max(0, b1 - y0), max(0, a0 - x0):max(0, a1 - x0)] = False
+            return separates(z, t, ids, (x0, y0))
+        if not C or not cut(C): stuck.add(tuple(ids)); continue
+        for c in sorted(C, key=lambda c: (-max(c[0][2] - c[0][0], c[0][3] - c[0][1]), c[0])):
+            rest = [d for d in C if d != c]
+            if cut(rest): C = rest
+        for (a0, b0, a1, b1), _ax in C: solid[b0:b1, a0:a1] = True
+        used += C
+    return solid, used
+
+def combined(z):
+    """-> (solid raster per step, [(rect, ax, kind)] openings of the full set)"""
+    walls = z['walls']; K = float(sum(z['K']) / 2); W = rects_of(walls); P = pieces_of(W, K); base = paint(walls.shape, W)
+    O = []; S = {'none': base}
+    cl, _limit, _skipped = collinear(P, z['box'], K); cm = paint(walls.shape, cl)
+    O += [(r, ax, 'collinear') for r, ax in cl]; S['collinear'] = base | cm
+    thin, kept = [], []
+    for (x0, y0, x1, y1), ax in rects_of(z['bridged'] & ~walls):
+        along, across = ((x1 - x0), (y1 - y0)) if ax == 'H' else ((y1 - y0), (x1 - x0))
+        if across / K >= MIN_ACROSS_M and along / K >= MIN_ALONG_M:
+            if cm[y0:y1, x0:x1].mean() < 0.5: kept.append(((x0, y0, x1, y1), ax))
+        else: thin.append(((x0, y0, x1, y1), ax))
+    O += [(r, ax, 'bridge') for r, ax in kept]; S['+bridge'] = S['collinear'] | paint(walls.shape, kept)
+    S['+hairline'], used = hairline_split(z, S['+bridge'], thin); O += [(r, ax, 'separator-hairline') for r, ax in used]
+    S['+pass'], _w, _stuck, cuts = pass_through(z, P, S['+hairline']); O += [(r, ax, 'separator-pass') for r, ax in cuts]
+    return S, O
+
+def plan72(job):
+    run, plan = job; f = os.path.join(run, 'walls', plan + '.npz'); z = dict(np.load(f)); K = float(sum(z['K']) / 2)
+    S, O = combined(z)
+    wrong = dict(z); at = z['at'].copy(); at[:, 0] = np.roll(at[:, 0], 1); wrong['at'] = at   # W-F2: another label's printed area
+    out = {k: score(z, S[k]) for k in STEPS}
+    json.dump(dict(spec='PDF2BIM_VECTOR_PROBE.md §72', plan=plan, px_per_m=round(K, 3), openings=[dict(rect_m=[round(float(c) / K, 3) for c in r], axis=ax, kind=k) for r, ax, k in O]),
+              open(os.path.join(run, 'walls', plan + '.s72.json'), 'w'))
+    return plan, out, score(wrong, S['+pass'])[1], {k: sum(o[2] == k for o in O) for k in ('collinear', 'bridge', 'separator-hairline', 'separator-pass')}
+
+def batch72(runs):
+    w5 = lambda e: sum(x <= 0.05 for x in e); med = lambda e: statistics.median(e) if e else float('nan')
+    for name, run in runs:
+        prev = json.load(open(os.path.join(run, 'results.json')))['results']; first = {}
+        for v in prev:
+            if v['verdict'] == 'JUDGED': first.setdefault(v['plan'], v)
+        reader_err = [abs(r['err']) for v in first.values() for r in v['rooms'] if len(r['labels']) == 1]
+        with ProcessPoolExecutor(8) as ex: got = list(ex.map(plan72, [(run, p) for p in first]))
+        rows = {k: ([], []) for k in STEPS}; wrong = []; kinds = {}
+        for plan, out, werr, n in got:
+            for k in STEPS: rows[k][0].extend(out[k][0]); rows[k][1].extend(out[k][1])
+            wrong += werr
+            for k, c in n.items(): kinds[k] = kinds.get(k, 0) + c
+            print(f"§S72 {name} {plan} " + ' '.join(f"{k}={c}" for k, c in n.items()) + f" within5={w5(out['+pass'][1])}/{len(out['+pass'][1])}")
+        print(f"§S72_READER {name} plans={len(got)} labels_alone={len(reader_err)} within5={w5(reader_err)} median={med(reader_err):.4f}")
+        for k in STEPS:
+            rep, err = rows[k]
+            print(f"§S72_STEP {name} {k}: labels_alone={len(err)} within5={w5(err)} median={med(err):.4f} (info W2 reproduced={sum(rep) / max(1, len(rep)):.1%})")
+        err = rows['+pass'][1]
+        if not err: print(f"§S72_W {name} VACUOUS no label alone"); continue
+        f0, f2 = w5(rows['none'][1]), w5(wrong)
+        print(f"§S72_W {name} W3 within5 {w5(err)} vs reader {w5(reader_err)}, median {med(err):.4f} vs {med(reader_err):.4f} -> {'PASS' if w5(err) >= w5(reader_err) and med(err) <= med(reader_err) else 'FAIL'}"
+              f" | W-F no closures {f0} -> {'PASS' if f0 <= w5(err) / 2 else 'FAIL'} | W-F2 wrong areas {f2} -> {'PASS' if f2 <= w5(err) / 4 else 'FAIL'}")
+        print(f"§S72_N {name} " + ' '.join(f"{k}={c}" for k, c in kinds.items()))
+
 if __name__ == '__main__':
-    if sys.argv[1] == '--s71':
-        batch71([(os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(r)))), os.path.abspath(r)) for r in sys.argv[2:]]); sys.exit(0)
+    if sys.argv[1] in ('--s72', '--s71'):
+        runs = [(os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(r)))), os.path.abspath(r)) for r in sys.argv[2:]]
+        (batch72 if sys.argv[1] == '--s72' else batch71)(runs); sys.exit(0)
     if sys.argv[1] != '--batch':
         judge(sys.argv[1], os.path.basename(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else None); sys.exit(0)
     src, run = os.path.abspath(sys.argv[2]), os.path.abspath(sys.argv[3]); flags = [a for a in sys.argv[4:]]
