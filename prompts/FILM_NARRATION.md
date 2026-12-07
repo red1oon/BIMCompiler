@@ -1929,3 +1929,16 @@ Witness: 42/42 clicks on target, 0 PAGEERR; numbers spoken match the run's §ERP
 **Witness (same 11 checks, plus):** the cursor clicks the gear for beat 4 (item `[data-tbb="OpenInApp"]`, AD_Process 9541001, log `§AD-TBB click comp=OpenInApp ... via=gear`); beat 8's numbers come from the grid's computed columns and equal the `§AD-VIRTUAL ... col=BIM_Issued` / `BIM_Deliverables` / `BIM_EarnedHours` lines of that grid load; no lens button appears on screen (no click lands on the ⋯ rail).
 **⚠ Evidence lines changed by the fix (§BIMDOC-ADPASS, 2026-11-09):** `§BIMDOC-REGISTER`, `§BIMDOC-HOURS`, `§BIMDOC-PROGRESS` no longer exist (they were printed by the deleted lens click). Beat 2 reads `§AD-VIRTUAL tab=490 table=C_ProjectTask col=BIM_Deliverables`, beat 7 reads `... col=BIM_HoursBooked` (the Task grid's "BIM Hours Booked" column, so beat 7 also shows a grid column now), beat 8 reads `... col=BIM_Issued` on the Task (490) and Phase (478) grids. The recorder's `§ERP_FILM_FACT` lines and the narration rows that quoted the old lines must be re-pointed; W-BIMDOC's film-evidence arm already uses the new patterns.
 **Output:** NEW names, never overwrite the first cut: `~/Videos/BIM_Document_Drawing_to_Invoice_{silent,EN}_v2_<date>.mp4`, logs beside. NOT published; the owner views it first.
+
+## §PRESENTER-OVERLAY — owner's face in a corner of tutorial films (discussed 2026-12-07, NOTHING BUILT)
+
+**Ask:** red1 brought a Gemini plan (new `/make-tutorial` command: Kokoro + Playwright capture + MuseTalk avatar + ffmpeg overlay), then asked for a free route using their own face.
+**Assessment:** do not adopt the plan as written. Voice, capture and assembly already exist (this file). Only the presenter face is new.
+**Options (from web search / model knowledge, none tested here):** SadTalker = still photo + audio, head moves; reported stiff, background smear, slow. MuseTalk = redraws the mouth only; best fed with a real video. Studies of instructor-on-screen: no clear learning gain or loss (https://link.springer.com/content/pdf/10.1007/s10639-022-11532-4.pdf).
+**Next (waits on red1's recording):**
+1. red1 records ~10 s, saves to `~/Videos/`, gives the file name. Script: "Hello, I'm red1. This is BIM OOTB. It opens building models right in your browser. Let me show you how it works."
+   Recording: eye level on a stand · head and shoulders · plain background · light in front · look into the lens · 1 s still, mouth closed, before and after.
+2. Overlay it in a corner of an existing film clip with ffmpeg, keeping their own voice. No AI, no GPU, no install. red1 judges.
+3. Only if liked, and on red1's go: MuseTalk to re-match lips to new narration. GPU: `nvidia-smi` gave `Driver/library version mismatch` on 2026-12-07 (reboot first).
+**Suggested, not decided:** face on the opening and closing only.
+**Privacy:** the face recording and clips made from it are never committed.
