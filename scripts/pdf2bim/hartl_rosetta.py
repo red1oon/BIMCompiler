@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image
 from collections import deque
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # -P drops the script's own folder; the helpers live beside it
-from hartl_common import ocr, morph, opening3, close_line, components, runlen, house_walls, silhouette, wall_thickness_px, bridge_gaps, normalize
+from hartl_common import ocr, morph, opening3, close_line, components, runlen, house_walls, silhouette, wall_thickness_px, bridge_gaps, load_plan
 
 WALL_CUT, DOOR_M, ZOOM = 140, 1.0, 4
 def log(*a): print(*a, flush=True)
@@ -27,7 +27,7 @@ ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 src = ARGS[0]; lab_src = ARGS[1] if len(ARGS) > 1 else src
 name = os.path.basename(src)
 
-img, g, _hwr, _t, _note = normalize(Image.open(src).convert('L')); H, W = g.shape
+img, g, _hwr, _t, _note = load_plan(src, STYLE); H, W = g.shape
 if _note: log(f"§HR_RESAMPLE {name} {'; '.join(_note)} -> wall {_t:.1f} px, page {W} x {H} (style {STYLE_NAME})")
 walls, lab, info, big_c, hw, _box = _hwr
 if not info: sys.exit(log(f'§HR {name} verdict=INCONCLUSIVE no wall ink'))
@@ -200,7 +200,7 @@ def opening_scale():
     if OPEN_FROM or SHUF_OPEN:
         vals = [L['w'] for L in labs]
         if OPEN_FROM:
-            oi = normalize(Image.open(OPEN_FROM).convert('L'))[0]; o = open_labels(ocr3(oi), ocr3(oi.rotate(-90, expand=True)), ocr3(oi.rotate(90, expand=True)), oi.height, oi.width)
+            oi = load_plan(OPEN_FROM, STYLE)[0]; o = open_labels(ocr3(oi), ocr3(oi.rotate(-90, expand=True)), ocr3(oi.rotate(90, expand=True)), oi.height, oi.width)
             nv = [q['w'] for q in o]; nv = [nv[i % len(nv)] for i in range(len(vals))] if nv else []
         else: nv = vals[:]; random.Random(64).shuffle(nv)
         changed = sum(1 for x, y in zip(vals, nv) if x != y); det.update(changed=changed)
@@ -275,7 +275,7 @@ log(f"§HR_BRIDGE {name} opening rows/columns bridged={nbr} (gap <= 4 m, both en
 rlab, rinfo = components(fp & ~wr)
 
 # READ the room area labels: 'xx,xx' followed by 'm2' / 'm²' / 'm' inside the house, from the LABEL plan (the plan itself, or another for the falsifier)
-L_img = normalize(Image.open(lab_src).convert('L'))[0] if lab_src != src else img
+L_img = load_plan(lab_src, STYLE)[0] if lab_src != src else img
 # room text is anti-aliased grey (measured: 108..232 on Classic 132 S), lighter than the wall cut: three passes (grey page, cut 200, cut 180), merged by position
 labels = []
 for TL in (ocr(L_img, cut=None), ocr(L_img, cut=200), ocr(L_img, cut=180)):
