@@ -80,3 +80,17 @@ def wall_thickness_px(hw):
     """median over the house's wall ink of min(horizontal run, vertical run) = the drawn wall thickness in px (§57.2)"""
     hr_, vr_ = runlen(hw, 1), runlen(hw, 0); thick = np.minimum(hr_, vr_)[hw]
     return float(np.median(thick)) if len(thick) else 0.0
+
+def bridge_gaps(M, tmax, gmax, ink=None):
+    """§57 opening bridge (was hartl_rosetta.bridge), limits as arguments: a gap in ONE wall line is closed when
+    both ends lie in a wall band thinner than tmax across the line and the gap is <= gmax, or (ink given) the gap is drawn as glazing: >= 90 % of its pixels are ink"""
+    out = M.copy(); vr = runlen(M, 0); hr = runlen(M, 1); nb = 0
+    for y in range(M.shape[0]):
+        xs = np.where(M[y])[0]
+        for a_, b_ in zip(xs[:-1], xs[1:]):
+            if 1 < b_ - a_ and vr[y, a_] <= tmax and vr[y, b_] <= tmax and (b_ - a_ <= gmax or (ink is not None and ink[y, a_:b_].mean() >= 0.9)): out[y, a_:b_] = True; nb += 1
+    for x in range(M.shape[1]):
+        ys = np.where(M[:, x])[0]
+        for a_, b_ in zip(ys[:-1], ys[1:]):
+            if 1 < b_ - a_ and hr[a_, x] <= tmax and hr[b_, x] <= tmax and (b_ - a_ <= gmax or (ink is not None and ink[a_:b_, x].mean() >= 0.9)): out[a_:b_, x] = True; nb += 1
+    return out, nb

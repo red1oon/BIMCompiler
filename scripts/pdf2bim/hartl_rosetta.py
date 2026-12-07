@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image
 from collections import deque
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # -P drops the script's own folder; the helpers live beside it
-from hartl_common import ocr, morph, opening3, close_line, components, runlen, house_walls, silhouette, wall_thickness_px
+from hartl_common import ocr, morph, opening3, close_line, components, runlen, house_walls, silhouette, wall_thickness_px, bridge_gaps
 
 WALL_CUT, DOOR_M, ZOOM = 140, 1.0, 4
 def log(*a): print(*a, flush=True)
@@ -247,17 +247,7 @@ if sx is None or SHUFFLE:
 # 0.5 m across the row (a horizontal wall, not the thick side of a perpendicular one) and the gap is <= 4 m; the same down each column. A room's interior row ends on
 # perpendicular walls (long runs across the row), so it is never bridged. Footprint = the bridged walls with their holes filled, inside the outer wall faces.
 K = (sx + sy) / 2; TMAX, GMAX = 0.5 * K, 4.0 * K
-def bridge(M):
-    out = M.copy(); vr = runlen(M, 0); hr = runlen(M, 1); nb = 0
-    for y in range(M.shape[0]):   # horizontal openings
-        xs = np.where(M[y])[0]
-        for a_, b_ in zip(xs[:-1], xs[1:]):
-            if 1 < b_ - a_ <= GMAX and vr[y, a_] <= TMAX and vr[y, b_] <= TMAX: out[y, a_:b_] = True; nb += 1
-    for x in range(M.shape[1]):   # vertical openings
-        ys = np.where(M[:, x])[0]
-        for a_, b_ in zip(ys[:-1], ys[1:]):
-            if 1 < b_ - a_ <= GMAX and hr[a_, x] <= TMAX and hr[b_, x] <= TMAX: out[a_:b_, x] = True; nb += 1
-    return out, nb
+def bridge(M): return bridge_gaps(M, TMAX, GMAX)   # hartl_common, ink=None: the §57 rule unchanged
 bb = np.zeros_like(hw); bb[Y0:Y1 + 1, X0:X1 + 1] = True
 wr, nbr = bridge(walls & bb)
 out_lab, out_info = components(~wr); fp = bb.copy()

@@ -10,24 +10,9 @@ import sys, os, json
 import numpy as np
 from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # -P drops the script's own folder; the helpers live beside it
-from hartl_common import house_walls, wall_thickness_px, components, WALL_CUT
+from hartl_common import house_walls, wall_thickness_px, components, bridge_gaps, WALL_CUT
 
 def log(*a): print(*a, flush=True)
-
-def bridge_gaps(M, tmax, gmax, ink=None):
-    """TEMP copy of hartl_rosetta.bridge with its limits as arguments (moved to hartl_common once the r6/r7 runs end): a gap in ONE wall line is closed when
-    both ends lie in a wall band thinner than tmax across the line and the gap is <= gmax, or (ink given) the gap is drawn as glazing: >= 90 % of its pixels are ink"""
-    from hartl_common import runlen
-    out = M.copy(); vr = runlen(M, 0); hr = runlen(M, 1); nb = 0
-    for y in range(M.shape[0]):
-        xs = np.where(M[y])[0]
-        for a_, b_ in zip(xs[:-1], xs[1:]):
-            if 1 < b_ - a_ and vr[y, a_] <= tmax and vr[y, b_] <= tmax and (b_ - a_ <= gmax or (ink is not None and ink[y, a_:b_].mean() >= 0.9)): out[y, a_:b_] = True; nb += 1
-    for x in range(M.shape[1]):
-        ys = np.where(M[:, x])[0]
-        for a_, b_ in zip(ys[:-1], ys[1:]):
-            if 1 < b_ - a_ and hr[a_, x] <= tmax and hr[b_, x] <= tmax and (b_ - a_ <= gmax or (ink is not None and ink[a_:b_, x].mean() >= 0.9)): out[a_:b_, x] = True; nb += 1
-    return out, nb
 
 def footprint_of(g):
     """grey page -> ((footprint cropped to its bbox, wall px t), '') or (None, why). Scale-free: the opening limits are in wall thicknesses (t ~ 0.25 m):

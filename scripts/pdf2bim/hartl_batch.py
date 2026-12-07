@@ -49,10 +49,11 @@ acc = [s['plan'] for s in sh if s.get('accepted')]
 log(f"§HB_SHUFFLE shuffled-value consensus on {len(sh)} plans: accepted {len(acc)} {acc} (chance agreement; the real run accepted {len(O)} of the same population)" if OUTLINE else f"§HB_SHUFFLE skipped: the outline route is off (§57.2 RESULT)")
 if OPENINGS:
     # W-S64a: the opening scale against the overall scale, on plans where both exist
-    both = [v for v in res if v.get('open_scale') and v.get('sx')]
+    both = [v for v in res if v.get('open_scale') and v.get('sx') and v.get('scale_src') == 'overall']   # the overall path's plans only (r7 counted opening-judged plans too)
     agree = [v for v in both if abs(v['open_scale'] - (v['sx'] + v['sy']) / 2) / ((v['sx'] + v['sy']) / 2) <= 0.04]
     dis = [(v['plan'], round(v['open_scale'], 2), round((v['sx'] + v['sy']) / 2, 2), v.get('median_abs_err')) for v in both if v not in agree]
-    log(f"§HB_W-S64a both scales on {len(both)} plans: agree <= 4 % on {len(agree)}; disagree {len(dis)} (plan, openings, overall, room err under overall): {dis}")
+    ub = {v['plan'] for v in both}; ua = {v['plan'] for v in agree}
+    log(f"§HB_W-S64a both scales on {len(both)} plans ({len(ub)} unique): agree <= 4 % on {len(agree)} ({len(ua)} unique) -> {'PASS' if len(ua) >= 15 else 'FAIL'} (>= 15); disagree {len(dis)} (plan, openings, overall, room err under overall): {dis}")
     real_acc = {v['plan']: v['open_scale'] for v in res if v.get('open_scale')}
     pop = [v['plan'] for v in res if (v.get('measured') or 0) >= 3]
     other = {p: pop[(i + 1) % len(pop)] for i, p in enumerate(pop)}
