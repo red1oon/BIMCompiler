@@ -1961,3 +1961,13 @@ Witness: 42/42 clicks on target, 0 PAGEERR; numbers spoken match the run's §ERP
 | B. red1's voice for the male narration lines (replaces Kokoro `am_michael`) | cloned voice, audio only. Candidate: Chatterbox (MIT, watermarked output; Malay support and maintenance status unverified) | Not installed, not tested |
 | C. red1's face lip-synced to the male lines | MuseTalk over red1's footage; it repeats the footage, so record ~1 min of natural talking first | Not installed, not tested; needs the GPU |
 Order: test B on one line before C. Install only on red1's go, in a folder outside the repos. Reboot (GPU driver mismatch) only when no other session is working. Voice samples and face footage are never committed.
+
+## ▶ RESUME presenter (red1 says `resume presenter` after a restart; written 2026-12-07)
+That phrase is red1's go for **option B only**: install the voice tool and make two test lines. Not option C (face), not a film.
+1. `nvidia-smi` must work (it failed with a driver mismatch before the restart). Check no bake or other GPU job is running.
+2. From the official Chatterbox repo, check: licence, still maintained, Malay (`ms`) supported. If it fails any of these, say so before installing something else.
+3. Install in `~/.local/share/presenter_voice/` (own venv, outside every repo). Everything runs locally; the voice sample is never uploaded.
+4. Voice sample: audio of `~/Videos/Presenter_Opening.mp4` + `~/Videos/Presenter_Closing.mp4` (red1 confirmed the words in the HANDOFF table above).
+5. Make `~/Videos/Presenter_VoiceTest_EN.wav`: "Welcome to the BIM OOTB project. Today I will show you how it works."
+   and `~/Videos/Presenter_VoiceTest_MS.wav`: "Selamat datang ke projek BIM OOTB. Hari ini saya tunjukkan cara ia berfungsi."
+6. red1 judges by ear. Report only the two file paths and anything that failed. Never commit samples or output.
