@@ -10,7 +10,7 @@ import sys, os, json
 import numpy as np
 from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # -P drops the script's own folder; the helpers live beside it
-from hartl_common import house_walls, wall_thickness_px, components, bridge_gaps, WALL_CUT
+from hartl_common import house_walls, wall_thickness_px, components, bridge_gaps, normalize, WALL_CUT
 
 def log(*a): print(*a, flush=True)
 
@@ -127,7 +127,7 @@ if __name__ == '__main__':
         for h in idx['houses']:
             for p in h['plans']:
                 if p['file'] not in [q[1] for q in plans]: plans.append((h['slug'], p['file'], p['storey']))
-        def one(f): return judge(np.asarray(Image.open(os.path.join(src, 'plans', f)).convert('L')).astype(int), f)
+        def one(f): return judge(normalize(Image.open(os.path.join(src, 'plans', f)).convert('L'))[1], f)   # §65.1 resolution rule (Hartl: unchanged)
         with ProcessPoolExecutor(4) as ex: res = list(ex.map(one, [f for _, f, _ in plans]))
         for (slug, f, st), v in zip(plans, res):
             pg = pages.get(slug, {}); v.update(house=slug, storey=st, roof=(pg.get('forms') or [None])[0], pitch=pg.get('pitch'))
@@ -143,5 +143,5 @@ if __name__ == '__main__':
         json.dump(dict(spec='PDF2BIM_VECTOR_PROBE.md §64.2', results=res), open(os.path.join(out, 'footprints.json'), 'w'), indent=1)
         sys.exit(0)
     from PIL import Image
-    v = judge(np.asarray(Image.open(sys.argv[1]).convert('L')).astype(int), os.path.basename(sys.argv[1]))
+    v = judge(normalize(Image.open(sys.argv[1]).convert('L'))[1], os.path.basename(sys.argv[1]))
     print('§HF_JSON ' + json.dumps(v))

@@ -1,6 +1,7 @@
 # ⚠ DO NOT REMOVE — PDF2BIM_VECTOR_PROBE.md §57: the Rosetta comparison over the whole harvested set. Read the log after every run (§HB lines).
 # Implementing PDF2BIM_VECTOR_PROBE.md §57 — Witness: W-S57b (set: plans judged vs INCONCLUSIVE with reasons, room-area error distribution), falsifier (another plan's labels must not fit)
-# Usage: python3 -P hartl_batch.py <harvest dir (index.json, plans/)> <run dir> [<previous run dir for the §57.2 regression>]   -> <run dir>/results.json, per-plan logs
+# Usage: python3 -P hartl_batch.py <harvest dir (index.json, plans/)> <run dir> [<previous run dir for the §57.2 regression>] [--openings] [--style=<entry>]   -> <run dir>/results.json, per-plan logs
+# Implementing §65.1/§65.3 — Witness: W-S65c (with --style: a second drawing office; page room list vs the plan's printed areas)
 # Implementing §64.1/§64.3 — Witness: W-S64a (opening scale vs overall scale + the two falsifiers), W-S64b (plans newly judged by the opening scale), W-S64c (default run == r5)
 #   --openings turns the §64 route on (default OFF until W-S64a/b pass)
 # Implementing §57.2 — Witness: W-S57c (plans moved INCONCLUSIVE -> JUDGED by the outline scale, their error band, the shuffled-value falsifier, regression of the plans already judged)
@@ -12,9 +13,10 @@ src, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]); os.makedi
 def log(*a): print(*a, flush=True)
 idx = json.load(open(os.path.join(src, 'index.json')))
 plans = [(h, p) for h in idx['houses'] for p in h['plans']]
-OUTLINE = '--outline' in sys.argv; OPENINGS = '--openings' in sys.argv; sys.argv = [a for a in sys.argv if a not in ('--outline', '--openings')]
+OUTLINE = '--outline' in sys.argv; OPENINGS = '--openings' in sys.argv; STYLE = [a for a in sys.argv if a.startswith('--style=')]   # §65.1: passed through to the reader
+sys.argv = [a for a in sys.argv if a not in ('--outline', '--openings') and not a.startswith('--style=')]
 def run(plan, labels=None, shuffle=False, extra=()):
-    a = [sys.executable, '-P', os.path.join(HERE, 'hartl_rosetta.py'), os.path.join(src, 'plans', plan)] + ([os.path.join(src, 'plans', labels)] if labels else []) + (['--shuffle'] if shuffle else []) + (['--outline'] if OUTLINE else []) + (['--openings'] if OPENINGS else []) + list(extra)
+    a = [sys.executable, '-P', os.path.join(HERE, 'hartl_rosetta.py'), os.path.join(src, 'plans', plan)] + ([os.path.join(src, 'plans', labels)] if labels else []) + (['--shuffle'] if shuffle else []) + (['--outline'] if OUTLINE else []) + (['--openings'] if OPENINGS else []) + STYLE + list(extra)
     r = subprocess.run(a, capture_output=True, text=True, timeout=600)
     j = [l for l in r.stdout.splitlines() if l.startswith('§HR_JSON ')]
     return r.stdout + r.stderr, (json.loads(j[-1][9:]) if j else dict(plan=plan, verdict='CRASH', why=(r.stderr.strip().splitlines() or ['no output'])[-1][:200]))
@@ -47,6 +49,24 @@ log(f"§HB_W-S57c judged_by_overall={len(J) - len(O)} judged_by_outline={len(O)}
 with ThreadPoolExecutor(4) as ex: sh = [] if not OUTLINE else list(ex.map(lambda v: run(v['plan'], shuffle=True)[1], [v for v in res if v['verdict'] != 'JUDGED' or v.get('scale_src') == 'outline']))
 acc = [s['plan'] for s in sh if s.get('accepted')]
 log(f"§HB_SHUFFLE shuffled-value consensus on {len(sh)} plans: accepted {len(acc)} {acc} (chance agreement; the real run accepted {len(O)} of the same population)" if OUTLINE else f"§HB_SHUFFLE skipped: the outline route is off (§57.2 RESULT)")
+# W-S65c (second part): the plan's printed areas vs the PAGE's room list (two printed copies; only for a source whose page lists rooms, §65.0)
+pages_p = os.path.join(src, 'pages_index.json')
+PG = {p['slug']: p for p in json.load(open(pages_p))} if os.path.exists(pages_p) else {}
+if any(p.get('rooms') for p in PG.values()):
+    import re as _re
+    def page_areas(slug): return [a for v in (PG.get(slug, {}).get('rooms') or {}).values() for _, a in v]
+    slugs = sorted({h['slug'] for h in idx['houses'] if page_areas(h['slug'])})
+    rows = []
+    for (h, p), (txt, v) in zip(plans, runs):
+        ln = next((l for l in txt.splitlines() if l.startswith('§HR_LABELS ')), '')
+        vals = [float(m) for m in _re.findall(r' (\d+\.\d+)@\(', ln)]
+        mine = page_areas(h['slug']); other = page_areas(slugs[(slugs.index(h['slug']) + 1) % len(slugs)]) if h['slug'] in slugs and len(slugs) > 1 else []
+        h1 = sum(1 for x in vals if any(abs(x - a) < 0.005 for a in mine)); f1 = sum(1 for x in vals if any(abs(x - a) < 0.005 for a in other))
+        rows.append((p['file'], len(vals), h1, f1))
+        log(f"§HB_PAGE_COPY {p['file']} plan labels={vals} on its own page={h1} on another house's page={f1}")
+    n = sum(r[1] for r in rows); hit_p = sum(r[2] for r in rows); fal_p = sum(r[3] for r in rows)   # own names: 'fal' is the §57 falsifier list, dumped below
+    log(f"§HB_W-S65c_COPY plan area labels read={n}: equal to a room on the house's own page {hit_p} ({hit_p / n:.0%}) | falsifier, another house's page: {fal_p} ({fal_p / n:.0%})" if n else "§HB_W-S65c_COPY VACUOUS: no area label read")
+
 if OPENINGS:
     # W-S64a: the opening scale against the overall scale, on plans where both exist
     both = [v for v in res if v.get('open_scale') and v.get('sx') and v.get('scale_src') == 'overall']   # the overall path's plans only (r7 counted opening-judged plans too)
