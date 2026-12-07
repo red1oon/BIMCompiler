@@ -12,6 +12,7 @@
   "evidence": "§65.0 measured on Compact 42 EG: '8.807m' / '8.545m' overall size with arrows, 'KOCHEN/ESSEN 11.99 m²', openings '1.53' over '62', '80' over '2.21', '1.15⁵' over '2.32' (DIN 1356: >= 1 m in metres, < 1 m in cm, superscript 5 = + 0.5 cm)",
   "overall_size": [{"value": "^(\\d{1,2})\\.(\\d{2,3})m$", "unit": "attached"}, {"value": "^(\\d{1,2})\\.(\\d{2,3})$", "unit": "next_token"}],
   "area_label": "^[^\\d]?(\\d{1,3})[,.](\\d{2})",
-  "opening_value": "din1356"
+  "opening_value": "din1356",
+  "wall_ink": {"blue_minus_red_min": 50, "evidence": "§68 §INK: walls drawn blue on 33 / 33 plans (blue share of thick dark ink min 0.98); 0 / 101 Hartl plans"}
  }
 }

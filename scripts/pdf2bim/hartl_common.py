@@ -95,6 +95,19 @@ def bridge_gaps(M, tmax, gmax, ink=None):
             if 1 < b_ - a_ and hr[a_, x] <= tmax and hr[b_, x] <= tmax and (b_ - a_ <= gmax or (ink is not None and ink[a_:b_, x].mean() >= 0.9)): out[a_:b_, x] = True; nb += 1
     return out, nb
 
+def load_plan(path, style):
+    """§68: -> (page for OCR, wall grey page, house_walls result, wall px, note). A style that states `wall_ink` has its walls drawn in a colour: only the dark ink of that
+    colour builds the wall mask (black furniture strokes never become wall ends); OCR reads the unfiltered page. Without the field this is normalize() unchanged."""
+    ink = style.get('wall_ink')
+    if not ink:
+        return normalize(Image.open(path).convert('L'))
+    rgb = Image.open(path).convert('RGB'); a = np.asarray(rgb).astype(int); grey = rgb.convert('L'); g0 = np.asarray(grey)
+    keep = (a[..., 2] - a[..., 0]) >= ink['blue_minus_red_min']
+    walls_page = Image.fromarray(np.where(keep, g0, 255).astype(np.uint8))
+    wimg, g, r, t, note = normalize(walls_page)
+    page = grey if grey.size == wimg.size else grey.resize(wimg.size, Image.LANCZOS)
+    return page, g, r, t, note + [f"wall ink: blue - red >= {ink['blue_minus_red_min']}"]
+
 def normalize(img, band=(3, 31), target=16, cap=3300, cheap=1600):
     """§65.1 resolution rule, generic (not a style entry): the raster rules were measured on Hartl plans (width <= 3230 px, wall 3..31 px, median 16).
     A plan wider than cap is first reduced to `cheap` px wide (a full-res BFS over 40+ Mpx is not affordable); then, when its measured wall thickness lies
