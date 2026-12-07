@@ -304,6 +304,12 @@ for n, areas in by.items():
     rooms.append(dict(labels=areas, printed=round(pr, 2), measured=round(m2, 2), err=round(err, 4)))
     log(f"§HR_ROOM {name} labels={areas} printed={pr:.2f} m2 measured={m2:.2f} m2 err={err:+.1%}" + (' (open-plan zone: sum of labels)' if len(areas) > 1 else ''))
 errs = [abs(r['err']) for r in rooms]
+MASKS = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--masks=')), None)   # §70: the masks and the traced regions, for plan_walls.py (writes a file, logs nothing)
+if MASKS:
+    seeds = []
+    for n_ in by:
+        ys_, xs_ = np.where(rlab == n_); seeds.append([int(ys_[len(ys_) // 2]), int(xs_[len(xs_) // 2]), int(len(ys_))])
+    np.savez_compressed(MASKS, walls=walls & bb, bridged=wr, fp=fp, box=np.array([X0, Y0, X1, Y1]), K=np.array([sx, sy]), seeds=np.array(seeds).reshape(-1, 3), labels=np.array([json.dumps(by[n_]) for n_ in by]))
 if CONFLICT:   # diagnostic only: the same regions under the opening scale (the bridge used the overall scale); the verdict is INCONCLUSIVE either way
     f = (sx * sy) / CONFLICT ** 2
     for r in rooms: log(f"§HR_ROOM_DIAG {name} under openings scale: printed={r['printed']} measured={r['measured'] * f:.2f} err={(r['measured'] * f - r['printed']) / r['printed']:+.1%}")
