@@ -1942,3 +1942,22 @@ Witness: 42/42 clicks on target, 0 PAGEERR; numbers spoken match the run's §ERP
 3. Only if liked, and on red1's go: MuseTalk to re-match lips to new narration. GPU: `nvidia-smi` gave `Driver/library version mismatch` on 2026-12-07 (reboot first).
 **Suggested, not decided:** face on the opening and closing only.
 **Privacy:** the face recording and clips made from it are never committed.
+
+### §PRESENTER-OVERLAY HANDOFF 2026-12-07 — red1's recording is cut, ready for a film session
+| Clip (`~/Videos/`) | Length | Words (use these spellings for captions) |
+|---|---|---|
+| `Presenter_Opening.mp4` | 7.8 s | "Selamat datang! Welcome to the BIM OOTB project. Do enjoy our latest feature." |
+| `Presenter_Closing.mp4` | 9.7 s | "If you have any more suggestions to our BIM OOTB project, we welcome it. Terima kasih. Jumpa lagi." |
+- 368×656 portrait, 29.97 fps, red1's own voice, audio set to −15.8 LUFS. Source (untouched): `~/Downloads/WhatsApp Video 2026-12-07 at 18.57.13.mp4`.
+- Use as a corner overlay (soft if shown full screen: WhatsApp compression). Dark plain background; face is centred, upper half.
+- The opening starts on the first word: hold the first frame ~0.5 s before playing. Convert 29.97 fps to the film's frame rate.
+- red1's real voice, so no TTS and no lip tool for these two. **Never commit the clips or frames from them.**
+- **Transcript confirmed correct by red1 (2026-12-07).**
+
+### OPTION for any film: red1 as presenter
+| Option | What it gives | State |
+|---|---|---|
+| A. Real clips on opening and closing | red1's face and voice, no AI | **Ready** (table above) |
+| B. red1's voice for the male narration lines (replaces Kokoro `am_michael`) | cloned voice, audio only. Candidate: Chatterbox (MIT, watermarked output; Malay support and maintenance status unverified) | Not installed, not tested |
+| C. red1's face lip-synced to the male lines | MuseTalk over red1's footage; it repeats the footage, so record ~1 min of natural talking first | Not installed, not tested; needs the GPU |
+Order: test B on one line before C. Install only on red1's go, in a folder outside the repos. Reboot (GPU driver mismatch) only when no other session is working. Voice samples and face footage are never committed.
