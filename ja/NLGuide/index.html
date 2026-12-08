@@ -791,6 +791,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ar-glasses-planned-not-connected-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AR glasses (planned, not connected yet)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#by-voice" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3592,6 +3603,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ar-glasses-planned-not-connected-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AR glasses (planned, not connected yet)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#by-voice" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3790,6 +3812,36 @@
 <li><strong>It follows you:</strong> turn the phone and the arrow turns; walk and the distance changes. It redraws only when the arrow moves by about 2 degrees or the distance by half a metre.</li>
 </ul>
 <p><strong>Honest edges.</strong> The arrow is relative to <strong>the model's own north</strong>, which on a site with a rotated project is not compass north. The distance is <strong>horizontal</strong>; a target on another floor shows the same distance as one beside it. The phone's compass has only been tried with simulated turns, <strong>not yet on a real phone</strong>. The target is a Find selection, or, while you walk there (item 31), the next door on the route. Viewed from the orbit camera, a whole-building selection is tens of metres away and reads as a demo; the cue is meant for walk mode.</p>
+<h2 id="ar-glasses-planned-not-connected-yet">AR glasses (planned, not connected yet)<a class="headerlink" href="#ar-glasses-planned-not-connected-yet" title="Permanent link">&para;</a></h2>
+<p>The arrow cue is meant to go to light <strong>display glasses</strong> as well: they show only the arrow, the distance and a short name (for example <em>Door 3 · 12 m</em>), so you still see the site around you. The phone keeps the model and does the work; the glasses only show what the phone sends. <strong>No glasses are connected yet.</strong> These are the ones that can show it (market check, 9 December 2026, from vendor pages and press, not tried on a device):</p>
+<table>
+<thead>
+<tr>
+<th>Glasses</th>
+<th>How the viewer reaches them</th>
+<th>Phone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Brilliant Labs Halo</strong> (about US$299, shipping) — <strong>the first one we will pilot</strong></td>
+<td>straight from the browser over Bluetooth, no app to install; open source</td>
+<td>Android (Chrome or Edge)</td>
+</tr>
+<tr>
+<td><strong>Even Realities G2</strong> (and G1)</td>
+<td>a web app inside Even's own phone app (G1: also straight over Bluetooth)</td>
+<td>through Even's app</td>
+</tr>
+<tr>
+<td><strong>Meta Ray-Ban Display</strong> (about US$799)</td>
+<td>Meta's "web apps", still a developer preview (shared links, up to 100 testers)</td>
+<td>through Meta's app</td>
+</tr>
+</tbody>
+</table>
+<p>An <strong>iPhone</strong> browser cannot talk to Bluetooth glasses itself, so on an iPhone only the maker's own app can carry the cue.</p>
+<p><strong>Does it help on real sites?</strong> In warehouses, picking with glasses is the best-studied use: DHL's 2015 pilot reported pickers 25 % faster (its later, wider roll-out about 15 %), and a published field study measured picking errors falling from 36 to 11 per 10,000 lines with a smaller speed gain of 5 %. Studies also report eye strain with some devices and that simpler screens can be as accurate. These are other people's results, not ours.</p>
 <h2 id="by-voice">By voice<a class="headerlink" href="#by-voice" title="Permanent link">&para;</a></h2>
 <p>Press <strong>Listen</strong> under the box (in the ERP and in Find › Ask: <strong>Talk</strong>) and speak in <strong>single words</strong>. Speech is recognised <strong>on your device</strong>: by the browser's own on-device recogniser when it has one (nothing to download), otherwise by an open-source engine that downloads its English model (39 MB) <strong>once</strong> and then works offline. A network recogniser is never used. Replies are spoken by your device's own voice; a speaker button turns them off.</p>
 <p><strong>The words.</strong> At any moment the recogniser listens only for the words that make sense right then — that is what makes it reliable:</p>
@@ -3840,7 +3892,7 @@
 <li>It answers only what is in the tree. A genuinely new kind of question is refused, never guessed.</li>
 <li>With the viewer and the ERP <strong>both</strong> open, the NL tab stays with the first one until it closes (one tree with two roots is the next step).</li>
 <li>Voice has been tested with clean recorded speech; a noisy room is not yet measured.</li>
-<li>The arrow cue's compass has not yet been tried on a real phone (see <em>On the phone: the arrow cue</em>).</li>
+<li>The arrow cue's compass has not yet been tried on a real phone (see <em>On the phone: the arrow cue</em>), and no glasses are connected yet (see <em>AR glasses</em>).</li>
 </ul>
 <h2 id="prior-art">Prior art<a class="headerlink" href="#prior-art" title="Permanent link">&para;</a></h2>
 <p>This builds on known ideas, and we name them: menu-based natural language (NLMenu, Texas Instruments, 1983), per-dialog speech grammars (VoiceXML / SRGS), offline voice on fixed sentence lists (Rhasspy), "what can I say" (Windows Voice Access, Talon), suggestions from the data's own words (ThoughtSpot, Power BI Q&amp;A), answer-or-refuse (PRECISE), typed schema trees (GraphQL), focus+context trees (the hyperbolic browser, Xerox PARC 1995), impact highlighting (data-lineage tools), and patents on voice commands tied to the menu on screen (US5890122, US20060136221, US20150279389, US10019993). What we combine: the tree is read from <strong>your own model and dictionary</strong>, the same tree is typed, drawn and spoken, impact is <strong>measured</strong> from your own operation log, and it all runs in your browser with no server.</p>
