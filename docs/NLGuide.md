@@ -77,7 +77,7 @@ If you only use the ERP, you do not need the NL tab. The ERP's **How To** panel 
 
 **18. A document or a record by its number.** Type `#200000`, or say **number** and the digits (*"number two zero zero zero zero zero"*): that sales invoice opens, read-only, and the ERP says *"Document 200000: opened."* A document number is tried first; if there is none, the number is looked up as the record number of every window your role can open. One match opens it (*"Project 990001: opened."*); if several windows hold that number you get a list and say **open** and the window's name, for example *"open Project"*. No match says *"No document or record …"*.
 
-**19. Words that always work.** **help** says the choices for the current answer · **menu** puts the cursor in the menu's own filter box · **clear** empties the box · **shutdown**, said **twice** within 20 seconds, closes everything (once is never enough) · **thanks** stops listening (*"You're welcome. Tap Talk when you want to speak again."*). Typing still accepts the longer forms (*what can I say*, *reset*, *start over*, *close all*).
+**19. Words that always work.** **help** says the choices for the current answer · **menu** puts the cursor in the menu's own filter box · **clear** empties the box · **shutdown** asks *"Close everything?"* and only **yes** closes (typed, it is *shutdown* twice) · **thanks** stops listening (*"You're welcome. Tap Talk when you want to speak again."*). Typing still accepts the longer forms (*what can I say*, *reset*, *start over*, *close all*).
 
 ## Talk in the viewer's own Find › Ask
 
@@ -99,6 +99,32 @@ In the viewer you no longer need the NL tab either: **Find › Ask** has the sam
 
 **27. Send to ERP with no network.** The first time you select something in Find (or send to ERP) while online, the ERP's data is downloaded and **kept on this device**. After that, *send to ERP* works without a connection. If you go offline **before** it was ever downloaded, you are told at once — *"The ERP data is not on this device yet. Connect once to download it."* — instead of waiting. If the network is only cut while the phone still thinks it is online, the browser's own waiting time applies: that case is not shortened yet.
 
+## On the phone, hands free
+
+On a phone, **Talk starts by itself** in the viewer. Tap its icon to turn it off; your phone remembers that. The first time, it asks before downloading the speech model. On a desktop, Talk stays off until you press it. If something takes a while, it says *"Please wait."*
+
+**28. The Menu.** Say **menu**. It offers one thing at a time: *"Do you want to find something?"*, then walking the site, a fly tour, measuring, clash analysis, seeing through walls, logging an issue and sharing, then the other buttons of the viewer. You only answer **yes**, **no** (or **next**) or **stop**. **off** or **close** puts the Menu away and the panel folds, so you see the building again.
+
+**29. Move the view by voice** (whenever the Menu is closed). The view starts moving at once and nothing is said back.
+
+| Say | What happens | Then |
+|---|---|---|
+| **zoom** | zooms in | **out** · **in** |
+| **rotate** | turns right | **left** · **right** · **up** · **down** |
+| **move** | slides right | **left** · **right** · **up** · **down** |
+| **no** or **other** | reverses | |
+| **stop** | stops | |
+
+In one breath also works: *zoom out*, *rotate up*, *move down*. If **up** or **down** is not caught, say **higher** or **lower** (for zoom, **closer** or **further**). It also stops by itself after 12 seconds, or when you touch the screen. To change from one kind of move to another, say **stop** first.
+
+**30. Clash analysis by voice.** Say **clash**: the first clash is framed and named, for example *"Clash analysis. Architecture and MEP. Clash 1 of 20: wall and flow segment."* (HHS Office). Say **next**, or *second one*, *third one* and so on. **send** or **share** sends the view, after you say **yes**. The clash list rests as **one line** at the bottom, so the building stays visible; pull its handle up for the whole list.
+
+**31. Walk there.** After a clash is framed it asks *"Do you want to walk there?"* Say **yes**: the **whole path** is shown from above, and it says *"Map to walk there is displayed. Are you ready?"* You can **zoom** or **rotate** that view first (say **no** to the question, then move it; **reset** asks again). **yes** puts you at the entrance door. Now **go** or **move** takes one step. The box at the top shows the level; drag its handle down for the steps in words.
+
+If there is no path it says *"There is no route to that clash."* and asks *"Do you want the next one?"* In the HHS Office sample, many clashes are on the roof level, which has no rooms, so they have no path.
+
+**32. Going back.** When a list runs out or you seem stuck, it offers the way out: *"Back to Menu?"* or *"Go back to clash analysis?"* **yes** takes you there.
+
 ## On the phone: the arrow cue
 
 A small arrow at the top of the viewer that points to what you selected and says how far away it is. It is **off by default**; turn it on by adding `?hud=1` to the viewer's address. Nothing extra is downloaded when it is off.
@@ -108,7 +134,7 @@ A small arrow at the top of the viewer that points to what you selected and says
 - **Walking:** the target is the **nearest selected element**, and the name is its type, for example *Door · 12 m* (say *doors* to point at doors). The nearest is judged along the floor. Not walking, it points to the middle of the whole selection and names it, for example *Level 2*.
 - **It follows you:** turn the phone and the arrow turns; walk and the distance changes. It redraws only when the arrow moves by about 2 degrees or the distance by half a metre.
 
-**Honest edges.** The arrow is relative to **the model's own north**, which on a site with a rotated project is not compass north. The distance is **horizontal**; a target on another floor shows the same distance as one beside it. The phone's compass has only been tried with simulated turns, **not yet on a real phone**. Only a Find selection can be a target — not a clash or a route. Viewed from the orbit camera, a whole-building selection is tens of metres away and reads as a demo; the cue is meant for walk mode.
+**Honest edges.** The arrow is relative to **the model's own north**, which on a site with a rotated project is not compass north. The distance is **horizontal**; a target on another floor shows the same distance as one beside it. The phone's compass has only been tried with simulated turns, **not yet on a real phone**. The target is a Find selection, or, while you walk there (item 31), the next door on the route. Viewed from the orbit camera, a whole-building selection is tens of metres away and reads as a demo; the cue is meant for walk mode.
 
 ## By voice
 
@@ -119,18 +145,20 @@ Press **Listen** under the box (in the ERP and in Find › Ask: **Talk**) and sp
 | When | Say |
 |---|---|
 | it offers you a choice | **yes** · **no** (or **next**) · **more** · **repeat** · **back** · **stop** |
-| any time | **help** · **menu** · **clear** · **shutdown** (twice) · **thanks** |
+| any time | **help** · **menu** · **clear** · **shutdown** · **thanks** |
+| the Menu is open | **off** · **close** (or **stop**) |
+| moving the view (phone) | **left** · **right** · **up** · **down** · **in** · **out** · **no** · **other** · **stop** |
 | sound | **louder** · **softer** · **slower** · **faster** (remembered on this device) |
 | a record by number (ERP) | **number**, then the digits |
 | a final step (send to ERP, close, share) | only **yes** runs it; **no** cancels |
 
 While it is reading you choices, say **stop** first if you want to ask something new.
 
-**When it does not catch you,** it says so and shows the same line: *"Sorry, I didn't catch that. Say it again, or say help."* After a second miss it suggests a quieter place or typing, and offers to take your words **letter by letter**: say **yes**, then spell with **alpha, bravo, charlie** …; each letter narrows the list, and when a few names are left it offers them. (The letter X cannot be heard yet: the offline model has no "x-ray".) A word it is unsure of is treated as a miss, never guessed; nothing ever runs on a miss.
+**When it does not catch you,** it says so and shows the same line: *"Sorry, I didn't catch that."* In the viewer it then offers the main things two at a time, and ends with a way out, such as *"Do you want to start again?"*; after a second miss it says *"Still not clear. Try a quieter place, or touch the screen."* In the ERP and the NL tab, a second miss offers to take your words **letter by letter**: say **yes**, then spell with **alpha, bravo, charlie** …; each letter narrows the list, and when a few names are left it offers them. (The letter X cannot be heard yet: the offline model has no "x-ray".) A word it is unsure of is treated as a miss, never guessed. While the view is moving, a miss is silent.
 
 **Interrupt it:** hold the **Talk** button — its voice stops at once and it listens; let go to send. A tap still turns listening on and off.
 
-**Honest limits:** the voice tests so far used clean synthetic speech; real voices, accents and a noisy site are not yet measured.
+**Honest limits:** the voice tests so far used clean synthetic speech; real voices, accents and a noisy site are not yet measured. In those tests a bare **up** was caught for only 4 of 8 voices, which is why **higher** is also accepted.
 
 ## What it does not do (yet)
 
