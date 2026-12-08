@@ -1,5 +1,5 @@
 # ⚠ DO NOT REMOVE — PDF2BIM_VECTOR_PROBE.md §57 / §64: shared raster helpers of the Hartl Haus catalogue reader (one implementation, used by hartl_rosetta.py and hartl_footprint.py).
-# Moved unchanged from hartl_rosetta.py (§64.3 W-S64c: the default run must equal r5). Read the log after every run.
+# §77: normalize() shrinks to the band's top, not to its middle. Moved unchanged from hartl_rosetta.py (§64.3 W-S64c: the default run must equal r5). Read the log after every run.
 import os, subprocess, tempfile
 import numpy as np
 from PIL import Image
@@ -111,14 +111,15 @@ def load_plan(path, style):
 def normalize(img, band=(3, 31), target=16, cap=3300, cheap=1600):
     """§65.1 resolution rule, generic (not a style entry): the raster rules were measured on Hartl plans (width <= 3230 px, wall 3..31 px, median 16).
     A plan wider than cap is first reduced to `cheap` px wide (a full-res BFS over 40+ Mpx is not affordable); then, when its measured wall thickness lies
-    outside `band`, it is resampled so the wall is `target` px. A plan inside both limits is returned UNCHANGED (Hartl stays byte-identical).
+    outside `band`, it is resampled so the wall is `target` px when below the band and the band's top when above it (§77: the §76 blind test, a shrink to 16 px lost
+    thin interior walls). A plan inside both limits is returned UNCHANGED (Hartl stays byte-identical).
     -> (img, g, house_walls result, wall px, note)"""
     note = []
     if img.width > cap:
         w0 = img.width; img = img.resize((cheap, round(img.height * cheap / img.width)), Image.LANCZOS); note.append(f'cap {w0}->{cheap} px wide')
     g = np.asarray(img).astype(int); r = house_walls(g); t = wall_thickness_px(r[4]) if r[4] is not None else 0.0
     if t and not band[0] <= t <= band[1]:
-        f = target / t; w0 = img.width
+        f = (band[1] if t > band[1] else target) / t; w0 = img.width   # §77: above the band shrink to its top (the least change), below it grow to target
         img = img.resize((max(1, round(img.width * f)), max(1, round(img.height * f))), Image.LANCZOS); note.append(f'wall {t:.1f} px outside {band} -> x{f:.3f} ({w0}->{img.width} px wide)')
         g = np.asarray(img).astype(int); r = house_walls(g); t = wall_thickness_px(r[4]) if r[4] is not None else 0.0
     return img, g, r, t, note
