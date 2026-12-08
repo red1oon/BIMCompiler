@@ -188,9 +188,10 @@ def gap_of(L):
         if gaps:
             band = [x for x in gaps if x[0] - gaps[0][0] < 25]
             gp = float(np.median([x[1] for x in band])); c = float(np.median([x[2] for x in band]))
-            if best is None or gaps[0][0] < best[0]: best = (gaps[0][0], gp, c)
+            if best is None or gaps[0][0] < best[0]: best = (gaps[0][0], gp, c, int(round(L['perp'])) + d * gaps[0][0])
     if best is None: return None, 'no wall gap at the stroke'
     if abs(best[2] - a) > 0.25 * best[1]: return None, f'gap centre off the stroke by {best[2] - a:+.1f} px (gap {best[1]:.0f})'
+    L['hit'] = (best[3], best[2], best[1])   # §73: wall band position, gap centre, gap px
     return best[1], ''
 def opening_scale():
     """§64.1: -> (scale or None, why, detail)"""
@@ -309,8 +310,12 @@ if MASKS:
     seeds = []
     for n_ in by:
         ys_, xs_ = np.where(rlab == n_); seeds.append([int(ys_[len(ys_) // 2]), int(xs_[len(xs_) // 2]), int(len(ys_))])
+    ol = []   # §73: [w cm, h cm, 1 = horizontal wall, label along, label perp, measured (1/0), wall band px, gap centre px, gap px]
+    for L_ in open_labels(TH, TCW, TCCW, H, W):
+        gp_, _why = gap_of(L_)
+        ol.append([L_['w'], L_['h'], 1 if L_['wall'] == 'H' else 0, L_['along'], L_['perp'], 0 if gp_ is None else 1, *(L_.get('hit') or (0, 0, 0))])
     np.savez_compressed(MASKS, walls=walls & bb, bridged=wr, fp=fp, box=np.array([X0, Y0, X1, Y1]), K=np.array([sx, sy]), seeds=np.array(seeds).reshape(-1, 3), labels=np.array([json.dumps(by[n_]) for n_ in by]),
-                        at=np.array([[L['area'], L['at'][0], L['at'][1]] for L in labels], float).reshape(-1, 3))   # §71: every area label read, with its place
+                        at=np.array([[L['area'], L['at'][0], L['at'][1]] for L in labels], float).reshape(-1, 3), openlabels=np.array(ol, float).reshape(-1, 9))   # §71: every area label read, with its place
 if CONFLICT:   # diagnostic only: the same regions under the opening scale (the bridge used the overall scale); the verdict is INCONCLUSIVE either way
     f = (sx * sy) / CONFLICT ** 2
     for r in rooms: log(f"§HR_ROOM_DIAG {name} under openings scale: printed={r['printed']} measured={r['measured'] * f:.2f} err={(r['measured'] * f - r['printed']) / r['printed']:+.1%}")
