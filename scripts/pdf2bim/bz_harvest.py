@@ -7,7 +7,9 @@ import sys, os, re, json, time, html, urllib.request
 
 BASE = 'https://www.bien-zenker.de'
 UA = 'Mozilla/5.0 (compatible; research-client)'
-out = os.path.abspath(sys.argv[1]); NH = int(sys.argv[2]) if len(sys.argv) > 2 else 20
+ONLY = next((a.split('=', 1)[1].split(',') for a in sys.argv if a.startswith('--only=')), None)   # §76: these house slugs instead of the every-k-th pick
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+out = os.path.abspath(ARGS[0]); NH = int(ARGS[1]) if len(ARGS) > 1 else 20
 P = os.path.join(out, 'plans'); R = os.path.join(out, 'raw'); os.makedirs(P, exist_ok=True); os.makedirs(R, exist_ok=True)
 def log(*a): print(*a, flush=True)
 last = [0.0]
@@ -27,6 +29,7 @@ for n in range(1, 12):
     links |= set(re.findall(r'href="(/haeuser/[a-z0-9-]+/[a-z0-9-]+\.html)"', h))
 links = sorted(links, key=lambda u: (u.split('/')[2], u.split('/')[3]))
 k = max(1, len(links) // NH); pick = links[::k][:NH]
+if ONLY: pick = [u for u in links if u.split('/')[3][:-5] in ONLY]; k = 0
 log(f"§BZH listing houses={len(links)} categories={sorted({u.split('/')[2] for u in links})} picked={len(pick)} every k={k}")
 
 def text_lines(h):
