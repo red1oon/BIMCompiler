@@ -144,6 +144,16 @@ A BOM is a recipe: one parent, N children, each with a quantity. Each child can 
 ## ERP Blueprint
 ERP / secured-distributed / serverless work → **`docs/ERP.md`** is the overarching blueprint; its Companion-docs map fans out to `docs/DistributedERP.md` (the doctrine + edge suite) + the `scripts/poc_*.js` witnesses. Read it first for ERP-side sessions.
 
+## ⚖ NL LAW — the app asks, the person answers yes / no (2026-12-09, user directive)
+> *"Ensure the main NL principles are hardened or noted so further sessions won't drift."*
+Any Talk / voice / NL / walk-there / pick / glasses work: **read the locked block first** — bim-ootb `prompts/NLP_GUIDED_CATEGORIES.md` §"⚖ NL PRINCIPLES — LOCKED" (12 rules, each with the owner's words). The core, so it is never re-derived:
+1. Leading questions only; the person answers yes / no / next / stop — never "Say <phrase>".
+2. The person never speaks a code or locator the app knows: the app OFFERS the choices (along the way, likeliest first).
+3. Narrow vocabulary per moment; choice words load only on demand ("check"); never the expected answer alone.
+4. The data decides what is offered and how it narrows — a question the data answers is never asked of the owner.
+5. Confirm, never assume: read out, wait for "yes"; a final act only on a yes to a question naming it.
+Details inside a feature are the coordinator's (one line); a detail that bends these is not a detail. Drifts already made are listed in that block — do not repeat them.
+
 ## ⚖ AD-LAYER LAW — ERP UI is ONE generic AD engine, never per-window code (2026-10-04, user directive)
 > *"must follow the AD layer of window grid handling abstract and not custom to each window. So that any new
 > model will be handled without further custom code as how iDempiere dealt with such."* … *"do watch that no
