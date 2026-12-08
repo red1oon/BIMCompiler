@@ -136,6 +136,20 @@ A small arrow at the top of the viewer that points to what you selected and says
 
 **Honest edges.** The arrow is relative to **the model's own north**, which on a site with a rotated project is not compass north. The distance is **horizontal**; a target on another floor shows the same distance as one beside it. The phone's compass has only been tried with simulated turns, **not yet on a real phone**. The target is a Find selection, or, while you walk there (item 31), the next door on the route. Viewed from the orbit camera, a whole-building selection is tens of metres away and reads as a demo; the cue is meant for walk mode.
 
+## AR glasses (planned, not connected yet)
+
+The arrow cue is meant to go to light **display glasses** as well: they show only the arrow, the distance and a short name (for example *Door 3 · 12 m*), so you still see the site around you. The phone keeps the model and does the work; the glasses only show what the phone sends. **No glasses are connected yet.** These are the ones that can show it (market check, 9 December 2026, from vendor pages and press, not tried on a device):
+
+| Glasses | How the viewer reaches them | Phone |
+|---|---|---|
+| **Brilliant Labs Halo** (about US$299, shipping) — **the first one we will pilot** | straight from the browser over Bluetooth, no app to install; open source | Android (Chrome or Edge) |
+| **Even Realities G2** (and G1) | a web app inside Even's own phone app (G1: also straight over Bluetooth) | through Even's app |
+| **Meta Ray-Ban Display** (about US$799) | Meta's "web apps", still a developer preview (shared links, up to 100 testers) | through Meta's app |
+
+An **iPhone** browser cannot talk to Bluetooth glasses itself, so on an iPhone only the maker's own app can carry the cue.
+
+**Does it help on real sites?** In warehouses, picking with glasses is the best-studied use: DHL's 2015 pilot reported pickers 25 % faster (its later, wider roll-out about 15 %), and a published field study measured picking errors falling from 36 to 11 per 10,000 lines with a smaller speed gain of 5 %. Studies also report eye strain with some devices and that simpler screens can be as accurate. These are other people's results, not ours.
+
 ## By voice
 
 Press **Listen** under the box (in the ERP and in Find › Ask: **Talk**) and speak in **single words**. Speech is recognised **on your device**: by the browser's own on-device recogniser when it has one (nothing to download), otherwise by an open-source engine that downloads its English model (39 MB) **once** and then works offline. A network recogniser is never used. Replies are spoken by your device's own voice; a speaker button turns them off.
@@ -165,7 +179,7 @@ While it is reading you choices, say **stop** first if you want to ask something
 - It answers only what is in the tree. A genuinely new kind of question is refused, never guessed.
 - With the viewer and the ERP **both** open, the NL tab stays with the first one until it closes (one tree with two roots is the next step).
 - Voice has been tested with clean recorded speech; a noisy room is not yet measured.
-- The arrow cue's compass has not yet been tried on a real phone (see *On the phone: the arrow cue*).
+- The arrow cue's compass has not yet been tried on a real phone (see *On the phone: the arrow cue*), and no glasses are connected yet (see *AR glasses*).
 
 ## Prior art
 
