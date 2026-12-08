@@ -280,6 +280,9 @@ def rooms(z, page, STYLE, words, K, sx, sy):
         inside_ = [t for t in tokens if lab2[min((t[2] + t[4]) // 2, lab2.shape[0] - 1), min((t[1] + t[3]) // 2, lab2.shape[1] - 1)] == n]
         names = name_tokens(inside_ + region_tokens(page, lab2, n, c['box']), words)
         names.sort(key=lambda q: (q[2], q[1])); name = '/'.join(dict.fromkeys(q[0] for q in names)) or None
+        if os.environ.get('CE_NAME_DIAG'):   # §81.0 diagnostic (no behaviour): each name word kept, its distance to the nearest area label IN THIS REGION (px), and the region's area labels
+            labs = [(round(float(a), 2), float(x), float(y)) for a, x, y in z2['at'] if lab2[min(int(y), lab2.shape[0] - 1), min(int(x), lab2.shape[1] - 1)] == n]
+            log(f"§CE_NAME_DIAG region m2={c['px'] / (sx * sy):.2f} labels={[(a, round(x), round(y)) for a, x, y in labs]} words={[(t, round(x), round(y), round(min((((x - lx) ** 2 + (y - ly) ** 2) ** 0.5 for _a, lx, ly in labs), default=-1))) for t, x, y in names]}")
         x0, y0, x1, y1 = c['box']; ring = [(x + x0, y + y0) for x, y in trace_mask(lab2[y0:y1 + 1, x0:x1 + 1] == n)]
         out.append((ring, name, (names[0][1], names[0][2]) if names else None, c['px'] / (sx * sy)))
     return out
