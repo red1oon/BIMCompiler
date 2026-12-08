@@ -130,8 +130,8 @@ def label_regions(z, solid):
         return 0
     return lab, inside, [region(x, y) for _, x, y in z['at']]
 
-def separates(z, region, ids, origin):
-    """region = bool mask (bbox crop at origin) -> True when every label of ids sits in its own piece of it"""
+def separates(z, region, ids, origin, partial=False):
+    """region = bool mask (bbox crop at origin) -> True when every label of ids sits in its own piece of it; partial (§75.1): when they fall into at least two pieces"""
     x0, y0 = origin; sub, _i = components(region); got = []
     for i in ids:
         _, x, y = z['at'][i]; cx, cy = int(x) - x0, int(y) - y0; m = 0
@@ -139,7 +139,7 @@ def separates(z, region, ids, origin):
             v = sub[max(0, cy - r):max(0, cy + r + 1), max(0, cx - r):max(0, cx + r + 1)]; v = v[v > 0]
             if len(v): m = int(np.bincount(v).argmax()); break
         got.append(m)
-    return 0 not in got and len(set(got)) == len(got)
+    return 0 not in got and (len(set(got)) >= 2 if partial else len(set(got)) == len(got))
 
 def shared_regions(z, solid, stuck):
     lab, inside, reg = label_regions(z, solid); shared = {}
@@ -147,7 +147,7 @@ def shared_regions(z, solid, stuck):
         if n: shared.setdefault(n, []).append(i)
     return lab, inside, [(n, ids) for n, ids in shared.items() if len(ids) >= 2 and tuple(ids) not in stuck]
 
-def pass_through(z, P, solid):
+def pass_through(z, P, solid, partial=False, drawn=None):
     """§43.4.1: only a region holding >= 2 labels is cut, by the shortest wall-band strip that separates them -> (solid, [widths px], unseparated, [cuts])"""
     solid = solid.copy(); done, stuck, cuts = [], set(), []
     for _ in range(len(z['at'])):
@@ -164,9 +164,14 @@ def pass_through(z, P, solid):
                 if 0 <= x < M.shape[1] and L:
                     b0, b1 = min(start, x - step), max(start, x - step) + 1
                     C.append((L, (b0, a0, b1, a1) if ax == 'H' else (a0, b0, a1, b1), ax))
-        for L, (cx0, cy0, cx1, cy1), cax in sorted(C):
+        def bare(c):   # §75.2: False when both faces of the strip are drawn on the plan (a dashed open boundary)
+            _L, (x0_, y0_, x1_, y1_), ax_ = c
+            I = drawn if ax_ == 'H' else drawn.T; a0_, a1_, s_, e_ = (y0_, y1_, x0_, x1_) if ax_ == 'H' else (x0_, x1_, y0_, y1_)
+            face = lambda f: max((I[v, s_:e_].mean() for v in range(max(0, f - 2), min(I.shape[0], f + 3))), default=0.0)
+            return not (e_ > s_ and face(a0_) >= 0.3 and face(a1_ - 1) >= 0.3)
+        for L, (cx0, cy0, cx1, cy1), cax in sorted(C, key=None if drawn is None else lambda c: (bare(c), c)):
             t = reg_m.copy(); t[max(0, cy0 - y0):max(0, cy1 - y0), max(0, cx0 - x0):max(0, cx1 - x0)] = False
-            if separates(z, t, ids, (x0, y0)):
+            if separates(z, t, ids, (x0, y0), partial):
                 solid[cy0:cy1, cx0:cx1] = True; done.append(L); cuts.append(((cx0, cy0, cx1, cy1), cax)); break
         else: stuck.add(tuple(ids))
     return solid, done, len(stuck), cuts
@@ -206,7 +211,7 @@ def batch71(runs):
 # ---- §72: the combined opening set — Witness: W-S72 ----
 STEPS = ('none', 'collinear', '+bridge', '+hairline', '+pass')
 
-def hairline_split(z, solid, thin):
+def hairline_split(z, solid, thin, partial=False):
     """§72 rule 3: inside a region with >= 2 labels, all its thin bridges, then remove longest first while the labels stay apart -> (solid, [used])"""
     solid = solid.copy(); used, stuck = [], set()
     for _ in range(len(z['at'])):
@@ -217,7 +222,7 @@ def hairline_split(z, solid, thin):
         def cut(S):
             t = reg.copy()
             for (a0, b0, a1, b1), _ax in S: t[max(0, b0 - y0):max(0, b1 - y0), max(0, a0 - x0):max(0, a1 - x0)] = False
-            return separates(z, t, ids, (x0, y0))
+            return separates(z, t, ids, (x0, y0), partial)
         if not C or not cut(C): stuck.add(tuple(ids)); continue
         for c in sorted(C, key=lambda c: (-max(c[0][2] - c[0][0], c[0][3] - c[0][1]), c[0])):
             rest = [d for d in C if d != c]
@@ -226,7 +231,7 @@ def hairline_split(z, solid, thin):
         used += C
     return solid, used
 
-def combined(z):
+def combined(z, partial=False, drawn=None):
     """-> (solid raster per step, [(rect, ax, kind)] openings of the full set)"""
     walls = z['walls']; K = float(sum(z['K']) / 2); W = rects_of(walls); P = pieces_of(W, K); base = paint(walls.shape, W)
     O = []; S = {'none': base}
@@ -239,8 +244,8 @@ def combined(z):
             if cm[y0:y1, x0:x1].mean() < 0.5: kept.append(((x0, y0, x1, y1), ax))
         else: thin.append(((x0, y0, x1, y1), ax))
     O += [(r, ax, 'bridge') for r, ax in kept]; S['+bridge'] = S['collinear'] | paint(walls.shape, kept)
-    S['+hairline'], used = hairline_split(z, S['+bridge'], thin); O += [(r, ax, 'separator-hairline') for r, ax in used]
-    S['+pass'], _w, _stuck, cuts = pass_through(z, P, S['+hairline']); O += [(r, ax, 'separator-pass') for r, ax in cuts]
+    S['+hairline'], used = hairline_split(z, S['+bridge'], thin, partial); O += [(r, ax, 'separator-hairline') for r, ax in used]
+    S['+pass'], _w, _stuck, cuts = pass_through(z, P, S['+hairline'], partial, drawn); O += [(r, ax, 'separator-pass') for r, ax in cuts]
     return S, O
 
 def plan72(job):
