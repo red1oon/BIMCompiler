@@ -1,5 +1,6 @@
 # ⚠ DO NOT REMOVE — PDF2BIM_VECTOR_PROBE.md §73 (R5a slice b): one single-storey catalogue plan -> STD sheets (plan, 4 elevations, roof). Read the log after every run (§CE lines).
 # Implementing §73 — Witness: W-S73a (openings vs the answer key), W-S73b (arc test falsifier), W-S73c (entities read back)
+# Implementing §78 — Witness: W-S78a/b/c/d (an opening takes the faces of the traced wall it sits in; §CE_BAND_HOST, §CE_FACE_STEPS)
 # Usage: python3 -P catalogue_emit.py <harvest dir> <plan file> <out dir> --style=<plan_styles entry> [--key=<answer key json>]
 #   Output holds the maker's geometry: private, never committed. BIM_OOTB = the checkout whose element_defaults.json is read.
 import sys, os, json, math, subprocess, collections, re, sqlite3
@@ -101,6 +102,39 @@ def snap_faces(walls_mm, C, tol=40.0):
             if w['axis'] == ax: w[k0], w[k1] = to[w[k0]], to[w[k1]]
         for c in C:
             if c['ax'] == ax: c['b0'], c['b1'] = to[c['b0']], to[c['b1']]
+
+def face_steps(walls_mm, C, reach=150.0):
+    """§78.0 diagnostic (no behaviour): touching, collinear neighbours (wall pieces and openings, along gap <= reach, bands overlapping across) whose faces still differ after snap_faces"""
+    it = [(w['axis'], *( (w['x0'], w['x1'], w['y0'], w['y1']) if w['axis'] == 'H' else (w['y0'], w['y1'], w['x0'], w['x1']) ), 'W') for w in walls_mm] + [(c['ax'], c['ea'], c['eb'], c['b0'], c['b1'], 'O') for c in C if c['kind'] != 'passage']
+    steps = []
+    for i in range(len(it)):
+        for j in range(i + 1, len(it)):
+            a, b = it[i], it[j]
+            if a[0] != b[0] or max(a[1], b[1]) - min(a[2], b[2]) > reach or min(a[4], b[4]) <= max(a[3], b[3]): continue
+            for k in (3, 4):
+                d = abs(a[k] - b[k])
+                if d > 0.5: steps.append((round(d, 1), a[5] + b[5], a[0], 'b0' if k == 3 else 'b1', round(min(a[3], b[3])), round(max(a[4], b[4]))))
+    steps.sort()
+    log(f"§CE_FACE_STEPS n={len(steps)} le40={sum(s[0] <= 40 for s in steps)} 40-80={sum(40 < s[0] <= 80 for s in steps)} 80-150={sum(80 < s[0] <= 150 for s in steps)} gt150={sum(s[0] > 150 for s in steps)} | {steps[:40]}")
+
+def band_host(walls_mm, C):
+    """§78.1 / §78.2 (§73.2 as written): each door / window takes the faces of its wall LINE = each face's length-weighted median over every TRACED piece of its direction whose
+    two faces each lie within half the opening's thickness of the opening's (a short outlier pier does not decide). No such piece -> its own band, logged."""
+    def wmed(vals):
+        vals = sorted(vals); tot = sum(w for _, w in vals); acc = 0.0
+        for v, w in vals:
+            acc += w
+            if acc >= tot / 2: return v
+    moved = []
+    for i, c in enumerate(C):
+        if c['kind'] == 'passage': continue
+        k0, k1, q0, q1 = ('x0', 'x1', 'y0', 'y1') if c['ax'] == 'H' else ('y0', 'y1', 'x0', 'x1'); t = c['b1'] - c['b0']
+        P = [w for w in walls_mm if w['axis'] == c['ax'] and abs(w[q0] - c['b0']) <= t / 2 and abs(w[q1] - c['b1']) <= t / 2]   # §78.2: both faces within half its thickness
+        if not P: log(f"§CE_BAND_HOST #{i} none (own band kept {c['b0']:.1f}..{c['b1']:.1f})"); continue
+        b0 = wmed([(w[q0], w[k1] - w[k0]) for w in P]); b1 = wmed([(w[q1], w[k1] - w[k0]) for w in P]); m = max(abs(b0 - c['b0']), abs(b1 - c['b1']))
+        if m > 0.5: log(f"§CE_BAND_HOST #{i} moved={m:.1f} half_thickness={t / 2:.1f} line_pieces={len(P)} {c['b0']:.1f}..{c['b1']:.1f} -> {b0:.1f}..{b1:.1f}"); moved.append((m, t / 2))
+        c['b0'], c['b1'] = b0, b1
+    log(f"§CE_BAND_HOST moved={len(moved)} wrong_host(moved > half thickness)={sum(m > t for m, t in moved)}")
 
 def fuse(walls_mm, min_t=100.0):
     """§73.3: pieces end to end with the same faces, or side by side with the same ends, are one; what stays thinner than min_t is left out"""
@@ -336,7 +370,7 @@ def main():
         f = (mx, my) if c['ax'] == 'H' else (my, mx)
         centre = (f[0](c['s']) + f[0](c['e'])) / 2; w = c['width']
         ea, eb = centre - w / 2, centre + w / 2; c.update(ea=ea, eb=eb, b0=f[1](c['a0']), b1=f[1](c['a1']))
-    snap_faces(walls_mm, C); walls_mm = fuse(walls_mm); host_pieces(walls_mm, C, ink_at)
+    snap_faces(walls_mm, C); face_steps(walls_mm, C); walls_mm = fuse(walls_mm); band_host(walls_mm, C); host_pieces(walls_mm, C, ink_at)
     walls_mm = list({tuple(round(w[k], 1) for k in ('x0', 'y0', 'x1', 'y1')): w for w in walls_mm}.values())   # two openings sharing a pier ask for the same piece once
     BW = max(w['x1'] for w in walls_mm); BD = max(w['y1'] for w in walls_mm)
     log(f"§CE_VALUES READ pitch={PITCH} roof={page['forms'][0]} | DEFAULT ({TYPE}) wall.height={H} overhang={OVH} head={head:.0f} ({head_src}) level=0 north=sheet_top | MEASURED envelope={BW:.0f}x{BD:.0f} walls={len(walls_mm)} (slivers < 0.1 m left out: {thin}) scale={sx:.2f}/{sy:.2f} px/m")
