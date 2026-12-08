@@ -154,6 +154,9 @@ Any Talk / voice / NL / walk-there / pick / glasses work: **read the locked bloc
 5. Confirm, never assume: read out, wait for "yes"; a final act only on a yes to a question naming it.
 Details inside a feature are the coordinator's (one line); a detail that bends these is not a detail. Drifts already made are listed in that block — do not repeat them.
 
+## ⚖ JOB = REQUEST RULE (2026-12-09, user adopted) — already built, reuse it
+Every piece of field / warehouse / office work is an iDempiere **R_Request** pointing at the record it serves (typed link: Project, Shipment, Order, Asset, Product = element; else AD_Table_ID + Record_ID). The record keeps the business truth, the Request the work truth; visibility = the model fold over Requests + the dashboard's Request measures. **It was built after Sysnova** (WO-35 Requests toolbar on every window, WO-36, WO-15, WO-26, WO-28): user, *"check not to redo again"*. Read the built list in bim-ootb `prompts/NLP_GUIDED_CATEGORIES.md` §"⚖ JOB = REQUEST RULE — LOCKED" before designing any task, pick, mission or report feature.
+
 ## ⚖ AD-LAYER LAW — ERP UI is ONE generic AD engine, never per-window code (2026-10-04, user directive)
 > *"must follow the AD layer of window grid handling abstract and not custom to each window. So that any new
 > model will be handled without further custom code as how iDempiere dealt with such."* … *"do watch that no
