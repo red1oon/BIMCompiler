@@ -2,11 +2,12 @@
 # Implementing §73 — Witness: W-S73a (openings vs the answer key), W-S73b (arc test falsifier), W-S73c (entities read back)
 # Usage: python3 -P catalogue_emit.py <harvest dir> <plan file> <out dir> --style=<plan_styles entry> [--key=<answer key json>]
 #   Output holds the maker's geometry: private, never committed. BIM_OOTB = the checkout whose element_defaults.json is read.
-import sys, os, json, math, subprocess, collections
+import sys, os, json, math, subprocess, collections, re, sqlite3
 import numpy as np
+from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import plan_walls as pw
-from hartl_common import load_plan, morph
+from hartl_common import load_plan, morph, ocr
 from std_sheet import lw, tx, rect, write, log
 
 ARC_BAR, DARK, FULL_CM = 0.9, 160, 200
@@ -169,6 +170,88 @@ def footprint_ring(walls_mm, mask, to_px):
         loops.append(pts)
     return loops
 
+# ---- §75 rooms: names read on the plan, outlines from the traced regions — Witness: W-S75a ----
+def room_words(root):
+    """the walker's own room vocabulary: rule_space_alias of duplex_rules.db with its patch applied"""
+    src = sqlite3.connect(f"file:{os.path.join(root, 'modeller', 'duplex_rules.db')}?mode=ro", uri=True); db = sqlite3.connect(':memory:'); src.backup(db)
+    db.executescript(open(os.path.join(root, 'modeller', 'patches', 'duplex_rules.db.sql'), encoding='utf-8').read())
+    return {a for (a,) in db.execute('SELECT alias FROM rule_space_alias') if len(a) >= 3 or a == 'WC'}
+
+def region_tokens(page, lab, n, box):
+    """OCR of the crop of one region's box, plain AND with other pixels whited out (each read loses words the other keeps), upright and both turns;
+    words whose centre lies in the region -> [(text, x0, y0, x1, y1) in page px]"""
+    x0, y0, x1, y1 = box; plain = page[y0:y1 + 1, x0:x1 + 1]; H_, W_ = plain.shape; out = []
+    for src_, rot in [(a, r_) for a in (plain, np.where(lab[y0:y1 + 1, x0:x1 + 1] == n, plain, 255)) for r_ in (0, -90, 90)]:
+        im = Image.fromarray(src_.astype(np.uint8)); r = im.rotate(rot, expand=True) if rot else im
+        back = {0: lambda a, b: (a, b), -90: lambda a, b: (b, H_ - 1 - a), 90: lambda a, b: (W_ - 1 - b, a)}[rot]
+        for cut, psm in [(c_, p_) for c_ in (None, 90, 130, 200) for p_ in ('11', '6')]:
+            for t, a0, b0, a1, b1 in ocr(r, psm=psm, cut=cut):
+                (px, py), (qx, qy) = back(a0, b0), back(a1, b1)
+                bx = (int(x0 + min(px, qx)), int(y0 + min(py, qy)), int(x0 + max(px, qx)), int(y0 + max(py, qy)))
+                cx, cy = min((bx[0] + bx[2]) // 2, lab.shape[1] - 1), min((bx[1] + bx[3]) // 2, lab.shape[0] - 1)
+                if lab[cy, cx] == n: out.append((t,) + bx)
+    return out
+
+def name_tokens(tokens, words):
+    """tokens that carry a vocabulary word; of the reads of one place the longest wins -> [(text, cx, cy)]"""
+    hits = []
+    for t, x0, y0, x1, y1 in tokens:
+        u = t.upper().strip('.,:;|-_ ()[]'); parts = [q for q in u.split('/') if q]
+        if parts and ('_'.join(parts) in words or any(q in words for q in parts)): hits.append(('/'.join(parts), x0, y0, x1, y1))
+    hits.sort(key=lambda h: -len(h[0])); kept = []
+    for h in hits:
+        if not any(min(h[3], k[3]) > max(h[1], k[1]) and min(h[4], k[4]) > max(h[2], k[2]) for k in kept): kept.append(h)
+    return [(k[0], (k[1] + k[3]) / 2, (k[2] + k[4]) / 2) for k in kept]
+
+def trace_mask(m):
+    """pixel outline of a bool mask -> the longest loop as [(x, y)] corners (pixel edges), collinear points dropped"""
+    P = np.pad(m, 1); E = {}
+    for y, x in zip(*np.where(P)):
+        x, y = int(x), int(y)
+        for a, b, out in (((x, y), (x + 1, y), P[y - 1, x]), ((x + 1, y), (x + 1, y + 1), P[y, x + 1]), ((x + 1, y + 1), (x, y + 1), P[y + 1, x]), ((x, y + 1), (x, y), P[y, x - 1])):
+            if not out: E.setdefault(a, []).append(b)
+    loops = []
+    while E:
+        start = next(iter(E)); cur = start; loop = []
+        while True:
+            nxt = E[cur].pop()
+            if not E[cur]: del E[cur]
+            loop.append(cur); cur = nxt
+            if cur == start: break
+        loops.append(loop)
+    L = max(loops, key=len)
+    return [(p[0] - 1, p[1] - 1) for k, p in enumerate(L) if not (L[k - 1][0] == p[0] == L[(k + 1) % len(L)][0] or L[k - 1][1] == p[1] == L[(k + 1) % len(L)][1])]
+
+def rooms(z, page, STYLE, words, K, sx, sy):
+    """§75: pass 1 OCRs each region and adds the area labels it finds; §72's separators run again; pass 2 names each region -> [(ring px, name or None, text point px, m2)]"""
+    def regions(Z, partial=False):
+        S, _O = pw.combined(Z, partial, page < DARK if partial else None); lab, inside, _r = pw.label_regions(Z, S['+pass'])
+        return lab, {n: c for n, c in inside.items() if c['px'] / (sx * sy) >= 1.0}
+    lab, R = regions(z); tokens = []; added = []
+    for n, c in R.items(): tokens += region_tokens(page, lab, n, c['box'])
+    for t, x0, y0, x1, y1 in tokens:
+        mm_ = re.match(STYLE['area_label'], t)
+        if not mm_: continue
+        a = float(f'{mm_.group(1)}.{mm_.group(2)}'); c = ((x0 + x1) / 2, (y0 + y1) / 2)
+        if not any(abs(c[0] - q[1]) <= 20 and abs(c[1] - q[2]) <= 12 for q in list(z['at']) + added): added.append((a, c[0], c[1]))
+    z2 = dict(z); z2['at'] = np.array(list(z['at']) + added, float).reshape(-1, 3)
+    log(f"§CE_ROOMS pass 1: regions={len(R)} area labels the reader had={len(z['at'])} added={[a for a, _x, _y in added]}")
+    lab2, R2 = regions(z2, True); out = []
+    for n, c in sorted(R2.items(), key=lambda kv: (kv[1]['box'][1], kv[1]['box'][0])):
+        inside_ = [t for t in tokens if lab2[min((t[2] + t[4]) // 2, lab2.shape[0] - 1), min((t[1] + t[3]) // 2, lab2.shape[1] - 1)] == n]
+        names = name_tokens(inside_ + region_tokens(page, lab2, n, c['box']), words)
+        names.sort(key=lambda q: (q[2], q[1])); name = '/'.join(dict.fromkeys(q[0] for q in names)) or None
+        x0, y0, x1, y1 = c['box']; ring = [(x + x0, y + y0) for x, y in trace_mask(lab2[y0:y1 + 1, x0:x1 + 1] == n)]
+        out.append((ring, name, (names[0][1], names[0][2]) if names else None, c['px'] / (sx * sy)))
+    return out
+
+def judge_rooms(key, R):
+    """W-S75a: named rings against the page's areas; falsifier = the areas rotated among the names"""
+    def right(k): return [n for _r, n, _p, a in R if n in k and abs(a - k[n]) / k[n] <= 0.05]
+    names = list(key); rot = {n: key[names[(i + 1) % len(names)]] for i, n in enumerate(names)}
+    got = right(key); wrong = [n for _r, n, _p, _a in R if n and n not in key]; off = [(n, round(a, 2), key[n]) for _r, n, _p, a in R if n in key and n not in got]
+    log(f"§CE_W-S75a rooms right={len(got)} of {len(key)} wrong_names={wrong} area_off={off} missing={[n for n in key if n not in got]} | falsifier (areas rotated) right={len(right(rot))} -> {'PASS' if len(got) >= 6 and not wrong and len(right(rot)) <= 2 else 'FAIL'}")
+
 def label_pairs(Z, C):
     """each printed label -> the nearest opening of its wall direction whose span contains the leader line"""
     got = {}; lost = []
@@ -308,11 +391,22 @@ def main():
         marks += [f"@ACCEPT={c},{A['who']},{A['date']},{A['reason']}" for c in A['codes']]
         log(f"§CE_ACCEPT {len(A['codes'])} codes in the name of {A['who']} ({A['date']}) from {os.path.basename(opt['accept'])}: {A['codes']}")
     for n, m_ in enumerate(marks): body += tx(-3000, -2500 - 300 * n, m_, by='user' if m_.startswith('@ACCEPT') else '')
+    # §75 named rooms on A-AREA (§L52): the importer makes an ifc_spaces row of each named ring
+    R = rooms(z, np.asarray(load_plan(path, STYLE)[0]), STYLE, room_words(os.environ.get('BIM_OOTB', '/home/red1/bim-ootb')), K, sx, sy)
+    nt = 0
+    for ring, name, at, a in R:
+        body += lw('A-AREA', [(mx(x), -my(y)) for x, y in ring])
+        if name:
+            enc = ''.join(ch if ord(ch) < 128 else '\\U+%04X' % ord(ch) for ch in name)
+            body += ['0', 'TEXT', '8', 'A-AREA', '10', f'{mx(at[0]):.1f}', '20', f'{-my(at[1]):.1f}', '30', '0', '40', '150', '1', enc]; nt += 1
+        log(f"§CE_ROOM {name or '(unnamed: no room is made)'} {a:.2f} m2 corners={len(ring)}")
+    if 'rooms-key' in opt: judge_rooms(json.load(open(opt['rooms-key'])), R)
     std = os.path.join(out, 'std')
     want = {'A-WALL-FULL': len(walls_mm), 'DXF2BIM-MARK': len(marks) + 4 + len(tags)}
     if wins: want['A-GLAZ'] = len(wins)
     if doors: want['A-DOOR'] = len(doors)
     if loops: want['A-FLOR-OTLN'] = len(loops)
+    if R: want['A-AREA'] = len(R) + nt
     sheets_ok.append(write(std, 'plan_eg.dxf', body, want))
     # ---- elevations ----
     RIDGE = H + round(min(BW, BD) / 2 * math.tan(math.radians(PITCH)))
