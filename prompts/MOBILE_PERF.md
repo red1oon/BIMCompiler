@@ -379,6 +379,7 @@ WO-14 is REPLACED by WO-24 (above) · WO-25 HQ computes each task's path to its 
 
 
 ### WO-47 — the office receives a Reply's files · status: OPEN (not needed by the film) · needs: WO-46 ✅
+**2026-12-09 owner decision (supersedes the sealed-drop route below):** *"we use our relay system of text only and images processed by incoming email processor"* — text on the relay; photos by email to the incoming email processor (`prompts/SQLiteIDEMPIERE.md` §EMAIL-REQ R3, legacy rules: a photo email becomes a NEW Request carrying the photos; the task number in the subject and the file names `<DocumentNo>_<guid>.jpg`; ONE email per mission). The site-task mission becomes the same "series of spots" voice moment as the picking list (bim-ootb `prompts/NLP_GUIDED_CATEGORIES.md`, RESUME 2026-12-09 NEXT (2)); every job = an R_Request on its record — §"⚖ JOB = REQUEST RULE — LOCKED" there (WO-35/36/15/26/28 = the already-built list, reuse).
 The sealed drop `request:<uu>` a Reply sends has no handler on the office side ("Get from team", `viewer/issues.js` ≈ :478, counts it `not-a-site-report`). Order to be detailed: the drop's files become the Request's attachment at the office through `erp/ad_attachment.js`, matched by the Update's file lines (name + sha256).
 
 ### WO-50 — opening a clash link makes or extends the opener's Request (switch on); "To a person" is removed · status: ✅ DONE bim-ootb #3557 `§W-CLASH-OPEN-REQUEST checks=18 fail=0 reds=3/3 detected population=ok verdict=PASS(part=all)` (WO-49 ✅ #3556; see paragraph (g) at the top)
