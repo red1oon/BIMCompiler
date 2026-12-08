@@ -1,5 +1,6 @@
 # ⚠ DO NOT REMOVE — PDF2BIM_VECTOR_PROBE.md §70 (R5a slice a): wall rectangles + openings from the catalogue reader's masks. Read the log after every run (§PW lines).
 # Implementing §70 — Witness: W-S70 (W1 cover, W2 rooms survive vectorisation, W-F without openings they must not)
+# §80.0: env PW_PASS_DIAG=1 prints §PW_PASS_PIECES / §PW_PASS_CANDIDATES (diagnostic, no behaviour).
 # §72 (--s72 <run> ...): the combined opening set, each entry named by its rule — Witness: W-S72
 # Usage: python3 -P plan_walls.py <masks.npz> [<out.json>]            one plan
 #        python3 -P plan_walls.py --batch <harvest dir> <run dir> --style=<entry> [--openings]   read every plan the run judged, trace it, judge W-S70
@@ -169,6 +170,11 @@ def pass_through(z, P, solid, partial=False, drawn=None):
             I = drawn if ax_ == 'H' else drawn.T; a0_, a1_, s_, e_ = (y0_, y1_, x0_, x1_) if ax_ == 'H' else (x0_, x1_, y0_, y1_)
             face = lambda f: max((I[v, s_:e_].mean() for v in range(max(0, f - 2), min(I.shape[0], f + 3))), default=0.0)
             return not (e_ > s_ and face(a0_) >= 0.3 and face(a1_ - 1) >= 0.3)
+        if os.environ.get('PW_PASS_DIAG'):   # §80.0 diagnostic (no behaviour): the wall pieces in this region and every candidate strip that separates its labels, in the order tried
+            print(f"§PW_PASS_PIECES {[(tuple(int(v) for v in r), a) for r, a in P if r[2] >= x0 and r[0] <= x1 and r[3] >= y0 and r[1] <= y1]}", file=sys.stderr, flush=True)
+            sep = [(L, b, a, None if drawn is None else bare((L, b, a))) for L, b, a in sorted(C, key=None if drawn is None else lambda c: (bare(c), c))
+                   if separates(z, (lambda t: (t.__setitem__((slice(max(0, b[1] - y0), max(0, b[3] - y0)), slice(max(0, b[0] - x0), max(0, b[2] - x0))), False), t)[1])(reg_m.copy()), ids, (x0, y0), partial)]
+            print(f"§PW_PASS_CANDIDATES region_box={inside[n]['box']} labels={[round(float(z['at'][i][0]), 2) for i in ids]} separating(L px, box, ax, bare)={sep[:8]}", file=sys.stderr, flush=True)
         for L, (cx0, cy0, cx1, cy1), cax in sorted(C, key=None if drawn is None else lambda c: (bare(c), c)):
             t = reg_m.copy(); t[max(0, cy0 - y0):max(0, cy1 - y0), max(0, cx0 - x0):max(0, cx1 - x0)] = False
             if separates(z, t, ids, (x0, y0), partial):
