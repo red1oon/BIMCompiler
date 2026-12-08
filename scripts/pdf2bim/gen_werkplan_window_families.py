@@ -33,10 +33,11 @@ print(("-- %s: window families at the DIN 4172 Öffnungsmaß sizes a German Werk
 for w, d, H in sizes:   # H: this size's height (the registry's unless the opening states its own, §48)
     n = math.ceil(w / T['sash_max_mm']); lab = 'DEWP_W%d' % w + ('' if d == 365 else 'd%d' % d); fid = '%s_%dx%d' % (lab, w, H)
     desc = '%s %d×%dmm DIN 4172 opening, %d sash%s, depth %d mm. Generated (German Werkplan type); frame profile is a default.' % (lab, w, H, n, 'es' if n > 1 else '', d)
+    if OJ.get('width_source'): desc = '%s %d×%dmm opening, %d sash%s, depth %d mm. Generated; size: %s; frame profile is a default.' % (lab, w, H, n, 'es' if n > 1 else '', d, OJ['width_source'])
     print("INSERT OR IGNORE INTO ad_opening_family (family_id,family_name,opening_type,ifc_class,default_width_mm,default_height_mm,is_fire_rated,description,is_active,depth_mm) VALUES ('%s','DE Werkplan window %d sash %dx%dmm','WINDOW','IfcWindow',%d,%d,0,'%s',1,%d);" % (fid, n, w, H, w, H, desc.replace("'", "''"), d))
     V, I = mesh(w / 1000, H / 1000, n, d / 1000); ref = '%s: %d x %d generated' % (lab, w, H); o = w * 100000 + H * 10   # §39: an ordinal no committed row uses
     for VV in (V, along_y(V)):
         v, f, hh = blob(VV, I); o += 1
         print("INSERT OR IGNORE INTO component_geometries (geometry_hash,vertices,faces,normals,vertex_count,face_count) VALUES ('%s',x'%s',x'%s',NULL,%d,%d);" % (hh, v.hex(), f.hex(), len(VV), len(I)))
-        print("INSERT OR IGNORE INTO ad_geometry_map (building_type,element_ref,ifc_class,storey,ordinal,geometry_hash,source,provenance) VALUES ('German Werkplan EFH','%s','IfcWindow','Generated',%d,'%s','DIN 4172 + registry, gen_werkplan_window_families.py','PARAMETRIC');" % (ref, o, hh))
+        print("INSERT OR IGNORE INTO ad_geometry_map (building_type,element_ref,ifc_class,storey,ordinal,geometry_hash,source,provenance) VALUES ('German Werkplan EFH','%s','IfcWindow','Generated',%d,'%s','%s, gen_werkplan_window_families.py','PARAMETRIC');" % (ref, o, hh, (OJ['width_source'] + ' + registry' if OJ.get('width_source') else 'DIN 4172 + registry').replace("'", "''")))
 print('COMMIT;')
