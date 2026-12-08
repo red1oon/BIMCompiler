@@ -1,0 +1,334 @@
+# ⚠ DO NOT REMOVE — PDF2BIM_VECTOR_PROBE.md §73 (R5a slice b): one single-storey catalogue plan -> STD sheets (plan, 4 elevations, roof). Read the log after every run (§CE lines).
+# Implementing §73 — Witness: W-S73a (openings vs the answer key), W-S73b (arc test falsifier), W-S73c (entities read back)
+# Usage: python3 -P catalogue_emit.py <harvest dir> <plan file> <out dir> --style=<plan_styles entry> [--key=<answer key json>]
+#   Output holds the maker's geometry: private, never committed. BIM_OOTB = the checkout whose element_defaults.json is read.
+import sys, os, json, math, subprocess, collections
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import plan_walls as pw
+from hartl_common import load_plan, morph
+from std_sheet import lw, tx, rect, write, log
+
+ARC_BAR, DARK, FULL_CM = 0.9, 160, 200
+
+def split_at_piers(c, walls, K):
+    """§73.1: cut the opening wherever wall ink fills >= half of its band; keep the runs of at least MIN_ALONG_M"""
+    band = walls[c['a0']:c['a1'], c['s']:c['e']] if c['ax'] == 'H' else walls[c['s']:c['e'], c['a0']:c['a1']].T
+    free = (band.mean(axis=0) < 0.5).astype(np.int8); d = np.diff(np.concatenate(([0], free, [0])))
+    return [dict(c, s=c['s'] + int(a), e=c['s'] + int(b)) for a, b in zip(np.where(d == 1)[0], np.where(d == -1)[0]) if (b - a) / K >= pw.MIN_ALONG_M]
+
+def candidates(O, W, walls, K):
+    """§72 collinear + bridge entries of one wall merged -> [dict(ax, s, e, a0, a1, kinds)] (px, along s..e, across a0..a1)"""
+    C = []
+    for (x0, y0, x1, y1), ax, kind in O:
+        if kind.startswith('separator'): continue
+        c = dict(ax=ax, s=x0 if ax == 'H' else y0, e=x1 if ax == 'H' else y1, a0=y0 if ax == 'H' else x0, a1=y1 if ax == 'H' else x1, kinds={kind})
+        C.append(c)
+    merged = True
+    while merged:
+        merged = False
+        for i, a in enumerate(C):
+            for j in range(i + 1, len(C)):
+                b = C[j]
+                if a['ax'] != b['ax'] or min(a['a1'], b['a1']) <= max(a['a0'], b['a0']) or min(a['e'], b['e']) <= max(a['s'], b['s']): continue
+                best = a if 'collinear' in a['kinds'] else b if 'collinear' in b['kinds'] else None
+                band = (best['a0'], best['a1']) if best else (min(a['a0'], b['a0']), max(a['a1'], b['a1']))
+                a.update(s=min(a['s'], b['s']), e=max(a['e'], b['e']), a0=band[0], a1=band[1], kinds=a['kinds'] | b['kinds']); del C[j]; merged = True; break
+            if merged: break
+    for c in C:   # the band of the wall pieces that end at the gap
+        host = [r for r, ax in W if ax == c['ax'] and (abs((r[2] if ax == 'H' else r[3]) - c['s']) <= 4 or abs((r[0] if ax == 'H' else r[1]) - c['e']) <= 4)
+                and min(c['a1'], r[3] if ax == 'H' else r[2]) > max(c['a0'], r[1] if ax == 'H' else r[0])]
+        if host: c['a0'] = min(r[1] if c['ax'] == 'H' else r[0] for r in host); c['a1'] = max(r[3] if c['ax'] == 'H' else r[2] for r in host)
+    out = []
+    for c in C:
+        for p in split_at_piers(c, walls, K):
+            if not any(q['ax'] == p['ax'] and min(q['a1'], p['a1']) > max(q['a0'], p['a0']) and min(q['e'], p['e']) > max(q['s'], p['s']) for q in out): out.append(p)
+    return out
+
+def outdoors(c, solid, lab, inside, K):
+    """-> [-1 and / or +1]: the sides of the wall (across) on which the opening looks outdoors"""
+    out = []; m = int((c['s'] + c['e']) / 2); H, W = solid.shape
+    for side, start in ((-1, c['a0'] - 1), (1, c['a1'])):
+        p = start
+        for _ in range(int(0.4 * K)):
+            q = (p, m) if c['ax'] == 'H' else (m, p)
+            if not (0 <= q[0] < H and 0 <= q[1] < W) or not solid[q]: break
+            p += side
+        q = (p, m) if c['ax'] == 'H' else (m, p)
+        if not (0 <= q[0] < H and 0 <= q[1] < W) or (lab[q] and int(lab[q]) not in inside): out.append(side)
+    return out
+
+def arc_score(ink, ax, jamb, face, direction, side, r_lo, r_hi, K):
+    """best share of a quarter circle (10..80 deg) that lies on ink, over hinge offsets (0..0.12 m inward, +-0.08 m off the face) and radii r_lo..r_hi px"""
+    H, W = ink.shape
+    th = np.radians(np.arange(10, 81, 2)); rs = np.arange(max(8, r_lo), max(9, r_hi) + 1)
+    dx = np.outer(rs, np.cos(th)); dy = np.outer(rs, np.sin(th))
+    best = (0.0, 0, 0, 0)
+    for off in range(0, int(0.12 * K) + 1, 2):
+        for d in range(-int(0.08 * K), int(0.08 * K) + 1, 2):
+            along = np.rint(jamb + direction * (off + dx)).astype(int); across = np.rint(face + d + side * dy).astype(int)
+            y, x = (across, along) if ax == 'H' else (along, across)
+            ok = (y >= 0) & (y < H) & (x >= 0) & (x < W)
+            hit = np.zeros(ok.shape, bool); hit[ok] = ink[y[ok], x[ok]]
+            sc = hit.mean(axis=1); i = int(sc.argmax())
+            if sc[i] > best[0]: best = (float(sc[i]), int(rs[i]), off, d)
+    return best
+
+def swing(ink, c, K):
+    """-> (score, hinge 'a'|'b', side -1|+1, leaves 1|2)"""
+    w = c['e'] - c['s']; one = (0.0, 'a', -1, 1); two = []
+    for side, face in ((-1, c['a0']), (1, c['a1'])):
+        pair = []
+        for hinge, jamb, direction in (('a', c['s'], 1), ('b', c['e'], -1)):
+            sc = arc_score(ink, c['ax'], jamb, face, direction, side, int(0.7 * w), int(1.05 * w), K)[0]
+            if sc > one[0]: one = (sc, hinge, side, 1)
+            pair.append(arc_score(ink, c['ax'], jamb, face, direction, side, int(0.4 * w), int(0.55 * w), K)[0])
+        two.append((min(pair), 'a', side, 2))
+    if one[0] >= ARC_BAR: return one
+    return max([one] + two)
+
+def snap_faces(walls_mm, C, tol=40.0):
+    """§73.2: faces of one direction within tol of one another take the cluster's median (walls and opening bands alike)"""
+    for ax, k0, k1 in (('H', 'y0', 'y1'), ('V', 'x0', 'x1')):
+        vals = sorted([w[k] for w in walls_mm if w['axis'] == ax for k in (k0, k1)] + [c[k] for c in C if c['ax'] == ax for k in ('b0', 'b1')])
+        groups = []
+        for v in vals:
+            if groups and v - groups[-1][0] <= tol: groups[-1].append(v)
+            else: groups.append([v])
+        to = {v: float(np.median(g)) for g in groups for v in g}
+        for w in walls_mm:
+            if w['axis'] == ax: w[k0], w[k1] = to[w[k0]], to[w[k1]]
+        for c in C:
+            if c['ax'] == ax: c['b0'], c['b1'] = to[c['b0']], to[c['b1']]
+
+def fuse(walls_mm, min_t=100.0):
+    """§73.3: pieces end to end with the same faces, or side by side with the same ends, are one; what stays thinner than min_t is left out"""
+    W = [dict(w) for w in walls_mm]; same = lambda a, b: abs(a - b) < 1.0
+    changed = True
+    while changed:
+        changed = False
+        for i, a in enumerate(W):
+            for j in range(i + 1, len(W)):
+                b = W[j]
+                x = same(a['x0'], b['x0']) and same(a['x1'], b['x1']) and min(a['y1'], b['y1']) >= max(a['y0'], b['y0']) - 1
+                y = same(a['y0'], b['y0']) and same(a['y1'], b['y1']) and min(a['x1'], b['x1']) >= max(a['x0'], b['x0']) - 1
+                if not (x or y): continue
+                a.update(x0=min(a['x0'], b['x0']), y0=min(a['y0'], b['y0']), x1=max(a['x1'], b['x1']), y1=max(a['y1'], b['y1'])); del W[j]; changed = True; break
+            if changed: break
+    for w in W: w['axis'] = 'H' if w['x1'] - w['x0'] >= w['y1'] - w['y0'] else 'V'
+    keep = [w for w in W if min(w['x1'] - w['x0'], w['y1'] - w['y0']) >= min_t]
+    log(f"§CE_WALLS pieces {len(walls_mm)} -> fused {len(W)} -> kept {len(keep)} (thinner than {min_t:.0f} mm left out: {len(W) - len(keep)})")
+    return keep
+
+def host_pieces(walls_mm, C, ink_at, reach=150.0):
+    """§73.2: each end of each opening gets a wall piece of exactly the opening's band"""
+    added = failed = 0
+    for i, c in enumerate(C):
+        if c['kind'] == 'passage': continue
+        k0, k1, q0, q1 = ('x0', 'x1', 'y0', 'y1') if c['ax'] == 'H' else ('y0', 'y1', 'x0', 'x1'); t = c['b1'] - c['b0']
+        for end, edge in ((k1, c['ea']), (k0, c['eb'])):
+            exact = [w for w in walls_mm if abs(w[end] - edge) <= reach and abs(w[q0] - c['b0']) < 1 and abs(w[q1] - c['b1']) < 1]
+            long_ = t + 50   # the importer counts a door's host only when it is longer than it is thick (doorStrip)
+            if exact:
+                w = min(exact, key=lambda w: abs(w[end] - edge)); w[end] = edge
+                if w[k1] - w[k0] >= long_: w['host'] = w.get('host', 0) + (2 if c['kind'] == 'door' else 1); continue
+            lo, hi = (edge - long_, edge) if end == k1 else (edge, edge + long_)
+            share = ink_at(c['ax'], lo, hi, c['b0'], c['b1'])
+            if share >= 0.5 or exact:
+                walls_mm.append({'axis': c['ax'], k0: lo, k1: hi, q0: c['b0'], q1: c['b1'], 'host': 2 if c['kind'] == 'door' else 1}); added += 1
+            else: failed += 1; log(f"§CE_HOST #{i} no wall at the {'start' if end == k1 else 'end'} of the opening (ink {share:.0%})")
+    log(f"§CE_HOST jamb pieces added={added} ends without a wall={failed}")
+
+def label_pairs(Z, C):
+    """each printed label -> the nearest opening of its wall direction whose span contains the leader line"""
+    got = {}; lost = []
+    for w, h, horiz, along, perp, *_ in Z:
+        ax = 'H' if horiz else 'V'
+        hit = [(min(abs(perp - c['a0']), abs(perp - c['a1'])), i) for i, c in enumerate(C) if c['ax'] == ax and c['s'] - 3 <= along <= c['e'] + 3 and c.get('out')]
+        if hit: got[min(hit)[1]] = (float(w), float(h))
+        else: lost.append((float(w), float(h), ax, round(float(along)), round(float(perp))))
+    return got, lost
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]; opt = dict(a[2:].split('=', 1) for a in sys.argv[1:] if a.startswith('--') and '=' in a)
+    src, plan, out = os.path.abspath(args[0]), args[1], os.path.abspath(args[2]); style = opt.get('style', 'hartl')
+    os.makedirs(os.path.join(out, 'std'), exist_ok=True); os.makedirs(os.path.join(out, 'work'), exist_ok=True)
+    STYLE = json.load(open(os.path.join(HERE, 'types', 'plan_styles.json')))[style]
+    npz = os.path.join(out, 'work', 'masks.npz'); path = os.path.join(src, 'plans', plan)
+    r = subprocess.run([sys.executable, '-P', os.path.join(HERE, 'hartl_rosetta.py'), path, '--style=' + style, '--openings', '--masks=' + npz], capture_output=True, text=True, timeout=900)
+    open(os.path.join(out, 'work', 'reader.log'), 'w').write(r.stdout + r.stderr)
+    if not os.path.exists(npz): sys.exit(log(f"§CE verdict=VACUOUS the reader wrote no masks (see work/reader.log)"))
+    # the house page: roof form + pitch (READ)
+    house = next(h for h in json.load(open(os.path.join(src, 'index.json')))['houses'] if any(p['file'] == plan for p in h['plans']))
+    PI = json.load(open(os.path.join(src, 'pages_index.json'))); PI = PI if isinstance(PI, list) else PI['houses']
+    page = next(p for p in PI if p['slug'] == house['slug'])
+    if len(house['plans']) != 1: sys.exit(log(f"§CE verdict=REFUSED {house['slug']} has {len(house['plans'])} plans: single storey only (R4 not built)"))
+    if page.get('forms') != ['Satteldach'] or not page.get('pitch'): sys.exit(log(f"§CE verdict=REFUSED roof form {page.get('forms')} pitch {page.get('pitch')}: the importer builds gable roofs only"))
+    REG = json.load(open(os.path.join(os.environ.get('BIM_OOTB', '/home/red1/bim-ootb'), 'modeller', 'element_defaults.json')))
+    TYPE = 'German Einfamilienhaus'; OVR = REG['building_types'][TYPE]['overrides']
+    def reg(k):
+        v = OVR.get(k, REG['defaults'].get(k)); return v['value'] if isinstance(v, dict) else v
+    H = round(reg('wall.height') * 1000); OVH = round(reg('synth.roof.overhang') * 1000); PITCH = float(page['pitch'])
+
+    z = dict(np.load(npz)); sx, sy = (float(v) for v in z['K']); K = (sx + sy) / 2
+    S, O = pw.combined(z); solid = S['+pass']
+    walls = z['walls']; W = pw.pieces_of(pw.rects_of(walls), K); thin = len(pw.rects_of(walls)) - len(W)
+    lab, inside, _reg = pw.label_regions(z, solid)
+    grey = np.asarray(load_plan(path, STYLE)[0]).astype(int)
+    near_wall = morph(morph(walls, 3, 0, 'dilate'), 3, 1, 'dilate')
+    ink = morph(morph((grey < DARK) & ~near_wall, 3, 0, 'dilate'), 3, 1, 'dilate')
+    C = candidates(O, W, walls, K)
+    for c in C: c['out'] = outdoors(c, solid, lab, inside, K)
+    got, lost = label_pairs(z['openlabels'], C)
+    for l in lost: log(f"§CE_LABEL_UNPAIRED {l[0]}/{l[1]} wall={l[2]} along={l[3]} perp={l[4]}")
+    full = [h for _w, h in got.values() if h >= FULL_CM]
+    head = collections.Counter(full).most_common(1)[0][0] * 10 if full else reg('door.height') * 1000
+    head_src = 'the most common printed full height of this plan' if full else 'registry door.height'
+
+    for i, c in enumerate(C):
+        sc, hinge, side, leaves = swing(ink, c, K); arc = sc >= ARC_BAR; L = got.get(i); ext = bool(c['out'])
+        K_ = sx if c['ax'] == 'H' else sy; meas = (c['e'] - c['s']) / K_ * 1000
+        if L and L[1] >= FULL_CM: kind = 'door' if arc else ('window' if ext else 'passage')
+        elif L: kind = 'window'
+        elif ext: kind = 'door' if arc else 'window'
+        else: kind = 'door' if arc else 'passage'
+        width = meas; wsrc = 'MEASURED'
+        if L:
+            if abs(L[0] * 10 - meas) <= 0.05 * L[0] * 10: width = L[0] * 10; wsrc = 'READ'
+            else: wsrc = f'MEASURED (printed {L[0] * 10:.0f} differs > 5 %)'
+        height = L[1] * 10 if L else (head if kind == 'door' else reg('window.height') * 1000)
+        sill = 0 if kind == 'door' else (max(0, head - height) if L else reg('window.sill') * 1000)
+        c.update(kind=kind, arc=round(sc, 2), hinge=hinge, side=side, leaves=leaves, exterior=ext, label=L, meas=meas, width=width, wsrc=wsrc, height=height, sill=sill)
+        log(f"§CE_OPENING #{i} {kind:7s} {'exterior' if ext else 'interior'} ax={c['ax']} along={c['s']}..{c['e']} band={c['a0']}..{c['a1']} label={L} arc={sc:.2f} leaves={leaves} width={width:.0f} {wsrc} (measured {meas:.0f}) height={height:.0f} sill={sill:.0f} rules={sorted(c['kinds'])}")
+
+    # W-S73b: the arc test on solid wall stretches of the plan's own opening widths must not fire
+    widths = sorted(c['e'] - c['s'] for c in C if c['kind'] != 'passage'); fake = []
+    for (x0, y0, x1, y1), ax in W:
+        s, e, a0, a1 = (x0, x1, y0, y1) if ax == 'H' else (y0, y1, x0, x1)
+        fit = [w for w in widths if w <= e - s]
+        if fit: w = fit[len(fit) // 2]; m = (s + e) // 2; fake.append(dict(ax=ax, s=m - w // 2, e=m - w // 2 + w, a0=a0, a1=a1))
+    fired = sum(swing(ink, f, K)[0] >= ARC_BAR for f in fake)
+    log(f"§CE_W-S73b arc test on solid wall: fired={fired} of {len(fake)} -> {'VACUOUS' if not fake else 'PASS' if fired * 20 <= len(fake) else 'FAIL'} (<= 1 in 20)")
+
+    # ---- geometry in mm from the walls' outer envelope; sheet y down ----
+    ox = min(r[0] for r, _ in W); oy = min(r[1] for r, _ in W)
+    mx = lambda v: (v - ox) / sx * 1000; my = lambda v: (v - oy) / sy * 1000
+    walls_mm = [dict(axis=ax, x0=mx(r[0]), y0=my(r[1]), x1=mx(r[2]), y1=my(r[3])) for r, ax in W]
+    def ink_at(ax, lo, hi, b0, b1):
+        a0_, a1_ = (int(round(lo / 1000 * (sx if ax == 'H' else sy) + (ox if ax == 'H' else oy))), int(round(hi / 1000 * (sx if ax == 'H' else sy) + (ox if ax == 'H' else oy))))
+        c0_, c1_ = (int(round(b0 / 1000 * (sy if ax == 'H' else sx) + (oy if ax == 'H' else ox))), int(round(b1 / 1000 * (sy if ax == 'H' else sx) + (oy if ax == 'H' else ox))))
+        v = walls[c0_:c1_, a0_:a1_] if ax == 'H' else walls[a0_:a1_, c0_:c1_]
+        return float(v.mean()) if v.size else 0.0
+    for c in C:
+        f = (mx, my) if c['ax'] == 'H' else (my, mx)
+        centre = (f[0](c['s']) + f[0](c['e'])) / 2; w = c['width']
+        ea, eb = centre - w / 2, centre + w / 2; c.update(ea=ea, eb=eb, b0=f[1](c['a0']), b1=f[1](c['a1']))
+    snap_faces(walls_mm, C); walls_mm = fuse(walls_mm); host_pieces(walls_mm, C, ink_at)
+    BW = max(w['x1'] for w in walls_mm); BD = max(w['y1'] for w in walls_mm)
+    log(f"§CE_VALUES READ pitch={PITCH} roof={page['forms'][0]} | DEFAULT ({TYPE}) wall.height={H} overhang={OVH} head={head:.0f} ({head_src}) level=0 north=sheet_top | MEASURED envelope={BW:.0f}x{BD:.0f} walls={len(walls_mm)} (slivers < 0.1 m left out: {thin}) scale={sx:.2f}/{sy:.2f} px/m")
+    doors = [c for c in C if c['kind'] == 'door']; wins = [c for c in C if c['kind'] == 'window']
+    mark = lambda x, y, t: tx(x, y, t, by='')
+    sheets_ok = []
+    # ---- plan ----
+    body = []
+    # doors' host pieces first: the importer takes a door's wall from the first piece in the file whose face carries the hinge (doorStrip)
+    for w in sorted(walls_mm, key=lambda w: -w.get('host', 0)): body += lw('A-WALL-FULL', rect(w['x0'], w['y0'], w['x1'], w['y1']))
+    for c in wins:
+        r_ = (c['ea'], c['b0'], c['eb'], c['b1']) if c['ax'] == 'H' else (c['b0'], c['ea'], c['b1'], c['eb']); body += lw('A-GLAZ', rect(*r_))
+    ANG = {('H', 'a', -1): (0, 90), ('H', 'a', 1): (270, 360), ('H', 'b', -1): (90, 180), ('H', 'b', 1): (180, 270),
+           ('V', 'a', -1): (180, 270), ('V', 'a', 1): (270, 360), ('V', 'b', -1): (90, 180), ('V', 'b', 1): (0, 90)}   # as raster_emit.py
+    for c in doors:
+        al = c['ea'] if c['hinge'] == 'a' else c['eb']; ac = c['b0'] if c['side'] == -1 else c['b1']
+        hx, hy = (al, -ac) if c['ax'] == 'H' else (ac, -al); a0, a1 = ANG[(c['ax'], c['hinge'], c['side'])]
+        body += ['0', 'ARC', '8', 'A-DOOR', '10', f'{hx:.1f}', '20', f'{hy:.1f}', '30', '0', '40', f"{c['width']:.1f}", '50', f'{a0:g}', '51', f'{a1:g}']
+    fams = {}; tags = []
+    for c in doors + wins:
+        t = int(round((c['b1'] - c['b0']) / 5) * 5); w_, h_ = int(round(c['width'])), int(round(c['height']))
+        fam = 'DEWP_%s%d%s_%dx%d' % ('D' if c['kind'] == 'door' else 'W', w_, '' if t == 365 else 'd%d' % t, w_, h_)
+        fams[fam] = f"@SCHEDULE={fam},door,{w_},{h_}" if c['kind'] == 'door' else f"@SCHEDULE={fam},window,{w_},{h_},{int(round(c['sill']))}"
+        mid = (c['ea'] + c['eb']) / 2; across = (c['b0'] + c['b1']) / 2
+        if c['kind'] == 'door':   # the tag sits inside the swing box, the window's on the window
+            across = (c['b0'] if c['side'] == -1 else c['b1']) + c['side'] * c['width'] / 2
+        tags.append(((mid, -across) if c['ax'] == 'H' else (across, -mid)) + (f"@TAG={c['kind']},{fam}",))
+    log(f"§CE_SIZES {len(fams)} part sizes: " + ' '.join(sorted(fams)))
+    for x_, y_, t_ in tags: body += mark(x_, y_, t_)
+    marks = ['@UNITS=mm', '@SET=STD', '@VIEW=PLAN', '@NAME=EG (catalogue plan)', '@LEVEL=0'] + [fams[f] for f in sorted(fams)] + ['@HEADFRAME=0']
+    for n, m in enumerate(marks): body += mark(-3000, -2500 - 300 * n, m)
+    GX = {'X1': 0, 'X2': BW}; GY = {'Y1': 0, 'Y2': BD}
+    for k, v in GX.items(): body += mark(v, 600, f'@GRIDX={k}')
+    for k, v in GY.items(): body += mark(-600, -v, f'@GRIDY={k}')
+    std = os.path.join(out, 'std')
+    want = {'A-WALL-FULL': len(walls_mm), 'DXF2BIM-MARK': len(marks) + 4 + len(tags)}
+    if wins: want['A-GLAZ'] = len(wins)
+    if doors: want['A-DOOR'] = len(doors)
+    sheets_ok.append(write(std, 'plan_eg.dxf', body, want))
+    # ---- elevations ----
+    RIDGE = H + round(min(BW, BD) / 2 * math.tan(math.radians(PITCH)))
+    FACE_OF = {('H', -1): 'N', ('H', 1): 'S', ('V', -1): 'W', ('V', 1): 'E'}
+    for c in wins:
+        if c['exterior']:
+            far = (c['b0'] + c['b1']) / 2 < (BD if c['ax'] == 'H' else BW) / 2
+            side = c['out'][0] if len(c['out']) == 1 else (-1 if far else 1)
+            c['face'] = FACE_OF[(c['ax'], side)]
+    for face, hax, fm in (('S', '+X', 'minY'), ('N', '-X', 'maxY'), ('E', '+Y', 'maxX'), ('W', '-Y', 'minX')):
+        width = BW if face in 'SN' else BD
+        drawn = (lambda v: v) if face in 'SW' else (lambda v, t=width: t - v)
+        b = lw('A-WALL', [(0, 0), (width, 0), (width, H), (0, H)]); n = 0
+        near = {'S': lambda c: -c['b1'], 'N': lambda c: c['b0'], 'E': lambda c: -c['b1'], 'W': lambda c: c['b0']}[face]; taken = []
+        for c in sorted((c for c in wins if c.get('face') == face), key=near):
+            if any(min(c['eb'], e1) > max(c['ea'], e0) for e0, e1 in taken): log(f"§CE_ELEV {face} window {c['ea']:.0f}..{c['eb']:.0f} hidden behind a nearer one: not drawn, its size stands by @SCHEDULE"); continue
+            taken.append((c['ea'], c['eb']))
+            x0, x1 = sorted((drawn(c['ea']), drawn(c['eb']))); z0 = c['sill']; z1 = z0 + c['height']
+            b += lw('A-GLAZ', [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]); n += 1
+        mk = ['@VIEW=ELEV', f'@FACE={fm}', f'@HAXIS={hax}', '@UNITS=mm', '@SET=STD', f'@ROOF={RIDGE / 1000}']
+        for i, m in enumerate(mk): b += mark(-3000, -1000 - 300 * i, m)
+        b += mark(-1500, 0, '@Z=0') + mark(-1500, H, f'@Z={H / 1000}')
+        ZL = sorted({0, H, RIDGE})
+        for zl in ZL: b += ['0', 'LINE', '8', 'A-ANNO-LEVL', '10', '-500', '20', f'{zl:.1f}', '30', '0', '11', f'{width + 500:.1f}', '21', f'{zl:.1f}', '31', '0']
+        G = GX if face in 'SN' else GY
+        for k, v in G.items(): b += mark(drawn(v), -600, f'@GRIDH={k}')
+        want = {'A-WALL': 1, 'A-ANNO-LEVL': len(ZL), 'DXF2BIM-MARK': len(mk) + 2 + len(G)}
+        if n: want['A-GLAZ'] = n
+        sheets_ok.append(write(std, f'elev_{face}.dxf', b, want))
+    # ---- roof: one gable roof over the envelope, ridge along the longer side ----
+    along_y = BD >= BW; r4 = (-OVH, -OVH, BW + OVH, BD + OVH)
+    b = lw('A-ROOF', rect(*r4)) + lw('A-ROOF-GABLE', rect(*r4))
+    ends = []
+    for edge, lim in (('lo', 0), ('hi', BD if along_y else BW)):
+        k = ('y0' if edge == 'lo' else 'y1') if along_y else ('x0' if edge == 'lo' else 'x1')
+        ws = [w for w in walls_mm if w['axis'] == ('H' if along_y else 'V') and abs(w[k] - lim) <= 3000 / K]
+        if not ws: log(f"§CE_GABLE_WALL {edge}: no wall on the envelope end, none raised"); continue
+        g = (min(w['x0'] for w in ws), min(w['y0'] for w in ws), max(w['x1'] for w in ws), max(w['y1'] for w in ws)); b += lw('A-WALL-GABLE', rect(*g)); ends.append(g)
+    cx, cy = BW / 2, BD / 2
+    p0, p1 = ((cx, -BD - OVH), (cx, OVH)) if along_y else ((-OVH, -cy), (BW + OVH, -cy))
+    b += ['0', 'LINE', '8', 'A-ROOF-RIDGE', '10', f'{p0[0]:.1f}', '20', f'{p0[1]:.1f}', '30', f'{RIDGE:.1f}', '11', f'{p1[0]:.1f}', '21', f'{p1[1]:.1f}', '31', f'{RIDGE:.1f}']
+    mk = ['@UNITS=mm', '@SET=STD', '@VIEW=ROOF', '@NAME=ROOF PLAN', f'@LEVEL={H / 1000}', f'@ROOF={RIDGE / 1000}', f'@PITCH={PITCH}', f'@DEFAULT=building.type,{TYPE}']
+    for i, m in enumerate(mk): b += mark(-3000, -2500 - 300 * i, m)
+    for k, v in GX.items(): b += mark(v, 600, f'@GRIDX={k}')
+    for k, v in GY.items(): b += mark(-600, -v, f'@GRIDY={k}')
+    want = {'A-ROOF': 1, 'A-ROOF-GABLE': 1, 'A-ROOF-RIDGE': 1, 'DXF2BIM-MARK': len(mk) + 4}
+    if ends: want['A-WALL-GABLE'] = len(ends)
+    sheets_ok.append(write(std, 'roof.dxf', b, want))
+    log(f"§CE_ROOF ridge along {'y' if along_y else 'x'} (DEFAULT: the longer side) ridge_z={RIDGE} DERIVED")
+    log(f"§CE_W-S73c sheets read back {sum(sheets_ok)} of {len(sheets_ok)} -> {'PASS' if all(sheets_ok) else 'FAIL'}")
+    json.dump(dict(spec='PDF2BIM_VECTOR_PROBE.md §73', plan=plan, openings=[{k: c[k] for k in ('kind', 'exterior', 'label', 'arc', 'width', 'height', 'sill', 'ax')} for c in C]),
+              open(os.path.join(out, 'work', 'openings.json'), 'w'), indent=1)
+    log(f"§CE_COUNTS doors exterior={sum(c['exterior'] for c in doors)} interior={sum(not c['exterior'] for c in doors)} windows labelled={sum(bool(c['label']) for c in wins)} unlabelled={sum(not c['label'] for c in wins)} passages={sum(c['kind'] == 'passage' for c in C)}")
+    if 'key' in opt: judge(json.load(open(opt['key'])), C)
+
+def judge(key, C):
+    """W-S73a: the answer key {labelled:[[w,h,kind],..], interior_doors:n} against the emitted openings, every miss and extra listed"""
+    left = [tuple(k) for k in key['labelled']]; wrong = []
+    for c in C:
+        if not c['label']: continue
+        k = next((q for q in left if abs(q[0] - c['label'][0]) < 1 and abs(q[1] - c['label'][1]) < 1 and q[2] == c['kind']), None)
+        if k: left.remove(k)
+        else: wrong.append((c['label'], c['kind']))
+    right = len(key['labelled']) - len(left); idoor = sum(c['kind'] == 'door' and not c['exterior'] and not c['label'] for c in C)
+    log(f"§CE_W-S73a labelled openings right={right} of {len(key['labelled'])} missed={left} wrong_kind={wrong}")
+    ed = sum(c['kind'] == 'door' and c['exterior'] for c in C); xw = sum(c['kind'] == 'window' and not c['label'] for c in C)
+    log(f"§CE_W-S73a doors: exterior {ed} (key {key['exterior_doors']}) interior {idoor} (key {key['interior_doors']}); unlabelled windows {xw} (key {key['unlabelled_windows']})")
+    ok = right >= 10 and key['interior_doors'] - 1 <= idoor <= key['interior_doors']
+    log(f"§CE_W-S73a -> {'PASS' if ok else 'FAIL'} (>= 10 labelled right, >= {key['interior_doors'] - 1} interior doors, no extra interior door)")
+
+if __name__ == '__main__': main()
