@@ -39,6 +39,7 @@ Siblings (the August 2026 XR lane): `prompts/CPE_WALK_WEBXR_VR.md` (WebXR stub, 
 3. **A real-device test** — the August lesson: pose / controller questions cannot be settled without hardware; the same holds for HUD placement, latency and readability.
 
 ## ⛔ Open for the owner
+**ANSWERED 2026-12-09 (owner, verbatim): *"Accept your recommendations. First glasses choice is good."*** -> (1) the pilot device = **Brilliant Labs Halo** (Web Bluetooth from the browser). (2) follows from (1): Android-first (Chromium Web Bluetooth); an iPhone wearer needs the vendor-app route, later. Market check refreshed 2026-12-09 (Halo US$299 shipping; Meta Ray-Ban Display web apps still developer preview; Even Hub web apps via the Even app) — written into the live NL guide, section "AR glasses".
 1. Which device to pilot? Coordinator's suggestion: **Brilliant Labs Halo** (open source, official Web Bluetooth from the browser = no app install, fits the PWA) — or **Meta Ray-Ban Display** if the Meta ecosystem matters more than openness (its Web Apps path suits us, but it is preview-only and distribution-limited).
 2. Android-first acceptable (Web Bluetooth)? iPhone needs the vendor-app route.
 
