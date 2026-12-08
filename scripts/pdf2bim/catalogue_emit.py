@@ -1,6 +1,6 @@
 # ⚠ DO NOT REMOVE — PDF2BIM_VECTOR_PROBE.md §73 (R5a slice b): one single-storey catalogue plan -> STD sheets (plan, 4 elevations, roof). Read the log after every run (§CE lines).
 # Implementing §73 — Witness: W-S73a (openings vs the answer key), W-S73b (arc test falsifier), W-S73c (entities read back)
-# Implementing §78 — Witness: W-S78a/b/c/d (an opening takes the faces of the traced wall it sits in; §CE_BAND_HOST, §CE_FACE_STEPS)
+# Implementing §79 (b) — Witness: the §79 bars (§CE_JAMB_TRIM). Implementing §78 — Witness: W-S78a/b/c/d (an opening takes the faces of the traced wall it sits in; §CE_BAND_HOST, §CE_FACE_STEPS)
 # Usage: python3 -P catalogue_emit.py <harvest dir> <plan file> <out dir> --style=<plan_styles entry> [--key=<answer key json>]
 #   Output holds the maker's geometry: private, never committed. BIM_OOTB = the checkout whose element_defaults.json is read.
 import sys, os, json, math, subprocess, collections, re, sqlite3
@@ -157,11 +157,15 @@ def fuse(walls_mm, min_t=100.0):
 
 def host_pieces(walls_mm, C, ink_at, reach=150.0):
     """§73.2: each end of each opening gets a wall piece of exactly the opening's band"""
-    added = failed = 0
+    added = failed = 0; trims = [0]
     for i, c in enumerate(C):
         if c['kind'] == 'passage': continue
         k0, k1, q0, q1 = ('x0', 'x1', 'y0', 'y1') if c['ax'] == 'H' else ('y0', 'y1', 'x0', 'x1'); t = c['b1'] - c['b0']
         for end, edge in ((k1, c['ea']), (k0, c['eb'])):
+            for w in walls_mm:   # §79 (b): every piece of the opening's wall line ending within reach of this jamb, from outside the opening, ends exactly at it
+                if w['axis'] == c['ax'] and abs(w[q0] - c['b0']) <= t / 2 and abs(w[q1] - c['b1']) <= t / 2 and abs(w[end] - edge) <= reach and 0.05 < abs(w[end] - edge) \
+                        and (w[k0] < edge if end == k1 else w[k1] > edge):
+                    w[end] = edge; trims[0] += 1
             exact = [w for w in walls_mm if abs(w[end] - edge) <= reach and abs(w[q0] - c['b0']) < 1 and abs(w[q1] - c['b1']) < 1]
             long_ = t + 50   # the importer counts a door's host only when it is longer than it is thick (doorStrip)
             if exact:
@@ -177,6 +181,7 @@ def host_pieces(walls_mm, C, ink_at, reach=150.0):
                 walls_mm.append({'axis': c['ax'], k0: lo, k1: hi, q0: c['b0'], q1: c['b1']}); added += 1
             else: failed += 1; log(f"§CE_HOST #{i} no wall at the {'start' if end == k1 else 'end'} of the opening (ink {share:.0%})")
     log(f"§CE_HOST jamb pieces added={added} ends without a wall={failed}")
+    log(f"§CE_JAMB_TRIM n={trims[0]} (line pieces cut or extended to a jamb, §79 b)")
 
 def footprint_ring(walls_mm, mask, to_px):
     """§74.2: cells of the wall-face grid that the footprint mask fills -> the outline loop(s) as mm points, collinear points dropped"""
