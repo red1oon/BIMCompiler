@@ -3622,13 +3622,49 @@
 </thead>
 <tbody>
 <tr>
+<td><code>building.construction</code></td>
+<td>Building</td>
+<td>text</td>
+<td><em>(empty)</em></td>
+<td>guess</td>
+<td>the way of building (e.g. prefab timber); empty = the building type's (@DEFAULT=building.construction,prefab_timber)</td>
+<td>prefab_timber</td>
+</tr>
+<tr>
+<td><code>building.country</code></td>
+<td>Building</td>
+<td>text</td>
+<td><em>(empty)</em></td>
+<td>guess</td>
+<td>the country whose codes and practice the building follows; empty = the building type's (a person states it: @DEFAULT=building.country,Germany)</td>
+<td>Germany</td>
+</tr>
+<tr>
+<td><code>building.style</code></td>
+<td>Building</td>
+<td>text</td>
+<td><em>(empty)</em></td>
+<td>guess</td>
+<td>a builder or catalogue whose habits fill what its drawings leave out; empty = none (@DEFAULT=building.style,<maker>)</td>
+<td></td>
+</tr>
+<tr>
 <td><code>building.type</code></td>
 <td>Building</td>
 <td>text</td>
 <td><strong>General</strong></td>
 <td>guess</td>
 <td>the kind of building; it selects the type-specific defaults and organises the reference component library. A person states it (@DEFAULT=building.type,Farming Shed)</td>
-<td>General, Farming Shed</td>
+<td>General, German Einfamilienhaus, Farming Shed</td>
+</tr>
+<tr>
+<td><code>building.use</code></td>
+<td>Building</td>
+<td>text</td>
+<td><em>(empty)</em></td>
+<td>guess</td>
+<td>what the building is used for (= IFC Pset_BuildingCommon.OccupancyType); empty = the building type's (@DEFAULT=building.use,dwelling)</td>
+<td>dwelling, agricultural_shed</td>
 </tr>
 <tr>
 <td><code>beam.depth</code></td>
@@ -4261,6 +4297,33 @@
 <td>slab_above, none</td>
 </tr>
 <tr>
+<td><code>synth.gable.window.below_ridge</code></td>
+<td>IfcWindow</td>
+<td>m</td>
+<td><strong>0.5</strong></td>
+<td>guess</td>
+<td>common sense: the window's top edge hangs this far below the ridge, centred on the gable axis ('a small window in the middle' of the gable, the owner). Read by the gable walls of a roof sheet that states @GABLEWINDOW (section L50)</td>
+<td>0.45, 0.5, 0.8</td>
+</tr>
+<tr>
+<td><code>synth.gable.window.height</code></td>
+<td>IfcWindow</td>
+<td>m</td>
+<td><strong>0.6</strong></td>
+<td>guess</td>
+<td>common sense: a small attic window in a gable wall that no elevation stated. Read by the gable walls of a roof sheet that states @GABLEWINDOW (section L50)</td>
+<td>0.56, 0.6, 0.9</td>
+</tr>
+<tr>
+<td><code>synth.gable.window.width</code></td>
+<td>IfcWindow</td>
+<td>m</td>
+<td><strong>0.6</strong></td>
+<td>guess</td>
+<td>common sense: a small attic window in a gable wall that no elevation stated. Read by the gable walls of a roof sheet that states @GABLEWINDOW (section L50)</td>
+<td>0.47, 0.6, 0.9</td>
+</tr>
+<tr>
 <td><code>type.size_tie</code></td>
 <td>IfcWindow</td>
 <td>text</td>
@@ -4514,9 +4577,9 @@
 </tr>
 </tbody>
 </table>
-<p>Rule of resolution, strongest first: the drawing set's <code>@DEFAULT</code> marking → a choice made in the editor → the building type's cited override → the registry value above. A typo in a key is an error, never a silent default; a value that is not a non-negative number is refused and the default is used.</p>
+<p>Rule of resolution, strongest first: the drawing set's <code>@DEFAULT</code> marking → a choice made in the editor → the building type's cited value → the registry value above. The building type is a preset of four facets (<code>building.country</code>, <code>building.use</code>, <code>building.construction</code>, <code>building.style</code>); a cited value is filed under the facets it varies with, and when several apply the most specific wins (style, then construction, then use with country, then use, then country). A typo in a key is an error, never a silent default; a value that is not a non-negative number is refused and the default is used.</p>
 <h2 id="c-building-type-farming-shed">C. Building type: Farming Shed<a class="headerlink" href="#c-building-type-farming-shed" title="Permanent link">&para;</a></h2>
-<p>Stating <code>building.type = Farming Shed</code> switches on cited values (sources: the TNAU poultry-house construction guide, and a Bangladesh agricultural-university broiler-shed lecture; both medium confidence):</p>
+<p>Stating <code>building.type = Farming Shed</code> (use: <code>agricultural_shed</code>) switches on cited values (sources: the TNAU poultry-house construction guide, and a Bangladesh agricultural-university broiler-shed lecture; both medium confidence):</p>
 <table>
 <thead>
 <tr>
