@@ -319,10 +319,12 @@ def main():
     page = next(p for p in PI if p['slug'] == house['slug'])
     if len(house['plans']) != 1: sys.exit(log(f"§CE verdict=REFUSED {house['slug']} has {len(house['plans'])} plans: single storey only (R4 not built)"))
     if page.get('forms') != ['Satteldach'] or not page.get('pitch'): sys.exit(log(f"§CE verdict=REFUSED roof form {page.get('forms')} pitch {page.get('pitch')}: the importer builds gable roofs only"))
-    REG = json.load(open(os.path.join(os.environ.get('BIM_OOTB', '/home/red1/bim-ootb'), 'modeller', 'element_defaults.json')))
-    TYPE = 'German Einfamilienhaus'; OVR = REG['building_types'][TYPE]['overrides']
-    def reg(k):
-        v = OVR.get(k, REG['defaults'].get(k)); return v['value'] if isinstance(v, dict) else v
+    # DXF2BIM §D118: the type's values moved into layers; take them from the ONE resolver (dxf2defaults.js), not a second reading of element_defaults.json.
+    # Still a laundered guess (W-NO-LAUNDER RED, §D117 R3): PDF2BIM §82.1 deletes this read.
+    TYPE = 'German Einfamilienhaus'; KEYS = ['door.height', 'synth.roof.overhang', 'synth.slab.thickness', 'wall.height', 'window.height', 'window.sill']
+    _js = "const D=require(process.argv[1]).create(null,[],{'building.type':process.argv[2]});console.log(JSON.stringify(Object.fromEntries(process.argv.slice(3).map(k=>[k,D.get(k)]))))"
+    _rv = json.loads(subprocess.run(['node', '-e', _js, os.path.join(os.environ.get('BIM_OOTB', '/home/red1/bim-ootb'), 'modeller', 'dxf2defaults.js'), TYPE] + KEYS, capture_output=True, text=True, check=True).stdout)
+    def reg(k): return _rv[k]
     H = round(reg('wall.height') * 1000); OVH = round(reg('synth.roof.overhang') * 1000); PITCH = float(page['pitch'])
 
     z = dict(np.load(npz)); sx, sy = (float(v) for v in z['K']); K = (sx + sy) / 2

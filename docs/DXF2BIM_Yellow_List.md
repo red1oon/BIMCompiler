@@ -25,7 +25,11 @@ A 2D drawing carries only some of what a model needs. Everything it does not sta
 
 | Setting | Element | Unit | Default | Kind | Basis | Offered choices |
 |---|---|---|---|---|---|---|
-| `building.type` | Building | text | **General** | guess | the kind of building; it selects the type-specific defaults and organises the reference component library. A person states it (@DEFAULT=building.type,Farming Shed) | General, Farming Shed |
+| `building.construction` | Building | text | *(empty)* | guess | the way of building (e.g. prefab timber); empty = the building type's (@DEFAULT=building.construction,prefab_timber) | prefab_timber |
+| `building.country` | Building | text | *(empty)* | guess | the country whose codes and practice the building follows; empty = the building type's (a person states it: @DEFAULT=building.country,Germany) | Germany |
+| `building.style` | Building | text | *(empty)* | guess | a builder or catalogue whose habits fill what its drawings leave out; empty = none (@DEFAULT=building.style,<maker>) |  |
+| `building.type` | Building | text | **General** | guess | the kind of building; it selects the type-specific defaults and organises the reference component library. A person states it (@DEFAULT=building.type,Farming Shed) | General, German Einfamilienhaus, Farming Shed |
+| `building.use` | Building | text | *(empty)* | guess | what the building is used for (= IFC Pset_BuildingCommon.OccupancyType); empty = the building type's (@DEFAULT=building.use,dwelling) | dwelling, agricultural_shed |
 | `beam.depth` | IfcBeam | m | **0.45** | guess | section depth when no label or band gives it | 0.3, 0.45, 0.6 |
 | `beam.edge_tol` | IfcBeam | m | **0.006** | guess | two parallel lines count as a beam's edges when their spacing is within this of the label's width, and pieces on one line within this are one run (§D109) | 0.006, 0.003 |
 | `beam.label_reach` | IfcBeam | m | **2.5** | guess | how far from a beam's size label its two edge lines may run (§D109: one label was measured 2.3 m from its member). 0 = beams are not read from labels | 2.5, 0 |
@@ -96,6 +100,9 @@ A 2D drawing carries only some of what a model needs. Everything it does not sta
 | `wall.thickness` | IfcWall | m | **0.15** | guess | a guess: no sheet states the wall thickness. 150 mm is the wall line every rate pack's class table names (the same 150 mm in all 16 country packs), a priced item, not a design value for this building (§D99) | 0.1, 0.115, 0.15, 0.2, 0.225 |
 | `wall.top_from_elevation` | IfcWall | text | **read** | guess | a wall on the grid line an elevation stands on takes its top and base from that elevation's wall lines over its own span; other walls of that wing no higher than the wing's top (§D110). 'next_plan_level' = every wall stops at the next plan level | read, next_plan_level |
 | `wall.top_when_unseen` | IfcWall | text | **slab_above** | guess | a wall no elevation shows runs from its floor to the slab underside above (the section states it); HHS Level 2 / 3 = the model, Level 1 0.3 m above the model's (its walls stop at a ceiling the drawings do not show); 'none' leaves such walls as asks | slab_above, none |
+| `synth.gable.window.below_ridge` | IfcWindow | m | **0.5** | guess | common sense: the window's top edge hangs this far below the ridge, centred on the gable axis ('a small window in the middle' of the gable, the owner). Read by the gable walls of a roof sheet that states @GABLEWINDOW (section L50) | 0.45, 0.5, 0.8 |
+| `synth.gable.window.height` | IfcWindow | m | **0.6** | guess | common sense: a small attic window in a gable wall that no elevation stated. Read by the gable walls of a roof sheet that states @GABLEWINDOW (section L50) | 0.56, 0.6, 0.9 |
+| `synth.gable.window.width` | IfcWindow | m | **0.6** | guess | common sense: a small attic window in a gable wall that no elevation stated. Read by the gable walls of a roof sheet that states @GABLEWINDOW (section L50) | 0.47, 0.6, 0.9 |
 | `type.size_tie` | IfcWindow | text | **library_first** | guess | a size the library answers with several types (Duplex 819 x 759: SMALL_FIXED, CASEMENT) binds the library's first row (8 of the Duplex IFC's 12 are that type); an explicit binding or label always wins; 'none' leaves such fills as asks | library_first, none |
 | `window.height` | IfcWindow | m | **1.2** | guess | typical window height | 1, 1.2, 1.5 |
 | `window.sill` | IfcWindow | m | **0.9** | guess | typical sill height above the floor | 0.9, 1, 1.1 |
@@ -125,11 +132,11 @@ A 2D drawing carries only some of what a model needs. Everything it does not sta
 | `suggest.sheet_refs` | suggest | text | **report** | guess | sheet numbers the set refers to but does not hold are listed as an advisory; it never blocks (§D107). 'off' = no list | report, off |
 | `suggest.title_text` | suggest | text | **text_and_mtext** | guess | a sheet's role is read from TEXT and MTEXT titles; a note (a comma, or SEE / REFER) is not a title, and two spellings of one title are one (§D107). 'text_only' = the earlier rule | text_and_mtext, text_only |
 
-Rule of resolution, strongest first: the drawing set's `@DEFAULT` marking → a choice made in the editor → the building type's cited override → the registry value above. A typo in a key is an error, never a silent default; a value that is not a non-negative number is refused and the default is used.
+Rule of resolution, strongest first: the drawing set's `@DEFAULT` marking → a choice made in the editor → the building type's cited value → the registry value above. The building type is a preset of four facets (`building.country`, `building.use`, `building.construction`, `building.style`); a cited value is filed under the facets it varies with, and when several apply the most specific wins (style, then construction, then use with country, then use, then country). A typo in a key is an error, never a silent default; a value that is not a non-negative number is refused and the default is used.
 
 ## C. Building type: Farming Shed
 
-Stating `building.type = Farming Shed` switches on cited values (sources: the TNAU poultry-house construction guide, and a Bangladesh agricultural-university broiler-shed lecture; both medium confidence):
+Stating `building.type = Farming Shed` (use: `agricultural_shed`) switches on cited values (sources: the TNAU poultry-house construction guide, and a Bangladesh agricultural-university broiler-shed lecture; both medium confidence):
 
 | Setting | Value | Basis |
 |---|---|---|
