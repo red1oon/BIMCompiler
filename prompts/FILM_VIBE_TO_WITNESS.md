@@ -4,12 +4,49 @@ traces to a source row or a `§` log line (PRIME RULE). CPU only, harvest what e
 what we got"). Read the build log after every run — exit code is not evidence. Honour this block until the lane is DONE.
 
 ## ▶ RESUME HERE ('resume film')
-1. Read this file, then the predecessor's spec `prompts/FILM_BUBBLE_PATTERN.md` (style, tempo, sources, builder, lessons) — do not re-derive them.
-2. ✅ 2026-12-09: red1 answered (5–7 min, same LinkedIn audience as film 1, Kokoro dialogue) and gave 7 pointers + "frictionless" + "opportunity
-   cost" + "Cluetrain". **BUILT: v2 film 2026-12-09 (see BUILD v1 at the end); next = red1 watches it.** §SPINE v3 (= v2 + the COMMERCIAL vs COMMUNITY opener, red1 2026-12-09) is the current script; v2 (FOLKLORE, red1: "make the entire film about such folklore … closing 'Now you know why BIM-OOTB is MIT Licensed'") SUPERSEDES v1.
-   **Next: red1 captures the clips in §CLIPS; red1 reads §SPINE v2 + the 3 ⛔ items; then `scripts/film_vibe_witness/cues_v1.json` (slide train).**
-3. Build with the same CPU tooling: `scripts/film_bubble_pattern/` (`voice.py` → `train.py <cues.json> <out>`; pictures via `make_panels.py`).
-   New builder folder `scripts/film_vibe_witness/` (copy, don't edit film 1's).
+**STATUS 2026-12-10: DONE.** "The Folklore of Free" v2 (`~/Videos/Folklore_of_Free_EN_v2_2026-12-09.mp4`, 6:33) — red1: *"Amazing. i enjoyed it."*
+Builder `scripts/film_vibe_witness/` (PR #1744). Notes on v2 → v3 via the rebuild line at the end of this file.
+**Starting a NEW documentary of this kind?** Read §PLAYBOOK below first, then copy `scripts/film_vibe_witness/` to a new folder. Film 1's spec
+(`prompts/FILM_BUBBLE_PATTERN.md`) holds the house style; this file holds the documentary method.
+
+## §PLAYBOOK — how a red1 story documentary gets made (lessons of films 1 and 2, 2026-12-09/10)
+**The story.**
+1. Ask red1 once: length + viewer + voice. Then let him give pointers in a stream — he dictates mid-build ("frictionless", "opportunity cost",
+   "Cluetrain", "the army", "reborn"). Fold each one in as a beat in his own words; never ask him to restate.
+2. **Folklore beats a pitch.** A lineage of real people, year by year, with red1 walking in as one of them (2006), beats any argument about our app.
+   The app arrives only at the end, as the consequence ("Now you know why BIM-OOTB is MIT licensed"). red1: "Such literature and narrative is not
+   much pushed, so it be good we make such stories."
+3. **Open contrarian, with the other side's own words**, then let the people who were there answer on camera (Gates 1976 quote card → the Homebrew
+   copiers 2013: "we made Microsoft's fortune for them"). Tell the antagonist with respect; the clip carries the humour.
+4. **Two schools, tagged on every card** (COMMERCIAL / COMMUNITY) gives a long timeline a spine; a "crossing over" card (Microsoft ♥ Linux) pays it off.
+5. **red1's own archive is the richest source**: his ADempiere wiki pages + essays via the Internet Archive (`archive.org/wayback/available?url=…`,
+   then the `…/web/<ts>id_/<url>` raw copy), and `~/Projects/red1org/` (2011 forum posts). His 2006 essay already said what he dictated in 2026 —
+   quoting his younger self is the strongest proof of conviction. His own dates win only when his own page agrees (the wiki said "mid 80s"; he confirmed).
+6. **Close on a mantra, then one line.** Motto card (full three lines when the film is about how it pays), then the single closing sentence.
+
+**Sources and clips (PRIME RULE: every voiced line = a row in the spec, S / S2 / R).**
+7. Text quotes: fetch the primary page (gnu.org, sqlite.org source header, cluetrain.com, catb.org, Stanford Report, Homebrew newsletter via digibarn)
+   and copy verbatim; Wikipedia only as S2 with "as reported" on the card; red1's words as R, labelled "red1's own account/count" on screen.
+8. **Clips: find the timestamp from captions, never from memory.** `yt-dlp --skip-download --write-auto-subs --sub-langs en --sub-format vtt`
+   (works without a JS runtime), `ytsearch6:<query>` with `--flat-playlist --print "%(id)s | %(title)s | %(channel)s"` to find candidates; TED's own
+   transcript JSON has ms cue times (ted.com times ≠ YouTube times by ~8 s). Prefer the rights-holder's own channel (TED, Stanford). Give red1 a table:
+   link · cut in → out · the exact words. He records with SimpleScreenRecorder into `~/Videos/`.
+9. **Cutting red1's recordings**: faster-whisper word timestamps + 50 ms RMS at each edge for the cut points; crop burned YouTube captions
+   (`crop=1600:900:160:0`); re-transcribe every cut (`§CUT_ASR`); if small.en and the source captions disagree on a word, run medium.en as the tiebreak
+   ("portrait" → "fortune"). Clips live in `~/Videos/film_assets/<film>_clips/`, never in git.
+10. Pictures: draw text-heavy cards with PIL (`make_panels.py`, verbatim text, `§PANEL_OVERFLOW` check) — headless-Chrome screenshots of Wayback pages
+    come out blank. Archived images may arrive gzip-compressed (`file` it). Feature-film clips: only if red1 insists; he dropped Dirty Harry himself.
+
+**Voice and build (CPU only).**
+11. Kokoro dialogue (F asks / M answers as red1, first person) via `voice.py`; voice-only respellings in each card's `pron` (years, BIM-OOTB, GPL, MIT,
+    ADempiere, SQLite, ERP, Cluetrain). Speech-check every card's wav (`§VOICE_ASR`) — Kokoro cannot say "theses" ("the C's"/"VCs"): REWORD the line,
+    don't respell. Say on screen that the voices are synthetic.
+12. `train.py` exits 0 even when a card fails — read the log (`§TRAIN FAIL`); an empty text line (`['', …]`) kills ImageMagick. Run it with
+    `PYTHONUNBUFFERED=1` so the log is live.
+13. Film-level witnesses before showing red1: decode errors 0, blackdetect, silencedetect (> 2 s silence only on the credits card — a silent title card
+    gets a voice line), a contact sheet of one frame per card (I check layout; red1's eyes are never the test), whole-film ASR with key-phrase FOUND lines.
+14. Git: a follow-up commit goes on a FRESH branch off `origin/master` once the PR auto-merged (#1739 merged under a push; moved to #1742). Never
+    `git stash` in a worktree (the stash is shared with every other session's).
 
 ## The ask (red1, 2026-12-09, verbatim)
 *"I'm thinking of another follow-up film to be done in the new session. About how this project works using vibe. From its prompting to WITNESS.
