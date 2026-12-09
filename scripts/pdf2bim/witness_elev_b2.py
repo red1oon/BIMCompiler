@@ -2,7 +2,8 @@
 # THE ISSUE THIS PROVES OR DISPROVES: the DE-1 writer drew a window whose height nobody measured on the elevation at the registry's window.height (a guess shown
 # as a measured fact), and stated the registry's wall.height as an elevation datum. After (b2)/(b3): such a window has NO elevation box, its plan states the READ
 # sill with NO height (window.height arrives yellow in the Modeller), and every @Z on the elevations is a READ level.
-# Usage: python3 -P witness_elev_b2.py <34_emit.log> <std dir> [<baseline 34_emit.log> <baseline std dir>]   (the baseline = the (b1 apply) output: it must FAIL)
+# §82.2 (a) (owner 2026-12-09 "Garage has a backdoor - put as default"): B5/B6 the garage opening drawn to its floor is a yellow door (A-DOOR-DFLT), not a glazing.
+# Usage: python3 -P witness_elev_b2.py <34_emit.log> <std dir> [<(b1 apply) log> <std>] [<(b2) log> <std>]   (each baseline must FAIL its claims)
 import os, re, sys
 def blocks(t):
     L = t.split('\n'); out = []; cur = []
@@ -26,7 +27,7 @@ def judge(logp, std, quiet=False):
     OGL, RB = (int(m.group(1)), int(m.group(2))) if m else (None, None)
     # B1: no window keeps a registry height on the sheets: every line that ends on the registry's height is SCHEDULE-SILL-ONLY, or the window is listed REGISTRY_LEFT
     reg = [l for l in wl if re.search(r'(stays|height) [^|]*\(DEFAULT registry window\.height\)\s*$', l)]
-    left = [l for l in L if l.startswith('§RASTER_EMIT_REGISTRY_LEFT ')]
+    left = [l for l in L if l.startswith(('§RASTER_EMIT_REGISTRY_LEFT ', '§RASTER_EMIT_UNREAD n='))]
     lefts = re.findall(r"'([^']+)'", left[0]) if left else []
     key = lambda l: re.search(r'((?:EG|OG|GARAGE) [NSEW]\d+ along [\d.-]+\.\.[\d.-]+)', l).group(1)
     done = {key(l) for l in so} | set(lefts)
@@ -56,15 +57,36 @@ def judge(logp, std, quiet=False):
     zs = sorted({float(v.split('=')[1].split(' ')[0]) for s_ in sheets if s_.startswith('elev_') for e in ents(os.path.join(std, s_), 'TEXT') for v in val(e, '1') if v.startswith('@Z=')})
     readz = {0.0} | ({OGL / 1000, RB / 1000} if OGL else set())
     ok('B4 every elevation @Z is 0 or a READ level (no registry wall.height datum)', zs and set(zs) <= readz, f'@Z={zs} READ={sorted(readz)}')
+    # B5 / B6 §82.2 (a): every garage opening the elevation draws to its floor (KIND -> DOOR) is an ARC on A-DOOR-DFLT with its tag + entry + the @LAYER marking; no glazing for it
+    kd = [l for l in L if l.startswith('§RASTER_EMIT_KIND ') and '-> DOOR' in l]; fr = [l for l in L if 'DOWN TO ITS FLOOR' in l or ('-> DOOR' in l and l.startswith('§RASTER_EMIT_KIND '))]
+    pe = os.path.join(std, 'plan_eg.dxf'); arcs = [e for e in ents(pe, 'ARC') if val(e, '8')[:1] == ['A-DOOR-DFLT']] if os.path.exists(pe) else []
+    tx = [val(e, '1')[0].split(' @BY=')[0] for e in ents(pe, 'TEXT')] if os.path.exists(pe) else []
+    dl = [l for l in L if l.startswith('§RASTER_EMIT_DOOR_DFLT ')]; fams = [re.search(r'family=(\S+)', l).group(1) for l in dl]
+    okk = fr and len(kd) == len(fr) and len(arcs) == len(kd) == len(dl) and '@LAYER=A-DOOR-DFLT,opening' in tx and all(f'@TAG=door,{f}' in tx and any(t.startswith(f'@SCHEDULE={f},door,') for t in tx) for f in fams)
+    ok('B5 each garage opening drawn to its floor is a yellow door: an ARC on A-DOOR-DFLT + @TAG + @SCHEDULE + @LAYER=A-DOOR-DFLT,opening on the EG plan', okk,
+       f'to-floor={len(fr)} kind=door {len(kd)} arcs={len(arcs)} families={fams} layer-mark={"@LAYER=A-DOOR-DFLT,opening" in tx}')
+    gl = []
+    for l in dl:
+        a, b = (float(x) for x in re.search(r'x_mm=([-\d.]+)\.\.([-\d.]+)', l).groups())
+        for p_ in (pe, os.path.join(std, 'elev_S.dxf')):
+            for e in ents(p_, 'LWPOLYLINE') if os.path.exists(p_) else []:
+                if val(e, '8')[:1] != ['A-GLAZ']: continue
+                xs = [float(v) for v in val(e, '10')]
+                if abs(min(xs) - min(a, b)) <= 2 and abs(max(xs) - max(a, b)) <= 2: gl.append(os.path.basename(p_))
+    ok('B6 no glazing is drawn for a door (EG plan, S elevation)', dl and not gl, f'doors={len(dl)} glazing found={gl}')
     return R, so, lefts
 if len(sys.argv) < 3: sys.exit(print('usage: witness_elev_b2.py <34_emit.log> <std dir> [<baseline log> <baseline std>]') or 2)
 R, so, lefts = judge(sys.argv[1], sys.argv[2])
 for l in so: print('§S82b2 ' + l[len('§RASTER_EMIT_SCHED_SILL_ONLY '):].split(' | ')[0])
-print(f'§S82b2 REGISTRY_LEFT {lefts} (until §82.2)')
+print(f'§S82b2 UNREAD / REGISTRY_LEFT {lefts}')
 if len(sys.argv) >= 5:   # falsifier: the (b1 apply) output must FAIL B1..B4
     F, _, _ = judge(sys.argv[3], sys.argv[4])
     fb = [i for i, c, m in F if not c]
-    R.append(('F1 falsifier: the (b1 apply) output fails the issue claims (B1 or B3 or B4)', any(x.startswith(('B1', 'B3', 'B4')) for x in fb), f'baseline fails={fb}'))
+    R.append(('F1 falsifier: the (b1 apply) output fails the issue claims (B1 or B3 or B4)', any(x.startswith(('B1', 'B3', 'B4')) for x in fb), f'baseline fails={[x[:3] for x in fb]}'))
+if len(sys.argv) >= 7:   # falsifier: the (b2) output (garage opening still a glazing) must FAIL B5 / B6
+    F, _, _ = judge(sys.argv[5], sys.argv[6])
+    fb = [i for i, c, m in F if not c]
+    R.append(('F2 falsifier: the (b2) output fails B5 (the garage opening was a window)', any(x.startswith('B5') for x in fb), f'baseline fails={[x[:3] for x in fb]}'))
 fails = 0
 for i, c, m in R: print(('§PASS ' if c else '§FAIL ') + i + ('  ' + m if m else '')); fails += 0 if c else 1
 print(f'§RESULT judged={len(R)} fails={fails} {"FAIL" if fails else "PASS"}')

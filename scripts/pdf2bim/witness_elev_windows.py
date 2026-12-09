@@ -19,7 +19,7 @@ ok('W1 scale: the elevations agree on one scale (spread <= 2 %)', m and float(m.
 plan = []
 for l in T:
     s = re.match(r'§RASTER_EMIT_SILL (\w+) .*windows: (.*)', l)
-    if s: plan += [(s.group(1), w) for w in re.findall(r'([NSEW]\d+):\d+\(', s.group(2))]
+    if s: plan += [(s.group(1), w) for w in re.findall(r'([NSEW]\d+):(?:\d+|none)\(', s.group(2))]
 for l in T:   # after the sill list: a house window behind the garage becomes a T30 door (§54.1); a door's side light is a window too (§48)
     t = re.match(r'§RASTER_EMIT_T30 (\w+) face=(\w) .*opening (\d+)\)', l)
     if t and (t.group(1), t.group(2) + t.group(3)) in plan: plan.remove((t.group(1), t.group(2) + t.group(3)))
@@ -31,9 +31,9 @@ ok('W2 every plan window has one verdict line (house)', sorted(house) == sorted(
 # 3 the falsifiers can fire: matched boxes carry a width check; at least one check is printed with its delta
 wc = [float(x) for x in re.findall(r'\(d=([+-][\d.]+) px\)', '\n'.join(EW))]
 ok('W3 width check ran on the matched boxes (|d| printed, limit 1.5 px)', len(wc) >= 6, f'{len(wc)} checks, {sum(1 for d in wc if abs(d) > 1.5)} over the limit (listed as FINDING, not used)')
-# 4 upper storey: windows on the registry default are measured; the ones not measured are listed with a reason
+# 4 upper storey: windows on the registry default (§82.2 a: with no height read) are measured; the ones not measured are listed with a reason
 og = [l for l in WH if l.split()[1] == 'OG']
-isread = lambda l: '-> READ-GEOM' in l or re.search(r'APPLIED height \d+ \(DEFAULT registry\) -> \d+ READ-GEOM', l)   # (b1) log-only form, (b1 apply) form
+isread = lambda l: '-> READ-GEOM' in l or re.search(r'APPLIED height (\d+ \(DEFAULT registry\)|not read) -> \d+ READ-GEOM', l)   # (b1) log-only form, (b1 apply) form, §82.2 (a) form (no registry)
 read = [l for l in og if isread(l)]; listed = [l for l in og if not isread(l) and ('FINDING' in l or 'NOT-VISIBLE' in l)]
 ok('W4 upper storey: every registry-height window READ-GEOM or listed with its reason', len(read) + len(listed) == len(og) and len(read) >= 1, f'{len(read)} READ-GEOM, {len(listed)} listed, of {len(og)}')
 # 5 the group class of the upper storey's windows is accepted (median within 1 px of the series value)
