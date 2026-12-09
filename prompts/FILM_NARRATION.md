@@ -764,7 +764,7 @@ only), the §GC generalization table (bim-compiler node script), the 7-layer rea
 ## 10. §DOCUMENTARY — Film 2: "who is building this, and why" (SPEC ONLY, 2026-10-04 — after §8 and §9 ship)
 **Ask (red1, 2026-10-04, verbatim — the narration source; keep his words, fix only spelling):**
 > Chapter 1. Who is building this and why. The narrative beasically begins with I am Redhuan D. Oon.. has been a fierce
-> advocate of Information is Free, Yuo have to know, Contributors are Pricess, You have to be. I debut as the founding
+> advocate of Information is Free, Yuo have to know, Contributors are Priceless, You have to be. I debut as the founding
 > leader of ADempiere ERP back in 2006, but ERP and Java is so boring and i love art. And AI been evolving so fast it
 > literally helped me do everything i specify right up to this movie.
 > Chapter 2. When and How i started. It was just middle of last year, when a BIM engineer friend suggested to me the
@@ -823,7 +823,7 @@ those repos → shown as red1's account unless older evidence (GitHub, Bonsai sa
 **Open — only red1 can answer (ask when this film starts, not now):**
 1. Voice: his own recorded voice (authentic; we time the footage to it), or an AI voice reading his words, labelled
    "Voice: AI · Words: Redhuan D. Oon"? A synthetic voice speaking as a real person must be labelled either way.
-2. Spelling of the motto — "Contributors are **Princes**, you have to be"? (written "Pricess").
+2. Spelling of the motto — SETTLED by red1 2026-12-09: "Contributors are **priceless**, you have to be." ("Pricess" was a typo; "Princes" was a wrong guess — never use it.)
 3. Personal material for Ch 1–2 (photos, ADempiere 2006 era, art) — what he can supply.
 4. Language: English narration with the 13 trailer languages as subtitles, or English only?
 
