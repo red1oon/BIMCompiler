@@ -659,3 +659,5 @@ on disk, and the split path wins whenever it is detected. Consequences that have
 **Pre-flight, every session, before choosing a Hospital-like building for testing or deployment:**
 `ls buildings/<Name>_{extracted,meta,geo}.db` and state WHICH artifact your claim covers. See
 [[project_db_snapshot_divergence_landmine]] and [[feedback_dont_suggest_incomplete_split_db_for_testing]].
+
+## Pointer (2026-12-09): the same needle mechanism also injects IFC INSTALL METADATA (tolerances, clearance zones, install dates) defaulted from an industry rules JSON — the spec lives in `prompts/RATES_SOURCE_OF_TRUTH.md` §7 (one home), not here.
