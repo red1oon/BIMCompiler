@@ -246,7 +246,7 @@ Already used in film 1 — do NOT reuse: Torvalds LF 2025 "horrible idea from a 
 ## §SPINE v3 — opener replaces v2 beats 0–1; beats 2–15 of v2 follow, each year card tagged **COMMERCIAL** or **COMMUNITY** (two chip colours)
 | # | Card | Picture / guest | Voice (draft) | Src |
 |---|---|---|---|---|
-| 0a | 1975 | push-in on the letter's first printing (clip `Mm_x5LRP-fQ`, silent) | F: Can you stop people copying your work? · M: In 1976, a twenty-year-old tried. He wrote to the hobbyists: less than ten percent of you bought my BASIC. My time is worth less than two dollars an hour. Most of you steal your software. | S letter |
+| 0a | 1976 | **QUOTE CARD first** (red1: "a card first showing that Bill Gates' quote then the clip"): big coloured quotation card, film 1 style, with citation "Bill Gates, An Open Letter to Hobbyists, Homebrew Computer Club Newsletter, 3 Feb 1976" over a dimmed push-in on the first printing (clip L) | F: Can you stop people copying your work? · M: In 1976, a twenty-year-old tried. He wrote to the hobbyists: less than ten percent of you bought my BASIC. My time is worth less than two dollars an hour. Most of you steal your software. | S letter |
 | 0b | — | **CLIP C1** Sokol 1:29–1:37 | (guest) "we copied it, we passed it around, and in doing so we made Microsoft's fortune for them." | S |
 | 0c | — | **CLIP C2** 2:38–2:47 | (guest) "…while I may be the first software pirate, he's definitely the best." | S |
 | 0d | — | **CLIP C3** 4:25–4:36, or text card of Felsenstein 2008 | (guest) "what's the most popular BASIC? … everyone said Microsoft. Everyone had it. No, they didn't pay for it mostly. But they had it." · M: It got copied anyway. And the copying made it the standard. | S · S2 |
