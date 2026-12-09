@@ -245,6 +245,18 @@ message to the owner, ready to paste into a posting. The link is the github.io p
 anchor id present in the fetched page, logged as `§FILM_GUIDE url= http= anchor=Y|N`. A feature the film shows that the guide does not describe yet
 is a gap to close in the guide before the film is posted (say so; never link a page that does not cover it). **Films already built are not redone.**
 
+## ▶ HOUSE STYLE — THE FAST DOCUMENTARY (owner, 2026-12-09: *"make the film a more fast paced documentary rather than a step by step demo since its inner elements are covered deeply in previous films. Include my opening/closing presenter clips. Note such approach and tempo in FILM_NARRATION."*)
+**When:** a film that ties together parts which already have their own step-by-step films. It shows the WHOLE loop once, at speed; it never re-teaches a part. First use: §REQUEST-TASKLIST-FILM (end of this file).
+**Tempo and shape (the coordinator's details; owner: details within a feature are mine):**
+1. **Short beats:** 3–6 s of picture each, ONE spoken sentence per beat. The voice says WHAT happens and WHY (the job, the record it serves), never the clicks or the words to say. The picture keeps moving: a cut, a zoom into the part that changes (house style 5), or a status flipping.
+2. **Cut by the work, not by the screen:** office (the job is made) -> field (the job is walked) -> office (the result lands and shows). Where the film has two scenarios, CROSS-CUT them on the same step of the loop, so the eye sees one mechanism twice, not two demos.
+3. **Depth is pointed to, not repeated:** when a beat touches a part with its own film, a one-line lower caption names that film ("In depth: Walk There"). Only films that exist in `~/Videos` are named (the build checks the file).
+4. **Length:** 90–150 s between the presenter clips. A part that needs longer than one beat to be understood belongs in its own step-by-step film, not here.
+5. **Typed-line beats** (house style 1–3, split screen, real key sounds) only where a command IS the point; elsewhere the full frame is the real application, captured on real data. Still never a drawing presented as the app.
+6. **Presenter = option A** (§PRESENTER-OVERLAY HANDOFF): the owner's own opening and closing clips in a SMALL frame (270x481 of 1920x1080, the "Walk There" v2 arrangement the owner called *"Film good arrangement"*, bim-ootb `prompts/FILM_NL_TALKBOX.md` PART 9), first frame held 0.5 s, their own audio, captions = the confirmed words. Never committed.
+7. **Everything else stays:** the last card (prior art · credentials · costs), the owner's email in the licence block, the trial invitation card while on trial, the guide link (house styles above). Every claim the voice makes is backed by a witness verdict on the last card.
+**Film checks (added to the film's own witness):** D1 every beat between the presenter clips is <= 6.0 s of picture (measured from the cut list, not planned) · D2 one sentence per beat (count the narration text) · D3 each "In depth:" caption names a file that exists · plus P1/P2 (presenter picture and audio == the clips) as PART 9.
+
 ## ▶ PLAYBOOK — "make a narrated / dialogue film" (read this first; written 2026-10-03 after 7 films shipped)
 **What red1 likes (settled, don't re-ask):** a LIVELY two-voice DIALOGUE (F asks/reacts, M explains), not a monologue
 readout. Every pause filled where the picture allows. Questions must sound like questions (measured, §NARR_TONE).
@@ -1971,3 +1983,11 @@ That phrase is red1's go for **option B only**: install the voice tool and make 
 5. Make `~/Videos/Presenter_VoiceTest_EN.wav`: "Welcome to the BIM OOTB project. Today I will show you how it works."
    and `~/Videos/Presenter_VoiceTest_MS.wav`: "Selamat datang ke projek BIM OOTB. Hari ini saya tunjukkan cara ia berfungsi."
 6. red1 judges by ear. Report only the two file paths and anything that failed. Never commit samples or output.
+
+## §REQUEST-TASKLIST-FILM — "One job list": site checks and warehouse moves as Requests (owner ask 2026-12-09; PLAN ONLY, nothing recorded)
+**Owner (verbatim):** *"look at landing a film that showcase this Request-TaskList for both BIM site checking and Warehouse movement - make the film a more fast paced documentary rather than a step by step demo since its inner elements are covered deeply in previous films. Include my opening/closing presenter clips."*
+**Style:** HOUSE STYLE — THE FAST DOCUMENTARY (above). **The rule it shows:** bim-ootb `prompts/NLP_GUIDED_CATEGORIES.md` "⚖ JOB = REQUEST RULE": every job is an iDempiere R_Request pointing at the business record it serves; the record keeps the business truth, the Request keeps the work truth.
+**What exists to film (read 2026-12-09):** site missions = one "Site Task" Request per element from the Project Order, prepared into a mission, walked on the phone, reported as Updates, verified in the office, folded into the model as site progress (MOBILE_PERF WO-15/24/25/26/28/35/36) · the warehouse pick walk by voice (bim-ootb `feat/pick-talk`, W-PICK-TALK 10/0 red 7/7, not merged yet).
+**Gap found before planning (measured):** the warehouse movement is NOT an ERP record today. The pick walk drafts its M_Movement and completes it inside its OWN op log (bim-ootb `viewer/wh_walk.js` draftPick :283-325, complete :974-1012), so there is no record for a "Pick Task" Request to point at, and the ERP's Inventory Move window never shows it. The film's warehouse half waits on the owner's answer to that (asked 2026-12-09).
+**Beat plan (draft, 90–150 s):** presenter opening · cover card · OFFICE: the job list, both kinds of Request, in the ERP's Request window · cross-cut FIELD: the site task walked on the phone | the pick list walked by voice ("check", "Are you at bin …?", "yes", "4 picked?") · cross-cut RESULT: the Update on the site Request + the element's progress colour in the model | the movement and its Request Updates · OFFICE: open jobs counted on the dashboard ("Total Open Service Requests") · trial invitation card · last card · presenter closing. In-depth captions: "Walk There" (2026-12-08), "Talk Hands Busy" (2026-12-06), others only if the file exists.
+
