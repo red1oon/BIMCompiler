@@ -6,7 +6,7 @@ what we got"). Read the build log after every run — exit code is not evidence.
 ## ▶ RESUME HERE ('resume film')
 1. Read this file, then the predecessor's spec `prompts/FILM_BUBBLE_PATTERN.md` (style, tempo, sources, builder, lessons) — do not re-derive them.
 2. ✅ 2026-12-09: red1 answered (5–7 min, same LinkedIn audience as film 1, Kokoro dialogue) and gave 7 pointers + "frictionless" + "opportunity
-   cost" + "Cluetrain". §SPINE v3 (= v2 + the COMMERCIAL vs COMMUNITY opener, red1 2026-12-09) is the current script; v2 (FOLKLORE, red1: "make the entire film about such folklore … closing 'Now you know why BIM-OOTB is MIT Licensed'") SUPERSEDES v1.
+   cost" + "Cluetrain". **BUILT: v2 film 2026-12-09 (see BUILD v1 at the end); next = red1 watches it.** §SPINE v3 (= v2 + the COMMERCIAL vs COMMUNITY opener, red1 2026-12-09) is the current script; v2 (FOLKLORE, red1: "make the entire film about such folklore … closing 'Now you know why BIM-OOTB is MIT Licensed'") SUPERSEDES v1.
    **Next: red1 captures the clips in §CLIPS; red1 reads §SPINE v2 + the 3 ⛔ items; then `scripts/film_vibe_witness/cues_v1.json` (slide train).**
 3. Build with the same CPU tooling: `scripts/film_bubble_pattern/` (`voice.py` → `train.py <cues.json> <out>`; pictures via `make_panels.py`).
    New builder folder `scripts/film_vibe_witness/` (copy, don't edit film 1's).
@@ -280,8 +280,8 @@ small.en, `word_timestamps`) + 50 ms RMS at each edge; x264 crf 17, 24 fps, AAC 
 | `Torvalds_TED2016_ShowOff_cut_2026-12-09.mp4` | 21.25.35 @12.95–25.15 | 12.25 s | "The project grows and becomes something you want to show off to people, right? Really? This is more of a, wow, look at what I did, and trust me, it was not that great back then." |
 | `Jobs_Stanford2005_StayHungry_cut_2026-12-09.mp4` | 21.28.04 @5.85–8.38 | 2.58 s | "Stay hungry. Stay foolish." (red1: "just that short phrase"; pillarboxed 4:3 source kept as is) |
 C2/C3 (Sokol "first software pirate", "everyone had it") NOT captured → beat 0c/0d drop; C1 carries it, Felsenstein's 2008 line stays a text card.
-Still to come from red1: **Dirty Harry "Go ahead, make my day"** (red1: "Will catch a Dirty Harry make my day clip for u") → slot below. Feature-film
-clip: keep it to the one line, ~2 s, credit on the end card (Sudden Impact, 1983, Warner Bros.).
+~~Still to come from red1: Dirty Harry "Go ahead, make my day"** (red1: "Will catch a Dirty Harry make my day clip for u") → slot below. Feature-film
+clip: keep it to the one line, ~2 s, credit on the end card (Sudden Impact, 1983, Warner Bros.).~~ **DROPPED (red1: "drop the dirty harry part.. proceed").**
 
 ## red1 (2026-12-09, verbatim) → beat 10 grows into THE PROOF
 > "and also my story where i became famous as proof that the strategy worked, i ended up learning so much from the big contributors among the
@@ -296,4 +296,30 @@ you get to lead a global movement."
 | # | Card | Picture / guest | Voice (draft) | Src |
 |---|---|---|---|---|
 | 10b | THE PROOF | world map, pins dropping in date order for the places on his wiki page; counter ends on **41** (labelled "red1's count"); wiki snapshot of "Spreading The Word" | F: Did it work for you? · M: I gave everything away. And I ended up learning from the best contributors in the community. Forty-one countries. Brazil to Japan, Paris to Bangkok. People came up to me amazed, and said thank you. · M: In 2006 I wrote: in Red1's case, you get to lead a global movement. · F: Not rich? · M: Rich enough. It made my day. | R · S wiki · S essay |
-| 10c | — | **CLIP DH** Dirty Harry (pending capture) | (guest) "Go ahead, make my day." | pending |
+
+## red1 (2026-12-09, verbatim) → two lines for beat "THE ARMY" (2026), before THE TWIST
+> "During my travels i came to know how big and complex ERP can be but to finish a full stack to fight the big boys, i would need a huge army and
+> probably a decade. Today with Claude Code, i suddenly got that army and it has proven not only convert one but two big projects into a single kernel
+> (Bonsai + iDempiere) within a matter of weeks. The vast experience and background pays off as vibe assistant often drift, and i know what guardrails
+> to put in to keep it on track" · "ERP's BOM and Hipp's minimalist strategy and local first JS becomes a unified whole in this solo project. I was
+> reborn and came back from the cold"
+All R (red1's account), voiced in first person; no number added ("weeks" is his word).
+
+## BUILD v1 (2026-12-09) — `scripts/film_vibe_witness/` (copied from film 1's builder, unchanged: voice.py, train.py)
+- `make_panels.py` → `~/Videos/film_assets/folklore_pd/p_*.png` + `folklore_clips/GatesLetter_1976_QuoteCard_2026-12-09.mp4` (quote overlay on the
+  bookseller's reading; red1: "a card first showing that Bill Gates' quote then the clip"). `§PANEL` 11/11, 0 `§PANEL_OVERFLOW` after two fixes
+  (proof panel: years made to match the wiki exactly, Oct 2011–Feb 2012 tour on one row; spacing).
+- Wayback page screenshots (headless Chrome) came out blank → not used; the essay is a drawn page with its verbatim text + signature line.
+- `gen_cues.py` → `cues_v1.json`: 26 cards, 20 voiced, 787 words; voice-only respellings in `pron` (years, BIM-OOTB, GPL, MIT, ADempiere, SQLite, ERP,
+  Cluetrain). `voice.py` `§VOICE_DONE cards=20 total=306.6s`.
+- Voice witness (faster-whisper small.en on every card's wav, `§VOICE_ASR` 20/20): misses are digit/spelling forms only (1976, 10%, Stuart/Stewart,
+  licence/license, kernel→"colonel" = homophone). Two real faults fixed: "theses" (Kokoro → "the C's"/"VCs") → line reworded "post a manifesto on the
+  web. Its first line: markets are conversations."; "Cluetrain" respelled "Clue train".
+- v1 film found 3 faults by its own checks (silencedetect + contact sheet): title card 5.7 s silent → voiced ("This is the folklore of free." / "Fifty years
+  of it."); essay page cropped by the push-in → still; the army card repeated the close card's picture → text card in red1's words. Build also failed
+  silently at card 8 (`convert label:''` on an empty spacer line, exit code 0) — caught in the log, line removed.
+- **v2 = `~/Videos/Folklore_of_Free_EN_v2_2026-12-09.mp4`** (never committed): `§TRAIN cards=26 T=393.45` (6:33), `§TRAIN_LOUD I=-16.9 LUFS`,
+  66+ subtitle lines, decode errors 0, blackdetect 0, only silence = the 7.6 s credits card. Whole-film ASR (`§FILM_ASR`): 874 heard / 790 scripted
+  words, 22 vocab misses all digit/spelling forms; keys FOUND: "made microsoft", "steal your software", "show off", "stay hungry", "now you know why".
+  v1 deleted. **Next: red1 watches v2 → notes → v3.** Rebuild: `python3 make_panels.py && python3 gen_cues.py`, then `voice.py cues_v1.json $W`,
+  `TRAIN_WORK=$W train.py cues_v1.json <out>` (narration venv python).
