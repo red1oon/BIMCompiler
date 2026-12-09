@@ -53,6 +53,7 @@ log(f"§RASTER_EMIT_VALUES READ plan={BW}x{BD}mm pitch={PITCH}deg (geometry gabl
 if EGW: log(f"§RASTER_EMIT_STOREYS " + ' '.join(f"{q['tag']}: level={q['level']} walls {q['level']}..{q['level'] + q['wall_h']}" for q in STOREYS) + f" roof_bottom={ROOF0} | {'READ-GEOM' if SH else 'DEFAULT'} synth.slab.thickness={SLAB}")
 
 def write(name, body, want): std_sheet.write(out, name, body, want)
+def _brh_set(w_): f_ = os.path.join(w_, 'brh.json'); return json.load(open(f_)).get('sill_mm') if os.path.exists(f_) else None   # §54.2 the sill a plan PRINTS
 
 def storey(work, tag, level, sheet, wall_h, door_h=None):
     C = json.load(open(os.path.join(work, 'chains.json')))
@@ -383,6 +384,31 @@ def storey(work, tag, level, sheet, wall_h, door_h=None):
 for i_, q in enumerate(STOREYS): q['door_h'] = SH['doors'][i_]['model_mm'] if (SH and EGW and SH.get('doors') and i_ < len(SH['doors'])) else None   # §43.21 step 3
 ST = [dict(q, **storey(q['work'], q['tag'], q['level'], q['sheet'], q['wall_h'], q['door_h'])) for q in STOREYS]
 TOP = ST[-1]; EXT, GX, GY = TOP['EXT'], TOP['GX'], TOP['GY']
+# §82.1 (b1): every window's height (and sill) MEASURED on the scanned elevations; the registry window.height is not drawn as a fact
+EW = {}
+if SH and EGW:
+    import raster_elev_windows
+    EW = raster_elev_windows.measure(os.path.dirname(os.path.abspath(sys.argv[5])), ST, BW, BD, STOREYS[1]['level'], ROOF0, log,
+                                     garage_wins=[w for q in ST if q.get('garage') for w in q['garage']['win']])
+    BRHS = [v for v in (_brh_set(q['work']) for q in STOREYS) if v]
+    for q in ST + [dict(tag='GARAGE', glaz=[w for q_ in ST if q_.get('garage') for w in q_['garage']['win']])]:
+        for g in q['glaz']:
+            m = EW.get(id(g)); now_h, now_s = g.get('h', WH), g.get('sill', SILL); src = 'own rule' if 'h' in g else 'DEFAULT registry window.height'
+            if not m or m['verdict'] == 'NOT-VISIBLE':
+                log(f"§RASTER_EMIT_WINDOW_HEIGHT {q['tag']} {g['face']}{round(g['b'] - g['a'])} along {g['a']:.0f}..{g['b']:.0f} NOT-VISIBLE on its elevation: stays sill {now_s} height {now_h} ({src}) -> (b2) yellow, not a drawn fact"); continue
+            nm_ = f"{q['tag']} {g['face']}{round(g['b'] - g['a'])} along {g['a']:.0f}..{g['b']:.0f}"; px_ = 1000 / m['K']
+            if 'h' in g:   # an own rule (Fenstertür, side light): compared on the raw measure, not changed in (b1)
+                win = bool(BRHS) and abs(m['sill_raw'] - BRHS[0]) <= 1.5 * px_
+                log(f"§RASTER_EMIT_WINDOW_HEIGHT {nm_} own rule sill {now_s} height {now_h} vs elevation sill {m['sill_raw']} height {m['h_raw']} ({m['verdict']}): "
+                    + (f"FINDING the elevation draws a WINDOW at the set's BRH {BRHS[0]} (group class {m.get('h_class')}); the rule says a READ sill wins -> (b1 apply)" if win
+                       else 'AGREES: the box reaches its floor' if m['floor_reached'] else 'NEITHER (not at the BRH, not to the floor): measure disturbed, rule kept')); continue
+            if m['floor_reached']:
+                log(f"§RASTER_EMIT_WINDOW_HEIGHT {nm_} sill {now_s} height {now_h} ({src}) | FINDING the elevation draws this opening DOWN TO ITS FLOOR (sill {m['sill_raw']}, height {m['h_raw']}): a door, not a window -> owner item, not applied"); continue
+            new_h = m.get('h_class') or m.get('h_group')
+            if m['verdict'] != 'READ-GEOM' or not new_h:
+                log(f"§RASTER_EMIT_WINDOW_HEIGHT {nm_} measured {m.get('h_raw')} ({m['verdict']}: {m.get('why', '')}): not used, stays {now_h} ({src})"); continue
+            log(f"§RASTER_EMIT_WINDOW_HEIGHT {q['tag']} {g['face']}{round(g['b'] - g['a'])} along {g['a']:.0f}..{g['b']:.0f} sill {now_s} height {now_h} (DEFAULT registry) -> READ-GEOM {new_h} "
+                f"(elevation {m['view']}, raw {m['h_raw']}, group {m.get('h_group')}, class {m.get('h_class')}); measured sill {m['sill_raw']} | LOG-ONLY until the {round(g['b'] - g['a'])}x{new_h} family is in the library (b1 apply)")
 
 # ---- elevations: S (+X), N (-X), E (+Y), W (-Y) with north = sheet top (DEFAULT) ----
 _ey0 = min(w['y0'] for w in EXT); _ey1 = max(w['y1'] for w in EXT)
