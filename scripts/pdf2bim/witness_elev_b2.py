@@ -1,0 +1,71 @@
+# ⚠ DO NOT REMOVE — W-S82b2 (bim-ootb prompts/PDF2BIM_VECTOR_PROBE.md §82.1 (b2) + (b3); importer bim-ootb DXF2BIM_MODELLER_LANE.md §L56). Read the log after every run; exit code is not evidence.
+# THE ISSUE THIS PROVES OR DISPROVES: the DE-1 writer drew a window whose height nobody measured on the elevation at the registry's window.height (a guess shown
+# as a measured fact), and stated the registry's wall.height as an elevation datum. After (b2)/(b3): such a window has NO elevation box, its plan states the READ
+# sill with NO height (window.height arrives yellow in the Modeller), and every @Z on the elevations is a READ level.
+# Usage: python3 -P witness_elev_b2.py <34_emit.log> <std dir> [<baseline 34_emit.log> <baseline std dir>]   (the baseline = the (b1 apply) output: it must FAIL)
+import os, re, sys
+def blocks(t):
+    L = t.split('\n'); out = []; cur = []
+    for k in range(0, len(L) - 1, 2):
+        if L[k].strip() == '0' and cur: out.append(cur); cur = []
+        cur += [L[k].strip(), L[k + 1].strip()]
+    return out + ([cur] if cur else [])
+def ents(p, typ):
+    return [b for b in blocks(open(p).read()) if len(b) > 1 and b[1] == typ]
+def val(b, c): return [b[k + 1] for k in range(0, len(b) - 1, 2) if b[k] == c]
+def judge(logp, std, quiet=False):
+    """-> list of (id, ok, msg)"""
+    R = []; ok = lambda i, c, m='': R.append((i, bool(c), m))
+    L = open(logp).read().split('\n')
+    wl = [l for l in L if l.startswith('§RASTER_EMIT_WINDOW_HEIGHT ') and ' along ' in l]
+    so = [l for l in L if l.startswith('§RASTER_EMIT_SCHED_SILL_ONLY ')]
+    sheets = sorted(f for f in os.listdir(std) if f.endswith('.dxf')) if os.path.isdir(std) else []
+    hl = [l for l in L if l.startswith('§RASTER_EMIT_HEIGHTS ')]
+    ok('B0 not vacuous: the emit log has window-height lines and the 7 sheets exist', len(wl) >= 10 and len(sheets) == 7 and hl, f'window lines={len(wl)} sheets={len(sheets)} heights line={bool(hl)}')
+    m = re.search(r'OG level=(\d+) .*roof_bottom=(\d+)', hl[0]) if hl else None
+    OGL, RB = (int(m.group(1)), int(m.group(2))) if m else (None, None)
+    # B1: no window keeps a registry height on the sheets: every line that ends on the registry's height is SCHEDULE-SILL-ONLY, or the window is listed REGISTRY_LEFT
+    reg = [l for l in wl if re.search(r'(stays|height) [^|]*\(DEFAULT registry window\.height\)\s*$', l)]
+    left = [l for l in L if l.startswith('§RASTER_EMIT_REGISTRY_LEFT ')]
+    lefts = re.findall(r"'([^']+)'", left[0]) if left else []
+    key = lambda l: re.search(r'((?:EG|OG|GARAGE) [NSEW]\d+ along [\d.-]+\.\.[\d.-]+)', l).group(1)
+    done = {key(l) for l in so} | set(lefts)
+    reg_unlisted = [l for l in reg if key(l) not in done]
+    ok('B1 no window keeps the registry window.height as a drawn fact (each is SCHEDULE-SILL-ONLY or named in REGISTRY_LEFT)', left and not reg_unlisted and len(so) >= 1,
+       f'sill-only={len(so)} registry-kept unlisted={len(reg_unlisted)} left={lefts} ' + ' | '.join(l[27:90] for l in reg_unlisted[:3]))
+    # B2: each sill-only window: one @TAG and one @SCHEDULE=<lab>,window,<w>,,<sill> on its storey's plan
+    bad = []; boxes = []
+    for l in so:
+        mm = re.search(r' (EG|OG) ([NSEW])(\d+) along ([\d.]+)\.\.([\d.]+) SCHEDULE-SILL-ONLY tag=(\S+) sill (\d+)', l)
+        if not mm: bad.append('unparsed'); continue
+        st, f, w, a, b, lab, sill = mm.groups(); pl = os.path.join(std, 'plan_eg.dxf' if st == 'EG' else 'plan_og.dxf')
+        tx = [val(e, '1')[0].split(' @BY=')[0] for e in ents(pl, 'TEXT')] if os.path.exists(pl) else []
+        if tx.count(f'@TAG=window,{lab}') != 1 or tx.count(f'@SCHEDULE={lab},window,{w},,{sill}') != 1: bad.append(lab)
+        boxes.append((f, int(w), (0 if st == 'EG' else (OGL or 0)) + int(sill)))
+    ok('B2 every sill-only window has its @TAG and ONE @SCHEDULE=<tag>,window,<w>,,<sill> (no height) on its plan', so and not bad, f'windows={len(so)} bad={bad}')
+    # B3: no elevation box at those windows (width w, bottom at level + sill), on its face sheet
+    hit = []
+    for f, w, z0 in boxes:
+        p = os.path.join(std, f'elev_{f}.dxf')
+        for e in ents(p, 'LWPOLYLINE') if os.path.exists(p) else []:
+            if val(e, '8')[:1] != ['A-GLAZ']: continue
+            xs = [float(v) for v in val(e, '10')]; ys = [float(v) for v in val(e, '20')]
+            if abs(max(xs) - min(xs) - w) <= 2 and abs(min(ys) - z0) <= 2: hit.append((f, w, z0))
+    ok('B3 the elevations draw no box for a sill-only window', boxes and not hit, f'checked={len(boxes)} boxes still drawn={hit}')
+    # B4: every @Z on the elevations is 0 or a READ level (the OG level, the roof bottom from the section)
+    zs = sorted({float(v.split('=')[1].split(' ')[0]) for s_ in sheets if s_.startswith('elev_') for e in ents(os.path.join(std, s_), 'TEXT') for v in val(e, '1') if v.startswith('@Z=')})
+    readz = {0.0} | ({OGL / 1000, RB / 1000} if OGL else set())
+    ok('B4 every elevation @Z is 0 or a READ level (no registry wall.height datum)', zs and set(zs) <= readz, f'@Z={zs} READ={sorted(readz)}')
+    return R, so, lefts
+if len(sys.argv) < 3: sys.exit(print('usage: witness_elev_b2.py <34_emit.log> <std dir> [<baseline log> <baseline std>]') or 2)
+R, so, lefts = judge(sys.argv[1], sys.argv[2])
+for l in so: print('§S82b2 ' + l[len('§RASTER_EMIT_SCHED_SILL_ONLY '):].split(' | ')[0])
+print(f'§S82b2 REGISTRY_LEFT {lefts} (until §82.2)')
+if len(sys.argv) >= 5:   # falsifier: the (b1 apply) output must FAIL B1..B4
+    F, _, _ = judge(sys.argv[3], sys.argv[4])
+    fb = [i for i, c, m in F if not c]
+    R.append(('F1 falsifier: the (b1 apply) output fails the issue claims (B1 or B3 or B4)', any(x.startswith(('B1', 'B3', 'B4')) for x in fb), f'baseline fails={fb}'))
+fails = 0
+for i, c, m in R: print(('§PASS ' if c else '§FAIL ') + i + ('  ' + m if m else '')); fails += 0 if c else 1
+print(f'§RESULT judged={len(R)} fails={fails} {"FAIL" if fails else "PASS"}')
+sys.exit(1 if fails else 0)
