@@ -365,8 +365,7 @@ for breaching spam policies", via IBTimes). Voice says "removed or wiped sixteen
 **Torvalds card:** quote burned across the frame (bold off-white, coral attribution, dark lower gradient, 0.5 s fade-in) → `~/Videos/Torvalds_VibeMaintenance_LF2025_quote_2026-12-09.mp4`; no narration on it (red1: "narrate begins with the YT card").
 
 ## Fixes 2026-12-09 evening (red1)
-- MOTTO = "Information is free. You have to know. Contributors are **priceless**. You have to be." ("Pricess" was red1's typo; "princes" was a wrong
-  guess from FILM_NARRATION.md §10 open question 2 — that line now records the settled spelling.) Fixed in cues_v6 + this file.
+- MOTTO = "Information is free. You have to know. Contributors are **priceless**. You have to be." Fixed in cues_v6 and FILM_NARRATION.md §10.
 - "BIM-OOTB" spoken letter by letter: `voice.py` per-card `pron` map (spoken-only respelling, subtitles keep the written text). Witness: ASR of the
   MIT card voice gives one token "BIMOOTB" spanning 0.56–2.56 s (2.0 s) — letters, not a single word.
 - Opening silence 0:11–0:14 removed: YouTube card hold 9 → 6 s.
