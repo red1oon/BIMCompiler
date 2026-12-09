@@ -6,7 +6,7 @@ what we got"). Read the build log after every run — exit code is not evidence.
 ## ▶ RESUME HERE ('resume film')
 1. Read this file, then the predecessor's spec `prompts/FILM_BUBBLE_PATTERN.md` (style, tempo, sources, builder, lessons) — do not re-derive them.
 2. ✅ 2026-12-09: red1 answered (5–7 min, same LinkedIn audience as film 1, Kokoro dialogue) and gave 7 pointers + "frictionless" + "opportunity
-   cost" + "Cluetrain". §SPINE v2 (FOLKLORE, red1: "make the entire film about such folklore … closing 'Now you know why BIM-OOTB is MIT Licensed'") SUPERSEDES v1.
+   cost" + "Cluetrain". §SPINE v3 (= v2 + the COMMERCIAL vs COMMUNITY opener, red1 2026-12-09) is the current script; v2 (FOLKLORE, red1: "make the entire film about such folklore … closing 'Now you know why BIM-OOTB is MIT Licensed'") SUPERSEDES v1.
    **Next: red1 captures the clips in §CLIPS; red1 reads §SPINE v2 + the 3 ⛔ items; then `scripts/film_vibe_witness/cues_v1.json` (slide train).**
 3. Build with the same CPU tooling: `scripts/film_bubble_pattern/` (`voice.py` → `train.py <cues.json> <out>`; pictures via `make_panels.py`).
    New builder folder `scripts/film_vibe_witness/` (copy, don't edit film 1's).
@@ -216,3 +216,56 @@ carry "as reported" on the card; the voice says nothing that is not in a row abo
 | D (still) | "Microsoft ♥ Linux" slide, Oct 2014 | Microsoft Windows Server blog, 6 May 2015 ("Microsoft loves Linux") — screenshot the slide image | — | — |
 NOT clips (text cards instead): Brand 1984 (Getty footage only), Gates 1976 letter, Linus 1991 post, Ballmer 2001, O'Reilly 2002, the SQLite blessing.
 Already used in film 1 — do NOT reuse: Torvalds LF 2025 "horrible idea from a maintenance standpoint", Hipp "Why can't I just read it directly from the disk".
+
+## red1, 2026-12-09 (answers + new opener, verbatim)
+> "mid 80s is right, go with full motto. Give me links to the YTs to capture. It be nice if we open with the contrarian Bill Gates story asking people
+> not to copy his work - it fits into the narrative, it get stolen anyway, might as well give it away and gain the upper hand - thus the split between
+> Commercial vs Community school of thought" · "Such literature and narrative is not much pushed, so it be good we make such stories"
+→ ⛔1 RESOLVED: "Merit Before Credit Before Profit (mid 80s)" as on his wiki. ⛔2 RESOLVED: full three-line motto. ⛔3 (ChatGPT testimony) stays out.
+
+## Opener sources (2026-12-09)
+- **S · the letter itself**, Homebrew Computer Club Newsletter Vol 2 Issue 1 (digibarn.com reproduction, read): "less than 10% of all Altair owners have
+  bought BASIC" · "makes the time spent on Altair BASIC worth less than $2 an hour" · "As the majority of hobbyists must be aware, most of you steal your
+  software. Hardware must be paid for, but software is something to share. Who cares if the people who worked on it get paid?" · signed "Bill Gates,
+  General Partner, Micro-Soft". Video of the first printing (Computer Notes, Feb 1976): youtube `Mm_x5LRP-fQ`, The Manhattan Rare Book Company, 2:01.
+- **S · the copier, on camera** — youtube `Z6KkMAwxuq4` "Bill Gates - First Software Pirate - never seen" (channel Macintosh Anniversary, uploaded
+  2014-01-28; description: "filmed at the Homebrew Computer Club reunion November 11, 2013 … Lee Feldenstein is the other person filmed while Dan Sokol"
+  — speaker names AS UPLOADED; the card says "Dan Sokol and Lee Felsenstein, Homebrew reunion 2013"). YouTube captions read:
+  1:30 "we copied it we passed it around and in doing so we made microsoft's fortune for them" · 2:01 "made about 75 copies brought him to the next club
+  meeting … they disappeared in about two minutes" · 2:21 "had bill gates call me and everyone else at the club pirates" · 2:41 "while i may be the first
+  software pirate he's definitely the best" · 2:48 "we did the marketing we filled the market with that basic" · 4:27 "what's the most popular basic and
+  everyone said microsoft everyone had it no they didn't pay for it mostly but they had it".
+  ⚠ copy count: Wikipedia says 50, Sokol says "about 75" → the voice says neither; the clip says its own.
+- **S2 · Felsenstein, CHM Oral History 2008** (X4653.2008, as quoted by Wikipedia): the letter "delineated a rift [between] the actual industry where
+  there's trying to make money and there's those hobbyist where we're trying to make things happen" · "[Gates' later success] was in a certain measure
+  because of what we did, that he said we shouldn't do" → **the two schools, named by someone who was in the room.**
+- **S2 · same year, the other school:** early-1976 Apple I ads (Wikipedia, same article): "our philosophy is to provide software for our machines free or at
+  minimal cost". And Microsoft moved to fixed-price licences with companies (MITS $31,200 for 6800 BASIC) — the commercial school adapted; hobbyist
+  royalties never worked.
+
+## §SPINE v3 — opener replaces v2 beats 0–1; beats 2–15 of v2 follow, each year card tagged **COMMERCIAL** or **COMMUNITY** (two chip colours)
+| # | Card | Picture / guest | Voice (draft) | Src |
+|---|---|---|---|---|
+| 0a | 1975 | push-in on the letter's first printing (clip `Mm_x5LRP-fQ`, silent) | F: Can you stop people copying your work? · M: In 1976, a twenty-year-old tried. He wrote to the hobbyists: less than ten percent of you bought my BASIC. My time is worth less than two dollars an hour. Most of you steal your software. | S letter |
+| 0b | — | **CLIP C1** Sokol 1:29–1:37 | (guest) "we copied it, we passed it around, and in doing so we made Microsoft's fortune for them." | S |
+| 0c | — | **CLIP C2** 2:38–2:47 | (guest) "…while I may be the first software pirate, he's definitely the best." | S |
+| 0d | — | **CLIP C3** 4:25–4:36, or text card of Felsenstein 2008 | (guest) "what's the most popular BASIC? … everyone said Microsoft. Everyone had it. No, they didn't pay for it mostly. But they had it." · M: It got copied anyway. And the copying made it the standard. | S · S2 |
+| 0e | THE SPLIT | two-colour title card: COMMERCIAL · COMMUNITY | M: That letter split the world into two schools. One guards its work and charges for every copy. The other gives it away, and wins by being everywhere first. · F: Same year? · M: Same year, another small company advertised: our philosophy is to provide software free, or at minimal cost. · F: Which school wins? · M: Watch. | S2 |
+| 0f | title | "The Folklore of Free" | — | — |
+| → | v2 beats 2–15 | 1984 Brand (both schools in one sentence) · 1991 Linus COMMUNITY · 1997 ESR COMMUNITY · 1999 Cluetrain COMMUNITY · 2001 blessing COMMUNITY · 2001 "cancer" COMMERCIAL · 2002 O'Reilly COMMUNITY · 2005 Jobs (Brand's catalogue) · 2006 red1 COMMUNITY · **2014 "Microsoft ♥ Linux" = COMMERCIAL crosses over** · 2015 New Clues · 2026 witness · the choice · motto · "Now you know why BIM-OOTB is MIT licensed." | |
+Beat 14 gains red1's hinge line: "It gets copied anyway. Might as well give it away, and gain the upper hand." (red1, 2026-12-09 — his words.)
+Tone rule: the 1976 letter is told as history, with respect: Gates was right that it was his work and that he was not being paid; the film's point is
+only which school won the long game, said by the copiers themselves. No mockery in the voice; Sokol's "he's definitely the best" carries the humour.
+
+## §CLIPS v3 — capture list (record CC off; each cut is ASR-checked against the words before use)
+| id | link | cut | words |
+|---|---|---|---|
+| **C1** | https://www.youtube.com/watch?v=Z6KkMAwxuq4 | 1:29 → 1:38 | "we copied it, we passed it around, and in doing so we made Microsoft's fortune for them" |
+| **C2** | same | 2:38 → 2:48 | "…while I may be the first software pirate, he's definitely the best" |
+| **C3** | same | 4:25 → 4:36 | "what's the most popular BASIC … everyone said Microsoft, everyone had it … they didn't pay for it mostly but they had it" |
+| **L** | https://www.youtube.com/watch?v=Mm_x5LRP-fQ | any 8–10 s of the printed letter, no talk needed | (silent B-roll) |
+| **A** | https://www.youtube.com/watch?v=o8NPllzkFhE (TED's own channel) | 3:20 → 3:33 | "…something you want to show off to people. Really, this is more of a, 'Wow, look at what I did!'" |
+| C (opt.) | same | 4:22 → 4:28 | "I was actually worried about the whole commercial interests coming in." |
+| **B** | https://www.youtube.com/watch?v=UF8uR6Z6KLc (Stanford's own channel) | 13:08 → 13:20 and 14:08 → 14:16 | "The Whole Earth Catalog … a fellow named Stewart Brand" · "Stay Hungry. Stay Foolish." |
+| D (still) | https://www.microsoft.com/en-us/windows-server/blog/2015/05/06/microsoft-loves-linux | screenshot of the slide | — |
+YouTube times above are from each video's own captions (read 2026-12-09); TED's YouTube times differ from ted.com's by ~8 s (ted.com 3:12 = YouTube 3:20).
