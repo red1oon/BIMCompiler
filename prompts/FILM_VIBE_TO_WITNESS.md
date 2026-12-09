@@ -22,7 +22,7 @@ is the strategy for the new (blue) ocean.
 - Positioning memory: "No AI inside" = no AI in the runtime; AI helped write the code and red1 says so openly; guarantees only with a witness that
   can fail (two claims failed on 2026-10-02 and were fixed — tracker in the viewer, schema-invalid IFC export).
 - Licence facts already verified: bim-ootb + bim-compiler LICENSE = MIT (FILM_VS_AI_SLOP.md L200); SQLite public domain (sqlite.org, checked
-  2026-12-09); the motto — "Information is free, you have to know. Contributors are priceless, you have to be." (never "princes").
+  2026-12-09); the motto — "Information is free, you have to know. Contributors are priceless, you have to be."
 - Outside evidence already sourced in FILM_BUBBLE_PATTERN.md: LLM driver non-deterministic (Anthropic docs), AI-in-BIM benchmarks ≈ 50% (BIBIMBAP,
   BIM-Edit), Torvalds "horrible idea from a maintenance standpoint", YouTube/Kapwing 4.7 billion views, Hipp's "no database server" itch.
 - ⚠ Existing films that overlap — watch their scripts before writing, do not repeat them: `~/Videos/Vibe_Coding_Honestly_EN_AFTER_2026-11-18_v2.mp4`,

@@ -823,7 +823,7 @@ those repos → shown as red1's account unless older evidence (GitHub, Bonsai sa
 **Open — only red1 can answer (ask when this film starts, not now):**
 1. Voice: his own recorded voice (authentic; we time the footage to it), or an AI voice reading his words, labelled
    "Voice: AI · Words: Redhuan D. Oon"? A synthetic voice speaking as a real person must be labelled either way.
-2. Spelling of the motto — SETTLED by red1 2026-12-09: "Contributors are **priceless**, you have to be." ("Pricess" was a typo; "Princes" was a wrong guess — never use it.)
+2. Spelling of the motto — red1, 2026-12-09: "Contributors are **priceless**, you have to be."
 3. Personal material for Ch 1–2 (photos, ADempiere 2006 era, art) — what he can supply.
 4. Language: English narration with the 13 trailer languages as subtitles, or English only?
 
