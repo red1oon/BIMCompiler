@@ -6,7 +6,8 @@ what we got"). Read the build log after every run — exit code is not evidence.
 ## ▶ RESUME HERE ('resume film')
 1. Read this file, then the predecessor's spec `prompts/FILM_BUBBLE_PATTERN.md` (style, tempo, sources, builder, lessons) — do not re-derive them.
 2. ✅ 2026-12-09: red1 answered (5–7 min, same LinkedIn audience as film 1, Kokoro dialogue) and gave 7 pointers + "frictionless" + "opportunity
-   cost" + "Cluetrain". The NARRATIVE SPINE v1 is below (§SPINE). **Next: red1 reads §SPINE; then the 3 ⛔ items; then cues_v1.json.**
+   cost" + "Cluetrain". §SPINE v2 (FOLKLORE, red1: "make the entire film about such folklore … closing 'Now you know why BIM-OOTB is MIT Licensed'") SUPERSEDES v1.
+   **Next: red1 captures the clips in §CLIPS; red1 reads §SPINE v2 + the 3 ⛔ items; then `scripts/film_vibe_witness/cues_v1.json` (slide train).**
 3. Build with the same CPU tooling: `scripts/film_bubble_pattern/` (`voice.py` → `train.py <cues.json> <out>`; pictures via `make_panels.py`).
    New builder folder `scripts/film_vibe_witness/` (copy, don't edit film 1's).
 
@@ -109,7 +110,7 @@ devise a suitable narrative. Basically i want to tell my story or strategy why i
   MIT); "Vibe Coding Honestly" = HOW the witnesses work, with numbers and failures; "When AI Dies" / "Built To Be Read" / "Dev Setup" = the editor and tools.
   NONE says WHY it is given away, the licence choice, or red1's history → this film owns the WHY; the witness beat stays short and points to those films.
 
-## §SPINE v1 — "From Vibe to WITNESS" · sub-line *"Why I give it all away"* (2026-12-09)
+## §SPINE v1 (SUPERSEDED by v2 below — kept for its beats 5–8, which v2 reuses) — "From Vibe to WITNESS" · sub-line *"Why I give it all away"* (2026-12-09)
 **Thesis (red1):** I bet against the rest by topping the rest. Nothing held back. **Frictionless.** Downside = nobody listens, which is the default
 anyway → opportunity cost ≈ zero, upside unbounded. Form = the conversation itself (Cluetrain): F asks, M answers as red1 (first person, as in film 1).
 ~850 spoken words ≈ 6:30–7:00 with cards (beat 4 grew for "still valid?"; trim beat 2 or 10 if over 7:00). Each turn below is the draft voice; the source tag is the row above it traces to.
@@ -142,3 +143,76 @@ MIT claim on the twin rests on it. Owner's call whether to ask counsel; it does 
    pay / you have to be" are red1's account (FILM_NARRATION.md §10).
 3. **"As ChatGPT can easily testify" (pointer 2)** — kept OUT of §SPINE: a claim about an AI's answer needs a recorded answer (a free-tier query red1 runs
    and records), else it stays out. Also: "same like Jobs" — kept out of the voice; a Jobs quote only with an exact source.
+
+## More pointers (red1, 2026-12-09, verbatim)
+> "anyone has similar conviction that going for fame is easier than trying to be rich? Fame has a bigger chance of hitting wealth but if not, there is
+> nothing to lose and a life worth passion" · "u can make the entire film about such folklore, and just closing 'Now you know why BIM-OOTB is MIT
+> Licensed' .. to make a good story" · "same slide train technique" · "suggest good punchy movie clips for me to capture"
+
+## Folklore sources (S = read first-hand 2026-12-09; S2 = secondary, the page named)
+- **1976 · S2** Wikipedia "An Open Letter to Hobbyists" (Gates, letter dated February 3, 1976): "As the majority of hobbyists must be aware, most of you
+  steal your software. Hardware must be paid for, but software is something to share. Who cares if the people who worked on it get paid?"
+- **1984 · S2** Wikipedia "Information wants to be free" (transcript of the video, ref. Joshua Gans): Brand to Wozniak, "information sort of wants to be
+  expensive because it is so valuable … information almost wants to be free because the costs of getting it out is getting lower and lower all of the
+  time. So you have these two things fighting against each other." Video = Getty Images footage only (no YouTube upload found) → text card, no clip.
+- **1991 · S2** Wikipedia "History of Linux": 25 Aug 1991, comp.os.minix: "I'm doing a (free) operating system (just a hobby, won't be big and
+  professional like gnu) for 386(486) AT clones."
+- **1991 → 2016 · S** TED2016 "The mind behind Linux", ted.com transcript cues (ms): 192.7 "the project grows and becomes something you want to show off
+  to people." 198.6 "Really, this is more of a, "Wow, look at what I did!"" 202.7 "And trust me -- it was not that great back then." 222.8 ""Look, I've
+  been working on this for half a year, I'd love to have comments."" 254.2 "I was actually worried about the whole commercial interests coming in."
+  1008.6 "And I am not a visionary." 1024.7 "and I want to fix the pothole that's right in front of me".
+- **1997 · S** ESR, Cathedral and the Bazaar §4: "7. Release early. Release often. And listen to your customers." · ESR, Homesteading the Noosphere
+  (catb.org …/homesteading/ar01s06.html): "In gift cultures, social status is determined not by what you control but by what you give away."
+- **1999 · S** Cluetrain + **2015 · S** New Clues (rows above).
+- **2001 · S** SQLite blessing (`src/main.c`, "2001 September 15", row above). **S2** Hipp later (search summary, not read first-hand): he "probably would
+  have gone with something like the Apache license" knowing what he knows now → NOT voiced unless read first-hand (Changelog #201/#454, simonwillison.net).
+- **2001 · S2** Wikipedia "Steve Ballmer": June 2001 he called Linux a "cancer ... in the intellectual property sense"; "viral" = his word for the GPL's
+  terms. (Primary = Chicago Sun-Times, 1 June 2001 — not read; card cites "as reported".)
+- **2002 · S** Tim O'Reilly, "Piracy is Progressive Taxation" (openp2p.com, 11 Dec 2002, Wayback copy): "Lesson 1 : Obscurity is a far greater threat to
+  authors and creative artists than piracy." ← red1's opportunity-cost pointer, in someone else's words 24 years earlier.
+- **2005 · S** Jobs, Stanford commencement, 12 June 2005 (Stanford Report text + Stanford's own YouTube upload `UF8uR6Z6KLc`, oEmbed author "Stanford";
+  auto-captions read): 13:11 "The Whole Earth Catalog … created by a fellow named Stewart Brand" · "sort of like Google in paperback form" · 14:10 "Stay
+  Hungry. Stay Foolish." → the folklore closes its own circle: Brand (1984) → Jobs (2005).
+- **2006 · S** red1's essay + red1.org fork + 3-line mantra (rows above). Plus, same essay: "When you make your manuals open and free, you are called in to
+  write more as a famous author, or lecture as a famous author" and "The Open Source promise is that you will never be out of a high-value job, but you
+  just cannot cash out and retire." ← red1's fame-before-riches, in his own 2006 words.
+- **2014 · S2** Nadella's "Microsoft ♥ Linux" slide, San Francisco cloud webcast, Oct 2014 (PCWorld 20 Oct 2014; Microsoft Windows Server blog 6 May 2015
+  "Microsoft loves Linux"). No video found → still of the slide.
+
+## §SPINE v2 — FOLKLORE · working title *"The Folklore of Free"* (red1 may keep "From Vibe to WITNESS") · slide train like film 1
+Story: fifty years of people who chose fame, sharing and fun over cashing out, told year by year as cards with guest clips; red1 walks in as one of them
+in 2006; 2026 adds the new twist (a voice can be faked → the proof is a witness); the choice (MIT, frictionless, opportunity cost) is the payoff;
+the last line is red1's: **"Now you know why BIM-OOTB is MIT licensed."** It also answers his motto's first line ("Information is free. You have to
+know.") — the film ends on "now you know". ~880 spoken words ≈ 7:00 with clips. F asks, M answers (first person = red1 from 2006 on).
+
+| # | Year card | Picture / guest | Voice (draft) | Src |
+|---|---|---|---|---|
+| 0 | cold open | black → title | F: Why would anyone give away years of work? · M: There is a folklore about that. Older than me. Let me tell it. | — |
+| 1 | 1976 | Gates letter, text card (no scan unless licence checked) | M: 1976. A young founder writes to the hobbyists: most of you steal your software. · F: So sharing was stealing? · M: That was the frame. Hold on to it. | S2 |
+| 2 | 1984 | text card, Brand's words, two halves split | M: 1984, a hackers' conference. Stewart Brand to Steve Wozniak: information wants to be expensive, because it is so valuable. And it almost wants to be free, because getting it out costs less every year. Two things, fighting. | S2 |
+| 3 | 1991 | Usenet post typed; **CLIP A** Torvalds TED | M: 1991. A student posts: I'm doing a free operating system. Just a hobby. Won't be big and professional. · CLIP A: "…something you want to show off to people. Wow, look at what I did!" · F: Not for money? · M: To show it off. And to get comments. | S2 · S |
+| 4 | 1997 | ESR lines, typed | M: 1997. Eric Raymond writes the rule down: release early, release often. And why people do it: in a gift culture, status comes not from what you control, but from what you give away. | S |
+| 5 | 1999 | Cluetrain page + banner | M: 1999. Four authors nail it to the web: markets are conversations. · Card: *we are human beings - and our reach exceeds your grasp. deal with it.* | S |
+| 6 | 2001 | the blessing, typed into `main.c` | M: 2001. A database engine, in place of a licence, carries a blessing: may you share freely, never taking more than you give. Today there are over a trillion copies of it. | S (+ film 1's sqlite.org fact) |
+| 7 | 2001 | text card | M: Same year. A software giant calls Linux a cancer, in the intellectual-property sense. · F: The frame again. | S2 |
+| 8 | 2002 | O'Reilly line, big | M: 2002. Tim O'Reilly answers it: obscurity is a far greater threat to authors than piracy. · F: Being ignored is worse than being copied? · M: Much worse. | S |
+| 9 | 2005 | **CLIP B** Jobs, Stanford | M: 2005. Steve Jobs, at Stanford, remembers a catalogue made by that same Stewart Brand. · CLIP B: "Stay hungry. Stay foolish." · M: The folklore, quoting itself. | S |
+| 10 | 2006 | red1.org forum + Wayback essay, signature | M: 2006. That is where I come in. On my own forum, a community forks an ERP to keep it free: ADempiere. Two months later I write: you are not the smartest person on the planet. Someone else may have the same idea. The first who contributes stakes the flag on the mountain. If you do not, someone else will. And what is free cannot be stolen. · F: And the money? · M: Open your work and you are called in as the author. You will never be out of a high-value job. You just cannot cash out and retire. | S |
+| 11 | 2014 | Nadella slide still | M: 2014. The giant that called it a cancer puts up a slide: Microsoft loves Linux. · F: Thirteen years. · M: The free thing outlived the fight. | S2 |
+| 12 | 2015 | New Clues page | M: 2015. The Cluetrain authors warn of new hordes: the Marauders, and us, leaning back. The net's super-power: connection without permission. | S |
+| 13 | 2026 | film 1's YouTube card → `§` log lines | M: 2026. A new twist. A voice can be faked now, at scale. Even ours: these two voices are synthetic. · F: Then what is proof? · M: Not the voice. A witness that can fail. AI helps me write the code. No AI runs it. From vibe to witness. | S · film 1 |
+| 14 | the choice | GPLv3 §5(c) card vs MIT's one condition; red1's 2011 GPL line | M: So when I chose a licence, I chose the one with no friction. The GPL says: ship a changed copy, license the entire work under it. Fair. And a lawyer's meeting. MIT asks one thing: keep my name on it. In 2011 I wrote: what matters most, we allow everyone to take it. · F: And if nobody listens? · M: Then I lose nothing. Obscurity is the default. Fame may lead to wealth. If not, I still had a life worth the passion. Merit before credit before profit. | S · R |
+| 15 | close | motto, three lines; then the last card | M: Information is free. You have to know. People are not. You have to pay. Contributors are priceless. You have to be. · (beat) · **M: Now you know why BIM-OOTB is MIT licensed.** (spoken B-I-M-O-O-T-B via `voice.py` pron map, film 1 fix) · end card: links + every source above. | S wiki · R |
+
+Rules kept from film 1: name no person or company in a TAUNT — beats 1/7/11 quote what they said, dated and sourced, no mockery in the voice; S2 rows
+carry "as reported" on the card; the voice says nothing that is not in a row above.
+
+## §CLIPS — for red1 to capture (same as film 1: record CC off; I cut + ASR-check each cut against the words below)
+| id | clip | where | cut | words (must match ASR) |
+|---|---|---|---|---|
+| **A** | Torvalds, TED2016 "The mind behind Linux" | ted.com/talks/linus_torvalds_the_mind_behind_linux (TED's own times; a YouTube copy may differ) | 3:12 → 3:22 (opt. to 3:47) | "the project grows and becomes something you want to show off to people. Really, this is more of a, 'Wow, look at what I did!'" (opt. "…I'd love to have comments.") |
+| **B** | Jobs, Stanford 2005 | youtube.com/watch?v=UF8uR6Z6KLc (Stanford channel) | 13:08 → 13:20 and 14:08 → 14:16 | "…The Whole Earth Catalog … created by a fellow named Stewart Brand" · "Stay Hungry. Stay Foolish." |
+| C (opt.) | Torvalds, same talk | ted.com, as A | 4:12 → 4:20 | "I was actually worried about the whole commercial interests coming in." |
+| D (still) | "Microsoft ♥ Linux" slide, Oct 2014 | Microsoft Windows Server blog, 6 May 2015 ("Microsoft loves Linux") — screenshot the slide image | — | — |
+NOT clips (text cards instead): Brand 1984 (Getty footage only), Gates 1976 letter, Linus 1991 post, Ballmer 2001, O'Reilly 2002, the SQLite blessing.
+Already used in film 1 — do NOT reuse: Torvalds LF 2025 "horrible idea from a maintenance standpoint", Hipp "Why can't I just read it directly from the disk".
