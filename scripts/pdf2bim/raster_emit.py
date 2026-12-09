@@ -341,7 +341,7 @@ def storey(work, tag, level, sheet, wall_h, door_h=None):
         log(f"§RASTER_EMIT_GARAGE faces_mm N={yN} S={Hs[1]['faces_mm'][1]}->{yS} W={xW} (MEASURED; S snapped to READ) thicknesses {tN}/{tS}/{tW} (READ-SERIES) | heights {dict((k, AH[k]) for k in ('wall_clear', 'roof_slab_thk', 'roof_slab_top', 'base_slab_thk'))} datum={AH['datum_vs_EG']}")
         OPn = []
         for o in A_['openings']:
-            c_ = (o['edge_mm'][0] + o['edge_mm'][1]) / 2; h_ = o['nominal_mm'] / 2; OPn.append(dict(o, a=round(c_ - h_, 2), b=round(c_ + h_, 2), face='N' if Wn[o['wall']] is Hs[0] else 'S'))
+            c_ = (o['edge_mm'][0] + o['edge_mm'][1]) / 2; h_ = o['nominal_mm'] / 2; OPn.append(dict(o, a=round(c_ - h_, 2), b=round(c_ + h_, 2), face='N' if Wn[o['wall']] is Hs[0] else 'S', band_thk_mm=tN if Wn[o['wall']] is Hs[0] else tS))
         def pieces(x0, x1, ops):
             cut = sorted((q['a'], q['b']) for q in ops); out_ = []; a = x0
             for qa, qb in cut: out_.append((a, qa)); a = qb
@@ -390,25 +390,39 @@ if SH and EGW:
     import raster_elev_windows
     EW = raster_elev_windows.measure(os.path.dirname(os.path.abspath(sys.argv[5])), ST, BW, BD, STOREYS[1]['level'], ROOF0, log,
                                      garage_wins=[w for q in ST if q.get('garage') for w in q['garage']['win']])
-    BRHS = [v for v in (_brh_set(q['work']) for q in STOREYS) if v]
+    BRHS = [v for v in (_brh_set(q['work']) for q in STOREYS) if v]; APPLIED = []; UNFT = []
+    def _thk(g): r = g.get('r'); return round(g['band_thk_mm']) if 'band_thk_mm' in g else round((r[3] - r[1]) if g['face'] in 'NS' else (r[2] - r[0]))
     for q in ST + [dict(tag='GARAGE', glaz=[w for q_ in ST if q_.get('garage') for w in q_['garage']['win']])]:
         for g in q['glaz']:
             m = EW.get(id(g)); now_h, now_s = g.get('h', WH), g.get('sill', SILL); src = 'own rule' if 'h' in g else 'DEFAULT registry window.height'
+            nm_ = f"{q['tag']} {g['face']}{round(g['b'] - g['a'])} along {g['a']:.0f}..{g['b']:.0f}"
             if not m or m['verdict'] == 'NOT-VISIBLE':
-                log(f"§RASTER_EMIT_WINDOW_HEIGHT {q['tag']} {g['face']}{round(g['b'] - g['a'])} along {g['a']:.0f}..{g['b']:.0f} NOT-VISIBLE on its elevation: stays sill {now_s} height {now_h} ({src}) -> (b2) yellow, not a drawn fact"); continue
-            nm_ = f"{q['tag']} {g['face']}{round(g['b'] - g['a'])} along {g['a']:.0f}..{g['b']:.0f}"; px_ = 1000 / m['K']
-            if 'h' in g:   # an own rule (Fenstertür, side light): compared on the raw measure, not changed in (b1)
-                win = bool(BRHS) and abs(m['sill_raw'] - BRHS[0]) <= 1.5 * px_
+                log(f"§RASTER_EMIT_WINDOW_HEIGHT {nm_} NOT-VISIBLE on its elevation: stays sill {now_s} height {now_h} ({src}) -> (b2) yellow, not a drawn fact"); continue
+            px_ = 1000 / m['K']
+            if 'h' in g:   # an own rule (Fenstertür, side light): the elevation decides only where it draws a WINDOW at the set's READ BRH (the rule's own "a READ sill would win")
+                win = bool(BRHS) and abs(m['sill_raw'] - BRHS[0]) <= 1.5 * px_ and g.get('fenster') and m.get('h_class')
+                if win:
+                    g['sill'], g['h'], g['fenster'], g['h_src'] = BRHS[0], m['h_class'], False, f"READ-GEOM ({m['view']}, class)"; UNFT.append(g)
+                    APPLIED.append(dict(storey=q['tag'], face=g['face'], along_mm=[round(g['a'], 1), round(g['b'], 1)], nominal_mm=round(g['b'] - g['a']), thk_m=_thk(g) / 1000, height_mm=g['h'], sill_mm=g['sill']))
                 log(f"§RASTER_EMIT_WINDOW_HEIGHT {nm_} own rule sill {now_s} height {now_h} vs elevation sill {m['sill_raw']} height {m['h_raw']} ({m['verdict']}): "
-                    + (f"FINDING the elevation draws a WINDOW at the set's BRH {BRHS[0]} (group class {m.get('h_class')}); the rule says a READ sill wins -> (b1 apply)" if win
+                    + (f"APPLIED the elevation draws a WINDOW at the set's BRH {BRHS[0]}: sill {now_s} -> {g['sill']} (READ BRH), height {now_h} -> {g['h']} (READ-GEOM group class); the window-door default yields to a READ sill" if win
                        else 'AGREES: the box reaches its floor' if m['floor_reached'] else 'NEITHER (not at the BRH, not to the floor): measure disturbed, rule kept')); continue
             if m['floor_reached']:
                 log(f"§RASTER_EMIT_WINDOW_HEIGHT {nm_} sill {now_s} height {now_h} ({src}) | FINDING the elevation draws this opening DOWN TO ITS FLOOR (sill {m['sill_raw']}, height {m['h_raw']}): a door, not a window -> owner item, not applied"); continue
-            new_h = m.get('h_class') or m.get('h_group')
-            if m['verdict'] != 'READ-GEOM' or not new_h:
-                log(f"§RASTER_EMIT_WINDOW_HEIGHT {nm_} measured {m.get('h_raw')} ({m['verdict']}: {m.get('why', '')}): not used, stays {now_h} ({src})"); continue
-            log(f"§RASTER_EMIT_WINDOW_HEIGHT {q['tag']} {g['face']}{round(g['b'] - g['a'])} along {g['a']:.0f}..{g['b']:.0f} sill {now_s} height {now_h} (DEFAULT registry) -> READ-GEOM {new_h} "
-                f"(elevation {m['view']}, raw {m['h_raw']}, group {m.get('h_group')}, class {m.get('h_class')}); measured sill {m['sill_raw']} | LOG-ONLY until the {round(g['b'] - g['a'])}x{new_h} family is in the library (b1 apply)")
+            if m['verdict'] != 'READ-GEOM' or not m.get('h_class'):
+                log(f"§RASTER_EMIT_WINDOW_HEIGHT {nm_} measured {m.get('h_raw')} ({m['verdict']}: {m.get('why') or 'group class not accepted'}): not used, stays {now_h} ({src})"); continue
+            g['h'] = m['h_class']; g['h_src'] = f"READ-GEOM ({m['view']}, class)"
+            if not str(g.get('sill_src', '')).startswith('READ'): g['sill'] = m['sill_raw']; g['sill_src'] = f"READ-GEOM ({m['view']}, raw)"   # no printed BRH: the measured sill
+            APPLIED.append(dict(storey=q['tag'], face=g['face'], along_mm=[round(g['a'], 1), round(g['b'], 1)], nominal_mm=round(g['b'] - g['a']), thk_m=_thk(g) / 1000, height_mm=g['h'], sill_mm=g.get('sill', SILL)))
+            log(f"§RASTER_EMIT_WINDOW_HEIGHT {nm_} APPLIED height {now_h} (DEFAULT registry) -> {g['h']} READ-GEOM (elevation {m['view']}, raw {m['h_raw']}, group {m.get('h_group')}, class {m['h_class']}); "
+                f"sill {now_s} -> {g.get('sill', SILL)} ({g.get('sill_src', 'DEFAULT registry')})")
+    FTJ = os.path.join(ST[0]['work'], 'fenstertueren.json')
+    if UNFT and os.path.exists(FTJ):   # §52.2's family list loses the openings the elevation shows as windows
+        ft = json.load(open(FTJ)); keep = [o for o in ft['openings'] if not any(o['face'] == g['face'] and abs(o['along_mm'][0] - g['a']) < 1 for g in UNFT)]
+        log(f"§RASTER_EMIT_WINDOW_HEIGHT fenstertueren.json {len(ft['openings'])} -> {len(keep)} window doors (the elevation draws {len(UNFT)} of them as windows)"); ft['openings'] = keep; json.dump(ft, open(FTJ, 'w'), indent=1)
+    json.dump(dict(spec='PDF2BIM_VECTOR_PROBE.md §82.1 (b1 apply)', width_source='DIN 4172 x*12.5+1 cm (plan, §43.16)', height_source='measured on the scanned elevation, classed to the DIN 4172 series (§82.1 b1)', openings=APPLIED),
+              open(os.path.join(ST[-1]['work'], 'elev_windows.json'), 'w'), indent=1)
+    log(f"§RASTER_EMIT_WINDOW_HEIGHT applied={len(APPLIED)} sizes={sorted({(o['nominal_mm'], round(o['thk_m'] * 1000), o['height_mm']) for o in APPLIED})} -> elev_windows.json (the family generator's input)")
 
 # ---- elevations: S (+X), N (-X), E (+Y), W (-Y) with north = sheet top (DEFAULT) ----
 _ey0 = min(w['y0'] for w in EXT); _ey1 = max(w['y1'] for w in EXT)
@@ -441,7 +455,7 @@ for face, hax in (('S', '+X'), ('N', '-X'), ('E', '+Y'), ('W', '-Y')):
         b += lw('A-WALL', [(span[0], q['level']), (span[1], q['level']), (span[1], q['level'] + G_['top']), (span[0], q['level'] + G_['top'])]); ng_ += 1
         if face == 'S':
             for g in G_['win']:
-                z0 = q['level'] + SILL; b += lw('A-GLAZ', [(g['a'], z0), (g['b'], z0), (g['b'], z0 + WH), (g['a'], z0 + WH)]); n_ += 1
+                z0 = q['level'] + g.get('sill', SILL); gh_ = g.get('h', WH); b += lw('A-GLAZ', [(g['a'], z0), (g['b'], z0), (g['b'], z0 + gh_), (g['a'], z0 + gh_)]); n_ += 1   # §82.1 b1: its measured sill / height where read
         log(f"§RASTER_EMIT_GARAGE_ELEV {face} band drawn x {span[0]}..{span[1]} z {q['level']}..{q['level'] + G_['top']} windows {len(G_['win']) if face == 'S' else 0}")
     mk = ['@VIEW=ELEV', f'@FACE={FACEMARK[face]}', f'@HAXIS={hax}', '@UNITS=mm', '@SET=STD', f'@ROOF={RIDGE/1000}']
     for i, m in enumerate(mk): b += tx(-3000, -1000 - 300 * i, m)
