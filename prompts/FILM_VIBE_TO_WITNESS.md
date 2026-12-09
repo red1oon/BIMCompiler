@@ -43,6 +43,13 @@ Builder `scripts/film_vibe_witness/` (PR #1744). Notes on v2 → v3 via the rebu
     don't respell. Say on screen that the voices are synthetic.
 12. `train.py` exits 0 even when a card fails — read the log (`§TRAIN FAIL`); an empty text line (`['', …]`) kills ImageMagick. Run it with
     `PYTHONUNBUFFERED=1` so the log is live.
+12b. **Every inserted clip gets its words printed on screen, in good print, at the right moment** (red1, 2026-12-10: *"during inserted clips to
+    transcribe what is said in good print over in the film at right spot so can be read also"*). Source of the text = the cut's own `§CUT_ASR` word
+    timings, corrected against the source's captions (e.g. "fortune", not "portrait"); one phrase per caption, timed to the words, in the same bottom
+    band as the dialogue subtitles but its own style (guest name + quote marks, e.g. white italic) so a viewer can tell guest from narrator.
+    v2 does NOT have this: `train.py` only subtitles the Kokoro turns. Fix for the next build: a per-card `"captions": [[t0, t1, "text"], …]` (seconds
+    within the clip) in the cue sheet, emitted as ASS events at `plays[i] + t0`; witness = every guest card has ≥1 caption event and the whole-film ASR
+    key phrases fall inside a caption's time span. Skip only where the card already prints the same words (the Gates quote card).
 13. Film-level witnesses before showing red1: decode errors 0, blackdetect, silencedetect (> 2 s silence only on the credits card — a silent title card
     gets a voice line), a contact sheet of one frame per card (I check layout; red1's eyes are never the test), whole-film ASR with key-phrase FOUND lines.
 14. Git: a follow-up commit goes on a FRESH branch off `origin/master` once the PR auto-merged (#1739 merged under a push; moved to #1742). Never
