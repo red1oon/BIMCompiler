@@ -269,3 +269,31 @@ only which school won the long game, said by the copiers themselves. No mockery 
 | **B** | https://www.youtube.com/watch?v=UF8uR6Z6KLc (Stanford's own channel) | 13:08 → 13:20 and 14:08 → 14:16 | "The Whole Earth Catalog … a fellow named Stewart Brand" · "Stay Hungry. Stay Foolish." |
 | D (still) | https://www.microsoft.com/en-us/windows-server/blog/2015/05/06/microsoft-loves-linux | screenshot of the slide | — |
 YouTube times above are from each video's own captions (read 2026-12-09); TED's YouTube times differ from ted.com's by ~8 s (ted.com 3:12 = YouTube 3:20).
+
+## Clips CAPTURED + CUT (2026-12-09) → `~/Videos/film_assets/folklore_clips/` (never committed)
+Recordings `~/Videos/simplescreenrecorder-2026-12-09_21.{20.56,23.25,25.35,28.04}.mp4` (1920x1080). Cut points from word timings (faster-whisper
+small.en, `word_timestamps`) + 50 ms RMS at each edge; x264 crf 17, 24 fps, AAC 48 k, 50/80 ms fades. Each cut re-transcribed (`§CUT_ASR`):
+| file | from rec @ | dur | §CUT_ASR (what the cut says) |
+|---|---|---|---|
+| `Homebrew_CopiedIt_MadeMSFortune_cut_2026-12-09.mp4` | 21.20.56 @6.20–14.30, crop 1600x900+160+0 → 1920x1080 (drops YouTube's burned captions; frames at 1/4/7.5 s checked clean) | 8.17 s | "We copied it, we passed it around, and in doing so, we made Microsoft's fortune for them." (small.en heard "portrait"; medium.en "fortune" p=0.75 = YouTube's own captions → subtitle "fortune"). Shot changes mid-clip (two men: card names "Dan Sokol and Lee Felsenstein, Homebrew reunion 2013", as uploaded) |
+| `GatesLetter_1976_Reading_cut_2026-12-09.mp4` | 21.23.25 @17.00–26.95 | 9.96 s | "As the majority of hobbyists must be aware, most of you steal your software. Hardware must be paid for, but software is something to share. Who cares if the people who work on it get paid?" — the bookseller reading the first printing aloud (hands on the page) → plays UNDER the quote card (beat 0a); card text = the letter ("worked"), the reader says "work" |
+| `Torvalds_TED2016_ShowOff_cut_2026-12-09.mp4` | 21.25.35 @12.95–25.15 | 12.25 s | "The project grows and becomes something you want to show off to people, right? Really? This is more of a, wow, look at what I did, and trust me, it was not that great back then." |
+| `Jobs_Stanford2005_StayHungry_cut_2026-12-09.mp4` | 21.28.04 @5.85–8.38 | 2.58 s | "Stay hungry. Stay foolish." (red1: "just that short phrase"; pillarboxed 4:3 source kept as is) |
+C2/C3 (Sokol "first software pirate", "everyone had it") NOT captured → beat 0c/0d drop; C1 carries it, Felsenstein's 2008 line stays a text card.
+Still to come from red1: **Dirty Harry "Go ahead, make my day"** (red1: "Will catch a Dirty Harry make my day clip for u") → slot below. Feature-film
+clip: keep it to the one line, ~2 s, credit on the end card (Sudden Impact, 1983, Warner Bros.).
+
+## red1 (2026-12-09, verbatim) → beat 10 grows into THE PROOF
+> "and also my story where i became famous as proof that the strategy worked, i ended up learning so much from the big contributors among the
+> commnuity, traelled to 41 countries, met many who were amazed and give me kudos. Made my day"
+Sources: **R** "41 countries", "learning so much from the big contributors", "kudos", "made my day" = red1's account. **S** his ADempiere wiki `User:Red1`
+(Wayback 2021-09-19) lists the travel by date: 2013 Apr–Jul Germany (conference training), Russia, Slovakia, Hungary, Brazil, Venezuela, Japan · Oct 2011–
+Feb 2012 Austria, Czech Rep., Germany, France, Colombia, Ecuador, Brazil · 2011 the Philippines · 2010 Tripoli, Benghazi, Damascus, Homs, Aleppo, Singapore,
+Bangkok · June 2009 Europe · Feb 2010 Paris · India · Brunei · Cebu · "Meeting with Thai's PM - October 2010" · "Interview in Tokyo - September 2012" ·
+the first ADempiere book (Pearson) · "This user is the Benevolent Dictator of ADempiere". **S** his 2006 essay already predicted it: "Or in Red1's case,
+you get to lead a global movement."
+
+| # | Card | Picture / guest | Voice (draft) | Src |
+|---|---|---|---|---|
+| 10b | THE PROOF | world map, pins dropping in date order for the places on his wiki page; counter ends on **41** (labelled "red1's count"); wiki snapshot of "Spreading The Word" | F: Did it work for you? · M: I gave everything away. And I ended up learning from the best contributors in the community. Forty-one countries. Brazil to Japan, Paris to Bangkok. People came up to me amazed, and said thank you. · M: In 2006 I wrote: in Red1's case, you get to lead a global movement. · F: Not rich? · M: Rich enough. It made my day. | R · S wiki · S essay |
+| 10c | — | **CLIP DH** Dirty Harry (pending capture) | (guest) "Go ahead, make my day." | pending |
