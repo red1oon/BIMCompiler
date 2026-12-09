@@ -257,6 +257,13 @@ is a gap to close in the guide before the film is posted (say so; never link a p
 7. **Everything else stays:** the last card (prior art · credentials · costs), the owner's email in the licence block, the trial invitation card while on trial, the guide link (house styles above). Every claim the voice makes is backed by a witness verdict on the last card.
 **Film checks (added to the film's own witness):** D1 every beat between the presenter clips is <= 6.0 s of picture (measured from the cut list, not planned) · D2 one sentence per beat (count the narration text) · D3 each "In depth:" caption names a file that exists · plus P1/P2 (presenter picture and audio == the clips) as PART 9.
 
+## ▶ HOUSE STYLE — THE OFFLINE VIRTUE, HARDENED (owner, 2026-12-09: *"Now our NL will have lots to yap about in this film which will be impressive, as this is all happening with the OFFLINE mode display on. Harden the virtue, "OFFLINE MODE - Protected from intrusion." etc"*)
+Every film shot in offline mode carries the header **"OFFLINE MODE · Protected from network intrusion"** with the sub-line **"No server · 0 outside requests · labels read as IDs only"**. The owner's "Protected from intrusion" is narrowed by "network" (the coordinator's detail, said to the owner): the phone itself can still be attacked by other means, so the film claims only what is proven:
+1. **No server** — the model and the ERP data are files on the device; the app opens no connection and has nothing listening (a browser page cannot listen).
+2. **0 outside requests** — counted for the WHOLE take by the film witness (the Walk There films' W9 check: every request outside the page's own origin counted, the verdict printed on the last card, e.g. "outside requests 0").
+3. **Labels read as IDs only** — a scanned QR / NFC tag is looked up as an id the model or ERP already knows, never followed as a link, never run; a planted label with a URL or script is refused, nothing navigates, nothing is requested (bim-ootb `prompts/NLP_GUIDED_CATEGORIES.md` QR SIGNPOST, witness check Q8).
+The last card lists the three verdicts beside the other credentials. If any check is not PASS for the take, the header is not shown (never a label without its proof — NL rule 9).
+
 ## ▶ PLAYBOOK — "make a narrated / dialogue film" (read this first; written 2026-10-03 after 7 films shipped)
 **What red1 likes (settled, don't re-ask):** a LIVELY two-voice DIALOGUE (F asks/reacts, M explains), not a monologue
 readout. Every pause filled where the picture allows. Questions must sound like questions (measured, §NARR_TONE).
