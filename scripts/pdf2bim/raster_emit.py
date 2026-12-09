@@ -33,24 +33,20 @@ BW, BD = round(gh['overall'] * 1000), round(gv['overall'] * 1000)   # READ overa
 # DEFAULTS (registry bim-ootb modeller/element_defaults.json, read at run time so the value is the registry's)
 REG = json.load(open('/home/red1/bim-ootb/modeller/element_defaults.json'))['defaults']
 def regv(k): v = REG[k]; return v['value'] if isinstance(v, dict) else v
-H = round(float(regv('wall.height')) * 1000); SILL = round(float(regv('window.sill')) * 1000); WH = round(float(regv('window.height')) * 1000)
+SILL = round(float(regv('window.sill')) * 1000); WH = round(float(regv('window.height')) * 1000)   # §82.1 (b2)/(b3): ONLY for a window with no READ sill (DE-1: the garage S1010) until §82.2; listed by §RASTER_EMIT_REGISTRY_LEFT
 gab = {k: v for k, v in RF['roof'].items() if min(v['pitch_l'], v['pitch_r']) > 5}
 PITCH = RF['pitch_text'][0] if RF.get('pitch_text') else None
 if PITCH is None: sys.exit(log("§RASTER_EMIT verdict=VACUOUS no READ pitch"))
 RISE = round(BD / 2 * math.tan(math.radians(PITCH)))
-if EGW:   # §43.18 two storeys, every height a DEFAULT: storey height = wall.height, EG walls stop under the slab (synth.slab.thickness)
-    SLAB = round(float(regv('synth.slab.thickness')) * 1000)
-    STOREYS = [dict(tag='EG', work=EGW, level=0, wall_h=H - SLAB, sheet='plan_eg.dxf'), dict(tag='OG', work=work, level=H, wall_h=H, sheet='plan_og.dxf')]
-    if SH:   # §43.20 step 3: READ-GEOM from the section (levels above the base slab top = EG level 0)
-        OGL, SLAB = SH['levels'][1], SH['slab_thk'][0]
-        STOREYS = [dict(tag='EG', work=EGW, level=0, wall_h=OGL - SLAB, sheet='plan_eg.dxf'), dict(tag='OG', work=work, level=OGL, wall_h=SH['roof_bottom'] - OGL, sheet='plan_og.dxf')]
-        log(f"§RASTER_EMIT_HEIGHTS READ-GEOM (section, k={SH['k_px_per_m']} px/m) OG level={OGL} slab={SLAB} roof_bottom={SH['roof_bottom']} measured apex={SH['apex']} | replaces DEFAULT wall.height={H} synth.slab.thickness={round(float(regv('synth.slab.thickness')) * 1000)}")
-else: STOREYS = [dict(tag='OG', work=work, level=0, wall_h=H, sheet='plan_og.dxf')]
+if not (EGW and SH):   # §82.1 (b3): no registry fallback for the storey heights; a plan-only input is catalogue_emit.py's (§82.1 a, bim-ootb §L55)
+    log(f"§RASTER_EMIT verdict=REFUSED the heights need the section's READ levels (section_heights.json) and two plans: two plans={bool(EGW)} section={bool(SH)} | no registry fallback (§82.1 b3)"); sys.exit(2)
+OGL, SLAB = SH['levels'][1], SH['slab_thk'][0]   # §43.20 step 3: READ-GEOM from the section (levels above the base slab top = EG level 0)
+STOREYS = [dict(tag='EG', work=EGW, level=0, wall_h=OGL - SLAB, sheet='plan_eg.dxf'), dict(tag='OG', work=work, level=OGL, wall_h=SH['roof_bottom'] - OGL, sheet='plan_og.dxf')]
+log(f"§RASTER_EMIT_HEIGHTS READ-GEOM (section, k={SH['k_px_per_m']} px/m) OG level={OGL} slab={SLAB} roof_bottom={SH['roof_bottom']} measured apex={SH['apex']}")
 ROOF0 = STOREYS[-1]['level'] + STOREYS[-1]['wall_h']
 RIDGE = ROOF0 + RISE
-log(f"§RASTER_EMIT_VALUES READ plan={BW}x{BD}mm pitch={PITCH}deg (geometry gables {sorted(gab)}) | DEFAULT wall.height={H} "
-    f"window.sill={SILL} window.height={WH} level=0 north=sheet_top | DERIVED ridge={RIDGE}mm (H + {BD}/2*tan{PITCH})" + (f' | wall.height/slab/roof bottom NOT used: READ-GEOM from the section, ridge = roof bottom {ROOF0} + rise' if SH and EGW else ''))
-if EGW: log(f"§RASTER_EMIT_STOREYS " + ' '.join(f"{q['tag']}: level={q['level']} walls {q['level']}..{q['level'] + q['wall_h']}" for q in STOREYS) + f" roof_bottom={ROOF0} | {'READ-GEOM' if SH else 'DEFAULT'} synth.slab.thickness={SLAB}")
+log(f"§RASTER_EMIT_VALUES READ plan={BW}x{BD}mm pitch={PITCH}deg (geometry gables {sorted(gab)}) | level=0 north=sheet_top | DERIVED ridge={RIDGE}mm (roof bottom {ROOF0} READ-GEOM + {BD}/2*tan{PITCH})")
+log(f"§RASTER_EMIT_STOREYS " + ' '.join(f"{q['tag']}: level={q['level']} walls {q['level']}..{q['level'] + q['wall_h']}" for q in STOREYS) + f" roof_bottom={ROOF0} | READ-GEOM slab={SLAB}")
 
 def write(name, body, want): std_sheet.write(out, name, body, want)
 def _brh_set(w_): f_ = os.path.join(w_, 'brh.json'); return json.load(open(f_)).get('sill_mm') if os.path.exists(f_) else None   # §54.2 the sill a plan PRINTS
@@ -376,10 +372,8 @@ def storey(work, tag, level, sheet, wall_h, door_h=None):
         want['A-WALL-FULL'] += len(WP); want['A-GLAZ'] = want.get('A-GLAZ', 0) + ngz; want['A-FLOR-OTLN'] = want.get('A-FLOR-OTLN', 0) + 2; want['DXF2BIM-MARK'] += len(gm) + len(GD) + len(hw_)
         if GD: want['A-DOOR'] = want.get('A-DOOR', 0) + len(GD)
         GAR = dict(xW=xW, yN=yN, yS=yS, top=AH['wall_clear'], win=[q for q in OPn if q['face'] == 'S'])
-    write(sheet, body, want)
-
-
-    return dict(EXT=EXT, glaz=glaz, GX=GX, GY=GY, level=level, garage=GAR)
+    # §82.1 (b2): the plan is written after the elevation measure (a window it cannot measure gains a sill-only schedule entry)
+    return dict(EXT=EXT, glaz=glaz, GX=GX, GY=GY, level=level, garage=GAR, plan_out=(sheet, body, want))
 
 for i_, q in enumerate(STOREYS): q['door_h'] = SH['doors'][i_]['model_mm'] if (SH and EGW and SH.get('doors') and i_ < len(SH['doors'])) else None   # §43.21 step 3
 ST = [dict(q, **storey(q['work'], q['tag'], q['level'], q['sheet'], q['wall_h'], q['door_h'])) for q in STOREYS]
@@ -397,7 +391,7 @@ if SH and EGW:
             m = EW.get(id(g)); now_h, now_s = g.get('h', WH), g.get('sill', SILL); src = 'own rule' if 'h' in g else 'DEFAULT registry window.height'
             nm_ = f"{q['tag']} {g['face']}{round(g['b'] - g['a'])} along {g['a']:.0f}..{g['b']:.0f}"
             if not m or m['verdict'] == 'NOT-VISIBLE':
-                log(f"§RASTER_EMIT_WINDOW_HEIGHT {nm_} NOT-VISIBLE on its elevation: stays sill {now_s} height {now_h} ({src}) -> (b2) yellow, not a drawn fact"); continue
+                log(f"§RASTER_EMIT_WINDOW_HEIGHT {nm_} NOT-VISIBLE on its elevation: sill {now_s} ({g.get('sill_src', 'DEFAULT registry')}), height {now_h} ({src})"); continue
             px_ = 1000 / m['K']
             if 'h' in g:   # an own rule (Fenstertür, side light): the elevation decides only where it draws a WINDOW at the set's READ BRH (the rule's own "a READ sill would win")
                 win = bool(BRHS) and abs(m['sill_raw'] - BRHS[0]) <= 1.5 * px_ and g.get('fenster') and m.get('h_class')
@@ -410,7 +404,7 @@ if SH and EGW:
             if m['floor_reached']:
                 log(f"§RASTER_EMIT_WINDOW_HEIGHT {nm_} sill {now_s} height {now_h} ({src}) | FINDING the elevation draws this opening DOWN TO ITS FLOOR (sill {m['sill_raw']}, height {m['h_raw']}): a door, not a window -> owner item, not applied"); continue
             if m['verdict'] != 'READ-GEOM' or not m.get('h_class'):
-                log(f"§RASTER_EMIT_WINDOW_HEIGHT {nm_} measured {m.get('h_raw')} ({m['verdict']}: {m.get('why') or 'group class not accepted'}): not used, stays {now_h} ({src})"); continue
+                log(f"§RASTER_EMIT_WINDOW_HEIGHT {nm_} measured {m.get('h_raw')} ({m['verdict']}: {m.get('why') or 'group class not accepted'}): not used, height {now_h} ({src})"); continue
             g['h'] = m['h_class']; g['h_src'] = f"READ-GEOM ({m['view']}, class)"
             if not str(g.get('sill_src', '')).startswith('READ'): g['sill'] = m['sill_raw']; g['sill_src'] = f"READ-GEOM ({m['view']}, raw)"   # no printed BRH: the measured sill
             APPLIED.append(dict(storey=q['tag'], face=g['face'], along_mm=[round(g['a'], 1), round(g['b'], 1)], nominal_mm=round(g['b'] - g['a']), thk_m=_thk(g) / 1000, height_mm=g['h'], sill_mm=g.get('sill', SILL)))
@@ -423,6 +417,25 @@ if SH and EGW:
     json.dump(dict(spec='PDF2BIM_VECTOR_PROBE.md §82.1 (b1 apply)', width_source='DIN 4172 x*12.5+1 cm (plan, §43.16)', height_source='measured on the scanned elevation, classed to the DIN 4172 series (§82.1 b1)', openings=APPLIED),
               open(os.path.join(ST[-1]['work'], 'elev_windows.json'), 'w'), indent=1)
     log(f"§RASTER_EMIT_WINDOW_HEIGHT applied={len(APPLIED)} sizes={sorted({(o['nominal_mm'], round(o['thk_m'] * 1000), o['height_mm']) for o in APPLIED})} -> elev_windows.json (the family generator's input)")
+# §82.1 (b2): a window whose height nobody read (no own rule, no READ-GEOM) but whose sill IS read: no elevation box; the plan states the sill and NO height
+# (@SCHEDULE=<tag>,window,<w>,,<sill>: bim-ootb §L56, window.height arrives YELLOW from the Modeller's resolver). A window with no READ sill either stays (REGISTRY_LEFT, §82.2).
+LEFT = []
+for q in ST:
+    sheet_, body_, want_ = q['plan_out']; add_ = []
+    for g in q['glaz']:
+        if g.get('sidelight') or 'h' in g: continue
+        w_ = round(g['b'] - g['a']); nm_ = f"{q['tag']} {g['face']}{w_} along {g['a']:.0f}..{g['b']:.0f}"
+        if not str(g.get('sill_src', '')).startswith('READ'): LEFT.append(nm_); continue
+        g['sched_sill_only'] = True; lab = f"W{w_}_{q['tag']}{g['face']}{round(g['a'])}"; r_ = g['r']
+        k_ = len(add_) // 28; add_ += tx((r_[0] + r_[2]) / 2, -(r_[1] + r_[3]) / 2, f'@TAG=window,{lab}') + tx(-6000, -1000 - 300 * k_, f"@SCHEDULE={lab},window,{w_},,{g['sill']}")
+        log(f"§RASTER_EMIT_SCHED_SILL_ONLY {nm_} SCHEDULE-SILL-ONLY tag={lab} sill {g['sill']} ({g['sill_src']}) height none: no elevation box; window.height YELLOW in the Modeller (§L56) | was drawn at {WH} (DEFAULT registry)")
+    want_['DXF2BIM-MARK'] += len(add_) // 14   # one TEXT entity = 14 values (std_sheet.tx): a tag + an entry per window
+    write(sheet_, body_ + add_, want_)
+for q in ST:
+    G_ = q.get('garage')
+    for g in (G_['win'] if G_ else []):
+        if 'h' not in g: LEFT.append(f"GARAGE {g['face']}{round(g['b'] - g['a'])} along {g['a']:.0f}..{g['b']:.0f}")
+log(f"§RASTER_EMIT_REGISTRY_LEFT n={len(LEFT)} windows with no READ sill and no READ height keep window.sill {SILL} / window.height {WH} (registry) until §82.2 infers their kind: {LEFT}")
 
 # ---- elevations: S (+X), N (-X), E (+Y), W (-Y) with north = sheet top (DEFAULT) ----
 _ey0 = min(w['y0'] for w in EXT); _ey1 = max(w['y1'] for w in EXT)
@@ -444,6 +457,7 @@ for face, hax in (('S', '+X'), ('N', '-X'), ('E', '+Y'), ('W', '-Y')):
         for g in q['glaz']:
             if g['face'] != face: continue
             if hid and g['a'] >= hid[0] - 1 and g['b'] <= hid[1] + 1: log(f"§RASTER_EMIT_GARAGE_ELEV W house window {g['a']}..{g['b']} hidden behind the garage: not drawn"); continue
+            if g.get('sched_sill_only'): log(f"§RASTER_EMIT_ELEV {face} {q['tag']} window {g['a']:.0f}..{g['b']:.0f}: no box (its height is not read: §82.1 b2)"); continue
             x0, x1 = sorted((drawn(g['a']), drawn(g['b']))); z0 = q['level'] + g.get('sill', SILL); gh_ = g.get('h', WH)   # §48 a side light states its own sill / height
             b += lw('A-GLAZ', [(x0, z0), (x1, z0), (x1, z0 + gh_), (x0, z0 + gh_)]); n_ += 1
     ng_ = 0
@@ -459,7 +473,7 @@ for face, hax in (('S', '+X'), ('N', '-X'), ('E', '+Y'), ('W', '-Y')):
         log(f"§RASTER_EMIT_GARAGE_ELEV {face} band drawn x {span[0]}..{span[1]} z {q['level']}..{q['level'] + G_['top']} windows {len(G_['win']) if face == 'S' else 0}")
     mk = ['@VIEW=ELEV', f'@FACE={FACEMARK[face]}', f'@HAXIS={hax}', '@UNITS=mm', '@SET=STD', f'@ROOF={RIDGE/1000}']
     for i, m in enumerate(mk): b += tx(-3000, -1000 - 300 * i, m)
-    b += tx(-1500, 0, '@Z=0') + tx(-1500, H, f'@Z={H/1000}')
+    b += tx(-1500, 0, '@Z=0') + tx(-1500, ROOF0, f'@Z={ROOF0/1000}')   # §82.1 (b3): the second datum = the READ roof bottom (was the registry's wall.height)
     ZL = sorted({q['level'] for q in ST} | {ROOF0, RIDGE})
     for zl in ZL:   # §43.12: roof bottom / top drawn (dxf2shell roofZ); §43.15: + every plan level (DEFAULT) the qualifier asks drawn
         b += ['0', 'LINE', '8', 'A-ANNO-LEVL', '10', '-500', '20', f'{zl:.1f}', '30', '0', '11', f'{width + 500:.1f}', '21', f'{zl:.1f}', '31', '0']
