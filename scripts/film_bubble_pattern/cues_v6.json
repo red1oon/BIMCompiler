@@ -1,0 +1,619 @@
+{
+ "_note": "Script v5 as a train (2026-12-09): dialogue F asks / M explains (house style). Facts per FILM_BUBBLE_PATTERN.md RESEARCH (a)/(b); [verify] rows not yet checked at source. v4: red1 2026-12-09 \"Database in the public domain should be the big shocker ie No Database Server needed. It was Hipp's original itch.\" v6: cold open = Torvalds glimpse + YouTube pushback card (red1 2026-12-09).",
+ "cards": [
+  {
+   "kicker": "2025  ·  LINUS TORVALDS",
+   "headline": "creator of Linux and git, on vibe coding",
+   "source": "Source: The Linux Foundation, Open Source Summit keynote with Dirk Hohndel, 2025 (19:43)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/renaissance_clips/Torvalds_VibeMaintenance_LF2025_quote_2026-12-09.mp4",
+    "ss": 0,
+    "t": null
+   }
+  },
+  {
+   "kicker": "2026  ·  YOUTUBE",
+   "headline": "The audience pushed back",
+   "source": "Graphic: IGNITE (Facebook) · 4.7 billion views, 16 channels: Kapwing, via XDA Developers & Digital Camera World, Jan–Feb 2026 · Quotes: TechCrunch",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/Videos/film_assets/renaissance_pd/p_youtube_comp.png",
+    "fit": "contain"
+   },
+   "say": [
+    "F: Vibe coding has created AI slop?",
+    "M: What will happen to us?"
+   ],
+   "hold": 4.35
+  },
+  {
+   "kicker": "BIM-OOTB  ·  A SHORT FILM",
+   "headline": "Yet Another Industrial Revolution, or Renaissance?",
+   "source": "Ford assembly line, 1913 · Portrait of Luca Pacioli, c.1495. Both public domain (Wikimedia Commons)",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/Videos/film_assets/renaissance_pd/p_title.png",
+    "fit": "contain",
+    "push": true
+   },
+   "say": [
+    "F: Is this another industrial revolution?",
+    "M: Or a renaissance? Let us look at how these stories usually end."
+   ]
+  },
+  {
+   "kicker": "1908  ·  THE CAR BOOM",
+   "headline": "Hundreds of carmakers. Then one plain car.",
+   "source": "Photo: Ford assembly line, 1913. Public domain (Wikimedia Commons). Counts: EBSCO / GM history [verify]",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/Videos/film_assets/renaissance_pd/fordline1913.jpg",
+    "push": true
+   },
+   "say": [
+    "M: In nineteen oh eight, America had more than two hundred and fifty carmakers.",
+    "M: Then one plain car came out. Standard parts, and a price that kept falling.",
+    "F: And the others?",
+    "M: Within twenty years, forty-four were left."
+   ]
+  },
+  {
+   "kicker": "1973  ·  ONE YEAR, THREE LESSONS",
+   "headline": "Fuel ran short. AI money ran out. Lean was born.",
+   "source": "Photos: gasoline line, David Falconer (NARA, public domain) · 1975 Honda Civic, TTTNIS (CC0) · Imports: Time, 7 Jan 1980",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/Videos/film_assets/renaissance_pd/p_1973.png",
+    "fit": "contain",
+    "push": true
+   },
+   "say": [
+    "M: Nineteen seventy-three. Fuel ran short, and small, thrifty cars from Japan began taking America's market.",
+    "F: From the giants.",
+    "M: From the giants. The same year, a British report said AI had not delivered what it promised, and the money dried up.",
+    "M: And the oil crisis made the world curious about Toyota's way of wasting nothing. Later it got a name. Lean."
+   ]
+  },
+  {
+   "kicker": "1987  ·  AI’S SECOND WINTER",
+   "headline": "Special machines, replaced in a single year",
+   "source": "Photo: Symbolics 3620, leighklotz, CC BY 2.0 · Quote: Crevier (1993) via Wikipedia “AI winter”",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/Videos/film_assets/renaissance_pd/symbolics.jpg",
+    "push": true
+   },
+   "say": [
+    "M: In nineteen eighty-seven, it happened to AI again. Expensive machines built only for AI lost to cheaper, ordinary computers.",
+    "F: How fast?",
+    "M: An industry worth half a billion dollars, replaced in a single year."
+   ]
+  },
+  {
+   "kicker": "2000  ·  THE DOTCOM CRASH",
+   "headline": "Good ideas died too",
+   "source": "Chart: Nasdaq Composite, Wikimedia Commons, public domain · Webvan: Fortune, 29 Mar 2015",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/Videos/film_assets/renaissance_pd/nasdaq_dotcom.png",
+    "fit": "contain",
+    "push": true
+   },
+   "say": [
+    "M: In two thousand, the internet had its hundreds. Then the money stopped, and the Nasdaq lost almost four-fifths of its value.",
+    "F: Only the bad ideas died?",
+    "M: No. Grocery delivery died with Webvan, and others made it work years later. What carried on were cheap machines running free software."
+   ]
+  },
+  {
+   "kicker": "2011 → 2025  ·  BYD AND TESLA",
+   "headline": "Laughed at in 2011. Ahead in 2025.",
+   "source": "Electrek, 2 Jan 2026 (fully electric cars, 2025) · Fortune, 27 May 2023 (Musk quotes)",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/Videos/film_assets/renaissance_pd/p_byd_tesla.png",
+    "fit": "contain"
+   },
+   "say": [
+    "M: In twenty eleven, Elon Musk laughed at a Chinese carmaker called BYD. Have you seen their car, he asked.",
+    "F: And then?",
+    "M: In twenty twenty-five, BYD sold more fully electric cars than Tesla. Musk himself later called their cars highly competitive."
+   ]
+  },
+  {
+   "kicker": "2026  ·  THE AI FLOOD",
+   "headline": "Hundreds of labs. A flood of content.",
+   "source": "Image: “Illuminated Valley in the Afternoon” (Imagen 4.0), Wikimedia Commons, public domain · Altman: Fortune, 19 Aug 2025",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/bim-compiler/build/film_vs_ai/ai_refs/imagen_valley.webp",
+    "push": true
+   },
+   "say": [
+    "M: Now it is AI's turn. Hundreds of labs, and a flood of content.",
+    "F: A bubble?",
+    "M: Even Sam Altman said, in twenty twenty-five, that investors are overexcited."
+   ]
+  },
+  {
+   "kicker": "2026  ·  BLOOMBERG",
+   "headline": "Europe’s AI underdog: Mistral",
+   "source": "Photo: Arthur Mensch, Slush (CC BY 4.0) · Logo: Mistral AI (Wikimedia Commons) · Still: Bloomberg Wall St Week, “Why Mistral Is Betting on a Different Kind of AI”, 25 Oct 2026",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/Videos/film_assets/renaissance_pd/p_mistral.png",
+    "fit": "contain"
+   },
+   "say": [
+    "M: Even Europe’s champion, Mistral, is filmed as the underdog.",
+    "F: So what chance do I have? One person, one laptop.",
+    "M: Unless you are thinking what I am thinking."
+   ]
+  },
+  {
+   "kicker": "2026  ·  SAM ALTMAN",
+   "headline": "AI is Renaissance, not Industrial Revolution",
+   "source": "Source: Bloomberg Wall St Week, 25 Oct 2026 (footage: OpenAI)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/renaissance_clips/Altman_Renaissance_glimpse_2026-12-09.mp4",
+    "ss": 0,
+    "t": null
+   }
+  },
+  {
+   "kicker": "1425  ·  FLORENCE",
+   "headline": "A flat wall that shows depth",
+   "source": "Masaccio, Holy Trinity, c.1425–28, Santa Maria Novella. Public domain (Wikimedia Commons)",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/Videos/film_assets/renaissance_pd/masaccio_trinity.jpg",
+    "fit": "contain",
+    "push": true
+   },
+   "say": [
+    "M: If we get this right. Hold that thought, and go back six hundred years.",
+    "M: In Florence, painters and architects learned to draw depth on a flat wall.",
+    "F: A building you can see before it stands."
+   ]
+  },
+  {
+   "kicker": "1450  ·  THE PRINTING PRESS",
+   "headline": "Knowledge stops belonging to the few",
+   "source": "Jost Amman, The Printer, 1568. Public domain (Wikimedia Commons)",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/Videos/film_assets/renaissance_pd/press_amman1568.png",
+    "fit": "contain",
+    "push": true
+   },
+   "say": [
+    "M: Around fourteen fifty, a press made books cheap. Knowledge stopped belonging to the few."
+   ]
+  },
+  {
+   "kicker": "1494  ·  LUCA PACIOLI",
+   "headline": "Every entry twice. The books must balance.",
+   "source": "Portrait of Luca Pacioli, attributed to Jacopo de’ Barbari, c.1495. Public domain (Wikimedia Commons)",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/Videos/film_assets/renaissance_pd/pacioli.jpg",
+    "fit": "contain",
+    "push": true
+   },
+   "say": [
+    "M: In fourteen ninety-four, a friar called Luca Pacioli printed how merchants keep their books.",
+    "F: How do they?",
+    "M: Every entry written twice. So the books must balance."
+   ]
+  },
+  {
+   "kicker": "1509  ·  LEONARDO",
+   "headline": "Art, building and the ledger, in one room",
+   "source": "Leonardo da Vinci, illustration for Pacioli’s De divina proportione (1509). Public domain (Wikimedia Commons)",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/Videos/film_assets/renaissance_pd/leonardo_polyhedron.jpg",
+    "fit": "contain",
+    "push": true
+   },
+   "say": [
+    "M: His friend drew the pictures for his next book. His name was Leonardo.",
+    "F: Art, building and the ledger. In one room."
+   ]
+  },
+  {
+   "kicker": "1970  ·  PLAIN TABLES",
+   "headline": "Any record, in tables anyone can question",
+   "source": "E. F. Codd, 1970 [verify] · Picture: a question asked of our ERP’s tables (our film “SQL Doctor”)",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/Videos/film_assets/renaissance_pd/sqldoctor_query.png",
+    "fit": "contain"
+   },
+   "say": [
+    "M: Five hundred years later, in nineteen seventy, a researcher showed that any record can live in plain tables that anyone can question."
+   ]
+  },
+  {
+   "kicker": "2000  ·  THE ITCH",
+   "headline": "“Database unavailable.”",
+   "source": "D. Richard Hipp, Debug with Lewis, 2026 (9:25–10:10) · dialog reconstructed from his description",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/Videos/film_assets/renaissance_pd/p_itch_dialog.png",
+    "fit": "contain"
+   },
+   "say": [
+    "M: Around two thousand, Richard Hipp wrote software for a navy destroyer. It kept showing one message. Database unavailable.",
+    "F: The server was down.",
+    "M: Again. And the sailors blamed his software. So he asked himself one question."
+   ]
+  },
+  {
+   "kicker": "2026  ·  RICHARD HIPP",
+   "headline": "the original itch",
+   "source": "Source: Debug with Lewis, “Creator of SQLite on Turso, AI, and 26 Years of Code” (10:00)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/renaissance_clips/Hipp_WhyServer_DebugWithLewis_cut_2026-12-09.mp4",
+    "ss": 0,
+    "t": null
+   }
+  },
+  {
+   "kicker": "2000  ·  SQLITE",
+   "headline": "Effectively removed the database server bloat",
+   "source": "Graphic: @activeprogrammer (social post), with D. Richard Hipp · sqlite.org: first release 17 Aug 2000, public domain, “over one trillion” databases · sqlite.org/mostdeployed.html",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/Videos/film_assets/renaissance_pd/sqlite_noserver_composite.png",
+    "fit": "contain",
+    "push": true
+   },
+   "say": [
+    "M: So he built a database with no database server at all. Just one file, read straight from the disk.",
+    "F: Nothing to switch on. Nothing to go down.",
+    "M: And he did not sell it. He gave it away, to the public domain. In two thousand, the year the bubble burst.",
+    "F: Where is it now?",
+    "M: In every Android phone and every iPhone. In every Firefox, Chrome and Safari browser. On every Mac.",
+    "M: Its makers count over a trillion SQLite databases in use. Likely more than all other database engines combined.",
+    "F: From one man's itch.",
+    "M: One man, one file, no server. That itch is ours too. This whole project runs on it, right inside your browser."
+   ]
+  },
+  {
+   "kicker": "2025  ·  RICHARD HIPP",
+   "headline": "creator of SQLite, true local-first thinking",
+   "source": "Source: React Universe Conf 2025, “Structured Query Language: The Other AI”",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/renaissance_clips/Hipp_SQL_TheOtherAI_cut_2026-12-09.mp4",
+    "ss": 0,
+    "t": null
+   }
+  },
+  {
+   "kicker": "2017  ·  MARTIN FOWLER",
+   "headline": "on event sourcing",
+   "source": "Source: GOTO 2017, “The Many Meanings of Event-Driven Architecture”",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/renaissance_clips/Fowler_VersionControl_GOTO2017_cut_2026-12-09.mp4",
+    "ss": 0,
+    "t": null
+   }
+  },
+  {
+   "kicker": "TODAY  ·  LEONARDO",
+   "headline": "AI draws what a building might be.",
+   "source": "AI result: Wan 2.2 free demo from our Hospital frame (our film “I vs AI”) · Tests: BIBIMBAP, BIM-Edit (arXiv, 2026)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/bim-compiler/build/film_vs_ai/cut/FilmVsAI_v0_silent_1920x1080_24fps.mp4",
+    "ss": 47.0,
+    "t": 3.8,
+    "crop": "1707:960:106:0"
+   },
+   "audio": false,
+   "say": [
+    "M: Keep every change. Never erase. The bookkeepers knew it first.",
+    "M: AI is our Leonardo. Brilliant and tireless. It draws what a building might be.",
+    "F: And how well does it build?",
+    "M: In independent tests this year, the best AI scored about half on real model edits. Its own makers say: review it before you rely on it."
+   ]
+  },
+  {
+   "kicker": "TODAY  ·  PACIOLI",
+   "headline": "The ledger shows what it is.",
+   "source": "BIM-OOTB viewer, Hospital sample (our film “I vs AI”)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/bim-compiler/build/film_vs_ai/cut/FilmVsAI_v0_silent_1920x1080_24fps.mp4",
+    "ss": 57.2,
+    "t": "auto",
+    "crop": "1707:960:0:0"
+   },
+   "audio": false,
+   "say": [
+    "M: A ledger is Pacioli. Same entries, same total, every time.",
+    "F: So AI is the helper.",
+    "M: A fine helper. Not a foundation."
+   ]
+  },
+  {
+   "kicker": "2026  ·  YOUR FEED",
+   "headline": "One prompt, one building. Comment BIM for the link.",
+   "source": "A made-up post. Any likeness is the point, not a person.",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/Videos/film_assets/renaissance_pd/p_feed_post.png",
+    "fit": "contain"
+   },
+   "say": [
+    "F: One prompt, one building. Comment BIM for the link.",
+    "M: A fine picture. Then what? Who orders the steel? Who keeps the books?",
+    "M: A render is an opinion. A ledger must balance."
+   ]
+  },
+  {
+   "kicker": "THREE SCHOOLS",
+   "headline": "Three ways to ride the wave",
+   "source": "General comparison, not measured here",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/Videos/film_assets/renaissance_pd/p_three_schools.png",
+    "fit": "contain"
+   },
+   "say": [
+    "M: There are three ways to ride this wave. Ask the AI every time. Let it write code that runs on servers.",
+    "M: Or let it write the code once, and run it in your browser, on one file.",
+    "F: Which one lasts the winter?"
+   ]
+  },
+  {
+   "kicker": "THE WINTER TEST",
+   "headline": "Lean: nothing that can be switched off",
+   "source": "Our claim: viewer start-up and import with every outside request blocked (2 Oct 2026) · MIT licence",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/Videos/film_assets/renaissance_pd/p_winter_test.png",
+    "fit": "contain"
+   },
+   "say": [
+    "M: The one that needs nothing that can be switched off. No AI to keep it running. No server bill. No install."
+   ]
+  },
+  {
+   "kicker": "NOVEMBER 2026",
+   "headline": "The market blinked",
+   "source": "Reuters via Investing.com, 30 Nov 2026 · Decrypt via Yahoo Finance, 21 Nov 2026 [verify]",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/Videos/film_assets/renaissance_pd/p_nov2026.png",
+    "fit": "contain"
+   },
+   "say": [
+    "M: This November, the market blinked.",
+    "F: The first frost, then.",
+    "M: Nobody knows. That is the point. Prepare anyway. Lean, and wide."
+   ]
+  },
+  {
+   "kicker": "IF WE GET THIS RIGHT",
+   "headline": "Who owns the machines, or who is free to know?",
+   "source": "Ford assembly line, 1913 · Leonardo for Pacioli, 1509. Both public domain (Wikimedia Commons)",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/Videos/film_assets/renaissance_pd/p_answer.png",
+    "fit": "contain",
+    "push": true
+   },
+   "say": [
+    "M: A revolution is decided by who owns the machines. A renaissance, by who is free to know.",
+    "F: And wide?",
+    "M: From the drawing, all the way to the books."
+   ]
+  },
+  {
+   "kicker": "DRAWING",
+   "headline": "the 2D set and the model, both ways",
+   "source": "BIM-OOTB, Hospital sample (our film “I vs AI”)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/bim-compiler/build/film_vs_ai/cut/FilmVsAI_v0_silent_1920x1080_24fps.mp4",
+    "ss": 188.0,
+    "t": 1.6,
+    "crop": "1529:860:195:60"
+   },
+   "audio": false,
+   "slide": 0.45,
+   "say": [
+    "F: The drawing."
+   ]
+  },
+  {
+   "kicker": "BUILD ORDER",
+   "headline": "day by day, from the model",
+   "source": "BIM-OOTB, Hospital sample (our film “I vs AI”)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/bim-compiler/build/film_vs_ai/cut/FilmVsAI_v0_silent_1920x1080_24fps.mp4",
+    "ss": 57.6,
+    "t": 1.6,
+    "crop": "1707:960:0:0"
+   },
+   "audio": false,
+   "slide": 0.45,
+   "say": [
+    "M: The build order."
+   ]
+  },
+  {
+   "kicker": "SITE  →  OFFICE",
+   "headline": "a phone on site, the office in step",
+   "source": "BIM-OOTB, HHS Office public sample (our film “Talk on Site”)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/NL_Talk_on_Site_EN_2026-12-05.mp4",
+    "ss": 0.0,
+    "t": 2.2
+   },
+   "audio": false,
+   "slide": 0.45,
+   "say": [
+    "F: The site, and the office."
+   ]
+  },
+  {
+   "kicker": "TALK",
+   "headline": "say it: “show slabs”",
+   "source": "BIM-OOTB, HHS Office public sample (our film “Talk on Site”)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/NL_Talk_on_Site_EN_2026-12-05.mp4",
+    "ss": 28.7,
+    "t": 2.6
+   },
+   "audio": false,
+   "slide": 0.45,
+   "say": [
+    "M: Say it."
+   ]
+  },
+  {
+   "kicker": "TYPE",
+   "headline": "type it: the doors on level two",
+   "source": "BIM-OOTB, HHS Office public sample (our film “Just Start Typing”)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/NL_Tab_Part1_Just_Start_Typing_EN_2026-12-05_v2.mp4",
+    "ss": 56.0,
+    "t": 2.5
+   },
+   "audio": false,
+   "slide": 0.45,
+   "say": [
+    "F: Or type it."
+   ]
+  },
+  {
+   "kicker": "COST",
+   "headline": "a level, costed from the model",
+   "source": "BIM-OOTB, HHS Office public sample (our film “Hands Busy”)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/Talk_Hands_Busy_EN_2026-12-06.mp4",
+    "ss": 59.8,
+    "t": 2.0
+   },
+   "audio": false,
+   "slide": 0.45,
+   "say": [
+    "M: The cost."
+   ]
+  },
+  {
+   "kicker": "ORDER",
+   "headline": "a project order, linked to the model",
+   "source": "BIM-OOTB, HHS Office public sample (our film “Hands Busy”)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/Talk_Hands_Busy_EN_2026-12-06.mp4",
+    "ss": 85.0,
+    "t": 2.0
+   },
+   "audio": false,
+   "slide": 0.45,
+   "say": [
+    "F: The order."
+   ]
+  },
+  {
+   "kicker": "ERP",
+   "headline": "the books answer by voice too",
+   "source": "BIM-OOTB ERP, sample company (our film “ERP walks the talk”)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/ERP_Talk_Desktop_EN_v4_2026-12-05.mp4",
+    "ss": 14.5,
+    "t": 2.3
+   },
+   "audio": false,
+   "slide": 0.45,
+   "say": [
+    "M: The books."
+   ]
+  },
+  {
+   "kicker": "CIVIL WORKS",
+   "headline": "a whole road, the same way",
+   "source": "BIM-OOTB, Civil Works (our film “I vs AI”)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/bim-compiler/build/film_vs_ai/cut/FilmVsAI_v0_silent_1920x1080_24fps.mp4",
+    "ss": 195.0,
+    "t": 1.6,
+    "crop": "1600:900:160:0"
+   },
+   "audio": false,
+   "slide": 0.45,
+   "say": [
+    "F: Even a whole road."
+   ]
+  },
+  {
+   "kicker": "BIM-OOTB  ·  MIT LICENCE",
+   "headline": "Riding a Renaissance, not another bubble",
+   "source": "github.com/red1oon/bim-ootb · our films and guides",
+   "media": {
+    "type": "still",
+    "path": "/home/red1/Videos/film_assets/renaissance_pd/p_repo_films.png",
+    "fit": "contain"
+   },
+   "hold": 3.0,
+   "slide": 0.45,
+   "say": [
+    "M: Check out the BIM-OOTB project. Riding a renaissance, not another bubble."
+   ],
+   "pron": {
+    "BIM-OOTB": "BIM, O. O. T. B."
+   }
+  },
+  {
+   "kicker": "",
+   "headline": "Information is free. You have to know.",
+   "source": "Contributors are priceless. You have to be.",
+   "media": {
+    "type": "text",
+    "lines": [
+     [
+      "Information is free.",
+      64,
+      "#F3EEE8"
+     ],
+     [
+      "You have to know.",
+      64,
+      "#FF6B78"
+     ],
+     [
+      "Contributors are priceless.",
+      64,
+      "#F3EEE8"
+     ],
+     [
+      "You have to be.",
+      64,
+      "#FF6B78"
+     ]
+    ]
+   },
+   "say": [
+    "M: Information is free. You have to know.",
+    "F: Contributors are priceless. You have to be."
+   ]
+  }
+ ]
+}
