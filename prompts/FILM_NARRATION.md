@@ -1960,6 +1960,7 @@ Witness: 42/42 clicks on target, 0 PAGEERR; numbers spoken match the run's §ERP
 |---|---|---|
 | `Presenter_Opening.mp4` | 7.8 s | "Selamat datang! Welcome to the BIM OOTB project. Do enjoy our latest feature." |
 | `Presenter_Closing.mp4` | 9.7 s | "If you have any more suggestions to our BIM OOTB project, we welcome it. Terima kasih. Jumpa lagi." |
+- **Kept also in bim-ootb (owner, 2026-12-09: *"Put my open/close clips safely in bim-ootb assets folder somewhere"*):** `~/bim-ootb/assets/presenter/Presenter_Opening.mp4` + `Presenter_Closing.mp4`, byte-identical copies (sha256 56ecd0fac35ec181… / 5e6928e664e33491…), the `~/Videos` originals stay. The folder is git-ignored twice: `.git/info/exclude` (every worktree of the clone) and `.gitignore` `assets/presenter/` (bim-ootb branch `feat/talk-hands-free`, every clone). Film builds read them from there; never `git add -f`.
 - 368×656 portrait, 29.97 fps, red1's own voice, audio set to −15.8 LUFS. Source (untouched): `~/Downloads/WhatsApp Video 2026-12-07 at 18.57.13.mp4`.
 - Use as a corner overlay (soft if shown full screen: WhatsApp compression). Dark plain background; face is centred, upper half.
 - The opening starts on the first word: hold the first frame ~0.5 s before playing. Convert 29.97 fps to the film's frame rate.
