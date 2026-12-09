@@ -22,6 +22,10 @@ INSERT INTO r_status (r_status_id, ad_client_id, ad_org_id, isactive, created, c
 INSERT INTO r_requesttype (r_requesttype_id, ad_client_id, ad_org_id, isactive, created, createdby, updated, updatedby, name, description, isdefault, isselfservice, duedatetolerance, isemailwhenoverdue, isemailwhendue, isinvoiced, autoduedatedays, confidentialtype, isautochangerequest, isconfidentialinfo, r_statuscategory_id, isindexed, r_requesttype_uu)
  SELECT 990001, 11, 0, 'Y', now(), 100, now(), 100, 'Site Task', 'A task done on site on one element of the model (BIM mission)', 'N', 'N', 7, 'N', 'N', 'N', NULL, 'C', 'N', 'N', 990001, 'Y', 'be7c0c0c-4b1e-4fbb-ac29-3ad08c1d13a9'
  WHERE NOT EXISTS (SELECT 1 FROM r_requesttype WHERE r_requesttype_id=990001 OR r_requesttype_uu='be7c0c0c-4b1e-4fbb-ac29-3ad08c1d13a9');
+-- Pick Task (2026-12-09): ONE Request per Inventory Move picked as a mission; same Status Category; same id + UU as bim-ootb erp/ad_site_task_overlay.js
+INSERT INTO r_requesttype (r_requesttype_id, ad_client_id, ad_org_id, isactive, created, createdby, updated, updatedby, name, description, isdefault, isselfservice, duedatetolerance, isemailwhenoverdue, isemailwhendue, isinvoiced, autoduedatedays, confidentialtype, isautochangerequest, isconfidentialinfo, r_statuscategory_id, isindexed, r_requesttype_uu)
+ SELECT 990002, 11, 0, 'Y', now(), 100, now(), 100, 'Pick Task', 'A warehouse pick walk over the bins of one Inventory Move (BIM pick mission)', 'N', 'N', 7, 'N', 'N', 'N', NULL, 'C', 'N', 'N', 990001, 'Y', '12d66fa5-aeca-478f-9327-b2a9bd50c5b0'
+ WHERE NOT EXISTS (SELECT 1 FROM r_requesttype WHERE r_requesttype_id=990002 OR r_requesttype_uu='12d66fa5-aeca-478f-9327-b2a9bd50c5b0');
 COMMIT;
 SELECT r_status_id, name, isdefault, isopen, isclosed, isfinalclose, seqno, next_status_id, r_status_uu FROM r_status WHERE r_statuscategory_id=990001 ORDER BY seqno;
-SELECT r_requesttype_id, name, r_statuscategory_id, r_requesttype_uu FROM r_requesttype WHERE r_requesttype_id=990001;
+SELECT r_requesttype_id, name, r_statuscategory_id, r_requesttype_uu FROM r_requesttype WHERE r_requesttype_id IN (990001, 990002);
