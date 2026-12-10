@@ -7,6 +7,7 @@ what we got"). Read the build log after every run — exit code is not evidence.
 **STATUS 2026-12-10: DONE.** "The Folklore of Free" v2 (`~/Videos/Folklore_of_Free_EN_v2_2026-12-09.mp4`, 6:33) — red1: *"Amazing. i enjoyed it."*
 Builder `scripts/film_vibe_witness/` (PR #1744). Notes on v2 → v3 via the rebuild line at the end of this file.
 **FILM 3 (2026-12-10): "Vibe Coding — How do you know it didn't drift?" → `prompts/FILM_VIBE_DRIFT.md`.**
+**FILM 4 (planned 2026-12-10): "Finding the Holy Grail of ERP" → `prompts/FILM_HOLY_GRAIL.md` (then "The Twin").**
 **Starting a NEW documentary of this kind?** Read §PLAYBOOK below first, then copy `scripts/film_vibe_witness/` to a new folder. Film 1's spec
 (`prompts/FILM_BUBBLE_PATTERN.md`) holds the house style; this file holds the documentary method.
 
