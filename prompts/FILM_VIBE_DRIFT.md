@@ -169,3 +169,14 @@ backdoors or call out?"*)
 - ⛔ **Before this card can be voiced (build step, not a question):** PR bim-ootb #2408 ("Witness: no_ai_inside lands on main") is still OPEN since
   2026-10-27, so the file a developer would check out is NOT on `main`. Sync it with main, re-run (no GPU: it uses software rendering), read the log,
   merge; the card then quotes THAT run's verdict line, whatever it says. If C1 still FAILs on citation strings, the voice says so plainly.
+
+## Clips RECORDED, batch 2 (red1, 2026-12-10 10:03–10:07; `§RAW_ASR` small.en, scratch log)
+| File | Dur | Clip | Heard | Status |
+|---|---|---|---|---|
+| 10.03.09 | 13.0 s | C Kent Beck | "…it makes horrible mistakes and covers them up, you know, the whole finger-gun thing. All right, I did what you said, and now 11" | ⛔ **CUT SHORT** — stops before the punchline ("…out of 19 tests pass … All 11 out of 11. Oh. I hate that."). Re-record 23:30 → 24:06. |
+| 10.03.56 | 35.1 s | B Feynman, ice water | full: "…no resilience in this particular material when it's at a temperature of 32 degrees. I believe that has some significance for our problem." | OK |
+| 10.04.57 | 23.9 s | D Karpathy (Sequoia) | "…vibe coding is about raising the floor for everyone… agentic engineering is about preserving the quality bar of what existed before in professional software." | OK |
+| 10.07.39 | 19.2 s | E Hipp | "…I got it to 100% MC/DC test coverage, which is a standard for [?]… the rate of bug reports coming out [of Android] just really fell off." | OK — medium.en tiebreak on "standard for…" / "Angler"→Android |
+**Placement (script v1.2):** D → card 1 (after the title: the name, then "So who checks it?"); B → card 3 replaces the Feynman text card (after
+the plume: the cold seal, in his hands); E → new card 8b just before the diagram ("the author of SQLite tested every branch, and the bug reports
+stopped") as the precedent the diagram then shows in our own repo.
