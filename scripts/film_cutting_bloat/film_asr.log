@@ -6,23 +6,35 @@
 §FILM_ASR_SLOT 5 where do you start? with the data a loader streams every table out of postgres q l into 1s, q, light file. then every value of every table is checked against the original. 925 tables of 925. 41 million rows. and to prove the check can fail we hide a one cent change, a trailing space, a deleted row. it catches each one.
 §FILM_ASR_SLOT 6 next, the screens. idempierre already describes every window as data in its application dictionary. 370 windows. so we write no window at all. one engine reads the dictionary and draws them all. a new module arrives as data with no new code. then we compare the two dictionaries. 350 of 370 windows were identical at once. with the generated patches, all 370.
 §FILM_ASR_SLOT 7 and the servers. sq, light built for the browser, is 631 kilobytes. the whole dictionary is 27 megabytes, 7 once compressed. it all loads into one browser tab. no app server, no database server.
-§FILM_ASR_SLOT 8 the code. 1 .4 million lines of java became about 77 ,000 lines of javascript, about 18 times less, and there are more lines of tests than lines of code. fair warning, the twin does not yet do everything the old one does. that count is what we have built so far.
-§FILM_ASR_SLOT 9 smaller fine, but how do you know it still adds up the same? we ask the old system. the same facts go into both, into the twin and into a live idempierre through its own web services. then we compare the documents, the stock, and the books. a difference is a gap, and a gap is always fixed on our side, never on legacies. even legacy's own defects we copy, unless i exempt one in my own words.
-§FILM_ASR_SLOT 10 our own 99 tests were green the whole time. the old system, as judge, found 12 gaps they had missed, cost of goods on shipments, voids and their tax reversal, credit hold, period control, each one fixed, each one with its own record.
-§FILM_ASR_SLOT 11 then a whole shop day, a fresh client set up on both systems, 25 steps, buying, selling, cash, voids, returns, a stock count, the trial balance, 25 of 25 match, and a planted one cent error was caught by all four controls. later, a client's acceptance dry run, 86 of 86 passed, and no difference from legacy he was found.
-§FILM_ASR_SLOT 12 so it is done no about 20 scenarios on a demo data set reports and print layouts are not measured yet volume and concurrency not tested unknown unknown stay unknown that is why the judge keeps running
-§FILM_ASR_SLOT 13 st. exupary was right with one exception, in erp there is one thing you never take away, the books. we took away the servers and kept the books exactly the same.
-§FILM_ASR_SLOT 14 you
+§FILM_ASR_SLOT 8 with no server, how does head office get its numbers? through a data relay, each till sends two small messages a day, the stock that arrived in the morning and its close at night. in our benchmark, 10 ,000 tills reported in. nothing was counted twice, and the books came back to the scent. each till numbers its own documents, so there is no central lock to queue behind.
+§FILM_ASR_SLOT 9 the code. 1 .4 million lines of java became about 77 ,000 lines of javascript, nearly 19 times less, and there are more lines of tests than lines of code. fair warning, the twin does not yet do everything the old one does. that count is what we have built so far.
+§FILM_ASR_SLOT 10 and is it faster? where it counts. in the old system, every click crosses the network to the server and stops when the line is down. here the kernel answers inside the tab. measured on a laptop, the whole erp opens to its menu in under a second and a sales order window in a quarter of a second. one sale is folded into the books in a hundredth of a millisecond. the books from a signed checkpoint takes under 1 millisecond, 53 times faster than replaying them from the start, and the honest counter on one machine postgres q, l, writes faster than we do. our gain is over the network, not on the box.
+§FILM_ASR_SLOT 11 smaller fine, but how do you know it still adds up the same? we ask the old system. the same facts go into both, into the twin and into a live idempierre through its own web services. then we compare the documents, the stock and the books. a difference is a gap, and a gap is always fixed on our side, never on legacies. even legacy's own defects we copy, unless i exempt one in my own words.
+§FILM_ASR_SLOT 12 our own 99 tests were green the whole time. the old system, as judge, found 12 gaps they had missed, cost of goods on shipments, voids and their tax reversal, credit hold, period control, each one fixed, each one with its own record.
+§FILM_ASR_SLOT 13 then a whole shop day, a fresh client set up on both systems, 25 steps, buying, selling, cash, voids, returns, a stock count, the trial balance, 25 of 25 match, and a planted one cent error was caught by all four controls. later, a client's acceptance dry run, 86 of 86 passed, and no difference from legacy was found.
+§FILM_ASR_SLOT 14 and a company that is not on idempier. it comes in through the same door. from odoo, tested on odoo's own demo company, the masters, opening stock with its cost, the trial balance, open invoices, and the bank. from business central and s, ap, business one, an early version, tested only on their demo data. the old system is only ever read, and the load is all or nothing.
+§FILM_ASR_SLOT 15 and the kernel is not only for the books. the building model extracted from i, fc, sits on the same kernel. every lens reads the same signed log. the windows, a dashboard, a till, and a kitchen. task boards, chat, and leases on the building itself. a lens changes how you see the log, never what it says.
+§FILM_ASR_SLOT 16 so it is done. no, about 20 scenarios on a demo data set. reports and print layouts are not measured yet. volume and concurrency not tested. unknown unknown stay unknown. that is why the judge keeps running.
+§FILM_ASR_SLOT 17 st. exupary was right with one exception, in erp there is one thing you never take away, the books. we took away the servers and kept the books exactly the same.
+§FILM_ASR_SLOT 18 the whole method is written up in our paper. the server is dead. the link is on the screen.
+§FILM_ASR_SLOT 19 you
 §FILM_ASR FOUND "nothing more to take away" at 8.8s card=0 slot=0.8-11.0
 §FILM_ASR FOUND "zero impact" at 32.4s card=2 slot=22.8-36.9
 §FILM_ASR FOUND "1.4 million" at 40.9s card=3 slot=37.7-60.8
+§FILM_ASR FOUND "machinery" at 67.3s card=4 slot=61.6-73.4
 §FILM_ASR FOUND "925" at 87.9s card=5 slot=74.2-101.9
 §FILM_ASR FOUND "370" at 110.6s card=6 slot=102.7-134.0
 §FILM_ASR FOUND "631" at 139.2s card=7 slot=134.8-152.4
-§FILM_ASR FOUND "18 times" at 161.9s card=8 slot=153.2-174.5
-§FILM_ASR FOUND "never on legac" at 195.6s card=9 slot=175.3-203.0
-§FILM_ASR FOUND "12 gaps" at 210.1s card=10 slot=203.8-221.7
-§FILM_ASR FOUND "25 of 25" at 233.6s card=11 slot=222.5-248.4
-§FILM_ASR FOUND "unknown" at 260.1s card=12 slot=249.2-265.6
-§FILM_ASR FOUND "kept the books" at 276.0s card=13 slot=266.4-278.7
-§FILM_ASR_SUMMARY 12/12 key phrases inside their slots · words=640
+§FILM_ASR FOUND "two small messages" at 159.2s card=8 slot=153.2-178.2
+§FILM_ASR FOUND "counted twice" at 169.0s card=8 slot=153.2-178.2
+§FILM_ASR FOUND "19 times" at 187.8s card=9 slot=179.0-200.5
+§FILM_ASR FOUND "hundredth of a millisecond" at 225.5s card=10 slot=201.3-244.5
+§FILM_ASR FOUND "never on legac" at 265.6s card=11 slot=245.3-273.1
+§FILM_ASR FOUND "12 gaps|twelve gaps" at 280.2s card=12 slot=273.9-291.8
+§FILM_ASR FOUND "25 of 25" at 303.7s card=13 slot=292.6-318.5
+§FILM_ASR FOUND "same door" at 323.3s card=14 slot=319.3-346.2
+§FILM_ASR FOUND "never what it says" at 366.8s card=15 slot=347.0-368.6
+§FILM_ASR FOUND "unknown" at 380.7s card=16 slot=369.4-385.8
+§FILM_ASR FOUND "kept the books" at 396.2s card=17 slot=386.6-398.9
+§FILM_ASR FOUND "server is dead" at 402.5s card=18 slot=399.7-407.7
+§FILM_ASR_SUMMARY 19/19 key phrases inside their slots · words=970

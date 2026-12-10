@@ -6,10 +6,12 @@ named, R = red1's own words, I = our argument, labelled). CPU only. Read the bui
 Honour this block until the lane is DONE.
 
 ## ▶ RESUME HERE
-**STATUS 2026-12-10: v1 BUILT — `~/Videos/Cutting_ERP_Bloat_EN_v1_2026-12-10.mp4` (4:47, 15 cards), 12/12 key phrases in slot; §V1 RESULT at the end. Awaiting red1's notes.**
-Rebuild: `cd scripts/film_cutting_bloat && bash measure_footprint.sh && python3 diagrams.py && python3 gen_cues.py &&
-~/.local/share/film_narration/venv/bin/python voice.py cues_v1.json ~/.cache/film_cutting_bloat_work && TRAIN_WORK=~/.cache/film_cutting_bloat_work
-PYTHONUNBUFFERED=1 python3 train.py cues_v1.json <out.mp4>` — re-run voice.py after ANY card insert (its index is by card number).
+**STATUS 2026-12-10 (later): v2 BUILT — `~/Videos/Cutting_ERP_Bloat_EN_v2_2026-12-10.mp4` (6:56, 20 cards; phone copy `…_mobile.mp4` 720p, 12 MB, sent to red1's phone). 19/19 key phrases in slot; §V2 RESULT at the end. Awaiting red1's notes.**
+Rebuild (v2 order — the pictures are timed to the voice, so voice comes first): `cd scripts/film_cutting_bloat && bash measure_footprint.sh &&
+python3 gen_cues.py && V=~/.local/share/film_narration/venv/bin/python && export TRAIN_WORK=~/.cache/film_cutting_bloat_work &&
+$V voice.py cues_v1.json $TRAIN_WORK && $V voice_asr.py $TRAIN_WORK && NODE_PATH=~/bim-ootb/tests/node_modules node capture_paper.js <repo> $TRAIN_WORK &&
+python3 diagrams.py && PYTHONUNBUFFERED=1 python3 train.py cues_v1.json <out.mp4> && $V film_asr.py <out.mp4> train.log` — voice.py indexes by card
+number: re-run it (and everything after) after ANY card insert.
 Open: no guest clips in v1 (slots in §CL1 if red1 wants any).
 
 ## The ask (red1, 2026-12-10, verbatim)
@@ -112,3 +114,57 @@ no `§TRAIN_OVERFLOW` · `film_checks.log` decode errors 0, no black, the only >
 Layout read from a one-frame-per-card contact sheet: quote cards first wrapped EVERY line in quotes → one opening/closing mark per quote (fixed).
 Known v1 limits: the diagrams run 10 s while their cards' voice runs 17–27 s, so each diagram holds its last frame for the rest of the card
 (the D1 planted faults appear before the voice names them); no guest clips.
+
+## §V2 — asks (red1, 2026-12-10, verbatim) → decisions
+> "Of course update with latest stats, and close the known gap u found. Put v2 film in remote-control to view in mobile." ·
+> "can we put some graphics for each card to make it more visually attractive?" · "From our Server is Dead paper?" ·
+> "Can put in also the large tills POS concept to show how we handle data relay" · "talk a bit about the migration of other ERPs and unifying with
+> BIM and other lens"
+1. **Latest stats = one source.** `figures.py` parses `measure_footprint.log` (re-run before every build); `gen_cues.py` and `diagrams.py` import it and
+   type no measured number (spoken numbers via `words()`/`millions()`/`about_times()`). Recorded results (P3–P7) live in `figures.R`. Re-measured
+   2026-12-10 at bim-ootb main fd5d00d39: erp/ unchanged since v1 → same values. Rounding slip fixed: 18.6 is said "nearly nineteen" (v1 said "about
+   eighteen"); "more test lines than code" is voiced only while the log says so (`tests_gt_code`). Growth record (`§GROWTH`, this session):
+   JS 33,732 (10 Sep) → 47,939 (10 Oct) → 64,368 (10 Nov) → 75,712 (1 Dec) → 76,879 (10 Dec).
+2. **Known gap closed (v1: 10 s diagrams under 17–27 s of voice).** Every picture now lasts VLEAD + voice + VTAIL of its own card (train.py's constants)
+   and every event is placed on the word the voice says it: `voice_asr.py` writes `voice_words.json` (per-turn whisper word times), `diagrams.py`
+   `at(card, turn, word)` logs `§DIAG_SYNC … heard t=` or `ESTIMATED` (fallback by character position). Witness: `§TRAIN_CARD` video `t == D`
+   (no frozen last frame).
+3. **§G — a graphic for every card** (credits stay text): drawn shapes only, no stock images; the same words and numbers as v1's text cards.
+4. **§G3 — from our paper "The Server Is Dead" (`docs/MigrateComparisonPaper.md`).** Card 4 = its "Two Apps, One Kernel" infographic
+   (`docs/img/two_apps_one_kernel_infographic.png`, printed date "measured 2026-08-07", ERP + BIM legacies; its "~10×" is that paper's full-parity
+   count, the film's 18.6× is ERP lines built so far — the footer says which). New card READ MORE = the live paper's banner + its legacy-vs-ours
+   architecture panel (`capture_paper.js`, headless, GPU off). NOT used: `docs/img/chessfolding.jpg` (wikiHow) and `docs/img/server.png` (icon of
+   unknown licence) — not ours.
+5. **New card THE RELAY · 10,000 TILLS** = the paper's tills concept, recorded from its animated one-pager `docs/RetailScaleStory.html` (the flow
+   figure moved into a clean frame); the benchmark lines appear on their spoken words.
+6. **§G4 — two new cards after THE SHOP DAY:** OTHER ERPS · THE SAME DOOR and ONE KERNEL · MANY LENSES (rows P12–P14; alpha/concept/demonstrator
+   said on screen).
+
+## Sources added in v2 (rows)
+| row | level | text used | where |
+|---|---|---|---|
+| P11 | S | 10,000 tills · 20,000 ops (2 per till) · accept 4,597 ops/s ("~4,600") · re-push accepted 0 ("nothing counted twice") · "reconstructs the central position to the cent" · numbering partitioned: 90,000 docs, 0 collisions vs 89,991 under a global counter · SYNTHETIC benchmark | `build/erp/poc_pos_wan_scale.log` (16 Jun 2026), `W-POS-WAN-SCALE PASS` line + SCALABILITY TABLE + B3 + G1 |
+| P12 | S | Odoo 17 **tested** (masters, opening stock with its cost, trial balance, open invoices, bank); Business Central + SAP Business One **alpha** (demo data only, never a real company); "your old system is only ever read"; "loads it all at once or not at all" | `docs/MigrationGuide.md` header + "Choose your source" table |
+| P13 | S | W-NINJA-MIGRATE PASS 31/31: Odoo 17 demo → fresh tenant, 17 tables, 339 records | `docs/OdooMigration.md` §4 |
+| P14 | S | ERP (iDempiere) and BIM authoring (Bonsai) folded onto one SQLite-WASM kernel; every lens reads the same signed op-log, "a lens changes how you see the log, not what it says"; Kanban/Chat/Pivot = concept lenses on demo data; Till & Kitchen (uniCenta twin); Tenancy = demonstrator on the building's geometry | `docs/TwoAppsOneKernel.md`; `docs/ERPUserGuide.md` "the lens family" + Tenancy |
+| P15 | S | the paper's banner ("The Server Is Dead · The DB is the log is the kernel — in the browser") and architecture panel; the infographic (measured 2026-08-07) | live `red1oon.github.io/BIMCompiler/MigrateComparisonPaper/`, `docs/img/` |
+| P16 | S | the whole ERP opens to its menu 0.92 s cold / 0.57 s warm; Sales Order window 0.25 s cold (medians of 3 runs, this laptop) | `build/erp/logs_load/erp_load_20261011T214229.log` `§ERP_LOAD cold.tree_ms med:921.4`, `warm.tree_ms med:569.9`, `cold.win_sales_order_ms med:254.4` (12 Oct 2026) |
+| P17 | S | one sale folded locally 0.01 ms (167,219 sales/s); legacy single sale is round-trip bound and blocks offline (the network leg is a MODEL there → no "×-faster over the network" number on screen) | `build/erp/poc_remote_pos.log` `§RPOS-LOCAL`, `§RPOS DONE` (Jun 2026) |
+| P18 | S | open the books from a signed checkpoint 0.90 ms vs 47.70 ms replay from genesis, 53×, same result | `build/erp/period_close_drive.log` `§PCLOSE-BROWSER` (Jun 2026) |
+| P19 | S | honest counter: 1,000 ops in one commit on one machine — PostgreSQL durable 5.24 ms vs sql.js + hash chain 208.45 ms ("NOT a head-to-head") | `build/erp/bench_oplog_pg.log` `§BENCH` (Jun 2026); paper §A Speed & latency |
+7. **§G5 — new card HOW FAST** (red1: *"Are we also giving some measure of improvement and response times in its operation?"*), after THE SCALE:
+   structural difference (legacy: a round trip per click, blocked when the line is down; ours: the kernel answers in the tab) + P16–P19, the honest
+   counter voiced ("Our gain is over the network, not on the box" — first wording "We win…" was heard "We went", reworded). Values in `figures.S`.
+
+## §V2 RESULT (2026-12-10, logs read) — `~/Videos/Cutting_ERP_Bloat_EN_v2_2026-12-10.mp4` (6:56, 20 cards) + `…_mobile.mp4` (1280 px, 12 MB)
+`figures.log` (main fd5d00d39, same values as v1) · `cues.log` `§CUES cards=20 voiced=19 words=989` · `voice.log` `§VOICE_DONE cards=19 total=369.8s` ·
+`voice_asr.log` per-turn, every turn's words present after three rewords (card 14 "kanban"→"can bin", "tenancy"→"tendency" → "task boards",
+"leases on the building"; card 10 "We win" → "We went" → "Our gain is…"); "to the cent" heard "scent" (homophone, kept; its event waits on "books") ·
+`capture.log` `§CAP_TILLS isolated=true ready_at=1.01s` + `§CAP_PAPER` ×2 (the live paper stays light-themed even with colorScheme dark; shown as is) ·
+`diagrams.log`: 19 pictures, **102 `§DIAG_SYNC` events all heard, 0 ESTIMATED**, `§PANEL_OVERFLOW` none ×18 (first runs: shop-day line into the UAT
+column, lens label 280 > 260 px → moved/widened), `§DIAG_TEXT_OVERLAP` none, every `§DIAG_DURATION` = its card's voice span (±0.02 s; READ MORE held
+8 s by its cue `t`) · `train.log` `§TRAIN cards=20 T=416.28`, `§TRAIN_LOUD I=-16.8 LUFS`, video cards `t == D` 19 of 19 (the v1 gap: no frozen last
+frames) · `film_checks.log` decode 0, no black, > 2 s silence only READ MORE's last 2.5 s + the credits · `film_asr.log` **19/19 key phrases inside
+their slots** (matcher now finds cards by kicker; "12 gaps|twelve gaps" accepts digits or words).
+Known limits: the READ MORE card's 2.5 s reading pause; the paper's architecture panel is light-themed on the dark film; speed figures are from
+June/October runs (dated on screen), not re-run for this build.

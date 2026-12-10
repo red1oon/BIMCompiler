@@ -1,8 +1,26 @@
-§TRAIN_CARD 0 text D=10.15 voice=9.046
-§TRAIN_CARD 2 text D=14.17 voice=13.067
+§TRAIN_CARD 0 video p_quote.mp4 ss=0 t=10.15 D=10.15 voice=9.046 gain_db=6.0
+§TRAIN_CARD 1 video p_title.mp4 ss=0 t=10.19 D=10.19 voice=9.086 gain_db=7.7
+§TRAIN_CARD 2 video p_promise.mp4 ss=0 t=14.17 D=14.17 voice=13.067 gain_db=7.4
+§TRAIN_CARD 3 video p_weight.mp4 ss=0 t=23.09 D=23.09 voice=21.99 gain_db=7.7
+§TRAIN_CARD 4 video p_bloat.mp4 ss=0 t=11.82 D=11.82 voice=10.723 gain_db=6.8
+§TRAIN_CARD 5 video p_convert.mp4 ss=0 t=27.62 D=27.62 voice=26.522 gain_db=7.8
+§TRAIN_CARD 6 video p_screens.mp4 ss=0 t=31.35 D=31.35 voice=30.245 gain_db=7.8
+§TRAIN_CARD 7 video p_servers.mp4 ss=0 t=17.55 D=17.55 voice=16.448 gain_db=7.4
+§TRAIN_CARD 8 video p_tills.mp4 ss=0 t=25.01 D=25.01 voice=23.914 gain_db=7.4
+§TRAIN_CARD 9 video p_scale.mp4 ss=0 t=21.49 D=21.49 voice=20.389 gain_db=8.0
+§TRAIN_CARD 10 video p_speed.mp4 ss=0 t=43.26 D=43.26 voice=42.161 gain_db=7.5
+§TRAIN_CARD 11 video p_oracle.mp4 ss=0 t=27.72 D=27.72 voice=26.623 gain_db=7.5
+§TRAIN_CARD 12 video p_caught.mp4 ss=0 t=17.92 D=17.92 voice=16.819 gain_db=7.5
+§TRAIN_CARD 13 video p_shop.mp4 ss=0 t=25.92 D=25.92 voice=24.821 gain_db=8.2
+§TRAIN_CARD 14 video p_others.mp4 ss=0 t=26.87 D=26.87 voice=25.767 gain_db=7.5
+§TRAIN_CARD 15 video p_lenses.mp4 ss=0 t=21.65 D=21.65 voice=20.547 gain_db=7.8
+§TRAIN_CARD 16 video p_notproven.mp4 ss=0 t=16.35 D=16.35 voice=15.247 gain_db=7.6
+§TRAIN_CARD 17 video p_close.mp4 ss=0 t=12.28 D=12.28 voice=11.182 gain_db=7.5
+§TRAIN_CARD 18 video p_paper.mp4 ss=0 t=8.00 D=8.00 voice=5.189 gain_db=6.7
+§TRAIN_CARD 19 text D=7.00 voice=None
 §TRAIN_GUEST_CAPTIONS lines=0 cards=0
-§TRAIN_SUBS lines=40 file=/home/red1/.cache/film_cutting_bloat_work/train_subs.ass
-§TRAIN cards=15 T=287.26 out=/home/red1/Videos/Cutting_ERP_Bloat_EN_v1_2026-12-10.mp4
+§TRAIN_SUBS lines=58 file=/home/red1/.cache/film_cutting_bloat_work/train_subs.ass
+§TRAIN cards=20 T=416.28 out=/home/red1/Videos/Cutting_ERP_Bloat_EN_v2_2026-12-10.mp4
 §TRAIN_SLOT 0 play=0.80-10.97 kicker="1939  ·  ANTOINE DE SAINT-EXUPÉRY"
 §TRAIN_SLOT 1 play=11.77-21.95 kicker="BIM-OOTB  ·  A SHORT FILM"
 §TRAIN_SLOT 2 play=22.75-36.92 kicker="9 OCTOBER 2026  ·  THE PROMISE"
@@ -11,11 +29,16 @@
 §TRAIN_SLOT 5 play=74.24-101.87 kicker="CUT 1  ·  THE DATA"
 §TRAIN_SLOT 6 play=102.67-134.01 kicker="CUT 2  ·  THE SCREENS"
 §TRAIN_SLOT 7 play=134.81-152.36 kicker="CUT 3  ·  THE SERVERS"
-§TRAIN_SLOT 8 play=153.16-174.46 kicker="THE SCALE"
-§TRAIN_SLOT 9 play=175.26-202.98 kicker="THE JUDGE"
-§TRAIN_SLOT 10 play=203.78-221.70 kicker="WHAT IT CAUGHT"
-§TRAIN_SLOT 11 play=222.50-248.42 kicker="THE SHOP DAY"
-§TRAIN_SLOT 12 play=249.22-265.57 kicker="WHAT IS NOT PROVEN"
-§TRAIN_SLOT 13 play=266.37-278.66 kicker="NOTHING MORE TO TAKE AWAY"
-§TRAIN_SLOT 14 play=279.46-286.46 kicker="CREDITS"
+§TRAIN_SLOT 8 play=153.16-178.18 kicker="THE RELAY  ·  10,000 TILLS"
+§TRAIN_SLOT 9 play=178.98-200.48 kicker="THE SCALE"
+§TRAIN_SLOT 10 play=201.28-244.54 kicker="HOW FAST"
+§TRAIN_SLOT 11 play=245.34-273.06 kicker="THE JUDGE"
+§TRAIN_SLOT 12 play=273.86-291.78 kicker="WHAT IT CAUGHT"
+§TRAIN_SLOT 13 play=292.58-318.50 kicker="THE SHOP DAY"
+§TRAIN_SLOT 14 play=319.30-346.17 kicker="OTHER ERPS  ·  THE SAME DOOR"
+§TRAIN_SLOT 15 play=346.97-368.64 kicker="ONE KERNEL  ·  MANY LENSES"
+§TRAIN_SLOT 16 play=369.44-385.79 kicker="WHAT IS NOT PROVEN"
+§TRAIN_SLOT 17 play=386.59-398.88 kicker="NOTHING MORE TO TAKE AWAY"
+§TRAIN_SLOT 18 play=399.68-407.68 kicker="READ MORE"
+§TRAIN_SLOT 19 play=408.48-415.48 kicker="CREDITS"
 §TRAIN_LOUD I=-16.8 LUFS
