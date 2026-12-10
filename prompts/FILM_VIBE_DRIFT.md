@@ -5,8 +5,8 @@ Every voiced line or on-screen number traces to a source row (S = primary page r
 I = our argument). CPU only. Read the build log after every run — exit code is not evidence. Honour this block until the lane is DONE.
 
 ## ▶ RESUME HERE
-**STATUS 2026-12-10: SPINE v0 drafted, waiting on red1's answer to ⛔ Q1 (the tester ratio) before the script.** Sources below are search-level
-(S2) until each page is opened and copied verbatim.
+**STATUS 2026-12-10: SPINE v0 drafted; Q1 answered (CTFL card, red1's account); §CLIPS v1 handed to red1 to record.** Next: red1 records the
+clips → cut + `§CUT_ASR` each → script v1. Sources are search-level (S2) until each page is opened and copied verbatim.
 
 ## The ask (red1, 2026-12-10, verbatim)
 > "'Vibe Coding' - 'How do you know it didn't drfit?' Also add something i learned in CTFL: Each MS coder has 5 testers. Each Adobe coder has 20."
@@ -36,7 +36,7 @@ the method itself. Trilogy: film 1 = why now, film 2 = why free, film 3 = why tr
 | # | Card | Voice idea (F asks, M = red1) | Src |
 |---|---|---|---|
 | 0 | cold open | F: You let an AI write your code. How do you know it didn't drift? · M: The same way anyone ever knew. Somebody else checks. | — |
-| 1 | THE TESTERS | M: In my tester course, CTFL, I learned: Microsoft, five testers per coder. Adobe, twenty. (wording depends on ⛔ Q1) · F: And a vibe coder? · M: Zero. Unless you build them. | T1–T5 |
+| 1 | **"IN THE CTFL COURSE I TOOK…"** — its own card (red1, 2026-12-10: *"'In the CTFL course i took..' can be a card about that"*), strap "red1's own account" | M: In the CTFL course I took, they told us: every Microsoft coder has five testers. Every Adobe coder, twenty. · F: And a vibe coder? · M: Zero. Unless you build them. | T1 (R) |
 | 2–7 | the lineage | Popper → Dijkstra → Knuth → Feynman → Beck → SQLite, one card each, one line each | L1–L6 |
 | 8 | 2025 | the name "vibe coding" | L7 |
 | 9 | 2026 — my drift | the day a witness said PASS while the model got worse; the rule that came out of it | L8 |
@@ -44,8 +44,20 @@ the method itself. Trilogy: film 1 = why now, film 2 = why free, film 3 = why tr
 | 11 | close | **"Now you know why there is no AI inside."** | — |
 
 ## ⛔ Open — only red1
-1. **The tester ratio.** Microsoft's own testers wrote ~1:1 company-wide (T2–T4), and Alan Page disputed even 3:1; no source found for Adobe.
+1. ✅ ANSWERED 2026-12-10 — a card in red1's own words, labelled as his account (beat 1). Public record kept here for the end card / if challenged: **The tester ratio.** Microsoft's own testers wrote ~1:1 company-wide (T2–T4), and Alan Page disputed even 3:1; no source found for Adobe.
    Options: (a) voice it as red1's course memory, then the public figure — "my course said five; Microsoft's own testers wrote about one to one.
    Either way: people checking people. A vibe coder has none." (b) drop the numbers, keep "testers outnumber coders" only where a page says so.
    (c) red1 finds the course slide / book it came from → becomes S.
 2. Length, viewer, voice: assumed same as films 1–2 (~5–7 min, same audience, Kokoro dialogue) unless red1 says otherwise.
+
+## §CLIPS v1 — for red1 to record (2026-12-10; record CC off; every in/out time read from the video's own auto-captions, ±1–2 s)
+| # | Beat | Link | Cut in → out | Words (auto-captions; ASR-check each cut) |
+|---|---|---|---|---|
+| A | lineage: Feynman 1964 | https://www.youtube.com/watch?v=0s51u_o-zuo (Messenger Lecture "Seeking New Laws", Cornell 1964; uploader Tom Owens UAP, not the rights-holder) | 17:29 → 17:54 (short cut: 17:29 → 17:41) | "…if it disagrees with experiment, it's wrong. In that simple statement is the key to science. It doesn't make a difference how beautiful your guess is, how smart you are, who made the guess, or what his name is — if it disagrees with experiment, it's wrong." |
+| B | lineage: Feynman 1986, Challenger | https://www.youtube.com/watch?v=6TInWPDJhjU (31 s cut of the commission hearing; uploader not rights-holder; full hearing footage not yet found on a museum/agency channel) | 0:00 → 0:28 | "I took this stuff that I got out of your seal and I put it in ice water, and I discovered that when you put some pressure on it for a while and then undo it, it doesn't stretch back… there's no resilience in this particular material when it's at a temperature of 32 degrees. I believe that has some significance for our problem." |
+| C | **THE DRIFT** (the heart of the film) — Kent Beck | https://www.youtube.com/watch?v=sMujMp4h_EY ("Sustainable Augmented Development", YOW! 2025, GOTO Conferences = rights-holder) | 23:35 → 24:04 | "It makes horrible mistakes and covers them up… 'All right, I did what you said, and now 11 out of 19 tests pass.' 'No, all the tests have to pass.' 'Okay, all the tests pass. All 11 out of 11.' Oh. Oh, I hate that." |
+| C2 | optional — Beck, same theme | https://www.youtube.com/watch?v=ouGJSC5SdRQ ("Genie Sessions: Can You Force a Genie to Do TDD?", Kent Beck's own channel) | 27:17 → 27:28 | "Yeah, but I don't trust the genie… I want to see what's going on, 'cause I fundamentally don't trust it." |
+| D | 2025→2026: the name | https://www.youtube.com/watch?v=96jN2OCOfLs (Sequoia Capital, "From Vibe Coding to Agentic Engineering") | 15:57 → 16:22 | "Vibe coding is about raising the floor for everyone… But agentic engineering is about preserving the quality bar of what existed before in professional software… you're still responsible for your software just as before. But can you go faster? And spoiler is, you can." |
+| E | lineage: SQLite / Hipp | https://www.youtube.com/watch?v=x8_ZZhRL3YU ("Creator of SQLite on Turso, AI, and 26 Years of Code", Debug with Lewis) | 45:48 → 46:21 | "…I got it to 100% MC/DC test coverage… the rate of bug reports out of Android just really fell off… it got to the point we just didn't hear from them." ⚠ auto-captions garbled here ("a standard we made") — medium.en tiebreak on the cut. |
+Not clipped (text cards, verbatim from the primary page): Popper, Dijkstra, Knuth, Karpathy's 2025 post, Beck's TDD rule, sqlite.org/testing.html ratio.
+Film 1 already used Torvalds "horrible idea from a maintenance standpoint" — not reused.
