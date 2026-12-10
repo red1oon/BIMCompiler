@@ -133,3 +133,23 @@ plaque (year · name · what it solved, ≤ 6 words) on the word the voice names
 Shown three times: (1) the lineage section — the full climb, one plaque per giant card or as one long card; (2) "I walked in" — the climber
 reaches the shoulder, plaque "21 Oct 2025 · red1's fork"; (3) the close — the climber on the shoulder, lantern raised, the horizon lit:
 "If we see further…". Witness: every plaque `§DIAG_SYNC heard`, `§PANEL_OVERFLOW` none, plaques never overlap (`§DIAG_TEXT_OVERLAP` none).
+
+## More asks (red1, 2026-12-10, verbatim)
+> "also the core structure of how Modelling work with the BOM concept"
+
+## §BOM — how modelling works: the building as a recipe (sources; re-read at build time)
+| row | level | fact | source |
+|---|---|---|---|
+| B1 | R | "A BOM is a recipe: one parent, N children, each with a quantity. Each child can itself be a BOM — building → floor → room → furniture → leaf, recursively. Each level is atomic and self-contained." Three concerns never merge: WHAT (orders, categories, products) · HOW (BOMs, attribute sets, validation) · WHERE (the output DB for 4D–8D) | `CLAUDE.md` §BOM PRINCIPLE |
+| B2 | S | a real building (IFC) is "decomposed into a hierarchical Bill of Materials (BOM) with spatial tack offsets", "compiled back into 3D geometry through deterministic arithmetic", and "verified per-element against the original, with identity tracing through IFC GloballyUniqueId"; claim: zero positional drift, 1,653 element pairs, worst case 0.002 mm | `docs/SpatialCompilationPaper.md` L50, L62, L66 (priority 2026-03-30) |
+| B3 | S | manufacturing BOMs (SAP, iDempiere M_BOM / M_BOM_Line) are "quantitative (how many of each part) but not spatial (where each part goes)"; the contribution = "adding spatial tack offsets to the BOM convention" | same, L106-108 |
+| B4 | S | the closest relative the paper itself names: URDF (robots) — "links and joints with parent-child transforms", forward kinematics accumulating transforms | same, L88 |
+| B5 | R | the Modeller's job (red1, 2026-09-27): "leave fine detail creative authoring to those models that users are familiar with but to bring to us to assemble and hand off all the rest" · "we take any object and mould it further" | memory `project_modeller_assemble_handoff_strategy.md`; `docs/RED_PILL.md` §1 |
+| B6 | S | Modeller geometry = "a deterministic fold over a signed operation log" (defensive publication 2026-06-18) + a typed dependency graph over real IFC relations that gates every edit's cascade (2026-07-13) — "lets the Modeller open a complete, real, production IFC and safely edit part of it" | `docs/ModellerKernelFold.md` header |
+| B7 | S2 | the giants of the BOM: Material Requirements Planning (Joseph Orlicky, *Material Requirements Planning*, 1975) — TO VERIFY on a source page; Compiere / iDempiere M_BOM (Jörg Janke → iDempiere) — the paper cites [14] | to verify before voicing B7's year |
+**Beat placement (§SP1 6b, after "what we extended — the layout"):** THE RECIPE. Diagram L5: the building card unfolds into a recursive tree —
+building → storey → room → furniture → leaf — each node a chip "parent · children × qty · tack offset"; the giants' handholds on the climb add
+B7 (MRP 1975, M_BOM) and B4 (URDF). Then recompile: every element flies back to its place, a counter "1,653 pairs · worst 0.002 mm" (the paper's
+claim, labelled so). Then the Modeller: a user's edit becomes one row on the signed log and the geometry is re-folded from it (B6); "authoring
+stays in the tools people know — we assemble and hand off" (B5). Honest line: the paper's own words "not spatial" are what it adds; the
+tree-of-transforms idea is URDF's, credited on screen.
