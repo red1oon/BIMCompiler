@@ -12,7 +12,8 @@ one until §6 marks it verified.
 
 ## ▶ RESUME HERE (2026-12-10)
 Spec written, nothing built. Next: §7 step 1 (re-run the four existing witnesses, record verdicts in §2).
-Open owner question: ⛔ §5 C2, which carbon factor database.
+§5 C2 researched (§5.1): ÖKOBAUDAT fits the data, but its terms allow passing on only UNMODIFIED data, so the repo
+ships dataset references, never values; the user loads the free CSV. Owner option: write to BBSR for an extract permission.
 
 ## §0 Origin
 Owner, 2026-12-10, pasted an outside summary: EU AEC firms adopt AI through (1) data walls / local execution,
@@ -105,8 +106,9 @@ EN 15804 (product EPDs or a generic database), reported per module, not as one t
   `thickness_m` from `material_layers`. Mass = volume × density from the factor file. Log
   `§6D_WLC_QTY element=… material=… m3=… kg=…`.
 - C2 **Factor file per material category**, new `templates_EU/6D_wlc.json`: per category {module → value},
-  declared unit, density, and `source_id` + `source_url` per value. ⛔ **Owner question: which database.**
-  Recommendation: ÖKOBAUDAT (German, publicly downloadable; licence terms to verify, §6). No value without a source.
+  declared unit, density, and `source_id` + `source_url` per value. No value without a source.
+  **Decided by §5.1:** the template holds ÖKOBAUDAT dataset UUIDs + version per category, NOT values; values are
+  read at run time from the user's own copy of the ÖKOBAUDAT CSV, and its SHA-256 goes into the run receipt (S6).
 - C3 **Material name → category**, the order from `feedback_unstated_value_best_guess_yellow.md`: evidence (IFC
   material name) → method (match table) → type convention (IFC class default) → YELLOW default the user can
   switch. Every element carries which rung decided it. Buildings with 0 materials run entirely on rung 3/4,
@@ -125,12 +127,48 @@ EN 15804 (product EPDs or a generic database), reported per module, not as one t
 share of elements matched by material shown; not a certified LCA". The ICE/Malaysia template stays as is for
 existing users; the EU file is a separate template set.
 
+### §5.1 ÖKOBAUDAT — terms and data, read 2026-12-10
+**Terms of use** (Manual v2.1, 28.06.2021 corr. 20.11.2023, §3.4.2; German Handbuch 2021 §3.4.2; same text on
+https://oekobaudat.de/en/guidance/data-users.html). Verbatim:
+- EN: "The BMWSB provides the ÖKOBAUDAT data free of charge and without any restrictions. They are primarily
+  intended for performing life cycle assessment of buildings." DE (2021): "… kostenfrei und uneingeschränkt **zum
+  Zwecke der** Berechnung von Gebäudeökobilanzen zur Verfügung."
+- EN: "The free distribution of unmodified data is permitted, provided that the source is named." DE: "Eine
+  unmodifizierte kostenfreie Weitergabe ist unter Nennung der Quelle zulässig."
+- EN: "ÖKOBAUDAT is not permitted for performing life cycle assessment of building products." (changed 2023 from
+  "not designed"; we do building LCA, not product LCA, so this does not touch us.)
+- No liability: "A liability for deficiencies in the data, in particular also for consequential damages, is not
+  taken over by BMWSB/BBSR. This also applies in the case of the transfer of data to data users (third parties)."
+- **Not addressed anywhere read:** a named licence (no CC-BY / Datenlizenz Deutschland), modified or extracted
+  data, commercial use, separate terms for the ecoinvent-based or Sphera/GaBi-based datasets.
+**Consequence for an MIT repo.** Copying GWP values into a JSON file is an extract, i.e. modified data, which the
+terms do not permit; MIT also allows paid resale, the terms say "kostenfrei" (free of charge). So the repo does
+not carry values. It carries dataset UUIDs (references, not data) and a loader for the user's own download.
+Fits local-first: the user fetches a free government file once, nothing is redistributed by us.
+Owner option (outward action, owner's call): ask BBSR in writing for permission to ship an extract.
+**The data** (CSV export of release 2024-III, downloaded 2026-12-10, 52 MB, latin-1, `;`-separated; URL
+`https://www.oekobaudat.de/OEKOBAU.DAT/resource/datastocks/bca3670a-8dcf-44d0-be1f-0633d9ba1a75/exportCSV`;
+generic database last updated 2024-10-02 per the downloads page):
+- 45,087 rows = 4,326 datasets × their declared modules; one row per (dataset, module) in column `Modul`.
+- Modules present: A1-A3 3,850 · A4 2,964 · A5 3,029 · B1-B7 1,749–2,256 each · C1 3,634 · C2 4,068 · C3 4,192 ·
+  C4 3,883 · D 4,392 (plus split A1/A2/A3 on 509).
+- GWP columns: `GWP` (A1 method) and `GWPtotal (A2)` / `GWPfossil (A2)` / `GWPbiogenic (A2)` / `GWPluluc (A2)`;
+  4,318 of 4,326 datasets declare EN 15804+A2 conformity (2 A1 only, 6 other).
+- Conversion columns we need for C1: `Bezugsgroesse`/`Bezugseinheit` (declared unit: pcs 1,827, m² 1,047, kg 785,
+  m³ 503, m 102), `Rohdichte (kg/m3)`, `Flaechengewicht (kg/m2)`, `Schichtdicke (m)`, `Umrechungsfaktor auf 1kg`.
+- Types: average 2,096 · specific (one maker's EPD) 1,566 · generic 589 · template 52 · representative 23.
+  Background database: GaBi/Sphera 3,626, ecoinvent 699.
+- Categories are German paths in `Kategorie (original)` (e.g. 'Mineralische Baustoffe' / …); `Kategorie (en)` empty.
+- Example (generic, A2): "Foam concrete insulation boards", 1 m³, ρ 80: GWPtotal A1-A3 45.02, A4 0.87, A5 10.40 kgCO2e.
+**C2/C3 rule from this:** map our material categories to **generic** (or average) datasets first; a specific
+(manufacturer) dataset only when the user picks one, which is also where a DPP id would attach (§3 B2).
+
 ## §6 Facts to verify at the source before any README line cites them
 - EU AI Act: whether a deterministic, no-ML tool is an "AI system" at all (Art. 3 definition); Art. 50 dates.
 - Delegated Regulation (EU) 2026/52 (whole-life carbon method) and the EPBD 2028/2030 thresholds.
 - Revised CPR application date; whether DPP duties fall on the manufacturer.
 - Digital Building Logbook: whether any EU format or schema exists yet.
-- ÖKOBAUDAT licence for redistributing factors inside an MIT repo.
+- ✅ ÖKOBAUDAT licence — read 2026-12-10, see §5.1 (unmodified redistribution only; values not shipped).
 - Amended Product Liability Directive: whether it covers software as a product.
 
 ## §7 Order of work
@@ -142,4 +180,5 @@ existing users; the EU file is a separate template set.
 6. §5 carbon C1–C6, after the ⛔ C2 answer.
 
 ## Changelog
+- 2026-12-10 §5.1 ÖKOBAUDAT terms (verbatim) + CSV 2024-III profile; C2 decided: ship UUIDs, user loads CSV.
 - 2026-12-10 created from the owner's pasted EU summary + review; carbon kept out of statements (owner).
