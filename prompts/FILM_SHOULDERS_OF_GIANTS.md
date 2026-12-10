@@ -1,0 +1,135 @@
+# ⚠ DO NOT REMOVE — FILM 6 "ON THE SHOULDERS OF GIANTS — how a building fits in a browser tab" — SPEC, 2026-12-10
+Scope: the sixth red1 story documentary, FILM STYLE 2 (`prompts/FILM_NARRATION.md` ## ▶ PLAYBOOK D = the build standard; story method =
+`prompts/FILM_VIBE_TO_WITNESS.md` §PLAYBOOK). Subject: how IFC spatial data is laid out in SQLite here, why that loads fast with WASM in a PWA, and
+how the local records make history, section cut, clash, Find, Time Machine and film preview free and serverless — told as a lineage of the people
+who did each piece first. Every voiced line and on-screen number traces to a row below. CPU only, except the GPU captures in §CAP (only after the
+driver reboot, see §CAP). Read the build log after every run — exit code is not evidence. Honour this block until the lane is DONE.
+
+## ▶ RESUME HERE
+**STATUS 2026-12-10: spec + spine + harvest + capture list written; script v1 = §SCRIPT below. NOT BUILT.** Blocked for the GPU captures only:
+`nvidia-smi` → "Driver/library version mismatch" (kernel module 595.99.02 loaded, userspace libs 595.112.07 installed by an unattended upgrade
+on 2026-12-10) → GPU contexts fail until the machine is rebooted (red1's call). Everything else (cards, diagrams, harvested clips) is CPU.
+Next: red1 reads §SP1 → build v1 with harvested clips + diagrams, GPU slots as titled placeholders → captures after reboot → v2.
+
+## The asks (red1, 2026-12-10, verbatim)
+> "Try and harvest for ready snips in done films. The main crucial eventful story is to study how the IFC spatial data is arranged in SQLite,
+> showing any novelty in our approach to ensure fast loading, corelation with WASM, kernel oplog for fast free ops such as history, TM, film
+> preview, section cut, Clash/Find navigation etc. Use GPU to get some snapshot or clip where needed."
+> "ALso reconfirm if any prior IFC art by other BIM projects"
+> "Do present the comparitive art with others in the most high quality documentary as can be, to spur rigoruos innovative spirit. Humbly it is
+> not our work entirely but standing on the shoulders of giants and extrapolating around certain core ideas ie PWA and WASM"
+
+## §TRUTH — corrections the study forced (read before writing any line)
+1. **Not everything runs on the signed op-log.** `kernel_ops` (same SQLite file, SHA-256 chain + ECDSA P-256) carries edits: history/undo/branches
+   and SECTION_CUT (`viewer/section_cut.js:805` commitOp). **Time Machine** writes its own schedule tables — "schedule-table writes never go
+   through it" (`viewer/schedule_author.js:3635`). **Film preview (CPE)** — "recordEvent is the read-only channel, so this never touches
+   kernel_ops" (`viewer/cinema_path_editor.js:1301`); **Find history** likewise (`viewer/nf_ui_history.js:369-376`). **Clash** builds an R-tree
+   in the tab from `element_transforms` (`viewer/measure.js:112-124`). The true line: *one SQLite file, three kinds of record — the signed log for
+   edits, tables for the schedule, read-only view logs for looking around — all local, no server.* (verified in bim-ootb origin/main 2026-12-10)
+2. **HTTP range streaming is bundled (sql.js-httpvfs) but not switched on**: no assignment of `_useRangeStream`/`_rangeDb` on origin/main
+   (grep 2026-12-10). Never claim it live.
+3. **Hospital cold load → first interactive frame is UNMEASURED** (`FILM_VS_AI_SLOP.md` §SPEED, TODO `§LOAD_TO_INTERACTIVE`). Capture C2 below
+   measures it; until then no Hospital load time is voiced.
+4. The project's own docs: "No single technique here is novel in isolation" (`docs/MigrateComparisonPaper.md` L602); `BrowserScaleBenchmark.md`
+   §PRIOR_ART forbids "first", "only", "no one has attempted". `docs/AboutMore` says "No existing project combines them…" with no survey — NOT
+   repeated in this film (flagged to red1).
+
+## Sources — the giants (prior art, one search pass 2026-12-10; URL opened unless marked)
+| row | who · what | year (source) | the film says |
+|---|---|---|---|
+| G0 | Isaac Newton, letter to Robert Hooke: "If I have seen further it is by standing on the shoulders of Giants" (image from Bernard of Chartres, via John of Salisbury, *Metalogicon*, 1159) | 5 Feb 1675/6 — **TO VERIFY on a primary/S2 page before the build** (Historical Society of Pennsylvania holds the letter) | opener |
+| G1 | BIMserver (Beetz et al.): an IFC model server with per-object revisions, BerkeleyDB | 2010/2011 (search snippets, papers not opened → S2-) | "the building lived on a server" |
+| G2 | BIMRL (Solihin et al.): IFC into a simplified relational star schema (Oracle Spatial), for rule checking | 2017 (snippet; repo `github.com/jdimyadi/BIMRL-DBETL` opened, no dates) | "in a relational database" |
+| G3 | buildingSMART forum "IFC SQLite support" (an experimental SQLite form listed); ifcSQL (bsbock, MS SQL Server) | 4 Oct 2019 / 20 Jun 2019 (forums.buildingsmart.org threads 1883, 1524) | "the standard's own people asked for SQLite" |
+| G4 | Ink & Switch, "Local-first software" (Kleppmann, Wiggins, van Hardenberg, McGranaghan): seven ideals, the network optional | Apr 2019 (inkandswitch.com/essay/local-first) | the umbrella idea |
+| G5 | phiresky, sql.js-httpvfs: SQLite compiled to WASM reads a database from static hosting by HTTP Range requests | 17 Apr 2021 (his blog post) — we bundle it (Apache-2.0, `viewer/THIRD_PARTY_NOTICES`) | "a database with no server, over plain web hosting" |
+| G6 | Dion Moult, IfcOpenShell: "Experimental support for storage of IFC in MySQL and SQLite"; "The BlenderBIM Add-on now supports loading IFCSQLite files!" | **2023-06-09 / 2023-06-26 — verified in git** (`~/IfcOpenShell` log, author Dion Moult); OSArch thread 1535 | "IFC in SQLite, done, in the open" |
+| G7 | Bonsai IfcGit (+ Bruno Postle's ifcmerge): git history, branches and 3-way merge for IFC | Mar 2023 (OSArch post) / ifcmerge © 2022 (README) | "history and branches for buildings" |
+| G8 | web-ifc / IFC.js / That Open Company: IFC parsed in the browser by C++ compiled to WASM; the compact Fragments format | year not found in the pages opened | "IFC in the browser, through WASM" — and our extractor is built ON web-ifc |
+| G9 | xeokit (Creoox): IFC → XKT compact binary for fast browser viewing | year not found | "fast browser BIM" |
+| G10 | Bentley iTwin iModel: "a standard SQLite file" with geometry; changesets chained by a hash of parent + content; local briefcases | year not found (itwinjs.org briefcases / imodelsfordevelopers) | the closest relative: a BIM model that IS a SQLite file with a chained history — hub-centred |
+| G11 | Autodesk APS: model property metadata in a downloadable SQLite file | blog 10 Aug 2020 (aps.autodesk.com) | "even the giants keep metadata in SQLite" |
+| G12 | Speckle: a local SQLite object cache (SQLiteTransport) | year not found | (optional) |
+| G13 | PWA + WASM building blocks: the film-4 timeline `p_pwa_timeline.mp4` (W3C WebAssembly Rec 2019, Service Worker/PWA 2015, IndexedDB, SQLite-WASM 2022-11-16, Web Crypto…) | rows T1–T5/A6/A6b of `prompts/FILM_HOLY_GRAIL.md` §C1 | the two core ideas red1 names |
+| R1 | **red1's own prior art**: fork `github.com/red1oon/IfcOpenShell`, branch `feature/IFC4_DB` — first commit **2025-10-21** "Add Federation module - multi-model spatial indexing" (SQLite R-tree federated queries `spatial_index.py`), DB-driven clash prefilter (2025-10-21..24), IFC4 extraction 48,428 elements (2025-10-26), FTS5 search (2025-11-09), distance LOD (2026-04-11) | verified in git 2026-12-10 | "I walked in on 21 October 2025" |
+| R2 | Spatial Compilation paper, priority date 2026-03-30 (commit 28634f9): BOM decomposition + recompilation, "zero positional drift across 1,653 element pairs … worst-case 0.002 mm" | `docs/SpatialCompilationPaper.md` L12-19, L50 (its claim; it does not cite IfcSQL/BIMRL/phiresky — note, not voiced) | the compile step |
+
+## Sources — ours, measured (verified 2026-12-10 unless dated)
+| row | fact | source |
+|---|---|---|
+| O1 | One extractor core (JS, on web-ifc WASM) runs in Node AND in the browser tab ("same as browser Drop IFC save") | `scripts/ifc_extract_core.js` header L1-3; `scripts/extractIFC2DB.js:2-12` |
+| O2 | Layout: `elements_meta` (guid PK, class, name, storey, discipline, material) · `element_transforms` (centre, rotation, bbox) · `element_instances` (guid → geometry_hash) · `component_geometries` (geometry_hash PK, vertices BLOB, faces BLOB) · `spatial_structure` (site/building/storey/space tree, parent_guid) · `rel_contained_in_space` · 4D `schedules/tasks/task_elements/task_sequences`; the IFC GlobalId is the key everywhere | `sqlite3 deploy/buildings/Duplex_extracted.db .schema` |
+| O3 | Geometry hashed at extraction (FNV-1a over centred vertices + indices); vertices stored centred, placement in the transform; viewer draws `THREE.InstancedMesh` per shared shape | `ifc_extract_core.js` ~L60-70, ~L480-490; `viewer/streaming.js:567, 3032` |
+| O4 | **Hospital: 63,182 placed elements share 20,609 meshes (3.1×)** | sqlite3 on `deploy/buildings/Hospital_extracted.db`, 2026-12-10 |
+| O5 | **Hospital file 262.7 MB, of which 228 MB is geometry (87 %); meta.db 22.4 MB; positions.bin 1.5 MB (24 bytes/element: centre + box)** | `ls -la` + sqlite3 sum(length) 2026-12-10; `scripts/split_db.sh` L53-68 |
+| O6 | Load order: positions.bin (every box at once) → meta.db (panels, queries, 4D/5D/clash ready) → geo.db (meshes, nearest first) | `viewer/streaming.js:3731` (§S260b), L484; `deploy/OCI_UPLOAD.md` |
+| O7 | Scale, measured: Civil Works road + bridge (NEVER say "JELAPANG" on screen) 10,413 elements, 22.0 M vertices, 8.5 M triangles, load to COMPLETE 36.5 s headless on an RTX 4060 laptop; heap ≈ 0.173 GB per million vertices (r = 0.997, 3 buildings, indicative) | `docs/BrowserScaleBenchmark.md` L50-52, L108-109 (2026-10-06) |
+| O8 | `kernel_ops` table in the same SQLite file: SHA-256 chained, ECDSA P-256 signed (non-extractable key); undo flips `undone`, nothing deleted | `erp/kernel_ops.js:11-33`, `erp/erp_signer.js:1-10`, `viewer/universal_history.js:332` |
+| O9 | Clash broad phase: an R-tree built in the tab, 122,330 rows in 2,288 ms (one model) | `prompts/CPE_4D_PERF_MEM_FINDINGS.md` ~L698 (2026-09-15) |
+| O10 | Phone: "Longest freeze after the model arrives: 5.6 s → 0.6 s" (phone profile, headless) | `scripts/film_phone_fast/logs/rc4/cues.tsv:2` (in `/tmp/wt-2d-film-bc`) — re-read before use |
+
+## §SP1 — SPINE (lineage first, then ours, then the honest line)
+0. **Opener** — Newton 1675/6 quote card (G0). F voices it.
+1. **Title** — *On the Shoulders of Giants* · "how a building fits in a browser tab". M: "None of this is ours alone."
+2. **The problem** — a hospital is 63,182 things (O4); for decades a building like that lived on a server (G1).
+3. **THE GIANTS, one card each, year chips, respect** (G1 → G11 in time order): server (2010) → relational (2017) → the standard asks for SQLite
+   (2019) → local-first (2019) → SQLite over plain hosting (2021) → IFC in SQLite, in the open (2023) → history for IFC (2023) → IFC in the
+   browser, WASM (web-ifc) → the closest relative: a BIM model that is a SQLite file with a chained history (iModel). Each card: what they solved,
+   in their words where a page gives them.
+4. **The two core ideas** — PWA + WASM: the film-4 timeline (G13), voiced as the ground everything stands on.
+5. **I walked in** — 21 Oct 2025, the fork's SQLite R-tree federation (R1); 30 Mar 2026 the Spatial Compilation paper (R2).
+6. **What we extended — the layout** (diagram L1): IFC → one extractor in the tab (O1) → the tables (O2), GlobalId everywhere.
+7. **One mesh, many places** (diagram L2): 63,182 → 20,609, 3.1× (O3, O4).
+8. **Where the bytes are, and the load order** (diagram L3 + harvested phone clip H1): 87 % geometry; 1.5 MB of boxes first (O5, O6, O10).
+9. **WASM and memory** — the scale card (O7); then capture C2 (Hospital load, the first `§LOAD_TO_INTERACTIVE`).
+10. **One file, three kinds of record** (diagram L4, §TRUTH 1): signed log for edits · schedule tables · read-only view logs.
+11. **Free and local, shown** — harvested: clash cards (H2), Time Machine (H3), "go there" to an element (H4), red1's own voice over a bake (H5);
+    captured: history scroller on a building (C3), section cut today (C4), Find → jump (C5).
+12. **The comparison card** — matrix: rows = G-players + ours; columns = SQL store · in the browser · WASM · range reads · shared meshes ·
+    history log · signed · no server. Cells Y/P/N/? ONLY from the rows above ("?" where the search found nothing — said so on screen).
+13. **What is not new / what might be different** — blunt list, then "no equal found in one search pass — not proof of absence" (§TRUTH 4).
+14. **Not proven** — Hospital load (until C2), range streaming off, phone limit unverified.
+15. **Close** — back to Newton: "If we see further, it is because of them. Now it is your turn." (R, red1's spirit: spur rigorous innovation)
+16. Credits — every giant named again, with year.
+
+## §HARVEST — clips from done films (inventory 2026-12-10; each cut is re-checked by `§CUT_ASR` + a frame before use)
+| id | file | range | what | caveat |
+|---|---|---|---|---|
+| H1 | `~/Videos/Phone_fast_FILM-M1_EN_rc4.mp4` | 6.80–9.30 (+9.30–14.50) | phone: "5.6 s → 0.6 s", panels open | phone profile, headless — keep the on-screen label |
+| H2 | `~/Downloads/Hospital_FULL_HIRES.mp4` | ~126–129, 158–164 | clash cards "270 mesh-true clashes", "38 Fire Protection" | silent; start after the labour counter (~126 s) |
+| H3 | `~/Videos/4D.mp4` | 14–19, 48–54 | Time Machine editor, what-if | crop the browser tab strip (a messaging tab is visible) |
+| H4 | `~/Videos/Site_work_clash_reply_EN_rc2.mp4` | 35.73–43.03 | open at the clash, route from the entrance | relay mocked (say so); check names on screen |
+| H5 | `~/Videos/HospitalNarrative.mp4` | 169.90–187.10 | red1's own voice: "very fast, very quick, on the fly, air gap…" | raw speech, caption it |
+| H6 | `~/Videos/film_assets/holy_grail/p_pwa_timeline.mp4` | whole | PWA/WASM timeline | own; reuse as is |
+| H7 | `~/Videos/film_assets/holy_grail/p_stack.mp4` / `cutting_bloat/p_servers.mp4` | whole | servers fold into the tab, "IFC → SQLite" chip | own |
+| — | NOT USABLE: Monty Python / Jobs clips (third party); `Bake_of_3_projects` (private client name on a card); Jebel films (private) | | | |
+
+## §CAP — new GPU captures (after reboot; headless Chrome, Xvfb + `env -u DBUS_SESSION_BUS_ADDRESS`; nothing beside a live red1 bake)
+C1 IFC dropped into the Modeller tab → extraction progress → tables (topic 1 has NO surviving clip) · C2 Hospital cold load from the sandbox
+(`http://localhost:8399/viewer/viewer.html?db=/buildings/Hospital_extracted.db`): boxes → panels → meshes, with `§LOAD_TO_INTERACTIVE` logged
+(fills §TRUTH 3) · C3 the history scroller over building edits + Undo (no BIM clip exists) · C4 section cut on today's UI · C5 Find → jump to an
+element. Each capture logs its `§` lines; the film quotes only those. Fallback without GPU: software rendering for C1/C3/C5 on Duplex only.
+
+## More asks (red1, 2026-12-10, verbatim)
+> "also present any limitations and our notes and resolutions" · "Able to animate a dwarf climbing a giant arm and shoulders while lining out each tech"
+
+## §LIM — limitations, our notes and resolutions (a card pair: "what bit us" → "what we did" → "still open"; every row re-read at build time)
+| row | limit (our own note) | resolution | still open | source |
+|---|---|---|---|---|
+| L1 | memory, not drawing, is the wall: heap ≈ 0.17 GB per million vertices; Civil Works peaks 3.4–3.8 GB | DLOD (frustum cull), the meta/geo split, §MESH_SLIM 661 → 396 MB, a roof layer 10.1 s → 33 ms | DLOD saves draws, frees no memory; streaming by station = the growth path | `docs/BrowserScaleBenchmark.md` L49-63, L108-109 (2026-10-06); `CLAUDE.md` §PERF BUDGET |
+| L2 | sql.js holds the whole DB in memory | split: boxes (1.5 MB) → meta (22 MB) → geometry, nearest first | HTTP range reads bundled but not switched on (§TRUTH 2) | O5, O6 |
+| L3 | phones: boot JavaScript too heavy | 9.78 MB → 4.89 MB (2026-11-28) [another line of the same file says 3.90 MB — RE-VERIFY which is current] | target ≤ 3 MB not met; phone tab limit (~0.6 GB) unverified | `prompts/MOBILE_PERF.md` L19, L85 |
+| L4 | first-bake speed: "ours is faster" is FALSE for a first bake | the claim is limited to the interactive viewer after load and re-use | Hospital load-to-interactive unmeasured until C2 | `prompts/FILM_VS_AI_SLOP.md` §SPEED L40-43 |
+| L5 | openings carried as "ghosts" (metadata + transform, no mesh) | saves geometry | — (a design note, voiced only if it fits) | `ifc_extract_core.js` L491-497 (2026-08-03) |
+| L6 | the schedule and the view logs are not on the signed log | by design: the signed log is for edits; schedule tables + read-only view logs keep looking around free | a signed schedule history is not built | §TRUTH 1 |
+Voice rule: each limit is said in one sentence, then its resolution, then "still open" — no softening.
+
+## §D0 — THE CLIMB (the film's visual thread; `diagrams.py` job `climb`, drawn shapes only, original art)
+A giant in profile (flat polygons, warm stone tone), one arm angled down like a ramp, the shoulder a ledge, the head looking out to a far horizon.
+A small figure (a dwarf with a lantern) climbs from the hand up the forearm, the elbow, the upper arm, to the shoulder. Along the arm sit
+HANDHOLDS, one per giant in time order (G1 2010 BIMserver · G2 2017 BIMRL · G3 2019 buildingSMART SQLite · G4 2019 local-first · G5 2021
+SQLite over HTTP · G6 2023 IFC in SQLite · G7 2023 IfcGit · G8 web-ifc / WASM · G13 PWA + WASM · G10 iModel); each handhold lights up with a
+plaque (year · name · what it solved, ≤ 6 words) on the word the voice names it (`at(card, turn, word)`), and the climber steps onto it.
+Shown three times: (1) the lineage section — the full climb, one plaque per giant card or as one long card; (2) "I walked in" — the climber
+reaches the shoulder, plaque "21 Oct 2025 · red1's fork"; (3) the close — the climber on the shoulder, lantern raised, the horizon lit:
+"If we see further…". Witness: every plaque `§DIAG_SYNC heard`, `§PANEL_OVERFLOW` none, plaques never overlap (`§DIAG_TEXT_OVERLAP` none).
