@@ -3,8 +3,8 @@
 # Read the log after every run; the exit code is not evidence.
 
 ## ▶ RESUME HERE
-**STATUS 2026-12-11: spec opened; sources being gathered (Tao rows done, the geometry-hell rows pending a git-history read). NOT BUILT.**
-Next: fill §HELL from the record → write §SP1 spine → red1 reads → build per PLAYBOOK D (copy `scripts/film_shoulders_giants/`).
+**STATUS 2026-12-11: spec + sources + §HELL (21 episodes from git) + §SP1 spine v0 written. NOT BUILT.**
+Next: red1 reads §SP1 → read Tao's Mathstodon post first-hand (T1) → build per PLAYBOOK D (copy `scripts/film_shoulders_giants/`; the hell illustration = `diagrams.py`, every chip = a row here).
 
 ## The asks (red1, 2026-12-11, verbatim)
 > "Perhaps a 'How Does AI Think?' - Using a Language model to figure out a BIM model is a tricky journey and here is why.. (my suggestion)"
