@@ -7,24 +7,10 @@
    "hold": 2.0,
    "source": "Terre des hommes (1939), ch. III \u00b7 tr. Lewis Galanti\u00e8re, Wind, Sand and Stars (1939) \u00b7 as given on Wikiquote",
    "media": {
-    "type": "text",
-    "lines": [
-     [
-      "\u201cIt seems that perfection is attained,",
-      46,
-      "#F3EEE8"
-     ],
-     [
-      "not when there is nothing more to add,",
-      46,
-      "#F3EEE8"
-     ],
-     [
-      "but when there is nothing more to take away.\u201d",
-      46,
-      "#FF6B78"
-     ]
-    ]
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/cutting_bloat/p_quote.mp4",
+    "ss": 0,
+    "t": null
    },
    "say": [
     "F: In 1939, a pilot wrote about the aeroplane: perfection is attained, not when there is nothing more to add, but when there is nothing more to take away."
@@ -35,7 +21,9 @@
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
     "PostgreSQL": "Postgres Q. L.",
-    "Saint-Exup\u00e9ry": "Saint Exupery"
+    "Saint-Exup\u00e9ry": "Saint Exupery",
+    "IFC": "I. F. C.",
+    "SAP": "S. A. P."
    }
   },
   {
@@ -44,24 +32,10 @@
    "source": "",
    "hold": 2.5,
    "media": {
-    "type": "text",
-    "lines": [
-     [
-      "Cutting",
-      60,
-      "#F3EEE8"
-     ],
-     [
-      "ERP Bloat",
-      92,
-      "#FF6B78"
-     ],
-     [
-      "how we convert iDempiere to SQLite",
-      34,
-      "#8a94a6"
-     ]
-    ]
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/cutting_bloat/p_title.mp4",
+    "ss": 0,
+    "t": null
    },
    "say": [
     "M: Last film ended with a promise: the twin. This is how we built it.",
@@ -73,7 +47,9 @@
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
     "PostgreSQL": "Postgres Q. L.",
-    "Saint-Exup\u00e9ry": "Saint Exupery"
+    "Saint-Exup\u00e9ry": "Saint Exupery",
+    "IFC": "I. F. C.",
+    "SAP": "S. A. P."
    }
   },
   {
@@ -81,29 +57,10 @@
    "headline": "the twin cannot differ",
    "source": "red1\u2019s own words, the project\u2019s cardinal rule (CLAUDE.md, SQLiteIDEMPIERE.md)",
    "media": {
-    "type": "text",
-    "lines": [
-     [
-      "\u201cSQLite cannot be diff from legacy ops.\u201d",
-      46,
-      "#F3EEE8"
-     ],
-     [
-      "\u201cEven L&F \u2014",
-      46,
-      "#F3EEE8"
-     ],
-     [
-      "this is the whole idea for zero impact on users.\u201d",
-      40,
-      "#FF6B78"
-     ],
-     [
-      "L&F = look and feel",
-      26,
-      "#8a94a6"
-     ]
-    ]
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/cutting_bloat/p_promise.mp4",
+    "ss": 0,
+    "t": null
    },
    "say": [
     "F: What did you promise?",
@@ -116,7 +73,9 @@
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
     "PostgreSQL": "Postgres Q. L.",
-    "Saint-Exup\u00e9ry": "Saint Exupery"
+    "Saint-Exup\u00e9ry": "Saint Exupery",
+    "IFC": "I. F. C.",
+    "SAP": "S. A. P."
    }
   },
   {
@@ -124,29 +83,10 @@
    "headline": "the weight of the old one",
    "source": "iDempiere source @87968daa73 \u00b7 the pilot\u2019s installed server \u00b7 its PostgreSQL \u00b7 measure_footprint.log",
    "media": {
-    "type": "text",
-    "lines": [
-     [
-      "1,427,147 lines of Java",
-      56,
-      "#F3EEE8"
-     ],
-     [
-      "in 4,465 files",
-      32,
-      "#8a94a6"
-     ],
-     [
-      "a 528 MB server  \u00b7  487 jar files",
-      44,
-      "#F3EEE8"
-     ],
-     [
-      "+ a database server: 988 MB pilot database",
-      36,
-      "#FF6B78"
-     ]
-    ]
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/cutting_bloat/p_weight.mp4",
+    "ss": 0,
+    "t": null
    },
    "say": [
     "F: How heavy is the old one?",
@@ -159,38 +99,21 @@
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
     "PostgreSQL": "Postgres Q. L.",
-    "Saint-Exup\u00e9ry": "Saint Exupery"
+    "Saint-Exup\u00e9ry": "Saint Exupery",
+    "IFC": "I. F. C.",
+    "SAP": "S. A. P."
    }
   },
   {
    "kicker": "WHAT IS BLOAT",
    "headline": "keep the rules, cut the machinery",
-   "source": "our reading of the measurement (ERP_BOTTOM_BAR_AND_LIFECYCLE.md, appendix)",
+   "source": "\u201cTwo Apps, One Kernel\u201d infographic, from our paper The Server Is Dead (measured 7 Aug 2026, ERP + BIM)",
    "hold": 2.0,
    "media": {
-    "type": "text",
-    "lines": [
-     [
-      "the rules of the books",
-      44,
-      "#5eead4"
-     ],
-     [
-      "\u2192 every one stays",
-      34,
-      "#8a94a6"
-     ],
-     [
-      "the machinery around them",
-      44,
-      "#FF6B78"
-     ],
-     [
-      "servers  \u00b7  build  \u00b7  screens coded window by window",
-      32,
-      "#8a94a6"
-     ]
-    ]
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/cutting_bloat/p_bloat.mp4",
+    "ss": 0,
+    "t": null
    },
    "say": [
     "F: So what is the bloat?",
@@ -203,7 +126,9 @@
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
     "PostgreSQL": "Postgres Q. L.",
-    "Saint-Exup\u00e9ry": "Saint Exupery"
+    "Saint-Exup\u00e9ry": "Saint Exupery",
+    "IFC": "I. F. C.",
+    "SAP": "S. A. P."
    }
   },
   {
@@ -228,7 +153,9 @@
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
     "PostgreSQL": "Postgres Q. L.",
-    "Saint-Exup\u00e9ry": "Saint Exupery"
+    "Saint-Exup\u00e9ry": "Saint Exupery",
+    "IFC": "I. F. C.",
+    "SAP": "S. A. P."
    }
   },
   {
@@ -236,29 +163,10 @@
    "headline": "no window is written by hand",
    "source": "iDempiere Application Dictionary (370 active windows, measured) \u00b7 dict_diff, LegacyOracleAdapterSpec \u00a711",
    "media": {
-    "type": "text",
-    "lines": [
-     [
-      "370 windows, described as data",
-      46,
-      "#F3EEE8"
-     ],
-     [
-      "one engine draws them all",
-      46,
-      "#5eead4"
-     ],
-     [
-      "350 of 370 identical at once",
-      40,
-      "#F3EEE8"
-     ],
-     [
-      "370 of 370 with the generated patches",
-      40,
-      "#FF6B78"
-     ]
-    ]
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/cutting_bloat/p_screens.mp4",
+    "ss": 0,
+    "t": null
    },
    "say": [
     "M: Next, the screens. iDempiere already describes every window as data, in its Application Dictionary. Three hundred and seventy windows.",
@@ -271,7 +179,9 @@
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
     "PostgreSQL": "Postgres Q. L.",
-    "Saint-Exup\u00e9ry": "Saint Exupery"
+    "Saint-Exup\u00e9ry": "Saint Exupery",
+    "IFC": "I. F. C.",
+    "SAP": "S. A. P."
    }
   },
   {
@@ -295,13 +205,42 @@
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
     "PostgreSQL": "Postgres Q. L.",
-    "Saint-Exup\u00e9ry": "Saint Exupery"
+    "Saint-Exup\u00e9ry": "Saint Exupery",
+    "IFC": "I. F. C.",
+    "SAP": "S. A. P."
+   }
+  },
+  {
+   "kicker": "THE RELAY  \u00b7  10,000 TILLS",
+   "headline": "two messages a day",
+   "source": "Retail at Scale one-pager \u00b7 benchmark W-POS-WAN-SCALE (synthetic), log of 16 Jun 2026",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/cutting_bloat/p_tills.mp4",
+    "ss": 0,
+    "t": null
+   },
+   "say": [
+    "F: With no server, how does head office get its numbers?",
+    "M: Through a data relay. Each till sends two small messages a day: the stock that arrived in the morning, and its close at night.",
+    "M: In our benchmark, ten thousand tills reported in. Nothing was counted twice, and the books came back to the cent.",
+    "M: Each till numbers its own documents, so there is no central lock to queue behind."
+   ],
+   "pron": {
+    "1939": "nineteen thirty-nine",
+    "iDempiere": "Eye-dempiere",
+    "SQLite": "S. Q. Lite",
+    "ERP": "E. R. P.",
+    "PostgreSQL": "Postgres Q. L.",
+    "Saint-Exup\u00e9ry": "Saint Exupery",
+    "IFC": "I. F. C.",
+    "SAP": "S. A. P."
    }
   },
   {
    "kicker": "THE SCALE",
    "headline": "lines of code, to scale",
-   "source": "measure_footprint.log, 10 Dec 2026",
+   "source": "measure_footprint.log, 10 Dec 2026 \u00b7 bim-ootb main @fd5d00d39",
    "media": {
     "type": "video",
     "path": "/home/red1/Videos/film_assets/cutting_bloat/p_scale.mp4",
@@ -310,7 +249,7 @@
    },
    "say": [
     "F: And the code?",
-    "M: One point four million lines of Java became about seventy-seven thousand lines of JavaScript. About eighteen times less.",
+    "M: One point four million lines of Java became about seventy-seven thousand lines of JavaScript. Nearly nineteen times less.",
     "M: And there are more lines of tests than lines of code.",
     "M: Fair warning: the twin does not yet do everything the old one does. That count is what we have built so far."
    ],
@@ -320,7 +259,37 @@
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
     "PostgreSQL": "Postgres Q. L.",
-    "Saint-Exup\u00e9ry": "Saint Exupery"
+    "Saint-Exup\u00e9ry": "Saint Exupery",
+    "IFC": "I. F. C.",
+    "SAP": "S. A. P."
+   }
+  },
+  {
+   "kicker": "HOW FAST",
+   "headline": "where the time goes",
+   "source": "ERP load log 12 Oct 2026 \u00b7 POS, period-close and op-log bench logs, Jun 2026 \u00b7 paper \u00a7A Speed & latency",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/cutting_bloat/p_speed.mp4",
+    "ss": 0,
+    "t": null
+   },
+   "say": [
+    "F: And is it faster?",
+    "M: Where it counts. In the old system, every click crosses the network to the server, and stops when the line is down. Here the kernel answers inside the tab.",
+    "M: Measured on a laptop: the whole ERP opens to its menu in under a second, and a sales order window in a quarter of a second. One sale is folded into the books in a hundredth of a millisecond.",
+    "M: Opening the books from a signed checkpoint takes under one millisecond. Fifty-three times faster than replaying them from the start.",
+    "M: And the honest counter: on one machine, PostgreSQL writes faster than we do. Our gain is over the network, not on the box."
+   ],
+   "pron": {
+    "1939": "nineteen thirty-nine",
+    "iDempiere": "Eye-dempiere",
+    "SQLite": "S. Q. Lite",
+    "ERP": "E. R. P.",
+    "PostgreSQL": "Postgres Q. L.",
+    "Saint-Exup\u00e9ry": "Saint Exupery",
+    "IFC": "I. F. C.",
+    "SAP": "S. A. P."
    }
   },
   {
@@ -345,7 +314,9 @@
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
     "PostgreSQL": "Postgres Q. L.",
-    "Saint-Exup\u00e9ry": "Saint Exupery"
+    "Saint-Exup\u00e9ry": "Saint Exupery",
+    "IFC": "I. F. C.",
+    "SAP": "S. A. P."
    }
   },
   {
@@ -353,39 +324,10 @@
    "headline": "twelve gaps our own tests missed",
    "source": "docs/LegacyOracleAdapterSpec.md \u00a711 \u00b7 each gap has its own decision record",
    "media": {
-    "type": "text",
-    "lines": [
-     [
-      "our own 99 tests: green throughout",
-      40,
-      "#F3EEE8"
-     ],
-     [
-      "the old system, as judge: 12 gaps",
-      44,
-      "#FF6B78"
-     ],
-     [
-      "cost of goods on shipments  \u00b7  void and its tax reversal",
-      30,
-      "#8a94a6"
-     ],
-     [
-      "credit hold  \u00b7  period control  \u00b7  price list by date",
-      30,
-      "#8a94a6"
-     ],
-     [
-      "second-currency books  \u00b7  zero and negative quantity \u2026",
-      30,
-      "#8a94a6"
-     ],
-     [
-      "each one fixed on the SQLite side",
-      34,
-      "#5eead4"
-     ]
-    ]
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/cutting_bloat/p_caught.mp4",
+    "ss": 0,
+    "t": null
    },
    "say": [
     "M: Our own ninety-nine tests were green the whole time. The old system, as judge, found twelve gaps they had missed.",
@@ -397,7 +339,9 @@
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
     "PostgreSQL": "Postgres Q. L.",
-    "Saint-Exup\u00e9ry": "Saint Exupery"
+    "Saint-Exup\u00e9ry": "Saint Exupery",
+    "IFC": "I. F. C.",
+    "SAP": "S. A. P."
    }
   },
   {
@@ -405,34 +349,10 @@
    "headline": "a fresh client, on both systems",
    "source": "LegacyOracleAdapterSpec \u00a711 (12 Oct 2026) \u00b7 SQLiteIDEMPIERE.md \u00a7UAT-LEDGER (19 Nov 2026)",
    "media": {
-    "type": "text",
-    "lines": [
-     [
-      "25 steps: buy \u00b7 sell \u00b7 cash \u00b7 void \u00b7 return \u00b7 count \u00b7 trial balance",
-      30,
-      "#8a94a6"
-     ],
-     [
-      "25 of 25 MATCH",
-      64,
-      "#5eead4"
-     ],
-     [
-      "planted 1-cent error: caught by 4 of 4 controls",
-      36,
-      "#F3EEE8"
-     ],
-     [
-      "client acceptance dry run: 86 of 86 PASS",
-      36,
-      "#F3EEE8"
-     ],
-     [
-      "no difference from legacy found",
-      30,
-      "#FF6B78"
-     ]
-    ]
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/cutting_bloat/p_shop.mp4",
+    "ss": 0,
+    "t": null
    },
    "say": [
     "M: Then a whole shop day. A fresh client, set up on both systems. Twenty-five steps: buying, selling, cash, voids, returns, a stock count, the trial balance.",
@@ -445,7 +365,62 @@
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
     "PostgreSQL": "Postgres Q. L.",
-    "Saint-Exup\u00e9ry": "Saint Exupery"
+    "Saint-Exup\u00e9ry": "Saint Exupery",
+    "IFC": "I. F. C.",
+    "SAP": "S. A. P."
+   }
+  },
+  {
+   "kicker": "OTHER ERPS  \u00b7  THE SAME DOOR",
+   "headline": "not only iDempiere",
+   "source": "docs/MigrationGuide.md \u00b7 docs/OdooMigration.md \u00a74 (W-NINJA-MIGRATE, Odoo 17 demo, 9 Nov 2026)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/cutting_bloat/p_others.mp4",
+    "ss": 0,
+    "t": null
+   },
+   "say": [
+    "F: And a company that is not on iDempiere?",
+    "M: It comes in through the same door. From Odoo, tested on Odoo\u2019s own demo company: the masters, opening stock with its cost, the trial balance, open invoices, and the bank.",
+    "M: From Business Central and SAP Business One, an early version, tested only on their demo data.",
+    "M: The old system is only ever read. And the load is all or nothing."
+   ],
+   "pron": {
+    "1939": "nineteen thirty-nine",
+    "iDempiere": "Eye-dempiere",
+    "SQLite": "S. Q. Lite",
+    "ERP": "E. R. P.",
+    "PostgreSQL": "Postgres Q. L.",
+    "Saint-Exup\u00e9ry": "Saint Exupery",
+    "IFC": "I. F. C.",
+    "SAP": "S. A. P."
+   }
+  },
+  {
+   "kicker": "ONE KERNEL  \u00b7  MANY LENSES",
+   "headline": "the same log, seen many ways",
+   "source": "docs/TwoAppsOneKernel.md \u00b7 docs/ERPUserGuide.md, \u201cthe lens family\u201d \u00b7 tenancy = a demonstrator",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/cutting_bloat/p_lenses.mp4",
+    "ss": 0,
+    "t": null
+   },
+   "say": [
+    "M: And the kernel is not only for the books. The building model, extracted from IFC, sits on the same kernel.",
+    "M: Every lens reads the same signed log: the windows, a dashboard, a till and a kitchen, task boards, chat, and leases on the building itself.",
+    "M: A lens changes how you see the log. Never what it says."
+   ],
+   "pron": {
+    "1939": "nineteen thirty-nine",
+    "iDempiere": "Eye-dempiere",
+    "SQLite": "S. Q. Lite",
+    "ERP": "E. R. P.",
+    "PostgreSQL": "Postgres Q. L.",
+    "Saint-Exup\u00e9ry": "Saint Exupery",
+    "IFC": "I. F. C.",
+    "SAP": "S. A. P."
    }
   },
   {
@@ -453,29 +428,10 @@
    "headline": "said out loud",
    "source": "docs/LegacyOracleAdapterSpec.md \u00a711, \u201cNot proven / limits\u201d",
    "media": {
-    "type": "text",
-    "lines": [
-     [
-      "about 20 scenarios  \u00b7  a demo dataset",
-      40,
-      "#F3EEE8"
-     ],
-     [
-      "reports and print layouts: not measured",
-      36,
-      "#F3EEE8"
-     ],
-     [
-      "volume and concurrency: not tested",
-      36,
-      "#F3EEE8"
-     ],
-     [
-      "unknown unknowns stay unknown",
-      44,
-      "#FF6B78"
-     ]
-    ]
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/cutting_bloat/p_notproven.mp4",
+    "ss": 0,
+    "t": null
    },
    "say": [
     "F: So, it is done?",
@@ -488,7 +444,9 @@
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
     "PostgreSQL": "Postgres Q. L.",
-    "Saint-Exup\u00e9ry": "Saint Exupery"
+    "Saint-Exup\u00e9ry": "Saint Exupery",
+    "IFC": "I. F. C.",
+    "SAP": "S. A. P."
    }
   },
   {
@@ -497,24 +455,10 @@
    "source": "Saint-Exup\u00e9ry 1939 \u00b7 red1",
    "hold": 3.0,
    "media": {
-    "type": "text",
-    "lines": [
-     [
-      "we took away the servers",
-      50,
-      "#F3EEE8"
-     ],
-     [
-      "we kept the books",
-      70,
-      "#FF6B78"
-     ],
-     [
-      "exactly the same",
-      40,
-      "#8a94a6"
-     ]
-    ]
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/cutting_bloat/p_close.mp4",
+    "ss": 0,
+    "t": null
    },
    "say": [
     "M: Saint-Exup\u00e9ry was right, with one exception. In ERP there is one thing you never take away: the books.",
@@ -526,7 +470,34 @@
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
     "PostgreSQL": "Postgres Q. L.",
-    "Saint-Exup\u00e9ry": "Saint Exupery"
+    "Saint-Exup\u00e9ry": "Saint Exupery",
+    "IFC": "I. F. C.",
+    "SAP": "S. A. P."
+   }
+  },
+  {
+   "kicker": "READ MORE",
+   "headline": "The Server Is Dead",
+   "source": "our paper: red1oon.github.io/BIMCompiler/MigrateComparisonPaper/",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/cutting_bloat/p_paper.mp4",
+    "ss": 0,
+    "t": 8.0
+   },
+   "say": [
+    "M: The whole method is written up in our paper: The Server Is Dead.",
+    "M: The link is on the screen."
+   ],
+   "pron": {
+    "1939": "nineteen thirty-nine",
+    "iDempiere": "Eye-dempiere",
+    "SQLite": "S. Q. Lite",
+    "ERP": "E. R. P.",
+    "PostgreSQL": "Postgres Q. L.",
+    "Saint-Exup\u00e9ry": "Saint Exupery",
+    "IFC": "I. F. C.",
+    "SAP": "S. A. P."
    }
   },
   {
@@ -554,6 +525,21 @@
      ],
      [
       "SQLiteIDEMPIERE.md (cardinal rule, UAT ledger) \u00b7 iDempiere: the iDempiere community",
+      24,
+      "#8a94a6"
+     ],
+     [
+      "The Server Is Dead (our paper) \u00b7 Retail at Scale one-pager \u00b7 W-POS-WAN-SCALE (synthetic, 16 Jun 2026)",
+      24,
+      "#8a94a6"
+     ],
+     [
+      "MigrationGuide.md \u00b7 OdooMigration.md \u00b7 TwoAppsOneKernel.md \u00b7 ERPUserGuide.md (the lens family)",
+      24,
+      "#8a94a6"
+     ],
+     [
+      "speed: ERP load log 12 Oct 2026 \u00b7 POS, period-close and op-log benchmark logs, Jun 2026",
       24,
       "#8a94a6"
      ],

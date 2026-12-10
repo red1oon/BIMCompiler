@@ -1,0 +1,8 @@
+§DIAG_SYNC card=8 turn=1 "two" heard t=6.09s
+§DIAG_SYNC card=8 turn=2 "tills" heard t=13.51s
+§DIAG_SYNC card=8 turn=2 "twice" heard t=16.17s
+§DIAG_SYNC card=8 turn=2 "books" heard t=17.33s
+§DIAG_SYNC card=8 turn=3 "numbers" heard t=19.58s
+§CAP_TILLS card=8 isolated=true ready_at=1.01s span=25.01s stage_bottom=486 lines_bottom=700 (frame 756)
+§CAP_PAPER paper_banner.png bytes=60204
+§CAP_PAPER paper_arch.png bytes=105106

@@ -1,0 +1,2 @@
+§FIGURES date=2026-12-10 ootb_head=fd5d00d39 java=1427147 java_files=4465 srv_mb=528 srv_jars=487 pg_mb=988 windows=370 js=76879 js_files=393 tests=83110 seed=27193344 seed_gz=7129929 wasm=631155 ratio=18.56 seed_mb=27 seed_gz_mb=7.10 wasm_kb=631 tests_gt_code=True
+§FIGURES_SPOKEN java="one point four million" js="seventy-seven thousand" ratio="nearly nineteen" srv="five hundred and twenty-eight" jars="four hundred and eighty-seven" wasm="six hundred and thirty-one" seed="twenty-seven" gz="seven" tests_gt_code=True

@@ -65,56 +65,111 @@
   said : It all loads into one browser tab. No app server. No database server.
   heard: It all loads into one browser tab. No app server, no database server.
 §VOICE_ASR_TURN card=8.0 F
+  said : With no server, how does head office get its numbers?
+  heard: With no server, how does head office get its numbers?
+§VOICE_ASR_TURN card=8.1 M
+  said : Through a data relay. Each till sends two small messages a day: the stock that arrived in the morning, and its close at night.
+  heard: through a data relay. Each till sends two small messages a day, the stock that arrived in the morning and it's close at night.
+§VOICE_ASR_TURN card=8.2 M
+  said : In our benchmark, ten thousand tills reported in. Nothing was counted twice, and the books came back to the cent.
+  heard: In our benchmark, 10,000 tills reported in. Nothing was counted twice, and the books came back to the scent.
+§VOICE_ASR_TURN card=8.3 M
+  said : Each till numbers its own documents, so there is no central lock to queue behind.
+  heard: Each till numbers its own documents, so there is no central lock to queue behind.
+§VOICE_ASR_TURN card=9.0 F
   said : And the code?
   heard: and the code.
-§VOICE_ASR_TURN card=8.1 M
-  said : One point four million lines of Java became about seventy-seven thousand lines of JavaScript. About eighteen times less.
-  heard: 1.4 million lines of Java became about 77,000 lines of JavaScript, about 18 times less.
-§VOICE_ASR_TURN card=8.2 M
+§VOICE_ASR_TURN card=9.1 M
+  said : One point four million lines of Java became about seventy-seven thousand lines of JavaScript. Nearly nineteen times less.
+  heard: 1.4 million lines of Java became about 77,000 lines of JavaScript, nearly 19 times less.
+§VOICE_ASR_TURN card=9.2 M
   said : And there are more lines of tests than lines of code.
   heard: and there are more lines of tests than lines of code.
-§VOICE_ASR_TURN card=8.3 M
+§VOICE_ASR_TURN card=9.3 M
   said : Fair warning: the twin does not yet do everything the old one does. That count is what we have built so far.
   heard: Fair warning, the twin does not yet do everything the old one does. That count is what we have built so far.
-§VOICE_ASR_TURN card=9.0 F
+§VOICE_ASR_TURN card=10.0 F
+  said : And is it faster?
+  heard: And is it faster?
+§VOICE_ASR_TURN card=10.1 M
+  said : Where it counts. In the old system, every click crosses the network to the server, and stops when the line is down. Here the kernel answers inside the tab.
+  heard: where it counts. In the old system, every click crosses the network to the server and stops when the line is down. Here the kernel answers inside the tab.
+§VOICE_ASR_TURN card=10.2 M
+  said : Measured on a laptop: the whole ERP opens to its menu in under a second, and a sales order window in a quarter of a second. One sale is folded into the books in a hundredth of a millisecond.
+  heard: Measured on a laptop, the whole ERP opens to its menu in under a second and a sales order window in a quarter of a second. One sale is folded into the books in a hundredth of a millisecond.
+§VOICE_ASR_TURN card=10.3 M
+  said : Opening the books from a signed checkpoint takes under one millisecond. Fifty-three times faster than replaying them from the start.
+  heard: Opening the books from a signed checkpoint takes under one millisecond, 53 times faster than replaying them from the start.
+§VOICE_ASR_TURN card=10.4 M
+  said : And the honest counter: on one machine, PostgreSQL writes faster than we do. Our gain is over the network, not on the box.
+  heard: and the honest counter on one machine Postgres Q, L writes faster than we do. Our gain is over the network, not on the box.
+§VOICE_ASR_TURN card=11.0 F
   said : Smaller, fine. But how do you know it still adds up the same?
   heard: Smaller fine, but how do you know it still adds up the same?
-§VOICE_ASR_TURN card=9.1 M
+§VOICE_ASR_TURN card=11.1 M
   said : We ask the old system. The same facts go into both: into the twin, and into a live iDempiere, through its own web services.
   heard: We ask the old system. The same facts go into both, into the twin and into a live idempier through its own web services.
-§VOICE_ASR_TURN card=9.2 M
+§VOICE_ASR_TURN card=11.2 M
   said : Then we compare the documents, the stock, and the books. A difference is a gap, and a gap is always fixed on our side. Never on legacy’s.
   heard: Then we compare the documents, the stock and the books. A difference is a gap, and a gap is always fixed on our side, never on legacies.
-§VOICE_ASR_TURN card=9.3 M
+§VOICE_ASR_TURN card=11.3 M
   said : Even legacy’s own defects, we copy. Unless I exempt one, in my own words.
   heard: even legacy's own defects we copy, unless I exempt one in my own words.
-§VOICE_ASR_TURN card=10.0 M
+§VOICE_ASR_TURN card=12.0 M
   said : Our own ninety-nine tests were green the whole time. The old system, as judge, found twelve gaps they had missed.
   heard: Our own 99 tests were green the whole time. The old system, as judge, found 12 gaps they had missed.
-§VOICE_ASR_TURN card=10.1 M
+§VOICE_ASR_TURN card=12.1 M
   said : Cost of goods on shipments. Voids, and their tax reversal. Credit hold. Period control. Each one fixed, each one with its own record.
   heard: cost of goods on shipments, voids and their tax reversal, credit hold, period control. Each one fixed, each one with its own record.
-§VOICE_ASR_TURN card=11.0 M
+§VOICE_ASR_TURN card=13.0 M
   said : Then a whole shop day. A fresh client, set up on both systems. Twenty-five steps: buying, selling, cash, voids, returns, a stock count, the trial balance.
   heard: than a whole shop day. A fresh client set up on both systems. 25 steps, buying, selling, cash, voids, returns, a stock count, the trial balance.
-§VOICE_ASR_TURN card=11.1 M
+§VOICE_ASR_TURN card=13.1 M
   said : Twenty-five of twenty-five match. And a planted one-cent error was caught by all four controls.
   heard: 25 of 25 match and a planted one-cent error was caught by all four controls
-§VOICE_ASR_TURN card=11.2 M
+§VOICE_ASR_TURN card=13.2 M
   said : Later, a client’s acceptance dry run: eighty-six of eighty-six passed, and no difference from legacy was found.
   heard: Later, a client's acceptance dry run, 86 of 86 passed, and no difference from legacy was found.
-§VOICE_ASR_TURN card=12.0 F
+§VOICE_ASR_TURN card=14.0 F
+  said : And a company that is not on iDempiere?
+  heard: and a company that is not on Idempierre.
+§VOICE_ASR_TURN card=14.1 M
+  said : It comes in through the same door. From Odoo, tested on Odoo’s own demo company: the masters, opening stock with its cost, the trial balance, open invoices, and the bank.
+  heard: It comes in through the same door. From Odoo, tested on Odoo's own demo company, the master's opening stock with its cost, the trial balance, open invoices, and the bank.
+§VOICE_ASR_TURN card=14.2 M
+  said : From Business Central and SAP Business One, an early version, tested only on their demo data.
+  heard: from Business Central and S, AP, Business One and early version tested only on their demo data.
+§VOICE_ASR_TURN card=14.3 M
+  said : The old system is only ever read. And the load is all or nothing.
+  heard: The old system is only ever read, and the load is all or nothing.
+§VOICE_ASR_TURN card=15.0 M
+  said : And the kernel is not only for the books. The building model, extracted from IFC, sits on the same kernel.
+  heard: and the kernel is not only for the books. The building model extracted from I, FC, sits on the same kernel.
+§VOICE_ASR_TURN card=15.1 M
+  said : Every lens reads the same signed log: the windows, a dashboard, a till and a kitchen, task boards, chat, and leases on the building itself.
+  heard: Every lens reads the same signed log. The windows, a dashboard, a till, and a kitchen. Task boards, chat, and leases on the building itself.
+§VOICE_ASR_TURN card=15.2 M
+  said : A lens changes how you see the log. Never what it says.
+  heard: A lens changes how you see the log, never what it says.
+§VOICE_ASR_TURN card=16.0 F
   said : So, it is done?
   heard: So it is done.
-§VOICE_ASR_TURN card=12.1 M
+§VOICE_ASR_TURN card=16.1 M
   said : No. About twenty scenarios, on a demo dataset. Reports and print layouts are not measured yet. Volume and concurrency, not tested.
   heard: Know about 20 scenarios on a demo dataset. Reports and print layouts are not measured yet. Volume and concurrency not tested.
-§VOICE_ASR_TURN card=12.2 M
+§VOICE_ASR_TURN card=16.2 M
   said : Unknown unknowns stay unknown. That is why the judge keeps running.
   heard: Unknown, unknown, stay unknown. That is why the judge keeps running.
-§VOICE_ASR_TURN card=13.0 M
+§VOICE_ASR_TURN card=17.0 M
   said : Saint-Exupéry was right, with one exception. In ERP there is one thing you never take away: the books.
   heard: St. Exupary was right, with one exception. In ERP, there is one thing you never take away, the books.
-§VOICE_ASR_TURN card=13.1 M
+§VOICE_ASR_TURN card=17.1 M
   said : We took away the servers, and kept the books exactly the same.
   heard: We took away the servers and kept the books exactly the same.
+§VOICE_ASR_TURN card=18.0 M
+  said : The whole method is written up in our paper: The Server Is Dead.
+  heard: The whole method is written up in our paper. The server is dead.
+§VOICE_ASR_TURN card=18.1 M
+  said : The link is on the screen.
+  heard: The link is on the screen.
+§VOICE_WORDS cards=19 words=972

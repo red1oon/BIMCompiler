@@ -1,25 +1,213 @@
-§DIAG_TEXT_OVERLAP convert t=3.00s texts=8 none
-§DIAG_TEXT_OVERLAP convert t=8.50s texts=14 none
-§DIAG_TEXT_OVERLAP convert t=9.96s texts=14 none
-§DIAG_FRAMES convert n=240 ffmpeg_rc=0 
-§DIAG_DURATION convert 10.000000s spec=10.0s
-§PANEL_OVERFLOW convert 2: "planted deleted row" 181px > 180px | "planted trailing space" 196px > 180px
-§DIAG_TEXT_OVERLAP servers t=3.00s texts=6 none
-§DIAG_TEXT_OVERLAP servers t=6.00s texts=6 none
-§DIAG_TEXT_OVERLAP servers t=9.96s texts=10 none
-§DIAG_FRAMES servers n=240 ffmpeg_rc=0 
-§DIAG_DURATION servers 10.000000s spec=10.0s
-§PANEL_OVERFLOW servers 2: "SQLite engine · 631 KB" 246px > 218px | "dictionary · 27 MB" 195px > 188px
-§DIAG_TEXT_OVERLAP scale t=4.00s texts=6 none
-§DIAG_TEXT_OVERLAP scale t=7.00s texts=8 none
-§DIAG_TEXT_OVERLAP scale t=9.96s texts=10 none
-§DIAG_FRAMES scale n=240 ffmpeg_rc=0 
-§DIAG_DURATION scale 10.000000s spec=10.0s
+§DIAG_SYNC card=0 turn=0 "perfection" heard t=4.09s
+§DIAG_SYNC card=0 turn=0 "add" heard t=6.81s
+§DIAG_SYNC card=0 turn=0 "away" heard t=8.93s
+§DIAG_TEXT_OVERLAP quote t=5.07s texts=4 none
+§DIAG_TEXT_OVERLAP quote t=9.84s texts=4 none
+§DIAG_TEXT_OVERLAP quote t=10.12s texts=4 none
+§DIAG_FRAMES quote n=244 ffmpeg_rc=0 
+§DIAG_DURATION quote 10.166667s card=0 voice_span=10.146s
+§PANEL_OVERFLOW quote none
+§DIAG_SYNC card=1 turn=1 "cut" heard t=4.99s
+§DIAG_SYNC card=1 turn=1 "kept" heard t=7.53s
+§DIAG_TEXT_OVERLAP title t=3.06s texts=4 none
+§DIAG_TEXT_OVERLAP title t=7.13s texts=4 none
+§DIAG_TEXT_OVERLAP title t=10.12s texts=4 none
+§DIAG_FRAMES title n=244 ffmpeg_rc=0 
+§DIAG_DURATION title 10.166667s card=1 voice_span=10.186s
+§PANEL_OVERFLOW title none
+§DIAG_SYNC card=2 turn=1 "differ" heard t=2.77s
+§DIAG_SYNC card=2 turn=1 "operations" heard t=5.15s
+§DIAG_SYNC card=2 turn=1 "results" heard t=6.39s
+§DIAG_SYNC card=2 turn=1 "books" heard t=7.41s
+§DIAG_SYNC card=2 turn=1 "look" heard t=8.93s
+§DIAG_SYNC card=2 turn=2 "zero" heard t=10.01s
+§DIAG_TEXT_OVERLAP promise t=7.08s texts=8 none
+§DIAG_TEXT_OVERLAP promise t=11.33s texts=10 none
+§DIAG_TEXT_OVERLAP promise t=14.12s texts=10 none
+§DIAG_FRAMES promise n=340 ffmpeg_rc=0 
+§DIAG_DURATION promise 14.166667s card=2 voice_span=14.167s
+§PANEL_OVERFLOW promise none
+§DIAG_SYNC card=3 turn=1 "million" heard t=4.74s
+§DIAG_SYNC card=3 turn=1 "server" heard t=6.96s
+§DIAG_SYNC card=3 turn=1 "jar" heard t=11.86s
+§DIAG_SYNC card=3 turn=1 "database" heard t=13.66s
+§DIAG_SYNC card=3 turn=2 "books" heard t=21.81s
+§DIAG_TEXT_OVERLAP weight t=11.54s texts=6 none
+§DIAG_TEXT_OVERLAP weight t=16.16s texts=8 none
+§DIAG_TEXT_OVERLAP weight t=23.04s texts=9 none
+§DIAG_FRAMES weight n=554 ffmpeg_rc=0 
+§DIAG_DURATION weight 23.083333s card=3 voice_span=23.09s
+§PANEL_OVERFLOW weight none
+§DIAG_SYNC card=4 turn=1 "rules" heard t=2.19s
+§DIAG_SYNC card=4 turn=2 "machinery" heard t=5.72s
+§DIAG_TEXT_OVERLAP bloat t=4.73s texts=3 none
+§DIAG_TEXT_OVERLAP bloat t=10.64s texts=3 none
+§DIAG_TEXT_OVERLAP bloat t=11.79s texts=3 none
+§DIAG_FRAMES bloat n=284 ffmpeg_rc=0 
+§DIAG_DURATION bloat 11.833333s card=4 voice_span=11.823s
+§PANEL_OVERFLOW bloat none
+§DIAG_SYNC card=6 turn=0 "dictionary" heard t=6.53s
+§DIAG_SYNC card=6 turn=1 "write" heard t=10.31s
+§DIAG_SYNC card=6 turn=1 "engine" heard t=12.47s
+§DIAG_SYNC card=6 turn=1 "draws" heard t=14.25s
+§DIAG_SYNC card=6 turn=2 "identical" heard t=25.09s
+§DIAG_SYNC card=6 turn=2 "patches" heard t=27.79s
+§DIAG_TEXT_OVERLAP screens t=18.81s texts=12 none
+§DIAG_TEXT_OVERLAP screens t=26.64s texts=13 none
+§DIAG_TEXT_OVERLAP screens t=31.29s texts=13 none
+§DIAG_FRAMES screens n=752 ffmpeg_rc=0 
+§DIAG_DURATION screens 31.333333s card=6 voice_span=31.345s
+§PANEL_OVERFLOW screens none
+§DIAG_SYNC card=12 turn=0 "tests" heard t=1.39s
+§DIAG_SYNC card=12 turn=0 "judge" heard t=5.15s
+§DIAG_SYNC card=12 turn=0 "gaps" heard t=6.65s
+§DIAG_SYNC card=12 turn=1 "shipments" heard t=8.94s
+§DIAG_SYNC card=12 turn=1 "reversal" heard t=11.14s
+§DIAG_SYNC card=12 turn=1 "hold" heard t=12.24s
+§DIAG_SYNC card=12 turn=1 "control" heard t=13.40s
+§DIAG_SYNC card=12 turn=1 "fixed" heard t=14.94s
+§DIAG_TEXT_OVERLAP caught t=8.96s texts=20 none
+§DIAG_TEXT_OVERLAP caught t=13.44s texts=20 none
+§DIAG_TEXT_OVERLAP caught t=17.88s texts=8 none
+§DIAG_FRAMES caught n=430 ffmpeg_rc=0 
+§DIAG_DURATION caught 17.916667s card=12 voice_span=17.919s
+§PANEL_OVERFLOW caught none
+§DIAG_SYNC card=13 turn=0 "fresh" heard t=2.07s
+§DIAG_SYNC card=13 turn=0 "steps" heard t=5.11s
+§DIAG_SYNC card=13 turn=0 "buying" heard t=6.13s
+§DIAG_SYNC card=13 turn=0 "selling" heard t=6.59s
+§DIAG_SYNC card=13 turn=0 "cash" heard t=7.19s
+§DIAG_SYNC card=13 turn=0 "voids" heard t=7.85s
+§DIAG_SYNC card=13 turn=0 "returns" heard t=8.31s
+§DIAG_SYNC card=13 turn=0 "count" heard t=9.37s
+§DIAG_SYNC card=13 turn=0 "balance" heard t=10.25s
+§DIAG_SYNC card=13 turn=1 "match" heard t=12.60s
+§DIAG_SYNC card=13 turn=1 "planted" heard t=13.78s
+§DIAG_SYNC card=13 turn=1 "caught" heard t=15.46s
+§DIAG_SYNC card=13 turn=2 "acceptance" heard t=18.81s
+§DIAG_SYNC card=13 turn=2 "difference" heard t=23.29s
+§DIAG_TEXT_OVERLAP shop t=14.26s texts=11 none
+§DIAG_TEXT_OVERLAP shop t=20.74s texts=14 none
+§DIAG_TEXT_OVERLAP shop t=25.88s texts=14 none
+§DIAG_FRAMES shop n=622 ffmpeg_rc=0 
+§DIAG_DURATION shop 25.916667s card=13 voice_span=25.921s
+§PANEL_OVERFLOW shop none
+§DIAG_SYNC card=16 turn=1 "scenarios" heard t=2.77s
+§DIAG_SYNC card=16 turn=1 "reports" heard t=5.43s
+§DIAG_SYNC card=16 turn=1 "volume" heard t=8.85s
+§DIAG_SYNC card=16 turn=2 "unknown" heard t=11.18s
+§DIAG_SYNC card=16 turn=2 "judge" heard t=14.46s
+§DIAG_TEXT_OVERLAP notproven t=8.17s texts=10 none
+§DIAG_TEXT_OVERLAP notproven t=13.08s texts=10 none
+§DIAG_TEXT_OVERLAP notproven t=16.29s texts=11 none
+§DIAG_FRAMES notproven n=392 ffmpeg_rc=0 
+§DIAG_DURATION notproven 16.333333s card=16 voice_span=16.347s
+§PANEL_OVERFLOW notproven none
+§DIAG_SYNC card=17 turn=0 "books" heard t=7.07s
+§DIAG_SYNC card=17 turn=1 "servers" heard t=8.58s
+§DIAG_SYNC card=17 turn=1 "kept" heard t=9.66s
+§DIAG_SYNC card=17 turn=1 "exactly" heard t=10.28s
+§DIAG_TEXT_OVERLAP close t=5.53s texts=3 none
+§DIAG_TEXT_OVERLAP close t=9.83s texts=3 none
+§DIAG_TEXT_OVERLAP close t=12.25s texts=3 none
+§DIAG_FRAMES close n=295 ffmpeg_rc=0 
+§DIAG_DURATION close 12.291667s card=17 voice_span=12.282s
+§PANEL_OVERFLOW close none
+§DIAG_TEXT_OVERLAP paper t=4.00s texts=4 none
+§DIAG_TEXT_OVERLAP paper t=7.60s texts=4 none
+§DIAG_TEXT_OVERLAP paper t=7.96s texts=4 none
+§DIAG_FRAMES paper n=192 ffmpeg_rc=0 
+§DIAG_DURATION paper 8.000000s card=18 voice_span=8.0s
+§PANEL_OVERFLOW paper none
+§DIAG_SYNC card=14 turn=1 "door" heard t=4.21s
+§DIAG_SYNC card=14 turn=1 "odoo" heard t=5.39s
+§DIAG_SYNC card=14 turn=2 "central" heard t=15.20s
+§DIAG_SYNC card=14 turn=2 "business" heard t=14.86s
+§DIAG_SYNC card=14 turn=3 "read" heard t=23.47s
+§DIAG_SYNC card=14 turn=3 "nothing" heard t=25.67s
+§DIAG_TEXT_OVERLAP others t=14.78s texts=7 none
+§DIAG_TEXT_OVERLAP others t=22.84s texts=11 none
+§DIAG_TEXT_OVERLAP others t=26.83s texts=13 none
+§DIAG_FRAMES others n=645 ffmpeg_rc=0 
+§DIAG_DURATION others 26.875000s card=14 voice_span=26.867s
+§PANEL_OVERFLOW others none
+§DIAG_SYNC card=15 turn=0 "building" heard t=2.83s
+§DIAG_SYNC card=15 turn=1 "windows" heard t=10.90s
+§DIAG_SYNC card=15 turn=1 "dashboard" heard t=11.72s
+§DIAG_SYNC card=15 turn=1 "till" heard t=12.58s
+§DIAG_SYNC card=15 turn=1 "boards" heard t=14.22s
+§DIAG_SYNC card=15 turn=1 "chat" heard t=14.92s
+§DIAG_SYNC card=15 turn=1 "leases" heard t=15.48s
+§DIAG_SYNC card=15 turn=2 "changes" heard t=17.77s
+§DIAG_SYNC card=15 turn=2 "never" heard t=19.89s
+§DIAG_TEXT_OVERLAP lenses t=10.82s texts=6 none
+§DIAG_TEXT_OVERLAP lenses t=17.32s texts=12 none
+§DIAG_TEXT_OVERLAP lenses t=21.62s texts=14 none
+§DIAG_FRAMES lenses n=520 ffmpeg_rc=0 
+§DIAG_DURATION lenses 21.666667s card=15 voice_span=21.647s
+§PANEL_OVERFLOW lenses none
+§DIAG_SYNC card=10 turn=1 "network" heard t=5.55s
+§DIAG_SYNC card=10 turn=1 "tab" heard t=11.45s
+§DIAG_SYNC card=10 turn=2 "menu" heard t=16.90s
+§DIAG_SYNC card=10 turn=2 "quarter" heard t=20.34s
+§DIAG_SYNC card=10 turn=2 "hundredth" heard t=24.21s
+§DIAG_SYNC card=10 turn=3 "checkpoint" heard t=27.40s
+§DIAG_SYNC card=10 turn=3 "faster" heard t=31.40s
+§DIAG_SYNC card=10 turn=4 "counter" heard t=34.60s
+§DIAG_SYNC card=10 turn=4 "box" heard t=41.92s
+§DIAG_TEXT_OVERLAP speed t=21.63s texts=13 none
+§DIAG_TEXT_OVERLAP speed t=36.77s texts=17 none
+§DIAG_TEXT_OVERLAP speed t=43.21s texts=18 none
+§DIAG_FRAMES speed n=1038 ffmpeg_rc=0 
+§DIAG_DURATION speed 43.250000s card=10 voice_span=43.261s
+§PANEL_OVERFLOW speed none
+§DIAG_SYNC card=5 turn=1 "loader" heard t=2.76s
+§DIAG_SYNC card=5 turn=2 "checked" heard t=10.77s
+§DIAG_SYNC card=5 turn=2 "rows" heard t=18.33s
+§DIAG_SYNC card=5 turn=3 "hide" heard t=21.21s
+§DIAG_SYNC card=5 turn=3 "trailing" heard t=22.97s
+§DIAG_SYNC card=5 turn=3 "deleted" heard t=24.25s
+§DIAG_SYNC card=5 turn=3 "catches" heard t=25.81s
+§DIAG_TEXT_OVERLAP convert t=12.43s texts=8 none
+§DIAG_TEXT_OVERLAP convert t=23.48s texts=10 none
+§DIAG_TEXT_OVERLAP convert t=27.58s texts=14 none
+§DIAG_FRAMES convert n=663 ffmpeg_rc=0 
+§DIAG_DURATION convert 27.625000s card=5 voice_span=27.622s
+§PANEL_OVERFLOW convert none
+§DIAG_SYNC card=7 turn=1 "built" heard t=2.95s
+§DIAG_SYNC card=7 turn=1 "dictionary" heard t=7.43s
+§DIAG_SYNC card=7 turn=2 "loads" heard t=12.03s
+§DIAG_SYNC card=7 turn=2 "app" heard t=14.55s
+§DIAG_SYNC card=7 turn=2 "database" heard t=15.75s
+§DIAG_TEXT_OVERLAP servers t=7.02s texts=8 none
+§DIAG_TEXT_OVERLAP servers t=15.79s texts=9 none
+§DIAG_TEXT_OVERLAP servers t=17.50s texts=10 none
+§DIAG_FRAMES servers n=421 ffmpeg_rc=0 
+§DIAG_DURATION servers 17.541667s card=7 voice_span=17.548s
+§PANEL_OVERFLOW servers none
+§DIAG_SYNC card=9 turn=1 "million" heard t=2.53s
+§DIAG_SYNC card=9 turn=1 "about" heard t=4.55s
+§DIAG_SYNC card=9 turn=2 "tests" heard t=11.72s
+§DIAG_SYNC card=9 turn=1 "times" heard t=9.37s
+§DIAG_SYNC card=9 turn=3 "warning" heard t=14.06s
+§DIAG_TEXT_OVERLAP scale t=9.67s texts=7 none
+§DIAG_TEXT_OVERLAP scale t=16.12s texts=10 none
+§DIAG_TEXT_OVERLAP scale t=21.46s texts=10 none
+§DIAG_FRAMES scale n=516 ffmpeg_rc=0 
+§DIAG_DURATION scale 21.500000s card=9 voice_span=21.489s
 §PANEL_OVERFLOW scale none
-§DIAG_TEXT_OVERLAP oracle t=3.50s texts=10 none
-§DIAG_TEXT_OVERLAP oracle t=6.80s texts=11 none
-§DIAG_TEXT_OVERLAP oracle t=9.96s texts=13 none
-§DIAG_FRAMES oracle n=240 ffmpeg_rc=0 
-§DIAG_DURATION oracle 10.000000s spec=10.0s
+§DIAG_SYNC card=11 turn=1 "facts" heard t=6.10s
+§DIAG_SYNC card=11 turn=2 "compare" heard t=13.01s
+§DIAG_SYNC card=11 turn=2 "books" heard t=15.15s
+§DIAG_SYNC card=11 turn=2 "difference" heard t=16.15s
+§DIAG_SYNC card=11 turn=2 "gap" heard t=16.87s
+§DIAG_SYNC card=11 turn=2 "fixed" heard t=18.65s
+§DIAG_TEXT_OVERLAP oracle t=16.63s texts=11 none
+§DIAG_TEXT_OVERLAP oracle t=22.18s texts=13 none
+§DIAG_TEXT_OVERLAP oracle t=27.67s texts=13 none
+§DIAG_FRAMES oracle n=665 ffmpeg_rc=0 
+§DIAG_DURATION oracle 27.708333s card=11 voice_span=27.723s
 §PANEL_OVERFLOW oracle none
+§DIAG_FRAMES tills ffmpeg_rc=0 
+§DIAG_DURATION tills 25.000000s card=8 voice_span=25.014s (from ready_at=1.01s of the recording)
 §DIAG_VALUES tables=925 rows=41302818 java=1427147 js=76879 tests=83110 ratio=18.6 srv=528MB/487jars pg=988MB wasm=631KB seed=27MB/7.1MB

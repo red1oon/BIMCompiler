@@ -5,7 +5,7 @@
 §LEGACY_PGDB idempiere_pilot|988 MB|1035899695
 §LEGACY_PGDB idempiere|145 MB|151712559
 §LEGACY_DICT tables|windows_active|ad_table|ad_column 925|370|1076|26519
-§OOTB_HEAD d8aac7ed6 2026-12-10
+§OOTB_HEAD fd5d00d39 2026-12-10
 §OOTB_OWN_CODE files=393 lines_js_html_css=89605 lines_js=76879 (erp/ minus tests, sqljs, lib, *.min.js)
 §OOTB_TEST_JS lines=83110
 §OOTB_SEED bytes=27193344 gzip9=7129929
