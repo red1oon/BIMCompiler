@@ -2593,6 +2593,78 @@
   
 </li>
         
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6d-whole-life-carbon-tab-on-trial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6D — Whole-Life Carbon Tab (on trial)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6D — Whole-Life Carbon Tab (on trial)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step by step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-a-number-is-made" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a number is made
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-it-does-not-do-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does not do yet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#your-data-and-the-factor-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your data and the factor data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proof
+      
+    </span>
+  </a>
+  
+</li>
+        
           <li class="md-nav__item">
   <a href="#where-the-pages-format-is-kept-and-how-to-edit-it" class="md-nav__link">
     <span class="md-ellipsis">
@@ -4281,6 +4353,78 @@
   
 </li>
         
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6d-whole-life-carbon-tab-on-trial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6D — Whole-Life Carbon Tab (on trial)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6D — Whole-Life Carbon Tab (on trial)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step by step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-a-number-is-made" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a number is made
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-it-does-not-do-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does not do yet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#your-data-and-the-factor-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your data and the factor data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proof
+      
+    </span>
+  </a>
+  
+</li>
+        
           <li class="md-nav__item">
   <a href="#where-the-pages-format-is-kept-and-how-to-edit-it" class="md-nav__link">
     <span class="md-ellipsis">
@@ -5138,6 +5282,9 @@ across 48 IFC classes and 6 disciplines.</p>
 </table>
 <p><strong>Zero Unknown phase.</strong> Every IFC class mapped via template or <code>_default</code> fallback.</p>
 <h3 id="6d-city-wide-carbon-434460-tco2e">6D — City-Wide Carbon: 434,460 tCO2e<a class="headerlink" href="#6d-city-wide-carbon-434460-tco2e" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>Old method (2026-12-10).</strong> These figures come from <code>scripts/nD_engine.py</code>: one carbon factor per IFC class with an assumed specification (ICE v3, e.g. every slab = 250 mm RC). The viewer's 6D tab replaces it: EN 15978 life-cycle modules, the element's real mesh volume, and ÖKOBAUDAT factors loaded by the user (<code>prompts/EU_COMPLIANCE_STATEMENTS.md</code> §5.3).</p>
+</blockquote>
 <table>
 <thead>
 <tr>
@@ -5314,6 +5461,80 @@ to the console and embedded in the downloaded export log for auditability.</p>
 <figcaption style="text-align:center; font-style:italic; color:#666; margin-top:8px;">Mobile mode granted on-the-fly.</figcaption>
 </figure>
 
+<hr />
+<h2 id="6d-whole-life-carbon-tab-on-trial">6D — Whole-Life Carbon Tab (on trial)<a class="headerlink" href="#6d-whole-life-carbon-tab-on-trial" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>On trial.</strong> The 6D tab is built and checked but not yet on the live viewer: it arrives when bim-ootb PR #3895 is merged.
+Testers are welcome: red1org@gmail.com.</p>
+</blockquote>
+<p>The 4D / 5D dashboard (<code>boq_charts.html</code>) gains a <strong>🌍 6D</strong> tab: the building's <strong>whole-life carbon</strong>, split into the
+life-cycle stages of the European standard EN 15978, from the <strong>real volume of every element</strong> and <strong>official carbon
+factors that you load yourself</strong>. Every number on the tab can be opened down to the elements, volumes and factors behind it.</p>
+<p>Why it matters: in the EU, from <strong>January 2028</strong> new buildings over 1,000 m² must have their life-cycle carbon calculated
+and shown on the energy performance certificate, and from <strong>January 2030</strong> all new buildings (European Commission,
+<em>Global warming potential of buildings</em>). That number has to come from the model, and someone has to be able to check it.</p>
+<p><img alt="The 6D tab on the Duplex sample: total for stages A1–C4, module D apart, the stage table and the by-material table naming each ÖKOBAUDAT dataset" src="../../img/viewer/6d-carbon-tab.png" /></p>
+<h3 id="step-by-step">Step by step<a class="headerlink" href="#step-by-step" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Open a building in the viewer, then <strong>Inspect ▸ 4D / 5D</strong> (key <strong>4</strong>). The dashboard opens in a new tab.</li>
+<li>Click <strong>🌍 6D</strong> in the toolbar. The page scrolls to the 6D tab.</li>
+<li><strong>Get the carbon pack once.</strong> Open the link on the tab (the ÖKOBAUDAT downloads page) and download
+   <strong>"ÖKOBAUDAT 2024-III as a CSV file with a period as the decimal separator"</strong> (about 52 MB, free).
+   Do not open and re-save it in a spreadsheet: the file must stay exactly as published.</li>
+<li><strong>Load carbon pack:</strong> choose the file. The tab checks it first:<ul>
+<li>the official file loads, and the results appear in under a second on the sample buildings;</li>
+<li>any other file is <strong>refused</strong>, with the reason: <code>hash</code> (the content differs, even by one byte), <code>size</code>, <code>shape</code>
+  (cut short, or not this file) or <code>rows</code>. Nothing is computed from a refused file.</li>
+</ul>
+</li>
+<li>Read the results (all on the same tab):<ul>
+<li><strong>Total, modules A1–C4</strong>, and <strong>module D</strong> beside it, never added in (benefits beyond the building).</li>
+<li><strong>Life-cycle stage</strong> table: A1–A3 (product), A4–A5 (transport and building), B1–B7 (use), C1–C4 (end of life), D.
+  A stage the data does not cover says <strong>not computed</strong>, never 0.</li>
+<li><strong>By material:</strong> the volume, the exact ÖKOBAUDAT dataset (name, ID, version, generic or average), how its
+  declared unit was converted to a cubic metre, and which stages that dataset does not declare.</li>
+<li><strong>By discipline</strong> and <strong>by storey.</strong></li>
+<li><strong>Coverage:</strong> how many elements were computed, and why each of the others was not (see below).</li>
+<li><strong>Element drill-down:</strong> open a material to see every element with its storey, the material written in the model,
+  how it was matched, its volume and its carbon.</li>
+</ul>
+</li>
+<li><strong>🌍 6D Excel</strong> saves the whole calculation: <em>Summary</em> (per stage), <em>Lines</em> (one row per element and stage),
+   <em>Not computed</em> (each skipped element and why), <em>Coverage</em>, <em>Source</em> (the pack's release and fingerprint).</li>
+</ol>
+<h3 id="how-a-number-is-made">How a number is made<a class="headerlink" href="#how-a-number-is-made" title="Permanent link">&para;</a></h3>
+<p>For every element: <strong>volume of its closed 3D mesh</strong> (never its bounding box) × <strong>the ÖKOBAUDAT dataset's GWP-total
+per cubic metre</strong> for each stage that dataset declares. The dataset is found from the material name the model
+records (a match table in <code>viewer/carbon_map.json</code>, for example <em>Kalksandstein</em>, <em>brick</em>, <em>concrete</em>, <em>timber</em>). If the
+model records no material, structural elements get a <strong>default by element type</strong>, shown in <strong>yellow</strong> in the coverage
+table; change it by editing <code>carbon_map.json</code>.</p>
+<p><strong>Computed:</strong> walls, slabs, roofs, beams, columns, footings, piles, stairs, ramps, plates, members, coverings.
+<strong>Listed but not computed:</strong> doors, windows, furniture, fittings, MEP and proxies (their mesh volume is not their
+material volume; they need a per-piece dataset), elements whose mesh is not closed, and elements without a mesh.</p>
+<h3 id="what-it-does-not-do-yet">What it does not do yet<a class="headerlink" href="#what-it-does-not-do-yet" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Layered walls and slabs count as their first layer.</strong> The model file keeps one material per element, the first
+  layer's, so a roof with aluminium cladding counts as solid aluminium (measured on the AC11 Institute sample:
+  261.9 m³). This is fixed when every layer is extracted with its thickness.</li>
+<li>Reinforcement steel is not included in concrete.</li>
+<li>The factors describe German and European production. Elsewhere the result is indicative.</li>
+<li>The pack is not stored: load it again on each visit.</li>
+<li>Indicative, not a certified life-cycle assessment.</li>
+</ul>
+<h3 id="your-data-and-the-factor-data">Your data and the factor data<a class="headerlink" href="#your-data-and-the-factor-data" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Everything runs in your browser: the model, the pack and the calculation stay on your device. A recorded run made
+  <strong>0 requests</strong> outside the local page.</li>
+<li>The carbon factors are <strong>ÖKOBAUDAT 2024-III</strong>, provided free by Germany's Federal Ministry for Housing, Urban
+  Development and Building (BMWSB) / BBSR, used unmodified, source named. Its terms allow passing on the file
+  <strong>unmodified</strong> with its source named, so BIM OOTB ships no carbon values of its own, only which dataset to use for
+  each material. BMWSB/BBSR accept no liability for the data.</li>
+</ul>
+<h3 id="proof">Proof<a class="headerlink" href="#proof" title="Permanent link">&para;</a></h3>
+<p>Witness <code>viewer/tests/witness_6d_wlc.js</code> (W-6D-WLC): on four sample buildings (BimWhale Basic, Duplex,
+AC11 Institute, Clinic), <strong>11,333 lines</strong> recomputed with a separate parser and the mesh volume; every total equals the
+sum of its lines; a changed byte, a truncated file and a wrong fingerprint are refused; an injected bounding-box volume
+and a changed factor are caught.</p>
 <hr />
 <h3 id="where-the-pages-format-is-kept-and-how-to-edit-it">Where the page's format is kept, and how to edit it<a class="headerlink" href="#where-the-pages-format-is-kept-and-how-to-edit-it" title="Permanent link">&para;</a></h3>
 <p>The 4D/5D page, its Excel files and the MEP bill are open source (MIT) and editable at source in the <code>bim-ootb</code> repository (paths below at <code>origin/main</code>, checked 2026-11-01). The 4D/5D pages are live pages and Excel downloads, not one composed HTML file like the Modeller's Regulatory Report.</p>
