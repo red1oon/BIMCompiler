@@ -2,9 +2,37 @@
 # Scope: spec + sources + build record for this film (possibly a short series). Every voiced line names a source row; numbers from one § log.
 # Read the log after every run; the exit code is not evidence.
 
-## ▶ RESUME HERE
-**STATUS 2026-12-11: §SCRIPT v1 (red1 notes applied: cards 10–13 moved to §NEXT-FILM "The PWA Jump"; opener = Doolittle 1929 blind flight). NOT BUILT.**
-Next: red1 reads §SP1 → read Tao's Mathstodon post first-hand (T1) → build per PLAYBOOK D (copy `scripts/film_shoulders_giants/`; the hell illustration = `diagrams.py`, every chip = a row here).
+## ▶ RESUME HERE — "resume film" / "resume AI think" (session close 2026-12-11)
+**STATUS: Part 1 "It Cannot See" = §SCRIPT v1 (below the v0 table), sources verified, NOT BUILT.** red1 on v1: *"Wow that is a good catch on the blind
+flight as a nice continuation of the first film angle. It be dramatic to illustrate how the cockpit legendary indicator first came into being."*
+**Next session, in order:**
+1. **The Tao clip.** red1 is clipping + saving the YouTube Short `https://youtube.com/shorts/NCqZ_ciekOI` (red1, 2026-12-11: "will clip and save when u
+   return"). Ask red1 for the saved path; transcribe it (faster-whisper, `voice_asr.py` pattern) and quote ONLY what the clip says → new row T0
+   (red1's own source, first-hand by ASR). It replaces or joins T1 on card 0. Guest-clip tempo rule (film 1): ≤ ~4 s glimpses with a name strap,
+   his words in on-screen captions; mark it a third-party clip in the credits.
+2. **The legendary indicator (red1's new beat, after card 2):** "how the cockpit legendary indicator first came into being" — the ARTIFICIAL HORIZON
+   (Sperry; on Doolittle's panel, D5). RESEARCH FIRST, nothing voiced from memory: who built it and when (Sperry Gyroscope Co.; which Sperry —
+   Elmer Jr.? — TO VERIFY), how it works (a gyro that keeps still while the plane moves; the little aircraft against the horizon line), and that it
+   was ready for the 1929 flight. Sources: IEEE Milestone page (ETHW), a Sperry / Lockheed Martin history page, NASM/Smithsonian if it loads (it
+   refused automated fetch 2026-12-11 — try the web-fetch agent once, then other sources). Picture = DRAWN (PIL): the dial's sky-over-ground ball
+   tilting as the drawn plane banks — the drama red1 asks for; no third-party photo. Rows D6+.
+3. Build Part 1 per PLAYBOOK D: copy `scripts/film_shoulders_giants/` → `scripts/film_ai_think/`; `sources.sh` → `logs/sources.log` = `git show` of
+   every H/W commit (the [bracketed] numbers come from there), `figures.py` parses it; diagrams: the hell building (card 4: each failure on its
+   word), the unit-war timeline, the blind-flight biplane + dials, the artificial horizon, the Rosetta round trip, the "found by looking → found by
+   checks" pattern. Witnesses = PLAYBOOK D 7 (as film 6: `film_checks.sh` with `-nostdin`, `film_asr.py` key phrases, contact sheet).
+4. Branch: this file merged via its PR; start the build on a FRESH branch off origin/master (never reuse a squash-merged branch).
+
+## ▶ THE SERIES (red1, 2026-12-10/11) — order and where each lives
+| # | film | state | where |
+|---|---|---|---|
+| 6 | On the Shoulders of Giants — how a building fits in a browser tab | ✅ v1 posted by red1 ("good enough") | `prompts/FILM_SHOULDERS_OF_GIANTS.md` |
+| 8.1 | How Does AI Think? Part 1: It Cannot See (Tao → Doolittle 1929 → geometry hell → instruments → Bonsai) | script v1, NOT BUILT | this file |
+| 8.2 | The PWA Jump — throwing out the bathwater for the browser (red1's title) | beats only (§NEXT-FILM, rows H16–H21) | this file |
+| 8.3 | Mobile — how the phone version works: what it keeps (section cut + V audio back on phones, bim-ootb #3903, live sw v1979), how a browser behaves on a phone (memory per tab, frozen tabs, iPhone browsers all WebKit, sensor permission, GPS drift — each SOURCED before voicing), and the full walk story (W1 → W2: the sign flip at 11:29, the real cause at 21:04, a person holding the phone) | idea + rows W1/W2 | this file + `prompts/MOBILE_PERF.md` |
+| 9 | What Goes Back Out — the hand-off: IFC export exists (Modeller → Export → IFC, `modeller/bonsai_ifc.js`), but opened elements go out as triangle meshes (`IfcTriangulatedFaceSet`), so Revit/ArchiCAD get them as non-editable shapes; the Modeller's own opener (`modeller/ifc_open_worker.js` → `ifc_extract_core`) keeps psets/types/relations but also stores shape as triangles. Fix idea to discuss: keep the source IFC shape for unedited elements | idea (verified 2026-12-11 on bim-ootb main) | write its own prompt when started |
+| — | The playing field — That Open, IfcOpenShell/Bonsai, FreeCAD and others on data handling; red1: "our gap with them maybe the Modeller part" | idea; Modeller strategy = assemble + hand off (memory `project_modeller_assemble_handoff_strategy.md`) | — |
+Open owner questions (none blocks Part 1): the V KEY on phones is dead by design (`scene.js` §5 mobile guard) — V works from the Palette drawer's
+Sound FX row; open the keyboard on phones or not?
 
 ## The asks (red1, 2026-12-11, verbatim)
 > "Perhaps a 'How Does AI Think?' - Using a Language model to figure out a BIM model is a tricky journey and here is why.. (my suggestion)"
