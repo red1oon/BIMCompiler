@@ -81,7 +81,21 @@ def judge(logp, std, quiet=False):
         hm = re.search(r'hinge=\(([-\d.]+),([-\d.]+)\)', l); xm = re.search(r'x_mm=([-\d.]+)\.\.([-\d.]+)', l)
         hx, hy, r = float(hm.group(1)), float(hm.group(2)), float(xm.group(2)) - float(xm.group(1))
         inb.append([k for k in km if k[2] == '@KIND=door,inferred' and hx <= k[0] <= hx + r and hy <= k[1] <= hy + r])
-    ok('B7 one @KIND=door,inferred (no @BY) inside each inferred door\'s swing box', dl and len(km) == len(dl) and all(len(x) == 1 for x in inb), f'kind marks={km} per door={[len(x) for x in inb]}')
+    kmd = [k for k in km if k[2] == '@KIND=door,inferred']   # §82.2 (d): the window kinds are judged by B8
+    ok('B7 one @KIND=door,inferred (no @BY) inside each inferred door\'s swing box', dl and len(kmd) == len(dl) and all(len(x) == 1 for x in inb), f'door kind marks={kmd} per door={[len(x) for x in inb]}')
+    # B8 §82.2 (d) / bim-ootb §L61: every window whose KIND is an inference (Fenstertür rule kept, side light) carries one @KIND=window,inferred (no @BY) inside its footprint; a READ-GEOM window none
+    wk = [l for l in L if l.startswith('§RASTER_EMIT_KIND_MARK ') and '@KIND=window,inferred' in l]
+    ft = [l for l in L if l.startswith('§RASTER_EMIT_FENSTERTUER ')]; ftw = [l for l in L if l.startswith('§RASTER_EMIT_WINDOW_HEIGHT ') and 'APPLIED the elevation draws a WINDOW' in l]
+    sl = [l for l in L if l.startswith('§RASTER_EMIT_SIDELIGHT ')]
+    kmw = [k for k in km if k[2] == '@KIND=window,inferred']
+    gz = [(min(float(v) for v in val(e, '10')), min(float(v) for v in val(e, '20')), max(float(v) for v in val(e, '10')), max(float(v) for v in val(e, '20'))) for e in ents(pe, 'LWPOLYLINE') if val(e, '8')[:1] == ['A-GLAZ']] if os.path.exists(pe) else []
+    inside = lambda k: [b for b in gz if b[0] <= k[0] <= b[2] and b[1] <= k[1] <= b[3]]
+    per = [len(inside(k)) for k in kmw]
+    at = sorted((round(float(x), 1), round(float(y), 1)) for x, y in (re.search(r'at \(([-\d.]+),([-\d.]+)\)', l).groups() for l in wk))
+    one2one = at == sorted((round(k[0], 1), round(k[1], 1)) for k in kmw)   # each mark is a logged inference: none on a READ-GEOM window
+    nexp = len(ft) - len(ftw) + len(sl)
+    ok('B8 one @KIND=window,inferred (no @BY) inside the plan glazing of each window whose kind is inferred (Fenstertür kept + side lights), none elsewhere', wk and len(kmw) == len(wk) == nexp and one2one and all(p_ == 1 for p_ in per),
+       f'kind lines={len(wk)} marks={len(kmw)} expected={nexp} (Fenstertür {len(ft)} - READ-GEOM {len(ftw)} + side lights {len(sl)}) glazing hits per mark={per} marks = logged points: {one2one}')
     return R, so, lefts
 if len(sys.argv) < 3: sys.exit(print('usage: witness_elev_b2.py <34_emit.log> <std dir> [<baseline log> <baseline std>]') or 2)
 R, so, lefts = judge(sys.argv[1], sys.argv[2])
