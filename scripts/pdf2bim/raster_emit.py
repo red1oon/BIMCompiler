@@ -428,7 +428,8 @@ if SH and EGW:
     log(f"§RASTER_EMIT_WINDOW_HEIGHT applied={len(APPLIED)} sizes={sorted({(o['nominal_mm'], round(o['thk_m'] * 1000), o['height_mm']) for o in APPLIED})} -> elev_windows.json (the family generator's input)")
 # §82.1 (b2): a window whose height nobody read (no own rule, no READ-GEOM) but whose sill IS read: no elevation box; the plan states the sill and NO height
 # (@SCHEDULE=<tag>,window,<w>,,<sill>: bim-ootb §L56, window.height arrives YELLOW from the Modeller's resolver). A window with no READ sill either stays (REGISTRY_LEFT, §82.2).
-UNREAD = []
+UNREAD = []; KALT = []   # §82.2 (e)
+def _thk0(g): r = g.get('r'); return round(g['band_thk_mm']) if 'band_thk_mm' in g else round((r[3] - r[1]) if g['face'] in 'NS' else (r[2] - r[0]))   # = _thk of the (b1) block, defined also without a section
 for q in ST:
     sheet_, body_, want_ = q['plan_out']; add_ = []
     G_ = q.get('garage')
@@ -446,6 +447,9 @@ for q in ST:
         r_ = g['r']; kx, ky = (r_[0] + r_[2]) / 2, -(r_[1] + r_[3]) / 2; add_ += tx(kx, ky, '@KIND=window,inferred', by='')
         basis = g.get('kind_basis', 'not on its elevation: §82.2 step 3 convention (Fenstertür §52.2)') if g.get('fenster') else 'the door leaf is narrower than its opening: the rest is a fixed side light (§48 default)'
         log(f"§RASTER_EMIT_KIND_MARK {q['tag']} {g['face']}{round(g['b'] - g['a'])} along {g['a']:.0f}..{g['b']:.0f} @KIND=window,inferred at ({kx:.1f},{ky:.1f}) | basis: {basis}")
+        w_ = round(g['b'] - g['a']); DSr = TPL_EFH['door_series']; nl = 1 if w_ in DSr['single_leaf_width_mm'] else 2 if w_ in DSr.get('double_leaf_width_mm', []) else 0   # §82.2 (e) the other kind the user may choose
+        if nl: KALT.append(dict(nominal_mm=w_, thk_m=_thk0(g) / 1000, height_mm=g.get('h'), leaves=nl, storey=q['tag'], face=g['face'], along_mm=[round(g['a'], 1), round(g['b'], 1)]))
+        log(f"§RASTER_EMIT_KIND_ALT {q['tag']} {g['face']}{w_} along {g['a']:.0f}..{g['b']:.0f} -> " + (f"door {w_} x {g.get('h')} {'single' if nl == 1 else 'double'} leaf (DIN 18101 series), depth {_thk0(g)}" if nl else f"no DIN 18101 door of width {w_} (single {DSr['single_leaf_width_mm']}, double {DSr.get('double_leaf_width_mm', [])}): a switch to a door stays unbound, listed"))
     for g in q['glaz']:
         if g.get('sidelight') or 'h' in g: continue
         w_ = round(g['b'] - g['a']); nm_ = f"{q['tag']} {g['face']}{w_} along {g['a']:.0f}..{g['b']:.0f}"
@@ -459,6 +463,8 @@ for q in ST:
     G_ = q.get('garage')
     for g in (G_['win'] if G_ else []):
         if 'h' not in g and not g.get('door_dflt'): UNREAD.append(f"GARAGE {g['face']}{round(g['b'] - g['a'])} along {g['a']:.0f}..{g['b']:.0f}"); g['unread'] = True
+json.dump(dict(spec='PDF2BIM_VECTOR_PROBE.md §82.2 (e)', doors=KALT), open(os.path.join(ST[0]['work'], 'kind_alternatives.json'), 'w'), indent=1)   # the door generator's input
+log(f"§RASTER_EMIT_KIND_ALT doors={len(KALT)} -> kind_alternatives.json {[(d['nominal_mm'], round(d['thk_m'] * 1000), d['height_mm'], d['leaves']) for d in KALT]}")
 log(f"§RASTER_EMIT_UNREAD n={len(UNREAD)} openings with no READ sill and no READ height and no inferred kind: no elevation box, no schedule entry (the importer blocks them; never a registry value): {UNREAD}")
 
 # ---- elevations: S (+X), N (-X), E (+Y), W (-Y) with north = sheet top (DEFAULT) ----

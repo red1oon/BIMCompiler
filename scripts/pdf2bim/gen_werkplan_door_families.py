@@ -9,17 +9,19 @@ from family_mesh import TRI, box, along_y, blob
 def door_height(T): return T['door_series']['height_mm']['opening_page_nennmass']   # §43.21 step 2 DEFAULT: the DIN 18101 opening Nennmaß
 def fid_of(w, d, H): return 'DEWP_D%d%s_%dx%d' % (w, '' if d == 365 else 'd%d' % d, w, H)   # one owner of the id: raster_emit.py imports it
 
-def mesh(w, h, d, F, L):
+def mesh(w, h, d, F, L, leaves=1):
     "centred, X width, Y depth, Z height: the size is the opening (DIN Nennmaß). Head and 2 jambs, the shut leaf between the jambs down to the floor (§38 shape)"
+    "§82.2 (e): leaves=2 (a DIN 18101 double-leaf width) splits the leaf zone at the centre: two leaves meeting at x = 0, no new dimension"
     hw, hh, hd = w / 2, h / 2, d / 2
-    b = [box(-hw, hw, -hd, hd, hh - F, hh), box(-hw, -hw + F, -hd, hd, -hh, hh - F), box(hw - F, hw, -hd, hd, -hh, hh - F), box(-hw + F, hw - F, -L / 2, L / 2, -hh, hh - F)]
+    b = [box(-hw, hw, -hd, hd, hh - F, hh), box(-hw, -hw + F, -hd, hd, -hh, hh - F), box(hw - F, hw, -hd, hd, -hh, hh - F)]
+    b += [box(-hw + F, hw - F, -L / 2, L / 2, -hh, hh - F)] if leaves == 1 else [box(-hw + F, 0, -L / 2, L / 2, -hh, hh - F), box(0, hw - F, -L / 2, L / 2, -hh, hh - F)]
     V = []; I = []
     for q in b:
         o = len(V); V += q; I += [(a + o, c + o, e + o) for a, c, e in TRI]
     return V, I
 
 if __name__ == '__main__':
-    T = json.load(open(sys.argv[2])); DS = T['door_system']
+    T = json.load(open(sys.argv[2])); DS = T['door_system']; DBL = set(T['door_series'].get('double_leaf_width_mm', []))   # §82.2 (e)
     H0 = door_height(T); F = DS['frame_face_mm'] / 1000; L = DS['leaf_mm'] / 1000
     FILES = [(p, json.load(open(p.split(':')[0]))) for p in sys.argv[1].split(',')]
     DOORS = [(d, int(p.split(':')[1]) if ':' in p else H0) for p, J in FILES for d in J['doors']]
@@ -38,11 +40,11 @@ if __name__ == '__main__':
           + ("\n-- Width source (stated by the openings file, overrides the DIN 18101 line above): " + WS if WS else "")
           + ("\n-- Sizes already in an earlier migration, not repeated: %s" % skipped if skipped else "") + "\nBEGIN TRANSACTION;")
     for w, d, H in sizes:
-        fid = fid_of(w, d, H); lab = fid.split('_')[1]
-        desc = '%s %d×%dmm DIN 18101 opening%s, single leaf, depth %d mm. Generated (German Werkplan type); frame and leaf are defaults.' % (lab, w, H, '' if H == H0 else ' (height over the raw slab: measured floor build-up + DIN class)', d)
-        if WS: desc = '%s %d×%dmm opening, single leaf, depth %d mm. Generated; size: %s; frame and leaf are defaults.' % (lab, w, H, d, WS)
+        fid = fid_of(w, d, H); lab = fid.split('_')[1]; nl = 2 if w in DBL else 1; leaf = 'double leaf' if nl == 2 else 'single leaf'
+        desc = '%s %d×%dmm DIN 18101 opening%s, %s, depth %d mm. Generated (German Werkplan type); frame and leaf are defaults.' % (lab, w, H, '' if H == H0 else ' (height over the raw slab: measured floor build-up + DIN class)', leaf, d)
+        if WS: desc = '%s %d×%dmm opening, %s, depth %d mm. Generated; size: %s; frame and leaf are defaults.' % (lab, w, H, leaf, d, WS)
         print("INSERT OR IGNORE INTO ad_opening_family (family_id,family_name,opening_type,ifc_class,default_width_mm,default_height_mm,is_fire_rated,description,is_active,depth_mm) VALUES ('%s','DE Werkplan door %dx%dmm','DOOR','IfcDoor',%d,%d,0,'%s',1,%d);" % (fid, w, H, w, H, desc.replace("'", "''"), d))
-        V, I = mesh(w / 1000, H / 1000, d / 1000, F, L); ref = '%s: %d x %d generated' % (lab, w, H); o = w * 100000 + H * 10 + d   # an ordinal no committed row uses (§39)
+        V, I = mesh(w / 1000, H / 1000, d / 1000, F, L, nl); ref = '%s: %d x %d generated' % (lab, w, H); o = w * 100000 + H * 10 + d   # an ordinal no committed row uses (§39)
         for VV in (V, along_y(V)):
             v, f, hh = blob(VV, I); o += 1
             print("INSERT OR IGNORE INTO component_geometries (geometry_hash,vertices,faces,normals,vertex_count,face_count) VALUES ('%s',x'%s',x'%s',NULL,%d,%d);" % (hh, v.hex(), f.hex(), len(VV), len(I)))
