@@ -34,8 +34,8 @@ show the GPU (no "version mismatch"); (2) `/tmp` may be wiped — recreate the w
    edits, tables for the schedule, read-only view logs for looking around — all local, no server.* (verified in bim-ootb origin/main 2026-12-10)
 2. **HTTP range streaming is bundled (sql.js-httpvfs) but not switched on**: no assignment of `_useRangeStream`/`_rangeDb` on origin/main
    (grep 2026-12-10). Never claim it live.
-3. **Hospital cold load → first interactive frame is UNMEASURED** (`FILM_VS_AI_SLOP.md` §SPEED, TODO `§LOAD_TO_INTERACTIVE`). Capture C2 below
-   measures it; until then no Hospital load time is voiced.
+3. **Hospital cold load: MEASURED by C2 on 2026-12-10** (see C2 RESULT under §CAP): meta 1.7 s, boxes 9.7 s, every mesh 25.7 s, tab busy while
+   meshes stream. Voice only those, with their conditions (one laptop GPU, local static server, cold cache).
 4. The project's own docs: "No single technique here is novel in isolation" (`docs/MigrateComparisonPaper.md` L602); `BrowserScaleBenchmark.md`
    §PRIOR_ART forbids "first", "only", "no one has attempted". `docs/AboutMore` says "No existing project combines them…" with no survey — NOT
    repeated in this film (flagged to red1).
@@ -116,6 +116,26 @@ C1 IFC dropped into the Modeller tab → extraction progress → tables (topic 1
 (fills §TRUTH 3) · C3 the history scroller over building edits + Undo (no BIM clip exists) · C4 section cut on today's UI · C5 Find → jump to an
 element. Each capture logs its `§` lines; the film quotes only those. Fallback without GPU: software rendering for C1/C3/C5 on Duplex only.
 
+**§CAP spec, written before the capture code (2026-12-10, after the reboot).** Builder `scripts/film_shoulders_giants/`; `cap_lib.js` = headless Chromium
+on the real GPU (`--use-angle=gl-egl --ignore-gpu-blocklist`, NVIDIA EGL vendor file; logs `§CAP_GPU renderer=` and refuses to record on SwiftShader
+unless `CAP_GPU=sw`), CDP screencast (JPEG q92, every frame time-stamped) stitched by ffmpeg into a 24 fps 1344×756 clip, every console `§` line
+kept with its time since navigation in `cap_<id>.log`. A capture is done only when its log has the lines it exists for.
+**C2 measurement (fills §TRUTH 3).** t = 0 at navigation. Milestones read from the viewer's own lines, none invented: `§DB_META_LOADED` (panels and
+queries can run) · `§BBOX_EARLY` (every element's box on screen, the camera moves) · first `§PROGRESSIVE_FLUSH` (first real meshes) ·
+`§CONTRACT_CHECK … streamed=N orphans=0` (every mesh in) · `§KERNEL_OP … BUILDING_OPEN` (the open is written to the op log). The capture prints
+`§LOAD_TO_INTERACTIVE Hospital meta=… boxes=… first_mesh=… all_meshes=… oplog=…` plus the conditions (local server, cold cache, the GPU, whether
+positions.bin was found). Two runs (the probe without recording + the recorded run); the film voices the recorded run and names the conditions.
+Issue it proves: whether "a hospital opens in a browser tab, from a static file, in seconds" holds at all, and which part is the slow one.
+
+**C2 RESULT (2026-12-10, `scripts/film_shoulders_giants/logs/cap_c2.log`, recorded run; GPU = RTX 4060 laptop, ANGLE gl-egl; local static server,
+cold cache, positions.bin absent so boxes came from meta.db):** `§LOAD_TO_INTERACTIVE Hospital MEASURED meta=1.7s boxes=9.7s first_mesh=10.1s
+all_meshes=25.7s oplog=26.0s elements=63065`. Repeat runs: boxes 9.5–9.8 s, all meshes 25.4–26.3 s (5 recorded runs); the unrecorded probe
+(`logs/c2_probe_norecord.log`) 12.0 s / 30.5 s. **Honest finding — the tab is busy while meshes stream:** `§C2_QUERY_LAG` a page query asked at 9.82 s
+was answered at 15.69 s; `§C2_WHEEL` six zoom steps took 0.60–3.78 s each to be handled (16.2 → 24.5 s); after 25.7 s the orbit is smooth. Before the
+boxes, `§DUP_SHELL … ms=6530` (duplicate-shell check over 63,182 elements) is the single longest step. So the film may say: "panels in under two
+seconds, every box in about ten, every mesh in about twenty-six — and while the meshes stream the tab answers slowly"; it may NOT say "interactive
+in ten seconds". §TRUTH 3 is filled with these numbers. New limit row L7 below.
+
 ## More asks (red1, 2026-12-10, verbatim)
 > "also present any limitations and our notes and resolutions" · "Able to animate a dwarf climbing a giant arm and shoulders while lining out each tech"
 
@@ -128,6 +148,7 @@ element. Each capture logs its `§` lines; the film quotes only those. Fallback 
 | L4 | first-bake speed: "ours is faster" is FALSE for a first bake | the claim is limited to the interactive viewer after load and re-use | Hospital load-to-interactive unmeasured until C2 | `prompts/FILM_VS_AI_SLOP.md` §SPEED L40-43 |
 | L5 | openings carried as "ghosts" (metadata + transform, no mesh) | saves geometry | — (a design note, voiced only if it fits) | `ifc_extract_core.js` L491-497 (2026-08-03) |
 | L6 | the schedule and the view logs are not on the signed log | by design: the signed log is for edits; schedule tables + read-only view logs keep looking around free | a signed schedule history is not built | §TRUTH 1 |
+| L7 | while 63,065 meshes stream the tab answers slowly: a page query 5.9 s, zoom steps 0.6–3.8 s; a 6.5 s duplicate-shell check runs before the boxes | boxes and panels first, so the building is visible at ~10 s | streaming off the main thread / in smaller slices not built | C2 RESULT (`cap_c2.log`, 2026-12-10) |
 Voice rule: each limit is said in one sentence, then its resolution, then "still open" — no softening.
 
 ## §D0 — THE CLIMB (the film's visual thread; `diagrams.py` job `climb`, drawn shapes only, original art)
