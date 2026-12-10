@@ -134,3 +134,10 @@ radius of the grab point (not assumed). **Zero regression**: `witness_e2e_gridst
 (SampleHouse's rel_fills_host-hosted door, Duplex's green/orange scenarios) still participate in grid
 governance exactly as before; only the SCOPE of who's eligible narrowed, not whether ARC content can
 participate at all (the first, reverted fix attempt's mistake, §0).
+
+## §FILM6_FOLLOWUP (2026-12-10) — cascade count disagrees between the status line and the undo replay (open)
+Source: `scripts/film_shoulders_giants/logs/cap_c3.log` (BIMCompiler PR #1778), Duplex in the viewer, real GPU: long-press drag of grid line 3,
+`§GRID_DRAG start (long-press) label=3 axis=X idx=2 pos=2.512` → `§KERNEL_OP committed id=4 … GRID_MOVE` (2.512 → 4.5 m). The on-screen status
+said **"Grid 3 moved +1988mm — 61 elements cascaded"**; Undo logged **`§GRID_REPLAY_CASCADE elements=81 direction=-1`**. An earlier run (grid 2,
++594 mm) agreed: status 21, replay 21. Question for this lane: what does each number count (distinct elements vs cascade entries; elements
+governed by more than one line?), and which one should the user see. Undo itself was correct: row 4 `undone 0 → 1`, row kept (`§C3_VERDICT PROVEN`).
