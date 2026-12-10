@@ -1,0 +1,25 @@
+§DIAG_TEXT_OVERLAP convert t=3.00s texts=8 none
+§DIAG_TEXT_OVERLAP convert t=8.50s texts=14 none
+§DIAG_TEXT_OVERLAP convert t=9.96s texts=14 none
+§DIAG_FRAMES convert n=240 ffmpeg_rc=0 
+§DIAG_DURATION convert 10.000000s spec=10.0s
+§PANEL_OVERFLOW convert 2: "planted deleted row" 181px > 180px | "planted trailing space" 196px > 180px
+§DIAG_TEXT_OVERLAP servers t=3.00s texts=6 none
+§DIAG_TEXT_OVERLAP servers t=6.00s texts=6 none
+§DIAG_TEXT_OVERLAP servers t=9.96s texts=10 none
+§DIAG_FRAMES servers n=240 ffmpeg_rc=0 
+§DIAG_DURATION servers 10.000000s spec=10.0s
+§PANEL_OVERFLOW servers 2: "SQLite engine · 631 KB" 246px > 218px | "dictionary · 27 MB" 195px > 188px
+§DIAG_TEXT_OVERLAP scale t=4.00s texts=6 none
+§DIAG_TEXT_OVERLAP scale t=7.00s texts=8 none
+§DIAG_TEXT_OVERLAP scale t=9.96s texts=10 none
+§DIAG_FRAMES scale n=240 ffmpeg_rc=0 
+§DIAG_DURATION scale 10.000000s spec=10.0s
+§PANEL_OVERFLOW scale none
+§DIAG_TEXT_OVERLAP oracle t=3.50s texts=10 none
+§DIAG_TEXT_OVERLAP oracle t=6.80s texts=11 none
+§DIAG_TEXT_OVERLAP oracle t=9.96s texts=13 none
+§DIAG_FRAMES oracle n=240 ffmpeg_rc=0 
+§DIAG_DURATION oracle 10.000000s spec=10.0s
+§PANEL_OVERFLOW oracle none
+§DIAG_VALUES tables=925 rows=41302818 java=1427147 js=76879 tests=83110 ratio=18.6 srv=528MB/487jars pg=988MB wasm=631KB seed=27MB/7.1MB

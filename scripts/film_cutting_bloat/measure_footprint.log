@@ -1,0 +1,14 @@
+§MEASURE date=2026-12-10 legacy_src=/home/red1/idempiere-dev-setup/idempiere head=87968daa73 describe=v1.0c-6885-g87968daa73
+§LEGACY_JAVA files=4465 loc=1427147
+§LEGACY_DUMP path=/home/red1/idempiere-dev-setup/idempiere/org.idempiere.p2/target/products/org.adempiere.server.product/linux/gtk/x86_64/data/seed/Adempiere_pg.dmp bytes=45192181
+§PILOT_SERVER_DU 528M jars=487
+§LEGACY_PGDB idempiere_pilot|988 MB|1035899695
+§LEGACY_PGDB idempiere|145 MB|151712559
+§LEGACY_DICT tables|windows_active|ad_table|ad_column 925|370|1076|26519
+§OOTB_HEAD d8aac7ed6 2026-12-10
+§OOTB_OWN_CODE files=393 lines_js_html_css=89605 lines_js=76879 (erp/ minus tests, sqljs, lib, *.min.js)
+§OOTB_TEST_JS lines=83110
+§OOTB_SEED bytes=27193344 gzip9=7129929
+§OOTB_SQLJS erp/sqljs/sql-wasm.js 49920
+§OOTB_SQLJS erp/sqljs/sql-wasm.wasm 631155
+§RATIO java_over_js=18.6

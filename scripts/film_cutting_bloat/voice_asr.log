@@ -1,0 +1,120 @@
+§VOICE_ASR_TURN card=0.0 F
+  said : In 1939, a pilot wrote about the aeroplane: perfection is attained, not when there is nothing more to add, but when there is nothing more to take away.
+  heard: In 1939, a pilot wrote about the aeroplane. Perfection is attained not when there is nothing more to add, but when there is nothing more to take away.
+§VOICE_ASR_TURN card=1.0 M
+  said : Last film ended with a promise: the twin. This is how we built it.
+  heard: Last film ended with a promise, the twin. This is how we built it.
+§VOICE_ASR_TURN card=1.1 M
+  said : We cut away everything around the books, and kept the books exactly the same.
+  heard: We cut away everything around the books, and kept the books exactly the same.
+§VOICE_ASR_TURN card=2.0 F
+  said : What did you promise?
+  heard: What did you promise?
+§VOICE_ASR_TURN card=2.1 M
+  said : That the new one cannot differ from the old one. Not the operations, not the results, not the books. Not even the look and feel.
+  heard: that the new one cannot differ from the old one, not the operations, not the results, not the books, not even the look and feel.
+§VOICE_ASR_TURN card=2.2 M
+  said : Zero impact on the users. That is the whole idea.
+  heard: zero impact on the users. That is the whole idea.
+§VOICE_ASR_TURN card=3.0 F
+  said : How heavy is the old one?
+  heard: How heavy is the old one?
+§VOICE_ASR_TURN card=3.1 M
+  said : I counted it today. One point four million lines of Java. A server of five hundred and twenty-eight megabytes, with four hundred and eighty-seven jar files. And a database server beside it.
+  heard: I counted it today, 1.4 million lines of Java, a server of 528 MB with 487 JAR files, and a database server beside it.
+§VOICE_ASR_TURN card=3.2 M
+  said : It is good software. I have worked with it, and its parent, for twenty years. But most of that weight is not the books.
+  heard: It is good software. I have worked with it and its parent for 20 years, but most of that weight is not the books.
+§VOICE_ASR_TURN card=4.0 F
+  said : So what is the bloat?
+  heard: So what is the bloat?
+§VOICE_ASR_TURN card=4.1 M
+  said : Not the rules. Every rule of the books stays.
+  heard: Not the rules, every rule of the book stays.
+§VOICE_ASR_TURN card=4.2 M
+  said : The bloat is the machinery around them: the servers, the build, and screens written window by window.
+  heard: The bloat is the machinery around them. The servers, the build and screens written window by window.
+§VOICE_ASR_TURN card=5.0 F
+  said : Where do you start?
+  heard: Where do you start?
+§VOICE_ASR_TURN card=5.1 M
+  said : With the data. A loader streams every table out of PostgreSQL, into one SQLite file.
+  heard: With the data, a loader streams every table out of Postgres Q, L into 1S, Q, light file.
+§VOICE_ASR_TURN card=5.2 M
+  said : Then every value of every table is checked against the original. Nine hundred and twenty-five tables of nine hundred and twenty-five. Forty-one million rows.
+  heard: Then every value of every table is checked against the original. 925 tables of 925, 41 million rows.
+§VOICE_ASR_TURN card=5.3 M
+  said : And to prove the check can fail, we hide a one-cent change, a trailing space, a deleted row. It catches each one.
+  heard: and to prove the check can fail, we hide a one-cent change, a trailing space, a deleted row. It catches each one.
+§VOICE_ASR_TURN card=6.0 M
+  said : Next, the screens. iDempiere already describes every window as data, in its Application Dictionary. Three hundred and seventy windows.
+  heard: Next, the screens. Idempierre already describes every window as data in its application dictionary. 370 windows.
+§VOICE_ASR_TURN card=6.1 M
+  said : So we write no window at all. One engine reads the dictionary and draws them all. A new module arrives as data, with no new code.
+  heard: so we write no window at all. One engine reads the dictionary and draws them all. A new module arrives as data with no new code.
+§VOICE_ASR_TURN card=6.2 M
+  said : Then we compare the two dictionaries. Three hundred and fifty of three hundred and seventy windows were identical at once. With the generated patches, all three hundred and seventy.
+  heard: Then we compare the two dictionaries. 350 of 370 windows were identical at once, with the generated patches all 370.
+§VOICE_ASR_TURN card=7.0 F
+  said : And the servers?
+  heard: and the servers.
+§VOICE_ASR_TURN card=7.1 M
+  said : SQLite, built for the browser, is six hundred and thirty-one kilobytes. The whole dictionary is twenty-seven megabytes, seven once compressed.
+  heard: SQ, light built for the browser, is 631 kilobytes. The whole dictionary is 27 megabytes, seven once compressed.
+§VOICE_ASR_TURN card=7.2 M
+  said : It all loads into one browser tab. No app server. No database server.
+  heard: It all loads into one browser tab. No app server, no database server.
+§VOICE_ASR_TURN card=8.0 F
+  said : And the code?
+  heard: and the code.
+§VOICE_ASR_TURN card=8.1 M
+  said : One point four million lines of Java became about seventy-seven thousand lines of JavaScript. About eighteen times less.
+  heard: 1.4 million lines of Java became about 77,000 lines of JavaScript, about 18 times less.
+§VOICE_ASR_TURN card=8.2 M
+  said : And there are more lines of tests than lines of code.
+  heard: and there are more lines of tests than lines of code.
+§VOICE_ASR_TURN card=8.3 M
+  said : Fair warning: the twin does not yet do everything the old one does. That count is what we have built so far.
+  heard: Fair warning, the twin does not yet do everything the old one does. That count is what we have built so far.
+§VOICE_ASR_TURN card=9.0 F
+  said : Smaller, fine. But how do you know it still adds up the same?
+  heard: Smaller fine, but how do you know it still adds up the same?
+§VOICE_ASR_TURN card=9.1 M
+  said : We ask the old system. The same facts go into both: into the twin, and into a live iDempiere, through its own web services.
+  heard: We ask the old system. The same facts go into both, into the twin and into a live idempier through its own web services.
+§VOICE_ASR_TURN card=9.2 M
+  said : Then we compare the documents, the stock, and the books. A difference is a gap, and a gap is always fixed on our side. Never on legacy’s.
+  heard: Then we compare the documents, the stock and the books. A difference is a gap, and a gap is always fixed on our side, never on legacies.
+§VOICE_ASR_TURN card=9.3 M
+  said : Even legacy’s own defects, we copy. Unless I exempt one, in my own words.
+  heard: even legacy's own defects we copy, unless I exempt one in my own words.
+§VOICE_ASR_TURN card=10.0 M
+  said : Our own ninety-nine tests were green the whole time. The old system, as judge, found twelve gaps they had missed.
+  heard: Our own 99 tests were green the whole time. The old system, as judge, found 12 gaps they had missed.
+§VOICE_ASR_TURN card=10.1 M
+  said : Cost of goods on shipments. Voids, and their tax reversal. Credit hold. Period control. Each one fixed, each one with its own record.
+  heard: cost of goods on shipments, voids and their tax reversal, credit hold, period control. Each one fixed, each one with its own record.
+§VOICE_ASR_TURN card=11.0 M
+  said : Then a whole shop day. A fresh client, set up on both systems. Twenty-five steps: buying, selling, cash, voids, returns, a stock count, the trial balance.
+  heard: than a whole shop day. A fresh client set up on both systems. 25 steps, buying, selling, cash, voids, returns, a stock count, the trial balance.
+§VOICE_ASR_TURN card=11.1 M
+  said : Twenty-five of twenty-five match. And a planted one-cent error was caught by all four controls.
+  heard: 25 of 25 match and a planted one-cent error was caught by all four controls
+§VOICE_ASR_TURN card=11.2 M
+  said : Later, a client’s acceptance dry run: eighty-six of eighty-six passed, and no difference from legacy was found.
+  heard: Later, a client's acceptance dry run, 86 of 86 passed, and no difference from legacy was found.
+§VOICE_ASR_TURN card=12.0 F
+  said : So, it is done?
+  heard: So it is done.
+§VOICE_ASR_TURN card=12.1 M
+  said : No. About twenty scenarios, on a demo dataset. Reports and print layouts are not measured yet. Volume and concurrency, not tested.
+  heard: Know about 20 scenarios on a demo dataset. Reports and print layouts are not measured yet. Volume and concurrency not tested.
+§VOICE_ASR_TURN card=12.2 M
+  said : Unknown unknowns stay unknown. That is why the judge keeps running.
+  heard: Unknown, unknown, stay unknown. That is why the judge keeps running.
+§VOICE_ASR_TURN card=13.0 M
+  said : Saint-Exupéry was right, with one exception. In ERP there is one thing you never take away: the books.
+  heard: St. Exupary was right, with one exception. In ERP, there is one thing you never take away, the books.
+§VOICE_ASR_TURN card=13.1 M
+  said : We took away the servers, and kept the books exactly the same.
+  heard: We took away the servers and kept the books exactly the same.
