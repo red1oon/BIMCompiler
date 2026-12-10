@@ -75,3 +75,19 @@ Feature-film clips: red1 asked for them → ≤ ~4–8 s glimpses with a name st
 | I | Chernobyl (HBO, 2019) — 3.6 roentgen | https://www.youtube.com/watch?v=uL8ZmYf9pX4 (fan supercut "Director's Vault") | 0:37 → 0:43 | "What does the dosimeter say?" "3.6 roentgen, but that's as high as the meter goes." "3.6. Not great, not terrible." | a witness that cannot report its own failure — the meter topped out and read as a value (CLAUDE.md PRIMAL LAW 4: NO-OP / VACUOUS / WRONG) |
 | J | Ariane 5, flight 501, 4 Jun 1996 | https://www.youtube.com/watch?v=wGeZEUjUKvc ("Retro Space HD") | lift-off → break-up; captions blocked (HTTP 429), time to be read on red1's recording | picture only | the backup computer ran the SAME code and had failed the same way a moment before — a copy is not a witness (inquiry report: S2, open before voicing) |
 | K | Jurassic Park (1993) — the animal count | not found yet (search rate-limited) | — | the computer counted up to the expected number and stopped, so it never saw the extra animals | scope-blind witness: it only looked for what it expected |
+
+## §CLIPS v3 — man vs machine, with humour (red1, 2026-12-10, verbatim: *"Kasparov vs Deep Blue, 'If i can move away from the Open Book fast
+enough' <-- this is just putting humour into hopeless man vs machines scenario. And the AlphaGo, 'If it can just let me make another Move 38' or
+whatever that famous step."*)
+Fact fix: Move 37 was ALPHAGO's (game 2); Lee Sedol's "God's move" was **Move 78** (game 4, the only game he won) — both in the film's own captions
+below. So red1's line is voiced as *"…another Move 78."* Both lines = red1's humour (R), voiced by M; the clips carry the facts.
+| # | Clip | Link | Cut (from captions) | Words | Why |
+|---|---|---|---|---|---|
+| L | Kasparov, TED 2017 (rights-holder) | https://www.youtube.com/watch?v=NP8xt8o4_5Q | 7:00 → 7:24 | "I lost that game. And I couldn't help wondering, might it be invincible? Was my beloved game of chess over? These were human doubts, human fears, and the only thing I knew for sure was that my opponent Deep Blue had no such worries at all." (Laughter) | the hopeless man-vs-machine set-up; the laugh is his |
+| L2 | optional, same talk | same | 12:56 → 13:00 | "And as someone who fought machines and lost, I am here to tell you this is excellent, excellent news." | turns hopeless into hope |
+| M | AlphaGo — The Movie (Google DeepMind's own channel, full film) | https://www.youtube.com/watch?v=WXuK6gekU1Y | 1:06:51 → 1:07:04 | "This is the hinge of the game. Oh, look at that move… he found the wedge! … that would be so cool if that works." | Move 78 played, live |
+| M2 | same film | same | 1:15:34 → 1:15:51 | "0.007… So the God move was literally a God move, because we believe that only one in ten thousand humans would have found that." | the machine had it at 1 in 10,000 — the move off its "book" |
+| M3 | optional, same film | same | 1:24:27 → 1:24:44 | "…move 37 begat move 78, begat a new attitude… his humanness was expanded after playing…" | machine and man both better |
+Voice idea: M: *"Kasparov's plan: move away from the opening book fast enough."* → clip L → *"Lee Sedol's: if it would just let me make another
+Move 78."* → clip M/M2. Then the turn: the human wins only OFF the book — and the drift in clip C is the machine going off OUR book. The witness is the
+book we wrote down. (I)
