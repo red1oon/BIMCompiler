@@ -11,9 +11,13 @@ Wording is always "supports / provides the data for / indicative", NEVER "compli
 one until §6 marks it verified.
 
 ## ▶ RESUME HERE (2026-12-10)
-Spec written, nothing built. Next: §7 step 1 (re-run the four existing witnesses, record verdicts in §2).
-§5 C2 researched (§5.1): ÖKOBAUDAT fits the data, but its terms allow passing on only UNMODIFIED data, so the repo
-ships dataset references, never values; the user loads the free CSV. Owner option: write to BBSR for an extract permission.
+**§5.4: 6D BUILT (bim-ootb PR #3895, HELD for the owner, not merged).** ⛔ One owner question: merge now with the
+caveat shown, or first extract material LAYERS so a layered wall/slab is not counted as its first layer (§5.4 finding).
+Still open from the start: §7 step 1 (re-run S1–S4 witnesses), §3 logbook, §4 receipt/sign-off/transparency page.
+§5.2 (owner, 2026-12-10): carbon factors arrive as an ADD-ON PACK the user loads, the way iDempiere language packs do.
+The pack is the official ÖKOBAUDAT CSV, UNMODIFIED (allowed to pass on with the source named, so no user needs
+their own permission); our own part is the mapping. §5.3 (owner): 6D is REDONE in the JS framework, Python retired;
+the report is a 6D tab beside 5D. Build order: §5.3 step list.
 
 ## §0 Origin
 Owner, 2026-12-10, pasted an outside summary: EU AEC firms adopt AI through (1) data walls / local execution,
@@ -163,6 +167,153 @@ generic database last updated 2024-10-02 per the downloads page):
 **C2/C3 rule from this:** map our material categories to **generic** (or average) datasets first; a specific
 (manufacturer) dataset only when the user picks one, which is also where a DPP id would attach (§3 B2).
 
+### §5.2 SPEC — the carbon factor pack (owner directive 2026-12-10)
+> Owner: *"apply it into our project in add on XML manner same like how idempiere does for language XML … needs to be
+> loaded by users … but for our project here we use it if it is allowed."*
+
+**Correction to §5.1.** The terms permit "free distribution of unmodified data … provided that the source is named".
+So nobody needs their own permission to USE or to PASS ON the official file unchanged. Only a file WE changed
+(an extract, a conversion to our format) needs BBSR's permission. §5.1's "the user downloads it themselves" is
+one delivery route, not a requirement.
+
+**The iDempiere mechanism being copied.** `org.compiere.install.Translation.importTrl` (Translation.java:148–180,
+iDempiere checkout `~/idempiere-dev-setup/idempiere`): language data is NOT in core; a pack is a separate file
+per table, `<Trl_Table>_<AD_Language>.xml`, read from a directory the admin points at, parsed, written into the
+`_Trl` table, reported as `Updated=<n>`. Our port of the same idea already exists: `bim-ootb erp/erp_i18n.js`
+`loadPack(code)` fetches `i18n/<code>.json` only for the chosen language.
+| iDempiere language pack | carbon factor pack |
+|---|---|
+| core ships without translations | core ships without carbon values |
+| pack file per table + language | pack = official `ÖKOBAUDAT <release>` CSV, byte-for-byte as published |
+| `importTrl` parses into `<Table>_Trl` | loader parses into local table `carbon_factor` on the user's device |
+| `Updated=<n>` | `§CARBON_PACK release=… sha256=… rows=… mapped=<n>/<m> modules=…` |
+| one pack per language, more can be added | one pack per ÖKOBAUDAT release; the run receipt (S6) names which one |
+
+**File format decision** (owner, 2026-12-10: *"When i say XML, JSON is also OK"*). The pack FILE stays the official CSV, not XML: converting it to XML and handing that out
+would be "modified data". What is copied from iDempiere is the mechanism (separate pack, user-loaded, imported into
+a table, counted), not the file format. Our own mapping file `carbon_map.json` (material category → ÖKOBAUDAT
+dataset UUID + version, our work, MIT) uses the JSON shape of our existing packs. If BBSR ever permits an extract,
+a pre-converted pack can replace the CSV without changing the loader's output table.
+
+**Delivery (measured 2026-12-10).**
+- The official export is byte-stable: two downloads gave the same SHA-256
+  `5620b15d2450a3b156c40548fd655ec2c6f841ee47173a620828d3982725f0c4` (52,188,879 B, release 2024-III).
+- A browser page cannot fetch it directly: the server answers **403 when the request carries an `Origin` header**,
+  200 without one. So there is no cross-origin one-click from ÖKOBAUDAT itself.
+- Route A: "Get carbon pack" opens the official download page; the user drops the file into the app.
+- Route B: one-click from our OCI mirror of the UNMODIFIED file, with the attribution notice next to it (allowed by
+  the terms). Not in git: 52 MB, and the binary-in-git ban applies.
+- Both routes: the loader checks the SHA-256 against the pinned value for that release in `carbon_map.json`; a
+  mismatch is refused (`§CARBON_PACK refused reason=hash`), so a "modified" file cannot slip in either way.
+
+**Use inside this project (owner: "use it if it is allowed").** Allowed: the terms give it free and unrestricted for
+building LCA, which is what 6D is. `scripts/nD_engine.py` reads the same CSV from a local path for our own runs.
+Published numbers carry the source line. Not allowed: committing an extract of values to either repo.
+
+**Attribution (NOTICE file + pack manifest + every carbon report):** "Carbon factors: ÖKOBAUDAT, release <r>,
+Federal Ministry for Housing, Urban Development and Building (BMWSB) / BBSR, https://www.oekobaudat.de, used
+unmodified. BMWSB/BBSR accept no liability for the data." The NOTICE also says the repo's MIT licence does not cover
+the pack.
+
+**No pack loaded → no carbon number.** The EU 6D view reports `INCONCLUSIVE no factor pack` and shows the get-pack
+step; it never falls back to the ICE/Malaysia template silently.
+
+**Witness W-CARBON-PACK** (issue it proves or disproves: *"the carbon factors used are not the official, unmodified
+ÖKOBAUDAT data"*):
+- P1 loaded file SHA-256 == the pinned hash for the named release;
+- P2 for every mapped UUID, the rows in `carbon_factor` equal the CSV rows (count per module, `GWPtotal (A2)` value
+  recomputed straight from the CSV by a separate parser);
+- P3 `mapped=<n>/<m>`: every UUID in `carbon_map.json` exists in the pack; missing ones listed, not hidden;
+- P4 no pack loaded → `INCONCLUSIVE`, no number;
+- controls: one changed byte → refused; a truncated file → refused; a release name that does not match the hash →
+  refused; an empty map → `VACUOUS`.
+Verdict line `§CARBON_PACK_VERDICT PASS|FAIL|INCONCLUSIVE|VACUOUS`.
+
+**Order:** this pack + W-CARBON-PACK come before §5 C1–C6, since C2's values are read through it.
+
+### §5.3 SPEC — 6D redone in JS + the carbon report (owner directive 2026-12-10)
+> Owner: *"The py was something we must have done those early days, so we redo again in our JS framework."*
+
+**Decision.** 6D lives in bim-ootb JS, beside 5D. `scripts/nD_engine.py run_6d_carbon` (bim-compiler) is RETIRED for
+carbon: no new work on it, no second implementation (one owner per responsibility). Its city-wide figure in
+`docs/4D5DAnalysis.md` ("434,460 tCO2e") gets a note: old per-class method, superseded by §5.3.
+The witness recomputes from the CSV with its own parser; it must NOT use the Python as its oracle (different method).
+
+**Quantity source — the one real choice (measured 2026-12-10).**
+- `viewer/rates.js` 5D volume is the bounding box (`bbox_x*bbox_y*bbox_z`, rates.js:66). For carbon that is wrong
+  for any sloped, L-shaped or hollow element (a box always over-counts mass). **Do not reuse it for 6D.**
+- `viewer/mesh_volume.js` already computes real volume: signed-tetrahedron sum over the element's mesh, and says
+  `closed=false` when the mesh is open (then it refuses rather than guess). **6D uses this.** Open meshes are counted
+  and listed as "volume not derivable", never replaced by a box.
+- Shipped extracted DBs carry `material_name` only. `AC11Institute_extracted.db` has no `material_layers` table and
+  no IFC base quantities (tables: element_instances, element_transforms, elements_meta, surface_styles). So a layered
+  wall is one material over its whole volume until layers are extracted: such elements are flagged
+  "layers not extracted" in the coverage panel. (Extraction of layers is a separate later item; `modeller/lod/
+  layer_pack.js` already reads `material_layers` where it exists.)
+- Mass = volume × density from the pack row (`Rohdichte`), or the declared unit directly when it is m³ / m² / kg.
+
+**Steps (each with its § log line).**
+1. `carbon_pack.js` — pack loader + hash check (§5.2, W-CARBON-PACK). Pure, no DOM. `§CARBON_PACK …`
+2. `carbon_map.json` — our material category → dataset UUID map; rungs evidence / method / type default / YELLOW
+   (§5 C3). `§CARBON_MAP rung=<r> elements=<n>`
+3. `carbon_6d.js` — per element: `mesh_volume.js` volume → mass → × `GWPtotal (A2)` per module. Writes rows
+   {guid, material, rung, vol_m3, closed, dataset_uuid, module, kgco2e}. `§6D_WLC module=<m> kgco2e=<x> elements=<n>`
+   and `§6D_WLC_COVERAGE rung1=… rung2=… rung3=… yellow=… open_mesh=… no_layers=…`; heap + rows in a final line (PERF BUDGET).
+4. Report: a **6D tab in `viewer/boq_charts.html`**, reusing its chart code:
+   - headline total + per-module totals (A1–A3, A4–A5, B, C1–C4; D shown separately); modules not computed say so;
+   - by discipline / storey / material;
+   - coverage panel (step 3's coverage line, as a table);
+   - drill-down: number → elements → vol × density × factor → ÖKOBAUDAT dataset name + UUID;
+   - footer: pack release + SHA-256 (run receipt S6) + the attribution line (§5.2);
+   - **6D Excel export** button beside 4D / 5D, same pattern as `export_5d.js`.
+5. Retire: note in `docs/4D5DAnalysis.md`; leave `nD_engine.py` 4D/5D/7D/8D untouched.
+
+**Witness W-6D-WLC (replaces §5 C6's draft)**, from `bim-ootb witness_kit/contract.js`. Issue it proves or disproves:
+*"a carbon number shown in the report cannot be traced to a mesh volume and an unmodified ÖKOBAUDAT factor"*.
+- R1 every shown total == Σ of its drill-down lines (report vs `carbon_6d.js` rows);
+- R2 each line recomputed independently: `mesh_volume.volumeOf` on the element blob × density × the CSV value read by
+  a separate parser;
+- R3 no line from an open mesh or a bounding box; open meshes appear in coverage, not in totals;
+- R4 coverage rungs sum to the elements in scope;
+- controls: change one factor → R2 FAIL; inject a bbox volume → R3 FAIL; no pack → `INCONCLUSIVE`; a building with 0
+  materials (Clinic) must print rung-1 = 0 and the report must not claim material-specific results → else `VACUOUS`.
+Run on ≥3 buildings: one with good material data (BimWhale_Basic 118/153), Duplex (98/1122), Clinic (0/16114).
+
+### §5.4 RESULT — 6D built (2026-12-10, owner: "Proceed")
+**Shipped on bim-ootb branch `feat/6d-wlc-carbon-pack`, PR #3895 (held, see finding).** Files (viewer/): `carbon_pack.js`,
+`carbon_map.json`, `carbon_6d.js`, `carbon_report.js`, `tests/witness_6d_wlc.js`; `mesh_volume.js` gains `fromBlobs` (derive
+reuses it, no second blob path); `boq_charts.html` 6D button + section; `modules.json`, `sw.js` v1976. `gen_manifest --check` PASS.
+**Decisions taken while building (feature details, recorded here):**
+- Map rungs as built: `material` (keyword found in `material_name`), `class_default` (YELLOW, by IFC class), `unmapped`.
+- `body_classes` (walls, slabs, roofs, beams, columns, footings, piles, stairs, ramps, plates, members, coverings,
+  chimneys): only these are computed. Doors, windows, furniture, fixtures, MEP, proxies = `assembly`: their enclosed mesh
+  volume is not their material volume, so they are listed, not computed (need per-piece datasets, later).
+- 11 datasets chosen from the pack, generic first, industry-average where no generic exists (glass, gypsum board,
+  structural steel, clay brick). UUIDs in `carbon_map.json`; values only from the user's pack.
+- Pack lives in memory for the session only (not stored); the user reloads it per visit. Route B (OCI mirror) not done.
+**Evidence (logs read).** `witness_6d_wlc.js` with the real CSV:
+`§6D_WLC_VERDICT PASS lines_judged=11333 buildings=BimWhale_Basic,Duplex,AC11Institute,Clinic contract_fail=0 extra_fail=0`
+— P1 pack loads mapped=11/11; P2a/P2b/P2c/P4 refused (changed byte → `reason=hash`, truncated → `reason=size`, other hash,
+no pack); R1 totals == Σ lines; R2 every line == independently recomputed mesh volume × independently parsed factor; R3 no
+open mesh; R4 coverage adds up on all 4; V1 Clinic rung_material=0; contract redControl caught; C1 bbox volume injected
+(11.376 vs mesh 5.676 m³) → R2 fails; C2 empty map → nothing computed. Headless Chromium on `boq_charts.html`: report totals
+== witness (Duplex 72,190.2 kg, BimWhale_Basic 74,717.4 kg; BimWhale meshes from `_library.db`), export
+`Duplex_6D_carbon.xlsx` with 556 lines + 1,030 not-computed rows. W-NLP-MESHVOL still 10/10 after the `fromBlobs` change.
+| building | elements | assembly | material | class default | computed | open mesh | A1–C4 kgCO2e | D |
+|---|---|---|---|---|---|---|---|---|
+| BimWhale_Basic | 153 | 109 | 15 | 1 | 15 | 1 | 74,717 | 16,154 |
+| Duplex | 1,122 | 1,007 | 54 | 56 | 92 | 16 | 72,190 | −11,263 |
+| AC11Institute | 986 | 548 | 151 | 0 | 147 | 4 | 8,164,358 | −5,317,456 |
+| Clinic | 16,114 | 12,982 | 0 | 2,164 | 1,665 | 494 | 784,321 | −11,018 |
+**⛔ FINDING — the witness is scope-blind to material attribution.** It proves every number is traceable, not that the
+material is right. `elements_meta.material_name` is the FIRST layer's material of a layer set or list
+(`DAGCompiler/python/extractIFCtoDB.py` `get_material_for_element` :533-547). Measured effect: AC11Institute's 21 `IfcSlab`
+read "Aluminium" → 261.9 m³ aluminium → 7,709 tCO2e of its 8,164; BimWhale_Basic's 2 roof slabs read "Takplåt" (sheet metal)
+→ 10.0 m³ structural steel → 44 t of its 75 t. The report prints the caveat, but these totals are not credible.
+Fix = extraction: store the association kind and every layer (material + thickness) per element, ship it as a building-DB
+patch (self-heal loader), then compute layered elements as area × layer thickness. Owner decides: merge #3895 now (caveat
+visible) or after that fix.
+
 ## §6 Facts to verify at the source before any README line cites them
 - EU AI Act: whether a deterministic, no-ML tool is an "AI system" at all (Art. 3 definition); Art. 50 dates.
 - Delegated Regulation (EU) 2026/52 (whole-life carbon method) and the EPBD 2028/2030 thresholds.
@@ -180,5 +331,8 @@ generic database last updated 2024-10-02 per the downloads page):
 6. §5 carbon C1–C6, after the ⛔ C2 answer.
 
 ## Changelog
+- 2026-12-10 §5.4 RESULT: 6D built (bim-ootb #3895, held); W-6D-WLC PASS 11,333 lines / 4 buildings; first-layer material finding.
+- 2026-12-10 §5.3 6D redone in JS (owner), mesh volume not bbox, 6D report tab + export, W-6D-WLC.
+- 2026-12-10 §5.2 carbon factor pack (owner: add-on like iDempiere language packs); §5.1 corrected: unmodified pass-on allowed.
 - 2026-12-10 §5.1 ÖKOBAUDAT terms (verbatim) + CSV 2024-III profile; C2 decided: ship UUIDs, user loads CSV.
 - 2026-12-10 created from the owner's pasted EU summary + review; carbon kept out of statements (owner).
