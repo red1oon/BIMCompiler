@@ -392,6 +392,7 @@ if SH and EGW:
             m = EW.get(id(g)); now_h, now_s = g.get('h'), g.get('sill'); src = 'own rule' if 'h' in g else 'not read'
             nm_ = f"{q['tag']} {g['face']}{round(g['b'] - g['a'])} along {g['a']:.0f}..{g['b']:.0f}"
             if not m or m['verdict'] == 'NOT-VISIBLE':
+                if g.get('fenster'): g['kind_basis'] = 'not on its elevation: §82.2 step 3 convention (Fenstertür §52.2)'   # §82.2 (d)
                 log(f"§RASTER_EMIT_WINDOW_HEIGHT {nm_} NOT-VISIBLE on its elevation: sill {now_s} ({g.get('sill_src', 'DEFAULT registry')}), height {now_h} ({src})"); continue
             px_ = 1000 / m['K']
             if 'h' in g:   # an own rule (Fenstertür, side light): the elevation decides only where it draws a WINDOW at the set's READ BRH (the rule's own "a READ sill would win")
@@ -399,6 +400,7 @@ if SH and EGW:
                 if win:
                     g['sill'], g['h'], g['fenster'], g['h_src'] = BRHS[0], m['h_class'], False, f"READ-GEOM ({m['view']}, class)"; UNFT.append(g)
                     APPLIED.append(dict(storey=q['tag'], face=g['face'], along_mm=[round(g['a'], 1), round(g['b'], 1)], nominal_mm=round(g['b'] - g['a']), thk_m=_thk(g) / 1000, height_mm=g['h'], sill_mm=g['sill']))
+                elif g.get('fenster'): g['kind_basis'] = ('the elevation box reaches its floor and the plan draws no swing arc: §82.2 step 2 with no arc' if m['floor_reached'] else 'measure disturbed: §82.2 step 3 convention') + ' (Fenstertür §52.2)'   # §82.2 (d)
                 log(f"§RASTER_EMIT_WINDOW_HEIGHT {nm_} own rule sill {now_s} height {now_h} vs elevation sill {m['sill_raw']} height {m['h_raw']} ({m['verdict']}): "
                     + (f"APPLIED the elevation draws a WINDOW at the set's BRH {BRHS[0]}: sill {now_s} -> {g['sill']} (READ BRH), height {now_h} -> {g['h']} (READ-GEOM group class); the window-door default yields to a READ sill" if win
                        else 'AGREES: the box reaches its floor' if m['floor_reached'] else 'NEITHER (not at the BRH, not to the floor): measure disturbed, rule kept')); continue
@@ -439,6 +441,11 @@ for q in ST:
         want_['A-GLAZ'] -= 1; want_['A-DOOR-DFLT'] = want_.get('A-DOOR-DFLT', 0) + 1
         log(f"§RASTER_EMIT_DOOR_DFLT GARAGE S x_mm={g['a']}..{g['b']} hinge=({hx},{hy}) arc=0..90 family={fam} (not in the live library: binds by size) height={D_['h']} layer=A-DOOR-DFLT (yellow)")
     if any(g.get('door_dflt') for g in (G_['win'] if G_ else [])): add_ += tx(-6000, -3700, '@LAYER=A-DOOR-DFLT,opening')
+    for g in q['glaz']:   # §82.2 (d) / bim-ootb §L61: a window whose KIND is an inference (Fenstertür rule kept, side light default) states it: yellow, switchable
+        if not (g.get('fenster') or g.get('sidelight')): continue
+        r_ = g['r']; kx, ky = (r_[0] + r_[2]) / 2, -(r_[1] + r_[3]) / 2; add_ += tx(kx, ky, '@KIND=window,inferred', by='')
+        basis = g.get('kind_basis', 'not on its elevation: §82.2 step 3 convention (Fenstertür §52.2)') if g.get('fenster') else 'the door leaf is narrower than its opening: the rest is a fixed side light (§48 default)'
+        log(f"§RASTER_EMIT_KIND_MARK {q['tag']} {g['face']}{round(g['b'] - g['a'])} along {g['a']:.0f}..{g['b']:.0f} @KIND=window,inferred at ({kx:.1f},{ky:.1f}) | basis: {basis}")
     for g in q['glaz']:
         if g.get('sidelight') or 'h' in g: continue
         w_ = round(g['b'] - g['a']); nm_ = f"{q['tag']} {g['face']}{w_} along {g['a']:.0f}..{g['b']:.0f}"
