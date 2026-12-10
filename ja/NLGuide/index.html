@@ -799,6 +799,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Scan, tap or pass — where am I">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-is-next-built-partly-built-planned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is next — built, partly built, planned
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3622,6 +3639,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Scan, tap or pass — where am I">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-is-next-built-partly-built-planned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is next — built, partly built, planned
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3843,6 +3877,50 @@
 <p><strong>37. Stopping to work.</strong> On a site walk, a label read at a spot with services or structure near asks <em>"Are you stopping to work here?"</em> <strong>yes</strong> offers the trade with the most elements around you (for example <em>"Do you want to see the services here?"</em>), and <strong>yes</strong> shows only the building shell and that trade. Walk on (about 5 m) and the full view comes back.</p>
 <p><strong>The glasses</strong> (when connected, see below) wake up at the <strong>first confirmed point</strong>: your <strong>yes</strong> to <em>"Are you ready?"</em>, a bin confirmed, or a label the model knows. From then on they get only what the phone sends: the arrow, the pick strip (before ✓ · NOW · after), or a document's number.</p>
 <p><strong>Only the id is used.</strong> A label holding a web address, a script or anything the model does not know is refused (<em>"That label is not in this model."</em>); nothing is opened or downloaded.</p>
+<h3 id="what-is-next-built-partly-built-planned">What is next — built, partly built, planned<a class="headerlink" href="#what-is-next-built-partly-built-planned" title="Permanent link">&para;</a></h3>
+<p>What follows is our plan. Each item says what exists today; none of the planned parts is promised by a date.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Today</th>
+<th>Our plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Real NFC tags and RFID gate readers</strong></td>
+<td>Simulated in this proof of concept (<code>?simreaders=1</code>). The simulated readers feed the same single entry a real reader will use.</td>
+<td>Try real NFC tags on an Android phone (Chrome reads them directly, nothing to install). Then plug a UHF RFID gate reader in through that same entry. Nothing else in the app changes.</td>
+</tr>
+<tr>
+<td><strong>The path from where you scanned</strong></td>
+<td>Off the route, the arrow points from the scanned spot, but the route itself stays the same.</td>
+<td>Plan a new route from the scanned room or door.</td>
+</tr>
+<tr>
+<td><strong>Materials for the job: from the model to the site</strong></td>
+<td><strong>Warehouse half built:</strong> the products and quantities come from the model's own takeoff, priced from the CIDB Malaysia 2024 rate file in RM. They are received into bins, and each pick is issued to the project (the ERP's Issue to Project).</td>
+<td><strong>Site half:</strong> at a scanned element, say how much of its material the project planned and how much was issued. Then ask <em>"Is a part missing here?"</em>: <strong>yes</strong> makes a Request at the office, linked to the project and that element, and offers to request the missing part as a new pick.</td>
+</tr>
+<tr>
+<td><strong>Install data at a spot</strong> (tolerances, clearances, install dates)</td>
+<td>Not read yet: the extracted models carry none of it.</td>
+<td>First extract it from the source IFC (the standard property sets and the clearance zones), never invent it. Then say only what the file holds, for example <em>"Keep 600 millimetres clear in front."</em> An element without such data gets nothing.</td>
+</tr>
+<tr>
+<td><strong>A site task list walked by voice</strong></td>
+<td>Site tasks exist as Requests from the Project Order and can be walked on the phone.</td>
+<td>Walk the task list by voice through the same yes/no questions. Photos from one walk go to the office together in one email that carries the task number, and the office turns it into a Request.</td>
+</tr>
+<tr>
+<td><strong>Glasses</strong></td>
+<td>Not connected; the phone already sends what they would show.</td>
+<td>Pilot the Brilliant Labs Halo straight from the browser over Bluetooth, Android first (see below).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Known rough edges we are fixing:</strong> when a door sits right next to a clash, two spoken lines can start at the same moment; and the next step and the <em>"Are you stopping to work here?"</em> question are run together without a full stop.</p>
 <h2 id="ar-glasses-planned-not-connected-yet">AR glasses (planned, not connected yet)<a class="headerlink" href="#ar-glasses-planned-not-connected-yet" title="Permanent link">&para;</a></h2>
 <p>The arrow cue is meant to go to light <strong>display glasses</strong> as well: they show only the arrow, the distance and a short name (for example <em>Door 3 · 12 m</em>), so you still see the site around you. The phone keeps the model and does the work; the glasses only show what the phone sends. <strong>No glasses are connected yet.</strong> These are the ones that can show it (market check, 9 December 2026, from vendor pages and press, not tried on a device):</p>
 <table>
