@@ -249,6 +249,85 @@ Mobile mode granted on-the-fly.
 
 ---
 
+## 6D — Whole-Life Carbon Tab (on trial)
+
+> **On trial.** The 6D tab is built and checked but not yet on the live viewer: it arrives when bim-ootb PR #3895 is merged.
+> Testers are welcome: red1org@gmail.com.
+
+The 4D / 5D dashboard (`boq_charts.html`) gains a **🌍 6D** tab: the building's **whole-life carbon**, split into the
+life-cycle stages of the European standard EN 15978, from the **real volume of every element** and **official carbon
+factors that you load yourself**. Every number on the tab can be opened down to the elements, volumes and factors behind it.
+
+Why it matters: in the EU, from **January 2028** new buildings over 1,000 m² must have their life-cycle carbon calculated
+and shown on the energy performance certificate, and from **January 2030** all new buildings (European Commission,
+*Global warming potential of buildings*). That number has to come from the model, and someone has to be able to check it.
+
+![The 6D tab on the Duplex sample: total for stages A1–C4, module D apart, the stage table and the by-material table naming each ÖKOBAUDAT dataset](img/viewer/6d-carbon-tab.png)
+
+### Step by step
+
+1. Open a building in the viewer, then **Inspect ▸ 4D / 5D** (key **4**). The dashboard opens in a new tab.
+2. Click **🌍 6D** in the toolbar. The page scrolls to the 6D tab.
+3. **Get the carbon pack once.** Open the link on the tab (the ÖKOBAUDAT downloads page) and download
+   **"ÖKOBAUDAT 2024-III as a CSV file with a period as the decimal separator"** (about 52 MB, free).
+   Do not open and re-save it in a spreadsheet: the file must stay exactly as published.
+4. **Load carbon pack:** choose the file. The tab checks it first:
+    - the official file loads, and the results appear in under a second on the sample buildings;
+    - any other file is **refused**, with the reason: `hash` (the content differs, even by one byte), `size`, `shape`
+      (cut short, or not this file) or `rows`. Nothing is computed from a refused file.
+5. Read the results (all on the same tab):
+    - **Total, modules A1–C4**, and **module D** beside it, never added in (benefits beyond the building).
+    - **Life-cycle stage** table: A1–A3 (product), A4–A5 (transport and building), B1–B7 (use), C1–C4 (end of life), D.
+      A stage the data does not cover says **not computed**, never 0.
+    - **By material:** the volume, the exact ÖKOBAUDAT dataset (name, ID, version, generic or average), how its
+      declared unit was converted to a cubic metre, and which stages that dataset does not declare.
+    - **By discipline** and **by storey.**
+    - **Coverage:** how many elements were computed, and why each of the others was not (see below).
+    - **Element drill-down:** open a material to see every element with its storey, the material written in the model,
+      how it was matched, its volume and its carbon.
+6. **🌍 6D Excel** saves the whole calculation: *Summary* (per stage), *Lines* (one row per element and stage),
+   *Not computed* (each skipped element and why), *Coverage*, *Source* (the pack's release and fingerprint).
+
+### How a number is made
+
+For every element: **volume of its closed 3D mesh** (never its bounding box) × **the ÖKOBAUDAT dataset's GWP-total
+per cubic metre** for each stage that dataset declares. The dataset is found from the material name the model
+records (a match table in `viewer/carbon_map.json`, for example *Kalksandstein*, *brick*, *concrete*, *timber*). If the
+model records no material, structural elements get a **default by element type**, shown in **yellow** in the coverage
+table; change it by editing `carbon_map.json`.
+
+**Computed:** walls, slabs, roofs, beams, columns, footings, piles, stairs, ramps, plates, members, coverings.
+**Listed but not computed:** doors, windows, furniture, fittings, MEP and proxies (their mesh volume is not their
+material volume; they need a per-piece dataset), elements whose mesh is not closed, and elements without a mesh.
+
+### What it does not do yet
+
+- **Layered walls and slabs count as their first layer.** The model file keeps one material per element, the first
+  layer's, so a roof with aluminium cladding counts as solid aluminium (measured on the AC11 Institute sample:
+  261.9 m³). This is fixed when every layer is extracted with its thickness.
+- Reinforcement steel is not included in concrete.
+- The factors describe German and European production. Elsewhere the result is indicative.
+- The pack is not stored: load it again on each visit.
+- Indicative, not a certified life-cycle assessment.
+
+### Your data and the factor data
+
+- Everything runs in your browser: the model, the pack and the calculation stay on your device. A recorded run made
+  **0 requests** outside the local page.
+- The carbon factors are **ÖKOBAUDAT 2024-III**, provided free by Germany's Federal Ministry for Housing, Urban
+  Development and Building (BMWSB) / BBSR, used unmodified, source named. Its terms allow passing on the file
+  **unmodified** with its source named, so BIM OOTB ships no carbon values of its own, only which dataset to use for
+  each material. BMWSB/BBSR accept no liability for the data.
+
+### Proof
+
+Witness `viewer/tests/witness_6d_wlc.js` (W-6D-WLC): on four sample buildings (BimWhale Basic, Duplex,
+AC11 Institute, Clinic), **11,333 lines** recomputed with a separate parser and the mesh volume; every total equals the
+sum of its lines; a changed byte, a truncated file and a wrong fingerprint are refused; an injected bounding-box volume
+and a changed factor are caught.
+
+---
+
 ### Where the page's format is kept, and how to edit it
 
 The 4D/5D page, its Excel files and the MEP bill are open source (MIT) and editable at source in the `bim-ootb` repository (paths below at `origin/main`, checked 2026-11-01). The 4D/5D pages are live pages and Excel downloads, not one composed HTML file like the Modeller's Regulatory Report.
