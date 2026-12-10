@@ -288,16 +288,17 @@ def g_seams(t):
 def g_bonsai(t):
     e = E['bonsai']; im, d = new()
     m = ramp(t, e['module'], e['module'] + 1.0)
-    for i in range(3):
-        x = 220 + (1 - m) * (i - 1) * 260 + 0; y = 160 + (1 - m) * 0
-        d.rounded_rectangle((x - 150, y - 30, x + 150, y + 30), 8, outline=mix(BG, GREY if m < 0.95 else TEAL, 1), width=2)
-        text(d, (x, y), 'get_model_offset()' if m < 0.6 else 'coordinate_utils.py', font(18, mono=True), mix(BG, GREY if m < 0.6 else TEAL, 1), 'mm', maxw=290)
-    text(d, (220, 230), '3 copies → 1 module', font(18), mix(BG, GREY, ramp(t, 0.3)), 'mm', maxw=400)
-    ts = ramp(t, e['test']); chip(d, (220, 290), '+ regression test', TEAL, ts, 17)
+    for i in range(3):   # three copies slide together into one module; once merged only one is drawn
+        if m > 0.6 and i != 1: continue
+        x = 360 + (1 - m) * (i - 1) * 230; y = 160
+        d.rounded_rectangle((x - 110, y - 30, x + 110, y + 30), 8, outline=mix(BG, GREY if m < 0.95 else TEAL, 1), width=2)
+        text(d, (x, y), 'get_model_offset()' if m <= 0.6 else 'coordinate_utils.py', font(16, mono=True), mix(BG, GREY if m <= 0.6 else TEAL, 1), 'mm', maxw=210)
+    text(d, (360, 230), '3 copies → 1 module', font(18), mix(BG, GREY, ramp(t, 0.3)), 'mm', maxw=400)
+    ts = ramp(t, e['test']); chip(d, (360, 290), '+ regression test', TEAL, ts, 17)
     u = ramp(t, e['unit'])
-    d.rounded_rectangle((640, 130, 1260, 300), 12, outline=mix(BG, OFFW, u), width=2)
-    text(d, (950, 175), 'IFC file  →  LENGTHUNIT', font(24, True), mix(BG, OFFW, u), 'mm', maxw=600)
-    text(d, (950, 230), 'read once · scale everything once · never guessed', font(18), mix(BG, TEAL, u), 'mm', maxw=600)
+    d.rounded_rectangle((720, 130, 1300, 300), 12, outline=mix(BG, OFFW, u), width=2)
+    text(d, (1010, 175), 'IFC file  →  LENGTHUNIT', font(24, True), mix(BG, OFFW, u), 'mm', maxw=560)
+    text(d, (1010, 230), 'read once · scale everything once · never guessed', font(18), mix(BG, TEAL, u), 'mm', maxw=560)
     c = ramp(t, e['ceiling']); yc = 400 + 60 * (1 - ramp(t, e['ceiling'], e['ceiling'] + 0.8))
     d.line([(60, yc), (W - 60, yc)], fill=mix(BG, CORAL, c), width=6)
     for k in range(40):

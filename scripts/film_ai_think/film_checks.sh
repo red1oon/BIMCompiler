@@ -1,5 +1,5 @@
 #!/bin/bash
-# ⚠ DO NOT REMOVE — Scope: prompts/FILM_NARRATION.md PLAYBOOK D 7 (witnesses before red1 sees it), for prompts/FILM_SHOULDERS_OF_GIANTS.md.
+# ⚠ DO NOT REMOVE — Scope: prompts/FILM_NARRATION.md PLAYBOOK D 7 (witnesses before red1 sees it), for prompts/FILM_HOW_DOES_AI_THINK.md.
 # decode errors 0 · no black · silence > 2 s only on the credits · every video card t == D (train.log) · one frame per card (contact sheet I check).
 # usage: bash film_checks.sh <film.mp4> <train.log> <sheet.png>   → read the § lines; the exit code is not evidence.
 F=$1; TL=$2; SHEET=$3

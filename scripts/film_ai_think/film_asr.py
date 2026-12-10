@@ -1,12 +1,12 @@
-# ⚠ DO NOT REMOVE — Scope: prompts/FILM_SHOULDERS_OF_GIANTS.md (PLAYBOOK D 7; from film 5's film_asr.py, key phrases replaced). Whole-film ASR (faster-whisper small.en, word times) → each key phrase
+# ⚠ DO NOT REMOVE — Scope: prompts/FILM_HOW_DOES_AI_THINK.md §BUILD v1 (PLAYBOOK D 7; from film 6's film_asr.py, key phrases replaced). Whole-film ASR (faster-whisper small.en, word times) → each key phrase
 # FOUND inside its card's slot (from train.log §TRAIN_SLOT), else MISSING / OUT_OF_SLOT. Usage: film_asr.py <film.mp4> <train.log>
 import sys, re, subprocess, numpy as np
 from faster_whisper import WhisperModel
-KEY = [('shoulders of giants', '1676'), ('none of this is ours', 'BIM-OOTB'), ('63,182|sixty-three thousand|sixty three thousand', 'A HOSPITAL'), ('relational database', 'THE GIANTS  ·  I'),
-       ('plain web hosting', 'II'), ('closest relative', 'II'), ('two ideas', 'THE GROUND'), ('october', '21 OCT'), ('237|two hundred and thirty', 'IFC INTO THE TAB'),
-       ('global id|globalid', 'THE LAYOUT'), ('20,609|20 ,609|twenty thousand', 'ONE SHAPE'), ('228|two hundred and twenty', 'WHERE THE BYTES'), ('ours to fix', 'OPENING THE HOSPITAL'),
-       ('three kinds of record', 'ONE FILE'), ('undone', 'AN EDIT'), ('not an edit', 'SECTION CUT'), ('plug valve', 'FIND'), ('1975', 'THE RECIPE'),
-       ('not proof', 'SIDE BY SIDE'), ('not met', 'WHAT BIT US'), ('your turn', 'IF WE SEE')]   # (phrase, card kicker)
+KEY = [('without understanding', 'TERENCE TAO'), ('cannot see', 'BIM-OOTB'), ('instruments alone', 'THE BLIND FLIGHT'), ('seat of their pants', 'ARTIFICIAL HORIZON'),
+       ('geometry hell', 'THE SUGGESTION'), ('apollo', 'GEOMETRY HELL'), ('six minutes|6 minutes', 'THE UNIT WAR'), ('nail', 'BUSTER KEATON'),
+       ('holding the phone', 'FEEL A TURN'), ('must measure', 'THE TURN'), ('48,428|forty-eight thousand|forty eight thousand', 'ROSETTA'),
+       ('no debugging', 'THE LOG THAT SAW'), ('dion', 'WHERE THE HELL'), ('ceiling', 'COHERENT IN BONSAI'), ('without validation', 'TAO, AGAIN'),
+       ('jump to the browser', 'THE PATTERN')]   # (phrase, card kicker)
 TL = open(sys.argv[2]).read()
 slots = {int(m.group(1)): (float(m.group(2)), float(m.group(3))) for m in re.finditer(r'§TRAIN_SLOT (\d+) play=([\d.]+)-([\d.]+)', TL)}
 kick = {int(m.group(1)): m.group(2) for m in re.finditer(r'§TRAIN_SLOT (\d+) play=\S+ kicker="([^"]*)"', TL)}
@@ -19,8 +19,8 @@ for k, (s0, s1) in sorted(slots.items()):   # per slot: one long transcribe stop
     for sg in segs:
         for w in sg.words: words.append((s0 + w.start, w.word.strip().lower()))
     print(f'§FILM_ASR_SLOT {k} ' + ' '.join(w for t, w in words if s0 <= t <= s1))
-for i in range(len(words) - 1, 0, -1):   # whisper splits decimals ("1" ".4"): join a token that starts with "." to the one before
-    if words[i][1][:1] == '.' and words[i][1][1:2].isdigit(): words[i - 1] = (words[i - 1][0], words[i - 1][1] + words[i][1]); del words[i]
+for i in range(len(words) - 1, 0, -1):   # film 8: also '48' ',428' (a thousands split). whisper splits decimals ("1" ".4"): join a token that starts with "." to the one before
+    if words[i][1][:1] in '.,' and words[i][1][1:2].isdigit(): words[i - 1] = (words[i - 1][0], words[i - 1][1] + words[i][1]); del words[i]
 ok = 0
 for ph, kk in KEY:
     card = card_of(kk)

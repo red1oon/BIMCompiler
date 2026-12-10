@@ -3,7 +3,7 @@
 # Read the log after every run; the exit code is not evidence.
 
 ## ▶ RESUME HERE — "resume film" / "resume AI think" (session close 2026-12-11)
-**STATUS (2026-12-11, later): steps 1–2 DONE, Part 1 BUILDING — read §BUILD v1 at the END first.** Was: Part 1 = §SCRIPT v1, NOT BUILT. red1 on v1: *"Wow that is a good catch on the blind
+**STATUS (2026-12-11, later): Part 1 v1 BUILT — `~/Videos/How_Does_AI_Think_P1_EN_v1_2026-12-11.mp4` (5:59), all witnesses green; awaiting red1's notes. Read §BUILD v1 + §V1 RESULT at the END first.** Was: Part 1 = §SCRIPT v1, NOT BUILT. red1 on v1: *"Wow that is a good catch on the blind
 flight as a nice continuation of the first film angle. It be dramatic to illustrate how the cockpit legendary indicator first came into being."*
 **Next session, in order:**
 1. **The Tao clip.** red1 is clipping + saving the YouTube Short `https://youtube.com/shorts/NCqZ_ciekOI` (red1, 2026-12-11: "will clip and save when u
@@ -252,3 +252,19 @@ R0, I] · 13 coherent in Bonsai, then the ceiling [H9, H15, H16c] · 14 Tao agai
 [D3, I] · 16 credits. "Them vs us" (#1788 KEY 2) stays for 8.2 The PWA Jump.
 **Witnesses (PLAYBOOK D 7):** `§DIAG_SYNC` 0 ESTIMATED · `§PANEL_OVERFLOW`/`§DIAG_TEXT_OVERLAP` none · `film_checks.sh` (decode 0, black none, silence
 only on the credits, video t == D, contact sheet) · `film_asr.py` key phrases in slot · `§VOICE_ASR_TURN` read for mishearings.
+
+## §V1 RESULT — Part 1 "It Cannot See" built (2026-12-11)
+**Film:** `~/Videos/How_Does_AI_Think_P1_EN_v1_2026-12-11.mp4` (5:59.5, 17 cards, -16.9 LUFS) + phone copy `How_Does_AI_Think_P1_EN_v1_phone.mp4` (10 MB).
+**Rebuild (in `scripts/film_ai_think/`, `TRAIN_WORK=~/.cache/film_ai_think_work`, PY = `~/.local/share/film_narration/venv/bin/python`):**
+`bash sources.sh > logs/sources.log` → `python3 gen_cues.py` → `PY voice.py cues_v1.json $TRAIN_WORK` → `PY voice_asr.py $TRAIN_WORK` → `python3 diagrams.py`
+→ `python3 train.py cues_v1.json <out>` → `bash film_checks.sh <out> logs/train.log <sheet>` → `PY film_asr.py <out> logs/train.log`. Clips in
+`~/Videos/film_assets/ai_think_pd/` (LICENCES.tsv; the Tao and Keaton cut commands are recorded there + `logs/clips.log`).
+**Witnesses (logs/, read):** `§DIAG_SYNC` 72 heard / 0 ESTIMATED · `§PANEL_OVERFLOW` none · `§DIAG_TEXT_OVERLAP` none (bonsai fixed: merged boxes drew
+3× on one spot) · `§CHK_DECODE errors=0` · `§CHK_BLACK none` · silence only 1.58 s into the credits · `§CHK_T_EQ_D all video cards t == D` ·
+`§FILM_ASR_SUMMARY 16/16` key phrases in slot · contact sheet checked (one fix: a white banner edge atop the Tao crop → crop 6 px lower,
+`§TAO_TOPROW` max luma 138).
+**Rewordings from the per-turn ASR (PLAYBOOK D 6):** "Then parts" → "And parts" (heard "than") · "Every one" → "Each of them" · "the unit war" →
+"Next came a war over units" (heard "wore", then "than") · "every seam" → "every joint" (heard "scene") · `pron` Quanta → "Kwanta" (heard "Quantum").
+**Witness fix:** `film_asr.py` joined decimals only; whisper also splits "48" ",428" → it now joins a ","+digit token too (was a false MISSING).
+**Keaton timing:** the fall (source 3547.3 s) lands at card t=5.88 s by holding the clip's first frame 2.0 s; "falling" is heard at 6.29 s.
+**Not yet:** red1's notes. Then 8.2 "The PWA Jump" (beats §NEXT-FILM; "Them vs us" from #1788 KEY 2 goes there).

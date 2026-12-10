@@ -1,0 +1,162 @@
+§DIAG_SYNC card=1 turn=0 "era" heard t=4.41s
+§DIAG_SYNC card=1 turn=1 "solve" heard t=6.36s
+§DIAG_SYNC card=1 turn=1 "see" heard t=8.12s
+§DIAG_TEXT_OVERLAP title t=7.34s texts=3 none
+§DIAG_TEXT_OVERLAP title t=12.48s texts=3 none
+§DIAG_TEXT_OVERLAP title t=14.62s texts=3 none
+§DIAG_FRAMES title n=352 ffmpeg_rc=0 
+§DIAG_DURATION title 14.666667s card=1 voice_span=14.678s
+§PANEL_OVERFLOW title none
+§DIAG_SYNC card=2 turn=0 "pilot" heard t=0.95s
+§DIAG_SYNC card=2 turn=1 "hood" heard t=12.57s
+§DIAG_SYNC card=2 turn=2 "minutes" heard t=14.38s
+§DIAG_SYNC card=2 turn=4 "hands" heard t=18.23s
+§DIAG_TEXT_OVERLAP flight t=11.32s texts=5 none
+§DIAG_TEXT_OVERLAP flight t=19.25s texts=7 none
+§DIAG_TEXT_OVERLAP flight t=22.58s texts=7 none
+§DIAG_FRAMES flight n=543 ffmpeg_rc=0 
+§DIAG_DURATION flight 22.625000s card=2 voice_span=22.644s
+§PANEL_OVERFLOW flight none
+§DIAG_SYNC card=3 turn=1 "Sperry" heard t=2.56s
+§DIAG_SYNC card=3 turn=1 "horizon" heard t=10.44s
+§DIAG_SYNC card=3 turn=2 "gyroscope" heard t=11.71s
+§DIAG_SYNC card=3 turn=2 "tilts" heard t=16.59s
+§DIAG_SYNC card=3 turn=2 "level" heard t=19.81s
+§DIAG_SYNC card=3 turn=2 "diving" heard t=20.15s
+§DIAG_SYNC card=3 turn=2 "banking" heard t=21.29s
+§DIAG_SYNC card=3 turn=3 "pants" heard t=24.39s
+§DIAG_SYNC card=3 turn=3 "fog" heard t=25.59s
+§DIAG_TEXT_OVERLAP horizon t=14.44s texts=9 none
+§DIAG_TEXT_OVERLAP horizon t=24.55s texts=9 none
+§DIAG_TEXT_OVERLAP horizon t=28.83s texts=9 none
+§DIAG_FRAMES horizon n=693 ffmpeg_rc=0 
+§DIAG_DURATION horizon 28.875000s card=3 voice_span=28.882s
+§PANEL_OVERFLOW horizon none
+§DIAG_SYNC card=4 turn=0 "shapes" heard t=7.09s
+§DIAG_SYNC card=4 turn=1 "hell" heard t=11.64s
+§DIAG_TEXT_OVERLAP suggest t=7.07s texts=7 none
+§DIAG_TEXT_OVERLAP suggest t=12.02s texts=7 none
+§DIAG_TEXT_OVERLAP suggest t=14.08s texts=7 none
+§DIAG_FRAMES suggest n=339 ffmpeg_rc=0 
+§DIAG_DURATION suggest 14.125000s card=4 voice_span=14.142s
+§PANEL_OVERFLOW suggest none
+§DIAG_SYNC card=5 turn=1 "big" heard t=4.08s
+§DIAG_SYNC card=5 turn=2 "tall" heard t=8.74s
+§DIAG_SYNC card=5 turn=3 "away" heard t=11.55s
+§DIAG_SYNC card=5 turn=4 "gaps" heard t=15.54s
+§DIAG_SYNC card=5 turn=6 "looking" heard t=19.76s
+§DIAG_TEXT_OVERLAP hell t=10.79s texts=6 none
+§DIAG_TEXT_OVERLAP hell t=18.35s texts=10 none
+§DIAG_TEXT_OVERLAP hell t=21.54s texts=10 none
+§DIAG_FRAMES hell n=518 ffmpeg_rc=0 
+§DIAG_DURATION hell 21.583333s card=5 voice_span=21.586s
+§PANEL_OVERFLOW hell none
+§DIAG_SYNC card=6 turn=0 "big" heard t=9.13s
+§DIAG_SYNC card=6 turn=1 "small" heard t=17.09s
+§DIAG_SYNC card=6 turn=2 "crashed" heard t=21.85s
+§DIAG_SYNC card=6 turn=3 "comment" heard t=25.70s
+§DIAG_SYNC card=6 turn=3 "back" heard t=30.56s
+§DIAG_SYNC card=6 turn=4 "label" heard t=31.79s
+§DIAG_TEXT_OVERLAP unitwar t=18.58s texts=13 none
+§DIAG_TEXT_OVERLAP unitwar t=31.59s texts=13 none
+§DIAG_TEXT_OVERLAP unitwar t=37.12s texts=13 none
+§DIAG_FRAMES unitwar n=892 ffmpeg_rc=0 
+§DIAG_DURATION unitwar 37.166667s card=6 voice_span=37.163s
+§PANEL_OVERFLOW unitwar none
+§DIAG_SYNC card=8 turn=0 "wrong" heard t=4.39s
+§DIAG_SYNC card=8 turn=0 "sign" heard t=6.55s
+§DIAG_SYNC card=8 turn=1 "holding" heard t=11.69s
+§DIAG_TEXT_OVERLAP walk t=7.98s texts=5 none
+§DIAG_TEXT_OVERLAP walk t=13.57s texts=5 none
+§DIAG_TEXT_OVERLAP walk t=15.92s texts=5 none
+§DIAG_FRAMES walk n=383 ffmpeg_rc=0 
+§DIAG_DURATION walk 15.958333s card=8 voice_span=15.967s
+§PANEL_OVERFLOW walk none
+§DIAG_SYNC card=9 turn=0 "horizon" heard t=1.79s
+§DIAG_SYNC card=9 turn=0 "instruments" heard t=7.51s
+§DIAG_SYNC card=9 turn=1 "check" heard t=11.29s
+§DIAG_SYNC card=9 turn=1 "origin" heard t=19.63s
+§DIAG_SYNC card=9 turn=3 "measure" heard t=25.59s
+§DIAG_TEXT_OVERLAP turn t=13.46s texts=13 none
+§DIAG_TEXT_OVERLAP turn t=22.89s texts=13 none
+§DIAG_TEXT_OVERLAP turn t=26.88s texts=13 none
+§DIAG_FRAMES turn n=646 ffmpeg_rc=0 
+§DIAG_DURATION turn 26.916667s card=9 voice_span=26.927s
+§PANEL_OVERFLOW turn none
+§DIAG_SYNC card=10 turn=0 "apart" heard t=4.33s
+§DIAG_SYNC card=10 turn=0 "together" heard t=6.65s
+§DIAG_SYNC card=10 turn=0 "compare" heard t=7.67s
+§DIAG_SYNC card=10 turn=1 "zero" heard t=16.33s
+§DIAG_SYNC card=10 turn=2 "shifted" heard t=25.88s
+§DIAG_SYNC card=10 turn=3 "invisible" heard t=29.41s
+§DIAG_TEXT_OVERLAP rosetta t=16.49s texts=5 none
+§DIAG_TEXT_OVERLAP rosetta t=28.03s texts=5 none
+§DIAG_TEXT_OVERLAP rosetta t=32.92s texts=5 none
+§DIAG_FRAMES rosetta n=791 ffmpeg_rc=0 
+§DIAG_DURATION rosetta 32.958333s card=10 voice_span=32.974s
+§PANEL_OVERFLOW rosetta none
+§DIAG_SYNC card=11 turn=0 "instrument" heard t=2.77s
+§DIAG_SYNC card=11 turn=0 "zero" heard t=7.59s
+§DIAG_SYNC card=11 turn=1 "twice" heard t=12.32s
+§DIAG_SYNC card=11 turn=1 "showed" heard t=13.80s
+§DIAG_TEXT_OVERLAP log t=8.13s texts=54 none
+§DIAG_TEXT_OVERLAP log t=13.82s texts=54 none
+§DIAG_TEXT_OVERLAP log t=16.21s texts=54 none
+§DIAG_FRAMES log n=390 ffmpeg_rc=0 
+§DIAG_DURATION log 16.250000s card=11 voice_span=16.257s
+§PANEL_OVERFLOW log none
+§DIAG_SYNC card=12 turn=0 "seams" heard t=2.01s
+§DIAG_SYNC card=12 turn=0 "assumed" heard t=6.07s
+§DIAG_SYNC card=12 turn=1 "unit" heard t=7.17s
+§DIAG_SYNC card=12 turn=1 "guessed" heard t=10.91s
+§DIAG_SYNC card=12 turn=1 "wrong" heard t=13.91s
+§DIAG_SYNC card=12 turn=2 "June" heard t=17.21s
+§DIAG_SYNC card=12 turn=3 "invented" heard t=29.70s
+§DIAG_TEXT_OVERLAP seams t=16.76s texts=17 none
+§DIAG_TEXT_OVERLAP seams t=28.49s texts=17 none
+§DIAG_TEXT_OVERLAP seams t=33.46s texts=17 none
+§DIAG_FRAMES seams n=804 ffmpeg_rc=0 
+§DIAG_DURATION seams 33.500000s card=12 voice_span=33.515s
+§PANEL_OVERFLOW seams none
+§DIAG_SYNC card=13 turn=0 "module" heard t=4.73s
+§DIAG_SYNC card=13 turn=0 "test" heard t=6.65s
+§DIAG_SYNC card=13 turn=1 "unit" heard t=8.90s
+§DIAG_SYNC card=13 turn=2 "ceiling" heard t=13.39s
+§DIAG_SYNC card=13 turn=2 "hung" heard t=16.13s
+§DIAG_TEXT_OVERLAP bonsai t=8.96s texts=8 3: "coordinate_utils.py"x"coordinate_utils.py" | "coordinate_utils.py"x"coordinate_utils.py" | "coordinate_utils.py"x"coordinate_utils.py"
+§DIAG_TEXT_OVERLAP bonsai t=15.23s texts=8 3: "coordinate_utils.py"x"coordinate_utils.py" | "coordinate_utils.py"x"coordinate_utils.py" | "coordinate_utils.py"x"coordinate_utils.py"
+§DIAG_TEXT_OVERLAP bonsai t=17.88s texts=8 3: "coordinate_utils.py"x"coordinate_utils.py" | "coordinate_utils.py"x"coordinate_utils.py" | "coordinate_utils.py"x"coordinate_utils.py"
+§DIAG_FRAMES bonsai n=430 ffmpeg_rc=0 
+§DIAG_DURATION bonsai 17.916667s card=13 voice_span=17.918s
+§PANEL_OVERFLOW bonsai none
+§DIAG_SYNC card=14 turn=0 "validation" heard t=3.99s
+§DIAG_SYNC card=14 turn=1 "answer" heard t=9.02s
+§DIAG_SYNC card=14 turn=1 "tests" heard t=12.06s
+§DIAG_SYNC card=14 turn=1 "logs" heard t=12.56s
+§DIAG_SYNC card=14 turn=1 "witnesses" heard t=13.14s
+§DIAG_TEXT_OVERLAP tao2 t=7.28s texts=7 none
+§DIAG_TEXT_OVERLAP tao2 t=12.38s texts=7 none
+§DIAG_TEXT_OVERLAP tao2 t=14.54s texts=7 none
+§DIAG_FRAMES tao2 n=350 ffmpeg_rc=0 
+§DIAG_DURATION tao2 14.583333s card=14 voice_span=14.569s
+§PANEL_OVERFLOW tao2 none
+§DIAG_SYNC card=15 turn=0 "runway" heard t=1.71s
+§DIAG_SYNC card=15 turn=1 "look" heard t=8.92s
+§DIAG_SYNC card=15 turn=2 "browser" heard t=10.73s
+§DIAG_TEXT_OVERLAP close t=6.05s texts=15 none
+§DIAG_TEXT_OVERLAP close t=10.29s texts=15 none
+§DIAG_TEXT_OVERLAP close t=12.04s texts=15 none
+§DIAG_FRAMES close n=290 ffmpeg_rc=0 
+§DIAG_DURATION close 12.083333s card=15 voice_span=12.103s
+§PANEL_OVERFLOW close none
+§DIAG_SYNC card=13 turn=0 "module" heard t=4.73s
+§DIAG_SYNC card=13 turn=0 "test" heard t=6.65s
+§DIAG_SYNC card=13 turn=1 "unit" heard t=8.90s
+§DIAG_SYNC card=13 turn=2 "ceiling" heard t=13.39s
+§DIAG_SYNC card=13 turn=2 "hung" heard t=16.13s
+§DIAG_TEXT_OVERLAP bonsai t=8.96s texts=6 none
+§DIAG_TEXT_OVERLAP bonsai t=15.23s texts=6 none
+§DIAG_TEXT_OVERLAP bonsai t=17.88s texts=6 none
+§DIAG_FRAMES bonsai n=430 ffmpeg_rc=0 
+§DIAG_DURATION bonsai 17.916667s card=13 voice_span=17.918s
+§PANEL_OVERFLOW bonsai none
