@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+# ⚠ DO NOT REMOVE — Scope: prompts/FILM_CUTTING_ERP_BLOAT.md §SCRIPT v1 ("Cutting ERP Bloat — how we convert iDempiere to SQLite"). Writes cues_v1.json
+# for voice.py/train.py. Every voiced line traces to a row of the spec (Q1, P1–P10, M1–M9, R1); numbers are the §M measured values.
+# Years and names are respelled for the voice only (pron); subtitles keep the written form. Read the §CUES line, then the voice and train logs.
+import json, os
+P = os.path.expanduser('~/Videos/film_assets/cutting_bloat/')
+OFFW, CORAL, GREY, TEAL = '#F3EEE8', '#FF6B78', '#8a94a6', '#5eead4'
+PRON = {'1939': 'nineteen thirty-nine', 'iDempiere': 'Eye-dempiere', 'SQLite': 'S. Q. Lite', 'ERP': 'E. R. P.', 'PostgreSQL': 'Postgres Q. L.',
+        'Saint-Exupéry': 'Saint Exupery'}
+def video(p, ss=0, t=None): return {'type': 'video', 'path': p, 'ss': ss, 't': t}
+def text(lines): return {'type': 'text', 'lines': lines}
+Q = lambda s: '“' + s + '”'
+cards = [
+ dict(kicker='1939  ·  ANTOINE DE SAINT-EXUPÉRY', headline='on the aeroplane', hold=2.0,
+      source='Terre des hommes (1939), ch. III · tr. Lewis Galantière, Wind, Sand and Stars (1939) · as given on Wikiquote',
+      media=text([['“It seems that perfection is attained,', 46, OFFW], ['not when there is nothing more to add,', 46, OFFW],
+                  ['but when there is nothing more to take away.”', 46, CORAL]]),
+      say=['F: In 1939, a pilot wrote about the aeroplane: perfection is attained, not when there is nothing more to add, but when there is nothing more to take away.']),
+ dict(kicker='BIM-OOTB  ·  A SHORT FILM', headline='', source='', hold=2.5,
+      media=text([['Cutting', 60, OFFW], ['ERP Bloat', 92, CORAL], ['how we convert iDempiere to SQLite', 34, GREY]]),
+      say=['M: Last film ended with a promise: the twin. This is how we built it.',
+           'M: We cut away everything around the books, and kept the books exactly the same.']),
+ dict(kicker='9 OCTOBER 2026  ·  THE PROMISE', headline='the twin cannot differ', source='red1’s own words, the project’s cardinal rule (CLAUDE.md, SQLiteIDEMPIERE.md)',
+      media=text([[Q('SQLite cannot be diff from legacy ops.'), 46, OFFW], ['“Even L&F —', 46, OFFW],
+                  ['this is the whole idea for zero impact on users.”', 40, CORAL], ['L&F = look and feel', 26, GREY]]),
+      say=['F: What did you promise?', 'M: That the new one cannot differ from the old one. Not the operations, not the results, not the books. Not even the look and feel.',
+           'M: Zero impact on the users. That is the whole idea.']),
+ dict(kicker='MEASURED 10 DECEMBER 2026  ·  LEGACY', headline='the weight of the old one', source='iDempiere source @87968daa73 · the pilot’s installed server · its PostgreSQL · measure_footprint.log',
+      media=text([['1,427,147 lines of Java', 56, OFFW], ['in 4,465 files', 32, GREY], ['a 528 MB server  ·  487 jar files', 44, OFFW],
+                  ['+ a database server: 988 MB pilot database', 36, CORAL]]),
+      say=['F: How heavy is the old one?',
+           'M: I counted it today. One point four million lines of Java. A server of five hundred and twenty-eight megabytes, with four hundred and eighty-seven jar files. And a database server beside it.',
+           'M: It is good software. I have worked with it, and its parent, for twenty years. But most of that weight is not the books.']),
+ dict(kicker='WHAT IS BLOAT', headline='keep the rules, cut the machinery', source='our reading of the measurement (ERP_BOTTOM_BAR_AND_LIFECYCLE.md, appendix)', hold=2.0,
+      media=text([['the rules of the books', 44, TEAL], ['→ every one stays', 34, GREY], ['the machinery around them', 44, CORAL],
+                  ['servers  ·  build  ·  screens coded window by window', 32, GREY]]),
+      say=['F: So what is the bloat?', 'M: Not the rules. Every rule of the books stays.',
+           'M: The bloat is the machinery around them: the servers, the build, and screens written window by window.']),
+ dict(kicker='CUT 1  ·  THE DATA', headline='every value, checked', source='scripts/migrate_pg_to_sqlite.js + migrate_fidelity_check.js · ERP_LARGE_CLIENT_SHARDING.md §14',
+      media=video(P + 'p_convert.mp4'),
+      say=['F: Where do you start?', 'M: With the data. A loader streams every table out of PostgreSQL, into one SQLite file.',
+           'M: Then every value of every table is checked against the original. Nine hundred and twenty-five tables of nine hundred and twenty-five. Forty-one million rows.',
+           'M: And to prove the check can fail, we hide a one-cent change, a trailing space, a deleted row. It catches each one.']),
+ dict(kicker='CUT 2  ·  THE SCREENS', headline='no window is written by hand', source='iDempiere Application Dictionary (370 active windows, measured) · dict_diff, LegacyOracleAdapterSpec §11',
+      media=text([['370 windows, described as data', 46, OFFW], ['one engine draws them all', 46, TEAL], ['350 of 370 identical at once', 40, OFFW],
+                  ['370 of 370 with the generated patches', 40, CORAL]]),
+      say=['M: Next, the screens. iDempiere already describes every window as data, in its Application Dictionary. Three hundred and seventy windows.',
+           'M: So we write no window at all. One engine reads the dictionary and draws them all. A new module arrives as data, with no new code.',
+           'M: Then we compare the two dictionaries. Three hundred and fifty of three hundred and seventy windows were identical at once. With the generated patches, all three hundred and seventy.']),
+ dict(kicker='CUT 3  ·  THE SERVERS', headline='everything in one tab', source='bim-ootb erp/sqljs/sql-wasm.wasm · erp/ad_seed.db · measure_footprint.log',
+      media=video(P + 'p_servers.mp4'),
+      say=['F: And the servers?', 'M: SQLite, built for the browser, is six hundred and thirty-one kilobytes. The whole dictionary is twenty-seven megabytes, seven once compressed.',
+           'M: It all loads into one browser tab. No app server. No database server.']),
+ dict(kicker='THE SCALE', headline='lines of code, to scale', source='measure_footprint.log, 10 Dec 2026',
+      media=video(P + 'p_scale.mp4'),
+      say=['F: And the code?', 'M: One point four million lines of Java became about seventy-seven thousand lines of JavaScript. About eighteen times less.',
+           'M: And there are more lines of tests than lines of code.',
+           'M: Fair warning: the twin does not yet do everything the old one does. That count is what we have built so far.']),
+ dict(kicker='THE JUDGE', headline='legacy is the oracle', source='scripts/bridge/run_all.sh · docs/LegacyOracleAdapterSpec.md',
+      media=video(P + 'p_oracle.mp4'),
+      say=['F: Smaller, fine. But how do you know it still adds up the same?',
+           'M: We ask the old system. The same facts go into both: into the twin, and into a live iDempiere, through its own web services.',
+           'M: Then we compare the documents, the stock, and the books. A difference is a gap, and a gap is always fixed on our side. Never on legacy’s.',
+           'M: Even legacy’s own defects, we copy. Unless I exempt one, in my own words.']),
+ dict(kicker='WHAT IT CAUGHT', headline='twelve gaps our own tests missed', source='docs/LegacyOracleAdapterSpec.md §11 · each gap has its own decision record',
+      media=text([['our own 99 tests: green throughout', 40, OFFW], ['the old system, as judge: 12 gaps', 44, CORAL],
+                  ['cost of goods on shipments  ·  void and its tax reversal', 30, GREY], ['credit hold  ·  period control  ·  price list by date', 30, GREY],
+                  ['second-currency books  ·  zero and negative quantity …', 30, GREY], ['each one fixed on the SQLite side', 34, TEAL]]),
+      say=['M: Our own ninety-nine tests were green the whole time. The old system, as judge, found twelve gaps they had missed.',
+           'M: Cost of goods on shipments. Voids, and their tax reversal. Credit hold. Period control. Each one fixed, each one with its own record.']),
+ dict(kicker='THE SHOP DAY', headline='a fresh client, on both systems', source='LegacyOracleAdapterSpec §11 (12 Oct 2026) · SQLiteIDEMPIERE.md §UAT-LEDGER (19 Nov 2026)',
+      media=text([['25 steps: buy · sell · cash · void · return · count · trial balance', 30, GREY], ['25 of 25 MATCH', 64, TEAL],
+                  ['planted 1-cent error: caught by 4 of 4 controls', 36, OFFW], ['client acceptance dry run: 86 of 86 PASS', 36, OFFW],
+                  ['no difference from legacy found', 30, CORAL]]),
+      say=['M: Then a whole shop day. A fresh client, set up on both systems. Twenty-five steps: buying, selling, cash, voids, returns, a stock count, the trial balance.',
+           'M: Twenty-five of twenty-five match. And a planted one-cent error was caught by all four controls.',
+           'M: Later, a client’s acceptance dry run: eighty-six of eighty-six passed, and no difference from legacy was found.']),
+ dict(kicker='WHAT IS NOT PROVEN', headline='said out loud', source='docs/LegacyOracleAdapterSpec.md §11, “Not proven / limits”',
+      media=text([['about 20 scenarios  ·  a demo dataset', 40, OFFW], ['reports and print layouts: not measured', 36, OFFW],
+                  ['volume and concurrency: not tested', 36, OFFW], ['unknown unknowns stay unknown', 44, CORAL]]),
+      say=['F: So, it is done?', 'M: No. About twenty scenarios, on a demo dataset. Reports and print layouts are not measured yet. Volume and concurrency, not tested.',
+           'M: Unknown unknowns stay unknown. That is why the judge keeps running.']),
+ dict(kicker='NOTHING MORE TO TAKE AWAY', headline='', source='Saint-Exupéry 1939 · red1', hold=3.0,
+      media=text([['we took away the servers', 50, OFFW], ['we kept the books', 70, CORAL], ['exactly the same', 40, GREY]]),
+      say=['M: Saint-Exupéry was right, with one exception. In ERP there is one thing you never take away: the books.',
+           'M: We took away the servers, and kept the books exactly the same.']),
+ dict(kicker='CREDITS', headline='Sources', source='Voices: Kokoro (synthetic) · Words: Redhuan D. Oon · Built on the CPU from public sources and our own logs', hold=7.0,
+      media=text([['Antoine de Saint-Exupéry, Terre des hommes (1939), tr. L. Galantière, via Wikiquote', 24, OFFW],
+                  ['Measured 10 Dec 2026: iDempiere source, the pilot server and its PostgreSQL, bim-ootb erp/', 24, OFFW],
+                  ['docs/LegacyOracleAdapterSpec.md (the parallel run) · ERP_LARGE_CLIENT_SHARDING.md (fidelity)', 24, GREY],
+                  ['SQLiteIDEMPIERE.md (cardinal rule, UAT ledger) · iDempiere: the iDempiere community', 24, GREY],
+                  ['the two voices in this film are synthetic', 24, GREY]])),
+]
+for c in cards:
+    if c.get('say'): c['pron'] = dict(PRON)
+json.dump({'_note': 'generated by gen_cues.py — edit that, not this', 'cards': cards}, open(os.path.join(os.path.dirname(__file__) or '.', 'cues_v1.json'), 'w'), indent=1)
+words = sum(len(l.split(':', 1)[1].split()) for c in cards for l in c.get('say', []))
+print(f'§CUES cards={len(cards)} voiced={sum(1 for c in cards if c.get("say"))} words={words} guest_captions={sum(len(c.get("captions", [])) for c in cards)}')

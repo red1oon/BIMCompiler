@@ -1,0 +1,13 @@
+§DIAG_TEXT_OVERLAP convert t=3.00s texts=8 none
+§DIAG_TEXT_OVERLAP convert t=8.50s texts=14 none
+§DIAG_TEXT_OVERLAP convert t=9.96s texts=14 none
+§DIAG_FRAMES convert n=240 ffmpeg_rc=0 
+§DIAG_DURATION convert 10.000000s spec=10.0s
+§PANEL_OVERFLOW convert none
+§DIAG_TEXT_OVERLAP servers t=3.00s texts=6 none
+§DIAG_TEXT_OVERLAP servers t=6.00s texts=6 none
+§DIAG_TEXT_OVERLAP servers t=9.96s texts=10 none
+§DIAG_FRAMES servers n=240 ffmpeg_rc=0 
+§DIAG_DURATION servers 10.000000s spec=10.0s
+§PANEL_OVERFLOW servers none
+§DIAG_VALUES tables=925 rows=41302818 java=1427147 js=76879 tests=83110 ratio=18.6 srv=528MB/487jars pg=988MB wasm=631KB seed=27MB/7.1MB
