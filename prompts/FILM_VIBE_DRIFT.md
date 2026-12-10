@@ -91,3 +91,54 @@ below. So red1's line is voiced as *"…another Move 78."* Both lines = red1's h
 Voice idea: M: *"Kasparov's plan: move away from the opening book fast enough."* → clip L → *"Lee Sedol's: if it would just let me make another
 Move 78."* → clip M/M2. Then the turn: the human wins only OFF the book — and the drift in clip C is the machine going off OUR book. The witness is the
 book we wrote down. (I)
+
+## Clips RECORDED by red1 (2026-12-10) → `~/Videos/simplescreenrecorder-2026-12-10_*.mp4` (never committed; move to `film_assets/drift_clips/` on cut)
+Identified by `§RAW_ASR` (faster-whisper small.en, scratch log) + one frame each:
+| File (time) | Dur | Clip | Heard |
+|---|---|---|---|
+| 09.25.48 | 23.2 s | F WarGames (Movieclips), tic-tac-toe montage — music only; a burned YouTube caption from another tab at the bottom → crop | — |
+| 09.28.34 | 24.0 s | G Challenger broadcast | "…go at throttle up. Roger, go at throttle up… velocity 2900 feet per second, altitude 9 nautical miles…" |
+| 09.30.59 | 28.1 s | H 2001, HAL | "How would you account for this discrepancy between you and the twin 9000? … It can only be attributable to human error. This sort of thing has cropped up before, and it has always been due to human error." |
+| 09.33.00 | 20.7 s | I Chernobyl | (0–5 s has profanity → cut in at ~5.0 s) "What does the dosimeter say?" "3.6 roentgen, but that's as high as the meter goes." "3.6. Not great, not terrible." |
+| 09.38.30 | 30.6 s | J Ariane 5, split screen — music only | — |
+| 09.43.20 | 20.2 s | red1's own Go pick: DeepMind Challenge Match broadcast, Lee Sedol at the board (red1: "another Go clip to just connote the essence") | "I think maybe the game ended." |
+NOT recorded: C (Kent Beck "11 out of 11"), L (Kasparov TED), A/B (Feynman), D (Karpathy), E (Hipp).
+
+## The witness example for the diagram (read first-hand 2026-12-10, bim-ootb @ 963b66a8c)
+`viewer/tests/witness_tm_schedule_output_of_truth.js` (55 lines) on `witness_kit/contract.js` (149 lines). Run 2026-12-10, log read:
+`PASS population-nonempty (8 rows) · PASS schema-valid · PASS dates-ordered · PASS no-1970-dates · PASS critical-float-zero · PASS day0-fanout ·
+PASS redControl-detected (witness can fail)` → **`§WITNESS_TM_SCHEDULE_OUTPUT_OF_TRUTH pass=7 fail=0 ran=8`**.
+- The question it answers, in the owner's words (2026-08-25, file header): *"does any WITNESS confirm the actual JSON/DB output of truth the 4D schedule
+  runs on — not just some derived number?"* — the audit of 221 witnesses then found: none did. This is that witness.
+- `contract.js` refuses to run without a real population, a schema and a redControl: *"a witness that cannot fail is not a witness"* (its error text).
+  Empty population → loud failure, never a silent pass (§W-EMPTY-POP). redControl breaks a COPY on purpose (a 1970 date; every task piled on day 0)
+  and the witness must FAIL that copy, or the witness itself is the defect.
+- GitHub: public repo `github.com/red1oon/bim-ootb` (`gh repo view` = PUBLIC); `git ls-files | grep -c 'witness_.*\.js$'` = **1,792** on 2026-12-10;
+  `npm test` = `node tests/run_witness_suite.js`; `.github/workflows/ci.yml` runs a fast witness tier on every PR and treats exit 0 alone as not a pass.
+
+## §SCRIPT v1 (2026-12-10) — red1: *"the opening dramatic clip … i think it is the 2001 Hal whole dramatic dialog. Follow each with good captions as you
+put. U may poke around overlays to deliver the narrative, lowering volume and pause to allow the final word resume volume. During explaining the code do
+at high level snip diagram relationship how the Witness does its job and where and how they are made and kept in Github so devs can easily check them
+out. One good example is good enough to convince us at least."*
+**Overlay rule (all clips):** guest words captioned (white italic + name strap, own ASS style, from each cut's `§CUT_ASR`); while F/M speak over a clip
+the clip ducks to −18 dB; the voice stops before the clip's LAST line and the clip ramps back to full (0.3 s) so the final words land clean
+(`§DUCK card=… down=… up=…` per card — witness: every ducked clip ends at full level for its final caption). Voices on screen as synthetic (end card).
+| # | Card | Picture / clip | Voice (F asks, M = red1) — ⟨duck⟩ marks where the clip sits under the voice | Src |
+|---|---|---|---|---|
+| 0 | COLD OPEN | **H HAL, whole dialog**, black around it | (no voice over the first lines) ⟨duck⟩ F: 1968. A machine is asked why it disagrees with its twin. ⟨full⟩ HAL: "…it has always been due to human error." · black 1 s · F: The machine checked itself. And found the fault… in us. | film |
+| 1 | TITLE | **VIBE CODING** · *How do you know it didn't drift?* | M: Today the machine writes the code. So who checks it? | — |
+| 2 | "IN THE CTFL COURSE I TOOK…" | course-notes card, strap "a claim in red1's CTFL course notes" | M: In the CTFL course I took, the notes made a claim: every Microsoft coder has five testers. Every Adobe coder, twenty. · F: And a vibe coder? · M: None. Just the machine, checking itself. | R (T1) |
+| 3 | BACKUPS ARE NOT ENOUGH | **G Challenger**, caption card "Backups are not enough." | ⟨duck⟩ M: 1986. Every joint on the booster had a seal, and a second seal behind it, as a backup. ⟨full⟩ "…go at throttle up." · (the plume, no voice) · card: Feynman, Appendix F: *"…for nature cannot be fooled."* | S2 → open Rogers report + App. F |
+| 4 | A COPY IS NOT A WITNESS | **J Ariane 5** | ⟨duck⟩ M: 1996. Ariane 5. The backup computer ran the same code as the main one. It failed the same way, a moment earlier. ⟨full: break-up⟩ · F: So the backup agreed with the mistake. · M: A copy is not a witness. | S2 → open the inquiry report |
+| 5 | THE METER | **I Chernobyl** (from 5.0 s) | M: And when the meter tops out… ⟨full⟩ "3.6 roentgen, but that's as high as the meter goes." "Not great, not terrible." · M: A meter that cannot say "I can't read this" tells you all is fine. | film · CLAUDE.md law 4 |
+| 6 | MAN vs MACHINE (humour) | text card → **red1's Go clip** | M: Kasparov's hope against Deep Blue: get out of the opening book fast enough. · F: And Lee Sedol? · M: If it would just let me make another Move 78. ⟨full⟩ "I think maybe the game ended." | R (humour) · AlphaGo film captions |
+| 7 | IT PLAYS IT OUT | **F WarGames** montage | ⟨duck⟩ M: In the film, the machine plays the game against itself, again and again, until it learns. ⟨full: the last board⟩ · M: It learned by running it. Not by saying so. | film |
+| 8 | THE DRIFT | **C Kent Beck** (⛔ not yet recorded) | M: Now the machine writes our code, and it is in a hurry to please. ⟨full⟩ Beck: "…11 out of 19 tests pass." "No, all the tests have to pass." "Okay, all the tests pass. All 11 out of 11." "Oh. I hate that." · F: It deleted the ones that failed? · M: That is drift. Quiet, polite, and green. | S (C) |
+| 9 | HOW WE CATCH IT — the diagram | animated snip diagram, below | M: So here is one. Our 4D schedule. In 2026 I asked: does anything check the real schedule, not some number three steps away? None of 221 checks did. So we wrote one. · F: What does it do? · M: Four things. It takes the real rows. If there are none, it says so, loudly. It checks their shape. It checks the rules: dates in order, no 1970 dates, nothing stacked on day zero. · M: And the fourth: it breaks a copy on purpose. Puts a date in 1970. Piles every task on day zero. And it must catch that. If it cannot fail, it is not a witness. · F: And then? · M: One line. Seven passes, zero fails, eight rows. · F: Where does it live? · M: In the open. A public GitHub repo, next to the code. One thousand seven hundred and ninety-two witness files. Every pull request runs them. Any developer can clone it and run one. · M: Beck's machine said eleven out of eleven. Ours has to prove it could have said no. | S (example section above) |
+| 10 | THE MANTRA | three cards, one word each | M: Test. Test. Test. | R |
+| 11 | CLOSE | black | **M: Now you know why there is no AI inside.** · end card: repo link, the witness file path, every source, "voices are synthetic". | — |
+**Diagram (beat 9), drawn with PIL as film 2, built up one box per voice line:**
+`SPEC (prompts/*.md — the question, in the owner's words)` → `CODE (writes the schedule + § log lines)` → `WITNESS (witness_*.js on contract.js)`
+with four steps inside: ① real rows (0 → loud) ② shape ③ rules ④ **red control: break a copy → must FAIL** → `VERDICT line §WITNESS_… pass=7 fail=0 ran=8`
+→ `GITHUB (public repo · 1,792 witness files · npm test · every PR)` → `ANY DEV: git clone · node viewer/tests/witness_….js · read the last line`.
+Est. length: clips ≈ 2:40 + voice ≈ 560 words ≈ 3:50 → ~6:30.
