@@ -3,7 +3,7 @@
 # Read the log after every run; the exit code is not evidence.
 
 ## ▶ RESUME HERE
-**STATUS 2026-12-11: spec + sources + §HELL (21 episodes from git) + §SP1 spine v0 written. NOT BUILT.**
+**STATUS 2026-12-11: §SCRIPT v1 (red1 notes applied: cards 10–13 moved to §NEXT-FILM "The PWA Jump"; opener = Doolittle 1929 blind flight). NOT BUILT.**
 Next: red1 reads §SP1 → read Tao's Mathstodon post first-hand (T1) → build per PLAYBOOK D (copy `scripts/film_shoulders_giants/`; the hell illustration = `diagrams.py`, every chip = a row here).
 
 ## The asks (red1, 2026-12-11, verbatim)
@@ -105,3 +105,36 @@ an independent oracle. The model never learned to see; we stopped asking it to.
 | 15 | THE PATTERN | 2025: found by looking → 2026: found by checks | M: The model never learned to see. We stopped asking it to look. M: Next part: the phone. It knows where it is. But which way is it facing? |
 | 16 | CREDITS | text | — |
 Numbers in [brackets] are read at build time from a `sources.log` made by `git show` on each row's commit (PLAYBOOK D 2), never typed.
+
+## §SCRIPT v1 — red1's notes on v0 (2026-12-11, verbatim)
+> "I think 10 onwards relegate it to another film 'The PWA jump - throwing out the bathwater for the browser'"
+> "For this first part, look for a nice clip similar to the recent film on cutting out bloat u chose the airplane building story."
+**Applied:** v0 cards 10–13 (H16–H21: the jump, IFC in the tab, new axes, caught by measuring) MOVE to the next film, §NEXT-FILM below. The opener
+story (like film 5's Saint-Exupéry aeroplane) = Doolittle's blind flight, 1929 — a pilot who cannot see, landing on instruments: "it cannot see, so
+it must measure". It opens after the title and closes the film as a callback.
+### Sources — the blind flight (fetched 2026-12-11)
+| row | fact | source |
+|---|---|---|
+| D1 | "On 24 September 1929, the first blind takeoff, flight and landing occurred at Mitchel Field, Garden City, NY … in a Consolidated NY-2 biplane piloted by Lt. James Doolittle" | IEEE Milestone citation, ethw.org/Milestones:First_Blind_Takeoff,_Flight_and_Landing,_1929 |
+| D2 | the cockpit "covered by a special hood to eliminate external references"; Doolittle: "the hood over my cockpit was tightly closed" | same |
+| D3 | Doolittle: "taken off, flown over a set course, and landed by instruments alone" · "The whole flight lasted only 15 minutes." | same |
+| D4 | safety pilot Benjamin Kelsey "showed observers that he was not in control by keeping his hands visible outside the cockpit" | same |
+| D5 | instruments: Sperry Artificial Horizon and Directional Gyro, the "newly developed Kollsman Altimeter", a "radio range and marker beacon developed by the Bureau of Standards" | same |
+NOT voiced (the page contradicts itself): which cockpit had the hood (front/rear); 15 vs 20 miles. Smithsonian and FAA pages refused the fetch (403).
+Picture: drawn (PIL), original — a 1929 biplane, a hood over one cockpit, three dials lighting up; never a third-party photo.
+### Part 1 order, v1
+0 Tao (T1) · 1 title · **2 THE BLIND FLIGHT 1929** (D1–D5) · 3 the suggestion (H0) · 4 geometry hell (H3–H6) · 5 the unit war (H1, H7, H8, H10) ·
+6 walk aside (W1, W2) · 7 the turn — "we gave it instruments" (H11) · 8 Rosetta Stone (H12, H13) · 9 the log that saw (H14) · 10 coherent in Bonsai
+(H9, H15; "then Blender itself hit a ceiling" closes on the next film) · 11 Tao again (T2) · 12 close: Doolittle callback + the pattern + next film.
+New lines:
+- card 2: M: On the twenty-fourth of September 1929, at Mitchel Field in New York, Jimmy Doolittle took off, flew a set course and landed, with a hood
+  over his cockpit. Fifteen minutes, by instruments alone. F: And the other pilot? M: He kept his hands up outside the cockpit, to show he was not
+  flying. [D1–D4]
+- card 7 (the turn) gains: M: Doolittle had an artificial horizon, a gyro, an altimeter and a radio beam. We built our own instruments. [D5, H11]
+- card 12: M: Doolittle never saw the runway. He landed anyway, because he trusted his instruments. M: The model never learned to see. We stopped
+  asking it to look. Next: the jump to the browser.
+
+## §NEXT-FILM — "The PWA Jump — throwing out the bathwater for the browser" (red1's title, 2026-12-11)
+Beats moved from Part 1 v0 (cards 10–13), sources H16–H21 above; spine to be written when this part is built: Blender's ceiling (H16) → one web
+page + two databases + SQLite in WASM (H16) → IFC read in the tab by web-ifc WASM (H17) → new axes, new hell: Y-up vs Z-up, the 8.6 m slab, found by
+an independent witness (H18, H19) → anchor ≠ centre found by a log (H20) → far coordinates to 1 mm (H21). Then the series continues with "Mobile".
