@@ -7,7 +7,7 @@ driver reboot, see §CAP). Read the build log after every run — exit code is n
 
 ## ▶ RESUME HERE
 **STATUS 2026-12-10 (after the reboot): GPU captures C1–C5 DONE and witnessed (see C2 RESULT + C1/C3/C4/C5 RESULTS under §CAP); film NOT BUILT.**
-**Next session, in order:** (4) verify G0 (Newton) + B7 (Orlicky 1975) on source pages · (5) re-check §LIM L3 · (6) build v1 per PLAYBOOK D in
+**Next session:** steps 4–5 DONE (see "Steps 4–5 done" under §CAP) → (6) build v1 per PLAYBOOK D in
 `scripts/film_shoulders_giants/` (the film-5 builder files are already copied there; `cap_*.js` + `cap_lib.js` re-make the clips; sandbox =
 `/tmp/wt-sandbox` on :8399, `refresh.sh` there). Earlier status line kept below.
 ~~spec + spine + harvest + capture list written; script v1 = §SCRIPT below. NOT BUILT.~~ Blocked for the GPU captures only:
@@ -155,6 +155,15 @@ in ten seconds". §TRUTH 3 is filled with these numbers. New limit row L7 below.
   localStorage tick (`viewer.html` addScissorsBookmark), not an op: `§C45_OPLOG BUILDING_OPEN=1` — consistent with §TRUTH 1 (a cut is a view).
 - **C5** `c45.mp4` 49–56 s — Find "Plug Valve" → 4 results → first clicked → `§NAV_FIND_SELECT idx=0 guid=0LZrWit2P1XA7KfgqkyOxO
   flyTo=(27.1,12.4,-27.2)`; info panel shows class, storey, a price and the ERP link. Op log unchanged (a look, not an edit).
+
+**Steps 4–5 done (2026-12-10).** **G0** — HSP facsimile page refused the fetch (403), so the original is NOT verified first-hand; Wikiquote (S2) gives
+"If I have seen further it is by standing on ye sholders of Giants", letter to Robert Hooke dated **5 Feb 1675 Old Style = 15 Feb 1676 by today's
+calendar** (Wikiquote itself is inconsistent on the label); Bernard of Chartres via John of Salisbury confirmed, but the **1159 / Metalogicon date is
+unverified** → the card says "1676 · Isaac Newton, letter to Robert Hooke" and "an older image, Bernard of Chartres (12th century)", source
+"as given on Wikiquote"; no 1159 on screen. **B7** — Orlicky, *Material Requirements Planning: The New Way of Life in Production and Inventory
+Management*, McGraw-Hill, 1975: confirmed on two Wikipedia pages (S2, no catalogue) → voice "1975, Joseph Orlicky". **L3** — `MOBILE_PERF.md` L6
+and the WO-6 row carry a witness (`§W-PHONE-AXE … verdict=PASS`, bim-ootb #3526): phone boot **9.78 → 4.89 MB**; the 3.90 MB on L19 cites a WO-10
+"report" whose row is still OPEN and has no § line → voice 4.89 MB only.
 
 ## More asks (red1, 2026-12-10, verbatim)
 > "also present any limitations and our notes and resolutions" · "Able to animate a dwarf climbing a giant arm and shoulders while lining out each tech"
