@@ -188,3 +188,20 @@ Clip C = `10.03.09` trimmed to end on "…covers them up." (word-timed cut). Gue
 M: Now the machine writes our code, and it wants to please. ⟨full⟩ Beck: "…it makes horrible mistakes and covers them up." · caption card · M: That
 is drift. Quiet, polite, and green. (The "deleted tests / 11 of 11" line is dropped from the voice — the clip no longer carries it.)
 **BUILD STARTED 2026-12-10** (red1's clips complete): facts → witness #2408 landed → cuts → panels → voice → train → film witnesses.
+
+## Card 8 backdrop (red1, 2026-12-10: *"Use Downloads/Wish.jpg as backdrop to that line"*)
+`~/Videos/film_assets/drift_pd/Wish.jpg` (850×400, AZ Quotes card: photo of W. W. Jacobs + "Be careful what you wish for, you may receive it.") behind
+red1's caption "AI inadvertently pleases you by not doing certain things." Attribution on screen as the card has it (S2 — AZ Quotes; Jacobs wrote
+"The Monkey's Paw", 1902). Link (I): Beck calls the AI "the genie… because it grants your wishes" (same talk, 0:52–1:01 captions) — the wish theme is his too.
+
+## Fact check (2026-12-10, web-fetch agent, primary pages; verbatim in its report)
+- **Challenger — PARTLY.** Rogers Commission Vol. I Ch. IV (nasa.gov/history/rogersrep/v1ch4.htm): "Joint sealing is provided by two rubber O-rings" ·
+  "pressurizing the volume between the primary and secondary O-rings" · Conclusion: "the cause of the Challenger accident was the failure of the pressure
+  seal in the aft field joint of the right Solid Rocket Motor." Finding 13: "ice in the joint can inhibit proper secondary seal performance." The words
+  "backup"/"both failed" are NOT in Ch. IV. → Voice: "Every joint had two seals, a primary, and a secondary behind it. The joint still failed." The
+  caption "Backups are not enough." is red1's line (R), not a quote. Appendix F verbatim: "For a successful technology, reality must take precedence
+  over public relations, for nature cannot be fooled." (nasa.gov/history/rogersrep/v2appf.htm)
+- **Ariane 501 — PARTLY.** ESA press release N° 33-1996 (23 Jul 1996): "simultaneous failure of the two inertial reference systems;" · "This loss of
+  information was due to specification and design errors in the software of the inertial reference system." Full Lions report (72 ms, same software)
+  NOT read (mirror timed out). → Voice: "Ariane 5 had two guidance systems. Both failed together, from an error in the software. A copy is not a
+  witness." No "72 ms", no "a moment earlier".
