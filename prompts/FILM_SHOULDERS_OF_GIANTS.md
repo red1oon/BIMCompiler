@@ -10,6 +10,12 @@ driver reboot, see §CAP). Read the build log after every run — exit code is n
 `nvidia-smi` → "Driver/library version mismatch" (kernel module 595.99.02 loaded, userspace libs 595.112.07 installed by an unattended upgrade
 on 2026-12-10) → GPU contexts fail until the machine is rebooted (red1's call). Everything else (cards, diagrams, harvested clips) is CPU.
 Next: red1 reads §SP1 → build v1 with harvested clips + diagrams, GPU slots as titled placeholders → captures after reboot → v2.
+**2026-12-10 late: red1 "will reboot"** (peer sessions on this machine asked to wrap up first). AFTER THE REBOOT, in order: (1) `nvidia-smi` must
+show the GPU (no "version mismatch"); (2) `/tmp` may be wiped — recreate the worktree from the pushed branch `film/shoulders-of-giants`
+(`git worktree add /tmp/wt-film6-giants film/shoulders-of-giants`) and the bim-ootb sandbox per memory `reference_bim_ootb_sandbox.md`;
+(3) captures §CAP C1–C5 (C2 logs the first `§LOAD_TO_INTERACTIVE` for Hospital); (4) verify G0 (Newton) and B7 (Orlicky 1975) on source pages;
+(5) re-check §LIM L3 (which phone-boot figure is current); (6) build v1 per PLAYBOOK D — copy `scripts/film_cutting_bloat/` to
+`scripts/film_shoulders_giants/`, diagrams L1–L5 + D0 THE CLIMB, harvested clips §HARVEST.
 
 ## The asks (red1, 2026-12-10, verbatim)
 > "Try and harvest for ready snips in done films. The main crucial eventful story is to study how the IFC spatial data is arranged in SQLite,
