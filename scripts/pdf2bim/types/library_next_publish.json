@@ -1,12 +1,10 @@
 {
   "_readme": "What the next library publish may change, stated before it runs (§34, §38). witness_library_publish.js holds the export to exactly this. Update it for each publish.",
-  "spec": "§82.1 (b1 apply) (2026-12-09): DE-1's window heights measured on its scanned elevations (CL020: DEWP_W1510_1510x1260, DEWP_W1010_1010x1260, DEWP_W1260d240_1260x1010), on top of the live 3dcb16af81b1 (rebuilt from CL006-CL019: same sha); stated from the migration before the run: 3 families, 6 ad_geometry_map rows",
+  "spec": "§82.2 (e) (2026-12-10): the door a DE-1 user may switch an inferred window to, where DIN 18101 has one (CL021: DEWP_D1510_1510x2275, double leaf), on top of the live 5db3829800d9 (rebuilt from CL006-CL020: same sha); stated from the migration before the run: 1 family, 2 ad_geometry_map rows",
   "added_families": [
-    "DEWP_W1010_1010x1260",
-    "DEWP_W1260d240_1260x1010",
-    "DEWP_W1510_1510x1260"
+    "DEWP_D1510_1510x2275"
   ],
-  "added_map_rows": 6,
+  "added_map_rows": 2,
   "families_that_may_resolve_differently": [],
   "descriptions_that_may_change": []
 }
