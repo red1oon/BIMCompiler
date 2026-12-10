@@ -133,3 +133,62 @@ Captions: `MnrJzXM7a6o.en.vtt` (auto-subs; "os 10" = OS X). The Founder uploads:
 6. **The BIM half** — the IFC schema extracted into SQLite too: one store for both halves (A10).
 7. **Close** — "I call it the Holy Grail of All Database Systems" (R, voiced as red1's words) → answer the swallow question with a precise question
    back (the witness idea) → one closing line pointing to the next film, *The Twin*.
+
+## §CUT — the two guest clips (2026-12-10, red1: "Clip on IPhone done", "kitchen scene not quip enough" → F1 DROPPED; J2 not recorded → not used)
+`scripts/film_holy_grail/cut_clips.py` → `~/Videos/film_assets/holy_grail_clips/` (never in git). Log read:
+`§CUT A_MontyPython_BridgeOfDeath rec=12.14.29 a=0.55 b=13.2 dur=12.65 held=0.95s rc=0` (picture from 1.50 s: `§HG_CTRL` red progress bar visible
+0.25–1.25 s only; windowed player rect 1278:719:86:202) · `§CUT J1_Jobs2007_OneDevice rec=12.49.15 a=9.4 b=20.55 dur=11.15 rc=0` (full screen, crop
+1880:1058:20:22). `§CUT_ASR` small.en: J1 "Are you getting it?" 0.00–1.88 · "These are not three separate devices." 5.40–8.64 · "This is one device."
+9.50–10.82. Monty Python: "What is your name?" 0.00–2.08 · "It is Arthur, King of the [Prisons]." 2.60–4.30 · "What is your [request]?" 5.08–6.74 ·
+"To seek the Holy Grail." 7.10–8.56 · "What is the airspeed velocity of an unladen swallow?" 9.38–12.52. Tiebreak `§CUT_ASR_MEDIUM`: "quest" ✓, still
+"Prisons" → caption prints "Britons" from `§RAW_ASR` of the uncut recording (same audio). `§CUT_EDGE_RMS` MP head 0.0047 tail 0.0325 (scene sound
+continues under the cut, ends in a 0.12 s fade; b moved 13.30→13.20 because the recording ends at 13.29) · J1 head 0.0124 tail 0.0046.
+A5 (opened 2026-12-10): sqlite.org/serverless.html — "Most SQL database engines are implemented as a separate server process." · "The main advantage is
+that there is no separate server process to install, setup, configure, initialize, manage, and troubleshoot." A10: `scripts/extractIFC2DB.js` →
+`deploy/buildings/*_extracted.db`.
+
+## §SCRIPT v1 (2026-12-10) — card · voiced lines · rows. Builder: `gen_cues.py` → `cues_v1.json` → `voice.py` → `train.py`.
+| # | Card | Lines (F asks · M = red1, first person) | Rows |
+|---|---|---|---|
+| 0 | 1975 · MONTY PYTHON — clip A | guest captions only (5) | §CUT |
+| 1 | title "Finding the Holy Grail of ERP" | M: Finding the Holy Grail can be a quest by anyone, and everyone, on anything. · M: Mine is ERP. | R |
+| 2 | why ERP is heavy | F: Why does ERP need a grail? · M: Because it is complex, bloated, and expensive. · M: It needs a mix of experts, from code to accounting, to watch over it. | R |
+| 3 | 1973 · FEDEX | F: So how does anyone find one? · M: Set one goal, and rebuild everything around it. · M: On the seventeenth of April 1973, Federal Express began in Memphis: one hundred and eighty-six packages, to twenty-five cities. The company that launched the overnight delivery industry. · M: Hub and spoke. And in 1979, its own computer, COSMOS, tracking people, packages, vehicles and weather, in real time. · M: The pack added to what they had. FedEx redesigned the whole. That jump beats the pack. | A3a, R |
+| 4 | 2007 · APPLE | F: Thirty-four years later? · M: Apple combined three products: a phone, an iPod, and an internet device. Listen. | A4 |
+| 5 | J1 clip | guest captions (3) | §CUT |
+| 6 | 2017 · UBER | F: And Uber? · M: A ride, without a fleet of taxis. As Ben Thompson wrote: Uber does not own cars; those are supplied by drivers. · M: Amazon has the same instinct. It owns the customer, and passes the costs to the merchants. | A1, A2 |
+| 7 | OURS · NO SERVER | F: And yours? · M: SQLite took away the database server. No separate server process to install, set up, or manage. · M: We go all the way. Everything stays local, so there is no app server either. The whole ERP runs inside your browser tab. | A5, R |
+| 8 | WHY NOW · chart §C1 | F: Why now, and not twenty years ago? · M: Because the pieces only arrived in the last ten years. Storage in the tab. Apps that install and work offline. Keys that never leave the device. WebAssembly. Then SQLite itself, in the browser. · M: In 2019, the local-first essay named the goal: the network is optional. Credit to them. · M: Put together: one app, one tab, offline. | T1–T5, A6, A6b, A7 |
+| 9 | THE TEN PERCENT | M: My rule of thumb: ninety percent of the work stays local. Only ten percent must reach someone else, one way, and it can wait. · F: Like email? · M: Like email. Since 1982, mail has been relayed from one host to the next. Our ten percent travels the same way, through a data relay. | A11 (R, labelled), A9 |
+| 10 | THE BOOKS ARE SEALED | M: And the books cannot be quietly changed. Each entry carries the hash of the one before. · M: When a period closes, the chain is sealed with two signatures, one of them built for the quantum age. · M: Change one entry, and the chain breaks. Our check says: refused. | A8, ERPSecurity §34 |
+| 11 | THE BIM HALF | M: The building comes in the same way. We extract its IFC model into SQLite too. One kind of store, for both halves. | A10 |
+| 12 | THE BRIDGE AGAIN | F: So. What is the airspeed velocity of an unladen swallow? · M: Ask precisely what is meant, then test the answer. That is how we cross every bridge. · M: I call it the Holy Grail of all database systems. | R |
+| 13 | NEXT · THE TWIN | M: Next: the twin. The same books, and the same screens as the old system, with no server behind them. | R (CLAUDE.md TWIN CARDINAL RULE) |
+| 14 | credits | — | all |
+On screen, "90 / 10" carries "red1's own rule of thumb" (A11); "Holy Grail of All Database Systems" is shown as red1's words.
+Witness lines to read: `§CUES`, `§VOICE` + `§VOICE_ASR` per card (reword, never respell, any line Kokoro mangles), `§TRAIN_CARD`, `§TRAIN_OVERFLOW`
+(none), `§TRAIN_GUEST_CAPTIONS lines=8 cards=2`, `§TRAIN T=`, whole-film ASR: the key phrases ("one device", "unladen swallow", "refused",
+"the network is optional") inside their slots.
+
+## §CL2 — more clips (red1 2026-12-10: "no more clips to put in?"; opened in red1's browser at the in-point, he records)
+| # | Clip | Link (opened) | In → out (captions) | Words | Card |
+|---|---|---|---|---|---|
+| K1 | Martin Kleppmann, Local-First Conf — "The past, present, and future of local-first" (the conference's OWN channel) | youtube.com/watch?v=NMq0vncHJvU&t=585s | 09:53 → 10:07 | "in my opinion, if the software doesn't work even if the original developer of the software goes out of business and shuts down all of their servers and stops paying their AWS bills, then it's not local first" | after card 7 (no app server) |
+| K2 | CultRepo mini-doc "Local-First Software: Taking Back Control of Our Data" (speaker: name strap, to read from red1's recording) | youtube.com/watch?v=10d8HxS4y_g&t=445s | 07:29 → 07:48 | "less of the app run on a server and more of the app run on your local device … the server can't even see the content of your files. The server then is only involved in synchronizing some encrypted blobs from one device to another" | card 9 (the 10% relay) |
+| J2 | Jobs 2007 (as §CL1) | youtube.com/watch?v=MnrJzXM7a6o&t=510s | 08:33 → 08:58 | "iPhone runs OS X … why would we want to run such a sophisticated operating system on a mobile device? … it's got everything we need" | after card 5 |
+FedEx: every search hit is a third-party retelling channel, none Fred Smith or FedEx → no FedEx clip (stays a quote card).
+
+## §C2 — three animated diagrams (same method as §C1: PIL frames → H.264, `scripts/film_holy_grail/diagrams.py`; witnesses `§DIAG_TEXT_OVERLAP`
+## at the last frame + one mid frame, `§PANEL_OVERFLOW`, `§DIAG_FRAMES`/ffmpeg rc/`§DIAG_DURATION` per diagram)
+- **D1 `p_stack.mp4` — the servers fold away (card 7).** Three stacked boxes: *Browser* · *App server* · *Database server*, arrows between. 1.5 s:
+  "SQLite" label slides in, the Database-server box folds INTO the browser box (it becomes a file icon "SQLite" inside it) — caption "SQLite: no
+  separate server process" (A5). 5 s: the App-server box folds in too — caption "BIM-OOTB: no app server either" (R). End: one box, *Your browser tab*,
+  holding *ERP kernel* + *SQLite* + *IFC → SQLite* (A10). ~10 s.
+- **D2 `p_relay.mp4` — 90 local, 10 relayed (card 9).** Three offices (circles), each with its own books, filling with small ticks (local work, 90 %,
+  red1's rule of thumb — labelled so). Now and then ONE envelope leaves an office and hops through a relay box to another office, one way; the sender
+  does not wait. Footer "like email: relayed host to host — RFC 821, 1982" (A9). Counter: local ops vs relayed ops, ratio driven by the 90/10 rule
+  of thumb (an illustration, labelled "illustration"). ~10 s.
+- **D3 `p_chain.mp4` — the sealed books (card 10).** A row of 8 entry blocks, each linked to the previous by a hash arrow; at "period close" a seal
+  stamp with two keys (ECDSA + post-quantum) lands on the last link. Then one middle block is edited (its amount flips), the links after it turn
+  coral and break, the seal cracks, and the verdict appears verbatim from A8: "one op changed inside the period without re-sealing breaks the chain:
+  REFUSED". ~10 s.
