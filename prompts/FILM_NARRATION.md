@@ -6,6 +6,7 @@ numbers, no invented claims. Spec before code; a witness proves the track, not a
 **→ Making another narrated/dialogue film (any language)? Jump to `## ▶ PLAYBOOK` below — voices, steps, commands, pitfalls.**
 **→ VOICE TEMPO for upcoming films (owner 2026-12-05, after the NL-tab Part 1 cuts):** *"The male voice got to be faster for upcoming films. This is fine."* — the Kokoro fitter default (`SPK M=0.97`, speed 0.92) sounds slow; v1 of that film at M ×1.10 was "too low tone" to the owner, so for the NEXT film try a faster male tempo first and confirm by ear on a 20 s sample before the full cut (fitter knob `FILM_SPK_M`, `prompts/film_narration_fit_kokoro_v3.py`).
 **→ Making a PRODUCT / EXPLAINER film (an add-on, a feature, a proof)? Read `## ▶ PLAYBOOK C` first — the layout red1 called "impressive in its screenplay … tempo and flow" (2026-11-03).**
+**→ Making a STORY DOCUMENTARY (cards, not screen recordings — the "why" films)? That is FILM STYLE 2: read `## ▶ PLAYBOOK D` first (owner 2026-12-10).**
 
 ## ▶▶▶ RESUME (2026-10-06 17:45) — latest road film = `~/Videos/CivilWorks_film_v6_narrated_AFTER.mp4` (§11.v6). Next steps live in
 CIVIL_HIGHWAY_JELAPANG.md "▶▶▶ RESUME HERE — NEW SESSION" (55 s gap first, then lens PR, ERP beat clip, chapter breaks).
@@ -370,6 +371,36 @@ failed). Malay ran ~30 % longer: 4 beats fell to SHORT on the first fit → trim
 - Close with an overview table vs the alternatives (unmeasured columns labelled "general, not measured here") and the project contacts on the end card; opening/end in the dual-colour title style.
 - Mandarin: captions cut into single lines (≤ 25 chars at 。！？；，) so they stay in the band under the picture; one card builder + a translation table that throws on any untranslated segment.
 **Pipeline (number-guarded):** `FILM_LANG=en|zh CPU_ONLY_OK=1 ./build.sh` = resolve.js (every number from a named § log line) → guard.js (every digit on cards and in the voice is a fact; planted-number controls; zh: no English left) → voice measure → record.js (headless Chrome --disable-gpu, clipping probe incl. chart text) → fit → two-pass loudnorm mux.
+
+## ▶ PLAYBOOK D — FILM STYLE 2: the STORY DOCUMENTARY, a train of cards (owner 2026-12-10, on film 5 v2: *"Good film, update prompt or memory to refer to such standard for documentary filming"* · *"or make a note in FILM_NARRATION as a 2nd film style"*)
+**Style 1** = everything above: an app film, recorded or baked, then narrated. **Style 2** = a documentary made of CARDS (kicker · headline · a
+picture in a frame · a grey "Source:" receipt), no screen recording of our app needed. Style-2 films so far: *Revolution or Renaissance?*, *The
+Folklore of Free*, *How to Trust AI without Trusting It?*, *Finding the Holy Grail of ERP*, *Cutting ERP Bloat* (film 5). **Reference build = film 5
+v2 — copy `scripts/film_cutting_bloat/`; its spec `prompts/FILM_CUTTING_ERP_BLOAT.md` shows every rule below applied.** The STORY method (ask
+once, folklore over pitch, contrarian opener, red1's archive, guest clips by captions, guest captions on screen) = `prompts/FILM_VIBE_TO_WITNESS.md`
+§PLAYBOOK 1–14; this section is the BUILD standard.
+1. **Spec first.** The ask verbatim, then a source-row table (S read first-hand / S2 secondary page named / R red1's words / I our argument).
+   Every voiced line and every on-screen number names its row; a recorded result keeps its run date on screen.
+2. **Numbers come from ONE log.** A measure script writes a `§` log; `figures.py` parses it; the cue sheet and the pictures import it and type no
+   measured number; spoken numbers are generated (`words()`, `millions()`, `about_times()` — 18.6 is "nearly nineteen", never "about eighteen").
+   A claim that depends on the data is voiced only while the log says so. Re-measure before every build.
+3. **A picture on every card** (credits excepted): drawn shapes (PIL) or OUR OWN published figures — papers, one-pagers, infographics, captured
+   headless with the GPU off. Never stock images; never a third-party image of unknown licence, even one sitting in our docs.
+4. **Pictures timed to the voice.** Build order: `gen_cues.py` → `voice.py` → `voice_asr.py` (per-turn whisper word times → `voice_words.json`) →
+   pictures → `train.py`. Each picture lasts exactly its card's voice span (VLEAD + voice + VTAIL; a cue's media `t` is a minimum for reading
+   time) and every event lands on the word that names it (`§DIAG_SYNC … heard`; the bar is 0 ESTIMATED). Witness: every video card `t == D`.
+5. **Honesty is a beat, not a footnote.** A "what is not proven" card; alpha / concept / demonstrator labels on screen; the honest counter voiced
+   (film 5: "on one machine, PostgreSQL writes faster than we do"). A modelled figure never becomes an on-screen ratio.
+6. **Voice.** Kokoro dialogue, F asks, M = red1 in the first person, synthetic voices said in the credits. Respellings go in `pron` only; a line
+   the per-turn ASR mishears gets REWORDED (film 5: "plant" → "hide", "kanban" → "task boards", "tenancy" → "leases", "we win" → "our gain is").
+7. **Witnesses before red1 sees it:** `§PANEL_OVERFLOW` none · `§DIAG_TEXT_OVERLAP` none · decode errors 0 · no black · silence > 2 s only on the
+   credits (a reading pause gets a short line, e.g. "The link is on the screen") · whole-film ASR: every key phrase inside its card's slot (cards
+   found by kicker, digit|word alternatives) · a one-frame-per-card contact sheet that I check — red1's eyes are never the test.
+8. **Delivery.** The film lives in `~/Videos` (never git); a phone copy (`-vf scale=1280:-2 -crf 25`, ~12 MB for 7 min) goes by SendUserFile when
+   red1 wants to watch remotely. Scripts + spec + logs (force-added) go in git, one PR per version, a fresh branch off origin/master after each merge.
+9. **Dictation during the build is normal.** red1 adds beats while it renders (film 5 v2: five asks in one pass — graphics, the paper, the tills
+   relay, other ERPs + lenses, response times). Fold each in as a card with its own rows and keep building; don't stop to re-ask.
+Tempo: 4–7 minutes, one beat per card, cards 10–30 s.
 
 ## ▶ PLAYBOOK B — red1's POLYGLOT TRAILER style (settled 2026-10-03; v1 + v3 kept as POC)
 **What it is:** one film that is three things at once — *multilingual demo, setup/feature trailer, advert*

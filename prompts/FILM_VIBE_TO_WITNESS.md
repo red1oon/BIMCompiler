@@ -9,7 +9,8 @@ Builder `scripts/film_vibe_witness/` (PR #1744). Notes on v2 → v3 via the rebu
 **FILM 3 (2026-12-10): "Vibe Coding — How do you know it didn't drift?" → `prompts/FILM_VIBE_DRIFT.md`.**
 **FILM 4 (planned 2026-12-10): "Finding the Holy Grail of ERP" → `prompts/FILM_HOLY_GRAIL.md` (then "The Twin").**
 **FILM 5 (2026-12-10): "Cutting ERP Bloat — how we convert iDempiere to SQLite" (= "The Twin") → `prompts/FILM_CUTTING_ERP_BLOAT.md`.**
-**Starting a NEW documentary of this kind?** Read §PLAYBOOK below first, then copy `scripts/film_vibe_witness/` to a new folder. Film 1's spec
+**BUILD STANDARD = FILM STYLE 2 (owner 2026-12-10): `prompts/FILM_NARRATION.md` ## ▶ PLAYBOOK D.** Starting a NEW documentary? Read §PLAYBOOK below
+(the story method) and PLAYBOOK D (the build), then copy `scripts/film_cutting_bloat/` (film 5, the reference build) to a new folder. Film 1's spec
 (`prompts/FILM_BUBBLE_PATTERN.md`) holds the house style; this file holds the documentary method.
 
 ## §PLAYBOOK — how a red1 story documentary gets made (lessons of films 1 and 2, 2026-12-09/10)
