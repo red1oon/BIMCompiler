@@ -6,7 +6,11 @@ who did each piece first. Every voiced line and on-screen number traces to a row
 driver reboot, see §CAP). Read the build log after every run — exit code is not evidence. Honour this block until the lane is DONE.
 
 ## ▶ RESUME HERE
-**STATUS 2026-12-10: spec + spine + harvest + capture list written; script v1 = §SCRIPT below. NOT BUILT.** Blocked for the GPU captures only:
+**STATUS 2026-12-10 (after the reboot): GPU captures C1–C5 DONE and witnessed (see C2 RESULT + C1/C3/C4/C5 RESULTS under §CAP); film NOT BUILT.**
+**Next session, in order:** (4) verify G0 (Newton) + B7 (Orlicky 1975) on source pages · (5) re-check §LIM L3 · (6) build v1 per PLAYBOOK D in
+`scripts/film_shoulders_giants/` (the film-5 builder files are already copied there; `cap_*.js` + `cap_lib.js` re-make the clips; sandbox =
+`/tmp/wt-sandbox` on :8399, `refresh.sh` there). Earlier status line kept below.
+~~spec + spine + harvest + capture list written; script v1 = §SCRIPT below. NOT BUILT.~~ Blocked for the GPU captures only:
 `nvidia-smi` → "Driver/library version mismatch" (kernel module 595.99.02 loaded, userspace libs 595.112.07 installed by an unattended upgrade
 on 2026-12-10) → GPU contexts fail until the machine is rebooted (red1's call). Everything else (cards, diagrams, harvested clips) is CPU.
 Next: red1 reads §SP1 → build v1 with harvested clips + diagrams, GPU slots as titled placeholders → captures after reboot → v2.
@@ -135,6 +139,22 @@ was answered at 15.69 s; `§C2_WHEEL` six zoom steps took 0.60–3.78 s each to 
 boxes, `§DUP_SHELL … ms=6530` (duplicate-shell check over 63,182 elements) is the single longest step. So the film may say: "panels in under two
 seconds, every box in about ten, every mesh in about twenty-six — and while the meshes stream the tab answers slowly"; it may NOT say "interactive
 in ten seconds". §TRUTH 3 is filled with these numbers. New limit row L7 below.
+
+**C1 / C3 / C4 / C5 RESULTS (2026-12-10, real GPU, clips in `~/Videos/film_assets/shoulders_giants/`, logs in `scripts/film_shoulders_giants/logs/`):**
+- **C1** `c1.mp4` (47 s) — the landing's Buildings/IFC hub (`index.html` openHub → `#m-import-zone`), `Hospital 2.0.ifc` 236,603,314 bytes dropped:
+  `§IMPORT_SAVED … elements=40086 split=true` **22.2 s after the drop**; `§DB_SPLIT elements=39853 meta=23.3MB geo=203.1MB`; `§IMPORT_DISC MEP=17835
+  STR=9642 ARC=9591 ELEC=1349 ACMV=1058 PLB=378`; auto-open → boxes 6.5 s, every mesh 19.3 s after opening (`§CONTRACT_CHECK … streamed=39717
+  orphans=0`). ⚠ This IFC gives **40,086** elements; `Hospital_extracted.db` (C2, O4) has **63,182** — two different extractions of the Hospital; never
+  mix the two counts on one card. Third-party sample names on the hub cards are the public manifest's own (no private client set).
+- **C3** `c3.mp4` (18 s, Duplex) — zoom 4, Plan Grid on, long-press + drag grid line 3 (`§GRID_DRAG start (long-press) label=3 … pos=2.512`) →
+  `§KERNEL_OP committed id=4 … type=GRID_MOVE` from 2.512 m to 4.5 m with its furniture cascade inside the op; history bar `dots=2`; Undo →
+  `§KERNEL_OP undo id=4 type=GRID_MOVE`, `§GRID_REPLAY_CASCADE elements=81 direction=-1`, `§HIST_UNDO idx=1→0 label="Grid 3 move"`; kernel_ops row 4
+  `undone 0 → 1`, row kept → `§C3_VERDICT PROVEN`. ⚠ the on-screen status says "61 elements cascaded", the replay line says 81 — unreconciled, so the
+  film voices NO cascade count, only "one signed row; undo flips it, nothing deleted".
+- **C4** `c45.mp4` 30–47 s — Section Cut tool, Y swept 90.5 → 11.7 m then X 150.9 → 0.0 m (`§C4_SWEEP`, `§SECTION ON axis=…`). The ⊕ bookmark is a
+  localStorage tick (`viewer.html` addScissorsBookmark), not an op: `§C45_OPLOG BUILDING_OPEN=1` — consistent with §TRUTH 1 (a cut is a view).
+- **C5** `c45.mp4` 49–56 s — Find "Plug Valve" → 4 results → first clicked → `§NAV_FIND_SELECT idx=0 guid=0LZrWit2P1XA7KfgqkyOxO
+  flyTo=(27.1,12.4,-27.2)`; info panel shows class, storey, a price and the ERP link. Op log unchanged (a look, not an edit).
 
 ## More asks (red1, 2026-12-10, verbatim)
 > "also present any limitations and our notes and resolutions" · "Able to animate a dwarf climbing a giant arm and shoulders while lining out each tech"
