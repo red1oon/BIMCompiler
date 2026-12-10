@@ -2599,15 +2599,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6d-whole-life-carbon-tab-on-trial" class="md-nav__link">
+  <a href="#6d-embodied-carbon-tab-on-trial" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6D — Whole-Life Carbon Tab (on trial)
+        6D — Embodied Carbon Tab (on trial)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="6D — Whole-Life Carbon Tab (on trial)">
+    <nav class="md-nav" aria-label="6D — Embodied Carbon Tab (on trial)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4359,15 +4359,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6d-whole-life-carbon-tab-on-trial" class="md-nav__link">
+  <a href="#6d-embodied-carbon-tab-on-trial" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6D — Whole-Life Carbon Tab (on trial)
+        6D — Embodied Carbon Tab (on trial)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="6D — Whole-Life Carbon Tab (on trial)">
+    <nav class="md-nav" aria-label="6D — Embodied Carbon Tab (on trial)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -5462,13 +5462,13 @@ to the console and embedded in the downloaded export log for auditability.</p>
 </figure>
 
 <hr />
-<h2 id="6d-whole-life-carbon-tab-on-trial">6D — Whole-Life Carbon Tab (on trial)<a class="headerlink" href="#6d-whole-life-carbon-tab-on-trial" title="Permanent link">&para;</a></h2>
+<p><a id="6d-whole-life-carbon-tab-on-trial"></a></p>
+<h2 id="6d-embodied-carbon-tab-on-trial">6D — Embodied Carbon Tab (on trial)<a class="headerlink" href="#6d-embodied-carbon-tab-on-trial" title="Permanent link">&para;</a></h2>
 <blockquote>
-<p><strong>On trial.</strong> The 6D tab is built and checked but not yet on the live viewer: it arrives when bim-ootb PR #3895 is merged.
-Testers are welcome: red1org@gmail.com.</p>
+<p><strong>On trial.</strong> In the viewer since 10 December 2026 (bim-ootb PR #3895). Testers are welcome: red1org@gmail.com.</p>
 </blockquote>
-<p>The 4D / 5D dashboard (<code>boq_charts.html</code>) gains a <strong>🌍 6D</strong> tab: the building's <strong>whole-life carbon</strong>, split into the
-life-cycle stages of the European standard EN 15978, from the <strong>real volume of every element</strong> and <strong>official carbon
+<p>The 4D / 5D dashboard (<code>boq_charts.html</code>) gains a <strong>🌍 6D</strong> tab: the building's <strong>embodied carbon</strong> (the materials part of
+<em>whole-life carbon</em>), split into the life-cycle stages of the European standard EN 15978, from the <strong>real volume of every element</strong> and <strong>official carbon
 factors that you load yourself</strong>. Every number on the tab can be opened down to the elements, volumes and factors behind it.</p>
 <p>Why it matters: in the EU, from <strong>January 2028</strong> new buildings over 1,000 m² must have their life-cycle carbon calculated
 and shown on the energy performance certificate, and from <strong>January 2030</strong> all new buildings (European Commission,
@@ -5513,9 +5513,15 @@ table; change it by editing <code>carbon_map.json</code>.</p>
 material volume; they need a per-piece dataset), elements whose mesh is not closed, and elements without a mesh.</p>
 <h3 id="what-it-does-not-do-yet">What it does not do yet<a class="headerlink" href="#what-it-does-not-do-yet" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Layered walls and slabs count as their first layer.</strong> The model file keeps one material per element, the first
-  layer's, so a roof with aluminium cladding counts as solid aluminium (measured on the AC11 Institute sample:
-  261.9 m³). This is fixed when every layer is extracted with its thickness.</li>
+<li><strong>Layered walls, floors and roofs count as one material.</strong> The model file keeps one material per element: the first
+  layer's, or the wall type's name. On the BimWhale Basic sample the roof is sheet metal 20 mm, tar paper 5 mm and timber
+  boards 13 mm, but all of it counts as metal; the Duplex walls count as brick through their whole thickness. This is
+  fixed when every layer is extracted with its thickness.</li>
+<li><strong>The tab reports what the model says.</strong> If the model gives a thick element a metal, the carbon follows: on the AC11
+  Institute sample the source file gives 21 roof slabs (about 0.4 m thick) the single material "Aluminium", so they count
+  as 261.9 m³ of aluminium. Check the material of the largest lines in the drill-down.</li>
+<li><strong>Operational energy and water (stages B6, B7) are not computed:</strong> they need an energy model, which the 3D model
+  does not hold. So the tab shows the embodied part of whole-life carbon, not all of it.</li>
 <li>Reinforcement steel is not included in concrete.</li>
 <li>The factors describe German and European production. Elsewhere the result is indicative.</li>
 <li>The pack is not stored: load it again on each visit.</li>
