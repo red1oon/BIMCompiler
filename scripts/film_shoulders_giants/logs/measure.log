@@ -1,0 +1,22 @@
+§M_DATE 2026-12-10
+§M_DB path=/home/red1/bim-ootb/buildings/Hospital_extracted.db bytes=264642560
+§M_PLACED 63182 (elements with a placed shape)
+§M_META_ROWS 64150 (all rows incl. shapeless)
+§M_SHAPES 20609
+§M_GEO_BYTES 228046248
+§M_IFC bytes=236603314
+§C2_QUERY_LAG canvas lookup asked=9.82s answered=15.69s (a page query while meshes stream)
+§C2_WHEEL i=0 sent=16.19s handled=17.35s
+§C2_WHEEL i=1 sent=17.47s handled=18.32s
+§C2_WHEEL i=2 sent=18.44s handled=22.22s
+§C2_WHEEL i=3 sent=22.34s handled=23.00s
+§C2_WHEEL i=4 sent=23.13s handled=23.73s
+§C2_WHEEL i=5 sent=23.85s handled=24.45s
+§LOAD_TO_INTERACTIVE Hospital MEASURED meta=1.7s boxes=9.7s first_mesh=10.1s all_meshes=25.7s oplog=26.0s elements=63065 cond: local static server :8399, cold (hit=false), positions.bin=absent, recorded=yes, date=2026-12-10
+§C1_IMPORT saved=22.2s after the drop · §IMPORT_SAVED key=Hospital 2.0.ifc elements=40086 split=true · [S260b] §DB_SPLIT elements=39853 meta=23.3MB geo=203.1MB
+§C1_OPEN boxes=6.5s all_meshes=19.3s (after opening) §CONTRACT_CHECK batch=24217 instanced=15459 merged=0 mergedIndex=0 guidMap=39717 streamed=39717 orphans=0
+§C3_VERDICT PROVEN edit_signed=true undo_flipped=true (the row stays; only undone changes)
+§C5_RESULTS term="Plug Valve" items=4
+§C5_JUMP OK [S275] §NAV_FIND_SELECT idx=0 guid=0LZrWit2P1XA7KfgqkyOxO flyTo=(27.1,12.4,-27.2)
+§M_REC boot_from_mb=9.78 boot_to_mb=4.89 boot_target_mb=3 heap_gb_per_mvert=0.17 civil_peak_gb=3.4-3.8
+§M_PAPER pairs=1653 worst_mm=0.002 (docs/SpatialCompilationPaper.md L50, the paper's own claim)

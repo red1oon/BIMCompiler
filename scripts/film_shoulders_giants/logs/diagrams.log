@@ -1,0 +1,135 @@
+§DIAG_SYNC card=0 turn=0 "further" heard t=5.59s
+§DIAG_SYNC card=0 turn=0 "standing" heard t=6.71s
+§DIAG_SYNC card=0 turn=0 "giants" heard t=8.01s
+§DIAG_SYNC card=0 turn=0 "Newton" heard t=2.93s
+§DIAG_TEXT_OVERLAP quote t=4.68s texts=5 none
+§DIAG_TEXT_OVERLAP quote t=7.95s texts=5 none
+§DIAG_TEXT_OVERLAP quote t=9.29s texts=5 none
+§DIAG_FRAMES quote n=224 ffmpeg_rc=0 
+§DIAG_DURATION quote 9.333333s card=0 voice_span=9.352s
+§PANEL_OVERFLOW quote none
+§DIAG_SYNC card=1 turn=0 "alone" heard t=1.41s
+§DIAG_SYNC card=1 turn=1 "tab" heard t=4.52s
+§DIAG_SYNC card=1 turn=1 "shoulders" heard t=5.74s
+§DIAG_TEXT_OVERLAP title t=3.96s texts=4 none
+§DIAG_TEXT_OVERLAP title t=6.74s texts=4 none
+§DIAG_TEXT_OVERLAP title t=7.88s texts=4 none
+§DIAG_FRAMES title n=190 ffmpeg_rc=0 
+§DIAG_DURATION title 7.916667s card=1 voice_span=7.93s
+§PANEL_OVERFLOW title none
+§DIAG_SYNC card=3 turn=1 "server" heard t=4.68s
+§DIAG_SYNC card=3 turn=2 "relational" heard t=14.38s
+§DIAG_SYNC card=3 turn=3 "forum" heard t=19.74s
+§DIAG_SYNC card=3 turn=3 "essay" heard t=27.78s
+§DIAG_TEXT_OVERLAP climb1 t=16.28s texts=11 none
+§DIAG_TEXT_OVERLAP climb1 t=27.67s texts=12 none
+§DIAG_TEXT_OVERLAP climb1 t=32.50s texts=13 none
+§DIAG_FRAMES climb1 n=781 ffmpeg_rc=0 
+§DIAG_DURATION climb1 32.541667s card=3 voice_span=32.552s
+§PANEL_OVERFLOW climb1 none
+§DIAG_SYNC card=4 turn=0 "hosting" heard t=8.39s
+§DIAG_SYNC card=4 turn=1 "shell" heard t=19.47s
+§DIAG_SYNC card=4 turn=1 "history" heard t=23.21s
+§DIAG_SYNC card=4 turn=2 "browser" heard t=30.20s
+§DIAG_SYNC card=4 turn=3 "chained" heard t=39.27s
+§DIAG_TEXT_OVERLAP climb2 t=21.26s texts=15 none
+§DIAG_TEXT_OVERLAP climb2 t=36.14s texts=17 none
+§DIAG_TEXT_OVERLAP climb2 t=42.50s texts=18 none
+§DIAG_FRAMES climb2 n=1021 ffmpeg_rc=0 
+§DIAG_DURATION climb2 42.541667s card=4 voice_span=42.521s
+§PANEL_OVERFLOW climb2 none
+§DIAG_SYNC card=6 turn=0 "fork" heard t=4.35s
+§DIAG_SYNC card=6 turn=1 "paper" heard t=16.80s
+§DIAG_TEXT_OVERLAP walkin t=10.29s texts=22 none
+§DIAG_TEXT_OVERLAP walkin t=17.49s texts=22 none
+§DIAG_TEXT_OVERLAP walkin t=20.54s texts=22 none
+§DIAG_FRAMES walkin n=494 ffmpeg_rc=0 
+§DIAG_DURATION walkin 20.583333s card=6 voice_span=20.574s
+§PANEL_OVERFLOW walkin none
+§DIAG_SYNC card=8 turn=0 "keyed" heard t=2.13s
+§DIAG_SYNC card=8 turn=1 "what" heard t=6.55s
+§DIAG_SYNC card=8 turn=1 "where" heard t=7.99s
+§DIAG_SYNC card=8 turn=1 "points" heard t=9.28s
+§DIAG_SYNC card=8 turn=2 "shapes" heard t=10.97s
+§DIAG_SYNC card=8 turn=2 "tree" heard t=15.59s
+§DIAG_TEXT_OVERLAP layout t=8.68s texts=16 none
+§DIAG_TEXT_OVERLAP layout t=14.76s texts=16 none
+§DIAG_TEXT_OVERLAP layout t=17.33s texts=16 none
+§DIAG_FRAMES layout n=417 ffmpeg_rc=0 
+§DIAG_DURATION layout 17.375000s card=8 voice_span=17.369s
+§PANEL_OVERFLOW layout none
+§DIAG_SYNC card=9 turn=0 "hashed" heard t=1.17s
+§DIAG_SYNC card=9 turn=0 "share" heard t=6.21s
+§DIAG_SYNC card=9 turn=0 "fewer" heard t=10.71s
+§DIAG_TEXT_OVERLAP mesh t=8.92s texts=4 none
+§DIAG_TEXT_OVERLAP mesh t=15.16s texts=4 none
+§DIAG_TEXT_OVERLAP mesh t=17.79s texts=4 none
+§DIAG_FRAMES mesh n=428 ffmpeg_rc=0 
+§DIAG_DURATION mesh 17.833333s card=9 voice_span=17.834s
+§PANEL_OVERFLOW mesh none
+§DIAG_SYNC card=10 turn=0 "weight" heard t=0.83s
+§DIAG_SYNC card=10 turn=1 "small" heard t=7.38s
+§DIAG_SYNC card=10 turn=1 "what" heard t=8.88s
+§DIAG_SYNC card=10 turn=1 "nearest" heard t=12.72s
+§DIAG_TEXT_OVERLAP bytes t=7.21s texts=9 none
+§DIAG_TEXT_OVERLAP bytes t=12.25s texts=9 none
+§DIAG_TEXT_OVERLAP bytes t=14.38s texts=9 none
+§DIAG_FRAMES bytes n=346 ffmpeg_rc=0 
+§DIAG_DURATION bytes 14.416667s card=10 voice_span=14.411s
+§PANEL_OVERFLOW bytes none
+§DIAG_SYNC card=12 turn=0 "single" heard t=1.35s
+§DIAG_SYNC card=12 turn=1 "signed" heard t=6.31s
+§DIAG_SYNC card=12 turn=1 "chained" heard t=8.15s
+§DIAG_SYNC card=12 turn=1 "key" heard t=12.49s
+§DIAG_SYNC card=12 turn=2 "schedule" heard t=14.76s
+§DIAG_SYNC card=12 turn=2 "looking" heard t=17.02s
+§DIAG_TEXT_OVERLAP records t=11.12s texts=24 none
+§DIAG_TEXT_OVERLAP records t=18.91s texts=24 none
+§DIAG_TEXT_OVERLAP records t=22.21s texts=24 none
+§DIAG_FRAMES records n=534 ffmpeg_rc=0 
+§DIAG_DURATION records 22.250000s card=12 voice_span=22.243s
+§PANEL_OVERFLOW records none
+§DIAG_SYNC card=16 turn=0 "recipe" heard t=1.93s
+§DIAG_SYNC card=16 turn=0 "floors" heard t=5.39s
+§DIAG_SYNC card=16 turn=0 "rooms" heard t=6.73s
+§DIAG_SYNC card=16 turn=0 "furniture" heard t=8.23s
+§DIAG_SYNC card=16 turn=1 "offset" heard t=13.88s
+§DIAG_SYNC card=16 turn=1 "checked" heard t=18.20s
+§DIAG_SYNC card=16 turn=3 "material" heard t=26.33s
+§DIAG_SYNC card=16 turn=3 "robots" heard t=30.37s
+§DIAG_SYNC card=16 turn=3 "place" heard t=35.23s
+§DIAG_TEXT_OVERLAP recipe t=18.64s texts=19 none
+§DIAG_TEXT_OVERLAP recipe t=31.68s texts=19 none
+§DIAG_TEXT_OVERLAP recipe t=37.25s texts=19 none
+§DIAG_FRAMES recipe n=895 ffmpeg_rc=0 
+§DIAG_DURATION recipe 37.291667s card=16 voice_span=37.275s
+§PANEL_OVERFLOW recipe none
+§DIAG_SYNC card=17 turn=0 "column" heard t=2.43s
+§DIAG_SYNC card=17 turn=1 "switched" heard t=8.24s
+§DIAG_SYNC card=17 turn=1 "different" heard t=10.45s
+§DIAG_SYNC card=17 turn=2 "search" heard t=16.78s
+§DIAG_TEXT_OVERLAP matrix t=10.22s texts=89 none
+§DIAG_TEXT_OVERLAP matrix t=17.38s texts=89 none
+§DIAG_TEXT_OVERLAP matrix t=20.42s texts=89 none
+§DIAG_FRAMES matrix n=491 ffmpeg_rc=0 
+§DIAG_DURATION matrix 20.458333s card=17 voice_span=20.45s
+§PANEL_OVERFLOW matrix none
+§DIAG_SYNC card=18 turn=0 "wall" heard t=3.07s
+§DIAG_SYNC card=18 turn=1 "phones" heard t=9.02s
+§DIAG_SYNC card=18 turn=2 "busy" heard t=16.95s
+§DIAG_SYNC card=18 turn=2 "range" heard t=19.13s
+§DIAG_TEXT_OVERLAP limits t=11.36s texts=18 none
+§DIAG_TEXT_OVERLAP limits t=19.32s texts=18 none
+§DIAG_TEXT_OVERLAP limits t=22.67s texts=18 none
+§DIAG_FRAMES limits n=545 ffmpeg_rc=0 
+§DIAG_DURATION limits 22.708333s card=18 voice_span=22.727s
+§PANEL_OVERFLOW limits none
+§DIAG_SYNC card=19 turn=0 "further" heard t=0.83s
+§DIAG_SYNC card=19 turn=0 "them" heard t=2.39s
+§DIAG_SYNC card=19 turn=1 "turn" heard t=3.70s
+§DIAG_TEXT_OVERLAP close t=2.51s texts=3 none
+§DIAG_TEXT_OVERLAP close t=4.26s texts=3 none
+§DIAG_TEXT_OVERLAP close t=4.96s texts=3 none
+§DIAG_FRAMES close n=120 ffmpeg_rc=0 
+§DIAG_DURATION close 5.000000s card=19 voice_span=5.013s
+§PANEL_OVERFLOW close none

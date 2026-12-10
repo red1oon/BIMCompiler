@@ -1,0 +1,43 @@
+§FILM_ASR_SLOT 0 in 1676, isaac newton wrote to robert hooke, if i have seen further, it is by standing on the shoulders of giants.
+§FILM_ASR_SLOT 1 none of this is ours alone. this is how a whole building fits in a browser tab and whose shoulders it stands on.
+§FILM_ASR_SLOT 2 how big is a building this hospital is sixty three thousand one hundred and eighty two things each with a shape walls pipes valves lights for decades a model like this lived on a server
+§FILM_ASR_SLOT 3 look at who came before. around 2010, bim server kept building models on a server with a revision for every object. in 2017, bimrl put i, fc, into a relational database to check building rules. in 2019, on the building smart forum, people asked for i, fc, in sq light. the same year, ink and switch wrote the local first essay, your data on your own device, the network optional.
+§FILM_ASR_SLOT 4 in 2021, firesky ran s. q. light compiled to webassembly against a database on plain web hosting. no server at all. his code ships inside ours. in 2023, dionne molt put i. f .c. into s .q. light in i. f .c. open shell in the open. and i. f .c. git brought history and branches to i. f .c. files. webifc reads ifc in the browser through webassembly. our extractor is built on it. and bentley's imodel is a building model that is a s, q, light file with a chained history, our closest relative.
+§FILM_ASR_SLOT 5 under all of it lie two ideas from the web itself, an app you install from a web page that works offline, and webassembly, compiled code running in the page.
+§FILM_ASR_SLOT 6 i walked in on the 21st of october 2025 with a fork of i, f, c, open shell, a s, q, light r tree to find things across models in space. on the 30th of march, 2026, i dated a paper on compiling a building back from a recipe.
+§FILM_ASR_SLOT 7 step one, the i, fc, file goes into the tab, one extractor built on web -i, fc, runs the same in node and in the browser. this hospital file is 237 megabytes. it became s, q, light inside the tab in 22 seconds on a laptop. where does it live after that? in the browser's own storage, nothing went to a server.
+§FILM_ASR_SLOT 8 inside the file, every element is keyed by its eye, fc global id. one table says what it is, one says where it is, one points to its shape, and the shapes live once in a table of their own. stories and rooms are a tree beside them.
+§FILM_ASR_SLOT 9 every shape is hashed when it is extracted, so 63 ,182 things share 20 ,609 shapes, just over three times fewer, so a valve used again and again, is stored once and drawn as many times as it is needed.
+§FILM_ASR_SLOT 10 most of the weight is shape, 228 of 265 megabytes. so the tab takes the small part first, what each thing is and a box for it. the shapes come after the nearest first.
+§FILM_ASR_SLOT 11 measured today on one laptop, the panels are ready in under 2 seconds, every box is on screen in about 10, every mesh in about 26, and while it loads, honestly the tab answers slowly until the last mesh is in, one zoom step took nearly 4 seconds, that one is ours to fix.
+§FILM_ASR_SLOT 12 it all stays in a single s, q, light file with three kinds of record, edits go on a signed log, each row chained to the last by a sha -256 hash, and signed with a key that never leaves the browser. the schedule keeps its own tables, and looking around, a section, a search, goes to a read -only view log.
+§FILM_ASR_SLOT 13 here i drag a grid line. the furniture follows and the whole move becomes one signed row. undo does not delete it. it marks the row undone and the history keeps it.
+§FILM_ASR_SLOT 14 a section cut is a view, not an edit. the graphics card clips the model, here in the tab and nothing is written, down through the floors, then straight across the building.
+§FILM_ASR_SLOT 15 and finding one thing. search for a plug valve, four found. pick one and the camera flies to it with what it is and what it costs.
+§FILM_ASR_SLOT 16 in the modeler a building is a recipe, a bill of materials, a building has floors, a floor has rooms, a room has furniture, each with a quantity. what our paper adds is where each child goes, it's offset from the parent. then the building is compiled back and checked element by element against the original. whose idea was the recipe? joseph orlicki's in 1975. material requirements planning. and a tree of transforms is how robots are described in you rdf. we put the place into the recipe.
+§FILM_ASR_SLOT 17 side by side, almost every column was done first by someone else. range reads came from phyrasky, and we have not switched them on yet. what may be different is having all of it in one file, in one tab, with no server. we found no equal in one search pass. that is not proof there is none.
+§FILM_ASR_SLOT 18 what bit us? memory not drawing is the wall. our biggest model, a road and a bridge, peaks between 3 and 4 gigabytes. on phones, we cut the startup code from nearly 10 megabytes to just under 5. the target is 3, not met. the tab is busy while shapes stream. and range reads, which would help, are still switched off.
+§FILM_ASR_SLOT 19 if we see further, it is because of them. now it is your turn.
+§FILM_ASR_SLOT 20 you
+§FILM_ASR FOUND "shoulders of giants" at 8.3s card=0 slot=0.8-10.2
+§FILM_ASR FOUND "none of this is ours" at 10.9s card=1 slot=10.9-18.9
+§FILM_ASR FOUND "63,182|sixty-three thousand|sixty three thousand" at 22.5s card=2 slot=19.7-33.5
+§FILM_ASR FOUND "relational database" at 48.7s card=3 slot=34.3-66.9
+§FILM_ASR FOUND "plain web hosting" at 75.5s card=4 slot=67.7-110.2
+§FILM_ASR FOUND "closest relative" at 108.4s card=4 slot=67.7-110.2
+§FILM_ASR FOUND "two ideas" at 112.5s card=5 slot=111.0-122.7
+§FILM_ASR FOUND "october" at 125.5s card=6 slot=123.5-144.1
+§FILM_ASR FOUND "237|two hundred and thirty" at 156.4s card=7 slot=144.9-170.8
+§FILM_ASR FOUND "global id|globalid" at 175.6s card=8 slot=171.6-188.9
+§FILM_ASR FOUND "20,609|20 ,609|twenty thousand" at 196.3s card=9 slot=189.7-207.6
+§FILM_ASR FOUND "228|two hundred and twenty" at 210.7s card=10 slot=208.4-222.8
+§FILM_ASR FOUND "ours to fix" at 243.2s card=11 slot=223.6-245.0
+§FILM_ASR FOUND "three kinds of record" at 249.9s card=12 slot=245.8-268.0
+§FILM_ASR FOUND "undone" at 277.8s card=13 slot=268.8-280.5
+§FILM_ASR FOUND "not an edit" at 283.2s card=14 slot=281.3-292.3
+§FILM_ASR FOUND "plug valve" at 295.8s card=15 slot=293.1-302.4
+§FILM_ASR FOUND "1975" at 327.6s card=16 slot=303.2-340.5
+§FILM_ASR FOUND "not proof" at 359.6s card=17 slot=341.3-361.8
+§FILM_ASR FOUND "not met" at 378.1s card=18 slot=362.6-385.3
+§FILM_ASR FOUND "your turn" at 389.7s card=19 slot=386.1-391.1
+§FILM_ASR_SUMMARY 21/21 key phrases inside their slots · words=938

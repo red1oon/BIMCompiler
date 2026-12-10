@@ -1,0 +1,70 @@
+§DIAG_SYNC card=0 turn=0 "further" heard t=5.59s
+§DIAG_SYNC card=0 turn=0 "standing" heard t=6.71s
+§DIAG_SYNC card=0 turn=0 "giants" heard t=8.01s
+§DIAG_SYNC card=0 turn=0 "Newton" heard t=2.93s
+§PANEL_OVERFLOW quote none
+§DIAG_SYNC card=1 turn=0 "alone" heard t=1.41s
+§DIAG_SYNC card=1 turn=1 "tab" heard t=4.52s
+§DIAG_SYNC card=1 turn=1 "shoulders" heard t=5.74s
+§PANEL_OVERFLOW title none
+§DIAG_SYNC card=3 turn=1 "server" heard t=4.68s
+§DIAG_SYNC card=3 turn=2 "relational" heard t=14.38s
+§DIAG_SYNC card=3 turn=3 "forum" heard t=19.74s
+§DIAG_SYNC card=3 turn=3 "essay" heard t=27.78s
+§PANEL_OVERFLOW climb1 none
+§DIAG_SYNC card=4 turn=0 "hosting" heard t=8.39s
+§DIAG_SYNC card=4 turn=1 "shell" heard t=19.47s
+§DIAG_SYNC card=4 turn=1 "history" heard t=23.21s
+§DIAG_SYNC card=4 turn=2 "browser" heard t=30.20s
+§DIAG_SYNC card=4 turn=3 "chained" heard t=39.27s
+§PANEL_OVERFLOW climb2 none
+§DIAG_SYNC card=6 turn=0 "fork" heard t=4.35s
+§DIAG_SYNC card=6 turn=1 "paper" heard t=16.80s
+§PANEL_OVERFLOW walkin none
+§DIAG_SYNC card=8 turn=0 "keyed" heard t=2.13s
+§DIAG_SYNC card=8 turn=1 "what" heard t=6.55s
+§DIAG_SYNC card=8 turn=1 "where" heard t=7.99s
+§DIAG_SYNC card=8 turn=1 "points" heard t=9.28s
+§DIAG_SYNC card=8 turn=2 "shapes" heard t=10.97s
+§DIAG_SYNC card=8 turn=2 "tree" heard t=15.59s
+§PANEL_OVERFLOW layout none
+§DIAG_SYNC card=9 turn=0 "hashed" heard t=1.17s
+§DIAG_SYNC card=9 turn=0 "share" heard t=6.21s
+§DIAG_SYNC card=9 turn=0 "fewer" heard t=10.71s
+§PANEL_OVERFLOW mesh none
+§DIAG_SYNC card=10 turn=0 "weight" heard t=0.83s
+§DIAG_SYNC card=10 turn=1 "small" heard t=7.38s
+§DIAG_SYNC card=10 turn=1 "what" heard t=8.88s
+§DIAG_SYNC card=10 turn=1 "nearest" heard t=12.72s
+§PANEL_OVERFLOW bytes none
+§DIAG_SYNC card=12 turn=0 "single" heard t=1.35s
+§DIAG_SYNC card=12 turn=1 "signed" heard t=6.31s
+§DIAG_SYNC card=12 turn=1 "chained" heard t=8.15s
+§DIAG_SYNC card=12 turn=1 "key" heard t=12.49s
+§DIAG_SYNC card=12 turn=2 "schedule" heard t=14.76s
+§DIAG_SYNC card=12 turn=2 "looking" heard t=17.02s
+§PANEL_OVERFLOW records none
+§DIAG_SYNC card=16 turn=0 "recipe" heard t=1.93s
+§DIAG_SYNC card=16 turn=0 "floors" heard t=5.39s
+§DIAG_SYNC card=16 turn=0 "rooms" heard t=6.73s
+§DIAG_SYNC card=16 turn=0 "furniture" heard t=8.23s
+§DIAG_SYNC card=16 turn=1 "offset" heard t=13.88s
+§DIAG_SYNC card=16 turn=1 "checked" heard t=18.20s
+§DIAG_SYNC card=16 turn=3 "material" heard t=26.33s
+§DIAG_SYNC card=16 turn=3 "robots" heard t=30.37s
+§DIAG_SYNC card=16 turn=3 "place" heard t=35.23s
+§PANEL_OVERFLOW recipe none
+§DIAG_SYNC card=17 turn=0 "column" heard t=2.43s
+§DIAG_SYNC card=17 turn=1 "switched" heard t=8.24s
+§DIAG_SYNC card=17 turn=1 "different" heard t=10.45s
+§DIAG_SYNC card=17 turn=2 "search" heard t=16.78s
+§PANEL_OVERFLOW matrix none
+§DIAG_SYNC card=18 turn=0 "wall" heard t=3.07s
+§DIAG_SYNC card=18 turn=1 "phones" heard t=9.02s
+§DIAG_SYNC card=18 turn=2 "busy" heard t=16.95s
+§DIAG_SYNC card=18 turn=2 "range" heard t=19.13s
+§PANEL_OVERFLOW limits 1: "~0.17 GB per million vertices · Civil Works peaks 3.4-3.8 GB" 482px > 460px
+§DIAG_SYNC card=19 turn=0 "further" heard t=0.83s
+§DIAG_SYNC card=19 turn=0 "them" heard t=2.39s
+§DIAG_SYNC card=19 turn=1 "turn" heard t=3.70s
+§PANEL_OVERFLOW close none
