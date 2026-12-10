@@ -14,7 +14,10 @@ one until §6 marks it verified.
 **State:** 6D tab built (bim-ootb #3895, HELD) · film v1 made, `~/Videos/Whole_Life_Carbon_6D_EN_v1_2026-12-10.mp4` (bim-ootb #3896,
 `prompts/FILM_6D_CARBON.md`; owner: "need not update the film") · user guide LIVE
 https://red1oon.github.io/BIMCompiler/4D5DAnalysis/#6d-whole-life-carbon-tab-on-trial (BIMCompiler #1770, safe deploy PASS).
-**Open owner questions:** (1) merge #3895 now or after layer extraction (below) · (2) rename "whole-life carbon" → "embodied carbon (EN 15978
+**Owner, 2026-12-10: "yes to all"** → (1) #3895 merged with the limit on screen, then layer extraction (§5.6, NEXT TO BUILD) · (2) renamed
+"Embodied carbon (EN 15978 stages)" in the tab + guide (film not updated, owner) · (3) CIDB inventory checked (§5.5: © CIDB, consent needed) ·
+(4) CitaGlobal report §16 written. ⚠ §5.6 CORRECTS §5.4: AC11's aluminium is the SOURCE model's material, not layer collapse; film card 18 is wrong.
+**Was:** (1) merge #3895 now or after layer extraction (below) · (2) rename "whole-life carbon" → "embodied carbon (EN 15978
 stages)", since B6/B7 operational stages are never computed (§5.5) · (3) check CIDB's 2021 embodied carbon inventory (licence, per-stage values) as a
 Malaysian pack · (4) add the NSRF / cost findings (§5.5) to the CitaGlobal pitch report.
 **§5.4: 6D BUILT (bim-ootb PR #3895, HELD for the owner, not merged).** ⛔ One owner question: merge now with the
@@ -335,6 +338,27 @@ visible) or after that fix.
   report Scope 1–2 RM15k–80k per report (InCorp) · Scope 3 inventory RM25k (Trexon package) to RM80k–150k (Big-4, per Trexon) · complex + assurance
   RM250k+ · One Click LCA USD 15k–120k+/yr subscription (third-party estimate; vendor quote-only) · our 6D: no licence fee.
 
+### §5.6 SPEC — material layers (owner "yes", 2026-12-10) + CORRECTION of §5.4 (measured in the source IFCs, ifcopenshell 0.8.4)
+**Correction.** §5.4 blamed AC11's 7,709 tCO2e on layer collapse. WRONG: `AC11_Institute_IFC2x3.ifc` gives its 21 `IfcSlab` ROOF "Dach-001"
+(Width ≈ 0.38–0.40 m, NetVolume 14.89 m³ each) ONE `IfcMaterial` "Aluminium"; no layer set. The extractor copied it faithfully; the tab reports what
+the model says. Layer collapse is real elsewhere: BimWhale_BasicHouse roof `1yETHMphv6LwABqR0Pbs5g` (+ `…4Pbs5g`) carries BOTH an `IfcMaterial`
+"Takplåt - svart" AND an `IfcMaterialLayerSet` "Basic Roof:Svart plåttak" = Takplåt 20 · Tjärpapp 5 · Råspont 13 (file length unit MILLI METRE); the
+extractor keeps the first association. Duplex walls record the layer-set NAME ("Basic Wall:Exterior - Brick on Block", 90 type_name elements).
+Corrected already: the guide (BIMCompiler docs PR, this session). NOT corrected: the film's cards 17–18 ("until layers are extracted" for AC11):
+owner said "need not update the film" before this was found → owner decides.
+**Build (next):**
+- L1 extractor `DAGCompiler/python/extractIFCtoDB.py`: new table `element_material_layers(guid, seq, material_name, thickness_m, source)` from
+  IfcMaterialLayerSetUsage / IfcMaterialLayerSet (thickness × the file's length unit → m), IfcMaterial (seq 0, thickness NULL), IfcMaterialList /
+  ConstituentSet (rows, NULL). Element with both a material and a layer set → the layer set (`§MAT_LAYERS_BOTH guid=`).
+- L2 shipped DBs: one patch per building (`buildings/patches/<name>_extracted.db.sql`, CREATE + INSERT) generated from the source IFC, applied by the
+  existing self-heal loader (`viewer/scene.js A._applyPendingPatch`); first check whether boq_charts' `fetchDbBuffer` sees the patched DB — if not,
+  carbon_report.js calls the SAME loader (no second one). Sources: `~/Projects/bim-compiler/DAGCompiler/lib/input/IFC/{AC11_Institute_IFC2x3,
+  BimWhale_BasicHouse}.ifc`, `~/bim-compiler/reference/residential/Ifc2x3_Duplex_Federated.ifc`; Clinic to locate.
+- L3 `carbon_6d.js`: element with layers (Σ t = T > 0): layer volume = mesh volume × t_i / T, each layer matched by its own name; an unmatched layer's
+  volume is reported, not dropped; elements without layers unchanged.
+- L4 witness: Σ layer volumes == mesh volume; BimWhale roof metal share == 20/38; Duplex exterior wall splits into ≥ 2 materials; AC11 totals
+  UNCHANGED (single material → the layer code must not move them); control: a layer thickness changed → R2 fails.
+
 ## §6 Facts to verify at the source before any README line cites them
 - EU AI Act: whether a deterministic, no-ML tool is an "AI system" at all (Art. 3 definition); Art. 50 dates.
 - Delegated Regulation (EU) 2026/52 (whole-life carbon method) and the EPBD 2028/2030 thresholds.
@@ -352,6 +376,7 @@ visible) or after that fix.
 6. §5 carbon C1–C6, after the ⛔ C2 answer.
 
 ## Changelog
+- 2026-12-10 owner "yes to all": #3895 merged (renamed Embodied carbon), CIDB checked, CitaGlobal §16, §5.6 layer spec + CORRECTION (AC11 = source material).
 - 2026-12-10 session close: film (bim-ootb #3896), guide live (#1770), §5.5 owner Q&A (names, mandates, CitaGlobal NSRF, costs).
 - 2026-12-10 §5.4 RESULT: 6D built (bim-ootb #3895, held); W-6D-WLC PASS 11,333 lines / 4 buildings; first-layer material finding.
 - 2026-12-10 §5.3 6D redone in JS (owner), mesh volume not bbox, 6D report tab + export, W-6D-WLC.
