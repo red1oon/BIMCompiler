@@ -153,7 +153,7 @@ generic database last updated 2024-10-02 per the downloads page):
 - Modules present: A1-A3 3,850 · A4 2,964 · A5 3,029 · B1-B7 1,749–2,256 each · C1 3,634 · C2 4,068 · C3 4,192 ·
   C4 3,883 · D 4,392 (plus split A1/A2/A3 on 509).
 - GWP columns: `GWP` (A1 method) and `GWPtotal (A2)` / `GWPfossil (A2)` / `GWPbiogenic (A2)` / `GWPluluc (A2)`;
-  every dataset counted is EN 15804+A2 conformant.
+  4,318 of 4,326 datasets declare EN 15804+A2 conformity (2 A1 only, 6 other).
 - Conversion columns we need for C1: `Bezugsgroesse`/`Bezugseinheit` (declared unit: pcs 1,827, m² 1,047, kg 785,
   m³ 503, m 102), `Rohdichte (kg/m3)`, `Flaechengewicht (kg/m2)`, `Schichtdicke (m)`, `Umrechungsfaktor auf 1kg`.
 - Types: average 2,096 · specific (one maker's EPD) 1,566 · generic 589 · template 52 · representative 23.
