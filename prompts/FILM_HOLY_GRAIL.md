@@ -5,8 +5,10 @@ Scope: plan, then (on red1's go) build the fourth red1 story documentary: WHY th
 every run — exit code is not evidence. Honour this block until the lane is DONE.
 
 ## ▶ RESUME HERE
-**STATUS 2026-12-10: brainstorm recorded; waiting on red1 for (a) the Bridge of Death recording, (b) ⛔ Q1 (measure the 90/10 split or label it his
-estimate).** Then: sources opened first-hand → SPINE → clips list → script.
+**STATUS 2026-12-10 (session closed here, red1: "Wrap up to proceed or new session?"): brainstorm + opener clip in hand.** Next session, in order:
+(1) open each S2 source first-hand and quote it (A1–A10; find DHL's primary source for the papers-ahead story or drop it; SMTP RFC 821);
+(2) build the **PWA timeline chart** (Decisions below) from sourced dates only; (3) SPINE → clips list (Jobs 2007 "not three separate devices",
+*The Founder* tennis-court kitchen) → script; (4) cut + build with `scripts/film_vibe_drift/` copied to `scripts/film_holy_grail/`.
 
 ## The ask (red1, 2026-12-10, verbatim)
 > "Good idea. But let's preempt with the reason we create the Kernel BIM and ERP. Let's brainstorm on some key points first: ERP is complex, bloated
@@ -32,7 +34,7 @@ estimate).** Then: sources opened first-hand → SPINE → clips list → script
 | A8 | tamper-proof op log: our own witness `§PQSEAL-S4` "one op changed inside the period without re-sealing breaks the chain: REFUSED" | bim-compiler scripts/film_relay_security/logs_src/pq_witness_seal.log | the books can't be quietly edited |
 | A9 | email = store-and-forward relay (SMTP, RFC 821, 1982) | rfc-editor.org (to open) | the 10% travels like mail, one way, async |
 | A10 | IFC → SQLite extraction (BIM onboarding) | this repo's pipeline | one store for both halves |
-| A11 | 90% local / 10% relayed | R (red1's estimate) | ⛔ Q1 |
+| A11 | 90% local / 10% relayed | R — red1 2026-12-10: *"90/10 is just anedoctal. Need not measure."* → voiced as his rule of thumb, labelled "red1's own estimate" | the relay is for the 10% |
 "Holy Grail of All Database Systems" / "Finding the Holy Grail of ERP" = red1's title (R), voiced as his words ("I call it…"), never printed as a fact.
 
 ## Clips (candidates)
@@ -42,5 +44,17 @@ estimate).** Then: sources opened first-hand → SPINE → clips list → script
   is found by ASR on his recording (as film 3).
 - Jobs, Macworld 2007: "these are not three separate devices" (to locate). *The Founder* (2016): the tennis-court kitchen layout (to locate).
 
-## ⛔ Open — only red1
-1. The 90/10 split: measure it from a real team op log (share of ops that ever cross the relay) — recommended — or voice it as red1's estimate.
+## Decisions (red1, 2026-12-10, verbatim)
+- *"Monty Python Clip snipped."* → `~/Videos/simplescreenrecorder-2026-12-10_12.14.29.mp4` (13.29 s; never committed). `§RAW_ASR` small.en:
+  0–3 "What is your name?" · 3–5 "It is Arthur, King of the Britons." · 5–7 "What is your quest?" · 7–9 "To seek the Holy Grail." ·
+  9–13 "What is the airspeed velocity of an unladen swallow?" — ends ON the question (no "African or European" comeback): the film answers it.
+  Cut with `cut_clips.py` after measuring its full-screen span (film 3 lesson: toast, play icon, page edges).
+- *"90/10 is just anedoctal. Need not measure."* → row A11.
+- *"On the 4. tech that made it possible. It be good to show a graph of their respective timelines moving with its label solutions that makes PWA an
+  all on one."* → **chart card(s): one lane per technology, a bar from its first ship to its standard, each labelled with what it solves for us, all
+  converging on "PWA: one app, one tab, offline".** Candidate lanes (EVERY date to be sourced from the standard body / vendor before drawing):
+  WebAssembly (browsers 2017, W3C Rec 5 Dec 2019 — A6) → "the kernel runs at native speed"; Service Worker + "Progressive Web App" (term 2015) →
+  "works offline, installs"; IndexedDB / OPFS → "storage in the tab"; SQLite compiled to WASM (sqlite.org official build) → "a real database in the
+  tab"; Web Crypto → "keys never leave the device"; ML-KEM (NIST FIPS 203, 2024) → "post-quantum locks"; local-first essay 2019 (A7) → "the network
+  is optional"; WebGL 2 / WebGPU → "3D in the tab"; hash-chained op log (ours, A8) → "tamper-evident books". Drawn as an animated chart (bars grow
+  in time order, labels appear, then all lanes fold into the PWA box) by PIL frames → mp4, as film 3's Wi-Fi card.
