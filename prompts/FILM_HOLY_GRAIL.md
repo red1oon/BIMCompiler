@@ -8,7 +8,7 @@ every run — exit code is not evidence. Honour this block until the lane is DON
 **STATUS 2026-12-10 (2nd session): step (1) sources opened first-hand → §S1 below; step (2) PWA timeline chart spec → §C1, builder
 `scripts/film_holy_grail/pwa_timeline.py`.** Next: (3) SPINE → clips list (Jobs 2007 keynote "these are not three separate devices" + "runs OS X" —
 locate by captions; *The Founder* kitchen) → script; (4) cut + build with `scripts/film_vibe_drift/` copied to `scripts/film_holy_grail/`.
-⛔ open: DHL's own origin page unreachable from this machine (3 tries, 2 hosts) → the "papers fly ahead" beat stays S2 until red1 decides (see §S1 A3).
+DHL question CLOSED (red1, 2026-12-10, below): FedEx carries the beat, DHL dropped.
 
 ## The ask (red1, 2026-12-10, verbatim)
 > "Good idea. But let's preempt with the reason we create the Kernel BIM and ERP. Let's brainstorm on some key points first: ERP is complex, bloated
@@ -45,6 +45,11 @@ locate by captions; *The Founder* kitchen) → script; (4) cut + build with `scr
 - Jobs, Macworld 2007: "these are not three separate devices" (to locate). *The Founder* (2016): the tennis-court kitchen layout (to locate).
 
 ## Decisions (red1, 2026-12-10, verbatim)
+- *"HG clip is nice. On DHL or was it Fedex? Whatever to prove that jump requires a reengineering from a holistic concept objective of next day
+  delivery, a holy grail that beats the pack"* → **FedEx (A3a) carries the beat; DHL (A3b) dropped.** The point voiced = one goal (next-day) forced
+  a whole-system redesign — planes, one hub, and its own computer — that the pack, adding to what they had, could not match. On screen only A3a's
+  words: "launched the overnight delivery industry" · "hub and spoke" + "seamless integration of cutting-edge IT systems" · 1973 first night
+  (186 packages, 25 cities) · 1979 COSMOS. "Beats the pack" = red1's own words (R), voiced as his, never as a FedEx claim.
 - *"Monty Python Clip snipped."* → `~/Videos/simplescreenrecorder-2026-12-10_12.14.29.mp4` (13.29 s; never committed). `§RAW_ASR` small.en:
   0–3 "What is your name?" · 3–5 "It is Arthur, King of the Britons." · 5–7 "What is your quest?" · 7–9 "To seek the Holy Grail." ·
   9–13 "What is the airspeed velocity of an unladen swallow?" — ends ON the question (no "African or European" comeback): the film answers it.
@@ -104,3 +109,27 @@ ffmpeg rc; `ffprobe` duration ≈ spec. Any lane without a row in §S1 = `§PWA_
 Fixes the log forced: runs 1 overflow ×2 (late lanes' labels ran into the PWA box → placed under the name, left of the dot); run 3 overlap
 (playhead year × title → title raised). The overlap check (`§PWA_TEXT_OVERLAP`, pairwise text bboxes at end-of-sweep and last frame) is new and
 stays in the builder.
+
+## §CL1 — clips to record (2026-12-10; times from the upload's own captions, ±2 s — red1 records with margin, the cut is found by ASR)
+| # | Clip | Link (not the rights-holder) | In → out | Words (captions) | Proves |
+|---|---|---|---|---|---|
+| J1 | Jobs, Macworld 9 Jan 2007 | youtube.com/watch?v=MnrJzXM7a6o (John Schroter, 10:20) | 02:42 → 02:58 | "these are not three separate devices, this is one device, and we are calling it iPhone" | one whole, not parts bolted together |
+| J2 | same | same | 08:33 → 08:58 | "how do we do this? well we start with a strong foundation: iPhone runs OS X … why would we want to run such a sophisticated operating system on a mobile device? well because it's got everything we need" | a full kernel on the small device, not a thin client — our kernel in the tab |
+| F1 | *The Founder* (2016), the tennis-court kitchen layout | candidates: youtube.com/watch?v=omHylIF6GeM (88 s), …?v=37pqVqBJeSo (VTM Studios, 130 s) — no captions on either | red1 picks; ASR finds the cut | — (to transcribe from red1's recording) | the whole kitchen redrawn around one goal (speed). OPTIONAL: playbook #10, a feature-film clip only if red1 wants it (the opener is already one) |
+Captions: `MnrJzXM7a6o.en.vtt` (auto-subs; "os 10" = OS X). The Founder uploads: yt-dlp found no subtitles (rc 0, none written).
+
+## §SP1 — SPINE draft (order = red1's ask; every beat → its rows)
+0. **Opener** — Bridge of Death, 13.3 s, ends ON the swallow question (red1's clip). Then the title card: *Finding the Holy Grail of ERP* — "a quest by
+   anyone and everyone on anything" (R).
+1. **Why ERP is heavy** — complex, bloated, expensive, because it needs a mix of experts from code to accounting (R, red1's own account).
+2. **The jump: one goal, the whole thing redesigned** (red1: "a holy grail that beats the pack") —
+   FedEx 1973: next-day was the goal; planes + one hub + its own computer (A3a, card) ·
+   iPhone 2007: three devices → one; a full OS on the small device (A4 card + J1, J2) ·
+   Uber: owns no cars, the drivers bring them (A1 card); Amazon "the same instinct" (A2) · [optional F1].
+3. **Our jump** — SQLite took away the database server (A5); BIM-OOTB takes away the app server too: everything local, in the tab (R).
+4. **What made it possible now** — the PWA timeline card (§C1, 11 s), credit local-first by name (A7).
+5. **The 10%** — red1's rule of thumb (A11): 90% of the work stays local; only 10% must reach others, one way, later — relayed like email
+   (A9, RFC 821 quote card); the books sealed so nobody edits them quietly (A8 witness line).
+6. **The BIM half** — the IFC schema extracted into SQLite too: one store for both halves (A10).
+7. **Close** — "I call it the Holy Grail of All Database Systems" (R, voiced as red1's words) → answer the swallow question with a precise question
+   back (the witness idea) → one closing line pointing to the next film, *The Twin*.
