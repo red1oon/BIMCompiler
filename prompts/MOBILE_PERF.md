@@ -25,7 +25,7 @@
 Owner, 2026-12-11: *"I like to put back the audio 'V' and section cut feature in because it is not heavy."*
 State on bim-ootb main `0f237b1e4` (read 2026-12-11): `viewer/modules.json` flags `viewer/section_cut.js` and `viewer/sfx.js` `"phone":false`
 (also `viewer/grid_scissors.js`, `viewer/civil_sections.js`); `#section-btn` is `display:none` in `viewer.html:642`; `sfx.js:576` = the V toggle.
-**Work order (OPEN, spec first):** flip `section_cut.js` + `sfx.js` back to phone-on (decide with the code whether `grid_scissors.js` is needed
+**Work order (✅ DONE bim-ootb #3903 merged 600afb2c `§W-PHONE-AXE-KEEP checks=6 fail=0 inconclusive=0 red=detected verdict=PASS`, phone boot 3.95 -> 4.01 MB; plan + RESULT below):** flip `section_cut.js` + `sfx.js` back to phone-on (decide with the code whether `grid_scissors.js` is needed
 by the plain section cut — keep `civil_sections.js` off unless it is), un-hide their controls on phones, bump `sw.js`, and prove it with
 `witness_phone_axe.js` on the phone profile: section on/off + slider move + V toggle all work, and print `§BOOT_WEIGHT eager_MB` before/after
 (the owner's reason is "not heavy" — the witness must show the MB they add). WO-7 no longer touches `section`.
