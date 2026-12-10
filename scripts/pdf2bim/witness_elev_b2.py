@@ -74,6 +74,14 @@ def judge(logp, std, quiet=False):
                 xs = [float(v) for v in val(e, '10')]
                 if abs(min(xs) - min(a, b)) <= 2 and abs(max(xs) - max(a, b)) <= 2: gl.append(os.path.basename(p_))
     ok('B6 no glazing is drawn for a door (EG plan, S elevation)', dl and not gl, f'doors={len(dl)} glazing found={gl}')
+    # B7 §82.2 (c) / bim-ootb §L59: the KIND of each inferred door is stated as the writer's inference: one @KIND=door,inferred inside that door's swing box (no @BY: not the user's)
+    km = [(float(val(e, '10')[0]), float(val(e, '20')[0]), val(e, '1')[0]) for e in ents(pe, 'TEXT') if val(e, '1')[:1] and val(e, '1')[0].startswith('@KIND=')] if os.path.exists(pe) else []
+    inb = []
+    for l in dl:
+        hm = re.search(r'hinge=\(([-\d.]+),([-\d.]+)\)', l); xm = re.search(r'x_mm=([-\d.]+)\.\.([-\d.]+)', l)
+        hx, hy, r = float(hm.group(1)), float(hm.group(2)), float(xm.group(2)) - float(xm.group(1))
+        inb.append([k for k in km if k[2] == '@KIND=door,inferred' and hx <= k[0] <= hx + r and hy <= k[1] <= hy + r])
+    ok('B7 one @KIND=door,inferred (no @BY) inside each inferred door\'s swing box', dl and len(km) == len(dl) and all(len(x) == 1 for x in inb), f'kind marks={km} per door={[len(x) for x in inb]}')
     return R, so, lefts
 if len(sys.argv) < 3: sys.exit(print('usage: witness_elev_b2.py <34_emit.log> <std dir> [<baseline log> <baseline std>]') or 2)
 R, so, lefts = judge(sys.argv[1], sys.argv[2])
