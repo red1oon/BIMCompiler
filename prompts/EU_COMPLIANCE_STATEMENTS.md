@@ -10,7 +10,13 @@ Wording is always "supports / provides the data for / indicative", NEVER "compli
 **UNVERIFIED** until checked at the source (EUR-Lex / the cited body); §6 lists them. No README line may cite
 one until §6 marks it verified.
 
-## ▶ RESUME HERE (2026-12-10)
+## ▶ RESUME HERE (2026-12-10, session close)
+**State:** 6D tab built (bim-ootb #3895, HELD) · film v1 made, `~/Videos/Whole_Life_Carbon_6D_EN_v1_2026-12-10.mp4` (bim-ootb #3896,
+`prompts/FILM_6D_CARBON.md`; owner: "need not update the film") · user guide LIVE
+https://red1oon.github.io/BIMCompiler/4D5DAnalysis/#6d-whole-life-carbon-tab-on-trial (BIMCompiler #1770, safe deploy PASS).
+**Open owner questions:** (1) merge #3895 now or after layer extraction (below) · (2) rename "whole-life carbon" → "embodied carbon (EN 15978
+stages)", since B6/B7 operational stages are never computed (§5.5) · (3) check CIDB's 2021 embodied carbon inventory (licence, per-stage values) as a
+Malaysian pack · (4) add the NSRF / cost findings (§5.5) to the CitaGlobal pitch report.
 **§5.4: 6D BUILT (bim-ootb PR #3895, HELD for the owner, not merged).** ⛔ One owner question: merge now with the
 caveat shown, or first extract material LAYERS so a layered wall/slab is not counted as its first layer (§5.4 finding).
 Still open from the start: §7 step 1 (re-run S1–S4 witnesses), §3 logbook, §4 receipt/sign-off/transparency page.
@@ -314,6 +320,21 @@ Fix = extraction: store the association kind and every layer (material + thickne
 patch (self-heal loader), then compute layered elements as area × layer thickness. Owner decides: merge #3895 now (caveat
 visible) or after that fix.
 
+### §5.5 Owner questions answered 2026-12-10 (web research, SECONDARY sources unless marked; verify before public use)
+- **Name.** EU legal term = "life-cycle Global Warming Potential" (EPBD); EN 15978 stages; "whole-life carbon" = embodied (A1–A5, B1–B5, C1–C4)
+  + operational (B6 energy, B7 water); D separate. Our tab computes the embodied part only (B6/B7 need an energy model) → question (2) above.
+- **Mandatory where/when:** EU 2028 (>1,000 m²) / 2030 all new (Commission page, S2) · Netherlands limits since 2018 (MPG) · France RE2020 homes
+  since 2022 · Denmark limits since 2023 (12 → 7.1 kgCO2e/m²/yr, 5.8 by 2029) · Finland 2026 (conflicting) · Sweden limits proposed 2030 (conflicting) ·
+  Norway proposed 2026 (unconfirmed) · UK no national rule (Part Z = proposal) · USA Buy Clean California (product GWP caps on state projects) ·
+  Singapore Green Mark 2021 includes embodied carbon (rating, mandate unconfirmed) · **Malaysia: no confirmed building-level mandate**; MyCREST for
+  public projects ≥ RM50m (≈2016 announcement, enforcement unconfirmed); 2026 carbon tax proposed (Turner & Townsend).
+- **CitaGlobal (Bursa 7245, ~RM350m, read as Main Market → NSRF Group 2):** company-level IFRS S2 (Scope 1, 2, later Scope 3) from FY2026/FY2027
+  (sources conflict); assurance deferred to 2029 for Group 2; NOT building-level carbon. 6D's A1–A3 per material = the purchased-materials slice of
+  Scope 3 Category 1.
+- **Costs (vendor / third-party claims, none per construction project):** Bursa CSI platform free for PLCs (Scope 1–2 calculator) · consultant first
+  report Scope 1–2 RM15k–80k per report (InCorp) · Scope 3 inventory RM25k (Trexon package) to RM80k–150k (Big-4, per Trexon) · complex + assurance
+  RM250k+ · One Click LCA USD 15k–120k+/yr subscription (third-party estimate; vendor quote-only) · our 6D: no licence fee.
+
 ## §6 Facts to verify at the source before any README line cites them
 - EU AI Act: whether a deterministic, no-ML tool is an "AI system" at all (Art. 3 definition); Art. 50 dates.
 - Delegated Regulation (EU) 2026/52 (whole-life carbon method) and the EPBD 2028/2030 thresholds.
@@ -331,6 +352,7 @@ visible) or after that fix.
 6. §5 carbon C1–C6, after the ⛔ C2 answer.
 
 ## Changelog
+- 2026-12-10 session close: film (bim-ootb #3896), guide live (#1770), §5.5 owner Q&A (names, mandates, CitaGlobal NSRF, costs).
 - 2026-12-10 §5.4 RESULT: 6D built (bim-ootb #3895, held); W-6D-WLC PASS 11,333 lines / 4 buildings; first-layer material finding.
 - 2026-12-10 §5.3 6D redone in JS (owner), mesh volume not bbox, 6D report tab + export, W-6D-WLC.
 - 2026-12-10 §5.2 carbon factor pack (owner: add-on like iDempiere language packs); §5.1 corrected: unmodified pass-on allowed.
