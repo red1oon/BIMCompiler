@@ -246,3 +246,7 @@ broke Kokoro ("an A? I…", "No way I found") → plain "AI" (§AI_TRY). (6) the
 `§TRAIN_SUBS lines=91` incl. `§TRAIN_GUEST_CAPTIONS lines=24 cards=8`, `§DUCK` ×2 (clip back to full: −21/−20 dB RMS after the voice),
 `§FILM_DECODE errors=0`, `§FILM_BLACK segments=0`, `§FILM_SILENCE` only 452.3–460.9 (close tail + credits), `§VOICE_ASR` 23/23 cards (misses =
 digit forms + "ML-KEM"→"ML Kim"), contact sheet 32/32 cards laid out. bim-ootb #3884 merged 2026-12-10 03:06 (main: `gc.zgo.at` in viewer.html = 0).
+Whole-film ASR (small.en, `film_v7_asr.txt`): 13 of 18 keys FOUND in one pass; the 5 misses were the long-file skip over guest clips at segment
+starts plus two form misses ("5 testers" digit; "nature / cannot be fooled" split across lines). Re-run per card slot on the film's own audio
+(`§FILM_SLOT_ASR`): card 0 "human error", 3 "raising the floor", 5 "throttle up", 11 "not great", 16 "covers them up", 18 "fell off" — all FOUND.
+**Next: red1 watches v7 → notes → v8** (rebuild = `voice.py` + `train.py` only; delete changed cards from `$W` when train.py changes).
