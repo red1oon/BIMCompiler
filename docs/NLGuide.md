@@ -136,6 +136,24 @@ A small arrow at the top of the viewer that points to what you selected and says
 
 **Honest edges.** The arrow is relative to **the model's own north**, which on a site with a rotated project is not compass north. The distance is **horizontal**; a target on another floor shows the same distance as one beside it. The phone's compass has only been tried with simulated turns, **not yet on a real phone**. The target is a Find selection, or, while you walk there (item 31), the next door on the route. Viewed from the orbit camera, a whole-building selection is tens of metres away and reads as a demo; the cue is meant for walk mode.
 
+## Scan, tap or pass — where am I
+
+Doors, rooms and warehouse bins carry a **label whose code is an id the model already knows**: a QR code, an NFC tag or, at a warehouse gate, an RFID tag. Reading one tells the app where you are, so you never read a code out loud. The ERP prints the labels (Bin Label, Job Tag) from its Report button. Everything below works with the network off.
+
+**33. Scan a label on the way (QR).** While you walk there (item 31), tap **Scan** and point the camera at a door's label. On the route it says, for example, *"You are at Door 2. Go through door 3"*; off the route, *"You are at <that door>. You are still 7 metres out."* The arrow then points from where you really are.
+
+**34. Tap a tag (NFC) or pass a gate (RFID).** On Android (Chrome), holding the phone to a door's NFC tag does the same as scanning its QR code. Walking in through a warehouse gate, its RFID reader reports you: *"You are at Warehouse gate."* In this proof of concept the NFC taps and the gate reader are **simulated** (add `?simreaders=1` to the viewer's address); the screen then says *NFC tap · simulated* or *RFID gate reader · simulated*.
+
+**35. What is here.** A label read when no walk is open says where you are and what is here. Next to a listed clash: *"There is a clash here."*, then it offers to share it; say **no** and it offers how the two elements are connected, for example *"Both are on Level 1."* A warehouse bin's label offers what is in it (*"19 products here. Mulch 10#, 50."*), then the order behind it, read out by its number, and the record when you say **yes**.
+
+**36. Pick by the label.** On a pick walk, scanning the bin's label confirms you are at the right bin, so you do not have to say which one: it asks *"4 picked?"* and you answer **yes**. The screen shows the bin before (done), the one now and the one after.
+
+**37. Stopping to work.** On a site walk, a label read at a spot with services or structure near asks *"Are you stopping to work here?"* **yes** offers the trade with the most elements around you (for example *"Do you want to see the services here?"*), and **yes** shows only the building shell and that trade. Walk on (about 5 m) and the full view comes back.
+
+**The glasses** (when connected, see below) wake up at the **first confirmed point**: your **yes** to *"Are you ready?"*, a bin confirmed, or a label the model knows. From then on they get only what the phone sends: the arrow, the pick strip (before ✓ · NOW · after), or a document's number.
+
+**Only the id is used.** A label holding a web address, a script or anything the model does not know is refused (*"That label is not in this model."*); nothing is opened or downloaded.
+
 ## AR glasses (planned, not connected yet)
 
 The arrow cue is meant to go to light **display glasses** as well: they show only the arrow, the distance and a short name (for example *Door 3 · 12 m*), so you still see the site around you. The phone keeps the model and does the work; the glasses only show what the phone sends. **No glasses are connected yet.** These are the ones that can show it (market check, 9 December 2026, from vendor pages and press, not tried on a device):
@@ -180,6 +198,7 @@ While it is reading you choices, say **stop** first if you want to ask something
 - With the viewer and the ERP **both** open, the NL tab stays with the first one until it closes (one tree with two roots is the next step).
 - Voice has been tested with clean recorded speech; a noisy room is not yet measured.
 - The arrow cue's compass has not yet been tried on a real phone (see *On the phone: the arrow cue*), and no glasses are connected yet (see *AR glasses*).
+- NFC tags and the RFID gate reader are simulated in this proof of concept; no real reader has been tried yet (see *Scan, tap or pass*).
 
 ## Prior art
 
