@@ -5,10 +5,10 @@ Scope: plan, then (on red1's go) build the fourth red1 story documentary: WHY th
 every run — exit code is not evidence. Honour this block until the lane is DONE.
 
 ## ▶ RESUME HERE
-**STATUS 2026-12-10 (session closed here, red1: "Wrap up to proceed or new session?"): brainstorm + opener clip in hand.** Next session, in order:
-(1) open each S2 source first-hand and quote it (A1–A10; find DHL's primary source for the papers-ahead story or drop it; SMTP RFC 821);
-(2) build the **PWA timeline chart** (Decisions below) from sourced dates only; (3) SPINE → clips list (Jobs 2007 "not three separate devices",
-*The Founder* tennis-court kitchen) → script; (4) cut + build with `scripts/film_vibe_drift/` copied to `scripts/film_holy_grail/`.
+**STATUS 2026-12-10 (2nd session): step (1) sources opened first-hand → §S1 below; step (2) PWA timeline chart spec → §C1, builder
+`scripts/film_holy_grail/pwa_timeline.py`.** Next: (3) SPINE → clips list (Jobs 2007 keynote "these are not three separate devices" + "runs OS X" —
+locate by captions; *The Founder* kitchen) → script; (4) cut + build with `scripts/film_vibe_drift/` copied to `scripts/film_holy_grail/`.
+⛔ open: DHL's own origin page unreachable from this machine (3 tries, 2 hosts) → the "papers fly ahead" beat stays S2 until red1 decides (see §S1 A3).
 
 ## The ask (red1, 2026-12-10, verbatim)
 > "Good idea. But let's preempt with the reason we create the Kernel BIM and ERP. Let's brainstorm on some key points first: ERP is complex, bloated
@@ -58,3 +58,49 @@ every run — exit code is not evidence. Honour this block until the lane is DON
   tab"; Web Crypto → "keys never leave the device"; ML-KEM (NIST FIPS 203, 2024) → "post-quantum locks"; local-first essay 2019 (A7) → "the network
   is optional"; WebGL 2 / WebGPU → "3D in the tab"; hash-chained op log (ours, A8) → "tamper-evident books". Drawn as an animated chart (bars grow
   in time order, labels appear, then all lanes fold into the PWA box) by PIL frames → mp4, as film 3's Wi-Fi card.
+
+## §S1 — sources opened first-hand (2026-12-10, quotes copied from the page; level S unless marked)
+| Row | Verbatim | Page (read) | Use |
+|---|---|---|---|
+| A1 | "Uber owns the user relationship and bears no marginal costs in terms of COGS, distribution costs, or transaction costs." · "Moreover, Uber does not own cars; those are supplied by drivers who sign up for the platform directly." | stratechery.com/2017/defining-aggregators/ — "Defining Aggregators", Ben Thompson, Tuesday, September 26, 2017 | quote card, attributed |
+| A2 | "Amazon, meanwhile, has Amazon Merchant Services, which is a two-sided network … where Amazon owns the end user and passes all marginal costs to merchants (i.e. suppliers)." · same page: "businesses like Apple hardware and Amazon’s traditional retail operations are not aggregators" | same page | voice "the same instinct" only; never "Amazon is an aggregator" |
+| A3a | "On April 17, 1973, FedEx Corp. … then known as Federal Express, began operations at the Memphis International Airport with the delivery of 186 packages to 25 U.S. cities." · "The company that launched the overnight delivery industry is forty years old." · "…innovative "hub and spoke" approach to transportation and seamless integration of cutting-edge IT systems…" · "1979: Federal Express launches COSMOS, a centralized computer system to manage people, packages, vehicles and weather scenarios in real time." | newsroom.fedex.com — "FedEx Marks 40th Anniversary…", 17 Apr 2013 (fedex.com/history itself returns an access-denied page to this machine) | the "build your own control system" beat — FedEx, not DHL (red1's "DHL" corrected by the record) |
+| A3b | ⛔ DHL 1969 documents-ahead-of-the-ship: NOT read first-hand. group.dhl.com history timed out ×2, lot.dhl.com 403, wap.dhl.com refused, dhl.com 50-years PDF timed out ×3. A search summary of DHL's own pages says the founders flew shipping documents San Francisco → Honolulu so customs cleared before the ship arrived; one DHL 2019 magazine says Honolulu ↔ Los Angeles, first customer Seatrain Lines — DHL's own materials disagree on the route. | — | S2 only. Voice without a route ("flew the papers ahead of the ship") with "as DHL tells it" on the card, or drop — red1's call |
+| A4 | "MACWORLD SAN FRANCISCO—January 9, 2007—Apple® today introduced iPhone, combining three products—a revolutionary mobile phone, a widescreen iPod® with touch controls, and a breakthrough Internet communications device…" — the release does NOT say iPhone runs OS X (only that it needs a Mac with OS X 10.4.8) | apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/ | "three products in one" = S; "runs OS X" only from the keynote clip's own words (captions), not from this page |
+| A6 | "World Wide Web Consortium (W3C) brings a new language to the Web as WebAssembly becomes a W3C Recommendation" · 5 December 2019 · "WebAssembly enables near-native performance, optimized load time" · page names no browsers | w3.org/press-releases/2019/wasm/ | chart lane end |
+| A6b | "Firefox 52 supports WebAssembly, a new format for safe, portable, and efficient binary programs on the Web." — Posted on March 7, 2017 | hacks.mozilla.org/2017/03/firefox-52-introducing-web-assembly-css-grid-and-the-grid-inspector/ | chart lane start ("first browser" NOT claimed — one browser, dated) |
+| A7 | "Local-first software — You own your data, in spite of the cloud", Martin Kleppmann, Adam Wiggins, Peter van Hardenberg, Mark McGranaghan, April 2019. Ideal 3 "The network is optional": "the user can read and write this data anytime, even while offline." Ideal 5 "The Long Now": "your work should continue to be accessible indefinitely, even after the company that produced the software is gone." | inkandswitch.com/essay/local-first/ | prior art, credited by name |
+| A8 | "PASS §PQSEAL-S4 one op changed inside the period without re-sealing breaks the chain: REFUSED" | scripts/film_relay_security/logs_src/pq_witness_seal.log line 43 (added 2026-12-04, #1639) | our own witness |
+| A9 | "An important feature of SMTP is its capability to relay mail across transport service environments." — RFC 821, Simple Mail Transfer Protocol, Jonathan B. Postel, August 1982 | rfc-editor.org/rfc/rfc821 | the 10% travels like mail |
+| T1 | "W3C Recommendation 08 January 2015" | w3.org/TR/2015/REC-IndexedDB-20150108/ | chart lane |
+| T2 | "Frances called them "Progressive Open Web Apps" and we both came around to just "Progressive Apps"." — June 15, 2015 (Alex Russell) | infrequently.org/2015/06/progressive-apps-escaping-tabs-without-losing-our-soul/ | chart lane + the PWA box |
+| T3 | "W3C Recommendation 26 January 2017" | w3.org/TR/2017/REC-WebCryptoAPI-20170126/ | chart lane |
+| T4 | "SQLite Release 3.40.0 On 2022-11-16" · "Add support for compiling SQLite to WASM and running it in web browsers." | sqlite.org/releaselog/3_40_0.html | chart lane |
+| T5 | "Module-Lattice-Based Key-Encapsulation Mechanism Standard" (FIPS 203) · "Date Published: August 13, 2024" | csrc.nist.gov/pubs/fips/203/final | chart lane |
+| — | NOT sourced, so NOT drawn: service worker first ship (Chrome 40 page 404); WebGL 2.0 date (Khronos press page 404, spec page undated); WebGPU (Chrome 113 post — page shows only "Last updated 2023-04-06"; and our viewer's 3D path is not WebGPU, so the lane would mislead). |
+
+## §C1 — PWA timeline chart (spec, red1 decision 2026-12-10 above)
+One animated card, 1344×756, 24 fps, ~11 s, PIL frames → H.264 (film 3's Wi-Fi card method). Output `~/Videos/film_assets/holy_grail/p_pwa_timeline.mp4`
+(never in git) + a still of the last frame. Year axis 2015 → 2026. A playhead sweeps the axis (0.5 → 7.5 s); each lane appears when the playhead
+reaches its sourced date: a dot at the date, then a bar that grows with the playhead ("in use since"), and its label (what it solves for us) fades in.
+WebAssembly's bar is two-toned: first browser support (7 Mar 2017) → W3C Recommendation (5 Dec 2019). From 8.0 s the bars' right ends sweep into one
+box at the right: **"PWA — one app, one tab, offline"**; holds to the end. Source footer on every frame (short form of the rows).
+| Lane | Date(s) drawn | Label | Row |
+|---|---|---|---|
+| IndexedDB | 2015-01-08 | storage in the tab | T1 |
+| Progressive Web Apps | 2015-06-15 (named) | installs · works offline | T2 |
+| Web Crypto | 2017-01-26 | keys never leave the device | T3 |
+| WebAssembly | 2017-03-07 → 2019-12-05 | the kernel runs near-native | A6b, A6 |
+| Local-first | 2019-04 | the network is optional | A7 |
+| SQLite in WASM | 2022-11-16 | a real database in the tab | T4 |
+| ML-KEM (FIPS 203) | 2024-08-13 | post-quantum locks | T5 |
+| Sealed op log (ours) | 2026-12-04 | tamper-evident books | A8 |
+Witness lines (read the log): `§PWA_LANE <name> date=<iso> x=<px> row=<id>` per lane, x monotone in date; `§PANEL_OVERFLOW` none; `§PWA_FRAMES n=…`;
+ffmpeg rc; `ffprobe` duration ≈ spec. Any lane without a row in §S1 = `§PWA_LANE FAIL unsourced`.
+
+**§C1 RESULT 2026-12-10 (log read, run 4):** `python3 scripts/film_holy_grail/pwa_timeline.py` → `~/Videos/film_assets/holy_grail/p_pwa_timeline.mp4`
++ `p_pwa_timeline_last.png`. `§PWA_LANE` ×8 all `ok` (x 361→1006, monotone in date, every row in §S1) · `§PWA_TEXT_OVERLAP t=7.40s texts=25 none` ·
+`t=10.96s texts=30 none` · `§PANEL_OVERFLOW none` · `§PWA_FRAMES n=264 fps=24 ffmpeg_rc=0` · `§PWA_DURATION 11.000000s spec=11.0s`.
+Fixes the log forced: runs 1 overflow ×2 (late lanes' labels ran into the PWA box → placed under the name, left of the dot); run 3 overlap
+(playhead year × title → title raised). The overlap check (`§PWA_TEXT_OVERLAP`, pairwise text bboxes at end-of-sweep and last frame) is new and
+stays in the builder.
