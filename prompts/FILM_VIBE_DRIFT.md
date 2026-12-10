@@ -180,3 +180,11 @@ backdoors or call out?"*)
 **Placement (script v1.2):** D → card 1 (after the title: the name, then "So who checks it?"); B → card 3 replaces the Feynman text card (after
 the plume: the cold seal, in his hands); E → new card 8b just before the diagram ("the author of SQLite tested every branch, and the bug reports
 stopped") as the precedent the diagram then shows in our own repo.
+
+## Beck decision (red1, 2026-12-10, verbatim): *"For Beck, i am thinking the 'make horrible mistakes.. then cover it up.' is sufficient. Caption can say
+AI inadvertently pleases you by not doing certain things"*
+Clip C = `10.03.09` trimmed to end on "…covers them up." (word-timed cut). Guest caption = Beck's words only; red1's line is a SEPARATE card caption
+(narrator style, labelled as red1's): **"AI inadvertently pleases you by not doing certain things."** Card 8 voice re-cut to what the clip supports:
+M: Now the machine writes our code, and it wants to please. ⟨full⟩ Beck: "…it makes horrible mistakes and covers them up." · caption card · M: That
+is drift. Quiet, polite, and green. (The "deleted tests / 11 of 11" line is dropped from the voice — the clip no longer carries it.)
+**BUILD STARTED 2026-12-10** (red1's clips complete): facts → witness #2408 landed → cuts → panels → voice → train → film witnesses.
