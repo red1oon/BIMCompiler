@@ -6,6 +6,7 @@ named, R = red1's own words, I = our argument, labelled). CPU only. Read the bui
 Honour this block until the lane is DONE.
 
 ## ▶ RESUME HERE
+**DONE 2026-12-10 — red1: *"Good film"*. This build is the reference for FILM STYLE 2 (`prompts/FILM_NARRATION.md` ## ▶ PLAYBOOK D).**
 **STATUS 2026-12-10 (later): v2 BUILT — `~/Videos/Cutting_ERP_Bloat_EN_v2_2026-12-10.mp4` (6:56, 20 cards; phone copy `…_mobile.mp4` 720p, 12 MB, sent to red1's phone). 19/19 key phrases in slot; §V2 RESULT at the end. Awaiting red1's notes.**
 Rebuild (v2 order — the pictures are timed to the voice, so voice comes first): `cd scripts/film_cutting_bloat && bash measure_footprint.sh &&
 python3 gen_cues.py && V=~/.local/share/film_narration/venv/bin/python && export TRAIN_WORK=~/.cache/film_cutting_bloat_work &&
