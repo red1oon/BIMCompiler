@@ -18,7 +18,7 @@ the method itself. Trilogy: film 1 = why now, film 2 = why free, film 3 = why tr
 ## Sources (first pass, 2026-12-10 — search results only, open each page before voicing)
 | Row | Claim | Src | Status |
 |---|---|---|---|
-| T1 | red1's CTFL course: each Microsoft coder has 5 testers, each Adobe coder has 20 | R | red1's account of the course; no public page found yet |
+| T1 | red1's CTFL course notes: each Microsoft coder has 5 testers, each Adobe coder has 20 — *"It was a claim by the guru behind CTFL, in the course notes"* (red1, 2026-12-10) | R | card says "from my CTFL course notes"; the guru's name only if red1 gives it |
 | T2 | *How We Test Software at Microsoft* (Page, Johnston, Rollison, 2008): Microsoft staffs about as many testers as developers, ~9,000 testers — https://www.oreilly.com/library/view/-/9780735624252/ | S2 | publisher blurb, open + quote |
 | T3 | Alan Page (Microsoft test architect, MSDN blog): ratio not set by policy, company-wide about 1:1; disputes "three testers per developer" — https://learn.microsoft.com/en-us/archive/blogs/alanpa/test-to-developer-ratios-youre-probably-doing-it-wrong | S2 | open + quote |
 | T4 | James Whittaker (MSDN blog): dev:test from near 1:1 in some groups to double or triple in others — https://learn.microsoft.com/en-us/archive/blogs/james_whittaker/google-v-microsoft-and-the-devtest-ratio-debate | S2 | open + quote |
@@ -41,6 +41,7 @@ the method itself. Trilogy: film 1 = why now, film 2 = why free, film 3 = why tr
 | 8 | 2025 | the name "vibe coding" | L7 |
 | 9 | 2026 — my drift | the day a witness said PASS while the model got worse; the rule that came out of it | L8 |
 | 10 | the answer | spec first · read the log · a witness that can say "I judged nothing" · AI writes the code, no AI runs it | CLAUDE.md |
+| 10b | the mantra | **"Test, test, test."** (red1, 2026-12-10: *"There is also the mantra, Test, test, test"*) — one line per word, then the close | R |
 | 11 | close | **"Now you know why there is no AI inside."** | — |
 
 ## ⛔ Open — only red1
@@ -61,3 +62,16 @@ the method itself. Trilogy: film 1 = why now, film 2 = why free, film 3 = why tr
 | E | lineage: SQLite / Hipp | https://www.youtube.com/watch?v=x8_ZZhRL3YU ("Creator of SQLite on Turso, AI, and 26 Years of Code", Debug with Lewis) | 45:48 → 46:21 | "…I got it to 100% MC/DC test coverage… the rate of bug reports out of Android just really fell off… it got to the point we just didn't hear from them." ⚠ auto-captions garbled here ("a standard we made") — medium.en tiebreak on the cut. |
 Not clipped (text cards, verbatim from the primary page): Popper, Dijkstra, Knuth, Karpathy's 2025 post, Beck's TDD rule, sqlite.org/testing.html ratio.
 Film 1 already used Torvalds "horrible idea from a maintenance standpoint" — not reused.
+
+## §CLIPS v2 — LATERAL clips for drama (red1, 2026-12-10, verbatim: *"Look for lateral clips such as the Space Shuttle tragedy which has a backup
+to a backup which all failed. Can be from movies, to add dramticsm such as the kid who played war games with a computer and finally ends with
+tic-tac-toe <-- that snip connotation is enough."* · *"The caption in the Space Shuttle 'Backups are not enough.'"*)
+Feature-film clips: red1 asked for them → ≤ ~4–8 s glimpses with a name strap, as film 1. Each maps to one rule of this project (the I column).
+| # | Clip | Link | Cut (from captions) | Words / picture | The rule it carries (I) |
+|---|---|---|---|---|---|
+| F | WarGames (1983) — tic-tac-toe | https://www.youtube.com/watch?v=MpmGXeAtWUw (Movieclips) | 0:23 → 0:30, then 1:25 → 1:42 (the tic-tac-toe montage is music only, between) | "What's it doing?" "He's learning." … "Hello, Joshua." "A strange game. The only winning move is not to play. How about a nice game of chess?" | the machine only learns by playing the game out — the test, not the claim |
+| G | Challenger, 28 Jan 1986 — caption **"Backups are not enough."** | https://www.youtube.com/watch?v=MPqnjy-d_J0 (CNN broadcast, uploader HeyMaxter; NASA's own feed is public domain — prefer it if found) | 1:05 → 1:12, then the plume | "Engines throttling up, three engines now at 104%. Challenger, go with throttle up." — then silence on the picture | the joint had a primary and a secondary O-ring — a backup to a backup; both failed (Rogers Commission: S2, open the report before voicing) |
+| H | 2001: A Space Odyssey (1968) — HAL | https://www.youtube.com/watch?v=CD9YqdWwwdw (23 s cut, uploader not rights-holder; Movieclips copy preferred if found) | 0:00 → 0:20 | "How would you account for this discrepancy between you and the twin 9000?" "Well, I don't think there is any question about it. It can only be attributable to human error. This sort of thing has cropped up before, and it has always been due to human error." | the machine that grades itself — exactly the "all 11 out of 11 pass" of clip C |
+| I | Chernobyl (HBO, 2019) — 3.6 roentgen | https://www.youtube.com/watch?v=uL8ZmYf9pX4 (fan supercut "Director's Vault") | 0:37 → 0:43 | "What does the dosimeter say?" "3.6 roentgen, but that's as high as the meter goes." "3.6. Not great, not terrible." | a witness that cannot report its own failure — the meter topped out and read as a value (CLAUDE.md PRIMAL LAW 4: NO-OP / VACUOUS / WRONG) |
+| J | Ariane 5, flight 501, 4 Jun 1996 | https://www.youtube.com/watch?v=wGeZEUjUKvc ("Retro Space HD") | lift-off → break-up; captions blocked (HTTP 429), time to be read on red1's recording | picture only | the backup computer ran the SAME code and had failed the same way a moment before — a copy is not a witness (inquiry report: S2, open before voicing) |
+| K | Jurassic Park (1993) — the animal count | not found yet (search rate-limited) | — | the computer counted up to the expected number and stopped, so it never saw the extra animals | scope-blind witness: it only looked for what it expected |
