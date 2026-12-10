@@ -180,3 +180,13 @@ first run's C3 was INCONCLUSIVE only because `node_modules/sql.js` was absent in
 - `§NOAI_VERDICT verdict=FAIL C1=FAIL C2=PASS C3=PASS`.
 ⛔ Owner: (1) Teamwork sends (encrypted) data to the user's own GitHub/Google post box — the guide's "data never leaves your
 browser" needs a disclosure line or a scope line; (2) the 6 PENDING user-triggered hosts, open since 2026-10-02.
+
+### Update 2026-12-10 — landed again on current main (bim-ootb PR #3884, supersedes #2408, closed); found for FILM_VIBE_DRIFT card 10b
+#2408 never merged, so bim-ootb `main` kept the GoatCounter tracker in `viewer/viewer.html` (dynamic `<script>`, since 2026-05-23) against
+red1's 2026-10-02 decision (landing page only). Run on main + the witness file (log read; scratch `noai_land.log`):
+`§NOAI_NETWORK verdict=FAIL requests=339 unlisted_page_origins=["viewer/viewer.html -> http://gc.zgo.at"] goatcounter_from_viewer=1 canary_leaks=0 llm_hits=0`.
+Fix: the viewer block removed (7 lines), sw `v1968`. Re-run (`noai_land2.log`):
+- C1 **FAIL**: files=1345, llm_hits=0, unlisted=290 (cited source URLs in data files: `viewer/rates` 111, `erp/i18n` 93, `erp/team_guide.html` 14,
+  vendored `common/pdfwriter` 14, …; web.archive.org 28, unece.org 20 …), pending_disclosed=6, negctl caught (5/5 fixture lines).
+- C2 **PASS** (requests=338, goatcounter_from_viewer=0, canary_leaks=0, llm_hits=0, negctl caught). C3 **PASS** (rows=488, 60/60, 1 ts cell masked).
+- `§NOAI_VERDICT verdict=FAIL C1=FAIL C2=PASS C3=PASS`. C1 stays FAIL until a REFERENCE tier (with its own red control) can tell a citation from a call.
