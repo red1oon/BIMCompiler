@@ -1,0 +1,1136 @@
+§CAP_REC start t=0.00
+[0.16] §CAPS phone=false touch=false narrow=false fsAccess=true
+[0.21] §CPE_WALK_MODULE_LOADED
+[0.21] §CPE_XR_MODULE_LOADED
+[0.21] §MAXQ_LOADED v22 — full changelog moved to this file's own comment above (search any §TAG)
+[0.21] §INPUTREG ready (facade over scene.js focus state)
+[0.23] §KERNEL_OPS_LOADED v13 (W-CHAIN/W-SIGN/G-IDENTITY/W-OPGROUP/W-RATE-INPUT/W-BLUE-FUTURE/W-EMIT/T6-persist-guard/T2-content-sign/T7-incremental/W-OPLOG-APPEND)
+[0.24] §TRL_DETECT src=browser req=- code=en_US
+[0.24] §TRL_LANGDIR locale=en_US lang=en dir=ltr
+[0.24] §RATE_LOCALE_MAP locale=en_US template=rsmeans2024_us
+[0.25] §HIST_CONFIGURE source=viewer depth=high host=status-bar-wrap treeKey=bim.hist.tree._buildings_Hospital_extracted.db.s1796903073536
+[0.25] §HIST_LIST n=0 cursor=-1 
+[0.25] §HIST_SESSION id=s1796903073536 reHome=false treeKey=bim.hist.tree._buildings_Hospital_extracted.db.s1796903073536 dots=0
+[0.25] §HIST_WRAP commitOp wrapped
+[0.25] §EVT SNIFF|on — recording every §act, deny-filtered
+[0.25] §HIST_TAP_WIRED fields(ghost,xray,cam,section,palette,clash) + sniffer ON + bar SUBSCRIBES tap — one symmetric line each
+[0.25] §WHOLE-MOUNT page=viewer rootPrefix="../" mode=whole
+[0.25] §WHOLE-LANDED page=viewer origin=http://localhost:8399 db=/buildings/Hospital_extracted.db ghost=0 sess=none reHome=false
+[0.25] §UNIVERSAL_HISTORY_LOADED v3 (viewer adapter on shared HistoryBar)
+[0.26] §CORE_EDGE set by=viewer.html nowMs=Y uuid=Y perfMs=Y
+[0.26] §ROOM-WALKER module loaded, version=v3 (§LOCAL-FRAME + §RASTER-EPS + §CONTAINMENT-ALIAS, post-§SUSPECT-LARGE)
+[0.26] §LEVEL_DERIVE module loaded
+[0.26] §LOC_AXIS module loaded
+[0.28] §DLOD_NAV_READY pill=off engaged=false
+[0.28] §SCHEDULE_AUTHOR_LOADED v8
+[0.28] §SCHEDULE_INJECT_LOADED v1
+[0.28] §SCHEDULE_SYNC_LOADED v1
+[0.28] §SCHEDULE_AUTHOR_UI_LOADED v4
+[0.29] §CONNECT broker loaded v1 (channels: selection/timeline/identity + toggle)
+[0.29] §MAIN_JS v38 loaded — S287b single-owner render loop
+[0.29] §BUILD_VERSION (no active controller yet — reload once to confirm)
+[0.29] §DESK_GATE phone=false runs=33 files=118 written=118
+[0.30] §GI_STILL ready — Alt+S renders a bounce still (r186 WebGPU SSGI, 8 passes, geometry-pass build)
+[0.31] §SCHEMA_HIERARCHY_LOADED classes=1006
+[0.31] §TRL_LABELS locale=en_US keys=1237 src=fetched translated=13 untranslated=1224
+[0.31] §TRL_LOADED fetched locale=en_US keys=25
+[0.31] §SCHEMA_HIERARCHY_LOADED classes=1006
+[0.31] §RATES_JSON loaded=json rules=58 labor=28 nameOverrides=8
+[0.32] §SW_REG scope=http://localhost:8399/viewer/
+[0.33] §SFX_INIT enabled=false sounds=24 style=cinematic violin=false
+[0.33] §SFX_CONFIG loaded=json sounds=24
+[0.33] §COST_LOCAL_CUR locale=en_US pack=rsmeans2024_us cur=USD cur2=RM per_cur2=0.26
+[0.33] §RATE_PACK_SEQUENCE_IGNORED pack=rsmeans2024_us rows=49 differing=14 (rates/sequence_rules.json is the trade order)
+[0.33] §QTO_RATES_LOADED template=rsmeans2024_us classes=50 cur=USD misc=180/EA words=language source=RS Means Building Construction Cost Data 2024
+§CAP_GPU id=c45 renderer=ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2, OpenGL ES 3.2)
+[0.51] §UPGRADE_THREE local WebGPU ESM loaded r=186 WebGPURenderer=function
+[0.51] §UPGRADE_THREE_DONE r=186 ms=308 BatchedMesh=function
+[0.51] §COLOR_MGMT enabled=false
+[0.53] §UPGRADE_ORBIT local ESM loaded
+[0.53] §UPGRADE_ORBIT_DONE ms=17 OrbitControls=function
+[0.53] §UPGRADE_API_CHECK BatchedMesh=function InstancedMesh=function BufferGeometry=function WebGLRenderer=undefined NeutralToneMapping=7 SRGBColorSpace=srgb
+[0.53] §BVH_LOADING importing three-mesh-bvh@0.8.0 from common/lib (vendored, offline)...
+[0.54] §BVH_FETCHED ms=9 exports=AVERAGE,BVHShaderGLSL,CENTER,CONTAINED,ExtendedTriangle,FloatVertexAttributeTexture,INTERSECTED,IntVertexAttributeTexture,MeshBVH,MeshBVHHelper,MeshBVHUniformStruct,NOT_INTERSECTED,OrientedBox,SAH,StaticGeometryGenerator,UIntVertexAttributeTexture,VertexAttributeTexture,acceleratedRaycast,computeBatchedBoundsTree,computeBoundsTree,disposeBatchedBoundsTree,disposeBoundsTre
+[0.54] §BVH_INIT three-mesh-bvh v0.8.0 monkey-patch applied in 9ms
+[0.54] §BVH_SELFTEST boundsTree=true
+[0.55] §BOOT_T initViewer_ms=540
+[0.55] §CLASH_REQUEST_FLAG on=0 source=default
+[0.55] §SKY_OCCLUSION not installed (opt-in: add &skyocc=0.15)
+[0.55] §LAMP_LOOP dynamic (point lights: one loop body per program, not one per lamp; &lamploop=0 = unrolled)
+[0.55] §AO_INDIRECT installed patch=1
+[0.55] §SOURCED_LIGHT installed patchedLines=10/9 (zone-once, point, lamp-data, spot, ambient, hemi, env irradiance, env radiance, zone-debug) — inert until an Alt+S stages it
+[0.55] §STILL_SHADOW_CASCADE installed (lights_fragment_begin: once-per-fragment cascade choice + the sun's shadow line) — inert until an Alt+S sets uCsm
+[0.56] §S277b_RENDERER WebGLRenderer r184 (WebGPU deferred)
+[0.57] §RENDERER_CAPS multi_draw=on (fast batched path) gpu=ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2, OpenGL ES 3.2)
+[0.57] §GPU_BASELINE_INIT gpu=ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2, OpenGL ES 3.2) multi_draw=true
+[0.57] §TONEMAPPING type=ACESFilmic exposure=0.45
+[0.59] §SKY_SHADER loaded — Preetham r184 (hidden until Shadow H or TM sun)
+[0.62] §ENV_MAP Sky-based atmospheric env map ready (per-material, not scene.environment)
+[0.62] §LENSFLARE loaded — disc + halo sprites
+[0.69] §EFFECTS_INIT loaded — TAARenderPass + SSAO + Outline + Output
+[0.69] §EFFECTS_LOADED v25 (§CPE_DISCIPLINE_REVEAL_FLYBACK new fast eased retrace sub-beat replaces the pull-out->round-2 teleport cut; §CPE_DISCIPLINE_REVEAL_ORDER discs sorted ascending by real avg bbox volume, MEP forced last; §CPE_DISCIPLINE_REVEAL_FADE tail-parade boundaries get a brief overlap window instead of an instant swap; §CPE_AIM_DEPTH_RETIRED (2026-09-02) §CPE_AIM_DEPTH REMOVED — path-follo
+[0.69] §HELPERS_READY collectMeshes+filterInstancedMesh+dbQuery+reportBug+QR+snags
+[0.69] §SURFACE_RULES ON (default; ?surf=off for the previous look)
+[0.70] §COLOR_PALETTE built with bim-panel + icon slider rows
+[0.70] §PILL_AUDIT ids_checked=7 collisions=[xray,section,sunglass,fly,shadow,bg,grid2d] removed=[xray,section,sunglass,fly,shadow,bg,grid2d] (dead overflow-menu registration removed — canonical path = pill_builder.js _actions/_sync)
+[0.70] §UI_PILL rendered=true icons=0 total=0
+[0.70] §SHADOW_GROUND_SWATCH key=off
+[0.70] §VISUALFX_EXTEND rows=4
+[0.70] §PILL_BUILDER ready actions=46 layout=rail
+[0.70] §MOBILE_BAR_READY actions=46
+[0.71] §ESCAPE_ROUTE_INIT wired stride=0.75m (uncited) walk=1.19m/s (SFPE, cited) window=orbit[0.15..0.7000000000000001] draw=0.7 fade=0.1 easeA=1.2 (no allocation until build)
+[0.71] §LOADPATH_INIT wired gate=measure (§129.1 v8b — camera holds at arm pose, no cut; hold-point searched forward from topout; pick/chain/visible(clip+clones)/framing/hold/restore; controls: window.__lpBreakSupport, window.__lpSkipRestore, window.__lpHideRest, window.__lpFrameOff, window.__lpClipAll)
+[0.71] §FREEZE_PERF_INIT wired (visual built; audio not built) — draws only inside the load-path freeze
+[0.71] §LEDGER_TICKER_INIT wired gate=measure (§129.2 v2 — gate requires ALL rows sealed, build runs one FULL verifyChain (never incremental/cached) against the live A.db, buildup paints the count-up, topout locks 2s; control: window.__ledgerFlipByte=<id>)
+[0.71] §FLYTHRU_DIMS_INIT wired (gate + gap finder; no allocation until a cast runs)
+[0.71] §FLYTHRU_CUES_INIT wired (baseline B1/B2/B4/B5; scene geometry + DB numbers, no frame map)
+[0.71] §FLYTHRU_DATUM_INIT wired (ground grid + ONE upright with storey rules; depth-tested, occluded by the build)
+[0.71] §SUN_PATH ready — NOAA low-precision solar position, offline, no network
+[0.71] §SLAB_BEAT_INIT wired (one floor plate per film, marked as it is laid: NO TINT (§45) — a shine-through box OUTLINE plus the surface area in the fixed §MEASURE_BOX; §40.2 retired the X and the in-plane label plane)
+[0.71] §LINEAR_BEAT_INIT wired (one column + one beam per film, measured as they go up; 2D standard cue, rides Measure)
+[0.71] §INDOOR_BEATS_INIT wired (hall walkable area bounded at doors · stair going · door type · clear height; 4 slots, rides Measure)
+[0.71] §FLYOUT_BEATS_INIT wired (wing spans from the largest plate's raster + roof-edge-to-sill facade heights, slotted into the pull-out window by held legibility; rides Measure)
+[0.71] §FILM_BOXES_INIT wired (three fixed boxes: HUD column, status below it, Measure panel opposite; geometry is a pure function of frame size + corner + armed members — never of the text)
+[0.71] §RULE_FILM_INIT wired (Structural Sanity + Egress findings as world content for the whole film, clash model — §70)
+[0.72] [TOUR] §TOUR_VERSION v19 (timeline-scrub + highlight-first + SUSPECT_OPEN + wall-legal room-spine bridge + A* polyline flight + no lift-door entrance — FLY_TOUR_CORRIDOR_GRAPH.md)
+[0.72] §MEASURE_VERSION S245e-v1
+[0.72] §CLASH_MATRIX_INIT loaded
+[0.72] §CLASH_NARROW_INIT wired (no allocation until qualifyRows) triPairCap=4096 obbEps=0.000001 vertCap=4096 (§MESH_OVERLAP_DEPTH on)
+[0.72] §CLASH_FILM_INIT wired (no allocation until build)
+[0.72] §CLASH_LABELS_INIT wired topN=8 rankMarginM=0.6 fade=0.5s text=A:rgb(255,133,129)/B:rgb(137,176,255) (marker colours tinted 0.45 toward white) weight=700 plate=rgba(0,0,0,0.45) leader=rgba(255,255,255,0.92)+halo rgba(0,0,0,0.55) (no allocation until update)
+[0.72] §CLASH_REPORT_MODULE loaded
+[0.72] §CLASH_SNAG_MODULE loaded
+[0.72] [S210] §SITECAM_INIT textBtn=removed
+[0.72] §SHARE_LOADED share.js v2 (S265 Phase 3 — navigator.share + buildShareUrl)
+[0.72] §BCF_EXPORT_MODULE loaded
+[0.72] §IFC_EXPORT_SHARED_MODULE loaded
+[0.73] §VIEWER_EXPORT_MENU_MODULE loaded
+[0.73] §CONNECT register surface=viewer inst=inst-xey478y
+[0.73] [S211] §NLP_INIT voice=true
+[0.73] [NLP2026] §NL_PORT hello building=null elements=null dbUrl=http://localhost:8399/buildings/Hospital_extracted.db
+[0.73] [S211] §NLP_READY patterns=8 voice=true
+[0.73] §GHOSTGLASS_READY
+[0.73] [S274] §ERROR_REPORTER_READY max=3 toasts/session
+[0.73] [GridAssembler] §GRID_ASSEMBLE loaded=[GridDims, GridConfig, GridViews, DoorArcs, SectionCut, Elevation, GridContours, DimChains, GridDrag, setupGridOverlay]
+[0.73] [GridDrag] §GRID_DRAG init — pointer events wired
+[0.73] [GridOverlay] §GRID_INIT GridDrag wired
+[0.73] [GridScissors] §GRID_SCISSORS init — all 3 axes ready
+[0.73] [GridOverlay] §GRID_INIT GridScissors wired
+[0.73] [GridOverlay] §GRID_INIT ready
+[0.73] [GridAssembler] §GRID_ASSEMBLE OK — APP.toggleGridOverlay ready
+[0.73] §EW_RW_SETUP ready (civil-gated)
+[0.73] §4D_CHANNEL_READY listener=viewer
+[0.73] §RENDER_LOOP start total=1
+[0.74] §PILL_SYNC synced=5
+[0.74] [S203] §QUOTA available=1763MB used=13MB
+[0.75] §IDLE_GATE park — rAF chain stopped (self-parking, 0 frames) parks=1
+[0.75] [S203] §PERSIST granted=false — cache is best-effort, browser may evict
+[0.75] [GridDrag] §GRID_RULES loaded grid_move={"min_bay_m":0.5,"max_extend_m":5,"snap_m":0.05,"max_step_m":2} clearance_count=6
+[0.75] [GridDrag] §GRID_RULES loaded — shared to window._gridRules
+[0.75] §PHOTO_STAFFAGE_PRELOAD warming 12 cutouts + car mesh
+[0.76] §STAFFAGE_CAR_MESH loaded verts=2058 tris=686
+[0.77] §STAFFAGE_TEX_READY people/person_standing_gesture_female.png
+[0.77] §STAFFAGE_TEX_READY people/person_standing_casual_male.png
+[0.77] §STAFFAGE_TEX_READY people/person_walking_gym_female.png
+[0.77] §STAFFAGE_TEX_READY people/person_walking_shopping_female.png
+[0.77] [S192] §DB_SPLIT_DETECT meta=/buildings/Hospital_meta.db geo=/buildings/Hospital_geo.db found=true
+[0.77] §STAFFAGE_TEX_READY people/person_sitting_formal_male.png
+[0.77] [S260b] §POSITIONS_MISS — falling back to meta.db for bboxes
+[0.78] [S203] §CACHE_KEY url=Hospital_meta.db key=buildings/Hospital_meta.db
+[0.78] §STAFFAGE_TEX_READY trees/tree_linden_big_old.png
+[0.78] [S203] §CACHE_MISS_READ url=Hospital_meta.db — not in IDB, will fetch
+[0.78] §STAFFAGE_TEX_READY trees/tree_oak_big.png
+[0.78] §STAFFAGE_TEX_READY people/person_sitting_casual_female.png
+[0.78] §STAFFAGE_TEX_READY trees/tree_poplar.png
+[0.78] §STAFFAGE_TEX_READY trees/tree_oak_young.png
+[0.79] §STAFFAGE_TEX_READY trees/tree_beech.png
+[0.79] §STAFFAGE_TEX_READY trees/tree_linden_city.png
+[0.90] [S203] §CACHE_WRITE_OK url=Hospital_meta.db size=24.4MB
+[0.90] §DB_LOAD_STEP patch-fetch /buildings/patches/Hospital_meta.db.sql
+[0.91] §DB_LOAD_STEP patch-response status=200
+[1.40] [S203] §PATCH_APPLY Hospital_meta.db applied (8114177 bytes, 38299 statements, 85 chunk(s)) from /buildings/patches/Hospital_meta.db.sql
+[1.40] §LIGHT_FIELD_PATCH none Hospital_meta.db (404)
+[1.40] §PATCH_QTO Hospital_meta.db applied (223 statements) qto_cache rows=218 from /buildings/patches/Hospital_meta.db.qto.sql
+[1.42] §PATCH_CHAIN opens=1 exports=1 patches=2 bytesIn=25554944 bytesOut=29880320
+[1.60] [S203] §NOGEO_COMPOSE composed=233 ms=170 (aggregate-parent elements, transform_source=composed_aggregate, union bbox of real AGGREGATES children)
+[1.60] [S192] §DB_META_LOADED size=28.5MB
+[1.62] [S260b] §ACTIVE_BUILDING_EARLY name=Hospital
+[1.63] §SWUPDATE_TOAST skip reason=first-claim (page had no controller at load; this is the initial install taking over, not a new version) — no toast
+[1.63] §4D_PILL_GATE capable=true has_schedule=false
+[1.63] §HELPERS_QUERY_ERR no such table: m_bom_line SELECT (SELECT COUNT(*) FROM m_bom_line WHERE role='BIN') * (SELECT COUNT(*) FRO
+[1.63] §WH_GATE pill=off (locator-GUID bins absent; the warehouse shard is not loaded until it is asked for)
+[1.63] §PANEL_REGISTER id=toolbar hasNav=true hasClose=false totalPanels=1 allIds=[toolbar]
+[1.63] §LISTNAV_WIRE panel=toolbar
+[1.63] §PANEL_REGISTER id=section hasNav=true hasClose=true totalPanels=2 allIds=[toolbar,section]
+[1.63] §LISTNAV_WIRE panel=section
+[1.63] §PANEL_REGISTER id=sunglass hasNav=true hasClose=true totalPanels=3 allIds=[toolbar,section,sunglass]
+[1.63] §LISTNAV_WIRE panel=sunglass
+[1.63] §PANELS_INIT static panels registered
+[1.64] §SHORTCUT key=2 status=ok target=open2DPlans
+[1.64] §SHORTCUT key=4 status=ok target=export4D5D
+[1.64] §SHORTCUT key=+ status=ok target=_zoomStep
+[1.64] §SHORTCUT key=- status=ok target=_zoomStep
+[1.64] §SHORTCUT key=x status=ok target=console.log
+[1.64] §SHORTCUT key=f status=ok target=openFindPanel
+[1.64] §SHORTCUT key=j status=ok target=_pillRun
+[1.64] §SHORTCUT key=p status=ok target=toggleSunglass
+[1.64] §SHORTCUT key=t status=ok target=_pillRun
+[1.64] §SHORTCUT key=z status=ok target=UniversalHistory.toggleOpen
+[1.64] §SHORTCUT key=w status=ok target=WholeHistory.toggleOpen
+[1.64] §SHORTCUT key=l status=ok target=toggleFlyAround
+[1.64] §SHORTCUT key=o status=ok target=toggleDlodNav
+[1.64] §SHORTCUT key=v status=ok target=_pillRun
+[1.64] §SHORTCUT key=s status=ok target=screenshot
+[1.64] §SHORTCUT key=n status=ok target=toggleNightMode
+[1.64] §SHORTCUT key=b status=ok target=toggleBackground
+[1.64] §SHORTCUT key=i status=ok target=toggleIssues
+[1.64] §SHORTCUT key=h status=ok target=toggleShadow
+[1.64] §SHORTCUT key=c status=ok target=_panels.splice
+[1.64] §SHORTCUT key=m status=ok target=toggleMeasure
+[1.64] §SHORTCUT key=r status=ok target=isCivilModel
+[1.64] §SHORTCUT key=a status=ok target=resetCamOrbit
+[1.64] §SHORTCUT key=q status=ok target=toggleCamPivot
+[1.64] §SHORTCUT key=Ctrl+S status=ok target=saveModelDb
+[1.64] §SHORTCUT key=Ctrl+O status=ok target=openModelDb
+[1.64] §SHORTCUT key== status=ok target=_openSettingsPanel
+[1.64] §SHORTCUT key=/ status=ok target=quickShare
+[1.64] §SHORTCUT key=' status=ok target=toggleHoverName
+[1.64] §SHORTCUT key=. status=ok target=toggleMobilePill
+[1.64] §SHORTCUT key=y status=ok target=_pillRun
+[1.64] §SHORTCUT key=e status=ok target=_pillRun
+[1.64] §SHORTCUT key=d status=ok target=_pillRun
+[1.64] §SHORTCUT key=u status=ok target=_pillRun
+[1.64] §SHORTCUT key=k status=ok target=_pillRun
+[1.64] §SHORTCUT_AUDIT total=35 ok=35 inline=0 dead=0 deadKeys=-
+[1.64] §SCRIPT_DUP_AUDIT total=307 dup=0
+[1.64] §PILLKEY id=save key=Ctrl+S status=own-listener
+[1.64] §PILLKEY id=open key=Ctrl+O status=own-listener
+[1.64] §PILLKEY id=find key=f status=ok
+[1.64] §PILLKEY id=roleFilter key=d status=ok
+[1.64] §PILLKEY id=help key=F1 status=own-listener
+[1.64] §PILLKEY id=worldhist key=w status=ok
+[1.64] §PILLKEY id=docHist key=z status=ok
+[1.64] §PILLKEY id=share key=/ status=ok
+[1.64] §PILLKEY id=measure key=m status=ok
+[1.64] §PILLKEY id=roadstd key=j status=ok
+[1.64] §PILLKEY id=roadreport key=r status=ok
+[1.64] §PILLKEY id=ew key=u status=ok
+[1.64] §PILLKEY id=rw key=k status=ok
+[1.64] §PILLKEY id=clash key=c status=ok
+[1.64] §PILLKEY id=sanity key=y status=ok
+[1.64] §PILLKEY id=egress key=e status=ok
+[1.64] §PILLKEY id=xray key=Alt+Z status=own-listener
+[1.64] §PILLKEY id=tm key=t status=ok
+[1.64] §PILLKEY id=section key=x status=ok
+[1.64] §PILLKEY id=background key=b status=ok
+[1.64] §PILLKEY id=night key=n status=ok
+[1.64] §PILLKEY id=palette key=p status=ok
+[1.64] §PILLKEY id=shadow key=h status=ok
+[1.64] §PILLKEY id=gi-preview key=Alt+G status=own-listener
+[1.64] §PILLKEY id=fly key=l status=ok
+[1.64] §PILLKEY id=dlodnav key=o status=ok
+[1.64] §PILLKEY id=report key=4 status=ok
+[1.64] §PILLKEY id=issues key=i status=ok
+[1.64] §PILLKEY id=fullscreen key=F11 status=own-listener
+[1.64] §PILLKEY id=precision key=Caps Lock status=own-listener
+[1.64] §PILLKEY id=cam-reset key=a status=ok
+[1.64] §PILLKEY id=cam-pivot key=q status=ok
+[1.64] §PILLKEY id=audio key=v status=ok
+[1.64] §PILLKEY id=settings key== status=ok
+[1.64] §PILLKEY_AUDIT keyed=34 ok=27 missing=0 clash=0 other-tool=0 own-listener=7
+[1.64] [S260b] §GEO_CACHE_CHECK url=Hospital_geo.db hit=false
+[1.64] [S203] §CACHE_KEY url=Hospital_geo.db key=buildings/Hospital_geo.db
+[1.64] [S203] §CACHE_MISS_READ url=Hospital_geo.db — not in IDB, will fetch
+[2.31] [NLP2026] §NL_PORT state building=Hospital elements=63415 dbUrl=http://localhost:8399/buildings/Hospital_extracted.db
+[2.31] [S203] §CACHE_WRITE_OK url=Hospital_geo.db size=228.6MB
+[2.40] §SPLIT_GEO_LOADED src=download size=229MB ms=767
+[2.40] §CENTRES_QUERY A.db=true tables=[{"columns":["name"],"values":[["project_metadata"],["elements_meta"],["element_transforms"],["element_instances"],["schedules"],["tasks"],["task_sequences"],["task_elements"],["qto_cache"],["rel_contained_in_space"],["storey_walkable_raster"],["rel_aggregates"],["spatial_structure"],["element_surfaces"],["geometry_wind_flip"],["element_predefined_type"],["element_b
+[2.46] §CENTRES_RESULT rows=1 bldCol=true first=["Hospital",63415,46.25474095058637,92.98373596840268,181.2803396060723]
+[2.46] [S192] §BOOTSTRAP centres=1
+[2.46] §FOG_DENSITY env=100m density=0.00400
+[2.46] [S192] §OFFSET ifc=(46, 93, 181)
+[2.48] §GROUND_DOOR_CHECK storey=Level 1 doorMode=165.75 (112 doors) consistent
+[2.48] §GROUND_Y src=gf-storey-slab(Level 1) z=165.36 y=-15.92
+[2.48] [S200] §GROUND_INIT y=-15.9 visible=false
+[2.48] §PROV-TOTALS provisional=0 totals unchanged
+[2.57] §FRAME_ROBUST n=63415 minmax=101x151x43m p2-98=85x78x29m ratio=1.78 KEEP min/max
+[2.57] §FOG_DENSITY env=151m density=0.00400
+[2.57] §RENDER_LOOP start total=2
+[2.57] [S203] §CAMERA envelope=101x151x43m dist=226m
+[2.58] [S204] §TRUE_NORTH 5° (source=ifc_truenorth) — the bearing of MODEL north measured from TRUE north; sitecam/walk rotate by this
+[2.58] [S204] §GEOREF_SITE lat=42.35842896 lon=-71.05977631 elev=165.8112m (source=ifc_site)
+[2.58] [S192] §DS_AUTO_START bld=Hospital dist=192m
+[2.58] §MATNAME_COL present=true
+[8.05] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.05] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.05] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.05] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.05] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.05] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.05] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.05] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.05] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.05] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.05] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.06] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.06] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.06] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.06] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.06] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.06] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.06] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.06] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.07] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.07] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.07] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.08] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.08] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.08] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.08] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.09] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.09] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.09] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.09] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.10] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.10] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.10] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.10] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.11] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.11] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.11] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.11] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.12] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.12] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.12] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.12] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.12] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.13] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.13] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.13] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.13] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.14] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.14] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.14] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.14] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.15] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.15] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.15] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.16] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.16] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.16] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.17] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.17] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.18] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.18] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.18] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.18] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.19] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.19] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.19] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.20] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.20] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.20] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.20] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.21] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.21] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.21] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.22] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.22] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.22] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.22] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.23] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.23] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.24] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.24] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.42] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.42] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.42] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.43] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.43] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.43] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.43] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.44] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.46] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.46] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.46] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.47] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.47] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.47] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.49] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.50] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.50] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.54] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.59] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.60] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.60] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.61] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.61] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.62] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.63] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.63] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.64] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.64] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.65] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.65] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.66] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.67] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.68] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.69] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.69] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.70] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.70] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.71] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.71] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.71] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.72] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.72] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.73] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.73] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.73] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.74] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.74] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.78] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.78] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.78] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.78] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.78] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.78] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.78] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.78] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.78] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.85] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.85] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.85] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.85] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.85] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.85] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.85] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.85] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.85] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.85] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.85] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[8.85] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[9.10] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[9.18] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[9.18] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[9.18] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[9.19] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[9.19] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[9.19] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[9.19] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[9.19] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[9.19] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[9.19] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[9.19] §HELPERS_QUERY_ERR no such table: component_geometries SELECT vertices FROM component_geometries WHERE geometry_hash = ?
+[9.19] §DUP_SHELL building=Hospital candidates=305 hidden=117 verdicts={"hidden":117,"chain":4,"different-discipline":166,"different-shape":18} of=63182 ms=6307 meshesRead=161
+[9.19] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIGU hidden=2QRZsMKYn35ff5LwqHZ_OV cls=IfcWallStandardCase aabb=0.959 iou=0.975 verdict=hidden
+[9.19] §DUP_SHELL_PAIR kept=2cjFLJDC53fe1vHH1vHsQ9 hidden=0jzYl7FRDEExmTLzqqEZD2 cls=IfcDoor aabb=0.964 iou=0.971 verdict=hidden
+[9.19] §DUP_SHELL_PAIR kept=2QRZsMKYn35ff5LwqHZ_NW hidden=2QRZsMKYn35ff5LwqHZ_Nr cls=IfcDoor aabb=0.964 iou=0.971 verdict=hidden
+[9.19] §DUP_SHELL_PAIR kept=2QRZsMKYn35ff5LwqHZ$7g hidden=2QRZsMKYn35ff5LwqHZ$7s cls=IfcDoor aabb=0.964 iou=0.971 verdict=hidden
+[9.19] §DUP_SHELL_PAIR kept=2QRZsMKYn35ff5LwqHZ$6G hidden=2QRZsMKYn35ff5LwqHZ$6S cls=IfcDoor aabb=0.964 iou=0.971 verdict=hidden
+[9.19] §DUP_SHELL_PAIR kept=1NU4DBqZr9TveX2NFh7PrI hidden=1zhleAQ4z7IhcfPaY8GgGb cls=IfcRailing aabb=1 iou=1 verdict=hidden
+[9.19] §DUP_SHELL_PAIR kept=1NU4DBqZr9TveX2NFh7PrI hidden=21BheI$eX15OQoWN2f7nBq cls=IfcRailing aabb=1 iou=1 verdict=hidden
+[9.19] §DUP_SHELL_PAIR kept=2e$FV4Y9f6NPrJ7KOfe14U hidden=2ZoIlszeb7y8t1_FxE$e8y cls=IfcRailing aabb=1 iou=1 verdict=hidden
+[9.19] §DUP_SHELL_PAIR kept=2e$FV4Y9f6NPrJ7KOfe14U hidden=1JtlWVxEHF7AtnVhy0$7Xe cls=IfcRailing aabb=1 iou=1 verdict=hidden
+[9.19] §DUP_SHELL_PAIR kept=3NoPuFwSP2$ukR3bjeYMMS hidden=0OLDFHvsT2fvWuPyaWakuD cls=IfcRailing aabb=1 iou=1 verdict=hidden
+[9.19] §DUP_SHELL_PAIR kept=3NoPuFwSP2$ukR3bjeYMMS hidden=0FQP_M_L9CUOuIiAy668HI cls=IfcRailing aabb=1 iou=1 verdict=hidden
+[9.19] §DUP_SHELL_PAIR kept=37lZNn4SHFawe$5ITwJJpq hidden=0mPx06yCT81Oir7rgqE8a2 cls=IfcRailing aabb=1 iou=1 verdict=hidden
+[9.19] §DUP_SHELL_PAIR kept=37lZNn4SHFawe$5ITwJJpq hidden=0DJSIqdVP289oPRnBHeG5C cls=IfcRailing aabb=1 iou=1 verdict=hidden
+[9.19] §DUP_SHELL_PAIR kept=1zhleAQ4z7IhcfPaY8GgGb hidden=21BheI$eX15OQoWN2f7nBq cls=IfcRailing aabb=1 iou=1 verdict=chain
+[9.19] §DUP_SHELL_PAIR kept=2ZoIlszeb7y8t1_FxE$e8y hidden=1JtlWVxEHF7AtnVhy0$7Xe cls=IfcRailing aabb=1 iou=1 verdict=chain
+[9.19] §DUP_SHELL_PAIR kept=0OLDFHvsT2fvWuPyaWakuD hidden=0FQP_M_L9CUOuIiAy668HI cls=IfcRailing aabb=1 iou=1 verdict=chain
+[9.19] §DUP_SHELL_PAIR kept=0mPx06yCT81Oir7rgqE8a2 hidden=0DJSIqdVP289oPRnBHeG5C cls=IfcRailing aabb=1 iou=1 verdict=chain
+[9.19] §DUP_SHELL_PAIR kept=0yWW_91e9BzgCnPQ6U_Vy2 hidden=2Cd4x0qfzCaubEd0IqNKaH cls=IfcRailing aabb=1 iou=1 verdict=hidden
+[9.19] §DUP_SHELL_PAIR kept=0bWHqDYhP9l9bZwXFgwD6F hidden=1iTlCtoG5BNRuGHj1YUyKK cls=IfcRailing aabb=1 iou=1 verdict=hidden
+[9.20] §DUP_SHELL_PAIR kept=3SAKKWjBX22vpF5zL8Wmso hidden=0urmHubfLFAxuJLpdSzyPS cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=3SAKKWjBX22vpF5zL8Wmso hidden=0urmHubfLFAxuJLpdSzyPO cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2yxDKnJ2X94u50UB7TJoHW hidden=0urmHubfLFAxuJLpdSzyC3 cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2yxDKnJ2X94u50UB7TJoHW hidden=0urmHubfLFAxuJLpdSzyC0 cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=0iF4yjP$DD9PStbR3FbUGD hidden=0urmHubfLFAxuJLpdSzyPT cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=0iF4yjP$DD9PStbR3FbUGD hidden=0urmHubfLFAxuJLpdSzyPN cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=0iF4yjP$DD9PStbR3FbUHb hidden=0urmHubfLFAxuJLpdSzyC4 cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=0iF4yjP$DD9PStbR3FbUHb hidden=0urmHubfLFAxuJLpdSzyC$ cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=3XhQueVOD9qAciFBfv1QhV hidden=0urmHubfLFAxuJLpdSzyR0 cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=3XhQueVOD9qAciFBfv1QhV hidden=0urmHubfLFAxuJLpdSzyRy cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=3XhQueVOD9qAciFBfv1QhY hidden=0urmHubfLFAxuJLpdSzyR1 cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=3XhQueVOD9qAciFBfv1QhY hidden=0urmHubfLFAxuJLpdSzyRx cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=3XhQueVOD9qAciFBfv1RHZ hidden=0urmHubfLFAxuJLpdSzyLl cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=3XhQueVOD9qAciFBfv1RHZ hidden=0urmHubfLFAxuJLpdSzyLi cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=3XhQueVOD9qAciFBfv1RHt hidden=0urmHubfLFAxuJLpdSzyLm cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=3XhQueVOD9qAciFBfv1RHt hidden=0urmHubfLFAxuJLpdSzyLh cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=3XhQueVOD9qAciFBfv1RNk hidden=0urmHubfLFAxuJLpdSzyNX cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=3XhQueVOD9qAciFBfv1RNk hidden=0urmHubfLFAxuJLpdSzyGU cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=3XhQueVOD9qAciFBfv1RNo hidden=0urmHubfLFAxuJLpdSzyNY cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=3XhQueVOD9qAciFBfv1RNo hidden=0urmHubfLFAxuJLpdSzyGT cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=3XhQueVOD9qAciFBfv1RTK hidden=0urmHubfLFAxuJLpdSzy53 cls=IfcBuildingElementProxy aabb=0.948 iou=0.924 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=3XhQueVOD9qAciFBfv1RTK hidden=0urmHubfLFAxuJLpdSzy50 cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=3XhQueVOD9qAciFBfv1RTO hidden=0urmHubfLFAxuJLpdSzy54 cls=IfcBuildingElementProxy aabb=0.948 iou=0.924 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=3XhQueVOD9qAciFBfv1RTO hidden=0urmHubfLFAxuJLpdSzy5$ cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=1Im1MUsvL1YxViFN0C917w hidden=0urmHubfLFAxuJLpdSzyUW cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=1Im1MUsvL1YxViFN0C917w hidden=0urmHubfLFAxuJLpdSzyVS cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=1Im1MUsvL1YxViFN0C917s hidden=0urmHubfLFAxuJLpdSzyUX cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=1Im1MUsvL1YxViFN0C917s hidden=0urmHubfLFAxuJLpdSzyVR cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=1Im1MUsvL1YxViFN0C9175 hidden=0urmHubfLFAxuJLpdSzyEp cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=1Im1MUsvL1YxViFN0C9175 hidden=0urmHubfLFAxuJLpdSzyEm cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=1Im1MUsvL1YxViFN0C917H hidden=0urmHubfLFAxuJLpdSzyEq cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=1Im1MUsvL1YxViFN0C917H hidden=0urmHubfLFAxuJLpdSzyEl cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=1Im1MUsvL1YxViFN0C91Ay hidden=0urmHubfLFAxuJLpdSzy8Z cls=IfcBuildingElementProxy aabb=0.948 iou=0.924 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=1Im1MUsvL1YxViFN0C91Ay hidden=0urmHubfLFAxuJLpdSzy8W cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=1Im1MUsvL1YxViFN0C91A8 hidden=0urmHubfLFAxuJLpdSzy8a cls=IfcBuildingElementProxy aabb=0.948 iou=0.924 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=1Im1MUsvL1YxViFN0C91A8 hidden=0urmHubfLFAxuJLpdSzy9V cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=0X5AvQ9gP4TRYnhNSEodzS hidden=3$cn1OhLPFl8lh_6mrsRUw cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=0X5AvQ9gP4TRYnhNSEodzS hidden=3$cn1OhLPFl8lh_6mrsRU_ cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=0X5AvQ9gP4TRYnhNSEodYe hidden=3$cn1OhLPFl8lh_6mrsRUx cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=0X5AvQ9gP4TRYnhNSEodYe hidden=3$cn1OhLPFl8lh_6mrsRUz cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=0X5AvQ9gP4TRYnhNSEodWb hidden=3$cn1OhLPFl8lh_6mrsRSf cls=IfcBuildingElementProxy aabb=0.948 iou=0.938 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=0X5AvQ9gP4TRYnhNSEodWb hidden=3$cn1OhLPFl8lh_6mrsRSk cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=0X5AvQ9gP4TRYnhNSEodWn hidden=3$cn1OhLPFl8lh_6mrsRSg cls=IfcBuildingElementProxy aabb=0.948 iou=0.938 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=0X5AvQ9gP4TRYnhNSEodWn hidden=3$cn1OhLPFl8lh_6mrsRSj cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=0X5AvQ9gP4TRYnhNSEodXw hidden=3$cn1OhLPFl8lh_6mrsRPR cls=IfcBuildingElementProxy aabb=0.948 iou=0.938 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=0X5AvQ9gP4TRYnhNSEodXw hidden=3$cn1OhLPFl8lh_6mrsRPO cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=0X5AvQ9gP4TRYnhNSEodXs hidden=3$cn1OhLPFl8lh_6mrsRQa cls=IfcBuildingElementProxy aabb=0.948 iou=0.938 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=0X5AvQ9gP4TRYnhNSEodXs hidden=3$cn1OhLPFl8lh_6mrsRPV cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=0X5AvQ9gP4TRYnhNSEodcH hidden=3$cn1OhLPFl8lh_6mrsRNB cls=IfcBuildingElementProxy aabb=0.937 iou=0.93 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=0X5AvQ9gP4TRYnhNSEodcH hidden=3$cn1OhLPFl8lh_6mrsRN8 cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=0X5AvQ9gP4TRYnhNSEoddj hidden=3$cn1OhLPFl8lh_6mrsRNK cls=IfcBuildingElementProxy aabb=0.937 iou=0.93 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=0X5AvQ9gP4TRYnhNSEoddj hidden=3$cn1OhLPFl8lh_6mrsRNF cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIUd hidden=1GrbbGpRb4JBBhV$eTIMf1 cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIUd hidden=1GrbbGpRb4JBBhV$eTIMf5 cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIUM hidden=3TD8aqOwT23guHzBVlc0Wv cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIUM hidden=3TD8aqOwT23guHzBVlc0W_ cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQITZ hidden=1GrbbGpRb4JBBhV$eTIMf2 cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQITZ hidden=1GrbbGpRb4JBBhV$eTIMf4 cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQITh hidden=3TD8aqOwT23guHzBVlc0Ww cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQITh hidden=3TD8aqOwT23guHzBVlc0Wz cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIT9 hidden=1eaUlej4T1$wQeQ2Hd_a7x cls=IfcBuildingElementProxy aabb=0.948 iou=0.924 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIT9 hidden=1eaUlej4T1$wQeQ2Hd_a7u cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQISr hidden=1eaUlej4T1$wQeQ2Hd_a7a cls=IfcBuildingElementProxy aabb=0.948 iou=0.924 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQISr hidden=1eaUlej4T1$wQeQ2Hd_a7$ cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQISY hidden=0v9Vq2o7T6$OR8U9chQVfa cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQISY hidden=0v9Vq2o7T6$OR8U9chQVfu cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQISk hidden=0v9Vq2o7T6$OR8U9chQVfb cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQISk hidden=0v9Vq2o7T6$OR8U9chQVfx cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQISQ hidden=3TD8aqOwT23guHzBVlc0hi cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQISQ hidden=3TD8aqOwT23guHzBVlc0hX cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIS6 hidden=3TD8aqOwT23guHzBVlc0hj cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIS6 hidden=3TD8aqOwT23guHzBVlc0hW cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIJo hidden=3TD8aqOwT23guHzBVlc0dh cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIJo hidden=3TD8aqOwT23guHzBVlc0de cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIJ_ hidden=3TD8aqOwT23guHzBVlc0eK cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIJ_ hidden=3TD8aqOwT23guHzBVlc0dl cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIJg hidden=1eaUlej4T1$wQeQ2Hd_a3U cls=IfcBuildingElementProxy aabb=0.948 iou=0.924 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIJg hidden=1eaUlej4T1$wQeQ2Hd_a3J cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIJM hidden=1eaUlej4T1$wQeQ2Hd_a3V cls=IfcBuildingElementProxy aabb=0.948 iou=0.924 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIJM hidden=1eaUlej4T1$wQeQ2Hd_a3I cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIJ8 hidden=2$Krjd3sj9WRS_DZ6nEN0O cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIJ8 hidden=2$Krjd3sj9WRS_DZ6nEN2H cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIIq hidden=2$Krjd3sj9WRS_DZ6nEN0o cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIIq hidden=2$Krjd3sj9WRS_DZ6nEN2I cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIIW hidden=1r3eaUcnHD_xE4J0UdzwcH cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIIW hidden=1r3eaUcnHD_xE4J0UdzwcK cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIIi hidden=1r3eaUcnHD_xE4J0UdzwcG cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIIi hidden=1r3eaUcnHD_xE4J0UdzwcL cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIIO hidden=1eaUlej4T1$wQeQ2Hd_aBz cls=IfcBuildingElementProxy aabb=0.948 iou=0.924 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIIO hidden=1eaUlej4T1$wQeQ2Hd_aBo cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQII4 hidden=1eaUlej4T1$wQeQ2Hd_aB_ cls=IfcBuildingElementProxy aabb=0.948 iou=0.924 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQII4 hidden=1eaUlej4T1$wQeQ2Hd_aBn cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIHz hidden=0v9Vq2o7T6$OR8U9chQVia cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIHz hidden=0v9Vq2o7T6$OR8U9chQViu cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIHf hidden=0v9Vq2o7T6$OR8U9chQVib cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIHf hidden=0v9Vq2o7T6$OR8U9chQVix cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIHL hidden=0Goyr0Pan6wgTPUTJZT1SA cls=IfcBuildingElementProxy aabb=0.948 iou=0.938 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIHL hidden=0Goyr0Pan6wgTPUTJZT1SF cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIH1 hidden=0Goyr0Pan6wgTPUTJZT1SB cls=IfcBuildingElementProxy aabb=0.948 iou=0.938 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIH1 hidden=0Goyr0Pan6wgTPUTJZT1SE cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIHD hidden=0Goyr0Pan6wgTPUTJZT100 cls=IfcBuildingElementProxy aabb=0.948 iou=0.938 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIHD hidden=0Goyr0Pan6wgTPUTJZT105 cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIGv hidden=0Goyr0Pan6wgTPUTJZT101 cls=IfcBuildingElementProxy aabb=0.948 iou=0.938 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIGv hidden=0Goyr0Pan6wgTPUTJZT104 cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIGb hidden=3$cn1OhLPFl8lh_6mrsUBX cls=IfcBuildingElementProxy aabb=0.937 iou=0.93 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIGb hidden=3$cn1OhLPFl8lh_6mrsUBc cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIGH hidden=3$cn1OhLPFl8lh_6mrsUBY cls=IfcBuildingElementProxy aabb=0.937 iou=0.93 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIGH hidden=3$cn1OhLPFl8lh_6mrsUBb cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIMP hidden=0urmHubfLFAxuJLpdSzyzm cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIMP hidden=0urmHubfLFAxuJLpdSzyzi cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIM8 hidden=0urmHubfLFAxuJLpdSzynN cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIM8 hidden=0urmHubfLFAxuJLpdSzynK cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQILL hidden=0urmHubfLFAxuJLpdSzyzn cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQILL hidden=0urmHubfLFAxuJLpdSzyzh cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQILT hidden=0urmHubfLFAxuJLpdSzynO cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQILT hidden=0urmHubfLFAxuJLpdSzynJ cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIKK hidden=0urmHubfLFAxuJLpdSzyuK cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIKK hidden=0urmHubfLFAxuJLpdSzyuG cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIK0 hidden=0urmHubfLFAxuJLpdSzyuL cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIK0 hidden=0urmHubfLFAxuJLpdSzyuF cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIKC hidden=0urmHubfLFAxuJLpdSzyw3 cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQIKC hidden=0urmHubfLFAxuJLpdSzyw0 cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHhu hidden=0urmHubfLFAxuJLpdSzyw4 cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHhu hidden=0urmHubfLFAxuJLpdSzyw$ cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHha hidden=0urmHubfLFAxuJLpdSzyqr cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHha hidden=0urmHubfLFAxuJLpdSzyqo cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHhG hidden=0urmHubfLFAxuJLpdSzyqs cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHhG hidden=0urmHubfLFAxuJLpdSzyqn cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHhS hidden=0urmHubfLFAxuJLpdSzygN cls=IfcBuildingElementProxy aabb=0.948 iou=0.924 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHhS hidden=0urmHubfLFAxuJLpdSzygK cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.20] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHh8 hidden=0urmHubfLFAxuJLpdSzygO cls=IfcBuildingElementProxy aabb=0.948 iou=0.924 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHh8 hidden=0urmHubfLFAxuJLpdSzygJ cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHgw hidden=0urmHubfLFAxuJLpdSzy3q cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHgw hidden=0urmHubfLFAxuJLpdSzy3m cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHgc hidden=0urmHubfLFAxuJLpdSzy3r cls=IfcBuildingElementProxy aabb=0.948 iou=0.933 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHgc hidden=0urmHubfLFAxuJLpdSzy3l cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHgI hidden=0urmHubfLFAxuJLpdSzyp7 cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHgI hidden=0urmHubfLFAxuJLpdSzyp4 cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHgU hidden=0urmHubfLFAxuJLpdSzyp8 cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHgU hidden=0urmHubfLFAxuJLpdSzyp3 cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHgA hidden=0urmHubfLFAxuJLpdSzyjt cls=IfcBuildingElementProxy aabb=0.948 iou=0.924 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHgA hidden=0urmHubfLFAxuJLpdSzyjq cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHfs hidden=0urmHubfLFAxuJLpdSzyju cls=IfcBuildingElementProxy aabb=0.948 iou=0.924 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHfs hidden=0urmHubfLFAxuJLpdSzyjp cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=3xWeL6BV120eaUX8v3LTgi hidden=3TD8aqOwT23guHzBVlc0aE cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=3xWeL6BV120eaUX8v3LTgi hidden=3TD8aqOwT23guHzBVlc0a3 cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=3xWeL6BV120eaUX8v3LTgW hidden=3TD8aqOwT23guHzBVlc0aF cls=IfcBuildingElementProxy aabb=0.949 iou=0.928 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=3xWeL6BV120eaUX8v3LTgW hidden=3TD8aqOwT23guHzBVlc0a2 cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2QRZsMKYn35ff5LwqHZ_P7 hidden=32tI3vE$5Ccw3Eq1dhd5F0 cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2QRZsMKYn35ff5LwqHZ_PJ hidden=32tI3vE$5Ccw3Eq1dhd5F3 cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2QRZsMKYn35ff5LwqHZ_PV hidden=1ZhQrtIKH66gmcZHCDj51b cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2QRZsMKYn35ff5LwqHZ_Oh hidden=1ZhQrtIKH66gmcZHCDj54b cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2QRZsMKYn35ff5LwqHZ_mZ hidden=3NU6_s5wv7vR6QgJerDJtm cls=IfcBuildingElementProxy aabb=0.949 iou=0.94 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2QRZsMKYn35ff5LwqHZ_ml hidden=3NU6_s5wv7vR6QgJerDJtn cls=IfcBuildingElementProxy aabb=0.949 iou=0.93 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2QRZsMKYn35ff5LwqHZ$8y hidden=3$cn1OhLPFl8lh_6mrsR4Q cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2QRZsMKYn35ff5LwqHZ$88 hidden=3$cn1OhLPFl8lh_6mrsR4P cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2QRZsMKYn35ff5LwqHZ$8K hidden=3$cn1OhLPFl8lh_6mrsR2K cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2QRZsMKYn35ff5LwqHZ$7W hidden=3$cn1OhLPFl8lh_6mrsR2I cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2QRZsMKYn35ff5LwqHZ$71 hidden=3$cn1OhLPFl8lh_6mrsR08 cls=IfcBuildingElementProxy aabb=0.949 iou=0.94 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2QRZsMKYn35ff5LwqHZ$7D hidden=3$cn1OhLPFl8lh_6mrsR0F cls=IfcBuildingElementProxy aabb=0.949 iou=0.93 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2QRZsMKYn35ff5LwqHZ$6g hidden=3$cn1OhLPFl8lh_6mrsRJj cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2QRZsMKYn35ff5LwqHZ$6s hidden=3$cn1OhLPFl8lh_6mrsRJi cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2QRZsMKYn35ff5LwqHZ$62 hidden=3$cn1OhLPFl8lh_6mrsRGV cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2QRZsMKYn35ff5LwqHZ$6E hidden=3$cn1OhLPFl8lh_6mrsRHb cls=IfcBuildingElementProxy aabb=0.957 iou=0.935 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2QRZsMKYn35ff5LwqHZ$5l hidden=3$cn1OhLPFl8lh_6mrsQkJ cls=IfcBuildingElementProxy aabb=0.949 iou=0.94 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2QRZsMKYn35ff5LwqHZ$5x hidden=3$cn1OhLPFl8lh_6mrsQkI cls=IfcBuildingElementProxy aabb=0.949 iou=0.93 verdict=different-discipline
+[9.21] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHkc hidden=2QRZsMKYn35ff5LwqHZ$6I cls=IfcColumn aabb=0.969 iou=0.965 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=2Vmr1Ti7jER94ybNBhQHkd hidden=2QRZsMKYn35ff5LwqHZ$6H cls=IfcColumn aabb=0.913 iou=0.853 verdict=different-shape
+[9.21] §DUP_SHELL_PAIR kept=0njLON_$D6q8x9IvknyDoC hidden=3hqHa0a0b6WBgffDCeRaxR cls=IfcLightFixture aabb=1 iou=1 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0njLON_$D6q8x9IvknyDrP hidden=3hqHa0a0b6WBgffDCeRaup cls=IfcLightFixture aabb=1 iou=1 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=37MOsH$A52oxhcGtngwFea hidden=37MOsH$A52oxhcGtngwFeb cls=IfcPipeSegment aabb=0.912 iou=0 verdict=different-shape
+[9.21] §DUP_SHELL_PAIR kept=37MOsH$A52oxhcGtngwFeb hidden=37MOsH$A52oxhcGtngwFec cls=IfcPipeSegment aabb=0.91 iou=0 verdict=different-shape
+[9.21] §DUP_SHELL_PAIR kept=0Da$jOx5510AJAhJy6emdN hidden=0Da$jOx5510AJAhJy6emdx cls=IfcPipeSegment aabb=0.902 iou=0 verdict=different-shape
+[9.21] §DUP_SHELL_PAIR kept=0a$jhRnR14j9WpIn2$SU0b hidden=0a$jhRnR14j9WpIn2$SU0B cls=IfcPipeSegment aabb=0.927 iou=0 verdict=different-shape
+[9.21] §DUP_SHELL_PAIR kept=0a$jhRnR14j9WpIn2$SU0B hidden=0a$jhRnR14j9WpIn2$SU7z cls=IfcPipeSegment aabb=0.926 iou=0 verdict=different-shape
+[9.21] §DUP_SHELL_PAIR kept=3hl9AQElP4Gw2ERsVoYvlc hidden=3hl9AQElP4Gw2ERsVoYvle cls=IfcPipeSegment aabb=0.925 iou=0 verdict=different-shape
+[9.21] §DUP_SHELL_PAIR kept=3hl9AQElP4Gw2ERsVoYvle hidden=3hl9AQElP4Gw2ERsVoYvlw cls=IfcPipeSegment aabb=0.924 iou=0 verdict=different-shape
+[9.21] §DUP_SHELL_PAIR kept=0pMtlmTKPArvWnv3JFYTiR hidden=0pMtlmTKPArvWnv3JFYTjf cls=IfcPipeSegment aabb=0.923 iou=0 verdict=different-shape
+[9.21] §DUP_SHELL_PAIR kept=0pMtlmTKPArvWnv3JFYTjf hidden=0pMtlmTKPArvWnv3JFYTjt cls=IfcPipeSegment aabb=0.923 iou=0 verdict=different-shape
+[9.21] §DUP_SHELL_PAIR kept=0pMtlmTKPArvWnv3JFYTFI hidden=0pMtlmTKPArvWnv3JFYT8W cls=IfcPipeSegment aabb=0.926 iou=0 verdict=different-shape
+[9.21] §DUP_SHELL_PAIR kept=0pMtlmTKPArvWnv3JFYT8W hidden=0pMtlmTKPArvWnv3JFYT8k cls=IfcPipeSegment aabb=0.927 iou=0 verdict=different-shape
+[9.21] §DUP_SHELL_PAIR kept=0A0sEZaejDSQvgEiweMk1V hidden=0A0sEZaejDSQvgEiweMk2j cls=IfcPipeSegment aabb=0.923 iou=0 verdict=different-shape
+[9.21] §DUP_SHELL_PAIR kept=0A0sEZaejDSQvgEiweMk2j hidden=0A0sEZaejDSQvgEiweMk2x cls=IfcPipeSegment aabb=0.923 iou=0 verdict=different-shape
+[9.21] §DUP_SHELL_PAIR kept=0A0sEZaejDSQvgEiweMk5E hidden=0A0sEZaejDSQvgEiweMk5S cls=IfcPipeSegment aabb=0.924 iou=0 verdict=different-shape
+[9.21] §DUP_SHELL_PAIR kept=0A0sEZaejDSQvgEiweMk5S hidden=0A0sEZaejDSQvgEiweMk6g cls=IfcPipeSegment aabb=0.925 iou=0 verdict=different-shape
+[9.21] §DUP_SHELL_PAIR kept=1B0LWEiJDAQe$VpDV5iPdu hidden=1B0LWEiJDAQe$VpDV5iPdA cls=IfcPipeSegment aabb=0.927 iou=0 verdict=different-shape
+[9.21] §DUP_SHELL_PAIR kept=1B0LWEiJDAQe$VpDV5iPdA hidden=1B0LWEiJDAQe$VpDV5iPdS cls=IfcPipeSegment aabb=0.926 iou=0 verdict=different-shape
+[9.21] §DUP_SHELL_PAIR kept=2$Krjd3sj9WRS_DZ6nEN0o hidden=2$Krjd3sj9WRS_DZ6nEN2I cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=2$Krjd3sj9WRS_DZ6nEN0O hidden=2$Krjd3sj9WRS_DZ6nEN2H cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=1GrbbGpRb4JBBhV$eTIMf2 hidden=1GrbbGpRb4JBBhV$eTIMf4 cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=1GrbbGpRb4JBBhV$eTIMf1 hidden=1GrbbGpRb4JBBhV$eTIMf5 cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0v9Vq2o7T6$OR8U9chQVib hidden=0v9Vq2o7T6$OR8U9chQVix cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0v9Vq2o7T6$OR8U9chQVia hidden=0v9Vq2o7T6$OR8U9chQViu cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0v9Vq2o7T6$OR8U9chQVfb hidden=0v9Vq2o7T6$OR8U9chQVfx cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0v9Vq2o7T6$OR8U9chQVfa hidden=0v9Vq2o7T6$OR8U9chQVfu cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0Goyr0Pan6wgTPUTJZT1SB hidden=0Goyr0Pan6wgTPUTJZT1SE cls=IfcBuildingElementProxy aabb=0.99 iou=0.985 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0Goyr0Pan6wgTPUTJZT1SA hidden=0Goyr0Pan6wgTPUTJZT1SF cls=IfcBuildingElementProxy aabb=0.99 iou=0.985 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0Goyr0Pan6wgTPUTJZT101 hidden=0Goyr0Pan6wgTPUTJZT104 cls=IfcBuildingElementProxy aabb=0.99 iou=0.985 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0Goyr0Pan6wgTPUTJZT100 hidden=0Goyr0Pan6wgTPUTJZT105 cls=IfcBuildingElementProxy aabb=0.99 iou=0.985 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3$cn1OhLPFl8lh_6mrsUBY hidden=3$cn1OhLPFl8lh_6mrsUBb cls=IfcBuildingElementProxy aabb=0.979 iou=0.975 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3$cn1OhLPFl8lh_6mrsUBX hidden=3$cn1OhLPFl8lh_6mrsUBc cls=IfcBuildingElementProxy aabb=0.979 iou=0.975 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3$cn1OhLPFl8lh_6mrsRUx hidden=3$cn1OhLPFl8lh_6mrsRUz cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3$cn1OhLPFl8lh_6mrsRUw hidden=3$cn1OhLPFl8lh_6mrsRU_ cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3$cn1OhLPFl8lh_6mrsRSg hidden=3$cn1OhLPFl8lh_6mrsRSj cls=IfcBuildingElementProxy aabb=0.99 iou=0.985 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3$cn1OhLPFl8lh_6mrsRSf hidden=3$cn1OhLPFl8lh_6mrsRSk cls=IfcBuildingElementProxy aabb=0.99 iou=0.985 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3$cn1OhLPFl8lh_6mrsRQa hidden=3$cn1OhLPFl8lh_6mrsRPV cls=IfcBuildingElementProxy aabb=0.99 iou=0.985 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3$cn1OhLPFl8lh_6mrsRPR hidden=3$cn1OhLPFl8lh_6mrsRPO cls=IfcBuildingElementProxy aabb=0.99 iou=0.985 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3$cn1OhLPFl8lh_6mrsRNK hidden=3$cn1OhLPFl8lh_6mrsRNF cls=IfcBuildingElementProxy aabb=0.979 iou=0.975 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3$cn1OhLPFl8lh_6mrsRNB hidden=3$cn1OhLPFl8lh_6mrsRN8 cls=IfcBuildingElementProxy aabb=0.979 iou=0.975 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3$cn1OhLPFl8lh_6mrsQiE hidden=3$cn1OhLPFl8lh_6mrsQi0 cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3$cn1OhLPFl8lh_6mrsQiD hidden=3$cn1OhLPFl8lh_6mrsQi1 cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3$cn1OhLPFl8lh_6mrsQgz hidden=3$cn1OhLPFl8lh_6mrsQgm cls=IfcBuildingElementProxy aabb=0.99 iou=0.985 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3$cn1OhLPFl8lh_6mrsQgy hidden=3$cn1OhLPFl8lh_6mrsQgn cls=IfcBuildingElementProxy aabb=0.99 iou=0.985 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3$cn1OhLPFl8lh_6mrsQel hidden=3$cn1OhLPFl8lh_6mrsQeY cls=IfcBuildingElementProxy aabb=0.99 iou=0.985 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3$cn1OhLPFl8lh_6mrsQek hidden=3$cn1OhLPFl8lh_6mrsQeZ cls=IfcBuildingElementProxy aabb=0.99 iou=0.985 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3$cn1OhLPFl8lh_6mrsQbV hidden=3$cn1OhLPFl8lh_6mrsQbI cls=IfcBuildingElementProxy aabb=0.979 iou=0.975 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3$cn1OhLPFl8lh_6mrsQbU hidden=3$cn1OhLPFl8lh_6mrsQbJ cls=IfcBuildingElementProxy aabb=0.979 iou=0.975 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3TD8aqOwT23guHzBVlc0hj hidden=3TD8aqOwT23guHzBVlc0hW cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3TD8aqOwT23guHzBVlc0hi hidden=3TD8aqOwT23guHzBVlc0hX cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3TD8aqOwT23guHzBVlc0eK hidden=3TD8aqOwT23guHzBVlc0dl cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3TD8aqOwT23guHzBVlc0dh hidden=3TD8aqOwT23guHzBVlc0de cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3TD8aqOwT23guHzBVlc0aF hidden=3TD8aqOwT23guHzBVlc0a2 cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3TD8aqOwT23guHzBVlc0aE hidden=3TD8aqOwT23guHzBVlc0a3 cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3TD8aqOwT23guHzBVlc0Ww hidden=3TD8aqOwT23guHzBVlc0Wz cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=3TD8aqOwT23guHzBVlc0Wv hidden=3TD8aqOwT23guHzBVlc0W_ cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=1r3eaUcnHD_xE4J0UdzwcG hidden=1r3eaUcnHD_xE4J0UdzwcL cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=1r3eaUcnHD_xE4J0UdzwcH hidden=1r3eaUcnHD_xE4J0UdzwcK cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=1eaUlej4T1$wQeQ2Hd_aB_ hidden=1eaUlej4T1$wQeQ2Hd_aBn cls=IfcBuildingElementProxy aabb=0.991 iou=0.986 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=1eaUlej4T1$wQeQ2Hd_aBz hidden=1eaUlej4T1$wQeQ2Hd_aBo cls=IfcBuildingElementProxy aabb=0.991 iou=0.986 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=1eaUlej4T1$wQeQ2Hd_a7a hidden=1eaUlej4T1$wQeQ2Hd_a7$ cls=IfcBuildingElementProxy aabb=0.991 iou=0.986 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=1eaUlej4T1$wQeQ2Hd_a7x hidden=1eaUlej4T1$wQeQ2Hd_a7u cls=IfcBuildingElementProxy aabb=0.991 iou=0.986 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=1eaUlej4T1$wQeQ2Hd_a3V hidden=1eaUlej4T1$wQeQ2Hd_a3I cls=IfcBuildingElementProxy aabb=0.991 iou=0.986 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=1eaUlej4T1$wQeQ2Hd_a3U hidden=1eaUlej4T1$wQeQ2Hd_a3J cls=IfcBuildingElementProxy aabb=0.991 iou=0.986 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyUX hidden=0urmHubfLFAxuJLpdSzyVR cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyUW hidden=0urmHubfLFAxuJLpdSzyVS cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyPT hidden=0urmHubfLFAxuJLpdSzyPN cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyPS hidden=0urmHubfLFAxuJLpdSzyPO cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyR1 hidden=0urmHubfLFAxuJLpdSzyRx cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyR0 hidden=0urmHubfLFAxuJLpdSzyRy cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyLm hidden=0urmHubfLFAxuJLpdSzyLh cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyLl hidden=0urmHubfLFAxuJLpdSzyLi cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyNY hidden=0urmHubfLFAxuJLpdSzyGT cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyNX hidden=0urmHubfLFAxuJLpdSzyGU cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyII hidden=0urmHubfLFAxuJLpdSzyID cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyIH hidden=0urmHubfLFAxuJLpdSzyIE cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyC4 hidden=0urmHubfLFAxuJLpdSzyC$ cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyC3 hidden=0urmHubfLFAxuJLpdSzyC0 cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyEq hidden=0urmHubfLFAxuJLpdSzyEl cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyEp hidden=0urmHubfLFAxuJLpdSzyEm cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzy8a hidden=0urmHubfLFAxuJLpdSzy9V cls=IfcBuildingElementProxy aabb=0.991 iou=0.986 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzy8Z hidden=0urmHubfLFAxuJLpdSzy8W cls=IfcBuildingElementProxy aabb=0.991 iou=0.986 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyBK hidden=0urmHubfLFAxuJLpdSzyBF cls=IfcBuildingElementProxy aabb=0.991 iou=0.986 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyBJ hidden=0urmHubfLFAxuJLpdSzyBG cls=IfcBuildingElementProxy aabb=0.991 iou=0.986 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzy54 hidden=0urmHubfLFAxuJLpdSzy5$ cls=IfcBuildingElementProxy aabb=0.991 iou=0.986 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzy53 hidden=0urmHubfLFAxuJLpdSzy50 cls=IfcBuildingElementProxy aabb=0.991 iou=0.986 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzy3r hidden=0urmHubfLFAxuJLpdSzy3l cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzy3q hidden=0urmHubfLFAxuJLpdSzy3m cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyzn hidden=0urmHubfLFAxuJLpdSzyzh cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyzm hidden=0urmHubfLFAxuJLpdSzyzi cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyuL hidden=0urmHubfLFAxuJLpdSzyuF cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyuK hidden=0urmHubfLFAxuJLpdSzyuG cls=IfcBuildingElementProxy aabb=0.991 iou=0.988 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyw4 hidden=0urmHubfLFAxuJLpdSzyw$ cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyw3 hidden=0urmHubfLFAxuJLpdSzyw0 cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyqs hidden=0urmHubfLFAxuJLpdSzyqn cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyqr hidden=0urmHubfLFAxuJLpdSzyqo cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzysc hidden=0urmHubfLFAxuJLpdSzysX cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzysb hidden=0urmHubfLFAxuJLpdSzysY cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzynO hidden=0urmHubfLFAxuJLpdSzynJ cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzynN hidden=0urmHubfLFAxuJLpdSzynK cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyp8 hidden=0urmHubfLFAxuJLpdSzyp3 cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyp7 hidden=0urmHubfLFAxuJLpdSzyp4 cls=IfcBuildingElementProxy aabb=0.991 iou=0.989 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyju hidden=0urmHubfLFAxuJLpdSzyjp cls=IfcBuildingElementProxy aabb=0.991 iou=0.986 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyjt hidden=0urmHubfLFAxuJLpdSzyjq cls=IfcBuildingElementProxy aabb=0.991 iou=0.986 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyle hidden=0urmHubfLFAxuJLpdSzylZ cls=IfcBuildingElementProxy aabb=0.991 iou=0.986 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzyld hidden=0urmHubfLFAxuJLpdSzyla cls=IfcBuildingElementProxy aabb=0.991 iou=0.986 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzygO hidden=0urmHubfLFAxuJLpdSzygJ cls=IfcBuildingElementProxy aabb=0.991 iou=0.986 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0urmHubfLFAxuJLpdSzygN hidden=0urmHubfLFAxuJLpdSzygK cls=IfcBuildingElementProxy aabb=0.991 iou=0.986 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0HuLVU0hf5gxwY8y9yDuSf hidden=0HuLVU0hf5gxwY8y9yDuSe cls=IfcPipeFitting aabb=1 iou=1 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0HuLVU0hf5gxwY8y9yD_PR hidden=09olGcyGPEdAP4dcx78vM3 cls=IfcPipeFitting aabb=0.997 iou=0.998 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=0HuLVU0hf5gxwY8y9yD_PQ hidden=09olGcyGPEdAP4dcx78vM0 cls=IfcPipeFitting aabb=0.997 iou=0.997 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=2hI2x6REX3J8XpEoqQfBY3 hidden=2$_BGh6Zr8J9t6WBfF70f2 cls=IfcColumn aabb=0.971 iou=0.97 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=2hI2x6REX3J8XpEoqQfBWu hidden=2$_BGh6Zr8J9t6WBfF70fC cls=IfcColumn aabb=0.971 iou=0.97 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=1SF7KmDOX7zxh0mvdcI7ZU hidden=1SF7KmDOX7zxh0mvdcI7Zt cls=IfcColumn aabb=0.971 iou=0.97 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=1SF7KmDOX7zxh0mvdcI7ZO hidden=1SF7KmDOX7zxh0mvdcI7Zn cls=IfcColumn aabb=0.971 iou=0.97 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=1SF7KmDOX7zxh0mvdcI6S8 hidden=1SF7KmDOX7zxh0mvdcI6SW cls=IfcColumn aabb=0.971 iou=0.97 verdict=hidden
+[9.21] §DUP_SHELL_PAIR kept=1SF7KmDOX7zxh0mvdcI6SA hidden=1SF7KmDOX7zxh0mvdcI6SY cls=IfcColumn aabb=0.971 iou=0.97 verdict=hidden
+[9.28] [BBOX] §BBOX_PLACEHOLDERS total=63065 shown=63065 step=1 discs=6 mobile=false short_rows=0
+[9.28] [S192] §DS_QUEUED bld=Hospital elements=63065 dlod=false (sorted by camera distance)
+[9.28] [S241] §BBOX_EARLY placeholders drawn before library fetch
+[9.28] [S223] §DIFF_PARAM diffdb=none db_ready=true computeDiff=function
+[9.28] §HASH_PARSE keys= clash=none db=true
+[9.28] §SCENE_STATE_RESTORE none (no scene_state table)
+[9.28] §FPS_MODE mean=8542.9 max=8542.9 n=1 dlod=off disp=solid fly=0 orbit=0
+[9.29] [S231] §NORMALS_PROBE libHasNormals=false
+[9.29] §WIND_FLIP table used rows=127
+[9.38] [S231] §BLOB_FETCH new=250 total_cached=250 normals_pre=0 normals_cpu=250 bvh=0
+[9.38] [S231] §INSTANCED_STREAM batch=500 pending_hashes=250
+[9.38] §INST_RGBA_SPLIT this flush hashes=3 extraGroups=3 elements=20 (building total {"hashes":3,"extraGroups":3,"elements":20})
+[9.63] §SURFACE_ROOF_LAYER bld=Hospital flat=26558 roofLayer=488 ms=243 path=grid cells=363099
+[9.63] §METAL_PBR on (pipes/ducts/steel metal 0 unless bare-metal named -> 1; pipe/duct envInt 0.05 dropped; specific-trade discipline before the name hint)
+[9.63] §BEAM_UNDER_SLAB polygonOffset(1,4) on IfcBeam materials (coplanar slab tops win the depth test)
+[9.64] §TRIPLANAR_INIT class=IfcColumn tex=textures/materials/concrete_color_1k.jpg src=surf:R3 name=
+[9.64] §TRIPLANAR_INIT class=IfcWallStandardCase tex=textures/materials/plaster_color_1k.jpg src=surf:R5 name=Plasterboard | Metal - Stud Layer | Plasterboard
+[9.64] [S260] §BATCHED_FLUSH instanced=212 batched=288 drawCalls=60 (was 500) mobile=false
+[9.64] §MEP_DISC_COVERAGE instancedMeshes uniformDisc=25 mixedDisc=0 (100% now keyed; these were ALL 'Unknown' before §MEP_DISC_PALETTE)
+[9.64] §BATCHED_DETAIL buckets=35 elements=288 saved=253 drawCalls
+[9.65] §BILLBOARD_NAME no BIM_OOTB_NamePlate element in this db — apply migration/billboards/terminal_billboard_nameplate.sql
+[9.65] [S260] §PROGRESSIVE_FLUSH at=500/63065 drawCalls=74
+[9.85] §IDLE_GATE wake parks=1 (1-in-25 sample)
+[9.85] §SHORTCUT_AUDIT MISS action=help key=F1 — no scene.js shortcut
+[9.86] §SHORTCUT_AUDIT MISS action=xray key=Alt+Z — no scene.js shortcut
+[9.86] §SHORTCUT_AUDIT MISS action=gi-preview key=Alt+G — no scene.js shortcut
+[9.86] §SHORTCUT_AUDIT MISS action=fullscreen key=F11 — no scene.js shortcut
+[9.86] §SHORTCUT_AUDIT MISS action=precision key=Caps Lock — no scene.js shortcut
+[9.86] §SHORTCUT_AUDIT matched=29 missing=5
+[9.86] §PREBAKE sidecar none Hospital_extracted.db (404)
+[9.86] §LIGHT_FIELD_BY_BUILDING none bld=Hospital opened=Hospital_extracted.db tried=Hospital_meta.db ms=572
+[9.86] §LIGHT_FIELD_DB skip reason=no-table bld=Hospital
+[10.93] §TRIPLANAR_TEX_READY path=textures/materials/plaster_rough_1k.jpg
+[10.93] §TRIPLANAR_TEX_READY path=textures/materials/concrete_rough_1k.jpg
+[10.93] §TRIPLANAR_TEX_READY path=textures/materials/concrete_color_1k.jpg
+[10.93] §TRIPLANAR_TEX_READY path=textures/materials/plaster_color_1k.jpg
+[10.93] §TRIPLANAR_TEX_READY path=textures/materials/concrete_normal_1k.jpg
+[10.93] §TRIPLANAR_TEX_READY path=textures/materials/plaster_normal_1k.jpg
+[11.25] §INST_RGBA_SPLIT this flush hashes=7 extraGroups=7 elements=39 (building total {"hashes":10,"extraGroups":10,"elements":59})
+[11.27] §TRIPLANAR_INIT class=IfcCovering tex=textures/materials/plaster_color_1k.jpg src=surf:R5 name=Metal - Stud Layer | Plasterboard w/ surface pattern
+[11.30] §TRIPLANAR_INIT class=IfcColumn tex=textures/materials/plaster_color_1k.jpg src=surf:R5 name=
+[11.37] §TRIPLANAR_INIT class=IfcColumn tex=textures/materials/plaster_color_1k.jpg src=surf:R5 name=Plasterboard
+[11.38] §TRIPLANAR_INIT class=IfcWallStandardCase tex=textures/materials/plaster_color_1k.jpg src=surf:R5 name=Masonry - Brick | Misc. Air Layers - Air Space | Air Barrier - Air Infiltration Barrier | Wood - Sheathing - plywood | Metal - Stud Layer | Vapour / Moisture Barriers - Vapour Retarder | Plasterboard
+[11.40] §BILLBOARD_NAME no BIM_OOTB_NamePlate element in this db — apply migration/billboards/terminal_billboard_nameplate.sql
+[11.57] §FPS_MODE mean=572.9 max=642.7 n=4 dlod=off disp=solid fly=0 orbit=0
+[12.56] §INST_RGBA_SPLIT this flush hashes=4 extraGroups=4 elements=35 (building total {"hashes":14,"extraGroups":14,"elements":94})
+[12.61] §ENTOURAGE_INIT variant=tree class=IfcBuildingElementProxy
+[12.64] §TRIPLANAR_INIT class=IfcColumn tex=textures/materials/concrete_color_1k.jpg src=surf:R3 name=Concrete - Cast-in-Place Concrete
+[12.65] §TRIPLANAR_INIT class=IfcFooting tex=textures/materials/concrete_color_1k.jpg src=surf:R3 name=Concrete - Cast-in-Place Concrete
+[12.65] §TRIPLANAR_INIT class=IfcWall tex=textures/materials/plaster_color_1k.jpg src=surf:R5 name=Plasterboard
+[12.66] §BILLBOARD_NAME no BIM_OOTB_NamePlate element in this db — apply migration/billboards/terminal_billboard_nameplate.sql
+[13.53] §INST_RGBA_SPLIT this flush hashes=1 extraGroups=1 elements=7 (building total {"hashes":15,"extraGroups":15,"elements":101})
+[13.56] §TRIPLANAR_INIT class=IfcWallStandardCase tex=textures/materials/concrete_color_1k.jpg src=surf:R3 name=Concrete - Cast-in-Place Concrete
+[13.64] §BILLBOARD_NAME no BIM_OOTB_NamePlate element in this db — apply migration/billboards/terminal_billboard_nameplate.sql
+[13.72] §FPS_MODE mean=357.7 max=411.5 n=6 dlod=off disp=solid fly=0 orbit=0
+[14.47] §INST_RGBA_SPLIT this flush hashes=3 extraGroups=3 elements=39 (building total {"hashes":18,"extraGroups":18,"elements":140})
+[14.54] §TRIPLANAR_INIT class=IfcColumn tex=textures/materials/plaster_color_1k.jpg src=surf:R5 name=Plasterboard
+[14.56] §TRIPLANAR_INIT class=IfcWallStandardCase tex=textures/materials/plaster_color_1k.jpg src=surf:R5 name=Site - Water
+[14.57] §BILLBOARD_NAME no BIM_OOTB_NamePlate element in this db — apply migration/billboards/terminal_billboard_nameplate.sql
+[15.55] §INST_RGBA_SPLIT this flush hashes=3 extraGroups=3 elements=20 (building total {"hashes":21,"extraGroups":21,"elements":160})
+[15.63] §TRIPLANAR_INIT class=IfcSlab tex=textures/materials/concrete_color_1k.jpg src=surf:R2c name=Concrete - Cast-in-Place Concrete - 35 MPa | Metal - Decking
+[15.63] §TRIPLANAR_INIT class=IfcCovering tex=textures/materials/plaster_color_1k.jpg src=surf:R5 name= <Unnamed>
+[15.64] §TRIPLANAR_INIT class=IfcSlab tex=textures/materials/concrete_color_1k.jpg src=surf:R2c name=Concrete - Cast-in-Place Concrete - 35 MPa | Metal - Decking
+[15.66] §BILLBOARD_NAME no BIM_OOTB_NamePlate element in this db — apply migration/billboards/terminal_billboard_nameplate.sql
+[15.75] §FPS_MODE mean=338.1 max=409.7 n=6 dlod=off disp=solid fly=0 orbit=0
+[16.87] §TRIPLANAR_INIT class=IfcColumn tex=textures/materials/concrete_color_1k.jpg src=surf:R3 name=Plasterboard
+[16.88] §TRIPLANAR_INIT class=IfcWallStandardCase tex=textures/materials/concrete_color_1k.jpg src=surf:R3 name=Masonry - Concrete Block
+[16.88] §TRIPLANAR_INIT class=IfcSlab tex=textures/materials/concrete_color_1k.jpg src=surf:R2c name=Roofing - Asphalt | Roofing - Felt | Insulation / Thermal Barriers - Rigid insulation | Vapour / Moisture Barriers - Vapour Retarder | Concrete - Sand/Cement Screed | Concrete - Cast In Situ
+[16.89] §BILLBOARD_NAME no BIM_OOTB_NamePlate element in this db — apply migration/billboards/terminal_billboard_nameplate.sql
+[17.90] §TRIPLANAR_INIT class=IfcWallStandardCase tex=textures/materials/plaster_color_1k.jpg src=surf:R5 name=Plasterboard | Masonry - Concrete Block | Plasterboard
+[17.91] §BILLBOARD_NAME no BIM_OOTB_NamePlate element in this db — apply migration/billboards/terminal_billboard_nameplate.sql
+[18.01] §FPS_MODE mean=376.4 max=538.7 n=6 dlod=off disp=solid fly=0 orbit=0
+[21.93] §MEP_SMOOTH_NORMALS geoms=1380 ranges=9870 vertsSmoothed=16357042 vertsKeptHard=5972529 creaseDeg=55 minDistinctN=16 ms=3605.2
+[21.93] §DUCT_SILHOUETTE considered=14604 measured=10783 refined=902 skippedTooSmall=9881 skippedNotCurved=3821 addedVerts=1131858 addedTris=377286 smoothMid=35759 hardMid=151443 gateM=5 alpha=0.5 kPxPerRad=935.3 meanSagittaMm=20.481->5.081 (4.03x)
+[21.93] §IDX16 geoms=0 saved=0.0MB (merged path unused on this building — the per-element site in scene.js carries it)
+[21.93] §PHOTO_PREWARM ms=3607 did=[mepSmooth,hdri,groundTex] — this work is now OFF the first Alt+S press (measured 8,923.6 ms of it on Hospital)
+[21.93] §FPS_MODE mean=3925.7 max=3925.7 n=1 dlod=off disp=solid fly=0 orbit=0
+[22.80] §BILLBOARD_NAME no BIM_OOTB_NamePlate element in this db — apply migration/billboards/terminal_billboard_nameplate.sql
+[23.73] §TRIPLANAR_INIT class=IfcFooting tex=textures/materials/concrete_color_1k.jpg src=surf:R3 name=Concrete - Cast-in-Place Concrete - 35 MPa
+[23.80] §BILLBOARD_NAME no BIM_OOTB_NamePlate element in this db — apply migration/billboards/terminal_billboard_nameplate.sql
+[23.80] [S260] §PROGRESSIVE_FLUSH at=54500/63065 drawCalls=4272
+[24.26] §FPS_MODE mean=388.4 max=555.1 n=6 dlod=off disp=solid fly=0 orbit=0
+[24.65] §INST_RGBA_SPLIT this flush hashes=4 extraGroups=4 elements=58 (building total {"hashes":25,"extraGroups":25,"elements":218})
+[24.77] §BILLBOARD_NAME no BIM_OOTB_NamePlate element in this db — apply migration/billboards/terminal_billboard_nameplate.sql
+[25.18] §INST_RGBA_SPLIT this flush hashes=1 extraGroups=1 elements=3 (building total {"hashes":26,"extraGroups":26,"elements":221})
+[25.20] [S260] §BATCHED_FLUSH instanced=1171 batched=1394 drawCalls=232 (was 2565) mobile=false
+[25.20] §MEP_DISC_COVERAGE instancedMeshes uniformDisc=2856 mixedDisc=7 (100% now keyed; these were ALL 'Unknown' before §MEP_DISC_PALETTE)
+[25.20] §BATCHED_DETAIL buckets=114 elements=1394 saved=1280 drawCalls
+[25.21] §CONTRACT_CHECK batch=38006 instanced=25011 merged=0 mergedIndex=0 guidMap=63065 streamed=63065 orphans=0
+§C45_LOADED t=25.21
+[25.22] §BILLBOARD_NAME no BIM_OOTB_NamePlate element in this db — apply migration/billboards/terminal_billboard_nameplate.sql
+[25.23] [BBOX] §BBOX_CLEARED
+[25.26] §TRI_SRC_TALLY bld=Hospital rows=63065 palette_tick=0 palette_recoloured=0 named=18725 approx_named=0 by_name=0 by_class=51495 alpha_none=1442 none=10128 textured=51495 distinct_names_resolved=0 NO-OP — no element resolved by material_name on this building
+[25.29] §TRI_BIG_ONLY_TALLY bld=Hospital switch=off texturedNow=51495 texturedUnderSwitch=3285 perClass(now/switch)=IfcPipeSegment:14452/0 IfcPipeFitting:13618/0 IfcMember:6635/0 IfcDuctSegment:4816/0 IfcDuctFitting:4740/0 IfcBeam:1970/0 IfcWallStandardCase:1309/1309 IfcPlate:1276/0 IfcCovering:602/602 IfcColumn:597/597 IfcFooting:553/553 IfcValve:470/0 IfcWall:158/158 IfcCableCarrierSegment:84/0 IfcRaili
+[25.29] §SURFACE_RULES_TALLY bld=Hospital R2c=5(againstOwnRow=0) R3=195(againstOwnRow=6) R4=61(againstOwnRow=0) R5=1663(againstOwnRow=39) R6=10923(againstOwnRow=27) R7=6794(againstOwnRow=58) R8=41982(againstOwnRow=0) R9=1442(againstOwnRow=0) textured=R1+R2+R3=200
+[25.29] §SURFACE_RULES_COLOUR bld=Hospital authored=63065 classDefault=0 (colours unchanged by the rules)
+[25.29] §SURFACE_RULES_CLASS bld=Hospital IfcPipeSegment:R8=14452 IfcPipeFitting:R8=13618 IfcMember:R6=6635,R9=492 IfcBuildingElementProxy:R6=1360,R7=4279 IfcDuctSegment:R8=4816 IfcDuctFitting:R8=4740 IfcPlate:R7=1276,R9=935 IfcBeam:R6=1970 IfcFireSuppressionTerminal:R8=1354 IfcWallStandardCase:R5=1236,R6=33,R3=36,R7=4 IfcLightFixture:R8=1270 IfcDistributionControlElement:R8=861 IfcCovering:R7=430,R5=152,
+[25.30] §SURFACE_OPENING_SINGLE_STYLE bld=Hospital class=IfcWindow n=118
+[25.30] §SURFACE_OPENING_SINGLE_STYLE bld=Hospital class=IfcDoor n=434
+[25.30] §SURFACE_R10_SPLIT bld=Hospital windows clean=118 fallback=0 (none) doors hardware=5 leafOnly=414 (untouched: NO_LEAF:15) paneAlpha=0.300 paneAlphaSrc=authored IfcWindow glazing
+[25.30] §SURFACE_R10_PATHS bld=Hospital instanced=75 merged=0 batchedMoved=77 single=48 (moved out of a batch/merge -> instanced 29, -> single 48)
+[25.30] §SURFACE_R10_SHADOW bld=Hospital paneCasters=0 frameCasters=118 (split window meshes=60, pane triangles drawn=2976, all discarded in the depth pass by aPane)
+[25.39] §MEP_HUE_TALLY bld=Hospital rows=63065 mep_elements=45378 tinted=32323 tier1_authored_name=1420 tier1_own_hue=0 no_trade_hue=11635 distinct_hues=8 trade_codes=8 legend_ceiling=12 T=0.344 inst_mep_uniform=2863 inst_mep_mixed=0 consulted_T=43958 min_dist_to_T=0.2679 hue_off=0
+[25.39] §MEP_HUE_CODE bld=Hospital code=DUCT n=9558
+[25.39] §MEP_HUE_CODE bld=Hospital code=FP n=7111
+[25.39] §MEP_HUE_CODE bld=Hospital code=FP_FIT n=4601
+[25.39] §MEP_HUE_CODE bld=Hospital code=WATER n=4308
+[25.39] §MEP_HUE_CODE bld=Hospital code=WATER_FIT n=2644
+[25.39] §MEP_HUE_CODE bld=Hospital code=DRAIN n=1587
+[25.39] §MEP_HUE_CODE bld=Hospital code=SPRINKLER n=1354
+[25.39] §MEP_HUE_CODE bld=Hospital code=LUMINAIRE n=1160
+[25.46] §PROXY_SUBSTANCE bld=Hospital rows=0 routed=0 byKey={} flagLeft=0 left=[] VACUOUS — no colourless proxy on this building
+[25.46] §PLACEHOLDER_COLOUR bld=Hospital rows=63065 placeholder=44340 replaced=8044 mepTier2=32323 proxyKept=3678 noStdMat=263 porcelain=32 off=0
+[25.46] §PLACEHOLDER_CLASS bld=Hospital cls=IfcPipeSegment n=3916
+[25.46] §PLACEHOLDER_CLASS bld=Hospital cls=IfcPipeFitting n=3490
+[25.46] §PLACEHOLDER_CLASS bld=Hospital cls=IfcValve n=449
+[25.46] §PLACEHOLDER_CLASS bld=Hospital cls=IfcElectricAppliance n=138
+[25.46] §PLACEHOLDER_CLASS bld=Hospital cls=IfcColumn n=47
+[25.46] §PLACEHOLDER_CLASS bld=Hospital cls=IfcRailing n=4
+[25.46] §PORCELAIN bld=Hospital matched=541 byClass={"IfcBuildingElementProxy":541} byKey={"authored":509,"name":32} ownColour=509 classDefault=32 roughness=0.08 (cited 0, https://api.physicallybased.info/materials#Porcelain)
+[25.46] [DLOD] §DLOD_ENABLE count=63065 mode=per_slot_frustum
+[25.47] [DLOD] §DLOD_REFS built instanced=2880 imInstances=25011 (BM handled by r184 perObjectFrustumCulled)
+[25.47] §DLOD_TICK n=1 ms_mean=1.90 ms_max=1.90 flips_mean=0.0 fly=0 vfCamActive=0 imHid=0 imVis=25011
+[25.55] §KERNEL_OP committed id=1 uuid=a1ddb424 type=BUILDING_OPEN params={"name":"Hospital","count":63065}
+[25.55] §KRN_PERSIST_DEFER type=BUILDING_OPEN (observational — rides the next mutating persist)
+[25.55] §WHOLE-DEDUP doc=viewer|Opened Hospital day=2026-12-10 action=append count=1
+[25.55] §WHOLE-REC page=viewer kind=op ts=1796903098842 label="Opened Hospital"
+[25.55] §HIST_PUSH n=1 idx=0 kind=op label="Opened Hospital" opType=BUILDING_OPEN opId=1
+[25.68] §HBA_LAZY armed — no seed, no pill promotion until the Human-Asset pill is used (guidMap=63065, deep_link=no)
+[25.68] §IDLE_GATE park — rAF chain stopped (self-parking, 0 frames) parks=2
+[25.85] §LAYER2_HDRI_READY belfast_sunset_puresky_1k — real photographed envMap ready
+[26.83] §CIVIL_MODEL civilRows=0 → false
+[27.58] §RENDER_LOOP start total=3
+[27.58] §FPS_MODE mean=663.8 max=2402.6 n=5 dlod=off disp=solid fly=0 orbit=0
+[27.66] §IDLE_GATE wake parks=2 (1-in-25 sample)
+[27.70] §IDLE_GATE park — rAF chain stopped (self-parking, 0 frames) parks=3
+[27.82] §IDLE_GATE wake parks=3 (1-in-25 sample)
+[28.04] [S258] §BVH_DEFERRED built=20575 ms=2566 (incremental)
+[28.28] §DLOD_TICK n=1 ms_mean=4.50 ms_max=4.50 flips_mean=0.0 fly=0 vfCamActive=0 imHid=0 imVis=25011
+§C45_ZOOM notches=5 canvas=true
+§C45_MARK C4_start t=29.93s
+[29.93] §WING2D_OFFER ok=true storeys=63 (rule: more than 2 storeys, or more than one block)
+[29.93] [S205] §SECTION ON axis=Y range=[-45.3, 90.5]
+[29.93] §HIST_PUSH n=2 idx=1 kind=event label="Section Y"
+§C4_OPEN on=true panel=block
+[29.94] §FPS_MODE mean=470.5 max=1664.3 n=5 dlod=off disp=solid fly=0 orbit=0
+[30.32] §PANEL_FOCUS id=section prev=none hasNav=true hasClose=true expanded=false stack=[]
+[30.32] [S205] §SECTION ON axis=Y range=[-45.3, 90.5]
+[30.32] §HIST_DROP source=event type=SECTION_CUT reason=coalesced label="Section Y"
+§C45_MARK C4_axisY t=30.39s
+§C4_SWEEP range=[-45.3, 90.5] m from=90.5 to=11.7
+[30.39] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[30.48] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[30.56] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[30.65] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[30.73] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[30.82] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[30.90] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[30.99] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[31.08] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[31.16] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[31.25] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[31.34] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[31.42] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[31.51] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[31.59] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[31.68] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[31.68] §RENDER_LOOP start total=25 (throttled: every 25th)
+[31.74] §IDLE_GATE park — rAF chain stopped (self-parking, 0 frames) parks=25 (1-in-25 sample; every park is counted in parks=, only the line is sampled)
+[31.77] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[31.82] §IDLE_GATE wake parks=25 (1-in-25 sample)
+[31.85] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[31.94] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[31.95] §FPS_MODE mean=100.9 max=385.8 n=20 dlod=off disp=solid fly=0 orbit=0
+[32.03] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[32.11] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[32.20] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[32.28] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[32.37] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[32.46] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[32.55] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[32.63] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[32.72] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[32.81] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[32.90] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[32.98] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[33.07] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[33.16] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[33.24] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[33.33] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[33.41] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[33.50] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[33.59] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[33.67] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[33.76] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[33.85] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[33.85] §RENDER_LOOP start total=50 (throttled: every 25th)
+[33.91] §IDLE_GATE park — rAF chain stopped (self-parking, 0 frames) parks=50 (1-in-25 sample; every park is counted in parks=, only the line is sampled)
+[33.93] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[33.99] §IDLE_GATE wake parks=50 (1-in-25 sample)
+[34.02] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[34.02] §FPS_MODE mean=86 max=103.1 n=24 dlod=off disp=solid fly=0 orbit=0
+[34.11] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[34.19] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[34.28] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[34.37] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[34.45] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[34.54] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[34.63] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[34.72] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[34.80] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[34.89] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[34.98] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[35.07] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[35.15] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[35.24] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[35.33] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[35.41] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[35.50] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[35.59] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[35.67] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[35.76] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[35.85] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[35.94] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[36.02] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[36.02] §RENDER_LOOP start total=75 (throttled: every 25th)
+[36.04] §FPS_MODE mean=87.8 max=102.8 n=23 dlod=off disp=solid fly=0 orbit=0
+[36.10] §IDLE_GATE park — rAF chain stopped (self-parking, 0 frames) parks=75 (1-in-25 sample; every park is counted in parks=, only the line is sampled)
+[36.11] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[36.16] §IDLE_GATE wake parks=75 (1-in-25 sample)
+[36.20] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[36.28] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[36.37] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[36.46] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[36.54] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[36.63] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[38.25] §PANEL_FOCUS id=section prev=section hasNav=true hasClose=true expanded=false stack=[section]
+[38.25] [S205] §SECTION ON axis=X range=[-150.9, 150.9]
+[38.25] §HIST_PUSH n=3 idx=2 kind=event label="Section X"
+§C45_MARK C4_axisX t=38.25s
+[38.26] §FPS_MODE mean=277.1 max=1616.5 n=8 dlod=off disp=solid fly=0 orbit=0
+§C4_SWEEP range=[-150.9, 150.9] m from=150.9 to=0.0
+[38.32] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[38.41] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[38.49] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[38.58] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[38.67] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[38.75] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[38.84] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[38.93] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[39.01] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[39.10] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[39.19] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[39.28] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[39.37] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[39.45] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[39.54] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[39.63] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[39.72] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[39.72] §RENDER_LOOP start total=100 (throttled: every 25th)
+[39.78] §IDLE_GATE park — rAF chain stopped (self-parking, 0 frames) parks=100 (1-in-25 sample; every park is counted in parks=, only the line is sampled)
+[39.80] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[39.86] §IDLE_GATE wake parks=100 (1-in-25 sample)
+[39.89] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[39.98] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[40.06] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[40.15] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[40.24] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[40.32] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[40.34] §FPS_MODE mean=86.8 max=103.5 n=24 dlod=off disp=solid fly=0 orbit=0
+[40.41] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[40.50] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[40.59] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[40.67] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[40.76] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[40.85] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[40.94] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[41.02] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[41.11] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[41.20] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[41.29] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[41.37] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[41.46] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[41.55] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[41.63] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[41.72] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[41.81] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[41.90] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[41.90] §RENDER_LOOP start total=125 (throttled: every 25th)
+[41.97] §IDLE_GATE park — rAF chain stopped (self-parking, 0 frames) parks=125 (1-in-25 sample; every park is counted in parks=, only the line is sampled)
+[41.98] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[42.04] §IDLE_GATE wake parks=125 (1-in-25 sample)
+[42.07] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[42.16] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[42.24] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[42.33] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[42.42] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[42.42] §FPS_MODE mean=86.7 max=102.5 n=24 dlod=off disp=solid fly=0 orbit=0
+[42.51] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[42.59] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[42.68] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[42.77] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[42.85] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[42.94] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[43.02] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[43.11] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[43.20] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[43.28] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[43.37] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[43.45] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[43.54] [GridScissors] §GRID_SCISSORS skipped — overlay not active
+[45.16] §PANEL_FOCUS id=section prev=section hasNav=true hasClose=true expanded=false stack=[section]
+[45.16] §BOOKMARK added val=-0.1 axis=X total=1
+§C45_MARK C4_bookmark t=45.17s
+[45.17] §FPS_MODE mean=196.7 max=1617.2 n=14 dlod=off disp=solid fly=0 orbit=0
+§C4_VALUE section-val="0.0 m"
+[46.68] [S205] §SECTION OFF
+[46.68] [GridScissors] §SMART_SAVE reset
+[46.68] [GridScissors] §GRID_SCISSORS off — ground grids restored
+§C45_MARK C4_end t=46.68s
+[47.49] §FPS_MODE mean=1158.3 max=1509.2 n=2 dlod=off disp=solid fly=0 orbit=0
+[47.99] §RENDER_LOOP start total=150 (throttled: every 25th)
+[48.05] §IDLE_GATE park — rAF chain stopped (self-parking, 0 frames) parks=150 (1-in-25 sample; every park is counted in parks=, only the line is sampled)
+[48.16] §DLOD_TICK n=1 ms_mean=4.30 ms_max=4.30 flips_mean=0.0 fly=0 vfCamActive=0 imHid=0 imVis=25011
+[48.22] §IDLE_GATE wake parks=150 (1-in-25 sample)
+§C45_UNZOOM notches=5 (Find flies from the opening view, as in a fresh session)
+§C45_MARK C5_start t=49.31s
+[49.31] [S275] §FIND_PROXY loading navigate modules…
+[49.41] §NAV_FIND_VERSION v41 — yellow-outline + focus-bg(tree+results) + adjustable-panel
+[49.43] §ASK_MODE find
+[49.43] §FIND_TALK size open panel=0 pill=0 dot=0 (mount)
+[49.43] §ASK_MOUNT templates=6 grammar=true
+[49.43] §PANEL_REGISTER id=find hasNav=true hasClose=true totalPanels=4 allIds=[toolbar,section,sunglass,find]
+[49.43] §PANEL_NAV_WIRE id=find zones=4
+[49.43] §PANEL_NAV_FIND wired zones=4
+[49.43] [S233] §NAV_FIND_MODULE_LOADED panel=true
+[49.43] [S233] §NAV_FIND_WIRED openFindPanel=function
+[49.43] [S233] §NAV_MODULE_LOADED
+[49.43] [S239] §NAVIGATE_LAZY_LOADED
+[49.43] §PANEL_PLACE id=find-panel col=0 right=12 others=0
+[49.44] [RP-A1] §FILTER_GUIDS ALL
+[49.44] [RP-A1] §FILTER_GUIDS ALL
+[49.45] [RP-A1] §FILTER_GUIDS ALL
+[49.45] §SCENE_SCOPE one bld=Hospital
+[49.46] [RP-T3] §LENS_PROBE room=true roomVol=true material=true phase=true spaceCount=142 needleState=recompute
+[49.46] [RP-T3] §PERF_PROBE _probeLenses ms=11.4
+[49.46] [RP-T3] §LENS_AXES toggle cur=storey next=disc available=storey,disc,room,material,phase
+[49.46] [NEEDLE] §NEEDLE_RECOMPUTE_AVAILABLE bld=Hospital rooms=142
+[49.48] §FIND_TREE mode=storey storeys=9
+[49.52] §FIND_DD_STOREYS count=9
+[49.54] §FIND_TREE mode=storey storeys=9
+[49.56] [S233] §NAV_FIND_SEARCH query="Plug Valve" results=4
+[49.58] §PANEL_FOCUS id=find prev=section hasNav=true hasClose=true expanded=false stack=[section]
+[49.58] [S233] §NAV_FIND_OPEN term="Plug Valve" voice=false
+[49.58] §FIND_TALK size open panel=1 pill=0 dot=0 (observe)
+[49.58] §FIND_VIS_TRACE display=block at=1796903122870
+Error
+    at MutationObserver.observe.attributes (http://localhost:8399/viewer/nf_ui_history.js?v=cdb3cfaa:264:19)
+[49.58] §FPS_MODE mean=418.5 max=1425.6 n=5 dlod=off disp=solid fly=0 orbit=0
+[49.69] §FIND_DD_TYPES count=30
+[49.69] §CLASH_RULES loaded 18 rules pageSize=200
+[49.78] [RP-CORRIDOR] §ROOM_GRAPH_STAIR_MERGE flightRows=1 assemblyOnlyRows=61 (assembly stairs not already covered by a flight — merged in, not replacing)
+[49.79] [RP-CORRIDOR] §ROOM_GRAPH_STAIR_SPLIT baseKeys=11 split=8 into=20 radius=4m — one NAME covered several physically separate shafts; plan distance subdivides it. Split-only: no group is ever merged that the name key kept apart.
+[49.79] [RP-CORRIDOR] §HALLWAY_BACKBONE buckets=241 joined=43 chains=16 crossings=37 openEnds=12 stairTerminated=11 stairGroups=23
+[49.80] [RP-CORRIDOR] §CORRIDOR_TYPE_LABEL classifiedRooms=0 / 142
+[49.82] [RP-TA] §ROOM_VOL_COUNT habitable=142 excluded=0 boxes=142
+[49.82] [RP-TA] §PERF_PROBE _allRoomVolumes ms=103.4
+[49.82] §ASK_VOCAB building=Hospital discs=6 storeys=9 qto=true qtoClasses=30 raster=true ops=0 phases=0 trades=0 pairs=9 rooms=142
+[49.94] §FIND_TALK terms dq=75 ms=10
+[49.97] §FIND_TALK ready terms=99 size=open
+[49.97] §TALK_DEFAULT auto=false why=desktop phone=false stored=none userActive=true
+§C5_RESULTS term="Plug Valve" items=4
+§C45_MARK C5_results t=51.82s
+[51.85] §PANEL_FOCUS id=find prev=find hasNav=true hasClose=true expanded=false stack=[section,find]
+[51.86] [S200] §STOREY_FILTER ALL
+[51.87] [S200] §DISC_FILTER ALL
+[51.87] [S275] §NAV_FIND_HIGHLIGHT guid=0LZrWit2P1XA7KfgqkyOxO pos=(27.1,12.4,-27.2) size=(0.45,0.42,0.90)
+[51.87] [S275] §FIND_INFO IfcValve "Plug Valve - Gear Operated - 100-400 mm:250 mm:1071288" MEP Level 6
+[51.87] §4D_INFO_PANEL guid="0LZrWit2P1XA7KfgqkyOxO" skip reason=no_active_schedule
+[51.87] §DXF2BIM_INFO guid="0LZrWit2P1XA7KfgqkyOxO" skip reason=no_rows
+[51.87] §CLASS_HELP guid="0LZrWit2P1XA7KfgqkyOxO" class=IfcValve ours=Y ifc=Y ifc_lang=EN fallback=N locale=en
+[51.87] §PROJ_FOLD_SCHEDULE none — no active dated schedule in the building db
+[51.87] [RP-C] §FIND_COST scope="ITEM:Plug Valve - Gear Operated - 100-400 mm — 250 mm" elements=1 cost=105 costExact=105 basis=none lines=1 precision=null cur=USD pack=rsmeans2024_us ms=2
+[51.87] [S275] §NAV_FIND_SELECT idx=0 guid=0LZrWit2P1XA7KfgqkyOxO flyTo=(27.1,12.4,-27.2)
+[51.88] §FPS_MODE mean=2298.1 max=2298.1 n=1 dlod=off disp=solid fly=0 orbit=0
+§C45_MARK C5_click t=52.01s
+§C5_JUMP OK [S275] §NAV_FIND_SELECT idx=0 guid=0LZrWit2P1XA7KfgqkyOxO flyTo=(27.1,12.4,-27.2)
+[52.01] [S203] §CACHE_MISS_READ url=ad_seed.db — not in IDB, will fetch
+[52.15] §DLOD_TICK n=1 ms_mean=1.30 ms_max=1.30 flips_mean=0.0 fly=0 vfCamActive=0 imHid=0 imVis=25011
+[52.94] [S203] §CACHE_WRITE_OK url=ad_seed.db size=25.9MB
+[53.00] §S9-STORE src=seed bytes=27193344
+[54.40] §S9-STORE patch applied ok=3836 failed=3
+[54.41] §DOCVALUE_OVERLAY ensure applied=2 skipped=0 ms=1 (document-value workflows, DocWorkflowManager; boot overlay, outside the team base hash)
+[54.41] §TAXCAT_OVERLAY ensure filled=41 left=59 ms=1 (M_Product.C_TaxCategory_ID NOT NULL on legacy; the IsDefault tax category, as the legacy window; boot overlay, outside the team base hash)
+[54.44] §BIMLINK_OVERLAY ensure column=added inserted=3(AD_Element=1000016,AD_Column=7500017,AD_Field=7820407) present=0 tab200500=N ms=32 (C_Project.BIM_ViewerURL "BIM Model", URL, read-only; rows from the legacy 2Pack 13.1.1; boot overlay, outside the team base hash)
+[54.44] §S9-STORE overlays src=seed AdDocValueOverlay={"applied":2,"skipped":0,"ms":1} AdTaxCatOverlay={"filled":41,"left":59} AdBimLinkOverlay={"column":"added","inserted":3,"present":0,"tab":"N","ms":32}
+[54.44] §PO_SHARED opens=1 src=seed stamp=gone
+[54.44] §ZOOM-COST class="IfcValve" matches=1 linePlanned=131600 phase="MEP Rough-in" phasePlanned=5258285 phaseCommitted=5100536 projPlanned=64719479 projCommitted=87372995 projPct=35%
+[54.44] §FPS_MODE mean=91.6 max=736.8 n=28 dlod=off disp=solid fly=0 orbit=0
+[54.45] §DLOD_TICK n=4 ms_mean=2.12 ms_max=3.40 flips_mean=159.0 fly=0 vfCamActive=0 imHid=636 imVis=24375
+[54.59] [RP-C] §PROJ_LINK_LABEL text="Hospital #990000 ↗" project=990000 route=existing
+[54.59] [RP-C] §PROJ_LINK_EXISTING building="Hospital" project=990000 url=../erp/idempiere.html?client=garden&window=130&record=990000
+[54.71] [RP-C] §FIND_COST scope="ITEM:Plug Valve - Gear Operated - 100-400 mm — 250 mm" elements=1 cost=105.00 costExact=105 basis=none lines=1 precision=2 cur=USD pack=rsmeans2024_us ms=2
+§C45_MARK C5_end t=61.01s
+§C45_OPLOG BUILDING_OPEN=1
+§CAP_DONE id=c45 frames=259 span=0.31..55.54s clip=/home/red1/Videos/film_assets/shoulders_giants/c45.mp4 dur=56.29s
