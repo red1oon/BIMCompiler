@@ -31,8 +31,16 @@ flight as a nice continuation of the first film angle. It be dramatic to illustr
 | 8.3 | Mobile — how the phone version works: what it keeps (section cut + V audio back on phones, bim-ootb #3903, live sw v1979), how a browser behaves on a phone (memory per tab, frozen tabs, iPhone browsers all WebKit, sensor permission, GPS drift — each SOURCED before voicing), and the full walk story (W1 → W2: the sign flip at 11:29, the real cause at 21:04, a person holding the phone) | idea + rows W1/W2 | this file + `prompts/MOBILE_PERF.md` |
 | 9 | What Goes Back Out — the hand-off: IFC export exists (Modeller → Export → IFC, `modeller/bonsai_ifc.js`), but opened elements go out as triangle meshes (`IfcTriangulatedFaceSet`), so Revit/ArchiCAD get them as non-editable shapes; the Modeller's own opener (`modeller/ifc_open_worker.js` → `ifc_extract_core`) keeps psets/types/relations but also stores shape as triangles. Fix idea to discuss: keep the source IFC shape for unedited elements | idea (verified 2026-12-11 on bim-ootb main) | write its own prompt when started |
 | — | The playing field — That Open, IfcOpenShell/Bonsai, FreeCAD and others on data handling; red1: "our gap with them maybe the Modeller part" | idea; Modeller strategy = assemble + hand off (memory `project_modeller_assemble_handoff_strategy.md`) | — |
-Open owner questions (none blocks Part 1): the V KEY on phones is dead by design (`scene.js` §5 mobile guard) — V works from the Palette drawer's
-Sound FX row; open the keyboard on phones or not?
+**Owner ruling 2026-12-11 (closes the V-key question):** *"No keyboard press. Mobile has always been by pill panel icons."* — the phone keeps the
+`scene.js` §5 mobile guard; V audio on phones = the Palette drawer's Sound FX row. Recorded in `MOBILE_PERF.md` §OWNER-2026-12-11.
+**Tao clip saved (red1, 2026-12-11: "Clip saved in usual Videos/"):** the newest file there is `~/Videos/simplescreenrecorder-2026-12-11_06.06.29.mp4`
+(25.75 s) — PRESUMED the clip of shorts/NCqZ_ciekOI; confirm by transcribing it (step 1) before using it.
+**For film 9 ("What Goes Back Out") — how the reference IFC→SQLite does it (read 2026-12-11 in `~/IfcOpenShell/src/ifcpatch/ifcpatch/recipes/Ifc2Sql.py`,
+Dion Moult, 2023):** `full_schema=True` = ONE TABLE PER IFC CLASS, every attribute (+ optional inverses) — a lossless mirror of the IFC, so Bonsai can
+load and edit it; geometry is an ADDED layer: `geometry(id, verts, edges, faces, material_ids, materials)` keyed by the representation id (shared
+shapes stored once) + `shape(ifc_id, x, y, z, matrix, geometry)` per element; units by `calculate_unit_scale` (the file's own unit). Ours is
+viewer-first (what / where / which shape / shapes once, GlobalId keys) and drops the source shape description after triangulating — the root of
+the hand-off gap. BIMRL (Oracle star schema), ifcSQL (MS SQL Server), iModel, APS, Speckle: geometry handling NOT verified — do not claim.
 
 ## The asks (red1, 2026-12-11, verbatim)
 > "Perhaps a 'How Does AI Think?' - Using a Language model to figure out a BIM model is a tricky journey and here is why.. (my suggestion)"
