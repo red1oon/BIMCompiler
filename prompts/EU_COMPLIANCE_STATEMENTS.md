@@ -173,7 +173,7 @@ So nobody needs their own permission to USE or to PASS ON the official file unch
 (an extract, a conversion to our format) needs BBSR's permission. §5.1's "the user downloads it themselves" is
 one delivery route, not a requirement.
 
-**The iDempiere mechanism being copied.** `org.compiere.install.Translation.importTrl` (Translation.java:148–183,
+**The iDempiere mechanism being copied.** `org.compiere.install.Translation.importTrl` (Translation.java:148–180,
 iDempiere checkout `~/idempiere-dev-setup/idempiere`): language data is NOT in core; a pack is a separate file
 per table, `<Trl_Table>_<AD_Language>.xml`, read from a directory the admin points at, parsed, written into the
 `_Trl` table, reported as `Updated=<n>`. Our port of the same idea already exists: `bim-ootb erp/erp_i18n.js`
