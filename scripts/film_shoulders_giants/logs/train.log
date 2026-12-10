@@ -1,0 +1,53 @@
+§TRAIN_CARD 0 video p_quote.mp4 ss=0 t=9.35 D=9.35 voice=8.252 gain_db=6.3
+§TRAIN_CARD 1 video p_title.mp4 ss=0 t=7.93 D=7.93 voice=6.83 gain_db=7.9
+§TRAIN_FIT source 16pt
+§TRAIN_CARD 3 video p_climb1.mp4 ss=0 t=32.55 D=32.55 voice=31.452 gain_db=7.9
+§TRAIN_FIT source 16pt
+§TRAIN_CARD 4 video p_climb2.mp4 ss=0 t=42.52 D=42.52 voice=41.421 gain_db=7.8
+§TRAIN_FIT source 19pt
+§TRAIN_CARD 6 video p_walkin.mp4 ss=0 t=20.57 D=20.57 voice=19.474 gain_db=7.9
+§TRAIN_CARD 8 video p_layout.mp4 ss=0 t=17.37 D=17.37 voice=16.269 gain_db=7.5
+§TRAIN_FIT source 18pt
+§TRAIN_CARD 9 video p_mesh.mp4 ss=0 t=17.83 D=17.83 voice=16.734 gain_db=7.7
+§TRAIN_FIT source 17pt
+§TRAIN_CARD 10 video p_bytes.mp4 ss=0 t=14.41 D=14.41 voice=13.311 gain_db=7.9
+§TRAIN_FIT source 16pt
+§TRAIN_CARD 11 video c2_load.mp4 ss=0 t=21.39 D=21.39 voice=20.292 gain_db=7.7
+§TRAIN_FIT source 19pt
+§TRAIN_CARD 12 video p_records.mp4 ss=0 t=22.24 D=22.24 voice=21.143 gain_db=7.7
+§TRAIN_FIT source 16pt
+§TRAIN_CARD 13 video c3.mp4 ss=6.0 t=11.68 D=11.68 voice=10.581 gain_db=7.6
+§TRAIN_FIT source 18pt
+§TRAIN_CARD 14 video c4_cut.mp4 ss=0 t=10.97 D=10.97 voice=9.872 gain_db=7.3
+§TRAIN_FIT source 16pt
+§TRAIN_CARD 16 video p_recipe.mp4 ss=0 t=37.27 D=37.27 voice=36.175 gain_db=7.6
+§TRAIN_FIT source 23pt
+§TRAIN_CARD 17 video p_matrix.mp4 ss=0 t=20.45 D=20.45 voice=19.35 gain_db=7.6
+§TRAIN_FIT source 19pt
+§TRAIN_CARD 18 video p_limits.mp4 ss=0 t=22.73 D=22.73 voice=21.627 gain_db=7.8
+§TRAIN_CARD 19 video p_close.mp4 ss=0 t=5.01 D=5.01 voice=3.913 gain_db=6.7
+§TRAIN_GUEST_CAPTIONS lines=0 cards=0
+§TRAIN_SUBS lines=55 file=/home/red1/.cache/film_giants_work/train_subs.ass
+§TRAIN cards=21 T=401.72 out=/home/red1/Videos/On_The_Shoulders_Of_Giants_EN_v1_2026-12-10.mp4
+§TRAIN_SLOT 0 play=0.80-10.15 kicker="1676  ·  ISAAC NEWTON"
+§TRAIN_SLOT 1 play=10.95-18.88 kicker="BIM-OOTB  ·  A SHORT FILM"
+§TRAIN_SLOT 2 play=19.68-33.52 kicker="A HOSPITAL"
+§TRAIN_SLOT 3 play=34.32-66.87 kicker="THE GIANTS  ·  I"
+§TRAIN_SLOT 4 play=67.67-110.21 kicker="THE GIANTS  ·  II"
+§TRAIN_SLOT 5 play=111.01-122.69 kicker="THE GROUND  ·  PWA + WASM"
+§TRAIN_SLOT 6 play=123.49-144.08 kicker="21 OCT 2025  ·  I WALKED IN"
+§TRAIN_SLOT 7 play=144.88-170.77 kicker="RECORDED 10 DEC 2026  ·  IFC INTO THE TAB"
+§TRAIN_SLOT 8 play=171.57-188.94 kicker="THE LAYOUT"
+§TRAIN_SLOT 9 play=189.74-207.58 kicker="ONE SHAPE, MANY PLACES"
+§TRAIN_SLOT 10 play=208.38-222.79 kicker="WHERE THE BYTES ARE"
+§TRAIN_SLOT 11 play=223.59-244.99 kicker="RECORDED 10 DEC 2026  ·  OPENING THE HOSPITAL"
+§TRAIN_SLOT 12 play=245.79-268.04 kicker="ONE FILE"
+§TRAIN_SLOT 13 play=268.84-280.52 kicker="RECORDED 10 DEC 2026  ·  AN EDIT"
+§TRAIN_SLOT 14 play=281.32-292.29 kicker="RECORDED 10 DEC 2026  ·  SECTION CUT"
+§TRAIN_SLOT 15 play=293.09-302.43 kicker="RECORDED 10 DEC 2026  ·  FIND"
+§TRAIN_SLOT 16 play=303.23-340.52 kicker="THE RECIPE"
+§TRAIN_SLOT 17 play=341.32-361.78 kicker="SIDE BY SIDE"
+§TRAIN_SLOT 18 play=362.58-385.31 kicker="WHAT BIT US"
+§TRAIN_SLOT 19 play=386.11-391.12 kicker="IF WE SEE FURTHER"
+§TRAIN_SLOT 20 play=391.92-400.92 kicker="CREDITS"
+§TRAIN_LOUD I=-16.9 LUFS

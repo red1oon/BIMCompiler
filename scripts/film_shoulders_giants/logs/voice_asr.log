@@ -1,0 +1,166 @@
+§VOICE_ASR_TURN card=0.0 F
+  said : In 1676, Isaac Newton wrote to Robert Hooke: if I have seen further, it is by standing on the shoulders of giants.
+  heard: In 1676, Isaac Newton wrote to Robert Hooke, if I have seen further, it is by standing on the shoulders of giants.
+§VOICE_ASR_TURN card=1.0 M
+  said : None of this is ours alone.
+  heard: None of this is ours alone.
+§VOICE_ASR_TURN card=1.1 M
+  said : This is how a whole building fits in a browser tab, and whose shoulders it stands on.
+  heard: This is how a whole building fits in a browser tab, and whose shoulders it stands on.
+§VOICE_ASR_TURN card=2.0 F
+  said : How big is a building?
+  heard: How big is a building?
+§VOICE_ASR_TURN card=2.1 M
+  said : This hospital is sixty-three thousand one hundred and eighty-two things, each with a shape: walls, pipes, valves, lights.
+  heard: This hospital is 63,182 things, each with a shape, walls, pipes, valves, lights.
+§VOICE_ASR_TURN card=2.2 M
+  said : For decades, a model like this lived on a server.
+  heard: For decades, a model like this lived on a server.
+§VOICE_ASR_TURN card=3.0 M
+  said : Look at who came before.
+  heard: Look at who came before.
+§VOICE_ASR_TURN card=3.1 M
+  said : Around 2010, BIMserver kept building models on a server, with a revision for every object.
+  heard: Around 2010, BIM Server kept building models on a server with a revision for every object.
+§VOICE_ASR_TURN card=3.2 M
+  said : In 2017, BIMRL put IFC into a relational database, to check building rules.
+  heard: In 2017, BIMRL put I, FC into a relational database to check building rules.
+§VOICE_ASR_TURN card=3.3 M
+  said : In 2019, on the buildingSMART forum, people asked for IFC in SQLite. The same year, Ink and Switch wrote the local-first essay: your data on your own device, the network optional.
+  heard: In 2019, on the Building Smart Forum, people asked for I, FC, in SQ, light. The same year, Ink and Switch wrote the local first essay, Your Data on Your Own Device, the network optional.
+§VOICE_ASR_TURN card=4.0 M
+  said : In 2021, phiresky ran SQLite, compiled to WebAssembly, against a database on plain web hosting. No server at all. His code ships inside ours.
+  heard: In 2021, FireSky ran S, Q, light compiled to WebAssembly against a database on plain web hosting. No server at all. His code ships inside ours.
+§VOICE_ASR_TURN card=4.1 M
+  said : In 2023, Dion Moult put IFC into SQLite in IfcOpenShell, in the open. And IfcGit brought history and branches to IFC files.
+  heard: In 2023, Dionne Molt put I, F-C into S-Q light in I, F-C open shell in the open, and I, F-C. Git brought history and branches to I, F-C files.
+§VOICE_ASR_TURN card=4.2 M
+  said : web-ifc reads IFC in the browser through WebAssembly. Our extractor is built on it.
+  heard: WebIFC reads IFC in the browser through WebAssembly. Our extractor is built on it.
+§VOICE_ASR_TURN card=4.3 M
+  said : And Bentley's iModel is a building model that is a SQLite file, with a chained history. Our closest relative.
+  heard: and Bentley's eye model is a building model that is a S, Q, light file with a chained history, our closest relative.
+§VOICE_ASR_TURN card=5.0 M
+  said : Under all of it lie two ideas from the web itself.
+  heard: Under all of it lie two ideas from the web itself.
+§VOICE_ASR_TURN card=5.1 M
+  said : An app you install from a web page, that works offline. And WebAssembly: compiled code, running in the page.
+  heard: an app you install from a web page that works offline, and WebAssembly compiled code running in the page.
+§VOICE_ASR_TURN card=6.0 M
+  said : I walked in on the twenty-first of October 2025, with a fork of IfcOpenShell: a SQLite R-tree, to find things across models in space.
+  heard: I walked in on the 21st of October 2025 with a fork of I, F, C, open shell, a S, Q, light R tree to find things across models in space.
+§VOICE_ASR_TURN card=6.1 M
+  said : On the thirtieth of March 2026, I dated a paper on compiling a building back from a recipe.
+  heard: On the 30th of March, 2026, I dated a paper on compiling a building back from a recipe.
+§VOICE_ASR_TURN card=7.0 M
+  said : Step one: the IFC file goes into the tab. One extractor, built on web-ifc, runs the same in Node and in the browser.
+  heard: Step one, the I, F-C, file goes into the tab, one extractor built on Web-I, F-C, runs the same in Node and in the browser.
+§VOICE_ASR_TURN card=7.1 M
+  said : This hospital file is two hundred and thirty-seven megabytes. It became SQLite inside the tab in twenty-two seconds, on a laptop.
+  heard: This hospital file is 237 megabytes. It became S, Q, light inside the tab in 22 seconds on a laptop.
+§VOICE_ASR_TURN card=7.2 F
+  said : Where does it live after that?
+  heard: Where does it live after that?
+§VOICE_ASR_TURN card=7.3 M
+  said : In the browser's own storage. Nothing went to a server.
+  heard: In the browser's own storage, nothing went to a server.
+§VOICE_ASR_TURN card=8.0 M
+  said : Inside the file, every element is keyed by its IFC GlobalId.
+  heard: Inside the file, every element is keyed by its eye. FC Global ID.
+§VOICE_ASR_TURN card=8.1 M
+  said : One table says what it is. One says where it is. One points to its shape.
+  heard: One table says what it is, one says where it is, one points to its shape.
+§VOICE_ASR_TURN card=8.2 M
+  said : And the shapes live once, in a table of their own. Storeys and rooms are a tree beside them.
+  heard: and the shapes live once in a table of their own. Stories and rooms are a tree beside them.
+§VOICE_ASR_TURN card=9.0 M
+  said : Every shape is hashed when it is extracted. So sixty-three thousand one hundred and eighty-two things share twenty thousand six hundred and nine shapes: just over three times fewer.
+  heard: Every shape is hashed when it is extracted, so 63,182 things share 20,609 shapes, just over three times fewer.
+§VOICE_ASR_TURN card=9.1 F
+  said : So a valve used again and again…
+  heard: So a valve used again and again.
+§VOICE_ASR_TURN card=9.2 M
+  said : is stored once, and drawn as many times as it is needed.
+  heard: is stored once and drawn as many times as it is needed.
+§VOICE_ASR_TURN card=10.0 M
+  said : Most of the weight is shape: two hundred and twenty-eight of two hundred and sixty-five megabytes.
+  heard: Most of the weight is shape, 228 of 265 megabytes.
+§VOICE_ASR_TURN card=10.1 M
+  said : So the tab takes the small part first: what each thing is, and a box for it. The shapes come after, the nearest first.
+  heard: So the tab takes the small part first, what each thing is and a box for it. The shapes come after the nearest first.
+§VOICE_ASR_TURN card=11.0 M
+  said : Measured today, on one laptop: the panels are ready in under two seconds, every box is on screen in about ten, every mesh in about twenty-six.
+  heard: measured today on one laptop. The panels are ready in under two seconds. Every box is on screen in about 10, every mesh in about 26.
+§VOICE_ASR_TURN card=11.1 F
+  said : And while it loads?
+  heard: and while it loads.
+§VOICE_ASR_TURN card=11.2 M
+  said : Honestly, the tab answers slowly until the last mesh is in. One zoom step took nearly four seconds. That one is ours to fix.
+  heard: Honestly, the tab answers slowly until the last mesh is in. One zoom step took nearly four seconds. That one is ours to fix.
+§VOICE_ASR_TURN card=12.0 M
+  said : It all stays in a single SQLite file, with three kinds of record.
+  heard: It all stays in a single S. Q, light file with three kinds of record.
+§VOICE_ASR_TURN card=12.1 M
+  said : Edits go on a signed log: each row chained to the last by a SHA-256 hash, and signed with a key that never leaves the browser.
+  heard: edits go on a signed log. Each row chained to the last by a SHA-256 hash and signed with a key that never leaves the browser.
+§VOICE_ASR_TURN card=12.2 M
+  said : The schedule keeps its own tables. And looking around, a section, a search, goes to a read-only view log.
+  heard: the schedule keeps its own tables, and looking around, a section, a search, goes to a read-only view log.
+§VOICE_ASR_TURN card=13.0 M
+  said : Here I drag a grid line. The furniture follows, and the whole move becomes one signed row.
+  heard: Here I drag a grid line. The furniture follows and the whole move becomes one signed row.
+§VOICE_ASR_TURN card=13.1 M
+  said : Undo does not delete it. It marks the row undone, and the history keeps it.
+  heard: Undo does not delete it. It marks the row undone and the history keeps it.
+§VOICE_ASR_TURN card=14.0 M
+  said : A section cut is a view, not an edit.
+  heard: A section cut is a view, not an edit.
+§VOICE_ASR_TURN card=14.1 M
+  said : The graphics card clips the model, here in the tab, and nothing is written.
+  heard: The graphics card clips the model, here in the tab and nothing is written.
+§VOICE_ASR_TURN card=14.2 M
+  said : Down through the floors, then straight across the building.
+  heard: down through the floors, then straight across the building.
+§VOICE_ASR_TURN card=15.0 F
+  said : And finding one thing?
+  heard: and finding one thing.
+§VOICE_ASR_TURN card=15.1 M
+  said : Search for a plug valve: four found. Pick one, and the camera flies to it, with what it is and what it costs.
+  heard: Search for a plug valve, four found. Pick one and the camera flies to it with what it is and what it costs.
+§VOICE_ASR_TURN card=16.0 M
+  said : In the Modeller, a building is a recipe: a bill of materials. A building has floors, a floor has rooms, a room has furniture, each with a quantity.
+  heard: In the modeler, a building is a recipe, a bill of materials, a building has floors, a floor has rooms, a room has furniture, each with a quantity.
+§VOICE_ASR_TURN card=16.1 M
+  said : What our paper adds is where each child goes: its offset from the parent. Then the building is compiled back, and checked element by element against the original.
+  heard: What our paper adds is where each child goes. It's offset from the parent. Then the building is compiled back and checked element by element against the original.
+§VOICE_ASR_TURN card=16.2 F
+  said : Whose idea was the recipe?
+  heard: whose idea was the recipe.
+§VOICE_ASR_TURN card=16.3 M
+  said : Joseph Orlicky's, in 1975: material requirements planning. And a tree of transforms is how robots are described, in URDF. We put the place into the recipe.
+  heard: Joseph Orlicki's in 1975, material requirements planning, and a tree of transforms is how robots are described in you, R.D.F. We put the place into the recipe.
+§VOICE_ASR_TURN card=17.0 M
+  said : Side by side, almost every column was done first by someone else.
+  heard: Side by side, almost every column was done first by someone else.
+§VOICE_ASR_TURN card=17.1 M
+  said : Range reads came from phiresky, and we have not switched them on yet. What may be different is having all of it in one file, in one tab, with no server.
+  heard: Range reads came from FireSky, and we have not switched them on yet. What may be different is having all of it in one file, in one tab, with no server.
+§VOICE_ASR_TURN card=17.2 M
+  said : We found no equal in one search pass. That is not proof there is none.
+  heard: We found no equal in one search pass. That is not proof there is none.
+§VOICE_ASR_TURN card=18.0 M
+  said : What bit us. Memory, not drawing, is the wall. Our biggest model, a road and a bridge, peaks between three and four gigabytes.
+  heard: What bit us? Memory not drawing is the wall. Our biggest model, a road and a bridge, peaks between three and four gigabytes.
+§VOICE_ASR_TURN card=18.1 M
+  said : On phones, we cut the start-up code from nearly ten megabytes to just under five. The target is three. Not met.
+  heard: On phones, we cut the startup code from nearly 10 megabytes to just under five. The target is three, not met.
+§VOICE_ASR_TURN card=18.2 M
+  said : The tab is busy while shapes stream. And range reads, which would help, are still switched off.
+  heard: The tab is busy while shapes stream, and range reads, which would help, are still switched off.
+§VOICE_ASR_TURN card=19.0 M
+  said : If we see further, it is because of them.
+  heard: If we see further, it is because of them.
+§VOICE_ASR_TURN card=19.1 M
+  said : Now it is your turn.
+  heard: Now it is your turn.
+§VOICE_WORDS cards=20 words=936

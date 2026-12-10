@@ -1,0 +1,7 @@
+§CHK_FILM /home/red1/Videos/On_The_Shoulders_Of_Giants_EN_v1_2026-12-10.mp4 dur=401.708333s
+§CHK_DECODE errors=0
+§CHK_BLACK none
+§CHK_SILENCE start=390.355s runs into the credits, 1.56 s before them (< 2 s, allowed)
+§CHK_SILENCE_DONE credits_at=391.92s
+§CHK_T_EQ_D all video cards t == D
+§CHK_SHEET /tmp/claude-1000/s/786646722737/scratchpad/film_sheet.png cards=21

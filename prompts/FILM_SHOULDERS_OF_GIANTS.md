@@ -6,7 +6,9 @@ who did each piece first. Every voiced line and on-screen number traces to a row
 driver reboot, see §CAP). Read the build log after every run — exit code is not evidence. Honour this block until the lane is DONE.
 
 ## ▶ RESUME HERE
-**STATUS 2026-12-10 (after the reboot): GPU captures C1–C5 DONE and witnessed (see C2 RESULT + C1/C3/C4/C5 RESULTS under §CAP); film NOT BUILT.**
+**STATUS 2026-12-10 late: v1 BUILT — `~/Videos/On_The_Shoulders_Of_Giants_EN_v1_2026-12-10.mp4` (6:42, 21 cards), witnesses green (§V1 RESULT at the end); awaiting red1's notes.**
+Rebuild: `bash measure.sh > logs/measure.log` → `python3 gen_cues.py` → `voice.py cues_v1.json ~/.cache/film_giants_work` → `voice_asr.py` (narration venv) → `python3 diagrams.py` → `TRAIN_WORK=~/.cache/film_giants_work python3 train.py cues_v1.json <out>` → `film_checks.sh` + `film_asr.py`. Clip cuts: `logs/cuts.log`.
+Older: GPU captures C1–C5 DONE and witnessed (see C2 RESULT + C1/C3/C4/C5 RESULTS under §CAP).
 **Next session:** steps 4–5 DONE (see "Steps 4–5 done" under §CAP) → (6) build v1 per PLAYBOOK D in
 `scripts/film_shoulders_giants/` (the film-5 builder files are already copied there; `cap_*.js` + `cap_lib.js` re-make the clips; sandbox =
 `/tmp/wt-sandbox` on :8399, `refresh.sh` there). Earlier status line kept below.
@@ -209,3 +211,46 @@ B7 (MRP 1975, M_BOM) and B4 (URDF). Then recompile: every element flies back to 
 claim, labelled so). Then the Modeller: a user's edit becomes one row on the signed log and the geometry is re-folded from it (B6); "authoring
 stays in the tools people know — we assemble and hand off" (B5). Honest line: the paper's own words "not spatial" are what it adds; the
 tree-of-transforms idea is URDF's, credited on screen.
+
+## §SCRIPT v1 — the cue sheet, spec before code (2026-12-10, after the captures)
+Builder `scripts/film_shoulders_giants/` (film 5's train/voice/voice_asr/film_asr unchanged; `measure.sh` → `measure.log` = the ONE log every number is
+read from, `figures.py` parses it; `gen_cues.py` writes `cues_v1.json`; `diagrams.py` draws the pictures, events on the heard word). Assets
+`~/Videos/film_assets/shoulders_giants/`. F asks, M = red1. Twenty cards, ~6–7 min. Numbers in brackets come from `measure.log`, never typed.
+| # | kicker · headline | picture | voice (rows) |
+|---|---|---|---|
+| 0 | 1676 · ISAAC NEWTON · to Robert Hooke | `p_quote` drawn quote | F: Newton to Hooke, "if I have seen further…" (G0, S2 Wikiquote) |
+| 1 | title · On the Shoulders of Giants | `p_title` the giant + the small climber | M: none of this is ours alone; how a building fits in a tab (R) |
+| 2 | A HOSPITAL · [elements] things | `c2.mp4` orbit tail | F: how big is a building? M: [elements] things; for decades on a server (O4, G1) |
+| 3 | THE GIANTS I · the database years | `p_climb1` handholds G1–G4 light on their words | M: BIMserver 2010 · BIMRL 2017 · buildingSMART forum asks for SQLite 2019 · local-first 2019 (G1–G4) |
+| 4 | THE GIANTS II · the browser years | `p_climb2` handholds G5–G10 | M: SQLite over plain hosting 2021 · IFC in SQLite 2023 · IfcGit 2023 · web-ifc in WASM · iModel = a SQLite file with a chained history (G5–G8, G10) |
+| 5 | THE GROUND · PWA + WASM | `p_pwa_timeline.mp4` (film 4, own, rows T1–T5/A6) | M: the two web ideas under everything (G13); no years voiced |
+| 6 | 21 OCT 2025 · I walked in | `p_walkin` the climber reaches the shoulder | M: the fork, SQLite R-tree federation; 30 Mar 2026 the paper (R1, R2) |
+| 7 | MEASURED TODAY · IFC into the tab | `c1.mp4` drop → saved → opened | M: one extractor, Node and tab, on web-ifc; [ifc_mb] MB file → SQLite in [c1_saved] s on a laptop; this file = [c1_elements] elements (O1, C1) |
+| 8 | THE LAYOUT · GlobalId everywhere | `p_layout` the tables | M: what / where / which shape / the shapes once (O2) |
+| 9 | ONE SHAPE, MANY PLACES | `p_mesh` [elements] → [shapes] | M: hashed at extraction; [elements] things share [shapes] shapes, about [ratio] times fewer (O3, O4) |
+| 10 | WHERE THE BYTES ARE · small first | `p_bytes` bar + load order | M: [geo_mb] of [file_mb] MB is shape; boxes + panels first, shapes nearest first (O5, O6) |
+| 11 | MEASURED TODAY · opening the hospital | `c2.mp4` from 0 | M: panels [meta] s, boxes [boxes] s, every mesh [all] s; F: and while it loads? M: the tab answers slowly — ours to fix (C2, L7) |
+| 12 | ONE FILE · three kinds of record | `p_records` | M: signed log for edits (SHA-256 chain, ECDSA P-256) · schedule tables · read-only view log (§TRUTH 1, O8) |
+| 13 | AN EDIT · and its undo | `c3.mp4` | M: drag a grid line, furniture follows, one signed row; undo marks it, deletes nothing (C3) |
+| 14 | LOOKING AROUND · section cut | `c45.mp4` from the cut | M: a section is a view, not an edit; a query in the tab (C4) |
+| 15 | FIND · one valve among [elements] | `c45.mp4` from Find | M: [c5_hits] valves found, fly to one (C5) |
+| 16 | THE RECIPE · a building as a bill of materials | `p_recipe` tree + "the paper's claim" chip | M: BOM parent/children/qty + tack offset; F: whose idea? M: Orlicky 1975, URDF; we added the place (B1–B4, B7) |
+| 17 | SIDE BY SIDE · what others did first | `p_matrix` Y/P/N/? from rows only | M: almost every column done before; range reads phiresky's, ours off; no equal found in one pass ≠ none (§TRUTH 2, 4) |
+| 18 | WHAT BIT US · and what is open | `p_limits` 4 rows | M: memory wall (L1) · phones [boot] MB, target 3 (L3) · tab busy while streaming (L7) · range reads off (L2) |
+| 19 | close · If we see further | `p_close` lantern on the shoulder | M: "If we see further, it is because of them. Now it is your turn." (R) |
+| 20 | CREDITS | text | — |
+Matrix cells (card 17), from the rows ONLY — columns: database file · in the browser · WASM · range reads · shared meshes · history log · signed · no server:
+BIMserver Y(BerkeleyDB) ? ? ? ? Y N(a server) · BIMRL Y(Oracle) ? ? ? ? ? ? N · IfcOpenShell SQLite Y ? ? ? ? ? ? ? · IfcGit ? ? ? ? ? Y ? ? ·
+web-ifc ? Y Y ? ? ? ? ? · iModel Y ? ? ? ? Y(hash chain) ? P(hub) · sql.js-httpvfs Y Y Y Y ? ? ? Y · ours Y Y Y N(bundled, off) Y Y Y Y.
+"?" printed on screen as "not found in one search pass". Witnesses = PLAYBOOK D 7.
+
+## §V1 RESULT (2026-12-10) — `~/Videos/On_The_Shoulders_Of_Giants_EN_v1_2026-12-10.mp4`, 401.7 s, −16.9 LUFS, 21 cards (§SCRIPT v1)
+Witnesses (logs in `scripts/film_shoulders_giants/logs/`): `§CHK_DECODE errors=0` · `§CHK_BLACK none` · one silence > 2 s, starting 1.56 s before the
+credits and running into them (allowed) · `§CHK_T_EQ_D all video cards t == D` · diagrams: 13 rendered, 57+ anchors all `heard`, 0 ESTIMATED,
+`§PANEL_OVERFLOW none` ×13, `§DIAG_TEXT_OVERLAP` none · per-turn voice ASR reworded 6 lines ("placed"→"place", "his code"→"as code", "phiresky's"→
+"fiery skies", "a tack offset"→"attack offset", "one SQLite"→"1S. Q.") · `§FILM_ASR_SUMMARY 21/21` key phrases inside their slots · contact sheet
+(one frame per card) checked by me. Fixes made during the build: BIMserver's "yes" was under *signed* instead of *history log* (matrix, fixed before
+render); recipe tree quantities were invented (× 6, × 12…) → "× n"; the hospital-load card ended at 21.4 s before "every mesh" (25.7 s) → clip
+shown at 1.3× and labelled; the edit card started too late to show Undo → ss 6.0; the section card got a line so both sweeps show.
+**Known v1 limits (for red1's notes):** the film-4 timeline card's own title says "a whole ERP" (it is that film's clip); the Duplex edit and the
+loading hospital are small in frame; harvested clips H1–H5 not used in v1 (captures C1–C5 cover their beats).
