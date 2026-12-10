@@ -12,8 +12,9 @@ one until §6 marks it verified.
 
 ## ▶ RESUME HERE (2026-12-10)
 Spec written, nothing built. Next: §7 step 1 (re-run the four existing witnesses, record verdicts in §2).
-§5 C2 researched (§5.1): ÖKOBAUDAT fits the data, but its terms allow passing on only UNMODIFIED data, so the repo
-ships dataset references, never values; the user loads the free CSV. Owner option: write to BBSR for an extract permission.
+§5.2 (owner, 2026-12-10): carbon factors arrive as an ADD-ON PACK the user loads, the way iDempiere language packs do.
+The pack is the official ÖKOBAUDAT CSV, UNMODIFIED (allowed to pass on with the source named, so no user needs
+their own permission); our own part is the mapping. Next to build: §5.2 W-CARBON-PACK, then C1–C6.
 
 ## §0 Origin
 Owner, 2026-12-10, pasted an outside summary: EU AEC firms adopt AI through (1) data walls / local execution,
@@ -163,6 +164,70 @@ generic database last updated 2024-10-02 per the downloads page):
 **C2/C3 rule from this:** map our material categories to **generic** (or average) datasets first; a specific
 (manufacturer) dataset only when the user picks one, which is also where a DPP id would attach (§3 B2).
 
+### §5.2 SPEC — the carbon factor pack (owner directive 2026-12-10)
+> Owner: *"apply it into our project in add on XML manner same like how idempiere does for language XML … needs to be
+> loaded by users … but for our project here we use it if it is allowed."*
+
+**Correction to §5.1.** The terms permit "free distribution of unmodified data … provided that the source is named".
+So nobody needs their own permission to USE or to PASS ON the official file unchanged. Only a file WE changed
+(an extract, a conversion to our format) needs BBSR's permission. §5.1's "the user downloads it themselves" is
+one delivery route, not a requirement.
+
+**The iDempiere mechanism being copied.** `org.compiere.install.Translation.importTrl` (Translation.java:148–183,
+iDempiere checkout `~/idempiere-dev-setup/idempiere`): language data is NOT in core; a pack is a separate file
+per table, `<Trl_Table>_<AD_Language>.xml`, read from a directory the admin points at, parsed, written into the
+`_Trl` table, reported as `Updated=<n>`. Our port of the same idea already exists: `bim-ootb erp/erp_i18n.js`
+`loadPack(code)` fetches `i18n/<code>.json` only for the chosen language.
+| iDempiere language pack | carbon factor pack |
+|---|---|
+| core ships without translations | core ships without carbon values |
+| pack file per table + language | pack = official `ÖKOBAUDAT <release>` CSV, byte-for-byte as published |
+| `importTrl` parses into `<Table>_Trl` | loader parses into local table `carbon_factor` on the user's device |
+| `Updated=<n>` | `§CARBON_PACK release=… sha256=… rows=… mapped=<n>/<m> modules=…` |
+| one pack per language, more can be added | one pack per ÖKOBAUDAT release; the run receipt (S6) names which one |
+
+**File format decision** (owner, 2026-12-10: *"When i say XML, JSON is also OK"*). The pack FILE stays the official CSV, not XML: converting it to XML and handing that out
+would be "modified data". What is copied from iDempiere is the mechanism (separate pack, user-loaded, imported into
+a table, counted), not the file format. Our own mapping file `carbon_map.json` (material category → ÖKOBAUDAT
+dataset UUID + version, our work, MIT) uses the JSON shape of our existing packs. If BBSR ever permits an extract,
+a pre-converted pack can replace the CSV without changing the loader's output table.
+
+**Delivery (measured 2026-12-10).**
+- The official export is byte-stable: two downloads gave the same SHA-256
+  `5620b15d2450a3b156c40548fd655ec2c6f841ee47173a620828d3982725f0c4` (52,188,879 B, release 2024-III).
+- A browser page cannot fetch it directly: the server answers **403 when the request carries an `Origin` header**,
+  200 without one. So there is no cross-origin one-click from ÖKOBAUDAT itself.
+- Route A: "Get carbon pack" opens the official download page; the user drops the file into the app.
+- Route B: one-click from our OCI mirror of the UNMODIFIED file, with the attribution notice next to it (allowed by
+  the terms). Not in git: 52 MB, and the binary-in-git ban applies.
+- Both routes: the loader checks the SHA-256 against the pinned value for that release in `carbon_map.json`; a
+  mismatch is refused (`§CARBON_PACK refused reason=hash`), so a "modified" file cannot slip in either way.
+
+**Use inside this project (owner: "use it if it is allowed").** Allowed: the terms give it free and unrestricted for
+building LCA, which is what 6D is. `scripts/nD_engine.py` reads the same CSV from a local path for our own runs.
+Published numbers carry the source line. Not allowed: committing an extract of values to either repo.
+
+**Attribution (NOTICE file + pack manifest + every carbon report):** "Carbon factors: ÖKOBAUDAT, release <r>,
+Federal Ministry for Housing, Urban Development and Building (BMWSB) / BBSR, https://www.oekobaudat.de, used
+unmodified. BMWSB/BBSR accept no liability for the data." The NOTICE also says the repo's MIT licence does not cover
+the pack.
+
+**No pack loaded → no carbon number.** The EU 6D view reports `INCONCLUSIVE no factor pack` and shows the get-pack
+step; it never falls back to the ICE/Malaysia template silently.
+
+**Witness W-CARBON-PACK** (issue it proves or disproves: *"the carbon factors used are not the official, unmodified
+ÖKOBAUDAT data"*):
+- P1 loaded file SHA-256 == the pinned hash for the named release;
+- P2 for every mapped UUID, the rows in `carbon_factor` equal the CSV rows (count per module, `GWPtotal (A2)` value
+  recomputed straight from the CSV by a separate parser);
+- P3 `mapped=<n>/<m>`: every UUID in `carbon_map.json` exists in the pack; missing ones listed, not hidden;
+- P4 no pack loaded → `INCONCLUSIVE`, no number;
+- controls: one changed byte → refused; a truncated file → refused; a release name that does not match the hash →
+  refused; an empty map → `VACUOUS`.
+Verdict line `§CARBON_PACK_VERDICT PASS|FAIL|INCONCLUSIVE|VACUOUS`.
+
+**Order:** this pack + W-CARBON-PACK come before §5 C1–C6, since C2's values are read through it.
+
 ## §6 Facts to verify at the source before any README line cites them
 - EU AI Act: whether a deterministic, no-ML tool is an "AI system" at all (Art. 3 definition); Art. 50 dates.
 - Delegated Regulation (EU) 2026/52 (whole-life carbon method) and the EPBD 2028/2030 thresholds.
@@ -180,5 +245,6 @@ generic database last updated 2024-10-02 per the downloads page):
 6. §5 carbon C1–C6, after the ⛔ C2 answer.
 
 ## Changelog
+- 2026-12-10 §5.2 carbon factor pack (owner: add-on like iDempiere language packs); §5.1 corrected: unmodified pass-on allowed.
 - 2026-12-10 §5.1 ÖKOBAUDAT terms (verbatim) + CSV 2024-III profile; C2 decided: ship UUIDs, user loads CSV.
 - 2026-12-10 created from the owner's pasted EU summary + review; carbon kept out of statements (owner).
