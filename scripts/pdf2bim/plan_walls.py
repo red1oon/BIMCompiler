@@ -142,6 +142,55 @@ def separates(z, region, ids, origin, partial=False):
         got.append(m)
     return 0 not in got and (len(set(got)) >= 2 if partial else len(set(got)) == len(got))
 
+def piece_areas(z, region, ids, origin, sxy):
+    """§82: region = bool mask (bbox crop at origin) -> [(printed m2 of each label, m2 of the piece that holds it)] (the piece found as separates() finds it)"""
+    x0, y0 = origin; sub, _i = components(region); out = []
+    for i in ids:
+        a, x, y = z['at'][i]; cx, cy = int(x) - x0, int(y) - y0; m = 0
+        for r in range(12):
+            v = sub[max(0, cy - r):max(0, cy + r + 1), max(0, cx - r):max(0, cx + r + 1)]; v = v[v > 0]
+            if len(v): m = int(np.bincount(v).argmax()); break
+        out.append((round(float(a), 2), m, round(float((sub == m).sum()) / sxy, 2) if m else 0.0))
+    return out
+
+def area_score(pieces):
+    """§82.3: pieces = piece_areas() -> the largest |piece m2 - the sum of its labels| / that sum (each piece once)"""
+    by = {}
+    for a, m, got in pieces: by.setdefault(m, [0.0, got])[0] += a
+    return max((abs(got - want) / want if m and want else float('inf')) for m, (want, got) in by.items())
+
+def dashed(v, K):
+    """§82.3 amendment 1: a line's ink along a strip is dashed when it breaks into >= 8 runs whose median length and median gap are each <= 0.15 m"""
+    d = np.diff(np.concatenate(([0], v.astype(np.int8), [0]))); st = np.where(d == 1)[0]; en = np.where(d == -1)[0]
+    if len(st) < 8: return False
+    return float(np.median(en - st)) <= 0.15 * K and float(np.median(st[1:] - en[:-1])) <= 0.15 * K
+
+def drawn_pairs(lab, solid, drawn, n, box, K):
+    """§82.3 rule 1: in region n, two drawn lines (rows, resp. columns, each >= 30 % drawn across the region box; touching rows = one line, its outer row
+    facing the gap) whose gap is a wall thickness (0.115-0.50 m, §57.2): the strip between them, solid to solid -> [(length px, (x0, y0, x1, y1), ax)]"""
+    x0, y0, x1, y1 = box; out = []; lo, hi = int(round(0.115 * K)), int(round(0.50 * K))
+    for ax in ('H', 'V'):
+        M, S_, D = (lab, solid, drawn) if ax == 'H' else (lab.T, solid.T, drawn.T)
+        a_lo, a_hi, s_lo, s_hi = (y0, y1, x0, x1) if ax == 'H' else (x0, x1, y0, y1)
+        Mn = M[a_lo:a_hi + 1, s_lo:s_hi + 1] == n; Dd = D[a_lo:a_hi + 1, s_lo:s_hi + 1]
+        hit = Mn.any(axis=1) & (Dd.mean(axis=1) >= 0.3); lines = []; r = 0
+        while r < len(hit):
+            if not hit[r]: r += 1; continue
+            e = r
+            while e + 1 < len(hit) and hit[e + 1]: e += 1
+            lines.append((a_lo + r, a_lo + e)); r = e + 1
+        for i, (_ta, ra) in enumerate(lines):          # ra = the last row of the upper line, rb = the first row of the lower one: the gap between the faces
+            for rb, _tb in lines[i + 1:]:
+                if rb - ra < lo: continue
+                if rb - ra > hi: break
+                ok = (M[ra:rb + 1, s_lo:s_hi + 1] == n).any(axis=0) & ~S_[ra:rb + 1, s_lo:s_hi + 1].any(axis=0)
+                d = np.diff(np.concatenate(([0], ok.astype(np.int8), [0]))); st = np.where(d == 1)[0]; en = np.where(d == -1)[0]
+                for s0, s1 in zip(st, en):
+                    b0, b1 = s_lo + int(s0), s_lo + int(s1)
+                    if not (dashed(D[ra, b0:b1], K) and dashed(D[rb, b0:b1], K)): continue   # §82.3 amendment 1: an open boundary is drawn DASHED; a solid pair is furniture (a counter)
+                    out.append((b1 - b0, (b0, ra, b1, rb + 1) if ax == 'H' else (ra, b0, rb + 1, b1), ax))
+    return out
+
 def shared_regions(z, solid, stuck):
     lab, inside, reg = label_regions(z, solid); shared = {}
     for i, n in enumerate(reg):
@@ -165,6 +214,8 @@ def pass_through(z, P, solid, partial=False, drawn=None):
                 if 0 <= x < M.shape[1] and L:
                     b0, b1 = min(start, x - step), max(start, x - step) + 1
                     C.append((L, (b0, a0, b1, a1) if ax == 'H' else (a0, b0, a1, b1), ax))
+        pick = drawn is not None and os.environ.get('CE_AREA_PICK') != '0'   # §82.3 (rooms pass only); CE_AREA_PICK=0: §75 behaviour (the falsifier)
+        if pick: C += drawn_pairs(lab, solid, drawn, n, inside[n]['box'], float(sum(z['K']) / 2))
         def bare(c):   # §75.2: False when both faces of the strip are drawn on the plan (a dashed open boundary)
             _L, (x0_, y0_, x1_, y1_), ax_ = c
             I = drawn if ax_ == 'H' else drawn.T; a0_, a1_, s_, e_ = (y0_, y1_, x0_, x1_) if ax_ == 'H' else (x0_, x1_, y0_, y1_)
@@ -175,10 +226,27 @@ def pass_through(z, P, solid, partial=False, drawn=None):
             sep = [(L, b, a, None if drawn is None else bare((L, b, a))) for L, b, a in sorted(C, key=None if drawn is None else lambda c: (bare(c), c))
                    if separates(z, (lambda t: (t.__setitem__((slice(max(0, b[1] - y0), max(0, b[3] - y0)), slice(max(0, b[0] - x0), max(0, b[2] - x0))), False), t)[1])(reg_m.copy()), ids, (x0, y0), partial)]
             print(f"§PW_PASS_CANDIDATES region_box={inside[n]['box']} labels={[round(float(z['at'][i][0]), 2) for i in ids]} separating(L px, box, ax, bare)={sep[:8]}", file=sys.stderr, flush=True)
+            sxy = float(z['K'][0]) * float(z['K'][1])
+            for L, b, a, br in sep:   # §82.0 diagnostic: the room areas each separating strip leaves (label printed m2 -> the m2 of the piece that holds it)
+                t = reg_m.copy(); t[max(0, b[1] - y0):max(0, b[3] - y0), max(0, b[0] - x0):max(0, b[2] - x0)] = False
+                print(f"§PW_PASS_AREAS strip={b} ax={a} bare={br} pieces={piece_areas(z, t, ids, (x0, y0), sxy)}", file=sys.stderr, flush=True)
+        if pick:   # §82.3 rule 2 (amendment 2): every strip that separates competes on how well its pieces match the printed areas; a drawn one wins within 0.05 of the best
+            sxy = float(z['K'][0]) * float(z['K'][1]); groups = {}
+            for c in sorted(set(C)):
+                b = c[1]; t = reg_m.copy(); t[max(0, b[1] - y0):max(0, b[3] - y0), max(0, b[0] - x0):max(0, b[2] - x0)] = False
+                if separates(z, t, ids, (x0, y0), partial): groups.setdefault(bare(c), []).append((area_score(piece_areas(z, t, ids, (x0, y0), sxy)), c[0], c))
+            g = [(q[0], q[1], q[2], b) for b in (False, True) for q in groups.get(b, [])]   # §82.3 amendment 2: every separating strip competes on area; a drawn one wins within 0.05 of the best fit
+            if g:
+                best = min(q[0] for q in g); g.sort(key=lambda q: (not (not q[3] and q[0] <= best + 0.05), q[0], q[1]))
+                sc, L, (_L, (cx0, cy0, cx1, cy1), cax), isbare = g[0]; how = 'bare' if isbare else ('area' if len(g) > 1 else 'drawn')
+                print(f"§PW_PASS_PICK labels={[round(float(z['at'][i][0]), 2) for i in ids]} how={how} of={len(g)} strip={(int(cx0), int(cy0), int(cx1), int(cy1))} ax={cax} score={sc:.3f} next={round(g[1][0], 3) if len(g) > 1 else None}", file=sys.stderr, flush=True)
+                solid[cy0:cy1, cx0:cx1] = True; done.append(L); cuts.append(((cx0, cy0, cx1, cy1), cax, how))
+            else: stuck.add(tuple(ids))
+            continue
         for L, (cx0, cy0, cx1, cy1), cax in sorted(C, key=None if drawn is None else lambda c: (bare(c), c)):
             t = reg_m.copy(); t[max(0, cy0 - y0):max(0, cy1 - y0), max(0, cx0 - x0):max(0, cx1 - x0)] = False
             if separates(z, t, ids, (x0, y0), partial):
-                solid[cy0:cy1, cx0:cx1] = True; done.append(L); cuts.append(((cx0, cy0, cx1, cy1), cax)); break
+                solid[cy0:cy1, cx0:cx1] = True; done.append(L); cuts.append(((cx0, cy0, cx1, cy1), cax, None)); break
         else: stuck.add(tuple(ids))
     return solid, done, len(stuck), cuts
 
@@ -251,7 +319,8 @@ def combined(z, partial=False, drawn=None):
         else: thin.append(((x0, y0, x1, y1), ax))
     O += [(r, ax, 'bridge') for r, ax in kept]; S['+bridge'] = S['collinear'] | paint(walls.shape, kept)
     S['+hairline'], used = hairline_split(z, S['+bridge'], thin, partial); O += [(r, ax, 'separator-hairline') for r, ax in used]
-    S['+pass'], _w, _stuck, cuts = pass_through(z, P, S['+hairline'], partial, drawn); O += [(r, ax, 'separator-pass') for r, ax in cuts]
+    S['+pass'], _w, _stuck, cuts = pass_through(z, P, S['+hairline'], partial, drawn); O += [(r, ax, 'separator-pass') for r, ax, _h in cuts]
+    S['pass_how'] = cuts   # §82.3 each rooms-pass cut and how it was chosen (drawn / area / bare; None outside the rooms pass)
     return S, O
 
 def plan72(job):
