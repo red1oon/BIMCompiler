@@ -154,6 +154,21 @@ Doors, rooms and warehouse bins carry a **label whose code is an id the model al
 
 **Only the id is used.** A label holding a web address, a script or anything the model does not know is refused (*"That label is not in this model."*); nothing is opened or downloaded.
 
+### What is next — built, partly built, planned
+
+What follows is our plan. Each item says what exists today; none of the planned parts is promised by a date.
+
+| | Today | Our plan |
+|---|---|---|
+| **Real NFC tags and RFID gate readers** | Simulated in this proof of concept (`?simreaders=1`). The simulated readers feed the same single entry a real reader will use. | Try real NFC tags on an Android phone (Chrome reads them directly, nothing to install). Then plug a UHF RFID gate reader in through that same entry. Nothing else in the app changes. |
+| **The path from where you scanned** | Off the route, the arrow points from the scanned spot, but the route itself stays the same. | Plan a new route from the scanned room or door. |
+| **Materials for the job: from the model to the site** | **Warehouse half built:** the products and quantities come from the model's own takeoff, priced from the CIDB Malaysia 2024 rate file in RM. They are received into bins, and each pick is issued to the project (the ERP's Issue to Project). | **Site half:** at a scanned element, say how much of its material the project planned and how much was issued. Then ask *"Is a part missing here?"*: **yes** makes a Request at the office, linked to the project and that element, and offers to request the missing part as a new pick. |
+| **Install data at a spot** (tolerances, clearances, install dates) | Not read yet: the extracted models carry none of it. | First extract it from the source IFC (the standard property sets and the clearance zones), never invent it. Then say only what the file holds, for example *"Keep 600 millimetres clear in front."* An element without such data gets nothing. |
+| **A site task list walked by voice** | Site tasks exist as Requests from the Project Order and can be walked on the phone. | Walk the task list by voice through the same yes/no questions. Photos from one walk go to the office together in one email that carries the task number, and the office turns it into a Request. |
+| **Glasses** | Not connected; the phone already sends what they would show. | Pilot the Brilliant Labs Halo straight from the browser over Bluetooth, Android first (see below). |
+
+**Known rough edges we are fixing:** when a door sits right next to a clash, two spoken lines can start at the same moment; and the next step and the *"Are you stopping to work here?"* question are run together without a full stop.
+
 ## AR glasses (planned, not connected yet)
 
 The arrow cue is meant to go to light **display glasses** as well: they show only the arrow, the distance and a short name (for example *Door 3 · 12 m*), so you still see the site around you. The phone keeps the model and does the work; the glasses only show what the phone sends. **No glasses are connected yet.** These are the ones that can show it (market check, 9 December 2026, from vendor pages and press, not tried on a device):
