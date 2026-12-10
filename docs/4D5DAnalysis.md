@@ -249,13 +249,14 @@ Mobile mode granted on-the-fly.
 
 ---
 
-## 6D — Whole-Life Carbon Tab (on trial)
+<a id="6d-whole-life-carbon-tab-on-trial"></a>
 
-> **On trial.** The 6D tab is built and checked but not yet on the live viewer: it arrives when bim-ootb PR #3895 is merged.
-> Testers are welcome: red1org@gmail.com.
+## 6D — Embodied Carbon Tab (on trial)
 
-The 4D / 5D dashboard (`boq_charts.html`) gains a **🌍 6D** tab: the building's **whole-life carbon**, split into the
-life-cycle stages of the European standard EN 15978, from the **real volume of every element** and **official carbon
+> **On trial.** In the viewer since 10 December 2026 (bim-ootb PR #3895). Testers are welcome: red1org@gmail.com.
+
+The 4D / 5D dashboard (`boq_charts.html`) gains a **🌍 6D** tab: the building's **embodied carbon** (the materials part of
+*whole-life carbon*), split into the life-cycle stages of the European standard EN 15978, from the **real volume of every element** and **official carbon
 factors that you load yourself**. Every number on the tab can be opened down to the elements, volumes and factors behind it.
 
 Why it matters: in the EU, from **January 2028** new buildings over 1,000 m² must have their life-cycle carbon calculated
@@ -305,6 +306,8 @@ material volume; they need a per-piece dataset), elements whose mesh is not clos
 - **Layered walls and slabs count as their first layer.** The model file keeps one material per element, the first
   layer's, so a roof with aluminium cladding counts as solid aluminium (measured on the AC11 Institute sample:
   261.9 m³). This is fixed when every layer is extracted with its thickness.
+- **Operational energy and water (stages B6, B7) are not computed:** they need an energy model, which the 3D model
+  does not hold. So the tab shows the embodied part of whole-life carbon, not all of it.
 - Reinforcement steel is not included in concrete.
 - The factors describe German and European production. Elsewhere the result is indicative.
 - The pack is not stored: load it again on each visit.
