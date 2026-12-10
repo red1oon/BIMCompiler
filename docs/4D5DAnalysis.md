@@ -180,6 +180,8 @@ across 48 IFC classes and 6 disciplines.
 
 ### 6D — City-Wide Carbon: 434,460 tCO2e
 
+> **Old method (2026-12-10).** These figures come from `scripts/nD_engine.py`: one carbon factor per IFC class with an assumed specification (ICE v3, e.g. every slab = 250 mm RC). The viewer's 6D tab replaces it: EN 15978 life-cycle modules, the element's real mesh volume, and ÖKOBAUDAT factors loaded by the user (`prompts/EU_COMPLIANCE_STATEMENTS.md` §5.3).
+
 | Discipline | Embodied Carbon (tCO2e) |
 |---|---|
 | ARC | 424,239 |
