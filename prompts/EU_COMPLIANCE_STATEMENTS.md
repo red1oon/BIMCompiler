@@ -11,6 +11,11 @@ Wording is always "supports / provides the data for / indicative", NEVER "compli
 one until §6 marks it verified.
 
 ## ▶ RESUME HERE (2026-12-10, session close)
+**NEXT (2026-12-10, saved before a machine reboot):** (a) guide PR BIMCompiler #1776 (6D renamed "Embodied Carbon", live-since note, AC11
+correction) is on auto-merge; once MERGED, publish from a fresh `origin/master` tree with `scripts/safe_gh_deploy.sh`, FIRST copying the live
+`glassbowl_data.db` into `docs/` (`git show origin/gh-pages:glassbowl_data.db > docs/glassbowl_data.db`; it is git-ignored and the guard ABORTS
+without it), then check https://red1oon.github.io/BIMCompiler/4D5DAnalysis/#6d-embodied-carbon-tab-on-trial (old anchor kept). (b) build §5.6 material
+layers. (c) owner: re-voice film card 18 (AC11 cause)? 6D tab itself MERGED (bim-ootb #3895, 0f237b1e4).
 **State:** 6D tab built (bim-ootb #3895, HELD) · film v1 made, `~/Videos/Whole_Life_Carbon_6D_EN_v1_2026-12-10.mp4` (bim-ootb #3896,
 `prompts/FILM_6D_CARBON.md`; owner: "need not update the film") · user guide LIVE
 https://red1oon.github.io/BIMCompiler/4D5DAnalysis/#6d-whole-life-carbon-tab-on-trial (BIMCompiler #1770, safe deploy PASS).
