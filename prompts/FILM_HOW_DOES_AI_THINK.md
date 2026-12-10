@@ -3,7 +3,7 @@
 # Read the log after every run; the exit code is not evidence.
 
 ## ▶ RESUME HERE — "resume film" / "resume AI think" (session close 2026-12-11)
-**STATUS: Part 1 "It Cannot See" = §SCRIPT v1 (below the v0 table), sources verified, NOT BUILT.** red1 on v1: *"Wow that is a good catch on the blind
+**STATUS (2026-12-11, later): steps 1–2 DONE, Part 1 BUILDING — read §BUILD v1 at the END first.** Was: Part 1 = §SCRIPT v1, NOT BUILT. red1 on v1: *"Wow that is a good catch on the blind
 flight as a nice continuation of the first film angle. It be dramatic to illustrate how the cockpit legendary indicator first came into being."*
 **Next session, in order:**
 1. **The Tao clip.** red1 is clipping + saving the YouTube Short `https://youtube.com/shorts/NCqZ_ciekOI` (red1, 2026-12-11: "will clip and save when u
@@ -174,3 +174,56 @@ New lines:
 Beats moved from Part 1 v0 (cards 10–13), sources H16–H21 above; spine to be written when this part is built: Blender's ceiling (H16) → one web
 page + two databases + SQLite in WASM (H16) → IFC read in the tab by web-ifc WASM (H17) → new axes, new hell: Y-up vs Z-up, the 8.6 m slab, found by
 an independent witness (H18, H19) → anchor ≠ centre found by a log (H20) → far coordinates to 1 mm (H21). Then the series continues with "Mobile".
+
+## §BUILD v1 — Part 1 "It Cannot See": the build spec (2026-12-11, written before the code; resume steps 1–3 done)
+**Step 1 done — the Tao clip (row T0, first-hand).** `~/Videos/simplescreenrecorder-2026-12-11_06.06.29.mp4` (25.75 s) = red1's screen recording of the
+YouTube Short (channel @FoundersonAI), which re-cuts **Conversations with Tyler, Ep. 296 "Terence Tao on Proof, Beauty, and the Future of Mathematics"**,
+published 11 Nov 2026 (recorded 8 Oct 2026), transcript at conversationswithtyler.com/episodes/terence-tao/ (read via the web-fetch agent 2026-12-11).
+ASR (faster-whisper small.en AND medium.en, both): "Getting answers without understanding, which is a very strange **error** to be in." The Short's
+burned-in caption AND the episode transcript both say **"era"** → voiced/captioned as "era" (ASR mishears; two sources agree). Transcript wording:
+| row | words (episode transcript) | clip time | level |
+|---|---|---|---|
+| T0a | "We are getting answers without understanding, which is a very strange era to be in." (the Short starts at "getting") | 3.28–9.06 s | S (his voice) |
+| T0b | "Historically, the only way to make a progress on a difficult mathematical problem was to understand it, and you could communicate these insights to others." | 9.42–16.38 s | S |
+| T0c | "Now we have these machines that can give us answers, but we have to really work much harder than normal to extract out the useful insights from them." | 16.84–25.40 s | S |
+T0 REPLACES T1 (S2) on card 0. Clip frames 0–5.8 s carry a YouTube hover-preview inset (right side) → the glimpse is CROPPED to Tao's face (336×336 at
+218,296 of the 976×848 recording: no YouTube controls, no inset, no Short captions) and padded into the frame; our own guest captions carry his words.
+Glimpse = T0a only, 3.2–9.4 s (6.2 s: one sentence incl. his own 2 s pause — longer than the ~4 s tempo, kept whole: never cut inside his sentence).
+Credits: "third-party clip, Conversations with Tyler (Mercatus Center), via a YouTube Short".
+**Step 2 done — the artificial horizon (rows D6–D9).** ETHW proposal page read first-hand (ethw.org/Milestone-Proposal:First_Blind_Flight:_A_Joint_IEEE-AIAA_Milestone_Proposal,
+rev. 14 Oct 2013); NASM object page (nasm_A19711850000) read; Lockheed Martin, FAA PDF, Pioneers of Flight refused (403, not retried).
+| row | fact (verbatim) | source |
+|---|---|---|
+| D6 | "Elmer Sperry indicated that such an instrument could be built, but instead advised the design and construction of two separate gyroscope based instruments, an artificial horizon display and a directional gyro" — "to be designed and built under the guidance of his son, Elmer, Jr." | ETHW proposal |
+| D7 | "Both instruments depend upon the inertial property of gyroscopes, which maintains them fixed with respect to space" · rotors at "10,000 RPM", spun by air from a venturi | ETHW proposal |
+| D8 | the horizon "was to show a pilot whether the aircraft was flying straight and level, diving or banking" · "Two gyroscope based instruments were developed for the Full Flight Laboratory" | ETHW proposal |
+| D9 | "the generally accepted practice of commercial pilots was to turn back or to cancel a flight in the presence of fog" · many pilots believed flying "by the seat of my pants" was the more important skill | ETHW proposal |
+| D10 | Sperry Gyroscope Co. artificial horizon, 1929, "the first production model, the same type Doolittle used in his historic 1929 'blind flying' test" | NASM nasm_A19711850000 |
+NOT voiced: the inventor year (no page gives one); "Doolittle modified it" (not found); the miniature-aircraft-vs-bar description (not found) — the
+DRAWN dial shows a horizon line that stays level while the drawn plane banks, which is D7+D8 in pictures, not a claim about the 1929 dial face.
+**The humour clip (red1 in #1788: "if only he has known") — Buster Keaton, *Steamboat Bill, Jr.* (1928), the falling house front.** Chosen over
+The Gold Rush (its 1942 re-release is still in copyright; the cabin scene is in both) because it also says "measured". Rows:
+| row | fact | source |
+|---|---|---|
+| K1 | released 12 May 1928, United Artists; dir. Charles Reisner (+ Keaton, uncredited); "The copyright of the film expired in 1956" (not renewed) | en.wikipedia.org/wiki/Steamboat_Bill,_Jr. |
+| K2 | "He used a genuine, two-ton building facade and no trickery." | same, §Stunts |
+| K3 | "The mark on the ground showing Keaton exactly where to stand to avoid being crushed was a nail." | same |
+| K4 | file: Commons "File:Steamboat Bill Jr. (1928).webm" — Public domain (Commons licence field), 528 MB → `~/Videos/film_assets/ai_think_pd/` + LICENCES.tsv. The clip is shown SILENT (the upload's soundtrack may be a later score — not used). | commons.wikimedia.org |
+NOT voiced: "inches from death" (Wikipedia: "It has been claimed"); one take (not found).
+**Record corrections found while building (git read 2026-12-11, `scripts/film_ai_think/logs/sources.log`):**
+- H14 is NOT ddd6771e4. The 11.97 m drift = d2d8c2043 (30 Mar 2026, "IN 11.97m drift (double-walk, pre-existing)"); "the GEO log diagnosed all three
+  anomalies without manual debugging" = docs commit 2b2eb9d71 (30 Mar 2026; fleet: "22/24 ZERO DRIFT"). Card dated MAR 2026.
+- H10 sharper than §HELL said: millimetres at 16:16, back to metres at 16:22 the same day (a9ef4b0 → 78ef022): SIX MINUTES; the first commit cites the
+  comment "# Convert to mm", the second says "Misread … comment".
+- H16 "~500 modifier trees" is NOT in 2bb9335ed; that commit says "BLOCKER: GN Collection Info >7K objects hangs viewport" → voiced as that.
+- H11's first run (d36c64fe7): "98 transforms at origin when geometry is elsewhere" (105 of 139 mismatched) on TB-LKTN.
+- Honest beat R0 (from #1788 KEY ASPECTS 3, kept in Part 1): IfcOpenShell ed990c3e8, Dion Moult, 9 Jun 2023 "Experimental support for storage of IFC
+  in MySQL and SQLite"; red1's first fork commit 23 Oct 2025 (`§S_FIRST_OURS`).
+**Cards (gen_cues.py writes cues_v1.json; [row] = source; every number from figures.py ← logs/sources.log):**
+0 Tao glimpse [T0a] · 1 title [T0, I] · 2 the blind flight [D1–D4] · 3 the artificial horizon [D6–D10] · 4 the suggestion [H0] · 5 geometry hell
+[H3–H6] · 6 the unit war [H1, H7, H8, H10] · 7 Keaton, "if only he had known" [K1–K4] · 8 it cannot feel a turn [W1, W2] · 9 the turn: our own
+instruments [D5, H11] · 10 the Rosetta Stone [H12, H13] · 11 the log that saw [H14a/b] · 12 where the hell lived + the honest beat [#1788 KEY 1,
+R0, I] · 13 coherent in Bonsai, then the ceiling [H9, H15, H16c] · 14 Tao again [T2] · 15 close: Doolittle callback, the pattern, next = the jump
+[D3, I] · 16 credits. "Them vs us" (#1788 KEY 2) stays for 8.2 The PWA Jump.
+**Witnesses (PLAYBOOK D 7):** `§DIAG_SYNC` 0 ESTIMATED · `§PANEL_OVERFLOW`/`§DIAG_TEXT_OVERLAP` none · `film_checks.sh` (decode 0, black none, silence
+only on the credits, video t == D, contact sheet) · `film_asr.py` key phrases in slot · `§VOICE_ASR_TURN` read for mishearings.
