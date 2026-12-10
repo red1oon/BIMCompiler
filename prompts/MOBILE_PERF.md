@@ -21,6 +21,15 @@
 **Parked worktrees (dirty = someone's work, never `--force` remove):** `/tmp/wt-wo43-mailbox` (WO-43 mailbox reader, 9 uncommitted files, not needed) + `/tmp/wt-bc-wo43-guide`; `/tmp/wt-wo37b-sw-phone` (WO-37 PR 2, 7 uncommitted files). `/tmp/wt-film-site-work-ootb` = the film's clean app checkout (detached), keep.
 **Rules paid for (keep):** a PR that must wait for review is a DRAFT (the bot merges green PRs); the `depsReview` stamp is the owner's; no sponsor/client name in public files; a beat/claim is kept only from a `§` line read in a log; read a check against the SCREEN, not only the ledger (rc1's "0 records" passed a ledger-only check); one picture format into ffmpeg concat.
 
+### §OWNER-2026-12-11 — section cut and the audio (V) come BACK on phones
+Owner, 2026-12-11: *"I like to put back the audio 'V' and section cut feature in because it is not heavy."*
+State on bim-ootb main `0f237b1e4` (read 2026-12-11): `viewer/modules.json` flags `viewer/section_cut.js` and `viewer/sfx.js` `"phone":false`
+(also `viewer/grid_scissors.js`, `viewer/civil_sections.js`); `#section-btn` is `display:none` in `viewer.html:642`; `sfx.js:576` = the V toggle.
+**Work order (OPEN, spec first):** flip `section_cut.js` + `sfx.js` back to phone-on (decide with the code whether `grid_scissors.js` is needed
+by the plain section cut — keep `civil_sections.js` off unless it is), un-hide their controls on phones, bump `sw.js`, and prove it with
+`witness_phone_axe.js` on the phone profile: section on/off + slider move + V toggle all work, and print `§BOOT_WEIGHT eager_MB` before/after
+(the owner's reason is "not heavy" — the witness must show the MB they add). WO-7 no longer touches `section`.
+
 ### ▶ ROLES (owner 2026-11-28: *"Tell Fable to be the designer as that requires heavy thinking and alot Sonnet sessions to carry out its instructions"*)
 **Fable = the designer and reviewer of this lane; Sonnet sessions = the builders.** Fable does NOT build the bulk itself. It:
 1. **Designs** — turns the direction into an architecture (phone axe mechanism, steps layer, mission model on WF/Request, arrival + freshness, sync, desktop designer) after reading the code and the iDempiere source, and records the decisions here.
@@ -192,7 +201,7 @@ Each order = WO-2's steps 3–5 for its group (add the group's runs to `_DESK`, 
 | WO-4 ✅ bim-ootb #3513 `§W-PHONE-AXE group=film+filmsound checks=11 fail=0 inconclusive=1 verdict=PASS`, phone boot 9.14 → 7.09 MB | `film` + `filmsound` (note `main.js:15-16`; the storey reveal is read by the film path planner under a silent `typeof` guard — desktop results must be equal, D1) | OPEN |
 | WO-5 ✅ bim-ootb #3514 `§W-PHONE-AXE group=fourd checks=14 fail=0 inconclusive=1 verdict=PASS`, phone boot 7.09 → 6.02 MB | `fourd` (the tasker replaces it on phones; the pill/timeline controls go hidden) | OPEN |
 | WO-6 ✅ bim-ootb #3526 `§W-PHONE-AXE group=still checks=14 fail=0 inconclusive=1 verdict=PASS`, phone boot 6.02 → 4.89 MB | `still` (`sourced_light.js` patches shaders at boot from `viewer/scene.js:44-48` — already under `if (window.SourcedLight)`; the effects pipeline also draws the selection outline: keep whatever P3 shows the outline needs) | OPEN |
-| WO-7 | `grid2d` + `section` | IN PROGRESS 2026-11-29 (WO-33 landed) |
+| WO-7 | `grid2d` + `section` → **`section` REMOVED from this order by the owner (2026-12-11, see §OWNER-2026-12-11 below): section cut STAYS on phones** | IN PROGRESS 2026-11-29 (WO-33 landed); `grid2d` only |
 | WO-8 | `civil` (`rules` done in WO-2) | IN PROGRESS 2026-11-29, after WO-7 |
 | WO-9 | `import` + `export` (whichever of them WO-2 did not already take) | IN PROGRESS 2026-11-29, after WO-8 |
 After WO-9 the target is `§BOOT_WEIGHT eager_MB` ≤ 3.0; print the number, do not tune toward it.
