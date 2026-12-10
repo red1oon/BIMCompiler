@@ -1,0 +1,11 @@
+§DIAG_SYNC card=13 turn=0 "module" heard t=4.73s
+§DIAG_SYNC card=13 turn=0 "test" heard t=6.65s
+§DIAG_SYNC card=13 turn=1 "unit" heard t=8.90s
+§DIAG_SYNC card=13 turn=2 "ceiling" heard t=13.39s
+§DIAG_SYNC card=13 turn=2 "hung" heard t=16.13s
+§DIAG_TEXT_OVERLAP bonsai t=8.96s texts=6 none
+§DIAG_TEXT_OVERLAP bonsai t=15.23s texts=6 none
+§DIAG_TEXT_OVERLAP bonsai t=17.88s texts=6 none
+§DIAG_FRAMES bonsai n=430 ffmpeg_rc=0 
+§DIAG_DURATION bonsai 17.916667s card=13 voice_span=17.918s
+§PANEL_OVERFLOW bonsai none

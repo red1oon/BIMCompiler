@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+# ⚠ DO NOT REMOVE — Scope: prompts/FILM_HOW_DOES_AI_THINK.md §BUILD v1 (Part 1 "It Cannot See"). Writes cues_v1.json for voice.py/train.py.
+# Every voiced line traces to a spec row (T*, D*, K*, H*, W*, R0, I); EVERY number/date from figures.M (= logs/sources.log) — none typed here.
+# Respellings live in pron only; subtitles keep the written form. Read the §CUES line after a run.
+import json, os
+from figures import M, words, about, dmy
+P = os.path.expanduser('~/Videos/film_assets/ai_think/'); PD = os.path.expanduser('~/Videos/film_assets/ai_think_pd/')
+OFFW, GREY = '#F3EEE8', '#8a94a6'
+def video(p, ss=0, t=None): return {'type': 'video', 'path': p, 'ss': ss, 't': t}
+def text(lines): return {'type': 'text', 'lines': lines}
+PRON = {'SQLite': 'S. Q. Lite', 'IFC': 'I. F. C.', 'IfcOpenShell': 'I. F. C. Open Shell', '"convert to mm"': 'convert to millimetres', 'Quanta': 'Kwanta'}   # whole-phrase keys only: voice.py replaces substrings (a bare 'mm' would hit "commit")
+X = words(M['h1_x'])                                   # "one thousand" — the factor every /1000 commit names
+cards = [
+ dict(kicker='NOV 2026  ·  TERENCE TAO', headline='Conversations with Tyler, Ep. 296', media=video(PD + 'tao_glimpse.mp4'),
+      source='conversationswithtyler.com/episodes/terence-tao (11 Nov 2026) · clip via a YouTube Short · words checked against the episode transcript',
+      captions=[[0.05, 2.30, '…getting answers without understanding,'], [2.30, 6.15, 'which is a very strange era to be in.']]),
+ dict(kicker='BIM-OOTB  ·  A SHORT FILM', headline='', source='', hold=2.0, media=video(P + 'p_title.mp4'),
+      say=['M: Answers without understanding. Terence Tao calls it a very strange era.',
+           'M: A language model can solve things. But it cannot see.',
+           'M: This is how we found that out, the hard way, and what we built so it would not matter.']),
+ dict(kicker='24 SEP 1929  ·  THE BLIND FLIGHT', headline='Mitchel Field, New York', media=video(P + 'p_flight.mp4'),
+      source='IEEE Milestone citation, ethw.org "First Blind Takeoff, Flight and Landing, 1929" · drawing, not a photograph',
+      say=['M: First, a pilot who could not see.', 'M: On the twenty-fourth of September 1929, at Mitchel Field in New York, Jimmy Doolittle took off, flew a set course and landed, with a hood over his cockpit.',
+           'M: Fifteen minutes, by instruments alone.', 'F: And the other pilot?', 'M: He kept his hands up outside the cockpit, to show he was not flying.']),
+ dict(kicker='1929  ·  THE ARTIFICIAL HORIZON', headline='a gyroscope that holds still', media=video(P + 'p_horizon.mp4'),
+      source='ETHW, First Blind Flight milestone proposal (Sperry, gyroscopes, 10,000 RPM, fog) · NASM object A19711850000 · drawing, not the 1929 dial face',
+      say=['F: Where did his instruments come from?',
+           'M: Elmer Sperry advised two gyroscope instruments, built under the guidance of his son, Elmer Junior. One was the artificial horizon.',
+           'M: A gyroscope spinning ten thousand times a minute stays fixed in space, while the plane tilts around it. So the dial shows straight and level, diving, or banking.',
+           'M: Before that, many pilots trusted the seat of their pants. And in fog, airline pilots turned back.']),
+ dict(kicker='OCT 2025  ·  THE SUGGESTION', headline='IFC into SQLite', media=video(P + 'p_suggest.mp4'),
+      source="red1's own words, prompts/FILM_NARRATION.md (written 4 Oct 2026)",
+      say=['M: In October 2025, Claude suggested I take IFC building models and keep their shapes in SQLite.', 'M: A good idea. Then we hit geometry hell.', 'F: Geometry hell?']),
+ dict(kicker='23–26 OCT 2025  ·  GEOMETRY HELL', headline='one week, redrawn', media=video(P + 'p_hell.mp4'),
+      source='illustration of real failures · IfcOpenShell fork commits c861f61f5, 852f3eca7, 91cb99e6e, bcfaeb9e1 (sources.log)',
+      say=['M: Here is one week of it, redrawn.', f'M: A building {X} times too big, piled on the origin.',
+           f'M: The same building {M["h3_cm"].replace("-", " to ")} centimetres tall.',
+           f'M: Its boxes drawn {words(M["h5_km"])} kilometres away. The commit called it Apollo 13.', 'M: And parts with gaps between them.',
+           'F: How did you find them?', 'M: Each of them, first, by looking at the screen.']),
+ dict(kicker='OCT – NOV 2025  ·  THE UNIT WAR', headline='millimetres or metres?', media=video(P + 'p_unitwar.mp4'),
+      source='IfcOpenShell fork fd987677f, 97dc5de43, 9381904dd · 2Dto3D a9ef4b0 → 78ef022 (sources.log)',
+      say=[f'M: Next came a war over units. The code assumed millimetres; the database held metres. Defaults came out {X} times too big.',
+           f'M: So the model divided by {X}. Later, that divide was the bug: everything {X} times too small.',
+           f'M: {words(M["h7_h8_days"]).capitalize()} days on, the same divide came back in another view, and crashed the program.',
+           f'M: Once it switched to millimetres because one comment in the code said "convert to mm". {words(M["h10_min"]).capitalize()} minutes later it switched back.',
+           'F: It read the label, not the thing.', 'M: Exactly. It reads words. It does not see shapes.']),
+ dict(kicker='1928  ·  BUSTER KEATON', headline='if only he had known', media=video(PD + 'keaton_facade.mp4'),
+      source='Steamboat Bill, Jr. (United Artists, 1928), public domain · Wikimedia Commons · facts: Wikipedia, "Stunts"',
+      say=['M: Like Buster Keaton in 1928: standing in the street, with no idea what is falling behind him.',
+           'M: Keaton walked away. Not luck. The house front was real, two tons of it, and a nail in the ground marked exactly where he had to stand.',
+           'F: He measured.', 'M: He measured. Our model never did.']),
+ dict(kicker='21 APR 2026  ·  IT CANNOT FEEL A TURN', headline='walk mode, on a phone', media=video(P + 'p_walk.mp4'),
+      source='bim-compiler 82285eb80 (11:29) and 88c49ce64 (21:04), 21 Apr 2026 · the full story: Part 3, Mobile',
+      say=['M: The same blindness came back on a phone. Walk mode turned the wrong way, so the model flipped a sign in maths that was already right.',
+           'M: The real fault was elsewhere, and it took a person holding the phone to prove it. That story comes later.']),
+ dict(kicker='4 FEB 2026  ·  THE TURN', headline='we gave it instruments', media=video(P + 'p_turn.mp4'),
+      source='bim-compiler d36c64fe7 "catches the transforms at origin bug mathematically without visual inspection" · Doolittle\'s panel: ETHW',
+      say=['M: Doolittle had an artificial horizon, a gyro, an altimeter and a radio beam. So we built our own instruments.',
+           f'M: In February 2026 came the first check that finds a misplaced building with arithmetic, with nobody looking. On its first run, {words(M["h11_origin"])} parts sat at the origin while their shapes were somewhere else.',
+           'F: A check instead of eyes.', 'M: Yes. If it cannot see, it must measure.']),
+ dict(kicker='MAR 2026  ·  THE ROSETTA STONE', headline='take it apart, put it back, compare', media=video(P + 'p_rosetta.mp4'),
+      source=f'bim-compiler 9d01932bd (SH={M["h12_sh"]}, DX={M["h12_dx"]}, {M["h12_delta"]} delta) · eaf958d70 ({M["h13_el"]:,} elements, ~{M["h13_m"]} m)',
+      say=['M: I took real buildings as Rosetta Stones: take each one apart into a recipe, put it back together, and compare every element with the original.',
+           f'M: In March, on two houses of {words(M["h12_sh"])} and {words(M["h12_dx"])} elements, the difference was zero.',
+           f'M: {words(M["h12_h13_days"]).capitalize()} days later, a test found what no one had seen: all {words(M["h13_el"])} elements of a terminal building shifted by about {words(M["h13_m"])} metres.',
+           'M: Invisible on screen. Obvious to the test.']),
+ dict(kicker='30 MAR 2026  ·  THE LOG THAT SAW', headline=f'{M["h14_zero"]} of {M["h14_of"]} buildings: zero drift', media=video(P + 'p_log.mp4'),
+      source='bim-compiler d2d8c2043 (fleet GEO summary) · 2b2eb9d71 "the GEO log diagnosed all three anomalies without manual debugging"',
+      say=[f'M: By the end of March, the log itself was an instrument. {words(M["h14_of"]).capitalize()} buildings were walked, and {words(M["h14_zero"])} drifted by zero.',
+           f'M: One of the others was off by {about(M["h14_m"])} metres: the same part walked twice. The log showed it. No debugging.']),
+ dict(kicker='LOOKING BACK  ·  WHERE THE HELL LIVED', headline='in the seams', media=video(P + 'p_seams.mp4'),
+      source=f'our reading of §HELL · IfcOpenShell ed990c3e8, Dion Moult, {dmy(M["r0_date"]).title()}: "storage of IFC in MySQL and SQLite"',
+      say=['M: Looking back, the hell lived in the seams: between what one piece of code wrote, and what the next one assumed.',
+           'M: Which unit? Which origin? Nothing said, so every reader guessed. And the model could not see that the guess was wrong.',
+           f'M: And honestly, part of it was avoidable. In June 2023, Dion Moult had already put IFC into SQLite in IfcOpenShell, in the open, {about(M["r0_years"])} years before we started.',
+           'M: We invented our own form, and paid at every joint.']),
+ dict(kicker='NOV 2025 – APR 2026  ·  COHERENT IN BONSAI', headline='one place for coordinates', media=video(P + 'p_bonsai.mp4'),
+      source='IfcOpenShell fork 15e83cd22 (coordinate_utils.py) · bim-compiler 5306ad9ed (reads IFC LENGTHUNIT) · 2bb9335ed (">7K objects hangs viewport")',
+      say=['M: Inside Blender and Bonsai, it finally held together. One module for coordinates, with a test that guards it.',
+           'M: And the file\'s own unit, read once from the file, never guessed.',
+           f'M: Then Blender itself hit a ceiling: more than {words(M["h16_obj"])} objects hung the viewport.']),
+ dict(kicker='APR 2026  ·  TERENCE TAO, AGAIN', headline='in Quanta Magazine', media=video(P + 'p_tao2.mp4'),
+      source='Quanta Magazine, "The AI Revolution in Math Has Arrived", K. Kakaes, 13 Apr 2026 (his words as quoted there)',
+      say=['F: Terence Tao again, in Quanta Magazine: AI without validation is too unreliable to be of use in any serious application.',
+           'M: That is our answer. It does not see, so it must measure: tests, logs, witnesses.']),
+ dict(kicker='THE PATTERN', headline='found by looking  →  found by measuring', media=video(P + 'p_close.mp4'), hold=3.0,
+      source='§HELL: 2025 failures first seen by a person · 2026 failures found by a test, a log, a witness',
+      say=['M: Doolittle never saw the runway. He landed anyway, because he trusted his instruments.',
+           'M: The model never learned to see. We stopped asking it to look.', 'M: Next: the jump to the browser.']),
+ dict(kicker='CREDITS', headline='Sources', hold=9.0, source='Voices: Kokoro (synthetic) · Words: Redhuan D. Oon · every date and number: scripts/film_ai_think/logs/sources.log',
+      media=text([['Terence Tao, Conversations with Tyler Ep. 296 (Mercatus Center, 2026) · third-party clip, via a YouTube Short', 20, OFFW],
+                  ['Terence Tao in Quanta Magazine (K. Kakaes, 13 Apr 2026)', 20, OFFW],
+                  ['IEEE Milestone: First Blind Takeoff, Flight and Landing, 1929 (ETHW) · Smithsonian NASM, Sperry artificial horizon', 20, OFFW],
+                  ['Buster Keaton, Steamboat Bill, Jr. (1928), public domain, via Wikimedia Commons', 20, OFFW],
+                  ['Dion Moult, IfcOpenShell / Bonsai · our git history: IfcOpenShell fork, 2Dto3D, bim-compiler', 20, OFFW],
+                  ['drawings are illustrations of real failures, not screenshots', 20, GREY],
+                  ['the two voices in this film are synthetic', 20, GREY]])),
+]
+for c in cards:
+    if c.get('say'): c['pron'] = dict(PRON)
+json.dump({'_note': 'generated by gen_cues.py — edit that, not this', 'cards': cards}, open(os.path.join(os.path.dirname(__file__) or '.', 'cues_v1.json'), 'w'), indent=1)
+nw = sum(len(l.split(':', 1)[1].split()) for c in cards for l in c.get('say', []))
+print(f'§CUES cards={len(cards)} voiced={sum(1 for c in cards if c.get("say"))} words={nw}')

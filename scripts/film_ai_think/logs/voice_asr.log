@@ -1,0 +1,169 @@
+§VOICE_ASR_TURN card=1.0 M
+  said : Answers without understanding. Terence Tao calls it a very strange era.
+  heard: answers without understanding. Terrence Tau calls it a very strange era.
+§VOICE_ASR_TURN card=1.1 M
+  said : A language model can solve things. But it cannot see.
+  heard: A language model can solve things, but it cannot see.
+§VOICE_ASR_TURN card=1.2 M
+  said : This is how we found that out, the hard way, and what we built so it would not matter.
+  heard: This is how we found that out, the hard way, and what we built so it would not matter.
+§VOICE_ASR_TURN card=2.0 M
+  said : First, a pilot who could not see.
+  heard: First, a pilot who could not see.
+§VOICE_ASR_TURN card=2.1 M
+  said : On the twenty-fourth of September 1929, at Mitchel Field in New York, Jimmy Doolittle took off, flew a set course and landed, with a hood over his cockpit.
+  heard: On the 24th of September, 1929, at Mitchell Field in New York, Jimmy Doolittle took off, flew a set course and landed with a hood over his cockpit.
+§VOICE_ASR_TURN card=2.2 M
+  said : Fifteen minutes, by instruments alone.
+  heard: 15 minutes by instruments alone.
+§VOICE_ASR_TURN card=2.3 F
+  said : And the other pilot?
+  heard: and the other pilot.
+§VOICE_ASR_TURN card=2.4 M
+  said : He kept his hands up outside the cockpit, to show he was not flying.
+  heard: He kept his hands up outside the cockpit to show he was not flying.
+§VOICE_ASR_TURN card=3.0 F
+  said : Where did his instruments come from?
+  heard: Where did his instruments come from?
+§VOICE_ASR_TURN card=3.1 M
+  said : Elmer Sperry advised two gyroscope instruments, built under the guidance of his son, Elmer Junior. One was the artificial horizon.
+  heard: Elmer Sperry advised two gyroscope instruments, built under the guidance of his son, Elmer Jr. One was the artificial horizon.
+§VOICE_ASR_TURN card=3.2 M
+  said : A gyroscope spinning ten thousand times a minute stays fixed in space, while the plane tilts around it. So the dial shows straight and level, diving, or banking.
+  heard: A gyroscope spinning 10,000 times a minute stays fixed in space while the plane tilts around it. So, the dial shows straight and level diving or banking.
+§VOICE_ASR_TURN card=3.3 M
+  said : Before that, many pilots trusted the seat of their pants. And in fog, airline pilots turned back.
+  heard: Before that, many pilots trusted the seat of their pants, and in fog, airline pilots turned back.
+§VOICE_ASR_TURN card=4.0 M
+  said : In October 2025, Claude suggested I take IFC building models and keep their shapes in SQLite.
+  heard: In October 2025, Claude suggested I take I. FC, building models and keep their shapes in S, Q, light.
+§VOICE_ASR_TURN card=4.1 M
+  said : A good idea. Then we hit geometry hell.
+  heard: a good idea, then we hit geometry hell.
+§VOICE_ASR_TURN card=4.2 F
+  said : Geometry hell?
+  heard: Geometry hell.
+§VOICE_ASR_TURN card=5.0 M
+  said : Here is one week of it, redrawn.
+  heard: Here is one week of it redrawn.
+§VOICE_ASR_TURN card=5.1 M
+  said : A building one thousand times too big, piled on the origin.
+  heard: A building one thousand times too big, piled on the origin.
+§VOICE_ASR_TURN card=5.2 M
+  said : The same building 3 to 5 centimetres tall.
+  heard: the same building, three to five centimeters tall.
+§VOICE_ASR_TURN card=5.3 M
+  said : Its boxes drawn fifty kilometres away. The commit called it Apollo 13.
+  heard: its boxes drawn 50 kilometers away. The commit called it Apollo 13.
+§VOICE_ASR_TURN card=5.4 M
+  said : And parts with gaps between them.
+  heard: and parts with gaps between them.
+§VOICE_ASR_TURN card=5.5 F
+  said : How did you find them?
+  heard: How did you find them?
+§VOICE_ASR_TURN card=5.6 M
+  said : Each of them, first, by looking at the screen.
+  heard: each of them first by looking at the screen.
+§VOICE_ASR_TURN card=6.0 M
+  said : Next came a war over units. The code assumed millimetres; the database held metres. Defaults came out one thousand times too big.
+  heard: Next came a war over units. The code assumed millimeters. The database held meters. Defaults came out 1,000 times too big.
+§VOICE_ASR_TURN card=6.1 M
+  said : So the model divided by one thousand. Later, that divide was the bug: everything one thousand times too small.
+  heard: so the model divided by 1,000. Later, that divide was the bug, everything 1,000 times too small.
+§VOICE_ASR_TURN card=6.2 M
+  said : Two days on, the same divide came back in another view, and crashed the program.
+  heard: Two days on, the same divide came back in another view and crashed the program.
+§VOICE_ASR_TURN card=6.3 M
+  said : Once it switched to millimetres because one comment in the code said "convert to mm". Six minutes later it switched back.
+  heard: Once it switched to millimeters because one comment in the code said convert to millimeters. Six minutes later, it switched back.
+§VOICE_ASR_TURN card=6.4 F
+  said : It read the label, not the thing.
+  heard: It read the label, not the thing.
+§VOICE_ASR_TURN card=6.5 M
+  said : Exactly. It reads words. It does not see shapes.
+  heard: Exactly. It reads words. It does not see shapes.
+§VOICE_ASR_TURN card=7.0 M
+  said : Like Buster Keaton in 1928: standing in the street, with no idea what is falling behind him.
+  heard: like Buster Keaton in 1928, standing in the street with no idea what is falling behind him.
+§VOICE_ASR_TURN card=7.1 M
+  said : Keaton walked away. Not luck. The house front was real, two tons of it, and a nail in the ground marked exactly where he had to stand.
+  heard: Keaton walked away, not luck. The house front was real, two tons of it, and a nail in the ground marked exactly where he had to stand.
+§VOICE_ASR_TURN card=7.2 F
+  said : He measured.
+  heard: He measured.
+§VOICE_ASR_TURN card=7.3 M
+  said : He measured. Our model never did.
+  heard: He measured, our model never did.
+§VOICE_ASR_TURN card=8.0 M
+  said : The same blindness came back on a phone. Walk mode turned the wrong way, so the model flipped a sign in maths that was already right.
+  heard: The same blindness came back on a phone. Walk mode turned the wrong way, so the model flipped a sign in maths that was already right.
+§VOICE_ASR_TURN card=8.1 M
+  said : The real fault was elsewhere, and it took a person holding the phone to prove it. That story comes later.
+  heard: The real fault was elsewhere, and it took a person holding the phone to prove it. That story comes later.
+§VOICE_ASR_TURN card=9.0 M
+  said : Doolittle had an artificial horizon, a gyro, an altimeter and a radio beam. So we built our own instruments.
+  heard: Doolittle had an artificial horizon, a gyro, an altimeter, and a radio beam. So we built our own instruments.
+§VOICE_ASR_TURN card=9.1 M
+  said : In February 2026 came the first check that finds a misplaced building with arithmetic, with nobody looking. On its first run, ninety-eight parts sat at the origin while their shapes were somewhere else.
+  heard: In February 2026 came the first check that finds a misplaced building with arithmetic with nobody looking. On its first run, 98 parts sat at the origin while their shapes were somewhere else.
+§VOICE_ASR_TURN card=9.2 F
+  said : A check instead of eyes.
+  heard: A check instead of eyes.
+§VOICE_ASR_TURN card=9.3 M
+  said : Yes. If it cannot see, it must measure.
+  heard: Yes, if it cannot see, it must measure.
+§VOICE_ASR_TURN card=10.0 M
+  said : I took real buildings as Rosetta Stones: take each one apart into a recipe, put it back together, and compare every element with the original.
+  heard: I took real buildings as Rosetta Stones, take each one apart into a recipe, put it back together, and compare every element with the original.
+§VOICE_ASR_TURN card=10.1 M
+  said : In March, on two houses of fifty-five and one thousand and ninety-nine elements, the difference was zero.
+  heard: In March, on two houses of 55 and 1,099 elements, the difference was zero.
+§VOICE_ASR_TURN card=10.2 M
+  said : Eleven days later, a test found what no one had seen: all forty-eight thousand four hundred and twenty-eight elements of a terminal building shifted by about one hundred and sixty metres.
+  heard: Eleven days later, a test found what no one had seen. All 48,428 elements of a terminal building shifted by about 160 meters.
+§VOICE_ASR_TURN card=10.3 M
+  said : Invisible on screen. Obvious to the test.
+  heard: invisible on screen, obvious to the test.
+§VOICE_ASR_TURN card=11.0 M
+  said : By the end of March, the log itself was an instrument. Twenty-four buildings were walked, and twenty-two drifted by zero.
+  heard: By the end of March, the log itself was an instrument. 24 buildings were walked and 22 drifted by zero.
+§VOICE_ASR_TURN card=11.1 M
+  said : One of the others was off by nearly twelve metres: the same part walked twice. The log showed it. No debugging.
+  heard: One of the others was off by nearly 12 meters. The same part walked twice. The log showed it, no debugging.
+§VOICE_ASR_TURN card=12.0 M
+  said : Looking back, the hell lived in the seams: between what one piece of code wrote, and what the next one assumed.
+  heard: Looking back, the hell lived in the seams. Between what one piece of code wrote and what the next one assumed.
+§VOICE_ASR_TURN card=12.1 M
+  said : Which unit? Which origin? Nothing said, so every reader guessed. And the model could not see that the guess was wrong.
+  heard: which unit, which origin, nothing said so every reader guessed, and the model could not see that the guess was wrong.
+§VOICE_ASR_TURN card=12.2 M
+  said : And honestly, part of it was avoidable. In June 2023, Dion Moult had already put IFC into SQLite in IfcOpenShell, in the open, just over two years before we started.
+  heard: And honestly, part of it was avoidable. In June, 2023, Dionne Molt had already put I, FC, into SQ, light in I, FC, open shell in the open just over two years before we started.
+§VOICE_ASR_TURN card=12.3 M
+  said : We invented our own form, and paid at every joint.
+  heard: We invented our own form and paid at every joint.
+§VOICE_ASR_TURN card=13.0 M
+  said : Inside Blender and Bonsai, it finally held together. One module for coordinates, with a test that guards it.
+  heard: Inside Blender and Bonsai, it finally held together. One module for coordinates with a test that guards it.
+§VOICE_ASR_TURN card=13.1 M
+  said : And the file's own unit, read once from the file, never guessed.
+  heard: and the file's own unit. Read once from the file, never guessed.
+§VOICE_ASR_TURN card=13.2 M
+  said : Then Blender itself hit a ceiling: more than seven thousand objects hung the viewport.
+  heard: Then Blender itself hit a ceiling. More than 7,000 objects hung the viewport.
+§VOICE_ASR_TURN card=14.0 F
+  said : Terence Tao again, in Quanta Magazine: AI without validation is too unreliable to be of use in any serious application.
+  heard: Terrence Tau again, in Quanta Magazine. AI without validation is too unreliable to be of use in any serious application.
+§VOICE_ASR_TURN card=14.1 M
+  said : That is our answer. It does not see, so it must measure: tests, logs, witnesses.
+  heard: That is our answer. It does not see so it must measure, tests, logs, witnesses.
+§VOICE_ASR_TURN card=15.0 M
+  said : Doolittle never saw the runway. He landed anyway, because he trusted his instruments.
+  heard: Doolittle never saw the runway. He landed anyway because he trusted his instruments.
+§VOICE_ASR_TURN card=15.1 M
+  said : The model never learned to see. We stopped asking it to look.
+  heard: The model never learned to see. We stopped asking it to look.
+§VOICE_ASR_TURN card=15.2 M
+  said : Next: the jump to the browser.
+  heard: Next, the jump to the browser.
+§VOICE_WORDS cards=15 words=821
