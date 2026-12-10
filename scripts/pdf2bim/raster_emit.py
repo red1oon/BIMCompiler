@@ -434,6 +434,8 @@ for q in ST:
         D_ = g['door_dflt']; r = D_['w']; hx, hy = g['a'], -(G_['yS'] - G_['tS']); fam = fid_of(r, G_['tS'], D_['h'])
         body_[g['_span'][0]:g['_span'][1]] = ['0', 'ARC', '8', 'A-DOOR-DFLT', '10', f'{hx:.1f}', '20', f'{hy:.1f}', '30', '0', '40', f'{r:.1f}', '50', '0', '51', '90']
         m_ = math.radians(45); add_ += tx(hx + r / 2 * math.sqrt(2) * math.cos(m_), hy + r / 2 * math.sqrt(2) * math.sin(m_), f'@TAG=door,{fam}') + tx(-6000, -4000, f"@SCHEDULE={fam},door,{r},{D_['h']}")
+        kx, ky = hx + r / 3 * math.sqrt(2) * math.cos(m_), hy + r / 3 * math.sqrt(2) * math.sin(m_); add_ += tx(kx, ky, '@KIND=door,inferred', by='')   # §82.2 (c) / bim-ootb §L59: the KIND is this writer's inference (yellow, switchable), not a drawing fact
+        log(f"§RASTER_EMIT_KIND_MARK GARAGE S @KIND=door,inferred at ({kx:.1f},{ky:.1f}) inside the swing box (hinge {hx},{hy} r {r})")
         want_['A-GLAZ'] -= 1; want_['A-DOOR-DFLT'] = want_.get('A-DOOR-DFLT', 0) + 1
         log(f"§RASTER_EMIT_DOOR_DFLT GARAGE S x_mm={g['a']}..{g['b']} hinge=({hx},{hy}) arc=0..90 family={fam} (not in the live library: binds by size) height={D_['h']} layer=A-DOOR-DFLT (yellow)")
     if any(g.get('door_dflt') for g in (G_['win'] if G_ else [])): add_ += tx(-6000, -3700, '@LAYER=A-DOOR-DFLT,opening')
