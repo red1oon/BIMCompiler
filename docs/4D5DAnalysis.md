@@ -303,9 +303,13 @@ material volume; they need a per-piece dataset), elements whose mesh is not clos
 
 ### What it does not do yet
 
-- **Layered walls and slabs count as their first layer.** The model file keeps one material per element, the first
-  layer's, so a roof with aluminium cladding counts as solid aluminium (measured on the AC11 Institute sample:
-  261.9 m³). This is fixed when every layer is extracted with its thickness.
+- **Layered walls, floors and roofs count as one material.** The model file keeps one material per element: the first
+  layer's, or the wall type's name. On the BimWhale Basic sample the roof is sheet metal 20 mm, tar paper 5 mm and timber
+  boards 13 mm, but all of it counts as metal; the Duplex walls count as brick through their whole thickness. This is
+  fixed when every layer is extracted with its thickness.
+- **The tab reports what the model says.** If the model gives a thick element a metal, the carbon follows: on the AC11
+  Institute sample the source file gives 21 roof slabs (about 0.4 m thick) the single material "Aluminium", so they count
+  as 261.9 m³ of aluminium. Check the material of the largest lines in the drill-down.
 - **Operational energy and water (stages B6, B7) are not computed:** they need an energy model, which the 3D model
   does not hold. So the tab shows the embodied part of whole-life carbon, not all of it.
 - Reinforcement steel is not included in concrete.
