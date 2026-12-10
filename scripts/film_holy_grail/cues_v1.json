@@ -75,10 +75,7 @@
     "2019": "twenty nineteen",
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
-    "COSMOS": "Cosmos",
-    "IFC": "I. F. C.",
-    "FedEx": "Fed Ex",
-    "iPod": "eye-pod"
+    "IFC": "I. F. C."
    }
   },
   {
@@ -118,10 +115,7 @@
     "2019": "twenty nineteen",
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
-    "COSMOS": "Cosmos",
-    "IFC": "I. F. C.",
-    "FedEx": "Fed Ex",
-    "iPod": "eye-pod"
+    "IFC": "I. F. C."
    }
   },
   {
@@ -172,10 +166,7 @@
     "2019": "twenty nineteen",
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
-    "COSMOS": "Cosmos",
-    "IFC": "I. F. C.",
-    "FedEx": "Fed Ex",
-    "iPod": "eye-pod"
+    "IFC": "I. F. C."
    }
   },
   {
@@ -218,10 +209,7 @@
     "2019": "twenty nineteen",
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
-    "COSMOS": "Cosmos",
-    "IFC": "I. F. C.",
-    "FedEx": "Fed Ex",
-    "iPod": "eye-pod"
+    "IFC": "I. F. C."
    }
   },
   {
@@ -249,6 +237,44 @@
      9.5,
      10.9,
      "Steve Jobs: \u201cThis is one device.\u201d"
+    ]
+   ]
+  },
+  {
+   "kicker": "MACWORLD 2007  \u00b7  STEVE JOBS",
+   "headline": "\u201ciPhone runs OS X\u201d",
+   "source": "Macworld San Francisco keynote, 9 January 2007 \u00b7 clip as found on YouTube (one pause cut)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/holy_grail_clips/J2_Jobs2007_RunsOSX.mp4",
+    "ss": 0,
+    "t": null
+   },
+   "captions": [
+    [
+     0.0,
+     0.9,
+     "Steve Jobs: \u201cNow, how do we do this?\u201d"
+    ],
+    [
+     0.96,
+     4.0,
+     "Steve Jobs: \u201cWell, we start with a strong foundation.\u201d"
+    ],
+    [
+     5.1,
+     6.8,
+     "Steve Jobs: \u201ciPhone runs OS X.\u201d"
+    ],
+    [
+     6.9,
+     12.9,
+     "Steve Jobs: \u201cWhy would we want to run such a sophisticated operating system on a mobile device?\u201d"
+    ],
+    [
+     13.0,
+     15.0,
+     "Steve Jobs: \u201cWell, because it\u2019s got everything we need.\u201d"
     ]
    ]
   },
@@ -288,10 +314,7 @@
     "2019": "twenty nineteen",
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
-    "COSMOS": "Cosmos",
-    "IFC": "I. F. C.",
-    "FedEx": "Fed Ex",
-    "iPod": "eye-pod"
+    "IFC": "I. F. C."
    }
   },
   {
@@ -316,10 +339,7 @@
     "2019": "twenty nineteen",
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
-    "COSMOS": "Cosmos",
-    "IFC": "I. F. C.",
-    "FedEx": "Fed Ex",
-    "iPod": "eye-pod"
+    "IFC": "I. F. C."
    }
   },
   {
@@ -345,10 +365,7 @@
     "2019": "twenty nineteen",
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
-    "COSMOS": "Cosmos",
-    "IFC": "I. F. C.",
-    "FedEx": "Fed Ex",
-    "iPod": "eye-pod"
+    "IFC": "I. F. C."
    }
   },
   {
@@ -373,11 +390,41 @@
     "2019": "twenty nineteen",
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
-    "COSMOS": "Cosmos",
-    "IFC": "I. F. C.",
-    "FedEx": "Fed Ex",
-    "iPod": "eye-pod"
+    "IFC": "I. F. C."
    }
+  },
+  {
+   "kicker": "LOCAL-FIRST  \u00b7  A MINI-DOC",
+   "headline": "the server only passes the envelopes",
+   "source": "CultRepo, \u201cLocal-First Software: Taking Back Control of Our Data\u201d (mini-doc) \u00b7 clip as found on YouTube",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/holy_grail_clips/K2_LocalFirst_EncryptedBlobs.mp4",
+    "ss": 0,
+    "t": null
+   },
+   "captions": [
+    [
+     0.0,
+     5.2,
+     "\u201c\u2026enabled by having less of the app run on the server\u201d"
+    ],
+    [
+     5.2,
+     7.6,
+     "\u201cand more of the app run on your local device.\u201d"
+    ],
+    [
+     8.2,
+     13.4,
+     "\u201cIt means we can actually make the data encrypted in such a way that the server can\u2019t even see the content of your files.\u201d"
+    ],
+    [
+     13.9,
+     19.3,
+     "\u201cThe server then is only involved in synchronizing some encrypted blobs from one device to another.\u201d"
+    ]
+   ]
   },
   {
    "kicker": "OURS  \u00b7  4 DECEMBER 2026",
@@ -401,10 +448,7 @@
     "2019": "twenty nineteen",
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
-    "COSMOS": "Cosmos",
-    "IFC": "I. F. C.",
-    "FedEx": "Fed Ex",
-    "iPod": "eye-pod"
+    "IFC": "I. F. C."
    }
   },
   {
@@ -446,10 +490,7 @@
     "2019": "twenty nineteen",
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
-    "COSMOS": "Cosmos",
-    "IFC": "I. F. C.",
-    "FedEx": "Fed Ex",
-    "iPod": "eye-pod"
+    "IFC": "I. F. C."
    }
   },
   {
@@ -494,10 +535,8 @@
     "2019": "twenty nineteen",
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
-    "COSMOS": "Cosmos",
     "IFC": "I. F. C.",
-    "FedEx": "Fed Ex",
-    "iPod": "eye-pod"
+    "unladen": "un-laden"
    }
   },
   {
@@ -535,10 +574,7 @@
     "2019": "twenty nineteen",
     "SQLite": "S. Q. Lite",
     "ERP": "E. R. P.",
-    "COSMOS": "Cosmos",
-    "IFC": "I. F. C.",
-    "FedEx": "Fed Ex",
-    "iPod": "eye-pod"
+    "IFC": "I. F. C."
    }
   },
   {
@@ -550,6 +586,11 @@
     "lines": [
      [
       "Clips: Monty Python and the Holy Grail (1975) \u00b7 Apple Macworld keynote, 9 Jan 2007",
+      24,
+      "#F3EEE8"
+     ],
+     [
+      "CultRepo, Local-First Software: Taking Back Control of Our Data (mini-doc)",
       24,
       "#F3EEE8"
      ],

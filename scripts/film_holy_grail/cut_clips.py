@@ -7,10 +7,15 @@ import os, subprocess
 V = os.path.expanduser('~/Videos/'); O = os.path.expanduser('~/Videos/film_assets/holy_grail_clips/'); os.makedirs(O, exist_ok=True)
 KW = '1278:719:86:202'          # windowed YouTube player (same rect as film 3; Bridge of Death frames 0.3 s and 13.1 s)
 FS = '1880:1058:20:22'          # full-screen player minus the thin top strip (cropdetect y=14 on dark frames); 16:9
+JB = '1670:940:125:0'           # 13.02.31: controls bar visible 1.5-6.0 s (§J2_CTRL, red bar y 990-1010) -> keep the top 940 rows; 16:9
 CUTS = [  # name, recording, audio a, audio b, picture pieces
  ('A_MontyPython_BridgeOfDeath', '12.14.29', 0.55, 13.20, [(1.50, 13.20, KW)]),   # picture after the controls bar hides (§HG_CTRL)
  ('J1_Jobs2007_OneDevice',       '12.49.15', 9.40, 20.55, [(9.40, 20.55, FS)]),   # "Are you getting it? … This is one device."
+ ('K2_LocalFirst_EncryptedBlobs', '13.00.49', 9.20, 28.75, [(9.20, 28.75, FS)]),  # "So this is again something … from one device to another."
+ ('J2a_Jobs2007_RunsOSX',        '13.02.31', 0.45, 7.45, [(1.50, 7.45, JB)]),     # picture from 1.5 s (0-1.25 s windowed, §FS); "Now, how do we do this? … iPhone runs OS X."
+ ('J2b_Jobs2007_EverythingWeNeed', '13.02.31', 16.80, 24.85, [(16.80, 24.85, JB)]),  # "why would we want … everything we need." (pause 7.45-16.8 cut)
 ]
+JOINS = [('J2_Jobs2007_RunsOSX', ['J2a_Jobs2007_RunsOSX', 'J2b_Jobs2007_EverythingWeNeed'])]   # one guest card, two audio pieces
 for name, rec, a, b, pieces in CUTS:
     src = f'{V}simplescreenrecorder-2026-12-10_{rec}.mp4'; out = f'{O}{name}.mp4'
     fc, labels, cur = [], [], a
@@ -30,3 +35,10 @@ for name, rec, a, b, pieces in CUTS:
                         '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', out], capture_output=True, text=True)
     held = (pieces[0][0] - a) + sum(max(0, pieces[i+1][0] - pieces[i][1]) for i in range(len(pieces)-1)) + max(0, b - pieces[-1][1])
     print(f'§CUT {name} rec={rec} a={a} b={b} dur={b-a:.2f} pieces={len(pieces)} held={held:.2f}s rc={r.returncode} {r.stderr[-300:].strip()}')
+for name, parts in JOINS:
+    ins = sum([['-i', f'{O}{p}.mp4'] for p in parts], [])
+    fc = ''.join(f'[{i}:v][{i}:a]' for i in range(len(parts))) + f'concat=n={len(parts)}:v=1:a=1[v][a]'
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-y'] + ins + ['-filter_complex', fc, '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '16',
+                        '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', f'{O}{name}.mp4'], capture_output=True, text=True)
+    print(f'§CUT_JOIN {name} parts={len(parts)} rc={r.returncode} {r.stderr[-200:].strip()}')
+

@@ -5,10 +5,11 @@ Scope: plan, then (on red1's go) build the fourth red1 story documentary: WHY th
 every run — exit code is not evidence. Honour this block until the lane is DONE.
 
 ## ▶ RESUME HERE
-**STATUS 2026-12-10 (2nd session): step (1) sources opened first-hand → §S1 below; step (2) PWA timeline chart spec → §C1, builder
-`scripts/film_holy_grail/pwa_timeline.py`.** Next: (3) SPINE → clips list (Jobs 2007 keynote "these are not three separate devices" + "runs OS X" —
-locate by captions; *The Founder* kitchen) → script; (4) cut + build with `scripts/film_vibe_drift/` copied to `scripts/film_holy_grail/`.
-DHL question CLOSED (red1, 2026-12-10, below): FedEx carries the beat, DHL dropped.
+**STATUS 2026-12-10 (2nd session close): v2 BUILT — `~/Videos/Finding_The_Holy_Grail_EN_v2_2026-12-10.mp4` (4:31, 17 cards), awaiting red1's notes.**
+Rebuild: `cd scripts/film_holy_grail && python3 pwa_timeline.py && python3 diagrams.py && python3 cut_clips.py && python3 gen_cues.py &&
+~/.local/share/film_narration/venv/bin/python voice.py cues_v1.json ~/.cache/film_holy_grail_work && TRAIN_WORK=~/.cache/film_holy_grail_work
+python3 train.py cues_v1.json <out.mp4>` — re-run voice.py after ANY card insert (its index is by card number; v2's first build put voices on the
+wrong cards). Result + logs: §V2 at the end. Open: K1 (Kleppmann) not recorded; next film = *The Twin*.
 
 ## The ask (red1, 2026-12-10, verbatim)
 > "Good idea. But let's preempt with the reason we create the Kernel BIM and ERP. Let's brainstorm on some key points first: ERP is complex, bloated
@@ -192,3 +193,27 @@ FedEx: every search hit is a third-party retelling channel, none Fred Smith or F
   stamp with two keys (ECDSA + post-quantum) lands on the last link. Then one middle block is edited (its amount flips), the links after it turn
   coral and break, the seal cracks, and the verdict appears verbatim from A8: "one op changed inside the period without re-sealing breaks the chain:
   REFUSED". ~10 s.
+
+## §CUT2 — clips red1 recorded from §CL2 (2026-12-10, "done the clips"): K2 + J2 (K1 Kleppmann not recorded → not used)
+`§RAW_ASR` 13.00.49 = K2 (CultRepo mini-doc; no name strap on screen → credited to the film, speaker not named) · 13.02.31 = J2.
+`§FS`: 13.02.31 windowed 0–1.25 s, then full screen with the controls bar 1.5–6.0 s (`§J2_CTRL` red bar y 990–1010) → crop JB 1670:940:125:0 (top rows
+only) and picture from 1.50 s; 13.00.49 clean (bright scene, top band 81). J2 pause measured by 50 ms RMS: "why" 14.40, restart "why would…" 16.85 →
+two pieces joined (`§CUT_JOIN`). Log: `§CUT K2_LocalFirst_EncryptedBlobs a=9.2 b=28.75 dur=19.55 rc=0` · `§CUT J2a … a=0.45 b=7.45 held=1.05s rc=0` ·
+`§CUT J2b … a=16.8 b=24.85 rc=0` · `§CUT_JOIN J2_Jobs2007_RunsOSX parts=2 rc=0`. `§CUT_ASR` J2 (15.1 s): "Now, how do we do this? / Well, we start with a
+strong foundation. / iPhone runs OS X. / Why would we want to run such a sophisticated operating system on a mobile device? / Well, because it's got
+everything we need." · K2 (19.57 s): "So this is again something that's enabled by having less of the app run on the server and more of the app run on
+your local device. It means we can actually make the data encrypted in such a way that the server can't even see the content of your files. The
+server then is only involved in synchronizing some encrypted [logs] from one device to another." → caption "blobs" (source captions).
+Cards: J2 after J1; K2 after THE TEN PERCENT. Voice: "unladen" said "unlaid and" (`§UNLADEN_TRY`) → voice-only respelling "un-laden" (heard right).
+`§VOICE_ASR` all other cards: words present (numbers heard as digits; cards 6/7 checked per turn, `§VOICE_ASR_TURN`, whole-file ASR had stopped early).
+v1 (no K2/J2): `§TRAIN cards=15 T=235.01`, `§TRAIN_GUEST_CAPTIONS lines=8 cards=2`, `§TRAIN_LOUD I=-16.8`.
+
+## §V2 RESULT (2026-12-10, logs read)
+`§CUES cards=17 voiced=12 words=452 guest_captions=17` · `§VOICE_DONE cards=12 total=178.1s` · `§TRAIN_GUEST_CAPTIONS lines=17 cards=4` ·
+`§TRAIN cards=17 T=271.29` · `§TRAIN_LOUD I=-16.7 LUFS` · no `§TRAIN_OVERFLOW` (credits line split after v2-build-1 flagged 1408 px > 1284 px).
+Whole-film ASR (small.en): `§FILM_ASR_SUMMARY 14/14 key phrases inside their slots` — "unladen swallow" 12.7 s (clip) and 243.3 s (voice, after the
+respelling), "one device" 89.1, "runs OS" 96.5, "does not own cars" 112.7, "no app server" 136.0, "network is optional" 163.7, "data relay" 189.2,
+"encrypted" 201.2, "refused" 228.0, "database systems" 252.3, "the twin" 256.0.
+Diagrams (§C2): `§DIAG_TEXT_OVERLAP` none ×9 frames, `§PANEL_OVERFLOW` none ×3 (stack chip widened after 141 px > 140 px), 10.0 s each,
+`§DIAG_RELAY_RATIO local=64 relayed=7 share_relayed=0.099`, `§DIAG_CHAIN op4 80→800 tip_sealed=59c8e492f382 tip_after_edit=83973013f737 match=False`.
+
