@@ -205,3 +205,11 @@ red1's caption "AI inadvertently pleases you by not doing certain things." Attri
   information was due to specification and design errors in the software of the inertial reference system." Full Lions report (72 ms, same software)
   NOT read (mirror timed out). → Voice: "Ariane 5 had two guidance systems. Both failed together, from an error in the software. A copy is not a
   witness." No "72 ms", no "a moment earlier".
+
+## Card 10b result (2026-12-10) — the witness caught the author AGAIN, today
+The Oct fix never merged (#2408), so the viewer had loaded the visitor counter all along. Run → `§NOAI_NETWORK verdict=FAIL … viewer/viewer.html ->
+http://gc.zgo.at`; removed (bim-ootb #3884); re-run → C2 PASS (338 requests, 0 leaks, 0 AI), C3 PASS, C1 FAIL on 290 cited URLs, `llm_hits=0`.
+Voice (replaces the v1.1 draft): M: Ever caught anything? … Me. A visitor counter in the viewer. In October I took it out, and the fix sat unmerged.
+This morning the check caught it again. It is gone now. · F: So it says pass? · M: It still says fail. It finds two hundred and ninety web
+addresses in our files. Sources we cite, not calls. It cannot yet tell a citation from a call, so it says fail, and we let it. · M: No AI found. Not once.
+(Numbers from `noai_land2.log`; re-read the merged run before voicing.)
