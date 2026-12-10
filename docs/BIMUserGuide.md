@@ -373,6 +373,8 @@ the **Navigate** drawer (key **L**).
   that element's construction moment.
 - **4D / 5D** (key **4**) opens the analytics dashboard (`boq_charts.html`) for the loaded building in a
   new tab — full coverage: **[4D/5D Analysis guide](4D5DAnalysis.md)**.
+  Its **🌍 6D** tab gives the whole-life carbon from official ÖKOBAUDAT factors you load yourself *(on trial)*:
+  **[6D — Whole-Life Carbon Tab](4D5DAnalysis.md#6d-whole-life-carbon-tab-on-trial)**.
 
 #### Your own 4D / 5D references: rates, durations, sequence
 
