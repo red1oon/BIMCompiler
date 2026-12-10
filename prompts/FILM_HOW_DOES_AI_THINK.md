@@ -22,6 +22,31 @@ flight as a nice continuation of the first film angle. It be dramatic to illustr
    checks" pattern. Witnesses = PLAYBOOK D 7 (as film 6: `film_checks.sh` with `-nostdin`, `film_asr.py` key phrases, contact sheet).
 4. Branch: this file merged via its PR; start the build on a FRESH branch off origin/master (never reuse a squash-merged branch).
 
+## ▶ KEY ASPECTS for the next session (red1, 2026-12-11: *"Good notes. OK. I like new session to really touch on the key aspects and maybe a
+humour clip that audience readily knows 'if only he has known'"*)
+**1. Where the hell actually lived (my reading of §HELL, agreed by red1 as "good notes"):** mostly in the SEAMS between what a converter wrote and what
+a reader assumed — units, site offset, world vs local vertices (H2–H8: the Blender viewport, clash view, preview loaders guessed); once in the
+conversion itself (H15: mm vertex blobs + metre centres); in our own recipe step (H12–H14: BOM origins counted twice, 160 m); at the jump to Three.js
+(H17–H19: Y-up vs Z-up, depth read as height); and in a reader using the wrong field (H20: anchor taken for the centre). The data had no stated
+conventions, so every reader guessed — and the model could not see the guess was wrong.
+**2. Them vs us:** IfcOpenShell's `Ifc2Sql` (June 2023, Dion Moult) mirrors the IFC — one table per class, shapes + placements from the same library,
+the file's own unit applied once: ONE set of conventions (the standard's), few seams; but big, and Python does not run in a tab. Ours = a compact
+viewer-first form of our own (what / where / which shape / shapes once, GlobalId keys) — what made film 6's browser numbers possible — but every
+invented convention was a new seam, pinned only when the witnesses came. Not "better": a trade (theirs: fidelity + round trip; ours: size, speed,
+the tab). Best = ours + keep the source IFC description (film 9).
+**3. The honest beat (for 8.2 The PWA Jump, or the end of 8.1):** the reference existed — `Ifc2Sql` was public in June 2023, two years before we
+started (Oct 2025) — and we did not stand on it at first; we invented our own form and paid for every seam. Part of the hell was avoidable (start from
+the existing work: film 6's theme, unused); part was not (no Python reference runs in a browser, so web-ifc + Three.js brought the axis/frame seams
+anyway). Do NOT claim what any model was trained on — say only what the record shows.
+**4. A humour clip, "if only he had known" (red1's ask):** something the audience already knows, where a character is in danger without knowing it.
+Rules: no third-party clip of unknown licence (film 6 refused Monty Python / Jobs clips); use a PUBLIC-DOMAIN film or a DRAWN homage. Candidates —
+ALL TO VERIFY (public-domain status in the US, the scene, any fact voiced) before use:
+- Chaplin, *The Gold Rush* (1925): the cabin teetering over a cliff edge while the men inside don't know — the purest "if only he had known".
+- Buster Keaton, *Steamboat Bill, Jr.* (1928): a house front falls and he survives in the open window — the stunt is said to have been MEASURED to a
+  few inches (verify) → a sharp tie to "it cannot see, so it must measure".
+- Harold Lloyd, *Safety Last!* (1923): hanging from the clock — known image, weaker fit.
+Placement idea: after the unit war (card 5): the model, like the man in the cabin, cheerfully sure of its millimetres.
+
 ## ▶ THE SERIES (red1, 2026-12-10/11) — order and where each lives
 | # | film | state | where |
 |---|---|---|---|
