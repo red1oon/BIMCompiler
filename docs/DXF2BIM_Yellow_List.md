@@ -27,7 +27,7 @@ A 2D drawing carries only some of what a model needs. Everything it does not sta
 |---|---|---|---|---|---|---|
 | `building.construction` | Building | text | *(empty)* | guess | the way of building (e.g. prefab timber); empty = the building type's (@DEFAULT=building.construction,prefab_timber) | prefab_timber |
 | `building.country` | Building | text | *(empty)* | guess | the country whose codes and practice the building follows; empty = the building type's (a person states it: @DEFAULT=building.country,Germany) | Germany |
-| `building.style` | Building | text | *(empty)* | guess | a builder or catalogue whose habits fill what its drawings leave out; empty = none (@DEFAULT=building.style,<maker>) |  |
+| `building.style` | Building | text | *(empty)* | guess | a builder or catalogue whose habits fill what its drawings leave out; empty = none (@DEFAULT=building.style,<maker>) | Bien-Zenker |
 | `building.type` | Building | text | **General** | guess | the kind of building; it selects the type-specific defaults and organises the reference component library. A person states it (@DEFAULT=building.type,Farming Shed) | General, German Einfamilienhaus, Farming Shed |
 | `building.use` | Building | text | *(empty)* | guess | what the building is used for (= IFC Pset_BuildingCommon.OccupancyType); empty = the building type's (@DEFAULT=building.use,dwelling) | dwelling, agricultural_shed |
 | `beam.depth` | IfcBeam | m | **0.45** | guess | section depth when no label or band gives it | 0.3, 0.45, 0.6 |
