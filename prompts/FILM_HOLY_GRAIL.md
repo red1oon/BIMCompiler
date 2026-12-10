@@ -9,7 +9,7 @@ every run — exit code is not evidence. Honour this block until the lane is DON
 Rebuild: `cd scripts/film_holy_grail && python3 pwa_timeline.py && python3 diagrams.py && python3 cut_clips.py && python3 gen_cues.py &&
 ~/.local/share/film_narration/venv/bin/python voice.py cues_v1.json ~/.cache/film_holy_grail_work && TRAIN_WORK=~/.cache/film_holy_grail_work
 python3 train.py cues_v1.json <out.mp4>` — re-run voice.py after ANY card insert (its index is by card number; v2's first build put voices on the
-wrong cards). Result + logs: §V2 at the end. Open: K1 (Kleppmann) not recorded; next film = *The Twin*.
+wrong cards). Result + logs: §V2 at the end. Open: K1 (Kleppmann) not recorded; next film = *The Twin*, built as "Cutting ERP Bloat" → `prompts/FILM_CUTTING_ERP_BLOAT.md`.
 
 ## The ask (red1, 2026-12-10, verbatim)
 > "Good idea. But let's preempt with the reason we create the Kernel BIM and ERP. Let's brainstorm on some key points first: ERP is complex, bloated
