@@ -213,3 +213,36 @@ Voice (replaces the v1.1 draft): M: Ever caught anything? … Me. A visitor coun
 This morning the check caught it again. It is gone now. · F: So it says pass? · M: It still says fail. It finds two hundred and ninety web
 addresses in our files. Sources we cite, not calls. It cannot yet tell a citation from a call, so it says fail, and we let it. · M: No AI found. Not once.
 (Numbers from `noai_land2.log`; re-read the merged run before voicing.)
+
+## red1 additions while building (2026-12-10, verbatim) → all in v7
+- *"'How to trust AI without trusting it?' <-- good title?"* → main title card; "VIBE CODING / How do you know it didn't drift?" is card 2.
+- *"Just caption over Hipp's clip to emphasis his speech?"* → no narrator card before Hipp; his card's headline carries the emphasis
+  ("100% MC/DC test coverage, and the bug reports fell off") + his own words as guest captions (the uncertain clause "which is a standard…" left out:
+  small.en "a standard for me", medium.en "the standard for me", source captions "a standard we made").
+- *"The Challenger cuts off before it broke up explosiion?"* → card plays 0–16.9 s of the cut (break-up 8–16 s, the announcer's calm figures captioned);
+  stops before the crowd shot at 17 s.
+- *"…final killer step is 'Turn off the Internet - pull the plug to go offgrid.'"* + *"use wifi connection graphics turning to off"* + *"caveat that
+  is an enourmous and useful feature same time but not 100% fool proof"* → card "Pull the plug." (Wi-Fi arcs go out, then a slash; 3 s animation),
+  lines read from two offline witness runs of today on bim-ootb main: `§XLSOFF-VERDICT PASS judged=11 precached=11 offlineEdit=ok`,
+  `§DOOROFFLINE-VERDICT PASS judged=17`, control `§DOOROFFLINE-CONTROL pdf/README.md status=503 (offline is seen)`. Voice adds the caveat: not 100%
+  foolproof — something could wait and call out later — which is why the network check watches every request while online.
+- *"Show our VSC overlay snip … allowing and helping developers go thru the code … Thus the MIT License to remove friction"* → card with the hover
+  segment of our own film "Built to be read" (CH 0, 0:20.6–0:29.6, its subtitle band cropped, sound off) + voice: a promise you can check beats a
+  promise you must trust; that is why it is MIT licensed.
+- *"One card also on our 2 level Post Quantum RSA avoidance encryption in data relay"* → card "Two locks. Two kinds of maths." (ECDH + ML-KEM-1024
+  key grants; ECDSA + SLH-DSA books seal), lines read from the relay witness logs of 4 Dec (bim-compiler `scripts/film_relay_security/logs_src/`):
+  `hybrid grants 2, opened 0; control classic grants 1, opened true` · mutant M1 `PQ2 FAILS as it must` · seal `hybrid REFUSED …; ECDSA-only OK` ·
+  `§PQ-VERDICT PASS judged=11 failed=0 mutants=2/2`. Voice says "today's lock", not "RSA": the relay's classic half is elliptic-curve (ECDH/ECDSA).
+
+## BUILD (2026-12-10) — `scripts/film_vibe_drift/` (copied from film 2's builder; train.py gained guest captions + the ducked voice-over)
+Pipeline: `cut_clips.py` (red1's recordings → `~/Videos/film_assets/drift_clips/`, full-screen frames only, measured spans) → `make_panels.py`
+(→ `drift_pd/`, every log line READ from the saved runs there) → `gen_cues.py` → `voice.py cues_v1.json $W` → `TRAIN_WORK=$W train.py cues_v1.json <out>`.
+Defects found by the build's own checks, each fixed: (1) a ducked clip was cut to the voice length (§DUCK D=8.30 on 16.8 s) — twice: the length, then
+the input built before it; silencedetect found 10 s silences inside Ariane/WarGames. (2) the cache key does not hold the code, so v2 reused two wrong
+cards (delete those cards when train.py changes). (3) ffmpeg: a tpad after `concat n=1`, or a second chained tpad, is ignored (Feynman picture 0.37 s
+short). (4) clips started on held frames while the guest spoke (Feynman 2.95 s, Beck 2.3 s) → trimmed past the YouTube play icon. (5) "A. I." respelling
+broke Kokoro ("an A? I…", "No way I found") → plain "AI" (§AI_TRY). (6) the plug card regex matched CONTROLLED before CONTROL.
+**v7 = `~/Videos/How_To_Trust_AI_EN_v7_2026-12-10.mp4`** (never committed): `§TRAIN cards=32 T=461.70` (7:42), `§TRAIN_LOUD I=-16.8 LUFS`,
+`§TRAIN_SUBS lines=91` incl. `§TRAIN_GUEST_CAPTIONS lines=24 cards=8`, `§DUCK` ×2 (clip back to full: −21/−20 dB RMS after the voice),
+`§FILM_DECODE errors=0`, `§FILM_BLACK segments=0`, `§FILM_SILENCE` only 452.3–460.9 (close tail + credits), `§VOICE_ASR` 23/23 cards (misses =
+digit forms + "ML-KEM"→"ML Kim"), contact sheet 32/32 cards laid out. bim-ootb #3884 merged 2026-12-10 03:06 (main: `gc.zgo.at` in viewer.html = 0).
