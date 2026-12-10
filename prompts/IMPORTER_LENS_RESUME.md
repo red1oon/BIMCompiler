@@ -73,3 +73,14 @@ one owner, callers delegate) — the abstraction is warranted here (unlike +/-).
   copies are STALE/drifted vs OCI — OCI is truth. (Duplex + Hospital_3 local were re-synced from OCI during witness.)
 - Witness probe template (bounded): see prior session probes /tmp/probe_wit.js, probe_truth.js, probe_mesh.js (URL
   `localhost:8000/viewer/viewer.html?db=/buildings/<B>_extracted.db&bld=T0_<B>`; serve `python3 -m http.server 8000 --directory /home/red1/bim-ootb`).
+
+## §FILM6_FOLLOWUP (2026-12-10) — the browser import and the shipped Hospital DB give different element counts (open)
+Film 6 (BIMCompiler PR #1778) recorded both on one machine:
+- **Browser drop-IFC import** (landing hub file input), `Hospital 2.0.ifc` (236,603,314 bytes): `§IMPORT_SAVED … elements=40086 split=true`,
+  `§DB_SPLIT elements=39853`, opened with `streamed=39717` (`scripts/film_shoulders_giants/logs/cap_c1.log`).
+- **`bim-ootb/buildings/Hospital_extracted.db`** (local copy, 3 Aug 2026): `elements_meta` 64,150 rows, `element_instances` 63,182, viewer
+  `streamed=63065` (`cap_c2.log`, `measure.log`).
+Not yet known: whether both come from the same source IFC, and which extractor made the shipped DB. This file already warns the local copies can
+drift from OCI. Steps: (1) compare against the OCI copy; (2) find the source IFC of the shipped DB; (3) if it IS `Hospital 2.0.ifc`, the browser
+importer is missing ~23k elements, a real gap. Film 6 voices "one extractor runs the same in Node and in the browser" (row O1): that line stands
+or falls with this answer, so report it back to `prompts/FILM_SHOULDERS_OF_GIANTS.md`.

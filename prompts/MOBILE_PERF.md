@@ -465,3 +465,17 @@ The model DB already carries what a paper test needs: `element_instances(guid, g
 **Assumptions that carry weight:** GB = the benchmark's whole-model fit applied to shards (no per-shard heap measured; fixed per-model memory such as the sql.js DB not separated) · storey elevations derived from slab bottoms (Hospital has no elevation table) · tile origin (0,0), assignment by centre, seams by exact extent (all rotations zero) · 9,457 Hospital elements with storey "Unknown" (mostly ARC) · "one route" not computed (no route geometry in the DB) · the ~0.6 GB phone tab is itself unverified. Files: the agent's `shard_theory.py` / `RESULT.md` / `run.log` (session scratch, transcribed here).
 **Benchmark correction found:** HHS Office's stored 4.13 M vertices include **1,441 ORPHAN geometries (1,839,988 vertices) no element points to** (almost all from the MEP2 source file) — the viewer never draws them; `docs/BrowserScaleBenchmark.md`'s HHS point should read 2.29 M drawn (its heap fit used 4.13 M). To fix in that doc's own lane; also a candidate cleanup for the HHS extract (orphans = download weight for nothing).
 **Next here (unchanged order, now with numbers):** (1) measure ONE real shard pair on a phone-sized context (Level 4 ARC shell + the worst tile) to replace the fit with a measured heap; (2) then decide the loader (httpvfs range reads + evict-behind) for the recommended cut.
+
+## §FILM6_FOLLOWUP (2026-12-10) — load-time gaps measured by film 6's GPU captures (open, not started)
+Source: `scripts/film_shoulders_giants/logs/cap_c2.log` (BIMCompiler PR #1778), Hospital cold load, RTX 4060 laptop, local static server, desktop
+viewport (not a phone profile). These are desktop findings; they sit here because this file is the one place for viewer speed levers.
+1. **The tab is busy while meshes stream.** `§LOAD_TO_INTERACTIVE Hospital meta=1.7s boxes=9.7s first_mesh=10.1s all_meshes=25.7s`. Between boxes
+   and the last mesh: `§C2_QUERY_LAG` a page query waited 5.87 s; `§C2_WHEEL` six zoom steps took 0.60–3.78 s each. After 25.7 s the orbit is smooth.
+   Lever: stream in smaller slices / yield between `§PROGRESSIVE_FLUSH` batches, or move the build off the main thread. Witness to reuse:
+   `cap_c2.js` (prints the same lines; compare before/after).
+2. **A 6.5 s pass runs before any box is drawn.** `§DUP_SHELL building=Hospital candidates=305 … of=63182 ms=6530` at 5.0 → 11.9 s, then
+   `§BBOX_EARLY`. Question: can boxes draw first and the duplicate-shell check run after (it only hides 117 elements)?
+3. **Range reads are bundled but off** (`_useRangeStream` never assigned on origin/main; `CPE_4D_PERF_MEM_STUDY.md` L511 calls it dead code).
+   Decide: wire it, or remove the bundle.
+4. **Boot figure, two values in this file:** L6/WO-6 say 4.89 MB with a witness (`§W-PHONE-AXE`, bim-ootb #3526); L19 says 3.90 MB citing a WO-10
+   "report" whose row is still OPEN. Reconcile L19 (film 6 voiced 4.89 only).
