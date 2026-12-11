@@ -227,6 +227,88 @@ module.exports = function makeO2C(X) {
     }
     throw new Error('unknown step ' + step);
   }
+  // ================= SQLite ON THE SHIPPED KERNEL (§G6-SPEC slice 1): X.kernel = kernel_side.open(...) — the engine users run, fed the SAME descriptor as legacy =================
+  const KS = X.kernel, Kt = {};
+  const kq = (sql, p) => KS.q(sql, p);
+  const AVG = C.costElement && C.costElement.avgPO;
+  const olK = () => kq('SELECT c_orderline_id, m_product_id, qtyordered, qtyreserved, qtydelivered, qtyinvoiced, priceactual, c_tax_id FROM c_orderline WHERE c_order_id=?', [Kt.order]);
+  const bpK = () => { const b = kq('SELECT totalopenbalance o, so_creditused c FROM c_bpartner WHERE c_bpartner_id=?', [BP])[0] || {}; return { open: b.o || 0, credit: b.c || 0 }; };
+  const stockK = () => Number((kq('SELECT COALESCE(SUM(qtyonhand),0) s FROM m_storageonhand WHERE m_product_id=? AND m_locator_id=?', [PRODUCT, LOCATOR])[0] || {}).s || 0);
+  const cqK = () => { const r = kq('SELECT currentqty q FROM m_cost WHERE m_product_id=? AND c_acctschema_id=? AND m_costelement_id=? AND ad_org_id=0 AND m_attributesetinstance_id=0', [PRODUCT, SCHEMA, AVG])[0]; return r ? Number(r.q || 0) : 0; };
+  const commonK = () => { const b = bpK(); return { ol_qty: ordFmt(olK()), bp_delta: `${D(b.open, Kt.bp0.open)}/${D(b.credit, Kt.bp0.credit)}`, stock_delta: String(stockK() - Kt.stock0), cost_qty_delta: String(cqK() - Kt.cq0) }; };
+  const HDR = { 318: ['c_invoice', 'c_invoice_id'], 319: ['m_inout', 'm_inout_id'], 335: ['c_payment', 'c_payment_id'], 735: ['c_allocationhdr', 'c_allocationhdr_id'] };
+  const factsK = (t, id, sc) => {   // legacyFactsOf's shape: per account sums, else 'none' (posted, no lines) / 'NO_FACT_ACCT_ROWS'
+    const fa = kq('SELECT account_id, amtacctdr, amtacctcr FROM fact_acct WHERE ad_table_id=? AND record_id=? AND c_acctschema_id=?', [t, id, sc]);
+    const by = {}; for (const f of fa) { const a = f.account_id; by[a] = by[a] || { account_id: a, amtacctdr: 0, amtacctcr: 0 }; by[a].amtacctdr += Number(f.amtacctdr); by[a].amtacctcr += Number(f.amtacctcr); }
+    if (fa.length) return fmtPostings(Object.values(by));
+    const h = HDR[t] ? kq(`SELECT posted FROM ${HDR[t][0]} WHERE ${HDR[t][1]}=?`, [id])[0] : null;
+    return h && h.posted === 'Y' ? 'none' : 'NO_FACT_ACCT_ROWS'; };
+  const booksK = (t, id) => { const h = HDR[t] ? kq(`SELECT posted FROM ${HDR[t][0]} WHERE ${HDR[t][1]}=?`, [id])[0] : null;
+    return (h && h.posted === 'E') ? ['REFUSED:Posted=E', 'REFUSED:Posted=E'] : [factsK(t, id, SCHEMA), factsK(t, id, SCHEMA2)]; };
+  const taxK = (t, k, id) => kq(`SELECT c_tax_id, taxbaseamt, taxamt FROM ${t} WHERE ${k}=?`, [id]).map(x => `${x.c_tax_id}:${cents(x.taxbaseamt)}:${cents(x.taxamt)}`).sort().join('|') || 'none';
+  const allocK = () => { const ids = [Kt.inv, Kt.rev].filter(Boolean), rows = [];
+    for (const al of kq(`SELECT c_allocationhdr_id, amount, c_invoice_id, c_payment_id FROM c_allocationline WHERE c_invoice_id IN (${ids.join(',') || 0})${Kt.pay ? ' OR c_payment_id=' + Number(Kt.pay) : ''}`)) {
+      const h = kq('SELECT docstatus FROM c_allocationhdr WHERE c_allocationhdr_id=?', [al.c_allocationhdr_id])[0] || {};
+      rows.push(`${h.docstatus}:${cents(al.amount)}:${al.c_invoice_id === Kt.inv ? 'inv' : al.c_invoice_id === Kt.rev ? 'rev' : '-'}:${al.c_payment_id ? 'pay' : '-'}`); }
+    return rows.sort().join('|') || 'none'; };
+  const rej = r => ({ outcome: 'REJECTED', reason: String(r.error || '').slice(0, 120) });
+  async function kernelStep(step) {
+    if (step === 'SO') {
+      // the pilot's state for the product, so both sides start equal (§G6-SPEC State): its cost rows and its storage at the locator
+      KS.adopt('m_cost', `m_product_id=${Number(PRODUCT)} AND ad_client_id=${Number(C.client)}`, await query(cfg, 'QueryMCost', `M_Product_ID=${PRODUCT} AND AD_Client_ID=${C.client}`));
+      KS.adopt('m_storageonhand', `m_product_id=${Number(PRODUCT)} AND m_locator_id=${Number(LOCATOR)}`, await query(cfg, 'QueryStorage', `M_Product_ID=${PRODUCT} AND M_Locator_ID=${LOCATOR}`));
+      Kt.bp0 = bpK(); Kt.stock0 = stockK(); Kt.cq0 = cqK();
+      const r = KS.push(DESC.so, { date: TODAY + ' 00:00:00', lines: [{ product: PRODUCT, qty: QTY }] }); if (!r.ok) return rej(r);
+      Kt.order = r.id; log(`§O2C_STEP kernel SO order=${Kt.order}`);
+      const h = kq('SELECT docstatus, grandtotal FROM c_order WHERE c_order_id=?', [Kt.order])[0];
+      return { outcome: 'COMPLETED', docstatus: h.docstatus, lines: olK().map(l => `${l.m_product_id}:${Number(l.qtyordered)}:${cents(l.priceactual)}:${l.c_tax_id}`).sort().join('|'),
+        order_tax: taxK('c_ordertax', 'c_order_id', Kt.order), grand_total: cents(h.grandtotal), ...commonK() };
+    }
+    if (!Kt.order) return { outcome: 'ERROR', error: 'no kernel order (step SO failed)' };
+    if (step === 'SHIP') {
+      const r = KS.push(DESC.ship, { dt: SHIPDT, order: Kt.order, date: TODAY + ' 00:00:00', lines: olK().map(l => ({ ol: l.c_orderline_id, product: l.m_product_id, qty: Number(l.qtyordered) })) });
+      if (!r.ok) return rej(r);
+      Kt.ship = r.id; log(`§O2C_STEP kernel SHIP inout=${Kt.ship}`);
+      const h = kq('SELECT docstatus FROM m_inout WHERE m_inout_id=?', [Kt.ship])[0]; Kt.shipLines = kq('SELECT m_inoutline_id, c_orderline_id, m_product_id, movementqty FROM m_inoutline WHERE m_inout_id=?', [Kt.ship]);
+      const [b1, b2] = booksK(319, Kt.ship);
+      return { outcome: 'COMPLETED', ship_status: h.docstatus, ship_lines: Kt.shipLines.map(l => `${l.m_product_id}:${Number(l.movementqty)}`).sort().join('|'), books: b1, books_euro: b2, ...commonK() };
+    }
+    if (step === 'INV') {
+      const price = Object.fromEntries(olK().map(l => [l.c_orderline_id, Number(l.priceactual) + (X.mut ? X.mut / 100 : 0)]));   // X.mut = negative-control cents (harness only)
+      const r = KS.push(DESC.inv, { dt: INVDT, pl: pos.m_pricelist_id, order: Kt.order, date: TODAY + ' 00:00:00', lines: Kt.shipLines.map(l => ({ ol: l.c_orderline_id, iol: l.m_inoutline_id, product: l.m_product_id, qty: Number(l.movementqty), price: price[l.c_orderline_id] })) });
+      if (!r.ok) return rej(r);
+      Kt.inv = r.id; log(`§O2C_STEP kernel INV invoice=${Kt.inv}`);
+      const h = kq('SELECT docstatus, grandtotal, ispaid FROM c_invoice WHERE c_invoice_id=?', [Kt.inv])[0], [b1, b2] = booksK(318, Kt.inv);
+      return { outcome: 'COMPLETED', inv_status: h.docstatus, inv_lines: kq('SELECT m_product_id, qtyinvoiced, priceactual, c_tax_id FROM c_invoiceline WHERE c_invoice_id=?', [Kt.inv]).map(l => `${l.m_product_id}:${Number(l.qtyinvoiced)}:${cents(l.priceactual)}:${l.c_tax_id}`).sort().join('|'),
+        invoice_tax: taxK('c_invoicetax', 'c_invoice_id', Kt.inv), grand_total: cents(h.grandtotal), ispaid: yn(h.ispaid), books: b1, books_euro: b2, ...commonK() };
+    }
+    if (step === 'PAY') {
+      const inv = kq('SELECT grandtotal FROM c_invoice WHERE c_invoice_id=?', [Kt.inv])[0];
+      const r = KS.push(DESC.pay, { inv: Kt.inv, amt: Number(inv.grandtotal), date: TODAY + ' 00:00:00' }); if (!r.ok) return rej(r);
+      Kt.pay = r.id; log(`§O2C_STEP kernel PAY payment=${Kt.pay}`);
+      const p = kq('SELECT docstatus, isallocated FROM c_payment WHERE c_payment_id=?', [Kt.pay])[0], inv2 = kq('SELECT ispaid FROM c_invoice WHERE c_invoice_id=?', [Kt.inv])[0];
+      const al = kq('SELECT c_allocationhdr_id FROM c_allocationline WHERE c_payment_id=?', [Kt.pay])[0]; Kt.alloc = al && al.c_allocationhdr_id;
+      const [b1, b2] = booksK(335, Kt.pay), [a1, a2] = Kt.alloc ? booksK(735, Kt.alloc) : ['none', 'none'];
+      return { outcome: 'COMPLETED', pay_status: p.docstatus, isallocated: yn(p.isallocated), ispaid: yn(inv2.ispaid), allocations: allocK(), books: b1, books_euro: b2, books_alloc: a1, books_alloc_euro: a2, ...commonK() };
+    }
+    if (step === 'RC-INV') {
+      const a = KS.act('c_invoice', Kt.inv, 'RC'); if (!a.ok) return rej(a);
+      const o = kq('SELECT docstatus, ispaid FROM c_invoice WHERE c_invoice_id=?', [Kt.inv])[0], rv = kq('SELECT c_invoice_id, docstatus, grandtotal, ispaid FROM c_invoice WHERE reversal_id=? AND c_invoice_id<>?', [Kt.inv, Kt.inv])[0];
+      Kt.rev = rv && rv.c_invoice_id; log(`§O2C_STEP kernel RC-INV reversal=${Kt.rev}`);
+      const p = kq('SELECT isallocated FROM c_payment WHERE c_payment_id=?', [Kt.pay])[0] || {}, [b1, b2] = rv ? booksK(318, Kt.rev) : ['none', 'none'];
+      return { outcome: 'COMPLETED', inv_statuses: `${o.docstatus}/${rv ? rv.docstatus : 'none'}`, rev_total: rv ? cents(rv.grandtotal) : 'none', ispaid: `${yn(o.ispaid)}/${rv ? yn(rv.ispaid) : '-'}`,
+        rev_tax: rv ? taxK('c_invoicetax', 'c_invoice_id', Kt.rev) : 'none', books: b1, books_euro: b2, allocations: allocK(), pay_isallocated: yn(p.isallocated), ...commonK() };
+    }
+    if (step === 'RC-SHIP') {
+      const a = KS.act('m_inout', Kt.ship, 'RC'); if (!a.ok) return rej(a);
+      const o = kq('SELECT docstatus FROM m_inout WHERE m_inout_id=?', [Kt.ship])[0], rv = kq('SELECT m_inout_id, docstatus FROM m_inout WHERE reversal_id=? AND m_inout_id<>?', [Kt.ship, Kt.ship])[0];
+      Kt.shipRev = rv && rv.m_inout_id; log(`§O2C_STEP kernel RC-SHIP reversal=${Kt.shipRev}`);
+      const [b1, b2] = rv ? booksK(319, Kt.shipRev) : ['none', 'none'];
+      const rl = rv ? kq('SELECT m_product_id, movementqty FROM m_inoutline WHERE m_inout_id=?', [Kt.shipRev]).map(l => `${l.m_product_id}:${Number(l.movementqty)}`).sort().join('|') : 'none';
+      return { outcome: 'COMPLETED', ship_statuses: `${o.docstatus}/${rv ? rv.docstatus : 'none'}`, rev_lines: rl, books: b1, books_euro: b2, ...commonK() };
+    }
+    throw new Error('unknown step ' + step);
+  }
   // apply the kernel's document ops to the SQLite cycle state (statuses, flags, reversal documents, allocations) — the state a committing host keeps
   const applyDocOps = ops => { ap(ops); for (const o of ops) {
     const inv = id => S.invoices.find(i => i.c_invoice_id === id), hdr = id => S.allocations.find(a => a.c_allocationhdr_id === id);
@@ -255,5 +337,5 @@ module.exports = function makeO2C(X) {
   // VOCAB_MESSAGE_CATALOG §19.19: the table and document type each step's LEGACY push writes (its descriptor; the reversals have none)
   const META_OF = { SO: ['so', SODT], SHIP: ['ship', SHIPDT], INV: ['inv', INVDT], PAY: ['pay', C.dt.arReceipt] };
   const meta = st => META_OF[st] ? { table: DESC[META_OF[st][0]].header.table, doctype: Number(META_OF[st][1]) } : null;
-  return { STEPS, KEYS, meta, scenario: (step, i) => ({ id: `O2C${i + 1}-${step}`, facts: { step }, legacy: f => legacyStep(f.step), local: f => localStep(f.step) }), S, L };
+  return { STEPS, KEYS, meta, scenario: (step, i) => ({ id: `O2C${i + 1}-${step}`, facts: { step }, legacy: f => legacyStep(f.step), local: f => (KS ? kernelStep(f.step) : localStep(f.step)) }), S, L, Kt };
 };
