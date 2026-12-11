@@ -231,6 +231,48 @@ before and after; the shipped `§` lines are read first (PRIMAL LAW 3); visual c
 - Witness W-MC-FREE (issue: "source geometry duplicated beside BatchedMesh copy"): `§MEM_LEDGER` before/after: batch-only
   entries 0 and heap drop within 15 % of the 375 MB figure. `VACUOUS` if batch-only entries were already 0. `WRONG` if any
   consumer logs a refetch miss, or per-element pick / hide / Time Machine restream results differ from the pre-change hashes.
+- **SPEC (2026-12-11, before code; consumer list from a code read of bim-ootb `origin/main @ cda870f22`).**
+  *Measured target (WI-0 ledger, Hospital):* 19,176 of 20,575 `meshCache` entries are cache-only, 349.5 MB + 50.5 MB BVH.
+  *Fact that shapes the design (three r186 `BatchedMesh.setGeometryAt`, `lib/three.core.min.js`):* the batched index is written as
+  `vertexStart + localIndex`, and `_geometryInfo[id]` keeps `vertexStart / vertexCount / indexStart / indexCount`; `getBoundingBoxAt(id)`
+  computes a box from the batched buffers. So every element's triangles are **already in the BatchedMesh**: most readers need a
+  zero-copy *slot view*, not the source geometry.
+  *Design — one owner, three helpers in `streaming.js` (AD-style: one implementation, readers call it, no per-reader copies):*
+  1. `A.slotView(bm, slotId)` → `{ position, index, indexStart, indexCount, vertexStart, vertexCount, geometryId }` over `bm.geometry`
+     (geometryId = `bm._instanceInfo[slotId].geometryIndex`). No allocation beyond the small object.
+  2. `A.slotBox(bm, slotId, target)` → `bm.getBoundingBoxAt(geometryId, target)` (local box; caller applies the instance matrix as today).
+  3. `A.geoFor(hash)` → `A.meshCache[hash]` if resident, else decode the blob from `A.libDb` / `A.db` with `A.blobToGeometry` into a
+     **bounded transient LRU** (budget logged), never back into `meshCache`. For the few readers that need a standalone BufferGeometry.
+  4. **Release** at stream end, after flush and the deferred BVH chain: every cache-only entry → `disposeBoundsTree()` on its BVH,
+     drop the `meshCache` key; `userData.slotGeo` stores the **hash** per slot instead of the geometry. Logs
+     `§MC_RELEASE entries= freedMB= bvhFreedMB= kept=` (kept = entries a scene mesh still holds, i.e. InstancedMesh shared geometry).
+  5. **Re-stream** (x-ray / Time Machine rebuild from `streamQueue`): `streamTick` skips an element whose hash is not in `meshCache`
+     (`streaming.js:2772`) — after release that would DROP every batched element silently. The existing per-batch `hashesNeeded` fetch
+     (`streaming.js:2647`) must run before that skip for re-streams too; the release runs again at the re-stream's end.
+     Log `§MC_REFETCH new= ms=` per re-stream.
+  *Consumers (each moves to a helper; line numbers at cda870f22):*
+  | reader | needs | moves to |
+  |---|---|---|
+  | `civil_sections.js:78` `_batchIndex` (box + inverse for section probe) | box, then triangles of hits | `slotBox` + `slotView` |
+  | `civil_sections.js:192` plan boxes | box | `slotBox` |
+  | `civil_sections.js:251` section cut `_triCut(pos, index, 0, count, M…)` | triangles | `slotView` (same call as the merged path: `indexStart…indexStart+indexCount`) |
+  | `speed_zones.js:471` per-guid triangles | triangles | `slotView` |
+  | `dlod_nav.js:544` `_realGeometry` (overlay hoist cross-fade mesh) | standalone geometry | `geoFor(hash)` |
+  | `streaming.js:3697-3745` `_consolidateBatched` (copies slots into a new BatchedMesh) | standalone geometry per slot | `geoFor(hash)`; it already refuses a batch with a slot lacking geometry (`noGeoKept`) — that guard must count a hash as present |
+  | `streaming.js:1616` civil ROW outline | geometry | `geoFor` (already has a DB fallback — fold into the helper) |
+  | `streaming.js:3031` `_flushInstanced` | geometry at flush | unchanged (runs before release) |
+  | `measure.js:1263`, `:1904` | geometry (already DB fallback, but writes it BACK into `meshCache`) | `geoFor` — must not re-grow `meshCache` |
+  | `tools.js:1428/1435/1555` fixture face fill, find | geometry | `geoFor` |
+  | `nf_room.js:47/61`, `lp_chain.js:491`, `navigate_find.js:45` (readiness by key count > 20) | geometry / readiness | `geoFor`; readiness must not depend on cache size |
+  | `clash_narrow.js:377-485` | geometry + BVH | already "meshCache else run-local transient from geo.db"; keep, it builds its own transient BVH |
+  *PERF BUDGET:* frees ~400 MB on Hospital [M target]; adds one blob decode per `geoFor` miss (ms per hash, §R12) and an LRU whose
+  budget is logged. No new geometry, no vertex added.
+  *Witness W-MC-FREE* (as above), concretely: (a) `§MEM_LEDGER reason=witness_gc` before/after on the same cold Hospital run:
+  `cacheOnly=0` and heap drop ≥ 85 % of the before-run's `cacheOnlyMB + bvh.cache`; (b) result hashes equal before/after for:
+  per-element pick on a fixed ray set, section cut segment count on a fixed plane, a hide/show round trip, an x-ray re-stream element
+  count (`§CONTRACT_CHECK streamed=`). Any `§MC_REFETCH` miss or a differing hash → `WRONG`; `cacheOnly` already 0 → `VACUOUS`.
+  Lands in parts if it must (each part its own PR and witness line): P1 helpers + readers moved (no release, hashes must be
+  identical — proves the readers) → P2 release + re-stream refetch (the heap drop).
 
 **WI-2 — weld duplicate corners, civil, Phase A (G7 partial; = §MEM_GROWTH M4-A).**
 - Gain: probe measured −19.7 % vertices on the civil set (22,048,006 → 17,701,565; vertex blob 264.6 → 212.4 MB;
