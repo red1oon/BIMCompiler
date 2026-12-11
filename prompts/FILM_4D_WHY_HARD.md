@@ -139,3 +139,19 @@ the CPU judge: onNothing 0 · beforeFloor 0 · beforeWall 0 · beforeFrame INCON
 Open for a developer: (1) that spec; (2) `hungOf` (§Q.60, hung work after its hanger) is SPEC ONLY — not on main (grep 2026-12-11); (3) insulation's place.
 **Film form (proposal):** a 2-minute chapter appended to Part 4 — the snip on the left, the real code lines on the right (a code-editor card per owner),
 the map as a table card, the tension as two columns ("what it IS" / "what it TOUCHES"), ending on §Q.66's open design step.
+**The third model — red1's shim-anchor insight, and his doubt** (red1, 2026-12-11, verbatim: *"i think our last idea i given as my own insight is
+shim-anchor relationship to host (again, i am feeling doubtful if this is the magic wand)"*). What the record measured (MI, origin/master):
+- §SHIM-FACING (9 Nov): the shim face as a DIRECTION alone "fixes ~0" — the carrier stayed scheduled later by the phase order, and the mined `rule_shim`
+  rows cover few classes (terminal_rules 17 rows, 5 with a class key; duplex_rules 15, 3).
+- §Q.33 (19 Nov): the model — each element as shape + shim faces + NEEDS (bears-on-top · hangs-below · fixes-on-side · opening-accepts · ground) meeting a
+  host's OFFERS; "Bond = agreement", "Bond beats phase". Three sandboxes "proved the relation and failed on the big-bang".
+- §Q.37 (20 Nov): shipped report-first — S1 bond table #3353, S2 persisted #3354, S3 as ADDED carriers (#3359/#3360), S4 as a second carrier #3358; S5
+  (renderer hold, lock gate, load-path film read bonds) and S6 (mesh faces) NOT done. Prior art quoted there: physical relationships are one of FOUR
+  sequencing factors beside trade interaction, access and regulation (Echeverry, Ibbs & Kim 1991); rule-based BIM sequencing "still require[s] hard-coded
+  sequencing rules … unable to cover undefined rules" (CIB W78 2021).
+- §Q.60 (22 Nov): for the 21 hung pieces left, "the shim-anchor table names NO host for 19" (pipe fittings, duct taps, valves: unanchored or no row) and a
+  DIFFERENT host for 2.
+- Then method × location (22 Nov, from the trade, not from bonds) moved the product most: better 48 · worse 1 · same 26 on nine buildings.
+**I (our reading):** not a wand on its own — its answers depend on hosts the files do not author (IFC states fills/voids, not "fixed to"), and the small parts
+that hang have no row. But it is the right SHAPE for the geometry side of the tension above: one two-sided "fixed to, by which face" relation could replace
+the election (`designatedSupport`) as the single explainer / lock-gate / judge input (stage S5), while the trade keeps the order. Left open, as the film does.
