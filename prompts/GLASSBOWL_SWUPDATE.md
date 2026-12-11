@@ -47,3 +47,16 @@ Bump `CACHE_VERSION` so the very next deploy actually trips `updatefound` for re
 - Loop: spec-cite → implement → regenerate (`node scripts/system_explorer.js 2>&1 | tee
   build/erp/system_explorer.log`) → extend `deploy/dev/tests/test_glassbowl.js` (check names issue)
   → run GREEN → read §-log.
+
+## §SW_RESUME_CHECK — SPEC (2026-12-12, viewer; owner: "desktop gets auto updated well and working fine, but mobile doesn't gets auto-update. Can it happen in mobile too?")
+**Issue.** The viewer's `§SWUPDATE_TOAST` (viewer.html) fires on `controllerchange`, and the browser only re-fetches `sw.js` on a
+NAVIGATION (§"The mechanism" above). A phone browser / installed PWA mostly RESUMES a backgrounded tab — no navigation, so no
+update check, so no toast: the phone stays on the old build until a real reload. Desktop navigates often, so it "just works".
+**Change (viewer.html, the existing SW block):** keep the registration; call `registration.update()` when the page becomes visible
+again (`visibilitychange` → `visible`, throttled to once a minute), when the device comes back `online`, and every 30 min while
+visible. The new worker installs, `skipWaiting()`s (sw.js already does), `controllerchange` → the EXISTING toast. Still never an
+automatic reload (rule 4: a tap reloads). All devices (desktop only gains it). Log: `§SW_UPDATE_CHECK why= waiting= installing=`.
+**Witness W-SW-RESUME (headless, Pixel 5 emulation, own static server over the repo):** load viewer.html, get it SW-controlled;
+then the server changes `sw.js` by one byte; then the tab is hidden and shown again (a second tab brought to front and back) —
+no reload. PASS = `§SW_UPDATE_CHECK why=visible` then `§SWUPDATE_TOAST controllerchange` and the toast element present within 30 s.
+WRONG = no toast within 30 s after the resume (expected on main before the change: that is the issue), or a page reload happened.
