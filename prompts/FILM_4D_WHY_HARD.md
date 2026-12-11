@@ -109,3 +109,23 @@ performance falls quite short, even with the SOTA models" · 2024 abstract: o1 "
 heard "dropped and remains" → "for any model you drop in, it is still unproven" · the long title (overflow at 36 pt) → kicker "…ANOTHER FRUSTRATING
 EPISODE", headline "Getting AI to Understand 4D Scheduling" · five receipts + one credits line shortened · three picture labels resized · the title and
 rules storeys rebuilt (first cut drew slabs bigger than the frame).
+
+## §V2 SOLUTION-ORIENTED (red1, 2026-12-11, verbatim: *"yes but did BOM concept in any way helped? - review the film with this so it is more solution
+oriented"* — "yes" = build the §DEV CUT chapter)
+**Did the BOM concept help? Yes — wherever the file still carried the parent → child link** (CLAUDE.md BOM PRINCIPLE: "one parent, N children … each level
+atomic"). MI, origin/master:
+| row | the BOM at work | measured | source |
+|---|---|---|---|
+| B1 | stairs go up with the frame (stair parts with their stair) | "Played-layer out of order 3 → 1 (Duplex 2 → 0)" | MI §Q.25.1, bim-ootb #3305 |
+| B2 | a curtain wall's glass never before its OWN frame (`rel_aggregates` parent) | `methodRank` "a panel never goes in before the first member of ITS OWN curtain wall" | schedule_author.js (code) |
+| B3 | parts take their assembly's rule (`assemblyRule`) — curtain-wall check after carrying the pairs | "HHS INCONCLUSIVE → PASS (2,096 children, 0 still Superstructure); Clinic INCONCLUSIVE → PASS (699, 0)" | MI §Q.33.11, #3344 |
+| B4 | insulation goes with the pipe it wraps (lagging = child of the pipe) | v1–v3 rejected by the gates, "v4 … **0** played midair" on LTU | MI §Q.49.1, #3375 |
+| B5 | the link is in the source, lost in extraction | "`rel_aggregates` absent in 4. The SOURCE IFCs carry them … Missing = an extraction step, not data" · "`rel_aggregates` is the one fact that changes outcomes" | MI §Q.33.10 |
+| B6 | where the BOM fails: a parent too big to order its children, or a parent dropped | "Relay = one unit makes units up to 69,931 pieces — not an order" · one building: "every parent … is absent" (children present) | MI §Q.33.10, §Q.33.11 |
+**CORRECTION to v1 card 14:** v1 said "Where pipe insulation belongs in the order is undecided" (from MI:5199, §Q.44). It was decided and SHIPPED the same
+day (§Q.49.1, #3375, B4). v2 replaces it with what is really open: any model dropped in = UNPROVEN, and the small hung parts with no host (§Q.60: 19 of 21).
+**v2 arc (solution-oriented):** cards 0–12 as v1 (the problem) → **WHAT WORKED:** 13 method × location · 14 the BOM: parts go with their parent (B1, B2,
+B4) · 15 carry what the file already knows (B3, B5, B6) · 16 judge the real product, on true boxes (U11, U12) → **FOR A DEVELOPER (§DEV CUT):** 17 the
+Terminal bake snip, the load-path card · 18 who decides what — IS vs TOUCHES · 19 the next step (§Q.66) and the shim anchor (red1's insight, S1–S4
+shipped, 19 of 21 unhosted) → 20 still open (corrected) · 21 outside us · 22 the recipe + the open question: "Order by what it is. Keep parts with their
+parent. Check by what it touches. Carry what the file already knows." — can a language model nail it alone? · credits.
