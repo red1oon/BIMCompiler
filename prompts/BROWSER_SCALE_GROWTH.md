@@ -18,7 +18,7 @@ Ask the owner only a genuine §5 decision; mark that item ⛔ with the one quest
 §R12_HOSPITAL_MEM and `prompts/CIVIL_HIGHWAY_JELAPANG.md` §MEM_GROWTH (M1–M4). Those levers are ALREADY measured: do not re-study them;
 re-run their probe only to take a before-number.
 **Order (one item per PR, each: spec stub here → witness that names the issue → bim-ootb worktree → PR → ✅ with its § line):**
-1. WI-0 `§MEM_LEDGER` (the instrument; settles the vertex-count basis) → 2. WI-1 release the `meshCache` batch-only duplicates (~375 MB
+1. ✅ WI-0 `§MEM_LEDGER` (done 2026-12-11, W-LEDGER PASS) → 2. WI-1 release the `meshCache` batch-only duplicates (~375 MB
 Hospital [M]) → 3. WI-4 build the missing range-read producer (~229 MB Hospital [M]; first check the hosts answer Range) → 4. WI-2 weld
 (−19.7 % verts civil [M]) → 5. WI-3 Int16 normals (look risk: one look, then witness) → 6. WI-5 / WI-6 (need §5 decisions) → 7. WI-7.
 **LOADING track** (same rules; numbers = film 6 `scripts/film_shoulders_giants/logs/measure.log`, Hospital, cold, local static server,
@@ -51,6 +51,7 @@ appends a one-line pointer to §0.1 (date · file§ · number). A new study that
 - 2026-09-01 · CPE_4D_PERF_MEM_STUDY.md §R12_HOSPITAL_MEM · Hospital heap 1,577 MB; meshCache batch-only 324.8 MB + BVH 50.2 MB; WASM SQLite images 253 MB
 - 2026-10-06 · docs/BrowserScaleBenchmark.md THRESHOLD · heap ≈ 0.173 GB / M verts; road 3.43–3.81 GB peak
 - 2026-12-10 · scripts/film_shoulders_giants/logs/measure.log · Hospital cold load meta 1.7 / boxes 9.7 / all meshes 25.7 s; zoom step up to 3.8 s while streaming
+- 2026-12-11 · this file WI-0 ✅ · Hospital §MEM_LEDGER (GC-settled) heap 1,599.8 MB; cacheOnly 349.5 + BVH 50.5 MB; stored 14.59 M vs scene-buffer 30.43 M verts; 123 MB residual unnamed
 
 Owner request: red1, 2026-12-11. Sources are cited as `file:line`, commit hash, or `bim-ootb origin/main @ 5038e6d5d`.
 A number marked **[M]** is measured in a cited log. **[E]** is an estimate from our own fit. **[?]** is unknown.
@@ -182,6 +183,41 @@ before and after; the shipped `§` lines are read first (PRIMAL LAW 3); visual c
 - Cost: reads existing arrays only, no copies, ~0 heap.
 - Witness W-LEDGER (issue: "heap numbers on this page disagree on what a vertex is"): ledger sum within 10 % of heap, else
   `WRONG`; zero geometries counted → `INCONCLUSIVE`.
+- **SPEC (2026-12-11, before code).** `A.memLedger(reason)` in `streaming.js`, returns the object and prints one line:
+  `§MEM_LEDGER reason= heapMB= limitMB= | sceneMB= (pos= norm= idx= other=) sceneGeoms= | cacheEntries= cacheOnly= cacheOnlyMB=
+  | bvhMB= (cache= scene= batched=) | sqliteMB= (per handle) | sumMB= residualMB= residualPct= | VERTS bufVerts= bmUsedVerts=
+  bmReservedVerts= cacheVerts= drawnVerts=`.
+  Count bases, named once so no later number is ambiguous: **bufVerts** = Σ `position.count` over unique scene geometries (what is
+  allocated, includes BatchedMesh spare capacity); **bmUsedVerts / bmReservedVerts** = Σ `vertexCount` / `reservedVertexCount` over
+  each BatchedMesh's live `_geometryInfo`; **cacheVerts** = Σ `position.count` over `A.meshCache` (one per stored geometry hash, the
+  "stored geometry" basis); **drawnVerts** = instance-expanded (InstancedMesh verts × `count`, plus each live batched instance's
+  geometry `vertexCount`). `cacheOnly` = a `meshCache` geometry no scene mesh holds (its data was copied into a BatchedMesh), the
+  WI-1 target. BVH bytes = Σ `_roots[i].byteLength` (+ `_indirectBuffer`) of three-mesh-bvh 0.8.0 trees, cache and scene geometries
+  each counted once, plus BatchedMesh `boundsTrees`. SQLite = `PRAGMA page_count × page_size` per distinct open handle (`A.db`,
+  `A.libDb`), the §R12 method. Emitted at stream end (`reason=stream_end`) and when the deferred BVH chain finishes
+  (`reason=bvh_done`, since BVH bytes do not exist before it). Reads existing arrays only; logs its own `ms`.
+  `heapMB` absent (non-Chromium) → line says `heap=n/a` and the witness is `INCONCLUSIVE`.
+  Spec amended after the first run (same day): the ±10 % gate is judged on a **GC-settled** line (`reason=witness_gc`, two
+  CDP `HeapProfiler.collectGarbage` calls first) because an uncollected heap holds garbage that is no owner's. The first run,
+  uncollected, read residual 10.6–11.4 % → `WRONG`; that verdict stands in the log as the reason for the amendment.
+- **✅ DONE (W-LEDGER PASS, 2026-12-11)** — bim-ootb #3907: `viewer/streaming.js` `A.memLedger`, witness
+  `viewer/tests/witness_mem_ledger.js`. Hospital, cold, headless swiftshader, local static server, split pair:
+  `§MEM_LEDGER reason=witness_gc heapMB=1599.8 | sceneMB=788.8 (pos=348.3 norm=348.3 idx=92.1) sceneGeoms=3435 | cacheEntries=20575
+  cacheOnly=19176 cacheOnlyMB=349.5 cacheSharedMB=17.7 | bvhMB=53.2 (cache=50.5 scene=2.6) | sqliteMB=257.3 (meta=28.7 geo=228.6) |
+  sumMB=1448.8 residualMB=151.1 residualPct=9.4 | VERTS bufVerts=30434800 bmUsedVerts=29707600 bmReservedVerts=29707600
+  cacheVerts=14588283 drawnVerts=40115290` → `§W_LEDGER_VERDICT PASS` (7/0, redControl detected). Logs persisted at
+  `~/.cache/bim_perf/2026-12-11_wi0/`. Margin is thin: the in-app (uncollected) lines read 10.7–10.8 %.
+  **What it settled:**
+  1. **The vertex mismatch (§1.1).** THRESHOLD's 13.5 M is the *stored geometry* basis (`cacheVerts` 14.59 M, one per hash);
+     §R12's 29.55 M is the *scene buffer* basis (`bufVerts` 30.43 M), larger because BatchedMesh holds a copy per batched
+     element (`bmUsedVerts` 29.71 M, no spare capacity: used = reserved). Drawn, instance-expanded: 40.1 M. Bytes-per-vertex
+     figures must now say which: 0.173 GB/M fit is per *stored* vertex.
+  2. **WI-1's target re-measured:** cache-only duplicates 349.5 MB + cache BVH 50.5 MB ≈ **400 MB** (was 324.8 + 50.2 on
+     2026-09-01). 19,176 of 20,575 entries.
+  3. **§R12's residual attribution was wrong.** It put ≈165 MB on "streamQueue, _batchMeta, guid maps…". Measured by dropping each
+     APP collection ≥ 5,000 entries and collecting (`§W_LEDGER_DROP_PROBE`): `_positionRows` 9.9, `guidMap` 2.7, `streamQueue` 14.4,
+     `_instanceGuids` 1.2 = **28.2 MB**. About **123 MB of the 151 MB residual has no named owner [?]** — a ledger gap for a
+     later pass (candidates not yet measured: sql.js WASM memory beyond the page images, module-level maps outside `APP`).
 
 **WI-1 — release `meshCache` batch-only duplicates (G2).**
 - Gain: Hospital 324.8 MB + 50.2 MB BVH ≈ 375 MB **[M]**, about a quarter of the 1,546–1,577 MB heap. General: helps buildings too.
