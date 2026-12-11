@@ -4,10 +4,9 @@
 # scripts/film_blind_spot/ (v2 graphics kit). Read the log after every run; a beat is voiced only from a § line or a sources.log row. History only on the cards.
 
 ## ▶ RESUME HERE
-**STATUS (2026-12-11, v3 BUILT): "The Dilemma of Ordering a Schedule" — `~/Videos/The_Dilemma_Of_Ordering_A_Schedule_EN_v3_2026-12-11.mp4` (11:47,
-29 cards) + `…_v3_phone.mp4`; all witnesses green (§V3 BUILD RESULT at the END). Built to §V3 REVIEW + red1's v3 asks (verbatim): *"Sort out any loose
-literature, get more graphics in then rebuild, Bean clip, "Dilema of Ordering a Schedule""* · *"And give a report card on how well we fare"* · *"with a
-completed house diagram to symbolize more visually"*. Next: red1's notes (length 11:47 is over PLAYBOOK D — cut list in §V3 BUILD RESULT if asked).**
+**STATUS (2026-12-11, v3.1 BUILT): "The Dilemma of Ordering a Schedule" — `~/Videos/The_Dilemma_Of_Ordering_A_Schedule_EN_v3.1_2026-12-11.mp4` (11:47,
+29 cards) + `…_v3.1_phone.mp4`; every text-heavy card now illustrated (§V3.1 RESULT at the END); all witnesses green. red1 on v3: *"much better but make
+all fully text only slides to have good illustration like the rest"*. Next: red1's notes (length 11:47 — cut list in §V3 BUILD RESULT if asked).**
 (Earlier: v2 8:54 PR #1852; red1 *"It is good but it begs closure."*; §V3 REVIEW PR #1855.)
 
 ## The ask (red1, 2026-12-11, verbatim)
@@ -316,3 +315,16 @@ last gantt bar on its label).
 **Length:** 11:47 (v2 8:54 + the field, the grail, the hybrids, the report card, the closure). If red1 wants it shorter, the cut list in order: AMNESIA
 (13), the Wright card's Langley line (15), FOR A DEVELOPER × 3 (20–22) as a separate developer cut.
 
+
+
+## §V3.1 RESULT (2026-12-11) — an illustration on every text-heavy card
+red1, verbatim: *"much better but make all fully text only slides to have good illustration like the rest"*. Same voice, same cues (`cues_v3.json`); only
+pictures changed (`diagrams.py` v3.1 block): THE TRAIL I/II — a pictogram per try (a pipe hung under a slab marked "1st"; a flat-lined test wired to a
+copy; a wall standing on a pipe; a green grid with its plug pulled; D1–D8 bars falling short of 0; a pipe on its hanger, "?"; dominoes for the cascade) ·
+AMNESIA — a bookshelf with the owned answer glowing, a figure walking past with a "?" cloud · CARRY — a curtain wall whole (source), its glass loose with
+no frame (our DB), whole again (patch) · WHO DECIDES WHAT — the table narrowed, beside it "what it IS" (a wall with its tag) and "what it TOUCHES" (a beam
+on a column, contact spark) · THE NEXT STEP — a slab, a pipe fixed to its hangers ✓, a valve with no hanger "?" · BUILD UP PROPERLY — four storeys rising
+on "simple", ticked floor by floor · THE RECIPE — an icon per rule (tag, parent tree, touching boxes, file, planner). Credits stay text.
+**Witnesses (logs/*_v31.log, read):** `§DIAG_SYNC` 39 heard / 0 ESTIMATED · `§DIAG_TEXT_OVERLAP` none · `§PANEL_OVERFLOW` none · decode 0 · black none ·
+silence only into the credits · t == D · `§FILM_ASR_SUMMARY 27/27` · 707.2 s, -16.8 LUFS · phone copy 20,205,529 bytes. Preview fixes before the render:
+a label past its box, dominoes past their box, the storeys off the bottom, a label across a hanger rod, floors not finished by the card's end.

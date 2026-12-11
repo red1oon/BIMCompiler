@@ -35,7 +35,7 @@ streaming, frames take ~600–1,100 ms (`§FPS_MODE mean=…`, `[Violation] rAF 
 every flush repeats `§BILLBOARD_NAME` (a DB lookup) and adds `§INST_RGBA_SPLIT` instanced groups, and DLOD is off (`§DLOD_SKIP
 count=4500 < 5000`). Owner's framing: memory now scales for today's buildings; the visible bottleneck is CANVAS perf (draw calls,
 per-flush work, culling). **Owner picked it FIRST (2026-12-11) → WI-8 in §4: D1 done (#3934, verify merged + live; Pages deploys
-timed out 3× on 2026-12-11 at GitHub's syncing step, #3931 was not live then). NEXT = WI-8 D2 per-frame stream budget, then draw calls.**
+timed out 3× on 2026-12-11 at GitHub's syncing step, #3931 was not live then). D2 done (#3937, stream frames p50 244 → 43 ms, +6 % load); D3 done (#3938, a flush has its own frame). D4a done (#3939, Hospital draws 5,174 → 3,570, same look). NEXT = D4b instanced→batched (owner decision) or back to the queue below.**
 **Bonsai Viewer ideas — status + fit to OUR platform (owner asked 2026-12-11):** his = native C++/WebGPU over a pre-baked read-only
 chunked sidecar, own allocator, GPU memory report; ours = browser JS/WebGL, read-write SQLite (edits, kernel ops, ERP), one main
 thread, no GPU memory query. Principles transfer (proved: WI-1 CPU-copy release ✅ live, WI-4 close-after-load ✅ live); mechanics
@@ -71,6 +71,9 @@ artifact cost a wrong claim on 2026-12-11) · this file is the ONE owner of brow
 - 2026-12-11 · this file WI-4 · httpvfs worker caches every chunk, no eviction → range reads would move ~229 MB into a worker, not free it; redesigned as drop-after-stream
 - 2026-12-11 · this file WI-4 ✅ · Clinic −115.5 MB, Hospital −228.5 MB (geo DB closed after load); Hospital total 1,600 → 949 MB with WI-1. (IDB-cap claim withdrawn: incognito test artifact)
 - 2026-12-11 · this file WI-8 · Hospital streaming frame = streamTick p50 222 / max 1,203 ms (fixed 2,000-element batch); 4,484 draw calls ≈ scene objects; stream-end tail ran every flush → #3934 (max 1,203 → 423 ms)
+- 2026-12-11 · this file WI-8 D2 · §STREAM_BUDGET #3937: Hospital stream work frame p50 244 → 43 ms, p90 351 → 64, contract identical, stream +6 %
+- 2026-12-11 · this file WI-8 D3 · flush own cost 63–108 ms (first ~300); §FLUSH_OWN_FRAME #3938 flush frames 2,713 → 1,263 ms per Hospital load
+- 2026-12-11 · this file WI-8 D4 · Hospital draws 5,174 (1,985 BM + 2,880 IM); one-flush floor 3,692; §BATCH_APPEND #3939 → 3,570, identical per-element signature
 - 2026-12-11 · this file matrix · LTU_AHouse desktop 2,166 → 1,549 MB (WI-1); its 615 MB geo DB stays (over the 400 MB cache cap); phone-path Hospital 842 / LTU 1,477 MB
 
 Owner request: red1, 2026-12-11. Sources are cited as `file:line`, commit hash, or `bim-ootb origin/main @ 5038e6d5d`.
@@ -568,6 +571,80 @@ before and after; the shipped `§` lines are read first (PRIMAL LAW 3); visual c
   - **Next = D2**: p50 ≈ 230 ms a frame is the fixed 2,000-element batch itself → a per-frame time budget for `streamTick`
     (witness: streaming frame p90 under budget, same `§CONTRACT_CHECK`, total stream time reported); then draw calls ≈ objects
     (4,484) — find why progressive flushes leave one object per bucket instead of folding into BatchedMesh.
+- **D2 SPEC (2026-12-11, before code) — `§STREAM_BUDGET`, a time budget for one streaming frame's work.**
+  - Change (`streaming.js` `streamTick` only): the old body becomes `A._streamStep(stepSize)`; `streamTick` = one frame = steps of
+    `STREAM_STEP` (250) elements, at least one, another only while `elapsed + lastStepMs ≤ budgetMs`; a flush ends the frame.
+    **Flush points pinned**: a step never crosses the next flush point (500, then every `STREAM_FLUSH_EVERY` = 6,000 — what the old
+    "≥ 5,000 since the last, in 2,000 steps" rule ALWAYS produced), so instanced-vs-batched routing depends on the queue only.
+    *Revised 2026-12-11 after the first W-STREAM-BUDGET run said WRONG:* an estimated batch size (`budget / msPerElement`) moved
+    the flush points → `§CONTRACT_CHECK` changed (batch 38006→39304, instanced 25011→23711, same 63,065 elements) and would vary
+    run to run; and its p90 was 85 ms (new geometry costs far more per element than a repeat, the estimate lagged).
+    The first-paint batch of 500 is unchanged. Default `budgetMs` = **50** (≈ 20 frames a second of stream work, chosen
+    because Hospital's measured 0.11 ms/element gives ~450 elements a frame and ~140 frames for 63 K elements; decided here,
+    per the owner's "details inside a feature: decide yourself"). `?streamBudget=0` = the old fixed 2,000 (A/B, rollback).
+  - Shipped `§` line at stream end: `§STREAM_BUDGET budgetMs= frames= elements= batch p50= tickMs p50= p90= max= flushMs sum=
+    max= streamMs=` — tick ms here EXCLUDE paint (paint is outside `streamTick`).
+  - Known cost, stated not hidden: more frames = more paints while streaming. Headless (CPU renderer) cannot measure real-GPU paint;
+    the owner's live log reports it (`§FPS_MODE`, total time to `§CONTRACT_CHECK`). If it costs more than it gives, the budget is
+    one number to raise.
+  - Witness **W-STREAM-BUDGET** (issue: "a streaming frame does 2,000 elements of work, ~230 ms, whatever the machine"): two cold
+    Hospital loads, `?streamBudget=0` and default. WRONG = `§CONTRACT_CHECK` differs, or budget load's tick p90 > 1.5 × budget
+    (flush frames excluded, they are D3's), or no `§STREAM_BUDGET` line on the budget load. INCONCLUSIVE = < 10 streaming frames
+    judged. Reports both loads' `streamMs` (no paint) so the throughput cost is a number, not an impression. Timing runs only on an
+    idle machine (load < 4): a concurrent session's headless run doubled the OFF baseline (tick p50 183 → 422 ms) on 2026-12-11. Red control: the judge
+    on the real budget-load line with p90 set to 3 × budget must say WRONG.
+  - **D2 RESULT 2026-12-11 = bim-ootb #3937** (logs `~/.cache/bim_perf/2026-12-11_wi8/sb_pass.*`). W-STREAM-BUDGET **PASS**, Hospital,
+    OFF vs ON in one window (load avg 9–14 from other sessions, both loads under it): `§CONTRACT_CHECK` identical; work-frame ms
+    p50 **244 → 43**, p90 **351 → 64**, max 438 → 120; frames 33 → 159; stream wall **9.8 → 10.5 s (+6 %)**, paint skipped
+    while streaming — real-GPU paint for 126 extra frames is NOT in that number (owner's live `§FPS_MODE` + time to `§CONTRACT_CHECK`
+    is the check). History of this item: first run WRONG (estimate-based batch moved flush points → contract changed; p90 85 ms);
+    second run void (another session's headless Terminal probe doubled the OFF baseline); third run PASS after pinning flush
+    points + the "next step must fit" rule.
+  - **Next = D3**: flush frames still 460–520 ms (11 per Hospital load) — profile `_flushInstanced`; then draw calls ≈ objects.
+- **D3 profile (2026-12-11, `~/.cache/bim_perf/2026-12-11_wi8/fp.log`, Hospital, main @ #3937, load avg 10–12).** Per flush
+  `_flushInstanced` itself = **63–108 ms** (first, at 500 elements, 255 ms; final 42 ms) [M]. But the FRAME that flushes = the
+  steps before it + the flush: `flushFrameMs max=328` in the same run. Inside the flush (sampled 1,059 ms over 12 flushes):
+  `addGeometry` 485 ms (self `copyAttributeData` 250, `setGeometryAt` 91), `_surfRowFor` 286 ms (§SURFACE rules lookup),
+  `_r10Split` 60 ms. Scene objects after each flush: 74, 548, 1,040 … 4,695, final **4,927** — every flush adds ~450–500 NEW
+  meshes for buckets that already have one (draw calls ≈ objects; that is D4).
+- **D3 SPEC (before code) — `§FLUSH_OWN_FRAME`: a progressive flush gets a frame of its own.** In `_streamStep` (budget > 0) the
+  progressive flush is not run inline: it sets `A._flushDue`; the next `streamTick` runs ONLY the flush (and records it as a flush
+  frame), then returns. A step never runs while a flush is due (the step cap already stops at the flush point; the frame loop also
+  stops on `_flushDue`). `?streamBudget=0` keeps the old inline flush. Content unchanged (same flush points, same pending sets).
+  Witness = W-STREAM-BUDGET extended: `§STREAM_BUDGET` gains `flushMs max=` (the flush's own cost); WRONG also when the budget
+  load's flush frame exceeds its flush by more than 10 ms (`flushFrameMs max − flushMs max > 10` = steps still share the frame).
+  Expected [E]: flush frame ≈ flush ≈ 60–110 ms (was up to 328).
+  - **D3 RESULT 2026-12-11 = bim-ootb #3938** (`~/.cache/bim_perf/2026-12-11_wi8/d3_pass.*`, load avg 15 from other sessions, both
+    loads under it). W-STREAM-BUDGET (extended) **PASS**: `§CONTRACT_CHECK` identical; flush frame max **317.2 = flush 317.1 ms**
+    (the largest is the first flush); flush-frame time per load **2,713 → 1,263 ms**; work frames p50 190 → 43, p90 288 → 64 ms;
+    stream wall 7.6 → 8.7 s (+14 % this run, +6 % in the D2 run — load-noise range; paint not included). The extended judge says
+    WRONG on the D2 log (no `flushMs`), so the new rule can fail.
+  - **Next = D4, draw calls ≈ objects**: 4,927 scene objects at the end of a Hospital load because every flush builds NEW meshes
+    for buckets that already have one. First measure the floor: the bucket count if all 63,065 elements were ONE flush.
+  - **D4 floor (`~/.cache/bim_perf/2026-12-11_wi8/fl.log`, Hospital, real `renderer.info.render.calls` of one full paint):**
+    normal **5,174 draws** = 1,985 BatchedMesh (38,006 slots) + 2,880 InstancedMesh (25,011 instances) + 50 Mesh; all as ONE
+    flush **3,692** = 308 BatchedMesh + 3,160 InstancedMesh (routing differs there: 39,800 instanced). Per-flush rebuilding of the
+    SAME batched buckets costs ~1,677 draws (~32 %). The remaining floor is instancing: ~3,000 hashes × one InstancedMesh each.
+  - **D4a SPEC (before code) — `§BATCH_APPEND`: a later flush appends to the earlier flush's BatchedMesh of the same bucket.**
+    `_flushInstanced` batched branch: `A._bmByKey[storey|disc|rgba]` → the bucket's mesh (reset at stream start). Append ONLY if
+    (1) the mesh is still in the scene, (2) `existing.material === mat` (the SAME cached material object — so the look cannot
+    change), (3) every item's geometry has the mesh's attribute layout (names, itemSize, array type, normalized, index presence =
+    three's `_validateGeometry`); else a new mesh exactly as today. Capacity grows ×1.5 via r186 `setGeometrySize` /
+    `setInstanceCount`. `_batchMeta[mesh.id]` is extended, not replaced; bounds recomputed. Routing (batched vs instanced) is
+    unchanged — it is still decided per flush. `?batchAppend=0` = today. Witness **W-BATCH-APPEND** (issue: "every flush builds new
+    BatchedMeshes for buckets that already have one — ~1,677 extra draws on Hospital"): two cold Hospital loads, `?batchAppend=0`
+    vs default. WRONG = `§CONTRACT_CHECK` differs, any `§BATCHED_ADDGEO_FAIL`/`§BATCH_APPEND_FAIL`, the per-element signature hash
+    differs (for every batched slot: guid, world matrix, material colour/opacity/roughness/metalness/transparent/type, geometry
+    vertex count, visibility), or draws not lower. INCONCLUSIVE = 0 appends. Red control: one element's signature changed must be
+    caught. Expected [E]: draws ≈ 5,174 − ~1,600.
+  - **D4a RESULT 2026-12-11 = bim-ootb #3939** (`~/.cache/bim_perf/2026-12-11_wi8/d4a_pass.*`). W-BATCH-APPEND **PASS**: contract
+    identical; per-element signature hash identical over all 63,065 elements (`eff1c673`); draws **5,174 → 3,570 (−31 %)**,
+    BatchedMeshes 1,985 → 402 (1,583 appends, 34,306 slots), 0 failures; red control caught. First run WRONG on the witness's own
+    population (63,017 rows in BOTH loads: 48 `§SURFACE_R10` single meshes registered by guidMap only) — fixed in the witness.
+  - **D4b — OWNER DECISION, not started:** the rest is ~3,160 InstancedMeshes (one per geometry hash, avg ~12 instances). Moving
+    them into the bucket BatchedMeshes (`addInstance` of a shared geometry) would bring draws towards the material count (~300–400)
+    but changes where an element lives (`_instanceMeta` → `_batchMeta`), which picking, Time Machine, DLOD and ~every registry read.
+    Topology change → owner's call (feedback: design talk, never decide topology alone).
 
 **Not borrowed.** GPU-driven culling, indirect draw, HiZ, parallel CPU cull (`37fa4e907`, `2f88778c9`, the d33055bb7 plan's
 phase 3, and the 1.06 M-instance 16.3 → 52 fps result of `ed6e8d831`). They cut draw time. Our draw time is not the limit (§1),
