@@ -328,4 +328,3 @@ on "simple", ticked floor by floor · THE RECIPE — an icon per rule (tag, pare
 **Witnesses (logs/*_v31.log, read):** `§DIAG_SYNC` 39 heard / 0 ESTIMATED · `§DIAG_TEXT_OVERLAP` none · `§PANEL_OVERFLOW` none · decode 0 · black none ·
 silence only into the credits · t == D · `§FILM_ASR_SUMMARY 27/27` · 707.2 s, -16.8 LUFS · phone copy 20,205,529 bytes. Preview fixes before the render:
 a label past its box, dominoes past their box, the storeys off the bottom, a label across a hanger rod, floors not finished by the card's end.
-\n
