@@ -3,7 +3,7 @@
 # Read the log after every run; the exit code is not evidence.
 
 ## ▶ RESUME HERE — "resume film" / "resume AI think" (session close 2026-12-11)
-**STATUS (2026-12-11, later): Part 1 v1 BUILT — `~/Videos/How_Does_AI_Think_P1_EN_v1_2026-12-11.mp4` (5:59), all witnesses green; awaiting red1's notes. Read §BUILD v1 + §V1 RESULT at the END first.** Was: Part 1 = §SCRIPT v1, NOT BUILT. red1 on v1: *"Wow that is a good catch on the blind
+**STATUS (2026-12-11): Part 1 v2 BUILT — `~/Videos/How_Does_AI_Think_P1_EN_v2_2026-12-11.mp4` (7:18), all witnesses green; v1 = "Good film" (red1). Read §BUILD v1, §V1 RESULT, §V2 + §V2 RESULT at the END first. Next: red1 on v2, then 8.2 The PWA Jump.** Was: Part 1 = §SCRIPT v1, NOT BUILT. red1 on v1: *"Wow that is a good catch on the blind
 flight as a nice continuation of the first film angle. It be dramatic to illustrate how the cockpit legendary indicator first came into being."*
 **Next session, in order:**
 1. **The Tao clip.** red1 is clipping + saving the YouTube Short `https://youtube.com/shorts/NCqZ_ciekOI` (red1, 2026-12-11: "will clip and save when u
@@ -268,3 +268,33 @@ only on the credits, video t == D, contact sheet) · `film_asr.py` key phrases i
 **Witness fix:** `film_asr.py` joined decimals only; whisper also splits "48" ",428" → it now joins a ","+digit token too (was a false MISSING).
 **Keaton timing:** the fall (source 3547.3 s) lands at card t=5.88 s by holding the clip's first frame 2.0 s; "falling" is heard at 6.29 s.
 **Not yet:** red1's notes. Then 8.2 "The PWA Jump" (beats §NEXT-FILM; "Them vs us" from #1788 KEY 2 goes there).
+
+## §V2 — "two sides of the cut" + Dion's Bonsai Viewer (red1, 2026-12-11, on v1: *"Good film."*)
+**The asks (verbatim):** *"have we properly explained how not knowing how IFCOpenShell did before is intentional because i remember, i was asking
+Claude Code to break the 7k ceiling and it uses Bboxes, RTRee, GPU Instancing etc to break that"* · *"the not knowing is like a pros and cons - two
+sides of the cut, which is how experiments by accidents innovate. Because we might have solved the scaling issue. But did the new Bonsai replacement
+by Dion also solved it? (He announced something some months ago)"* · *"If u can insert into just after the mention of Dion slide if u find this is
+important material"*.
+**What the record says (read 2026-12-11):**
+| row | fact | source |
+|---|---|---|
+| X0 | "intentional" is NOT written anywhere: the word Ifc2Sql first appears in our repos on 10 Dec 2026 (#1787). So the film voices "not knowing cut both ways" as red1's view (R), not as a recorded plan | `git log --all -S'Ifc2Sql'` (bim-compiler) |
+| X1 | Ifc2Sql has NO spatial index: 0 hits for rtree / r-tree / aabb in the current recipe (670 lines, v0.8.0 branch); it mirrors IFC classes + geometry tables for editing | GitHub raw `src/ifcpatch/ifcpatch/recipes/Ifc2Sql.py?ref=v0.8.0` |
+| X2 | ours was spatial from day one: 23 Oct 2025 "Add bbox prefilter integration to clash module", "discipline-based clash detection with spatial pre-filtering" | IfcOpenShell fork d30a52176, ae74147a2 |
+| X3 | the ceiling, in order: 10 Apr 2026 GPU instancing ("GN instancing for 1M federation loads", "15 GN objects … instead of 1M real objects") → 12 Apr 04:11 "BLOCKER: GN Collection Info >7K objects hangs viewport" → 12 Apr 18:30 R-tree GPU query engine: "1M elements, <13s load, instant orbit", LOD-0 = bbox wireframes from `elements_rtree`, "zero mesh in RAM", meshes on query → 13 Apr "GN halted", 17 Apr "RTree is the viewer" | bim-compiler 060d67e79, 2bb9335ed, 5c26801b3, 62283a324, 9d1fc6d81, bc1a1ef34; docs/internal/RTree.md |
+| X4 | Dion's answer is NOT a Bonsai replacement for authoring: **Bonsai Viewer**, "a desktop application for opening, federating, and reviewing IFC models … focused on fast model viewing rather than authoring" (formats `.ifcview`, `.rdbview`). Started 11 Apr 2026 ("Dump of hello world ifc viewer code", "Plan out performance strategy": "The viewer targets smooth orbiting at 60 fps on models up to 1 million IFC objects."); C++ / Qt6 / OpenGL 4.5, per-model BVH, own sidecar; renamed IfcViewerFull → Bonsai Viewer 19 May 2026; web build (Emscripten, `ifcviewer-web`) from 4 Jun 2026 with HTTP-Range streaming (30 Jun) and an OPFS cache (24 Aug); congruent meshes folded into instances 8 Oct | IfcOpenShell upstream d33055bb7, 06eca938d, src/bonsaiviewer/docs/index.rst, commit list via GitHub API |
+| X5 | his measured result, 18 Apr 2026: "benchmark results from 1.06M-instance scene: Baseline 16.3 fps … Both combined 51.0 fps … + GPU_CULL 52.0 fps" (machine not named in that commit) — real triangles drawn | IfcOpenShell upstream ed6e8d831 |
+| X6 | both roads were co-written with Claude: ours (e.g. 2bb9335ed "Claude Opus 4.6", 5c26801b3 "Claude Sonnet 4.6"); his: 43 of the 55 viewer commits to 20 Apr 2026 carry a "Co-Authored-By: Claude" line (213 of 343 overall) | GitHub API, path filter src/ifcviewer, src/ifcviewer-web, src/bonsaiviewer |
+| X7 | red1 (2026-12-11): *"I do remember those days i kept asking how do others solve it. Perhaps it wasn't taking long that it was found out after some hell"* — the record: IfcOpenShell's OWN coordinate output was adopted within a week: 30 Oct 2025 "Coordinate fix: Removed mm→m conversion (USE_WORLD_COORDS=True)" (fork f410e32a1, the full-extraction milestone, 46,199 elements); the Ifc2Sql recipe itself was never surfaced (first named Dec 2026). Not voiced in v2 (the film stays as cut); recorded for the series | IfcOpenShell fork f410e32a1 |
+NOT claimed: that his web build holds a million in a browser tab (not measured); any link between the two "1.06M" figures (coincidence; the film says "a million").
+Honest contrast voiced: his draws every triangle; ours drew the million as boxes and loaded real shapes only when asked.
+**Film change (v2):** card order becomes … 11 the log that saw · 12 **coherent in Bonsai → the 7K ceiling** (moved up) · 13 where the hell lived + Dion
+2023 (unchanged) · **14 NEW "11–18 APR 2026 · TWO ROADS TO A MILLION"** [X0–X6, R] · 15 Tao again · 16 close · 17 credits (+ Bonsai Viewer line).
+**§V2 RESULT (2026-12-11):** `~/Videos/How_Does_AI_Think_P1_EN_v2_2026-12-11.mp4` (7:18, 20 cards) + phone copy `…_v2_phone.mp4` (12 MB).
+The two-roads material is THREE cards (one 74 s card broke the 10–30 s tempo): 14 "12 APR 2026 · OUR ROAD" (36.8 s — still over 30),
+15 "11–18 APR 2026 · DION'S ROAD", 16 "TODAY · TWO SIDES OF THE CUT"; one drawing (`g_roads`) revealed in three stages. Wording rules from
+red1: the film is HISTORY plus one "how the two differ today" line, no future fixes; "in Blender" added to the 1M line (our browser tab has
+not shown a million). ASR rewordings: "the R-tree broke it" → "an R-tree broke it" (heard "archery"); the Bonsai line → "Bonsai, inside
+Blender, has 4D and clash detection". Witnesses: `§DIAG_SYNC` 78 heard / 0 ESTIMATED · overlap/overflow none · decode 0 · black none ·
+silence only into the credits · t == D · `§FILM_ASR_SUMMARY 19/19`. Side work the discussion produced: `prompts/BROWSER_SCALE_GROWTH.md`
+(#1790, + 'resume perf' block #1791) and the CLAUDE.md prior-art rule (this PR).

@@ -332,8 +332,40 @@ def g_close(t):
     text(d, (W / 2, 700), 'Next: Part 2  ·  The PWA Jump', font(24, True), mix(BG, CORAL, ramp(t, e['browser'])), 'mm')
     return im
 
+ROADS_SHOWN = {1: set(), 2: {'index', 'spatial', 'instancing', 'boxes', 'shapes'}, 3: {'index', 'spatial', 'instancing', 'boxes', 'shapes', 'started', 'orbited', 'triangle', 'claude'}}
+def g_roads(t, stage):
+    # one drawing revealed over three cards (v2: one 74 s card broke the 10-30 s tempo); keys of earlier cards draw as already shown
+    e0 = E[f'roads{stage}']; im, d = new()
+    e = {k: (e0[k] if k in e0 else (-99 if k in ROADS_SHOWN[stage] else 1e9)) for k in ('index', 'spatial', 'instancing', 'boxes', 'shapes', 'started', 'orbited', 'triangle', 'claude', 'today', 'cut')}
+    st = 0.2 if stage == 1 else -99
+    a0 = ramp(t, e['index'])
+    text(d, (W / 2, 40), f'Ifc2Sql (2023): spatial index  —  none  ({M["x1_hits"]} hits for rtree / aabb)', font(18), mix(BG, GREY, a0), 'mm', maxw=900)
+    g = ramp(t, st)   # the fork in the road: one trunk, two roads
+    d.line([(W / 2, 70), (W / 2, 120)], fill=mix(BG, DIM, g), width=6)
+    d.line([(W / 2, 120), (330, 170)], fill=mix(BG, CORAL, g), width=6); d.line([(W / 2, 120), (1014, 170)], fill=mix(BG, GOLD, g), width=6)
+    chip(d, (W / 2, 120), f'~{M["x4_mil"]} million objects', OFFW, ramp(t, st + 0.2), 16)
+    text(d, (330, 200), 'ours  ·  SQLite + R-tree', font(24, True), mix(BG, CORAL, g), 'mm', maxw=560)
+    text(d, (1014, 200), 'Dion  ·  C++ + BVH  →  Bonsai Viewer', font(24, True), mix(BG, GOLD, g), 'mm', maxw=600)
+    ours = [('spatial', f'{dmy(D["X2"]).title()}  ·  boxes + R-tree, for clashes'), ('instancing', f'{D["X3a"].strftime("%-d %b")}  ·  GPU instancing → hangs > {M["h16_obj"]:,}'),
+            ('boxes', f'{D["X3b"].strftime("%-d %b")}  ·  R-tree: {M["x3_mil"]}M as boxes, < {M["x3_s"]} s'), ('shapes', 'real shapes only when asked')]
+    his = [('started', f'{D["X4b"].strftime("%-d %b")}  ·  plan: {M["x4_fps"]} fps up to {M["x4_mil"]}M objects'),
+           ('orbited', f'{D["X5"].strftime("%-d %b")}  ·  {M["x5_mil"]}M instances, {M["x5_fps"]:.0f} fps'), ('triangle', 'every triangle drawn'),
+           ('triangle', 'desktop app  ·  web build from Jun 2026')]
+    for col, rows, cx, c in ((0, ours, 330, CORAL), (1, his, 1014, GOLD)):
+        for i, (k, lab) in enumerate(rows):
+            u = ramp(t, e[k] + (0.5 if (col == 1 and i == 3) else 0)); y = 256 + i * 56
+            d.ellipse((cx - 300, y - 7, cx - 286, y + 7), fill=mix(BG, c, u))
+            text(d, (cx - 270, y), lab, font(19, bold=(i == 2 and col == 0) or (i == 1 and col == 1)), mix(BG, OFFW, u), 'lm', maxw=580)
+    td = ramp(t, e['today'])   # how the two differ TODAY (historical cards above, red1 2026-12-11)
+    text(d, (W / 2, 500), 'today', font(18, True), mix(BG, GREY, td), 'mm', maxw=200)
+    text(d, (330, 540), 'one file: model · questions · 4D · 5D · ERP · in a tab', font(18), mix(BG, CORAL, td), 'mm', maxw=600)
+    text(d, (1014, 540), 'viewer: every triangle  ·  Bonsai (Blender): 4D · clash', font(18), mix(BG, GOLD, td), 'mm', maxw=620)
+    cl = ramp(t, e['claude'])
+    chip(d, (W / 2, 610), f'both co-written with Claude  ·  his viewer: {M["x6_c"]} of {M["x6_n"]} commits to 20 Apr', TEAL, cl, 18)
+    text(d, (W / 2, 695), 'two sides of the cut', font(34, True), mix(BG, OFFW, ramp(t, e['cut'])), 'mm')
+    return im
 GFX = {'title': g_title, 'flight': g_flight, 'horizon': g_horizon, 'suggest': g_suggest, 'hell': g_hell, 'unitwar': g_unitwar, 'walk': g_walk, 'turn': g_turn,
-       'rosetta': g_rosetta, 'log': g_log, 'seams': g_seams, 'bonsai': g_bonsai, 'tao2': g_tao2, 'close': g_close}
+       'rosetta': g_rosetta, 'log': g_log, 'seams': g_seams, 'bonsai': g_bonsai, 'roads1': lambda t: g_roads(t, 1), 'roads2': lambda t: g_roads(t, 2), 'roads3': lambda t: g_roads(t, 3), 'tao2': g_tao2, 'close': g_close}
 AN = {'title': dict(era=(0, 'era'), solve=(1, 'solve'), see=(1, 'see')),
       'flight': dict(pilot=(0, 'pilot'), hood=(1, 'hood'), minutes=(2, 'minutes'), hands=(4, 'hands')),
       'horizon': dict(sperry=(1, 'Sperry'), horizon=(1, 'horizon'), gyro=(2, 'gyroscope'), tilts=(2, 'tilts'), level=(2, 'level'), diving=(2, 'diving'),
@@ -347,6 +379,9 @@ AN = {'title': dict(era=(0, 'era'), solve=(1, 'solve'), see=(1, 'see')),
       'log': dict(instrument=(0, 'instrument'), zero=(0, 'zero'), twice=(1, 'twice'), showed=(1, 'showed')),
       'seams': dict(seams=(0, 'seams'), assumed=(0, 'assumed'), unit=(1, 'unit'), guessed=(1, 'guessed'), wrong=(1, 'wrong'), june=(2, 'June'), invented=(3, 'invented')),
       'bonsai': dict(module=(0, 'module'), test=(0, 'test'), unit=(1, 'unit'), ceiling=(2, 'ceiling'), hung=(2, 'hung')),
+      'roads1': dict(index=(0, 'index'), spatial=(1, 'spatial'), instancing=(2, 'Instancing'), boxes=(2, 'boxes'), shapes=(2, 'shapes')),
+      'roads2': dict(started=(1, 'started'), orbited=(1, 'orbited'), triangle=(1, 'triangle'), claude=(2, 'Claude')),
+      'roads3': dict(today=(0, 'Today'), cut=(1, 'other')),
       'tao2': dict(validation=(0, 'validation'), answer=(1, 'answer'), tests=(1, 'tests'), logs=(1, 'logs'), witnesses=(1, 'witnesses')),
       'close': dict(runway=(0, 'runway'), look=(1, 'look'), browser=(2, 'browser'))}
 def anchors(name):

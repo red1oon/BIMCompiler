@@ -5,7 +5,7 @@ from faster_whisper import WhisperModel
 KEY = [('without understanding', 'TERENCE TAO'), ('cannot see', 'BIM-OOTB'), ('instruments alone', 'THE BLIND FLIGHT'), ('seat of their pants', 'ARTIFICIAL HORIZON'),
        ('geometry hell', 'THE SUGGESTION'), ('apollo', 'GEOMETRY HELL'), ('six minutes|6 minutes', 'THE UNIT WAR'), ('nail', 'BUSTER KEATON'),
        ('holding the phone', 'FEEL A TURN'), ('must measure', 'THE TURN'), ('48,428|forty-eight thousand|forty eight thousand', 'ROSETTA'),
-       ('no debugging', 'THE LOG THAT SAW'), ('dion', 'WHERE THE HELL'), ('ceiling', 'COHERENT IN BONSAI'), ('without validation', 'TAO, AGAIN'),
+       ('no debugging', 'THE LOG THAT SAW'), ('dion', 'WHERE THE HELL'), ('ceiling', 'COHERENT IN BONSAI'), ('broke it', 'OUR ROAD'), ('two different roads', "DION'S ROAD"), ('browser tab', 'TWO SIDES'), ('without validation', 'TAO, AGAIN'),
        ('jump to the browser', 'THE PATTERN')]   # (phrase, card kicker)
 TL = open(sys.argv[2]).read()
 slots = {int(m.group(1)): (float(m.group(2)), float(m.group(3))) for m in re.finditer(r'§TRAIN_SLOT (\d+) play=([\d.]+)-([\d.]+)', TL)}

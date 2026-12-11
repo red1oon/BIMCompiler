@@ -12,4 +12,13 @@ row H10a $D2 a9ef4b0; row H10b $D2 78ef022
 row H11 $BC d36c64fe7; row H12 $BC 9d01932bd; row H13 $BC eaf958d70; row H14a $BC d2d8c2043; row H14b $BC 2b2eb9d71; git -C $BC show 2b2eb9d71 | grep -A3 'Significance:' | sed 's/^/  /'; row H15 $BC 5306ad9ed; row H16c $BC 2bb9335ed
 row W1 $BC 82285eb80; row W2 $BC 88c49ce64
 row R0 $IOS ed990c3e8     # honest beat: the reference IFC→SQLite, in the open (Dion Moult)
+# §V2 rows (two roads to a million): ours X2/X3 from git; Dion's X4/X5 from the upstream repo via the GitHub API; X1 = Ifc2Sql spatial-index grep
+row X2 $IOS d30a52176; row X3a $BC 060d67e79; row X3b $BC 5c26801b3; row X3c $BC bc1a1ef34
+up(){ echo "§S_ROW $1 repo=IfcOpenShell-upstream commit=$2"; gh api repos/IfcOpenShell/IfcOpenShell/commits/$2 --jq '"§S_WHEN " + (.commit.author.date|sub("T";" ")|sub("Z";" +0000")) + "\n§S_SUBJ " + .commit.message' | sed 's/^/  /'; echo "§S_END $1"; }
+up X4a 06eca938d74e50c1bb91c50be51155085e8d1e2f; up X4b d33055bb72148ab78e40fcee3d45b778faabb3e0; up X5 ed6e8d831e60350bdad7ba8c9c942c3c3bf1d2e7
+echo "§S_X4_PLAN $(gh api 'repos/IfcOpenShell/IfcOpenShell/contents/src/ifcviewer/README.md?ref=d33055bb72148ab78e40fcee3d45b778faabb3e0' -H 'Accept: application/vnd.github.raw' | grep -m1 'targets smooth orbiting')"
+echo "§S_X4_DOCS $(gh api 'repos/IfcOpenShell/IfcOpenShell/contents/src/bonsaiviewer/docs/index.rst' -H 'Accept: application/vnd.github.raw' | sed -n '4,6p' | tr '\n' ' ')"
+echo "§S_X1_IFC2SQL lines=$(gh api 'repos/IfcOpenShell/IfcOpenShell/contents/src/ifcpatch/ifcpatch/recipes/Ifc2Sql.py?ref=v0.8.0' -H 'Accept: application/vnd.github.raw' | tee /tmp/ifc2sql_$$.py | wc -l) spatial_index_hits=$(grep -ciE 'rtree|r-tree|aabb' /tmp/ifc2sql_$$.py)"; rm -f /tmp/ifc2sql_$$.py
+for p in src/ifcviewer src/ifcviewer-web src/bonsaiviewer; do gh api -X GET repos/IfcOpenShell/IfcOpenShell/commits -f path=$p -f per_page=100 --paginate --jq '.[] | .sha[:9] + " " + .commit.author.date[:10] + " " + (if (.commit.message|test("Co-Authored-By: Claude";"i")) then "CLAUDE" else "-" end)'; done | sort -u > /tmp/viewer_$$.txt
+echo "§S_X6_COAUTHOR all=$(wc -l < /tmp/viewer_$$.txt) claude=$(grep -c CLAUDE /tmp/viewer_$$.txt) to_20apr=$(awk '$2<="2026-04-20"' /tmp/viewer_$$.txt | wc -l) to_20apr_claude=$(awk '$2<="2026-04-20" && $3=="CLAUDE"' /tmp/viewer_$$.txt | wc -l)"; rm -f /tmp/viewer_$$.txt
 echo "§S_FIRST_OURS $(git -C $IOS log --reverse --format='%ci %h' --author=red1 feature/IFC4_DB | head -1)"

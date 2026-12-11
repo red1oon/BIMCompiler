@@ -636,4 +636,104 @@
   §S_SUBJ Experimental support for storage of IFC in MySQL and SQLite
   
 §S_END R0
+§S_ROW X2 repo=IfcOpenShell commit=d30a52176
+  §S_WHEN 2025-10-23 04:50:37 +0800
+  §S_SUBJ Add bbox prefilter integration to clash module
+  
+§S_END X2
+§S_ROW X3a repo=bim-compiler commit=060d67e79
+  §S_WHEN 2026-04-10 17:55:09 +0800
+  §S_SUBJ [S165] GN instancing for 1M federation loads + S168 mesh library spec
+  S165: blend_cache.py GN instance path for >= 50K elements
+  - 15 GN objects (1 per discipline) instead of 1M real objects
+  - Per-template materials from DB (get_or_create_db_material)
+  - Rotation attribute wired (ready for re-extracted DBs)
+  - ARC-only initial view for fast depsgraph eval
+  - Auto-save skipped for >= 100K elements
+  - Reads mesh BLOBs from component_library.db when federation DB has hash-only base_geometries
+  
+  S168 spec: extraction pipeline restructure
+  - component_library.db populated at extraction time (meshes + IFC metadata + products)
+  - IFCtoBOM becomes read-only consumer (writes to _BOM.db/ERP.db only)
+  - Library separation principle: WHAT at extraction, HOW at compilation
+  
+  build_sandbox_1M.py: city layout builder
+  - CBD core (Hospital×2, LTU, Terminal, Garage×2)
+  - Clinic ring + suburb rows of houses
+  - Hash-only base_geometries (BLOBs in component_library.db)
+  - 1M elements in 548 MB (was 996 MB)
+  
+  Hospital/HospitalGarage/Esplanades grounded in source DBs.
+  GN geometry integrity check: SH/Hospital/Duplex PASS (zero drift).
+  
+  Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
+  
+§S_END X3a
+§S_ROW X3b repo=bim-compiler commit=5c26801b3
+  §S_WHEN 2026-04-12 18:30:35 +0800
+  §S_SUBJ [S179] docs/RTree.md — Compile Once, Query Forever
+  New authoritative doc for the RTree GPU Query Engine:
+  - Architecture diagram: GPU batches → drill-down → stingy loader
+  - Complexity class table: O(1) open vs O(n) traditional
+  - Three modes: RTree GPU, query drill-down L1→L2, Load/Shred
+  - Performance numbers: 1M elements, <13s load, instant orbit
+  - Geo Hash Hell warning with prevention/detection
+  - Files table and related specs
+  - Paradigm statement
+  - Screenshot: RTree.png (1M elements, window search, yellow highlight)
+  - Linked from docs/index.md Documentation Map
+  
+  Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+  
+§S_END X3b
+§S_ROW X3c repo=bim-compiler commit=bc1a1ef34
+  §S_WHEN 2026-04-17 00:10:17 +0800
+  §S_SUBJ [docs] Storyline audit: GN halted, RTree is the viewer, consistent narrative
+  - index.md: add "Compile Once, Query Forever" section with RTree screenshot
+  - MANIFESTO.md: rewrite viewer section — GN explored S175–S184, halted, RTree resolved speed
+  - StressTest_1M.md: restructure — GN as "earlier approach (halted)", RTree as current solution
+  - BlenderBridge.md: §5 now describes Stingy Mesh Loader, GN mentioned in passing
+  - USER_GUIDE.md: primary viewer changed from Federation addon to RTree Query Engine
+  - TheRosettaStoneStrategy.md: DX status updated from stale S96 regression to P128 re-extraction
+  - ACTION_ROADMAP.md: remove stale "March 2026" date from header
+  
+  Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>
+  
+§S_END X3c
+§S_ROW X4a repo=IfcOpenShell-upstream commit=06eca938d74e50c1bb91c50be51155085e8d1e2f
+  §S_WHEN 2026-04-11 06:30:10 +0000
+  §S_SUBJ Dump of hello world ifc viewer code
+§S_END X4a
+§S_ROW X4b repo=IfcOpenShell-upstream commit=d33055bb72148ab78e40fcee3d45b778faabb3e0
+  §S_WHEN 2026-04-11 09:50:44 +0000
+  §S_SUBJ Plan out performance strategy
+§S_END X4b
+§S_ROW X5 repo=IfcOpenShell-upstream commit=ed6e8d831e60350bdad7ba8c9c942c3c3bf1d2e7
+  §S_WHEN 2026-04-18 11:27:28 +0000
+  §S_SUBJ ifcviewer: benchmark CLI, settle recull fix, and Phase 3G documentation
+  
+  Add --camera tx,ty,tz,dist,yaw,pitch and --benchmark N CLI args for
+  reproducible performance measurement.  The benchmark orbits the camera
+  (0.5°/frame yaw) for N frames after a 5-frame warmup, prints
+  avg/median/p1/p99 frame times, then exits.  Press C during interactive
+  use to print the current camera as a --camera argument.
+  
+  Fix settle recull to fire after ANY camera motion (not just when
+  IFC_MIN_PX_MOTION is set), ensuring HiZ artifacts from motion frames
+  are always cleared when the camera stops.
+  
+  Document Phase 3G (motion-adaptive culling + HiZ during motion) in
+  README with benchmark results from 1.06M-instance scene:
+    - Baseline:                    16.3 fps
+    - IFC_MIN_PX_MOTION=10:       26.5 fps (1.6x)
+    - IFC_HIZ_MOTION=1:           46.6 fps (2.9x)
+    - Both combined:              51.0 fps (3.1x)
+    - + GPU_CULL:                 52.0 fps (3.2x, negligible gain)
+  
+  Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
+§S_END X5
+§S_X4_PLAN The viewer targets smooth orbiting at 60 fps on models up to 1 million IFC objects.
+§S_X4_DOCS Hello world. Bonsai Viewer is a desktop application for opening, federating, and reviewing IFC models.  
+§S_X1_IFC2SQL lines=670 spatial_index_hits=0
+§S_X6_COAUTHOR all=343 claude=213 to_20apr=55 to_20apr_claude=43
 §S_FIRST_OURS 2025-10-23 04:50:37 +0800 385a2bd06

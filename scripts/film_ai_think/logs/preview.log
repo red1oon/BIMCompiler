@@ -1,27 +1,11 @@
-§DIAG_SYNC card=2 turn=0 "pilot" heard t=0.95s
-§DIAG_SYNC card=2 turn=1 "hood" heard t=12.57s
-§DIAG_SYNC card=2 turn=2 "minutes" heard t=14.38s
-§DIAG_SYNC card=2 turn=4 "hands" heard t=18.23s
-§PANEL_OVERFLOW flight none
-§DIAG_SYNC card=3 turn=1 "Sperry" heard t=2.56s
-§DIAG_SYNC card=3 turn=1 "horizon" heard t=10.44s
-§DIAG_SYNC card=3 turn=2 "gyroscope" heard t=11.71s
-§DIAG_SYNC card=3 turn=2 "tilts" heard t=16.59s
-§DIAG_SYNC card=3 turn=2 "level" heard t=19.81s
-§DIAG_SYNC card=3 turn=2 "diving" heard t=20.15s
-§DIAG_SYNC card=3 turn=2 "banking" heard t=21.29s
-§DIAG_SYNC card=3 turn=3 "pants" heard t=24.39s
-§DIAG_SYNC card=3 turn=3 "fog" heard t=25.59s
-§PANEL_OVERFLOW horizon none
-§DIAG_SYNC card=5 turn=1 "big" heard t=4.08s
-§DIAG_SYNC card=5 turn=2 "tall" heard t=8.74s
-§DIAG_SYNC card=5 turn=3 "away" heard t=11.55s
-§DIAG_SYNC card=5 turn=4 "gaps" heard t=15.54s
-§DIAG_SYNC card=5 turn=6 "looking" heard t=19.76s
-§PANEL_OVERFLOW hell none
-§DIAG_SYNC card=13 turn=0 "module" heard t=4.73s
-§DIAG_SYNC card=13 turn=0 "test" heard t=6.65s
-§DIAG_SYNC card=13 turn=1 "unit" heard t=8.90s
-§DIAG_SYNC card=13 turn=2 "ceiling" heard t=13.39s
-§DIAG_SYNC card=13 turn=2 "hung" heard t=16.13s
-§PANEL_OVERFLOW bonsai none
+§DIAG_SYNC card=14 turn=0 "index" heard t=5.45s
+§DIAG_SYNC card=14 turn=1 "spatial" heard t=11.16s
+§DIAG_SYNC card=14 turn=2 "Instancing" heard t=21.30s
+§DIAG_SYNC card=14 turn=2 "boxes" heard t=29.89s
+§DIAG_SYNC card=14 turn=2 "shapes" heard t=32.73s
+§DIAG_SYNC card=14 turn=4 "started" heard t=37.71s
+§DIAG_SYNC card=14 turn=4 "orbited" heard t=44.17s
+§DIAG_SYNC card=14 turn=4 "triangle" heard t=49.65s
+§DIAG_SYNC card=14 turn=5 "Claude" heard t=51.73s
+§DIAG_SYNC card=14 turn=5 "cut" heard t=57.47s
+§PANEL_OVERFLOW roads none

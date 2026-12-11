@@ -131,39 +131,63 @@
   said : One of the others was off by nearly twelve metres: the same part walked twice. The log showed it. No debugging.
   heard: One of the others was off by nearly 12 meters. The same part walked twice. The log showed it, no debugging.
 §VOICE_ASR_TURN card=12.0 M
-  said : Looking back, the hell lived in the seams: between what one piece of code wrote, and what the next one assumed.
-  heard: Looking back, the hell lived in the seams. Between what one piece of code wrote and what the next one assumed.
-§VOICE_ASR_TURN card=12.1 M
-  said : Which unit? Which origin? Nothing said, so every reader guessed. And the model could not see that the guess was wrong.
-  heard: which unit, which origin, nothing said so every reader guessed, and the model could not see that the guess was wrong.
-§VOICE_ASR_TURN card=12.2 M
-  said : And honestly, part of it was avoidable. In June 2023, Dion Moult had already put IFC into SQLite in IfcOpenShell, in the open, just over two years before we started.
-  heard: And honestly, part of it was avoidable. In June, 2023, Dionne Molt had already put I, FC, into SQ, light in I, FC, open shell in the open just over two years before we started.
-§VOICE_ASR_TURN card=12.3 M
-  said : We invented our own form, and paid at every joint.
-  heard: We invented our own form and paid at every joint.
-§VOICE_ASR_TURN card=13.0 M
   said : Inside Blender and Bonsai, it finally held together. One module for coordinates, with a test that guards it.
   heard: Inside Blender and Bonsai, it finally held together. One module for coordinates with a test that guards it.
-§VOICE_ASR_TURN card=13.1 M
+§VOICE_ASR_TURN card=12.1 M
   said : And the file's own unit, read once from the file, never guessed.
   heard: and the file's own unit. Read once from the file, never guessed.
-§VOICE_ASR_TURN card=13.2 M
+§VOICE_ASR_TURN card=12.2 M
   said : Then Blender itself hit a ceiling: more than seven thousand objects hung the viewport.
   heard: Then Blender itself hit a ceiling. More than 7,000 objects hung the viewport.
-§VOICE_ASR_TURN card=14.0 F
+§VOICE_ASR_TURN card=13.0 M
+  said : Looking back, the hell lived in the seams: between what one piece of code wrote, and what the next one assumed.
+  heard: Looking back, the hell lived in the seams. Between what one piece of code wrote and what the next one assumed.
+§VOICE_ASR_TURN card=13.1 M
+  said : Which unit? Which origin? Nothing said, so every reader guessed. And the model could not see that the guess was wrong.
+  heard: which unit, which origin, nothing said so every reader guessed, and the model could not see that the guess was wrong.
+§VOICE_ASR_TURN card=13.2 M
+  said : And honestly, part of it was avoidable. In June 2023, Dion Moult had already put IFC into SQLite in IfcOpenShell, in the open, just over two years before we started.
+  heard: And honestly, part of it was avoidable. In June, 2023, Dionne Molt had already put I, FC, into SQ, light in I, FC, open shell in the open just over two years before we started.
+§VOICE_ASR_TURN card=13.3 M
+  said : We invented our own form, and paid at every joint.
+  heard: We invented our own form and paid at every joint.
+§VOICE_ASR_TURN card=14.0 M
+  said : But not knowing cut both ways. That 2023 mirror had no spatial index. It was made for editing, not for a million things on one screen.
+  heard: but not knowing cut both ways. That 2023 mirror had no spatial index. It was made for editing, not for a million things on one screen.
+§VOICE_ASR_TURN card=14.1 M
+  said : Ours was spatial from the first week: boxes, and an R-tree, to find clashes across models. So when Blender choked, I asked Claude Code to break the ceiling.
+  heard: Ours was spatial from the first week. Boxes and an R-tree to find clashes across models. So when Blender choked, I asked Claude Code to break the ceiling.
+§VOICE_ASR_TURN card=14.2 M
+  said : Instancing alone still hung. On the twelfth of April 2026, in Blender, an R-tree broke it: a million elements on screen as boxes in under thirteen seconds, real shapes loaded only when asked.
+  heard: Instancing alone still hung. On the 12th of April, 2026, in Blender, an R-tree broke it. A million elements on screen as boxes in under 13 seconds, real shapes loaded only when asked.
+§VOICE_ASR_TURN card=15.0 F
+  said : And Dion?
+  heard: and Dion.
+§VOICE_ASR_TURN card=15.1 M
+  said : The day before, he had started a new viewer, now Bonsai Viewer, aiming at a million objects. A week later it orbited a scene of a million instances at about fifty frames a second, drawing every triangle.
+  heard: The day before, he had started a new viewer, now Bonsai viewer, aiming at a million objects. A week later, it orbited a scene of a million instances at about 50 frames a second, drawing every triangle.
+§VOICE_ASR_TURN card=15.2 M
+  said : Both of us wrote with Claude. The same AI, the same week, two different roads.
+  heard: Both of us wrote with Claude, the same AI, the same week, two different roads.
+§VOICE_ASR_TURN card=16.0 M
+  said : Today his viewer draws every triangle. Bonsai, inside Blender, has 4D and clash detection. Ours keeps the model, its questions, 4D, 5D and the ERP in one file, in a browser tab.
+  heard: Today his viewer draws every triangle. Bonsai inside Blender has 4D and clash detection. Ours keeps the model its questions, 4D, 5D, and the ERP in one file in a browser tab.
+§VOICE_ASR_TURN card=16.1 M
+  said : That is the other side of the cut.
+  heard: That is the other side of the cut.
+§VOICE_ASR_TURN card=17.0 F
   said : Terence Tao again, in Quanta Magazine: AI without validation is too unreliable to be of use in any serious application.
   heard: Terrence Tau again, in Quanta Magazine. AI without validation is too unreliable to be of use in any serious application.
-§VOICE_ASR_TURN card=14.1 M
+§VOICE_ASR_TURN card=17.1 M
   said : That is our answer. It does not see, so it must measure: tests, logs, witnesses.
   heard: That is our answer. It does not see so it must measure, tests, logs, witnesses.
-§VOICE_ASR_TURN card=15.0 M
+§VOICE_ASR_TURN card=18.0 M
   said : Doolittle never saw the runway. He landed anyway, because he trusted his instruments.
   heard: Doolittle never saw the runway. He landed anyway because he trusted his instruments.
-§VOICE_ASR_TURN card=15.1 M
+§VOICE_ASR_TURN card=18.1 M
   said : The model never learned to see. We stopped asking it to look.
   heard: The model never learned to see. We stopped asking it to look.
-§VOICE_ASR_TURN card=15.2 M
+§VOICE_ASR_TURN card=18.2 M
   said : Next: the jump to the browser.
   heard: Next, the jump to the browser.
-§VOICE_WORDS cards=15 words=821
+§VOICE_WORDS cards=18 words=1004

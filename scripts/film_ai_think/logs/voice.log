@@ -9,8 +9,11 @@
 §VOICE card=9 turns=4 dur=25.83s
 §VOICE card=10 turns=4 dur=31.87s
 §VOICE card=11 turns=2 dur=15.16s
-§VOICE card=12 turns=4 dur=32.41s
-§VOICE card=13 turns=3 dur=16.82s
-§VOICE card=14 turns=2 dur=13.47s
-§VOICE card=15 turns=3 dur=11.00s
-§VOICE_DONE cards=15 total=313.4s
+§VOICE card=12 turns=3 dur=16.82s
+§VOICE card=13 turns=4 dur=32.41s
+§VOICE card=14 turns=3 dur=35.67s
+§VOICE card=15 turns=3 dur=20.46s
+§VOICE card=16 turns=2 dur=16.42s
+§VOICE card=17 turns=2 dur=13.47s
+§VOICE card=18 turns=3 dur=11.00s
+§VOICE_DONE cards=18 total=385.9s

@@ -105,58 +105,84 @@
 §DIAG_FRAMES log n=390 ffmpeg_rc=0 
 §DIAG_DURATION log 16.250000s card=11 voice_span=16.257s
 §PANEL_OVERFLOW log none
-§DIAG_SYNC card=12 turn=0 "seams" heard t=2.01s
-§DIAG_SYNC card=12 turn=0 "assumed" heard t=6.07s
-§DIAG_SYNC card=12 turn=1 "unit" heard t=7.17s
-§DIAG_SYNC card=12 turn=1 "guessed" heard t=10.91s
-§DIAG_SYNC card=12 turn=1 "wrong" heard t=13.91s
-§DIAG_SYNC card=12 turn=2 "June" heard t=17.21s
-§DIAG_SYNC card=12 turn=3 "invented" heard t=29.70s
+§DIAG_SYNC card=13 turn=0 "seams" heard t=2.01s
+§DIAG_SYNC card=13 turn=0 "assumed" heard t=6.07s
+§DIAG_SYNC card=13 turn=1 "unit" heard t=7.17s
+§DIAG_SYNC card=13 turn=1 "guessed" heard t=10.91s
+§DIAG_SYNC card=13 turn=1 "wrong" heard t=13.91s
+§DIAG_SYNC card=13 turn=2 "June" heard t=17.21s
+§DIAG_SYNC card=13 turn=3 "invented" heard t=29.70s
 §DIAG_TEXT_OVERLAP seams t=16.76s texts=17 none
 §DIAG_TEXT_OVERLAP seams t=28.49s texts=17 none
 §DIAG_TEXT_OVERLAP seams t=33.46s texts=17 none
 §DIAG_FRAMES seams n=804 ffmpeg_rc=0 
-§DIAG_DURATION seams 33.500000s card=12 voice_span=33.515s
+§DIAG_DURATION seams 33.500000s card=13 voice_span=33.515s
 §PANEL_OVERFLOW seams none
-§DIAG_SYNC card=13 turn=0 "module" heard t=4.73s
-§DIAG_SYNC card=13 turn=0 "test" heard t=6.65s
-§DIAG_SYNC card=13 turn=1 "unit" heard t=8.90s
-§DIAG_SYNC card=13 turn=2 "ceiling" heard t=13.39s
-§DIAG_SYNC card=13 turn=2 "hung" heard t=16.13s
-§DIAG_TEXT_OVERLAP bonsai t=8.96s texts=8 3: "coordinate_utils.py"x"coordinate_utils.py" | "coordinate_utils.py"x"coordinate_utils.py" | "coordinate_utils.py"x"coordinate_utils.py"
-§DIAG_TEXT_OVERLAP bonsai t=15.23s texts=8 3: "coordinate_utils.py"x"coordinate_utils.py" | "coordinate_utils.py"x"coordinate_utils.py" | "coordinate_utils.py"x"coordinate_utils.py"
-§DIAG_TEXT_OVERLAP bonsai t=17.88s texts=8 3: "coordinate_utils.py"x"coordinate_utils.py" | "coordinate_utils.py"x"coordinate_utils.py" | "coordinate_utils.py"x"coordinate_utils.py"
-§DIAG_FRAMES bonsai n=430 ffmpeg_rc=0 
-§DIAG_DURATION bonsai 17.916667s card=13 voice_span=17.918s
-§PANEL_OVERFLOW bonsai none
-§DIAG_SYNC card=14 turn=0 "validation" heard t=3.99s
-§DIAG_SYNC card=14 turn=1 "answer" heard t=9.02s
-§DIAG_SYNC card=14 turn=1 "tests" heard t=12.06s
-§DIAG_SYNC card=14 turn=1 "logs" heard t=12.56s
-§DIAG_SYNC card=14 turn=1 "witnesses" heard t=13.14s
-§DIAG_TEXT_OVERLAP tao2 t=7.28s texts=7 none
-§DIAG_TEXT_OVERLAP tao2 t=12.38s texts=7 none
-§DIAG_TEXT_OVERLAP tao2 t=14.54s texts=7 none
-§DIAG_FRAMES tao2 n=350 ffmpeg_rc=0 
-§DIAG_DURATION tao2 14.583333s card=14 voice_span=14.569s
-§PANEL_OVERFLOW tao2 none
-§DIAG_SYNC card=15 turn=0 "runway" heard t=1.71s
-§DIAG_SYNC card=15 turn=1 "look" heard t=8.92s
-§DIAG_SYNC card=15 turn=2 "browser" heard t=10.73s
-§DIAG_TEXT_OVERLAP close t=6.05s texts=15 none
-§DIAG_TEXT_OVERLAP close t=10.29s texts=15 none
-§DIAG_TEXT_OVERLAP close t=12.04s texts=15 none
-§DIAG_FRAMES close n=290 ffmpeg_rc=0 
-§DIAG_DURATION close 12.083333s card=15 voice_span=12.103s
-§PANEL_OVERFLOW close none
-§DIAG_SYNC card=13 turn=0 "module" heard t=4.73s
-§DIAG_SYNC card=13 turn=0 "test" heard t=6.65s
-§DIAG_SYNC card=13 turn=1 "unit" heard t=8.90s
-§DIAG_SYNC card=13 turn=2 "ceiling" heard t=13.39s
-§DIAG_SYNC card=13 turn=2 "hung" heard t=16.13s
+§DIAG_SYNC card=12 turn=0 "module" heard t=4.73s
+§DIAG_SYNC card=12 turn=0 "test" heard t=6.65s
+§DIAG_SYNC card=12 turn=1 "unit" heard t=8.90s
+§DIAG_SYNC card=12 turn=2 "ceiling" heard t=13.39s
+§DIAG_SYNC card=12 turn=2 "hung" heard t=16.13s
 §DIAG_TEXT_OVERLAP bonsai t=8.96s texts=6 none
 §DIAG_TEXT_OVERLAP bonsai t=15.23s texts=6 none
 §DIAG_TEXT_OVERLAP bonsai t=17.88s texts=6 none
 §DIAG_FRAMES bonsai n=430 ffmpeg_rc=0 
-§DIAG_DURATION bonsai 17.916667s card=13 voice_span=17.918s
+§DIAG_DURATION bonsai 17.916667s card=12 voice_span=17.918s
 §PANEL_OVERFLOW bonsai none
+§DIAG_SYNC card=14 turn=0 "index" heard t=5.45s
+§DIAG_SYNC card=14 turn=1 "spatial" heard t=11.16s
+§DIAG_SYNC card=14 turn=2 "Instancing" heard t=21.30s
+§DIAG_SYNC card=14 turn=2 "boxes" heard t=30.89s
+§DIAG_SYNC card=14 turn=2 "shapes" heard t=33.77s
+§DIAG_TEXT_OVERLAP roads1 t=18.39s texts=17 none
+§DIAG_TEXT_OVERLAP roads1 t=31.26s texts=17 none
+§DIAG_TEXT_OVERLAP roads1 t=36.75s texts=17 none
+§DIAG_FRAMES roads1 n=883 ffmpeg_rc=0 
+§DIAG_DURATION roads1 36.791667s card=14 voice_span=36.773s
+§PANEL_OVERFLOW roads1 none
+§DIAG_SYNC card=15 turn=1 "started" heard t=2.79s
+§DIAG_SYNC card=15 turn=1 "orbited" heard t=9.25s
+§DIAG_SYNC card=15 turn=1 "triangle" heard t=14.73s
+§DIAG_SYNC card=15 turn=2 "Claude" heard t=16.79s
+§DIAG_TEXT_OVERLAP roads2 t=10.78s texts=17 none
+§DIAG_TEXT_OVERLAP roads2 t=18.33s texts=17 none
+§DIAG_TEXT_OVERLAP roads2 t=21.50s texts=17 none
+§DIAG_FRAMES roads2 n=517 ffmpeg_rc=0 
+§DIAG_DURATION roads2 21.541667s card=15 voice_span=21.559s
+§PANEL_OVERFLOW roads2 none
+§DIAG_SYNC card=16 turn=0 "Today" heard t=0.35s
+§DIAG_SYNC card=16 turn=1 "cut" heard t=16.46s
+§DIAG_TEXT_OVERLAP roads3 t=8.76s texts=17 none
+§DIAG_TEXT_OVERLAP roads3 t=14.89s texts=17 none
+§DIAG_TEXT_OVERLAP roads3 t=17.46s texts=17 none
+§DIAG_FRAMES roads3 n=420 ffmpeg_rc=0 
+§DIAG_DURATION roads3 17.500000s card=16 voice_span=17.517s
+§PANEL_OVERFLOW roads3 none
+§DIAG_SYNC card=17 turn=0 "validation" heard t=3.99s
+§DIAG_SYNC card=17 turn=1 "answer" heard t=9.02s
+§DIAG_SYNC card=17 turn=1 "tests" heard t=12.06s
+§DIAG_SYNC card=17 turn=1 "logs" heard t=12.56s
+§DIAG_SYNC card=17 turn=1 "witnesses" heard t=13.14s
+§DIAG_TEXT_OVERLAP tao2 t=7.28s texts=7 none
+§DIAG_TEXT_OVERLAP tao2 t=12.38s texts=7 none
+§DIAG_TEXT_OVERLAP tao2 t=14.54s texts=7 none
+§DIAG_FRAMES tao2 n=350 ffmpeg_rc=0 
+§DIAG_DURATION tao2 14.583333s card=17 voice_span=14.569s
+§PANEL_OVERFLOW tao2 none
+§DIAG_SYNC card=18 turn=0 "runway" heard t=1.71s
+§DIAG_SYNC card=18 turn=1 "look" heard t=8.92s
+§DIAG_SYNC card=18 turn=2 "browser" heard t=10.73s
+§DIAG_TEXT_OVERLAP close t=6.05s texts=15 none
+§DIAG_TEXT_OVERLAP close t=10.29s texts=15 none
+§DIAG_TEXT_OVERLAP close t=12.04s texts=15 none
+§DIAG_FRAMES close n=290 ffmpeg_rc=0 
+§DIAG_DURATION close 12.083333s card=18 voice_span=12.103s
+§PANEL_OVERFLOW close none
+§DIAG_SYNC card=16 turn=0 "Today" heard t=0.35s
+§DIAG_SYNC card=16 turn=1 "other" heard t=15.62s
+§DIAG_TEXT_OVERLAP roads3 t=8.76s texts=17 none
+§DIAG_TEXT_OVERLAP roads3 t=14.89s texts=17 none
+§DIAG_TEXT_OVERLAP roads3 t=17.46s texts=17 none
+§DIAG_FRAMES roads3 n=420 ffmpeg_rc=0 
+§DIAG_DURATION roads3 17.500000s card=16 voice_span=17.517s
+§PANEL_OVERFLOW roads3 none
