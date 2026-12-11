@@ -1,0 +1,54 @@
+§TRAIN_FIT source 19pt
+§TRAIN_CARD 0 video tao_insight.mp4 ss=0 t=9.15 D=9.15 voice=None gain_db=6.9
+§TRAIN_CARD 1 video p_title.mp4 ss=0 t=15.71 D=15.71 voice=14.607 gain_db=7.2
+§TRAIN_FIT source 17pt
+§TRAIN_CARD 2 video p_leave.mp4 ss=0 t=20.42 D=20.42 voice=19.324 gain_db=7.8
+§TRAIN_CARD 3 video p_wayout.mp4 ss=0 t=16.89 D=16.89 voice=15.791 gain_db=7.6
+§TRAIN_FIT source 17pt
+§TRAIN_CARD 4 video p_jump.mp4 ss=0 t=13.72 D=13.72 voice=12.62 gain_db=7.6
+§TRAIN_FIT source 16pt
+§TRAIN_CARD 5 video p_sw.mp4 ss=0 t=26.73 D=26.73 voice=25.627 gain_db=7.8
+§TRAIN_FIT source 20pt
+§TRAIN_CARD 6 video p_phone.mp4 ss=0 t=21.85 D=21.85 voice=20.747 gain_db=7.6
+§TRAIN_CARD 7 video p_lazy.mp4 ss=0 t=17.52 D=17.52 voice=16.42 gain_db=8.1
+§TRAIN_FIT source 20pt
+§TRAIN_CARD 8 video p_freeze.mp4 ss=0 t=22.08 D=22.08 voice=20.983 gain_db=7.1
+§TRAIN_FIT source 22pt
+§TRAIN_CARD 9 video p_owner.mp4 ss=0 t=14.38 D=14.38 voice=13.283 gain_db=8.0
+§TRAIN_FIT source 20pt
+§TRAIN_CARD 10 video p_oplog.mp4 ss=0 t=24.77 D=24.77 voice=23.673 gain_db=7.8
+§TRAIN_FIT source 16pt
+§TRAIN_CARD 11 video p_tautology.mp4 ss=0 t=26.00 D=26.00 voice=24.896 gain_db=7.5
+§TRAIN_FIT source 20pt
+§TRAIN_CARD 12 video p_fix.mp4 ss=0 t=19.22 D=19.22 voice=18.123 gain_db=7.6
+§TRAIN_FIT source 16pt
+§TRAIN_CARD 13 video p_wrote.mp4 ss=0 t=30.18 D=30.18 voice=29.084 gain_db=7.6
+§TRAIN_FIT source 17pt
+§TRAIN_CARD 14 video p_speed.mp4 ss=0 t=17.61 D=17.61 voice=16.506 gain_db=7.5
+§TRAIN_FIT source 16pt
+§TRAIN_CARD 15 video p_blind.mp4 ss=0 t=24.87 D=24.87 voice=23.768 gain_db=7.9
+§TRAIN_CARD 16 video p_close.mp4 ss=0 t=8.32 D=8.32 voice=7.223 gain_db=6.8
+§TRAIN_FIT source 21pt
+§TRAIN_CARD 17 text D=9.00 voice=None
+§TRAIN_GUEST_CAPTIONS lines=3 cards=1
+§TRAIN_SUBS lines=52 file=/home/red1/.cache/film_under_the_hood_work/train_subs.ass
+§TRAIN cards=18 T=353.70 out=/home/red1/Videos/How_Does_AI_Think_P2_Under_The_Hood_EN_v1_2026-12-11.mp4
+§TRAIN_SLOT 0 play=0.80-9.97 kicker="NOV 2026  ·  TERENCE TAO"
+§TRAIN_SLOT 1 play=10.77-26.48 kicker="BIM-OOTB  ·  A SHORT FILM"
+§TRAIN_SLOT 2 play=27.28-47.70 kicker="30 OCT 2025 – 12 APR 2026  ·  WHY WE LEFT BLENDER"
+§TRAIN_SLOT 3 play=48.50-65.39 kicker="12 APR 2026  ·  THE WAY OUT"
+§TRAIN_SLOT 4 play=66.19-79.91 kicker="20 APR 2026  ·  THE JUMP"
+§TRAIN_SLOT 5 play=80.71-107.44 kicker="THE SERVICE WORKER"
+§TRAIN_SLOT 6 play=108.24-130.08 kicker="NOV 2026  ·  ONE PROGRAM, A PHONE PROGRAM"
+§TRAIN_SLOT 7 play=130.88-148.40 kicker="27 NOV 2026  ·  LOAD IT LATER"
+§TRAIN_SLOT 8 play=149.20-171.29 kicker="26 NOV 2026  ·  THE 5.6-SECOND FREEZE"
+§TRAIN_SLOT 9 play=172.09-186.47 kicker="26 NOV 2026  ·  ONE OWNER"
+§TRAIN_SLOT 10 play=187.27-212.06 kicker="9 MAY 2026  ·  THE LOG IS THE MODEL"
+§TRAIN_SLOT 11 play=212.86-238.86 kicker="3 JUL 2026  ·  A CHECK THAT COULD NOT FAIL"
+§TRAIN_SLOT 12 play=239.66-258.89 kicker="11 DEC 2026  ·  THE FIX, IN FLIGHT"
+§TRAIN_SLOT 13 play=259.69-289.87 kicker="28 NOV 2026  ·  HOW IT WROTE IT"
+§TRAIN_SLOT 14 play=290.67-308.29 kicker="26–29 NOV 2026  ·  THE SPEED"
+§TRAIN_SLOT 15 play=309.09-333.97 kicker="29 NOV 2026  ·  WHEN THE SCALE WAS BLIND"
+§TRAIN_SLOT 16 play=334.77-343.10 kicker="THE PATTERN"
+§TRAIN_SLOT 17 play=343.90-352.90 kicker="CREDITS"
+§TRAIN_LOUD I=-16.9 LUFS
