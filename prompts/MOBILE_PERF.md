@@ -509,3 +509,11 @@ engage lines present on the phone run of the 2,500 building and absent below 2,0
 at a fixed set of camera stops before vs after (lower or equal); `§CONTRACT_CHECK` and a 200-ray pick hash identical; a stop whose
 visible count is 0 = WRONG. Frame time on a CPU renderer is not evidence (not judged).
 **Order:** after the LTU load-stall fix (`BROWSER_SCALE_GROWTH.md`, live timing probe 2026-12-11).
+**Amendment 2026-12-12 (owner, after testing 'o' on a phone: "seems fine on mobile and better if auto occlusion will give speed" —
+asked whether I agree; yes: it cuts draws, not memory, and draws are what a phone feels when moving).** Scope = the `'o'` layer only
+(`dlod_nav.js`: nav boxing + room/portal occlusion). The frustum DLOD (`dlod.js`) STAYS off on phones: `§S274` recorded why —
+three already culls BatchedMesh slots per object there, and DLOD's InstancedMesh zero-scale re-uploads buffers (expensive on a phone).
+Code: `dlod_nav.js` gate `NAV_MIN_ELEMENTS` becomes per device (phone 2,000, desktop 50,000 unchanged); at stream end on a phone
+above the gate, `'o'` is armed automatically (`§PHONE_AUTO_CULL armed`), and engages through the existing gate (`_tick` waits out
+streaming/TM/filters as today). Pressing `'o'` off is respected for the session (`§PHONE_AUTO_CULL optOut`). Witness
+W-PHONE-AUTO-CULL as above, minus the `§DLOD_*` frustum lines (expected absent on a phone: `§DLOD_SKIP_MOBILE`).
