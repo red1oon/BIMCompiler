@@ -422,6 +422,18 @@ before and after; the shipped `§` lines are read first (PRIMAL LAW 3); visual c
   tessellated meshes by hash (`bonsai_kernel_worker.js:22`) — unknown whether those duplicate scene copies; (3) no heap ledger
   exists (only a per-op heap delta in `bonsai_ifc.js:413`). Order: a Modeller `§MEM_LEDGER` on a real building → act on what it
   shows → the same witness style as WI-1/WI-4 (same answers before/after, GC-settled heap).
+- **✅ LOADING L3 — `§DUP_SHELL_FAST` (bim-ootb #3930, 2026-12-11; owner, live LTU: "stuck after meta loading").**
+  First a regression check, because the owner suspected today's patches: A/B, cold, fresh normal profile, same local files,
+  morning `cda870f22` vs main (logs `~/.cache/bim_perf/2026-12-11_wi0/ab.log`): today's memory work made NO phase slower (LTU first
+  mesh → stream end 40.2 → 22.6 s, heap 2,076 → 1,551 MB; Hospital equal-or-faster). The stall is `§DUP_SHELL` (#2677, 2026-11-07;
+  already measured at 6.5 s on Hospital in `MOBILE_PERF.md` §NEXT 2 and parked): its candidate search visited 26.6 M pairs on LTU
+  (string key + `seen` map each) for 2,925 candidates. Exact rewrite (same-class only, x-sorted sweep, owner-cell dedupe):
+  W-DUP-SHELL-FAST old-vs-new `find()` byte-identical on LTU / Hospital / Clinic — 18,320 → 355 ms, 8,562 → 1,312 ms, 614 → 38 ms.
+  Browser A/B: longest freeze before the first mesh LTU 17.7 → 2.8 s, Hospital 8.4 → 2.7 s; db detected → first mesh LTU 22.4 → 7.2 s.
+  `§DUP_SHELL_PAIR` now prints only pairs that hide something (LTU 2,925 → 122 lines). Load-path history (when each pre-/in-stream
+  pass arrived) is in the session record: 05-23 core → 08-30 … 11-07 dup-shell; the "near-instant LTU" claim is 2026-07-07.
+  Probably an artifact, NOT a finding: a 40–67 s single long task right after stream end in BOTH versions — the probe skips render
+  while streaming on swiftshader, so the first frame pays every shader/upload; needs a GPU run to judge.
 - **▶ NEXT = WI-4c (re-motivated, measured): cache DBs above the 400 MB cap** as an OPFS file (plain async API, no COOP/COEP; the viewer
   already uses OPFS in `analysis_sidecar.js`). Gains: LTU −615 MB once the drop can run (1,549 → ~934 MB), and no 615 MB re-fetch per
   visit / re-stream. First check WHY the 400 MB cap exists (its comment + git log) before going around it. Then WI-3 if the owner rules.
