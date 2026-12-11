@@ -4,7 +4,7 @@
 # or a sources.log row. History only on the cards; the one forward line is red1's own hope, voiced as his (card 13).
 
 ## ▶ RESUME HERE
-**STATUS (2026-12-11): §SCRIPT v2 (below §SCRIPT v1) is the build script; clip recorded + cut; BUILDING v1.** Opener = Don Quixote charging the windmills (§CLIPS v2, public domain, no recording) with red1's line "Is the Holy Grail real? Can we really …" — its ending is red1's to confirm.** Then: sources.sh (every row
+**STATUS (2026-12-11): v1 BUILT — `~/Videos/The_Hardest_Part_Of_The_Trilogy_EN_v1_2026-12-11.mp4` (4:26, 18 cards) + `…_v1_phone.mp4`, all witnesses green (§BUILD RESULT v1 at the END). Next: red1 watches it once, gives notes → v2.** Opener = Don Quixote charging the windmills (§CLIPS v2, public domain, no recording) with red1's line "Is the Holy Grail real? Can we really …" — its ending is red1's to confirm.** Then: sources.sh (every row
 below as a `git show` / `gh` / grep line) → figures.py → gen_cues.py → voice → voice_asr → diagrams → train → film_checks → film_asr (PLAYBOOK D).
 Parent notes: `prompts/FILM_HOW_DOES_AI_THINK.md` §FILM 9 SEED. The export fix itself is NOT this lane: `prompts/MODELLER_MASTER.md` §EXPORT-SHAPE
 (assigned by red1 to a Modeller session, 2026-12-11) — the film only TALKS about it; re-read its status on build day and say what it says.
@@ -97,7 +97,7 @@ shit and tell us'.. leads to 'The hardest part of the Trilogy" .. Don Quixote di
 is helping us code it in the same kernel as the other two - PWA, local first."* · *"it just to dramatise the mystery of human progress"* · *"Make the clip
 really punchy by cutting off at cut the shit and tell us"*
 **Clip (card 0):** red1's recording `~/Videos/simplescreenrecorder-2026-12-11_12.08.16.mp4` (13.2 s, 1268×674, Netflix's own subtitles burned in the
-lower bar) → `~/Videos/film_assets/what_goes_back_out_pd/three_body_ages.mp4` = 0–9.45 s, crop 1198:674:35:0 (16:9, subtitles kept), 40 ms fade.
+lower bar) → `~/Videos/film_assets/what_goes_back_out_pd/three_body_ages.mp4` = 5.30–9.45 s (red1: *"and begins at 'how long..'?"* — the "How long" subtitle is on screen from 5.30 s, voice onset 5.46 s), crop 1198:674:35:0 (16:9, subtitles kept), 40 ms fades.
 ASR of the recording (`§CLIP_WORD`): "For most of that time, you weren't so different from apes. How long did it take you to discover agriculture? Why
 don't you cut the shit and tell us?" — "us?" 9.26 s, envelope falls by 9.40 s; "It took you 90,000 years" starts 9.98 s (cut before it). Own audio,
 no voice over it, no added captions (its subtitles are on the picture). LICENCES.tsv rows: the clip + the Doré.
@@ -113,3 +113,20 @@ no voice over it, no added captions (its subtitles are on the picture). LICENCES
 Respellings (pron only): SQLite 'S Q Lite' · OpenCascade 'Open Cascade' · ERP 'E. R. P.' · IFC 'I F C' · PWA 'P W A' · Chili3D 'Chili 3 D'. E4 card says what
 `MODELLER_MASTER.md §EXPORT-SHAPE` says on build day (2026-12-11: "status: OPEN, spec draft, no code") → "On the day we made this, it was still an
 order, not code."
+
+## §BUILD RESULT v1 (2026-12-11)
+**Film:** `~/Videos/The_Hardest_Part_Of_The_Trilogy_EN_v1_2026-12-11.mp4` (266.2 s, 18 cards, -16.9 LUFS) + phone copy `…_v1_phone.mp4` (9,277,890 bytes).
+Builder `scripts/film_what_goes_back_out/` (copied from film 8.2). **Rebuild:** `bash sources.sh > logs/sources.log` → `python3 figures.py > logs/figures.log` →
+`python3 gen_cues.py` → `PY voice.py cues_v1.json $W` → `PY voice_asr.py $W` → `python3 diagrams.py` → `python3 train.py cues_v1.json <out>` →
+`bash film_checks.sh <out> logs/train.log <sheet>` → `PY film_asr.py <out> logs/train.log`; `W=TRAIN_WORK=~/.cache/film_what_goes_back_out_work`,
+PY = `~/.local/share/film_narration/venv/bin/python`. Assets: `~/Videos/film_assets/what_goes_back_out{,_pd}/` (+ LICENCES.tsv).
+**Witnesses (logs/, read):** `§DIAG_SYNC` 79 heard / 0 ESTIMATED · `§DIAG_TEXT_OVERLAP` none · `§PANEL_OVERFLOW` none (incl. the new source-receipt check) ·
+`§CHK_DECODE errors=0` · `§CHK_BLACK none` · silence only 1.56 s into the credits · `§CHK_T_EQ_D all video cards t == D` · `§FILM_ASR_SUMMARY 17/17` ·
+contact sheet 18 cards checked.
+**Read on build day (bim-ootb origin/main 69dcfdd73):** `modeller/*.js` 98 files, 29,998 lines (spec draft said 29,975) · occt-wasm 22,039,611 bytes ·
+§EXPORT-SHAPE "status: OPEN, spec draft, no code" → card 12 says "still an order, not code" (gen_cues drops the line when the status changes) ·
+L1 05:18:40 → L2 05:30:14 = 11.57 min → "nearly twelve minutes".
+**Changes vs §SCRIPT v2, from the witnesses:** F's lone "How?" was heard "HELL" → "Then how do you do it?" · the minutes figure was double-counted in the
+first cut ("nearly eleven") → computed once in figures.py · card 9 "Revit can still edit it" (not verified) → "another tool reading the file gets the
+dimensions, not just the look" · two grey receipts ran off the card at 16 pt (cards 4, 13; train.py had no check) → shortened + `§PANEL_OVERFLOW source`
+added to train.py · "Dion Moult" heard "Dionne Moltz" = a name whisper does not know, kept. Clip: 4.17 s, its own sound at +2.7 dB to -16 LUFS.

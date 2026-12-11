@@ -1,0 +1,7 @@
+§CHK_FILM /home/red1/Videos/The_Hardest_Part_Of_The_Trilogy_EN_v1_2026-12-11.mp4 dur=266.166667s
+§CHK_DECODE errors=0
+§CHK_BLACK none
+§CHK_SILENCE start=254.79s runs into the credits, 1.56 s before them (< 2 s, allowed)
+§CHK_SILENCE_DONE credits_at=256.35s
+§CHK_T_EQ_D all video cards t == D
+§CHK_SHEET /tmp/claude-1000/s/528098772070/scratchpad/film9_sheet.png cards=18

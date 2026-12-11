@@ -1,0 +1,35 @@
+§S_DATE 2026-12-11
+§S_OOTB_HEAD 69dcfdd73
+§S_BC_HEAD 4a1d1e87a
+§S_ROW G2 repo=bim-ootb commit=964ad3cc7
+  §S_WHEN 2026-06-27 07:26:04 +0000
+  §S_SUBJ refactor(modeller): extract Modeller into its own top-level folder (trilogy viewer/·erp/·modeller/) (#550)
+§S_END G2
+§S_ROW L1 repo=bim-ootb commit=e4dfcf738
+  §S_WHEN 2026-06-18 05:18:40 +0800
+  §S_SUBJ feat(modeller): Bonsai authoring kernel on alternative viewer (W-BONSAI-VIEWER)
+§S_END L1
+§S_ROW L2 repo=bim-ootb commit=4dd641635
+  §S_WHEN 2026-06-18 05:30:14 +0800
+  §S_SUBJ feat(modeller): planegcs 2D sketch -> solved profile -> extrude (W-BONSAI-SKETCH)
+§S_END L2
+§S_G1_HEAD ## ⚖ §STRATEGY-ASSEMBLE-HANDOFF — the governing product direction (red1 2026-09-27). Ranks everything below.
+§S_G1 > *"Our strategy is to leave fine detail creative authoring to those models that users are familiar with but to bring to > us to assemble and hand off all the rest."* 
+§S_G1B we dispense off with original object making. We take any object and mould
+§S_L1_DOC  * occt-wasm — OCCT compiled to WASM with clean TypeScript bindings.
+§S_L2_DOC // prompts/BONSAI_KERNEL_RESEARCH.md Item 2 leg 2 (interactive sketch UI). The FreeCAD constraint solver // (planegcs, LGPL) runs in-browser on the main thread; roughly-clicked points are cleaned up by auto 
+§S_L3 We do NOT write a geometry kernel. We do NOT lift AGPL app code (Chili3D / ifc5cad). DOCTRINE: op-log = git-for-data, now over GEOMETRY as well as ERP records (one substrate). 
+§S_L4 // bonsai_gridmove.js — Bonsai modeller adapter for the shipped Grid Kinematics engine (§S270).
+§S_A1 scope=modeller/*.js(top-level) files=98 lines=29998 wasm_bytes=22039611
+§S_M1 one gridline drag, ~50 real elements swept into one commit
+§S_M1_CMD commits ONE signed GEOM_GRID_MOVE
+§S_M1_ACT allowedAction (TRANSLATE, SCALE, EDGE_STRETCH, ROOF_VERTICES, ROOF_LIFT)
+§S_M2 // modeller. When a HOST (wall) moves, its hosted FILLINGS (door/window) ride by the SAME delta — resolved through // the §ARC-1 featureId↔guid bridge over the REAL rel_fills_host edges (window.swXEdges.fills). See 
+§S_M2B a filling does NOT drag its host (you can slide a door without dragging
+§S_E1 5 extruded-solid writers · op.op_type === 'GEOM_EXTRUDE_POLY' · IFCOPENINGELEMENT · IFCRELVOIDSELEMENT
+§S_E2 One IfcTriangulatedFaceSet from a mesh's WORLD-space position/index buffers
+§S_E3 **For film 9 ("What Goes Back Out") — how the reference IFC→SQLite does it (read 2026-12-11 in `~/IfcOpenShell/src/ifcpatch/ifcpatch/recipes/Ifc2Sql.py`, Dion Moult, 2023):** `full_schema=True` = ONE TABLE PER IFC CLASS, every attribute (+ optional inverses) — a lossless mirror of the IFC, so Bonsai can load and edit it; geometry is an ADDED layer: `geometry(id, verts, edges, faces, material_ids, materials)` keyed by the representation id (shared 
+§S_E4 ## §EXPORT-SHAPE — opened elements leave as triangles: keep their SOURCE shape (owner 2026-12-11: *"Do we have a prompts/# that handles this? Let's assign it."*) · status: OPEN, spec draft, no code
+§S_R1 SolidWorks has the FeatureTree. Revit has Regen. Every parametric modeller records an operation history and replays it to regenerate geometry.
+§S_P1 | P1 | PRIOR ART (red1: *"BTW has anyone reverse engineer or done a comparable modeller with AI vibe?"*): **That Open Platform** (That Open Company, launched commercially 7 Dec 2026) — four browser apps incl. "Designer: the BIM authoring tool, supporting architectural and structural modelling directly in the browser", "Built atop its existing open-source software development kits and accelerated with AI-assisted ('vibe') coding"; SDKs open (web-ifc, @thatopen/components; Fragments MIT), the platform "a proprietary commercial service" (open core); AEC Magazine's own limits: MEP/civil "planned", "how faithfully IFC data and geometry are preserved through editing and export" untested, "Whether That Open Platform is ready to replace Revit on a complex hospital is something the industry will have to establish for itself." Coding tool not named. · **Chili3D** — open-source browser CAD, TypeScript + Three.js + OpenCascade WASM, AGPL-3.0, alpha (the licence our research card refused to lift, L3). · Also named as browser Revit challengers (not verified here): Motif, Snaptrude, Arcol, Qonic, Pliera (OpenCascade) | aecmag.com/bim/open-source-takes-aim-at-revit/ · aecplustech.com/blog/that-open-platform-browser-bim-suite (both read 2026-12-11) · github.com/xiangechen/chili3d |
+§S_TOP §TOP-STUDY (clean-room study of That Open Platform, X of N catch-up table)
