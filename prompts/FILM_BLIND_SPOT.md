@@ -4,7 +4,7 @@
 # voiced only from a § line or a sources.log row. History only on the cards.
 
 ## ▶ RESUME HERE
-**STATUS (2026-12-11): v1 BUILT — `~/Videos/Why_Doesnt_AI_Understand_English_EN_v1_2026-12-11.mp4` (4:38, 16 cards) + `…_v1_phone.mp4`, all witnesses green (§BUILD RESULT v1 at the END). Next: red1 watches once → notes → v2. Every voiced paper claim is from the paper's OWN abstract (arXiv API, scripts/film_blind_spot/logs/sources.log); rows marked 'summary' above are NOT voiced.**
+**STATUS (2026-12-11): v2 BUILT (more graphical, §V2 GRAPHICS) — `~/Videos/Why_Doesnt_AI_Understand_English_EN_v2_2026-12-11.mp4` (4:38) + `…_v2_phone.mp4`; v1 red1: "it is OK". §V2 RESULT at the END. Every voiced paper claim is from the paper's OWN abstract (arXiv API, scripts/film_blind_spot/logs/sources.log); rows marked 'summary' above are NOT voiced.**
 
 ## The asks (red1, 2026-12-11, verbatim, in order)
 *"I think a film 2 hrs ago covered a bit on mobile"* · *"Ah yes, the walk story is not told. Can we use it to explore in depth how when AI has no
@@ -173,3 +173,35 @@ P4 row is wrong on the number; the film uses the release notes) · four grey rec
 caught them) → shortened · ASR rewordings: "every one" (heard "everyone") → "each one" · "overwrite" (heard "override") → "write over" · "Then who
 can?" (heard "than who can") → "So who can?" · "Harnad" heard "Harned" = a name, kept · the title bubble moved to "opposite" (it came in too late).
 Clip: `big_train_english.mp4` 8.4 s, own sound +15.7 dB to -16 LUFS (a quiet recording).
+
+## §V2 GRAPHICS — "can the slides be more graphical?" (red1, 2026-12-11, on v1: *"it is OK, but can the slides be more graphical?"*)
+**Rule (unchanged):** original drawn art only (PIL), no stock, no third-party images; every number/date still from figures.py; voice, timing and
+anchors unchanged (the v1 voice + voice_words are reused), so only the pictures and the film are rebuilt.
+**What changes:** (1) every picture is drawn at 2× and downscaled (anti-aliased edges; v1 lines were jagged) — a scaling draw proxy, no per-card
+code change for scale; (2) translucent fills (RGBA draw), soft gradient backgrounds, drop shadows; (3) each card gets an ILLUSTRATION, not boxes:
+| card | v2 picture |
+|---|---|
+| 1 title | a person's speech bubble "reverse left and right" → a phone whose building turns the WRONG way (curved red arrow) |
+| 2 ask | a hand holding a phone; on its screen an isometric house turns as the phone turns; a compass ring |
+| 3 11:29 | a code-editor window (title-bar dots, line numbers, the real diff); the minus sign pops in and glows |
+| 4 DONE | a notebook page with the lesson; a red rubber stamp "DONE" lands; ribbon "written as a fact" |
+| 5 silent hours | a clock whose hands sweep 11:53 → 21:04 over a day-to-night sky; four formula cards, each ticked; "0 commits" counter; the asked-for descriptions as bubbles |
+| 6 1990 | an open book with words circling it on a merry-go-round |
+| 7–8 layers | an isometric stack of five translucent plates around a speech bubble, each lighting with its icon (books · stars · anchor · mirror loop · thought-cloud with a gauge at 44.4%) |
+| 9 phone | one turn (a glowing dot) travelling down six plates under a phone, flipping at 2, 4, 5, wiped red at 6 |
+| 10 Braille | a compass dial whose needle moves still → right → left with the three readings; raised braille dots with highlights; a cane |
+| 11 21:04 | a film strip of frames, two pens writing the camera, the last pen wins; then the order swapped |
+| 12 prior | a bookshelf: spines 2014 · 2016 · 2021 on the right shelf, a hand pulling "flip the sign" from the wrong one |
+| 13 since | three tools: a magnifier over runtime values · a debugger (bug + wrench) · a browser window; a phone in a hand outside a dashed line |
+| 14 close | a walking figure with a white cane; braille dots trail behind |
+
+## §V2 RESULT (2026-12-11)
+**Film:** `~/Videos/Why_Doesnt_AI_Understand_English_EN_v2_2026-12-11.mp4` (277.7 s, 16 cards, -16.8 LUFS) + phone copy `…_v2_phone.mp4` (8,297,148 bytes).
+Voice, cues, timing unchanged from v1 (only `diagrams.py` changed): a 2× scaling draw proxy (`P`), LANCZOS downscale, gradient ground, RGBA
+blending, shadows/glows, and 14 illustrations per the §V2 table. Render: 2 min 19 s for the first five pictures, all 14 ≈ 6 min on the CPU.
+**Witnesses (logs/diagrams_v2*.log, train_v2.log, film_checks_v2.log, film_asr_v2.log, read):** `§DIAG_SYNC` heard, 0 ESTIMATED · `§DIAG_TEXT_OVERLAP`
+none · `§PANEL_OVERFLOW` none (one 3 px over-run caught and fixed: "runtime values" label 383 > 380 px) · decode 0 · black none · silence only into the
+credits · t == D · `§FILM_ASR_SUMMARY 15/15` · contact sheet checked.
+**Bugs the preview caught before the full render:** an RGBA base image makes Pillow's RGBA draw OVERWRITE instead of blend (glows and plates came out
+solid) → RGB base · Pillow refuses a corner radius above half the box (the dictionary's small word tags) → radius clamped in the proxy · the phone
+card's plates overlapped their labels → narrower plates, labels in a column · the writers card cross-faded two captions on top of each other → one at a time.
