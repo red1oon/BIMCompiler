@@ -1,4 +1,4 @@
-# Implementing PDF2BIM_VECTOR_PROBE.md §43.2 + §52.1 — Witness: W-S9a recall, W-S9b thickness, W-S9c connectivity, W-S9d totals, W-S52c hatch
+# Implementing PDF2BIM_VECTOR_PROBE.md §43.2 + §52.1 + §87 — Witness: W-S9a recall, W-S9b thickness, W-S9c connectivity, W-S9d totals, W-S52c hatch, W-S87 hatched gaps
 # Usage: python3 -P raster_wallscan.py <workdir with chains.json + page_clean.png + walls.json>  > raster_wallscan.log
 # Whole-plan wall search on a scanned plan. Thickness vocabulary and minimum run lengths come from the
 # GREEN chains and the §43.1 anchored trace; nothing is a wall unless it passes W-S9b and joins the ring network.
@@ -67,6 +67,50 @@ _vac = len(_cal) < 5 or _cmin < 0.40
 log(f"§RASTER_HATCH period_px={HP:.1f} from_chain_walls={len(_W1px)} starts={_nsp} calib_min={_cmin:.2f} calib_median={float(np.median(_cal)) if _cal else 0:.2f} "
     f"threshold={HATCH_THR} verdict={'VACUOUS (rule off, §43.1 rule kept)' if _vac else 'PASS'}")
 NOHATCH = []
+# §87: a gap between two collinear pieces of one wall is wall when the sheet's hatch fills it (the stair side of DE-1's EG stair walls
+# reads as broken dashes; the other face is clean and the hatch runs through). Threshold = the chain walls' median hatch - 0.10.
+_cmed = float(np.median(_cal)) if _cal else 0.0
+BRIDGE_THR = round(_cmed - 0.10, 3)
+_bvac = len(_cal) < 5
+log(f"§RASTER_W-S87 threshold={BRIDGE_THR} (calib_median {_cmed:.2f} - 0.10) verdict={'VACUOUS (fewer than 5 chain walls calibrate the hatch: no joins)' if _bvac else 'ACTIVE'}")
+
+# §87 AMENDMENT 1+2: a MEASURED band whose interior is near empty is two parallel lines (tread pairs, a prewall strip), not a cut wall.
+# Threshold = 60 % of the chain walls' median interior fill (EG 0.67 -> 0.40, OG 0.50 -> 0.30, measured).
+def _fill(INKG, o, x0, x1, y0, y1):   # body px; interior between the faces (2 px in from the first face, 1 px from the second, as hatch_score)
+    x0, x1, y0, y1 = int(round(x0)), int(round(x1)), int(round(y0)), int(round(y1))
+    a = INKG[y0:y1 + 1, x0 + px(2):x1] if o == 'V' else INKG[y0 + px(2):y1, x0:x1 + 1]
+    return float(a.mean()) if a.size else 0.0
+_fills = [_fill(inkg, p['o'], p['x0'], p['x1'], p['y0'], p['y1']) for p in _W1px]
+FILL_THR = round(0.6 * float(np.median(_fills)), 3) if _fills else 0.0
+log(f"§RASTER_W-S87_FILL calib chain_walls={len(_fills)} median={float(np.median(_fills)) if _fills else 0:.2f} threshold={FILL_THR} "
+    f"verdict={'VACUOUS (fewer than 5 chain walls: rule off)' if _bvac else 'ACTIVE'}")
+
+def bridge(good, FF, tag):
+    """§87: join kept pieces across a gap the sheet hatch fills and one face runs clean through"""
+    if _bvac: return good
+    bo, ro = (ox, oy) if tag == 'vertical' else (oy, ox)
+    n = 0
+    while True:
+        hit = None
+        for a in sorted(good, key=lambda c: c['r0']):
+            nxt = [b for b in good if b is not a and b['v'] == a['v'] and b['r0'] > a['r1'] and
+                   abs(a['fl'] - b['fl']) <= px(2) and abs(a['fr'] - b['fr']) <= px(2)]
+            if not nxt: continue
+            b = min(nxt, key=lambda c: c['r0'])
+            g0, g1 = a['r1'] + 1, b['r0'] - 1
+            if g1 < g0: continue
+            fl, fr = min(a['fl'], b['fl']), max(a['fr'], b['fr'])   # the band both pieces cover (outer faces)
+            hs = hatch_score('V', fl, fr, g0, g1, HP) if tag == 'vertical' else hatch_score('H', g0, g1, fl, fr, HP)
+            face = max(FF[g0:g1 + 1, int(round(fl))].mean(), FF[g0:g1 + 1, int(round(fr))].mean())
+            if hs >= BRIDGE_THR and face >= 0.9: hit = (a, b, fl, fr, hs, face, g0, g1); break
+        if hit is None: break
+        a, b, fl, fr, hs, face, g0, g1 = hit
+        m = dict(a); m.update(r0=a['r0'], r1=max(a['r1'], b['r1']), fl=fl, fr=fr, x=min(a['x'], b['x']), thk_m=(a['thk_m'] + b['thk_m']) / 2,
+                             src=a['src'] if a['src'] == b['src'] else 'READ', fate='ok', bridged=True, gaps=a.get('gaps', []) + b.get('gaps', []) + [(g0, g1)])
+        good = [c for c in good if c is not a and c is not b] + [m]; n += 1
+        log(f"§RASTER_W-S87_BRIDGE o={'V' if tag == 'vertical' else 'H'} thk={a['v']} band={fl + bo:.0f}..{fr + bo:.0f} gap={g0 + ro}..{g1 + ro} hatch={hs:.2f} face={face:.2f}")
+    log(f"§RASTER_W-S87 {tag} joins={n} kept={len(good)}")
+    return good
 
 def scan(INK, INKG, K, tag):
     """walls running along axis 0 (rows) of INK; returns candidates (x_left_face, x_right_face, r0, r1, T_m)"""
@@ -127,6 +171,14 @@ def scan(INK, INKG, K, tag):
         else: rej += 1; c['fate'] = f'thk {m:.3f}'
     log(f"§RASTER_W-S9b {tag} verified={len(ver)} relabelled={nrel[0]} rejected_thickness={rej} of {len(cands)}")
     ver_all = list(ver)
+    if not _bvac:   # §87 AMENDMENT 1+2, before suppression (the §43.2 order lesson)
+        kept = []
+        for c in ver:   # only a MEASURED band (no vocabulary thickness, §43.7) can be two parallel lines; a READ band keeps §43.1 (thin walls show no hatch)
+            c['fill'] = _fill(INKG, 'V', c['fl'], c['fr'], c['r0'], c['r1'])
+            if c['src'] != 'MEASURED' or c['fill'] >= FILL_THR: kept.append(c)
+            else: c['fate'] = 'empty'
+        log(f"§RASTER_W-S87_FILL {tag} threshold={FILL_THR} verified={len(ver)} removed={len(ver)-len(kept)}")
+        ver = kept
     if not _vac:   # §52.1 the sheet's hatch decides, before suppression
         kept = []
         for c in ver:
@@ -157,6 +209,7 @@ def scan(INK, INKG, K, tag):
     DRAWN[tag] = nms(ver_all, False)   # §52.1: the drawn bands before the hatch rule (walls_drawn.json, where §51's stack step looks)
     good = nms(ver, True)
     log(f"§RASTER_SCAN_NMS {tag} kept={len(good)} of {len(ver)}")
+    good = bridge(good, FF, tag)   # §87
     ALL[tag] = cands
     return good
 
@@ -168,15 +221,16 @@ hori = scan(ink.T.copy(), inkg.T.copy(), KV, 'horizontal')   # walls along x (tr
 ext_v = max(vocab); ext_px = ext_v * KH
 bw0, bh0 = X1 - X0 + 2 * M, Y1 - Y0 + 2 * M
 tol = px(3)
-def touch(a, b):
-    return a['x0'] - tol <= b['x1'] and b['x0'] - tol <= a['x1'] and a['y0'] - tol <= b['y1'] and b['y0'] - tol <= a['y1']
+def touch(a, b):   # §87 rule 3: a JOINED piece (hatch-proven cut wall) touches within its own band thickness; every other piece within tol
+    t = max(tol, a['T'] if a.get('br') else 0, b['T'] if b.get('br') else 0)
+    return a['x0'] - t <= b['x1'] and b['x0'] - t <= a['x1'] and a['y0'] - t <= b['y1'] and b['y0'] - t <= a['y1']
 def in_ext_strip(r):
     if r['o'] == 'V': return r['x0'] < M + ext_px + px(2) or r['x1'] > bw0 - M - ext_px - px(2)
     return r['y0'] < M + ext_px + px(2) or r['y1'] > bh0 - M - ext_px - px(2)
 def network(vl, hl):
     rects = []
-    for c in vl: rects.append(dict(o='V', x0=c['fl'], x1=c['fr'], y0=c['r0'], y1=c['r1'], v=c['v'], m=c['thk_m'], T=c['T'], src=c['src']))
-    for c in hl: rects.append(dict(o='H', y0=c['fl'], y1=c['fr'], x0=c['r0'], x1=c['r1'], v=c['v'], m=c['thk_m'], T=c['T'], src=c['src']))
+    for c in vl: rects.append(dict(o='V', x0=c['fl'], x1=c['fr'], y0=c['r0'], y1=c['r1'], v=c['v'], m=c['thk_m'], T=c['T'], src=c['src'], br=c.get('bridged', False), gaps=c.get('gaps', [])))
+    for c in hl: rects.append(dict(o='H', y0=c['fl'], y1=c['fr'], x0=c['r0'], x1=c['r1'], v=c['v'], m=c['thk_m'], T=c['T'], src=c['src'], br=c.get('bridged', False), gaps=c.get('gaps', [])))
     # exterior strip rule: the outer ring strip (one exterior thickness from the body edge) belongs to the exterior
     # wall; a THINNER band inside it is window glazing/frame (§43.1 classed those rows P), logged as opening evidence
     glaz = [r for r in rects if r['v'] < ext_v and in_ext_strip(r)]
@@ -193,9 +247,27 @@ def network(vl, hl):
             if j not in net and touch(rects[i], r): net.add(j); front.append(j)
     return rects, net, glaz, seed
 def to_mm(rects, net):
-    return [dict(axis=r['o'], src=r.get('src', 'READ'), thk_chain_m=r['v'], thk_meas_m=round(r['m'], 4),
-                 x0=(r['x0'] - M) / KH * 1000, x1=(r['x1'] - M) / KH * 1000, y0=(r['y0'] - M) / KV * 1000, y1=(r['y1'] - M) / KV * 1000) for r in (rects[j] for j in sorted(net))]
+    out = []
+    for r in (rects[j] for j in sorted(net)):
+        d = dict(axis=r['o'], src=r.get('src', 'READ'), thk_chain_m=r['v'], thk_meas_m=round(r['m'], 4),
+                 x0=(r['x0'] - M) / KH * 1000, x1=(r['x1'] - M) / KH * 1000, y0=(r['y0'] - M) / KV * 1000, y1=(r['y1'] - M) / KV * 1000)
+        if r.get('gaps'):   # §87 rule 5: where the face was not clean (a joined gap), along the wall's axis, mm; only joined walls carry the key
+            K_ = KV if r['o'] == 'V' else KH
+            d['joined_gaps_mm'] = [[round((g0 - M) / K_ * 1000, 1), round((g1 - M) / K_ * 1000, 1)] for g0, g1 in r['gaps']]
+        out.append(d)
+    return out
 rects, net, glaz, seed = network(vert, hori)
+# §87 rule 4: a joined piece and the perpendicular network wall it touches meet at that wall's face (no slot left at the T-junction)
+for i in sorted(net):
+    for j in sorted(net):
+        a, b = rects[i], rects[j]
+        if a['o'] == b['o'] or not (a.get('br') or b.get('br')) or not touch(a, b): continue
+        if a['o'] == 'H':   # a runs along x: its end vs b's faces (x0/x1)
+            if b['x0'] > a['x1'] >= b['x0'] - max(tol, b['T'], a['T']): log(f"§RASTER_W-S87_MEET o=H end x {a['x1'] + ox:.1f}->{b['x0'] + ox:.1f}"); a['x1'] = b['x0']
+            elif b['x1'] < a['x0'] <= b['x1'] + max(tol, b['T'], a['T']): log(f"§RASTER_W-S87_MEET o=H end x {a['x0'] + ox:.1f}->{b['x1'] + ox:.1f}"); a['x0'] = b['x1']
+        else:               # a runs along y
+            if b['y0'] > a['y1'] >= b['y0'] - max(tol, b['T'], a['T']): log(f"§RASTER_W-S87_MEET o=V end y {a['y1'] + oy:.1f}->{b['y0'] + oy:.1f}"); a['y1'] = b['y0']
+            elif b['y1'] < a['y0'] <= b['y1'] + max(tol, b['T'], a['T']): log(f"§RASTER_W-S87_MEET o=V end y {a['y0'] + oy:.1f}->{b['y1'] + oy:.1f}"); a['y0'] = b['y1']
 _dr, _dn, glaz, _ = network(DRAWN['vertical'], DRAWN['horizontal'])   # glazing evidence = the thinner DRAWN bands in the exterior strip (they carry no hatch, §52.1)
 log(f"§RASTER_SCAN_GLAZING thinner_bands_in_exterior_strip={len(glaz)} (removed as walls, kept as opening evidence) at " +
     ';'.join(f"{r['o']}:{(r['x0']+ox):.0f},{(r['y0']+oy):.0f}" for r in glaz))

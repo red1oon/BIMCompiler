@@ -1,7 +1,7 @@
 <!-- Copyright (c) 2025-2026 Redhuan D. Oon <red1org@gmail.com> · SPDX-License-Identifier: MIT -->
 # ROOM INJECTION — hybrid rule (real rooms drive placement, guessed rooms are display-only) + task log
 
-**▶ RESUME ('resume walker', owner 2026-12-11):** read §ONE-ROOM-WALKER at the end of this file (RoomWalker = the only room engine, a walker type laying rooms onto ARC/STR; owner decision + guards G1-G3 recorded). Doctrine: `docs/internal/WalkerDoctrine.md` §16. **First task:** the EG stair-wall tracer fix, bim-ootb `prompts/PDF2BIM_VECTOR_PROBE.md` §86 (every room engine reads the same traced walls); then R1 → R5. Status: spec only, no code yet.
+**▶ RESUME ('resume walker', owner 2026-12-11):** read §ONE-ROOM-WALKER at the end of this file (RoomWalker = the only room engine, a walker type laying rooms onto ARC/STR; owner decision + guards G1-G3 recorded). Doctrine: `docs/internal/WalkerDoctrine.md` §16. ~~**First task:** the EG stair-wall tracer fix (PDF2BIM §86)~~ **DONE 2026-12-11 as PDF2BIM §87** (bim-ootb `prompts/PDF2BIM_VECTOR_PROBE.md` §87 RESULT: the stair walls are traced, DE-1's EG floods into 6 regions instead of 4, OG and every other sheet byte-identical, DE-1 page 12 / 0, W-S75c 7 / 0; the JS RoomWalker now finds 4 EG pockets instead of 2). **Next: R1** (evidence in, not rooms), then R2 → R5. Status: R1-R5 spec only, no code yet.
 
 ```
 # ⚠ DO NOT REMOVE
