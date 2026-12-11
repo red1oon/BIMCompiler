@@ -83,7 +83,30 @@ is ours" ⇒ aligned; move it from ⛔ to the queue after the catalog rebind.
 **Queue impact:** C1+C2 join row 14 (catalog rebind) and move up — they are live no-box violations, ahead of §SLOPE-HANDLES.
 C3 lands with the REPLACE verb.
 
-## ▶ START HERE — §RESUME 2026-12-11 for "resume modeller" (topmost; supersedes the §NEXT 2026-12-11 queue note below, which is DONE)
+## ▶ START HERE — §RESUME 2026-12-12 for "resume modeller" (topmost; the 2026-12-11 block below is its history)
+**Done 2026-12-11/12 — the edit path is no longer O(history)** (owner: *"Why can't it fold as we understand event sourcing?"* → spec → *"do the rest in this session"*). Spec + every RESULT: bim-ootb `prompts/SPEC_INCREMENTAL_FOLD.md` (§2 V-INCR, §3 F-INCR, §3.5 F0, §3.7 step 4, §5 links, §6 reload). All merged, verified live (modeller sw v380):
+| PR | what | witness |
+|---|---|---|
+| #3940 | re-fold frees removed meshes; back-first clear | W-FOLD-GPU 5/0 (Duplex GPU geometries flat, was +784 / 3 re-folds; Terminal clear 504 → 42 ms) |
+| #3944 | a commit checks only new rows; idle full check | W-VERIFY-INCR 17/0 (Terminal verify 2 s → 8 ms) |
+| #3943 | edit re-derives only touched host inserts | W-FOLD-INCR-PARITY (per-fid identical to a full replay; red control fails) |
+| #3946/#3947 | worker path incremental, seed cache, per-wall cut-move keys; kernel fix `§GTRSF-COPY` (grid stretch of a displayed solid kept the old mesh, pre-existing) | parity vs COLD-cache replay Duplex/SampleCastle 39/0; W-E2E-SEL-TINT-REFOLD 9/0 (was 7/2) |
+| #3945/#3948/#3949 | one relation index; host move writes 1 row, doors ride (`ride:'derived'`); `GEOM_LINK`/`GEOM_UNLINK` from copy-into-wall + paste | W-LINKS-INDEX 8/0, W-LINK-RIDE 8/0 (old logs fold identically; red fails), W-LINK-ROWS 13/0 |
+| #3950 | reload/import draws the same scene (Duplex cause from #3926; a Clinic empty-scene case from #3943, both fixed); Native .db export carries its meshes (Duplex 180 KB → 2.7 MB) | W-RELOAD-FOLD 6/0 (main 0/5) |
+**Measured end to end** (probe `scripts/modeller_probe/author_feasibility_probe.js` lineage; logs `~/.cache/author_feas/final/`), one GEOM_MOVE commit, wall time:
+| building | 2026-12-11 morning | now |
+|---|---|---|
+| Duplex (233 ops) | 1.46–1.63 s | **17 ms** (door slide 4.8 s → 0.24 s; cut a new wall 1.6 s → 20 ms) |
+| SampleCastle (3,296) | 1.9–2.0 s | **125 ms** (draw a wall 3.3 s → 125 ms) |
+| Terminal (35,553) | 4.7–7.1 s | **0.55–0.59 s** (fold 20 ms) |
+**Next, in order:**
+1. **Terminal's remaining ~0.59 s** (`§AF-REST`, measured): `bonsai:oplog` listeners 227 ms (Outliner/history repaint on every commit), re-reading all op rows after a commit (`_geomOps` memo dropped) 127 ms, sign+verify+fold+save ~50 ms, ~190 ms not yet attributed. Levers: append new rows to the op cache instead of a full re-read; listeners update only what the commit touched. Measure each listener first.
+2. **⛔ Owner question:** deleting a wall now undoes its derived moves, so its doors return to where they were before the wall moved (main: they stayed). Revit deletes hosted doors with the wall. Which?
+3. Not yet derived (still write rider rows): slide, grid stretch, room move, bay-add. Types (`GEOM_TYPE_OVERRIDE`, spec §4 B) not built: needs its own spec section first.
+4. Pre-existing reds left for their owners: W-E2E-TERMINAL-OPEN 2/5 (headless Open never starts), W-E2E-EXPORT-DB 4/2 (menu now 8 rows; log read too early), W-CLIPBOARD-KEYS K1. Known flake: on a loaded machine an Open can seed 0 ops for minutes (settle on the scene mesh count, not `oplog.length`).
+5. Then the queue below (§IFC-EXPORT-DEPTH, §SLOPE-HANDLES, row-14 rebind); §TOP-PARITY BIG PICTURE says the remaining parity risk is the Modeller canvas memory/draws at 30K+ (perf lane §MODELLER-MEM).
+
+## ▶ §RESUME 2026-12-11 (superseded by 2026-12-12 above) for "resume modeller" (topmost; supersedes the §NEXT 2026-12-11 queue note below, which is DONE)
 **Live at close (modeller sw v370, viewer sw v1989), each re-run by the coordinator on main:**
 - §EXPORT-SHAPE (#3920): opened elements export with their source shape, openings and fills.
 - Slide real walls on Duplex 36/36 (#3926) and SampleCastle (#3928).
