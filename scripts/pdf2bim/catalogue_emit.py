@@ -1,4 +1,5 @@
 # ⚠ DO NOT REMOVE — PDF2BIM_VECTOR_PROBE.md §73 (R5a slice b): one single-storey catalogue plan -> STD sheets (plan, 4 elevations, roof). Read the log after every run (§CE lines).
+# Implementing §88 — Witness: W-S88a-d (an unlabelled door: no height, no tag; the roof names building.style; work/parts_doors_default.json for the staging)
 # Implementing §73 — Witness: W-S73a (openings vs the answer key), W-S73b (arc test falsifier), W-S73c (entities read back)
 # Implementing §79 (b) — Witness: the §79 bars (§CE_JAMB_TRIM). Implementing §78 — Witness: W-S78a/b/c/d (an opening takes the faces of the traced wall it sits in; §CE_BAND_HOST, §CE_FACE_STEPS)
 # Usage: python3 -P catalogue_emit.py <harvest dir> <plan file> <out dir> --style=<plan_styles entry> [--key=<answer key json>]
@@ -329,6 +330,7 @@ def main():
     # PDF2BIM §82.1 (§D117 R3): this writer states only what the plan / page prints or what it measured. Every height the catalogue does not print (walls, ridge, slab,
     # overhang, an unlabelled window's sill / height) is left to the Modeller's plan-only path (DXF2BIM §L55): yellow, from the Modeller's one resolver, with the building type named below.
     TYPE = 'German Einfamilienhaus'; PITCH = float(page['pitch'])
+    STATED = [['building.type', TYPE]] + ([['building.style', STYLE['building_style']]] if STYLE.get('building_style') else [])   # §88 the writer NAMES its maker (a §D118 facet), never a value
 
     z = dict(np.load(npz)); sx, sy = (float(v) for v in z['K']); K = (sx + sy) / 2
     S, O = pw.combined(z); solid = S['+pass']
@@ -343,7 +345,7 @@ def main():
     for l in lost: log(f"§CE_LABEL_UNPAIRED {l[0]}/{l[1]} wall={l[2]} along={l[3]} perp={l[4]}")
     full = [h for _w, h in got.values() if h >= FULL_CM]
     head = collections.Counter(full).most_common(1)[0][0] * 10 if full else None
-    head_src = 'the most common printed full height of this plan' if full else 'none printed: the Modeller\'s door.height (yellow)'
+    head_src = 'the most common printed full height of this plan; a LABELLED window\'s sill only (§88: an unlabelled door takes door.height from the Modeller, yellow)' if full else 'none printed'
 
     for i, c in enumerate(C):
         sc, hinge, side, leaves = swing(ink, c, K); arc = sc >= ARC_BAR; L = got.get(i); ext = bool(c['out'])
@@ -356,7 +358,7 @@ def main():
         if L:
             if abs(L[0] * 10 - meas) <= 0.05 * L[0] * 10: width = L[0] * 10; wsrc = 'READ'
             else: wsrc = f'MEASURED (printed {L[0] * 10:.0f} differs > 5 %)'
-        height = L[1] * 10 if L else (head if kind == 'door' else None)                                # None: not printed, the Modeller's default (yellow)
+        height = L[1] * 10 if L else None                                # None: not printed, the Modeller's default (yellow): window.sill / window.height (§82.1), door.height (§88)
         sill = 0 if kind == 'door' else (max(0, head - height) if L and head is not None else None)
         c.update(kind=kind, arc=round(sc, 2), hinge=hinge, side=side, leaves=leaves, exterior=ext, label=L, meas=meas, width=width, wsrc=wsrc, height=height, sill=sill)
         log(f"§CE_OPENING #{i} {kind:7s} {'exterior' if ext else 'interior'} ax={c['ax']} along={c['s']}..{c['e']} band={c['a0']}..{c['a1']} label={L} arc={sc:.2f} leaves={leaves} width={width:.0f} {wsrc} (measured {meas:.0f}) height={height if height is None else round(height)} sill={sill if sill is None else round(sill)} rules={sorted(c['kinds'])}")
@@ -386,7 +388,7 @@ def main():
     snap_faces(walls_mm, C); face_steps(walls_mm, C); walls_mm = fuse(walls_mm); band_host(walls_mm, C); host_pieces(walls_mm, C, ink_at)
     walls_mm = list({tuple(round(w[k], 1) for k in ('x0', 'y0', 'x1', 'y1')): w for w in walls_mm}.values())   # two openings sharing a pier ask for the same piece once
     BW = max(w['x1'] for w in walls_mm); BD = max(w['y1'] for w in walls_mm)
-    log(f"§CE_VALUES READ pitch={PITCH} roof={page['forms'][0]} | head={head if head is None else round(head)} ({head_src}) | NOT STATED (the Modeller's plan-only defaults, yellow, building type {TYPE}): wall.height, ridge, slab thickness, overhang, unlabelled window sill / height | level=0 north=sheet_top | MEASURED envelope={BW:.0f}x{BD:.0f} walls={len(walls_mm)} (slivers < 0.1 m left out: {thin}) scale={sx:.2f}/{sy:.2f} px/m")
+    log(f"§CE_VALUES READ pitch={PITCH} roof={page['forms'][0]} | head={head if head is None else round(head)} ({head_src}) | NOT STATED (the Modeller's plan-only defaults, yellow, building type {TYPE}): wall.height, ridge, slab thickness, overhang, unlabelled window sill / height, unlabelled door height (n={sum(c['kind'] == 'door' and c['height'] is None for c in C)}) | style={dict(STATED).get('building.style', 'none')} | level=0 north=sheet_top | MEASURED envelope={BW:.0f}x{BD:.0f} walls={len(walls_mm)} (slivers < 0.1 m left out: {thin}) scale={sx:.2f}/{sy:.2f} px/m")
     doors = [c for c in C if c['kind'] == 'door']; wins = [c for c in C if c['kind'] == 'window']
     mark = lambda x, y, t: tx(x, y, t, by='')
     sheets_ok = []
@@ -415,8 +417,13 @@ def main():
     # §74.1 the same sizes for the family generators (gen_werkplan_door_families.py: one file per height; gen_werkplan_window_families.py: one file)
     SRC = 'printed catalogue opening label where read, else measured on the plan'
     size_of = lambda c: dict(nominal_mm=int(round(c['width'])), thk_m=int(round((c['b1'] - c['b0']) / 5) * 5) / 1000)
+    for f_ in os.listdir(os.path.join(out, 'work')):   # a door file of an earlier run (another height) would generate families nobody asked for
+        if f_.startswith('parts_doors_') and f_.endswith('.json'): os.remove(os.path.join(out, 'work', f_))
     for h_ in sorted({int(round(c['height'])) for c in doors if c['height'] is not None}):
-        json.dump(dict(width_source=SRC, doors=[size_of(c) for c in doors if int(round(c['height'])) == h_]), open(os.path.join(out, 'work', f'parts_doors_{h_}.json'), 'w'))
+        json.dump(dict(width_source=SRC, doors=[size_of(c) for c in doors if c['height'] is not None and int(round(c['height'])) == h_]), open(os.path.join(out, 'work', f'parts_doors_{h_}.json'), 'w'))
+    # §88 the unlabelled doors: no height here; the staging asks the Modeller's ONE resolver (registry_value.js) under the @DEFAULT pairs this writer states, nothing else
+    dflt = [c for c in doors if c['height'] is None]
+    if dflt: json.dump(dict(width_source=SRC, stated=STATED, height_source="the Modeller registry's door.height under the stated building type / style (not printed, yellow)", doors=[size_of(c) for c in dflt]), open(os.path.join(out, 'work', 'parts_doors_default.json'), 'w'))
     json.dump(dict(width_source=SRC, openings=[dict(size_of(c), **({'height_mm': int(round(c['height']))} if c['height'] is not None else {})) for c in wins]), open(os.path.join(out, 'work', 'parts_windows.json'), 'w'))
     for x_, y_, t_ in tags: body += mark(x_, y_, t_)
     marks = ['@UNITS=mm', '@SET=STD', '@VIEW=PLAN', '@NAME=EG (catalogue plan)', '@LEVEL=0'] + [fams[f] for f in sorted(fams)] + ['@HEADFRAME=0']
@@ -488,7 +495,7 @@ def main():
     cx, cy = BW / 2, BD / 2
     p0, p1 = ((cx, -BD), (cx, 0)) if along_y else ((0, -cy), (BW, -cy))
     b += ['0', 'LINE', '8', 'A-ROOF-RIDGE', '10', f'{p0[0]:.1f}', '20', f'{p0[1]:.1f}', '30', '0.0', '11', f'{p1[0]:.1f}', '21', f'{p1[1]:.1f}', '31', '0.0']   # §82.1 no height: derived in the Modeller (wall.height + tan(pitch) x half span)
-    mk = ['@UNITS=mm', '@SET=STD', '@VIEW=ROOF', '@NAME=ROOF PLAN', f'@PITCH={PITCH}', f'@DEFAULT=building.type,{TYPE}']
+    mk = ['@UNITS=mm', '@SET=STD', '@VIEW=ROOF', '@NAME=ROOF PLAN', f'@PITCH={PITCH}'] + [f'@DEFAULT={k},{v}' for k, v in STATED]
     for i, m in enumerate(mk): b += mark(-3000, -2500 - 300 * i, m)
     for k, v in GX.items(): b += mark(v, 600, f'@GRIDX={k}')
     for k, v in GY.items(): b += mark(-600, -v, f'@GRIDY={k}')
