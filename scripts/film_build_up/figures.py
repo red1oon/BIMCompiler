@@ -29,6 +29,17 @@ M.update(
     h60=gl('§S_H60', r'NO host for (\d+)'), relay=gl('§S_B6', r'up to ([\d,]+) pieces'),
     w_old=gl('§S_W1', r'coefficient \((\.\d+)\)'), w_new=gl('§S_W1', r'closer to (\.\d+)'),
 )
+M.update(   # v3 (§V3 REVIEW): the field, the holy-grail frame, the report card, the closure
+    r1=line('§S_R1'), r2=line('§S_R2'),
+    ifc_files=gl('§S_IFC', r'files=(\d+)', int), ifc_task=gl('§S_IFC', r'task=(\d+)', int), ifc_sched=gl('§S_IFC', r'schedule=(\d+)', int), ifc_seq=gl('§S_IFC', r'sequence=(\d+)', int),
+    o10a=gl('§S_O10', r'(do not scale to real projects as they still require manual generation of work templates)'),
+    o10f=gl('§S_O10', r'(physical relationships, path interference, trade interactions, and code regulations)'),
+    o10b=gl('§S_O10B', r'(limited adoption of automated scheduling)'),
+    o12a=re.search(r'(cannot, by themselves, do planning or self-verification)', S).group(1), o12b=re.search(r'(re-prompting it if it fails)', S).group(1),
+    o13=re.search(r'(finally solved by a classical planner)', S).group(1),
+    o14=gl('§S_O14', r'(restricts the language model to reasoning tasks while delegating all output generation to a deterministic engine)'),
+    c4=line('§S_C4'), editor_gates=gl('§S_C5', r'GREEN (\d+) /', int), undo=gl('§S_C3', r'now (\d+ of \d+)'),
+)
 M['worst'] = max(M['true_box'].values()); M['worst_b'] = max(M['true_box'], key=M['true_box'].get)
 ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
 TENS = 'twenty thirty forty fifty sixty seventy eighty ninety'.split()

@@ -70,3 +70,20 @@ echo "§S_W1 $(pg https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/1901-
 echo "§S_W2 $(pg https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation-of-the-1900s/ 'the data could not be applied to a wing with a very different geometry')"
 echo "§S_W3 $(curl -s -A "$UA" 'https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&titles=Langley_Aerodrome&format=json' | python3 -c "import json,sys; t=list(json.load(sys.stdin)['query']['pages'].values())[0]['extract']; i=t.find('On the second attempt, December 8'); print(t[i:i+120] if i>=0 else 'NOT FOUND')")"
 echo "§S_W4 $(curl -s -A "$UA" 'https://commons.wikimedia.org/w/api.php?action=query&titles=File:First_flight2.jpg&prop=imageinfo&iiprop=extmetadata&format=json' | python3 -c "import json,sys; m=list(json.load(sys.stdin)['query']['pages'].values())[0]['imageinfo'][0]['extmetadata']; print('licence=' + m['LicenseShortName']['value'] + ' date=' + m.get('DateTimeOriginal',{}).get('value',''))")"
+# ---- v3 (prompts/FILM_4D_WHY_HARD.md §V3 REVIEW: the wider field, the holy-grail frame, the report card, the closure) ----
+FP=$(git -C "$(dirname "$(readlink -f "$0")")" show HEAD:prompts/FILM_4D_WHY_HARD.md | tr '\n' ' ' | tr -s ' ')   # this branch: §V3 REVIEW (red1's v3 words)
+q R1 "$FP" 'we are not aiming for perfection but good enough and versatile editable schedule'
+q R2 "$FP" 'in a way this is another holy grail - given all the IFC data, what is stopping to automate a construction schedule?'
+q C1 "$MI" 'logic 0 % on all seven'; q C2 "$MI" 'All seven buildings now pass check 8'; q C3 "$MI" 'now 9 of 9'
+q C4 "$MI" "from a Spon's row (not verified against the book)"; q C5 "$MI" 'gates GREEN 13 / 13'
+# the IFC files on this disk (unique by content): how many carry a task, a work schedule / plan, or a sequence? (counts only, no file names)
+IFCS=$(find $HOME/Projects/bim-compiler/DAGCompiler/lib/input/IFC $BC/internal $BC/reference $OOTB/buildings -iname '*.ifc' 2>/dev/null | xargs -d '\n' md5sum 2>/dev/null | sort -u -k1,1 | cut -c35-)
+echo "§S_IFC files=$(grep -c . <<<"$IFCS") task=$(xargs -d '\n' grep -h -c -i '=IFCTASK(' <<<"$IFCS" | paste -sd+ | bc) schedule=$(xargs -d '\n' grep -h -c -i -E '=IFCWORKSCHEDULE\(|=IFCWORKPLAN\(' <<<"$IFCS" | paste -sd+ | bc) sequence=$(xargs -d '\n' grep -h -c -i '=IFCRELSEQUENCE(' <<<"$IFCS" | paste -sd+ | bc)"
+echo "§S_O7 $(pg https://help.autodesk.com/cloudhelp/2016/ENU/Navisworks/files/GUID-2678DD24-97E7-4D7B-80D4-77A448884599.htm 'apply predefined and custom-made rules' 'It is a good practice to either use task names')"
+echo "§S_O9 $(pg 'https://docs.bentley.com/LiveContent/web/ConstructSim%20Planner%20Help-v5/en/GUID-97353F09-7BD2-25C8-91BA-D0E4427904AD.html' 'the schedule needs to be set up so that tasks have information' 'put the corresponding level name')"
+echo "§S_O10 $(curl -sL -A "$UA" https://cumincades.scix.net/pdfs/w78-2021-paper-043.pdf | pdftotext - - 2>/dev/null | tr -s ' \n' ' ' | grep -o -E 'these methods do not scale to real projects as they still require manual generation of work templates|logic into physical relationships, path interference, trade interactions, and code regulations' | sort -u | tr '\n' '|')"
+echo "§S_O10B $(pg https://reference-global.com/article/10.2478/otmcj-2025-0014 'limited adoption of automated scheduling')"
+echo "§S_O11 $(curl -s -A "$UA" 'https://api.crossref.org/works/10.1108/ECAM-12-2021-1105' | python3 -c "import json,sys; m=json.load(sys.stdin)['message']; print(m['title'][0], '|', m.get('published-online',{}).get('date-parts'), '|', 'can quickly generate the schedule' in m.get('abstract',''))")"
+arx O12A 2402.01817; arx O12B 2411.14484; arx O13 2405.04215
+echo "§S_O14 $(pg https://projectproduction.org/journal/ai-driven-4d-bim-a-framework-for-real-time-construction-planning/ 'restricts the language model to reasoning tasks' '29 July 2026')"
+echo "§S_O16 $(pg 'https://help.deltek.com/Product/Acumen/8.11/GA/DCMA%2014%20Point%20Assessment%20Metric%20Descriptions.html' 'helps the Department of Defense evaluate schedules')"

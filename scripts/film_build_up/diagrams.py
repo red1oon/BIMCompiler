@@ -57,7 +57,7 @@ def gauge(d, cx, cy, r, val, col, a, label=None):
 WORK = os.environ.get('TRAIN_WORK', os.path.expanduser('~/.cache/film_build_up_work'))
 VLEAD, VTAIL = 0.35, 0.75   # = train.py
 VI = json.load(open(f'{WORK}/voice_index.json')); VW = json.load(open(f'{WORK}/voice_words.json'))
-CUES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get('CUES', 'cues_v2.json'))))['cards']   # v2 = §V2 SOLUTION-ORIENTED
+CUES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get('CUES', 'cues_v3.json'))))['cards']   # v3 = §V3 REVIEW (v2: CUES=cues_v2.json)
 def card_of(name): return next(i for i, c in enumerate(CUES) if c['media'].get('path', '').endswith(f'p_{name}.mp4'))
 norm = lambda w: re.sub(r'[^a-z0-9]', '', w.lower())
 def at(card, turn, word, nth=1):
@@ -507,6 +507,194 @@ AN.update({'trail1': dict(height=(0, 'height'), touches=(1, 'touches'), elect=(2
            'next': dict(step=(0, 'step'), shim=(1, 'shim'), host=(1, 'host'), question=(3, 'question')),
            'open': dict(guarantee=(0, 'guarantee'), drop=(0, 'drop'), valves=(0, 'valves'), assembly=(0, 'assembly')),
            'recipe': dict(order=(0, 'Order'), parent=(0, 'parent'), touches=(0, 'touches'), knows=(0, 'knows'), textual=(1, 'textual'), alone=(2, 'alone'), tunnel=(3, 'tunnel'))})
+
+# ---------- v3 pictures (prompts/FILM_4D_WHY_HARD.md §V3 REVIEW): the holy grail, the pipeline, the field, the hybrids, the report-card house, the closure ----------
+GREEN, RED = '#86efac', '#f87171'
+def gantt(d, x, y, w, rows, a, cols=(TEAL, GOLD, CORAL, '#8ea4ff'), grow=1.0, rh=22):
+    for k in range(rows):
+        x0 = x + (k * 0.13 % 0.6) * w; bw = w * (0.22 + (k * 0.07 % 0.2)) * grow
+        d.rounded_rectangle((x0, y + k * (rh + 8), x0 + max(4, bw), y + k * (rh + 8) + rh), 5, fill=rgba(cols[k % len(cols)], a))
+def doc(d, r, a, lines, col=GREY):
+    x0, y0, x1, y1 = r; panel(d, r, col, a, 10, '#0d1320'); d.polygon([(x1 - 40, y0), (x1, y0 + 40), (x1 - 40, y0 + 40)], fill=rgba(DIM, a))
+    for k, ln in enumerate(lines): text(d, (x0 + 22, y0 + 60 + k * 34), ln, font(16, mono=True), rgba(OFFW if k % 3 else TEAL, a), 'lm', maxw=x1 - x0 - 40)
+def g_grail(t):
+    e = E['grail']; im, d = new(); a = ramp(t, 0.2)
+    doc(d, (60, 110, 330, 560), a, ['#12=IFCWALL(', '#15=IFCSLAB(', '#21=IFCBEAM(', '#28=IFCCOLUMN(', '#33=IFCDOOR(', '#40=IFCPIPESEGMENT(', '#41=IFCDUCTFITTING(', '#57=IFCSTAIR(', '#62=IFCROOF(', '#70=IFCSPACE('])
+    text(d, (195, 590), 'the IFC file', font(20, True), rgba(OFFW, a), 'mm')
+    f = ramp(t, e['finished'] - 0.6, e['finished'] + 0.6); arrow(d, (345, 340), (400, 340), GREY, f)
+    if f > 0: house(d, 590, 500, 1.7, 0.6 + 0.08 * t, f)
+    chip(d, (500, 640), 'what  ✓', GREEN, ramp(t, e['finished'])); chip(d, (660, 640), 'where  ✓', GREEN, ramp(t, e['where']))
+    q = ramp(t, e['stopping'] - 0.3); panel(d, (850, 110, 1290, 470), CORAL, q, 14, '#0d1320'); text(d, (1070, 150), 'what a schedule needs', font(21, True), rgba(CORAL, q), 'mm')
+    for k, lab in enumerate(('what holds what?', 'what is it fixed to?', 'who builds it, how long?', 'in what order?')):
+        u = ramp(t, e['stopping'] + 0.5 + 0.45 * k); check(d, (895, 215 + k * 64), 'no', u); text(d, (925, 215 + k * 64), lab, font(21), rgba(OFFW, u), 'lm', maxw=350)
+    c = ramp(t, e['counted']); text(d, (1070, 525), f'{M["ifc_files"]} IFC files on our disk', font(24, True), rgba(OFFW, c), 'mm', maxw=440)
+    for k, lab in enumerate((f'IfcTask  {M["ifc_task"]}', f'IfcWorkSchedule  {M["ifc_sched"]}', f'IfcRelSequence  {M["ifc_seq"]}')):
+        chip(d, (1070, 572 + k * 40), lab, RED, ramp(t, e['task'] + 0.35 * k), 17)
+    n = ramp(t, e['nothing']); text(d, (W / 2, 712), 'what to build: all of it  ·  how to build it: nothing', font(22, it=True), rgba(GOLD, n), 'mm')
+    return im
+def g_pipeline(t):
+    e = E['pipeline']; im, d = new(); a = ramp(t, e['critical'] - 0.5)
+    nodes = [(80, 150), (170, 105), (170, 195), (260, 150), (350, 105), (350, 195)]
+    for i, j, crit in ((0, 1, 1), (0, 2, 0), (1, 3, 1), (2, 3, 0), (3, 4, 1), (3, 5, 0)): arrow(d, nodes[i], nodes[j], CORAL if crit else GREY, a, 3 if crit else 2)
+    for k, (x, y) in enumerate(nodes): d.ellipse((x - 13, y - 13, x + 13, y + 13), fill=rgba(PANEL, a), outline=rgba(CORAL if k in (0, 1, 3, 4) else GREY, a), width=3)
+    text(d, (215, 240), '1959  ·  the critical path', font(18, True), rgba(CORAL, a), 'mm')
+    p = ramp(t, e['poured']); chip(d, (540, 130), 'forms built', GOLD, p, 17); arrow(d, (612, 130), (672, 130), GOLD, p); chip(d, (780, 130), 'concrete poured', TEAL, p, 17)
+    text(d, (660, 185), '"all work must be performed in some well-defined order"', font(15, it=True), rgba(GREY, p), 'mm', maxw=560)
+    c = ramp(t, e['frames'] - 0.3); panel(d, (980, 90, 1290, 250), '#8ea4ff', c, 12, '#0d1320'); text(d, (1060, 125), '1987', font(20, True, mono=True), rgba('#8ea4ff', c), 'mm')
+    text(d, (1060, 160), 'PLANEX', font(18, True, mono=True), rgba(OFFW, c), 'mm'); text(d, (1075, 200), f'{M["o2"]} storeys', font(14), rgba(GREY, c), 'mm', maxw=180)
+    for k in range(20): d.rectangle((1190, 232 - k * 7, 1260, 237 - k * 7), fill=rgba(mix('#8ea4ff', '#ffffff', k / 30), c * (1 if k < 2 + 18 * c else 0)))
+    steps = (('1', 'name the tasks', 'Name'), ('2', 'link parts to tasks', 'Link'), ('3', 'put in order', 'order'), ('4', 'give durations', 'duration'), ('5', 'check it', 'Check'), ('6', 'a planner fixes it', 'fix'))
+    for k, (n_, lab, key) in enumerate(steps):
+        u = ramp(t, e[key] - 0.15); x0 = 64 + k * 205; col = [TEAL, GOLD, CORAL, '#8ea4ff', GREEN, OFFW][k]
+        panel(d, (x0, 300, x0 + 190, 420), col, u, 12, '#0d1320'); text(d, (x0 + 95, 335), n_, font(28, True), rgba(col, u), 'mm'); text(d, (x0 + 95, 385), lab, font(17, True), rgba(OFFW, u), 'mm', maxw=176)
+        if k < 5: arrow(d, (x0 + 192, 360), (x0 + 203, 360), GREY, u, 2)
+    m = ramp(t, e['Name'] - 0.4); house(d, 170, 590, 0.75, 0.5 + t * 0.15, m); text(d, (170, 690), 'a model in', font(18, it=True), rgba(GREY, m), 'mm')
+    arrow(d, (300, 580), (880, 580), GREY, ramp(t, e['Name'], e['fix']), 4)
+    s = ramp(t, e['fix']); panel(d, (900, 480, 1290, 700), TEAL, s, 12, '#0d1320'); gantt(d, 925, 505, 340, 5, s, grow=s); text(d, (1095, 680), 'a schedule out', font(18, it=True), rgba(GREY, s), 'mm')
+    return im
+def g_tools(t):
+    e = E['tools']; im, d = new(); a = ramp(t, e['rules'] - 0.5)
+    parts = ('Level 1', 'Level 2', 'Roof', 'Stair-A', 'Duct-07', 'Wall 3F'); tasks = ('Level 1', 'Level 2', 'Roof', 'Stairs', 'MEP rough-in', 'Walls, floor 3')
+    panel(d, (60, 90, 520, 600), GREY, a, 14, '#0d1320'); text(d, (290, 125), 'the model', font(20, True), rgba(OFFW, a), 'mm')
+    panel(d, (824, 90, 1284, 600), GREY, a, 14, '#0d1320'); text(d, (1054, 125), 'the planner\'s tasks', font(20, True), rgba(OFFW, a), 'mm')
+    for k, (p_, t_) in enumerate(zip(parts, tasks)):
+        y = 185 + k * 68; box3(d, 120, y + 18, 34, 34, 26, '#c9d6ea', a); chip(d, (330, y), p_, GREY, a, 17)
+        d.rounded_rectangle((850, y - 18, 1000, y + 18), 6, fill=rgba([TEAL, GOLD, CORAL][k % 3], a)); text(d, (1020, y), t_, font(17, True), rgba(OFFW, a), 'lm', maxw=250)
+        if k < 3: arrow(d, (420, y), (842, y), TEAL, ramp(t, e['names'] + 0.4 * k, e['names'] + 0.4 * k + 0.8), 3)
+        else:
+            u = ramp(t, e['nothing'] + 0.3 * (k - 3)); d.line([(420, y), (560, y)], fill=rgba(GREY, 0.5 * u), width=2); check(d, (600, y), 'no', u)
+    l = ramp(t, e['layers']); text(d, (W / 2, 632), '"use task names, which correspond to Selection Tree layers"', font(17, it=True), rgba(GREY, l), 'mm', maxw=1200)
+    pl = ramp(t, e['planner']); person(d, 110, 740, 0.62, GOLD, pl); text(d, (150, 700), 'the order, the durations: still the planner', font(20, True), rgba(GOLD, pl), 'lm', maxw=560)
+    h = ramp(t, e['hospital']); chip(d, (1060, 700), '300+ tasks, "really complicated"', CORAL, h, 16)
+    return im
+def g_field(t):
+    e = E['field']; im, d = new()
+    fams = (('hand-written rules', 'rules', TEAL), ('reusing past projects', 'past', GOLD), ('learning from old schedules', 'learning', '#8ea4ff'))
+    for k, (lab, key, col) in enumerate(fams):
+        u = ramp(t, e[key] - 0.2); x0 = 60 + k * 412; panel(d, (x0, 90, x0 + 396, 300), col, u, 14, '#0d1320'); text(d, (x0 + 198, 270), lab, font(20, True), rgba(OFFW, u), 'mm', maxw=380)
+        cx = x0 + 198
+        if k == 0:
+            for j in range(5): text(d, (cx - 120, 125 + j * 24), ('IF beam ON column', 'THEN column FIRST', 'IF slab ON beam', 'THEN beam FIRST', '…')[j], font(14, mono=True), rgba(col, u), 'lm')
+        elif k == 1:
+            for j in range(3): panel(d, (cx - 90 + j * 22, 120 + j * 14, cx + 70 + j * 22, 220 + j * 14), col, u, 8, PANEL); gantt(d, cx - 80 + j * 22, 130 + j * 14, 140, 3, u * 0.8, rh=14)
+        else:
+            pts = [(cx - 120 + i * 80, 130 + j * 40) for i in range(4) for j in range(3)]
+            for p in pts:
+                for q_ in pts:
+                    if q_[0] == p[0] + 80: d.line([p, q_], fill=rgba(col, 0.25 * u), width=1)
+            for p in pts: d.ellipse((p[0] - 7, p[1] - 7, p[0] + 7, p[1] + 7), fill=rgba(col, u))
+    w = ramp(t, e['templates'] - 0.3)
+    for r in range(3):
+        for c in range(14 - r % 2): d.rectangle((60 + c * 88 + (44 if r % 2 else 0), 330 + r * 26, 60 + c * 88 + (44 if r % 2 else 0) + 84, 352 + r * 26), fill=rgba(mix('#7a2b33', CORAL, 0.3), w * 0.9))
+    text(d, (W / 2, 448), '"do not scale to real projects … manual generation of work templates"  — review, 2021', font(18, it=True), rgba(OFFW, ramp(t, e['scale'])), 'mm', maxw=1240)
+    for k, (lab, key) in enumerate((('physical relations', 'physical'), ('paths in the way', 'paths'), ('trades together', 'trades'), ('the codes', 'codes'))):
+        u = ramp(t, e[key]); x = 190 + k * 320; chip(d, (x, 520), lab, TEAL if k == 0 else GREY, u, 18)
+        fs = ramp(t, e['first']); check(d, (x, 568), 'yes' if k == 0 else 'no', fs)
+    text(d, (W / 2, 612), 'four reasons for an order (1991)  ·  only the first is in the shapes', font(18, True), rgba(GOLD, ramp(t, e['first'])), 'mm')
+    g = ramp(t, e['limited']); gauge(d, 600, 690, 40, 0.18, CORAL, g); text(d, (660, 690), '"limited adoption of automated scheduling"  — review, 2025', font(18, it=True), rgba(OFFW, g), 'lm', maxw=640)
+    return im
+def g_hybrids(t):
+    e = E['hybrids']; im, d = new(); a = ramp(t, e['maps'] - 0.5)
+    panel(d, (60, 90, 640, 250), GREY, a, 12, '#0d1320'); text(d, (350, 118), 'a language model, three runs, one input', font(17, True), rgba(OFFW, a), 'mm', maxw=560)
+    text(d, (90, 165), 'steps', font(17), rgba(GOLD, a), 'lm'); bar(d, 210, 152, 400, 0.75 * ramp(t, e['quarters']), 24, GOLD, a)
+    text(d, (90, 212), 'what comes before what', font(15), rgba(TEAL, a), 'lm', maxw=195); bar(d, 300, 199, 310, 0.33 * ramp(t, e['third']), 24, TEAL, a)
+    b = ramp(t, e['bluntly']); panel(d, (700, 90, 1284, 250), CORAL, b, 12, '#0d1320')
+    text(d, (992, 140), '"cannot, by themselves, do planning', font(18, it=True), rgba(OFFW, b), 'mm', maxw=560); text(d, (992, 175), 'or self-verification"', font(18, it=True), rgba(OFFW, b), 'mm'); text(d, (992, 220), 'planning researchers, 2024', font(15), rgba(GREY, b), 'mm')
+    c = ramp(t, e['checkers'] - 0.4); wrong = ramp(t, e['wrong']); wit = ramp(t, e['witnesses'])
+    box(d, (90, 340, 370, 430), 'language model', '#8ea4ff', c, 20, sub='proposes')
+    arrow(d, (375, 385), (520, 385), GREY, c); kc = mix(mix(TEAL, GOLD, wit), RED, wrong)
+    box(d, (530, 340, 810, 430), 'checker' if wit < 0.5 else 'our witnesses', kc, c, 20, sub='decides' if wrong < 0.5 else 'itself wrong?')
+    if wit > 0: glow(d, 670, 385, 150, GOLD, wit * (1 - wrong))
+    arrow(d, (815, 385), (960, 385), GREEN, c); box(d, (970, 340, 1250, 430), 'the plan', GREEN, c, 20, sub='passes')
+    d.arc((200, 420, 690, 540), 20, 160, fill=rgba(RED, c), width=3); text(d, (445, 555), 'fails → sent back', font(16, True), rgba(RED, c), 'mm')
+    p = ramp(t, e['planner']); chip(d, (330, 630), 'the model writes the problem → a classical planner solves', '#8ea4ff', p, 16)
+    g = ramp(t, e['engine']); chip(d, (1000, 630), 'the model reasons → a fixed engine outputs (4D, 2026)', TEAL, g, 16)
+    if wrong > 0: text(d, (W / 2, 700), 'a wrong checker passes a wrong plan', font(24, True), rgba(RED, wrong), 'mm')
+    return im
+def dash(d, p, q, col, w=2, n=10):   # col = an rgba fill
+    for k in range(n):
+        if k % 2 == 0: d.line([(p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n), (p[0] + (q[0] - p[0]) * (k + 1) / n, p[1] + (q[1] - p[1]) * (k + 1) / n)], fill=col, width=w)
+def g_report(t):
+    e = E['report']; im, d = new(); cx, cy, s = 400, 560, 1.0; hw, hd, ch = 150, 100, 150
+    P_ = lambda x, y, z: iso(x, y, z, cx, cy, s)
+    text(d, (400, 100), 'how well we fare', font(26, True), rgba(OFFW, ramp(t, e['house'] - 0.4)), 'mm')
+    fo = ramp(t, e['foundation'] - 0.2); box3(d, cx, cy, 2 * hw + 30, 2 * hd + 30, 16, mix(GREEN, '#000000', 0.25), fo)
+    ex = ramp(t, e['extension']); exc = rgba(RED, ex)   # the extension: drawn in dashes, behind the house's right side
+    if ex > 0:
+        X0, X1, Y0, Y1, Z = hw + 15, hw + 175, -hd, hd - 40, 110
+        cs = [(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)]
+        for i in range(4):
+            j = (i + 1) % 4; dash(d, P_(*cs[i], 0), P_(*cs[j], 0), exc); dash(d, P_(*cs[i], Z), P_(*cs[j], Z), exc); dash(d, P_(*cs[i], 0), P_(*cs[i], Z), exc)
+    fr = ramp(t, e['frame'] - 0.2)
+    for x, y in ((-hw, -hd), (hw, -hd), (hw, hd), (-hw, hd)):
+        if fr > 0: sx, sy = P_(x, y, 16); box3(d, sx, sy, 16, 16, ch * fr, GREEN, 1)
+    if fr > 0.95:
+        for (x0, y0), (x1, y1) in (((-hw, -hd), (hw, -hd)), ((hw, -hd), (hw, hd)), ((-hw, hd), (hw, hd)), ((-hw, -hd), (-hw, hd))): d.line([P_(x0, y0, 16 + ch), P_(x1, y1, 16 + ch)], fill=rgba(GREEN, 1), width=7)
+    wa = ramp(t, e['walls'] - 0.2); wz = 16 + ch * 0.5
+    for (x0, y0), (x1, y1) in (((hw, -hd), (hw, hd)), ((-hw, hd), (hw, hd))):
+        d.polygon([P_(x0, y0, 16), P_(x1, y1, 16), P_(x1, y1, wz), P_(x0, y0, wz)], fill=rgba(GOLD, 0.55 * wa), outline=rgba(GOLD, wa))
+        for k in range(1, 4): d.line([P_(x0 + (x1 - x0) * k / 4, y0 + (y1 - y0) * k / 4, wz), P_(x0 + (x1 - x0) * k / 4, y0 + (y1 - y0) * k / 4, 16 + ch)], fill=rgba(GOLD, 0.6 * wa), width=2)   # scaffold poles above the half wall
+    do = ramp(t, e['door'] - 0.2); dx0, dx1 = -40, 20
+    d.polygon([P_(dx0, hd, 16), P_(dx1, hd, 16), P_(dx1, hd, 110), P_(dx0, hd, 110)], fill=rgba(GREEN, do), outline=rgba('#0b0f17', do))
+    ro = ramp(t, e['roof'] - 0.2)
+    if ro > 0:
+        tz = 16 + ch; ap = P_(0, 0, tz + 100 * ro); cs = [P_(-hw - 15, -hd - 15, tz), P_(hw + 15, -hd - 15, tz), P_(hw + 15, hd + 15, tz), P_(-hw - 15, hd + 15, tz)]
+        for i in range(4): d.polygon([cs[i], cs[(i + 1) % 4], ap], fill=rgba(mix(GREEN, '#1f5132', (i % 2) * 0.5), ro), outline=rgba('#0b0f17', ro))
+    ho = ramp(t, e['host']); vx, vy = P_(-hw - 15, hd + 15, 16 + ch)
+    if ho > 0:
+        d.line([(vx, vy), (vx, vy + 60)], fill=rgba(GREY, ho), width=2); dash(d, (vx, vy + 60), (vx, vy + 100), rgba(RED, ho))
+        d.polygon([(vx - 12, vy + 112), (vx, vy + 100), (vx + 12, vy + 112), (vx, vy + 124)], fill=rgba(RED, ho)); text(d, (vx - 20, vy + 112), '?', font(22, True), rgba(RED, ho), 'rm')
+    rows = ((GREEN, 'yes', 'foundation', 'tasks come from the model', 'foundation'),
+            (GREEN, 'yes', 'frame', f'the order: better {M["better"]}, worse {M["worse"]}', 'frame'),
+            (GREEN, 'yes', 'roof', 'auditors\' test: logic 0 %, no task too long', 'roof'),
+            (GREEN, 'yes', 'door', f'edit: drag, swap, undo ({M["undo"]})', 'door'),
+            (GOLD, 'part', 'walls', 'durations: crew rates, one not checked', 'walls'),
+            (RED, 'no', 'extension', 'any model dropped in: unproven', 'extension'),
+            (RED, 'no', 'hung parts', f'{M["h60"]} of 21 have no host in the file', 'host'))
+    pa = ramp(t, e['house']); panel(d, (760, 90, 1290, 700), GREY, pa, 14, '#0d1320'); text(d, (1025, 125), 'REPORT CARD', font(22, True, mono=True), rgba(OFFW, pa), 'mm')
+    for k, (col, kind, part, lab, key) in enumerate(rows):
+        u = ramp(t, e[key]); y = 185 + k * 74; check(d, (795, y + 8), kind, u)
+        text(d, (825, y), part.upper(), font(15, True, mono=True), rgba(col, u), 'lm'); text(d, (825, y + 26), lab, font(17), rgba(OFFW, u), 'lm', maxw=445)
+    return im
+def g_closure(t):
+    e = E['closure']; im, d = new()
+    q = ramp(t, e['perfection'] - 0.5); text(d, (W / 2, 105), f'"{M["r1"]}"', font(20, it=True), rgba(GOLD, q), 'mm', maxw=1240); text(d, (W / 2, 140), '— red1, 2026', font(15), rgba(GREY, q), 'mm')
+    a1 = ramp(t, e['drafts'] - 0.2); panel(d, (60, 190, 450, 470), TEAL, a1, 14, '#0d1320'); text(d, (255, 225), 'the machine drafts', font(22, True), rgba(TEAL, a1), 'mm')
+    for k in range(8):   # a gear
+        ang = k * math.pi / 4 + t * 0.6; d.line([(130, 330), (130 + 46 * math.cos(ang), 330 + 46 * math.sin(ang))], fill=rgba(GREY, a1), width=12)
+    d.ellipse((96, 296, 164, 364), fill=rgba(GREY, a1)); d.ellipse((118, 318, 142, 342), fill=rgba(PANEL, a1)); gantt(d, 200, 280, 220, 5, a1, grow=ramp(t, e['drafts'], e['drafts'] + 2.5), rh=18)
+    a2 = ramp(t, e['guard'] - 0.2); panel(d, (477, 190, 867, 470), GOLD, a2, 14, '#0d1320'); text(d, (672, 225), 'the checks guard', font(22, True), rgba(GOLD, a2), 'mm')
+    d.polygon([(560, 270), (620, 255), (680, 270), (675, 350), (620, 395), (565, 350)], fill=rgba(mix(GOLD, '#000000', 0.5), a2), outline=rgba(GOLD, a2), width=3)
+    for k, lab in enumerate(('the order', 'the audit', 'the editor')): check(d, (715, 285 + k * 45), 'yes', ramp(t, e['guard'] + 0.3 * k)); text(d, (740, 285 + k * 45), lab, font(17), rgba(OFFW, a2), 'lm', maxw=120)
+    a3 = ramp(t, e['finishes'] - 0.2); panel(d, (894, 190, 1284, 470), GREEN, a3, 14, '#0d1320'); text(d, (1089, 225), 'the planner finishes', font(22, True), rgba(GREEN, a3), 'mm')
+    person(d, 960, 440, 0.9, GREEN, a3); mv = 50 * ramp(t, e['finishes'] + 0.4, e['finishes'] + 2.0)
+    gantt(d, 1020, 280, 230, 4, a3, rh=18); d.rounded_rectangle((1040 + mv, 400, 1140 + mv, 420), 5, fill=rgba(GOLD, a3)); arrow(d, (1150 + mv, 410), (1200 + mv * 0.5, 410), GOLD, a3 * ramp(t, e['finishes'] + 0.4), 2)
+    b = ramp(t, e['blank']); panel(d, (160, 530, 620, 700), GREY, b, 12, '#0d1320'); text(d, (390, 560), 'the tools: a blank page, waiting for links', font(17, True), rgba(GREY, b), 'mm', maxw=440)
+    for k in range(4): d.line([(190, 600 + k * 24), (590, 600 + k * 24)], fill=rgba(DIM, b), width=1)
+    r = ramp(t, e['draft']); panel(d, (724, 530, 1184, 700), GREEN, r, 12, '#0d1320'); text(d, (954, 560), 'ours: a checked draft, dragged into place', font(17, True), rgba(GREEN, r), 'mm', maxw=440)
+    gantt(d, 754, 590, 360, 3, r, rh=18); check(d, (1150, 630), 'yes', ramp(t, e['dragged']))
+    return im
+def g_recipe(t):
+    e = E['recipe']; im, d = new()
+    steps = (('order by what a piece IS', 'order', TEAL), ('keep parts with their PARENT', 'parent', GOLD), ('check by what it TOUCHES', 'touches', CORAL),
+             ('carry what the file already KNOWS', 'knows', '#8ea4ff'), ('leave the last word to the PLANNER', 'planner', GREEN))
+    for i, (lab, k, col) in enumerate(steps):
+        u = ramp(t, e[k] - 0.2); y = 80 + i * 76; panel(d, (240, y, 1104, y + 62), col, u, 12, '#0d1320'); text(d, (290, y + 31), f'{i + 1}', font(28, True), rgba(col, u), 'mm'); text(d, (330, y + 31), lab, font(24, True), rgba(OFFW, u), 'lm', maxw=740)
+    q = ramp(t, e['textual']); text(d, (W / 2, 495), f'"{M["u16"]}"', font(22, it=True), rgba(GOLD, q), 'mm')
+    l = ramp(t, e['alone']); text(d, (W / 2, 550), 'can a language model nail it alone?', font(28, True), rgba(CORAL, l), 'mm')
+    n = ramp(t, e['itself']); text(d, (W / 2, 605), 'not by itself  ·  with a sound checker and a planner\'s hand: good enough', font(20), rgba(OFFW, n), 'mm', maxw=1200)
+    s = ramp(t, e['sound']); text(d, (W / 2, 670), 'what would make the checker sound?', font(30, True), rgba(GOLD, s), 'mm')
+    return im
+GFX = {k: globals()['g_' + k] for k in ('title', 'blurbs', 'grail', 'pipeline', 'tools', 'field', 'ambition', 'wall', 'trail1', 'trail2', 'green', 'predicate', 'amnesia', 'properly',
+                                         'method', 'bom', 'carry', 'judge', 'devmap', 'next', 'open', 'hybrids', 'report', 'closure', 'recipe')}
+AN.update({'grail': dict(finished=(0, 'finished'), where=(0, 'where'), stopping=(1, 'stopping'), counted=(2, 'counted'), task=(2, 'task'), nothing=(4, 'nothing')),
+           'pipeline': dict(critical=(0, 'critical'), poured=(0, 'poured'), Name=(1, 'Name'), Link=(1, 'Link'), order=(1, 'order'), duration=(1, 'duration'), Check=(1, 'Check'), fix=(1, 'fix'), frames=(2, 'frames')),
+           'tools': dict(rules=(0, 'rules'), names=(0, 'names'), layers=(1, 'layers'), nothing=(1, 'nothing'), planner=(2, 'planner'), hospital=(2, 'hospital')),
+           'field': dict(rules=(0, 'rules'), past=(0, 'past'), learning=(0, 'learning'), scale=(1, 'scale'), templates=(1, 'templates'), physical=(2, 'physical'), paths=(2, 'paths'), trades=(2, 'trades'), codes=(2, 'codes'), first=(2, 'first'), limited=(3, 'limited')),
+           'hybrids': dict(maps=(0, 'maps'), quarters=(0, 'quarters'), third=(0, 'third'), bluntly=(1, 'bluntly'), checkers=(2, 'checkers'), planner=(2, 'planner'), engine=(2, 'engine'), witnesses=(3, 'witnesses'), wrong=(4, 'wrong')),
+           'report': dict(house=(0, 'house'), foundation=(1, 'foundation'), frame=(2, 'frame'), roof=(3, 'roof'), door=(4, 'door'), walls=(5, 'walls'), extension=(6, 'extension'), host=(6, 'host')),
+           'closure': dict(perfection=(0, 'perfection'), drafts=(1, 'drafts'), guard=(1, 'guard'), finishes=(1, 'finishes'), blank=(2, 'blank'), draft=(2, 'draft'), dragged=(2, 'dragged')),
+           'recipe': dict(order=(0, 'Order'), parent=(0, 'parent'), touches=(0, 'touches'), knows=(0, 'knows'), planner=(0, 'planner'), textual=(1, 'textual'), alone=(2, 'alone'), itself=(3, 'itself'), sound=(3, 'sound'))})
 
 def anchors(name):
     k = card_of(name); E[name] = {key: at(k, *v) for key, v in AN[name].items()}; return k, span(k)
