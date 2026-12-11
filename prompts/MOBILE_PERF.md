@@ -491,7 +491,7 @@ viewport (not a phone profile). These are desktop findings; they sit here becaus
    Lever: stream in smaller slices / yield between `§PROGRESSIVE_FLUSH` batches, or move the build off the main thread. Witness to reuse:
    `cap_c2.js` (prints the same lines; compare before/after).
 2. **A 6.5 s pass runs before any box is drawn.** `§DUP_SHELL building=Hospital candidates=305 … of=63182 ms=6530` at 5.0 → 11.9 s, then
-   `§BBOX_EARLY`. Question: can boxes draw first and the duplicate-shell check run after (it only hides 117 elements)?
+   `§BBOX_EARLY`. Question: can boxes draw first and the duplicate-shell check run after (it only hides 117 elements)? **→ RESOLVED differently 2026-12-11 (bim-ootb #3930): the check itself made 6× faster on Hospital (8.6 → 1.3 s), 51× on LTU, same answers — see BROWSER_SCALE_GROWTH.md §DUP_SHELL_FAST.**
 3. **Range reads are bundled but off** (`_useRangeStream` never assigned on origin/main; `CPE_4D_PERF_MEM_STUDY.md` L511 calls it dead code).
    Decide: wire it, or remove the bundle.
 4. **Boot figure, two values in this file:** L6/WO-6 say 4.89 MB with a witness (`§W-PHONE-AXE`, bim-ootb #3526); L19 says 3.90 MB citing a WO-10
