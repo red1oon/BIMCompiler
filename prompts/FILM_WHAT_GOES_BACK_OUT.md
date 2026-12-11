@@ -1,0 +1,79 @@
+# ⚠ DO NOT REMOVE — Scope: film 9 "What Goes Back Out" = the MODELLER part of the Trilogy (ERP, BIM, Modeller — one kernel).
+# FILM STYLE 2 (prompts/FILM_NARRATION.md ▶ PLAYBOOK D; SQLite voiced 'S Q Lite', no full stops), story method prompts/FILM_VIBE_TO_WITNESS.md §PLAYBOOK.
+# Builder: copy scripts/film_under_the_hood/ → scripts/film_what_goes_back_out/. Read the log after every run; a beat is voiced only from a § line
+# or a sources.log row. History only on the cards; the one forward line is red1's own hope, voiced as his (card 13).
+
+## ▶ RESUME HERE
+**STATUS (2026-12-11): spec v1 written, NOT BUILT. Opener = Don Quixote charging the windmills (§CLIPS v2, public domain, no recording) with red1's line "Is the Holy Grail real? Can we really …" — its ending is red1's to confirm.** Then: sources.sh (every row
+below as a `git show` / `gh` / grep line) → figures.py → gen_cues.py → voice → voice_asr → diagrams → train → film_checks → film_asr (PLAYBOOK D).
+Parent notes: `prompts/FILM_HOW_DOES_AI_THINK.md` §FILM 9 SEED. The export fix itself is NOT this lane: `prompts/MODELLER_MASTER.md` §EXPORT-SHAPE
+(assigned by red1 to a Modeller session, 2026-12-11) — the film only TALKS about it; re-read its status on build day and say what it says.
+
+## The asks (red1, 2026-12-11, verbatim, in order)
+*"Then how does our Modeller works? It's able to drag a grid.."* · *"Thus we are able to compete our Modeller this way? Like the film to cover
+Modeller part of the Trilogy"* · *"How AI also learned from others etc and how again I have to thread an alien code to me"* · *"The film merely talks
+about such underlying technicals"* · *"I assigned to a modeller session. You can resume film then, but also leave the door open that AI can help us
+complete the Revit part as the FOSS movement likes to see that happen"* · *"Any good opening clips maybe another Monty Python? Midst of unreachable
+Holy Grail and mystery of under the hood?"*
+
+## §CLIPS v2 — the opener: ONE CHARGING SCENE everyone knows (red1, 2026-12-11, in order: *"or the 'Brian' part - anything that signifies we
+probably in a unreachable quest going after a giant Revit"* · *"Don Quixote perhaps?"* · *"Just a charging scene opening viewers will right away connote,
+and we can narrate, 'Is the Holy Grail real? Can we really ...'"*)
+**Opener = Don Quixote charging the windmills** (he takes them for giants; "tilting at windmills" is the idiom for an unreachable quest). Public
+domain, no recording: Gustave Doré, 1863, commons.wikimedia.org/wiki/File:Don_Quixote_6.jpg (higher-res BnF scan:
+File:Don_Quijote_Illustration_by_Gustave_Dore_VII.jpg, Part 1 Ch. 8) — re-read the file page licence at build, LICENCES.tsv row. Picture: a slow
+push-in on the charge (no Revit logo drawn). Optional moving version: *Don Quichotte* (1903, Zecca & Nonguet, Pathé) — PD in the USA per
+silentera.com, France rights "unknown", not on Commons → only with a clear licence.
+**Narration over it — red1's opening line (his words; the end is HIS to finish, the draft completion is marked):** M: *"Is the Holy Grail real?
+Can we really …"* [draft ending, red1 to confirm: "… take on a giant like Revit?"] — it calls back film 4 ("Finding the Holy Grail of ERP").
+Alternates (third-party, red1 records as film 4; uploads by others, NOT the rights-holder): *Life of Brian* "What have the Romans ever done for us?"
+youtube.com/watch?v=QDcturOGF_4 · "Splitters!" youtube.com/watch?v=xRvCwtLLV6I · *Holy Grail* rows C0/C1 below.
+
+## §CLIPS — red1 records (as film 4: `prompts/FILM_HOLY_GRAIL.md` §Clips; never committed; cut by ASR, LICENCES.tsv row)
+| # | clip | why | use |
+|---|---|---|---|
+| C0 | *Monty Python and the Holy Grail* (1975), "The Holy Hand Grenade of Antioch" — Brother Maynard reads the instructions from the Book of Armaments; Arthur miscounts | a mighty tool none of them built, used by following someone else's book = threading alien code (OpenCascade, FreeCAD's solver) | OPENING, ≤ 15 s, his words only from the ASR of red1's recording |
+| links (search 2026-12-11; uploads by others, NOT the rights-holder; in/out times unchecked — red1 records with margin, the cut is found by ASR) | C0: youtube.com/watch?v=yZqnyo97jWE ("…Holy Hand Grenade of Antioch") · youtube.com/watch?v=ashgP4YMdJw · Short youtube.com/watch?v=hKYQfRWdF_U — C1: youtube.com/watch?v=qRxwBb7ev1Y ("…police scene") · youtube.com/watch?v=mLfL1n4tYYI ("…Ending") | | |
+| C1 (optional) | same film, the ending — the charge on the Grail castle stopped by the police | the Grail not reached; the quest goes on = the open door | before the close, ≤ 10 s |
+
+## §ROWS (read 2026-12-11; bim-ootb origin/main, bim-compiler origin/master — re-read at build time)
+| row | fact | source |
+|---|---|---|
+| G1 | strategy: *"Our strategy is to leave fine detail creative authoring to those models that users are familiar with but to bring to us to assemble and hand off all the rest."* · *"we dispense off with original object making. We take any object and mould it further."* (red1, 27 Sep 2026) | `prompts/MODELLER_MASTER.md` §STRATEGY-ASSEMBLE-HANDOFF |
+| G2 | the Trilogy as folders: 27 Jun 2026 "extract Modeller into its own top-level folder (trilogy viewer/·erp/·modeller/)" | bim-ootb 964ad3cc7 (#550) |
+| L1 | 18 Jun 2026 05:18 "Bonsai authoring kernel on alternative viewer" — occt-wasm = OpenCascade compiled to WebAssembly (`modeller/lib/kernel/index.js` L2) | bim-ootb e4dfcf738 |
+| L2 | 18 Jun 2026 05:30 "planegcs 2D sketch -> solved profile -> extrude"; "The FreeCAD constraint solver (planegcs, LGPL) runs in-browser" | bim-ootb 4dd641635; `modeller/bonsai_sketch.js` L2–3 |
+| L3 | the research card's own rules: "We do NOT write a geometry kernel. We do NOT lift AGPL app code (Chili3D / ifc5cad)." · "op-log = git-for-data, now over GEOMETRY as well as ERP records (one substrate)" | bim-compiler `prompts/BONSAI_KERNEL_RESEARCH.md` L6–9 |
+| L4 | the grid engine came from the Viewer: "Bonsai modeller adapter for the shipped Grid Kinematics engine (§S270)" | `modeller/bonsai_gridmove.js` L1 |
+| A1 | alien code, measured 2026-12-11: `modeller/` 98 JS files, 29,975 lines; `occt-wasm.wasm` 22,039,611 bytes. red1: *"how again I have to thread an alien code to me"* | `git ls-tree` + `wc -l`; `git cat-file -s` |
+| M1 | a grid drag = ONE signed `GEOM_GRID_MOVE` row; commands TRANSLATE / SCALE / EDGE_STRETCH / ROOF_VERTICES / ROOF_LIFT; "Duplex, one gridline drag, ~50 real elements swept into one commit" | `modeller/bonsai_gridmove.js` L1–7, L130; `viewer/grid_kinematics.js` L13 |
+| M2 | the door rides the wall: "When a HOST (wall) moves, its hosted FILLINGS (door/window) ride by the SAME delta"; "a filling does NOT drag its host" | `modeller/sdg_cascade.js` L1–6 |
+| E1 | drawn = recipes in the export: `GEOM_EXTRUDE_POLY` → `IfcExtrudedAreaSolid`; `GEOM_CUT` → `IfcOpeningElement` + `IfcRelVoidsElement`; arrays → typed members | `modeller/bonsai_ifc.js` L285–296, L29–41 |
+| E2 | opened = triangles: `GEOM_INSERT` → `IfcTriangulatedFaceSet` from the screen's world-space vertices (chosen on purpose for byte-parity, §IFC-EXPORT-SEED); the source shape is dropped at open | `modeller/bonsai_ifc.js` L209–240; `prompts/MODELLER_MASTER.md` §IFC-EXPORT-SEED, §EXPORT-SHAPE |
+| E3 | the other road: Ifc2Sql (Dion Moult, 2023) keeps one table per IFC class, a lossless mirror, geometry as an added layer | `prompts/FILM_HOW_DOES_AI_THINK.md` L64 |
+| E4 | the fix is a written work order: keep the source shape at open, write it back for unedited elements; witness C10 with a red control (11 Dec 2026) — status re-read on build day | `prompts/MODELLER_MASTER.md` §EXPORT-SHAPE (#1815) |
+| R1 | Revit's core is also a recipe: "SolidWorks has the FeatureTree. Revit has Regen." Five layers of exact authoring vs ours: geometry (OpenCascade ✔), input constraints (planegcs, 2D sketches only), relationships (door rides wall, grid stretch; no wall joins / attach-to-roof / room bounding), types (arrays share a type + formulas; no family editor), documentation (partial) | `docs/BIM_Modeller_OOTB.md` L100; code rows L1, L2, M1, M2, `bonsai_ifc.js` GEOM_ARRAY formula parser |
+| P1 | PRIOR ART (red1: *"BTW has anyone reverse engineer or done a comparable modeller with AI vibe?"*): **That Open Platform** (That Open Company, launched commercially 7 Dec 2026) — four browser apps incl. "Designer: the BIM authoring tool, supporting architectural and structural modelling directly in the browser", "Built atop its existing open-source software development kits and accelerated with AI-assisted ('vibe') coding"; SDKs open (web-ifc, @thatopen/components; Fragments MIT), the platform "a proprietary commercial service" (open core); AEC Magazine's own limits: MEP/civil "planned", "how faithfully IFC data and geometry are preserved through editing and export" untested, "Whether That Open Platform is ready to replace Revit on a complex hospital is something the industry will have to establish for itself." Coding tool not named. · **Chili3D** — open-source browser CAD, TypeScript + Three.js + OpenCascade WASM, AGPL-3.0, alpha (the licence our research card refused to lift, L3). · Also named as browser Revit challengers (not verified here): Motif, Snaptrude, Arcol, Qonic, Pliera (OpenCascade) | aecmag.com/bim/open-source-takes-aim-at-revit/ · aecplustech.com/blog/that-open-platform-browser-bim-suite (both read 2026-12-11) · github.com/xiangechen/chili3d |
+| D1 | the open door — red1's own hope, NOT a claim about others: AI could help finish the Revit part, as the free-software world would like to see | red1, 2026-12-11 (asks above) |
+
+## §SCRIPT v1 (numbers from sources.log via figures.py at build; ~13 voiced cards, 4–5 min)
+| # | kicker · headline | picture | voice |
+|---|---|---|---|
+| 0 | 1863 · DON QUIXOTE · the charge | Doré windmill engraving, slow push-in (§CLIPS v2) | M: Is the Holy Grail real? Can we really … [red1's line; ending to confirm] |
+| 1 | BIM-OOTB · A SHORT FILM — "What Goes Back Out · the Modeller" | title; grenade → kernel chip | M: A mighty tool we did not build, used by reading someone else's book. That is the Modeller. F: The third part of the Trilogy? M: Yes. The ERP, the Viewer, and now the Modeller, on one kernel. [G2, L1] |
+| 2 | 27 SEP 2026 · THE STRATEGY · assemble and hand off | two doors: in (Revit/ArchiCAD) → our table → out | M: We decided early: fine design stays in Revit and ArchiCAD. People bring their models to us, and we assemble and hand off the rest. We take any object and mould it further. [G1] |
+| 3 | 18 JUN 2026 · LEARNED FROM OTHERS · two engines in twelve minutes | OpenCascade chip 05:18, FreeCAD solver chip 05:30 | M: On one morning in June, the AI brought in two engines it did not write. OpenCascade, a solid modelling kernel, compiled for the browser. And FreeCAD's sketch solver, twelve minutes later. M: Its own rules said: we do not write a geometry kernel, and we do not lift code whose licence would bind us. [L1, L2, L3] |
+| 4 | THE GRID ENGINE · borrowed from ourselves | Viewer → Modeller arrow | M: The grid engine came from our own viewer. Learning from others includes learning from yesterday's self. [L4] |
+| 5 | 11 DEC 2026 · ALIEN CODE · threading it again | file wall: 98 files, 29,975 lines + a 22 MB engine | M: Ninety-eight files, nearly thirty thousand lines, and a twenty-two megabyte engine. I did not write them. Once again, I have to thread my way through code that is alien to me. F: How? M: The same way as before. Not by reading every line. By reading its instruments. [A1] |
+| 6 | DRAG ONE GRID LINE · one row in the log | gridline drag → ~50 elements → ONE signed row | M: Drag one grid line, and the walls tied to it move or stretch. About fifty elements in one drag, saved as one signed row. Undo, replay and tamper checks come with it. [M1] |
+| 7 | THE DOOR RIDES THE WALL · relations that follow | wall moves, door follows; door slides alone | M: Move a wall, and its doors and windows ride with it. Slide a door, and the wall stays put. [M2] |
+| 8 | WHAT GOES BACK OUT · drawn: the recipe | profile + depth → IfcExtrudedAreaSolid | M: What we draw leaves as a recipe: this outline, pushed up this far. Revit can still edit it. [E1] |
+| 9 | WHAT GOES BACK OUT · opened: a photo of the box | triangle skin; the source shape dropped at the door | M: But what we open from someone else's file leaves as a skin of triangles. It looks the same, and you can measure it, but there are no dimensions left to change. We kept the picture and dropped the recipe when we read it in. F: Can't you turn the triangles back? M: Only by guessing. And we do not guess. [E2] |
+| 10 | 2023 · THE OTHER ROAD · keep everything | Ifc2Sql mirror vs our viewer-first store | M: Dion Moult's design kept the whole IFC, and added shapes on top. Ours was built to view fast in a browser. Two sides of the cut, again. [E3] |
+| 11 | 11 DEC 2026 · THE ORDER · keep what we were given | work order card + red control | M: The fix is written as an order: keep each element's original shape when we read it in, and hand it back untouched. Its test must turn red before any code is written. [E4 — re-read status] |
+| 12 | IN THEORY · could a recipe replace Revit? | five-layer table, ticks and gaps | M: Revit itself is a recipe: parameters and rules, regenerated. So in theory, yes. M: We have the solid engine and a sketch solver. We have a start on relations and types. We do not have locked dimensions between elements, families, or full drawings. The gap is breadth, not the idea. [R1] |
+| 13 | THE OPEN DOOR · the Grail not reached | clip C1 (optional) → door ajar | M: We chose not to chase Revit. But I leave the door open. With AI as the builder, the free software world might yet finish that part, together. [D1 — red1's hope] |
+| 14 | THE PATTERN · learned, threaded, handed on | gauges | M: It learned from others. We read its instruments. What goes back out must be as good as what came in. |
+| 15 | CREDITS | text | — (Monty Python clip credit as film 4; OpenCascade, FreeCAD planegcs, Dion Moult / IfcOpenShell named) |
+Respellings: SQLite 'S Q Lite' · OpenCascade 'Open Cascade' · ArchiCAD as is · IFC 'I F C' (test by ASR). Card 13 is the only forward line; it is red1's
+first-person hope (D1), never "will".
