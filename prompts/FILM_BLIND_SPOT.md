@@ -69,3 +69,21 @@ the layers that produces the output"*)
 | B8 | LLMs predicting what a program does WHILE it runs (state, path, coverage, output): average accuracy 44.4% across models; consistency across rising difficulty IC 10.3 (REval, ICSE 2025). CRUXEval: best open models 47% / 44% on input / output prediction (2024). Harder real code drops further (RE2-Bench). | arXiv 2403.16437 · arXiv 2401.03065 · arXiv 2512.14917 (summaries read; full text before voicing) |
 | B9 | LeCun: LLMs predict the next word and lack an understanding of the physical world; he calls them a dead end for human-level intelligence and proposes world models (JEPA, "A Path Towards Autonomous Machine Intelligence", 2022). Contested (e.g. Adam Brown, DeepMind). Exact "dead end" wording not found verbatim — reporting only. | MIT Technology Review 2026-01-22; HPCwire 2025-02-11; Quartz (secondary) |
 | I3 | our reading: the output (where the camera looks) was written by TWO writers each frame, and the LAST one won. The AI read both in the code as text, but the order they run in — which one wins — happens only at run time, which it could not watch (B8). It kept turning the visible lever (the formula / `enabled`) while the other lever re-wrote the result every frame. The fix was not a better formula: it was choosing who writes last. | I (from W2, W3, W6, B8) |
+
+## §TIMELINE — the film is anchored on the real git history, in order (red1, 2026-12-11: *"Anchor it around the real git history when it occurs."*)
+Read 2026-12-11: `git log --all --since=2026-04-18 --until=2026-04-24` in bim-compiler, filtered walk|compass|orient|revers|S20x; diffs read where named.
+Each card's kicker = its commit time + hash (history only; no hindsight on a card before its time).
+| row | when (+0800) | commit | what the history says |
+|---|---|---|---|
+| T1 | 20 Apr 19:21 | 14275a3f3 | "[S204] Site Camera complete + S205 Walk-Through prompt" — walk mode is asked for |
+| T2 | 21 Apr 04:02 | 0400c3703 | "[S205] Walk-through engine — action-based tour …" |
+| T3 | 21 Apr 10:22–11:25 | d7198d04d … 3532c67d2 | S207: ~25 commits in an hour on phone panels and swipes; 11:22 "Walk Mode: use existing _camHeading for compass pan"; 11:24 "start compass listener if not already running" |
+| T4 | 21 Apr 11:29 | 82285eb80 | "Fix reversed compass pan": ONE line changed — `(heading - trueNorth)` → `-(heading - trueNorth)` (diff read). The obeyed sentence: reverse left and right = flip the sign |
+| T5 | 21 Apr 11:36 | f414016bc | session closed "DONE", lesson written as a fact: "Compass azimuth is inverted … Need negative" (S207 Lessons 4) |
+| T6 | 21 Apr 11:53 → 21:04 | 22b9e8cd3 → 88c49ce64 | NINE HOURS with no commit. The S208 record of that stretch: "All 4 formula attempts (sin/cos, delta, custom quaternion, Three.js DOC) produced correct node tests" · "Wasted 4 sessions" (the phone was loading the old page while the new files were edited) |
+| T7 | 21 Apr (in S208) | — | the Braille: a phone diagnostic, Android Chrome — still α=294.9°, right 261.6° (−33.3), left 337.5° (+42.6): "Confirms W3C convention" |
+| T8 | 21 Apr 21:04 | 88c49ce64 | "controls.update() was overriding device orientation … The formula was always correct". The new walk.js uses `e.alpha` directly — the 11:29 sign flip is not in it. 17 files, +4,816 lines incl. a 262-line formula test (12/12) |
+| T9 | 21 Apr 21:23–22:40 | d18d7cf85, 0d4341db0, eaac195b9 | the same evening, walk becomes Drive-Thru ("clean orientation") — the feature moves on |
+Arc on screen: T1 ask → T4 the one-line flip (obeyed) → T5 "DONE", a wrong lesson written as fact → T6 nine silent hours, four formulas, every test green →
+T7 one reading from the phone → T8 the real cause: two writers, the last one wins → T9 it works, and the evening goes on. LLM-basis cards (§BASIS,
+§LAYERS) sit between T6 and T8, where the question "why could it not see this?" arises.
