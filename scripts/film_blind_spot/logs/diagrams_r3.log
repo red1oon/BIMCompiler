@@ -1,0 +1,12 @@
+§DIAG_SYNC card=5 turn=0 "hours" heard t=3.21s
+§DIAG_SYNC card=5 turn=0 "formulas" heard t=5.73s
+§DIAG_SYNC card=5 turn=0 "tests" heard t=8.05s
+§DIAG_SYNC card=5 turn=1 "describe" heard t=10.01s
+§DIAG_SYNC card=5 turn=1 "see" heard t=12.67s
+§DIAG_SYNC card=5 turn=1 "nothing" heard t=14.35s
+§DIAG_TEXT_OVERLAP silent t=8.11s texts=11 none
+§DIAG_TEXT_OVERLAP silent t=13.78s texts=11 none
+§DIAG_TEXT_OVERLAP silent t=16.17s texts=11 none
+§DIAG_FRAMES silent n=389 ffmpeg_rc=0 
+§DIAG_DURATION silent 16.208333s card=5 voice_span=16.213s
+§PANEL_OVERFLOW silent none

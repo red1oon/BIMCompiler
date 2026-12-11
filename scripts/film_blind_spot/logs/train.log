@@ -1,0 +1,21 @@
+§TRAIN_CARD 1 video p_title.mp4 ss=0 t=9.50 D=9.50 voice=8.399 gain_db=7.3
+§TRAIN_GUEST_CAPTIONS lines=0 cards=0
+§TRAIN_SUBS lines=33 file=/home/red1/.cache/film_blind_spot_work/train_subs.ass
+§TRAIN cards=16 T=277.69 out=/home/red1/Videos/Why_Doesnt_AI_Understand_English_EN_v1_2026-12-11.mp4
+§TRAIN_SLOT 0 play=0.80-9.22 kicker="BIG TRAIN  ·  BBC"
+§TRAIN_SLOT 1 play=9.57-19.07 kicker="HOW DOES AI THINK?  ·  PART 3"
+§TRAIN_SLOT 2 play=19.87-29.41 kicker="20 APR 2026  ·  THE ASK"
+§TRAIN_SLOT 3 play=30.21-39.67 kicker="21 APR 2026  ·  11:29"
+§TRAIN_SLOT 4 play=40.47-49.34 kicker="11:36  ·  "DONE""
+§TRAIN_SLOT 5 play=50.14-66.35 kicker="11:53 → 21:04"
+§TRAIN_SLOT 6 play=67.15-78.87 kicker="1990  ·  THE DICTIONARY"
+§TRAIN_SLOT 7 play=79.67-106.97 kicker="THE LAYERS AROUND IT  ·  1 – 2"
+§TRAIN_SLOT 8 play=107.77-138.18 kicker="THE LAYERS AROUND IT  ·  3 – 5"
+§TRAIN_SLOT 9 play=138.98-160.98 kicker="INSIDE THE PHONE"
+§TRAIN_SLOT 10 play=161.78-184.22 kicker="21 APR 2026  ·  THE BRAILLE"
+§TRAIN_SLOT 11 play=185.02-200.93 kicker="21:04"
+§TRAIN_SLOT 12 play=201.73-225.61 kicker="2014  ·  2016  ·  2021"
+§TRAIN_SLOT 13 play=226.41-252.49 kicker="SINCE THEN"
+§TRAIN_SLOT 14 play=253.29-267.09 kicker="THE PATTERN"
+§TRAIN_SLOT 15 play=267.89-276.89 kicker="CREDITS"
+§TRAIN_LOUD I=-16.8 LUFS

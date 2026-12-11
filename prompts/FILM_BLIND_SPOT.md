@@ -4,7 +4,7 @@
 # voiced only from a § line or a sources.log row. History only on the cards.
 
 ## ▶ RESUME HERE
-**STATUS (2026-12-11): §SCRIPT v1 (at the END) is the build script — BUILDING v1. Every voiced paper claim is from the paper's OWN abstract (arXiv API, scripts/film_blind_spot/logs/sources.log); rows marked 'summary' above are NOT voiced.**
+**STATUS (2026-12-11): v1 BUILT — `~/Videos/Why_Doesnt_AI_Understand_English_EN_v1_2026-12-11.mp4` (4:38, 16 cards) + `…_v1_phone.mp4`, all witnesses green (§BUILD RESULT v1 at the END). Next: red1 watches once → notes → v2. Every voiced paper claim is from the paper's OWN abstract (arXiv API, scripts/film_blind_spot/logs/sources.log); rows marked 'summary' above are NOT voiced.**
 
 ## The asks (red1, 2026-12-11, verbatim, in order)
 *"I think a film 2 hrs ago covered a bit on mobile"* · *"Ah yes, the walk story is not told. Can we use it to explore in depth how when AI has no
@@ -153,3 +153,23 @@ Builder `scripts/film_blind_spot/` (copied from film 9). Numbers/quotes: `source
 | 13 | SINCE THEN — evidence from outside | dated chips 2024 · 2025 · 19 MAY 2026 | M: The research already knew the cure was evidence from outside. Show the model the values inside a running program, and it debugs better, by up to nine point eight percent. Give it a debugger, and it can go and look. M: On the nineteenth of May this year, Google released DevTools for agents: an AI can now open a live browser itself. But a phone turning in a hand is still outside it. | H5, H6, H7 |
 | 14 | THE PATTERN — the words, and what they are about | a cane + braille dots | M: So why doesn't AI understand English? It understands the words. It cannot see what the words are about. F: Then who can? M: Whoever holds the walking stick. A reading from the real thing, every time. | I |
 | 15 | CREDITS | text | — | |
+
+## §BUILD RESULT v1 (2026-12-11)
+**Film:** `~/Videos/Why_Doesnt_AI_Understand_English_EN_v1_2026-12-11.mp4` (277.7 s, 16 cards, -16.8 LUFS) + phone copy `…_v1_phone.mp4` (7,647,813 bytes).
+**Rebuild:** in `scripts/film_blind_spot/`: `bash sources.sh > logs/sources.log` → `python3 figures.py > logs/figures.log` → `python3 gen_cues.py` → `PY voice.py
+cues_v1.json $W` → `PY voice_asr.py $W` → `python3 diagrams.py` → `python3 train.py cues_v1.json <out>` → `bash film_checks.sh <out> logs/train.log <sheet>` →
+`PY film_asr.py <out> logs/train.log`; `W=TRAIN_WORK=~/.cache/film_blind_spot_work`, PY = `~/.local/share/film_narration/venv/bin/python`. Assets
+`~/Videos/film_assets/blind_spot{,_pd}/` (+ LICENCES.tsv).
+**Witnesses (logs/, read):** `§DIAG_SYNC` 70 heard / 0 ESTIMATED (full run + 3 re-renders) · `§DIAG_TEXT_OVERLAP` none · `§PANEL_OVERFLOW` none ·
+`§CHK_DECODE errors=0` · `§CHK_BLACK none` · silence only 1.57 s into the credits · `§CHK_T_EQ_D all video cards t == D` · `§FILM_ASR_SUMMARY 15/15` ·
+contact sheet 16 cards checked.
+**First-hand on build day:** every voiced paper claim is a phrase of that paper's own arXiv abstract (H1 "match user beliefs over truthful ones", five
+assistants · H2 "initial information disproportionately influences judgment" · H3 "LLMs struggle to self-correct their responses without external
+feedback" · H4 average 44.4% · H5 up to 9.8%) · Harnad 1990 from his own page + arXiv copy · DevTools for agents 1.0 "Published: May 19, 2026" ·
+Full-Tilt repo created 2014-08-11 · three.js #9047 "OrbitControls and DeviceOrientationControls" 2016-06-01 · r134 (2021-10-28) "Removed
+`DeviceOrientationControls`. #22654".
+**Corrections the build caught:** a search summary gave the r134 removal as PR #22646 — that PR is a PCSS demo; the release notes say #22654 (§PRIOR
+P4 row is wrong on the number; the film uses the release notes) · four grey receipts ran off the card (the film-9 `§PANEL_OVERFLOW source` check
+caught them) → shortened · ASR rewordings: "every one" (heard "everyone") → "each one" · "overwrite" (heard "override") → "write over" · "Then who
+can?" (heard "than who can") → "So who can?" · "Harnad" heard "Harned" = a name, kept · the title bubble moved to "opposite" (it came in too late).
+Clip: `big_train_english.mp4` 8.4 s, own sound +15.7 dB to -16 LUFS (a quiet recording).
