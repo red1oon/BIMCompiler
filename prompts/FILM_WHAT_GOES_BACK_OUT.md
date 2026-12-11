@@ -19,6 +19,7 @@ Netflix; in/out times unchecked — red1 records with margin):
 | T1 | Wade gives the troops their orders (six days, an engineering problem decides humanity's fate) | a hard quest against an overwhelming giant, a deadline | youtube.com/watch?v=mvFrbazdvtA |
 | T2 | the human computer: an army of soldiers, each one switch, computing what none of them understands | threading alien code; under the hood | youtube.com/watch?v=7actJVQ798k (Short) · youtube.com/watch?v=v6HXqeRXEiY |
 | T3 | "YOU ARE BUGS" — the message on every screen | the giant calls us bugs (Revit vs a small team) | youtube.com/watch?v=Hwmeu0pDwk0 · youtube.com/watch?v=tbPnizouyEY |
+| **T5 ★ red1's pick (2026-12-11)** | the game avatar asks Jin how long humans took from one age to the next — thousands of years, then centuries, then decades (red1, verbatim: *"the part of the dialogue that goes thru ages to computing"* · *"The avatar asked, how long did it take you from this age to another?"*) — the San-Ti take fright at how fast humans accelerate | the leap gets shorter each age; a small team with AI jumps faster than the giant expects. Exact wording + episode NOT confirmed by text search 2026-12-11 — set by the ASR of red1's recording | candidate upload (unchecked): youtube.com/watch?v=mbjhbGPus0Q "Even Trisolarans Fear Them"; else Netflix S1 |
 | T4 | Da Shi's locust answer ("bugs have never been defeated") — exact upload not found 2026-12-11 | the bug answers the giant | search by episode (S1 finale) |
 
 ## The asks (red1, 2026-12-11, verbatim, in order)
