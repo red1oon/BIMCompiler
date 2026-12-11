@@ -256,6 +256,12 @@ module.exports = function makeO2C(X) {
     if (step === 'SO') {
       // the pilot's state for the product, so both sides start equal (§G6-SPEC State): its cost rows and its storage at the locator
       KS.adopt('m_cost', `m_product_id=${Number(PRODUCT)} AND ad_client_id=${Number(C.client)}`, await query(cfg, 'QueryMCost', `M_Product_ID=${PRODUCT} AND AD_Client_ID=${C.client}`));
+      { // the cost HISTORY the twin's cost engine back-dates from (model_cost.js:118-158): the product's cost details + their history rows, legacy's (the F9 handover's rows, per product)
+        const det = await query(cfg, 'QueryMCostDetail', `M_Product_ID=${PRODUCT} AND AD_Client_ID=${C.client}`), ids = det.map(d => Number(d.M_CostDetail_ID));
+        KS.k.db.run(`DELETE FROM m_costhistory WHERE m_costdetail_id IN (SELECT m_costdetail_id FROM m_costdetail WHERE m_product_id=${Number(PRODUCT)} AND ad_client_id=${Number(C.client)})`);
+        KS.adopt('m_costdetail', `m_product_id=${Number(PRODUCT)} AND ad_client_id=${Number(C.client)}`, det);
+        let hist = []; for (let i = 0; i < ids.length; i += 150) hist = hist.concat(await query(cfg, 'QueryMCostHistory', `M_CostDetail_ID IN (${ids.slice(i, i + 150).join(',')})`));
+        KS.adopt('m_costhistory', `m_costdetail_id IN (${ids.join(',') || 0})`, hist); }
       KS.adopt('m_storageonhand', `m_product_id=${Number(PRODUCT)} AND m_locator_id=${Number(LOCATOR)}`, await query(cfg, 'QueryStorage', `M_Product_ID=${PRODUCT} AND M_Locator_ID=${LOCATOR}`));
       Kt.bp0 = bpK(); Kt.stock0 = stockK(); Kt.cq0 = cqK();
       const r = KS.push(DESC.so, { date: TODAY + ' 00:00:00', lines: [{ product: PRODUCT, qty: QTY }] }); if (!r.ok) return rej(r);
