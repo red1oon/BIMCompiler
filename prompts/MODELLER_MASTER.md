@@ -83,6 +83,32 @@ is ours" ⇒ aligned; move it from ⛔ to the queue after the catalog rebind.
 **Queue impact:** C1+C2 join row 14 (catalog rebind) and move up — they are live no-box violations, ahead of §SLOPE-HANDLES.
 C3 lands with the REPLACE verb.
 
+## ▶ §DONE 2026-12-11 (later the same day; two dedicated Opus agents, owner-allowed, results re-run by the coordinator on main)
+All live (modeller sw v370, viewer sw v1989). Specs + results: bim-ootb `prompts/SPEC_DAGEVU_SLIDE.md` §7 / §7b / §8, and `prompts/BCF_IMPORT.md`.
+- **(a) Slide real walls on Duplex**, #3926: 36 of 36 openings slideable on 18 hosts. W-SLIDE-REAL-WALL Duplex 9/0/1 (W8 INCONCLUSIVE: empty population), re-run on main. W-E2E-SLIDE-REAL Duplex 8/0, also on the live page.
+  - New rule **M6**: all 18 Duplex hosts are multi-layer walls, so the uncut body is sliced into the shipped layer slabs (`slide_host_layers`, 78 rows), never an envelope.
+  - Fixed: 7 of 36 windows carried a neighbour's hole (`§SLIDE-OWN-CUT`).
+  - Cost: a slide drag re-folds in about 5.5 s (a GEOM_CUT_MOVE re-keys all 36 cuts). Not changed.
+- **(a) Slide real walls on SampleCastle**, #3928: W-SLIDE-REAL-WALL 8/0/2 (2 INCONCLUSIVE: empty populations); e2e 8/0, also live.
+  - The "5 slideable" figure was 0 under the old generator. New rule **M7**: a shrunk face is allowed only where the wall's own opening reaches it. The generator also no longer crashes on void-consumed hosts.
+- **(d) Insert-with-opening**, #3929: select a door/window, click "Copy into wall" (`#b-insopen`), click a wall. That writes GEOM_INSERT copy + GEOM_CUT as ONE gesture.
+  - W-INSERT-OPENING 5/0 and W-E2E-INSERT-OPENING 7/0, re-run on main.
+  - The export gains +1 IfcOpeningElement / IfcRelVoidsElement / IfcRelFillsElement.
+  - Clicking a slab is refused (`target-not-wall`).
+- **BCF import** (TOP proposal 2), #3925: Viewer Issues panel → "Import BCF".
+  - Round trip 21/21 (Viewer) and 7/7 (Modeller) fields; buildingSMART CC BY-ND test files parse in full, with 0 of 7 foreign GUIDs resolved (correct).
+  - 3 of 3 red controls; the real-page arm restores the camera to 0.0003 mm. W-BCF-IMPORT 15/0, re-run on main.
+  - Also fixed the Viewer's BCF EXPORT, which wrote three.js coordinates under an IFC "up" (other tools would have misplaced the camera).
+- **The generator** `scripts/gen_slide_host_patch.py` gains M6/M7 and the crash fix in this same PR. The script that wrote the shipped patch is byte-identical to the committed one, and all 132 generated rows are present in bim-ootb `modeller/patches/Duplex_ARC.db.sql`.
+**Open follow-ups (from the agents, not done):**
+- A grid stretch's 18 hole riders landing on their doors: unverified.
+- Reloading or sliding an inserted copy: out of scope, written in §8.
+- Re-exporting an imported BCF issue loses its title and comments.
+- BCF clipping planes and colouring are not read.
+- The Modeller's BCF export still writes three.js coordinates; W-E2E-BCF B4 asserts that today.
+- `witness_modeller_pill_verbs.js` and `witness_arc_editable_smoke.js` need `playwright` (not installed).
+**Next from §TOP-STUDY, owner to pick:** proposal 3 (author on every op → the team-relay security lane), 4 (scale measurement), 5 (IDS in the app). Queue (b) §IFC-EXPORT-DEPTH (storeys, Psets, materials) is still open, and its witness exists.
+
 ## ▶ §NEXT 2026-12-11 — read FIRST for "resume modeller" (then the 12-02 block below)
 **Done 2026-12-11:** §EXPORT-SHAPE built and LIVE (bim-ootb #3920, modeller sw v367; source bytes fetched back and matched). §TOP-STUDY done (§TOP-STUDY RESULT below).
 **Owner's pick (2026-12-11), from the study's proposals:** insert a door/window WITH its opening in one step (§STRATEGY queue item (d)), then BCF import.
