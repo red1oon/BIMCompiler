@@ -956,6 +956,7 @@ const quirks = [
 
 (async () => {
   let fails = 0, incon = 0;
+  const forkArms = [];   // §G6-SPEC: arms whose SQLite side is still the scripts/ fork (printed in the verdict)
   const out = (tag, ok, msg) => { log(`${tag} ${ok === 'INCONCLUSIVE' ? 'INCONCLUSIVE' : ok ? 'PASS' : 'FAIL'} ${msg}`); if (ok === 'INCONCLUSIVE') incon++; else if (!ok) fails++; };
   let o2cNeg = null;   // §64 cycle negative control rows
 
@@ -1019,12 +1020,15 @@ const quirks = [
   rows.push(...pirows);
   // FULL CYCLE Order-to-Cash (spec §64): six chained steps, legacy first, compared after EVERY step (each step its own key set)
   if (!only || 'O2C'.startsWith(only.slice(0, 3)) && only.startsWith('O2C')) {
+    // §G6-SPEC slice 1: the O2C arm's SQLite side is the SHIPPED kernel (BRIDGE_OOTB), not the scripts/ fork; M3_O2C_ENGINE=fork keeps the old side for a before/after run
+    const kernel = process.env.M3_O2C_ENGINE === 'fork' ? null : await require('./kernel_side').open({ ootb: OOTB, today: TODAY, log });
+    log(`§M3_ENGINE arm=O2C side=${kernel ? 'kernel ootb=' + kernel.sha : 'FORK (scripts/doc_poster.js + erp_engine.js)'}`); if (!kernel) forkArms.push('O2C');
     const O2C = require('./cycle_o2c')({ cfg, query, call: call_, createLink, gb, E, POS, DP, SCHEMA, SCHEMA2, TODAY, cents, lc, fmtPostings, legacyFactsOf, legacyCostQty, localCostQty, locStock, applyCostQty,
-      pos, priceOfAt, taxOfFor, taxById, taxChildren, TAX_INCLUDED, dtOf, creditOf, periodCheck, acctSetupOf, PL_CURRENCY, log });
+      pos, priceOfAt, taxOfFor, taxById, taxChildren, TAX_INCLUDED, dtOf, creditOf, periodCheck, acctSetupOf, PL_CURRENCY, log, kernel });
     for (const [i, st] of O2C.STEPS.entries()) { const sc = O2C.scenario(st, i); if (O2C.meta(st)) META[sc.id] = O2C.meta(st); rows.push(...await R.run([sc], { keys: O2C.KEYS[st], notCompared: {} }, quirks, { log })); }
     // negative control for the cycle: a second chain whose SQLite invoice price is +1¢ MUST surface at the INV step (lines, total, books, open item) and not before
     const NEG = require('./cycle_o2c')({ cfg, query, call: call_, createLink, gb, E, POS, DP, SCHEMA, SCHEMA2, TODAY, cents, lc, fmtPostings, legacyFactsOf, legacyCostQty, localCostQty, locStock, applyCostQty,
-      pos, priceOfAt, taxOfFor, taxById, taxChildren, TAX_INCLUDED, dtOf, creditOf, periodCheck, acctSetupOf, PL_CURRENCY, log: () => {}, mut: 1, idBase: 98000 });
+      pos, priceOfAt, taxOfFor, taxById, taxChildren, TAX_INCLUDED, dtOf, creditOf, periodCheck, acctSetupOf, PL_CURRENCY, log: () => {}, mut: 1, idBase: 98000, kernel });
     const nr = []; for (const [i, st] of ['SO', 'SHIP', 'INV'].entries()) nr.push(...await R.run([{ ...NEG.scenario(st, i), id: 'NEG-o2c-' + st }], { keys: NEG.KEYS[st], notCompared: {} }, quirks, { log }));
     o2cNeg = nr;
   }
@@ -1203,6 +1207,6 @@ const quirks = [
   if (incKeys.length) incon++;
   log(`§M3_INCONCLUSIVE_KEYS ${incKeys.join(',') || 'none'}`);
   log(`§M3_FINDINGS sqlite_gaps=${gaps.length} (${[...new Set(rows.filter(r => r.verdict === 'SQLITE-GAP').map(r => r.id))].join(',') || 'none'}) — these are the parallel-run product, not harness failures`);
-  log(`§M3_VERDICT HARNESS-${fails ? 'FAIL' : incon ? 'PASS-with-INCONCLUSIVE' : 'PASS'} fails=${fails} inconclusive=${incon} findings=${gaps.length} inconclusive_keys=${incKeys.length}`);
+  log(`§M3_VERDICT HARNESS-${fails ? 'FAIL' : incon ? 'PASS-with-INCONCLUSIVE' : 'PASS'} fails=${fails} inconclusive=${incon} findings=${gaps.length} inconclusive_keys=${incKeys.length} kernel_arms=${['O2C'].filter(a => !forkArms.includes(a)).join(',') || 'none'} fork_arms=${forkArms.concat(['P2P', 'S-corpus', 'single-doc arms']).join(',')}`);
   process.exit(fails ? 1 : 0);
 })().catch(e => { log('§M3_VERDICT HARNESS-FAIL exception ' + e.stack); process.exit(2); });
