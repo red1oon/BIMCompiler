@@ -413,3 +413,8 @@ OFF (IFC, 4D/5D, ERP). Assemble is the strong half; the hand-off half is where t
 **NOT yet measured (measure before voicing):** what a grid SCALE does to an opened element that hosts an opening/door (does the door stretch too?).
 **Open choice for the owner before the build:** film the gap as it stands (history only), or build the exit fix first (drawn → recipe form;
 opened-unedited → original IFC shape) so the film can end on it.
+**Second thread (red1, same day, verbatim):** *"How AI also learned from others etc and how again I have to thread an alien code to me"* — the
+Modeller was built by an AI that learned from other people's work (leads to SOURCE before voicing: the solid kernel is occt-wasm = OpenCascade, not
+ours; the grid engine came from the viewer's GridKinematicEngine, §S270; the kernel design was researched against Bonsai in
+`prompts/BONSAI_KERNEL_RESEARCH.md`), and once again red1 must thread a path through code alien to him — the Part 1/2 theme (it cannot see; it
+builds faster than we can read) now at the door where the work leaves us. History only; each "learned from" claim needs its commit/doc row.
