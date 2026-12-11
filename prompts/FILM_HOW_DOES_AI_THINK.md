@@ -405,8 +405,10 @@ way? Like the film to cover Modeller part of the Trilogy"*. Trilogy = "ERP, BIM,
 - Drawn elements = recipes folded by a real solid kernel: `modeller/bonsai_kernel_worker.js` (occt-wasm) — GEOM_EXTRUDE ("IfcExtrudedAreaSolid:
   profile swept by direction"), EXTRUDE_POLY, SWEEP, LOFT, REVOLVE, OPENING, CUT, FILLET, SHELL, OFFSET, DRAFT …
 - Opened IFC elements = triangle meshes; the grid moves/stretches each as a box.
-- Export: `modeller/bonsai_ifc.js` writes EVERY element as `IfcTriangulatedFaceSet` from world-space mesh buffers — the recipe is dropped at
-  the door, even for elements we drew as an extrusion.
+- Export (CORRECTED the same day, re-read `modeller/bonsai_ifc.js`): DRAWN elements already leave as recipes — `GEOM_EXTRUDE_POLY` →
+  `IfcExtrudedAreaSolid` (L285–292), `GEOM_CUT` → `IfcOpeningElement` + `IfcRelVoidsElement`, arrays → typed members. OPENED elements
+  (`GEOM_INSERT`, i.e. almost everything under assemble-and-hand-off) leave as `IfcTriangulatedFaceSet` (L209–240): their source shape was dropped
+  at open. The fix is owned by `prompts/MODELLER_MASTER.md` §EXPORT-SHAPE (assigned 2026-12-11); the film only talks about it.
 **Strategy it sits in (owner 2026-09-27, memory `project_modeller_assemble_handoff_strategy`, `MODELLER_MASTER.md` §STRATEGY-ASSEMBLE-HANDOFF):**
 creative authoring stays in Revit/ArchiCAD; we ASSEMBLE (take any authored model and mould it further — grid stretch, copy, slide, walkers) and HAND
 OFF (IFC, 4D/5D, ERP). Assemble is the strong half; the hand-off half is where the export gap sits.
