@@ -1,0 +1,267 @@
+# ⚠ DO NOT REMOVE — BROWSER SCALE GROWTH (spec, 2026-12-11)
+
+**Scope:** SPEC ONLY. No code, no DB change, nothing built. It says how the BIM-OOTB browser viewer can hold larger
+models in one tab, which memory techniques from the Bonsai Viewer are worth borrowing as IDEAS, and which witness proves each step.
+**Read the log after every run.** Every work item below ends in a `§` log line. Exit code is not evidence, and a witness that
+judged nothing must print `INCONCLUSIVE`, never `PASS` (CLAUDE.md PRIMAL LAW 4).
+**Rules in force:** CLAUDE.md PRIME RULE (extract, never invent) · PERF BUDGET (count vertices, log heap) · no DB binaries in git
+(patch SQL + self-heal loader, or OCI) · NO-LFS hard stop · spec before code, witness before claim.
+**Measurement lives elsewhere:** `docs/BrowserScaleBenchmark.md` (§SCALE, THRESHOLD table). This file links to it and does not
+copy its tables. The civil-road memory spec `prompts/CIVIL_HIGHWAY_JELAPANG.md` §MEM_GROWTH (M1–M4) already exists; this file
+sits above it, adds the Hospital-side numbers, and does not restate its text.
+
+Owner request: red1, 2026-12-11. Sources are cited as `file:line`, commit hash, or `bim-ootb origin/main @ 5038e6d5d`.
+A number marked **[M]** is measured in a cited log. **[E]** is an estimate from our own fit. **[?]** is unknown.
+
+---
+
+## 1. The problem, measured
+
+In one browser tab the binding limit is MEMORY, not draw speed.
+
+- Draw is cheap. A render pass on the RTX 4060 laptop costs about 5.8 ms p50 **[M, per-frame split of a 16-render capture]**
+  while the same bake peaks at 3.4–3.8 GB of JS heap (`docs/BrowserScaleBenchmark.md` §SCALE, "MEASURED from the v3c bake log").
+- Heap tracks vertices, not elements: about 0.173 GB per million vertices, r = 0.997 over only three buildings, so indicative
+  (`docs/BrowserScaleBenchmark.md` THRESHOLD table). Hospital 63,415 elements / 13.5 M verts / 2.10–2.64 GB. Civil road
+  10,413 elements / 21.96 M verts / 3.43–3.81 GB.
+- Geometry is never disposed. DLOD hides, it does not free: `dlod_nav.js:510 _hideReal` only sets `visible=false`, a zero matrix, or
+  `setVisibleAt(false)`. `dlod_nav.js:471 _disposeBoxes` frees only the box materials (the shared unit-box geometry is never
+  disposed). `_occStructDispose` (`dlod_nav.js:1395`) says its geometries are shared and "never disposed here".
+  (The benchmark cites `:475` / `:1397`; on `origin/main @ 5038e6d5d` they are now `:471` and `:1395`.)
+- Same rule in the project docs: CLAUDE.md "PERF BUDGET" ("Occlusion helps draws only", "DLOD saves draws but disposes nothing")
+  and `docs/DeveloperGuide.md:931` ("Assuming 'hidden' or 'far away' frees memory").
+- Ceilings: wasm32 caps at 4 GB; mobile tab about 0.6 GB **[unverified third-party figure]** which fits roughly 4 M vertices
+  (`docs/BrowserScaleBenchmark.md` THRESHOLD). Today's road is already too big as a whole model for a phone. The 4 GB desktop figure
+  is not a hard wall here: Hospital bakes ran at 5.4–5.6 GB with clash / load-path films (same table).
+- The estimate on record for a 100 km road is about 21 GB (`docs/BrowserScaleBenchmark.md` §SCALE item 1, **[E]**).
+
+### 1.1 Where the Hospital heap actually goes (measured, headless, 2026-09-01)
+`prompts/CPE_4D_PERF_MEM_STUDY.md` §R12_HOSPITAL_MEM (bim-ootb `742ea66b`, split meta+geo DB). Heap 1,546–1,577 MB **[M]**:
+
+| owner | MB **[M]** | note |
+|---|---|---|
+| scene attributes (position / normal / index) | 338.2 / 338.2 / 103.0 = 779.5 | 29.55 M scene verts, 2,821 unique geometries |
+| `A.meshCache` batch-only duplicates | 324.8 (+50.2 BVH) | source geometry kept after it was copied into a BatchedMesh |
+| WASM SQLite images (meta 24.6 + geo 228.6) | 253.2 | resident for the life of the tab |
+| streamQueue, `_batchMeta`, guid maps, persist buffers | ≈165 | retained on purpose for x-ray / Time Machine re-stream |
+
+Two things to keep straight:
+1. These numbers are a different moment and a different feature set than the 2.10–2.64 GB bake-log range in §1. Do not subtract
+   one from the other.
+2. The vertex counts do not reconcile: THRESHOLD says Hospital 13.5 M "geometry verts", §R12 counts 29.55 M scene verts.
+   They are different count bases (stored geometry versus scene instances). Any "bytes per vertex" figure must name its basis.
+   Resolving this is the first job of work item WI-0.
+
+---
+
+## 2. What we tried, and why it did not move the ceiling
+
+Short history, from `git log` on this repo. The pattern: each step fixed SPEED (load time, draw calls, viewport hang) and
+left the MEMORY ceiling where it was.
+
+| when | commit | what | what it did and did not do |
+|---|---|---|---|
+| 2026-04-10 | `060d67e79` [S165] | Blender Geometry Nodes instancing for 1 M federation loads: 15 GN objects (one per discipline) instead of 1 M real objects; hash-only `base_geometries`, meshes in a shared library | cut object count and file size (1 M elements in 548 MB, was 996 MB per the message) |
+| 2026-04-12 | `2bb9335ed` [S175] | GN streaming, 120 K-mesh library | message: "BLOCKER: GN Collection Info >7K objects hangs viewport" |
+| 2026-04-12 | `605249803` [S177] | library sharding **spec**: split `library.blend` by first hex char of the geometry hash into 16 shards, open only the shards a building needs | spec only ("no implementation yet"). The spec file it names, `internal/LibrarySharding_SPEC.md`, is not on master and I found no implementation record. The owner remembers trying sharding; the record does not show an outcome |
+| 2026-04-12 | `5c26801b3`, `62283a324` [S179] | R-tree GPU query engine: 1 M wireframe boxes first, real meshes only on demand | "1,061,736 elements, ~13 s load, instant orbit, zero mesh in RAM" (`docs/RTree.md` at `9d1fc6d81`). It works by NOT loading meshes |
+| 2026-04-13 / 04-17 | `9d1fc6d81`, `bc1a1ef34` | GN halted; R-tree declared the viewer | `docs/StressTest_1M.md` at `bc1a1ef34`: GN evaluation reached 8 minutes at city scale, "could not be fixed from Python" |
+| 2026-04-20 | `7a19d6e25` [S200] | jump to the browser: Three.js + sql.js, geometry streamed from SQLite BLOBs, "Proven at 126K elements" | no server, no Blender |
+| S260–S262 | `prompts/done/S261_DLOD_MILLION.md`, `internal/DLOD_POSTMORTEM.md` | geometry-swap DLOD: 8-vertex boxes far, full geometry near | S261's own premise: "1M geometry blobs = ~2GB+ of vertex data — won't fit in GPU memory". The post-mortem records re-enable / disable cycles (reservation caps, 4,094 single-mesh fallbacks, 49 s of box cubes) |
+| 2026-07 | `prompts/Viewer/FLY_TOUR_DLOD_SCALE.md:168-169` | DLOD v1 non-goals | "No ... memory-residency/eviction work — this reduces DRAW cost only, not resident GPU memory" |
+| 2026-07 | `dlod_nav.js:24,:281,:286` | occlusion BVH | default off. §17.15 is recorded as a NEGATIVE RESULT in the code header. Room occlusion is interior-only (`dlod_nav.js:12` per §MEM_GROWTH) so it does nothing on an open road |
+| 2026-10 | `prompts/CIVIL_HIGHWAY_JELAPANG.md` §MESH_SLIM | drop stored normals, derive on load | DB 661 → 396 MB. Heap unchanged in kind: still about 22 M verts |
+
+Sharding that DID ship: the meta/geo database split (`§DB_SPLIT_DETECT`, `§SPLIT_GEO_LOADED size=229MB`, from §R12).
+It helps first paint. Both halves still sit whole in the WASM heap afterwards (§1.1, 253.2 MB), so it did not lower the ceiling.
+
+**Verdict, with sources.** Instancing, boxes-first, sharding the library, DLOD and occlusion all attack load time or
+draw cost. None of them frees a byte of resident geometry. That is why each looked good in a speed test and left the heap flat.
+The measured ceiling is memory (§1). The next step is therefore techniques that bound resident data, not more draw tricks.
+
+---
+
+## 3. Gap → technique map
+
+Reference: the Bonsai Viewer by Dion Moult in upstream IfcOpenShell (`src/ifcviewer` C++ engine, LGPL-3.0;
+`src/ifcviewer-web` Emscripten/WebGPU; `src/bonsaiviewer` app, GPL-3.0). Read 2026-12-11 via `gh api`. The repository's default
+branch is now `v0.9.0` (the brief said `v0.8.0`), so commits are cited by SHA, which does not move.
+
+**LICENCE — IDEAS ONLY.** Our code is MIT. His engine is LGPL-3.0 and his app is GPL-3.0. Nothing from those files is copied,
+translated line by line, or pasted into ours. We take the technique (a number, a policy, a data layout), write our own, and cite
+his commit as the source of the idea. See OQ-1 if separate-library reuse is ever proposed.
+
+**What his viewer does NOT do (checked 2026-12-11).** `src/bonsaiviewer` has no IfcTask / IfcWorkSchedule / IfcCostItem:
+GitHub code search returned 0 hits for each in that path (code search can lag, so this is supporting evidence) and its
+`modules/` folder lists connectors, models, project, properties, settings, spatial_hierarchy, todo, viewport. 4D, 5D and clash
+live in Bonsai-in-Blender: `src/bonsai/bonsai/bim/module/{sequence,cost,clash}`. Our one-file 4D / 5D / ERP-in-a-tab design is
+kept. Only the memory techniques are borrowed. Also: his viewer is a native / WebGPU read-mostly viewer over a baked sidecar;
+ours is a read-write SQLite app. Do not assume a technique transfers just because the sidecar does.
+
+| # | our gap | where it is in code (`bim-ootb origin/main @ 5038e6d5d`) | his technique (idea, with source) | what it would change for us |
+|---|---|---|---|---|
+| G1 | **Geometry is never freed** (§1) | `dlod_nav.js:510 _hideReal`, `:471 _disposeBoxes`; only `city.js:165-167` disposes owned buffers (BatchedMesh `dispose()`, InstancedMesh `dispose()`, merged geometry `dispose()`) | Chunk residency with LRU + priority eviction. `ViewportCore::driveStreamingLoads` evicts the least-recently-visible chunk, then the lowest-priority one if a candidate is ≥ 2× bigger (anti-thrash), with a 30-frame grace for newly loaded chunks. `unloadChunk` releases the chunk's slices. (`src/ifcviewer/ViewportCore.cpp` ~:2598, ~:2675-2760) | Evict unit = a whole owned mesh (tile), as §MEM_GROWTH M2 already concluded. His 2× hysteresis and grace frames are the idea to copy for our promote/demote band |
+| G2 | **CPU copy kept beside the GPU copy** | `A.meshCache` filled at `streaming.js:2591`, `:2645`; only reset at `scene.js:478` and `streaming.js:4350`; no per-entry release found on main (`git grep` for `delete A.meshCache` = 0) | `091b4d411` (23 Aug 2026): CPU triangle shadow and cull scratch "bound to residency". Per-mesh resident-chunk refcount; released at zero, refilled from chunk bytes on next residency. Their wasm heap had grown past 2 GB on a 66-model session for exactly this reason | Hospital: 324.8 MB + 50.2 MB BVH **[M]** of batch-only duplicates (§1.1). Release them, refetch from the resident blob on demand |
+| G3 | **Whole DB lives in the sql.js heap** (a) | `new SQL.Database(new Uint8Array(...))` at `scene.js:1296`, `:1419`, `:1421`; `streaming.js:3835`, `:3917`, `:4038` | Sidecar streamed by HTTP Range (`23dc5dac4`, 30 Jun 2026); `viewer.addUrl(url, {cache:true})` OPFS cache filled from the viewer's own ranged reads (`e5072460c`, 24 Aug), background completion when idle 1.5 s (`73f8e6aea`) | Geometry DB stays on disk; the heap holds pages. Hospital geo.db 228.6 MB **[M]** |
+| G4 | **Range reads exist but nothing switches them on** | `streaming.js:372`, `:2382`, `:2557` read `A._useRangeStream` / `A._rangeDb`; `clash_narrow.js:401`; `lib/httpvfs.js` is loaded at `viewer.html:1042` and listed in `modules.json:832` | same as G3 | See below: this is a bigger finding than "switched off" |
+| G5 | **No chunk-contiguous layout** (needed before range reads pay) | `component_geometries` row order is build order, not spatial order (not checked per DB; **[?]**) | `e1be2f208` (30 Jun): reorder geometry into Morton-order chunks so each chunk is ONE contiguous byte range, bake a chunk TOC. Measured by him: a 531 MB model fetched 2.25 GB (4.2× read amplification) before, 531 MB (1.0×) in 72 requests (was 2,036) after. Chunk size 4 MB (`ChunkPlanner.h`, `WGPU_CHUNK_VERTEX_BYTES_LIMIT`), concurrency cap 2 in flight (`kMaxWebInflightChunks`) so first chunks finish and paint first | For SQLite: insert geometry rows in tile / Morton order so a tile's pages are adjacent. Same effect on page-range reads. Build-pipeline change, distributed via OCI |
+| G6 | **No memory budget or pressure policy** | heap is only LOGGED (`city.js:57 §CITY_MEM`, `chainage_grid.js:359`, `civil_sections.js:150`, and others). No module read in this pass decides anything from it | `ab9902430` + `6201c4052` (23 Aug): two-tier memory. Required allocations are eager and fallible; the chunk pool is an elastic cache that grows only to a budget and yields on failure. Budget recomputed live from the device report; margin has a learned part because drivers refuse while still reporting free memory. Web build: fixed ceiling (`budget_.setHardCap(3072 MB)` under a 4 GB wasm heap, `ViewportCore.cpp:1790`) plus pressure feedback | We have no GPU memory query in a browser. Idea to take: a ceiling + "evict on refusal" instead of growing until the tab dies. Inputs we may use: `performance.memory` (Chromium only), `navigator.deviceMemory` **[availability to be checked per browser]** |
+| G7 | **Vertex bytes per vertex** (§1.1: 26 B/vert in the scene attributes alone, ~173 B/vert all-in on the fit) | `blobToGeometry` builds Float32 position + Float32 normal (+ Uint16/32 index): `scene.js:~2370-2425` | `IfcViewFormat.h` v6/v7: 12 B per vertex on the wire/GPU: position u16×3 against a per-mesh AABB, normal octahedral i8×2, colour u8×4. Zstd-compressed per chunk (v16) | `prompts/CPE_4D_PERF_MEM_STUDY.md` §R12 lever 2 (Int16 normalised normals: about 246 MB JS + 169 MB GPU on Hospital **[M arithmetic]**) is the half-step. Full position quantisation is a separate, larger change |
+| G8 | **Congruent-but-different-hash meshes** | per-hash cache at `A.meshCache`; instanced-vs-batched split by instance count | `fcab7fb8d` (8 Oct 2026): `MeshDedup` folds a rigid-motion copy (same vertex count / indices / colours, Kabsch fit within 0.1 mm) into an instance of the first. His case: 84,729 rebar sweeps, 85,749 meshes → 10,258, decompressed geometry 3.6 GB → 0.2 GB | **[?]** unknown for our fleet. Probe first. Our lamp-pole dup ratio (4.8×) is repeated corners inside a mesh (facet soup), not repeated meshes, so this is a different problem from §MEM_GROWTH M4 |
+| G9 | **Whole-DB save per op** (§SCALE item 2) | §KRN_PERSIST rewrite | none in his viewer (read-only sidecar) | Not borrowed. Keep the "save deltas" rule from PERF BUDGET |
+| G10 | **Chainage tiles** (c) | none built; spec in `prompts/CIVIL_HIGHWAY_JELAPANG.md` §MEM_GROWTH M3 | Morton chunking above, plus coarse-first: his web loader reads only the geometry metadata block before first paint (`IfcViewFormat.h` v15), element properties fetched lazily | M3 stays civil-only on the chainage axis. Morton order is the building-side counterpart |
+
+### 3.1 Finding on G4: the range-read path has no producer
+`A._useRangeStream` and `A._rangeDb` are READ in `streaming.js`, `clash_narrow.js`, but ASSIGNED NOWHERE on `origin/main @ 5038e6d5d`:
+`git grep -n "_useRangeStream"` and `"_rangeDb *="` across `viewer/` (excluding `lib/`) return only reads; `createDbWorker`
+appears only inside the minified `lib/httpvfs.js`. The pickaxe `git log -S"_useRangeStream"` finds only the initial migration
+commit `818ae9f3c` for the viewer sources. §R12 reached the same conclusion on 2026-09-01: "`lib/httpvfs.js`, `_useRangeStream` is
+DEAD CODE — never assigned anywhere" (`prompts/CPE_4D_PERF_MEM_STUDY.md` §R12 lever 4).
+So the benchmark's wording "bundled but switched off" understates it. There is a consumer and a vendored library, and no code that
+creates the worker or sets the flag. `docs/BrowserScaleBenchmark.md` §SCALE ("What exists for streaming") should be corrected when
+this spec is acted on. Unverified: whether our hosts (OCI bucket, GitHub Pages) serve `Accept-Ranges` / 206 for our DBs.
+WI-4 starts with that check.
+
+---
+
+## 4. Proposed work items
+
+Ordered by expected memory gain per effort. **[M]** measured, **[E]** estimate, **[?]** unknown. Each item states the PERF BUDGET
+cost (vertices and heap added or removed), then a witness that names the issue it proves and can say `VACUOUS` / `INCONCLUSIVE`
+/ `WRONG`. Landing: `bim-ootb` in a `/tmp/wt-*` worktree off `origin/main`; nothing here edits bim-ootb now.
+Witness rules common to all items: heap read from `performance.memory.usedJSHeapSize` (Chromium); the same scripted run is done
+before and after; the shipped `§` lines are read first (PRIMAL LAW 3); visual checks are never the evidence (FUNDAMENTAL LAW).
+
+**WI-0 — one heap ledger line (instrument, gain 0).**
+- Goal: a shipped `§MEM_LEDGER` line at the end of a load: heap, scene verts, bytes by owner (scene attributes, `meshCache`,
+  BVH, SQLite images, queues), and the count basis named (stored geometry verts vs scene verts). §R12 had to build this by hand
+  in a throwaway probe (`scripts/probe_memory.js`); every item below needs it, and §1.1's vertex-count mismatch needs it.
+- Where: `streaming.js` end-of-stream (near `A.buildingsRendered` set), reusing the probe's census.
+- Cost: reads existing arrays only, no copies, ~0 heap.
+- Witness W-LEDGER (issue: "heap numbers on this page disagree on what a vertex is"): ledger sum within 10 % of heap, else
+  `WRONG`; zero geometries counted → `INCONCLUSIVE`.
+
+**WI-1 — release `meshCache` batch-only duplicates (G2).**
+- Gain: Hospital 324.8 MB + 50.2 MB BVH ≈ 375 MB **[M]**, about a quarter of the 1,546–1,577 MB heap. General: helps buildings too.
+  Not measured on the civil road **[?]**.
+- Effort: medium. §R12 names 5–6 consumers (DLOD promote, x-ray / Time Machine re-stream, measure, find, `slotGeo`). `slotGeo`
+  keeps a reference to the same geometry, so deleting cache entries alone frees nothing: both must go. Re-read each consumer's
+  current lines first (the §R12 line numbers date from 2026-09-01; current `meshCache` reads are at `streaming.js:1521`, `:2480`,
+  `:2675`, `:2934`).
+- Idea source: Bonsai `091b4d411` (CPU copy follows residency, refetch on next need).
+- Cost: removes heap, adds one blob decode per refetch (`blobToGeometry`, ms-scale per §R12).
+- Witness W-MC-FREE (issue: "source geometry duplicated beside BatchedMesh copy"): `§MEM_LEDGER` before/after: batch-only
+  entries 0 and heap drop within 15 % of the 375 MB figure. `VACUOUS` if batch-only entries were already 0. `WRONG` if any
+  consumer logs a refetch miss, or per-element pick / hide / Time Machine restream results differ from the pre-change hashes.
+
+**WI-2 — weld duplicate corners, civil, Phase A (G7 partial; = §MEM_GROWTH M4-A).**
+- Gain: probe measured −19.7 % vertices on the civil set (22,048,006 → 17,701,565; vertex blob 264.6 → 212.4 MB;
+  `maxNormalDeltaDeg` 0.154) **[M, probe only, not wired]** (`prompts/CIVIL_HIGHWAY_JELAPANG.md` §MEM_GROWTH M4-A RESULT).
+  Applying the 0.173 GB/M-vertex fit to the 4.35 M vertices removed gives up to about 0.75 GB **[E]**; the real heap effect is
+  unmeasured until `§VERT_WELD_LOAD` is read from a browser run, and that run needs the owner's go (GPU rule).
+- Effort: small to medium; spec and probe exist; wiring is `import_db_builder.js` and the save path in `scene.js` (lines have moved
+  since the spec: `§MESH_SLIM_SAVE` is now near `scene.js:973-990`), civil-gated by `A.isCivilModel()` (`streaming.js:321`).
+- Not borrowed from Bonsai (his gain here is mesh quantisation, not welding). Listed because it is the cheapest civil item.
+- Witness: W-M4 as already specced (`§VERT_WELD ... vertsBefore= vertsAfter=` and `§VERT_WELD_LOAD heapMB= loadMs=`); 0 rows welded → `INCONCLUSIVE`.
+  Phase B (smooth poles) stays blocked on the owner's look ruling.
+
+**WI-3 — Int16 normalised normals (G7 half-step; §R12 lever 2).**
+- Gain: Hospital about 169 MB scene + 77 MB `meshCache` ≈ 246 MB JS, plus 169 MB off the GPU copy **[M arithmetic]**. If WI-1
+  lands first the `meshCache` part is already gone and the gain is the 169 MB scene part.
+- Effort: medium. Four touch-points named in §R12 (`blobToGeometry`, merged-path normals, BatchedMesh buffer type, and the
+  disabled `§NORMAL_REPAIR`). Risk is LOOK, so it is gated by a seeded luma-RMS witness, as §R12 specified.
+- Idea source: Bonsai `IfcViewFormat.h` v6/v7 (small oct-encoded normal).
+- Witness W-NORMAL16 (issue: "normals cost 4 B per component"): `§MEM_LEDGER` normal bytes halve; shading difference measured
+  as per-vertex angle delta, max asserted (not a screenshot). Zero normals converted → `INCONCLUSIVE`.
+
+**WI-4 — start the range-read path for URL-served DBs (G3, G4).**
+- Step 4a (no code): verify the real hosts answer a `Range` request with 206 for a ~250–630 MB DB, and record headers. If not,
+  the item is blocked on hosting, not on code.
+- Step 4b: build the missing producer: create the httpvfs worker, set `A._useRangeStream` and `A._rangeDb`, keep metadata
+  (`A.db`) sync as the existing branch at `streaming.js:372` expects. The geometry DB then never enters the heap.
+- Gain: the geometry DB image: Hospital geo.db 228.6 MB **[M]**. Civil: DB 396–631 MB against a 3.4–3.8 GB heap, so
+  about 11–17 % **[E, from the benchmark's DB sizes]**. Note §R12's caveat that an emscripten heap never shrinks; this item
+  avoids loading it rather than freeing it, which is why it is not the same as `db.close()`.
+- Effort: medium to high. Other readers of the geometry DB after build (section cut, save-export fold, merge, city swaps) must
+  work or be given an async path (§R12 lever 4 lists them).
+- Idea source: `23dc5dac4` (Range streaming), `e1be2f208` (concurrency cap 2, small chunks so first chunks paint first).
+- Cost: network traffic replaces heap. Log bytes fetched, request count, and read amplification.
+- Witness W-RANGE (issue: "geometry DB held whole in heap"): `§RANGE_OPEN geoBytes= heapMBAfterOpen=` with heap after open ≪ DB
+  size; full stream completes with element count equal to the whole-load run; `§RANGE_BLOB_FETCH` totals logged. Range
+  unsupported → logs `§RANGE_UNSUPPORTED fallback=whole` and the verdict is `INCONCLUSIVE`, not `PASS`.
+
+**WI-5 — OPFS-paged DB for local / imported DBs (G3 for the case WI-4 cannot reach; = §MEM_GROWTH M1).**
+- Gain: same bytes as WI-4 for imported DBs, plus it removes the URL-load cache skip above 400 MB (`scene.js:1903-1905`,
+  `§CACHE_WRITE_SKIP_TOO_LARGE`) so a reload no longer re-downloads. **[M for the skip; E for heap]**.
+- Effort: high, and it starts with a library decision (OQ-3). Repo facts to build on: OPFS is already used by the viewer for small
+  stores through the plain async API, which needs no COOP/COEP and works on GitHub Pages (`viewer/analysis_sidecar.js:13`);
+  Notion runs SQLite-WASM on OPFS SAHPool (`docs/BrowserScaleBenchmark.md` header note). Whether a paged VFS on our hosts needs
+  cross-origin isolation is **[?]**: check before choosing.
+- Idea source: `e5072460c` (OPFS cache filled from the viewer's own reads, validated by ETag, a byte-span ledger so a partial copy
+  is never taken for a whole one, exclusive handle so a second tab falls back to network) and `73f8e6aea`. Ideas only.
+- Witness W-OPFS (issue: "imported model lives whole in heap"): as §MEM_GROWTH W-M1: `§OPFS_VFS open bytes= heapMBAfterOpen=`;
+  reload logs `source=opfs downloadBytes=0`; no OPFS → `§OPFS_VFS unsupported fallback=whole` and `INCONCLUSIVE`.
+
+**WI-6 — tiles + evict-behind + a memory ceiling (G1, G5, G6, G10; = §MEM_GROWTH M2 + M3 + the budget).**
+- Gain: this is the item that changes the shape of the problem. Resident geometry follows the visible window instead of the
+  whole model, so heap ≈ 0.173 GB × vertices in resident tiles plus a fixed part **[E, from the fit]**. The size of the win on a
+  given road is **[?]** until tiles exist: it depends on tile length and how many tiles the camera needs at once.
+- Effort: highest. Depends on WI-4 or WI-5 (re-fetching a tile needs paged / ranged reads) and on G5 row ordering.
+- Pieces, each from the idea, rewritten for our code:
+  1. Tile = a whole owned mesh set; evict by disposing it the `city.js:165-167` way (§MEM_GROWTH M2).
+  2. Row order in the geometry DB follows tile order so a tile is a contiguous page range (G5, `e1be2f208`). Build-pipeline
+     change; the rebuilt DB ships via OCI, never git.
+  3. Eviction policy: LRU of non-visible tiles first; then lowest priority only if a candidate is ≥ 2× more important; grace frames
+     for a fresh tile (his constants are a starting point to MEASURE, not to adopt).
+  4. A ceiling: refuse to grow past a configured heap budget, evict on refusal. Mobile-first value, since we cannot read free
+     device memory (G6).
+  5. Prefetch the next tile along the direction of travel (§MEM_GROWTH M3).
+- Cost: log verts freed and heap at each eviction; adds a re-fetch stall (§MEM_GROWTH table: possible on a jump).
+- Witness W-TILES (issue: "memory follows road length, not the window"): scripted drive of the whole civil road. Log
+  `§TILE_STREAM drive maxStallMs= p95FrameMs= peakHeapMB= tilesLoaded= tilesEvicted=`; assert peak heap stays under a stated
+  ceiling (the number is the owner's, OQ-2) AND is below the all-resident run; a run with `tilesEvicted=0` is `VACUOUS`; a run
+  whose heap fell but whose element count shown differs from the reference is `WRONG`.
+
+**WI-7 — probe for congruent-mesh folding (G8). Probe only.**
+- Goal: count, per fleet DB, how many geometries are rigid-motion copies of an earlier one with a different hash. Read-only,
+  node + sql.js, no browser, no GPU, a copy of the DB.
+- Gain: **[?]**. Bonsai's win was on exporters that write one representation per occurrence. Ours may have none of that.
+  Act only if the probe shows a saving. 0 pairs found → `INCONCLUSIVE` as to the exporter population, `PASS` only for the DBs read.
+- Witness: `§MESH_FOLD_PROBE dbs= geoms= foldable= vertsSaved=` per DB.
+
+**Not borrowed.** GPU-driven culling, indirect draw, HiZ, parallel CPU cull (`37fa4e907`, `2f88778c9`, the d33055bb7 plan's
+phase 3, and the 1.06 M-instance 16.3 → 52 fps result of `ed6e8d831`). They cut draw time. Our draw time is not the limit (§1),
+and this is the same class of work §2 shows did not move the ceiling.
+
+**Order check.** WI-1 is first because it is measured, general and does not need new infrastructure. WI-2 is the cheapest civil
+gain but is an estimate until a browser run. WI-3 is measured arithmetic but carries look risk. WI-4/5 buy a fixed chunk (the DB
+image) and are prerequisites for WI-6. WI-6 is the only item whose gain grows with model size. Order is a judgment, not a ranking
+computed from measured effort; effort is not measured anywhere in this file.
+
+---
+
+## 5. Open questions for the owner
+
+1. **Licence.** Plan is ideas only, nothing copied. If you ever want to reuse his C++ engine as a separate library (it is
+   LGPL-3.0; the app is GPL-3.0), that changes our MIT posture and is your decision, not a coding one. Default: no reuse.
+2. **Target device and the heap ceiling for WI-6.** Which is the floor we promise: a desktop tab (several GB), or a phone tab
+   (about 0.6 GB, an unverified figure)? WI-6's witness needs one number to assert against.
+3. **Paged-DB library for WI-5.** Official SQLite-WASM OPFS VFS, a SAHPool variant, or another. The first needs a worker and may
+   need cross-origin isolation; the choice affects hosting. Do you want it decided in the spec, or after a 1-day check of what
+   our hosts allow?
+4. **Hosts.** Do the OCI bucket and GitHub Pages serve Range requests for our DBs? (WI-4a will answer it; if you already know,
+   say so and it is skipped.)
+5. **Look ruling** still pending from §MEM_GROWTH: smooth-welding the lamp poles (M4 Phase B) and Int16 normals (WI-3) both touch
+   shading; the witness measures an angle, but the accept/reject of any visible change is yours.
+
+---
+
+## 6. What I could not verify (2026-12-11)
+
+- Whether sharding was ever implemented in the Blender era: only the spec prompt is in the record.
+- Our hosts' Range support (§3.1, WI-4a).
+- Effort estimates: none measured, stated as order only.
+- Per-vertex bytes on a common basis (§1.1).
+- The mobile per-tab limit: third-party figure, flagged unverified in the benchmark.
+- Bonsai's absence of 4D / 5D features: code-search 0 hits plus a module listing; code search can be incomplete.
+- Bonsai's numbers are his own reported results (commit messages), not re-run by us.
