@@ -1,5 +1,6 @@
 # ⚠ DO NOT REMOVE — PDF2BIM_VECTOR_PROBE.md §73 (R5a slice b): one single-storey catalogue plan -> STD sheets (plan, 4 elevations, roof). Read the log after every run (§CE lines).
 # Implementing §88 — Witness: W-S88a-d (an unlabelled door: no height, no tag; the roof names building.style; work/parts_doors_default.json for the staging)
+# Implementing §89 — Witness: W-S89a-c (§CE_HEAD: a tie of printed full heights is broken by a door, then the lowest; never by read order)
 # Implementing §73 — Witness: W-S73a (openings vs the answer key), W-S73b (arc test falsifier), W-S73c (entities read back)
 # Implementing §79 (b) — Witness: the §79 bars (§CE_JAMB_TRIM). Implementing §78 — Witness: W-S78a/b/c/d (an opening takes the faces of the traced wall it sits in; §CE_BAND_HOST, §CE_FACE_STEPS)
 # Usage: python3 -P catalogue_emit.py <harvest dir> <plan file> <out dir> --style=<plan_styles entry> [--key=<answer key json>]
@@ -343,9 +344,6 @@ def main():
     for c in C: c['out'] = outdoors(c, solid, lab, inside, K)
     got, lost = label_pairs(z['openlabels'], C)
     for l in lost: log(f"§CE_LABEL_UNPAIRED {l[0]}/{l[1]} wall={l[2]} along={l[3]} perp={l[4]}")
-    full = [h for _w, h in got.values() if h >= FULL_CM]
-    head = collections.Counter(full).most_common(1)[0][0] * 10 if full else None
-    head_src = 'the most common printed full height of this plan; a LABELLED window\'s sill only (§88: an unlabelled door takes door.height from the Modeller, yellow)' if full else 'none printed'
 
     for i, c in enumerate(C):
         sc, hinge, side, leaves = swing(ink, c, K); arc = sc >= ARC_BAR; L = got.get(i); ext = bool(c['out'])
@@ -358,6 +356,20 @@ def main():
         if L:
             if abs(L[0] * 10 - meas) <= 0.05 * L[0] * 10: width = L[0] * 10; wsrc = 'READ'
             else: wsrc = f'MEASURED (printed {L[0] * 10:.0f} differs > 5 %)'
+        c.update(kind=kind, label=L, arc_score=sc, hinge=hinge, side=side, leaves=leaves, ext=ext, meas=meas, width=width, wsrc=wsrc)
+    # §89 the head line: the most common printed full height; a tie -> the tied value printed on a door, then the lowest (never the order the labels were read in)
+    full = [got[i][1] for i in sorted(got) if got[i][1] >= FULL_CM]; cnt = collections.Counter(full); head = None; head_from = 'none'; tie = []
+    if full:
+        top = max(cnt.values()); tie = sorted(v for v, n in cnt.items() if n == top)
+        if len(tie) == 1: head, head_from = tie[0], 'mode'
+        else:
+            on_door = sorted({v for v in tie for c in C if c.get('label') and c['kind'] == 'door' and c['label'][1] == v})
+            head, head_from = (on_door[0], 'door') if len(on_door) == 1 else (min(on_door or tie), 'lowest')
+        head *= 10
+    log(f"§CE_HEAD head={head if head is None else round(head)} from={head_from} tie={[round(v * 10) for v in tie] if len(tie) > 1 else []}")
+    head_src = 'the most common printed full height of this plan (§89: a tie -> the one printed on a door, then the lowest); a LABELLED window\'s sill only (§88: an unlabelled door takes door.height from the Modeller, yellow)' if full else 'none printed'
+    for i, c in enumerate(C):
+        kind, L, sc, hinge, side, leaves, ext, meas, width, wsrc = (c[k] for k in ('kind', 'label', 'arc_score', 'hinge', 'side', 'leaves', 'ext', 'meas', 'width', 'wsrc'))
         height = L[1] * 10 if L else None                                # None: not printed, the Modeller's default (yellow): window.sill / window.height (§82.1), door.height (§88)
         sill = 0 if kind == 'door' else (max(0, head - height) if L and head is not None else None)
         c.update(kind=kind, arc=round(sc, 2), hinge=hinge, side=side, leaves=leaves, exterior=ext, label=L, meas=meas, width=width, wsrc=wsrc, height=height, sill=sill)
