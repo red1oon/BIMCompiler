@@ -130,6 +130,11 @@ run('chimney', 'raster_chimney.py', up_w, low_w)
 
 # 6f. §58.3 reserved words with a slab void (LUFTRAUM): the cell on the upper plan, checked against the section's printed size (voids.json, read by the emit; nothing is drawn unless the check passes)
 run('void', 'raster_void.py', up_w, V)
+# 6g. §84 the rooms of each plan: the traced walls' flood, named by a read word, else the drawn fixtures / the stair it arrives at / the upper-storey
+#     convention (yellow); rooms.json, read by the emit. The names are the walker's own vocabulary (bim-ootb duplex_rules.db, as catalogue_emit.py reads it).
+for w_, st_ in ((up_w, 'upper'), (low_w, 'ground')):
+    run(f'rooms_{os.path.basename(w_)}', 'raster_room_rings.py', w_, os.environ.get('BIM_OOTB', '/home/red1/bim-ootb'), st_, os.path.join(low_w, 'stair.json'))
+    log(f"§SCAN_ROOMS work={os.path.basename(w_)} storey={st_} rooms.json={'yes' if os.path.exists(os.path.join(w_, 'rooms.json')) else 'no'}")
 # 7. emit: upper plan, roof, lower registered plan, main section [, annex heights]
 run('emit', 'raster_emit.py', R if ORDER[storey[ref][0]] > ORDER[storey[other][0]] else OR, os.path.join(V, 'roof.json'), os.path.join(out, 'std'),
     OR if ORDER[storey[ref][0]] > ORDER[storey[other][0]] else R, os.path.join(V, 'section_heights.json'), *([ah] if ah else []))

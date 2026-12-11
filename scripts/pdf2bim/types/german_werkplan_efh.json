@@ -140,5 +140,32 @@
  "void_guard": {
   "top_m": 3.75,
   "source": "DE-1 section A-A, the level mark beside the LUFTRAUM word: +3,75 for the top of the Bruestung over the +2,86 floor (read from the owner's screenshot 2026-11-25; the level mark's triangle breaks OCR at 200 dpi). The height 3.75 - 2.855 = 0.895 m. Editable."
+ },
+ "room_conventions": {
+  "_about": "PDF2BIM_VECTOR_PROBE.md §84: the name a traced room takes when no word is read in it. Each row is the writer's inference (A-AREA-DFLT, yellow in the Modeller: the user renames). Every name is a word of the walker's own vocabulary (rule_space_alias of duplex_rules.db), nothing is added to it.",
+  "wet_kinds": [
+   "bath",
+   "shower"
+  ],
+  "wet": {
+   "name": "BAD",
+   "basis": "a drawn bath or shower in it (the §52.5 symbols): a bathroom"
+  },
+  "dry_sanitary_kinds": [
+   "wc",
+   "basin"
+  ],
+  "dry_sanitary": {
+   "name": "WC",
+   "basis": "a drawn WC or basin in it and no bath or shower: a WC"
+  },
+  "stair": {
+   "name": "FLUR",
+   "basis": "on the upper storey the stair outline lies in it: the landing it arrives on (the storey circulation)"
+  },
+  "upper_closed": {
+   "name": "ZIMMER",
+   "basis": "convention: on a single-family house's upper storey a region closed by walls is a room (the walker reads ZIMMER as BEDROOM)"
+  }
  }
 }
