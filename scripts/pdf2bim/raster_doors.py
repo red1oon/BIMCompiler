@@ -1,5 +1,5 @@
 # Implementing PDF2BIM_VECTOR_PROBE.md §43.21 — Witness: W-S21a (doors per storey), W-S21b (arc falsifier at solid wall),
-# W-S21c (windows stay windows); run 2: radial contrast, hinge offsets across the band, threshold from the sheet's null population, W-S21d (VACUOUS)
+# W-S21c (windows stay windows); §87 rule 5 (no null probe on a joined gap); run 2: radial contrast, hinge offsets across the band, threshold from the sheet's null population, W-S21d (VACUOUS)
 # Usage: python3 -P raster_doors.py <plan workdir (chains.json, walls.json, walls_all.json, openings.json)> [<type template>]  > raster_doors.log
 #   writes <work>/doors.json. A DOOR = a wall gap with a drawn quarter-circle swing arc; width classed to the template's door_series (DIN 18101).
 import sys, os, json, math
@@ -92,6 +92,10 @@ for i, o in enumerate(OP):
                hinge_offset_mm=round(off / K * 1000), r_mm=round(r / K * 1000) if r else None))
 # (b) interior gaps: collinear READ runs thinner than the exterior wall, same band within 1 px, nearest neighbour
 INT = [w for w in WA if w.get('src', 'READ') == 'READ' and w['thk_chain_m'] < ext_t]
+def on_joined_gap(w, mid_mm, half_mm, pop):   # §87 rule 5: a null probe stands for a clean face; a joined gap is where the scan measured it was not
+    hit = any(mid_mm - half_mm <= g1 and g0 <= mid_mm + half_mm for g0, g1 in w.get('joined_gaps_mm', []))
+    if hit: log(f"§RASTER_W-S87_NULL_SKIP pop={pop} wall={w['axis']} {w['x0']:.0f},{w['y0']:.0f} probe {mid_mm - half_mm:.0f}..{mid_mm + half_mm:.0f} on joined gap {w['joined_gaps_mm']}")
+    return hit
 fals = []
 for axis in ('H', 'V'):
     ws = [w for w in INT if w['axis'] == axis]
@@ -115,6 +119,7 @@ for axis in ('H', 'V'):
     # W-S21b falsifier: a solid mid-wall point, gap set to 885 mm
     for w in ws:
         if w[e_] - w[s_] < 1000: continue
+        if on_joined_gap(w, (w[s_] + w[e_]) / 2, 885 / 2, '21b'): continue
         conv, (b0, b1), K = frame(w); m = conv((w[s_] + w[e_]) / 2); half = 0.885 / 2 * K
         fals.append(arc(axis, m - half, m + half, b0, b1)[0])
 # §43.21 run 2: the threshold is the sheet's own null population (solid-wall probes) + 0.10
@@ -135,6 +140,7 @@ for c, o, pa, pb, b0, b1, K, lo, hi in narrow:   # each candidate against ITS OW
     for w in PROBES:
         ax = w['axis']; s_, e_ = ('x0', 'x1') if ax == 'H' else ('y0', 'y1'); Kw = KH if ax == 'H' else KV
         if (w[e_] - w[s_]) / 1000 * Kw < 2 * hi + 2 * px(6): continue
+        if on_joined_gap(w, (w[s_] + w[e_]) / 2, (pb - pa) / 2 / K * 1000, '48'): continue
         conv, (q0, q1), _ = frame(w); m = conv((w[s_] + w[e_]) / 2); half = (pb - pa) / 2
         falsN.append(arc(ax, m - half, m + half, q0, q1, (lo, hi))[0])
     THRN = round(max(falsN) + MARGIN, 2) if len(falsN) >= NMIN else None; sepN = THRN is not None and THRN <= 0.60

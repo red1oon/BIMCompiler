@@ -91,6 +91,10 @@ C3 lands with the REPLACE verb.
 - (b) §IFC-EXPORT-DEPTH: openings, voids and fills reach the file since #3920. Storeys (C3 0 of N), Psets (C4 0) and materials are still GAP in W-EXPORT-ROUNDTRIP.
 - (c) IN-check: DONE 2026-11-02 (P-X).
 **Recommended order:** (a) Duplex → (a) SampleCastle → (d) insert-with-opening, which reuses the slide's cut-and-ride code → BCF import. (b) stays queued; its witness already exists.
+- (e) **§MODELLER-MEM — QUEUED FOR LATER (owner 2026-12-11: "update the prompt of Modeller for later").** The viewer's memory work
+  (heap 1,600 → 949 MB on Hospital) does NOT reach the Modeller: it has its own loader and loads neither `viewer/streaming.js` nor
+  `viewer/scene.js`. Spec, leads and order live in bim-compiler `prompts/BROWSER_SCALE_GROWTH.md` §MODELLER-MEM (that file owns all
+  browser-memory work). First step there = a Modeller `§MEM_LEDGER`, measured on a real building, before any change.
 
 ## ▶ §RESUME 2026-12-02 — START HERE for "resume modeller" (topmost; it supersedes the ORDER of the 2026-11-10 block below, whose content still stands)
 **Added 2026-12-11 (owner assigned):** §EXPORT-SHAPE (below, before §EXPORT-ROUNDTRIP) — **BUILT same day, bim-ootb #3920** (C10 0 → 196/215 Duplex, 0 → 44/58 SampleHouse; every paired element 100%). Waits on ONE owner item: re-confirm `depsReview` for the new edge `ifc_open_worker.js:8 importScripts('source_shape.js')` (B1-Q3). See §EXPORT-SHAPE RESULT. **§TOP-STUDY DONE same day** (14 HAVE / 12 PARTIAL / 1 NONE / 6 NOT-OURS of 33; five ranked proposals await the owner; see §TOP-STUDY RESULT).

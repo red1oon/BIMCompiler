@@ -413,6 +413,14 @@ before and after; the shipped `§` lines are read first (PRIMAL LAW 3); visual c
   the stale local monolith (2 May, no geometry table — loaded nothing). LTU's largest remaining item is its **615.3 MB geometry DB**:
   above the viewer's own 400 MB cache cap (`§CACHE_WRITE_SKIP_TOO_LARGE`), so never cached → every visit re-fetches it and WI-4
   correctly skips the drop.
+- **§MODELLER-MEM — queued for later (owner 2026-12-11; pointer in `MODELLER_MASTER.md` §NEXT (e)).** Nothing above reaches the
+  Modeller: its own loader, no `streaming.js` / `scene.js` (`modeller/modules.json` lists 12 viewer files, none of the memory ones;
+  the shared `clash_narrow.js` change is a no-op there — it tests for viewer-only helpers). Leads from a code read, all UNVERIFIED:
+  (1) `modeller/open_building_db.js:27` keeps `_buf = b` beside `new SQL.Database(b)`; sql.js copies the file into MEMFS, so the
+  DB may be held TWICE unless `_buf` is needed later (e.g. save) — check its readers first; (2) the Bonsai kernel worker caches
+  tessellated meshes by hash (`bonsai_kernel_worker.js:22`) — unknown whether those duplicate scene copies; (3) no heap ledger
+  exists (only a per-op heap delta in `bonsai_ifc.js:413`). Order: a Modeller `§MEM_LEDGER` on a real building → act on what it
+  shows → the same witness style as WI-1/WI-4 (same answers before/after, GC-settled heap).
 - **▶ NEXT = WI-4c (re-motivated, measured): cache DBs above the 400 MB cap** as an OPFS file (plain async API, no COOP/COEP; the viewer
   already uses OPFS in `analysis_sidecar.js`). Gains: LTU −615 MB once the drop can run (1,549 → ~934 MB), and no 615 MB re-fetch per
   visit / re-stream. First check WHY the 400 MB cap exists (its comment + git log) before going around it. Then WI-3 if the owner rules.
