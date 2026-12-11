@@ -93,6 +93,7 @@ Details: §DONE 2026-12-11 and §EXPORT-SHAPE RESULT below.
 **TOP score now:** 16 HAVE / 10 PARTIAL / 1 NONE / 6 NOT-OURS of 33 (was 14/12/1/6). A2 (door into a wall at a picked point) and C3 (BCF) moved to HAVE. Table: §TOP-STUDY RESULT.
 **Next, in this order (owner may override):**
 0. **§AUTHOR-FEASIBILITY: EXPLORATION, owner 2026-12-11** (*"We are exploring the possibility and see if our PWA can bear"*). Can our PWA carry Designer/Revit-class FROM-SCRATCH authoring: walls (line/rect/arc), floors, ceilings, roofs, types/families with "edit the type, every instance follows"?
+   - **WHY (owner, same day):** *"many quarters are making inroads though we got our strategy but that steep wall if we scaled it, we level the field"*. Several players (TOP Designer, Chili3D, others) are moving into browser authoring. From-scratch authoring is the steep wall: if our PWA can get over it, the field is level. So the study measures HOW HIGH the wall is and WHAT it takes to get over it, not only whether it exists.
    - **§STRATEGY-ASSEMBLE-HANDOFF is NOT changed by this.** The study measures and builds nothing; the owner decides after reading the result.
    - **Reference behaviour, clean room only:** TOP Designer (§TOP-STUDY RESULT rows A1–A6), Chili3D (AGPL: public docs and demos only, never its code), Revit authoring.
    - **Measure, in our own code (kernel = OCCT in WASM + planegcs, `modeller/bonsai_kernel_worker.js`):**
