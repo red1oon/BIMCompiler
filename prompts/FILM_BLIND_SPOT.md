@@ -45,3 +45,15 @@ is not a clear world — the words were obeyed, the cause was outside them. Work
 and Braille = instruments that turn the world into something it can read (W4's alpha readings, § log lines, witnesses). Arc: the clear sentence (R1)
 → the physical descriptions that changed nothing (R2) → four fixes that passed its own tests (W3) → one reading from the phone, the Braille (W4) →
 the real cause, frame order (W2) → how LLMs reach a blind spot by analogy, and where analogy fails (L1–L5, once read) → the stick and the Braille.
+
+## §BASIS — is there a basis for red1's "blind person needs a stick or Braille"? (red1, 2026-12-11: *"Wait, i want u to discuss and give if there
+is a basis for such phenomenon"*) — read 2026-12-11 via search summaries of the sources below, NOT yet the full texts; quote from the full text before voicing
+| row | what the source says (as summarised) | fit | source |
+|---|---|---|---|
+| B1 | the symbol grounding problem: learning Chinese from a Chinese–Chinese dictionary alone fails; you need a way off the "symbol/symbol merry-go-round" to what symbols pick out in the world | the AI asking for more words = more dictionary | Harnad 1990, Physica D 42:335–346 |
+| B2 | a system trained only on form cannot in principle learn meaning; the "octopus" on the cable cannot help when asked to fend off a bear with sticks (the physical world) | the physical description that changes nothing | Bender & Koller, ACL 2020 |
+| B3 | "reporting bias": text over-states the rare and under-states the obvious; what everyone knows is seldom written | why a library overwriting a phone's orientation is a blind spot | Gordon & Van Durme, AKBC 2013 |
+| B4 | congenitally blind adults learn much about appearance by INFERENCE from what they are told (shape, texture), but not facts language does not predict (a flamingo is pink) | an LLM infers a lot from text, not the arbitrary specifics of one phone + one library | Kim, Elli & Bedny, PNAS 2019 (contested: Ostarek et al.; reply by the authors) |
+| B5 | with a few examples mapping words to a grounded grid world, the largest model could ground directions (north, east…) it was not shown | Braille works: a readable encoding of the world, a few examples | Patel & Pavlick, ICLR 2022 |
+| B6 | an LLM debugger that sees the VALUES of variables at each runtime block does better than one given only test results/errors (up to +9.8%) | Braille for code = runtime values, like W4's alpha readings | Zhong et al., Findings of ACL 2024 (LDB) |
+| B7 | counter-view: the grounding debate is open (e.g. "The Vector Grounding Problem", 2023; critiques of the octopus test) | say "metaphor", not "AI is blind" as a fact | arXiv 2304.01481; EMNLP 2024 main.651 |
