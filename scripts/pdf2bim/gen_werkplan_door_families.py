@@ -2,6 +2,7 @@
 # Implements prompts/PDF2BIM_VECTOR_PROBE.md §43.21 step 2 — writes migration CL011: door families at the DIN 18101 opening sizes a German
 # Werkplan scan needs (raster_doors.py doors.json). Mesh shape as gen_door_families.py (§38). Deterministic: same inputs -> same bytes. Witness: W-S21f.
 # Usage: gen_werkplan_door_families.py <doors.json>[:<height mm>][,...] <german_werkplan_efh.json> [<earlier CLnnn.sql>,... [<label, default CL011>]] > migration/CLnnn_....sql
+#   §88: a doors.json may state height_source (the height after ':' is then the registry's, asked by registry_value.js): named in the family description
 #   §43.21 step 3: a doors.json may carry its storey's measured door height (section_heights.json doors[].model_mm); none = the DEFAULT door_height()
 import sys, json, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -30,6 +31,10 @@ if __name__ == '__main__':
     LABEL = sys.argv[4] if len(sys.argv) > 4 else 'CL011'
     PRIOR = ''.join(open(f).read() for f in sys.argv[3].split(',')) if len(sys.argv) > 3 else ''
     sizes = sorted({(d.get('leaf_mm', d['nominal_mm']), round(d['thk_m'] * 1000), h) for d, h in DOORS})   # §48 a leaf narrower than its opening: the family is the leaf
+    key = lambda d, h: (d.get('leaf_mm', d['nominal_mm']), round(d['thk_m'] * 1000), h)
+    printed = {key(d, int(p.split(':')[1]) if ':' in p else H0) for p, J in FILES if not J.get('height_source') for d in J['doors']}
+    HS = {key(d, int(p.split(':')[1]) if ':' in p else H0): J['height_source'] for p, J in FILES if J.get('height_source') for d in J['doors']}
+    HS = {k: v for k, v in HS.items() if k not in printed}   # §88 a size a printed label also gives keeps the printed source
     skipped = [fid_of(w, d, H) for w, d, H in sizes if "'%s'" % fid_of(w, d, H) in PRIOR]; sizes = [(w, d, H) for w, d, H in sizes if "'%s'" % fid_of(w, d, H) not in PRIOR]
     measured = any(H != H0 for w, d, H in sizes)
     hl = ("Height: per storey, the section's measured floor build-up + the DIN 18101 class (§43.21 step 3)." if measured else
@@ -42,7 +47,7 @@ if __name__ == '__main__':
     for w, d, H in sizes:
         fid = fid_of(w, d, H); lab = fid.split('_')[1]; nl = 2 if w in DBL else 1; leaf = 'double leaf' if nl == 2 else 'single leaf'
         desc = '%s %d×%dmm DIN 18101 opening%s, %s, depth %d mm. Generated (German Werkplan type); frame and leaf are defaults.' % (lab, w, H, '' if H == H0 else ' (height over the raw slab: measured floor build-up + DIN class)', leaf, d)
-        if WS: desc = '%s %d×%dmm opening, %s, depth %d mm. Generated; size: %s; frame and leaf are defaults.' % (lab, w, H, leaf, d, WS)
+        if WS: desc = '%s %d×%dmm opening, %s, depth %d mm. Generated; size: %s%s; frame and leaf are defaults.' % (lab, w, H, leaf, d, WS, ('; height: ' + HS[(w, d, H)]) if (w, d, H) in HS else '')
         print("INSERT OR IGNORE INTO ad_opening_family (family_id,family_name,opening_type,ifc_class,default_width_mm,default_height_mm,is_fire_rated,description,is_active,depth_mm) VALUES ('%s','DE Werkplan door %dx%dmm','DOOR','IfcDoor',%d,%d,0,'%s',1,%d);" % (fid, w, H, w, H, desc.replace("'", "''"), d))
         V, I = mesh(w / 1000, H / 1000, d / 1000, F, L, nl); ref = '%s: %d x %d generated' % (lab, w, H); o = w * 100000 + H * 10 + d   # an ordinal no committed row uses (§39)
         for VV in (V, along_y(V)):
