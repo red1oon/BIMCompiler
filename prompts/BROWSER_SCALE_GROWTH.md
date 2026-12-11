@@ -434,6 +434,13 @@ before and after; the shipped `§` lines are read first (PRIMAL LAW 3); visual c
   pass arrived) is in the session record: 05-23 core → 08-30 … 11-07 dup-shell; the "near-instant LTU" claim is 2026-07-07.
   Probably an artifact, NOT a finding: a 40–67 s single long task right after stream end in BOTH versions — the probe skips render
   while streaming on swiftshader, so the first frame pays every shader/upload; needs a GPU run to judge.
+- **§FED-BENCH — queued (hand-off from the Modeller session 2026-12-11, `MODELLER_MASTER.md` §TOP-STUDY RESULT row F2).** That Open
+  Platform states (aecmag.com, company benchmark) "37 IFC models, 12.4 GB, 572,000 elements opened in about 78 s on a laptop", frame
+  median 14 ms (WebGPU), Fragments = FlatBuffers. Ours, measured 2026-12-11: LTU_AHouse 122,210 elements (largest so far; the peer's note
+  said Hospital 63K). Item: ONE federation load at 250K–500K elements (Open → Merge of real fleet DBs, or city mode) logging
+  `§LOAD_TO_INTERACTIVE`-style phase times AND a GC-settled `§MEM_LEDGER`, same probe as `ab_load.js` (fresh profile, cold) — so we
+  state OUR number beside theirs. Expectation from the fit (0.173 GB / M stored verts): it is a memory test first; the lever is
+  WI-4c / WI-6 (eviction, streaming), not a new file format. Order: after WI-4c.
 - **▶ NEXT = WI-4c (re-motivated, measured): cache DBs above the 400 MB cap** as an OPFS file (plain async API, no COOP/COEP; the viewer
   already uses OPFS in `analysis_sidecar.js`). Gains: LTU −615 MB once the drop can run (1,549 → ~934 MB), and no 615 MB re-fetch per
   visit / re-stream. First check WHY the 400 MB cap exists (its comment + git log) before going around it. Then WI-3 if the owner rules.
