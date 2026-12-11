@@ -393,6 +393,11 @@ once, folklore over pitch, contrarian opener, red1's archive, guest clips by cap
    (film 5: "on one machine, PostgreSQL writes faster than we do"). A modelled figure never becomes an on-screen ratio.
 6. **Voice.** Kokoro dialogue, F asks, M = red1 in the first person, synthetic voices said in the credits. Respellings go in `pron` only; a line
    the per-turn ASR mishears gets REWORDED (film 5: "plant" → "hide", "kanban" → "task boards", "tenancy" → "leases", "we win" → "our gain is").
+   **House respellings (red1, 2026-12-11, on film 8.2: *"S-Q-Lite is still pronounced with S and Q far apart unlike what we said solved for AI and
+   ERP. Take note for future films"*):** `'SQLite': 'S Q Lite'` — NO full stops. Measured (Kokoro am_michael 1.02, the 8.2 line "Keeping the model
+   in … changed where it was stored", whisper word times): `"S. Q. Lite"` spans 1.42 s ("SQ" 0.96 s → "Lite" 2.04 s: each full stop acts as a
+   sentence break mid-line) vs `"S Q Lite"` 0.70 s, `"SQ Lite"` 0.74 s, `"Ess-Q-Lite"` 0.68 s. `'ERP': 'E. R. P.'` stays (owner: solved). AI stays plain
+   (FILM_VIBE_DRIFT §AI_TRY). Films 4, 5, 8.1, 8.2 shipped with "S. Q. Lite" — not re-voiced (owner: "need not fix the present one").
 7. **Witnesses before red1 sees it:** `§PANEL_OVERFLOW` none · `§DIAG_TEXT_OVERLAP` none · decode errors 0 · no black · silence > 2 s only on the
    credits (a reading pause gets a short line, e.g. "The link is on the screen") · whole-film ASR: every key phrase inside its card's slot (cards
    found by kicker, digit|word alternatives) · a one-frame-per-card contact sheet that I check — red1's eyes are never the test.
