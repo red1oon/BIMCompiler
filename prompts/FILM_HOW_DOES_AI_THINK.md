@@ -413,8 +413,7 @@ way? Like the film to cover Modeller part of the Trilogy"*. Trilogy = "ERP, BIM,
 creative authoring stays in Revit/ArchiCAD; we ASSEMBLE (take any authored model and mould it further — grid stretch, copy, slide, walkers) and HAND
 OFF (IFC, 4D/5D, ERP). Assemble is the strong half; the hand-off half is where the export gap sits.
 **NOT yet measured (measure before voicing):** what a grid SCALE does to an opened element that hosts an opening/door (does the door stretch too?).
-**Open choice for the owner before the build:** film the gap as it stands (history only), or build the exit fix first (drawn → recipe form;
-opened-unedited → original IFC shape) so the film can end on it.
+**Open choice for the owner before the build:** film the gap as it stands (history only), or build the exit fix first (opened-unedited → original IFC shape, §EXPORT-SHAPE) so the film can end on it.
 **Second thread (red1, same day, verbatim):** *"How AI also learned from others etc and how again I have to thread an alien code to me"* — the
 Modeller was built by an AI that learned from other people's work (leads to SOURCE before voicing: the solid kernel is occt-wasm = OpenCascade, not
 ours; the grid engine came from the viewer's GridKinematicEngine, §S270; the kernel design was researched against Bonsai in
