@@ -92,7 +92,7 @@ C3 lands with the REPLACE verb.
 Details: §DONE 2026-12-11 and §EXPORT-SHAPE RESULT below.
 **TOP score now:** 16 HAVE / 10 PARTIAL / 1 NONE / 6 NOT-OURS of 33 (was 14/12/1/6). A2 (door into a wall at a picked point) and C3 (BCF) moved to HAVE. Table: §TOP-STUDY RESULT.
 **Next, in this order (owner may override):**
-0. **§AUTHOR-FEASIBILITY: EXPLORATION, owner 2026-12-11** (*"We are exploring the possibility and see if our PWA can bear"*). Can our PWA carry Designer/Revit-class FROM-SCRATCH authoring: walls (line/rect/arc), floors, ceilings, roofs, types/families with "edit the type, every instance follows"?
+0. ✅ **DONE 2026-12-11, read §AUTHOR-FEASIBILITY RESULT below (awaits the owner's ruling).** **§AUTHOR-FEASIBILITY: EXPLORATION, owner 2026-12-11** (*"We are exploring the possibility and see if our PWA can bear"*). Can our PWA carry Designer/Revit-class FROM-SCRATCH authoring: walls (line/rect/arc), floors, ceilings, roofs, types/families with "edit the type, every instance follows"?
    - **WHY (owner, same day):** *"many quarters are making inroads though we got our strategy but that steep wall if we scaled it, we level the field"*. Several players (TOP Designer, Chili3D, others) are moving into browser authoring. From-scratch authoring is the steep wall: if our PWA can get over it, the field is level. So the study measures HOW HIGH the wall is and WHAT it takes to get over it, not only whether it exists.
    - **§STRATEGY-ASSEMBLE-HANDOFF is NOT changed by this.** The study measures and builds nothing; the owner decides after reading the result.
    - **Reference behaviour, clean room only:** TOP Designer (§TOP-STUDY RESULT rows A1–A6), Chili3D (AGPL: public docs and demos only, never its code), Revit authoring.
@@ -123,6 +123,58 @@ Details: §DONE 2026-12-11 and §EXPORT-SHAPE RESULT below.
 - **The CI lint gate is `npx eslint viewer modeller`:** `common/` already holds about 279 errors on main.
 - **The Pages deploy can time out in `syncing_files`:** `gh run rerun <id> --failed` once. Pages serves MINIFIED JS: compare live bytes against `scripts/minify_pages.js` output, or grep for a marker.
 - **Parallel builders share one browser lock:** `flock /tmp/claude-1000/s/<session>/scratchpad/browser.lock node <witness>`. Browser witnesses must run alone.
+
+## ▶ §AUTHOR-FEASIBILITY RESULT 2026-12-11 — measured; nothing in the app was changed
+**Short answer: drawing BEARS on a small model; editing a 3k+ op model DOES NOT BEAR today. The ceiling is not OCCT: it is three whole-log passes on every edit, each fixable.**
+**Method.** Real Open path (bim-ootb `modeller/tests/e2e_harness.js`, headless, swiftshader = CPU), bim-ootb main `8ba2d4ca`. Timers are wrappers around the page's own functions (`KernelOps.commitGroup` = sign, `KernelOps.verifyChain` = verify, `Bonsai.foldChainToScene` = re-fold, `Bonsai._foldChain` = worker round trip, `library.foldInsert`, `oplog._save`); worker internals are not timed. Ranges = 2–3 runs. Probe: `scripts/modeller_probe/author_feasibility_probe.js`; logs: `~/.cache/author_feas/*.log` (`§AF-*` lines). Interactive target: an edit lands in about 0.1 s.
+
+**(b) One edit (GEOM_MOVE on one element), warm:**
+| building | ops | edit wall | verify | re-fold | worker part | insert fold | save |
+|---|---|---|---|---|---|---|---|
+| Duplex | 233 | 1.46–1.63 s | 12–16 ms | 1.37–1.53 s | 1.36–1.51 s | 2–4 ms | 3–5 ms |
+| SampleCastle | 3,296 | 1.9–2.0 s | 1.18–1.20 s | 142–188 ms | 1 ms | 25–29 ms | 43–46 ms |
+| Terminal | 35,553 | 4.7–7.1 s | 1.75–2.09 s | 2.4–4.1 s | 0 ms (1.8 s once: cold OCCT start) | 100–163 ms | 10–14 ms |
+- **The worker cache works:** every warm fold logged `rebuilt=0 tess=0` (all hits). OCCT is not the cost.
+- **Re-fold is linear in log length:** warm prefix folds, Terminal 8,888 / 17,776 / 35,552 ops → 723 / 1,171 / 2,402 ms (~65 µs per op); SampleCastle 824 / 1,648 / 3,295 → 46 / 66 / 129 ms. Insert folding is only 100–250 ms of Terminal's 2.4–4.1 s; the rest is clearing and rebuilding every scene mesh (`bonsai_kernel.js:355` "replay = clear then re-fold").
+- **Verify is whole-chain on every commit** (`bonsai_oplog.js` `commit` / `commitGesture` call `verifyChain(db)`, which re-hashes every row): 1.2 s of SampleCastle's 2.0 s, 1.75–4.8 s on Terminal.
+- **Duplex's 1.4 s is the layered-wall seeds,** by elimination: 18 multi-layer hosts, 2,248 triangles, re-sewn into solids on every fold (`bonsai_kernel_worker.js` seedLayers loop, before the cache lookup at the op loop). A worker call with the seeds and no ops took 5.7 s; a full fold with 0 rebuilt / 0 tessellated still takes 1.4 s; SampleCastle (box seed only) takes 1 ms in the worker.
+
+**Draw a NEW wall** (sketch → `GEOM_EXTRUDE_POLY`, optimistic append, no re-fold): Duplex **39–59 ms (BEARS)**; SampleCastle 3.3–3.7 s (verify 1.5–2.8 s); Terminal 1.8–4.3 s (verify 1.3–3.9 s). Cutting that wall (non-leaf, full re-fold): Duplex 1.6 s, SampleCastle 6.5 s, Terminal 6.6 s.
+
+**(c) "Edit the type" = K instances of one real element (K `GEOM_INSERT` copies, then one gesture of K `GEOM_MOVE`):**
+| building | K=10 insert / edit-all | K=100 | K=1000 |
+|---|---|---|---|
+| Duplex | 1.48 / 1.46 s | 1.65 / 1.67 s | 2.01 / 2.31 s |
+| SampleCastle | 1.20 / 1.15 s | 1.26 / 1.13 s | 1.97 / 1.85 s |
+| Terminal | 6.4 / 6.7 s | 6.3 / 8.1 s | 7.2 / 9.0 s |
+- K itself is cheap (sign ~0.15–0.2 ms per row; verify grows). The per-edit base cost above dominates.
+- There is **no type entity**: a type edit writes K rows (1,000 rows per edit at K=1000), and **no instancing**: each copy gets its own vertex buffer (Terminal K=1000: scene vertices 9,653,384 → 10,497,584).
+
+**(d) Memory: BLOCKED on its owner.** The Modeller has no `§MEM_LEDGER` (queued as `BROWSER_SCALE_GROWTH.md` §MODELLER-MEM). The probe's GC'd JS heap (`Runtime.getHeapUsage`) leaves out ArrayBuffer storage, so it does not count geometry: not quoted as memory.
+
+**(e) Save:** a whole-DB export on every commit (`bonsai_oplog.js` `_save` → `db.export()`). Duplex 180 KB, export 1 ms, save 2–5 ms (localStorage); SampleCastle 2.4 MB, 2 ms / 37–46 ms (one 1.49 s outlier); Terminal 25.6 MB, export 25 ms, sync part 10–19 ms, then **IndexedDB** (localStorage quota exceeded, logged). The async IndexedDB write was not timed. Not the ceiling today.
+
+**(a) Gesture → op inventory** (bim-ootb main `8ba2d4ca`):
+| Designer gesture | ours today | verdict |
+|---|---|---|
+| Wall by line (centre line, thickness, height) | none; the sketch draws a closed footprint → `GEOM_EXTRUDE_POLY` (`bonsai_sketch.js:306`) | BEARS-WITH-WORK: line+thickness → footprint, a small op |
+| Wall by rectangle | 4-point footprint → `GEOM_EXTRUDE_POLY` (`bonsai_sketch.js:354`); exports as IfcWall (`bonsai_ifc.js:319-328`) | BEARS |
+| Wall by arc | `profile.arc` is a closed pie SECTOR, not a curved wall band (`bonsai_kernel_worker.js:54-60`); arc export skipped (`bonsai_ifc.js:321`) | BEARS-WITH-WORK: an annular arc profile + its export |
+| Floor / ceiling | same `GEOM_EXTRUDE_POLY`, but EVERY one exports as IfcWall (`bonsai_ifc.js:3`, `:319-328`) | BEARS-WITH-WORK: a class on the op |
+| Roof | `GEOM_LOFT` / `GEOM_DRAFT` exist; no roof tool | BEARS-WITH-WORK |
+| Door into a wall at a picked point | "Copy into wall", #3929 (`bonsai_itemdrag.js:504`) | BEARS |
+| Change a dimension after placing (wall height 3 → 3.2) | none: op rows are immutable and only MOVE/ROTATE/CUT_MOVE/CUT_RESIZE override them; `GEOM_SCALE` on a solid is a no-op (`bonsai_kernel_worker.js:689-697`) | DOES-NOT-BEAR today: needs a "parameter override" op class |
+| Edit the type, every instance follows | no type entity; nearest is `GEOM_ARRAY` with formula, B-rep parents only (`bonsai_kernel_worker.js:636-668`) | BEARS-WITH-WORK: one type-override row, not K rows |
+| Wall joins / corner clean-up | no op among the 26 GEOM_* names | DOES-NOT-BEAR today |
+
+**Levers, ranked (each names the measured share it removes):**
+1. **Verify only the rows added since the last verified tip** (commit / commitGesture); keep the full chain check on open and import. Removes 1.2 of 2.0 s on SampleCastle and 1.3–4.8 s on Terminal; also fixes the slow wall draw.
+2. **Scene diff instead of clear-and-rebuild:** keep the mesh of every feature whose op hash and net move did not change (`bonsai_kernel.js:355`). Removes most of Terminal's 2.4–4.1 s (insert folding itself is 0.1–0.25 s).
+3. **Cache the layered-wall seeds by content** in the worker, as the ops already are. Removes Duplex's ~1.4 s per fold.
+After all three, what is left per edit is O(N) insert folding (≤0.25 s at 35k ops) plus save. A projection, not measured: likely 0.1–0.3 s on Terminal. Then the missing ops in (a), parameter override and type, are modelling work, not a performance wall.
+**Owner rules on the strategy (§STRATEGY-ASSEMBLE-HANDOFF unchanged until then).**
+
+**Prior art (owner asked, 2026-12-11: "is there prior art of an authoring modeller done as PWA?"), web search, not exhaustive:** no shipped BIM *authoring* tool was found that is an installable, offline PWA. Browser authoring exists but is cloud-first: Snaptrude, Arcol, Qonic (Qonic also ships a native app); none documents offline editing. Chili3D (AGPL, OCCT in WASM + three.js, alpha) saves to browser storage; no service worker or manifest found. Offline PWAs found are viewers (Bimlyte; Autodesk APS viewer PWA blog, 2019). ModelMaker's web viewer runs offline, but its authoring is server-side IfcOpenShell. Our own `BIM_Modeller_OOTB` page appears in the results.
 
 ## ▶ §DONE 2026-12-11 (later the same day; two dedicated Opus agents, owner-allowed, results re-run by the coordinator on main)
 All live (modeller sw v370, viewer sw v1989). Specs + results: bim-ootb `prompts/SPEC_DAGEVU_SLIDE.md` §7 / §7b / §8, and `prompts/BCF_IMPORT.md`.
