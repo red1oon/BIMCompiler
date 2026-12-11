@@ -83,6 +83,15 @@ is ours" ⇒ aligned; move it from ⛔ to the queue after the catalog rebind.
 **Queue impact:** C1+C2 join row 14 (catalog rebind) and move up — they are live no-box violations, ahead of §SLOPE-HANDLES.
 C3 lands with the REPLACE verb.
 
+## ▶ §NEXT 2026-12-11 — read FIRST for "resume modeller" (then the 12-02 block below)
+**Done 2026-12-11:** §EXPORT-SHAPE built and LIVE (bim-ootb #3920, modeller sw v367; source bytes fetched back and matched). §TOP-STUDY done (§TOP-STUDY RESULT below).
+**Owner's pick (2026-12-11), from the study's proposals:** insert a door/window WITH its opening in one step (§STRATEGY queue item (d)), then BCF import.
+**But the queue puts (a) first, checked on bim-ootb main the same day:**
+- (a) §SLIDE-REAL-WALLS Phase B is DONE for SampleHouse only (#1793, 2 of 7 slideable after the M5 check). **Duplex (36 slideable, M5-clean) and SampleCastle (5) were never built**: `modeller/patches/Duplex_ARC.db.sql` holds 0 slide rows. Method: `archive/MODELLER_MASTER_resume_history_2026-09_to_11.md` §SESSION 2026-09-30b (regenerate with `gen_slide_host_patch.py`, M5 included, append to `Duplex_ARC.db.sql`, extend W-SLIDE-REAL-WALL / W-E2E-SLIDE-REAL per building).
+- (b) §IFC-EXPORT-DEPTH: openings, voids and fills reach the file since #3920. Storeys (C3 0 of N), Psets (C4 0) and materials are still GAP in W-EXPORT-ROUNDTRIP.
+- (c) IN-check: DONE 2026-11-02 (P-X).
+**Recommended order:** (a) Duplex → (a) SampleCastle → (d) insert-with-opening, which reuses the slide's cut-and-ride code → BCF import. (b) stays queued; its witness already exists.
+
 ## ▶ §RESUME 2026-12-02 — START HERE for "resume modeller" (topmost; it supersedes the ORDER of the 2026-11-10 block below, whose content still stands)
 **Added 2026-12-11 (owner assigned):** §EXPORT-SHAPE (below, before §EXPORT-ROUNDTRIP) — **BUILT same day, bim-ootb #3920** (C10 0 → 196/215 Duplex, 0 → 44/58 SampleHouse; every paired element 100%). Waits on ONE owner item: re-confirm `depsReview` for the new edge `ifc_open_worker.js:8 importScripts('source_shape.js')` (B1-Q3). See §EXPORT-SHAPE RESULT. **§TOP-STUDY DONE same day** (14 HAVE / 12 PARTIAL / 1 NONE / 6 NOT-OURS of 33; five ranked proposals await the owner; see §TOP-STUDY RESULT).
 > Written at the close of a long session that shipped the §S10-§S12 lane (below). red1 asked that a fresh session pick up the advice given there. **Read "VERIFIED" and "NOT RE-VERIFIED" separately: only the first was checked on 2026-12-02.**
