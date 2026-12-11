@@ -1,0 +1,92 @@
+§DIAG_SYNC card=6 turn=0 "Chinese" heard t=5.19s
+§DIAG_SYNC card=6 turn=1 "more" heard t=10.03s
+§DIAG_TEXT_OVERLAP dict t=5.86s texts=12 none
+§DIAG_TEXT_OVERLAP dict t=9.96s texts=12 none
+§DIAG_TEXT_OVERLAP dict t=11.67s texts=12 none
+§DIAG_FRAMES dict n=281 ffmpeg_rc=0 
+§DIAG_DURATION dict 11.708333s card=6 voice_span=11.713s
+§PANEL_OVERFLOW dict none
+§DIAG_SYNC card=7 turn=0 "next" heard t=5.25s
+§DIAG_SYNC card=7 turn=0 "shelf" heard t=10.93s
+§DIAG_SYNC card=7 turn=1 "feedback" heard t=15.52s
+§DIAG_SYNC card=7 turn=3 "reversed" heard t=25.86s
+§DIAG_TEXT_OVERLAP layers12 t=13.65s texts=7 none
+§DIAG_TEXT_OVERLAP layers12 t=23.20s texts=7 none
+§DIAG_TEXT_OVERLAP layers12 t=27.25s texts=7 none
+§DIAG_FRAMES layers12 n=655 ffmpeg_rc=0 
+§DIAG_DURATION layers12 27.291667s card=7 voice_span=27.298s
+§PANEL_OVERFLOW layers12 none
+§DIAG_SYNC card=8 turn=0 "first" heard t=1.43s
+§DIAG_SYNC card=8 turn=1 "fourth" heard t=14.07s
+§DIAG_SYNC card=8 turn=2 "fifth" heard t=21.25s
+§DIAG_TEXT_OVERLAP layers35 t=15.20s texts=7 none
+§DIAG_TEXT_OVERLAP layers35 t=25.85s texts=7 none
+§DIAG_TEXT_OVERLAP layers35 t=30.38s texts=7 none
+§DIAG_FRAMES layers35 n=730 ffmpeg_rc=0 
+§DIAG_DURATION layers35 30.416667s card=8 voice_span=30.406s
+§PANEL_OVERFLOW layers35 none
+§DIAG_SYNC card=9 turn=0 "sensor" heard t=2.97s
+§DIAG_SYNC card=9 turn=0 "bearing" heard t=7.19s
+§DIAG_SYNC card=9 turn=0 "map" heard t=8.17s
+§DIAG_SYNC card=9 turn=0 "orbit" heard t=9.35s
+§DIAG_SYNC card=9 turn=1 "minus" heard t=11.79s
+§DIAG_SYNC card=9 turn=1 "frame" heard t=13.63s
+§DIAG_SYNC card=9 turn=2 "which" heard t=17.07s
+§DIAG_TEXT_OVERLAP phone t=11.00s texts=13 none
+§DIAG_TEXT_OVERLAP phone t=18.69s texts=13 none
+§DIAG_TEXT_OVERLAP phone t=21.96s texts=13 none
+§DIAG_FRAMES phone n=528 ffmpeg_rc=0 
+§DIAG_DURATION phone 22.000000s card=9 voice_span=21.992s
+§PANEL_OVERFLOW phone none
+§DIAG_SYNC card=10 turn=0 "reading" heard t=3.19s
+§DIAG_SYNC card=10 turn=0 "Still" heard t=5.83s
+§DIAG_SYNC card=10 turn=0 "right" heard t=9.69s
+§DIAG_SYNC card=10 turn=0 "left" heard t=13.31s
+§DIAG_SYNC card=10 turn=1 "stick" heard t=20.46s
+§DIAG_SYNC card=10 turn=1 "Braille" heard t=21.16s
+§DIAG_TEXT_OVERLAP braille t=11.22s texts=11 none
+§DIAG_TEXT_OVERLAP braille t=19.07s texts=11 none
+§DIAG_TEXT_OVERLAP braille t=22.38s texts=11 none
+§DIAG_FRAMES braille n=538 ffmpeg_rc=0 
+§DIAG_DURATION braille 22.416667s card=10 voice_span=22.434s
+§PANEL_OVERFLOW braille none
+§DIAG_SYNC card=11 turn=0 "wrote" heard t=7.23s
+§DIAG_SYNC card=11 turn=0 "won" heard t=10.23s
+§DIAG_SYNC card=11 turn=1 "fix" heard t=10.90s
+§DIAG_SYNC card=11 turn=1 "over" heard t=14.14s
+§DIAG_TEXT_OVERLAP writers t=7.95s texts=14 none
+§DIAG_TEXT_OVERLAP writers t=13.52s texts=14 none
+§DIAG_TEXT_OVERLAP writers t=15.88s texts=14 none
+§DIAG_FRAMES writers n=382 ffmpeg_rc=0 
+§DIAG_DURATION writers 15.916667s card=11 voice_span=15.906s
+§PANEL_OVERFLOW writers none
+§DIAG_SYNC card=12 turn=0 "library" heard t=4.23s
+§DIAG_SYNC card=12 turn=0 "question" heard t=9.07s
+§DIAG_SYNC card=12 turn=0 "removed" heard t=16.73s
+§DIAG_SYNC card=12 turn=1 "shelf" heard t=22.49s
+§DIAG_TEXT_OVERLAP prior t=11.93s texts=10 none
+§DIAG_TEXT_OVERLAP prior t=20.28s texts=10 none
+§DIAG_TEXT_OVERLAP prior t=23.83s texts=10 none
+§DIAG_FRAMES prior n=573 ffmpeg_rc=0 
+§DIAG_DURATION prior 23.875000s card=12 voice_span=23.855s
+§PANEL_OVERFLOW prior none
+§DIAG_SYNC card=13 turn=0 "values" heard t=5.15s
+§DIAG_SYNC card=13 turn=0 "debugger" heard t=11.69s
+§DIAG_SYNC card=13 turn=1 "released" heard t=16.04s
+§DIAG_SYNC card=13 turn=1 "hand" heard t=23.72s
+§DIAG_TEXT_OVERLAP since t=13.04s texts=9 none
+§DIAG_TEXT_OVERLAP since t=22.16s texts=9 none
+§DIAG_TEXT_OVERLAP since t=26.04s texts=9 none
+§DIAG_FRAMES since n=626 ffmpeg_rc=0 
+§DIAG_DURATION since 26.083333s card=13 voice_span=26.071s
+§PANEL_OVERFLOW since 1: "runtime values: up to 9.8% better" 383px > 380px
+§DIAG_SYNC card=14 turn=0 "words" heard t=4.33s
+§DIAG_SYNC card=14 turn=0 "about" heard t=6.85s
+§DIAG_SYNC card=14 turn=2 "stick" heard t=9.70s
+§DIAG_SYNC card=14 turn=2 "real" heard t=11.42s
+§DIAG_TEXT_OVERLAP close t=6.90s texts=3 none
+§DIAG_TEXT_OVERLAP close t=11.73s texts=3 none
+§DIAG_TEXT_OVERLAP close t=13.75s texts=3 none
+§DIAG_FRAMES close n=331 ffmpeg_rc=0 
+§DIAG_DURATION close 13.791667s card=14 voice_span=13.799s
+§PANEL_OVERFLOW close none

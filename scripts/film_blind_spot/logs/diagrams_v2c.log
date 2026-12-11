@@ -1,0 +1,10 @@
+§DIAG_SYNC card=13 turn=0 "values" heard t=5.15s
+§DIAG_SYNC card=13 turn=0 "debugger" heard t=11.69s
+§DIAG_SYNC card=13 turn=1 "released" heard t=16.04s
+§DIAG_SYNC card=13 turn=1 "hand" heard t=23.72s
+§DIAG_TEXT_OVERLAP since t=13.04s texts=9 none
+§DIAG_TEXT_OVERLAP since t=22.16s texts=9 none
+§DIAG_TEXT_OVERLAP since t=26.04s texts=9 none
+§DIAG_FRAMES since n=626 ffmpeg_rc=0 
+§DIAG_DURATION since 26.083333s card=13 voice_span=26.071s
+§PANEL_OVERFLOW since none

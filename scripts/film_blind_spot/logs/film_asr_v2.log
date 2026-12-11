@@ -1,0 +1,32 @@
+§FILM_ASR_SLOT 0 excuse me. excuse me. sorry. do you speak english? no, i don't. sorry.
+§FILM_ASR_SLOT 1 he speaks perfect english and says he doesn't. our ai is the opposite. it speaks perfect english and still could not do what i asked in it.
+§FILM_ASR_SLOT 2 april i asked for a walk mode hold up your phone turn and the building turns with you by for the next morning it had built one
+§FILM_ASR_SLOT 3 it turned the wrong way, so i said reverse left and right, a clear sentence. it changed one line and put a minus sign in front.
+§FILM_ASR_SLOT 4 seven minutes later, it closed the session as done and wrote a lesson as a fact. the compass is inverted. it needs a minus.
+§FILM_ASR_SLOT 5 the phone still turned the wrong way. then nine hours without a single commit. four formulas and each one passed its own tests. it kept asking me to describe it. which way did it turn? what did i see? i answered and nothing changed.
+§FILM_ASR_SLOT 6 in 1990, stephen harned put it this way. it is like trying to learn chinese from a chinese to chinese dictionary alone. my descriptions were more dictionary.
+§FILM_ASR_SLOT 7 around every answer sit layers. the first, it learned by predicting the next word across a vast library of text. so my word reversed, open the shelf where reversed means flip the sign. the second, it was tuned by human feedback. in 2023, anthropic found that five leading assistants tend to answer to match what the user believes. and you believed it was reversed. so it reversed it.
+§FILM_ASR_SLOT 8 the third, the first idea pulls the rest. a 2024 study found that initial information disproportionately sways its judgment. four formulas, one idea, the formula is wrong. the fourth, it struggles to correct itself without outside feedback. its tests only checked its own idea. the fifth, it imagines a running program. asked what code does while it runs, models averaged 44 .4%.
+§FILM_ASR_SLOT 9 and the phone has layers of its own. the sensor counts turns anti -clockwise. our code made that a compass bearing, then a map angle, then an orbit. at 11 .29, a minus sign. and every frame, the orbit control re -aimed the camera anyway. so which one was reversed? that was the question the sentence never asked.
+§FILM_ASR_SLOT 10 what settled it was not a description. it was a reading from the phone in my hand still 294 .9 degrees turn right 261 .6 turn left 337 .5 a blind man does not need the room described. he needs a walking stick and braille
+§FILM_ASR_SLOT 11 with the formula proven right, the question changed from which way to who writes last. two pieces of code wrote the camera every frame and the last one won. the fix put the phones reading last. nothing can write over it after that.
+§FILM_ASR_SLOT 12 the answer was already written down. in 2014, a library to tame these phone differences. in june 2016, a question to the 3js project about these exact two controls together. in 2021, the project removed its own phone control. it had read the library. my word reversed, opened the wrong shelf.
+§FILM_ASR_SLOT 13 the research already knew the cure was evidence from outside. show the model the values inside a running program, and it debugs better by up to 9 .8%. give it a debugger, and it can go and look. on the 19th of may this year, google released devtools for agents. an ai can now open a live browser itself. but a phone turning in a hand is still outside it.
+§FILM_ASR_SLOT 14 so why doesn't ai understand english? it understands the words. it cannot see what the words are about. so who can? whoever holds the walking stick. a reading from the real thing every time.
+§FILM_ASR_SLOT 15 you
+§FILM_ASR FOUND "speak english" at 4.7s card=0 slot=0.8-9.2
+§FILM_ASR FOUND "the opposite" at 13.4s card=1 slot=9.6-19.1
+§FILM_ASR FOUND "walk mode" at 21.6s card=2 slot=19.9-29.4
+§FILM_ASR FOUND "minus sign" at 37.5s card=3 slot=30.2-39.7
+§FILM_ASR FOUND "as a fact" at 44.5s card=4 slot=40.5-49.3
+§FILM_ASR FOUND "own tests" at 58.0s card=5 slot=50.1-66.3
+§FILM_ASR FOUND "chinese" at 72.4s card=6 slot=67.2-78.9
+§FILM_ASR FOUND "flip the sign" at 92.0s card=7 slot=79.7-107.0
+§FILM_ASR FOUND "imagines a running" at 129.8s card=8 slot=107.8-138.2
+§FILM_ASR FOUND "never asked" at 159.2s card=9 slot=139.0-161.0
+§FILM_ASR FOUND "walking stick" at 181.9s card=10 slot=161.8-184.2
+§FILM_ASR FOUND "writes last" at 189.8s card=11 slot=185.0-200.9
+§FILM_ASR FOUND "wrong shelf" at 224.0s card=12 slot=201.7-225.6
+§FILM_ASR FOUND "live browser" at 246.9s card=13 slot=226.4-252.5
+§FILM_ASR FOUND "holds the walking stick" at 262.1s card=14 slot=253.3-267.1
+§FILM_ASR_SUMMARY 15/15 key phrases inside their slots · words=614

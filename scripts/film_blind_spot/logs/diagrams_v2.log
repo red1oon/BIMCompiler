@@ -1,0 +1,67 @@
+§DIAG_SYNC card=1 turn=1 "English" heard t=5.94s
+§DIAG_SYNC card=1 turn=1 "opposite" heard t=3.96s
+§DIAG_TEXT_OVERLAP title t=4.75s texts=3 none
+§DIAG_TEXT_OVERLAP title t=8.07s texts=3 none
+§DIAG_TEXT_OVERLAP title t=9.46s texts=3 none
+§DIAG_FRAMES title n=228 ffmpeg_rc=0 
+§DIAG_DURATION title 9.500000s card=1 voice_span=9.499s
+§PANEL_OVERFLOW title none
+§DIAG_SYNC card=2 turn=0 "walk" heard t=1.73s
+§DIAG_SYNC card=2 turn=0 "turn" heard t=3.99s
+§DIAG_SYNC card=2 turn=0 "building" heard t=4.81s
+§DIAG_SYNC card=2 turn=1 "morning" heard t=7.07s
+§DIAG_TEXT_OVERLAP ask t=4.76s texts=6 none
+§DIAG_TEXT_OVERLAP ask t=8.10s texts=6 none
+§DIAG_TEXT_OVERLAP ask t=9.50s texts=6 none
+§DIAG_FRAMES ask n=229 ffmpeg_rc=0 
+§DIAG_DURATION ask 9.541667s card=2 voice_span=9.528s
+§PANEL_OVERFLOW ask none
+§DIAG_SYNC card=3 turn=0 "reverse" heard t=2.35s
+§DIAG_SYNC card=3 turn=1 "line" heard t=6.16s
+§DIAG_SYNC card=3 turn=1 "minus" heard t=7.32s
+§DIAG_TEXT_OVERLAP flip t=4.73s texts=9 none
+§DIAG_TEXT_OVERLAP flip t=8.03s texts=9 none
+§DIAG_TEXT_OVERLAP flip t=9.42s texts=9 none
+§DIAG_FRAMES flip n=227 ffmpeg_rc=0 
+§DIAG_DURATION flip 9.458333s card=3 voice_span=9.451s
+§PANEL_OVERFLOW flip none
+§DIAG_SYNC card=4 turn=0 "closed" heard t=1.51s
+§DIAG_SYNC card=4 turn=0 "done" heard t=2.61s
+§DIAG_SYNC card=4 turn=0 "lesson" heard t=3.67s
+§DIAG_SYNC card=4 turn=0 "fact" heard t=4.33s
+§DIAG_SYNC card=4 turn=0 "minus" heard t=7.43s
+§DIAG_TEXT_OVERLAP done t=4.43s texts=5 none
+§DIAG_TEXT_OVERLAP done t=7.53s texts=5 none
+§DIAG_TEXT_OVERLAP done t=8.83s texts=5 none
+§DIAG_FRAMES done n=213 ffmpeg_rc=0 
+§DIAG_DURATION done 8.875000s card=4 voice_span=8.859s
+§PANEL_OVERFLOW done none
+§DIAG_SYNC card=5 turn=0 "hours" heard t=3.21s
+§DIAG_SYNC card=5 turn=0 "formulas" heard t=5.73s
+§DIAG_SYNC card=5 turn=0 "tests" heard t=8.05s
+§DIAG_SYNC card=5 turn=1 "describe" heard t=10.01s
+§DIAG_SYNC card=5 turn=1 "see" heard t=12.67s
+§DIAG_SYNC card=5 turn=1 "nothing" heard t=14.35s
+§DIAG_TEXT_OVERLAP silent t=8.11s texts=9 none
+§DIAG_TEXT_OVERLAP silent t=13.78s texts=9 none
+§DIAG_TEXT_OVERLAP silent t=16.17s texts=9 none
+§DIAG_FRAMES silent n=389 ffmpeg_rc=0 
+§DIAG_DURATION silent 16.208333s card=5 voice_span=16.213s
+§PANEL_OVERFLOW silent none
+§DIAG_SYNC card=6 turn=0 "Chinese" heard t=5.19s
+§DIAG_SYNC card=6 turn=1 "more" heard t=10.03s
+Traceback (most recent call last):
+  File "/tmp/wt-film9-wgbo/scripts/film_blind_spot/diagrams.py", line 452, in <module>
+    OVER.clear(); render(j, GFX[j])
+                  ^^^^^^^^^^^^^^^^^
+  File "/tmp/wt-film9-wgbo/scripts/film_blind_spot/diagrams.py", line 438, in render
+    for n in range(N): fn(n / FPS).save(f'{tmpd}/f{n:04d}.png')
+                       ^^^^^^^^^^^
+  File "/tmp/wt-film9-wgbo/scripts/film_blind_spot/diagrams.py", line 273, in g_dict
+    d.rounded_rectangle((x - w / 2 - 12, y - 18 * dep - 6, x + w / 2 + 12, y + 18 * dep + 6), 14, fill=rgba(PANEL, a * dep), outline=rgba(GOLD, a * dep), width=2)
+  File "/tmp/wt-film9-wgbo/scripts/film_blind_spot/diagrams.py", line 91, in rounded_rectangle
+    def rounded_rectangle(s, xy, radius=0, fill=None, outline=None, width=1): s.d.rounded_rectangle(s.sc(xy), radius * SS, fill=fill, outline=outline, width=s.w(width))
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/PIL/ImageDraw.py", line 394, in rounded_rectangle
+    self.draw.draw_rectangle(left, fill, 1)
+ValueError: y1 must be greater than or equal to y0

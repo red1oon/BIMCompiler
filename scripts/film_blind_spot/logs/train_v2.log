@@ -1,0 +1,44 @@
+§TRAIN_CARD 1 video p_title.mp4 ss=0 t=9.50 D=9.50 voice=8.399 gain_db=7.3
+§TRAIN_FIT source 22pt
+§TRAIN_CARD 2 video p_ask.mp4 ss=0 t=9.53 D=9.53 voice=8.428 gain_db=7.1
+§TRAIN_CARD 3 video p_flip.mp4 ss=0 t=9.45 D=9.45 voice=8.351 gain_db=7.6
+§TRAIN_CARD 4 video p_done.mp4 ss=0 t=8.86 D=8.86 voice=7.759 gain_db=7.9
+§TRAIN_FIT source 20pt
+§TRAIN_CARD 5 video p_silent.mp4 ss=0 t=16.21 D=16.21 voice=15.113 gain_db=7.8
+§TRAIN_FIT source 18pt
+§TRAIN_CARD 6 video p_dict.mp4 ss=0 t=11.71 D=11.71 voice=10.613 gain_db=7.5
+§TRAIN_FIT source 20pt
+§TRAIN_CARD 7 video p_layers12.mp4 ss=0 t=27.30 D=27.30 voice=26.198 gain_db=7.4
+§TRAIN_FIT source 21pt
+§TRAIN_CARD 8 video p_layers35.mp4 ss=0 t=30.41 D=30.41 voice=29.306 gain_db=7.6
+§TRAIN_FIT source 22pt
+§TRAIN_CARD 9 video p_phone.mp4 ss=0 t=21.99 D=21.99 voice=20.892 gain_db=7.6
+§TRAIN_FIT source 18pt
+§TRAIN_CARD 10 video p_braille.mp4 ss=0 t=22.43 D=22.43 voice=21.334 gain_db=7.7
+§TRAIN_FIT source 19pt
+§TRAIN_CARD 11 video p_writers.mp4 ss=0 t=15.91 D=15.91 voice=14.806 gain_db=7.7
+§TRAIN_FIT source 19pt
+§TRAIN_CARD 12 video p_prior.mp4 ss=0 t=23.86 D=23.86 voice=22.755 gain_db=7.8
+§TRAIN_FIT source 18pt
+§TRAIN_CARD 13 video p_since.mp4 ss=0 t=26.07 D=26.07 voice=24.971 gain_db=8.0
+§TRAIN_CARD 14 video p_close.mp4 ss=0 t=13.80 D=13.80 voice=12.699 gain_db=7.6
+§TRAIN_GUEST_CAPTIONS lines=0 cards=0
+§TRAIN_SUBS lines=33 file=/home/red1/.cache/film_blind_spot_work/train_subs.ass
+§TRAIN cards=16 T=277.69 out=/home/red1/Videos/Why_Doesnt_AI_Understand_English_EN_v2_2026-12-11.mp4
+§TRAIN_SLOT 0 play=0.80-9.22 kicker="BIG TRAIN  ·  BBC"
+§TRAIN_SLOT 1 play=9.57-19.07 kicker="HOW DOES AI THINK?  ·  PART 3"
+§TRAIN_SLOT 2 play=19.87-29.41 kicker="20 APR 2026  ·  THE ASK"
+§TRAIN_SLOT 3 play=30.21-39.67 kicker="21 APR 2026  ·  11:29"
+§TRAIN_SLOT 4 play=40.47-49.34 kicker="11:36  ·  "DONE""
+§TRAIN_SLOT 5 play=50.14-66.35 kicker="11:53 → 21:04"
+§TRAIN_SLOT 6 play=67.15-78.87 kicker="1990  ·  THE DICTIONARY"
+§TRAIN_SLOT 7 play=79.67-106.97 kicker="THE LAYERS AROUND IT  ·  1 – 2"
+§TRAIN_SLOT 8 play=107.77-138.18 kicker="THE LAYERS AROUND IT  ·  3 – 5"
+§TRAIN_SLOT 9 play=138.98-160.98 kicker="INSIDE THE PHONE"
+§TRAIN_SLOT 10 play=161.78-184.22 kicker="21 APR 2026  ·  THE BRAILLE"
+§TRAIN_SLOT 11 play=185.02-200.93 kicker="21:04"
+§TRAIN_SLOT 12 play=201.73-225.61 kicker="2014  ·  2016  ·  2021"
+§TRAIN_SLOT 13 play=226.41-252.49 kicker="SINCE THEN"
+§TRAIN_SLOT 14 play=253.29-267.09 kicker="THE PATTERN"
+§TRAIN_SLOT 15 play=267.89-276.89 kicker="CREDITS"
+§TRAIN_LOUD I=-16.8 LUFS

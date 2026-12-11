@@ -4,7 +4,7 @@
 # voiced only from a § line or a sources.log row. History only on the cards.
 
 ## ▶ RESUME HERE
-**STATUS (2026-12-11): v1 BUILT — `~/Videos/Why_Doesnt_AI_Understand_English_EN_v1_2026-12-11.mp4` (4:38, 16 cards) + `…_v1_phone.mp4`, all witnesses green (§BUILD RESULT v1 at the END). Next: red1 watches once → notes → v2. Every voiced paper claim is from the paper's OWN abstract (arXiv API, scripts/film_blind_spot/logs/sources.log); rows marked 'summary' above are NOT voiced.**
+**STATUS (2026-12-11): v2 BUILT (more graphical, §V2 GRAPHICS) — `~/Videos/Why_Doesnt_AI_Understand_English_EN_v2_2026-12-11.mp4` (4:38) + `…_v2_phone.mp4`; v1 red1: "it is OK". §V2 RESULT at the END. Every voiced paper claim is from the paper's OWN abstract (arXiv API, scripts/film_blind_spot/logs/sources.log); rows marked 'summary' above are NOT voiced.**
 
 ## The asks (red1, 2026-12-11, verbatim, in order)
 *"I think a film 2 hrs ago covered a bit on mobile"* · *"Ah yes, the walk story is not told. Can we use it to explore in depth how when AI has no
@@ -194,3 +194,14 @@ code change for scale; (2) translucent fills (RGBA draw), soft gradient backgrou
 | 12 prior | a bookshelf: spines 2014 · 2016 · 2021 on the right shelf, a hand pulling "flip the sign" from the wrong one |
 | 13 since | three tools: a magnifier over runtime values · a debugger (bug + wrench) · a browser window; a phone in a hand outside a dashed line |
 | 14 close | a walking figure with a white cane; braille dots trail behind |
+
+## §V2 RESULT (2026-12-11)
+**Film:** `~/Videos/Why_Doesnt_AI_Understand_English_EN_v2_2026-12-11.mp4` (277.7 s, 16 cards, -16.8 LUFS) + phone copy `…_v2_phone.mp4` (8,297,148 bytes).
+Voice, cues, timing unchanged from v1 (only `diagrams.py` changed): a 2× scaling draw proxy (`P`), LANCZOS downscale, gradient ground, RGBA
+blending, shadows/glows, and 14 illustrations per the §V2 table. Render: 2 min 19 s for the first five pictures, all 14 ≈ 6 min on the CPU.
+**Witnesses (logs/diagrams_v2*.log, train_v2.log, film_checks_v2.log, film_asr_v2.log, read):** `§DIAG_SYNC` heard, 0 ESTIMATED · `§DIAG_TEXT_OVERLAP`
+none · `§PANEL_OVERFLOW` none (one 3 px over-run caught and fixed: "runtime values" label 383 > 380 px) · decode 0 · black none · silence only into the
+credits · t == D · `§FILM_ASR_SUMMARY 15/15` · contact sheet checked.
+**Bugs the preview caught before the full render:** an RGBA base image makes Pillow's RGBA draw OVERWRITE instead of blend (glows and plates came out
+solid) → RGB base · Pillow refuses a corner radius above half the box (the dictionary's small word tags) → radius clamped in the proxy · the phone
+card's plates overlapped their labels → narrower plates, labels in a column · the writers card cross-faded two captions on top of each other → one at a time.
