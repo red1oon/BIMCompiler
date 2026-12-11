@@ -84,6 +84,7 @@ is ours" ⇒ aligned; move it from ⛔ to the queue after the catalog rebind.
 C3 lands with the REPLACE verb.
 
 ## ▶ §RESUME 2026-12-02 — START HERE for "resume modeller" (topmost; it supersedes the ORDER of the 2026-11-10 block below, whose content still stands)
+**Added 2026-12-11 (owner assigned):** §EXPORT-SHAPE (below, before §EXPORT-ROUNDTRIP) — opened elements leave the export as triangles; keep their source IFC shape. Measure C10 first.
 > Written at the close of a long session that shipped the §S10-§S12 lane (below). red1 asked that a fresh session pick up the advice given there. **Read "VERIFIED" and "NOT RE-VERIFIED" separately: only the first was checked on 2026-12-02.**
 
 **VERIFIED 2026-12-02 (bim-ootb main a4886d12, deployed modeller sw v339; BIMCompiler master):**
