@@ -1,0 +1,20 @@
+§DIAG_SYNC card=5 turn=0 "grid" heard t=0.49s
+§DIAG_SYNC card=5 turn=0 "viewer" heard t=2.01s
+§DIAG_SYNC card=5 turn=2 "yesterday's" heard t=6.68s
+§DIAG_TEXT_OVERLAP gridengine t=4.29s texts=6 none
+§DIAG_TEXT_OVERLAP gridengine t=7.30s texts=6 none
+§DIAG_TEXT_OVERLAP gridengine t=8.54s texts=6 none
+§DIAG_FRAMES gridengine n=206 ffmpeg_rc=0 
+§DIAG_DURATION gridengine 8.583333s card=5 voice_span=8.584s
+§PANEL_OVERFLOW gridengine none
+§DIAG_SYNC card=11 turn=0 "design" heard t=1.21s
+§DIAG_SYNC card=11 turn=0 "table" heard t=5.31s
+§DIAG_SYNC card=11 turn=0 "shapes" heard t=7.75s
+§DIAG_SYNC card=11 turn=1 "browser" heard t=10.97s
+§DIAG_SYNC card=11 turn=1 "sides" heard t=12.13s
+§DIAG_TEXT_OVERLAP road t=7.42s texts=14 none
+§DIAG_TEXT_OVERLAP road t=12.61s texts=14 none
+§DIAG_TEXT_OVERLAP road t=14.79s texts=14 none
+§DIAG_FRAMES road n=356 ffmpeg_rc=0 
+§DIAG_DURATION road 14.833333s card=11 voice_span=14.837s
+§PANEL_OVERFLOW road none

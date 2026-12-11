@@ -1,0 +1,121 @@
+§VOICE_ASR_TURN card=1.0 M
+  said : The ERP, the Viewer, and now the Modeller. The hardest part of the Trilogy.
+  heard: the ERP, the viewer and now the modeler, the hardest part of the trilogy.
+§VOICE_ASR_TURN card=2.0 F
+  said : Is the Holy Grail real? Can we really take on a giant like Revit?
+  heard: Is the holy grail real? Can we really take on a giant like Revit?
+§VOICE_ASR_TURN card=2.1 M
+  said : Will he ever reverse engineer Revit? That is the Modeller. And this is how AI is helping us code it, in the same kernel as the other two.
+  heard: Will he ever reverse engineer Revit? That is the modeler. And this is how AI is helping us code it in the same kernel as the other two.
+§VOICE_ASR_TURN card=2.2 M
+  said : A PWA, local first: it installs from a link, and your work stays on your own machine.
+  heard: a PWA local first. It installs from a link and your work stays on your own machine.
+§VOICE_ASR_TURN card=3.0 M
+  said : We decided early: fine design stays in Revit and ArchiCAD. People bring their models to us, and we assemble and hand off the rest.
+  heard: We decided early. Fine design stays in Revit and Archi CAD. People bring their models to us and we assemble and hand off the rest.
+§VOICE_ASR_TURN card=3.1 M
+  said : We take any object, and mould it further.
+  heard: We take any object and mold it further.
+§VOICE_ASR_TURN card=4.0 M
+  said : On one morning in June, the AI brought in two engines it did not write. OpenCascade, a solid modelling kernel, compiled for the browser. And FreeCAD's sketch solver, nearly twelve minutes later.
+  heard: On one morning in June, the AI brought in two engines it did not write, Open Cascade, a solid modeling kernel compiled for the browser, and Free CAD Sketch Solver, nearly 12 minutes later.
+§VOICE_ASR_TURN card=4.1 M
+  said : Its own rules said: we do not write a geometry kernel, and we do not lift code whose licence would bind us.
+  heard: Its own rules said, we do not write a geometry kernel and we do not lift code whose license would bind us.
+§VOICE_ASR_TURN card=5.0 M
+  said : The grid engine came from our own viewer.
+  heard: The grid engine came from our own viewer.
+§VOICE_ASR_TURN card=5.1 F
+  said : Even from yourselves?
+  heard: even from yourselves.
+§VOICE_ASR_TURN card=5.2 M
+  said : Learning from others includes learning from yesterday's self.
+  heard: Learning from others includes learning from yesterday's self.
+§VOICE_ASR_TURN card=6.0 M
+  said : Ninety-eight files, nearly thirty thousand lines, and a twenty-two megabyte engine. I did not write them.
+  heard: 98 files, nearly 30,000 lines, and a 22 megabyte engine. I did not write them.
+§VOICE_ASR_TURN card=6.1 M
+  said : Once again, I have to thread my way through code that is alien to me.
+  heard: Once again, I have to thread my way through code that is alien to me.
+§VOICE_ASR_TURN card=6.2 F
+  said : Then how do you do it?
+  heard: Then how do you do it?
+§VOICE_ASR_TURN card=6.3 M
+  said : The same way as before. Not by reading every line. By reading its instruments.
+  heard: the same way as before, not by reading every line, by reading its instruments.
+§VOICE_ASR_TURN card=7.0 M
+  said : Drag one grid line, and the walls tied to it move or stretch. About fifty elements in one drag, saved as one signed row.
+  heard: Drag one grid line and the walls tied to it move or stretch. About 50 elements in one drag, saved as one signed row.
+§VOICE_ASR_TURN card=7.1 M
+  said : Undo, replay and tamper checks come with it.
+  heard: Undo, replay and tamper checks come with it.
+§VOICE_ASR_TURN card=8.0 M
+  said : Move a wall, and its doors and windows ride with it. Slide a door, and the wall stays put.
+  heard: Move a wall and its doors and windows ride with it. Slide a door and the wall stays put.
+§VOICE_ASR_TURN card=9.0 M
+  said : What we draw leaves as a recipe: this outline, pushed up this far. Another tool reading the file gets the dimensions, not just the look.
+  heard: What we draw leaves as a recipe. This outline pushed up this far. Another tool reading the file gets the dimensions, not just the look.
+§VOICE_ASR_TURN card=10.0 M
+  said : But what we open from someone else's file leaves as a skin of triangles. It looks the same, and you can measure it, but there are no dimensions left to change.
+  heard: but what we open from someone else's file leaves as a skin of triangles. It looks the same, and you can measure it, but there are no dimensions left to change.
+§VOICE_ASR_TURN card=10.1 M
+  said : We kept the picture, and dropped the recipe when we read it in.
+  heard: We kept the picture and dropped the recipe when we read it in.
+§VOICE_ASR_TURN card=10.2 F
+  said : Can't you turn the triangles back?
+  heard: Can't you turn the triangles back?
+§VOICE_ASR_TURN card=10.3 M
+  said : Only by guessing. And we do not guess.
+  heard: only by guessing, and we do not guess.
+§VOICE_ASR_TURN card=11.0 M
+  said : Dion Moult's design, in twenty twenty-three, kept the whole IFC, one table for each kind of thing, and added the shapes on top.
+  heard: Dionne Moltz's design in 2023 kept the whole IFC, one table for each kind of thing and added the shapes on top.
+§VOICE_ASR_TURN card=11.1 M
+  said : Ours was built to view fast in a browser. Two sides of the same trade, again.
+  heard: Ours was built to view fast in a browser, two sides of the same trade again.
+§VOICE_ASR_TURN card=12.0 M
+  said : The fix is written as an order: keep each element's original shape when we read it in, and hand it back untouched.
+  heard: The fix is written as an order. Keep each element's original shape when we read it in and hand it back untouched.
+§VOICE_ASR_TURN card=12.1 M
+  said : Its test must turn red before any code is written.
+  heard: Its test must turn red before any code is written.
+§VOICE_ASR_TURN card=12.2 M
+  said : On the day we made this, it was still an order, not code.
+  heard: On the day we made this, it was still an order, not code.
+§VOICE_ASR_TURN card=13.0 F
+  said : Could a recipe ever replace Revit?
+  heard: Could a recipe ever replace Revit?
+§VOICE_ASR_TURN card=13.1 M
+  said : Revit itself is a recipe: parameters and rules, regenerated. So in theory, yes.
+  heard: Revit itself is a recipe. Parameters and rules regenerated. So in theory, yes.
+§VOICE_ASR_TURN card=13.2 M
+  said : We have the solid engine and a sketch solver. We have a start on relations and types. We do not have locked dimensions between elements, families, or full drawings.
+  heard: We have the solid engine and a sketch solver. We have a start on relations and types. We do not have locked dimensions between elements, families, or full drawings.
+§VOICE_ASR_TURN card=13.3 M
+  said : The gap is breadth, not the idea.
+  heard: The gap is breadth, not the idea.
+§VOICE_ASR_TURN card=14.0 M
+  said : We are not alone on this road. In December, That Open Company launched a browser suite with a modelling app, built on its open source kits and, in their words, accelerated with AI coding. The platform itself is a paid service.
+  heard: We are not alone on this road. In December, that open company launched a browser suite with a modeling app built on its open source kits and in their words, accelerated with AI coding. The platform itself is a paid service.
+§VOICE_ASR_TURN card=14.1 M
+  said : Chili3D is open source browser CAD on the same OpenCascade engine, still in alpha.
+  heard: Chili 3D is open source browser CAD on the same open cascade engine, still in alpha.
+§VOICE_ASR_TURN card=14.2 F
+  said : So is either ready to replace Revit?
+  heard: so is either ready to replace Revit.
+§VOICE_ASR_TURN card=14.3 M
+  said : A magazine that covered the launch said the industry will have to establish that for itself. That goes for us too.
+  heard: A magazine that covered the launch said the industry will have to establish that for itself. That goes for us too.
+§VOICE_ASR_TURN card=15.0 M
+  said : We chose not to chase Revit. But I leave the door open.
+  heard: We chose not to chase Revit, but I leave the door open.
+§VOICE_ASR_TURN card=15.1 M
+  said : With AI as the builder, the free software world might yet finish that part, together.
+  heard: With AI as the builder, the free software world might yet finish that part together.
+§VOICE_ASR_TURN card=16.0 M
+  said : It learned from others. We read its instruments.
+  heard: It learned from others. We read its instruments.
+§VOICE_ASR_TURN card=16.1 M
+  said : What goes back out must be as good as what came in.
+  heard: What goes back out must be as good as what came in.
+§VOICE_WORDS cards=16 words=636
