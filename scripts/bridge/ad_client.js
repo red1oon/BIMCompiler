@@ -23,7 +23,22 @@ function cfgFromEnv(env = process.env) {
 function bridgeError(kind, msg) { const e = new Error(msg); e.kind = kind; return e; }
 const NOT_SENT_CODES = new Set(['ECONNREFUSED', 'ENOTFOUND', 'EAI_AGAIN', 'ECONNRESET_BEFORE']);
 
+// §G4: Node 18's fetch (undici) cuts any response whose headers take > 300 s (UND_ERR_HEADERS_TIMEOUT), whatever the AbortController says, and Node 18 offers no way to
+//   raise it without the undici package. A call given more than 300 s (a long report such as a whole-year Trial Balance) goes through the plain http module instead, timed by timeoutMs alone.
+function postLong(cfg, path, payload, timeoutMs) {
+  const u = new URL(cfg.base + path), lib = u.protocol === 'https:' ? require('https') : require('http'), body = JSON.stringify(payload);
+  return new Promise((resolve, reject) => {
+    const req = lib.request(u, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'Content-Length': Buffer.byteLength(body) } }, res => {
+      let txt = ''; res.setEncoding('utf8'); res.on('data', c => { txt += c; });
+      res.on('end', () => { try { resolve(JSON.parse(txt)); } catch { reject(bridgeError('AMBIGUOUS', `§AD_HTTP ${res.statusCode} non-JSON: ${txt.slice(0, 200)}`)); } });
+    });
+    req.setTimeout(timeoutMs, () => req.destroy(Object.assign(new Error('timeout after ' + timeoutMs + ' ms'), { code: 'ETIMEDOUT_LONG' })));
+    req.on('error', e => reject(bridgeError(NOT_SENT_CODES.has(e.code) ? 'NOT_SENT' : 'AMBIGUOUS', `§AD_NET ${e.code || e.name}: ${e.message}`)));
+    req.end(body);
+  });
+}
 async function post(cfg, path, payload, timeoutMs = 30000) {
+  if (timeoutMs > 300000) return postLong(cfg, path, payload, timeoutMs);
   const ac = new AbortController(); const t = setTimeout(() => ac.abort(), timeoutMs);
   let res, txt;
   try {
@@ -65,7 +80,7 @@ async function runProcess(cfg, serviceType, params, recordId) {
   if (recordId != null) field.push({ '@column': 'AD_Record_ID', val: String(recordId) });   // Process.runProcess reads the record id from the ParamValues field AD_Record_ID (Process.java:236-258)
   const body = { serviceType, ParamValues: { field } };
   if (recordId != null) body.AD_Record_ID = recordId;
-  const j = await post(cfg, PATH + 'run_process', { ModelRunProcessRequest: { ModelRunProcess: body, ADLoginRequest: cfg.login } }, 300000);
+  const j = await post(cfg, PATH + 'run_process', { ModelRunProcessRequest: { ModelRunProcess: body, ADLoginRequest: cfg.login } }, Number(process.env.BRIDGE_PROCESS_TIMEOUT_MS) || 300000);   // §G4: a long report (whole-year Trial Balance) may need more than the 5-minute default; BRIDGE_PROCESS_TIMEOUT_MS lifts it for one run
   if (j.status === '500' || j.message) throw bridgeError('FAULT', `§AD_FAULT run_process: ${j.message}`);
   const r = j.RunProcessResponse || {};
   if (r['@IsError'] && /Error log(ging )?in/i.test(r.Error || '')) throw bridgeError('AUTH', `§AD_AUTH ${r.Error}`);
