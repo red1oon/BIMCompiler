@@ -394,3 +394,22 @@ credits · `§CHK_T_EQ_D all video cards t == D` (card 16 t=D=17.82) · `§FILM_
 - Spine 5/11 boot figure: `MOBILE_PERF.md` (bim-compiler master L19) says 9.78 → **3.90 MB**; BUILD-NEXT says "~4.0" — take the log/file value.
 - K3: `erp/erp_seam.js:175-181` `verify()` unchanged (blame d64d5aad6, 3 Jun 2026; the FILE was last changed 063a9572d, 10 Nov — say "the check",
   not "the file"). K4: bim-ootb #3911 still OPEN on 2026-12-11 → K3 voices OPEN unless it merges before the build.
+
+## §FILM 9 SEED — "What Goes Back Out" = the MODELLER part of the Trilogy (red1, 2026-12-11) — a NEW session writes film 9's own prompt from this
+**The asks (verbatim, in order):** *"Then how does our Modeller works? It's able to drag a grid.."* → *"Thus we are able to compete our Modeller this
+way? Like the film to cover Modeller part of the Trilogy"*. Trilogy = "ERP, BIM, Modeller — one kernel" (`prompts/FILM_NARRATION.md` L851).
+**Read in the code 2026-12-11 (bim-ootb origin/main; re-read at build time):**
+- Grid drag: `viewer/grid_kinematics.js` `dragGrid()` is pure, (positions, delta) → commands TRANSLATE / SCALE / EDGE_STRETCH / ROOF_VERTICES /
+  ROOF_LIFT; `modeller/bonsai_gridmove.js` commits the drag as ONE signed `GEOM_GRID_MOVE` row in kernel_ops; the fold replays it (undo, scrub,
+  tamper-evident like any op).
+- Drawn elements = recipes folded by a real solid kernel: `modeller/bonsai_kernel_worker.js` (occt-wasm) — GEOM_EXTRUDE ("IfcExtrudedAreaSolid:
+  profile swept by direction"), EXTRUDE_POLY, SWEEP, LOFT, REVOLVE, OPENING, CUT, FILLET, SHELL, OFFSET, DRAFT …
+- Opened IFC elements = triangle meshes; the grid moves/stretches each as a box.
+- Export: `modeller/bonsai_ifc.js` writes EVERY element as `IfcTriangulatedFaceSet` from world-space mesh buffers — the recipe is dropped at
+  the door, even for elements we drew as an extrusion.
+**Strategy it sits in (owner 2026-09-27, memory `project_modeller_assemble_handoff_strategy`, `MODELLER_MASTER.md` §STRATEGY-ASSEMBLE-HANDOFF):**
+creative authoring stays in Revit/ArchiCAD; we ASSEMBLE (take any authored model and mould it further — grid stretch, copy, slide, walkers) and HAND
+OFF (IFC, 4D/5D, ERP). Assemble is the strong half; the hand-off half is where the export gap sits.
+**NOT yet measured (measure before voicing):** what a grid SCALE does to an opened element that hosts an opening/door (does the door stretch too?).
+**Open choice for the owner before the build:** film the gap as it stands (history only), or build the exit fix first (drawn → recipe form;
+opened-unedited → original IFC shape) so the film can end on it.
