@@ -4,7 +4,7 @@
 # or a sources.log row. History only on the cards; the one forward line is red1's own hope, voiced as his (card 13).
 
 ## ▶ RESUME HERE
-**STATUS (2026-12-11): spec v1 written, NOT BUILT — PAUSED for red1's *3 Body Problem* clip (§OPEN v3). Opener = Don Quixote charging the windmills (§CLIPS v2, public domain, no recording) with red1's line "Is the Holy Grail real? Can we really …" — its ending is red1's to confirm.** Then: sources.sh (every row
+**STATUS (2026-12-11): §SCRIPT v2 (below §SCRIPT v1) is the build script; clip recorded + cut; BUILDING v1.** Opener = Don Quixote charging the windmills (§CLIPS v2, public domain, no recording) with red1's line "Is the Holy Grail real? Can we really …" — its ending is red1's to confirm.** Then: sources.sh (every row
 below as a `git show` / `gh` / grep line) → figures.py → gen_cues.py → voice → voice_asr → diagrams → train → film_checks → film_asr (PLAYBOOK D).
 Parent notes: `prompts/FILM_HOW_DOES_AI_THINK.md` §FILM 9 SEED. The export fix itself is NOT this lane: `prompts/MODELLER_MASTER.md` §EXPORT-SHAPE
 (assigned by red1 to a Modeller session, 2026-12-11) — the film only TALKS about it; re-read its status on build day and say what it says.
@@ -90,3 +90,26 @@ youtube.com/watch?v=QDcturOGF_4 · "Splitters!" youtube.com/watch?v=xRvCwtLLV6I 
 | 15 | CREDITS | text | — (Monty Python clip credit as film 4; OpenCascade, FreeCAD planegcs, Dion Moult / IfcOpenShell named) |
 Respellings: SQLite 'S Q Lite' · OpenCascade 'Open Cascade' · ArchiCAD as is · IFC 'I F C' (test by ASR). Card 13 is the only forward line; it is red1's
 first-person hope (D1), never "will".
+
+## §SCRIPT v2 — the build script (2026-12-11; supersedes §SCRIPT v1 cards 0–1; adds the prior-art card P1)
+**red1, verbatim (in order):** *"Clip, then "The Hardest Part of the Trilogy" title, then DonQuixote depiction"* · *"just humour, 'how long... cut out the
+shit and tell us'.. leads to 'The hardest part of the Trilogy" .. Don Quixote diagram .. Will he ever reverse engineer Revit the Modeller? This is how AI
+is helping us code it in the same kernel as the other two - PWA, local first."* · *"it just to dramatise the mystery of human progress"* · *"Make the clip
+really punchy by cutting off at cut the shit and tell us"*
+**Clip (card 0):** red1's recording `~/Videos/simplescreenrecorder-2026-12-11_12.08.16.mp4` (13.2 s, 1268×674, Netflix's own subtitles burned in the
+lower bar) → `~/Videos/film_assets/what_goes_back_out_pd/three_body_ages.mp4` = 0–9.45 s, crop 1198:674:35:0 (16:9, subtitles kept), 40 ms fade.
+ASR of the recording (`§CLIP_WORD`): "For most of that time, you weren't so different from apes. How long did it take you to discover agriculture? Why
+don't you cut the shit and tell us?" — "us?" 9.26 s, envelope falls by 9.40 s; "It took you 90,000 years" starts 9.98 s (cut before it). Own audio,
+no voice over it, no added captions (its subtitles are on the picture). LICENCES.tsv rows: the clip + the Doré.
+**Doré:** `dore_windmills_VII.jpg` (Commons, 3096×3851, PD, 1863, Part 1 Ch. 8), a 16:9 band around the knight on the sail, slow push-in.
+| # | kicker · headline | picture | voice | row |
+|---|---|---|---|---|
+| 0 | 2024 · 3 BODY PROBLEM — Netflix, season 1, episode 5 | the clip, its own sound | — (the clip) | §OPEN v3 T5 |
+| 1 | BIM-OOTB · A SHORT FILM — The Hardest Part of the Trilogy | three blocks ERP · Viewer · Modeller on one kernel bar; Modeller lights last | M: The E R P, the Viewer, and now the Modeller. The hardest part of the Trilogy. | G2 |
+| 2 | 1863 · DON QUIXOTE — tilting at windmills | Doré, push-in | F: Is the Holy Grail real? Will he ever reverse engineer Revit? · M: That is the Modeller. And this is how AI is helping us code it, in the same kernel as the other two. A P W A, local first: it installs from a link, and your work stays on your own machine. | red1 (above), G2 |
+| 3–13 | = §SCRIPT v1 cards 2–12 (strategy · learned from others · grid engine · alien code · drag one grid line · door rides the wall · drawn = recipe · opened = triangles · the other road · the order · in theory) | as v1 | as v1, numbers from figures | as v1 |
+| 14 | 7 DEC 2026 · OTHERS ON THE ROAD — a browser suite, built with AI | two lanes: That Open Platform (open kits, paid platform) · Chili3D (open, alpha, OpenCascade) | M: We are not alone on this road. In December, That Open Company launched a browser suite with a modelling app, built on its open source kits and, in their words, accelerated with AI coding. The platform itself is a paid service. M: Chili 3 D is open source browser CAD on the same Open Cascade engine, still in alpha. F: So is either ready to replace Revit? M: A magazine that covered the launch said the industry will have to establish that for itself. That goes for us too. | P1 |
+| 15–17 | = v1 cards 13–15 (open door, D1, no clip · the pattern · credits incl. Netflix clip, Doré PD, That Open / AEC Magazine named) | | | |
+Respellings (pron only): SQLite 'S Q Lite' · OpenCascade 'Open Cascade' · ERP 'E. R. P.' · IFC 'I F C' · PWA 'P W A' · Chili3D 'Chili 3 D'. E4 card says what
+`MODELLER_MASTER.md §EXPORT-SHAPE` says on build day (2026-12-11: "status: OPEN, spec draft, no code") → "On the day we made this, it was still an
+order, not code."
