@@ -84,7 +84,7 @@ is ours" ⇒ aligned; move it from ⛔ to the queue after the catalog rebind.
 C3 lands with the REPLACE verb.
 
 ## ▶ §RESUME 2026-12-02 — START HERE for "resume modeller" (topmost; it supersedes the ORDER of the 2026-11-10 block below, whose content still stands)
-**Added 2026-12-11 (owner assigned):** §EXPORT-SHAPE (below, before §EXPORT-ROUNDTRIP) — **BUILT same day, bim-ootb #3920** (C10 0 → 196/215 Duplex, 0 → 44/58 SampleHouse; every paired element 100%). Waits on ONE owner item: re-confirm `depsReview` for the new edge `ifc_open_worker.js:8 importScripts('source_shape.js')` (B1-Q3). See §EXPORT-SHAPE RESULT.
+**Added 2026-12-11 (owner assigned):** §EXPORT-SHAPE (below, before §EXPORT-ROUNDTRIP) — **BUILT same day, bim-ootb #3920** (C10 0 → 196/215 Duplex, 0 → 44/58 SampleHouse; every paired element 100%). Waits on ONE owner item: re-confirm `depsReview` for the new edge `ifc_open_worker.js:8 importScripts('source_shape.js')` (B1-Q3). See §EXPORT-SHAPE RESULT. **Next: §TOP-STUDY** (clean-room study of That Open Platform, X of N catch-up table; below, after §EXPORT-SHAPE).
 > Written at the close of a long session that shipped the §S10-§S12 lane (below). red1 asked that a fresh session pick up the advice given there. **Read "VERIFIED" and "NOT RE-VERIFIED" separately: only the first was checked on 2026-12-02.**
 
 **VERIFIED 2026-12-02 (bim-ootb main a4886d12, deployed modeller sw v339; BIMCompiler master):**
@@ -797,6 +797,31 @@ such underlying technicals"*).
 - **Three measured causes fixed on the way:** the seed GlobalId comes from `__arcGuidByFid`, not the op's `outputGuid`; the page's web-ifc build rejects raw `{type,value}` leaves, so lines are written through `FromRawLineData` + `WriteLine`; both sources state DEGREE, so the export now states the source's angle unit (8 SampleHouse curtain-wall members were up to 11 m wrong without it).
 - **Not covered:** `.db` / resident opens keep triangles (they hold no source shapes). A grid SCALE on a door host: such an edit is caught and the host falls back to triangles, but this is not witnessed per edit type.
 - **Owner item (B1-Q3):** re-confirm `depsReview` for one new order-forcing edge, `modeller/ifc_open_worker.js:8` `importScripts('source_shape.js')`. Until then `gen_manifest --check` reads INCONCLUSIVE.
+
+## §TOP-STUDY — CLEAN-ROOM study of That Open Platform: how much can we catch up? (owner 2026-12-11: *"put to the modeller prompt to clean room study TOP to see how much we can catch up"*) · status: OPEN, spec, no code
+**Why:** That Open Platform (That Open Company, makers of web-ifc; launched commercially 7 Dec 2026) is the nearest comparable — four browser apps
+(Hub / CDE, Coordinator / clash, Designer / "the BIM authoring tool, supporting architectural and structural modelling directly in the browser",
+Drafter / sheets), "accelerated with AI-assisted ('vibe') coding", open core (SDKs open, platform "a proprietary commercial service"). Sources read
+2026-12-11: aecmag.com/bim/open-source-takes-aim-at-revit/ · aecplustech.com/blog/that-open-platform-browser-bim-suite (film-9 row P1,
+`prompts/FILM_WHAT_GOES_BACK_OUT.md`).
+**CLEAN ROOM — the rules (non-negotiable):**
+1. Inputs = PUBLIC material only: their docs, articles, public demo videos, release notes, API references, and the open-source SDK docs. No
+   account-gated content, no scraping the app's shipped JS, no decompiling, no copying code from the proprietary platform.
+2. Their OPEN SDK code (web-ifc, @thatopen/components, Fragments) may be READ only after its licence is checked and written here (licence file at a
+   pinned commit); copying needs a licence our MIT tree can take — else describe the behaviour, never the code. AGPL (e.g. Chili3D) is never lifted
+   (`prompts/BONSAI_KERNEL_RESEARCH.md` L6–9 rule stands).
+3. The study writes WHAT a feature does (observable behaviour) and its public source; our answer is designed from OUR code, never from theirs.
+**Method (→ a table, X of N, every row sourced both sides):**
+- N = their public feature list, one row per user-visible capability (authoring: element types, parametric families, constraints, relations /
+  regeneration; coordination: clash rules; drawings: sheets, tags, vector PDF/DXF; data: IFC round-trip, formats; AI: agent access via public APIs;
+  platform: CDE, pricing model). Source = URL + quote.
+- For each row, OUR state from the code: HAVE (file:line + a witness/§ line that proves it) · PARTIAL (what is missing) · NONE · NOT-OURS (outside
+  §STRATEGY-ASSEMBLE-HANDOFF by the owner's ruling — listed, not chased).
+- Where WE lead, say so with the same evidence (e.g. the signed replayable op-log, one kernel with the ERP, MIT, §EXPORT-SHAPE once measured).
+- Catch-up estimate per PARTIAL/NONE row: size (S/M/L) and the existing lane that would own it; NO new lane opened by the study itself.
+**Output:** `§TOP-STUDY RESULT <date>` appended here: the table, the counts (HAVE / PARTIAL / NONE / NOT-OURS of N), and at most five ranked
+catch-up proposals for the owner (each tied to §STRATEGY). The study builds nothing.
+**Order:** after §EXPORT-SHAPE's first measurement (same session may do both; §EXPORT-SHAPE first). Film 9 only TALKS about the result.
 
 ## §EXPORT-ROUNDTRIP — SPEC DRAFT 2026-11-08 (owner's queue item 2: "export gaps"). Measure first, then finish the spec, then code
 **Issue (measured in G2, §RESUME 2026-11-07, on the private set):** a walked export held 0 `IfcBuildingStorey` (everything sat directly in the building) and none of the 3,170 routed runs (0 swept solids, 0 ports). Only 2,323 of the DB's 6,461 elements came through the seed. So what the Modeller assembles does not reach the hand-off. Writer owner: `modeller/bonsai_ifc.js`; export entry `viewer_db_export.js` / the Export menu.
