@@ -265,8 +265,8 @@ def rooms(z, page, STYLE, words, K, sx, sy):
     """§75: pass 1 OCRs each region and adds the area labels it finds; §72's separators run again; pass 2 names each region -> [(ring px, name or None, text point px, m2)]"""
     def regions(Z, partial=False):
         S, _O = pw.combined(Z, partial, page < DARK if partial else None); lab, inside, _r = pw.label_regions(Z, S['+pass'])
-        return lab, {n: c for n, c in inside.items() if c['px'] / (sx * sy) >= 1.0}
-    lab, R = regions(z); tokens = []; added = []
+        return lab, {n: c for n, c in inside.items() if c['px'] / (sx * sy) >= 1.0}, S
+    lab, R, _S = regions(z); tokens = []; added = []
     for n, c in R.items(): tokens += region_tokens(page, lab, n, c['box'])
     for t, x0, y0, x1, y1 in tokens:
         mm_ = re.match(STYLE['area_label'], t)
@@ -275,7 +275,8 @@ def rooms(z, page, STYLE, words, K, sx, sy):
         if not any(abs(c[0] - q[1]) <= 20 and abs(c[1] - q[2]) <= 12 for q in list(z['at']) + added): added.append((a, c[0], c[1]))
     z2 = dict(z); z2['at'] = np.array(list(z['at']) + added, float).reshape(-1, 3)
     log(f"§CE_ROOMS pass 1: regions={len(R)} area labels the reader had={len(z['at'])} added={[a for a, _x, _y in added]}")
-    lab2, R2 = regions(z2, True); out = []
+    lab2, R2, S2 = regions(z2, True); out = []
+    infcuts = [(b, h) for b, _ax, h in S2.get('pass_how', []) if h in ('area', 'bare')]   # §82.3 rule 3: the writer's inferred boundaries
     for n, c in sorted(R2.items(), key=lambda kv: (kv[1]['box'][1], kv[1]['box'][0])):
         inside_ = [t for t in tokens if lab2[min((t[2] + t[4]) // 2, lab2.shape[0] - 1), min((t[1] + t[3]) // 2, lab2.shape[1] - 1)] == n]
         names = name_tokens(inside_ + region_tokens(page, lab2, n, c['box']), words)
@@ -284,14 +285,15 @@ def rooms(z, page, STYLE, words, K, sx, sy):
             labs = [(round(float(a), 2), float(x), float(y)) for a, x, y in z2['at'] if lab2[min(int(y), lab2.shape[0] - 1), min(int(x), lab2.shape[1] - 1)] == n]
             log(f"§CE_NAME_DIAG region m2={c['px'] / (sx * sy):.2f} labels={[(a, round(x), round(y)) for a, x, y in labs]} words={[(t, round(x), round(y), round(min((((x - lx) ** 2 + (y - ly) ** 2) ** 0.5 for _a, lx, ly in labs), default=-1))) for t, x, y in names]}")
         x0, y0, x1, y1 = c['box']; ring = [(x + x0, y + y0) for x, y in trace_mask(lab2[y0:y1 + 1, x0:x1 + 1] == n)]
-        out.append((ring, name, (names[0][1], names[0][2]) if names else None, c['px'] / (sx * sy)))
+        hows = sorted({h for (bx0, by0, bx1, by1), h in infcuts if (lab2[max(0, by0 - 2):by1 + 2, max(0, bx0 - 2):bx1 + 2] == n).any()})   # a cut that touches this ring
+        out.append((ring, name, (names[0][1], names[0][2]) if names else None, c['px'] / (sx * sy), '+'.join(hows) or None))
     return out
 
 def judge_rooms(key, R):
     """W-S75a: named rings against the page's areas; falsifier = the areas rotated among the names"""
-    def right(k): return [n for _r, n, _p, a in R if n in k and abs(a - k[n]) / k[n] <= 0.05]
+    def right(k): return [n for _r, n, _p, a, *_x in R if n in k and abs(a - k[n]) / k[n] <= 0.05]
     names = list(key); rot = {n: key[names[(i + 1) % len(names)]] for i, n in enumerate(names)}
-    got = right(key); wrong = [n for _r, n, _p, _a in R if n and n not in key]; off = [(n, round(a, 2), key[n]) for _r, n, _p, a in R if n in key and n not in got]
+    got = right(key); wrong = [n for _r, n, _p, _a, *_x in R if n and n not in key]; off = [(n, round(a, 2), key[n]) for _r, n, _p, a, *_x in R if n in key and n not in got]
     log(f"§CE_W-S75a rooms right={len(got)} of {len(key)} wrong_names={wrong} area_off={off} missing={[n for n in key if n not in got]} | falsifier (areas rotated) right={len(right(rot))} -> {'PASS' if len(got) >= 6 and not wrong and len(right(rot)) <= 2 else 'FAIL'}")
 
 def label_pairs(Z, C):
@@ -434,11 +436,14 @@ def main():
     # §75 named rooms on A-AREA (§L52): the importer makes an ifc_spaces row of each named ring
     R = rooms(z, np.asarray(load_plan(path, STYLE)[0]), STYLE, room_words(os.environ.get('BIM_OOTB', '/home/red1/bim-ootb')), K, sx, sy)
     nt = 0
-    for ring, name, at, a in R:
-        body += lw('A-AREA', [(mx(x), -my(y)) for x, y in ring])
+    nd = 0
+    for ring, name, at, a, how in R:
+        ly = 'A-AREA-DFLT' if how else 'A-AREA'   # §82.3 a boundary the writer inferred (chosen by the printed areas, or no line drawn): yellow in the Modeller
+        body += lw(ly, [(mx(x), -my(y)) for x, y in ring]); nd += 1 if how else 0
+        if how: log(f"§CE_ROOM_INFERRED ring={name or '(unnamed)'} m2={a:.2f} cut={how} (A-AREA-DFLT)")
         if name:
             enc = ''.join(ch if ord(ch) < 128 else '\\U+%04X' % ord(ch) for ch in name)
-            body += ['0', 'TEXT', '8', 'A-AREA', '10', f'{mx(at[0]):.1f}', '20', f'{-my(at[1]):.1f}', '30', '0', '40', '150', '1', enc]; nt += 1
+            body += ['0', 'TEXT', '8', ly, '10', f'{mx(at[0]):.1f}', '20', f'{-my(at[1]):.1f}', '30', '0', '40', '150', '1', enc]; nt += 1; nd += 1 if how else 0
         log(f"§CE_ROOM {name or '(unnamed: no room is made)'} {a:.2f} m2 corners={len(ring)}")
     if 'rooms-key' in opt: judge_rooms(json.load(open(opt['rooms-key'])), R)
     std = os.path.join(out, 'std')
@@ -449,7 +454,8 @@ def main():
     if wins: want['A-GLAZ'] = len(wins)
     if doors: want['A-DOOR'] = len(doors)
     if loops: want['A-FLOR-OTLN'] = len(loops)
-    if R: want['A-AREA'] = len(R) + nt
+    if R and len(R) + nt - nd: want['A-AREA'] = len(R) + nt - nd
+    if nd: want['A-AREA-DFLT'] = nd
     sheets_ok.append(write(std, 'plan_eg.dxf', body, want))
     # ---- elevations: none (§82.1): the catalogue prints no elevation; the Modeller's plan-only path (DXF2BIM §L55) gives the heights, yellow ----
     # ---- roof: one gable roof over the envelope, ridge along the longer side ----
