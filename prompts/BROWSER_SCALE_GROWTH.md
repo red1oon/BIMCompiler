@@ -10,6 +10,33 @@ judged nothing must print `INCONCLUSIVE`, never `PASS` (CLAUDE.md PRIMAL LAW 4).
 copy its tables. The civil-road memory spec `prompts/CIVIL_HIGHWAY_JELAPANG.md` §MEM_GROWTH (M1–M4) already exists; this file
 sits above it, adds the Hospital-side numbers, and does not restate its text.
 
+## ▶ RESUME HERE — "resume perf" — 2026-12-12 CLOSE (read this first; the 2026-12-11 block below is older)
+**LIVE (verified on github.io):** #3931 SIL/MEP fast (was stuck behind 3 Pages deploy timeouts, GitHub side) · #3934 §STREAM_END_ONCE ·
+#3937 §STREAM_BUDGET (stream frame p50 244 → 43 ms) · #3938 §FLUSH_OWN_FRAME · #3939 §BATCH_APPEND (Hospital draws 5,174 → 3,570, same
+look) — sw v1996. D4b (instanced → batched) PARKED by the owner.
+**OPEN, in order (branches pushed or local worktrees; each has its spec + witness in this file or the named one):**
+1. **§BATCH_APPEND memory regression — LIVE, fix not landed.** #3939 kept ×1.5 growth slack AND pushed merged meshes past 65,535 vertices
+   (index 16 → 32 bit): phone Hospital heap 853 → 991 MB, scene index 92 → 128 MB. Fix on `/tmp/wt-perf-d4s` (branch `perf/wi8-d4a-shrink`,
+   NOT pushed at this write): shrink grown meshes at stream end (`§BATCH_SHRINK`) + never grow a 16-bit-index mesh past 65,535; W-BATCH-APPEND
+   now also judges `§MEM_LEDGER sceneMB` (≤ +1 %) and GC-settled heap (≤ +2 %). Its re-run was queued at close — read `d4s2` result
+   or re-run `PORT=… node viewer/tests/witness_batch_append.js --run LOG`. If it still fails memory: gate §BATCH_APPEND off on phones.
+2. **WI-3 §NORM16 phones** — branch `perf/wi3-norm16-phone-v2` (pushed): the "stall" did NOT reproduce on main (angle step 0.48 s);
+   W-NORM16 PASS before D4a (phone Hospital heap 853 → 692 MB, normals halved, maxDeg 0.0015°, picks identical). With D4a merged the H_N16
+   load's evaluate timed out — re-run after item 1 lands (likely the same growth path); then bump + PR.
+3. **§PHONE_AUTO_CULL** (owner asked again 2026-12-12; spec amendment in `prompts/MOBILE_PERF.md`): code on `perf/phone-auto-occlusion`
+   (local worktree `/tmp/wt-phone-occl`, NOT pushed): phone gate 2,000, `'o'` arms itself at stream end, `'o'` off = session opt-out,
+   frustum DLOD stays off on phones (§S274). W-PHONE-AUTO-CULL INCONCLUSIVE: both the auto AND the baseline phone loads died in the
+   witness's own camera-stop step (full paints at Pixel-5 DPR on the CPU renderer) → lighten the witness (small pixel ratio, count drawn
+   objects instead of a paint), re-run, then PR.
+4. **§SW_RESUME_CHECK** (owner: phone never auto-updates) — spec in bim-compiler `prompts/GLASSBOWL_SWUPDATE.md`; code + W-SW-RESUME on
+   `/tmp/wt-sw-resume` (branch `fix/sw-resume-check`, NOT pushed): `registration.update()` on visible / online / 30 min. Its A/B run
+   (main must say WRONG, fix PASS) was queued at close.
+5. Then the older queue below: WI-4c (cache DBs > 400 MB), the 40–60 s post-stream freeze on the CPU renderer, §FED-BENCH.
+**NL work done in this session** (owner's checks: "off" word, free-walk words, mic echo-cancel off, hold-to-talk on the dot) is recorded
+in bim-ootb `prompts/NLP_GUIDED_CATEGORIES.md` "RESUME NL — 2026-12-12" with ⚡ PERF NOTES for NL sessions.
+**Rules learned today:** another session holds `/tmp/claude-1000/s/515963411843/scratchpad/browser.lock` — queue headless runs on it
+(`flock`), never overlap; a timing A/B is valid only inside one window; a witness that pins look + draws must also pin MEMORY (#3939 slipped).
+
 ## ▶ RESUME HERE — "resume perf" (rewritten at session close 2026-12-11; owner: "it is like back to normal")
 **State:** memory WI-0/WI-1/WI-4 LIVE (Hospital heap 1,600 → 949 MB, LTU 2,166 → 1,549 MB); loading regressions found by a history
 sweep and fixed: `§DUP_SHELL_FAST` #3930 (LTU pre-mesh freeze 17.7 → 2.8 s) and `§SIL_FAST` + `§MEP_SMOOTH_FAST` #3931 (Hospital first
