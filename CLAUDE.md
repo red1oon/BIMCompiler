@@ -250,6 +250,12 @@ Before ending, update PROGRESS.md with:
 - **OCI MIME Rule:** EVERY `oci os object put` MUST include `--content-type` — OCI does NOT infer it from the extension; omitting it → `X-Content-Type-Options: nosniff` block + silent script failure. Full MIME table: `deploy/OCI_UPLOAD.md §RULES`.
 - **Spec-First (ALL work):** Spec before code, spec before tests, spec before prompts. No implementation without a written spec section. New features: witness claim first, then implement.
 - **Tests expose issues:** Every test must name the issue it proves or disproves. A test that passes without revealing whether the issue is solved is not a test.
+- **Prior-art check before building anything new (owner 2026-12-11: "Yes and we often ask for it anyway"):** before a new design,
+  module, file format or algorithm, search for who already did it: (1) this repo and the owner's forks — `~/IfcOpenShell` branch
+  `feature/IFC4_DB` CONTAINS upstream IfcOpenShell, so upstream code sits on disk; (2) upstream projects (`gh api`, `git log`);
+  (3) the web. Cite what was found (path / commit / URL), or say "none found in N searches — not proof of absence". Why: Ifc2Sql
+  (IFC→SQLite, Dion Moult, 9 Jun 2023) sat inside our own fork from the first commit (Oct 2025) and was first named Dec 2026;
+  an AI answers the task it is given and does not look around unless told (`prompts/FILM_HOW_DOES_AI_THINK.md` §V2).
 - **Verify a code claim before it's load-bearing (2026-08-18):** Before a code-behavior claim drives
   a decision — dispatching on it, telling the user it's proven — re-read the file:lines and cite
   them, unless already read this same turn. Don't re-verify casual mentions. Sibling:

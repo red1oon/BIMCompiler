@@ -1,8 +1,8 @@
-§TRAIN_FIT source 19pt
-§TRAIN_CARD 0 video tao_glimpse.mp4 ss=0 t=6.21 D=6.21 voice=None gain_db=8.3
+§TRAIN_FIT source 22pt
+§TRAIN_CARD 16 video p_roads3.mp4 ss=0 t=17.52 D=17.52 voice=16.417 gain_db=7.8
 §TRAIN_GUEST_CAPTIONS lines=2 cards=1
-§TRAIN_SUBS lines=58 file=/home/red1/.cache/film_ai_think_work/train_subs.ass
-§TRAIN cards=17 T=359.53 out=/home/red1/Videos/How_Does_AI_Think_P1_EN_v1_2026-12-11.mp4
+§TRAIN_SUBS lines=66 file=/home/red1/.cache/film_ai_think_work/train_subs.ass
+§TRAIN cards=20 T=437.80 out=/home/red1/Videos/How_Does_AI_Think_P1_EN_v2_2026-12-11.mp4
 §TRAIN_SLOT 0 play=0.80-7.01 kicker="NOV 2026  ·  TERENCE TAO"
 §TRAIN_SLOT 1 play=7.81-22.49 kicker="BIM-OOTB  ·  A SHORT FILM"
 §TRAIN_SLOT 2 play=23.29-45.93 kicker="24 SEP 1929  ·  THE BLIND FLIGHT"
@@ -15,9 +15,12 @@
 §TRAIN_SLOT 9 play=189.86-216.78 kicker="4 FEB 2026  ·  THE TURN"
 §TRAIN_SLOT 10 play=217.58-250.56 kicker="MAR 2026  ·  THE ROSETTA STONE"
 §TRAIN_SLOT 11 play=251.36-267.62 kicker="30 MAR 2026  ·  THE LOG THAT SAW"
-§TRAIN_SLOT 12 play=268.42-301.93 kicker="LOOKING BACK  ·  WHERE THE HELL LIVED"
-§TRAIN_SLOT 13 play=302.73-320.65 kicker="NOV 2025 – APR 2026  ·  COHERENT IN BONSAI"
-§TRAIN_SLOT 14 play=321.45-336.03 kicker="APR 2026  ·  TERENCE TAO, AGAIN"
-§TRAIN_SLOT 15 play=336.83-348.93 kicker="THE PATTERN"
-§TRAIN_SLOT 16 play=349.73-358.73 kicker="CREDITS"
+§TRAIN_SLOT 12 play=268.42-286.33 kicker="NOV 2025 – APR 2026  ·  COHERENT IN BONSAI"
+§TRAIN_SLOT 13 play=287.13-320.65 kicker="LOOKING BACK  ·  WHERE THE HELL LIVED"
+§TRAIN_SLOT 14 play=321.45-358.24 kicker="12 APR 2026  ·  OUR ROAD"
+§TRAIN_SLOT 15 play=359.04-380.60 kicker="11–18 APR 2026  ·  DION'S ROAD"
+§TRAIN_SLOT 16 play=381.40-398.92 kicker="TODAY  ·  TWO SIDES OF THE CUT"
+§TRAIN_SLOT 17 play=399.72-414.30 kicker="APR 2026  ·  TERENCE TAO, AGAIN"
+§TRAIN_SLOT 18 play=415.10-427.20 kicker="THE PATTERN"
+§TRAIN_SLOT 19 play=428.00-437.00 kicker="CREDITS"
 §TRAIN_LOUD I=-16.9 LUFS

@@ -45,7 +45,8 @@
     "IFC": "I. F. C.",
     "IfcOpenShell": "I. F. C. Open Shell",
     "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta"
+    "Quanta": "Kwanta",
+    "R-tree": "R tree"
    }
   },
   {
@@ -70,7 +71,8 @@
     "IFC": "I. F. C.",
     "IfcOpenShell": "I. F. C. Open Shell",
     "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta"
+    "Quanta": "Kwanta",
+    "R-tree": "R tree"
    }
   },
   {
@@ -94,7 +96,8 @@
     "IFC": "I. F. C.",
     "IfcOpenShell": "I. F. C. Open Shell",
     "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta"
+    "Quanta": "Kwanta",
+    "R-tree": "R tree"
    }
   },
   {
@@ -117,7 +120,8 @@
     "IFC": "I. F. C.",
     "IfcOpenShell": "I. F. C. Open Shell",
     "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta"
+    "Quanta": "Kwanta",
+    "R-tree": "R tree"
    }
   },
   {
@@ -144,7 +148,8 @@
     "IFC": "I. F. C.",
     "IfcOpenShell": "I. F. C. Open Shell",
     "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta"
+    "Quanta": "Kwanta",
+    "R-tree": "R tree"
    }
   },
   {
@@ -170,7 +175,8 @@
     "IFC": "I. F. C.",
     "IfcOpenShell": "I. F. C. Open Shell",
     "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta"
+    "Quanta": "Kwanta",
+    "R-tree": "R tree"
    }
   },
   {
@@ -194,7 +200,8 @@
     "IFC": "I. F. C.",
     "IfcOpenShell": "I. F. C. Open Shell",
     "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta"
+    "Quanta": "Kwanta",
+    "R-tree": "R tree"
    }
   },
   {
@@ -216,7 +223,8 @@
     "IFC": "I. F. C.",
     "IfcOpenShell": "I. F. C. Open Shell",
     "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta"
+    "Quanta": "Kwanta",
+    "R-tree": "R tree"
    }
   },
   {
@@ -240,7 +248,8 @@
     "IFC": "I. F. C.",
     "IfcOpenShell": "I. F. C. Open Shell",
     "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta"
+    "Quanta": "Kwanta",
+    "R-tree": "R tree"
    }
   },
   {
@@ -264,7 +273,8 @@
     "IFC": "I. F. C.",
     "IfcOpenShell": "I. F. C. Open Shell",
     "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta"
+    "Quanta": "Kwanta",
+    "R-tree": "R tree"
    }
   },
   {
@@ -286,7 +296,32 @@
     "IFC": "I. F. C.",
     "IfcOpenShell": "I. F. C. Open Shell",
     "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta"
+    "Quanta": "Kwanta",
+    "R-tree": "R tree"
+   }
+  },
+  {
+   "kicker": "NOV 2025 \u2013 APR 2026  \u00b7  COHERENT IN BONSAI",
+   "headline": "one place for coordinates",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/ai_think/p_bonsai.mp4",
+    "ss": 0,
+    "t": null
+   },
+   "source": "IfcOpenShell fork 15e83cd22 (coordinate_utils.py) \u00b7 bim-compiler 5306ad9ed (reads IFC LENGTHUNIT) \u00b7 2bb9335ed (\">7K objects hangs viewport\")",
+   "say": [
+    "M: Inside Blender and Bonsai, it finally held together. One module for coordinates, with a test that guards it.",
+    "M: And the file's own unit, read once from the file, never guessed.",
+    "M: Then Blender itself hit a ceiling: more than seven thousand objects hung the viewport."
+   ],
+   "pron": {
+    "SQLite": "S. Q. Lite",
+    "IFC": "I. F. C.",
+    "IfcOpenShell": "I. F. C. Open Shell",
+    "\"convert to mm\"": "convert to millimetres",
+    "Quanta": "Kwanta",
+    "R-tree": "R tree"
    }
   },
   {
@@ -310,30 +345,79 @@
     "IFC": "I. F. C.",
     "IfcOpenShell": "I. F. C. Open Shell",
     "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta"
+    "Quanta": "Kwanta",
+    "R-tree": "R tree"
    }
   },
   {
-   "kicker": "NOV 2025 \u2013 APR 2026  \u00b7  COHERENT IN BONSAI",
-   "headline": "one place for coordinates",
+   "kicker": "12 APR 2026  \u00b7  OUR ROAD",
+   "headline": "boxes first, shapes when asked",
    "media": {
     "type": "video",
-    "path": "/home/red1/Videos/film_assets/ai_think/p_bonsai.mp4",
+    "path": "/home/red1/Videos/film_assets/ai_think/p_roads1.mp4",
     "ss": 0,
     "t": null
    },
-   "source": "IfcOpenShell fork 15e83cd22 (coordinate_utils.py) \u00b7 bim-compiler 5306ad9ed (reads IFC LENGTHUNIT) \u00b7 2bb9335ed (\">7K objects hangs viewport\")",
+   "source": "Ifc2Sql: no spatial index (v0.8.0) \u00b7 our fork d30a52176 (Oct 2025) \u00b7 bim-compiler 060d67e79, 2bb9335ed, 5c26801b3 (sources.log)",
    "say": [
-    "M: Inside Blender and Bonsai, it finally held together. One module for coordinates, with a test that guards it.",
-    "M: And the file's own unit, read once from the file, never guessed.",
-    "M: Then Blender itself hit a ceiling: more than seven thousand objects hung the viewport."
+    "M: But not knowing cut both ways. That 2023 mirror had no spatial index. It was made for editing, not for a million things on one screen.",
+    "M: Ours was spatial from the first week: boxes, and an R-tree, to find clashes across models. So when Blender choked, I asked Claude Code to break the ceiling.",
+    "M: Instancing alone still hung. On the twelfth of April 2026, in Blender, an R-tree broke it: a million elements on screen as boxes in under thirteen seconds, real shapes loaded only when asked."
    ],
    "pron": {
     "SQLite": "S. Q. Lite",
     "IFC": "I. F. C.",
     "IfcOpenShell": "I. F. C. Open Shell",
     "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta"
+    "Quanta": "Kwanta",
+    "R-tree": "R tree"
+   }
+  },
+  {
+   "kicker": "11\u201318 APR 2026  \u00b7  DION'S ROAD",
+   "headline": "a new viewer, the same week",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/ai_think/p_roads2.mp4",
+    "ss": 0,
+    "t": null
+   },
+   "source": "IfcOpenShell upstream d33055bb7 (11 Apr plan), ed6e8d831 (18 Apr benchmark) \u00b7 Bonsai Viewer docs \u00b7 Claude co-author lines via GitHub API",
+   "say": [
+    "F: And Dion?",
+    "M: The day before, he had started a new viewer, now Bonsai Viewer, aiming at a million objects. A week later it orbited a scene of a million instances at about fifty frames a second, drawing every triangle.",
+    "M: Both of us wrote with Claude. The same AI, the same week, two different roads."
+   ],
+   "pron": {
+    "SQLite": "S. Q. Lite",
+    "IFC": "I. F. C.",
+    "IfcOpenShell": "I. F. C. Open Shell",
+    "\"convert to mm\"": "convert to millimetres",
+    "Quanta": "Kwanta",
+    "R-tree": "R tree"
+   }
+  },
+  {
+   "kicker": "TODAY  \u00b7  TWO SIDES OF THE CUT",
+   "headline": "how the two roads differ now",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/ai_think/p_roads3.mp4",
+    "ss": 0,
+    "t": null
+   },
+   "source": "Bonsai Viewer docs (\"fast model viewing rather than authoring\") \u00b7 Bonsai modules sequence, cost, clash \u00b7 BIM-OOTB live",
+   "say": [
+    "M: Today his viewer draws every triangle. Bonsai, inside Blender, has 4D and clash detection. Ours keeps the model, its questions, 4D, 5D and the ERP in one file, in a browser tab.",
+    "M: That is the other side of the cut."
+   ],
+   "pron": {
+    "SQLite": "S. Q. Lite",
+    "IFC": "I. F. C.",
+    "IfcOpenShell": "I. F. C. Open Shell",
+    "\"convert to mm\"": "convert to millimetres",
+    "Quanta": "Kwanta",
+    "R-tree": "R tree"
    }
   },
   {
@@ -355,7 +439,8 @@
     "IFC": "I. F. C.",
     "IfcOpenShell": "I. F. C. Open Shell",
     "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta"
+    "Quanta": "Kwanta",
+    "R-tree": "R tree"
    }
   },
   {
@@ -379,7 +464,8 @@
     "IFC": "I. F. C.",
     "IfcOpenShell": "I. F. C. Open Shell",
     "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta"
+    "Quanta": "Kwanta",
+    "R-tree": "R tree"
    }
   },
   {
@@ -411,7 +497,7 @@
       "#F3EEE8"
      ],
      [
-      "Dion Moult, IfcOpenShell / Bonsai \u00b7 our git history: IfcOpenShell fork, 2Dto3D, bim-compiler",
+      "Dion Moult, IfcOpenShell / Bonsai / Bonsai Viewer \u00b7 our git history: IfcOpenShell fork, 2Dto3D, bim-compiler",
       20,
       "#F3EEE8"
      ],

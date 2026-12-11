@@ -8,8 +8,10 @@ P = os.path.expanduser('~/Videos/film_assets/ai_think/'); PD = os.path.expanduse
 OFFW, GREY = '#F3EEE8', '#8a94a6'
 def video(p, ss=0, t=None): return {'type': 'video', 'path': p, 'ss': ss, 't': t}
 def text(lines): return {'type': 'text', 'lines': lines}
-PRON = {'SQLite': 'S. Q. Lite', 'IFC': 'I. F. C.', 'IfcOpenShell': 'I. F. C. Open Shell', '"convert to mm"': 'convert to millimetres', 'Quanta': 'Kwanta'}   # whole-phrase keys only: voice.py replaces substrings (a bare 'mm' would hit "commit")
-X = words(M['h1_x'])                                   # "one thousand" — the factor every /1000 commit names
+PRON = {'SQLite': 'S. Q. Lite', 'IFC': 'I. F. C.', 'IfcOpenShell': 'I. F. C. Open Shell', '"convert to mm"': 'convert to millimetres', 'Quanta': 'Kwanta', 'R-tree': 'R tree'}   # whole-phrase keys only: voice.py replaces substrings (a bare 'mm' would hit "commit")
+X = words(M['h1_x'])
+def MIL(n): return 'a million' if n == 1 else f'{words(n)} million'
+def DAYS(n, w): return {1: f'The day {w}', 7: f'A week {w}'}.get(n, f'{words(n).capitalize()} days {w}')                                   # "one thousand" — the factor every /1000 commit names
 cards = [
  dict(kicker='NOV 2026  ·  TERENCE TAO', headline='Conversations with Tyler, Ep. 296', media=video(PD + 'tao_glimpse.mp4'),
       source='conversationswithtyler.com/episodes/terence-tao (11 Nov 2026) · clip via a YouTube Short · words checked against the episode transcript',
@@ -68,17 +70,31 @@ cards = [
       source='bim-compiler d2d8c2043 (fleet GEO summary) · 2b2eb9d71 "the GEO log diagnosed all three anomalies without manual debugging"',
       say=[f'M: By the end of March, the log itself was an instrument. {words(M["h14_of"]).capitalize()} buildings were walked, and {words(M["h14_zero"])} drifted by zero.',
            f'M: One of the others was off by {about(M["h14_m"])} metres: the same part walked twice. The log showed it. No debugging.']),
+ dict(kicker='NOV 2025 – APR 2026  ·  COHERENT IN BONSAI', headline='one place for coordinates', media=video(P + 'p_bonsai.mp4'),
+      source='IfcOpenShell fork 15e83cd22 (coordinate_utils.py) · bim-compiler 5306ad9ed (reads IFC LENGTHUNIT) · 2bb9335ed (">7K objects hangs viewport")',
+      say=['M: Inside Blender and Bonsai, it finally held together. One module for coordinates, with a test that guards it.',
+           'M: And the file\'s own unit, read once from the file, never guessed.',
+           f'M: Then Blender itself hit a ceiling: more than {words(M["h16_obj"])} objects hung the viewport.']),
  dict(kicker='LOOKING BACK  ·  WHERE THE HELL LIVED', headline='in the seams', media=video(P + 'p_seams.mp4'),
       source=f'our reading of §HELL · IfcOpenShell ed990c3e8, Dion Moult, {dmy(M["r0_date"]).title()}: "storage of IFC in MySQL and SQLite"',
       say=['M: Looking back, the hell lived in the seams: between what one piece of code wrote, and what the next one assumed.',
            'M: Which unit? Which origin? Nothing said, so every reader guessed. And the model could not see that the guess was wrong.',
            f'M: And honestly, part of it was avoidable. In June 2023, Dion Moult had already put IFC into SQLite in IfcOpenShell, in the open, {about(M["r0_years"])} years before we started.',
            'M: We invented our own form, and paid at every joint.']),
- dict(kicker='NOV 2025 – APR 2026  ·  COHERENT IN BONSAI', headline='one place for coordinates', media=video(P + 'p_bonsai.mp4'),
-      source='IfcOpenShell fork 15e83cd22 (coordinate_utils.py) · bim-compiler 5306ad9ed (reads IFC LENGTHUNIT) · 2bb9335ed (">7K objects hangs viewport")',
-      say=['M: Inside Blender and Bonsai, it finally held together. One module for coordinates, with a test that guards it.',
-           'M: And the file\'s own unit, read once from the file, never guessed.',
-           f'M: Then Blender itself hit a ceiling: more than {words(M["h16_obj"])} objects hung the viewport.']),
+ dict(kicker='12 APR 2026  ·  OUR ROAD', headline='boxes first, shapes when asked', media=video(P + 'p_roads1.mp4'),
+      source='Ifc2Sql: no spatial index (v0.8.0) · our fork d30a52176 (Oct 2025) · bim-compiler 060d67e79, 2bb9335ed, 5c26801b3 (sources.log)',
+      say=['M: But not knowing cut both ways. That 2023 mirror had no spatial index. It was made for editing, not for a million things on one screen.',
+           'M: Ours was spatial from the first week: boxes, and an R-tree, to find clashes across models. So when Blender choked, I asked Claude Code to break the ceiling.',
+           f'M: Instancing alone still hung. On the twelfth of April 2026, in Blender, an R-tree broke it: {MIL(M["x3_mil"])} elements on screen as boxes in under {words(M["x3_s"])} seconds, real shapes loaded only when asked.']),
+ dict(kicker="11–18 APR 2026  ·  DION'S ROAD", headline='a new viewer, the same week', media=video(P + 'p_roads2.mp4'),
+      source='IfcOpenShell upstream d33055bb7 (11 Apr plan), ed6e8d831 (18 Apr benchmark) · Bonsai Viewer docs · Claude co-author lines via GitHub API',
+      say=['F: And Dion?',
+           f'M: {DAYS(M["x_days_his_start_to_our_rtree"], "before")}, he had started a new viewer, now Bonsai Viewer, aiming at {MIL(M["x4_mil"])} objects. {DAYS(M["x_days_his_bench"], "later")} it orbited a scene of {MIL(round(M["x5_mil"]))} instances at about {words(int(round(M["x5_fps"], -1)))} frames a second, drawing every triangle.',
+           'M: Both of us wrote with Claude. The same AI, the same week, two different roads.']),
+ dict(kicker='TODAY  ·  TWO SIDES OF THE CUT', headline='how the two roads differ now', media=video(P + 'p_roads3.mp4'),
+      source='Bonsai Viewer docs ("fast model viewing rather than authoring") · Bonsai modules sequence, cost, clash · BIM-OOTB live',
+      say=['M: Today his viewer draws every triangle. Bonsai, inside Blender, has 4D and clash detection. Ours keeps the model, its questions, 4D, 5D and the ERP in one file, in a browser tab.',
+           'M: That is the other side of the cut.']),
  dict(kicker='APR 2026  ·  TERENCE TAO, AGAIN', headline='in Quanta Magazine', media=video(P + 'p_tao2.mp4'),
       source='Quanta Magazine, "The AI Revolution in Math Has Arrived", K. Kakaes, 13 Apr 2026 (his words as quoted there)',
       say=['F: Terence Tao again, in Quanta Magazine: AI without validation is too unreliable to be of use in any serious application.',
@@ -92,7 +108,7 @@ cards = [
                   ['Terence Tao in Quanta Magazine (K. Kakaes, 13 Apr 2026)', 20, OFFW],
                   ['IEEE Milestone: First Blind Takeoff, Flight and Landing, 1929 (ETHW) · Smithsonian NASM, Sperry artificial horizon', 20, OFFW],
                   ['Buster Keaton, Steamboat Bill, Jr. (1928), public domain, via Wikimedia Commons', 20, OFFW],
-                  ['Dion Moult, IfcOpenShell / Bonsai · our git history: IfcOpenShell fork, 2Dto3D, bim-compiler', 20, OFFW],
+                  ['Dion Moult, IfcOpenShell / Bonsai / Bonsai Viewer · our git history: IfcOpenShell fork, 2Dto3D, bim-compiler', 20, OFFW],
                   ['drawings are illustrations of real failures, not screenshots', 20, GREY],
                   ['the two voices in this film are synthetic', 20, GREY]])),
 ]

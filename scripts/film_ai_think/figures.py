@@ -7,7 +7,7 @@ def _rows():
     R = {m.group(1): m.group(2) for m in re.finditer(r'§S_ROW (\S+) .*?\n(.*?)§S_END \1', s, re.S)}
     return s, R
 S, R = _rows()
-def when(r): return dt.datetime.strptime(re.search(r'§S_WHEN (\S+ \S+)', R[r]).group(1), '%Y-%m-%d %H:%M:%S')
+def when(r): return dt.datetime.strptime(re.search(r'§S_WHEN (\S+ \S+ \S+)', R[r]).group(1), '%Y-%m-%d %H:%M:%S %z')
 def g(r, p, cast=str): return cast(re.search(p, R[r]).group(1))
 num = lambda x: int(x.replace(',', ''))
 M = dict(
@@ -29,6 +29,13 @@ M = dict(
 D = {k: when(k) for k in R}
 M.update(h7_h8_days=(D['H8'].date() - D['H7'].date()).days, h12_h13_days=(D['H13'].date() - D['H12'].date()).days,
          r0_date=D['R0'], first_ours=dt.datetime.strptime(re.search(r'§S_FIRST_OURS (\S+)', S).group(1), '%Y-%m-%d'), date=re.search(r'§S_DATE (\S+)', S).group(1))
+M.update(x3_mil=g('X3b', r'(\d+)M elements, <\d+s load', int), x3_s=g('X3b', r'M elements, <(\d+)s load', int),
+         x5_fps=g('X5', r'Both combined:\s+([\d.]+) fps', float), x5_mil=g('X5', r'from ([\d.]+)M-instance scene', float),
+         x4_mil=int(re.search(r'§S_X4_PLAN .*?up to (\d+) million', S).group(1)), x4_fps=int(re.search(r'§S_X4_PLAN .*?at (\d+) fps', S).group(1)),
+         x1_hits=int(re.search(r'§S_X1_IFC2SQL .*?spatial_index_hits=(\d+)', S).group(1)),
+         x6_n=int(re.search(r'to_20apr=(\d+)', S).group(1)), x6_c=int(re.search(r'to_20apr_claude=(\d+)', S).group(1)),
+         x_days_his_start_to_our_rtree=(D['X3b'].astimezone(dt.timezone.utc).date() - D['X4b'].astimezone(dt.timezone.utc).date()).days,
+         x_days_his_bench=(D['X5'].astimezone(dt.timezone.utc).date() - D['X4b'].astimezone(dt.timezone.utc).date()).days)
 M['r0_years'] = (M['first_ours'] - M['r0_date'].replace(tzinfo=None)).days / 365.25
 ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
 TENS = 'twenty thirty forty fifty sixty seventy eighty ninety'.split()

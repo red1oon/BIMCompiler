@@ -10,11 +10,14 @@
 §FILM_ASR_SLOT 9 doolittle had an artificial horizon, a gyro, an altimeter, and a radio beam. so we built our own instruments. in february 2026 came the first check that finds a misplaced building with arithmetic, with nobody looking. on its first run, 98 parts sat at the origin while their shapes were somewhere else. a check instead of eyes. yes, if it cannot see, it must measure.
 §FILM_ASR_SLOT 10 i took real buildings as rosetta stones, take each one apart into a recipe, put it back together and compare every element with the original. in march, on two houses of 55 and 1 ,099 elements, the difference was zero. eleven days later, a test found what no one had seen. all 48 ,428 elements of a terminal building shifted by about 160 meters. invisible on screen, obvious to the test.
 §FILM_ASR_SLOT 11 by the end of march, the log itself was an instrument. twenty -four buildings were walked, and twenty -two drifted by zero. one of the others was off by nearly twelve meters. the same part walked twice. the log showed it, no debugging.
-§FILM_ASR_SLOT 12 looking back, the hell lived in the seams, between what one piece of code wrote and what the next one assumed, which unit, which origin, nothing said so every reader guessed, and the model could not see that the guess was wrong, and honestly part of it was avoidable. in june 2023, dionne molt had already put i, fc, into sq, light in i, fc, open shell in the open just over two years before we started. we invented our own form and paid at every joint.
-§FILM_ASR_SLOT 13 inside blender and bonsai, it finally held together. one module for coordinates with a test that guards it, and the file's own unit, read once from the file, never guessed. then blender itself hit a ceiling. more than 7 ,000 objects hung the viewport.
-§FILM_ASR_SLOT 14 terence tao again, in quanta magazine, ai without validation is too unreliable to be of use in any serious application. that is our answer. it does not see so it must measure. tests logs witnesses.
-§FILM_ASR_SLOT 15 doolittle never saw the runway. he landed anyway because he trusted his instruments. the model never learned to see. we stopped asking it to look. next, the jump to the browser.
-§FILM_ASR_SLOT 16 you
+§FILM_ASR_SLOT 12 inside blender and bonsai, it finally held together. one module for coordinates with a test that guards it, and the file's own unit, read once from the file, never guessed. then blender itself hit a ceiling. more than 7 ,000 objects hung the viewport.
+§FILM_ASR_SLOT 13 looking back, the hell lived in the seams, between what one piece of code wrote and what the next one assumed, which unit, which origin, nothing said so every reader guessed, and the model could not see that the guess was wrong, and honestly part of it was avoidable. in june 2023, dionne molt had already put i, fc, into sq, light in i, fc, open shell in the open just over two years before we started. we invented our own form and paid at every joint.
+§FILM_ASR_SLOT 14 but not knowing cut both ways. that 2023 mirror had no spatial index. it was made for editing, not for a million things on one screen. hours was spatial from the first week. boxes and an r -tree to find clashes across models. so when blender choked, i asked claude code to break the ceiling. instancing alone still hung. on the 12th of april, 2026, in blender, an r -tree broke it, a million elements on screen as boxes in under 13 seconds, real shapes loaded only when asked.
+§FILM_ASR_SLOT 15 the day before, he had started a new viewer, now bonsai viewer, aiming at a million objects. a week later, it orbited a scene of a million instances at about 50 frames a second, drawing every triangle. both of us wrote with claude, the same ai the same week, two different roads.
+§FILM_ASR_SLOT 16 today, his viewer draws every triangle. bonsai, inside blender, has 4d and clash detection. ours keeps the model its questions, 4d, 5d, and the erp in one file, in a browser tab. that is the other side of the cut.
+§FILM_ASR_SLOT 17 terence tao again, in quanta magazine. ai without validation is too unreliable to be of use in any serious application. that is our answer. it does not see so it must measure. tests, logs, witnesses.
+§FILM_ASR_SLOT 18 doolittle never saw the runway. he landed anyway because he trusted his instruments. the model never learned to see. we stopped asking it to look. next, the jump to the browser.
+§FILM_ASR_SLOT 19 you
 §FILM_ASR FOUND "without understanding" at 1.9s card=0 slot=0.8-7.0
 §FILM_ASR FOUND "cannot see" at 15.6s card=1 slot=7.8-22.5
 §FILM_ASR FOUND "instruments alone" at 38.3s card=2 slot=23.3-45.9
@@ -27,8 +30,11 @@
 §FILM_ASR FOUND "must measure" at 215.3s card=9 slot=189.9-216.8
 §FILM_ASR FOUND "48,428|forty-eight thousand|forty eight thousand" at 239.1s card=10 slot=217.6-250.6
 §FILM_ASR FOUND "no debugging" at 266.0s card=11 slot=251.4-267.6
-§FILM_ASR FOUND "dion" at 287.4s card=12 slot=268.4-301.9
-§FILM_ASR FOUND "ceiling" at 316.1s card=13 slot=302.7-320.6
-§FILM_ASR FOUND "without validation" at 325.0s card=14 slot=321.4-336.0
-§FILM_ASR FOUND "jump to the browser" at 347.0s card=15 slot=336.8-348.9
-§FILM_ASR_SUMMARY 16/16 key phrases inside their slots · words=834
+§FILM_ASR FOUND "dion" at 306.1s card=13 slot=287.1-320.6
+§FILM_ASR FOUND "ceiling" at 281.8s card=12 slot=268.4-286.3
+§FILM_ASR FOUND "broke it" at 349.4s card=14 slot=321.4-358.2
+§FILM_ASR FOUND "two different roads" at 378.8s card=15 slot=359.0-380.6
+§FILM_ASR FOUND "browser tab" at 395.4s card=16 slot=381.4-398.9
+§FILM_ASR FOUND "without validation" at 403.2s card=17 slot=399.7-414.3
+§FILM_ASR FOUND "jump to the browser" at 425.3s card=18 slot=415.1-427.2
+§FILM_ASR_SUMMARY 19/19 key phrases inside their slots · words=1015
