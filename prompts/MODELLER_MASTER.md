@@ -84,7 +84,7 @@ is ours" ⇒ aligned; move it from ⛔ to the queue after the catalog rebind.
 C3 lands with the REPLACE verb.
 
 ## ▶ §RESUME 2026-12-02 — START HERE for "resume modeller" (topmost; it supersedes the ORDER of the 2026-11-10 block below, whose content still stands)
-**Added 2026-12-11 (owner assigned):** §EXPORT-SHAPE (below, before §EXPORT-ROUNDTRIP) — opened elements leave the export as triangles; keep their source IFC shape. Measure C10 first.
+**Added 2026-12-11 (owner assigned):** §EXPORT-SHAPE (below, before §EXPORT-ROUNDTRIP) — **BUILT same day, bim-ootb #3920** (C10 0 → 196/215 Duplex, 0 → 44/58 SampleHouse; every paired element 100%). Waits on ONE owner item: re-confirm `depsReview` for the new edge `ifc_open_worker.js:8 importScripts('source_shape.js')` (B1-Q3). See §EXPORT-SHAPE RESULT.
 > Written at the close of a long session that shipped the §S10-§S12 lane (below). red1 asked that a fresh session pick up the advice given there. **Read "VERIFIED" and "NOT RE-VERIFIED" separately: only the first was checked on 2026-12-02.**
 
 **VERIFIED 2026-12-02 (bim-ootb main a4886d12, deployed modeller sw v339; BIMCompiler master):**
@@ -767,7 +767,7 @@ scratchpads (missing) → not run.
 
 
 Related: IFC4.3 target classes and the alignment-first rule — docs/BrowserScaleBenchmark.md (§IFC43).
-## §EXPORT-SHAPE — opened elements leave as triangles: keep their SOURCE shape (owner 2026-12-11: *"Do we have a prompts/# that handles this? Let's assign it."*) · status: OPEN, spec draft, no code
+## §EXPORT-SHAPE — opened elements leave as triangles: keep their SOURCE shape (owner 2026-12-11: *"Do we have a prompts/# that handles this? Let's assign it."*) · status: BUILT, bim-ootb #3920 (result below)
 **Issue (read in the code 2026-12-11, bim-ootb origin/main, `modeller/bonsai_ifc.js`):** what the Modeller DRAWS already leaves as a recipe —
 `GEOM_EXTRUDE_POLY` → `IfcExtrudedAreaSolid` over the solved profile (L285–292), `GEOM_CUT` → `IfcOpeningElement` + `IfcRelVoidsElement` (L296),
 `GEOM_ARRAY` → typed members with `ExtrudedAreaSolid`. What the Modeller OPENS (every ARC-seeded element = `GEOM_INSERT`, `arc_editable.js`) leaves as
@@ -788,6 +788,15 @@ SampleHouse; red control = one element forced to triangles must turn C10 red; ed
 **Assignment:** next 'resume modeller' session takes this after the §RESUME 2026-12-02 order — measure C10 first (spec → witness → red control →
 code → PR), result appended here as `§EXPORT-SHAPE RESULT`. Film 9 ("What Goes Back Out") only TALKS about it (owner: *"The film merely talks about
 such underlying technicals"*).
+
+### §EXPORT-SHAPE RESULT 2026-12-11 (bim-ootb #3920; full spec, baseline and tables in bim-ootb `prompts/MODELLER_EXPORT_ROUNDTRIP.md` "C10")
+- **C10** (unedited opened element, export Body = source Body): Duplex **0 → 196 of 215**, SampleHouse **0 → 44 of 58**; every element the witness can pair is 100%. The rest are older C1 gaps: 19 Duplex STR rows that are never seeded, and 14 SampleHouse IfcFurniture written as IfcFurnishingElement.
+- **Controls:** red control (one element forced to triangles) SEES IT on both. Real-move arm: a moved wall leaves as triangles at +0.5000 m, and all others keep their source shape.
+- **Unchanged / better:** positions (max 0.0000 m) and volumes unchanged. Openings now travel with their host: 0 → 48/50 and 0 → 7/7. Export files are smaller: 12.2 → 9.7 MB and 5.3 → 3.6 MB.
+- **Cost (§PERF BUDGET):** the opened DB grows by +1.9 MB (Duplex) and +3.4 MB (SampleHouse). B-reps cost about 30 KB per element, so **a large private IFC must be measured before calling this fine.**
+- **Three measured causes fixed on the way:** the seed GlobalId comes from `__arcGuidByFid`, not the op's `outputGuid`; the page's web-ifc build rejects raw `{type,value}` leaves, so lines are written through `FromRawLineData` + `WriteLine`; both sources state DEGREE, so the export now states the source's angle unit (8 SampleHouse curtain-wall members were up to 11 m wrong without it).
+- **Not covered:** `.db` / resident opens keep triangles (they hold no source shapes). A grid SCALE on a door host: such an edit is caught and the host falls back to triangles, but this is not witnessed per edit type.
+- **Owner item (B1-Q3):** re-confirm `depsReview` for one new order-forcing edge, `modeller/ifc_open_worker.js:8` `importScripts('source_shape.js')`. Until then `gen_manifest --check` reads INCONCLUSIVE.
 
 ## §EXPORT-ROUNDTRIP — SPEC DRAFT 2026-11-08 (owner's queue item 2: "export gaps"). Measure first, then finish the spec, then code
 **Issue (measured in G2, §RESUME 2026-11-07, on the private set):** a walked export held 0 `IfcBuildingStorey` (everything sat directly in the building) and none of the 3,170 routed runs (0 swept solids, 0 ports). Only 2,323 of the DB's 6,461 elements came through the seed. So what the Modeller assembles does not reach the hand-off. Writer owner: `modeller/bonsai_ifc.js`; export entry `viewer_db_export.js` / the Export menu.
