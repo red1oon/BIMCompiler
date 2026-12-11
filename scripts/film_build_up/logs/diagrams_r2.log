@@ -1,0 +1,29 @@
+§DIAG_SYNC card=2 turn=1 "log" heard t=4.63s
+§DIAG_TEXT_OVERLAP blurbs t=2.93s texts=10 none
+§DIAG_TEXT_OVERLAP blurbs t=4.98s texts=10 none
+§DIAG_TEXT_OVERLAP blurbs t=5.83s texts=10 none
+§DIAG_FRAMES blurbs n=141 ffmpeg_rc=0 
+§DIAG_DURATION blurbs 5.875000s card=2 voice_span=5.863s
+§PANEL_OVERFLOW blurbs none
+§DIAG_SYNC card=8 turn=0 "wall" heard t=2.97s
+§DIAG_SYNC card=8 turn=0 "riser" heard t=5.19s
+§DIAG_SYNC card=8 turn=0 "floating" heard t=10.03s
+§DIAG_SYNC card=8 turn=1 "glass" heard t=12.29s
+§DIAG_SYNC card=8 turn=1 "duct" heard t=15.47s
+§DIAG_SYNC card=8 turn=1 "ground" heard t=19.23s
+§DIAG_TEXT_OVERLAP guesses t=10.27s texts=6 none
+§DIAG_TEXT_OVERLAP guesses t=17.47s texts=6 none
+§DIAG_TEXT_OVERLAP guesses t=20.50s texts=6 none
+§DIAG_FRAMES guesses n=493 ffmpeg_rc=0 
+§DIAG_DURATION guesses 20.541667s card=8 voice_span=20.549s
+§PANEL_OVERFLOW guesses none
+§DIAG_SYNC card=11 turn=0 "wrote" heard t=5.73s
+§DIAG_SYNC card=11 turn=0 "list" heard t=8.69s
+§DIAG_SYNC card=11 turn=2 "memory" heard t=13.35s
+§DIAG_SYNC card=11 turn=2 "finding" heard t=15.41s
+§DIAG_TEXT_OVERLAP amnesia t=8.37s texts=28 none
+§DIAG_TEXT_OVERLAP amnesia t=14.24s texts=28 none
+§DIAG_TEXT_OVERLAP amnesia t=16.71s texts=28 none
+§DIAG_FRAMES amnesia n=402 ffmpeg_rc=0 
+§DIAG_DURATION amnesia 16.750000s card=11 voice_span=16.748s
+§PANEL_OVERFLOW amnesia none

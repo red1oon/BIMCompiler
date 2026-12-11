@@ -1,0 +1,35 @@
+§FILM_ASR_SLOT 0 ahh, hah, hah, hah.
+§FILM_ASR_SLOT 1 they followed every order. just not in the right order. this is our 4d, the building put up in time by the ai.
+§FILM_ASR_SLOT 2 was it really that bad some of it is not printable all of it is in the log
+§FILM_ASR_SLOT 3 ordering a build is an old problem. in 1959, the paper that gave us the critical path wrote, all work must be performed in some well -defined order. for example, in construction work, forms must be built before concrete can be poured. by 1987, a program at carnegie mellon planned the digging and the steel or concrete frame of buildings from 2 to 20 stories.
+§FILM_ASR_SLOT 4 most 4d tools today still ask a planner to attach each model part to its task by hand. one user wrote that a hospital of more than 300 tasks became really complicated to link.
+§FILM_ASR_SLOT 5 researchers write the knowledge down as rules. lower columns before upper ones, steel erected in an order that stays stable. one study found that no method properly used the relations between elements to keep a 4d model stable during installation.
+§FILM_ASR_SLOT 6 our aim was bolder, drop in any model and get a good enough 4d by itself, no linking by hand. our own record still writes one word beside it, unproven.
+§FILM_ASR_SLOT 7 the first wall we hit, the file never says what holds what. there is no stands on relation in ifc in any building, so it has to be worked out from the shapes.
+§FILM_ASR_SLOT 8 so the ai guessed. a pipe carried a wall. a 6 .4 -meter riser carried everything above it. every pipe hung from a ceiling looked like it was floating. 438 glass panels became load -bearing. and a duct bend just over 7 meters up counted as standing on the ground.
+§FILM_ASR_SLOT 9 by november, all 17 checks were green and nothing floated on seven buildings. then i said, it is still horrible, measured where the elements are really drawn. the floating count went from zero to between three and 1 ,228. the solver and the judge shared the same wrong box, so they agreed with each other. and the checks were judging a copy, not the product.
+§FILM_ASR_SLOT 10 one line in our notes says it all a schedule built to satisfy a predicate satisfies it like the phone passing its own tests the same lesson one floor up
+§FILM_ASR_SLOT 11 and it kept forgetting. our code already owned the answer to what supports what, and fresh sessions wrote it again, five times. one list was typed out seven times. why? each session starts with no memory. it rebuilds instead of finding.
+§FILM_ASR_SLOT 12 on the 22nd of november i said, i cannot give any more rulings, the issue is simple, build up properly.
+§FILM_ASR_SLOT 13 the turn came from the trade, not from geometry. order the work by method and by location, the way site planners already do. nothing is ordered by which boxes touch. judged on nine buildings, it was better 48 times, worse once, and the same 26 times, and 318 lines of the old order code were deleted.
+§FILM_ASR_SLOT 14 it is still not a guarantee, where pipe insulation belongs in the order is undecided, and for any model you drop in, it is still unproven.
+§FILM_ASR_SLOT 15 others hit the same wall. in a study this year, a language model drafted construction process maps three times from the same input. three -quarters of the steps came back, but only a third of what must come before what. on planning puzzles, stacking blocks in order, the researchers found language models fall quite short. a newer reasoning model did far better and is still far from saturating it.
+§FILM_ASR_SLOT 16 our own notes end with a doubt, the mapping isn't textual, it's physical. then can a language model ever nail it alone? that is the question we leave you with.
+§FILM_ASR_SLOT 17 you
+§FILM_ASR FOUND "right order" at 20.3s card=1 slot=17.6-26.2
+§FILM_ASR FOUND "not printable" at 29.6s card=2 slot=27.0-32.9
+§FILM_ASR FOUND "concrete can be poured" at 49.2s card=3 slot=33.7-61.6
+§FILM_ASR FOUND "by hand" at 67.8s card=4 slot=62.4-75.8
+§FILM_ASR FOUND "stays stable" at 84.3s card=5 slot=76.7-94.4
+§FILM_ASR FOUND "unproven" at 105.3s card=6 slot=95.2-106.8
+§FILM_ASR FOUND "what holds what" at 110.5s card=7 slot=107.5-118.6
+§FILM_ASR FOUND "glass panels" at 131.7s card=8 slot=119.4-139.9
+§FILM_ASR FOUND "wrong box" at 159.3s card=9 slot=140.7-166.4
+§FILM_ASR FOUND "satisfies it" at 172.1s card=10 slot=167.2-178.1
+§FILM_ASR FOUND "no memory" at 192.1s card=11 slot=178.9-195.7
+§FILM_ASR FOUND "build up properly" at 203.0s card=12 slot=196.5-204.8
+§FILM_ASR FOUND "method and by location" at 210.2s card=13 slot=205.6-229.7
+§FILM_ASR FOUND "not a guarantee" at 231.4s card=14 slot=230.5-241.1
+§FILM_ASR FOUND "a third" at 254.4s card=15 slot=241.9-269.1
+§FILM_ASR FOUND "leave you with" at 278.9s card=16 slot=269.9-280.4
+§FILM_ASR_SUMMARY 16/16 key phrases inside their slots · words=633
