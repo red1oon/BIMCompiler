@@ -29,6 +29,8 @@ function check(k, rule, ok, info) { judged++; if (!ok) failed++; say('  §TB1B_C
   facts.forEach(r => ins.run(r.map(v => v === '' ? null : v))); ins.free();
   db.run('CREATE TABLE c_elementvalue (c_elementvalue_id NUMERIC, ad_client_id NUMERIC, value TEXT, accounttype TEXT, issummary TEXT)');
   pg('SELECT c_elementvalue_id, ad_client_id, value, accounttype, issummary FROM c_elementvalue WHERE ad_client_id IN (0,' + CLIENT + ')').forEach(r => db.run('INSERT INTO c_elementvalue VALUES (?,?,?,?,?)', r));
+  db.run('CREATE TABLE c_period (c_period_id NUMERIC, startdate TEXT, enddate TEXT)');   // the Period parameter's window (setDateAcct :250-262)
+  pg("SELECT c_period_id, to_char(startdate,'YYYY-MM-DD HH24:MI:SS'), to_char(enddate,'YYYY-MM-DD HH24:MI:SS') FROM c_period WHERE ad_client_id=" + CLIENT).forEach(r => db.run('INSERT INTO c_period VALUES (?,?,?)', r));
   db.run('CREATE TABLE ad_message (value, msgtext)'); pg("SELECT value, msgtext FROM ad_message WHERE value='opening.balance'").forEach(r => db.run('INSERT INTO ad_message VALUES (?,?)', r));
   const q = (sql) => { const res = db.exec(sql); return res.length ? res[0].values.map(v => { const o = {}; res[0].columns.forEach((c, i) => { o[c] = v[i]; }); return o; }) : []; };
   global.window = global.window || {};
