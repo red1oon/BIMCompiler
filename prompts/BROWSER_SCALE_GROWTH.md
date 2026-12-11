@@ -10,30 +10,42 @@ judged nothing must print `INCONCLUSIVE`, never `PASS` (CLAUDE.md PRIMAL LAW 4).
 copy its tables. The civil-road memory spec `prompts/CIVIL_HIGHWAY_JELAPANG.md` §MEM_GROWTH (M1–M4) already exists; this file
 sits above it, adds the Hospital-side numbers, and does not restate its text.
 
-## ▶ RESUME HERE — "resume perf" (browser scalability + loading; written 2026-12-11)
-**Owner go is GIVEN** (red1, 2026-12-11: *"give the prompt … that can go on a new session as 'resume perf' to tackle the scalability and
-loading"*). The work items below are NOT "awaiting the user's pick" — that phrase is how these levers sat unshipped for three months (§0).
-Ask the owner only a genuine §5 decision; mark that item ⛔ with the one question and move to the next (CLAUDE.md WORK-TO-ZERO).
-**Read first, in order:** §0 below (why this recurred) → §1.1 (Hospital heap) → §4 (work items) → `prompts/CPE_4D_PERF_MEM_STUDY.md`
-§R12_HOSPITAL_MEM and `prompts/CIVIL_HIGHWAY_JELAPANG.md` §MEM_GROWTH (M1–M4). Those levers are ALREADY measured: do not re-study them;
-re-run their probe only to take a before-number.
-**Order (one item per PR, each: spec stub here → witness that names the issue → bim-ootb worktree → PR → ✅ with its § line):**
-1. ✅ WI-0 `§MEM_LEDGER` (done 2026-12-11, W-LEDGER PASS) → 2. ✅ WI-1 (#3909 + #3912, Hospital heap −422 MB) release the `meshCache` batch-only duplicates (~400 MB
-Hospital [M]) → 3. WI-4 build the missing range-read producer (~229 MB Hospital [M]; hosts answer Range ✅ 4a; range producer FALSIFIED → drop-after-stream ✅ #3917, Hospital −228.5 MB) → LTU measured; WI-4c cache >400 MB DBs ← NEXT → 4. WI-2 weld
-(−19.7 % verts civil [M]) → 5. WI-3 Int16 normals (look risk: one look, then witness) → 6. WI-5 / WI-6 (need §5 decisions) → 7. WI-7.
-**LOADING track** (same rules; numbers = film 6 `scripts/film_shoulders_giants/logs/measure.log`, Hospital, cold, local static server,
-RTX 4060 laptop, 2026-12-10): `§LOAD_TO_INTERACTIVE meta=1.7s boxes=9.7s first_mesh=10.1s all_meshes=25.7s` · while meshes stream a page
-query waited 5.9 s (`§C2_QUERY_LAG asked=9.82s answered=15.69s`) and one zoom step 3.8 s (`§C2_WHEEL i=2 sent=18.44s handled=22.22s`).
-- L1 instrument first: a `§STREAM_PROFILE` of the streaming loop — main-thread busy spans per batch, what runs between meta (1.7 s) and
-  boxes (9.7 s). No fix before this line exists.
-- L2 input answered while streaming: per-frame work budget / move mesh building off the main thread. Witness = the `§C2_WHEEL` and
-  `§C2_QUERY_LAG` gaps before vs after on the same cold Hospital run; INCONCLUSIVE if the run is warm (`hit=true`).
-- L3 boxes sooner: whatever L1 shows sits between meta and boxes. Witness = `§LOAD_TO_INTERACTIVE boxes=` before vs after.
-**Rules:** bim-ootb edits only in a `/tmp/wt-*` worktree (`git worktree list` first; never `git stash`; never `git worktree remove
---force`) · heap and verts in a `§` line at the end of every heavy pass (CLAUDE.md PERF BUDGET) · headless Chrome, never beside the
-owner's live GPU tab or a bake (memory: VRAM contention once crashed the owner's tab) · no bakes without permission · builders = Sonnet, at most two.
-**Keep it from recurring:** this file is the ONE owner of browser memory + loading. Any session, any lane, that measures a perf lever
-appends a one-line pointer to §0.1 (date · file§ · number). A new study that does not start from this file is a defect.
+## ▶ RESUME HERE — "resume perf" (rewritten at session close 2026-12-11; owner: "it is like back to normal")
+**State:** memory WI-0/WI-1/WI-4 LIVE (Hospital heap 1,600 → 949 MB, LTU 2,166 → 1,549 MB); loading regressions found by a history
+sweep and fixed: `§DUP_SHELL_FAST` #3930 (LTU pre-mesh freeze 17.7 → 2.8 s) and `§SIL_FAST` + `§MEP_SMOOTH_FAST` #3931 (Hospital first
+mesh → stream end 14.0 → 6.4 s; verify #3931 merged + live first). Every result, table and log path is in the dated items below
+(logs `~/.cache/bim_perf/2026-12-11_wi0/`). Probes reused all day: scratchpad `ab_load.js` (A/B phase timing + longtask + GC heap) —
+re-create from the `§AB` field list in those logs if the scratchpad is gone.
+**Next, in order (owner-approved, one PR each, witness first):**
+1. **WI-3 §NORM16 on phones** — code is on bim-ootb branch `perf/wi3-norm16-phone` (WIP commit, NOT merged): Int16 normals at
+   `blobToGeometry` end + every `addGeometry` site + merged-path buckets, phone-only (`?norm32=1` / `?norm16=1`). W-NORM16
+   (`viewer/tests/witness_norm16.js`) proved Clinic merged path (counts, picks identical) but the Hospital NORM16 load's angle step
+   STALLS (protocol timeout, even sampled to 4,000 slots) — find why first (suspect `ensureLibDb` re-open under phone emulation or the
+   float re-decode loop), then the 4-load run. Desktop later only with one photoreal before/after (owner: also hopes Alt+S gets faster).
+2. **§PHONE_AUTO_CULL** — `MOBILE_PERF.md` spec: phones auto-engage DLOD + room occlusion at ≥ 2,000 elements (draws, not memory).
+3. **WI-4c** — cache DBs above the 400 MB cap (LTU geo 615 MB never cached → re-fetched every visit; WI-4 drop skipped). The cap exists
+   because one 726 MB IndexedDB put wedged the renderer (`scene.js §CACHE_WRITE_HANG_GATE`): write in slices (OPFS file or IDB chunks)
+   with a heartbeat proving no freeze.
+4. Open, measured not judged: the 40–60 s single freeze right after stream end on the CPU renderer (since 09-10→10-01; NOT shader
+   compile) — needs ONE real-GPU frame-time log; and MEP smoothing coverage depends on stream speed (runs once at `§PHOTO_PREWARM`).
+5. `§FED-BENCH` (250K–500K federation, vs That Open's 572K / 78 s claim) after WI-4c. `§MODELLER-MEM` queued for the Modeller.
+**Owner's LIVE LTU log after #3930 (2026-12-11, real GPU):** `§DUP_SHELL … ms=558` (was ~20 s — fix confirmed live); #3931 not yet
+deployed then (`§MEP_SMOOTH_NORMALS ms=1914.8`). NEW finding = the next loading item, ahead of 1–5 if the owner agrees: while
+streaming, frames take ~600–1,100 ms (`§FPS_MODE mean=…`, `[Violation] rAF handler took 864ms`), drawCalls 7,139 at 102,500/122,210,
+every flush repeats `§BILLBOARD_NAME` (a DB lookup) and adds `§INST_RGBA_SPLIT` instanced groups, and DLOD is off (`§DLOD_SKIP
+count=4500 < 5000`). Owner's framing: memory now scales for today's buildings; the visible bottleneck is CANVAS perf (draw calls,
+per-flush work, culling). Profile ONE flush first, then cut draws.
+**Bonsai Viewer ideas — status + fit to OUR platform (owner asked 2026-12-11):** his = native C++/WebGPU over a pre-baked read-only
+chunked sidecar, own allocator, GPU memory report; ours = browser JS/WebGL, read-write SQLite (edits, kernel ops, ERP), one main
+thread, no GPU memory query. Principles transfer (proved: WI-1 CPU-copy release ✅ live, WI-4 close-after-load ✅ live); mechanics
+need a probe first (range streaming FAILED here — vendored httpvfs keeps every chunk); a separate baked format would be a second
+source of truth (not copied); GPU-driven culling needs WebGPU compute (not our normal view). Remaining: WI-3 compact vertices (normals
+WIP), WI-6 chunk residency + eviction + memory cap (biggest; prerequisite WI-4c), WI-7 mesh-dedup probe — and, reopened by the live
+log, draw-call reduction.
+**Rules (unchanged):** bim-ootb edits only in `/tmp/wt-*` worktrees (`git worktree list` first, never `--force`, never `git stash`) ·
+one headless run at a time (CPU renderer, never beside the owner's GPU tab) · witnesses must be able to say WRONG/INCONCLUSIVE ·
+loading/memory claims = A/B on the same files, cold, fresh NORMAL profile (incognito contexts cap IndexedDB values at 133 MB — that
+artifact cost a wrong claim on 2026-12-11) · this file is the ONE owner of browser memory + loading; append findings here.
 
 ## §0 — Why the same levers kept being "found" (2026-12-11, from the record)
 - **Found, then parked.** 1 Sep 2026, `prompts/CPE_4D_PERF_MEM_STUDY.md` §R12_HOSPITAL_MEM measured the Hospital heap (1,577 MB) and
@@ -51,6 +63,7 @@ appends a one-line pointer to §0.1 (date · file§ · number). A new study that
 - 2026-09-01 · CPE_4D_PERF_MEM_STUDY.md §R12_HOSPITAL_MEM · Hospital heap 1,577 MB; meshCache batch-only 324.8 MB + BVH 50.2 MB; WASM SQLite images 253 MB
 - 2026-10-06 · docs/BrowserScaleBenchmark.md THRESHOLD · heap ≈ 0.173 GB / M verts; road 3.43–3.81 GB peak
 - 2026-12-10 · scripts/film_shoulders_giants/logs/measure.log · Hospital cold load meta 1.7 / boxes 9.7 / all meshes 25.7 s; zoom step up to 3.8 s while streaming
+- 2026-12-11 · MOBILE_PERF.md §NEXT item 2 (cross-referenced late, same parked pattern as §0) · `§DUP_SHELL` blocks 6.5 s BEFORE any box on Hospital (hides 117); owner hit it live on LTU 2026-12-11 ("stuck after meta loading"). dup_shell.js since #2677 (2026-11-07)
 - 2026-12-11 · this file WI-0 ✅ · Hospital §MEM_LEDGER (GC-settled) heap 1,599.8 MB; cacheOnly 349.5 + BVH 50.5 MB; stored 14.59 M vs scene-buffer 30.43 M verts; 123 MB residual unnamed
 - 2026-12-11 · this file WI-1 P1 ✅ · silhouette refiner budget is global + never reset (re-decode came back unrefined); BVH reorders cached index in place
 - 2026-12-11 · this file WI-1 ✅ · Hospital GC-settled heap 1,600.2 → 1,177.8 MB with §MC_RELEASE (KEEP vs FREE, same build)
@@ -413,6 +426,44 @@ before and after; the shipped `§` lines are read first (PRIMAL LAW 3); visual c
   the stale local monolith (2 May, no geometry table — loaded nothing). LTU's largest remaining item is its **615.3 MB geometry DB**:
   above the viewer's own 400 MB cache cap (`§CACHE_WRITE_SKIP_TOO_LARGE`), so never cached → every visit re-fetches it and WI-4
   correctly skips the drop.
+- **§MODELLER-MEM — queued for later (owner 2026-12-11; pointer in `MODELLER_MASTER.md` §NEXT (e)).** Nothing above reaches the
+  Modeller: its own loader, no `streaming.js` / `scene.js` (`modeller/modules.json` lists 12 viewer files, none of the memory ones;
+  the shared `clash_narrow.js` change is a no-op there — it tests for viewer-only helpers). Leads from a code read, all UNVERIFIED:
+  (1) `modeller/open_building_db.js:27` keeps `_buf = b` beside `new SQL.Database(b)`; sql.js copies the file into MEMFS, so the
+  DB may be held TWICE unless `_buf` is needed later (e.g. save) — check its readers first; (2) the Bonsai kernel worker caches
+  tessellated meshes by hash (`bonsai_kernel_worker.js:22`) — unknown whether those duplicate scene copies; (3) no heap ledger
+  exists (only a per-op heap delta in `bonsai_ifc.js:413`). Order: a Modeller `§MEM_LEDGER` on a real building → act on what it
+  shows → the same witness style as WI-1/WI-4 (same answers before/after, GC-settled heap).
+- **✅ LOADING L3 — `§DUP_SHELL_FAST` (bim-ootb #3930, 2026-12-11; owner, live LTU: "stuck after meta loading").**
+  First a regression check, because the owner suspected today's patches: A/B, cold, fresh normal profile, same local files,
+  morning `cda870f22` vs main (logs `~/.cache/bim_perf/2026-12-11_wi0/ab.log`): today's memory work made NO phase slower (LTU first
+  mesh → stream end 40.2 → 22.6 s, heap 2,076 → 1,551 MB; Hospital equal-or-faster). The stall is `§DUP_SHELL` (#2677, 2026-11-07;
+  already measured at 6.5 s on Hospital in `MOBILE_PERF.md` §NEXT 2 and parked): its candidate search visited 26.6 M pairs on LTU
+  (string key + `seen` map each) for 2,925 candidates. Exact rewrite (same-class only, x-sorted sweep, owner-cell dedupe):
+  W-DUP-SHELL-FAST old-vs-new `find()` byte-identical on LTU / Hospital / Clinic — 18,320 → 355 ms, 8,562 → 1,312 ms, 614 → 38 ms.
+  Browser A/B: longest freeze before the first mesh LTU 17.7 → 2.8 s, Hospital 8.4 → 2.7 s; db detected → first mesh LTU 22.4 → 7.2 s.
+  `§DUP_SHELL_PAIR` now prints only pairs that hide something (LTU 2,925 → 122 lines). Load-path history (when each pre-/in-stream
+  pass arrived) is in the session record: 05-23 core → 08-30 … 11-07 dup-shell; the "near-instant LTU" claim is 2026-07-07.
+  Probably an artifact, NOT a finding: a 40–67 s single long task right after stream end in BOTH versions — the probe skips render
+  while streaming on swiftshader, so the first frame pays every shader/upload; needs a GPU run to judge.
+- **✅ LOADING L2 — streaming regression since 2026-08-30 (bim-ootb #3931, 2026-12-11; owner: "previously it used to draw rather fast").**
+  HISTORY SWEEP (same Hospital files, same probe `ab_load.js`, one cold load per date, log `hist.log`): first mesh → stream end
+  3.0 s (06-15) · 3.0 (07-07) · 3.4 (08-15) · **16.5 (09-10)** · 16.4 (10-01) · 23.4 (10-20) · 15.6 (11-06) · 15.2 (11-25) · 16.0 (now).
+  CPU profile of a load on main (`profile_hospital.log`): `§DUCT_SILHOUETTE` (09-02) ~7.9 s, `§MEP_SMOOTH_NORMALS` (08-30) ~3.4 s.
+  Fixed exactly (W-SIL-FAST 20,609 geometries 0 diffs; W-MEP-SMOOTH-FAST 12.3 M normals 0 diffs): Hospital 14.0 → 6.4 s, LTU 23.8 → 19.0 s.
+  Also from the sweep: a 40–60 s single freeze right after stream end appears between 09-10 and 10-01 (≈2 s before). DISPROVED as shader
+  compile (`prog_cost.log`: 19 programs, 3 ms link wait in total); most likely the CPU renderer drawing the whole model in the first
+  frames — needs a real-GPU frame-time log to judge. NOT claimed either way.
+  Found, not fixed: MEP smoothing runs once mid-stream (`§PHOTO_PREWARM`), so its coverage depends on streaming speed (main 16,568 vs
+  fixed 20,575 geometries seen at that moment). Pre-existing: `witness_duct_silhouette.js` C4a/C4b fail identically on main.
+  Draw route history: 06-15/07-07 batched 914 + instanced 9,901 meshes, heap 1,192 MB; 08-15 batched 1,407 + instanced 2,872, heap 1,552 MB.
+- **§FED-BENCH — queued (hand-off from the Modeller session 2026-12-11, `MODELLER_MASTER.md` §TOP-STUDY RESULT row F2).** That Open
+  Platform states (aecmag.com, company benchmark) "37 IFC models, 12.4 GB, 572,000 elements opened in about 78 s on a laptop", frame
+  median 14 ms (WebGPU), Fragments = FlatBuffers. Ours, measured 2026-12-11: LTU_AHouse 122,210 elements (largest so far; the peer's note
+  said Hospital 63K). Item: ONE federation load at 250K–500K elements (Open → Merge of real fleet DBs, or city mode) logging
+  `§LOAD_TO_INTERACTIVE`-style phase times AND a GC-settled `§MEM_LEDGER`, same probe as `ab_load.js` (fresh profile, cold) — so we
+  state OUR number beside theirs. Expectation from the fit (0.173 GB / M stored verts): it is a memory test first; the lever is
+  WI-4c / WI-6 (eviction, streaming), not a new file format. Order: after WI-4c.
 - **▶ NEXT = WI-4c (re-motivated, measured): cache DBs above the 400 MB cap** as an OPFS file (plain async API, no COOP/COEP; the viewer
   already uses OPFS in `analysis_sidecar.js`). Gains: LTU −615 MB once the drop can run (1,549 → ~934 MB), and no 615 MB re-fetch per
   visit / re-stream. First check WHY the 400 MB cap exists (its comment + git log) before going around it. Then WI-3 if the owner rules.

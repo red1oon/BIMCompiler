@@ -1,0 +1,83 @@
+§S_DATE 2026-12-11
+§S_U3 What is wrong with Claude Code in modelling the solution?
+§S_RQ this is the constant hell dealing with u
+§S_RQ Drifting and forgetting
+§S_RQ Trashing all over
+§S_RQ your design must have been spaghetti
+§S_RQ u truly have no sense of geometry
+u truly have no sense of geometry
+§S_RQ i am utterly frustrated do not ask me to make any decisions
+§S_RQ it is still horrible. So do review back.
+§S_RQ I need to unravel this hell. Give a sane way out
+§S_U13 The issue is simple. Build up properly.
+§S_U4 A schedule built to satisfy a predicate satisfies it.
+§S_U8 IFC has no vertical support relation. Any building, any schema.
+§S_U8B The building never wrote down what holds what.
+§S_U6A a **pipe "bears" a wall**
+§S_U6B a 6.4m riser "bears" **everything above its base**
+§S_U6C every **ceiling-hung pipe** read as floating
+§S_U6D **438 curtain-wall glazing panels** as load-bearing
+§S_U6E a duct elbow **7.09m up**
+§S_U7A four times in one session, and a fifth happened the day after
+§S_U7B IS RE-TYPED SEVEN TIMES
+§S_U9 we have never fully solved the hanging beams problem during build up construction in Time Machine.
+§S_U10 any model dropped into it, will get a good enough if not perfect 4D/5D rendition worked out
+§S_U10B any model dropped in | **UNPROVEN.**
+§S_U11G run_4d_gates.sh` **GREEN 17/17**
+run_4d_gates.sh` **GREEN 17/17**
+§S_U11T Duplex=0 → 3 HHS=0 → 51 JKR=0 → 392 Clinic=0 → 101 Terminal=0 → 406 Hospital=0 → 90 LTU=0 → 1,228 
+§S_U11Q Solver and judge share the same wrong box, so they agree with each other and the gate is green
+§S_U11N 28,809 of 266,954 played elements are scheduled AND judged on a box
+§S_U12 the gates judged a node COPY of the Time Machine
+§S_U14 the product orders the build-up by METHOD x LOCATION, as the industry does.
+§S_U14N worse=1 better=48 same=26 on nine buildings
+§S_U14D DELETED (bim-ootb #3404, merged; +33 / −318 lines
+§S_U15 where pipe / duct INSULATION is filed
+where pipe / duct INSULATION is filed
+where pipe / duct INSULATION is filed
+where pipe / duct INSULATION is filed
+where pipe / duct INSULATION is filed
+where pipe / duct INSULATION is filed
+§S_U16 the mapping isn't textual, it's physical
+§S_U17 2026-05-26 2026-11-23  n=322
+§S_U1 2026-05-30 fix(TM): support-gate fallback scheduler — solves floating beams (Z order) (#67)
+§S_O1 1959 PROCEEDINGS OF THE EASTERN JOINT COMPUTER CONFERENCE|all work must be performed in some well-defined order. For example, in construction work, forms must be built before concrete can be poured|1959 PROCEEDINGS OF THE EASTERN JOINT COMPUTER CONFERENCE|1959 PROCEEDINGS OF THE EASTERN JOINT COMPUTER CONFERENCE|1959 PROCEEDINGS OF THE EASTERN JOINT COMPUTER CONFERENCE|undertaken by Remington Rand and duPont|1959 PROCEEDINGS OF THE EASTERN JOINT COMPUTER CONFERENCE|1959 PROCEEDINGS OF THE EASTERN JOINT COMPUTER CONFERENCE|1959 PROCEEDINGS OF THE EASTERN JOINT COMPUTER CONFERENCE|
+§S_O2 [CONSTRUCTION PLANEX can plan for the excavation and structural erection of concrete and steel building; example applications have ranged from two to twenty stories. Provisions are included for expanding the knowledge base to consider other functional elements ] 
+§S_O3A [Attach objects in the model to tasks. If you used the auto-add tasks functionality on the Tasks Tab to create an initial set of tasks based on layer, item or selection set names, then the corresponding layers, items or selection sets will already be attached f] 
+§S_O3B [My first 4D simulation project was a hospital with more than 300 hundred tasks and it became really complicated to link all elements, mostly because of mismatches between them and the required time execution. After several 4D simulation projects, a lot of prac] 
+§S_O4 [no method properly utilized relationships between building elements to robustly generate 4D BIMs that are structural stable during installation. This research presents an approach to the automated generation of structurally stable construction sequences using ] 
+§S_O5 [Buildings 2026 , 16 (22), 4570; https://doi.org/10.3390/buildings16224570 This article belongs to the Section E. Construction Management, and Computers & Digitization Version Notes Order Reprints Abstract The technological process map, a construction-specific ] [reproducible in its inventory of steps (three quarters shared between repetitions) and much less so in its sequence (a third of the predecessor relations). With respect to RQ3, the model reproduced the formal requirements of the notation without exception but ] [the sequence of a single map cannot serve as the logic of a schedule, a method statement or a site logistics plan without being checked by a planner. Part of the low agreement on edges is mechanical ( Section 3.2 ), but even allowing for it, identifying the ac] 
+§S_ROW O6A arxiv=2206.10498
+  §S_TITLE PlanBench: An Extensible Benchmark for Evaluating Large Language Models on Planning and Reasoning about Change
+  §S_PUB 2022-06-21T16:15:27Z
+  §S_ABS Generating plans of action, and reasoning about change have long been considered a core competence of intelligent agents. It is thus no surprise that evaluating the planning and reasoning capabilities of large language models (LLMs) has become a hot topic of research. Most claims about LLM planning capabilities are however based on common sense tasks-where it becomes hard to tell whether LLMs are planning or merely retrieving from their vast world knowledge. There is a strong need for systematic and extensible planning benchmarks with sufficient diversity to evaluate whether LLMs have innate planning capabilities. Motivated by this, we propose PlanBench, an extensible benchmark suite based on the kinds of domains used in the automated planning community, especially in the International Planning Competition, to test the capabilities of LLMs in planning or reasoning about actions and change. PlanBench provides sufficient diversity in both the task domains and the specific planning capabilities. Our studies also show that on many critical capabilities-including plan generation-LLM performance falls quite short, even with the SOTA models. PlanBench can thus function as a useful marker of progress of LLMs in planning and reasoning.
+§S_END O6A
+§S_ROW O6B arxiv=2409.13373
+  §S_TITLE LLMs Still Can't Plan; Can LRMs? A Preliminary Evaluation of OpenAI's o1 on PlanBench
+  §S_PUB 2024-09-20T10:20:46Z
+  §S_ABS The ability to plan a course of action that achieves a desired state of affairs has long been considered a core competence of intelligent agents and has been an integral part of AI research since its inception. With the advent of large language models (LLMs), there has been considerable interest in the question of whether or not they possess such planning abilities. PlanBench, an extensible benchmark we developed in 2022, soon after the release of GPT3, has remained an important tool for evaluating the planning abilities of LLMs. Despite the slew of new private and open source LLMs since GPT3, progress on this benchmark has been surprisingly slow. OpenAI claims that their recent o1 (Strawberry) model has been specifically constructed and trained to escape the normal limitations of autoregressive LLMs--making it a new kind of model: a Large Reasoning Model (LRM). Using this development as a catalyst, this paper takes a comprehensive look at how well current LLMs and new LRMs do on PlanBench. As we shall see, while o1's performance is a quantum improvement on the benchmark, outpacing the competition, it is still far from saturating it. This improvement also brings to the fore questions about accuracy, efficiency, and guarantees which must be considered before deploying such systems.
+§S_END O6B
+§S_T1 played-layer midair 429/2395/247/144 → 245/343/135/40; NOT zero
+§S_T2 the whole template path shipped, was witnessed, and was NEVER CALLED
+the whole template path shipped, was witnessed, and was NEVER CALLED
+§S_T3 Following that needs a cascade — a solver again
+§S_T4 the shim face as a DIRECTION alone fixes ~0
+§S_T5 proved the relation and failed on the big-bang
+§S_T6 §MIDAIR_REPAIR
+§S_T6C 2026-08-11 fix(4d): §MIDAIR_REPAIR — nothing appears before the first thing it touches (5,561 → 0) (#1301) || 2026-08-12 fix(4d): §DAY_GAP_TAIL — witness_midair_zero has been dead since #1313, and judging the wrong copy (#1321)
+§S_T7 the template solved stacking → the template was never wired → it was ruled dead → the election was removed → stacking returned
+§S_B1 Played-layer out of order 3 → 1 (Duplex 2 → 0)
+§S_B3 HHS INCONCLUSIVE → PASS (2,096 children, 0 still Superstructure); Clinic INCONCLUSIVE → PASS (699, 0)
+§S_B4 | **v4 = v3 with the sequence half a step after the pipe (7.5: ordinal, between rough-in 7 and close-up 8)** | **0** |
+§S_B5 Missing = an extraction step, not data
+§S_B5B `rel_aggregates` is the one fact that changes outcomes
+§S_B6 Relay = one unit" makes units up to 69,931 pieces — not an
+§S_H60 the shim-anchor table names NO host for 19
+§S_Q66 durations straight from `installSecs` / crew, and a lock gate judged by the crawler's truths. That is a design step with its own spec, not a deletion.
+§S_Q37 S5 | **Renderer hold + lock gate + load-path film read bonds**
+§S_CODE head=ec981f884 methodRank=1758 methodLocationAxis=1783 deckOver=1321 computeSchedule=1489 designatedSupport=235 lpBuild=180 lpCard=619
+§S_LPCARD each layer rests on the one below it, as the 4D order built them
+§S_W1 [Their kite and glider experiments convinced them that the accepted value of the Smeaton pressure coefficient (.005), which is used in both the lift and drag design equations, was in error. The brothers determined that a value closer to .0033 would more accurat] [The wind tunnel tests were conducted from September to December of 1901. At the conclusion of the tests, the brothers had the most detailed data in the world for the design of aircraft wings. They used this data to design the 1902 aircraft which overcame the p] 
+§S_W2 [the data could not be applied to a wing with a very different geometry. Lilienthal’s wings had a rather short span and an elliptical planform, while the brothers used a long, thin, rectangular planform. The brothers tested over fifty different models to determ] 
+§S_W3 On the second attempt, December 8, the craft collapsed after launch and again fell into the river. Rescuers pulled Manly
+§S_W4 licence=Public domain date=1903-12-17

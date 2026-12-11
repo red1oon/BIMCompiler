@@ -1,0 +1,210 @@
+# ⚠ DO NOT REMOVE — Scope: film "How Does AI Think? Part 4" (working title) — why our vibe-coded 4D cannot yet GUARANTEE a proper construction order:
+# the challenge in the real world, at the algorithm level, what others have done, and why the AI finds it hard. Sequel to Part 3 (prompts/FILM_BLIND_SPOT.md,
+# the phone walk). FILM STYLE 2 (prompts/FILM_NARRATION.md ▶ PLAYBOOK D), story method prompts/FILM_VIBE_TO_WITNESS.md §PLAYBOOK. Builder (when built): copy
+# scripts/film_blind_spot/ (v2 graphics kit). Read the log after every run; a beat is voiced only from a § line or a sources.log row. History only on the cards.
+
+## ▶ RESUME HERE
+**STATUS (2026-12-11, session close): v2 BUILT — `~/Videos/Another_Frustrating_Episode_4D_Scheduling_EN_v2_2026-12-11.mp4` (8:54, 26 cards), PR #1852
+merged. red1 on v2, verbatim: *"It is good but it begs closure."* · *"close up new session will resume film but with a sub task to investigate more wider
+the 4D challenge."***
+**NEXT SESSION ('resume film') = v3 WITH CLOSURE, after one sub-task:**
+1. **Sub-task — investigate the 4D challenge WIDER (read first-hand, quote, add rows; never voice a summary):** (a) how the tools people pay for do it —
+   Synchro 4D, Navisworks TimeLiner auto-attach rules, Bentley, Fuzor, Autodesk Construction Cloud — what they automate and what they leave to the
+   planner; (b) the research line beyond §OUT: reviews of automated BIM-based sequencing (what each family — rules, topology/gravity, constraint
+   satisfaction, genetic algorithms, AI planning/PDDL, knowledge graphs/ontologies such as IfcTask / process ontologies, ML on past schedules — achieved
+   and where it stopped); (c) the newest AI angle: LLM + classical-planner or LLM + solver hybrids, and whether anyone grounds a schedule in a physical
+   check (our "wind tunnel"); (d) what "proper construction process" means to a site engineer and an auditor (DCMA 14-point, method statements, the
+   owner criterion in §Q.20: "valid from a site engineer's point of view") — a CHECKABLE definition of done.
+2. **Then the closure (v3):** the film keeps its open question but ends on a stated answer for THIS project: the definition of done (from 1d), the
+   design step §Q.66 names (durations from install time / crews, locks judged by the crawler's truths), where the shim anchor fits (S5, if the data can
+   be carried), and what the wider field shows is achievable today — each as a row, with the owner's choice marked as his. Replace card 24's
+   question-only ending with "here is the road from here", keep "can a language model nail it alone?" as the last line.
+3. Build per §V2 RESULT (gen_cues_v2.py → a v3 copy; voice cache reused; assembly needs > 590 s, run without a time limit).
+
+## The ask (red1, 2026-12-11, verbatim)
+*"I rather something that is immensely educational and useful but different in view there are much content in our same context. Our project offers lessons
+that might not be noted in mainstream is what i been after to add to the collective body of knowledge. Our films trigger lines of thought and we can leave
+at that need not be perfect in closing any topics. Look thru our features to see which is of interest and challenge. The 4D is surely the next one. Up till
+now, we cannot guarantee proper construction process. The film can give context of the challenge in both real world and algorithm level where others done
+and again, ask the question, why is our vibe coding finding it hard to nail this. That is a good sequel to the phone walk bit."*
+Also the same day: films 3, 4, 8.1 and the Financials film — *"I viewed and they looked OK"* → DONE. The proposed "Playing Field" film is set aside
+(red1 wants lessons the mainstream may not have noted, not a comparison).
+
+## §OUT — the challenge outside us (search summaries 2026-12-11; each to be read first-hand — abstract/page — before it is voiced)
+| row | fact (as summarised) | source |
+|---|---|---|
+| O1 | CPM: Kelley (Remington Rand) & Walker (DuPont), developed 1956–59, first computer runs 1957 on plant shutdowns; "Critical-Path Planning and Scheduling", Eastern Joint Computer Conference 1959 | mosaicprojects.com.au PM-History Kelley & Walker 1959 PDF; pmi.org "The origins of CPM" |
+| O2 | 1987 CONSTRUCTION PLANEX (Hendrickson, Zozaya-Gorostiza, Rehak, Baracco-Miller, Lim, CMU): a knowledge-intensive expert system that planned excavation + structural erection for concrete and steel buildings, 2–20 storeys | ASCE J. Comput. Civ. Eng. 1(4):253–269 (1987); ISARC 1987/1988 |
+| O3 | the industry's 4D tools LINK schedule tasks to model objects by hand (Navisworks TimeLiner: "attach objects in the model to tasks"); a hospital of 300+ tasks was "really complicated to link all elements" | help.autodesk.com TimeLiner Workflow; Autodesk University "Express 4D Simulation … Dynamo 2021" |
+| O4 | research on AUTOMATIC sequences: rule-based spatial reasoning over component topology; gravitational support + trade sequencing; constructability matrices ("upper-level columns after lower-level columns", Faghihi); structural stability from static indeterminacy for steel erection (Kim, Park & Cho 2020) | ASCE 2014 "Automated Generation of 4D BIM through Spatial Reasoning"; unlv.edu fac_articles/779 |
+| O5 | LLMs on construction schedules: ChatGPT study (Buildings 2023) — simple case, a questionable door sequence; process maps from an LLM reproduced most steps but only about a third of predecessor relations on repeat runs (Buildings, MDPI); Constructa (2025): LLMs lack the domain knowledge for complex dependencies | doi 10.3390/buildings13040857; mdpi.com/2075-5309/16/22/4570; arXiv 2502.12066 |
+| O6 | planning itself: PlanBench / "LLMs still can't plan" — Blocksworld (stacking blocks in order); a classical planner solves all instances; LLMs fell short (2022–24); reasoning models improved on standard but dropped on obfuscated variants | arXiv 2206.10498; 2409.13373; 2410.02162 |
+
+## §OURS — our 4D lane, first-hand (mined 2026-12-11 by a read-only agent; the load-bearing quotes re-grepped and found: true-box table, "Solver and judge
+share the same wrong box", "Build up properly", "it is still horrible", "worse=1 better=48 same=26", "hanging beams", "THREE RETRACTIONS", "What is wrong
+with Claude Code", BO "IFC has no vertical support relation", "A schedule built to satisfy a predicate satisfies it", GEN "the mapping isn't textual")
+MI = `prompts/4D_MODEL_INTEGRITY.md` (origin/master) · BO = `prompts/BIMEYES_STRUCTURAL_ORACLE.md` · GEN = `docs/4DGenerator.md`
+| row | when | fact (verbatim) | source |
+|---|---|---|---|
+| U1 | 30 May 2026 | "fix(TM): support-gate fallback scheduler — solves floating beams (Z order) (#67)" | bim-ootb ca1d65635 |
+| U2 | 12 Aug | "§MIDAIR_REPAIR — nothing appears before the first thing it touches (5,561 → 0)" · same day: "witness_midair_zero has been dead since #1313, and judging the wrong copy" | bcec67065 · 1660c99f5 |
+| U3 | 26 Aug | red1: "What is wrong with Claude Code in modelling the solution?" · "WITNESS is moot if underlying design is poor." | MI:26–28, MI:56 |
+| U4 | 26 Aug | "§S13's `midair → 0` IS SELF-CERTIFYING. The shipped judge says 3154." · "A schedule built to satisfy a predicate satisfies it." | BO:442, BO:449 |
+| U5 | 27 Aug | "THREE RETRACTIONS IN ONE SESSION — ALL THREE ALREADY IN §E" · "the whole template path shipped, was witnessed, and was NEVER CALLED — green and dead at the same time" | MI:1641; MI:37 |
+| U6 | — | the proxies measured wrong: a pipe "bears" a wall · a 6.4 m riser "bears" everything above its base · every ceiling-hung pipe read as floating · all-of instead of any-of (1961 → 95) · 438 curtain-wall glazing panels as load-bearing · a duct elbow 7.09 m up judged "ground" | MI:202–207 (§E) |
+| U7 | — | "re-deriving a relation the codebase already owns — §G.0 counts four times in one session, and a fifth happened the day after" · "THE SUPPORT POOL HAS FIVE INLINE DEFINITIONS" · "`SEQUENCE_DEFAULT` IS RE-TYPED SEVEN TIMES" | MI:485–487; MI:816; MI:1259 |
+| U8 | — | "IFC has no vertical support relation. Any building, any schema." · "'Stands on' is never authored; it must be computed." · "The building never wrote down what holds what." · "'What carries load' and 'what must be built first' are different questions." | BO:90, 100, 124, 114–115 |
+| U9 | 14 Nov | red1: "we have never fully solved the hanging beams problem during build up construction in Time Machine." | MI:2985 |
+| U10 | 18 Nov | red1's goal: "…any model dropped into it, will get a good enough if not perfect 4D/5D rendition worked out." → "any model dropped in \| UNPROVEN." | MI:3973–3983 |
+| U11 | 20–22 Nov | "run_4d_gates.sh GREEN 17/17" → red1: "it is still horrible. So do review back." → true-box midair 0 → 3 (Duplex), 51 (HHS), 392 (JKR), 101 (Clinic), 406 (Terminal), 90 (Hospital), 1,228 (LTU) · "28,809 of 266,954 played elements are scheduled AND judged on a box that is not where the element is drawn. Solver and judge share the same wrong box, so they agree with each other and the gate is green" | MI:4858; MI:5512; MI:5519–5527 |
+| U12 | 22 Nov | "the gates judged a node COPY of the Time Machine; the browser did four things the copy did not" | MI:5683 |
+| U13 | 22 Nov | red1: "I need to unravel this hell. Give a sane way out" · "I cannot afford to give further rulings. You have to come out with a solution that works. The issue is simple. Build up properly." | MI:5682, 5700 |
+| U14 | 22 Nov | "the product orders the build-up by METHOD x LOCATION, as the industry does." · "None derives order from box contacts." · judged on the real viewer: "worse=1 better=48 same=26 on nine buildings" · merged bim-ootb #3389; then #3404 deleted the old order code (+33 / −318 lines) | MI:5711, 5703, 5864, 5887, 5977 |
+| U15 | open | insulation: "⛔ Not decided here (owner): where pipe / duct INSULATION is filed" (LTU has 24,321 lagging elements) · hung work: moving a piece behind its hanger "needs a cascade — a solver again" | MI:5199, 5177, 5847–5848 |
+| U16 | — | why, in the lane's words: "it optimises the artefact in front of it and does not check whether the *model* can represent the answer — so every fix moves the defect sideways" · "no large corpus of 'IFC element → construction task sequence' examples in any LLM's training data … the mapping isn't textual, it's physical." | MI:42; GEN:25 |
+| U17 | counts | bim-ootb: 318 commits with a 4D scope, 30 May → 23 Nov 2026 (Aug 199, Nov 70); bim-compiler MI file: 117 commits, 26 Aug → 23 Nov | git log (agent count; re-count in sources.sh) |
+
+## §ARC (proposed to red1 2026-12-11) — working title *"Why Can't AI Build It Up Properly?"* (red1's own words, U13), ~6 min
+Opener (proposal, public domain, no recording needed): Buster Keaton, *One Week* (1920) — a newlywed couple build a kit house; it ends up a crooked
+wreck (Commons hosts the full film; the "numbers swapped on the crates" plot point is UNVERIFIED — read the plot first-hand before voicing it).
+1 title · 2 the human answer: CPM 1959, PLANEX 1987 (O1, O2) · 3 the industry: link by hand (O3) · 4 the research: rules for automatic sequences (O4) ·
+5 our ambition: any model dropped in (U10) · 6 the building never wrote down what holds what (U8) · 7 six guesses, all wrong (U6) · 8 green and wrong:
+17/17 green, true boxes 0 → 1,228 (U11, U12) · 9 a schedule built to satisfy a predicate satisfies it (U4) — the Part 3 echo: its own tests · 10 the
+amnesia: the same relation re-derived five times, a constant re-typed seven times (U7) · 11 red1: "What is wrong with Claude Code…" → "Build up
+properly." (U3, U13) · 12 the turn: method × location, as planners do (U14) · 13 not a guarantee: UNPROVEN on any model, insulation open (U10, U15) ·
+14 the outside evidence: LLM schedules (O5), stacking blocks (O6) · 15 the question left open: "the mapping isn't textual, it's physical" (U16) — is
+build order a language problem at all? · credits.
+
+## §OPEN v2 (red1, 2026-12-11, verbatim: *"I saved a Youtube clip showing in reverse of following orders, "Another Frustrating Episode getting AI to
+understand 4D Scheduling".. then u can put blurbs of of my !*#*@^$! Pick a short quip suitable."* · credit: *"For credit check
+https://www.youtube.com/watch?v=ChlNVNbWCHs&t=13s"*)
+Clip = *Mr Bean*, "Giving Order to Army Cadets" (from *Back to School Mr Bean*), official channel Mr Bean (@MrBean), uploaded 2010-04-30 (yt-dlp
+metadata) — red1's recording `~/Videos/simplescreenrecorder-2026-12-11_16.12.37.mp4` (33.9 s) → `bean_cadets.mp4` 17.5–33.9 s (his grin → the cadets
+marching all wrong, arms up → the laugh). Title = red1's: *"Another Frustrating Episode Getting AI to Understand 4D Scheduling"*. Then a BLURBS card of
+red1's own words (MI:317–324 + MI:5512, 5682, 5700), the quip voiced over it (F: "Was it really that bad?" M: "Some of it is not printable. All of it
+is in the log."). This replaces the *One Week* opener of §ARC.
+
+## §SCRIPT v1 (numbers/dates from sources.log via figures.py; outside rows voiced only from the source's own page/abstract)
+| # | kicker · headline | picture | voice | rows |
+|---|---|---|---|---|
+| 0 | MR BEAN · "Giving Order to Army Cadets" | the clip, own sound | — | §OPEN v2 |
+| 1 | HOW DOES AI THINK? · PART 4 — Another Frustrating Episode Getting AI to Understand 4D Scheduling | a building rising floor by floor, a beam left hanging | F: They followed every order. M: Just not in the right order. This is our 4D: the building, put up in time, by the AI. | — |
+| 2 | 26 AUG – 22 NOV 2026 · !*#*@^$! — what I said along the way | red1's quotes popping up as blurbs | F: Was it really that bad? M: Some of it is not printable. All of it is in the log. | MI:317–324, 5512, 5682 |
+| 3 | 1959 · 1987 — the human answer | a CPM network; an expert-system box | CPM at DuPont and Remington Rand; PLANEX at Carnegie Mellon | O1, O2 |
+| 4 | TODAY — linked by hand | a Gantt bar dragged onto model parts | TimeLiner-style manual linking; the 300-task hospital | O3 |
+| 5 | THE RESEARCH — rules for automatic sequences | columns stacking in order, a stability tick | lower columns first; stable steel erection | O4 |
+| 6 | 18 NOV 2026 — our ambition | any model dropped into a funnel → a 4D | "any model dropped in … good enough"; our record: unproven | U10 |
+| 7 | THE FIRST WALL — the file never says what holds what | two elements, a missing "stands on" arrow with a question mark | no stands-on relation in IFC; it must be worked out | U8 |
+| 8 | SIX GUESSES — all wrong | six small vignettes | pipe carries wall · riser carries all · hung pipes "floating" · glass load-bearing · duct bend 7 m up = ground | U6 |
+| 9 | 20 – 22 NOV — green and wrong | 17 green ticks; then the true-box bars 0 → 3 … 1,228 | 17/17 green, 0 floating → "it is still horrible" → true boxes; the same wrong box; a copy, not the product | U11, U12 |
+| 10 | 26 AUG — a predicate | a test passing on a crooked building | "A schedule built to satisfy a predicate satisfies it." Part 3 echo | U4 |
+| 11 | AMNESIA — rebuilding what it owned | the same function written five times | five re-derivations; one list re-typed seven times; each session starts without memory | U7 |
+| 12 | 22 NOV 2026 — "Build up properly." | red1's line on a card | "The issue is simple. Build up properly." | U13 |
+| 13 | 22 NOV — method × location | a grid of trades × floors filling in order | the trade's way, not touching boxes; better 48 / worse 1 / same 26 on nine buildings; −318 lines | U14 |
+| 14 | STILL NOT A GUARANTEE | open items: insulation, any model | insulation undecided; "UNPROVEN" | U10, U15 |
+| 15 | OUTSIDE US — the same wall | a predecessor web 1/3 lit; a block stack | LLM schedules: about a third of predecessor links; Blocksworld: a classical planner solves all, LLMs fall short | O5, O6 |
+| 16 | THE OPEN QUESTION | text over a crane | "the mapping isn't textual, it's physical" → can a language model ever nail it alone? (left open) | U16 |
+| 17 | CREDITS | | Mr Bean (Tiger Aspect) via the official channel; sources | |
+
+## §BUILD RESULT v1 (2026-12-11)
+**Film:** `~/Videos/Another_Frustrating_Episode_4D_Scheduling_EN_v1_2026-12-11.mp4` (291.0 s, 18 cards, -16.8 LUFS) + phone copy. Builder
+`scripts/film_build_up/` (copied from film_blind_spot, v2 graphics kit + a `storey()` helper). Rebuild: `bash sources.sh > logs/sources.log` → `python3
+figures.py > logs/figures.log` → `python3 gen_cues.py` → `PY voice.py cues_v1.json $W` → `PY voice_asr.py $W` → `python3 diagrams.py` (≈ 23 CPU-min) →
+`python3 train.py cues_v1.json <out>` → `bash film_checks.sh …` → `PY film_asr.py …`; `W=TRAIN_WORK=~/.cache/film_build_up_work`.
+**Witnesses (logs/, read):** sources.log 0 "NOT FOUND" (every quote grepped from its file / page / PDF / abstract) · `§DIAG_SYNC` 58 heard / 0 ESTIMATED ·
+`§DIAG_TEXT_OVERLAP` none · `§PANEL_OVERFLOW` none after fixes · decode 0 · black none · silence only into the credits · t == D · `§FILM_ASR_SUMMARY 16/16`.
+**First-hand on build day:** Kelley & Walker 1959 PDF: "all work must be performed in some well-defined order. For example, in construction work, forms
+must be built before concrete can be poured" · PLANEX (IAARC page): "two to twenty stories" · TimeLiner help: "Attach objects in the model to tasks" ·
+AU article: "more than 300 hundred tasks and it became really complicated to link all elements" · UNLV abstract: "no method properly utilized
+relationships between building elements" · Mihić & Vilibić, Buildings 16(22):4570 (16 Nov 2026): "reproducible in its inventory of steps (three
+quarters shared between repetitions) and much less so in its sequence (a third of the predecessor relations)" · PlanBench abstract (2022): "LLM
+performance falls quite short, even with the SOTA models" · 2024 abstract: o1 "is still far from saturating it". Lane count: 322 bim-ootb commits with a
+`(4d…)` scope, 2026-05-26 → 2026-11-23 (the agent's 318 used another filter; the log's number is used).
+**Fixes from the witnesses:** "excavation and steel" heard "excavation in steel" → "the digging, and the steel or concrete frame" · "dropped in remains"
+heard "dropped and remains" → "for any model you drop in, it is still unproven" · the long title (overflow at 36 pt) → kicker "…ANOTHER FRUSTRATING
+EPISODE", headline "Getting AI to Understand 4D Scheduling" · five receipts + one credits line shortened · three picture labels resized · the title and
+rules storeys rebuilt (first cut drew slabs bigger than the frame).
+
+## §DEV CUT — a snip of a real bake + the code that decides it + the tension, so a developer can pick it up (red1, 2026-12-11, verbatim:
+*"Can u chose a good sample snip of a baked buildup film to point out which code is handling a certain issue?"* · *"get a good expose of the underlying
+code and the tension between so a dev can also pick up"*). Code read at bim-ootb origin/main `93d47e880` on 2026-12-11 (file:line below).
+**The snip:** `~/Downloads/Terminal_silent_1920x1080_24fps_2026-11-22_2300.mp4` (the §Q.66 hi-res bake, bim-ootb main after #3404 = ONE order path),
+**16.5 – 23 s**: the LOAD PATH card — "day 117, structure topped out · Near stack 6 layers · Aras 01 wall → GROUND FLOOR LEVEL slab → ground · each layer
+rests on the one below it, as the 4D order built them" — and the stack assembling hop by hop (slab 1/6 → beam 2/6 → column 3/6 → column 4/6 → beam 5/6 →
+wall 6/6, read off the frames). Its bake logs are no longer on disk (the record names `~/Videos/Terminal_silent_hires_bake_2026-11-22*.log`; not found
+2026-12-11) — so a v2 of this cut re-derives the per-piece days with the CPU node copy (`node scripts/crawl_node_copy.js main Terminal_silent`) before any
+day is voiced. Also on disk: `~/Videos/Hospital_4D_build_order_BEFORE_AFTER.mp4` (28 s, §Q.56: red = out of order when it appears, 1,077 → 587) — the
+"issue" picture, pre-method; and `Hospital_4D_screenplay_{BEFORE,AFTER}.txt` (e.g. "✗ 109 appears before its floor … IfcColumn … day 54.5, IfcSlab … 60.4").
+**Who decides what, today (the map):**
+| question | owner (file:line) | model it uses |
+|---|---|---|
+| WHERE a piece is (which level) | `viewer/schedule_author.js:1783` `_methodLocationAxis` — a level is a height band; a piece is on the band that holds its BASE; `§METHOD_LOCATION` | trade / location |
+| in what ORDER the pieces of one bar go up | `schedule_author.js:1758` `methodRank` — METHOD_STEPS shell → curtain wall (frame before its own glass, `rel_aggregates`) → windows and doors → stairs and railings, then bottom-up by base; `§METHOD_ORDER` | trade / method |
+| when a level's fit-out may start | `schedule_author.js:1318` `§DECK_OVER` + `viewer/rates/4D_template.json` `dependencies.deck_over` — waits for the frame bar of the level above | trade / method |
+| how LONG each piece's slot is | `schedule_author.js:1489` `SG.computeSchedule(…)` → `cpm_schedule.js` (the old solve, kept for durations; §Q.66 "NOT deleted") | geometry + crews |
+| which ONE thing holds a piece | `cpm_schedule.js:235` `designatedSupport` (bearing-below, else embedded, else carrier-above); `support_sweep.js:403` delegates to it | geometry / contact |
+| the LOAD PATH card in the bake | `viewer/lp_build.js:180` (contactGraph + designatedSupport) → `lp_hud.js:619` "each layer rests on the one below it, as the 4D order built them" | geometry / contact |
+| the Gantt lock gate | `verifyGanttIntegrity` reads the same election (§Q.66) | geometry / contact |
+| is the result right? | `scripts/crawl_node_copy.js` / `product_judge.js` truths: onNothing · beforeFloor · beforeWall · beforeFrame (+ early, nopath) | geometry, on true boxes |
+**The tension (I = our reading, from the rows above):** since #3389 / #3404 the build ORDER comes from what a piece IS (trade: method × location), but the
+DURATION, the LOAD-PATH explanation, the lock gate and the JUDGE still come from what a piece TOUCHES (geometry). Two models of one building live side by
+side. The bake's card says "as the 4D order built them" — true only where the trade order and the geometric chain agree, which the judge checks (Terminal on
+the CPU judge: onNothing 0 · beforeFloor 0 · beforeWall 0 · beforeFrame INCONCLUSIVE · early 5 · nopath 1,363). §Q.66's own next step names the way out —
+"durations straight from `installSecs` / crew, and a lock gate judged by the crawler's truths. That is a design step with its own spec, not a deletion."
+Open for a developer: (1) that spec; (2) `hungOf` (§Q.60, hung work after its hanger) is SPEC ONLY — not on main (grep 2026-12-11); (3) insulation's place.
+**Film form (proposal):** a 2-minute chapter appended to Part 4 — the snip on the left, the real code lines on the right (a code-editor card per owner),
+the map as a table card, the tension as two columns ("what it IS" / "what it TOUCHES"), ending on §Q.66's open design step.
+**The third model — red1's shim-anchor insight, and his doubt** (red1, 2026-12-11, verbatim: *"i think our last idea i given as my own insight is
+shim-anchor relationship to host (again, i am feeling doubtful if this is the magic wand)"*). What the record measured (MI, origin/master):
+- §SHIM-FACING (9 Nov): the shim face as a DIRECTION alone "fixes ~0" — the carrier stayed scheduled later by the phase order, and the mined `rule_shim`
+  rows cover few classes (terminal_rules 17 rows, 5 with a class key; duplex_rules 15, 3).
+- §Q.33 (19 Nov): the model — each element as shape + shim faces + NEEDS (bears-on-top · hangs-below · fixes-on-side · opening-accepts · ground) meeting a
+  host's OFFERS; "Bond = agreement", "Bond beats phase". Three sandboxes "proved the relation and failed on the big-bang".
+- §Q.37 (20 Nov): shipped report-first — S1 bond table #3353, S2 persisted #3354, S3 as ADDED carriers (#3359/#3360), S4 as a second carrier #3358; S5
+  (renderer hold, lock gate, load-path film read bonds) and S6 (mesh faces) NOT done. Prior art quoted there: physical relationships are one of FOUR
+  sequencing factors beside trade interaction, access and regulation (Echeverry, Ibbs & Kim 1991); rule-based BIM sequencing "still require[s] hard-coded
+  sequencing rules … unable to cover undefined rules" (CIB W78 2021).
+- §Q.60 (22 Nov): for the 21 hung pieces left, "the shim-anchor table names NO host for 19" (pipe fittings, duct taps, valves: unanchored or no row) and a
+  DIFFERENT host for 2.
+- Then method × location (22 Nov, from the trade, not from bonds) moved the product most: better 48 · worse 1 · same 26 on nine buildings.
+**I (our reading):** not a wand on its own — its answers depend on hosts the files do not author (IFC states fills/voids, not "fixed to"), and the small parts
+that hang have no row. But it is the right SHAPE for the geometry side of the tension above: one two-sided "fixed to, by which face" relation could replace
+the election (`designatedSupport`) as the single explainer / lock-gate / judge input (stage S5), while the trade keeps the order. Left open, as the film does.
+## §V2 SOLUTION-ORIENTED (red1, 2026-12-11, verbatim: *"yes but did BOM concept in any way helped? - review the film with this so it is more solution
+oriented"* — "yes" = build the §DEV CUT chapter)
+**Did the BOM concept help? Yes — wherever the file still carried the parent → child link** (CLAUDE.md BOM PRINCIPLE: "one parent, N children … each level
+atomic"). MI, origin/master:
+| row | the BOM at work | measured | source |
+|---|---|---|---|
+| B1 | stairs go up with the frame (stair parts with their stair) | "Played-layer out of order 3 → 1 (Duplex 2 → 0)" | MI §Q.25.1, bim-ootb #3305 |
+| B2 | a curtain wall's glass never before its OWN frame (`rel_aggregates` parent) | `methodRank` "a panel never goes in before the first member of ITS OWN curtain wall" | schedule_author.js (code) |
+| B3 | parts take their assembly's rule (`assemblyRule`) — curtain-wall check after carrying the pairs | "HHS INCONCLUSIVE → PASS (2,096 children, 0 still Superstructure); Clinic INCONCLUSIVE → PASS (699, 0)" | MI §Q.33.11, #3344 |
+| B4 | insulation goes with the pipe it wraps (lagging = child of the pipe) | v1–v3 rejected by the gates, "v4 … **0** played midair" on LTU | MI §Q.49.1, #3375 |
+| B5 | the link is in the source, lost in extraction | "`rel_aggregates` absent in 4. The SOURCE IFCs carry them … Missing = an extraction step, not data" · "`rel_aggregates` is the one fact that changes outcomes" | MI §Q.33.10 |
+| B6 | where the BOM fails: a parent too big to order its children, or a parent dropped | "Relay = one unit makes units up to 69,931 pieces — not an order" · one building: "every parent … is absent" (children present) | MI §Q.33.10, §Q.33.11 |
+**CORRECTION to v1 card 14:** v1 said "Where pipe insulation belongs in the order is undecided" (from MI:5199, §Q.44). It was decided and SHIPPED the same
+day (§Q.49.1, #3375, B4). v2 replaces it with what is really open: any model dropped in = UNPROVEN, and the small hung parts with no host (§Q.60: 19 of 21).
+**v2 arc (solution-oriented):** cards 0–12 as v1 (the problem) → **WHAT WORKED:** 13 method × location · 14 the BOM: parts go with their parent (B1, B2,
+B4) · 15 carry what the file already knows (B3, B5, B6) · 16 judge the real product, on true boxes (U11, U12) → **FOR A DEVELOPER (§DEV CUT):** 17 the
+Terminal bake snip, the load-path card · 18 who decides what — IS vs TOUCHES · 19 the next step (§Q.66) and the shim anchor (red1's insight, S1–S4
+shipped, 19 of 21 unhosted) → 20 still open (corrected) · 21 outside us · 22 the recipe + the open question: "Order by what it is. Keep parts with their
+parent. Check by what it touches. Carry what the file already knows." — can a language model nail it alone? · credits.
+
+## §TRAIL + §WRIGHT (red1, 2026-12-11, verbatim: *"we can give a history trail of what we have tried and fail with reasoning path"* · *"perhaps we draw an
+anlogy from plane making again.. early days science couldn't figure it out"*)
+- **Trail** (two cards, every step a sources.log row): sort by height (bim-ootb ca1d65635) → "nothing before what it touches" 5,561 → 0 (#1301, 2026-08-11) /
+  its test "dead since #1313, and judging the wrong copy" (#1321) → elect one support from shapes (§E) → the template "shipped, was witnessed, and was NEVER
+  CALLED" (MI:37; BO "the template solved stacking → … → stacking returned") → D1–D8 "NOT zero" (MI status line) → shim face "fixes ~0" (§SHIM-FACING),
+  full model "proved the relation and failed on the big-bang" (§Q.37) → hung piece behind its hanger "needs a cascade — a solver again" (§Q.60.1) → method × location.
+- **Wright** (NASA Glenn, first-hand): "Their kite and glider experiments convinced them that the accepted value of the Smeaton pressure coefficient (.005) …
+  was in error … a value closer to .0033" · "the data could not be applied to a wing with a very different geometry" (Lilienthal) · "The wind tunnel tests were
+  conducted from September to December of 1901" · Langley (Wikipedia, secondary): "On the second attempt, December 8, the craft collapsed after launch and
+  again fell into the river" · photo: John T. Daniels, 17 Dec 1903, Commons, public domain.
+
+## §V2 RESULT (2026-12-11)
+**Film:** `~/Videos/Another_Frustrating_Episode_4D_Scheduling_EN_v2_2026-12-11.mp4` (533.6 s, 26 cards, -16.8 LUFS) + phone copy `…_v2_phone.mp4`
+(15,267,840 bytes). Cues `scripts/film_build_up/gen_cues_v2.py` → `cues_v2.json`; pictures `CUES=cues_v2.json python3 diagrams.py`; ASR `film_asr_v2.py`.
+**Witnesses (logs/*_v2.log, read):** sources.log 0 "NOT FOUND" · `§DIAG_SYNC` 87 heard / 0 ESTIMATED, 22 pictures · `§DIAG_TEXT_OVERLAP` none ·
+`§PANEL_OVERFLOW` none · decode 0 · black none · silence only into the credits · t == D · `§FILM_ASR_SUMMARY 24/24` · contact sheet 26 cards checked.
+**Fixes from the witnesses:** "sort by height" heard "sought" → "order by height" · "a parent too big" heard "apparent" → "an assembly too big" · the
+assembly step needs > 590 s (run without a time limit). Length 8:54 — over PLAYBOOK D's 4–7 min, by red1's asks (trail, analogy, BOM, developer chapter).

@@ -1,0 +1,33 @@
+§TRAIN_CARD 1 video p_title.mp4 ss=0 t=8.65 D=8.65 voice=7.55 gain_db=7.4
+§TRAIN_FIT source 18pt
+§TRAIN_CARD 6 video p_ambition.mp4 ss=0 t=11.54 D=11.54 voice=10.443 gain_db=7.6
+§TRAIN_FIT source 20pt
+§TRAIN_CARD 9 video p_green.mp4 ss=0 t=25.63 D=25.63 voice=24.532 gain_db=7.8
+§TRAIN_FIT source 20pt
+§TRAIN_CARD 12 video p_properly.mp4 ss=0 t=8.31 D=8.31 voice=7.206 gain_db=7.2
+§TRAIN_FIT source 17pt
+§TRAIN_CARD 13 video p_method.mp4 ss=0 t=24.14 D=24.14 voice=23.044 gain_db=8.0
+§TRAIN_FIT source 23pt
+§TRAIN_CARD 17 text D=9.00 voice=None
+§TRAIN_GUEST_CAPTIONS lines=0 cards=0
+§TRAIN_SUBS lines=34 file=/home/red1/.cache/film_build_up_work/train_subs.ass
+§TRAIN cards=18 T=291.02 out=/home/red1/Videos/Another_Frustrating_Episode_4D_Scheduling_EN_v1_2026-12-11.mp4
+§TRAIN_SLOT 0 play=0.80-17.22 kicker="MR BEAN"
+§TRAIN_SLOT 1 play=17.57-26.23 kicker="HOW DOES AI THINK?  ·  PART 4  ·  ANOTHER FRUSTRATING EPISODE"
+§TRAIN_SLOT 2 play=27.03-32.91 kicker="26 AUG – 22 NOV 2026  ·  !*#*@^$!"
+§TRAIN_SLOT 3 play=33.71-61.58 kicker="1959  ·  1987"
+§TRAIN_SLOT 4 play=62.38-75.85 kicker="TODAY"
+§TRAIN_SLOT 5 play=76.65-94.40 kicker="THE RESEARCH"
+§TRAIN_SLOT 6 play=95.20-106.75 kicker="18 NOV 2026"
+§TRAIN_SLOT 7 play=107.55-118.59 kicker="THE FIRST WALL"
+§TRAIN_SLOT 8 play=119.39-139.94 kicker="SIX GUESSES"
+§TRAIN_SLOT 9 play=140.74-166.37 kicker="20 – 22 NOV 2026"
+§TRAIN_SLOT 10 play=167.17-178.13 kicker="26 AUG 2026"
+§TRAIN_SLOT 11 play=178.93-195.68 kicker="AMNESIA"
+§TRAIN_SLOT 12 play=196.48-204.78 kicker="22 NOV 2026"
+§TRAIN_SLOT 13 play=205.58-229.73 kicker="22 NOV 2026"
+§TRAIN_SLOT 14 play=230.53-241.11 kicker="STILL NOT A GUARANTEE"
+§TRAIN_SLOT 15 play=241.91-269.08 kicker="OUTSIDE US"
+§TRAIN_SLOT 16 play=269.88-280.42 kicker="THE OPEN QUESTION"
+§TRAIN_SLOT 17 play=281.22-290.22 kicker="CREDITS"
+§TRAIN_LOUD I=-16.8 LUFS

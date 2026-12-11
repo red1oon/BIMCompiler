@@ -491,8 +491,21 @@ viewport (not a phone profile). These are desktop findings; they sit here becaus
    Lever: stream in smaller slices / yield between `§PROGRESSIVE_FLUSH` batches, or move the build off the main thread. Witness to reuse:
    `cap_c2.js` (prints the same lines; compare before/after).
 2. **A 6.5 s pass runs before any box is drawn.** `§DUP_SHELL building=Hospital candidates=305 … of=63182 ms=6530` at 5.0 → 11.9 s, then
-   `§BBOX_EARLY`. Question: can boxes draw first and the duplicate-shell check run after (it only hides 117 elements)?
+   `§BBOX_EARLY`. Question: can boxes draw first and the duplicate-shell check run after (it only hides 117 elements)? **→ RESOLVED differently 2026-12-11 (bim-ootb #3930): the check itself made 6× faster on Hospital (8.6 → 1.3 s), 51× on LTU, same answers — see BROWSER_SCALE_GROWTH.md §DUP_SHELL_FAST.**
 3. **Range reads are bundled but off** (`_useRangeStream` never assigned on origin/main; `CPE_4D_PERF_MEM_STUDY.md` L511 calls it dead code).
    Decide: wire it, or remove the bundle.
 4. **Boot figure, two values in this file:** L6/WO-6 say 4.89 MB with a witness (`§W-PHONE-AXE`, bim-ootb #3526); L19 says 3.90 MB citing a WO-10
    "report" whose row is still OPEN. Reconcile L19 (film 6 voiced 4.89 only).
+
+## §PHONE_AUTO_CULL — SPEC (2026-12-11, owner: "mobile should auto 'o'clussion for even >2000 elements" … "automatically")
+**What:** on a phone (`window._caps.phone`), DLOD frustum culling and the room occlusion layer engage AUTOMATICALLY at
+≥ 2,000 elements. Today: frustum DLOD only at ≥ 5,000 (`§DLOD_SKIP count=2500 < 5000`, owner's live LTU log) and the nav/room-occlusion
+layer only at ≥ 50,000 (`dlod_nav.js:59 NAV_MIN_ELEMENTS`). Desktop gates unchanged. No toggle (owner: automatic).
+**What it buys, stated honestly:** fewer draws per frame → smoother moving on a phone. It does NOT lower memory: both only hide
+(`dlod_nav.js _hideReal` sets visible=false). Memory on phones is `prompts/BROWSER_SCALE_GROWTH.md` (WI-1/WI-4 live; WI-6 tiles = the
+memory answer). The GPU occlusion-query variant stays OFF (§17.15 NEGATIVE RESULT in `dlod_nav.js`).
+**Witness W-PHONE-AUTO-CULL (headless, Pixel 5 emulation, a ~2,500-element building and a < 2,000 one):** `§DLOD_*` / room-occlusion
+engage lines present on the phone run of the 2,500 building and absent below 2,000 and on desktop; drawn objects / draw calls per frame
+at a fixed set of camera stops before vs after (lower or equal); `§CONTRACT_CHECK` and a 200-ray pick hash identical; a stop whose
+visible count is 0 = WRONG. Frame time on a CPU renderer is not evidence (not judged).
+**Order:** after the LTU load-stall fix (`BROWSER_SCALE_GROWTH.md`, live timing probe 2026-12-11).
