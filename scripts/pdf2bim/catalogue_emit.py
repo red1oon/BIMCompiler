@@ -1,5 +1,7 @@
 # ⚠ DO NOT REMOVE — PDF2BIM_VECTOR_PROBE.md §73 (R5a slice b): one single-storey catalogue plan -> STD sheets (plan, 4 elevations, roof). Read the log after every run (§CE lines).
 # Implementing §88 — Witness: W-S88a-d (an unlabelled door: no height, no tag; the roof names building.style; work/parts_doors_default.json for the staging)
+# Implementing §90 — Witness: W-S90a/b (every reading choice from plan_styles.json: _reader + the office entry; §CE_READER)
+# Implementing §89 — Witness: W-S89a-c (§CE_HEAD: a tie of printed full heights is broken by a door, then the lowest; never by read order)
 # Implementing §73 — Witness: W-S73a (openings vs the answer key), W-S73b (arc test falsifier), W-S73c (entities read back)
 # Implementing §79 (b) — Witness: the §79 bars (§CE_JAMB_TRIM). Implementing §78 — Witness: W-S78a/b/c/d (an opening takes the faces of the traced wall it sits in; §CE_BAND_HOST, §CE_FACE_STEPS)
 # Usage: python3 -P catalogue_emit.py <harvest dir> <plan file> <out dir> --style=<plan_styles entry> [--key=<answer key json>]
@@ -12,7 +14,15 @@ import plan_walls as pw
 from hartl_common import load_plan, morph, ocr
 from std_sheet import lw, tx, rect, write, log
 
-ARC_BAR, DARK, FULL_CM = 0.9, 160, 200
+PLAN_STYLES = json.load(open(os.path.join(HERE, 'types', 'plan_styles.json')))   # §90 every reading choice is data: `_reader` (generic) + the office entry (overrides)
+READER = {k: v for k, v in PLAN_STYLES['_reader'].items() if not k.startswith('_') and not k.endswith('_basis')}; READER_FROM = {k: '_reader' for k in READER}
+def reader_choices(style):
+    """§90 the office entry overrides any _reader key; sets the module values every function reads"""
+    global ARC_BAR, DARK, FULL_CM, HEAD_TIE
+    for k in READER:
+        if k in PLAN_STYLES[style]: READER[k] = PLAN_STYLES[style][k]; READER_FROM[k] = style
+    ARC_BAR, DARK, FULL_CM, HEAD_TIE = READER['arc_bar'], READER['dark'], READER['full_height_cm'], list(READER['head_tie'])
+ARC_BAR, DARK, FULL_CM, HEAD_TIE = READER['arc_bar'], READER['dark'], READER['full_height_cm'], list(READER['head_tie'])
 
 def split_at_piers(c, walls, K):
     """§73.1: cut the opening wherever wall ink fills >= half of its band; keep the runs of at least MIN_ALONG_M"""
@@ -316,7 +326,8 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]; opt = dict(a[2:].split('=', 1) for a in sys.argv[1:] if a.startswith('--') and '=' in a)
     src, plan, out = os.path.abspath(args[0]), args[1], os.path.abspath(args[2]); style = opt.get('style', 'hartl')
     os.makedirs(os.path.join(out, 'std'), exist_ok=True); os.makedirs(os.path.join(out, 'work'), exist_ok=True)
-    STYLE = json.load(open(os.path.join(HERE, 'types', 'plan_styles.json')))[style]
+    STYLE = PLAN_STYLES[style]; reader_choices(style)
+    log('§CE_READER ' + ' '.join(f'{k}={READER[k]} ({READER_FROM[k]})' for k in sorted(READER)) + f" building_type={STYLE.get('building_type')} building_style={STYLE.get('building_style')} ({style})")
     npz = os.path.join(out, 'work', 'masks.npz'); path = os.path.join(src, 'plans', plan)
     r = subprocess.run([sys.executable, '-P', os.path.join(HERE, 'hartl_rosetta.py'), path, '--style=' + style, '--openings', '--masks=' + npz], capture_output=True, text=True, timeout=900)
     open(os.path.join(out, 'work', 'reader.log'), 'w').write(r.stdout + r.stderr)
@@ -329,8 +340,9 @@ def main():
     if page.get('forms') != ['Satteldach'] or not page.get('pitch'): sys.exit(log(f"§CE verdict=REFUSED roof form {page.get('forms')} pitch {page.get('pitch')}: the importer builds gable roofs only"))
     # PDF2BIM §82.1 (§D117 R3): this writer states only what the plan / page prints or what it measured. Every height the catalogue does not print (walls, ridge, slab,
     # overhang, an unlabelled window's sill / height) is left to the Modeller's plan-only path (DXF2BIM §L55): yellow, from the Modeller's one resolver, with the building type named below.
-    TYPE = 'German Einfamilienhaus'; PITCH = float(page['pitch'])
-    STATED = [['building.type', TYPE]] + ([['building.style', STYLE['building_style']]] if STYLE.get('building_style') else [])   # §88 the writer NAMES its maker (a §D118 facet), never a value
+    TYPE = STYLE.get('building_type'); PITCH = float(page['pitch'])   # §90 the office entry names the type; none -> no type line
+    if not TYPE: log(f'§CE_TYPE none: plan style {style} names no building_type, no @DEFAULT=building.type written')
+    STATED = ([['building.type', TYPE]] if TYPE else []) + ([['building.style', STYLE['building_style']]] if STYLE.get('building_style') else [])   # §88 the writer NAMES its maker (a §D118 facet), never a value
 
     z = dict(np.load(npz)); sx, sy = (float(v) for v in z['K']); K = (sx + sy) / 2
     S, O = pw.combined(z); solid = S['+pass']
@@ -343,9 +355,6 @@ def main():
     for c in C: c['out'] = outdoors(c, solid, lab, inside, K)
     got, lost = label_pairs(z['openlabels'], C)
     for l in lost: log(f"§CE_LABEL_UNPAIRED {l[0]}/{l[1]} wall={l[2]} along={l[3]} perp={l[4]}")
-    full = [h for _w, h in got.values() if h >= FULL_CM]
-    head = collections.Counter(full).most_common(1)[0][0] * 10 if full else None
-    head_src = 'the most common printed full height of this plan; a LABELLED window\'s sill only (§88: an unlabelled door takes door.height from the Modeller, yellow)' if full else 'none printed'
 
     for i, c in enumerate(C):
         sc, hinge, side, leaves = swing(ink, c, K); arc = sc >= ARC_BAR; L = got.get(i); ext = bool(c['out'])
@@ -358,6 +367,27 @@ def main():
         if L:
             if abs(L[0] * 10 - meas) <= 0.05 * L[0] * 10: width = L[0] * 10; wsrc = 'READ'
             else: wsrc = f'MEASURED (printed {L[0] * 10:.0f} differs > 5 %)'
+        c.update(kind=kind, label=L, arc_score=sc, hinge=hinge, side=side, leaves=leaves, ext=ext, meas=meas, width=width, wsrc=wsrc)
+    # §89 the head line: the most common printed full height; a tie -> the tied value printed on a door, then the lowest (never the order the labels were read in)
+    full = [got[i][1] for i in sorted(got) if got[i][1] >= FULL_CM]; cnt = collections.Counter(full); head = None; head_from = 'none'; tie = []
+    if full:
+        top = max(cnt.values()); tie = sorted(v for v, n in cnt.items() if n == top)
+        if len(tie) == 1: head, head_from = tie[0], 'mode'
+        else:
+            left = tie; head_from = None
+            for how in HEAD_TIE:   # §90 the order is data (_reader.head_tie); each step narrows the tie, the first that leaves one value decides
+                if how == 'door': nxt = sorted({v for v in left for c in C if c.get('label') and c['kind'] == 'door' and c['label'][1] == v}) or left
+                elif how == 'lowest': nxt = [min(left)]
+                else: raise SystemExit(f'§CE_HEAD unknown head_tie step {how!r} in plan_styles.json')
+                if len(nxt) == 1: head_from = how; left = nxt; break
+                left = nxt
+            if head_from is None: raise SystemExit(f'§CE_HEAD tie {left} not decided by head_tie {HEAD_TIE}: add a step')
+            head = left[0]
+        head *= 10
+    log(f"§CE_HEAD head={head if head is None else round(head)} from={head_from} tie={[round(v * 10) for v in tie] if len(tie) > 1 else []}")
+    head_src = 'the most common printed full height of this plan (§89: a tie -> the one printed on a door, then the lowest); a LABELLED window\'s sill only (§88: an unlabelled door takes door.height from the Modeller, yellow)' if full else 'none printed'
+    for i, c in enumerate(C):
+        kind, L, sc, hinge, side, leaves, ext, meas, width, wsrc = (c[k] for k in ('kind', 'label', 'arc_score', 'hinge', 'side', 'leaves', 'ext', 'meas', 'width', 'wsrc'))
         height = L[1] * 10 if L else None                                # None: not printed, the Modeller's default (yellow): window.sill / window.height (§82.1), door.height (§88)
         sill = 0 if kind == 'door' else (max(0, head - height) if L and head is not None else None)
         c.update(kind=kind, arc=round(sc, 2), hinge=hinge, side=side, leaves=leaves, exterior=ext, label=L, meas=meas, width=width, wsrc=wsrc, height=height, sill=sill)

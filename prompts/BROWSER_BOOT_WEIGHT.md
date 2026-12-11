@@ -73,3 +73,23 @@ Lens pages (`kanban_lens`, `pivot_lens`, `chat_lens`, `borrower`, `branch_admin`
 ## STATUS
 2026-11-08: file written, census above. Nothing moved beyond `bay_add.js`. W-BOOT-WEIGHT not written.
 2026-11-08b: ERP pages counted (§Census 2026-11-08b). Owner: findings recorded, work left as it is for now. Nothing moved.
+
+## §MEASURED 2026-12-12 — Modeller, a real page run (first run of this file's census; owner: "check again, how heavy the code can get on the browser")
+Probe `~/.cache/author_feas/boot/boot_probe.js` (bim-ootb main `f27d8028`, headless, harness server = no gzip, so sizes are decoded bytes;
+gzip from the static count). Logs `~/.cache/author_feas/boot/{Duplex,Terminal}.log`.
+| | JS files | JS | wasm (page) | JS heap (GC'd) | script time |
+|---|---|---|---|---|---|
+| bare page open | 73 | 8.66 MB (static count 7.9 MB, **1.16 MB gzip**) | sql-wasm 0.6 MB | **11.2 MB** | 52–645 ms (two runs) |
+| + open Duplex | +5 lazy (kernel worker + `lib/kernel` glue, 152 KB) | | OCCT loads inside the worker, on first geometry use | 15.9 MB | — |
+| + open Terminal | +0 | | (no worker op) | **177 MB** (geometry data, not code) | 3.9 s open |
+| one GEOM_MOVE | | | | | Duplex 21 ms · Terminal 372 ms |
+- **Code is not what makes an edit slow:** code + framework ≈ 11 MB of heap; Terminal's 177 MB is model data. Terminal's 372 ms per edit is
+  the per-commit listeners + op-list re-read (MODELLER_MASTER START HERE 2026-12-12, item 1), not code size.
+- **Already lazy:** the OCCT kernel (worker + `occt-wasm.wasm` **21.5 MB**) starts on first geometry use; DXF2BIM modules via `dxf_import_ui.js`;
+  `bay_add.js`. **But `modeller/sw.js` PRECACHES `occt-wasm.wasm`** (and web-ifc), so a first visit downloads ~30 MB in the background.
+- **Still eager, used only inside actions:** `web-ifc-api-iife.js` 5.9 MB (68% of eager JS; export / reg report / DXF export / viewer-DB
+  export — §Census finding 3, caller to fix first: `witness_ifc_export_seed.js:48`), walkers `disc_walker.js` 301 KB + `routewalker.js`
+  77 + `room_walker.js` 81 (only when a walk runs), `dxf_import_ui.js` 138 KB.
+- **Proposed order (one PR each, witness first, nothing moved yet):** (1) `web-ifc-api-iife.js` to load-on-first-use → eager JS 8.7 → ~2.7 MB
+  [E]; (2) walkers to load-on-first-use; (3) OCCT/web-ifc from PRECACHE to cache-on-first-use (first visit ~30 MB → ~1.2 MB gzip [E]);
+  (4) rule for new Modeller features: a feature module is lazy unless the page open needs it (copy an existing loader, `dxf_import_ui.js`).
