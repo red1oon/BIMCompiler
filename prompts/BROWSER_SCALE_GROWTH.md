@@ -10,6 +10,48 @@ judged nothing must print `INCONCLUSIVE`, never `PASS` (CLAUDE.md PRIMAL LAW 4).
 copy its tables. The civil-road memory spec `prompts/CIVIL_HIGHWAY_JELAPANG.md` §MEM_GROWTH (M1–M4) already exists; this file
 sits above it, adds the Hospital-side numbers, and does not restate its text.
 
+## ▶ RESUME HERE — "resume perf" (browser scalability + loading; written 2026-12-11)
+**Owner go is GIVEN** (red1, 2026-12-11: *"give the prompt … that can go on a new session as 'resume perf' to tackle the scalability and
+loading"*). The work items below are NOT "awaiting the user's pick" — that phrase is how these levers sat unshipped for three months (§0).
+Ask the owner only a genuine §5 decision; mark that item ⛔ with the one question and move to the next (CLAUDE.md WORK-TO-ZERO).
+**Read first, in order:** §0 below (why this recurred) → §1.1 (Hospital heap) → §4 (work items) → `prompts/CPE_4D_PERF_MEM_STUDY.md`
+§R12_HOSPITAL_MEM and `prompts/CIVIL_HIGHWAY_JELAPANG.md` §MEM_GROWTH (M1–M4). Those levers are ALREADY measured: do not re-study them;
+re-run their probe only to take a before-number.
+**Order (one item per PR, each: spec stub here → witness that names the issue → bim-ootb worktree → PR → ✅ with its § line):**
+1. WI-0 `§MEM_LEDGER` (the instrument; settles the vertex-count basis) → 2. WI-1 release the `meshCache` batch-only duplicates (~375 MB
+Hospital [M]) → 3. WI-4 build the missing range-read producer (~229 MB Hospital [M]; first check the hosts answer Range) → 4. WI-2 weld
+(−19.7 % verts civil [M]) → 5. WI-3 Int16 normals (look risk: one look, then witness) → 6. WI-5 / WI-6 (need §5 decisions) → 7. WI-7.
+**LOADING track** (same rules; numbers = film 6 `scripts/film_shoulders_giants/logs/measure.log`, Hospital, cold, local static server,
+RTX 4060 laptop, 2026-12-10): `§LOAD_TO_INTERACTIVE meta=1.7s boxes=9.7s first_mesh=10.1s all_meshes=25.7s` · while meshes stream a page
+query waited 5.9 s (`§C2_QUERY_LAG asked=9.82s answered=15.69s`) and one zoom step 3.8 s (`§C2_WHEEL i=2 sent=18.44s handled=22.22s`).
+- L1 instrument first: a `§STREAM_PROFILE` of the streaming loop — main-thread busy spans per batch, what runs between meta (1.7 s) and
+  boxes (9.7 s). No fix before this line exists.
+- L2 input answered while streaming: per-frame work budget / move mesh building off the main thread. Witness = the `§C2_WHEEL` and
+  `§C2_QUERY_LAG` gaps before vs after on the same cold Hospital run; INCONCLUSIVE if the run is warm (`hit=true`).
+- L3 boxes sooner: whatever L1 shows sits between meta and boxes. Witness = `§LOAD_TO_INTERACTIVE boxes=` before vs after.
+**Rules:** bim-ootb edits only in a `/tmp/wt-*` worktree (`git worktree list` first; never `git stash`; never `git worktree remove
+--force`) · heap and verts in a `§` line at the end of every heavy pass (CLAUDE.md PERF BUDGET) · headless Chrome, never beside the
+owner's live GPU tab or a bake (memory: VRAM contention once crashed the owner's tab) · no bakes without permission · builders = Sonnet, at most two.
+**Keep it from recurring:** this file is the ONE owner of browser memory + loading. Any session, any lane, that measures a perf lever
+appends a one-line pointer to §0.1 (date · file§ · number). A new study that does not start from this file is a defect.
+
+## §0 — Why the same levers kept being "found" (2026-12-11, from the record)
+- **Found, then parked.** 1 Sep 2026, `prompts/CPE_4D_PERF_MEM_STUDY.md` §R12_HOSPITAL_MEM measured the Hospital heap (1,577 MB) and
+  ranked the levers with bytes, then closed: *"Nothing was shipped off it — next step is the user picking a lever."* That pick never
+  reached the owner as a decision; it lived in a 4D/film study file (commit 15ebd6c74).
+- **Not cross-referenced.** 6 Oct `docs/BrowserScaleBenchmark.md` (0 references to §R12) re-listed the gaps and called range reads
+  "bundled but switched off" — in fact nothing creates them (dead code, §3.1). `BROWSER_BOOT_WEIGHT.md` and `CIVIL_HIGHWAY_JELAPANG.md`
+  (whose §MEM_GROWTH M1–M4 is itself a spec never acted on): 0 references. ~45 files mention these levers.
+- **The wrong axis was measured.** Effort went to draw speed (DLOD, occlusion), boot download weight (`MOBILE_PERF.md`) and the bake
+  clock — real gains, none of which moves the heap, the binding limit. The heap had no witness and no target.
+- **No owner lane.** WORK-TO-ZERO keeps no standing backlog, so "awaiting go" items had nowhere to surface.
+- **Our part.** Studies (Claude, across sessions) ended with a question to the owner instead of acting on a named, measured defect —
+  against the standing feedback "don't ask confirm on named bugs — fix it, report outcome".
+### §0.1 — pointer log (append one line per new perf measurement, any lane)
+- 2026-09-01 · CPE_4D_PERF_MEM_STUDY.md §R12_HOSPITAL_MEM · Hospital heap 1,577 MB; meshCache batch-only 324.8 MB + BVH 50.2 MB; WASM SQLite images 253 MB
+- 2026-10-06 · docs/BrowserScaleBenchmark.md THRESHOLD · heap ≈ 0.173 GB / M verts; road 3.43–3.81 GB peak
+- 2026-12-10 · scripts/film_shoulders_giants/logs/measure.log · Hospital cold load meta 1.7 / boxes 9.7 / all meshes 25.7 s; zoom step up to 3.8 s while streaming
+
 Owner request: red1, 2026-12-11. Sources are cited as `file:line`, commit hash, or `bim-ootb origin/main @ 5038e6d5d`.
 A number marked **[M]** is measured in a cited log. **[E]** is an estimate from our own fit. **[?]** is unknown.
 
