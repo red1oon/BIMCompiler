@@ -4,14 +4,11 @@
 # scripts/film_blind_spot/ (v2 graphics kit). Read the log after every run; a beat is voiced only from a § line or a sources.log row. History only on the cards.
 
 ## ▶ RESUME HERE
-**STATUS (2026-12-11, later): v2 BUILT (8:54, PR #1852). Wider-4D sub-task DONE and the v2 SCRIPT REVIEWED — §V3 REVIEW (end of file): new outside
-rows O7–O16, verdict, the closure (§V3.3), card plan (§V3.4), and the spine question (§V3.5). red1, verbatim: *"don't redo film yet but review the
-script if it needs to lay out the underlying 4D challenge as an automated process which is quite a prior art"* · *"we are not aiming for perfection but
-good enough and versatile editable schedule"* · *"in a way this is another holy grail - given all the IFC data, what is stopping to automate a
-construction schedule?"*. NOT rebuilt. Next = red1's word on §V3.4; then build per §V2 RESULT (gen_cues_v2.py → gen_cues_v3.py; voice cache reused;
-assembly > 590 s, no time limit), every O-row quote and §V3.3 number grepped into sources.log first.**
-(Previous close, kept: red1 on v2 *"It is good but it begs closure."* · *"close up new session will resume film but with a sub task to investigate more
-wider the 4D challenge."*)
+**STATUS (2026-12-11, v3 BUILT): "The Dilemma of Ordering a Schedule" — `~/Videos/The_Dilemma_Of_Ordering_A_Schedule_EN_v3_2026-12-11.mp4` (11:47,
+29 cards) + `…_v3_phone.mp4`; all witnesses green (§V3 BUILD RESULT at the END). Built to §V3 REVIEW + red1's v3 asks (verbatim): *"Sort out any loose
+literature, get more graphics in then rebuild, Bean clip, "Dilema of Ordering a Schedule""* · *"And give a report card on how well we fare"* · *"with a
+completed house diagram to symbolize more visually"*. Next: red1's notes (length 11:47 is over PLAYBOOK D — cut list in §V3 BUILD RESULT if asked).**
+(Earlier: v2 8:54 PR #1852; red1 *"It is good but it begs closure."*; §V3 REVIEW PR #1855.)
 
 ## The ask (red1, 2026-12-11, verbatim)
 *"I rather something that is immensely educational and useful but different in view there are much content in our same context. Our project offers lessons
@@ -288,3 +285,34 @@ what, what is fixed to what, who does it, how long, in what access order. Everyt
 from trade practice, or left to a planner — which is exactly where the tools stop (O7–O9) and the research stops (O10). That is why it is a grail, and
 why "good enough, checked, and editable" (§V3.3) is the honest closure rather than "solved". Not checked this pass (do not voice): how often design
 IFCs carry `IfcTask` / `IfcWorkSchedule` at all.
+
+## §V3 BUILD RESULT (2026-12-11)
+**Film:** `~/Videos/The_Dilemma_Of_Ordering_A_Schedule_EN_v3_2026-12-11.mp4` (707.2 s, 29 cards, -16.8 LUFS) + phone copy `…_v3_phone.mp4` (20,037,141
+bytes, 1280 wide, crf 25). Title spelled "Dilemma" (red1 typed "Dilema"). Opener = the Mr Bean clip, unchanged.
+**Rebuild:** `bash sources.sh > logs/sources.log` → `python3 figures.py > logs/figures.log` → `python3 gen_cues_v3.py` → `PY voice.py cues_v3.json $W` →
+`PY voice_asr.py $W` → `python3 diagrams.py title grail pipeline tools field hybrids report closure recipe` (the other pictures are v2's, same voice) →
+`python3 train.py cues_v3.json <out>` (> 590 s: run in the background) → `bash film_checks.sh <out> logs/train_v3.log <sheet>` → `PY film_asr_v3.py <out>
+logs/train_v3.log`; `W=TRAIN_WORK=~/.cache/film_build_up_work`, `PY=~/.local/share/film_narration/venv/bin/python`.
+**Loose literature, sorted (all now first-hand in sources.log, 0 "NOT FOUND"):** Shakharov, Beach & Rezgui, OTMCJ 17(1) 2025 (reference-global
+abstract: "limited adoption of automated scheduling") · Wu & Ma, ECAM 2022 (Crossref abstract, credits only) · Echeverry, Ibbs & Kim 1991 — its own
+abstract is not on Crossref / ASCE 403; the four factors are quoted from Jung et al. 2021, which cites it ("physical relationships, path interference,
+trade interactions, and code regulations"), and voiced as such · NL2Plan, LLM-Modulo, Kambhampati 2024, Delgado 2026 (arXiv API / page) · Bentley Synchro
+"auto matching" KB is JavaScript-only — DROPPED (ConstructSim Planner help used instead) · the open question in §V3.5 is now MEASURED: `§S_IFC files=128
+task=0 schedule=0 sequence=0` (every IFC on this disk, unique by content; counts only, no file names voiced).
+**New cards (graphics):** 3 ANOTHER HOLY GRAIL (IFC file → finished house; what ✓ where ✓; four ✗ needs; the 128-file count) · 4 the six-step pipeline
+(1959 critical path, 1987 PLANEX, model in → schedule out) · 5 what the tools automate (name-matched links; unmatched ✗; the planner) · 6 what the research
+automates (three families, the brick wall of hand-made templates, the four 1991 reasons, the 2025 gauge) · 24 the new hybrids (model proposes → checker
+decides → plan; sent back on fail; checker becomes "our witnesses", then "itself wrong?") · 25 OUR REPORT CARD — a house built part by part, each part a
+grade: foundation ✓ tasks from the model · frame ✓ the order, better 48 / worse 1 · roof ✓ auditors' test (DCMA logic 0 %, no task too long, all seven) ·
+door ✓ edit, undo 9 of 9 · walls ◐ half up with scaffold, durations from crew rates, one Spon's row unchecked · extension ✗ in dashes, any model unproven ·
+a hung valve ✗ "?", 19 of 21 with no host · 26 GOOD ENOUGH, AND EDITABLE (red1's line; drafts → checks guard → planner finishes; blank page vs checked
+draft) · 27 recipe with a fifth line "leave the last word to the PLANNER", ending "what would make the checker sound?".
+**Witnesses (logs/*_v3.log, read):** sources.log 0 "NOT FOUND" (v2 lines unchanged) · `§DIAG_SYNC` 66 heard / 0 ESTIMATED on the 9 new/changed pictures ·
+`§DIAG_TEXT_OVERLAP` none · `§PANEL_OVERFLOW` none (after 3 fixes) · decode 0 · black none · silence only into the credits · t == D · `§FILM_ASR_SUMMARY
+27/27` · contact sheet 29 cards checked (four layout faults fixed before the render: grail house, tools caption vs chip, brick wall past the edge,
+last gantt bar on its label).
+**Fixes from the witnesses:** "writing the construction schedule" heard "riding" → "making" · "the dilemma: a building" heard "the dilemma of building" →
+"That is the dilemma. A building, …".
+**Length:** 11:47 (v2 8:54 + the field, the grail, the hybrids, the report card, the closure). If red1 wants it shorter, the cut list in order: AMNESIA
+(13), the Wright card's Langley line (15), FOR A DEVELOPER × 3 (20–22) as a separate developer cut.
+
