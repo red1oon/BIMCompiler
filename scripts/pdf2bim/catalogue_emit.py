@@ -275,19 +275,24 @@ def rooms(z, page, STYLE, words, K, sx, sy):
         if not any(abs(c[0] - q[1]) <= 20 and abs(c[1] - q[2]) <= 12 for q in list(z['at']) + added): added.append((a, c[0], c[1]))
     z2 = dict(z); z2['at'] = np.array(list(z['at']) + added, float).reshape(-1, 3)
     log(f"§CE_ROOMS pass 1: regions={len(R)} area labels the reader had={len(z['at'])} added={[a for a, _x, _y in added]}")
-    lab2, R2, S2 = regions(z2, True); out = []
+    lab2, R2, S2 = regions(z2, True); out = []; seen_names = {}
     infcuts = [(b, h) for b, _ax, h in S2.get('pass_how', []) if h in ('area', 'bare')]   # §82.3 rule 3: the writer's inferred boundaries
     for n, c in sorted(R2.items(), key=lambda kv: (kv[1]['box'][1], kv[1]['box'][0])):
         inside_ = [t for t in tokens if lab2[min((t[2] + t[4]) // 2, lab2.shape[0] - 1), min((t[1] + t[3]) // 2, lab2.shape[1] - 1)] == n]
         names = name_tokens(inside_ + region_tokens(page, lab2, n, c['box']), words)
         names.sort(key=lambda q: (q[2], q[1])); name = '/'.join(dict.fromkeys(q[0] for q in names)) or None
+        for q in names: seen_names.setdefault((q[0], int(round(q[1])), int(round(q[2]))), q)   # §R1 E1: each name word at its printed position
         if os.environ.get('CE_NAME_DIAG'):   # §81.0 diagnostic (no behaviour): each name word kept, its distance to the nearest area label IN THIS REGION (px), and the region's area labels
             labs = [(round(float(a), 2), float(x), float(y)) for a, x, y in z2['at'] if lab2[min(int(y), lab2.shape[0] - 1), min(int(x), lab2.shape[1] - 1)] == n]
             log(f"§CE_NAME_DIAG region m2={c['px'] / (sx * sy):.2f} labels={[(a, round(x), round(y)) for a, x, y in labs]} words={[(t, round(x), round(y), round(min((((x - lx) ** 2 + (y - ly) ** 2) ** 0.5 for _a, lx, ly in labs), default=-1))) for t, x, y in names]}")
         x0, y0, x1, y1 = c['box']; ring = [(x + x0, y + y0) for x, y in trace_mask(lab2[y0:y1 + 1, x0:x1 + 1] == n)]
         hows = sorted({h for (bx0, by0, bx1, by1), h in infcuts if (lab2[max(0, by0 - 2):by1 + 2, max(0, bx0 - 2):bx1 + 2] == n).any()})   # a cut that touches this ring
         out.append((ring, name, (names[0][1], names[0][2]) if names else None, c['px'] / (sx * sy), '+'.join(hows) or None))
+    # §R1 (ROOM_INJECTION_HYBRID): the evidence the room walker reads, as found on the page (px): name words, printed areas, drawn separators
+    EVIDENCE.update(labels=[(t, float(x), float(y)) for (t, _xi, _yi), (_t, x, y, *_r) in sorted(seen_names.items(), key=lambda kv: (kv[0][2], kv[0][1]))],
+                    areas=[(float(a), float(x), float(y)) for a, x, y in z2['at']], separators=list(S2.get('drawn_seps', [])))
     return out
+EVIDENCE = {}
 
 def judge_rooms(key, R):
     """W-S75a: named rings against the page's areas; falsifier = the areas rotated among the names"""
@@ -445,6 +450,17 @@ def main():
             enc = ''.join(ch if ord(ch) < 128 else '\\U+%04X' % ord(ch) for ch in name)
             body += ['0', 'TEXT', '8', ly, '10', f'{mx(at[0]):.1f}', '20', f'{-my(at[1]):.1f}', '30', '0', '40', '150', '1', enc]; nt += 1; nd += 1 if how else 0
         log(f"§CE_ROOM {name or '(unnamed: no room is made)'} {a:.2f} m2 corners={len(ring)}")
+    # §R1 evidence for the room walker (ROOM_INJECTION_HYBRID §R1): E1 name words + E2 printed areas on A-AREA-IDEN, E3 drawn separators on A-AREA-LINE (open
+    # polyline along the strip's centre line). Written after every other geometry entity, so no earlier entity moves (index handles keep their entity).
+    enc_ = lambda t: ''.join(ch if ord(ch) < 128 else '\\U+%04X' % ord(ch) for ch in t)
+    ev_txt = [(t, x, y) for t, x, y in EVIDENCE.get('labels', [])] + [(f'{a:.2f} M2', x, y) for a, x, y in EVIDENCE.get('areas', [])]
+    for t, x, y in ev_txt: body += ['0', 'TEXT', '8', 'A-AREA-IDEN', '10', f'{mx(x):.1f}', '20', f'{-my(y):.1f}', '30', '0', '40', '150', '1', enc_(t)]
+    for (x0, y0, x1, y1), ax in EVIDENCE.get('separators', []):
+        a_, b_ = (((x0, (y0 + y1) / 2), (x1, (y0 + y1) / 2)) if ax == 'H' else (((x0 + x1) / 2, y0), ((x0 + x1) / 2, y1)))
+        e = lw('A-AREA-LINE', [(mx(a_[0]), -my(a_[1])), (mx(b_[0]), -my(b_[1]))]); e[e.index('70') + 1] = '0'; body += e   # open: a line, not a ring
+        log(f"§CE_EVIDENCE separator ax={ax} mm=({mx(a_[0]):.0f},{my(a_[1]):.0f})-({mx(b_[0]):.0f},{my(b_[1]):.0f}) (drawn: both faces dashed, §82.3 rule 1)")
+    log(f"§CE_EVIDENCE labels={len(EVIDENCE.get('labels', []))} {[t for t, _x, _y in EVIDENCE.get('labels', [])]} areas={len(EVIDENCE.get('areas', []))} "
+        f"{[round(a, 2) for a, _x, _y in EVIDENCE.get('areas', [])]} separators={len(EVIDENCE.get('separators', []))} (A-AREA-IDEN / A-AREA-LINE, §R1)")
     if 'rooms-key' in opt: judge_rooms(json.load(open(opt['rooms-key'])), R)
     std = os.path.join(out, 'std')
     stale = sorted(f for f in (os.listdir(std) if os.path.isdir(std) else []) if f.endswith('.dxf'))   # §82.1 the set is plan + roof now: sheets of an earlier run (elevations) must not ride along
@@ -456,6 +472,8 @@ def main():
     if loops: want['A-FLOR-OTLN'] = len(loops)
     if R and len(R) + nt - nd: want['A-AREA'] = len(R) + nt - nd
     if nd: want['A-AREA-DFLT'] = nd
+    if ev_txt: want['A-AREA-IDEN'] = len(ev_txt)
+    if EVIDENCE.get('separators'): want['A-AREA-LINE'] = len(EVIDENCE['separators'])
     sheets_ok.append(write(std, 'plan_eg.dxf', body, want))
     # ---- elevations: none (§82.1): the catalogue prints no elevation; the Modeller's plan-only path (DXF2BIM §L55) gives the heights, yellow ----
     # ---- roof: one gable roof over the envelope, ridge along the longer side ----
