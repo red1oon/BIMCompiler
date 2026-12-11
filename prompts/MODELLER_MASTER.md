@@ -1018,6 +1018,57 @@ catch-up proposals for the owner (each tied to §STRATEGY). The study builds not
 5. **Check a user's IDS in the app (C4), size M.** Owner: the IFC-export lane (this file, §EXPORT-ROUNDTRIP), since an IDS checks what we hand off. Today ifctester runs at dev time only.
 Not proposed: a Revit/Rhino plug-in (F3, size L; a native install contradicts the no-install minimalism of `EDITOR_MAINTAINABILITY_STUDY` §13); everything NOT-OURS.
 
+### §TOP-PARITY BIG PICTURE 2026-12-11 (owner: *"i also want the big picture of parity with TOP for our platform - how large is the gap, how much cost to perf.."*)
+Sources: §TOP-STUDY RESULT above, re-scored after #3929 (A2 → HAVE) and #3925 (C3 → HAVE); §AUTHOR-FEASIBILITY RESULT; bim-ootb
+`prompts/SPEC_INCREMENTAL_FOLD.md` §0; BIMCompiler `BROWSER_SCALE_GROWTH.md`. **[M]** measured (cited), **[E]** estimate (basis stated),
+**[?]** unknown. Their performance is public for ONE number only (572K elements in ~78 s, a company benchmark); their edit latency,
+memory and draw rates are not public, so the performance gap cannot be stated as a ratio, only our side.
+
+**1. Feature gap, by area (33 rows):**
+| area | rows | HAVE | PARTIAL / NONE | NOT-OURS (by §STRATEGY) |
+|---|---|---|---|---|
+| Authoring A1–A11 | 11 | 3 (A2, A7, A10 — we lead on MEP) | 3: A4 section plane, A8 author per op, A9 two-way sync | 5: A1 walls, A3 floors/roofs, A5 type edit, A6 families, A11 AI |
+| Coordination C1–C5 | 5 | 3 (C1, C3, C5) | 2: C2 re-run on new version, C4 user IDS | — |
+| Drawings D1–D6 | 6 | 3 (D2, D3, D5) | 2: D4 schedule on sheet, D6 vector PDF | 1: D1 sheets |
+| Hub H1–H3 | 3 | 2 (H1, H3) | 1: H2 ISO 19650 state names | — |
+| Formats / scale F1–F3 | 3 | 1 (F1) | F2 scale (PARTIAL), F3 Revit/Rhino plug-in (NONE) | — |
+| Platform P1–P6 | 5 | 4 (P1, P2, P4, P6 offline — we lead) | 1: P3 save hook | — |
+| **Total** | **33** | **16** | **11** (10 PARTIAL + 1 NONE) | **6** |
+- **Today's scope (27 rows): 16 of 27 HAVE (59%).** No row is a NONE except the native plug-in, which is not proposed.
+- **If the owner moves from-scratch authoring into scope** (§AUTHOR-FEASIBILITY exploration): A1, A3, A5, A6 join the gap; A11 (AI inside)
+  and D1 (sheets) stay out. **16 of 31 HAVE (52%), 15 open.**
+- We lead where they have no public row: 4D/5D from the model, BIM → ERP ledger in one kernel, rule-mined MEP, offline end to end,
+  DXF/PDF → BIM, 6D carbon, MIT with no metering (their agents: 0.70 credits / 1,000 calls).
+
+**2. What each open row costs in effort and in performance:**
+| row | effort | performance cost |
+|---|---|---|
+| A1 walls, A3 floors/roofs | per §AUTHOR-FEASIBILITY (a): ops exist for rectangle walls; line/arc walls, a class on the op, roof tool missing [M by code read] | **per-edit latency** is the gate: 1.5 s Duplex / 2.0 s SampleCastle / 4.7–7.1 s Terminal [M]; target 0.1 s. Fix = V-INCR (building now) + F-INCR (spec'd). Projected 0.1–0.3 s on Terminal [E, §AUTHOR-FEASIBILITY] |
+| A5 type edit, A6 families | type override row + link rows (§5 of the spec; owner ruled links) [E: M–L] | **memory**: no instancing; each copy holds its own vertices. Terminal: 1,000 copies = +844K vertices [M] ≈ +0.15 GB at 0.17 GB / M verts [E, BrowserScaleBenchmark fit]. Today a type edit writes K rows (1,000 at K=1,000) [M] |
+| A4 section plane | S [E: the Viewer has one, `viewer/grid_views.js:196`] | none notable |
+| A8 author on every op | S–M (study) | none: one field per row; signing per row already exists |
+| A9 two-way sync | L (study) | small once V-INCR lands: a delta is "rows since the last synced tip", the same unit V-INCR checks [E] |
+| C2 clash re-run per version | M [E] | [?] whole-model clash time not measured in this lane |
+| C4 user IDS in the app | M (study) | [?] |
+| D4 schedule on sheet, D6 vector PDF | S–M [E] | none |
+| H2 ISO 19650 names | S [E] | none |
+| P3 save hook | S–M [E] | runs on every save: must fit inside the edit budget |
+| **F2 scale** | **L (study)** | **the performance row itself.** Their 572K elements / 78 s vs our largest measured ~63K elements [study]. Our limit is memory, not draw speed: Viewer heap 0.17 GB / M verts; Hospital 1,600 → 949 MB after WI-1/WI-4 [M, perf lane]. A 572K-element federation is ~9× our largest; its heap is [?] until `§FED-BENCH` (perf lane, queued after WI-4c) |
+| F3 Revit/Rhino plug-in | L, not proposed (no-install rule, `EDITOR_MAINTAINABILITY_STUDY` §13) | — |
+
+**3. Where the performance cost really sits: three places, two owners.**
+1. **Edit path (this lane): latency.** Every edit is O(history) today: whole-chain check + whole-scene rebuild [M]. Being fixed: V-INCR
+   (in build), then F0 (GPU dispose: Duplex +784 geometries after 3 re-folds [M]; front-first clear 504 ms on Terminal [M]), then F-INCR.
+2. **Modeller canvas (perf lane, `§MODELLER-MEM`): memory + draws.** The Modeller keeps one mesh and one material per element
+   (35,552 each on Terminal [M]), with no streaming and no batching (it loads neither `viewer/streaming.js` nor `viewer/scene.js`).
+   The Viewer's draw calls (4,484 on Hospital [M, perf lane]) are already the owner's named bottleneck; the Modeller's draw count and
+   frame time are not measured [?]. Option C of the spec (view state off the meshes, shared materials / BatchedMesh) is the perf
+   lane's to decide.
+3. **Federation scale (perf lane, `§FED-BENCH`).** Unmeasured at TOP's size [?].
+**Bottom line:** in features we are past half (16 of 27 in today's scope), and most of the rest is PARTIAL, sized S–M. The steep part is
+performance at scale: edit latency (fix in build) and the Modeller's memory/draws at 30K+ elements (unmeasured, perf lane). Authoring
+parity with TOP's Designer depends on those two before any new tool.
+
 ## §EXPORT-ROUNDTRIP — SPEC DRAFT 2026-11-08 (owner's queue item 2: "export gaps"). Measure first, then finish the spec, then code
 **Issue (measured in G2, §RESUME 2026-11-07, on the private set):** a walked export held 0 `IfcBuildingStorey` (everything sat directly in the building) and none of the 3,170 routed runs (0 swept solids, 0 ports). Only 2,323 of the DB's 6,461 elements came through the seed. So what the Modeller assembles does not reach the hand-off. Writer owner: `modeller/bonsai_ifc.js`; export entry `viewer_db_export.js` / the Export menu.
 **Design points (design lane, 2026-11-08; not measured by it):**
