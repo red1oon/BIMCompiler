@@ -4,10 +4,22 @@
 # or a sources.log row. History only on the cards; the one forward line is red1's own hope, voiced as his (card 13).
 
 ## ▶ RESUME HERE
-**STATUS (2026-12-11): spec v1 written, NOT BUILT. Opener = Don Quixote charging the windmills (§CLIPS v2, public domain, no recording) with red1's line "Is the Holy Grail real? Can we really …" — its ending is red1's to confirm.** Then: sources.sh (every row
+**STATUS (2026-12-11): spec v1 written, NOT BUILT — PAUSED for red1's *3 Body Problem* clip (§OPEN v3). Opener = Don Quixote charging the windmills (§CLIPS v2, public domain, no recording) with red1's line "Is the Holy Grail real? Can we really …" — its ending is red1's to confirm.** Then: sources.sh (every row
 below as a `git show` / `gh` / grep line) → figures.py → gen_cues.py → voice → voice_asr → diagrams → train → film_checks → film_asr (PLAYBOOK D).
 Parent notes: `prompts/FILM_HOW_DOES_AI_THINK.md` §FILM 9 SEED. The export fix itself is NOT this lane: `prompts/MODELLER_MASTER.md` §EXPORT-SHAPE
 (assigned by red1 to a Modeller session, 2026-12-11) — the film only TALKS about it; re-read its status on build day and say what it says.
+
+## §OPEN v3 — order of the opening (red1, 2026-12-11, verbatim: *"Clip, then "The Hardest Part of the Trilogy" title, then DonQuixote depiction.. offer some Youtube part of 3-Body problem for me to snip."*)
+**Order: (1) a *3 Body Problem* clip (Netflix 2024; red1 records and snips it as in film 4, never committed, cut by ASR, LICENCES.tsv row, credit) →
+(2) title card "The Hardest Part of the Trilogy" → (3) the Doré Don Quixote charge (§CLIPS v2) with red1's line.** This replaces "What Goes Back Out"
+as the title on card 1 (that phrase moves to cards 8–9 as a kicker only). Candidate scenes offered to red1 (uploads by others unless the channel is
+Netflix; in/out times unchecked — red1 records with margin):
+| # | scene | why it fits | link |
+|---|---|---|---|
+| T1 | Wade gives the troops their orders (six days, an engineering problem decides humanity's fate) | a hard quest against an overwhelming giant, a deadline | youtube.com/watch?v=mvFrbazdvtA |
+| T2 | the human computer: an army of soldiers, each one switch, computing what none of them understands | threading alien code; under the hood | youtube.com/watch?v=7actJVQ798k (Short) · youtube.com/watch?v=v6HXqeRXEiY |
+| T3 | "YOU ARE BUGS" — the message on every screen | the giant calls us bugs (Revit vs a small team) | youtube.com/watch?v=Hwmeu0pDwk0 · youtube.com/watch?v=tbPnizouyEY |
+| T4 | Da Shi's locust answer ("bugs have never been defeated") — exact upload not found 2026-12-11 | the bug answers the giant | search by episode (S1 finale) |
 
 ## The asks (red1, 2026-12-11, verbatim, in order)
 *"Then how does our Modeller works? It's able to drag a grid.."* · *"Thus we are able to compete our Modeller this way? Like the film to cover
