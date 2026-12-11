@@ -18,7 +18,7 @@ Ask the owner only a genuine §5 decision; mark that item ⛔ with the one quest
 §R12_HOSPITAL_MEM and `prompts/CIVIL_HIGHWAY_JELAPANG.md` §MEM_GROWTH (M1–M4). Those levers are ALREADY measured: do not re-study them;
 re-run their probe only to take a before-number.
 **Order (one item per PR, each: spec stub here → witness that names the issue → bim-ootb worktree → PR → ✅ with its § line):**
-1. ✅ WI-0 `§MEM_LEDGER` (done 2026-12-11, W-LEDGER PASS) → 2. WI-1 release the `meshCache` batch-only duplicates (~375 MB
+1. ✅ WI-0 `§MEM_LEDGER` (done 2026-12-11, W-LEDGER PASS) → 2. WI-1 (P1 ✅ #3909; P2 next) release the `meshCache` batch-only duplicates (~400 MB
 Hospital [M]) → 3. WI-4 build the missing range-read producer (~229 MB Hospital [M]; first check the hosts answer Range) → 4. WI-2 weld
 (−19.7 % verts civil [M]) → 5. WI-3 Int16 normals (look risk: one look, then witness) → 6. WI-5 / WI-6 (need §5 decisions) → 7. WI-7.
 **LOADING track** (same rules; numbers = film 6 `scripts/film_shoulders_giants/logs/measure.log`, Hospital, cold, local static server,
@@ -52,6 +52,7 @@ appends a one-line pointer to §0.1 (date · file§ · number). A new study that
 - 2026-10-06 · docs/BrowserScaleBenchmark.md THRESHOLD · heap ≈ 0.173 GB / M verts; road 3.43–3.81 GB peak
 - 2026-12-10 · scripts/film_shoulders_giants/logs/measure.log · Hospital cold load meta 1.7 / boxes 9.7 / all meshes 25.7 s; zoom step up to 3.8 s while streaming
 - 2026-12-11 · this file WI-0 ✅ · Hospital §MEM_LEDGER (GC-settled) heap 1,599.8 MB; cacheOnly 349.5 + BVH 50.5 MB; stored 14.59 M vs scene-buffer 30.43 M verts; 123 MB residual unnamed
+- 2026-12-11 · this file WI-1 P1 ✅ · silhouette refiner budget is global + never reset (re-decode came back unrefined); BVH reorders cached index in place
 
 Owner request: red1, 2026-12-11. Sources are cited as `file:line`, commit hash, or `bim-ootb origin/main @ 5038e6d5d`.
 A number marked **[M]** is measured in a cited log. **[E]** is an estimate from our own fit. **[?]** is unknown.
@@ -273,6 +274,24 @@ before and after; the shipped `§` lines are read first (PRIMAL LAW 3); visual c
   count (`§CONTRACT_CHECK streamed=`). Any `§MC_REFETCH` miss or a differing hash → `WRONG`; `cacheOnly` already 0 → `VACUOUS`.
   Lands in parts if it must (each part its own PR and witness line): P1 helpers + readers moved (no release, hashes must be
   identical — proves the readers) → P2 release + re-stream refetch (the heap drop).
+- **✅ P1 DONE (W-MC-SLOT PASS, 2026-12-11, bim-ootb #3909).** Helpers + readers moved, nothing released yet. Hospital, cold,
+  headless: `§W_MC_SLOT_VERDICT PASS slots=38006 decodeCompared=38006` — slot view vertices exact, triangle sets equal, boxes ≤1e-6,
+  a fresh `_decodeHash` equals the batched slot for all 20,094 hashes, refiner counter unmoved (1,772,001 → 1,772,001), red control
+  32,446. Logs `~/.cache/bim_perf/2026-12-11_wi0/mcslot*`. **Two facts the first runs found (both now in the witness):**
+  1. three-mesh-bvh `computeBoundsTree` reorders a cached geometry's index IN PLACE (5,020 / 5,020 index "mismatches" were the same
+     triangle set; the batch equals a fresh decode). Harmless; compare triangle sets, never index order.
+  2. **Real defect, fixed:** the silhouette refiner's 4 M-added-vertex budget (`silhouette_refine.js` `SIL_MAX_ADDED_VERTS`) is global
+     and never reset, so a re-decode after it runs out comes back UNREFINED, with a different vertex count than the batch holds. Now
+     the stream records refined hashes (`A._silRefined`) and `_decodeHash` passes `silMode 'replay'` (refine, no budget, stats
+     untouched) or `'skip'`. Also note: the shipped `§DUCT_SILHOUETTE` line prints mid-stream (at `§PHOTO_PREWARM`), not at load end
+     (1,370,322 printed vs 1,772,001 final on Hospital).
+- **▶ NEXT = P2** (one PR): at the end of the deferred BVH chain, for every `meshCache` entry no scene mesh holds:
+  `disposeBoundsTree()`, delete the key, delete `slotGeo[slot]` (the hash stays) → `§MC_RELEASE entries= freedMB= bvhFreedMB= kept=`.
+  Before `streamTick`'s skip (`if (!hash || !A.meshCache[hash]) continue;`), re-streams must fetch the missing hashes through the
+  existing per-batch `hashesNeeded` fetch → `§MC_REFETCH new= ms=`, release again at their end. `_consolidateBatched` and dlod hoist
+  already go through `slotGeometry`. Witness W-MC-FREE: `witness_mem_ledger.js` GC-settled before/after (cacheOnly=0, drop ≥ 85 % of
+  400 MB) + `witness_mc_slot.js` adapted (slotGeo absent, decode == batch) + an x-ray re-stream count equal to `§CONTRACT_CHECK
+  streamed=63065`. Open: `A._geoLruMax` 64 MB is a starting value, not measured — log `§MC_GEOFOR` after a section-cut/measure run.
 
 **WI-2 — weld duplicate corners, civil, Phase A (G7 partial; = §MEM_GROWTH M4-A).**
 - Gain: probe measured −19.7 % vertices on the civil set (22,048,006 → 17,701,565; vertex blob 264.6 → 212.4 MB;
