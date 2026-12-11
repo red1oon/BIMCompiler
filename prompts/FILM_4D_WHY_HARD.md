@@ -4,7 +4,7 @@
 # scripts/film_blind_spot/ (v2 graphics kit). Read the log after every run; a beat is voiced only from a § line or a sources.log row. History only on the cards.
 
 ## ▶ RESUME HERE
-**STATUS (2026-12-11): v1 BUILT — `~/Videos/Another_Frustrating_Episode_4D_Scheduling_EN_v1_2026-12-11.mp4` (4:51, 18 cards) + `…_v1_phone.mp4`, all witnesses green (§BUILD RESULT v1 at the END). Next: red1 watches once → notes → v2.**
+**STATUS (2026-12-11): v2 BUILT (solution-oriented: the trail, the Wright way, what worked incl. the BOM, the developer chapter) — `~/Videos/Another_Frustrating_Episode_4D_Scheduling_EN_v2_2026-12-11.mp4` (8:54, 26 cards) + `…_v2_phone.mp4`; all witnesses green (§V2 RESULT at the END). v1 corrected (insulation). Next: red1's notes.**
 
 ## The ask (red1, 2026-12-11, verbatim)
 *"I rather something that is immensely educational and useful but different in view there are much content in our same context. Our project offers lessons
@@ -174,3 +174,22 @@ B4) · 15 carry what the file already knows (B3, B5, B6) · 16 judge the real pr
 Terminal bake snip, the load-path card · 18 who decides what — IS vs TOUCHES · 19 the next step (§Q.66) and the shim anchor (red1's insight, S1–S4
 shipped, 19 of 21 unhosted) → 20 still open (corrected) · 21 outside us · 22 the recipe + the open question: "Order by what it is. Keep parts with their
 parent. Check by what it touches. Carry what the file already knows." — can a language model nail it alone? · credits.
+
+## §TRAIL + §WRIGHT (red1, 2026-12-11, verbatim: *"we can give a history trail of what we have tried and fail with reasoning path"* · *"perhaps we draw an
+anlogy from plane making again.. early days science couldn't figure it out"*)
+- **Trail** (two cards, every step a sources.log row): sort by height (bim-ootb ca1d65635) → "nothing before what it touches" 5,561 → 0 (#1301, 2026-08-11) /
+  its test "dead since #1313, and judging the wrong copy" (#1321) → elect one support from shapes (§E) → the template "shipped, was witnessed, and was NEVER
+  CALLED" (MI:37; BO "the template solved stacking → … → stacking returned") → D1–D8 "NOT zero" (MI status line) → shim face "fixes ~0" (§SHIM-FACING),
+  full model "proved the relation and failed on the big-bang" (§Q.37) → hung piece behind its hanger "needs a cascade — a solver again" (§Q.60.1) → method × location.
+- **Wright** (NASA Glenn, first-hand): "Their kite and glider experiments convinced them that the accepted value of the Smeaton pressure coefficient (.005) …
+  was in error … a value closer to .0033" · "the data could not be applied to a wing with a very different geometry" (Lilienthal) · "The wind tunnel tests were
+  conducted from September to December of 1901" · Langley (Wikipedia, secondary): "On the second attempt, December 8, the craft collapsed after launch and
+  again fell into the river" · photo: John T. Daniels, 17 Dec 1903, Commons, public domain.
+
+## §V2 RESULT (2026-12-11)
+**Film:** `~/Videos/Another_Frustrating_Episode_4D_Scheduling_EN_v2_2026-12-11.mp4` (533.6 s, 26 cards, -16.8 LUFS) + phone copy `…_v2_phone.mp4`
+(15,267,840 bytes). Cues `scripts/film_build_up/gen_cues_v2.py` → `cues_v2.json`; pictures `CUES=cues_v2.json python3 diagrams.py`; ASR `film_asr_v2.py`.
+**Witnesses (logs/*_v2.log, read):** sources.log 0 "NOT FOUND" · `§DIAG_SYNC` 87 heard / 0 ESTIMATED, 22 pictures · `§DIAG_TEXT_OVERLAP` none ·
+`§PANEL_OVERFLOW` none · decode 0 · black none · silence only into the credits · t == D · `§FILM_ASR_SUMMARY 24/24` · contact sheet 26 cards checked.
+**Fixes from the witnesses:** "sort by height" heard "sought" → "order by height" · "a parent too big" heard "apparent" → "an assembly too big" · the
+assembly step needs > 590 s (run without a time limit). Length 8:54 — over PLAYBOOK D's 4–7 min, by red1's asks (trail, analogy, BOM, developer chapter).

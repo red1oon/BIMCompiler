@@ -1,0 +1,181 @@
+§VOICE_ASR_TURN card=1.0 F
+  said : They followed every order.
+  heard: They followed every order.
+§VOICE_ASR_TURN card=1.1 M
+  said : Just not in the right order. This is our 4D: the building, put up in time, by the AI.
+  heard: just not in the right order. This is our 4D, the building put up in time by the AI.
+§VOICE_ASR_TURN card=2.0 F
+  said : Was it really that bad?
+  heard: Was it really that bad?
+§VOICE_ASR_TURN card=2.1 M
+  said : Some of it is not printable. All of it is in the log.
+  heard: Some of it is not printable. All of it is in the log.
+§VOICE_ASR_TURN card=3.0 M
+  said : Ordering a build is an old problem. In nineteen fifty-nine, the paper that gave us the critical path wrote: all work must be performed in some well-defined order. For example, in construction work, forms must be built before concrete can be poured.
+  heard: Ordering a build is an old problem. In 1959, the paper that gave us the critical path wrote, all work must be performed in some well-defined order. For example, in construction work, forms must be built before concrete can be poured.
+§VOICE_ASR_TURN card=3.1 M
+  said : By nineteen eighty-seven, a program at Carnegie Mellon planned the digging, and the steel or concrete frame, of buildings from two to twenty storeys.
+  heard: By 1987, a program at Carnegie Mellon planned the digging and the steel or concrete frame of buildings from two to 20 stories.
+§VOICE_ASR_TURN card=4.0 M
+  said : Most 4D tools today still ask a planner to attach each model part to its task, by hand.
+  heard: Most 4D tools today still ask a planner to attach each model part to its task by hand.
+§VOICE_ASR_TURN card=4.1 M
+  said : One user wrote that a hospital of more than three hundred tasks became really complicated to link.
+  heard: One user wrote that a hospital of more than 300 tasks became really complicated to link.
+§VOICE_ASR_TURN card=5.0 M
+  said : Researchers write the knowledge down as rules: lower columns before upper ones, steel erected in an order that stays stable.
+  heard: Researchers write the knowledge down as rules. Lower columns before upper ones, steel erected in an order that stays stable.
+§VOICE_ASR_TURN card=5.1 M
+  said : One study found that no method properly used the relations between elements to keep a 4D model stable during installation.
+  heard: One study found that no method properly used the relations between elements to keep a 4D model stable during installation.
+§VOICE_ASR_TURN card=6.0 M
+  said : Our aim was bolder: drop in any model, and get a good enough 4D by itself, no linking by hand.
+  heard: Our aim was bolder. Drop in any model and get a good enough 4D by itself, no linking by hand.
+§VOICE_ASR_TURN card=6.1 M
+  said : Our own record still writes one word beside it: unproven.
+  heard: Our own record still writes one word beside it, unproven.
+§VOICE_ASR_TURN card=7.0 M
+  said : The first wall we hit: the file never says what holds what. There is no stands on relation in IFC, in any building.
+  heard: The first wall we hit. The file never says what holds what. There is no stands on relation in IFC in any building.
+§VOICE_ASR_TURN card=7.1 M
+  said : So it has to be worked out, from the shapes.
+  heard: so it has to be worked out from the shapes.
+§VOICE_ASR_TURN card=8.0 M
+  said : Here is the trail. First, order by height: lower goes first. It broke on every pipe hung from a ceiling.
+  heard: Here is the trail. First order by height, lower goes first. It broke on every pipe hung from a ceiling.
+§VOICE_ASR_TURN card=8.1 M
+  said : Then: nothing may appear before the first thing it touches. The floating count fell from 5,561 to zero, and the next day we found the test guarding it had been dead, and judging the wrong copy.
+  heard: Then, nothing may appear before the first thing it touches. The floating count fell from 5,561 to zero, and the next day we found the test guarding it had been dead and judging the wrong copy.
+§VOICE_ASR_TURN card=8.2 M
+  said : Then elect one support for each piece, from the shapes. A pipe carried a wall. Glass became load bearing.
+  heard: then elect one support for each piece from the shapes. A pipe carried a wall. Glass became load bearing.
+§VOICE_ASR_TURN card=8.3 M
+  said : Then a template, by location and trade. It was witnessed, and never called. Green and dead at the same time. It was ruled dead, and stacking came back.
+  heard: than a template by location and trade. It was witnessed and never called, green and dead at the same time. It was ruled dead and stacking came back.
+§VOICE_ASR_TURN card=9.0 M
+  said : In November, eight site rules: a wall that is the only thing under a beam is structure, a support must be finished first. Floating went down, never to zero.
+  heard: In November, eight site rules. A wall that is the only thing under a beam is structure. A support must be finished first. Floating went down, never to zero.
+§VOICE_ASR_TURN card=9.1 M
+  said : Then my own idea, the shim anchor: what is each piece fixed to, by which face. The face alone fixed almost nothing. The full model proved the relation, and failed when switched on all at once.
+  heard: Then my own idea, the shim anchor, what is each piece fixed to by which face? The face alone fixed almost nothing. The full model proved the relation and failed when switched on all at once.
+§VOICE_ASR_TURN card=9.2 M
+  said : Then: move each hung piece behind its hanger. It needs a cascade, a solver again. Rejected.
+  heard: Then move each hung piece behind its hanger. It needs a cascade, a solver again, rejected.
+§VOICE_ASR_TURN card=10.0 M
+  said : By November, all seventeen checks were green, and nothing floated on seven buildings. Then I said: it is still horrible.
+  heard: By November, all 17 checks were green and nothing floated on seven buildings. Then I said, it is still horrible.
+§VOICE_ASR_TURN card=10.1 M
+  said : Measured where the elements are really drawn, the floating count went from zero to between three and one thousand two hundred and twenty-eight.
+  heard: measured where the elements are really drawn. The floating count went from 0 to between 3 and 1,228.
+§VOICE_ASR_TURN card=10.2 M
+  said : The solver and the judge shared the same wrong box, so they agreed with each other. And the checks were judging a copy, not the product.
+  heard: The solver and the judge shared the same wrong box, so they agreed with each other. And the checks were judging a copy, not the product.
+§VOICE_ASR_TURN card=11.0 M
+  said : One line in our notes says it all: A schedule built to satisfy a predicate satisfies it.
+  heard: One line in our notes says it all, a schedule built to satisfy a predicate satisfies it.
+§VOICE_ASR_TURN card=11.1 F
+  said : Like the phone, passing its own tests.
+  heard: like the phone passing its own tests.
+§VOICE_ASR_TURN card=11.2 M
+  said : The same lesson, one floor up.
+  heard: the same lesson one floor up.
+§VOICE_ASR_TURN card=12.0 M
+  said : And it kept forgetting. Our code already owned the answer to what supports what, and fresh sessions wrote it again, five times. One list was typed out seven times.
+  heard: and it kept forgetting. Our code already owned the answer to what supports what, and Fresh Sessions wrote it again five times. One list was typed out seven times.
+§VOICE_ASR_TURN card=12.1 F
+  said : Why?
+  heard: Why?
+§VOICE_ASR_TURN card=12.2 M
+  said : Each session starts with no memory. It rebuilds instead of finding.
+  heard: Each session starts with no memory. It rebuilds instead of finding.
+§VOICE_ASR_TURN card=13.0 M
+  said : On the twenty-second of November I said: I cannot give any more rulings. The issue is simple. Build up properly.
+  heard: On the 22nd of November, I said, I cannot give any more rulings. The issue is simple, build up properly.
+§VOICE_ASR_TURN card=14.0 M
+  said : Early flight had the same trouble. Science had the tables, and the tables were wrong.
+  heard: early flight had the same trouble. Science had the tables, and the tables were wrong.
+§VOICE_ASR_TURN card=14.1 M
+  said : The Wright brothers flew their gliders, and found the accepted Smeaton coefficient, point zero zero five, was in error. Closer to point zero zero three three. And Lilienthal's data was right, but only for his own wing.
+  heard: The Wright brothers flew their gliders and found the accepted Smeaton coefficient .005 was in error, closer to .0033, and Lilienthal's data was Wright, but only for his own wing.
+§VOICE_ASR_TURN card=14.2 M
+  said : So they built a wind tunnel, and measured, from September to December nineteen oh one.
+  heard: So they built a wind tunnel and measured from September to December, 1901.
+§VOICE_ASR_TURN card=14.3 M
+  said : Langley, with the tables, dropped into the Potomac on the eighth of December nineteen oh three. Nine days later, the Wrights flew.
+  heard: Langley with the tables dropped into the Potomac on the 8th of December, 1903. Nine days later, the rights flew.
+§VOICE_ASR_TURN card=14.4 F
+  said : So the rules from one building did not fit the next.
+  heard: So the rules from one building did not fit the next.
+§VOICE_ASR_TURN card=14.5 M
+  said : And the cure was the same: build your own instrument, and measure the real thing.
+  heard: and the cure was the same. Build your own instrument and measure the real thing.
+§VOICE_ASR_TURN card=15.0 M
+  said : The turn came from the trade, not from geometry: order the work by method and by location, the way site planners already do. Nothing is ordered by which boxes touch.
+  heard: The turn came from the trade, not from geometry. Order the work by method and by location, the way site planners already do. Nothing is ordered by which boxes touch.
+§VOICE_ASR_TURN card=15.1 M
+  said : Judged on nine buildings, it was better forty-eight times, worse once, and the same twenty-six times. And three hundred and eighteen lines of the old order code were deleted.
+  heard: Judged on nine buildings, it was better 48 times, worse once, and the same 26 times, and 318 lines of the old order code were deleted.
+§VOICE_ASR_TURN card=16.0 M
+  said : The second thing that worked was our oldest idea: the bill of materials. One parent, its children.
+  heard: The second thing that worked was our oldest idea, the bill of materials. One parent, it's children.
+§VOICE_ASR_TURN card=16.1 M
+  said : Stairs go up with their frame: out of order fell from 3 to 1. A curtain wall's glass never goes in before its own frame. And pipe insulation goes with the pipe it wraps. Three versions failed before the fourth left nothing floating.
+  heard: Stairs go up with their frame. Out of order fell from three to one. A curtain walls glass never goes in before its own frame. And pipe insulation goes with the pipe it wraps. Three versions failed before the fourth left nothing floating.
+§VOICE_ASR_TURN card=17.0 M
+  said : The parent child links were in the source files all along. Our extraction had dropped them in four of eight buildings.
+  heard: The parent child links were in the source files all along. Our extraction had dropped them in four of eight buildings.
+§VOICE_ASR_TURN card=17.1 M
+  said : Carried back as a small patch, the curtain wall check went from cannot tell, to pass, on two buildings. On one building the parents were missing altogether, and we do not invent them.
+  heard: Carried back as a small patch, the curtain wall check went from Cannot Tell to Pass on two buildings. On one building the parents were missing altogether, and we do not invent them.
+§VOICE_ASR_TURN card=18.0 M
+  said : And judge the real product, on where each piece is really drawn. Never a copy, never a box that agrees with itself.
+  heard: and judge the real product on where each piece is really drawn. Never a copy, never a box that agrees with itself.
+§VOICE_ASR_TURN card=19.0 M
+  said : Now, for a developer. Here is a real bake, structure topped out. A card builds the load path, hop by hop, from the slab to the wall.
+  heard: Now for a developer. Here is a real bake structure topped out. A card builds the load path hop by hop from the slab to the wall.
+§VOICE_ASR_TURN card=19.1 M
+  said : And it says: each layer rests on the one below it, as the 4D order built them. Is that true?
+  heard: And it says, each layer rests on the one below it as the 4D order built them. Is that true?
+§VOICE_ASR_TURN card=20.0 M
+  said : Look at who decides what. Where a piece goes, and in what order, comes from what it is: method rank, method location, deck over.
+  heard: Look at who decides what, where a piece goes and in what order comes from what it is, method rank, method location, deck over.
+§VOICE_ASR_TURN card=20.1 M
+  said : How long it takes, what holds it up, that load path card, the Gantt lock, and the judge, still come from what it touches.
+  heard: how long it takes, what holds it up, that load path card, the gantt lock, and the judge still come from what it touches.
+§VOICE_ASR_TURN card=20.2 M
+  said : Two models of one building, side by side. The card is true only where they agree, and the judge is what checks it.
+  heard: two models of one building, side by side. The card is true only where they agree, and the judge is what checks it.
+§VOICE_ASR_TURN card=21.0 M
+  said : Our own record names the next step: take durations from install time and crews, and judge the locks by the crawler's truths. A design step, not a deletion.
+  heard: Our own record names the next step. Take durations from install time and crews and judge the locks by the crawler's truths. A design step, not a deletion.
+§VOICE_ASR_TURN card=21.1 M
+  said : And the shim anchor may belong here, as the one fixed to relation behind the card, the lock and the judge. But for nineteen of the last twenty-one hung pieces, the file names no host.
+  heard: and the shim anchor may belong here as the one fixed to relation behind the card, the lock and the judge. But for 19 of the last 21 hung pieces, the file names no host.
+§VOICE_ASR_TURN card=21.2 F
+  said : So is it the magic wand?
+  heard: So is it the magic wand?
+§VOICE_ASR_TURN card=21.3 M
+  said : Not on its own. It is the right question. The data is not there yet.
+  heard: not on its own. It is the right question. The data is not there yet.
+§VOICE_ASR_TURN card=22.0 M
+  said : It is still not a guarantee. For any model you drop in, it is unproven. Small hung parts, valves and fittings, have no host in the file. One more: an assembly too big to order, a run of 69,931 pieces, gives no order at all.
+  heard: It is still not a guarantee. For any model you drop in, it is unproven. Small hung parts, valves, and fittings have no host in the file. One more. An assembly too big to order, a run of 69,931 pieces gives no order at all.
+§VOICE_ASR_TURN card=23.0 M
+  said : Others hit the same wall. In a study this year, a language model drafted construction process maps three times from the same input. Three quarters of the steps came back, but only a third of what must come before what.
+  heard: others hit the same wall. In a study this year, a language model drafted construction process maps three times from the same input. Three quarters of the steps came back, but only a third of what must come before what?
+§VOICE_ASR_TURN card=23.1 M
+  said : On planning puzzles, stacking blocks in order, the researchers found language models fall quite short. A newer reasoning model did far better, and is still far from saturating it.
+  heard: On planning puzzles, stacking blocks in order, the researchers found language models fall quite short. A newer reasoning model did far better and is still far from saturating it.
+§VOICE_ASR_TURN card=24.0 M
+  said : So here is what we would tell the next builder. Order by what a piece is. Keep parts with their parent. Check by what it touches. And carry what the file already knows.
+  heard: So here is what we would tell the next builder, order by what a piece is, keep parts with their parent, check by what it touches, and carry what the file already knows.
+§VOICE_ASR_TURN card=24.1 M
+  said : Our own notes still end with a doubt: the mapping isn't textual, it's physical.
+  heard: Our own notes still end with a doubt. The mapping isn't textual, it's physical.
+§VOICE_ASR_TURN card=24.2 F
+  said : Then can a language model ever nail it alone?
+  heard: Then can a language model ever nail it alone?
+§VOICE_ASR_TURN card=24.3 M
+  said : Like the Wrights, it may need its own wind tunnel. That is the question we leave you with.
+  heard: Like the rights, it may need its own wind tunnel. That is the question we leave you with.
+§VOICE_WORDS cards=24 words=1271

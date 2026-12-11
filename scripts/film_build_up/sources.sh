@@ -46,3 +46,27 @@ import sys,re,html; t=sys.stdin.read(); e=t.split('<entry>')[1]
 g=lambda k: html.unescape(re.sub(r'\s+',' ',re.search(rf'<{k}>(.*?)</{k}>',e,re.S).group(1))).strip()
 print('  §S_TITLE', g('title')); print('  §S_PUB', g('published')); print('  §S_ABS', g('summary'))"; echo "§S_END $1"; sleep 3; }
 arx O6A 2206.10498; arx O6B 2409.13373
+# ---- v2 (prompts/FILM_4D_WHY_HARD.md §V2 SOLUTION-ORIENTED + §DEV CUT + the trail + the Wright analogy) ----
+q T1 "$MI" 'played-layer midair 429/2395/247/144 → 245/343/135/40; NOT zero'
+q T2 "$MI" 'the whole template path shipped, was witnessed, and was NEVER CALLED'
+q T3 "$MI" 'Following that needs a cascade — a solver again'
+q T4 "$MI" 'the shim face as a DIRECTION alone fixes ~0'
+q T5 "$MI" 'proved the relation and failed on the big-bang'
+q T6 "$MI" '§MIDAIR_REPAIR'
+echo "§S_T6C $(git -C $OOTB show -s --format='%cs %s' bcec67065) || $(git -C $OOTB show -s --format='%cs %s' 1660c99f5)"
+echo "§S_T7 $(grep -o -F 'the template solved stacking → the template was never wired → it was ruled dead → the election was removed → stacking returned' <<<"$(git -C $BC show $B:prompts/BIMEYES_STRUCTURAL_ORACLE.md | tr '\n' ' ' | tr -s ' ')")"
+q B1 "$MI" 'Played-layer out of order 3 → 1 (Duplex 2 → 0)'
+q B3 "$MI" 'HHS INCONCLUSIVE → PASS (2,096 children, 0 still Superstructure); Clinic INCONCLUSIVE → PASS (699, 0)'
+q B4 "$MI" '| **v4 = v3 with the sequence half a step after the pipe (7.5: ordinal, between rough-in 7 and close-up 8)** | **0** |'
+q B5 "$MI" 'Missing = an extraction step, not data'; q B5B "$MI" '`rel_aggregates` is the one fact that changes outcomes'
+q B6 "$MI" 'Relay = one unit" makes units up to 69,931 pieces — not an'
+q H60 "$MI" 'the shim-anchor table names NO host for 19'
+q Q66 "$MI" 'durations straight from `installSecs` / crew, and a lock gate judged by the crawler'"'"'s truths. That is a design step with its own spec, not a deletion.'
+q Q37 "$MI" 'S5 | **Renderer hold + lock gate + load-path film read bonds**'
+OO=origin/main; sa(){ git -C $OOTB show $OO:viewer/schedule_author.js | grep -n -m1 -F "$1" | cut -d: -f1; }
+echo "§S_CODE head=$(git -C $OOTB rev-parse --short $OO) methodRank=$(sa 'function methodRank(') methodLocationAxis=$(sa 'function _methodLocationAxis(') deckOver=$(sa 'var _dk = T.dependencies.deck_over') computeSchedule=$(sa 'SG.computeSchedule(') designatedSupport=$(git -C $OOTB show $OO:viewer/cpm_schedule.js | grep -n -m1 'function designatedSupport(' | cut -d: -f1) lpBuild=$(git -C $OOTB show $OO:viewer/lp_build.js | grep -n -m1 'SupportSweep.designatedSupport(items, G)' | cut -d: -f1) lpCard=$(git -C $OOTB show $OO:viewer/lp_hud.js | grep -n -m1 "CARD_FIXED_LINE = " | cut -d: -f1)"
+echo "§S_LPCARD $(git -C $OOTB show $OO:viewer/lp_hud.js | grep -m1 -o "each layer rests on the one below it, as the 4D order built them")"
+echo "§S_W1 $(pg https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/1901-bicycle-tests 'Their kite and glider experiments convinced them' 'The wind tunnel tests were conducted from September to December of 1901')"
+echo "§S_W2 $(pg https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation-of-the-1900s/ 'the data could not be applied to a wing with a very different geometry')"
+echo "§S_W3 $(curl -s -A "$UA" 'https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&titles=Langley_Aerodrome&format=json' | python3 -c "import json,sys; t=list(json.load(sys.stdin)['query']['pages'].values())[0]['extract']; i=t.find('On the second attempt, December 8'); print(t[i:i+120] if i>=0 else 'NOT FOUND')")"
+echo "§S_W4 $(curl -s -A "$UA" 'https://commons.wikimedia.org/w/api.php?action=query&titles=File:First_flight2.jpg&prop=imageinfo&iiprop=extmetadata&format=json' | python3 -c "import json,sys; m=list(json.load(sys.stdin)['query']['pages'].values())[0]['imageinfo'][0]['extmetadata']; print('licence=' + m['LicenseShortName']['value'] + ' date=' + m.get('DateTimeOriginal',{}).get('value',''))")"

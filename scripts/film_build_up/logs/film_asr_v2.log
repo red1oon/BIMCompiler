@@ -1,0 +1,51 @@
+§FILM_ASR_SLOT 0 ahh, hah, hah, hah.
+§FILM_ASR_SLOT 1 they followed every order. just not in the right order. this is our 4d, the building put up in time by the ai.
+§FILM_ASR_SLOT 2 was it really that bad some of it is not printable all of it is in the log
+§FILM_ASR_SLOT 3 ordering a build is an old problem. in 1959, the paper that gave us the critical path wrote, all work must be performed in some well -defined order. for example, in construction work, forms must be built before concrete can be poured. by 1987, a program at carnegie mellon planned the digging and the steel or concrete frame of buildings from 2 to 20 stories.
+§FILM_ASR_SLOT 4 most 4d tools today still ask a planner to attach each model part to its task by hand. one user wrote that a hospital of more than 300 tasks became really complicated to link.
+§FILM_ASR_SLOT 5 researchers write the knowledge down as rules. lower columns before upper ones, steel erected in an order that stays stable. one study found that no method properly used the relations between elements to keep a 4d model stable during installation.
+§FILM_ASR_SLOT 6 our aim was bolder, drop in any model and get a good enough 4d by itself, no linking by hand. our own record still writes one word beside it, unproven.
+§FILM_ASR_SLOT 7 the first wall we hit, the file never says what holds what. there is no stands on relation in ifc in any building, so it has to be worked out from the shapes.
+§FILM_ASR_SLOT 8 here is the trail, first order by height, lower goes first, it broke on every pipe hung from a ceiling, then nothing may appear before the first thing it touches. the floating count fell from 5 ,561 to zero, and the next day we found the test guarding it had been dead, and judging the wrong copy. then elect one support for each piece from the shapes, a pipe carried a wall, glass less became load -bearing than a template by location and trade. it was witnessed and never called, green and dead at the same time. it was ruled dead and stacking came back.
+§FILM_ASR_SLOT 9 in november, eight sight rules. a wall that is the only thing under a beam is structure. a support must be finished first. floating went down, never to zero. then my own idea, the shim anchor. what is each piece fixed to, by which face? the face alone fixed almost nothing. the full model proved the relation and failed when switched on all at once. then move each hung piece behind its hanger. it needs a cascade, a solver again, rejected.
+§FILM_ASR_SLOT 10 by november, all 17 checks were green and nothing floated on seven buildings. then i said, it is still horrible, measured where the elements are really drawn. the floating count went from zero to between three and 1 ,228. the solver and the judge shared the same wrong box, so they agreed with each other. and the checks were judging a copy, not the product.
+§FILM_ASR_SLOT 11 one line in our notes says it all. a schedule built to satisfy a predicate satisfies it. like the phone passing its own tests. the same lesson one floor up.
+§FILM_ASR_SLOT 12 and it kept forgetting. our code already owned the answer to what supports what, and fresh sessions wrote it again, five times. one list was typed out seven times. why? each session starts with no memory. it rebuilds instead of finding.
+§FILM_ASR_SLOT 13 on the 22nd of november i said, i cannot give any more rulings, the issue is simple, build up properly.
+§FILM_ASR_SLOT 14 early flight had the same trouble. science had the tables, and the tables were wrong. the wright brothers flew their gliders and found the accepted smeaton coefficient 0 .005 was in error, closer to 0 .0033, and lilienthal's data was wright, but only for his own wing. so they built a wind tunnel and measured from september to december 1901. langley, with the tables, dropped into the potomac on the 8th of december, 1903. nine days later, the rights flew. so the rules from one building did not fit the next. and the cure was the same. build your own instrument and measure the real thing.
+§FILM_ASR_SLOT 15 the turn came from the trade, not from geometry. order the work by method and by location, the way site planners already do. nothing is ordered by which boxes touch. judged on nine buildings, it was better 48 times, worse once, and the same 26 times, and 318 lines of the old order code were deleted.
+§FILM_ASR_SLOT 16 the second thing that worked was our oldest idea, the bill of materials. one parent its children. stairs go up with their frame. out of order fell from three to one. a curtain walls glass never goes in before its own frame. and pipe insulation goes with the pipe it wraps. three versions failed before the fourth left nothing floating.
+§FILM_ASR_SLOT 17 the parent child links were in the source files all along. our extraction had dropped them in four of eight buildings. carried back as a small patch, the curtain wall check went from cannot tell to pass on two buildings. on one building the parents were missing altogether and we do not invent them.
+§FILM_ASR_SLOT 18 and judge the real product on where each piece is really drawn. never a copy, never a box that agrees with itself.
+§FILM_ASR_SLOT 19 now for a developer. here is a real bake structure topped out. a card builds the load path, hop by hop, from the slab to the wall. and it says, each layer rests on the one below it as the 4d order built them. is that true?
+§FILM_ASR_SLOT 20 look at who decides what. where a piece goes and in what order comes from what it is. method rank, method location, deck over. how long it takes, what holds it up, that load path card, the gantt lock and the judge still come from what it touches. two models of one building, side by side. the card is true only where they agree and the judge is what checks it.
+§FILM_ASR_SLOT 21 our own record names the next step. take durations from install time and crews and judge the locks by the crawler's truths. a design step, not a deletion. and the shim anchor may belong here, as the one fixed to relation behind the card, the lock and the judge. but for nineteen of the last twenty -one hung pieces, the file names no host. so is it the magic wand? not on its own. it is the right question. the data is not there yet.
+§FILM_ASR_SLOT 22 it is still not a guarantee. for any model you drop in, it is unproven. small hung parts, valves, and fittings have no host in the file. one more. an assembly too big to order, a run of 69 ,931 pieces, gives no order at all.
+§FILM_ASR_SLOT 23 others hit the same wall. in a study this year, a language model drafted construction process maps three times from the same input. three -quarters of the steps came back, but only a third of what must come before what. on planning puzzles, stacking blocks in order, the researchers found language models fall quite short. a newer reasoning model did far better and is still far from saturating it.
+§FILM_ASR_SLOT 24 so here is what we would tell the next builder, order by what a piece is, keep parts with their parent, check by what it touches, and carry what the file already knows. our own notes still end with a doubt. the mapping isn't textual, it's physical. then can a language model ever nail it alone? like the rights, it may need its own wind tunnel. that is the question we leave you with.
+§FILM_ASR_SLOT 25 you
+§FILM_ASR FOUND "right order" at 20.3s card=1 slot=17.6-26.2
+§FILM_ASR FOUND "not printable" at 29.6s card=2 slot=27.0-32.9
+§FILM_ASR FOUND "concrete can be poured" at 49.2s card=3 slot=33.7-61.6
+§FILM_ASR FOUND "by hand" at 67.8s card=4 slot=62.4-75.8
+§FILM_ASR FOUND "stays stable" at 84.3s card=5 slot=76.7-94.4
+§FILM_ASR FOUND "unproven" at 105.3s card=6 slot=95.2-106.8
+§FILM_ASR FOUND "what holds what" at 110.5s card=7 slot=107.5-118.6
+§FILM_ASR FOUND "the trail" at 120.1s card=8 slot=119.4-157.9
+§FILM_ASR FOUND "a solver again" at 186.4s card=9 slot=158.7-189.2
+§FILM_ASR FOUND "wrong box" at 208.5s card=10 slot=190.0-215.6
+§FILM_ASR FOUND "satisfies it" at 221.4s card=11 slot=216.4-227.4
+§FILM_ASR FOUND "no memory" at 241.3s card=12 slot=228.2-244.9
+§FILM_ASR FOUND "build up properly" at 252.2s card=13 slot=245.7-254.0
+§FILM_ASR FOUND "wind tunnel" at 275.9s card=14 slot=254.8-296.6
+§FILM_ASR FOUND "method and by location" at 302.0s card=15 slot=297.4-321.6
+§FILM_ASR FOUND "bill of materials" at 325.8s card=16 slot=322.4-345.3
+§FILM_ASR FOUND "source files" at 348.1s card=17 slot=346.1-365.8
+§FILM_ASR FOUND "never a copy" at 371.5s card=18 slot=366.6-375.5
+§FILM_ASR FOUND "load path" at 382.0s card=19 slot=376.3-392.6
+§FILM_ASR FOUND "two models" at 409.8s card=20 slot=393.4-418.2
+§FILM_ASR FOUND "magic wand" at 443.1s card=21 slot=419.0-449.4
+§FILM_ASR FOUND "not a guarantee" at 451.0s card=22 slot=450.2-469.4
+§FILM_ASR FOUND "a third" at 482.7s card=23 slot=470.2-497.4
+§FILM_ASR FOUND "next builder" at 500.2s card=24 slot=498.2-523.0
+§FILM_ASR_SUMMARY 24/24 key phrases inside their slots · words=1275
