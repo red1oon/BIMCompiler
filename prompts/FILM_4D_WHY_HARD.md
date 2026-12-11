@@ -4,8 +4,7 @@
 # scripts/film_blind_spot/ (v2 graphics kit). Read the log after every run; a beat is voiced only from a § line or a sources.log row. History only on the cards.
 
 ## ▶ RESUME HERE
-**STATUS (2026-12-11): spec v0 — the ask, the outside rows (summaries, to be read first-hand before voicing), our-lane rows mined (§OURS) from
-`prompts/4D_MODEL_INTEGRITY.md` + `prompts/BIMEYES_STRUCTURAL_ORACLE.md`. Next: red1 on §ARC (opener + title), then §SCRIPT v1.**
+**STATUS (2026-12-11): v1 BUILT — `~/Videos/Another_Frustrating_Episode_4D_Scheduling_EN_v1_2026-12-11.mp4` (4:51, 18 cards) + `…_v1_phone.mp4`, all witnesses green (§BUILD RESULT v1 at the END). Next: red1 watches once → notes → v2.**
 
 ## The ask (red1, 2026-12-11, verbatim)
 *"I rather something that is immensely educational and useful but different in view there are much content in our same context. Our project offers lessons
@@ -91,3 +90,22 @@ is in the log."). This replaces the *One Week* opener of §ARC.
 | 15 | OUTSIDE US — the same wall | a predecessor web 1/3 lit; a block stack | LLM schedules: about a third of predecessor links; Blocksworld: a classical planner solves all, LLMs fall short | O5, O6 |
 | 16 | THE OPEN QUESTION | text over a crane | "the mapping isn't textual, it's physical" → can a language model ever nail it alone? (left open) | U16 |
 | 17 | CREDITS | | Mr Bean (Tiger Aspect) via the official channel; sources | |
+
+## §BUILD RESULT v1 (2026-12-11)
+**Film:** `~/Videos/Another_Frustrating_Episode_4D_Scheduling_EN_v1_2026-12-11.mp4` (291.0 s, 18 cards, -16.8 LUFS) + phone copy. Builder
+`scripts/film_build_up/` (copied from film_blind_spot, v2 graphics kit + a `storey()` helper). Rebuild: `bash sources.sh > logs/sources.log` → `python3
+figures.py > logs/figures.log` → `python3 gen_cues.py` → `PY voice.py cues_v1.json $W` → `PY voice_asr.py $W` → `python3 diagrams.py` (≈ 23 CPU-min) →
+`python3 train.py cues_v1.json <out>` → `bash film_checks.sh …` → `PY film_asr.py …`; `W=TRAIN_WORK=~/.cache/film_build_up_work`.
+**Witnesses (logs/, read):** sources.log 0 "NOT FOUND" (every quote grepped from its file / page / PDF / abstract) · `§DIAG_SYNC` 58 heard / 0 ESTIMATED ·
+`§DIAG_TEXT_OVERLAP` none · `§PANEL_OVERFLOW` none after fixes · decode 0 · black none · silence only into the credits · t == D · `§FILM_ASR_SUMMARY 16/16`.
+**First-hand on build day:** Kelley & Walker 1959 PDF: "all work must be performed in some well-defined order. For example, in construction work, forms
+must be built before concrete can be poured" · PLANEX (IAARC page): "two to twenty stories" · TimeLiner help: "Attach objects in the model to tasks" ·
+AU article: "more than 300 hundred tasks and it became really complicated to link all elements" · UNLV abstract: "no method properly utilized
+relationships between building elements" · Mihić & Vilibić, Buildings 16(22):4570 (16 Nov 2026): "reproducible in its inventory of steps (three
+quarters shared between repetitions) and much less so in its sequence (a third of the predecessor relations)" · PlanBench abstract (2022): "LLM
+performance falls quite short, even with the SOTA models" · 2024 abstract: o1 "is still far from saturating it". Lane count: 322 bim-ootb commits with a
+`(4d…)` scope, 2026-05-26 → 2026-11-23 (the agent's 318 used another filter; the log's number is used).
+**Fixes from the witnesses:** "excavation and steel" heard "excavation in steel" → "the digging, and the steel or concrete frame" · "dropped in remains"
+heard "dropped and remains" → "for any model you drop in, it is still unproven" · the long title (overflow at 36 pt) → kicker "…ANOTHER FRUSTRATING
+EPISODE", headline "Getting AI to Understand 4D Scheduling" · five receipts + one credits line shortened · three picture labels resized · the title and
+rules storeys rebuilt (first cut drew slabs bigger than the frame).
