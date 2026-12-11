@@ -4,7 +4,7 @@
 //   over the same Fact_Acct? ORACLE = the pilot server: AD_Process 310 run through the stock run_process WebService (type Bridge_RunProcess_TrialBalance, pilot/ws_g4_trialbalance.sql),
 //   then its T_TrialBalance rows for that AD_PInstance (pilot postgres, read only). TWIN = the twin handler over a sql.js copy of the pilot's client-11 Fact_Acct + C_ElementValue +
 //   AD_Message. Per case: rows keyed (LevelNo, Account_ID, Fact_Acct_ID) with AmtAcctDr/Cr, Qty, DateAcct. INCONCLUSIVE (never PASS) when legacy left no rows or the pilot is down.
-// Env: BRIDGE_OOTB = a current bim-ootb worktree (the twin code under test). Command: node scripts/bridge/g4_trialbalance_bridge.js 2>&1 | tee build/erp/logs_g4/tb1_bridge.log
+// Env: BRIDGE_OOTB = a current bim-ootb worktree (the twin code under test); BRIDGE_PROCESS_TIMEOUT_MS=1200000 for the whole-year case (legacy takes > 5 min). Command: node scripts/bridge/g4_trialbalance_bridge.js 2>&1 | tee build/erp/logs_g4/tb1_bridge.log
 'use strict';
 const path = require('path'), cp = require('child_process');
 const ad = require('./ad_client.js');
@@ -39,7 +39,7 @@ function check(k, rule, ok, info) { judged++; if (!ok) failed++; say('  §TB1B_C
   say('§TB1B_CONFIG pilot=' + cfg.base + ' db=' + DB + ' client=' + CLIENT + ' facts=' + facts.length + ' ootb=' + OOTB);
   // cases: the busiest period's month of schema 101, and the same with an earlier start (opening lines + details)
   const busy = pg("SELECT to_char(date_trunc('month', dateacct),'YYYY-MM-DD'), to_char(date_trunc('month', dateacct) + interval '1 month' - interval '1 day','YYYY-MM-DD'), count(*) FROM fact_acct WHERE ad_client_id=11 AND c_acctschema_id=101 AND postingtype='A' GROUP BY 1,2 ORDER BY 3 DESC LIMIT 1")[0];
-  const cases = [{ name: 'busiest-month', as: 101, from: busy[0], to: busy[1] }, { name: 'period-param', as: 101, period: +pg("SELECT p.c_period_id FROM c_period p JOIN c_year y ON y.c_year_id=p.c_year_id WHERE y.c_calendar_id=(SELECT c_calendar_id FROM ad_clientinfo WHERE ad_client_id=11) AND p.periodtype='S' AND p.startdate <= '" + busy[0] + "'::timestamp - interval '1 month' AND p.enddate >= '" + busy[0] + "'::timestamp - interval '1 month'")[0][0] }];   // the month before (C_Period_ID parameter, setDateAcct :250-262)
+  const cases = [{ name: 'busiest-month', as: 101, from: busy[0], to: busy[1] }, { name: 'whole-year', as: 101, from: busy[0].slice(0, 4) + '-01-01', to: busy[0].slice(0, 4) + '-12-31' }, { name: 'period-param', as: 101, period: +pg("SELECT p.c_period_id FROM c_period p JOIN c_year y ON y.c_year_id=p.c_year_id WHERE y.c_calendar_id=(SELECT c_calendar_id FROM ad_clientinfo WHERE ad_client_id=11) AND p.periodtype='S' AND p.startdate <= '" + busy[0] + "'::timestamp - interval '1 month' AND p.enddate >= '" + busy[0] + "'::timestamp - interval '1 month'")[0][0] }];   // the month before (C_Period_ID parameter, setDateAcct :250-262)
   for (const c of cases) {
     const before = +pg('SELECT COALESCE(MAX(ad_pinstance_id),0) FROM ad_pinstance WHERE ad_process_id=310')[0][0];
     let r; try { r = await ad.runProcess(cfg, 'Bridge_RunProcess_TrialBalance', (c.period ? { C_AcctSchema_ID: c.as, PostingType: 'A', C_Period_ID: c.period } : { C_AcctSchema_ID: c.as, PostingType: 'A', DateAcct: c.from, DateAcct_2: c.to })); }

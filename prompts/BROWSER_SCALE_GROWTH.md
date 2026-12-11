@@ -19,7 +19,7 @@ Ask the owner only a genuine §5 decision; mark that item ⛔ with the one quest
 re-run their probe only to take a before-number.
 **Order (one item per PR, each: spec stub here → witness that names the issue → bim-ootb worktree → PR → ✅ with its § line):**
 1. ✅ WI-0 `§MEM_LEDGER` (done 2026-12-11, W-LEDGER PASS) → 2. ✅ WI-1 (#3909 + #3912, Hospital heap −422 MB) release the `meshCache` batch-only duplicates (~400 MB
-Hospital [M]) → 3. WI-4 build the missing range-read producer (~229 MB Hospital [M]; hosts answer Range ✅ 4a; range producer FALSIFIED → drop-after-stream ✅ #3917, Hospital −228.5 MB) → LTU ledger ← NEXT → 4. WI-2 weld
+Hospital [M]) → 3. WI-4 build the missing range-read producer (~229 MB Hospital [M]; hosts answer Range ✅ 4a; range producer FALSIFIED → drop-after-stream ✅ #3917, Hospital −228.5 MB) → LTU measured; WI-4c cache >400 MB DBs ← NEXT → 4. WI-2 weld
 (−19.7 % verts civil [M]) → 5. WI-3 Int16 normals (look risk: one look, then witness) → 6. WI-5 / WI-6 (need §5 decisions) → 7. WI-7.
 **LOADING track** (same rules; numbers = film 6 `scripts/film_shoulders_giants/logs/measure.log`, Hospital, cold, local static server,
 RTX 4060 laptop, 2026-12-10): `§LOAD_TO_INTERACTIVE meta=1.7s boxes=9.7s first_mesh=10.1s all_meshes=25.7s` · while meshes stream a page
@@ -56,6 +56,7 @@ appends a one-line pointer to §0.1 (date · file§ · number). A new study that
 - 2026-12-11 · this file WI-1 ✅ · Hospital GC-settled heap 1,600.2 → 1,177.8 MB with §MC_RELEASE (KEEP vs FREE, same build)
 - 2026-12-11 · this file WI-4 · httpvfs worker caches every chunk, no eviction → range reads would move ~229 MB into a worker, not free it; redesigned as drop-after-stream
 - 2026-12-11 · this file WI-4 ✅ · Clinic −115.5 MB, Hospital −228.5 MB (geo DB closed after load); Hospital total 1,600 → 949 MB with WI-1. (IDB-cap claim withdrawn: incognito test artifact)
+- 2026-12-11 · this file matrix · LTU_AHouse desktop 2,166 → 1,549 MB (WI-1); its 615 MB geo DB stays (over the 400 MB cache cap); phone-path Hospital 842 / LTU 1,477 MB
 
 Owner request: red1, 2026-12-11. Sources are cited as `file:line`, commit hash, or `bim-ootb origin/main @ 5038e6d5d`.
 A number marked **[M]** is measured in a cited log. **[E]** is an estimate from our own fit. **[?]** is unknown.
@@ -390,7 +391,31 @@ before and after; the shipped `§` lines are read first (PRIMAL LAW 3); visual c
   1,600 → 949 MB (−41 %), measured.** Phone / merged path: the drop is skipped (`A._mergeActive`, bim-ootb #3921) — `geoFor` cannot
   copy back out of world-space merged buckets; phones get WI-1 only. LTU_AHouse is a monolith + library, not a meta/geo pair, so it
   gets WI-1 only; its saving is NOT measured yet.
-- **▶ NEXT:** measure LTU_AHouse with `§MEM_LEDGER` (WI-1 effect), then WI-2 (civil weld) per the order at the top.
+- **✅ Re-stream fixes (bim-ootb #3923, 2026-12-11).** (1) Mine, from #3917: after the drop a stream start drew nothing (`streamTick`
+  waits for `A.libDb`); `streamBuilding` / `flyTo` now re-open first; W-GEO-DROP re-streams from the closed state. (2) Pre-existing:
+  `clearStreamed` / `cityClear` never reset `_batchMeta` / `guidMap` / `_batchStoreyMap` / `_batchDiscMap` — each re-stream added a full
+  set and kept removed meshes reachable. W-RESTREAM-CLEAN (Clinic): counts stable over 2 re-streams, heap 309 → 322 → 322 MB.
+- **Residual named (2026-12-11, sampling heap profiler, Hospital, log `residual_hospital.log`).** 93.4 MB of live JS objects, diffuse:
+  sql.js query results ≈15 MB, slot registration rows ≈9 MB, three.js objects / DLOD traverse / materials a few MB each; ~36 MB outside
+  the JS object heap [inferred: sql.js WASM memory grown while the geometry DB was open]. No site > ~15 MB → not a lever. Closed.
+- **CPU-normals release: REJECTED by reader search.** After load, normals are read on the CPU by `gi_still.js:417` (photoreal bounce
+  copies every mesh array), `_geoFromBatch` (geoFor copies), `lp_chain.js:863` (shares attributes) and three.js context restore.
+  Dropping them would change photoreal output. The safe form is WI-3 (Int16 normalised): snorm16 step 1/32767 → max error ≈ 0.0015°,
+  halves normals CPU + GPU (Hospital −174 MB each, LTU −150 MB). Needs the owner's look ruling (§5 Q5) — asked 2026-12-11.
+- **Device / building matrix (2026-12-11, production files, fresh normal profile, GC-settled, logs `ledger_ltu2.log`, `ledger_matrix.log`):**
+  | building · path | before | now | note |
+  |---|---|---|---|
+  | Hospital · desktop | 1,600 MB | 949 MB | WI-1 + WI-4 |
+  | Hospital · phone-emulated (Pixel 5, batched: swiftshader has multi_draw) | not run | 842 MB | WI-1 + WI-4 |
+  | LTU_AHouse · desktop (122,210 elements) | 2,166 MB | 1,549 MB (−617, −28 %) | WI-1 only — geo DB not dropped |
+  | LTU_AHouse · phone-emulated | not run | 1,477 MB | still ≫ the ~0.6 GB phone tab figure |
+  Correction: production LTU is a meta/geo split pair on the `bim-ootb` bucket (meta 39.9 MB, geo 615.3 MB, stored gzip-encoded), not
+  the stale local monolith (2 May, no geometry table — loaded nothing). LTU's largest remaining item is its **615.3 MB geometry DB**:
+  above the viewer's own 400 MB cache cap (`§CACHE_WRITE_SKIP_TOO_LARGE`), so never cached → every visit re-fetches it and WI-4
+  correctly skips the drop.
+- **▶ NEXT = WI-4c (re-motivated, measured): cache DBs above the 400 MB cap** as an OPFS file (plain async API, no COOP/COEP; the viewer
+  already uses OPFS in `analysis_sidecar.js`). Gains: LTU −615 MB once the drop can run (1,549 → ~934 MB), and no 615 MB re-fetch per
+  visit / re-stream. First check WHY the 400 MB cap exists (its comment + git log) before going around it. Then WI-3 if the owner rules.
 - **FINDING (pre-existing, both modes): a TM-style re-stream double-registers elements** — Clinic `§CONTRACT_CHECK
   guidMap=32082 batch=20676` for `streamed=16041` after `clearStreamed` + `streamBuilding` (KEEP and DROP alike). Not investigated.
 - ~~▶ NEXT = WI-4 drop-after-stream~~ (done above), parts: P1 `geoFor` from the batch + `ensureLibDb` + callers awaiting it (no drop;
