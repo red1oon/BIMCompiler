@@ -352,6 +352,30 @@ red1 the film in ONE shot (red1: "Resume film will wait to show one shot its lat
 bim-ootb merge commit + the `gh pr list` query + the MOBILE_PERF lines; PLAYBOOK D witnesses. Do NOT touch `prompts/BROWSER_SCALE_GROWTH.md`
 or bim-ootb code — a 'resume perf' session works there (2026-12-11).
 
+### ▶ BUILD-NEXT add-on — the mystery of the Kernel OpLog (red1, 2026-12-11: *"Can the script touch more on the mystery of the Kernel OpLog?"*)
+Two or three cards, after spine card 8 (before "how it wrote it"); film 6 already said "signed log, chained, key never leaves the browser" in
+ONE line — do not repeat that, go under it. Rows (re-check at build time; bim-ootb origin/main as read 2026-12-11):
+- **K1 — the inversion (what it is):** `docs/BIM_Modeller_OOTB.md` §The Modelling Inversion (first written 9 May 2026, afed96c59 "kernel_ops log"):
+  *"The file is not the source of truth — the log is. Exporting to IFC is rendering to a format, not saving your work."* Every click is a row in
+  `kernel_ops` (`erp/kernel_ops.js`, 1,048 lines): the building is what you get by REPLAYING the rows (a fold); undo is a flag (`undone`), not a
+  delete; rows chain by SHA-256 (`prev_hash`, `op_hash`), may be signed (`sig`), grouped (`gid`), tagged as a what-if branch (`branch_id`);
+  `op_uuid` is minted on the device for cross-device sync. Prior art, in the doc's OWN words: *"The pattern is not new. SolidWorks has the
+  FeatureTree. Revit has Regen."* — what is new is the log as PRIMARY storage, in a browser.
+- **K2 — the mystery (how AI thinks):** 3 Jul 2026, a three-agent audit (`prompts/KERNEL_TIMEBOMB_AUDIT_2026-07-03.md`): the core is *"genuinely
+  sound at op-creation time"*, but *"the only integrity self-check is a tautology"*: `verify()` *"replays the SAME op-log twice into two fresh
+  DBs and returns chainOk: ra.hash === rb.hash"* — same input, same fold, always equal — so *"'trust: OK' is displayed no matter how far the live
+  state, the peers, or the tabs have diverged."* Its timebombs are *"armed not by misuse but by a success milestone: first real peer merge, first
+  period close, first multi-tab shop."* And *"'One write path' has re-forked into THREE kernel_ops.js (after being unified once)."* = Part 1's
+  lesson one level up: the AI built a check that CANNOT FAIL (CLAUDE.md PRIMAL LAW 4: a witness must be able to say WRONG).
+- **K3 — honest status:** on 2026-12-11 `erp/erp_seam.js:176-180` `verify()` is unchanged (replay ×2, compare; last touched d64d5aad6,
+  3 Jun 2026) and still called (`erp/kanban_host.js`). The audit's fix, verbatim: *"verify() must fold the log into a fresh DB and diff it against
+  the live projection (log-vs-image), and cross-check the tip against at least one peer."* Voice it as OPEN, not fixed — unless a fix has landed
+  by build time (re-read the file; the card must say what the code says that day).
+- **K4 — the fix, in flight (2026-12-11):** owner go → spec `prompts/KERNEL_TIMEBOMB_AUDIT_2026-07-03.md` §T0-FIX SPEC (#1802) → bim-ootb #3911
+  (`verify()` = one replay vs the LIVE projection; `§W-VERIFY-IMAGE checks=16 fail=0 red=detected verdict=PASS`; the OLD verify on a tampered DB
+  still printed `chainOk=true`). Its first real finding: the mfg seed writes 6 `items` rows outside the log (`firstDiff=items`, audit §T9).
+  Open the same day: `erp/erp_picker.js:408` keeps its own two-replay copy; #3911's cache bump waits on the parity gate (owner's call). At build
+  time, re-read: if #3911 merged, K3 says FIXED with these lines; if not, it says OPEN.
 ## §V3 RESULT — the house respelling of "ERP" (2026-12-11)
 **Film:** `~/Videos/How_Does_AI_Think_P1_EN_v3_2026-12-11.mp4` (7:18.1, 20 cards, -16.9 LUFS) + phone copy `How_Does_AI_Think_P1_EN_v3_phone.mp4` (12.2 MB).
 **Change:** `gen_cues.py` PRON gains `'ERP': 'E. R. P.'`; each card now carries only the PRON entries its own lines use, so a new entry re-voices
