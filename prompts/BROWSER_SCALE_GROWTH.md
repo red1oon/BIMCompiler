@@ -35,7 +35,7 @@ streaming, frames take ~600–1,100 ms (`§FPS_MODE mean=…`, `[Violation] rAF 
 every flush repeats `§BILLBOARD_NAME` (a DB lookup) and adds `§INST_RGBA_SPLIT` instanced groups, and DLOD is off (`§DLOD_SKIP
 count=4500 < 5000`). Owner's framing: memory now scales for today's buildings; the visible bottleneck is CANVAS perf (draw calls,
 per-flush work, culling). **Owner picked it FIRST (2026-12-11) → WI-8 in §4: D1 done (#3934, verify merged + live; Pages deploys
-timed out 3× on 2026-12-11 at GitHub's syncing step, #3931 was not live then). D2 done (#3937, stream frames p50 244 → 43 ms, +6 % load); D3 done (#3938, a flush has its own frame). D4a done (#3939, Hospital draws 5,174 → 3,570, same look). NEXT = D4b instanced→batched (owner decision) or back to the queue below.**
+timed out 3× on 2026-12-11 at GitHub's syncing step, #3931 was not live then). D2 done (#3937, stream frames p50 244 → 43 ms, +6 % load); D3 done (#3938, a flush has its own frame). D4a done (#3939, Hospital draws 5,174 → 3,570, same look). D4b PARKED by the owner (2026-12-12). NEXT = queue item 1 below (WI-3 §NORM16 phones).**
 **Bonsai Viewer ideas — status + fit to OUR platform (owner asked 2026-12-11):** his = native C++/WebGPU over a pre-baked read-only
 chunked sidecar, own allocator, GPU memory report; ours = browser JS/WebGL, read-write SQLite (edits, kernel ops, ERP), one main
 thread, no GPU memory query. Principles transfer (proved: WI-1 CPU-copy release ✅ live, WI-4 close-after-load ✅ live); mechanics
@@ -645,6 +645,7 @@ before and after; the shipped `§` lines are read first (PRIMAL LAW 3); visual c
     them into the bucket BatchedMeshes (`addInstance` of a shared geometry) would bring draws towards the material count (~300–400)
     but changes where an element lives (`_instanceMeta` → `_batchMeta`), which picking, Time Machine, DLOD and ~every registry read.
     Topology change → owner's call (feedback: design talk, never decide topology alone).
+    **Owner 2026-12-12: "Stop here, back to queue"** — D4b parked; the owner's live GPU log decides whether 3,570 draws still lag.
 
 **Not borrowed.** GPU-driven culling, indirect draw, HiZ, parallel CPU cull (`37fa4e907`, `2f88778c9`, the d33055bb7 plan's
 phase 3, and the 1.06 M-instance 16.3 → 52 fps result of `ed6e8d831`). They cut draw time. Our draw time is not the limit (§1),
