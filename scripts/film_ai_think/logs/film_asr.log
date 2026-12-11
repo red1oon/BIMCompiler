@@ -14,8 +14,8 @@
 §FILM_ASR_SLOT 13 looking back, the hell lived in the seams, between what one piece of code wrote and what the next one assumed, which unit, which origin, nothing said so every reader guessed, and the model could not see that the guess was wrong, and honestly part of it was avoidable. in june 2023, dionne molt had already put i, fc, into sq, light in i, fc, open shell in the open just over two years before we started. we invented our own form and paid at every joint.
 §FILM_ASR_SLOT 14 but not knowing cut both ways. that 2023 mirror had no spatial index. it was made for editing, not for a million things on one screen. hours was spatial from the first week. boxes and an r -tree to find clashes across models. so when blender choked, i asked claude code to break the ceiling. instancing alone still hung. on the 12th of april, 2026, in blender, an r -tree broke it, a million elements on screen as boxes in under 13 seconds, real shapes loaded only when asked.
 §FILM_ASR_SLOT 15 the day before, he had started a new viewer, now bonsai viewer, aiming at a million objects. a week later, it orbited a scene of a million instances at about 50 frames a second, drawing every triangle. both of us wrote with claude, the same ai the same week, two different roads.
-§FILM_ASR_SLOT 16 today, his viewer draws every triangle. bonsai, inside blender, has 4d and clash detection. ours keeps the model its questions, 4d, 5d, and the erp in one file, in a browser tab. that is the other side of the cut.
-§FILM_ASR_SLOT 17 terence tao again, in quanta magazine. ai without validation is too unreliable to be of use in any serious application. that is our answer. it does not see so it must measure. tests, logs, witnesses.
+§FILM_ASR_SLOT 16 today, his viewer draws every triangle. bonsai inside blender has 4d and clash detection. ours keeps the model its questions, 4d, 5d, and the erp, in one file in a browser tab. that is the other side of the cut.
+§FILM_ASR_SLOT 17 terrence tau again, in quanta magazine. ai without validation is too unreliable to be of use in any serious application. that is our answer. it does not see so it must measure. tests, logs, witnesses.
 §FILM_ASR_SLOT 18 doolittle never saw the runway. he landed anyway because he trusted his instruments. the model never learned to see. we stopped asking it to look. next, the jump to the browser.
 §FILM_ASR_SLOT 19 you
 §FILM_ASR FOUND "without understanding" at 1.9s card=0 slot=0.8-7.0
@@ -34,7 +34,7 @@
 §FILM_ASR FOUND "ceiling" at 281.8s card=12 slot=268.4-286.3
 §FILM_ASR FOUND "broke it" at 349.4s card=14 slot=321.4-358.2
 §FILM_ASR FOUND "two different roads" at 378.8s card=15 slot=359.0-380.6
-§FILM_ASR FOUND "browser tab" at 395.4s card=16 slot=381.4-398.9
-§FILM_ASR FOUND "without validation" at 403.2s card=17 slot=399.7-414.3
-§FILM_ASR FOUND "jump to the browser" at 425.3s card=18 slot=415.1-427.2
+§FILM_ASR FOUND "browser tab" at 395.6s card=16 slot=381.4-399.2
+§FILM_ASR FOUND "without validation" at 403.6s card=17 slot=400.0-414.6
+§FILM_ASR FOUND "jump to the browser" at 425.6s card=18 slot=415.4-427.5
 §FILM_ASR_SUMMARY 19/19 key phrases inside their slots · words=1015

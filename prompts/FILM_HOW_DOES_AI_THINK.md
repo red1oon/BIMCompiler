@@ -3,7 +3,7 @@
 # Read the log after every run; the exit code is not evidence.
 
 ## ▶ RESUME HERE — "resume film" / "resume AI think" (session close 2026-12-11)
-**NEXT on 'resume film': read ▶ BUILD-NEXT at the END first (apply house PRON 'ERP' to v2 card 16 → v3, show red1 in ONE shot, then build 8.2 'Under the Hood').** Earlier: red1 views v2 in ONE shot first ("Resume film will wait to show one shot its latest") — show `~/Videos/How_Does_AI_Think_P1_EN_v2_2026-12-11.mp4`, take the notes, then 8.2.** **STATUS (2026-12-11): Part 1 v2 BUILT — `~/Videos/How_Does_AI_Think_P1_EN_v2_2026-12-11.mp4` (7:18), all witnesses green; v1 = "Good film" (red1). Read §BUILD v1, §V1 RESULT, §V2 + §V2 RESULT at the END first. Next: red1 on v2, then 8.2 The PWA Jump.** Was: Part 1 = §SCRIPT v1, NOT BUILT. red1 on v1: *"Wow that is a good catch on the blind
+**NEXT on 'resume film' (2026-12-11, later): v3 BUILT (§V3 RESULT at the END) — red1 views `~/Videos/How_Does_AI_Think_P1_EN_v3_2026-12-11.mp4` in ONE shot, takes notes; then build 8.2 'Under the Hood' per ▶ BUILD-NEXT (+ add-on K1–K4, PR #1804) — read §8.2 PRE-CHECK at the END first.** Earlier: red1 views v2 in ONE shot first ("Resume film will wait to show one shot its latest") — show `~/Videos/How_Does_AI_Think_P1_EN_v2_2026-12-11.mp4`, take the notes, then 8.2.** **STATUS (2026-12-11): Part 1 v2 BUILT — `~/Videos/How_Does_AI_Think_P1_EN_v2_2026-12-11.mp4` (7:18), all witnesses green; v1 = "Good film" (red1). Read §BUILD v1, §V1 RESULT, §V2 + §V2 RESULT at the END first. Next: red1 on v2, then 8.2 The PWA Jump.** Was: Part 1 = §SCRIPT v1, NOT BUILT. red1 on v1: *"Wow that is a good catch on the blind
 flight as a nice continuation of the first film angle. It be dramatic to illustrate how the cockpit legendary indicator first came into being."*
 **Next session, in order:**
 1. **The Tao clip.** red1 is clipping + saving the YouTube Short `https://youtube.com/shorts/NCqZ_ciekOI` (red1, 2026-12-11: "will clip and save when u
@@ -351,3 +351,22 @@ red1 the film in ONE shot (red1: "Resume film will wait to show one shot its lat
 **Build:** fresh branch off origin/master; copy `scripts/film_ai_think/` → `scripts/film_under_the_hood/`; `sources.sh` = `git show` of each cited
 bim-ootb merge commit + the `gh pr list` query + the MOBILE_PERF lines; PLAYBOOK D witnesses. Do NOT touch `prompts/BROWSER_SCALE_GROWTH.md`
 or bim-ootb code — a 'resume perf' session works there (2026-12-11).
+
+## §V3 RESULT — the house respelling of "ERP" (2026-12-11)
+**Film:** `~/Videos/How_Does_AI_Think_P1_EN_v3_2026-12-11.mp4` (7:18.1, 20 cards, -16.9 LUFS) + phone copy `How_Does_AI_Think_P1_EN_v3_phone.mp4` (12.2 MB).
+**Change:** `gen_cues.py` PRON gains `'ERP': 'E. R. P.'`; each card now carries only the PRON entries its own lines use, so a new entry re-voices
+only its cards (`cues_v1.json` regenerated). Kokoro on CPU is deterministic: `§VOICE_V3_DIFF` same audio on 17 of 18 voiced cards, card 16 only
+(16.417 → 16.718 s); `§VOICE_WORDS_V3_DIFF changed_cards=['16']`, so only `roads3` was redrawn (`python3 diagrams.py roads3`).
+**Witnesses (logs/, read):** `§VOICE_ASR_TURN card=16.0` heard "…and the ERP in one file…" · `§DIAG_SYNC card=16` 2 heard / 0 ESTIMATED ·
+`§DIAG_TEXT_OVERLAP roads3` none · `§PANEL_OVERFLOW roads3` none · `§CHK_DECODE errors=0` · `§CHK_BLACK none` · silence only 1.59 s into the
+credits · `§CHK_T_EQ_D all video cards t == D` (card 16 t=D=17.82) · `§FILM_ASR_SUMMARY 19/19` · contact sheet `sheet_v3.png` 20 cards checked.
+
+## §8.2 PRE-CHECK — rows re-read 2026-12-11 (bim-ootb origin/main 0f06d8c24), for the 8.2 build
+- Spine 3–8 refs hold: `initSqlJs` streaming.js:3773 + main.js:1122 · sw.js `CACHE_VERSION = 'v1982'` (L312; header L8 "DB files skip SW
+  (IndexedDB handles them)") · modules.json 157 `"phone": false` · `APP.lazy` main.js:1560 · `§SHADER_ASYNC` main.js:957 (`?shaderasync=0`)
+  · `A.sheets` panels.js:375 (popover) · `window._caps` config.js:14 (spine said :19 — that is the `_isMobile` alias line).
+- Spine 10 speed figure is FILTER-DEPENDENT: a title regex `mobile|phone|WO-n` over the same `gh pr list` query gives 41 PRs, +24,041 / −6,690
+  (of 119 merged), 31 WO ids — the BUILD-NEXT note says 47 / +26,062 / −7,214. Write the exact filter into `sources.sh` and voice only its log line.
+- Spine 5/11 boot figure: `MOBILE_PERF.md` (bim-compiler master L19) says 9.78 → **3.90 MB**; BUILD-NEXT says "~4.0" — take the log/file value.
+- K3: `erp/erp_seam.js:175-181` `verify()` unchanged (blame d64d5aad6, 3 Jun 2026; the FILE was last changed 063a9572d, 10 Nov — say "the check",
+  not "the file"). K4: bim-ootb #3911 still OPEN on 2026-12-11 → K3 voices OPEN unless it merges before the build.

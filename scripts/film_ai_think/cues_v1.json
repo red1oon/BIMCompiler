@@ -40,14 +40,7 @@
     "M: A language model can solve things. But it cannot see.",
     "M: This is how we found that out, the hard way, and what we built so it would not matter."
    ],
-   "pron": {
-    "SQLite": "S. Q. Lite",
-    "IFC": "I. F. C.",
-    "IfcOpenShell": "I. F. C. Open Shell",
-    "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta",
-    "R-tree": "R tree"
-   }
+   "pron": {}
   },
   {
    "kicker": "24 SEP 1929  \u00b7  THE BLIND FLIGHT",
@@ -66,14 +59,7 @@
     "F: And the other pilot?",
     "M: He kept his hands up outside the cockpit, to show he was not flying."
    ],
-   "pron": {
-    "SQLite": "S. Q. Lite",
-    "IFC": "I. F. C.",
-    "IfcOpenShell": "I. F. C. Open Shell",
-    "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta",
-    "R-tree": "R tree"
-   }
+   "pron": {}
   },
   {
    "kicker": "1929  \u00b7  THE ARTIFICIAL HORIZON",
@@ -91,14 +77,7 @@
     "M: A gyroscope spinning ten thousand times a minute stays fixed in space, while the plane tilts around it. So the dial shows straight and level, diving, or banking.",
     "M: Before that, many pilots trusted the seat of their pants. And in fog, airline pilots turned back."
    ],
-   "pron": {
-    "SQLite": "S. Q. Lite",
-    "IFC": "I. F. C.",
-    "IfcOpenShell": "I. F. C. Open Shell",
-    "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta",
-    "R-tree": "R tree"
-   }
+   "pron": {}
   },
   {
    "kicker": "OCT 2025  \u00b7  THE SUGGESTION",
@@ -117,11 +96,7 @@
    ],
    "pron": {
     "SQLite": "S. Q. Lite",
-    "IFC": "I. F. C.",
-    "IfcOpenShell": "I. F. C. Open Shell",
-    "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta",
-    "R-tree": "R tree"
+    "IFC": "I. F. C."
    }
   },
   {
@@ -143,14 +118,7 @@
     "F: How did you find them?",
     "M: Each of them, first, by looking at the screen."
    ],
-   "pron": {
-    "SQLite": "S. Q. Lite",
-    "IFC": "I. F. C.",
-    "IfcOpenShell": "I. F. C. Open Shell",
-    "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta",
-    "R-tree": "R tree"
-   }
+   "pron": {}
   },
   {
    "kicker": "OCT \u2013 NOV 2025  \u00b7  THE UNIT WAR",
@@ -171,12 +139,7 @@
     "M: Exactly. It reads words. It does not see shapes."
    ],
    "pron": {
-    "SQLite": "S. Q. Lite",
-    "IFC": "I. F. C.",
-    "IfcOpenShell": "I. F. C. Open Shell",
-    "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta",
-    "R-tree": "R tree"
+    "\"convert to mm\"": "convert to millimetres"
    }
   },
   {
@@ -195,14 +158,7 @@
     "F: He measured.",
     "M: He measured. Our model never did."
    ],
-   "pron": {
-    "SQLite": "S. Q. Lite",
-    "IFC": "I. F. C.",
-    "IfcOpenShell": "I. F. C. Open Shell",
-    "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta",
-    "R-tree": "R tree"
-   }
+   "pron": {}
   },
   {
    "kicker": "21 APR 2026  \u00b7  IT CANNOT FEEL A TURN",
@@ -218,14 +174,7 @@
     "M: The same blindness came back on a phone. Walk mode turned the wrong way, so the model flipped a sign in maths that was already right.",
     "M: The real fault was elsewhere, and it took a person holding the phone to prove it. That story comes later."
    ],
-   "pron": {
-    "SQLite": "S. Q. Lite",
-    "IFC": "I. F. C.",
-    "IfcOpenShell": "I. F. C. Open Shell",
-    "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta",
-    "R-tree": "R tree"
-   }
+   "pron": {}
   },
   {
    "kicker": "4 FEB 2026  \u00b7  THE TURN",
@@ -243,14 +192,7 @@
     "F: A check instead of eyes.",
     "M: Yes. If it cannot see, it must measure."
    ],
-   "pron": {
-    "SQLite": "S. Q. Lite",
-    "IFC": "I. F. C.",
-    "IfcOpenShell": "I. F. C. Open Shell",
-    "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta",
-    "R-tree": "R tree"
-   }
+   "pron": {}
   },
   {
    "kicker": "MAR 2026  \u00b7  THE ROSETTA STONE",
@@ -268,14 +210,7 @@
     "M: Eleven days later, a test found what no one had seen: all forty-eight thousand four hundred and twenty-eight elements of a terminal building shifted by about one hundred and sixty metres.",
     "M: Invisible on screen. Obvious to the test."
    ],
-   "pron": {
-    "SQLite": "S. Q. Lite",
-    "IFC": "I. F. C.",
-    "IfcOpenShell": "I. F. C. Open Shell",
-    "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta",
-    "R-tree": "R tree"
-   }
+   "pron": {}
   },
   {
    "kicker": "30 MAR 2026  \u00b7  THE LOG THAT SAW",
@@ -291,14 +226,7 @@
     "M: By the end of March, the log itself was an instrument. Twenty-four buildings were walked, and twenty-two drifted by zero.",
     "M: One of the others was off by nearly twelve metres: the same part walked twice. The log showed it. No debugging."
    ],
-   "pron": {
-    "SQLite": "S. Q. Lite",
-    "IFC": "I. F. C.",
-    "IfcOpenShell": "I. F. C. Open Shell",
-    "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta",
-    "R-tree": "R tree"
-   }
+   "pron": {}
   },
   {
    "kicker": "NOV 2025 \u2013 APR 2026  \u00b7  COHERENT IN BONSAI",
@@ -315,14 +243,7 @@
     "M: And the file's own unit, read once from the file, never guessed.",
     "M: Then Blender itself hit a ceiling: more than seven thousand objects hung the viewport."
    ],
-   "pron": {
-    "SQLite": "S. Q. Lite",
-    "IFC": "I. F. C.",
-    "IfcOpenShell": "I. F. C. Open Shell",
-    "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta",
-    "R-tree": "R tree"
-   }
+   "pron": {}
   },
   {
    "kicker": "LOOKING BACK  \u00b7  WHERE THE HELL LIVED",
@@ -343,10 +264,7 @@
    "pron": {
     "SQLite": "S. Q. Lite",
     "IFC": "I. F. C.",
-    "IfcOpenShell": "I. F. C. Open Shell",
-    "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta",
-    "R-tree": "R tree"
+    "IfcOpenShell": "I. F. C. Open Shell"
    }
   },
   {
@@ -365,11 +283,6 @@
     "M: Instancing alone still hung. On the twelfth of April 2026, in Blender, an R-tree broke it: a million elements on screen as boxes in under thirteen seconds, real shapes loaded only when asked."
    ],
    "pron": {
-    "SQLite": "S. Q. Lite",
-    "IFC": "I. F. C.",
-    "IfcOpenShell": "I. F. C. Open Shell",
-    "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta",
     "R-tree": "R tree"
    }
   },
@@ -388,14 +301,7 @@
     "M: The day before, he had started a new viewer, now Bonsai Viewer, aiming at a million objects. A week later it orbited a scene of a million instances at about fifty frames a second, drawing every triangle.",
     "M: Both of us wrote with Claude. The same AI, the same week, two different roads."
    ],
-   "pron": {
-    "SQLite": "S. Q. Lite",
-    "IFC": "I. F. C.",
-    "IfcOpenShell": "I. F. C. Open Shell",
-    "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta",
-    "R-tree": "R tree"
-   }
+   "pron": {}
   },
   {
    "kicker": "TODAY  \u00b7  TWO SIDES OF THE CUT",
@@ -412,12 +318,7 @@
     "M: That is the other side of the cut."
    ],
    "pron": {
-    "SQLite": "S. Q. Lite",
-    "IFC": "I. F. C.",
-    "IfcOpenShell": "I. F. C. Open Shell",
-    "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta",
-    "R-tree": "R tree"
+    "ERP": "E. R. P."
    }
   },
   {
@@ -435,12 +336,7 @@
     "M: That is our answer. It does not see, so it must measure: tests, logs, witnesses."
    ],
    "pron": {
-    "SQLite": "S. Q. Lite",
-    "IFC": "I. F. C.",
-    "IfcOpenShell": "I. F. C. Open Shell",
-    "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta",
-    "R-tree": "R tree"
+    "Quanta": "Kwanta"
    }
   },
   {
@@ -459,14 +355,7 @@
     "M: The model never learned to see. We stopped asking it to look.",
     "M: Next: the jump to the browser."
    ],
-   "pron": {
-    "SQLite": "S. Q. Lite",
-    "IFC": "I. F. C.",
-    "IfcOpenShell": "I. F. C. Open Shell",
-    "\"convert to mm\"": "convert to millimetres",
-    "Quanta": "Kwanta",
-    "R-tree": "R tree"
-   }
+   "pron": {}
   },
   {
    "kicker": "CREDITS",

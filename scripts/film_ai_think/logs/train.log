@@ -1,8 +1,33 @@
+§TRAIN_CARD 1 video p_title.mp4 ss=0 t=14.68 D=14.68 voice=13.578 gain_db=7.7
+§TRAIN_CARD 2 video p_flight.mp4 ss=0 t=22.64 D=22.64 voice=21.544 gain_db=7.2
+§TRAIN_FIT source 18pt
+§TRAIN_CARD 3 video p_horizon.mp4 ss=0 t=28.88 D=28.88 voice=27.782 gain_db=7.7
+§TRAIN_CARD 4 video p_suggest.mp4 ss=0 t=14.14 D=14.14 voice=13.042 gain_db=7.4
+§TRAIN_FIT source 23pt
+§TRAIN_CARD 5 video p_hell.mp4 ss=0 t=21.59 D=21.59 voice=20.486 gain_db=7.1
+§TRAIN_CARD 6 video p_unitwar.mp4 ss=0 t=37.16 D=37.16 voice=36.063 gain_db=7.5
+§TRAIN_CARD 7 video keaton_facade.mp4 ss=0 t=20.56 D=20.56 voice=19.463 gain_db=7.3
+§TRAIN_CARD 8 video p_walk.mp4 ss=0 t=15.97 D=15.97 voice=14.867 gain_db=7.4
+§TRAIN_FIT source 20pt
+§TRAIN_CARD 9 video p_turn.mp4 ss=0 t=26.93 D=26.93 voice=25.827 gain_db=7.8
+§TRAIN_CARD 10 video p_rosetta.mp4 ss=0 t=32.97 D=32.97 voice=31.874 gain_db=7.6
+§TRAIN_FIT source 20pt
+§TRAIN_CARD 11 video p_log.mp4 ss=0 t=16.26 D=16.26 voice=15.157 gain_db=7.4
+§TRAIN_FIT source 18pt
+§TRAIN_CARD 12 video p_bonsai.mp4 ss=0 t=17.92 D=17.92 voice=16.818 gain_db=7.8
+§TRAIN_CARD 13 video p_seams.mp4 ss=0 t=33.52 D=33.52 voice=32.415 gain_db=7.6
+§TRAIN_FIT source 20pt
+§TRAIN_CARD 14 video p_roads1.mp4 ss=0 t=36.77 D=36.77 voice=35.673 gain_db=7.8
+§TRAIN_FIT source 18pt
+§TRAIN_CARD 15 video p_roads2.mp4 ss=0 t=21.56 D=21.56 voice=20.459 gain_db=7.7
 §TRAIN_FIT source 22pt
-§TRAIN_CARD 16 video p_roads3.mp4 ss=0 t=17.52 D=17.52 voice=16.417 gain_db=7.8
+§TRAIN_CARD 16 video p_roads3.mp4 ss=0 t=17.82 D=17.82 voice=16.718 gain_db=7.9
+§TRAIN_FIT source 23pt
+§TRAIN_CARD 17 video p_tao2.mp4 ss=0 t=14.57 D=14.57 voice=13.469 gain_db=6.9
+§TRAIN_CARD 18 video p_close.mp4 ss=0 t=12.10 D=12.10 voice=11.003 gain_db=7.5
 §TRAIN_GUEST_CAPTIONS lines=2 cards=1
 §TRAIN_SUBS lines=66 file=/home/red1/.cache/film_ai_think_work/train_subs.ass
-§TRAIN cards=20 T=437.80 out=/home/red1/Videos/How_Does_AI_Think_P1_EN_v2_2026-12-11.mp4
+§TRAIN cards=20 T=438.12 out=/home/red1/Videos/How_Does_AI_Think_P1_EN_v3_2026-12-11.mp4
 §TRAIN_SLOT 0 play=0.80-7.01 kicker="NOV 2026  ·  TERENCE TAO"
 §TRAIN_SLOT 1 play=7.81-22.49 kicker="BIM-OOTB  ·  A SHORT FILM"
 §TRAIN_SLOT 2 play=23.29-45.93 kicker="24 SEP 1929  ·  THE BLIND FLIGHT"
@@ -19,8 +44,8 @@
 §TRAIN_SLOT 13 play=287.13-320.65 kicker="LOOKING BACK  ·  WHERE THE HELL LIVED"
 §TRAIN_SLOT 14 play=321.45-358.24 kicker="12 APR 2026  ·  OUR ROAD"
 §TRAIN_SLOT 15 play=359.04-380.60 kicker="11–18 APR 2026  ·  DION'S ROAD"
-§TRAIN_SLOT 16 play=381.40-398.92 kicker="TODAY  ·  TWO SIDES OF THE CUT"
-§TRAIN_SLOT 17 play=399.72-414.30 kicker="APR 2026  ·  TERENCE TAO, AGAIN"
-§TRAIN_SLOT 18 play=415.10-427.20 kicker="THE PATTERN"
-§TRAIN_SLOT 19 play=428.00-437.00 kicker="CREDITS"
+§TRAIN_SLOT 16 play=381.40-399.23 kicker="TODAY  ·  TWO SIDES OF THE CUT"
+§TRAIN_SLOT 17 play=400.03-414.62 kicker="APR 2026  ·  TERENCE TAO, AGAIN"
+§TRAIN_SLOT 18 play=415.42-427.52 kicker="THE PATTERN"
+§TRAIN_SLOT 19 play=428.32-437.32 kicker="CREDITS"
 §TRAIN_LOUD I=-16.9 LUFS
