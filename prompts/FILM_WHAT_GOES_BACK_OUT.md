@@ -4,7 +4,7 @@
 # or a sources.log row. History only on the cards; the one forward line is red1's own hope, voiced as his (card 13).
 
 ## ▶ RESUME HERE
-**STATUS (2026-12-11): spec v1 written (rows + script below), NOT BUILT — waiting on red1's opening clip (§CLIPS).** Then: sources.sh (every row
+**STATUS (2026-12-11): spec v1 written, NOT BUILT. Opener = Don Quixote charging the windmills (§CLIPS v2, public domain, no recording) with red1's line "Is the Holy Grail real? Can we really …" — its ending is red1's to confirm.** Then: sources.sh (every row
 below as a `git show` / `gh` / grep line) → figures.py → gen_cues.py → voice → voice_asr → diagrams → train → film_checks → film_asr (PLAYBOOK D).
 Parent notes: `prompts/FILM_HOW_DOES_AI_THINK.md` §FILM 9 SEED. The export fix itself is NOT this lane: `prompts/MODELLER_MASTER.md` §EXPORT-SHAPE
 (assigned by red1 to a Modeller session, 2026-12-11) — the film only TALKS about it; re-read its status on build day and say what it says.
@@ -15,6 +15,19 @@ Modeller part of the Trilogy"* · *"How AI also learned from others etc and how 
 about such underlying technicals"* · *"I assigned to a modeller session. You can resume film then, but also leave the door open that AI can help us
 complete the Revit part as the FOSS movement likes to see that happen"* · *"Any good opening clips maybe another Monty Python? Midst of unreachable
 Holy Grail and mystery of under the hood?"*
+
+## §CLIPS v2 — the opener: ONE CHARGING SCENE everyone knows (red1, 2026-12-11, in order: *"or the 'Brian' part - anything that signifies we
+probably in a unreachable quest going after a giant Revit"* · *"Don Quixote perhaps?"* · *"Just a charging scene opening viewers will right away connote,
+and we can narrate, 'Is the Holy Grail real? Can we really ...'"*)
+**Opener = Don Quixote charging the windmills** (he takes them for giants; "tilting at windmills" is the idiom for an unreachable quest). Public
+domain, no recording: Gustave Doré, 1863, commons.wikimedia.org/wiki/File:Don_Quixote_6.jpg (higher-res BnF scan:
+File:Don_Quijote_Illustration_by_Gustave_Dore_VII.jpg, Part 1 Ch. 8) — re-read the file page licence at build, LICENCES.tsv row. Picture: a slow
+push-in on the charge (no Revit logo drawn). Optional moving version: *Don Quichotte* (1903, Zecca & Nonguet, Pathé) — PD in the USA per
+silentera.com, France rights "unknown", not on Commons → only with a clear licence.
+**Narration over it — red1's opening line (his words; the end is HIS to finish, the draft completion is marked):** M: *"Is the Holy Grail real?
+Can we really …"* [draft ending, red1 to confirm: "… take on a giant like Revit?"] — it calls back film 4 ("Finding the Holy Grail of ERP").
+Alternates (third-party, red1 records as film 4; uploads by others, NOT the rights-holder): *Life of Brian* "What have the Romans ever done for us?"
+youtube.com/watch?v=QDcturOGF_4 · "Splitters!" youtube.com/watch?v=xRvCwtLLV6I · *Holy Grail* rows C0/C1 below.
 
 ## §CLIPS — red1 records (as film 4: `prompts/FILM_HOLY_GRAIL.md` §Clips; never committed; cut by ASR, LICENCES.tsv row)
 | # | clip | why | use |
@@ -45,7 +58,7 @@ Holy Grail and mystery of under the hood?"*
 ## §SCRIPT v1 (numbers from sources.log via figures.py at build; ~13 voiced cards, 4–5 min)
 | # | kicker · headline | picture | voice |
 |---|---|---|---|
-| 0 | 1975 · MONTY PYTHON · the Holy Hand Grenade | clip C0, its own voice, guest captions | — |
+| 0 | 1863 · DON QUIXOTE · the charge | Doré windmill engraving, slow push-in (§CLIPS v2) | M: Is the Holy Grail real? Can we really … [red1's line; ending to confirm] |
 | 1 | BIM-OOTB · A SHORT FILM — "What Goes Back Out · the Modeller" | title; grenade → kernel chip | M: A mighty tool we did not build, used by reading someone else's book. That is the Modeller. F: The third part of the Trilogy? M: Yes. The ERP, the Viewer, and now the Modeller, on one kernel. [G2, L1] |
 | 2 | 27 SEP 2026 · THE STRATEGY · assemble and hand off | two doors: in (Revit/ArchiCAD) → our table → out | M: We decided early: fine design stays in Revit and ArchiCAD. People bring their models to us, and we assemble and hand off the rest. We take any object and mould it further. [G1] |
 | 3 | 18 JUN 2026 · LEARNED FROM OTHERS · two engines in twelve minutes | OpenCascade chip 05:18, FreeCAD solver chip 05:30 | M: On one morning in June, the AI brought in two engines it did not write. OpenCascade, a solid modelling kernel, compiled for the browser. And FreeCAD's sketch solver, twelve minutes later. M: Its own rules said: we do not write a geometry kernel, and we do not lift code whose licence would bind us. [L1, L2, L3] |
