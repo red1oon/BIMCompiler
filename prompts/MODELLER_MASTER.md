@@ -766,6 +766,28 @@ scratchpads (missing) → not run.
 
 
 Related: IFC4.3 target classes and the alignment-first rule — docs/BrowserScaleBenchmark.md (§IFC43).
+## §EXPORT-SHAPE — opened elements leave as triangles: keep their SOURCE shape (owner 2026-12-11: *"Do we have a prompts/# that handles this? Let's assign it."*) · status: OPEN, spec draft, no code
+**Issue (read in the code 2026-12-11, bim-ootb origin/main, `modeller/bonsai_ifc.js`):** what the Modeller DRAWS already leaves as a recipe —
+`GEOM_EXTRUDE_POLY` → `IfcExtrudedAreaSolid` over the solved profile (L285–292), `GEOM_CUT` → `IfcOpeningElement` + `IfcRelVoidsElement` (L296),
+`GEOM_ARRAY` → typed members with `ExtrudedAreaSolid`. What the Modeller OPENS (every ARC-seeded element = `GEOM_INSERT`, `arc_editable.js`) leaves as
+`IfcTriangulatedFaceSet` from the screen's world-space vertices (L209–240; chosen on purpose in §IFC-EXPORT-SEED below for byte-parity with the screen).
+Under §STRATEGY-ASSEMBLE-HANDOFF almost every object STARTS as an opened authored object, so almost everything handed off is a triangle skin:
+Revit/ArchiCAD can see, measure and clash it, not edit its parameters. The source shape (often an extrusion) existed in the user's file and is
+dropped at OPEN (`ifc_open_worker.js` → `ifc_extract_core` stores triangles only).
+**Rule (proposed):** never reverse triangles into a recipe (that is a guess). Keep what we were given: at OPEN, store each element's SOURCE
+representation (its IFC shape entities, verbatim, by GlobalId); at EXPORT, an element with no edit op in the log goes out with that source shape;
+an edited one keeps today's triangles until an edit-specific rule is written (translate-only edits can carry the source shape + a new placement —
+to be measured, not assumed). Drawn elements: unchanged (already recipes). The Ifc2Sql design (Dion Moult, 2023) keeps the full IFC mirror for the
+same reason (`prompts/FILM_HOW_DOES_AI_THINK.md` L64).
+**Witness (extends W-EXPORT-ROUNDTRIP, bim-ootb `prompts/MODELLER_EXPORT_ROUNDTRIP.md`):** new claim C10 = per element, representation type in the
+export equals the source file's (`IfcExtrudedAreaSolid` stays `IfcExtrudedAreaSolid`), X of N over UNEDITED opened elements on public Duplex +
+SampleHouse; red control = one element forced to triangles must turn C10 red; edited elements reported separately (never mixed into N).
+**Not measured yet (first step of the builder):** today's C10 baseline (expected ≈ 0 of N); the store cost of keeping source shapes (bytes per element,
+`§PERF BUDGET`); what a grid SCALE does to an opened element that hosts a door.
+**Assignment:** next 'resume modeller' session takes this after the §RESUME 2026-12-02 order — measure C10 first (spec → witness → red control →
+code → PR), result appended here as `§EXPORT-SHAPE RESULT`. Film 9 ("What Goes Back Out") only TALKS about it (owner: *"The film merely talks about
+such underlying technicals"*).
+
 ## §EXPORT-ROUNDTRIP — SPEC DRAFT 2026-11-08 (owner's queue item 2: "export gaps"). Measure first, then finish the spec, then code
 **Issue (measured in G2, §RESUME 2026-11-07, on the private set):** a walked export held 0 `IfcBuildingStorey` (everything sat directly in the building) and none of the 3,170 routed runs (0 swept solids, 0 ports). Only 2,323 of the DB's 6,461 elements came through the seed. So what the Modeller assembles does not reach the hand-off. Writer owner: `modeller/bonsai_ifc.js`; export entry `viewer_db_export.js` / the Export menu.
 **Design points (design lane, 2026-11-08; not measured by it):**
