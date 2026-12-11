@@ -1,8 +1,8 @@
 §DIAG_SYNC card=16 turn=0 "Today" heard t=0.35s
-§DIAG_SYNC card=16 turn=1 "other" heard t=15.62s
-§DIAG_TEXT_OVERLAP roads3 t=8.76s texts=17 none
-§DIAG_TEXT_OVERLAP roads3 t=14.89s texts=17 none
-§DIAG_TEXT_OVERLAP roads3 t=17.46s texts=17 none
-§DIAG_FRAMES roads3 n=420 ffmpeg_rc=0 
-§DIAG_DURATION roads3 17.500000s card=16 voice_span=17.517s
+§DIAG_SYNC card=16 turn=1 "other" heard t=15.92s
+§DIAG_TEXT_OVERLAP roads3 t=8.91s texts=17 none
+§DIAG_TEXT_OVERLAP roads3 t=15.15s texts=17 none
+§DIAG_TEXT_OVERLAP roads3 t=17.79s texts=17 none
+§DIAG_FRAMES roads3 n=428 ffmpeg_rc=0 
+§DIAG_DURATION roads3 17.833333s card=16 voice_span=17.818s
 §PANEL_OVERFLOW roads3 none

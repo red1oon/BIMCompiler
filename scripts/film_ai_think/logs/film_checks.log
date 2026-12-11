@@ -1,7 +1,7 @@
-§CHK_FILM /home/red1/Videos/How_Does_AI_Think_P1_EN_v2_2026-12-11.mp4 dur=437.791667s
+§CHK_FILM /home/red1/Videos/How_Does_AI_Think_P1_EN_v3_2026-12-11.mp4 dur=438.125000s
 §CHK_DECODE errors=0
 §CHK_BLACK none
-§CHK_SILENCE start=426.416s runs into the credits, 1.58 s before them (< 2 s, allowed)
-§CHK_SILENCE_DONE credits_at=428.00s
+§CHK_SILENCE start=426.733s runs into the credits, 1.59 s before them (< 2 s, allowed)
+§CHK_SILENCE_DONE credits_at=428.32s
 §CHK_T_EQ_D all video cards t == D
-§CHK_SHEET /tmp/claude-1000/s/324978846809/scratchpad/sheet_v2.png cards=20
+§CHK_SHEET /home/red1/.cache/film_ai_think_work/sheet_v3.png cards=20
