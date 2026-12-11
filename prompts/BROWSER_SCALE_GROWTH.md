@@ -29,6 +29,19 @@ re-create from the `§AB` field list in those logs if the scratchpad is gone.
 4. Open, measured not judged: the 40–60 s single freeze right after stream end on the CPU renderer (since 09-10→10-01; NOT shader
    compile) — needs ONE real-GPU frame-time log; and MEP smoothing coverage depends on stream speed (runs once at `§PHOTO_PREWARM`).
 5. `§FED-BENCH` (250K–500K federation, vs That Open's 572K / 78 s claim) after WI-4c. `§MODELLER-MEM` queued for the Modeller.
+**Owner's LIVE LTU log after #3930 (2026-12-11, real GPU):** `§DUP_SHELL … ms=558` (was ~20 s — fix confirmed live); #3931 not yet
+deployed then (`§MEP_SMOOTH_NORMALS ms=1914.8`). NEW finding = the next loading item, ahead of 1–5 if the owner agrees: while
+streaming, frames take ~600–1,100 ms (`§FPS_MODE mean=…`, `[Violation] rAF handler took 864ms`), drawCalls 7,139 at 102,500/122,210,
+every flush repeats `§BILLBOARD_NAME` (a DB lookup) and adds `§INST_RGBA_SPLIT` instanced groups, and DLOD is off (`§DLOD_SKIP
+count=4500 < 5000`). Owner's framing: memory now scales for today's buildings; the visible bottleneck is CANVAS perf (draw calls,
+per-flush work, culling). Profile ONE flush first, then cut draws.
+**Bonsai Viewer ideas — status + fit to OUR platform (owner asked 2026-12-11):** his = native C++/WebGPU over a pre-baked read-only
+chunked sidecar, own allocator, GPU memory report; ours = browser JS/WebGL, read-write SQLite (edits, kernel ops, ERP), one main
+thread, no GPU memory query. Principles transfer (proved: WI-1 CPU-copy release ✅ live, WI-4 close-after-load ✅ live); mechanics
+need a probe first (range streaming FAILED here — vendored httpvfs keeps every chunk); a separate baked format would be a second
+source of truth (not copied); GPU-driven culling needs WebGPU compute (not our normal view). Remaining: WI-3 compact vertices (normals
+WIP), WI-6 chunk residency + eviction + memory cap (biggest; prerequisite WI-4c), WI-7 mesh-dedup probe — and, reopened by the live
+log, draw-call reduction.
 **Rules (unchanged):** bim-ootb edits only in `/tmp/wt-*` worktrees (`git worktree list` first, never `--force`, never `git stash`) ·
 one headless run at a time (CPU renderer, never beside the owner's GPU tab) · witnesses must be able to say WRONG/INCONCLUSIVE ·
 loading/memory claims = A/B on the same files, cold, fresh NORMAL profile (incognito contexts cap IndexedDB values at 133 MB — that
