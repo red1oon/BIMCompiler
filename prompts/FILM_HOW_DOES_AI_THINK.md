@@ -3,7 +3,7 @@
 # Read the log after every run; the exit code is not evidence.
 
 ## ▶ RESUME HERE — "resume film" / "resume AI think" (session close 2026-12-11)
-**NEXT on 'resume film' (red1, 2026-12-11): red1 views v2 in ONE shot first ("Resume film will wait to show one shot its latest") — show `~/Videos/How_Does_AI_Think_P1_EN_v2_2026-12-11.mp4`, take the notes, then 8.2.** **STATUS (2026-12-11): Part 1 v2 BUILT — `~/Videos/How_Does_AI_Think_P1_EN_v2_2026-12-11.mp4` (7:18), all witnesses green; v1 = "Good film" (red1). Read §BUILD v1, §V1 RESULT, §V2 + §V2 RESULT at the END first. Next: red1 on v2, then 8.2 The PWA Jump.** Was: Part 1 = §SCRIPT v1, NOT BUILT. red1 on v1: *"Wow that is a good catch on the blind
+**NEXT on 'resume film': read ▶ BUILD-NEXT at the END first (apply house PRON 'ERP' to v2 card 16 → v3, show red1 in ONE shot, then build 8.2 'Under the Hood').** Earlier: red1 views v2 in ONE shot first ("Resume film will wait to show one shot its latest") — show `~/Videos/How_Does_AI_Think_P1_EN_v2_2026-12-11.mp4`, take the notes, then 8.2.** **STATUS (2026-12-11): Part 1 v2 BUILT — `~/Videos/How_Does_AI_Think_P1_EN_v2_2026-12-11.mp4` (7:18), all witnesses green; v1 = "Good film" (red1). Read §BUILD v1, §V1 RESULT, §V2 + §V2 RESULT at the END first. Next: red1 on v2, then 8.2 The PWA Jump.** Was: Part 1 = §SCRIPT v1, NOT BUILT. red1 on v1: *"Wow that is a good catch on the blind
 flight as a nice continuation of the first film angle. It be dramatic to illustrate how the cockpit legendary indicator first came into being."*
 **Next session, in order:**
 1. **The Tao clip.** red1 is clipping + saving the YouTube Short `https://youtube.com/shorts/NCqZ_ciekOI` (red1, 2026-12-11: "will clip and save when u
@@ -308,3 +308,46 @@ not shown a million). ASR rewordings: "the R-tree broke it" → "an R-tree broke
 Blender, has 4D and clash detection". Witnesses: `§DIAG_SYNC` 78 heard / 0 ESTIMATED · overlap/overflow none · decode 0 · black none ·
 silence only into the credits · t == D · `§FILM_ASR_SUMMARY 19/19`. Side work the discussion produced: `prompts/BROWSER_SCALE_GROWTH.md`
 (#1790, + 'resume perf' block #1791) and the CLAUDE.md prior-art rule (this PR).
+
+## ▶ BUILD-NEXT — film 8.2 "Under the Hood: how it builds faster than we can read" (red1, 2026-12-11) — a NEW 'resume film' session builds this
+**The asks (verbatim, in order):** *"can we do film in new session while waiting? We can stick to the main story of how SQLite WASM got it to
+mobile for free but with perf issues which we solved"* → *"I think we have to change the script to move away from what previoous covered. Back
+to the original theme of understanding what AI did fast. How it lay out the mobile technology and produced its scripts"* → *"Its functionals
+already covered alot, thus more on under the hood"* → *"Note also FILM_NARRATION pronounciation of ERP, AI, SQLite is more natural."*
+**Theme (the series thread):** Part 1 — it cannot see, so it must measure. Part 2 — it builds faster than we can read, so we read its instruments.
+NOT a feature tour: phone FEATURES are already filmed (`~/Videos/Phone_fast_FILM-M1_EN_rc4.mp4`, `~/Videos/Site_work_clash_reply_EN_rc2.mp4`).
+Pictures = DRAWN diagrams of each mechanism (page, database, service worker, module flags, loader, sheets), no app re-recording.
+**Spine (history only; one beat per card, 10–30 s; every row EXTRACTED and re-checked at build time — the code refs below are bim-ootb
+origin/main as read 2026-12-11, re-find by name if moved):**
+1. Tao, the clip's second half, his own voice (row T0c, clip 16.84–25.40 s): machines give answers; we must work harder to get the insight out.
+2. Bridge (red1's Mobile note): breaking away from IfcOpenShell-in-Blender → one web page → the PWA (beat "WHY the jump" above; H16).
+3. A database inside a web page: SQLite compiled to WebAssembly (`initSqlJs`, `viewer/streaming.js:3773`, `viewer/main.js:1122`).
+4. Offline + "install" from a link: the service worker `viewer/sw.js` (cache-first for heavy assets, DB files in IndexedDB — header L8;
+   `CACHE_VERSION` v1982 on 2026-12-11; every release bumps it — the SW cache-version bug class, memory `project_occl_bvh_disabled_and_swcache_bugclass`).
+5. One program → a phone program: ONE rule in ONE file — `viewer/modules.json` (157 `"phone": false` rows on 2026-12-11), `scripts/phone_census.js`
+   lists what a phone loads, `scripts/boot_weight.js` counts the bytes (`§BOOT_WEIGHT eager_bytes`); applied group by group (WO-1…WO-9):
+   boot JS 10.24 → ~4.0 MB (`prompts/MOBILE_PERF.md` L19, L102, WO rows).
+6. Load later what you may never use: ONE loader `APP.lazy` (`viewer/main.js:1560`; bim-ootb #3499, #3503).
+7. The 5.6 s freeze: shaders prepared in the background on phones (`§SHADER_ASYNC`, `viewer/main.js:957`) with a built-in red control
+   `?shaderasync=0` (the old blocking path) so the witness can prove the fix matters (bim-ootb #3460, W-MOBILE-P3 9/0).
+8. Seven panel systems → one: the sheet manager `A.sheets` (`viewer/panels.js:375`, browser top layer via `popover`); one capability owner
+   `window._caps` (`viewer/config.js:19`; bim-ootb #3458, #3469).
+9. HOW IT WROTE IT (the AI part): designer model writes the architecture + work orders (owner 2026-11-28: *"Tell Fable to be the designer as
+   that requires heavy thinking and alot Sonnet sessions to carry out its instructions"*, `MOBILE_PERF.md` ▶ ROLES), builders take one each;
+   every order = spec → witness that can fail + a red control → code → PR. One worked example end to end: WO-6 (bim-ootb #3526: "the still
+   group is never requested on a phone (14 files, 1.19 MB)", `§W-PHONE-AXE group=still checks=14 fail=0`, boot 6.02 → 4.89 MB).
+10. The speed (measured 2026-12-11 via `gh pr list -R red1oon/bim-ootb --state merged --search "merged:2026-11-26..2026-11-30"`, mobile titles):
+    26–29 Nov 2026: 47 mobile PRs, +26,062 / −7,214 lines, 31 work orders named in titles. F: could anyone read all that? M: no — we read
+    its instruments. (Re-run the query into `logs/sources.log`; numbers from there, never typed.)
+11. Honest: boot target ≤ 3 MB NOT met (~4.0 MB); no real-phone frame-rate/memory reading yet; the memory study that sat "awaiting a pick"
+    since 1 Sep (`prompts/BROWSER_SCALE_GROWTH.md` §0).
+12. Close: fast is the AI's part, understanding is ours, the instruments make it possible. Next: 9 What Goes Back Out.
+**Voice — house pronunciation (FILM_NARRATION; films 4–5 `gen_cues.py` PRON):** `'SQLite': 'S. Q. Lite'` · `'ERP': 'E. R. P.'` · **AI stays
+plain** — "A. I." breaks Kokoro (FILM_VIBE_DRIFT §AI_TRY) · `'IFC': 'I. F. C.'` · `'PWA': 'P. W. A.'` (TEST it by the per-turn ASR). Subtitles
+keep the written form.
+**FIRST, before 8.2 (same session):** film 8.1 v2 says "the ERP" once (card 16, "TODAY · TWO SIDES OF THE CUT") without the house respelling →
+add `'ERP': 'E. R. P.'` to `scripts/film_ai_think/gen_cues.py` PRON, re-voice + re-render card 16 + train + PLAYBOOK D witnesses → v3, THEN show
+red1 the film in ONE shot (red1: "Resume film will wait to show one shot its latest").
+**Build:** fresh branch off origin/master; copy `scripts/film_ai_think/` → `scripts/film_under_the_hood/`; `sources.sh` = `git show` of each cited
+bim-ootb merge commit + the `gh pr list` query + the MOBILE_PERF lines; PLAYBOOK D witnesses. Do NOT touch `prompts/BROWSER_SCALE_GROWTH.md`
+or bim-ootb code — a 'resume perf' session works there (2026-12-11).
