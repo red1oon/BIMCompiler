@@ -110,6 +110,51 @@ heard "dropped and remains" → "for any model you drop in, it is still unproven
 EPISODE", headline "Getting AI to Understand 4D Scheduling" · five receipts + one credits line shortened · three picture labels resized · the title and
 rules storeys rebuilt (first cut drew slabs bigger than the frame).
 
+## §DEV CUT — a snip of a real bake + the code that decides it + the tension, so a developer can pick it up (red1, 2026-12-11, verbatim:
+*"Can u chose a good sample snip of a baked buildup film to point out which code is handling a certain issue?"* · *"get a good expose of the underlying
+code and the tension between so a dev can also pick up"*). Code read at bim-ootb origin/main `93d47e880` on 2026-12-11 (file:line below).
+**The snip:** `~/Downloads/Terminal_silent_1920x1080_24fps_2026-11-22_2300.mp4` (the §Q.66 hi-res bake, bim-ootb main after #3404 = ONE order path),
+**16.5 – 23 s**: the LOAD PATH card — "day 117, structure topped out · Near stack 6 layers · Aras 01 wall → GROUND FLOOR LEVEL slab → ground · each layer
+rests on the one below it, as the 4D order built them" — and the stack assembling hop by hop (slab 1/6 → beam 2/6 → column 3/6 → column 4/6 → beam 5/6 →
+wall 6/6, read off the frames). Its bake logs are no longer on disk (the record names `~/Videos/Terminal_silent_hires_bake_2026-11-22*.log`; not found
+2026-12-11) — so a v2 of this cut re-derives the per-piece days with the CPU node copy (`node scripts/crawl_node_copy.js main Terminal_silent`) before any
+day is voiced. Also on disk: `~/Videos/Hospital_4D_build_order_BEFORE_AFTER.mp4` (28 s, §Q.56: red = out of order when it appears, 1,077 → 587) — the
+"issue" picture, pre-method; and `Hospital_4D_screenplay_{BEFORE,AFTER}.txt` (e.g. "✗ 109 appears before its floor … IfcColumn … day 54.5, IfcSlab … 60.4").
+**Who decides what, today (the map):**
+| question | owner (file:line) | model it uses |
+|---|---|---|
+| WHERE a piece is (which level) | `viewer/schedule_author.js:1783` `_methodLocationAxis` — a level is a height band; a piece is on the band that holds its BASE; `§METHOD_LOCATION` | trade / location |
+| in what ORDER the pieces of one bar go up | `schedule_author.js:1758` `methodRank` — METHOD_STEPS shell → curtain wall (frame before its own glass, `rel_aggregates`) → windows and doors → stairs and railings, then bottom-up by base; `§METHOD_ORDER` | trade / method |
+| when a level's fit-out may start | `schedule_author.js:1318` `§DECK_OVER` + `viewer/rates/4D_template.json` `dependencies.deck_over` — waits for the frame bar of the level above | trade / method |
+| how LONG each piece's slot is | `schedule_author.js:1489` `SG.computeSchedule(…)` → `cpm_schedule.js` (the old solve, kept for durations; §Q.66 "NOT deleted") | geometry + crews |
+| which ONE thing holds a piece | `cpm_schedule.js:235` `designatedSupport` (bearing-below, else embedded, else carrier-above); `support_sweep.js:403` delegates to it | geometry / contact |
+| the LOAD PATH card in the bake | `viewer/lp_build.js:180` (contactGraph + designatedSupport) → `lp_hud.js:619` "each layer rests on the one below it, as the 4D order built them" | geometry / contact |
+| the Gantt lock gate | `verifyGanttIntegrity` reads the same election (§Q.66) | geometry / contact |
+| is the result right? | `scripts/crawl_node_copy.js` / `product_judge.js` truths: onNothing · beforeFloor · beforeWall · beforeFrame (+ early, nopath) | geometry, on true boxes |
+**The tension (I = our reading, from the rows above):** since #3389 / #3404 the build ORDER comes from what a piece IS (trade: method × location), but the
+DURATION, the LOAD-PATH explanation, the lock gate and the JUDGE still come from what a piece TOUCHES (geometry). Two models of one building live side by
+side. The bake's card says "as the 4D order built them" — true only where the trade order and the geometric chain agree, which the judge checks (Terminal on
+the CPU judge: onNothing 0 · beforeFloor 0 · beforeWall 0 · beforeFrame INCONCLUSIVE · early 5 · nopath 1,363). §Q.66's own next step names the way out —
+"durations straight from `installSecs` / crew, and a lock gate judged by the crawler's truths. That is a design step with its own spec, not a deletion."
+Open for a developer: (1) that spec; (2) `hungOf` (§Q.60, hung work after its hanger) is SPEC ONLY — not on main (grep 2026-12-11); (3) insulation's place.
+**Film form (proposal):** a 2-minute chapter appended to Part 4 — the snip on the left, the real code lines on the right (a code-editor card per owner),
+the map as a table card, the tension as two columns ("what it IS" / "what it TOUCHES"), ending on §Q.66's open design step.
+**The third model — red1's shim-anchor insight, and his doubt** (red1, 2026-12-11, verbatim: *"i think our last idea i given as my own insight is
+shim-anchor relationship to host (again, i am feeling doubtful if this is the magic wand)"*). What the record measured (MI, origin/master):
+- §SHIM-FACING (9 Nov): the shim face as a DIRECTION alone "fixes ~0" — the carrier stayed scheduled later by the phase order, and the mined `rule_shim`
+  rows cover few classes (terminal_rules 17 rows, 5 with a class key; duplex_rules 15, 3).
+- §Q.33 (19 Nov): the model — each element as shape + shim faces + NEEDS (bears-on-top · hangs-below · fixes-on-side · opening-accepts · ground) meeting a
+  host's OFFERS; "Bond = agreement", "Bond beats phase". Three sandboxes "proved the relation and failed on the big-bang".
+- §Q.37 (20 Nov): shipped report-first — S1 bond table #3353, S2 persisted #3354, S3 as ADDED carriers (#3359/#3360), S4 as a second carrier #3358; S5
+  (renderer hold, lock gate, load-path film read bonds) and S6 (mesh faces) NOT done. Prior art quoted there: physical relationships are one of FOUR
+  sequencing factors beside trade interaction, access and regulation (Echeverry, Ibbs & Kim 1991); rule-based BIM sequencing "still require[s] hard-coded
+  sequencing rules … unable to cover undefined rules" (CIB W78 2021).
+- §Q.60 (22 Nov): for the 21 hung pieces left, "the shim-anchor table names NO host for 19" (pipe fittings, duct taps, valves: unanchored or no row) and a
+  DIFFERENT host for 2.
+- Then method × location (22 Nov, from the trade, not from bonds) moved the product most: better 48 · worse 1 · same 26 on nine buildings.
+**I (our reading):** not a wand on its own — its answers depend on hosts the files do not author (IFC states fills/voids, not "fixed to"), and the small parts
+that hang have no row. But it is the right SHAPE for the geometry side of the tension above: one two-sided "fixed to, by which face" relation could replace
+the election (`designatedSupport`) as the single explainer / lock-gate / judge input (stage S5), while the trade keeps the order. Left open, as the film does.
 ## §V2 SOLUTION-ORIENTED (red1, 2026-12-11, verbatim: *"yes but did BOM concept in any way helped? - review the film with this so it is more solution
 oriented"* — "yes" = build the §DEV CUT chapter)
 **Did the BOM concept help? Yes — wherever the file still carried the parent → child link** (CLAUDE.md BOM PRINCIPLE: "one parent, N children … each level
