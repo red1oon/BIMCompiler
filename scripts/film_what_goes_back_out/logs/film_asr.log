@@ -1,36 +1,36 @@
 §FILM_ASR_SLOT 0 how long did it take you to discover agriculture? why don't you cover your shit and tell us?
 §FILM_ASR_SLOT 1 the erp, the viewer and now the modeler, the hardest part of the trilogy.
-§FILM_ASR_SLOT 2 is the holy grail real? will he ever reverse engineer revit? that is the modeler. and this is how ai is helping us code it in the same kernel as the other two. a pwa local first. it installs from a link and your work stays on your own machine.
+§FILM_ASR_SLOT 2 is the holy grail real? can we really take on a giant like revit? will he ever reverse engineer revit? that is the modeler. and this is how ai is helping us code it in the same kernel as the other two. a pwa local first. it installs from a link and your work stays on your own machine.
 §FILM_ASR_SLOT 3 we decided early. fine design stays in revit and archicad. people bring their models to us and we assemble and hand off the rest. we take any object and mold it further.
-§FILM_ASR_SLOT 4 on one morning in june, the ai brought in two engines it did not write. open cascade, a solid modeling kernel compiled for the browser, and free cad sketch solver, nearly 12 minutes later. its own rules said, we do not write a geometry kernel, and we do not lift code whose license would bind us.
+§FILM_ASR_SLOT 4 on one morning in june, the ai brought in two engines it did not write. open cascade, a solid modeling kernel compiled for the browser, and free cad sketch solver nearly 12 minutes later. its own rules said, we do not write a geometry kernel, and we do not lift code whose license would bind us.
 §FILM_ASR_SLOT 5 the grid engine came from our own viewer, even from yourselves. learning from others includes learning from yesterday's self.
-§FILM_ASR_SLOT 6 98 files, nearly 30 ,000 lines, and a 22 megabyte engine. i did not write them. once again, i have to thread my way through code that is alien to me. then how do you do it? the same way as before. not by reading every line. by reading its instruments.
+§FILM_ASR_SLOT 6 98 files, nearly 30 ,000 lines, and a 22 megabyte engine. i did not write them. once again, i have to thread my way through code that is alien to me. then how do you do it? the same way as before, not by reading every line, by reading its instruments.
 §FILM_ASR_SLOT 7 drag one grid line, and the walls tied to it move or stretch. about 50 elements in one drag, saved as one signed row. undo, replay, and tamper checks come with it.
 §FILM_ASR_SLOT 8 move a wall and its doors and windows ride with it. slide a door and the wall stays put.
 §FILM_ASR_SLOT 9 what we draw leaves as a recipe. this outline pushed up this far. another tool reading the file gets the dimensions, not just the look.
 §FILM_ASR_SLOT 10 but what we open from someone else's file leaves as a skin of triangles. it looks the same, and you can measure it, but there are no dimensions left to change. we kept the picture, and dropped the recipe when we read it in. can't you turn the triangles back? only by guessing, and we do not guess.
 §FILM_ASR_SLOT 11 dionne moltz's design in 2023 kept the whole ifc, one table for each kind of thing and added the shapes on top. ours was built to view fast in a browser, two sides of the same trade again.
-§FILM_ASR_SLOT 12 the fix is written as an order. keep each element's original shape when we read it in, and hand it back untouched. its test must turn red before any code is written. on the day we made this, it was still an order, not code.
+§FILM_ASR_SLOT 12 the fix is written as an order. keep each element's original shape when we read it in and hand it back untouched. its test must turn red before any code is written. on the day we made this, it was still an order, not code.
 §FILM_ASR_SLOT 13 could a recipe ever replace revit? revit itself is a recipe. parameters and rules regenerated. so in theory, yes. we have the solid engine and a sketch solver. we have a start on relations and types. we do not have locked dimensions between elements, families, or full drawings. the gap is breadth, not the idea.
-§FILM_ASR_SLOT 14 we are not alone on this road. in december, that open company launched a browser suite with a modeling app built on its open source kits and, in their words, accelerated with ai coding. the platform itself is a paid service. chili 3d is open source browser cad on the same open cascade engine, still in alpha. so is either ready to replace revit? a magazine that covered the launch said the industry will have to establish that for itself. that goes for us too.
+§FILM_ASR_SLOT 14 we are not alone on this road. in december, that open company launched a browser suite with a modeling app, built on its open -source kits and, in their words, accelerated with ai coding. the platform itself is a paid service. chili 3d is open -source browser cad on the same open cascade engine, still in alpha. so is either ready to replace revit? a magazine that covered the launch said the industry will have to establish that for itself. that goes for us too.
 §FILM_ASR_SLOT 15 we chose not to chase revit, but i leave the door open. with ai as the builder, the free software world might yet finish that part together.
 §FILM_ASR_SLOT 16 it learned from others. we read its instruments. what goes back out must be as good as what came in.
 §FILM_ASR_SLOT 17 you
 §FILM_ASR FOUND "tell us" at 4.6s card=0 slot=0.8-5.0
 §FILM_ASR FOUND "hardest part" at 9.2s card=1 slot=5.3-11.4
-§FILM_ASR FOUND "reverse engineer" at 14.7s card=2 slot=12.2-29.8
-§FILM_ASR FOUND "hand off" at 39.5s card=3 slot=30.6-44.1
-§FILM_ASR FOUND "minutes later" at 58.3s card=4 slot=44.9-67.0
-§FILM_ASR FOUND "yesterday's self" at 74.5s card=5 slot=67.8-76.4
-§FILM_ASR FOUND "alien to me" at 87.9s card=6 slot=77.2-96.5
-§FILM_ASR FOUND "signed row" at 105.3s card=7 slot=97.3-109.8
-§FILM_ASR FOUND "stays put" at 115.8s card=8 slot=110.6-117.3
-§FILM_ASR FOUND "not just the look" at 126.2s card=9 slot=118.1-128.0
-§FILM_ASR FOUND "do not guess" at 147.0s card=10 slot=128.8-148.7
-§FILM_ASR FOUND "same trade" at 162.3s card=11 slot=149.5-164.3
-§FILM_ASR FOUND "turn red" at 173.6s card=12 slot=165.1-179.9
-§FILM_ASR FOUND "breadth" at 200.9s card=13 slot=180.7-203.2
-§FILM_ASR FOUND "paid service" at 218.9s card=14 slot=203.9-237.0
-§FILM_ASR FOUND "door open" at 241.0s card=15 slot=237.8-247.8
-§FILM_ASR FOUND "as good as" at 253.5s card=16 slot=248.6-255.6
-§FILM_ASR_SUMMARY 17/17 key phrases inside their slots · words=644
+§FILM_ASR FOUND "reverse engineer" at 17.3s card=2 slot=12.2-32.7
+§FILM_ASR FOUND "hand off" at 42.5s card=3 slot=33.5-47.1
+§FILM_ASR FOUND "minutes later" at 61.3s card=4 slot=47.9-70.0
+§FILM_ASR FOUND "yesterday's self" at 77.5s card=5 slot=70.8-79.3
+§FILM_ASR FOUND "alien to me" at 90.8s card=6 slot=80.1-99.4
+§FILM_ASR FOUND "signed row" at 108.3s card=7 slot=100.2-112.7
+§FILM_ASR FOUND "stays put" at 118.7s card=8 slot=113.5-120.2
+§FILM_ASR FOUND "not just the look" at 129.1s card=9 slot=121.0-130.9
+§FILM_ASR FOUND "do not guess" at 149.9s card=10 slot=131.7-151.6
+§FILM_ASR FOUND "same trade" at 165.3s card=11 slot=152.4-167.3
+§FILM_ASR FOUND "turn red" at 176.5s card=12 slot=168.1-182.8
+§FILM_ASR FOUND "breadth" at 203.9s card=13 slot=183.7-206.1
+§FILM_ASR FOUND "paid service" at 221.8s card=14 slot=206.9-239.9
+§FILM_ASR FOUND "door open" at 243.9s card=15 slot=240.7-250.8
+§FILM_ASR FOUND "as good as" at 256.4s card=16 slot=251.6-258.5
+§FILM_ASR_SUMMARY 17/17 key phrases inside their slots · words=653

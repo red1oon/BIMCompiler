@@ -4,7 +4,7 @@
 # or a sources.log row. History only on the cards; the one forward line is red1's own hope, voiced as his (card 13).
 
 ## ▶ RESUME HERE
-**STATUS (2026-12-11): v1 BUILT — `~/Videos/The_Hardest_Part_Of_The_Trilogy_EN_v1_2026-12-11.mp4` (4:26, 18 cards) + `…_v1_phone.mp4`, all witnesses green (§BUILD RESULT v1 at the END). Next: red1 watches it once, gives notes → v2.** Card 2 (Don Quixote) voices red1's confirmed line "Is the Holy Grail real? Can we really take on a giant like Revit?" then his "Will he ever reverse engineer Revit?". Build steps:
+**STATUS (2026-12-11): v1 BUILT — `~/Videos/The_Hardest_Part_Of_The_Trilogy_EN_v1_2026-12-11.mp4` (4:29, 18 cards) + `…_v1_phone.mp4`, all witnesses green (§BUILD RESULT v1 at the END). Next: red1 watches it once, gives notes → v2.** Card 2 (Don Quixote) voices red1's confirmed line "Is the Holy Grail real? Can we really take on a giant like Revit?" then his "Will he ever reverse engineer Revit?". Build steps:
 below as a `git show` / `gh` / grep line) → figures.py → gen_cues.py → voice → voice_asr → diagrams → train → film_checks → film_asr (PLAYBOOK D).
 Parent notes: `prompts/FILM_HOW_DOES_AI_THINK.md` §FILM 9 SEED. The export fix itself is NOT this lane: `prompts/MODELLER_MASTER.md` §EXPORT-SHAPE
 (assigned by red1 to a Modeller session, 2026-12-11) — the film only TALKS about it; re-read its status on build day and say what it says.
@@ -115,7 +115,7 @@ Respellings (pron only): SQLite 'S Q Lite' · OpenCascade 'Open Cascade' · ERP 
 order, not code."
 
 ## §BUILD RESULT v1 (2026-12-11)
-**Film:** `~/Videos/The_Hardest_Part_Of_The_Trilogy_EN_v1_2026-12-11.mp4` (266.2 s, 18 cards, -16.9 LUFS) + phone copy `…_v1_phone.mp4` (9,277,890 bytes).
+**Film:** `~/Videos/The_Hardest_Part_Of_The_Trilogy_EN_v1_2026-12-11.mp4` (269.1 s, 18 cards, -16.9 LUFS) + phone copy `…_v1_phone.mp4` (9,730,066 bytes). Card 2 re-voiced after the merge with #1819 (red1's confirmed sentence first); witnesses re-run on the final cut: FILM_ASR 17/17, decode 0, black none, t == D.
 Builder `scripts/film_what_goes_back_out/` (copied from film 8.2). **Rebuild:** `bash sources.sh > logs/sources.log` → `python3 figures.py > logs/figures.log` →
 `python3 gen_cues.py` → `PY voice.py cues_v1.json $W` → `PY voice_asr.py $W` → `python3 diagrams.py` → `python3 train.py cues_v1.json <out>` →
 `bash film_checks.sh <out> logs/train.log <sheet>` → `PY film_asr.py <out> logs/train.log`; `W=TRAIN_WORK=~/.cache/film_what_goes_back_out_work`,

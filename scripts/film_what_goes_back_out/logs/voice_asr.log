@@ -2,14 +2,14 @@
   said : The ERP, the Viewer, and now the Modeller. The hardest part of the Trilogy.
   heard: the ERP, the viewer and now the modeler, the hardest part of the trilogy.
 §VOICE_ASR_TURN card=2.0 F
-  said : Is the Holy Grail real? Will he ever reverse engineer Revit?
-  heard: Is the holy grail real? Will he ever reverse engineer Revit?
+  said : Is the Holy Grail real? Can we really take on a giant like Revit?
+  heard: Is the holy grail real? Can we really take on a giant like Revit?
 §VOICE_ASR_TURN card=2.1 M
-  said : That is the Modeller. And this is how AI is helping us code it, in the same kernel as the other two.
-  heard: That is the modeler. And this is how AI is helping us code it in the same kernel as the other two.
+  said : Will he ever reverse engineer Revit? That is the Modeller. And this is how AI is helping us code it, in the same kernel as the other two.
+  heard: Will he ever reverse engineer Revit? That is the modeler. And this is how AI is helping us code it in the same kernel as the other two.
 §VOICE_ASR_TURN card=2.2 M
   said : A PWA, local first: it installs from a link, and your work stays on your own machine.
-  heard: A PWA local first. It installs from a link and your work stays on your own machine.
+  heard: a PWA local first. It installs from a link and your work stays on your own machine.
 §VOICE_ASR_TURN card=3.0 M
   said : We decided early: fine design stays in Revit and ArchiCAD. People bring their models to us, and we assemble and hand off the rest.
   heard: We decided early. Fine design stays in Revit and Archi CAD. People bring their models to us and we assemble and hand off the rest.
@@ -118,4 +118,4 @@
 §VOICE_ASR_TURN card=16.1 M
   said : What goes back out must be as good as what came in.
   heard: What goes back out must be as good as what came in.
-§VOICE_WORDS cards=16 words=627
+§VOICE_WORDS cards=16 words=636
