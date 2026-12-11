@@ -1,0 +1,8 @@
+§DIAG_SYNC card=1 turn=1 "English" heard t=5.94s
+§DIAG_SYNC card=1 turn=1 "opposite" heard t=3.96s
+§DIAG_TEXT_OVERLAP title t=4.75s texts=3 none
+§DIAG_TEXT_OVERLAP title t=8.07s texts=3 none
+§DIAG_TEXT_OVERLAP title t=9.46s texts=3 none
+§DIAG_FRAMES title n=228 ffmpeg_rc=0 
+§DIAG_DURATION title 9.500000s card=1 voice_span=9.499s
+§PANEL_OVERFLOW title none

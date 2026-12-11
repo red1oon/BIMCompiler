@@ -1,0 +1,10 @@
+§DIAG_SYNC card=12 turn=0 "library" heard t=4.23s
+§DIAG_SYNC card=12 turn=0 "question" heard t=9.07s
+§DIAG_SYNC card=12 turn=0 "removed" heard t=16.73s
+§DIAG_SYNC card=12 turn=1 "shelf" heard t=22.49s
+§DIAG_TEXT_OVERLAP prior t=11.93s texts=14 none
+§DIAG_TEXT_OVERLAP prior t=20.28s texts=14 none
+§DIAG_TEXT_OVERLAP prior t=23.83s texts=14 none
+§DIAG_FRAMES prior n=573 ffmpeg_rc=0 
+§DIAG_DURATION prior 23.875000s card=12 voice_span=23.855s
+§PANEL_OVERFLOW prior none

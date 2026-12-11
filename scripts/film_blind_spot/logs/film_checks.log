@@ -1,0 +1,7 @@
+§CHK_FILM /home/red1/Videos/Why_Doesnt_AI_Understand_English_EN_v1_2026-12-11.mp4 dur=277.708333s
+§CHK_DECODE errors=0
+§CHK_BLACK none
+§CHK_SILENCE start=266.322s runs into the credits, 1.57 s before them (< 2 s, allowed)
+§CHK_SILENCE_DONE credits_at=267.89s
+§CHK_T_EQ_D all video cards t == D
+§CHK_SHEET /tmp/claude-1000/s/528098772070/scratchpad/bs_sheet.png cards=16

@@ -1,0 +1,92 @@
+§S_DATE 2026-12-11
+§S_ROW T1 commit=14275a3f3
+  §S_WHEN 2026-04-20 19:21:44 +0800
+  §S_SUBJ [S204] Site Camera complete + S205 Walk-Through prompt
+§S_END T1
+§S_ROW T2 commit=0400c3703
+  §S_WHEN 2026-04-21 04:02:44 +0800
+  §S_SUBJ [S205] Walk-through engine — action-based tour, IfcSpace extraction, walk_graph
+§S_END T2
+§S_ROW T3 commit=794740745
+  §S_WHEN 2026-04-21 11:22:43 +0800
+  §S_SUBJ [S207] Walk Mode: use existing _camHeading for compass pan
+§S_END T3
+§S_ROW T4 commit=82285eb80
+  §S_WHEN 2026-04-21 11:29:10 +0800
+  §S_SUBJ [S207] Fix reversed compass pan + landscape panel sizing
+§S_END T4
+§S_ROW T5 commit=f414016bc
+  §S_WHEN 2026-04-21 11:36:52 +0800
+  §S_SUBJ [S207] Session closeout — S201+S207 prompts marked DONE, lessons documented
+§S_END T5
+§S_ROW T6 commit=22b9e8cd3
+  §S_WHEN 2026-04-21 11:53:38 +0800
+  §S_SUBJ [S207b] Viewer UX: icon sizing, X-Ray ☢, step detection (shake-to-walk)
+§S_END T6
+§S_ROW T8 commit=88c49ce64
+  §S_WHEN 2026-04-21 21:04:48 +0800
+  §S_SUBJ [S208] Fix walk mode left/right reversal — controls.update() was overriding device orientation
+§S_END T8
+§S_ROW T9 commit=eaac195b9
+  §S_WHEN 2026-04-21 22:40:00 +0800
+  §S_SUBJ [S208] Drive-Thru mode, angle-of-attack movement, clean orientation
+§S_END T9
+§S_T4_DIFF -  const modelAzimuth = (heading - (window._trueNorthAngle || 0)) * Math.PI / 180;|+  const modelAzimuth = -(heading - (window._trueNorthAngle || 0)) * Math.PI / 180;|
+§S_T8_STAT  17 files changed, 4816 insertions(+)
+§S_GAP_COMMITS 0
+§S_W1 4. **Compass azimuth is inverted** — `(heading - trueNorth)` gives reversed pan. Need negative: `-(heading - trueNorth)`.
+§S_W3 - All 4 formula attempts (sin/cos, delta, custom quaternion, Three.js DOC) produced correct node tests
+§S_W4 STILL: α=294.9°|RIGHT: α=261.6° (Δ=-33.3) ← alpha DECREASES on right turn|LEFT: α=337.5° (Δ=+42.6) ← alpha INCREASES on left turn|
+§S_W5 6. **Deploy what you test.** The modular sandbox files were being edited while the phone loaded the old monolith from a different OCI bucket. Wasted 4 sessions.
+§S_W6 3. **`controls.update()` overwrites quaternion even when `enabled=false`.** The `enabled` flag only controls input handling, not the position→target→quaternion computation.
+§S_W6B // Device orientation LAST — nothing may overwrite the quaternion after this
+§S_W7 4. **Search for existing solutions before debugging from first principles.** A-Frame solved this in 2016. The pattern: cache event in listener, apply quaternion LAST in render loop, block all OrbitControls during device orientation.
+§S_G7 webkitCompassHeading ?? (e.alpha != null ? (360 - e.alpha) % 360 : null)
+§S_G8 new THREE.Euler(beta, alpha, -gamma, 'YXZ')
+§S_ROW H1 arxiv=2310.13548
+  §S_TITLE Towards Understanding Sycophancy in Language Models
+  §S_PUB 2023-10-20T14:46:48Z
+  §S_ABS Human feedback is commonly utilized to finetune AI assistants. But human feedback may also encourage model responses that match user beliefs over truthful ones, a behaviour known as sycophancy. We investigate the prevalence of sycophancy in models whose finetuning procedure made use of human feedback, and the potential role of human preference judgments in such behavior. We first demonstrate that five state-of-the-art AI assistants consistently exhibit sycophancy across four varied free-form text-generation tasks. To understand if human preferences drive this broadly observed behavior, we analyze existing human preference data. We find that when a response matches a user's views, it is more likely to be preferred. Moreover, both humans and preference models (PMs) prefer convincingly-written sycophantic responses over correct ones a non-negligible fraction of the time. Optimizing model outputs against PMs also sometimes sacrifices truthfulness in favor of sycophancy. Overall, our results indicate that sycophancy is a general behavior of state-of-the-art AI assistants, likely driven in part by human preference judgments favoring sycophantic responses.
+  §S_REF 32 pages, 20 figures
+§S_END H1
+§S_ROW H2 arxiv=2412.06593
+  §S_TITLE Anchoring Bias in Large Language Models: An Experimental Study
+  §S_PUB 2024-12-09T15:45:03Z
+  §S_ABS Large Language Models (LLMs) like GPT-4 and Gemini have significantly advanced artificial intelligence by enabling machines to generate and comprehend human-like text. Despite their impressive capabilities, LLMs are not immune to limitations, including various biases. While much research has explored demographic biases, the cognitive biases in LLMs have not been equally scrutinized. This study delves into anchoring bias, a cognitive bias where initial information disproportionately influences judgment. Utilizing an experimental dataset, we examine how anchoring bias manifests in LLMs and verify the effectiveness of various mitigation strategies. Our findings highlight the sensitivity of LLM responses to biased hints. At the same time, our experiments show that, to mitigate anchoring bias, one needs to collect hints from comprehensive angles to prevent the LLMs from being anchored to individual pieces of information, while simple algorithms such as Chain-of-Thought, Thoughts of Principles, Ignoring Anchor Hints, and Reflection are not sufficient.
+  §S_REF none
+§S_END H2
+§S_ROW H3 arxiv=2310.01798
+  §S_TITLE Large Language Models Cannot Self-Correct Reasoning Yet
+  §S_PUB 2023-10-03T04:56:12Z
+  §S_ABS Large Language Models (LLMs) have emerged as a groundbreaking technology with their unparalleled text generation capabilities across various applications. Nevertheless, concerns persist regarding the accuracy and appropriateness of their generated content. A contemporary methodology, self-correction, has been proposed as a remedy to these issues. Building upon this premise, this paper critically examines the role and efficacy of self-correction within LLMs, shedding light on its true potential and limitations. Central to our investigation is the notion of intrinsic self-correction, whereby an LLM attempts to correct its initial responses based solely on its inherent capabilities, without the crutch of external feedback. In the context of reasoning, our research indicates that LLMs struggle to self-correct their responses without external feedback, and at times, their performance even degrades after self-correction. Drawing from these insights, we offer suggestions for future research and practical applications in this field.
+  §S_REF ICLR 2024
+§S_END H3
+§S_ROW H4 arxiv=2403.16437
+  §S_TITLE Reasoning Runtime Behavior of a Program with LLM: How Far Are We?
+  §S_PUB 2024-03-25T05:37:16Z
+  §S_ABS Large language models for code (i.e., code LLMs) have shown strong code understanding and generation capabilities. To evaluate the capabilities of code LLMs in various aspects, many benchmarks have been proposed (e.g., HumanEval and ClassEval). Code reasoning is one of the most essential abilities of code LLMs, but existing benchmarks for code reasoning are not sufficient. Typically, they focus on predicting the input and output of a program, ignoring the evaluation of the intermediate behavior during program execution, as well as the logical consistency (e.g., the model should not give the correct output if the prediction of execution path is wrong) when performing the reasoning. To address these problems, in this paper, we propose a framework, namely REval, for evaluating code reasoning abilities and consistency of code LLMs with program execution. We utilize existing code benchmarks and adapt them to new benchmarks within our framework. A large-scale empirical study is conducted and most LLMs show unsatisfactory performance on both Runtime Behavior Reasoning (i.e., an average accuracy of 44.4%) and Incremental Consistency Evaluation (i.e., an average IC score of 10.3). Evaluation results of current code LLMs reflect the urgent need for the community to strengthen the code reasoning capability of code LLMs. Our code, data, and \newname leaderboard are available at https://r-eval.github.io.
+  §S_REF Accepted by 47th IEEE/ACM International Conference on Software Engineering (ICSE 2025). Our REval leaderboard is available at https://r-eval.github.io
+§S_END H4
+§S_ROW H5 arxiv=2402.16906
+  §S_TITLE Debug like a Human: A Large Language Model Debugger via Verifying Runtime Execution Step-by-step
+  §S_PUB 2024-02-25T00:56:27Z
+  §S_ABS Large language models (LLMs) are leading significant progress in code generation. Beyond one-pass code generation, recent works further integrate unit tests and program verifiers into LLMs to iteratively refine the generated programs. However, these works consider the generated programs as an indivisible entity, which falls short for LLMs in debugging the programs, especially when the programs contain complex logic flows and data operations. In contrast, when human developers debug programs, they typically set breakpoints and selectively examine runtime execution information. The execution flow and the intermediate variables play a crucial role in the debugging process, yet they are underutilized in the existing literature on code generation. In this study, we introduce Large Language Model Debugger (LDB), a novel debugging framework that enables LLMs to refine their generated programs with the runtime execution information. Specifically, LDB segments the programs into basic blocks and tracks the values of intermediate variables after each block throughout the runtime execution. This allows LLMs to concentrate on simpler code units within the overall execution flow, verify their correctness against the task description block by block, and efficiently pinpoint any potential errors. Experiments demonstrate that LDB consistently enhances the baseline performance by up to 9.8% across the HumanEval, MBPP, and TransCoder benchmarks, archiving new state-of-the-art performance in code debugging for various LLM selections.
+  §S_REF Preprint
+§S_END H5
+§S_ROW H6 arxiv=2503.21557
+  §S_TITLE debug-gym: A Text-Based Environment for Interactive Debugging
+  §S_PUB 2025-03-27T14:43:28Z
+  §S_ABS Large Language Models (LLMs) are increasingly relied upon for coding tasks, yet in most scenarios it is assumed that all relevant information can be either accessed in context or matches their training data. We posit that LLMs can benefit from the ability to interactively explore a codebase to gather the information relevant to their task. To achieve this, we present a textual environment, namely debug-gym, for developing LLM-based agents in an interactive coding setting. Our environment is lightweight and provides a preset of useful tools, such as a Python debugger (pdb), designed to facilitate an LLM-based agent's interactive debugging. Beyond coding and debugging tasks, this approach can be generalized to other tasks that would benefit from information-seeking behavior by an LLM agent.
+  §S_REF none
+§S_END H6
+§S_ROW B1 arxiv=cs/9906002
+  §S_TITLE The Symbol Grounding Problem
+  §S_PUB 1999-06-01T19:57:24Z
+  §S_ABS How can the semantic interpretation of a formal symbol system be made intrinsic to the system, rather than just parasitic on the meanings in our heads? How can the meanings of the meaningless symbol tokens, manipulated solely on the basis of their (arbitrary) shapes, be grounded in anything but other meaningless symbols? The problem is analogous to trying to learn Chinese from a Chinese/Chinese dictionary alone. A candidate solution is sketched: Symbolic representations must be grounded bottom-up in nonsymbolic representations of two kinds: (1) "iconic representations," which are analogs of the proximal sensory projections of distal objects and events, and (2) "categorical representations," which are learned and innate feature-detectors that pick out the invariant features of object and event categories from their sensory projections. Elementary symbols are the names of these object and event categories, assigned on the basis of their (nonsymbolic) categorical representations. Higher-order (3) "symbolic representations," grounded in these elementary symbols, consist of symbol strings describing category membership relations (e.g., "An X is a Y that is Z").
+  §S_REF Physica D 42: 335-346
+§S_END B1
+§S_H7 Published: May 19, 2026 |  Streamline your AI coding workflow with Chrome DevTools for agents 1.0  |  Blog  |  Chrome for Developers { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Blog", "item": "https://develop
+§S_P1 created=2014-08-11T11:36:51Z desc=null
+§S_P4 published=2021-10-28T15:18:36Z - Removed `DeviceOrientationControls`. #22654 (@Mugen87)
+§S_P2 created=2016-06-01T09:23:42Z title=OrbitControls and DeviceOrientationControls
+§S_B1_PAGE [Harnad, S. (1990) The Symbol Grounding Problem. Physica D 42: 335-346. THE SYMBOL GROUNDING PROBLEM Stevan Harnad Department of Psychology Princeton University Princeton NJ 08544 harnad@cogsci.soton.a] [The trip through the dictionary would amount to a merry-go-round, passing endlessly from one meaningless symbol or symbol-string (the definientes) to another (the definienda), never coming to a halt o] 
