@@ -361,6 +361,18 @@ before and after; the shipped `§` lines are read first (PRIMAL LAW 3); visual c
   after the drop and log `§GEO_DB_REOPEN`; `source=network` on the second open of a cached building → WRONG (it was cached).
   OPEN, measured not guessed: the re-open time on Hospital, and whether `geoBuf` (the fetched ArrayBuffer) is retained anywhere
   else (if it is, closing frees nothing — the ledger will show it).
+- **WI-4 payoff MEASURED (2026-12-11, throwaway probe, log `~/.cache/bim_perf/2026-12-11_wi0/geo_drop_probe.log`).** Hospital,
+  cold, headless, after WI-1, GC-settled: `A.libDb.close(); A.libDb = null` → `§MEM_LEDGER` heap **1,177.8 → 949.2 MB (−228.6 MB,
+  exactly the geo page image)**, sqlite `geo=228.6 → gone`; no other APP buffer > 10 MB (`§GEO_DROP_PROBE_BIGBUFS none`), so the
+  fetched buffer is NOT retained elsewhere. With WI-1: Hospital 1,600 → 949 MB (−41 %) when both land.
+- **Scope narrowed by code read (same day):** a re-stream (TM `§TM_UNMERGE`, x-ray) ALREADY re-opens the geometry DB — `streamBuilding`'s
+  split path re-reads `geoUrl` from the IndexedDB cache and `new SQL.Database(...)` on every call (`streaming.js` §S260b Phase 2,
+  `§GEO_CACHE_CHECK`). No change there. What needs `ensureLibDb` is the sync whole-DB list in (b) above. Classification for P1:
+  already async or user-action entry points (await at the entry): save fold, open-merge, IFC export action, clash transient fetch,
+  grid 2D section / elevation render entry. Sync checks that must not change their answer while dropped: `export_menu.js ifcInput`
+  (record the geo table names at drop time), door real XY in `nf_tree_lens.js` / `rule_checklist.js` (they feed rule results —
+  must await, never fall back to coarse: that would change a result). Civil-only: earthworks volume, `tools.js:43`, ROW outline
+  (runs before the drop). City mode: never drop (archetype swaps own `libDb`).
 - **▶ NEXT = WI-4 drop-after-stream** (above), parts: P1 `geoFor` from the batch + `ensureLibDb` + callers awaiting it (no drop;
   everything identical) → P2 the drop.
 - Step 4b: build the missing producer: create the httpvfs worker, set `A._useRangeStream` and `A._rangeDb`, keep metadata
