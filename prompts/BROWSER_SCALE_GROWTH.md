@@ -19,7 +19,7 @@ Ask the owner only a genuine §5 decision; mark that item ⛔ with the one quest
 re-run their probe only to take a before-number.
 **Order (one item per PR, each: spec stub here → witness that names the issue → bim-ootb worktree → PR → ✅ with its § line):**
 1. ✅ WI-0 `§MEM_LEDGER` (done 2026-12-11, W-LEDGER PASS) → 2. ✅ WI-1 (#3909 + #3912, Hospital heap −422 MB) release the `meshCache` batch-only duplicates (~400 MB
-Hospital [M]) → 3. WI-4 build the missing range-read producer (~229 MB Hospital [M]; hosts answer Range ✅ 4a; range producer FALSIFIED → redesigned as drop-after-stream) ← NEXT → 4. WI-2 weld
+Hospital [M]) → 3. WI-4 build the missing range-read producer (~229 MB Hospital [M]; hosts answer Range ✅ 4a; range producer FALSIFIED → drop-after-stream ✅ #3917; WI-4c cache >127 MB DBs ← NEXT) → 4. WI-2 weld
 (−19.7 % verts civil [M]) → 5. WI-3 Int16 normals (look risk: one look, then witness) → 6. WI-5 / WI-6 (need §5 decisions) → 7. WI-7.
 **LOADING track** (same rules; numbers = film 6 `scripts/film_shoulders_giants/logs/measure.log`, Hospital, cold, local static server,
 RTX 4060 laptop, 2026-12-10): `§LOAD_TO_INTERACTIVE meta=1.7s boxes=9.7s first_mesh=10.1s all_meshes=25.7s` · while meshes stream a page
@@ -55,6 +55,7 @@ appends a one-line pointer to §0.1 (date · file§ · number). A new study that
 - 2026-12-11 · this file WI-1 P1 ✅ · silhouette refiner budget is global + never reset (re-decode came back unrefined); BVH reorders cached index in place
 - 2026-12-11 · this file WI-1 ✅ · Hospital GC-settled heap 1,600.2 → 1,177.8 MB with §MC_RELEASE (KEEP vs FREE, same build)
 - 2026-12-11 · this file WI-4 · httpvfs worker caches every chunk, no eviction → range reads would move ~229 MB into a worker, not free it; redesigned as drop-after-stream
+- 2026-12-11 · this file WI-4 ✅ · Clinic −115.5 MB (geo DB closed after load); Chrome IDB value cap 133,169,152 B → Hospital/civil geo DBs never cached
 
 Owner request: red1, 2026-12-11. Sources are cited as `file:line`, commit hash, or `bim-ootb origin/main @ 5038e6d5d`.
 A number marked **[M]** is measured in a cited log. **[E]** is an estimate from our own fit. **[?]** is unknown.
@@ -373,7 +374,24 @@ before and after; the shipped `§` lines are read first (PRIMAL LAW 3); visual c
   (record the geo table names at drop time), door real XY in `nf_tree_lens.js` / `rule_checklist.js` (they feed rule results —
   must await, never fall back to coarse: that would change a result). Civil-only: earthworks volume, `tools.js:43`, ROW outline
   (runs before the drop). City mode: never drop (archetype swaps own `libDb`).
-- **▶ NEXT = WI-4 drop-after-stream** (above), parts: P1 `geoFor` from the batch + `ensureLibDb` + callers awaiting it (no drop;
+- **✅ WI-4 drop-after-stream BUILT (W-GEO-DROP PASS, 2026-12-11, bim-ootb #3917).** Clinic (geo 115.6 MB, cacheable), two
+  cold isolated loads KEEP vs DROP, DB closed again before each exercise: `§W_GEO_DROP_VERDICT PASS heapKeep=424.1 heapDrop=308.6
+  freed=115.5` (−27 %); picks, batch copies (400), door XY, section cut, save bytes (128,802,816), re-stream (16,041) identical;
+  3 re-opens all `source=idb`, 249–1,485 ms. Logs `~/.cache/bim_perf/2026-12-11_wi0/geodrop*`. Door real XY now ONE accessor
+  (`A.doorRealXY`) instead of two copies.
+- **FINDING (pre-existing, measured): Chrome IndexedDB refuses one value > 133,169,152 B** (`§CACHE_WRITE_UNFIXABLE … max=133169152`).
+  Every geometry DB above ~127 MB — Hospital 228.6 MB, the civil road 396–631 MB — has NEVER been cached: every visit and every TM
+  re-stream (`streamBuilding` re-reads `geoUrl`) downloads it again. Hospital's first W-GEO-DROP run freed 228.6 MB with every
+  answer identical, but each re-open went to the network, so the drop now SKIPS an uncached DB (`§GEO_DB_DROP SKIPPED not-cached`).
+  Hospital gets its −228.6 MB once that DB can be cached.
+- **▶ NEXT = WI-4c — cache DBs larger than the IndexedDB value cap** (spec stub): store such a file as an OPFS file (plain async
+  API, no COOP/COEP — already used by `viewer/analysis_sidecar.js`) or as IDB chunks under the cap; `_checkCache` / `cachedFetch`
+  read it back whole. Wins three things at once: no re-download per visit, no re-download per TM re-stream, and the WI-4 drop on
+  Hospital / civil. Witness: second cold-context load of Hospital logs a cache hit for `Hospital_geo.db` (no network bytes) and
+  W-GEO-DROP on Hospital PASSES with `source=` local re-opens. Not WI-5 (no paged VFS, no library choice, OQ-3 untouched).
+- **FINDING (pre-existing, both modes): a TM-style re-stream double-registers elements** — Clinic `§CONTRACT_CHECK
+  guidMap=32082 batch=20676` for `streamed=16041` after `clearStreamed` + `streamBuilding` (KEEP and DROP alike). Not investigated.
+- ~~▶ NEXT = WI-4 drop-after-stream~~ (done above), parts: P1 `geoFor` from the batch + `ensureLibDb` + callers awaiting it (no drop;
   everything identical) → P2 the drop.
 - Step 4b: build the missing producer: create the httpvfs worker, set `A._useRangeStream` and `A._rangeDb`, keep metadata
   (`A.db`) sync as the existing branch at `streaming.js:372` expects. The geometry DB then never enters the heap.
