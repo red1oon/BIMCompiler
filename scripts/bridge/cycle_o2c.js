@@ -256,13 +256,29 @@ module.exports = function makeO2C(X) {
     if (step === 'SO') {
       // the pilot's state for the product, so both sides start equal (§G6-SPEC State): its cost rows and its storage at the locator
       KS.adopt('m_cost', `m_product_id=${Number(PRODUCT)} AND ad_client_id=${Number(C.client)}`, await query(cfg, 'QueryMCost', `M_Product_ID=${PRODUCT} AND AD_Client_ID=${C.client}`));
-      { // the cost HISTORY the twin's cost engine back-dates from (model_cost.js:118-158): the product's cost details + their history rows, legacy's (the F9 handover's rows, per product)
-        const det = await query(cfg, 'QueryMCostDetail', `M_Product_ID=${PRODUCT} AND AD_Client_ID=${C.client}`), ids = det.map(d => Number(d.M_CostDetail_ID));
-        KS.k.db.run(`DELETE FROM m_costhistory WHERE m_costdetail_id IN (SELECT m_costdetail_id FROM m_costdetail WHERE m_product_id=${Number(PRODUCT)} AND ad_client_id=${Number(C.client)})`);
-        KS.adopt('m_costdetail', `m_product_id=${Number(PRODUCT)} AND ad_client_id=${Number(C.client)}`, det);
-        let hist = []; for (let i = 0; i < ids.length; i += 150) hist = hist.concat(await query(cfg, 'QueryMCostHistory', `M_CostDetail_ID IN (${ids.slice(i, i + 150).join(',')})`));
-        KS.adopt('m_costhistory', `m_costdetail_id IN (${ids.join(',') || 0})`, hist); }
-      KS.adopt('m_storageonhand', `m_product_id=${Number(PRODUCT)} AND m_locator_id=${Number(LOCATOR)}`, await query(cfg, 'QueryStorage', `M_Product_ID=${PRODUCT} AND M_Locator_ID=${LOCATOR}`));
+      { // §G6-c: only the cost rows the twin's cost engine reads at TODAY (model_cost.js historyByDate :140-149, cdSave :356-361, processProduct :552-568), one WS read each, not the product's whole history
+        const t0 = Date.now(), P = `M_Product_ID=${Number(PRODUCT)} AND AD_Client_ID=${Number(C.client)}`, Pk = `m_product_id=${Number(PRODUCT)} AND ad_client_id=${Number(C.client)}`;
+        const GRP = 'PARTITION BY h.AD_Org_ID, h.M_CostType_ID, COALESCE(h.M_CostElement_ID,0), h.M_AttributeSetInstance_ID, cd.C_AcctSchema_ID';
+        const pick = process.env.M3_ADOPT_BREAK === 'oldest' ? 'h.M_CostHistory_ID ASC' : 'h.M_CostHistory_ID DESC';   // falsifier: the group's OLDEST row instead of the newest
+        const H = `SELECT x.id FROM (SELECT h.M_CostHistory_ID AS id, ROW_NUMBER() OVER (${GRP} ORDER BY CASE WHEN h.DateAcct < TO_DATE('${TODAY}','YYYY-MM-DD')+1 THEN 0 ELSE 1 END, ${pick}) AS rn,`
+          + ` RANK() OVER (${GRP} ORDER BY TRUNC(h.DateAcct)) AS rk FROM M_CostHistory h JOIN M_CostDetail cd ON cd.M_CostDetail_ID=h.M_CostDetail_ID`
+          + ` WHERE h.M_Product_ID=${Number(PRODUCT)} AND h.AD_Client_ID=${Number(C.client)} AND cd.Processed='Y') x WHERE x.rn=1 OR x.rk=1`;
+        const hist = await query(cfg, 'QueryMCostHistory', `M_CostHistory_ID IN (${H})`);
+        const HD = `SELECT M_CostDetail_ID FROM M_CostHistory WHERE M_CostHistory_ID IN (${H})`;
+        const det = await query(cfg, 'QueryMCostDetail', `${P} AND (M_CostDetail_ID IN (${HD}) OR M_CostDetail_ID IN (SELECT Ref_CostDetail_ID FROM M_CostDetail WHERE M_CostDetail_ID IN (${HD}))`
+          + ` OR Processed='N' OR M_CostDetail_ID=(SELECT MAX(M_CostDetail_ID) FROM M_CostDetail WHERE ${P} AND Processed='Y' AND DateAcct=(SELECT MAX(DateAcct) FROM M_CostDetail WHERE ${P} AND Processed='Y')))`);
+        KS.k.db.run(`DELETE FROM m_costhistory WHERE m_costdetail_id IN (SELECT m_costdetail_id FROM m_costdetail WHERE ${Pk})`);
+        KS.adopt('m_costdetail', Pk, det);
+        KS.adopt('m_costhistory', Pk, hist);
+        const groups = new Set(hist.map(h => [h.AD_Org_ID, h.M_CostType_ID, h.M_CostElement_ID, h.M_AttributeSetInstance_ID].join('/'))).size;
+        log(`§M3_KERNEL_ADOPT_BOUND groups=${groups} hist=${hist.length} details=${det.length} ms=${Date.now() - t0}${pick.endsWith('ASC') ? ' BREAK=oldest' : ''}`); }
+      // §G6-d: QueryStorage reads the VIEW M_Storage (on-hand UNION reservation rows; key = m_storageonhand_uu AS m_storage_uu) — on-hand rows only, identity mapped back
+      KS.adopt('m_storageonhand', `m_product_id=${Number(PRODUCT)} AND m_locator_id=${Number(LOCATOR)}`, await query(cfg, 'QueryStorage',
+        `M_Product_ID=${PRODUCT} AND M_Locator_ID=${LOCATOR} AND M_Storage_UU IN (SELECT M_StorageOnHand_UU FROM M_StorageOnHand WHERE M_Product_ID=${Number(PRODUCT)} AND M_Locator_ID=${Number(LOCATOR)})`), { rename: { M_Storage_UU: 'm_storageonhand_uu' } });
+      { // §G6-f: the customer's denormalised balance starts where its OWN documents say (the twin's MBPartner.setTotalOpenBalance, model_trade.js:372) — legacy's already does; no legacy value copied
+        const b0 = bpK(), T = require(require('path').join(KS.ootb, 'erp', 'model_trade.js'));
+        const r = KS.commit(trx => { T.setTotalOpenBalance(trx, BP); return { ok: true }; }, 'bp sync ' + BP), b1 = bpK();
+        log(`§M3_KERNEL_BP_SYNC bp=${BP} stored=${b0.open}/${b0.credit} recomputed=${b1.open}/${b1.credit} ok=${!!r.ok}`); }
       Kt.bp0 = bpK(); Kt.stock0 = stockK(); Kt.cq0 = cqK();
       const r = KS.push(DESC.so, { date: TODAY + ' 00:00:00', lines: [{ product: PRODUCT, qty: QTY }] }); if (!r.ok) return rej(r);
       Kt.order = r.id; log(`§O2C_STEP kernel SO order=${Kt.order}`);

@@ -1020,9 +1020,9 @@ const quirks = [
   rows.push(...pirows);
   // FULL CYCLE Order-to-Cash (spec §64): six chained steps, legacy first, compared after EVERY step (each step its own key set)
   if (!only || 'O2C'.startsWith(only.slice(0, 3)) && only.startsWith('O2C')) {
-    // §G6-SPEC slice 1: the O2C arm's SQLite side on the SHIPPED kernel (BRIDGE_OOTB) is OPT-IN (M3_O2C_ENGINE=kernel) until its re-run passes: the 2026-12-11 re-run spent > 10 min in the
-    //   cost-history adoption, which would push M3 past the bump press's 600 s limit (0 verdicts = the press blocks). Default = the scripts/ fork, as before slice 1.
-    const kernel = process.env.M3_O2C_ENGINE !== 'kernel' ? null : await require('./kernel_side').open({ ootb: OOTB, today: TODAY, log });
+    // §G6-SPEC slice 1: the O2C arm's SQLite side = the SHIPPED kernel (BRIDGE_OOTB) by default; M3_O2C_ENGINE=fork = the old scripts/ side. The opt-in guard (#1862) is lifted by §G6-c:
+    //   the cost adoption is bounded to the rows the cost engine reads (510 ms, was > 10 min), the arm runs in < 4 min and all six steps MATCH (prompts/SQLiteIDEMPIERE.md §G6-c..f).
+    const kernel = process.env.M3_O2C_ENGINE === 'fork' ? null : await require('./kernel_side').open({ ootb: OOTB, today: TODAY, log });
     log(`§M3_ENGINE arm=O2C side=${kernel ? 'kernel ootb=' + kernel.sha : 'FORK (scripts/doc_poster.js + erp_engine.js)'}`); if (!kernel) forkArms.push('O2C');
     const O2C = require('./cycle_o2c')({ cfg, query, call: call_, createLink, gb, E, POS, DP, SCHEMA, SCHEMA2, TODAY, cents, lc, fmtPostings, legacyFactsOf, legacyCostQty, localCostQty, locStock, applyCostQty,
       pos, priceOfAt, taxOfFor, taxById, taxChildren, TAX_INCLUDED, dtOf, creditOf, periodCheck, acctSetupOf, PL_CURRENCY, log, kernel });
