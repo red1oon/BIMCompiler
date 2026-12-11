@@ -197,8 +197,9 @@ def shared_regions(z, solid, stuck):
         if n: shared.setdefault(n, []).append(i)
     return lab, inside, [(n, ids) for n, ids in shared.items() if len(ids) >= 2 and tuple(ids) not in stuck]
 
-def pass_through(z, P, solid, partial=False, drawn=None):
-    """§43.4.1: only a region holding >= 2 labels is cut, by the shortest wall-band strip that separates them -> (solid, [widths px], unseparated, [cuts])"""
+def pass_through(z, P, solid, partial=False, drawn=None, seen=None):
+    """§43.4.1: only a region holding >= 2 labels is cut, by the shortest wall-band strip that separates them -> (solid, [widths px], unseparated, [cuts]);
+    seen (ROOM_INJECTION_HYBRID §R1): a list that receives every drawn separator §82.3 rule 1 finds, chosen or not (evidence for the room walker; no behaviour)"""
     solid = solid.copy(); done, stuck, cuts = [], set(), []
     for _ in range(len(z['at'])):
         lab, inside, todo = shared_regions(z, solid, stuck)
@@ -215,7 +216,9 @@ def pass_through(z, P, solid, partial=False, drawn=None):
                     b0, b1 = min(start, x - step), max(start, x - step) + 1
                     C.append((L, (b0, a0, b1, a1) if ax == 'H' else (a0, b0, a1, b1), ax))
         pick = drawn is not None and os.environ.get('CE_AREA_PICK') != '0'   # §82.3 (rooms pass only); CE_AREA_PICK=0: §75 behaviour (the falsifier)
-        if pick: C += drawn_pairs(lab, solid, drawn, n, inside[n]['box'], float(sum(z['K']) / 2))
+        if pick:
+            dp = drawn_pairs(lab, solid, drawn, n, inside[n]['box'], float(sum(z['K']) / 2)); C += dp
+            if seen is not None: seen.extend(dp)
         def bare(c):   # §75.2: False when both faces of the strip are drawn on the plan (a dashed open boundary)
             _L, (x0_, y0_, x1_, y1_), ax_ = c
             I = drawn if ax_ == 'H' else drawn.T; a0_, a1_, s_, e_ = (y0_, y1_, x0_, x1_) if ax_ == 'H' else (x0_, x1_, y0_, y1_)
@@ -319,7 +322,9 @@ def combined(z, partial=False, drawn=None):
         else: thin.append(((x0, y0, x1, y1), ax))
     O += [(r, ax, 'bridge') for r, ax in kept]; S['+bridge'] = S['collinear'] | paint(walls.shape, kept)
     S['+hairline'], used = hairline_split(z, S['+bridge'], thin, partial); O += [(r, ax, 'separator-hairline') for r, ax in used]
-    S['+pass'], _w, _stuck, cuts = pass_through(z, P, S['+hairline'], partial, drawn); O += [(r, ax, 'separator-pass') for r, ax, _h in cuts]
+    seen = []
+    S['+pass'], _w, _stuck, cuts = pass_through(z, P, S['+hairline'], partial, drawn, seen); O += [(r, ax, 'separator-pass') for r, ax, _h in cuts]
+    S['drawn_seps'] = sorted({(tuple(int(v) for v in b), ax) for _L, b, ax in seen})   # §R1 E3: every drawn separator found, deduplicated (box px, axis)
     S['pass_how'] = cuts   # §82.3 each rooms-pass cut and how it was chosen (drawn / area / bare; None outside the rooms pass)
     return S, O
 

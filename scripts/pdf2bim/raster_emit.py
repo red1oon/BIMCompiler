@@ -290,7 +290,7 @@ def storey(work, tag, level, sheet, wall_h, door_h=None):
             fd = (360 - f_['facing_deg']) % 360; body += tx(f_['back_mm'][0], -f_['back_mm'][1], f"@FIXTURE={f_['kind']},{fd:g}"); nfx += 1
             log(f"§RASTER_EMIT_FIXTURE {tag} kind={f_['kind']} back_mm=({f_['back_mm'][0]:.0f},{f_['back_mm'][1]:.0f}) facing_sheet={f_['facing_deg']} facing_dxf={fd:g} drawn_mm={f_['size_mm']}")
         log(f"§RASTER_EMIT_FIXTURES {tag} written={nfx}")
-    RMJ = os.path.join(work, 'rooms.json'); nra = nrd = 0   # §84 the traced rooms (raster_room_rings.py): a read name on A-AREA, an inferred one on A-AREA-DFLT (yellow, DXF2BIM §L65)
+    RMJ = os.path.join(work, 'rooms.json'); nra = nrd = nri = 0   # §84 the traced rooms (raster_room_rings.py): a read name on A-AREA, an inferred one on A-AREA-DFLT (yellow, DXF2BIM §L65)
     if os.path.exists(RMJ):
         for r_ in json.load(open(RMJ))['rooms']:
             if not r_['name']: log(f"§RASTER_EMIT_ROOM {tag} unnamed {r_['area_m2']} m2 (no room is written)"); continue
@@ -303,6 +303,11 @@ def storey(work, tag, level, sheet, wall_h, door_h=None):
             log(f"§RASTER_EMIT_ROOM {tag} name={r_['name']} layer={ly} m2={r_['area_m2']} corners={len(r_['ring_mm'])} basis={r_['basis']}")
             if r_['inferred']: log(f"§RASTER_ROOM_INFERRED storey={tag} name={r_['name']} m2={r_['area_m2']} basis={r_['basis']}")
         log(f"§RASTER_EMIT_ROOMS {tag} A-AREA={nra // 2} A-AREA-DFLT={nrd // 2}")
+        # §R1 (ROOM_INJECTION_HYBRID): each read label (>= 2 agreeing reads) as drawn, on A-AREA-IDEN: evidence for the room walker, no ring, no pairing
+        for l_ in json.load(open(RMJ)).get('labels', []):
+            enc = ''.join(ch if ord(ch) < 128 else '\\U+%04X' % ord(ch) for ch in l_['text'])
+            body += ['0', 'TEXT', '8', 'A-AREA-IDEN', '10', f"{l_['at_mm'][0]:.1f}", '20', f"{-l_['at_mm'][1]:.1f}", '30', '0', '40', '150', '1', enc]; nri += 1
+        log(f"§RASTER_EMIT_R1_LABELS {tag} A-AREA-IDEN={nri}")
     if SLJ: json.dump(dict(spec='PDF2BIM_VECTOR_PROBE.md §48', openings=SLJ), open(os.path.join(work, 'sidelights.json'), 'w'), indent=1)
     for x_, y_, t_ in sl_marks:
         if x_ is not None: body += tx(x_, y_, t_); tags_d.append((x_, y_, t_))
@@ -315,6 +320,7 @@ def storey(work, tag, level, sheet, wall_h, door_h=None):
     want['DXF2BIM-MARK'] += nfx   # §52.5 the @FIXTURE marks
     if nra: want['A-AREA'] = nra   # §84 ring + name text each
     if nrd: want['A-AREA-DFLT'] = nrd
+    if nri: want['A-AREA-IDEN'] = nri   # §R1 read labels
     if ncw: want['A-WALL-CURT'] = ncw
     if ncol: want['A-COLS'] = ncol
     if SH and EGW and tag == 'EG':   # §46.1 the house's ground-floor slab, drawn (A-A's base slab rows, READ-GEOM), after the house entities, before the annex

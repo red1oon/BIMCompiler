@@ -73,7 +73,7 @@ for v_ in (json.load(open(vp)).get('rings', []) if os.path.exists(vp) else []):
     VM[max(0, int(round(v_['y0'] / 1000 * KV))):int(round(v_['y1'] / 1000 * KV)), max(0, int(round(v_['x0'] / 1000 * KH))):int(round(v_['x1'] / 1000 * KH))] = True
     log(f"§RASTER_ROOMS85_VOID_CELL word={v_['word']} mm=({v_['x0']:.0f},{v_['y0']:.0f})-({v_['x1']:.0f},{v_['y1']:.0f})")
 def ring_area(P): return abs(sum(P[i - 1][0] * P[i][1] - P[i][0] * P[i - 1][1] for i in range(len(P)))) / 2 / (KH * KV)
-words = room_words(root); out = []
+words = room_words(root); out = []; labels = []   # §R1 (ROOM_INJECTION_HYBRID): every word with >= 2 agreeing reads, at its place (evidence for the room walker)
 for c in sorted([c for c in comps if c['area'] >= 1.0], key=lambda c: (c['bbox_mm'][1], c['bbox_mm'][0])):
     ys, xs = np.where(labp == c['n'])
     box = (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max()))
@@ -85,6 +85,7 @@ for c in sorted([c for c in comps if c['area'] >= 1.0], key=lambda c: (c['bbox_m
         return sum(1 for t, x0_, y0_, x1_, y1_ in toks if q[0] in t.upper().strip('.,:;|-_ ()[]').split('/') and x0_ <= q[1] <= x1_ and y0_ <= q[2] <= y1_)
     for q in names: log(f"§RASTER_ROOMS85_READ word={q[0]} at_px=({q[1]:.0f},{q[2]:.0f}) reads={support(q)}{' (kept)' if support(q) >= 2 else ' (one read: not used)'}")
     names = [q for q in names if support(q) >= 2]
+    labels += [dict(text=q[0], at_mm=(round((q[1] - X0) / KH * 1000, 1), round((q[2] - Y0) / KV * 1000, 1)), reads=support(q)) for q in names]
     name = '/'.join(dict.fromkeys(q[0] for q in names)) or None
     m = lab == c['n']; area = c['area']
     if (m & VM).any():   # §85 rule 2
@@ -105,6 +106,7 @@ for c in sorted([c for c in comps if c['area'] >= 1.0], key=lambda c: (c['bbox_m
     log(f"§RASTER_ROOMS83 room={name or '(unnamed: no room is written)'} basis={basis} inferred={inferred} area={area:.2f}m2 bbox_mm={c['bbox_mm']} corners={len(ring)} words_read={seen}")
 json.dump(dict(spec='PDF2BIM_VECTOR_PROBE.md §83 + §84', storey=storey,
                source='raster_roomflood (traced walls); names: OCR words in the walker vocabulary, else the type room_conventions (fixtures / stair / upper storey)',
-               rooms=out), open(out_p, 'w'), indent=1)
+               rooms=out, labels=labels), open(out_p, 'w'), indent=1)
+log(f"§RASTER_R1_LABELS storey={storey} labels={len(labels)} {[l['text'] for l in labels]} (words with >= 2 agreeing reads: A-AREA-IDEN evidence, §R1)")
 log(f"§RASTER_ROOMS83 rooms={len(out)} named={sum(1 for r in out if r['name'])} read={sum(1 for r in out if r['name'] and not r['inferred'])} "
     f"inferred={sum(1 for r in out if r['inferred'])} -> {os.path.join(os.path.basename(work), 'rooms.json')}")
