@@ -22,6 +22,13 @@ M = dict(
     duct_m=gl('§S_U6E', r'([\d.]+)m up', float), glass=gl('§S_U6D', r'\*\*(\d+) curtain', int), riser_m=gl('§S_U6B', r'a ([\d.]+)m riser', float),
     date=line('§S_DATE'),
 )
+M.update(
+    code=dict(re.findall(r'(\w+)=(\w+)', line('§S_CODE'))), lpcard=line('§S_LPCARD'),
+    t6_date=gl('§S_T6C', r'^(\S+)'), t6_n=gl('§S_T6C', r'\(([\d,]+) → 0\)'), t7=line('§S_T7'),
+    b1=gl('§S_B1', r'out of order (\d+ → \d+)'), b3_hhs=gl('§S_B3', r'PASS \(([\d,]+) children'), b3_cl=gl('§S_B3', r'PASS \((\d+), 0\)$'),
+    h60=gl('§S_H60', r'NO host for (\d+)'), relay=gl('§S_B6', r'up to ([\d,]+) pieces'),
+    w_old=gl('§S_W1', r'coefficient \((\.\d+)\)'), w_new=gl('§S_W1', r'closer to (\.\d+)'),
+)
 M['worst'] = max(M['true_box'].values()); M['worst_b'] = max(M['true_box'], key=M['true_box'].get)
 ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
 TENS = 'twenty thirty forty fifty sixty seventy eighty ninety'.split()

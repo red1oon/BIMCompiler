@@ -4,7 +4,7 @@
 # scripts/film_blind_spot/ (v2 graphics kit). Read the log after every run; a beat is voiced only from a § line or a sources.log row. History only on the cards.
 
 ## ▶ RESUME HERE
-**STATUS (2026-12-11): v1 BUILT — `~/Videos/Another_Frustrating_Episode_4D_Scheduling_EN_v1_2026-12-11.mp4` (4:51, 18 cards) + `…_v1_phone.mp4`, all witnesses green (§BUILD RESULT v1 at the END). Next: red1 watches once → notes → v2.**
+**STATUS (2026-12-11): v2 BUILT (solution-oriented: the trail, the Wright way, what worked incl. the BOM, the developer chapter) — `~/Videos/Another_Frustrating_Episode_4D_Scheduling_EN_v2_2026-12-11.mp4` (8:54, 26 cards) + `…_v2_phone.mp4`; all witnesses green (§V2 RESULT at the END). v1 corrected (insulation). Next: red1's notes.**
 
 ## The ask (red1, 2026-12-11, verbatim)
 *"I rather something that is immensely educational and useful but different in view there are much content in our same context. Our project offers lessons
@@ -155,3 +155,41 @@ shim-anchor relationship to host (again, i am feeling doubtful if this is the ma
 **I (our reading):** not a wand on its own — its answers depend on hosts the files do not author (IFC states fills/voids, not "fixed to"), and the small parts
 that hang have no row. But it is the right SHAPE for the geometry side of the tension above: one two-sided "fixed to, by which face" relation could replace
 the election (`designatedSupport`) as the single explainer / lock-gate / judge input (stage S5), while the trade keeps the order. Left open, as the film does.
+## §V2 SOLUTION-ORIENTED (red1, 2026-12-11, verbatim: *"yes but did BOM concept in any way helped? - review the film with this so it is more solution
+oriented"* — "yes" = build the §DEV CUT chapter)
+**Did the BOM concept help? Yes — wherever the file still carried the parent → child link** (CLAUDE.md BOM PRINCIPLE: "one parent, N children … each level
+atomic"). MI, origin/master:
+| row | the BOM at work | measured | source |
+|---|---|---|---|
+| B1 | stairs go up with the frame (stair parts with their stair) | "Played-layer out of order 3 → 1 (Duplex 2 → 0)" | MI §Q.25.1, bim-ootb #3305 |
+| B2 | a curtain wall's glass never before its OWN frame (`rel_aggregates` parent) | `methodRank` "a panel never goes in before the first member of ITS OWN curtain wall" | schedule_author.js (code) |
+| B3 | parts take their assembly's rule (`assemblyRule`) — curtain-wall check after carrying the pairs | "HHS INCONCLUSIVE → PASS (2,096 children, 0 still Superstructure); Clinic INCONCLUSIVE → PASS (699, 0)" | MI §Q.33.11, #3344 |
+| B4 | insulation goes with the pipe it wraps (lagging = child of the pipe) | v1–v3 rejected by the gates, "v4 … **0** played midair" on LTU | MI §Q.49.1, #3375 |
+| B5 | the link is in the source, lost in extraction | "`rel_aggregates` absent in 4. The SOURCE IFCs carry them … Missing = an extraction step, not data" · "`rel_aggregates` is the one fact that changes outcomes" | MI §Q.33.10 |
+| B6 | where the BOM fails: a parent too big to order its children, or a parent dropped | "Relay = one unit makes units up to 69,931 pieces — not an order" · one building: "every parent … is absent" (children present) | MI §Q.33.10, §Q.33.11 |
+**CORRECTION to v1 card 14:** v1 said "Where pipe insulation belongs in the order is undecided" (from MI:5199, §Q.44). It was decided and SHIPPED the same
+day (§Q.49.1, #3375, B4). v2 replaces it with what is really open: any model dropped in = UNPROVEN, and the small hung parts with no host (§Q.60: 19 of 21).
+**v2 arc (solution-oriented):** cards 0–12 as v1 (the problem) → **WHAT WORKED:** 13 method × location · 14 the BOM: parts go with their parent (B1, B2,
+B4) · 15 carry what the file already knows (B3, B5, B6) · 16 judge the real product, on true boxes (U11, U12) → **FOR A DEVELOPER (§DEV CUT):** 17 the
+Terminal bake snip, the load-path card · 18 who decides what — IS vs TOUCHES · 19 the next step (§Q.66) and the shim anchor (red1's insight, S1–S4
+shipped, 19 of 21 unhosted) → 20 still open (corrected) · 21 outside us · 22 the recipe + the open question: "Order by what it is. Keep parts with their
+parent. Check by what it touches. Carry what the file already knows." — can a language model nail it alone? · credits.
+
+## §TRAIL + §WRIGHT (red1, 2026-12-11, verbatim: *"we can give a history trail of what we have tried and fail with reasoning path"* · *"perhaps we draw an
+anlogy from plane making again.. early days science couldn't figure it out"*)
+- **Trail** (two cards, every step a sources.log row): sort by height (bim-ootb ca1d65635) → "nothing before what it touches" 5,561 → 0 (#1301, 2026-08-11) /
+  its test "dead since #1313, and judging the wrong copy" (#1321) → elect one support from shapes (§E) → the template "shipped, was witnessed, and was NEVER
+  CALLED" (MI:37; BO "the template solved stacking → … → stacking returned") → D1–D8 "NOT zero" (MI status line) → shim face "fixes ~0" (§SHIM-FACING),
+  full model "proved the relation and failed on the big-bang" (§Q.37) → hung piece behind its hanger "needs a cascade — a solver again" (§Q.60.1) → method × location.
+- **Wright** (NASA Glenn, first-hand): "Their kite and glider experiments convinced them that the accepted value of the Smeaton pressure coefficient (.005) …
+  was in error … a value closer to .0033" · "the data could not be applied to a wing with a very different geometry" (Lilienthal) · "The wind tunnel tests were
+  conducted from September to December of 1901" · Langley (Wikipedia, secondary): "On the second attempt, December 8, the craft collapsed after launch and
+  again fell into the river" · photo: John T. Daniels, 17 Dec 1903, Commons, public domain.
+
+## §V2 RESULT (2026-12-11)
+**Film:** `~/Videos/Another_Frustrating_Episode_4D_Scheduling_EN_v2_2026-12-11.mp4` (533.6 s, 26 cards, -16.8 LUFS) + phone copy `…_v2_phone.mp4`
+(15,267,840 bytes). Cues `scripts/film_build_up/gen_cues_v2.py` → `cues_v2.json`; pictures `CUES=cues_v2.json python3 diagrams.py`; ASR `film_asr_v2.py`.
+**Witnesses (logs/*_v2.log, read):** sources.log 0 "NOT FOUND" · `§DIAG_SYNC` 87 heard / 0 ESTIMATED, 22 pictures · `§DIAG_TEXT_OVERLAP` none ·
+`§PANEL_OVERFLOW` none · decode 0 · black none · silence only into the credits · t == D · `§FILM_ASR_SUMMARY 24/24` · contact sheet 26 cards checked.
+**Fixes from the witnesses:** "sort by height" heard "sought" → "order by height" · "a parent too big" heard "apparent" → "an assembly too big" · the
+assembly step needs > 590 s (run without a time limit). Length 8:54 — over PLAYBOOK D's 4–7 min, by red1's asks (trail, analogy, BOM, developer chapter).

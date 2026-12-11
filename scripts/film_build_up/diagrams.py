@@ -57,7 +57,7 @@ def gauge(d, cx, cy, r, val, col, a, label=None):
 WORK = os.environ.get('TRAIN_WORK', os.path.expanduser('~/.cache/film_build_up_work'))
 VLEAD, VTAIL = 0.35, 0.75   # = train.py
 VI = json.load(open(f'{WORK}/voice_index.json')); VW = json.load(open(f'{WORK}/voice_words.json'))
-CUES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cues_v1.json')))['cards']
+CUES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get('CUES', 'cues_v2.json'))))['cards']   # v2 = §V2 SOLUTION-ORIENTED
 def card_of(name): return next(i for i, c in enumerate(CUES) if c['media'].get('path', '').endswith(f'p_{name}.mp4'))
 norm = lambda w: re.sub(r'[^a-z0-9]', '', w.lower())
 def at(card, turn, word, nth=1):
@@ -402,6 +402,111 @@ AN = {'title': dict(order=(1, 'order')), 'blurbs': dict(log=(1, 'log')),
       'open': dict(guarantee=(0, 'guarantee'), insulation=(0, 'insulation'), drop=(0, 'drop'), unproven=(0, 'unproven')),
       'outside': dict(maps=(0, 'maps'), quarters=(0, 'quarters'), third=(0, 'third'), blocks=(1, 'blocks'), short=(1, 'short'), saturating=(1, 'saturating')),
       'question': dict(textual=(0, 'textual'), alone=(1, 'alone'))}
+
+# ---------- v2 pictures (§V2 SOLUTION-ORIENTED, the trail, §DEV CUT) ----------
+def trail_row(d, t, y, when, tried, why, fail, k, e, col=CORAL):
+    u = ramp(t, e[k] - 0.3); a2 = ramp(t, e[k] + 0.8)
+    panel(d, (60, y, 1284, y + 132), col, u, 12, '#0d1320')
+    text(d, (90, y + 30), when, font(16, True, mono=True), rgba(GREY, u), 'lm')
+    text(d, (90, y + 66), tried, font(22, True), rgba(OFFW, u), 'lm', maxw=560); text(d, (90, y + 102), why, font(17, it=True), rgba(GREY, u), 'lm', maxw=560)
+    arrow(d, (680, y + 66), (740, y + 66), col, a2, 3); check(d, (770, y + 66), 'no', a2); text(d, (800, y + 66), fail, font(19, True), rgba(col, a2), 'lm', maxw=460)
+def g_trail1(t):
+    e = E['trail1']; im, d = new()
+    trail_row(d, t, 40, 'MAY 2026', 'sort by height', 'lower goes first', 'hung pipes break it', 'height', e)
+    trail_row(d, t, 200, M['t6_date'], 'nothing before what it touches', f'{M["t6_n"]} → 0', 'its test was dead, on a copy', 'touches', e)
+    trail_row(d, t, 360, 'AUG 2026', 'elect one support, from shapes', 'one carrier per piece', 'a pipe "carried" a wall', 'elect', e)
+    trail_row(d, t, 520, 'AUG 2026', 'a template: location × trade', 'the industry grid', 'never called: green and dead', 'template', e, GOLD)
+    return im
+def g_trail2(t):
+    e = E['trail2']; im, d = new()
+    trail_row(d, t, 60, 'NOV 2026', 'eight site rules (D1–D8)', 'what engineers say', 'floating down, never zero', 'rules', e)
+    trail_row(d, t, 240, 'NOV 2026', 'the shim anchor: fixed to what?', 'needs meet offers', 'face alone ≈ 0; big-bang failed', 'shim', e, GOLD)
+    trail_row(d, t, 420, '22 NOV 2026', 'hung piece behind its hanger', 'move what hangs', 'needs a cascade: a solver again', 'cascade', e)
+    text(d, (W / 2, 610), '→ then the turn: order by method × location', font(24, True), rgba(TEAL, ramp(t, e['cascade'] + 1.5)), 'mm')
+    return im
+def g_bom(t):
+    e = E['bom']; im, d = new(); a = ramp(t, e['bill'] - 0.4)
+    px, py = 220, 150; panel(d, (px - 120, py - 40, px + 120, py + 40), TEAL, a, 12); text(d, (px, py), 'parent', font(24, True), rgba(TEAL, a), 'mm')
+    for k in range(4):
+        x = 80 + k * 95; d.line([(px, py + 40), (x, 300)], fill=rgba(GREY, a), width=2); panel(d, (x - 38, 300, x + 38, 350), GREY, a, 8); text(d, (x, 325), 'child', font(14, True), rgba(OFFW, a), 'mm')
+    rows = (('stairs go up with their frame', f'out of order {M["b1"]}', 'stairs'), ("a curtain wall's glass after its own frame", 'rel_aggregates parent', 'glass'), ('insulation goes with its pipe', '3 versions failed, the 4th: 0 floating', 'insulation'))
+    for i, (lab, sub, k) in enumerate(rows):
+        u = ramp(t, e[k] - 0.2); y = 140 + i * 170; panel(d, (560, y, 1280, y + 130), [GOLD, TEAL, CORAL][i], u, 12, '#0d1320')
+        text(d, (590, y + 45), lab, font(24, True), rgba(OFFW, u), 'lm', maxw=660); text(d, (590, y + 90), sub, font(19), rgba([GOLD, TEAL, CORAL][i], u), 'lm', maxw=660)
+    text(d, (220, 460), 'one parent, its children', font(22, it=True), rgba(OFFW, a), 'mm'); text(d, (220, 500), '(our BOM principle)', font(18), rgba(GREY, a), 'mm')
+    return im
+def g_carry(t):
+    e = E['carry']; im, d = new(); a = ramp(t, e['source'] - 0.4)
+    panel(d, (60, 160, 420, 520), TEAL, a, 14, '#0d1320'); text(d, (240, 200), 'source IFC', font(24, True), rgba(TEAL, a), 'mm')
+    for k in range(5): text(d, (100, 260 + k * 46), ('IfcCurtainWall', '  ├ IfcMember', '  ├ IfcPlate', 'IfcStair', '  └ IfcStairFlight')[k], font(18, mono=True), rgba(OFFW, a), 'lm')
+    x = ramp(t, e['dropped'] - 0.2); arrow(d, (430, 340), (590, 340), GREY, x, 4); text(d, (510, 300), 'extract', font(18, True), rgba(GREY, x), 'mm')
+    panel(d, (600, 160, 940, 520), CORAL, x, 14, '#0d1320'); text(d, (770, 200), 'our DB', font(24, True), rgba(CORAL, x), 'mm')
+    for k in range(5): text(d, (640, 260 + k * 46), ('—', 'IfcMember', 'IfcPlate', '—', 'IfcStairFlight')[k], font(18, mono=True), rgba(OFFW if k in (1, 2, 4) else '#f87171', x), 'lm')
+    text(d, (770, 560), 'links dropped in 4 of 8', font(20, True), rgba('#f87171', x), 'mm')
+    p = ramp(t, e['patch'] - 0.2); panel(d, (990, 220, 1290, 460), '#86efac', p, 14, '#0d1320'); text(d, (1140, 260), 'a small patch', font(22, True), rgba('#86efac', p), 'mm')
+    text(d, (1140, 320), f'HHS: {M["b3_hhs"]} children', font(18), rgba(OFFW, p), 'mm'); text(d, (1140, 360), f'Clinic: {M["b3_cl"]}', font(18), rgba(OFFW, p), 'mm')
+    text(d, (1140, 410), 'cannot tell → PASS', font(20, True), rgba('#86efac', p), 'mm')
+    i_ = ramp(t, e['invent']); text(d, (W / 2, 660), 'one building: parents missing  ·  we do not invent them', font(22, it=True), rgba(GOLD, i_), 'mm')
+    return im
+def g_judge(t):
+    e = E['judge']; im, d = new(); a = ramp(t, e['product'] - 0.4)
+    box3(d, 380, 520, 200, 140, 160, GREY, a * 0.5); d.rectangle((250, 260, 520, 520), outline=rgba(GOLD, a), width=3); text(d, (385, 240), 'a box that agrees with itself', font(18, True), rgba(GOLD, a), 'mm')
+    b = ramp(t, e['drawn'] - 0.2); house(d, 960, 470, 1.6, 0.3, b); text(d, (960, 640), 'where it is really drawn', font(22, True), rgba(TEAL, b), 'mm')
+    c = ramp(t, e['copy']); d.line([(250, 260), (520, 520)], fill=rgba('#f87171', c), width=5); text(d, (385, 600), 'never a copy', font(22, True), rgba('#f87171', c), 'mm')
+    return im
+def g_devmap(t):
+    e = E['devmap']; im, d = new(); C = M['code']
+    rows = (('where it goes', f'_methodLocationAxis  :{C["methodLocationAxis"]}', 'IS', 'where'), ('order in a bar', f'methodRank  :{C["methodRank"]}', 'IS', 'where'), ('fit-out start', f'deck_over  :{C["deckOver"]}', 'IS', 'deck'),
+            ('how long', f'computeSchedule  :{C["computeSchedule"]}', 'TOUCHES', 'long'), ('what holds it', f'designatedSupport  cpm:{C["designatedSupport"]}', 'TOUCHES', 'holds'),
+            ('load path card', f'lp_build :{C["lpBuild"]} → lp_hud :{C["lpCard"]}', 'TOUCHES', 'card'), ('Gantt lock', 'verifyGanttIntegrity', 'TOUCHES', 'lock'), ('the judge', 'product_judge / crawler', 'TOUCHES', 'judge'))
+    text(d, (90, 60), 'question', font(18, True), rgba(GREY, 1), 'lm'); text(d, (380, 60), 'code (bim-ootb ' + C['head'] + ')', font(18, True), rgba(GREY, 1), 'lm'); text(d, (1150, 60), 'from', font(18, True), rgba(GREY, 1), 'mm')
+    for i, (q_, code, side, k) in enumerate(rows):
+        u = ramp(t, e[k] - 0.2 + 0.08 * (i % 3)); y = 100 + i * 72; col = TEAL if side == 'IS' else CORAL
+        d.rounded_rectangle((70, y, 1270, y + 58), 10, fill=rgba(PANEL, u), outline=rgba(col, u * 0.6), width=1)
+        text(d, (90, y + 29), q_, font(20, True), rgba(OFFW, u), 'lm', maxw=270); text(d, (380, y + 29), code, font(17, mono=True), rgba(col, u), 'lm', maxw=650)
+        chip(d, (1150, y + 29), 'what it ' + side, col, u, 16)
+    t2 = ramp(t, e['two']); text(d, (W / 2, 705), 'two models of one building, side by side', font(24, it=True), rgba(GOLD, t2), 'mm')
+    return im
+def g_next(t):
+    e = E['next']; im, d = new(); a = ramp(t, e['step'] - 0.4)
+    panel(d, (60, 90, 640, 400), TEAL, a, 14, '#0d1320'); text(d, (350, 130), 'the next step (§Q.66)', font(22, True), rgba(TEAL, a), 'mm')
+    for k, ln in enumerate(('durations from install time and crews', 'locks judged by the crawler\'s truths', 'a design step, not a deletion')): check(d, (100, 200 + k * 60), 'part', ramp(t, e['step'] + 0.4 * k)); text(d, (130, 200 + k * 60), ln, font(20), rgba(OFFW, a), 'lm', maxw=490)
+    s = ramp(t, e['shim'] - 0.3); panel(d, (700, 90, 1284, 400), GOLD, s, 14, '#0d1320'); text(d, (992, 130), 'the shim anchor: "fixed to what?"', font(22, True), rgba(GOLD, s), 'mm', maxw=560)
+    for k, (lab, kind) in enumerate((('S1 bond table', 'yes'), ('S2 persisted', 'yes'), ('S3 / S4 added carriers', 'yes'), ('S5 card · lock · film read bonds', 'no'), ('S6 mesh faces', 'no'))):
+        check(d, (740, 190 + k * 42), kind, s); text(d, (770, 190 + k * 42), lab, font(18), rgba(OFFW, s), 'lm', maxw=500)
+    h = ramp(t, e['host']); text(d, (W / 2, 470), f'{M["h60"]} of 21 hung pieces: the file names no host', font(26, True), rgba('#f87171', h), 'mm')
+    m_ = ramp(t, e['question']); text(d, (W / 2, 560), 'the right question  ·  the data is not there yet', font(26, it=True), rgba(OFFW, m_), 'mm')
+    return im
+def g_open(t):
+    e = E['open']; im, d = new(); a = ramp(t, e['guarantee'] - 0.5)
+    text(d, (W / 2, 100), 'still not a guarantee', font(36, True), rgba(CORAL, a), 'mm')
+    i1 = ramp(t, e['drop']); panel(d, (60, 170, 440, 560), TEAL, i1, 14, '#0d1320'); house(d, 250, 360, 1.0, t * 0.5, i1); text(d, (250, 470), 'any model you drop in', font(19, it=True), rgba(OFFW, i1), 'mm'); text(d, (250, 515), 'unproven', font(22, True), rgba('#f87171', i1), 'mm')
+    i2 = ramp(t, e['valves']); panel(d, (482, 170, 862, 560), GOLD, i2, 14, '#0d1320')
+    d.line([(540, 300), (800, 300)], fill=rgba(TEAL, i2), width=14); d.polygon([(650, 280), (690, 320), (690, 280), (650, 320)], fill=rgba(GOLD, i2)); text(d, (672, 470), 'valves and fittings', font(19, it=True), rgba(OFFW, i2), 'mm'); text(d, (672, 515), 'no host in the file', font(22, True), rgba('#f87171', i2), 'mm')
+    i3 = ramp(t, e['assembly']); panel(d, (904, 170, 1284, 560), CORAL, i3, 14, '#0d1320')
+    for k in range(40): d.rectangle((960 + (k % 10) * 26, 240 + (k // 10) * 40, 980 + (k % 10) * 26, 270 + (k // 10) * 40), fill=rgba(GREY, i3 * 0.8))
+    text(d, (1094, 470), f'one assembly, {M["relay"]} pieces', font(19, it=True), rgba(OFFW, i3), 'mm'); text(d, (1094, 515), 'gives no order', font(22, True), rgba('#f87171', i3), 'mm')
+    return im
+def g_recipe(t):
+    e = E['recipe']; im, d = new()
+    steps = (('order by what a piece IS', 'order', TEAL), ('keep parts with their PARENT', 'parent', GOLD), ('check by what it TOUCHES', 'touches', CORAL), ('carry what the file already KNOWS', 'knows', '#8ea4ff'))
+    for i, (lab, k, col) in enumerate(steps):
+        u = ramp(t, e[k] - 0.2); y = 90 + i * 92; panel(d, (240, y, 1104, y + 72), col, u, 12, '#0d1320'); text(d, (290, y + 36), f'{i + 1}', font(30, True), rgba(col, u), 'mm'); text(d, (330, y + 36), lab, font(26, True), rgba(OFFW, u), 'lm', maxw=740)
+    q = ramp(t, e['textual']); text(d, (W / 2, 520), f'"{M["u16"]}"', font(24, it=True), rgba(GOLD, q), 'mm')
+    l = ramp(t, e['alone']); text(d, (W / 2, 590), 'can a language model nail it alone?', font(28, True), rgba(CORAL, l), 'mm')
+    w = ramp(t, e['tunnel']); d.rectangle((520, 640, 824, 700), outline=rgba(GREY, w), width=3); [d.line([(530, 650 + k * 12), (700 + 20 * math.sin(t * 2 + k), 650 + k * 12)], fill=rgba(TEAL, w * 0.6), width=2) for k in range(4)]
+    text(d, (920, 670), 'its own wind tunnel', font(20, it=True), rgba(OFFW, w), 'lm')
+    return im
+GFX = {k: globals()['g_' + k] for k in ('title', 'blurbs', 'human', 'hand', 'rules', 'ambition', 'wall', 'trail1', 'trail2', 'green', 'predicate', 'amnesia', 'properly', 'method', 'bom', 'carry', 'judge', 'devmap', 'next', 'open', 'outside', 'recipe')}
+AN.update({'trail1': dict(height=(0, 'height'), touches=(1, 'touches'), elect=(2, 'elect'), template=(3, 'template')),
+           'trail2': dict(rules=(0, 'rules'), shim=(1, 'shim'), cascade=(2, 'cascade')),
+           'bom': dict(bill=(0, 'bill'), stairs=(1, 'Stairs'), glass=(1, 'glass'), insulation=(1, 'insulation')),
+           'carry': dict(source=(0, 'source'), dropped=(0, 'dropped'), patch=(1, 'patch'), invent=(1, 'invent')),
+           'judge': dict(product=(0, 'product'), drawn=(0, 'drawn'), copy=(0, 'copy')),
+           'devmap': dict(where=(0, 'goes'), deck=(0, 'deck'), long=(1, 'long'), holds=(1, 'holds'), card=(1, 'card'), lock=(1, 'lock'), judge=(1, 'judge'), two=(2, 'Two')),
+           'next': dict(step=(0, 'step'), shim=(1, 'shim'), host=(1, 'host'), question=(3, 'question')),
+           'open': dict(guarantee=(0, 'guarantee'), drop=(0, 'drop'), valves=(0, 'valves'), assembly=(0, 'assembly')),
+           'recipe': dict(order=(0, 'Order'), parent=(0, 'parent'), touches=(0, 'touches'), knows=(0, 'knows'), textual=(1, 'textual'), alone=(2, 'alone'), tunnel=(3, 'tunnel'))})
 
 def anchors(name):
     k = card_of(name); E[name] = {key: at(k, *v) for key, v in AN[name].items()}; return k, span(k)

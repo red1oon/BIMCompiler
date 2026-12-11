@@ -1,0 +1,7 @@
+§CHK_FILM /home/red1/Videos/Another_Frustrating_Episode_4D_Scheduling_EN_v2_2026-12-11.mp4 dur=533.583333s
+§CHK_DECODE errors=0
+§CHK_BLACK none
+§CHK_SILENCE start=522.223s runs into the credits, 1.57 s before them (< 2 s, allowed)
+§CHK_SILENCE_DONE credits_at=523.79s
+§CHK_T_EQ_D all video cards t == D
+§CHK_SHEET /tmp/claude-1000/s/528098772070/scratchpad/bu2_sheet.png cards=26
