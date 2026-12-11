@@ -84,7 +84,7 @@ is ours" ⇒ aligned; move it from ⛔ to the queue after the catalog rebind.
 C3 lands with the REPLACE verb.
 
 ## ▶ §RESUME 2026-12-02 — START HERE for "resume modeller" (topmost; it supersedes the ORDER of the 2026-11-10 block below, whose content still stands)
-**Added 2026-12-11 (owner assigned):** §EXPORT-SHAPE (below, before §EXPORT-ROUNDTRIP) — **BUILT same day, bim-ootb #3920** (C10 0 → 196/215 Duplex, 0 → 44/58 SampleHouse; every paired element 100%). Waits on ONE owner item: re-confirm `depsReview` for the new edge `ifc_open_worker.js:8 importScripts('source_shape.js')` (B1-Q3). See §EXPORT-SHAPE RESULT. **Next: §TOP-STUDY** (clean-room study of That Open Platform, X of N catch-up table; below, after §EXPORT-SHAPE).
+**Added 2026-12-11 (owner assigned):** §EXPORT-SHAPE (below, before §EXPORT-ROUNDTRIP) — **BUILT same day, bim-ootb #3920** (C10 0 → 196/215 Duplex, 0 → 44/58 SampleHouse; every paired element 100%). Waits on ONE owner item: re-confirm `depsReview` for the new edge `ifc_open_worker.js:8 importScripts('source_shape.js')` (B1-Q3). See §EXPORT-SHAPE RESULT. **§TOP-STUDY DONE same day** (14 HAVE / 12 PARTIAL / 1 NONE / 6 NOT-OURS of 33; five ranked proposals await the owner; see §TOP-STUDY RESULT).
 > Written at the close of a long session that shipped the §S10-§S12 lane (below). red1 asked that a fresh session pick up the advice given there. **Read "VERIFIED" and "NOT RE-VERIFIED" separately: only the first was checked on 2026-12-02.**
 
 **VERIFIED 2026-12-02 (bim-ootb main a4886d12, deployed modeller sw v339; BIMCompiler master):**
@@ -798,7 +798,7 @@ such underlying technicals"*).
 - **Not covered:** `.db` / resident opens keep triangles (they hold no source shapes). A grid SCALE on a door host: such an edit is caught and the host falls back to triangles, but this is not witnessed per edit type.
 - **Owner item (B1-Q3):** re-confirm `depsReview` for one new order-forcing edge, `modeller/ifc_open_worker.js:8` `importScripts('source_shape.js')`. Until then `gen_manifest --check` reads INCONCLUSIVE.
 
-## §TOP-STUDY — CLEAN-ROOM study of That Open Platform: how much can we catch up? (owner 2026-12-11: *"put to the modeller prompt to clean room study TOP to see how much we can catch up"*) · status: OPEN, spec, no code
+## §TOP-STUDY — CLEAN-ROOM study of That Open Platform: how much can we catch up? (owner 2026-12-11: *"put to the modeller prompt to clean room study TOP to see how much we can catch up"*) · status: DONE 2026-12-11 (result below; the five proposals await the owner)
 **Why:** That Open Platform (That Open Company, makers of web-ifc; launched commercially 7 Dec 2026) is the nearest comparable — four browser apps
 (Hub / CDE, Coordinator / clash, Designer / "the BIM authoring tool, supporting architectural and structural modelling directly in the browser",
 Drafter / sheets), "accelerated with AI-assisted ('vibe') coding", open core (SDKs open, platform "a proprietary commercial service"). Sources read
@@ -822,6 +822,68 @@ Drafter / sheets), "accelerated with AI-assisted ('vibe') coding", open core (SD
 **Output:** `§TOP-STUDY RESULT <date>` appended here: the table, the counts (HAVE / PARTIAL / NONE / NOT-OURS of N), and at most five ranked
 catch-up proposals for the owner (each tied to §STRATEGY). The study builds nothing.
 **Order:** after §EXPORT-SHAPE's first measurement (same session may do both; §EXPORT-SHAPE first). Film 9 only TALKS about the result.
+
+### §TOP-STUDY RESULT 2026-12-11 (clean room: public pages only, no account, no app JS, no SDK code read)
+**Their side** (read 2026-12-11): AEC = aecmag.com/bim/open-source-takes-aim-at-revit/ · A+T = aecplustech.com/blog/that-open-platform-browser-bim-suite · TO = thatopen.com (/, /platform/, /pricing/) · DOCS = docs.thatopen.com/platform/apps/{hub,coordinator,designer,drafter}/ (most DOCS rows are navigation titles, not full pages) · GH = github.com/ThatOpen.
+**Licences, pinned:** engine_web-ifc **MPL-2.0** @8e36c2f5 (we already ship web-ifc as a dependency; a change to its own files would have to stay MPL) · engine_components **MIT** @7888ed9a · engine_fragment **MIT** @7d2983d7 · engine_clay **MIT** @6f14cbe1. No SDK code was read or copied: every row below is behaviour.
+**Our side:** bim-ootb main @cabd6a64 (after #3920). Every row cites path:line + the witness whose header states the claim (a header, not a fresh run, unless marked). Load-bearing NONE/PARTIAL rows were re-checked by grep.
+
+| # | Their capability (source: quote) | Ours | Evidence (bim-ootb) / what is missing |
+|---|---|---|---|
+| A1 | Wall tool: line, rectangle, arc; curtain wall (DOCS designer: "Draws a wall as a line, a rectangle or an arc") | **NOT-OURS** | From-scratch wall drawing is out of scope (§STRATEGY). Lifebelt sketch `bonsai_sketch.js:43` (W-E2E-SKETCH, -ARC); curtain wall from DXF `dxf2walls.js:14` (W-CURTAIN). |
+| A2 | Door placed into a wall at a picked point (DOCS designer: "Places a door of the chosen type into a wall, at the point picked") | PARTIAL | Cut `modeller.html:1871` (W-E2E-CUT); slide a filling with its hole (W-E2E-OPENING-SLIDE, W-E2E-SLIDE-REAL). Missing: one-step insert-with-opening, already queued as §STRATEGY (d). |
+| A3 | Sketch floors, ceilings, roofs (DOCS designer, nav) | **NOT-OURS** | Original object making is out (§STRATEGY). We convert them: `dxf2slabs.js`, `dxf2roofspots.js` (W-SLAB-OUTLINE, W-DXF-PITCHED-ROOF). |
+| A4 | Levels, plan view, quick section plane (DOCS designer, nav) | PARTIAL | Levels from DXF `@LEVEL` / IFC storeys (W-LEVEL); Top view `modeller.html:149`. Missing: a section plane in the Modeller (the Viewer has one: `viewer/grid_views.js:196`). |
+| A5 | Place a component; edit a component TYPE (DOCS designer, nav) | **NOT-OURS** (type edit) | Placing is HAVE: `bonsai_library.js:3-6` (W-BONSAI-INSERT, W-E2E-INSERT). Type editing is out (§STRATEGY). |
+| A6 | Equivalent of Revit parametric families (AEC, CEO claim only, not in docs) | **NOT-OURS** | Out (§STRATEGY: "type/family editing"). Nearest we have: array formula `bonsai_kernel_worker.js:197-207` (W-BONSAI-ARRAY C). |
+| A7 | Snapping, temporary dimensions (AEC: "object snapping") | HAVE | `bonsai_grid.js:118`, `modeller.html:3265`, float dim `:3243` (W-E2E-DM-SNAPGEOM, W-E2E-FLOATDIM). |
+| A8 | Every save a version; who did what, Git-like (DOCS designer: "Every save a version, every change in the history"; AEC) | PARTIAL | Signed hash chain `kernel_ops.js:143-152`, verify `:417`; branching history `common/history_bar.js`; undo `bonsai_oplog.js:496` (W-BONSAI-SIGNED, W-MODELLER-GIT-HISTORY, W-GESTURE-UNDO). Missing: an author on every op outside team mode (`kernel_ops.js:10-23` has no author column; solo signer is a demo key `bonsai_oplog.js:12`). |
+| A9 | Changes back to Revit/Rhino, two-way sync (TO: "keeps it in sync, in both directions") | PARTIAL | IFC4 out `bonsai_ifc.js`, source shapes kept since #3920 (W-EXPORT-ROUNDTRIP C10 196/196 paired). Missing: a delta/sync channel; hand-off is a whole IFC file. |
+| A10 | MEP and civil modelling (AEC: "plans to add MEP and civil capabilities": **not shipped by them**) | HAVE (**we lead on MEP**) | Rule-mined walkers `disc_walker.js`, `routewalker.js`, route tool `modeller.html:158` (W-E2E-WALK-ALL, W-WALK-MAINS). Civil is analysis only in the Viewer (`civil_sections.js`, W-CIVIL-SECTIONS); neither side authors civil. |
+| A11 | AI generates components (AEC: "use AI to generate them") | **NOT-OURS** | Positioning: no AI inside (`project_positioning_no_ai_inside`). An outside AI drives verbs through MCP: row P1. |
+| C1 | Federate models from many tools (TO) | HAVE | `viewer/import.js:275` importMultiIFC (W-SCENE-MERGE-IFC, W-MERGE-ALL-BUILDINGS). Ours merges into one DB; theirs keeps a shared project. |
+| C2 | Clash rules, matrix, run on every new version (AEC; DOCS coordinator) | PARTIAL | Rules `viewer/clash_rules.json`, matrix `clash_matrix.js:9`, triangle-exact `clash_narrow.js:1` (W-CLASH-MESH-NARROWPHASE); Modeller gate on every edit `sdg_gate.js` (W-CLASH-TE). Missing: the Viewer matrix re-run on a new model version. |
+| C3 | BCF-compatible issues (AEC) | PARTIAL | BCF 2.1 export `viewer/bcf_export.js:1`, `modeller/bcf_export.js` (W-E2E-BCF). Missing: BCF IMPORT (both files say "EXPORT-ONLY"; re-checked). |
+| C4 | Check models against IDS (DOCS coordinator, nav) | PARTIAL | Our own IDS file `standards/ids/dxf2bim-evidence-1.ids` checked by ifctester at dev time (W-IDS I1-I2). Missing: load and check a user's IDS in the app. |
+| C5 | Trace an element's story (DOCS coordinator, nav) | HAVE | `common/history_bar.js:789` per-element strip (W-HISTORY-THREADS H4); door verb `object.history` `common/door/verbs.json:694`. |
+| D1 | Sheets: title block + views at scale (DOCS drafter) | **NOT-OURS** | Documentation sheets are out (§STRATEGY). What exists anyway: fixed 1:100 sheets `dxf2bim/std2d.js:15` + ISO 7200 frame `dxf_sheet_frame.js:6` (W-SHEET-FRAME). |
+| D2 | Live plans, sections, elevations from the model (AEC) | HAVE | `dxf2bim/std2d.js:870/1056/1198` (W-L5-ROUNDTRIP, W-E2E-DXF-EXPORT); Viewer `section_cut.js`, `elevation.js`. |
+| D3 | Grids, dimensions, tags on sheets (DOCS drafter) | HAVE | `std2d.js:577-606` (W-DOOR-TAG, W-L5-ROUNDTRIP). |
+| D4 | Schedule on a sheet (DOCS drafter, nav) | PARTIAL | `@SCHEDULE` marks `std2d_marks.js:166` (W-WIN-SCHED); 4D/5D/BOQ exports `viewer/export_menu.js:7-8`. Missing: a drawn schedule table on a sheet. |
+| D5 | Whole set in one batch (AEC: "a 16-sheet drawing set") | HAVE | `std2d.js:1279` writeStdSet, zipped `dxf_export_ui.js:33` (W-E2E-DXF-EXPORT D3/D4). |
+| D6 | Vector PDF and DXF (AEC: "exported to PDF and DXF") | PARTIAL | DXF HAVE (D5). Missing: a PDF writer for sheets (only print-to-PDF; `common/pdfwriter` serves the ERP only; re-checked). |
+| H1 | Document store, re-upload = new version (DOCS hub) | HAVE | BIM Document `erp/plugins/bim_document.mjs:3-36`, sha256 store `common/file_store.js:21-41` (W-BIMDOC, W-FILESTORE). |
+| H2 | ISO 19650 states WIP / coordination / approval / published / archived (DOCS hub) | PARTIAL | `bim_document.mjs:36` DR / IP / CO / RE (W-BIMDOC B-1/B-2; re-checked). Missing: the ISO 19650 state names. |
+| H3 | Viewer: section, measure, properties (DOCS hub) | HAVE | `viewer/section_cut.js`, `measure.js:3-5`, `picking.js:234` (W-MEASURE-ITEM). |
+| F1 | IFC read/write in JS (GH web-ifc) | HAVE | We use web-ifc: `ifc_open_worker.js:7`, `bonsai_ifc.js` (W-IFC-OPEN-ONE, W-IFC-VALID). |
+| F2 | Scale: "572,000 elements opened in about 78 s" (AEC, company benchmark); FlatBuffers Fragments, streaming | PARTIAL | `viewer/streaming.js:11`, DLOD culling `viewer/dlod.js:9-10` (§DLOD_CULL_SOUNDNESS, W-S10-SCALE 35,552 ops). Largest measured about 63K elements; no HTTP range reads in code (re-checked). Our binding limit is heap (`docs/BrowserScaleBenchmark.md`, 0.17 GB per M verts). |
+| F3 | Revit and Rhino plug-ins (GH: "Installers of That Open Platform's plugins (Revit, Rhino)") | NONE | No plug-in (grep revit/rhino/addin/rhp/gha). Our hand-off is IFC. |
+| P1 | Agents operate the apps via API and MCP (TO: "through the platform's API and MCP") | HAVE | `modeller/tools/bim_mcp.js:1-12` + 78 door verbs `common/door/verbs.json` (W-BIM-MCP M1-M5); ERP agent identities `erp/ws_agent.js` (W-WS-PRINCIPAL). |
+| P2 | Build your own apps (TO: "Build your own apps with AI") | HAVE | Plugin host `erp/plugin_registry.js:1-12` (W-PLUGIN-LIFECYCLE), door script `common/door/door.js:11-15` (W-DOOR-SCRIPT), Ninja create `erp/ninja_create.js`. Modeller/Viewer: editable rules JSON only. |
+| P3 | Automations: add, edit, past runs (DOCS, nav) | PARTIAL | ERP hooks `erp/ad_modelval.js:3-6` (W-MODELVAL), workflow `erp/ad_workflow.js`. Missing: a user-defined hook on Modeller save (fixed gate only, `sdg_save.js`). |
+| P4 | Activity log, API tokens (DOCS hub, nav) | HAVE | Door journal `common/door/door.js:7`, signed ERP op-log, agent keys `erp/ws_agent.js` (W-WS-PRINCIPAL P1-P9). |
+| P6 | Offline (not stated by any public source) | HAVE (**we lead**) | Service workers `modeller/sw.js`, `viewer/sw.js`, `erp/sw.js`; op-log autosave `bonsai_oplog.js:52-74` (W-DXF-AIRGAP: open, convert, IFC export with the network cut). |
+
+**Counts, N = 33 rows:** HAVE **14** · PARTIAL **12** · NONE **1** · NOT-OURS **6**. Of the 27 in scope: 14 HAVE, 12 PARTIAL, 1 NONE.
+**Where we lead, with the same kind of evidence** (no matching public row on their side):
+- 4D schedule and 5D cost from the model: `viewer/schedule_engine.js`, `cost_panel.js` (W-JSON-4D5D-LIVE, W-COST-ONE-BASIS).
+- One kernel with a double-entry ERP, BIM to order to ledger: `viewer/proj_fold.js`, `bim_document.mjs:27-31` (W-POST-FOLD).
+- MEP generated by rule-mined walkers; theirs is "planned".
+- Offline end to end (W-DXF-AIRGAP).
+- DXF and PDF drawings to BIM (`dxf2bim_import.js`, `pdf2dxf/index.js`).
+- 6D carbon (`viewer/carbon_6d.js`).
+- MIT end to end, with no paid platform and no per-call metering (theirs: "0.70 credits / 1,000 calls" for agents, TO pricing).
+- Opened elements export with their source shape (#3920, today). Their round-trip fidelity is not stated publicly; AEC lists it as an open question.
+
+**Not comparable from public material:** their parametric-family claim (CEO only), clash tolerances, BCF version, IFC round-trip fidelity, browsers and mobile, SSO, and certifications (the AEC "open questions" list).
+
+**At most five catch-up proposals, ranked, each tied to §STRATEGY (for the owner; nothing is built by this study):**
+1. **Insert-with-opening (A2), size M.** Owner: this file, §STRATEGY queue item (d). Their headline Designer gesture, and ours is already queued. Shares code with REPLACE.
+2. **BCF import (C3), size S–M.** Owner: the clash lane (`MEP_CLASH_REVEAL_MOVIE.md` / Viewer clash). It closes the consultant loop: their issues come back in. Today we only send.
+3. **An author on every op (A8), size S–M.** Owner: the team-relay security lane (§S11-HANDOFF: keys are theirs; this lane only reads the author). They lead their pitch with "who did what"; our solo log signs with a demo key.
+4. **Measure, don't claim, scale (F2), size L.** Owner: 'resume perf' (`docs/BrowserScaleBenchmark.md`). Their claim is 572K elements in 78 s; our largest measured is about 63K. First step: a federation benchmark at 250K–500K elements with heap logged. Our limit is memory, so streaming/eviction is the path, not FlatBuffers.
+5. **Check a user's IDS in the app (C4), size M.** Owner: the IFC-export lane (this file, §EXPORT-ROUNDTRIP), since an IDS checks what we hand off. Today ifctester runs at dev time only.
+Not proposed: a Revit/Rhino plug-in (F3, size L; a native install contradicts the no-install minimalism of `EDITOR_MAINTAINABILITY_STUDY` §13); everything NOT-OURS.
 
 ## §EXPORT-ROUNDTRIP — SPEC DRAFT 2026-11-08 (owner's queue item 2: "export gaps"). Measure first, then finish the spec, then code
 **Issue (measured in G2, §RESUME 2026-11-07, on the private set):** a walked export held 0 `IfcBuildingStorey` (everything sat directly in the building) and none of the 3,170 routed runs (0 swept solids, 0 ports). Only 2,323 of the DB's 6,461 elements came through the seed. So what the Modeller assembles does not reach the hand-off. Writer owner: `modeller/bonsai_ifc.js`; export entry `viewer_db_export.js` / the Export menu.
