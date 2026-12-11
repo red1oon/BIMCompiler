@@ -83,6 +83,47 @@ is ours" ⇒ aligned; move it from ⛔ to the queue after the catalog rebind.
 **Queue impact:** C1+C2 join row 14 (catalog rebind) and move up — they are live no-box violations, ahead of §SLOPE-HANDLES.
 C3 lands with the REPLACE verb.
 
+## ▶ START HERE — §RESUME 2026-12-11 for "resume modeller" (topmost; supersedes the §NEXT 2026-12-11 queue note below, which is DONE)
+**Live at close (modeller sw v370, viewer sw v1989), each re-run by the coordinator on main:**
+- §EXPORT-SHAPE (#3920): opened elements export with their source shape, openings and fills.
+- Slide real walls on Duplex 36/36 (#3926) and SampleCastle (#3928).
+- Insert-with-opening, the "Copy into wall" button (#3929).
+- BCF import in the Viewer (#3925).
+Details: §DONE 2026-12-11 and §EXPORT-SHAPE RESULT below.
+**TOP score now:** 16 HAVE / 10 PARTIAL / 1 NONE / 6 NOT-OURS of 33 (was 14/12/1/6). A2 (door into a wall at a picked point) and C3 (BCF) moved to HAVE. Table: §TOP-STUDY RESULT.
+**Next, in this order (owner may override):**
+0. **§AUTHOR-FEASIBILITY: EXPLORATION, owner 2026-12-11** (*"We are exploring the possibility and see if our PWA can bear"*). Can our PWA carry Designer/Revit-class FROM-SCRATCH authoring: walls (line/rect/arc), floors, ceilings, roofs, types/families with "edit the type, every instance follows"?
+   - **WHY (owner, same day):** *"many quarters are making inroads though we got our strategy but that steep wall if we scaled it, we level the field"*. Several players (TOP Designer, Chili3D, others) are moving into browser authoring. From-scratch authoring is the steep wall: if our PWA can get over it, the field is level. So the study measures HOW HIGH the wall is and WHAT it takes to get over it, not only whether it exists.
+   - **§STRATEGY-ASSEMBLE-HANDOFF is NOT changed by this.** The study measures and builds nothing; the owner decides after reading the result.
+   - **Reference behaviour, clean room only:** TOP Designer (§TOP-STUDY RESULT rows A1–A6), Chili3D (AGPL: public docs and demos only, never its code), Revit authoring.
+   - **Measure, in our own code (kernel = OCCT in WASM + planegcs, `modeller/bonsai_kernel_worker.js`):**
+     - (a) **Gesture → op inventory:** for each Designer gesture, which GEOM_* ops already exist with a witness, and which are missing. Every row cites file:line.
+     - (b) **Regeneration, the likely ceiling:** time of ONE edit's re-fold as a function of op-log length, on Duplex (~200 ops), SampleCastle and Terminal (35,552 ops). Is there any dependency-scoped (incremental) re-fold, or always the whole log? Known warning: a Duplex slide re-folds in about 5.5 s because a GEOM_CUT_MOVE re-keys all 36 cuts. Interactive authoring needs an edit to land in about 0.1 s.
+     - (c) **Type/family cost:** change K instances at once (existing ops: library insert of K copies, then one shared edit) and measure the re-fold for K = 10 / 100 / 1,000.
+     - (d) **Memory:** read the heap from the perf lane's `§MEM_LEDGER`, the ONE owner (`BROWSER_SCALE_GROWTH.md`); call it, don't re-derive it.
+     - (e) **Save cost vs op-log size:** KRN_PERSIST rewrites the whole DB today.
+   - **Output:** `§AUTHOR-FEASIBILITY RESULT <date>`, one table per gesture: BEARS / BEARS-WITH-WORK (name the lever) / DOES-NOT-BEAR (name the limit), with the numbers. Then at most three levers, ranked. The owner then rules on the strategy.
+1. **Queue (b) §IFC-EXPORT-DEPTH:** storeys, Psets and materials in the IFC export. The witness already exists: W-EXPORT-ROUNDTRIP claims C3 (storeys 0 of N), C4 `element_pset_common` (0 of N) and C9c materials. Spec in bim-ootb `prompts/MODELLER_EXPORT_ROUNDTRIP.md`; writer `modeller/bonsai_ifc.js`. Measure first, red control, then code.
+2. **Queue (e) §SLOPE-HANDLES**, then (f) row-14 catalog rebind (§STRATEGY queue).
+3. **Follow-ups left by today's agents** (§DONE list):
+   - re-exporting an imported BCF issue drops its title and comments;
+   - the Modeller BCF export writes three.js coordinates;
+   - Duplex slide re-fold takes about 5.5 s;
+   - reloading or sliding an inserted copy is not covered;
+   - grid-stretch hole riders are unverified.
+4. **TOP proposals not in this lane** (owner 2026-12-11: *"that is our lane not perf"*: the Modeller lane follows TOP's DESIGNER rows, item 0):
+   - 3 (author on every op) belongs to the team-relay security lane (§S11-HANDOFF).
+   - 4 (scale): handed to the perf lane on 2026-12-11 (message sent to the live 'resume perf' session; its file `BROWSER_SCALE_GROWTH.md` is the one owner). **Do not start a scale study here.**
+   - 5 (IDS in the app) fits after item 1: an IDS checks what we hand off.
+**Hard-won how-to (2026-12-11, each cost a rerun):**
+- **web-ifc 0.0.77:** the page's bundled build rejects raw `{type,value}` leaves that the node build accepts. Write copied lines through `WebIFC.FromRawLineData[schema][type](ARGS)` + `WriteLine`; it takes the argument list, not the raw line. Text reals become numbers.
+- **Copied geometry needs the source's angle unit:** both public sources state DEGREE.
+- **A seed op's `outputGuid` is not the element GlobalId:** use `window.__arcGuidByFid` / `__arcFidByGuid`.
+- **A new importScripts/import is an order-forcing edge:** `gen_manifest --check` then reads DEPS_REVIEW_STALE until the owner re-confirms (rule B1-Q3, ask in one message, cite file:line). A boot `<script>` tag or a lazy row is not one.
+- **The CI lint gate is `npx eslint viewer modeller`:** `common/` already holds about 279 errors on main.
+- **The Pages deploy can time out in `syncing_files`:** `gh run rerun <id> --failed` once. Pages serves MINIFIED JS: compare live bytes against `scripts/minify_pages.js` output, or grep for a marker.
+- **Parallel builders share one browser lock:** `flock /tmp/claude-1000/s/<session>/scratchpad/browser.lock node <witness>`. Browser witnesses must run alone.
+
 ## ▶ §DONE 2026-12-11 (later the same day; two dedicated Opus agents, owner-allowed, results re-run by the coordinator on main)
 All live (modeller sw v370, viewer sw v1989). Specs + results: bim-ootb `prompts/SPEC_DAGEVU_SLIDE.md` §7 / §7b / §8, and `prompts/BCF_IMPORT.md`.
 - **(a) Slide real walls on Duplex**, #3926: 36 of 36 openings slideable on 18 hosts. W-SLIDE-REAL-WALL Duplex 9/0/1 (W8 INCONCLUSIVE: empty population), re-run on main. W-E2E-SLIDE-REAL Duplex 8/0, also on the live page.
@@ -109,7 +150,7 @@ All live (modeller sw v370, viewer sw v1989). Specs + results: bim-ootb `prompts
 - `witness_modeller_pill_verbs.js` and `witness_arc_editable_smoke.js` need `playwright` (not installed).
 **Next from §TOP-STUDY, owner to pick:** proposal 3 (author on every op → the team-relay security lane), 4 (scale measurement), 5 (IDS in the app). Queue (b) §IFC-EXPORT-DEPTH (storeys, Psets, materials) is still open, and its witness exists.
 
-## ▶ §NEXT 2026-12-11 — read FIRST for "resume modeller" (then the 12-02 block below)
+## §NEXT 2026-12-11 — DONE the same day (kept for its queue reasoning; the START HERE block above supersedes it)
 **Done 2026-12-11:** §EXPORT-SHAPE built and LIVE (bim-ootb #3920, modeller sw v367; source bytes fetched back and matched). §TOP-STUDY done (§TOP-STUDY RESULT below).
 **Owner's pick (2026-12-11), from the study's proposals:** insert a door/window WITH its opening in one step (§STRATEGY queue item (d)), then BCF import.
 **But the queue puts (a) first, checked on bim-ootb main the same day:**
@@ -122,7 +163,7 @@ All live (modeller sw v370, viewer sw v1989). Specs + results: bim-ootb `prompts
   `viewer/scene.js`. Spec, leads and order live in bim-compiler `prompts/BROWSER_SCALE_GROWTH.md` §MODELLER-MEM (that file owns all
   browser-memory work). First step there = a Modeller `§MEM_LEDGER`, measured on a real building, before any change.
 
-## ▶ §RESUME 2026-12-02 — START HERE for "resume modeller" (topmost; it supersedes the ORDER of the 2026-11-10 block below, whose content still stands)
+## §RESUME 2026-12-02 — superseded as the entry point by §RESUME 2026-12-11 above (its VERIFIED / HOW notes still stand)
 **Added 2026-12-11 (owner assigned):** §EXPORT-SHAPE (below, before §EXPORT-ROUNDTRIP) — **BUILT same day, bim-ootb #3920** (C10 0 → 196/215 Duplex, 0 → 44/58 SampleHouse; every paired element 100%). Waits on ONE owner item: re-confirm `depsReview` for the new edge `ifc_open_worker.js:8 importScripts('source_shape.js')` (B1-Q3). See §EXPORT-SHAPE RESULT. **§TOP-STUDY DONE same day** (14 HAVE / 12 PARTIAL / 1 NONE / 6 NOT-OURS of 33; five ranked proposals await the owner; see §TOP-STUDY RESULT).
 > Written at the close of a long session that shipped the §S10-§S12 lane (below). red1 asked that a fresh session pick up the advice given there. **Read "VERIFIED" and "NOT RE-VERIFIED" separately: only the first was checked on 2026-12-02.**
 
