@@ -4,22 +4,14 @@
 # scripts/film_blind_spot/ (v2 graphics kit). Read the log after every run; a beat is voiced only from a § line or a sources.log row. History only on the cards.
 
 ## ▶ RESUME HERE
-**STATUS (2026-12-11, session close): v2 BUILT — `~/Videos/Another_Frustrating_Episode_4D_Scheduling_EN_v2_2026-12-11.mp4` (8:54, 26 cards), PR #1852
-merged. red1 on v2, verbatim: *"It is good but it begs closure."* · *"close up new session will resume film but with a sub task to investigate more wider
-the 4D challenge."***
-**NEXT SESSION ('resume film') = v3 WITH CLOSURE, after one sub-task:**
-1. **Sub-task — investigate the 4D challenge WIDER (read first-hand, quote, add rows; never voice a summary):** (a) how the tools people pay for do it —
-   Synchro 4D, Navisworks TimeLiner auto-attach rules, Bentley, Fuzor, Autodesk Construction Cloud — what they automate and what they leave to the
-   planner; (b) the research line beyond §OUT: reviews of automated BIM-based sequencing (what each family — rules, topology/gravity, constraint
-   satisfaction, genetic algorithms, AI planning/PDDL, knowledge graphs/ontologies such as IfcTask / process ontologies, ML on past schedules — achieved
-   and where it stopped); (c) the newest AI angle: LLM + classical-planner or LLM + solver hybrids, and whether anyone grounds a schedule in a physical
-   check (our "wind tunnel"); (d) what "proper construction process" means to a site engineer and an auditor (DCMA 14-point, method statements, the
-   owner criterion in §Q.20: "valid from a site engineer's point of view") — a CHECKABLE definition of done.
-2. **Then the closure (v3):** the film keeps its open question but ends on a stated answer for THIS project: the definition of done (from 1d), the
-   design step §Q.66 names (durations from install time / crews, locks judged by the crawler's truths), where the shim anchor fits (S5, if the data can
-   be carried), and what the wider field shows is achievable today — each as a row, with the owner's choice marked as his. Replace card 24's
-   question-only ending with "here is the road from here", keep "can a language model nail it alone?" as the last line.
-3. Build per §V2 RESULT (gen_cues_v2.py → a v3 copy; voice cache reused; assembly needs > 590 s, run without a time limit).
+**STATUS (2026-12-11, later): v2 BUILT (8:54, PR #1852). Wider-4D sub-task DONE and the v2 SCRIPT REVIEWED — §V3 REVIEW (end of file): new outside
+rows O7–O16, verdict, the closure (§V3.3), card plan (§V3.4), and the spine question (§V3.5). red1, verbatim: *"don't redo film yet but review the
+script if it needs to lay out the underlying 4D challenge as an automated process which is quite a prior art"* · *"we are not aiming for perfection but
+good enough and versatile editable schedule"* · *"in a way this is another holy grail - given all the IFC data, what is stopping to automate a
+construction schedule?"*. NOT rebuilt. Next = red1's word on §V3.4; then build per §V2 RESULT (gen_cues_v2.py → gen_cues_v3.py; voice cache reused;
+assembly > 590 s, no time limit), every O-row quote and §V3.3 number grepped into sources.log first.**
+(Previous close, kept: red1 on v2 *"It is good but it begs closure."* · *"close up new session will resume film but with a sub task to investigate more
+wider the 4D challenge."*)
 
 ## The ask (red1, 2026-12-11, verbatim)
 *"I rather something that is immensely educational and useful but different in view there are much content in our same context. Our project offers lessons
@@ -208,3 +200,91 @@ anlogy from plane making again.. early days science couldn't figure it out"*)
 `§PANEL_OVERFLOW` none · decode 0 · black none · silence only into the credits · t == D · `§FILM_ASR_SUMMARY 24/24` · contact sheet 26 cards checked.
 **Fixes from the witnesses:** "sort by height" heard "sought" → "order by height" · "a parent too big" heard "apparent" → "an assembly too big" · the
 assembly step needs > 590 s (run without a time limit). Length 8:54 — over PLAYBOOK D's 4–7 min, by red1's asks (trail, analogy, BOM, developer chapter).
+
+## §V3 REVIEW — the v2 script against "automated 4D is a prior-art field" (2026-12-11; review only, NOT built)
+red1, verbatim: *"don't redo film yet but review the script if it needs to lay out the underlying 4D challenge as an automated process which is quite a
+prior art"* · *"we are not aiming for perfection but good enough and versatile editable schedule"*.
+
+### V3.1 §OUT, WIDER — rows read first-hand 2026-12-11 (abstract / help page; quotes verbatim; a row with no quote is NOT voiced)
+| row | family | fact (verbatim) | source |
+|---|---|---|---|
+| O7 | tool: Navisworks TimeLiner | "apply predefined and custom-made rules to instantly attach tasks to objects in the model" · the planner's part: "It is a good practice to either use task names, which correspond to Selection Tree layers" · "attach each geometry item in the model to each task with the same name" | help.autodesk.com Navisworks 2016 "Use Rules to Attach Tasks" (GUID-2678DD24…) |
+| O8 | tool: TimeLiner, checking | "The rules will be applied in order." · validation is by hand: "To validate tasks in your schedule, click the Tasks tab, right-click in the Task View, and use the Find context menu." | Navisworks TimeLiner 2023 "Apply TimeLiner Rules" (GUID-8BB32D17…) |
+| O9 | tool: Bentley (ConstructSim Planner, the Synchro line) | "You can automatically link graphic elements to schedule tasks." · "the schedule needs to be set up so that tasks have information about the related graphic elements" · "put the corresponding level name (from your standards) in a column" | docs.bentley.com ConstructSim Planner CONNECT U5 "Automatic Task Linking" (Synchro 4D wiki "auto-matching" redirected off-host — not read) |
+| O10 | research review (rules / CBR / ML) | prior work grouped as "manually predefined activity sequencing rules", "case-based reasoning CBR methods", and "learning sequencing logic from existing data using machine learning" · "these methods do not scale to real projects as they still require manual generation of work templates and do not intuitively account for all project constraints" · rule-based: "unable to cover undefined rules" | Jung, Amer, Golparvar-Fard, "A systematic review on the requirements on BIM maturity and formal representation of sequencing knowledge for automated construction scheduling", CIB W78 2021 (PDF read via pdftotext) |
+| O11 | research: ontology + genetic algorithm | title only: "Automatic generation of BIM-based construction schedule: combining an ontology constraint rule and a genetic algorithm" — Wu & Ma, ECAM 30(10), 2022 (abstract blocked 403; NAME ONLY, no claim voiced) | structurae.net record |
+| O12 | LLM + verifier | "an LLM is paired with a complete set of sound verifiers that validate its output, re-prompting it if it fails" · "significant performance gains" across four scheduling domains · position paper: "auto-regressive LLMs cannot, by themselves, do planning or self-verification" | Gundawar, Valmeekam, Verma, Kambhampati, arXiv 2411.14484 (Nov 2024); Kambhampati et al., arXiv 2402.01817 (ICML 2024) |
+| O13 | LLM writes the model, a planner solves | NL2Plan "uses an LLM to incrementally extract the necessary information from the short text input", "finally solved by a classical planner"; "outperforms directly generating the files with an LLM+validator combination" · survey: LLMs "often struggle with long-horizon planning problems requiring structured reasoning" | Gestrin, Kuhlmann, Seipp, arXiv 2405.04215 (2024); Tantakoun, Zhu, Muise, arXiv 2503.18971 (2025) |
+| O14 | LLM in construction scheduling | CONSTRUCTA: "integrating construction-specific knowledge through static RAG"; "+79.1% in dependency analysis" — "on proprietary data" · AI-Driven 4D BIM: "restricts the language model to reasoning tasks while delegating all output generation to a deterministic engine"; "has not yet been tested on large-scale projects" | Zhang & Yang, arXiv 2502.12066 (2025); Delgado (Univ. of Houston), Project Production Institute journal vol. 9, page dated 29 Jul 2026 |
+| O15 | physics check of LLM building | BuildArena benchmarks LLM construction with "a 3D Spatial Geometric Computation Library"; "their construction competencies remain largely unevaluated" — a benchmark, NOT a 4D scheduler; no paper found that checks an LLM-made 4D schedule against physics | Xia et al., arXiv 2510.16559 (ICML 2026); search 2026-12-11, nothing found |
+| O16 | "industry compliant" = DCMA 14-point | "helps the Department of Defense evaluate schedules to see whether they are well-built and adhere to best practices" · logic "should not exceed 5%" · high float "> 44 working days" · high duration "should not exceed 5%" | Deltek Acumen 8.11 help, "DCMA 14-Point Assessment Metric Descriptions" (same source as MI §Q.23.2) |
+Not read (named only, do not voice): Shakharov, Beach & Rezgui 2025 systematic review, OTMCJ 17(1) — Cardiff PDF 403. Fuzor / ACC: not searched
+this pass (earnest-effort scope, `feedback_calibrate_research_depth_to_scope`).
+
+### V3.2 VERDICT — yes, v2 under-lays the challenge as an automated process
+v2 shows the field in three narrow cards (3 the human answer, 4 linked by hand, 5 rules) and then cuts to our own struggle. A viewer leaves thinking
+we fought a new problem alone. The record says the opposite: **automated 4D is a pipeline the field has named and worked on for forty years**, and
+every stage has prior art. What v2 lacks is that pipeline as one picture, with who does each stage today:
+| stage | what it asks | the tools today | research | ours (record) |
+|---|---|---|---|---|
+| 1 work packages | which tasks exist? | the planner's schedule (P6 / MS Project) | templates, CBR, ML (O10) | method × location (U14) |
+| 2 link | which element is in which task? | rules on names/levels the PLANNER must code into the model (O7, O9) | ontology (O11) | from the file: class, storey, BOM parent (B1–B5) |
+| 3 sequence | what goes before what? | the planner | rules, topology/gravity, GA (O4, O10, O11) | trade order + "nothing before what holds it" (U14, U8) |
+| 4 durations, crews | how long? | the planner | GA / optimisation (O11) | install time × crew (§Q.18, §Q.66) |
+| 5 check | is it a proper schedule? | DCMA scorers (O16); 4D review by eye (O8) | constructability / stability (O4) | the judge on true boxes + DCMA gate 14 (U11, U12) |
+| 6 edit | can the planner fix it? | the planner edits in P6 | — | the Gantt editor gates 9–13 (MI §Q.19) |
+**The point the film can make that the mainstream has not:** the tools automate stage 2 only after a person has coded the model, and leave 1, 3
+and 4 to the planner; the research automates 3 but "still require[s] manual generation of work templates" (O10); the new LLM work splits the job —
+the language model proposes, a checker or planner decides (O12–O14). **That split is our witness doctrine, arrived at from the other side**: our
+trail (U4 "a schedule built to satisfy a predicate satisfies it", U11 "solver and judge share the same wrong box", U12 a copy, not the product) is
+the field's LLM-Modulo lesson measured on a real building — what happens when the verifier is NOT sound. No paper found that grounds an LLM-made 4D
+schedule in a physical check (O15). Our record is a worked case of exactly that.
+
+### V3.3 THE CLOSURE — red1's own target, and where the record stands against it
+Target (red1, three times): *"good enough if not perfect"* (§Q.20, 18 Nov) · *"valid from engineers POV"* (§Q.17) · *"not aiming for perfection but good
+enough and versatile editable schedule"* (today). So the definition of done is NOT zero defects; it is three checkable things, each already a gate:
+| done = | measured by | state in the record (re-grep into sources.log before voicing) |
+|---|---|---|
+| a site engineer would accept the order | the product judge on true boxes (onNothing · beforeFloor · beforeWall · beforeFrame) | Terminal CPU judge: onNothing 0 · beforeFloor 0 · beforeWall 0 · beforeFrame INCONCLUSIVE (§DEV CUT); method × location better 48 / worse 1 / same 26 |
+| a schedule an auditor accepts | DCMA 14-point, gate 14 (#3307) | logic 0 % on all seven (#3315); check 8 (high duration) PASS on all seven (MI §Q.29 line 4343) |
+| a planner can fix what is wrong, safely | the editor gates 9–13 + live JSON witness (#3308) | needle, one commit pipeline, undo 9 of 9 edit kinds, reorder, linked shift — GREEN 13/13; JSON L0–L5 PASS in CI |
+**So the closure line is:** *the machine drafts, the checks guard, the planner finishes.* That is what the tools leave to the planner anyway (O7–O9)
+— we give him a draft order and a Gantt he can drag, where the old tools give him a blank one. Still open, stated as the road: any model dropped in
+= UNPROVEN (22 unseen tried, §Q.21.2); the editor never driven by a real pointer (§Q.19.15 item 1); §Q.66's design step (durations from install time,
+locks by the crawler's truths); the shim anchor at S5 where the file carries the host (§Q.60: 19 of 21 hung parts have none).
+
+### V3.4 CARD PLAN (proposed; target ≤ v2's 8:54 — the pipeline replaces cards, it does not add a chapter)
+- **Cards 3–5 (human answer · linked by hand · rules) → two cards:** **"THE PIPELINE"** — the six stages as one lane drawing, each stage coloured by
+  who does it today (planner / tool / research); CPM 1959 + PLANEX 1987 stay as its first line (O1, O2). **"WHAT THE FIELD AUTOMATED"** — TimeLiner and
+  Bentley link only by names the planner codes (O7, O9); the research's three families and where they stop (O10).
+- **Trail cards (I, II): unchanged words**, plus a small stage tag on each step (height sort = stage 3 rule; support election = stage 3 topology;
+  template = stage 1 template; shim anchor = stage 2 relation; method × location = stage 1+3 by trade; the judge = stage 5).
+- **Card "Outside us" → "The new hybrids":** keep Mihić & PlanBench, add LLM-Modulo (O12) and the reasoning/deterministic split (O14), ending:
+  "the language model proposes; a checker decides — if the checker is sound." Then cut to the predicate card's lesson in one line.
+- **New closure card "GOOD ENOUGH, AND EDITABLE"** before the recipe: the three-row done table of §V3.3, red1's line as the kicker quote.
+- **Recipe card:** keep the four lines, add the fifth: "And leave the last word to the planner." Keep the last voiced line: "Then can a language
+  model ever nail it alone?" — answered once, from the field, not from us: "Not by itself, the planning researchers say (O12). With a sound
+  checker, and a planner's hand, it is good enough. That is where we stand."
+- **Cut to stay ≤ 8:54:** amnesia card folded into trail II (one line), Wright card voice trimmed by one sentence.
+- **Build checks owed (v3):** every O7–O16 quote added to `sources.sh` as a grep on a saved copy of the page/abstract (`~/Videos/film_assets/
+  build_up/pages/`) → 0 "NOT FOUND"; the §V3.3 numbers re-grepped from MI on origin/master; `§DIAG_SYNC`, `§PANEL_OVERFLOW`, `§FILM_ASR_SUMMARY` as v2.
+
+### V3.5 THE FRAME — "another holy grail" (red1, 2026-12-11, verbatim: *"in a way this is another holy grail - given all the IFC data, what is stopping
+to automate a construction schedule?"*)
+This becomes the film's spine question (title card or the pipeline card's kicker), and links it to film 4 ("Finding the Holy Grail of ERP"). The
+record's answer, row by row — what the IFC file carries and what a schedule needs:
+| a schedule needs | in the IFC file? | record |
+|---|---|---|
+| WHAT is built, and WHERE | yes — classes, shapes, storeys | (extraction) — but storeys were not extracted on two buildings until §Q.36 |
+| which part belongs to which whole | yes, as `rel_aggregates` — and lost in OUR extraction on 4 of 8 | B5 (MI §Q.33.10) |
+| what HOLDS what | **no** — "IFC has no vertical support relation. Any building, any schema." · "'Stands on' is never authored; it must be computed." | U8 (BO:90, 100) |
+| what a small part is FIXED TO | mostly no — "the shim-anchor table names NO host for 19" of 21 hung parts | §Q.60 |
+| what must be built FIRST | **no**, and not the same question: "'What carries load' and 'what must be built first' are different questions." | U8 (BO:114–115) |
+| the other three of the four sequencing factors — trade interaction, access, regulation (physical relations are only ONE of four) | no | Echeverry, Ibbs & Kim 1991, as cited in MI §Q.37 (read first-hand before voicing) |
+| how long, by which crew | no — rates come from outside (a Spon's row for concrete beams) | §Q.18 |
+| examples to learn from | "no large corpus of 'IFC element → construction task sequence' examples in any LLM's training data … the mapping isn't textual, it's physical" | U16 (GEN:25) |
+**So the answer the film gives:** the file is a full description of the FINISHED building and says almost nothing about the BUILDING OF IT — what holds
+what, what is fixed to what, who does it, how long, in what access order. Everything a schedule needs beyond "what and where" is computed, borrowed
+from trade practice, or left to a planner — which is exactly where the tools stop (O7–O9) and the research stops (O10). That is why it is a grail, and
+why "good enough, checked, and editable" (§V3.3) is the honest closure rather than "solved". Not checked this pass (do not voice): how often design
+IFCs carry `IfcTask` / `IfcWorkSchedule` at all.
