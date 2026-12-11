@@ -18,8 +18,10 @@ def body(work):
     return dict(C=C, WA=WA, KH=KH, KV=KV, X0=X0, Y0=Y0, Wpx=X1 - X0 + 1, Hpx=Y1 - Y0 + 1, TOL=max(1, int(round(3 * F))))
 
 
-def mask(B, log):
-    """-> (wall mask over the body px, R = [dict(w, r)]): the walls, the body edge, the door gaps closed (each logged as raster_rooms.py did)"""
+def mask(B, log, curtain=None):
+    """-> (wall mask over the body px, R = [dict(w, r)]): the walls, the body edge, the door gaps closed (each logged as raster_rooms.py did).
+    curtain = [dict(x0, x1, y0, y1) body mm] (§85, the rooms only): glazed walls the emit writes (notch.json curtain), drawn into the mask AFTER the gap
+    closing, so a glazed corner closes its rooms and the door-gap pass (and raster_rooms.py, which passes none) is unchanged."""
     WA, KH, KV, Wpx, Hpx, TOL = B['WA'], B['KH'], B['KV'], B['Wpx'], B['Hpx'], B['TOL']
 
     def px(w):  # mm -> body px rectangle (inclusive)
@@ -68,6 +70,9 @@ def mask(B, log):
         nclosed += 1
         log(f"§RASTER_ROOMS_GAP {o} thk={t} width={wm:.2f}m at {where}")
     log(f"§RASTER_ROOMS_GAPS closed={nclosed} of {len(gaps)}")
+    for c_ in (curtain or []):
+        wall[max(0, int(round(c_['y0'] / 1000 * KV))):int(round(c_['y1'] / 1000 * KV)) + 1, max(0, int(round(c_['x0'] / 1000 * KH))):int(round(c_['x1'] / 1000 * KH)) + 1] = True
+        log(f"§RASTER_ROOMS85_CURTAIN x={c_['x0']:.0f}..{c_['x1']:.0f} y={c_['y0']:.0f}..{c_['y1']:.0f} (a glazed wall closes the rooms)")
     return wall, R
 
 

@@ -29,7 +29,8 @@ if chains:
         one = [c for c in C['chains'] if c['dir'] == d and len(c['segs']) == 1 and c['segs'][0].get('v')]
         return max(one, key=lambda c: c['segs'][0]['v']) if one else None
     h, v = top('H'), top('V')
-    if h and v: frame = dict(x0=h['segs'][0]['L'], y0=v['segs'][0]['L'], sx=sc['H'], sy=sc['V'], cdpi=cdpi, W=h['segs'][0]['v'], Dp=v['segs'][0]['v'])
+    # §85: a V chain is read rotated, its segments run in ticks_rot; its first page row is ticks_y[0] (DE-1: 751, not segs[0].L 719 = 443 mm off)
+    if h and v: frame = dict(x0=h['segs'][0]['L'], y0=(v['ticks_y'][0] if v.get('ticks_y') else v['segs'][0]['L']), sx=sc['H'], sy=sc['V'], cdpi=cdpi, W=h['segs'][0]['v'], Dp=v['segs'][0]['v'])
     log(f"§WORD_FRAME {name} " + (f"origin px=({frame['x0']},{frame['y0']}) @ {cdpi} dpi, house {frame['W']} x {frame['Dp']} m, {frame['sx']:.2f} / {frame['sy']:.2f} px/m" if frame else 'no overall chain pair: positions stay in px'))
 for key, (t, x, y, w, h_, conf) in hits:
     cx, cy = x + w / 2, y + h_ / 2; msg = f"§WORD {key} page={name} px=({cx:.0f},{cy:.0f}) @ {dpi:g} dpi conf={conf:.0f}"

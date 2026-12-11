@@ -6,6 +6,8 @@
 import sys, os, json, re, subprocess, tempfile
 import numpy as np
 from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from raster_body import anchor_chains, body   # §85 the one owner of the plan body frame
 def log(*a): print(*a, flush=True)
 work, vwork = sys.argv[1], sys.argv[2]
 DICT = json.load(open(sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'types', 'reserved_words.json')))['entries']
@@ -33,8 +35,9 @@ def find_words(img):
 C = json.load(open(os.path.join(work, 'chains.json'))); img = Image.open(C['clean']).convert('L'); g = np.asarray(img).astype(int); ink = g < C['otsu']; H, W = ink.shape
 KH, KV = C['scale_px_per_m']['H'], C['scale_px_per_m']['V']
 gh = max([c for c in C['chains'] if c['verdict'] == 'GREEN' and c['dir'] == 'H'], key=lambda c: len(c['segs'])); gv = max([c for c in C['chains'] if c['verdict'] == 'GREEN' and c['dir'] == 'V'], key=lambda c: len(c['segs']))
-# the house's outer NW corner in page px: the first READ segment of the overall chains (as raster_emit's BW / BD)
-X0 = min(s['L'] for s in gh['segs']); Y0 = min(s['L'] for s in gv['segs'])
+# the house's outer NW corner in page px: the ONE owner of the plan body frame (raster_body, as the walls / openings / fixtures / rooms use).
+# §85: NOT the chains' segment `L`: a V chain is read rotated and its segments run in ticks_rot, 32 px off its page rows (ticks_y) on DE-1 = 443 mm.
+_, _ah, _av = anchor_chains(C); X0, _X1, Y0, _Y1 = body(_ah[0], _av[0])
 mm = lambda px, py: ((px - X0) / KH * 1000, (py - Y0) / KV * 1000); px_ = lambda x, y: (X0 + x * KH / 1000, Y0 + y * KV / 1000)
 log(f"§VOID_FRAME plan page {W}x{H}: outer NW corner px ({X0},{Y0}), {KH:.2f} / {KV:.2f} px/m")
 hits = find_words(img)
