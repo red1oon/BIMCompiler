@@ -19,7 +19,7 @@ Ask the owner only a genuine §5 decision; mark that item ⛔ with the one quest
 re-run their probe only to take a before-number.
 **Order (one item per PR, each: spec stub here → witness that names the issue → bim-ootb worktree → PR → ✅ with its § line):**
 1. ✅ WI-0 `§MEM_LEDGER` (done 2026-12-11, W-LEDGER PASS) → 2. ✅ WI-1 (#3909 + #3912, Hospital heap −422 MB) release the `meshCache` batch-only duplicates (~400 MB
-Hospital [M]) → 3. WI-4 build the missing range-read producer (~229 MB Hospital [M]; hosts answer Range ✅ 4a) ← NEXT → 4. WI-2 weld
+Hospital [M]) → 3. WI-4 build the missing range-read producer (~229 MB Hospital [M]; hosts answer Range ✅ 4a; range producer FALSIFIED → redesigned as drop-after-stream) ← NEXT → 4. WI-2 weld
 (−19.7 % verts civil [M]) → 5. WI-3 Int16 normals (look risk: one look, then witness) → 6. WI-5 / WI-6 (need §5 decisions) → 7. WI-7.
 **LOADING track** (same rules; numbers = film 6 `scripts/film_shoulders_giants/logs/measure.log`, Hospital, cold, local static server,
 RTX 4060 laptop, 2026-12-10): `§LOAD_TO_INTERACTIVE meta=1.7s boxes=9.7s first_mesh=10.1s all_meshes=25.7s` · while meshes stream a page
@@ -54,6 +54,7 @@ appends a one-line pointer to §0.1 (date · file§ · number). A new study that
 - 2026-12-11 · this file WI-0 ✅ · Hospital §MEM_LEDGER (GC-settled) heap 1,599.8 MB; cacheOnly 349.5 + BVH 50.5 MB; stored 14.59 M vs scene-buffer 30.43 M verts; 123 MB residual unnamed
 - 2026-12-11 · this file WI-1 P1 ✅ · silhouette refiner budget is global + never reset (re-decode came back unrefined); BVH reorders cached index in place
 - 2026-12-11 · this file WI-1 ✅ · Hospital GC-settled heap 1,600.2 → 1,177.8 MB with §MC_RELEASE (KEEP vs FREE, same build)
+- 2026-12-11 · this file WI-4 · httpvfs worker caches every chunk, no eviction → range reads would move ~229 MB into a worker, not free it; redesigned as drop-after-stream
 
 Owner request: red1, 2026-12-11. Sources are cited as `file:line`, commit hash, or `bim-ootb origin/main @ 5038e6d5d`.
 A number marked **[M]** is measured in a cited log. **[E]** is an estimate from our own fit. **[?]** is unknown.
@@ -331,7 +332,37 @@ before and after; the shipped `§` lines are read first (PRIMAL LAW 3); visual c
   `Access-Control-Request-Headers: range` → 200, `access-control-allow-headers: range`. GitHub Pages: `206`, `content-range`
   on a real asset (`viewer/lib/sql-wasm.wasm`). Note: the `bim-ootb-live` bucket lists no `buildings/Hospital*` object, and
   GitHub Pages serves no Hospital DB (404), so the Range witness runs against the `bim-ootb` bucket or a local server.
-- **▶ NEXT = WI-4b** (below).
+- **⚠ WI-4b PREMISE FALSIFIED BY CODE READ (2026-12-11) — do not build the range producer as specced below.** The vendored
+  httpvfs worker (`viewer/lib/sqlite.worker.js`, `LazyUint8Array.getChunk`) stores every fetched chunk in `this.chunks[...]` and
+  never evicts. A full stream reads nearly every geometry page, so ~229 MB would move from the page heap into the WORKER's memory
+  — same tab, same renderer process. `performance.memory` (page isolate only) would show a drop the tab never got: a proxy measured
+  wrong. Patching the minified vendored lib to bound it is not acceptable (one copy, one version).
+- **WI-4 REDESIGN — DROP-AFTER-STREAM (spec, same day, before code).** Facts it rests on:
+  1. sql.js keeps the DB file in emscripten MEMFS as a JS typed array (`common/lib/sql-wasm.js`: node data `a.Ha`, grown with
+     `new Uint8Array`), and `Database.close()` unlinks it (`sa("/"+this.filename)`). So `A.libDb.close()` lets GC reclaim the
+     image — unlike the SQLite page cache inside WASM memory, which is small and never shrinks.
+  2. After WI-1, what still needs the geometry DB once streaming ends is ENUMERABLE: (a) `geoFor` misses for batch-only hashes —
+     serve them by COPYING the slot range out of the BatchedMesh (exact: W-MC-SLOT proved batch == decode for all 38,006 slots),
+     via a `hash → (bm, slot)` index built at `§MC_RELEASE`; (b) whole-DB features — section cut + elevation (`grid_overlay.js:613,
+     :701`), save fold (`scene.js:994-1015`), open-merge (`scene.js:1337-1465`), IFC export (`export_menu.js:31`,
+     `ifc_export_shared.js`), door real XY (`nf_tree_lens.js:750`, `rule_checklist.js:866`), road panels (`cpe_road_panels.js:22`),
+     a tools.js lookup (`:43`), the civil ROW outline fallback (`streaming.js` `§CIVIL_REF_LOOK`), `clash_narrow` transient fetch,
+     city archetype swaps (`city.js`); (c) a re-stream (TM / x-ray: `clearStreamed` + `streamBuilding`).
+  *Design:* `A.ensureLibDb()` → Promise of the geometry DB: resident → resolve now; dropped → re-open from the IndexedDB copy
+  already written on first load (`_checkCache(geoUrl)`; Hospital 229 MB < the 400 MB cache cap), else network — logs
+  `§GEO_DB_REOPEN source= ms= bytes=`. Each (b) caller awaits it (they are user actions: a click, a menu, a save). The stream path
+  (c) awaits it before its first fetch. `A._geoDbDrop(reason)` after `§MC_RELEASE` + the BVH chain: close + null `A.libDb`, log
+  `§GEO_DB_DROP bytes= heapBeforeMB=`. Split pair only (a monolith's `A.db` holds metadata too and is never dropped). `?geoKeep=1`
+  keeps the old behaviour for the witness A/B. Phones gain the most (no second copy of the geometry at all after load).
+  *Cost:* a re-stream or a whole-DB feature pays one re-open (IndexedDB read of ~229 MB, time to be MEASURED) and the heap is back
+  up while it is open; a feature that is done may drop it again (same rule).
+  *Witness W-GEO-DROP:* KEEP vs DROP, two cold isolated loads, GC-settled `§MEM_LEDGER` (sqlite `geo` share → 0) and heap drop
+  ≥ 85 % of KEEP's `geo` page image; picks + slot copies identical; a section cut + a save round trip + a TM re-stream each work
+  after the drop and log `§GEO_DB_REOPEN`; `source=network` on the second open of a cached building → WRONG (it was cached).
+  OPEN, measured not guessed: the re-open time on Hospital, and whether `geoBuf` (the fetched ArrayBuffer) is retained anywhere
+  else (if it is, closing frees nothing — the ledger will show it).
+- **▶ NEXT = WI-4 drop-after-stream** (above), parts: P1 `geoFor` from the batch + `ensureLibDb` + callers awaiting it (no drop;
+  everything identical) → P2 the drop.
 - Step 4b: build the missing producer: create the httpvfs worker, set `A._useRangeStream` and `A._rangeDb`, keep metadata
   (`A.db`) sync as the existing branch at `streaming.js:372` expects. The geometry DB then never enters the heap.
 - Gain: the geometry DB image: Hospital geo.db 228.6 MB **[M]**. Civil: DB 396–631 MB against a 3.4–3.8 GB heap, so
