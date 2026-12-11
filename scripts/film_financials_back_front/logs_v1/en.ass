@@ -1,0 +1,27 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: F,DejaVu Sans,46,&H00B4F0FF,&H00FFFFFF,&H90000000,&H00000000,0,0,0,0,100,100,0,0,1,2.6,0,2,260,260,48,1
+Style: M,DejaVu Sans,46,&H00FFE6B4,&H00FFFFFF,&H90000000,&H00000000,0,0,0,0,100,100,0,0,1,2.6,0,2,260,260,48,1
+Style: Credit,DejaVu Sans,30,&H00DDDDDD,&H00FFFFFF,&H90000000,&H00000000,0,1,0,0,100,100,0,0,1,2,0,8,200,200,36,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:05.24,M,cover#0,0,0,0,,Financials ERP, fully web based. A glimpse of the back, and the front.
+Dialogue: 0,0:00:09.47,0:00:18.29,M,files#0,0,0,0,,The whole ERP is one web page and one SQLite file. No application server, no database server in this recording.
+Dialogue: 0,0:00:25.09,0:00:32.45,M,dict#0,0,0,0,,Behind it sits iDempiere's own dictionary, one thousand and four tables, read by one generic engine.
+Dialogue: 0,0:00:38.01,0:00:43.08,M,tenants#0,0,0,0,,In this check four companies share the file, and each one sees only its own books.
+Dialogue: 0,0:00:49.97,0:00:59.02,M,match#0,0,0,0,,The matching form now lists only your company's documents, four invoices here, not the eight in the whole file, as iDempiere does.
+Dialogue: 0,0:01:06.34,0:01:13.18,M,period#0,0,0,0,,Whether a document may be reversed follows your company's own calendar, not another company's closed month.
+Dialogue: 0,0:01:18.68,0:01:23.26,M,reqpost#0,0,0,0,,A completed requisition is now posted, as iDempiere posts it.
+Dialogue: 0,0:01:30.38,0:01:39.10,M,kanban#0,0,0,0,,On the task board a card moves between priorities, and a completed document refuses to move, with iDempiere's own message.
+Dialogue: 0,0:01:46.42,0:01:52.69,M,parity#0,0,0,0,,Before any change ships, it is run beside the real iDempiere, and no new difference is allowed.
+Dialogue: 0,0:01:53.84,0:02:03.89,M,honest#0,0,0,0,,Not yet: commitment posting for orders, one comparison that still fails in its own harness, and five demo companies with no accounting setup of their own.
+Dialogue: 0,0:02:05.05,0:02:07.60,M,invite#0,0,0,0,,Still on trial. Testers are welcome.
+Dialogue: 0,0:02:08.76,0:02:10.53,M,end#0,0,0,0,,The link is on the screen.
+Dialogue: 0,0:02:14.46,0:02:22.36,Credit,,0,0,0,,Voices: AI-generated (Kokoro, local)  ·  Script directed by red1

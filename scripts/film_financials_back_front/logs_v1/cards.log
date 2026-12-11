@@ -1,0 +1,23 @@
+§FILM_GUIDE url=https://red1oon.github.io/BIMCompiler/ERPUserGuide/#8-financial-reporting http=200 anchor=Y
+§CARD beat=cover card overflow=0 text widths(glink,lic,t1)=[1763] cols_bottom=0 (the caption band is the bottom 150 px)
+§CARD beat=files stills=42 font=30px rows_shown=10 top_at_end=0 lower=login typed="$ ls -lh erp/idempiere.html erp/ad_seed.db"
+§CARD beat=dict stills=66 font=30px rows_shown=10 top_at_end=0 lower=so typed="$ sqlite3 -readonly erp/ad_seed.db "SELECT count(*) FROM ad_table""
+§CARD beat=tenants stills=51 font=30px rows_shown=10 top_at_end=0 lower=tb typed="$ node erp/tests/witness_repscope.js | grep VERDICT"
+§CARD beat=match stills=65 font=30px rows_shown=10 top_at_end=1 lower=match typed="$ node erp/tests/witness_matchscope.js | grep -E 'CHECK|VERDICT'"
+§CARD beat=period stills=72 font=30px rows_shown=10 top_at_end=0 lower=inv typed="$ node erp/tests/witness_periodscope.js | grep -E 'CHECK P[12] |VERDICT'"
+§CARD beat=reqpost stills=50 font=30px rows_shown=10 top_at_end=0 lower=req typed="$ node erp/tests/witness_reqpost.js | grep VERDICT"
+§CARD beat=kanban stills=71 font=30px rows_shown=10 top_at_end=0 lower=kb_move+kb_refuse typed="$ node erp/tests/witness_kanban_field.js | grep -E 'KF[23] a |VERDICT'"
+§CARD beat=parity stills=72 font=30px rows_shown=10 top_at_end=0 lower=parity_card typed="$ grep -o '§BUMP_PARITY mode.* known=[^ ]*' evidence/bump_2026-12-11.log"
+§CARD beat=honest card overflow=0 text widths(glink,lic,t1)=[] cols_bottom=0 (the caption band is the bottom 150 px)
+§CARD beat=invite card overflow=0 text widths(glink,lic,t1)=[] cols_bottom=0 (the caption band is the bottom 150 px)
+§CARD beat=end card overflow=0 text widths(glink,lic,t1)=[1203,1201] cols_bottom=872 (the caption band is the bottom 150 px)
+§CARD_Z state=login zoom=1.45x over the page's CSS pixels, shown 1859x430 of 1880x430 available (fills 100%)
+§CARD_Z state=tb zoom=2.03x over the page's CSS pixels, shown 787x430 of 1880x430 available (fills 100%)
+§CARD_Z state=match zoom=1.73x over the page's CSS pixels, shown 1214x430 of 1880x430 available (fills 100%)
+§CARD_Z state=so zoom=1.52x over the page's CSS pixels, shown 1880x144 of 1880x430 available (fills 100%)
+§CARD_Z state=inv zoom=2.45x over the page's CSS pixels, shown 1880x416 of 1880x430 available (fills 100%)
+§CARD_Z state=req zoom=1.93x over the page's CSS pixels, shown 1484x430 of 1880x430 available (fills 100%)
+§CARD_Z state=kb_move zoom=1.68x over the page's CSS pixels, shown 1880x425 of 1880x430 available (fills 100%)
+§CARD_Z state=kb_refuse zoom=2.68x over the page's CSS pixels, shown 1880x59 of 1880x430 available (fills 100%)
+§CARD_T fonts=[30] pty_cols=102 strip_cols=102 scroll_stills=1 (one row every 6 frames) in_depth=Cutting ERP Bloat
+§CARDS_DONE beats=12 pngs=492 key_stills=471 return_stills=8 card_overflow=0
