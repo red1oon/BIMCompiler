@@ -11,7 +11,8 @@ Next: read each L row's paper (web-fetch), quote it, mark READ; red1 picks the a
 *"I think a film 2 hrs ago covered a bit on mobile"* · *"Ah yes, the walk story is not told. Can we use it to explore in depth how when AI has no
 learning its blind spot will need lots of analogies that it can relate to? Go deeper from the LLM basis ie how LLM training model tackles that. Or u
 can suggest along such?"* · *"When i was trying to ask it to reverse the right from left, it could not. And that is example of frustrating moments user
-has, thinking that the sentence is clear but the AI does not respond accordingly"*
+has, thinking that the sentence is clear but the AI does not respond accordingly"* · *"It kept asking me to give a physical descriptoin which has
+no impact as AI is not physical, and is a like blind person needing some walking stick or Braille code"*
 
 ## §ROWS — the case, first-hand (read 2026-12-11, bim-compiler origin/master)
 | row | fact | source |
@@ -22,6 +23,8 @@ has, thinking that the sentence is clear but the AI does not respond accordingly
 | W4 | the phone diagnostic, Android Chrome: still α=294.9° · right α=261.6° (Δ=−33.3) · left α=337.5° (Δ=+42.6) → "Confirms W3C convention" | same file §Phone Diagnostic |
 | W5 | "Search for existing solutions before debugging from first principles. A-Frame solved this in 2016." · "Deploy what you test … Wasted 4 sessions." | same file §Lessons Learned 4, 6 |
 | R1 | red1's experience: he asked it to reverse right and left; "it could not" — the sentence seemed clear, the AI did not respond accordingly | red1, 2026-12-11 (asks above) |
+| R2 | it kept asking red1 for a PHYSICAL description (what he saw, which way it turned) — words that had no effect, because it is not physical; it was like a blind person who needs a walking stick or Braille | red1, 2026-12-11 (asks above) |
+| I2 | the Braille was the phone diagnostic (W4): the turn written as numbers it can read — right turn, alpha falls 33.3; left turn, alpha rises 42.6. A description in words could not settle it; a reading did. The walking stick = the instrument that touches the world for it (a log line, a witness). | I (from R2 + W4) |
 | I1 | our reading of W1–W5 (argument, not a measured fact): the AI DID do what the sentence said — it reversed the sign, four ways, and its own tests passed. The reversal was being undone every frame by code the sentence never named. It answered the sentence; it could not see the phone. | I (from W1–W4) |
 
 ## §ROWS — the LLM basis (UNREAD: from memory, each must be read first-hand and quoted before it is voiced)
@@ -38,3 +41,7 @@ has, thinking that the sentence is clear but the AI does not respond accordingly
 Analogy as the BRIDGE and the TRAP, measurement as the check: the AI reaches into a blind spot by the nearest familiar pattern ("reversed → flip the
 sign"); here that pattern passed every test it could run, and only one reading on a real phone (W4) settled it. The user's side (R1): a clear sentence
 is not a clear world — the words were obeyed, the cause was outside them. Working title: *How Does AI Think? Part 3: The Blind Spot*, ~5 min.
+**red1's image (R2) is the spine:** a blind person does not need a better description of the room; they need a walking stick and Braille. Our sticks
+and Braille = instruments that turn the world into something it can read (W4's alpha readings, § log lines, witnesses). Arc: the clear sentence (R1)
+→ the physical descriptions that changed nothing (R2) → four fixes that passed its own tests (W3) → one reading from the phone, the Braille (W4) →
+the real cause, frame order (W2) → how LLMs reach a blind spot by analogy, and where analogy fails (L1–L5, once read) → the stick and the Braille.
