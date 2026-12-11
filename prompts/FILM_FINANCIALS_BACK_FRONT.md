@@ -23,7 +23,7 @@
 | S4 | `node erp/tests/witness_periodscope.js` P1/P2 + VERDICT | the period test follows the company's calendar |
 | S5 | `node erp/tests/witness_reqpost.js` VERDICT | a completed requisition is posted as legacy |
 | S6 | `node erp/tests/witness_kanban_field.js` VERDICT (+ the KF3 refusal text) | Kanban move on a list field; completed card refused |
-| S7 | `grep '§BUMP_PARITY ' ~/.cache/bim_bridge/bump_parity_20261210231421_279568.log` (recorded 2026-12-11 against the local pilot) | the legacy gate before shipping |
+| S7 | `grep '§BUMP_PARITY ' scripts/film_financials_back_front/evidence/bump_2026-12-11.log` (the press's own lines, recorded 2026-12-11 against the local pilot; the bridge's verdict lines beside it in `evidence/bridge_verdicts_2026-12-11.log`) | the legacy gate before shipping. **Exact claim:** the gate ran 2 bridge witnesses; `new=[]` (no NEW difference); `M3:HARNESS-FAIL` is a KNOWN harness failure listed in `scripts/bump_parity.json` — so the voice says "no new difference", never "identical to iDempiere", and the honesty card names the known M3 harness failure |
 | S8 | `ls -lh erp/idempiere.html erp/ad_seed.db` + the static file server the recorder itself uses | "a web page and a file; no app or database server in this recording" |
 | R1 | the owner's ask (§0) | title |
 | L1–L4 | legacy source READ this lane: `MPeriod.java:106-115,981-997`, `apps/form/Match.java:371-372`, `acct/Doc_Requisition.java:121-152`, `org.red1.ninja …/MKanbanCard.java:159-171` | last card prior art |
@@ -40,8 +40,8 @@ A typed line shows its REAL output from the facts run; the build refuses (guard)
 | 5 | `node erp/tests/witness_periodscope.js \| grep -E 'P1\|P2\|VERDICT'` | the Document Action list of a completed invoice | "Whether a document may be reversed depends on your company's own calendar, not on another company's closed month." | S4 |
 | 6 | `node erp/tests/witness_reqpost.js \| grep VERDICT` | a Requisition record showing Posted after completion | "A completed requisition is now posted, exactly as iDempiere posts it." | S5 |
 | 7 | `node erp/tests/witness_kanban_field.js \| grep -E 'KF[0-9]\|VERDICT'` | Kanban board grouped by Priority: the card in its new column; then the refusal message on a completed order | "On the task board a card moves between priorities, and a completed document refuses to move, with iDempiere's own message." | S6 |
-| 8 | `grep '§BUMP_PARITY ' <the 2026-12-11 log>` | (front = the same board, held) or a small card "recorded 2026-12-11" | "Before any change ships, the real iDempiere is run beside it; nothing new may differ." | S7 |
-| 9 | — | honesty card "What is not proven yet" | one sentence: e.g. "Not yet: commitment posting for orders, and two demo companies with no books of their own." | FINANCIALS_GROUNDING §Q-ANSWERS open list |
+| 8 | `grep '§BUMP_PARITY ' evidence/bump_2026-12-11.log` | (front = the same board, held) or a small card "recorded 2026-12-11" | "Before any change ships, it is run beside the real iDempiere, and no new difference is allowed." | S7 |
+| 9 | — | honesty card "What is not proven yet" | one sentence: e.g. "Not yet: commitment posting for orders, one legacy comparison that still fails in its own harness, and two demo companies with no books of their own." | FINANCIALS_GROUNDING §Q-ANSWERS open list |
 | 10 | — | trial invitation card: "Still on trial. Testers are welcome. Please contact red1org@gmail.com" | the first two sentences | house style |
 | 11 | — | LAST CARD: prior art L1–L4 (what each taught); credentials = #3900 #3901 #3904 + the verdict lines from facts; parity line S7 with date; key-sound credit; synthetic voice; guide link; MIT licence + red1org@gmail.com | "The link is on the screen." | house style |
 "In depth:" lower caption where a beat touches an existing film, only for files present in `~/Videos` (e.g. "In depth: Cutting ERP Bloat" on beat 2).
