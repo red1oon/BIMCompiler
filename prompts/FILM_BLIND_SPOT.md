@@ -1,0 +1,40 @@
+# ⚠ DO NOT REMOVE — Scope: film "How Does AI Think? Part 3: The Blind Spot" (series row after 8.2; replaces the separate 8.3 Mobile film — 8.2 already
+# told the path to the PWA and the phone program). FILM STYLE 2 (prompts/FILM_NARRATION.md ▶ PLAYBOOK D; SQLite = 'S Q Lite'), story method
+# prompts/FILM_VIBE_TO_WITNESS.md §PLAYBOOK. Builder (when built): copy scripts/film_what_goes_back_out/. Read the log after every run; a beat is
+# voiced only from a § line or a sources.log row. History only on the cards.
+
+## ▶ RESUME HERE
+**STATUS (2026-12-11): spec v0 — asks + first-hand rows written; the LLM rows (L*) are NOT YET READ first-hand (listed from memory, marked UNREAD).
+Next: read each L row's paper (web-fetch), quote it, mark READ; red1 picks the angle (§ANGLE); then §SCRIPT v1.**
+
+## The asks (red1, 2026-12-11, verbatim, in order)
+*"I think a film 2 hrs ago covered a bit on mobile"* · *"Ah yes, the walk story is not told. Can we use it to explore in depth how when AI has no
+learning its blind spot will need lots of analogies that it can relate to? Go deeper from the LLM basis ie how LLM training model tackles that. Or u
+can suggest along such?"* · *"When i was trying to ask it to reverse the right from left, it could not. And that is example of frustrating moments user
+has, thinking that the sentence is clear but the AI does not respond accordingly"*
+
+## §ROWS — the case, first-hand (read 2026-12-11, bim-compiler origin/master)
+| row | fact | source |
+|---|---|---|
+| W1 | 21 Apr 2026 11:29 — "Compass: negate azimuth (was reversed left/right)"; lesson written that day: "Compass azimuth is inverted — `(heading - trueNorth)` gives reversed pan. Need negative" | `82285eb80` [S207]; `prompts/done/S207_mobile_ux_viewer.md` L16, L50 |
+| W2 | 21 Apr 2026 21:04 — "OrbitControls.update() overwrites camera.quaternion every frame, fighting the DeviceOrientationEvent quaternion. The formula was always correct (confirmed by phone diagnostic …)" | `88c49ce64` [S208] |
+| W3 | "All 4 formula attempts (sin/cos, delta, custom quaternion, Three.js DOC) produced correct node tests" · "Node tests can't reproduce `controls.update()` overwriting the quaternion" · "The reversal looked like an alpha convention problem (CW vs CCW) but was actually a frame-ordering problem" | `prompts/done/S208_walk_orientation_fix.md` §Why it was hard to find |
+| W4 | the phone diagnostic, Android Chrome: still α=294.9° · right α=261.6° (Δ=−33.3) · left α=337.5° (Δ=+42.6) → "Confirms W3C convention" | same file §Phone Diagnostic |
+| W5 | "Search for existing solutions before debugging from first principles. A-Frame solved this in 2016." · "Deploy what you test … Wasted 4 sessions." | same file §Lessons Learned 4, 6 |
+| R1 | red1's experience: he asked it to reverse right and left; "it could not" — the sentence seemed clear, the AI did not respond accordingly | red1, 2026-12-11 (asks above) |
+| I1 | our reading of W1–W5 (argument, not a measured fact): the AI DID do what the sentence said — it reversed the sign, four ways, and its own tests passed. The reversal was being undone every frame by code the sentence never named. It answered the sentence; it could not see the phone. | I (from W1–W4) |
+
+## §ROWS — the LLM basis (UNREAD: from memory, each must be read first-hand and quoted before it is voiced)
+| row | claim to check | source to read |
+|---|---|---|
+| L1 | training = predicting the next word over large text; a model knows what was written down | GPT-3 paper (Brown et al. 2020, "Language Models are Few-Shot Learners") or an Anthropic/OpenAI explainer |
+| L2 | examples in the prompt let a model do a new task without retraining (in-context / few-shot) | Brown et al. 2020 |
+| L3 | LLMs solve analogy problems at roughly human level | Webb, Holyoak, Lu 2023, Nature Human Behaviour, "Emergent analogical reasoning in large language models" |
+| L4 | change a familiar task slightly and performance drops: the familiar version is answered ("reciting") | Wu et al. 2023, "Reasoning or Reciting? … Counterfactual Tasks" |
+| L5 | "reversal curse": trained on "A is B", often fails "B is A" — an ECHO of left/right, NOT the same thing (say so on the card) | Berglund et al. 2023, "The Reversal Curse" |
+| L6 | text has no body: frame of reference (whose left? screen, phone, compass, camera) is something a person holding the phone knows and the text does not say | needs a source (grounding / embodiment literature) — or voice it as I, our argument |
+
+## §ANGLE (proposed to red1 2026-12-11; red1 to pick)
+Analogy as the BRIDGE and the TRAP, measurement as the check: the AI reaches into a blind spot by the nearest familiar pattern ("reversed → flip the
+sign"); here that pattern passed every test it could run, and only one reading on a real phone (W4) settled it. The user's side (R1): a clear sentence
+is not a clear world — the words were obeyed, the cause was outside them. Working title: *How Does AI Think? Part 3: The Blind Spot*, ~5 min.
