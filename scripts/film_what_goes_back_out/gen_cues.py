@@ -19,8 +19,8 @@ cards = [
       say=['M: The ERP, the Viewer, and now the Modeller. The hardest part of the Trilogy.']),
  dict(kicker='1863  ·  DON QUIXOTE', headline='tilting at windmills', source='Gustave Doré, Don Quixote Part 1, Ch. 8 (1863) · public domain, Wikimedia Commons',
       media={'type': 'still', 'path': PD + 'dore_windmills_VII.jpg', 'crop': '3096:1741:0:800', 'push': True},
-      say=['F: Is the Holy Grail real? Will he ever reverse engineer Revit?',
-           'M: That is the Modeller. And this is how AI is helping us code it, in the same kernel as the other two.',
+      say=['F: Is the Holy Grail real? Can we really take on a giant like Revit?',   # red1's confirmed sentence (#1819)
+           'M: Will he ever reverse engineer Revit? That is the Modeller. And this is how AI is helping us code it, in the same kernel as the other two.',
            'M: A PWA, local first: it installs from a link, and your work stays on your own machine.']),
  dict(kicker=f'{mon(D["G1"])}  ·  THE STRATEGY', headline='assemble and hand off', media=video(P + 'p_strategy.mp4'),
       source='prompts/MODELLER_MASTER.md §STRATEGY-ASSEMBLE-HANDOFF ("leave fine detail creative authoring to those models that users are familiar with")',

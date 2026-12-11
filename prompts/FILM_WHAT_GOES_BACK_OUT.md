@@ -4,7 +4,7 @@
 # or a sources.log row. History only on the cards; the one forward line is red1's own hope, voiced as his (card 13).
 
 ## ▶ RESUME HERE
-**STATUS (2026-12-11): v1 BUILT — `~/Videos/The_Hardest_Part_Of_The_Trilogy_EN_v1_2026-12-11.mp4` (4:26, 18 cards) + `…_v1_phone.mp4`, all witnesses green (§BUILD RESULT v1 at the END). Next: red1 watches it once, gives notes → v2.** Opener = Don Quixote charging the windmills (§CLIPS v2, public domain, no recording) with red1's line "Is the Holy Grail real? Can we really …" — its ending is red1's to confirm.** Then: sources.sh (every row
+**STATUS (2026-12-11): v1 BUILT — `~/Videos/The_Hardest_Part_Of_The_Trilogy_EN_v1_2026-12-11.mp4` (4:26, 18 cards) + `…_v1_phone.mp4`, all witnesses green (§BUILD RESULT v1 at the END). Next: red1 watches it once, gives notes → v2.** Card 2 (Don Quixote) voices red1's confirmed line "Is the Holy Grail real? Can we really take on a giant like Revit?" then his "Will he ever reverse engineer Revit?". Build steps:
 below as a `git show` / `gh` / grep line) → figures.py → gen_cues.py → voice → voice_asr → diagrams → train → film_checks → film_asr (PLAYBOOK D).
 Parent notes: `prompts/FILM_HOW_DOES_AI_THINK.md` §FILM 9 SEED. The export fix itself is NOT this lane: `prompts/MODELLER_MASTER.md` §EXPORT-SHAPE
 (assigned by red1 to a Modeller session, 2026-12-11) — the film only TALKS about it; re-read its status on build day and say what it says.
@@ -38,7 +38,7 @@ File:Don_Quijote_Illustration_by_Gustave_Dore_VII.jpg, Part 1 Ch. 8) — re-read
 push-in on the charge (no Revit logo drawn). Optional moving version: *Don Quichotte* (1903, Zecca & Nonguet, Pathé) — PD in the USA per
 silentera.com, France rights "unknown", not on Commons → only with a clear licence.
 **Narration over it — red1's opening line (his words; the end is HIS to finish, the draft completion is marked):** M: *"Is the Holy Grail real?
-Can we really …"* [draft ending, red1 to confirm: "… take on a giant like Revit?"] — it calls back film 4 ("Finding the Holy Grail of ERP").
+Can we really take on a giant like Revit?"* (ending confirmed by red1 2026-12-11: *"yes that is the sentence i agree"*) — it calls back film 4 ("Finding the Holy Grail of ERP").
 Alternates (third-party, red1 records as film 4; uploads by others, NOT the rights-holder): *Life of Brian* "What have the Romans ever done for us?"
 youtube.com/watch?v=QDcturOGF_4 · "Splitters!" youtube.com/watch?v=xRvCwtLLV6I · *Holy Grail* rows C0/C1 below.
 
@@ -72,7 +72,7 @@ youtube.com/watch?v=QDcturOGF_4 · "Splitters!" youtube.com/watch?v=xRvCwtLLV6I 
 ## §SCRIPT v1 (numbers from sources.log via figures.py at build; ~13 voiced cards, 4–5 min)
 | # | kicker · headline | picture | voice |
 |---|---|---|---|
-| 0 | 1863 · DON QUIXOTE · the charge | Doré windmill engraving, slow push-in (§CLIPS v2) | M: Is the Holy Grail real? Can we really … [red1's line; ending to confirm] |
+| 0 | 1863 · DON QUIXOTE · the charge | Doré windmill engraving, slow push-in (§CLIPS v2) | M: Is the Holy Grail real? Can we really take on a giant like Revit? [red1, confirmed] |
 | 1 | BIM-OOTB · A SHORT FILM — "What Goes Back Out · the Modeller" | title; grenade → kernel chip | M: A mighty tool we did not build, used by reading someone else's book. That is the Modeller. F: The third part of the Trilogy? M: Yes. The ERP, the Viewer, and now the Modeller, on one kernel. [G2, L1] |
 | 2 | 27 SEP 2026 · THE STRATEGY · assemble and hand off | two doors: in (Revit/ArchiCAD) → our table → out | M: We decided early: fine design stays in Revit and ArchiCAD. People bring their models to us, and we assemble and hand off the rest. We take any object and mould it further. [G1] |
 | 3 | 18 JUN 2026 · LEARNED FROM OTHERS · two engines in twelve minutes | OpenCascade chip 05:18, FreeCAD solver chip 05:30 | M: On one morning in June, the AI brought in two engines it did not write. OpenCascade, a solid modelling kernel, compiled for the browser. And FreeCAD's sketch solver, twelve minutes later. M: Its own rules said: we do not write a geometry kernel, and we do not lift code whose licence would bind us. [L1, L2, L3] |
@@ -106,7 +106,7 @@ no voice over it, no added captions (its subtitles are on the picture). LICENCES
 |---|---|---|---|---|
 | 0 | 2024 · 3 BODY PROBLEM — Netflix, season 1, episode 5 | the clip, its own sound | — (the clip) | §OPEN v3 T5 |
 | 1 | BIM-OOTB · A SHORT FILM — The Hardest Part of the Trilogy | three blocks ERP · Viewer · Modeller on one kernel bar; Modeller lights last | M: The E R P, the Viewer, and now the Modeller. The hardest part of the Trilogy. | G2 |
-| 2 | 1863 · DON QUIXOTE — tilting at windmills | Doré, push-in | F: Is the Holy Grail real? Will he ever reverse engineer Revit? · M: That is the Modeller. And this is how AI is helping us code it, in the same kernel as the other two. A P W A, local first: it installs from a link, and your work stays on your own machine. | red1 (above), G2 |
+| 2 | 1863 · DON QUIXOTE — tilting at windmills | Doré, push-in | F: Is the Holy Grail real? Can we really take on a giant like Revit? (red1, confirmed, #1819) · M: Will he ever reverse engineer Revit? That is the Modeller. And this is how AI is helping us code it, in the same kernel as the other two. A P W A, local first: it installs from a link, and your work stays on your own machine. | red1 (above), G2 |
 | 3–13 | = §SCRIPT v1 cards 2–12 (strategy · learned from others · grid engine · alien code · drag one grid line · door rides the wall · drawn = recipe · opened = triangles · the other road · the order · in theory) | as v1 | as v1, numbers from figures | as v1 |
 | 14 | 7 DEC 2026 · OTHERS ON THE ROAD — a browser suite, built with AI | two lanes: That Open Platform (open kits, paid platform) · Chili3D (open, alpha, OpenCascade) | M: We are not alone on this road. In December, That Open Company launched a browser suite with a modelling app, built on its open source kits and, in their words, accelerated with AI coding. The platform itself is a paid service. M: Chili 3 D is open source browser CAD on the same Open Cascade engine, still in alpha. F: So is either ready to replace Revit? M: A magazine that covered the launch said the industry will have to establish that for itself. That goes for us too. | P1 |
 | 15–17 | = v1 cards 13–15 (open door, D1, no clip · the pattern · credits incl. Netflix clip, Doré PD, That Open / AEC Magazine named) | | | |
