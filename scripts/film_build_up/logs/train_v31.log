@@ -1,0 +1,51 @@
+§TRAIN_FIT source 16pt
+§PANEL_OVERFLOW source still wider than 1344px at 16pt: "bim-ootb ca1d65635 "support-gate fallback scheduler — solves…"
+§TRAIN_CARD 9 video p_trail1.mp4 ss=0 t=38.50 D=38.50 voice=37.402 gain_db=7.7
+§TRAIN_FIT source 16pt
+§TRAIN_CARD 10 video p_trail2.mp4 ss=0 t=30.48 D=30.48 voice=29.381 gain_db=7.5
+§TRAIN_FIT source 16pt
+§TRAIN_CARD 13 video p_amnesia.mp4 ss=0 t=16.75 D=16.75 voice=15.648 gain_db=7.1
+§TRAIN_FIT source 20pt
+§TRAIN_CARD 14 video p_properly.mp4 ss=0 t=8.31 D=8.31 voice=7.206 gain_db=7.2
+§TRAIN_FIT source 17pt
+§TRAIN_CARD 18 video p_carry.mp4 ss=0 t=19.68 D=19.68 voice=18.577 gain_db=8.0
+§TRAIN_CARD 21 video p_devmap.mp4 ss=0 t=24.78 D=24.78 voice=23.684 gain_db=7.9
+§TRAIN_FIT source 16pt
+§TRAIN_FIT headline 52pt "one "fixed to" relation for the explaining side"
+§TRAIN_CARD 22 video p_next.mp4 ss=0 t=30.42 D=30.42 voice=29.323 gain_db=7.7
+§TRAIN_FIT source 16pt
+§PANEL_OVERFLOW source still wider than 1344px at 16pt: "docs/4DGenerator.md: "the mapping isn't textual, it's physic…"
+§TRAIN_CARD 27 video p_recipe.mp4 ss=0 t=32.34 D=32.34 voice=31.236 gain_db=7.4
+§TRAIN_GUEST_CAPTIONS lines=0 cards=0
+§TRAIN_SUBS lines=82 file=/home/red1/.cache/film_build_up_work/train_subs.ass
+§TRAIN cards=29 T=707.15 out=/home/red1/Videos/The_Dilemma_Of_Ordering_A_Schedule_EN_v3.1_2026-12-11.mp4
+§TRAIN_SLOT 0 play=0.80-17.22 kicker="MR BEAN"
+§TRAIN_SLOT 1 play=17.57-25.86 kicker="HOW DOES AI THINK?  ·  PART 4"
+§TRAIN_SLOT 2 play=26.66-32.53 kicker="26 AUG – 22 NOV 2026  ·  !*#*@^$!"
+§TRAIN_SLOT 3 play=33.33-63.77 kicker="ANOTHER HOLY GRAIL"
+§TRAIN_SLOT 4 play=64.57-101.40 kicker="1959 → TODAY"
+§TRAIN_SLOT 5 play=102.20-131.45 kicker="WHAT THE TOOLS AUTOMATE"
+§TRAIN_SLOT 6 play=132.25-167.46 kicker="WHAT THE RESEARCH AUTOMATES"
+§TRAIN_SLOT 7 play=168.26-179.80 kicker="18 NOV 2026"
+§TRAIN_SLOT 8 play=180.60-191.64 kicker="THE FIRST WALL"
+§TRAIN_SLOT 9 play=192.44-230.95 kicker="MAY – AUG 2026  ·  THE TRAIL, I"
+§TRAIN_SLOT 10 play=231.75-262.25 kicker="NOV 2026  ·  THE TRAIL, II"
+§TRAIN_SLOT 11 play=263.05-288.68 kicker="20 – 22 NOV 2026"
+§TRAIN_SLOT 12 play=289.48-300.44 kicker="26 AUG 2026"
+§TRAIN_SLOT 13 play=301.24-317.99 kicker="AMNESIA"
+§TRAIN_SLOT 14 play=318.79-327.09 kicker="22 NOV 2026"
+§TRAIN_SLOT 15 play=327.89-369.66 kicker="1901 – 1903  ·  THE WRIGHT WAY"
+§TRAIN_SLOT 16 play=370.46-394.60 kicker="WHAT WORKED, 1  ·  22 NOV 2026"
+§TRAIN_SLOT 17 play=395.40-418.38 kicker="WHAT WORKED, 2"
+§TRAIN_SLOT 18 play=419.18-438.86 kicker="WHAT WORKED, 3"
+§TRAIN_SLOT 19 play=439.66-448.57 kicker="WHAT WORKED, 4"
+§TRAIN_SLOT 20 play=449.37-465.66 kicker="FOR A DEVELOPER  ·  A REAL BAKE"
+§TRAIN_SLOT 21 play=466.46-491.26 kicker="FOR A DEVELOPER  ·  WHO DECIDES WHAT"
+§TRAIN_SLOT 22 play=492.06-522.48 kicker="FOR A DEVELOPER  ·  THE NEXT STEP"
+§TRAIN_SLOT 23 play=523.28-542.49 kicker="STILL NOT A GUARANTEE"
+§TRAIN_SLOT 24 play=543.29-588.58 kicker="THE NEW HYBRIDS"
+§TRAIN_SLOT 25 play=589.38-639.52 kicker="OUR REPORT CARD"
+§TRAIN_SLOT 26 play=640.32-663.42 kicker="GOOD ENOUGH, AND EDITABLE"
+§TRAIN_SLOT 27 play=664.22-696.55 kicker="THE RECIPE, AND THE OPEN QUESTION"
+§TRAIN_SLOT 28 play=697.35-706.35 kicker="CREDITS"
+§TRAIN_LOUD I=-16.8 LUFS
