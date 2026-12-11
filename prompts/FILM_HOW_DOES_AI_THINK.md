@@ -200,6 +200,15 @@ New lines:
 Beats moved from Part 1 v0 (cards 10–13), sources H16–H21 above; spine to be written when this part is built: Blender's ceiling (H16) → one web
 page + two databases + SQLite in WASM (H16) → IFC read in the tab by web-ifc WASM (H17) → new axes, new hell: Y-up vs Z-up, the 8.6 m slab, found by
 an independent witness (H18, H19) → anchor ≠ centre found by a log (H20) → far coordinates to 1 mm (H21). Then the series continues with "Mobile".
+**Beat for 8.2 — WHY the jump (red1 "Yes", 2026-12-11; read in the code that day):** SQLite changed where the model is STORED, not how Blender
+SHOWS it. Bonsai can open an SQLite IFC (`ifcopenshell.sql.sqlite`, Dion's prototype 704e27ecc, 16 Jun 2023; Bonsai importer branch
+`create_generic_sqlite_elements`, `import_ifc.py` ~L657, still maintained — a50c8869a, Nov 2025); it reads each shared shape once, then still
+makes ONE Blender object per element (`bpy.data.objects.new`, `import_ifc.py` L869). Cost grows with object count, whatever the store. Our
+record: 46,199 objects loaded in 9.3 min (fork f410e32a1, 30 Oct 2025) · "Non-GN per-element loader stable for 60K buildings" and "GN Collection
+Info >7K objects hangs viewport" (2bb9335ed, 12 Apr 2026). Both ways past it = stop making an object per element: ours, the R-tree viewer
+drawing a million boxes straight to the GPU, "zero Blender objects" (docs/internal/RTree.md, 12 Apr 2026); Dion's, leave Blender for viewing
+— his 11 Apr 2026 plan: "One big vertex buffer + index buffer … No per-object VBOs" (d33055bb7). Once drawing no longer needed Blender objects,
+nothing tied us to Blender → one web page + SQLite in WASM (H16, 20 Apr 2026). History only on the cards (Part 1 rule).
 
 ## §BUILD v1 — Part 1 "It Cannot See": the build spec (2026-12-11, written before the code; resume steps 1–3 done)
 **Step 1 done — the Tao clip (row T0, first-hand).** `~/Videos/simplescreenrecorder-2026-12-11_06.06.29.mp4` (25.75 s) = red1's screen recording of the
