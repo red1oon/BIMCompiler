@@ -51,6 +51,7 @@ appends a one-line pointer to §0.1 (date · file§ · number). A new study that
 - 2026-09-01 · CPE_4D_PERF_MEM_STUDY.md §R12_HOSPITAL_MEM · Hospital heap 1,577 MB; meshCache batch-only 324.8 MB + BVH 50.2 MB; WASM SQLite images 253 MB
 - 2026-10-06 · docs/BrowserScaleBenchmark.md THRESHOLD · heap ≈ 0.173 GB / M verts; road 3.43–3.81 GB peak
 - 2026-12-10 · scripts/film_shoulders_giants/logs/measure.log · Hospital cold load meta 1.7 / boxes 9.7 / all meshes 25.7 s; zoom step up to 3.8 s while streaming
+- 2026-12-11 · MOBILE_PERF.md §NEXT item 2 (cross-referenced late, same parked pattern as §0) · `§DUP_SHELL` blocks 6.5 s BEFORE any box on Hospital (hides 117); owner hit it live on LTU 2026-12-11 ("stuck after meta loading"). dup_shell.js since #2677 (2026-11-07)
 - 2026-12-11 · this file WI-0 ✅ · Hospital §MEM_LEDGER (GC-settled) heap 1,599.8 MB; cacheOnly 349.5 + BVH 50.5 MB; stored 14.59 M vs scene-buffer 30.43 M verts; 123 MB residual unnamed
 - 2026-12-11 · this file WI-1 P1 ✅ · silhouette refiner budget is global + never reset (re-decode came back unrefined); BVH reorders cached index in place
 - 2026-12-11 · this file WI-1 ✅ · Hospital GC-settled heap 1,600.2 → 1,177.8 MB with §MC_RELEASE (KEEP vs FREE, same build)
