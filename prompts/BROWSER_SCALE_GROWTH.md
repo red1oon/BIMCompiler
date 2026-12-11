@@ -34,7 +34,8 @@ deployed then (`§MEP_SMOOTH_NORMALS ms=1914.8`). NEW finding = the next loading
 streaming, frames take ~600–1,100 ms (`§FPS_MODE mean=…`, `[Violation] rAF handler took 864ms`), drawCalls 7,139 at 102,500/122,210,
 every flush repeats `§BILLBOARD_NAME` (a DB lookup) and adds `§INST_RGBA_SPLIT` instanced groups, and DLOD is off (`§DLOD_SKIP
 count=4500 < 5000`). Owner's framing: memory now scales for today's buildings; the visible bottleneck is CANVAS perf (draw calls,
-per-flush work, culling). Profile ONE flush first, then cut draws.
+per-flush work, culling). **Owner picked it FIRST (2026-12-11) → WI-8 in §4: D1 done (#3934, verify merged + live; Pages deploys
+timed out 3× on 2026-12-11 at GitHub's syncing step, #3931 was not live then). NEXT = WI-8 D2 per-frame stream budget, then draw calls.**
 **Bonsai Viewer ideas — status + fit to OUR platform (owner asked 2026-12-11):** his = native C++/WebGPU over a pre-baked read-only
 chunked sidecar, own allocator, GPU memory report; ours = browser JS/WebGL, read-write SQLite (edits, kernel ops, ERP), one main
 thread, no GPU memory query. Principles transfer (proved: WI-1 CPU-copy release ✅ live, WI-4 close-after-load ✅ live); mechanics
@@ -69,6 +70,7 @@ artifact cost a wrong claim on 2026-12-11) · this file is the ONE owner of brow
 - 2026-12-11 · this file WI-1 ✅ · Hospital GC-settled heap 1,600.2 → 1,177.8 MB with §MC_RELEASE (KEEP vs FREE, same build)
 - 2026-12-11 · this file WI-4 · httpvfs worker caches every chunk, no eviction → range reads would move ~229 MB into a worker, not free it; redesigned as drop-after-stream
 - 2026-12-11 · this file WI-4 ✅ · Clinic −115.5 MB, Hospital −228.5 MB (geo DB closed after load); Hospital total 1,600 → 949 MB with WI-1. (IDB-cap claim withdrawn: incognito test artifact)
+- 2026-12-11 · this file WI-8 · Hospital streaming frame = streamTick p50 222 / max 1,203 ms (fixed 2,000-element batch); 4,484 draw calls ≈ scene objects; stream-end tail ran every flush → #3934 (max 1,203 → 423 ms)
 - 2026-12-11 · this file matrix · LTU_AHouse desktop 2,166 → 1,549 MB (WI-1); its 615 MB geo DB stays (over the 400 MB cache cap); phone-path Hospital 842 / LTU 1,477 MB
 
 Owner request: red1, 2026-12-11. Sources are cited as `file:line`, commit hash, or `bim-ootb origin/main @ 5038e6d5d`.
@@ -522,6 +524,50 @@ before and after; the shipped `§` lines are read first (PRIMAL LAW 3); visual c
 - Gain: **[?]**. Bonsai's win was on exporters that write one representation per occurrence. Ours may have none of that.
   Act only if the probe shows a saving. 0 pairs found → `INCONCLUSIVE` as to the exporter population, `PASS` only for the DBs read.
 - Witness: `§MESH_FOLD_PROBE dbs= geoms= foldable= vertsSaved=` per DB.
+
+**WI-8 — the canvas while streaming (owner pick 2026-12-11: "Canvas lag first", ahead of WI-3/§PHONE_AUTO_CULL/WI-4c).**
+- Issue (owner's LIVE LTU log, real GPU): while streaming, `§FPS_MODE mean=` ~600–1,100 ms, `[Violation] rAF handler took 864ms`,
+  `§PROGRESSIVE_FLUSH … drawCalls=7,139` (NB that field is `A.scene.children.length`, not GL draw calls — `streaming.js:2820`),
+  `§BILLBOARD_NAME` repeated every flush, `§DLOD_SKIP count=4500 < 5000`.
+- Code read (bim-ootb `origin/main @ 8ba2d4caf`), before any measurement:
+  - **D1 — stream-end work runs on every progressive flush.** The tail of `A._flushInstanced` (`streaming.js:3747`, `:3753`) says
+    "the model is fully streamed here" and calls `A._billboardAutoBuild()` + `A._photoPrewarm()`. But `_flushInstanced` is ALSO the
+    progressive flush (`streaming.js:2813`: first at 500 elements, then every 5,000). Effects: (a) when a building has no billboard
+    elements (every building but Terminal), `_buildBillboardArt` + `_buildBillboardNamePlate` (`fx_props_staffage.js:1806`, `:1927`)
+    never cache the "absent" answer and re-run two `LIKE` scans of `elements_meta ⋈ element_transforms` per flush; (b)
+    `_photoPrewarm` (`fx_props_staffage.js:1715`) is armed at the FIRST flush (500 elements) via `requestIdleCallback(…,{timeout:8000})`
+    — the rAF chain stays busy while streaming, so the 8 s timeout fires MID-STREAM and `mepSmoothNormals` blocks one frame
+    (owner's LTU: `§MEP_SMOOTH_NORMALS ms=1914.8`; Hospital 4.1–4.3 s in `~/.cache/bim_perf/2026-12-11_wi0/` logs) and smooths only
+    the MEP streamed so far — same Hospital files: `geoms=1573` on one run, `geoms=1979` on another [M]. That is open item 4b's cause.
+  - **D2 — no time budget per frame.** `streamTick` (`streaming.js:2659`) takes a fixed 2,000 elements per rAF frame (500 before the
+    first flush), inside `animate()` (`main.js:1033`) before the render. A frame's cost = decode + bucket of 2,000 elements (+ a flush
+    every 3rd frame) + render.
+- Step 1, measure (throwaway probe, CPU renderer, render ON while streaming): per frame `streamTick` ms, of which `_flushInstanced` ms,
+  render ms, real `renderer.info.render.calls`, scene children. Logged as `§FRAME_SPLIT` + a decile table. CPU-renderer render ms is
+  inflated (swiftshader) and is reported but not judged; calls and stream ms are renderer-independent.
+- Step 2, fix D1 (one PR): the stream-end tail runs only on the final flush (`A.streamIdx >= A.streamQueue.length`), the same
+  condition `§CONTRACT_CHECK` already uses in the same function; `tmResweep` stays per flush (new geometry must obey the TM cursor).
+  Witness **W-STREAM-END-ONCE** (issue: "stream-end work runs mid-stream, so MEP smoothing covers a speed-dependent subset and
+  freezes a streaming frame"): over one Hospital cold load, count `§BILLBOARD_*` lines and the stream index at which `§PHOTO_PREWARM`
+  ran; PASS = prewarm ran after `§CONTRACT_CHECK` and `§MEP_SMOOTH_NORMALS geoms=` equals the MEP-eligible geometry count at stream
+  end on two runs; WRONG = any prewarm before stream end or the two runs' `geoms=` differ; INCONCLUSIVE = no prewarm line seen.
+- Step 3, decided by step 1's numbers, not before: a per-frame time budget for `streamTick` (D2) and/or draw-call reduction.
+- PERF BUDGET: D1 adds no geometry, frees nothing; removes per-flush DB scans and one mid-stream multi-second frame.
+- **RESULT 2026-12-11 (logs `~/.cache/bim_perf/2026-12-11_wi8/`, probe `frame_split.js` there).**
+  - Step 1 `§FRAME_SPLIT` Hospital, `origin/main @ 8ba2d4caf`, CPU renderer, paint sampled 1-in-25 while streaming: 34 streaming
+    frames, `streamTick` p50 **222** / p90 319 / max **1,203 ms** [M] (2,000 elements a frame ≈ 0.11 ms/element), flush 12×,
+    sum 1,340 ms; sampled paint near the end **4,484 draw calls for 4,272 scene objects** (≈ one call per object) [M].
+    NB this Hospital load streams 63,065 elements (`§CONTRACT_CHECK guidMap=63065`), not the 122,210 of the earlier wi0 logs —
+    not investigated here; both before/after runs below use the same files.
+  - Step 2 D1 = bim-ootb **#3934** (`§STREAM_END_ONCE`, final flush only). W-STREAM-END-ONCE: main **WRONG** (`§BILLBOARD_NAME` x12
+    per load, no `§STREAM_END_ONCE`); fix **PASS** (once at 63065/63065, `§BILLBOARD_NAME` x1, prewarm after `§CONTRACT_CHECK`,
+    geoms 1979/1979, red control caught). `§CONTRACT_CHECK` identical before/after. Caveat, measured: on headless main the stream
+    now ends inside the 8 s prewarm timer (render skipped while streaming), so main's prewarm also landed after the end in these
+    runs; mid-stream firing needs a stream > ~8 s (owner's live GPU tab; the pre-#3931 build gave geoms=1573). The fix removes the
+    dependence by construction. Frame split after: streamTick max **1,203 → 423 ms**, p50 unchanged (232 ms).
+  - **Next = D2**: p50 ≈ 230 ms a frame is the fixed 2,000-element batch itself → a per-frame time budget for `streamTick`
+    (witness: streaming frame p90 under budget, same `§CONTRACT_CHECK`, total stream time reported); then draw calls ≈ objects
+    (4,484) — find why progressive flushes leave one object per bucket instead of folding into BatchedMesh.
 
 **Not borrowed.** GPU-driven culling, indirect draw, HiZ, parallel CPU cull (`37fa4e907`, `2f88778c9`, the d33055bb7 plan's
 phase 3, and the 1.06 M-instance 16.3 → 52 fps result of `ed6e8d831`). They cut draw time. Our draw time is not the limit (§1),
