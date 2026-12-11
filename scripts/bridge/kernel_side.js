@@ -51,18 +51,22 @@ async function open({ ootb, session, today, log }) {
     return { ok: true, id: h.id };
   }
   // state from legacy (WS query rows, CamelCase) into the kernel: the rows of one table matching `where`, replaced by legacy's
-  function adopt(table, where, legacyRows) {
-    const cols = new Set(q(`PRAGMA table_info(${table})`).map(c => String(c.name).toLowerCase()));
+  // opts.rename: { LegacyCol: 'kernel_col' } — a legacy read through a VIEW names the key differently (M_Storage.M_Storage_UU = M_StorageOnHand_UU, §G6-d)
+  function adopt(table, where, legacyRows, opts) {
+    const cols = new Set(q(`PRAGMA table_info(${table})`).map(c => String(c.name).toLowerCase())), ren = {};
+    for (const [a, b] of Object.entries((opts && opts.rename) || {})) ren[a.toLowerCase()] = b.toLowerCase();
+    const uuc = table + '_uu', needUU = cols.has(uuc) && ML.keyColsOf(k.q, table).length !== 1;   // a composite-key table is addressed by <table>_uu (model_layer.js Trx.idCol)
     k.db.run(`DELETE FROM ${table} WHERE ${where}`);
-    let n = 0;
+    let n = 0, noUU = 0;
     for (const r of legacyRows) {
-      const o = {}; for (const [c, v] of Object.entries(r)) { const lc = c.toLowerCase(); if (cols.has(lc) && v !== undefined && (v === null || typeof v !== 'object')) o[lc] = typeof v === 'boolean' ? (v ? 'Y' : 'N') : v; }
+      const o = {}; for (const [c, v] of Object.entries(r)) { const lc = ren[c.toLowerCase()] || c.toLowerCase(); if (cols.has(lc) && v !== undefined && (v === null || typeof v !== 'object')) o[lc] = typeof v === 'boolean' ? (v ? 'Y' : 'N') : v; }
       const ks = Object.keys(o); if (!ks.length) continue;
+      if (needUU && o[uuc] == null) noUU++;
       k.db.run(`INSERT INTO ${table} (${ks.join(',')}) VALUES (${ks.map(() => '?').join(',')})`, ks.map(x => o[x])); n++;
     }
-    if (log) log(`§M3_KERNEL_ADOPT table=${table} where="${where}" rows=${n} of legacy ${legacyRows.length}`);
+    if (log) log(`§M3_KERNEL_ADOPT table=${table} where="${where}" rows=${n} of legacy ${legacyRows.length}${needUU ? ' no_uu=' + noUU : ''}`);
     return n;
   }
-  return { k, ML, q, make, act, push, adopt, S, sha: (() => { try { return require('child_process').execFileSync('git', ['-C', ootb, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(); } catch (e) { return '?'; } })() };
+  return { k, ML, q, ootb, commit, make, act, push, adopt, S, sha: (() => { try { return require('child_process').execFileSync('git', ['-C', ootb, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(); } catch (e) { return '?'; } })() };
 }
 module.exports = { open };
