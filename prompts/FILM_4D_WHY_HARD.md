@@ -4,7 +4,22 @@
 # scripts/film_blind_spot/ (v2 graphics kit). Read the log after every run; a beat is voiced only from a § line or a sources.log row. History only on the cards.
 
 ## ▶ RESUME HERE
-**STATUS (2026-12-11): v2 BUILT (solution-oriented: the trail, the Wright way, what worked incl. the BOM, the developer chapter) — `~/Videos/Another_Frustrating_Episode_4D_Scheduling_EN_v2_2026-12-11.mp4` (8:54, 26 cards) + `…_v2_phone.mp4`; all witnesses green (§V2 RESULT at the END). v1 corrected (insulation). Next: red1's notes.**
+**STATUS (2026-12-11, session close): v2 BUILT — `~/Videos/Another_Frustrating_Episode_4D_Scheduling_EN_v2_2026-12-11.mp4` (8:54, 26 cards), PR #1852
+merged. red1 on v2, verbatim: *"It is good but it begs closure."* · *"close up new session will resume film but with a sub task to investigate more wider
+the 4D challenge."***
+**NEXT SESSION ('resume film') = v3 WITH CLOSURE, after one sub-task:**
+1. **Sub-task — investigate the 4D challenge WIDER (read first-hand, quote, add rows; never voice a summary):** (a) how the tools people pay for do it —
+   Synchro 4D, Navisworks TimeLiner auto-attach rules, Bentley, Fuzor, Autodesk Construction Cloud — what they automate and what they leave to the
+   planner; (b) the research line beyond §OUT: reviews of automated BIM-based sequencing (what each family — rules, topology/gravity, constraint
+   satisfaction, genetic algorithms, AI planning/PDDL, knowledge graphs/ontologies such as IfcTask / process ontologies, ML on past schedules — achieved
+   and where it stopped); (c) the newest AI angle: LLM + classical-planner or LLM + solver hybrids, and whether anyone grounds a schedule in a physical
+   check (our "wind tunnel"); (d) what "proper construction process" means to a site engineer and an auditor (DCMA 14-point, method statements, the
+   owner criterion in §Q.20: "valid from a site engineer's point of view") — a CHECKABLE definition of done.
+2. **Then the closure (v3):** the film keeps its open question but ends on a stated answer for THIS project: the definition of done (from 1d), the
+   design step §Q.66 names (durations from install time / crews, locks judged by the crawler's truths), where the shim anchor fits (S5, if the data can
+   be carried), and what the wider field shows is achievable today — each as a row, with the owner's choice marked as his. Replace card 24's
+   question-only ending with "here is the road from here", keep "can a language model nail it alone?" as the last line.
+3. Build per §V2 RESULT (gen_cues_v2.py → a v3 copy; voice cache reused; assembly needs > 590 s, run without a time limit).
 
 ## The ask (red1, 2026-12-11, verbatim)
 *"I rather something that is immensely educational and useful but different in view there are much content in our same context. Our project offers lessons
