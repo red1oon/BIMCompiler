@@ -18,8 +18,8 @@ Ask the owner only a genuine §5 decision; mark that item ⛔ with the one quest
 §R12_HOSPITAL_MEM and `prompts/CIVIL_HIGHWAY_JELAPANG.md` §MEM_GROWTH (M1–M4). Those levers are ALREADY measured: do not re-study them;
 re-run their probe only to take a before-number.
 **Order (one item per PR, each: spec stub here → witness that names the issue → bim-ootb worktree → PR → ✅ with its § line):**
-1. ✅ WI-0 `§MEM_LEDGER` (done 2026-12-11, W-LEDGER PASS) → 2. WI-1 (P1 ✅ #3909; P2 next) release the `meshCache` batch-only duplicates (~400 MB
-Hospital [M]) → 3. WI-4 build the missing range-read producer (~229 MB Hospital [M]; first check the hosts answer Range) → 4. WI-2 weld
+1. ✅ WI-0 `§MEM_LEDGER` (done 2026-12-11, W-LEDGER PASS) → 2. ✅ WI-1 (#3909 + #3912, Hospital heap −422 MB) release the `meshCache` batch-only duplicates (~400 MB
+Hospital [M]) → 3. WI-4 build the missing range-read producer (~229 MB Hospital [M]; hosts answer Range ✅ 4a) ← NEXT → 4. WI-2 weld
 (−19.7 % verts civil [M]) → 5. WI-3 Int16 normals (look risk: one look, then witness) → 6. WI-5 / WI-6 (need §5 decisions) → 7. WI-7.
 **LOADING track** (same rules; numbers = film 6 `scripts/film_shoulders_giants/logs/measure.log`, Hospital, cold, local static server,
 RTX 4060 laptop, 2026-12-10): `§LOAD_TO_INTERACTIVE meta=1.7s boxes=9.7s first_mesh=10.1s all_meshes=25.7s` · while meshes stream a page
@@ -53,6 +53,7 @@ appends a one-line pointer to §0.1 (date · file§ · number). A new study that
 - 2026-12-10 · scripts/film_shoulders_giants/logs/measure.log · Hospital cold load meta 1.7 / boxes 9.7 / all meshes 25.7 s; zoom step up to 3.8 s while streaming
 - 2026-12-11 · this file WI-0 ✅ · Hospital §MEM_LEDGER (GC-settled) heap 1,599.8 MB; cacheOnly 349.5 + BVH 50.5 MB; stored 14.59 M vs scene-buffer 30.43 M verts; 123 MB residual unnamed
 - 2026-12-11 · this file WI-1 P1 ✅ · silhouette refiner budget is global + never reset (re-decode came back unrefined); BVH reorders cached index in place
+- 2026-12-11 · this file WI-1 ✅ · Hospital GC-settled heap 1,600.2 → 1,177.8 MB with §MC_RELEASE (KEEP vs FREE, same build)
 
 Owner request: red1, 2026-12-11. Sources are cited as `file:line`, commit hash, or `bim-ootb origin/main @ 5038e6d5d`.
 A number marked **[M]** is measured in a cited log. **[E]** is an estimate from our own fit. **[?]** is unknown.
@@ -285,7 +286,14 @@ before and after; the shipped `§` lines are read first (PRIMAL LAW 3); visual c
      the stream records refined hashes (`A._silRefined`) and `_decodeHash` passes `silMode 'replay'` (refine, no budget, stats
      untouched) or `'skip'`. Also note: the shipped `§DUCT_SILHOUETTE` line prints mid-stream (at `§PHOTO_PREWARM`), not at load end
      (1,370,322 printed vs 1,772,001 final on Hospital).
-- **▶ NEXT = P2** (one PR): at the end of the deferred BVH chain, for every `meshCache` entry no scene mesh holds:
+- **✅ P2 DONE (W-MC-FREE PASS, 2026-12-11, bim-ootb #3912) — WI-1 ✅.** `A._mcRelease` at stream end, before the BVH chain;
+  refine decision replayed per hash on every later decode (stream re-fetch, `geoFor`, clash transient). Hospital, two cold isolated
+  loads, GC-settled: `§W_MC_FREE_VERDICT PASS heapKeep=1600.2 heapFree=1177.8 drop=422.4 target=400.0` — **−26 % heap**; 200 pick
+  rays identical guid@distance; decode == batch for 38,006 slots before and after a TM-style re-stream (63,065 elements both);
+  `§MC_RELEASE entries=19176 freedMB=349.5 kept=1399`. Not claimed: background BVH still ~57 s (time is in the 1,399 kept shared
+  geometries). Also found: re-streams already re-fetch everything (`clearStreamed` empties `meshCache`), so the old per-re-stream
+  refiner-budget drain was a pre-existing defect, now closed by the replay record. Civil road: not measured [?].
+- ~~▶ NEXT = P2~~ (superseded by the line above; kept for the record) (one PR): at the end of the deferred BVH chain, for every `meshCache` entry no scene mesh holds:
   `disposeBoundsTree()`, delete the key, delete `slotGeo[slot]` (the hash stays) → `§MC_RELEASE entries= freedMB= bvhFreedMB= kept=`.
   Before `streamTick`'s skip (`if (!hash || !A.meshCache[hash]) continue;`), re-streams must fetch the missing hashes through the
   existing per-batch `hashesNeeded` fetch → `§MC_REFETCH new= ms=`, release again at their end. `_consolidateBatched` and dlod hoist
@@ -316,6 +324,14 @@ before and after; the shipped `§` lines are read first (PRIMAL LAW 3); visual c
 **WI-4 — start the range-read path for URL-served DBs (G3, G4).**
 - Step 4a (no code): verify the real hosts answer a `Range` request with 206 for a ~250–630 MB DB, and record headers. If not,
   the item is blocked on hosting, not on code.
+- **✅ Step 4a DONE (2026-12-11, curl, log `~/.cache/bim_perf/2026-12-11_wi0/wi4a_range.log`) — hosting does NOT block WI-4.**
+  OCI `bim-ootb` bucket, `buildings/Hospital_extracted.db` (263,307,264 B), `Range: bytes=1000-4095` → `206 Partial Content`,
+  `accept-ranges: bytes`, `content-range: bytes 1000-4095/263307264`, `etag`, `access-control-allow-origin: *`, and
+  `access-control-expose-headers` includes `content-range, content-length, accept-ranges, etag`; CORS preflight with
+  `Access-Control-Request-Headers: range` → 200, `access-control-allow-headers: range`. GitHub Pages: `206`, `content-range`
+  on a real asset (`viewer/lib/sql-wasm.wasm`). Note: the `bim-ootb-live` bucket lists no `buildings/Hospital*` object, and
+  GitHub Pages serves no Hospital DB (404), so the Range witness runs against the `bim-ootb` bucket or a local server.
+- **▶ NEXT = WI-4b** (below).
 - Step 4b: build the missing producer: create the httpvfs worker, set `A._useRangeStream` and `A._rangeDb`, keep metadata
   (`A.db`) sync as the existing branch at `streaming.js:372` expects. The geometry DB then never enters the heap.
 - Gain: the geometry DB image: Hospital geo.db 228.6 MB **[M]**. Civil: DB 396–631 MB against a 3.4–3.8 GB heap, so
