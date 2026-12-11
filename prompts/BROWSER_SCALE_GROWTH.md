@@ -434,6 +434,17 @@ before and after; the shipped `§` lines are read first (PRIMAL LAW 3); visual c
   pass arrived) is in the session record: 05-23 core → 08-30 … 11-07 dup-shell; the "near-instant LTU" claim is 2026-07-07.
   Probably an artifact, NOT a finding: a 40–67 s single long task right after stream end in BOTH versions — the probe skips render
   while streaming on swiftshader, so the first frame pays every shader/upload; needs a GPU run to judge.
+- **✅ LOADING L2 — streaming regression since 2026-08-30 (bim-ootb #3931, 2026-12-11; owner: "previously it used to draw rather fast").**
+  HISTORY SWEEP (same Hospital files, same probe `ab_load.js`, one cold load per date, log `hist.log`): first mesh → stream end
+  3.0 s (06-15) · 3.0 (07-07) · 3.4 (08-15) · **16.5 (09-10)** · 16.4 (10-01) · 23.4 (10-20) · 15.6 (11-06) · 15.2 (11-25) · 16.0 (now).
+  CPU profile of a load on main (`profile_hospital.log`): `§DUCT_SILHOUETTE` (09-02) ~7.9 s, `§MEP_SMOOTH_NORMALS` (08-30) ~3.4 s.
+  Fixed exactly (W-SIL-FAST 20,609 geometries 0 diffs; W-MEP-SMOOTH-FAST 12.3 M normals 0 diffs): Hospital 14.0 → 6.4 s, LTU 23.8 → 19.0 s.
+  Also from the sweep: a 40–60 s single freeze right after stream end appears between 09-10 and 10-01 (≈2 s before). DISPROVED as shader
+  compile (`prog_cost.log`: 19 programs, 3 ms link wait in total); most likely the CPU renderer drawing the whole model in the first
+  frames — needs a real-GPU frame-time log to judge. NOT claimed either way.
+  Found, not fixed: MEP smoothing runs once mid-stream (`§PHOTO_PREWARM`), so its coverage depends on streaming speed (main 16,568 vs
+  fixed 20,575 geometries seen at that moment). Pre-existing: `witness_duct_silhouette.js` C4a/C4b fail identically on main.
+  Draw route history: 06-15/07-07 batched 914 + instanced 9,901 meshes, heap 1,192 MB; 08-15 batched 1,407 + instanced 2,872, heap 1,552 MB.
 - **§FED-BENCH — queued (hand-off from the Modeller session 2026-12-11, `MODELLER_MASTER.md` §TOP-STUDY RESULT row F2).** That Open
   Platform states (aecmag.com, company benchmark) "37 IFC models, 12.4 GB, 572,000 elements opened in about 78 s on a laptop", frame
   median 14 ms (WebGPU), Fragments = FlatBuffers. Ours, measured 2026-12-11: LTU_AHouse 122,210 elements (largest so far; the peer's note
