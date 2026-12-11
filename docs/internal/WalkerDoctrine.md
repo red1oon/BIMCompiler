@@ -456,6 +456,8 @@ follow-up script, not optional.
 - Applies to every building, no exceptions: 7 of today's 8 embedded `_ARC.db` have zero rooms (only Terminal
   has real ones baked in) — this rule closes that gap going forward, for extraction and import alike.
 
+**Amended 2026-12-11 by §16 (owner):** a walker room WITH a basis, shown yellow, now feeds the MEP walk; a room without one stays display-only as above.
+
 ## §15 — Room/space compile is VERSIONED and self-healing, not "automatic once" (2026-07-21, extends §14)
 
 **§14 established rooms must be auto-infused, always, no manual follow-up.** This section adds the part
@@ -512,3 +514,9 @@ synthetic rows (`guid NOT LIKE 'RM\_%'`, `name NOT LIKE '%≈%'`) with its own c
 improvement on the Viewer side (however well-benchmarked) does not change this epistemic boundary, by
 design — worth a session not assuming the two have converged just because the Viewer-side walker got
 measurably better.
+
+## §16 — Walkers lay metadata onto ARC/STR; one walker per question (owner, 2026-12-11)
+
+> *"since it is same, shouldn't it be same class to draw from?"* … *"phrasing it as the RoomWalker is a right type along with the rest as they lay metadata onto basic ARC/STR"* … *"phrase the same too in Find Panel rather than call it Room Injection"* … *"agree"*
+
+The ARC/STR model is the substrate; every walker (STR, Disc, Route, Room) reads it and lays its own metadata onto it, never editing it. **One walker per question:** rooms come from the RoomWalker only; a drawing reader supplies evidence (fixtures, stair, voids, labels, separators), never its own rooms. Say "the room walker", not "room injection". **Amends §14:** a walker room with a basis (a read label, drawn fixtures, the stair's arrival, the storey convention), shown yellow, feeds the MEP walk; a room without one stays display-only; real rooms always win; a placement in a yellow room is yellow too. Spec, guards and bars: bim-compiler `prompts/Modeller/DISC_Walker/ROOM_INJECTION_HYBRID.md` §ONE-ROOM-WALKER ('resume walker').
