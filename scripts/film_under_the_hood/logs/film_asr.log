@@ -1,0 +1,36 @@
+§FILM_ASR_SLOT 0 and now we have these machines that can give us answers, but we have to really work much harder than normal to extract out the useful insights from them.
+§FILM_ASR_SLOT 1 machines that give answers, and the hard work of finding the insight. in part one, the model could not see so it had to measure. part two, it builds faster than we can read. then how do you understand what it built? we read its instruments.
+§FILM_ASR_SLOT 2 keeping the model in s, q. light changed where it was stored, not how blender showed it. every element still became one blender object. 46 ,000 objects took just over 9 minutes to load. in april 2026, more than 7 ,000 objects hung the viewport.
+§FILM_ASR_SLOT 3 so how do you get past that? stop making an object per element. our r tree viewer drew a million elements as boxes, straight to the graphics card, with no blender objects at all. once drawing no longer needed blender, nothing tied us to it.
+§FILM_ASR_SLOT 4 eight days later, the viewer became one web page in two database files, read by sq, light compiled to webassembly, a database inside a web page, no install, no server.
+§FILM_ASR_SLOT 5 a small script, the service worker, sits between the page and the network. code comes fresh, heavy files come from the cache, and the building stays in the browser's own database. that is what lets a link install like an app and open offline. it's version number read 1984 on the day we made this. forget to raise it, and an installed copy keeps serving yesterday's code.
+§FILM_ASR_SLOT 6 the same page had to become a phone app, not a second program, one rule in one file. 157 modules are marked, not on a phone. a census prints what a phone loads and a scale weighs it. group by group, the scripts a phone starts with went from 9 .78 to 3 .9 megabytes.
+§FILM_ASR_SLOT 7 anything you may never use loads later, through one loader. its first row took the path editor off every startup, 308 kilobytes. every later move added a row, not a loader. on the day we made this, it had 14 rows and still one loader.
+§FILM_ASR_SLOT 8 on a phone, the screen froze for 5 .6 seconds while the graphics card prepared its shaders. now they are prepared in the background, and the longest freeze is 0 .6 seconds. how do you know it was the fix that helped? one switch brings the old blocking path back. the witness runs both, and only the fix passes.
+§FILM_ASR_SLOT 9 the code asked, is this a phone, in five places and they disagreed. now one owner answers and everything reads it. panels became bottom sheets in the browser's top layer, through one change in one place.
+§FILM_ASR_SLOT 10 now, under the floor, the kernel op log. every click is a row in a log, and the building is what you get by replaying the rows. undo is a flag, not a delete. each row is chained to the one before it. solidworks has its feature tree, and revit regenerates, so the idea is not new. what is new is the log as the storage itself, in a browser.
+§FILM_ASR_SLOT 11 in july, an audit found the mystery. the log itself was sound, but its only self -check replayed the same log twice and compared the two results. same input, same answer every time. so it said trust okay, however far the live data had drifted. the ai wrote a check that could not fail. yes, part one's lesson. one floor down. a witness must be able to say wrong.
+§FILM_ASR_SLOT 12 the fix replays the log once and compares it with the live data. its witness runs the old check as well and catches it. on its first run it found something real. six rows written straight into the data around the log. on the day we made this, the fix was still waiting to merge.
+§FILM_ASR_SLOT 13 how was all this written? one model designed, the architecture, and the work orders. builder sessions took one order each. every order went. spec, then a witness that can fail with a red control, then code, then a pull request. work order 6. fourteen files a phone never needs. its witness removes the phone test and checks that it then fails. the phone starts shrank from 6 .02 to 4 .89 megabytes.
+§FILM_ASR_SLOT 14 the 26th to the 29th of november, 41 mobile pull requests, 24 ,041 lines added, 6 ,690 removed, 31 work orders. could anyone read all that? no, we read its instruments.
+§FILM_ASR_SLOT 15 and the instruments must be read too. the scale counted only script tags. six graphics files loaded another way were missed, so every figure was about 1 .84 mb too low. the savings were real. the totals were not. the designer found it and wrote it down. the 3 mb target is not met, and no reading has come from a real phone yet.
+§FILM_ASR_SLOT 16 fast is the ai's part. understanding is ours. the instruments make it possible. next, what goes back out?
+§FILM_ASR_SLOT 17 you
+§FILM_ASR FOUND "useful insights" at 8.6s card=0 slot=0.8-10.0
+§FILM_ASR FOUND "faster than we can read" at 20.3s card=1 slot=10.8-26.5
+§FILM_ASR FOUND "one blender object" at 35.3s card=2 slot=27.3-47.7
+§FILM_ASR FOUND "nothing tied" at 63.5s card=3 slot=48.5-65.4
+§FILM_ASR FOUND "inside a web page|inside a webpage" at 75.8s card=4 slot=66.2-79.9
+§FILM_ASR FOUND "service worker" at 82.1s card=5 slot=80.7-107.4
+§FILM_ASR FOUND "one rule in one file" at 112.6s card=6 slot=108.2-130.1
+§FILM_ASR FOUND "through one loader" at 133.7s card=7 slot=130.9-148.4
+§FILM_ASR FOUND "prepared in the background" at 156.8s card=8 slot=149.2-171.3
+§FILM_ASR FOUND "disagreed" at 176.1s card=9 slot=172.1-186.5
+§FILM_ASR FOUND "op log|oplog" at 189.5s card=10 slot=187.3-212.1
+§FILM_ASR FOUND "say wrong" at 237.4s card=11 slot=212.9-238.9
+§FILM_ASR FOUND "waiting to merge" at 257.0s card=12 slot=239.7-258.9
+§FILM_ASR FOUND "red control" at 271.7s card=13 slot=259.7-289.9
+§FILM_ASR FOUND "we read its instruments" at 306.4s card=14 slot=290.7-308.3
+§FILM_ASR FOUND "only script tags" at 312.5s card=15 slot=309.1-334.0
+§FILM_ASR FOUND "understanding is ours" at 337.6s card=16 slot=334.8-343.1
+§FILM_ASR_SUMMARY 17/17 key phrases inside their slots · words=826

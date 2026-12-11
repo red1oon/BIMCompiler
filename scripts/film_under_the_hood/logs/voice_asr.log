@@ -1,0 +1,148 @@
+§VOICE_ASR_TURN card=1.0 M
+  said : Machines that give answers, and the hard work of finding the insight.
+  heard: machines that give answers, and the hard work of finding the insight.
+§VOICE_ASR_TURN card=1.1 M
+  said : In part one, the model could not see, so it had to measure.
+  heard: In part one, the model could not see so it had to measure.
+§VOICE_ASR_TURN card=1.2 M
+  said : Part two: it builds faster than we can read.
+  heard: Part two, it builds faster than we can read.
+§VOICE_ASR_TURN card=1.3 F
+  said : Then how do you understand what it built?
+  heard: Then how do you understand what it built?
+§VOICE_ASR_TURN card=1.4 M
+  said : We read its instruments.
+  heard: We read its instruments.
+§VOICE_ASR_TURN card=2.0 M
+  said : Keeping the model in SQLite changed where it was stored, not how Blender showed it. Every element still became one Blender object.
+  heard: keeping the model in S, Q. Light changed where it was stored, not how Blender showed it. Every element still became one Blender object.
+§VOICE_ASR_TURN card=2.1 M
+  said : Forty-six thousand objects took just over nine minutes to load. In April 2026, more than seven thousand objects hung the viewport.
+  heard: 46,000 objects took just over nine minutes to load. In April, 2026, more than 7,000 objects hung the viewport.
+§VOICE_ASR_TURN card=3.0 F
+  said : So how do you get past that?
+  heard: So how do you get past that?
+§VOICE_ASR_TURN card=3.1 M
+  said : Stop making an object per element. Our R-tree viewer drew a million elements as boxes, straight to the graphics card, with no Blender objects at all.
+  heard: Stop making an object per element. Our R tree viewer drew a million elements as boxes, straight to the graphics card, with no blender objects at all.
+§VOICE_ASR_TURN card=3.2 M
+  said : Once drawing no longer needed Blender, nothing tied us to it.
+  heard: Once drawing no longer needed blender, nothing tied us to it.
+§VOICE_ASR_TURN card=4.0 M
+  said : Eight days later, the viewer became one web page and two database files, read by SQLite compiled to WebAssembly.
+  heard: Eight days later, the viewer became one webpage in two database files, read by SQ, light compiled to WebAssembly.
+§VOICE_ASR_TURN card=4.1 M
+  said : A database inside a web page. No install, no server.
+  heard: a database inside a web page. No install, no server.
+§VOICE_ASR_TURN card=5.0 M
+  said : A small script, the service worker, sits between the page and the network.
+  heard: A small script, the service worker, sits between the page and the network.
+§VOICE_ASR_TURN card=5.1 M
+  said : Code comes fresh, heavy files come from the cache, and the building stays in the browser's own database. That is what lets a link install like an app, and open offline.
+  heard: Code comes fresh, heavy files come from the cache, and the building stays in the browser's own database. That is what lets a link install like an app and open offline.
+§VOICE_ASR_TURN card=5.2 M
+  said : Its version number read 1984 on the day we made this. Forget to raise it, and an installed copy keeps serving yesterday's code.
+  heard: It's version number read 1984 on the day we made this. Forget to raise it and an installed copy keeps serving yesterday's code.
+§VOICE_ASR_TURN card=6.0 M
+  said : The same page had to become a phone app. Not a second program: one rule in one file.
+  heard: The same page had to become a phone app, not a second program, one rule in one file.
+§VOICE_ASR_TURN card=6.1 M
+  said : One hundred and fifty-seven modules are marked: not on a phone. A census prints what a phone loads, and a scale weighs it.
+  heard: 157 modules are marked, not on a phone. A census prints what a phone loads and a scale weighs it.
+§VOICE_ASR_TURN card=6.2 M
+  said : Group by group, the scripts a phone starts with went from 9.78 to 3.90 megabytes.
+  heard: Group by group, the scripts a phone starts with went from 9.78 to 3.9 megabytes.
+§VOICE_ASR_TURN card=7.0 M
+  said : Anything you may never use loads later, through one loader.
+  heard: Anything you may never use loads later, through one loader.
+§VOICE_ASR_TURN card=7.1 M
+  said : Its first row took the path editor off every start-up: three hundred and eight kilobytes. Every later move added a row, not a loader.
+  heard: Its first row took the path editor off every startup, 308 kilobytes. Every later move added a row, not a loader.
+§VOICE_ASR_TURN card=7.2 M
+  said : On the day we made this, it had fourteen rows, and still one loader.
+  heard: On the day we made this, it had 14 rows and still one loader.
+§VOICE_ASR_TURN card=8.0 M
+  said : On a phone, the screen froze for 5.6 seconds while the graphics card prepared its shaders.
+  heard: On a phone, the screen froze for 5.6 seconds while the graphics card prepared its shaders.
+§VOICE_ASR_TURN card=8.1 M
+  said : Now they are prepared in the background, and the longest freeze is 0.6 seconds.
+  heard: Now they are prepared in the background, and the longest freeze is 0.6 seconds.
+§VOICE_ASR_TURN card=8.2 F
+  said : How do you know it was the fix that helped?
+  heard: How do you know it was the fix that helped?
+§VOICE_ASR_TURN card=8.3 M
+  said : One switch brings the old blocking path back. The witness runs both, and only the fix passes.
+  heard: One switch brings the old blocking path back. The witness runs both and only the fix passes.
+§VOICE_ASR_TURN card=9.0 M
+  said : The code asked "is this a phone?" in five places, and they disagreed. Now one owner answers, and everything reads it.
+  heard: The code asked, is this a phone? In five places and they disagreed. Now one owner answers and everything reads it.
+§VOICE_ASR_TURN card=9.1 M
+  said : Panels became bottom sheets in the browser's top layer, through one change in one place.
+  heard: Panels became bottom sheets in the browser's top layer through one change in one place.
+§VOICE_ASR_TURN card=10.0 M
+  said : Now, under the floor: the Kernel OpLog.
+  heard: Now under the floor, the Colonel Op Log.
+§VOICE_ASR_TURN card=10.1 M
+  said : Every click is a row in a log, and the building is what you get by replaying the rows. Undo is a flag, not a delete. Each row is chained to the one before it.
+  heard: Every click is a row in a log, and the building is what you get by replaying the rows. Undo is a flag, not a delete. Each row is chained to the one before it.
+§VOICE_ASR_TURN card=10.2 M
+  said : SolidWorks has its feature tree, and Revit regenerates, so the idea is not new. What is new is the log as the storage itself, in a browser.
+  heard: SolidWorks has its feature tree and Revit regenerates, so the idea is not new. What is new is the log as the storage itself, in a browser.
+§VOICE_ASR_TURN card=11.0 M
+  said : In July, an audit found the mystery. The log itself was sound. But its only self-check replayed the same log twice, and compared the two results.
+  heard: In July, an audit found the mystery. The log itself was sound, but it's only self-check replayed the same log twice and compared the two results.
+§VOICE_ASR_TURN card=11.1 M
+  said : Same input, same answer, every time. So it said trust OK, however far the live data had drifted.
+  heard: Same input, same answer every time. So it said trust okay, however far the live data had drifted.
+§VOICE_ASR_TURN card=11.2 F
+  said : The AI wrote a check that could not fail?
+  heard: The AI wrote a check that could not fail.
+§VOICE_ASR_TURN card=11.3 M
+  said : Yes. Part one's lesson, one floor down: a witness must be able to say wrong.
+  heard: Yes, part one's lesson, one floor down. A witness must be able to say wrong.
+§VOICE_ASR_TURN card=12.0 M
+  said : The fix replays the log once, and compares it with the live data. Its witness runs the old check as well, and catches it.
+  heard: The fix replays the log once and compares it with the live data. Its witness runs the old check as well and catches it.
+§VOICE_ASR_TURN card=12.1 M
+  said : On its first run it found something real: six rows written straight into the data, around the log.
+  heard: On its first run, it found something real. Six rows written straight into the data, around the log.
+§VOICE_ASR_TURN card=12.2 M
+  said : On the day we made this, the fix was still waiting to merge.
+  heard: On the day we made this, the fix was still waiting to merge.
+§VOICE_ASR_TURN card=13.0 M
+  said : How was all this written? One model designed: the architecture, and the work orders. Builder sessions took one order each.
+  heard: How was all this written? One model designed, the architecture and the work orders. Builder sessions took one order each.
+§VOICE_ASR_TURN card=13.1 M
+  said : Every order went: spec, then a witness that can fail, with a red control, then code, then a pull request.
+  heard: Every order went. Spec, then a witness that can fail with a red control, then code, then a pull request.
+§VOICE_ASR_TURN card=13.2 M
+  said : Work order six: fourteen files a phone never needs. Its witness removes the phone test, and checks that it then fails. The phone start shrank from 6.02 to 4.89 megabytes.
+  heard: Work order six, 14 files a phone never needs. Its witness removes the phone test and checks that it then fails. The phone starts shrank from 6.02 to 4.89 megabytes.
+§VOICE_ASR_TURN card=14.0 M
+  said : The twenty-sixth to the twenty-ninth of November: forty-one mobile pull requests. 24,041 lines added, 6,690 removed, thirty-one work orders.
+  heard: the 26th to the 29th of November, 41 mobile pull requests. 24,041 lines added, 6,690 removed, 31 work orders.
+§VOICE_ASR_TURN card=14.1 F
+  said : Could anyone read all that?
+  heard: Could anyone read all that?
+§VOICE_ASR_TURN card=14.2 M
+  said : No. We read its instruments.
+  heard: No, we read its instruments.
+§VOICE_ASR_TURN card=15.0 M
+  said : And the instruments must be read too. The scale counted only script tags.
+  heard: and the instruments must be read too. The scale counted only script tags.
+§VOICE_ASR_TURN card=15.1 M
+  said : Six graphics files loaded another way were missed, so every figure was about 1.84 megabytes too low. The savings were real; the totals were not. The designer found it, and wrote it down.
+  heard: Six graphics files loaded another way were missed, so every figure was about 1.84 megabytes too low. The savings were real. The totals were not. The designer found it and wrote it down.
+§VOICE_ASR_TURN card=15.2 M
+  said : The three megabyte target is not met. And no reading has come from a real phone yet.
+  heard: The 3 megabyte target is not met, and no reading has come from a real phone yet.
+§VOICE_ASR_TURN card=16.0 M
+  said : Fast is the AI's part. Understanding is ours.
+  heard: Fast is the AI's part. Understanding is ours.
+§VOICE_ASR_TURN card=16.1 M
+  said : The instruments make it possible.
+  heard: The instruments make it possible.
+§VOICE_ASR_TURN card=16.2 M
+  said : Next: what goes back out.
+  heard: Next, what goes back out?
+§VOICE_WORDS cards=16 words=806

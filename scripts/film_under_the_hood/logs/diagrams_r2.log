@@ -1,0 +1,59 @@
+§DIAG_SYNC card=7 turn=0 "loader" heard t=3.27s
+§DIAG_SYNC card=7 turn=1 "editor" heard t=5.41s
+§DIAG_SYNC card=7 turn=1 "kilobytes" heard t=8.13s
+§DIAG_SYNC card=7 turn=1 "row" heard t=11.13s
+§DIAG_SYNC card=7 turn=2 "still" heard t=15.82s
+§DIAG_TEXT_OVERLAP lazy t=8.76s texts=23 none
+§DIAG_TEXT_OVERLAP lazy t=14.89s texts=23 none
+§DIAG_TEXT_OVERLAP lazy t=17.46s texts=23 none
+§DIAG_FRAMES lazy n=420 ffmpeg_rc=0 
+§DIAG_DURATION lazy 17.500000s card=7 voice_span=17.52s
+§PANEL_OVERFLOW lazy none
+§DIAG_SYNC card=6 turn=0 "rule" heard t=4.61s
+§DIAG_SYNC card=6 turn=1 "modules" heard t=7.15s
+§DIAG_SYNC card=6 turn=1 "census" heard t=10.81s
+§DIAG_SYNC card=6 turn=1 "scale" heard t=13.05s
+§DIAG_SYNC card=6 turn=2 "Group" heard t=14.17s
+§DIAG_SYNC card=6 turn=2 "megabytes" heard t=20.33s
+§DIAG_TEXT_OVERLAP phone t=10.92s texts=20 none
+§DIAG_TEXT_OVERLAP phone t=18.57s texts=20 none
+§DIAG_TEXT_OVERLAP phone t=21.79s texts=20 none
+§DIAG_FRAMES phone n=524 ffmpeg_rc=0 
+§DIAG_DURATION phone 21.833333s card=6 voice_span=21.847s
+§PANEL_OVERFLOW phone none
+§DIAG_SYNC card=9 turn=0 "places" heard t=3.11s
+§DIAG_SYNC card=9 turn=0 "disagreed" heard t=3.97s
+§DIAG_SYNC card=9 turn=0 "owner" heard t=5.73s
+§DIAG_SYNC card=9 turn=1 "sheets" heard t=9.32s
+§DIAG_SYNC card=9 turn=1 "layer" heard t=10.80s
+§DIAG_TEXT_OVERLAP owner t=7.19s texts=5 none
+§DIAG_TEXT_OVERLAP owner t=12.23s texts=5 none
+§DIAG_TEXT_OVERLAP owner t=14.33s texts=5 none
+§DIAG_FRAMES owner n=345 ffmpeg_rc=0 
+§DIAG_DURATION owner 14.375000s card=9 voice_span=14.383s
+§PANEL_OVERFLOW owner none
+§DIAG_SYNC card=12 turn=0 "once" heard t=1.79s
+§DIAG_SYNC card=12 turn=0 "live" heard t=3.65s
+§DIAG_SYNC card=12 turn=0 "catches" heard t=7.71s
+§DIAG_SYNC card=12 turn=1 "six" heard t=11.34s
+§DIAG_SYNC card=12 turn=1 "around" heard t=13.72s
+§DIAG_SYNC card=12 turn=2 "merge" heard t=17.89s
+§DIAG_TEXT_OVERLAP fix t=9.61s texts=13 none
+§DIAG_TEXT_OVERLAP fix t=16.34s texts=13 none
+§DIAG_TEXT_OVERLAP fix t=19.17s texts=13 none
+§DIAG_FRAMES fix n=461 ffmpeg_rc=0 
+§DIAG_DURATION fix 19.208333s card=12 voice_span=19.223s
+§PANEL_OVERFLOW fix none
+§DIAG_SYNC card=15 turn=0 "tags" heard t=4.13s
+§DIAG_SYNC card=15 turn=1 "missed" heard t=7.58s
+§DIAG_SYNC card=15 turn=1 "low" heard t=11.98s
+§DIAG_SYNC card=15 turn=1 "real" heard t=13.94s
+§DIAG_SYNC card=15 turn=1 "found" heard t=16.78s
+§DIAG_SYNC card=15 turn=2 "target" heard t=19.76s
+§DIAG_SYNC card=15 turn=2 "phone" heard t=23.32s
+§DIAG_TEXT_OVERLAP blind t=12.43s texts=15 none
+§DIAG_TEXT_OVERLAP blind t=21.14s texts=15 none
+§DIAG_TEXT_OVERLAP blind t=24.83s texts=15 none
+§DIAG_FRAMES blind n=597 ffmpeg_rc=0 
+§DIAG_DURATION blind 24.875000s card=15 voice_span=24.868s
+§PANEL_OVERFLOW blind none
