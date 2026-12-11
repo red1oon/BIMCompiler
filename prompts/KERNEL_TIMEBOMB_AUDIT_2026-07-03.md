@@ -197,3 +197,31 @@ gate the period-close DELETE behind a verified archive; de-fork the viewer kerne
 T1 is the largest (needs a trust-root/roster design — the mastermind's call on threat model first). T5+T7
 are mechanical once prioritized (the incremental primitives already exist in-tree). Everything else is
 steady structural paydown behind a single shared fold-cursor + one kernel_ops copy.
+
+## §T0-FIX SPEC — verify() must compare the log against the LIVE image (owner go 2026-12-11)
+**Owner:** red1, 2026-12-11, asked *"Do you want a session to fix it before the film is built?"* → *"Yes"*. Found again while scripting film 8.2
+(`prompts/FILM_HOW_DOES_AI_THINK.md` ▶ BUILD-NEXT add-on, rows K2/K3).
+**The defect, today (bim-ootb origin/main, read 2026-12-11):** `erp/erp_seam.js:176-180` `verify(ctx)` replays `projDb`'s log into TWO fresh DBs
+and returns `chainOk: ra.hash === rb.hash` — same input + deterministic fold ⇒ always true (§TIER 0 above). Unchanged since d64d5aad6
+(3 Jun 2026). Caller: `erp/kanban_host.js:89` publishes it as `window.ERP.verify`.
+**Reuse (no new machinery):** `erp/erp_kernel.js` `replay(srcDbWithLog, freshDb, opts)` (L235, official timeline only, `undone=0`) and
+`projectionHash(db)` (L68, djb2 over `PROJECTION_TABLES` sorted by id).
+**The fix (step 1 of the audit's fix; the peer cross-check is step 2, NOT in this PR — it needs the relay):**
+- `verify(ctx)` replays the log ONCE into a fresh DB and compares `projectionHash(fresh)` with `projectionHash(projDb)` — the LIVE projection.
+- Return `{ imageOk, chainOk, len, tip, liveHash, replayHash }`; `chainOk` must stop being a tautology: it becomes `imageOk` AND the existing
+  chain check (`kernel_ops.verifyChain` or the incremental one already wired in kanban_host — reuse, do not add a third). Every existing caller
+  of `chainOk` keeps working (grep all callers; list them in the PR).
+- On mismatch, say WHERE: the first `PROJECTION_TABLES` table whose per-table hash differs (and its row count both sides) in a `§VERIFY_IMAGE`
+  line. A "trust: OK" shown anywhere must come from `imageOk`.
+- Cost: one replay instead of two (cheaper than today); log `§VERIFY_IMAGE ms= ops= tables=` (CLAUDE.md PERF BUDGET).
+**Witness `W-VERIFY-IMAGE` (new, `erp/tests/witness_verify_image.js`; names the issue: "verify() cannot fail"):**
+1. CLEAN: a real ERP projection with ops → `imageOk=true`, `chainOk=true`.
+2. MUTANT — the case today's verify misses: change one projection row DIRECTLY in `projDb` (an UPDATE outside the log) → new verify `imageOk=false`
+   naming that table; the RED CONTROL runs the OLD two-replay verify on the same tampered DB and must print `chainOk=true` (proving the old one is
+   blind). If the old one does not print true, the witness is WRONG, not PASS.
+3. UNDO: an op marked `undone=1` with the projection updated the shipped way → still `imageOk=true` (no false alarm).
+4. VACUOUS: empty log + empty projection → verdict `INCONCLUSIVE`, never `PASS` (CLAUDE.md PRIMAL LAW 4).
+5. REAL DATA: run on the shipped seed projection(s) the existing witnesses use; if `imageOk=false` there, that is a FINDING (runtime writes
+   outside the log, audit §T9) — report the table, do NOT weaken the check; mark it in this section.
+**Done =** PR merged with `§W-VERIFY-IMAGE checks=N fail=0 red=detected verdict=PASS` read from the log, existing ERP witnesses that call
+`verify` re-run green (list them), and a one-line ✅ here with the PR number.
