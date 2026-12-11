@@ -60,3 +60,34 @@ amnesia: the same relation re-derived five times, a constant re-typed seven time
 properly." (U3, U13) · 12 the turn: method × location, as planners do (U14) · 13 not a guarantee: UNPROVEN on any model, insulation open (U10, U15) ·
 14 the outside evidence: LLM schedules (O5), stacking blocks (O6) · 15 the question left open: "the mapping isn't textual, it's physical" (U16) — is
 build order a language problem at all? · credits.
+
+## §OPEN v2 (red1, 2026-12-11, verbatim: *"I saved a Youtube clip showing in reverse of following orders, "Another Frustrating Episode getting AI to
+understand 4D Scheduling".. then u can put blurbs of of my !*#*@^$! Pick a short quip suitable."* · credit: *"For credit check
+https://www.youtube.com/watch?v=ChlNVNbWCHs&t=13s"*)
+Clip = *Mr Bean*, "Giving Order to Army Cadets" (from *Back to School Mr Bean*), official channel Mr Bean (@MrBean), uploaded 2010-04-30 (yt-dlp
+metadata) — red1's recording `~/Videos/simplescreenrecorder-2026-12-11_16.12.37.mp4` (33.9 s) → `bean_cadets.mp4` 17.5–33.9 s (his grin → the cadets
+marching all wrong, arms up → the laugh). Title = red1's: *"Another Frustrating Episode Getting AI to Understand 4D Scheduling"*. Then a BLURBS card of
+red1's own words (MI:317–324 + MI:5512, 5682, 5700), the quip voiced over it (F: "Was it really that bad?" M: "Some of it is not printable. All of it
+is in the log."). This replaces the *One Week* opener of §ARC.
+
+## §SCRIPT v1 (numbers/dates from sources.log via figures.py; outside rows voiced only from the source's own page/abstract)
+| # | kicker · headline | picture | voice | rows |
+|---|---|---|---|---|
+| 0 | MR BEAN · "Giving Order to Army Cadets" | the clip, own sound | — | §OPEN v2 |
+| 1 | HOW DOES AI THINK? · PART 4 — Another Frustrating Episode Getting AI to Understand 4D Scheduling | a building rising floor by floor, a beam left hanging | F: They followed every order. M: Just not in the right order. This is our 4D: the building, put up in time, by the AI. | — |
+| 2 | 26 AUG – 22 NOV 2026 · !*#*@^$! — what I said along the way | red1's quotes popping up as blurbs | F: Was it really that bad? M: Some of it is not printable. All of it is in the log. | MI:317–324, 5512, 5682 |
+| 3 | 1959 · 1987 — the human answer | a CPM network; an expert-system box | CPM at DuPont and Remington Rand; PLANEX at Carnegie Mellon | O1, O2 |
+| 4 | TODAY — linked by hand | a Gantt bar dragged onto model parts | TimeLiner-style manual linking; the 300-task hospital | O3 |
+| 5 | THE RESEARCH — rules for automatic sequences | columns stacking in order, a stability tick | lower columns first; stable steel erection | O4 |
+| 6 | 18 NOV 2026 — our ambition | any model dropped into a funnel → a 4D | "any model dropped in … good enough"; our record: unproven | U10 |
+| 7 | THE FIRST WALL — the file never says what holds what | two elements, a missing "stands on" arrow with a question mark | no stands-on relation in IFC; it must be worked out | U8 |
+| 8 | SIX GUESSES — all wrong | six small vignettes | pipe carries wall · riser carries all · hung pipes "floating" · glass load-bearing · duct bend 7 m up = ground | U6 |
+| 9 | 20 – 22 NOV — green and wrong | 17 green ticks; then the true-box bars 0 → 3 … 1,228 | 17/17 green, 0 floating → "it is still horrible" → true boxes; the same wrong box; a copy, not the product | U11, U12 |
+| 10 | 26 AUG — a predicate | a test passing on a crooked building | "A schedule built to satisfy a predicate satisfies it." Part 3 echo | U4 |
+| 11 | AMNESIA — rebuilding what it owned | the same function written five times | five re-derivations; one list re-typed seven times; each session starts without memory | U7 |
+| 12 | 22 NOV 2026 — "Build up properly." | red1's line on a card | "The issue is simple. Build up properly." | U13 |
+| 13 | 22 NOV — method × location | a grid of trades × floors filling in order | the trade's way, not touching boxes; better 48 / worse 1 / same 26 on nine buildings; −318 lines | U14 |
+| 14 | STILL NOT A GUARANTEE | open items: insulation, any model | insulation undecided; "UNPROVEN" | U10, U15 |
+| 15 | OUTSIDE US — the same wall | a predecessor web 1/3 lit; a block stack | LLM schedules: about a third of predecessor links; Blocksworld: a classical planner solves all, LLMs fall short | O5, O6 |
+| 16 | THE OPEN QUESTION | text over a crane | "the mapping isn't textual, it's physical" → can a language model ever nail it alone? (left open) | U16 |
+| 17 | CREDITS | | Mr Bean (Tiger Aspect) via the official channel; sources | |
