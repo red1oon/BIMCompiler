@@ -4,7 +4,7 @@
 # or a sources.log row. History only on the cards; the one forward line is red1's own hope, voiced as his (card 13).
 
 ## ▶ RESUME HERE
-**STATUS (2026-12-11): v1 BUILT — `~/Videos/The_Hardest_Part_Of_The_Trilogy_EN_v1_2026-12-11.mp4` (4:29, 18 cards) + `…_v1_phone.mp4`, all witnesses green (§BUILD RESULT v1 at the END). Next: red1 watches it once, gives notes → v2.** Card 2 (Don Quixote) voices red1's confirmed line "Is the Holy Grail real? Can we really take on a giant like Revit?" then his "Will he ever reverse engineer Revit?". Build steps:
+**STATUS (2026-12-11): v1 BUILT — `~/Videos/The_Hardest_Part_Of_The_Trilogy_EN_v1_2026-12-11.mp4` (4:29, 18 cards) + `…_v1_phone.mp4`, all witnesses green (§BUILD RESULT v1 at the END). red1 (2026-12-11): *"it is fine"* → DONE.** Card 2 (Don Quixote) voices red1's confirmed line "Is the Holy Grail real? Can we really take on a giant like Revit?" then his "Will he ever reverse engineer Revit?". Build steps:
 below as a `git show` / `gh` / grep line) → figures.py → gen_cues.py → voice → voice_asr → diagrams → train → film_checks → film_asr (PLAYBOOK D).
 Parent notes: `prompts/FILM_HOW_DOES_AI_THINK.md` §FILM 9 SEED. The export fix itself is NOT this lane: `prompts/MODELLER_MASTER.md` §EXPORT-SHAPE
 (assigned by red1 to a Modeller session, 2026-12-11) — the film only TALKS about it; re-read its status on build day and say what it says.
