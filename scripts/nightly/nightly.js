@@ -1,0 +1,237 @@
+#!/usr/bin/env node
+// ⚠ DO NOT REMOVE — bim-compiler prompts/WITNESS_INTERFACE_FRAMEWORK.md §NIGHTLY: the private regression run, in idle time. Read the run's logs, not its exit code.
+// Implementing §NIGHTLY — Witness: N1-N5 (`node nightly.js selftest`, each with its falsifier).
+// Subcommands: due (cron, every 15 min) · run (started by due, or by hand) · notice (Claude Code SessionStart hook) · postpone <n>h|<n>d · stop · status · selftest
+// Private paths come from ~/.config/bim-nightly/sets.json (never committed); state, worktrees and logs live in ~/.cache/bim-nightly/. Never commits, pushes or deploys.
+'use strict';
+const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process'), crypto = require('crypto');
+const HOME = os.homedir(), HERE = __dirname;
+const DIR = process.env.NIGHTLY_DIR || path.join(HOME, '.cache', 'bim-nightly');
+const CONF = process.env.NIGHTLY_CONF || path.join(HOME, '.config', 'bim-nightly', 'sets.json');
+const STATE = () => path.join(DIR, 'state.json'), LOCK = () => path.join(DIR, 'run.lock'), MAP = () => path.join(DIR, 'map.json');
+const H = 3600e3, DAY = 24 * H, WEEK = 7 * DAY, IDLE = 20 * 60e3, KEEP = 30;
+const rd = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } };
+const wr = (f, o) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f + '.tmp', JSON.stringify(o, null, 1)); fs.renameSync(f + '.tmp', f); };
+const sh = (c, o) => cp.execSync(c, Object.assign({ encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }, o || {})).trim();
+const iso = t => new Date(t).toISOString().replace('T', ' ').slice(0, 16) + 'Z';
+
+// ── N1 the due rule: pure, every input given ──
+function dueRule(st, now, env) {
+  if (env.locked) return { go: false, why: 'a run is going (lock)' };
+  if (st.last_completed && now - st.last_completed < DAY && !process.env.NIGHTLY_BREAK_24H) return { go: false, why: 'last completed ' + ((now - st.last_completed) / H).toFixed(1) + ' h ago (< 24 h)' };
+  if (st.postpone_until && now < st.postpone_until) return { go: false, why: 'postponed until ' + iso(st.postpone_until) };
+  if (env.load > env.cpus / 2) return { go: false, why: 'load ' + env.load.toFixed(1) + ' > ' + env.cpus / 2 + ' (half the CPUs)' };
+  if (env.claude) return { go: false, why: 'a Claude Code session is open' };
+  if (st.last_claude_seen && now - st.last_claude_seen < IDLE) return { go: false, why: 'a Claude Code session closed ' + Math.round((now - st.last_claude_seen) / 60e3) + ' min ago (< 20)' };
+  return { go: true, why: 'due' };
+}
+// ── N2 + N3 the selection: pure ──
+// changed = { ootb: [files], bc: [files] } (null = no change in that repo); inputsChanged = [set names]; map = { id: ['ootb:viewer/nlp.js', 'ootb:viewer/', ...] }
+function select(reg, changed, inputsChanged, map, weekly) {
+  const anyCode = Object.values(changed).some(a => a && a.length), anyInput = inputsChanged.length > 0;
+  if (!weekly && !anyCode && !anyInput) return { kind: 'skipped', ids: [], why: {} };
+  const why = {}, add = (id, w) => { if (!why[id]) why[id] = w; };
+  reg.forEach(w => {
+    if (weekly) { add(w.id, 'weekly full'); return; }
+    if (w.weekly) return;
+    if (w.core && anyCode) { add(w.id, 'core'); return; }
+    if ((w.inputs || []).some(n => inputsChanged.indexOf(n) >= 0)) { add(w.id, 'input changed: ' + (w.inputs || []).filter(n => inputsChanged.indexOf(n) >= 0).join(', ')); return; }
+    const m = map[w.id];
+    if (!m || !m.length) { if (anyCode) add(w.id, 'no map yet'); return; }
+    const hit = Object.keys(changed).reduce((a, r) => a.concat((changed[r] || []).map(f => r + ':' + f)), []).find(f => m.some(e => e.endsWith('/') ? f.startsWith(e) : f === e));
+    if (hit) add(w.id, 'touches ' + hit);
+  });
+  let grew = true; while (grew) { grew = false; reg.forEach(w => { if (why[w.id]) (w.needs || []).forEach(n => { if (!why[n]) { why[n] = 'needed by ' + w.id; grew = true; } }); }); }
+  const order = []; const seen = {}; const visit = id => { if (seen[id]) return; seen[id] = 1; const w = reg.find(x => x.id === id); (w && w.needs || []).forEach(visit); order.push(id); };
+  reg.forEach(w => { if (why[w.id]) visit(w.id); });
+  return { kind: weekly ? 'weekly full' : 'impacted', ids: order, why: why };
+}
+// ── N4 verdicts and the diff: pure ──
+function verdictOf(out, code, expect, timedOut) {
+  if (timedOut) return 'TIMEOUT';
+  const L = String(out).split('\n').filter(l => /VERDICT|§RESULT|§ALLWITNESS|^W-[A-Z0-9-]+ (PASS|FAIL)|verdict=|ALL PASS|^(FAIL|PASS) —/.test(l));
+  const last = L[L.length - 1] || '';
+  let v = !last ? 'INCONCLUSIVE' : /INCONCLUSIVE|VACUOUS/.test(last) ? 'INCONCLUSIVE' : /\bSKIP\b/.test(last) ? 'SKIP' : /FAIL/.test(last) && !/fails=0\b|FAIL=0\b/.test(last) ? 'FAIL' : /PASS/.test(last) ? 'PASS' : 'INCONCLUSIVE';
+  if (v === 'PASS' && code !== 0) v = 'FAIL';
+  if (expect === 'FAIL') v = v === 'FAIL' ? 'PASS' : v === 'PASS' ? 'FAIL' : v;   // a BREAK run must fail
+  return v;
+}
+function splitRunner(out) {   // the Modeller runner's own per-witness lines: "PASS  witness_x (…)" / "FAIL  witness_x (…)"
+  const r = {}; String(out).split('\n').forEach(l => { const m = /^(PASS|FAIL|ENV|SKIP)\s+(witness_\S+)/.exec(l); if (m) r[m[2]] = m[1] === 'ENV' ? 'SKIP' : m[1]; }); return r;
+}
+function diff(prev, cur) {
+  const nw = [], fixed = [], still = [];
+  Object.keys(cur).sort().forEach(k => { const a = prev[k], b = cur[k];
+    if (b === 'FAIL' || b === 'TIMEOUT') (a === 'FAIL' || a === 'TIMEOUT' ? still : nw).push(k);
+    else if (b === 'PASS' && (a === 'FAIL' || a === 'TIMEOUT')) fixed.push(k); });
+  return { nw: nw, fixed: fixed, still: still };
+}
+// ── N5 the session notice: pure (returns the text and the state marks to set) ──
+function noticeRule(st, now, running) {
+  if (running) { const el = Math.round((now - running.started) / 60e3), left = st.last_duration ? Math.max(1, Math.round((st.last_duration - (now - running.started)) / 60e3)) : null;
+    return { text: 'Regression run (§NIGHTLY) is running since ' + iso(running.started) + ' (' + el + ' min' + (left ? ', ~' + left + ' min left' : '') + '). Tell the owner; if they say "stop regression", run: node ' + path.join(HERE, 'nightly.js') + ' stop', set: {} }; }
+  if (st.result_line && st.reported !== st.last_completed) return { text: 'Regression run (§NIGHTLY) finished: ' + st.result_line + ' — tell the owner in one line.', set: { reported: st.last_completed } };
+  const due = !st.last_completed || now - st.last_completed >= DAY, postponed = st.postpone_until && now < st.postpone_until;
+  if (due && !postponed && st.asked !== (st.last_completed || 0)) {
+    const ago = st.last_completed ? ((now - st.last_completed) / H).toFixed(0) + ' h ago' : 'never';
+    return { text: 'Regression run (§NIGHTLY) is DUE (last completed ' + ago + '). Ask the owner ONCE, in one line: how long to postpone (e.g. "postpone 6h" / "postpone 2d"), or let it start when every Claude Code terminal has been closed for 20 min. On their answer run: node ' + path.join(HERE, 'nightly.js') + ' postpone <n>h|<n>d', set: { asked: st.last_completed || 0 } };
+  }
+  return { text: '', set: {} };
+}
+
+// ── the machine side ──
+function claudeOpen() { try { return sh('pgrep -x claude || true').split('\n').filter(Boolean).length > 0; } catch (e) { return false; } }
+function lockInfo() { const l = rd(LOCK(), null); if (!l) return null; try { process.kill(l.pid, 0); return l; } catch (e) { return null; } }
+function conf() { const c = rd(CONF, null); if (!c) throw new Error('§NIGHTLY no private config at ' + CONF); return c; }
+function hashSet(p) {   // content hash of every file under a set (a file or a folder)
+  const h = crypto.createHash('sha256'); const walk = f => { let s; try { s = fs.statSync(f); } catch (e) { return; }
+    if (s.isDirectory()) fs.readdirSync(f).sort().forEach(n => walk(path.join(f, n))); else { h.update(f + '\0'); h.update(fs.readFileSync(f)); } };
+  walk(p); return h.digest('hex').slice(0, 16);
+}
+function log(f, s) { fs.appendFileSync(f, s + '\n'); }
+
+function cmdDue() {
+  fs.mkdirSync(DIR, { recursive: true });
+  const st = rd(STATE(), {}), now = Date.now(), claude = claudeOpen();
+  if (claude) { st.last_claude_seen = now; wr(STATE(), st); }
+  const r = dueRule(st, now, { locked: !!lockInfo(), load: os.loadavg()[0], cpus: os.cpus().length, claude: claude });
+  log(path.join(DIR, 'due.log'), iso(now) + ' §NIGHTLY_DUE ' + (r.go ? 'yes' : 'no ' + r.why));
+  if (!r.go) return;
+  const child = cp.spawn(process.execPath, [path.join(HERE, 'nightly.js'), 'run'], { detached: true, stdio: 'ignore' }); child.unref();
+}
+
+function prepWorktree(repoDir, wt, ref) {
+  sh('git -C ' + repoDir + ' fetch -q origin');
+  if (!fs.existsSync(path.join(wt, '.git'))) sh('git -C ' + repoDir + ' worktree add -q --detach ' + wt + ' ' + ref, { env: Object.assign({}, process.env, { GIT_LFS_SKIP_SMUDGE: '1' }) });
+  else sh('git -C ' + wt + ' checkout -q --detach ' + ref + ' && git -C ' + wt + ' clean -qfd', { env: Object.assign({}, process.env, { GIT_LFS_SKIP_SMUDGE: '1' }) });
+  return sh('git -C ' + wt + ' rev-parse HEAD');
+}
+
+function cmdRun() {
+  fs.mkdirSync(DIR, { recursive: true });
+  if (lockInfo()) { console.log('§NIGHTLY already running'); return; }
+  const started = Date.now(); wr(LOCK(), { pid: process.pid, started: started });
+  const C = conf(), st = rd(STATE(), {}), reg = rd(path.join(HERE, 'witnesses.json'), {}).witnesses || [];
+  const RUN = path.join(DIR, 'runs', new Date(started).toISOString().replace(/[:T]/g, '-').slice(0, 16)); fs.mkdirSync(RUN, { recursive: true });
+  const RL = path.join(RUN, 'run.log'); const L = s => { log(RL, s); console.log(s); };
+  try {
+    const WT = { ootb: path.join(DIR, 'wt-ootb'), bc: path.join(DIR, 'wt-bc') };
+    const heads = { ootb: prepWorktree(C.OOTB_REPO, WT.ootb, 'origin/main'), bc: prepWorktree(C.BC_REPO, WT.bc, 'origin/master') };
+    if (!fs.existsSync(path.join(WT.ootb, 'node_modules'))) fs.symlinkSync(path.join(C.OOTB_REPO, 'node_modules'), path.join(WT.ootb, 'node_modules'));
+    const changed = {}; ['ootb', 'bc'].forEach(r => { const old = (st.heads || {})[r];
+      changed[r] = !old ? ['(first run)'] : old === heads[r] ? [] : sh('git -C ' + WT[r] + ' diff --name-only ' + old + '..' + heads[r]).split('\n').filter(Boolean); });
+    const sets = Object.keys(C.SETS || {}), hashes = {}; sets.forEach(n => { hashes[n] = [].concat(C.SETS[n]).map(hashSet).join('.'); });   // a set = one path or a list of input paths (never a folder the runs write into)
+    const inputsChanged = sets.filter(n => (st.input_hashes || {})[n] !== hashes[n]);
+    const weekly = !st.last_full || started - st.last_full >= WEEK;
+    const sel = select(reg, changed, inputsChanged, rd(MAP(), {}), weekly);
+    L('§NIGHTLY_RUN ' + sel.kind + ' ootb ' + ((st.heads || {}).ootb || '-').slice(0, 9) + '..' + heads.ootb.slice(0, 9) + ' (' + changed.ootb.length + ' files) bc ' + ((st.heads || {}).bc || '-').slice(0, 9) + '..' + heads.bc.slice(0, 9) + ' (' + changed.bc.length + ' files) inputs changed: ' + (inputsChanged.join(', ') || 'none'));
+    const results = {}, map = rd(MAP(), {});
+    if (sel.kind !== 'skipped') {
+      try { sh('rm -rf ' + path.join(RUN, 'pack') + ' && mkdir -p ' + path.join(RUN, 'pack') + ' && cd ' + path.join(RUN, 'pack') + ' && unzip -q -o ' + C.VARS.UAT_PACK); } catch (e) { L('§NIGHTLY pack unzip failed: ' + e.message.split('\n')[0]); }
+      const V = Object.assign({}, C.VARS, { RUN: RUN, OOTB: WT.ootb, BC: WT.bc });
+      sel.ids.forEach(id => {
+        const w = reg.find(x => x.id === id); if (!w) return;
+        const cmd = w.cmd.replace(/\$\{(\w+)\}/g, (m, k) => V[k] !== undefined ? V[k] : m);
+        const cov = path.join(RUN, 'cov', id); fs.mkdirSync(cov, { recursive: true });
+        const t0 = Date.now(); let out = '', code = 0, timedOut = false;
+        const r = cp.spawnSync('bash', ['-c', cmd], { cwd: WT[w.repo], encoding: 'utf8', timeout: (w.timeout || 900) * 1000, maxBuffer: 256e6,
+          env: Object.assign({}, process.env, { NODE_PATH: path.join(C.BC_REPO, 'node_modules'), NODE_V8_COVERAGE: cov, LOG: path.join(RUN, id + '.detail.log') }) });
+        out = (r.stdout || '') + (r.stderr || ''); code = r.status === null ? -1 : r.status; timedOut = !!(r.error && r.error.code === 'ETIMEDOUT') || r.signal === 'SIGTERM';
+        fs.writeFileSync(path.join(RUN, id + '.log'), out);
+        const v = verdictOf(out, code, w.expect, timedOut); results[id] = v;
+        if (w.split) Object.entries(splitRunner(out)).forEach(([k, s]) => { results[id + ':' + k] = s; });
+        // the map: the source files its Node processes executed + the app folders it serves
+        const files = new Set((w.dirs || []).map(d => w.repo + ':' + d));
+        try { fs.readdirSync(cov).forEach(f => { (rd(path.join(cov, f), {}).result || []).forEach(s => { const u = String(s.url || '');
+          ['ootb', 'bc'].forEach(rp => { const pre = 'file://' + WT[rp] + '/'; if (u.startsWith(pre) && u.indexOf('/node_modules/') < 0) files.add(rp + ':' + u.slice(pre.length)); }); }); }); } catch (e) {}
+        sh('rm -rf ' + cov);
+        map[id] = Array.from(files).sort();
+        L('§NIGHTLY_WITNESS ' + id + ' ' + v + ' ' + Math.round((Date.now() - t0) / 1000) + ' s (' + sel.why[id] + ') map=' + map[id].length);
+      });
+      wr(MAP(), map);
+    }
+    const prev = st.results || {}, merged = Object.assign({}, prev, results), d = diff(prev, results);
+    const unreg = (() => { try { const known = new Set(reg.map(w => (/(\S*witness_[\w.]+\.(js|py))/.exec(w.cmd) || [])[1]).filter(Boolean));
+      const all = sh('cd ' + WT.ootb + ' && git ls-files "*witness_*.js" | grep -v node_modules || true').split('\n').filter(Boolean).concat(sh('cd ' + WT.bc + ' && git ls-files "*witness_*.py" "*witness_*.js" || true').split('\n').filter(Boolean));
+      return all.filter(f => !known.has(f)).length; } catch (e) { return '?'; } })();
+    const done = Date.now();
+    const line = sel.kind === 'skipped' ? 'skipped: no new commits and no changed input since ' + (st.last_completed ? iso(st.last_completed) : 'never')
+      : sel.kind + ': ' + Object.keys(results).filter(k => k.indexOf(':') < 0).length + ' witnesses (' + Object.values(results).filter(v => v === 'PASS').length + ' PASS) · NEW FAIL ' + d.nw.length + ' · FIXED ' + d.fixed.length + ' · STILL FAILING ' + d.still.length;
+    const block = ['=== ' + iso(started) + ' — ' + line,
+      '    commits: ootb ' + ((st.heads || {}).ootb || '-').slice(0, 9) + '..' + heads.ootb.slice(0, 9) + ' (' + changed.ootb.length + ' files), bc ' + ((st.heads || {}).bc || '-').slice(0, 9) + '..' + heads.bc.slice(0, 9) + ' (' + changed.bc.length + ' files); inputs changed: ' + (inputsChanged.join(', ') || 'none')]
+      .concat(sel.kind === 'skipped' ? [] : [
+        '    NEW FAIL: ' + (d.nw.join(', ') || 'none') + (d.nw.length ? '  (appeared in the commit range above)' : ''),
+        '    FIXED: ' + (d.fixed.join(', ') || 'none'),
+        '    STILL FAILING: ' + (d.still.join(', ') || 'none'),
+        '    not PASS otherwise: ' + (Object.keys(results).filter(k => ['INCONCLUSIVE', 'SKIP'].indexOf(results[k]) >= 0).map(k => k + '=' + results[k]).join(', ') || 'none'),
+        '    unregistered witness files: ' + unreg + ' · minutes: ' + Math.round((done - started) / 60e3) + ' · logs: ' + RUN]);
+    writeSummary(C.SUMMARY, block);
+    Object.assign(st, { last_completed: done, heads: heads, input_hashes: hashes, results: merged, result_line: line, last_duration: done - started });
+    if (sel.kind === 'weekly full') st.last_full = done;
+    wr(STATE(), st); L('§NIGHTLY_DONE ' + line);
+  } catch (e) { L('§NIGHTLY_ERROR ' + (e && e.stack || e)); }
+  finally { try { fs.unlinkSync(LOCK()); } catch (e) {} }
+}
+function writeSummary(f, block) {
+  const old = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
+  const runs = old.split(/\n(?==== )/).filter(s => s.trim());
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, [block.join('\n')].concat(runs).slice(0, KEEP).join('\n') + '\n');
+  try { const repo = sh('git -C ' + path.dirname(f) + ' rev-parse --show-toplevel'), ex = path.join(repo, '.git', 'info', 'exclude'), rel = path.relative(repo, f);
+    if (!fs.readFileSync(ex, 'utf8').split('\n').includes(rel)) fs.appendFileSync(ex, '\n' + rel + '\n'); } catch (e) {}
+}
+function cmdNotice() {
+  const st = rd(STATE(), null); if (!st && !fs.existsSync(CONF)) return;
+  const s = st || {}, r = noticeRule(s, Date.now(), lockInfo());
+  if (r.text) { console.log(r.text); if (Object.keys(r.set).length) wr(STATE(), Object.assign(s, r.set)); }
+}
+function cmdPostpone(a) {
+  const m = /^(\d+(?:\.\d+)?)\s*([hd])$/i.exec(String(a || '')); if (!m) { console.log('usage: nightly.js postpone <n>h|<n>d'); process.exit(1); }
+  const st = rd(STATE(), {}); st.postpone_until = Date.now() + Number(m[1]) * (m[2].toLowerCase() === 'd' ? DAY : H); wr(STATE(), st);
+  console.log('§NIGHTLY postponed until ' + iso(st.postpone_until));
+}
+function cmdStop() { const l = lockInfo(); if (!l) { console.log('§NIGHTLY not running'); return; } try { process.kill(-l.pid, 'SIGTERM'); } catch (e) { process.kill(l.pid, 'SIGTERM'); } try { fs.unlinkSync(LOCK()); } catch (e) {} console.log('§NIGHTLY stopped pid ' + l.pid); }
+function cmdStatus() { const st = rd(STATE(), {}), l = lockInfo(); console.log(JSON.stringify({ running: l, last_completed: st.last_completed && iso(st.last_completed), postpone_until: st.postpone_until && iso(st.postpone_until), last_full: st.last_full && iso(st.last_full), result: st.result_line }, null, 1)); }
+
+// ── N1-N5 with their falsifiers ──
+function selftest() {
+  let pass = 0, fail = 0; const ok = (id, c, m) => { if (c) pass++; else fail++; console.log((c ? 'PASS ' : 'FAIL ') + id + ' ' + m); };
+  const now = 1e13, env = { locked: false, load: 1, cpus: 20, claude: false };
+  const due = (st, e) => dueRule(st, now, Object.assign({}, env, e || {}));
+  ok('N1a', !due({ last_completed: now - 23 * H }).go, '< 24 h -> no start: ' + due({ last_completed: now - 23 * H }).why);
+  ok('N1b', !due({ last_completed: now - 25 * H, postpone_until: now + H }).go, 'postponed -> no start');
+  ok('N1c', !due({ last_completed: now - 25 * H }, { locked: true }).go, 'locked -> no start');
+  ok('N1d', !due({ last_completed: now - 25 * H }, { load: 15 }).go, 'load > half the CPUs -> no start');
+  ok('N1e', !due({ last_completed: now - 25 * H }, { claude: true }).go && !due({ last_completed: now - 25 * H, last_claude_seen: now - 5 * 60e3 }).go, 'a Claude session open, or closed 5 min ago -> no start');
+  ok('N1f', due({ last_completed: now - 25 * H, last_claude_seen: now - 25 * 60e3 }).go && due({}).go, 'all clear (or never run) -> start');
+  const reg = [{ id: 'chain', core: true, inputs: ['SHED'] }, { id: 'cost', core: true, needs: ['chain'] }, { id: 'nl', }, { id: 'mod' }, { id: 'eight', weekly: true, core: true }];
+  const map = { nl: ['ootb:viewer/nlp.js', 'ootb:viewer/tests/witness_nlp_theme.js'], mod: ['ootb:modeller/'] };
+  const s0 = select(reg, { ootb: [], bc: [] }, [], map, false);
+  ok('N2a', s0.kind === 'skipped' && s0.ids.length === 0, 'equal heads + equal inputs + no weekly -> skipped, nothing run');
+  const s1 = select(reg, { ootb: [], bc: [] }, ['SHED'], map, false);
+  ok('N2b', s1.ids.join() === 'chain', 'one changed input (SHED), no commit -> only the witness that reads it: ' + s1.ids.join());
+  const s2 = select(reg, { ootb: ['viewer/nlp.js'], bc: [] }, [], map, false);
+  ok('N3a', s2.ids.indexOf('nl') >= 0 && s2.ids.indexOf('mod') < 0 && s2.ids.indexOf('chain') >= 0 && s2.ids.indexOf('eight') < 0, 'viewer/nlp.js -> its mapped witness + the core; not the modeller-only one, not the weekly one: ' + s2.ids.join());
+  ok('N3b', select([{ id: 'cost', needs: ['chain'] }, { id: 'chain' }], { ootb: ['x.js'], bc: [] }, [], { cost: ['ootb:x.js'], chain: ['ootb:y.js'] }, false).ids.join() === 'chain,cost', 'a selected witness pulls what it needs, run first');
+  ok('N3c', select(reg, { ootb: ['a'], bc: [] }, [], {}, false).ids.indexOf('nl') >= 0, 'no map yet -> it runs (conservative)');
+  ok('N3d', select(reg, { ootb: [], bc: [] }, [], map, true).ids.length === reg.length, 'weekly -> everything');
+  const dd = diff({ a: 'FAIL', b: 'PASS', c: 'FAIL' }, { a: 'PASS', b: 'FAIL', c: 'FAIL', e: 'INCONCLUSIVE' });
+  ok('N4a', dd.fixed.join() === 'a' && dd.nw.join() === 'b' && dd.still.join() === 'c', 'FAIL->PASS = FIXED, PASS->FAIL = NEW FAIL, FAIL->FAIL = STILL');
+  ok('N4b', verdictOf('nothing here', 0) === 'INCONCLUSIVE' && verdictOf('§UATCH_VERDICT PASS judged=8 fails=0', 0) === 'PASS' && verdictOf('§UATCH_VERDICT FAIL judged=8 fails=5 (BREAK: M, C, D and V must FAIL)', 1, 'FAIL') === 'PASS'
+    && verdictOf('§ALLWITNESS PASS=126 FAIL=17', 1) === 'FAIL' && verdictOf('§WITNESS_X pass=21 fail=0 inconclusive=1 verdict=INCONCLUSIVE', 2) === 'INCONCLUSIVE' && verdictOf('', 0, null, true) === 'TIMEOUT',
+    'a missing verdict line = INCONCLUSIVE, never PASS; a BREAK run that fails = PASS; ALLWITNESS FAIL=17 = FAIL; timeout = TIMEOUT');
+  const st = { last_completed: now - 30 * H };
+  const n1 = noticeRule(st, now, null); Object.assign(st, n1.set); const n2 = noticeRule(st, now, null);
+  ok('N5a', /DUE/.test(n1.text) && n2.text === '', 'due -> one notice; the next session -> none');
+  ok('N5b', noticeRule({ last_completed: now - 30 * H, postpone_until: now + 6 * H }, now, null).text === '', 'postponed -> no notice');
+  ok('N5c', /running/.test(noticeRule({}, now, { started: now - 10 * 60e3 }).text), 'running -> says so');
+  const rep = { last_completed: now - H, result_line: 'impacted: 9 witnesses' }; const r1 = noticeRule(rep, now, null); Object.assign(rep, r1.set);
+  ok('N5d', /finished/.test(r1.text) && noticeRule(rep, now, null).text === '', 'a finished run is reported once');
+  // falsifiers: each rule broken -> its check must fail
+  process.env.NIGHTLY_BREAK_24H = '1'; ok('F1', due({ last_completed: now - 23 * H, last_claude_seen: now - H }).go, 'BREAK the 24 h rule -> N1a would start (the rule is what stops it)'); delete process.env.NIGHTLY_BREAK_24H;
+  ok('F3', select(reg.map(w => Object.assign({}, w, { core: false })), { ootb: ['viewer/nlp.js'], bc: [] }, [], Object.assign({}, map, { chain: ['ootb:modeller/'], cost: ['ootb:modeller/'] }), false).ids.indexOf('chain') < 0, 'without the core flag, a modeller-mapped witness is NOT picked by viewer/nlp.js (the map is what selects)');
+  console.log('§NIGHTLY_SELFTEST ' + (fail ? 'FAIL' : 'PASS') + ' ' + pass + '/' + (pass + fail)); process.exit(fail ? 1 : 0);
+}
+
+const [cmd, arg] = process.argv.slice(2);
+({ due: cmdDue, run: cmdRun, notice: cmdNotice, postpone: () => cmdPostpone(arg), stop: cmdStop, status: cmdStatus, selftest: selftest }[cmd] || (() => { console.log('usage: nightly.js due|run|notice|postpone <n>h|<n>d|stop|status|selftest'); process.exit(1); }))();
