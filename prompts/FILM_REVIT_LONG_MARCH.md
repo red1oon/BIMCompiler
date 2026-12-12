@@ -58,6 +58,38 @@ Strategy amended for (c), owner 2026-12-12 (MODELLER_MASTER §STRATEGY).
    (`ride:'derived'`, live today) — the move nobody else's browser demo shows. Needs gate (c) §1 for the drawn line; the ride is
    filmable now. Measured ms of each gesture shown as a small on-screen counter (witness numbers only).
 
+## PART I STORYBOARD v1 (written 2026-12-13 for the build; owner: "Proceed" = record Part I)
+Style: a real-app film (PLAYBOOK C before/after shape + the FAST DOCUMENTARY tempo: one sentence per beat, 3–6 s of picture per beat) with the
+approved opening. Voice: Kokoro dialogue per PLAYBOOK (F asks what a newcomer would ask, M = red1 answers in one or two plain sentences, first
+person); house respellings (`'SQLite': 'S Q Lite'`, `'ERP': 'E. R. P.'`, IFC said "I F C"). Every voiced claim names its proof (right column); a
+number on screen comes from the recording run's own `§` lines, never typed.
+| # | beat | picture | voice (one sentence) | proof |
+|---|---|---|---|---|
+| 0a | opening collage | the two Commons stills (§Opening 1), grain, slow pan, no caption on the 1947 still | "A journey of a thousand miles begins with a single step." — Laozi | — |
+| 0b | title | two-colour chapter card: kicker `THE LONG MARCH · PART I`, title "Revit — The Long March", grey sub "Designer gestures, in a browser tab" | — (silent 3.6 s) | — |
+| 0c | owner's line | the card held / dark | "The long march from desktop BIM to the browser, built with AI's help, begins with a single kernel." | §Opening 4 |
+| 1 | teaser (Hospital, real GPU, low 3/4) | the Wall tool: the cursor nears the outline, the snap marker appears, the wall starts ON the building's corner and rises | "On a real hospital, a new wall snaps to the building's own walls, even where they run at an angle." | W-WALL-SNAP S1/S2/S4 (Hospital) |
+| 1b | teaser, optional | grab a Hospital wall that hosts doors, move it: its doors ride | "Move a wall, and its doors and windows go with it." | ONLY if a pre-take run on Hospital logs the derived ride (§LINK-RIDE / W-LINK-RIDE method) — else cut, never faked |
+| 2 | CH 1 card | `CH 1 · DRAW` | — | — |
+| 3 | walls with a type (Duplex) | Wall tool, "+ new type…", typed name `Ext 250` + layers `0.1, 0.05, 0.1` (REAL key sounds, voice after Enter), a rectangle: 4 walls in one gesture | "Draw walls with a type you name, layer by layer: four walls, one gesture, one undo." | §DP-WALLS, F1 |
+| 4 | floor + roof | Slab ▸ Floor ▸ Pick walls; Roof ▸ Pick walls ▸ Enter: a hip roof | "Pick the walls, and the floor and the roof follow their faces." | §DP-FLOOR, §DP-ROOF, F3/F4 |
+| 5 | door copied in | select a model door, Copy into wall, click: the hole is cut with it | "Copy a door from the model into a wall at the point you click; its opening is cut with it." | §DP-DOOR |
+| 6 | CH 2 card | `CH 2 · CHANGE` | — | — |
+| 7 | height | select the door's wall, type `h=3.2` (key sounds), Enter: it rises, the door stays in its hole | "Change a height after placing it; the door stays in its hole." | §DP-PARAM, F5 |
+| 8 | edit the type | type `layer1=0.15`, Enter: all four walls thicken at once; the history shows ONE row | "Edit the type once, and every wall of that type follows: one change in the history." | §DP-TYPE, F6 |
+| 9 | undo / redo | Ctrl+Z, Ctrl+Y (key sounds): back and forth | "One undo takes it back." | §DP-UNDO |
+| 10 | delete-host | delete the door's wall: the note "Deleted wall + 1 door · Undo"; Undo | "Delete a wall, and its door goes with it; one undo brings both back." | §DP-DELETE (W-DELETE-HOST) |
+| 11 | CH 3 card | `CH 3 · HAND OFF` | — | — |
+| 12 | export + re-open | Export ▸ IFC, a fresh page opens the file: walls, floor, roof, type come back | "The file it writes opens again as walls, floors, roofs and types, checked by IfcOpenShell." | §DP-EXPORT, F11 (never "editable as native walls in Revit") |
+| 13 | offline | the OFFLINE header (house style, 2 lines A/B toggling; line C NOT shown); the same steps on an empty model | "And all of it works with the network cut off." | §DP-OFFLINE + the take's own outside-request count = 0 (house style OFFLINE) |
+| 14 | signed + speed | a card: per-step ms of the RECORDING run, building + element count + machine named | "Every change is a signed row, and each lands in a fraction of a second on this machine." | §DP-SIGNED, §DP-COST, F9/F10 |
+| 15 | honest card | "Not in Part I: curtain walls, stairs, railings · parametric families · joins beyond one chain · curved-wall doors · 100k+ models" + "Part II: your own models become the palette" | "What it does not do yet is on the screen; Part Two brings your own models in as the palette." | §6 must-NOT list |
+| 16 | trial invitation | own card | "Still on trial. Testers are welcome." (address shown, not read) | house style |
+| 17 | last card | prior art (only sources READ: OCCT, web-ifc, IfcOpenShell, That Open Platform Designer public behaviour — clean room, Chili3D public docs only), credentials (bim-ootb #3965 #3968 #3969 #3970 #3971 #3972 #3973 #3974 #3975 + the verdicts of the recording run), guide link `https://red1oon.github.io/BIMCompiler/ModellerGuide/#wall-draw-walls-by-line-polyline-rectangle-or-arc` (checked: 200 + anchor), MIT + red1org@gmail.com, key-sound credit (eklee/qubodup CC BY 3.0), the two Commons stills credited, "voices are synthetic" | — | house style |
+**Build gates:** every beat's claim re-witnessed on the recording machine first (W-DESIGNER-CHAIN Part I + W-WALL-SNAP, logs kept); the film's
+own checks: D1 beats ≤ 6 s (cards excepted), K2 (no voice over typing, key track audible), the OFFLINE count 0, guide link 200 + anchor, no
+mp4/wav in git. Length target 2:30–3:30.
+
 ## Wording rules (decided 2026-12-12, do not drift)
 - Never "reverse engineering Revit": the study is clean-room (public behaviour, IFC, our own code); Autodesk's licence forbids
   reverse engineering. Name Revit only as the reference experience; no Autodesk logos or look-alike screens.
