@@ -107,6 +107,21 @@ own zoom centre · Ambience 100 V2 / 88 V2: the reader's own lines ("overall siz
 **Found:** a small house is drawn by the Viewer as storey BATCHES (`userData.isBatched`, no guid): framing by guid finds nothing (ps_bake frames on both).
 On Compact 60 the page's Walk ALL offers PLB (6 placed); on the German house it does not (§BUILD RESULT v1 finding 2).
 
+## §PS v2 (2026-12-12) — `~/Videos/Postscript_Unseen_Houses_EN_v2_2026-12-12.mp4` (1:01) + `…_v2_phone.mp4` (3.6 MB) — for the owner's review
+Owner on v1, verbatim: *"Redo. Need not arrange convert as it is not meaningful footage. Just direct those 4 houses opened in Viewer, a fly around up till inside,
+compact good angle single takes, 5 secs each, with Measure ON that shows right away their stats. Then splice those not able to convert part. Just splice
+together."* · *"u can put Night mode on abit, mix with sHadow ground,"*
+**Built:** `ps_fly.js` — one take per house in the real Viewer (NVIDIA GPU): Measure ON + right-click on open sky = the Viewer's own Whole Building card
+(measure.js: volume, floor, height, class counts from the DB), parked top-left at 1.8× (picture only); the Viewer's shadow ground (`toggleShadow`, earth);
+Compact 45 and Compact 60 also in Night mode (`toggleNightMode`, the day sky hidden); 120 camera steps = 5.00 s: a turn at roof height, then down to the
+eye-height spot with the most free room around it (the page's raycaster, 8 directions over a 7×7 grid), looking along the longest free direction.
+`ps_splice.py` — the opening card rendered alone (the owner's spoken line) + the 4 takes (name stamped) + v1 cut at its own §TRAIN_SLOT 6 → end (the two
+blocked houses, the two reader stops, credits), unchanged.
+**Cards (from the takes' logs):** Compact 42 Vol 314.3 m³ · Floor 97.3 m² · H 3.2 m · 41 elements · Compact 45 236.8 m³ · 74.3 m² · 3.2 m · 36 · Ambience 110 V2
+848.8 m³ · 174.2 m² · 4.9 m · 50 · Compact 60 331.4 m³ · 102.7 m² · 3.2 m · 46. `§PS_FLY_RESULT PASS` ×4 (0 page errors, 0 context lost, card yes).
+**Checks:** `§SPLICE_DONE` 61.23 s = the parts' sum · decode 0 · black none · contact frames checked (one fix: v1's next card peeked into the opening → rendered alone).
+**Found:** a visible ground plane takes Measure's right-click (a storey card, "Unknown, 4 elements") — the card must be opened before the ground is shown.
+
 ## §PS v2.1 VOICE-OVER (2026-12-12) — `~/Videos/Postscript_Unseen_Houses_EN_v2.1_VO_2026-12-12.mp4` + `…_phone.mp4`
 Owner: *"can u voice over some narrative summing up what is shown, without redoing the film?"* · *"u need not add any more caption or wordings … because
 there is enough labelling in it to read off"*. `ps_vo.py`: 8 lines (F / M, Kokoro), one inside each segment (times from ps_train.log + ps_splice.log), mixed
