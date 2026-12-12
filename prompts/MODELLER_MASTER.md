@@ -139,8 +139,9 @@ holes, one undo). Film rules: `FILM_NARRATION.md` PLAYBOOK, split screen + real 
    **Then a seam defect, found by the guide shots:** Slab/Roof Pick walls refused on TYPED walls (NaN face lines: a typed row has no
    thickness). Fixed **#3973 merged `1e35d87d`, live v391** (fetched back): `pickAt` reads walls through `DesignerParam.resolve`; spec
    SPEC_DESIGNER_PARITY §2/§4 SEAM; W-CLASSED-OPS C7 RED on main → 21/0; W-TYPE-EDIT 60/0. Gate (c) §2 = ✅.
-2. **Part I of the film first** (owner 2026-12-12): the Part I chain witness (W-DESIGNER-CHAIN steps 2, 4–9, typed new type, door copied
-   from the model; ≈ 1 h [E]), then record Part I. Teaser decided + built: wall snap to the building's own walls, bim-ootb #3974
+2. **Part I of the film first** (owner 2026-12-12): ✅ chain witness built (bim-ootb #3975, Duplex 21/0 online + offline; Hospital 8/0 +
+   1 INCONCLUSIVE: no door with an authored opening; Hospital IFC export = 752 MB). Next: record Part I (`FILM_REVIT_LONG_MARCH.md` §Parts says
+   what each building can carry), re-running the chain on the recording machine for the on-screen ms. Teaser decided + built: wall snap to the building's own walls, bim-ootb #3974
    (SPEC_DESIGNER_PARITY §1b, W-WALL-SNAP 5/0 on Hospital), wall drawn with a type typed in place.
 2b. **§5a + §5b** for Part II (SPEC_DESIGNER_PARITY §5, W-PALETTE Q1–Q5; at most 2 builders, 5b after 5a). Every step lands with its witness RED-first,
    W-FOLD-INCR-PARITY extended, and re-runs of W-LINK-RIDE, W-LINK-ROWS, W-DELETE-HOST, W-RELOAD-FOLD, W-E2E-INSERT-OPENING, W-CLIPBOARD,
