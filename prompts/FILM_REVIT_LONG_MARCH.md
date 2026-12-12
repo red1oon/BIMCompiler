@@ -27,7 +27,9 @@ Strategy amended for (c), owner 2026-12-12 (MODELLER_MASTER §STRATEGY).
 4. **Narrated (owner picked wording 3):** *"The long march from desktop BIM to the browser, built with AI's help, begins with a single
    kernel."* ("built with AI's help" = how it was made; the product stays "no AI inside", memory project_positioning_no_ai_inside.)
 5. **Cut to the teaser (owner 2026-12-12: "a teaser snip of the Modeller in its best angle action perspective, drawing some line over
-   part of building outline"):** a real resident (Duplex) in a low 3/4 perspective; the cursor draws a wall line that SNAPS along the
+   part of building outline"):** **Hospital** (owner 2026-12-12: "can't we take a heavier building ARC ie Hospital?" → "test it out"; measured on bim-ootb main
+   f27d8028, headless: opens in 24 s, 7,362 elements, 11.75 M vertices, 301 walls hosting 506 doors/windows, one wall move 274 ms,
+   undo 311 ms; log `~/.cache/author_feas/final/hosp.log`; record on a real GPU, ~2 GB tab [E]) in a low 3/4 perspective; the cursor draws a wall line that SNAPS along the
    building's own outline and the wall rises at once (SPEC_DESIGNER_PARITY §1, using a type taken from that model: the harvest story
    in one shot). Proposed extension, 2–3 s more: grab the existing wall beside it, slide it, and its doors and windows ride with it
    (`ride:'derived'`, live today) — the move nobody else's browser demo shows. Needs gate (c) §1 for the drawn line; the ride is
