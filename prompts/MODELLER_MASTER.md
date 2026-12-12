@@ -143,6 +143,14 @@ holes, one undo). Film rules: `FILM_NARRATION.md` PLAYBOOK, split screen + real 
    1 INCONCLUSIVE: no door with an authored opening; Hospital IFC export = 752 MB). Next: record Part I (`FILM_REVIT_LONG_MARCH.md` §Parts says
    what each building can carry), re-running the chain on the recording machine for the on-screen ms. Teaser decided + built: wall snap to the building's own walls, bim-ootb #3974
    (SPEC_DESIGNER_PARITY §1b, W-WALL-SNAP 5/0 on Hospital), wall drawn with a type typed in place.
+2a. **✅ DONE 2026-12-13 — film Part I v1 built** (`~/Videos/Revit_The_Long_March_Part_I_EN_v1_2026-12-13.mp4`, 2:03, BIMCompiler #1896; record
+   in `FILM_REVIT_LONG_MARCH.md` PART I BUILD RESULT v1). Owner: no re-shoot yet. **✅ DONE 2026-12-13 — Part II objective: the palette**
+   (bim-ootb #3976 §5a extractor types + resident patches, #3977 §5b palette store/panel/door-from-type; live v396; W-PALETTE extract 21/0 +1
+   INCONCLUSIVE, page 11/0; W-DESIGNER-CHAIN PART=2 Duplex 27/0 online + offline; results in SPEC_DESIGNER_PARITY §5a/§5b/§6a PART II).
+   Decided (coordinator, a detail inside the feature): an opened IFC carries the TYPE's layer set only, not `rel_material_layer_set` — the latter
+   would arm §LAYER-GATE and make every layered wall of a user's file vanish. **Next (owner to order):** record Part II; the found defects —
+   the Wall tool's work plane is z = 0 (Hospital draws 165 m below Level 1; blocks the Hospital snap teaser), Duplex part-drawn paints (31 %),
+   `oplog.db` null after Clear until the next commit (`_allGeom()` throws); not built: palette types for Slab/Roof, free-standing door types.
 2b. **§5a + §5b** for Part II (SPEC_DESIGNER_PARITY §5, W-PALETTE Q1–Q5; at most 2 builders, 5b after 5a). Every step lands with its witness RED-first,
    W-FOLD-INCR-PARITY extended, and re-runs of W-LINK-RIDE, W-LINK-ROWS, W-DELETE-HOST, W-RELOAD-FOLD, W-E2E-INSERT-OPENING, W-CLIPBOARD,
    W-BOOT-WEIGHT (spec §7).
