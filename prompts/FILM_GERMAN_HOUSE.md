@@ -121,3 +121,10 @@ blocked houses, the two reader stops, credits), unchanged.
 848.8 m³ · 174.2 m² · 4.9 m · 50 · Compact 60 331.4 m³ · 102.7 m² · 3.2 m · 46. `§PS_FLY_RESULT PASS` ×4 (0 page errors, 0 context lost, card yes).
 **Checks:** `§SPLICE_DONE` 61.23 s = the parts' sum · decode 0 · black none · contact frames checked (one fix: v1's next card peeked into the opening → rendered alone).
 **Found:** a visible ground plane takes Measure's right-click (a storey card, "Unknown, 4 elements") — the card must be opened before the ground is shown.
+
+## ▶ STATUS (2026-12-12, final) — `~/Videos/A_Scanned_House_Measured_EN_v2_with_postscript_2026-12-12.mp4` (3:23) + `…_phone.mp4` (10.4 MB)
+Owner: *"good, append it to the main film, remove redundant work clip/films"*. = main v1 (2:22) + postscript v2.1 (1:01), concatenated (re-encoded once):
+duration 202.92 s = 141.71 + 61.23 (within a frame), decode 0, black none, −16.9 LUFS, join frames checked (credits slide out, postscript slides in).
+Removed as superseded: main v1, postscript v1 / v2 / v2.1 (each + phone) and the 1.3 GB work folder `~/.cache/film_german_house_work` (scripts + logs are in
+git; the rebuild lines above regenerate everything; the private scan is untouched). Owner's follow-up question (are the 4 failures avoidable?) answered
+in bim-ootb `prompts/PDF2BIM_VECTOR_PROBE.md` ⏸ PAUSED block (#3967): yes, all four, noted for the next 2D session, not fixed.
