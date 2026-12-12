@@ -26,7 +26,12 @@ Strategy amended for (c), owner 2026-12-12 (MODELLER_MASTER §STRATEGY).
 3. **Title card:** *"Revit — The Long March"*.
 4. **Narrated (owner picked wording 3):** *"The long march from desktop BIM to the browser, built with AI's help, begins with a single
    kernel."* ("built with AI's help" = how it was made; the product stays "no AI inside", memory project_positioning_no_ai_inside.)
-5. **Cut** to the first wall drawn in a browser tab (SPEC_DESIGNER_PARITY.md chain step 1).
+5. **Cut to the teaser (owner 2026-12-12: "a teaser snip of the Modeller in its best angle action perspective, drawing some line over
+   part of building outline"):** a real resident (Duplex) in a low 3/4 perspective; the cursor draws a wall line that SNAPS along the
+   building's own outline and the wall rises at once (SPEC_DESIGNER_PARITY §1, using a type taken from that model: the harvest story
+   in one shot). Proposed extension, 2–3 s more: grab the existing wall beside it, slide it, and its doors and windows ride with it
+   (`ride:'derived'`, live today) — the move nobody else's browser demo shows. Needs gate (c) §1 for the drawn line; the ride is
+   filmable now. Measured ms of each gesture shown as a small on-screen counter (witness numbers only).
 
 ## Wording rules (decided 2026-12-12, do not drift)
 - Never "reverse engineering Revit": the study is clean-room (public behaviour, IFC, our own code); Autodesk's licence forbids
