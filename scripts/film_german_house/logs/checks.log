@@ -1,0 +1,8 @@
+§CHK_FILM /home/red1/.cache/film_german_house_work/A_Scanned_House_Measured_EN_v1.mp4 dur=141.708333s
+§CHK_DECODE errors=0
+§CHK_BLACK none
+§CHK_SILENCE start=0s OUTSIDE credits — FAIL
+§CHK_SILENCE start=127.329s runs into the credits, 1.57 s before them (< 2 s, allowed)
+§CHK_SILENCE_DONE credits_at=128.90s
+§CHK_T_EQ_D all video cards t == D
+§CHK_SHEET /home/red1/.cache/film_german_house_work/sheet_v1.png cards=12

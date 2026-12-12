@@ -1,0 +1,17 @@
+§PROBE kind items [{"handle":72,"kind":"door","x":-1664.9,"y":-11413.3,"read_as":"door"},{"handle":32,"kind":"window","x":2842.4,"y":-11807.5,"read_as":"window"},{"handle":33,"kind":"window","x":7181.3,"y":-11807.5,"read_as":"window"},{"handle":36,"kind":"window","x":12307.5,"y":-6011.2,"read_as":"window"},{"handle":56,"kind":"window","x":6297.5,"y":-182.5,"read_as":"window"}]
+§PROBE buttons n=15
+  kindgo class=dm-btn kv data-act=kindgo data-sheet=plan_eg.dxf data-h=72 data-x=-1664.9 data-y=-11413.3 title=Show this opening on its sheet "#72 door"
+  kindsw class=dm-btn data-act=kindsw data-sheet=plan_eg.dxf data-k=door data-x=-1664.9 data-y=-11413.3 title=State it: @KIND=door at its point "Keep door"
+  kindsw class=dm-btn data-act=kindsw data-sheet=plan_eg.dxf data-k=window data-x=-1664.9 data-y=-11413.3 title=State it: @KIND=window at its point; delete that marking to undo "Make it a window"
+  kindgo class=dm-btn kv data-act=kindgo data-sheet=plan_eg.dxf data-h=32 data-x=2842.4 data-y=-11807.5 title=Show this opening on its sheet "#32 window"
+  kindsw class=dm-btn data-act=kindsw data-sheet=plan_eg.dxf data-k=window data-x=2842.4 data-y=-11807.5 title=State it: @KIND=window at its point "Keep window"
+  kindsw class=dm-btn data-act=kindsw data-sheet=plan_eg.dxf data-k=door data-x=2842.4 data-y=-11807.5 title=State it: @KIND=door at its point; delete that marking to undo "Make it a door"
+  kindgo class=dm-btn kv data-act=kindgo data-sheet=plan_eg.dxf data-h=33 data-x=7181.3 data-y=-11807.5 title=Show this opening on its sheet "#33 window"
+  kindsw class=dm-btn data-act=kindsw data-sheet=plan_eg.dxf data-k=window data-x=7181.3 data-y=-11807.5 title=State it: @KIND=window at its point "Keep window"
+  kindsw class=dm-btn data-act=kindsw data-sheet=plan_eg.dxf data-k=door data-x=7181.3 data-y=-11807.5 title=State it: @KIND=door at its point; delete that marking to undo "Make it a door"
+  kindgo class=dm-btn kv data-act=kindgo data-sheet=plan_eg.dxf data-h=36 data-x=12307.5 data-y=-6011.2 title=Show this opening on its sheet "#36 window"
+  kindsw class=dm-btn data-act=kindsw data-sheet=plan_eg.dxf data-k=window data-x=12307.5 data-y=-6011.2 title=State it: @KIND=window at its point "Keep window"
+  kindsw class=dm-btn data-act=kindsw data-sheet=plan_eg.dxf data-k=door data-x=12307.5 data-y=-6011.2 title=State it: @KIND=door at its point; delete that marking to undo "Make it a door"
+  kindgo class=dm-btn kv data-act=kindgo data-sheet=plan_eg.dxf data-h=56 data-x=6297.5 data-y=-182.5 title=Show this opening on its sheet "#56 window"
+  kindsw class=dm-btn data-act=kindsw data-sheet=plan_eg.dxf data-k=window data-x=6297.5 data-y=-182.5 title=State it: @KIND=window at its point "Keep window"
+  kindsw class=dm-btn data-act=kindsw data-sheet=plan_eg.dxf data-k=door data-x=6297.5 data-y=-182.5 title=State it: @KIND=door at its point; delete that marking to undo "Make it a door"

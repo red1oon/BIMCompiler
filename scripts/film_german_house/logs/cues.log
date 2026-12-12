@@ -1,0 +1,13 @@
+§CUES cards=12 voiced=11
+§CUE 0 STEAMBOAT BILL, JR.  ·  1928 | M: It is not difficult to measure a 2D drawing. / F: Measuring it right is what keeps the house off your head.
+§CUE 1 THE GERMAN HOUSE  ·  2D → 3D | F: Four scanned pages of a German house, and no CAD file. / M: Can the drawing build its own model?
+§CUE 2 ONE COMMAND | M: One command reads it: walls, doors, windows, stairs and rooms. Thirty-six steps, seven sheets. / F: And the scan itself? / M: It stays private. Only the sheets it wrote are shown.
+§CUE 3 A SECOND OPINION | F: How do you know it read the sizes right? / M: Every printed size is a second opinion. Two chains of printed parts add up to their printed totals, to the millimetre. / F: And where it cannot read a number? / M: It says so. Seventy-five chains stay yellow.
+§CUE 4 THE YELLOW LIST | M: What the drawing never prints, like a door's height or the wall height, gets a default with its source. / F: Yellow means: our best guess, you decide.
+§CUE 5 KEEP OR SWITCH | F: And if the guess is wrong? / M: Switch it. One click makes window thirty-six a door, and the model follows.
+§CUE 6 ARRANGE  ·  CHECK | M: The sheets are put together like a building set, then checked. / F: Qualifies. Nothing blocking.
+§CUE 7 CONVERT | M: Doors and windows are real library parts, matched by size. Ninety-four elements, thirty-three openings cut and filled.
+§CUE 8 ROOMS  ·  THE WALK | F: And inside? / M: Eight rooms from the drawing, each a yellow name you can change. Power is placed room by room: forty-two points, none provisional.
+§CUE 9 UNSEEN HOUSES | F: Does it work on a house it has never seen? / M: On eight catalogue houses, four convert. The other four stop, and each says why.
+§CUE 10 STILL ON TRIAL | M: Still on trial. Testers are welcome.
+§CUE 11 CREDITS | 

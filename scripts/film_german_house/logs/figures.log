@@ -1,0 +1,38 @@
+§FIG scan_steps=36
+§FIG scan_pages=4
+§FIG scan_sheets=7
+§FIG scan_real_s=real	6m50.585s
+§FIG chains_green=2
+§FIG chains_yellow=75
+§FIG chain_w_sum=12.49
+§FIG void_measured=2.253
+§FIG void_printed=2.25
+§FIG accepted=82
+§FIG page_judged=12
+§FIG page_fails=0
+§FIG inserts=94
+§FIG cuts=33
+§FIG fills=33
+§FIG kind_judged=10
+§FIG kind_p6=P6
+§FIG take_steps=37
+§FIG take_blocking=0
+§FIG take_yellow_rows=151
+§FIG door36_doors=14
+§FIG door36_windows=21
+§FIG rooms=8
+§FIG fixtures_drawn=9
+§FIG walk_elec=42
+§FIG walk_acmv=8
+§FIG take_errors=0
+§FIG ws75c_judged=7
+§FIG ws75c_elec=42
+§FIG ws75c_plb=3
+§FIG cat_convert=4
+§FIG_HOUSE reader stopped: "the reader wrote no masks"
+§FIG_HOUSE blocked-at-gate rows named: {"GAP:fill_size_mismatch":1,"GAP:no_host_cut":2,"GAP:opening_gap_unbounded":1,"GAP:opening_outside_wall":1,"GAP:type_size_mismatch":1}
+§FIG_HOUSE blocked-at-gate rows named: {"GAP:fill_no_void":3,"GAP:no_host_cut":4,"GAP:opening_gap_unbounded":4}
+§FIG_HOUSE reader stopped: "the reader wrote no masks"
+§FIG cat_blocked=2 cat_reader_stop=2
+§FIG_CAT_SUM 4+2+2 = 8: OK
+§FIG_DONE 35 figures

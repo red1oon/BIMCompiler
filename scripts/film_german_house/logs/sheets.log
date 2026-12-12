@@ -1,0 +1,7 @@
+§SHEET elev_E.dxf segments=28 extent_mm=[-500.0, 0.0, 12490.0, 8542.0] entities={'LWPOLYLINE': 6, 'LINE': 4, 'TEXT': 16}
+§SHEET elev_N.dxf segments=36 extent_mm=[-500.0, 0.0, 19259.5, 8542.0] entities={'LWPOLYLINE': 8, 'LINE': 4, 'TEXT': 16}
+§SHEET elev_S.dxf segments=40 extent_mm=[-6769.5, 0.0, 12990.0, 8542.0] entities={'LWPOLYLINE': 9, 'LINE': 4, 'TEXT': 16}
+§SHEET elev_W.dxf segments=24 extent_mm=[-500.0, 0.0, 12490.0, 8542.0] entities={'LWPOLYLINE': 5, 'LINE': 4, 'TEXT': 16}
+§SHEET plan_eg.dxf segments=274 extent_mm=[-6769.5, -11990.0, 12490.0, 0.0] entities={'LWPOLYLINE': 54, 'DIMENSION': 16, 'ARC': 5, 'TEXT': 53}
+§SHEET plan_og.dxf segments=320 extent_mm=[0.0, -11990.0, 12490.0, 0.0] entities={'LWPOLYLINE': 53, 'DIMENSION': 16, 'ARC': 8, 'TEXT': 56}
+§SHEET roof.dxf segments=17 extent_mm=[-750.0, -12740.0, 13240.0, 750.0] entities={'LWPOLYLINE': 4, 'LINE': 1, 'TEXT': 25}

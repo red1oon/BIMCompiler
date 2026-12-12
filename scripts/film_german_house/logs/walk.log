@@ -1,0 +1,74 @@
+§DW module loaded
+§WALKNODE fetch mep_rw.db?v=5 -> modeller/mep_rw.db
+§RW_INIT mep_rw.db loaded bom=188 patterns=19 anchors=5479 offsets=15 shims=11 arc_env=1
+§DW §DW-RULES-PATCH file=duplex_rules.db rows=0 ok
+§DW §DW-RULES-PATCH file=terminal_rules.db rows=7 ok
+§WALKNODE rules=duplex_rules.db schedule=null borrowFP=terminal_rules.db building=GermanHouse_SH
+§PASS R the residential rules are the ones walked
+§DW-SPACE-SOURCE source=ifc_spaces rooms=8 named=8 noBox=0
+§DW §SCHED-DRAWN disc=PLB device=SINK space=WC drawn=1 qty 1->0 [IfcSanitaryTerminal|WASHHANDBASIN]
+§DW §SCHED-DRAWN disc=PLB device=TOILET space=WC drawn=1 qty 1->0 [IfcSanitaryTerminal|TOILETPAN]
+§DW §SCHED-DRAWN disc=PLB device=SINK space=WC drawn=1 qty 1->0 [IfcSanitaryTerminal|WASHHANDBASIN]
+§DW §SCHED-DRAWN disc=PLB device=TOILET space=WC drawn=1 qty 1->0 [IfcSanitaryTerminal|TOILETPAN]
+§DW §SCHED-DRAWN disc=PLB device=SINK space=BAD drawn=1 qty 1->0 [IfcSanitaryTerminal|WASHHANDBASIN]
+§DW §SCHED-DRAWN disc=PLB device=TOILET space=BAD drawn=1 qty 1->0 [IfcSanitaryTerminal|TOILETPAN]
+§DW §SCHED-DRAWN-TOTAL disc=PLB counted=6 of drawn mapped rows=8 (a device the drawing shows is not placed again)
+§DW §DW-SPACE-TYPE disc=PLB spaces=8 exact=0 alias=8 word=0 geometry=0 none=0 ambiguous=0 typedNoSchedule=5 left=[]
+§DW §WALK-BAND-NOHOST disc=PLB bldg=GermanHouse_SH input=0 VACUOUS
+§DW §WALK-MAINS disc=PLB bldg=GermanHouse_SH none reason=no sheet held
+§DW §WALK-SCHED disc=PLB bldg=GermanHouse_SH placed=3 spaces=3/8 lod400Refused=0 skippedSpaces=0
+§DW_SCAN_HOUSE PLB mode=schedule count=3 provisional=0 refused=false
+§DW-SPACE-SOURCE source=ifc_spaces rooms=8 named=8 noBox=0
+§DW §SCHED-CLEAR ELEC/LIGHT in ZIMMER — slid to clear a co-located fixture bbox
+§DW §SCHED-CLEAR ELEC/LIGHT in FLUR — slid to clear a co-located fixture bbox
+§DW §SCHED-CLEAR ELEC/LIGHT in FLUR — slid to clear a co-located fixture bbox
+§DW §SCHED-CLEAR ELEC/LIGHT in ZIMMER — slid to clear a co-located fixture bbox
+§DW §SCHED-CLEAR ELEC/LIGHT in ZIMMER — slid to clear a co-located fixture bbox
+§DW §SCHED-DRAWN-TOTAL disc=ELEC counted=0 of drawn mapped rows=8 (a device the drawing shows is not placed again)
+§DW §SCHED-YAW disc=ELEC wallAnchored=27 meshFrameMeasured=0 ruleDims=27 (facing → mesh-frame yaw; every consumer reads placement.yaw)
+§DW §DW-SPACE-TYPE disc=ELEC spaces=8 exact=0 alias=8 word=0 geometry=0 none=0 ambiguous=0 typedNoSchedule=0 left=[]
+§DW §WALK-BAND-NOHOST disc=ELEC bldg=GermanHouse_SH input=0 VACUOUS
+§TRUNK-BOX walls=41 doors=13 boxFromMesh=54 boxFromRow=0 ms=72 heapDeltaMB=2.8
+§RW_ARC_ENVELOPE boxes=47
+§RW_PATTERN_LOADED ELEC pattern=ELEC_DUPLEX_01 steps=3
+§DW §WALK-PATTERN disc=ELEC bldg=GermanHouse_SH EMPTY placements=42 storeyRekeyed=0 [pattern:ELEC:0/0@87]
+§DW §WALK-SCHED disc=ELEC bldg=GermanHouse_SH placed=42 spaces=8/8 lod400Refused=0 skippedSpaces=0
+§DW_SCAN_HOUSE ELEC mode=schedule count=42 provisional=0 refused=false
+§DW-SPACE-SOURCE source=ifc_spaces rooms=8 named=8 noBox=0
+§DW §SCHED-DRAWN-TOTAL disc=ACMV counted=0 of drawn mapped rows=8 (a device the drawing shows is not placed again)
+§DW §DW-SPACE-TYPE disc=ACMV spaces=8 exact=0 alias=8 word=0 geometry=0 none=0 ambiguous=0 typedNoSchedule=0 left=[]
+§DW §WALK-BAND-NOHOST disc=ACMV bldg=GermanHouse_SH input=0 VACUOUS
+§DW §WALK-MAINS disc=ACMV bldg=GermanHouse_SH none reason=no sheet held
+§DW §WALK-SCHED disc=ACMV bldg=GermanHouse_SH placed=8 spaces=8/8 lod400Refused=0 skippedSpaces=0
+§DW_SCAN_HOUSE ACMV mode=schedule count=8 provisional=0 refused=false
+§DW §DW-DATUM FP zOff=-5.433 measured from walked substrate (3 ref classes, MAD=1.083)
+§DW §BAND-REANCHOR FP rulesDb=terminal_rules.db foreignRows=11 tol=2.000 sourceFloors=[Aras Tanah:0.075, Aras 01:8.075, Aras 02:12.075, Aras 03:16.175, Aras 04:20.175, Aras Bumbung:24.5477] targetGroups=[GROUND 0..0:Level 1 | 2.855..2.855:Level 2] notFloor=[] map={Aras Tanah->Level 1@0, Aras 01->Level 2@2.855, Aras 02->none, Aras 03->none, Aras 04->none, Aras Bumbung->none}
+§DW §BAND-REANCHOR-ROW FP/IfcFireSuppressionTerminal scope="Aras Tanah (upper ceiling)" from=[6.5,7.55] to=[6.4250,7.4750] src=Aras Tanah@0.075 target=Level 1@0
+§DW §NOSPACES-TOPUP FP/IfcFireSuppressionTerminal band=[6.42,7.47] +8 measured-cadence grid positions (ARC cells 4 < count 12)
+§DW §NOSPACES-ZONE FP/IfcFireSuppressionTerminal band=[6.425,7.475] n_measured=172 ratio=0.07 placed=12
+§DW §BAND-REANCHOR-ROW FP/IfcFireSuppressionTerminal scope="Aras Tanah (lower/mezzanine ceiling)" from=[2.5,4] to=[2.4250,3.9250] src=Aras Tanah@0.075 target=Level 1@0
+§DW §NOSPACES-ZONE FP/IfcFireSuppressionTerminal band=[2.425,3.925] n_measured=120 ratio=0.10 placed=12
+§DW §BAND-REANCHOR-ROW FP/IfcFireSuppressionTerminal scope="Aras 01" from=[9.1,11.25] to=[3.8800,6.0300] src=Aras 01@8.075 target=Level 2@2.855
+§DW §NOSPACES-ZONE FP/IfcFireSuppressionTerminal band=[3.8800000000000003,6.030000000000001] n_measured=176 ratio=0.05 placed=9
+§DW §BAND-REANCHOR-ROW FP/IfcFireSuppressionTerminal scope="Aras 02" from=[13.1,15.25] to=none reason=no storey of this building at that order
+§DW §BAND-REANCHOR-ROW FP/IfcFireSuppressionTerminal scope="Aras 03" from=[17.1,21.8] to=none reason=no storey of this building at that order
+§DW §BAND-REANCHOR-ROW FP/IfcFireSuppressionTerminal scope="Aras 04" from=[20.3,26.04] to=none reason=no storey of this building at that order
+§DW §BAND-REANCHOR-ROW FP/IfcFireSuppressionTerminal scope="Aras Bumbung (roof plant)" from=[22.88,26.04] to=none reason=no storey of this building at that order
+§DW §BAND-REANCHOR-ROW FP/IfcAlarm scope="Aras Tanah" from=[1.33,2.89] to=[1.2550,2.8150] src=Aras Tanah@0.075 target=Level 1@0
+§DW §NOSPACES-ZONE FP/IfcAlarm band=[1.2550000000000001,2.815] n_measured=49 ratio=0.08 placed=4
+§DW §BAND-REANCHOR-ROW FP/IfcAlarm scope="Aras 01" from=[9.33,11.59] to=[4.1100,6.3700] src=Aras 01@8.075 target=Level 2@2.855
+§DW §NOSPACES-ZONE FP/IfcAlarm band=[4.110000000000001,6.370000000000001] n_measured=15 ratio=0.05 placed=1
+§DW §BAND-REANCHOR-ROW FP/IfcAlarm scope="Aras 02" from=[13.33,15.59] to=none reason=no storey of this building at that order
+§DW §BAND-REANCHOR-ROW FP/IfcAlarm scope="Aras 03 + Aras 04" from=[17.33,22.41] to=none reason=multi-storey scope: no single floor to re-anchor to
+§DW §BAND-MIDPOINT disc=FP elements=121 corrected>0.5m=12 (band envelope + cells on mesh-recovered midpoints, not raw placement origins)
+§DW §BAND-REANCHOR-SUM FP reanchored=5 notPlaced: multiStorey=1 noTargetStorey=5 (no source floor -> today's path: 0)
+§DW §WALK-BAND-NOHOST disc=FP bldg=GermanHouse_SH input=38 provisional=5 bound=5 unhosted=0 notJudged=0 refused=33 noMain=0 reanchorNoHost=33 [IfcFireSuppressionTerminal: input=33 bound=0 unhosted=0 notJudged=0 refused=33 (host-absent=33 no-host-here=0 no-main=0) | IfcAlarm: input=5 bound=5 unhosted=0 notJudged=0 refused=0]
+§DW §WALK-MAINS disc=FP bldg=GermanHouse_SH none reason=no sheet held
+§DW §WALK-NOSPACES disc=FP bldg=GermanHouse_SH placed=0 provisional=5 zones=5 hostBound=5 floats=0 lod400Refused=0
+§DW_SCAN_HOUSE FP mode=measured-band count=5 provisional=5 refused=false
+§PASS W1 PLB ends with a result or an honest refusal, never a thrown query  {"count":3,"placed":3,"provisionalPlaced":0,"provisional":0,"byClass":{"IfcFlowTerminal":3},"byHostState":{"none":3},"byProv":{"sched":3},"bound":0,"floatBand":0,"sched":3,"planOnly":0,"mode":"schedul
+§PASS W1 ELEC ends with a result or an honest refusal, never a thrown query  {"count":42,"placed":42,"provisionalPlaced":0,"provisional":0,"byClass":{"IfcFlowTerminal":42},"byHostState":{"none":42},"byProv":{"sched":42},"bound":0,"floatBand":0,"sched":42,"planOnly":0,"mode":"s
+§PASS W1 ACMV ends with a result or an honest refusal, never a thrown query  {"count":8,"placed":8,"provisionalPlaced":0,"provisional":0,"byClass":{"IfcFlowTerminal":8},"byHostState":{"none":8},"byProv":{"sched":8},"bound":0,"floatBand":0,"sched":8,"planOnly":0,"mode":"schedul
+§FAIL W2 the walker says why spatial_structure is not a room source
+§FAIL W3 honest: with no rooms nothing is counted as placed, only provisional
+§RESULT W-DW-SSCOLS judged=6 fails=2 FAIL

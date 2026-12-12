@@ -1,0 +1,11 @@
+§COMP_TERM font=DejaVuSansMono 17px cols=57 rows=29 (one size, every card)
+§COMP_SYNC card=2 word=seven t=5.74 heard
+§KEYS typed=41 of 41 returns=1 of 1 track_s=14.729 film_s=14.729 peak_before_scale=1.419 | §KEYS_VERDICT PASS
+§COMP card=2 D=14.73 frames=354 keys=42 -> card02.mp4
+§COMP_SYNC card=3 word=yellow t=14.02 heard
+§KEYS typed=98 of 98 returns=2 of 2 track_s=21.490 film_s=21.490 peak_before_scale=1.575 | §KEYS_VERDICT PASS
+§COMP card=3 D=21.49 frames=516 keys=100 -> card03.mp4
+§COMP_SYNC card=6 word=qualifies t=3.58 heard
+§KEYS typed=187 of 187 returns=1 of 1 track_s=14.435 film_s=14.435 peak_before_scale=1.456 | §KEYS_VERDICT PASS
+§COMP card=6 D=14.43 frames=346 keys=188 -> card06.mp4
+§COMP_DONE {"1": {"voice_after": 0}, "2": {"voice_after": 2.108}, "3": {"voice_after": 5.817}, "4": {"voice_after": 0}, "5": {"voice_after": 0}, "6": {"voice_after": 8.192}, "7": {"voice_after": 0}, "8": {"voice_after": 0}, "9": {"voice_after": 0}, "0": {"voice_after": 7.0}}

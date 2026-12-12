@@ -1,0 +1,15 @@
+§GATE {"ok":true,"verdict":"qualifies","blocking":0,"accepted":82,"adv":["GAP:door_defaulted","GAP:
+§PASS P1 the scan sheets open and the gate qualifies  blocking=0 accepted=82 advisory has supersede
+§PASS P10 §L41 Accept all (offered=false) leaves the set qualified and Convert enabled  {"ok":true
+§CONVERTED {"ins":94,"cuts":33,"fills":33}
+§PASS P2 Convert builds, no hard fail and no refusal  {"ins":94,"cuts":33,"fills":33}
+§PASS P9 §L45 the canvas draws every window fill see-through  {"fills":33,"windows":20,"meshes":20
+§PASS P3 Export ▸ Viewer database is on the menu; its DB = the inserts + one IfcOpeningElement pe
+§PASS P5 the DB carries the house ground slab, z -0.275..0  4 slabs
+§PASS P11 §L48 every wall body is a line (bbox min side <= 0.6 m), none a block over the storey  4
+§PASS P7 §L45 every IfcWindow / IfcCurtainWall row is see-through (alpha < 1), every other row opa
+§PASS P8 §L46 one IfcSanitaryTerminal per @FIXTURE mark, inside the house, on a storey floor, its 
+§PASS P6 §L43 the DB carries the stair: one IfcStairFlight  IfcStairFlight=1
+§PASS P4 the Viewer opens the exported database as the building  DONE — STD 94 elements (0 instan
+§PASS E 0 page errors (Modeller and Viewer)
+§RESULT judged=12 fails=0 PASS

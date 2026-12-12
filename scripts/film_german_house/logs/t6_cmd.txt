@@ -1,0 +1,1 @@
+SCAN_SET_DIR=samples/german_house_scan SCAN_EXPECT_FIXTURES=9 SCAN_EXPECT_STAIR=1 node modeller/tests/witness_dxf_scan_set_page.js | grep -E "^§(GATE|PASS|CONVERTED|RESULT)" | cut -c1-100

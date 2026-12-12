@@ -1,0 +1,284 @@
+{
+ "cards": [
+  {
+   "kicker": "STEAMBOAT BILL, JR.  ·  1928",
+   "headline": "Measured to miss him",
+   "source": "Source: Reisner & Keaton, United Artists, 1928 · public domain (Wikimedia Commons)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/Videos/film_assets/ai_think_pd/keaton_facade.mp4",
+    "t": "auto"
+   },
+   "voice_after": 7.0,
+   "say": [
+    "M: It is not difficult to measure a 2D drawing.",
+    "F: Measuring it right is what keeps the house off your head."
+   ],
+   "pron": {
+    "2D": "two D",
+    "CAD": "cad"
+   }
+  },
+  {
+   "kicker": "THE GERMAN HOUSE  ·  2D → 3D",
+   "headline": "A scanned house, measured",
+   "source": "Source: a real 4-page house plan set, scanned at 200 dpi; the owner lets us use it as a test bed, the scan stays private",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/.cache/film_german_house_work/comp/card01.mp4",
+    "t": "auto"
+   },
+   "say": [
+    "F: Four scanned pages of a German house, and no CAD file.",
+    "M: Can the drawing build its own model?"
+   ],
+   "pron": {
+    "2D": "two D",
+    "CAD": "cad"
+   }
+  },
+  {
+   "kicker": "ONE COMMAND",
+   "headline": "4 pages in, 7 sheets out",
+   "source": "Source: scan2dxf.py, run 2026-12-12 · 36 steps · shown sped up (the run took 6 min)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/.cache/film_german_house_work/comp/card02.mp4",
+    "t": "auto"
+   },
+   "say": [
+    "M: One command reads it: walls, doors, windows, stairs and rooms. Thirty-six steps, seven sheets.",
+    "F: And the scan itself?",
+    "M: It stays private. Only the sheets it wrote are shown."
+   ],
+   "pron": {
+    "2D": "two D",
+    "CAD": "cad"
+   },
+   "voice_after": 2.108
+  },
+  {
+   "kicker": "A SECOND OPINION",
+   "headline": "Measure, then compare with what is printed",
+   "source": "Source: the reader's own log, 2026-12-12 · 2 printed chains read whole, 75 left yellow",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/.cache/film_german_house_work/comp/card03.mp4",
+    "t": "auto"
+   },
+   "say": [
+    "F: How do you know it read the sizes right?",
+    "M: Every printed size is a second opinion. Two chains of printed parts add up to their printed totals, to the millimetre.",
+    "F: And where it cannot read a number?",
+    "M: It says so. Seventy-five chains stay yellow."
+   ],
+   "pron": {
+    "2D": "two D",
+    "CAD": "cad"
+   },
+   "voice_after": 5.817
+  },
+  {
+   "kicker": "THE YELLOW LIST",
+   "headline": "What is not printed gets a default, with its source",
+   "source": "Source: the Modeller on the public sheets (samples/german_house_scan), recorded 2026-12-12",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/.cache/film_german_house_work/comp/card04.mp4",
+    "t": "auto"
+   },
+   "say": [
+    "M: What the drawing never prints, like a door's height or the wall height, gets a default with its source.",
+    "F: Yellow means: our best guess, you decide."
+   ],
+   "pron": {
+    "2D": "two D",
+    "CAD": "cad"
+   }
+  },
+  {
+   "kicker": "KEEP OR SWITCH",
+   "headline": "Window 36 becomes a door",
+   "source": "Source: the same take · windows 22 → 21, doors 13 → 14 · witness W-L59-PAGE 10 / 0 (bim-ootb #3963)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/.cache/film_german_house_work/comp/card05.mp4",
+    "t": "auto"
+   },
+   "say": [
+    "F: And if the guess is wrong?",
+    "M: Switch it. One click makes window thirty-six a door, and the model follows."
+   ],
+   "pron": {
+    "2D": "two D",
+    "CAD": "cad"
+   }
+  },
+  {
+   "kicker": "ARRANGE  ·  CHECK",
+   "headline": "37 placing steps, then the gate: qualifies",
+   "source": "Source: witness W-L41-PAGE 12 / 0 · 0 blocking · 82 markings accepted",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/.cache/film_german_house_work/comp/card06.mp4",
+    "t": "auto"
+   },
+   "say": [
+    "M: The sheets are put together like a building set, then checked.",
+    "F: Qualifies. Nothing blocking."
+   ],
+   "pron": {
+    "2D": "two D",
+    "CAD": "cad"
+   },
+   "voice_after": 8.192
+  },
+  {
+   "kicker": "CONVERT",
+   "headline": "94 elements, 33 openings cut and filled",
+   "source": "Source: W-L41-PAGE P2, P3 · library ca2eefeaaa93 (live) · 33 of 33 openings filled with library parts",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/.cache/film_german_house_work/comp/card07.mp4",
+    "t": "auto"
+   },
+   "say": [
+    "M: Doors and windows are real library parts, matched by size. Ninety-four elements, thirty-three openings cut and filled."
+   ],
+   "pron": {
+    "2D": "two D",
+    "CAD": "cad"
+   }
+  },
+  {
+   "kicker": "ROOMS  ·  THE WALK",
+   "headline": "8 rooms, power placed room by room",
+   "source": "Source: Walk ALL on the page: ELEC 42, ACMV 8, 0 provisional · the 9 drawn fixtures kept · W-S75c 7 / 0",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/.cache/film_german_house_work/comp/card08.mp4",
+    "t": "auto"
+   },
+   "say": [
+    "F: And inside?",
+    "M: Eight rooms from the drawing, each a yellow name you can change. Power is placed room by room: forty-two points, none provisional."
+   ],
+   "pron": {
+    "2D": "two D",
+    "CAD": "cad"
+   }
+  },
+  {
+   "kicker": "UNSEEN HOUSES",
+   "headline": "4 of 8 convert; the rest say why",
+   "source": "Source: the regression run of 2026-12-12 · 2 blocked at the gate, rows named · 2 stopped by the reader, reason logged",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/.cache/film_german_house_work/comp/card09.mp4",
+    "t": "auto"
+   },
+   "say": [
+    "F: Does it work on a house it has never seen?",
+    "M: On eight catalogue houses, four convert. The other four stop, and each says why."
+   ],
+   "pron": {
+    "2D": "two D",
+    "CAD": "cad"
+   }
+  },
+  {
+   "kicker": "STILL ON TRIAL",
+   "headline": "",
+   "source": "",
+   "media": {
+    "type": "text",
+    "lines": [
+     [
+      "Still on trial.",
+      64,
+      "#F3EEE8"
+     ],
+     [
+      "Testers are welcome.",
+      64,
+      "#F3EEE8"
+     ],
+     [
+      "Please contact red1org@gmail.com",
+      40,
+      "#FF6B78"
+     ]
+    ]
+   },
+   "hold": 3.0,
+   "say": [
+    "M: Still on trial. Testers are welcome."
+   ],
+   "pron": {
+    "2D": "two D",
+    "CAD": "cad"
+   }
+  },
+  {
+   "kicker": "CREDITS",
+   "headline": "Hard when doing without AI runtime",
+   "source": "",
+   "hold": 12.0,
+   "media": {
+    "type": "text",
+    "lines": [
+     [
+      "What this learned from (read, each used):",
+      26,
+      "#FF6B78"
+     ],
+     [
+      "DIN 1356 drawing notation (opening units, decimals) · DIN 18101 door sizes (1260 / 1510 double leaf)",
+      21,
+      "#F3EEE8"
+     ],
+     [
+      "DIN 4172 window widths (the plausible band) · the makers' printed catalogues (door height 2.21, roof pitch)",
+      21,
+      "#F3EEE8"
+     ],
+     [
+      "Credentials, 2026-12-12:",
+      26,
+      "#FF6B78"
+     ],
+     [
+      "one command 36 steps · page W-L41-PAGE 12 / 0 · kind switch W-L59-PAGE 10 / 0 (bim-ootb #3963)",
+      21,
+      "#F3EEE8"
+     ],
+     [
+      "walk W-S75c 7 / 0 · take: 0 page errors · catalogue 4 of 8 (nightly)",
+      21,
+      "#F3EEE8"
+     ],
+     [
+      "Guide: https://red1oon.github.io/BIMCompiler/DXF2BIMGuide/",
+      21,
+      "#8fd3ff"
+     ],
+     [
+      "Opening: Steamboat Bill, Jr. (1928), Reisner & Keaton, public domain · keys: eklee / qubodup, CC BY 3.0",
+      19,
+      "#8a94a6"
+     ],
+     [
+      "Voices: Kokoro (synthetic) · Licence: MIT · red1org@gmail.com",
+      21,
+      "#F3EEE8"
+     ]
+    ]
+   },
+   "pron": {
+    "2D": "two D",
+    "CAD": "cad"
+   }
+  }
+ ],
+ "guide": "https://red1oon.github.io/BIMCompiler/DXF2BIMGuide/"
+}
