@@ -127,3 +127,10 @@ Owner: *"can u voice over some narrative summing up what is shown, without redoi
 there is enough labelling in it to read off"*. `ps_vo.py`: 8 lines (F / M, Kokoro), one inside each segment (times from ps_train.log + ps_splice.log), mixed
 onto v2's own audio; the picture is a stream COPY (`§VO_PICTURE identical to v2`), no subtitle track. `§VO` every line FITS its segment, `§VO_OVERLAP none`,
 `ps_vo_asr.py` `§VO_ASR_SUMMARY 8/8`. Reworded after ASR: "says why" (heard "says Y") → "tells you why"; "Two stop" (heard "To stop") → "The last two stop".
+
+## ▶ STATUS (2026-12-12, final) — `~/Videos/A_Scanned_House_Measured_EN_v2_with_postscript_2026-12-12.mp4` (3:23) + `…_phone.mp4` (10.4 MB)
+Owner: *"good, append it to the main film, remove redundant work clip/films"*. = main v1 (2:22) + postscript v2.1 (1:01), concatenated (re-encoded once):
+duration 202.92 s = 141.71 + 61.23 (within a frame), decode 0, black none, −16.9 LUFS, join frames checked (credits slide out, postscript slides in).
+Removed as superseded: main v1, postscript v1 / v2 / v2.1 (each + phone) and the 1.3 GB work folder `~/.cache/film_german_house_work` (scripts + logs are in
+git; the rebuild lines above regenerate everything; the private scan is untouched). Owner's follow-up question (are the 4 failures avoidable?) answered
+in bim-ootb `prompts/PDF2BIM_VECTOR_PROBE.md` ⏸ PAUSED block (#3967): yes, all four, noted for the next 2D session, not fixed.
