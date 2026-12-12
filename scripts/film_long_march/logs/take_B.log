@@ -1,0 +1,23 @@
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_B online visit done, cached entries=428
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl","--proxy-server=http://127.0.0.1:9","--proxy-bypass-list=<-loopback>"]
+§TAKE_B cut ["blocked","blocked","blocked"]
+§TAKE_CLOCK B node=1797095320.680 firstFrameTs=1797095320.700
+§TAKE_MARK B off_start t=1797095322.537
+§TAKE_B_STEP walls §WALL commit rows=4 ms=169 gid=gesture-grp-1 ids=1,2,3,4 +type typeRef=5 mode=rect chain=closed verify=true
+§TAKE_MARK B off_walls_done t=1797095325.781
+§TAKE_MARK B off_floor_start t=1797095326.235
+§TAKE_B_STEP floor §SLAB commit rows=1 ms=12 gid=gesture-grp-2 ids=6 mode=pick floor class=IfcSlab FLOOR verify=true
+§TAKE_MARK B off_floor_done t=1797095327.714
+§TAKE_MARK B off_roof_start t=1797095328.253
+§TAKE_B_STEP roof §ROOF commit rows=1 ms=32 gid=gesture-grp-3 ids=7 mode=pick roof HIP_ROOF pitch=30 gable=[] overhang=0.3 class=IfcRoof HIP_ROOF verify=true
+§TAKE_MARK B off_done t=1797095330.530
+§TAKE_B_STEP param §PARAM commit row=8 fid=1 path=height 3→3.2 ms=11 touched=1 incremental=true openings=0 fillings=0
+§TAKE_B_STEP type §TYPE-EDIT key=5 n=4 follow=4 ms=17 checkMs=1 row=9 path=layers[0].thickness 0.1→0.15 checked=4 (one GEOM_TYPE_OVERRIDE row, one Ctrl+Z)
+§TAKE_B_CHAIN walls=true floor=true roof=true param=true type=true undo=[0.25,0.25,0.25,0.25] redo=[0.3,0.3,0.3,0.3] export={"n":12101,"wt":true,"fl":true,"rf":true} verify={"ok":true,"len":9}
+  ✅ B OFFLINE walls + floor + hip roof + h=3.2 + Edit type each commit; undo 0.25 / redo 0.30; IFC export with IfcWallType, IfcSlab FLOOR, IfcRoof HIP_ROOF; op-log verifies (F8)
+§TAKE_B_OUTSIDE requests=0 (probe fetches of the cut check excluded: 2)
+§TAKE_B_FAILED appRequests=0 [] pageErrors=0 []
+  ✅ B OFFLINE 0 outside requests, 0 failed app requests, 0 page errors for the whole offline take (house style OFFLINE)  0 / 0 / 0
+§TAKE B frames=832 span_s=13.9 marks=6 keys=0
+§TAKE_B_RESULT 2 PASS / 0 FAIL

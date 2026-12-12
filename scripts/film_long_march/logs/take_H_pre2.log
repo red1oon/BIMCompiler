@@ -1,0 +1,23 @@
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_MACHINE {"cpu":"13th Gen Intel(R) Core(TM) i5-13500HX","gpu":"NVIDIA GeForce RTX 4060 Laptop GPU","ram_gb":31,"chrome":""} chrome=Chrome/147.0.7727.57
+§TAKE_H_OPEN elements=7362 open_s=157.1 heapMB=563
+§TAKE_H_TARGET {"fid":2855,"L":80,"P0":[15.281,140.158],"u":[-0.342,-0.9397],"n":[-0.9397,0.342],"z":[165.61,171.81]}
+§TAKE_MARK H snap_hover_start t=1797094567.040 {"camP":[4.7751172407622935,149.30266918659436,6.5],"camT":[15.322478321563773,135.88614302550502,1.4]}
+§TAKE_MARK H snap_marker t=1797094570.334 {"shown":true}
+§TAKE_MARK H snap_click1 t=1797094570.623
+§TAKE_MARK H snap_click2 t=1797094574.148
+§TAKE_MARK H snap_committed t=1797094574.170 {"line":"§WALL commit rows=1 ms=244 gid=gesture-grp-6930 ids=7363 mode=line chain=open verify=true"}
+§TAKE_MARK H snap_wall_risen t=1797094576.278
+§TAKE_H_ZPLANE drawn wall z=[0,3] the wall it snapped to z=[165.611,171.811] building z=[164.601,203.769] gap=165.611 m (designer_wall.js _ground: the work plane is z = 0)
+§TAKE_H_SNAP §WALL commit rows=1 ms=244 gid=gesture-grp-6930 ids=7363 mode=line chain=open verify=true
+§TAKE_H_SNAP_LINE §WALL-SNAP kind=corner fid=2855 at=15.281020,140.157944 d=0.1500 tool=wall
+§TAKE_H_SNAP_LINE §WALL-SNAP kind=edge fid=2855 at=12.544858,132.640402 d=0.1500 tool=wall
+§TAKE_H_CHECK start=15.281020,140.157944 nearestWallVertex d=0.000e+0 fid=2855 end=12.544858,132.640402 ray1mmInside=true ray1mmOutside=false marker=true
+  ✅ H1 MARKER the snap marker shows when the cursor is 0.15 m off the corner
+  ✅ H1 CORNER the drawn wall starts ON a wall-mesh vertex (≤1e-6 m) and the app says kind=corner  d=0.000e+0
+  ✅ H1 FACE the drawn wall ends ON the outer face (1 mm inside hits, 1 mm outside misses) and the app says kind=edge  in=true out=false
+§TAKE_H_RIDE_HOST {"hosts":4,"pick":null}
+§TAKE_H_RIDE CUT no exterior host with 2-6 riders: beat 1b is cut
+§TAKE_H_OUTSIDE requests=1 hosts=["https://objectstorage.ap-kulai-2.oraclecloud.com"]
+§TAKE_H_ERRORS page=0 
+§TAKE_H_RESULT 3 PASS / 0 FAIL (pre)

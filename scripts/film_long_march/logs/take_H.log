@@ -1,0 +1,33 @@
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_MACHINE {"cpu":"13th Gen Intel(R) Core(TM) i5-13500HX","gpu":"NVIDIA GeForce RTX 4060 Laptop GPU","ram_gb":31,"chrome":""} chrome=Chrome/147.0.7727.57
+§TAKE_H_OPEN elements=7362 open_s=23.3 heapMB=487
+§TAKE_H_TARGET {"fid":2855,"L":80,"P0":[15.281,140.158],"u":[-0.342,-0.9397],"n":[-0.9397,0.342],"z":[165.61,171.81]}
+§TAKE_CLOCK H node=1797096061.476 firstFrameTs=1797096061.488
+§TAKE_H_RIDE_HOST {"hosts":158,"hist":{"0":49,"1":194,"2":63,"3":21,"4":12,"5":4,"6":2,"7":1,"8":3,"12":1},"pick":{"h":1456,"riders":[1461,1462],"b":[44.116973876953125,134.4303436279297,165.8112030029297,52.097251892089844,135.2501220703125,170.6112060546875],"axis":"y","side":-1,"dist":10,"z0":165.8112030029297},"tried":[{"h":2022,"n":4,"dist":14,"side":1,"hits":[1585,5123,1585]},{"h":2022,"n":4,"dist":14,"side":-1,"hits":[1550,5711,1550]},{"h":3945,"n":4,"dist":14,"side":1,"hits":[5937,5940,5945]},{"h":3945,"n":4,"dist":14,"side":-1,"hits":[6013,6008,6014]},{"h":6653,"n":4,"dist":14,"side":1,"hits":[6098,6094,6096]},{"h":6653,"n":4,"dist":14,"side":-1,"hits":[5986,5985,5983]},{"h":3785,"n":4,"dist":14,"side":1,"hits":[6078,6077,6068]},{"h":3785,"n":4,"dist":14,"side":-1,"hits":[6051,6050,6044]},{"h":1064,"n":3,"dist":14,"side":1,"hits":[5121,5121,5121]},{"h":1064,"n":3,"dist":14,"side":-1,"hits":[830,830,7024]},{"h":1065,"n":3,"dist":14,"side":1,"hits":[223,223,3008]},{"h":1065,"n":3,"dist":14,"side":-1,"hits":[18,18,18]}]}
+§TAKE_MARK H ride_start t=1797096066.978 {"host":1456,"riders":[1461,1462],"key":"ArrowUp"}
+§TAKE_MARK H ride_1_moved t=1797096067.679
+§TAKE_MARK H ride_1_back t=1797096069.028
+§TAKE_MARK H ride_2_moved t=1797096069.684
+§TAKE_MARK H ride_2_back t=1797096070.908
+§TAKE_MARK H ride_3_moved t=1797096071.555
+§TAKE_MARK H ride_3_back t=1797096072.794
+§TAKE_MARK H ride_end t=1797096076.015
+§TAKE_H_RIDE_LINE §LINK-RIDE derived host=1456 children=[1461,1462] (1 row, the children ride on screen)
+§TAKE_H_RIDE_LINE §BONSAI §LINK-RIDE fold derivedRows=1 rides=2 (riders moved on screen, no rider rows)
+§TAKE_H_RIDE_LINE §LINK-RIDE derived host=1456 children=[1461,1462] (1 row, the children ride on screen)
+§TAKE_H_RIDE_LINE §BONSAI §LINK-RIDE fold derivedRows=2 rides=4 (riders moved on screen, no rider rows)
+§TAKE_H_RIDE_LINE §LINK-RIDE derived host=1456 children=[1461,1462] (1 row, the children ride on screen)
+§TAKE_H_RIDE_LINE §BONSAI §LINK-RIDE fold derivedRows=3 rides=6 (riders moved on screen, no rider rows)
+§TAKE_H_MOVE_LINE §MOVE commit dx=0.000 dy=0.500 dz=0.000 parent=1456 verify=true
+§TAKE_H_MOVE_LINE §MOVE-TAIL rows=1 gateBefore=1.4 plan=0.7 commit=48.1 gate=5.9 history=1.3 select=16.9 total=74.3 ms
+§TAKE_H_MOVE_LINE §MOVE commit dx=0.000 dy=0.500 dz=0.000 parent=1456 verify=true
+§TAKE_H_MOVE_LINE §MOVE-TAIL rows=1 gateBefore=1.4 plan=0.4 commit=44.2 gate=4.1 history=0.3 select=8.9 total=59.3 ms
+§TAKE_H_MOVE_LINE §MOVE commit dx=0.000 dy=0.500 dz=0.000 parent=1456 verify=true
+§TAKE_H_MOVE_LINE §MOVE-TAIL rows=1 gateBefore=1.3 plan=0.2 commit=32.2 gate=4.0 history=0.4 select=9.7 total=47.8 ms
+§TAKE_H_RIDE host=1456 riders=[1461,1462] classes=["IfcDoor","IfcDoor"] rows=[{"op":"GEOM_MOVE","ride":"derived","parent":1456,"induced":null},{"op":"GEOM_MOVE","ride":"derived","parent":1456,"induced":null},{"op":"GEOM_MOVE","ride":"derived","parent":1456,"induced":null}] deltas=[[0,1.5],[0,1.5],[0,1.5]] want=[0,1.5]
+  ✅ H1b RIDE three 0.5 m nudges: 3 rows, each ONE GEOM_MOVE ride=derived (no rider rows), and the app logs §LINK-RIDE fold derivedRows  [{"op":"GEOM_MOVE","ride":"derived","parent":1456,"induced":null},{"op":"GEOM_MOVE","ride":"derived","parent":1456,"induced":null},{"op":"GEOM_MOVE","ride":"derived","parent":1456,"induced":null}]
+  ✅ H1b RIDE the host and every one of its 2 doors/windows moved by the same 1.5 m (≤1e-5 m, float32)  [[0,1.5],[0,1.5],[0,1.5]]
+§TAKE_H_OUTSIDE requests=1 hosts=["https://objectstorage.ap-kulai-2.oraclecloud.com"]
+§TAKE_H_ERRORS page=0 
+§TAKE H frames=663 span_s=14.6 marks=8 keys=0
+§TAKE_H_RESULT 2 PASS / 0 FAIL (take)

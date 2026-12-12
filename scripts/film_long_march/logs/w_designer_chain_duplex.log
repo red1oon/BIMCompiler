@@ -1,0 +1,61 @@
+═══ W-DESIGNER-CHAIN-A — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=40 waitedMs=3635
+§DP-SETUP A bldg=Duplex elements=196 clear ground 13,-23 model door=44
+§DP-WALLS A §WALL commit rows=4 ms=34 gid=gesture-grp-197 ids=233,234,235,236 +type typeRef=237 mode=rect chain=closed verify=true rows=["GEOM_WALL","GEOM_WALL","GEOM_WALL","GEOM_WALL","GEOM_TYPE"] gids=1
+  ✅ A WALLS a new type + a closed rectangle = 4 GEOM_WALL + 1 GEOM_TYPE in ONE gesture (F1, F6)  5 rows
+§DP-COST A step=walls ms=34 bldg=Duplex elements=196
+§DP-DOOR A source=44 button=true §INSOPEN commit gid=gesture-grp-198 source=44 copy=#238 cut=#239 link=#240 target=#233 rot=90 centre=18.000,-22.000,1.043 void={"c1":[17.3750000267028 rows=["GEOM_INSERT","GEOM_CUT","GEOM_LINK"] holeSolid=false
+  ✅ A DOOR a model door copied into the south wall = INSERT + CUT + LINK in one gesture; a ray through the hole misses the wall  rows=3 holeSolid=false
+§DP-FLOOR A §SLAB commit rows=1 ms=18 gid=gesture-grp-199 ids=241 mode=pick floor class=IfcSlab FLOOR verify=true area=44.56249660335911 want (a−t)(b−t)=44.56249660335911
+  ✅ A FLOOR Pick walls on the typed walls = 1 GEOM_SLAB FLOOR, area (a−0.25)(b−0.25), a × b from the rows (≤1e-9) (F3)  area=44.56249660335911 (§SLAB commit rows=1 ms=18 gid=gesture-grp-199 ids=241 mode=pick floor class=IfcS)
+§DP-COST A step=floor ms=18 bldg=Duplex elements=196
+§DP-ROOF A §ROOF commit rows=1 ms=26 gid=gesture-grp-200 ids=242 mode=pick roof HIP_ROOF pitch=30 gable=[] overhang=0.3 class=IfcRoof HIP_ROOF verify=true
+  ✅ A ROOF Pick walls + Enter = 1 GEOM_ROOF HIP_ROOF (F4)  §ROOF commit rows=1 ms=26 gid=gesture-grp-200 ids=242 mode=pick roof HIP_ROOF pitch=30 gab
+§DP-COST A step=roof ms=26 bldg=Duplex elements=196
+§DP-PARAM A §PARAM commit row=243 fid=233 path=height 3→3.2 ms=85 touched=1 incremental=true openings=1 fillings=1 top=3.200000047683716 holeOpen=true
+  ✅ A PARAM h=3.2 on the door's wall = 1 GEOM_PARAM, its top 3.2 (≤1e-5), the hole still open (F5)  rows=1 top=3.200000047683716 hole=true
+§DP-COST A step=param ms=85 bldg=Duplex elements=196
+§DP-TYPE A §TYPE-EDIT key=237 n=4 follow=4 ms=116 checkMs=55 row=244 path=layers[0].thickness 0.1→0.15 checked=4 (one GEOM_TYPE_OVERRIDE row, one Ctrl+Z) thickness=[0.299999,0.299999,0.3,0.3] holeOpen=true
+  ✅ A TYPE layer1=0.15 = 1 GEOM_TYPE_OVERRIDE and all 4 walls 0.30 thick (≤1e-5), the hole still open (F6)  [0.2999992370605469,0.2999992370605469,0.3000001907348633,0.3000001907348633]
+§DP-COST A step=type ms=116 bldg=Duplex elements=196
+§DP-UNDO A undo [0.25,0.25,0.25,0.25] redo [0.299999,0.299999,0.3,0.3]
+  ✅ A UNDO Ctrl+Z → the 4 walls back to 0.25; Ctrl+Y → 0.30 (≤1e-5) (F6 "one undo")  [[0.25,0.25,0.25,0.25],[0.2999992370605469,0.2999992370605469,0.3000001907348633,0.3000001907348633]]
+§DP-DELETE A toast="ℹDeleted wall + 1 doorUndo" wallAndDoorGone=true undoBack=true activeRows 244→244
+  ✅ A DELETE the door's wall: wall + door gone, the note names "1 door"; one Ctrl+Z brings both back  toast="ℹDeleted wall + 1 doorUndo" gone=true back=true
+§DP-SIGNED A verify={"ok":true,"len":244,"tip":"9898889f522ecd97a72b02c925074bc28ef652ffa5b408a142beb9ebeb169f26","lastId":244} rows=244
+  ✅ A SIGNED the whole op-log verifies after the chain (F10)  {"ok":true,"len":244,"tip":"9898889f522ecd97a72b02c925074bc28ef652ffa5b408a142beb9ebeb169f26","lastId":244}
+§DP-EXPORT A file=/home/red1/.cache/author_feas/designer/chain/chain_A_Duplex.ifc bytes=4616705 floor=1 roof=1 ifcopenshell type={"name":"Ext 250","guid":"3Xg2YUQhNH1AbIgrAAAAEV","walls":["Wall 233","Wall 234","Wall 235","Wall 236"],"layers":[["Layer 1",0.15],["Layer 2",0.05],["Layer 3",0.1]],"usages":{"Wall 233":["IfcMaterialLayerSetUsage",-0.15,true],"Wall 234":["IfcMaterialLayerSetUsage",-0.15,true],"Wall 235":["IfcMaterialLayerSetUsage",-0.15,true],"Wall 236":["IfcMaterialLayerSetUsage",-0.15,true]}} statementsOurs=0
+  ✅ A EXPORT IfcWallType "Ext 250" with its 4 walls and layers [0.15, 0.05, 0.1] (IfcOpenShell, 0 statements on what we wrote); the floor IfcSlab FLOOR and the roof IfcRoof HIP_ROOF in the file (F3, F11)  type={"walls":4,"lay":[0.15,0.05,0.1]} floor=1 roof=1 stmts=0
+§DP-EXPORT A re-opened {"walls":4,"floor":"IfcSlab","roof":"IfcRoof"}
+  ✅ A RE-OPEN a fresh page (real Open ▸ local file) gets the 4 drawn walls (IfcWall), the floor (IfcSlab) and the roof (IfcRoof) back (F11)  {"walls":4,"floor":"IfcSlab","roof":"IfcRoof"}
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-DESIGNER-CHAIN-A n=0 kinds=0
+W-DESIGNER-CHAIN-A: 12 PASS / 0 FAIL
+═══ W-DESIGNER-CHAIN-B — offline (service worker only), an empty model ═══
+§DP-OFFLINE online visit done, cached entries=428
+§DP-OFFLINE cut ["blocked","blocked","blocked"]
+§DP-WALLS B §WALL commit rows=4 ms=246 gid=gesture-grp-1 ids=1,2,3,4 +type typeRef=5 mode=rect chain=closed verify=true rows=["GEOM_WALL","GEOM_WALL","GEOM_WALL","GEOM_WALL","GEOM_TYPE"] gids=1
+  ✅ B WALLS a new type + a closed rectangle = 4 GEOM_WALL + 1 GEOM_TYPE in ONE gesture (F1, F6)  5 rows
+§DP-COST B step=walls ms=246 bldg=empty elements=0
+§DP-FLOOR B §SLAB commit rows=1 ms=21 gid=gesture-grp-2 ids=6 mode=pick floor class=IfcSlab FLOOR verify=true area=44.562496603356706 want (a−t)(b−t)=44.562496603356706
+  ✅ B FLOOR Pick walls on the typed walls = 1 GEOM_SLAB FLOOR, area (a−0.25)(b−0.25), a × b from the rows (≤1e-9) (F3)  area=44.562496603356706 (§SLAB commit rows=1 ms=21 gid=gesture-grp-2 ids=6 mode=pick floor class=IfcSlab )
+§DP-COST B step=floor ms=21 bldg=empty elements=0
+§DP-ROOF B §ROOF commit rows=1 ms=41 gid=gesture-grp-3 ids=7 mode=pick roof HIP_ROOF pitch=30 gable=[] overhang=0.3 class=IfcRoof HIP_ROOF verify=true
+  ✅ B ROOF Pick walls + Enter = 1 GEOM_ROOF HIP_ROOF (F4)  §ROOF commit rows=1 ms=41 gid=gesture-grp-3 ids=7 mode=pick roof HIP_ROOF pitch=30 gable=[
+§DP-COST B step=roof ms=41 bldg=empty elements=0
+§DP-PARAM B §PARAM commit row=8 fid=1 path=height 3→3.2 ms=51 touched=1 incremental=true openings=0 fillings=0 top=3.200000047683716 holeOpen=null
+  ✅ B PARAM h=3.2 on the door's wall = 1 GEOM_PARAM, its top 3.2 (≤1e-5) (F5)  rows=1 top=3.200000047683716 hole=null
+§DP-COST B step=param ms=51 bldg=empty elements=0
+§DP-TYPE B §TYPE-EDIT key=5 n=4 follow=4 ms=51 checkMs=1 row=9 path=layers[0].thickness 0.1→0.15 checked=4 (one GEOM_TYPE_OVERRIDE row, one Ctrl+Z) thickness=[0.3,0.3,0.3,0.3] holeOpen=null
+  ✅ B TYPE layer1=0.15 = 1 GEOM_TYPE_OVERRIDE and all 4 walls 0.30 thick (≤1e-5) (F6)  [0.29999999701976776,0.2999997138977051,0.3000001907348633,0.29999999701976776]
+§DP-COST B step=type ms=51 bldg=empty elements=0
+§DP-UNDO B undo [0.25,0.25,0.25,0.25] redo [0.3,0.3,0.3,0.3]
+  ✅ B UNDO Ctrl+Z → the 4 walls back to 0.25; Ctrl+Y → 0.30 (≤1e-5) (F6 "one undo")  [[0.2499999925494194,0.25,0.25,0.25],[0.29999999701976776,0.2999997138977051,0.3000001907348633,0.29999999701976776]]
+§DP-SIGNED B verify={"ok":true,"len":9,"tip":"d579b29294cb41ff17308bdee27ba85aff03f6ced253168cee5e850ea46c3e79","lastId":9} rows=9
+  ✅ B SIGNED the whole op-log verifies after the chain (F10)  {"ok":true,"len":9,"tip":"d579b29294cb41ff17308bdee27ba85aff03f6ced253168cee5e850ea46c3e79","lastId":9}
+§DP-OFFLINE export bytes=12103 wallType=true failedAppRequests=[] pageErrors=[]
+  ✅ B OFFLINE the IFC export works with the network cut (IfcWallType, IfcSlab FLOOR, IfcRoof HIP_ROOF in the file) (F8)  bytes=12103
+  ✅ B OFFLINE no failed request for an app file, no page error, during the whole offline run (F8)  [] []
+W-DESIGNER-CHAIN-B: 9 PASS / 0 FAIL
+§DP-COST-TABLE [{"tag":"A","step":"walls","ms":34},{"tag":"A","step":"floor","ms":18},{"tag":"A","step":"roof","ms":26},{"tag":"A","step":"param","ms":85},{"tag":"A","step":"type","ms":116},{"tag":"B","step":"walls","ms":246},{"tag":"B","step":"floor","ms":21},{"tag":"B","step":"roof","ms":41},{"tag":"B","step":"param","ms":51},{"tag":"B","step":"type","ms":51}]
+W-DESIGNER-CHAIN (Part I, Duplex): 21 PASS / 0 FAIL

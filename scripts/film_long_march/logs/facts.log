@@ -1,0 +1,29 @@
+§FACT d_elements=196 <- take_D §TAKE_D_SETUP
+§FACT d_ms={'snap': 20, 'walls': 14, 'door': None, 'floor': 12, 'roof': 28, 'param': 31, 'type': 48} <- take_D §TAKE_COST
+§FACT signed_rows=245 <- take_D §DP-SIGNED
+§FACT v_D='13 PASS / 0 FAIL' <- take_D §TAKE_D_RESULT
+§FACT cpu='13th Gen Intel(R) Core(TM) i5-13500HX' <- take_D §TAKE_MACHINE
+§FACT gpu='NVIDIA GeForce RTX 4060 Laptop GPU' <- take_D §TAKE_MACHINE
+§FACT ram_gb=31 <- take_D §TAKE_MACHINE
+§FACT chrome='147.0.7727.57' <- take_D §TAKE_MACHINE
+§FACT ifcos={'schema': 'IFC4', 'wallTypes': [{'name': 'Ext 250', 'walls': ['Wall 234', 'Wall 235', 'Wall 236', 'Wall 237'], 'layers': [0.15, 0.05, 0.1]}], 'floor': [['Floor 242', 'FLOOR']], 'roof': [['Roof 243', 'HIP_ROOF']], 'count': {'IfcWall': 61, 'IfcSlab': 22, 'IfcRoof': 1, 'IfcDoor': 15, 'IfcWallType': 1}} <- take_D §TAKE_IFCOS
+§FACT export_bytes=4617770 <- take_D §TAKE_D_EXPORT
+§FACT thick={'undo': 0.25, 'redo': 0.299999} <- take_D §DP-UNDO
+§FACT toast='ℹDeleted wall + 1 doorUndo' <- take_D §DP-DELETE
+§FACT v_H='2 PASS / 0 FAIL' <- take_H §TAKE_H_RESULT
+§FACT h_elements=7362 <- take_H §TAKE_H_OPEN | W-DESIGNER-CHAIN Hospital §DP-SETUP
+§FACT h_ride=True <- take_H H1b asserts
+§FACT h_riders=2 <- take_H §TAKE_H_RIDE
+§FACT h_rider_classes=['IfcDoor', 'IfcDoor'] <- take_H §TAKE_H_RIDE classes
+§FACT h_move_ms=74 <- take_H §MOVE-TAIL total= (the slowest of the 3 nudges)
+§FACT h_zplane='§TAKE_H_ZPLANE drawn wall z=[0,3] the wall it snapped to z=[165.611,171.811] building z=[164.601,203.769] gap=165.611 m (designer_wall.js _ground: the work plane is z = 0)' <- take_H / take_H_pre3 §TAKE_H_ZPLANE
+§FACT v_B='2 PASS / 0 FAIL' <- take_B §TAKE_B_RESULT
+§FACT b_outside=0 <- take_B §TAKE_B_OUTSIDE
+§FACT hw_ms={'walls': 389, 'floor': 54, 'roof': 122, 'param': 116, 'type': 118} <- W-DESIGNER-CHAIN Hospital §DP-COST
+§FACT hw_date='2026-12-13' <- logs/w_designer_chain_hospital.log (run 2026-12-13)
+§FACT w_chain_d='21/0' <- w_designer_chain_duplex.log
+§FACT w_chain_h='8/0 + 1 INCONCLUSIVE by design' <- w_designer_chain_hospital.log
+§FACT w_snap='5/0' <- w_wall_snap_hospital.log
+§FACT guide='https://red1oon.github.io/BIMCompiler/ModellerGuide/#wall-draw-walls-by-line-polyline-rectangle-or-arc' <- guide.log §FILM_GUIDE
+§FACT date='2026-12-13' <- the build date
+§FACTS n=28 missing=[]

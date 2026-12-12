@@ -1,0 +1,17 @@
+═══ W-WALL-SNAP — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=0 waitedMs=6059
+§WS target {"fid":2855,"L":80,"A":[-12.08,64.983],"F":[1.6313,102.5825],"n":[-0.9397,0.342]}
+§WS S4 marker near=true far=false
+  ✅ S4 MARKER hovering 0.15 m off a wall corner shows the snap marker; 5 m away it is hidden  near=true far=false
+§WS S1 click=-12.1323,64.8426 start=-12.080324,64.983269 nearestWallVertex d=0.000e+0 fid=2857 | §WALL-SNAP kind=corner fid=2857 at=-12.080324,64.983269 d=0.1500 tool=wall
+  ✅ S1 CORNER a click 0.15 m off a corner of a diagonal wall starts the drawn wall ON a wall-mesh vertex (≤1e-6 m)  d=0.000e+0 fid=2857
+§WS S2 click=1.4903,102.6338 start=1.607770,102.591003 ray 1mm inside hits=true 1mm outside hits=false | §WALL-SNAP kind=edge fid=2855 at=1.607770,102.591003 d=0.1250 tool=wall
+  ✅ S2 FACE a click 0.15 m outside the long face starts the wall ON the face (1 mm inside hits the wall, 1 mm outside misses)  inside=true outside=false
+§WS S3 click=-42.6424,-30.8756 start=-42.642427,-30.875641 want (shipped grid snap of the click)=-42.642427,-30.875641 d=1.315e-13 | §WALL-SNAP kind=grid at=-42.642427,-30.875641 d=0.0000 tool=wall
+  ✅ S3 GRID a click > 1 m from every wall starts where main starts it (the shipped grid snap)  d=1.315e-13
+§WS cost §WALL-SNAP index walls=1442 verts=126739 corners=5982 ms=71
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-WALL-SNAP n=3 kinds=2
+§NET-FAILLOG-KIND W-WALL-SNAP x2 log: §STRWALK-ROT columns=349 pairs=60664 mode=-5.00° share=0.5% measured=-4.9993° → REFUSED (exact(<5mm) 43 → 26 of 349, grid 66×56 → 47×34 — the columns do not support one rotated lattice; walked axis-al
+§NET-FAILLOG-KIND W-WALL-SNAP x1 error: §OPLOG autosave FAILED to localStorage (edits stay in-session; falling back to IndexedDB) QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'mo_Hospital' exceeded the 
+W-WALL-SNAP: 5 PASS / 0 FAIL
