@@ -23,10 +23,10 @@ Strategy amended for (c), owner 2026-12-12 (MODELLER_MASTER §STRATEGY).
   (W-DELETE-HOST). Needs: a Part I chain witness = W-DESIGNER-CHAIN steps 2, 4–9 with a typed new type instead of the palette and the
   door copied from the model (≈ 1 h [E]); every Part I sentence tied to one of its `§DP-*` lines.
 - **Part II — your own models become the palette:** F7 and F2 as written ("a door of a chosen type"), after SPEC_DESIGNER_PARITY §5.
-- **⛔ Open (asked 2026-12-12, not yet answered):** the teaser below says the wall line "SNAPS along the building's own outline" "using
-  a type taken from that model". Measured: the Wall tool snaps to the GRID only (`designer_wall.js` `_ground` → `Bonsai.grid.snap`), not
-  to existing walls' corners/faces; "a type taken from that model" is Part II. Proposed for Part I: build snap-to-existing-walls (small,
-  ≈ 1 h [E], spec first) and draw the teaser wall with a type typed in place.
+- **✅ Teaser decided (owner 2026-12-12: "Yes"):** Part I's teaser draws the wall line SNAPPING to Hospital's own outline — built,
+  bim-ootb #3974 (SPEC_DESIGNER_PARITY §1b WALL-SNAP, W-WALL-SNAP 5/0 on Hospital: corner snap on a wall-mesh vertex, face snap on the
+  face, hover marker) — and draws it with a type TYPED IN PLACE (name + layers), not "a type taken from that model" (that line is Part
+  II). Film wording for Part I: "snaps to the building's own walls, at any angle" (W-WALL-SNAP S1/S2).
 
 ## Opening (owner-approved 2026-12-12)
 1. **Collage, cross-fade, slow pan:** archive stills, softened with film grain (both are small; never shown full-sharp at 1080p):
