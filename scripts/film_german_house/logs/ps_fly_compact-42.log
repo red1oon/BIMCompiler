@@ -1,0 +1,7 @@
+§PS_FLY_LOADED DONE — STD 41 elements (0 instanced groups).
+§PS_FLY_INSIDE {"p":[3.238541305065155,-0.10008079707622519,2.4107532501220703],"lo":1.4830249634105714,"look":[3.2385413050651546,-0.10008079707622519,-0.8535969257354736]}
+§PS_FLY_BOX {"c":[-0.44,-0.09,0.02],"size":[9.81,3.23,9.55],"eye":-0.1}
+§PS_FLY_MEASURE_CARD Whole Building ✕ Vol: 314.3 m³ Floor: 97.3 m² H: 3.2m Wall: 25 Window: 7 Door: 6 Roof: 2 Slab: 1 Total: 41 elements CLASHES 
+§PS_FLY_MODE day §PILLKEY id=night key=n status=ok | §SHADOW_GROUND cycle=earth shadow=true | §SHADOW_GROUND_SWATCH key=earth
+§PS_FLY frames=120 -> /home/red1/.cache/film_german_house_work/ps/compact-42/fly
+§PS_FLY_RESULT PASS pageError=0 contextLost=0 measure_card=yes

@@ -1,0 +1,7 @@
+§PS_FLY_LOADED DONE — STD 46 elements (0 instanced groups).
+§PS_FLY_INSIDE {"p":[1.1140392422676086,-0.06296212375164023,-1.7852590084075928],"lo":1.8593748807907107,"look":[1.1140392422676089,-0.06296212375164023,2.357003688812256]}
+§PS_FLY_BOX {"c":[0.14,-0.09,-0.28],"size":[7.78,3.15,12.04],"eye":-0.06}
+§PS_FLY_MEASURE_CARD Whole Building ✕ Vol: 331.4 m³ Floor: 102.7 m² H: 3.2m Wall: 27 Door: 11 Window: 5 Roof: 2 Slab: 1 Total: 46 elements CLASHES 
+§PS_FLY_MODE night §NIGHT_BUILDUP_GATE total=2 placed=2 lit=2 invariantOK=true | §NIGHT_PL_INTENSITY_HEURISTIC n=2 min=1.00 max=1.00 mean=1.000 (style convention, NOT extracted wattage/lumen data) VACUOUS — one multiplier for every fixture | §NIGHT_MEM_WITNESS heapMB=38.8 matCacheKeys=5 glowMatKeys=5 nightLights=2
+§PS_FLY frames=120 -> /home/red1/.cache/film_german_house_work/ps/compact-60/fly
+§PS_FLY_RESULT PASS pageError=0 contextLost=0 measure_card=yes

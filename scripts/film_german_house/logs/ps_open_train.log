@@ -1,0 +1,6 @@
+§TRAIN_VOICE_AT card=0 turn_start=1.15 (card play 0.80 + voice_after 0.00)
+§TRAIN_GUEST_CAPTIONS lines=0 cards=0
+§TRAIN_SUBS lines=1 file=/home/red1/.cache/film_german_house_work/ps_voice/train_subs.ass
+§TRAIN cards=1 T=6.56 out=/home/red1/.cache/film_german_house_work/ps_open.mp4
+§TRAIN_SLOT 0 play=0.80-5.76 kicker="POSTSCRIPT"
+§TRAIN_LOUD I=-16.6 LUFS
