@@ -51,7 +51,7 @@ function verdictOf(out, code, expect, timedOut) {
   if (timedOut) return 'TIMEOUT';
   const L = String(out).split('\n').filter(l => /VERDICT|§RESULT|§ALLWITNESS|^W-[A-Z0-9-]+ (PASS|FAIL)|verdict=|ALL PASS|^(FAIL|PASS) —/.test(l));
   const last = L[L.length - 1] || '';
-  let v = !last ? 'INCONCLUSIVE' : /INCONCLUSIVE|VACUOUS/.test(last) ? 'INCONCLUSIVE' : /\bSKIP\b/.test(last) ? 'SKIP' : /FAIL/.test(last) && !/fails=0\b|FAIL=0\b/.test(last) ? 'FAIL' : /PASS/.test(last) ? 'PASS' : 'INCONCLUSIVE';
+  let v = !last ? 'INCONCLUSIVE' : /INCONCLUSIVE|VACUOUS/.test(last) ? 'INCONCLUSIVE' : /\bSKIP\b(?!=)/.test(last) ? 'SKIP' : /FAIL/.test(last) && !/fails=0\b|FAIL=0\b/.test(last) ? 'FAIL' : /PASS/.test(last) ? 'PASS' : 'INCONCLUSIVE';
   if (v === 'PASS' && code !== 0) v = 'FAIL';
   if (expect === 'FAIL') v = v === 'FAIL' ? 'PASS' : v === 'PASS' ? 'FAIL' : v;   // a BREAK run must fail
   return v;
@@ -226,8 +226,9 @@ function selftest() {
   const ck = splitChecks('§UATCK K1a the manifest states what its chain run read FAIL {"x":1}\n§UATCK A a run equal to the proven one: all four rows PASS PASS {"v":1}\n§UATCK_VERDICT FAIL judged=6 fails=1\n§UATCH V viewer: the same cost FAIL');
   ok('N4c', ck.K1a === 'FAIL' && ck.A === 'PASS' && ck.V === 'FAIL' && Object.keys(ck).length === 3, 'each check line is its own result (K1a FAIL, A PASS, V FAIL; the verdict line is not a check): ' + JSON.stringify(ck));
   ok('N4b', verdictOf('nothing here', 0) === 'INCONCLUSIVE' && verdictOf('§UATCH_VERDICT PASS judged=8 fails=0', 0) === 'PASS' && verdictOf('§UATCH_VERDICT FAIL judged=8 fails=5 (BREAK: M, C, D and V must FAIL)', 1, 'FAIL') === 'PASS'
-    && verdictOf('§ALLWITNESS PASS=126 FAIL=17', 1) === 'FAIL' && verdictOf('§WITNESS_X pass=21 fail=0 inconclusive=1 verdict=INCONCLUSIVE', 2) === 'INCONCLUSIVE' && verdictOf('', 0, null, true) === 'TIMEOUT',
-    'a missing verdict line = INCONCLUSIVE, never PASS; a BREAK run that fails = PASS; ALLWITNESS FAIL=17 = FAIL; timeout = TIMEOUT');
+    && verdictOf('§ALLWITNESS PASS=126 FAIL=17', 1) === 'FAIL' && verdictOf('§WITNESS_X pass=21 fail=0 inconclusive=1 verdict=INCONCLUSIVE', 2) === 'INCONCLUSIVE' && verdictOf('', 0, null, true) === 'TIMEOUT'
+    && verdictOf('§ALLWITNESS PASS=127 FAIL=17 ENV=9 SKIP=4 of 157', 1) === 'FAIL' && verdictOf('§ALLWITNESS PASS=150 FAIL=0 ENV=9 SKIP=4 of 157', 0) === 'PASS' && verdictOf('§UATSRC SKIP no private Shed set', 0) === 'SKIP',
+    'a missing verdict line = INCONCLUSIVE, never PASS; a BREAK run that fails = PASS; ALLWITNESS FAIL=17 = FAIL; timeout = TIMEOUT; the runner\'s SKIP=n count is not a SKIP verdict');
   const st = { last_completed: now - 30 * H };
   const n1 = noticeRule(st, now, null); Object.assign(st, n1.set); const n2 = noticeRule(st, now, null);
   ok('N5a', /DUE/.test(n1.text) && n2.text === '', 'due -> one notice; the next session -> none');
