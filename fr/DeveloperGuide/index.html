@@ -4338,7 +4338,7 @@ JavaScript app, several things will look broken when they are not. Ten things to
 <td>7</td>
 <td><strong>Some parts load only when first used</strong> (the viewer's Find/navigate parts, from a list in <code>viewer/main.js</code>). They are not precached, on purpose.</td>
 <td>Fast start: no bytes spent on features you have not opened.</td>
-<td>Keep it that way. Never add a lazy module to the precache list to "fix" a warning. <code>bump.js</code> handles lazy lists for you.</td>
+<td>Keep it that way. Never add a lazy module to the precache list to "fix" a warning. <code>bump.js</code> handles lazy lists for you. <strong>Modeller:</strong> a new feature module is lazy unless the page open (or every building Open) needs it, proved by a run; copy <code>Bonsai.ifc.lib()</code> / <code>viewer_db_export.js</code> <code>loadCore</code>, and keep it in <code>modeller/sw.js</code> while "one visit = offline" stands (<code>prompts/BROWSER_BOOT_WEIGHT.md</code> move 4, W-BOOT-WEIGHT).</td>
 </tr>
 <tr>
 <td>8</td>

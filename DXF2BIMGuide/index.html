@@ -1617,6 +1617,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#a-scanned-paper-plan-one-command-the-german-house" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A scanned paper plan: one command (the German house)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-yellow-list-what-you-fill-in-and-the-defaults-used" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4053,6 +4064,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#a-scanned-paper-plan-one-command-the-german-house" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A scanned paper plan: one command (the German house)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-yellow-list-what-you-fill-in-and-the-defaults-used" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4965,6 +4987,39 @@ The repeated trusses are <strong>assumed</strong> (the drawings show one section
 the original plan at 1 mm: all 32 columns, all 18 grid centre lines and the 4 doors match to under 0.02 mm, and
 the wall faces to 0.004 mm. This proves the reading is self-consistent; it is not a comparison with a 3D reference.</p>
 <hr />
+<h2 id="a-scanned-paper-plan-one-command-the-german-house">A scanned paper plan: one command (the German house)<a class="headerlink" href="#a-scanned-paper-plan-one-command-the-german-house" title="Permanent link">&para;</a></h2>
+<p>No CAD file at all: a <strong>scanned paper plan set</strong> (here a real German house, 4 pages at 200 dpi: title, views and section, ground floor, upper
+floor) becomes the standard sheets of this guide with <strong>one command</strong>, and then a model in the Modeller as in the steps above. The scan itself
+stays private (the owner lets us use it as a test bed); the <strong>7 sheets it produced are public</strong>, so you can check every step yourself:
+<a href="https://github.com/red1oon/bim-ootb/tree/main/samples/german_house_scan">samples/german_house_scan</a> (its README has a 2-minute check).</p>
+<p><strong>1 · One command.</strong> <code>python3 -P scripts/pdf2bim/scan2dxf.py &lt;scan.pdf&gt; &lt;out_dir&gt;</code> (in the BIMCompiler repository) runs <strong>36 steps</strong>: it
+classifies each page, finds the storeys, the walls, doors, windows, stair, fixtures and rooms, and writes the 7 standard sheets
+(<code>plan_eg</code>, <code>plan_og</code>, <code>roof</code>, four elevations) into <code>&lt;out_dir&gt;/std/</code>. Every step leaves its own log in <code>&lt;out_dir&gt;/logs/</code>. On this house the
+run took 6 min 50 s on one laptop.</p>
+<p><img alt="One command: 4 scanned pages in, 7 standard sheets out" src="../img/dxf2bim/scan_one_command.jpg" /></p>
+<p><strong>2 · It measures, then compares with what is printed.</strong> A printed size is a second opinion. Where the reader reads a whole chain of printed
+dimensions, the parts must add up to the printed total: on this house both overall chains do, <strong>12.49 m and 11.99 m, to the millimetre</strong>. The
+open void over the hall measures <strong>2.253 m against the printed 2.25 m</strong>. Where it cannot read a number, it says so: <strong>75 chains stay yellow</strong>,
+never filled in silently.</p>
+<p><img alt="The reader's own check lines, and the same checks on the upper-floor sheet" src="../img/dxf2bim/scan_second_opinion.jpg" /></p>
+<p><strong>3 · What the drawing never prints is yellow.</strong> A door's height, the wall height, a room's name that the scan is too coarse to read: each gets a
+default <strong>with its source</strong>, listed in the Modeller's yellow list (<a href="#3a-what-yellow-means">§3a</a>). Our best guess, you decide.</p>
+<p><strong>4 · Keep or switch a guess.</strong> Where the reader <em>inferred</em> whether an opening is a door or a window, the yellow list has one row with a
+<strong>Keep</strong> and a <strong>Make it a door / Make it a window</strong> button per opening (<code>#36 window</code> locates it on the sheet). One click writes your own marking;
+the gate re-runs and the model follows: on this house <em>Make it a door</em> on window 36 gives windows 22 → 21, doors 13 → 14, still <code>qualifies</code>.</p>
+<p><img alt="Window 36 made a door: the kind row, the evidence row that replaces it" src="../img/dxf2bim/scan_kind_switch.jpg" /></p>
+<p><strong>5 · Arrange, check, Convert.</strong> Open the 7 sheets (§1). The gate reads <strong>qualifies, 0 blocking</strong>; <strong>Convert</strong> builds <strong>94 elements, cuts 33
+openings and fills all 33</strong> with library parts matched by size (the published library).</p>
+<p><img alt="Convert: the house from the public sheets, beside the page check that proves it" src="../img/dxf2bim/scan_convert.jpg" /></p>
+<p><strong>6 · Rooms and the walk.</strong> The 8 rooms come from the plans (their names are yellow best guesses: WC, BAD, FLUR, ZIMMER; rename any). Export
+the Viewer database, open it as a building (<strong>Open ▸ local .db</strong>) and press <strong>Walk ALL</strong> in the Outliner: power, air and the other services
+are placed room by room (here ELEC 42 and ACMV 8 placed, none provisional; FP 5 listed as provisional); the drawing's own 9 sanitary fixtures are kept, not placed twice.</p>
+<p><img alt="Walk ALL on the converted house: the placed items room by room" src="../img/dxf2bim/scan_walk.jpg" /></p>
+<p><strong>Catalogue plans of another maker.</strong> The same reader on 8 catalogue bungalow plans it had never seen (Bien-Zenker: Compact 42, 45, 60 and
+Ambience 77 V2, 88 V2, 100 V2, 110 V2, 209 Satteldach; regression run 2026-12-12): <strong>4 convert end to end</strong> (Compact 42, 45, 60, Ambience 110 V2;
+their door and window sizes come from a local library, not yet published). Ambience 209 and 77 V2 stop at the gate, every blocking row naming
+its opening (openings with no wall on one side); Ambience 100 V2 and 88 V2 stop at the reader, which says why (<em>overall size not read</em>). Both
+kinds are known and avoidable; they are the next work, not a limit.</p>
 <h2 id="the-yellow-list-what-you-fill-in-and-the-defaults-used">The yellow list: what you fill in, and the defaults used<a class="headerlink" href="#the-yellow-list-what-you-fill-in-and-the-defaults-used" title="Permanent link">&para;</a></h2>
 <p>A drawing never states everything a model needs. <strong><a href="../DXF2BIM_Yellow_List/">The yellow list</a></strong> gives, in one place:
 <strong>(A)</strong> the facts you are asked to state, <strong>(B)</strong> all 43 default settings with their value, whether it is a
