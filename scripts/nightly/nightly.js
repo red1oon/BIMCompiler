@@ -127,7 +127,8 @@ function cmdRun() {
     const sets = Object.keys(C.SETS || {}), hashes = {}; sets.forEach(n => { hashes[n] = [].concat(C.SETS[n]).map(hashSet).join('.'); });   // a set = one path or a list of input paths (never a folder the runs write into)
     const inputsChanged = sets.filter(n => (st.input_hashes || {})[n] !== hashes[n]);
     const weekly = !st.last_full || started - st.last_full >= WEEK;
-    const sel = select(reg, changed, inputsChanged, rd(MAP(), {}), weekly);
+    const ONLY = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);   // a supervised re-run of named witnesses: results merged, heads and the 24 h clock untouched
+    const sel = ONLY.length ? (() => { const why = {}; ONLY.forEach(i => { why[i] = 'asked (--only)'; }); const o = select(reg.filter(w => why[w.id]).map(w => Object.assign({}, w, { core: true, weekly: false })), { ootb: ['x'] }, [], {}, false); o.kind = 'only'; Object.assign(o.why, why); return o; })() : select(reg, changed, inputsChanged, rd(MAP(), {}), weekly);
     L('§NIGHTLY_RUN ' + sel.kind + ' ootb ' + ((st.heads || {}).ootb || '-').slice(0, 9) + '..' + heads.ootb.slice(0, 9) + ' (' + changed.ootb.length + ' files) bc ' + ((st.heads || {}).bc || '-').slice(0, 9) + '..' + heads.bc.slice(0, 9) + ' (' + changed.bc.length + ' files) inputs changed: ' + (inputsChanged.join(', ') || 'none'));
     const results = {}, map = rd(MAP(), {});
     if (sel.kind !== 'skipped') {
@@ -172,6 +173,7 @@ function cmdRun() {
         '    not PASS otherwise: ' + (Object.keys(results).filter(k => ['INCONCLUSIVE', 'SKIP'].indexOf(results[k]) >= 0).map(k => k + '=' + results[k]).join(', ') || 'none'),
         '    unregistered witness files: ' + unreg + ' · minutes: ' + Math.round((done - started) / 60e3) + ' · logs: ' + RUN]);
     writeSummary(C.SUMMARY, block);
+    if (sel.kind === 'only') { st.results = merged; wr(STATE(), st); L('§NIGHTLY_DONE ' + line); return; }
     Object.assign(st, { last_completed: done, heads: heads, input_hashes: hashes, results: merged, result_line: line, last_duration: done - started });
     if (sel.kind === 'weekly full') st.last_full = done;
     wr(STATE(), st); L('§NIGHTLY_DONE ' + line);
