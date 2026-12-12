@@ -108,10 +108,14 @@ must-NOT-claim list). §STRATEGY was amended for it (drawing is in scope with a 
 | (c) §1 draw walls (line / polyline / rect / arc) | ✅ #3968 | W-WALL-DRAW 23/0 |
 | (c) §3 change a dimension after placing | ✅ #3970 | W-PARAM-EDIT 38/0 |
 | (c) §4 edit the type, every instance follows (one row) | ✅ #3972 | W-TYPE-EDIT 60/0 |
-| (c) §2 floors / ceilings / roofs (GEOM_SLAB / GEOM_ROOF) | 🔨 #3971 | see "Next" 1 |
+| (c) §2 floors / ceilings / roofs (GEOM_SLAB / GEOM_ROOF) | ✅ #3971 + #3973 | W-CLASSED-OPS 21/0 (C7: pick walls on typed walls) |
 | (c) §5 palette from the user's own models | ❌ | 5a extractor half (S–M) → 5b palette store + panel + door-from-type (M) |
 | (c) §6 W-DESIGNER-CHAIN (the film's claim check) | ❌ | after §5 |
 
+**Film in two parts (owner 2026-12-12):** Part I = the opening (The Long March, unchanged) + everything built and in the ModellerGuide;
+Part II = the palette (§5). Scope, claims and the one open teaser question: `prompts/FILM_REVIT_LONG_MARCH.md` §Parts. The ModellerGuide
+was brought up to date the same day (Wall, Slab, Roof, Copy into wall, Change what you placed, Move ride, Delete, slide, change line,
+Export); its pictures come from `scripts/guide/modeller_designer_shots.js` (real page, software GL, a §GUIDE_SHOT line per picture).
 **ETA [E] (owner asked 2026-12-12), from today's measured pace** (first commit → merge: #3968 walls 1.1 h, #3970 param 1.0 h, #3972 types
 0.9 h): 5a ≈ 1 h, 5b ≈ 1.5 h (after 5a), plus ≈ 20 min per step for the merge and the spec's re-run set → **palette ≈ 3 h of builder
 time; film-ready ≈ 4–5 h** with §6. 5a touches the browser extractor the Viewer shares (`ifc_extract_core.js`): the riskier half.
@@ -128,12 +132,19 @@ holes, one undo). Film rules: `FILM_NARRATION.md` PLAYBOOK, split screen + real 
    loaders (`wallGeom` + `roof_geom.js`, `paramLib`) and both touch sets; the parity witness's slab / roof shapes moved to y = −88…−84,
    clear of §4's type walls at y = −76; cache v390 via `gen_manifest.js --write modeller`. On the merged code: W-CLASSED-OPS 20/0,
    W-TYPE-EDIT 60/0, W-PARAM-EDIT 38/0, W-WALL-DRAW 23/0, W-BOOT-WEIGHT 20/0 (wall + 2 dimension edits + a floor, each file fetched once),
-   W-FOLD-INCR-PARITY 109/0 (param, type, slab, roof steps all 0 differ, 0 INCONCLUSIVE). **If #3971 is still open, check the RESULT line
-   added under this item, or re-run the spec §7 set and push.**
-2. **§5a + §5b** (SPEC_DESIGNER_PARITY §5, W-PALETTE Q1–Q5; at most 2 builders, 5b after 5a). Every step lands with its witness RED-first,
+   W-FOLD-INCR-PARITY 109/0 (param, type, slab, roof steps all 0 differ, 0 INCONCLUSIVE).
+   **✅ RESULT 2026-12-12: #3971 MERGED `16a8e20e`** after the spec §7 re-run set on the merged code: W-LINK-RIDE 8/0 (L2 against an OLD-shape
+   log recorded on `4fb1dd43^` — since #3948 main IS the links build, so a main recording has riderRows=0 and judges nothing; usage note
+   fixed in the witness), W-LINK-ROWS 13/0, W-DELETE-HOST 8/0, W-RELOAD-FOLD 6/0, W-E2E-INSERT-OPENING 7/0, W-CLIPBOARD 6/0.
+   **Then a seam defect, found by the guide shots:** Slab/Roof Pick walls refused on TYPED walls (NaN face lines: a typed row has no
+   thickness). Fixed **#3973 merged `1e35d87d`, live v391** (fetched back): `pickAt` reads walls through `DesignerParam.resolve`; spec
+   SPEC_DESIGNER_PARITY §2/§4 SEAM; W-CLASSED-OPS C7 RED on main → 21/0; W-TYPE-EDIT 60/0. Gate (c) §2 = ✅.
+2. **Part I of the film first** (owner 2026-12-12): the Part I chain witness (W-DESIGNER-CHAIN steps 2, 4–9, typed new type, door copied
+   from the model; ≈ 1 h [E]), the teaser decision (⛔ open, `FILM_REVIT_LONG_MARCH.md` §Parts), then record Part I.
+2b. **§5a + §5b** for Part II (SPEC_DESIGNER_PARITY §5, W-PALETTE Q1–Q5; at most 2 builders, 5b after 5a). Every step lands with its witness RED-first,
    W-FOLD-INCR-PARITY extended, and re-runs of W-LINK-RIDE, W-LINK-ROWS, W-DELETE-HOST, W-RELOAD-FOLD, W-E2E-INSERT-OPENING, W-CLIPBOARD,
    W-BOOT-WEIGHT (spec §7).
-3. **§6 W-DESIGNER-CHAIN**, then record the film.
+3. **§6 W-DESIGNER-CHAIN** (full, with the palette), then record Part II.
 4. Not yet derived (they still write one rider row per rider): slide, grid stretch, room move, bay-add.
 5. Then the §STRATEGY queue: §IFC-EXPORT-DEPTH (storeys C3, Psets C4, materials C9c are GAP in W-EXPORT-ROUNDTRIP; spec bim-ootb
    `prompts/MODELLER_EXPORT_ROUNDTRIP.md`, writer `bonsai_ifc.js`), then §SLOPE-HANDLES, then row-14 catalog rebind. TOP proposal 5 (IDS in

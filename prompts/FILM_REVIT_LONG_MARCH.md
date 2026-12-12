@@ -14,6 +14,20 @@ Read the log after every run.
 (`feat/designer-wall`), then §3 params, §2 slabs/roofs, §4 types, §5 palette from the user's own models, §6 W-DESIGNER-CHAIN.
 Strategy amended for (c), owner 2026-12-12 (MODELLER_MASTER §STRATEGY).
 
+## Parts (owner 2026-12-12: "Is it advisable to do a part 1 of film?" → "Yes and they go into the Part I"; "opening is The Long March still")
+- **Part I — the first steps of the march (built, filmable once its chain witness exists):** the opening below, unchanged; then the
+  Designer gestures that are built and in the ModellerGuide (BIMCompiler docs, sections Wall / Slab / Roof / Copy into wall / Change
+  what you placed / Move / Delete / Item Drag slide / Export): F1, F3, F4, F5, F6, F8, F9, F10, F11 of SPEC_DESIGNER_PARITY §6, plus
+  "copy a door into a wall at the point you click, its hole cut with it" (W-WALL-DRAW W5 / W-E2E-INSERT-OPENING — the wording WITHOUT
+  "of a chosen type"), "a moved wall carries its doors" (W-LINK-RIDE), "delete a wall and its doors go with it, one undo"
+  (W-DELETE-HOST). Needs: a Part I chain witness = W-DESIGNER-CHAIN steps 2, 4–9 with a typed new type instead of the palette and the
+  door copied from the model (≈ 1 h [E]); every Part I sentence tied to one of its `§DP-*` lines.
+- **Part II — your own models become the palette:** F7 and F2 as written ("a door of a chosen type"), after SPEC_DESIGNER_PARITY §5.
+- **⛔ Open (asked 2026-12-12, not yet answered):** the teaser below says the wall line "SNAPS along the building's own outline" "using
+  a type taken from that model". Measured: the Wall tool snaps to the GRID only (`designer_wall.js` `_ground` → `Bonsai.grid.snap`), not
+  to existing walls' corners/faces; "a type taken from that model" is Part II. Proposed for Part I: build snap-to-existing-walls (small,
+  ≈ 1 h [E], spec first) and draw the teaser wall with a type typed in place.
+
 ## Opening (owner-approved 2026-12-12)
 1. **Collage, cross-fade, slow pan:** archive stills, softened with film grain (both are small; never shown full-sharp at 1080p):
    - **Red Army column crossing the snowy mountains (Jiajin Mountain, June 1935)** — Wikimedia Commons
