@@ -121,3 +121,9 @@ blocked houses, the two reader stops, credits), unchanged.
 848.8 m³ · 174.2 m² · 4.9 m · 50 · Compact 60 331.4 m³ · 102.7 m² · 3.2 m · 46. `§PS_FLY_RESULT PASS` ×4 (0 page errors, 0 context lost, card yes).
 **Checks:** `§SPLICE_DONE` 61.23 s = the parts' sum · decode 0 · black none · contact frames checked (one fix: v1's next card peeked into the opening → rendered alone).
 **Found:** a visible ground plane takes Measure's right-click (a storey card, "Unknown, 4 elements") — the card must be opened before the ground is shown.
+
+## §PS v2.1 VOICE-OVER (2026-12-12) — `~/Videos/Postscript_Unseen_Houses_EN_v2.1_VO_2026-12-12.mp4` + `…_phone.mp4`
+Owner: *"can u voice over some narrative summing up what is shown, without redoing the film?"* · *"u need not add any more caption or wordings … because
+there is enough labelling in it to read off"*. `ps_vo.py`: 8 lines (F / M, Kokoro), one inside each segment (times from ps_train.log + ps_splice.log), mixed
+onto v2's own audio; the picture is a stream COPY (`§VO_PICTURE identical to v2`), no subtitle track. `§VO` every line FITS its segment, `§VO_OVERLAP none`,
+`ps_vo_asr.py` `§VO_ASR_SUMMARY 8/8`. Reworded after ASR: "says why" (heard "says Y") → "tells you why"; "Two stop" (heard "To stop") → "The last two stop".
