@@ -70,6 +70,13 @@ function diff(prev, cur) {
     else if (b === 'PASS' && (a === 'FAIL' || a === 'TIMEOUT')) fixed.push(k); });
   return { nw: nw, fixed: fixed, still: still, first: first };
 }
+// ── N6 the trace: a failing witness names its own owner (its header cites prompts/<FILE>.md §<section>): pure ──
+function ownersOf(text) {
+  const head = String(text).split('\n').slice(0, 25).join('\n'), r = [], seen = {};
+  (head.match(/prompts\/[A-Za-z0-9_\/.-]+\.md(?:\s*§\s*[\w.'-]*\w)?/g) || []).forEach(m => { const k = m.replace(/\s+/g, ' '); if (!seen[k]) { seen[k] = 1; r.push(k); } });
+  return r;
+}
+function firstFail(out) { const l = String(out).split('\n').find(x => /(^|\s)(§FAIL|FAIL |❌)/.test(x) && !/VERDICT|§ALLWITNESS/.test(x)); return l ? l.trim().slice(0, 300) : null; }
 // ── N5 the session notice: pure (returns the text and the state marks to set) ──
 function noticeRule(st, now, running) {
   if (running) { const el = Math.round((now - running.started) / 60e3), left = st.last_duration ? Math.max(1, Math.round((st.last_duration - (now - running.started)) / 60e3)) : null;
@@ -160,6 +167,17 @@ function cmdRun() {
     const unreg = (() => { try { const known = new Set(reg.map(w => (/(\S*witness_[\w.]+\.(js|py))/.exec(w.cmd) || [])[1]).filter(Boolean));
       const all = sh('cd ' + WT.ootb + ' && git ls-files "*witness_*.js" | grep -v node_modules || true').split('\n').filter(Boolean).concat(sh('cd ' + WT.bc + ' && git ls-files "*witness_*.py" "*witness_*.js" || true').split('\n').filter(Boolean));
       return all.filter(f => !known.has(f)).length; } catch (e) { return '?'; } })();
+    // N6 triage: every failing result traced to its witness file, its log, its first failing line and the prompts file(s) its header names
+    const triage = d.nw.concat(d.still, d.first).map(k => {
+      const [id, sub] = k.split(':'), w = reg.find(x => x.id === id) || {};
+      const wf = sub && /^witness_/.test(sub) ? 'modeller/tests/' + sub + '.js' : ((/(\S*witness_[\w.]+\.(?:js|py))/.exec(w.cmd || '') || [])[1] || null);
+      const repo = w.repo || 'ootb', abs = wf ? path.join(WT[repo], wf) : null;
+      let owners = []; try { if (abs) owners = ownersOf(fs.readFileSync(abs, 'utf8')); } catch (e) {}
+      let ff = null; try { const lg = fs.readFileSync(path.join(RUN, id + '.log'), 'utf8'); ff = sub && /^witness_/.test(sub) ? (lg.split('\n').find(l => l.indexOf(sub) >= 0 && /^FAIL/.test(l)) || '').trim().slice(0, 300) : firstFail(lg); } catch (e) {}
+      return { result: k, class: d.nw.indexOf(k) >= 0 ? 'NEW FAIL' : d.still.indexOf(k) >= 0 ? 'STILL FAILING' : 'FIRST SEEN', repo: repo, witness: wf, owners: owners, first_fail: ff, log: path.join(RUN, id + '.log'),
+        range: { ootb: ((st.heads || {}).ootb || '') + '..' + heads.ootb, bc: ((st.heads || {}).bc || '') + '..' + heads.bc } };
+    });
+    if (sel.kind !== 'skipped') wr(path.join(RUN, 'triage.json'), { run: RUN, kind: sel.kind, items: triage });
     const done = Date.now();
     const line = sel.kind === 'skipped' ? 'skipped: no new commits and no changed input since ' + (st.last_completed ? iso(st.last_completed) : 'never')
       : sel.kind + ': ' + Object.keys(results).filter(k => k.indexOf(':') < 0).length + ' witnesses (' + Object.values(results).filter(v => v === 'PASS').length + ' PASS) · NEW FAIL ' + d.nw.length + ' · FIXED ' + d.fixed.length + ' · STILL FAILING ' + d.still.length;
@@ -171,6 +189,7 @@ function cmdRun() {
         '    STILL FAILING: ' + (d.still.join(', ') || 'none'),
         '    first seen failing (no earlier result to compare): ' + (d.first.join(', ') || 'none'),
         '    not PASS otherwise: ' + (Object.keys(results).filter(k => ['INCONCLUSIVE', 'SKIP'].indexOf(results[k]) >= 0).map(k => k + '=' + results[k]).join(', ') || 'none'),
+        '    owners: ' + (triage.filter(t => t.class !== 'FIRST SEEN').map(t => t.result + ' -> ' + (t.owners[0] || 'no prompts file in its header')).join(' | ') || 'none') + '  (full list: triage.json; resume nightly = prompts/NIGHTLY_RESUME.md)',
         '    unregistered witness files: ' + unreg + ' · minutes: ' + Math.round((done - started) / 60e3) + ' · logs: ' + RUN]);
     writeSummary(C.SUMMARY, block);
     if (sel.kind === 'only') { st.results = merged; wr(STATE(), st); L('§NIGHTLY_DONE ' + line); return; }
@@ -238,6 +257,9 @@ function selftest() {
   ok('N5c', /running/.test(noticeRule({}, now, { started: now - 10 * 60e3 }).text), 'running -> says so');
   const rep = { last_completed: now - H, result_line: 'impacted: 9 witnesses' }; const r1 = noticeRule(rep, now, null); Object.assign(rep, r1.set);
   ok('N5d', /finished/.test(r1.text) && noticeRule(rep, now, null).text === '', 'a finished run is reported once');
+  const ow = ownersOf('// ⚠ DO NOT REMOVE — W-UAT-B0 (bim-ootb prompts/PDF2BIM_VECTOR_PROBE.md §91; prompts/CAPEX_DASHBOARD.md §5.87)\n// spec prompts/CAPEX_DASHBOARD.md §5.87 again\ncode');
+  ok('N6a', ow.length === 2 && ow[0] === 'prompts/PDF2BIM_VECTOR_PROBE.md §91' && ow[1] === 'prompts/CAPEX_DASHBOARD.md §5.87', 'a failing witness names its owners from its own header (deduplicated): ' + JSON.stringify(ow));
+  ok('N6b', ownersOf('no header here').length === 0 && firstFail('ok\n§FAIL K1a the manifest X\n§UATCK_VERDICT FAIL') === '§FAIL K1a the manifest X', 'no citation -> no owner (said so in the summary); the first failing line, never the verdict line');
   // falsifiers: each rule broken -> its check must fail
   process.env.NIGHTLY_BREAK_24H = '1'; ok('F1', due({ last_completed: now - 23 * H, last_claude_seen: now - H }).go, 'BREAK the 24 h rule -> N1a would start (the rule is what stops it)'); delete process.env.NIGHTLY_BREAK_24H;
   ok('F3', select(reg.map(w => Object.assign({}, w, { core: false })), { ootb: ['viewer/nlp.js'], bc: [] }, [], Object.assign({}, map, { chain: ['ootb:modeller/'], cost: ['ootb:modeller/'] }), false).ids.indexOf('chain') < 0, 'without the core flag, a modeller-mapped witness is NOT picked by viewer/nlp.js (the map is what selects)');
