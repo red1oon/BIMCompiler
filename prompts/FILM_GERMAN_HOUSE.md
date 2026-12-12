@@ -71,3 +71,38 @@ without sliding the whole panel).
 #3963. (2) The page's Walk ALL offers no PLB row for this house (the drawing's 9 fixtures are already PLB), while the node walk W-S75c places PLB 3: page and
 node disagree — for 'resume walker'. (3) W-DW-SSCOLS (`witness_dw_scan_house_walk.js`) W2 / W3 fail because the house now HAS rooms (the witness predates
 §84) — a stale witness. (4) The public sample predates §87 (6 EG stair walls): republishing it is a separate decision.
+
+## §PS SPEC — POSTSCRIPT "Unseen houses" (owner 2026-12-12, after v1 *"good film"*; written before the PS build)
+Owner, verbatim: *"Those 4 that worked and those not, can u make a separate just simulation on the modeller to show what happened OK and not. Separate film. As a
+postscript. Give their public design names. Those not just zoom to the markings that says so. Kinda brief idea is the objective. let me review. If it is good,
+we append it"* · *"but the MEP walker can we show it somewhat in action or zoom closer some walk thru"* → *"No, leave the main film. Just in postscript. Need not
+waste"* · *"And chose only one. Keep brief"* · *"Perhaps some Alt-S bake stills"* · *"Machine is not doing much. U are free to use the GPU"*.
+**This supersedes, for the postscript only, the storyboard's "catalogue houses as numbers only":** the owner asks for the public design names and the Modeller
+on them. Names = the maker's own public catalogue names (Bien-Zenker: Compact 42 / 45 / 60, Ambience 77 V2 / 88 V2 / 100 V2 / 110 V2 / 209 Satteldach).
+**Inputs:** the sheets the nightly regression run wrote 2026-12-12 (`~/Projects/BienZenker/blind/runs/<house>/std`, plan + roof) and the LOCAL library it built
+(`blindlib/lib` aaf939b9accc: the catalogue sizes are NOT published, so the live Modeller cannot convert these; the film says "local library").
+**Cards (~1 min, Style 2 train, builder `ps_*.py/js` in scripts/film_german_house/):** title over an Alt+S still of Compact 60 · the 3 that convert (Compact 42,
+45, Ambience 110 V2: Convert + a turn each) · Compact 60, the ONE walked house (Walk ALL in action, camera close, roof hidden in the picture only, then an
+eye-level walk-through of its ground-floor rooms) · Ambience 209 Satteldach and Ambience 77 V2: Verdict ▸ Blocking, each blocking row clicked so the page zooms the
+sheet onto its marking · Ambience 100 V2 and 88 V2: never reach the Modeller; the reader's own verdict line typed in the terminal ("overall size not read") ·
+4 of 8, each says why. Numbers from the take logs (`logs/ps_*.log`), the nightly logs and the reader logs only.
+**Checks:** as v1 (ASR per card, K2 on the typed card, t == D, decode, black, silence) + the bake: 0 shader errors / context lost / page errors.
+**Owner, during the build:** *"Postscript - if you want to see those other houses, and up close.."* (the opening line, spoken) · *"Need not go thru all the
+other motions and narrative. Just strictly arrange, convert, walk, alt-s for some"* → captions only after the opening line.
+
+## §PS RESULT v1 (2026-12-12) — `~/Videos/Postscript_Unseen_Houses_EN_v1_2026-12-12.mp4` (1:33, 10 cards) + `…_v1_phone.mp4` (5.6 MB) — for the owner's review
+**Builder:** `ps_take.js` (one house per run: open → Arrange as a screen stream → qualifies: Convert + a turn + the Viewer DB exported; WALK=1 Walk ALL close,
+WALKTHRU=1 eye height through the ground-floor rooms · blocked: Verdict ▸ Blocking, each row clicked, the page's zoom centre logged) · `ps_bake.js` (Viewer,
+real Alt+S on the NVIDIA GPU, framed on the house's storey batches) · `ps_cues.py` · `ps_compose.py` · `train.py`. Logs `logs/ps_*.log`.
+**Rebuild:** `L=~/.cache/bim-nightly/runs/2026-12-12-02-32/blindlib/lib` · per house `OO=<ootb wt> LIBD=$L [WALK=1 WALKTHRU=1] node ps_take.js
+~/Projects/BienZenker/blind/runs/<house>/std $W/ps/<house>` · `flock /tmp/claude-1000/gpu.lock node ps_bake.js $W/ps/<house>/CatalogueHouse_SH.db
+$W/ps/<house>/bake 0,0.9` · `ps_cues.py $W` → `PY voice.py $W/ps_cues.json $W/ps_voice` → `ps_compose.py $W` → `TRAIN_WORK=$W/ps_voice train.py $W/ps_cues.json <out>`.
+**What it shows (all from the logs, 2026-12-12):** Compact 42 / 45 / Ambience 110 V2: qualifies, Arrange (7 steps), Convert 41 / 36 / 50 elements · Compact 60:
+Arrange, Convert 46, Walk ALL 4/4 disciplines, 62 placed, 1 provisional, then eye height through DU/WC, DIELE, TECHNIK, ARBEITEN, SCHLAFEN, KOCHEN/ESSEN,
+KIND, WOHNEN · Alt+S stills of Compact 60, 42, Ambience 110 V2 (`§PS_BAKE_RESULT PASS` 0 shader errors / 0 context lost / 0 page errors, 3–6 s a still) ·
+Ambience 209 Satteldach (blocked 6: fill_size_mismatch 1, no_host_cut 2, opening_gap_unbounded 1, opening_outside_wall 1, type_size_mismatch 1) and
+Ambience 77 V2 (blocked 11: fill_no_void 3, no_host_cut 4, opening_gap_unbounded 4): Arrange, the Blocking list, 4 rows each zoomed, a ring on the page's
+own zoom centre · Ambience 100 V2 / 88 V2: the reader's own lines ("overall size not read"). 0 page errors in every take.
+**Checks:** decode 0 · black none · t == D · −16.6 LUFS · contact sheet checked. **Silence after the opening line is by the owner's direction (captions only).**
+**Found:** a small house is drawn by the Viewer as storey BATCHES (`userData.isBatched`, no guid): framing by guid finds nothing (ps_bake frames on both).
+On Compact 60 the page's Walk ALL offers PLB (6 placed); on the German house it does not (§BUILD RESULT v1 finding 2).

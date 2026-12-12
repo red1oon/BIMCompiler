@@ -1,0 +1,133 @@
+{
+ "cards": [
+  {
+   "kicker": "POSTSCRIPT",
+   "headline": "If you want to see those other houses, and up close",
+   "source": "Source: Compact 60 (Bien-Zenker catalogue), converted, an Alt+S still in the Viewer, 2026-12-12",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/.cache/film_german_house_work/ps_comp/card00.mp4",
+    "t": "auto"
+   },
+   "say": [
+    "M: Postscript. If you want to see those other houses, and up close."
+   ],
+   "pron": {}
+  },
+  {
+   "kicker": "COMPACT 42",
+   "headline": "Arrange · Convert",
+   "source": "Source: the Modeller, plan + roof · 41 elements, 13 openings · local library (sizes not published)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/.cache/film_german_house_work/ps_comp/card01.mp4",
+    "t": "auto"
+   },
+   "pron": {}
+  },
+  {
+   "kicker": "COMPACT 45",
+   "headline": "Arrange · Convert",
+   "source": "Source: the Modeller, plan + roof · 36 elements, 11 openings · local library (sizes not published)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/.cache/film_german_house_work/ps_comp/card02.mp4",
+    "t": "auto"
+   },
+   "pron": {}
+  },
+  {
+   "kicker": "AMBIENCE 110 V2",
+   "headline": "Arrange · Convert",
+   "source": "Source: the Modeller, plan + roof · 50 elements, 15 openings · local library (sizes not published)",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/.cache/film_german_house_work/ps_comp/card03.mp4",
+    "t": "auto"
+   },
+   "pron": {}
+  },
+  {
+   "kicker": "COMPACT 60",
+   "headline": "Arrange · Convert · Walk (62 placed) · up close",
+   "source": "Source: the Modeller, plan + roof · 46 elements, 16 openings · local library (sizes not published) · Walk ALL: Walk ALL — 4/4 disciplines · 62 placed · 1 provisional",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/.cache/film_german_house_work/ps_comp/card04.mp4",
+    "t": "auto"
+   },
+   "pron": {}
+  },
+  {
+   "kicker": "ALT+S",
+   "headline": "Compact 60 · Compact 42 · Ambience 110 V2",
+   "source": "Source: the Viewer's Alt+S bounce still on each exported house, NVIDIA GPU, 2026-12-12",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/.cache/film_german_house_work/ps_comp/card05.mp4",
+    "t": "auto"
+   },
+   "pron": {}
+  },
+  {
+   "kicker": "AMBIENCE 209 SATTELDACH",
+   "headline": "Arrange · blocked: 6 rows, each zooms to its marking",
+   "source": "Source: Verdict ▸ Blocking · fill_size_mismatch 1, no_host_cut 2, opening_gap_unbounded 1, opening_outside_wall 1, type_size_mismatch 1",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/.cache/film_german_house_work/ps_comp/card06.mp4",
+    "t": "auto"
+   },
+   "pron": {}
+  },
+  {
+   "kicker": "AMBIENCE 77 V2",
+   "headline": "Arrange · blocked: 11 rows, each zooms to its marking",
+   "source": "Source: Verdict ▸ Blocking · fill_no_void 3, no_host_cut 4, opening_gap_unbounded 4",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/.cache/film_german_house_work/ps_comp/card07.mp4",
+    "t": "auto"
+   },
+   "pron": {}
+  },
+  {
+   "kicker": "AMBIENCE 100 V2  ·  AMBIENCE 88 V2",
+   "headline": "Stopped by the reader: no overall size it can read",
+   "source": "Source: the reader's own log, 2026-12-12 · nothing written, so nothing reaches the Modeller",
+   "media": {
+    "type": "video",
+    "path": "/home/red1/.cache/film_german_house_work/ps_comp/card08.mp4",
+    "t": "auto"
+   },
+   "pron": {}
+  },
+  {
+   "kicker": "CREDITS",
+   "headline": "Postscript",
+   "source": "",
+   "hold": 5.0,
+   "media": {
+    "type": "text",
+    "lines": [
+     [
+      "Plans: the maker's public catalogue (Bien-Zenker), read by our reader",
+      22,
+      "#F3EEE8"
+     ],
+     [
+      "Sizes: a local library built from those plans, not yet published",
+      22,
+      "#F3EEE8"
+     ],
+     [
+      "Modeller · walker · Alt+S as shipped · runs of 2026-12-12 · voice: Kokoro (synthetic) · MIT · red1org@gmail.com",
+      19,
+      "#8a94a6"
+     ]
+    ]
+   },
+   "pron": {}
+  }
+ ]
+}

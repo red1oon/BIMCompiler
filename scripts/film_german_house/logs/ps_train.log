@@ -1,0 +1,32 @@
+§TRAIN_FIT headline 44pt "If you want to see those other houses, and up close"
+§TRAIN_CARD 0 video card00.mp4 ss=0 t=4.96 D=4.96 voice=3.856 voice_after=0 gain_db=7.7
+§TRAIN_CARD 1 video card01.mp4 ss=0 t=7.17 D=7.17 voice=None voice_after=0 gain_db=None
+§TRAIN_CARD 2 video card02.mp4 ss=0 t=7.17 D=7.17 voice=None voice_after=0 gain_db=None
+§TRAIN_CARD 3 video card03.mp4 ss=0 t=7.17 D=7.17 voice=None voice_after=0 gain_db=None
+§TRAIN_FIT source 16pt
+§TRAIN_FIT headline 50pt "Arrange · Convert · Walk (62 placed) · up close"
+§TRAIN_CARD 4 video card04.mp4 ss=0 t=16.50 D=16.50 voice=None voice_after=0 gain_db=None
+§TRAIN_FIT headline 52pt "Compact 60 · Compact 42 · Ambience 110 V2"
+§TRAIN_CARD 5 video card05.mp4 ss=0 t=10.33 D=10.33 voice=None voice_after=0 gain_db=None
+§TRAIN_FIT source 19pt
+§TRAIN_FIT headline 44pt "Arrange · blocked: 6 rows, each zooms to its marking"
+§TRAIN_CARD 6 video card06.mp4 ss=0 t=10.58 D=10.58 voice=None voice_after=0 gain_db=None
+§TRAIN_FIT headline 42pt "Arrange · blocked: 11 rows, each zooms to its marking"
+§TRAIN_CARD 7 video card07.mp4 ss=0 t=10.58 D=10.58 voice=None voice_after=0 gain_db=None
+§TRAIN_FIT headline 46pt "Stopped by the reader: no overall size it can read"
+§TRAIN_CARD 8 video card08.mp4 ss=0 t=4.50 D=4.50 voice=None voice_after=0 gain_db=None
+§TRAIN_VOICE_AT card=0 turn_start=1.15 (card play 0.80 + voice_after 0.00)
+§TRAIN_GUEST_CAPTIONS lines=0 cards=0
+§TRAIN_SUBS lines=1 file=/home/red1/.cache/film_german_house_work/ps_voice/train_subs.ass
+§TRAIN cards=10 T=92.76 out=/home/red1/.cache/film_german_house_work/Postscript_Unseen_Houses_EN_v1.mp4
+§TRAIN_SLOT 0 play=0.80-5.76 kicker="POSTSCRIPT"
+§TRAIN_SLOT 1 play=6.56-13.73 kicker="COMPACT 42"
+§TRAIN_SLOT 2 play=14.53-21.69 kicker="COMPACT 45"
+§TRAIN_SLOT 3 play=22.49-29.66 kicker="AMBIENCE 110 V2"
+§TRAIN_SLOT 4 play=30.46-46.96 kicker="COMPACT 60"
+§TRAIN_SLOT 5 play=47.76-58.09 kicker="ALT+S"
+§TRAIN_SLOT 6 play=58.89-69.48 kicker="AMBIENCE 209 SATTELDACH"
+§TRAIN_SLOT 7 play=70.28-80.86 kicker="AMBIENCE 77 V2"
+§TRAIN_SLOT 8 play=81.66-86.16 kicker="AMBIENCE 100 V2  ·  AMBIENCE 88 V2"
+§TRAIN_SLOT 9 play=86.96-91.96 kicker="CREDITS"
+§TRAIN_LOUD I=-16.6 LUFS

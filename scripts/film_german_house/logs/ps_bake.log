@@ -1,0 +1,12 @@
+§PS_BAKE_LOADED DONE — STD 46 elements (0 instanced groups).
+  §FAULT_GI OK hueNoise=0 giAdapter=nvidia|lovelace|| blown=0% dark=0% (2560x1440)
+  §GI_STILL result mode=composite encode=oetf compositeMean=99.58 appMean=94.93 meanAbsDiff=13.23 passes=8 secs=7.9
+  §GI_STILL app state restored: overrideMaterial=null skyVisible=true background=null
+  §GI_STILL renderer kept for the next Alt+S (Alt+Shift+S releases it)
+§PS_BAKE pose=0 turn=0 -> /home/red1/.cache/film_german_house_work/ps/compact-60/bake/bake_0.png
+  §FAULT_GI OK hueNoise=0 giAdapter=nvidia|lovelace|| blown=0% dark=0% (2560x1440)
+  §GI_STILL result mode=composite encode=oetf compositeMean=101.54 appMean=95.85 meanAbsDiff=16.85 passes=8 secs=5.8
+  §GI_STILL app state restored: overrideMaterial=null skyVisible=true background=null
+  §GI_STILL renderer kept for the next Alt+S (Alt+Shift+S releases it)
+§PS_BAKE pose=1 turn=0.9 -> /home/red1/.cache/film_german_house_work/ps/compact-60/bake/bake_1.png
+§PS_BAKE_RESULT PASS shaderError=0 contextLost=0 pageError=0 secs=104

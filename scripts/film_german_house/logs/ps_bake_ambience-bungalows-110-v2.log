@@ -1,0 +1,14 @@
+§PS_BAKE_LOADED DONE — STD 50 elements (0 instanced groups).
+§PS_BAKE_MESHES {"collect":7,"sceneMeshes":8,"userDataKeys":{"isBatched":6,"storey":6,"disc":6,"slotHash":6},"hasCollect":"function"}
+§PS_BAKE_FRAME {"cam":[11.825482163607907,16.648091825385663,12.746054988384081],"tgt":[-0.09091628342866898,0.7595605626702309,0.8296565413475037],"up":[0,1,0],"box":[[-7.142116196453571,-1.6766515225172043,-4.66369354724884],[6.960283629596233,3.195772647857666,6.323006629943848]]}
+  §FAULT_GI OK hueNoise=0 giAdapter=nvidia|lovelace|| blown=0% dark=0% (2560x1440)
+  §GI_STILL result mode=composite encode=oetf compositeMean=107.4 appMean=106.05 meanAbsDiff=9.25 passes=8 secs=3.3
+  §GI_STILL app state restored: overrideMaterial=null skyVisible=true background=null
+  §GI_STILL renderer kept for the next Alt+S (Alt+Shift+S releases it)
+§PS_BAKE pose=0 turn=0 -> /home/red1/.cache/film_german_house_work/ps/ambience-bungalows-110-v2/bake/bake_0.png
+  §FAULT_GI OK hueNoise=0 giAdapter=nvidia|lovelace|| blown=0% dark=0% (2560x1440)
+  §GI_STILL result mode=composite encode=oetf compositeMean=114.3 appMean=113.94 meanAbsDiff=9.78 passes=8 secs=2.5
+  §GI_STILL app state restored: overrideMaterial=null skyVisible=true background=null
+  §GI_STILL renderer kept for the next Alt+S (Alt+Shift+S releases it)
+§PS_BAKE pose=1 turn=0.9 -> /home/red1/.cache/film_german_house_work/ps/ambience-bungalows-110-v2/bake/bake_1.png
+§PS_BAKE_RESULT PASS shaderError=0 contextLost=0 pageError=0 secs=46

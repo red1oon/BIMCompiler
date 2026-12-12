@@ -1,0 +1,9 @@
+§PS_GATE {"ok":true,"verdict":"qualifies","blocking":0,"codes":{},"msgs":[]}
+§DXF-LIB source=oci sha=aaf939b9accc shards=28 families=9 passes=2 trial_blocking=0 family_ids=DEWP_D1137d325_1137x2210,DEWP_D1168d285_1168x
+§PS_ARRANGE steps=7 frames=64
+§PS_CONVERTED {"inserts":46,"cuts":16,"fills":16}
+§PS_EXPORTED elements=62
+§PS_ROOF_HIDDEN 2 rooms=8
+§PS_WALK {"offered":true,"done":true,"walks":{"ACMV":{"all":9,"prov":0},"ELEC":{"all":47,"prov":0},"PLB":{"all":6,"prov":0},"FP":{"all":1,"prov":1}},"status":"Walk ALL — 4/4 disciplines · 62 placed · 1 provisional"}
+§PS_THRU {"rooms":["DU/WC","DIELE","TECHNIK","ARBEITEN","SCHLAFEN","KOCHEN/ESSEN","KIND","WOHNEN"],"frames":105}
+§PS_ERRORS page=0

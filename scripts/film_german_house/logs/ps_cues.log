@@ -1,0 +1,21 @@
+§PSFIG compact-42 qualifies inserts=41 cuts=13
+§PSFIG compact-45 qualifies inserts=36 cuts=11
+§PSFIG ambience-bungalows-110-v2 qualifies inserts=50 cuts=15
+§PSFIG compact-60 qualifies inserts=46 cuts=16
+§PSFIG walk {'placed': 62, 'prov': 1, 'discs': ['ACMV', 'ELEC', 'FP', 'PLB'], 'status': 'Walk ALL — 4/4 disciplines · 62 placed · 1 provisional'}
+§PSFIG thru {'rooms': ['DU/WC', 'DIELE', 'TECHNIK', 'ARBEITEN', 'SCHLAFEN', 'KOCHEN/ESSEN', 'KIND', 'WOHNEN'], 'frames': 105}
+§PSFIG ambience-bungalows-209-satteldach blocked {'blocking': 6, 'codes': {'GAP:fill_size_mismatch': 1, 'GAP:no_host_cut': 2, 'GAP:opening_gap_unbounded': 1, 'GAP:opening_outside_wall': 1, 'GAP:type_size_mismatch': 1}}
+§PSFIG ambience-bungalows-77-v2 blocked {'blocking': 11, 'codes': {'GAP:fill_no_void': 3, 'GAP:no_host_cut': 4, 'GAP:opening_gap_unbounded': 4}}
+§PSFIG reader_stops=2
+§PSFIG convert=4 of 8
+§PSCUES cards=10
+§PSCUE 0 POSTSCRIPT | If you want to see those other houses, and up close | M: Postscript. If you want to see those other houses, and up close.
+§PSCUE 1 COMPACT 42 | Arrange · Convert | 
+§PSCUE 2 COMPACT 45 | Arrange · Convert | 
+§PSCUE 3 AMBIENCE 110 V2 | Arrange · Convert | 
+§PSCUE 4 COMPACT 60 | Arrange · Convert · Walk (62 placed) · up close | 
+§PSCUE 5 ALT+S | Compact 60 · Compact 42 · Ambience 110 V2 | 
+§PSCUE 6 AMBIENCE 209 SATTELDACH | Arrange · blocked: 6 rows, each zooms to its marking | 
+§PSCUE 7 AMBIENCE 77 V2 | Arrange · blocked: 11 rows, each zooms to its marking | 
+§PSCUE 8 AMBIENCE 100 V2  ·  AMBIENCE 88 V2 | Stopped by the reader: no overall size it can read | 
+§PSCUE 9 CREDITS | Postscript | 

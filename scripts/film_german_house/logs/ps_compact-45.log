@@ -1,0 +1,6 @@
+§PS_GATE {"ok":true,"verdict":"qualifies","blocking":0,"codes":{},"msgs":[]}
+§DXF-LIB source=oci sha=aaf939b9accc shards=18 families=8 passes=2 trial_blocking=0 family_ids=DEWP_D1120d305_1120x2225,DEWP_D1157d285_1157x
+§PS_ARRANGE steps=7 frames=73
+§PS_CONVERTED {"inserts":36,"cuts":11,"fills":11}
+§PS_EXPORTED elements=47
+§PS_ERRORS page=0
