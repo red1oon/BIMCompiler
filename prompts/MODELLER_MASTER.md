@@ -99,12 +99,36 @@ C3 lands with the REPLACE verb.
 | Duplex (233 ops) | 1.46–1.63 s | **17 ms** (door slide 4.8 s → 0.24 s; cut a new wall 1.6 s → 20 ms) |
 | SampleCastle (3,296) | 1.9–2.0 s | **125 ms** (draw a wall 3.3 s → 125 ms) |
 | Terminal (35,553) | 4.7–7.1 s | **0.55–0.59 s** (fold 20 ms) |
+**▶ HANDOFF 2026-12-12b (session closed here; read this first):**
+- **In flight at close:** §7 DELETE-HOST (owner: *"Go with the crowd"*: deleting a wall deletes its doors/windows + holes, ONE undo,
+  toast with counts + Undo, no dialog) — a builder was running on bim-ootb branch `feat/delete-host`. First check its PR
+  (`gh pr list -R red1oon/bim-ootb --head feat/delete-host --state all`), verify merged + live + W-DELETE-HOST (RED on main), spec
+  `SPEC_INCREMENTAL_FOLD.md` §7.
+- **Approved next (owner: "go ahead with the lazy-load moves after that"), one PR each, witness first:** BIMCompiler
+  `BROWSER_BOOT_WEIGHT.md` §MEASURED 2026-12-12 (#1870): (1) `web-ifc-api-iife.js` 5.9 MB to load-on-first-use (fix
+  `witness_ifc_export_seed.js:48` first); (2) walkers to first use; (3) OCCT 21.5 MB + web-ifc from PRECACHE to cache-on-first-use;
+  (4) rule: new Modeller features lazy unless the page open needs them.
+- **Parked (owner: "implement later, critical path is the TOP challenge"):** bim-ootb `prompts/SPEC_MODELLER_WORKING_LOD.md` (#3961):
+  boxes far away while working, LOD400 where the user works and for every full render (owner's clarified rule, memory
+  `feedback_no_cubes_render_gate`); step 0 = measure the Modeller frame time.
+- **Estimate vs an installed app at parity** (owner asked; [E] = estimate, no installed app publishes comparable numbers): small/medium
+  models (≤ ~5k elements) feel like an installed app now (edits 17–125 ms measured); large (35k) ~0.2 s after item 1 below [E];
+  **the real gap is very large models (100k+)**: one tab ≈ 4 GB, the Modeller holds ~0.17 GB / M verts [E, Viewer fit] → trouble
+  near ~2× Terminal; closing it = streaming/eviction in the Modeller (perf lane §MODELLER-MEM). Code is not the weight: page open
+  8.7 MB JS / 11 MB heap; Terminal open 177 MB heap of model data.
+- **Film readiness (owner: "how much more before a good groundbreaking film?")** — see the answer recorded under this block's next item.
 **Next, in order:**
 1. **Terminal's remaining ~0.59 s** (`§AF-REST`, measured): `bonsai:oplog` listeners 227 ms (Outliner/history repaint on every commit), re-reading all op rows after a commit (`_geomOps` memo dropped) 127 ms, sign+verify+fold+save ~50 ms, ~190 ms not yet attributed. Levers: append new rows to the op cache instead of a full re-read; listeners update only what the commit touched. Measure each listener first.
 2. **⛔ Owner question:** deleting a wall now undoes its derived moves, so its doors return to where they were before the wall moved (main: they stayed). Revit deletes hosted doors with the wall. Which?
 3. Not yet derived (still write rider rows): slide, grid stretch, room move, bay-add. Types (`GEOM_TYPE_OVERRIDE`, spec §4 B) not built: needs its own spec section first.
 4. Pre-existing reds left for their owners: W-E2E-TERMINAL-OPEN 2/5 (headless Open never starts), W-E2E-EXPORT-DB 4/2 (menu now 8 rows; log read too early), W-CLIPBOARD-KEYS K1. Known flake: on a loaded machine an Open can seed 0 ops for minutes (settle on the scene mesh count, not `oplog.length`).
-5. Then the queue below (§IFC-EXPORT-DEPTH, §SLOPE-HANDLES, row-14 rebind); §TOP-PARITY BIG PICTURE says the remaining parity risk is the Modeller canvas memory/draws at 30K+ (perf lane §MODELLER-MEM).
+5. **Film gate (owner 2026-12-12):** the film is ready when (a) item 1 lands (Terminal edit ≤ ~0.2 s), (b) lazy-load (1)–(3) land (fast
+   first open), (c) TOP's Designer headline gestures exist on OUR terms: wall by line + floor/roof as classed ops exported with their
+   IFC class (today every sketched solid exports as IfcWall), and "edit the type, every instance follows" as ONE row (spec §4 B
+   GEOM_TYPE_OVERRIDE, needs its own spec first; the owner has not yet ruled §AUTHOR-FEASIBILITY's strategy question — ask before (c)).
+   Already film-worthy today: 17 ms edits, doors riding walls, one-row history, signed undo, offline, copy-into-wall, BCF import,
+   source-shape export. Film rules: FILM_NARRATION.md PLAYBOOK, split screen + real key sounds.
+6. Then the queue below (§IFC-EXPORT-DEPTH, §SLOPE-HANDLES, row-14 rebind); §TOP-PARITY BIG PICTURE says the remaining parity risk is the Modeller canvas memory/draws at 30K+ (perf lane §MODELLER-MEM).
 
 ## ▶ §RESUME 2026-12-11 (superseded by 2026-12-12 above) for "resume modeller" (topmost; supersedes the §NEXT 2026-12-11 queue note below, which is DONE)
 **Live at close (modeller sw v370, viewer sw v1989), each re-run by the coordinator on main:**
