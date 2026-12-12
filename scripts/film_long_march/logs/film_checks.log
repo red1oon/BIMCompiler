@@ -1,0 +1,55 @@
+§CHK_FILM /home/red1/Videos/Revit_The_Long_March_Part_I_EN_v1_2026-12-13.mp4 dur=123.167000s size=105282911
+§CHK_D1 OK   beat=1b D=4.42s
+§CHK_D1 OK   beat=1 D=5.17s
+§CHK_D1 OK   beat=3a D=5.96s
+§CHK_D1 OK   beat=3b D=4.29s
+§CHK_D1 OK   beat=4 D=4.29s
+§CHK_D1 OK   beat=5 D=5.67s
+§CHK_D1 OK   beat=7 D=5.42s
+§CHK_D1 OK   beat=8 D=5.96s
+§CHK_D1 OK   beat=9 D=4.08s
+§CHK_D1 OK   beat=10 D=4.79s
+§CHK_D1 OK   beat=12 D=5.00s
+§CHK_D1 OK   beat=13 D=5.58s
+§CHK_D1_VERDICT PASS app_beats=12 over_6s=[]
+§CHK_D2_VERDICT PASS sentences!=1: []
+§K2 OK   run 32.39-34.54 keys=22 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.8 dB (gap 163.2) | film peak -9.7 dBFS
+§K2 OK   run 56.53-57.23 keys=6 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.8 dB (gap 163.2) | film peak -8.6 dBFS
+§K2 OK   run 61.31-62.08 keys=12 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.8 dB (gap 163.2) | film peak -5.2 dBFS
+§K2 OK   run 67.48-67.64 keys=2 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.8 dB (gap 163.2) | film peak -5.1 dBFS
+§K2 OK   run 70.04-70.20 keys=2 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.8 dB (gap 163.2) | film peak -13.7 dBFS
+§K2_VERDICT PASS runs=5 bad=0 mean_key_peak=-8.5 dBFS
+§CHK_OFFLINE §TAKE_B_OUTSIDE requests=0 §TAKE_B_RESULT 2 PASS / 0 FAIL
+§FILM_GUIDE url=https://red1oon.github.io/BIMCompiler/ModellerGuide/#wall-draw-walls-by-line-polyline-rectangle-or-arc http=200 anchor=Y checked=2026-12-13T00:36:16+08:00
+§CHK_DECODE errors=0
+§CHK_BLACK none
+§CHK_SILENCE OK   3.83-11.27s (7.44s) over beats ['0a:still', '0b:card', '0c:card']
+§CHK_SILENCE OK   27.87-32.40s (4.53s) over beats ['1:app', '2:card', '3a:app'] app part [('1', 0.5), ('3a', 0.45)] = 0.95s
+§CHK_SILENCE OK   51.82-56.54s (4.72s) over beats ['5:app', '6:card', '7:app'] app part [('5', 0.35), ('7', 0.79)] = 1.14s
+§CHK_SILENCE OK   75.61-79.81s (4.20s) over beats ['10:app', '11:card', '12:app'] app part [('10', 0.39), ('12', 0.23)] = 0.61s
+§CHK_SILENCE OK   102.94-105.68s (2.75s) over beats ['15:card', '16:card']
+§CHK_SILENCE OK   107.80-123.18s (15.38s) over beats ['16:card', '17:card']
+§CHK_SILENCE_VERDICT PASS runs=6 on_app_beats=0
+§FILM_ASR FOUND beat=0a "thousand miles" at 1.38s slot=0.00-7.46 | heard: a journey of a thousand miles begins with a single step
+§FILM_ASR FOUND beat=0c "single kernel" at 17.20s slot=11.04-18.79 | heard: the long march from desktop bim to the browser built with ai's help begins with a single kernel
+§FILM_ASR FOUND beat=1 "snaps" at 24.01s slot=23.21-28.38 | heard: a new wall snaps to the building's own walls first a corner then the face
+§FILM_ASR FOUND beat=1b "move a wall" at 20.29s slot=18.79-23.21 | heard: on a real hospital move a wall and its doors go with it
+§FILM_ASR FOUND beat=3a "type you name" at 35.62s slot=31.96-37.92 | heard: draw walls with the type you name layer by layer
+§FILM_ASR FOUND beat=3b "one gesture" at 39.88s slot=37.92-42.21 | heard: four walls in their type one gesture one undo
+§FILM_ASR FOUND beat=4 "floor and the roof" at 43.61s slot=42.21-46.50 | heard: pick the walls and the floor and the roof follow their faces
+§FILM_ASR FOUND beat=5 "copy a door" at 46.50s slot=46.50-52.17 | heard: copy a door from the model into a wall at the point you click its opening is cut with it
+§FILM_ASR FOUND beat=7 "change a height" at 57.03s slot=55.75-61.17 | heard: change a height after placing it the door stays in its hole
+§FILM_ASR FOUND beat=8 "edit the type" at 61.89s slot=61.17-67.12 | heard: edit the type once and every wall of that type follows one change in the history
+§FILM_ASR FOUND beat=9 "one undo|oneundo" at 67.89s slot=67.12-71.21 | heard: oneundo takes it back
+§FILM_ASR FOUND beat=10 "delete a wall" at 71.21s slot=71.21-76.00 | heard: delete a wall and its door goes with it one undo brings both back
+§FILM_ASR FOUND beat=12 "opens again" at 80.56s slot=79.58-84.58 | heard: the file it writes opens again as walls floors roofs and types
+§FILM_ASR FOUND beat=13 "network cut off|network cutoff" at 85.82s slot=84.58-90.17 | heard: and all of it works with the network cut off no server nothing sent out
+§FILM_ASR FOUND beat=14 "signed row" at 91.77s slot=90.17-97.17 | heard: every change is a signed row and each lands in a fraction of a second on this machine
+§FILM_ASR FOUND beat=15 "part two|part 2" at 100.35s slot=97.17-105.17 | heard: what it does not do yet is on the screen part 2 brings your own models in as the palette
+§FILM_ASR FOUND beat=16 "testers are welcome" at 106.97s slot=105.17-109.17 | heard: still on trial testers are welcome
+§FILM_ASR_VERDICT PASS 17/17 key phrases inside their beats
+§CHK_SHEET /home/red1/.cache/film_long_march/work/contact_sheet.png frames=22
+§CHK_FLICKER frames=2956 runs=0 []
+§CHK_FLICKER_VERDICT PASS
+§CHK_OUTLIER frames_off_median=18 [('4', 42.67, 9.5), ('4', 42.71, 9.5), ('4', 42.75, 9.5), ('4', 42.79, 9.5), ('4', 43.79, 10.3), ('4', 43.83, 10.3), ('4', 43.88, 10.3), ('5', 46.5, 18.8), ('5', 46.54, 22.4), ('5', 46.58, 26.0), ('5', 46.62, 28.9), ('5', 46.67, 22.7), ('5', 50.0, 9.2), ('5', 50.04, 9.2), ('10', 74.71, 10.1), ('10', 74.75, 10.1), ('10', 74.79, 11.1), ('10', 74.83, 11.1)]
+§CHK_OUTLIER_INFO 18 frames off their 13-frame median (a camera flight counts too: each listed frame was looked at in the contact pass)

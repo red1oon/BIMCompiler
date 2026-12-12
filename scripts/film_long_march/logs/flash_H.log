@@ -1,0 +1,4 @@
+§FLASH H frame=H_00279.jpg t=5.60s diff_prev=5.8 diff_next=5.8  near mark ride_start (+0.11s)
+§FLASH H frame=H_00326.jpg t=6.61s diff_prev=35.5 diff_next=34.4  near mark ride_1_moved (+0.42s)
+§FLASH H frame=H_00579.jpg t=11.09s diff_prev=7.3 diff_next=7.3  near mark ride_3_back (-0.21s)
+§FLASH_SUMMARY H frames=663 flashes=3

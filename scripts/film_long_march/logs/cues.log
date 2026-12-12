@@ -1,0 +1,23 @@
+§CUES beats=22 voiced=17
+§CUE 0a still  | F: A journey of a thousand miles begins with a single step. | proof: -
+§CUE 0b card title |  | proof: -
+§CUE 0c card title_hold | M: The long march from desktop BIM to the browser, built with AI's help, begins with a single kernel. | proof: §Opening 4
+§CUE 1b app H | F: On a real hospital, move a wall, and its doors go with it. | proof: the take §LINK-RIDE + H1b asserts (one GEOM_MOVE ride=derived per nudge, every rider moved by the host step)
+§CUE 1 app D | M: A new wall snaps to the building's own walls: first a corner, then the face. | proof: W-WALL-SNAP S1/S2/S4 (Hospital) + the take §WALL-SNAP kind=corner|edge + D SNAP assert (Duplex)
+§CUE 2 card ch |  | proof: -
+§CUE 3a app D | M: Draw walls with a type you name, layer by layer. | proof: §DP-WALLS (GEOM_TYPE Ext 250)
+§CUE 3b app D | M: Four walls and their type: one gesture, one undo. | proof: §DP-WALLS + the take TAKE_WALLS_UNDO
+§CUE 4 app D | F: Pick the walls, and the floor and the roof follow their faces. | proof: §DP-FLOOR §DP-ROOF
+§CUE 5 app D | M: Copy a door from the model into a wall at the point you click; its opening is cut with it. | proof: §DP-DOOR
+§CUE 6 card ch |  | proof: -
+§CUE 7 app D | M: Change a height after placing it; the door stays in its hole. | proof: §DP-PARAM
+§CUE 8 app D | F: Edit the type once, and every wall of that type follows: one change in the history. | proof: §DP-TYPE
+§CUE 9 app D | F: One undo takes it back. | proof: §DP-UNDO
+§CUE 10 app D | M: Delete a wall, and its door goes with it; one undo brings both back. | proof: §DP-DELETE
+§CUE 11 card ch |  | proof: -
+§CUE 12 app D | M: The file it writes opens again as walls, floors, roofs and types. | proof: §DP-EXPORT + the take TAKE_IFCOS
+§CUE 13 app B | F: And all of it works with the network cut off: no server, nothing sent out. | proof: §DP-OFFLINE + the take outside requests
+§CUE 14 card speed | M: Every change is a signed row, and each lands in a fraction of a second on this machine. | proof: §DP-SIGNED §DP-COST
+§CUE 15 card honest | M: What it does not do yet is on the screen; Part Two brings your own models in as the palette. | proof: §6 must-NOT list
+§CUE 16 card trial | M: Still on trial. Testers are welcome. | proof: house style
+§CUE 17 card last |  | proof: house style

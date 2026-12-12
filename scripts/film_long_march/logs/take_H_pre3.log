@@ -1,0 +1,39 @@
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_MACHINE {"cpu":"13th Gen Intel(R) Core(TM) i5-13500HX","gpu":"NVIDIA GeForce RTX 4060 Laptop GPU","ram_gb":31,"chrome":""} chrome=Chrome/147.0.7727.57
+§TAKE_H_OPEN elements=7362 open_s=28.7 heapMB=575
+§TAKE_H_TARGET {"fid":2855,"L":80,"P0":[15.281,140.158],"u":[-0.342,-0.9397],"n":[-0.9397,0.342],"z":[165.61,171.81]}
+§TAKE_MARK H snap_hover_start t=1797094646.930 {"camP":[4.7751172407622935,149.30266918659436,6.5],"camT":[15.322478321563773,135.88614302550502,1.4]}
+§TAKE_MARK H snap_marker t=1797094650.213 {"shown":true}
+§TAKE_MARK H snap_click1 t=1797094650.489
+§TAKE_MARK H snap_click2 t=1797094654.022
+§TAKE_MARK H snap_committed t=1797094654.044 {"line":"§WALL commit rows=1 ms=237 gid=gesture-grp-6930 ids=7363 mode=line chain=open verify=true"}
+§TAKE_MARK H snap_wall_risen t=1797094656.156
+§TAKE_H_ZPLANE drawn wall z=[0,3] the wall it snapped to z=[165.611,171.811] building z=[164.601,203.769] gap=165.611 m (designer_wall.js _ground: the work plane is z = 0)
+§TAKE_H_SNAP §WALL commit rows=1 ms=237 gid=gesture-grp-6930 ids=7363 mode=line chain=open verify=true
+§TAKE_H_SNAP_LINE §WALL-SNAP kind=corner fid=2855 at=15.281020,140.157944 d=0.1500 tool=wall
+§TAKE_H_SNAP_LINE §WALL-SNAP kind=edge fid=2855 at=12.544858,132.640402 d=0.1500 tool=wall
+§TAKE_H_CHECK start=15.281020,140.157944 nearestWallVertex d=0.000e+0 fid=2855 end=12.544858,132.640402 ray1mmInside=true ray1mmOutside=false marker=true
+  ✅ H1 MARKER the snap marker shows when the cursor is 0.15 m off the corner
+  ✅ H1 CORNER the drawn wall starts ON a wall-mesh vertex (≤1e-6 m) and the app says kind=corner  d=0.000e+0
+  ✅ H1 FACE the drawn wall ends ON the outer face (1 mm inside hits, 1 mm outside misses) and the app says kind=edge  in=true out=false
+§TAKE_H_RIDE_HOST {"hosts":158,"hist":{"0":49,"1":194,"2":63,"3":21,"4":12,"5":4,"6":2,"7":1,"8":3,"12":1},"pick":{"h":2022,"riders":[2029,2031,2032,2033],"b":[54.984214782714844,63.632022857666016,171.8112030029297,70.78379821777344,64.44473266601562,176.6112060546875],"axis":"y","side":1,"dist":4.5,"z0":171.8112030029297},"tried":[{"h":2022,"n":4,"dist":12,"side":1,"hits":[1585,5123,1585]},{"h":2022,"n":4,"dist":12,"side":-1,"hits":[1550,1550,1550]},{"h":2022,"n":4,"dist":7,"side":1,"hits":[1588,1588,1588]},{"h":2022,"n":4,"dist":7,"side":-1,"hits":[1582,1582,1582]},{"h":2022,"n":4,"dist":4.5,"side":1,"hits":[2022,2022,2029]}]}
+§TAKE_MARK H ride_start t=1797094661.478 {"host":2022,"riders":[2029,2031,2032,2033],"key":"ArrowUp"}
+§TAKE_MARK H ride_end t=1797094664.713
+§TAKE_H_RIDE_LINE §LINK-RIDE derived host=2022 children=[2029,2031,2032,2033] (1 row, the children ride on screen)
+§TAKE_H_RIDE_LINE §BONSAI §LINK-RIDE fold derivedRows=1 rides=4 (riders moved on screen, no rider rows)
+§TAKE_H_RIDE_LINE §LINK-RIDE derived host=2022 children=[2029,2031,2032,2033] (1 row, the children ride on screen)
+§TAKE_H_RIDE_LINE §BONSAI §LINK-RIDE fold derivedRows=2 rides=8 (riders moved on screen, no rider rows)
+§TAKE_H_RIDE_LINE §LINK-RIDE derived host=2022 children=[2029,2031,2032,2033] (1 row, the children ride on screen)
+§TAKE_H_RIDE_LINE §BONSAI §LINK-RIDE fold derivedRows=3 rides=12 (riders moved on screen, no rider rows)
+§TAKE_H_MOVE_LINE §MOVE commit dx=0.000 dy=0.500 dz=0.000 parent=2022 verify=true
+§TAKE_H_MOVE_LINE §MOVE-TAIL rows=1 gateBefore=1.6 plan=0.9 commit=44.9 gate=6.8 history=0.3 select=14.8 total=69.3 ms
+§TAKE_H_MOVE_LINE §MOVE commit dx=0.000 dy=0.500 dz=0.000 parent=2022 verify=true
+§TAKE_H_MOVE_LINE §MOVE-TAIL rows=1 gateBefore=1.3 plan=0.2 commit=36.5 gate=4.8 history=0.2 select=9.0 total=52.0 ms
+§TAKE_H_MOVE_LINE §MOVE commit dx=0.000 dy=0.500 dz=0.000 parent=2022 verify=true
+§TAKE_H_MOVE_LINE §MOVE-TAIL rows=1 gateBefore=1.3 plan=0.2 commit=32.0 gate=4.5 history=0.3 select=10.1 total=48.4 ms
+§TAKE_H_RIDE host=2022 riders=[2029,2031,2032,2033] rows=[{"op":"GEOM_MOVE","ride":"derived","parent":2022,"induced":null},{"op":"GEOM_MOVE","ride":"derived","parent":2022,"induced":null},{"op":"GEOM_MOVE","ride":"derived","parent":2022,"induced":null}] deltas=[[0,1.500004],[0,1.5],[0,1.500004],[0,1.5],[0,1.5]] want=[0,1.5]
+  ✅ H1b RIDE three 0.5 m nudges: 3 rows, each ONE GEOM_MOVE ride=derived (no rider rows), and the app logs §LINK-RIDE fold derivedRows  [{"op":"GEOM_MOVE","ride":"derived","parent":2022,"induced":null},{"op":"GEOM_MOVE","ride":"derived","parent":2022,"induced":null},{"op":"GEOM_MOVE","ride":"derived","parent":2022,"induced":null}]
+  ❌ H1b RIDE the host and every one of its 4 doors/windows moved by the same 1.5 m (≤1e-6 m)  [[0,1.5000038146972656],[0,1.5],[0,1.5000038146972656],[0,1.5],[0,1.5]]
+§TAKE_H_OUTSIDE requests=1 hosts=["https://objectstorage.ap-kulai-2.oraclecloud.com"]
+§TAKE_H_ERRORS page=0 
+§TAKE_H_RESULT 4 PASS / 1 FAIL (pre)

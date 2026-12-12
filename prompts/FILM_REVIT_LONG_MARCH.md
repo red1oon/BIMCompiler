@@ -98,3 +98,50 @@ mp4/wav in git. Length target 2:30–3:30.
 
 ## Body (to script when gate (c) lands)
 Claims F1–F11 of SPEC_DESIGNER_PARITY.md §6, each with its witness and measured ms; the "must NOT claim" list there is binding.
+
+## PART I BUILD RESULT v1 (2026-12-13, film builder; scripts + logs `scripts/film_long_march/`, film NOT in git)
+**Film:** `~/Videos/Revit_The_Long_March_Part_I_EN_v1_2026-12-13.mp4` (123.2 s, 1920×1080, 24 fps) + phone copy `…_v1_2026-12-13_phone.mp4`
+(1280 wide, crf 25, 5.5 MB). Length is **under the 2:30–3:30 target**: D1 (≤ 6 s per app beat) + one sentence per beat leave ~2 min; nothing padded.
+**Pipeline** (`build.sh` after the three GPU takes, each alone under `flock /tmp/claude-1000/gpu.lock`, headless Chrome on the RTX 4060 via EGL, peak
+~0.8 GB VRAM used of 8 GB): `take_hospital.js` (H) · `take_duplex.js` (D + the fresh-page re-open D2) · `take_offline.js` (B) → `flash.py` → `facts.py`
+(every number from the takes' own § lines) → `cues.py` → `voice.py` (Kokoro af_heart / am_michael, speed 1.10) → `voice_asr.py` → `cards.py` → `compose.py`
+→ `film_checks.sh`. The takes copy W-DESIGNER-CHAIN / W-WALL-SNAP / W-LINK-RIDE step code and assert the same checks on the recording run itself.
+**Re-witnessed on this machine before recording (bim-ootb main f20f2c23c):** W-DESIGNER-CHAIN Duplex A+B **21/0**; W-WALL-SNAP Hospital **5/0**;
+W-DESIGNER-CHAIN Hospital A EXPORT=0 **8/0 + 1 INCONCLUSIVE** (no door with an authored opening, by design) — its §DP-COST (software GL) is the Hospital row
+of the speed card: walls 389 · floor 54 · roof 122 · h=3.2 116 · type 118 ms.
+**The recording run:** take D **13/0** (snap corner+face · 4 walls + 1 type one gid · one Ctrl+Z removes all 4, Ctrl+Y returns them · door INSERT+CUT+LINK,
+hole open · floor (a−0.25)(b−0.25) · hip roof · h=3.2 hole open · layer1=0.15 → 4 × 0.30 · undo 0.25 / redo 0.30 · delete "1 door" + the toast's Undo ·
+verify ok 245 rows · Export ▸ IFC via the menu 4,617,770 bytes: IfcOpenShell reads IfcWallType "Ext 250" 4 walls [0.15, 0.05, 0.1], IfcSlab FLOOR,
+IfcRoof HIP_ROOF, 0 schema statements on ours · fresh page re-open 4 IfcWall + IfcSlab + IfcRoof); commit ms Duplex (196 elements): snap 20 · walls 14 ·
+floor 12 · roof 28 · h=3.2 31 · type 48. Take H **2/0** (Hospital 7,362 elements: a wall with 2 doors moved 3 × 0.5 m, each nudge ONE GEOM_MOVE
+ride=derived, §LINK-RIDE fold derivedRows=1..3 rides=2..6, host + both doors moved 1.5 m ≤1e-5 m; slowest §MOVE-TAIL total 74 ms). Take B offline **2/0**
+(the cut checked; walls + floor + roof + h=3.2 + type + undo/redo + IFC export 12,101 bytes all commit; **outside requests 0**, failed app requests 0, page errors 0).
+**Film checks (`logs/film_checks.log`):** D1 PASS 12 app beats ≤ 6.0 s · D2 PASS · K2 PASS 5 typed runs, 0 under voice, key peak −8.5 dBFS · OFFLINE
+outside requests 0 · GUIDE http 200 + anchor Y · decode errors 0 · black none · SILENCE PASS (> 2 s only on the opening stills / cards / credits) · ASR
+PASS 17/17 key phrases in their beats · FLICKER PASS 0 runs · contact sheet looked at once for layout. Cards: overflow 0, subtitle band empty.
+**Changes against the storyboard (and why):**
+- **Beat 1 (the snap teaser) moved from Hospital to Duplex — APP FINDING:** on Hospital the Wall tool's work plane is fixed at z = 0
+  (`designer_wall.js` `_ground` → `Plane((0,0,1), 0)`), while Hospital's Level 1 sits at z ≈ 165 m. The snap itself is right in plan, but the wall stands
+  165 m below the corner it snapped to: `§TAKE_H_ZPLANE drawn wall z=[0,3] the wall it snapped to z=[165.611,171.811] building z=[164.601,203.769]`
+  (`logs/take_H_pre2.log`, `take_H_pre3.log`; plan checks still 3/0 there). Filming it would have shown a wall floating far below the hospital, so the snap
+  beat is shot on Duplex (Level 1 at z ≈ 0): `§WALL-SNAP kind=corner` then `kind=edge`, start = a wall-mesh vertex d 0, end on the face (1 mm in hits /
+  out misses). Voice: "A new wall snaps to the building's own walls: first a corner, then the face." ("at any angle" dropped: Duplex's walls are square.)
+  `take_hospital.js` MODE=pre still re-runs the Hospital snap as the evidence; once the work plane follows the level, re-shoot it unchanged.
+- **Beat 1b kept, on Hospital, as the teaser opener** (pre-take logged the derived ride: `take_H_pre3.log` §LINK-RIDE fold derivedRows=1 rides=4).
+  Wording follows what rode (2 IfcDoor): "On a real hospital, move a wall, and its doors go with it." **App behaviour found:** every nudge re-selects
+  the wall and the app flies the camera to it (§ZOOM-SEL on every selection change); the film cuts those flights out (marks `ride_k_moved` / `ride_k_back`).
+- Beat 3 split into **3a** (the type typed, voice after Enter) + **3b** (the rectangle): typed-then-voiced in one beat ran 7.3 s > D1. 3b says "Four walls
+  and their type: one gesture, one undo." — the one undo is proven on the take (§TAKE_WALLS_UNDO 4 → 0 → 4).
+- Beat 12 voice: "…opens again as walls, floors, roofs and types." — "checked by IfcOpenShell" moved to the on-screen chip (its numbers from §TAKE_IFCOS) to fit D1.
+- Beat 13 voice extended with "no server, nothing sent out" (0 outside requests, take B) — the 2 s line left a 3.4 s silence on an app beat.
+  OFFLINE header: line A + sub-line "No server · 0 outside requests" only; line B (WALK MODE / QR) and "labels read as IDs only" NOT shown — nothing
+  in this take proves them (house style: never a label without its proof).
+- Beats 7/8 voices swapped M/F so beat 8 (typed `layer1=0.15` + its sentence) fits 6 s; "AI's" not respelled (house rule: AI stays plain).
+**FINDING for the Modeller lane (not fixed here, no app code touched) — part-drawn paints on Duplex:** `flash.py` counts paints that differ from both
+neighbours (> 5, 64×36 grey) while the neighbours agree: take D **1,206 of 3,874 paints (31 %)** show a part-drawn scene (upper floors / drawn walls
+missing) for 1–6 paints, at commits and also while the cursor merely moves; D2 (re-opened IFC) 87/442; Hospital 3/663; the empty offline model 0/832.
+Taking out my camera glides did not change it (29 % → 31 %). The film resamples them out (runs shorter than three film frames, then a temporal-median pick);
+`§CHK_OUTLIER_INFO` still lists 18 frames (~0.75 s in all) of longer part-drawn states, kept as recorded. Worth a headed-GPU look before Part II.
+**Limits said, not hidden:** the speed card names both rigs (Duplex = this take, GPU; Hospital = the witness re-run, software GL) and the machine
+(i5-13500HX · RTX 4060 Laptop · 31 GB · Chrome 147.0.7727.57); Copy-into-wall has no `ms=` on its commit line (no number shown for it).
+Opening stills: Commons API 2026-12-13, both "Public domain", sha1 checked (`logs/commons.log`); no caption/date on the 1947 still (its subtitle ends before it).

@@ -1,0 +1,87 @@
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_MACHINE {"cpu":"13th Gen Intel(R) Core(TM) i5-13500HX","gpu":"NVIDIA GeForce RTX 4060 Laptop GPU","ram_gb":31,"chrome":""} chrome=Chrome/147.0.7727.57
+§TAKE_D_SETUP bldg=Duplex elements=196 open_s=11.0 clear ground 13,-23 rect=14,-22,22,-16 model door=44
+§TAKE_CLOCK D node=1797098015.031 firstFrameTs=1797098015.046
+§TAKE_D_SNAP_TARGET {"fid":110,"L":17.38,"P0":[8.8,-17.8],"u":[0,1],"n":[1,0],"z":[0,3.1]}
+§TAKE_MARK D snap_hover_start t=1797098017.294
+§TAKE_MARK D snap_marker t=1797098019.625 {"shown":true}
+§TAKE_MARK D snap_committed t=1797098022.360 {"line":"§WALL commit rows=1 ms=20 gid=gesture-grp-197 ids=233 mode=line chain=open verify=true"}
+§TAKE_MARK D snap_wall_risen t=1797098024.341
+§TAKE_D_SNAP_LINE §WALL-SNAP kind=corner fid=18 at=8.800000,-17.799999 d=0.1500 tool=wall
+§TAKE_D_SNAP_LINE §WALL-SNAP kind=edge fid=18 at=8.800000,-12.799999 d=0.1500 tool=wall
+§TAKE_D_SNAP §WALL commit rows=1 ms=20 gid=gesture-grp-197 ids=233 mode=line chain=open verify=true start=8.800000,-17.799999 end=8.800000,-12.799999 z=[0,3] {"d":0,"inside":true,"outside":false} marker=true
+  ✅ D SNAP (beat 1) marker shown 0.15 m off the corner; the drawn wall starts ON a wall-mesh vertex (≤1e-6 m, kind=corner) and ends ON the outer face (1 mm in hits, out misses, kind=edge)  {"d":0,"inside":true,"outside":false}
+§TAKE_COST D step=snap ms=20
+§TAKE_D_SNAP_UNDONE active rows 233→232 wall on screen=false
+§TAKE_MARK D walls_type_start t=1797098025.959
+§TAKE_MARK D walls_type_typed t=1797098028.557 {"inset":{"x":510,"y":957,"w":90,"h":26},"inset2":{"x":608,"y":957,"w":110,"h":26}}
+§TAKE_MARK D walls_type_done t=1797098032.007
+§TAKE_MARK D walls_rect_start t=1797098032.015
+§TAKE_MARK D walls_done t=1797098037.294 {"hist":["232/232 · Opening","237/237 · TYPE"]}
+§DP-WALLS D §WALL commit rows=4 ms=14 gid=gesture-grp-198 ids=234,235,236,237 +type typeRef=238 mode=rect chain=closed verify=true rows=["GEOM_WALL","GEOM_WALL","GEOM_WALL","GEOM_WALL","GEOM_TYPE"] gids=1 type={"name":"Ext 250"} hist 232/232 · Opening→237/237 · TYPE
+  ✅ D WALLS a new type + a closed rectangle = 4 GEOM_WALL + 1 GEOM_TYPE in ONE gesture (F1, F6)  5 rows
+§TAKE_COST D step=walls ms=14
+§TAKE_WALLS_UNDO walls on screen 4 → Ctrl+Z 0 → Ctrl+Y 4
+  ✅ D WALLS ONE Ctrl+Z takes all 4 walls back, Ctrl+Y returns them (beat 3b "one undo")  4→0→4
+§TAKE_MARK D door_start t=1797098037.911
+§TAKE_D_DOORPX {"px":[915.631111042462,593.0882442652326],"first":234,"onCanvas":true}
+§TAKE_MARK D door_done t=1797098043.840
+§DP-DOOR D source=44 §INSOPEN commit gid=gesture-grp-199 source=44 copy=#239 cut=#240 link=#241 target=#234 rot=90 centre=17.999,-22.000,1.043 void={"c1":[17.37394922219002,-22.125,-9.1891463 rows=["GEOM_INSERT","GEOM_CUT","GEOM_LINK"] hole=[17.999,-22,1.005] holeSolid=false
+  ✅ D DOOR a model door copied into the south wall = INSERT + CUT + LINK in one gesture; a ray through the hole misses the wall  rows=3 holeSolid=false
+§TAKE_COST D step=door ms=n/a
+§TAKE_MARK D floor_start t=1797098044.443
+§TAKE_D_FLOORPX {"px":[799.9867816575628,546.4129106410592],"first":234,"onCanvas":true}
+§TAKE_MARK D floor_done t=1797098046.660
+§DP-FLOOR D §SLAB commit rows=1 ms=12 gid=gesture-grp-200 ids=242 mode=pick floor class=IfcSlab FLOOR verify=true area=44.562505480960425 want (a−t)(b−t)=44.562505480960404
+  ✅ D FLOOR Pick walls on the typed walls = 1 GEOM_SLAB FLOOR, area (a−0.25)(b−0.25) (≤1e-9) (F3)  area=44.562505480960425
+§TAKE_COST D step=floor ms=12
+§TAKE_MARK D roof_start t=1797098047.578
+§TAKE_MARK D roof_done t=1797098051.411
+§DP-ROOF D §ROOF commit rows=1 ms=28 gid=gesture-grp-201 ids=243 mode=pick roof HIP_ROOF pitch=30 gable=[] overhang=0.3 class=IfcRoof HIP_ROOF verify=true
+  ✅ D ROOF Pick walls + Enter = 1 GEOM_ROOF HIP_ROOF (F4)  §ROOF commit rows=1 ms=28 gid=gesture-grp-201 ids=243 mode=pick roof HIP_ROOF pitch=30 gab
+§TAKE_COST D step=roof ms=28
+§TAKE_MARK D param_start t=1797098051.693
+§TAKE_MARK D param_typed t=1797098054.126 {"inset":{"x":492,"y":957,"w":70,"h":26}}
+§TAKE_MARK D param_done t=1797098057.373
+§DP-PARAM D §PARAM commit row=244 fid=234 path=height 3→3.2 ms=31 touched=1 incremental=true openings=1 fillings=1 top=3.200000047683716 holeOpen=true
+  ✅ D PARAM h=3.2 on the door's wall = 1 GEOM_PARAM, its top 3.2 (≤1e-5), the hole still open (F5)  top=3.200000047683716 hole=true
+§TAKE_COST D step=param ms=31
+§TAKE_MARK D type_start t=1797098057.377
+§TAKE_MARK D type_field t=1797098059.511
+§TAKE_MARK D type_typed t=1797098060.509 {"inset":null,"hist":{"x":1697.671875,"y":1027.5,"w":152.328125,"h":13}}
+§TAKE_MARK D type_done t=1797098065.340 {"hist":["243/243 · PARAM","244/244 · TYPE_OVERRIDE"]}
+§DP-TYPE D §TYPE-EDIT key=238 n=4 follow=4 ms=48 checkMs=23 row=245 path=layers[0].thickness 0.1→0.15 checked=4 (one GEOM_TYPE_OVERRIDE row, one Ctrl+Z) thickness [0.25,0.25,0.250001,0.25] → [0.299999,0.300001,0.3,0.3] holeOpen=true hist 243/243 · PARAM→244/244 · TYPE_OVERRIDE
+  ✅ D TYPE layer1=0.15 = 1 GEOM_TYPE_OVERRIDE and all 4 walls 0.30 thick (≤1e-5), the hole still open (F6)  [0.2999992370605469,0.3000011444091797,0.3000001907348633,0.3000001907348633]
+§TAKE_COST D step=type ms=48
+§TAKE_MARK D undo_start t=1797098065.343
+§TAKE_MARK D undo_done t=1797098065.906 {"thick":[0.25,0.25,0.2500009536743164,0.25]}
+§TAKE_MARK D redo_done t=1797098069.439 {"thick":[0.2999992370605469,0.3000011444091797,0.3000001907348633,0.3000001907348633]}
+§DP-UNDO D undo [0.25,0.25,0.250001,0.25] redo [0.299999,0.300001,0.3,0.3]
+  ✅ D UNDO Ctrl+Z → the 4 walls back to 0.25; Ctrl+Y → 0.30 (≤1e-5) (F6 "one undo")  [[0.25,0.25,0.2500009536743164,0.25],[0.2999992370605469,0.3000011444091797,0.3000001907348633,0.3000001907348633]]
+§TAKE_MARK D delete_start t=1797098069.439
+§TAKE_MARK D delete_sel t=1797098070.904
+§TAKE_MARK D delete_done t=1797098072.495 {"toast":"ℹDeleted wall + 1 doorUndo","toastRect":{"x":839.6953125,"y":990.453125,"w":240.609375,"h":45.546875}}
+§TAKE_MARK D delete_undone t=1797098076.060
+§DP-DELETE D toast="ℹDeleted wall + 1 doorUndo" wallAndDoorGone=true undoBack=true activeRows 244→244 undoVia=toast
+  ✅ D DELETE the door's wall: wall + door gone, the note names "1 door"; one undo brings both back  toast="ℹDeleted wall + 1 doorUndo"
+§DP-SIGNED D verify={"ok":true,"len":245,"tip":"798aea45bf8f7db27811d9ec32684c911b49d11cdab9f72dc76d15ede6082fb9","lastId":245} rows=245
+  ✅ D SIGNED the whole op-log verifies after the chain (F10)  {"ok":true,"len":245,"tip":"798aea45bf8f7db27811d9ec32684c911b49d11cdab9f72dc76d15ede6082fb9","lastId":245}
+§TAKE_MARK D export_start t=1797098076.639
+§TAKE_MARK D export_done t=1797098080.115 {"file":"bonsai_model.ifc","bytes":4617770,"stat":"IFC exported  walls=4  openings=37  4617770 bytes (downloaded)","statRect":null}
+§TAKE_D_EXPORT file=/home/red1/.cache/film_long_march/work/takeD/dl/bonsai_model.ifc bytes=4617770 wall_s=1.62 stat="IFC exported  walls=4  openings=37  4617770 bytes (downloaded)"
+§TAKE_IFCOS {"schema": "IFC4", "wallTypes": [{"name": "Ext 250", "walls": ["Wall 234", "Wall 235", "Wall 236", "Wall 237"], "layers": [0.15, 0.05, 0.1]}], "floor": [["Floor 242", "FLOOR"]], "roof": [["Roof 243", "HIP_ROOF"]], "count": {"IfcWall": 61, "IfcSlab": 22, "IfcRoof": 1, "IfcDoor": 15, "IfcWallType": 1}}
+§DP-EXPORT D ifc_types.py statementsOurs=0 type={"name":"Ext 250","guid":"3Xg2YUQhNH1AbIgrAAAAEV","walls":["Wall 234","Wall 235","Wall 236","Wall 237"],"layers":[["Layer 1",0.15],["Layer 2",0.05],["Layer 3",0.1]],"usages":{"Wall 234":["IfcMaterialLayerSetUsage",-0.15,true],"Wall 235":["IfcMaterialLayerSetUsage",-0.15,true],"Wall 236":["IfcMateria
+  ✅ D EXPORT IfcOpenShell reads IfcWallType "Ext 250" with its 4 walls, layers [0.15, 0.05, 0.1]; IfcSlab FLOOR "Floor 242"; IfcRoof HIP_ROOF "Roof 243"; 0 schema statements on what we wrote (F3, F11)  {"name":"Ext 250","walls":["Wall 234","Wall 235","Wall 236","Wall 237"],"layers":[0.15,0.05,0.1]} [[["Floor 242","FLOOR"]],[["Roof 243","HIP_ROOF"]]]
+§TAKE_CLOCK D2 node=1797098084.103 firstFrameTs=1797098084.119
+§TAKE_MARK D2 reopen_start t=1797098085.053
+§TAKE_MARK D2 reopen_chosen t=1797098085.725
+§TAKE_MARK D2 reopen_shown t=1797098088.972
+§TAKE_MARK D2 reopen_done t=1797098091.504
+§DP-EXPORT D re-opened {"walls":4,"floor":"IfcSlab","roof":"IfcRoof"}
+  ✅ D RE-OPEN a fresh page (real Open ▸ local file) gets the 4 drawn walls (IfcWall), the floor (IfcSlab) and the roof (IfcRoof) back (F11)  {"walls":4,"floor":"IfcSlab","roof":"IfcRoof"}
+§TAKE D2 frames=442 span_s=7.9 marks=4 keys=0
+§TAKE_D2_ERRORS page=0 
+§TAKE_D_OUTSIDE requests=1 hosts=["https://objectstorage.ap-kulai-2.oraclecloud.com"]
+§TAKE_D_ERRORS page=0 
+§TAKE D frames=3874 span_s=65.1 marks=31 keys=44
+§TAKE_D_RESULT 13 PASS / 0 FAIL

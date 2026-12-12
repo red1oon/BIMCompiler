@@ -1,0 +1,32 @@
+═══ W-DESIGNER-CHAIN-A — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=0 waitedMs=7510
+§DP-SETUP A bldg=Hospital elements=7362 clear ground 94,-1 model door=null
+§DP INCONCLUSIVE A DOOR — no door with its own authored opening in Hospital (Copy into wall needs one; the door, delete and hole steps are proven on Duplex)
+  ❌ A DOOR INCONCLUSIVE  no door with its own authored opening in Hospital (Copy into wall needs one; the door, delete and hole steps are proven on Duplex)
+§DP-WALLS A §WALL commit rows=4 ms=389 gid=gesture-grp-6930 ids=7363,7364,7365,7366 +type typeRef=7367 mode=rect chain=closed verify=true rows=["GEOM_WALL","GEOM_WALL","GEOM_WALL","GEOM_WALL","GEOM_TYPE"] gids=1
+  ✅ A WALLS a new type + a closed rectangle = 4 GEOM_WALL + 1 GEOM_TYPE in ONE gesture (F1, F6)  5 rows
+§DP-COST A step=walls ms=389 bldg=Hospital elements=7362
+§DP-FLOOR A §SLAB commit rows=1 ms=54 gid=gesture-grp-6931 ids=7368 mode=pick floor class=IfcSlab FLOOR verify=true area=44.562496603351974 want (a−t)(b−t)=44.56249660335193
+  ✅ A FLOOR Pick walls on the typed walls = 1 GEOM_SLAB FLOOR, area (a−0.25)(b−0.25), a × b from the rows (≤1e-9) (F3)  area=44.562496603351974 (§SLAB commit rows=1 ms=54 gid=gesture-grp-6931 ids=7368 mode=pick floor class=If)
+§DP-COST A step=floor ms=54 bldg=Hospital elements=7362
+§DP-ROOF A §ROOF commit rows=1 ms=122 gid=gesture-grp-6932 ids=7369 mode=pick roof HIP_ROOF pitch=30 gable=[] overhang=0.3 class=IfcRoof HIP_ROOF verify=true
+  ✅ A ROOF Pick walls + Enter = 1 GEOM_ROOF HIP_ROOF (F4)  §ROOF commit rows=1 ms=122 gid=gesture-grp-6932 ids=7369 mode=pick roof HIP_ROOF pitch=30 
+§DP-COST A step=roof ms=122 bldg=Hospital elements=7362
+§DP-PARAM A §PARAM commit row=7370 fid=7363 path=height 3→3.2 ms=116 touched=1 incremental=true openings=0 fillings=0 top=3.200000047683716 holeOpen=null
+  ✅ A PARAM h=3.2 on the door's wall = 1 GEOM_PARAM, its top 3.2 (≤1e-5) (F5)  rows=1 top=3.200000047683716 hole=null
+§DP-COST A step=param ms=116 bldg=Hospital elements=7362
+§DP-TYPE A §TYPE-EDIT key=7367 n=4 follow=4 ms=118 checkMs=2 row=7371 path=layers[0].thickness 0.1→0.15 checked=4 (one GEOM_TYPE_OVERRIDE row, one Ctrl+Z) thickness=[0.3,0.300003,0.3,0.300003] holeOpen=null
+  ✅ A TYPE layer1=0.15 = 1 GEOM_TYPE_OVERRIDE and all 4 walls 0.30 thick (≤1e-5) (F6)  [0.29999999701976776,0.3000030517578125,0.3000001907348633,0.3000030517578125]
+§DP-COST A step=type ms=118 bldg=Hospital elements=7362
+§DP-UNDO A undo [0.25,0.25,0.25,0.25] redo [0.3,0.300003,0.3,0.300003]
+  ✅ A UNDO Ctrl+Z → the 4 walls back to 0.25; Ctrl+Y → 0.30 (≤1e-5) (F6 "one undo")  [[0.2499999925494194,0.25,0.25,0.25],[0.29999999701976776,0.3000030517578125,0.3000001907348633,0.3000030517578125]]
+§DP-SIGNED A verify={"ok":true,"len":7371,"tip":"bc6be18ff101c487e42910b360bdb69f5fac1e61d0f63a8899c5da8ce64af253","lastId":7371} rows=7371
+  ✅ A SIGNED the whole op-log verifies after the chain (F10)  {"ok":true,"len":7371,"tip":"bc6be18ff101c487e42910b360bdb69f5fac1e61d0f63a8899c5da8ce64af253","lastId":7371}
+§DP-EXPORT A skipped (EXPORT=0) on Hospital — not judged here
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-DESIGNER-CHAIN-A n=3 kinds=2
+§NET-FAILLOG-KIND W-DESIGNER-CHAIN-A x2 log: §STRWALK-ROT columns=349 pairs=60664 mode=-5.00° share=0.5% measured=-4.9993° → REFUSED (exact(<5mm) 43 → 26 of 349, grid 66×56 → 47×34 — the columns do not support one rotated lattice; walked axis-al
+§NET-FAILLOG-KIND W-DESIGNER-CHAIN-A x1 error: §OPLOG autosave FAILED to localStorage (edits stay in-session; falling back to IndexedDB) QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'mo_Hospital' exceeded the 
+W-DESIGNER-CHAIN-A: 8 PASS / 1 FAIL
+§DP-COST-TABLE [{"tag":"A","step":"walls","ms":389},{"tag":"A","step":"floor","ms":54},{"tag":"A","step":"roof","ms":122},{"tag":"A","step":"param","ms":116},{"tag":"A","step":"type","ms":118}]
+W-DESIGNER-CHAIN (Part I, Hospital): 8 PASS / 1 FAIL

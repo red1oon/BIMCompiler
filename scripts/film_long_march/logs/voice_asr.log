@@ -1,0 +1,52 @@
+§VOICE_ASR_TURN card=0.0 F
+  said : A journey of a thousand miles begins with a single step.
+  heard: A journey of a thousand miles begins with a single step.
+§VOICE_ASR_TURN card=2.0 M
+  said : The long march from desktop BIM to the browser, built with AI's help, begins with a single kernel.
+  heard: The long march from desktop BIM to the browser, built with AI's help, begins with a single kernel.
+§VOICE_ASR_TURN card=3.0 F
+  said : On a real hospital, move a wall, and its doors go with it.
+  heard: On a real hospital, move a wall and its doors go with it.
+§VOICE_ASR_TURN card=4.0 M
+  said : A new wall snaps to the building's own walls: first a corner, then the face.
+  heard: A new wall snaps to the building's own walls, first a corner, then the face.
+§VOICE_ASR_TURN card=6.0 M
+  said : Draw walls with a type you name, layer by layer.
+  heard: Draw walls with the type you name, layer by layer.
+§VOICE_ASR_TURN card=7.0 M
+  said : Four walls and their type: one gesture, one undo.
+  heard: four walls in their type, one gesture, one undo.
+§VOICE_ASR_TURN card=8.0 F
+  said : Pick the walls, and the floor and the roof follow their faces.
+  heard: Pick the walls and the floor and the roof follow their faces.
+§VOICE_ASR_TURN card=9.0 M
+  said : Copy a door from the model into a wall at the point you click; its opening is cut with it.
+  heard: Copy a door from the model into a wall at the point you click. Its opening is cut with it.
+§VOICE_ASR_TURN card=11.0 M
+  said : Change a height after placing it; the door stays in its hole.
+  heard: Change a height after placing it. The door stays in its hole.
+§VOICE_ASR_TURN card=12.0 F
+  said : Edit the type once, and every wall of that type follows: one change in the history.
+  heard: Edit the type once, and every wall of that type follows, one change in the history.
+§VOICE_ASR_TURN card=13.0 F
+  said : One undo takes it back.
+  heard: One Undo takes it back.
+§VOICE_ASR_TURN card=14.0 M
+  said : Delete a wall, and its door goes with it; one undo brings both back.
+  heard: Delete a wall and its door goes with it. One undo brings both back.
+§VOICE_ASR_TURN card=16.0 M
+  said : The file it writes opens again as walls, floors, roofs and types.
+  heard: The file it writes opens again as walls, floors, roofs, and types.
+§VOICE_ASR_TURN card=17.0 F
+  said : And all of it works with the network cut off: no server, nothing sent out.
+  heard: And all of it works with the network cutoff. No server, nothing sent out.
+§VOICE_ASR_TURN card=18.0 M
+  said : Every change is a signed row, and each lands in a fraction of a second on this machine.
+  heard: Every change is a signed row, and each lands in a fraction of a second on this machine.
+§VOICE_ASR_TURN card=19.0 M
+  said : What it does not do yet is on the screen; Part Two brings your own models in as the palette.
+  heard: What it does not do yet is on the screen. Part two brings your own models in as the palette.
+§VOICE_ASR_TURN card=20.0 M
+  said : Still on trial. Testers are welcome.
+  heard: Still on trial, testers are welcome.
+§VOICE_WORDS cards=17 words=225
