@@ -1,0 +1,13 @@
+§DW module loaded
+§WALKNODE fetch mep_rw.db?v=5 -> modeller/mep_rw.db
+§RW_INIT mep_rw.db loaded bom=188 patterns=19 anchors=5479 offsets=15 shims=11 arc_env=1
+§PASS R the residential rules are walked
+§HOUSE_ROOMS_WALK PLB rooms=8 mode=schedule placed=3 provisional=0 inside their room=3 |  disc=PLB spaces=8 exact=0 alias=8 word=0 geometry=0 none=0 ambiguous=0 typedNoSchedule=5 left=[]
+§PASS S PLB every room gets a type (none left)
+§PASS P PLB places into the rooms: > 0 placed, 0 provisional, every item inside the room it names  placed=3 inside=3/3
+§PASS F PLB with ifc_spaces emptied nothing is placed by room  sched=0 placed=0 provisional=8
+§HOUSE_ROOMS_WALK ELEC rooms=8 mode=schedule placed=42 provisional=0 inside their room=42 |  disc=ELEC spaces=8 exact=0 alias=8 word=0 geometry=0 none=0 ambiguous=0 typedNoSchedule=0 left=[]
+§PASS S ELEC every room gets a type (none left)
+§PASS P ELEC places into the rooms: > 0 placed, 0 provisional, every item inside the room it names  placed=42 inside=42/42
+§PASS F ELEC with ifc_spaces emptied nothing is placed by room  sched=0 placed=0 provisional=41
+§RESULT W-S75c judged=7 fails=0 PASS

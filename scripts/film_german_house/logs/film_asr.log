@@ -1,0 +1,31 @@
+§FILM_ASR_SLOT 0 it is not difficult to measure a 2d drawing measuring it right is what keeps the house off your head
+§FILM_ASR_SLOT 1 four scanned pages of a german house and no cad file can the drawing build its own model
+§FILM_ASR_SLOT 2 one command reads it walls doors windows stairs and rooms 36 steps 7 sheets and the scan itself it stays private only the sheets it wrote are shown
+§FILM_ASR_SLOT 3 how do you know it read the sizes right every printed size is a second opinion two chains of printed parts add up to their printed totals to the millimeter and where it cannot read a number it says so 75 chains stay yellow
+§FILM_ASR_SLOT 4 what the drawing never prints like a door's height or the wall height gets a default with its source yellow means our best guess you decide
+§FILM_ASR_SLOT 5 and if the guess is wrong switch it one click makes window 36 a door and the model follows
+§FILM_ASR_SLOT 6 the sheets are put together like a building set then checked qualifies nothing blocking
+§FILM_ASR_SLOT 7 doors and windows are real library parts matched by size 94 elements 33 openings cut and filled
+§FILM_ASR_SLOT 8 and inside eight rooms from the drawing each a yellow name you can change power is placed room by room 42 points none provisional
+§FILM_ASR_SLOT 9 does it work on a house it has never seen on eight catalog houses four convert the other four stop and each says why
+§FILM_ASR_SLOT 10 still on trial testers are welcome
+§FILM_ASR_SLOT 11 you
+§FILM_ASR FOUND "measure a 2d|measure a two d" at 9.3s card=0 slot=0.8-14.3
+§FILM_ASR FOUND "build its own model" at 19.6s card=1 slot=15.2-21.5
+§FILM_ASR FOUND "seven sheets|7 sheets" at 30.5s card=2 slot=22.3-37.1
+§FILM_ASR FOUND "second opinion" at 47.8s card=3 slot=37.9-59.4
+§FILM_ASR FOUND "stay yellow" at 57.7s card=3 slot=37.9-59.4
+§FILM_ASR FOUND "you decide" at 68.0s card=4 slot=60.2-69.4
+§FILM_ASR FOUND "door" at 74.8s card=5 slot=70.2-77.4
+§FILM_ASR FOUND "nothing blocking" at 91.1s card=6 slot=78.2-92.6
+§FILM_ASR FOUND "matched by size" at 96.8s card=7 slot=93.4-102.8
+§FILM_ASR FOUND "room by room" at 110.2s card=8 slot=103.6-114.4
+§FILM_ASR FOUND "each says why" at 122.2s card=9 slot=115.2-123.9
+§FILM_ASR FOUND "testers are welcome" at 126.4s card=10 slot=124.7-128.1
+§FILM_ASR_SUMMARY 12/12 key phrases inside their slots · words=241
+§K2 OK   card=2 typing 22.42-24.44s voice-only track: -180.0 dB in typing vs -21.1 dB in voice (gap 158.9) voice_start=24.79 keys_peak=-9.1 dBFS | asr words in window (info) []
+§K2 OK   card=3 typing 37.95-43.28s voice-only track: -180.0 dB in typing vs -22.7 dB in voice (gap 157.3) voice_start=44.03 keys_peak=-9.7 dBFS | asr words in window (info) []
+§K2 OK   card=6 typing 78.28-86.38s voice-only track: -180.0 dB in typing vs -22.8 dB in voice (gap 157.2) voice_start=86.74 keys_peak=-8.6 dBFS | asr words in window (info) [(np.float64(86.25), 'the')]
+§K2_VERDICT PASS typed_cards=3 bad=0 keys_audible=True
+§PRIV tokens_checked=1 files=7 hits=[] verdict=PASS
+§FILM_GUIDE url=https://red1oon.github.io/BIMCompiler/DXF2BIMGuide/ http=200

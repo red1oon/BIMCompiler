@@ -1,0 +1,22 @@
+§COMP_TERM font=DejaVuSansMono 17px cols=57 rows=29 (one size, every card)
+§COMP card=1 D=6.38 frames=153 keys=0 -> card01.mp4
+§COMP_SYNC card=2 word=seven t=5.74 heard
+§KEYS typed=41 of 41 returns=1 of 1 track_s=15.079 film_s=15.079 peak_before_scale=1.417 | §KEYS_VERDICT PASS
+§COMP card=2 D=15.08 frames=362 keys=42 -> card02.mp4
+§COMP_SYNC card=3 word=yellow t=14.02 heard
+§KEYS typed=98 of 98 returns=2 of 2 track_s=21.840 film_s=21.840 peak_before_scale=1.575 | §KEYS_VERDICT PASS
+§COMP card=3 D=21.84 frames=524 keys=100 -> card03.mp4
+§COMP_SYNC card=4 word=yellow t=5.96 heard
+§COMP card=4 D=9.22 frames=221 keys=0 -> card04.mp4
+§COMP_SYNC card=5 word=click t=2.46 heard
+§COMP card=5 D=7.20 frames=173 keys=0 -> card05.mp4
+§COMP_SYNC card=6 word=qualifies t=3.58 heard
+§KEYS typed=187 of 187 returns=1 of 1 track_s=14.785 film_s=14.785 peak_before_scale=1.435 | §KEYS_VERDICT PASS
+§COMP card=6 D=14.78 frames=355 keys=188 -> card06.mp4
+§COMP card=7 D=9.38 frames=225 keys=0 -> card07.mp4
+§COMP_SYNC card=8 word=power t=5.49 heard
+§COMP card=8 D=10.82 frames=260 keys=0 -> card08.mp4
+§COMP_SYNC card=9 word=four t=4.24 heard
+§COMP_SYNC card=9 word=four t=5.60 heard
+§COMP card=9 D=8.64 frames=207 keys=0 -> card09.mp4
+§COMP_DONE {"1": {"voice_after": 0}, "2": {"voice_after": 2.458}, "3": {"voice_after": 6.167}, "4": {"voice_after": 0}, "5": {"voice_after": 0}, "6": {"voice_after": 8.542}, "7": {"voice_after": 0}, "8": {"voice_after": 0}, "9": {"voice_after": 0}, "0": {"voice_after": 7.0}}

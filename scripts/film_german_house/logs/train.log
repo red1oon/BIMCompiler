@@ -1,0 +1,32 @@
+§TRAIN_CARD 2 video card02.mp4 ss=0 t=14.73 D=14.73 voice=11.521 voice_after=2.108 gain_db=6.8
+§TRAIN_FIT headline 52pt "Measure, then compare with what is printed"
+§TRAIN_CARD 3 video card03.mp4 ss=0 t=21.49 D=21.49 voice=14.573 voice_after=5.817 gain_db=7.3
+§TRAIN_CARD 6 video card06.mp4 ss=0 t=14.43 D=14.43 voice=5.143 voice_after=8.192 gain_db=6.6
+§TRAIN_CARD 10 text D=3.41 voice=2.314
+§TRAIN_VOICE_AT card=0 turn_start=8.15 (card play 0.80 + voice_after 7.00)
+§TRAIN_VOICE_AT card=1 turn_start=15.50 (card play 15.15 + voice_after 0.00)
+§TRAIN_VOICE_AT card=2 turn_start=24.79 (card play 22.33 + voice_after 2.11)
+§TRAIN_VOICE_AT card=3 turn_start=44.03 (card play 37.86 + voice_after 5.82)
+§TRAIN_VOICE_AT card=4 turn_start=60.51 (card play 60.16 + voice_after 0.00)
+§TRAIN_VOICE_AT card=5 turn_start=70.53 (card play 70.18 + voice_after 0.00)
+§TRAIN_VOICE_AT card=6 turn_start=86.74 (card play 78.19 + voice_after 8.19)
+§TRAIN_VOICE_AT card=7 turn_start=93.78 (card play 93.43 + voice_after 0.00)
+§TRAIN_VOICE_AT card=8 turn_start=103.96 (card play 103.61 + voice_after 0.00)
+§TRAIN_VOICE_AT card=9 turn_start=115.59 (card play 115.24 + voice_after 0.00)
+§TRAIN_VOICE_AT card=10 turn_start=125.03 (card play 124.68 + voice_after 0.00)
+§TRAIN_GUEST_CAPTIONS lines=0 cards=0
+§TRAIN_SUBS lines=23 file=/home/red1/.cache/film_german_house_work/voice/train_subs.ass
+§TRAIN cards=12 T=141.70 out=/home/red1/.cache/film_german_house_work/A_Scanned_House_Measured_EN_v1.mp4
+§TRAIN_SLOT 0 play=0.80-14.35 kicker="STEAMBOAT BILL, JR.  ·  1928"
+§TRAIN_SLOT 1 play=15.15-21.53 kicker="THE GERMAN HOUSE  ·  2D → 3D"
+§TRAIN_SLOT 2 play=22.33-37.06 kicker="ONE COMMAND"
+§TRAIN_SLOT 3 play=37.86-59.36 kicker="A SECOND OPINION"
+§TRAIN_SLOT 4 play=60.16-69.38 kicker="THE YELLOW LIST"
+§TRAIN_SLOT 5 play=70.18-77.39 kicker="KEEP OR SWITCH"
+§TRAIN_SLOT 6 play=78.19-92.63 kicker="ARRANGE  ·  CHECK"
+§TRAIN_SLOT 7 play=93.43-102.81 kicker="CONVERT"
+§TRAIN_SLOT 8 play=103.61-114.44 kicker="ROOMS  ·  THE WALK"
+§TRAIN_SLOT 9 play=115.24-123.88 kicker="UNSEEN HOUSES"
+§TRAIN_SLOT 10 play=124.68-128.10 kicker="STILL ON TRIAL"
+§TRAIN_SLOT 11 play=128.90-140.90 kicker="CREDITS"
+§TRAIN_LOUD I=-16.8 LUFS

@@ -24,3 +24,50 @@
 | 11 | — | **the last card** (FILM_NARRATION house style, 2026-11-16): headline *"Hard when doing without AI runtime"* (owner's words); **prior art, what this learned from** = only sources this lane READ, each with what was taken (to extract from PDF2BIM_VECTOR_PROBE / DXF2BIM records at build time: DIN 1356 notation §65, DIN 18101 door sizes §82.2 (e), DIN 4172 window widths §43.16, the makers' printed catalogues as evidence §D118 / §88; "not found in this search" where none; never "first" / "novel"); **credentials** = the PRs and witness verdicts behind each beat, read from the build's logs (e.g. page 12 / 0, W-S75c 7 / 0, W-S88 9 / 0, §89 / §90 PRs); the live guide link (HTTP 200 checked at build); the key-sound credit; *Steamboat Bill, Jr.* (1928), Reisner and Keaton, public domain; LICENCE block: MIT + red1org@gmail.com | — (shown, not voiced) | from the build log |
 **Decided (owner 2026-12-12):** title as is; **EN only**; beat 9 kept; nightly beat dropped.
 **Next = BUILD** (a long job; best in a fresh session: 'resume film' → this file): reuse the film-5 builder (`scripts/film_cutting_bloat/`) for cards + voice (Kokoro, local), split-screen capture headless (SwiftShader) of the Modeller / Viewer on `samples/german_house_scan`, real key-sound track, every number re-read from a fresh run's § lines, the card checks (fonts, width, guide link 200).
+
+## §BUILD SPEC v1 (2026-12-12, written before the builder; 'resume film' → owner: *"Its supposed to be a German House 2D"*)
+**Shape (the coordinator's details, owner: details within a feature are mine):** the film-5 card train (`train.py`: kicker · headline · framed picture · grey
+receipt). Beats 2, 3, 6, 7 = a SPLIT picture inside the frame: left the terminal (a REAL command typed with real key sounds, then its REAL output, captured
+from the command run in the work folder: never typed-in text), right the app. Beats 4, 5, 8 = the app alone. The voice starts after the return key
+(`train.py` gains `voice_after`: the card's own key track plays, the voice is delayed past it, both mixed). Builder `scripts/film_german_house/`.
+**Privacy:** the scan (4 pages) appears only as four BLANK page outlines marked "scan · private"; its file is linked as `DE-1.pdf` (the real file name
+carries a person's name), so no terminal line shows it. Every on-screen picture of the house is from the public `samples/german_house_scan` sheets.
+Check **§PRIV**: the terminal texts, cue sheet and card texts hold no word from the scan's file name or title block (grep; 0 hits).
+**The run on screen = the public sheets; the one-command run = the private scan, both 2026-12-12.** The fresh `scan2dxf.py` gives 6 of 7 sheets
+byte-identical to the public set; `plan_eg.dxf` differs by the §87 stair walls (the public copy predates §87 and was not republished), so every number
+on screen about the MODEL is measured on the public set (Convert 94 / 33 / 33, not §87's 100).
+**Numbers, one log each (`logs/`):** `scan2dxf.log` (steps, sheets, pages) · `checks.txt` (the reader's own lines: a printed chain read whole sums to its
+overall, `d=+0mm`; the void 2.253 vs printed 2.25) · `page.log` W-L41-PAGE (qualifies, blocking 0, accepted, Convert) · `kind.log` W-L59-PAGE with
+`KIND_P6=1` (Make it a door on window 36) · `rooms_walk.log` W-S75c (rooms, PLB, ELEC) · `catalogue_eight.log` + the 8 `page.log` / `emit.log` of the
+nightly's run (4 of 8 convert; 2 blocked at the gate with their rows named; 2 stopped by the reader, "wrote no masks"). `figures.py` parses them;
+the voice and the cards import figures, type none.
+**Beat 9 voice changes with the log:** "four of eight convert; each of the other four stops and says why" (2 gate rows + 2 reader stops = named).
+**Checks before the owner sees it:** the PLAYBOOK D 7 set (overflow, overlap, decode, black, silence, ASR per card) + K2 (no voice over typing, keys
+audible) + §PRIV + §FILM_GUIDE (`https://red1oon.github.io/BIMCompiler/DXF2BIMGuide/` HTTP 200) + a contact sheet I check.
+
+## §BUILD RESULT v1 (2026-12-12) — `~/Videos/A_Scanned_House_Measured_EN_v1_2026-12-12.mp4` (2:22, 12 cards) + `…_v1_phone.mp4` (6.3 MB)
+**Builder `scripts/film_german_house/`** (logs force-added in `logs/`): `take.js` (the Modeller headless on the public sheets, one CDP screencast + § marks +
+close-up stills) · `sheets.py` (the 7 public sheets drawn from their own entities; ezdxf refuses their LWPOLYLINEs) · `figures.py` · `gen_cues.py` ·
+`voice.py` / `voice_asr.py` · `compose.py` (split cards: real typed command + its real output | the take) · `train.py` (+ `voice_after`) · `film_checks.sh` ·
+`film_asr.py` (key phrases, K2 on a rebuilt voice-only track, §PRIV, §FILM_GUIDE) · `keys.py` (real eklee presses).
+**Rebuild:** `W=~/.cache/film_german_house_work` · `python3 -P scripts/pdf2bim/scan2dxf.py $W/DE-1.pdf $W/run/scan` (DE-1.pdf = a link to the private scan) ·
+the witnesses below into `$W/logs/` · `OO=<bim-ootb wt> node take.js $W/take` · `python3 sheets.py <ootb>/samples/german_house_scan $W/sheets` ·
+`python3 figures.py $W` → `gen_cues.py $W` → `PY voice.py $W/cues.json $W/voice` → `PY voice_asr.py $W/voice` → `python3 compose.py $W` → `gen_cues.py $W`
+(picks up the return-key times) → `TRAIN_WORK=$W/voice python3 train.py $W/cues.json <out>` → `film_checks.sh` → `PY film_asr.py <out> <train.log> $W`.
+**Numbers (all 2026-12-12, figures.json):** one command 36 steps (the storyboard's 34 was older), 4 pages → 7 sheets, 6 min 50 s (shown sped up); 2 printed
+chains read whole sum to their printed totals (12.490 / 11.990, d=+0mm), 75 left yellow; void 2.253 measured vs 2.25 printed · W-L41-PAGE 12 / 0, qualifies,
+0 blocking, 82 accepted, Convert 94 / 33 / 33 (public set; §87's 100 is the private set) · Arrange 37 steps · Make it a door on #36: windows 22 → 21, doors
+13 → 14, W-L59-PAGE 10 / 0 with P6 · rooms 8, page Walk ALL: ELEC 42, ACMV 8, 0 provisional (FP 5 provisional) · W-S75c 7 / 0 · catalogue 4 of 8 convert,
+2 blocked at the gate (rows named), 2 stopped by the reader ("wrote no masks") = 8.
+**Witnesses (logs/*.log, read):** decode 0 · black none · t == D on every video card · `§FILM_ASR_SUMMARY 12/12` · `§K2_VERDICT PASS` (3 typed cards, voice-only
+track silent while typing, keys peak −9 dBFS) · `§PRIV PASS` · `§FILM_GUIDE http=200` · −16.8 LUFS · contact sheet checked. **One silence > 2 s outside the
+credits: the opening Keaton clip (0–8 s), silent by the storyboard (the voice comes after the fall).** Take: 0 page errors; its outside requests are the
+published library (OCI) only.
+**Choices made in the build (the coordinator's, said here):** the card train with split pictures inside the frame (not a full-frame split); the scan shown as
+four blank page outlines; `| grep | cut -c1-100` on the witness line so the half-width terminal shows real, unmodified output; the roof hidden in the picture
+only (beat 8) to see the walked items; the yellow list and the #36 switch as close-up stills of the real panel (the kind row cannot be scrolled into view
+without sliding the whole panel).
+**Found while building (not fixed here):** (1) W-L59-PAGE P1-P5 failed on a stale handle (garage door 70 → 72 after the sample regen) — FIXED, bim-ootb
+#3963. (2) The page's Walk ALL offers no PLB row for this house (the drawing's 9 fixtures are already PLB), while the node walk W-S75c places PLB 3: page and
+node disagree — for 'resume walker'. (3) W-DW-SSCOLS (`witness_dw_scan_house_walk.js`) W2 / W3 fail because the house now HAS rooms (the witness predates
+§84) — a stale witness. (4) The public sample predates §87 (6 EG stair walls): republishing it is a separate decision.

@@ -1,0 +1,22 @@
+§GATE {"ok":true,"verdict":"qualifies","blocking":0,"accepted":82,"adv":["GAP:door_defaulted","GAP:gable_window_defaulted","GAP:heights_defaulted","GAP:kind_inferred","GAP:roof_sheet_defaulted","GAP:room_inferred","GAP:room_inferred","GAP:slab_derivation_superseded","GAP:type_defaulted","GAP:type_unbound","GAP:type_unbound","GAP:type_unbound","GAP:type_unbound","GAP:type_unbound","GAP:type_unbound","GAP
+§DXF-LIB source=oci sha=ca2eefeaaa93 shards=31 families=17 passes=2 trial_blocking=0 family_ids=DEWP_D1010_1010x2275,DEWP_D1010_1010x2295,DEWP_D1135_1135x2275,D
+§PASS P1 the scan sheets open and the gate qualifies  blocking=0 accepted=82 advisory has superseded=true
+§PASS P10 §L41 Accept all (offered=false) leaves the set qualified and Convert enabled  {"ok":true,"verdict":"qualifies","blocking":[],"convertDisabled":false}
+§CONVERTED {"ins":94,"cuts":33,"fills":33}
+§PASS P2 Convert builds, no hard fail and no refusal  {"ins":94,"cuts":33,"fills":33}
+§CANVAS fill meshes {"fills":33,"windows":20,"meshes":20,"see":20,"op":[0.1]}
+§PASS P9 §L45 the canvas draws every window fill see-through  {"fills":33,"windows":20,"meshes":20,"see":20,"op":[0.1]}
+§VDB classes {"IfcCurtainWall":2,"IfcDoor":13,"IfcOpeningElement":33,"IfcRoof":2,"IfcSanitaryTerminal":9,"IfcSlab":4,"IfcStairFlight":1,"IfcWall":41,"IfcWindow":22} slabs z [[2.63,2.855],[2.5,2.785],[-0.285,0],[-0.275,0]]
+§PASS P3 Export ▸ Viewer database is on the menu; its DB = the inserts + one IfcOpeningElement per cut  menu=true elements_meta=127 inserts=94 openings=33 cuts=33
+§PASS P5 the DB carries the house ground slab, z -0.275..0  4 slabs
+§PASS P11 §L48 every wall body is a line (bbox min side <= 0.6 m), none a block over the storey  43 walls; blocks=[]
+§VDB glass rows=24 alpha=[0.1] | other rows=70 alpha<1=0
+§PASS P7 §L45 every IfcWindow / IfcCurtainWall row is see-through (alpha < 1), every other row opaque  glazed 24/24, other opaque 70/70
+§VDB fixtures rows=9 marks=9 @FIXTURE=wc,90@(1.93,-4.86) d=0.000 @FIXTURE=basin,90@(2.71,-4.86) d=0.000 @FIXTURE=wc,0@(2.38,-4.55) d=0.000 @FIXTURE=basin,270@(10.48,-4.81) d=0.000 @FIXTURE=basin,270@(11.19,-4.81) d=0.000 @FIXTURE=bath,90@(11.43,-7.43) d=0.000 @FIXTURE=wc,90@(10.07,-7.28) d=0.000 @FIXTURE=basin,90@(1.79,-7.25) d=0.000 @FIXTURE=basin,90@(2.49,-7.25) d=0.000 | z0=[2.86,0]
+§PASS P8 §L46 one IfcSanitaryTerminal per @FIXTURE mark, inside the house, on a storey floor, its back within 0.1 m of its mark  rows=9 marks=9 max mark distance=0.000 inside=true onFloor=true
+§PASS P6 §L43 the DB carries the stair: one IfcStairFlight  IfcStairFlight=1
+§VDB kept /home/red1/.cache/film_german_house_work/run/sample_set.db bytes=1404928
+§VIEWER DONE — STD 94 elements (0 instanced groups). 1 building(s) rendered. 🇺🇸 English (US) — change in ⚙ | viewer page errors=0
+§PASS P4 the Viewer opens the exported database as the building  DONE — STD 94 elements (0 instanced groups). 1 building(s) rendered. 🇺🇸 English (US) — change in ⚙
+§PASS E 0 page errors (Modeller and Viewer)
+§RESULT judged=12 fails=0 PASS

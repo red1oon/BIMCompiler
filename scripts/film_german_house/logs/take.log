@@ -1,0 +1,45 @@
+§TAKE_MARK page_ready ts=1797045794.440 frame=6
+§TAKE_MARK open_click ts=1797045795.568 frame=13 {"sheets":["elev_E.dxf","elev_N.dxf","elev_S.dxf","elev_W.dxf","plan_eg.dxf","plan_og.dxf","roof.dxf"]}
+§TAKE_MARK opened ts=1797045809.918 frame=167 {"ok":true,"verdict":"qualifies","blocking":0,"accepted":82,"advisory":151,"yellow_codes":["GAP:door_defaulted","GAP:gable_window_defaulted","GAP:heights_defaulted","GAP:kind_inferred","GAP:roof_sheet_defaulted","GAP:room_inferred","GAP:slab_derivation_superseded","GAP:type_defaulted","GAP:type_unbo
+§TAKE_MARK arrange_start ts=1797045810.003 frame=168
+§TAKE_MARK arrange_end ts=1797045826.331 frame=318 {"steps":37}
+§TAKE_MARK gate ts=1797045826.430 frame=319 {"ok":true,"verdict":"qualifies","blocking":0,"accepted":82,"advisory":151,"yellow_codes":["GAP:door_defaulted","GAP:gable_window_defaulted","GAP:heights_defaulted","GAP:kind_inferred","GAP:roof_sheet_defaulted","GAP:room_inferred","GAP:slab_derivation_superseded","GAP:type_defaulted","GAP:type_unbo
+§TAKE_MARK yellow ts=1797045828.148 frame=335 {"rows":151,"panel":{"id":"dm-body","x":529,"y":101,"w":372,"h":816.625},"first":["GAP:door_defaulted","GAP:gable_window_defaulted synth.gable.window.width,synth.gable.window.height,synth.gable.window.below_ridge=undefined (undefined)","GAP:heights_defaulted window.height=1.2 (default)","GAP:kind_in
+§TAKE_STILL yellow_0 {"x":528,"y":60,"width":374,"height":942}
+§TAKE_STILL yellow_33 {"x":528,"y":60,"width":374,"height":942}
+§TAKE_STILL yellow_66 {"x":528,"y":60,"width":374,"height":942}
+§TAKE_STILL yellow_100 {"x":528,"y":60,"width":374,"height":942}
+§TAKE_STILL yellow_verdict {"x":528,"y":60,"width":374,"height":942}
+§TAKE_MARK yellow_scrolled ts=1797045863.876 frame=614
+§TAKE_MARK door36_located ts=1797045866.283 frame=642 {"sheet":"plan_eg.dxf","segs":4,"centre":[12.307500000000001,-6.0112,0]}
+§TAKE_STILL door36_strip {"x":541,"y":347,"width":360,"height":137}
+§TAKE_MARK door36_before_click ts=1797045867.460 frame=656 {"button":"Make it a door","rect":{"x":840.984375,"y":387.03125,"w":48.234375,"h":56.53125,"strip":"DIV"}}
+§TAKE_STILL door36_after {"x":528,"y":60,"width":374,"height":942}
+§TAKE_MARK door36_after ts=1797045874.405 frame=736 {"button":"Make it a door","user_marks":["plan_eg.dxf:@KIND=door@12307.5,-6011.2"],"evidence_row":{"x":544,"y":387.03125,"w":132,"h":14.171875},"ok":true,"verdict":"qualifies","blocking":0,"accepted":82,"advisory":152,"yellow_codes":["GAP:door_defaulted","GAP:gable_window_defaulted","GAP:heights_def
+§TAKE_MARK convert_click ts=1797045874.696 frame=737
+§TAKE_MARK converted ts=1797045879.561 frame=767 {"last":{"inserts":94,"cuts":33,"fills":33},"op_classes":{"IfcWall":41,"IfcCurtainWall":2,"IfcSlab":4,"IfcRoof":2,"IfcWindow":21,"IfcStairFlight":1,"IfcDoor":14,"IfcSanitaryTerminal":9,"IfcSpace":8},"libline":"§DXF-LIB source=oci sha=ca2eefeaaa93 shards=31 families=17 passes=2 trial_blocking=0 famil
+§TAKE_PANELS []
+§TAKE_MARK orbit_start ts=1797045880.606 frame=772 {"c":[3.2352499961853027,-5.994999915361404,4.128499910235405],"r":21.00997452735901}
+§TAKE_MARK orbit_end ts=1797045892.502 frame=808
+§TAKE_MARK exported ts=1797045893.698 frame=812 {"elements":127,"bytes":1404928}
+§TAKE_MARK db_open_click ts=1797045894.857 frame=815
+§TAKE_MARK db_opened ts=1797045901.077 frame=837 {"rooms":0,"group":85}
+§TAKE_MARK walk_offer ts=1797045901.339 frame=838 {"discs":["ARC","PLB","ARC","PLB","ARC","PLB","ARC","__ALL__","ACMV","ELEC","FP"]}
+§TAKE_MARK walk_click ts=1797045901.579 frame=839
+§TAKE_MARK walk_done ts=1797045908.356 frame=860 {"done":true,"walks":{"ACMV":{"all":8,"prov":0},"ELEC":{"all":42,"prov":0},"FP":{"all":5,"prov":5}}}
+§TAKE_HIDE_ROOF {"roof_rows":2,"fids":2,"hidden":2}
+§TAKE_MARK walk_inside ts=1797045914.529 frame=874 {"roof_rows":2,"fids":2,"hidden":2}
+§TAKE frames=875 span_s=120.8 marks=22
+§TAKE_OUTSIDE requests=37 https://objectstorage.ap-kulai-2.oraclecloud.com
+§TAKE_ERRORS page=0
+  page: §DXF-KIND plan_eg.dxf switched=[] inferred=["72:door","32:window","33:window","36:window","56:window"] stated=[] unmatched=0 ambiguous=0 conflict=0
+  page: §DXF-KIND plan_eg.dxf switched=[] inferred=["72:door","32:window","33:window","36:window","56:window"] stated=[] unmatched=0 ambiguous=0 conflict=0
+  page: §DXF-LIB source=oci sha=ca2eefeaaa93 shards=31 families=17 passes=2 trial_blocking=0 family_ids=DEWP_D1010_1010x2275,DEWP_D1010_1010x2295,DEWP_D1135_1135x2275,DEWP_D5010d240_5010x2005,DEWP_D885_885x22
+  page: §DXF-KIND plan_eg.dxf switched=[] inferred=["72:door","32:window","33:window","36:window","56:window"] stated=[] unmatched=0 ambiguous=0 conflict=0
+  page: §DXF-KIND plan_eg.dxf switched=[{"handle":36,"from":"window","to":"door","source":"stated"}] inferred=["72:door","32:window","33:window","56:window"] stated=["36:door"] unmatched=0 ambiguous=0 conflic
+  page: §DXF-KIND-EVIDENCE plan_eg.dxf handle=36 window->door source=elevation measured z 0..2.275 above the floor
+  page: §DXF-KIND plan_eg.dxf switched=[{"handle":36,"from":"window","to":"door","source":"stated"}] inferred=["72:door","32:window","33:window","56:window"] stated=["36:door"] unmatched=0 ambiguous=0 conflic
+  page: §DXF-KIND-EVIDENCE plan_eg.dxf handle=36 window->door source=elevation measured z 0..2.275 above the floor
+  page: §DXF-LIB source=oci sha=ca2eefeaaa93 shards=31 families=17 passes=2 trial_blocking=0 family_ids=DEWP_D1010_1010x2275,DEWP_D1010_1010x2295,DEWP_D1135_1135x2275,DEWP_D1510_1510x2275,DEWP_D5010d240_5010x
+  page: §DXF-KIND plan_eg.dxf switched=[{"handle":36,"from":"window","to":"door","source":"stated"}] inferred=["72:door","32:window","33:window","56:window"] stated=["36:door"] unmatched=0 ambiguous=0 conflic
+  page: §DXF-KIND-EVIDENCE plan_eg.dxf handle=36 window->door source=elevation measured z 0..2.275 above the floor
