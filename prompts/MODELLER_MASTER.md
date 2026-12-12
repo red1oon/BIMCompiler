@@ -43,8 +43,13 @@ extracted catalog/BOM libraries — and is MOULDED (stretch, slide, cut, copy, h
   question: rebind from the extraction source in the restored BOM libraries; what cannot be rebound stays unavailable).
 - Insert-with-opening = place a COPY of an existing authored door/window (any source) into a wall, cutting its opening.
 - The slide witness's sketched-wall case (S8 plain-extrude) is not a priority case.
-**Out of scope (do not list as gaps):** from-scratch wall drawing, type/family editing, dimension constraints, stair/railing/
-curtain generators, documentation sheets, generative layout from constraints (red1 2026-10-02 — see row 40).
+**✅ AMENDED 2026-12-12 (owner: *"if gate (c) is getting on to strengthen the storyline, why not?"*, answering bim-ootb
+`SPEC_DESIGNER_PARITY.md` §8):** **drawing is in scope when it uses a type taken from an authored model, or values the user typed;
+the old sketch tool stays a placeholder (lifebelt).** So wall by line/arc, classed floors/ceilings/roofs, parameter edits after
+placing, and "edit the type, every instance follows" as one row are IN scope (spec: bim-ootb `prompts/SPEC_DESIGNER_PARITY.md`, film
+gate (c)). The harvest stays at the centre: the palette is filled from the user's own authored models.
+**Out of scope (do not list as gaps):** ~~from-scratch wall drawing, type/family editing~~ (amended above), dimension constraints,
+stair/railing/curtain generators, documentation sheets, generative layout from constraints (red1 2026-10-02 — see row 40).
 **Queue, in order (decided 2026-09-27):** (a) §SLIDE-REAL-WALLS Phase B (in progress) · (b) §IFC-EXPORT-DEPTH — the OUT half is
 thin today (products carry geometry + class only) · (c) IN-check: open a third-party IFC locally and measure that its
 openings/fills/storeys survive · (d) insert-with-opening · (e) §SLOPE-HANDLES · (f) row 14 catalog rebind from the restored
