@@ -22,6 +22,15 @@ Strategy amended for (c), owner 2026-12-12 (MODELLER_MASTER §STRATEGY).
   "of a chosen type"), "a moved wall carries its doors" (W-LINK-RIDE), "delete a wall and its doors go with it, one undo"
   (W-DELETE-HOST). Needs: a Part I chain witness = W-DESIGNER-CHAIN steps 2, 4–9 with a typed new type instead of the palette and the
   door copied from the model (≈ 1 h [E]); every Part I sentence tied to one of its `§DP-*` lines.
+- **✅ Part I chain witness BUILT (bim-ootb #3975, SPEC_DESIGNER_PARITY §6a, `modeller/tests/witness_designer_chain.js`):** Duplex online +
+  offline 21/0; it caught the §2/§4 seam on the pre-#3973 code. **What each building can carry on camera (measured 2026-12-13):**
+  - **Hospital** (the teaser, 7,362 elements): walls snapping to its outline, floor, hip roof, h=3.2, Edit type, undo — 8/0. NOT on Hospital:
+    Copy into wall / delete-host (its doors carry no authored opening: `source-no-opening`) and the IFC export (752 MB of triangles).
+  - **Duplex**: everything in Part I incl. the door copy, delete-host, IFC export + re-open, and the offline run.
+  - Per-step ms (headless, this rig): Duplex walls 39 · floor 19 · roof 47 · h=3.2 85 · type 92; Hospital walls 380 · floor 55 · roof 204 ·
+    h=3.2 112 · type 115. F9 numbers on screen = a re-run on the RECORDING machine (`BLDG=Hospital PHASES=A EXPORT=0`), named with building + machine.
+  - Recording tip found by the witness: after selecting something far away on Hospital, wait for the camera to stop before the next click
+    (the zoom flight is cancelled by a click and the click lands from mid-flight).
 - **Part II — your own models become the palette:** F7 and F2 as written ("a door of a chosen type"), after SPEC_DESIGNER_PARITY §5.
 - **✅ Teaser decided (owner 2026-12-12: "Yes"):** Part I's teaser draws the wall line SNAPPING to Hospital's own outline — built,
   bim-ootb #3974 (SPEC_DESIGNER_PARITY §1b WALL-SNAP, W-WALL-SNAP 5/0 on Hospital: corner snap on a wall-mesh vertex, face snap on the
