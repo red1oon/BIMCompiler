@@ -458,6 +458,14 @@ before and after; the shipped `§` lines are read first (PRIMAL LAW 3); visual c
   the stale local monolith (2 May, no geometry table — loaded nothing). LTU's largest remaining item is its **615.3 MB geometry DB**:
   above the viewer's own 400 MB cache cap (`§CACHE_WRITE_SKIP_TOO_LARGE`), so never cached → every visit re-fetches it and WI-4
   correctly skips the drop.
+- **§MODELLER-MEM — RAISED 2026-12-12 (owner: "good, sure", from the Modeller session): its step 1, a Modeller `§MEM_LEDGER` on a real
+  building, is next in this lane's queue after the open items above.** Why: the Modeller's very-large-model limit is now its main gap vs
+  installed apps and That Open's 572K claim (BIMCompiler `MODELLER_MASTER.md` §TOP-PARITY BIG PICTURE + handoff 2026-12-12b). Measured by
+  the Modeller session: Terminal open = 177 MB JS heap (GC'd, `Runtime.getHeapUsage`), which EXCLUDES ArrayBuffer stores, while its scene
+  holds 9.6 M vertices (≈ 1.6 GB at this file's 0.17 GB / M fit [E]); page open 8.7 MB JS / 11 MB heap (`BROWSER_BOOT_WEIGHT.md`
+  §MEASURED 2026-12-12). Already fixed on the Modeller side today: removed meshes now disposed (W-FOLD-GPU), per-fold OCCT seed leak
+  (seed cache, bim-ootb #3946). Lessons from this file to carry over: WI-1 (free CPU copies after upload), WI-4 (close the geo DB; lead
+  `open_building_db.js:27` `_buf`), and the §BATCH_APPEND regression (×1.5 slack + 32-bit indices) before any Modeller batching.
 - **§MODELLER-MEM — queued for later (owner 2026-12-11; pointer in `MODELLER_MASTER.md` §NEXT (e)).** Nothing above reaches the
   Modeller: its own loader, no `streaming.js` / `scene.js` (`modeller/modules.json` lists 12 viewer files, none of the memory ones;
   the shared `clash_narrow.js` change is a no-op there — it tests for viewer-only helpers). Leads from a code read, all UNVERIFIED:
