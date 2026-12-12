@@ -128,6 +128,7 @@ C3 lands with the REPLACE verb.
    GEOM_TYPE_OVERRIDE, needs its own spec first; the owner has not yet ruled §AUTHOR-FEASIBILITY's strategy question — ask before (c)).
    Already film-worthy today: 17 ms edits, doors riding walls, one-row history, signed undo, offline, copy-into-wall, BCF import,
    source-shape export. Film rules: FILM_NARRATION.md PLAYBOOK, split screen + real key sounds.
+   **(c) SPEC WRITTEN 2026-12-12** (owner: *"Main excitement is towards a film to declare we have great parity"* = go-ahead): bim-ootb `prompts/SPEC_DESIGNER_PARITY.md` (bim-ootb #3966) — GEOM_WALL / SLAB / ROOF, GEOM_PARAM, types as one row, palette from the user's IFC, film claims F1–F11; one owner question (§8: does (c) amend §STRATEGY's out-of-scope line?).
 6. Then the queue below (§IFC-EXPORT-DEPTH, §SLOPE-HANDLES, row-14 rebind); §TOP-PARITY BIG PICTURE says the remaining parity risk is the Modeller canvas memory/draws at 30K+ (perf lane §MODELLER-MEM).
 
 ## ▶ §RESUME 2026-12-11 (superseded by 2026-12-12 above) for "resume modeller" (topmost; supersedes the §NEXT 2026-12-11 queue note below, which is DONE)
