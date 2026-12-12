@@ -106,3 +106,9 @@ own zoom centre · Ambience 100 V2 / 88 V2: the reader's own lines ("overall siz
 **Checks:** decode 0 · black none · t == D · −16.6 LUFS · contact sheet checked. **Silence after the opening line is by the owner's direction (captions only).**
 **Found:** a small house is drawn by the Viewer as storey BATCHES (`userData.isBatched`, no guid): framing by guid finds nothing (ps_bake frames on both).
 On Compact 60 the page's Walk ALL offers PLB (6 placed); on the German house it does not (§BUILD RESULT v1 finding 2).
+
+## §PS v2.1 VOICE-OVER (2026-12-12) — `~/Videos/Postscript_Unseen_Houses_EN_v2.1_VO_2026-12-12.mp4` + `…_phone.mp4`
+Owner: *"can u voice over some narrative summing up what is shown, without redoing the film?"* · *"u need not add any more caption or wordings … because
+there is enough labelling in it to read off"*. `ps_vo.py`: 8 lines (F / M, Kokoro), one inside each segment (times from ps_train.log + ps_splice.log), mixed
+onto v2's own audio; the picture is a stream COPY (`§VO_PICTURE identical to v2`), no subtitle track. `§VO` every line FITS its segment, `§VO_OVERLAP none`,
+`ps_vo_asr.py` `§VO_ASR_SUMMARY 8/8`. Reworded after ASR: "says why" (heard "says Y") → "tells you why"; "Two stop" (heard "To stop") → "The last two stop".
