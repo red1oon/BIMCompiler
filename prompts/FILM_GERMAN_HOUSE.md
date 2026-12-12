@@ -122,6 +122,12 @@ blocked houses, the two reader stops, credits), unchanged.
 **Checks:** `§SPLICE_DONE` 61.23 s = the parts' sum · decode 0 · black none · contact frames checked (one fix: v1's next card peeked into the opening → rendered alone).
 **Found:** a visible ground plane takes Measure's right-click (a storey card, "Unknown, 4 elements") — the card must be opened before the ground is shown.
 
+## §PS v2.1 VOICE-OVER (2026-12-12) — `~/Videos/Postscript_Unseen_Houses_EN_v2.1_VO_2026-12-12.mp4` + `…_phone.mp4`
+Owner: *"can u voice over some narrative summing up what is shown, without redoing the film?"* · *"u need not add any more caption or wordings … because
+there is enough labelling in it to read off"*. `ps_vo.py`: 8 lines (F / M, Kokoro), one inside each segment (times from ps_train.log + ps_splice.log), mixed
+onto v2's own audio; the picture is a stream COPY (`§VO_PICTURE identical to v2`), no subtitle track. `§VO` every line FITS its segment, `§VO_OVERLAP none`,
+`ps_vo_asr.py` `§VO_ASR_SUMMARY 8/8`. Reworded after ASR: "says why" (heard "says Y") → "tells you why"; "Two stop" (heard "To stop") → "The last two stop".
+
 ## ▶ STATUS (2026-12-12, final) — `~/Videos/A_Scanned_House_Measured_EN_v2_with_postscript_2026-12-12.mp4` (3:23) + `…_phone.mp4` (10.4 MB)
 Owner: *"good, append it to the main film, remove redundant work clip/films"*. = main v1 (2:22) + postscript v2.1 (1:01), concatenated (re-encoded once):
 duration 202.92 s = 141.71 + 61.23 (within a frame), decode 0, black none, −16.9 LUFS, join frames checked (credits slide out, postscript slides in).

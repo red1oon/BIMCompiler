@@ -1,0 +1,11 @@
+§VOICE_DONE cards=8 total=27.4s
+§VO line=0 F start=6.84 dur=2.60 end=9.44 window=6.54-11.54 FITS | Four of the eight convert. Here they are in the Viewer.
+§VO line=1 M start=11.84 dur=3.47 end=15.31 window=11.54-16.54 FITS | Measure is on: volume, floor and height, from the model.
+§VO line=2 F start=16.84 dur=3.19 end=20.03 window=16.54-21.54 FITS | Outside first, then in at eye height, by day or by night.
+§VO line=3 M start=21.84 dur=2.77 end=24.61 window=21.54-26.54 FITS | Each house was built from its catalogue plan alone.
+§VO line=4 M start=27.64 dur=4.91 end=32.55 window=27.34-37.93 FITS | Two are blocked at the gate. Each blocking row zooms to the marking that stops it.
+§VO line=5 F start=39.03 dur=4.81 end=43.84 window=38.73-49.31 FITS | Ambience 77 V2: eleven rows, openings the walls cannot host.
+§VO line=6 M start=50.41 dur=3.67 end=54.08 window=50.11-54.61 FITS | The last two stop at the reader: no overall size to read.
+§VO line=7 F start=55.71 dur=1.98 end=57.69 window=55.41-60.41 FITS | Four of eight, and each one tells you why.
+§VO_OVERLAP none
+§VO_DONE /home/red1/.cache/film_german_house_work/Postscript_Unseen_Houses_EN_v2_VO.mp4 lines=8 (picture copied, voice mixed, no subtitles)
