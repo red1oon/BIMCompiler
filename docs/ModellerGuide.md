@@ -217,8 +217,72 @@ facing automatically. Undo removes it exactly.
 
 ![After the click — the component placed on the grid as a signed operation](img/modeller/insert-placed.png)
 
-### Sketch → Extrude — draw a wall
+### Wall — draw walls by line, polyline, rectangle or arc
+*Commits one `GEOM_WALL` row per wall, all in ONE gesture (one Ctrl+Z).*
+
+1. Tap **Wall**. A shape button appears next to it: **Line → Polyline → Rectangle → Arc** (click to change).
+2. Type the **thickness** (`t m`) and **height** (`h m`), or pick a **wall type** from the list beside them (see [Wall types](#wall-types-edit-the-type-once-every-wall-follows)).
+3. Click on the grid:
+   - **Line** — the start, then the end.
+   - **Polyline** — click points; **Enter** ends the chain, a click on the first point closes it (every corner mitred).
+   - **Rectangle** — two opposite corners: four walls, mitred.
+   - **Arc** — the centre, the start, then the end direction: one curved wall.
+4. For an exact wall, type a **length** (`len m`) and a **direction** (`∠°`, degrees from +x) and press **Enter**: the next point lands there.
+
+![The Wall tool — a closed rectangle of four walls, one gesture](img/modeller/wall-draw.png)
+
+The floating dimension shows the length of the wall the next click would make. A drawn wall is a real `IfcWall` on
+export, and a door or window can be copied into it (below). What the tool refuses, it says, and nothing is written: a
+zero-length segment, a polyline that crosses itself, an arc thicker than its radius.
+
+**Known limits:** walls from separate gestures that overlap fail on **Save** (draw a closed outline as ONE chain);
+no doors into curved walls; walls are drawn at the level (no storey picker yet).
+
+### Slab — floors, ceilings and flat roofs
+*Commits one `GEOM_SLAB` row; the kind is a field of the row, so each leaves the file as what it is.*
+
+1. Tap **Slab**. Two buttons appear: the **kind** (**Floor → Ceiling → Flat roof**) and the **shape** (**Outline → Rectangle → Pick walls**).
+2. Type the **thickness**. A ceiling or flat roof also needs the **height of its underside** above the level.
+3. Draw the boundary:
+   - **Outline** — click the corners; a click on the first corner closes it.
+   - **Rectangle** — two opposite corners.
+   - **Pick walls** — click one wall of a closed chain you drew: a floor or ceiling takes the inner face line, a flat roof the outer one. Nothing is written to the walls.
+
+![A floor picked from a closed chain of drawn walls](img/modeller/slab-floor.png)
+
+On export a floor is an `IfcSlab` FLOOR, a ceiling an `IfcCovering` CEILING, a flat roof an `IfcSlab` ROOF. An
+outline that does not close, crosses itself or has no area is refused with the reason.
+
+### Roof — a pitched roof from its outline
+*Commits one `GEOM_ROOF` row.*
+
+1. Tap **Roof**, type the **thickness**, the **pitch** (degrees, up to 75), the **overhang** and the **eaves height**.
+2. Draw a convex outline (**Outline**, **Rectangle** or **Pick walls**, as for a slab).
+3. Every edge starts as a slope. Click an edge to make it a **gable** (click again: slope).
+4. Press **Enter**: the roof is placed — hip, gable or shed, named from the edges you marked.
+
+![A hip roof on the same chain of walls](img/modeller/roof-hip.png)
+
+On export it is an `IfcRoof` with its type (HIP_ROOF, GABLE_ROOF, SHED_ROOF). Non-convex roofs are not supported.
+
+### Copy into wall — a door or window with its own opening
+*Commits ONE gesture: `GEOM_INSERT` (the copy) + `GEOM_CUT` (its opening) + `GEOM_LINK` (the copy belongs to the wall).*
+
+1. Select a door or window — on an opened building or one you placed. The **Copy into wall** button turns on.
+2. Tap it, then click a wall at the point the copy should go.
+
+![A door copied into a drawn wall — the opening cut with it](img/modeller/copy-into-wall.png)
+
+The copy takes the wall's facing, its hole is cut through, and from then on it moves with the wall. It is refused
+when the opening would run past the wall's end, overlap another opening, or land on a curved wall, a slab or
+anything that is not a wall. On export it adds its own `IfcOpeningElement`, `IfcRelVoidsElement` and
+`IfcRelFillsElement`.
+
+### Sketch → Extrude — a free-form solid (placeholder)
 *Commits `GEOM_EXTRUDE_POLY` (a real occt B-rep solid).*
+
+For walls, floors and roofs use the tools above: they write the element as what it is. Sketch → Extrude stays for a
+shape no tool covers. Its solid is a placeholder, and exports as a wall.
 
 1. Tap **Sketch** and click **≥3 points** on the grid to lay a closed profile.
 2. Set the **depth**, then tap **Extrude**.
@@ -308,6 +372,47 @@ restores it.
 
 ---
 
+## Change what you placed — dimensions and types
+
+Every change below is **one signed row** in the history and **one Ctrl+Z**, however many elements it moves.
+Doors and windows stay in their holes.
+
+### Change a dimension after placing
+*Commits one `GEOM_PARAM` row.*
+
+1. Select ONE element you drew (a wall, or a sketched solid).
+2. In the field marked `h=3.2`, type what to change and press **Enter**:
+   `h=3.2` (height), `t=0.25` (thickness), `z=0.1` (base), `j=left|centre|right` (a wall's justification).
+
+![A drawn wall raised from 3 m to 3.2 m — its door stays in its hole](img/modeller/param-edit.png)
+
+Measured: a height or thickness change on a wall holding a door lands in under 0.1 s. Refused, with the reason and
+nothing written: a height below a door's top, a wall too thin for its door, a base move on a wall that holds
+openings (use **Move**, which carries them), a value that is not a change.
+
+### Wall types — edit the type once, every wall follows
+*A type is one `GEOM_TYPE` row; an edit of the type is one `GEOM_TYPE_OVERRIDE` row; a change of type is `GEOM_RETYPE`.*
+
+**Draw with a type.** In the Wall tool, the list beside `t` and `h` offers this model's wall types, **+ new type…**,
+or **no type**. A new type takes a name and either one thickness or its **layers**, outside to inside
+(`0.1, 0.05, 0.1` or `brick:0.1, insulation:0.05`); its height becomes the type's default. The type is written in
+the same gesture as its first walls, so one Ctrl+Z removes both.
+
+**Edit the type.** Select any wall of the type. In the field marked `type: layer1=0.12`, type the change and press
+**Enter**: `layer1=0.12` (a layer's thickness), `t=0.25` (a type without layers), `h=3.4` (its default height),
+`name=Ext 300`. Every wall of that type follows. A wall that set its own height keeps it.
+
+![One type edit: every wall of the type is thicker — one row in the history](img/modeller/type-edit.png)
+
+**Change type.** Select one or more walls and pick another type from the list beside it: one gesture, one Ctrl+Z.
+A door cannot take a wall type.
+
+Measured (headless test machine): one type edit moved 10 walls in 44 ms, 100 in 121 ms, 1,000 in 0.95 s — always one
+row. On export each type is an `IfcWallType` with its walls tied to it (`IfcRelDefinesByType`) and its layers as an
+`IfcMaterialLayerSet`, checked by IfcOpenShell.
+
+---
+
 ## Transform
 
 Every transform below — move, scale, rotate, grid-stretch, delete — commits as one signed operation in
@@ -339,6 +444,10 @@ mid-drag instead of only after.
 1. Select an element to raise the transform gizmo.
 2. Drag an **axis arrow** (X/Y/Z, grid-snapped) — or nudge with the arrow keys for a free move.
 3. Release to commit. A moved host **drags its hosted fillings** (a door rides its wall); undo is exact to the micron.
+
+A wall move is written as **one row**, however many doors and windows it carries: they follow on screen, worked out
+from the wall's links, instead of each writing its own row. A history saved before this change folds to the same
+scene. Measured on Duplex: a move lands in about 17 ms; on a 35,552-element building in 0.1–0.2 s.
 
 ![Move engaged on a selected element — dragging the X arrow moves it on that axis only (the commit is X-only, exact, reversible)](img/modeller/move-gizmo.png)
 
@@ -475,8 +584,12 @@ byte-exact. Checked end-to-end the same way.
 ### Delete
 *Soft-deletes from the signed log (reversible).*
 
-1. Select the feature — its children (hosted fillings) come along.
-2. Tap **Delete** (or press `Del`).
+1. Select the feature — its children (hosted fillings) come along. Deleting a **wall** deletes the doors and
+   windows it hosts and their holes with it, in ONE history entry.
+2. Tap **Delete** (or press `Del`). When hosted parts went too, a note says what (for example
+   `Deleted wall + 2 doors, 1 window`) with an **Undo** button; **Ctrl+Z** does the same.
+
+![A wall that held a door, deleted — the note says what went with it, with Undo](img/modeller/delete-host.png)
 3. The feature hides from the model — the signed payload is never rewritten, so the chain stays valid. Delete is now a real node in the history tree, so **Undo** (`Ctrl+Z`) — not Redo — brings it back exactly; `Ctrl+Y` right after a delete is a no-op (there's nothing ahead of it to redo), and a further `Ctrl+Y` after undoing re-applies the delete.
 
 ![Delete — the selected feature removed; Undo restores it](img/modeller/delete-gone.png)
@@ -584,6 +697,13 @@ on existing content refuses cleanly (zero ops); a held product hint reaches a re
 scanning with the tool's own validity check and commits one `GEOM_MOVE`, the dragged mesh's rendered centre
 landing on the exact committed delta; the same grab dropped onto another element's real box refuses the
 commit and leaves the mesh exactly where it started.
+
+#### Slide a door or window along its wall
+
+With **Drag Item**, grab a door or window of an opened building: it slides only **along its own wall**, and its hole
+moves with it — one gesture (the move + the hole's move), one Ctrl+Z. Works on every door and window of Duplex (36 on
+18 layered walls; each layer of the wall is cut, not a box around it) and on SampleCastle's walls where the wall's own
+opening allows it. A slide that would leave the wall is refused.
 
 ![Item Drag armed on Duplex — a real fixture grabbed and dragged to a wall face; the status line reads "valid drop — release to commit" as the live preview tints green](img/modeller/item-drag.png)
 
@@ -978,6 +1098,12 @@ scales with length. A plain **move** changes no quantity, so it reads `+0.00`. T
 would need a whole-programme re-run, and whether a hover may trigger one is an open question.
 A grid stretch is priced too, from the commands the stretch stored.
 
+**The change line.** One line above the history bar sums up the model as a whole:
+`Walk generated G (F fixtures · R runs and fittings) · flagged K for review · you edited E (k of the generated) ·
+material Δ · labour-days (finish date not re-solved) · gate RED/ORANGE`. Click it to open the Project Order panel
+on the parts you edited. A Variation Order sent from there carries a **seal**: the Modeller can later check it
+was not changed after sending (tamper-evident; not yet a signature that names a person).
+
 ## Send it to ERP — Project Order, variant, VO
 
 *Works across the Modeller, the Viewer and the ERP app; first-timer
@@ -1021,8 +1147,8 @@ The drawings filed against the order (BIM Document), the register the walkers re
 
 Tap the **Export** pill. The menu offers:
 
-- **Native .db** — the full-fidelity signed op-log, every edit you made. Re-open it later with
-  **📂 Open ▸ Open local .db / .ifc…**.
+- **Native .db** — the full-fidelity signed op-log, every edit you made, with the shapes it needs, so it re-opens to
+  the same scene on another machine. Re-open it later with **📂 Open ▸ Open local .db / .ifc…**.
 - **Viewer database (.db)** — the building (elements, materials, positions) in the form the Viewer opens.
 - **IFC (IFC4)** — the building as a standard IFC4 file other BIM tools can read.
 - **Load Summary…** — own weight by part and per footing, as a report for the structural engineer (needs a converted 2D set).
@@ -1039,8 +1165,14 @@ the walls you drew with Sketch → Extrude and the openings you Cut:
 - Each element keeps its **real class** — a door stays an `IfcDoor`, a slab an `IfcSlab`, a stair an
   `IfcStair`. A class the exporter doesn't know becomes a generic `IfcBuildingElementProxy`, never
   dropped.
-- Each element's **shape is the same triangles you see on screen**, written as an IFC4 triangle mesh — not
-  re-computed, not simplified.
+- An element of **your own IFC** keeps its **source shape** (the same representation the authoring tool wrote,
+  not triangles) as long as you did not edit it; Duplex 196 of 215, SampleHouse 44 of 58, every pairable element.
+  An edited element, or one from a resident building or a `.db`, is written as the triangles you see on screen.
+- **Openings travel with their walls** (`IfcOpeningElement` + voids + fills), and a door you copied into a wall
+  adds its own.
+- What you **drew** leaves as what it is: walls `IfcWall`, floors `IfcSlab` FLOOR, ceilings `IfcCovering`
+  CEILING, flat roofs `IfcSlab` ROOF, pitched roofs `IfcRoof` with their type; wall types as `IfcWallType` with
+  their layers.
 - An element whose shape can't be found is **left out and counted**, never swapped for a plain box.
 - The invisible ride anchors some buildings carry (SampleCastle has 65) are left out — they aren't real
   building parts.
@@ -1048,8 +1180,8 @@ the walls you drew with Sketch → Extrude and the openings you Cut:
 Checked by re-reading the exported file: Duplex's 196 elements come back as 196 products (about 4 MB);
 SampleCastle's 3,225 come back as 3,225 (about 26 MB).
 
-**Not in the file yet:** materials and colours, property sets, the storey/space structure, and openings as
-separate cut objects. It carries the building's real shapes, not yet a fully furnished IFC.
+**Not in the file yet:** materials and colours, property sets, and the storey/space structure. It carries the
+building's real shapes and openings, not yet a fully furnished IFC.
 
 The status line after an IFC export counts `walls=` only for walls you drew with Sketch → Extrude, so on
 an opened building it can read `walls=0` even though the file is full — check the byte count it prints
@@ -1083,7 +1215,11 @@ The toolbar is a **⋯ pill rail** at the right edge: the rail starts open (**�
 | **Move Grid** | Drag a gridline — attached walls recompose (`GEOM_GRID_MOVE`); hosted openings hold or ride (see [Grid-Stretch](#grid-stretch)) |
 | **Move** | Transform gizmo — move / scale / rotate the selection (`M`) |
 | **Drag Item** | Free single-item drag for a fixture/fitting, gated by real product data and a real drop surface (see [Item Drag](#item-drag)) |
-| **Sketch** | Start a 2D sketch |
+| **Wall** | Draw walls by line, polyline, rectangle or arc, with a typed thickness and height or a wall type (`GEOM_WALL`, see [Wall](#wall-draw-walls-by-line-polyline-rectangle-or-arc)) |
+| **Slab** | Draw a floor, ceiling or flat roof by outline, rectangle or picked walls (`GEOM_SLAB`) |
+| **Roof** | A pitched roof from a convex outline and one pitch; click an edge for a gable (`GEOM_ROOF`) |
+| **Copy into wall** | Place a copy of the selected door/window into a wall you click, cutting its opening (see [Copy into wall](#copy-into-wall-a-door-or-window-with-its-own-opening)) |
+| **Sketch** | Start a 2D sketch (a free-form placeholder solid) |
 | **Extrude** | Push a sketch profile into a solid (`GEOM_EXTRUDE_POLY`) |
 | **Axis** | Set the constraint intent the solver enforces on the sketch (Rect / Square / Circle) |
 | **Cut** | Cut an opening in the selected wall (`GEOM_CUT`) |
