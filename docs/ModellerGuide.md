@@ -229,6 +229,11 @@ facing automatically. Undo removes it exactly.
    - **Arc** — the centre, the start, then the end direction: one curved wall.
 4. For an exact wall, type a **length** (`len m`) and a **direction** (`∠°`, degrees from +x) and press **Enter**: the next point lands there.
 
+**Snapping to the building.** A click within 0.3 m of an existing wall lands exactly on it: on a **corner** first, otherwise on
+the nearest point of a **face**; anywhere else it snaps to the grid as before. This reads each wall's real outline, so it works on
+walls at any angle — on Hospital's diagonal outline the start lands on the wall's own corner. A marker shows the snap point as you
+hover. The Slab and Roof outlines snap the same way.
+
 ![The Wall tool — a closed rectangle of four walls, one gesture](img/modeller/wall-draw.png)
 
 The floating dimension shows the length of the wall the next click would make. A drawn wall is a real `IfcWall` on
