@@ -1,0 +1,38 @@
+# ⚠ DO NOT REMOVE — FILM "Revit — The Long March" (owner 2026-12-12)
+
+```
+SCOPE: the film that declares parity with That Open Platform's browser Designer, on OUR terms. SCRIPT + ASSETS only here;
+the film is BUILT when its gates pass (below). Film rules: FILM_NARRATION.md ▶ PLAYBOOK; split screen + REAL key sounds, voice
+after the return key (memory feedback_films_split_screen_real_key_sounds); films are never pushed to GitHub, only their scripts.
+Every sentence the film says must be tied to a witness that proves it (bim-ootb prompts/SPEC_DESIGNER_PARITY.md §6 claim list).
+Read the log after every run.
+```
+
+## Gates (from MODELLER_MASTER HANDOFF 2026-12-12b, item 5)
+(a) Terminal edit ≤ ~0.2 s (builder on bim-ootb `perf/commit-tail`); (b) fast first open: DONE (lazy web-ifc #3965; owner kept
+"one visit = whole Modeller offline"); (c) Designer gestures: SPEC_DESIGNER_PARITY.md (#3966) — §1 GEOM_WALL in build
+(`feat/designer-wall`), then §3 params, §2 slabs/roofs, §4 types, §5 palette from the user's own models, §6 W-DESIGNER-CHAIN.
+Strategy amended for (c), owner 2026-12-12 (MODELLER_MASTER §STRATEGY).
+
+## Opening (owner-approved 2026-12-12)
+1. **Collage, cross-fade, slow pan:** archive stills, softened with film grain (both are small; never shown full-sharp at 1080p):
+   - **Red Army column crossing the snowy mountains (Jiajin Mountain, June 1935)** — Wikimedia Commons
+     `File:1967-10 红军时期夹金山.jpg`, **public domain** per Commons, 479 × 615 (portrait: pan up the line of climbers).
+     https://commons.wikimedia.org/wiki/File:1967-10_%E7%BA%A2%E5%86%9B%E6%97%B6%E6%9C%9F%E5%A4%B9%E9%87%91%E5%B1%B1.jpg
+   - **Mao on horseback with soldiers** — Commons `File:Long march Mao.jpg`, **public domain** per Commons, 548 × 411.
+     https://commons.wikimedia.org/wiki/File:Long_march_Mao.jpg — **Accuracy: Commons dates it 1947, Northern Shaanxi**, NOT the
+     1934–35 Long March: no on-screen date or "Long March" caption over this still.
+2. **Narrated:** *"A journey of a thousand miles begins with a single step."* — Laozi (Tao Te Ching, ch. 64).
+3. **Title card:** *"Revit — The Long March"*.
+4. **Narrated (owner picked wording 3):** *"The long march from desktop BIM to the browser, built with AI's help, begins with a single
+   kernel."* ("built with AI's help" = how it was made; the product stays "no AI inside", memory project_positioning_no_ai_inside.)
+5. **Cut** to the first wall drawn in a browser tab (SPEC_DESIGNER_PARITY.md chain step 1).
+
+## Wording rules (decided 2026-12-12, do not drift)
+- Never "reverse engineering Revit": the study is clean-room (public behaviour, IFC, our own code); Autodesk's licence forbids
+  reverse engineering. Name Revit only as the reference experience; no Autodesk logos or look-alike screens.
+- Rejected assets (licence): Europeana 1935 "Mao with Red Army soldiers" (depublished; agency-held), the Magnum/Bridgeman horseback
+  photos (licensed), NFSA "China, the Long March" footage (in copyright); YouTube footage not downloaded (YouTube terms).
+
+## Body (to script when gate (c) lands)
+Claims F1–F11 of SPEC_DESIGNER_PARITY.md §6, each with its witness and measured ms; the "must NOT claim" list there is binding.
