@@ -559,6 +559,52 @@ the wall faces to 0.004 mm. This proves the reading is self-consistent; it is no
 
 ---
 
+## A scanned paper plan: one command (the German house)
+No CAD file at all: a **scanned paper plan set** (here a real German house, 4 pages at 200 dpi: title, views and section, ground floor, upper
+floor) becomes the standard sheets of this guide with **one command**, and then a model in the Modeller as in the steps above. The scan itself
+stays private (the owner lets us use it as a test bed); the **7 sheets it produced are public**, so you can check every step yourself:
+[samples/german_house_scan](https://github.com/red1oon/bim-ootb/tree/main/samples/german_house_scan) (its README has a 2-minute check).
+
+**1 · One command.** `python3 -P scripts/pdf2bim/scan2dxf.py <scan.pdf> <out_dir>` (in the BIMCompiler repository) runs **36 steps**: it
+classifies each page, finds the storeys, the walls, doors, windows, stair, fixtures and rooms, and writes the 7 standard sheets
+(`plan_eg`, `plan_og`, `roof`, four elevations) into `<out_dir>/std/`. Every step leaves its own log in `<out_dir>/logs/`. On this house the
+run took 6 min 50 s on one laptop.
+
+![One command: 4 scanned pages in, 7 standard sheets out](img/dxf2bim/scan_one_command.jpg)
+
+**2 · It measures, then compares with what is printed.** A printed size is a second opinion. Where the reader reads a whole chain of printed
+dimensions, the parts must add up to the printed total: on this house both overall chains do, **12.49 m and 11.99 m, to the millimetre**. The
+open void over the hall measures **2.253 m against the printed 2.25 m**. Where it cannot read a number, it says so: **75 chains stay yellow**,
+never filled in silently.
+
+![The reader's own check lines, and the same checks on the upper-floor sheet](img/dxf2bim/scan_second_opinion.jpg)
+
+**3 · What the drawing never prints is yellow.** A door's height, the wall height, a room's name that the scan is too coarse to read: each gets a
+default **with its source**, listed in the Modeller's yellow list ([§3a](#3a-what-yellow-means)). Our best guess, you decide.
+
+**4 · Keep or switch a guess.** Where the reader *inferred* whether an opening is a door or a window, the yellow list has one row with a
+**Keep** and a **Make it a door / Make it a window** button per opening (`#36 window` locates it on the sheet). One click writes your own marking;
+the gate re-runs and the model follows: on this house *Make it a door* on window 36 gives windows 22 → 21, doors 13 → 14, still `qualifies`.
+
+![Window 36 made a door: the kind row, the evidence row that replaces it](img/dxf2bim/scan_kind_switch.jpg)
+
+**5 · Arrange, check, Convert.** Open the 7 sheets (§1). The gate reads **qualifies, 0 blocking**; **Convert** builds **94 elements, cuts 33
+openings and fills all 33** with library parts matched by size (the published library).
+
+![Convert: the house from the public sheets, beside the page check that proves it](img/dxf2bim/scan_convert.jpg)
+
+**6 · Rooms and the walk.** The 8 rooms come from the plans (their names are yellow best guesses: WC, BAD, FLUR, ZIMMER; rename any). Export
+the Viewer database, open it as a building (**Open ▸ local .db**) and press **Walk ALL** in the Outliner: power, air and the other services
+are placed room by room (here ELEC 42 and ACMV 8 placed, none provisional; FP 5 listed as provisional); the drawing's own 9 sanitary fixtures are kept, not placed twice.
+
+![Walk ALL on the converted house: the placed items room by room](img/dxf2bim/scan_walk.jpg)
+
+**Catalogue plans of another maker.** The same reader on 8 catalogue bungalow plans it had never seen (Bien-Zenker: Compact 42, 45, 60 and
+Ambience 77 V2, 88 V2, 100 V2, 110 V2, 209 Satteldach; regression run 2026-12-12): **4 convert end to end** (Compact 42, 45, 60, Ambience 110 V2;
+their door and window sizes come from a local library, not yet published). Ambience 209 and 77 V2 stop at the gate, every blocking row naming
+its opening (openings with no wall on one side); Ambience 100 V2 and 88 V2 stop at the reader, which says why (*overall size not read*). Both
+kinds are known and avoidable; they are the next work, not a limit.
+
 ## The yellow list: what you fill in, and the defaults used
 
 A drawing never states everything a model needs. **[The yellow list](DXF2BIM_Yellow_List.md)** gives, in one place:
