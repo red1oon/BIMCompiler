@@ -1,0 +1,62 @@
+{
+ "compact-42": {
+  "inserts": 41,
+  "cuts": 13
+ },
+ "compact-45": {
+  "inserts": 36,
+  "cuts": 11
+ },
+ "ambience-bungalows-110-v2": {
+  "inserts": 50,
+  "cuts": 15
+ },
+ "compact-60": {
+  "inserts": 46,
+  "cuts": 16
+ },
+ "walk": {
+  "placed": 62,
+  "prov": 1,
+  "discs": [
+   "ACMV",
+   "ELEC",
+   "FP",
+   "PLB"
+  ],
+  "status": "Walk ALL \u2014 4/4 disciplines \u00b7 62 placed \u00b7 1 provisional"
+ },
+ "thru": {
+  "rooms": [
+   "DU/WC",
+   "DIELE",
+   "TECHNIK",
+   "ARBEITEN",
+   "SCHLAFEN",
+   "KOCHEN/ESSEN",
+   "KIND",
+   "WOHNEN"
+  ],
+  "frames": 105
+ },
+ "ambience-bungalows-209-satteldach": {
+  "blocking": 6,
+  "codes": {
+   "GAP:fill_size_mismatch": 1,
+   "GAP:no_host_cut": 2,
+   "GAP:opening_gap_unbounded": 1,
+   "GAP:opening_outside_wall": 1,
+   "GAP:type_size_mismatch": 1
+  }
+ },
+ "ambience-bungalows-77-v2": {
+  "blocking": 11,
+  "codes": {
+   "GAP:fill_no_void": 3,
+   "GAP:no_host_cut": 4,
+   "GAP:opening_gap_unbounded": 4
+  }
+ },
+ "reader_stops": 2,
+ "convert": 4
+}

@@ -1,0 +1,17 @@
+§PSCOMP card=0 D=5.12 frames=123
+§PSCOMP card=1 D=7.17 frames=172
+§PSCOMP card=2 D=7.17 frames=172
+§PSCOMP card=3 D=7.17 frames=172
+§PSCOMP card=4 D=16.50 frames=396
+§PSCOMP card=5 D=10.33 frames=248
+§PSCOMP_RING ambience-bungalows-209-satteldach row=0 code=fill_size_mismatch screen=[1411.000000000001, 540.0000000000013]
+§PSCOMP_RING ambience-bungalows-209-satteldach row=1 code=no_host_cut screen=[1411.0000000000007, 540.0000000000003]
+§PSCOMP_RING ambience-bungalows-209-satteldach row=2 code=no_host_cut screen=[1411.0000000000018, 540.0000000000017]
+§PSCOMP_RING ambience-bungalows-209-satteldach row=3 code=opening_gap_unbounded screen=[1411.0000000000014, 540]
+§PSCOMP card=6 D=10.58 frames=254
+§PSCOMP_RING ambience-bungalows-77-v2 row=0 code=fill_no_void screen=[1411.0000000000023, 540.0000000000008]
+§PSCOMP_RING ambience-bungalows-77-v2 row=1 code=fill_no_void screen=[1411.0000000000016, 540]
+§PSCOMP_RING ambience-bungalows-77-v2 row=2 code=fill_no_void screen=[1411.0000000000002, 540.0000000000008]
+§PSCOMP_RING ambience-bungalows-77-v2 row=3 code=no_host_cut screen=[1411.0000000000039, 540.0000000000013]
+§PSCOMP card=7 D=10.58 frames=254
+§PSCOMP card=8 D=4.50 frames=108

@@ -1,0 +1,7 @@
+§CHK_FILM /home/red1/.cache/film_german_house_work/Postscript_Unseen_Houses_EN_v1.mp4 dur=92.750000s
+§CHK_DECODE errors=0
+§CHK_BLACK none
+§CHK_SILENCE start=4.96215s OUTSIDE credits — FAIL
+§CHK_SILENCE_DONE credits_at=86.96s
+§CHK_T_EQ_D all video cards t == D
+§CHK_SHEET /home/red1/.cache/film_german_house_work/ps_sheet_v1.png cards=10

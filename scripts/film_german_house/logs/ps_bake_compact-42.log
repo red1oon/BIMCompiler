@@ -1,0 +1,14 @@
+§PS_BAKE_LOADED DONE — STD 41 elements (0 instanced groups).
+§PS_BAKE_MESHES {"collect":7,"sceneMeshes":8,"userDataKeys":{"isBatched":6,"storey":6,"disc":6,"slotHash":6},"hasCollect":"function"}
+§PS_BAKE_FRAME {"cam":[8.60376907804385,11.971453772402803,9.067356064108763],"tgt":[-0.4390837550163269,-0.08568333834409714,0.024503231048583984],"up":[0,1,0],"box":[[-5.3425838351249695,-1.7000807970762253,-4.747996807098389],[4.464416325092316,1.528714120388031,4.797003269195557]]}
+  §FAULT_GI OK hueNoise=0 giAdapter=nvidia|lovelace|| blown=0% dark=0.01% (2560x1440)
+  §GI_STILL result mode=composite encode=oetf compositeMean=103.48 appMean=105 meanAbsDiff=9.86 passes=8 secs=3.3
+  §GI_STILL app state restored: overrideMaterial=null skyVisible=true background=null
+  §GI_STILL renderer kept for the next Alt+S (Alt+Shift+S releases it)
+§PS_BAKE pose=0 turn=0 -> /home/red1/.cache/film_german_house_work/ps/compact-42/bake/bake_0.png
+  §FAULT_GI OK hueNoise=0 giAdapter=nvidia|lovelace|| blown=0% dark=0% (2560x1440)
+  §GI_STILL result mode=composite encode=oetf compositeMean=112.92 appMean=114.47 meanAbsDiff=9.6 passes=8 secs=2.5
+  §GI_STILL app state restored: overrideMaterial=null skyVisible=true background=null
+  §GI_STILL renderer kept for the next Alt+S (Alt+Shift+S releases it)
+§PS_BAKE pose=1 turn=0.9 -> /home/red1/.cache/film_german_house_work/ps/compact-42/bake/bake_1.png
+§PS_BAKE_RESULT PASS shaderError=0 contextLost=0 pageError=0 secs=27

@@ -1,0 +1,3 @@
+$ grep -h "§HR .*verdict" runs/*/work/reader.log
+§HR csm_Bien-Zenker-Haeuser-Bungalow-Ambience-88-V2-Grundriss-EG_7f5531425f.jpg verdict=INCONCLUSIVE overall size not read (width tokens [], depth tokens [])
+§HR csm_Bien-Zenker-Haeuser-Bungalow-Ambience-100-V2-Grundriss-EG_e6737b1db6.jpg verdict=INCONCLUSIVE overall size not read (width tokens [], depth tokens [])
