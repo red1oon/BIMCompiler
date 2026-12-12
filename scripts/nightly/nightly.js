@@ -59,12 +59,16 @@ function verdictOf(out, code, expect, timedOut) {
 function splitRunner(out) {   // the Modeller runner's own per-witness lines: "PASS  witness_x (…)" / "FAIL  witness_x (…)"
   const r = {}; String(out).split('\n').forEach(l => { const m = /^(PASS|FAIL|ENV|SKIP)\s+(witness_\S+)/.exec(l); if (m) r[m[2]] = m[1] === 'ENV' ? 'SKIP' : m[1]; }); return r;
 }
+// each check line a witness prints ("§UATCK A … PASS {…}", "§UATCH V viewer: … FAIL") is its own result, so one known failing check cannot hide a new one
+function splitChecks(out) {
+  const r = {}; String(out).split('\n').forEach(l => { const m = /^§[A-Z][\w-]*\s+([A-Za-z][\w.'-]{0,11})\s.*?\s(PASS|FAIL)(?:\s+\{|\s*$)/.exec(l); if (m && !/VERDICT|RESULT/.test(l)) r[m[1]] = m[2]; }); return r;
+}
 function diff(prev, cur) {
-  const nw = [], fixed = [], still = [];
+  const nw = [], fixed = [], still = [], first = [];
   Object.keys(cur).sort().forEach(k => { const a = prev[k], b = cur[k];
-    if (b === 'FAIL' || b === 'TIMEOUT') (a === 'FAIL' || a === 'TIMEOUT' ? still : nw).push(k);
+    if (b === 'FAIL' || b === 'TIMEOUT') (a === undefined ? first : a === 'FAIL' || a === 'TIMEOUT' ? still : nw).push(k);
     else if (b === 'PASS' && (a === 'FAIL' || a === 'TIMEOUT')) fixed.push(k); });
-  return { nw: nw, fixed: fixed, still: still };
+  return { nw: nw, fixed: fixed, still: still, first: first };
 }
 // ── N5 the session notice: pure (returns the text and the state marks to set) ──
 function noticeRule(st, now, running) {
@@ -140,6 +144,7 @@ function cmdRun() {
         fs.writeFileSync(path.join(RUN, id + '.log'), out);
         const v = verdictOf(out, code, w.expect, timedOut); results[id] = v;
         if (w.split) Object.entries(splitRunner(out)).forEach(([k, s]) => { results[id + ':' + k] = s; });
+        else Object.entries(splitChecks(out)).forEach(([k, s]) => { results[id + ':' + k] = w.expect === 'FAIL' ? 'INFO' : s; });   // a BREAK run's checks are meant to fail: kept as information only
         // the map: the source files its Node processes executed + the app folders it serves
         const files = new Set((w.dirs || []).map(d => w.repo + ':' + d));
         try { fs.readdirSync(cov).forEach(f => { (rd(path.join(cov, f), {}).result || []).forEach(s => { const u = String(s.url || '');
@@ -163,6 +168,7 @@ function cmdRun() {
         '    NEW FAIL: ' + (d.nw.join(', ') || 'none') + (d.nw.length ? '  (appeared in the commit range above)' : ''),
         '    FIXED: ' + (d.fixed.join(', ') || 'none'),
         '    STILL FAILING: ' + (d.still.join(', ') || 'none'),
+        '    first seen failing (no earlier result to compare): ' + (d.first.join(', ') || 'none'),
         '    not PASS otherwise: ' + (Object.keys(results).filter(k => ['INCONCLUSIVE', 'SKIP'].indexOf(results[k]) >= 0).map(k => k + '=' + results[k]).join(', ') || 'none'),
         '    unregistered witness files: ' + unreg + ' · minutes: ' + Math.round((done - started) / 60e3) + ' · logs: ' + RUN]);
     writeSummary(C.SUMMARY, block);
@@ -215,8 +221,10 @@ function selftest() {
   ok('N3b', select([{ id: 'cost', needs: ['chain'] }, { id: 'chain' }], { ootb: ['x.js'], bc: [] }, [], { cost: ['ootb:x.js'], chain: ['ootb:y.js'] }, false).ids.join() === 'chain,cost', 'a selected witness pulls what it needs, run first');
   ok('N3c', select(reg, { ootb: ['a'], bc: [] }, [], {}, false).ids.indexOf('nl') >= 0, 'no map yet -> it runs (conservative)');
   ok('N3d', select(reg, { ootb: [], bc: [] }, [], map, true).ids.length === reg.length, 'weekly -> everything');
-  const dd = diff({ a: 'FAIL', b: 'PASS', c: 'FAIL' }, { a: 'PASS', b: 'FAIL', c: 'FAIL', e: 'INCONCLUSIVE' });
-  ok('N4a', dd.fixed.join() === 'a' && dd.nw.join() === 'b' && dd.still.join() === 'c', 'FAIL->PASS = FIXED, PASS->FAIL = NEW FAIL, FAIL->FAIL = STILL');
+  const dd = diff({ a: 'FAIL', b: 'PASS', c: 'FAIL' }, { a: 'PASS', b: 'FAIL', c: 'FAIL', e: 'INCONCLUSIVE', f: 'FAIL' });
+  ok('N4a', dd.fixed.join() === 'a' && dd.nw.join() === 'b' && dd.still.join() === 'c' && dd.first.join() === 'f', 'FAIL->PASS = FIXED, PASS->FAIL = NEW FAIL, FAIL->FAIL = STILL, never seen -> first seen (not NEW)');
+  const ck = splitChecks('§UATCK K1a the manifest states what its chain run read FAIL {"x":1}\n§UATCK A a run equal to the proven one: all four rows PASS PASS {"v":1}\n§UATCK_VERDICT FAIL judged=6 fails=1\n§UATCH V viewer: the same cost FAIL');
+  ok('N4c', ck.K1a === 'FAIL' && ck.A === 'PASS' && ck.V === 'FAIL' && Object.keys(ck).length === 3, 'each check line is its own result (K1a FAIL, A PASS, V FAIL; the verdict line is not a check): ' + JSON.stringify(ck));
   ok('N4b', verdictOf('nothing here', 0) === 'INCONCLUSIVE' && verdictOf('§UATCH_VERDICT PASS judged=8 fails=0', 0) === 'PASS' && verdictOf('§UATCH_VERDICT FAIL judged=8 fails=5 (BREAK: M, C, D and V must FAIL)', 1, 'FAIL') === 'PASS'
     && verdictOf('§ALLWITNESS PASS=126 FAIL=17', 1) === 'FAIL' && verdictOf('§WITNESS_X pass=21 fail=0 inconclusive=1 verdict=INCONCLUSIVE', 2) === 'INCONCLUSIVE' && verdictOf('', 0, null, true) === 'TIMEOUT',
     'a missing verdict line = INCONCLUSIVE, never PASS; a BREAK run that fails = PASS; ALLWITNESS FAIL=17 = FAIL; timeout = TIMEOUT');
