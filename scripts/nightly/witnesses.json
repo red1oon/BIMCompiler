@@ -1,0 +1,33 @@
+{
+ "_doc": "WITNESS_INTERFACE_FRAMEWORK.md §NIGHTLY: the curated registry of the private regression run. ${NAME} = a path from ~/.config/bim-nightly/sets.json (private, never committed) or ${RUN} (this run's folder), ${OOTB} / ${BC} (this run's worktrees). core = runs whenever anything changed; weekly = only in the weekly full run; needs = witnesses whose outputs it reads (selected with it, run before it); inputs = private sets whose content change selects it; expect = the verdict a healthy tree gives (a BREAK run must FAIL); split = the runner's own per-witness PASS/FAIL lines become sub-results; dirs = app folders a browser witness serves (its map beside its Node coverage).",
+ "witnesses": [
+  { "id": "uat_shed_source", "repo": "ootb", "core": true, "inputs": ["SHED_DIR"], "timeout": 900, "dirs": ["modeller/", "capex/"],
+    "cmd": "SHED_DIR=${SHED_DIR} node capex/tests/witness_uat_shed_source.js" },
+  { "id": "uat_b0", "repo": "ootb", "core": true, "inputs": ["SHED_DIR", "UAT_PACK"], "timeout": 900, "dirs": ["modeller/", "capex/"],
+    "cmd": "SHED_SHEETS=${SHED_DIR}/sheets_v2 UAT_PACK=${UAT_PACK} node capex/tests/witness_uat_b0_raw_to_marked.js" },
+  { "id": "uat_chain", "repo": "ootb", "core": true, "inputs": ["SHED_DIR"], "timeout": 1500, "dirs": ["modeller/", "viewer/", "capex/"],
+    "cmd": "UAT_RATE_PACK=pwd2024_bd UAT_OUT=${RUN}/chainA SHED_DIR=${SHED_DIR} node capex/tests/witness_uat_chain.js" },
+  { "id": "uat_chain_break", "repo": "ootb", "core": true, "inputs": ["SHED_DIR"], "timeout": 1500, "expect": "FAIL", "dirs": ["modeller/", "viewer/", "capex/"],
+    "cmd": "UAT_CHAIN_BREAK=1 UAT_RATE_PACK=pwd2024_bd UAT_OUT=${RUN}/chainB SHED_DIR=${SHED_DIR} node capex/tests/witness_uat_chain.js" },
+  { "id": "uat_check", "repo": "ootb", "core": true, "inputs": ["UAT_PACK"], "needs": ["uat_chain", "uat_chain_break"], "timeout": 900, "dirs": ["capex/"],
+    "cmd": "UAT_PACK=${UAT_PACK} UAT_RUN=${RUN}/chainA UAT_RUN_BREAK=${RUN}/chainB node capex/tests/witness_uat_check.js" },
+  { "id": "cost_one_basis", "repo": "ootb", "core": true, "needs": ["uat_chain"], "timeout": 900, "dirs": ["viewer/"],
+    "cmd": "cp ${RUN}/chainA/tester/SHED_extracted.db ${RUN}/one_basis.db && SHED_DB=${RUN}/one_basis.db node viewer/tests/witness_cost_one_basis.js" },
+  { "id": "cost_local_currency", "repo": "ootb", "core": true, "inputs": ["UAT_PACK"], "needs": ["uat_chain"], "timeout": 900, "dirs": ["viewer/", "capex/"],
+    "cmd": "cp ${RUN}/chainA/tester/SHED_extracted.db ${RUN}/local_currency.db && SHED_DB=${RUN}/local_currency.db UAT_MANIFEST=${RUN}/pack/manifest.json node viewer/tests/witness_cost_local_currency.js" },
+  { "id": "uat_b31_per_pack", "repo": "ootb", "core": true, "inputs": ["UAT_PACK"], "needs": ["uat_chain"], "timeout": 900, "dirs": ["viewer/", "capex/"],
+    "cmd": "cp ${RUN}/chainA/tester/SHED_extracted.db ${RUN}/b31.db && SHED_DB_DRAWING=${RUN}/b31.db UAT_PACK=${UAT_PACK} UAT_MANIFEST=${RUN}/pack/manifest.json node capex/tests/witness_uat_b31_per_pack.js" },
+  { "id": "modeller_runner", "repo": "ootb", "core": true, "split": true, "inputs": ["SHED_RAW_DIR", "SHED_MARKED_DIR", "SCAN_SET_DIR"], "timeout": 4800, "dirs": ["modeller/"],
+    "cmd": "SHED_RAW_DIR=${SHED_RAW_DIR} SHED_MARKED_DIR=${SHED_MARKED_DIR} SHED_MARKED=${SHED_MARKED_DIR} SCAN_SET_DIR=${SCAN_SET_DIR} node modeller/tests/run_all_witnesses.js" },
+  { "id": "scan_house_page", "repo": "ootb", "core": true, "inputs": ["SCAN_SET_DIR"], "timeout": 900, "dirs": ["modeller/"],
+    "cmd": "SCAN_SET_DIR=${SCAN_SET_DIR} SCAN_EXPECT_FIXTURES=9 SCAN_EXPECT_STAIR=1 SCAN_DB_OUT=${RUN}/scan_house.db node modeller/tests/witness_dxf_scan_set_page.js" },
+  { "id": "catalogue_c56", "repo": "bc", "core": true, "inputs": ["CATALOGUE_DIR"], "timeout": 3000, "dirs": ["scripts/pdf2bim/"],
+    "cmd": "mkdir -p ${RUN}/c56lib && bash ${CATALOGUE_C56_RUN} ${BC} ${OOTB} ${RUN}/c56lib && cat ${CATALOGUE_C56_PAGE_LOG}" },
+  { "id": "catalogue_eight", "repo": "bc", "weekly": true, "inputs": ["CATALOGUE_DIR"], "timeout": 9000, "dirs": ["scripts/pdf2bim/"],
+    "cmd": "bash ${CATALOGUE_EMIT_ALL} ${BC} ${OOTB} && mkdir -p ${RUN}/blindlib && bash ${CATALOGUE_STAGE36} ${BC} ${OOTB} ${RUN}/blindlib && (cd ${OOTB} && node ${CATALOGUE_JUDGE} ${OOTB} ${CATALOGUE_BLIND_DIR}); n=$(grep -l 'fails=0 PASS' ${CATALOGUE_BLIND_DIR}/runs/*/page.log 2>/dev/null | wc -l); echo \"§CATALOGUE_EIGHT converting=$n of 8 (bar: 4, PDF2BIM §76)\"; if [ $n -ge 4 ]; then echo '§RESULT judged=1 fails=0 PASS'; else echo '§RESULT judged=1 fails=1 FAIL'; fi" },
+  { "id": "no_launder", "repo": "bc", "timeout": 120, "cmd": "python3 -P scripts/pdf2bim/witness_no_launder.py" },
+  { "id": "nlp_theme", "repo": "ootb", "timeout": 120, "cmd": "node viewer/tests/witness_nlp_theme.js" },
+  { "id": "nlp_scope", "repo": "ootb", "timeout": 600, "cmd": "node viewer/tests/witness_nlp_scope.js" },
+  { "id": "uat_compare_optional", "repo": "ootb", "timeout": 120, "cmd": "node capex/tests/witness_uat_compare_optional.js" }
+ ]
+}
