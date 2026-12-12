@@ -1,0 +1,9 @@
+§SPLICE open /home/red1/.cache/film_german_house_work/ps_open.mp4 dur=6.54s (card 0 alone, the spoken line)
+§SPLICE take Compact 42 frames=120 dur=5.00s
+§SPLICE take Compact 45 frames=120 dur=5.00s
+§SPLICE take Ambience 110 V2 frames=120 dur=5.00s
+§SPLICE take Compact 60 frames=120 dur=5.00s
+§SPLICE rest 58.09s-end from v1 (cards 6-9: blocked, stopped, credits) dur=34.67s
+§SPLICE_DONE /home/red1/.cache/film_german_house_work/Postscript_Unseen_Houses_EN_v2.mp4 dur=61.23s parts=6 sum=61.21s
+§CHK_DECODE errors=0
+§CHK_BLACK none

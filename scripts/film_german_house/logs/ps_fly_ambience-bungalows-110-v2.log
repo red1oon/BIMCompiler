@@ -1,0 +1,7 @@
+§PS_FLY_LOADED DONE — STD 50 elements (0 instanced groups).
+§PS_FLY_INSIDE {"p":[-3.61651623994112,-0.0766515225172042,2.2029940634965897],"lo":2.8487497696187347,"look":[-3.6165162399411215,-0.0766515225172042,-3.8506935685873023]}
+§PS_FLY_BOX {"c":[-0.09,0.76,0.83],"size":[14.1,4.87,10.99],"eye":-0.08}
+§PS_FLY_MEASURE_CARD Whole Building ✕ Vol: 848.8 m³ Floor: 174.2 m² H: 4.9m Wall: 32 Window: 8 Door: 7 Roof: 2 Slab: 1 Total: 50 elements CLASHES 
+§PS_FLY_MODE day §PILLKEY id=night key=n status=ok | §SHADOW_GROUND cycle=earth shadow=true | §SHADOW_GROUND_SWATCH key=earth
+§PS_FLY frames=120 -> /home/red1/.cache/film_german_house_work/ps/ambience-bungalows-110-v2/fly
+§PS_FLY_RESULT PASS pageError=0 contextLost=0 measure_card=yes
