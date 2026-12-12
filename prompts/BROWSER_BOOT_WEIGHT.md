@@ -93,3 +93,64 @@ gzip from the static count). Logs `~/.cache/author_feas/boot/{Duplex,Terminal}.l
 - **Proposed order (one PR each, witness first, nothing moved yet):** (1) `web-ifc-api-iife.js` to load-on-first-use → eager JS 8.7 → ~2.7 MB
   [E]; (2) walkers to load-on-first-use; (3) OCCT/web-ifc from PRECACHE to cache-on-first-use (first visit ~30 MB → ~1.2 MB gzip [E]);
   (4) rule for new Modeller features: a feature module is lazy unless the page open needs it (copy an existing loader, `dxf_import_ui.js`).
+
+## §RESULT 2026-12-12 — the lazy-load moves (owner: "go ahead with the lazy-load moves"), bim-ootb
+Witness **W-BOOT-WEIGHT** `modeller/tests/witness_boot_weight.js` (real page, Duplex, headless swiftshader). Claims: B1 the bare page open
+AND opening Duplex fetch none of the moved files (resource entries; RED on main = the falsifier), B2 the first action that needs a moved file
+fetches it once and still works, B3 the weight at open as numbers (INCONCLUSIVE, never PASS, when heap or bytes are missing). It also prints
+which walkers the Open itself calls, from their own § lines (Rule 2). Logs `~/.cache/author_feas/lazy/`.
+
+### Move 1 — `common/lib/web-ifc-api-iife.js` to first use: DONE
+- **How:** the page tag is gone (`modules.json`: `load:lazy`, `lazyGroup: modeller/bonsai_ifc.js`, page rewritten by `gen_manifest.js --write`).
+  ONE loader, `Bonsai.ifc.lib()` in `bonsai_ifc.js` (copied from `viewer_db_export.js` `loadCore`: one promise, cleared on error), says
+  `§IFC web-ifc-api-iife.js loaded on first use`. Callers that await it: `Bonsai.ifc._init` (Export ▸ IFC, `exportModel`, `reimport`,
+  so `witness_ifc_export_seed.js:48` and `witness_e2e_insert_opening.js:99` read `window.WebIFC` after the await and needed no change),
+  `reg_report_ui.js` `engine()`/`build()` (Regulatory Report, Analytical model), `dxf_export_ui.js` `build()` (guarded with `!window.WebIFC`:
+  the Viewer's 2D wing loads this file but never this IFC path), `viewer_db_export.js`. `ifc_open_worker.js` keeps its own `importScripts`.
+  Offline: the file stays in `sw.js` `LOCAL_LIBS` (Rule 3), and the sw serves `?v=` requests from the query-less cache key.
+- **W-BOOT-WEIGHT:** main `eb040e7f` **5 PASS / 3 FAIL** (B1 bare fetched=1, B1 after Open fetched=1, no first-use line) → branch **8 / 0**.
+| bare page open | main | after move 1 |
+|---|---|---|
+| JS files | 73 | 72 |
+| JS decoded | 8,667 KB | **2,727 KB** |
+| JS heap after GC | 11.2 MB | **6.6 MB** |
+| after opening Duplex, JS decoded | 8,841 KB | 2,900 KB |
+  First Export ▸ IFC: the file is fetched once over two exports; the bytes start `ISO-10303-21;` and re-import with 57 walls, 196 contained.
+
+### Move 2 — walkers to first walk: ⛔ BLOCKED, the premise is disproved by a run (Rule 2)
+W-BOOT-WEIGHT's open-caller line, main and branch alike, Duplex: `§BOOT_WEIGHT open-callers dwInit=1 discRoster=1 roomWalker=1 rwInit=0`.
+Opening a building, with no walk pressed, already calls the walkers:
+- `disc_walker.js` (301 KB, 97 KB gzip): every Open ends with `window.__ensureDiscWalker()` (`str_walker_outliner.js:234`), which runs
+  `DiscWalker.dwInit` and registers the Walk roster; the Outliner's Disc tab then calls `DiscWalker.disciplines()` on every refresh
+  (`modeller.html` `_registerDiscRoster`). Other open-time readers are guarded with `if (!window.DiscWalker) return`, so a missing walker would be
+  SILENT (e.g. §MEP-REROUTE on every signed change, the gate), not an error a witness sees.
+- `viewer/lib/room_walker.js` (80 KB, 25 KB gzip): `_openResidentBuffer` keys the room cache on `RoomWalker.ROOM_WALKER_V`, and
+  `_injectRoomsIfNone` runs `RoomWalker.walk` synchronously inside `_openBuffer` (the one Open chokepoint) for any building with no IfcSpace.
+- `routewalker.js` (77 KB, 24 KB gzip): NOT called at Open (`rwInit=0`): `rwInit` runs on a catalogue drop or a pattern walk
+  (`_rwReadyOnce`), `rwCrossSectionFor` when a walk signs its runs (`_dwChainOp`).
+So "load on first walk" cannot be done without changing what Open does. What CAN be done: load the three on the first Open (alongside the
+building's DB download), which saves the bare page ~458 KB decoded / ~146 KB gzip but nothing for anyone who opens a building, and
+needs the three Open paths (resident, local .db, .ifc worker) to await one loader before the synchronous `_openBuffer`.
+**The one question (owner):** load the walkers on the first Open (bare page lighter by ~146 KB gzip; Open path changed), or leave them eager?
+
+### Move 3 — OCCT wasm + web-ifc from precache to cache-on-first-use: ⛔ BLOCKED, it breaks a stated claim
+`modeller/sw.js` `LOCAL_LIBS` says "§L34: one visit and the Modeller works with no network", and W-DXF-AIRGAP V asserts it: after ONE
+visit with no Convert and no export online, the shed converts (V3, needs the OCCT kernel) and exports IFC (V4, needs web-ifc) offline.
+Measured on this branch: V1–V6, K1, U1 all PASS. Moving those files to cache-on-first-use makes V3/V4 fail by design.
+What it would save (static count of the install list, `~/.cache/author_feas/lazy/m3_precache_size.log`): first visit 36.8 MB decoded /
+9.9 MB gzip today, of which `occt-wasm.wasm` 21.0 / 6.7 MB, `web-ifc-api-iife.js` 5.8 / 0.5 MB, `web-ifc.wasm` 1.2 / 0.5 MB → ~8.8 MB / ~2.2 MB.
+(The sw.js mechanism already exists: anything not precached is cached on its first fetch by `cacheFirst`.)
+**The one question (owner):** keep "one visit = the whole Modeller offline" (first visit ~9.9 MB gzip in the background), or change it to
+"offline after you have used each feature once" (first visit ~2.2 MB gzip; W-DXF-AIRGAP V3/V4 rewritten to use Convert and export online first)?
+
+### Move 4 — the rule for new Modeller features: DONE (written here and in bim-compiler `docs/DeveloperGuide.md` row 7)
+**A new Modeller feature module is lazy unless the page open needs it.** "Needs it" is proved by a run, not by reading names: a call
+before the first user action, or on every building Open (W-BOOT-WEIGHT prints which walkers an Open calls). To make one lazy:
+mark it `load:lazy` with its `lazyGroup` in `modeller/modules.json`, add its `{"kind":"lazy"}` row under the loader file in `order`, and run
+`node scripts/gen_manifest.js --write modeller` then `node scripts/bump.js --changed --write`. The loader to copy:
+`viewer_db_export.js` `loadCore` (or `Bonsai.ifc.lib()`): one promise, cleared on error, a `§… loaded on first use` line. Keep the file
+in `sw.js` (`PRECACHE_ASSETS`/`LOCAL_LIBS`) while the one-visit offline promise above stands. Add its file to a W-BOOT-WEIGHT group.
+
+## STATUS 2026-12-12
+Move 1 DONE (bim-ootb #3965). Move 2 ⛔ (question above). Move 3 ⛔ (question above). Move 4 DONE. W-BOOT-WEIGHT exists (Modeller only;
+the Viewer census rows above are still unmeasured).
