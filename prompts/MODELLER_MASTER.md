@@ -104,6 +104,23 @@ C3 lands with the REPLACE verb.
 | Duplex (233 ops) | 1.46–1.63 s | **17 ms** (door slide 4.8 s → 0.24 s; cut a new wall 1.6 s → 20 ms) |
 | SampleCastle (3,296) | 1.9–2.0 s | **125 ms** (draw a wall 3.3 s → 125 ms) |
 | Terminal (35,553) | 4.7–7.1 s | **0.55–0.59 s** (fold 20 ms) |
+**▶ HANDOFF 2026-12-12c — READ THIS FIRST (supersedes 12-12b below for status; 12-12b's notes still stand).**
+**Film: "Revit — The Long March"** — script `prompts/FILM_REVIT_LONG_MARCH.md` (opening: PD Commons stills, Laozi line, title, owner's
+line 3; teaser on **Hospital**: draw a wall snapping to its outline + slide a wall whose doors ride). Claims must match bim-ootb
+`prompts/SPEC_DESIGNER_PARITY.md` §6 (claim list + must-NOT-claim list). Strategy amended (owner): drawing is in scope (§STRATEGY above).
+| gate | state |
+|---|---|
+| (a) Terminal edit ≤ ~0.2 s | ✅ #3969: 95–196 ms per edit (first edit after Open 601 ms: outline rebuild of a big element + ledger first load — named levers in SPEC_INCREMENTAL_FOLD §8.4; film: one warm-up edit off camera) |
+| (b) fast first open | ✅ #3965 lazy web-ifc (eager JS 8.7 → 2.7 MB); owner kept walkers eager + "one visit = whole Modeller offline" (BROWSER_BOOT_WEIGHT.md) |
+| (c) §1 draw walls (line/polyline/rect/arc) | ✅ #3968 W-WALL-DRAW 23/0 (+ export placement fix X0; doors into drawn walls) |
+| (c) §3 change a dimension (`h=3.2` → 1 row, door stays) | ✅ #3970 W-PARAM-EDIT 37/0 |
+| (c) §2 floors / ceilings / roofs (GEOM_SLAB / GEOM_ROOF) | 🔨 **PR #3971 OPEN** (CI green, DIRTY vs main at handoff) — builder was merging main; branch `feat/designer-slab`, worktrees `/tmp/wt-ootb-slab*` |
+| (c) §4 types (one row, every instance follows) | 🔨 **PR #3972 OPEN**, branch `feat/designer-type`, worktrees `/tmp/wt-ootb-type*` |
+| (c) §5 palette from the user's own models (5a extractor half + 5b palette), §6 W-DESIGNER-CHAIN film witness | next |
+**First thing next session:** check #3971 / #3972 (`gh pr view <n> -R red1oon/bim-ootb --json state,mergeStateStatus`). If MERGED: verify live + read their RESULT in SPEC_DESIGNER_PARITY.md. If still OPEN and no builder is active (no live process in those worktrees: `for p in /proc/[0-9]*; do readlink -f $p/cwd; done | grep wt-ootb-`), finish them from their branches (merge origin/main, re-run their witnesses, push). Then §5a + §5b (≤ 2 builders), then §6, then record the film.
+**Also live today:** delete-host (#3959), nightly triage (1 of 17 ours, fixed #3964; ledger BIMCompiler #1879), Hospital teaser measured (opens 24 s, 7,362 elements, 301 walls hosting 506 doors/windows).
+**Film limits found while building:** draw film walls as ONE closed chain (overlapping walls from separate gestures fail Save); no doors in oblique drawn walls; no storey picker (walls at z=0).
+
 **▶ HANDOFF 2026-12-12b (session closed here; read this first):**
 - **In flight at close:** §7 DELETE-HOST (owner: *"Go with the crowd"*: deleting a wall deletes its doors/windows + holes, ONE undo,
   toast with counts + Undo, no dialog) — a builder was running on bim-ootb branch `feat/delete-host`. First check its PR
