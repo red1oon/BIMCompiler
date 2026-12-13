@@ -109,8 +109,8 @@ must-NOT-claim list). §STRATEGY was amended for it (drawing is in scope with a 
 | (c) §3 change a dimension after placing | ✅ #3970 | W-PARAM-EDIT 38/0 |
 | (c) §4 edit the type, every instance follows (one row) | ✅ #3972 | W-TYPE-EDIT 60/0 |
 | (c) §2 floors / ceilings / roofs (GEOM_SLAB / GEOM_ROOF) | ✅ #3971 + #3973 | W-CLASSED-OPS 21/0 (C7: pick walls on typed walls) |
-| (c) §5 palette from the user's own models | ❌ | 5a extractor half (S–M) → 5b palette store + panel + door-from-type (M) |
-| (c) §6 W-DESIGNER-CHAIN (the film's claim check) | ❌ | after §5 |
+| (c) §5 palette from the user's own models | ✅ #3976 #3977 | W-PALETTE extract 21/0 (+1 INC), page 11/0 |
+| (c) §6 W-DESIGNER-CHAIN (the film's claim check) | ✅ #3975 + PART=2 | Part I Duplex 21/0; Part II Duplex 27/0 (re-run 2026-12-13 on the film rig) |
 
 **Film in two parts (owner 2026-12-12):** Part I = the opening (The Long March, unchanged) + everything built and in the ModellerGuide;
 Part II = the palette (§5). Scope, claims and the one open teaser question: `prompts/FILM_REVIT_LONG_MARCH.md` §Parts. The ModellerGuide
@@ -131,12 +131,24 @@ BUILT: palette (bim-ootb #3976 extractor types + resident patches, #3977 palette
 page 11/0); the two defects that would show in Part II FIXED: #3978 Clear leaves an empty readable op-log (W-OPLOG-CLEAR 2/2 → 4/0) and #3979
 no part-drawn paints on the GPU (antialias moved to one MSAA render target; W-PAINT-COHERENCE main 28–31 % → 0 of 1,239; +~34 MB GPU at 1080p),
 live v398. W-DESIGNER-CHAIN PART=2 Duplex 27/0 online + offline. Results: bim-ootb SPEC_DESIGNER_PARITY §5a/§5b/§6a PART II/§6b.
-1. **Record film Part II** — start at `prompts/FILM_REVIT_LONG_MARCH.md` ▶ RESUME HERE (owner 2026-12-13: "close to resume film in New session").
-2. Then, owner to order: the Wall tool's work plane is z = 0 (Hospital draws 165 m below Level 1; blocks the Part I v2 Hospital snap teaser —
-   owner: "need not reshoot yet") · palette types for Slab / Roof (not built) · free-standing door types · W-E2E-SEL-TINT-REFOLD 6/3 after #3979
-   is a HARNESS defect (`e2e_harness.js` `clickPointFor` lands under the Outliner; its sibling `framePickable` checks cover, it does not) ·
-   W-DW-PIXELPROBE 4/2 (same P1/P2 on main) · not derived yet: slide, grid stretch, room move, bay-add · the §STRATEGY queue
-   (§IFC-EXPORT-DEPTH, §SLOPE-HANDLES, row-14 rebind).
+1. ✅ **Film Part II v1 BUILT** 2026-12-13 (`~/Videos/Revit_The_Long_March_Part_II_EN_v1_2026-12-13.mp4`, 2:06, BIMCompiler #1899; awaiting red1's
+   view); ModellerGuide consolidated + Palette section live (#1899, #1900). Both films' state: `prompts/FILM_REVIT_LONG_MARCH.md` ▶ RESUME HERE.
+2. **ROADMAP REVIEW 2026-12-13 (owner: "review the roadmap to get things progressing towards more parts") — the order, owner to confirm:**
+   the Palette is the lever for "more parts": the shipped resident patches ALREADY hold column / beam / member / plate / furniture / railing /
+   curtain-wall / sanitary types (counts in bim-ootb `prompts/SPEC_PALETTE_LIBRARY.md` §0.5) but the Palette shows only walls, slabs,
+   coverings, roofs, doors, windows. Spec: **bim-ootb `prompts/SPEC_PALETTE_LIBRARY.md`** (bim-ootb #3980), order §7:
+   - **L0a** Add-types speed (Hospital 58 s for 79 types; Duplex 68 ms) — before any "on the fly on big models" claim;
+   - **L1** shipped library v1 from admitted sources (Terminal own work; Hospital common sample; Duplex / SampleHouse await one word each) with
+     provenance + the replace-on-claim notice (§PALETTE-LIBRARY below);
+   - **L4** a measured fitness badge + data sheet per entry (schema, IDS, Σ layers, units, mesh, opening, classification only when stated, LOIN per ISO 22014);
+   - **P1** slab / roof / covering types into the Slab and Roof tools · **P2** windows from the palette (witness) · **L2 + P3** "Add types from a
+     file…" (free-library downloads stay in the user's browser; product doors get a frame-box opening, YELLOW) · **L3a** link-out "Find on…" ·
+     **P4** furniture on surfaces · **L0b** the work plane follows the level (z = 0 today; Hospital 165 m below) · **P5** columns / beams by type ·
+     **P6** MEP types feeding the walkers (rules stay per building class) · **P7** curtain walls, railings, stairs.
+   Free libraries (BIMobject, manufacturers, NBS): never redistributed (BIMobject Developer Terms forbid storing objects in an app); the user brings their own.
+3. Carried from before, owner to order: W-E2E-SEL-TINT-REFOLD 6/3 after #3979 is a HARNESS defect (`e2e_harness.js` `clickPointFor` lands under the
+   Outliner; its sibling `framePickable` checks cover, it does not) · W-DW-PIXELPROBE 4/2 (same P1/P2 on main) · not derived yet: slide, grid
+   stretch, room move, bay-add · the §STRATEGY queue (§IFC-EXPORT-DEPTH, §SLOPE-HANDLES, row-14 rebind).
    Decided (coordinator): an opened IFC carries the TYPE's layer set only, not `rel_material_layer_set` (it would arm §LAYER-GATE and hide
    every layered wall of a user's file).
 **Parked (owner):** `SPEC_MODELLER_WORKING_LOD.md` (bim-ootb #3961; boxes far away while working, LOD400 where the user works and for every
