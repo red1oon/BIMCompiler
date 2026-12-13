@@ -466,7 +466,7 @@ w and h; walls: t and h). Click a row to select its element.
 - Pick another type in the type cell: the element moves to it (the **Change type** list's own action).
 - **Ctrl+Z** undoes a cell edit like any other; the table follows.
 
-![The schedule: doors, windows and drawn walls with their types and sizes; a wall's height edited in its cell](img/modeller/schedule.png)
+![The schedule beside the model: doors, windows and drawn walls with their sizes; the first wall's height edited to 3.4 in its cell](img/modeller/schedule.png)
 
 ## Change what you placed — dimensions and types
 
@@ -558,7 +558,7 @@ of one gap stretching. Its rails grow by the door rule above; its end posts keep
    pieces it now holds: `repeated pieces 13 → 17 at the same pitch`.
 3. **Ctrl+Z** puts the railing back exactly. Copy it (**Ctrl+C**, **Ctrl+V**, click) and the copy grows by the same rule.
 
-![A railing typed 0.5 m longer: four more balusters at the same spacing, the rails longer, the posts at the ends](img/modeller/family-count.png)
+![Clinic's guard rail typed 0.5 m longer: 17 balusters at the same spacing instead of 13, the rail longer, the end posts at the ends](img/modeller/family-count.png)
 
 **How the rule is found.** The Modeller splits the part into its pieces and looks for three or more that are exact
 copies of each other in a row at one spacing. It never reads what kind of part it is (a switchboard's stacked panels
@@ -736,7 +736,7 @@ Copy & paste works on walls you drew too: select them (shift-click or a box), **
 copies keep their **type** (so a later type edit moves them as well), the doors and windows copied into them come
 along with their holes, and the pasted door belongs to the pasted wall. One **Ctrl+Z** removes the whole paste.
 
-![Four walls with their door, pasted 12 m to the side: same type, the door in its own hole](img/modeller/wall-copy.png)
+![An L-shaped chain of walls and its copy pasted 9 m to the side, in one gesture](img/modeller/wall-copy.png)
 
 ### Add a bay (repeating-bay buildings)
 A farm or industrial shed is lengthened by whole bays. When the building type in force allows it (*Element defaults ▸ `building.type`*, e.g. **Farming Shed**), the **2D Drawings** panel shows a row **Add a bay (Farming Shed)** with the buttons **at <first grid line>** and **at <last grid line>**. One click copies the typical bay **as it is** (frame, side walls, purlins, sheets, and any opening, door or window it holds) one bay on, moves everything beyond it one bay further (hosted doors ride their walls), stretches the full-length members and sheets by one bay, and adds the new grid line. The panel shows the cost of the change (copies as added, stretched members as changed). It is one step in the history, so **`Ctrl+Z`** undoes it. Fans are not copied: their number is sized for the airflow, not repeated per bay. See [2D Drawings → BIM](DXF2BIMGuide.md) for converting the drawings first.

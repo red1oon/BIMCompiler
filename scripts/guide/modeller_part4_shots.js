@@ -73,11 +73,11 @@ async function kit(t) {
     await pg.evaluate((x, y) => window.__gs.view(x + 3, y + 2.5, 0, -7, -9, 9), gx, gy); await K.shot('room-pick', lr);
     // copy the 6 walls 9 m east
     const walls = await pg.evaluate(() => window.Bonsai.oplog._geomOps().filter(o => o.op_type === 'GEOM_WALL').map(o => o.id));
-    await pg.evaluate(ids => window.Bonsai.selectMany(ids), walls); await K.sleep(300); await K.blur();
+    await pg.evaluate(ids => window.Bonsai.selectMany(ids), walls); await K.sleep(400); await t.flySettle(); await K.blur();   // a selection's zoom fly would move the camera under the paste click
     m = t.slog.length; await pg.keyboard.down('Control'); await pg.keyboard.press('KeyC'); await pg.keyboard.press('KeyV'); await pg.keyboard.up('Control');
     const lp = await K.waitLine(/^§CLIPBOARD place /, m, 10000), an = lp ? lp.match(/anchor=([-\d.]+),([-\d.]+)/) : null;
     await pg.evaluate((x, y) => window.__gs.plan(x + 7, y + 3, 30), gx, gy);
-    if (an) { const p = await pg.evaluate((x, y) => window.__gs.px(x, y, 0), +an[1] + 9, +an[2]); await pg.mouse.move(p[0], p[1]); await K.sleep(150); await pg.mouse.move(p[0] + 1, p[1]); await K.sleep(150); await pg.mouse.click(p[0] + 1, p[1]); }
+    if (an) { const t1 = Date.now(); while (Date.now() - t1 < 30000 && await pg.evaluate(() => !!window.__flyLive)) await K.sleep(250); await pg.evaluate((x, y) => window.__gs.plan(x + 7, y + 3, 30), gx, gy); const p = await pg.evaluate((x, y) => window.__gs.px(x, y, 0), +an[1] + 9, +an[2]); await pg.mouse.move(p[0], p[1]); await K.sleep(150); await pg.mouse.move(p[0] + 1, p[1]); await K.sleep(150); await pg.mouse.click(p[0] + 1, p[1]); }
     const lc = await K.waitLine(/^§CLIPBOARD paste /, m, 60000); await K.settle(m); await K.unselect();
     await pg.evaluate((x, y) => window.__gs.view(x + 7.5, y + 2.5, 0, -8, -14, 12), gx, gy); await K.shot('wall-copy', lc);
     // schedule: open, edit one wall's h in its cell
