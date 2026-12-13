@@ -1390,6 +1390,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#levels-and-corners-draw-on-a-level-raise-a-level-join-two-walls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Levels and corners — draw on a level, raise a level, join two walls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#copy-into-wall-a-door-or-window-with-its-own-opening" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4482,6 +4493,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#levels-and-corners-draw-on-a-level-raise-a-level-join-two-walls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Levels and corners — draw on a level, raise a level, join two walls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#copy-into-wall-a-door-or-window-with-its-own-opening" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5440,11 +5462,12 @@ The Slab and Roof outlines snap the same way.</p>
 <p>The floating dimension shows the length of the wall the next click would make. A drawn wall is a real <code>IfcWall</code> on
 export, and a door or window can be copied into it (below). What the tool refuses, it says, and nothing is written: a
 zero-length segment, a polyline that crosses itself, an arc thicker than its radius.</p>
+<p>Walls drawn in separate gestures join at their corners: an L where one starts on the other's end, a T where one
+starts on the other's face (see <a href="#levels-and-corners-draw-on-a-level-raise-a-level-join-two-walls">Levels and corners</a>).</p>
 <p><strong>Known limits:</strong>
-- New walls stand on <strong>height 0</strong> of the model (there is no storey picker yet). On a building whose ground floor sits high up
-  (Hospital's Level 1 is about 165 m above 0), a wall snapped to its corner lands far below it. On Duplex and SampleHouse level 1
-  is at 0, so walls stand on it.
-- Walls from separate gestures that overlap fail on <strong>Save</strong>: draw a closed outline as ONE chain.
+- New walls stand on the <strong>active level</strong> (the Level list, below). With "no level" chosen they stand on height 0 of
+  the model, as before.
+- Two walls that simply cross, with no corner, still overlap and fail on <strong>Save</strong>: that is a real clash.
 - No doors in curved walls.</p>
 <h3 id="slab-floors-ceilings-and-flat-roofs">Slab — floors, ceilings and flat roofs<a class="headerlink" href="#slab-floors-ceilings-and-flat-roofs" title="Permanent link">&para;</a></h3>
 <p><em>Commits one <code>GEOM_SLAB</code> row; the kind is a field of the row, so each leaves the file as what it is.</em></p>
@@ -5480,6 +5503,38 @@ outline that does not close, crosses itself or has no area is refused with the r
 <p><img alt="A room picked from an L-shaped chain of walls: the light green volume inside the wall faces (18.84 m²)" src="../../img/modeller/room-pick.png" /></p>
 <p>On export each room is an <code>IfcSpace</code> in the building with its <strong>NetFloorArea</strong> (Qto_SpaceBaseQuantities); another
 tool reading the file finds the rooms and their areas. A chain that does not close is refused.</p>
+<h3 id="levels-and-corners-draw-on-a-level-raise-a-level-join-two-walls">Levels and corners — draw on a level, raise a level, join two walls<a class="headerlink" href="#levels-and-corners-draw-on-a-level-raise-a-level-join-two-walls" title="Permanent link">&para;</a></h3>
+<p><em>A new level is one <code>GEOM_LEVEL</code> row; a level edit is one <code>GEOM_LEVEL_SET</code> row.</em></p>
+<p>The Wall, Slab and Roof tools show a <strong>Level</strong> list. It holds "no level (z 0)", every level of the model with its
+height (<code>Level 2 · 3.100 m</code>), the opened building's own storeys (marked <code>· model</code>), and <strong>+ new level…</strong>.</p>
+<ol>
+<li><strong>Draw on a level.</strong> Pick a level in the list: the drawing plane, the preview and the floating dimension move to
+   its height, and what you draw records that level. On Hospital, Level 3 draws at 176.811 m, where the building's
+   own Level 3 is.</li>
+<li><strong>Add a level.</strong> Choose <strong>+ new level…</strong>, type its name and height, press <strong>Enter</strong>. One row, one <strong>Ctrl+Z</strong>.</li>
+<li><strong>Bind a wall's top.</strong> The Wall tool's top list offers "height h" (the typed or type height) or "up to <level>":
+   the wall then reaches that level, whatever its height becomes.</li>
+<li><strong>Raise or rename a level.</strong> With the level chosen, type <code>z=7.2</code> (its new height) or <code>name=Roof 2</code> in the level
+   field and press <strong>Enter</strong>. Everything on that level moves with it, the doors in its walls and their holes
+   included, and every wall whose top is "up to" that level takes the new height. One row, one <strong>Ctrl+Z</strong>.</li>
+</ol>
+<p>The Properties panel of a drawn element names its level and its top binding. On <strong>Export ▸ IFC</strong> each level becomes an
+<code>IfcBuildingStorey</code> and every element drawn on it is contained in it; a level nobody declared is never written.
+SampleHouse offers no model storeys: its data is not in the frame of its source IFC, so its storey heights cannot be
+proved.</p>
+<p><strong>Corners between walls drawn separately</strong> are worked out from where the walls stand each time the model is drawn,
+so they hold when you move a wall: its neighbour grows or shrinks to meet it.</p>
+<ul>
+<li><strong>L corner</strong> — start the second wall on the first one's end (the snap finds it).</li>
+<li><strong>T junction</strong> — start a wall on another wall's face: it stops at that face.</li>
+<li><strong>Trim / Extend to a corner (<code>J</code>)</strong> — select two walls and press <strong>J</strong>: both run to their meeting point and join as
+  an L. One row, one <strong>Ctrl+Z</strong>. Two parallel walls are refused with the reason.</li>
+<li><strong>Offset (<code>o=</code>)</strong> — select a drawn wall and type <code>o=0.5</code> in the dimension field: the wall moves 0.5 m along its own
+  normal, its doors ride it and its corners follow.</li>
+</ul>
+<p><strong>Not yet:</strong> mirror and split; offset as a copy; offset of slabs and roofs; trimming a wall to a T (J makes an L);
+corners of rotated or curved walls and three-way corners; <strong>Pick walls</strong> under an L whose walls were drawn separately;
+moving a storey of an opened model (refused <code>level-from-model</code>).</p>
 <h3 id="copy-into-wall-a-door-or-window-with-its-own-opening">Copy into wall — a door or window with its own opening<a class="headerlink" href="#copy-into-wall-a-door-or-window-with-its-own-opening" title="Permanent link">&para;</a></h3>
 <p><em>Commits ONE gesture: <code>GEOM_INSERT</code> (the copy) + <code>GEOM_CUT</code> (its opening) + <code>GEOM_LINK</code> (the copy belongs to the wall).</em></p>
 <ol>
@@ -5742,6 +5797,8 @@ move/rotate/scale commits the same delta to every selected element about their s
    previews and commits identically — no snap-back or mismatch on release.</li>
 <li>Release to commit. The rendered extent grows by exactly the committed factor (the status line reads the signed factor).</li>
 </ol>
+<p>Walls, slabs and roofs you drew are <strong>not scaled</strong>: scaling would stretch their layers. Change their size by typing it
+instead (<code>h=</code>, <code>t=</code>, <code>w=</code>, see <a href="#change-a-dimension-after-placing">Change a dimension after placing</a>).</p>
 <p><img alt="Scale — dragging the cube handle stretched the element; the status line reads the signed factor" src="../../img/modeller/scale-stretched.png" /></p>
 <h3 id="rotate">Rotate<a class="headerlink" href="#rotate" title="Permanent link">&para;</a></h3>
 <p><em>Commits <code>GEOM_ROTATE {drot}</code>.</em></p>
@@ -6522,8 +6579,10 @@ everything you drew, placed or cut:</p>
 </ul>
 <p>Checked by re-reading the exported file: Duplex's 196 elements come back as 196 products (about 4 MB);
 SampleCastle's 3,225 come back as 3,225 (about 26 MB).</p>
-<p><strong>Not in the file yet:</strong> materials and colours, property sets, and the storey/space structure. It carries the
-building's real shapes and openings, not yet a fully furnished IFC.</p>
+<p><strong>Not in the file yet</strong> for the opened building's own elements: materials and colours, property sets, and their
+storey structure. It carries the building's real shapes and openings, not yet a fully furnished IFC. What you <strong>drew</strong>
+does carry its structure: each level as an <code>IfcBuildingStorey</code> with its elements in it, and each room as an <code>IfcSpace</code>
+with its floor area.</p>
 <p>The status line after an IFC export (<code>IFC exported walls=4 openings=1 24832 bytes</code>) counts only the walls and
 openings you drew, so on an opened building it can read <code>walls=0</code> even though the file is full: the byte count is
 the one to trust.</p>
@@ -6750,8 +6809,8 @@ always a safe retreat.</p>
 </tr>
 <tr>
 <td><strong>A wall I drew stands far below the building</strong></td>
-<td>New walls stand on height 0 of the model; some buildings' ground floor sits high above it (Hospital: about 165 m).</td>
-<td>Draw on Duplex / SampleHouse, or on an empty model, until the storey picker exists; Ctrl+Z removes the wall.</td>
+<td>With "no level" chosen, new walls stand on height 0 of the model; some buildings' ground floor sits high above it (Hospital: about 165 m).</td>
+<td>Pick the building's level in the <strong>Level</strong> list of the Wall tool first (see <a href="#levels-and-corners-draw-on-a-level-raise-a-level-join-two-walls">Levels and corners</a>); Ctrl+Z removes the wall.</td>
 </tr>
 <tr>
 <td><strong>A palette row is greyed</strong></td>
