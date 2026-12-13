@@ -1577,6 +1577,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#how-a-part-resizes-yellow-means-a-guess-you-can-switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a part resizes — yellow means a guess you can switch
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4680,6 +4691,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#how-a-part-resizes-yellow-means-a-guess-you-can-switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a part resizes — yellow means a guess you can switch
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5438,8 +5460,8 @@ rest: 904 more parts on Duplex). The Modeller opens architecture and structure o
 <li>Aim on the grid (press <strong>R</strong> to rotate, set <strong>Elev</strong> for storey height) — a ghost previews the landing — then <strong>click</strong> to place.</li>
 </ol>
 <p><img alt="The Insert catalog armed — a component picked, ghost preview following the cursor on the grid" src="../../img/modeller/insert-catalog.png" /></p>
-<p>The component lands as one signed <code>GEOM_INSERT</code> (a LOD-200 box that lazily refines to its real library
-mesh). An assembly drops as one grouped op of <em>N</em> seated, oriented parts — a door takes its host wall's
+<p>The component lands as one signed <code>GEOM_INSERT</code> with its real library mesh at once. A catalog entry that has
+no real mesh is refused with its reason (nothing is written): a part is never drawn as a box. An assembly drops as one grouped op of <em>N</em> seated, oriented parts — a door takes its host wall's
 facing automatically. Undo removes it exactly.</p>
 <p><img alt="After the click — the component placed on the grid as a signed operation" src="../../img/modeller/insert-placed.png" /></p>
 <h3 id="wall-draw-walls-by-line-polyline-rectangle-or-arc">Wall — draw walls by line, polyline, rectangle or arc<a class="headerlink" href="#wall-draw-walls-by-line-polyline-rectangle-or-arc" title="Permanent link">&para;</a></h3>
@@ -5752,8 +5774,38 @@ copies of each other in a row at one spacing. It never reads what kind of part i
 multiply on its height the same way). The first piece keeps its distance from the start; the leftover of less than
 one spacing goes to the end.</p>
 <p><strong>Refused, with the reason and nothing written:</strong> a length that would keep fewer than two pieces (it names the least
-length); a stair railing — its handrail slopes, so lengthening it along the floor would bend it (Duplex's guard
-rails are stair rails).</p>
+length); a railing whose members slope in two directions in one piece, such as a flight rail joined to a level landing
+rail (Duplex's guard rails). A rail that slopes in ONE direction grows along its slope (below).</p>
+<h3 id="how-a-part-resizes-yellow-means-a-guess-you-can-switch">How a part resizes — yellow means a guess you can switch<a class="headerlink" href="#how-a-part-resizes-yellow-means-a-guess-you-can-switch" title="Permanent link">&para;</a></h3>
+<p><em>Each resize rule says where it came from. A switch is one signed row and one Ctrl+Z.</em></p>
+<p>Select a door, window, railing or piece of furniture and the Properties panel shows <strong>How it resizes</strong>. That is the
+part's rules, one per row: which band stretches, which bands keep their size, and how repeated pieces are counted.
+Each row says where its rule comes from, best first:</p>
+<ul>
+<li><strong>sibling</strong>: your model holds the same design at another size, and that size confirms the rule.</li>
+<li><strong>ifc</strong>: the part's IFC file states the frame (lining) thickness, and it matches.</li>
+<li><strong>shape</strong>: the part's own shape leaves no other choice.</li>
+<li><strong>convention</strong> (yellow): a published rule for that kind of part. Every one cites its standard and clause, for
+  example the 100 mm sphere for guard openings (Approved Document K, England) and the 4 inch sphere (IBC 1015.4).</li>
+<li><strong>default</strong> (yellow): the Modeller's own choice, because nothing above decides it.</li>
+<li><strong>you</strong> (blue): you switched it.</li>
+</ul>
+<p>A yellow row has a list. Change it and the part follows:</p>
+<ol>
+<li><strong>Which band stretches.</strong> A glass door has stiles beside its glass, so the Modeller stretches the glass and says
+   so in yellow. Pick a stile instead, and the stile takes the change while the glass keeps its size. To keep a sill
+   as it is, pick another band.</li>
+<li><strong>How pieces are counted.</strong> <strong>Keep pitch</strong> adds pieces at the same spacing. <strong>Fixed number</strong> keeps the count and
+   spreads the pieces evenly. <strong>Max gap</strong> appears only when a convention gives one: it adds the fewest pieces whose
+   gaps stay under it.</li>
+<li>A door or window that has a <strong>type</strong> switches the type, so every element of that type follows.</li>
+</ol>
+<p><img alt="A glass door's rules: the stretch band in yellow (default), the kept bands and their evidence" src="../../img/modeller/family-yellow.png" /></p>
+<p><img alt="The same door after its band was switched in the list: the row reads &quot;you&quot;" src="../../img/modeller/family-yellow-chosen.png" /></p>
+<p><strong>Sloped rails.</strong> A rail whose members all run along one slope, such as a ramp's guard rail or a stair handrail,
+grows along that slope. Its posts are added at the same step, its low end stays put, and the rule shows as a
+default. A rail that mixes a sloped flight with a level landing in one piece (Duplex's guard rails) is still
+refused: one rule cannot keep both directions.</p>
 <h2 id="transform">Transform<a class="headerlink" href="#transform" title="Permanent link">&para;</a></h2>
 <p>Every transform below (move, scale, rotate, grid-stretch, delete) is one signed step, undone with one Ctrl+Z.
 Before it settles it is checked against the building's own relationships: a door rides its wall instead of being
@@ -6709,10 +6761,6 @@ the tabbed Outliner (Tree / Chat / Dashboard) — is reached from the Team panel
 <tr>
 <td><strong>Insert</strong></td>
 <td>Insert a library component — assemble, don't draw (<code>GEOM_INSERT</code>)</td>
-</tr>
-<tr>
-<td><strong>LOD 200</strong></td>
-<td>Refine the last-placed component's level of detail (same signed row) — appears once you enter <strong>Insert</strong>, not on the resting rail</td>
 </tr>
 <tr>
 <td><strong>Export</strong></td>
