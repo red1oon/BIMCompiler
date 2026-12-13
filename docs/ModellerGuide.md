@@ -758,57 +758,6 @@ the Terminal's). Their positions follow that borrowed spacing, so their count is
 building. They are drawn, flagged *provisional* in the Outliner row and the status line, and **left out of
 the placed totals**.
 
-> The tables in the next three sections quote logs written before the real-mesh-only rule above (the clash
-> and Duplex re-growth logs are dated 2026-06-28). They have not been re-run since; read them as that walker's
-> results, not today's counts.
-
-### Why the right standard matters — clash collapse
-
-The walk gates clashes between the fixtures it placed. Using the **right** standard for the building class
-collapses the phantom clashes a mismatched (too-wide) standard would raise — same layout, only the
-clearance standard changes (`witness_disc_walk_duplex_generalize.log`, gated irreducible residual):
-
-| Building | Residual @ large-complex standard | Residual @ residential standard | Collapse |
-|---|---:|---:|---:|
-| SampleHouse | 9 | **4** | 56 % |
-| Duplex | 32 | **2** | 94 % |
-| SampleCastle | 501 | **3** | 99.4 % |
-
-Every residual is **flagged, none silent** — the walk never hides a clash to make the number look good.
-
-### Does the residential standard reproduce a real house's MEP?
-
-The residential standard was mined from the Duplex's own MEP, so the acid test is whether it *re-grows*
-that MEP (`witness_duplex_rules.log`, `§DXM-RT`):
-
-| Discipline | Verdict | What it means |
-|---|---|---|
-| Plumbing | ✅ **GREEN** (4/4 classes) | the bulk of a house's MEP reproduces — segments 0.93, fittings 0.85 |
-| Electrical | 🟡 **WEAK** | fixtures (n = 89) GREEN; the sparse 8-segment conduit is honestly WEAK |
-| HVAC | 🔴 **RED** (n = 2) | a house has ~no ductwork — honest RED, *not* a failure |
-
-RED/WEAK here are **honesty**, not breakage: a single-family house genuinely has almost no ducting, so the
-walk declines to fabricate it.
-
-### Does it generalize to a building it never saw?
-
-We routed the residential rules (mined from the Duplex) onto held-out buildings and scored each against
-*that building's own pipes* (`witness_generalize_curve_*.log`, `§GC`). Precision is the **don't-fabricate**
-score: of the joins the walker drew, how many land on a real pipe touch.
-
-| Building | Type | In/out of domain | Segments | Precision @0.15 m | Fabricated |
-|---|---|---|---:|---:|---:|
-| Duplex *(self-consistency ceiling)* | house | — | 358 | **0.969** | 0 |
-| **LTU_AHouse** | house | **in-domain** | 32 138 | **0.839** | 0 |
-| WBDG_Office | office | out-of-domain | 2 241 | 0.749 | 0 |
-| Clinic | healthcare | out-of-domain | 4 906 | 0.705 | 0 |
-| HHS_Office | office | out-of-domain | 1 380 | 0.620 | 0 |
-
-The model **degrades gracefully** and never collapses. On **every** building **0 joins were fabricated** and
-**0 exceeded the gap bound**. That table scores the walker against a building's *own* pipes. On an ARC-only
-building there are none to join, so the walk **generates** plumbing instead — see *What a walk gives you now*
-below.
-
 ### Walk them all at once
 
 You don't have to pick the trades one at a time. Under **Not extracted — walk from …** in the Outliner,
@@ -905,6 +854,58 @@ A corridor-aware trunk is routed from that entry through the walked fixtures —
 doors, up risers between storeys.
 
 ![The Duplex after Route ▶ — a real ELEC trunk is now rendered (0→3,922 segments, verified by framebuffer diff), threaded through the walked fixtures and recoloured magenta for this shot (its real default is gold, the same family as the ELEC fixture boxes, which read as low-contrast clutter against the wall in a static frame); the important thing this proves is that nothing renders outside the building anymore](img/modeller/seedtrunk-trunk.png)
+
+### The evidence behind the walk
+
+> These three tables quote logs written before the real-mesh-only rule above (the clash and Duplex re-growth logs
+> are dated 2026-06-28) and have not been re-run since: read them as that walker's results, not today's counts.
+
+#### Why the right standard matters — clash collapse
+
+The walk gates clashes between the fixtures it placed. Using the **right** standard for the building class
+collapses the phantom clashes a mismatched (too-wide) standard would raise — same layout, only the
+clearance standard changes (`witness_disc_walk_duplex_generalize.log`, gated irreducible residual):
+
+| Building | Residual @ large-complex standard | Residual @ residential standard | Collapse |
+|---|---:|---:|---:|
+| SampleHouse | 9 | **4** | 56 % |
+| Duplex | 32 | **2** | 94 % |
+| SampleCastle | 501 | **3** | 99.4 % |
+
+Every residual is **flagged, none silent** — the walk never hides a clash to make the number look good.
+
+#### Does the residential standard reproduce a real house's MEP?
+
+The residential standard was mined from the Duplex's own MEP, so the acid test is whether it *re-grows*
+that MEP (`witness_duplex_rules.log`, `§DXM-RT`):
+
+| Discipline | Verdict | What it means |
+|---|---|---|
+| Plumbing | ✅ **GREEN** (4/4 classes) | the bulk of a house's MEP reproduces — segments 0.93, fittings 0.85 |
+| Electrical | 🟡 **WEAK** | fixtures (n = 89) GREEN; the sparse 8-segment conduit is honestly WEAK |
+| HVAC | 🔴 **RED** (n = 2) | a house has ~no ductwork — honest RED, *not* a failure |
+
+RED/WEAK here are **honesty**, not breakage: a single-family house genuinely has almost no ducting, so the
+walk declines to fabricate it.
+
+#### Does it generalize to a building it never saw?
+
+We routed the residential rules (mined from the Duplex) onto held-out buildings and scored each against
+*that building's own pipes* (`witness_generalize_curve_*.log`, `§GC`). Precision is the **don't-fabricate**
+score: of the joins the walker drew, how many land on a real pipe touch.
+
+| Building | Type | In/out of domain | Segments | Precision @0.15 m | Fabricated |
+|---|---|---|---:|---:|---:|
+| Duplex *(self-consistency ceiling)* | house | — | 358 | **0.969** | 0 |
+| **LTU_AHouse** | house | **in-domain** | 32 138 | **0.839** | 0 |
+| WBDG_Office | office | out-of-domain | 2 241 | 0.749 | 0 |
+| Clinic | healthcare | out-of-domain | 4 906 | 0.705 | 0 |
+| HHS_Office | office | out-of-domain | 1 380 | 0.620 | 0 |
+
+The model **degrades gracefully** and never collapses. On **every** building **0 joins were fabricated** and
+**0 exceeded the gap bound**. That table scores the walker against a building's *own* pipes. On an ARC-only
+building there are none to join, so the walk **generates** plumbing instead — see [What a walk gives you now](#what-a-walk-gives-you-now-pipes-one-step-undo-and-pipes-that-follow)
+above.
 
 ---
 
