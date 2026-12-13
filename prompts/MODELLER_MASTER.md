@@ -137,7 +137,8 @@ live v398. W-DESIGNER-CHAIN PART=2 Duplex 27/0 online + offline. Results: bim-oo
    the Palette is the lever for "more parts": the shipped resident patches ALREADY hold column / beam / member / plate / furniture / railing /
    curtain-wall / sanitary types (counts in bim-ootb `prompts/SPEC_PALETTE_LIBRARY.md` §0.5) but the Palette shows only walls, slabs,
    coverings, roofs, doors, windows. Spec: **bim-ootb `prompts/SPEC_PALETTE_LIBRARY.md`** (bim-ootb #3980), order §7:
-   - **L0a** Add-types speed (Hospital 58 s for 79 types; Duplex 68 ms) — before any "on the fly on big models" claim;
+   - **L0a** Add-types speed (Duplex 68 ms · Clinic 2.2 s · SampleCastle 6.5 s · Hospital 58 s: it follows model size) — before any "on the fly on big models" claim;
+   - **Terminal has no type section** (Add refuses `no-types-in-model`): generate it before Terminal can feed the library;
    - **L1** shipped library v1 from admitted sources (Terminal own work; Hospital common sample; Duplex / SampleHouse await one word each) with
      provenance + the replace-on-claim notice (§PALETTE-LIBRARY below);
    - **L4** a measured fitness badge + data sheet per entry (schema, IDS, Σ layers, units, mesh, opening, classification only when stated, LOIN per ISO 22014);
