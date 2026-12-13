@@ -1379,6 +1379,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#room-a-room-and-its-area-from-your-walls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Room — a room and its area from your walls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#copy-into-wall-a-door-or-window-with-its-own-opening" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1472,6 +1483,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#section-cut-the-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section — cut the view
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schedule-a-table-you-can-edit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schedule — a table you can edit
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1516,6 +1549,17 @@
     <span class="md-ellipsis">
       
         Door and window sizes — resize a part taken from your model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#railings-that-grow-more-balusters-not-wider-gaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Railings that grow — more balusters, not wider gaps
       
     </span>
   </a>
@@ -1663,6 +1707,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Copy &amp; paste">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#drawn-walls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Drawn walls
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -4410,6 +4471,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#room-a-room-and-its-area-from-your-walls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Room — a room and its area from your walls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#copy-into-wall-a-door-or-window-with-its-own-opening" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4503,6 +4575,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#section-cut-the-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Section — cut the view
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schedule-a-table-you-can-edit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schedule — a table you can edit
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4547,6 +4641,17 @@
     <span class="md-ellipsis">
       
         Door and window sizes — resize a part taken from your model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#railings-that-grow-more-balusters-not-wider-gaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Railings that grow — more balusters, not wider gaps
       
     </span>
   </a>
@@ -4694,6 +4799,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Copy &amp; paste">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#drawn-walls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Drawn walls
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -5347,6 +5469,17 @@ outline that does not close, crosses itself or has no area is refused with the r
 </ol>
 <p><img alt="A hip roof on the same chain of walls" src="../img/modeller/roof-hip.png" /></p>
 <p>On export it is an <code>IfcRoof</code> with its type (HIP_ROOF, GABLE_ROOF, SHED_ROOF). Non-convex roofs are not supported.</p>
+<h3 id="room-a-room-and-its-area-from-your-walls">Room — a room and its area from your walls<a class="headerlink" href="#room-a-room-and-its-area-from-your-walls" title="Permanent link">&para;</a></h3>
+<p><em>Commits one <code>GEOM_SLAB</code> row of kind room; it leaves the file as an <code>IfcSpace</code>.</em></p>
+<ol>
+<li>Draw a closed chain of walls (a rectangle, or a polyline closed on its first point).</li>
+<li>Tap <strong>Slab</strong>, turn the kind button to <strong>Room</strong> and the shape to <strong>Pick walls</strong>.</li>
+<li>Click one of the walls. The room fills the inside of the chain — up to the walls' inner faces — and stands as
+   high as the lowest wall (or type a height first). The status line shows its area.</li>
+</ol>
+<p><img alt="A room picked from an L-shaped chain of walls: the light green volume inside the wall faces (18.84 m²)" src="../img/modeller/room-pick.png" /></p>
+<p>On export each room is an <code>IfcSpace</code> in the building with its <strong>NetFloorArea</strong> (Qto_SpaceBaseQuantities); another
+tool reading the file finds the rooms and their areas. A chain that does not close is refused.</p>
 <h3 id="copy-into-wall-a-door-or-window-with-its-own-opening">Copy into wall — a door or window with its own opening<a class="headerlink" href="#copy-into-wall-a-door-or-window-with-its-own-opening" title="Permanent link">&para;</a></h3>
 <p><em>Commits ONE gesture: <code>GEOM_INSERT</code> (the copy) + <code>GEOM_CUT</code> (its opening) + <code>GEOM_LINK</code> (the copy belongs to the wall).</em></p>
 <ol>
@@ -5467,6 +5600,27 @@ wall is selected, one signed <code>GEOM_CUT</code> lands, the opening is visible
 restores it.</p>
 <p><img alt="Apply — the picked edge rounded" src="../img/modeller/fillet-rounded.png" /></p>
 <hr />
+<h3 id="section-cut-the-view">Section — cut the view<a class="headerlink" href="#section-cut-the-view" title="Permanent link">&para;</a></h3>
+<p><em>A view, not an edit: nothing is written and there is nothing to undo.</em></p>
+<ol>
+<li>Tap <strong>Section</strong>. It cycles <strong>Plan</strong> (a horizontal cut 1 m above the floor most of the model stands on) →
+   <strong>Section X</strong> → <strong>Section Y</strong> → <strong>Off</strong>.</li>
+<li>Type a position (m) in the field beside it and press <strong>Enter</strong> to move the cut.</li>
+</ol>
+<p>Everything beyond the cut is not drawn, and a click never picks it: the click goes through to what you see. Walls you
+draw while the cut is on are cut too. <strong>Off</strong> brings the whole model back as it was.</p>
+<p><img alt="Section ▸ Plan on Duplex: the cut 1 m above the floor most of the model stands on" src="../img/modeller/section-plan.png" /></p>
+<h3 id="schedule-a-table-you-can-edit">Schedule — a table you can edit<a class="headerlink" href="#schedule-a-table-you-can-edit" title="Permanent link">&para;</a></h3>
+<p><em>A cell edit is the same one-row change as typing on the element (<code>GEOM_PARAM</code> or <code>GEOM_RETYPE</code>), with the same refusals.</em></p>
+<p>Tap <strong>Schedule</strong>: a table of the model's doors, windows and drawn walls — their type and sizes (doors and windows:
+w and h; walls: t and h). Click a row to select its element.</p>
+<ul>
+<li>Type a new value in a size cell and press <strong>Enter</strong>: the element changes exactly as if you had typed <code>w=…</code> (or
+  <code>h=…</code>) on it. A refused value is named in the status line and the cell goes back. <strong>Esc</strong> cancels.</li>
+<li>Pick another type in the type cell: the element moves to it (the <strong>Change type</strong> list's own action).</li>
+<li><strong>Ctrl+Z</strong> undoes a cell edit like any other; the table follows.</li>
+</ul>
+<p><img alt="The schedule beside the model: doors, windows and drawn walls with their sizes; the first wall's height edited to 3.4 in its cell" src="../img/modeller/schedule.png" /></p>
 <h2 id="change-what-you-placed-dimensions-and-types">Change what you placed — dimensions and types<a class="headerlink" href="#change-what-you-placed-dimensions-and-types" title="Permanent link">&para;</a></h2>
 <p>Every change below is <strong>one signed row</strong> in the history and <strong>one Ctrl+Z</strong>, however many elements it moves.
 Doors and windows stay in their holes.</p>
@@ -5526,6 +5680,25 @@ another design (that is a different part).</p>
 <p>Measured on Duplex (headless test machine): a size change lands in about 60 ms, re-cutting only that door's wall.
 On export each door keeps its type (<code>IfcDoorType</code>) and carries its new <code>OverallWidth</code> / <code>OverallHeight</code>.</p>
 <hr />
+<h3 id="railings-that-grow-more-balusters-not-wider-gaps">Railings that grow — more balusters, not wider gaps<a class="headerlink" href="#railings-that-grow-more-balusters-not-wider-gaps" title="Permanent link">&para;</a></h3>
+<p><em>A length change is one <code>GEOM_PARAM</code> row, the same as a door's width.</em></p>
+<p>Some parts are made of repeated pieces: a railing's balusters, set at one spacing along its length. Make such a part
+longer and it gets <strong>more pieces at the same spacing</strong> — each one a copy of the railing's own first baluster — instead
+of one gap stretching. Its rails grow by the door rule above; its end posts keep their place at the ends.</p>
+<ol>
+<li>Select the railing (a level guard rail of an opened model, e.g. Clinic's).</li>
+<li>Type <code>w=2.1</code> (its new overall length) in the <code>h=3.2</code> field and press <strong>Enter</strong>. The status line says how many
+   pieces it now holds: <code>repeated pieces 13 → 17 at the same pitch</code>.</li>
+<li><strong>Ctrl+Z</strong> puts the railing back exactly. Copy it (<strong>Ctrl+C</strong>, <strong>Ctrl+V</strong>, click) and the copy grows by the same rule.</li>
+</ol>
+<p><img alt="Clinic's guard rail typed 0.5 m longer: 17 balusters at the same spacing instead of 13, the rail longer, the end posts at the ends" src="../img/modeller/family-count.png" /></p>
+<p><strong>How the rule is found.</strong> The Modeller splits the part into its pieces and looks for three or more that are exact
+copies of each other in a row at one spacing. It never reads what kind of part it is (a switchboard's stacked panels
+multiply on its height the same way). The first piece keeps its distance from the start; the leftover of less than
+one spacing goes to the end.</p>
+<p><strong>Refused, with the reason and nothing written:</strong> a length that would keep fewer than two pieces (it names the least
+length); a stair railing — its handrail slopes, so lengthening it along the floor would bend it (Duplex's guard
+rails are stair rails).</p>
 <h2 id="transform">Transform<a class="headerlink" href="#transform" title="Permanent link">&para;</a></h2>
 <p>Every transform below (move, scale, rotate, grid-stretch, delete) is one signed step, undone with one Ctrl+Z.
 Before it settles it is checked against the building's own relationships: a door rides its wall instead of being
@@ -5658,6 +5831,11 @@ gridline, while the wall under it moves with it in the same step. Undo restores 
 <li>Click where the copy goes. It lands with its centre on the snapped point and is selected, ready to move.</li>
 </ol>
 <p>A copy is the element <strong>as it is now</strong>: its later moves, stretches and grid drags come with it, not just the shape it was first inserted with. Copying a wall brings the doors and windows it hosts and the holes they sit in. The pasted door belongs to the pasted wall, so moving the copy drags its door the way the original does. One <strong><code>Ctrl+Z</code></strong> removes the whole paste. If the copy lands on something, the conformity check reports the overlap in red or orange, as it does after a move.</p>
+<h4 id="drawn-walls">Drawn walls<a class="headerlink" href="#drawn-walls" title="Permanent link">&para;</a></h4>
+<p>Copy &amp; paste works on walls you drew too: select them (shift-click or a box), <strong>Ctrl+C</strong>, <strong>Ctrl+V</strong>, click. The
+copies keep their <strong>type</strong> (so a later type edit moves them as well), the doors and windows copied into them come
+along with their holes, and the pasted door belongs to the pasted wall. One <strong>Ctrl+Z</strong> removes the whole paste.</p>
+<p><img alt="An L-shaped chain of walls and its copy pasted 9 m to the side, in one gesture" src="../img/modeller/wall-copy.png" /></p>
 <h3 id="add-a-bay-repeating-bay-buildings">Add a bay (repeating-bay buildings)<a class="headerlink" href="#add-a-bay-repeating-bay-buildings" title="Permanent link">&para;</a></h3>
 <p>A farm or industrial shed is lengthened by whole bays. When the building type in force allows it (<em>Element defaults ▸ <code>building.type</code></em>, e.g. <strong>Farming Shed</strong>), the <strong>2D Drawings</strong> panel shows a row <strong>Add a bay (Farming Shed)</strong> with the buttons <strong>at <first grid line></strong> and <strong>at <last grid line></strong>. One click copies the typical bay <strong>as it is</strong> (frame, side walls, purlins, sheets, and any opening, door or window it holds) one bay on, moves everything beyond it one bay further (hosted doors ride their walls), stretches the full-length members and sheets by one bay, and adds the new grid line. The panel shows the cost of the change (copies as added, stretched members as changed). It is one step in the history, so <strong><code>Ctrl+Z</code></strong> undoes it. Fans are not copied: their number is sized for the airflow, not repeated per bay. See <a href="../DXF2BIMGuide/">2D Drawings → BIM</a> for converting the drawings first.</p>
 <h3 id="room-move">Room Move<a class="headerlink" href="#room-move" title="Permanent link">&para;</a></h3>
