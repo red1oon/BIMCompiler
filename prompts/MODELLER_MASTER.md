@@ -125,40 +125,20 @@ doors in oblique drawn walls; no storey picker (walls at z = 0). **Already film-
 history, signed undo, offline, copy-into-wall, BCF import, source-shape export, delete-host (#3959: a deleted wall takes its doors and
 holes, one undo). Film rules: `FILM_NARRATION.md` PLAYBOOK, split screen + real key sounds.
 
-**▶ Next, in order:**
-1. **Land #3971** (branch `feat/designer-slab`). State 2026-12-12 evening: it was DIRTY against main after #3972 merged (8 files: both
-   features added in the same places). Merged by hand in `/tmp/wt-ootb-slab-main` (detached at the branch head + `origin/main`), keeping
-   both: `designer_wall.js` shows the type picker for the Wall tool only, slab / roof fields for theirs; `bonsai_kernel.js` keeps both
-   loaders (`wallGeom` + `roof_geom.js`, `paramLib`) and both touch sets; the parity witness's slab / roof shapes moved to y = −88…−84,
-   clear of §4's type walls at y = −76; cache v390 via `gen_manifest.js --write modeller`. On the merged code: W-CLASSED-OPS 20/0,
-   W-TYPE-EDIT 60/0, W-PARAM-EDIT 38/0, W-WALL-DRAW 23/0, W-BOOT-WEIGHT 20/0 (wall + 2 dimension edits + a floor, each file fetched once),
-   W-FOLD-INCR-PARITY 109/0 (param, type, slab, roof steps all 0 differ, 0 INCONCLUSIVE).
-   **✅ RESULT 2026-12-12: #3971 MERGED `16a8e20e`** after the spec §7 re-run set on the merged code: W-LINK-RIDE 8/0 (L2 against an OLD-shape
-   log recorded on `4fb1dd43^` — since #3948 main IS the links build, so a main recording has riderRows=0 and judges nothing; usage note
-   fixed in the witness), W-LINK-ROWS 13/0, W-DELETE-HOST 8/0, W-RELOAD-FOLD 6/0, W-E2E-INSERT-OPENING 7/0, W-CLIPBOARD 6/0.
-   **Then a seam defect, found by the guide shots:** Slab/Roof Pick walls refused on TYPED walls (NaN face lines: a typed row has no
-   thickness). Fixed **#3973 merged `1e35d87d`, live v391** (fetched back): `pickAt` reads walls through `DesignerParam.resolve`; spec
-   SPEC_DESIGNER_PARITY §2/§4 SEAM; W-CLASSED-OPS C7 RED on main → 21/0; W-TYPE-EDIT 60/0. Gate (c) §2 = ✅.
-2. **Part I of the film first** (owner 2026-12-12): ✅ chain witness built (bim-ootb #3975, Duplex 21/0 online + offline; Hospital 8/0 +
-   1 INCONCLUSIVE: no door with an authored opening; Hospital IFC export = 752 MB). Next: record Part I (`FILM_REVIT_LONG_MARCH.md` §Parts says
-   what each building can carry), re-running the chain on the recording machine for the on-screen ms. Teaser decided + built: wall snap to the building's own walls, bim-ootb #3974
-   (SPEC_DESIGNER_PARITY §1b, W-WALL-SNAP 5/0 on Hospital), wall drawn with a type typed in place.
-2a. **✅ DONE 2026-12-13 — film Part I v1 built** (`~/Videos/Revit_The_Long_March_Part_I_EN_v1_2026-12-13.mp4`, 2:03, BIMCompiler #1896; record
-   in `FILM_REVIT_LONG_MARCH.md` PART I BUILD RESULT v1). Owner: no re-shoot yet. **✅ DONE 2026-12-13 — Part II objective: the palette**
-   (bim-ootb #3976 §5a extractor types + resident patches, #3977 §5b palette store/panel/door-from-type; live v396; W-PALETTE extract 21/0 +1
-   INCONCLUSIVE, page 11/0; W-DESIGNER-CHAIN PART=2 Duplex 27/0 online + offline; results in SPEC_DESIGNER_PARITY §5a/§5b/§6a PART II).
-   Decided (coordinator, a detail inside the feature): an opened IFC carries the TYPE's layer set only, not `rel_material_layer_set` — the latter
-   would arm §LAYER-GATE and make every layered wall of a user's file vanish. **Next (owner to order):** record Part II; the found defects —
-   the Wall tool's work plane is z = 0 (Hospital draws 165 m below Level 1; blocks the Hospital snap teaser), Duplex part-drawn paints (31 %),
-   `oplog.db` null after Clear until the next commit (`_allGeom()` throws); not built: palette types for Slab/Roof, free-standing door types.
-2b. **§5a + §5b** for Part II (SPEC_DESIGNER_PARITY §5, W-PALETTE Q1–Q5; at most 2 builders, 5b after 5a). Every step lands with its witness RED-first,
-   W-FOLD-INCR-PARITY extended, and re-runs of W-LINK-RIDE, W-LINK-ROWS, W-DELETE-HOST, W-RELOAD-FOLD, W-E2E-INSERT-OPENING, W-CLIPBOARD,
-   W-BOOT-WEIGHT (spec §7).
-3. **§6 W-DESIGNER-CHAIN** (full, with the palette), then record Part II.
-4. Not yet derived (they still write one rider row per rider): slide, grid stretch, room move, bay-add.
-5. Then the §STRATEGY queue: §IFC-EXPORT-DEPTH (storeys C3, Psets C4, materials C9c are GAP in W-EXPORT-ROUNDTRIP; spec bim-ootb
-   `prompts/MODELLER_EXPORT_ROUNDTRIP.md`, writer `bonsai_ifc.js`), then §SLOPE-HANDLES, then row-14 catalog rebind. TOP proposal 5 (IDS in
-   the app) fits after §IFC-EXPORT-DEPTH.
+**▶ Next, in order (closeout 2026-12-13; the superseded "Next" list of 2026-12-12/13 is in git history of this file, commit before this one):**
+**State:** film Part I v1 BUILT (`~/Videos/Revit_The_Long_March_Part_I_EN_v1_2026-12-13.mp4`, 2:03, BIMCompiler #1896); Part II objective
+BUILT: palette (bim-ootb #3976 extractor types + resident patches, #3977 palette store/panel/door-from-type, v396; W-PALETTE extract 21/0+1 INC,
+page 11/0); the two defects that would show in Part II FIXED: #3978 Clear leaves an empty readable op-log (W-OPLOG-CLEAR 2/2 → 4/0) and #3979
+no part-drawn paints on the GPU (antialias moved to one MSAA render target; W-PAINT-COHERENCE main 28–31 % → 0 of 1,239; +~34 MB GPU at 1080p),
+live v398. W-DESIGNER-CHAIN PART=2 Duplex 27/0 online + offline. Results: bim-ootb SPEC_DESIGNER_PARITY §5a/§5b/§6a PART II/§6b.
+1. **Record film Part II** — start at `prompts/FILM_REVIT_LONG_MARCH.md` ▶ RESUME HERE (owner 2026-12-13: "close to resume film in New session").
+2. Then, owner to order: the Wall tool's work plane is z = 0 (Hospital draws 165 m below Level 1; blocks the Part I v2 Hospital snap teaser —
+   owner: "need not reshoot yet") · palette types for Slab / Roof (not built) · free-standing door types · W-E2E-SEL-TINT-REFOLD 6/3 after #3979
+   is a HARNESS defect (`e2e_harness.js` `clickPointFor` lands under the Outliner; its sibling `framePickable` checks cover, it does not) ·
+   W-DW-PIXELPROBE 4/2 (same P1/P2 on main) · not derived yet: slide, grid stretch, room move, bay-add · the §STRATEGY queue
+   (§IFC-EXPORT-DEPTH, §SLOPE-HANDLES, row-14 rebind).
+   Decided (coordinator): an opened IFC carries the TYPE's layer set only, not `rel_material_layer_set` (it would arm §LAYER-GATE and hide
+   every layered wall of a user's file).
 **Parked (owner):** `SPEC_MODELLER_WORKING_LOD.md` (bim-ootb #3961; boxes far away while working, LOD400 where the user works and for every
 full render; step 0 = measure the frame time). §MODELLER-MEM (very large models, 100k+): owned by the perf lane,
 `BROWSER_SCALE_GROWTH.md` §MODELLER-MEM — do not start a scale study here. Lazy-load moves (2) walkers and (3) OCCT / web-ifc out of
