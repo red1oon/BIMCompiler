@@ -201,14 +201,14 @@ resume."*)**
   | types, edit once every instance follows | ✅ #3972 | Part I |
   | own models as the library | ✅ #3976 #3977 | Part II |
   | families that stretch | ✅ #3982–#3984 | Part III |
-  | families whose pieces multiply (railing balusters, mullions, treads) | ❌ count rule | **Part IV** |
-  | section cut inside the Modeller | ❌ no clipping plane in `modeller/` (the Viewer has `section_cut.js`) | **Part IV fruit** |
-  | rooms + area from a closed drawn chain | ❌ no IfcSpace written by `designer_*.js` / `bonsai_ifc.js` | **Part IV fruit** |
-  | copy / paste of drawn walls | ❌ `clipboard.js` copies inserts only (no GEOM_WALL) | **Part IV fruit** |
-  | editable schedule (a table of doors / windows; a cell edit = the same one-row edit) | ❌ not on any list | **Part IV fruit** |
-  | LEVELS: active level, work plane at its height, storey written on export, elements follow a level height change | ❌ `designer_wall.js:9` "no active-storey control, so no storey is written"; z = 0 | **Part V** |
-  | wall joins: T-joins, joins between chains, joins that survive moving a wall | ❌ one drawn chain only (SPEC_DESIGNER_PARITY §6 must-NOT) | **Part V** |
-  | edit tools on drawn elements: move / rotate / mirror / offset / split / trim-extend | ❌ not checked one by one; spec step 0 measures which exist | **Part V** |
+  | families whose pieces multiply (railing balusters, mullions, treads) | ✅ level railings #3986 (W-FAMILY-COUNT 13/0, Clinic); stair rails refused (sloped run) | **Part IV** |
+  | section cut inside the Modeller | ✅ #3987 (W-SECTION-CUT 0/1 → 7/0) | **Part IV fruit** |
+  | rooms + area from a closed drawn chain | ✅ #3988 IfcSpace + NetFloorArea (W-ROOM-AREA 1/2 → 10/0) | **Part IV fruit** |
+  | copy / paste of drawn walls | ✅ #3989 type + doors + holes kept (W-WALL-COPY 2/2 → 10/0) | **Part IV fruit** |
+  | editable schedule (a table of doors / windows; a cell edit = the same one-row edit) | ✅ #3990 #3993 (W-SCHEDULE-EDIT 1/1 → 7/0, E7 9/0) | **Part IV fruit** |
+  | LEVELS: active level, work plane at its height, storey written on export, elements follow a level height change | ✅ #3995 GEOM_LEVEL / GEOM_LEVEL_SET, IfcBuildingStorey on export, resident §LEVELS patches (SampleHouse refused: frame) (W-LEVELS Duplex 2/20 → 35/0, Hospital 1/5 → 6/0) | **Part V** |
+  | wall joins: T-joins, joins between chains, joins that survive moving a wall | ✅ #3996 L / T joins derived each fold, survive a move, joined walls pass Save (W-WALL-JOINS 14/5 → 19/0); not yet: rotated / arc walls, 3-way corners | **Part V** |
+  | edit tools on drawn elements: move / rotate / mirror / offset / split / trim-extend | PARTIAL #3997: move / rotate were there; trim-extend (J) + offset (o=) built, scale refused on drawn elements (W-EDIT-TOOLS 2/11 → 14/0); not built: mirror, split, offset-as-copy | **Part V** |
   | stairs, curtain walls | ❌ P7 (SPEC_PALETTE_LIBRARY) | after Part V |
   | design options | history branches exist (`common/history_bar.js`); unclaimed until a witness ties them | later |
   | sheets / annotation | out of scope (D1); DXF set exists | — |
@@ -219,6 +219,20 @@ resume."*)**
   count FROM THE PITCH (pieces added at the source pitch, end gaps kept) — "fixed number, pitch stretched" is a later switch, not the spike. Specs:
   Part IV count rule = bim-ootb `SPEC_PARAMETRIC_FAMILY.md` §1; the fruits = bim-ootb `SPEC_DESIGNER_PARITY.md` §9; Part V = bim-ootb
   `SPEC_LEVELS_JOINS.md` (new). Each written before code, RED on main first, its own PR.
+  **✅ PART IV + PART V BUILT 2026-12-13/14 (two Opus builders; every witness RED on main first; live modeller sw v413).** Part IV: bim-ootb #3985 spec
+  §9, #3986 count rule, #3987–#3990 + #3993 fruits, #3994 W-DESIGNER-CHAIN PART=4 **8/1** (red: the section step on Clinic picks drawn wall #1956
+  where the witness's raycast expects #48: trace the page's pick hits at that pixel; film claim F19 cites W-SECTION-CUT on Duplex only); guide
+  BIMCompiler #1910; film claims F17–F22. Part V: spec bim-ootb `SPEC_LEVELS_JOINS.md`, #3995 levels, #3996 joins, #3997 edit tools; claims V1–V6;
+  Terminal move still 84–95 ms (W-FOLD-INCR-COST 65/0). Film railing = Clinic's level rail (FILM file, #1911).
+  **Decided by the coordinator 2026-12-14 (SPEC_LEVELS_JOINS §5 Q1, Revit is the oracle: a level move carries what is hosted on it):** a level edit on
+  an OPENED model's storey TRANSLATES that storey's opened elements (rigid meshes, one row, one undo); a stretch of an opened element to a top level
+  stays REFUSED with its reason. Not built yet (today: refused `level-from-model`).
+  **Found, not chased (carry):** Pick walls refuses an L from separate gestures (joins exist now: reuse `deriveJoins`); §9a plan cut could use the active
+  level; W-DESIGNER-CHAIN PART=1 one-off offline `null.exec` (20/1, not reproduced 2×); Wall tool off after J+Escape (×2, witness retries); copied
+  railings / pastes 3 m off Clinic trip the clash gate "2 RED"; `gen_manifest` double-counts a file in a conflicted merge; W-CLIPBOARD-KEYS K1 and
+  W-LINK-RIDE L2 red on main as before.
+  **Next on the roadmap table:** mirror / split / offset-as-copy; joins for rotated / arc walls; the opened-storey level move above; stairs + curtain
+  walls (P7, with stair rails along the slope); then the palette list (SPEC_PALETTE_LIBRARY §7).
   **Also next, after Part IV, in order:** round parts (fittings: a diameter rule, the DXF2BIM `parametric(profile, params)` entries); furniture / columns /
   beams in the palette (SPEC_PALETTE_LIBRARY P4 / P5); why the opened Duplex seeds no structural insert with its own mesh (§0.4); depth `d=` (~1 h).
 
