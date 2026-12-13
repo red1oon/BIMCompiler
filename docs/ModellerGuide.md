@@ -285,7 +285,7 @@ On export it is an `IfcRoof` with its type (HIP_ROOF, GABLE_ROOF, SHED_ROOF). No
 3. Click one of the walls. The room fills the inside of the chain — up to the walls' inner faces — and stands as
    high as the lowest wall (or type a height first). The status line shows its area.
 
-![A room picked from an L-shaped chain of walls: the light green volume inside the wall faces, its area in the status line](img/modeller/room-pick.png)
+![A room picked from an L-shaped chain of walls: the light green volume inside the wall faces (18.84 m²)](img/modeller/room-pick.png)
 
 On export each room is an `IfcSpace` in the building with its **NetFloorArea** (Qto_SpaceBaseQuantities); another
 tool reading the file finds the rooms and their areas. A chain that does not close is refused.
@@ -453,7 +453,7 @@ restores it.
 Everything beyond the cut is not drawn, and a click never picks it: the click goes through to what you see. Walls you
 draw while the cut is on are cut too. **Off** brings the whole model back as it was.
 
-![A plan cut of Duplex: the upper floor and roof are not drawn; the ground-floor walls show cut at 1 m](img/modeller/section-plan.png)
+![Section ▸ Plan on Duplex: the cut 1 m above the floor most of the model stands on](img/modeller/section-plan.png)
 
 ### Schedule — a table you can edit
 *A cell edit is the same one-row change as typing on the element (`GEOM_PARAM` or `GEOM_RETYPE`), with the same refusals.*
