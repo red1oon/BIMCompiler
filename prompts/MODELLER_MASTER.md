@@ -151,8 +151,16 @@ resume."*)**
   F4 one GEOM row, Ctrl+Z restores the source mesh byte-exact; F5 a size that would cut through a non-prismatic region is REFUSED, named;
   F6 the flexed size vs the source model's own other-size type of the same design (0762 → 0864 wide, same height) agrees on the frame band
   (evidence check, logged; not faked when no sibling exists). Viable = F1–F5 green on Duplex's doors; then windows; then the rest is mopping up.
-- **Open at resume (ask ONE at a time):** (1) door first (recommended: the insert-with-opening + palette path is proven on it) or window?
-  (2) instance parameters only, or type parameters too (a new size = a new type row, Revit's "Duplicate type")?
+- ~~Open at resume~~ **ANSWERED 2026-12-13 (owner):** (1) door first; (2) instance parameters only for the spike, "Duplicate type" after.
+- **✅ VIABLE 2026-12-13 — bim-ootb #3982 (`feat/parametric-family`, auto-merge on; spec + RESULT in bim-ootb `prompts/SPEC_PARAMETRIC_FAMILY.md`).**
+  Owner asked: *"Will it devise an abstract method that is applicable to other families?"* — yes: the rule is CLASS-BLIND (`modeller/family_flex.js`):
+  per axis the vertex-free gap through the mesh centre stretches, the bands either side keep their size, faces crossing the gap must run along the
+  axis or the axis is refused. Measured on Duplex: doors 4/4, windows 5/6, furniture 12/13, beams / slabs / stairs all; round fittings refused.
+  Not covered: parts whose piece COUNT changes with size (glazing bars, balusters) = the `GEOM_ARRAY formula` rule kind, specified next.
+  Witnesses: W-FAMILY-FLEX node 30/0 (0762 flexed to 1.016 = the 0864's planes exactly); page main 8/16 → branch 24/0 (frame kept, hole follows,
+  undo byte-exact, 7 refusals 0 rows, export OverallWidth/Height = typed, PAR 0 differ); re-run set green (W-LINK-RIDE L2 red is pre-existing on main).
+  **Next, in order:** (a) windows (SPEC_PALETTE_LIBRARY P2) under the same rule; (b) "Duplicate type": a flexed size saved as a type row so other
+  doors use it; (c) the array rule kind; (d) the film's must-NOT-claim line on parametric families (SPEC_DESIGNER_PARITY §6) — the owner's call to change.
 
 **▶ Next, in order (closeout 2026-12-13; the superseded "Next" list of 2026-12-12/13 is in git history of this file, commit before this one):**
 **State:** film Part I v1 BUILT (`~/Videos/Revit_The_Long_March_Part_I_EN_v1_2026-12-13.mp4`, 2:03, BIMCompiler #1896); Part II objective
