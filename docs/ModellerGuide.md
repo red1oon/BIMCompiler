@@ -469,6 +469,43 @@ Measured (headless test machine): one type edit moved 10 walls in 44 ms, 100 in 
 row. On export each type is an `IfcWallType` with its walls tied to it (`IfcRelDefinesByType`) and its layers as an
 `IfcMaterialLayerSet`, checked by IfcOpenShell.
 
+### Door and window sizes — resize a part taken from your model
+*A size change is one `GEOM_PARAM` row; a new type is one gesture (`GEOM_TYPE` + `GEOM_RETYPE`); a type size is one `GEOM_TYPE_OVERRIDE` row.*
+
+A door or window you placed with **Copy into wall** or the **Palette** is a real part from a model. Type a new
+size and it changes the way the real part would: the frame, the stiles and the rails keep their size, only the
+part between them grows. The hole in the wall follows.
+
+1. Select the door or window. The Properties panel lists **Width (overall)** and **Height (overall)**; next to each it
+   says where the value comes from: `mesh` (the part as it came), `type …`, or `override #…`.
+2. In the field marked `h=3.2`, type `w=1.1` or `h=2.2` and press **Enter**. The width grows evenly about the
+   centre, the height grows upwards from the bottom.
+
+![The same door twice in one wall: on the left as it came, on the right typed 0.3 m wider — the frames are the same, the leaf and the hole are wider](img/modeller/family-flex.png)
+
+**Save a size as a type.** With the door selected, type `new=Wide door` in the type field (`type: …`) and press
+**Enter**: a new door type holding this door's size, and the door moves to it. Pick that type for other doors of
+the same design from the list beside it. Then `w=1.3` in the type field changes every door of the type in one
+row. A door that was given its own width keeps it; `h=` on the type still moves its height.
+
+![Two doors of the type "Wide door": one type edit, both doors wider](img/modeller/family-type.png)
+
+**How the rule is found.** Nothing is drawn or named by hand. The Modeller looks at the part's own shape: along
+each axis it finds the slice through the middle that no edge crosses, and stretches only there. It never reads
+what kind of part it is: on Duplex it accepts every door design, 5 of 6 window designs and 12 of 13 furniture
+designs, and refuses the round fittings. A door from your model made as wide as the model's own wider door of the
+same design lands on that door's shape exactly.
+
+**Refused, with the reason and nothing written:** a size smaller than the frame; a part whose middle is curved
+or sloped (a round fitting, a skylight's height), where stretching would bend it; a hole that would run past the
+end of the wall, above its top, or into the next door or its frame; depth (`d=`); moving a door to a type of
+another design (that is a different part).
+
+Not yet: parts that get more pieces as they grow (more glazing bars, balusters, treads).
+
+Measured on Duplex (headless test machine): a size change lands in about 60 ms, re-cutting only that door's wall.
+On export each door keeps its type (`IfcDoorType`) and carries its new `OverallWidth` / `OverallHeight`.
+
 ---
 
 ## Transform
