@@ -192,6 +192,33 @@ resume."*)**
   recommended) or a fixed count with the pitch stretched (Revit offers both: "fixed distance" vs "fixed number").
   **Found while filming, not chased (Modeller lane):** typing in the type field froze the page's frames for ~3.2 s in take R (beat 10a was cut there;
   the film's BUILD RESULT names it) — measure with a §-line before any fix.
+  **⚖ §ROADMAP-LAYERS 2026-12-13 — Revit layer by layer vs ours (owner asked: "is our whole big Revit challenge roadmap strategically laid out? Any
+  layers we forgotten? Or easier fruits to grasp?"; red rows grep-checked on bim-ootb origin/main the same day).** This table is the ONE roadmap; the
+  per-spec orders (SPEC_DESIGNER_PARITY §7, SPEC_PALETTE_LIBRARY §7, SPEC_PARAMETRIC_FAMILY) serve it.
+  | Revit layer | ours | owner / part |
+  |---|---|---|
+  | draw walls / floors / roofs | ✅ #3968 #3971 #3973 | Part I |
+  | types, edit once every instance follows | ✅ #3972 | Part I |
+  | own models as the library | ✅ #3976 #3977 | Part II |
+  | families that stretch | ✅ #3982–#3984 | Part III |
+  | families whose pieces multiply (railing balusters, mullions, treads) | ❌ count rule | **Part IV** |
+  | section cut inside the Modeller | ❌ no clipping plane in `modeller/` (the Viewer has `section_cut.js`) | **Part IV fruit** |
+  | rooms + area from a closed drawn chain | ❌ no IfcSpace written by `designer_*.js` / `bonsai_ifc.js` | **Part IV fruit** |
+  | copy / paste of drawn walls | ❌ `clipboard.js` copies inserts only (no GEOM_WALL) | **Part IV fruit** |
+  | editable schedule (a table of doors / windows; a cell edit = the same one-row edit) | ❌ not on any list | **Part IV fruit** |
+  | LEVELS: active level, work plane at its height, storey written on export, elements follow a level height change | ❌ `designer_wall.js:9` "no active-storey control, so no storey is written"; z = 0 | **Part V** |
+  | wall joins: T-joins, joins between chains, joins that survive moving a wall | ❌ one drawn chain only (SPEC_DESIGNER_PARITY §6 must-NOT) | **Part V** |
+  | edit tools on drawn elements: move / rotate / mirror / offset / split / trim-extend | ❌ not checked one by one; spec step 0 measures which exist | **Part V** |
+  | stairs, curtain walls | ❌ P7 (SPEC_PALETTE_LIBRARY) | after Part V |
+  | design options | history branches exist (`common/history_bar.js`); unclaimed until a witness ties them | later |
+  | sheets / annotation | out of scope (D1); DXF set exists | — |
+  | 100k+ models | perf lane (`BROWSER_SCALE_GROWTH.md` §MODELLER-MEM) | — |
+  **Decided (owner 2026-12-13: "Can we pack the easy fruits into part IV at one go? Have an agent tackle those X red marks … That can be part V if you
+  see fit."):** Part IV = the count rule + the four fruits, one builder; Part V = Levels, joins, edit tools on drawn elements, a second builder in
+  parallel (two builders max; one browser lock). **Coordinator's details (owner rule 2026-12-08, decided here):** the railing first (the measured case);
+  count FROM THE PITCH (pieces added at the source pitch, end gaps kept) — "fixed number, pitch stretched" is a later switch, not the spike. Specs:
+  Part IV count rule = bim-ootb `SPEC_PARAMETRIC_FAMILY.md` §1; the fruits = bim-ootb `SPEC_DESIGNER_PARITY.md` §9; Part V = bim-ootb
+  `SPEC_LEVELS_JOINS.md` (new). Each written before code, RED on main first, its own PR.
   **Also next, after Part IV, in order:** round parts (fittings: a diameter rule, the DXF2BIM `parametric(profile, params)` entries); furniture / columns /
   beams in the palette (SPEC_PALETTE_LIBRARY P4 / P5); why the opened Duplex seeds no structural insert with its own mesh (§0.4); depth `d=` (~1 h).
 
