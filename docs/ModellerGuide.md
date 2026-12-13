@@ -603,8 +603,42 @@ multiply on its height the same way). The first piece keeps its distance from th
 one spacing goes to the end.
 
 **Refused, with the reason and nothing written:** a length that would keep fewer than two pieces (it names the least
-length); a stair railing — its handrail slopes, so lengthening it along the floor would bend it (Duplex's guard
-rails are stair rails).
+length); a railing whose members slope in two directions in one piece, such as a flight rail joined to a level landing
+rail (Duplex's guard rails). A rail that slopes in ONE direction grows along its slope (below).
+
+### How a part resizes — yellow means a guess you can switch
+*Each resize rule says where it came from. A switch is one signed row and one Ctrl+Z.*
+
+Select a door, window, railing or piece of furniture and the Properties panel shows **How it resizes**. That is the
+part's rules, one per row: which band stretches, which bands keep their size, and how repeated pieces are counted.
+Each row says where its rule comes from, best first:
+
+- **sibling**: your model holds the same design at another size, and that size confirms the rule.
+- **ifc**: the part's IFC file states the frame (lining) thickness, and it matches.
+- **shape**: the part's own shape leaves no other choice.
+- **convention** (yellow): a published rule for that kind of part. Every one cites its standard and clause, for
+  example the 100 mm sphere for guard openings (Approved Document K, England) and the 4 inch sphere (IBC 1015.4).
+- **default** (yellow): the Modeller's own choice, because nothing above decides it.
+- **you** (blue): you switched it.
+
+A yellow row has a list. Change it and the part follows:
+
+1. **Which band stretches.** A glass door has stiles beside its glass, so the Modeller stretches the glass and says
+   so in yellow. Pick a stile instead, and the stile takes the change while the glass keeps its size. To keep a sill
+   as it is, pick another band.
+2. **How pieces are counted.** **Keep pitch** adds pieces at the same spacing. **Fixed number** keeps the count and
+   spreads the pieces evenly. **Max gap** appears only when a convention gives one: it adds the fewest pieces whose
+   gaps stay under it.
+3. A door or window that has a **type** switches the type, so every element of that type follows.
+
+![A glass door's rules: the stretch band in yellow (default), the kept bands and their evidence](img/modeller/family-yellow.png)
+
+![The same door after its band was switched in the list: the row reads "you"](img/modeller/family-yellow-chosen.png)
+
+**Sloped rails.** A rail whose members all run along one slope, such as a ramp's guard rail or a stair handrail,
+grows along that slope. Its posts are added at the same step, its low end stays put, and the rule shows as a
+default. A rail that mixes a sloped flight with a level landing in one piece (Duplex's guard rails) is still
+refused: one rule cannot keep both directions.
 
 ## Transform
 
