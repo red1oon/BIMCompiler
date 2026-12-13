@@ -1,0 +1,31 @@
+§CUES beats=30 voiced=22 cut=[] verdicts={'C.GROW': True, 'C.UNDO': True, 'C.COPY': True, 'C.SIGNED': True, 'D.REFUSE': True, 'D.SECTION': True, 'D.ROOM': True, 'D.WALLCOPY': True, 'D.SCHEDULE': True, 'D.LEVEL': True, 'D.LEVELUNDO': True, 'D.JOIN_L': True, 'D.JOIN_T': True, 'D.JOIN_MOVE': True, 'D.CORNER': True, 'D.OFFSET': True, 'D.SIGNED': True, 'D.EXPORT': True, 'H.LEVEL3': True}
+§CUE 0a still  | F: A parade grows by adding ranks at one spacing, never by stretching a soldier. Can a model grow like that? | proof: the question, about the image
+§CUE 0b morph  |  | proof: §FILM_MORPH + take C rail_before
+§CUE 1 card ch |  | proof: -
+§CUE 2 app C | M: It can: type it longer, and it gets more balusters at the same spacing. | proof: §TAKE_C_GROW (F17)
+§CUE 3 app C | M: One row, one undo, back to the very same railing. | proof: §TAKE_C_UNDO hashes (F17, F10)
+§CUE 4 app D | F: A rail that climbs a stair is refused, with its reason. | proof: §TAKE_D_REFUSE family-oblique-band (F17 must-NOT: stair railings)
+§CUE 5a app C | M: Copy the railing, and place the copy beside it. | proof: §TAKE_C_PASTE (F18)
+§CUE 5b app C | F: The copy grows by the same rule. | proof: §TAKE_C_COPYRAIL (F18)
+§CUE 6 card ch |  | proof: -
+§CUE 7 app D | F: Cut the model with a plan: what is above is not drawn, and a click never picks it. | proof: §TAKE_D_SECTION (F19, W-SECTION-CUT)
+§CUE 8 app D | M: Pick a closed chain of walls, and you get the room with its area. | proof: §TAKE_D_ROOM (F20)
+§CUE 9 app D | F: Copy and paste walls: their type, their door and its hole come along. | proof: §TAKE_D_WALLCOPY (F21)
+§CUE 10 app D | M: A schedule you can edit: a cell is the same change as typing it. | proof: §TAKE_D_SCHEDULE (F22)
+§CUE 11 card ch |  | proof: -
+§CUE 12 app H | F: On a real hospital, pick a level and draw on it: the wall stands at that storey's height. | proof: §TAKE_H_WALL (V1)
+§CUE 13 app D | M: Change the level's height once, and everything on it follows, the door and its hole too. | proof: §TAKE_D_LEVELSET (V2)
+§CUE 14 app D | F: One row in the history, one undo. | proof: §TAKE_D_LEVELUNDO (V2)
+§CUE 15 card ch |  | proof: -
+§CUE 16 app D | M: Walls drawn against each other join: the corner closes. | proof: JOIN_L (V5)
+§CUE 17 app D | F: A wall drawn across another's end stops at its face. | proof: JOIN_T + the Save gate (V5)
+§CUE 18 app D | M: Move one, and they stay joined. | proof: JOIN_MOVE (V5)
+§CUE 19 app D | F: Two walls to a corner, with one key. | proof: §TAKE_D_CORNER (V6)
+§CUE 20 app D | M: Offset a wall by a distance you type, and its corner follows. | proof: §TAKE_D_OFFSET (V6)
+§CUE 22 card ch |  | proof: -
+§CUE 23 app D | M: The file carries the room with its area, and your level as a storey with everything on it. | proof: §TAKE_D_IFC (F20, V4)
+§CUE 24 card progress | M: Until now, parts could only stretch. / M: Now they can count, and the model has levels, and walls that join. / M: Next on our plan: mirror and split, joins for curved walls, then stairs and curtain walls. | proof: Row 1 Parts I–III (built); Row 2 = the takes' verdicts; Row 3 MODELLER_MASTER roadmap (our plan, never as done)
+§CUE 25 card honest | M: What it does not do yet is on the screen. | proof: SPEC_DESIGNER_PARITY §6 must-NOT
+§CUE 26 closing  |  | proof: take C close_start..close_end, then still 2
+§CUE 27 card trial | M: Still on trial. Testers are welcome. | proof: house style
+§CUE 28 card last |  | proof: house style

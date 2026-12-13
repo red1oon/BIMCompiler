@@ -1,0 +1,18 @@
+§TAKE_H_IFC source=/home/red1/bim-compiler/internal/UNMERGED/Hospital_IFC4_ARC.ifc storeys=[["Level 1",165.8112],["Level 2",171.8112],["Level 3",176.8112],["Level 4",181.8112],["Level 5",186.8112],["Level 6",191.8112],["Level 7A",196.8112],["Level 7",199.8112]]
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_MACHINE {"cpu":"13th Gen Intel(R) Core(TM) i5-13500HX","gpu":"NVIDIA GeForce RTX 4060 Laptop GPU","ram_gb":31,"chrome":""} chrome=Chrome/147.0.7727.57
+§TAKE_H_SETUP bldg=Hospital elements=7362 open_s=19.5 box=[-12.27,-0.47,164.6,89.71,156.22,203.77]
+§TAKE_H_LEVELS app model storeys=[["Level 1",165.8112],["Level 2",171.8112],["Level 3",176.8112],["Level 4",181.8112],["Level 5",186.8112],["Level 6",191.8112],["Level 7A",196.8112],["Level 7",199.8112]] Level 3={"name":"Level 3","z":176.8112,"guid":"2hExBg8jj4NRG6zzD0Rw2Q"}
+§TAKE_CLOCK H node=1797192343.946 firstFrameTs=1797192343.930
+§TAKE_MARK H lvl3_start t=1797192345.261
+§TAKE_MARK H lvl3_picked t=1797192349.401 {"level":{"x":252,"y":957,"w":132,"h":26},"stat":"wall: Line — click the start, then the end (type the values first)"}
+§TAKE_MARK H lvl3_click2 t=1797192352.479
+§TAKE_MARK H lvl3_done t=1797192358.089
+§TAKE_H_WALL §WALL commit rows=1 ms=437 gid=gesture-grp-6930 ids=7363 mode=line chain=open level=7364 z=176.8112 +levels=1 verify=true rows=["GEOM_WALL","GEOM_LEVEL"] zmin=176.8112030029297 app z=176.8112 IFC z=176.8112 level row={"name":"Level 3","z":176.8112,"elevation":11,"source":{"model":"Hospital","guid":"2hExBg8jj4NRG6zzD0Rw2Q","placement_z_m":176.8112,"elevation_attr_m":11}}
+  ✅ H LEVEL3 a 2-click wall with "Level 3" picked stands at its height: mesh zmin = 176.8112 = the source IFC's IfcBuildingStorey placement z 176.8112 (IfcOpenShell, ≤1e-5); the wall records the storey (V1)  {"zmin":176.8112030029297,"zL":176.8112,"ifc":176.8112}
+§TAKE_H_VERDICT LEVEL3=PASS
+§TAKE_H_OUTSIDE requests=1 hosts=["https://objectstorage.ap-kulai-2.oraclecloud.com"]
+§TAKE_H_ERRORS page=0 
+§TAKE H frames=287 span_s=15.7 marks=4 keys=0
+§TAKE_H_RESULT 1 PASS / 0 FAIL
+exit=0

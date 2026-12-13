@@ -8,7 +8,12 @@ Every sentence the film says must be tied to a witness that proves it (bim-ootb 
 Read the log after every run.
 ```
 
-## ▶ RESUME HERE — "resume film" (2026-12-13, after Part III v1)
+## ▶ RESUME HERE — "resume film" (2026-12-14, after Part IV v1)
+**Part IV "The railing that grows" v1 is BUILT, Part V's act included** (owner 2026-12-14: *"Can we include part V in since it's done too?"*):
+`~/Videos/Revit_The_Long_March_Part_IV_EN_v1_2026-12-14.mp4` + `_phone`, 2:42; builder `scripts/film_long_march_p4/`; record: §PART IV BUILD RESULT v1 at the end
+of this file. Awaiting red1's one viewing. Three APP FINDINGS for the Modeller lane are listed there (the §S10 cost ledger covers the dimension field row; S on a
+drawn wall never reaches the scale refusal; a room's IfcSpace and the door in its wall block Save as a RED clash). Next film = the owner's call (the roadmap's
+Next row: mirror / split, joins for rotated and curved walls, stairs and curtain walls). Earlier status, kept:
 **Part IV (owner 2026-12-13: "Wrap up for a larger challenge in new session for part IV") = "the railing that grows"**, gated on the COUNT rule
 (MODELLER_MASTER ▶ §PART-IV HANDOFF: Duplex's guard rail = 57 balusters at a 0.125 m pitch, measured). Nothing of Part IV is claimed until W-FAMILY-COUNT is green.
 **Part III "Scale the Great Wall" v1 is BUILT** (`~/Videos/Revit_The_Long_March_Part_III_EN_v1_2026-12-13.mp4` + `_phone`, 2:35; builder `scripts/film_long_march_p3/`; record: §PART III BUILD RESULT v1 at the end of this file). The trilogy is complete; awaiting red1's one viewing. Earlier status, kept:
@@ -31,7 +36,85 @@ stairs / railings, floor-roof-covering palette types, storey picker, author per 
   source 0.12 m pitch (W-FAMILY-COUNT page 13/0, bim-ootb #3986). Duplex's 1100 mm rail is a STAIR rail (two runs, one sloped) and is REFUSED by the
   rule with its reason: show that refusal for one beat, as F13 does for sizes. Why: it is measured and green; a straight rank matches the parade
   opening; a rail that climbs needs a slope rule, which belongs with stairs (P7, treads counted along the slope), not this film.
-- **Part V** (Levels, joins, edit tools on drawn elements) is a separate film once its witnesses are green; its opening is the owner's call.
+- ~~**Part V** (Levels, joins, edit tools on drawn elements) is a separate film once its witnesses are green; its opening is the owner's call.~~
+  SUPERSEDED 2026-12-14 by the scope change below.
+- **SCOPE CHANGE 2026-12-14 (owner: *"Can we include part V in since it's done too?"*):** Part IV's film ALSO covers Part V. The kicker stays
+  `THE LONG MARCH · PART IV`, the same parade opening, the railing first; a Part V act follows the four fruits: (a) levels — pick a level and draw on
+  it, Hospital Level 3 at its real height (W-LEVELS Hospital 6/0; Part I's teaser limit gone), a level height change moves what stands on it, doors
+  and holes included, one row, one undo, the export writes storeys; (b) wall joins — L and T between walls drawn in separate gestures, they hold
+  after a move, such walls now Save; (c) edit tools — trim / extend to a corner (J), offset (o=), scale on a drawn wall refused with its reason.
+  Narrated ONLY as SPEC_DESIGNER_PARITY §6 rows V1–V6 say it. NOT claimed: moving an OPENED model's storey (refused `level-from-model`), joins of
+  rotated or arc walls, three-way corners, mirror, split, offset as a copy, SampleHouse levels. Gates add W-LEVELS (Duplex + Hospital),
+  W-WALL-JOINS, W-EDIT-TOOLS re-run on the recording machine; the take asserts each Part V beat live (W-EDIT-TOOLS's known glitch — the Wall tool
+  off after J + Escape — is re-taken if it shows, never hidden). Progress card "Next" = mirror / split, joins for rotated and curved walls, stairs
+  and curtain walls (stair rails along the slope), said as the plan. Credits add bim-ootb #3995–#3997. Past ~3:30 is reported, never cut silently.
+
+## PART IV STORYBOARD v1 (written 2026-12-14 before the takes; owner's go 2026-12-14, Part V act added the same day)
+**Gate (re-run on the recording machine first, logs in `scripts/film_long_march_p4/logs/`):** W-DESIGNER-CHAIN PART=4 Clinic (its §P4-SECTION
+step red on Clinic is KNOWN; F19 is filmed and asserted on Duplex, cited to W-SECTION-CUT), W-FAMILY-COUNT node + page, W-SECTION-CUT, W-ROOM-AREA,
+W-WALL-COPY, W-SCHEDULE-EDIT; W-LEVELS Duplex + Hospital, W-WALL-JOINS, W-EDIT-TOOLS. Recorded against bim-ootb origin/main `5b467fc14` (#3997), a
+detached worktree served from disk. Builder `scripts/film_long_march_p4/` (copied from Part III's). Style and voice as Parts I–III (PLAYBOOK C + FAST
+DOCUMENTARY, Kokoro F asks / M answers, REAL key sounds, voice after the return key). Every number on screen from the recording run's own § lines;
+a beat whose take claim did not PASS is cut, never narrated.
+**Takes (RTX 4060 via EGL, each alone under the GPU + browser locks):** **C** = Clinic online (the railing: w=, undo / redo, copy / paste + w= on the
+copy; the morph target = the railing's top line projected by the take; the closing image). **D** = Duplex online (the stair rail refused; Section ▸
+Plan + a click; Room ▸ Pick walls; walls + their door copied and pasted; a schedule cell; a typed level and its height edit + undo; L and T joins,
+a move, the Save gate; J; o=; scale refused; Export ▸ IFC parsed for IfcSpace NetFloorArea and IfcBuildingStorey). **H** = Hospital online (Level 3
+picked in the level list, a 2-click wall: it stands at the storey's height).
+**Opening still — chosen and licensed BEFORE the take (2026-12-14):** no Commons or kremlin.ru photograph shows Xi Jinping reviewing the ranks of a
+BEIJING PARADE under a free licence (searched: Commons file search + the 2015 / 2019 / 2025 parade categories; kremlin.ru galleries of the 2015 parade
+(news/50224, 8 parade photos: none with him) and the 2025 parade (news/77908, 41 photos: he appears only walking with the guests, Kim Jong Un among them,
+not reviewing ranks)). The decided content is kept with TWO real stills, each captioned with its own file's description, no edit beyond the house grain /
+push / cross-dissolve (no face edit, no animation of him):
+1. **Xi reviewing PLA ranks:** Commons `File:Xi Jinping and Putin inspected the PLA troops-20260520.jpg` — https://commons.wikimedia.org/wiki/File:Xi_Jinping_and_Putin_inspected_the_PLA_troops-20260520.jpg ·
+   author **Russian Presidential Executive Office** · source http://en.kremlin.ru/events/president/news/79782 ("Russia-China talks", Beijing, 20 May 2026;
+   checked on that page: the photo of the official welcome ceremony, the page's licence line "Creative Commons Attribution 4.0 International") · licence
+   **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0), attribution required, the licence's attribution line = **"Kremlin.ru"** · 1880 × 1160,
+   sha1 7885968e… · description "Xi Jinping and Putin inspected the PLA troops on 20 May 2026" (a guard of honour: a rank of identical soldiers at one spacing).
+2. **The Beijing parade's ranks:** Commons `File:Chinese UN Peacekeepers at the 2025 China Victory Day Parade.jpg` — https://commons.wikimedia.org/wiki/File:Chinese_UN_Peacekeepers_at_the_2025_China_Victory_Day_Parade.jpg ·
+   author **President of Russia** · source http://en.kremlin.ru/events/president/news/77908 ("Military parade in Beijing", 3 Sep 2025) · licence **CC BY 4.0**,
+   attribution line **"Kremlin.ru"** · 1880 × 1160, sha1 cb96aa1e… · description "Members of China's United Nations Peacekeeping force marching alongside
+   People's Liberation Army officers at the 2025 Victory Day Parade in Beijing."
+   `commons.py` re-checks both by the Commons API at build (licence CC BY 4.0, attribution "Kremlin.ru", sha1 = the API's) into `logs/commons.log`; the
+   photo files stay out of git. Credited on the last card. Never a generated / altered likeness, never words in his mouth: the narration speaks about the
+   image in the film's own F / M voices.
+**The morph (computed, as Part III):** the rank line of still 2 (the strongest long left-to-right edge, the DP crest of `morph.py`, threshold logged)
+→ interpolated (same point count) to the Clinic railing's TOP-RAIL line on screen, projected by take C from its own camera + the railing's box
+(`§FILM_MORPH_TARGET`) → the railing's face rises (its box, projected) → take C's own footage.
+| # | beat | picture | voice (one sentence per app beat) | proof |
+|---|---|---|---|---|
+| 0a | opening | still 1, grain, push along the rank of rifles → cross-dissolve → still 2, push along the ranks | F: "A parade grows by adding ranks at one spacing, never by stretching a soldier. Can a model grow like that?" | — (about the image) |
+| 0b | title + morph | kicker `THE LONG MARCH · PART IV`, "Revit — The Long March", sub "The railing that grows"; the morph under the fade | — (silent) | §FILM_MORPH |
+| 1 | CH 1 card | `CH 1 · THE RAILING` | — | — |
+| 2 | grow (C) | Clinic's level guard rail selected, `w=` +0.5 typed, Enter: 13 → 17 balusters | M: "It can: type the railing longer, and it gets more balusters at the same spacing, copies of its own." | §P4-COUNT-style take check (run 13 → ⌊(span+0.5)/P⌋+1 at P, one row) — F17 |
+| 3 | undo (C) | Ctrl+Z / Ctrl+Y | M: "One row, one undo, back to the very same railing." | hash equal both ways — F17 / F10 |
+| 4 | refused (D) | Duplex's stair rail, `w=` +0.5 typed: the refusal | F: "A rail that climbs a stair is refused, with its reason." | §PARAM-REFUSE family-oblique-band, 0 rows — F17 (must-NOT: stair railings) |
+| 5 | copy (C) | Ctrl+C / Ctrl+V + a click; `w=` on the copy | M: "Copy the railing, and the copy grows by the same rule." | copy run = its own count, source hash untouched — F18 |
+| 6 | CH 2 card | `CH 2 · FOUR FRUITS` | — | — |
+| 7 | section (D) | Section ▸ Plan; a click through the cut | F: "Cut the model with a plan: what is above is not drawn, and a click never picks it." | one plane (0,0,−1); selected = the first hit at or below the cut, not the one above — F19 (W-SECTION-CUT, Duplex) |
+| 8 | room (D) | typed walls beside Duplex, Slab ▸ Room ▸ Pick walls | M: "Pick a closed chain of walls, and you get the room with its area." | area = (a − t)(b − t) ≤ 1e-9 — F20 |
+| 9 | wall copy (D) | the 4 walls (a Duplex door copied into one) selected, Ctrl+C / Ctrl+V + a click | F: "Copy and paste walls: they keep their type, and their door comes along with its hole." | one gesture: 4 walls same typeRef + door + cut + link, hole open — F21 |
+| 10 | schedule (D) | Schedule; the door's w cell typed + Enter | M: "A schedule you can edit: a cell is the very same change as typing it on the door." | cell row = field row byte-identical — F22 |
+| 11 | CH 3 card | `CH 3 · LEVELS` (sub "Part V") | — | — |
+| 12 | level (H) | Hospital, Wall tool, Level 3 picked, a 2-click wall | F: "On a real hospital, pick a level and draw on it: the wall stands at that storey's height." | zmin = Level 3's IFC placement z (≤ 1e-5) — V1 |
+| 13 | level edit (D) | a typed level with walls + a copied door on it; `z=` typed | M: "Change the level's height once, and everything on it follows, the door and its hole too." | one GEOM_LEVEL_SET; every element +Δz, 0 in plan; hole open — V2 (a level the user made) |
+| 14 | undo (D) | Ctrl+Z / Ctrl+Y | F: "One row in the history, one undo." | hashes back / forward — V2 |
+| 15 | CH 4 card | `CH 4 · JOINS AND TOOLS` (sub "Part V") | — | — |
+| 16 | L join (D) | wall A, then wall B started at A's end | M: "Walls drawn against each other join: the corner closes." | union = Σ = closed L — V5 |
+| 17 | T join (D) | a stem, then a wall across its end | F: "A wall drawn across another's end stops at its face." | union = Σ = t·h·(Lc + Ls − t/2); Save gate: no clash between them (chip) — V5 |
+| 18 | move (D) | B nudged (M + arrow keys): A follows | M: "Move one, and they stay joined." | union = Σ = t·h·(LA + Δ + LB) — V5 |
+| 19 | corner (D) | two walls selected, J | F: "Two walls to a corner, with one key." | one GEOM_JOIN; union = Σ = from the crossing — V6 |
+| 20 | offset (D) | `o=0.5` typed | M: "Offset a wall by a typed distance, and its corner follows." | one GEOM_MOVE +0.5 on its normal; union = Σ — V6 |
+| 21 | ~~scale (D)~~ **CUT before the take (2026-12-14)** | — | — | the shipped UI never reaches the refusal by a user gesture: S on a drawn wall answers "scale: cubes only on a single catalog component" (`§RSARM refuse=scale`, recon take D) and `#dim-scale` shows for a single insert only; `§SCALE-REFUSE drawn-element` fires only through the gizmo's commit hook (`window.__commitScale`, W-EDIT-TOOLS E4). Filming it would need that hook: never a faked gesture |
+| 22 | CH 5 card | `CH 5 · HAND OFF` | — | — |
+| 23 | export (D) | Export ▸ IFC; the file read back | M: "The file carries the room with its area, and your level as a storey with everything on it." | IfcSpace NetFloorArea = beat 8's area; IfcBuildingStorey of the typed level at its edited z, its elements contained — F20, V4 |
+| 24 | progress card | "WHAT THIS MEANS" typed on: **Before** "Parts I–III: walls, floors, roofs and their types; doors, windows and furniture sized by a rule read off the part." **Now** "Parts that gain pieces as they grow: a railing counts its balusters. Section cuts, rooms, wall copies, an editable schedule — and levels, joins, edit tools." **Next** "Mirror and split, joins for rotated and curved walls, then stairs and curtain walls, stair rails along the slope." | M: "Until now, a part could only stretch. Now it can count, and the model has levels and joins. Next on our plan: mirror and split, curved joins, then stairs and curtain walls." | Row 2 = take verdicts; Row 3 = MODELLER_MASTER roadmap, said as the plan |
+| 25 | honest card | "Not yet: a stair rail that grows along its slope · moving an opened model's own storey · joins of rotated or arc walls, three-way corners · mirror, split, offset as a copy · a section box, or a section as a drawing · rooms from anything but a closed drawn wall chain · a schedule of other classes or of quantities" | M: "What it does not do yet is on the screen." | SPEC_DESIGNER_PARITY §6 must-NOT |
+| 26 | closing | the grown railing (take C), then still 2 | — | — |
+| 27 | trial | house style | M: "Still on trial. Testers are welcome." | — |
+| 28 | last card | credentials bim-ootb #3986–#3994 + #3995–#3997, the takes' verdicts, the re-run witnesses, both photo credits (author · Kremlin.ru · CC BY 4.0), keys credit, "voices are synthetic" | — | house style |
+**Not claimed (binding):** everything on the §6 must-NOT list; F19 on Clinic; Clinic's doors in a wall copy; speed beyond the takes' own ms on the
+named machine and building; "the same as Revit".
 
 ## PART III — "The Great Wall" (owner 2026-12-13: *"Good framing. Part 3 can be 'The Great Wall'. Add that last cinematic depiction for the film and close"*)
 **Status: GATE MET 2026-12-13 (see PART III STORYBOARD v1).** The film is shot only after the concept wall is broken: MODELLER_MASTER §LONG-MARCH PRIORITY (parametric families derived
@@ -336,3 +419,59 @@ Two silences are longer than PLAYBOOK's ~7 s guide: the opening title + morph (1
 - The set is lit from beat 3 on: D1 and D2 share the palette type from the start, so D2 is amber whenever D1 is selected (seen in beats 3–5, 10a–10d).
 - Every on-screen ms is take R's; the last card names the machine (i5-13500HX · RTX 4060 Laptop · Chrome 147.0.7727.57) and Duplex (196 elements).
 **Beats cut:** none (every `need` verdict of take R PASS).
+
+## PART IV BUILD RESULT v1 (2026-12-14; scripts + logs `scripts/film_long_march_p4/`, film NOT in git)
+**Film:** `~/Videos/Revit_The_Long_March_Part_IV_EN_v1_2026-12-14.mp4` (161.5 s, 1920×1080, 24 fps, 30 beats: 18 app beats, Part V's act included) + `…_phone.mp4`
+(1280 wide, 6.9 MB). Under the ~3:30 ceiling the coordinator set; no claim was cut for length.
+**Recorded against** bim-ootb origin/main `5b467fc14` (#3997), a detached worktree served from disk (`/tmp/wt-film-p4-ootb`), as Parts II–III.
+**Re-witnessed on this machine first (logs in `logs/`, `prewit.sh` + `prewit_v.sh`):** W-DESIGNER-CHAIN PART=4 Clinic **8/1** (the red step = A4 SECTION, the KNOWN
+Clinic pick: #1956 selected where #48 was expected — F19 is filmed and asserted on Duplex only) · W-FAMILY-COUNT node **13/0**, page **13/0** · W-SECTION-CUT **7/0** ·
+W-ROOM-AREA **10/0** · W-WALL-COPY **10/0** · W-SCHEDULE-EDIT **9/0** · W-LEVELS Duplex **35/0**, Hospital **6/0** · W-WALL-JOINS **19/0** · W-EDIT-TOOLS **14/0**
+(its known glitch showed once in the witness: wall P1 found the Wall tool off, retried, logged).
+**Takes (RTX 4060 via EGL, each alone under the GPU + browser locks; 206–215 MiB of GPU memory in use before and after each, no other GPU client):**
+- **C (Clinic, 1,950 elements) 4/0:** the railing by rule = #1922 "Railing:1100mm Guard Rail:419500"; `w=2.124` → ONE GEOM_PARAM, **13 → 17 balusters at 0.1200 m**,
+  `§FAMILY-COUNT fold … 13→17`, 40 ms; Ctrl+Z byte-identical (4b392fd1:1440), Ctrl+Y back (3f65f695:1800); Ctrl+C / Ctrl+V + a click 1.6 m in front = one paste
+  (the copy holds 17), `w=1.864` on the copy → **15**, 33 ms, the source untouched; op-log verifies. The paste's clash gate printed `⛔ 2 RED` and the app's toast
+  "2 conformity violations: clash, clash" is on screen in beats 5a/5b (the copy stands by the stair) — shown as recorded, NOT claimed.
+- **D (Duplex, 196 elements) 14/0:** the stair rail #20 `w=4.305` → `family-oblique-band` ("48 of 96 faces crossing the stretch plane of axis y are sloped or
+  curved"), 0 rows · Section ▸ Plan one plane (0,0,−1) at z 1.0; a real click at the pixel nearest the centre whose ray meets #104 above the cut and #5 below
+  selects **#5** · Room ▸ Pick walls on "Ext 250" 8 × 6 → **44.5625 m² = (a − 0.25)(b − 0.25)** to 1e-9, 14 ms · the 4 walls + their Duplex door pasted 12 m east
+  = ONE gesture (4 GEOM_WALL same typeRef + INSERT + CUT + LINK), every box = source + shift ≤ 1e-5, the copied hole open · schedule: the door's w cell 1.502
+  writes `{parent:238, path:'w', value:1.502, mesh:{…}}` byte-identical to the field's row, mesh hash equal, 15 ms · typed level L-W 6.5, 4 walls + a copied
+  door on it; `z=7.2` → ONE GEOM_LEVEL_SET, all 5 moved +0.7 in z and 0 in plan, the hole open at its new height, 29 ms; Ctrl+Z / Ctrl+Y byte-exact · L of
+  two gestures: union = Σ = t·h·(LA + LB) (4.26) · T: union = Σ = t·h·(Lc + Ls − t/2) (4.14); the Save gate names no clash between them · B nudged +1 m
+  (M, →): union = Σ = 4.86 · J: ONE GEOM_JOIN, union = Σ = 6.0, 27 ms · `o=0.5`: ONE GEOM_MOVE +0.5 on the normal, union = Σ = 5.7 · Export ▸ IFC 4,654,732
+  bytes: IfcSpace "Room 241" NetFloorArea 44.5625; IfcOpenShell (`levels_ifc.py`): IfcBuildingStorey "L-W" z 7.2, Elevation 7.2, holding 5 of 5 (its walls
+  and the door). Page errors 0; 1 outside request (the Duplex geo fetch from OCI). §FLASH 0 / 8,040.
+- **H (Hospital, 7,362 elements) 1/0:** Level 3 picked in the Wall tool's list; a 2-click wall stands at **z 176.8112** = Level 3's IfcBuildingStorey placement z
+  read independently from the source IFC by IfcOpenShell; the gesture wrote the wall + the storey's GEOM_LEVEL (source guid = the IFC's); commit 437 ms.
+**Opening:** two stills (no free-licence photo of Xi Jinping reviewing a BEIJING PARADE exists on Commons or kremlin.ru — searched, recorded in the
+storyboard): Commons `Xi Jinping and Putin inspected the PLA troops-20260520.jpg` and `Chinese UN Peacekeepers at the 2025 China Victory Day Parade.jpg`, both
+**CC BY 4.0, attribution "Kremlin.ru"**, sha1 = the API's (`commons.log`); captions = each file's own description + licence; grain, a slow push, a
+cross-dissolve; no face edit, no animation of anyone; the question is the F voice about the image. **The morph (`morph.py`, `§FILM_MORPH`):** Sobel threshold
+6.71 (90th percentile), the rank line of still 2 (DP, strength 0.237), 160 points → take C's railing top line [606, 367]–[1147, 367] (projected by the take
+from its camera + the railing's box), the face drops, take C's footage.
+**Film checks (`film_checks.log`):** D1 PASS 18 app beats ≤ 6 s · D2 PASS · K2 PASS 13 typed runs, key peak −7.0 dBFS · decode 0 · black none · SILENCE PASS ·
+ASR PASS 22/22 · FLICKER PASS · OUTLIER 6 frames (beat 9's cut from the click to the pasted copies; beat 18's move gizmo vanishing on Escape: real
+changes, looked at once on the contact sheet). No OFFLINE take in Part IV. Cards overflow 0. Two silences are longer than PLAYBOOK's ~7 s guide, on non-app
+beats only: the opening still end → title + morph → CH 1 (15.1 s) and honest card → closing → trial (13.0 s).
+**Changes against the storyboard (and why):**
+- **Opening = two stills** (above): the decided content, kept with real, licensed images captioned truthfully.
+- **Beat 21 (scale refused) CUT before the take:** the shipped UI never reaches the refusal by a gesture (S → "scale: cubes only on a single catalog component",
+  `§TAKE_D_SCALE_KEY`); `§SCALE-REFUSE drawn-element` fires only through the gizmo's commit hook. Never a faked gesture.
+- Beat 5 split into **5a** ("Copy the railing, and place the copy beside it.") / **5b** ("The copy grows by the same rule.") for K2 and D1; beat 2's voice
+  shortened ("It can: type it longer, and it gets more balusters at the same spacing."; "copies of its own" moved to the chip), beat 9 ("…their type, their door
+  and its hole come along."), beat 10 (" … the same change as typing it."), beat 20 ("by a distance you type": ASR heard "typed" as "tight"), progress card
+  voice ("Until now, parts could only stretch. Now they can count, and the model has levels, and walls that join. Next on our plan: …").
+- Beat 12 (Hospital paints ~19 frames a second) and beat 20 (a 3 s wait on a covered field, below) are cut to their gestures; beats 5a and 9 cut from the
+  click to the copy camera (the paste selects the copy and the app flies to it).
+**APP FINDINGS for the Modeller lane (not fixed here; no app code touched):**
+1. **The §S10 cost ledger covers the dimension row.** `#s10-ledger` (fixed, left 252, bottom 92) lies over `#dim-param`, `#dim-wall-t`, `#dim-wall-h` at 1920 ×
+   1080 once drawn edits exist on an opened building (`§TAKE_FIELD … covered at its centre by DIV#s10-ledger`); a click at the field's centre opens the ledger
+   instead (in the recon take a stray `o` then opened the Open panel). The take clicked the field's still-visible top strip; in beat 20 the typed `o=0.5` is
+   mostly hidden. The witnesses run at 1280 px and do not see it. Collapsing the Outliner does not move the row (`probe_ledger.log`).
+2. **Scale on a drawn wall is unreachable by a gesture** (beat 21 above): the refusal exists only on the hook path.
+3. **A room blocks Save:** the Save gate in take D reported `red=1 clash(238, 241)` = the door copied into the room's wall vs the room's IfcSpace volume —
+   the gate reads a door in a room's bounding wall as a clash with the room (one instance measured; not chased). The joined walls themselves are clean.
+4. Carried: a pasted Clinic railing beside the stair trips the clash gate (`⛔ 2 RED`, MODELLER_MASTER's known item).
+

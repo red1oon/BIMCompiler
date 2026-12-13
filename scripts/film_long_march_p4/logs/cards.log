@@ -1,0 +1,10 @@
+§CARD title voiced=False
+§CARD ch_CH1 voiced=False
+§CARD ch_CH2 voiced=False
+§CARD ch_CH3 voiced=False
+§CARD ch_CH4 voiced=False
+§CARD ch_CH5 voiced=False
+§CARD honest voiced=True
+§CARD trial voiced=True
+§CARD last voiced=False
+§CARDS_VERDICT PASS overflow=0

@@ -1,0 +1,73 @@
+§VOICE_ASR_TURN card=0.0 F
+  said : A parade grows by adding ranks at one spacing, never by stretching a soldier. Can a model grow like that?
+  heard: A parade grows by adding ranks at one spacing, never by stretching a soldier. Can a model grow like that?
+§VOICE_ASR_TURN card=3.0 M
+  said : It can: type it longer, and it gets more balusters at the same spacing.
+  heard: It can type it longer and it gets more balusters at the same spacing.
+§VOICE_ASR_TURN card=4.0 M
+  said : One row, one undo, back to the very same railing.
+  heard: One row, one undo, back to the very same railing.
+§VOICE_ASR_TURN card=5.0 F
+  said : A rail that climbs a stair is refused, with its reason.
+  heard: A rail that climbs a stair is refused, with its reason.
+§VOICE_ASR_TURN card=6.0 M
+  said : Copy the railing, and place the copy beside it.
+  heard: Copy the railing and place the copy beside it.
+§VOICE_ASR_TURN card=7.0 F
+  said : The copy grows by the same rule.
+  heard: The copy grows by the same rule.
+§VOICE_ASR_TURN card=9.0 F
+  said : Cut the model with a plan: what is above is not drawn, and a click never picks it.
+  heard: Cut the model with a plan, what is above is not drawn and a click never picks it.
+§VOICE_ASR_TURN card=10.0 M
+  said : Pick a closed chain of walls, and you get the room with its area.
+  heard: Pick a closed chain of walls and you get the room with its area.
+§VOICE_ASR_TURN card=11.0 F
+  said : Copy and paste walls: their type, their door and its hole come along.
+  heard: Copy and paste walls. Their type, their door, and its hole come along.
+§VOICE_ASR_TURN card=12.0 M
+  said : A schedule you can edit: a cell is the same change as typing it.
+  heard: a schedule you can edit, a cell is the same change as typing it.
+§VOICE_ASR_TURN card=14.0 F
+  said : On a real hospital, pick a level and draw on it: the wall stands at that storey's height.
+  heard: On a real hospital, pick a level and draw on it. The wall stands at that story's height.
+§VOICE_ASR_TURN card=15.0 M
+  said : Change the level's height once, and everything on it follows, the door and its hole too.
+  heard: Change the level's height once, and everything on it follows, the door and its hole too.
+§VOICE_ASR_TURN card=16.0 F
+  said : One row in the history, one undo.
+  heard: One row in the history, one undo.
+§VOICE_ASR_TURN card=18.0 M
+  said : Walls drawn against each other join: the corner closes.
+  heard: Walls drawn against each other join. The corner closes.
+§VOICE_ASR_TURN card=19.0 F
+  said : A wall drawn across another's end stops at its face.
+  heard: a wall drawn across another's end stops at its face.
+§VOICE_ASR_TURN card=20.0 M
+  said : Move one, and they stay joined.
+  heard: Move one and they stay joined.
+§VOICE_ASR_TURN card=21.0 F
+  said : Two walls to a corner, with one key.
+  heard: Two walls to a corner with one key.
+§VOICE_ASR_TURN card=22.0 M
+  said : Offset a wall by a distance you type, and its corner follows.
+  heard: Offset a wall by a distance you type, and its corner follows.
+§VOICE_ASR_TURN card=24.0 M
+  said : The file carries the room with its area, and your level as a storey with everything on it.
+  heard: The file carries the room with its area and your level as a story with everything on it.
+§VOICE_ASR_TURN card=25.0 M
+  said : Until now, parts could only stretch.
+  heard: Until now, parts could only stretch.
+§VOICE_ASR_TURN card=25.1 M
+  said : Now they can count, and the model has levels, and walls that join.
+  heard: Now they can count, and the model has levels and walls that join.
+§VOICE_ASR_TURN card=25.2 M
+  said : Next on our plan: mirror and split, joins for curved walls, then stairs and curtain walls.
+  heard: Next on our plan, mirror and split joins for curved walls, then stairs and curtain walls.
+§VOICE_ASR_TURN card=26.0 M
+  said : What it does not do yet is on the screen.
+  heard: What it does not do yet is on the screen.
+§VOICE_ASR_TURN card=28.0 M
+  said : Still on trial. Testers are welcome.
+  heard: Still on trial, testers are welcome.
+§VOICE_WORDS cards=22 words=285

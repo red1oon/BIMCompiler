@@ -1,0 +1,40 @@
+═══ W-EDIT-TOOLS — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=40 waitedMs=1218
+§ET SETUP clear ground 15,-23
+§ET wall A §WALL commit rows=1 ms=16 gid=gesture-grp-197 ids=233 mode=line chain=open verify=true axis=[[14.999999645675643,-22.99999999999985],[19.000000354324357,-22.99999999999997]]
+§ET wall B §WALL commit rows=1 ms=48 gid=gesture-grp-198 ids=234 mode=line chain=open verify=true axis=[[21,-22.000000140743964],[21,-19.000000274250556]]
+§ET E1 §CORNER commit a=233 b=234 row=235 ms=15 verify=true rows=["GEOM_JOIN"] X=[21,-23.000000000000032] sum=6.000000048044394 union=6.000000048044394 want=6.0000000480443
+  ✅ E1 J on two walls that do not meet = ONE GEOM_JOIN row  ["GEOM_JOIN"]
+  ✅ E1 both reach the crossing of their axes: union = Σ = t·h·(LA + LB) (≤1e-6 rel)  Σ=6.000000048044394 union=6.000000048044394 want=6.0000000480443
+§ET PAR E1 corner fids=198 differ=0 | §BONSAI §FOLD-INCR changed=1 touched=2 rebuilt=0 removed=2 kept=196 ms=8 worker=1 wNew=2 wKept=18 wGone=0 outsideFold=2 regen[rebuilt=2 hits=36 tess=2 tessHits=18 seedBuilt=0 seedHits=18]
+  ✅ PAR E1 corner incremental scene = cold full replay (per fid)  0 of 198 differ
+§ET E2 §OFFSET commit fid=233 d=0.5 along normal=(0.000000,1.000000) → move dx=0.000000 dy=0.500000 rows=["GEOM_MOVE"] box0=[15,-23.100000381469727,0,21.100000381469727,-22.899999618530273,3] box1=[15,-22.600000381469727,0,21.100000381469727,-22.399999618530273,3] sum=5.70000004804439 union=5.700000048044384 want=5.7000000480443
+  ✅ E2 o=0.5 on wall A = ONE GEOM_MOVE; A moved 0.5 along its left normal (+y here), 0 along its axis (AABB ≤1e-5)  ["GEOM_MOVE"]
+  ✅ E2 the corner follows: union = Σ = t·h·(LA + LB − 0.5) (≤1e-6 rel)  Σ=5.70000004804439 union=5.700000048044384 want=5.7000000480443
+§ET PAR E2 offset fids=198 differ=0 | §BONSAI §FOLD-INCR changed=1 touched=1 rebuilt=0 removed=2 kept=196 ms=53 worker=1 wNew=2 wKept=18 wGone=0 outsideFold=1 regen[rebuilt=2 hits=37 tess=2 tessHits=18 seedBuilt=0 seedHits=18]
+  ✅ PAR E2 offset incremental scene = cold full replay (per fid)  0 of 198 differ
+§ET E3 after 2× Ctrl+Z (the offset, the corner) differ=0 []
+  ✅ E3 Ctrl+Z ×2 (the offset, then the corner) → every fid identical to before the corner  0 differ
+§ET PAR E3 undo fids=198 differ=0 | §BONSAI §FOLD-INCR changed=1 touched=2 rebuilt=0 removed=2 kept=196 ms=13 worker=1 wNew=2 wKept=18 wGone=0 outsideFold=1 regen[rebuilt=2 hits=36 tess=2 tessHits=18 seedBuilt=0 seedHits=18]
+  ✅ PAR E3 undo incremental scene = cold full replay (per fid)  0 of 198 differ
+§ET wall A2 §WALL commit rows=1 ms=52 gid=gesture-grp-201 ids=237 mode=line chain=open verify=true axis=[[14.999999867784279,-15.00000000000001],[23.99999946720161,-14.999999999999973]]
+§ET wall B2 §WALL commit rows=1 ms=52 gid=gesture-grp-202 ids=238 mode=line chain=open verify=true axis=[[21,-14.000000140743962],[21,-11.000000274250716]]
+§ET E1b §CORNER commit a=237 b=238 row=239 ms=9 verify=true sum=5.999999914779023 union=5.999999914779018 want=5.9999999147789955
+  ✅ E1b a wall running PAST the other is trimmed back to the corner: union = Σ = t·h·(LA' + LB) (≤1e-6 rel)  Σ=5.999999914779023 union=5.999999914779018 want=5.9999999147789955
+§ET wall P1 (no §WALL line) axis=undefined state={"active":false,"tool":"wall","mode":"line"} last=["§WALL-SNAP kind=grid at=23.160347,-17.505388 d=0.0000 tool=wall","§KRN_CHAIN verify OK len=239 tip=522a1835b67b…","§KRN_CHAIN idle verify OK len=239 tip=522a1835b67b…","§WALL tool off mode=line"]
+§ET wall P1-retry §WALL commit rows=1 ms=55 gid=gesture-grp-204 ids=240 mode=line chain=open verify=true axis=[[28.999999645675643,-22.99999999999985],[33.00000035432436,-22.99999999999997]]
+§ET wall P2 §WALL commit rows=1 ms=57 gid=gesture-grp-205 ids=241 mode=line chain=open verify=true axis=[[28.999999645675643,-20.99999999999985],[33.00000035432436,-20.99999999999997]]
+§ET E1c parallel §CORNER-REFUSE reason=parallel ids=240,241 — corner 240/241 parallel (nothing committed)
+  ✅ E1c J on two parallel walls is refused parallel, 0 rows  §CORNER-REFUSE reason=parallel ids=240,241 — corner 240/241 parallel (nothing committed)
+§ET E1c one §CORNER-REFUSE reason=not-two-walls ids=240 — select exactly two drawn walls (shift-click the second), then J (nothing committed)
+  ✅ E1c J on one wall is refused not-two-walls, 0 rows  §CORNER-REFUSE reason=not-two-walls ids=240 — select exactly two drawn walls (shift-click the second), then J (nothing c
+§ET E4 §SCALE-REFUSE reason=drawn-element ids=233 — a drawn element changes by its dimensions (h= / t= in the dimension field), not by a stretch (nothing committed) rows=0
+  ✅ E4 a scale on a drawn wall is refused (drawn-element), 0 rows  §SCALE-REFUSE reason=drawn-element ids=233 — a drawn element changes by its dimensions (h= / t= in the dimension field),
+§ET E5 {"walls":{"Wall 237":3.6000000793294524,"Wall 238":2.3999998354496395},"statementsOurs":0} screen={"237":3.600000079329427,"238":2.3999998354495955}
+  ✅ E5 IfcOpenShell reads the cornered walls at their on-screen B-rep volumes (≤1e-4 rel), 0 statements on them  bad=[]
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-EDIT-TOOLS n=3 kinds=3
+§NET-FAILLOG-KIND W-EDIT-TOOLS x1 log: §CORNER-REFUSE reason=parallel ids=240,241 — corner 240/241 parallel (nothing committed)
+§NET-FAILLOG-KIND W-EDIT-TOOLS x1 log: §CORNER-REFUSE reason=not-two-walls ids=240 — select exactly two drawn walls (shift-click the second), then J (nothing committed)
+§NET-FAILLOG-KIND W-EDIT-TOOLS x1 log: §SCALE-REFUSE reason=drawn-element ids=233 — a drawn element changes by its dimensions (h= / t= in the dimension field), not by a stretch (nothing committed)
+W-EDIT-TOOLS: 14 PASS / 0 FAIL

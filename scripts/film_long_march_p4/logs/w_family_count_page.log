@@ -1,0 +1,49 @@
+═══ W-FAMILY-COUNT-PAGE — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=40 waitedMs=1089
+§FAMILY-ANALYSE {"fid":1922,"hash":"568e0565501c07fa","ext":1.6239995956420898,"W":2.124,"n":13,"P":0.11999988555908203,"span":1.4399995803833008,"pieces":16,"verts":1440,"checkMs":2,"tried":["120:run=0","122:run=0","188:family-oblique-band","189:run=0","190:family-oblique-band","191:run=0","1765:run=0","1766:family-oblique-band"]}
+§FCP baseline #1922 run={"w":1.6239995956420898,"kw":1,"n":13,"P":0.11999988555908203,"span":1.4399995803833008,"verts":1440,"pieces":16} hash=4b392fd1:1440
+  §L3-AIM fid=1922 via=face-x+-1 pt=[320.9,16.9] cam=[-15.52,10.74,0.55]
+§FCP P1 selected=true §PARAM commit row=1951 fid=1922 path=w 1.624→2.124 ms=58 touched=1 incremental=true openings=0 fillings=0 fam=["§FAMILY-COUNT fold fid=1922 w n 13→17 pitch=0.1200 verts=1800","§FAMILY commit row=1951 fid=1922 w=2.124 (was 1.624, mesh ext 1.624 k=1 s=0.812) ms=58 touched=1 openings=0 count=13→17@0.12"] run={"w":2.12399959564209,"kw":1,"n":17,"P":0.11999988555908203,"span":1.9200000762939453,"verts":1800,"pieces":20}
+  ✅ P1 w=2.124 on railing #1922 → ONE GEOM_PARAM  §PARAM commit row=1951 fid=1922 path=w 1.624→2.124 ms=58 touched=1 incremental=true openings=0 fillings=0
+  ✅ P1 the run holds 17 pieces at the source pitch 0.1200; length = typed (main: 13, one gap widened)  {"before":{"w":1.6239995956420898,"kw":1,"n":13,"P":0.11999988555908203,"span":1.4399995803833008,"verts":1440,"pieces":16},"after":{"w":2.12399959564209,"kw":1,"n":17,"P":0.11999988555908203,"span":1.9200000762939453,"verts":1800,"pieces":20},"want":17}
+§FCP PAR P1 w= fids=1950 differ=0
+  ✅ PAR P1 w= incremental scene = cold full replay (per fid)  0 of 1950 fids differ
+§FCP PAR P2 Ctrl+Z fids=1950 differ=0
+  ✅ PAR P2 Ctrl+Z incremental scene = cold full replay (per fid)  0 of 1950 fids differ
+§FCP PAR P2 Ctrl+Y fids=1950 differ=0
+  ✅ PAR P2 Ctrl+Y incremental scene = cold full replay (per fid)  0 of 1950 fids differ
+§FCP P2 hash before=4b392fd1:1440 after=3f65f695:1800 undo=4b392fd1:1440 redo=3f65f695:1800
+  ✅ P2 Ctrl+Z restores the railing byte-identical; Ctrl+Y gives the counted one back  {"h0":"4b392fd1:1440","h1":"3f65f695:1800","hu":"4b392fd1:1440","hy":"3f65f695:1800"}
+  §L3-AIM fid=1922 via=face-x+-1 pt=[312.9,12.7] cam=[-15.52,10.74,0.55]
+§FCP P3 selected=true §PARAM-REFUSE reason=family-count-too-small fid=1922 path=w value=0.2 why=w = 0.2 keeps 1 of the 13 repeated pieces (pitch 0.12 m): the least w is 0.304 m (nothing committed) rows=0
+  ✅ P3 w=0.2 refused family-count-too-small, 0 rows  §PARAM-REFUSE reason=family-count-too-small fid=1922 path=w value=0.2 why=w = 0.2 keeps 1 of the 13 repeated pieces (pitch 0.12 m): the least w is 0.304 m (nothing committed)
+  §L3-AIM fid=1922 via=face-x+-1 pt=[312.9,12.7] cam=[-15.52,10.74,0.55]
+§FCP P4 copy selected=true §CLIPBOARD place n=1 anchor=-16.539,10.739 z=0.000 ghost_boxes=1 | §CLIPBOARD paste n=1 riders=0 cuts=0 edges=0 links=0 ops=2 shift=3.017,-0.000,0.000 gid=gesture-grp-1952 verify=true gate=⛔ 2 RED rows=[[1952,"GEOM_INSERT","gesture-grp-1952"],[1953,"GEOM_PARAM","gesture-grp-1952"]] copy run={"w":2.12399959564209,"kw":1,"n":17,"P":0.11999988555908203,"span":1.9200000762939453,"verts":1800,"pieces":20}
+  ✅ P4 Ctrl+C / Ctrl+V + a click = ONE paste gesture: the railing's copy + its w row; the copy holds the same 17 pieces  {"ins":1,"par":1,"gids":["gesture-grp-1952"],"run":{"w":2.12399959564209,"kw":1,"n":17,"P":0.11999988555908203,"span":1.9200000762939453,"verts":1800,"pieces":20}}
+§FCP PAR P4 paste fids=1951 differ=0
+  ✅ PAR P4 paste incremental scene = cold full replay (per fid)  0 of 1951 fids differ
+  §L3-AIM fid=1952 via=face-x+-1 pt=[1083.1,756.2] cam=[-12.5,10.74,0.55]
+§FCP P4 copy w=1.864 selected=true §PARAM commit row=1954 fid=1952 path=w 2.124→1.864 ms=28 touched=1 incremental=true openings=0 fillings=0 run={"w":1.863999366760254,"kw":1,"n":15,"P":0.11999988555908203,"span":1.6799993515014648,"verts":1620,"pieces":18} source hash 3f65f695:1800 → 3f65f695:1800
+  ✅ P4 w=1.864 on the COPY → its run 15 pieces at the pitch, length typed; the source railing untouched  {"rows":1,"run":{"w":1.863999366760254,"kw":1,"n":15,"P":0.11999988555908203,"span":1.6799993515014648,"verts":1620,"pieces":18},"want":15,"src":["3f65f695:1800","3f65f695:1800"]}
+§FCP PAR P4 w= on the copy fids=1951 differ=0
+  ✅ PAR P4 w= on the copy incremental scene = cold full replay (per fid)  0 of 1951 fids differ
+§FCP P5 file=/home/red1/.cache/author_feas/designer/family/P5_family_count_Clinic.ifc bytes=15908398 ms=2961 railing=#9638 points=1800 scene verts=1800
+  ✅ P5 the exported IfcRailing body holds the counted mesh: 1800 points  {"pts":1800,"sceneVerts":1800}
+§FCP-COST row=1951 fid=1922 path=w 1.624→2.124 ms=58 touched=1 incremental=true openings=0 fillings=0 || row=1954 fid=1952 path=w 2.124→1.864 ms=28 touched=1 incremental=true openings=0 fillings=0
+  app: §FAMILY-COUNT fold fid=1922 w n 13→17 pitch=0.1200 verts=1800
+  app: §FAMILY commit row=1951 fid=1922 w=2.124 (was 1.624, mesh ext 1.624 k=1 s=0.812) ms=58 touched=1 openings=0 count=13→17@0.12
+  app: §FAMILY-COUNT fold fid=1922 w n 13→17 pitch=0.1200 verts=1800
+  app: §FAMILY-COUNT fold fid=1922 w n 13→17 pitch=0.1200 verts=1800
+  app: §FAMILY-COUNT fold fid=1922 w n 13→17 pitch=0.1200 verts=1800
+  app: §PARAM-REFUSE reason=family-count-too-small fid=1922 path=w value=0.2 why=w = 0.2 keeps 1 of the 13 repeated pieces (pitch 0.12 m): the least w is 0.304 m (nothing committed)
+  app: §FAMILY-COUNT fold fid=1952 w n 13→17 pitch=0.1200 verts=1800
+  app: §FAMILY-COUNT fold fid=1922 w n 13→17 pitch=0.1200 verts=1800
+  app: §FAMILY-COUNT fold fid=1952 w n 13→17 pitch=0.1200 verts=1800
+  app: §FAMILY-COUNT fold fid=1952 w n 13→15 pitch=0.1200 verts=1620
+  app: §FAMILY commit row=1954 fid=1952 w=1.864 (was 2.124, mesh ext 1.624 k=1 s=0.812) ms=28 touched=1 openings=0 count=13→15@0.12
+  app: §FAMILY-COUNT fold fid=1922 w n 13→17 pitch=0.1200 verts=1800
+  app: §FAMILY-COUNT fold fid=1952 w n 13→15 pitch=0.1200 verts=1620
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-FAMILY-COUNT-PAGE n=1 kinds=1
+§NET-FAILLOG-KIND W-FAMILY-COUNT-PAGE x1 log: §PARAM-REFUSE reason=family-count-too-small fid=1922 path=w value=0.2 why=w = 0.2 keeps 1 of the 13 repeated pieces (pitch 0.12 m): the least w is 0.304 m (nothing committed)
+W-FAMILY-COUNT-PAGE: 13 PASS / 0 FAIL

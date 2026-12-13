@@ -1,0 +1,20 @@
+§FC db Clinic=/home/red1/bim-ootb/buildings/Clinic_extracted.db
+§FC db Duplex=/home/red1/bim-ootb/buildings/Duplex_extracted.db
+§FC rule=modeller/family_flex.js (this build)
+§FAMILY-ANALYSE design="Railing:1100mm Guard Rail:419500" hash=568e0565501c07fa verts=1440 pieces=16 w ext=1.624 run n=13 P=0.12000 span=1.44 startGap=0.0541 endGap=0.1101 off-pitch same-shape pieces=2 rest kept=0.0448 s=0.812
+§FC PASS C1 w=2.124 count — run pieces 13 → 17 (want ⌊(1.44 + 0.5)/0.1200⌋ + 1 = 17); verts 1440 → 1800; same-shape pieces on the line 15 → 19
+§FC PASS C2 w=2.124 copies — 17 run pieces, every one the source baluster's shape: true; off-pitch end pieces of that shape 2 → 2
+§FC PASS C3 w=2.124 pitch — steps ["0.1200"] (P 0.1200); start gap 0.0541 → 0.0541; end gap 0.1101 → 0.1301 (< 0.2301)
+§FC PASS C4 w=2.124 rest — overall 1.624 → 2.124 (typed 2.124); rest kept bands {"before":[0,0.0026,0.0034,0.0049,0.0071,0.0097,0.0125,0.0153,0.0179,0.0201,0.0216,0.0224],"beyond":[0.0224,0.0216,0.0201,0.0179,0.0153,0.0125,0.0097,0.0071,0.0049,0.0034,0.0026,0]} → {"before":[0,0.0026,0.0034,0.0049,0.0071,0.0097,0.0125,0.0153,0.0179,0.0201,0.0216,0.0224],"beyond":[0.0224,0.0216,0.0201,0.0179,0.0153,0.0125,0.0097,0.0071,0.0049,0.0034,0.0026,0]}; other extents 0.0392 × 1.0998
+§FC PASS C1 w=1.324 count — run pieces 13 → 10 (want ⌊(1.44 − 0.3)/0.1200⌋ + 1 = 10); verts 1440 → 1170; same-shape pieces on the line 15 → 12
+§FC PASS C2 w=1.324 copies — 10 run pieces, every one the source baluster's shape: true; off-pitch end pieces of that shape 2 → 2
+§FC PASS C3 w=1.324 pitch — steps ["0.1200"] (P 0.1200); start gap 0.0541 → 0.0541; end gap 0.1101 → 0.1701 (< 0.2301)
+§FC PASS C4 w=1.324 rest — overall 1.624 → 1.324 (typed 1.324); rest kept bands {"before":[0,0.0026,0.0034,0.0049,0.0071,0.0097,0.0125,0.0153,0.0179,0.0201,0.0216,0.0224],"beyond":[0.0224,0.0216,0.0201,0.0179,0.0153,0.0125,0.0097,0.0071,0.0049,0.0034,0.0026,0]} → {"before":[0,0.0026,0.0034,0.0049,0.0071,0.0097,0.0125,0.0153,0.0179,0.0201,0.0216,0.0224],"beyond":[0.0224,0.0216,0.0201,0.0179,0.0153,0.0125,0.0097,0.0071,0.0049,0.0034,0.0026,0]}; other extents 0.0392 × 1.0998
+§FC PASS C1 w=ext identity — w = ext (1.624): new indices false, positions byte-identical true
+§FC PASS C6 too small — w = 0.254 → family-count-too-small (w = 0.25399995545546217 keeps 1 of the 13 repeated pieces (pitch 0.12 m): the least w is 0.304 m); w = the least 0.304 → accepted, n' = 2
+§FC PASS C7 23004e9317d43ff8 refused — "Railing:1100mm Guard Rail:151166" w + 0.5 → family-oblique-band (48 of 96 faces crossing the stretch plane of axis y are sloped or curved: stretching would distort them); runs on w: 28 at 0.1250
+§FC PASS C7 bc37f462b8e66b47 refused — "Railing:1100mm Guard Rail:198972" w + 0.5 → family-oblique-band (48 of 96 faces crossing the stretch plane of axis y are sloped or curved: stretching would distort them); runs on w: 28 at 0.1250
+§FAMILY-COUNT-CENSUS Clinic {"meshes":9230,"withRuns":43,"w":{"ok":1,"refused":41},"h":{"ok":1,"refused":0}}
+§FC PASS C8 count on h — IfcEnergyConversionDevice "M_Transformer Switchboard:914mmx673mm" 3abfef7168c70dea: h 2.286 → 2.8548, run 4 → 5 (want 5) at 0.5588 (P 0.5588)
+§FAMILY-COUNT-CENSUS Duplex {"meshes":835,"withRuns":6,"acceptedWithRuns":0}
+§FC RESULT 13 PASS / 0 FAIL / 0 INCONCLUSIVE

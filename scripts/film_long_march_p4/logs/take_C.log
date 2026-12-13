@@ -1,0 +1,55 @@
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_MACHINE {"cpu":"13th Gen Intel(R) Core(TM) i5-13500HX","gpu":"NVIDIA GeForce RTX 4060 Laptop GPU","ram_gb":31,"chrome":""} chrome=Chrome/147.0.7727.57
+§TAKE_C_SETUP bldg=Clinic elements=1950 open_s=12.1
+§TAKE_C_PICK {"fid":1922,"W":2.124,"name":null,"tried":["120:run=0","122:run=0","188:family-oblique-band","189:run=0","190:family-oblique-band","191:run=0","1765:run=0","1766:family-oblique-band"],"w":1.6239995956420898,"kw":1,"n":13,"P":0.11999988555908203,"first":9.981101989746094,"last":11.421101570129395,"span":1.4399995803833008,"verts":1440,"box":[-16.55900001525879,-16.51980972290039,9.927000045776367,11.550999641418457,1.6689286397308933e-8,1.0997964143753052]}
+§TAKE_C_CAM {"pos":[-13.39640518332182,10.988999843597412,1.5556581149747821],"tgt":[-16.53940486907959,10.988999843597412,0.5498982155322958],"free":4.952272949207329,"side":1,"yaw":0,"dist":3.3}
+§TAKE_CLOCK C node=1797192144.425 firstFrameTs=1797192144.444
+§FILM_MORPH_TARGET cam={"pos":[-13.39640518332182,10.98899984359741,1.5556581149747768],"tgt":[-16.53940486907959,10.98899984359741,0.5498982155322958],"fov":55,"aspect":1.7777777777777777} box=[-16.559,9.927,0,-16.5198,11.551,1.0998] axis=[[-16.5198,9.927,1.0998],[-16.5198,11.551,1.0998]] axisPx=[[606.2,367.5],[1147.2,367.5]] facePx=[[640.6,699.3],[1129,699.3],[1147.2,367.5],[606.2,367.5]]
+§TAKE_MARK C morph_target t=1797192145.660 {"cam":{"pos":[-13.39640518332182,10.98899984359741,1.5556581149747768],"tgt":[-16.53940486907959,10.98899984359741,0.5498982155322958],"fov":55,"aspect":1.7777777777777777},"box":[-16.55900001525879,9.927000045776367,1.6689286397308933e-8,-16.51980972290039,11.550999641418457,1.0997964143753052],"axisPx":[[606.1990742255078,367.508957142942],[1147.2279534912582,367.508957142942]],"facePx":[[640.5
+§TAKE_MARK C rail_before t=1797192145.661
+§TAKE_MARK C grow_start t=1797192147.100
+§TAKE_MARK C grow_field t=1797192147.429 {"field":{"x":372,"y":959,"w":70,"h":24}}
+§TAKE_MARK C grow_typed t=1797192148.304 {"field":{"x":372,"y":959,"w":70,"h":24},"stat":"Width (overall) of #1922: 1.624 → 2.124, repeated pieces 13 → 17 at the same pitch (one signed row, Ctrl+Z undoes it)","line":"§PARAM commit row=1951 fid=1922 path=w 1.624→2.124 ms=40 touched=1 incremental=true openings=0 fillings=0"}
+§TAKE_MARK C grow_done t=1797192150.051
+§TAKE_C_GROW §PARAM commit row=1951 fid=1922 path=w 1.624→2.124 ms=40 touched=1 incremental=true openings=0 fillings=0 run 13 → 17 at 0.11999988555908203 w 1.6239995956420898 → 2.12399959564209 want n=17 fam=["§FAMILY-COUNT fold fid=1922 w n 13→17 pitch=0.1200 verts=1800","§FAMILY commit row=1951 fid=1922 w=2.124 (was 1.624, mesh ext 1.624 k=1 s=0.812) ms=40 touched=1 openings=0 count=13→17@0.12"]
+  ✅ C GROW w=2.124 on the railing = ONE GEOM_PARAM; its run holds 17 balusters at the source pitch 0.1200 (was 13); overall w = typed (F17)  {"rows":1,"r1":{"w":2.12399959564209,"kw":1,"n":17,"P":0.11999988555908203,"first":9.731101989746094,"last":11.651102066040039,"span":1.9200000762939453,"verts":1800,"box":[-16.55900001525879,-16.51980972290039,9.677000045776367,11.800999641418457,1.6689286397308933e-8,1.0997964143753052]}}
+§TAKE_C_VERDICT GROW=PASS
+§TAKE_COST C step=grow ms=40
+§TAKE_MARK C undo_start t=1797192150.062
+§TAKE_MARK C undo_done t=1797192150.584 {"n":13}
+§TAKE_MARK C redo_done t=1797192153.266 {"n":17}
+§TAKE_C_UNDO hashes 4b392fd1:1440 3f65f695:1800 4b392fd1:1440 3f65f695:1800 n 13 → 17 → 13 → 17
+  ✅ C UNDO Ctrl+Z → the railing byte-identical to before (13); Ctrl+Y → the counted one again (F17, F10)  {"h0":"4b392fd1:1440","h1":"3f65f695:1800","hu":"4b392fd1:1440","hy":"3f65f695:1800"}
+§TAKE_C_VERDICT UNDO=PASS
+§TAKE_C_CAM2 {"pos":[-12.024950695002225,10.738999843597412,2.0385235512370525],"tgt":[-15.73940486907959,10.738999843597412,0.5498982155322958],"spot":[-14.93940486907959,10.738999843597412,1.6689286397308933e-8],"a":0,"n":1.6,"back":0.6,"up":0.3,"tried":["0:1.6:1:0.6:false:false:true:true","0:1.6:1:1:false:false:true:true","0:1.6:1:0.3:false:false:true:true","0:1.6:1.5:0.6:false:false:true:true","0:1.6:1.5:1:false:false:true:true","0:1.6:1.5:0.3:false:false:true:true","0:1.6:0.6:0.6:false:false:true:true","0:1.6:0.6:1:false:false:true:true"]}
+§TAKE_C_CAMLOG after-cut {"pos":[-12.024950695002225,10.73899984359741,2.038523551237051],"tgt":[-15.73940486907959,10.73899984359741,0.5498982155322958],"fov":55,"aspect":1.7777777777777777} fly=false
+§TAKE_MARK C copy_start t=1797192154.460
+§TAKE_C_CAMLOG copy_start+0.3 {"pos":[-12.024950695002225,10.73899984359741,2.038523551237051],"tgt":[-15.73940486907959,10.73899984359741,0.5498982155322958],"fov":55,"aspect":1.7777777777777777} fly=false
+§TAKE_C_CAMLOG after Ctrl+C {"pos":[-12.024950695002225,10.73899984359741,2.038523551237051],"tgt":[-15.73940486907959,10.73899984359741,0.5498982155322958],"fov":55,"aspect":1.7777777777777777} fly=false
+§TAKE_C_CAMLOG after Ctrl+V {"pos":[-12.024950695002225,10.73899984359741,2.038523551237051],"tgt":[-15.73940486907959,10.73899984359741,0.5498982155322958],"fov":55,"aspect":1.7777777777777777} fly=false
+§TAKE_MARK C copy_click t=1797192157.048
+§TAKE_MARK C copy_pasted t=1797192157.413
+§TAKE_MARK C copy_placed t=1797192158.128 {"line":"§CLIPBOARD paste n=1 riders=0 cuts=0 edges=0 links=0 ops=2 shift=1.600,-0.000,0.000 gid=gesture-grp-1952 verify=true gate=⛔ 2 RED"}
+§TAKE_MARK C copy_shown t=1797192159.279
+§TAKE_MARK C copy_shown_end t=1797192160.381
+§TAKE_C_PASTE place=§CLIPBOARD place n=1 anchor=-16.539,10.739 z=0.000 ghost_boxes=1 | §CLIPBOARD paste n=1 riders=0 cuts=0 edges=0 links=0 ops=2 shift=1.600,-0.000,0.000 gid=gesture-grp-1952 verify=true gate=⛔ 2 RED copy=#1952 run={"w":2.12399959564209,"kw":1,"n":17,"P":0.11999988555908203,"first":9.731101989746094,"last":11.651102066040039,"span":1.9200000762939453,"verts":1800,"box":[-14.958999633789062,-14.919809341430664,9.677000045776367,11.800999641418457,2.2387695253200945e-7,1.0997966527938843]} rows=[[1952,"GEOM_INSERT","gesture-grp-1952"],[1953,"GEOM_PARAM","gesture-grp-1952"]]
+§TAKE_MARK C copyw_start t=1797192162.777
+§TAKE_MARK C copyw_field t=1797192163.043 {"field":{"x":372,"y":959,"w":70,"h":24}}
+§TAKE_MARK C copyw_typed t=1797192163.895 {"field":{"x":372,"y":959,"w":70,"h":24},"stat":"Width (overall) of #1952: 2.124 → 1.864, repeated pieces 13 → 15 at the same pitch (one signed row, Ctrl+Z undoes it)","line":"§PARAM commit row=1954 fid=1952 path=w 2.124→1.864 ms=33 touched=1 incremental=true openings=0 fillings=0"}
+§TAKE_MARK C copyw_done t=1797192165.399
+§TAKE_C_COPYRAIL §PARAM commit row=1954 fid=1952 path=w 2.124→1.864 ms=33 touched=1 incremental=true openings=0 fillings=0 copy run={"w":1.863999366760254,"kw":1,"n":15,"P":0.11999988555908203,"first":9.861102104187012,"last":11.541101455688477,"span":1.6799993515014648,"verts":1620,"box":[-14.958999633789062,-14.919809341430664,9.807000160217285,11.670999526977539,2.2387695253200945e-7,1.0997966527938843]} source untouched
+  ✅ C COPY Ctrl+C / Ctrl+V + a click = ONE paste gesture (the copy holds 17); w=1.864 on the COPY → its own 15 balusters at the pitch; the source untouched (F18)  {"CP":1952,"rc0":17,"rc":{"w":1.863999366760254,"kw":1,"n":15,"P":0.11999988555908203,"first":9.861102104187012,"last":11.541101455688477,"span":1.6799993515014648,"verts":1620,"box":[-14.958999633789062,-14.919809341430664,9.807000160217285,11.670999526977539,2.2387695253200945e-7,1.0997966527938843]},"src":true}
+§TAKE_C_VERDICT COPY=PASS
+§TAKE_COST C step=copyw ms=33
+§TAKE_C_GATE ⛔ 2 RED (the paste's clash gate as the app printed it: NOT claimed by the film)
+§DP-SIGNED C verify={"ok":true,"len":1954,"tip":"8e5cad808032e5b6a1dbb36e409178e471f0d9012710f04e1cbf28c86c928dc3","lastId":1954} rows=1954
+  ✅ C SIGNED the whole op-log verifies (F10)  {"ok":true,"len":1954,"tip":"8e5cad808032e5b6a1dbb36e409178e471f0d9012710f04e1cbf28c86c928dc3","lastId":1954}
+§TAKE_C_VERDICT SIGNED=PASS
+§TAKE_MARK C close_start t=1797192166.915
+§TAKE_MARK C close_end t=1797192170.717 {"n":17}
+§TAKE_C_CLOSE railing n=17 w=2.12399959564209
+§TAKE_C_OUTSIDE requests=1 hosts=["https://objectstorage.ap-kulai-2.oraclecloud.com"]
+§TAKE_C_ERRORS page=0 
+§TAKE C frames=1562 span_s=26.3 marks=21 keys=24
+§TAKE_C_RESULT 4 PASS / 0 FAIL
+exit=0

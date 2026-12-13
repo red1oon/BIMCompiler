@@ -1,0 +1,23 @@
+═══ W-SCHEDULE-EDIT — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=40 waitedMs=737
+§SE setup walls=233,234,235,236 int=238 south=233 north=235 door §INSOPEN commit gid=gesture-grp-199 source=44 copy=#240 cut=#241 link=#242 target=#233 rot=90 centre=16.000,-23.000,1.04 D=240
+§SE E1 §SCHEDULE rows=44 doors=15 windows=24 walls=5 table=44 rule=44
+  ✅ E1 the panel lists every door / window (own mesh) and drawn wall: 44 by rule  {"tr":44,"rc":44}
+§SE E2 field §PARAM commit row=243 fid=240 path=w 1.402→1.502 ms=67 touched=2 incremental=true openings=1 fillings=0 R1={"parent":240,"path":"w","value":1.502,"mesh":{"k":1,"ext":1.4019999504089355,"s":0.7009999752044678}} | cell §SCHEDULE cell fid=240 typed="w=1.502" → DesignerParam.commitTyped (the #dim-param path) §PARAM commit row=244 fid=240 path=w 1.402→1.502 ms=65 touched=2 incremental=true openings=1 fillings=0 R2={"parent":240,"path":"w","value":1.502,"mesh":{"k":1,"ext":1.4019999504089355,"s":0.7009999752044678}} hashes c06a53fc:166 dec76686:166 c06a53fc:166 dec76686:166
+  ✅ E2 the w cell writes the SAME row as #dim-param: GEOM_PARAM parameters byte-identical; the door after the cell = after the field (hash)  {"R1":{"parent":240,"path":"w","value":1.502,"mesh":{"k":1,"ext":1.4019999504089355,"s":0.7009999752044678}},"R2":{"parent":240,"path":"w","value":1.502,"mesh":{"k":1,"ext":1.4019999504089355,"s":0.7009999752044678}},"hD0":"c06a53fc:166","hD1":"dec76686:166","hD2":"dec76686:166"}
+§SE E3 door w measured=1.502000 cell=1.502 | wall h cell 3 → 3.4 §PARAM commit row=245 fid=235 path=height 3→3.4 ms=61 touched=1 incremental=true openings=0 fillings=0 top=3.4000000953674316
+  ✅ E3 the w cell reads the door's measured width (≤1e-4); the wall's h cell = 3.4 → its mesh top = 3.4 (≤1e-6)  {"cw":1.502,"wNow":1.501999855041504,"top":3.4000000953674316}
+§SE E4 wall hash 2161de65:24 → undo 2161de65:24 h cell 3 (was 3)
+  ✅ E4 Ctrl+Z after the cell edit → the wall byte-identical to before, its h cell back to 3  {"hN0":"2161de65:24","hNu":"2161de65:24","hcell":"3"}
+§SE E5 §PARAM-REFUSE reason=family-too-small fid=240 path=w value=0.1 why=w = 0.1 leaves no room: its kept bands alone are 0.152 m (nothing committed) rows=0 cell 1.502 → 1.502
+  ✅ E5 w=0.1 in the cell → the field's own refusal (§PARAM-REFUSE reason=family-too-small), 0 rows, the cell shows the old value  {"line":"§PARAM-REFUSE reason=family-too-small fid=240 path=w value=0.1 why=w = 0.1 leaves no room: its kept ","rows":0,"before5":"1.502","after5":"1.502"}
+§SE E6 field §TYPE-RETYPE key=239 rows=1 fids=235 moved=1 ms=30 gid=gesture-grp-203 (one gesture, one Ctrl+Z) RA={"parent":235,"typeRef":239} | cell §TYPE-RETYPE key=239 rows=1 fids=235 moved=1 ms=17 gid=gesture-grp-204 (one gesture, one Ctrl+Z) RB={"parent":235,"typeRef":239} rows=1
+  ✅ E6 the type cell writes the SAME GEOM_RETYPE row as #dim-retype (parameters byte-identical), one row  {"RA":{"parent":235,"typeRef":239},"RB":{"parent":235,"typeRef":239},"n":1}
+§SE E7 width=1280 buttons judged=34 covered=[] (0) close button=true closed=true
+  ✅ E7 at 1280 px the open schedule covers no toolbar button, and its × closes it  {"judged":34,"covered":[],"x":true,"shut":true}
+§SE E7 width=960 buttons judged=34 covered=[] (0) close button=true closed=true
+  ✅ E7 at 960 px the open schedule covers no toolbar button, and its × closes it  {"judged":34,"covered":[],"x":true,"shut":true}
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-SCHEDULE-EDIT n=1 kinds=1
+§NET-FAILLOG-KIND W-SCHEDULE-EDIT x1 log: §PARAM-REFUSE reason=family-too-small fid=240 path=w value=0.1 why=w = 0.1 leaves no room: its kept bands alone are 0.152 m (nothing committed)
+W-SCHEDULE-EDIT: 9 PASS / 0 FAIL

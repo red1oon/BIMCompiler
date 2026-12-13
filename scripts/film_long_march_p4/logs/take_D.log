@@ -1,0 +1,131 @@
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_MACHINE {"cpu":"13th Gen Intel(R) Core(TM) i5-13500HX","gpu":"NVIDIA GeForce RTX 4060 Laptop GPU","ram_gb":31,"chrome":""} chrome=Chrome/147.0.7727.57
+§TAKE_D_SETUP bldg=Duplex elements=196 open_s=10.3 box=[-0.03,-22.18,-1.25,8.82,4.38,6.63] clear ground 13,-23
+§TAKE_D_RAILPICK {"fid":20,"W":4.305,"box":[7.323599815368652,-11.824999809265137,0.2484535276889801,7.413599967956543,-8.019999504089355,4.199999809265137],"tried":["20:family-oblique-band"]}
+§TAKE_D_RAILCAM {"pos":[8.286062558808315,-6.498482368841776,4.351108792122098],"tgt":[7.368599891662598,-9.922499656677246,2.2242266684770584],"free":4.4339157829935445}
+§TAKE_CLOCK D node=1797192184.130 firstFrameTs=1797192184.145
+§TAKE_MARK D refuse_start t=1797192185.273
+§TAKE_MARK D refuse_field t=1797192185.684 {"field":{"x":372,"y":959,"w":70,"h":24}}
+§TAKE_MARK D refuse_typed t=1797192186.305 {"field":{"x":372,"y":959,"w":70,"h":24},"stat":"⛔ 48 of 96 faces crossing the stretch plane of axis y are sloped or curved: stretching would distort them","line":"§PARAM-REFUSE reason=family-oblique-band fid=20 path=w value=4.305 why=48 of 96 faces crossing the stretch plane of axis y are sloped or curved: stretching would distort them (nothing committed)"}
+§TAKE_MARK D refuse_done t=1797192188.656
+§TAKE_D_REFUSE §PARAM-REFUSE reason=family-oblique-band fid=20 path=w value=4.305 why=48 of 96 faces crossing the stretch plane of axis y are sloped or curved: stretching would distort them (nothing committed)
+  ✅ D REFUSE w=4.305 on Duplex's stair rail #20 → refused family-oblique-band, 0 rows (F17: never a stair railing)  §PARAM-REFUSE reason=family-oblique-band fid=20 path=w value=4.305 why=48 of 96 faces crossing the stretch plane of axis y are sloped or curved: stretching would distort them (nothing committed)
+§TAKE_D_VERDICT REFUSE=PASS
+§TAKE_MARK D section_start t=1797192190.009
+§TAKE_MARK D section_click1 t=1797192191.357
+§TAKE_D_SECTION §SECTION plan at z=1.000 normal=(0,0,-1) constant=1.000000 (kept: z <= 1.000) planes=[{"n":[0,0,-1],"c":1}] pick={"px":[960,540],"d":0,"first":{"fid":104,"z":5.207059123290035},"kept":{"fid":5,"z":0.987411844785063}}
+§TAKE_MARK D section_press t=1797192194.157
+§TAKE_MARK D section_done t=1797192195.892 {"sel":5,"stat":"selected feature #5"}
+§TAKE_D_SECTION_CLICK selected=5 first(above)={"fid":104,"z":5.207059123290035} firstKept={"fid":5,"z":0.987411844785063}
+  ✅ D SECTION Section ▸ Plan = ONE plane (0,0,−1) at 1; a click through the cut selects the first element at or below it (#5), not the one above (#104) (F19)  {"planes":[{"n":[0,0,-1],"c":1}],"selS":5}
+§TAKE_D_VERDICT SECTION=PASS
+§TAKE_MARK D a1walls_start t=1797192200.030
+§TAKE_D_WALL area1 §WALL commit rows=4 ms=25 gid=gesture-grp-197 ids=233,234,235,236 +type typeRef=237 mode=rect chain=closed verify=true rows=["GEOM_WALL","GEOM_WALL","GEOM_WALL","GEOM_WALL","GEOM_TYPE"]
+§TAKE_MARK D a1walls_done t=1797192202.742
+§TAKE_D_DOOR into #233 §INSOPEN commit gid=gesture-grp-198 source=44 copy=#238 cut=#239 link=#240 target=#233 rot=90 centre=15.999,-23.000,1.043 void={"c1":[15.37387779166247,-23.125, rows=["GEOM_INSERT","GEOM_CUT","GEOM_LINK"]
+§TAKE_MARK D room_start t=1797192208.478
+§TAKE_MARK D room_done t=1797192211.643 {"stat":"placed a room #241, area 44.56 m² (Ctrl+Z undoes it)"}
+§TAKE_D_ROOM kind=room §SLAB commit rows=1 ms=14 gid=gesture-grp-199 ids=241 mode=pick room area=44.562501 height=3 class=IfcSpace INTERNAL verify=true area=44.56250095949781 want (a−t)(b−t)=44.562500959497825 a×b=8.000001449387756×5.999999048454143 height=3
+  ✅ D ROOM Room ▸ Pick walls on the typed rectangle → ONE GEOM_SLAB kind room (IfcSpace); area = (a − 0.25)(b − 0.25) = 44.5625 (≤1e-9) (F20)  {"area":44.56250095949781,"wantA":44.562500959497825}
+§TAKE_D_VERDICT ROOM=PASS
+§TAKE_COST D step=room ms=14
+§TAKE_MARK D copy_start t=1797192214.268
+§TAKE_MARK D copy_press t=1797192216.707
+§TAKE_MARK D copy_pasted t=1797192217.011
+§TAKE_MARK D copy_shown t=1797192218.477
+§TAKE_MARK D copy_done t=1797192219.777 {"line":"§CLIPBOARD paste n=5 riders=1 cuts=1 edges=0 links=1 ops=7 shift=12.000,-0.000,0.000 gid=gesture-grp-200 verify=true gate=clean"}
+§TAKE_D_WALLCOPY §CLIPBOARD paste n=5 riders=1 cuts=1 edges=0 links=1 ops=7 shift=12.000,-0.000,0.000 gid=gesture-grp-200 verify=true gate=clean rows=[[242,"GEOM_WALL","gesture-grp-200"],[243,"GEOM_WALL","gesture-grp-200"],[244,"GEOM_WALL","gesture-grp-200"],[245,"GEOM_WALL","gesture-grp-200"],[246,"GEOM_INSERT","gesture-grp-200"],[247,"GEOM_LINK","gesture-grp-200"],[248,"GEOM_CUT","gesture-grp-200"]] typeRefs=[237,237,237,237] shift=[11.999998425059033,-4.868286147541312e-7,0] boxes=true holeOpen=true
+  ✅ D WALLCOPY Ctrl+C / Ctrl+V + a click = ONE gesture: 4 walls of the SAME type + the door + its cut + its link; every box = source + shift (≤1e-5); the copied hole open (F21)  {"w":4,"i":1,"c":1,"l":1,"boxOk":true,"holeOpen":true}
+§TAKE_D_VERDICT WALLCOPY=PASS
+§TAKE_COST D step=wallcopy ms=n/a
+§TAKE_MARK D sched_start t=1797192223.859
+§TAKE_MARK D sched_field t=1797192227.307 {"field":{"x":1610.6875,"y":412,"w":74,"h":18}}
+§TAKE_MARK D sched_typed t=1797192228.673 {"field":{"x":1610.6875,"y":412,"w":74,"h":18},"panel":null}
+§TAKE_MARK D sched_done t=1797192230.039
+§TAKE_D_SCHEDULE §SCHEDULE rows=48 doors=16 windows=24 walls=8 field R1={"parent":238,"path":"w","value":1.502,"mesh":{"k":1,"ext":1.4019999504089355,"s":0.7009999752044678}} cell R2={"parent":238,"path":"w","value":1.502,"mesh":{"k":1,"ext":1.4019999504089355,"s":0.7009999752044678}} hash before=b28a0a1c:166 field=58f28eca:166 undo=b28a0a1c:166 cell=58f28eca:166 cell value=1.502 measured w=1.501999855041504 | §PARAM commit row=250 fid=238 path=w 1.402→1.502 ms=15 touched=2 incremental=true openings=1 fillings=0
+  ✅ D SCHEDULE the door's w cell = 1.502 writes the SAME row as typing w=1.502 in the field (op_type + parameters byte-identical); the mesh hash equal; the cell reads the measured width (F22)  {"R1":{"parent":238,"path":"w","value":1.502,"mesh":{"k":1,"ext":1.4019999504089355,"s":0.7009999752044678}},"R2":{"parent":238,"path":"w","value":1.502,"mesh":{"k":1,"ext":1.4019999504089355,"s":0.7009999752044678}},"h":["b28a0a1c:166","58f28eca:166","b28a0a1c:166","58f28eca:166"],"cellV":"1.502","w2":1.501999855041504}
+§TAKE_D_VERDICT SCHEDULE=PASS
+§TAKE_COST D step=schedule ms=15
+§TAKE_D_LEVEL new §LEVEL new key=251 name="L-W" z=6.5 source=typed ms=7 key=251
+§TAKE_D_WALL L-W §WALL commit rows=4 ms=20 gid=gesture-grp-204 ids=252,253,254,255 mode=rect chain=closed level=251 z=6.5 verify=true rows=["GEOM_WALL","GEOM_WALL","GEOM_WALL","GEOM_WALL"]
+§TAKE_D_DOOR into #252 §INSOPEN commit gid=gesture-grp-205 source=44 copy=#256 cut=#257 link=#258 target=#252 rot=90 centre=15.999,-8.000,7.543 void={"c1":[15.373628284509865,-8.10000 rows=["GEOM_INSERT","GEOM_CUT","GEOM_LINK"]
+§TAKE_D_LEVEL on L-W walls=[[252,251,6.5],[253,251,6.5],[254,251,6.5],[255,251,6.5]] door={"fid":256,"hole":[15.998628284509863,-8.000000238418579,7.504999990810854],"line":"§INSOPEN commit gid=gesture-grp-205 source=44 copy=#256 cut=#257 link=#258 target=#252 rot=90 centre=15.999,-8.000,7.543 void={\"c1\":[15.373628284509865,-8.100000381469727,6.499999990810854],\"c2\":[16.623628284509863,-7.900000095367432,8.509999990810854],\"through\":\"host\"} sourceCut=#199 verify=true"}
+§TAKE_MARK D lvl_start t=1797192241.792
+§TAKE_MARK D lvl_field t=1797192242.103 {"field":{"x":650,"y":957,"w":84,"h":26}}
+§TAKE_MARK D lvl_typed t=1797192242.819 {"field":{"x":650,"y":957,"w":84,"h":26},"stat":"level L-W moved to z 7.2: 5 element(s) on it follow (Ctrl+Z undoes it)","line":"§LEVEL commit key=251 path=z value=7.2 row=259 bound=5 topBound=0 ms=29 checkMs=0 verify=true"}
+§TAKE_MARK D lvl_done t=1797192244.543
+§TAKE_D_LEVELSET §LEVEL commit key=251 path=z value=7.2 row=259 bound=5 topBound=0 ms=29 checkMs=0 verify=true rows=[["GEOM_LEVEL_SET",{"parent":251,"path":"z","value":7.2}]] deltas=[[252,[0,0,0.7,0,0,0.7]],[253,[0,0,0.7,0,0,0.7]],[254,[0,0,0.7,0,0,0.7]],[255,[0,0,0.7,0,0,0.7]],[256,[0,0,0.7,0,0,0.7]]] holeOpen=true | §BONSAI §LEVEL fold levelRows=1 moved=5 (what stands on each edited level, its riders with it; no rider rows)
+  ✅ D LEVEL z=7.2 on the typed level L-W = ONE GEOM_LEVEL_SET; its 4 walls and the door moved +0.7 in z, 0 in plan (≤1e-5); the hole open at its new height (V2)  {"lvOk":true,"rows":1,"moved":true,"holeL":true}
+§TAKE_D_VERDICT LEVEL=PASS
+§TAKE_COST D step=level ms=29
+§TAKE_MARK D lvlundo_start t=1797192244.562
+§TAKE_MARK D lvlundo_done t=1797192245.103
+§TAKE_MARK D lvlredo_done t=1797192247.639
+§TAKE_D_LEVELUNDO [[252,"4f109911:48","4f109911:48","43328a6d:48","43328a6d:48"],[253,"b9218f85:24","b9218f85:24","f1f3c61d:24","f1f3c61d:24"],[254,"54d14be1:24","54d14be1:24","6eea07c9:24","6eea07c9:24"],[255,"4ef19d6d:24","4ef19d6d:24","bf924265:24","bf924265:24"],[256,"ea99a696:166","ea99a696:166","ed4fd04f:166","ed4fd04f:166"]]
+  ✅ D LEVELUNDO Ctrl+Z → every L-W element byte-identical to before the edit; Ctrl+Y → to after (V2: one undo)
+§TAKE_D_VERDICT LEVELUNDO=PASS
+§TAKE_MARK D jA_start t=1797192251.005
+§TAKE_D_WALL jA §WALL commit rows=1 ms=15 gid=gesture-grp-207 ids=260 mode=line chain=open verify=true rows=["GEOM_WALL"]
+§TAKE_MARK D jA_done t=1797192254.523
+§TAKE_MARK D jB_start t=1797192256.389
+§TAKE_D_WALL jB §WALL commit rows=1 ms=13 gid=gesture-grp-208 ids=261 mode=line chain=open verify=true rows=["GEOM_WALL"]
+§TAKE_MARK D jB_done t=1797192259.858
+§TAKE_D_JOIN_L X=[43.999999994198475,-21.000000458141702] LA=4.000000132518532 LB=3.1000011771079357 sum=4.260000785775908 union=4.260000785775904 closedL=4.2600007857758815 | §BONSAI §WALL-JOINS fold walls=14 joined=13 L=13 T=0 derived=2 keptStored=12 broken=0 skipped=0 ms=1
+  ✅ D JOIN_L an L of two gestures (B started on A's end corner): no overlap and no gap — union = Σ = t·h·(LA + LB) from the axes' crossing (≤1e-6 rel) (V5)  {"sum":4.260000785775908,"union":4.260000785775904,"want":4.2600007857758815}
+§TAKE_D_VERDICT JOIN_L=PASS
+§TAKE_MARK D jS_start t=1797192261.708
+§TAKE_D_WALL jS §WALL commit rows=1 ms=15 gid=gesture-grp-209 ids=262 mode=line chain=open verify=true rows=["GEOM_WALL"]
+§TAKE_MARK D jS_done t=1797192265.221
+§TAKE_MARK D jC_start t=1797192267.089
+§TAKE_D_WALL jC §WALL commit rows=1 ms=12 gid=gesture-grp-210 ids=263 mode=line chain=open verify=true rows=["GEOM_WALL"]
+§TAKE_MARK D jC_done t=1797192270.605
+§TAKE_D_JOIN_T sum=4.1399997896894405 union=4.1399997896894405 want=4.139999789689451 save ok=false reason=red-blocked red=[["clash",238,241]] | §SAVE_GATE red=1 orange=0 redKinds=clash
+  ✅ D JOIN_T a wall drawn across a stem's end: no overlap, the stem stops at its near face — union = Σ = t·h·(Lc + Ls − t/2) (≤1e-6 rel); the Save gate names no clash between them (V5)  {"sum":4.1399997896894405,"union":4.1399997896894405,"want":4.139999789689451,"pair":false,"red":[["clash",238,241]]}
+§TAKE_D_VERDICT JOIN_T=PASS
+§TAKE_MARK D jmove_start t=1797192273.158
+§TAKE_MARK D jmove_moved t=1797192274.859
+§TAKE_MARK D jmove_done t=1797192275.771
+§TAKE_D_JOIN_MOVE §OPLOG commit rowId=264 op=GEOM_MOVE parent=261 verify=true tip=1ce41e90d200 signed=264 tris=36830 sum=4.860000916431529 union=4.860000916431529 want=4.860000785775881
+  ✅ D JOIN_MOVE B moved +1 m (M, →): A grows to meet it — union = Σ = t·h·(LA + 1 + LB) (≤1e-6 rel) (V5: they stay joined)  {"sum":4.860000916431529,"union":4.860000916431529,"want":4.860000785775881}
+§TAKE_D_VERDICT JOIN_MOVE=PASS
+§TAKE_FIELD #dim-wall-t covered at its centre by DIV#s10-ledger: clicked its visible part at [396,959]
+§TAKE_FIELD #dim-wall-h covered at its centre by DIV#s10-ledger: clicked its visible part at [462,959]
+§TAKE_MARK D eA_start t=1797192285.123
+§TAKE_D_WALL eA §WALL commit rows=1 ms=14 gid=gesture-grp-212 ids=265 mode=line chain=open verify=true rows=["GEOM_WALL"]
+§TAKE_MARK D eA_done t=1797192288.687
+§TAKE_FIELD #dim-wall-t covered at its centre by DIV#s10-ledger: clicked its visible part at [396,959]
+§TAKE_FIELD #dim-wall-h covered at its centre by DIV#s10-ledger: clicked its visible part at [462,959]
+§TAKE_MARK D eB_start t=1797192296.576
+§TAKE_D_WALL eB §WALL commit rows=1 ms=15 gid=gesture-grp-213 ids=266 mode=line chain=open verify=true rows=["GEOM_WALL"]
+§TAKE_MARK D eB_done t=1797192300.104
+§TAKE_MARK D corner_start t=1797192302.739
+§TAKE_MARK D corner_done t=1797192304.905
+§TAKE_D_CORNER §CORNER commit a=265 b=266 row=267 ms=27 verify=true rows=["GEOM_JOIN"] sum=5.999999370891375 union=5.999999370891371 want=5.999999370891355
+  ✅ D CORNER J on two walls that do not meet = ONE GEOM_JOIN; both reach the crossing of their axes — union = Σ = t·h·(LA + LB) (≤1e-6 rel) (V6)  {"rows":["GEOM_JOIN"],"sum":5.999999370891375,"union":5.999999370891371,"want":5.999999370891355}
+§TAKE_D_VERDICT CORNER=PASS
+§TAKE_COST D step=corner ms=27
+§TAKE_D_AFTER_J wall tool={"active":false,"tool":"wall","mode":"line","kind":"room"} (W-EDIT-TOOLS' known glitch: the Wall tool found off after J + Escape)
+§TAKE_MARK D offset_start t=1797192307.390
+§TAKE_MARK D offset_field t=1797192307.741 {"field":{"x":372,"y":957,"w":70,"h":26}}
+§TAKE_FIELD #dim-param covered at its centre by DIV#s10-ledger: clicked its visible part at [376,959]
+§TAKE_MARK D offset_typed t=1797192311.506 {"field":{"x":372,"y":957,"w":70,"h":26},"stat":"moved #265 Δ(-0.00,0.50,0.00)  verify=true","line":"§OFFSET commit fid=265 d=0.5 along normal=(-0.000000,1.000000) → move dx=-0.000000 dy=0.500000"}
+§TAKE_MARK D offset_done t=1797192313.054
+§TAKE_D_OFFSET §OFFSET commit fid=265 d=0.5 along normal=(-0.000000,1.000000) → move dx=-0.000000 dy=0.500000 rows=["GEOM_MOVE"] box0=[40,-11.100000381469727,0,46.10000228881836,-10.899998664855957,3] box1=[40,-10.600000381469727,0,46.10000228881836,-10.399998664855957,3] sum=5.69999940306315 union=5.6999994030631465 want=5.699999370891355
+  ✅ D OFFSET o=0.5 on wall A = ONE GEOM_MOVE; A moved 0.5 along its left normal, 0 along its axis (≤1e-5); the corner follows — union = Σ = t·h·(LA + LB − 0.5) (V6)  {"rows":1,"b0":[40,-11.100000381469727,0,46.10000228881836,-10.899998664855957,3],"b1":[40,-10.600000381469727,0,46.10000228881836,-10.399998664855957,3],"v2":{"volumes":{"265":3.6000003029436947,"266":2.0999991001194553},"sum":5.69999940306315,"union":5.6999994030631465},"want2":5.699999370891355}
+§TAKE_D_VERDICT OFFSET=PASS
+§TAKE_COST D step=offset ms=n/a
+§TAKE_D_SCALE_KEY stat="scale: cubes only on a single catalog component" lines=["§RSARM refuse=scale","§KRN_CHAIN verify OK len=268 tip=810f9d63ac1e…","§KRN_CHAIN idle verify OK len=268 tip=810f9d63ac1e…"]
+§DP-SIGNED D verify={"ok":true,"len":268,"tip":"810f9d63ac1ee160f836d1fcfe0e057fb835b6b9a82a01e95a9c408512d00899","lastId":268} rows=268
+  ✅ D SIGNED the whole op-log verifies (F10)  {"ok":true,"len":268,"tip":"810f9d63ac1ee160f836d1fcfe0e057fb835b6b9a82a01e95a9c408512d00899","lastId":268}
+§TAKE_D_VERDICT SIGNED=PASS
+§TAKE_MARK D export_start t=1797192315.042
+§TAKE_MARK D export_done t=1797192318.354 {"file":"bonsai_model.ifc","bytes":4654732}
+§TAKE_D_EXPORT file=/home/red1/.cache/film_long_march/work_p4/takeD/dl/bonsai_model.ifc bytes=4654732 wall_s=1.28
+§TAKE_D_IFC IfcSpace "Room 241"=1 NetFloorArea=[44.56250095949781] | IfcOpenShell storey L-W={"guid":"0BtqBaYD0tB5DiKBAAD0JK","name":"L-W","elevation":7.2,"z":7.2} contains 5/5 ["Wall 252","Wall 253","Wall 254","Wall 255","IfcDoor 256"]
+  ✅ D EXPORT the file: IfcSpace "Room 241" NetFloorArea = 44.5625 (≤1e-6); IfcBuildingStorey "L-W" at z 7.2 (Elevation 7.2, IfcOpenShell) containing its 4 walls and the door (F20, V4)  {"sp":1,"qa":[44.56250095949781],"sw":{"guid":"0BtqBaYD0tB5DiKBAAD0JK","name":"L-W","elevation":7.2,"z":7.2},"inL":5}
+§TAKE_D_VERDICT EXPORT=PASS
+§TAKE_D_OUTSIDE requests=1 hosts=["https://objectstorage.ap-kulai-2.oraclecloud.com"]
+§TAKE_D_ERRORS page=0 
+§TAKE D frames=8040 span_s=135.2 marks=51 keys=37
+§TAKE_D_RESULT 14 PASS / 0 FAIL
+exit=0

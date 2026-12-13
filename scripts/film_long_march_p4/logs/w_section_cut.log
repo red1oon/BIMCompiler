@@ -1,0 +1,18 @@
+═══ W-SECTION-CUT — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=40 waitedMs=377
+§SCW building bbox=[-0.025,-22.183,-1.25,8.825,4.383,6.635] floor(rule)=0
+§SCW S1 §SECTION plan at z=1.000 normal=(0,0,-1) constant=1.000000 (kept: z <= 1.000) planes=[{"n":[0,0,-1],"c":1}] optOut=0
+  ✅ S1 Section ▸ Plan: ONE renderer-wide plane, normal (0,0,−1), constant = floor 0 + 1.0 (≤1e-6), no material opts out  [{"n":[0,0,-1],"c":1}]
+§SCW S2 beyond=115 byClass={"IfcWallStandardCase":32,"IfcFurnishingElement":28,"IfcRailing":2,"IfcWindow":20,"IfcDoor":8,"IfcSlab":11,"IfcWall":1,"IfcCovering":13} kept=44 split=37 marquee={"n":27,"beyondIn":0}
+  ✅ S2 the plan cut leaves elements wholly beyond (115) and wholly below (44); none of the beyond is marquee-selectable  {"beyond":115,"kept":44,"split":37,"marquee":{"n":27,"beyondIn":0}}
+§SCW S3 plan hits=[[175,6.457],[90,6],[175,6],[90,3.1],[87,2.795]] first=175 firstKept=87 selected(cut on)=87
+  ✅ S3 with the plan cut on, a click at the plan centre selects the first element at or below the cut (#87), not the one above (#175)  selected #87
+§SCW S3 x §SECTION x at x=4.400 normal=(-1,0,0) constant=4.400000 (kept: x <= 4.400) planes=[{"n":[-1,0,0],"c":4.399999904446304}] hits=[[110,8.8],[110,8.708],[110,8.708],[110,8.683]] selected=87
+  ✅ S3 Section X (normal (−1,0,0), constant = the x centre): a click from the +x side selects the first element at or before the cut (#87), not #110  {"PX":[{"n":[-1,0,0],"c":4.399999904446304}],"selX":87}
+§SCW S4 §SECTION plan at z=2.500 normal=(0,0,-1) constant=2.500000 (kept: z <= 2.500) planes=[{"n":[0,0,-1],"c":2.5}] wall §WALL commit rows=1 ms=17 gid=gesture-grp-197 ids=233 mode=line chain=open verify=true fid=233 {"verts":24,"beyond":12,"planes":1}
+  ✅ S4 typed 2.5 + Enter → the plane constant 2.5; a wall drawn while cut (h 3) has vertices beyond it, drawn by the same renderer-wide plane  {"P4":[{"n":[0,0,-1],"c":2.5}],"wsplit":{"verts":24,"beyond":12,"planes":1}}
+§SCW S4 off planes=[] selected=175 rows: open 232 → after section gestures 232 → end 233 (the wall: 1)
+  ✅ S4 Off → no plane; the same plan-centre click selects the element above again (#175); the section wrote 0 rows  {"P5":[],"selOff":175,"len0":232,"lenSec":232}
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-SECTION-CUT n=0 kinds=0
+W-SECTION-CUT: 7 PASS / 0 FAIL

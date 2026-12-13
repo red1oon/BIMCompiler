@@ -1,0 +1,74 @@
+§CHK_FILM /home/red1/Videos/Revit_The_Long_March_Part_IV_EN_v1_2026-12-14.mp4 dur=161.542000s size=121005359
+§CHK_D1 OK   beat=2 D=5.79s
+§CHK_D1 OK   beat=3 D=5.25s
+§CHK_D1 OK   beat=4 D=4.17s
+§CHK_D1 OK   beat=5a D=3.88s
+§CHK_D1 OK   beat=5b D=3.00s
+§CHK_D1 OK   beat=7 D=5.79s
+§CHK_D1 OK   beat=8 D=4.21s
+§CHK_D1 OK   beat=9 D=4.92s
+§CHK_D1 OK   beat=10 D=5.62s
+§CHK_D1 OK   beat=12 D=5.38s
+§CHK_D1 OK   beat=13 D=5.88s
+§CHK_D1 OK   beat=14 D=3.88s
+§CHK_D1 OK   beat=16 D=4.00s
+§CHK_D1 OK   beat=17 D=3.50s
+§CHK_D1 OK   beat=18 D=3.17s
+§CHK_D1 OK   beat=19 D=2.96s
+§CHK_D1 OK   beat=20 D=4.83s
+§CHK_D1 OK   beat=23 D=5.62s
+§CHK_D1_VERDICT PASS app_beats=18 over_6s=[]
+§CHK_D2_VERDICT PASS sentences!=1: []
+§K2 OK   run 21.84-22.47 keys=8 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.8 dB (gap 163.2) | film peak -10.1 dBFS
+§K2 OK   run 27.51-27.67 keys=2 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.8 dB (gap 163.2) | film peak -13.5 dBFS
+§K2 OK   run 28.61-28.71 keys=1 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.8 dB (gap 163.2) | film peak -5.0 dBFS
+§K2 OK   run 32.54-33.11 keys=8 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.8 dB (gap 163.2) | film peak -5.1 dBFS
+§K2 OK   run 36.82-37.31 keys=4 returns=2 | voice over it: none | voice-only track there -180.0 dB vs voice -16.8 dB (gap 163.2) | film peak -5.1 dBFS
+§K2 OK   run 40.65-41.30 keys=8 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.8 dB (gap 163.2) | film peak -6.5 dBFS
+§K2 OK   run 57.35-57.78 keys=4 returns=2 | voice over it: none | voice-only track there -180.0 dB vs voice -16.8 dB (gap 163.2) | film peak -5.2 dBFS
+§K2 OK   run 62.46-63.17 keys=6 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.8 dB (gap 163.2) | film peak -8.2 dBFS
+§K2 OK   run 76.66-77.18 keys=6 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.8 dB (gap 163.2) | film peak -7.2 dBFS
+§K2 OK   run 82.73-83.89 keys=3 returns=2 | voice over it: none | voice-only track there -180.0 dB vs voice -16.8 dB (gap 163.2) | film peak -5.1 dBFS
+§K2 OK   run 97.72-98.29 keys=2 returns=2 | voice over it: none | voice-only track there -180.0 dB vs voice -16.8 dB (gap 163.2) | film peak -7.6 dBFS
+§K2 OK   run 100.99-101.09 keys=1 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.8 dB (gap 163.2) | film peak -7.5 dBFS
+§K2 OK   run 103.76-104.21 keys=6 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.8 dB (gap 163.2) | film peak -5.0 dBFS
+§K2_VERDICT PASS runs=13 bad=0 mean_key_peak=-7.0 dBFS
+§CHK_DECODE errors=0
+§CHK_BLACK none
+§CHK_SILENCE OK   6.73-21.85s (15.12s) over beats ['0a:still', '0b:morph', '1:card', '2:app'] app part [('2', 0.48)] = 0.48s
+§CHK_SILENCE OK   43.09-47.27s (4.18s) over beats ['5b:app', '6:card', '7:app'] app part [('5b', 0.37), ('7', 0.22)] = 0.59s
+§CHK_SILENCE OK   67.24-71.39s (4.15s) over beats ['10:app', '11:card', '12:app'] app part [('10', 0.34), ('12', 0.22)] = 0.57s
+§CHK_SILENCE OK   85.93-90.10s (4.17s) over beats ['14:app', '15:card', '16:app'] app part [('14', 0.36), ('16', 0.22)] = 0.58s
+§CHK_SILENCE OK   107.93-112.14s (4.21s) over beats ['20:app', '22:card', '23:app'] app part [('20', 0.4), ('23', 0.22)] = 0.62s
+§CHK_SILENCE OK   129.94-132.06s (2.12s) over beats ['24:card', '25:card']
+§CHK_SILENCE OK   134.10-147.06s (12.96s) over beats ['25:card', '26:closing', '27:card']
+§CHK_SILENCE OK   149.17-161.56s (12.39s) over beats ['27:card', '28:card']
+§CHK_SILENCE_VERDICT PASS runs=8 on_app_beats=0
+§FILM_ASR FOUND beat=0a "stretching a soldier" at 4.18s slot=0.00-11.00 | heard: a parade grows by adding ranks at one spacing never by stretching a soldier can a model grow like that
+§FILM_ASR FOUND beat=2 "more balusters" at 24.75s slot=21.38-27.17 | heard: it can type it longer and it gets more balusters at the same spacing
+§FILM_ASR FOUND beat=3 "very same railing" at 31.03s slot=27.17-32.42 | heard: one row one undo back to the very same railing
+§FILM_ASR FOUND beat=4 "is refused" at 34.50s slot=32.42-36.58 | heard: a rail that climbs a stair is refused with its reason
+§FILM_ASR FOUND beat=5a "copy beside it" at 39.14s slot=36.58-40.46 | heard: copy the railing and place the copy beside it
+§FILM_ASR FOUND beat=5b "same rule" at 42.52s slot=40.46-43.46 | heard: the copy grows by the same rule
+§FILM_ASR FOUND beat=7 "never picks it" at 50.74s slot=47.04-52.83 | heard: cut the model with a plan what is above is not drawn and a click never picks it
+§FILM_ASR FOUND beat=8 "its area" at 56.07s slot=52.83-57.04 | heard: pick a closed chain of walls and you get the room with its area
+§FILM_ASR FOUND beat=9 "come along" at 60.96s slot=57.04-61.96 | heard: copy and paste walls their type their door and its hole come along
+§FILM_ASR FOUND beat=10 "schedule" at 63.46s slot=61.96-67.58 | heard: a schedule you can edit a cell is the same change as typing it
+§FILM_ASR FOUND beat=12 "real hospital" at 71.57s slot=71.17-76.54 | heard: on a real hospital pick a level and draw on it the wall stands at that story's height
+§FILM_ASR FOUND beat=13 "everything on it" at 79.28s slot=76.54-82.42 | heard: change the level's height once and everything on it follows the door and its hole too
+§FILM_ASR FOUND beat=14 "one undo" at 85.42s slot=82.42-86.29 | heard: one row in the history one undo
+§FILM_ASR FOUND beat=16 "corner closes" at 92.50s slot=89.88-93.88 | heard: walls drawn against each other join the corner closes
+§FILM_ASR FOUND beat=17 "its face" at 96.33s slot=93.88-97.38 | heard: a wall drawn across another's end stops at its face
+§FILM_ASR FOUND beat=18 "stay joined" at 99.30s slot=97.38-100.54 | heard: move 1 and they stay joined
+§FILM_ASR FOUND beat=19 "one key" at 102.54s slot=100.54-103.50 | heard: two walls to a corner with one key
+§FILM_ASR FOUND beat=20 "corner follows" at 106.98s slot=103.50-108.33 | heard: offset a wall by a distance you type and its corner follows
+§FILM_ASR FOUND beat=23 "everything on it" at 116.30s slot=111.92-117.54 | heard: the file carries the room with its area and you're level as a story with everything on it
+§FILM_ASR FOUND beat=24 "curtain walls" at 129.08s slot=117.54-131.54 | heard: until now parts could only stretch now they can count and the model has levels and walls that join next on our plan mirror and split joins for curved walls then stairs and curtain walls
+§FILM_ASR FOUND beat=25 "does not do yet" at 132.24s slot=131.54-139.54 | heard: what it does not do yet is on the screen
+§FILM_ASR FOUND beat=27 "testers are welcome" at 148.32s slot=146.54-150.54 | heard: still on trial testers are welcome
+§FILM_ASR_VERDICT PASS 22/22 key phrases inside their beats
+§CHK_SHEET /home/red1/.cache/film_long_march/work_p4/contact_sheet.png frames=30
+§CHK_FLICKER frames=3877 runs=0 []
+§CHK_FLICKER_VERDICT PASS
+§CHK_OUTLIER frames_off_median=6 [('9', 59.5, 12.5), ('18', 98.33, 8.3), ('18', 98.38, 14.4), ('18', 98.42, 12.9), ('18', 98.46, 11.1), ('18', 98.5, 9.0)]
+§CHK_OUTLIER_INFO 6 frames off their 13-frame median (a camera flight counts too: each listed frame was looked at in the contact pass)

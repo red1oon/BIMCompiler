@@ -1,0 +1,30 @@
+═══ W-DESIGNER-CHAIN-A — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=40 waitedMs=1616
+§DP-SETUP A bldg=Clinic elements=1950 clear ground 5,-10 model door=null
+§DP-COST A step=count ms=42 bldg=Clinic elements=1950
+§P4-COUNT railing #1922 §PARAM commit row=1951 fid=1922 path=w 1.624→2.124 ms=42 touched=1 incremental=true openings=0 fillings=0 run 13 → 17 at 0.11999988555908203 w=2.12399959564209 hashes 4b392fd1:1440 3f65f695:1800 4b392fd1:1440 3f65f695:1800
+  ✅ A4 COUNT the railing made 2.124 long holds 17 balusters at the source pitch 0.1200 (was 13): ONE row, Ctrl+Z byte-identical, Ctrl+Y back (F17)  {"rows":1,"r1":{"w":2.12399959564209,"n":17,"P":0.11999988555908203,"span":1.9200000762939453,"verts":1800},"hu":true,"hy":true}
+§P4-COPYRAIL §CLIPBOARD paste n=1 riders=0 cuts=0 edges=0 links=0 ops=2 shift=3.017,-0.000,0.000 gid=gesture-grp-1952 verify=true gate=⛔ 2 RED copy=#1952 §PARAM commit row=1954 fid=1952 path=w 2.124→1.864 ms=30 touched=1 incremental=true openings=0 fillings=0 run={"w":1.863999366760254,"n":15,"P":0.11999988555908203,"span":1.6799993515014648,"verts":1620} source untouched
+  ✅ A4 COPYRAIL a pasted copy of the railing made 1.864 long holds its own 15 balusters; the source untouched (F18)  {"C":1952,"rc":{"w":1.863999366760254,"n":15,"P":0.11999988555908203,"span":1.6799993515014648,"verts":1620},"src":true}
+§DP-COST A step=room ms=38 bldg=Clinic elements=1950
+§P4-ROOM §SLAB commit rows=1 ms=38 gid=gesture-grp-1955 ids=1960 mode=pick room area=44.562497 height=3 class=IfcSpace INTERNAL verify=true area=44.56249660335793 want (a−t)(b−t)=44.56249660335792
+  ✅ A4 ROOM Room ▸ Pick walls on the typed rectangle → ONE IfcSpace row, area (a − t)(b − t) = 44.5625 (≤1e-9) (F20)  {"walls":4,"area":44.56249660335793,"wantA":44.56249660335792}
+§DP-COST A step=schedule cell ms=100 bldg=Clinic elements=1950
+§P4-SCHEDULE field R1={"parent":1957,"path":"height","value":3.3} cell R2={"parent":1957,"path":"height","value":3.3} top=3.299999952316284
+  ✅ A4 SCHEDULE the wall's h cell = 3.3 writes the same row as typing h=3.3 on the wall (parameters byte-identical); its top = 3.3 (F22)  {"R1":{"parent":1957,"path":"height","value":3.3},"R2":{"parent":1957,"path":"height","value":3.3},"top":3.299999952316284}
+§P4-WALLCOPY before keys: {"active":"BODY#","sel":1958,"many":null,"placing":false,"tool":false,"sched":"none","atSection":"path#"}
+§DP-COST A step=wall copy ms=n/a bldg=Clinic elements=1950
+§P4-WALLCOPY §CLIPBOARD paste n=4 riders=0 cuts=0 edges=0 links=0 ops=5 shift=0.873,0.115,0.000 gid=gesture-grp-1958 verify=true gate=⛔ 2 RED rows=[[1963,"GEOM_WALL"],[1964,"GEOM_WALL"],[1965,"GEOM_WALL"],[1966,"GEOM_WALL"],[1967,"GEOM_PARAM"]] typeRefs=[1959,1959,1959,1959]
+  ✅ A4 WALLCOPY the 4 typed walls copied and pasted = ONE gesture of 4 walls of the SAME type (F21)  {"n":4,"gids":["gesture-grp-1958"]}
+§P4-SECTION camera before [-19.1535,23.2075,38.535] after [17.0969,-11.238,11.2626]
+§P4-SECTION planes=[{"n":[0,0,-1],"c":1}] first={"fid":157,"z":7.302000045776367} firstKept={"fid":48,"z":0.04852593971867236} selected=1956
+  ❌ A4 SECTION Section ▸ Plan: one plane (0,0,−1); a click at the first plan-grid point with elements on both sides of the cut selects the first element at or below it (#48), not the one above (#157) (F19)  {"pl":[{"n":[0,0,-1],"c":1}],"selF":1956}
+§P4-EXPORT file=/home/red1/.cache/author_feas/designer/chain/chain_A4_Clinic.ifc bytes=15919987 IfcSpace "Room 1960"=1 NetFloorArea=[44.56249660335793]
+  ✅ A4 EXPORT the room leaves as IfcSpace "Room 1960" with NetFloorArea = 44.5625 (≤1e-6) (F20)  {"sp":1,"qa":[44.56249660335793]}
+§P4-SIGNED {"ok":true,"r":"{\"ok\":true,\"len\":1967,\"tip\":\"17cf54e10710f1c10bc60fad716feea2670638a9523c69427f4b7803f91a3209\",\"lastId\":1967}","n":1967}
+  ✅ A4 SIGNED the whole op-log verifies (F10)  {"ok":true,"r":"{\"ok\":true,\"len\":1967,\"tip\":\"17cf54e10710f1c10bc60fad716feea2670638a9523c69427f4b7803f91a3209\",\"lastId\":1967}","n":1967}
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-DESIGNER-CHAIN-A n=0 kinds=0
+W-DESIGNER-CHAIN-A: 8 PASS / 1 FAIL
+§DP-COST-TABLE [{"tag":"A","step":"count","ms":42},{"tag":"A","step":"room","ms":38},{"tag":"A","step":"schedule cell","ms":100},{"tag":"A","step":"wall copy","ms":null}]
+W-DESIGNER-CHAIN (Part IV, Clinic): 8 PASS / 1 FAIL

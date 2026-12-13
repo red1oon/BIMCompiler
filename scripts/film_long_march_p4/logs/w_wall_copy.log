@@ -1,0 +1,25 @@
+═══ W-WALL-COPY — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=40 waitedMs=621
+§WC walls §WALL commit rows=4 ms=98 gid=gesture-grp-197 ids=233,234,235,236 +type typeRef=237 mode=rect chain=closed verify=true ids=233,234,235,236 south=233 typeRef=[237,237,237,237]
+§WC door source=44 §INSOPEN commit gid=gesture-grp-198 source=44 copy=#238 cut=#239 link=#240 target=#233 rot=90 centre=16.000,-23.000,1.043 void={"c1":[15.375000302997048,-23.125,-9.189146332744258e-9],"c2":[16.6250003 copy=238
+§WC W1 §CLIPBOARD copy n=4 fids=233,234,235,236 | §CLIPBOARD paste n=5 riders=1 cuts=1 edges=0 links=1 ops=7 shift=12.042,0.000,0.000 gid=gesture-grp-199 verify=true gate=clean rows=[[241,"GEOM_WALL","gesture-grp-199"],[242,"GEOM_WALL","gesture-grp-199"],[243,"GEOM_WALL","gesture-grp-199"],[244,"GEOM_WALL","gesture-grp-199"],[245,"GEOM_INSERT","gesture-grp-199"],[246,"GEOM_LINK","gesture-grp-199"],[247,"GEOM_CUT","gesture-grp-199"]] copyOf={"233":241,"234":242,"235":243,"236":244,"238":245}
+  ✅ W1 the 4 walls (+ their door) copied and pasted = ONE gesture: 4 GEOM_WALL (typeRef = the source's), 1 GEOM_INSERT, 1 GEOM_CUT (on the copied south wall, filled by the copied door), 1 GEOM_LINK  {"gids":["gesture-grp-199"],"walls":4,"ins":1,"cuts":1,"links":1,"line":"§CLIPBOARD paste n=5 riders=1 cuts=1 edges=0 links=1 ops=7 shift=12.042,0.000,0.000 gid=gesture-grp-199 verify=true gate"}
+§WC PAR W1 paste fids=206 differ=0
+  ✅ PAR W1 paste incremental scene = cold full replay (per fid)  0 of 206 differ
+§WC W2 shift=12.041527678541527,2.737330362378998e-10,0 maxErr=1.91e-6 bad=[] hole centre=28.042,-23.000,1.005 solid=false
+  ✅ W2 every copy's mesh box = its source's + the paste shift (≤1e-5, Float32 meshes); the copied hole is open (a ray through its centre misses the copied wall)  {"bad":[],"open":false}
+§WC W3 §TYPE-EDIT key=237 n=8 follow=8 ms=122 checkMs=58 row=248 path=layers[0].thickness 0.1→0.15 checked=8 (one GEOM_TYPE_OVERRIDE row, one Ctrl+Z) thick after=[0.299999,0.300001,0.299999,0.3,0.299999,0.300003,0.299999,0.300001] undo=[0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25]
+  ✅ W3 an Edit type on ONE source wall (layer1=0.15) → all 8 walls 0.30 (≤1e-5, Float32 meshes); Ctrl+Z → 0.25  {"th1":[0.2999992370605469,0.3000011444091797,0.2999992370605469,0.3000001907348633,0.2999992370605469,0.3000030517578125,0.2999992370605469,0.3000011444091797],"th0":[0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25]}
+§WC PAR W3 type edit + undo fids=206 differ=0
+  ✅ PAR W3 type edit + undo incremental scene = cold full replay (per fid)  0 of 206 differ
+§WC W4 §LINK-RIDE derived host=241 children=[245] (1 row, the children ride on screen) copied door dy=1.000000 source door dy=0.000000 lines=["§LINK-RIDE derived host=241 children=[245] (1 row, the children ride on screen)","§BONSAI §LINK-RIDE fold derivedRows=1 rides=1 (riders moved on screen, no rider rows)","§OPLOG commit rowId=249 op=GEOM_MOVE parent=241 verify=true tip=3e0449d3d9cb signed=249 tris=36638","§HIST_PUSH n=5 idx=4 kind=op label=\"Move\" opType=GEOM_MOVE opId=249"]
+  ✅ W4 the copied south wall nudged 1 m north carries the copied door (dy = 1); the source door stays  {"dyC":1,"dyS":0}
+§WC PAR W4 nudge fids=206 differ=0
+  ✅ PAR W4 nudge incremental scene = cold full replay (per fid)  0 of 206 differ
+§WC W5 active 247 → 240 (pasted 7 gone=true) → redo 247 badBoxes=[]
+  ✅ W5 ONE Ctrl+Z removes all 7 pasted rows (walls, door, hole, link); Ctrl+Y brings them back where W2 put them  {"before":247,"after":240,"back":247,"badY":[]}
+§WC PAR W5 undo/redo fids=206 differ=0
+  ✅ PAR W5 undo/redo incremental scene = cold full replay (per fid)  0 of 206 differ
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-WALL-COPY n=0 kinds=0
+W-WALL-COPY: 10 PASS / 0 FAIL
