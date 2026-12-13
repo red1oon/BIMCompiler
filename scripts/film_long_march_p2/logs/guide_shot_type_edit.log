@@ -1,0 +1,20 @@
+§TAKE_GL swiftshader args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]
+§SHOT_CLICK #b-open visible=false
+§SHOT_CLICK #m-open-panel .mo-row[data-key="Duplex"] visible=true
+§SHOT_CLICK #b-palette visible=false
+§SHOT_CLICK #pal-add visible=true
+§SHOT_ADD §PALETTE-ADD model=Duplex entries=27 new=27 byClass={"IfcRoofType":1,"IfcWallType":8,"IfcCoveringType":1,"IfcSlabType":5 W={"key":"p8690091134220af8","name":"Basic Wall:Interior - Plumbing (152mm Stud)","t":0.184,"layers":[{"m":"Plasterboard","t":0.016},{"m":"Metal - Stud Layer","t":0.152},{"m":"Plasterboard","t":0.016}],"h":2.900000095}
+§SHOT_CLICK #b-palette visible=false
+§SHOT_CLICK #b-clear visible=false
+§SHOT_CLICK #b-palette visible=false
+§SHOT_CLICK #palette-panel .pal-row[data-key="p8690091134220af8"] visible=true
+§SHOT_WALLTOOL {"active":true,"tool":"wall","type":"pal:p8690091134220af8"}
+§SHOT_CLICK #b-wallmode visible=false
+§SHOT_CLICK #b-wallmode visible=false
+§SHOT_CLICK #b-wall visible=false
+§SHOT_CLICK #dim-type visible=true
+§SHOT_WALLS §WALL commit rows=4 ms=89 gid=gesture-grp-1 ids=1,2,3,4 +type typeRef=5 mode=rect chain=closed verify=true walls=4 top=2.9000000953674316
+§SHOT_TYPE §TYPE-EDIT key=5 n=4 follow=4 ms=60 checkMs=2 row=6 path=layers[0].thickness 0.016→0.066 checked=4 (one GEOM_TYPE_OVERRIDE row, one Ctrl+Z) before=[0.184,0.184,0.184,0.184] after=[0.234,0.234,0.234,0.234] corner_px=[1219,799]/[1219,799]
+  ✅ SHOT 4 palette walls, each Σ layers = 0.184 m before; layer1=0.066 → all 4 = 0.234 m (≤1e-5); the same camera both shots  [[0.184,0.184,0.184,0.184],[0.234,0.234,0.234,0.234]]
+§SHOT_OUT /tmp/wt-film-lm2/docs/img/modeller/palette-type-edit-zoom.png 89414 bytes  type="Basic Wall:Interior - Plumbing (152mm Stud)"
+§SHOT_RESULT 1 PASS / 0 FAIL
