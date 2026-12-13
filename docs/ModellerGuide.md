@@ -1159,8 +1159,9 @@ SampleCastle's 3,225 come back as 3,225 (about 26 MB).
 **Not in the file yet:** materials and colours, property sets, and the storey/space structure. It carries the
 building's real shapes and openings, not yet a fully furnished IFC.
 
-The console line after an IFC export counts `walls=` only for Sketch → Extrude solids, so it can read
-`walls=0` on a full file; the byte count it prints is the one to trust.
+The status line after an IFC export (`IFC exported walls=4 openings=1 24832 bytes`) counts only the walls and
+openings you drew, so on an opened building it can read `walls=0` even though the file is full: the byte count is
+the one to trust.
 
 ### BCF — share an issue
 
