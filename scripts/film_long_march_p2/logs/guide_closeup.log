@@ -1,3 +1,0 @@
-§CLOSEUP frames before=P_02182.jpg after=P_02532.jpg thickness [0.184, 0.184, 0.184, 0.184] -> [0.234, 0.234, 0.234, 0.234] hist 11->12 layer1=0.066
-§CLOSEUP_OUT /tmp/wt-film-lm2/docs/img/modeller/palette-type-edit-zoom.png 260640 bytes
-§CLOSEUP_VERDICT PASS (4 walls one thickness before, one after; history +1)
