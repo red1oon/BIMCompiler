@@ -1,0 +1,42 @@
+§FACT verdicts={'ADD': True, 'OTHER': True, 'CLEAR': True, 'WALLS': True, 'DOORS': True, 'FLEX': True, 'UNDO': True, 'REFUSE': True, 'SIBLING': True, 'TYPE': True, 'SET': True, 'WINDOW': True, 'SIGNED': True, 'EXPORT': True} <- take_R §TAKE_R_VERDICT
+§FACT v_R='14 PASS / 0 FAIL' <- take_R §TAKE_R_RESULT
+§FACT elements=196 <- take_R §TAKE_R_SETUP
+§FACT add_entries=27 <- take_R §PALETTE-ADD
+§FACT add_byclass={'IfcWallType': 8, 'IfcSlabType': 5, 'IfcCoveringType': 1, 'IfcRoofType': 1, 'IfcDoorType': 6, 'IfcWindowType': 6} <- take_R §TAKE_R_ADD byClass
+§FACT W={'key': 'p8690091134220af8', 'name': 'Basic Wall:Interior - Plumbing (152mm Stud)', 't': 0.184, 'layers': [0.016, 0.152, 0.016], 'h': 2.900000095} <- take_R §TAKE_R_ADD W
+§FACT D={'name': '0762 x 2032mm', 'w': 0.9139999747276306, 'pw': [0, 0.076, 0.838, 0.914], 'ph': [0, 2.032, 2.108]} <- take_R §FAM-PICK D
+§FACT S={'name': '0864 x 2032mm', 'w': 1.0160000324249268, 'pw': [0, 0.076, 0.94, 1.016], 'ph': [0, 2.032, 2.108]} <- take_R §FAM-PICK S
+§FACT Wn={'name': '819mm x 759mm', 'w': 0.8190000057220459, 'h': 0.7590000033378601} <- take_R §FAM-PICK W
+§FACT flex={'before': {'w': 0.9140000343322754, 'h': 2.1080000846598956, 'kw': 0, 'pw': [0, 0.076, 0.838, 0.914], 'pz': [0, 2.032, 2.108], 'hash': '195066d0:166'}, 'after': {'w': 1.1140000820159912, 'h': 2.1080000846598956, 'kw': 0, 'pw': [0, 0.076, 1.038, 1.114], 'pz': [0, 2.032, 2.108], 'hash': '8292033a:166'}, 'ray': ['true', 'false']} <- take_R §FAM-FLEX
+§FACT flex_ms=30 <- take_R §TAKE_COST flex
+§FACT undo={'w': 0.9140000343322754} <- take_R mark undo_done
+§FACT redo={'w': 1.1140000820159912} <- take_R mark redo_done
+§FACT undo_hash='§FAM-UNDO hash before=195066d0:166 after=8292033a:166 undo=195066d0:166' <- take_R §FAM-UNDO
+§FACT refuse={'reason': 'family-too-small', 'value': '0.1', 'why': 'w = 0.1 leaves no room: its kept bands alone are 0.152 m'} <- take_R §FAM-REFUSE
+§FACT sibling={'d': '0762 x 2032mm', 'sw': 1.0160000324249268, 'flexed': {'w': [0, 0.076, 0.94, 1.016], 'h': [0, 2.032, 2.108]}, 's': '0864 x 2032mm', 'sib': {'w': [0, 0.076, 0.94, 1.016], 'h': [0, 2.032, 2.108]}, 'source': {'w': [0, 0.076, 0.838, 0.914], 'h': [0, 2.032, 2.108]}} <- take_R §FAM-SIBLING
+§FACT type={'d1': [1.1140000820159912, 1.2139999866485596, 1.313999891281128], 'd2': [0.9139995574951172, 1.2139997482299805, 1.314000129699707]} <- take_R §FAM-TYPE d1 / d2
+§FACT type_name='Wide 0762 x 2032mm' <- take_R §FAMILY-TYPE duplicate / TYPE assert
+§FACT type_ms=26 <- take_R §TAKE_COST type
+§FACT set={'set': {'sel': 6, 'key': '14', 'name': 'Wide 0762 x 2032mm', 'members': [10]}, 'em': 4862464, 'ol': 16758605, 'sel': 6} <- take_R §FAM-SET start
+§FACT set_held_s=3.22 <- take_R §FAM-SET held_s
+§FACT click_stat={'stat': 'selected feature #6 · type "Wide 0762 x 2032mm": 1 other member highlighted', 'statRect': None, 'sel': 6} <- take_R mark click_done
+§FACT window={'name': '819mm x 759mm', 'before': {'w': 0.819000244140625, 'h': 0.7590000033378601, 'kw': 0, 'pw': [0, 0.019, 0.032, 0.063, 0.756, 0.787, 0.8, 0.819], 'pz': [0, 0.019, 0.032, 0.063, 0.696, 0.727, 0.74, 0.759], 'hash': 'ac9eae01:238'}, 'after': {'w': 1.0190000534057617, 'h': 0.859000027179718, 'kw': 0, 'pw': [0, 0.019, 0.032, 0.063, 0.956, 0.987, 1, 1.019], 'pz': [0, 0.019, 0.032, 0.063, 0.796, 0.827, 0.84, 0.859], 'hash': 'b371f332:238'}} <- take_R §FAM-WINDOW
+§FACT other={'cls': 'IfcFurnishingElement', 'fid': 3, 'w0': 1, 'w1': 1.1999998092651367} <- take_R §FAM-OTHER
+§FACT other_ms=12 <- take_R §TAKE_COST other
+§FACT export={'file': 'bonsai_model.ifc', 'types': ["'Wide 0762 x 2032mm'"], 'd1': {'oh': 2.108, 'ow': 1.314}, 'd2': {'oh': 2.108, 'ow': 1.314}, 'win': {'oh': 0.859, 'ow': 1.019}} <- take_R §FAM-EXPORT
+§FACT export_bytes=48040 <- take_R §TAKE_R_EXPORT
+§FACT signed_rows=25 <- take_R §DP-SIGNED
+§FACT outside=1 <- take_R §TAKE_R_OUTSIDE
+§FACT page_errors=0 <- take_R §TAKE_R_ERRORS
+§FACT cpu='13th Gen Intel(R) Core(TM) i5-13500HX' <- take_R §TAKE_MACHINE
+§FACT gpu='NVIDIA GeForce RTX 4060 Laptop GPU' <- take_R §TAKE_MACHINE
+§FACT chrome='147.0.7727.57' <- take_R §TAKE_MACHINE
+§FACT w_chain='13 PASS / 0 FAIL' <- w_designer_chain_p3_duplex.log
+§FACT w_chain_set=True <- w_designer_chain_p3_duplex.log §FAM-SET + A3 SET ✅
+§FACT w_flex='30 PASS / 0 FAIL / 0 INCONCLUSIVE' <- w_family_flex_node.log §FF RESULT
+§FACT w_type='26 PASS / 0 FAIL' <- w_family_type.log summary
+§FACT census={'IfcDoor': {'designs': 4, 'all3': 4, 'some': 0, 'none': 0}, 'IfcWindow': {'designs': 6, 'all3': 5, 'some': 1, 'none': 0}, 'IfcFurnishingElement': {'designs': 13, 'all3': 12, 'some': 1, 'none': 0}, 'IfcFlowFitting': {'designs': 6, 'all3': 0, 'some': 1, 'none': 5}, 'IfcFlowController': {'designs': 3, 'all3': 0, 'some': 1, 'none': 2}} <- census.log §FILM_CENSUS
+§FACT commons='File:Battle of Chajianling, Great Wall, Laiyuan, Hebei, autumn 1937.jpg' <- commons.log
+§FACT commons_ok=True <- commons.log verdict
+§FACT date='2026-12-13' <- the build date
+§FACTS n=41 missing=[]

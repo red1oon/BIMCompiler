@@ -1,0 +1,13 @@
+§FLASH R frame=R_00719.jpg t=12.01s diff_prev=18.2 diff_next=0.0  near mark clear_start (+0.46s)
+§FLASH R frame=R_00720.jpg t=12.02s diff_prev=0.0 diff_next=0.0  near mark clear_start (+0.48s)
+§FLASH R frame=R_00721.jpg t=12.04s diff_prev=0.0 diff_next=0.0  near mark clear_start (+0.50s)
+§FLASH R frame=R_00722.jpg t=12.06s diff_prev=0.0 diff_next=18.2  near mark clear_start (+0.52s)
+§FLASH R frame=R_03181.jpg t=63.22s diff_prev=15.3 diff_next=0.0  near mark retype_done (+1.20s)
+§FLASH R frame=R_03182.jpg t=63.24s diff_prev=0.0 diff_next=0.0  near mark retype_done (+1.21s)
+§FLASH R frame=R_03183.jpg t=63.25s diff_prev=0.0 diff_next=0.0  near mark retype_done (+1.23s)
+§FLASH R frame=R_03184.jpg t=63.27s diff_prev=0.0 diff_next=15.3  near mark retype_done (+1.24s)
+§FLASH R frame=R_03185.jpg t=63.29s diff_prev=15.3 diff_next=0.0  near mark retype_done (+1.26s)
+§FLASH R frame=R_03186.jpg t=63.30s diff_prev=0.0 diff_next=0.0  near mark retype_done (+1.28s)
+§FLASH R frame=R_03187.jpg t=63.32s diff_prev=0.0 diff_next=0.0  near mark retype_done (+1.29s)
+§FLASH R frame=R_03188.jpg t=63.34s diff_prev=0.0 diff_next=15.3  near mark retype_done (+1.31s)
+§FLASH_SUMMARY R frames=4672 flashes=12

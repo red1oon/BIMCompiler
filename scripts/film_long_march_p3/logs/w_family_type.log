@@ -1,0 +1,79 @@
+═══ W-FAMILY-TYPE — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=40 waitedMs=1153
+  §L3-AIM fid=44 via=face-x+-1 pt=[853.7,57.5] cam=[9.82,-16.18,1.04]
+§FFT copy at 16.50,-21.00 → §INSOPEN commit gid=gesture-grp-198 source=44 copy=#234 cut=#235 link=#236 target=#233 rot=90 centre=16.500,-21.000,1.043 void={"c1":[15.875
+  §L3-AIM fid=44 via=face-x+-1 pt=[853.7,57.5] cam=[9.82,-16.18,1.04]
+§FFT copy at 19.00,-21.00 → §INSOPEN commit gid=gesture-grp-199 source=44 copy=#237 cut=#238 link=#239 target=#233 rot=90 centre=19.000,-21.000,1.043 void={"c1":[18.375
+  §L3-AIM fid=44 via=face-x+-1 pt=[853.7,57.5] cam=[9.82,-16.18,1.04]
+§FFT copy at 21.60,-21.00 → §INSOPEN commit gid=gesture-grp-200 source=44 copy=#240 cut=#241 link=#242 target=#233 rot=90 centre=21.600,-21.000,1.043 void={"c1":[20.975
+§FFT setup A=233 D1=234 D2=240 D3=237 W0=1.4020004272460938 H0=2.0859999372499303 {"d1":{"w":1.4020004272460938,"h":2.0859999372499303,"pw":[0,0.076,1.326,1.402],"hash":"5548de78:166"},"d2":{"w":1.4020004272460938,"h":2.0859999372499303,"pw":[0,0.076,1.326,1.402],"hash":"ba1daa3a:166"},"d3":{"w":1.4020004272460938,"h":2.0859999372499303,"pw":[0,0.076,1.326,1.402],"hash":"d8295594:166"}}
+§FFT T1 selected=true fieldShown=true §FAMILY-TYPE duplicate type=#243 name="Wide door" cls=IfcDoorType from=instance #234 w=1.4019999504089355 h=2.0859999656677246 fid=234 rows=GEOM_TYPE+GEOM_RETYPE gid=gesture-grp-201 ms=66 (one gesture, one Ctrl+Z) rows=[["GEOM_TYPE","gesture-grp-201"],["GEOM_RETYPE","gesture-grp-201"]]
+  ✅ T1 new=Wide door on D1 → ONE gesture: GEOM_TYPE (w / h = D1's size) + GEOM_RETYPE; D1 unchanged (hash)  {"rows":2,"name":"Wide door","w":1.4019999504089355,"h":2.0859999656677246,"hash":["5548de78:166","5548de78:166"]}
+§FFT PAR T1 duplicate fids=200 differ=0 | §BONSAI §FOLD-INCR changed=2 touched=2 rebuilt=1 removed=2 kept=198 ms=54 worker=1 wNew=1 wKept=18 wGone=0 outsideFold=1 regen[rebuilt=4 hits=36 tess=1 tessHits=18 seedBuilt=0 seedHits=18]
+  ✅ PAR T1 duplicate incremental scene = cold full replay (per fid)  0 of 200 fids differ
+§FFT T2 §TYPE-EDIT key=243 n=1 follow=1 ms=65 checkMs=2 row=245 path=w 1.402→1.602 checked=1 (one GEOM_TYPE_OVERRIDE row, one Ctrl+Z) {"d1":{"w":1.6020002365112305,"h":2.0859999372499303,"pw":[0,0.076,1.526,1.602],"hash":"e507d94a:166"},"d2":{"w":1.4020004272460938,"h":2.0859999372499303,"pw":[0,0.076,1.326,1.402],"hash":"ba1daa3a:166"},"d3":{"w":1.4020004272460938,"h":2.0859999372499303,"pw":[0,0.076,1.326,1.402],"hash":"d8295594:166"}}
+  ✅ T2 w=1.602 on the type → ONE GEOM_TYPE_OVERRIDE; D1 flexes (w = typed, frame kept); D2 / D3 byte-identical  {"rows":["GEOM_TYPE_OVERRIDE"],"w1":1.6020002365112305,"d2":["ba1daa3a:166","ba1daa3a:166"],"d3":["d8295594:166","d8295594:166"]}
+§FFT PAR T2 type w fids=200 differ=0 | §BONSAI §FOLD-INCR changed=1 touched=2 rebuilt=1 removed=2 kept=198 ms=53 worker=1 wNew=1 wKept=18 wGone=0 outsideFold=1 regen[rebuilt=4 hits=36 tess=1 tessHits=18 seedBuilt=0 seedHits=18]
+  ✅ PAR T2 type w incremental scene = cold full replay (per fid)  0 of 200 fids differ
+§FFT T3 options=["=change type…","243=Wide door · 1.602"] §TYPE-RETYPE key=243 rows=1 fids=240 moved=2 ms=46 gid=gesture-grp-203 (one gesture, one Ctrl+Z) rows=["GEOM_RETYPE"] ray solid→open
+  ✅ T3 the retype list offers the type of the SAME mesh; D2 → "Wide door" takes w = 1.602; its hole follows (ray at the new edge solid → open)  {"opts":["=change type…","243=Wide door · 1.602"],"rows":["GEOM_RETYPE"],"w2":1.6020011901855469,"rays":["solid","open"]}
+§FFT PAR T3 retype fids=200 differ=0 | §BONSAI §FOLD-INCR changed=1 touched=2 rebuilt=1 removed=2 kept=198 ms=39 worker=1 wNew=1 wKept=18 wGone=0 outsideFold=1 regen[rebuilt=4 hits=36 tess=1 tessHits=18 seedBuilt=0 seedHits=18]
+  ✅ PAR T3 retype incremental scene = cold full replay (per fid)  0 of 200 fids differ
+§FFT T4 §TYPE-EDIT key=243 n=2 follow=2 ms=63 checkMs=1 row=247 path=w 1.602→1.802 checked=2 (one GEOM_TYPE_OVERRIDE row, one Ctrl+Z) {"d1":{"w":1.8020009994506836,"h":2.0859999372499303,"pw":[0,0.076,1.726,1.802],"hash":"f4c43e3e:166"},"d2":{"w":1.8020000457763672,"h":2.0859999372499303,"pw":[0,0.076,1.726,1.802],"hash":"b05c7672:166"},"d3":{"w":1.4020004272460938,"h":2.0859999372499303,"pw":[0,0.076,1.326,1.402],"hash":"d8295594:166"}}
+  ✅ T4 w=1.802 on the type → ONE row; D1 AND D2 at 1.802 (frames kept); D3 byte-identical  {"w1":1.8020009994506836,"w2":1.8020000457763672,"d3":["d8295594:166","d8295594:166"],"line":"§TYPE-EDIT key=243 n=2 follow=2 ms=63 checkMs=1 row=247 path=w 1.602→1.802 checked=2 (one GEOM_TYPE_OVERRIDE row, one Ct"}
+§FFT PAR T4 type w again fids=200 differ=0 | §BONSAI §FOLD-INCR changed=1 touched=3 rebuilt=2 removed=3 kept=197 ms=52 worker=1 wNew=1 wKept=18 wGone=0 outsideFold=2 regen[rebuilt=4 hits=36 tess=1 tessHits=18 seedBuilt=0 seedHits=18]
+  ✅ PAR T4 type w again incremental scene = cold full replay (per fid)  0 of 200 fids differ
+§FFT T9 D1 selected {"set":{"sel":234,"key":"243","name":"Wide door","members":[240]},"d2":{"em":4862464,"ol":16758605},"d3":{"em":0,"ol":null}} stat="selected feature #234 · type \"Wide door\": 1 other member highlighted" | D3 selected {"set":null,"d2":{"em":0,"ol":null},"d3":{"em":2841228,"ol":5227511}}
+  ✅ T9 D1 selected: the status line names the type and "1 other member highlighted"; D2 (its type's other member) is lit amber — tint 0x4a3200 + outline 0xffb74d; D3 (untyped) is not; D3 selected: no family set  {"l9":{"set":{"sel":234,"key":"243","name":"Wide door","members":[240]},"d2":{"em":4862464,"ol":16758605},"d3":{"em":0,"ol":null}},"l9b":{"set":null,"d2":{"em":0,"ol":null},"d3":{"em":2841228,"ol":5227511}}}
+§FFT T5 §PARAM commit row=248 fid=240 path=w 1.802→1.502 ms=64 touched=2 incremental=true openings=1 fillings=0 | §TYPE-EDIT key=243 n=2 follow=2 ms=62 checkMs=1 row=249 path=h 2.086→2.186 checked=2 (one GEOM_TYPE_OVERRIDE row, one Ctrl+Z) {"d1":{"w":1.8020009994506836,"h":2.1860000803010777,"pw":[0,0.076,1.726,1.802],"hash":"104873cb:166"},"d2":{"w":1.5019989013671875,"h":2.1860000803010777,"pw":[0,0.076,1.426,1.502],"hash":"d1a1993b:166"},"d3":{"w":1.4020004272460938,"h":2.0859999372499303,"pw":[0,0.076,1.326,1.402],"hash":"d8295594:166"}}
+  ✅ T5 D2's own w=1.502 wins over its type (D1 stays 1.802); the type's h=2.186 still moves D1 and D2 (D2 keeps w 1.502)  {"d2w":1.5019989013671875,"d1w":1.8020009994506836,"h":[2.1860000803010777,2.1860000803010777],"d2w2":1.5019989013671875}
+§FFT PAR T5 instance w fids=200 differ=0 | §BONSAI §FOLD-INCR changed=1 touched=2 rebuilt=1 removed=2 kept=198 ms=52 worker=1 wNew=1 wKept=18 wGone=0 outsideFold=2 regen[rebuilt=4 hits=36 tess=1 tessHits=18 seedBuilt=0 seedHits=18]
+  ✅ PAR T5 instance w incremental scene = cold full replay (per fid)  0 of 200 fids differ
+§FFT PAR T5 type h fids=200 differ=0 | §BONSAI §FOLD-INCR changed=1 touched=3 rebuilt=2 removed=3 kept=197 ms=52 worker=1 wNew=1 wKept=18 wGone=0 outsideFold=2 regen[rebuilt=4 hits=36 tess=1 tessHits=18 seedBuilt=0 seedHits=18]
+  ✅ PAR T5 type h incremental scene = cold full replay (per fid)  0 of 200 fids differ
+§FFT PAR T6 Ctrl+Z → state 5 fids=200 differ=0 | §BONSAI §FOLD-INCR changed=1 touched=3 rebuilt=2 removed=3 kept=197 ms=389 worker=1 wNew=1 wKept=18 wGone=0 outsideFold=2 regen[rebuilt=4 hits=36 tess=1 tessHits=18 seedBuilt=0 seedHits=18]
+  ✅ PAR T6 Ctrl+Z → state 5 incremental scene = cold full replay (per fid)  0 of 200 fids differ
+§FFT PAR T6 Ctrl+Z → state 4 fids=200 differ=0 | §BONSAI §FOLD-INCR changed=1 touched=2 rebuilt=1 removed=2 kept=198 ms=28 worker=1 wNew=1 wKept=18 wGone=0 outsideFold=2 regen[rebuilt=4 hits=36 tess=1 tessHits=18 seedBuilt=0 seedHits=18]
+  ✅ PAR T6 Ctrl+Z → state 4 incremental scene = cold full replay (per fid)  0 of 200 fids differ
+§FFT PAR T6 Ctrl+Z → state 3 fids=200 differ=0 | §BONSAI §FOLD-INCR changed=1 touched=3 rebuilt=2 removed=3 kept=197 ms=52 worker=1 wNew=1 wKept=18 wGone=0 outsideFold=2 regen[rebuilt=4 hits=36 tess=1 tessHits=18 seedBuilt=0 seedHits=18]
+  ✅ PAR T6 Ctrl+Z → state 3 incremental scene = cold full replay (per fid)  0 of 200 fids differ
+§FFT PAR T6 Ctrl+Z → state 2 fids=200 differ=0 | §BONSAI §FOLD-INCR changed=1 touched=2 rebuilt=1 removed=2 kept=198 ms=390 worker=1 wNew=1 wKept=18 wGone=0 outsideFold=2 regen[rebuilt=4 hits=36 tess=1 tessHits=18 seedBuilt=0 seedHits=18]
+  ✅ PAR T6 Ctrl+Z → state 2 incremental scene = cold full replay (per fid)  0 of 200 fids differ
+§FFT PAR T6 Ctrl+Z → state 1 fids=200 differ=0 | §BONSAI §FOLD-INCR changed=1 touched=2 rebuilt=1 removed=2 kept=198 ms=53 worker=1 wNew=1 wKept=18 wGone=0 outsideFold=1 regen[rebuilt=4 hits=36 tess=1 tessHits=18 seedBuilt=0 seedHits=18]
+  ✅ PAR T6 Ctrl+Z → state 1 incremental scene = cold full replay (per fid)  0 of 200 fids differ
+§FFT PAR T6 Ctrl+Z → state 0 fids=200 differ=0 | §BONSAI §FOLD-INCR changed=2 touched=2 rebuilt=1 removed=2 kept=198 ms=336 worker=1 wNew=1 wKept=18 wGone=0 outsideFold=1 regen[rebuilt=4 hits=36 tess=1 tessHits=18 seedBuilt=0 seedHits=18]
+  ✅ PAR T6 Ctrl+Z → state 0 incremental scene = cold full replay (per fid)  0 of 200 fids differ
+§FFT T6 z6:true z5:true z4:true z3:true z2:true z1:true y1:true y2:true y3:true y4:true y5:true y6:true
+  ✅ T6 Ctrl+Z through every step restores all three doors byte-identical at each state; Ctrl+Y back to each  z6:true z5:true z4:true z3:true z2:true z1:true y1:true y2:true y3:true y4:true y5:true y6:true
+§FFT PAR T6 after redo fids=200 differ=0 | no §FOLD-INCR line
+  ✅ PAR T6 after redo incremental scene = cold full replay (per fid)  0 of 200 fids differ
+§FFT T7 off-wall typed="w=9" → §TYPE-REFUSE reason=off-wall key=243 path=w value=9 fid=234 why=instance #234: the opening #235 would run past the end of #233 (nothing committed) rows=0
+  ✅ T7 REFUSE off-wall (typed "w=9", 0 rows)  §TYPE-REFUSE reason=off-wall key=243 path=w value=9 fid=234 why=instance #234: the opening #235 would run past the end of #233 (nothing committed)
+§FFT T7 no-type-name typed="new=" → §TYPE-REFUSE reason=no-type-name duplicate fid=234 why=name the new type: new=Wide door (nothing committed) rows=0
+  ✅ T7 REFUSE no-type-name (typed "new=", 0 rows)  §TYPE-REFUSE reason=no-type-name duplicate fid=234 why=name the new type: new=Wide door (nothing committed)
+§FFT T7 type-name-taken typed="new=Wide door" → §TYPE-REFUSE reason=type-name-taken duplicate fid=237 why=a type named "Wide door" already exists in this model (nothing committed) rows=0
+  ✅ T7 REFUSE type-name-taken (typed "new=Wide door", 0 rows)  §TYPE-REFUSE reason=type-name-taken duplicate fid=237 why=a type named "Wide door" already exists in this model (nothing committed)
+  ✅ T7 the type refusal names the door that refuses  §TYPE-REFUSE reason=off-wall key=243 path=w value=9 fid=234 why=instance #234: the opening #235 would run past the end of #233 (nothing committed)
+§FFT T8 file=/home/red1/.cache/author_feas/designer/family_type/T8_family_types.ifc type=1555 members=["'IfcDoor 234'","'IfcDoor 240'"] d1={"name":"'IfcDoor 234'","oh":2.186,"ow":1.802001} d2={"name":"'IfcDoor 240'","oh":2.186,"ow":1.501999} d3={"name":"'IfcDoor 237'","oh":2.086,"ow":1.402}
+  ✅ T8 export: IfcDoorType "Wide door" over D1 and D2 only; OverallWidth D1 1.802 / D2 1.502 / D3 1.402, OverallHeight D1 = D2 = 2.186  {"members":["'IfcDoor 234'","'IfcDoor 240'"],"d1":{"name":"'IfcDoor 234'","oh":2.186,"ow":1.802001},"d2":{"name":"'IfcDoor 240'","oh":2.186,"ow":1.501999},"d3":{"name":"'IfcDoor 237'","oh":2.086,"ow":1.402}}
+  app: §FAMILY-SET sel=234 type=#243 "Wide door" members=[]
+  app: §FAMILY-TYPE duplicate type=#243 name="Wide door" cls=IfcDoorType from=instance #234 w=1.4019999504089355 h=2.0859999656677246 fid=234 rows=GEOM_TYPE+GEOM_RETYPE gid=gesture-grp-201 ms=66 (one gesture, one Ctrl+Z)
+  app: §FAMILY-TYPE edit type=#243 "Wide door" w=1.602 (was 1.402) follow=234 row=245 ms=65
+  app: §FAMILY-SET sel=240 type=#243 "Wide door" members=[234]
+  app: §TYPE-RETYPE key=243 rows=1 fids=240 moved=2 ms=46 gid=gesture-grp-203 (one gesture, one Ctrl+Z)
+  app: §FAMILY-SET sel=234 type=#243 "Wide door" members=[240]
+  app: §FAMILY-TYPE edit type=#243 "Wide door" w=1.802 (was 1.602) follow=234,240 row=247 ms=63
+  app: §FAMILY-SET sel=240 type=#243 "Wide door" members=[234]
+  app: §FAMILY commit row=248 fid=240 w=1.502 (was 1.802, mesh ext 1.402 k=1 s=0.701) ms=64 touched=2 openings=1
+  app: §FAMILY-TYPE edit type=#243 "Wide door" h=2.186 (was 2.086) follow=234,240 row=249 ms=62
+  app: §FAMILY-SET sel=240 type=#243 "Wide door" members=[234]
+  app: §FAMILY-SET sel=234 type=#243 "Wide door" members=[240]
+  app: §TYPE-REFUSE reason=off-wall key=243 path=w value=9 fid=234 why=instance #234: the opening #235 would run past the end of #233 (nothing committed)
+  app: §TYPE-REFUSE reason=no-type-name duplicate fid=234 why=name the new type: new=Wide door (nothing committed)
+  app: §TYPE-REFUSE reason=type-name-taken duplicate fid=237 why=a type named "Wide door" already exists in this model (nothing committed)
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-FAMILY-TYPE n=3 kinds=3
+§NET-FAILLOG-KIND W-FAMILY-TYPE x1 log: §TYPE-REFUSE reason=off-wall key=243 path=w value=9 fid=234 why=instance #234: the opening #235 would run past the end of #233 (nothing committed)
+§NET-FAILLOG-KIND W-FAMILY-TYPE x1 log: §TYPE-REFUSE reason=no-type-name duplicate fid=234 why=name the new type: new=Wide door (nothing committed)
+§NET-FAILLOG-KIND W-FAMILY-TYPE x1 log: §TYPE-REFUSE reason=type-name-taken duplicate fid=237 why=a type named "Wide door" already exists in this model (nothing committed)
+W-FAMILY-TYPE: 26 PASS / 0 FAIL

@@ -1,0 +1,34 @@
+§FILM_CENSUS db=/tmp/wt-film3/buildings/Duplex_extracted.db rule=/tmp/wt-film3/modeller/family_flex.js
+§FILM_CENSUS_DESIGN IfcDoor "M_Single-Flush:0762 x 2032mm" all3=true w:ok h:ok d:ok
+§FILM_CENSUS_DESIGN IfcDoor "M_Single-Flush:0864 x 2032mm" all3=true w:ok h:ok d:ok
+§FILM_CENSUS_DESIGN IfcDoor "M_Single-Flush:1250mm x 2010mm" all3=true w:ok h:ok d:ok
+§FILM_CENSUS_DESIGN IfcDoor "M_Single-Glass 1:0813 x 2420mm" all3=true w:ok h:ok d:ok
+§FILM_CENSUS_DESIGN IfcWindow "M_Casement:819mm x 759mm" all3=true w:ok h:ok d:ok
+§FILM_CENSUS_DESIGN IfcWindow "M_Fixed:2800mm x 2410mm" all3=true w:ok h:ok d:ok
+§FILM_CENSUS_DESIGN IfcWindow "M_Fixed:4835mm x 2420mm" all3=true w:ok h:ok d:ok
+§FILM_CENSUS_DESIGN IfcWindow "M_Fixed:750mm x 2200mm" all3=true w:ok h:ok d:ok
+§FILM_CENSUS_DESIGN IfcWindow "M_Fixed:819mm x 759mm" all3=true w:ok h:ok d:ok
+§FILM_CENSUS_DESIGN IfcWindow "M_Skylight:1180 x 1170mm" all3=false w:ok h:family-oblique-band d:ok
+§FILM_CENSUS_DESIGN IfcFurnishingElement "M_Base Cabinet-Double Door & 2 Drawer:1000mm" all3=true w:ok h:ok d:ok
+§FILM_CENSUS_DESIGN IfcFurnishingElement "M_Bed-Standard:1525 x 2007mm - Queen" all3=true w:ok h:ok d:ok
+§FILM_CENSUS_DESIGN IfcFurnishingElement "M_Bed-Standard:1981 x 2032mm - King" all3=true w:ok h:ok d:ok
+§FILM_CENSUS_DESIGN IfcFurnishingElement "M_Counter Top w Sink Hole:600mm Depth" all3=true w:ok h:ok d:ok
+§FILM_CENSUS_DESIGN IfcFurnishingElement "M_Counter Top:600mm Depth" all3=true w:ok h:ok d:ok
+§FILM_CENSUS_DESIGN IfcFurnishingElement "M_Sofa:1830mm" all3=false w:ok h:family-oblique-band d:ok
+§FILM_CENSUS_DESIGN IfcFurnishingElement "M_Table-Coffee:0610 x 0610 x 0610mm" all3=true w:ok h:ok d:ok
+§FILM_CENSUS_DESIGN IfcFurnishingElement "M_Table-Coffee:0915 x 1830 x 0457mm" all3=true w:ok h:ok d:ok
+§FILM_CENSUS_DESIGN IfcFurnishingElement "M_Tall Cabinet-Single Door(2):800 mm" all3=true w:ok h:ok d:ok
+§FILM_CENSUS_DESIGN IfcFurnishingElement "M_Upper Cabinet-Double Door-Wall:1000 mm" all3=true w:ok h:ok d:ok
+§FILM_CENSUS_DESIGN IfcFurnishingElement "M_Upper Cabinet-Double Door-Wall:1000mm" all3=true w:ok h:ok d:ok
+§FILM_CENSUS_DESIGN IfcFurnishingElement "M_Vanity Cabinet-Double Door Sink Unit:450 x 450 mm" all3=true w:ok h:ok d:ok
+§FILM_CENSUS_DESIGN IfcFurnishingElement "M_Vanity Cabinet-Double Door Sink Unit:650 x 450 mm" all3=true w:ok h:ok d:ok
+§FILM_CENSUS_DESIGN IfcFlowFitting "M_Bend - PVC - Sch 40 - DWV:Bend - PVC - Sch 40 - DWV" all3=false w:family-no-plane h:family-no-plane d:family-no-plane
+§FILM_CENSUS_DESIGN IfcFlowFitting "M_Elbow - Generic:Elbow - Generic" all3=false w:family-no-plane h:family-no-plane d:family-no-plane
+§FILM_CENSUS_DESIGN IfcFlowFitting "M_Rectangular to Round Transition - Angle:45 Degree" all3=false w:family-no-plane h:family-oblique-band d:family-no-plane
+§FILM_CENSUS_DESIGN IfcFlowFitting "M_Roof Drain:380 mm Strainer - 25 mm Drain" all3=false w:family-no-plane h:ok d:family-no-plane
+§FILM_CENSUS_DESIGN IfcFlowFitting "M_Tee - Generic:Tee - Generic" all3=false w:family-no-plane h:family-no-plane d:family-oblique-band
+§FILM_CENSUS_DESIGN IfcFlowFitting "M_Transition - Generic:Transition - Generic" all3=false w:family-no-plane h:family-no-plane d:family-oblique-band
+§FILM_CENSUS_DESIGN IfcFlowController "M_Backflow Preventer_ DCW to Hydronic Supply_15-50 mm_:25 mm" all3=false w:family-oblique-band h:family-no-plane d:family-no-plane
+§FILM_CENSUS_DESIGN IfcFlowController "M_Ball Valve - 50-150 mm:50 mm" all3=false w:family-no-plane h:family-no-plane d:family-no-plane
+§FILM_CENSUS_DESIGN IfcFlowController "M_Smoke Detector:Smoke Detector" all3=false w:family-no-plane h:ok d:family-no-plane
+§FILM_CENSUS {"IfcDoor":{"designs":4,"all3":4,"some":0,"none":0},"IfcWindow":{"designs":6,"all3":5,"some":1,"none":0},"IfcFurnishingElement":{"designs":13,"all3":12,"some":1,"none":0},"IfcFlowFitting":{"designs":6,"all3":0,"some":1,"none":5},"IfcFlowController":{"designs":3,"all3":0,"some":1,"none":2}}

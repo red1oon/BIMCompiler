@@ -8,7 +8,8 @@ Every sentence the film says must be tied to a witness that proves it (bim-ootb 
 Read the log after every run.
 ```
 
-## ▶ RESUME HERE — "resume film" (2026-12-13, after Part II v1)
+## ▶ RESUME HERE — "resume film" (2026-12-13, after Part III v1)
+**Part III "Scale the Great Wall" v1 is BUILT** (`~/Videos/Revit_The_Long_March_Part_III_EN_v1_2026-12-13.mp4` + `_phone`, 2:35; builder `scripts/film_long_march_p3/`; record: §PART III BUILD RESULT v1 at the end of this file). The trilogy is complete; awaiting red1's one viewing. Earlier status, kept:
 **Part III "The Great Wall": GATE MET + STORYBOARD v1 written 2026-12-13** (§PART III STORYBOARD v1 below) — ready to build on the owner's go. **Part II v1 is BUILT** (`~/Videos/Revit_The_Long_March_Part_II_EN_v1_2026-12-13.mp4` + `_phone`, 2:06; builder `scripts/film_long_march_p2/`;
 record: §PART II BUILD RESULT v1 below). Awaiting red1's one viewing. Part I v1 stands (`…_Part_I_EN_v1_2026-12-13.mp4`); its Hospital snap teaser
 still waits on the height-0 work plane (designer_wall.js `_ground` = Plane z=0). Open owner options, none started: the prior-art TABLE card (17a, Part II)
@@ -279,3 +280,42 @@ families), then OUR DIFFERENCE and ON OUR ROADMAP lines; credits moved to card 1
 **Guide:** ModellerGuide consolidated the same day (Palette section with two frames of take P, Wall height-0 limit, IfcDoorType on export, Clear, plain
 English, Generate how-to before evidence); published by `scripts/safe_gh_deploy.sh` twice, guard PASS, canaries 200.
 
+## PART III BUILD RESULT v1 (2026-12-13; scripts + logs `scripts/film_long_march_p3/`, film NOT in git)
+**Film:** `~/Videos/Revit_The_Long_March_Part_III_EN_v1_2026-12-13.mp4` (154.5 s, 1920×1080, 24 fps, 27 beats) + `…_phone.mp4` (1280 wide, 6.6 MB).
+**Recorded against** bim-ootb main `da64ebe0d` (#3984 merged: the family set lit), a detached worktree served from disk, as Part II.
+**Re-witnessed on this machine first:** W-DESIGNER-CHAIN PART=3 Duplex **13/0** with §FAM-SET present (`w_designer_chain_p3_duplex.log`) · W-FAMILY-FLEX node
+**30/0/0** · W-FAMILY-TYPE **26/0** · `census.js` (the shipped `family_flex.js` on Duplex_extracted.db, one design per class + name): doors 4/4, windows 5/6,
+furniture 12/13, flow fittings 0/6, flow controllers 0/3 (`census.log`) — the progress card's census line is this log, not the spec.
+**Take R (RTX 4060 via EGL, alone under the GPU + browser locks; 147 MiB of GPU memory in use before and after, no other GPU client): 14 PASS / 0 FAIL** — Duplex 196
+elements; Add types 27 entries, 68 ms; §FAM-OTHER IfcFurnishingElement #3 w 1 → 1.2 (one GEOM_PARAM, each plane stays or moves by Δ, Ctrl+Z byte-identical, 12 ms);
+Clear → 0; W = "Basic Wall:Interior - Plumbing (152mm Stud)" rectangle (0,0)–(10,6), 15 ms; D = "0762 x 2032mm" ×2 (S = "0864 x 2032mm"); §FAM-FLEX w 0.914 → 1.114,
+planes [0, 0.076, 0.838, 0.914] → [0, 0.076, 1.038, 1.114], edge ray solid → open, 30 ms; §FAM-UNDO hash equal both ways; §FAM-REFUSE w=0.1 family-too-small
+("its kept bands alone are 0.152 m"), 0 rows; §FAM-SIBLING 0762 flexed to 1.016 = the 0864's planes on w and h; §FAM-TYPE new=Wide 0762 x 2032mm → w 1.214
+(D1 follows, D2 stays 0.914) → D2 retyped 1.214 → **D1 clicked on the canvas** (status line: `type "Wide 0762 x 2032mm": 1 other member highlighted`) → w 1.314
+both, one row, 26 ms; **§FAM-SET D1 selected, D2 amber (emissive 0x4a3200, outline 0xffb74d) at the start AND the end of a 3.22 s hold**; §FAM-WINDOW
+"819mm x 759mm" w 0.819 → 1.019, h 0.759 → 0.859, frame kept on both axes, both rays open; signed; Export ▸ IFC (the menu) 48,040 bytes: one IfcDoorType
+"Wide 0762 x 2032mm", D1 / D2 OverallWidth 1.314 at 2.108, IfcWindow 1.019 × 0.859. Page errors 0; 1 outside request (the Duplex geo fetch from OCI, an
+online take). §FLASH 12 / 4,672 paints, all inside camera flights / Clear, none in a film window.
+**Opening still:** Commons `File:Battle of Chajianling, Great Wall, Laiyuan, Hebei, autumn 1937.jpg`, Sha Fei, **public domain** (API at build: LicenseShortName
+"Public domain", Copyrighted False, sha1 ac089b40… = the API's; `commons.log`). A photograph, not a painting / print: the Commons search found no PD painting of
+a battle at the wall; this one shows soldiers advancing on the wall, whose towers stand on the skyline. Caption = the file's own description.
+**The morph (`morph.py`, `§FILM_MORPH`):** Sobel edge map, threshold 7.57 (90th percentile); the crest = a DP path along the strongest dark-below-bright edge
+(it follows the three towers, strength 0.473); 160 points each; boxA [0, 199, 1916, 557] → boxB [622, 597, 1190, 683] = the drawn south wall's outer-face base
+line, projected by take R from its own camera (pos [11.5, −14.5, 7.2], fov 55) + the wall's box (`§FILM_MORPH_TARGET`); then the face rises (the box's top
+corners, projected) and take R's footage: the walls commit, the first palette door goes in.
+**Film checks (`film_checks.log`):** D1 PASS 12 app beats ≤ 6 s · D2 PASS · K2 PASS 10 typed runs, key peak −8.0 dBFS · **SETHOLD PASS 3.22 s of the lit set on
+screen in beat 10d** (new check) · ASR PASS 20/20 · FLICKER PASS · OUTLIER 0 · decode 0 · black none · SILENCE PASS (no > 2 s run on an app beat). Cards overflow 0.
+Two silences are longer than PLAYBOOK's ~7 s guide: the opening title + morph (10.8 s, silent by the storyboard) and the honest card → closing image → trial
+(12.2 s); both on non-app beats.
+**Changes against the storyboard (and why):**
+- **Beat 10 split into 10a–10d** (one typed run per beat, so the voice never sits over typing — K2 — and each ≤ 6 s): 10a "Save that size as a new type." ·
+  10b "Edit the type: its door follows, and the other door keeps its size." · 10c "Give the other door that type." · 10d "Now one change moves every door of
+  the type, and the whole set is lit." ("one undo" dropped from beat 10: beat 4 says it with its own proof; 10d's "one change" = §FAM-TYPE one row.)
+- **Beat 11 split into 11a (w) / 11b (h, "And taller, the same way.")** for the same reason; the storyboard's 11b (furniture) is cue **11c**.
+- **Beat 8 (sibling) is a drawn card**, not app footage: §FAM-SIBLING is computed in the page on the palette's stored meshes (nothing on the canvas moves);
+  the card prints the three plane lists from the § line.
+- **Beat 10a cuts a frozen 3.23 s:** after the 15th typed key of `new=Wide 0762 x 2032mm` the page painted no frame for 3.23 s (key gap in take_R.json); the cut
+  keeps both halves of the typing. APP FINDING for the Modeller lane (not chased here): a multi-second main-thread stall while typing in the type field.
+- The set is lit from beat 3 on: D1 and D2 share the palette type from the start, so D2 is amber whenever D1 is selected (seen in beats 3–5, 10a–10d).
+- Every on-screen ms is take R's; the last card names the machine (i5-13500HX · RTX 4060 Laptop · Chrome 147.0.7727.57) and Duplex (196 elements).
+**Beats cut:** none (every `need` verdict of take R PASS).
