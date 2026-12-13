@@ -252,6 +252,24 @@ resume."*)**
   **Design firm ≈ 47%** (40% → 44% counting the 2D lane → 47% counting DWG / DXF both ways, owner 2026-12-14: *"Usually their sheets are saved in DWG or DXF which we easily convert"*: sheets are exchanged as DWG / DXF, which we write (std2d DXF set; DWG via any CAD that saves it, e.g. BricsCAD) and read (DXF2BIM); DWG is converted outside the app, not read natively). **Contractor / QS / owner ≈ 50–55%** (weight on coordination, 4D/5D where we
   lead, exchange). Levers: finishing the 2D set to sheet grade (vector PDF + multi-view sheets at scale) ≈ +6–8 points, the largest single one; the
   YELLOW ladder + further parts ≈ +5. §2D-AND-PDF's "⛔ not an objective until the user says so" still stands: sheet grade is the owner's go.
+  **✅ YELLOW LADDER + FAMILY = BOM BUILT 2026-12-14 (owner: "Let's take on the easier but yellow path"; "Yes if it's better and also it's our signature";
+  fragmentation concern → one engine). bim-ootb, every witness RED on main first, live sw v417:** #3998 room no longer blocks Save (W-ROOM-SAVE 2/3 → 5/0) ·
+  #3999 ledger stack (W-LEDGER-CLEAR 3/5 → 8/0) · #4000 S on a drawn wall refuses (W-SCALE-DRAWN-KEY 2/1 → 3/0) · **#4001 (A) a family IS a BOM**:
+  `family_flex.js bomOf` = BOM lines {strategy REPEAT/SPAN/FIXED, qty}; sizing calls `viewer/bom_engine/bom_strategies.js` (lazy, unforked); W-FAMILY-BOM
+  0/2 → 4/0 (636 flexes byte-identical to main); **retrofit W-FAMILY-BOM-REPLAY 13/0 on logs saved on main** (meshes, counts, undo, verify, IFC identical) ·
+  **#4002 (B) the yellow ladder** (`family_ladder.js`: SIBLING / IFC / SHAPE / CONVENTION / DEFAULT / CHOSEN, switches = one row; `family_conventions.json`
+  2 cited rows: ADK 2013 ¶1.39a/¶3.3a 100 mm sphere, IBC 2024 §1015.4; uncited row refused; slope rail grows as DEFAULT) W-FAMILY-YELLOW 0/0+1 INC → 12/0,
+  page 1/1 → 8/0 · **#4003 (C) one engine for bay and baluster** (`bay_add.js` on REPEAT/SPAN; W-DXF-ADD-BAY 18/0 both; W-BOM-ONE-ENGINE 1/2 → 3/0, grep +
+  falsifier) · **#4004 (D) no LOD-200 box** (real mesh or `entry-no-real-mesh`; 837 catalog products: 794 mesh, 43 refused; W-INSERT-NO-BOX 1/4 → 5/0;
+  closes §VISION-REVIEW C1/C2 and row 14's box half) · guide BIMCompiler #1919 #1920 (+ #1918 Part V), published.
+  **The accuracy score (held-out sibling census, pairs match / mismatch) — read before any claim:** SHAPE holds where it fires (Duplex 2/0, Clinic doors 6/0);
+  DEFAULT is trustworthy only on Revit flush doors / windows (Duplex windows 12/0); it FAILS at scale: Hospital doors 32/1286, windows 2/264; SampleCastle doors
+  166/488; Clinic furniture 223/118. IFC lining facts exist only in SampleCastle (ArchiCAD); all 6 Revit residents leave them empty. ⇒ the yellow DEFAULT
+  is not yet a claim beyond Duplex-like parts; the vault route (§REVIT-VAULT-STUDY) or better evidence is what moves Hospital / SampleCastle.
+  **Carry:** one Ctrl+Y after Ctrl+Z on the p4 railing scene differs (fids 1963–1966, on main too); the IFC evidence level is node-only (no lining table in the
+  opened DB: extractor table + resident patches); 4 SampleCastle doors whose IFC lining names another band (behaviour change, left); round parts; Duplex
+  1100 mm rail stays refused (two directions); deletion budgets were +58/−11, +468/−32, +28/−9 (not net negative); pre-existing reds W-S10-LEDGER harness,
+  W-E2E-RSARM A5, W-PROPS-PANEL P4/P6, W-BONSAI-INSERT demo timeout, W-E2E-INSERT I5.
   **Next on the roadmap table:** mirror / split / offset-as-copy; joins for rotated / arc walls; the opened-storey level move above; stairs + curtain
   walls (P7, with stair rails along the slope); then the palette list (SPEC_PALETTE_LIBRARY §7).
   **Also next, after Part IV, in order:** round parts (fittings: a diameter rule, the DXF2BIM `parametric(profile, params)` entries); furniture / columns /
