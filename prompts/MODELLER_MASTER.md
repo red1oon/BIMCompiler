@@ -1232,3 +1232,23 @@ W-SDG-GATE 18/0, A9–A9g new. Coverage E2 → RED, `none=14`, and it left the N
 **2026-11-07, bim-ootb #2685 (`NEURO_SYMBOLIC_ORDER_CONTRACT.md` §13):** the span row now names the limit, the material and the over-limit bays whose span changed, W-EDIT-REPORT R12. Fixed in the same PR: any `GEOM_MOVE` of a 3-axis placed element also turned it and changed its height, W-BLOCK-SHIFT A1, A2. ⚠ The live Save gate on a rotated building still uses world boxes, so a long member's box is metres wide; that question is the owner's (§13.6).
 
 **STATUS:** slice 1 shipped. Queue, each needing its own go: bay add → other gestures → session total at Save → structural_sanity on a live edit. A CLI call returning this JSON is red1's idea (2026-11-07), and needs the fold shown to run outside the browser first; §SCRIPTED-EDITS (row 40) stays on HOLD unless red1 lifts it.
+
+## §PALETTE-LIBRARY 2026-12-13 — a pre-harvested type library (owner questions after Film Part II; nothing built)
+**Owner, 2026-12-13:** *"Can we instead pre harvest good architecture and maintain a well organised library with meshes included?"* · on sources:
+*"Terminal is own team work. Hospital is a common available used by many developers as sample. We may qualify by checking that there is no peculiar
+design other than common standards in BIM. And disclaim that we are owners and can replace if claimed so by others."* (read as: a source is admitted
+when its types are common-standard build-ups, nothing project-peculiar; a visible notice says any entry is replaced if a rights holder claims it).
+**Measured (probe, bim-ootb main 8cf4c8911, SwiftShader, one fresh browser per building; log `scratchpad probe/palette_scale.log`, not committed):**
+| building | elements | Add: entries (store after merge) | by class | greyed | Add time | mesh bytes |
+|---|---|---|---|---|---|---|
+| Duplex (film take P) | 196 | 27 (27) | wall 8 · slab 5 · covering 1 · roof 1 · door 6 · window 6 | 1 entry-no-opening | **68 ms** | 2,534 verts |
+| Hospital | 7,362 | 79 (76) | wall 14 · covering 4 · slab 4 · door 40 · window 17 | **57 entry-no-opening** (every door/window type), 9 layers-absent | **58,022 ms** | 267,288 B |
+FINDING: Add on Hospital takes **58 s** against 68 ms on Duplex for 3× the types: it does not scale with types (likely per-type queries over the big
+tables). Fine for an offline pre-harvest, not for a user's click — fix before any "on the fly on a big model" claim. Hospital gives no placeable door /
+window (its doors carry no authored opening: the known `source-no-opening`).
+**Prior art (read 2026-12-13):** taking types from another model exists — Revit "Transfer Project Standards", Bonsai Project Library (any IFC as a library).
+Organised libraries exist — NBS BIM Library (free, IFC class + Psets, certified to the NBS BIM Object Standard), BIMobject, BIM&CO; the object standards
+are ISO 22014:2024 (library objects, LOIN; replaces BS 8541) and ISO 23387:2025 (data templates). Ours differs in HOW: harvested from real projects in a
+browser tab, offline, signed first use, source GlobalId kept on export.
+**Next = owner decision** (proposal in the session reply 2026-12-13): which sources form library v1, and the per-entry fitness badge set.
+
