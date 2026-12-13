@@ -173,7 +173,7 @@ resume."*)**
 - **▶ §PART-IV HANDOFF — "resume modeller" starts HERE (owner 2026-12-13: "Wrap up for a larger challenge in new session for part IV").**
   **The challenge = the COUNT rule kind**, Revit's other half of a family: a part whose PIECES multiply as it grows (a railing's balusters, a
   curtain wall's mullions, a stair's treads), next to the stretch rule shipped in Parts III (#3982–#3984). Film: Part IV "the railing that grows".
-  **Measured evidence (2026-12-13, `scripts/family_repeat_census.py` on Duplex_extracted.db, log `scripts/logs/family_repeat_census_Duplex_2026-12-13.log`):**
+  **Measured evidence (2026-12-13, `scripts/family_repeat_census.py` on bim-ootb buildings/Duplex_extracted.db; re-run it to see the full table — logs are git-ignored):**
   "Railing:1100mm Guard Rail" = 64 connected pieces, of which **57 balusters at a regular 0.125 m pitch** (29 × 0.025 × 0.025 × 1.016 and 28 × … × 1.06,
   along y); "Railing:900mm Handrail Only" = 1 piece (nothing to count); both Duplex stairs (IfcStairFlight / IfcMember) = 1 piece each (treads are NOT
   separable: a stair needs another method — out of the first spike); Duplex windows: no glazing bars; Sofa 3 cushions at 0.191 (a weak case); bed
