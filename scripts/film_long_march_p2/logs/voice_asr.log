@@ -1,0 +1,43 @@
+§VOICE_ASR_TURN card=0.0 F
+  said : Part One drew walls with a type typed by hand. What about the types already in my own models?
+  heard: Part one, drew walls with a type typed by hand. What about the types already in my own models?
+§VOICE_ASR_TURN card=2.0 M
+  said : They become the palette: the walls and doors of the models you already have, in a browser tab.
+  heard: They become the palette, the walls and doors of the models you already have in a browser tab.
+§VOICE_ASR_TURN card=4.0 M
+  said : Open a model you already have, and one click adds its wall and door types to the palette.
+  heard: Open a model you already have, and one click adds its wall and door types to the palette.
+§VOICE_ASR_TURN card=5.0 F
+  said : Start a new, empty model, and the palette stays.
+  heard: Start a new empty model, and the palette stays.
+§VOICE_ASR_TURN card=7.0 M
+  said : Draw with that model's own wall type: four walls, each as thick as its layers add up to.
+  heard: Draw with that model's own wall type. Four walls, each as thick as its layers add up to.
+§VOICE_ASR_TURN card=8.0 F
+  said : Pick a door type, click a wall, and the door goes in with its opening cut.
+  heard: Pick a door type, click a wall, and the door goes in with its opening cut.
+§VOICE_ASR_TURN card=9.0 M
+  said : The floor and the roof follow those walls, as in Part One.
+  heard: The floor and the roof follow those walls, as in Part 1.
+§VOICE_ASR_TURN card=11.0 F
+  said : Edit the borrowed type once, and all four walls follow.
+  heard: Edit the borrowed type once, and all four walls follow.
+§VOICE_ASR_TURN card=12.0 M
+  said : One undo takes it back.
+  heard: One undo takes it back.
+§VOICE_ASR_TURN card=14.0 M
+  said : The file it writes carries both types, and opens again with the door of its type.
+  heard: The file it writes carries both types and opens again with the door of its type.
+§VOICE_ASR_TURN card=15.0 F
+  said : With the network cut, the palette is still in the browser, and the same steps work, door included.
+  heard: With the network cut, the pallet is still in the browser and the same steps work, door included.
+§VOICE_ASR_TURN card=16.0 M
+  said : Every change is a signed row, and each lands in a fraction of a second on this machine.
+  heard: Every change is a signed row, and each lands in a fraction of a second on this machine.
+§VOICE_ASR_TURN card=17.0 M
+  said : What it does not do yet is on the screen.
+  heard: What it does not do yet is on the screen.
+§VOICE_ASR_TURN card=18.0 M
+  said : Still on trial. Testers are welcome.
+  heard: Still on trial, testers are welcome.
+§VOICE_WORDS cards=14 words=193

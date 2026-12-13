@@ -1,0 +1,27 @@
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_Q online visit done, cached entries=432 §PALETTE-ADD model=Duplex entries=27 new=27 byClass={"IfcRoofType":1,"IfcWallType":8,"IfcCoveringType":1,"IfcSlabType":5,"IfcDoorType":6,"IfcWindowType":6} greyed={"entry-no-opening":1} skipped={} mes W=Basic Wall:Interior - Plumbing (152mm Stud) D=0762 x 2032mm
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl","--proxy-server=http://127.0.0.1:9","--proxy-bypass-list=<-loopback>"]
+§TAKE_Q cut ["blocked","blocked","blocked"]
+§TAKE_CLOCK Q node=1797129254.736 firstFrameTs=1797129254.758
+§TAKE_Q_PALETTE §PALETTE panel open entries=27 W=true D=true entries=27
+  ✅ Q PALETTE the palette is still in the browser with the network cut (IndexedDB): the wall type and the door type are entries  [true,true,27]
+§TAKE_MARK Q off_start t=1797129256.030
+§TAKE_Q_STEP walls §WALL commit rows=4 ms=165 gid=gesture-grp-1 ids=1,2,3,4 +type typeRef=5 mode=rect chain=closed verify=true
+§TAKE_MARK Q off_walls_done t=1797129261.041
+§TAKE_MARK Q off_door_start t=1797129261.243
+§TAKE_Q_STEP door §PALETTE-DOOR commit gid=gesture-grp-2 ids=6,7,8,9 rows=GEOM_INSERT+GEOM_CUT+GEOM_LINK+GEOM_TYPE type=new#9 entry=p9e77a7cd449884b6 "0762 x 2032mm" from=Duplex target=#1 rot=90 centre=3.999,0.000,1.05
+§TAKE_MARK Q off_door_done t=1797129264.140
+§TAKE_MARK Q off_floor_start t=1797129264.667
+§TAKE_Q_STEP floor §SLAB commit rows=1 ms=10 gid=gesture-grp-3 ids=10 mode=pick floor class=IfcSlab FLOOR verify=true
+§TAKE_MARK Q off_floor_done t=1797129266.108
+§TAKE_MARK Q off_roof_start t=1797129266.730
+§TAKE_Q_STEP roof §ROOF commit rows=1 ms=29 gid=gesture-grp-4 ids=11 mode=pick roof HIP_ROOF pitch=30 gable=[] overhang=0.3 class=IfcRoof HIP_ROOF verify=true
+§TAKE_MARK Q off_done t=1797129269.072
+§TAKE_Q_STEP type §TYPE-EDIT key=5 n=4 follow=4 ms=38 checkMs=8 row=12 path=layers[0].thickness 0.016→0.066 checked=4 (one GEOM_TYPE_OVERRIDE row, one Ctrl+Z)
+§TAKE_Q_CHAIN walls=true thin=[0.184,0.184,0.184,0.184] T0=0.184 door=true floor=true roof=true type=true undo=[0.184,0.184,0.184,0.184] redo=[0.234,0.234,0.234,0.234] export={"n":24832,"wt":true,"dt":true,"fl":true,"rf":true} verify={"ok":true,"len":12}
+  ✅ Q OFFLINE palette walls (each Σ layers 0.184) + palette door + floor + hip roof + Edit type each commit; undo 0.184 / redo 0.234; IFC export with IfcWallType, IfcDoorType, IfcSlab FLOOR, IfcRoof HIP_ROOF; op-log verifies (F2, F7, F8)
+§TAKE_Q_OUTSIDE requests=0 (probe fetches of the cut check excluded: 2)
+§TAKE_Q_FAILED appRequests=0 [] pageErrors=0 []
+  ✅ Q OFFLINE 0 outside requests, 0 failed app requests, 0 page errors for the whole offline take (house style OFFLINE)  0 / 0 / 0
+§TAKE Q frames=1005 span_s=16.7 marks=8 keys=0
+§TAKE_Q_RESULT 3 PASS / 0 FAIL

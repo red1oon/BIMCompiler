@@ -1,0 +1,71 @@
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_MACHINE {"cpu":"13th Gen Intel(R) Core(TM) i5-13500HX","gpu":"NVIDIA GeForce RTX 4060 Laptop GPU","ram_gb":31,"chrome":""} chrome=Chrome/147.0.7727.57
+§TAKE_P_SETUP bldg=Duplex elements=196 open_s=9.5 box=[-0.03,-22.18,-1.25,8.82,4.38,6.63]
+§TAKE_CLOCK P node=1797129138.601 firstFrameTs=1797129138.617
+§TAKE_MARK P add_start t=1797129139.948
+§TAKE_MARK P add_done t=1797129145.983 {"line":"§PALETTE-ADD model=Duplex entries=27 new=27 byClass={\"IfcRoofType\":1,\"IfcWallType\":8,\"IfcCoveringType\":1,\"IfcSlabType\":5,\"IfcDoorType\":6,\"IfcWindowType\":6} greyed={\"entry-no-opening\":1} skipped={} meshVerts=2534 store=27 ms=68","panel":null}
+§TAKE_P_ADD §PALETTE-ADD model=Duplex entries=27 new=27 byClass={"IfcRoofType":1,"IfcWallType":8,"IfcCoveringType":1,"IfcSlabType":5,"IfcDoorType":6,"IfcWindowType":6} greyed={"entry-no-opening":1} skipped={} meshVerts=2534 store=27 ms=68 before=0 byClass={"IfcWallType":8,"IfcSlabType":5,"IfcCoveringType":1,"IfcRoofType":1,"IfcDoorType":6,"IfcWindowType":6} W={"key":"p8690091134220af8","name":"Basic Wall:Interior - Plumbing (152mm Stud)","t":0.184,"layers":[0.016,0.152,0.016],"h":2.900000095} D={"key":"p9e77a7cd449884b6","name":"0762 x 2032mm","opening":[0.762,2.032],"verts":166,"type_guid":"2S67XPaW1CHg1jrMmPps_z"}
+  ✅ P ADD one click adds Duplex's wall types (layer sets, Σ layers) and door types (a real mesh + an opening) as palette entries (F7)  byClass={"IfcWallType":8,"IfcSlabType":5,"IfcCoveringType":1,"IfcRoofType":1,"IfcDoorType":6,"IfcWindowType":6}
+§TAKE_COST P step=add ms=68
+§TAKE_MARK P clear_start t=1797129145.983
+§TAKE_MARK P clear_done t=1797129151.238 {"meshes":0,"pal":[27,27]}
+§TAKE_P_CLEAR meshes=0 activeRows=0 palette 27→27 panelOpen=true (§OPLOG §KRN_CHAIN verified-point dropped (clear) id=232)
+  ✅ P CLEAR a new empty model (0 element meshes, 0 active rows); the palette keeps its 27 entries  0 / 0 / 27→27
+§TAKE_MARK P walls_start t=1797129151.242
+§TAKE_P_WALLTOOL {"active":true,"tool":"wall","mode":"line","kind":"floor","type":"pal:p8690091134220af8"} pick=§PALETTE pick entry=p8690091134220af8 cls=IfcWallType "Basic Wall:Interior - Plumbing (152mm Stud)"
+§TAKE_MARK P walls_typesel t=1797129154.270 {"sel":{"x":252,"y":957,"w":118,"h":26},"selText":"◆ Basic Wall:Interior - Plumbing (152mm Stud) · 0.184 (3 layers) · palette"}
+§TAKE_MARK P walls_done t=1797129159.339 {"hist":["0/0","5/5 · TYPE"]}
+§DP-WALLS P §WALL commit rows=4 ms=15 gid=gesture-grp-1 ids=1,2,3,4 +type typeRef=5 mode=rect chain=closed verify=true rows=["GEOM_WALL","GEOM_WALL","GEOM_WALL","GEOM_WALL","GEOM_TYPE"] gids=1 source={"model":"Duplex","layer_set":"Basic Wall:Interior - Plumbing (152mm Stud)","type_name":"Basic Wall:Interior - Plumbing (152mm Stud)","palette":"p8690091134220af8"} thin=[0.184,0.184,0.184,0.184] T0=0.184 §PALETTE-USE entry=p8690091134220af8 name="Basic Wall:Interior - Plumbing (152mm Stud)" from=Duplex type=#5 thickness=0.184 height=2.900000095 walls=4 (first us
+  ✅ P WALLS the palette wall type "Basic Wall:Interior - Plumbing (152mm Stud)" + a rectangle = 4 GEOM_WALL + 1 GEOM_TYPE in ONE gesture; the type row names Duplex; each wall Σ layers = 0.184 m (≤1e-5) (F1, F7)  [0.18400000035762787,0.18400001525878906,0.18400001525878906,0.18400000035762787]
+§TAKE_COST P step=walls ms=15
+§TAKE_MARK P door_start t=1797129159.637
+§TAKE_P_DOORPX {"px":[916.6504925960744,592.2373437968961],"first":1,"onCanvas":true} armed=true
+§TAKE_MARK P door_done t=1797129164.632 {"line":"§PALETTE-DOOR commit gid=gesture-grp-2 ids=6,7,8,9 rows=GEOM_INSERT+GEOM_CUT+GEOM_LINK+GEOM_TYPE type=new#9 entry=p9e77a7cd449884b6 \"0762 x 2032mm\" from=Duplex target=#1 rot=90 centre=3.999,0.000,1.05"}
+§DP-DOOR P palette entry=p9e77a7cd449884b6 "0762 x 2032mm" §PALETTE-DOOR commit gid=gesture-grp-2 ids=6,7,8,9 rows=GEOM_INSERT+GEOM_CUT+GEOM_LINK+GEOM_TYPE type=new#9 entry=p9e77a7cd449884b6 "0762 x 2032mm" from=Duplex target=#1 rot=90 centre=3.999,0.000,1.054 void={"c1":[3.6179 rows=["GEOM_INSERT","GEOM_CUT","GEOM_LINK","GEOM_TYPE"] holeSolid=false meshVerts=166 entryVerts=166
+  ✅ P DOOR the palette door type "0762 x 2032mm" into the south wall = GEOM_TYPE + GEOM_INSERT {typeRef} + GEOM_CUT + GEOM_LINK in ONE gesture; the type row names Duplex; a ray through the hole misses the wall (F2, F7)  rows=4 holeSolid=false
+§TAKE_COST P step=door ms=22
+§TAKE_MARK P floor_start t=1797129165.513
+§TAKE_P_FLOORPX {"px":[801.1657140411053,545.6762901400087],"first":1,"onCanvas":true}
+§TAKE_MARK P floor_done t=1797129167.827
+§DP-FLOOR P §SLAB commit rows=1 ms=9 gid=gesture-grp-3 ids=10 mode=pick floor class=IfcSlab FLOOR verify=true area=45.4578615368741 want (a−t)(b−t)=45.4578615368741
+  ✅ P FLOOR Pick walls on the palette walls = 1 GEOM_SLAB FLOOR, area (a−0.184)(b−0.184) (≤1e-9) (F3)  area=45.4578615368741
+§TAKE_COST P step=floor ms=9
+§TAKE_MARK P roof_start t=1797129168.828
+§TAKE_MARK P roof_done t=1797129172.559
+§DP-ROOF P §ROOF commit rows=1 ms=13 gid=gesture-grp-4 ids=11 mode=pick roof HIP_ROOF pitch=30 gable=[] overhang=0.3 class=IfcRoof HIP_ROOF verify=true
+  ✅ P ROOF Pick walls + Enter = 1 GEOM_ROOF HIP_ROOF (F4)  §ROOF commit rows=1 ms=13 gid=gesture-grp-4 ids=11 mode=pick roof HIP_ROOF pitch=30 gable=
+§TAKE_COST P step=roof ms=13
+§TAKE_MARK P type_start t=1797129172.849
+§TAKE_MARK P type_field t=1797129175.085
+§TAKE_MARK P type_typed t=1797129176.088 {"inset":null,"hist":{"x":1710.921875,"y":1027.5,"w":139.078125,"h":13}}
+§TAKE_MARK P type_done t=1797129180.916 {"hist":["11/11 · Roof","12/12 · TYPE_OVERRIDE"]}
+§DP-TYPE P §TYPE-EDIT key=5 n=4 follow=4 ms=26 checkMs=6 row=12 path=layers[0].thickness 0.016→0.066 checked=4 (one GEOM_TYPE_OVERRIDE row, one Ctrl+Z) thickness [0.184,0.184,0.184,0.184] → [0.234,0.234,0.234,0.234] holeOpen=true hist 11/11 · Roof→12/12 · TYPE_OVERRIDE L1=[0.066,0.152,0.016] T1=0.234
+  ✅ P TYPE layer1=0.066 = 1 GEOM_TYPE_OVERRIDE and all 4 walls 0.234 thick (≤1e-5), the hole still open (F6)  [0.23399999737739563,0.23399972915649414,0.23400020599365234,0.23400000482797623]
+§TAKE_COST P step=type ms=26
+§TAKE_MARK P undo_start t=1797129180.923
+§TAKE_MARK P undo_done t=1797129181.308 {"thick":[0.18400000035762787,0.18400001525878906,0.18400001525878906,0.18400000035762787]}
+§TAKE_MARK P redo_done t=1797129186.511 {"thick":[0.23399999737739563,0.23399972915649414,0.23400020599365234,0.23400000482797623]}
+§DP-UNDO P undo [0.184,0.184,0.184,0.184] redo [0.234,0.234,0.234,0.234]
+  ✅ P UNDO Ctrl+Z → the 4 walls back to 0.184; Ctrl+Y → 0.234 (≤1e-5) (F6 "one undo")  [[0.18400000035762787,0.18400001525878906,0.18400001525878906,0.18400000035762787],[0.23399999737739563,0.23399972915649414,0.23400020599365234,0.23400000482797623]]
+§DP-SIGNED P verify={"ok":true,"len":12,"tip":"f681c60d59e888de4de651ad5c2dee5b2955547cabe951e3a77aafbac21664bb","lastId":12} rows=12
+  ✅ P SIGNED the whole op-log verifies after the chain (F10)  {"ok":true,"len":12,"tip":"f681c60d59e888de4de651ad5c2dee5b2955547cabe951e3a77aafbac21664bb","lastId":12}
+§TAKE_MARK P export_start t=1797129187.126
+§TAKE_MARK P export_done t=1797129191.212 {"file":"bonsai_model.ifc","bytes":24832,"stat":"IFC exported  walls=4  openings=1  24832 bytes (downloaded)"}
+§TAKE_P_EXPORT file=/home/red1/.cache/film_long_march/work_p2/takeP/dl/bonsai_model.ifc bytes=24832 wall_s=0.72 stat="IFC exported  walls=4  openings=1  24832 bytes (downloaded)"
+§TAKE_IFCOS {"schema": "IFC4", "wallTypes": [{"name": "Basic Wall:Interior - Plumbing (152mm Stud)", "walls": ["Wall 1", "Wall 2", "Wall 3", "Wall 4"], "layers": [0.066, 0.152, 0.016]}], "doorTypes": [{"cls": "IfcDoorType", "name": "0762 x 2032mm", "guid": "2S67XPaW1CHg1jrMmPps_z", "n": 1, "occClasses": ["IfcDoor"]}], "floor": [["Floor 10", "FLOOR"]], "roof": [["Roof 11", "HIP_ROOF"]], "count": {"IfcWall": 4, "IfcSlab": 1, "IfcRoof": 1, "IfcDoor": 1, "IfcWallType": 1}}
+§DP-EXPORT P ifc_types.py statementsOurs=0 wallType={"name":"Basic Wall:Interior - Plumbing (152mm Stud)","walls":["Wall 1","Wall 2","Wall 3","Wall 4"],"layers":[0.066,0.152,0.016]} doorType={"cls":"IfcDoorType","name":"0762 x 2032mm","guid":"2S67XPaW1CHg1jrMmPps_z","n":1,"occClasses":["IfcDoor"]} doorTypeGuid=source:true (source 2S67XPaW1CHg1jrMmPps_z)
+§TAKE_P_GUID door type GlobalId = the source type's: true
+  ✅ P EXPORT IfcOpenShell reads IfcWallType "Basic Wall:Interior - Plumbing (152mm Stud)" with its 4 walls, layers [0.066,0.152,0.016]; IfcDoorType "0762 x 2032mm" with its 1 IfcDoor; IfcSlab FLOOR; IfcRoof HIP_ROOF; 0 schema statements on what we wrote (F2, F7, F11)  {"walls":4,"lay":[0.066,0.152,0.016]} {"cls":"IfcDoorType","name":"0762 x 2032mm","guid":"2S67XPaW1CHg1jrMmPps_z","n":1,"occClasses":["IfcDoor"]} stmts=0
+§TAKE_CLOCK P2 node=1797129193.675 firstFrameTs=1797129193.692
+§TAKE_MARK P2 reopen_start t=1797129194.613
+§TAKE_MARK P2 reopen_chosen t=1797129195.255
+§TAKE_MARK P2 reopen_shown t=1797129197.559
+§TAKE_MARK P2 reopen_done t=1797129200.293
+§DP-EXPORT P re-opened {"walls":4,"floor":"IfcSlab","roof":"IfcRoof","doors":1,"doorTypes":[["IfcDoorType","0762 x 2032mm",1]]}
+  ✅ P RE-OPEN a fresh page (real Open ▸ local file) gets the 4 walls, the floor, the roof and 1 IfcDoor of IfcDoorType "0762 x 2032mm" back (our own extractor: element_type_def) (F11)  {"walls":4,"floor":"IfcSlab","roof":"IfcRoof","doors":1,"doorTypes":[["IfcDoorType","0762 x 2032mm",1]]}
+§TAKE P2 frames=396 span_s=6.6 marks=4 keys=0
+§TAKE_P2_ERRORS page=0 
+§TAKE_P_OUTSIDE requests=1 hosts=["https://objectstorage.ap-kulai-2.oraclecloud.com"]
+§TAKE_P_ERRORS page=0 
+§TAKE P frames=2904 span_s=54.5 marks=22 keys=17
+§TAKE_P_RESULT 11 PASS / 0 FAIL

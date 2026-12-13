@@ -1,0 +1,22 @@
+§CUES beats=21 voiced=14
+§CUE 0a still  | F: Part One drew walls with a type typed by hand. What about the types already in my own models? | proof: Part I (built)
+§CUE 0b card title |  | proof: -
+§CUE 0c card title_hold | M: They become the palette: the walls and doors of the models you already have, in a browser tab. | proof: F7
+§CUE 1 card ch |  | proof: -
+§CUE 2 app P | M: Open a model you already have, and one click adds its wall and door types to the palette. | proof: §PALETTE-ADD + P ADD assert
+§CUE 3 app P | F: Start a new, empty model, and the palette stays. | proof: §TAKE_P_CLEAR + P CLEAR assert
+§CUE 4 card ch |  | proof: -
+§CUE 5 app P | M: Draw with that model's own wall type: four walls, each as thick as its layers add up to. | proof: §DP-WALLS P
+§CUE 6 app P | F: Pick a door type, click a wall, and the door goes in with its opening cut. | proof: §PALETTE-DOOR + §DP-DOOR P
+§CUE 7 app P | M: The floor and the roof follow those walls, as in Part One. | proof: §DP-FLOOR §DP-ROOF P
+§CUE 8 card ch |  | proof: -
+§CUE 9 app P | F: Edit the borrowed type once, and all four walls follow. | proof: §DP-TYPE P
+§CUE 10 app P | M: One undo takes it back. | proof: §DP-UNDO P
+§CUE 11 card ch |  | proof: -
+§CUE 12 app P | M: The file it writes carries both types, and opens again with the door of its type. | proof: §DP-EXPORT P + §TAKE_IFCOS
+§CUE 13 app Q | F: With the network cut, the palette is still in the browser, and the same steps work, door included. | proof: take Q asserts + §TAKE_Q_OUTSIDE
+§CUE 14 card speed | M: Every change is a signed row, and each lands in a fraction of a second on this machine. | proof: §DP-SIGNED + the take commit ms
+§CUE 15 card honest | M: What it does not do yet is on the screen. | proof: RESUME HERE NOT-built list
+§CUE 16 card trial | M: Still on trial. Testers are welcome. | proof: house style
+§CUE 17a card prior |  | proof: MODELLER_MASTER §TOP-STUDY RESULT 2026-12-11 re-scored by Parts I + II witnesses
+§CUE 17 card last |  | proof: house style

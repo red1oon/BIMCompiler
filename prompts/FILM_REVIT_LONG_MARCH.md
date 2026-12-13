@@ -8,22 +8,48 @@ Every sentence the film says must be tied to a witness that proves it (bim-ootb 
 Read the log after every run.
 ```
 
-## ▶ RESUME HERE — "resume film" (2026-12-13 close): RECORD PART II
-**Part I v1 is built** (`~/Videos/Revit_The_Long_March_Part_I_EN_v1_2026-12-13.mp4` + `_phone`, 2:03; builder `scripts/film_long_march/`; record:
-§PART I BUILD RESULT v1 below). Owner: no re-shoot yet (the Hospital snap teaser waits on the z = 0 work plane fix).
-**Part II = "your own models become the palette"** — everything it needs is built, live (bim-ootb v398) and witnessed:
-- the claims: F7 "the types come from your own models" and F2 "a door of a chosen type" (SPEC_DESIGNER_PARITY §6), plus the Part I gestures
-  done WITH palette types; proof = `witness_designer_chain.js` PART=2 (Duplex 27/0 online + offline: Add types → 27 entries; walls drawn with
-  "Basic Wall:Interior - Plumbing (152mm Stud)" 0.184 m = Σ layers, the type row naming Duplex; palette door "0762 x 2032mm" into a wall, hole
-  open; IfcWallType + IfcDoorType exported with the SOURCE GlobalId, IfcOpenShell 0 statements on ours; offline incl. the door) and W-PALETTE.
-- the script shape (§6 steps 1–9): open the user's IFC → "Add this model's types" → a NEW EMPTY model (Clear is safe now, #3978) → draw with a
-  palette wall type → place a palette door → floor/roof → h=3.2 → edit the type → undo → export + re-open → the same offline.
-- the picture: Duplex paints are now coherent on the GPU (#3979, W-PAINT-COHERENCE 0 part-drawn); re-run W-PAINT-COHERENCE on the recording rig.
-- NOT built (must not be claimed): palette types for Slab / Roof / Covering; a free-standing door type; a door type whose opening is baked into
-  a raw-IFC wall (`entry-no-opening`, one Duplex window type).
-**How:** copy `scripts/film_long_march/` (takes, voice, keys, k2, flash, film_checks); write the PART II STORYBOARD here first (one sentence per
-beat, the proof per beat, the same build gates as Part I); re-run the chain + W-PAINT-COHERENCE on the recording machine; numbers only from that
-run; one film agent at most; the film never goes to git.
+## ▶ RESUME HERE — "resume film" (2026-12-13, after Part II v1)
+**Part II v1 is BUILT** (`~/Videos/Revit_The_Long_March_Part_II_EN_v1_2026-12-13.mp4` + `_phone`, 2:06; builder `scripts/film_long_march_p2/`;
+record: §PART II BUILD RESULT v1 below). Awaiting red1's one viewing. Part I v1 stands (`…_Part_I_EN_v1_2026-12-13.mp4`); its Hospital snap teaser
+still waits on the height-0 work plane (designer_wall.js `_ground` = Plane z=0). Open owner options, none started: the prior-art TABLE card (17a, Part II)
+could replace Part I's text prior-art lines on a Part I rebuild; a Part III would start from the card's roadmap row (parametric families, curtain walls /
+stairs / railings, floor-roof-covering palette types, storey picker, author per change, sync back to Revit, scale past ~63K).
+
+## PART II STORYBOARD v1 (written 2026-12-13 before the takes; owner: "resume modeller part II film … use another still pic of Mao and same long March caption part II")
+Style and voice as Part I (PLAYBOOK C + FAST DOCUMENTARY, Kokoro F asks / M answers, REAL key sounds, voice after the return key). Builder
+`scripts/film_long_march_p2/` (copied from Part I). Takes: **P** = Duplex online on the GPU (open → Add types → Clear → the palette chain → export →
+a fresh page re-opens it); **Q** = offline (an online visit opens Duplex + adds its types; the browser restarts behind a dead proxy; an empty model;
+the palette walls + the palette door + floor + roof). Every number on screen from the recording run's own `§` lines.
+**Opening still (owner: "another still pic of Mao"):** Commons `File:Mao Tse-tung by Edgar Snow, 1936.png`, **public domain** per Commons (API 2026-12-13,
+LicenseShortName "Public domain", Copyrighted False), 2630 × 3500, sha1 ae63e864…; Edgar Snow, Bao'an, Shaanxi, 1936 (printed 14 Nov 1936, China Weekly
+Review; Life 25 Jan 1937) — after the march ended (Oct 1936). Grain + slow push-in, no caption or date on the still. **Caption (owner: "same long March
+caption part II"):** the Part I title card with the kicker `THE LONG MARCH · PART II`.
+| # | beat | picture | voice (one sentence per app beat) | proof |
+|---|---|---|---|---|
+| 0a | opening | the 1936 still, grain, push-in | F: "Part One drew walls with a type typed by hand. What about the types already in my own models?" | Part I (built) |
+| 0b | title | kicker `THE LONG MARCH · PART II`, "Revit — The Long March", sub "Your own models become the palette" | — (silent 3.6 s) | — |
+| 0c | answer | the card held, dimmed | M: "They become the palette: the walls and doors of the models you already have, in a browser tab." | F7 |
+| 1 | CH 1 card | `CH 1 · HARVEST` | — | — |
+| 2 | add types (P) | Duplex open, Palette ▸ "Add this model's types": the panel fills | M: "Open a model you already have, and one click adds its wall and door types to the palette." | §PALETTE-ADD + §DP-PALETTE (byClass, Σ layers, door mesh + opening) |
+| 3 | clear (P) | Clear: the screen empties, the palette panel keeps its entries | F: "Start a new, empty model, and the palette stays." | §DP-NEW meshes 0 + palette entries before = after |
+| 4 | CH 2 card | `CH 2 · DRAW WITH THEM` | — | — |
+| 5 | palette walls (P) | the wall type row clicked in the panel (the Wall tool takes it), a rectangle | M: "Draw with that model's own wall type: four walls, each as thick as its layers add up to." | §DP-WALLS PART=2 (type row names Duplex, each wall Σ layers) |
+| 6 | palette door (P) | the door type row, a click on the south wall: the door goes in, hole cut | F: "Pick a door type, click a wall, and the door goes in with its opening cut." | §PALETTE-DOOR + §DP-DOOR (TYPE+INSERT{typeRef}+CUT+LINK, one gid, hole open) |
+| 7 | floor + roof (P) | Pick walls, as Part I | M: "The floor and the roof follow those walls, as in Part One." | §DP-FLOOR (a−T0)(b−T0), §DP-ROOF HIP_ROOF |
+| 8 | CH 3 card | `CH 3 · CHANGE` | — | — |
+| 9 | edit the borrowed type (P) | `layer1=<L0+0.05>` typed, Enter: all four thicken | F: "Edit the borrowed type once, and all four walls follow." | §DP-TYPE (T0 → T1 on all 4) |
+| 10 | undo / redo (P) | Ctrl+Z, Ctrl+Y | M: "One undo takes it back." | §DP-UNDO |
+| 11 | CH 4 card | `CH 4 · HAND OFF` | — | — |
+| 12 | export + re-open (P) | Export ▸ IFC; a fresh page opens it | M: "The file it writes carries both types, and opens again with the door of its type." | IfcOpenShell: IfcWallType (layers L1) + IfcDoorType (1 door), 0 statements; re-open: 1 IfcDoor of its IfcDoorType (element_type_def) |
+| 13 | offline (Q) | OFFLINE header (line A + "No server · 0 outside requests"); palette walls + palette door on an empty model | F: "With the network cut, the palette is still in the browser, and the same steps work, door included." | take Q: palette in IndexedDB offline, walls + door commit, 0 outside requests, 0 failed app requests, 0 page errors |
+| 14 | signed + speed card | per-step ms of take P (Add types, walls, door, floor, roof, type), signed rows, machine | M: "Every change is a signed row, and each lands in a fraction of a second on this machine." | §DP-SIGNED + the takes' commit `ms=` |
+| 15 | honest card | "Not yet: palette types for floors, roofs and coverings · a door standing free of a wall · a door type whose opening is baked into a raw IFC wall" | M: "What it does not do yet is on the screen." | §6 NOT-built list (RESUME HERE) |
+| 16 | trial | house style | M: "Still on trial. Testers are welcome." | house style |
+| 17 | last card | prior art as Part I, credentials (bim-ootb #3976 #3977 #3978 #3979 + the recording run's verdicts + W-DESIGNER-CHAIN PART=2 + W-PAINT-COHERENCE re-run here), the Snow still credited, keys credit, "voices are synthetic" | — | house style |
+**Not claimed (binding):** "every type" (slab / roof / covering palette types are not built); the exported type GlobalId = the source's — shown on screen only
+if the take itself asserts it; anything Hospital (Part II is shot on Duplex). **Build gates:** W-DESIGNER-CHAIN PART=2 + W-PAINT-COHERENCE re-run on the recording
+machine first (logs kept); takes P and Q assert every beat's claim on the recording run; film checks as Part I (D1 ≤ 6 s, D2, K2, OFFLINE 0, ASR, FLICKER,
+decode, black, silence); no mp4/wav in git.
 
 ## Gates (from MODELLER_MASTER HANDOFF 2026-12-12b, item 5)
 (a) Terminal edit ≤ ~0.2 s (builder on bim-ootb `perf/commit-tail`); (b) fast first open: DONE (lazy web-ifc #3965; owner kept
@@ -162,3 +188,28 @@ Taking out my camera glides did not change it (29 % → 31 %). The film resample
 **Limits said, not hidden:** the speed card names both rigs (Duplex = this take, GPU; Hospital = the witness re-run, software GL) and the machine
 (i5-13500HX · RTX 4060 Laptop · 31 GB · Chrome 147.0.7727.57); Copy-into-wall has no `ms=` on its commit line (no number shown for it).
 Opening stills: Commons API 2026-12-13, both "Public domain", sha1 checked (`logs/commons.log`); no caption/date on the 1947 still (its subtitle ends before it).
+
+## PART II BUILD RESULT v1 (2026-12-13; scripts + logs `scripts/film_long_march_p2/`, film NOT in git)
+**Film:** `~/Videos/Revit_The_Long_March_Part_II_EN_v1_2026-12-13.mp4` (126.4 s, 1920×1080, 24 fps, 21 beats) + `…_phone.mp4` (1280 wide, 4.1 MB).
+**Re-witnessed on this machine first (bim-ootb main 8cf4c8911, #3979):** W-DESIGNER-CHAIN PART=2 Duplex **27/0** (online 15/0, offline 12/0);
+W-PAINT-COHERENCE GPU **4/0** (0 part-drawn of 1,241 paints) — logs `w_designer_chain_p2_duplex.log`, `w_paint_coherence_gpu.log`.
+**Takes (RTX 4060 via EGL, each alone under the GPU lock):** take P **11/0** — Duplex 196 elements; Add types 27 entries in 68 ms (8 wall, 5 slab,
+1 covering, 1 roof, 6 door, 6 window; 1 greyed `entry-no-opening`); Clear → 0 meshes, palette 27 → 27; W = "Basic Wall:Interior - Plumbing (152mm Stud)"
+(layers 0.016/0.152/0.016, Σ 0.184, common height 2.9 so none typed) → 4 walls 0.184 thick, the type row naming Duplex, 15 ms; D = "0762 x 2032mm" → TYPE +
+INSERT{typeRef} + CUT + LINK one gid, hole open, 22 ms; floor (a−0.184)(b−0.184) 9 ms; hip roof 13 ms; layer1=0.066 → 4 × 0.234, 26 ms, history one row;
+Ctrl+Z 0.184 / Ctrl+Y 0.234; verify ok 12 rows; Export ▸ IFC 24,832 bytes: IfcOpenShell IfcWallType (4 walls, [0.066, 0.152, 0.016]) + IfcDoorType (1 IfcDoor),
+0 statements on ours, **the door type's GlobalId = the source type's** (`§TAKE_P_GUID … true`); a fresh page re-opens 4 walls + floor + roof + 1 IfcDoor of
+its IfcDoorType. Take Q **3/0** — offline, palette from IndexedDB (W and D entries present), palette walls + door + floor + roof + type edit + undo/redo +
+export (IfcWallType + IfcDoorType) all commit; 0 outside requests, 0 failed app requests, 0 page errors.
+**§FLASH on the takes: P 0 / 2,904 · P2 0 / 396 · Q 0 / 1,005** — Part I's 31 % part-drawn paints are gone on the recording rig (#3979).
+**Film checks (`logs/film_checks.log`):** D1 PASS 9 app beats ≤ 6 s · D2 PASS · K2 PASS 3 typed runs, key peak −8.3 dBFS · OFFLINE 0 outside requests ·
+GUIDE 200 + anchor (the NEW Palette section, live 2026-12-13) · decode 0 · black none · SILENCE PASS · ASR 14/14 · FLICKER PASS · OUTLIER 0. Cards overflow 0.
+**Changes against the storyboard:** the opening still is the Edgar Snow 1936 portrait (owner: "another still pic of Mao"), title kicker `THE LONG MARCH ·
+PART II` (owner: "same long March caption part II"); beat 13 shows the walls and the door only (floor + roof asserted in take Q, cut for D1); beat 10 cuts
+the settle wait between Ctrl+Z and Ctrl+Y; **card 17a PRIOR ART TABLE** (owner mid-build 2026-12-13: *"give in table for easy comparison reference and
+noting of gaps that our roadmap be pending to chase, also our main diff novelty"*): 11 rows That Open Designer (public docs) vs ours, every cell from
+MODELLER_MASTER §TOP-STUDY RESULT 2026-12-11 re-scored by the Part I + II witnesses (7 green, 3 amber: history author / sync back / scale, 1 red: parametric
+families), then OUR DIFFERENCE and ON OUR ROADMAP lines; credits moved to card 17.
+**Guide:** ModellerGuide consolidated the same day (Palette section with two frames of take P, Wall height-0 limit, IfcDoorType on export, Clear, plain
+English, Generate how-to before evidence); published by `scripts/safe_gh_deploy.sh` twice, guard PASS, canaries 200.
+

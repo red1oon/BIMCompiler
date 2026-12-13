@@ -1,0 +1,9 @@
+§PAINT-W gl=gpu {"renderer":"ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2, OpenGL ES 3.2)","paint":{"ok":true,"samples":4},"aaDefault":false} §PAINT mode=msaa-target samples=4 gl=WebGL 2.0 (OpenGL ES 3.0 Chromium)
+§PAINT-W commits ["§MHIST_WRAP commit/commitGesture wrapped +deleteFeature (§MHIST-ROWS)","§MHIST_READY source=modeller profile=high ops=27","§OPLOG commitGesture gid=gesture-grp-197 ops=1 verify=true tip=42c926ede4fe","§OPLOG undo id=233 active=232","§OPLOG redo id=233 active=233"]
+§PAINT-W paints=1241 partDrawn=0 (0.0 %) byPhase={} paintsByPhase={"idle":181,"hover":319,"wall-tool":416,"commits":325} first=[]
+PASS W1 COHERENT part-drawn paints over the session = 0 (flash.py's rule, recomputed here) | 0 of 1241 paints
+§PAINT-W renders=1273 triangleValues={"23332":1245,"23340":28} oneRenderDips=0
+PASS W2 SCENE every scene render draws the same triangles but at the commits (no 1-render dip) | 1273 renders, values {"23332":1245,"23340":28}
+PASS W3 AA KEPT the page paints through its anti-aliased target (samples > 0) | {"renderer":"ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2, OpenGL ES 3.2)","paint":{"ok":true,"samples":4},"aaDefault":false}
+PASS no page errors | 
+W-PAINT-COHERENCE (Duplex, GL=gpu): 4 PASS / 0 FAIL / 0 INCONCLUSIVE

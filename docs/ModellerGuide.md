@@ -1,19 +1,22 @@
 # DAGeVu Modeller — User Guide
 *[← Back to the **User Guide**](USER_GUIDE.md) · [Home](index.md)*
 
-DAGeVu is a **browser BIM authoring surface** that sits beside the read-only viewer. You don't edit a
-dead file — every action (drop a component, cut a window, route a duct, move a wall) is **one signed
-operation** folded into a verifiable hash-chain. The 3D you see is a pure *fold* of that operation log,
-so **every edit is exact, reversible, and provable** — never invented. The same signed-log engine drives
-the Kernel-ERP.
+DAGeVu is a **BIM editor in the browser**, beside the read-only Viewer. Every action (draw a wall, place a
+door, move, cut, route a duct) is written as **one signed step** in a log. The 3D on screen is built from that
+log, so **every edit is exact, can be undone, and can be checked**. The same log engine drives the Kernel-ERP.
 
 **Open it:** [red1oon.github.io/bim-ootb/modeller/modeller.html](https://red1oon.github.io/bim-ootb/modeller/modeller.html)
 (desktop — the B-rep kernel is heavy). The **Home** pill returns to the Matrix landing.
 
-> **Every tool on this page is checked by a real-user, end-to-end test** — the tool is driven through the
-> production path with real mouse/keyboard and the result checked by numbers (the op-log, the scene graph,
-> the pixels), not by eye. **The screenshots are real frames captured from those test runs** — nothing here
-> is a mock-up.
+> **Every tool on this page is checked by a test that uses it like a person does** (real mouse and keyboard),
+> and the result is checked by numbers, not by eye. **The screenshots are real frames from those test runs.**
+
+**On this page:** [Start](#getting-started-your-first-five-minutes) · [Outliner](#outliner-find-focus-and-manage-whats-shown) ·
+[Draw](#assemble-draw) · [Palette](#palette-draw-and-place-with-your-own-models-types) · [Change](#change-what-you-placed-dimensions-and-types) ·
+[Transform](#transform) · [Generate](#generate-walkers-fill-the-arc) · [Upgrade](#upgrade-add-rule-based-detail-lod-400) ·
+[History](#history-the-slider-is-the-timeline) · [Save](#save) · [Cost and ERP](#see-what-your-edit-costs) ·
+[Export](#export-db-ifc-reports-bcf-issue-2d-drawings) · [Team](#collaborate-on-the-design-team-mode) ·
+[Toolbar](#toolbar-icon-index) · [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -157,16 +160,16 @@ element, same as any other Outliner row.
 
 ---
 
-## Realistic glass
+## How the building is drawn
 
-Windows render as real glass now — see-through, not a solid opaque panel the same colour as the wall
-around them. The Modeller reads each element's real material transparency (the same `material_rgba` alpha
-value the Viewer already used) and renders it faithfully: an element with real glass data gets a
-transparent material at its true opacity, everything else is unaffected.
+### Realistic glass
+
+Windows are see-through glass, not a solid panel. The Modeller uses each element's own transparency from the
+model (the same value the Viewer uses); an element without glass data is drawn solid.
 
 ![A Duplex window rendered as real transparent glass, recessed into its wall opening — not an opaque panel](img/modeller/glass-window-transparent.png)
 
-## What a wall is made of
+### What a wall is made of
 
 A real wall is not one solid lump — it is a stack of layers. Take the party wall between two Duplex
 units (`2O2Fr$t4X7Zf8NOew3FKRH`): it is built from 7 layers — plasterboard (16mm), metal stud (41mm),
@@ -192,9 +195,9 @@ name in the browser console.
 residents still draw each wall as the one outer shape its file gives — real geometry at the detail the
 file authored, not a placeholder.
 
-**Why the Viewer looks richer on the same building.** Open Duplex in the Viewer and you'll see far more
-going on — because the Viewer loads everything the Modeller deliberately doesn't: pipes, ducts, and other
-services (904 extra parts). The Modeller is scoped to architecture + structure by design.
+**Why the Viewer shows more on the same building.** The Viewer also loads the services (pipes, ducts and the
+rest: 904 more parts on Duplex). The Modeller opens architecture and structure only; the services are added by
+[walking](#generate-walkers-fill-the-arc).
 
 ---
 
@@ -221,7 +224,7 @@ facing automatically. Undo removes it exactly.
 *Commits one `GEOM_WALL` row per wall, all in ONE gesture (one Ctrl+Z).*
 
 1. Tap **Wall**. A shape button appears next to it: **Line → Polyline → Rectangle → Arc** (click to change).
-2. Type the **thickness** (`t m`) and **height** (`h m`), or pick a **wall type** from the list beside them (see [Wall types](#wall-types-edit-the-type-once-every-wall-follows)).
+2. Type the **thickness** (`t m`) and **height** (`h m`), or pick a **wall type** from the list beside them (see [Wall types](#wall-types-edit-the-type-once-every-wall-follows) and the [Palette](#palette-draw-and-place-with-your-own-models-types)).
 3. Click on the grid:
    - **Line** — the start, then the end.
    - **Polyline** — click points; **Enter** ends the chain, a click on the first point closes it (every corner mitred).
@@ -230,9 +233,9 @@ facing automatically. Undo removes it exactly.
 4. For an exact wall, type a **length** (`len m`) and a **direction** (`∠°`, degrees from +x) and press **Enter**: the next point lands there.
 
 **Snapping to the building.** A click within 0.3 m of an existing wall lands exactly on it: on a **corner** first, otherwise on
-the nearest point of a **face**; anywhere else it snaps to the grid as before. This reads each wall's real outline, so it works on
-walls at any angle — on Hospital's diagonal outline the start lands on the wall's own corner. A marker shows the snap point as you
-hover. The Slab and Roof outlines snap the same way.
+the nearest point of a **face**; anywhere else it snaps to the grid. It reads each wall's real outline, so it works on walls at any
+angle (on Hospital's diagonal outline the start lands on the wall's own corner, in plan). A marker shows the snap point as you hover.
+The Slab and Roof outlines snap the same way.
 
 ![The Wall tool — a closed rectangle of four walls, one gesture](img/modeller/wall-draw.png)
 
@@ -240,8 +243,12 @@ The floating dimension shows the length of the wall the next click would make. A
 export, and a door or window can be copied into it (below). What the tool refuses, it says, and nothing is written: a
 zero-length segment, a polyline that crosses itself, an arc thicker than its radius.
 
-**Known limits:** walls from separate gestures that overlap fail on **Save** (draw a closed outline as ONE chain);
-no doors into curved walls; walls are drawn at the level (no storey picker yet).
+**Known limits:**
+- New walls stand on **height 0** of the model (there is no storey picker yet). On a building whose ground floor sits high up
+  (Hospital's Level 1 is about 165 m above 0), a wall snapped to its corner lands far below it. On Duplex and SampleHouse level 1
+  is at 0, so walls stand on it.
+- Walls from separate gestures that overlap fail on **Save**: draw a closed outline as ONE chain.
+- No doors in curved walls.
 
 ### Slab — floors, ceilings and flat roofs
 *Commits one `GEOM_SLAB` row; the kind is a field of the row, so each leaves the file as what it is.*
@@ -282,6 +289,38 @@ The copy takes the wall's facing, its hole is cut through, and from then on it m
 when the opening would run past the wall's end, overlap another opening, or land on a curved wall, a slab or
 anything that is not a wall. On export it adds its own `IfcOpeningElement`, `IfcRelVoidsElement` and
 `IfcRelFillsElement`.
+
+### Palette — draw and place with your own models' types
+*Adds nothing to the model by itself; drawing with a type writes the type (`GEOM_TYPE`) in the same gesture as its first element.*
+
+The types already in your models (wall build-ups, doors, windows) become a palette you draw and place with,
+in any model, offline too.
+
+1. Open a model you have (**📂 Open**, a resident or your own `.ifc`).
+2. Tap **Palette** and then **Add this model's types**. The panel lists the model's types by kind (walls, slabs,
+   coverings, roofs, doors, windows), each with its size, its layers and how many the model uses.
+
+![Palette ▸ Add this model's types on Duplex: 27 types, grouped by kind, each with its thickness, layers and count](img/modeller/palette-add.png)
+
+3. **Draw with a wall type:** click a wall type row. The Wall tool turns on with that type; draw as usual. Each wall is
+   as thick as its layers add up to, and the type remembers which model it came from.
+4. **Place a door or window:** click a door or window type row, then click a wall. The door goes in at that point with
+   its own real shape, and its opening is cut, in **one** step (one Ctrl+Z). **Esc** cancels.
+
+![A palette door placed into a wall drawn with a palette wall type, on an empty model; the opening is cut](img/modeller/palette-door.png)
+
+The palette is kept **in this browser**: it stays when you **Clear** to start a new model, after the browser restarts, and with
+no network. A type you have used is changed like any other ([Wall types](#wall-types-edit-the-type-once-every-wall-follows)):
+edit it once and every wall of it follows. On **Export ▸ IFC** a palette wall type leaves as an `IfcWallType` with its
+layers and a door type as an `IfcDoorType` with its doors; the door type keeps the ID it had in the model it came from.
+
+Measured on Duplex (2026-12-13, the film's recording run): **Add** took 27 types in 68 ms (8 wall, 5 slab, 1 covering,
+1 roof, 6 door, 6 window); four walls of *Basic Wall:Interior - Plumbing (152mm Stud)* came out 0.184 m, the sum of its
+three layers; the door *0762 x 2032mm* went into one of them in 22 ms.
+
+**Not yet:** slab, roof and covering types are listed but cannot be drawn with (the Slab and Roof tools take a
+typed thickness); a door or window cannot stand free of a wall; a type whose openings were never authored in the
+source model is greyed with the reason (on Duplex, one window type: `entry-no-opening`).
 
 ### Sketch → Extrude — a free-form solid (placeholder)
 *Commits `GEOM_EXTRUDE_POLY` (a real occt B-rep solid).*
@@ -398,8 +437,8 @@ openings (use **Move**, which carries them), a value that is not a change.
 ### Wall types — edit the type once, every wall follows
 *A type is one `GEOM_TYPE` row; an edit of the type is one `GEOM_TYPE_OVERRIDE` row; a change of type is `GEOM_RETYPE`.*
 
-**Draw with a type.** In the Wall tool, the list beside `t` and `h` offers this model's wall types, **+ new type…**,
-or **no type**. A new type takes a name and either one thickness or its **layers**, outside to inside
+**Draw with a type.** In the Wall tool, the list beside `t` and `h` offers this model's wall types, the
+[Palette](#palette-draw-and-place-with-your-own-models-types)'s wall types, **+ new type…**, or **no type**. A new type takes a name and either one thickness or its **layers**, outside to inside
 (`0.1, 0.05, 0.1` or `brick:0.1, insulation:0.05`); its height becomes the type's default. The type is written in
 the same gesture as its first walls, so one Ctrl+Z removes both.
 
@@ -420,19 +459,11 @@ row. On export each type is an `IfcWallType` with its walls tied to it (`IfcRelD
 
 ## Transform
 
-Every transform below — move, scale, rotate, grid-stretch, delete — commits as one signed operation in
-the same tamper-evident log that drives undo/redo/history-scrub, and a move or stretch is checked against
-the building's own recovered relationships before it settles: a hosted door rides its host wall rather
-than divorcing from it, and a delta-based conformity gate flags only what the edit actually broke (RED)
-or softly disturbed (ORANGE) — never a pre-existing condition the building already shipped with. That
-combination — open a *complete, real, production* IFC and safely edit *part* of it — is what a
-Bonsai/FreeCAD-style direct editor doesn't do.
-
-Which elements touch which is worked out from each element's **real shape, where it actually sits** — not
-from a rough box around its insertion point, which could land up to about 0.4 m off.
-
-Full dated disclosure:
-**[Event-Sourced Geometry & the Graph-Cascade Conformity Layer](ModellerKernelFold.md)**.
+Every transform below (move, scale, rotate, grid-stretch, delete) is one signed step, undone with one Ctrl+Z.
+Before it settles it is checked against the building's own relationships: a door rides its wall instead of being
+left behind, and a check flags only what **this** edit broke (**RED**) or disturbed (**ORANGE**), never something
+the building already had. Which elements touch is worked out from each element's real shape where it sits, not a
+rough box. How it works: **[Event-Sourced Geometry & the Graph-Cascade Conformity Layer](ModellerKernelFold.md)**.
 
 Select an element and tap **Move** to raise the **transform gizmo** — the shared handle for moving,
 scaling and rotating.
@@ -512,13 +543,11 @@ What that recompose actually does, in plain terms:
 
 1. **Walls fill the gap, never leave one.** Every wall on the dragged gridline is classified against it first — a wall that only touches the gridline **translates** with it, a wall that **spans** across to another gridline **stretches**, with its far end staying anchored on that other gridline. Either way the wall keeps meeting the gridline; it can't detach or overshoot.
 2. **Only the grabbed bay moves.** The edit is scoped to the walls actually connected to the dragged gridline — a wall elsewhere in the building that happens to sit at the same coordinate, but belongs to an unrelated room, is left alone.
-3. **Hosted doors and windows are ANCHORED by default, never distort.** A filling keeps its own size and its own world position while its host stretches around it — zero induced move. Ctrl+click an opening before dragging to opt it into **Ride** instead, where it keeps its *proportional* position along the host and moves by its own share of the stretch. Either mode, it never scales and never divorces from its host.
+3. **Doors and windows hold their place by default (Anchor), never distort.** A filling keeps its own size and its own world position while its host stretches around it — zero induced move. Ctrl+click an opening before dragging to opt it into **Ride** instead, where it keeps its *proportional* position along the host and moves by its own share of the stretch. Either mode, it never scales and never divorces from its host.
 4. **Furniture and fixtures stay put.** They aren't part of the grid at all — a couch sitting in a room doesn't drag when the room's wall stretches.
 
-Anchor vs. Ride is not a guess about what looks hosted. It follows the **authored** host↔opening↔filling
-chain recovered verbatim from the building's own IFC, so a door is only ever held or ridden against the
-wall its designer actually put it in — and where a building's author never declared that relationship, the
-modeller says so rather than inventing one. In practice that means the relationship is exact on
+Which door belongs to which wall is read from the building's own IFC, never guessed from what looks close; where a
+model never states it, the Modeller says so. The relationship is exact on
 *SampleHouse* (all 7 hosted openings), *Duplex* (36 of its 38), *SampleCastle* (all 74 — its
 window-frame walls are consumed by their own openings, so they take part as invisible anchors that are
 never drawn or counted), *HHS* (99), *Clinic* (302), *Hospital* (506) and *Garage* (36). *Terminal*
@@ -537,35 +566,19 @@ holding the width could stop the cut from reaching all the way through).
 
 #### On a real building, not a diagram
 
-The two frames above are a clean teaching diagram (Move Grid on a synthetic scratch wall). The mechanic works
-identically against a real, fully-loaded building — no separate mode, nothing cleared first. Here it is on
-Duplex's own ground floor, near the stair: a column grid aligned to a real wall's own measured edge, then that
-gridline dragged for real.
+The two frames above are a teaching diagram. It works the same on a full building, with nothing cleared first.
+On Duplex's ground floor, near the stair, gridline "2" dragged 0.5 m with a real mouse:
 
-Checked end-to-end with a real mouse drag (down→move→up), no synthetic shortcuts:
+- the wall it governs grew from **2.920 m to 3.420 m**, exactly the drag;
+- its door (the door the IFC itself puts in that wall) **held its place** (Anchor, the default); Ctrl+click it first
+  and repeat the drag to see it **Ride**;
+- the whole drag is **one** step: one Ctrl+Z restores the wall exactly.
 
-- A real mouse drag on gridline "2" landed at **delta = 0.5000 m**, folded into **16** real recompose
-  commands. The governed wall's own *rendered* Y-extent grew from **2.920 m → 3.420 m** — exactly the
-  committed op's delta, read back off the live mesh, not assumed from the drag alone.
-- Its hosted door — a real `rel_fills_host` edge recovered from the IFC, not a proximity guess — **held its
-  position exactly** (its centre measured identical before and after): **zero** induced rider rows, the
-  default **Anchor** behaviour above, not the older always-proportional-ride this section used to describe.
-  Ctrl+click the door first and repeat the same drag to see it **Ride** instead.
-- The gesture landed as **one** signed `GEOM_GRID_MOVE`; a real console line names it exactly —
-  `§GESTURE gid=<id> riders=<N> cutRiders=<N> verify=true tris=<N>` — where `riders` counts any hosted
-  fillings opted into Ride and `cutRiders` counts any carved holes riding along with them (see "A carved
-  hole comes along too" above). One Ctrl+Z undoes the whole group, verified: cursor and wall extent both
-  restored byte-exact.
-- `verifyChain` held throughout. The drag-session cache (§SCALE_CHECK_FIX) is built once per gesture and reused
-  every pointermove frame, not rebuilt per frame, cited from its own log line rather than re-profiled.
-
-The conformity gate runs on every drag, real building included — it doesn't get a pass because the input is a
-big, dense floor plan. If a stretch pushes an element into a real clash against neighbouring structure, the
-status line reports it live and by name — `⛔ N RED` for a hard violation, `⚠ N ORANGE` for something softly
-disturbed — rather than silently accepting a bad edit.
+The clash check runs on every drag here too. If a stretch pushes an element into its neighbours, the status line
+names it at once: `⛔ N RED` for a hard clash, `⚠ N ORANGE` for a soft one.
 
 ![Before — Duplex's real ground floor near the stair, the authoring grid aligned to a real wall's own measured edge](img/modeller/grid-editor-before.png)
-![After — gridline "2" dragged 0.5 m for real: 16 recompose commands, hosted doors held per the Anchor default, the conformity gate flags any resulting clashes live in the status line](img/modeller/grid-editor-after.png)
+![After — gridline "2" dragged 0.5 m: the wall stretched, its door held in place](img/modeller/grid-editor-after.png)
 
 #### Grid span colours
 
@@ -578,24 +591,22 @@ median beam depth (0.535 m on Garage, so orange from 6.42 m). The material is th
 Garage, real copies of the building's own column, one Ctrl+Z); Cancel stops the drag at the limit. Wall-bearing or hand-drawn grids get no
 colours. Every message says "preliminary — the structural engineer confirms". 
 
-Roofs recompose the same way. *SampleHouse*'s barrel-vault roof spans the two gridlines bracketing the
-building; dragging the far one **0.5000 m** grows the roof's own rendered X-extent from **14.8410 m → 15.3410
-m** — exactly the drag, with the near edge held fixed at the other gridline — while the wall it sits on rides
-along in the same recomposed group (`recomposed=8`, `§STRETCH-RIDE riders=7`). Undo restores the roof's extent
-byte-exact. Checked end-to-end the same way.
+Roofs follow the same way. *SampleHouse*'s barrel-vault roof spans the two outer gridlines; dragging the far one
+**0.5 m** grows the roof from **14.841 m to 15.341 m**, exactly the drag, with the near edge held at the other
+gridline, while the wall under it moves with it in the same step. Undo restores it exactly.
 
 ![The roof stretched 0.5 m along with the wall it sits on — gridline "2" dragged for real on SampleHouse](img/modeller/grid-editor-roof.png)
 
 ### Delete
 *Soft-deletes from the signed log (reversible).*
 
-1. Select the feature — its children (hosted fillings) come along. Deleting a **wall** deletes the doors and
-   windows it hosts and their holes with it, in ONE history entry.
+1. Select it. Deleting a **wall** also deletes the doors and windows in it and their holes, as ONE step.
 2. Tap **Delete** (or press `Del`). When hosted parts went too, a note says what (for example
-   `Deleted wall + 2 doors, 1 window`) with an **Undo** button; **Ctrl+Z** does the same.
+   `Deleted wall + 2 doors, 1 window`) with an **Undo** button.
+3. **Undo** (or `Ctrl+Z`) brings everything back exactly; `Ctrl+Y` after that deletes it again. Nothing is erased
+   from the signed log, so the chain stays valid.
 
 ![A wall that held a door, deleted — the note says what went with it, with Undo](img/modeller/delete-host.png)
-3. The feature hides from the model — the signed payload is never rewritten, so the chain stays valid. Delete is now a real node in the history tree, so **Undo** (`Ctrl+Z`) — not Redo — brings it back exactly; `Ctrl+Y` right after a delete is a no-op (there's nothing ahead of it to redo), and a further `Ctrl+Y` after undoing re-applies the delete.
 
 ![Delete — the selected feature removed; Undo restores it](img/modeller/delete-gone.png)
 
@@ -630,78 +641,40 @@ with it — and translates it all by one shared delta, as a single signed operat
 4. Release to commit. Everything the grab found moves together, as one signed operation with one-step undo
    (`Esc` cancels an armed grab before you release).
 
-Membership is never a proximity guess: an element joins the move only because a real recovered relationship
-says so —
+What comes along is never a guess by nearness. An element joins the move only when the model says it belongs:
 
-- every element with a real `rel_contained_in_space` edge into the room,
-- a bounding wall, *if* the building's extracted schema carries a real space-boundary edge for it (most
-  don't yet — a room's walls stay put rather than being swept in by nearness),
-- a freestanding, non-structural item with no containment edge whose real footprint centre falls inside the
-  room (tagged `derived-footprint` in the op, so it's always visible which leg brought each element in), and
-- any door/window hosted by a wall that's already a member, carried over the same one-hop host→filling ride
-  Grid-Stretch uses.
+- it is **contained in the room** in the IFC;
+- it is a **wall bounding the room**, if the model states that (most do not yet, so walls usually stay put);
+- it is a **free-standing item** (not structure) with no containment, whose footprint centre is inside the room
+  (marked as found by footprint, so you can see why it came);
+- it is a **door or window in a wall** that is already moving.
 
-Because the whole set shares one rigid `(dx,dy)` — never a per-member recompute — the room's contents stay in
-the same relative arrangement, and the BOM needs zero work to follow: no containment edge changes, so the
-same tree replay is valid before and after. The move is in-plane only (a `dz` is refused outright — moving a
-room to a different storey is a bigger, separate decision this tool doesn't make) and it snaps back to
-nothing on an empty room (nothing honest to move). Like every other geometry edit, a room move still runs
-through the modeller's conformity gate — if the delta pushes a member into another element's real footprint,
-the status line names the clash the same way Move or Grid-Stretch would.
+Everything moves by the same offset, so the room's contents keep their arrangement. The move is in plan only (moving a
+room to another storey is not offered) and an empty room refuses the grab. The clash check runs as for Move.
 
-Verified on SampleHouse's "1 - Living room": 16 real members — 12 via
-`rel_contained_in_space`, 4 via `derived-footprint` — move as one `GEOM_ROOM_MOVE`, every member's rendered
-centre landing on the committed delta to within float32 precision (max error 2.4×10⁻⁷ m). Round-tripping
-`(dx,dy)` then `(−dx,−dy)` returns all 16 members to their exact
-starting position — 0.000 mm residual. The Outliner grab-to-drag UI above is verified the same way, with real
-pointer input instead of a direct engine call (real Duplex): it clicks a real
-⛶ glyph, drags a real mouse gesture across the canvas, and asserts the committed op's member list is
-byte-identical to what the grab enumerated, the moved elements' rendered centres shifted by exactly the
-committed delta, and one scrub undoes it exactly.
+Checked on SampleHouse's "1 - Living room": 16 members (12 contained, 4 by footprint) move as one step, each landing
+exactly on the offset; moving back returns all 16 to where they were (0.000 mm off). On Duplex the same is checked
+through the Outliner's ⛶ grab with a real mouse drag.
 
 ![Room Move armed on Duplex — the Outliner's ⛶ glyph next to A101 grabbed 4 real members; the status line tracks the live ground-plane delta as the drag continues](img/modeller/room-move.png)
 
 ### Item Drag
 *Commits `GEOM_MOVE {parent,dx,dy,dz}`.*
 
-A free single-item drag for one non-structural piece — a fixture, fitting, or loose furnishing — placed by
-eye onto a real surface rather than nudged axis-by-axis. It's a dedicated tool (its own **Drag Item** toolbar
-button), not the Move gizmo from the [Transform](#move) section above — Move is an ungated axis drag for
-anything already selected; Item Drag is specifically gated by real product data and a real drop surface, so
-it stays a separate button rather than silently changing what Move already does.
+A free drag for one fixture, fitting or loose furnishing, dropped onto a real surface. It is its own **Drag Item**
+button, separate from [Move](#move): Move drags anything along an axis; Item Drag checks the item's real size and
+the surface it lands on.
 
-1. Tap **Drag Item**.
-2. Click a fixture or fitting in the 3D view to grab it. Two refusals happen before anything can move, and
-   neither ever falls back to a guess:
-   - **No real dimensions, no lift.** The drag session looks up the item's real product dimensions before it
-     starts; with nothing to match, it throws `WalkerGapError`, refuses the grab, and the item never leaves
-     its spot — never a placeholder box standing in for a real size.
-   - **Not a valid subject.** A wall, or an element already hosting a door or window, is refused as a drag
-     *subject* outright — those move via Grid-Stretch or Room Move instead.
-3. Drag across the canvas. The preview tints **green** where the drop would be valid, **red** where it
-   wouldn't — a wall-mounted item must find an actual wall face under the cursor (a floor item an actual
-   slab, a ceiling item an actual soffit), and a drop that collides with another element's real footprint is
-   refused the same way, with every refusal reporting what it hit.
-4. Release. A valid drop commits one ordinary `GEOM_MOVE` — item-drag introduces no new op type, so it plays
-   back through the exact same fold and undo path as the Move gizmo. An invalid release snaps the item
-   straight back to its pre-drag position, uncommitted (`Esc` cancels an armed grab before you release).
+1. Tap **Drag Item**, then click a fixture or fitting. It refuses, and nothing moves, when:
+   - the item's **real product size** cannot be found (no stand-in box is ever used), or
+   - it is a **wall** or something that holds a door or window (move those with Grid-Stretch or Room Move).
+2. Drag. The preview is **green** where the drop is valid and **red** where not: a wall-mounted item needs a wall face
+   under the cursor, a floor item a floor, a ceiling item a ceiling, and a drop into another element is refused, naming it.
+3. Release. A valid drop is one ordinary move step; an invalid release puts the item back. `Esc` cancels.
 
-On today's building data, every already-placed fixture in the log honestly refuses at step 2 — the product
-identity a walker used to place it lives only in a transient value at commit time, never written to the
-signed log, so there's nothing left afterward for a generic pick to match against. That's not a UI gap, it's
-the same refuse-don't-fabricate rule the rest of the modeller runs on: a future catalog-drop flow that still
-holds the product id at drag time reaches the real match/commit path shown below; a plain pick on existing
-content reaches the refusal path, cleanly, every time.
-
-On real SampleHouse data, both refusals hold at the engine level: a
-session with no product hint throws `WalkerGapError` and adds zero rows to the op-log; a matched item (a real
-sink, 0.5×0.45×0.2 m from `ad_product_dim`) that collides with a neighbour is refused with the colliding fids
-named and the log length unchanged; the same item dropped against a real wall face commits exactly one
-`GEOM_MOVE` with a `snappedPos` read off that wall's own geometry. On the real Duplex, the UI above works end-to-end with real pointer input: a real **Drag Item** arm + real canvas pick
-on existing content refuses cleanly (zero ops); a held product hint reaches a real wall face found by
-scanning with the tool's own validity check and commits one `GEOM_MOVE`, the dragged mesh's rendered centre
-landing on the exact committed delta; the same grab dropped onto another element's real box refuses the
-commit and leaves the mesh exactly where it started.
+**Today, fixtures already in a model refuse at step 1:** the product a walk placed is not kept in the log, so there is
+nothing to look its size up by. A future catalog drop that still knows its product reaches steps 2 and 3. Both paths are
+checked on SampleHouse and Duplex (a real 0.5 × 0.45 × 0.2 m sink: refused against a neighbour, committed onto a wall face).
 
 #### Slide a door or window along its wall
 
@@ -726,13 +699,8 @@ on. Nothing is invented — every placement uses a spacing/clearance rule *mined
 
 A normal (non-X-ray) view of this same walk is honestly near-empty: a real electrical outlet or light
 lives inside a room, not poking through an exterior wall, so from outside the sealed shell it's naturally
-occluded — same as it would be in a real building. Tap **X-ray** (or press `X`) to see the walk actually
-landed, as captured here: structure fades to near-transparent glass and the fixtures glow through it in
-their discipline colour, room by room. This is the corrected placement too (2026-07-12): a previous
-version of this pipeline had a containment bug where roughly a quarter of placements landed outside the
-building's own walls — fixed (mesh-recovered true-midpoint host binding) and independently verified 5
-separate ways (containment count, real-oracle walk-back match, measured-pattern conformance, wall-clearance
-margin, mirror-symmetry residual on the Duplex's own A/B twin layout).
+occluded — same as it would be in a real building. Tap **X-ray** (or press `X`) to see it:
+structure turns to near-transparent glass and the fixtures glow through it in their discipline colour, room by room.
 
 **How real is the fixture mesh, up close?** It depends on whether the rule-set was mined from *this*
 building. Duplex is the building `duplex_rules.db`'s residential standard was mined from, so its own
@@ -754,9 +722,8 @@ filter. It carries two measured rule-sets and auto-selects by building class:
 | House / residential (SampleHouse, Duplex, SampleCastle) | **residential** (`duplex_rules.db`) | the Duplex's *own* real MEP — 908 elements | tight residential cadence (~0.5 m trade separation) |
 | Large / complex (airport, hospital) | **large-complex** (`terminal_rules.db`) | a real airport terminal | sparse, plenum-scale cadence |
 
-On open you'll see `§DW-PROV` print the standard and its provenance, so you always know which rule-set is
-driving the walk. The tables below are the **evidence** that the walk produces sensible numbers — every
-figure traces to a witnessed `§`-log (no estimates).
+When a building opens, the browser console names the standard in force and where it was mined from. The tables
+below are the evidence; every figure comes from a test run's log, not an estimate.
 
 ![SampleCastle opened as its bare ARC twin — the largest of the residential-class buildings the tables below cover, 7 storeys / 3,621 features in the Outliner's BOM tree, real per-element geometry (dormers, window frames, skylights), before any walk](img/modeller/samplecastle-arc-open.png)
 
@@ -790,57 +757,6 @@ building's own rules have none for that trade (the residential rules hold no spr
 the Terminal's). Their positions follow that borrowed spacing, so their count is not a claim about this
 building. They are drawn, flagged *provisional* in the Outliner row and the status line, and **left out of
 the placed totals**.
-
-> The tables in the next three sections quote logs written before the real-mesh-only rule above (the clash
-> and Duplex re-growth logs are dated 2026-06-28). They have not been re-run since; read them as that walker's
-> results, not today's counts.
-
-### Why the right standard matters — clash collapse
-
-The walk gates clashes between the fixtures it placed. Using the **right** standard for the building class
-collapses the phantom clashes a mismatched (too-wide) standard would raise — same layout, only the
-clearance standard changes (`witness_disc_walk_duplex_generalize.log`, gated irreducible residual):
-
-| Building | Residual @ large-complex standard | Residual @ residential standard | Collapse |
-|---|---:|---:|---:|
-| SampleHouse | 9 | **4** | 56 % |
-| Duplex | 32 | **2** | 94 % |
-| SampleCastle | 501 | **3** | 99.4 % |
-
-Every residual is **flagged, none silent** — the walk never hides a clash to make the number look good.
-
-### Does the residential standard reproduce a real house's MEP?
-
-The residential standard was mined from the Duplex's own MEP, so the acid test is whether it *re-grows*
-that MEP (`witness_duplex_rules.log`, `§DXM-RT`):
-
-| Discipline | Verdict | What it means |
-|---|---|---|
-| Plumbing | ✅ **GREEN** (4/4 classes) | the bulk of a house's MEP reproduces — segments 0.93, fittings 0.85 |
-| Electrical | 🟡 **WEAK** | fixtures (n = 89) GREEN; the sparse 8-segment conduit is honestly WEAK |
-| HVAC | 🔴 **RED** (n = 2) | a house has ~no ductwork — honest RED, *not* a failure |
-
-RED/WEAK here are **honesty**, not breakage: a single-family house genuinely has almost no ducting, so the
-walk declines to fabricate it.
-
-### Does it generalize to a building it never saw?
-
-We routed the residential rules (mined from the Duplex) onto held-out buildings and scored each against
-*that building's own pipes* (`witness_generalize_curve_*.log`, `§GC`). Precision is the **don't-fabricate**
-score: of the joins the walker drew, how many land on a real pipe touch.
-
-| Building | Type | In/out of domain | Segments | Precision @0.15 m | Fabricated |
-|---|---|---|---:|---:|---:|
-| Duplex *(self-consistency ceiling)* | house | — | 358 | **0.969** | 0 |
-| **LTU_AHouse** | house | **in-domain** | 32 138 | **0.839** | 0 |
-| WBDG_Office | office | out-of-domain | 2 241 | 0.749 | 0 |
-| Clinic | healthcare | out-of-domain | 4 906 | 0.705 | 0 |
-| HHS_Office | office | out-of-domain | 1 380 | 0.620 | 0 |
-
-The model **degrades gracefully** and never collapses. On **every** building **0 joins were fabricated** and
-**0 exceeded the gap bound**. That table scores the walker against a building's *own* pipes. On an ARC-only
-building there are none to join, so the walk **generates** plumbing instead — see *What a walk gives you now*
-below.
 
 ### Walk them all at once
 
@@ -899,7 +815,7 @@ rules from the Terminal's.
 
 ### What a walk gives you now — pipes, one-step undo, and pipes that follow
 
-**Plumbing is routed, not just placed.** Walking **PLB** on a bare building now also draws the pipe runs
+**Plumbing is routed, not just placed.** Walking **PLB** on a bare building also draws the pipe runs
 between the fixtures: cold water and waste. It works through the same path as any walk; measured on a real Open → Walk:
 
 | Building | PLB fixtures | Pipe runs drawn | Runs signed into the log |
@@ -938,6 +854,58 @@ A corridor-aware trunk is routed from that entry through the walked fixtures —
 doors, up risers between storeys.
 
 ![The Duplex after Route ▶ — a real ELEC trunk is now rendered (0→3,922 segments, verified by framebuffer diff), threaded through the walked fixtures and recoloured magenta for this shot (its real default is gold, the same family as the ELEC fixture boxes, which read as low-contrast clutter against the wall in a static frame); the important thing this proves is that nothing renders outside the building anymore](img/modeller/seedtrunk-trunk.png)
+
+### The evidence behind the walk
+
+> These three tables quote logs written before the real-mesh-only rule above (the clash and Duplex re-growth logs
+> are dated 2026-06-28) and have not been re-run since: read them as that walker's results, not today's counts.
+
+#### Why the right standard matters — clash collapse
+
+The walk gates clashes between the fixtures it placed. Using the **right** standard for the building class
+collapses the phantom clashes a mismatched (too-wide) standard would raise — same layout, only the
+clearance standard changes (`witness_disc_walk_duplex_generalize.log`, gated irreducible residual):
+
+| Building | Residual @ large-complex standard | Residual @ residential standard | Collapse |
+|---|---:|---:|---:|
+| SampleHouse | 9 | **4** | 56 % |
+| Duplex | 32 | **2** | 94 % |
+| SampleCastle | 501 | **3** | 99.4 % |
+
+Every residual is **flagged, none silent** — the walk never hides a clash to make the number look good.
+
+#### Does the residential standard reproduce a real house's MEP?
+
+The residential standard was mined from the Duplex's own MEP, so the acid test is whether it *re-grows*
+that MEP (`witness_duplex_rules.log`, `§DXM-RT`):
+
+| Discipline | Verdict | What it means |
+|---|---|---|
+| Plumbing | ✅ **GREEN** (4/4 classes) | the bulk of a house's MEP reproduces — segments 0.93, fittings 0.85 |
+| Electrical | 🟡 **WEAK** | fixtures (n = 89) GREEN; the sparse 8-segment conduit is honestly WEAK |
+| HVAC | 🔴 **RED** (n = 2) | a house has ~no ductwork — honest RED, *not* a failure |
+
+RED/WEAK here are **honesty**, not breakage: a single-family house genuinely has almost no ducting, so the
+walk declines to fabricate it.
+
+#### Does it generalize to a building it never saw?
+
+We routed the residential rules (mined from the Duplex) onto held-out buildings and scored each against
+*that building's own pipes* (`witness_generalize_curve_*.log`, `§GC`). Precision is the **don't-fabricate**
+score: of the joins the walker drew, how many land on a real pipe touch.
+
+| Building | Type | In/out of domain | Segments | Precision @0.15 m | Fabricated |
+|---|---|---|---:|---:|---:|
+| Duplex *(self-consistency ceiling)* | house | — | 358 | **0.969** | 0 |
+| **LTU_AHouse** | house | **in-domain** | 32 138 | **0.839** | 0 |
+| WBDG_Office | office | out-of-domain | 2 241 | 0.749 | 0 |
+| Clinic | healthcare | out-of-domain | 4 906 | 0.705 | 0 |
+| HHS_Office | office | out-of-domain | 1 380 | 0.620 | 0 |
+
+The model **degrades gracefully** and never collapses. On **every** building **0 joins were fabricated** and
+**0 exceeded the gap bound**. That table scores the walker against a building's *own* pipes. On an ARC-only
+building there are none to join, so the walk **generates** plumbing instead — see [What a walk gives you now](#what-a-walk-gives-you-now-pipes-one-step-undo-and-pipes-that-follow)
+above.
 
 ---
 
@@ -1164,8 +1132,8 @@ Tap the **Export** pill. The menu offers:
 
 ### IFC — the whole building you opened
 
-Export ▸ IFC downloads `bonsai_model.ifc`. It carries **every element of the building you opened**, plus
-the walls you drew with Sketch → Extrude and the openings you Cut:
+Export ▸ IFC downloads `bonsai_model.ifc`. It carries **every element of the building you opened** plus
+everything you drew, placed or cut:
 
 - Each element keeps its **real class** — a door stays an `IfcDoor`, a slab an `IfcSlab`, a stair an
   `IfcStair`. A class the exporter doesn't know becomes a generic `IfcBuildingElementProxy`, never
@@ -1177,7 +1145,10 @@ the walls you drew with Sketch → Extrude and the openings you Cut:
   adds its own.
 - What you **drew** leaves as what it is: walls `IfcWall`, floors `IfcSlab` FLOOR, ceilings `IfcCovering`
   CEILING, flat roofs `IfcSlab` ROOF, pitched roofs `IfcRoof` with their type; wall types as `IfcWallType` with
-  their layers.
+  their layers; [Palette](#palette-draw-and-place-with-your-own-models-types) door and window types as `IfcDoorType` /
+  `IfcWindowType` with their doors and windows (checked for doors: IfcOpenShell reads the type with its door, no schema
+  complaint on what was drawn, and the door type keeps its ID from the model it came from). The file opens again in the
+  Modeller with all of it.
 - An element whose shape can't be found is **left out and counted**, never swapped for a plain box.
 - The invisible ride anchors some buildings carry (SampleCastle has 65) are left out — they aren't real
   building parts.
@@ -1188,9 +1159,9 @@ SampleCastle's 3,225 come back as 3,225 (about 26 MB).
 **Not in the file yet:** materials and colours, property sets, and the storey/space structure. It carries the
 building's real shapes and openings, not yet a fully furnished IFC.
 
-The status line after an IFC export counts `walls=` only for walls you drew with Sketch → Extrude, so on
-an opened building it can read `walls=0` even though the file is full — check the byte count it prints
-instead.
+The status line after an IFC export (`IFC exported walls=4 openings=1 24832 bytes`) counts only the walls and
+openings you drew, so on an opened building it can read `walls=0` even though the file is full: the byte count is
+the one to trust.
 
 ### BCF — share an issue
 
@@ -1200,6 +1171,19 @@ viewpoint and the real `IfcGuid`s of whatever's selected, so the file opens corr
 Solibri, BIMcollab, Revit (via plugin), or Trimble Connect — never a synthetic ID that only means
 something inside this app. See [Clash Detection §8.5](CLASH_DETECTION.md#85-bcf-export-shipped) for exporting a
 whole batch of detected clashes as one topic set.
+
+---
+
+## Collaborate on the design — Team mode
+
+The Modeller shares **one signed op-log** with the Viewer and the Kernel-ERP, so a team can work on **one model
+from two browsers** over the same comm layer the ERP uses. Tap the **Team** icon on the right rail: the Team
+panel lets you **Start a team** or **Join** one and pick an avatar; once you are in a team the same icon opens
+the **people strip** (who is on what). See the **[Team guide](https://red1oon.github.io/bim-ootb/erp/team_guide.html)**.
+
+The older **Teams overlay** — who-dots on the Outliner rows, git-style design branches, a spatial merge gate,
+the tabbed Outliner (Tree / Chat / Dashboard) — is reached from the Team panel (**Show dots on this machine**).
+→ **[Teams Overlay guide (with screenshots)](TeamsOverlayGuide.md).**
 
 ---
 
@@ -1224,6 +1208,7 @@ The toolbar is a **⋯ pill rail** at the right edge: the rail starts open (**�
 | **Slab** | Draw a floor, ceiling or flat roof by outline, rectangle or picked walls (`GEOM_SLAB`) |
 | **Roof** | A pitched roof from a convex outline and one pitch; click an edge for a gable (`GEOM_ROOF`) |
 | **Copy into wall** | Place a copy of the selected door/window into a wall you click, cutting its opening (see [Copy into wall](#copy-into-wall-a-door-or-window-with-its-own-opening)) |
+| **Palette** | Your own models' types: **Add this model's types**, then draw walls with a wall type or click a wall to place a door / window type, offline too (see [Palette](#palette-draw-and-place-with-your-own-models-types)) |
 | **Sketch** | Start a 2D sketch (a free-form placeholder solid) |
 | **Extrude** | Push a sketch profile into a solid (`GEOM_EXTRUDE_POLY`) |
 | **Axis** | Set the constraint intent the solver enforces on the sketch (Rect / Square / Circle) |
@@ -1241,7 +1226,7 @@ The toolbar is a **⋯ pill rail** at the right edge: the rail starts open (**�
 | **Guide** | A short in-app user guide — how to Open, walk, edit & export |
 | **? Help** | Toolbar & shortcuts — the live pill registry |
 | **Delete** | Delete the selection (`Del`) |
-| **Clear** | Empty the scene |
+| **Clear** | Start a new, empty model (the history starts empty; the Palette is kept) |
 | **Sound** | Toggle authoring sound feedback |
 | **Connect** | Connect Scene — share selection / timeline with the Viewer & ERP (opt-in) |
 | **Team** | Start or join a team (the Team panel); once you are in one, it opens the people strip (see [Collaborate](#collaborate-on-the-design-team-mode)) |
@@ -1263,20 +1248,9 @@ always a safe retreat.
 | **A Walk seems to hang on a big building** | A discipline walk places hundreds of fixtures; they commit as **one batched signed group**, so a large walk takes a couple of seconds, not a frozen minute. | Wait for the batch — the status line reports the result when it lands (e.g. `ELEC — 267 placed across 5 storeys · 0 routed`). Scrub the slider back to clear them. |
 | **I want to "make an opening" but there's no Opening tool** | Opening is not a separate authoring tool — the real "cut a window/door" is the **Cut** tool (`GEOM_CUT`). | Select the wall, tap **Cut**. `GEOM_OPENING` is only a legacy sample primitive, never a user action. |
 | **Fillet won't pick an edge** | Fillet needs a **B-rep solid**; a seeded ARC insert has no worker edges to round. | Author a solid first (Sketch → Extrude), select it, then **Fillet** — its edges become pickable markers. |
+| **A wall I drew stands far below the building** | New walls stand on height 0 of the model; some buildings' ground floor sits high above it (Hospital: about 165 m). | Draw on Duplex / SampleHouse, or on an empty model, until the storey picker exists; Ctrl+Z removes the wall. |
+| **A palette row is greyed** | The source model never authored that type's opening or real shape (the reason is on the row, e.g. `entry-no-opening`). | Pick another type of the same kind; nothing is guessed for a greyed one. |
 | **An edit didn't land the way I expected** | Every edit is a signed op; nothing is silently applied. | Drag the **history scrubber** back one notch to undo it exactly, then retry. There is no separate undo buffer to drift out of sync. |
-
----
-
-## Collaborate on the design — Team mode
-
-The Modeller shares **one signed op-log** with the Viewer and the Kernel-ERP, so a team can work on **one model
-from two browsers** over the same comm layer the ERP uses. Tap the **Team** icon on the right rail: the Team
-panel lets you **Start a team** or **Join** one and pick an avatar; once you are in a team the same icon opens
-the **people strip** (who is on what). See the **[Team guide](https://red1oon.github.io/bim-ootb/erp/team_guide.html)**.
-
-The older **Teams overlay** — who-dots on the Outliner rows, git-style design branches, a spatial merge gate,
-the tabbed Outliner (Tree / Chat / Dashboard) — is reached from the Team panel (**Show dots on this machine**).
-→ **[Teams Overlay guide (with screenshots)](TeamsOverlayGuide.md).**
 
 ---
 
