@@ -9,23 +9,23 @@ Read the log after every run.
 ```
 
 ## ▶ RESUME HERE — "resume film" (2026-12-13, after Part II v1)
-**Part III "The Great Wall" is PLANNED** (§PART III below; gated on the parametric-family spike). **Part II v1 is BUILT** (`~/Videos/Revit_The_Long_March_Part_II_EN_v1_2026-12-13.mp4` + `_phone`, 2:06; builder `scripts/film_long_march_p2/`;
+**Part III "The Great Wall": GATE MET + STORYBOARD v1 written 2026-12-13** (§PART III STORYBOARD v1 below) — ready to build on the owner's go. **Part II v1 is BUILT** (`~/Videos/Revit_The_Long_March_Part_II_EN_v1_2026-12-13.mp4` + `_phone`, 2:06; builder `scripts/film_long_march_p2/`;
 record: §PART II BUILD RESULT v1 below). Awaiting red1's one viewing. Part I v1 stands (`…_Part_I_EN_v1_2026-12-13.mp4`); its Hospital snap teaser
 still waits on the height-0 work plane (designer_wall.js `_ground` = Plane z=0). Open owner options, none started: the prior-art TABLE card (17a, Part II)
 could replace Part I's text prior-art lines on a Part I rebuild; a Part III would start from the card's roadmap row (parametric families, curtain walls /
 stairs / railings, floor-roof-covering palette types, storey picker, author per change, sync back to Revit, scale past ~63K).
 
 ## PART III — "The Great Wall" (owner 2026-12-13: *"Good framing. Part 3 can be 'The Great Wall'. Add that last cinematic depiction for the film and close"*)
-**Status: PLANNED, gated.** The film is shot only after the concept wall is broken: MODELLER_MASTER §LONG-MARCH PRIORITY (parametric families derived
+**Status: GATE MET 2026-12-13 (see PART III STORYBOARD v1).** The film is shot only after the concept wall is broken: MODELLER_MASTER §LONG-MARCH PRIORITY (parametric families derived
 from harvested meshes; spike + witness W-FAMILY-FLEX F1–F6 green on Duplex's doors). Until then nothing of Part III is claimed anywhere.
 **The depiction (the closing image of the trilogy):** the march reaches the Great Wall. The wall is the concept Revit is known for (a family whose
 parameters drive its shape); the film shows it as a wall to break through, and the break is a door: a harvested Duplex door type made wider and
 taller by typing `w=` / `h=`, its frame keeping its section while its leaf and its opening follow. The Wall is the obstacle, the door is the way
 through it; the last shot is the door open in the wall.
-- **Opening still:** a photograph of the Great Wall from Wikimedia Commons, **public domain or CC0 checked by the Commons API at build time** (licence,
+- ~~**Opening still:** a photograph of the Great Wall~~ SUPERSEDED 2026-12-13 by the battle scene + morph (PART III STORYBOARD v1 below). Was: a photograph of the Great Wall from Wikimedia Commons, **public domain or CC0 checked by the Commons API at build time** (licence,
   author, date, sha1 into `logs/commons.log`, as Parts I and II), grain + slow pan as the house style; a caption only if the file's own description
   states the place and date. Candidates are chosen at build, not here.
-- **Title card:** kicker `THE LONG MARCH · PART III`, title "Revit — The Long March", sub-title **"The Great Wall"**.
+- **Title card:** kicker `THE LONG MARCH · PART III`, title "Revit — The Long March", sub-title **"Scale the Great Wall"** (owner 2026-12-13; supersedes "The Great Wall").
 - **Beats (draft, each tied to a W-FAMILY-FLEX claim, written as the PART III STORYBOARD before the takes):** the question (F: "Is a family
   something only Revit can do?") · the wall (the prior-art card's red row, "Parametric families: not yet") · a palette door typed wider: the frame
   keeps its section (F1), the leaf widens (F2), the opening follows (F3) · one row, one undo (F4) · an impossible size refused with its reason (F5) ·
@@ -33,6 +33,52 @@ through it; the last shot is the door open in the wall.
   the honest card (what is still mopping up: SPEC_PALETTE_LIBRARY L0a–P7) · trial invitation · credits.
 - **Rules carried:** split screen + real key sounds, voice after the return key; every sentence tied to a § line of the recording run; Revit named
   only as the reference experience (clean room); the film never goes to git.
+
+## PART III STORYBOARD v1 (written 2026-12-13 before the takes; owner: "Proceed till done, ready for film")
+**Gate: MET 2026-12-13.** W-FAMILY-FLEX node 30/0 + page 24/0 (main 8/16), W-FAMILY-TYPE 25/0 (main: no type field on a door), W-DESIGNER-CHAIN
+PART=3 11/0 — bim-ootb #3982 (live) + `feat/family-types`; claims F12–F15 added to bim-ootb SPEC_DESIGNER_PARITY §6 (must-NOT amended: "parametric
+families" only as F12–F15 say it). Style and voice as Parts I–II (PLAYBOOK C + FAST DOCUMENTARY, Kokoro F asks / M answers, REAL key sounds, voice
+after the return key). Builder `scripts/film_long_march_p3/` (copy of Part II's). ONE take **R** = Duplex online on the GPU, the PART=3 chain
+(open → a piece of furniture w= on the opened model (§FAM-OTHER) → Add types → Clear → palette walls → two palette doors → w= → undo/redo → refusal → sibling → new= / type edits / retype → window w= h= →
+export). Every number on screen from the recording run's own `§FAM-*` lines; the take must assert the same claims or the beat is cut.
+**Opening (owner 2026-12-13: *"Film will start with Great Wall battle scene, 'Part III scale the great wall..' … animate morph the wall down to a
+wall with door, both on canvas, and then the script begins. Apply your own creative take."*):**
+- **Still:** a BATTLE scene at the Great Wall from Wikimedia Commons (a historical painting or print), **public domain / CC0 checked by the Commons
+  API at build** (licence, author, date, sha1 into `logs/commons.log`, as Parts I–II); chosen at build, not here. Grain + a slow push along the wall's crest.
+- **Title card:** kicker `THE LONG MARCH · PART III`, title "Revit — The Long March", sub-title **"Scale the Great Wall"**.
+- **The morph (creative take, every shape computed, nothing hand-drawn):** (1) the battle fades out of the still and only the WALL is left as
+  lines: an edge map of the still itself (Sobel / Canny on the image, threshold logged), the crest line taken as the strongest long edge;
+  (2) those lines straighten and fall flat onto the canvas as the plan line of take R's drawn wall (its screen outline projected from the
+  take's own camera + the wall's box, both logged at the frame used); (3) the wall rises on the real Modeller canvas (take R footage) and a
+  door from the palette goes into it with its hole cut, at the point where the battle was; (4) hold one beat on the wall with its door, then
+  the first question. Outlines interpolate over ~2.5 s (outline-to-outline, resampled to the same point count); a `§FILM_MORPH` line logs the
+  edge threshold, point count and both outlines' bounding boxes. The trilogy's closing image stays: the door open in the wall.
+| # | beat | picture | voice (one sentence per app beat) | proof |
+|---|---|---|---|---|
+| 0a | opening | the battle still, grain, push along the crest → title card → the morph (wall lines → the drawn wall → its door) | F: "Revit is known for families: a door you resize, and it stays a door. Is that something only Revit can do?" | — (the question) |
+| 0b | title + morph | kicker / title / sub "Scale the Great Wall"; the morph runs under the card's fade | — (silent ~6 s: card 3.6 s + morph 2.5 s) | §FILM_MORPH |
+| 0c | the wall | Part II's prior-art card, the row "Parametric families: not yet" lit red | M: "This was the wall: our one red row." | Part II card (built) |
+| 1 | CH 1 card | `CH 1 · THE DOOR` | — | — |
+| 2 | setup (R) | Duplex, Add types, Clear, palette walls, two palette doors of one type | M: "Two doors of one type from your own model, in a wall drawn with its wall type." | §FAM-PLACE ×2 + §DP-WALLS |
+| 3 | widen (R) | D1 selected, `w=` typed, Enter: the leaf widens, the frame does not, the hole follows | F: "Type a new width: the frame keeps its size, the leaf and the hole follow." | §FAM-FLEX (planes kept, w typed, edge ray solid → open) — F12 |
+| 4 | undo (R) | Ctrl+Z / Ctrl+Y | M: "One row, one undo, back to the very same door." | §FAM-UNDO (hash equal) — F10 |
+| 5 | refuse (R) | `w=0.1`, the refusal toast | M: "A size the door cannot take is refused, with the reason." | §FAM-REFUSE family-too-small — F13 |
+| 6 | CH 2 card | `CH 2 · THE RULE` | — | — |
+| 7 | the rule | a still diagram drawn from the § line's planes: frame bands, the stretch slice | F: "No one drew a family. The rule is read off the door itself: stretch only where nothing crosses." | §FAM-SIBLING planes; W-FAMILY-FLEX census (doors 4/4, windows 5/6, furniture 12/13, round fittings refused) — F14 |
+| 8 | sibling (R) | the 0762 made as wide as the 0864, side by side numbers | M: "Made as wide as the model's own wider door, it lands on that door exactly." | §FAM-SIBLING — F14 |
+| 9 | CH 3 card | `CH 3 · THE TYPE` | — | — |
+| 10 | new type (R) | `new=Wide …` typed; then `w=` on the type: D1 follows, D2 not; D2 retyped; `w=` again: both | F: "Save the size as a type, edit the type, and every door of it follows: one change, one undo." | §FAM-TYPE — F15 |
+| 11 | window (R) | the palette window into the north wall, `w=` then `h=` | M: "Windows too: the frame stays, the glass and the hole grow." | §FAM-WINDOW — F12 |
+| 11b | not only doors (R, shot before Clear on the opened Duplex) | a piece of furniture of the model, `w=` typed | F: "Not only doors: furniture from the same model stretches by the same rule." | §FAM-OTHER — F16 |
+| 12 | CH 4 card | `CH 4 · HAND OFF` | — | — |
+| 13 | export (R) | Export ▸ IFC; the type and the sizes read back | M: "The file carries the new type, and every door and window at its new size." | §FAM-EXPORT — F11 |
+| 14 | the wall breaks | Part II's prior-art card again: the row turns green ONLY if take R asserted F12–F15 | F: "The wall had a door in it after all." | take R verdicts |
+| 15 | honest card | "Not yet: parts that gain pieces as they grow (glazing bars, balusters, treads: railings, curtain walls, stairs) · round parts like pipe fittings · depth · sloped parts · furniture and beams in the palette · a door whose hole is baked into a raw IFC wall · changing a door's design" | M: "What it does not do yet is on the screen." | SPEC_DESIGNER_PARITY §6 must-NOT |
+| 16 | closing image | the door open in the wall (take R's last frame of D1, then the Wall still) | — | — |
+| 17 | trial + credits | house style; credentials bim-ootb #3982 + family-types PR + the take's verdicts + W-FAMILY-FLEX / W-FAMILY-TYPE / W-DESIGNER-CHAIN PART=3; Commons credit; "voices are synthetic" | M: "Still on trial. Testers are welcome." | house style |
+**Not claimed (binding):** a family editor; constraints; "the same as Revit"; Hospital or any building but Duplex; speed beyond the take's own ms on
+the named machine. **Build gates:** W-DESIGNER-CHAIN PART=3 re-run on the recording machine first (log kept); take R asserts every beat; film checks
+as Part I (D1 ≤ 6 s, D2, K2, ASR, FLICKER, decode, black, silence); no mp4/wav in git. **Building the film = the owner's go** (GPU take + TTS).
 
 ## PART II STORYBOARD v1 (written 2026-12-13 before the takes; owner: "resume modeller part II film … use another still pic of Mao and same long March caption part II")
 Style and voice as Part I (PLAYBOOK C + FAST DOCUMENTARY, Kokoro F asks / M answers, REAL key sounds, voice after the return key). Builder

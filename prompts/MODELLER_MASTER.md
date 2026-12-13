@@ -159,8 +159,18 @@ resume."*)**
   Not covered: parts whose piece COUNT changes with size (glazing bars, balusters) = the `GEOM_ARRAY formula` rule kind, specified next.
   Witnesses: W-FAMILY-FLEX node 30/0 (0762 flexed to 1.016 = the 0864's planes exactly); page main 8/16 → branch 24/0 (frame kept, hole follows,
   undo byte-exact, 7 refusals 0 rows, export OverallWidth/Height = typed, PAR 0 differ); re-run set green (W-LINK-RIDE L2 red is pre-existing on main).
-  **Next, in order:** (a) windows (SPEC_PALETTE_LIBRARY P2) under the same rule; (b) "Duplicate type": a flexed size saved as a type row so other
-  doors use it; (c) the array rule kind; (d) the film's must-NOT-claim line on parametric families (SPEC_DESIGNER_PARITY §6) — the owner's call to change.
+  ~~Next (a) windows (b) Duplicate type (d) film claim line~~ **DONE 2026-12-13 (owner: "Proceed till done, ready for film") — bim-ootb #3983
+  (`feat/family-types`, auto-merge on).** `new=<name>` in the type field = a door / window type holding the size (one gesture); `w=` / `h=` on the
+  type = one row, every door of it follows; retype among types of the same mesh only. W-FAMILY-TYPE main 0/1 → 25/0; **W-DESIGNER-CHAIN PART=3 = the
+  film Part III claim check, 12/0** (palette doors + a palette window + a piece of furniture of the opened Duplex + types + export); claims F12–F16 in
+  SPEC_DESIGNER_PARITY §6 (must-NOT amended: "parametric families" only as F12–F16 say it). Owner then: "You decide what we can do cheaply before
+  film" → furniture added (F16); a structural part tried and dropped (the opened Duplex holds no structural insert with its own mesh).
+  ModellerGuide "Door and window sizes" + 2 pictures (`scripts/guide/modeller_family_shots.js`). **Film Part III: GATE MET, STORYBOARD v1 written
+  (FILM_REVIT_LONG_MARCH.md: battle-scene opening "Scale the Great Wall" + a computed morph to the drawn wall with its door, owner 2026-12-13) —
+  building it = the owner's go.**
+  **Next after the film, in order:** (c) the COUNT rule kind (pieces that multiply with size: railings, curtain-wall mullions, stair treads — on
+  `GEOM_ARRAY formula`); (e) round parts (fittings: a diameter rule, the DXF2BIM `parametric(profile, params)` entries); (f) furniture / columns /
+  beams in the palette (SPEC_PALETTE_LIBRARY P4 / P5); (g) why the opened Duplex seeds no structural insert with its own mesh (§0.4).
 
 **▶ Next, in order (closeout 2026-12-13; the superseded "Next" list of 2026-12-12/13 is in git history of this file, commit before this one):**
 **State:** film Part I v1 BUILT (`~/Videos/Revit_The_Long_March_Part_I_EN_v1_2026-12-13.mp4`, 2:03, BIMCompiler #1896); Part II objective
