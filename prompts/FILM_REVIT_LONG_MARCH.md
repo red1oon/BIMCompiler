@@ -27,6 +27,10 @@ stairs / railings, floor-roof-covering palette types, storey picker, author per 
   about the image, the voices stay the film's own F / M. The still is chosen and its licence recorded here before the GPU take.
 - **Body (gate):** W-FAMILY-COUNT green (the railing that grows) + the Part IV fruits' witnesses (section cut, rooms, copy / paste drawn walls, the
   editable schedule), then a W-DESIGNER-CHAIN PART=4 claim check. Nothing of Part IV is claimed until those are green.
+- **The railing on screen = Clinic's level guard rail (coordinator 2026-12-14, owner asked "What do you think?"):** 13 → 17 balusters at the
+  source 0.12 m pitch (W-FAMILY-COUNT page 13/0, bim-ootb #3986). Duplex's 1100 mm rail is a STAIR rail (two runs, one sloped) and is REFUSED by the
+  rule with its reason: show that refusal for one beat, as F13 does for sizes. Why: it is measured and green; a straight rank matches the parade
+  opening; a rail that climbs needs a slope rule, which belongs with stairs (P7, treads counted along the slope), not this film.
 - **Part V** (Levels, joins, edit tools on drawn elements) is a separate film once its witnesses are green; its opening is the owner's call.
 
 ## PART III — "The Great Wall" (owner 2026-12-13: *"Good framing. Part 3 can be 'The Great Wall'. Add that last cinematic depiction for the film and close"*)
