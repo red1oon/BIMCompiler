@@ -214,8 +214,8 @@ The fastest way to build is to **assemble, not draw**.
 
 ![The Insert catalog armed — a component picked, ghost preview following the cursor on the grid](img/modeller/insert-catalog.png)
 
-The component lands as one signed `GEOM_INSERT` (a LOD-200 box that lazily refines to its real library
-mesh). An assembly drops as one grouped op of *N* seated, oriented parts — a door takes its host wall's
+The component lands as one signed `GEOM_INSERT` with its real library mesh at once. A catalog entry that has
+no real mesh is refused with its reason (nothing is written): a part is never drawn as a box. An assembly drops as one grouped op of *N* seated, oriented parts — a door takes its host wall's
 facing automatically. Undo removes it exactly.
 
 ![After the click — the component placed on the grid as a signed operation](img/modeller/insert-placed.png)
@@ -1413,7 +1413,6 @@ The toolbar is a **⋯ pill rail** at the right edge: the rail starts open (**�
 | **Fillet** | Round a selected solid's picked edges (`GEOM_FILLET`) |
 | **Apply** | Commit the pending fillet / chamfer |
 | **Insert** | Insert a library component — assemble, don't draw (`GEOM_INSERT`) |
-| **LOD 200** | Refine the last-placed component's level of detail (same signed row) — appears once you enter **Insert**, not on the resting rail |
 | **Export** | Export menu — Native `.db`, Viewer `.db`, IFC4, Load Summary, Regulatory Report, Analytical model (STAAD), BCF 2.1 issue, 2D drawings (DXF) (see [Export](#export-db-ifc-reports-bcf-issue-2d-drawings)) |
 | **Save** | Clash-check + auto-heal, then write a physical-DB snapshot — blocks on residual RED (see [Save](#save)) |
 | **History** | World History — the cross-page timeline shared with the Viewer, iDempiere, and Gravity |
