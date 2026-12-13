@@ -231,6 +231,11 @@ resume."*)**
   level; W-DESIGNER-CHAIN PART=1 one-off offline `null.exec` (20/1, not reproduced 2×); Wall tool off after J+Escape (×2, witness retries); copied
   railings / pastes 3 m off Clinic trip the clash gate "2 RED"; `gen_manifest` double-counts a file in a conflicted merge; W-CLIPBOARD-KEYS K1 and
   W-LINK-RIDE L2 red on main as before.
+  **Found by the Part IV film take 2026-12-14 (FILM_REVIT_LONG_MARCH Part IV BUILD RESULT, BIMCompiler #1913; app untouched):** (1) at 1920 px
+  the cost ledger `#s10-ledger` covers `#dim-param` / `#dim-wall-t` / `#dim-wall-h` once drawn edits exist on an opened building (witnesses run at
+  1280 px and never see it); (2) scale on a drawn wall is reachable only through `window.__commitScale`: the S key answers "cubes only on a single
+  catalog component", so the `drawn-element` refusal has no user gesture; (3) a ROOM blocks Save: the gate reports a red clash between a door copied
+  into the room's wall and the room itself (one case, take D). Fix order: (3) then (1) then (2).
   **Next on the roadmap table:** mirror / split / offset-as-copy; joins for rotated / arc walls; the opened-storey level move above; stairs + curtain
   walls (P7, with stair rails along the slope); then the palette list (SPEC_PALETTE_LIBRARY §7).
   **Also next, after Part IV, in order:** round parts (fittings: a diameter rule, the DXF2BIM `parametric(profile, params)` entries); furniture / columns /
