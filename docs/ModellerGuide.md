@@ -243,11 +243,13 @@ The floating dimension shows the length of the wall the next click would make. A
 export, and a door or window can be copied into it (below). What the tool refuses, it says, and nothing is written: a
 zero-length segment, a polyline that crosses itself, an arc thicker than its radius.
 
+Walls drawn in separate gestures join at their corners: an L where one starts on the other's end, a T where one
+starts on the other's face (see [Levels and corners](#levels-and-corners-draw-on-a-level-raise-a-level-join-two-walls)).
+
 **Known limits:**
-- New walls stand on **height 0** of the model (there is no storey picker yet). On a building whose ground floor sits high up
-  (Hospital's Level 1 is about 165 m above 0), a wall snapped to its corner lands far below it. On Duplex and SampleHouse level 1
-  is at 0, so walls stand on it.
-- Walls from separate gestures that overlap fail on **Save**: draw a closed outline as ONE chain.
+- New walls stand on the **active level** (the Level list, below). With "no level" chosen they stand on height 0 of
+  the model, as before.
+- Two walls that simply cross, with no corner, still overlap and fail on **Save**: that is a real clash.
 - No doors in curved walls.
 
 ### Slab — floors, ceilings and flat roofs
@@ -289,6 +291,41 @@ On export it is an `IfcRoof` with its type (HIP_ROOF, GABLE_ROOF, SHED_ROOF). No
 
 On export each room is an `IfcSpace` in the building with its **NetFloorArea** (Qto_SpaceBaseQuantities); another
 tool reading the file finds the rooms and their areas. A chain that does not close is refused.
+
+### Levels and corners — draw on a level, raise a level, join two walls
+*A new level is one `GEOM_LEVEL` row; a level edit is one `GEOM_LEVEL_SET` row.*
+
+The Wall, Slab and Roof tools show a **Level** list. It holds "no level (z 0)", every level of the model with its
+height (`Level 2 · 3.100 m`), the opened building's own storeys (marked `· model`), and **+ new level…**.
+
+1. **Draw on a level.** Pick a level in the list: the drawing plane, the preview and the floating dimension move to
+   its height, and what you draw records that level. On Hospital, Level 3 draws at 176.811 m, where the building's
+   own Level 3 is.
+2. **Add a level.** Choose **+ new level…**, type its name and height, press **Enter**. One row, one **Ctrl+Z**.
+3. **Bind a wall's top.** The Wall tool's top list offers "height h" (the typed or type height) or "up to <level>":
+   the wall then reaches that level, whatever its height becomes.
+4. **Raise or rename a level.** With the level chosen, type `z=7.2` (its new height) or `name=Roof 2` in the level
+   field and press **Enter**. Everything on that level moves with it, the doors in its walls and their holes
+   included, and every wall whose top is "up to" that level takes the new height. One row, one **Ctrl+Z**.
+
+The Properties panel of a drawn element names its level and its top binding. On **Export ▸ IFC** each level becomes an
+`IfcBuildingStorey` and every element drawn on it is contained in it; a level nobody declared is never written.
+SampleHouse offers no model storeys: its data is not in the frame of its source IFC, so its storey heights cannot be
+proved.
+
+**Corners between walls drawn separately** are worked out from where the walls stand each time the model is drawn,
+so they hold when you move a wall: its neighbour grows or shrinks to meet it.
+
+- **L corner** — start the second wall on the first one's end (the snap finds it).
+- **T junction** — start a wall on another wall's face: it stops at that face.
+- **Trim / Extend to a corner (`J`)** — select two walls and press **J**: both run to their meeting point and join as
+  an L. One row, one **Ctrl+Z**. Two parallel walls are refused with the reason.
+- **Offset (`o=`)** — select a drawn wall and type `o=0.5` in the dimension field: the wall moves 0.5 m along its own
+  normal, its doors ride it and its corners follow.
+
+**Not yet:** mirror and split; offset as a copy; offset of slabs and roofs; trimming a wall to a T (J makes an L);
+corners of rotated or curved walls and three-way corners; **Pick walls** under an L whose walls were drawn separately;
+moving a storey of an opened model (refused `level-from-model`).
 
 ### Copy into wall — a door or window with its own opening
 *Commits ONE gesture: `GEOM_INSERT` (the copy) + `GEOM_CUT` (its opening) + `GEOM_LINK` (the copy belongs to the wall).*
@@ -624,6 +661,9 @@ move/rotate/scale commits the same delta to every selected element about their s
    The preview follows the element's own **local axes** (not the world grid), so a rotated element
    previews and commits identically — no snap-back or mismatch on release.
 3. Release to commit. The rendered extent grows by exactly the committed factor (the status line reads the signed factor).
+
+Walls, slabs and roofs you drew are **not scaled**: scaling would stretch their layers. Change their size by typing it
+instead (`h=`, `t=`, `w=`, see [Change a dimension after placing](#change-a-dimension-after-placing)).
 
 ![Scale — dragging the cube handle stretched the element; the status line reads the signed factor](img/modeller/scale-stretched.png)
 
@@ -1275,8 +1315,10 @@ everything you drew, placed or cut:
 Checked by re-reading the exported file: Duplex's 196 elements come back as 196 products (about 4 MB);
 SampleCastle's 3,225 come back as 3,225 (about 26 MB).
 
-**Not in the file yet:** materials and colours, property sets, and the storey/space structure. It carries the
-building's real shapes and openings, not yet a fully furnished IFC.
+**Not in the file yet** for the opened building's own elements: materials and colours, property sets, and their
+storey structure. It carries the building's real shapes and openings, not yet a fully furnished IFC. What you **drew**
+does carry its structure: each level as an `IfcBuildingStorey` with its elements in it, and each room as an `IfcSpace`
+with its floor area.
 
 The status line after an IFC export (`IFC exported walls=4 openings=1 24832 bytes`) counts only the walls and
 openings you drew, so on an opened building it can read `walls=0` even though the file is full: the byte count is
@@ -1367,7 +1409,7 @@ always a safe retreat.
 | **A Walk seems to hang on a big building** | A discipline walk places hundreds of fixtures; they commit as **one batched signed group**, so a large walk takes a couple of seconds, not a frozen minute. | Wait for the batch — the status line reports the result when it lands (e.g. `ELEC — 267 placed across 5 storeys · 0 routed`). Scrub the slider back to clear them. |
 | **I want to "make an opening" but there's no Opening tool** | Opening is not a separate authoring tool — the real "cut a window/door" is the **Cut** tool (`GEOM_CUT`). | Select the wall, tap **Cut**. `GEOM_OPENING` is only a legacy sample primitive, never a user action. |
 | **Fillet won't pick an edge** | Fillet needs a **B-rep solid**; a seeded ARC insert has no worker edges to round. | Author a solid first (Sketch → Extrude), select it, then **Fillet** — its edges become pickable markers. |
-| **A wall I drew stands far below the building** | New walls stand on height 0 of the model; some buildings' ground floor sits high above it (Hospital: about 165 m). | Draw on Duplex / SampleHouse, or on an empty model, until the storey picker exists; Ctrl+Z removes the wall. |
+| **A wall I drew stands far below the building** | With "no level" chosen, new walls stand on height 0 of the model; some buildings' ground floor sits high above it (Hospital: about 165 m). | Pick the building's level in the **Level** list of the Wall tool first (see [Levels and corners](#levels-and-corners-draw-on-a-level-raise-a-level-join-two-walls)); Ctrl+Z removes the wall. |
 | **A palette row is greyed** | The source model never authored that type's opening or real shape (the reason is on the row, e.g. `entry-no-opening`). | Pick another type of the same kind; nothing is guessed for a greyed one. |
 | **An edit didn't land the way I expected** | Every edit is a signed op; nothing is silently applied. | Drag the **history scrubber** back one notch to undo it exactly, then retry. There is no separate undo buffer to drift out of sync. |
 
