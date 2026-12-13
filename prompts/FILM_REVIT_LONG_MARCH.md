@@ -8,6 +8,23 @@ Every sentence the film says must be tied to a witness that proves it (bim-ootb 
 Read the log after every run.
 ```
 
+## ▶ RESUME HERE — "resume film" (2026-12-13 close): RECORD PART II
+**Part I v1 is built** (`~/Videos/Revit_The_Long_March_Part_I_EN_v1_2026-12-13.mp4` + `_phone`, 2:03; builder `scripts/film_long_march/`; record:
+§PART I BUILD RESULT v1 below). Owner: no re-shoot yet (the Hospital snap teaser waits on the z = 0 work plane fix).
+**Part II = "your own models become the palette"** — everything it needs is built, live (bim-ootb v398) and witnessed:
+- the claims: F7 "the types come from your own models" and F2 "a door of a chosen type" (SPEC_DESIGNER_PARITY §6), plus the Part I gestures
+  done WITH palette types; proof = `witness_designer_chain.js` PART=2 (Duplex 27/0 online + offline: Add types → 27 entries; walls drawn with
+  "Basic Wall:Interior - Plumbing (152mm Stud)" 0.184 m = Σ layers, the type row naming Duplex; palette door "0762 x 2032mm" into a wall, hole
+  open; IfcWallType + IfcDoorType exported with the SOURCE GlobalId, IfcOpenShell 0 statements on ours; offline incl. the door) and W-PALETTE.
+- the script shape (§6 steps 1–9): open the user's IFC → "Add this model's types" → a NEW EMPTY model (Clear is safe now, #3978) → draw with a
+  palette wall type → place a palette door → floor/roof → h=3.2 → edit the type → undo → export + re-open → the same offline.
+- the picture: Duplex paints are now coherent on the GPU (#3979, W-PAINT-COHERENCE 0 part-drawn); re-run W-PAINT-COHERENCE on the recording rig.
+- NOT built (must not be claimed): palette types for Slab / Roof / Covering; a free-standing door type; a door type whose opening is baked into
+  a raw-IFC wall (`entry-no-opening`, one Duplex window type).
+**How:** copy `scripts/film_long_march/` (takes, voice, keys, k2, flash, film_checks); write the PART II STORYBOARD here first (one sentence per
+beat, the proof per beat, the same build gates as Part I); re-run the chain + W-PAINT-COHERENCE on the recording machine; numbers only from that
+run; one film agent at most; the film never goes to git.
+
 ## Gates (from MODELLER_MASTER HANDOFF 2026-12-12b, item 5)
 (a) Terminal edit ≤ ~0.2 s (builder on bim-ootb `perf/commit-tail`); (b) fast first open: DONE (lazy web-ifc #3965; owner kept
 "one visit = whole Modeller offline"); (c) Designer gestures: SPEC_DESIGNER_PARITY.md (#3966) — §1 GEOM_WALL in build
