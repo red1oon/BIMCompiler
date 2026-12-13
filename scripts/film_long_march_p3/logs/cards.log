@@ -1,0 +1,15 @@
+§CARD title voiced=False
+§CARD ch_CH1 voiced=False
+§CARD ch_CH2 voiced=False
+§CARD ch_CH3 voiced=False
+§CARD ch_CH4 voiced=False
+§CARD_PRIOR mode=red families_row=red F12_15_asserted=True bottom_y=794
+§CARD prior_red voiced=True
+§CARD_PRIOR mode=green families_row=green F12_15_asserted=True bottom_y=794
+§CARD prior_green voiced=True
+§CARD rule voiced=True
+§CARD sibling voiced=True
+§CARD honest voiced=True
+§CARD trial voiced=True
+§CARD last voiced=False
+§CARDS_VERDICT PASS overflow=0

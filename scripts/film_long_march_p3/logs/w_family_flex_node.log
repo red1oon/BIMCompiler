@@ -1,0 +1,38 @@
+§FF db=/tmp/wt-film3/buildings/Duplex_extracted.db
+§FF population doors=4 fittings=6
+§FAMILY-ANALYSE design="M_Single-Flush:0762 x 2032mm" verts=166 ms=0.73 w:ok ext=0.914 gap=0.762 kept=0.152 planes=[0,0.076,0.838,0.914] h:ok ext=2.108 gap=2.032 kept=0.076 planes=[0,2.032,2.108] d:ok ext=0.174 gap=0.073 kept=0.101 planes=[0,0.025,0.076,0.149,0.174]
+§FAMILY-ANALYSE design="M_Single-Flush:0864 x 2032mm" verts=166 ms=0.19 w:ok ext=1.016 gap=0.864 kept=0.152 planes=[0,0.076,0.94,1.016] h:ok ext=2.108 gap=2.032 kept=0.076 planes=[0,2.032,2.108] d:ok ext=0.174 gap=0.073 kept=0.101 planes=[0,0.025,0.098,0.149,0.174]
+§FAMILY-ANALYSE design="M_Single-Flush:1250mm x 2010mm" verts=166 ms=0.18 w:ok ext=1.402 gap=1.25 kept=0.152 planes=[0,0.076,1.326,1.402] h:ok ext=2.086 gap=2.01 kept=0.076 planes=[0,2.01,2.086] d:ok ext=0.467 gap=0.366 kept=0.101 planes=[0,0.025,0.391,0.442,0.467]
+§FAMILY-ANALYSE design="M_Single-Glass 1:0813 x 2420mm" verts=234 ms=0.25 w:ok ext=0.965 gap=0.609 kept=0.356 planes=[0,0.076,0.178,0.787,0.889,0.965] h:ok ext=2.496 gap=2.216 kept=0.28 planes=[0,0.102,2.318,2.42,2.496] d:ok ext=0.467 gap=0.366 kept=0.101 planes=[0,0.025,0.391,0.413425,0.419775,0.442,0.467]
+§FF PASS F0-RED — GEOM_SCALE f=1.111597 turns the 0762 frame band 0.076 into 0.0845 (a stretched frame)
+§FF PASS F1 M_Single-Flush:0762 x 2032mm w — kept bands before=[0,0.076] beyond=[0.076,0] → {"before":[0,0.076],"beyond":[0.076,0]}
+§FF PASS F2 M_Single-Flush:0762 x 2032mm w — gap 0.762 → 0.962 = 1.114 − kept 0.152; overall 1.114 = typed 1.114
+§FF PASS F1 M_Single-Flush:0762 x 2032mm h — kept bands before=[0] beyond=[0.076,0] → {"before":[0],"beyond":[0.076,0]}
+§FF PASS F2 M_Single-Flush:0762 x 2032mm h — gap 2.032 → 2.132 = 2.208 − kept 0.076; overall 2.208 = typed 2.208
+§FF PASS F2 M_Single-Flush:0762 x 2032mm topology — verts 166 → 166 (indices are not touched by flex)
+§FF PASS F2 M_Single-Flush:0762 x 2032mm d unchanged — depth 0.174 → 0.174
+§FF PASS F1 M_Single-Flush:0864 x 2032mm w — kept bands before=[0,0.076] beyond=[0.076,0] → {"before":[0,0.076],"beyond":[0.076,0]}
+§FF PASS F2 M_Single-Flush:0864 x 2032mm w — gap 0.864 → 1.064 = 1.216 − kept 0.152; overall 1.216 = typed 1.216
+§FF PASS F1 M_Single-Flush:0864 x 2032mm h — kept bands before=[0] beyond=[0.076,0] → {"before":[0],"beyond":[0.076,0]}
+§FF PASS F2 M_Single-Flush:0864 x 2032mm h — gap 2.032 → 2.132 = 2.208 − kept 0.076; overall 2.208 = typed 2.208
+§FF PASS F2 M_Single-Flush:0864 x 2032mm topology — verts 166 → 166 (indices are not touched by flex)
+§FF PASS F2 M_Single-Flush:0864 x 2032mm d unchanged — depth 0.174 → 0.174
+§FF PASS F1 M_Single-Flush:1250mm x 2010mm w — kept bands before=[0,0.076] beyond=[0.076,0] → {"before":[0,0.076],"beyond":[0.076,0]}
+§FF PASS F2 M_Single-Flush:1250mm x 2010mm w — gap 1.25 → 1.45 = 1.602 − kept 0.152; overall 1.602 = typed 1.602
+§FF PASS F1 M_Single-Flush:1250mm x 2010mm h — kept bands before=[0] beyond=[0.076,0] → {"before":[0],"beyond":[0.076,0]}
+§FF PASS F2 M_Single-Flush:1250mm x 2010mm h — gap 2.01 → 2.11 = 2.186 − kept 0.076; overall 2.186 = typed 2.186
+§FF PASS F2 M_Single-Flush:1250mm x 2010mm topology — verts 166 → 166 (indices are not touched by flex)
+§FF PASS F2 M_Single-Flush:1250mm x 2010mm d unchanged — depth 0.467 → 0.467
+§FF PASS F1 M_Single-Glass 1:0813 x 2420mm w — kept bands before=[0,0.076,0.178] beyond=[0.178,0.076,0] → {"before":[0,0.076,0.178],"beyond":[0.178,0.076,0]}
+§FF PASS F2 M_Single-Glass 1:0813 x 2420mm w — gap 0.609 → 0.809 = 1.165 − kept 0.356; overall 1.165 = typed 1.165
+§FF PASS F1 M_Single-Glass 1:0813 x 2420mm h — kept bands before=[0,0.102] beyond=[0.178,0.076,0] → {"before":[0,0.102],"beyond":[0.178,0.076,0]}
+§FF PASS F2 M_Single-Glass 1:0813 x 2420mm h — gap 2.216 → 2.316 = 2.596 − kept 0.28; overall 2.596 = typed 2.596
+§FF PASS F2 M_Single-Glass 1:0813 x 2420mm topology — verts 234 → 234 (indices are not touched by flex)
+§FF PASS F2 M_Single-Glass 1:0813 x 2420mm d unchanged — depth 0.467 → 0.467
+§FF PASS F5 round part refused — 6 of 6 Duplex fitting designs refused on w or h: "M_Bend - PVC - Sch 40 - DWV:Bend - PVC - Sch 40 - DWV" w=family-no-plane,h=family-no-plane; "M_Elbow - Generic:Elbow - Generic" w=family-no-plane,h=family-no-plane; "M_Rectangular to Round Transition - Angle:45 Degree" w=family-no-plane,h=family-oblique-band
+§FF PASS F5b oblique-band fires — 167 axis refusals in Duplex; first: IfcWindow "M_Skylight" h: 16 of 32 faces crossing the stretch plane of axis z are sloped or curved: stretching would distort them
+§FF PASS F5 too-small — w = kept 0.152 → family-too-small (w = 0.15199995040893555 leaves no room: its kept bands alone are 0.152 m)
+§FF PASS F6 sibling w — 0762 flexed to w=1.016: [0,0.076,0.94,1.016] vs 0864 [0,0.076,0.94,1.016]
+§FF PASS F6 sibling h — 0762 flexed to w=1.016: [0,2.032,2.108] vs 0864 [0,2.032,2.108]
+§FAMILY-SIBLING d axis (reported, not judged): 0762 flexed [0,0.025,0.076,0.149,0.174] vs 0864 [0,0.025,0.098,0.149,0.174]
+§FF RESULT 30 PASS / 0 FAIL / 0 INCONCLUSIVE → PASS

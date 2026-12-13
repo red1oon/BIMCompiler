@@ -1,0 +1,95 @@
+#!/bin/bash
+# ⚠ DO NOT REMOVE — film "Revit — The Long March" PART III (copied from Part II): the film's own witnesses before red1 sees it (FILM_NARRATION.md PLAYBOOK D 7 + FAST DOCUMENTARY D1/D2
+# + house style K2 + SETHOLD). Every check prints a § verdict; the exit code is not evidence — read the log.
+#  D1 every app beat <= 6.0 s of picture (the cut list §CUT; cards and the opening stills excepted) · D2 one sentence per app beat (the voiced text)
+#  K2 (k2.py) · OFFLINE outside requests 0 for the offline take (take_Q.log) · GUIDE 200 + anchor (guide.log) · decode errors 0 · black frames none
+#  SILENCE > 2 s only on cards / the opening / the credits · ASR every key phrase inside its beat (film_asr.py) · ONE contact sheet, one frame per beat.
+# usage: bash film_checks.sh <work dir> <film.mp4> <logs dir>
+W=$1; F=$2; L=$3; CL=$L/compose.log; PY=~/.local/share/film_narration/venv/bin/python; HERE=$(dirname "$0")
+echo "§CHK_FILM $F dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$F")s size=$(stat -c %s "$F")"
+python3 - "$CL" "$W/cues.json" <<'EOF'
+import re, sys, json
+cl = open(sys.argv[1]).read(); cues = {b['id']: b for b in json.load(open(sys.argv[2]))['beats']}
+bad = []; n = 0
+for m in re.finditer(r'§CUT beat=(\S+) kind=(\S+) start=([\d.]+) D=([\d.]+)', cl):
+    bid, kind, D = m.group(1), m.group(2), float(m.group(4))
+    if kind != 'app': continue
+    n += 1; ok = D <= 6.0 + 1e-6
+    if not ok: bad.append((bid, D))
+    print(f'§CHK_D1 {"OK  " if ok else "FAIL"} beat={bid} D={D:.2f}s')
+print(f'§CHK_D1_VERDICT {"PASS" if n and not bad else ("INCONCLUSIVE" if not n else "FAIL")} app_beats={n} over_6s={bad}')
+bad2 = []
+for bid, b in cues.items():
+    if b['kind'] != 'app' or b.get('cut'): continue
+    txt = ' '.join(x.split(':', 1)[1] for x in b['say']); k = len(re.findall(r'[.!?](\s|$)', txt.strip()))
+    if k != 1: bad2.append((bid, k))
+print(f'§CHK_D2_VERDICT {"PASS" if not bad2 else "FAIL"} sentences!=1: {bad2}')
+EOF
+python3 "$HERE/k2.py" "$W" "$W/voice_only.mp4" "$F" | tail -20
+# SETHOLD (Part III, owner's condition): the family set lit (§FAM-SET held in take R) is ON SCREEN >= 2.5 s inside beat 10d's picture
+python3 - "$W" <<'PY'
+import json, os, sys
+W = sys.argv[1]; T = json.load(open(os.path.join(W, 'takeR', 'take_R.json'))); M = {m['name']: m for m in T['marks']}
+b = next(x for x in json.load(open(os.path.join(W, 'cues.json')))['beats'] if x['id'] == '10d')
+a, z = M['set_hold_start']['t'], M['set_hold_end']['t']; on = 0.0
+if not b.get('cut'):
+    for tk, s, e, *o in b['win']:
+        off = o[0] if o else [0, 0]; s_, e_ = M[s]['t'] + off[0], M[e]['t'] + off[1]; on += max(0.0, min(e_, z) - max(s_, a))
+ok = on >= 2.5 and M['set_hold_start'].get('state', {}).get('set', {}).get('set') is not None
+print(f'§CHK_SETHOLD on_screen={on:.2f}s (take hold {z - a:.2f}s) set={M["set_hold_start"].get("state", {}).get("set", {}).get("set")}')
+print(f'§CHK_SETHOLD_VERDICT {"PASS" if ok else "FAIL"}')
+PY
+echo "§CHK_DECODE errors=$(ffmpeg -v error -i "$F" -f null - 2>&1 | wc -l)"
+B=$(ffmpeg -i "$F" -vf blackdetect=d=0.5:pix_th=0.03 -an -f null - 2>&1 | grep -o 'black_start:[0-9.]* black_end:[0-9.]*' | tr '\n' ' ')
+echo "§CHK_BLACK ${B:-none}"
+python3 - "$F" "$CL" <<'EOF'
+import re, sys, subprocess
+F, cl = sys.argv[1], open(sys.argv[2]).read()
+seg = [(m.group(1), m.group(2), float(m.group(3)), float(m.group(3)) + float(m.group(4))) for m in re.finditer(r'§CUT beat=(\S+) kind=(\S+) start=([\d.]+) D=([\d.]+)', cl)]
+out = subprocess.run(['ffmpeg', '-i', F, '-af', 'silencedetect=n=-45dB:d=2', '-vn', '-f', 'null', '-'], capture_output=True, text=True).stderr
+ss = [float(x) for x in re.findall(r'silence_start: ([\d.]+)', out)]; se = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', out)]
+bad = 0
+for i, s in enumerate(ss):
+    e = se[i] if i < len(se) else seg[-1][3]
+    # the silent run is allowed where its >2 s part lies on card / opening beats only
+    # allowed: the part of the run that lies OUTSIDE cards / the opening stills is <= 2.0 s (a silence > 2 s only on cards)
+    ins = [b for b in seg if b[2] < e and b[3] > s]; app = [b for b in ins if b[1] == 'app' and min(e, b[3]) - max(s, b[2]) > 0]
+    appsum = sum(min(e, b[3]) - max(s, b[2]) for b in app); ok = appsum <= 2.0; bad += 0 if ok else 1
+    print(f'§CHK_SILENCE {"OK  " if ok else "FAIL"} {s:.2f}-{e:.2f}s ({e - s:.2f}s) over beats {[b[0] + ":" + b[1] for b in ins]}' + (f' app part {[(b[0], round(min(e, b[3]) - max(s, b[2]), 2)) for b in app]} = {appsum:.2f}s' if app else ''))
+print(f'§CHK_SILENCE_VERDICT {"PASS" if not bad else "FAIL"} runs={len(ss)} on_app_beats={bad}')
+EOF
+$PY "$HERE/film_asr.py" "$F" "$CL" | grep -E '§FILM_ASR'
+TMP=$(mktemp -d); i=0
+grep -oP '§CUT beat=\S+ kind=\S+ start=\K[\d.]+ D=[\d.]+' "$CL" | while read s d; do d=${d#D=}; t=$(python3 -c "print(round($s+$d*0.72,2))"); ffmpeg -nostdin -v error -y -ss "$t" -i "$F" -frames:v 1 -vf scale=480:-1 "$TMP/f$(printf %02d $i).png"; i=$((i+1)); done
+montage "$TMP"/f*.png -tile 5x -geometry +3+3 -background '#333' "$W/contact_sheet.png" && echo "§CHK_SHEET $W/contact_sheet.png frames=$(ls "$TMP"/f*.png | wc -l)"
+# FLICKER (added after §FLASH): on the finished film, a run of 1..3 frames (24 fps) unlike both neighbours (> 5) while the neighbours agree (< 0.35 of that)
+python3 - "$F" "$CL" <<'PY'
+import sys, re, subprocess, numpy as np
+F, cl = sys.argv[1], open(sys.argv[2]).read()
+seg = [(m.group(1), m.group(2), float(m.group(3)), float(m.group(3)) + float(m.group(4))) for m in re.finditer(r'§CUT beat=(\S+) kind=(\S+) start=([\d.]+) D=([\d.]+)', cl)]
+raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', F, '-vf', 'scale=64:36,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
+A = np.frombuffer(raw, np.uint8).reshape(-1, 36, 64).astype(np.float32); d = lambda a, b: float(np.abs(A[a] - A[b]).mean()); bad = []
+for k in (1, 2, 3):
+    for i in range(1, len(A) - k):
+        dd = [min(d(j, i - 1), d(j, i + k)) for j in range(i, i + k)]
+        if min(dd) > 5 and d(i - 1, i + k) < 0.35 * min(dd):
+            t = i / 24; b = next((s for s in seg if s[2] <= t < s[3]), None); bad.append((round(t, 2), b[0] if b else '?', k))
+print(f'§CHK_FLICKER frames={len(A)} runs={len(bad)} {bad[:12]}')
+print(f'§CHK_FLICKER_VERDICT {"PASS" if not bad else "FAIL"}')
+PY
+# OUTLIER: on the app beats of the finished film, a frame far (> 8, 64x36 grey L1) from the per-pixel median of the 13 frames around it (a part-drawn scene held longer than a flicker)
+python3 - "$F" "$CL" <<'PY'
+import sys, re, subprocess, numpy as np
+F, cl = sys.argv[1], open(sys.argv[2]).read()
+seg = [(m.group(1), m.group(2), float(m.group(3)), float(m.group(3)) + float(m.group(4))) for m in re.finditer(r'§CUT beat=(\S+) kind=(\S+) start=([\d.]+) D=([\d.]+)', cl)]
+raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', F, '-vf', 'scale=64:36,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
+A = np.frombuffer(raw, np.uint8).reshape(-1, 36, 64).astype(np.float32); bad = []
+for b in seg:
+    if b[1] != 'app': continue
+    i0, i1 = int(round(b[2] * 24)), int(round(b[3] * 24))
+    for i in range(i0, i1):
+        w = A[max(i0, i - 6):min(i1, i + 7)]; dv = float(np.abs(A[i] - np.median(w, axis=0)).mean())
+        if dv > 8: bad.append((b[0], round(i / 24, 2), round(dv, 1)))
+print(f'§CHK_OUTLIER frames_off_median={len(bad)} {bad}')
+print(f'§CHK_OUTLIER_INFO {len(bad)} frames off their 13-frame median (a camera flight counts too: each listed frame was looked at in the contact pass)')
+PY

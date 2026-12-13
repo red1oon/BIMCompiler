@@ -1,0 +1,67 @@
+§VOICE_ASR_TURN card=0.0 F
+  said : Revit is known for families: a door you resize, and it stays a door. Is that something only Revit can do?
+  heard: Revit is known for families, a door you resize, and it stays a door. Is that something only Revit can do?
+§VOICE_ASR_TURN card=2.0 M
+  said : This was the wall: our one red row.
+  heard: This was The Wall, Our One Red Row.
+§VOICE_ASR_TURN card=4.0 M
+  said : Two doors of one type from your own model, in a wall drawn with its wall type.
+  heard: two doors of one type from your own model, in a wall drawn with its wall type.
+§VOICE_ASR_TURN card=5.0 F
+  said : Type a new width: the frame keeps its size, the leaf and the hole follow.
+  heard: Type a new width. The frame keeps its size, the leaf, and the hole follow.
+§VOICE_ASR_TURN card=6.0 M
+  said : One row, one undo, back to the very same door.
+  heard: One row, one undo, back to the very same door.
+§VOICE_ASR_TURN card=7.0 M
+  said : A size the door cannot take is refused, with the reason.
+  heard: A size the door cannot take is refused with the reason.
+§VOICE_ASR_TURN card=9.0 F
+  said : No one drew a family. The rule is read off the door itself: stretch only where nothing crosses.
+  heard: No one drew a family. The rule is red off the door itself. Stretch only where nothing crosses.
+§VOICE_ASR_TURN card=10.0 M
+  said : Made as wide as the model's own wider door, it lands on that door exactly.
+  heard: made as wide as the model's own wider door. It lands on that door exactly.
+§VOICE_ASR_TURN card=12.0 F
+  said : Save that size as a new type.
+  heard: Save that size as a new type.
+§VOICE_ASR_TURN card=13.0 M
+  said : Edit the type: its door follows, and the other door keeps its size.
+  heard: Edit the type. Its door follows and the other door keeps its size.
+§VOICE_ASR_TURN card=14.0 F
+  said : Give the other door that type.
+  heard: Give the other door that type.
+§VOICE_ASR_TURN card=15.0 M
+  said : Now one change moves every door of the type, and the whole set is lit.
+  heard: Now one change moves every door of the type, and the whole set is lit.
+§VOICE_ASR_TURN card=16.0 M
+  said : Windows too: the frame stays, the glass and the hole grow.
+  heard: Windows 2, the frame stays, the glass and the hole grow.
+§VOICE_ASR_TURN card=17.0 F
+  said : And taller, the same way.
+  heard: and taller the same way.
+§VOICE_ASR_TURN card=18.0 F
+  said : Not only doors: furniture from the same model stretches by the same rule.
+  heard: Not only doors, furniture from the same model stretches by the same rule.
+§VOICE_ASR_TURN card=20.0 M
+  said : The file carries the new type, and every door and window at its new size.
+  heard: The file carries the new type and every door and window at its new size.
+§VOICE_ASR_TURN card=21.0 F
+  said : The wall had a door in it after all.
+  heard: The wall had a door in it after all.
+§VOICE_ASR_TURN card=22.0 M
+  said : Until now, only the walls had types.
+  heard: Until now, only the walls had types.
+§VOICE_ASR_TURN card=22.1 M
+  said : Now the parts inside them do too: the doors and windows of your own models become families you can size.
+  heard: Now the parts inside them do too. The doors and windows of your own models become families you can size.
+§VOICE_ASR_TURN card=22.2 M
+  said : What is left reuses what is proven.
+  heard: What is left reuses what is proven.
+§VOICE_ASR_TURN card=23.0 M
+  said : What it does not do yet is on the screen.
+  heard: What it does not do yet is on the screen.
+§VOICE_ASR_TURN card=25.0 M
+  said : Still on trial. Testers are welcome.
+  heard: Still on trial, testers are welcome.
+§VOICE_WORDS cards=20 words=259

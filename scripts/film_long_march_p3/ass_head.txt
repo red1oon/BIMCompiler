@@ -1,0 +1,13 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: F,DejaVu Sans,42,&H00B4F0FF,&H00FFFFFF,&H40170F0B,&H40170F0B,0,0,0,0,100,100,0,0,3,10,0,2,240,240,48,1
+Style: M,DejaVu Sans,42,&H00FFE6B4,&H00FFFFFF,&H40170F0B,&H40170F0B,0,0,0,0,100,100,0,0,3,10,0,2,240,240,48,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

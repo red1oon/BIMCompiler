@@ -1,0 +1,66 @@
+§CHK_FILM /home/red1/Videos/Revit_The_Long_March_Part_III_EN_v1_2026-12-13.mp4 dur=154.542000s size=154925131
+§CHK_D1 OK   beat=2 D=5.79s
+§CHK_D1 OK   beat=3 D=5.21s
+§CHK_D1 OK   beat=4 D=5.33s
+§CHK_D1 OK   beat=5 D=4.62s
+§CHK_D1 OK   beat=10a D=3.62s
+§CHK_D1 OK   beat=10b D=5.21s
+§CHK_D1 OK   beat=10c D=2.17s
+§CHK_D1 OK   beat=10d D=5.62s
+§CHK_D1 OK   beat=11a D=5.67s
+§CHK_D1 OK   beat=11b D=2.38s
+§CHK_D1 OK   beat=11c D=5.50s
+§CHK_D1 OK   beat=13 D=4.92s
+§CHK_D1_VERDICT PASS app_beats=12 over_6s=[]
+§CHK_D2_VERDICT PASS sentences!=1: []
+§K2 OK   run 32.51-33.05 keys=8 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -12.8 dBFS
+§K2 OK   run 37.93-38.09 keys=2 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -13.2 dBFS
+§K2 OK   run 39.18-39.34 keys=2 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -5.0 dBFS
+§K2 OK   run 43.05-43.50 keys=6 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -6.0 dBFS
+§K2 OK   run 67.84-69.22 keys=23 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -12.2 dBFS
+§K2 OK   run 71.46-72.03 keys=8 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -5.1 dBFS
+§K2 OK   run 79.29-79.87 keys=8 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -5.1 dBFS
+§K2 OK   run 85.66-86.22 keys=8 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -7.2 dBFS
+§K2 OK   run 90.13-90.68 keys=8 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -6.8 dBFS
+§K2 OK   run 92.86-93.32 keys=6 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -6.8 dBFS
+§K2_VERDICT PASS runs=10 bad=0 mean_key_peak=-8.0 dBFS
+§CHK_SETHOLD on_screen=3.22s (take hold 3.22s) set={'sel': 6, 'key': '14', 'name': 'Wide 0762 x 2032mm', 'members': [10]}
+§CHK_SETHOLD_VERDICT PASS
+§CHK_DECODE errors=0
+§CHK_BLACK none
+§CHK_SILENCE OK   6.68-17.52s (10.84s) over beats ['0a:still', '0b:morph', '0c:card']
+§CHK_SILENCE OK   19.59-26.81s (7.21s) over beats ['0c:card', '1:card', '2:app'] app part [('2', 0.22)] = 0.22s
+§CHK_SILENCE OK   47.16-51.65s (4.48s) over beats ['5:app', '6:card', '7:card'] app part [('5', 0.38)] = 0.38s
+§CHK_SILENCE OK   63.29-67.85s (4.56s) over beats ['8:card', '9:card', '10a:app'] app part [('10a', 0.14)] = 0.14s
+§CHK_SILENCE OK   97.47-101.68s (4.22s) over beats ['11c:app', '12:card', '13:app'] app part [('11c', 0.41), ('13', 0.23)] = 0.63s
+§CHK_SILENCE OK   108.52-113.39s (4.88s) over beats ['14:card', '14b:card']
+§CHK_SILENCE OK   124.72-126.81s (2.09s) over beats ['14b:card', '15:card']
+§CHK_SILENCE OK   128.85-141.06s (12.21s) over beats ['15:card', '16:closing', '17:card']
+§CHK_SILENCE OK   143.17-154.56s (11.39s) over beats ['17:card', '17b:card']
+§CHK_SILENCE_VERDICT PASS runs=9 on_app_beats=0
+§FILM_ASR FOUND beat=0a "only revit" at 5.56s slot=0.00-9.50 | heard: revit is known for families a door you resize and it stays a door is that something only revit can do
+§FILM_ASR FOUND beat=0c "red row" at 18.98s slot=17.00-23.00 | heard: this was the wall our one red row
+§FILM_ASR FOUND beat=2 "two doors" at 26.58s slot=26.58-32.38 | heard: two doors of one type from your own model in a wall drawn with its wall type
+§FILM_ASR FOUND beat=3 "new width" at 33.63s slot=32.38-37.58 | heard: type a new width the frame keeps its size the leaf and the hole follow
+§FILM_ASR FOUND beat=4 "very same door" at 41.62s slot=37.58-42.92 | heard: one row one undo back to the very same door
+§FILM_ASR FOUND beat=5 "is refused" at 45.22s slot=42.92-47.54 | heard: a size the door cannot take is refused with the reason
+§FILM_ASR FOUND beat=7 "nothing crosses" at 56.09s slot=51.12-58.12 | heard: no one drew a family the rule is red off the door itself stretch only where nothing crosses
+§FILM_ASR FOUND beat=8 "wider door" at 60.30s slot=58.12-64.12 | heard: made as wide as the model's own wider door it lands on that door exactly
+§FILM_ASR FOUND beat=10a "new type" at 70.47s slot=67.71-71.33 | heard: save that size as a new type
+§FILM_ASR FOUND beat=10b "edit the type" at 71.85s slot=71.33-76.54 | heard: edit the type its door follows and the other door keeps its size
+§FILM_ASR FOUND beat=10c "other door" at 77.04s slot=76.54-78.71 | heard: give the other door that type
+§FILM_ASR FOUND beat=10d "whole set" at 83.01s slot=78.71-84.33 | heard: now one change moves every door of the type and the whole set is lit
+§FILM_ASR FOUND beat=11a "windows too|windows 2|windows to" at 86.01s slot=84.33-90.00 | heard: windows 2 the frame stays the glass and the hole grow
+§FILM_ASR FOUND beat=11b "taller" at 90.92s slot=90.00-92.38 | heard: and taller the same way
+§FILM_ASR FOUND beat=11c "not only doors" at 93.02s slot=92.38-97.88 | heard: not only doors furniture from the same model stretches by the same rule
+§FILM_ASR FOUND beat=13 "new type" at 102.72s slot=101.46-106.38 | heard: the file carries the new type and every door and window at its new size
+§FILM_ASR FOUND beat=14 "after all" at 107.97s slot=106.38-112.88 | heard: the wall had a door in it after all
+§FILM_ASR FOUND beat=14b "what is left" at 122.80s slot=112.88-126.29 | heard: until now only the walls had types now the parts inside them do too the doors and windows of your own models become families you can size what is left reuses what is proven
+§FILM_ASR FOUND beat=15 "does not do yet" at 126.99s slot=126.29-134.29 | heard: what it does not do yet is on the screen
+§FILM_ASR FOUND beat=17 "testers are welcome" at 142.34s slot=140.54-144.54 | heard: still on trial testers are welcome
+§FILM_ASR_VERDICT PASS 20/20 key phrases inside their beats
+§CHK_SHEET /home/red1/.cache/film_long_march/work_p3/contact_sheet.png frames=27
+§CHK_FLICKER frames=3709 runs=0 []
+§CHK_FLICKER_VERDICT PASS
+§CHK_OUTLIER frames_off_median=0 []
+§CHK_OUTLIER_INFO 0 frames off their 13-frame median (a camera flight counts too: each listed frame was looked at in the contact pass)

@@ -1,0 +1,68 @@
+§COMPOSE_TAKE R frames=4672 flash_skipped=12
+§OPENING still 0-9.50s (the question 0.80-6.71s), push 1.00→1.22 along the crest x 806→1229 px, caption = the file's own description
+§VOICE_AT beat=0a start=0.80 dur=5.91 end=6.71 (beat 0.00+0.80)
+§CUT beat=0a kind=still start=0.000 D=9.500 picture=9.500 keys=0 voice=5.914 card=
+§MORPH_PLAY title 0-1.6s · title→edges 0.6s · crest→the drawn wall's base line 2.5s (160 points each, outline to outline) · the face rises 0.6s · take R footage 1.80s (walls commit + the first palette door) · hold 0.4s · D=7.50s
+§CUT beat=0b kind=morph start=9.500 D=7.500 picture=7.500 keys=0 voice=None card=
+§VOICE_AT beat=0c start=17.50 dur=2.10 end=19.61 (beat 17.00+0.50)
+§CUT beat=0c kind=card start=17.000 D=6.000 picture=6.000 keys=0 voice=2.105 card=prior_red
+§CUT beat=1 kind=card start=23.000 D=3.583 picture=3.600 keys=0 voice=None card=ch
+§DEFLICKER beat=2 frames=139 replaced=3
+§VOICE_AT beat=2 start=26.78 dur=4.78 end=31.56 (beat 26.58+0.20)
+§CUT beat=2 kind=app start=26.583 D=5.792 picture=5.800 keys=0 voice=4.779 card=
+§DEFLICKER beat=3 frames=125 replaced=0
+§VOICE_AT beat=3 start=33.20 dur=4.03 end=37.23 (beat 32.38+0.83)
+§CUT beat=3 kind=app start=32.375 D=5.208 picture=1.982 keys=8 voice=4.026 card=
+§DEFLICKER beat=4 frames=128 replaced=0
+§VOICE_AT beat=4 start=39.49 dur=3.08 end=42.57 (beat 37.58+1.91)
+§CUT beat=4 kind=app start=37.583 D=5.333 picture=2.763 keys=4 voice=3.077 card=
+§DEFLICKER beat=5 frames=111 replaced=0
+§VOICE_AT beat=5 start=43.65 dur=3.53 end=47.18 (beat 42.92+0.73)
+§CUT beat=5 kind=app start=42.917 D=4.625 picture=2.346 keys=6 voice=3.534 card=
+§CUT beat=6 kind=card start=47.542 D=3.583 picture=3.600 keys=0 voice=None card=ch
+§VOICE_AT beat=7 start=51.63 dur=5.41 end=57.03 (beat 51.13+0.50)
+§CUT beat=7 kind=card start=51.125 D=7.000 picture=7.000 keys=0 voice=5.409 card=rule
+§VOICE_AT beat=8 start=58.63 dur=4.67 end=63.30 (beat 58.13+0.50)
+§CUT beat=8 kind=card start=58.125 D=6.000 picture=6.000 keys=0 voice=4.67 card=sibling
+§CUT beat=9 kind=card start=64.125 D=3.583 picture=3.600 keys=0 voice=None card=ch
+§DEFLICKER beat=10a frames=87 replaced=0
+§VOICE_AT beat=10a start=69.37 dur=1.62 end=70.99 (beat 67.71+1.66)
+§CUT beat=10a kind=app start=67.708 D=3.625 picture=2.242 keys=23 voice=1.617 card=
+§DEFLICKER beat=10b frames=125 replaced=0
+§VOICE_AT beat=10b start=72.18 dur=4.04 end=76.21 (beat 71.33+0.84)
+§CUT beat=10b kind=app start=71.333 D=5.208 picture=1.900 keys=8 voice=4.035 card=
+§DEFLICKER beat=10c frames=52 replaced=0
+§VOICE_AT beat=10c start=76.74 dur=1.36 end=78.10 (beat 76.54+0.20)
+§CUT beat=10c kind=app start=76.542 D=2.167 picture=2.166 keys=0 voice=1.359 card=
+§DEFLICKER beat=10d frames=135 replaced=0
+§VOICE_AT beat=10d start=80.02 dur=3.98 end=84.00 (beat 78.71+1.31)
+§CUT beat=10d kind=app start=78.708 D=5.625 picture=4.463 keys=8 voice=3.98 card=
+§DEFLICKER beat=11a frames=136 replaced=0
+§VOICE_AT beat=11a start=86.37 dur=3.29 end=89.66 (beat 84.33+2.03)
+§CUT beat=11a kind=app start=84.333 D=5.667 picture=2.541 keys=8 voice=3.293 card=
+§DEFLICKER beat=11b frames=57 replaced=0
+§VOICE_AT beat=11b start=90.83 dur=1.20 end=92.03 (beat 90.00+0.83)
+§CUT beat=11b kind=app start=90.000 D=2.375 picture=1.779 keys=8 voice=1.197 card=
+§DEFLICKER beat=11c frames=132 replaced=0
+§VOICE_AT beat=11c start=93.47 dur=4.03 end=97.50 (beat 92.38+1.10)
+§CUT beat=11c kind=app start=92.375 D=5.500 picture=2.430 keys=6 voice=4.033 card=
+§CUT beat=12 kind=card start=97.875 D=3.583 picture=3.600 keys=0 voice=None card=ch
+§DEFLICKER beat=13 frames=118 replaced=0
+§VOICE_AT beat=13 start=101.66 dur=4.37 end=106.03 (beat 101.46+0.20)
+§CUT beat=13 kind=app start=101.458 D=4.917 picture=2.483 keys=0 voice=4.374 card=
+§VOICE_AT beat=14 start=106.88 dur=1.67 end=108.55 (beat 106.38+0.50)
+§CUT beat=14 kind=card start=106.375 D=6.500 picture=6.500 keys=0 voice=1.671 card=prior_green
+§PROGRESS rows=3 row_starts=[0.5, 3.07, 9.89] census="Duplex: 4 of 4 door designs, 5 of 6 windows, 12 of 13 furniture accepted; round fittings refused"
+§VOICE_AT beat=14b start=113.38 dur=11.35 end=124.73 (beat 112.88+0.50)
+§CUT beat=14b kind=card start=112.875 D=13.417 picture=13.403 keys=0 voice=11.353 card=progress
+§VOICE_AT beat=15 start=126.79 dur=2.08 end=128.87 (beat 126.29+0.50)
+§CUT beat=15 kind=card start=126.292 D=8.000 picture=8.000 keys=0 voice=2.077 card=honest
+§CLOSING D1 in its wall 3.05s (take R close_start..close_end, D1 w=1.313999891281128) → the still 3.2s
+§CUT beat=16 kind=closing start=134.292 D=6.250 picture=6.251 keys=0 voice=None card=
+§VOICE_AT beat=17 start=141.04 dur=2.17 end=143.22 (beat 140.54+0.50)
+§CUT beat=17 kind=card start=140.542 D=4.000 picture=4.000 keys=0 voice=2.174 card=trial
+§CUT beat=17b kind=card start=144.542 D=10.000 picture=10.000 keys=0 voice=None card=last
+§FILM_LEN 154.542s beats=27
+§KEYS typed=69 of 69 returns=10 of 10 track_s=154.542 film_s=154.542 peak_before_scale=1.448 | §KEYS_VERDICT PASS
+§SUBS lines=22 file=/home/red1/.cache/film_long_march/work_p3/film.ass
+§MIX out=/home/red1/Videos/Revit_The_Long_March_Part_III_EN_v1_2026-12-13.mp4 voice_only=/home/red1/.cache/film_long_march/work_p3/voice_only.mp4 T=154.542

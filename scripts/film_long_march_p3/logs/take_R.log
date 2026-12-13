@@ -1,0 +1,133 @@
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_MACHINE {"cpu":"13th Gen Intel(R) Core(TM) i5-13500HX","gpu":"NVIDIA GeForce RTX 4060 Laptop GPU","ram_gb":31,"chrome":""} chrome=Chrome/147.0.7727.57
+§TAKE_R_SETUP bldg=Duplex elements=196 open_s=9.5 box=[-0.03,-22.18,-1.25,8.82,4.38,6.63]
+§TAKE_CLOCK R node=1797161608.220 firstFrameTs=1797161608.238
+§TAKE_MARK R add_start t=1797161609.533
+§TAKE_MARK R add_click t=1797161612.350
+§TAKE_MARK R add_done t=1797161615.067 {"line":"§PALETTE-ADD model=Duplex entries=27 new=27 byClass={\"IfcRoofType\":1,\"IfcWallType\":8,\"IfcCoveringType\":1,\"IfcSlabType\":5,\"IfcDoorType\":6,\"IfcWindowType\":6} greyed={\"entry-no-opening\":1} skipped={} meshVerts=2534 store=27 ms=68","panel":null}
+§TAKE_R_ADD §PALETTE-ADD model=Duplex entries=27 new=27 byClass={"IfcRoofType":1,"IfcWallType":8,"IfcCoveringType":1,"IfcSlabType":5,"IfcDoorType":6,"IfcWindowType":6} greyed={"entry-no-opening":1} skipped={} meshVerts=2534 store=27 ms=68 byClass={"IfcWallType":8,"IfcSlabType":5,"IfcCoveringType":1,"IfcRoofType":1,"IfcDoorType":6,"IfcWindowType":6} W={"key":"p8690091134220af8","name":"Basic Wall:Interior - Plumbing (152mm Stud)","t":0.184,"layers":[0.016,0.152,0.016],"h":2.900000095}
+  ✅ R ADD Add types gives Duplex's wall and door / window types as palette entries; a layered wall type W  byClass={"IfcWallType":8,"IfcSlabType":5,"IfcCoveringType":1,"IfcRoofType":1,"IfcDoorType":6,"IfcWindowType":6}
+§TAKE_R_VERDICT ADD=PASS
+§TAKE_COST R step=add ms=68
+§TAKE_R_OTHER_PICK {"fid":3,"w":1.2,"ext":1,"name":null,"tried":[]}
+§TAKE_R_OTHER_CAM {"pos":[5.134000110626221,-4.31328845699741,1.699999988079071],"tgt":[6.834000110626221,-7.257774829864502,1.699999988079071],"free":8,"ez":0,"dist":3.4}
+§TAKE_MARK R other_start t=1797161616.851
+§TAKE_MARK R other_field t=1797161617.401 {"field":{"x":372,"y":959,"w":70,"h":24}}
+§TAKE_MARK R other_typed t=1797161617.932 {"field":{"x":372,"y":959,"w":70,"h":24},"stat":"Width (overall) of #3: 1 → 1.2 (one signed row, Ctrl+Z undoes it)","toast":null}
+§TAKE_MARK R other_done t=1797161619.481
+§FAM-OTHER IfcFurnishingElement #3 §PARAM commit row=233 fid=3 path=w 1→1.2 ms=12 touched=1 incremental=true openings=0 fillings=0 before={"w":1,"kw":0,"pw":[0,0.01905,0.46826,0.46841,0.46861,0.4689,0.46953,0.46964,0.46985,0.47015,0.47184,0.47358,0.4746,0.47562,0.47736,0.47905,0.47931,0.47956,0.47967,0.4803,0.48059,0.48079,0.48094,0.49682,0.50317,0.51906,0.51921,0.51941,0.5197,0.52033,0.52044,0.52065,0.52095,0.52264,0.52438,0.5254,0.52642,0.52815,0.52985,0.53011,0.53036,0.53047,0.5311,0.53139,0.53159,0.53173,0.98095,1],"hash":"707d2f7b:1840"} after={"w":1.1999998092651367,"kw":0,"pw":[0,0.01905,0.46826,0.46841,0.46861,0.4689,0.46953,0.46964,0.46985,0.47015,0.47184,0.47358,0.4746,0.47562,0.47736,0.47905,0.47931,0.47956,0.47967,0.4803,0.48059,0.48079,0.48094,0.49682,0.70317,0.71906,0.71921,0.71941,0.7197,0.72033,0.72044,0.72065,0.72095,0.72264,0.72438,0.7254,0.72642,0.72816,0.72985,0.73011,0.73036,0.73047,0.7311,0.73139,0.73159,0.73173,1.18095,1.2],"hash":"1c6995c1:1840"} undo=707d2f7b:1840 skipped=[]
+  ✅ R OTHER a IfcFurnishingElement of the opened model: w=1.2 = ONE GEOM_PARAM; kept bands unchanged; overall w = typed; vertex count same; Ctrl+Z byte-identical (F16)  {"rows":1,"planes":[[0,0.01905,0.46826,0.46841,0.46861,0.4689,0.46953,0.46964,0.46985,0.47015,0.47184,0.47358,0.4746,0.47562,0.47736,0.47905,0.47931,0.47956,0.47967,0.4803,0.48059,0.48079,0.48094,0.49682,0.50317,0.51906,0.51921,0.51941,0.5197,0.52033,0.52044,0.52065,0.52095,0.52264,0.52438,0.5254,0.52642,0.52815,0.52985,0.53011,0.53036,0.53047,0.5311,0.53139,0.53159,0.53173,0.98095,1],[0,0.01905,0.46826,0.46841,0.46861,0.4689,0.46953,0.46964,0.46985,0.47015,0.47184,0.47358,0.4746,0.47562,0.47736,0.47905,0.47931,0.47956,0.47967,0.4803,0.48059,0.48079,0.48094,0.49682,0.70317,0.71906,0.71921,0.71941,0.7197,0.72033,0.72044,0.72065,0.72095,0.72264,0.72438,0.7254,0.72642,0.72816,0.72985,0.73011,0.73036,0.73047,0.7311,0.73139,0.73159,0.73173,1.18095,1.2]],"w":1.1999998092651367,"undo":["707d2f7b:1840","707d2f7b:1840"]}
+§TAKE_R_VERDICT OTHER=PASS
+§TAKE_COST R step=other ms=12
+§TAKE_MARK R clear_start t=1797161619.781
+§TAKE_MARK R clear_click t=1797161621.082
+§TAKE_MARK R clear_done t=1797161624.315 {"meshes":0}
+§DP-NEW R Clear → meshes=0 rows=0
+  ✅ R CLEAR Clear = a new, empty model (0 element meshes, 0 active rows)  0 / 0
+§TAKE_R_VERDICT CLEAR=PASS
+§TAKE_R_FRAME walls k=0 cam=[[11.5,-14.5,7.2],[5.5,2.5,0.9]] cornersX=[630,1185,1226,788]
+§TAKE_MARK R walls_start t=1797161624.545
+§TAKE_MARK R walls_empty t=1797161627.366 {"cam":{"pos":[11.500000000000004,-14.499999999999638,7.199999999999887],"tgt":[5.5,2.5,0.9000000000000001],"fov":55,"aspect":1.7777777777777777}}
+§TAKE_MARK R walls_click2 t=1797161630.278
+§TAKE_MARK R walls_commit t=1797161630.579
+§TAKE_MARK R walls_done t=1797161632.212
+§DP-WALLS R §WALL commit rows=4 ms=15 gid=gesture-grp-1 ids=1,2,3,4 +type typeRef=5 mode=rect chain=closed verify=true rows=["GEOM_WALL","GEOM_WALL","GEOM_WALL","GEOM_WALL","GEOM_TYPE"] W="Basic Wall:Interior - Plumbing (152mm Stud)" T0=0.184
+  ✅ R WALLS the palette wall type "Basic Wall:Interior - Plumbing (152mm Stud)", a closed rectangle = 4 GEOM_WALL  §WALL commit rows=4 ms=15 gid=gesture-grp-1 ids=1,2,3,4 +type typeRef=5 mode=rect chain=closed verify=true
+§TAKE_R_VERDICT WALLS=PASS
+§TAKE_COST R step=walls ms=15
+§FILM_MORPH_TARGET cam={"pos":[11.500000000000004,-14.499999999999638,7.199999999999887],"tgt":[5.5,2.5,0.9000000000000001],"fov":55,"aspect":1.7777777777777777} box=[-0.092,-0.092,0,10.092,0.092,2.9] axis=[[-4.466243304079853e-7,-1.313372859357287e-7],[9.999999500136392,-1.313372859357287e-7]] axisPx=[[629.6,596.2],[1184.6,679.7]] facePx=[[622.2,597.4],[1189.9,683.2],[1204.9,499.2],[604.2,441.7]]
+§TAKE_MARK R morph_target t=1797161633.379 {"cam":{"pos":[11.500000000000004,-14.499999999999638,7.199999999999887],"tgt":[5.5,2.5,0.9000000000000001],"fov":55,"aspect":1.7777777777777777},"box":[-0.09200044721364975,-0.09200013428926468,0,10.091999053955078,0.09199986606836319,2.9000000953674316],"axisPx":[[629.6088867187473,596.1837768554684],[1184.6197444740883,679.6824944123792]],"facePx":[[622.2182199403056,597.3612593201864],[1189.93
+§FAM-ENTRIES [["IfcDoorType","0762 x 2032mm",true,0.914,2.108,[0,0.076,0.838,0.914],[0,2.032,2.108]],["IfcDoorType","0762 x 2032mm",true,0.914,2.108,[0,0.076,0.838,0.914],[0,2.032,2.108]],["IfcDoorType","0813 x 2420mm",true,0.965,2.496,[0,0.076,0.178,0.787,0.889,0.965],[0,0.102,2.318,2.42,2.496]],["IfcDoorType","0864 x 2032mm",true,1.016,2.108,[0,0.076,0.94,1.016],[0,2.032,2.108]],["IfcDoorType","0864 x 2032mm",true,1.016,2.108,[0,0.076,0.94,1.016],[0,2.032,2.108]],["IfcDoorType","1250mm x 2010mm",true,1.402,2.086,[0,0.076,1.326,1.402],[0,2.01,2.086]],["IfcWindowType","2800mm x 2410mm",true,2.8,2.41,[0,0.019,0.032,0.063,2.737,2.768,2.781,2.8],[0,0.019,0.032,0.063,2.347,2.378,2.391,2.41]],["IfcWindowType","4835mm x 2420mm",true,4.835,2.42,[0,0.019,0.032,0.063,4.772,4.803,4.816,4.835],[0,0.019,0.032,0.063,2.357,2.388,2.401,2.42]],["IfcWindowType","750mm x 2200mm",true,0.75,2.2,[0,0.019,0.032,0.063,0.687,0.718,0.731,0.75],[0,0.019,0.032,0.063,2.137,2.168,2.181,2.2]],["IfcWindowType","819mm x 759mm",true,0.819,0.759,[0,0.019,0.032,0.063,0.756,0.787,0.8,0.819],[0,0.019,0.032,0.063,0.696,0.727,0.74,0.759]],["IfcWindowType","819mm x 759mm",true,0.819,0.759,[0,0.01905,0.03175,0.0635,0.7555,0.78725,0.79995,0.819],[0,0.01905,0.03175,0.0635,0.6955,0.72725,0.73995,0.759]]]
+§FAM-PICK doors=6 windows=5 D={"name":"0762 x 2032mm","w":0.9139999747276306,"pw":[0,0.076,0.838,0.914],"ph":[0,2.032,2.108]} S={"name":"0864 x 2032mm","w":1.0160000324249268,"pw":[0,0.076,0.94,1.016],"ph":[0,2.032,2.108]} W={"name":"819mm x 759mm","w":0.8190000057220459,"h":0.7590000033378601}
+§TAKE_MARK R door1_start t=1797161633.389
+§TAKE_R_PLACEPX door1 {"px":[769.5202774600016,565.9078489554686],"first":1,"onCanvas":true} armed=true
+§TAKE_MARK R door1_press t=1797161636.494
+§TAKE_MARK R door1_done t=1797161638.847 {"line":"§PALETTE-DOOR commit gid=gesture-grp-2 ids=6,7,8,9 rows=GEOM_INSERT+GEOM_CUT+GEOM_LINK+GEOM_TYPE type=new#9 entry=p9e77a7cd449884b6 \"0762 x 2032mm\" from=Duplex target=#1 rot=90 centre=2.999,0.000,1.05"}
+§FAM-PLACE p9e77a7cd449884b6 door1 at 3 → §PALETTE-DOOR commit gid=gesture-grp-2 ids=6,7,8,9 rows=GEOM_INSERT+GEOM_CUT+GEOM_LINK+GEOM_TYPE type=new#9 entry=p9e77a7cd449884b6 "0762 x 2032mm" from=Duplex 
+§TAKE_COST R step=door1 ms=20
+§TAKE_MARK R door2_start t=1797161638.852
+§TAKE_R_PLACEPX door2 {"px":[995.110867577943,595.8856196914506],"first":1,"onCanvas":true} armed=true
+§TAKE_MARK R door2_press t=1797161641.944
+§TAKE_MARK R door2_done t=1797161645.907 {"line":"§PALETTE-DOOR commit gid=gesture-grp-3 ids=10,11,12 rows=GEOM_INSERT+GEOM_CUT+GEOM_LINK type=#9 entry=p9e77a7cd449884b6 \"0762 x 2032mm\" from=Duplex target=#1 rot=90 centre=6.999,0.000,1.054 void={\"c1\""}
+§FAM-PLACE p9e77a7cd449884b6 door2 at 7 → §PALETTE-DOOR commit gid=gesture-grp-3 ids=10,11,12 rows=GEOM_INSERT+GEOM_CUT+GEOM_LINK type=#9 entry=p9e77a7cd449884b6 "0762 x 2032mm" from=Duplex target=#1 ro
+§TAKE_COST R step=door2 ms=22
+  ✅ R DOORS two doors of one palette door type "0762 x 2032mm" into the south wall, each TYPE/INSERT + CUT + LINK, the hole cut  [6,10]
+§TAKE_R_VERDICT DOORS=PASS
+§TAKE_MARK R flex_start t=1797161647.479
+§TAKE_MARK R flex_field t=1797161647.982 {"field":{"x":492,"y":957,"w":70,"h":26}}
+§TAKE_MARK R flex_typed t=1797161648.716 {"field":{"x":492,"y":957,"w":70,"h":26},"stat":"Width (overall) of #6: 0.914 → 1.114 (one signed row, Ctrl+Z undoes it)","toast":null}
+§TAKE_MARK R flex_done t=1797161650.364
+§FAM-FLEX §PARAM commit row=13 fid=6 path=w 0.914→1.114 ms=30 touched=2 incremental=true openings=1 fillings=0 before={"w":0.9140000343322754,"h":2.1080000846598956,"kw":0,"pw":[0,0.076,0.838,0.914],"pz":[0,2.032,2.108],"hash":"195066d0:166"} after={"w":1.1140000820159912,"h":2.1080000846598956,"kw":0,"pw":[0,0.076,1.038,1.114],"pz":[0,2.032,2.108],"hash":"8292033a:166"} edgeRay true→false
+  ✅ R FLEX w=1.114 on D1 = ONE GEOM_PARAM; frame planes kept; overall w = typed; the hole follows (ray at the new edge solid → open) (F12)  {"rows":1,"pw":[[0,0.076,0.838,0.914],[0,0.076,1.038,1.114]],"w":1.1140000820159912,"ray":[true,false]}
+§TAKE_R_VERDICT FLEX=PASS
+§TAKE_COST R step=flex ms=30
+§TAKE_MARK R undo_start t=1797161650.367
+§TAKE_MARK R undo_done t=1797161650.930 {"w":0.9140000343322754}
+§TAKE_MARK R redo_done t=1797161653.745 {"w":1.1140000820159912}
+§FAM-UNDO hash before=195066d0:166 after=8292033a:166 undo=195066d0:166 redo=8292033a:166 w 0.914 → 0.914 → 1.114
+  ✅ R UNDO Ctrl+Z → D1 byte-identical to the source door; Ctrl+Y → the flexed door (F10, F12)  ["195066d0:166","195066d0:166","8292033a:166","8292033a:166"]
+§TAKE_R_VERDICT UNDO=PASS
+§TAKE_MARK R refuse_start t=1797161653.745
+§TAKE_MARK R refuse_field t=1797161653.948 {"field":{"x":492,"y":957,"w":70,"h":26}}
+§TAKE_MARK R refuse_typed t=1797161654.449 {"field":{"x":492,"y":957,"w":70,"h":26},"stat":"⛔ w = 0.1 leaves no room: its kept bands alone are 0.152 m","toast":{"x":752.4375,"y":1004.453125,"w":415.125,"h":39.546875}}
+§TAKE_MARK R refuse_done t=1797161656.694
+§FAM-REFUSE §PARAM-REFUSE reason=family-too-small fid=6 path=w value=0.1 why=w = 0.1 leaves no room: its kept bands alone are 0.152 m (nothing committed)
+  ✅ R REFUSE w=0.1 → family-too-small, named, 0 rows (F13)  §PARAM-REFUSE reason=family-too-small fid=6 path=w value=0.1 why=w = 0.1 leaves no room: its kept bands alone are 0.152 m (nothing committed)
+§TAKE_R_VERDICT REFUSE=PASS
+§FAM-SIBLING "0762 x 2032mm" flexed to w=1.0160000324249268: {"w":[0,0.076,0.94,1.016],"h":[0,2.032,2.108]} vs "0864 x 2032mm" {"w":[0,0.076,0.94,1.016],"h":[0,2.032,2.108]} source={"w":[0,0.076,0.838,0.914],"h":[0,2.032,2.108]}
+  ✅ R SIBLING "0762 x 2032mm" flexed to the overall width of "0864 x 2032mm" lands on its planes (w and h, ≤1e-4) (F14)  {"flexed":{"w":[0,0.076,0.94,1.016],"h":[0,2.032,2.108]},"sibling":{"w":[0,0.076,0.94,1.016],"h":[0,2.032,2.108]},"sw":1.0160000324249268,"source":{"w":[0,0.076,0.838,0.914],"h":[0,2.032,2.108]}}
+§TAKE_R_VERDICT SIBLING=PASS
+§TAKE_MARK R type_start t=1797161657.097
+§TAKE_MARK R tnew_field t=1797161657.548 {"field":{"x":252,"y":957,"w":112,"h":26}}
+§TAKE_MARK R tnew_typed t=1797161662.260 {"field":{"x":252,"y":957,"w":112,"h":26},"stat":"new type \"Wide 0762 x 2032mm\" (1.114 × 2.108) — #6 moved to it (one gesture, Ctrl+Z undoes it)","toast":null}
+§TAKE_MARK R tw2_field t=1797161662.967 {"field":{"x":252,"y":957,"w":112,"h":26}}
+§TAKE_MARK R tw2_typed t=1797161663.715 {"field":{"x":252,"y":957,"w":112,"h":26},"stat":"Type Wide 0762 x 2032mm: w 1.114 → 1.214 — 1 of 1 element(s) follow (one signed row, Ctrl+Z undoes it)","toast":null}
+§TAKE_MARK R tw2_done t=1797161664.867 {"d1":1.2139999866485596,"d2":0.9139995574951172}
+§TAKE_MARK R retype_start t=1797161669.098 {"retype":{"x":372,"y":957,"w":112,"h":26}}
+§TAKE_MARK R retype_done t=1797161670.264 {"set":{"sel":10,"key":"14","name":"Wide 0762 x 2032mm","members":[6]}}
+§TAKE_MARK R click_done t=1797161673.633 {"stat":"selected feature #6 · type \"Wide 0762 x 2032mm\": 1 other member highlighted","statRect":null,"sel":6}
+§TAKE_R_CLICK D1 px={"px":[710.5626415114436,551.721893199116],"first":6,"onCanvas":true} c1=[693.0352397518177,558.8665383116353] selected=6 stat="selected feature #6 · type \"Wide 0762 x 2032mm\": 1 other member highlighted"
+§TAKE_MARK R tw4_field t=1797161674.084 {"field":{"x":252,"y":957,"w":112,"h":26}}
+§TAKE_MARK R tw4_typed t=1797161674.867 {"field":{"x":252,"y":957,"w":112,"h":26},"stat":"Type Wide 0762 x 2032mm: w 1.214 → 1.314 — 2 of 2 element(s) follow (one signed row, Ctrl+Z undoes it)","toast":null}
+§FAM-TYPE §FAMILY-TYPE duplicate type=#14 name="Wide 0762 x 2032mm" cls=IfcDoorType from=type #9 "0762 x 2032mm" w=1.114 h=2.1080000400543213 fid=6 rows=GEOM_TY | §TYPE-EDIT key=14 n=1 follow=1 ms=27 checkMs=1 row=17 path=w 1.114→1.214 checked=1 (one GEOM_TYPE_OVERRIDE row, one Ctrl+Z) | §TYPE-RETYPE key=14 rows=1 fids=10 moved=2 ms=28 gid=gesture-grp-7 (one gesture, one Ctrl+Z) | §TYPE-EDIT key=14 n=2 follow=2 ms=26 checkMs=0 row=19 path=w 1.214→1.314 checked=2 (one GEOM_TYPE_OVERRIDE row, one Ctrl+Z) d1=1.1140000820159912,1.2139999866485596,1.313999891281128 d2=0.9139995574951172,1.2139997482299805,1.314000129699707
+  ✅ R TYPE new=Wide 0762 x 2032mm (GEOM_TYPE + GEOM_RETYPE), w=1.214 on it → D1 follows, D2 (old type) unchanged; D2 retyped → 1.214; w=1.314 → D1 AND D2, one row (F15)  {"t1":["GEOM_TYPE","GEOM_RETYPE","GEOM_PARAM"],"d1":[1.2139999866485596,1.313999891281128],"d2":[0.9139995574951172,1.2139997482299805,1.314000129699707]}
+§TAKE_R_VERDICT TYPE=PASS
+§TAKE_COST R step=type ms=26
+§TAKE_MARK R set_hold_start t=1797161674.878 {"set":{"set":{"sel":6,"key":"14","name":"Wide 0762 x 2032mm","members":[10]},"em":4862464,"ol":16758605,"sel":6},"stat":"Type Wide 0762 x 2032mm: w 1.214 → 1.314 — 2 of 2 element(s) follow (one signed row, Ctrl+Z undoes it)"}
+§TAKE_MARK R set_hold_end t=1797161678.096 {"set":{"set":{"sel":6,"key":"14","name":"Wide 0762 x 2032mm","members":[10]},"em":4862464,"ol":16758605,"sel":6}}
+§FAM-SET start={"set":{"sel":6,"key":"14","name":"Wide 0762 x 2032mm","members":[10]},"em":4862464,"ol":16758605,"sel":6} end={"set":{"sel":6,"key":"14","name":"Wide 0762 x 2032mm","members":[10]},"em":4862464,"ol":16758605,"sel":6} held_s=3.22 retypeSet={"sel":10,"key":"14","name":"Wide 0762 x 2032mm","members":[6]}
+  ✅ R SET right after the type edit D1 is selected and its type's other door D2 is lit amber (window.__familySet, emissive 0x4a3200, outline 0xffb74d), at the start AND the end of a ≥ 2.5 s hold (§0.5)  [{"set":{"sel":6,"key":"14","name":"Wide 0762 x 2032mm","members":[10]},"em":4862464,"ol":16758605,"sel":6},{"set":{"sel":6,"key":"14","name":"Wide 0762 x 2032mm","members":[10]},"em":4862464,"ol":16758605,"sel":6}]
+§TAKE_R_VERDICT SET=PASS
+§TAKE_MARK R win_start t=1797161678.695
+§TAKE_R_PLACEPX win {"px":[955.3796912495026,587.0814960962065],"first":3,"onCanvas":true} armed=true
+§TAKE_MARK R win_press t=1797161681.775
+§TAKE_MARK R win_done t=1797161683.608 {"line":"§PALETTE-DOOR commit gid=gesture-grp-9 ids=20,21,22,23 rows=GEOM_INSERT+GEOM_CUT+GEOM_LINK+GEOM_TYPE type=new#23 entry=p35becc13a6432c3c \"819mm x 759mm\" from=Duplex target=#3 rot=90 centre=5.001,6.000"}
+§FAM-PLACE p35becc13a6432c3c win at 5 → §PALETTE-DOOR commit gid=gesture-grp-9 ids=20,21,22,23 rows=GEOM_INSERT+GEOM_CUT+GEOM_LINK+GEOM_TYPE type=new#23 entry=p35becc13a6432c3c "819mm x 759mm" from=Du
+§TAKE_COST R step=window ms=17
+§TAKE_MARK R winflex_start t=1797161685.147
+§TAKE_MARK R winw_field t=1797161685.597 {"field":{"x":492,"y":957,"w":70,"h":26}}
+§TAKE_MARK R winw_typed t=1797161686.338 {"field":{"x":492,"y":957,"w":70,"h":26},"stat":"Width (overall) of #20: 0.819 → 1.019 (one signed row, Ctrl+Z undoes it)","toast":null}
+§TAKE_MARK R winh_field t=1797161687.048 {"field":{"x":492,"y":957,"w":70,"h":26}}
+§TAKE_MARK R winh_typed t=1797161687.782 {"field":{"x":492,"y":957,"w":70,"h":26},"stat":"Height (overall) of #20: 0.759 → 0.859 (one signed row, Ctrl+Z undoes it)","toast":null}
+§TAKE_MARK R winflex_done t=1797161689.327
+§FAM-WINDOW "819mm x 759mm" §PARAM commit row=24 fid=20 path=w 0.819→1.019 ms=18 touched=2 incremental=true openings=1 fillings=0 | §PARAM commit row=25 fid=20 path=h 0.759→0.859 ms=17 touched=2 incremental=true openings=1 fillings=0 before={"w":0.819000244140625,"h":0.7590000033378601,"kw":0,"pw":[0,0.019,0.032,0.063,0.756,0.787,0.8,0.819],"pz":[0,0.019,0.032,0.063,0.696,0.727,0.74,0.759],"hash":"ac9eae01:238"} after={"w":1.0190000534057617,"h":0.859000027179718,"kw":0,"pw":[0,0.019,0.032,0.063,0.956,0.987,1,1.019],"pz":[0,0.019,0.032,0.063,0.796,0.827,0.84,0.859],"hash":"b371f332:238"} rays [true,true]→[false,false]
+  ✅ R WINDOW the palette window "819mm x 759mm": w=1.019 and h=0.859 (one row each); frame planes kept on both axes; the hole follows on both (rays solid → open) (F12)  {"w":1.0190000534057617,"h":0.859000027179718,"pw":[[0,0.019,0.032,0.063,0.756,0.787,0.8,0.819],[0,0.019,0.032,0.063,0.956,0.987,1,1.019]],"pz":[[0,0.019,0.032,0.063,0.696,0.727,0.74,0.759],[0,0.019,0.032,0.063,0.796,0.827,0.84,0.859]],"rays":[[true,true],[false,false]]}
+§TAKE_R_VERDICT WINDOW=PASS
+§TAKE_COST R step=window-w ms=18
+§TAKE_COST R step=window-h ms=17
+§DP-SIGNED R verify={"ok":true,"len":25,"tip":"d13525575aac21631e68300425e5e7306cfcd3f9e04231bb6ba09812178cfe2d","lastId":25} rows=25
+  ✅ R SIGNED the whole op-log verifies after the family chain (F10)  {"ok":true,"len":25,"tip":"d13525575aac21631e68300425e5e7306cfcd3f9e04231bb6ba09812178cfe2d","lastId":25}
+§TAKE_R_VERDICT SIGNED=PASS
+§TAKE_MARK R export_start t=1797161689.926
+§TAKE_MARK R export_done t=1797161692.609 {"file":"bonsai_model.ifc","bytes":48040}
+§TAKE_R_EXPORT file=/home/red1/.cache/film_long_march/work_p3/takeR/dl/bonsai_model.ifc bytes=48040 wall_s=0.87
+§FAM-EXPORT file=/home/red1/.cache/film_long_march/work_p3/takeR/dl/bonsai_model.ifc doorTypes=["'Wide 0762 x 2032mm'"] d1={"oh":2.108,"ow":1.314} d2={"oh":2.108,"ow":1.314} window={"oh":0.859,"ow":1.019}
+  ✅ R EXPORT IfcDoorType "Wide 0762 x 2032mm" (the palette type, now unused, is not written); D1 / D2 OverallWidth 1.314 at height 2.108; the window OverallWidth / OverallHeight 1.019 / 0.859 (F11)  {"types":["'Wide 0762 x 2032mm'"],"x1":{"oh":2.108,"ow":1.314},"x2":{"oh":2.108,"ow":1.314},"xw":{"oh":0.859,"ow":1.019}}
+§TAKE_R_VERDICT EXPORT=PASS
+§TAKE_MARK R close_start t=1797161693.260
+§TAKE_MARK R close_end t=1797161696.311 {"d1w":1.313999891281128}
+§TAKE_R_CLOSE D1 w=1.3140 cam end={"pos":[3.7988197541393065,-3.9999999999999365,1.4999999999999973],"tgt":[2.9988197541393067,0,1.15],"fov":55,"aspect":1.7777777777777777}
+§TAKE_R_OUTSIDE requests=1 hosts=["https://objectstorage.ap-kulai-2.oraclecloud.com"]
+§TAKE_R_ERRORS page=0 
+§TAKE R frames=4672 span_s=88.1 marks=59 keys=81
+§TAKE_R_RESULT 14 PASS / 0 FAIL

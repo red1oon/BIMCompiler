@@ -1,0 +1,28 @@
+§CUES beats=27 voiced=20 cut=[] verdicts={'ADD': True, 'OTHER': True, 'CLEAR': True, 'WALLS': True, 'DOORS': True, 'FLEX': True, 'UNDO': True, 'REFUSE': True, 'SIBLING': True, 'TYPE': True, 'SET': True, 'WINDOW': True, 'SIGNED': True, 'EXPORT': True}
+§CUE 0a still  | F: Revit is known for families: a door you resize, and it stays a door. Is that something only Revit can do? | proof: the question
+§CUE 0b morph  |  | proof: §FILM_MORPH + take R walls_commit / door1 window
+§CUE 0c card prior_red | M: This was the wall: our one red row. | proof: Part II card 17a (built)
+§CUE 1 card ch |  | proof: -
+§CUE 2 app R | M: Two doors of one type from your own model, in a wall drawn with its wall type. | proof: §PALETTE-ADD + §DP-WALLS + §FAM-PLACE ×2
+§CUE 3 app R | F: Type a new width: the frame keeps its size, the leaf and the hole follow. | proof: §FAM-FLEX (F12)
+§CUE 4 app R | M: One row, one undo, back to the very same door. | proof: §FAM-UNDO hash equal (F10)
+§CUE 5 app R | M: A size the door cannot take is refused, with the reason. | proof: §FAM-REFUSE family-too-small (F13)
+§CUE 6 card ch |  | proof: -
+§CUE 7 card rule | F: No one drew a family. The rule is read off the door itself: stretch only where nothing crosses. | proof: §FAM-FLEX / §FAM-SIBLING planes + census.log (F14)
+§CUE 8 card sibling | M: Made as wide as the model's own wider door, it lands on that door exactly. | proof: §FAM-SIBLING (F14)
+§CUE 9 card ch |  | proof: -
+§CUE 10a app R | F: Save that size as a new type. | proof: §FAMILY-TYPE duplicate (§FAM-TYPE, F15)
+§CUE 10b app R | M: Edit the type: its door follows, and the other door keeps its size. | proof: §FAM-TYPE d1 W2, d2 unchanged (F15)
+§CUE 10c app R | F: Give the other door that type. | proof: §TYPE-RETYPE + §FAM-TYPE d2 W2 (F15)
+§CUE 10d app R | M: Now one change moves every door of the type, and the whole set is lit. | proof: §FAM-TYPE t4 one row, both W4 (F15) + §FAM-SET amber (§0.5)
+§CUE 11a app R | M: Windows too: the frame stays, the glass and the hole grow. | proof: §FAM-WINDOW w (F12)
+§CUE 11b app R | F: And taller, the same way. | proof: §FAM-WINDOW h (F12)
+§CUE 11c app R | F: Not only doors: furniture from the same model stretches by the same rule. | proof: §FAM-OTHER (F16), shot before Clear on the opened Duplex
+§CUE 12 card ch |  | proof: -
+§CUE 13 app R | M: The file carries the new type, and every door and window at its new size. | proof: §FAM-EXPORT (F11)
+§CUE 14 card prior_green | F: The wall had a door in it after all. | proof: take R verdicts FLEX REFUSE SIBLING TYPE (F12–F15)
+§CUE 14b card progress | M: Until now, only the walls had types. / M: Now the parts inside them do too: the doors and windows of your own models become families you can size. / M: What is left reuses what is proven. | proof: Row 1 Parts I–II; Row 2 F12/F15/F16 (§FAM-FLEX §FAM-TYPE §FAM-OTHER); census.log §FILM_CENSUS; Row 3 MODELLER_MASTER §LONG-MARCH PRIORITY (our plan)
+§CUE 15 card honest | M: What it does not do yet is on the screen. | proof: SPEC_DESIGNER_PARITY §6 must-NOT
+§CUE 16 closing  |  | proof: take R close_start..close_end, then the still
+§CUE 17 card trial | M: Still on trial. Testers are welcome. | proof: house style
+§CUE 17b card last |  | proof: house style
