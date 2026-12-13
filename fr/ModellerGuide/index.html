@@ -6283,8 +6283,9 @@ everything you drew, placed or cut:</p>
 SampleCastle's 3,225 come back as 3,225 (about 26 MB).</p>
 <p><strong>Not in the file yet:</strong> materials and colours, property sets, and the storey/space structure. It carries the
 building's real shapes and openings, not yet a fully furnished IFC.</p>
-<p>The console line after an IFC export counts <code>walls=</code> only for Sketch → Extrude solids, so it can read
-<code>walls=0</code> on a full file; the byte count it prints is the one to trust.</p>
+<p>The status line after an IFC export (<code>IFC exported walls=4 openings=1 24832 bytes</code>) counts only the walls and
+openings you drew, so on an opened building it can read <code>walls=0</code> even though the file is full: the byte count is
+the one to trust.</p>
 <h3 id="bcf-share-an-issue">BCF — share an issue<a class="headerlink" href="#bcf-share-an-issue" title="Permanent link">&para;</a></h3>
 <p>Pick <strong>Export ▸ BCF issue</strong> to export your current view as a <strong>BCF 2.1</strong> file (<code>.bcfzip</code>) — the open
 buildingSMART format for exchanging issues between BIM tools. The export carries your live camera
