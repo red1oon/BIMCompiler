@@ -277,6 +277,19 @@ outline that does not close, crosses itself or has no area is refused with the r
 
 On export it is an `IfcRoof` with its type (HIP_ROOF, GABLE_ROOF, SHED_ROOF). Non-convex roofs are not supported.
 
+### Room — a room and its area from your walls
+*Commits one `GEOM_SLAB` row of kind room; it leaves the file as an `IfcSpace`.*
+
+1. Draw a closed chain of walls (a rectangle, or a polyline closed on its first point).
+2. Tap **Slab**, turn the kind button to **Room** and the shape to **Pick walls**.
+3. Click one of the walls. The room fills the inside of the chain — up to the walls' inner faces — and stands as
+   high as the lowest wall (or type a height first). The status line shows its area.
+
+![A room picked from an L-shaped chain of walls: the light green volume inside the wall faces, its area in the status line](img/modeller/room-pick.png)
+
+On export each room is an `IfcSpace` in the building with its **NetFloorArea** (Qto_SpaceBaseQuantities); another
+tool reading the file finds the rooms and their areas. A chain that does not close is refused.
+
 ### Copy into wall — a door or window with its own opening
 *Commits ONE gesture: `GEOM_INSERT` (the copy) + `GEOM_CUT` (its opening) + `GEOM_LINK` (the copy belongs to the wall).*
 
@@ -430,6 +443,31 @@ restores it.
 
 ---
 
+### Section — cut the view
+*A view, not an edit: nothing is written and there is nothing to undo.*
+
+1. Tap **Section**. It cycles **Plan** (a horizontal cut 1 m above the floor most of the model stands on) →
+   **Section X** → **Section Y** → **Off**.
+2. Type a position (m) in the field beside it and press **Enter** to move the cut.
+
+Everything beyond the cut is not drawn, and a click never picks it: the click goes through to what you see. Walls you
+draw while the cut is on are cut too. **Off** brings the whole model back as it was.
+
+![A plan cut of Duplex: the upper floor and roof are not drawn; the ground-floor walls show cut at 1 m](img/modeller/section-plan.png)
+
+### Schedule — a table you can edit
+*A cell edit is the same one-row change as typing on the element (`GEOM_PARAM` or `GEOM_RETYPE`), with the same refusals.*
+
+Tap **Schedule**: a table of the model's doors, windows and drawn walls — their type and sizes (doors and windows:
+w and h; walls: t and h). Click a row to select its element.
+
+- Type a new value in a size cell and press **Enter**: the element changes exactly as if you had typed `w=…` (or
+  `h=…`) on it. A refused value is named in the status line and the cell goes back. **Esc** cancels.
+- Pick another type in the type cell: the element moves to it (the **Change type** list's own action).
+- **Ctrl+Z** undoes a cell edit like any other; the table follows.
+
+![The schedule: doors, windows and drawn walls with their types and sizes; a wall's height edited in its cell](img/modeller/schedule.png)
+
 ## Change what you placed — dimensions and types
 
 Every change below is **one signed row** in the history and **one Ctrl+Z**, however many elements it moves.
@@ -507,6 +545,29 @@ Measured on Duplex (headless test machine): a size change lands in about 60 ms, 
 On export each door keeps its type (`IfcDoorType`) and carries its new `OverallWidth` / `OverallHeight`.
 
 ---
+
+### Railings that grow — more balusters, not wider gaps
+*A length change is one `GEOM_PARAM` row, the same as a door's width.*
+
+Some parts are made of repeated pieces: a railing's balusters, set at one spacing along its length. Make such a part
+longer and it gets **more pieces at the same spacing** — each one a copy of the railing's own first baluster — instead
+of one gap stretching. Its rails grow by the door rule above; its end posts keep their place at the ends.
+
+1. Select the railing (a level guard rail of an opened model, e.g. Clinic's).
+2. Type `w=2.1` (its new overall length) in the `h=3.2` field and press **Enter**. The status line says how many
+   pieces it now holds: `repeated pieces 13 → 17 at the same pitch`.
+3. **Ctrl+Z** puts the railing back exactly. Copy it (**Ctrl+C**, **Ctrl+V**, click) and the copy grows by the same rule.
+
+![A railing typed 0.5 m longer: four more balusters at the same spacing, the rails longer, the posts at the ends](img/modeller/family-count.png)
+
+**How the rule is found.** The Modeller splits the part into its pieces and looks for three or more that are exact
+copies of each other in a row at one spacing. It never reads what kind of part it is (a switchboard's stacked panels
+multiply on its height the same way). The first piece keeps its distance from the start; the leftover of less than
+one spacing goes to the end.
+
+**Refused, with the reason and nothing written:** a length that would keep fewer than two pieces (it names the least
+length); a stair railing — its handrail slopes, so lengthening it along the floor would bend it (Duplex's guard
+rails are stair rails).
 
 ## Transform
 
@@ -669,6 +730,13 @@ gridline, while the wall under it moves with it in the same step. Undo restores 
 3. Click where the copy goes. It lands with its centre on the snapped point and is selected, ready to move.
 
 A copy is the element **as it is now**: its later moves, stretches and grid drags come with it, not just the shape it was first inserted with. Copying a wall brings the doors and windows it hosts and the holes they sit in. The pasted door belongs to the pasted wall, so moving the copy drags its door the way the original does. One **`Ctrl+Z`** removes the whole paste. If the copy lands on something, the conformity check reports the overlap in red or orange, as it does after a move.
+
+#### Drawn walls
+Copy & paste works on walls you drew too: select them (shift-click or a box), **Ctrl+C**, **Ctrl+V**, click. The
+copies keep their **type** (so a later type edit moves them as well), the doors and windows copied into them come
+along with their holes, and the pasted door belongs to the pasted wall. One **Ctrl+Z** removes the whole paste.
+
+![Four walls with their door, pasted 12 m to the side: same type, the door in its own hole](img/modeller/wall-copy.png)
 
 ### Add a bay (repeating-bay buildings)
 A farm or industrial shed is lengthened by whole bays. When the building type in force allows it (*Element defaults ▸ `building.type`*, e.g. **Farming Shed**), the **2D Drawings** panel shows a row **Add a bay (Farming Shed)** with the buttons **at <first grid line>** and **at <last grid line>**. One click copies the typical bay **as it is** (frame, side walls, purlins, sheets, and any opening, door or window it holds) one bay on, moves everything beyond it one bay further (hosted doors ride their walls), stretches the full-length members and sheets by one bay, and adds the new grid line. The panel shows the cost of the change (copies as added, stretched members as changed). It is one step in the history, so **`Ctrl+Z`** undoes it. Fans are not copied: their number is sized for the airflow, not repeated per bay. See [2D Drawings → BIM](DXF2BIMGuide.md) for converting the drawings first.
