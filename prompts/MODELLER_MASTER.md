@@ -168,9 +168,32 @@ resume."*)**
   ModellerGuide "Door and window sizes" + 2 pictures (`scripts/guide/modeller_family_shots.js`). **Film Part III: GATE MET, STORYBOARD v1 written
   (FILM_REVIT_LONG_MARCH.md: battle-scene opening "Scale the Great Wall" + a computed morph to the drawn wall with its door, owner 2026-12-13) —
   building it = the owner's go.**
-  **Next after the film, in order:** (c) the COUNT rule kind (pieces that multiply with size: railings, curtain-wall mullions, stair treads — on
-  `GEOM_ARRAY formula`); (e) round parts (fittings: a diameter rule, the DXF2BIM `parametric(profile, params)` entries); (f) furniture / columns /
-  beams in the palette (SPEC_PALETTE_LIBRARY P4 / P5); (g) why the opened Duplex seeds no structural insert with its own mesh (§0.4).
+  **✅ FILM PART III BUILT 2026-12-13** (`~/Videos/Revit_The_Long_March_Part_III_EN_v1_2026-12-13.mp4`, 2:35, BIMCompiler #1907; take R 14/0, every film
+  check PASS) after bim-ootb #3984 (the family SET is seen: selecting a typed door lights its type's other members amber; W-FAMILY-TYPE T9).
+- **▶ §PART-IV HANDOFF — "resume modeller" starts HERE (owner 2026-12-13: "Wrap up for a larger challenge in new session for part IV").**
+  **The challenge = the COUNT rule kind**, Revit's other half of a family: a part whose PIECES multiply as it grows (a railing's balusters, a
+  curtain wall's mullions, a stair's treads), next to the stretch rule shipped in Parts III (#3982–#3984). Film: Part IV "the railing that grows".
+  **Measured evidence (2026-12-13, `scripts/family_repeat_census.py` on bim-ootb buildings/Duplex_extracted.db; re-run it to see the full table — logs are git-ignored):**
+  "Railing:1100mm Guard Rail" = 64 connected pieces, of which **57 balusters at a regular 0.125 m pitch** (29 × 0.025 × 0.025 × 1.016 and 28 × … × 1.06,
+  along y); "Railing:900mm Handrail Only" = 1 piece (nothing to count); both Duplex stairs (IfcStairFlight / IfcMember) = 1 piece each (treads are NOT
+  separable: a stair needs another method — out of the first spike); Duplex windows: no glazing bars; Sofa 3 cushions at 0.191 (a weak case); bed
+  legs 4 at the corners (not an array: the probe's pitch list shows it). So the railing is the spike's case.
+  **Spike plan (spec first: bim-ootb `prompts/SPEC_PARAMETRIC_FAMILY.md` §1, to write at resume):** (1) rule, class-blind like §0: split the mesh into
+  connected pieces; a COUNT group = ≥ 3 pieces of one shape (extents ≤ 1e-4) at one pitch along one axis; the rest = the stretch part (rails) that the
+  §0 rule handles; (2) `w=` (length) stretches the rails AND re-derives the count = the pieces that fit at the source pitch (pitch kept, the end gaps
+  as measured) — new pieces are copies of the source piece (no invented geometry); (3) reuse `GEOM_ARRAY formula` (bonsai_kernel_worker.js ~704-740)
+  only if it fits host-side inserts — else the count runs in `family_flex.js` beside `flex()`; (4) one GEOM_PARAM row, Ctrl+Z byte-exact; types (§0.2)
+  carry it unchanged. **Witness W-FAMILY-COUNT** (RED on main = today's stretch, which stretches the balusters' gap instead of adding balusters):
+  C1 piece count = floor(...) by the measured pitch, C2 every baluster the source's shape (extents), C3 pitch kept ≤1e-4, C4 rails stretched by the
+  §0 rule, C5 undo, C6 a size below one pitch refused. Then the railing must be PLACEABLE (it is not a door: no opening; the palette lists no railing
+  today → P7 of SPEC_PALETTE_LIBRARY, or Copy/Insert of the model's own railing).
+  **Open at resume (ask ONE at a time):** (1) the railing first (recommended: the measured case) — or curtain walls (no Duplex evidence: needs a model
+  with mullions; Hospital / SampleCastle not measured yet: run the probe on them FIRST); (2) count from the pitch (pieces added at the source pitch,
+  recommended) or a fixed count with the pitch stretched (Revit offers both: "fixed distance" vs "fixed number").
+  **Found while filming, not chased (Modeller lane):** typing in the type field froze the page's frames for ~3.2 s in take R (beat 10a was cut there;
+  the film's BUILD RESULT names it) — measure with a §-line before any fix.
+  **Also next, after Part IV, in order:** round parts (fittings: a diameter rule, the DXF2BIM `parametric(profile, params)` entries); furniture / columns /
+  beams in the palette (SPEC_PALETTE_LIBRARY P4 / P5); why the opened Duplex seeds no structural insert with its own mesh (§0.4); depth `d=` (~1 h).
 
 **▶ Next, in order (closeout 2026-12-13; the superseded "Next" list of 2026-12-12/13 is in git history of this file, commit before this one):**
 **State:** film Part I v1 BUILT (`~/Videos/Revit_The_Long_March_Part_I_EN_v1_2026-12-13.mp4`, 2:03, BIMCompiler #1896); Part II objective

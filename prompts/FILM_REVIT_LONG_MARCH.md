@@ -9,6 +9,8 @@ Read the log after every run.
 ```
 
 ## ▶ RESUME HERE — "resume film" (2026-12-13, after Part III v1)
+**Part IV (owner 2026-12-13: "Wrap up for a larger challenge in new session for part IV") = "the railing that grows"**, gated on the COUNT rule
+(MODELLER_MASTER ▶ §PART-IV HANDOFF: Duplex's guard rail = 57 balusters at a 0.125 m pitch, measured). Nothing of Part IV is claimed until W-FAMILY-COUNT is green.
 **Part III "Scale the Great Wall" v1 is BUILT** (`~/Videos/Revit_The_Long_March_Part_III_EN_v1_2026-12-13.mp4` + `_phone`, 2:35; builder `scripts/film_long_march_p3/`; record: §PART III BUILD RESULT v1 at the end of this file). The trilogy is complete; awaiting red1's one viewing. Earlier status, kept:
 **Part III "The Great Wall": GATE MET + STORYBOARD v1 written 2026-12-13** (§PART III STORYBOARD v1 below) — ready to build on the owner's go. **Part II v1 is BUILT** (`~/Videos/Revit_The_Long_March_Part_II_EN_v1_2026-12-13.mp4` + `_phone`, 2:06; builder `scripts/film_long_march_p2/`;
 record: §PART II BUILD RESULT v1 below). Awaiting red1's one viewing. Part I v1 stands (`…_Part_I_EN_v1_2026-12-13.mp4`); its Hospital snap teaser
