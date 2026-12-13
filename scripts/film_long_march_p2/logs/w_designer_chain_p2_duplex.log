@@ -1,0 +1,76 @@
+═══ W-DESIGNER-CHAIN-A — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=0 waitedMs=6053
+§DP-SETUP A bldg=Duplex elements=196 clear ground 13,-23 model door=44
+§DP-PALETTE A §PALETTE-ADD model=Duplex entries=27 new=27 byClass={"IfcRoofType":1,"IfcWallType":8,"IfcCoveringType":1,"IfcSlabType":5,"IfcDoorType":6,"IfcWindowType":6} greyed={"entry-no-opening":1} skipped={} meshVerts=2534 store=27 byClass={"IfcWallType":8,"IfcSlabType":5,"IfcCoveringType":1,"IfcRoofType":1,"IfcDoorType":6,"IfcWindowType":6} W={"name":"Basic Wall:Interior - Plumbing (152mm Stud)","t":0.184,"layers":3,"h":2.900000095} D={"name":"0762 x 2032mm","opening":[0.762,2.032],"verts":166}
+  ✅ A PALETTE Add types: the model's wall types (layer sets, Σ layers) and door types (real mesh + opening) are palette entries (F7)  byClass={"IfcWallType":8,"IfcSlabType":5,"IfcCoveringType":1,"IfcRoofType":1,"IfcDoorType":6,"IfcWindowType":6} W=Basic Wall:Interior - Plumbing (152mm Stud) D=0762 x 2032mm
+§DP-NEW A Clear → meshes=0 rows=0 (§KRN_CHAIN verify OK len=232 tip=b83af54fa4fb…)
+§DP-WALLS A §WALL commit rows=4 ms=91 gid=gesture-grp-1 ids=1,2,3,4 +type typeRef=5 mode=rect chain=closed verify=true rows=["GEOM_WALL","GEOM_WALL","GEOM_WALL","GEOM_WALL","GEOM_TYPE"] gids=1 §PALETTE-USE entry=p8690091134220af8 name="Basic Wall:Interior - Plumbing (152mm Stud)" from=Duplex type=#5 thickness=0.184 height=2.900000095 walls=4 (first use: the type row written with its walls)
+  ✅ A WALLS the palette wall type "Basic Wall:Interior - Plumbing (152mm Stud)" + a closed rectangle = 4 GEOM_WALL + 1 GEOM_TYPE in ONE gesture; the type row names the source model; each wall Σ layers = 0.184 m thick (≤1e-5) (F1, F7)  5 rows; source={"model":"Duplex","layer_set":"Basic Wall:Interior - Plumbing (152mm Stud)","type_name":"Basic Wall:Interior - Plumbing (152mm Stud)","palette":"p8690091134220af8"} thin=[0.184,0.184,0.184,0.184]
+§DP-COST A step=walls ms=91 bldg=Duplex elements=196
+§DP-DOOR A palette entry=p9e77a7cd449884b6 "0762 x 2032mm" §PALETTE-DOOR commit gid=gesture-grp-2 ids=6,7,8,9 rows=GEOM_INSERT+GEOM_CUT+GEOM_LINK+GEOM_TYPE type=new#9 entry=p9e77a7cd449884b6 "0762 x 2032mm" from=Duplex target=#1 rot=90 centre=4.000,0.000,1.05 rows=["GEOM_INSERT","GEOM_CUT","GEOM_LINK","GEOM_TYPE"] holeSolid=false
+  ✅ A DOOR the palette door type "0762 x 2032mm" into the south wall = GEOM_TYPE + GEOM_INSERT {typeRef} + GEOM_CUT + GEOM_LINK in ONE gesture; a ray through the hole misses the wall (F2, F7)  rows=4 holeSolid=false
+§DP-COST A step=palette-door ms=75 bldg=Duplex elements=196
+§DP-FLOOR A §SLAB commit rows=1 ms=12 gid=gesture-grp-3 ids=10 mode=pick floor class=IfcSlab FLOOR verify=true area=45.45785256710746 want (a−t)(b−t)=45.45785256710745
+  ✅ A FLOOR Pick walls on the typed walls = 1 GEOM_SLAB FLOOR, area (a−0.184)(b−0.184), a × b from the rows (≤1e-9) (F3)  area=45.45785256710746 (§SLAB commit rows=1 ms=12 gid=gesture-grp-3 ids=10 mode=pick floor class=IfcSlab)
+§DP-COST A step=floor ms=12 bldg=Duplex elements=196
+§DP-ROOF A §ROOF commit rows=1 ms=15 gid=gesture-grp-4 ids=11 mode=pick roof HIP_ROOF pitch=30 gable=[] overhang=0.3 class=IfcRoof HIP_ROOF verify=true
+  ✅ A ROOF Pick walls + Enter = 1 GEOM_ROOF HIP_ROOF (F4)  §ROOF commit rows=1 ms=15 gid=gesture-grp-4 ids=11 mode=pick roof HIP_ROOF pitch=30 gable=
+§DP-COST A step=roof ms=15 bldg=Duplex elements=196
+§DP-PARAM A §PARAM commit row=12 fid=1 path=height 2.9→3.2 ms=79 touched=1 incremental=true openings=1 fillings=1 top=3.200000047683716 holeOpen=true
+  ✅ A PARAM h=3.2 on the door's wall = 1 GEOM_PARAM, its top 3.2 (≤1e-5), the hole still open (F5)  rows=1 top=3.200000047683716 hole=true
+§DP-COST A step=param ms=79 bldg=Duplex elements=196
+§DP-TYPE A §TYPE-EDIT key=5 n=4 follow=4 ms=83 checkMs=53 row=13 path=layers[0].thickness 0.016→0.066 checked=4 (one GEOM_TYPE_OVERRIDE row, one Ctrl+Z) thickness=[0.234,0.234,0.234,0.234] holeOpen=true
+  ✅ A TYPE layer1=0.066 = 1 GEOM_TYPE_OVERRIDE and all 4 walls 0.234 thick (≤1e-5), the hole still open (F6)  [0.23399999737739563,0.23399972915649414,0.23400020599365234,0.23400000482797623]
+§DP-COST A step=type ms=83 bldg=Duplex elements=196
+§DP-UNDO A undo [0.184,0.184,0.184,0.184] redo [0.234,0.234,0.234,0.234]
+  ✅ A UNDO Ctrl+Z → the 4 walls back to 0.184; Ctrl+Y → 0.234 (≤1e-5) (F6 "one undo")  [[0.18400000035762787,0.18400001525878906,0.18400001525878906,0.18399999290704727],[0.23399999737739563,0.23399972915649414,0.23400020599365234,0.23400000482797623]]
+§DP-DELETE A toast="ℹDeleted wall + 1 doorUndo" wallAndDoorGone=true undoBack=true activeRows 13→13
+  ✅ A DELETE the door's wall: wall + door gone, the note names "1 door"; one Ctrl+Z brings both back  toast="ℹDeleted wall + 1 doorUndo" gone=true back=true
+§DP-SIGNED A verify={"ok":true,"len":13,"tip":"9e0325e0c72702487103c23682197e5189057a6589f85c824f2a6bb556c056f9","lastId":13} rows=13
+  ✅ A SIGNED the whole op-log verifies after the chain (F10)  {"ok":true,"len":13,"tip":"9e0325e0c72702487103c23682197e5189057a6589f85c824f2a6bb556c056f9","lastId":13}
+§DP-EXPORT A file=/home/red1/.cache/author_feas/designer/chain/chain_A_Duplex.ifc bytes=24616 floor=1 roof=1 ifcopenshell type={"name":"Basic Wall:Interior - Plumbing (152mm Stud)","guid":"3ou5qEt7elbSYX6HAAAAAJ","walls":["Wall 1","Wall 2","Wall 3","Wall 4"],"layers":[["Plasterboard",0.066],["Metal - Stud Layer",0.152],["Plasterboard",0.016]],"usages":{"Wall 1":["IfcMaterialLayerSetUsage",-0.117,true],"Wall 2":["IfcMaterialLayerSetUsage",-0.117,true],"Wall 3":["IfcMaterialLayerSetUsage",-0.117,true],"Wall 4":["IfcMaterialLayerSetUsage",-0.117,true]}} statementsOurs=0
+§DP-EXPORT A doorType={"cls":"IfcDoorType","name":"0762 x 2032mm","guid":"2S67XPaW1CHg1jrMmPps_z","n":1,"occurrences":["IfcDoor 6"],"occClasses":["IfcDoor"]}
+  ✅ A EXPORT the palette door type leaves as IfcDoorType "0762 x 2032mm" related to its 1 door (IfcOpenShell) (F2, F7, F11)  {"cls":"IfcDoorType","name":"0762 x 2032mm","guid":"2S67XPaW1CHg1jrMmPps_z","n":1,"occurrences":["IfcDoor 6"],"occClasses":["IfcDoor"]}
+  ✅ A EXPORT IfcWallType "Basic Wall:Interior - Plumbing (152mm Stud)" with its 4 walls and layers [0.066,0.152,0.016] (IfcOpenShell, 0 statements on what we wrote); the floor IfcSlab FLOOR and the roof IfcRoof HIP_ROOF in the file (F3, F11)  type={"walls":4,"lay":[0.066,0.152,0.016]} floor=1 roof=1 stmts=0
+  ✅ A RE-OPEN the fresh page also gets the palette door back as an IfcDoor of its IfcDoorType (read by our own extractor: element_type_def) (F11)  {"doors":1,"dtype":[["IfcDoorType","0762 x 2032mm",1]]}
+§DP-EXPORT A re-opened {"walls":4,"floor":"IfcSlab","roof":"IfcRoof","doors":1,"doorTypes":[["IfcDoorType","0762 x 2032mm",1]]}
+  ✅ A RE-OPEN a fresh page (real Open ▸ local file) gets the 4 drawn walls (IfcWall), the floor (IfcSlab) and the roof (IfcRoof) back (F11)  {"walls":4,"floor":"IfcSlab","roof":"IfcRoof","doors":1,"doorTypes":[["IfcDoorType","0762 x 2032mm",1]]}
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-DESIGNER-CHAIN-A n=0 kinds=0
+W-DESIGNER-CHAIN-A: 15 PASS / 0 FAIL
+═══ W-DESIGNER-CHAIN-B — offline (service worker only), an empty model ═══
+§DP-PALETTE B-online §PALETTE-ADD model=Duplex entries=27 new=27 byClass={"IfcRoofType":1,"IfcWallType":8,"IfcCoveringType":1,"IfcSlabType":5,"IfcDoorType":6,"IfcWindowType":6} greyed={"entry-no-opening":1} skipped={} meshVerts=2534 store=27 byClass={"IfcWallType":8,"IfcSlabType":5,"IfcCoveringType":1,"IfcRoofType":1,"IfcDoorType":6,"IfcWindowType":6} W={"name":"Basic Wall:Interior - Plumbing (152mm Stud)","t":0.184,"layers":3,"h":2.900000095} D={"name":"0762 x 2032mm","opening":[0.762,2.032],"verts":166}
+§DP-OFFLINE online visit done, cached entries=432
+§DP-OFFLINE cut ["blocked","blocked","blocked"]
+§DP-PALETTE B offline store has W=true
+  ✅ B PALETTE the palette is still in the browser with the network cut (IndexedDB)  W=p8690091134220af8
+§DP-WALLS B §WALL commit rows=4 ms=231 gid=gesture-grp-1 ids=1,2,3,4 +type typeRef=5 mode=rect chain=closed verify=true rows=["GEOM_WALL","GEOM_WALL","GEOM_WALL","GEOM_WALL","GEOM_TYPE"] gids=1 §PALETTE-USE entry=p8690091134220af8 name="Basic Wall:Interior - Plumbing (152mm Stud)" from=Duplex type=#5 thickness=0.184 height=2.900000095 walls=4 (first use: the type row written with its walls)
+  ✅ B WALLS the palette wall type "Basic Wall:Interior - Plumbing (152mm Stud)" + a closed rectangle = 4 GEOM_WALL + 1 GEOM_TYPE in ONE gesture; the type row names the source model; each wall Σ layers = 0.184 m thick (≤1e-5) (F1, F7)  5 rows; source={"model":"Duplex","layer_set":"Basic Wall:Interior - Plumbing (152mm Stud)","type_name":"Basic Wall:Interior - Plumbing (152mm Stud)","palette":"p8690091134220af8"} thin=[0.184,0.184,0.184,0.184]
+§DP-COST B step=walls ms=231 bldg=empty elements=0
+§DP-DOOR B palette entry=p9e77a7cd449884b6 "0762 x 2032mm" §PALETTE-DOOR commit gid=gesture-grp-2 ids=6,7,8,9 rows=GEOM_INSERT+GEOM_CUT+GEOM_LINK+GEOM_TYPE type=new#9 entry=p9e77a7cd449884b6 "0762 x 2032mm" from=Duplex target=#1 rot=90 centre=4.000,0.000,1.05 rows=["GEOM_INSERT","GEOM_CUT","GEOM_LINK","GEOM_TYPE"] holeSolid=false
+  ✅ B DOOR the palette door type "0762 x 2032mm" into the south wall = GEOM_TYPE + GEOM_INSERT {typeRef} + GEOM_CUT + GEOM_LINK in ONE gesture; a ray through the hole misses the wall (F2, F7)  rows=4 holeSolid=false
+§DP-COST B step=palette-door ms=80 bldg=empty elements=0
+§DP-FLOOR B §SLAB commit rows=1 ms=11 gid=gesture-grp-3 ids=10 mode=pick floor class=IfcSlab FLOOR verify=true area=45.45785256710746 want (a−t)(b−t)=45.45785256710745
+  ✅ B FLOOR Pick walls on the typed walls = 1 GEOM_SLAB FLOOR, area (a−0.184)(b−0.184), a × b from the rows (≤1e-9) (F3)  area=45.45785256710746 (§SLAB commit rows=1 ms=11 gid=gesture-grp-3 ids=10 mode=pick floor class=IfcSlab)
+§DP-COST B step=floor ms=11 bldg=empty elements=0
+§DP-ROOF B §ROOF commit rows=1 ms=57 gid=gesture-grp-4 ids=11 mode=pick roof HIP_ROOF pitch=30 gable=[] overhang=0.3 class=IfcRoof HIP_ROOF verify=true
+  ✅ B ROOF Pick walls + Enter = 1 GEOM_ROOF HIP_ROOF (F4)  §ROOF commit rows=1 ms=57 gid=gesture-grp-4 ids=11 mode=pick roof HIP_ROOF pitch=30 gable=
+§DP-COST B step=roof ms=57 bldg=empty elements=0
+§DP-PARAM B §PARAM commit row=12 fid=1 path=height 2.9→3.2 ms=78 touched=1 incremental=true openings=1 fillings=1 top=3.200000047683716 holeOpen=true
+  ✅ B PARAM h=3.2 on the door's wall = 1 GEOM_PARAM, its top 3.2 (≤1e-5), the hole still open (F5)  rows=1 top=3.200000047683716 hole=true
+§DP-COST B step=param ms=78 bldg=empty elements=0
+§DP-TYPE B §TYPE-EDIT key=5 n=4 follow=4 ms=71 checkMs=36 row=13 path=layers[0].thickness 0.016→0.066 checked=4 (one GEOM_TYPE_OVERRIDE row, one Ctrl+Z) thickness=[0.234,0.234,0.234,0.234] holeOpen=true
+  ✅ B TYPE layer1=0.066 = 1 GEOM_TYPE_OVERRIDE and all 4 walls 0.234 thick (≤1e-5), the hole still open (F6)  [0.23399999737739563,0.23399972915649414,0.23400020599365234,0.23400000482797623]
+§DP-COST B step=type ms=71 bldg=empty elements=0
+§DP-UNDO B undo [0.184,0.184,0.184,0.184] redo [0.234,0.234,0.234,0.234]
+  ✅ B UNDO Ctrl+Z → the 4 walls back to 0.184; Ctrl+Y → 0.234 (≤1e-5) (F6 "one undo")  [[0.18400000035762787,0.18400001525878906,0.18400001525878906,0.18399999290704727],[0.23399999737739563,0.23399972915649414,0.23400020599365234,0.23400000482797623]]
+§DP-DELETE B toast="ℹDeleted wall + 1 doorUndo" wallAndDoorGone=true undoBack=true activeRows 13→13
+  ✅ B DELETE the door's wall: wall + door gone, the note names "1 door"; one Ctrl+Z brings both back  toast="ℹDeleted wall + 1 doorUndo" gone=true back=true
+§DP-SIGNED B verify={"ok":true,"len":13,"tip":"9e0325e0c72702487103c23682197e5189057a6589f85c824f2a6bb556c056f9","lastId":13} rows=13
+  ✅ B SIGNED the whole op-log verifies after the chain (F10)  {"ok":true,"len":13,"tip":"9e0325e0c72702487103c23682197e5189057a6589f85c824f2a6bb556c056f9","lastId":13}
+§DP-OFFLINE export bytes=24616 wallType=true failedAppRequests=[] pageErrors=[]
+  ✅ B OFFLINE the IFC export works with the network cut (IfcWallType, IfcSlab FLOOR, IfcRoof HIP_ROOF, IfcDoorType in the file) (F8)  bytes=24616
+  ✅ B OFFLINE no failed request for an app file, no page error, during the whole offline run (F8)  [] []
+W-DESIGNER-CHAIN-B: 12 PASS / 0 FAIL
+§DP-COST-TABLE [{"tag":"A","step":"walls","ms":91},{"tag":"A","step":"palette-door","ms":75},{"tag":"A","step":"floor","ms":12},{"tag":"A","step":"roof","ms":15},{"tag":"A","step":"param","ms":79},{"tag":"A","step":"type","ms":83},{"tag":"B","step":"walls","ms":231},{"tag":"B","step":"palette-door","ms":80},{"tag":"B","step":"floor","ms":11},{"tag":"B","step":"roof","ms":57},{"tag":"B","step":"param","ms":78},{"tag":"B","step":"type","ms":71}]
+W-DESIGNER-CHAIN (Part II, Duplex): 27 PASS / 0 FAIL

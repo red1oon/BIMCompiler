@@ -1,0 +1,52 @@
+§COMPOSE_TAKE P frames=2904 flash_skipped=0
+§COMPOSE_TAKE P2 frames=396 flash_skipped=0
+§COMPOSE_TAKE Q frames=1005 flash_skipped=0
+§OPENING the 1936 still 0-9.00s (the question 0.80-6.04s), push-in 1.00→1.30, no caption, no date
+§VOICE_AT beat=0a start=0.80 dur=5.24 end=6.04 (beat 0.00+0.80)
+§CUT beat=0a kind=still start=0.000 D=9.000 picture=9.000 keys=0 voice=5.244 card=
+§CUT beat=0b kind=card start=9.000 D=3.583 picture=3.600 keys=0 voice=None card=title
+§VOICE_AT beat=0c start=12.78 dur=5.44 end=18.22 (beat 12.58+0.20)
+§CUT beat=0c kind=card start=12.583 D=6.375 picture=6.390 keys=0 voice=5.44 card=title_hold
+§CUT beat=1 kind=card start=18.958 D=3.583 picture=3.600 keys=0 voice=None card=ch
+§DEFLICKER beat=2 frames=136 replaced=0
+§VOICE_AT beat=2 start=22.74 dur=5.11 end=27.85 (beat 22.54+0.20)
+§CUT beat=2 kind=app start=22.542 D=5.667 picture=5.535 keys=0 voice=5.113 card=
+§DEFLICKER beat=3 frames=100 replaced=0
+§VOICE_AT beat=3 start=28.41 dur=2.52 end=30.93 (beat 28.21+0.20)
+§CUT beat=3 kind=app start=28.208 D=4.167 picture=4.155 keys=0 voice=2.518 card=
+§CUT beat=4 kind=card start=32.375 D=3.583 picture=3.600 keys=0 voice=None card=ch
+§DEFLICKER beat=5 frames=144 replaced=0
+§VOICE_AT beat=5 start=36.16 dur=5.42 end=41.58 (beat 35.96+0.20)
+§CUT beat=5 kind=app start=35.958 D=6.000 picture=5.997 keys=0 voice=5.422 card=
+§DEFLICKER beat=6 frames=120 replaced=0
+§VOICE_AT beat=6 start=42.16 dur=3.89 end=46.05 (beat 41.96+0.20)
+§CUT beat=6 kind=app start=41.958 D=5.000 picture=4.995 keys=0 voice=3.892 card=
+§DEFLICKER beat=7 frames=110 replaced=0
+§VOICE_AT beat=7 start=47.16 dur=3.42 end=50.58 (beat 46.96+0.20)
+§CUT beat=7 kind=app start=46.958 D=4.583 picture=4.595 keys=0 voice=3.42 card=
+§CUT beat=8 kind=card start=51.542 D=3.583 picture=3.600 keys=0 voice=None card=ch
+§DEFLICKER beat=9 frames=111 replaced=0
+§VOICE_AT beat=9 start=56.22 dur=2.87 end=59.08 (beat 55.13+1.09)
+§CUT beat=9 kind=app start=55.125 D=4.625 picture=4.631 keys=13 voice=2.867 card=
+§DEFLICKER beat=10 frames=84 replaced=0
+§VOICE_AT beat=10 start=60.37 dur=1.53 end=61.90 (beat 59.75+0.62)
+§CUT beat=10 kind=app start=59.750 D=3.500 picture=3.485 keys=4 voice=1.528 card=
+§CUT beat=11 kind=card start=63.250 D=3.583 picture=3.600 keys=0 voice=None card=ch
+§DEFLICKER beat=12 frames=142 replaced=0
+§VOICE_AT beat=12 start=67.03 dur=4.60 end=71.63 (beat 66.83+0.20)
+§CUT beat=12 kind=app start=66.833 D=5.917 picture=5.920 keys=0 voice=4.601 card=
+§DEFLICKER beat=13 frames=135 replaced=0
+§VOICE_AT beat=13 start=72.95 dur=4.80 end=77.75 (beat 72.75+0.20)
+§CUT beat=13 kind=app start=72.750 D=5.625 picture=5.608 keys=0 voice=4.802 card=
+§VOICE_AT beat=14 start=78.88 dur=5.08 end=83.95 (beat 78.38+0.50)
+§CUT beat=14 kind=card start=78.375 D=7.000 picture=7.000 keys=0 voice=5.075 card=speed
+§VOICE_AT beat=15 start=85.88 dur=2.08 end=87.95 (beat 85.38+0.50)
+§CUT beat=15 kind=card start=85.375 D=7.000 picture=7.000 keys=0 voice=2.077 card=honest
+§VOICE_AT beat=16 start=92.88 dur=2.17 end=95.05 (beat 92.38+0.50)
+§CUT beat=16 kind=card start=92.375 D=4.000 picture=4.000 keys=0 voice=2.174 card=trial
+§CUT beat=17a kind=card start=96.375 D=20.000 picture=20.000 keys=0 voice=None card=prior
+§CUT beat=17 kind=card start=116.375 D=10.000 picture=10.000 keys=0 voice=None card=last
+§FILM_LEN 126.375s beats=21
+§KEYS typed=14 of 14 returns=3 of 3 track_s=126.375 film_s=126.375 peak_before_scale=1.446 | §KEYS_VERDICT PASS
+§SUBS lines=14 file=/home/red1/.cache/film_long_march/work_p2/film.ass
+§MIX out=/home/red1/Videos/Revit_The_Long_March_Part_II_EN_v1_2026-12-13.mp4 voice_only=/home/red1/.cache/film_long_march/work_p2/voice_only.mp4 T=126.375

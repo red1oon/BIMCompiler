@@ -1,0 +1,13 @@
+§CARD title voiced=False
+§CARD title_hold voiced=True
+§CARD ch_CH1 voiced=False
+§CARD ch_CH2 voiced=False
+§CARD ch_CH3 voiced=False
+§CARD ch_CH4 voiced=False
+§CARD speed voiced=True
+§CARD honest voiced=True
+§CARD trial voiced=True
+§CARD_PRIOR rows=11 green=7 amber=3 red=1 bottom_y=1047
+§CARD prior voiced=False
+§CARD last voiced=False
+§CARDS_VERDICT PASS overflow=0

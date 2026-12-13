@@ -1,0 +1,48 @@
+§CHK_FILM /home/red1/Videos/Revit_The_Long_March_Part_II_EN_v1_2026-12-13.mp4 dur=126.375000s size=117486363
+§CHK_D1 OK   beat=2 D=5.67s
+§CHK_D1 OK   beat=3 D=4.17s
+§CHK_D1 OK   beat=5 D=6.00s
+§CHK_D1 OK   beat=6 D=5.00s
+§CHK_D1 OK   beat=7 D=4.58s
+§CHK_D1 OK   beat=9 D=4.62s
+§CHK_D1 OK   beat=10 D=3.50s
+§CHK_D1 OK   beat=12 D=5.92s
+§CHK_D1 OK   beat=13 D=5.62s
+§CHK_D1_VERDICT PASS app_beats=9 over_6s=[]
+§CHK_D2_VERDICT PASS sentences!=1: []
+§K2 OK   run 55.27-56.07 keys=13 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -5.3 dBFS
+§K2 OK   run 60.06-60.22 keys=2 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -6.1 dBFS
+§K2 OK   run 62.23-62.39 keys=2 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -13.5 dBFS
+§K2_VERDICT PASS runs=3 bad=0 mean_key_peak=-8.3 dBFS
+§CHK_OFFLINE §TAKE_Q_OUTSIDE requests=0 §TAKE_Q_RESULT 3 PASS / 0 FAIL
+§FILM_GUIDE url=https://red1oon.github.io/BIMCompiler/ModellerGuide/#palette-draw-and-place-with-your-own-models-types http=200 anchor=Y checked=2026-12-13T10:46:57+08:00
+§CHK_DECODE errors=0
+§CHK_BLACK none
+§CHK_SILENCE OK   6.00-12.81s (6.81s) over beats ['0a:still', '0b:card', '0c:card']
+§CHK_SILENCE OK   18.18-22.77s (4.59s) over beats ['0c:card', '1:card', '2:app'] app part [('2', 0.22)] = 0.22s
+§CHK_SILENCE OK   30.88-36.18s (5.30s) over beats ['3:app', '4:card', '5:app'] app part [('3', 1.49), ('5', 0.22)] = 1.72s
+§CHK_SILENCE OK   50.58-55.28s (4.70s) over beats ['7:app', '8:card', '9:app'] app part [('7', 0.96), ('9', 0.15)] = 1.11s
+§CHK_SILENCE OK   62.50-67.06s (4.56s) over beats ['10:app', '11:card', '12:app'] app part [('10', 0.75), ('12', 0.23)] = 0.97s
+§CHK_SILENCE OK   87.94-92.89s (4.95s) over beats ['15:card', '16:card']
+§CHK_SILENCE OK   95.01-126.38s (31.37s) over beats ['16:card', '17a:card', '17:card']
+§CHK_SILENCE_VERDICT PASS runs=7 on_app_beats=0
+§FILM_ASR FOUND beat=0a "own models" at 5.36s slot=0.00-9.00 | heard: part 1 drew walls with a type typed by hand what about the types already in my own models
+§FILM_ASR FOUND beat=0c "become the palette" at 12.88s slot=12.58-18.96 | heard: they become the palette the walls and doors of the models you already have in a browser tab
+§FILM_ASR FOUND beat=2 "one click" at 24.98s slot=22.54-28.21 | heard: open a model you already have and one click adds its wall and door types to the palette
+§FILM_ASR FOUND beat=3 "palette stays" at 30.15s slot=28.21-32.38 | heard: start a new empty model and the palette stays
+§FILM_ASR FOUND beat=5 "own wall type" at 37.24s slot=35.96-41.96 | heard: draw with that model's own wall type four walls each as thick as its layers add up to
+§FILM_ASR FOUND beat=6 "door type" at 42.42s slot=41.96-46.96 | heard: pick a door type click a wall and the door goes in with its opening cut
+§FILM_ASR FOUND beat=7 "floor and the roof" at 47.26s slot=46.96-51.54 | heard: the floor and the roof follow those walls as in part 1
+§FILM_ASR FOUND beat=9 "borrowed type" at 56.55s slot=55.12-59.75 | heard: edit the borrowed type once and all four walls follow
+§FILM_ASR FOUND beat=10 "one undo|oneundo" at 59.75s slot=59.75-63.25 | heard: one undo takes it back
+§FILM_ASR FOUND beat=12 "both types" at 68.33s slot=66.83-72.75 | heard: the file it writes carries both types and opens again with the door of its type
+§FILM_ASR FOUND beat=13 "network cut|network cutoff" at 73.17s slot=72.75-78.38 | heard: with the network cut the palette is still in the browser and the same steps work door included
+§FILM_ASR FOUND beat=14 "signed row" at 79.97s slot=78.38-85.38 | heard: every change is a signed row and each lands in a fraction of a second on this machine
+§FILM_ASR FOUND beat=15 "does not do yet" at 86.08s slot=85.38-92.38 | heard: what it does not do yet is on the screen
+§FILM_ASR FOUND beat=16 "testers are welcome" at 94.17s slot=92.38-96.38 | heard: still on trial testers are welcome
+§FILM_ASR_VERDICT PASS 14/14 key phrases inside their beats
+§CHK_SHEET /home/red1/.cache/film_long_march/work_p2/contact_sheet.png frames=21
+§CHK_FLICKER frames=3033 runs=0 []
+§CHK_FLICKER_VERDICT PASS
+§CHK_OUTLIER frames_off_median=0 []
+§CHK_OUTLIER_INFO 0 frames off their 13-frame median (a camera flight counts too: each listed frame was looked at in the contact pass)
