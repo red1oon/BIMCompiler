@@ -125,6 +125,35 @@ doors in oblique drawn walls; no storey picker (walls at z = 0). **Already film-
 history, signed undo, offline, copy-into-wall, BCF import, source-shape export, delete-host (#3959: a deleted wall takes its doors and
 holes, one undo). Film rules: `FILM_NARRATION.md` PLAYBOOK, split screen + real key sounds.
 
+**⚖ §LONG-MARCH PRIORITY 2026-12-13 — break the concept wall first (owner: *"our long march has to resolve the pending that is most Revit
+like that needs to break the concept wall, once proven viable, the rest is mopping up. Update the prompt on such priority. Then new session
+resume."*)**
+- **The wall = PARAMETRIC FAMILIES.** It is the one red row on Film Part II's prior-art card ("Parametric families: not yet"), TOP-STUDY row A6
+  ("Equivalent of Revit parametric families": their CEO's claim), and on SPEC_DESIGNER_PARITY's must-NOT-claim list (L962). It is what makes
+  Revit Revit: a FAMILY is a type whose PARAMETERS DRIVE ITS GEOMETRY NON-UNIFORMLY under rules: a door made 0.9 m wide keeps its frame
+  section, its leaf widens, its opening follows. Everything else pending reuses a mechanism already proven (types, palette, insert-with-opening,
+  GEOM_PARAM, GEOM_TYPE_OVERRIDE, Pick walls) = mopping up: SPEC_PALETTE_LIBRARY L0a/L1/L2/L3/L4 and P1–P7, the work plane z = 0, the rest of §Next.
+- **What we have and where it stops (read 2026-12-13):** drawn walls / slabs / roofs ARE parametric already (GEOM_PARAM `h=`/`t=` #3970, layer
+  types + overrides #3972: Revit's *system families*). Components are NOT: a palette door is a fixed harvested mesh; the only size change is
+  GEOM_SCALE, a uniform / axis stretch that distorts the frame (`bonsai_kernel_worker.js` GEOM_GRID_MOVE SCALE = an axis stretch about the min edge).
+  `GEOM_ARRAY` + `formula` already rebuilds a leaf from modified parameters (`bonsai_kernel_worker.js:704-740`, per SPEC_DESIGNER_PARITY §0): the
+  rebuild-from-parameters path exists; what is missing is parameters + rules ON A REAL COMPONENT MESH.
+- **On OUR terms (§STRATEGY, "the true parametry is ours", no original object making):** the family is NOT authored in a family editor. It is
+  DERIVED from a harvested real mesh: the rules (which regions keep their size, which stretch, what the opening follows) are EXTRACTED from the
+  mesh and from the same type's other sizes in the source models when they exist (Duplex has door types 0762 x 2032 / 0813 x 2420 / 0864 x 2032 /
+  1250 x 2010 — several sizes of one design is the evidence of what stays and what stretches). Where no evidence exists: YELLOW best guess, user
+  switches (owner rule 2026-12-09); where the mesh cannot be cut honestly: REFUSE with the reason, never a distorted mesh.
+- **Viability proof first (one spike, spec before code: bim-ootb `prompts/SPEC_PARAMETRIC_FAMILY.md` §0, to write at resume):** a Duplex palette
+  door type, instance parameters `w=` / `h=` typed like GEOM_PARAM → ONE row; the mesh flexes by stretch planes (vertices beyond the frame band
+  translate, the band keeps its size); its opening (GEOM_CUT void) follows; undo one row; IFC export writes the IfcDoorType + the door's
+  OverallWidth / OverallHeight = the typed values. **Witness W-FAMILY-FLEX (claims, RED on main):** F1 each frame member's cross-section unchanged
+  (≤1e-4 m, measured on the mesh); F2 the leaf's width = w − 2·frame (≤1e-4); F3 the opening box = the new door box + the source's clearances;
+  F4 one GEOM row, Ctrl+Z restores the source mesh byte-exact; F5 a size that would cut through a non-prismatic region is REFUSED, named;
+  F6 the flexed size vs the source model's own other-size type of the same design (0762 → 0864 wide, same height) agrees on the frame band
+  (evidence check, logged; not faked when no sibling exists). Viable = F1–F5 green on Duplex's doors; then windows; then the rest is mopping up.
+- **Open at resume (ask ONE at a time):** (1) door first (recommended: the insert-with-opening + palette path is proven on it) or window?
+  (2) instance parameters only, or type parameters too (a new size = a new type row, Revit's "Duplicate type")?
+
 **▶ Next, in order (closeout 2026-12-13; the superseded "Next" list of 2026-12-12/13 is in git history of this file, commit before this one):**
 **State:** film Part I v1 BUILT (`~/Videos/Revit_The_Long_March_Part_I_EN_v1_2026-12-13.mp4`, 2:03, BIMCompiler #1896); Part II objective
 BUILT: palette (bim-ootb #3976 extractor types + resident patches, #3977 palette store/panel/door-from-type, v396; W-PALETTE extract 21/0+1 INC,
