@@ -236,6 +236,22 @@ resume."*)**
   1280 px and never see it); (2) scale on a drawn wall is reachable only through `window.__commitScale`: the S key answers "cubes only on a single
   catalog component", so the `drawn-element` refusal has no user gesture; (3) a ROOM blocks Save: the gate reports a red clash between a door copied
   into the room's wall and the room itself (one case, take D). Fix order: (3) then (1) then (2).
+  **§SWITCH-READINESS 2026-12-14 — how close is a paid Revit user to considering a switch? (owner asked "how far are we … %?"; ESTIMATE [E]: the
+  weights and per-layer scores are the coordinator's judgment from what is built and witnessed, not a measurement)**
+  | layer | weight (design firm) | ours | basis |
+  |---|---|---|---|
+  | modelling (walls, slabs, roofs, doors, types, levels, joins, edit tools) | 20 | ~70% | Parts I–V; missing mirror / split, arc joins, stairs, curtain walls |
+  | families / parametric parts | 15 | ~35% | stretch, count, types, the YELLOW ladder (in build); no formulas, visibility, nesting, .rfa |
+  | drawings / sheets | 20 | ~50% | **the 2D lane IS this layer** (owner 2026-12-14: "by sheets, aren't those our 2Ds?"): Modeller Export ▸ 2D set = the user's IFC through the extractor + `dxf2bim/std2d.js` (plans, elevations, sections, roof, grid, door tags, dimensions, ISO 7200 frame, zipped DXF set; W-E2E-DXF-EXPORT, W-L5-ROUNDTRIP, W-SHEET-FRAME). Missing for sheet grade: vector PDF, several views at a chosen scale on one sheet (fixed 1:100 today), editable annotation, line-weight hierarchy check (§2D-AND-PDF list) |
+  | content libraries | 10 | ~15% | palette from the user's IFCs; firm / manufacturer .rfa out of reach |
+  | exchange with Revit | 10 | ~40% | IFC in / out with source shape; no .rvt |
+  | collaboration | 8 | ~50% | signed history, branches, team relay, BCF; no live multi-user |
+  | MEP / structure / analysis | 7 | ~50% | MEP walkers lead; structure partial; no energy |
+  | large models | 5 | ~40% | ~63K elements largest measured |
+  | ecosystem (skills, plug-ins, support) | 5 | ~10% | |
+  **Design firm ≈ 44%** (was ~40% before counting the 2D lane). **Contractor / QS / owner ≈ 50–55%** (weight on coordination, 4D/5D where we
+  lead, exchange). Levers: finishing the 2D set to sheet grade (vector PDF + multi-view sheets at scale) ≈ +6–8 points, the largest single one; the
+  YELLOW ladder + further parts ≈ +5. §2D-AND-PDF's "⛔ not an objective until the user says so" still stands: sheet grade is the owner's go.
   **Next on the roadmap table:** mirror / split / offset-as-copy; joins for rotated / arc walls; the opened-storey level move above; stairs + curtain
   walls (P7, with stair rails along the slope); then the palette list (SPEC_PALETTE_LIBRARY §7).
   **Also next, after Part IV, in order:** round parts (fittings: a diameter rule, the DXF2BIM `parametric(profile, params)` entries); furniture / columns /
