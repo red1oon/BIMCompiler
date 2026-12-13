@@ -1,0 +1,71 @@
+═══ W-LEVELS — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=40 waitedMs=848
+§LV SETUP bldg=Duplex clear ground 13,-23 model door=44 source storeys=[["T/FDN",-1.25,-1.25],["Level 1",0,0],["Level 2",3.100000000000378,3.100000000000378],["Roof",6,6.00000000000039]]
+  ✅ L0 the Wall tool offers a level list (#dim-level)  dim-level visible=true
+§LV L1 app model storeys=[["T/FDN",-1.25],["Level 1",0],["Level 2",3.1],["Roof",6]]
+  ✅ L1 the list holds the 4 storeys of the source IFC at their IfcBuildingStorey placement z (≤1e-6)  missing/off=[] app=4
+§LV HTTP-404 http://localhost:37825/favicon.ico
+§LV PAGE-CONSOLE-ERROR Failed to load resource: the server responded with a status of 404 (Not Found)
+§LV L2 §WALL commit rows=1 ms=17 gid=gesture-grp-197 ids=233 mode=line chain=open level=234 z=3.1 +levels=1 verify=true rows=["GEOM_WALL","GEOM_LEVEL"] zmin=3.0999999046325684 want=3.100000000000378 ends=[[14.999999836717373,-9.00000023958838],[18.999999609982233,-8.999999822662229]] rays∩plane=[[14.99999983671723,-9.000000239588678],[18.999999609981984,-8.999999822662524]] dEnd=3.857435668762451e-13 snaps=["§WALL-SNAP kind=grid at=15.000000,-9.000000 d=0.0000 tool=wall","§WALL-SNAP kind=grid at=19.000000,-9.000000 d=0.0000 tool=wall"]
+  ✅ L2 a 2-click wall on "Level 2" stands at its height: mesh zmin = 3.100000000000378 (≤1e-5)  zmin=3.0999999046325684
+  ✅ L2 the wall's ends = the clicked pixels' rays ∩ the plane z = 3.100000000000378 (≤1e-5; oblique view)  dEnd=3.857435668762451e-13
+  ✅ L2 one gesture writes the wall + the storey as a GEOM_LEVEL row (source guid = the storey's, z = 3.100000000000378); the wall records level = that row and base.z = 3.100000000000378  {"rows":2,"level":234,"lr":{"name":"Level 2","z":3.1,"elevation":3.1,"source":{"model":"Duplex","guid":"1xS3BCk291UvhgP2dvNMQJ","placement_z_m":3.1,"elevation_attr_m":3.1}}}
+§LV L3 new level §LEVEL new key=235 name="L-W" z=6.5 source=typed ms=6 rows=["GEOM_LEVEL"]
+  ✅ L3 "+ new level" L-W at 6.5 = ONE GEOM_LEVEL row {typed}  [{"name":"L-W","z":6.5,"elevation":6.5,"source":{"typed":true}}]
+§LV L3 door §INSOPEN commit gid=gesture-grp-200 source=44 copy=#240 cut=#241 link=#242 target=#236 rot=90 centre=17.936,-22.000,7.543 void={"c1":[17.3113634203131 rows=["GEOM_INSERT","GEOM_CUT","GEOM_LINK"] level=235
+§LV L3 on L-W [[236,235,6.5,6.5,9.5],[237,235,6.5,6.5,9.5],[238,235,6.5,6.5,9.5],[239,235,6.5,6.5,9.5],[243,235,6.5,6.3,6.5],[244,235,9.5,9.26906,11.289785],[240,235,null,6.5,8.586]] | §WALL commit rows=4 ms=101 gid=gesture-grp-199 ids=236,237,238,239 mode=rect chain=closed level=235 z=6.5 verify=true | §SLAB commit rows=1 ms=23 gid=gesture-grp-201 ids=243 mode=pick floor class=IfcSlab FLOOR level=235 z=6.5 verify=true | §ROOF commit rows=1 ms=63 gid=gesture-grp-202 ids=244 mode=pick roof HIP_ROOF pitch=30 gable=[] overhang=0 class=IfcRoof
+  ✅ L3 the 4 walls, the copied door, the floor and the roof on L-W each record level = L-W (#235)  [[236,235],[237,235],[238,235],[239,235],[243,235],[244,235],[240,235]]
+  ✅ L3 walls zmin = 6.5, floor top = 6.5, roof base.z = 6.5 + 3 (mesh ≤1e-5, rows exact)  {"walls":[6.5,6.5,6.5,6.5],"floorTop":6.5,"roofZ":9.5}
+  ✅ L3 the door's hole is open (a ray through its centre misses the wall)  open=true
+§LV L4 §WALL commit rows=1 ms=35 gid=gesture-grp-203 ids=245 mode=line chain=open level=234 z=3.1 top=235 verify=true row.top={"level":235,"offset":0} height=3.4 mesh z=[3.0999999046325684,6.5]
+  ✅ L4 on Level 2, "up to L-W": the row records top = L-W, height 3.4000, mesh from 3.100000000000378 to 6.5 (≤1e-5)  [15,-3.1000001430511475,3.0999999046325684,19,-2.8999998569488525,6.5]
+§LV L4 refuse §WALL-REFUSE reason=top-not-above-base mode=line — the top level "Level 1" (z 0.000) is not above the wall's base (z 3.100) (nothing committed) rows=0
+  ✅ L4 a wall up to Level 1 (below its base) is refused top-not-above-base, 0 rows  §WALL-REFUSE reason=top-not-above-base mode=line — the top level "Level 1" (z 0.000) is not above the wall's base (z 3.100) (nothing committed)
+§LV L5 §LEVEL commit key=235 path=z value=7.2 row=246 bound=7 topBound=1 ms=61 checkMs=1 verify=true rows=["GEOM_LEVEL_SET"] deltas=[[236,[0,0,0.7,0,0,0.7]],[237,[0,0,0.7,0,0,0.7]],[238,[0,0,0.7,0,0,0.7]],[239,[0,0,0.7,0,0,0.7]],[243,[0,0,0.7,0,0,0.7]],[244,[0,0,0.7,0,0,0.7]],[240,[0,0,0.7,0,0,0.7]]] | §BONSAI §LEVEL fold levelRows=1 moved=7 (what stands on each edited level, its riders with it; no rider rows)
+  ✅ L5 z=7.2 on L-W = exactly ONE GEOM_LEVEL_SET row  [["GEOM_LEVEL_SET",{"parent":235,"path":"z","value":7.2}]]
+  ✅ L5 every L-W element (4 walls, door, floor, roof) moved by +0.7 in z and 0 in plan (AABB ≤1e-5)  [[0,0,0.7,0,0,0.7],[0,0,0.7,0,0,0.7],[0,0,0.7,0,0,0.7],[0,0,0.7,0,0,0.7],[0,0,0.7,0,0,0.7],[0,0,0.7,0,0,0.7],[0,0,0.7,0,0,0.7]]
+  ✅ L5 the door's hole is still open at its new height (ray through the moved centre)  open=true
+  ✅ L5 the wall up to L-W is now 4.1000 high: zmin 3.100000000000378 unchanged, top 7.2 (≤1e-5)  [[15,-3.1000001430511475,3.0999999046325684,19,-2.8999998569488525,6.5],[15,-3.1000001430511475,3.0999999046325684,19,-2.8999998569488525,7.199999809265137]]
+  ✅ L5 the Level-2 wall of L2 is unchanged (per-fid record identical)  233
+§LV COST §LEVEL commit key=235 path=z value=7.2 row=246 bound=7 topBound=1 ms=61 checkMs=1 verify=true
+§LV PAR L5 level edit fids=205 differ=0 | §BONSAI §FOLD-INCR changed=1 touched=8 rebuilt=1 removed=8 kept=197 ms=53 worker=1 wNew=7 wKept=19 wGone=0 regen[rebuilt=7 hits=44 tess=7 tessHits=19 seedBuilt=0 seedHits=18]
+  ✅ PAR L5 level edit incremental scene = cold full replay (per fid)  0 of 205 fids differ
+  ✅ PAR-INCR L5 level edit the step folded incrementally on the worker path  changed=1 touched=8 rebuilt=1 removed=8 kept=197 ms=53 worker=1 wNew=7 wKept=19 wGone=0 regen[rebuilt=7 hits=44 tess=7 tessHits=19 seedBuilt=0 seedHits=18]
+§LV L6 undo differ=0 []
+  ✅ L6 Ctrl+Z → every fid identical to before the level edit  0 differ
+§LV PAR L6 undo fids=205 differ=0 | §BONSAI §FOLD-INCR changed=1 touched=8 rebuilt=1 removed=8 kept=197 ms=41 worker=1 wNew=7 wKept=19 wGone=0 regen[rebuilt=1 hits=44 tess=7 tessHits=19 seedBuilt=0 seedHits=18]
+  ✅ PAR L6 undo incremental scene = cold full replay (per fid)  0 of 205 fids differ
+  ✅ PAR-INCR L6 undo the step folded incrementally on the worker path  changed=1 touched=8 rebuilt=1 removed=8 kept=197 ms=41 worker=1 wNew=7 wKept=19 wGone=0 regen[rebuilt=1 hits=44 tess=7 tessHits=19 seedBuilt=0 seedHits=18]
+§LV L6 redo differ=0 []
+  ✅ L6 Ctrl+Y → every fid identical to after the level edit  0 differ
+§LV PAR L6 redo fids=205 differ=0 | §BONSAI §FOLD-INCR changed=1 touched=8 rebuilt=1 removed=8 kept=197 ms=54 worker=1 wNew=7 wKept=19 wGone=0 regen[rebuilt=7 hits=44 tess=7 tessHits=19 seedBuilt=0 seedHits=18]
+  ✅ PAR L6 redo incremental scene = cold full replay (per fid)  0 of 205 fids differ
+  ✅ PAR-INCR L6 redo the step folded incrementally on the worker path  changed=1 touched=8 rebuilt=1 removed=8 kept=197 ms=54 worker=1 wNew=7 wKept=19 wGone=0 regen[rebuilt=7 hits=44 tess=7 tessHits=19 seedBuilt=0 seedHits=18]
+§LV L7 level-from-model (z= on the model storey Level 2) → §LEVEL-REFUSE reason=level-from-model — level "Level 2" is a storey of the opened model Duplex: its own elements are not bound to it, so they would not follow — add a level of your own to move (owner question SPEC_LEVELS rows=0
+  ✅ L7 refused level-from-model (z= on the model storey Level 2), 0 rows  §LEVEL-REFUSE reason=level-from-model — level "Level 2" is a storey of the opened model Duplex: its own elements are not bound to it, so they would not follow —
+§LV L7 value-out-of-range (z=abc) → §LEVEL-REFUSE reason=value-out-of-range — the height must be a number (typed abc) (nothing committed) rows=0
+  ✅ L7 refused value-out-of-range (z=abc), 0 rows  §LEVEL-REFUSE reason=value-out-of-range — the height must be a number (typed abc) (nothing committed)
+§LV L7 value-unchanged (z=7.2) → §LEVEL-REFUSE reason=value-unchanged — level "L-W" is already at 7.2 (nothing committed) rows=0
+  ✅ L7 refused value-unchanged (z=7.2), 0 rows  §LEVEL-REFUSE reason=value-unchanged — level "L-W" is already at 7.2 (nothing committed)
+§LV L7 top-not-above-base (z=2: the wall up to L-W would be −1.1 high) → §LEVEL-REFUSE reason=top-not-above-base — wall #245 is up to a level: at 2 its height would be -1.100 m (nothing committed) rows=0
+  ✅ L7 refused top-not-above-base (z=2: the wall up to L-W would be −1.1 high), 0 rows  §LEVEL-REFUSE reason=top-not-above-base — wall #245 is up to a level: at 2 its height would be -1.100 m (nothing committed)
+§LV L7 name-taken (a new level named "Level 1") → §LEVEL-REFUSE reason=name-taken — the model already has a storey named "Level 1" (nothing committed) rows=0
+  ✅ L7 refused name-taken (a new level named "Level 1"), 0 rows  §LEVEL-REFUSE reason=name-taken — the model already has a storey named "Level 1" (nothing committed)
+§LV L7 level-bound (z=7 on an L-W wall in the dimension field) → §PARAM-REFUSE reason=level-bound fid=237 path=base.z value=7 why=#237 stands on level #235: its base follows the level — change the level's height (z= in the level field) instead (nothing committed) rows=0
+  ✅ L7 refused level-bound (z=7 on an L-W wall in the dimension field), 0 rows  §PARAM-REFUSE reason=level-bound fid=237 path=base.z value=7 why=#237 stands on level #235: its base follows the level — change the level's height (z= in the le
+§LV L8 file=/home/red1/.cache/author_feas/levels/L8_levels.ifc bytes=4619760 §IFC §LEVEL-IFC storeys=2 contained=9 byLevel={"Level 2":2,"L-W":7} [["Level 2",3.1,3.1],["L-W",7.2,7.2]] | ifcopenshell storeys=[{"guid":"0BtqBaYD0tB5DiKBAAD0JK","name":"Level 2","elevation":3.1,"z":3.1},{"guid":"3ksFNcpyUoLy2A7gAAD0JL","name":"L-W","elevation":7.2,"z":7.2}] contains={"Level 2":["Wall 233","Wall 245"],"L-W":["Wall 236","Wall 237","Wall 238","Wall 239","IfcDoor 240","Floor 243","Roof 244"]} inBuilding=[]
+  ✅ L8 the file has IfcBuildingStorey "Level 2" (z 3.100000000000378, Elevation 3.100000000000378) and "L-W" (z 7.2, Elevation 7.2) (IfcOpenShell, ≤1e-6)  [{"guid":"0BtqBaYD0tB5DiKBAAD0JK","name":"Level 2","elevation":3.1,"z":3.1},{"guid":"3ksFNcpyUoLy2A7gAAD0JL","name":"L-W","elevation":7.2,"z":7.2}]
+  ✅ L8 the 4 L-W walls, the floor, the roof and the door are contained in "L-W"; the Level-2 walls in "Level 2"; none of them in the building  {"missing":[],"l2":[true,true],"building":[]}
+  ✅ L8 each drawn wall's world z-range in the file = the screen's (≤1e-4)  [1.9073486257070726e-7,1.9073486345888568e-7,1.9073486345888568e-7,1.9073486345888568e-7,9.536743172944284e-8,1.9073486257070726e-7]
+§LV L8 re-opened storey_elevation=[["Level 2",3.1,3.1],["L-W",7.2,7.2]] storeyOf=[["Wall 236","L-W"],["Wall 237","L-W"],["Wall 238","L-W"],["Wall 239","L-W"],["Wall 233","Level 2"],["Wall 245","Level 2"],["Floor 243","L-W"],["Roof 244","L-W"],["IfcDoor 240","L-W"]]
+  ✅ L8 RE-OPEN our extractor reads both storeys at their z (Level 2 3.100000000000378, L-W 7.2; ≤1e-6) and names the level of every drawn element  {"se":[["Level 2",3.1,3.1],["L-W",7.2,7.2]],"lw":["L-W","L-W","L-W","L-W","L-W","L-W","L-W"]}
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-LEVELS n=8 kinds=7
+§NET-FAILLOG-KIND W-LEVELS x2 log: §WALL-REFUSE reason=top-not-above-base mode=line — the top level "Level 1" (z 0.000) is not above the wall's base (z 3.100) (nothing committed)
+§NET-FAILLOG-KIND W-LEVELS x1 log: §LEVEL-REFUSE reason=level-from-model — level "Level 2" is a storey of the opened model Duplex: its own elements are not bound to it, so they would not follow — add a level of your own to move (owner 
+§NET-FAILLOG-KIND W-LEVELS x1 log: §LEVEL-REFUSE reason=value-out-of-range — the height must be a number (typed abc) (nothing committed)
+§NET-FAILLOG-KIND W-LEVELS x1 log: §LEVEL-REFUSE reason=value-unchanged — level "L-W" is already at 7.2 (nothing committed)
+§NET-FAILLOG-KIND W-LEVELS x1 log: §LEVEL-REFUSE reason=top-not-above-base — wall #245 is up to a level: at 2 its height would be -1.100 m (nothing committed)
+§NET-FAILLOG-KIND W-LEVELS x1 log: §LEVEL-REFUSE reason=name-taken — the model already has a storey named "Level 1" (nothing committed)
+§NET-FAILLOG-KIND W-LEVELS x1 log: §PARAM-REFUSE reason=level-bound fid=237 path=base.z value=7 why=#237 stands on level #235: its base follows the level — change the level's height (z= in the level field) instead (nothing committed)
+W-LEVELS: 35 PASS / 0 FAIL

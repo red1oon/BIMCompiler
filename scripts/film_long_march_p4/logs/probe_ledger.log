@@ -1,0 +1,10 @@
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§PROBE before-edit selected {"ledger":null,"fields":{"dim-param":[372,959,70,"free"],"dim-wall-t":"hidden","dim-wall-h":"hidden","dim-level":"hidden","dim-level-set":"hidden","dim-slab-t":"hidden","dim-type":[252,959,112,"free"]}}
+§PROBE before-edit wall-tool {"ledger":null,"fields":{"dim-param":"hidden","dim-wall-t":[392,957,58,"free"],"dim-wall-h":[458,957,58,"free"],"dim-level":[252,957,132,"free"],"dim-level-set":"hidden","dim-slab-t":"hidden","dim-type":"hidden"}}
+§TAKE_MARK P probe_field t=1797191493.625 {"field":{"x":372,"y":959,"w":70,"h":24}}
+§TAKE_MARK P probe_typed t=1797191494.239 {"field":{"x":372,"y":959,"w":70,"h":24},"stat":"Width (overall) of #3: 1 → 1.2 (one signed row, Ctrl+Z undoes it)","line":"§PARAM commit row=233 fid=3 path=w 1→1.2 ms=18 touched=1 incremental=true openings=0 fillings=0"}
+§PROBE edit §PARAM commit row=233 fid=3 path=w 1→1.2 ms=18 touched=1 incremental=true openings=0 fillings=0
+§PROBE after-edit selected {"ledger":null,"fields":{"dim-param":[372,959,70,"free"],"dim-wall-t":"hidden","dim-wall-h":"hidden","dim-level":"hidden","dim-level-set":"hidden","dim-slab-t":"hidden","dim-type":[252,959,112,"free"]}}
+§PROBE after-edit wall-tool {"ledger":null,"fields":{"dim-param":"hidden","dim-wall-t":[392,957,58,"free"],"dim-wall-h":[458,957,58,"free"],"dim-level":[252,957,132,"free"],"dim-level-set":"hidden","dim-slab-t":"hidden","dim-type":"hidden"}}
+§PROBE collapsed selected {"ledger":null,"fields":{"dim-param":[372,959,70,"free"],"dim-wall-t":"hidden","dim-wall-h":"hidden","dim-level":"hidden","dim-level-set":"hidden","dim-slab-t":"hidden","dim-type":[252,959,112,"free"]}}
+§PROBE collapsed wall-tool {"ledger":null,"fields":{"dim-param":"hidden","dim-wall-t":[392,957,58,"free"],"dim-wall-h":[458,957,58,"free"],"dim-level":[252,957,132,"free"],"dim-level-set":"hidden","dim-slab-t":"hidden","dim-type":"hidden"}}

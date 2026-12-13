@@ -1,0 +1,17 @@
+═══ W-LEVELS — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=0 waitedMs=7020
+§LV SETUP bldg=Hospital clear ground 94,-1 model door=null source storeys=[["Level 1",165.8112,0],["Level 2",171.8112,6],["Level 3",176.8112,11],["Level 4",181.8112,16],["Level 5",186.8112,21],["Level 6",191.8112,26],["Level 7A",196.8112,31],["Level 7",199.8112,34]]
+  ✅ L0 the Wall tool offers a level list (#dim-level)  dim-level visible=true
+§LV L1 app model storeys=[["Level 1",165.8112],["Level 2",171.8112],["Level 3",176.8112],["Level 4",181.8112],["Level 5",186.8112],["Level 6",191.8112],["Level 7A",196.8112],["Level 7",199.8112]]
+  ✅ L1 the list holds the 8 storeys of the source IFC at their IfcBuildingStorey placement z (≤1e-6)  missing/off=[] app=8
+§LV HTTP-404 http://localhost:44945/favicon.ico
+§LV PAGE-CONSOLE-ERROR Failed to load resource: the server responded with a status of 404 (Not Found)
+§LV L2 §WALL commit rows=1 ms=379 gid=gesture-grp-6930 ids=7363 mode=line chain=open level=7364 z=176.8112 +levels=1 verify=true rows=["GEOM_WALL","GEOM_LEVEL"] zmin=176.8112030029297 want=176.8112 ends=[[95.9999998367174,12.999999760410436],[99.99999960998039,13.000000177336199]] rays∩plane=[[95.9999998367174,12.99999976041044],[99.99999960998039,13.000000177336199]] dEnd=3.552713678800501e-15 snaps=["§WALL-SNAP kind=grid at=96.000000,13.000000 d=0.0000 tool=wall","§WALL-SNAP kind=grid at=100.000000,13.000000 d=0.0000 tool=wall"]
+  ✅ L2 a 2-click wall on "Level 3" stands at its height: mesh zmin = 176.8112 (≤1e-5)  zmin=176.8112030029297
+  ✅ L2 the wall's ends = the clicked pixels' rays ∩ the plane z = 176.8112 (≤1e-5; oblique view)  dEnd=3.552713678800501e-15
+  ✅ L2 one gesture writes the wall + the storey as a GEOM_LEVEL row (source guid = the storey's, z = 176.8112); the wall records level = that row and base.z = 176.8112  {"rows":2,"level":7364,"lr":{"name":"Level 3","z":176.8112,"elevation":11,"source":{"model":"Hospital","guid":"2hExBg8jj4NRG6zzD0Rw2Q","placement_z_m":176.8112,"elevation_attr_m":11}}}
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-LEVELS n=3 kinds=2
+§NET-FAILLOG-KIND W-LEVELS x2 log: §STRWALK-ROT columns=349 pairs=60664 mode=-5.00° share=0.5% measured=-4.9993° → REFUSED (exact(<5mm) 43 → 26 of 349, grid 66×56 → 47×34 — the columns do not support one rotated lattice; walked axis-al
+§NET-FAILLOG-KIND W-LEVELS x1 error: §OPLOG autosave FAILED to localStorage (edits stay in-session; falling back to IndexedDB) QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'mo_Hospital' exceeded the 
+W-LEVELS: 6 PASS / 0 FAIL

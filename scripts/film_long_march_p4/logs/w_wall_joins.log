@@ -1,0 +1,42 @@
+═══ W-WALL-JOINS — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=40 waitedMs=609
+§WJ SETUP clear ground 15,-23
+§WJ wall A §WALL commit rows=1 ms=18 gid=gesture-grp-197 ids=233 mode=line chain=open verify=true axis=[[14.999999645675768,-20.999999999999872],[19.000000354324232,-20.999999999999872]] snaps=["kind=grid at=15.000000,-21.000000 d=0.0000 tool=wall","kind=grid at=19.000000,-21.000000 d=0.0000 tool=wall"]
+§WJ wall B §WALL commit rows=1 ms=88 gid=gesture-grp-198 ids=234 mode=line chain=open verify=true axis=[[19,-20.899999618530273],[19,-17.899999803284942]] snaps=["kind=corner fid=233 at=19.000000,-20.900000 d=0.0000 tool=w","kind=grid at=19.000000,-17.900000 d=0.0000 tool=wall"]
+§WJ J1 X=[19,-20.999999999999872] LA=4.000000354324232 LB=3.10000019671493 volumes={"233":2.4000002125945734,"234":1.8600001180289845} sum=4.260000330623558 union=4.2600003306235585 closedL=4.260000330623498 overlap=-8.881784197001252e-16 | §BONSAI §WALL-JOINS fold walls=2 joined=1 L=1 T=0 derived=2 keptStored=0 broken=0 skipped=0 ms=1
+  ✅ J1 L of two gestures: no overlap (Σ − union ≤ 1e-6 rel)  Σ=4.260000330623558 union=4.2600003306235585
+  ✅ J1 L of two gestures: no gap — the union = the closed L t·h·(LA + LB) from the axes' crossing (≤1e-6 rel)  union=4.2600003306235585 want=4.260000330623498
+§WJ wall stem §WALL commit rows=1 ms=43 gid=gesture-grp-199 ids=235 mode=line chain=open verify=true axis=[[25,-24.000000125119],[25,-21.00000018475467]] snaps=["kind=grid at=25.000000,-24.000000 d=0.0000 tool=wall","kind=grid at=25.000000,-21.000000 d=0.0000 tool=wall"]
+§WJ wall cross §WALL commit rows=1 ms=67 gid=gesture-grp-200 ids=236 mode=line chain=open verify=true axis=[[22.999999645675768,-21.000000184754533],[27.00000035432423,-21.000000184754533]] snaps=["kind=grid at=23.000000,-21.000000 d=0.0000 tool=wall","kind=grid at=27.000000,-21.000000 d=0.0000 tool=wall"]
+§WJ J2 volumes={"235":1.7399999642187047,"236":2.4000004251891105} sum=4.140000389407815 union=4.140000389407815 want=4.140000389407758 overlap=0
+  ✅ J2 T drawn across a stem's end: no overlap (Σ − union ≤ 1e-6 rel)  Σ=4.140000389407815 union=4.140000389407815
+  ✅ J2 T: the stem stops at the cross wall's near face — union = t·h·(Lcross + Lstem − t/2) (≤1e-6 rel)  union=4.140000389407815 want=4.140000389407758
+§WJ J2 save ok=true reason=clean red=[] | §SAVE_GATE red=0 orange=0
+  ✅ J2 Save names no clash between the stem and the cross wall  []
+§WJ J3 B moved +1 x: volumes={"233":3.000000212594582,"234":1.8600001180289845} sum=4.860000330623566 union=4.860000330623567 want=4.860000330623498 | §BONSAI §WALL-JOINS fold walls=4 joined=2 L=1 T=1 derived=3 keptStored=1 broken=0 skipped=0 ms=0
+  ✅ J3 B moved +1 m: A grows to meet it — union = Σ = t·h·(LA + 1 + LB) (≤1e-6 rel)  Σ=4.860000330623566 union=4.860000330623567 want=4.860000330623498
+§WJ PAR J3 move B fids=200 differ=0 | §BONSAI §FOLD-INCR changed=1 touched=1 rebuilt=0 removed=2 kept=198 ms=9 worker=1 wNew=2 wKept=20 wGone=0 outsideFold=1 regen[rebuilt=2 hits=39 tess=2 tessHits=20 seedBuilt=0 seedHits=18]
+  ✅ PAR J3 move B incremental scene = cold full replay (per fid)  0 of 200 fids differ
+  ✅ PAR-INCR J3 move B folded incrementally  changed=1 touched=1 rebuilt=0 removed=2 kept=198 ms=9 worker=1 wNew=2 wKept=20 wGone=0 outsideFold=1 regen[rebuilt=2 hits=39 tess=2 tessHits=20 seedBuilt=0 seedHits=18]
+§WJ J3 cross moved +0.5 y: volumes={"235":2.0399999642187088,"236":2.4000004251891105} sum=4.440000389407819 union=4.440000389407818 want=4.440000389407758
+  ✅ J3 the cross wall moved +0.5 m: the stem follows its face — union = Σ = t·h·(Lcross + Lstem + 0.5 − t/2) (≤1e-6 rel)  Σ=4.440000389407819 union=4.440000389407818 want=4.440000389407758
+§WJ PAR J3 move cross fids=200 differ=0 | §BONSAI §FOLD-INCR changed=1 touched=1 rebuilt=0 removed=2 kept=198 ms=4 worker=1 wNew=2 wKept=20 wGone=0 outsideFold=1 regen[rebuilt=2 hits=40 tess=2 tessHits=20 seedBuilt=0 seedHits=18]
+  ✅ PAR J3 move cross incremental scene = cold full replay (per fid)  0 of 200 fids differ
+  ✅ PAR-INCR J3 move cross folded incrementally  changed=1 touched=1 rebuilt=0 removed=2 kept=198 ms=4 worker=1 wNew=2 wKept=20 wGone=0 outsideFold=1 regen[rebuilt=2 hits=40 tess=2 tessHits=20 seedBuilt=0 seedHits=18]
+§WJ J4 undo differ=0 []
+  ✅ J4 Ctrl+Z ×2 → every fid identical to before the moves  0 differ
+§WJ PAR J4 undo fids=200 differ=0 | §BONSAI §FOLD-INCR changed=1 touched=1 rebuilt=0 removed=2 kept=198 ms=52 worker=1 wNew=2 wKept=20 wGone=0 outsideFold=1 regen[rebuilt=1 hits=39 tess=2 tessHits=20 seedBuilt=0 seedHits=18]
+  ✅ PAR J4 undo incremental scene = cold full replay (per fid)  0 of 200 fids differ
+  ✅ PAR-INCR J4 undo folded incrementally  changed=1 touched=1 rebuilt=0 removed=2 kept=198 ms=52 worker=1 wNew=2 wKept=20 wGone=0 outsideFold=1 regen[rebuilt=1 hits=39 tess=2 tessHits=20 seedBuilt=0 seedHits=18]
+§WJ wall cross-a §WALL commit rows=1 ms=44 gid=gesture-grp-203 ids=239 mode=line chain=open verify=true axis=[[31.00000005963686,-21.999999999999865],[37.000000531486485,-21.999999999999865]] snaps=["kind=grid at=31.000000,-22.000000 d=0.0000 tool=wall","kind=grid at=37.000001,-22.000000 d=0.0000 tool=wall"]
+§WJ wall cross-b §WALL commit rows=1 ms=44 gid=gesture-grp-204 ids=240 mode=line chain=open verify=true axis=[[34,-24.499999461158186],[34,-19.49999975759191]] snaps=["kind=grid at=34.000000,-24.499999 d=0.0000 tool=wall","kind=grid at=34.000000,-19.500000 d=0.0000 tool=wall"]
+§WJ J5 overlap=0.12000000000000188 save ok=false red=[["clash",239,240]]
+  ✅ J5 a wall drawn THROUGH another's middle is not joined: it still overlaps (Σ − union = t·t·h ≤1e-6 rel) and Save names that clash  overlap=0.12000000000000188 red=[["clash",239,240]]
+§WJ J7 sum=11.999999732001159 union=11.99999973200115 band=11.999999732001138 derivedSent=0
+  ✅ J7 a rectangle of ONE gesture: union = Σ = 2t(a+b)h (≤1e-6 rel), its stored mitres kept (no derived join sent for its walls)  Σ=11.999999732001159 union=11.99999973200115 derived=0
+§WJ J6 file=/home/red1/.cache/author_feas/joins/J6_joins.ifc §IFC §WALL-EXPORT walls line=10 arc=0 moved=0 tessellated=0 joined=3 (Axis + SweptSolid Body each) | ifcopenshell {"schema":"IFC4","statements":105,"statementsOurs":0,"first":["{'level': 'error', 'message': 'With attribute:\\n    <attribute PredefinedType?: <enumeration IfcWallTypeEnum: (MOVABLE, PARAPET, PARTITIONING, PLUMBINGWALL, SHEAR, SOLIDWALL, STANDARD, POLYGONAL, ELEM","{'level': 'error', 'message': 'With attribute:\\n    <attribute PredefinedType?: <enumeration IfcWallTypeEnum: (MOVABLE, PARAPET, PARTITIONING, PLUMBINGWALL, SHEAR, SOLIDWALL, STANDARD, POLYGONAL, ELEM"],"walls":{"Wall 233":2.400000212594596,"Wall 234":1.860000118028893,"Wall 235":1.7399999642189008,"Wall 236":2.4000004251888547}} screen={"233":2.4000002125945734,"234":1.8600001180289845,"235":1.7399999642187047,"236":2.4000004251891105}
+  ✅ J6 IfcOpenShell reads each joined wall at its on-screen B-rep volume (≤1e-4 rel)  bad=[]
+  ✅ J6 0 schema statements on these walls  ["{'level': 'error', 'message': 'With attribute:\\n    <attribute PredefinedType?: <enumeration IfcWallTypeEnum: (MOVABLE, PARAPET, PARTITIONING, PLUMBINGWALL, SHEAR, SOLIDWALL, STANDARD, POLYGONAL, ELEM","{'level': 'error', 'message': 'With attribute:\\n    <attribute PredefinedType?: <enumeration IfcWallTypeEnum: (MOVABLE, PARAPET, PARTITIONING, PLUMBINGWALL, SHEAR, SOLIDWALL, STANDARD, POLYGONAL, ELEM"]
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-WALL-JOINS n=0 kinds=0
+W-WALL-JOINS: 19 PASS / 0 FAIL

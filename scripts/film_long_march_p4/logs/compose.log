@@ -1,0 +1,81 @@
+§COMPOSE_TAKE C frames=1562 flash_skipped=0
+§COMPOSE_TAKE D frames=8040 flash_skipped=0
+§COMPOSE_TAKE H frames=287 flash_skipped=0
+§OPENING still 1 0-6.28s (push 1.00→1.10), cross-dissolve 1.0s, still 2 to 11.00s (push 1.05→1.17); the question 0.80-6.78s; captions = each file's own description + licence
+§VOICE_AT beat=0a start=0.80 dur=5.98 end=6.78 (beat 0.00+0.80)
+§CUT beat=0a kind=still start=0.000 D=11.000 picture=11.000 keys=0 voice=5.982 card=
+§MORPH_PLAY title 0-1.6s · title→edges 0.6s · the rank line → the railing's top line 2.5s (160 points each, line to line) · the face drops 0.7s · take C footage 1.4s · D=6.80s
+§CUT beat=0b kind=morph start=11.000 D=6.792 picture=6.800 keys=0 voice=None card=
+§CUT beat=1 kind=card start=17.792 D=3.583 picture=3.600 keys=0 voice=None card=ch
+§DEFLICKER beat=2 frames=139 replaced=0
+§VOICE_AT beat=2 start=22.62 dur=4.18 end=26.80 (beat 21.38+1.25)
+§CUT beat=2 kind=app start=21.375 D=5.792 picture=2.451 keys=8 voice=4.178 card=
+§DEFLICKER beat=3 frames=126 replaced=0
+§VOICE_AT beat=3 start=28.86 dur=3.19 end=32.06 (beat 27.17+1.70)
+§CUT beat=3 kind=app start=27.167 D=5.250 picture=2.522 keys=3 voice=3.194 card=
+§DEFLICKER beat=4 frames=100 replaced=0
+§VOICE_AT beat=4 start=33.26 dur=2.97 end=36.23 (beat 32.42+0.84)
+§CUT beat=4 kind=app start=32.417 D=4.167 picture=2.372 keys=8 voice=2.97 card=
+§DEFLICKER beat=5a frames=93 replaced=0
+§VOICE_AT beat=5a start=37.46 dur=2.66 end=40.12 (beat 36.58+0.88)
+§CUT beat=5a kind=app start=36.583 D=3.875 picture=3.710 keys=4 voice=2.661 card=
+§DEFLICKER beat=5b frames=72 replaced=0
+§VOICE_AT beat=5b start=41.45 dur=1.68 end=43.12 (beat 40.46+0.99)
+§CUT beat=5b kind=app start=40.458 D=3.000 picture=1.956 keys=8 voice=1.675 card=
+§CUT beat=6 kind=card start=43.458 D=3.583 picture=3.600 keys=0 voice=None card=ch
+§DEFLICKER beat=7 frames=139 replaced=0
+§VOICE_AT beat=7 start=47.24 dur=4.38 end=51.62 (beat 47.04+0.20)
+§CUT beat=7 kind=app start=47.042 D=5.792 picture=5.783 keys=0 voice=4.378 card=
+§DEFLICKER beat=8 frames=101 replaced=0
+§VOICE_AT beat=8 start=53.03 dur=3.67 end=56.70 (beat 52.83+0.20)
+§CUT beat=8 kind=app start=52.833 D=4.208 picture=2.915 keys=0 voice=3.669 card=
+§DEFLICKER beat=9 frames=118 replaced=0
+§VOICE_AT beat=9 start=57.93 dur=3.68 end=61.61 (beat 57.04+0.89)
+§CUT beat=9 kind=app start=57.042 D=4.917 picture=3.789 keys=4 voice=3.68 card=
+§DEFLICKER beat=10 frames=135 replaced=0
+§VOICE_AT beat=10 start=63.32 dur=3.93 end=67.25 (beat 61.96+1.36)
+§CUT beat=10 kind=app start=61.958 D=5.625 picture=2.782 keys=6 voice=3.927 card=
+§CUT beat=11 kind=card start=67.583 D=3.583 picture=3.600 keys=0 voice=None card=ch
+§DEFLICKER beat=12 frames=129 replaced=0
+§VOICE_AT beat=12 start=71.37 dur=4.84 end=76.20 (beat 71.17+0.20)
+§CUT beat=12 kind=app start=71.167 D=5.375 picture=4.700 keys=0 voice=4.838 card=
+§DEFLICKER beat=13 frames=141 replaced=0
+§VOICE_AT beat=13 start=77.33 dur=4.72 end=82.05 (beat 76.54+0.79)
+§CUT beat=13 kind=app start=76.542 D=5.875 picture=2.140 keys=6 voice=4.719 card=
+§DEFLICKER beat=14 frames=93 replaced=0
+§VOICE_AT beat=14 start=84.04 dur=1.91 end=85.95 (beat 82.42+1.62)
+§CUT beat=14 kind=app start=82.417 D=3.875 picture=2.341 keys=3 voice=1.912 card=
+§CUT beat=15 kind=card start=86.292 D=3.583 picture=3.600 keys=0 voice=None card=ch
+§DEFLICKER beat=16 frames=96 replaced=0
+§VOICE_AT beat=16 start=90.08 dur=3.43 end=93.51 (beat 89.88+0.20)
+§CUT beat=16 kind=app start=89.875 D=4.000 picture=3.469 keys=0 voice=3.434 card=
+§DEFLICKER beat=17 frames=84 replaced=0
+§VOICE_AT beat=17 start=94.08 dur=2.84 end=96.92 (beat 93.88+0.20)
+§CUT beat=17 kind=app start=93.875 D=3.500 picture=3.516 keys=0 voice=2.84 card=
+§DEFLICKER beat=18 frames=76 replaced=0
+§VOICE_AT beat=18 start=98.44 dur=1.75 end=100.19 (beat 97.38+1.06)
+§CUT beat=18 kind=app start=97.375 D=3.167 picture=2.613 keys=2 voice=1.754 card=
+§DEFLICKER beat=19 frames=71 replaced=0
+§VOICE_AT beat=19 start=101.24 dur=1.91 end=103.15 (beat 100.54+0.70)
+§CUT beat=19 kind=app start=100.542 D=2.958 picture=2.066 keys=1 voice=1.906 card=
+§DEFLICKER beat=20 frames=116 replaced=0
+§VOICE_AT beat=20 start=104.36 dur=3.62 end=107.98 (beat 103.50+0.86)
+§CUT beat=20 kind=app start=103.500 D=4.833 picture=2.013 keys=6 voice=3.618 card=
+§CUT beat=22 kind=card start=108.333 D=3.583 picture=3.600 keys=0 voice=None card=ch
+§DEFLICKER beat=23 frames=135 replaced=0
+§VOICE_AT beat=23 start=112.12 dur=5.07 end=117.19 (beat 111.92+0.20)
+§CUT beat=23 kind=app start=111.917 D=5.625 picture=3.262 keys=0 voice=5.072 card=
+§PROGRESS rows=3 row_starts=[0.5, 2.79, 6.79] census="measured: Clinic railing 13 → 17 balusters at 0.120 m · Duplex level L-W 6.5 → 7.2 m, 5 elements in one row"
+§VOICE_AT beat=24 start=118.04 dur=11.94 end=129.98 (beat 117.54+0.50)
+§CUT beat=24 kind=card start=117.542 D=14.000 picture=13.991 keys=0 voice=11.941 card=progress
+§VOICE_AT beat=25 start=132.04 dur=2.08 end=134.12 (beat 131.54+0.50)
+§CUT beat=25 kind=card start=131.542 D=8.000 picture=8.000 keys=0 voice=2.077 card=honest
+§CLOSING the railing 3.80s (take C close_start..close_end, 17 balusters) → still 2 3.2s
+§CUT beat=26 kind=closing start=139.542 D=7.000 picture=7.002 keys=0 voice=None card=
+§VOICE_AT beat=27 start=147.04 dur=2.17 end=149.22 (beat 146.54+0.50)
+§CUT beat=27 kind=card start=146.542 D=4.000 picture=4.000 keys=0 voice=2.174 card=trial
+§CUT beat=28 kind=card start=150.542 D=11.000 picture=11.000 keys=0 voice=None card=last
+§FILM_LEN 161.542s beats=30
+§KEYS typed=42 of 42 returns=17 of 17 track_s=161.542 film_s=161.542 peak_before_scale=1.442 | §KEYS_VERDICT PASS
+§SUBS lines=24 file=/home/red1/.cache/film_long_march/work_p4/film.ass
+§MIX out=/home/red1/Videos/Revit_The_Long_March_Part_IV_EN_v1_2026-12-14.mp4 voice_only=/home/red1/.cache/film_long_march/work_p4/voice_only.mp4 T=161.542

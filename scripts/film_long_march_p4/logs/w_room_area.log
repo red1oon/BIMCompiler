@@ -1,0 +1,43 @@
+═══ W-ROOM-AREA — real-user, maths-asserted (headless swiftshader) ═══
+§RA R1 walls=4 a×b=6.000000284643904×4.000000548738932 §SLAB commit rows=1 ms=10 gid=gesture-grp-2 ids=5 mode=pick room area=22.040004 height=3 class=IfcSpace INTERNAL verify=true lines=["§SLAB pick walls=1,2,3,4 side=inner corners=4 area=22.040004","§SLAB room height from walls h=3 (the lowest of 4 picked walls)","§SLAB commit rows=1 ms=10 gid=gesture-grp-2 ids=5 mode=pick room area=22.040004 height=3 class=IfcSpace INTERNAL verify=true"] row={"kind":"room","cls":"IfcSpace","t":3,"from":{"walls":[1,2,3,4],"side":"inner"}} area=22.040004264332797 want=22.040004264332794
+  ✅ R1 Room ▸ Pick walls on the 6 × 4 chain → ONE GEOM_SLAB {kind room, IfcSpace}; area = (a − t)(b − t) = 22.040004 (≤1e-9); height 3 from the walls  {"rows":1,"a1":22.040004264332797,"want1":22.040004264332794,"t":3}
+§RA PAR R1 room fids=5 differ=0
+  ✅ PAR R1 room incremental scene = cold full replay (per fid)  0 of 5 differ
+§RA R2 walls=6 axis=[[9.999999605109132,-7.764574436741611e-7],[15.999999236869636,-7.764574441182504e-7],[15.999999390715852,2.0000003046415253],[13.000000304642075,2.0000003046415227],[13.000000189257532,4.999999621486058],[10.000000757029902,4.999999621486053]] §SLAB commit rows=1 ms=9 gid=gesture-grp-4 ids=12 mode=pick room area=18.840003 height=3 class=IfcSpace INTERNAL verify=true area=18.840003005618822 want=18.84000300561882 inner=[[10.1,0.099999],[15.899999,0.099999],[15.899999,1.9],[12.9,1.9],[12.9,4.9],[10.100001,4.9]]
+  ✅ R2 the L chain's room area = its inner face polygon 18.840003 (≤1e-9)  {"walls":6,"a2":18.840003005618822,"want2":18.84000300561882}
+§RA PAR R2 room fids=12 differ=0
+  ✅ PAR R2 room incremental scene = cold full replay (per fid)  0 of 12 differ
+§RA R3 file=/home/red1/.cache/author_feas/designer/room/R3_rooms.ifc bytes=15950 ifcopenshell={"schema":"IFC4","express_rules":true,"statements":0,"statementsOurs":0,"statementsOther":0,"first":[],"spaces":[{"name":"Room 5","guid":"3z6IjTvB0rxH0AWjAAAAAE","predefined":"INTERNAL","composition":"ELEMENT","decomposes":["IfcBuilding"],"contained":0,"qto":{"NetFloorArea":22.040004264332797,"Height":3,"id":142}},{"name":"Room 12","guid":"2rKhmoWPzWmH3gUBAAAAAN","predefined":"INTERNAL","composition":"ELEMENT","decomposes":["IfcBuilding"],"contained":0,"qto":{"NetFloorArea":18.840003005618822,"Height":3,"id":312}}]}
+  ✅ R3 export: 2 IfcSpace decomposing the IfcBuilding (none contained), INTERNAL, NetFloorArea = 22.0400 / 18.8400 (≤1e-6); IfcOpenShell 0 statements on ours  {"n":2,"s1":{"name":"Room 5","guid":"3z6IjTvB0rxH0AWjAAAAAE","predefined":"INTERNAL","composition":"ELEMENT","decomposes":["IfcBuilding"],"contained":0,"qto":{"NetFloorArea":22.040004264332797,"Height":3,"id":142}},"s2":{"name":"Room 12","guid":"2rKhmoWPzWmH3gUBAAAAAN","predefined":"INTERNAL","composition":"ELEMENT","decomposes":["IfcBuilding"],"contained":0,"qto":{"NetFloorArea":18.840003005618822,"Height":3,"id":312}},"statementsOurs":0,"first":[]}
+§RA R3 re-open ifc_spaces=[["Room 12","INTERNAL",12.999999505585546,2.499999422514307,5.799999713897705,4.800000190734863,3],["Room 5","INTERNAL",3.0000003131160096,1.9999994979120217,5.800000190734863,3.8000006675720215,3]] want boxes [[3,2,5.8,3.8],[13,2.5,5.8,4.8]]
+  ✅ R3 re-opened by the Modeller's own extractor: ifc_spaces holds both rooms by name, each box = its outline's box (≤1e-4)  [["Room 12","INTERNAL",12.999999505585546,2.499999422514307,5.799999713897705,4.800000190734863,3],["Room 5","INTERNAL",3.0000003131160096,1.9999994979120217,5.800000190734863,3.8000006675720215,3]]
+§RA R4 undo active 12 → 11 room gone=true mesh=false redo back=true
+  ✅ R4 Ctrl+Z removes the L room (1 row, its mesh gone); Ctrl+Y brings it back  {"n0":12,"n1":11,"mesh0":false,"back":true}
+§RA PAR R4 undo/redo fids=12 differ=0
+  ✅ PAR R4 undo/redo incremental scene = cold full replay (per fid)  0 of 12 differ
+§RA R4 open chain §SLAB-REFUSE reason=pick-walls-not-closed mode=pick kind=room — no drawn wall starts where #13 ends — the chain is open (nothing committed) rows=0
+  ✅ R4 Pick walls on an open chain → pick-walls-not-closed, 0 rows  §SLAB-REFUSE reason=pick-walls-not-closed mode=pick kind=room — no drawn wall starts where #13 ends — the chain is open (nothing committed)
+  app: §ROOM-WALKER module loaded, version=v3 (§LOCAL-FRAME + §RASTER-EPS + §CONTAINMENT-ALIAS, post-§SUSPECT-LARGE)
+  app: §ROOMMOVE module loaded
+  app: §SLAB tool on mode=rect kind=floor
+  app: §SLAB kind=ceiling
+  app: §SLAB kind=flatroof
+  app: §SLAB kind=room
+  app: §SLAB mode=pick
+  app: §SLAB pick walls=1,2,3,4 side=inner corners=4 area=22.040004
+  app: §SLAB room height from walls h=3 (the lowest of 4 picked walls)
+  app: §SLAB commit rows=1 ms=10 gid=gesture-grp-2 ids=5 mode=pick room area=22.040004 height=3 class=IfcSpace INTERNAL verify=true
+  app: §SLAB tool on mode=pick kind=room
+  app: §SLAB pick walls=6,7,8,9,10,11 side=inner corners=6 area=18.840003
+  app: §SLAB room height from walls h=3 (the lowest of 6 picked walls)
+  app: §SLAB commit rows=1 ms=9 gid=gesture-grp-4 ids=12 mode=pick room area=18.840003 height=3 class=IfcSpace INTERNAL verify=true
+  app: §IFC §ROOM-EXPORT fid=5 "Room 5" NetFloorArea=22.040004 Height=3.000000 corners=4
+  app: §IFC §ROOM-EXPORT fid=12 "Room 12" NetFloorArea=18.840003 Height=3.000000 corners=6
+  app: §IFC §IFC-SPATIAL storeys=0 [] inBuilding=10 contexts=1
+  app: §IFC §SLAB-EXPORT floor=0 ceiling=0 flatroof=0 room=2 roof=0 moved=0 tessellated=0 classes={"IfcSpace INTERNAL":2}
+  app: §SLAB tool on mode=pick kind=room
+  app: §SLAB-REFUSE reason=pick-walls-not-closed mode=pick kind=room — no drawn wall starts where #13 ends — the chain is open (nothing committed)
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-ROOM-AREA n=1 kinds=1
+§NET-FAILLOG-KIND W-ROOM-AREA x1 log: §SLAB-REFUSE reason=pick-walls-not-closed mode=pick kind=room — no drawn wall starts where #13 ends — the chain is open (nothing committed)
+W-ROOM-AREA: 10 PASS / 0 FAIL
