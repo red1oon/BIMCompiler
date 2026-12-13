@@ -25,6 +25,42 @@ Read the log after every run.
 beat, the proof per beat, the same build gates as Part I); re-run the chain + W-PAINT-COHERENCE on the recording machine; numbers only from that
 run; one film agent at most; the film never goes to git.
 
+## PART II STORYBOARD v1 (written 2026-12-13 before the takes; owner: "resume modeller part II film … use another still pic of Mao and same long March caption part II")
+Style and voice as Part I (PLAYBOOK C + FAST DOCUMENTARY, Kokoro F asks / M answers, REAL key sounds, voice after the return key). Builder
+`scripts/film_long_march_p2/` (copied from Part I). Takes: **P** = Duplex online on the GPU (open → Add types → Clear → the palette chain → export →
+a fresh page re-opens it); **Q** = offline (an online visit opens Duplex + adds its types; the browser restarts behind a dead proxy; an empty model;
+the palette walls + the palette door + floor + roof). Every number on screen from the recording run's own `§` lines.
+**Opening still (owner: "another still pic of Mao"):** Commons `File:Mao Tse-tung by Edgar Snow, 1936.png`, **public domain** per Commons (API 2026-12-13,
+LicenseShortName "Public domain", Copyrighted False), 2630 × 3500, sha1 ae63e864…; Edgar Snow, Bao'an, Shaanxi, 1936 (printed 14 Nov 1936, China Weekly
+Review; Life 25 Jan 1937) — after the march ended (Oct 1936). Grain + slow push-in, no caption or date on the still. **Caption (owner: "same long March
+caption part II"):** the Part I title card with the kicker `THE LONG MARCH · PART II`.
+| # | beat | picture | voice (one sentence per app beat) | proof |
+|---|---|---|---|---|
+| 0a | opening | the 1936 still, grain, push-in | F: "Part One drew walls with a type typed by hand. What about the types already in my own models?" | Part I (built) |
+| 0b | title | kicker `THE LONG MARCH · PART II`, "Revit — The Long March", sub "Your own models become the palette" | — (silent 3.6 s) | — |
+| 0c | answer | the card held, dimmed | M: "They become the palette: the walls and doors of the models you already have, in a browser tab." | F7 |
+| 1 | CH 1 card | `CH 1 · HARVEST` | — | — |
+| 2 | add types (P) | Duplex open, Palette ▸ "Add this model's types": the panel fills | M: "Open a model you already have, and one click adds its wall and door types to the palette." | §PALETTE-ADD + §DP-PALETTE (byClass, Σ layers, door mesh + opening) |
+| 3 | clear (P) | Clear: the screen empties, the palette panel keeps its entries | F: "Start a new, empty model, and the palette stays." | §DP-NEW meshes 0 + palette entries before = after |
+| 4 | CH 2 card | `CH 2 · DRAW WITH THEM` | — | — |
+| 5 | palette walls (P) | the wall type row clicked in the panel (the Wall tool takes it), a rectangle | M: "Draw with that model's own wall type: four walls, each as thick as its layers add up to." | §DP-WALLS PART=2 (type row names Duplex, each wall Σ layers) |
+| 6 | palette door (P) | the door type row, a click on the south wall: the door goes in, hole cut | F: "Pick a door type, click a wall, and the door goes in with its opening cut." | §PALETTE-DOOR + §DP-DOOR (TYPE+INSERT{typeRef}+CUT+LINK, one gid, hole open) |
+| 7 | floor + roof (P) | Pick walls, as Part I | M: "The floor and the roof follow those walls, as in Part One." | §DP-FLOOR (a−T0)(b−T0), §DP-ROOF HIP_ROOF |
+| 8 | CH 3 card | `CH 3 · CHANGE` | — | — |
+| 9 | edit the borrowed type (P) | `layer1=<L0+0.05>` typed, Enter: all four thicken | F: "Edit the borrowed type once, and all four walls follow." | §DP-TYPE (T0 → T1 on all 4) |
+| 10 | undo / redo (P) | Ctrl+Z, Ctrl+Y | M: "One undo takes it back." | §DP-UNDO |
+| 11 | CH 4 card | `CH 4 · HAND OFF` | — | — |
+| 12 | export + re-open (P) | Export ▸ IFC; a fresh page opens it | M: "The file it writes carries both types, and opens again with the door of its type." | IfcOpenShell: IfcWallType (layers L1) + IfcDoorType (1 door), 0 statements; re-open: 1 IfcDoor of its IfcDoorType (element_type_def) |
+| 13 | offline (Q) | OFFLINE header (line A + "No server · 0 outside requests"); palette walls + palette door on an empty model | F: "With the network cut, the palette is still in the browser, and the same steps work, door included." | take Q: palette in IndexedDB offline, walls + door commit, 0 outside requests, 0 failed app requests, 0 page errors |
+| 14 | signed + speed card | per-step ms of take P (Add types, walls, door, floor, roof, type), signed rows, machine | M: "Every change is a signed row, and each lands in a fraction of a second on this machine." | §DP-SIGNED + the takes' commit `ms=` |
+| 15 | honest card | "Not yet: palette types for floors, roofs and coverings · a door standing free of a wall · a door type whose opening is baked into a raw IFC wall" | M: "What it does not do yet is on the screen." | §6 NOT-built list (RESUME HERE) |
+| 16 | trial | house style | M: "Still on trial. Testers are welcome." | house style |
+| 17 | last card | prior art as Part I, credentials (bim-ootb #3976 #3977 #3978 #3979 + the recording run's verdicts + W-DESIGNER-CHAIN PART=2 + W-PAINT-COHERENCE re-run here), the Snow still credited, keys credit, "voices are synthetic" | — | house style |
+**Not claimed (binding):** "every type" (slab / roof / covering palette types are not built); the exported type GlobalId = the source's — shown on screen only
+if the take itself asserts it; anything Hospital (Part II is shot on Duplex). **Build gates:** W-DESIGNER-CHAIN PART=2 + W-PAINT-COHERENCE re-run on the recording
+machine first (logs kept); takes P and Q assert every beat's claim on the recording run; film checks as Part I (D1 ≤ 6 s, D2, K2, OFFLINE 0, ASR, FLICKER,
+decode, black, silence); no mp4/wav in git.
+
 ## Gates (from MODELLER_MASTER HANDOFF 2026-12-12b, item 5)
 (a) Terminal edit ≤ ~0.2 s (builder on bim-ootb `perf/commit-tail`); (b) fast first open: DONE (lazy web-ifc #3965; owner kept
 "one visit = whole Modeller offline"); (c) Designer gestures: SPEC_DESIGNER_PARITY.md (#3966) — §1 GEOM_WALL in build
