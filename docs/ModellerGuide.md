@@ -313,9 +313,9 @@ The palette is kept **in this browser**: it stays when you **Clear** to start a 
 no network. A type you have used is changed like any other ([Wall types](#wall-types-edit-the-type-once-every-wall-follows)):
 edit it once and every wall of it follows.
 
-![Close-up, straight down on one corner of four walls drawn with Duplex's "Basic Wall:Interior - Plumbing (152mm Stud)": before, 0.184 m (layers 0.016 + 0.152 + 0.016); after typing layer1=0.066 on the type, all four walls are 0.234 m, one row in the history](img/modeller/palette-type-edit-zoom.png)
+![Close-ups of the film's own frames: four walls drawn with Duplex's "Basic Wall:Interior - Plumbing (152mm Stud)", before and after typing layer1=0.066 on the type: the wall end grows at the corner, and every wall row in the Outliner goes from × 0.18 to × 0.23, one row in the history](img/modeller/palette-type-edit-zoom.png)
 
-*The same camera before and after; the thicknesses are read off the model by the test run that took both frames (each of the 4 walls 0.184 m, then 0.234 m).* On **Export ▸ IFC** a palette wall type leaves as an `IfcWallType` with its
+*Close-ups of the film's recording (the same camera before and after). The numbers are read off the model in that run: each of the 4 walls 0.184 m, then 0.234 m.*
 layers and a door type as an `IfcDoorType` with its doors; the door type keeps the ID it had in the model it came from.
 
 Measured on Duplex (2026-12-13, the film's recording run): **Add** took 27 types in 68 ms (8 wall, 5 slab, 1 covering,
