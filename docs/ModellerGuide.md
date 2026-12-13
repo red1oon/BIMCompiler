@@ -311,7 +311,21 @@ in any model, offline too.
 
 The palette is kept **in this browser**: it stays when you **Clear** to start a new model, after the browser restarts, and with
 no network. A type you have used is changed like any other ([Wall types](#wall-types-edit-the-type-once-every-wall-follows)):
-edit it once and every wall of it follows. On **Export ▸ IFC** a palette wall type leaves as an `IfcWallType` with its
+edit it once and every wall of it follows.
+
+**What you see when you edit a borrowed type** (here: four walls drawn with Duplex's *Basic Wall:Interior - Plumbing (152mm
+Stud)*, then `layer1=0.066` typed in the type field). The change is 5 cm, small on screen, so check it in these places:
+
+![Straight down on one corner of the four walls, the same camera before and after: 0.184 m (layers 0.016 + 0.152 + 0.016), then 0.234 m (0.066 + 0.152 + 0.016) on all four walls](img/modeller/palette-type-edit-zoom.png)
+
+- **The canvas:** zoom in on a corner from above. Every wall of the type gets thicker at once (the picture: 0.184 m → 0.234 m).
+- **The status line** (bottom):
+  `Type Basic Wall:Interior - Plumbing (152mm Stud): layers[0].thickness 0.016 → 0.066 — 4 of 4 element(s) follow (one signed row, Ctrl+Z undoes it)`
+- **The Outliner's Walls rows:** `Wall 8.00m × 0.18` becomes `Wall 8.00m × 0.23` (thickness rounded to 2 decimals), on every wall of the type.
+- **The history counter** (right of the slider): `5/5 · TYPE` becomes `6/6 · TYPE_OVERRIDE`: one new row for all four walls.
+- **Ctrl+Z** puts all four back to 0.184 m in one step.
+
+*Taken from a real run that read each wall's thickness off the model before and after (`scripts/film_long_march_p2/guide_shot_type_edit.js`).*
 layers and a door type as an `IfcDoorType` with its doors; the door type keeps the ID it had in the model it came from.
 
 Measured on Duplex (2026-12-13, the film's recording run): **Add** took 27 types in 68 ms (8 wall, 5 slab, 1 covering,
