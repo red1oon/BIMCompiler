@@ -18,6 +18,17 @@ still waits on the height-0 work plane (designer_wall.js `_ground` = Plane z=0).
 could replace Part I's text prior-art lines on a Part I rebuild; a Part III would start from the card's roadmap row (parametric families, curtain walls /
 stairs / railings, floor-roof-covering palette types, storey picker, author per change, sync back to Revit, scale past ~63K).
 
+## PART IV — the parade (owner 2026-12-13: *"Part IV opening clip will be modern China Xi examining his massive army parade. Then morph to canvas as previous style."*)
+- **Opening:** a modern still of Xi Jinping reviewing the massed ranks of a military parade, then the computed morph to the Modeller canvas, as Part III.
+  **Why it fits (coordinator):** a parade is the count rule made visible — identical units at one fixed pitch; the formation grows by adding ranks, never
+  by stretching a soldier. The morph lands on the railing whose balusters multiply at their measured 0.125 m pitch.
+- **Source rule for the still:** a REAL photograph under a licence that allows reuse (e.g. a Wikimedia Commons CC BY image of a Beijing parade review),
+  credited on the last card like the 1936 / Snow stills. Never a generated or altered likeness of him, never words put in his mouth: narration speaks
+  about the image, the voices stay the film's own F / M. The still is chosen and its licence recorded here before the GPU take.
+- **Body (gate):** W-FAMILY-COUNT green (the railing that grows) + the Part IV fruits' witnesses (section cut, rooms, copy / paste drawn walls, the
+  editable schedule), then a W-DESIGNER-CHAIN PART=4 claim check. Nothing of Part IV is claimed until those are green.
+- **Part V** (Levels, joins, edit tools on drawn elements) is a separate film once its witnesses are green; its opening is the owner's call.
+
 ## PART III — "The Great Wall" (owner 2026-12-13: *"Good framing. Part 3 can be 'The Great Wall'. Add that last cinematic depiction for the film and close"*)
 **Status: GATE MET 2026-12-13 (see PART III STORYBOARD v1).** The film is shot only after the concept wall is broken: MODELLER_MASTER §LONG-MARCH PRIORITY (parametric families derived
 from harvested meshes; spike + witness W-FAMILY-FLEX F1–F6 green on Duplex's doors). Until then nothing of Part III is claimed anywhere.
