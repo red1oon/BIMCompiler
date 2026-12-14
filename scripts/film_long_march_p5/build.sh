@@ -2,7 +2,7 @@
 # ⚠ DO NOT REMOVE — film "Revit — The Long March" PART V "Blitzkrieg": the CPU half of the build, after the takes (run_takes.sh: take_shed.js / take_clinic.js /
 # take_duplex.js, each alone under `flock /tmp/claude-1000/gpu.lock` + the browser lock, logs in logs/). commons -> flash -> morph (the arrow, from take S) -> facts -> cues
 # -> voice (Kokoro) -> per-line ASR -> cards -> compose -> the film's own checks -> the phone copy. Read every log; the exit code is not evidence. Outputs stay in ~/Videos.
-# usage: bash build.sh [version]   (default v1)
+# usage: bash build.sh [version]   (default v1). v3 was a SPLICE: cues/voice/voice_asr/cards, then ONLY=14c compose.py (v2 segments reused at shifted indices), checks + logs/splice_check.log (FILM_REVIT_LONG_MARCH.md §PART V BUILD RESULT v3)
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd); L=$HERE/logs; W=~/.cache/film_long_march/work_p5; PY=~/.local/share/film_narration/venv/bin/python
 V=${1:-v1}; OUT=~/Videos/Revit_The_Long_March_Part_V_EN_${V}_2026-12-14.mp4; PHONE=~/Videos/Revit_The_Long_March_Part_V_EN_${V}_2026-12-14_phone.mp4

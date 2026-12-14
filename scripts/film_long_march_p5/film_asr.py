@@ -5,7 +5,7 @@ import sys, re, subprocess, numpy as np
 from faster_whisper import WhisperModel
 film, CL = sys.argv[1], open(sys.argv[2]).read()
 KEY = {'0a': 'one plan', '2': 'gains a bay', '3': 'all at once', '4': 'one row each', '5': 'the same way', '6': 'one engine', '8': 'in yellow', '9': 'one undo',
-       '10': 'hundred millimetres|100 millimetres|hundred millimeters|100 millimeters', '11': 'that slope', '13a': 'real shape', '13b': 'refused', '14': 'room saves|room save', '14b': 'stronger side', '15': 'thirty-two|32', '16': 'holds the rest', '18': 'testers are welcome'}
+       '10': 'hundred millimetres|100 millimetres|hundred millimeters|100 millimeters', '11': 'that slope', '13a': 'real shape', '13b': 'refused', '14': 'room saves|room save', '14b': 'stronger side', '14c': 'normandy is next', '15': 'thirty-two|32', '16': 'holds the rest', '18': 'testers are welcome'}
 slots = {m.group(1): (float(m.group(2)), float(m.group(2)) + float(m.group(3))) for m in re.finditer(r'§CUT beat=(\S+) kind=\S+ start=([\d.]+) D=([\d.]+)', CL)}
 pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', film, '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True).stdout
 a = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768

@@ -1,4 +1,4 @@
-§CUES beats=23 voiced=17 cut=[] verdicts={'S.BAY': True, 'S.ENGINE': True, 'S.SIGNED': True, 'C.READ': True, 'C.BACK2BACK': True, 'C.ENGINE': True, 'C.CONVENTION': True, 'C.SIGNED': True, 'D.FIELDS': True, 'D.ROOMSAVE': True, 'D.BACK2BACK': True, 'D.RULES': True, 'D.SWITCH': True, 'D.SLOPE': True, 'D.INSERT': True, 'D.SIGNED': True}
+§CUES beats=24 voiced=18 cut=[] verdicts={'S.BAY': True, 'S.ENGINE': True, 'S.SIGNED': True, 'C.READ': True, 'C.BACK2BACK': True, 'C.ENGINE': True, 'C.CONVENTION': True, 'C.SIGNED': True, 'D.FIELDS': True, 'D.ROOMSAVE': True, 'D.BACK2BACK': True, 'D.RULES': True, 'D.SWITCH': True, 'D.SLOPE': True, 'D.INSERT': True, 'D.SIGNED': True}
 §CUE 0a still  | F: A fast advance is many parts moving under one plan. Can a model's parts move like that? | proof: the question, about the image
 §CUE 0b morph  |  | proof: §FILM_ARROW + §FILM_MORPH + take S track_start
 §CUE 2 app S | M: One click: the shed gains a bay, counted as one bill of materials. | proof: §TAKE_S_BAY (W-DXF-ADD-BAY, B2)
@@ -17,6 +17,7 @@
 §CUE 13b app D | M: Or it is refused, with the reason. | proof: §TAKE_D_INSERT N2 (B6)
 §CUE 14 app D | M: And Part Four's findings are fixed: a room saves, and the fields stay clear. | proof: §TAKE_D_SAVE + §TAKE_D_FIELDS (B7)
 §CUE 14b card conquest | F: Against Revit, the stronger side: the ground taken, and where Revit is still ahead. | proof: MODELLER_MASTER §VS-REVIT (this film's rows only, #3998–#4004); Revit cells from Autodesk's API pages (§REVIT-VAULT-STUDY table 1)
+§CUE 14c card front | M: About half of Revit's ground. Normandy is next. | proof: revit_gap_chart.py ROWS (MODELLER_MASTER §SWITCH-READINESS, estimates; orange = Part VI objectives, not a claim)
 §CUE 15 card honest | M: The yellow guess holds on Duplex's windows; on the hospital's doors it matched thirty-two pairs and missed one thousand two hundred and eighty-six. | proof: W-FAMILY-YELLOW Y7 §FAMILY-SCORE (re-run)
 §CUE 16 card progress | M: Next comes Normandy, and after it the vault, where the real family rules live. / M: Speed took the ground; the vault holds the rest. | proof: MODELLER_MASTER §REVIT-VAULT-STUDY (our plan)
 §CUE 17 closing  |  | proof: take S close_start..close_end, then the map

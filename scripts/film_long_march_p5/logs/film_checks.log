@@ -1,4 +1,4 @@
-§CHK_FILM /home/red1/Videos/Revit_The_Long_March_Part_V_EN_v2_2026-12-14.mp4 dur=132.833333s size=92994783
+§CHK_FILM /home/red1/Videos/Revit_The_Long_March_Part_V_EN_v3_2026-12-14.mp4 dur=141.833333s size=93267303
 §CHK_D1 OK   beat=2 D=4.79s
 §CHK_D1 OK   beat=3 D=4.50s
 §CHK_D1 OK   beat=4 D=5.33s
@@ -24,11 +24,12 @@
 §CHK_SILENCE OK   18.20-22.22s (4.02s) over beats ['2:app', '1:card', '3:app'] app part [('2', 0.38), ('3', 0.22)] = 0.61s
 §CHK_SILENCE OK   40.20-46.31s (6.10s) over beats ['6:card', '7:card', '8:app'] app part [('8', 0.22)] = 0.22s
 §CHK_SILENCE OK   62.34-66.39s (4.05s) over beats ['11:app', '12:card', '13a:app'] app part [('11', 0.41), ('13a', 0.22)] = 0.63s
-§CHK_SILENCE OK   83.40-88.90s (5.50s) over beats ['14b:card', '15:card']
-§CHK_SILENCE OK   97.48-99.90s (2.42s) over beats ['15:card', '16:card']
-§CHK_SILENCE OK   107.76-118.35s (10.59s) over beats ['16:card', '17:closing', '18:card']
-§CHK_SILENCE OK   120.46-132.84s (12.38s) over beats ['18:card', '19:card']
-§CHK_SILENCE_VERDICT PASS runs=8 on_app_beats=0
+§CHK_SILENCE OK   83.40-88.90s (5.50s) over beats ['14b:card', '14c:card']
+§CHK_SILENCE OK   91.87-97.90s (6.03s) over beats ['14c:card', '15:card']
+§CHK_SILENCE OK   106.47-108.90s (2.42s) over beats ['15:card', '16:card']
+§CHK_SILENCE OK   116.76-127.35s (10.59s) over beats ['16:card', '17:closing', '18:card']
+§CHK_SILENCE OK   129.46-141.84s (12.38s) over beats ['18:card', '19:card']
+§CHK_SILENCE_VERDICT PASS runs=9 on_app_beats=0
 §FILM_ASR FOUND beat=0a "one plan" at 3.04s slot=0.00-10.00 | heard: a fast advance is many parts moving under one plan can a model's parts move like that
 §FILM_ASR FOUND beat=2 "gains a bay" at 15.19s slot=13.79-18.58 | heard: one click the shed gains a bay counted as one bill of materials
 §FILM_ASR FOUND beat=3 "all at once" at 25.26s slot=22.00-26.50 | heard: every part of this clinic reads as a bill of materials all at once
@@ -43,12 +44,13 @@
 §FILM_ASR FOUND beat=13b "refused" at 70.67s slot=69.25-73.25 | heard: or it is refused with the reason
 §FILM_ASR FOUND beat=14 "room saves|room save" at 75.79s slot=73.25-78.38 | heard: and part 4's findings are fixed a room saves and the fields stay clear
 §FILM_ASR FOUND beat=14b "stronger side" at 79.81s slot=78.38-88.38 | heard: against revit the stronger side the ground taken and where revit is still ahead
-§FILM_ASR FOUND beat=15 "thirty-two|32" at 93.66s slot=88.38-99.38 | heard: the yellow guess holds on duplex's windows on the hospital's doors it matched 32 pairs and missed 1 286
-§FILM_ASR FOUND beat=16 "holds the rest" at 106.80s slot=99.38-111.38 | heard: next comes normandy and after it the vault where the real family rules live speed took the ground the vault holds the rest
-§FILM_ASR FOUND beat=18 "testers are welcome" at 119.63s slot=117.83-121.83 | heard: still on trial testers are welcome
-§FILM_ASR_VERDICT PASS 17/17 key phrases inside their beats
-§CHK_SHEET /home/red1/.cache/film_long_march/work_p5/contact_sheet.png frames=23
-§CHK_FLICKER frames=3188 runs=0 []
+§FILM_ASR FOUND beat=14c "normandy is next" at 90.95s slot=88.38-97.38 | heard: about half of revit's ground normandy is next
+§FILM_ASR FOUND beat=15 "thirty-two|32" at 102.66s slot=97.38-108.38 | heard: the yellow guess holds on duplex's windows on the hospital's doors it matched 32 pairs and missed 1 286
+§FILM_ASR FOUND beat=16 "holds the rest" at 115.80s slot=108.38-120.38 | heard: next comes normandy and after it the vault where the real family rules live speed took the ground the vault holds the rest
+§FILM_ASR FOUND beat=18 "testers are welcome" at 128.63s slot=126.83-130.83 | heard: still on trial testers are welcome
+§FILM_ASR_VERDICT PASS 18/18 key phrases inside their beats
+§CHK_SHEET /home/red1/.cache/film_long_march/work_p5/contact_sheet.png frames=24
+§CHK_FLICKER frames=3404 runs=0 []
 §CHK_FLICKER_VERDICT PASS
 §CHK_OUTLIER frames_off_median=8 [('8', 46.12, 11.4), ('8', 46.17, 21.3), ('8', 46.21, 23.0), ('8', 46.25, 10.0), ('8', 46.29, 9.2), ('8', 46.33, 12.3), ('8', 46.38, 12.5), ('8', 46.42, 8.8)]
 §CHK_OUTLIER_INFO 8 frames off their 13-frame median (a camera flight counts too: each listed frame was looked at in the contact pass)

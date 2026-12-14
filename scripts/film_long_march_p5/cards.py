@@ -92,6 +92,12 @@ if y > 845: print(f'§CARD_OVERFLOW conquest y={y} reaches the subtitle band'); 
 print(f'§CARD_CONQUEST rows={len(CONQ)} taken={sum(1 for r in CONQ if r[3] == "GROUND TAKEN")} revit_ahead={sum(1 for r in CONQ if r[3] == "REVIT AHEAD")} bottom_y={y}')
 save(im, 'conquest', True)
 
+# 14c (v3, owner 2026-12-14: "It be good to use that coloured graph in the film."): WHERE THE FRONT STANDS — the coordinator's Revit-gap chart, from the ONE data
+# block in revit_gap_chart.py (each row names its witness; ESTIMATES, MODELLER_MASTER §SWITCH-READINESS); orange = "next: Normandy", a teaser, not a claim
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import revit_gap_chart
+im, d = new(); print(revit_gap_chart.film_card(d, SANS, SANSB, spaced, line, BG, CORAL, OFFW, GREY))
+save(im, 'front', True)
+
 # 15: the honest card — the highlight of the census (W-FAMILY-YELLOW Y7 §FAMILY-SCORE, re-run here), never softened: where the yellow guess holds and where it
 # misses at scale; the full table (every model, class and level) is in the guide and the BUILD RESULT (house rule 2026-12-14)
 CE = F.get('census') or []

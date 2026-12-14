@@ -8,9 +8,8 @@ Every sentence the film says must be tied to a witness that proves it (bim-ootb 
 Read the log after every run.
 ```
 
-## ▶ RESUME HERE — "resume film" (2026-12-14, after Part V "Blitzkrieg" v1)
-**Part V "Blitzkrieg" v2 is BUILT** (`~/Videos/Revit_The_Long_March_Part_V_EN_v2_2026-12-14.mp4` + `_phone`, 2:13, the house rule "details into the guide" applied;
-v1 kept beside it; builder `scripts/film_long_march_p5/`; record: §PART V BUILD RESULT v1 + v2 at the end of this file). Awaiting red1's one viewing. **Next film = Part VI "Normandy"**, then **Part VII, the vault** (themed
+## ▶ RESUME HERE — "resume film" (2026-12-14, after Part V "Blitzkrieg" v3)
+**Part V "Blitzkrieg" v3 is BUILT** (`~/Videos/Revit_The_Long_March_Part_V_EN_v3_2026-12-14.mp4` + `_phone`, 2:22 = v2 + the "WHERE THE FRONT STANDS" chart card, spliced, all checks PASS; v1 + v2 kept; builder `scripts/film_long_march_p5/`; record: §PART V BUILD RESULT v1 / v2 / v3 at the end of this file). Awaiting red1's one viewing. **Next film = Part VI "Normandy"**, then **Part VII, the vault** (themed
 on the heist-film box; read its notes and the ⛔ HARD GUARDRAIL in §PART VI / VII below before building either). Part IV v1 stands (`…_Part_IV_EN_v1_2026-12-14.mp4`).
 Earlier status, kept:
 **Part IV (owner 2026-12-13: "Wrap up for a larger challenge in new session for part IV") = "the railing that grows"**, gated on the COUNT rule
@@ -44,6 +43,9 @@ stairs / railings, floor-roof-covering palette types, storey picker, author per 
 - **House rule for Part VI and every later part (owner 2026-12-14: *"Details goes into the guide. Films are to dramatize the highlights."*):** the
   highlight in plain words, at most ONE number per beat (the one that carries the story); algorithm names, key sizes, PR numbers, byte counts and file names
   go into the guide, which the last card points to; credits stay small on the last card. (FILM_NARRATION.md PLAYBOOK house rule.)
+- **The same chart twice (Part V v3's card, `scripts/film_long_march_p5/revit_gap_chart.py` ROWS):** before the landing (orange = objectives), after the
+  landing (re-rendered; an orange bar turns blue ONLY when its named witness is green: sheets W-SHEET-GRADE / W-E2E-SHEET(-REGEN); coordination
+  W-BCF-ROUNDTRIP, W-CLASH-DIFF, W-IDS-APP, W-BIMDOC-ISO, W-PQ-BADGE; exchange only when W-ROUNDTRIP-CLOSED is green on Duplex, still red on 2026-12-14).
 - **Part VII = the vault** (reading the author's real family rules, MODELLER_MASTER §REVIT-VAULT-STUDY), formerly planned as Part VI.
 - **Part VII's theme (owner 2026-12-14: *"It fits the Inside Man bank vault story"*):** the heist-film idea of the insider who waits inside the bank and walks
   out the front door. Limits: our OWN staging only (cards, our own diagrams, the Modeller); no clips, stills (amended below: ONE publicity still, by the owner's
@@ -666,3 +668,27 @@ overflow 0**; OUTLIER the same 8 frames of beat 8's selection fly.
 - **Last card:** "The details: red1oon.github.io/BIMCompiler/ModellerGuide/#how-a-part-resizes-yellow-means-a-guess-you-can-switch" (checked: HTTP 200, the
   anchor present); the credentials and the PR list stay, small.
 
+## PART V v3 SPEC (2026-12-14; owner: *"It be good to use that coloured graph in the film."* · *"Can it quickly splice in instead of rebuilding? If not it's ok."*)
+- **v3 = v2 + ONE card**, beat `14c` "WHERE THE FRONT STANDS", right after the conquest table (14b): the coordinator's Revit-gap chart, numbers from ONE data
+  block in `scripts/film_long_march_p5/revit_gap_chart.py` (each row names its witness; source MODELLER_MASTER §SWITCH-READINESS + the coordinator's
+  2026-12-14 update, all ESTIMATES). Palette kept: blue #257de0 = built and witnessed · orange #f47230 = **"next: Normandy"** (sheet-grade drawings,
+  coordination, the round trip: a teaser, not a claim) · grey = the gap to Revit; legend on top, the estimate footnote kept. Headline "~48% of Revit's ground
+  (design firm, estimate)" — the 48 is COMPUTED from the data block (weighted sum), never typed on the card.
+- **Voice:** ONE line (house rule), M: "About half of Revit's ground. Normandy is next." — Kokoro, voice.py, after the card is up (card_beat VLEAD).
+- **Splice, not a rebuild:** no take, no commons/flash/morph/facts re-run. cues → voice → voice_asr → cards → compose with `ONLY=14c` (only the new card
+  segment is encoded; v2's own frame-exact segments are reused byte-identical, the five after the insert copied to their shifted index names), then the final
+  mux/subtitle pass as in every build. **Witnesses (can FAIL):** the same film_checks.sh (D1, D2, K2, ASR incl. a key phrase for 14c, FLICKER, decode, black,
+  silence, cards overflow 0) + **§SPLICE**: v3 duration = v2 + D(14c) ±1 frame, every beat before 14c at its v2 start, every beat after shifted by exactly
+  D(14c) (read from the two compose.log §CUT lists).
+## PART V BUILD RESULT v3 (2026-12-14; spec: §PART V v3 SPEC above)
+**Film:** `~/Videos/Revit_The_Long_March_Part_V_EN_v3_2026-12-14.mp4` (141.8 s, 24 beats) + `…_v3_…_phone.mp4` (6.2 MB); **v1 and v2 kept**.
+**What changed:** ONE card, beat 14c "WHERE THE FRONT STANDS" (88.4–97.4 s, 9.0 s), right after the conquest table: `revit_gap_chart.py` ROWS (9 rows, each
+naming what it rests on and the witness that turns its orange part blue) drawn in the card style by `cards.py` (§CARD_FRONT now=48.4 target=55.1 next_rows=3;
+the headline "~48%" computed, not typed); voice M: "About half of Revit's ground. Normandy is next." (3.04 s, Kokoro; voice-ASR heard it word for word).
+The standalone chart (`python3 revit_gap_chart.py out.png`) gives the coordinator's numbers back (48.4 / 55.1).
+**Splice (owner: "Can it quickly splice in instead of rebuilding?"):** no take, no commons/flash/morph/facts; v2's 23 segments reused byte-identical (the five
+after the insert copied to their shifted index names, `cmp` identical), only 14c encoded (`ONLY=14c compose.py`), then the usual mux + subtitle pass
+(h264 1920×1080 24 fps yuv420p, AAC 48 kHz stereo, same as v2). **§SPLICE_VERDICT PASS** (`logs/splice_check.log`): v3 − v2 = 9.000 s = D(14c); every
+beat before 14c at its v2 start, every beat after shifted by exactly 9.000 s, every D unchanged.
+**Checks (`logs/film_checks.log`): D1 PASS (11 app beats ≤ 6 s) · D2 PASS · K2 PASS (5 runs) · ASR 18/18 (14c "normandy is next" at 90.95 s inside its
+slot) · FLICKER PASS · decode 0 · black none · SILENCE PASS (the two runs touching 14c are on cards) · cards overflow 0**; OUTLIER the same 8 frames of beat 8.

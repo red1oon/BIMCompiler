@@ -1,0 +1,28 @@
+§SPLICE card=14c start=88.375 D=9.000 (v2 14b end=88.375)
+§SPLICE_BEAT OK   0a v2=0.000 v3=0.000 shift=0.000 D_same=True
+§SPLICE_BEAT OK   0b v2=10.000 v3=10.000 shift=0.000 D_same=True
+§SPLICE_BEAT OK   2 v2=13.792 v3=13.792 shift=0.000 D_same=True
+§SPLICE_BEAT OK   1 v2=18.583 v3=18.583 shift=0.000 D_same=True
+§SPLICE_BEAT OK   3 v2=22.000 v3=22.000 shift=0.000 D_same=True
+§SPLICE_BEAT OK   4 v2=26.500 v3=26.500 shift=0.000 D_same=True
+§SPLICE_BEAT OK   5 v2=31.833 v3=31.833 shift=0.000 D_same=True
+§SPLICE_BEAT OK   6 v2=36.167 v3=36.167 shift=0.000 D_same=True
+§SPLICE_BEAT OK   7 v2=42.667 v3=42.667 shift=0.000 D_same=True
+§SPLICE_BEAT OK   8 v2=46.083 v3=46.083 shift=0.000 D_same=True
+§SPLICE_BEAT OK   9 v2=50.042 v3=50.042 shift=0.000 D_same=True
+§SPLICE_BEAT OK   10 v2=54.583 v3=54.583 shift=0.000 D_same=True
+§SPLICE_BEAT OK   11 v2=59.042 v3=59.042 shift=0.000 D_same=True
+§SPLICE_BEAT OK   12 v2=62.750 v3=62.750 shift=0.000 D_same=True
+§SPLICE_BEAT OK   13a v2=66.167 v3=66.167 shift=0.000 D_same=True
+§SPLICE_BEAT OK   13b v2=69.250 v3=69.250 shift=0.000 D_same=True
+§SPLICE_BEAT OK   14 v2=73.250 v3=73.250 shift=0.000 D_same=True
+§SPLICE_BEAT OK   14b v2=78.375 v3=78.375 shift=0.000 D_same=True
+§SPLICE_BEAT OK   15 v2=88.375 v3=97.375 shift=9.000 D_same=True
+§SPLICE_BEAT OK   16 v2=99.375 v3=108.375 shift=9.000 D_same=True
+§SPLICE_BEAT OK   17 v2=111.375 v3=120.375 shift=9.000 D_same=True
+§SPLICE_BEAT OK   18 v2=117.833 v3=126.833 shift=9.000 D_same=True
+§SPLICE_BEAT OK   19 v2=121.833 v3=130.833 shift=9.000 D_same=True
+§SPLICE_LEN v2=132.833 v3=141.833 diff=9.000 card=9.000 within_1_frame=True
+§SPLICE_VERDICT PASS beats_v2=23 beats_v3=24 bad=[]
+v2 h264,1920,1080,yuv420p,24/1 aac,48000,stereo,0/0  dur=132.833333
+v3 h264,1920,1080,yuv420p,24/1 aac,48000,stereo,0/0  dur=141.833333

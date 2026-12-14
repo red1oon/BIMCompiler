@@ -41,15 +41,18 @@
   said : Against Revit, the stronger side: the ground taken, and where Revit is still ahead.
   heard: against Revit, the stronger side, the ground taken and where Revit is still ahead.
 §VOICE_ASR_TURN card=18.0 M
+  said : About half of Revit's ground. Normandy is next.
+  heard: About half of Revit's ground, Normandy is next.
+§VOICE_ASR_TURN card=19.0 M
   said : The yellow guess holds on Duplex's windows; on the hospital's doors it matched thirty-two pairs and missed one thousand two hundred and eighty-six.
   heard: The yellow guess holds on duplex's windows. On the hospital's doors, it matched 32 pairs and missed 1,286.
-§VOICE_ASR_TURN card=19.0 M
+§VOICE_ASR_TURN card=20.0 M
   said : Next comes Normandy, and after it the vault, where the real family rules live.
   heard: Next comes Normandy, and after it the vault where the real family rules live.
-§VOICE_ASR_TURN card=19.1 M
+§VOICE_ASR_TURN card=20.1 M
   said : Speed took the ground; the vault holds the rest.
   heard: Speed took the ground. The vault holds the rest.
-§VOICE_ASR_TURN card=21.0 M
+§VOICE_ASR_TURN card=22.0 M
   said : Still on trial. Testers are welcome.
   heard: Still on trial, testers are welcome.
-§VOICE_WORDS cards=17 words=212
+§VOICE_WORDS cards=18 words=220
