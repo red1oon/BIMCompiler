@@ -303,6 +303,22 @@ resume."*)**
   - **Part VI Normandy** (next): only the items in build now (SPEC_COORDINATION, SPEC_SHEETS, W-ROUNDTRIP-CLOSED); a WIN is claimed ONLY on the closed
     2D → 3D → 2D round trip once green; every other row keeps its gap; Blitzkrieg's done items are not reused. **Part VII** = the vault.
   - The WE LEAD rows above are standing facts for the lane, not win claims for these two films.
+  **▶ VAULT = THE RVT BRIDGE (owner 2026-12-15: "can we make the RVT bridge as the main story in The Vault (Inside Man film inspiration)?" → yes; then:
+  "new session will research public rvt for POC. Later during serious trials will pass you my machine's other partition rvts.")** — supersedes the order below.
+  - **Story:** the user's own .rvt is the insider: read in their own browser tab, uploaded nowhere, no Autodesk software touched. It opens the OUTER door
+    (exchange + real type / family names); the inner box (family rules) stays our BOM + yellow-ladder work.
+  - **Candidate reader:** rvt-rs (github.com/DrunkOnJava/rvt-rs, Apache-2.0, clean-room per its CLEANROOM.md, Rust + Python + WASM viewer). Its README says
+    "not yet a full Revit model reader"; its versions disagree across docs.rs / PyPI / GitHub; an outside review's accuracy figures (37/37, 30/30 …) are
+    UNVERIFIED: read them from the repo, never repeat them second-hand. Its stated limits: family geometry not decoded, most parameters not read.
+    Alternatives to compare: @phi-ag/rvt (TypeScript), RvtIO (.NET).
+  - **NEXT SESSION = the POC on PUBLIC .rvt files only:** (1) research public .rvt / .rfa samples with a stated licence that allows this use (record
+    URL + licence per file; none without a licence statement); prefer samples that ALSO ship Revit's own IFC export, or another Revit-written IFC of
+    the same model, as the oracle; (2) read rvt-rs's code and pin one version (supply-chain read before running; run it sandboxed on downloaded files,
+    never from inside the download folder); (3) W-RVT-BRIDGE: rvt-rs's output vs the oracle IFC, class by class (counts, GlobalIds, types, levels,
+    materials, geometry per category: exact vs box), RED-able, logged with `§`; (4) a go / no-go table for "Open .rvt" in Modeller + Viewer.
+    No code into bim-ootb until the POC is green and the owner says go. Legal comfort with shipping a third-party clean-room reader = the owner's call.
+  - **LATER, serious trials:** the owner will pass .rvt files from the Windows partition of this machine (read-only mount; never write to it), each with
+    Revit's own IFC export made there as the oracle. Private: never committed, never named in a diff or PR.
   **▶ NEXT SESSION 2026-12-15 — Part VII "the vault": the WORK PLAN (code first, film after; owner: "Update for new session. List down what work is planned for Vault film").**
   Theme notes stand (heist-film insider; the WWII secret-in-the-box link is THEMATIC ONLY, technical secret, nothing about Autodesk or any real person;
   publicity still under its 5 conditions; a CC vault photo → two-keys illustration → the real post-quantum evidence; house rule: highlights only).
