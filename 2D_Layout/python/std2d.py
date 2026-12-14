@@ -84,6 +84,7 @@ LAYERS = {   # R12: name -> (ACI colour, lineweight 1/100 mm, linetype)
     'S-COLS': (2, 50, 'Continuous'), 'A-COLS': (7, 50, 'Continuous'),    # §L1.6 C1 columns (filled section)
     'A-GLAZ-OVHD': (4, 18, 'DASHED'), 'A-DOOR-OVHD': (3, 18, 'DASHED'),  # §L1.6 O3 openings above the cut plane (DASHED: ezdxf's standard set has no HIDDEN)
     'A-FLOR-STRS': (7, 18, 'Continuous'),                                 # §L1.6 stairs: cut outline only
+    'A-FLOR-STRS-OVHD': (7, 18, 'DASHED'),                                # §STAIR_FLIGHT the whole flight: footprint + walk line (bim-ootb SPEC_SHEETS §10.14)
     'S-FNDN': (2, 18, 'DASHED'),                                          # §FDN_PLAN footings, below the cut (hidden)
 }
 
@@ -952,6 +953,129 @@ def building_env(model, gs, g_el, log=None):
     return env
 
 
+def _stair_els(db_path):
+    """§STAIR_FLIGHT: the stair / flight meshes (load_model reads no stairs; the plan draws them from section_cut). Same joins and decoding as load_model."""
+    con = model_db.connect(db_path)
+    rows = con.execute(
+        """SELECT m.guid, m.ifc_class, r.minZ, r.maxZ, COALESCE(t.center_x,0), COALESCE(t.center_y,0), COALESCE(t.center_z,0), b.vertices, b.faces
+           FROM elements_meta m JOIN m_bbox r ON r.guid = m.guid
+           LEFT JOIN element_transforms t ON t.guid = m.guid
+           LEFT JOIN element_instances i ON i.guid = m.guid
+           LEFT JOIN m_geom b ON b.geometry_hash = i.geometry_hash
+           WHERE m.ifc_class IN ('IfcStair','IfcStairFlight') ORDER BY m.guid""").fetchall()
+    con.close()
+    out = []
+    for (g, cls, z0, z1, cx, cy, cz, vb, fb) in rows:
+        if not vb or not fb:
+            continue
+        out.append(dict(guid=g, cls=cls, z0=z0, z1=z1, c=(cx, cy, cz),
+                        v=np.frombuffer(vb, dtype=np.float32).reshape(-1, 3).astype(np.float64), f=np.frombuffer(fb, dtype=np.int32).reshape(-1, 3)))
+    return out
+
+
+def stair_flight(e):
+    """§STAIR_FLIGHT (bim-ootb SPEC_SHEETS §10.14, = std2d.js stairFlight): the WHOLE flight in plan from its own mesh. Steps = up-faces grouped by height (mm);
+    a step is SEEN when its area centroid lies in no up-face of a higher step. rise = median spacing of the seen heights, risers = round(z span / rise), going = median
+    plan distance between consecutive seen centroids. Footprint = union of the face projections (outer ring); walk line = seen centroids (collinear dropped), both ends
+    extended along the line to the footprint's edge. Returns dict(ring, walk, risers, rise, going, seen) in mm, or None."""
+    V = e['v'] + np.array(e['c'])
+    by_z, tris, proj = {}, [], []
+    for fa in e['f']:
+        P = [V[int(i)] for i in fa]
+        u, w = P[1] - P[0], P[2] - P[0]
+        n = np.cross(u, w)
+        l = float(np.linalg.norm(n))
+        if not l > 1e-12 or abs(n[2]) / l < 1e-6:
+            continue
+        T = [(mm(p[0]), mm(p[1])) for p in P]
+        proj.append(T)
+        if n[2] / l < 0.99:
+            continue
+        zc = float(P[0][2] + P[1][2] + P[2][2]) / 3
+        k = int(math.floor(zc * 1000 + 0.5))
+        tris.append((k, T))
+        o = by_z.setdefault(k, [0.0, 0.0, 0.0, 0.0])
+        ar = abs(float(n[2])) / 2
+        o[0] += ar
+        o[1] += ar * (T[0][0] + T[1][0] + T[2][0]) / 3
+        o[2] += ar * (T[0][1] + T[1][1] + T[2][1]) / 3
+        o[3] += ar * zc * 1000
+    if not tris:
+        return None
+
+    def in_tri(p, T):
+        d = lambda a, b, c: (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+        s1, s2, s3 = d(T[0], T[1], p), d(T[1], T[2], p), d(T[2], T[0], p)
+        return not ((s1 < 0 or s2 < 0 or s3 < 0) and (s1 > 0 or s2 > 0 or s3 > 0))
+    steps = [(k, by_z[k][3] / by_z[k][0], (by_z[k][1] / by_z[k][0], by_z[k][2] / by_z[k][0])) for k in sorted(by_z)]
+    seen = [s for s in steps if not any(t[0] > s[0] and in_tri(s[2], t[1]) for t in tris)]
+
+    def med(a):
+        b = sorted(a)
+        return b[(len(b) - 1) // 2] if b else None
+    rise = med([seen[i + 1][1] - seen[i][1] for i in range(len(seen) - 1)])
+    going = med([math.hypot(seen[i + 1][2][0] - seen[i][2][0], seen[i + 1][2][1] - seen[i][2][1]) for i in range(len(seen) - 1)])
+    U = unary_union([Polygon(T) for T in proj if Polygon(T).area > 0])
+    big = max(list(U.geoms) if hasattr(U, 'geoms') else [U], key=lambda g: g.area) if not U.is_empty else None
+    if big is None or len(seen) < 2 or not (rise and rise > 0):
+        return None
+    ring = _drop_collinear([(float(x), float(y)) for x, y in list(big.exterior.coords)[:-1]])
+    walk = [seen[0][2]]
+    for s in seen[1:]:
+        q = walk[-1]
+        if math.hypot(s[2][0] - q[0], s[2][1] - q[1]) > 1e-6:
+            walk.append(s[2])
+    W = [walk[0]]
+    for i in range(1, len(walk) - 1):
+        a, b, c = W[-1], walk[i], walk[i + 1]
+        cr = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+        L = math.hypot(c[0] - a[0], c[1] - a[1]) or 1
+        if abs(cr) / L > COLLINEAR_TOL:
+            W.append(b)
+    W.append(walk[-1])
+
+    def reach(a, b):   # the farthest footprint edge along a -> b beyond b
+        d = (b[0] - a[0], b[1] - a[1])
+        L = math.hypot(*d) or 1
+        u = (d[0] / L, d[1] / L)
+        best = 0.0
+        for i in range(len(ring)):
+            p, q = ring[i], ring[(i + 1) % len(ring)]
+            e2 = (q[0] - p[0], q[1] - p[1])
+            den = u[0] * e2[1] - u[1] * e2[0]
+            if abs(den) < 1e-12:
+                continue
+            t = ((p[0] - b[0]) * e2[1] - (p[1] - b[1]) * e2[0]) / den
+            s = ((p[0] - b[0]) * u[1] - (p[1] - b[1]) * u[0]) / den
+            if t > 1e-9 and -1e-9 <= s <= 1 + 1e-9:
+                best = max(best, t)
+        return (round(b[0] + u[0] * best, 2), round(b[1] + u[1] * best, 2))
+    if len(W) >= 2:
+        W[0] = reach(W[1], W[0])
+        W[-1] = reach(W[-2], W[-1])
+    span = mm(e['z1'] - e['z0'])
+    return dict(ring=ring, walk=W, rise=round(rise, 2), going=round(going, 2), risers=int(math.floor(span / rise + 0.5)), seen=len(seen))
+
+
+def stair_flights_plan(msp, model, storey, db_path, log):
+    """§STAIR_FLIGHT: every flight whose mesh base lies on this storey (storey elev - 2 mm <= z0 < the next storey's elev), on A-FLOR-STRS-OVHD (= std2d.js)."""
+    ups = sorted(s['elev'] for s in model['storeys'] if s['elev'] is not None and s['elev'] > storey['elev'] + 0.002)
+    top = ups[0] if ups else float('inf')
+    for e in _stair_els(db_path):
+        if not (e['z0'] >= storey['elev'] - 0.002 and e['z0'] < top):
+            continue
+        f = stair_flight(e)
+        if f is None:
+            log(f"§STAIR_FLIGHT guid={e['guid']} storey={storey['name']!r} none (no seen steps in its mesh)")
+            continue
+        _tag(msp.add_lwpolyline(f['ring'], close=True, dxfattribs={'layer': 'A-FLOR-STRS-OVHD'}), e['guid'])
+        _tag(msp.add_lwpolyline(f['walk'], close=False, dxfattribs={'layer': 'A-FLOR-STRS-OVHD'}), e['guid'])
+        xs, ys = [p[0] for p in f['ring']], [p[1] for p in f['ring']]
+        wl = sum(math.hypot(f['walk'][i][0] - f['walk'][i - 1][0], f['walk'][i][1] - f['walk'][i - 1][1]) for i in range(1, len(f['walk'])))
+        log(f"§STAIR_FLIGHT guid={e['guid']} storey={storey['name']!r} risers={f['risers']} rise_mm={f['rise']:.2f} going_mm={f['going']:.2f} seen={f['seen']} "
+            f"box=({min(xs):.2f},{min(ys):.2f})-({max(xs):.2f},{max(ys):.2f}) start=({f['walk'][0][0]:.2f},{f['walk'][0][1]:.2f}) walk_m={wl / 1000:.3f} z={e['z0']:.3f}..{e['z1']:.3f}")
+
+
 def write_plan(model, grid, storey, view, db_path, out_path, log):
     """G1-G3, G5-G7 for one storey (+ §L1.6 O/C)."""
     log(f"§VIEW {view} storey={storey['name']!r} elev={storey['elev']:.4f}")
@@ -1071,6 +1195,7 @@ def write_plan(model, grid, storey, view, db_path, out_path, log):
                 pl = msp.add_lwpolyline(pts, close=True, dxfattribs={'layer': layer})
                 _tag(pl, c.guid)
     log(f'§PLAN wall contours={n_w} column contours={n_c} cut_z={cut_z:.3f}')
+    stair_flights_plan(msp, model, storey, db_path, log)   # §STAIR_FLIGHT (bim-ootb SPEC_SHEETS §10.14)
     n_cw = 0
     for g in sorted(curt):   # §L1.14 C1: layer A-WALL-CURT, tagged with the curtain wall's GUID, no hatch (glazing)
         for pts in polys.get(g, []):
