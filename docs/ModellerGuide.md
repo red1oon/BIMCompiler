@@ -322,10 +322,24 @@ so they hold when you move a wall: its neighbour grows or shrinks to meet it.
   an L. One row, one **Ctrl+Z**. Two parallel walls are refused with the reason.
 - **Offset (`o=`)** — select a drawn wall and type `o=0.5` in the dimension field: the wall moves 0.5 m along its own
   normal, its doors ride it and its corners follow.
+- **Offset as a copy (`oc=`)** — type `oc=0.5` instead: a copy of the wall at that distance, of the same type, with copies
+  of its doors and their holes. It is the same paste as **Ctrl+C / Ctrl+V**, placed by the typed distance. One **Ctrl+Z**.
+- **Mirror (`Shift+M`)** — select drawn walls, floors, ceilings or roofs, press **Shift+M**, then click two points of the
+  mirror line (it snaps to wall corners and faces like the Wall tool). The elements are mirrored in place; their holes go
+  with them, and their doors and windows go into the mirrored holes on the same side of the wall (a door keeps its hand:
+  Revit would flip it). Corners between mirrored walls stay joined. One row, one **Ctrl+Z**. To keep the original, copy it
+  first (**Ctrl+C / Ctrl+V**) and mirror the copy. A wall of the opened model is not mirrored (refused, with the reason).
+- **Split (`Shift+S`)** — select one drawn wall, press **Shift+S**, click the point on it: the wall becomes two walls of the
+  same type, level and height meeting there. A door stays with the piece that holds it; a click inside a door's hole is
+  refused (a door is never cut in two). Corners follow: the piece that now ends where the old wall ended takes its corner.
+  One row, one **Ctrl+Z**.
+- **Pick walls over walls drawn separately** — the Slab and Roof tools' **Pick walls** now follows the joined corners, so
+  four walls drawn one by one (each started on the previous one's corner, in either direction) give a floor or a roof
+  like a single drawn rectangle does.
 
-**Not yet:** mirror and split; offset as a copy; offset of slabs and roofs; trimming a wall to a T (J makes an L);
-corners of rotated or curved walls and three-way corners; **Pick walls** under an L whose walls were drawn separately;
-moving a storey of an opened model (refused `level-from-model`).
+**Not yet:** offset of slabs and roofs; trimming a wall to a T (J makes an L); split of slabs or roofs; corners of rotated
+or curved walls and three-way corners (a turned wall keeps its own corner); moving a storey of an opened model (refused
+`level-from-model`).
 
 ### Copy into wall — a door or window with its own opening
 *Commits ONE gesture: `GEOM_INSERT` (the copy) + `GEOM_CUT` (its opening) + `GEOM_LINK` (the copy belongs to the wall).*
@@ -358,6 +372,12 @@ in any model, offline too.
    its own real shape, and its opening is cut, in **one** step (one Ctrl+Z). **Esc** cancels.
 
 ![A palette door placed into a wall drawn with a palette wall type, on an empty model; the opening is cut](img/modeller/palette-door.png)
+
+**Find on…** — the row under the Palette's title opens a free online library in a new tab: choose door, window or wall
+type, type a size if you like (`900 x 2100`), and press **NBS Source** or **BIMobject**. Sign in and download there, with
+your own account and under their terms. What you chose (`door 900 × 2100 mm`) is put on your clipboard to paste into
+their search box. Each link is the page their terms allow (NBS Source: its home page; BIMobject: its doors page for
+doors, else its home page). The Modeller sends and fetches nothing; with no network the row is hidden.
 
 The palette is kept **in this browser**: it stays when you **Clear** to start a new model, after the browser restarts, and with
 no network. A type you have used is changed like any other ([Wall types](#wall-types-edit-the-type-once-every-wall-follows)):
