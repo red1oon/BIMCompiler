@@ -1,0 +1,24 @@
+═══ W-OFFSET-COPY — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=40 waitedMs=745
+§OC SETUP clear ground 15,-15 pasteFids=true
+§OC SETUP W=233 floor=235 door=236 hole=237
+§OC O1 §OFFSET-COPY commit fid=233 d=1.5 along normal=(-0.000000,1.000000) → paste dx=-0.000000 dy=1.500000 rows=[[239,"GEOM_WALL","gesture-grp-200"],[240,"GEOM_INSERT","gesture-grp-200"],[241,"GEOM_LINK","gesture-grp-200"],[242,"GEOM_CUT","gesture-grp-200"]] | §CLIPBOARD paste n=2 riders=1 cuts=1 edges=0 links=1 ops=4 shift=0.000,1.500,0.000 gid=gesture-grp-200 verify=true gate=clean
+  ✅ O1 oc=1.5 = ONE gesture: 1 GEOM_WALL (typeRef = W's) + 1 GEOM_INSERT + 1 GEOM_CUT (on the copy) + 1 GEOM_LINK  ["GEOM_WALL","GEOM_INSERT","GEOM_LINK","GEOM_CUT"]
+§OC O2 copy=239 door=240 err=2.384185791015625e-7 sourceErr=0 hole open=true
+  ✅ O2 the copy's box = W's + 1.5·n, its door's = the door's + 1.5·n (≤1e-5); the copied hole is open; W and its door unchanged  {"e":2.384185791015625e-7,"e0":0,"open":true}
+§OC O5 PAR fids=201 differ=0 []
+  ✅ O5 incremental scene after the copy = cold full replay (per fid)  0 of 201 differ
+§OC O3 nudge the copy: source door dy=0 copied door dy=1
+  ✅ O3 the copy nudged 1 m carries its door (Δ = 1); the source door stays  [0,1]
+§OC O4 rows=243 Ctrl+Z differ=0 [] Ctrl+Y differ=0
+  ✅ O4 one Ctrl+Z removes the copy, its door, hole and link (every fid as before); Ctrl+Y restores them  undo 0 redo 0
+§OC O6 zero §OFFSET-COPY-REFUSE reason=value-out-of-range fid=233 — type a distance, e.g. o=0.5 (to the wall's left) or o=-0.5 (nothing committed) rows=0
+  ✅ O6 oc=0 is refused value-out-of-range, 0 rows  §OFFSET-COPY-REFUSE reason=value-out-of-range fid=233 — type a distance, e.g. o=0.5 (to the wall's left) or o=-0.5 (noth
+§OC O6 floor §OFFSET-COPY-REFUSE reason=not-a-straight-wall fid=235 — offset moves a straight drawn wall along its own normal (#235 is not one) (nothing committed) rows=0
+  ✅ O6 oc=1 on a drawn floor is refused not-a-straight-wall, 0 rows  §OFFSET-COPY-REFUSE reason=not-a-straight-wall fid=235 — offset moves a straight drawn wall along its own normal (#235 i
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-OFFSET-COPY n=3 kinds=3
+§NET-FAILLOG-KIND W-OFFSET-COPY x1 log: §FAMILY-CONVENTION loaded rows=2 refused=0
+§NET-FAILLOG-KIND W-OFFSET-COPY x1 log: §OFFSET-COPY-REFUSE reason=value-out-of-range fid=233 — type a distance, e.g. o=0.5 (to the wall's left) or o=-0.5 (nothing committed)
+§NET-FAILLOG-KIND W-OFFSET-COPY x1 log: §OFFSET-COPY-REFUSE reason=not-a-straight-wall fid=235 — offset moves a straight drawn wall along its own normal (#235 is not one) (nothing committed)
+W-OFFSET-COPY: 8 PASS / 0 FAIL

@@ -1,0 +1,47 @@
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_MACHINE {"cpu":"13th Gen Intel(R) Core(TM) i5-13500HX","gpu":"NVIDIA GeForce RTX 4060 Laptop GPU","ram_gb":31,"chrome":""} chrome=Chrome/147.0.7727.57
+§TAKE_V_FIT box=[-2.422,-22.312,-1.55,11.222,4.512,9] cam=[19.337,12.415,-18.364] tgt=[0.475,-1.801,-2.536] h_frac=0.7
+§FILM_FIT beat=0 kind=overview bbox_px=[428.4,162,1491.5,918] h_frac=0.7
+§FILM_MORPH_TARGET axisPx=[[900.8,236.4],[910.8,562.1]] (the model's top centre → base centre on the fitted camera)
+§FILM_TRACK world_speed=0 m/s; px_per_s=[0,0] (the Viewer camera holds still)
+§TAKE_CLOCK V node=1797263543.093 firstFrameTs=1797263543.125
+§TAKE_MARK V open_view t=1797263545.205 {"axisPx":[[900.8291960504768,236.438663448166],[910.8461683536487,562.076635988295]]}
+§TAKE_MARK V diff_menu t=1797263545.214
+§TAKE_MARK V diff_rerun_click t=1797263546.769
+§TAKE_MARK V diff_v1_stored t=1797263548.106 {"line":"§CLASH-RUN model=Ifc2x3_Duplex_Federated version=5dbd8cac9e92 box=528 open=373 unknown=18 ms=673"}
+§TAKE_V_DIFF v1 rows=391 open=373 A=2OrWItJ6zAwBNp0OUxK$Dv (pair 2O2Fr$t4X7Zf8NOew3FNtn|2OrWItJ6zAwBNp0OUxK$Dv) X=29iJ3Qorb7pw3KGs9fdkw3 (IfcFlowTerminal) into Y=2O2Fr$t4X7Zf8NOew3FNqI (IfcWallStandardCase) | §CLASH-RUN model=Ifc2x3_Duplex_Federated version=5dbd8cac9e92 box=528 open=373 unknown=18 ms=673
+§TAKE_V_PAIR_CLASSES x=IfcFlowTerminal y=IfcWallStandardCase
+§TAKE_MARK V v2_open t=1797263548.166
+§TAKE_V_OFFSET v1={"x":4.298818826731833,"y":-8.941020998556127,"z":2.25215921617647} v2={"x":4.466717268551185,"y":-8.937511697924208,"z":2.251702038360378} (the v2 page re-centres on its own bounds: the helpers and the fit are redone in its frame)
+§TAKE_MARK V diff_panel t=1797263552.374
+§FILM_FIT beat=2 kind=overview bbox_px=[428.4,162,1491.5,918] h_frac=0.7
+§TAKE_MARK V diff_shown t=1797263554.992 {"counts":"NEW 1 · RESOLVED 1 · STILL OPEN 372 · unjudged 18","panel":{"x":16,"y":70,"w":360,"h":180},"still":372}
+§TAKE_V_DIFF §CLASH-DIFF model=Ifc2x3_Duplex_Federated from=5dbd8cac9e92 to=6ac438c9201d new=1 resolved=1 still=372 unknown=18 rulesChanged=0 | counts="NEW 1 · RESOLVED 1 · STILL OPEN 372 · unjudged 18" expected new=1 resolved=1 still=372
+  ✅ V DIFF Clashes ▸ ↻ on v1 stored the run; opening v2 re-ran the clashes by itself; NEW = {X|Y}, RESOLVED = {A|B}, STILL OPEN = v1 open − {A|B} (set equality); the counts shown  {"n":["29iJ3Qorb7pw3KGs9fdkw3|2O2Fr$t4X7Zf8NOew3FNqI"],"r":["2O2Fr$t4X7Zf8NOew3FNtn|2OrWItJ6zAwBNp0OUxK$Dv"],"s":372}
+§TAKE_V_VERDICT DIFF=PASS
+§TAKE_MARK V new_click t=1797263555.673
+§TAKE_V_TINT guids=["29iJ3Qorb7pw3KGs9fdkw3","2O2Fr$t4X7Zf8NOew3FNqI"] (X coral, Y blue) through A.showRuleModeTint
+§FILM_FIT beat=3 kind=pair bbox_px=[603.6,401.9,1030.3,691.8] h_frac=0.268 inside=true
+§TAKE_MARK V new_close t=1797263567.389 {"classes":["IfcFlowTerminal","IfcWallStandardCase"]}
+§TAKE_MARK V new_held t=1797263569.634
+  ❌ V NEWPAIR the NEW row clicked = the pair X|Y; the Viewer flew to it (§ZOOM_SET n=2/2); the tinted guids = {X, Y}; the pair's box inside the view  {"rowPair":["29iJ3Qorb7pw3KGs9fdkw3","2O2Fr$t4X7Zf8NOew3FNqI"],"zl":"","backed":0,"inside":true}
+§TAKE_V_VERDICT NEWPAIR=FAIL
+§TAKE_MARK V bcf_start t=1797263570.705
+§TAKE_MARK V bcf_imported t=1797263571.916 {"lines":["§BCF_IMPORT file=Duplex_issue.bcfzip version=2.1 topics=1 comments=1 viewpoints=1 persp=1 ortho=0 nocam=0 snapshots=0 sel=0 sel_resolved=0 sel_unresolved=0 vis_exc=0 vis_exc_resolved=0 problems=0 repl","§BCF_IMPORT file=MaximumInformation.bcf version=2.1 topics=2 comments=4 viewpoints=3 persp=1 ortho=0 nocam=1 snapshots=1 sel=5 sel_resolved=0 sel_unresolved=5 vis_exc=5 vis_exc_resolved=
+§TAKE_MARK V bcf_shown t=1797263573.889 {"restore":"§BCF_RESTORE topic=7a3e9c10-3333-4c4d-8e5f-6a7b8c9d0e1f sel=0/0 vis=true:0/0:all clip=2 clipApplied=2 color=2:2/2 cam=persp pos_ifc=23.636300,9.422732,14.666803 dir_ifc=-0.663414,-0.556670,-0.500000 f","planes":2}
+§FILM_FIT beat=4 kind=overview bbox_px=[428.4,162,1491.5,918] h_frac=0.7
+§TAKE_MARK V bcf_menu t=1797263573.891
+§TAKE_MARK V bcf_exported t=1797263575.188
+§TAKE_MARK V bcf_back t=1797263576.221 {"tc":{"sent":{"title":"New clash: FlowTerminal inside a wall","comment":"Please move the FlowTerminal out of the wall."},"back":{"title":"New clash: FlowTerminal inside a wall","comment":"Please move the FlowTerminal out of the wall."}},"line":"§BCF_IMPORT file=Duplex_back.bcfzip version=2.1 topics=3 comments=5 viewpoints=4 persp=2 ortho=0 nocam=1 snapshots=1 sel=5 sel_resolved=0 sel_unresolved=5
+§TAKE_MARK V bcf_held t=1797263578.471
+§TAKE_V_BCF import=§BCF_IMPORT file=MaximumInformation.bcf version=2.1 topics=2 comments=4 viewpoints=3 persp=1 ortho=0 nocam=1 snapshots=1 sel=5 sel_resolved= | §BCF_IMPORT file=Duplex_issue.bcfzip version=2.1 topics=1 comments=1 viewpoints=1 persp=1 ortho=0 nocam=0 snapshots=0 sel=0 sel_resolved=0 s | restore=§BCF_RESTORE topic=7a3e9c10-3333-4c4d-8e5f-6a7b8c9d0e1f sel=0/0 vis=true:0/0:all clip=2 clipApplied=2 color=2:2/2 cam=persp pos_ifc=23.636300,9.422732,14.666803 planes=2 | export bytes=211638 leaves 265/265 over 2 topics
+§TAKE_V_BCF_TC {"sent":{"title":"New clash: FlowTerminal inside a wall","comment":"Please move the FlowTerminal out of the wall."},"back":{"title":"New clash: FlowTerminal inside a wall","comment":"Please move the FlowTerminal out of the wall."}} | re-import §BCF_IMPORT file=Duplex_back.bcfzip version=2.1 topics=3 comments=5 viewpoints=4 persp=2 ortho=0 nocam=1 snapshots=1 sel=5 sel_resolved=0 se
+  ✅ V BCF MaximumInformation.bcf + the Duplex issue imported through the real chooser; the card restores its 2 clip planes (≤ 1e-9); Export BCF: 265 of 265 leaves of the 2 imported topics equal (bcf_leaves.py)  {"planesOk":true,"X":265,"N":265}
+§TAKE_V_VERDICT BCF=PASS
+  ✅ V BCFTC the Duplex issue's Title and Comment leaves as sent = as exported (bcf_leaves.py), and the export read back in the page (§BCF_IMPORT)  {"sent":{"title":"New clash: FlowTerminal inside a wall","comment":"Please move the FlowTerminal out of the wall."},"back":{"title":"New clash: FlowTerminal inside a wall","comment":"Please move the FlowTerminal out of the wall."}}
+§TAKE_V_VERDICT BCFTC=PASS
+§TAKE_V_OUTSIDE requests=0 hosts=[]
+§TAKE_V_ERRORS page=0 
+§TAKE V frames=649 span_s=35.3 marks=17 keys=4
+§TAKE_V_RESULT 3 PASS / 1 FAIL
+exit=1

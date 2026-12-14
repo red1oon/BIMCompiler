@@ -1,0 +1,79 @@
+§PROJECT {"name":"0001","longName":"Duplex Apartment","phase":"Project Status","person":"cskender","organization":null}
+§MODEL ifc=Duplex_ARC.ifc grid_x=1@0.2085,2@4.4,3@8.5915 grid_y=A@-17.5915,B@-9.9715,C@-7.8285,D@-0.2085 views=9
+§SHEET paper=A0 by=auto mm=1189x841 views=4 main_scale=1:50 (ISO 5455 §4.2: FLOOR_LEVEL_1)
+§SHEET_VIEW id=FLOOR_LEVEL_1 scale=1:50 box=25.00,284.69,293.00,826.00 anchor=71.00,733.35 by=auto items=424 title="LEVEL 1 PLAN (FFL +0.000)  1:50"
+§SHEET_VIEW id=FLOOR_LEVEL_2 scale=1:50 box=303.00,346.20,571.00,826.00 anchor=349.00,780.00 by=auto items=420 title="LEVEL 2 PLAN (FFL +3.100)  1:50"
+§SHEET_VIEW id=FRONT scale=1:100 box=581.00,702.43,737.85,826.00 anchor=608.35,750.43 by=auto items=64 title="FRONT ELEVATION  1:100"
+§SHEET_VIEW id=SECTION scale=1:100 box=747.85,700.91,1016.18,826.00 anchor=974.68,748.91 by=auto items=91 title="SECTION A-A AT X=2304.25  1:100"
+§SHEET_GRID paper=A0 fields=24x16 sides=4 lines=72 labels=80 marks=4 (ISO 5457 §4.3/§4.4, Table 2)
+§SHEET_TB field="Title" iso=5.2.2 M value="LEVEL 1 PLAN, LEVEL 2 PLAN, FRONT ELEVATION, SECTION A-A" src=derived
+§SHEET_TB field="Supplementary title (project)" iso=5.2.3 O value="Duplex Apartment" src=model:IfcProject.LongName
+§SHEET_TB field="Identification number" iso=5.1.3 M value="Drawing no. ?" src=yellow
+§SHEET_TB field="Revision index" iso=5.1.4 O value="Rev. ?" src=yellow
+§SHEET_TB field="Date of issue" iso=5.1.5 M value="Date of issue ?" src=yellow
+§SHEET_TB field="Sheet" iso=5.1.6/5.1.7 M value="1 / 1" src=derived
+§SHEET_TB field="Scale" iso=ISO 5455 4.1 M value="1:50" src=derived:ISO 5455 4.2
+§SHEET_TB field="Paper size" iso=5.3.11 O value="A0" src=derived
+§SHEET_TB field="Creator" iso=5.3.5 M value="cskender" src=model:IfcOwnerHistory.OwningUser.ThePerson
+§SHEET_TB field="Approval person" iso=5.3.4 M value="Approved by ?" src=yellow
+§SHEET_TB field="Legal owner" iso=5.1.2 M value="Legal owner ?" src=yellow
+§SHEET_TB field="Document type" iso=5.3.6 M value="Drawing" src=convention
+§SHEET_TB field="Document status" iso=5.3.8 O value="In preparation" src=convention:ISO 7200 5.3.8
+§SHEET_TB_SUMMARY fields=13 yellow=5 model=2 user=0 register=0
+§SHEET_LW group=0.5 by=default narrow=0.25 wide=0.5 extra=1 symbols=0.35 frame=0.7 (ISO 128-23 Table 2, ISO 5457 §4.2)
+§SHEET_DXF bytes=221261 path=/tmp/wsg_lCyFkI/sheet.dxf
+§PASS G1 PAPER | the sheet is not the ISO 5457 size it names, the frame is not 20 left / 10 others, or a smaller ISO paper would hold the views (auto = smallest that fits) | outer=0,0,1189,841 frame=20,10,1179,831 paper=A0 mm=1189,841 smaller_that_fit=[]
+  §G2 FLOOR_LEVEL_1 1:50 x paper=[83.83,83.83] model/scale=[83.83,83.83]
+  §G2 FLOOR_LEVEL_1 1:50 y paper=[152.40,42.86,152.40] model/scale=[152.40,42.86,152.40]
+  §G2 FLOOR_LEVEL_2 1:50 x paper=[83.83,83.83] model/scale=[83.83,83.83]
+  §G2 FLOOR_LEVEL_2 1:50 y paper=[152.40,42.86,152.40] model/scale=[152.40,42.86,152.40]
+  §G2 FRONT 1:100 x paper=[41.92,41.91] model/scale=[41.91,41.91]
+  §G2 SECTION 1:100 x paper=[76.20,21.43,76.20] model/scale=[76.20,21.43,76.20]
+§PASS G2 SCALE | a view is not at its stated scale on paper (grid spacing != model/scale > 0.1 mm) or its title states another scale | pairs=30 worst=0.00000 mm readers=ours+ezdxf 
+§PASS G3 ANNOTATION | annotation sized for another scale (a bubble radius != 4.0 mm) | bubbles=35+35 ezdxf radii=4.0000 off=0
+§PASS G4 LAYOUT | views overlap / leave the drawing space / sit on the title block | views=4 overlaps=[] outside=[] on_title_block=[]
+  §G5 move=5,-30 (the first of 8 trial moves that keeps FRONT free of the frame, the title block and the other views)
+§PASS G5 PLACE-ROW | a user row moves another view, or a row onto the title block is accepted | moved=64 unchanged=1130 wrong=0 titleblock_row_refused=true
+§PASS G6 READERS | our reader and ezdxf see different sheets | layers=39 entities=1194 diff=[]
+§PASS T1 FIELDS | an ISO 7200 mandatory field is missing, a value differs from its model source, or an unstated field is filled | fields=13 yellow=5 project={"value":"Duplex Apartment","yellow":false} creator={"value":"cskender","yellow":false} owner={"value":"Legal owner ?","yellow":true} missing=[] 
+§PASS T2 USER | a typed title-block value does not reach the file, or the yellow count does not drop | number={"value":"A-101","yellow":false} date={"value":"2026-12-14","yellow":false} yellow 5 -> 3
+§SHEET_PDF bytes=34904 paths=870 fills=80 texts=244 fonts=1 page_pt=3370.39x2383.94
+§SHEET_PDF_FILE /tmp/wsg_lCyFkI/sheet.pdf
+§PDF_READ paths=870 words=350 viewport_pt=3370.39x2383.94
+§PASS P1 PAGE | the PDF page is not the ISO paper | want=3370.39,2383.94 pdf.js=3370.39x2383.94 pdfinfo=3370.39x2383.94 (A0)
+§PASS P2 SCALE | on the PDF a view is not at its scale (grid spacing != model/scale > 0.1 mm) | pairs=15 worst=0.00000 mm 
+§PASS P3 TEXT | a sheet text is not text in the PDF, or not at its place | texts=244 words_needed=350 missing pdf.js=[] poppler=[] not_at_place=0 title_block_values=13
+§PASS P5 SAME-AS-DXF | a sheet DXF line has no PDF segment at its place with its pen width | dxf_segments=1986 pdf_segments=1859 missing=0 width_off=0 
+§PASS L1 SERIES | a PDF stroke width is not an ISO 128-2 §5.1 width | widths_read=[0.25,0.35,0.5,0.7] off_series=[]
+  §LW_MODES FLOOR_LEVEL_1{CUT=0.5,SEEN=0.25,HIDDEN=0.25,GRID=0.25,DIM=0.25} FLOOR_LEVEL_2{CUT=0.5,SEEN=0.25,HIDDEN=0.25,GRID=0.25,DIM=0.25} FRONT{SEEN=0.25,SYMBOL=0.35,DIM=0.25,GRID=0.25} SECTION{CUT=0.5,SEEN=0.25,SYMBOL=0.35,DIM=0.25,GRID=0.25} SHEET{FRAME=0.7,GRIDREF=0.35,TB=0.25}
+§PASS L2 RATIO | wide != 2 x narrow (ISO 128-23 Table 2 1:2) | narrow=0.25 wide=0.5 group=0.5
+§PASS L3 HIERARCHY | in a view a cut line is not heavier than seen / hidden / dimension / grid lines | views_with_cut=[FLOOR_LEVEL_1,FLOOR_LEVEL_2,SECTION] 
+§PASS L4 DIM-THIN | dimension or grid lines are not the narrow line, or a layer has no ISO 128 class | narrow=0.25 not_narrow=[] 
+§PASS D1 DIM-VALUES | a printed dimension value != its paper length x scale (rounded) | dimensions=82 no_pdf_line=0 no_text=0 
+§PASS D2 CHAINS | a running dimension string does not add up to its span | strings=18 
+§PASS P6 ERP | common/pdfwriter or the ERP report engine changed | changed=[] (ERP pdf witness: erp/tests/witness_ninja_pdf.js, run separately before/after)
+  §R1 wall=0iEHWY1$XA8eQeeULq4jDb storey='Level 1' moved +0.5 m in X; candidates=7; §WALL guid=0iEHWY1$XA8eQeeULq4jDb storey='Level 1' axis=x=4.6940 len=2.295 bear=False ext=False pset_lb=False stacked=No
+§PASS R1 MOVE | an edit changes more than the edited element on the sheet, or the edited element does not move 500/scale mm | wall_entities_moved=2 (500/50 = 10.00 mm in x) unchanged=1192 other_changed=0 wrong=0 pdf_paths_removed=1 added=1 wall_paths=1
+  §O1 1:50 overlapping_value_pairs=0 
+  §O1 1:100 overlapping_value_pairs=0 
+  §O1 1:200 overlapping_value_pairs=0 
+  §O1 sheet values=82 overlapping_value_pairs=0 
+§PASS O1 DIM-TEXT | a printed dimension value overlaps another one (font boxes, every view, 1:50 / 1:100 / 1:200, and the composed sheet) | values=387 1:50=0 1:100=0 1:200=0 sheet=0
+  §N1 FLOOR_LEVEL_1:"SLAB EDGE (A-FLOR-OTLN):" 71.0..272.5 in 30.0..288.0
+  §N1 FLOOR_LEVEL_1:"(DEFAULTS, element_defau" 71.0..117.6 in 30.0..288.0
+  §N1 FLOOR_LEVEL_2:"SLAB EDGE (A-FLOR-OTLN):" 349.0..550.5 in 308.0..566.0
+  §N1 FLOOR_LEVEL_2:"(DEFAULTS, element_defau" 349.0..395.6 in 308.0..566.0
+  §N1_SIZE paper=A0 next_down=A1 its_column_right_of_the_plans=250.0 mm widest_other_view=SECTION 268.3 mm short=18.3 mm
+§PASS N1 NOTE-FIT | a general note widens its view, so the sheet needs a larger paper than its drawings (note box outside its view's drawing, or a plan box wider than its drawing) | notes=4 outside=0 [] plan_boxes_wider_than_drawing=[] paper=A0
+  §C A4 marks=4 grid_lines=6 labels=10 top=4 right=6
+  §C A3 marks=4 grid_lines=20 labels=28 top=8 right=6 bottom=8 left=6
+  §C A2 marks=4 grid_lines=32 labels=40 top=12 right=8 bottom=12 left=8
+  §C A1 marks=4 grid_lines=48 labels=56 top=16 right=12 bottom=16 left=12
+  §C A0 marks=4 grid_lines=72 labels=80 top=24 right=16 bottom=24 left=16
+  §C witness A0 marks=4 grid_lines=72 labels=80 top=24 right=16 bottom=24 left=16
+§PASS C1 CENTRING | an ISO 5457 §4.3 centring mark is missing, off the axis, not 0.7 mm, not grid-border to 10 mm past the frame, or a view sits on one | papers=[A4,A3,A2,A1,A0,witness A0] 
+§PASS C2 GRID-REF | the ISO 5457 §4.4 grid reference system is missing or wrong (border 5 mm out, Table 2 field counts, 50 mm fields from the axes, labels, 0.35 mm) | papers=[A4,A3,A2,A1,A0,witness A0] 
+  §T3 §SHEET_TB_REGISTER rows=3 matched=A-201/2 by=sha256 sha=b347a2c8aa8f status=CO
+  §T3 control §SHEET_TB_REGISTER rows=3 matched=0 by=sha256 sha=b347a2c8aa8f reason=no register row carries this file
+§PASS T3 REGISTER | a register value does not reach the title block, reaches it for the wrong file, or an unstated field is filled | number={"value":"A-201","yellow":false} revision={"value":"2","yellow":false} status={"value":"Published - A Authorized and accepted","yellow":false} yellow=3 control_yellow=5 
+§RESULT judged=25 fails=0 inconclusive=0 PASS
