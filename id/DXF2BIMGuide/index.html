@@ -1581,6 +1581,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="The metadata, for CAD users">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#markings-a-model-written-set-carries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Markings a model-written set carries
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4028,6 +4045,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="The metadata, for CAD users">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#markings-a-model-written-set-carries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Markings a model-written set carries
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4245,7 +4279,9 @@ and openings). Every dimension is a real CAD dimension measured between its two 
 <li>Door arcs: the <strong>hinge</strong> from the IFC door type (left/right hand), the <strong>swing side</strong> from the door leaf, the
   <strong>radius = leaf width</strong> (not the frame). No hinge data → a <code>HINGE ?</code> note, never a guessed arc.</li>
 <li>Slab thickness is read from the <strong>section</strong>, not from elevations.</li>
+<li>The <strong>foundation plan</strong> is the exception to the 1.2 m cut: when its lowest wall top is under 1.2 m above the foundation level it is cut at half of that height, shown as a yellow default (<code>@DEFAULT=plan.foundation_cut</code>).</li>
 </ul>
+<p>What comes back when such a set is read again, class by class, and what the writer leaves out on purpose: <a href="../ModellerGuide/#round-trip">Round trip — model → drawings → model</a>.</p>
 <hr />
 <h2 id="step-by-step-in-the-modeller">Step by step in the Modeller<a class="headerlink" href="#step-by-step-in-the-modeller" title="Permanent link">&para;</a></h2>
 <p><strong>Open:</strong> <a href="https://red1oon.github.io/bim-ootb/modeller/modeller.html">red1oon.github.io/bim-ootb/modeller/modeller.html</a> (desktop browser).</p>
@@ -4764,13 +4800,38 @@ it in any CAD program, or let the editor write it.</p>
 </tr>
 <tr>
 <td><code>@SCHEDULE</code></td>
-<td><code>@SCHEDULE=D3,door,900,2100</code></td>
-<td>a schedule row (size of a mark)</td>
+<td><code>@SCHEDULE=D3,door,900,2100</code> · <code>@SCHEDULE=D4,door,865,1500,250,0</code></td>
+<td>a schedule row (size of a mark); a door row may add its sill and its own frame, a window row its sill (<a href="#markings-a-model-written-set-carries">below</a>)</td>
 </tr>
 <tr>
 <td><code>@WALLTOP</code></td>
 <td><code>@WALLTOP=3.1,slab_above</code> · <code>@WALLTOP=handle:99,5.695</code></td>
-<td>interior wall heights</td>
+<td>interior wall heights; <code>handle:</code> states one wall's top (a parapet, a wall behind another on an elevation)</td>
+</tr>
+<tr>
+<td><code>@STAIR</code></td>
+<td><code>@STAIR=16,193.75,250,0,3.05</code></td>
+<td>one stair flight, at the start of its walk line: risers, rise (mm), going (mm), and optionally its base and top (m)</td>
+</tr>
+<tr>
+<td><code>@LANDING</code></td>
+<td><code>@LANDING=2.059,2.109</code></td>
+<td>a stair landing slab: its bottom and top (m), at a point inside its outline</td>
+</tr>
+<tr>
+<td><code>@VOID</code></td>
+<td><code>@VOID=0.914,0,2.134</code></td>
+<td>an empty opening in a wall: width, bottom and top (m), at the opening's centre</td>
+</tr>
+<tr>
+<td><code>@BODYZ</code></td>
+<td><code>@BODYZ=&lt;kind&gt;,&lt;z0 m&gt;,&lt;z1 m&gt;</code></td>
+<td>the height range (m) of a body kind no elevation shows; the foundation plan states its footings' range</td>
+</tr>
+<tr>
+<td><code>@DEFAULT</code></td>
+<td><code>@DEFAULT=plan.foundation_cut,0.562</code></td>
+<td>a default the drawing used, stated as yellow: here the foundation plan's cut height above its level (m)</td>
 </tr>
 <tr>
 <td><code>@PLANE</code></td>
@@ -4797,6 +4858,18 @@ it in any CAD program, or let the editor write it.</p>
 <p><strong>One rule governs it all:</strong> geometry is what is drawn and dimensioned; a label states only what geometry
 cannot decide (which product, which schedule mark, how tall an interior wall is). A difference between the
 drawing and its schedule is reported (<code>GAP:schedule_conflict</code>), never silently resolved.</p>
+<h3 id="markings-a-model-written-set-carries">Markings a model-written set carries<a class="headerlink" href="#markings-a-model-written-set-carries" title="Permanent link">&para;</a></h3>
+<p><strong>Export ▸ 2D drawings</strong> in the Modeller writes these from the model, and the reader above takes them back; you can type the same text in any CAD program. Each stands on layer <code>DXF2BIM-MARK</code>.</p>
+<ul>
+<li><strong>Stairs: <code>@STAIR=&lt;risers&gt;,&lt;rise mm&gt;,&lt;going mm&gt;[,&lt;base m&gt;,&lt;top m&gt;]</code>.</strong> One mark per flight, placed at the start of the flight's walk line. The flight itself is drawn on layer <code>A-FLOR-STRS-OVHD</code> (dashed, above the plan's cut): its footprint as a closed outline and its walk line as one open polyline starting at the mark. The mark may give the three values alone, or five, adding the flight's base and top in metres (absolute, as <code>@BODYZ</code>); with the top, the flight ends in its top riser. Several marks on one plan, at different points, are several flights; two marks at one point with different values conflict. Risers must be a whole number of 2 or more, and top above base. The Duplex's two flights (16 risers of 193.75 mm, going 250 mm) come back with the same plan box and the same base and top as in the model.</li>
+<li><strong>Landings: <code>@LANDING=&lt;bottom m&gt;,&lt;top m&gt;</code>.</strong> One mark per landing slab, at a point strictly inside its closed outline on <code>A-FLOR-STRS-OVHD</code>. Bottom must be below top. The reader makes one slab from the smallest outline holding the mark; with no such outline it reports <code>GAP:landing_outline</code>. The Clinic's three half-landings (50 mm plates, 2.059 to 2.109 m) come back this way.</li>
+<li><strong>Empty openings: <code>@VOID=&lt;width m&gt;,&lt;bottom m&gt;,&lt;top m&gt;</code>.</strong> An opening in a wall with no door or window in it, marked at its centre. Three numbers, width above 0, bottom below top. The reader finds the gap in the wall run at the mark; if the gap is not the stated width it reports <code>GAP:void_gap_mismatch</code>, if there is no gap <code>GAP:void_no_gap</code>. Otherwise the header above it (and any wall below it) is built. The Modeller marks only an opening the plan really draws as a gap, and only where its wall continues past it at both ends.</li>
+<li><strong>Doors: a fifth and sixth value.</strong> <code>@SCHEDULE=&lt;label&gt;,door,&lt;w&gt;,&lt;h&gt;[,&lt;sill&gt;[,&lt;frame&gt;]]</code>, all in mm. The <strong>sill</strong> is how high the door's bottom stands above its floor (the wall below it is built); the <strong>frame</strong> is the door's own frame. When a door states no frame, the reader adds the sheet's head frame (76 mm by default). The Modeller writes the extra values only when the sill is not 0 or the frame differs from that default by more than 2 mm (Clinic: cubicle doors on a 250 mm sill with no frame, curtain-wall glass doors on a 50 mm sill). A door whose box starts more than 2 mm below its floor states neither. A window entry takes 4 or 5 values; six on a window is malformed.</li>
+<li><strong>Skylights.</strong> On the roof sheet, a closed glazing rectangle cuts the roof; its size is a window entry <code>@SCHEDULE=&lt;type&gt;,window,&lt;w mm&gt;,&lt;h mm&gt;,&lt;sill mm&gt;</code> (sill above the roof sheet's <code>@LEVEL</code>) and one <code>@TAG=window</code> inside the rectangle. With no tag the height is a yellow default and the sill is the roof's underside. The reader makes one window record in the roof; the library body of the window is not placed. The Duplex's two skylights come back at their original centre, width, sill and head.</li>
+<li><strong>Footings: <code>@BODYZ=footing,&lt;z0 m&gt;,&lt;z1 m&gt;</code></strong> on the foundation plan, with the footings drawn as closed outlines on layer <code>S-FNDN</code>. The reader makes one footing per outline, at the stated heights. A plan that states its footings and draws no slab edge is read as a foundation plan: it makes no floor slab. One range per sheet: footings at several depths are not marked.</li>
+<li><strong>Wall tops: <code>@WALLTOP=handle:&lt;handle&gt;,&lt;top m&gt;</code></strong> for a wall that an elevation shows only end-on behind a nearer wall (a roof parapet is the case measured). The wall takes its own stated top instead of the end of the nearer one. A marking whose base lies below the plan's level is not read this way.</li>
+<li><strong>The foundation plan's cut: <code>@DEFAULT=plan.foundation_cut,&lt;m above its level&gt;</code></strong>, written when the Modeller chose the cut height by its own method (yellow). You switch it in the Modeller's 2D export panel (<a href="../ModellerGuide/#round-trip">Round trip</a>).</li>
+</ul>
 <hr />
 <h2 id="drawing-in-bricscad-so-fewer-values-are-guessed">Drawing in BricsCAD so fewer values are guessed<a class="headerlink" href="#drawing-in-bricscad-so-fewer-values-are-guessed" title="Permanent link">&para;</a></h2>
 <p>The editor fills every value it can from the drawing, and says how sure it is: <strong>yellow</strong> = read from a text
@@ -5052,13 +5125,17 @@ in the yellow list. No head-to-head benchmark has been run.</p>
 <h2 id="what-it-does-not-do-yet">What it does not do yet<a class="headerlink" href="#what-it-does-not-do-yet" title="Permanent link">&para;</a></h2>
 <p>Honest limits of the preliminary version:</p>
 <ul>
-<li><strong>Basic shapes only:</strong> walls, curtain walls (a plan's <code>A-WALL-CURT</code> band becomes <code>IfcCurtainWall</code>, priced by area), slabs, roof, openings, door/window fills, and for structure sets the bodies listed above. No stairs, railings, ramps, piles, ceilings or furniture are built from a 2D set yet (their defaults are in the yellow list, ready for the builders; no drawing used so far carries them).</li>
+<li><strong>Basic shapes only:</strong> walls, curtain walls (a plan's <code>A-WALL-CURT</code> band becomes <code>IfcCurtainWall</code>, priced by area), slabs, roof, openings, door/window fills, and for structure sets the bodies listed above. Stairs are built from a set that marks them (<code>@STAIR</code>, with <code>@LANDING</code> for half-landings), one flight per mark; railings, ramps, piles, ceilings and furniture are not built from a 2D set yet (their defaults are in the yellow list, ready for the builders; no drawing used so far carries them).</li>
 <li><strong>Structure sets and standard sets are not mixed yet:</strong> a set that types body layers (column, beam...) and also wall/slab/opening layers is refused with that reason.</li>
 <li><strong>Evaporative pads and the shed's false ceiling</strong> are labelled or drawn but not read yet. (The details sheet <em>is</em> read: its stated concrete grades reach the bodies they name, and its footing and column schedules give the below-grade columns.)</li>
 <li><strong>Angled walls:</strong> a 2D set written from a model now cuts the windows of angled walls (Hospital 72, LTU 59 windows
   had no gap before), and reading such a set back finds a door's host on the angled wall's own outline. <strong>Curved
   walls</strong> are reported as gaps; roofs are flat outlines (pitched or curved roofs are not drawn correctly yet).</li>
 <li><strong>Columns</strong> are cut and drawn, but not yet as column symbols on the grid.</li>
+<li><strong>A set written from a model leaves some things out, by rule:</strong> floor finishes under 50 mm, walls above a plan's cut plane, and furniture, beams, coverings, railings and spaces. They do not come back from the drawings. (<a href="../ModellerGuide/#round-trip">Round trip</a>)</li>
+<li><strong>A skylight's window body</strong> is not placed: the roof gets the opening (size, sill, head) but not the window's library body.</li>
+<li><strong>A sheet exported as PDF</strong> is not read back: the PDF reader knows its own house types only.</li>
+<li><strong>Some walls and doors of a big building still come back slightly different</strong> (the Clinic: 989 of 1012 walls and 243 of 250 doors match; the rest are listed with their reasons in the <a href="../ModellerGuide/#round-trip">Round trip</a>).</li>
 <li><strong>Openings above or below the plan cut</strong> (e.g. high bathroom windows) — being changed so every opening of
   the storey is shown from its host wall regardless of height.</li>
 <li><strong>The Regulatory Report is not a certificate.</strong> It states the facts of the model, with blank signature blocks for the people who sign; it is not a code-compliance certificate.</li>
