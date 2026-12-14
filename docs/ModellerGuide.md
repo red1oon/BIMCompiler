@@ -1370,6 +1370,24 @@ millimetres, for CAD work and for re-import).
 strings beside each other never print over one another. A value too long for its own short piece is moved off the line and slid
 along it until it is clear of every other value, at any scale.
 
+**General notes** under a plan (such as the slab edge note) wrap to the width of the plan they belong to, so they never make a view
+wider than its drawing on the sheet.
+
+**The sheet frame follows ISO 5457:** four **centring marks** in the middle of each edge, and the **grid reference system** around the
+frame: fields 50 mm long counted from those marks, numbered 1, 2, 3 … along the top and bottom and lettered A, B, C … (no I or O) down
+the sides (on A4 only along the top and the right). Say "detail in C4" and everyone finds it. Views are placed so a centring mark never
+runs into a drawing.
+
+**Title block from the project register.** If the project keeps its sheets as **BIM Documents** in the ERP, run **Export Register
+(JSON)** there and load that file with **Register** in the SHEET section. The register row of the file you opened (matched by the file's
+own fingerprint, never by name) fills the **drawing number**, the **revision** and the **document status** (the register's own words,
+for example "Published - A Authorized and accepted"). Nothing else is taken from it: the date of issue, approval and legal owner stay
+yellow until you type them. The ERP is only read, never changed.
+
+**Foundation plan cut.** A building with footings gets a foundation plan, cut at a height the Modeller states as its own method (shown
+in yellow, for example 0.562 m above the foundation level). Type another height in **Foundation plan cut** in the 2D export panel to
+set it yourself, or empty the field to go back. If a foundation wall is not cut at your height, the panel says so beside the field.
+
 ![The downloaded PDF sheet: two plans at 1:50, an elevation and the section at 1:100, the ISO frame and the title block](img/modeller/sheet-pdf.png)
 
 **After an edit**, export again: the sheet you composed comes back (same paper, scales, positions and title block), so only what you
