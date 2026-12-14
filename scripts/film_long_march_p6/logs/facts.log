@@ -1,0 +1,40 @@
+§FACT verdicts={'V.BCF': True, 'V.DIFF': True, 'M.IDS': True, 'M.SHEET': True, 'M.FIND': True, 'R.CONVERT': True, 'R.RT': True, 'R.LAP': True} <- takes §TAKE_*_VERDICT
+§FACT v_V='2 PASS / 0 FAIL' <- take_V RESULT
+§FACT v_M='3 PASS / 0 FAIL' <- take_M RESULT
+§FACT v_R='3 PASS / 0 FAIL' <- take_R RESULT
+§FACT bcf={'eq': 265, 'n': 265, 'topics': 2} <- take_V §TAKE_V_BCF
+§FACT diff={'new': 1, 'resolved': 1, 'still': 372} <- take_V §TAKE_V_DIFF
+§FACT axisPx=[[960, 488.2], [960, 567]] <- take_V §FILM_MORPH_TARGET
+§FACT ids={'n': 11, 'same': 11, 'nc': 0, 'diff': 0} <- take_M §TAKE_M_IDS
+§FACT paper='A1' <- take_M §TAKE_M_SHEET
+§FACT rt_rows=[{'v': 'PASS', 'row': 'walls', 'm': '43/43 matched, re-imported 127 pieces, max dev 0.000 m'}, {'v': 'PASS', 'row': 'doors', 'm': '14/14 matched, re-imported 14, max dev 0.000 m'}, {'v': 'PASS', 'row': 'windows', 'm': '24/24 matched, re-imported 24, max dev 0.000 m'}, {'v': 'PASS', 'row': 'slabs', 'm': '6/6 matched, re-imported 6 bodies, max dev 0.000 m'}, {'v': 'PASS', 'row': 'roofs', 'm': '1/1 matched, re-imported 1, max dev 0.000 m'}, {'v': 'PASS', 'row': 'grid lines', 'm': '7/7 matched, re-imported 7, max dev 0.000 m'}, {'v': 'PASS', 'row': 'footings', 'm': '7/7 matched, re-imported 7, max dev 0.000 m'}, {'v': 'PASS', 'row': 'levels', 'm': '3/3 matched, re-imported 3, max dev 0.000 m'}, {'v': 'PASS', 'row': 'stairs', 'm': '2/2 matched, re-imported 2, max dev 0.000 m'}, {'v': 'PASS', 'row': 'lap-2 grid', 'm': 'original x=[1@0.208,2@4.400,3@8.591] y=[A@-17.591,B@-9.972,C@-7.829,D@-0.208] ro'}, {'v': 'PASS', 'row': 'second lap', 'm': 'wall_entities_moved=2 (500/50 = 10.00 mm in x) unchanged=894 other_changed=0 wro'}] <- take_R §TAKE_R_RT (the witness re-run inside the take)
+§FACT lap={'size': [3371, 2384], 'changed': 3467, 'box': [341, 329, 377, 532]} <- take_R §TAKE_R_LAP_PIXELS
+§FACT lap_line='wall_entities_moved=2 (500/50 = 10.00 mm in x) unchanged=894 other_changed=0 wrong=0 pdf_paths_removed=1 added=1 wall_paths=1' <- take_R moveArm
+§FACT cpu='13th Gen Intel(R) Core(TM) i5-13500HX' <- take_M §TAKE_MACHINE
+§FACT gpu='NVIDIA GeForce RTX 4060 Laptop GPU' <- take_M §TAKE_MACHINE
+§FACT chrome='147.0.7727.57' <- take_M §TAKE_MACHINE
+§FACT date='2026-12-14' <- take_M.log mtime
+§FACT ootb='45d57c3b2' <- prewit.log
+§FACT w_bcf='12/0' <- w_bcf_roundtrip.log
+§FACT w_diff='6/0' <- w_clash_diff.log
+§FACT w_ids='7/0' <- w_ids_app.log
+§FACT w_pq='4/0' <- w_pq_badge.log
+§FACT w_iso='6/0' <- w_bimdoc_iso.log
+§FACT w_grade='25/0' <- w_sheet_grade.log
+§FACT w_e2e='7/0' <- w_e2e_sheet.log
+§FACT w_regen='5/0' <- w_e2e_sheet_regen.log
+§FACT w_link='7/0' <- w_palette_linkout.log
+§FACT clinic={'walls': [989, 1012, 'FAIL'], 'doors': [243, 250, 'FAIL'], 'windows': [58, 58, 'PASS'], 'slabs': [3, 3, 'PASS'], 'grid lines': [52, 52, 'PASS'], 'levels': [3, 3, 'PASS'], 'stairs': [6, 6, 'PASS']} <- take_R_witness.log RT Clinic rows
+§FACT clinic_pct=97.8 <- Σ matched / Σ original over the 7 Clinic rows with a count (1354/1384)
+§FACT pdf_lap='the PDF2BIM reader reads only the house types it has rules for (modeller/pdf2dxf/types: low_cost_house*); a std2d sheet ' <- take_R_witness.log RT PDF lap
+§FACT_GREEN W-BCF-ROUNDTRIP=True <- w_bcf_roundtrip.log /§W-BCF-ROUNDTRIP VERDICT PASS/
+§FACT_GREEN W-CLASH-DIFF=True <- w_clash_diff.log /§W-CLASH-DIFF VERDICT PASS/
+§FACT_GREEN W-IDS-APP=True <- w_ids_app.log /§W-IDS-APP VERDICT PASS/
+§FACT_GREEN W-BIMDOC-ISO=True <- w_bimdoc_iso.log /§W-BIMDOC-ISO VERDICT PASS/
+§FACT_GREEN W-PQ-BADGE=True <- w_pq_badge.log /§PQB-VERDICT PASS/
+§FACT_GREEN W-SHEET-GRADE=True <- w_sheet_grade.log /§RESULT judged=\d+ fails=0 inconclusive=0 PASS/
+§FACT_GREEN W-E2E-SHEET=True <- w_e2e_sheet.log /W-E2E-SHEET: \d+ PASS / 0 FAIL/
+§FACT_GREEN W-E2E-SHEET-REGEN=True <- w_e2e_sheet_regen.log /W-E2E-SHEET-REGEN: \d+ PASS / 0 FAIL/
+§FACT_GREEN W-ROUNDTRIP-CLOSED (Duplex)=True <- w_roundtrip_closed.log Duplex rows 11
+§FACT green={'W-BCF-ROUNDTRIP': True, 'W-CLASH-DIFF': True, 'W-IDS-APP': True, 'W-BIMDOC-ISO': True, 'W-PQ-BADGE': True, 'W-SHEET-GRADE': True, 'W-E2E-SHEET': True, 'W-E2E-SHEET-REGEN': True, 'W-ROUNDTRIP-CLOSED (Duplex)': True} <- prewit logs
+§FACTS keys=30 missing=[]

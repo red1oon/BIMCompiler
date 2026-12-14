@@ -1,0 +1,11 @@
+§PQB-WORLD epoch=1 devices=5 oracle=["92612b75:1024","44587bcc:1024","7db6d9c9:768","229dc453:0","f778abda:0"]
+§PQB-BADGE kid=229dc453 locks=1 kemBits=0 grantBits=0 badge="1 lock (classical) — upgrades on next visit"
+§PQB-BADGE kid=44587bcc locks=2 kemBits=1024 grantBits=1024 badge="2 locks · ML-KEM-1024 + ECDH"
+§PQB-BADGE kid=7db6d9c9 locks=2 kemBits=768 grantBits=768 badge="2 locks · ML-KEM-768"
+§PQB-BADGE kid=92612b75 locks=2 kemBits=1024 grantBits=1024 badge="2 locks · ML-KEM-1024 + ECDH"
+§PQB-BADGE kid=f778abda locks=1 kemBits=1024 grantBits=0 badge="1 lock (classical) — this device has an ML-KEM key; a new key period locks it twice"
+   PASS §PQB-B1 each device's badge equals the lock structure of its stored grant: 5 of 5
+   PASS §PQB-B3 the "start a new key period" note shows for the admin (U has a key, its grant is classical) and not for a non-admin - admin="The current key period 1 was granted before 1 device(s) got their ML-KEM key: start a new key period to lock new data twice." nonAdmin=null
+   PASS §PQB-F1 FALSIFIER: N's grant with its ML-KEM part stripped -> its badge drops to 1 lock - 1 lock (classical) — this device has an ML-KEM key; a new key period locks it twice
+   PASS §PQB-B4 after pqRotate (epoch 2) U's grant carries a 1024 ciphertext and its badge says 2 locks - 2 locks · ML-KEM-1024 + ECDH
+§PQB-VERDICT PASS judged=4 fails=0

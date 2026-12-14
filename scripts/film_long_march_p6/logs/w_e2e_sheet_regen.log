@@ -1,0 +1,12 @@
+═══ W-E2E-SHEET-REGEN — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=40 waitedMs=3
+  ✅ M3 KEPT (re-export: the composed sheet comes back, the typed row kept)  §SHEET_KEPT model=DUPLEX rows=1 fields=0 FLOOR_LEVEL_1 x=86 typed=86.0
+§M0 file=/tmp/w_e2e_sheet_regen_M0.ifc ifcopenshell storeys=[["T/FDN",-1.25,-1.25],["Level 1",0,0],["Level 2",3.100000000000378,3.100000000000378],["Roof",6,6.00000000000039]] declared=[["T/FDN",-1.25,-1.25],["Level 1",0,0],["Level 2",3.100000000000378,3.100000000000378],["Roof",6,6.00000000000039]] contained={"T/FDN":7,"Level 1":46,"Level 2":69,"Roof":6} expected={"Level 2":69,"Level 1":46,"Roof":6,"T/FDN":7}
+  ✅ M0 STOREYS (the opened building's IFC holds its declared storeys, each seed element contained in its own storey; IfcOpenShell)  storeys 4/4 match=true contained={"T/FDN":7,"Level 1":46,"Level 2":69,"Roof":6} expected={"Level 2":69,"Level 1":46,"Roof":6,"T/FDN":7}
+  ✅ M1 CURRENT (the current model draws a drawable set)  prefix=DUPLEX files=9 drawable=true
+  ✅ M2 SAME-MODEL (no edit: the current-model set = the opened IFC set in views, grid and storeys)  same
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-E2E-SHEET-REGEN n=2 kinds=2
+§NET-FAILLOG-KIND W-E2E-SHEET-REGEN x1 log: §STRWALK-OL §SRC-SHAPE elements=265 lines=22898 bytes=1109640 (4187 per element) refused={"noRepresentation":3} angleUnitLine=21 ms=131
+§NET-FAILLOG-KIND W-E2E-SHEET-REGEN x1 log: §VIEWERDB §M3B-CARRY rows=19 openings=0 refused=0 byClass={"IfcMember":4,"IfcFooting":7,"IfcBeam":8} | cost: sceneMeshes=0 oplogRows=0 distinctMeshes=17 meshVerts=3938 largestMeshVerts=450 | a re-seed
+W-E2E-SHEET-REGEN: 5 PASS / 0 FAIL

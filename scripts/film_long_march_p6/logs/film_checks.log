@@ -1,0 +1,47 @@
+§CHK_FILM /home/red1/Videos/Revit_The_Long_March_Part_VI_EN_v1_2026-12-14.mp4 dur=119.083333s size=92528405
+§CHK_D1 OK   beat=3 D=4.58s
+§CHK_D1 OK   beat=4 D=4.33s
+§CHK_D1 OK   beat=5 D=4.42s
+§CHK_D1 OK   beat=7 D=5.29s
+§CHK_D1 OK   beat=8 D=6.00s
+§CHK_D1 OK   beat=10 D=4.08s
+§CHK_D1_VERDICT PASS app_beats=6 over_6s=[]
+§CHK_D2_VERDICT PASS sentences!=1: []
+§K2 OK   run 49.30-50.38 keys=10 returns=0 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -13.0 dBFS
+§K2 OK   run 51.48-51.58 keys=1 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -5.0 dBFS
+§K2_VERDICT PASS runs=2 bad=0 mean_key_peak=-9.0 dBFS
+§CHK_DECODE errors=0
+§CHK_BLACK none
+§CHK_SILENCE OK   4.67-13.31s (8.64s) over beats ['0a:still', '0b:morph', '1:card']
+§CHK_SILENCE OK   17.57-24.02s (6.44s) over beats ['1:card', '2:card', '3:app'] app part [('3', 0.22)] = 0.22s
+§CHK_SILENCE OK   36.75-40.34s (3.59s) over beats ['5:app', '6:card', '7:app'] app part [('5', 0.37), ('7', 0.22)] = 0.59s
+§CHK_SILENCE OK   45.01-49.31s (4.30s) over beats ['7:app', '7b:card', '8:app'] app part [('7', 0.41), ('8', 0.31)] = 0.72s
+§CHK_SILENCE OK   54.59-58.22s (3.64s) over beats ['8:app', '9:card', '10:app'] app part [('8', 0.41), ('10', 0.22)] = 0.64s
+§CHK_SILENCE OK   60.33-62.61s (2.28s) over beats ['10:app', '11:card'] app part [('10', 1.76)] = 1.76s
+§CHK_SILENCE OK   65.67-69.60s (3.92s) over beats ['11:card', '12:card']
+§CHK_SILENCE OK   71.56-75.61s (4.05s) over beats ['12:card', '13:card']
+§CHK_SILENCE OK   79.61-84.60s (4.99s) over beats ['13:card', '14:card']
+§CHK_SILENCE OK   88.16-92.60s (4.45s) over beats ['14:card', '15:card']
+§CHK_SILENCE OK   93.46-104.60s (11.14s) over beats ['15:card', '16:closing', '17:card']
+§CHK_SILENCE OK   106.71-119.10s (12.39s) over beats ['17:card', '18:card']
+§CHK_SILENCE_VERDICT PASS runs=12 on_app_beats=0
+§FILM_ASR FOUND beat=0a "one plan" at 1.80s slot=0.00-9.00 | heard: five beaches one plan can many hands work on one model like that
+§FILM_ASR FOUND beat=1 "objectives" at 13.41s slot=12.79-20.79 | heard: the objectives coordination drawings and the way back from drawings
+§FILM_ASR FOUND beat=3 "back out whole" at 26.15s slot=23.79-28.38 | heard: another tool's issues come in and go back out whole
+§FILM_ASR FOUND beat=4 "still open" at 31.84s slot=28.38-32.71 | heard: a new version reruns the clashes new resolved still open
+§FILM_ASR FOUND beat=5 "reference checker" at 35.89s slot=32.71-37.12 | heard: the client's rules check the model and agree with the reference checker
+§FILM_ASR FOUND beat=7 "title block" at 42.24s slot=40.12-45.42 | heard: views at their scales on one sheet the title block from the model a vector pdf
+§FILM_ASR FOUND beat=8 "library's own page|libraries own page|library own page" at 53.08s slot=49.00-55.00 | heard: find on opens a public library's own page
+§FILM_ASR FOUND beat=10 "comes a model" at 59.60s slot=58.00-62.08 | heard: drawings go in and out comes a model
+§FILM_ASR FOUND beat=11 "class by class" at 63.70s slot=62.08-69.08 | heard: back to drawings compared class by class all pass
+§FILM_ASR FOUND beat=12 "only its line|only it's line" at 70.70s slot=69.08-75.08 | heard: move one wall only its line moves
+§FILM_ASR FOUND beat=13 "ninety-eight|98" at 76.68s slot=75.08-84.08 | heard: the clinic reaches about 98 percent what is left is named
+§FILM_ASR FOUND beat=14 "front moves" at 84.68s slot=84.08-92.08 | heard: the front moves about 55 % of revit's ground
+§FILM_ASR FOUND beat=15 "the vault" at 92.88s slot=92.08-96.08 | heard: next the vault
+§FILM_ASR FOUND beat=17 "testers are welcome" at 105.90s slot=104.08-108.08 | heard: still on trial testers are welcome
+§FILM_ASR_VERDICT PASS 14/14 key phrases inside their beats
+§CHK_SHEET /home/red1/.cache/film_long_march/work_p6/contact_sheet.png frames=21
+§CHK_FLICKER frames=2858 runs=0 []
+§CHK_FLICKER_VERDICT PASS
+§CHK_OUTLIER frames_off_median=3 [('5', 35.25, 21.4), ('5', 35.29, 12.9), ('5', 35.33, 8.4)]
+§CHK_OUTLIER_INFO 3 frames off their 13-frame median (a camera flight counts too: each listed frame was looked at in the contact pass)

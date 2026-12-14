@@ -8,7 +8,10 @@ Every sentence the film says must be tied to a witness that proves it (bim-ootb 
 Read the log after every run.
 ```
 
-## ▶ RESUME HERE — "resume film" (2026-12-14, after Part V "Blitzkrieg" v3)
+## ▶ RESUME HERE — "resume film" (2026-12-14, after Part VI "Normandy" v1)
+**Part VI "Normandy" v1 is BUILT** (`~/Videos/Revit_The_Long_March_Part_VI_EN_v1_2026-12-14.mp4` + `_phone`, 1:59, all takes and film checks PASS; builder
+`scripts/film_long_march_p6/`; record: §PART VI BUILD RESULT v1 at the end of this file). Awaiting red1's one viewing. **Next film = Part VII, the vault** (read its
+notes and the ⛔ HARD GUARDRAIL in §PART VI / VII below). Earlier status, kept:
 **Part V "Blitzkrieg" v3 is BUILT** (`~/Videos/Revit_The_Long_March_Part_V_EN_v3_2026-12-14.mp4` + `_phone`, 2:22 = v2 + the "WHERE THE FRONT STANDS" chart card, spliced, all checks PASS; v1 + v2 kept; builder `scripts/film_long_march_p5/`; record: §PART V BUILD RESULT v1 / v2 / v3 at the end of this file). Awaiting red1's one viewing. **Next film = Part VI "Normandy"**, then **Part VII, the vault** (themed
 on the heist-film box; read its notes and the ⛔ HARD GUARDRAIL in §PART VI / VII below before building either). Part IV v1 stands (`…_Part_IV_EN_v1_2026-12-14.mp4`).
 Earlier status, kept:
@@ -701,3 +704,83 @@ after the insert copied to their shifted index names, `cmp` identical), only 14c
 beat before 14c at its v2 start, every beat after shifted by exactly 9.000 s, every D unchanged.
 **Checks (`logs/film_checks.log`): D1 PASS (11 app beats ≤ 6 s) · D2 PASS · K2 PASS (5 runs) · ASR 18/18 (14c "normandy is next" at 90.95 s inside its
 slot) · FLICKER PASS · decode 0 · black none · SILENCE PASS (the two runs touching 14c are on cards) · cards overflow 0**; OUTLIER the same 8 frames of beat 8.
+
+## PART VI STORYBOARD v1 (written 2026-12-14 before the takes; owner's go 2026-12-14: *"Can film be cut?"*)
+**Gate re-run on the recording machine first (`scripts/film_long_march_p6/prewit.sh`, logs in `logs/`), bim-ootb origin/main `45d57c3b2` (#4047):** W-BCF-ROUNDTRIP
+12/0 · W-CLASH-DIFF 6/0 · W-IDS-APP 7/0 · W-PQ-BADGE 4/0 · W-BIMDOC-ISO 6/0 · W-SHEET-GRADE 25/0 · W-E2E-SHEET 7/0 · W-E2E-SHEET-REGEN 5/0 · W-PALETTE-LINKOUT 7/0 ·
+W-ROUNDTRIP-CLOSED **Duplex 10/10 rows PASS** (walls 43/43, doors 14/14, windows 24/24, slabs 6/6, roofs 1/1, grid 7/7, footings 7/7, levels 3/3, stairs 2/2, lap-2
+grid, second lap moved=2 other=0) · Clinic walls 989/1012 + doors 243/250 FAIL (parked, every residual named in SPEC_SHEETS §10.39) · PDF lap INCONCLUSIVE.
+**The map:** Commons `File:Allied Invasion Force.jpg` (West Point atlas, map 54 "Northwestern France, 1944: Allied invasion force and German dispositions, 6 June
+1944", USMA History Dept), Public domain ({{PD-USGov-Military}}), 1265 × 966, sha1 78a1c1c2… = the API's (`logs/commons.log`). The push follows the blue dashed
+Force lines converging on the five beaches (`§FILM_ARROW`, picks snapped to the printed blue); north up, no roll. The map's unit labels name the 1944 commanders
+as text (standard on a campaign map, no portrait); kept, said here as in Part V.
+**Takes (each ALONE under the GPU + browser locks, RTX via EGL, 1920 × 1080; every beat asserted live in the take):**
+- **V (Viewer, Duplex):** (1) "Import BCF" through the real file chooser: buildingSMART's MaximumInformation.bcf (another tool's issues) + one Duplex issue with two
+  clip planes and colour; the Duplex card clicked → its view restored (planes = the file's, as W-BCF-ROUNDTRIP P2); "Export BCF" clicked, the download caught →
+  `bcf_leaves.py` (stdlib, not our JS): every leaf of MaximumInformation's topic folders equal in the re-export (X of N, N > 0). (2) v1 clashes run and stored, v2 =
+  a copy with two elements moved (W-CLASH-DIFF's choice rule) opened at the same url → the page re-runs by itself → NEW = {X|Y}, RESOLVED = {A|B}, STILL OPEN = v1's
+  open minus A|B (set equality), the panel's counts shown.
+- **M (Modeller, Open ▸ Duplex · ARC.ifc):** (3) Export ▸ "Check against IDS…", the IDS through the real chooser → the page's report = ifctester's (`ids_oracle.py`)
+  requirement by requirement, 0 different; a failing row clicked → its elements selected. (4) Export ▸ 2D drawings: plan 1 at 1:50, Compose sheet, "PDF" clicked,
+  the download caught → pdfinfo: the §SHEET paper; pdftotext: the view titles and the scale are text; pdfimages: 0 raster images (vector). (5) Palette ▸ "Find on…":
+  door, typed "900 x 2100", NBS Source → ONE window.open of the library's own page (recorded, never followed), 0 requests to the provider.
+- **R (Modeller, the round trip, Duplex):** the drawings = the std2d sheet set of Duplex_ARC.ifc with its markings, made in node exactly as W-ROUNDTRIP-CLOSED makes
+  them; (6) Open ▸ DXF with those sheets through the real chooser → Convert → the model on screen; the page's converted counts per class = node's convert of the
+  same files. (7) the witness itself re-run inside the take (its log kept): every Duplex row PASS. (8) the second lap: the same move as the witness (one wall
+  +0.5 m), the sheet before / after rendered from OUR PDF writer (pdftoppm), the changed pixels COMPUTED (a diff, nothing drawn by hand) = the moved wall only.
+- **PQ badge: CUT from the action** — the badge renders only in the Team panel of an ENROLLED team device, which needs a live relay team; staging one headless
+  is not possible without faking the roster. Its witness (W-PQ-BADGE 4/0) is green, so it counts on the "after" chart's Collaboration bar only.
+| # | beat | picture | voice (one line, ≤ 1 number) | rests on |
+|---|---|---|---|---|
+| 0a | the map | push along the converging Force lines | F: "Five beaches, one plan. Can many hands work on one model like that?" | §COMMONS |
+| 0b | title + morph | title over the map → the Force line → take V's model axis | — | §FILM_ARROW, §FILM_MORPH_TARGET |
+| 1 | chart BEFORE | the Part V chart, orange = "the landing's objectives" | M: "The objectives: coordination, drawings, and the way back from drawings." | revit_gap_chart.py ROWS |
+| 2 | CH 1 THE ALLIES | card | — | — |
+| 3 | V BCF | import → card → view restored → export | M: "Another tool's issues come in, and go back out whole." | V.BCF |
+| 4 | V clash diff | v2 opens → NEW · RESOLVED · STILL OPEN | F: "A new version re-runs the clashes: new, resolved, still open." | V.DIFF |
+| 5 | M IDS | report → failing row → selected | M: "The client's rules check the model, and agree with the reference checker." | M.IDS |
+| 6 | CH 2 THE DRAWINGS | card | — | — |
+| 7 | M sheet | 1:50 → Compose → PDF; then the PDF itself | F: "Views at their scales on one sheet, the title block from the model, a vector PDF." | M.SHEET |
+| 8 | M Find on… | Palette → door 900 x 2100 → NBS | M: "Find on opens a public library's own page." | M.FIND |
+| 9 | CH 3 THE LANDING | card | — | — |
+| 10 | R drawings → model | the sheets opened, Convert, the model | F: "Drawings in. A model out." | R.CONVERT |
+| 11 | R class by class | card: the witness's rows, all PASS | M: "Back to drawings, compared class by class: all pass." | R.RT |
+| 12 | R second lap | before / after, the computed diff | F: "Move one wall: only its line moves." | R.LAP |
+| 13 | honest | Clinic ~98% (walls 989/1012, doors 243/250, the rest named) · PDF lap not covered · every other row keeps its gap | M: "The clinic reaches about ninety-eight percent; what is left is named." | W-ROUNDTRIP-CLOSED Clinic rows |
+| 14 | chart AFTER | re-rendered; orange → blue only where its witness is green here | M: "The front moves." + the computed % (one number) | prewit logs |
+| 15 | teaser | "Part VII: the vault" | F: "Next: the vault." | — |
+| 16 | trial + last | "Still on trial" · credits + the guide pages | M: "Still on trial. Testers are welcome." | house style |
+
+## PART VI BUILD RESULT v1 (2026-12-14; scripts + logs `scripts/film_long_march_p6/`, film NOT in git)
+**Film:** `~/Videos/Revit_The_Long_March_Part_VI_EN_v1_2026-12-14.mp4` (119.1 s, 1920×1080, 24 fps, 21 beats, 6 app beats) + `…_phone.mp4` (1280 wide, 6.1 MB).
+**Recorded against** bim-ootb origin/main `45d57c3b2` (#4047), a detached worktree served from disk. Gate re-run first: see §PART VI STORYBOARD v1 (all green;
+W-ROUNDTRIP-CLOSED Duplex 11/11 rows PASS, Clinic parked).
+**Takes (RTX 4060 via EGL, each alone under the GPU + browser locks; 189 MiB of GPU memory in use before each, no other GPU client):**
+- **V (Viewer, Duplex) 2/0:** BCF: MaximumInformation.bcf + a Duplex issue imported through the real chooser, the card restores its 2 clip planes (≤ 1e-9), Export BCF
+  caught → `bcf_leaves.py`: **265 of 265** leaves of the 2 imported topics equal. Clash diff: v1 391 rows / 373 open, X (an ELEC terminal) moved into wall Y, A moved
+  200 m; v2 opened at the same url → `§CLASH-DIFF new=1 resolved=1 still=372` = the expected sets exactly; panel "NEW 1 · RESOLVED 1 · STILL OPEN 372 · unjudged 18".
+- **M (Modeller, Duplex · ARC.ifc) 3/0:** IDS: of 11 requirements ifctester 0.9.0 judged, **11 the same** (verdict + failing GlobalIds), 0 not checked, 0 different; the
+  failing "material" row selected 39 elements. Sheet: plan 1 at 1:50 → `§SHEET paper=A1 mm=841x594 views=3`; the downloaded PDF is 841 × 594 mm, "1:50" and the
+  model's project long name are text, 0 raster images. Find on…: door + typed "900 x 2100" + NBS Source → ONE window.open(`https://source.thenbs.com/`, _blank,
+  noopener), query "door 900 × 2100 mm", 0 provider requests.
+- **R (the round trip, Duplex) 3/0:** the 9-sheet std2d set made as the witness makes it; Open ▸ DXF + Convert in the page: the page's own convert = node's for every
+  class and opening kind (walls 127 pieces, slabs 6, footings 7, roof 1, stair flights 2, door openings 14, window openings 24); the page adds 14 door + 22 window
+  bodies from the project library (its own OCI bucket, 31 requests: the only outside host). W-ROUNDTRIP-CLOSED re-run INSIDE the take: Duplex 11/11 PASS. Second lap:
+  moveArm PASS (`wall_entities_moved=2 unchanged=894 other_changed=0`); our PDF writer's before / after sheets differ in one computed box (3,467 px at 72 dpi).
+**Opening:** the West Point map 54 (`§COMMONS` PASS, sha1 78a1c1c2… = the API's); `§FILM_ARROW` tail (560, 299) / head (582, 445), each on a printed-blue pixel (1.0 / 0.0
+px snap; the mid pick snapped 7.3 px onto the dashed line); push 40 px/s at zoom 2.0 (the map is 1265 px wide), north up; at the morph's start the Force line's head is
+exactly on take V's model base (`§MORPH_ARROW` [960, 567] = [960, 567]).
+**The chart:** BEFORE = Part V's (~48%, orange = "the landing's objectives"); AFTER re-rendered by `revit_gap_chart.landed(green)`: green read from THIS machine's gate
+logs, every named witness green → Drawings & sheets 60 → 85, Collaboration 50 → 65, Exchange with Revit 45 → 50 (W-ROUNDTRIP-CLOSED, Duplex rows only) → **~55%**.
+**Film checks (`logs/film_checks.log`):** D1 PASS (6 app beats ≤ 6 s) · D2 PASS · K2 PASS (2 typed runs) · ASR PASS 14/14 · FLICKER PASS · decode 0 · black none ·
+SILENCE PASS (longest on app beats 1.76 s, beat 10) · cards overflow 0 · OUTLIER 3 frames at 35.25 s (beat 5: the cut from the IDS report to the selection).
+**Cut / changed against the storyboard (and why):**
+- **The PQ two-locks badge: CUT from the action** (storyboard note): it shows only in the Team panel of an enrolled team device (a live relay team); not stageable
+  headless without faking the roster. W-PQ-BADGE 4/0 green counts on the AFTER chart's Collaboration bar.
+- **"Regenerate on edit"** is shown through the second lap (the same moveArm as W-SHEET-GRADE R1), not as a separate sheet beat.
+- Beat 10's voice "Drawings in. A model out." → "Drawings go in, and out comes a model." (D2 one sentence; and fills the beat, SILENCE).
+- Take R's first CONVERT judge (page inserts = node els) was MY wrong equivalence (the page merges wall pieces into bodies and adds library door / window bodies);
+  replaced by the page's own convert output (state.gate.R) vs node's, re-recorded, PASS.
+**FINDINGS (for the coordinator, not app defects):** (1) 2 Duplex window openings (the roof skylights) get no library body in the page (22 bodies for 24 openings);
+the witness's position match counts openings, so W-ROUNDTRIP-CLOSED stays green. (2) The title block's model values include the public sample's author user name
+(from the IFC's owner history); the film shows the sheet too small to read.

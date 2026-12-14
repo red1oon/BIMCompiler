@@ -1,0 +1,16 @@
+§CARD title_rgba voiced=False
+§CARD ch_CH1 voiced=False
+§CARD ch_CH2 voiced=False
+§CARD ch_CH3 voiced=False
+§CARD_FRONT stage=before now=48.4 target=55.1 rows=9 orange_rows=3 moved=[]
+§CARD front_before voiced=True
+§CARD_FRONT stage=after now=55.1 target=55.1 rows=9 orange_rows=0 moved=['Drawings & sheets', 'Exchange with Revit', 'Collaboration']
+§CARD front_after voiced=True
+§CARD sheetpdf voiced=False
+§CARD rt voiced=True
+§CARD lap voiced=True
+§CARD honest voiced=True
+§CARD teaser voiced=True
+§CARD trial voiced=True
+§CARD last voiced=False
+§CARDS_VERDICT PASS overflow=0

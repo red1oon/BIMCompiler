@@ -1,0 +1,25 @@
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_MACHINE {"cpu":"13th Gen Intel(R) Core(TM) i5-13500HX","gpu":"NVIDIA GeForce RTX 4060 Laptop GPU","ram_gb":31,"chrome":""} chrome=Chrome/147.0.7727.57
+§FILM_MORPH_TARGET axisPx=[[960,488.2],[960,567]] (the model's top centre → base centre, element boxes, projected by the page camera) cam=[48,64,48]
+§FILM_TRACK world_speed=0 m/s; px_per_s=[0,0] (the Viewer camera holds still)
+§TAKE_CLOCK V node=1797258874.581 firstFrameTs=1797258874.599
+§TAKE_MARK V open_view t=1797258876.705 {"axisPx":[[959.9999999999999,488.2085979152011],[959.9999999999999,566.9803183089833]]}
+§TAKE_MARK V bcf_start t=1797258877.621
+§TAKE_MARK V bcf_imported t=1797258879.421 {"lines":["§BCF_IMPORT file=Duplex_issue.bcfzip version=2.1 topics=1 comments=0 viewpoints=1 persp=1 ortho=0 nocam=0 snapshots=0 sel=0 sel_resolved=0 sel_unresolved=0 vis_exc=0 vis_exc_resolved=0 problems=0 repl","§BCF_IMPORT file=MaximumInformation.bcf version=2.1 topics=2 comments=4 viewpoints=3 persp=1 ortho=0 nocam=1 snapshots=1 sel=5 sel_resolved=0 sel_unresolved=5 vis_exc=5 vis_exc_resolved=
+§TAKE_MARK V bcf_shown t=1797258883.608 {"restore":"§BCF_RESTORE topic=7a3e9c10-3333-4c4d-8e5f-6a7b8c9d0e1f sel=0/0 vis=true:0/0:all clip=2 clipApplied=2 color=2:3/3 cam=persp pos_ifc=19.298819,-23.941021,12.252159 dir_ifc=-0.639602,0.639602,-0.426401 ","planes":2}
+§TAKE_MARK V bcf_exported t=1797258885.609
+§TAKE_V_BCF import=§BCF_IMPORT file=MaximumInformation.bcf version=2.1 topics=2 comments=4 viewpoints=3 persp=1 ortho=0 nocam=1 snapshots=1 sel=5 sel_resolved= | §BCF_IMPORT file=Duplex_issue.bcfzip version=2.1 topics=1 comments=0 viewpoints=1 persp=1 ortho=0 nocam=0 snapshots=0 sel=0 sel_resolved=0 s | restore=§BCF_RESTORE topic=7a3e9c10-3333-4c4d-8e5f-6a7b8c9d0e1f sel=0/0 vis=true:0/0:all clip=2 clipApplied=2 color=2:3/3 cam=persp pos_ifc=19.298819,-23.941021,12.2521 planes=2 | export bytes=211432 leaves 265/265 over 2 topics
+  ✅ V BCF MaximumInformation.bcf + a Duplex issue imported through the real chooser; the Duplex card restores its 2 clip planes (≤ 1e-9); Export BCF: 265 of 265 leaves of the 2 imported topics equal (bcf_leaves.py)  {"planesOk":true,"X":265,"N":265}
+§TAKE_V_VERDICT BCF=PASS
+§TAKE_V_DIFF v1 rows=391 open=373 A=2OrWItJ6zAwBNp0OUxK$Dv (pair 2O2Fr$t4X7Zf8NOew3FNtn|2OrWItJ6zAwBNp0OUxK$Dv) X=29iJ3Qorb7pw3KGs9fdkw3 (IfcFlowTerminal) into Y=2O2Fr$t4X7Zf8NOew3FNqI
+§TAKE_MARK V v2_open t=1797258886.546
+§TAKE_MARK V diff_panel t=1797258890.348
+§TAKE_MARK V diff_shown t=1797258892.959 {"counts":"NEW 1 · RESOLVED 1 · STILL OPEN 372 · unjudged 18","panel":{"x":16,"y":70,"w":360,"h":180},"still":372}
+§TAKE_V_DIFF §CLASH-DIFF model=Ifc2x3_Duplex_Federated from=5dbd8cac9e92 to=6ac438c9201d new=1 resolved=1 still=372 unknown=18 rulesChanged=0 | counts="NEW 1 · RESOLVED 1 · STILL OPEN 372 · unjudged 18" expected new=1 resolved=1 still=372
+  ✅ V DIFF opening v2 re-ran the clashes by itself; NEW = {X|Y}, RESOLVED = {A|B}, STILL OPEN = v1 open − {A|B} (set equality); the counts shown  {"n":["29iJ3Qorb7pw3KGs9fdkw3|2O2Fr$t4X7Zf8NOew3FNqI"],"r":["2O2Fr$t4X7Zf8NOew3FNtn|2OrWItJ6zAwBNp0OUxK$Dv"],"s":372}
+§TAKE_V_VERDICT DIFF=PASS
+§TAKE_V_OUTSIDE requests=0 hosts=[]
+§TAKE_V_ERRORS page=0 
+§TAKE V frames=74 span_s=16.1 marks=8 keys=0
+§TAKE_V_RESULT 2 PASS / 0 FAIL
+exit=0

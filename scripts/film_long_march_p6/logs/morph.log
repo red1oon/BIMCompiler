@@ -1,0 +1,5 @@
+§FILM_ARROW pick tail (560,300) → blue pixel (560, 299) at 1.0 px (83 blue px around it)
+§FILM_ARROW pick mid (571,380) → blue pixel (578, 378) at 7.3 px (65 blue px around it)
+§FILM_ARROW pick head (582,445) → blue pixel (582, 445) at 0.0 px (86 blue px around it)
+§FILM_ARROW tail=(560, 299) head=(582, 445) vector=(22,146) length=148 map px direction=81.4° (image axes, y down: rightward, down 81.4°)
+§FILM_MORPH Force line 148 map px at zoom 2.00 → 295 screen px; push 40 px/s along it (fixed: take V's camera is still); target = take V's model axis [960, 488.2] → [960, 567], 120 points each
