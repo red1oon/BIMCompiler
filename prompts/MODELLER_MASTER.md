@@ -303,6 +303,28 @@ resume."*)**
   - **Part VI Normandy** (next): only the items in build now (SPEC_COORDINATION, SPEC_SHEETS, W-ROUNDTRIP-CLOSED); a WIN is claimed ONLY on the closed
     2D → 3D → 2D round trip once green; every other row keeps its gap; Blitzkrieg's done items are not reused. **Part VII** = the vault.
   - The WE LEAD rows above are standing facts for the lane, not win claims for these two films.
+  **▶ NEXT SESSION 2026-12-15 — Part VII "the vault": the WORK PLAN (code first, film after; owner: "Update for new session. List down what work is planned for Vault film").**
+  Theme notes stand (heist-film insider; the WWII secret-in-the-box link is THEMATIC ONLY, technical secret, nothing about Autodesk or any real person;
+  publicity still under its 5 conditions; a CC vault photo → two-keys illustration → the real post-quantum evidence; house rule: highlights only).
+  **Route (owner 2026-12-14):** "recreating our content route to avoid license issue" — our OWN content, no Revit run unless the owner has read the
+  licence (§REVIT-VAULT-STUDY: the SDK "competitive analysis" clause). Code to build, in order (each spec → RED → build → witness → PR):
+  1. **Write the content-route spec** (none exists yet): our own family library = harvested from open / own models + the BOM recipe + the yellow ladder +
+     cited conventions; what a "family" record holds; how a user's own library enters; provenance per entry.
+  2. **"Add types from a file"** (⛔ today; SPEC_PALETTE_LIBRARY §3a has the measured facts): a file-DB door / window reader + a frame-box placement record.
+  3. **Raise the accuracy score** (the vault's payoff scene): today's held-out census misses at scale (Hospital doors 32 / 1,286, SampleCastle 166 / 488).
+     Measure WHY per class first (frame bands, glazing, leaf splits), add rule kinds / conventions with citations, re-run the census. The film shows
+     the mismatch count falling — only what is measured.
+  4. **Family depth Revit has and we lack** (pick by the census): formulas between parameters, visibility (yes / no) switches, nesting via BOM recursion,
+     round parts (a diameter rule; DXF2BIM `parametric(profile, params)` entries).
+  5. **The defence beat's evidence:** re-run W-PQ-KEMKEY / W-PQ / W-PQ-BADGE on the recording machine; a real team session if the badge is to be shown.
+  6. **Then the film**, with its storyboard written first; Part VI v3's lessons apply (fit ≥ 60 %, step bar, menu calls, holds ≥ 2 s, splice for fixes).
+  **Not vault — the modelling pipeline (no Revit needed, buildable now; owner asked "is curved gap etc with Revit also or can be included in
+  pipeline?" → PIPELINE):** doors / windows into curved (arc) walls (refused `target-curved` today); joins for rotated / arc walls and three-way corners;
+  T-trim (J makes an L only); offset of slabs / roofs; non-convex roofs; stairs and curtain walls (SPEC_PALETTE_LIBRARY P7, stair rails along the slope);
+  the opened-storey level move (decided, not built); Clinic round-trip residuals (SPEC_SHEETS §10.39); the 4-view sheet on A1; the first-click
+  clipping stall in the Viewer clash panel (prepare clipping when the panel opens); `rule_checklist.js` zoom (same bug as #4048, unmeasured);
+  re-shoot the stale guide pictures (ModellerGuide: wall / slab / roof / room / wall-copy panels).
+  **Films state:** Part IV, Part V v3, Part VI v3 (phone, 2:19: the app's own clash fly-in + two 2 s holds) BUILT.
   **▶ QUEUE EMPTY 2026-12-14 night.** Sheet polish BUILT (live v445): dimension text no longer overlaps (#4042 + std2d.py #1942), SLAB EDGE note wraps (#4043),
   ISO 5457 centring marks + grid reference (#4044), title block from the ERP Export Register JSON by file SHA-256 (#4045), foundation cut switch in the
   2D panel (#4046); guide #1942 #1944 published. Open: the 4-view sheet still needs A0 (the section is 18.3 mm too wide for A1's column; coordinator's

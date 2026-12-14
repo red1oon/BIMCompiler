@@ -10,6 +10,7 @@ Read the log after every run.
 
 ## ▶ RESUME HERE — "resume film" (2026-12-15: Part VI "Normandy" **v3 SPLICED (phone only)**, awaiting red1's viewing; v1 + v2 kept)
 **Part VI v3 is a SPLICE of v2** (`~/Videos/Revit_The_Long_March_Part_VI_EN_v3_2026-12-15_phone.mp4`, 2:19, phone only): beat 3 re-taken on the app's own pair view (bim-ootb #4048), 2 s holds at 0:13 and 0:45; every film check PASS + the new SPLICE check; builder `scripts/film_long_march_p6v3/`; record: §PART VI BUILD RESULT v3 at the end of this file. v2 status, kept:
+**▶ Part VII work plan + the pipeline list for the next session: MODELLER_MASTER "▶ NEXT SESSION 2026-12-15". Part VI v3 (phone, 2:19) BUILT, record §PART VI BUILD RESULT v3.**
 **Part VI v2 is BUILT** (`~/Videos/Revit_The_Long_March_Part_VI_EN_v2_2026-12-15.mp4` + `_phone`, 2:15, takes V 4/0 · M 4/0 · R 3/0, every film check PASS incl. FIT + GHOST; builder `scripts/film_long_march_p6v2/`; record: §PART VI BUILD RESULT v2 at the end of this file). Next film = Part VII, the vault. Earlier status, kept:
 **Owner on v1, verbatim:** *"The film is a bit crude, Duplex was too small on canvas, not clear how the clashes appear. No clear also where the 2D comes from. It be good
 if some frames on menu calls, can be quick to just give some idea. Ideally a flow that I can follow comfortably."* The v1 builder stopped here (context); a fresh builder
