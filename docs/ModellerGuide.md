@@ -1346,6 +1346,10 @@ can search and copy it), and a 1 m wall at 1:50 measures exactly 20 mm on the pr
 sheet as one drawing in paper millimetres, which any DXF viewer shows the same way (the per-view DXF set in the .zip stays in model
 millimetres, for CAD work and for re-import).
 
+**Dimension values** stand just above their dimension line and run along it (the left and right strings read sideways), so the
+strings beside each other never print over one another. A value too long for its own short piece is moved off the line and slid
+along it until it is clear of every other value, at any scale.
+
 ![The downloaded PDF sheet: two plans at 1:50, an elevation and the section at 1:100, the ISO frame and the title block](img/modeller/sheet-pdf.png)
 
 **After an edit**, export again: the sheet you composed comes back (same paper, scales, positions and title block), so only what you
