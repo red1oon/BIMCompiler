@@ -30,7 +30,7 @@ One project, four places. Each hands the next the same project:
 1. **The model becomes a Project Order.** In the Modeller or Viewer, select parts and send them: the order's phases and cost lines are
    the model's own, and the order is keyed by the model's name. A second send adds nothing.
 2. **Drawings and model files are filed against the project: BIM Document.** A *deliverable* sits under one task of the project, with a
-   **revision** and a state: **Draft**, **Issued for review**, **Issued for construction**, **Superseded**. Issuing a newer revision for
+   **revision** and a state: **Draft**, **Issued for review**, **Issued for construction**, **Superseded**, shown by their ISO 19650 names (see the table below). Issuing a newer revision for
    construction makes the older one Superseded; an older revision cannot be issued after a newer one. The Project window shows, per task
    and phase, how many deliverables are issued for construction.
 3. **The register decides what a walker may read.** The project's register (every deliverable at its latest revision, plus the superseded
@@ -84,7 +84,7 @@ planned yet. Since 2026-11-12 *Project Health* also never reads Green while a ph
 | Project, Phase, Task | Where the deliverable sits. The task is required |
 | Deliverable no | The sheet or model number. Revisions of one deliverable share it |
 | Revision | A number. The highest revision is the current one |
-| Document status | Draft (DR), Issued for review (IP), Issued for construction (CO), Superseded (RE) |
+| Document status | Shown by the **ISO 19650** state and the UK suitability code: **Work in progress (S0)** = Draft (DR), **Shared - S3 Suitable for review and comment** = Issued for review (IP), **Published - A Authorized and accepted** = Issued for construction (CO), **Archive (superseded)** = Superseded (RE). The stored codes DR / IP / CO / RE do not change; the firm's own word stays in the list's description. Source: UK BIM Framework, *Guidance Part C* (ed. 1, 2020), Figure 2 (= ISO 19650-1 Figure 10) and Table 2 (= the UK National Annex to ISO 19650-2, Table NA.1). The code says "A" without a stage number because a deliverable does not record its stage |
 | Superseded by | Set on the older revision when a newer one is issued for construction |
 | Discipline, File kind | What the sheet covers (for example architecture, structure, services) and its format (IFC, DXF, ...) |
 | Attachment `sha256` | The fingerprint of the attached file, so a register row can be checked against the file it names |

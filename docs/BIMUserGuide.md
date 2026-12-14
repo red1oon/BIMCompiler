@@ -349,6 +349,11 @@ the **Navigate** drawer (key **L**).
   [Viewer Features](#viewer-features); **Fly Tour** is there too.
 - **Clash Matrix** (key **C**) opens the clash-detection engine (discipline-pair grid, tolerance, Review /
   Resolve / Accept status, HTML + CSV export) — full coverage: **[Clash Detection guide](CLASH_DETECTION.md)**.
+  **↻ Re-run** in its title bar runs every clash rule on the whole building (box test, then the exact shape test) and keeps the
+  result on this device. When you later open a **new version** of the same building, the run repeats by itself and a panel lists the
+  clashes **NEW** in this version, **RESOLVED** since the last one, and **STILL OPEN**, matched by the elements' GlobalIds; click a pair
+  to fly to it, or **BCF** to export them as BCF issues (resolved ones with the status *Resolved*). A building on which you never ran
+  clashes costs nothing on open.
 - **Time Machine** (key **T**) opens the 4D construction timeline — author a schedule, play it back,
   try a What-if slip, share a `?tm=play` link. On a large building (100K+ elements), a box-cube pill
   in the panel header trims GPU cost by rendering already-built-but-out-of-view elements as lightweight
@@ -813,6 +818,17 @@ element, then 📸 Snag*: the **Snag** button shows on an element's card only wh
 Camera (the mobile tool described under **Mobile-only** below).
 
 *Written from the tool's own help text and code header, 2026-11-17. No screenshot yet.*
+
+#### BCF from another tool, and back
+
+**Import BCF** (next to Export BCF) reads a `.bcf` / `.bcfzip` that another tool wrote (BCF 2.0, 2.1 or 3.0): one issue per topic. A
+click on an imported issue restores its view: the camera, the selected elements, what is hidden, the **section planes** the other
+person set, and the **colours** they gave to elements (an element the open building does not hold is counted, never guessed). When
+you **Export BCF** again, an imported issue goes back exactly as it came — the same issue (Topic Guid), title, author, dates, every
+comment and view — with only what you changed here: marking it *Fixed* writes the BCF status *Resolved* and the modified date. Their
+tool therefore updates its own issue instead of creating a new one. Every number in the file is in the model's coordinates (metres).
+
+*Written from the code and the witness W-BCF-ROUNDTRIP, 2026-12-14. No screenshot yet.*
 
 <a id="send-to-hq"></a>
 #### Send to HQ, and the HQ view
