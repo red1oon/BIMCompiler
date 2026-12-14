@@ -21,8 +21,8 @@ function dueRule(st, now, env) {
   if (st.last_completed && now - st.last_completed < DAY && !process.env.NIGHTLY_BREAK_24H) return { go: false, why: 'last completed ' + ((now - st.last_completed) / H).toFixed(1) + ' h ago (< 24 h)' };
   if (st.postpone_until && now < st.postpone_until) return { go: false, why: 'postponed until ' + iso(st.postpone_until) };
   if (env.load > env.cpus / 2) return { go: false, why: 'load ' + env.load.toFixed(1) + ' > ' + env.cpus / 2 + ' (half the CPUs)' };
-  if (env.claude) return { go: false, why: 'a Claude Code session is open' };
-  if (st.last_claude_seen && now - st.last_claude_seen < IDLE) return { go: false, why: 'a Claude Code session closed ' + Math.round((now - st.last_claude_seen) / 60e3) + ' min ago (< 20)' };
+  if (env.claude) return { go: false, why: 'a Claude Code session is active' };
+  if (st.last_claude_seen && now - st.last_claude_seen < IDLE) return { go: false, why: 'Claude Code went idle ' + Math.round((now - st.last_claude_seen) / 60e3) + ' min ago (< 20)' };
   return { go: true, why: 'due' };
 }
 // ── N2 + N3 the selection: pure ──
@@ -85,13 +85,30 @@ function noticeRule(st, now, running) {
   const due = !st.last_completed || now - st.last_completed >= DAY, postponed = st.postpone_until && now < st.postpone_until;
   if (due && !postponed && st.asked !== (st.last_completed || 0)) {
     const ago = st.last_completed ? ((now - st.last_completed) / H).toFixed(0) + ' h ago' : 'never';
-    return { text: 'Regression run (§NIGHTLY) is DUE (last completed ' + ago + '). Ask the owner ONCE, in one line: how long to postpone (e.g. "postpone 6h" / "postpone 2d"), or let it start when every Claude Code terminal has been closed for 20 min. On their answer run: node ' + path.join(HERE, 'nightly.js') + ' postpone <n>h|<n>d', set: { asked: st.last_completed || 0 } };
+    return { text: 'Regression run (§NIGHTLY) is DUE (last completed ' + ago + '). Ask the owner ONCE, in one line: how long to postpone (e.g. "postpone 6h" / "postpone 2d"), or let it start when every Claude Code terminal has been idle for 20 min (open terminals are fine). On their answer run: node ' + path.join(HERE, 'nightly.js') + ' postpone <n>h|<n>d', set: { asked: st.last_completed || 0 } };
   }
   return { text: '', set: {} };
 }
 
 // ── the machine side ──
-function claudeOpen() { try { return sh('pgrep -x claude || true').split('\n').filter(Boolean).length > 0; } catch (e) { return false; } }
+// §NIGHTLY-IDLE (owner 2026-12-14: terminals stay open while the owner sleeps; they sit idle): a Claude Code session counts only when it is ACTIVE.
+// Active = a session transcript, or a background agent / task output, written within IDLE, or the shared browser / GPU lock held by someone.
+const ACT_DIRS = () => (process.env.NIGHTLY_ACTIVITY_DIRS || [path.join(HOME, '.claude', 'projects'), '/tmp/claude-' + process.getuid()].join(':')).split(':');
+const BROWSER_LOCK = process.env.NIGHTLY_BROWSER_LOCK || ('/tmp/claude-' + process.getuid() + '/browser.lock');
+const GPU_LOCK = process.env.NIGHTLY_GPU_LOCK || ('/tmp/claude-' + process.getuid() + '/gpu.lock');
+function lockHeld(f) { if (!fs.existsSync(f)) return false; try { sh('flock -n ' + JSON.stringify(f) + ' true'); return false; } catch (e) { return true; } }
+function claudeActive(idleMin) {
+  const m = Math.max(1, Math.round((idleMin || IDLE / 60e3)));
+  for (const d of ACT_DIRS()) {
+    if (!fs.existsSync(d)) continue;
+    let hit = '';
+    try { hit = sh('find ' + JSON.stringify(d) + ' -maxdepth 6 \\( -name "*.jsonl" -o -name "*.output" \\) -mmin -' + m + ' -print -quit 2>/dev/null || true'); } catch (e) { hit = ''; }
+    if (hit) return { active: true, why: 'Claude Code activity < ' + m + ' min (' + path.basename(hit) + ')' };
+  }
+  if (lockHeld(BROWSER_LOCK)) return { active: true, why: 'browser lock held' };
+  if (lockHeld(GPU_LOCK)) return { active: true, why: 'GPU lock held' };
+  return { active: false, why: '' };
+}
 function lockInfo() { const l = rd(LOCK(), null); if (!l) return null; try { process.kill(l.pid, 0); return l; } catch (e) { return null; } }
 function conf() { const c = rd(CONF, null); if (!c) throw new Error('§NIGHTLY no private config at ' + CONF); return c; }
 function hashSet(p) {   // content hash of every file under a set (a file or a folder)
@@ -103,12 +120,13 @@ function log(f, s) { fs.appendFileSync(f, s + '\n'); }
 
 function cmdDue() {
   fs.mkdirSync(DIR, { recursive: true });
-  const st = rd(STATE(), {}), now = Date.now(), claude = claudeOpen();
+  const st = rd(STATE(), {}), now = Date.now(), act = claudeActive(), claude = act.active;
   if (claude) { st.last_claude_seen = now; wr(STATE(), st); }
   const r = dueRule(st, now, { locked: !!lockInfo(), load: os.loadavg()[0], cpus: os.cpus().length, claude: claude });
-  log(path.join(DIR, 'due.log'), iso(now) + ' §NIGHTLY_DUE ' + (r.go ? 'yes' : 'no ' + r.why));
+  log(path.join(DIR, 'due.log'), iso(now) + ' §NIGHTLY_DUE ' + (r.go ? 'yes' : 'no ' + r.why + (act.why ? ' [' + act.why + ']' : '')));
   if (!r.go) return;
-  const child = cp.spawn(process.execPath, [path.join(HERE, 'nightly.js'), 'run'], { detached: true, stdio: 'ignore' }); child.unref();
+  fs.mkdirSync(path.dirname(BROWSER_LOCK), { recursive: true });
+  const child = cp.spawn('flock', ['-n', BROWSER_LOCK, process.execPath, path.join(HERE, 'nightly.js'), 'run'], { detached: true, stdio: 'ignore' }); child.unref();
 }
 
 function prepWorktree(repoDir, wt, ref) {
@@ -229,7 +247,12 @@ function selftest() {
   ok('N1b', !due({ last_completed: now - 25 * H, postpone_until: now + H }).go, 'postponed -> no start');
   ok('N1c', !due({ last_completed: now - 25 * H }, { locked: true }).go, 'locked -> no start');
   ok('N1d', !due({ last_completed: now - 25 * H }, { load: 15 }).go, 'load > half the CPUs -> no start');
-  ok('N1e', !due({ last_completed: now - 25 * H }, { claude: true }).go && !due({ last_completed: now - 25 * H, last_claude_seen: now - 5 * 60e3 }).go, 'a Claude session open, or closed 5 min ago -> no start');
+  ok('N1e', !due({ last_completed: now - 25 * H }, { claude: true }).go && !due({ last_completed: now - 25 * H, last_claude_seen: now - 5 * 60e3 }).go, 'a Claude session active, or active 5 min ago -> no start');
+  { const td = fs.mkdtempSync(path.join(os.tmpdir(), 'nact-')), f = path.join(td, 's.jsonl'); fs.writeFileSync(f, '{}');
+    const save = process.env.NIGHTLY_ACTIVITY_DIRS; process.env.NIGHTLY_ACTIVITY_DIRS = td;
+    const fresh = claudeActive(20).active; const old = new Date(Date.now() - 40 * 60e3); fs.utimesSync(f, old, old); const stale = claudeActive(20).active;
+    if (save === undefined) delete process.env.NIGHTLY_ACTIVITY_DIRS; else process.env.NIGHTLY_ACTIVITY_DIRS = save; fs.rmSync(td, { recursive: true, force: true });
+    ok('N1g', fresh && !stale, 'a transcript written now -> active; the same file 40 min old (terminal open but idle) -> idle'); }
   ok('N1f', due({ last_completed: now - 25 * H, last_claude_seen: now - 25 * 60e3 }).go && due({}).go, 'all clear (or never run) -> start');
   const reg = [{ id: 'chain', core: true, inputs: ['SHED'] }, { id: 'cost', core: true, needs: ['chain'] }, { id: 'nl', }, { id: 'mod' }, { id: 'eight', weekly: true, core: true }];
   const map = { nl: ['ootb:viewer/nlp.js', 'ootb:viewer/tests/witness_nlp_theme.js'], mod: ['ootb:modeller/'] };
