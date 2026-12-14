@@ -808,6 +808,7 @@ only 79 px of 1080 (`§FILM_MORPH_TARGET` [960,488]→[960,567]); the Modeller's
 |---|---|---|---|---|---|---|
 | 0 | map | — | push along the Force lines (v1 §FILM_ARROW), title, morph onto the step bar then the fitted Duplex | — | F: the five-beaches question (v1) | §COMMONS |
 | 1 | chart BEFORE | — | v1 card | — | v1 line | ROWS |
+| 1b | **NEW SINCE PART V** card (owner, below) | — | the 5 groups typed on one by one | held ≈ 1 s per line + 2 s | M: "Here is what is new since Part Five." | each line's witness green in prewit |
 | 2 | ① coordinate: a new version | clash matrix ↻ ("Clashes ▸ ↻ Re-run") on v1 | v2 opens (the moved copy, same url), the re-run runs | the diff list with NEW / RESOLVED / STILL OPEN badges; caption "1 new, 1 resolved" | F: "A new version comes in; the clashes are run again." | V.DIFF (v1 rule) |
 | 3 | ① the NEW clash, close | click the NEW row in `#clash-diff-panel` | camera FLIES from the list row to the pair, its two elements tinted (X the moved ELEC terminal, Y the wall) | held close-up, caption "new: a terminal inside a wall" (from the two ifc_class of the pair) | M: "This one is new: something now sits inside a wall." | V.DIFF + assert the pair's two guids are the tinted / selected ones and both inside the fitted view (§FILM_FIT on the pair box) |
 | 4 | ① the issue goes out and back | Issues ▸ Export BCF (path chip) | the BCF re-imported (the round trip of v1) | SIDE BY SIDE: the title + the comment as sent / as read back (from `bcf_leaves.py` of the two files, equal), caption "same title, same comment" | F: "The issue goes out, and comes back the same." | V.BCF (v1) + title/comment leaf equality shown |
@@ -817,6 +818,7 @@ only 79 px of 1080 (`§FILM_MORPH_TARGET` [960,488]→[960,567]); the Modeller's
 | 8 | ④ bring drawings back | Open ▸ DXF (the 9 sheets) | Convert | split: the rebuilt model next to the original (both fitted, same 3/4 camera); then a CLASS CHECKLIST ticking green one row at a time (walls, doors, windows, slabs, roofs, grid, footings, levels, stairs) read from the take's own §TAKE_R_RT rows | F: "Drawings back in: the model again, class by class, all pass." | R.CONVERT + R.RT (v1) |
 | 9 | ④ the second lap | (move tool on one wall — or the witness's moveArm shown as the sheet) | one wall +0.5 m | the sheet before / after, ONLY the moved line highlighted (the v1 computed pixel diff) | M: "Move one wall: only its line moves." | R.LAP (v1) |
 | 10 | ⑤ libraries | Palette ▸ Find on… | door, "900 x 2100" typed (keys), NBS Source | the link-out chip "opens the library's own page"; caption | M: v1 line | M.FIND (v1) |
+| 10b | **NEW SINCE PART V — closed** | — | the same list again, a ✓ on each group the film DEMONSTRATED (coordination, drawings, the way back, libraries; "everyday tools" shown only through the chart's Modelling bar, so no ✓ unless a beat shows it) | held to read | one line, e.g. F: "The whole list, closed." (only if every ✓ group was asserted in its take) | the takes' verdicts |
 | 11 | honest card | — | v1 card (Clinic ~98 %, PDF lap, every other row keeps its gap) | — | v1 line | Clinic rows |
 | 12 | chart AFTER | — | v1 card (~55 %) | — | v1 line | green |
 | 13–15 | teaser · trial · last | v1 cards (credits + guide pages) | | | | |
@@ -826,3 +828,14 @@ only 79 px of 1080 (`§FILM_MORPH_TARGET` [960,488]→[960,567]); the Modeller's
 **v1 lessons for the v2 builder:** (1) never edit `build.sh` while it runs (bash reads it as it goes); (2) the take R page convert differs from node's `out.els` by
 design (wall pieces merged into bodies, library door / window bodies) — judge `DxfImportUI.state.gate.R` against node, as v1's take R does; (3) `logs/` is git-ignored:
 `git add -f` the logs, as Parts V / VI did; (4) the Modeller's DXF library loads from the project's own OCI bucket (31 requests in take R) — the only outside host.
+**NEW SINCE PART V card (owner 2026-12-14, verbatim: *"And those new done items, a proper listing be good. Tell me if I may have missed it"* — v1 had no such
+listing; the owner missed nothing).** Right after the BEFORE chart; typed on group by group in house style (as Part V's progress card), one plain line each; no PR
+numbers, no algorithm names; held ≈ 1 s per line + 2 s:
+- **Coordination:** issues go out and come back whole · clashes tracked per version · the model checked against the client's rules · each device shows its two locks
+  (W-BCF-ROUNDTRIP, W-CLASH-DIFF, W-IDS-APP, W-PQ-BADGE — the badge line stays although its beat is cut: its witness is green)
+- **Drawings:** views at their scales on one sheet · title block from the model · vector PDF (W-SHEET-GRADE, W-E2E-SHEET, W-E2E-SHEET-REGEN)
+- **The way back:** drawings → model → drawings, compared piece by piece (W-ROUNDTRIP-CLOSED, Duplex rows)
+- **Libraries:** "Find on…" opens a public library's own page (W-PALETTE-LINKOUT)
+- **Everyday tools:** mirror · split · offset a copy · floors from separately drawn walls (W-MIRROR, W-SPLIT, W-OFFSET-COPY, W-PICK-JOINED — **add these four to
+  `prewit.sh` and re-run them**; a line whose witness is not green on the recording machine is LEFT OFF the card, never shown)
+Card data from facts.py's green map (extend it with the four new witnesses), never typed. The closing ✓ copy (10b) reads the takes' verdicts.
