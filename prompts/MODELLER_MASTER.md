@@ -303,6 +303,18 @@ resume."*)**
   - **Part VI Normandy** (next): only the items in build now (SPEC_COORDINATION, SPEC_SHEETS, W-ROUNDTRIP-CLOSED); a WIN is claimed ONLY on the closed
     2D → 3D → 2D round trip once green; every other row keeps its gap; Blitzkrieg's done items are not reused. **Part VII** = the vault.
   - The WE LEAD rows above are standing facts for the lane, not win claims for these two films.
+  **▶ STATE UPDATE 2026-12-14 late (supersedes the round-trip / film lines of the block below).** Live modeller v438.
+  - **Closed round trip W-ROUNDTRIP-CLOSED: Duplex ALL PASS** (walls 43/43, doors 14/14, windows 24/24 incl. skylights, slabs 6/6, roofs, grid 7/7,
+    footings 7/7, levels 3/3, stairs 2/2, second lap + lap-2 grid) → **Normandy's one win is earned on Duplex.** Clinic PARKED at walls 989/1012,
+    doors 243/250, every other row PASS; the 30 residuals each carry a measured reason in bim-ootb SPEC_SHEETS §10.39 (need new reader rules: door
+    depth in a curtain-wall band, non-rectangular wall outlines, voids bridged by jambs of different heights, door 1qc5 hosted above the cut).
+    Three Clinic gains were WITNESS corrections (leaf-vs-leaf width, thickness away from openings, §RT_OWN_GAP), each logged by name.
+  - **Easy targets BUILT:** mirror #4032, split #4034, offset-as-copy #4038, pick walls over joined corners #4041, palette "Find on…" #4031 (guide #1941,
+    published). ⛔ "Add types from a file" not built: spec facts in SPEC_PALETTE_LIBRARY §3a (needs a file-DB door / window reader + a frame-box placement).
+  - **Running at this update:** sheet polish (dimension text overlap, SLAB EDGE note, ISO 5457 marks, title block from BIM Document, T/FDN cut switch)
+    + the "sealed ×2" closed-period line.
+  - **Nightly** now runs when terminals are IDLE, not closed (§NIGHTLY-IDLE, WITNESS_INTERFACE_FRAMEWORK; installed).
+  - **Films:** Part V "Blitzkrieg" v3 built; Part VI Normandy material = FILM_REVIT_LONG_MARCH Part VI table; Part VII vault notes recorded.
   **▶ STATE 2026-12-14 (evening) — read this first on "resume modeller".** Live: modeller v428, viewer v2009, erp v1240.
   - **Sheet-grade drawings BUILT** (bim-ootb #4006–#4017, spec `SPEC_SHEETS.md`): views at ISO 5455 scales on one sheet, ISO 7200 title block from the
     model, vector PDF through `common/pdfwriter` (ERP PDFs unchanged), ISO 128 weights, regenerate on edit. Owner go: "Printable is an ok to go now".
