@@ -4463,7 +4463,7 @@ BIM Document (the drawings) is part of Kernel-ERP today; on your own iDempiere i
 <li><strong>The model becomes a Project Order.</strong> In the Modeller or Viewer, select parts and send them: the order's phases and cost lines are
    the model's own, and the order is keyed by the model's name. A second send adds nothing.</li>
 <li><strong>Drawings and model files are filed against the project: BIM Document.</strong> A <em>deliverable</em> sits under one task of the project, with a
-   <strong>revision</strong> and a state: <strong>Draft</strong>, <strong>Issued for review</strong>, <strong>Issued for construction</strong>, <strong>Superseded</strong>. Issuing a newer revision for
+   <strong>revision</strong> and a state: <strong>Draft</strong>, <strong>Issued for review</strong>, <strong>Issued for construction</strong>, <strong>Superseded</strong>, shown by their ISO 19650 names (see the table below). Issuing a newer revision for
    construction makes the older one Superseded; an older revision cannot be issued after a newer one. The Project window shows, per task
    and phase, how many deliverables are issued for construction.</li>
 <li><strong>The register decides what a walker may read.</strong> The project's register (every deliverable at its latest revision, plus the superseded
@@ -4610,7 +4610,7 @@ planned yet. Since 2026-11-12 <em>Project Health</em> also never reads Green whi
 </tr>
 <tr>
 <td>Document status</td>
-<td>Draft (DR), Issued for review (IP), Issued for construction (CO), Superseded (RE)</td>
+<td>Shown by the <strong>ISO 19650</strong> state and the UK suitability code: <strong>Work in progress (S0)</strong> = Draft (DR), <strong>Shared - S3 Suitable for review and comment</strong> = Issued for review (IP), <strong>Published - A Authorized and accepted</strong> = Issued for construction (CO), <strong>Archive (superseded)</strong> = Superseded (RE). The stored codes DR / IP / CO / RE do not change; the firm's own word stays in the list's description. Source: UK BIM Framework, <em>Guidance Part C</em> (ed. 1, 2020), Figure 2 (= ISO 19650-1 Figure 10) and Table 2 (= the UK National Annex to ISO 19650-2, Table NA.1). The code says "A" without a stage number because a deliverable does not record its stage</td>
 </tr>
 <tr>
 <td>Superseded by</td>

@@ -1439,6 +1439,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#bcf-from-another-tool-and-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BCF from another tool, and back
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#send-to-hq-and-the-hq-view" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4171,6 +4182,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#bcf-from-another-tool-and-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BCF from another tool, and back
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#send-to-hq-and-the-hq-view" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4814,7 +4836,12 @@ the <strong>Navigate</strong> drawer (key <strong>L</strong>).</p>
 <li><strong>Measure</strong>, <strong>X-Ray / Bbox</strong> and <strong>Section Cut</strong> are covered above, under
   <a href="#viewer-features">Viewer Features</a>; <strong>Fly Tour</strong> is there too.</li>
 <li><strong>Clash Matrix</strong> (key <strong>C</strong>) opens the clash-detection engine (discipline-pair grid, tolerance, Review /
-  Resolve / Accept status, HTML + CSV export) — full coverage: <strong><a href="../CLASH_DETECTION/">Clash Detection guide</a></strong>.</li>
+  Resolve / Accept status, HTML + CSV export) — full coverage: <strong><a href="../CLASH_DETECTION/">Clash Detection guide</a></strong>.
+  <strong>↻ Re-run</strong> in its title bar runs every clash rule on the whole building (box test, then the exact shape test) and keeps the
+  result on this device. When you later open a <strong>new version</strong> of the same building, the run repeats by itself and a panel lists the
+  clashes <strong>NEW</strong> in this version, <strong>RESOLVED</strong> since the last one, and <strong>STILL OPEN</strong>, matched by the elements' GlobalIds; click a pair
+  to fly to it, or <strong>BCF</strong> to export them as BCF issues (resolved ones with the status <em>Resolved</em>). A building on which you never ran
+  clashes costs nothing on open.</li>
 <li><strong>Time Machine</strong> (key <strong>T</strong>) opens the 4D construction timeline — author a schedule, play it back,
   try a What-if slip, share a <code>?tm=play</code> link. On a large building (100K+ elements), a box-cube pill
   in the panel header trims GPU cost by rendering already-built-but-out-of-view elements as lightweight
@@ -5321,6 +5348,14 @@ confirmation. The log is kept in this browser (IndexedDB), not on a server. An e
 element, then 📸 Snag</em>: the <strong>Snag</strong> button shows on an element's card only while a Walk is on, and it opens the Site
 Camera (the mobile tool described under <strong>Mobile-only</strong> below).</p>
 <p><em>Written from the tool's own help text and code header, 2026-11-17. No screenshot yet.</em></p>
+<h4 id="bcf-from-another-tool-and-back">BCF from another tool, and back<a class="headerlink" href="#bcf-from-another-tool-and-back" title="Permanent link">&para;</a></h4>
+<p><strong>Import BCF</strong> (next to Export BCF) reads a <code>.bcf</code> / <code>.bcfzip</code> that another tool wrote (BCF 2.0, 2.1 or 3.0): one issue per topic. A
+click on an imported issue restores its view: the camera, the selected elements, what is hidden, the <strong>section planes</strong> the other
+person set, and the <strong>colours</strong> they gave to elements (an element the open building does not hold is counted, never guessed). When
+you <strong>Export BCF</strong> again, an imported issue goes back exactly as it came — the same issue (Topic Guid), title, author, dates, every
+comment and view — with only what you changed here: marking it <em>Fixed</em> writes the BCF status <em>Resolved</em> and the modified date. Their
+tool therefore updates its own issue instead of creating a new one. Every number in the file is in the model's coordinates (metres).</p>
+<p><em>Written from the code and the witness W-BCF-ROUNDTRIP, 2026-12-14. No screenshot yet.</em></p>
 <p><a id="send-to-hq"></a></p>
 <h4 id="send-to-hq-and-the-hq-view">Send to HQ, and the HQ view<a class="headerlink" href="#send-to-hq-and-the-hq-view" title="Permanent link">&para;</a></h4>
 <p><strong>On the phone: Send to HQ.</strong> At the top of the Issue Log, <strong>📤 Send to HQ</strong> sends the site report to head office: every

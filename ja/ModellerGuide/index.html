@@ -2115,6 +2115,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#check-against-an-ids-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check against an IDS file
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5240,6 +5251,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#check-against-an-ids-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check against an IDS file
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6691,6 +6713,28 @@ viewpoint and the real <code>IfcGuid</code>s of whatever's selected, so the file
 Solibri, BIMcollab, Revit (via plugin), or Trimble Connect — never a synthetic ID that only means
 something inside this app. See <a href="../CLASH_DETECTION/#85-bcf-export-shipped">Clash Detection §8.5</a> for exporting a
 whole batch of detected clashes as one topic set.</p>
+<p>The camera in the file is in the <strong>model's own coordinates</strong> (IFC world, metres, Z up), the frame every other BIM tool reads: the
+Modeller's 3D view already works in that frame, measured against IfcOpenShell on the Duplex sample (12 of 12 elements equal to
+0.0004 mm). The file is valid BCF 2.1 (checked against buildingSMART's schema). An issue someone sends back can be read in the
+<strong>Viewer</strong> (Issues ▸ Import BCF), and the Viewer exports it again unchanged — same issue, title, comments and dates — so their tool
+sees its own issue come back, with only the status you changed.</p>
+<p><em>Written from the code and the witnesses W-E2E-BCF and W-BCF-ROUNDTRIP, 2026-12-14. No screenshot yet.</em></p>
+<h3 id="check-against-an-ids-file">Check against an IDS file<a class="headerlink" href="#check-against-an-ids-file" title="Permanent link">&para;</a></h3>
+<p>A client or a consultant may send an <strong>IDS</strong> file (buildingSMART <em>Information Delivery Specification</em>, IDS 1.0): the information
+your model must carry, for example "every door has a fire rating" or "every element has a material". Pick <strong>Export ▸ Check
+against IDS…</strong> and choose the <code>.ids</code> file. The check runs on the model you opened (the <code>.ifc</code> you opened, or the current model as it
+would export), in the browser, and a panel lists every specification and, under it, every requirement:</p>
+<ul>
+<li><strong>pass</strong> — every element the specification applies to meets the requirement;</li>
+<li><strong>fail</strong> — with the number of failing elements; click the row to select them in the model;</li>
+<li><strong>not checked</strong> — a requirement this checker does not evaluate yet (for example a value that needs a unit conversion). It is
+  never counted as a pass.</li>
+</ul>
+<p>The checks are the ones buildingSMART's own tester (<code>ifctester</code>, IfcOpenShell) makes: on the Duplex sample against our own IDS, 11
+of 11 requirements give the same verdict and the same failing elements; on buildingSMART's <em>wooden windows</em> example, 27 of 28, the
+28th shown as <em>not checked</em>. Checked today: entity, attribute, property, classification, material and part-of (aggregation and
+containment). Other part-of relations are listed as <em>not checked</em>.</p>
+<p><em>Written from the code and the witness W-IDS-APP, 2026-12-14. No screenshot yet.</em></p>
 <hr />
 <h2 id="collaborate-on-the-design-team-mode">Collaborate on the design — Team mode<a class="headerlink" href="#collaborate-on-the-design-team-mode" title="Permanent link">&para;</a></h2>
 <p>The Modeller shares <strong>one signed op-log</strong> with the Viewer and the Kernel-ERP, so a team can work on <strong>one model
@@ -6810,7 +6854,7 @@ the tabbed Outliner (Tree / Chat / Dashboard) — is reached from the Team panel
 </tr>
 <tr>
 <td><strong>Export</strong></td>
-<td>Export menu — Native <code>.db</code>, Viewer <code>.db</code>, IFC4, Load Summary, Regulatory Report, Analytical model (STAAD), BCF 2.1 issue, 2D drawings (DXF) (see <a href="#export-db-ifc-reports-bcf-issue-2d-drawings">Export</a>)</td>
+<td>Export menu — Native <code>.db</code>, Viewer <code>.db</code>, IFC4, Load Summary, Regulatory Report, Analytical model (STAAD), Check against IDS, BCF 2.1 issue, 2D drawings (DXF) (see <a href="#export-db-ifc-reports-bcf-issue-2d-drawings">Export</a>)</td>
 </tr>
 <tr>
 <td><strong>Save</strong></td>
