@@ -72,6 +72,23 @@ stairs / railings, floor-roof-covering palette types, storey picker, author per 
   endorsement by the film's makers or cast."; (4) the dialogue stays in OUR words in the F / M voices, never the film's lines (the drafted lines above stand);
   (5) not monetised; removed at once on a rights holder's request; the drawn version kept as a ready replacement. The other guardrail stands: the "secret in
   the box" is technical only, with no suggestion about Autodesk or any real person.
+- **The vault photo and the sub-plot (owner 2026-12-14: *"On the bank vault secret we can use a public pic of a safe deposit inside vault etc with the narrative
+  explaining the sub plot and how our defense works."*):** a REAL photograph of a bank vault / safe-deposit boxes under a reuse licence (Commons CC BY / CC BY-SA /
+  public domain), its licence checked on the file page and its source, author and licence recorded here before the take, credited on the last card; no bank's
+  logo or name visible (or pick one where none shows); only our own push and the computed morph. The narration explains, in OUR words: one box holds an old
+  secret from the war years (the film thread back to Parts V–VI); in OUR story the box holds the family rules IFC leaves behind, plus the inner box the public
+  key cannot open; then how our defence works — two layers, a classical key plus a post-quantum key (ML-KEM-1024 + ECDH grants, ECDSA + SLH-DSA seal), so
+  breaking one is not enough. The technical-only guardrail stands (nothing about Autodesk or any real person); the defence claims stand only if the security
+  witnesses are re-run green before filming.
+- **The two keys (owner 2026-12-14: *"Morph to illustrative 2 keys into the box before going canvas to show (not sure how our keys are displayed)"*):** the vault
+  photo → a computed morph into OUR OWN drawn illustration (house style, SVG or our card renderer): two keys turning in one safe-deposit box, key 1 labelled
+  "classical (elliptic curve)", key 2 "post-quantum (ML-KEM-1024)"; only with both turned does the box open; then the cut to the real screen.
+  **How our keys show today (measured from the guide `docs/PostQuantumSecurity.md`: "Nothing changes on screen"):** the keys are made and kept in the user's
+  browser and never displayed, so the "real screen" beat shows the EVIDENCE, not a key: (a) split screen with the terminal — the witness's attacker holding a
+  broken curve key opens 0 double-locked keys, while the same attacker DOES open an old single-lock key (the test can see a break; `§PQ-PQ2`, `§PQ-VERDICT`
+  11 of 11); (b) the closed-books seal file `period-<n>-seal.json` offered when a period closes, and its check; (c) the measured cost: 3.6 KB vs 1.5 KB per
+  key, ~1 ms. Reuse the approach of the earlier security film (`prompts/FILM_QUANTUM_HARVEST.md`) and re-run its witnesses on the recording machine first. A
+  key shown on screen (e.g. a "two locks" badge on a device in the team roster) would be a UI feature for the relay lane to build — never faked in the film.
 
 **Blitzkrieg's CONQUEST TABLE (owner 2026-12-14: *"a superior enemy conquest table can be used in Blitzkrieg"*):** a card before the honest accuracy card,
 then the vault teaser. Revit is framed as the SUPERIOR side; rows = ONLY this film's items (bim-ootb #3998–#4004); columns ground · Revit · us now · verdict;
