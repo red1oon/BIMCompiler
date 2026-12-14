@@ -303,6 +303,12 @@ resume."*)**
   - **Part VI Normandy** (next): only the items in build now (SPEC_COORDINATION, SPEC_SHEETS, W-ROUNDTRIP-CLOSED); a WIN is claimed ONLY on the closed
     2D → 3D → 2D round trip once green; every other row keeps its gap; Blitzkrieg's done items are not reused. **Part VII** = the vault.
   - The WE LEAD rows above are standing facts for the lane, not win claims for these two films.
+  **▶ QUEUE EMPTY 2026-12-14 night.** Sheet polish BUILT (live v445): dimension text no longer overlaps (#4042 + std2d.py #1942), SLAB EDGE note wraps (#4043),
+  ISO 5457 centring marks + grid reference (#4044), title block from the ERP Export Register JSON by file SHA-256 (#4045), foundation cut switch in the
+  2D panel (#4046); guide #1942 #1944 published. Open: the 4-view sheet still needs A0 (the section is 18.3 mm too wide for A1's column; coordinator's
+  default when picked up: place a view that does not fit beside the plans BELOW them, YELLOW, user can move it). ⛔ OWNER: "sealed ×2" — there is no
+  closed-period list, only one readout line ERPSecurity §34 kept unchanged under the twin rule, and the only key loader CREATES a key when none exists:
+  may the readout gain "· sealed ×2", and may erp_pq_seal.js / erp_signer.js get a read-only getter that never creates a key? (SPEC_SHEETS §11.6, #4047)
   **▶ STATE UPDATE 2026-12-14 late (supersedes the round-trip / film lines of the block below).** Live modeller v438.
   - **Closed round trip W-ROUNDTRIP-CLOSED: Duplex ALL PASS** (walls 43/43, doors 14/14, windows 24/24 incl. skylights, slabs 6/6, roofs, grid 7/7,
     footings 7/7, levels 3/3, stairs 2/2, second lap + lap-2 grid) → **Normandy's one win is earned on Duplex.** Clinic PARKED at walls 989/1012,
