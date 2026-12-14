@@ -262,7 +262,7 @@ resume."*)**
   page 1/1 → 8/0 · **#4003 (C) one engine for bay and baluster** (`bay_add.js` on REPEAT/SPAN; W-DXF-ADD-BAY 18/0 both; W-BOM-ONE-ENGINE 1/2 → 3/0, grep +
   falsifier) · **#4004 (D) no LOD-200 box** (real mesh or `entry-no-real-mesh`; 837 catalog products: 794 mesh, 43 refused; W-INSERT-NO-BOX 1/4 → 5/0;
   closes §VISION-REVIEW C1/C2 and row 14's box half) · guide BIMCompiler #1919 #1920 (+ #1918 Part V), published.
-  **The accuracy score (held-out sibling census, pairs match / mismatch) — read before any claim:** SHAPE holds where it fires (Duplex 2/0, Clinic doors 6/0);
+  **The accuracy score (held-out sibling census, pairs match / mismatch) — read before any claim:** SHAPE holds on Duplex doors 2/0 and Clinic doors 6/0 but MISSES on Clinic furniture 0/13, Clinic railings 0/2, SampleCastle doors / railings 0/2 each, Hospital doors 0/1 (corrected 2026-12-14 by the Part V film builder: "SHAPE holds where it fires" was wrong);
   DEFAULT is trustworthy only on Revit flush doors / windows (Duplex windows 12/0); it FAILS at scale: Hospital doors 32/1286, windows 2/264; SampleCastle doors
   166/488; Clinic furniture 223/118. IFC lining facts exist only in SampleCastle (ArchiCAD); all 6 Revit residents leave them empty. ⇒ the yellow DEFAULT
   is not yet a claim beyond Duplex-like parts; the vault route (§REVIT-VAULT-STUDY) or better evidence is what moves Hospital / SampleCastle.
