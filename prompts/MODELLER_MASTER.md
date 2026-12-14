@@ -303,6 +303,19 @@ resume."*)**
   - **Part VI Normandy** (next): only the items in build now (SPEC_COORDINATION, SPEC_SHEETS, W-ROUNDTRIP-CLOSED); a WIN is claimed ONLY on the closed
     2D → 3D → 2D round trip once green; every other row keeps its gap; Blitzkrieg's done items are not reused. **Part VII** = the vault.
   - The WE LEAD rows above are standing facts for the lane, not win claims for these two films.
+  **▶ STATE 2026-12-14 (evening) — read this first on "resume modeller".** Live: modeller v428, viewer v2009, erp v1240.
+  - **Sheet-grade drawings BUILT** (bim-ootb #4006–#4017, spec `SPEC_SHEETS.md`): views at ISO 5455 scales on one sheet, ISO 7200 title block from the
+    model, vector PDF through `common/pdfwriter` (ERP PDFs unchanged), ISO 128 weights, regenerate on edit. Owner go: "Printable is an ok to go now".
+  - **Normandy coordination BUILT** (`SPEC_COORDINATION.md`, #4005 #4008 #4011 #4013 #4015 #4016): one BCF writer + full round trip (XSD-valid), clash
+    diff per version, IDS check in the app (= ifctester), ISO 19650 display names, the two-locks badge. ⛔ C4 solo-mode signing identity (relay lane).
+  - **Closed round trip W-ROUNDTRIP-CLOSED: RED.** Duplex passes walls 43/43, doors, slabs, roofs, grid, footings, levels, lap 2; FAILS skylights 22/24 and
+    stairs 0/2 (spec SPEC_SHEETS §10.13; a builder was dispatched 2026-12-14). Clinic: walls 953/1012, doors 216/254, slabs 0/3, stairs 0/6. PDF lap
+    INCONCLUSIVE (accepted). Foundation-plan cut height = a STATED METHOD, YELLOW default (§10.12). **Normandy claims its one win only when Duplex is green.**
+  - **Films:** Part IV (parade, incl. Part V act), Part V "Blitzkrieg" v3 (conquest table + "where the front stands" chart card) BUILT; Part VI Normandy
+    and Part VII the vault are notes in `FILM_REVIT_LONG_MARCH.md`. House rule: films dramatize highlights, details go in the guide.
+  - **Not done, carry:** "sealed ×2" line on the closed-period list; std2d left-side dimension text overlap on Duplex; a 240 mm SLAB EDGE note forces A0
+    for 4 views; ISO 5457 centring marks + grid reference not drawn; BIM Document register → title block from the export path; the T/FDN cut switch has
+    no UI button; the opened-storey level move (decided, not built).
   **Next on the roadmap table:** mirror / split / offset-as-copy; joins for rotated / arc walls; the opened-storey level move above; stairs + curtain
   walls (P7, with stair rails along the slope); then the palette list (SPEC_PALETTE_LIBRARY §7).
   **Also next, after Part IV, in order:** round parts (fittings: a diameter rule, the DXF2BIM `parametric(profile, params)` entries); furniture / columns /
