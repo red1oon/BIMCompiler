@@ -1,0 +1,13 @@
+═══ W-SCALE-DRAWN-KEY — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=40 waitedMs=659
+§SK K2 picked=112 line=§RSARM armed=scale arm={"kind":"scale"}
+  ✅ K2 control: a catalog component selected, S arms the scale cubes (§RSARM armed=scale)  §RSARM armed=scale
+§SK wall §WALL commit rows=1 ms=96 gid=gesture-grp-197 ids=233 mode=line chain=open verify=true id=233
+§SK click-select → §PROPS fid=233 guid=null source=other groups=0 rows=0 params=height=3(row),thickness=0.25(row),base.z=0(row),justify=cen
+§SK K1 wall=233 lines=["§SCALE-REFUSE reason=drawn-element ids=233 via=S — a drawn element changes by its dimensions (h= / t= in the dimension field), not by a stretch (nothing committed)"] rows=0 arm=null stat="scale refused: a drawn element changes by its dimensions (h= / t= in the field)"
+  ✅ K1 a drawn wall selected, S → §SCALE-REFUSE reason=drawn-element naming #233, the status line gives the reason, 0 rows, nothing armed  {"ref":"§SCALE-REFUSE reason=drawn-element ids=233 via=S — a drawn element changes by its dimensions (h= / t= in the dimension field), not by a stretch (nothing committed)","rows":0,"arm":null,"st":"scale refused: a drawn element changes by its dimensions (h= / t= in the field)"}
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-SCALE-DRAWN-KEY n=2 kinds=2
+§NET-FAILLOG-KIND W-SCALE-DRAWN-KEY x1 log: §FAMILY-CONVENTION loaded rows=2 refused=0
+§NET-FAILLOG-KIND W-SCALE-DRAWN-KEY x1 log: §SCALE-REFUSE reason=drawn-element ids=233 via=S — a drawn element changes by its dimensions (h= / t= in the dimension field), not by a stretch (nothing committed)
+W-SCALE-DRAWN-KEY: 3 PASS / 0 FAIL

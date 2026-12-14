@@ -1,0 +1,54 @@
+§CHK_FILM /home/red1/Videos/Revit_The_Long_March_Part_V_EN_v1_2026-12-14.mp4 dur=132.833333s size=93380690
+§CHK_D1 OK   beat=2 D=4.79s
+§CHK_D1 OK   beat=3 D=4.50s
+§CHK_D1 OK   beat=4 D=5.33s
+§CHK_D1 OK   beat=5 D=4.33s
+§CHK_D1 OK   beat=8 D=3.96s
+§CHK_D1 OK   beat=9 D=4.54s
+§CHK_D1 OK   beat=10 D=4.46s
+§CHK_D1 OK   beat=11 D=3.71s
+§CHK_D1 OK   beat=13a D=3.08s
+§CHK_D1 OK   beat=13b D=4.00s
+§CHK_D1 OK   beat=14 D=5.12s
+§CHK_D1_VERDICT PASS app_beats=11 over_6s=[]
+§CHK_D2_VERDICT PASS sentences!=1: []
+§K2 OK   run 26.70-28.69 keys=15 returns=2 | voice over it: none | voice-only track there -180.0 dB vs voice -17.1 dB (gap 162.9) | film peak -5.0 dBFS
+§K2 OK   run 31.97-33.71 keys=15 returns=2 | voice over it: none | voice-only track there -180.0 dB vs voice -17.1 dB (gap 162.9) | film peak -7.2 dBFS
+§K2 OK   run 51.58-51.74 keys=2 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -17.1 dB (gap 162.9) | film peak -9.1 dBFS
+§K2 OK   run 59.19-59.69 keys=7 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -17.1 dB (gap 162.9) | film peak -7.9 dBFS
+§K2 OK   run 69.27-70.09 keys=8 returns=0 | voice over it: none | voice-only track there -180.0 dB vs voice -17.1 dB (gap 162.9) | film peak -12.0 dBFS
+§K2_VERDICT PASS runs=5 bad=0 mean_key_peak=-8.2 dBFS
+§CHK_DECODE errors=0
+§CHK_BLACK none
+§CHK_SILENCE OK   5.66-14.01s (8.35s) over beats ['0a:still', '0b:morph', '2:app'] app part [('2', 0.22)] = 0.22s
+§CHK_SILENCE OK   18.20-22.22s (4.02s) over beats ['2:app', '1:card', '3:app'] app part [('2', 0.38), ('3', 0.22)] = 0.61s
+§CHK_SILENCE OK   40.20-46.31s (6.10s) over beats ['6:card', '7:card', '8:app'] app part [('8', 0.22)] = 0.22s
+§CHK_SILENCE OK   62.34-66.39s (4.05s) over beats ['11:app', '12:card', '13a:app'] app part [('11', 0.41), ('13a', 0.22)] = 0.63s
+§CHK_SILENCE OK   83.40-88.90s (5.50s) over beats ['14b:card', '15:card']
+§CHK_SILENCE OK   97.48-99.90s (2.42s) over beats ['15:card', '16:card']
+§CHK_SILENCE OK   107.76-118.35s (10.59s) over beats ['16:card', '17:closing', '18:card']
+§CHK_SILENCE OK   120.46-132.84s (12.38s) over beats ['18:card', '19:card']
+§CHK_SILENCE_VERDICT PASS runs=8 on_app_beats=0
+§FILM_ASR FOUND beat=0a "one plan" at 3.04s slot=0.00-10.00 | heard: a fast advance is many parts moving under one plan can a model's parts move like that
+§FILM_ASR FOUND beat=2 "gains a bay" at 15.19s slot=13.79-18.58 | heard: one click the shed gains a bay counted as one bill of materials
+§FILM_ASR FOUND beat=3 "all at once" at 25.26s slot=22.00-26.50 | heard: every part of this clinic reads as a bill of materials all at once
+§FILM_ASR FOUND beat=4 "one row each" at 30.60s slot=26.50-31.83 | heard: a railing and a piece of furniture one row each
+§FILM_ASR FOUND beat=5 "the same way" at 34.89s slot=31.83-36.17 | heard: a door and a window the same way
+§FILM_ASR FOUND beat=6 "one engine" at 38.73s slot=36.17-42.67 | heard: from a shed's bay down to a baluster one engine does the sizing
+§FILM_ASR FOUND beat=8 "in yellow" at 49.02s slot=46.08-50.04 | heard: every rule says where it comes from and a guess is shown in yellow
+§FILM_ASR FOUND beat=9 "one undo" at 53.72s slot=50.04-54.58 | heard: switch a guess and it is one row one undo
+§FILM_ASR FOUND beat=10 "hundred millimetres|100 millimetres|hundred millimeters|100 millimeters" at 56.46s slot=54.58-59.04 | heard: a cited rule gaps under 100 millimeters from the standard it names
+§FILM_ASR FOUND beat=11 "that slope" at 61.60s slot=59.04-62.75 | heard: a rail on one slope grows along that slope
+§FILM_ASR FOUND beat=13a "real shape" at 67.67s slot=66.17-69.25 | heard: an inserted part shows its real shape at once
+§FILM_ASR FOUND beat=13b "refused" at 70.67s slot=69.25-73.25 | heard: or it is refused with the reason
+§FILM_ASR FOUND beat=14 "room saves|room save" at 75.79s slot=73.25-78.38 | heard: and part 4's findings are fixed a room saves and the fields stay clear
+§FILM_ASR FOUND beat=14b "stronger side" at 79.81s slot=78.38-88.38 | heard: against revit the stronger side the ground taken and where revit is still ahead
+§FILM_ASR FOUND beat=15 "thirty-two|32" at 93.66s slot=88.38-99.38 | heard: the yellow guess holds on duplex's windows on the hospital's doors it matched 32 pairs and missed 1 286
+§FILM_ASR FOUND beat=16 "holds the rest" at 106.80s slot=99.38-111.38 | heard: next comes normandy and after it the vault where the real family rules live speed took the ground the vault holds the rest
+§FILM_ASR FOUND beat=18 "testers are welcome" at 119.63s slot=117.83-121.83 | heard: still on trial testers are welcome
+§FILM_ASR_VERDICT PASS 17/17 key phrases inside their beats
+§CHK_SHEET /home/red1/.cache/film_long_march/work_p5/contact_sheet.png frames=23
+§CHK_FLICKER frames=3188 runs=0 []
+§CHK_FLICKER_VERDICT PASS
+§CHK_OUTLIER frames_off_median=8 [('8', 46.12, 11.4), ('8', 46.17, 21.3), ('8', 46.21, 23.0), ('8', 46.25, 10.0), ('8', 46.29, 9.2), ('8', 46.33, 12.3), ('8', 46.38, 12.5), ('8', 46.42, 8.8)]
+§CHK_OUTLIER_INFO 8 frames off their 13-frame median (a camera flight counts too: each listed frame was looked at in the contact pass)

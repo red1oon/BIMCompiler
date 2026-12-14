@@ -1,0 +1,26 @@
+═══ W-LEDGER-CLEAR — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=40 waitedMs=3
+§LC walls §WALL commit rows=4 ms=98 gid=gesture-grp-197 ids=233,234,235,236 mode=rect chain=closed verify=true first=233
+§LC nudge §MOVE commit dx=1.000 dy=0.000 dz=0.000 parent=233 verify=true
+§LC 1920×1080 L1 other shown fields=5 covered=[]
+§LC 1920×1080 L1 ledger={"id":"s10-ledger","shown":true,"rect":[252,926,437,25],"hit":"DIV#s10-ledger","clear":true} fields=[{"id":"dim-wall-t","shown":true,"rect":[392,957,58,26],"hit":"INPUT#dim-wall-t","clear":true},{"id":"dim-wall-h","shown":true,"rect":[458,957,58,26],"hit":"INPUT#dim-wall-h","clear":true}] ledgerNow={"id":"s10-ledger","shown":true,"rect":[252,926,437,25],"hit":"DIV#s10-ledger","clear":true} ledgerText="Δ 1 edit · cost — (no building record to price these parts) · gate RED 0 · ORANGE 0"
+  ✅ L0 1920×1080 the ledger is shown after a drawn edit  [252,926,437,25]
+  ✅ L1 1920×1080 Wall tool on: #dim-wall-t and #dim-wall-h are each the element at their own centre, and so is the ledger  ["dim-wall-t→INPUT#dim-wall-t","dim-wall-h→INPUT#dim-wall-h"] + 5 other fields, covered 0; ledger→DIV#s10-ledger
+§LC 1920×1080 L2 dim-param={"id":"dim-param","shown":true,"rect":[252,959,70,24],"hit":"INPUT#dim-param","clear":true} ledger={"id":"s10-ledger","shown":true,"rect":[252,926,437,25],"hit":"DIV#s10-ledger","clear":true} pin={"id":"s8-delta-pin","shown":false} placed=[]
+  ✅ L2 1920×1080 a drawn wall selected: #dim-param is the element at its own centre, and so is the ledger  dim-param→INPUT#dim-param ledger→DIV#s10-ledger
+§LC 1280×860 L1 other shown fields=5 covered=[]
+§LC 1280×860 L1 ledger={"id":"s10-ledger","shown":true,"rect":[252,706,437,25],"hit":"DIV#s10-ledger","clear":true} fields=[{"id":"dim-wall-t","shown":true,"rect":[392,737,58,26],"hit":"INPUT#dim-wall-t","clear":true},{"id":"dim-wall-h","shown":true,"rect":[458,737,58,26],"hit":"INPUT#dim-wall-h","clear":true}] ledgerNow={"id":"s10-ledger","shown":true,"rect":[252,706,437,25],"hit":"DIV#s10-ledger","clear":true} ledgerText="Δ 1 edit · cost — (no building record to price these parts) · gate RED 0 · ORANGE 0"
+  ✅ L0 1280×860 the ledger is shown after a drawn edit  [252,706,437,25]
+  ✅ L1 1280×860 Wall tool on: #dim-wall-t and #dim-wall-h are each the element at their own centre, and so is the ledger  ["dim-wall-t→INPUT#dim-wall-t","dim-wall-h→INPUT#dim-wall-h"] + 5 other fields, covered 0; ledger→DIV#s10-ledger
+§LC 1280×860 L2 dim-param={"id":"dim-param","shown":true,"rect":[252,739,70,24],"hit":"INPUT#dim-param","clear":true} ledger={"id":"s10-ledger","shown":true,"rect":[252,706,437,25],"hit":"DIV#s10-ledger","clear":true} pin={"id":"s8-delta-pin","shown":false} placed=[]
+  ✅ L2 1280×860 a drawn wall selected: #dim-param is the element at its own centre, and so is the ledger  dim-param→INPUT#dim-param ledger→DIV#s10-ledger
+§LC 1920×1080 L3 moved #104 §MOVE commit dx=1.000 dy=0.000 dz=0.000 parent=104 verify=true shown=[["s8-delta-pin",[14,878,580,42],"DIV#s8-delta-pin"],["s10-ledger",[252,926,727,25],"DIV#s10-ledger"],["dim-type",[252,959,112,24],"INPUT#dim-type"],["dim-param",[372,959,70,24],"INPUT#dim-param"]] overlaps=[] stack=["§STACK-BOTTOM s10-ledger bottom=129 (row bottom 97, height 24)","§STACK-BOTTOM s8-delta-pin bottom=160 (row bottom 97, height 24)"]
+  ✅ L3 1920×1080 an opened element edited + selected: the Δ pin, the ledger and the 2 shown field(s) overlap nowhere, each the element at its own centre  overlaps=[] covered=[]
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-LEDGER-CLEAR n=5 kinds=5
+§NET-FAILLOG-KIND W-LEDGER-CLEAR x1 log: §FAMILY-CONVENTION loaded rows=2 refused=0
+§NET-FAILLOG-KIND W-LEDGER-CLEAR x1 log: §FAMILY-RULE fid=104 hash=2499c05bd3efceb3 role=w kind=stretch level=DEFAULT value=[4.625539,9.971223] basis=18 interior bands could take the change: the one through the centre is chosen (§0 rule 2); 
+§NET-FAILLOG-KIND W-LEDGER-CLEAR x1 log: §FAMILY-RULE fid=104 hash=2499c05bd3efceb3 role=w kind=kept level=SHAPE value=[4.625539,7.828776] basis=measured on the mesh (§0 bands); sibling b6ddf8656fba6916 (w 4.16): refused at its size: family-
+§NET-FAILLOG-KIND W-LEDGER-CLEAR x1 log: §FAMILY-RULE fid=104 hash=2499c05bd3efceb3 role=h kind=stretch level=DEFAULT value=[1.161391,1.738609] basis=9 interior bands could take the change: the one through the centre is chosen (§0 rule 2); s
+§NET-FAILLOG-KIND W-LEDGER-CLEAR x1 log: §FAMILY-RULE fid=104 hash=2499c05bd3efceb3 role=h kind=kept level=SHAPE value=[1.161391,1.161391] basis=measured on the mesh (§0 bands); sibling b6ddf8656fba6916 (h 2.595): 12 planes vs 4; sibling f5d
+W-LEDGER-CLEAR: 8 PASS / 0 FAIL

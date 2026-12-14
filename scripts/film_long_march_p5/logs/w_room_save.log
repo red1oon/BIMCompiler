@@ -1,0 +1,17 @@
+═══ W-ROOM-SAVE — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=40 waitedMs=14
+§RS walls §WALL commit rows=4 ms=103 gid=gesture-grp-197 ids=233,234,235,236 mode=rect chain=closed verify=true ids=233,234,235,236 south=233
+§RS door source=44 §INSOPEN commit gid=gesture-grp-198 source=44 copy=#237 cut=#238 link=#239 target=#233 rot=90 centre=16.000,-23.000,1.043 void={"c1":[15.375000302997048,-23.125 copy=237
+§RS room kind=room §SLAB commit rows=1 ms=19 gid=gesture-grp-199 ids=240 mode=pick room area=44.562497 height=3 class=IfcSpace INTERNAL verify=true room=240
+§RS S1 door=237 room=240 penetration=0.10849952697753906 tol=0.02 evaluate(with the room box) red=[["clash",237,240]]
+  ✅ S1 not vacuous: the door and the room interpenetrate (0.1085 m > 0.02) and the gate over boxes WITH the room names clash(door, room)  {"pen":0.10849952697753906,"tol":0.02,"red":[["clash",237,240]]}
+§RS S2 save ok=true reason=clean red=[] line=§SAVE_GATE red=0 orange=0
+  ✅ S2 Save: no red pair holds the room #240 (main: clash(door, room))  []
+§RS S3 census {"all":202,"anc":0,"room":1,"gate":201} door+walls in gate=5/5 §GATE-SPACE=["§GATE-SPACE rooms=1 left out of the clash boxes (a room is a spatial element, not a physical one)"]
+  ✅ S3a the gate's boxes = featureId meshes − anchors − rooms (202 − 0 − 1 = 201), the door and the 4 walls in it  {"all":202,"anc":0,"room":1,"gate":201}
+§RS S3b crossing wall=241 {"axis":[[19.01936993373821,-25.49999946115819],[19.019369939791314,-20.499999757591922]],"related":false,"pen":0.25} save ok=false red=[["clash",241,233]]
+  ✅ S3b a wall drawn THROUGH the south wall's middle (no join) still makes Save name clash(#241, south #233); the room is in no pair  [["clash",241,233]]
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-ROOM-SAVE n=1 kinds=1
+§NET-FAILLOG-KIND W-ROOM-SAVE x1 log: §FAMILY-CONVENTION loaded rows=2 refused=0
+W-ROOM-SAVE: 5 PASS / 0 FAIL

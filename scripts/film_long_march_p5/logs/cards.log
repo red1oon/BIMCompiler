@@ -1,0 +1,13 @@
+§CARD title_bg voiced=False
+§CARD title_rgba voiced=False
+§CARD ch_CH1 voiced=False
+§CARD ch_CH2 voiced=False
+§CARD ch_CH3 voiced=False
+§CARD engine voiced=True
+§CARD_CONQUEST rows=8 taken=6 revit_ahead=2 bottom_y=797
+§CARD conquest voiced=True
+§CARD_HONEST rows=22 bottom_y=781
+§CARD honest voiced=True
+§CARD trial voiced=True
+§CARD last voiced=False
+§CARDS_VERDICT PASS overflow=0

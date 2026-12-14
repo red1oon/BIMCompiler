@@ -1,0 +1,19 @@
+═══ W-FAMILY-BOM-REPLAY — real-user, maths-asserted (headless swiftshader) ═══
+§FBR p3_furniture replay meshes=196 fids=196 counts=[] verify=true redoSame=true undoDiff=1 redoDiff=[] ifc={"overall":38,"points":196,"hash":"88029ab489eb51ae","bytes":4595143} §FAMILY-BOM lines=0 errs=0
+  ✅ p3_furniture R1 same fid set and every fid's mesh hash as the baseline  0 of 196 differ []
+  ✅ p3_furniture R2 same §FAMILY-COUNT counts  {"base":[],"now":[]}
+  ✅ p3_furniture R3 verify=true; the Ctrl+Z scene and the Ctrl+Y scene = the baseline's byte-exact (Ctrl+Y = the opened scene: true, as on the baseline: true)  {"verify":true,"undoDiff":0,"redoDiff":0}
+  ✅ p3_furniture R4 IFC: same Overall sizes, point counts and normalised hash  {"overall":[38,38],"points":[196,196],"hash":["88029ab489eb51ae","88029ab489eb51ae"]}
+§FBR p3_family replay meshes=7 fids=7 counts=[] verify=true redoSame=true undoDiff=2 redoDiff=[] ifc={"overall":3,"points":3,"hash":"f9cdfa7f7be56110","bytes":48340} §FAMILY-BOM lines=5 errs=0
+  ✅ p3_family R1 same fid set and every fid's mesh hash as the baseline  0 of 7 differ []
+  ✅ p3_family R2 same §FAMILY-COUNT counts  {"base":[],"now":[]}
+  ✅ p3_family R3 verify=true; the Ctrl+Z scene and the Ctrl+Y scene = the baseline's byte-exact (Ctrl+Y = the opened scene: true, as on the baseline: true)  {"verify":true,"undoDiff":0,"redoDiff":0}
+  ✅ p3_family R4 IFC: same Overall sizes, point counts and normalised hash  {"overall":[3,3],"points":[3,3],"hash":["f9cdfa7f7be56110","f9cdfa7f7be56110"]}
+§FBR p4_railing replay meshes=1960 fids=1960 counts=["fid=1922 w n 13→17 pitch=0.1200 verts=1800","fid=1952 w n 13→15 pitch=0.1200 verts=1620"] verify=true redoSame=false undoDiff=4 redoDiff=["1963","1964","1965","1966"] ifc={"overall":312,"points":1951,"hash":"09c4ceb2c89ba818","bytes":15915335} §FAMILY-BOM lines=2 errs=0
+  ✅ p4_railing R1 same fid set and every fid's mesh hash as the baseline  0 of 1960 differ []
+  ✅ p4_railing R2 same §FAMILY-COUNT counts  {"base":["fid=1922 w n 13→17 pitch=0.1200 verts=1800","fid=1952 w n 13→15 pitch=0.1200 verts=1620"],"now":["fid=1922 w n 13→17 pitch=0.1200 verts=1800","fid=1952 w n 13→15 pitch=0.1200 verts=1620"]}
+  ✅ p4_railing R3 verify=true; the Ctrl+Z scene and the Ctrl+Y scene = the baseline's byte-exact (Ctrl+Y = the opened scene: false, as on the baseline: false)  {"verify":true,"undoDiff":0,"redoDiff":0}
+  ✅ p4_railing R4 IFC: same Overall sizes, point counts and normalised hash  {"overall":[312,312],"points":[1951,1951],"hash":["09c4ceb2c89ba818","09c4ceb2c89ba818"]}
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-FAMILY-BOM-REPLAY n=0 kinds=0
+W-FAMILY-BOM-REPLAY: 13 PASS / 0 FAIL

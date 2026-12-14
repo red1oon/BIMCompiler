@@ -1,0 +1,5 @@
+§FILM_ARROW pick tail (4420,4128) → red pixel (4420, 4128) at 0.0 px (314 red px around it)
+§FILM_ARROW pick mid (3920,4258) → red pixel (3920, 4258) at 0.0 px (319 red px around it)
+§FILM_ARROW pick head (3634,4366) → red pixel (3634, 4366) at 0.0 px (804 red px around it)
+§FILM_ARROW tail=(4420, 4128) head=(3634, 4366) vector=(-786,238) length=821 map px direction=163.2° (image axes, y down: leftward, down 16.8°)
+§FILM_MORPH arrow 821 map px at zoom 1.450 → 1190 screen px; push = the take's screen speed 70.0 px/s along the arrow (content moves opposite, as the take's scene does); target line [980, 541.8] → [793.2, 541.8] (take S: the max end → the new bay), 120 points each; take dir (70.0,0.0) px/s vs the map content dir (67.0,-20.3) px/s: angle between them 16.8°

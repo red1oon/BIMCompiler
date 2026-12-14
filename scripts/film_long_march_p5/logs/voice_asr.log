@@ -1,0 +1,55 @@
+§VOICE_ASR_TURN card=0.0 F
+  said : A fast advance is many parts moving under one plan. Can a model's parts move like that?
+  heard: A fast advance is many parts moving under one plan. Can a model's parts move like that?
+§VOICE_ASR_TURN card=2.0 M
+  said : One click: the shed gains a bay, counted as one bill of materials.
+  heard: One click, the shed gains a bay, counted as one bill of materials.
+§VOICE_ASR_TURN card=4.0 M
+  said : Every part of this clinic reads as a bill of materials, all at once.
+  heard: Every part of this clinic reads as a bill of materials, all at once.
+§VOICE_ASR_TURN card=5.0 F
+  said : A railing and a piece of furniture, one row each.
+  heard: a railing and a piece of furniture, one row each.
+§VOICE_ASR_TURN card=6.0 M
+  said : A door and a window, the same way.
+  heard: a door and a window the same way.
+§VOICE_ASR_TURN card=7.0 F
+  said : From a shed's bay down to a baluster, one engine does the sizing.
+  heard: From a shed's bay down to a baluster, one engine does the sizing.
+§VOICE_ASR_TURN card=9.0 F
+  said : Every rule says where it comes from, and a guess is shown in yellow.
+  heard: Every rule says where it comes from, and a guess is shown in yellow.
+§VOICE_ASR_TURN card=10.0 M
+  said : Switch a guess, and it is one row, one undo.
+  heard: Switch a guess and it is one row, one undo.
+§VOICE_ASR_TURN card=11.0 F
+  said : A cited rule: gaps under a hundred millimetres, from the standard it names.
+  heard: A cited rule, gaps under 100 millimeters from the standard it names.
+§VOICE_ASR_TURN card=12.0 M
+  said : A rail on one slope grows along that slope.
+  heard: A rail on one slope grows along that slope.
+§VOICE_ASR_TURN card=14.0 F
+  said : An inserted part shows its real shape at once.
+  heard: An inserted part shows its real shape at once.
+§VOICE_ASR_TURN card=15.0 M
+  said : Or it is refused, with the reason.
+  heard: or it is refused with the reason.
+§VOICE_ASR_TURN card=16.0 M
+  said : And Part Four's findings are fixed: a room saves, and the fields stay clear.
+  heard: and part four's findings are fixed. A room saves and the fields stay clear.
+§VOICE_ASR_TURN card=17.0 F
+  said : Against Revit, the stronger side: the ground taken, and where Revit is still ahead.
+  heard: against Revit, the stronger side, the ground taken and where Revit is still ahead.
+§VOICE_ASR_TURN card=18.0 M
+  said : The yellow guess holds on Duplex's windows; on the hospital's doors it matched thirty-two pairs and missed one thousand two hundred and eighty-six.
+  heard: The yellow guess holds on duplex's windows. On the hospital's doors, it matched 32 pairs and missed 1,286.
+§VOICE_ASR_TURN card=19.0 M
+  said : Next comes Normandy, and after it the vault, where the real family rules live.
+  heard: Next comes Normandy, and after it the vault where the real family rules live.
+§VOICE_ASR_TURN card=19.1 M
+  said : Speed took the ground; the vault holds the rest.
+  heard: Speed took the ground. The vault holds the rest.
+§VOICE_ASR_TURN card=21.0 M
+  said : Still on trial. Testers are welcome.
+  heard: Still on trial, testers are welcome.
+§VOICE_WORDS cards=17 words=212

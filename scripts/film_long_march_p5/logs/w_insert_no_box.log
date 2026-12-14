@@ -1,0 +1,17 @@
+═══ W-INSERT-NO-BOX — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=40 waitedMs=2
+§NB catalog {"cards":21,"withMesh":"DOOR_D1","noMesh":"ROLE__HARDWARE","assetVerts":452,"name":"Door D1","noName":"Hardware"}
+§NB N1 Door D1 rows=1 fid=233 FIRST drawn verts=452 settled verts=452 asset verts=452 lod=undefined ["§OPLOG commit rowId=233 op=GEOM_INSERT verify=true tip=0d192492a8b8 signed=233 tris=37246","§HIST_PUSH n=2 idx=1 kind=op label=\"Insert\" opType=GEOM_INSERT opId=233"]
+  ✅ N1 a component with a mesh inserted → drawn FIRST as the asset (452 vertices), not the box; settled the same  {"rows":1,"f1":452,"v1":452,"asset":452}
+§NB N2 search "Hardware" lists it: true
+§NB N2 Hardware rows=0 refuse=§INSERT-REFUSE reason=entry-no-real-mesh hash=ROLE__HARDWARE (Hardware) — the component has no real mesh, never a box (nothing committed)
+  ✅ N2 a component without a mesh (Hardware) → refused entry-no-real-mesh, 0 rows  {"rows":0,"ref":"§INSERT-REFUSE reason=entry-no-real-mesh hash=ROLE__HARDWARE (Hardware) — the component has no real mesh, never a box (nothing committed)"}
+§NB N3 old rows [234,235] verts 452 / null §INSERT-NO-MESH n=1 first=#235 hash=ROLE__HARDWARE — refused at fold, never a box
+  ✅ N3 an old lod:'200' row folds with the real mesh (452 = 452); a no-mesh one draws nothing and is counted  {"v3a":452,"v3b":null,"nm":"§INSERT-NO-MESH n=1 first=#235 hash=ROLE__HARDWARE — refused at fold, never a box"}
+  ✅ N4 no visible LOD 200 control  shown=false
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-INSERT-NO-BOX n=4 kinds=3
+§NET-FAILLOG-KIND W-INSERT-NO-BOX x2 log: §INSERT-NO-MESH n=1 first=#235 hash=ROLE__HARDWARE — refused at fold, never a box
+§NET-FAILLOG-KIND W-INSERT-NO-BOX x1 log: §INSERT-REFUSE reason=entry-no-real-mesh hash=ROLE__HARDWARE (Hardware) — the component has no real mesh, never a box (nothing committed)
+§NET-FAILLOG-KIND W-INSERT-NO-BOX x1 warn: §BONSAI insert fold fail Error: §LOD400-REFUSE entry-no-real-mesh component ROLE__HARDWARE (Hardware) has no real mesh — refused, never a box
+W-INSERT-NO-BOX: 5 PASS / 0 FAIL

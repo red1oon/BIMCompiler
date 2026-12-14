@@ -1,0 +1,42 @@
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_MACHINE {"cpu":"13th Gen Intel(R) Core(TM) i5-13500HX","gpu":"NVIDIA GeForce RTX 4060 Laptop GPU","ram_gb":31,"chrome":""} chrome=Chrome/147.0.7727.57
+§TAKE_C_SETUP bldg=Clinic elements=1950 open_s=10.6 box=[-52.31,-9.58,-1,0.38,56.52,13.53]
+§TAKE_CLOCK C node=1797219433.790 firstFrameTs=1797219433.805
+§TAKE_MARK C read_start t=1797219434.797
+§TAKE_MARK C read_done t=1797219437.551 {"parts":1942,"designs":1230,"lines":2510,"pieces":2870,"bad":0,"byCls":{"IfcWallStandardCase":1065,"IfcPlate":170,"IfcSlab":3,"IfcStairFlight":6,"IfcDoor":254,"IfcCovering":250,"IfcWall":15,"IfcRailing":3,"IfcWindow":58,"IfcFurnishingElement":118},"ms":115}
+§TAKE_C_READ parts=1942 designs=1230 lines=2510 pieces=2870 sum_qty_mismatch=0 ms=115 byClass={"IfcWallStandardCase":1065,"IfcPlate":170,"IfcSlab":3,"IfcStairFlight":6,"IfcDoor":254,"IfcCovering":250,"IfcWall":15,"IfcRailing":3,"IfcWindow":58,"IfcFurnishingElement":118}
+  ✅ C READ every accepted family of Clinic read as a BOM by the app's own planFor + bomOf: 1942 parts, 2510 lines; Σ qty = the piece count on every one (W-FAMILY-BOM B1)  {"parts":1942,"designs":1230,"lines":2510,"pieces":2870,"bad":0,"byCls":{"IfcWallStandardCase":1065,"IfcPlate":170,"IfcSlab":3,"IfcStairFlight":6,"IfcDoor":254,"IfcCovering":250,"IfcWall":15,"IfcRailing":3,"IfcWindow":58,"IfcFurnishingElement":118},"ms":115}
+§TAKE_C_VERDICT READ=PASS
+§TAKE_C_PICK {"rail":{"fid":1922,"W":2.124,"w":1.6239995956420898,"kw":1,"n":13,"P":0.11999988555908203,"pieceW":0.019796371459960938,"first":9.981101989746094,"last":11.421101570129395,"span":1.4399995803833008,"verts":1440,"box":[-16.55900001525879,-16.51980972290039,9.927000045776367,11.550999641418457,1.6689286397308933e-8,1.0997964143753052]},"furn":{"fid":326,"W":1.12,"ext":0.9200000166893005},"slope":null,"tried":["120:81a7e88f:family-no-plane","122:183ebcd3:family-no-plane","188:8dbd9e9d:family-oblique-band","189:6f3f8bca:family-oblique-band","190:190ec78a:family-oblique-band","191:a45c5bdd:family-oblique-band","1765:da081705:family-oblique-band","1766:8f2767c0:family-oblique-band","1922:568e0565:ok-no-slope"]}
+§TAKE_MARK C rail_start t=1797219440.125
+§TAKE_MARK C rail_field t=1797219440.454 {"field":{"x":372,"y":959,"w":70,"h":24}}
+§TAKE_MARK C rail_typed t=1797219441.369 {"field":{"x":372,"y":959,"w":70,"h":24},"stat":"Width (overall) of #1922: 1.624 → 2.124, repeated pieces 13 → 17 at the same pitch (one signed row, Ctrl+Z undoes it)","line":"§PARAM commit row=1951 fid=1922 path=w 1.624→2.124 ms=41 touched=1 incremental=true openings=0 fillings=0"}
+§TAKE_MARK C rail_done t=1797219442.289
+§TAKE_C_RAIL §PARAM commit row=1951 fid=1922 path=w 1.624→2.124 ms=41 touched=1 incremental=true openings=0 fillings=0 run 13 → 17 want 17 | §FAMILY-BOM part=fid 1922 pieces=16 lines=3 | piece 0.0196×0.0198×1.06 m (90 verts) w:REPEAT h:SPAN qty=17 | piece 0.0196×0.0198×1.06 m (90 verts) w:FIXED h:SPAN qty=2 | piece 0.0392×1.624×0.0396 m (90 verts) w:SPAN h:FI
+§TAKE_C_ENGINE railing calls REPEAT=22 SPAN=62 (window.BomStrategies)
+§TAKE_MARK C furn_start t=1797219444.690
+§TAKE_MARK C furn_field t=1797219444.957 {"field":{"x":372,"y":959,"w":70,"h":24}}
+§TAKE_MARK C furn_typed t=1797219445.637 {"field":{"x":372,"y":959,"w":70,"h":24},"stat":"Width (overall) of #326: 0.92 → 1.12 (one signed row, Ctrl+Z undoes it)","line":"§PARAM commit row=1952 fid=326 path=w 0.92→1.12 ms=34 touched=1 incremental=true openings=0 fillings=0"}
+§TAKE_MARK C furn_done t=1797219446.887
+§TAKE_C_FURN §PARAM commit row=1952 fid=326 path=w 0.92→1.12 ms=34 touched=1 incremental=true openings=0 fillings=0 w=1.119999885559082
+  ✅ C BACK2BACK the railing w=2.124 (ONE GEOM_PARAM; 13 → 17 balusters at the pitch) then a furniture piece w=1.12 (ONE GEOM_PARAM; overall w = typed) (F17, F16)  {"r1":{"w":2.12399959564209,"kw":1,"n":17,"P":0.11999988555908203,"pieceW":0.019796371459960938,"first":9.731101989746094,"last":11.651102066040039,"span":1.9200000762939453,"verts":1800,"box":[-16.55900001525879,-16.51980972290039,9.677000045776367,11.800999641418457,1.6689286397308933e-8,1.0997964143753052]},"fw":1.119999885559082}
+§TAKE_C_VERDICT BACK2BACK=PASS
+  ✅ C ENGINE the railing's resize called window.BomStrategies REPEAT and SPAN (the module the shed's bay calls: one engine, W-BOM-ONE-ENGINE)  {"c0":{"REPEAT":0,"SPAN":0},"c1":{"REPEAT":22,"SPAN":62}}
+§TAKE_C_VERDICT ENGINE=PASS
+§TAKE_COST C step=rail ms=41
+§TAKE_COST C step=furn ms=34
+§TAKE_C_PANEL rows=[{"key":"w.stretch","level":"SHAPE","title":"SHAPE: the one interior band whose crossing faces all run along the axis; sibling 81a7e88fbbcb69a8 (w 6.1668): 574 planes vs 2189; sibling 183ebcd3efeb29b0 (w 6.2456): 585 planes vs 2180; sibling 8dbd9e9df437fab2 (w 5.14): 486 planes vs 205; sibling 6f3f8bca26e9313f (w 3.68): 354 planes vs 165; sibling 190ec78aa6343adf (w 5.14): 486 planes vs 201; sibling a45c5bdd43e3aa8a (w 3.71): 354 planes vs 181; sibling da0817056a229256 (w 3.7825): 354 planes vs 204; sibling 8f2767c0901fd829 (w 5.14): 486 planes vs 250","sel":"rule.w.band","opts":["[0,0.002602]","[0.022398,1.601602]","[1.621398,1.624]"]},{"key":"w.kept","level":"SHAPE","title":"SHAPE: measure
+§TAKE_MARK C gap_start t=1797219449.307 {"panel":null,"sel":{"x":1720,"y":366,"w":119,"h":15}}
+§TAKE_MARK C gap_done t=1797219452.384 {"panel":null}
+§TAKE_C_GAP §FAMILY-RULE-SWITCH row=1953 GEOM_PARAM fid=1922 rule.w.count="maxgap" ms=28 verify=true rows=[["GEOM_PARAM","rule.w.count","maxgap"]] run={"w":2.12399959564209,"kw":1,"n":18,"P":0.11411762237548828,"pieceW":0.019796371459960938,"first":9.731101989746094,"last":11.671101570129395,"span":1.9399995803833008,"verts":1890,"box":[-16.55900001525879,-16.51980972290039,9.677000045776367,11.800999641418457,1.6689286397308933e-8,1.0997964143753052]} clear_gap=0.09432125091552734 | basis "SHAPE: pitch measured on 13 exact copies (§1); sibling 8dbd9e9df437fab2 holds 6 at 0.14, the rule lays 42; sibling 190ec78aa6343adf holds 6 at 0.14, the rule lays 42; sibling 8f2767c0901fd829 holds 6 | §FAMILY-CONVENTION loaded rows=2 refused=0
+  ✅ C CONVENTION the count row switched to "max gap (convention)" = ONE GEOM_PARAM rule.w.count; the clear gap between balusters < 0.100 m, the cited guard sphere (ADK 2013 ¶1.39 a; Y5 / Y6)  {"gap":0.09432125091552734,"rows":1}
+§TAKE_C_VERDICT CONVENTION=PASS
+  ❌ C SLOPE a railing whose w takes the slope rule  none found
+§TAKE_C_VERDICT SLOPE=FAIL
+§DP-SIGNED C verify={"ok":true,"len":1953,"tip":"5c633020fc3a4c01eb36158bb3fa073119d4863aa4ee9016cffd1e2b63b8aa5b","lastId":1953}
+  ✅ C SIGNED the whole op-log verifies (F10)  {"ok":true,"len":1953,"tip":"5c633020fc3a4c01eb36158bb3fa073119d4863aa4ee9016cffd1e2b63b8aa5b","lastId":1953}
+§TAKE_C_VERDICT SIGNED=PASS
+§TAKE_C_OUTSIDE requests=1 hosts=["https://objectstorage.ap-kulai-2.oraclecloud.com"]
+§TAKE_C_ERRORS page=0 
+§TAKE C frames=1087 span_s=18.6 marks=12 keys=16
+§TAKE_C_RESULT 5 PASS / 1 FAIL

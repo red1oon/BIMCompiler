@@ -1,0 +1,24 @@
+§CUES beats=23 voiced=17 cut=[] verdicts={'S.BAY': True, 'S.ENGINE': True, 'S.SIGNED': True, 'C.READ': True, 'C.BACK2BACK': True, 'C.ENGINE': True, 'C.CONVENTION': True, 'C.SIGNED': True, 'D.FIELDS': True, 'D.ROOMSAVE': True, 'D.BACK2BACK': True, 'D.RULES': True, 'D.SWITCH': True, 'D.SLOPE': True, 'D.INSERT': True, 'D.SIGNED': True}
+§CUE 0a still  | F: A fast advance is many parts moving under one plan. Can a model's parts move like that? | proof: the question, about the image
+§CUE 0b morph  |  | proof: §FILM_ARROW + §FILM_MORPH + take S track_start
+§CUE 2 app S | M: One click: the shed gains a bay, counted as one bill of materials. | proof: §TAKE_S_BAY (W-DXF-ADD-BAY, B2)
+§CUE 1 card ch |  | proof: -
+§CUE 3 app C | M: Every part of this clinic reads as a bill of materials, all at once. | proof: §TAKE_C_READ (B1, W-FAMILY-BOM)
+§CUE 4 app C | F: A railing and a piece of furniture, one row each. | proof: §TAKE_C_RAIL + §TAKE_C_FURN (F17, F16)
+§CUE 5 app D | M: A door and a window, the same way. | proof: §TAKE_D_B2B (F12)
+§CUE 6 card engine | F: From a shed's bay down to a baluster, one engine does the sizing. | proof: the takes' counted calls (S.ENGINE, C.ENGINE); W-BOM-ONE-ENGINE (B2)
+§CUE 7 card ch |  | proof: -
+§CUE 8 app D | F: Every rule says where it comes from, and a guess is shown in yellow. | proof: §TAKE_D_RULES (B3, W-FAMILY-YELLOW page P1)
+§CUE 9 app D | M: Switch a guess, and it is one row, one undo. | proof: §TAKE_D_SWITCH (B3, P2)
+§CUE 10 app C | F: A cited rule: gaps under a hundred millimetres, from the standard it names. | proof: §TAKE_C_GAP (B4, Y5 / Y6)
+§CUE 11 app D | M: A rail on one slope grows along that slope. | proof: §TAKE_D_SLOPE (B5, Y8)
+§CUE 12 card ch |  | proof: -
+§CUE 13a app D | F: An inserted part shows its real shape at once. | proof: §TAKE_D_INSERT N1 (B6, W-INSERT-NO-BOX)
+§CUE 13b app D | M: Or it is refused, with the reason. | proof: §TAKE_D_INSERT N2 (B6)
+§CUE 14 app D | M: And Part Four's findings are fixed: a room saves, and the fields stay clear. | proof: §TAKE_D_SAVE + §TAKE_D_FIELDS (B7)
+§CUE 14b card conquest | F: Against Revit, the stronger side: the ground taken, and where Revit is still ahead. | proof: MODELLER_MASTER §VS-REVIT (this film's rows only, #3998–#4004); Revit cells from Autodesk's API pages (§REVIT-VAULT-STUDY table 1)
+§CUE 15 card honest | M: The yellow guess holds on Duplex's windows; on the hospital's doors it matched thirty-two pairs and missed one thousand two hundred and eighty-six. | proof: W-FAMILY-YELLOW Y7 §FAMILY-SCORE (re-run)
+§CUE 16 card progress | M: Next comes Normandy, and after it the vault, where the real family rules live. / M: Speed took the ground; the vault holds the rest. | proof: MODELLER_MASTER §REVIT-VAULT-STUDY (our plan)
+§CUE 17 closing  |  | proof: take S close_start..close_end, then the map
+§CUE 18 card trial | M: Still on trial. Testers are welcome. | proof: house style
+§CUE 19 card last |  | proof: house style

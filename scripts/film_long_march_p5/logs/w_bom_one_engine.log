@@ -1,0 +1,7 @@
+§BOE E1 railing count [{"role":"w","n0":13,"n":17,"P":0.11999999980131786,"P0":0.11999999980131786,"mode":"pitch","first":-0.9851481914520264,"slope":false}] · bay {"n":14,"step":3.048} span factor 1.0769230769230769 · calls REPEAT={"railing":1,"bay":1} SPAN={"railing":3,"bay":1}
+§BOE PASS E1 the railing count and the bay call the SAME engine functions (REPEAT from both, SPAN from both) — {"REPEAT":{"railing":1,"bay":1},"SPAN":{"railing":3,"bay":1},"balusters":17,"bays":14}
+§BOE E2 old idioms ["Math.floor(span / R.P","size - ax.ext","c * R.P","(Lm + pitch) / Lm","d = dir * pitch","bc.dir * bc.pitch"] in family_flex.js, bay_add.js, dxf_import_ui.js, tools/model_session.js, modeller.html → [] · engine named: family_flex.js:2 bay_add.js:2
+§BOE PASS E2 no second repeat / stretch arithmetic in the sizing paths; both callers name REPEAT and SPAN — {"hits":[],"names":["family_flex.js:2","bay_add.js:2"]}
+§BOE E3 falsifier copy → [{"f":"bay_add_falsify_2699132.js","hits":["(Lm + pitch) / Lm"]}]
+§BOE PASS E3 FALSIFIER: a local stretch put back into bay_add.js is found by the E2 grep — [{"f":"bay_add_falsify_2699132.js","hits":["(Lm + pitch) / Lm"]}]
+§BOE SUMMARY 3 PASS / 0 FAIL / 0 INCONCLUSIVE
