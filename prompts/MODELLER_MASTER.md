@@ -314,6 +314,8 @@ resume."*)**
   3. **Raise the accuracy score** (the vault's payoff scene): today's held-out census misses at scale (Hospital doors 32 / 1,286, SampleCastle 166 / 488).
      Measure WHY per class first (frame bands, glazing, leaf splits), add rule kinds / conventions with citations, re-run the census. The film shows
      the mismatch count falling — only what is measured.
+    **Held-out BUILDING rule (adopted 2026-12-15 from an outside review the owner shared):** a rule is developed on some residents and scored on a
+    resident it was NOT tuned on (leave-one-building-out); the census reports both, so "fixed Hospital doors" cannot pass for "fixed the rule".
   4. **Family depth Revit has and we lack** (pick by the census): formulas between parameters, visibility (yes / no) switches, nesting via BOM recursion,
      round parts (a diameter rule; DXF2BIM `parametric(profile, params)` entries).
   5. **The defence beat's evidence:** re-run W-PQ-KEMKEY / W-PQ / W-PQ-BADGE on the recording machine; a real team session if the badge is to be shown.
