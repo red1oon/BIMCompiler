@@ -84,6 +84,7 @@ LAYERS = {   # R12: name -> (ACI colour, lineweight 1/100 mm, linetype)
     'S-COLS': (2, 50, 'Continuous'), 'A-COLS': (7, 50, 'Continuous'),    # §L1.6 C1 columns (filled section)
     'A-GLAZ-OVHD': (4, 18, 'DASHED'), 'A-DOOR-OVHD': (3, 18, 'DASHED'),  # §L1.6 O3 openings above the cut plane (DASHED: ezdxf's standard set has no HIDDEN)
     'A-FLOR-STRS': (7, 18, 'Continuous'),                                 # §L1.6 stairs: cut outline only
+    'S-FNDN': (2, 18, 'DASHED'),                                          # §FDN_PLAN footings, below the cut (hidden)
 }
 
 
@@ -956,7 +957,9 @@ def write_plan(model, grid, storey, view, db_path, out_path, log):
     log(f"§VIEW {view} storey={storey['name']!r} elev={storey['elev']:.4f}")
     doc = new_doc()
     msp = doc.modelspace()
-    cut_z = storey['elev'] + CUT_OFFSET
+    cut_z = storey['cut'] if 'cut' in storey else storey['elev'] + CUT_OFFSET
+    if storey.get('foundation'):
+        log(f"§FDN_PLAN storey={storey['name']!r} elev={storey['elev']:.4f} cut_z={cut_z:.3f} (half the lowest foundation wall top above the level, under the {CUT_OFFSET} m cut)")
     cut = run_section_cut(db_path, cut_z=cut_z)
     # §L1.5 P1: every element the cut plane cuts (section_cut CUT: minZ < cut_z < maxZ), whatever its storey
     cut = sorted([c for c in cut if c.category == 'CUT' and c.ifc_class in PLAN_CUT_CLASSES], key=lambda c: c.guid)
@@ -1177,6 +1180,14 @@ def write_plan(model, grid, storey, view, db_path, out_path, log):
                     _dim(msp, (a, fc), (b, fc), (a, base_c), 0, log, f'{view}/{side}/{tier}', (0, sg))
                 else:
                     _dim(msp, (fc, a), (fc, b), (base_c, a), 90, log, f'{view}/{side}/{tier}', (sg, 0))
+    if storey.get('foundation'):   # §FDN_PLAN: the footings of this storey, below the cut plane: their outline at mid-height, hidden (= std2d.js)
+        for e in sorted((e for e in model['els'] if e['cls'] == 'IfcFooting' and e['storey'] == storey['name'] and len(e['v']) and len(e['f'])), key=lambda e: e['guid']):
+            g = _slice_poly(e, (e['z0'] + e['z1']) / 2)
+            polys = [] if g is None else [q for q in (getattr(g, 'geoms', None) or [g]) if q.geom_type == 'Polygon']
+            for q in polys:
+                pl = msp.add_lwpolyline([(mm(x), mm(y)) for x, y in list(q.exterior.coords)[:-1]], close=True, dxfattribs={'layer': 'S-FNDN'})
+                _tag(pl, e['guid'])
+            log(f"§FOOTING guid={e['guid']} storey={storey['name']!r} z={e['z0']:.3f}..{e['z1']:.3f} outlines={len(polys)}")
     # title
     _text(msp, f"{storey['name'].upper()} PLAN (FFL {storey['elev']:+.3f})  1:{SCALE}",
           ((E[0] + E[1]) / 2, E[2] - (BUBBLE_C + 14) * SCALE), TXT_TITLE, 'A-ANNO-TTLB')
@@ -1197,6 +1208,7 @@ def write_elevation(model, grid, face, out_path, log):
     gs = model['grid_storey']
     g_el = next(s['elev'] for s in model['storeys'] if s['name'] == gs)
     vis = {s['name'] for s in model['storeys'] if s['elev'] >= g_el}
+
     for s in model['storeys']:
         if s['name'] not in vis:
             log(f"§ELEV_SKIP storey={s['name']!r} elev={s['elev']:.4f} below grid storey (R11)")
@@ -1260,7 +1272,8 @@ def write_elevation(model, grid, face, out_path, log):
     xs = [hp(env[0], env[2]), hp(env[1], env[3])]
     H0, H1 = mm(min(xs)), mm(max(xs))
     # levels (G4)
-    levels = [(s['name'].upper(), s['elev']) for s in model['storeys'] if s['name'] in vis]
+    fdn = fdn_plan(model)   # §FDN_PLAN: the foundation plan's level is drawn too (std2d.js D26); its walls stay off the elevation (R11)
+    levels = [(s['name'].upper(), s['elev']) for s in model['storeys'] if s['name'] in vis or (fdn and s['name'] == fdn['name'])]
     if model['roof_top'] is not None:
         levels.append(('T/ROOF', model['roof_top']))
     levels.sort(key=lambda l: l[1])
@@ -1310,6 +1323,23 @@ def plan_storeys(model):
         if any(w['storey'] == s['name'] and w['z0'] <= cz < w['z1'] for w in model['walls']):
             out.append(s)
     return out
+
+
+def fdn_plan(model):
+    """§FDN_PLAN (bim-ootb SPEC_SHEETS §ROUND-TRIP-CLOSING G5, = std2d.js fdnPlan): the foundation storey gets its own plan when it has walls, cut at the level + half its
+    lowest wall top above it when that is under the 1.2 m cut; never the grid storey."""
+    fnd = model['foundation']
+    st = next((s for s in model['storeys'] if s['name'] == fnd), None) if fnd is not None else None
+    if st is None or fnd == model['grid_storey']:
+        return None
+    fw = [w for w in model['walls'] if w['storey'] == fnd and w['z1'] > st['elev']]
+    if not fw:
+        return None
+    top = min(w['z1'] for w in fw)
+    cut = st['elev'] + min(CUT_OFFSET, (top - st['elev']) / 2)
+    if not any(w['z0'] < cut < w['z1'] for w in fw):
+        return None
+    return dict(st, cut=cut, foundation=True)
 
 
 def roof_storey(model):
@@ -1450,7 +1480,8 @@ def write_section(model, grid, out_path, log):
     log(f'§SECTION contours={n}')
     gs = model['grid_storey']
     g_el = next(s['elev'] for s in model['storeys'] if s['name'] == gs)
-    levels = [(s['name'].upper(), s['elev']) for s in model['storeys'] if s['elev'] >= g_el]
+    fdn = fdn_plan(model)
+    levels = [(s['name'].upper(), s['elev']) for s in model['storeys'] if s['elev'] >= g_el or (fdn and s['name'] == fdn['name'])]
     if model['roof_top'] is not None:
         levels.append(('T/ROOF', model['roof_top']))
     levels.sort(key=lambda l: l[1])
@@ -1515,7 +1546,8 @@ def _write_std_set(db_path, out_dir, prefix, png, door_ops, scale):
     resolve_hosts(model, log)   # §L1.6 O1
     grid = derive_grid(model, log)
     paths = {}
-    for s in plan_storeys(model):
+    fdn = fdn_plan(model)
+    for s in plan_storeys(model) + ([fdn] if fdn else []):
         view = plan_view(s['name'])   # §L1.6 N: from the model storey
         p = os.path.join(out_dir, f'{prefix}_{view}_std.dxf')
         write_plan(model, grid, s, view, db_path, p, log)
