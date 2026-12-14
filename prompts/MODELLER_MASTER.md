@@ -296,6 +296,13 @@ resume."*)**
   | BCF round trip, clash diff per version, IDS check in app, author per change | ⏳ SPEC_COORDINATION | Revit relies on add-ons / cloud; verdict after green |
   | no placeholder boxes (real mesh or refused) | #4004 | n/a (a fix of ours) |
   | 100k+ models, content libraries, .rvt, family depth | — | REVIT AHEAD |
+  **Film use (owner 2026-12-14, verbatim: "Of course we winning only that 2D3D roundtrip, the rest keeps the gap honestly"; "the items I meant is done
+  here … don't push done items there. Mark out more for next, but a superior enemy conquest table can be used in Blitzkrieg"):**
+  - **Part V Blitzkrieg** (built from #3998–#4004): a CONQUEST TABLE card, Revit framed as the SUPERIOR enemy; rows = only those done items; verdicts
+    only "GROUND TAKEN" / "REVIT AHEAD" (naming what Revit still has); no "we win".
+  - **Part VI Normandy** (next): only the items in build now (SPEC_COORDINATION, SPEC_SHEETS, W-ROUNDTRIP-CLOSED); a WIN is claimed ONLY on the closed
+    2D → 3D → 2D round trip once green; every other row keeps its gap; Blitzkrieg's done items are not reused. **Part VII** = the vault.
+  - The WE LEAD rows above are standing facts for the lane, not win claims for these two films.
   **Next on the roadmap table:** mirror / split / offset-as-copy; joins for rotated / arc walls; the opened-storey level move above; stairs + curtain
   walls (P7, with stair rails along the slope); then the palette list (SPEC_PALETTE_LIBRARY §7).
   **Also next, after Part IV, in order:** round parts (fittings: a diameter rule, the DXF2BIM `parametric(profile, params)` entries); furniture / columns /
