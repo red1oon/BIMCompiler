@@ -1321,7 +1321,37 @@ Tap the **Export** pill. The menu offers:
 - **Regulatory Report…** — the facts of the model for a submission (checks, loads, bill, assumptions) as a page to attach (needs a converted 2D set). A facts form asks for what the model cannot state.
 - **Analytical model (STAAD)…** — nodes, members, sections, supports and self-weight as a `.std` file, from a converted drawing set or any `.ifc`: a starting model, not a design.
 - **BCF issue (.bcfzip)** — your current view and selection, as an issue (see below).
-- **2D drawings (DXF)** — plans, elevations, roof and section with markings, so a model goes back to drawings (the reverse of [2D Drawings → BIM](DXF2BIMGuide.md)).
+- **2D drawings (DXF)** — plans, elevations, roof and section with markings, so a model goes back to drawings (the reverse of [2D Drawings → BIM](DXF2BIMGuide.md)). Its **SHEET** section puts several views on one ISO sheet at chosen scales, with a title block, as DXF and vector PDF ([Sheets](#sheets-views-at-a-scale-on-one-iso-sheet-as-dxf-and-pdf)).
+
+### Sheets — views at a scale on one ISO sheet, as DXF and PDF
+
+**Export ▸ 2D drawings** draws the standard set (plans, elevations, roof, section). Below its report, the **SHEET** section puts
+several of those views on **one printed sheet**:
+
+1. Tick the views you want and give each its **scale** (1:10 … 1:500, the ISO 5455 list). Plans at 1:50 and elevations at 1:100 on
+   the same sheet is fine: every view keeps its own scale in its title, the title block names the main one.
+2. Pick the **paper** (A4 … A0, ISO 5457) or leave **Auto**: the smallest sheet that holds the views. Pick the **line group**
+   (0.5 by default: cut walls 0.5 mm, everything seen, dimensions and grid 0.25 mm, symbols 0.35 mm, the frame 0.7 mm).
+3. **Compose sheet.** The views are placed automatically (their rows show in yellow: a first fit). Type an x / y for a view to move
+   it, then **Apply rows + title block**. A view never lands on another view or on the title block: such a row is refused.
+
+![The SHEET section after Compose: views with their scales, the paper, and one row per view (yellow = placed automatically)](img/modeller/sheet-panel.png)
+
+**The title block** (ISO 7200) fills itself from your model where the model says it: the project name from the IFC project, the
+author from the IFC's owner. What the model does not say (drawing number, date of issue, revision, approved by, legal owner) stays a
+**yellow placeholder with a `?`** until you type it (the TITLE BLOCK rows in the picture above). Nothing is made up.
+
+**Download sheet PDF** gives a vector PDF at the true paper size: lines are real lines with their weights, text is real text (you
+can search and copy it), and a 1 m wall at 1:50 measures exactly 20 mm on the printed page. **Download sheet DXF** gives the same
+sheet as one drawing in paper millimetres, which any DXF viewer shows the same way (the per-view DXF set in the .zip stays in model
+millimetres, for CAD work and for re-import).
+
+![The downloaded PDF sheet: two plans at 1:50, an elevation and the section at 1:100, the ISO frame and the title block](img/modeller/sheet-pdf.png)
+
+**After an edit**, export again: the sheet you composed comes back (same paper, scales, positions and title block), so only what you
+changed moves on paper. The 2D export reads the IFC you opened; **Redraw from the current model** draws from the Modeller's own IFC
+of your edited model instead. For a building you opened from an IFC that IFC does not carry its storeys yet (see
+[IFC](#ifc-the-whole-building-you-opened), "Not in the file yet"), so the button says so and the drawings stay those of the opened file.
 
 ### IFC — the whole building you opened
 
