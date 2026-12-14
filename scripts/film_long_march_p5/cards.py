@@ -43,31 +43,27 @@ for k, t in [('CH 1', 'SPEED'), ('CH 2', 'THE YELLOW LADDER'), ('CH 3', 'NO MORE
     im, d = new(); spaced(d, (960, 420), 'REVIT — THE LONG MARCH  ·  ' + k, SANSB(34), CORAL, 7); line(d, (960, 560), t, SANSB(120), OFFW, name=k)
     save(im, 'ch_' + k.replace(' ', ''), False)
 
-# 6: ONE ENGINE — the one module both the bay and the railing call, with the takes' own counted calls
-CS, CC, BY = F.get('calls_S') or {}, F.get('calls_C') or {}, F.get('bay') or {}
+# 6: ONE ENGINE — the highlight only (house rule 2026-12-14: details in the guide): the bay and the railing size through the same engine; the takes' counted
+# calls stay in the logs and the BUILD RESULT, not on the card
 im, d = new()
-spaced(d, (960, 120), 'ONE ENGINE', SANSB(34), CORAL, 7)
-line(d, (960, 250), 'viewer/bom_engine/bom_strategies.js', MONO(46), OFFW, name='engine')
-line(d, (960, 330), 'REPEAT  ·  SPAN', SANSB(40), BLUE, name='engine')
-d.line([(560, 380), (430, 470)], fill=DIM, width=3); d.line([(1360, 380), (1490, 470)], fill=DIM, width=3)
-line(d, (430, 520), "the shed's bay (bay_add.js)", SANSB(34), OFFW, name='engine'); line(d, (1490, 520), "the railing's balusters (family_flex.js)", SANSB(34), OFFW, name='engine')
-line(d, (430, 580), f'take S: REPEAT ×{CS.get("REPEAT")} · SPAN ×{CS.get("SPAN")}', MONO(30), GREY, name='engine'); line(d, (1490, 580), f'take C: REPEAT ×{CC.get("REPEAT")} · SPAN ×{CC.get("SPAN")}', MONO(30), GREY, name='engine')
-line(d, (430, 630), f'one bay of {BY.get("pitch")} m · {BY.get("copies")} parts copied', SANS(26), GREY, name='engine'); line(d, (1490, 630), 'one resize: the run recounted', SANS(26), GREY, name='engine')
-line(d, (960, 740), 'calls counted on the one object the page loaded (window.BomStrategies)', SANS(26), GREY, name='engine')
+spaced(d, (960, 200), 'ONE ENGINE', SANSB(40), CORAL, 8)
+line(d, (960, 420), "a shed's bay", SANSB(64), OFFW, name='engine')
+line(d, (960, 520), 'and a railing\'s balusters', SANSB(64), OFFW, name='engine')
+line(d, (960, 640), 'are sized by the same engine', SANS(40), GREY, name='engine')
 save(im, 'engine', True)
 
 # 14b: THE CONQUEST TABLE (owner 2026-12-14: "a superior enemy conquest table can be used in Blitzkrieg"): ONLY this film's items (bim-ootb #3998–#4004), Revit
 # framed as the stronger side. Verdicts only GROUND TAKEN / REVIT AHEAD. Wording from MODELLER_MASTER §VS-REVIT 2026-12-14; every Revit-side cell is a statement read on
 # Autodesk's own Revit API pages (MODELLER_MASTER §REVIT-VAULT-STUDY table 1: a2, a3, b2–b4, d1, d2, d3, row c) — a statement not checked there is left out ("—").
 CONQ = [
- ('a part resized without an editor', 'families edited in the Family Editor: parameters, types (FamilyManager)', 'a harvested part read as a bill of materials, sized by one engine (#4001)', 'GROUND TAKEN'),
- ("a part's pieces counted as it grows", 'arrays driven by a count parameter (BaseArray.Label)', 'the count read off the part: keep pitch, fixed number, max gap by a cited rule (#4002)', 'GROUND TAKEN'),
- ('every rule shows its evidence', "the author's rules; the API gives parameters, formulas, labelled and locked dimensions — not the editor's own sketch constraints", 'sibling · IFC · shape · convention · default (yellow), switched as one row (#4002)', 'GROUND TAKEN'),
- ('one engine, a shed bay to a baluster', '—', "the bay and the railing call the same REPEAT / SPAN (#4003)", 'GROUND TAKEN'),
- ('no placeholder boxes', '—', 'a real mesh at once, or refused with the reason (#4004)', 'GROUND TAKEN'),
- ('the Part IV findings', '—', 'a room is not a clash partner · the fields clear of the ledger · S on a drawn wall refused (#3998–#4000)', 'GROUND TAKEN'),
- ('family depth', 'formulas (FamilyParameter.Formula), yes/no visibility (associated parameters), nested families', 'a rule read off the mesh: no formulas, no visibility switches, no nesting', 'REVIT AHEAD'),
- ('accuracy at scale', "the author's formulas and constraints decide every size", 'the yellow default misses at scale (the census, next card)', 'REVIT AHEAD'),
+ ('a part resized without an editor', 'families edited in the Family Editor: parameters and types', 'a part from your own model, read as a bill of materials and sized by one engine', 'GROUND TAKEN'),
+ ("a part's pieces counted as it grows", 'arrays driven by a count parameter', 'the count read off the part, or set by a cited rule', 'GROUND TAKEN'),
+ ('every rule shows its evidence', "the author's own rules, not all of them readable from outside", 'each rule names where it comes from; a guess is yellow, switched as one row', 'GROUND TAKEN'),
+ ('one engine, a shed bay to a baluster', '—', "the bay and the railing call the same sizing", 'GROUND TAKEN'),
+ ('no placeholder boxes', '—', 'the real shape at once, or refused with the reason', 'GROUND TAKEN'),
+ ('the Part IV findings', '—', 'a room saves, the fields stay clear, scale on a drawn wall says why not', 'GROUND TAKEN'),
+ ('family depth', 'formulas, yes/no visibility, nested families', 'a rule read off the shape: no formulas, no switches, no nesting', 'REVIT AHEAD'),
+ ('accuracy at scale', "the author's formulas and constraints decide every size", 'the yellow guess misses on big models (next card)', 'REVIT AHEAD'),
 ]
 im, d = new()
 spaced(d, (960, 64), 'THE CONQUEST TABLE  ·  REVIT, THE STRONGER SIDE', SANSB(30), CORAL, 5)
@@ -90,31 +86,27 @@ for g, rv, us, vd in CONQ:
         if j < len(c3): d.text((X[2], y + j * 27), c3[j], font=f2_, fill=OFFW, anchor='lm')
     d.text((X[3], y), vd, font=SANSB(22), fill=col, anchor='lm'); y += n * 27 + 16
 d.line([(60, y - 6), (1860, y - 6)], fill=DIM, width=2)
-line(d, (70, y + 18), '"—": no Revit statement checked against Autodesk\'s own documentation for this row (left out, not assumed).', SANS(20), GREY, anchor='lm', maxw=1780, name='conquest')
+line(d, (70, y + 18), '"—": no Revit statement checked against Autodesk\'s own documentation for this row (left out, not assumed). The details: the guide.', SANS(20), GREY, anchor='lm', maxw=1780, name='conquest')
 y += 40
 if y > 845: print(f'§CARD_OVERFLOW conquest y={y} reaches the subtitle band'); BAD.append(('conquest', 'y', y))
 print(f'§CARD_CONQUEST rows={len(CONQ)} taken={sum(1 for r in CONQ if r[3] == "GROUND TAKEN")} revit_ahead={sum(1 for r in CONQ if r[3] == "REVIT AHEAD")} bottom_y={y}')
 save(im, 'conquest', True)
 
-# 15: the honest card — the accuracy census as measured (W-FAMILY-YELLOW Y7 §FAMILY-SCORE, re-run here): held-out sibling pairs, match / mismatch
+# 15: the honest card — the highlight of the census (W-FAMILY-YELLOW Y7 §FAMILY-SCORE, re-run here), never softened: where the yellow guess holds and where it
+# misses at scale; the full table (every model, class and level) is in the guide and the BUILD RESULT (house rule 2026-12-14)
 CE = F.get('census') or []
+def cell(res, cls, lev): return next((r for r in CE if r['res'] == res and r['cls'] == cls and r['level'] == lev), None)
+dw, hd = cell('Duplex', 'IfcWindow', 'DEFAULT'), cell('Hospital', 'IfcDoor', 'DEFAULT')
 im, d = new()
-spaced(d, (960, 70), 'THE ACCURACY CENSUS, AS MEASURED', SANSB(32), CORAL, 6)
-line(d, (960, 118), 'a part resized to its own model\'s other size, compared plane by plane (held-out sibling pairs: match / mismatch)', SANS(25), GREY, name='honest')
-rows = [r for r in CE if r['level'] in ('SHAPE', 'DEFAULT') and (r['match'] + r['miss']) > 0]
-order = {'Duplex': 0, 'Clinic': 1, 'HHS': 2, 'Hospital': 3, 'SampleCastle': 4}
-rows.sort(key=lambda r: (r['level'] != 'SHAPE', order.get(r['res'], 9), r['cls']))
-x0, y = 150, 175; d.text((x0, y), 'level', font=SANSB(24), fill=GREY, anchor='lm'); d.text((x0 + 200, y), 'model', font=SANSB(24), fill=GREY, anchor='lm'); d.text((x0 + 480, y), 'class', font=SANSB(24), fill=GREY, anchor='lm'); d.text((x0 + 900, y), 'match', font=SANSB(24), fill=GREY, anchor='rm'); d.text((x0 + 1100, y), 'mismatch', font=SANSB(24), fill=GREY, anchor='rm')
-y += 34; LH = 31 if len(rows) <= 21 else 26; FS = 23 if len(rows) <= 21 else 20
-for r in rows:
-    holds = r['miss'] == 0; col = GREEN_ if holds else ((255, 120, 120) if r['miss'] > r['match'] else AMBER_)
-    d.text((x0, y), r['level'], font=SANS(FS), fill=AMBER_ if r['level'] == 'DEFAULT' else OFFW, anchor='lm'); d.text((x0 + 200, y), r['res'], font=SANS(FS), fill=OFFW, anchor='lm'); d.text((x0 + 480, y), r['cls'], font=SANS(FS), fill=OFFW, anchor='lm')
-    d.text((x0 + 900, y), f'{r["match"]:,}', font=MONO(FS), fill=col, anchor='rm'); d.text((x0 + 1100, y), f'{r["miss"]:,}', font=MONO(FS), fill=col, anchor='rm'); y += LH
-d.text((x0 + 1180, 215), 'green: holds', font=SANS(22), fill=GREEN_, anchor='lm'); d.text((x0 + 1180, 245), 'red: misses more than it matches', font=SANS(22), fill=(255, 120, 120), anchor='lm'); d.text((x0 + 1180, 275), 'amber: mixed', font=SANS(22), fill=AMBER_, anchor='lm')
-d.text((x0 + 1180, 335), 'SHAPE: the part leaves no other choice', font=SANS(22), fill=GREY, anchor='lm'); d.text((x0 + 1180, 365), 'DEFAULT: our guess (yellow)', font=SANS(22), fill=GREY, anchor='lm')
-d.text((x0 + 1180, 425), 'pairs refused by the rule are left out', font=SANS(22), fill=GREY, anchor='lm')
-if y > 845: print(f'§CARD_OVERFLOW honest y={y} reaches the subtitle band'); BAD.append(('honest', 'y', y))
-print(f'§CARD_HONEST rows={len(rows)} bottom_y={y}')
+spaced(d, (960, 150), 'HOW GOOD IS THE YELLOW GUESS?', SANSB(34), CORAL, 6)
+line(d, (960, 230), "each part resized to its own model's other size, then compared", SANS(32), GREY, name='honest')
+if dw and hd:
+    line(d, (520, 380), "Duplex's windows", SANSB(46), OFFW, name='honest'); line(d, (1400, 380), "the hospital's doors", SANSB(46), OFFW, name='honest')
+    line(d, (520, 500), f'{dw["match"]:,} right', SANSB(72), GREEN_, name='honest'); line(d, (520, 600), f'{dw["miss"]:,} wrong', SANSB(72), GREEN_, name='honest')
+    line(d, (1400, 500), f'{hd["match"]:,} right', SANSB(72), (255, 120, 120), name='honest'); line(d, (1400, 600), f'{hd["miss"]:,} wrong', SANSB(72), (255, 120, 120), name='honest')
+    line(d, (960, 730), 'the full census, every model and class, is in the film\'s build record', SANS(30), GREY, name='honest')
+else: print('§CARD_OVERFLOW honest: the census rows are missing'); BAD.append(('honest', 'data', 0))
+print(f'§CARD_HONEST duplex_windows={dw} hospital_doors={hd}')
 save(im, 'honest', True)
 # 17: trial invitation (house style)
 im, d = new()
@@ -134,6 +126,7 @@ L(f'takes: the shed {pf("v_S")} · Clinic {pf("v_C")} · Duplex {pf("v_D")} (PAS
 L(f're-run here (PASS/FAIL): W-FAMILY-BOM {pf("w_bom")} · W-FAMILY-BOM-REPLAY {pf("w_replay")} · W-FAMILY-YELLOW {pf("w_yellow")} + page {pf("w_yellow_page")} · W-BOM-ONE-ENGINE {pf("w_one")}', SANS(23), GREY, 34)
 L(f'W-DXF-ADD-BAY {pf("w_bay")} · W-INSERT-NO-BOX {pf("w_insert")} · W-ROOM-SAVE {pf("w_room")} · W-LEDGER-CLEAR {pf("w_ledger")} · W-SCALE-DRAWN-KEY {pf("w_scale")}', SANS(23), GREY, 46)
 L(f'ms on screen: the takes, on this machine: {F.get("cpu")} · {F.get("gpu")} · Chrome {F.get("chrome")}', SANS(23), GREY, 54)
+L('The details: red1oon.github.io/BIMCompiler/ModellerGuide/#how-a-part-resizes-yellow-means-a-guess-you-can-switch', SANSB(23), BLUE, 44)
 L('Licence: MIT · red1org@gmail.com', SANSB(32), OFFW, 58)
 L('Opening map: "Northwestern Europe, 1940 — Campaign in the West, situation on 16 May and operations since 10 May",', SANS(23), GREY, 34)
 L('  The History Department, United States Military Academy (West Point atlas), public domain, via Wikimedia Commons', SANS(23), GREY, 42)

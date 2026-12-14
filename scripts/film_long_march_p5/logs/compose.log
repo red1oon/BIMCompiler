@@ -49,7 +49,7 @@
 §CUT beat=14b kind=card start=78.375 D=10.000 picture=10.000 keys=0 voice=4.548 card=conquest
 §VOICE_AT beat=15 start=88.88 dur=8.65 end=97.53 (beat 88.38+0.50)
 §CUT beat=15 kind=card start=88.375 D=11.000 picture=11.000 keys=0 voice=8.65 card=honest
-§PROGRESS rows=3 row_starts=[0.5, 5.63] census="measured: Clinic, 1,942 parts read as BOMs in 114 ms · the shed's bay, 29 parts, one commit · this machine"
+§PROGRESS rows=3 row_starts=[0.5, 5.63] census="measured on the takes: 1,942 parts read at once"
 §VOICE_AT beat=16 start=99.88 dur=7.93 end=107.80 (beat 99.38+0.50)
 §CUT beat=16 kind=card start=99.375 D=12.000 picture=12.000 keys=0 voice=7.927 card=progress
 §CLOSING the shed with its new bay 3.24s (take S close_start..close_end) → the map 3.2s
@@ -60,4 +60,4 @@
 §FILM_LEN 132.833s beats=23
 §KEYS typed=41 of 41 returns=6 of 6 track_s=132.833 film_s=132.833 peak_before_scale=1.419 | §KEYS_VERDICT PASS
 §SUBS lines=18 file=/home/red1/.cache/film_long_march/work_p5/film.ass
-§MIX out=/home/red1/Videos/Revit_The_Long_March_Part_V_EN_v1_2026-12-14.mp4 voice_only=/home/red1/.cache/film_long_march/work_p5/voice_only.mp4 T=132.833
+§MIX out=/home/red1/Videos/Revit_The_Long_March_Part_V_EN_v2_2026-12-14.mp4 voice_only=/home/red1/.cache/film_long_march/work_p5/voice_only.mp4 T=132.833

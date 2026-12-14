@@ -277,6 +277,12 @@ Subtitles burned in **in the audio's own language** (red1: Thai→Thai, French�
 captions over native audio were tried and DROPPED). Original silent film is never touched; every output a new name.
 Delivered so far (Hospital 0049, `~/Downloads/Hospital_narrated_dialogue_{v3,MALAY,THAI,FRENCH,SPANISH}_AFTER_…mp4`).
 
+**HOUSE RULE — details go into the guide, films dramatize the highlights (owner 2026-12-14, verbatim: *"Details goes into the guide. Films are to
+dramatize the highlights."*):** on screen and in the voice, the HIGHLIGHT in plain words, with at most ONE number per beat — the one that carries the
+story (e.g. "32 right, 1,286 wrong"; "the parts grow, the gaps don't"). CUT algorithm names, key sizes, PR numbers, byte counts, ms and file names from
+the narration, the chips and the cards: they belong in the guide, which the last card points to ("the details: <guide page>"). Credits stay (the last
+card's credentials and PR list, small). First applied: "Revit — The Long March" Part V v2 (FILM_REVIT_LONG_MARCH §PART V BUILD RESULT v2).
+
 **Voices (decided):**
 | Lang | Engine | F / M | Where it runs | Pitch fix |
 |---|---|---|---|---|

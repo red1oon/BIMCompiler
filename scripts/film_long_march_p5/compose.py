@@ -80,46 +80,44 @@ def overlays(b, im, t, segs, P):
         tf = rel(name + '_field'); tt = rel(name + '_typed')
         if tf is None and tt is not None: tf = 0.0
         if tf is not None and t >= tf and (tt is None or t < tt + (until if until is not None else 0.4)): inset(im, mark(tk, name + '_typed')['state'].get('field'), at, k)
+    # house rule (owner 2026-12-14: "Details goes into the guide. Films are to dramatize the highlights."): one plain chip per beat, at most ONE number,
+    # the one that carries the story; algorithm names, ms, byte counts, PR numbers and file names live in the guide (the last card points to it)
     if tag == 'bay':
-        BY = F.get('bay') or {}; c = BY.get('counts') or {}; chip(d, (1880, 92), 'Add a bay ▸ at the end', OFFW, 28)
         tc = rel('bay_committed')
-        if tc is not None and t >= tc - 0.2 and BY:
-            chip(d, (1880, 152), f'+1 bay of {BY["pitch"]} m: {c.get("IfcColumn")} columns · {c.get("IfcBeam")} beams · {c.get("IfcMember")} members · {c.get("IfcPlate")} sheets · {c.get("IfcWall")} walls · {c.get("IfcFooting")} footings', BLUE, 26)
-            chip(d, (1880, 206), f'one commit, {BY["rows"]} rows · the bays: a REPEAT line of the building\'s BOM (qty {F.get("bay_repeat")})', OFFW, 26)
+        if tc is not None and t >= tc - 0.2: chip(d, (1880, 92), 'one click: +1 bay, frames and sheets included', BLUE, 30)
     if tag == 'read':
-        RD = F.get('read') or {}; chip(d, (40, 92), f'Clinic · {F.get("el_C"):,} elements', OFFW, 28, 'la'); tdn = rel('read_done')
-        if RD and t >= 0.6: chip(d, (1880, 92), f'{RD["parts"]:,} parts read as bills of materials: {RD["lines"]:,} lines, {RD["pieces"]:,} pieces', BLUE, 28); chip(d, (1880, 152), f'in {RD["ms"]} ms on this machine · every line\'s quantities add up to the part', OFFW, 26)
+        RD = F.get('read') or {}
+        if RD and t >= 0.6: chip(d, (1880, 92), f'{RD["parts"]:,} parts read as bills of materials, at once', BLUE, 30)
     if tag == 'b2bC':
-        RL, FU = F.get('rail') or {}, F.get('furn') or {}; field('rail'); field('furn')
-        tr, tf = rel('rail_typed'), rel('furn_typed')
-        if tr is not None and t >= tr and RL: chip(d, (1880, 92), f'railing w {RL["w0"]} → {RL["w1"]} m · {RL["n0"]} → {RL["n1"]} balusters · one row · {RL["ms"]} ms', BLUE, 28)
-        if tf is not None and t >= tf and FU: chip(d, (1880, 152), f'furniture w {FU["w0"]} → {FU["w1"]} m · one row · {FU["ms"]} ms', BLUE, 28)
+        RL = F.get('rail') or {}; field('rail'); field('furn'); tr, tf = rel('rail_typed'), rel('furn_typed')
+        if tr is not None and t >= tr and RL: chip(d, (1880, 92), f'the railing: {RL["n0"]} → {RL["n1"]} balusters, the gaps unchanged', BLUE, 30)
+        if tf is not None and t >= tf: chip(d, (1880, 152), 'the furniture: wider, one row', OFFW, 28)
     if tag == 'b2bD':
-        B2 = F.get('b2b') or {}; field('door'); field('win'); tr, tf = rel('door_typed'), rel('win_typed')
-        if tr is not None and t >= tr and B2: chip(d, (1880, 92), f'door w {B2["d0"]} → {B2["d1"]} m · frame kept · one row · {B2["dms"]} ms', BLUE, 28)
-        if tf is not None and t >= tf and B2: chip(d, (1880, 152), f'window w {B2["w0"]} → {B2["w1"]} m · frame kept · one row · {B2["wms"]} ms', BLUE, 28)
+        field('door'); field('win'); tr, tf = rel('door_typed'), rel('win_typed')
+        if tr is not None and t >= tr: chip(d, (1880, 92), 'the door: wider, its frame kept', BLUE, 30)
+        if tf is not None and t >= tf: chip(d, (1880, 152), 'the window: the same rule', OFFW, 28)
     if tag == 'rules':
         ts_ = rel('rules_shown'); pr = mark('D', 'rules_shown')['state'].get('panel')
-        if ts_ is not None and t >= ts_ - 1.6 and pr: inset(im, pr, (700, 120), 1.55); chip(d, (40, 92), 'How it resizes: each rule names its evidence', OFFW, 28, 'la')
+        if ts_ is not None and t >= ts_ - 1.6 and pr: inset(im, pr, (700, 120), 1.55); chip(d, (40, 92), 'yellow: a guess you can switch', AMBER, 30, 'la')
     if tag == 'switch':
-        SW = F.get('switch') or {}; field('gw'); ts_ = rel('switch_done'); tu = rel('sundo_done'); tr = rel('sredo_done')
-        if ts_ is not None and t >= ts_ - 0.6 and SW: chip(d, (1880, 92), f'bands {SW["before"]} → {SW["after"]} m · one row · {F.get("switch_ms")} ms', BLUE, 26)
-        if tu is not None and t >= tu - 0.3: chip(d, (1880, 152), 'Ctrl+Z · back byte for byte' if (tr is None or t < tr - 0.8) else 'Ctrl+Y · the switch again', OFFW, 28)
+        field('gw'); ts_ = rel('switch_done'); tu = rel('sundo_done')
+        if ts_ is not None and t >= ts_ - 0.6: chip(d, (1880, 92), 'another band stretches: one row', BLUE, 30)
+        if tu is not None and t >= tu - 0.3: chip(d, (1880, 152), 'one undo: back exactly', OFFW, 28)
     if tag == 'gap':
-        G, CV = F.get('gap') or {}, (F.get('conventions') or [{}])[0]; tg = rel('gap_done')
-        chip(d, (40, 92), 'the railing ▸ How it resizes ▸ count: max gap (convention)', OFFW, 28, 'la')
-        if tg is not None and t >= tg - 1.2 and G: chip(d, (1880, 92), f'{(F.get("rail") or {}).get("n1")} → {G["n"]} balusters · clear gap {G["gap"]:.3f} m < 0.100 m', BLUE, 28); chip(d, (1880, 152), 'Approved Document K 2013 (England), ¶1.39 a: a 100 mm sphere must not pass', OFFW, 26)
+        tg = rel('gap_done'); chip(d, (40, 92), 'max gap, from a cited standard', OFFW, 28, 'la')
+        if tg is not None and t >= tg - 1.2: chip(d, (1880, 92), 'every gap under 100 mm', BLUE, 30)
     if tag == 'slope':
-        SL = F.get('slope') or {}; field('slope'); tt = rel('slope_typed'); chip(d, (40, 92), "Duplex's handrail: its members run along one slope", OFFW, 28, 'la')
-        if tt is not None and t >= tt and SL: chip(d, (1880, 92), f'w {SL["w0"]} → {SL["w1"]} m along the slope · the rule: slope, a yellow default · {SL["ms"]} ms', BLUE, 28)
+        field('slope'); tt = rel('slope_typed')
+        if tt is not None and t >= tt: chip(d, (1880, 92), 'longer along its own slope', BLUE, 30)
     if tag == 'ins':
-        CI = F.get('insert') or {}; tp, td = rel('ins_press1'), rel('ins_press2')
-        if tp is not None and t >= tp + 0.4 and CI: chip(d, (1880, 92), f'"{CI.get("name")}": drawn at once with its real mesh ({CI.get("assetVerts")} vertices), never a box', BLUE, 28)
-        if td is not None and t >= td + 0.4 and CI: chip(d, (1880, 92), f'"{CI.get("noName")}": refused — it has no real mesh, so no box is placed', AMBER, 28)
+        tp, td = rel('ins_press1'), rel('ins_press2')
+        if tp is not None and t >= tp + 0.4: chip(d, (1880, 92), 'its real shape, at once', BLUE, 30)
+        if td is not None and t >= td + 0.4: chip(d, (1880, 92), 'no real shape: refused, never a box', AMBER, 30)
     if tag == 'fix':
         tsv = rel('save_done'); tf = rel('fields_shown')
-        if tsv is not None and t >= tsv - 0.8: chip(d, (1880, 92), 'Save: gate clean — a room is not a clash partner (red 0)', BLUE, 28)
-        if tf is not None and t >= tf: chip(d, (1880, 152), 'the cost ledger sits above the typed fields: every field clear', BLUE, 28)
+        if tf is not None and t >= tf: chip(d, (1880, 92), 'the fields: clear', BLUE, 30)
+        if tsv is not None and t >= tsv - 0.8: chip(d, (1880, 152), 'Save: clean, the room included', BLUE, 30)
+
 def app_beat(i, b):
     segs = windows(b); P = sum(t1 - t0 for _, t0, t1 in segs); K = keys_in(segs)
     v = VI.get(str(i)); vd = v['dur'] if v else 0
@@ -166,12 +164,12 @@ def card_img(b):
     name = b['card'] if b['card'] != 'ch' else ('ch_' + b['kicker'].replace(' ', ''))
     return Image.open(os.path.join(W, 'cards', name + '.png')).convert('RGB')
 PROG = [('Before', 'Parts I–IV: walls, floors, roofs and their types; doors, windows, furniture and railings sized by a rule read off the part; levels, joins, edit tools.'),
-        ('Now', 'Speed: every part a bill of materials, one engine from a bay to a baluster, every rule naming its evidence, guesses in yellow you can switch.'),
-        ('Next', 'Part VI, Normandy: coordination and the closed 2D → 3D → 2D round trip. Part VII, the vault: the real family rules, read from the author\'s own Revit.')]
+        ('Now', 'Speed: every part a bill of materials, one engine from a bay to a baluster, every rule naming where it comes from.'),
+        ('Next', 'Part VI, Normandy: drawings to model and back, closed. Part VII, the vault: the real family rules.')]
 def census_line():   # the measured line under the card: the takes' own numbers
     RD, BY = F.get('read') or {}, F.get('bay') or {}
     if not RD or not BY: return None
-    return f'measured: Clinic, {RD["parts"]:,} parts read as BOMs in {RD["ms"]} ms · the shed\'s bay, {BY["copies"]} parts, one commit · this machine'
+    return f'measured on the takes: {RD["parts"]:,} parts read at once'
 def wrap(d, txt, font, maxw):
     out, cur = [], ''
     for w_ in txt.split(' '):
