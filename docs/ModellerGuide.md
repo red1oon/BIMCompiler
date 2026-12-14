@@ -597,7 +597,7 @@ or sloped (a round fitting, a skylight's height), where stretching would bend it
 end of the wall, above its top, or into the next door or its frame; depth (`d=`); moving a door to a type of
 another design (that is a different part).
 
-Not yet: parts that get more pieces as they grow (more glazing bars, balusters, treads).
+Not yet: a door or window that gets more pieces as it grows (more glazing bars) and a stair, whose treads cannot be separated from the flight. A railing does get more balusters: see [the next section](#railings-that-grow-more-balusters-not-wider-gaps).
 
 Measured on Duplex (headless test machine): a size change lands in about 60 ms, re-cutting only that door's wall.
 On export each door keeps its type (`IfcDoorType`) and carries its new `OverallWidth` / `OverallHeight`.
@@ -1341,6 +1341,7 @@ Tap the **Export** pill. The menu offers:
 - **Load Summary…** — own weight by part and per footing, as a report for the structural engineer (needs a converted 2D set).
 - **Regulatory Report…** — the facts of the model for a submission (checks, loads, bill, assumptions) as a page to attach (needs a converted 2D set). A facts form asks for what the model cannot state.
 - **Analytical model (STAAD)…** — nodes, members, sections, supports and self-weight as a `.std` file, from a converted drawing set or any `.ifc`: a starting model, not a design.
+- **Check against IDS…** — check the model against an IDS file ([below](#check-against-an-ids-file)).
 - **BCF issue (.bcfzip)** — your current view and selection, as an issue (see below).
 - **2D drawings (DXF)** — plans, elevations, roof and section with markings, so a model goes back to drawings (the reverse of [2D Drawings → BIM](DXF2BIMGuide.md)). Its **SHEET** section puts several views on one ISO sheet at chosen scales, with a title block, as DXF and vector PDF ([Sheets](#sheets-views-at-a-scale-on-one-iso-sheet-as-dxf-and-pdf)). To read the set back into a model and see what comes back, see [Round trip](#round-trip).
 
@@ -1356,7 +1357,7 @@ several of those views on **one printed sheet**:
 3. **Compose sheet.** The views are placed automatically (their rows show in yellow: a first fit). Type an x / y for a view to move
    it, then **Apply rows + title block**. A view never lands on another view or on the title block: such a row is refused.
 
-![The SHEET section after Compose: views with their scales, the paper, and one row per view (yellow = placed automatically)](img/modeller/sheet-panel.png)
+![The SHEET section after Compose: views with their scales, the paper, and one row per view (yellow = placed automatically). This picture was taken before the Register input was added, which now sits in the same section](img/modeller/sheet-panel.png)
 
 **The title block** (ISO 7200) fills itself from your model where the model says it: the project name from the IFC project, the
 author from the IFC's owner. What the model does not say (drawing number, date of issue, revision, approved by, legal owner) stays a
@@ -1389,7 +1390,7 @@ yellow until you type them. The ERP is only read, never changed.
 in yellow, for example 0.562 m above the foundation level). Type another height in **Foundation plan cut** in the 2D export panel to
 set it yourself, or empty the field to go back. If a foundation wall is not cut at your height, the panel says so beside the field.
 
-![The downloaded PDF sheet: two plans at 1:50, an elevation and the section at 1:100, the ISO frame and the title block](img/modeller/sheet-pdf.png)
+![The downloaded PDF sheet: two plans at 1:50, an elevation and the section at 1:100, the ISO frame and the title block. This picture was taken before the centring marks and the grid reference were added to the frame, so it does not show them](img/modeller/sheet-pdf.png)
 
 **After an edit**, export again: the sheet you composed comes back (same paper, scales, positions and title block), so only what you
 changed moves on paper. The 2D export reads the IFC you opened; **Redraw from the current model** draws from the Modeller's own IFC
