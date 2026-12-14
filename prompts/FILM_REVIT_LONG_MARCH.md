@@ -8,7 +8,10 @@ Every sentence the film says must be tied to a witness that proves it (bim-ootb 
 Read the log after every run.
 ```
 
-## ▶ RESUME HERE — "resume film" (2026-12-14, after Part VI "Normandy" v1)
+## ▶ RESUME HERE — "resume film" (2026-12-14 late: Part VI "Normandy" **v2 TO BUILD**, storyboard below; v1 stays)
+**Owner on v1, verbatim:** *"The film is a bit crude, Duplex was too small on canvas, not clear how the clashes appear. No clear also where the 2D comes from. It be good
+if some frames on menu calls, can be quick to just give some idea. Ideally a flow that I can follow comfortably."* The v1 builder stopped here (context); a fresh builder
+builds v2 from **§PART VI v2 STORYBOARD** (end of this file): copy `scripts/film_long_march_p6/` → keep the gate (`prewit.sh`, re-run first), re-shoot takes V / M / R.
 **Part VI "Normandy" v1 is BUILT** (`~/Videos/Revit_The_Long_March_Part_VI_EN_v1_2026-12-14.mp4` + `_phone`, 1:59, all takes and film checks PASS; builder
 `scripts/film_long_march_p6/`; record: §PART VI BUILD RESULT v1 at the end of this file). Awaiting red1's one viewing. **Next film = Part VII, the vault** (read its
 notes and the ⛔ HARD GUARDRAIL in §PART VI / VII below). Earlier status, kept:
@@ -784,3 +787,55 @@ SILENCE PASS (longest on app beats 1.76 s, beat 10) · cards overflow 0 · OUTLI
 **FINDINGS (for the coordinator, not app defects):** (1) 2 Duplex window openings (the roof skylights) get no library body in the page (22 bodies for 24 openings);
 the witness's position match counts openings, so W-ROUNDTRIP-CLOSED stays green. (2) The title block's model values include the public sample's author user name
 (from the IFC's owner history); the film shows the sheet too small to read.
+
+## PART VI v2 STORYBOARD (2026-12-14 late; owner's v1 feedback in ▶ RESUME HERE; coordinator's plan; v1 file kept, every output a new name `…_Part_VI_EN_v2_<date>.mp4`)
+**Story = a project day in FIVE steps:** ① coordinate → ② check the rules → ③ issue drawings → ④ bring drawings back → ⑤ libraries. A small **STEP BAR** at the top of
+every app beat (five pills joined by a dashed arrow in the map's Force-line blue, the current step lit coral); the opening map becomes the route (the morph lands on
+step ① of the bar, then the model). ~2:30–3:00 is fine; fewer things per beat.
+**Every app beat has ONE rhythm (D1 relaxed to ≤ 7 s for the three-part beats; still a §-checked budget):** (a) MENU CALL ~1–1.5 s: the real click path, captioned
+with a path chip (e.g. "Export ▸ Check against IDS…") · (b) the ACTION ~2–3 s · (c) the RESULT held ~2 s with ONE caption (≤ 1 number). Voice after the return key /
+the click that finishes (a).
+**The model fills the canvas (owner: "Duplex was too small"):** before each beat the take fits the camera so the model's world box fills ~70 % of the canvas height in a
+3/4 view (azimuth 35–45°, elevation ~30°), zoom closer for details. Log **`§FILM_FIT beat=<id> bbox_px=[x0,y0,x1,y1] h_frac=<..>`** from the page's own projection of
+the 8 box corners. **New film check FIT:** every overview beat's h_frac ≥ 0.60, else FAIL. v1 measured: the Viewer's default camera (48, 64, 48) put Duplex's axis at
+only 79 px of 1080 (`§FILM_MORPH_TARGET` [960,488]→[960,567]); the Modeller's open view was tight, not small.
+- Viewer frame: scene = (x − off.x, z − off.z, −(y − off.y)) with off = `APP.modelOffset` (W-BCF-ROUNDTRIP P2's rule); project with `THREE.Vector3.project(APP.camera)`;
+  world box from `element_transforms` (center ± bbox/2). Set `APP.camera.position` + the controls' target, then render. **The Viewer renders on demand: v1's take V got
+  only 74 screencast frames in 20 s** → the hold loop must force a render each tick (find the Viewer's render call; take_common `R.hold` only knows `A.requestRender`).
+- Modeller frame: `window.__dc.look(pos, target)` (take_common installHelpers) and `__dc.px`; world box from the Bonsai group meshes.
+**Beats (each asserted LIVE in its take; v1's judges are reused unchanged — see §PART VI STORYBOARD v1 + BUILD RESULT v1 for the exact rules):**
+| # | step | (a) menu call | (b) action | (c) result + caption | voice (one line) | take judge |
+|---|---|---|---|---|---|---|
+| 0 | map | — | push along the Force lines (v1 §FILM_ARROW), title, morph onto the step bar then the fitted Duplex | — | F: the five-beaches question (v1) | §COMMONS |
+| 1 | chart BEFORE | — | v1 card | — | v1 line | ROWS |
+| 1b | **NEW SINCE PART V** card (owner, below) | — | the 5 groups typed on one by one | held ≈ 1 s per line + 2 s | M: "Here is what is new since Part Five." | each line's witness green in prewit |
+| 2 | ① coordinate: a new version | clash matrix ↻ ("Clashes ▸ ↻ Re-run") on v1 | v2 opens (the moved copy, same url), the re-run runs | the diff list with NEW / RESOLVED / STILL OPEN badges; caption "1 new, 1 resolved" | F: "A new version comes in; the clashes are run again." | V.DIFF (v1 rule) |
+| 3 | ① the NEW clash, close | click the NEW row in `#clash-diff-panel` | camera FLIES from the list row to the pair, its two elements tinted (X the moved ELEC terminal, Y the wall) | held close-up, caption "new: a terminal inside a wall" (from the two ifc_class of the pair) | M: "This one is new: something now sits inside a wall." | V.DIFF + assert the pair's two guids are the tinted / selected ones and both inside the fitted view (§FILM_FIT on the pair box) |
+| 4 | ① the issue goes out and back | Issues ▸ Export BCF (path chip) | the BCF re-imported (the round trip of v1) | SIDE BY SIDE: the title + the comment as sent / as read back (from `bcf_leaves.py` of the two files, equal), caption "same title, same comment" | F: "The issue goes out, and comes back the same." | V.BCF (v1) + title/comment leaf equality shown |
+| 5 | ② check the rules | Export ▸ Check against IDS… | the IDS file chosen (the chooser) | the report beside the model, a failing row clicked → its elements selected; caption "same as the reference checker" | M: v1 line | M.IDS (v1) |
+| 6 | ③ issue drawings — where 2D comes from | Export ▸ 2D drawings ▸ Compose sheet | split frame: the fitted 3D model LEFT, the composed sheet appearing RIGHT | a brief GHOST of plan 1's lines laid over the model's floor plate (computed: the std2d plan's grid labels/positions = the model grid, e.g. x=[1@0.208,2@4.400,3@8.591] y=[A@-17.591..D@-0.208], mapped to world then projected — never placed by eye); caption "the drawing is the model, cut" | F: "The drawing is the model, cut at a height." | M.SHEET (v1) + §FILM_GHOST: the ghost's grid lines project within ±3 px of the model's grid on screen |
+| 7 | ③ the PDF | Sheet ▸ PDF | — | the PDF (pdftoppm), caption "A1, vector" | M: "And it prints as a vector PDF." | M.SHEET |
+| 8 | ④ bring drawings back | Open ▸ DXF (the 9 sheets) | Convert | split: the rebuilt model next to the original (both fitted, same 3/4 camera); then a CLASS CHECKLIST ticking green one row at a time (walls, doors, windows, slabs, roofs, grid, footings, levels, stairs) read from the take's own §TAKE_R_RT rows | F: "Drawings back in: the model again, class by class, all pass." | R.CONVERT + R.RT (v1) |
+| 9 | ④ the second lap | (move tool on one wall — or the witness's moveArm shown as the sheet) | one wall +0.5 m | the sheet before / after, ONLY the moved line highlighted (the v1 computed pixel diff) | M: "Move one wall: only its line moves." | R.LAP (v1) |
+| 10 | ⑤ libraries | Palette ▸ Find on… | door, "900 x 2100" typed (keys), NBS Source | the link-out chip "opens the library's own page"; caption | M: v1 line | M.FIND (v1) |
+| 10b | **NEW SINCE PART V — closed** | — | the same list again, a ✓ on each group the film DEMONSTRATED (coordination, drawings, the way back, libraries; "everyday tools" shown only through the chart's Modelling bar, so no ✓ unless a beat shows it) | held to read | one line, e.g. F: "The whole list, closed." (only if every ✓ group was asserted in its take) | the takes' verdicts |
+| 11 | honest card | — | v1 card (Clinic ~98 %, PDF lap, every other row keeps its gap) | — | v1 line | Clinic rows |
+| 12 | chart AFTER | — | v1 card (~55 %) | — | v1 line | green |
+| 13–15 | teaser · trial · last | v1 cards (credits + guide pages) | | | | |
+**Kept cut:** the two-locks badge (needs a real enrolled team session; show it only if one can be recorded for real).
+**Gates unchanged:** prewit.sh first (logs kept); every beat asserted in its take; film checks D1 (≤ 7 s), D2, K2, ASR, FLICKER, decode, black, SILENCE, cards overflow
+**+ FIT** (above) **+ GHOST** (row 6). GPU / Xvfb / locks as v1; nothing binary in git; BIMCompiler PR on `--squash --auto`, verified merged.
+**v1 lessons for the v2 builder:** (1) never edit `build.sh` while it runs (bash reads it as it goes); (2) the take R page convert differs from node's `out.els` by
+design (wall pieces merged into bodies, library door / window bodies) — judge `DxfImportUI.state.gate.R` against node, as v1's take R does; (3) `logs/` is git-ignored:
+`git add -f` the logs, as Parts V / VI did; (4) the Modeller's DXF library loads from the project's own OCI bucket (31 requests in take R) — the only outside host.
+**NEW SINCE PART V card (owner 2026-12-14, verbatim: *"And those new done items, a proper listing be good. Tell me if I may have missed it"* — v1 had no such
+listing; the owner missed nothing).** Right after the BEFORE chart; typed on group by group in house style (as Part V's progress card), one plain line each; no PR
+numbers, no algorithm names; held ≈ 1 s per line + 2 s:
+- **Coordination:** issues go out and come back whole · clashes tracked per version · the model checked against the client's rules · each device shows its two locks
+  (W-BCF-ROUNDTRIP, W-CLASH-DIFF, W-IDS-APP, W-PQ-BADGE — the badge line stays although its beat is cut: its witness is green)
+- **Drawings:** views at their scales on one sheet · title block from the model · vector PDF (W-SHEET-GRADE, W-E2E-SHEET, W-E2E-SHEET-REGEN)
+- **The way back:** drawings → model → drawings, compared piece by piece (W-ROUNDTRIP-CLOSED, Duplex rows)
+- **Libraries:** "Find on…" opens a public library's own page (W-PALETTE-LINKOUT)
+- **Everyday tools:** mirror · split · offset a copy · floors from separately drawn walls (W-MIRROR, W-SPLIT, W-OFFSET-COPY, W-PICK-JOINED — **add these four to
+  `prewit.sh` and re-run them**; a line whose witness is not green on the recording machine is LEFT OFF the card, never shown)
+Card data from facts.py's green map (extend it with the four new witnesses), never typed. The closing ✓ copy (10b) reads the takes' verdicts.
