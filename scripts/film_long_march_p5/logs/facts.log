@@ -1,0 +1,49 @@
+§FACT verdicts={'S.BAY': True, 'S.ENGINE': True, 'S.SIGNED': True, 'C.READ': True, 'C.BACK2BACK': True, 'C.ENGINE': True, 'C.CONVENTION': True, 'C.SIGNED': True, 'D.FIELDS': True, 'D.ROOMSAVE': True, 'D.BACK2BACK': True, 'D.RULES': True, 'D.SWITCH': True, 'D.SLOPE': True, 'D.INSERT': True, 'D.SIGNED': True} <- takes §TAKE_*_VERDICT
+§FACT v_S='3 PASS / 0 FAIL' <- take_S RESULT
+§FACT v_C='5 PASS / 0 FAIL' <- take_C RESULT
+§FACT v_D='8 PASS / 0 FAIL' <- take_D RESULT
+§FACT el_S=444 <- take_S SETUP
+§FACT el_C=1950 <- take_C SETUP
+§FACT el_D=196 <- take_D SETUP
+§FACT bay={'hinge': '41', 'pitch': 3.048, 'copies': 29, 'counts': {'IfcColumn': 2, 'IfcBeam': 2, 'IfcFooting': 2, 'IfcWall': 2, 'IfcMember': 12, 'IfcPlate': 9}, 'bom': 'bay IfcBeam:2,IfcMember:12,IfcPlate:9,IfcWall:2 REPEAT qty=14 [CONVENTION (the building type row edits.bay_repeat)] | full-length members / coverings SPAN qty=14 [SHAPE (longer than 1.5 pitches)] | frames + hosted fillings FIXED qty=94 [SHAPE (on a grid line / hosted)]', 'rows': 88, 'ms': 512} <- take_S §TAKE_S_BAY
+§FACT bay_repeat=14 <- take_S §DXF-BAY-BOM REPEAT qty
+§FACT calls_S={'REPEAT': 1, 'SPAN': 14} <- take_S ENGINE c1 (c0 = 0)
+§FACT track=[70, 0] <- take_S §FILM_TRACK
+§FACT read={'parts': 1942, 'designs': 1230, 'lines': 2510, 'pieces': 2870, 'bad': 0, 'ms': 114} <- take_C §TAKE_C_READ
+§FACT rail={'w0': '1.624', 'w1': '2.124', 'ms': 40, 'n0': 13, 'n1': 17} <- take_C §TAKE_C_RAIL
+§FACT furn={'w0': '0.92', 'w1': '1.12', 'ms': 28} <- take_C §TAKE_C_FURN
+§FACT calls_C={'REPEAT': 22, 'SPAN': 62} <- take_C ENGINE c1 (c0 = 0)
+§FACT gap={'n': 18, 'P': 0.11411762237548828, 'gap': 0.09432125091552734} <- take_C §TAKE_C_GAP
+§FACT b2b={'d0': '1.402', 'd1': '1.602', 'dms': 35, 'w0': '0.75', 'w1': '0.95', 'wms': 29} <- take_D §TAKE_D_B2B
+§FACT switch={'before': [0.076, 0.102, 0.809, 0.102, 0.076], 'after': [0.076, 0.302, 0.609, 0.102, 0.076]} <- take_D §TAKE_D_SWITCH
+§FACT switch_ms=11 <- take_D cost switch
+§FACT slope={'w0': '3.75', 'w1': '4.75', 'ms': 9} <- take_D §TAKE_D_SLOPE
+§FACT insert={'cards': 21, 'withMesh': 'DOOR_D1', 'noMesh': 'ROLE__HARDWARE', 'assetVerts': 452, 'name': 'Door D1', 'noName': 'Hardware'} <- take_D §TAKE_D_INSERT catalog
+§FACT save='§SAVE_GATE red=0 orange=0' <- take_D §TAKE_D_SAVE
+§FACT room_area=44.562485 <- take_D §TAKE_D_SAVE area
+§FACT outside_S=0 <- take_S OUTSIDE
+§FACT errors_S=0 <- take_S ERRORS
+§FACT outside_C=1 <- take_C OUTSIDE
+§FACT errors_C=0 <- take_C ERRORS
+§FACT outside_D=1 <- take_D OUTSIDE
+§FACT errors_D=0 <- take_D ERRORS
+§FACT cpu='13th Gen Intel(R) Core(TM) i5-13500HX' <- take_D §TAKE_MACHINE
+§FACT gpu='NVIDIA GeForce RTX 4060 Laptop GPU' <- take_D §TAKE_MACHINE
+§FACT chrome='147.0.7727.57' <- take_D §TAKE_MACHINE
+§FACT w_bom='4 PASS / 0 FAIL' <- w_family_bom.log
+§FACT w_replay='13 PASS / 0 FAIL' <- w_family_bom_replay.log
+§FACT w_yellow='12 PASS / 0 FAIL' <- w_family_yellow_node.log
+§FACT w_yellow_page='8 PASS / 0 FAIL' <- w_family_yellow_page.log
+§FACT w_one='3 PASS / 0 FAIL' <- w_bom_one_engine.log
+§FACT w_insert='5 PASS / 0 FAIL' <- w_insert_no_box.log
+§FACT w_room='5 PASS / 0 FAIL' <- w_room_save.log
+§FACT w_ledger='8 PASS / 0 FAIL' <- w_ledger_clear.log
+§FACT w_scale='3 PASS / 0 FAIL' <- w_scale_drawn_key.log
+§FACT w_bay='18 PASS / 0 FAIL' <- w_dxf_add_bay.log §PASS / §FAIL lines
+§FACT census=[{'res': 'Clinic', 'cls': 'IfcDoor', 'level': 'DEFAULT', 'match': 0, 'miss': 2, 'refused': 0}, {'res': 'Clinic', 'cls': 'IfcDoor', 'level': 'SHAPE', 'match': 6, 'miss': 0, 'refused': 0}, {'res': 'Clinic', 'cls': 'IfcDoor', 'level': 'refused', 'match': 0, 'miss': 0, 'refused': 2}, {'res': 'Clinic', 'cls': 'IfcFurnishingElement', 'level': 'DEFAULT', 'match': 223, 'miss': 118, 'refused': 0}, {'res': 'Clinic', 'cls': 'IfcFurnishingElement', 'level': 'SHAPE', 'match': 0, 'miss': 13, 'refused': 0}, {'res': 'Clinic', 'cls': 'IfcFurnishingElement', 'level': 'refused', 'match': 0, 'miss': 0, 'refused': 52}, {'res': 'Clinic', 'cls': 'IfcRailing', 'level': 'DEFAULT', 'match': 0, 'miss': 7, 'refused': 0}, {'res': 'Clinic', 'cls': 'IfcRailing', 'level': 'SHAPE', 'match': 0, 'miss': 2, 'refused': 0}, {'res': 'Clinic', 'cls': 'IfcRailing', 'level': 'refused', 'match': 0, 'miss': 0, 'refused': 81}, {'res': 'Duplex', 'cls': 'IfcDoor', 'level': 'DEFAULT', 'match': 4, 'miss': 0, 'refused': 0}, {'res': 'Duplex', 'cls': 'IfcDoor', 'level': 'SHAPE', 'match': 2, 'miss': 0, 'refused': 0}, {'res': 'Duplex', 'cls': 'IfcFurnishingElement', 'level': 'DEFAULT', 'match': 4, 'miss': 3, 'refused': 0}, {'res': 'Duplex', 'cls': 'IfcFurnishingElement', 'level': 'refused', 'match': 0, 'miss': 0, 'refused': 1}, {'res': 'Duplex', 'cls': 'IfcRailing', 'level': 'refused', 'match': 0, 'miss': 0, 'refused': 2}, {'res': 'Duplex', 'cls': 'IfcWindow', 'level': 'DEFAULT', 'match': 12, 'miss': 0, 'refused': 0}, {'res': 'HHS', 'cls': 'IfcDoor', 'level': 'DEFAULT', 'match': 8, 'miss': 10, 'refused': 0}, {'res': 'HHS', 'cls': 'IfcDoor', 'level': 'refused', 'match': 0, 'miss': 0, 'refused': 20}, {'res': 'HHS', 'cls': 'IfcRailing', 'level': 'DEFAULT', 'match': 0, 'miss': 2, 'refused': 0}, {'res': 'HHS', 'cls': 'IfcRailing', 'level': 'refused', 'match': 0, 'miss': 0, 'refused': 10}, {'res': 'Hospital', 'cls': 'IfcDoor', 'level': 'DEFAULT', 'match': 32, 'miss': 1286, 'refused': 0}, {'res': 'Hospital', 'cls': 'IfcDoor', 'level': 'SHAPE', 'match': 0, 'miss': 1, 'refused': 0}, {'res': 'Hospital', 'cls': 'IfcDoor', 'level': 'refused', 'match': 0, 'miss': 0, 'refused': 1}, {'res': 'Hospital', 'cls': 'IfcFurniture', 'level': 'DEFAULT', 'match': 2, 'miss': 0, 'refused': 0}, {'res': 'Hospital', 'cls': 'IfcFurniture', 'level': 'refused', 'match': 0, 'miss': 0, 'refused': 6}, {'res': 'Hospital', 'cls': 'IfcRailing', 'level': 'DEFAULT', 'match': 0, 'miss': 263, 'refused': 0}, {'res': 'Hospital', 'cls': 'IfcRailing', 'level': 'refused', 'match': 0, 'miss': 0, 'refused': 1143}, {'res': 'Hospital', 'cls': 'IfcWindow', 'level': 'DEFAULT', 'match': 2, 'miss': 264, 'refused': 0}, {'res': 'Hospital', 'cls': 'IfcWindow', 'level': 'refused', 'match': 0, 'miss': 0, 'refused': 664}, {'res': 'SampleCastle', 'cls': 'IfcDoor', 'level': 'DEFAULT', 'match': 166, 'miss': 488, 'refused': 0}, {'res': 'SampleCastle', 'cls': 'IfcDoor', 'level': 'SHAPE', 'match': 0, 'miss': 2, 'refused': 0}, {'res': 'SampleCastle', 'cls': 'IfcDoor', 'level': 'refused', 'match': 0, 'miss': 0, 'refused': 92}, {'res': 'SampleCastle', 'cls': 'IfcRailing', 'level': 'DEFAULT', 'match': 59, 'miss': 42, 'refused': 0}, {'res': 'SampleCastle', 'cls': 'IfcRailing', 'level': 'SHAPE', 'match': 0, 'miss': 2, 'refused': 0}, {'res': 'SampleCastle', 'cls': 'IfcRailing', 'level': 'refused', 'match': 0, 'miss': 0, 'refused': 25}, {'res': 'SampleCastle', 'cls': 'IfcWindow', 'level': 'DEFAULT', 'match': 28, 'miss': 90, 'refused': 0}, {'res': 'SampleCastle', 'cls': 'IfcWindow', 'level': 'refused', 'match': 0, 'miss': 0, 'refused': 14}] <- w_family_yellow_node.log §FAMILY-SCORE (Y7)
+§FACT conventions=[{'cls': 'IfcRailing', 'std': 'The Building Regulations 2010, Approved Document K: Protection from falling, collision and impact, 2013 edition (England)', 'clause': 'paragraph 1.39 a (guarding of stairs) and paragraph 3.3 a (protection from falling)', 'sphere': {'sphere': 0.1}}, {'cls': 'IfcRailing', 'std': 'International Building Code 2024 (ICC)', 'clause': '1015.4 Opening limitations', 'sphere': {'sphere': 0.102}}] <- family_conventions.json
+§FACT commons=['File:10May-16May1940-Fall Gelb.png'] <- commons.log
+§FACT commons_ok=True <- commons.log verdict
+§FACT arrow='§FILM_ARROW tail=(4420, 4128) head=(3634, 4366) vector=(-786,238) length=821 map px direction=163.2° (image axes, y down: leftward, down 16.8°)' <- morph.log §FILM_ARROW
+§FACT date='2026-12-14' <- the build date
+§FACTS n=48 missing=[]

@@ -1,0 +1,63 @@
+§COMPOSE_TAKE S frames=542 flash_skipped=0
+§COMPOSE_TAKE C frames=1092 flash_skipped=12
+§COMPOSE_TAKE D frames=5143 flash_skipped=0
+§OPENING the map 0-10.00s: push along the arrow at 70.0 px/s on screen (take S's track speed), zoom 0.852, roll -16.8° (the arrow level, pointing left), the question 0.80-5.71s
+§VOICE_AT beat=0a start=0.80 dur=4.91 end=5.71 (beat 0.00+0.80)
+§CUT beat=0a kind=still start=0.000 D=10.000 picture=10.000 keys=0 voice=4.906 card=
+§MORPH_ARROW at the morph start the printed arrow head is on screen at [793.2, 541.8] (want the new bay's place [793.2, 541.8])
+§MORPH_PLAY title over the moving map 1.8s · the arrow line (120 pts) → take S's max end → new bay line, both drifting at [70.0, 0.0] px/s, 2.0s · then take S from track_start+2.0s (beat 2) · D=3.80s
+§CUT beat=0b kind=morph start=10.000 D=3.792 picture=3.800 keys=0 voice=None card=
+§DEFLICKER beat=2 frames=115 replaced=0
+§VOICE_AT beat=2 start=13.99 dur=4.25 end=18.24 (beat 13.79+0.20)
+§CUT beat=2 kind=app start=13.792 D=4.792 picture=2.551 keys=0 voice=4.253 card=
+§CUT beat=1 kind=card start=18.583 D=3.417 picture=3.400 keys=0 voice=None card=ch
+§DEFLICKER beat=3 frames=108 replaced=0
+§VOICE_AT beat=3 start=22.20 dur=3.97 end=26.17 (beat 22.00+0.20)
+§CUT beat=3 kind=app start=22.000 D=4.500 picture=2.464 keys=0 voice=3.97 card=
+§DEFLICKER beat=4 frames=128 replaced=0
+§VOICE_AT beat=4 start=28.84 dur=2.63 end=31.46 (beat 26.50+2.34)
+§CUT beat=4 kind=app start=26.500 D=5.333 picture=2.967 keys=15 voice=2.627 card=
+§DEFLICKER beat=5 frames=104 replaced=0
+§VOICE_AT beat=5 start=33.86 dur=1.96 end=35.82 (beat 31.83+2.03)
+§CUT beat=5 kind=app start=31.833 D=4.333 picture=2.581 keys=15 voice=1.956 card=
+§VOICE_AT beat=6 start=36.67 dur=3.56 end=40.23 (beat 36.17+0.50)
+§CUT beat=6 kind=card start=36.167 D=6.500 picture=6.500 keys=0 voice=3.561 card=engine
+§CUT beat=7 kind=card start=42.667 D=3.417 picture=3.400 keys=0 voice=None card=ch
+§DEFLICKER beat=8 frames=95 replaced=0
+§VOICE_AT beat=8 start=46.28 dur=3.39 end=49.67 (beat 46.08+0.20)
+§CUT beat=8 kind=app start=46.083 D=3.958 picture=3.600 keys=0 voice=3.391 card=
+§DEFLICKER beat=9 frames=109 replaced=0
+§VOICE_AT beat=9 start=51.89 dur=2.35 end=54.24 (beat 50.04+1.85)
+§CUT beat=9 kind=app start=50.042 D=4.542 picture=2.210 keys=2 voice=2.348 card=
+§DEFLICKER beat=10 frames=107 replaced=0
+§VOICE_AT beat=10 start=54.78 dur=3.90 end=58.68 (beat 54.58+0.20)
+§CUT beat=10 kind=app start=54.583 D=4.458 picture=2.766 keys=0 voice=3.895 card=
+§DEFLICKER beat=11 frames=89 replaced=0
+§VOICE_AT beat=11 start=59.84 dur=2.55 end=62.39 (beat 59.04+0.80)
+§CUT beat=11 kind=app start=59.042 D=3.708 picture=1.714 keys=7 voice=2.551 card=
+§CUT beat=12 kind=card start=62.750 D=3.417 picture=3.400 keys=0 voice=None card=ch
+§DEFLICKER beat=13a frames=74 replaced=0
+§VOICE_AT beat=13a start=66.37 dur=2.54 end=68.91 (beat 66.17+0.20)
+§CUT beat=13a kind=app start=66.167 D=3.083 picture=2.400 keys=0 voice=2.539 card=
+§DEFLICKER beat=13b frames=96 replaced=0
+§VOICE_AT beat=13b start=70.34 dur=1.86 end=72.20 (beat 69.25+1.09)
+§CUT beat=13b kind=app start=69.250 D=4.000 picture=4.000 keys=8 voice=1.859 card=
+§DEFLICKER beat=14 frames=123 replaced=0
+§VOICE_AT beat=14 start=73.45 dur=4.57 end=78.02 (beat 73.25+0.20)
+§CUT beat=14 kind=app start=73.250 D=5.125 picture=5.018 keys=0 voice=4.568 card=
+§VOICE_AT beat=14b start=78.88 dur=4.55 end=83.42 (beat 78.38+0.50)
+§CUT beat=14b kind=card start=78.375 D=10.000 picture=10.000 keys=0 voice=4.548 card=conquest
+§VOICE_AT beat=15 start=88.88 dur=8.65 end=97.53 (beat 88.38+0.50)
+§CUT beat=15 kind=card start=88.375 D=11.000 picture=11.000 keys=0 voice=8.65 card=honest
+§PROGRESS rows=3 row_starts=[0.5, 5.63] census="measured: Clinic, 1,942 parts read as BOMs in 114 ms · the shed's bay, 29 parts, one commit · this machine"
+§VOICE_AT beat=16 start=99.88 dur=7.93 end=107.80 (beat 99.38+0.50)
+§CUT beat=16 kind=card start=99.375 D=12.000 picture=12.000 keys=0 voice=7.927 card=progress
+§CLOSING the shed with its new bay 3.24s (take S close_start..close_end) → the map 3.2s
+§CUT beat=17 kind=closing start=111.375 D=6.458 picture=6.439 keys=0 voice=None card=
+§VOICE_AT beat=18 start=118.33 dur=2.17 end=120.51 (beat 117.83+0.50)
+§CUT beat=18 kind=card start=117.833 D=4.000 picture=4.000 keys=0 voice=2.174 card=trial
+§CUT beat=19 kind=card start=121.833 D=11.000 picture=11.000 keys=0 voice=None card=last
+§FILM_LEN 132.833s beats=23
+§KEYS typed=41 of 41 returns=6 of 6 track_s=132.833 film_s=132.833 peak_before_scale=1.419 | §KEYS_VERDICT PASS
+§SUBS lines=18 file=/home/red1/.cache/film_long_march/work_p5/film.ass
+§MIX out=/home/red1/Videos/Revit_The_Long_March_Part_V_EN_v1_2026-12-14.mp4 voice_only=/home/red1/.cache/film_long_march/work_p5/voice_only.mp4 T=132.833

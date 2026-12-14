@@ -1,0 +1,15 @@
+§FB rule new=/tmp/wt-film-p5-ootb/modeller/family_flex.js old=/tmp/claude-1000/ff_old_34c041963.js
+§FAMILY-BOM part=Duplex:00d811716abbd19e (IfcFurnishingElement "M_Sofa:1830mm:1830mm:168378") pieces=6 lines=3 | piece 1.7284×0.0508×0.127 m (24 verts) w:SPAN h:— qty=3 | piece 1.7284×0.5576×0.6848 m (104 verts) w:SPAN h:— qty=1 | piece 0.0508×0.6604×0.6096 m (24 verts) w:FIXED h:— qty=2
+§FAMILY-BOM part=Duplex:0285ef635363f9b0 (IfcFurnishingElement "M_Counter Top:600mm Depth:600mm Depth:16") pieces=1 lines=1 | piece 4.024×0.625×0.1416 m (68 verts) w:SPAN h:SPAN qty=1
+§FAMILY-BOM part=Duplex:19356aef3b332dd4 (IfcFurnishingElement "M_Bed-Standard:1981 x 2032mm - King:1981") pieces=6 lines=5 | piece 1.981×2.032×0.4064 m (348 verts) w:SPAN h:SPAN qty=1 | piece 1.8286×0.3048×0.0762 m (100 verts) w:FIXED h:FIXED qty=1 | piece 0.0508×0.0495×0.1524 m (162 verts) w:FIXED h:FIXED qty=1 | piece 0.0508×0.0495×0.1524 m (160 verts) w:FIXED h:FIXED qty=1 | piece 0.0508×0.0495×0.1524 m (158 verts) w:FIXED h:FIXED qty=2
+§FB Duplex families=66 comparisons=250
+§FAMILY-BOM part=Clinic:00aee9556904a846 (IfcDoor "M_Toilet Partition:0865 x 1500mm:0865 x ") pieces=1 lines=1 | piece 0.865×0.025×1.5 m (34 verts) w:SPAN h:SPAN qty=1
+§FAMILY-BOM part=Clinic:026770cb15b00438 (IfcFurnishingElement "M_Counter Top:600mm Depth:600mm Depth:35") pieces=1 lines=1 | piece 0.92×0.6×0.1416 m (68 verts) w:SPAN h:SPAN qty=1
+§FAMILY-BOM part=Clinic:02a33e9ba2c46c38 (IfcFurnishingElement "M_Counter Top:600mm Depth:600mm Depth:32") pieces=1 lines=1 | piece 0.6×1.525×0.1416 m (68 verts) w:SPAN h:SPAN qty=1
+§FAMILY-BOM part=568e0565501c07fa pieces=16 lines=3 | piece 0.0196×0.0198×1.06 m (90 verts) w:REPEAT h:SPAN qty=17 | piece 0.0196×0.0198×1.06 m (90 verts) w:FIXED h:SPAN qty=2 | piece 0.0392×1.624×0.0396 m (90 verts) w:SPAN h:FIXED qty=1
+§FB Clinic families=104 comparisons=398
+§FB PASS B1 Σ qty = pieces on every accepted family — 170 of 170
+§FB PASS B1 Clinic level rail w + 0.5 → a REPEAT line qty 17 — [{"child":"piece 0.0196×0.0198×1.06 m (90 verts)","qty":17,"strategy":{"w":"REPEAT","h":"SPAN"},"piece":[0.0196,0.0198,1.06],"verts":90}]
+§FB PASS B2 byte-for-byte = main on 636 flexes (positions, indices, counts, refusals); 12 newly accepted by the §2.4 slope rule (main refused them oblique) — 0 differ; slope-new: Duplex 3c565eb551ad680e w, Duplex 76bf7558123784b1 w, Clinic 1df0b6241cb7f5e1 w, Clinic 2e86b6782aaa36a9 w, Clinic c58c7bd054600ff5 w
+§FB PASS B3 family_flex.js keeps no stretch / count arithmetic (Math.floor(span / R.P, size - ax.ext, c * R.P, d = size -) and calls SPAN + REPEAT — own=[] calls=[".SPAN(",".REPEAT("]
+§FB SUMMARY 4 PASS / 0 FAIL / 0 INCONCLUSIVE

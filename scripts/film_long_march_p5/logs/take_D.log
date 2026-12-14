@@ -1,0 +1,79 @@
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_MACHINE {"cpu":"13th Gen Intel(R) Core(TM) i5-13500HX","gpu":"NVIDIA GeForce RTX 4060 Laptop GPU","ram_gb":31,"chrome":""} chrome=Chrome/147.0.7727.57
+§TAKE_D_SETUP bldg=Duplex elements=196 open_s=10.1 clear ground 13,-23
+§TAKE_D_PICK {"glass":73,"door":44,"win":46,"all":[[42,"IfcWindow","DEFAULT",7],[43,"IfcWindow","DEFAULT",7],[44,"IfcDoor","SHAPE",3],[45,"IfcDoor","SHAPE",3],[46,"IfcWindow","DEFAULT",7],[47,"IfcWindow","DEFAULT",7],[57,"IfcWindow","DEFAULT",7],[59,"IfcWindow","DEFAULT",7],[61,"IfcWindow","DEFAULT",7],[53,"IfcDoor","SHAPE",3],[54,"IfcDoor","SHAPE",3],[56,"IfcDoor","SHAPE",3],[141,"IfcDoor","SHAPE",3],[148,"IfcDoor","SHAPE",3],[73,"IfcDoor","DEFAULT",5],[74,"IfcDoor","DEFAULT",5],[36,"IfcDoor","SHAPE",3],[38,"IfcDoor","SHAPE",3]],"winW":0.75}
+§TAKE_D_COPY src=73 into #233 §INSOPEN commit gid=gesture-grp-198 source=73 copy=#237 cut=#238 link=#239 target=#233 rot=0 centre=15.999,-23.000,1.248 void={"c1":[15.592287339442224,-23.125,
+§TAKE_D_COPY src=44 into #235 §INSOPEN commit gid=gesture-grp-199 source=44 copy=#240 cut=#241 link=#242 target=#235 rot=90 centre=14.800,-17.000,1.043 void={"c1":[14.175063607472332,-17.125
+§TAKE_D_COPY src=46 into #235 §INSOPEN commit gid=gesture-grp-200 source=46 copy=#243 cut=#244 link=#245 target=#235 rot=90 centre=20.026,-17.000,1.200 void={"c1":[19.65117884828358,-17.1250
+§TAKE_D_SETUP2 walls=233,234,235,236 D1=237 D2=240 W1=243
+§TAKE_CLOCK D node=1797222082.100 firstFrameTs=1797222082.117
+§TAKE_MARK D fix_start t=1797222083.147
+§TAKE_MARK D nudge_start t=1797222087.582
+§TAKE_D_NUDGE §MOVE commit dx=1.000 dy=0.000 dz=0.000 parent=234 verify=true
+§TAKE_MARK D fields_shown t=1797222091.432 {"stat":"wall: Rectangle — click two opposite corners (type the values first)","ledger":[252,926,437,25]}
+§TAKE_MARK D fields_done t=1797222092.680
+§TAKE_D_FIELDS {"ledger":true,"ledgerRect":[252,926,437,25],"fields":[["dim-level",true],["dim-wall-t",true],["dim-wall-h",true],["dim-wall-type",true],["dim-wall-top",true],["dim-wall-len",true],["dim-wall-ang",true],["s10-ledger",true]]}
+  ✅ D FIELDS with the cost ledger shown, every shown field of the dimension row is clear at its own centre at 1920 × 1080 (W-LEDGER-CLEAR L1)  {"ledger":true,"ledgerRect":[252,926,437,25],"fields":[["dim-level",true],["dim-wall-t",true],["dim-wall-h",true],["dim-wall-type",true],["dim-wall-top",true],["dim-wall-len",true],["dim-wall-ang",true],["s10-ledger",true]]}
+§TAKE_D_VERDICT FIELDS=PASS
+§TAKE_MARK D save_press t=1797222093.896
+§TAKE_MARK D save_done t=1797222095.614 {"stat":"Saved — v0 (1 version)"}
+§TAKE_MARK D fix_done t=1797222095.614
+§TAKE_D_SAVE room=246 §SLAB commit rows=1 ms=19 gid=gesture-grp-201 ids=246 mode=pick room area=44.562485 height=3 class=IfcSpace INTERNAL verify=true | §SAVE_GATE red=0 orange=0 result={"ok":true,"reason":"clean","red":[]} stat="Saved — v0 (1 version)"
+  ✅ D ROOMSAVE a room on a wall chain holding a door: the real Save button's gate names NO red pair with the room (W-ROOM-SAVE S2)  {"room":246,"red":[]}
+§TAKE_D_VERDICT ROOMSAVE=PASS
+§TAKE_MARK D door_start t=1797222097.927
+§TAKE_MARK D door_field t=1797222098.230 {"field":{"x":372,"y":959,"w":70,"h":24}}
+§TAKE_MARK D door_typed t=1797222098.982 {"field":{"x":372,"y":959,"w":70,"h":24},"stat":"Width (overall) of #240: 1.402 → 1.602 (one signed row, Ctrl+Z undoes it)","line":"§PARAM commit row=248 fid=240 path=w 1.402→1.602 ms=35 touched=2 incremental=true openings=1 fillings=0"}
+§TAKE_MARK D door_done t=1797222099.727
+§TAKE_MARK D win_start t=1797222102.082
+§TAKE_MARK D win_field t=1797222102.383 {"field":{"x":372,"y":959,"w":70,"h":24}}
+§TAKE_MARK D win_typed t=1797222103.065 {"field":{"x":372,"y":959,"w":70,"h":24},"stat":"Width (overall) of #243: 0.75 → 0.95 (one signed row, Ctrl+Z undoes it)","line":"§PARAM commit row=249 fid=243 path=w 0.75→0.95 ms=29 touched=2 incremental=true openings=1 fillings=0"}
+§TAKE_MARK D win_done t=1797222104.212
+§TAKE_D_B2B door §PARAM commit row=248 fid=240 path=w 1.402→1.602 ms=35 touched=2 incremental=true openings=1 fillings=0 | window §PARAM commit row=249 fid=243 path=w 0.75→0.95 ms=29 touched=2 incremental=true openings=1 fillings=0 door [[0,0.076,1.326,1.402],[0,0.076,1.526,1.602]] window [[0,0.019,0.032,0.063,0.687,0.718,0.731,0.75],[0,0.019,0.032,0.063,0.887,0.918,0.931,0.95]]
+§TAKE_COST D step=door ms=35
+§TAKE_COST D step=window ms=29
+  ✅ D BACK2BACK a door then a window, w + 0.2 each = ONE GEOM_PARAM each; overall w = typed; the frame planes kept (F12)  {"D2":240,"W1":243}
+§TAKE_D_VERDICT BACK2BACK=PASS
+§TAKE_MARK D rules_start t=1797222104.215
+§TAKE_MARK D rules_shown t=1797222111.326 {"panel":{"x":1528,"y":64,"w":322,"h":346}}
+§TAKE_D_RULES selected=true panel={"group":true,"rect":{"x":1528,"y":64,"w":322,"h":346},"rows":[{"key":"w.stretch","level":"DEFAULT","yellow":true,"chip":"default","sel":"rule.w.band","opts":["[0,0.076]","[0.076,0.178]","[0.178,0.787]","[0.787,0.889]","[0.889,0.965]"]},{"key":"w.kept","level":"SHAPE","yellow":false,"chip":"shape","sel":null,"opts":[]},{"key":"h.stretch","level":"DEFAULT","yellow":true,"chip":"default","sel":"rule.h.band","opts":["[0,0.102]","[0.102,2.318]","[2.318,2.42]","[2.42,2.496]"]},{"key":"h.kept","level":"SHAPE","yellow":false,"chip":"shape","sel":null,"opts":[]}]}
+  ✅ D RULES the glass door selected (a real click through its hole) → "How it resizes": every row a level; the w stretch row DEFAULT, yellow, chip "default" (W-FAMILY-YELLOW page P1)  {"key":"w.stretch","level":"DEFAULT","yellow":true,"chip":"default","sel":"rule.w.band","opts":["[0,0.076]","[0.076,0.178]","[0.178,0.787]","[0.787,0.889]","[0.889,0.965]"]}
+§TAKE_D_VERDICT RULES=PASS
+§TAKE_MARK D gw_field t=1797222111.332 {"field":{"x":372,"y":959,"w":70,"h":24}}
+§TAKE_MARK D gw_typed t=1797222112.048 {"field":{"x":372,"y":959,"w":70,"h":24},"stat":"Width (overall) of #237: 0.965 → 1.165 (one signed row, Ctrl+Z undoes it)","line":"§PARAM commit row=250 fid=237 path=w 0.965→1.165 ms=32 touched=2 incremental=true openings=1 fillings=0"}
+§TAKE_MARK D switch_press t=1797222113.429 {"sel":{"x":1715,"y":239,"w":124,"h":15}}
+§TAKE_MARK D switch_done t=1797222114.561
+§TAKE_MARK D sundo_start t=1797222114.564
+§TAKE_MARK D sundo_done t=1797222114.642
+§TAKE_MARK D sredo_done t=1797222116.726
+§TAKE_D_SWITCH §PARAM commit row=250 fid=237 path=w 0.965→1.165 ms=32 touched=2 incremental=true openings=1 fillings=0 | §FAMILY-RULE-SWITCH row=251 GEOM_PARAM fid=237 rule.w.band=[0.076,0.178] ms=11 verify=true rows=[["GEOM_PARAM","rule.w.band"]] bands [0.076,0.102,0.809,0.102,0.076] → [0.076,0.302,0.609,0.102,0.076] Δ=[0,0.2,-0.2,0,0] undo true redo true
+§TAKE_COST D step=switch ms=11
+  ✅ D SWITCH w + 0.2, then the band left of the centre chosen in the yellow row's list = ONE GEOM_PARAM rule.w.band: that band +0.2, the centre band back; Ctrl+Z byte-exact, Ctrl+Y (W-FAMILY-YELLOW page P2)
+§TAKE_D_VERDICT SWITCH=PASS
+§TAKE_D_SLOPEPICK {"fid":21,"W":4.75,"ext":3.750000238418579,"tried":["20:family-oblique-band"]}
+§TAKE_MARK D slope_start t=1797222119.081
+§TAKE_MARK D slope_field t=1797222119.382 {"field":{"x":372,"y":959,"w":70,"h":24}}
+§TAKE_MARK D slope_typed t=1797222119.950 {"field":{"x":372,"y":959,"w":70,"h":24},"stat":"Width (overall) of #21: 3.75 → 4.75 (one signed row, Ctrl+Z undoes it)","line":"§PARAM commit row=252 fid=21 path=w 3.75→4.75 ms=9 touched=1 incremental=true openings=0 fillings=0"}
+§TAKE_MARK D slope_done t=1797222121.496
+§TAKE_D_SLOPE §PARAM commit row=252 fid=21 path=w 3.75→4.75 ms=9 touched=1 incremental=true openings=0 fillings=0 |  rules=[{"key":"w.slope","kind":"slope","level":"DEFAULT"},{"key":"h.refused","kind":"refused","level":"SHAPE"}]
+  ✅ D SLOPE the rail w=4.75 = ONE GEOM_PARAM; it grows along its one slope, its w rule kind slope at level DEFAULT (yellow) (§2.4, Y8)  {"fm":null,"wr":{"key":"w.slope","kind":"slope","level":"DEFAULT"}}
+§TAKE_D_VERDICT SLOPE=PASS
+§TAKE_COST D step=slope ms=9
+§TAKE_MARK D ins_start t=1797222122.661
+§TAKE_D_INSERT catalog {"cards":21,"withMesh":"DOOR_D1","noMesh":"ROLE__HARDWARE","assetVerts":452,"name":"Door D1","noName":"Hardware"}
+§TAKE_MARK D ins_press1 t=1797222126.027
+§TAKE_MARK D ins_placed t=1797222127.298
+§TAKE_MARK D ins_search t=1797222129.260
+§TAKE_MARK D ins_press2 t=1797222131.209
+§TAKE_MARK D ins_done t=1797222167.596 {"stat":"⛔ Hardware has no real mesh: not inserted (never a box)","toast":null}
+§TAKE_D_INSERT N1 {"rows":1,"first":{"id":253,"verts":452},"refuse":null} N2 {"rows":0,"first":null,"refuse":"§INSERT-REFUSE reason=entry-no-real-mesh hash=ROLE__HARDWARE (Hardware) — the component has no real mesh, never a box (nothing committed)"}
+  ✅ D INSERT Insert ▸ "Door D1" → ONE row, drawn FIRST with the asset's 452 vertices (not a box); "Hardware" (no mesh) → refused entry-no-real-mesh, 0 rows (W-INSERT-NO-BOX N1 / N2)  {"i1":{"rows":1,"first":{"id":253,"verts":452},"refuse":null},"i2":{"rows":0,"first":null,"refuse":"§INSERT-REFUSE reason=entry-no-real-mesh hash=ROLE__HARDWARE (Hardware) — the component has no real mesh, never a box (nothing committed)"}}
+§TAKE_D_VERDICT INSERT=PASS
+§DP-SIGNED D verify={"ok":true,"len":253,"tip":"7492e59f6e46d86599b4243a9b4830e11f382d3c5452a02ebe0f8b2054262b06","lastId":253}
+  ✅ D SIGNED the whole op-log verifies (F10)  {"ok":true,"len":253,"tip":"7492e59f6e46d86599b4243a9b4830e11f382d3c5452a02ebe0f8b2054262b06","lastId":253}
+§TAKE_D_VERDICT SIGNED=PASS
+§TAKE_D_OUTSIDE requests=1 hosts=["https://objectstorage.ap-kulai-2.oraclecloud.com"]
+§TAKE_D_ERRORS page=0 
+§TAKE D frames=5143 span_s=85.7 marks=34 keys=44
+§TAKE_D_RESULT 8 PASS / 0 FAIL
+exit=0

@@ -8,12 +8,11 @@ Every sentence the film says must be tied to a witness that proves it (bim-ootb 
 Read the log after every run.
 ```
 
-## ▶ RESUME HERE — "resume film" (2026-12-14, after Part IV v1)
-**Part IV "The railing that grows" v1 is BUILT, Part V's act included** (owner 2026-12-14: *"Can we include part V in since it's done too?"*):
-`~/Videos/Revit_The_Long_March_Part_IV_EN_v1_2026-12-14.mp4` + `_phone`, 2:42; builder `scripts/film_long_march_p4/`; record: §PART IV BUILD RESULT v1 at the end
-of this file. Awaiting red1's one viewing. Three APP FINDINGS for the Modeller lane are listed there (the §S10 cost ledger covers the dimension field row; S on a
-drawn wall never reaches the scale refusal; a room's IfcSpace and the door in its wall block Save as a RED clash). Next film = the owner's call (the roadmap's
-Next row: mirror / split, joins for rotated and curved walls, stairs and curtain walls). Earlier status, kept:
+## ▶ RESUME HERE — "resume film" (2026-12-14, after Part V "Blitzkrieg" v1)
+**Part V "Blitzkrieg" v1 is BUILT** (`~/Videos/Revit_The_Long_March_Part_V_EN_v1_2026-12-14.mp4` + `_phone`, 2:13; builder `scripts/film_long_march_p5/`;
+record: §PART V BUILD RESULT v1 at the end of this file). Awaiting red1's one viewing. **Next film = Part VI "Normandy"**, then **Part VII, the vault** (themed
+on the heist-film box; read its notes and the ⛔ HARD GUARDRAIL in §PART VI / VII below before building either). Part IV v1 stands (`…_Part_IV_EN_v1_2026-12-14.mp4`).
+Earlier status, kept:
 **Part IV (owner 2026-12-13: "Wrap up for a larger challenge in new session for part IV") = "the railing that grows"**, gated on the COUNT rule
 (MODELLER_MASTER ▶ §PART-IV HANDOFF: Duplex's guard rail = 57 balusters at a 0.125 m pitch, measured). Nothing of Part IV is claimed until W-FAMILY-COUNT is green.
 **Part III "Scale the Great Wall" v1 is BUILT** (`~/Videos/Revit_The_Long_March_Part_III_EN_v1_2026-12-13.mp4` + `_phone`, 2:35; builder `scripts/film_long_march_p3/`; record: §PART III BUILD RESULT v1 at the end of this file). The trilogy is complete; awaiting red1's one viewing. Earlier status, kept:
@@ -22,6 +21,112 @@ record: §PART II BUILD RESULT v1 below). Awaiting red1's one viewing. Part I v1
 still waits on the height-0 work plane (designer_wall.js `_ground` = Plane z=0). Open owner options, none started: the prior-art TABLE card (17a, Part II)
 could replace Part I's text prior-art lines on a Part I rebuild; a Part III would start from the card's roadmap row (parametric families, curtain walls /
 stairs / railings, floor-roof-covering palette types, storey picker, author per change, sync back to Revit, scale past ~63K).
+
+## PART V — "Blitzkrieg" (owner 2026-12-14: *"Can we make this film as the WWII Blitzkrieg due to its speed of parts so vault can be the next theme for more deeper expose?"*)
+- **Decided:** "Revit — The Long March, Part V: Blitzkrieg", kicker `THE LONG MARCH · PART V`. Subject = the yellow ladder + family-as-BOM work (bim-ootb #3998–#4004).
+  The "vault" (reading Revit's real family rules, MODELLER_MASTER §REVIT-VAULT-STUDY) becomes **Part VI**, teased at the end. The theme is SPEED and COMBINED
+  ARMS said about PARTS, never about war: many parts made resizable at once; one engine from a shed's bay down to a baluster; one change, one undo.
+- **Opening, as the owner narrowed it the same day:** a public-domain archival CLIP was allowed first (owner: *"Can we use a public domain documentary clip?"*),
+  then dropped (owner: *"A war map of the famous Blitzkrieg should suffice. There got to be one. Or a WWII Panzer tank."*). Checked before the drop: every
+  Signal Corps 111-ADC armour reel found (incl. 111-ADC-1672, the July 1944 breakout, NARA id 15479) carries NARA's use restriction "Restricted - Possibly"
+  (Copyright) on its catalog record, so none would have qualified. **The map** = Commons `File:10May-16May1940-Fall Gelb.png` (below). Owner on the
+  push: *"Camera following arrow advance is brilliant idea."* → a MATCH CUT: the push follows the printed arrow, the camera keeps that screen direction and
+  speed through the morph, and the arrow's head hands over to the first new piece: the shed's new bay, the take's camera set so the bay grows toward the
+  same screen side as the arrow. The arrow's direction is computed from two points on the printed arrow (`§FILM_ARROW`, `morph.py`), never eyeballed.
+
+## PART VI — "Normandy" (the NEXT film; owner 2026-12-14) — and the vault moves to Part VII
+- **Owner:** Allied coordination, *"full coordinated Allied coordination"*, the round trip as the Allies enclosing the target territory; *"we winning only that
+  2D3D roundtrip, the rest keeps the gap honestly"*.
+- **Its items are ONLY the ones now in build:** the coordination group (BCF round trip, clash diff per version, IDS in the app, an author per change, ISO 19650
+  names), sheet-grade drawings, and the closed 2D → 3D → 2D round trip. A WIN is claimed ONLY on the closed round trip, once W-ROUNDTRIP-CLOSED is green;
+  everything else is shown with its gap. Blitzkrieg's done items (#3998–#4004) are NOT reused.
+- **Opening idea:** a public-domain D-Day map, the five beaches' arrows converging; the camera follows the arrows, as in Part V. Nothing built for it yet.
+- **Part VII = the vault** (reading the author's real family rules, MODELLER_MASTER §REVIT-VAULT-STUDY), formerly planned as Part VI.
+- **Part VII's theme (owner 2026-12-14: *"It fits the Inside Man bank vault story"*):** the heist-film idea of the insider who waits inside the bank and walks
+  out the front door. Limits: our OWN staging only (cards, our own diagrams, the Modeller); no clips, stills (amended below: ONE publicity still, by the owner's
+  later decision), music, dialogue, character names or recreated
+  scenes from that film; it is named only as the inspiration in these notes, on screen at most as a plain title reference. The story beat is ours: we build our
+  own content inside our own house, the vault opens with the public key, nothing is taken. Nothing to build for it now.
+- **The box (owner 2026-12-14: *"It's the bank chairman old Nazi secret in one of the boxes"*):** the owner's link between the films — in that heist story the
+  vault's real prize is an old WWII-era secret kept in one safe-deposit box, which ties Part VII back to the WWII thread of Parts V and VI. **In OUR story the
+  secret in the box is purely TECHNICAL:** the family rules the IFC export leaves behind, and the one inner box the public key does not open (the sketch /
+  alignment constraints the Revit API does not expose; MODELLER_MASTER §REVIT-VAULT-STUDY row c).
+  **⛔ HARD GUARDRAIL (binding on every builder):** nothing on screen, in the narration or in any note may suggest that Autodesk, Revit or ANY real person or
+  company has a Nazi or wartime past or any moral secret. The WWII link is between the FILMS' THEMES ONLY (Blitzkrieg → Normandy → the vault story's box);
+  the box holds constraints, never a person's or a company's past. Same staging limits as above: our own material only, nothing from that film.
+- **The defence beat, late in Part VII (owner 2026-12-14: *"we can set that at later part of the film, our post quantum 2 layer defense. A still … of the
+  chairman and the lady contractor with the narrated script, about something needed to retrieve. And the risk of damage is incalculable."*):** the box opens
+  only with TWO layers, classical and post-quantum. Claim ONLY what is built and witnessed (the resume-security lane: `prompts/ERPSecurity.md` §31–§35 + the
+  guide `PostQuantumSecurity`): hybrid key grants ML-KEM-1024 + ECDH (bim-ootb #3684 #3700, W-PQ-KEMKEY #3689) and the closed-books seal ECDSA + SLH-DSA
+  (#3699) — re-run those witnesses on the recording machine before claiming anything. Never "quantum-proof"; say "a second, post-quantum layer, so breaking
+  one is not enough".
+- **The chairman / contractor scene is NOT a still from the film:** a publicity still is the studio's copyright and shows real actors (their likeness would
+  imply an endorsement they never gave). Instead OUR OWN drawn card: two generic silhouettes across a desk in a dim office (SVG or our own means), no
+  likeness, no copied costume. The dialogue is the F / M voices in OUR words, never the film's lines. **DRAFT for the owner to edit** (a paraphrase of his line):
+  F: "There is something in one of those boxes. It has to come out untouched." · M: "And if it doesn't?" · F: "Then the damage can't be counted."
+  Nothing to build now; the Part VII builder starts from this note.
+- **AMENDED — the still (owner 2026-12-14, verbatim: *"Under parody and teaching we can use it as we are not selling software but free licensed"* … *"Stills are
+  good enough."*):** this REPLACES the drawn-silhouettes card, under five conditions: (1) ONE still of the chairman and the contractor, shown briefly, taken from
+  an officially released PUBLICITY still (record its source URL) — never a frame grabbed from a copy of the film; (2) framed as parody: the narration openly nods
+  to the film; (3) on-screen credit + disclaimer: "Still from Inside Man (2006) © Universal Pictures, used for parody and commentary. No connection with or
+  endorsement by the film's makers or cast."; (4) the dialogue stays in OUR words in the F / M voices, never the film's lines (the drafted lines above stand);
+  (5) not monetised; removed at once on a rights holder's request; the drawn version kept as a ready replacement. The other guardrail stands: the "secret in
+  the box" is technical only, with no suggestion about Autodesk or any real person.
+
+**Blitzkrieg's CONQUEST TABLE (owner 2026-12-14: *"a superior enemy conquest table can be used in Blitzkrieg"*):** a card before the honest accuracy card,
+then the vault teaser. Revit is framed as the SUPERIOR side; rows = ONLY this film's items (bim-ootb #3998–#4004); columns ground · Revit · us now · verdict;
+verdicts only GROUND TAKEN or REVIT AHEAD (with what Revit still has), never "we win". Wording from MODELLER_MASTER §VS-REVIT 2026-12-14; every Revit-side cell
+is a statement read on Autodesk's own Revit API pages (§REVIT-VAULT-STUDY table 1), or "—" where none was checked.
+
+## PART V STORYBOARD v1 (written 2026-12-14 before the takes)
+**Gate (re-run on the recording machine first, `scripts/film_long_march_p5/prewit.sh`, logs in `logs/`):** W-FAMILY-BOM (FF_OLD = main's family_flex.js at
+34c041963), W-FAMILY-BOM-REPLAY (main's saved models), W-FAMILY-YELLOW node + page, W-BOM-ONE-ENGINE, W-DXF-ADD-BAY (the private marked shed sheets through
+`SHED_MARKED_DIR`, never committed), W-INSERT-NO-BOX, W-ROOM-SAVE, W-LEDGER-CLEAR, W-SCALE-DRAWN-KEY. Recorded against bim-ootb origin/main `bea946c45` (#4004).
+**The map (licence checked on its file page 2026-12-14, before the take):** Commons `File:10May-16May1940-Fall Gelb.png` —
+https://commons.wikimedia.org/wiki/File:10May-16May1940-Fall_Gelb.png · author "The History Dept at the United States Army Academy" (West Point atlas, map 11,
+"Northwestern Europe, 1940 — Campaign in the West, 1940: situation on 16 May and operations since 10 May") · licence template **{{PD-USGov}}** (Commons API:
+LicenseShortName "Public domain", Copyrighted False, attribution not required) · 8000 × 6187, sha1 d5f4f26f… · description "Minor aesthetic changes to map
+of German offensive, May 1940." The map shows arrows, fronts, places and unit labels only (one look: no symbol, no portrait). Credited on the last card;
+`commons.py` re-checks it at build; the file stays out of git. No arrow is drawn onto it; a soft vignette only.
+**The arrow:** the long red arrow from the Meuse at Sedan westward toward Montcornet; two points picked ON the printed arrow (tail near Sedan, head near
+Montcornet) are snapped to the nearest red arrow pixels and logged (`§FILM_ARROW`); the push moves along that vector.
+**Takes (RTX 4060 via EGL, each alone under the GPU + browser locks):** **S** = the shed (the 9 marked sheets as W-DXF-ADD-BAY reads them: Open ▸ DXF,
+type Farming Shed, Convert — off picture; only the 3D model and the Add-a-bay press are filmed, as the public BricsCAD film showed); **C** = Clinic (the
+families read as BOMs at once; the railing and a furniture piece resized back to back; the guard-gap convention switched; the ramp rail grown along its
+slope); **D** = Duplex (a door and a window resized back to back; "How it resizes" on the glass door, a guess switched; Insert: a real mesh at once, a
+no-mesh product refused; a room with a door in its wall saves; the fields clear of the ledger).
+| # | beat | picture | voice (one sentence per app beat) | proof |
+|---|---|---|---|---|
+| 0a | opening | the map, a slow push along the arrow (soft vignette) | F: "A fast advance is many parts moving under one plan. Can a model's parts move like that?" | — (about the image) |
+| 0b | title + morph | kicker `THE LONG MARCH · PART V`, "Revit — The Long March", sub "Blitzkrieg"; the arrow → the shed's end on screen, same direction and speed → the new bay appears (take S) | — | §FILM_ARROW, §FILM_MORPH |
+| 1 | CH 1 card | `CH 1 · SPEED` | — | — |
+| 2 | the bay (S) | Add a bay pressed; the bay appears | M: "One click, and the shed gains a bay: its frames, sheets and members counted as one bill of materials." | §DXF-BAY plan / §DXF-BAY-BOM / committed (W-DXF-ADD-BAY) |
+| 3 | read at once (C) | Clinic opened, a slow camera; chip with the take's count and ms | M: "Open a model, and every family in it reads as a bill of materials, all at once." | the take's §FAMILY-BOM census (W-FAMILY-BOM B1: Σ qty = pieces) |
+| 4 | back to back (C) | the railing `w=` then a furniture piece `w=` | F: "A railing and a chair, resized back to back: one row each." | two GEOM_PARAM rows, the railing's count (W-FAMILY-COUNT) |
+| 5 | back to back (D) | a door `w=` then a window `w=` | M: "A door and a window, the same way." | two GEOM_PARAM rows, frame planes kept (W-FAMILY-FLEX) |
+| 6 | one engine (card) | "ONE ENGINE": `viewer/bom_engine/bom_strategies.js` called by the bay (take S) and by the railing (take C), REPEAT / SPAN counts from the takes | F: "From a shed's bay down to a baluster, one engine does the sizing." | the takes' instrumented counts on `window.BomStrategies`; W-BOM-ONE-ENGINE E1–E3 |
+| 7 | CH 2 card | `CH 2 · THE YELLOW LADDER` | — | — |
+| 8 | rules (D) | the glass door selected; "How it resizes": levels, the yellow DEFAULT row | F: "Every rule says where it comes from, and a guess is shown in yellow." | the panel's rows (W-FAMILY-YELLOW page P1) |
+| 9 | switch (D) | `w=` +0.2, then the stile chosen in the yellow row's list | M: "Switch a guess, and it is one row, one undo." | ONE GEOM_PARAM rule.w.band; Ctrl+Z byte-exact (P2) |
+| 10 | convention (C) | the railing's count row switched to "max gap (convention)" | F: "A cited rule: gaps under a hundred millimetres, from the standard it names." | ADK 2013 ¶1.39 a row; clear gap < 0.100 (Y5 / Y6) |
+| 11 | slope (C) | the ramp rail `w=` +1.0: posts added along the slope | M: "A rail on one slope grows along that slope." | posts at the source 3-D step (Y8) |
+| 12 | CH 3 card | `CH 3 · NO MORE BOXES` | — | — |
+| 13 | insert (D) | Insert ▸ a door: its real shape at once; a part with no mesh refused | F: "An inserted part shows its real shape at once, or it is refused with the reason." | first drawn verts = the asset's; `entry-no-real-mesh` (W-INSERT-NO-BOX) |
+| 14 | fixes (D) | a room with a door in its wall; Save's gate clean; the typed field clear of the ledger | M: "And Part Four's findings are fixed: a room no longer blocks Save, and the fields stay clear." | W-ROOM-SAVE S2, W-LEDGER-CLEAR L1–L2 (the take re-checks both) |
+| 15 | honest card | THE ACCURACY CENSUS, as measured (W-FAMILY-YELLOW Y7 `§FAMILY-SCORE`, re-run here): match / mismatch per resident, class and level — the rows that hold AND the rows that miss, Hospital doors DEFAULT 32 / 1,286 among them | M: "The yellow guess holds on Duplex's windows; on the hospital's doors it matched thirty-two pairs and missed one thousand two hundred and eighty-six." | Y7 |
+| 14b | conquest card | THE CONQUEST TABLE (above) | F: "Against Revit, the stronger side: the ground taken, and where Revit is still ahead." | §VS-REVIT + Autodesk API pages |
+| 16 | progress card | WHAT THIS MEANS: Before (Parts I–IV) · Now (speed: parts read as BOMs, one engine, a ladder of evidence) · Next = **Part VI, Normandy**, then **Part VII, the vault** — said as the plan | M: "Next comes Normandy, and after it the vault, where the real family rules live. Speed took the ground; the vault holds the rest." | MODELLER_MASTER §REVIT-VAULT-STUDY (our plan) |
+| 17 | closing | the shed with its new bay (take S), then the map | — | — |
+| 18 | trial | house style | M: "Still on trial. Testers are welcome." | — |
+| 19 | last card | credentials bim-ootb #3998–#4004, the takes' verdicts, the re-run witnesses, the map credit (USMA History Dept, public domain), keys, "voices are synthetic" | — | house style |
+**Claims for this film (each only as far as its witness proves):** **B1** "A family is a bill of materials: its pieces, each with a count" (W-FAMILY-BOM
+B1–B3, REPLAY 13 / 0) · **B2** "One engine sizes a shed's bay and a railing's balusters" (W-BOM-ONE-ENGINE, W-DXF-ADD-BAY) · **B3** "Every resize rule
+says where it comes from; a guess is yellow, and switching it is one row, one undo" (W-FAMILY-YELLOW node Y1 / Y3, page P1–P4) · **B4** "A cited
+convention, e.g. guard gaps under 100 mm (ADK 2013 ¶1.39 a)" (Y5 / Y6) · **B5** "A rail on ONE slope grows along it" (Y8; a rail with two directions stays
+refused) · **B6** "An insert shows its real mesh or is refused" (W-INSERT-NO-BOX) · **B7** the Part IV findings fixed (W-ROOM-SAVE, W-LEDGER-CLEAR).
+**Not claimed (binding, on top of §6's must-NOT):** the yellow DEFAULT as accurate beyond Duplex-like parts (the census says it is not); "parametric
+families" beyond F12–F18 + B3–B5; a Revit add-in or the vault as built (Part VI is the plan); any speed on a model larger than the one measured;
+war as anything but the image of an advance.
 
 ## PART IV — the parade (owner 2026-12-13: *"Part IV opening clip will be modern China Xi examining his massive army parade. Then morph to canvas as previous style."*)
 - **Opening:** a modern still of Xi Jinping reviewing the massed ranks of a military parade, then the computed morph to the Modeller canvas, as Part III.
@@ -474,4 +579,47 @@ beats only: the opening still end → title + morph → CH 1 (15.1 s) and honest
 3. **A room blocks Save:** the Save gate in take D reported `red=1 clash(238, 241)` = the door copied into the room's wall vs the room's IfcSpace volume —
    the gate reads a door in a room's bounding wall as a clash with the room (one instance measured; not chased). The joined walls themselves are clean.
 4. Carried: a pasted Clinic railing beside the stair trips the clash gate (`⛔ 2 RED`, MODELLER_MASTER's known item).
+
+## PART V BUILD RESULT v1 (2026-12-14; scripts + logs `scripts/film_long_march_p5/`, film NOT in git)
+**Film:** `~/Videos/Revit_The_Long_March_Part_V_EN_v1_2026-12-14.mp4` (132.8 s, 1920×1080, 24 fps, 23 beats, 11 app beats) + `…_phone.mp4` (1280 wide, 6.1 MB).
+**Recorded against** bim-ootb origin/main `bea946c45` (#4004), a detached worktree served from disk.
+**Re-witnessed on this machine first (`prewit.sh`, logs in `logs/`):** W-FAMILY-BOM **4/0** (FF_OLD = 34c041963) · W-FAMILY-BOM-REPLAY **13/0** (main's saved
+models) · W-FAMILY-YELLOW node **12/0** + page **8/0** · W-BOM-ONE-ENGINE **3/0** · W-DXF-ADD-BAY **18/0** (the private marked sheets, not committed) ·
+W-INSERT-NO-BOX **5/0** · W-ROOM-SAVE **5/0** · W-LEDGER-CLEAR **8/0** · W-SCALE-DRAWN-KEY **3/0**.
+**Takes (RTX 4060 via EGL, each alone under the GPU + browser locks; 186 MiB of GPU memory in use before each, no other GPU client):**
+- **S (the shed, 444 elements after Convert) 3/0:** "Add a bay" at the max end = ONE commit (verify=true, 88 rows), copies = one typical bay (2 columns, 2 beams,
+  12 members, 9 plates, 2 walls, 2 footings), `§DXF-BAY-BOM … REPEAT qty=14 [CONVENTION …]`; the bay's sizing called `window.BomStrategies` REPEAT ×1, SPAN ×14.
+  The camera looked from +y so the bay grows to SCREEN-LEFT and tracked +x at 70 px/s on screen (`§FILM_TRACK`); 0 outside requests.
+- **C (Clinic, 1,950 elements) 5/0:** the app's own planFor + bomOf on every live insert: **1,942 parts → 2,510 BOM lines, 2,870 pieces, Σ qty = pieces on all, 114 ms**;
+  the railing w 1.624 → 2.124 (13 → 17, 40 ms) then a furniture piece w 0.92 → 1.12 (28 ms), one GEOM_PARAM each; the railing's resize called REPEAT ×22,
+  SPAN ×62 on the same `window.BomStrategies`; the count row switched to "max gap (convention)" = ONE GEOM_PARAM rule.w.count, 17 → 18 balusters, clear gap
+  0.094 m < 0.100 (ADK 2013 ¶1.39 a).
+- **D (Duplex, 196 elements) 8/0:** a room on an 8 × 6 chain holding the glass door, the REAL Save button: `§SAVE_GATE red=0` (no pair with the room); with the
+  ledger shown (after a nudge, W-LEDGER-CLEAR's own setup) every field of the dimension row and the ledger clear at 1920 × 1080; a door 1.402 → 1.602 (35 ms)
+  and a window 0.75 → 0.95 (29 ms), one row each, frames kept; the glass door's "How it resizes": w stretch DEFAULT + yellow chip; w + 0.2 then the left stile
+  chosen → ONE GEOM_PARAM rule.w.band, bands [0.076, 0.102, 0.809, 0.102, 0.076] → [0.076, 0.302, 0.609, 0.102, 0.076], Ctrl+Z / Ctrl+Y byte-exact; Duplex's
+  900 mm handrail w 3.75 → 4.75 along its slope, rule kind slope, DEFAULT (9 ms); Insert "Door D1" drawn FIRST with 452 vertices, "Hardware" refused
+  `entry-no-real-mesh`, 0 rows.
+**Opening:** the West Point map (Commons `10May-16May1940-Fall Gelb.png`, {{PD-USGov}}, sha1 d5f4f26f… = the API's, `commons.log`). `§FILM_ARROW`: tail
+(4420, 4128), mid (3920, 4258), head (3634, 4366) — each ON a red arrow pixel (0 / 0 / 5 px snap); the arrow 821 map px at 163.2° (left, 16.8° down). The view
+is rolled −16.8° so the arrow runs level and points left, as the bay grows; the push moves at the take's 70 px/s; at the morph's start the arrow head sits
+exactly on the new bay's place (`§MORPH_ARROW` [793.2, 541.8] = [793.2, 541.8]); the arrow's line → the shed's end-to-new-bay line, both drifting at the track's
+speed, then take S's footage (the match cut). Soft vignette, no line drawn on the map outside the morph.
+**Film checks (`film_checks.log`):** D1 PASS 11 app beats ≤ 6 s · D2 PASS · K2 PASS 5 typed runs, key peak −8.2 dBFS · ASR PASS 17/17 · FLICKER PASS · decode 0 ·
+black none · SILENCE PASS (longest on cards: 12.4 s trial → last card; 10.6 s progress → closing → trial) · OUTLIER 8 frames, all in beat 8 (the click's
+selection fly toward the glass door, a real camera change). Cards overflow 0. No OFFLINE take.
+**Changes against the storyboard (and why):**
+- **CH 1 card after the bay beat:** the opening runs map → title → morph → take S without a card between (the match cut).
+- **Slope beat moved from Clinic to Duplex:** the opened Clinic holds no railing that takes the slope rule (`§TAKE_C_SLOPE` tried list; the node witness's ramp
+  rail is in Clinic_extracted.db, not in the opened model); Duplex's 900 mm handrail (one slope) takes it.
+- **Beat 13 split** (13a the real mesh, 13b the refusal; the voice after the search typing, K2); beat 14 cut to the room pick, the fields and the Save press.
+- **Voices shortened** for D1: beat 2 "One click: the shed gains a bay, counted as one bill of materials."; beat 4 "A railing and a piece of furniture, one row
+  each."; beat 14 "… a room saves, and the fields stay clear."
+- **No key sound on mouse actions** (the bay press, Save, the rule list, an Insert click): only real key presses carry a sound (re-taken for it).
+- **Added on the owner's word the same day:** the CONQUEST TABLE card (14b) before the census, and the progress card's Next = Part VI Normandy, then Part VII the vault.
+**FINDINGS (for the coordinator, not app defects):**
+1. **"SHAPE holds where it fires" is NOT what the census says** (W-FAMILY-YELLOW Y7, re-run here): SHAPE holds on Duplex doors 2/0 and Clinic doors 6/0, but
+   MISSES on Clinic furniture 0/13, Clinic railings 0/2, SampleCastle doors 0/2 and railings 0/2, Hospital doors 0/1. The honest card shows every row as measured.
+2. The cost ledger shows only once a MOVE exists (a nudge), not after a drawn wall, a door copy and a room alone (take D's first runs: `ledger:false`).
+3. The map's unit labels name the 1940 commanders as text (e.g. "Reinhardt", "Guderian", "Kleist") — standard on a campaign map, no portrait or symbol; kept, said here.
 

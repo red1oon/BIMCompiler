@@ -1,0 +1,33 @@
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_MACHINE {"cpu":"13th Gen Intel(R) Core(TM) i5-13500HX","gpu":"NVIDIA GeForce RTX 4060 Laptop GPU","ram_gb":31,"chrome":""} chrome=Chrome/147.0.7727.57
+§TAKE_S_TYPE Farming Shed: set
+§TAKE_S_SETUP converted elements=444 open+convert_s=7.9 box=[-681.53,-111.7,-1.45,-640.69,-94.94,5.82] | §DXF-BAY offer=1 type=Farming Shed axis=x ends=01/42
+§TAKE_S_ENGINE wrapped=true (window.BomStrategies = viewer/bom_engine/bom_strategies.js, loaded by the DXF import before bay_add.js)
+§TAKE_S_FRAME end at x=586 (want 980) px/m=-61.27 → tx=-640.37
+§TAKE_S_FRAME end at x=980 (want 980) px/m=-61.27 → tx=-640.37
+§TAKE_S_FRAME end at x=980 (want 980) px/m=-61.27 → tx=-640.37
+§TAKE_S_FRAME end at x=980 (want 980) px/m=-61.27 → tx=-640.37
+§FILM_TRACK world_speed=1.754 m/s along +x; the scene moves on screen by [39.9,0] px per metre of camera travel → px_per_s=[70,0] (the camera moves toward screen-left)
+§TAKE_CLOCK S node=1797221303.521 firstFrameTs=1797221303.554
+§FILM_MORPH_TARGET cam={"pos":[-640.365355098103,-79.31817245483398,11.303820068836192],"tgt":[-640.365355098103,-103.31817245483398,1.3102920413017272],"fov":55,"aspect":1.7777777777777777} box=[-640.692,-111.7,-1.448,-637.644,-94.936,4.769] axis=[[-640.692,-94.936,4.769],[-637.644,-94.936,4.769]] axisPx=[[980,541.8],[793.2,541.8]] facePx=[[977.5,849.7],[813.9,849.7],[793.2,541.8],[980,541.8]]
+§TAKE_MARK S morph_target t=1797221304.663 {"cam":{"pos":[-640.365355098103,-79.31817245483398,11.303820068836192],"tgt":[-640.365355098103,-103.31817245483398,1.3102920413017272],"fov":55,"aspect":1.7777777777777777},"axisPx":[[979.9999999999957,541.802720679569],[793.2452285300213,541.802720679569]],"facePx":[[977.5262344073467,849.7126229488459],[813.8708393336495,849.7126229488459],[793.2452285300213,541.802720679569],[979.999999999995
+§TAKE_MARK S track_start t=1797221304.664
+§TAKE_MARK S bay_press t=1797221306.497
+§TAKE_MARK S bay_committed t=1797221307.015
+§TAKE_MARK S track_end t=1797221309.628 {"track":{"ms":4755,"dx":8.34027}}
+§TAKE_S_BAY §DXF-BAY plan end=max ok=true axis=x hinge=41 pitch=3.0480 identical=8 copies=29 {"IfcColumn":2,"IfcBeam":2,"IfcFooting":2,"IfcWall":2,"IfcMember":12,"IfcPlate":9} copy_riders=0 copy_cuts=0 copy_edges=0 moved=43 riders=2 cascade=2fills stretched=14 never=[{"cl | §DXF-BAY-BOM bay IfcBeam:2,IfcMember:12,IfcPlate:9,IfcWall:2 REPEAT qty=14 [CONVENTION (the building type row edits.bay_repeat)] | full-length members / coverings SPAN qty=14 [SHAPE (longer than 1.5 pitches)] | frames + hosted fillings FIXED qty=94 [SHAPE (on a grid line / hosted)] | §DXF-BAY committed verify=true rows=88 gate=clean cost added=10722 changed=5176 total=15898 cur=USD rows=88 press→committed_ms=512
+§TAKE_S_ENGINE bay calls REPEAT=1 SPAN=14 (window.BomStrategies)
+  ✅ S BAY "Add a bay" at the max end = ONE commit (verify=true); the copies are one typical bay ({"IfcBeam":2,"IfcWall":2,"IfcMember":12,"IfcPlate":9,"IfcColumn":2,"IfcFooting":2}); the bay is a REPEAT line [CONVENTION] of the building's BOM (W-DXF-ADD-BAY)  {"counts":{"IfcColumn":2,"IfcBeam":2,"IfcFooting":2,"IfcWall":2,"IfcMember":12,"IfcPlate":9},"lc":"§DXF-BAY committed verify=true rows=88 gate=clean cost added=10722 changed=5176 total=15898 cur=USD"}
+§TAKE_S_VERDICT BAY=PASS
+  ✅ S ENGINE the bay was sized by calls into window.BomStrategies (REPEAT ≥ 1 and SPAN ≥ 1): the one engine module the railing also calls (W-BOM-ONE-ENGINE)  {"c0":{"REPEAT":0,"SPAN":0},"c1":{"REPEAT":1,"SPAN":14}}
+§TAKE_S_VERDICT ENGINE=PASS
+§TAKE_MARK S close_start t=1797221309.636
+§TAKE_MARK S close_end t=1797221312.875
+§DP-SIGNED S verify={"ok":true,"len":534,"tip":"77853b43567aa73d991286d4e0511c16352534e66279094bf3b8f47ea96b00ac","lastId":534}
+  ✅ S SIGNED the whole op-log verifies (F10)  {"ok":true,"len":534,"tip":"77853b43567aa73d991286d4e0511c16352534e66279094bf3b8f47ea96b00ac","lastId":534}
+§TAKE_S_VERDICT SIGNED=PASS
+§TAKE_S_OUTSIDE requests=0 hosts=[]
+§TAKE_S_ERRORS page=0 
+§TAKE S frames=542 span_s=9.3 marks=7 keys=0
+§TAKE_S_RESULT 3 PASS / 0 FAIL
+exit=0

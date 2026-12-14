@@ -1,0 +1,13 @@
+§FLASH C frame=C_00494.jpg t=8.57s diff_prev=7.7 diff_next=7.7  near mark rail_done (+0.08s)
+§FLASH C frame=C_00496.jpg t=8.60s diff_prev=17.9 diff_next=6.1  near mark rail_done (+0.11s)
+§FLASH C frame=C_00497.jpg t=8.61s diff_prev=6.1 diff_next=12.3  near mark rail_done (+0.13s)
+§FLASH C frame=C_00764.jpg t=13.12s diff_prev=19.4 diff_next=5.8  near mark furn_done (+0.06s)
+§FLASH C frame=C_00765.jpg t=13.14s diff_prev=5.8 diff_next=8.3  near mark furn_done (+0.08s)
+§FLASH C frame=C_00766.jpg t=13.16s diff_prev=8.3 diff_next=9.0  near mark furn_done (+0.09s)
+§FLASH C frame=C_00769.jpg t=13.21s diff_prev=6.1 diff_next=6.1  near mark furn_done (+0.14s)
+§FLASH C frame=C_00775.jpg t=13.30s diff_prev=17.2 diff_next=15.5  near mark furn_done (+0.24s)
+§FLASH C frame=C_00776.jpg t=13.32s diff_prev=15.5 diff_next=17.3  near mark furn_done (+0.26s)
+§FLASH C frame=C_00777.jpg t=13.34s diff_prev=17.3 diff_next=13.8  near mark furn_done (+0.28s)
+§FLASH C frame=C_00778.jpg t=13.36s diff_prev=13.8 diff_next=12.1  near mark furn_done (+0.29s)
+§FLASH C frame=C_00779.jpg t=13.37s diff_prev=12.1 diff_next=17.2  near mark furn_done (+0.31s)
+§FLASH_SUMMARY C frames=1092 flashes=12

@@ -1,0 +1,70 @@
+§FY db Duplex=/home/red1/bim-ootb/buildings/Duplex_extracted.db
+§FY db Clinic=/home/red1/bim-ootb/buildings/Clinic_extracted.db
+§FY db Hospital=/home/red1/bim-ootb/buildings/Hospital_extracted.db
+§FY db HHS=/tmp/wt-film-p5-ootb/buildings/HHS_Office_Federated_extracted.db
+§FY db SampleCastle=/tmp/wt-film-p5-ootb/modeller/SampleCastle_extracted.db
+§FAMILY-RULE hash=e57d203167546e5e role=w kind=stretch level=SHAPE value=[0.076,0.838] basis=the one interior band whose crossing faces all run along the axis; no other size of this design in the model
+§FAMILY-RULE hash=e57d203167546e5e role=w kind=kept level=SHAPE value=[0.076,0.076] basis=measured on the mesh (§0 bands); no other size of this design in the model
+§FAMILY-RULE hash=e57d203167546e5e role=h kind=stretch level=DEFAULT value=[0,2.032] basis=2 bands (none interior) could take the change: the one through the centre is chosen (§0 rule 2); no other size of this design in the model
+§FAMILY-RULE hash=e57d203167546e5e role=h kind=kept level=SHAPE value=[0,0.076] basis=measured on the mesh (§0 bands); no other size of this design in the model
+§FAMILY-RULE hash=56e728317008695e role=w kind=stretch level=SHAPE value=[0.076,0.838] basis=the one interior band whose crossing faces all run along the axis; no other size of this design in the model
+§FAMILY-RULE hash=56e728317008695e role=w kind=kept level=SHAPE value=[0.076,0.076] basis=measured on the mesh (§0 bands); no other size of this design in the model
+§FAMILY-RULE hash=56e728317008695e role=h kind=stretch level=DEFAULT value=[0,2.032] basis=2 bands (none interior) could take the change: the one through the centre is chosen (§0 rule 2); no other size of this design in the model
+§FAMILY-RULE hash=56e728317008695e role=h kind=kept level=SHAPE value=[0,0.076] basis=measured on the mesh (§0 bands); no other size of this design in the model
+§FY Y1 parts=178 rules=675 byLevel={"SHAPE":392,"DEFAULT":283}
+§FY PASS Y1 every rule of 178 Duplex / Clinic parts carries a level and a basis (675 rules) — 0 without: 
+§FY Y2 §FAMILY-RULE hash=4e8b4e81f5551a9e role=w kind=stretch level=SIBLING value=[0.076,0.838] basis=sibling 28c3946171b4bb56 (w 1.016): planes equal (max Δ 3.0e-8) | flexed w planes [0,0.076,0.94,1.016]
+§FY PASS Y2 the 0762 → 0864 rule is SIBLING-confirmed on w and its flexed planes are F6's [0, 0.076, 0.94, 1.016] — SIBLING [0,0.076,0.94,1.016]
+§FY Y3 §FAMILY-RULE hash=36a2acba76e61217 role=w kind=stretch level=DEFAULT value=[0.178,0.787] basis=3 interior bands could take the change: the one through the centre is chosen (§0 rule 2); no other size of this design in the model
+§FY PASS Y3 the glass door's w stretch is DEFAULT (yellow, 5 bands to switch to); the 0762 w is SIBLING with its sibling, SHAPE without — {"glass":["DEFAULT",true],"d762":"SHAPE"}
+§FY Y5 glass w bands [0.076,0.102,0.609,0.102,0.076] → (left stile SPAN, w + 0.2) [0.076,0.302,0.609,0.102,0.076]
+§FY PASS Y5a the left stile as the SPAN band, w + 0.2 → the left stile +0.2, every other band unchanged — {"b0":[0.076,0.102,0.609,0.102,0.076],"b1":[0.076,0.302,0.609,0.102,0.076]}
+§FY Y5 rail fixed {"role":"w","n0":13,"n":13,"P":0.16166666646798453,"P0":0.11999999980131786,"mode":"fixed","first":-0.9851481914520264,"slope":false} | maxgap {"role":"w","n0":13,"n":14,"P":0.11076923058583187,"P0":0.11999999980131786,"mode":"maxgap","first":-0.7351481914520264,"slope":false} sphere=0.1 source clear gap=0.1002
+§FY PASS Y5b `fixed` at w + 0.5 → the source 13 pieces, the pitch stretched evenly (0.1617) — {"role":"w","n0":13,"n":13,"P":0.16166666646798453,"P0":0.11999999980131786,"mode":"fixed","first":-0.9851481914520264,"slope":false}
+§FY PASS Y5c `maxgap` with the governing guard convention (guard-opening-uk-adk, 0.1 m) → clear gap 0.091 < 0.1 (the source's 0.1002 is not) — {"role":"w","n0":13,"n":14,"P":0.11076923058583187,"P0":0.11999999980131786,"mode":"maxgap","first":-0.7351481914520264,"slope":false}
+§FY Y4 SampleCastle doors with LiningThickness and an accepted w: 13 · IFC-confirmed 9 · ifc disagrees 4 | §FAMILY-RULE hash=885c87052fbf99fe role=w kind=kept level=IFC value=[0.067,0.067] basis=measured on the mesh (§0 bands); no other size of this design in the model; IFC OverallWidth 1.016 = the mesh 1.016; IFC lining jambs 0.067 | 0.067 = kept bands 0.067 | 0.067
+§FY PASS Y4 the IFC rung fires on stated lining facts: 9 of 13 doors IFC-confirmed, 4 logged as disagreeing — 9/13
+§FY Y6 rows=guard-opening-uk-adk (paragraph 1.39 a (guarding of stairs) and paragraph 3.3 a (protection from falling)); guard-opening-ibc (1015.4 Opening limitations) | falsifier: [{"id":"guard-opening-uk-adk","why":"no standard, clause, url, quote"}]
+§FY PASS Y6 every convention row loads with its citation; FALSIFIER: row 1 without its source → refused, row 2 loads — {"ok":2,"refusedAfter":[{"id":"guard-opening-uk-adk","why":"no standard, clause, url, quote"}]}
+§FAMILY-SCORE Clinic IfcDoor DEFAULT designs=1 holds=0 pairs MATCH=0 MISMATCH=2 REFUSED=0
+§FAMILY-SCORE Clinic IfcDoor SHAPE designs=1 holds=1 pairs MATCH=6 MISMATCH=0 REFUSED=0
+§FAMILY-SCORE Clinic IfcDoor refused designs=1 holds=0 pairs MATCH=0 MISMATCH=0 REFUSED=2
+§FAMILY-SCORE Clinic IfcFurnishingElement DEFAULT designs=4 holds=1 pairs MATCH=223 MISMATCH=118 REFUSED=0
+§FAMILY-SCORE Clinic IfcFurnishingElement SHAPE designs=1 holds=0 pairs MATCH=0 MISMATCH=13 REFUSED=0
+§FAMILY-SCORE Clinic IfcFurnishingElement refused designs=3 holds=0 pairs MATCH=0 MISMATCH=0 REFUSED=52
+§FAMILY-SCORE Clinic IfcRailing DEFAULT designs=1 holds=0 pairs MATCH=0 MISMATCH=7 REFUSED=0
+§FAMILY-SCORE Clinic IfcRailing SHAPE designs=1 holds=0 pairs MATCH=0 MISMATCH=2 REFUSED=0
+§FAMILY-SCORE Clinic IfcRailing refused designs=1 holds=0 pairs MATCH=0 MISMATCH=0 REFUSED=81
+§FAMILY-SCORE Duplex IfcDoor DEFAULT designs=1 holds=1 pairs MATCH=4 MISMATCH=0 REFUSED=0
+§FAMILY-SCORE Duplex IfcDoor SHAPE designs=1 holds=1 pairs MATCH=2 MISMATCH=0 REFUSED=0
+§FAMILY-SCORE Duplex IfcFurnishingElement DEFAULT designs=4 holds=2 pairs MATCH=4 MISMATCH=3 REFUSED=0
+§FAMILY-SCORE Duplex IfcFurnishingElement refused designs=1 holds=0 pairs MATCH=0 MISMATCH=0 REFUSED=1
+§FAMILY-SCORE Duplex IfcRailing refused designs=1 holds=0 pairs MATCH=0 MISMATCH=0 REFUSED=2
+§FAMILY-SCORE Duplex IfcWindow DEFAULT designs=1 holds=1 pairs MATCH=12 MISMATCH=0 REFUSED=0
+§FAMILY-SCORE HHS IfcDoor DEFAULT designs=2 holds=0 pairs MATCH=8 MISMATCH=10 REFUSED=0
+§FAMILY-SCORE HHS IfcDoor refused designs=1 holds=0 pairs MATCH=0 MISMATCH=0 REFUSED=20
+§FAMILY-SCORE HHS IfcRailing DEFAULT designs=1 holds=0 pairs MATCH=0 MISMATCH=2 REFUSED=0
+§FAMILY-SCORE HHS IfcRailing refused designs=1 holds=0 pairs MATCH=0 MISMATCH=0 REFUSED=10
+§FAMILY-SCORE Hospital IfcDoor DEFAULT designs=5 holds=0 pairs MATCH=32 MISMATCH=1286 REFUSED=0
+§FAMILY-SCORE Hospital IfcDoor SHAPE designs=1 holds=0 pairs MATCH=0 MISMATCH=1 REFUSED=0
+§FAMILY-SCORE Hospital IfcDoor refused designs=1 holds=0 pairs MATCH=0 MISMATCH=0 REFUSED=1
+§FAMILY-SCORE Hospital IfcFurniture DEFAULT designs=1 holds=1 pairs MATCH=2 MISMATCH=0 REFUSED=0
+§FAMILY-SCORE Hospital IfcFurniture refused designs=1 holds=0 pairs MATCH=0 MISMATCH=0 REFUSED=6
+§FAMILY-SCORE Hospital IfcRailing DEFAULT designs=1 holds=0 pairs MATCH=0 MISMATCH=263 REFUSED=0
+§FAMILY-SCORE Hospital IfcRailing refused designs=1 holds=0 pairs MATCH=0 MISMATCH=0 REFUSED=1143
+§FAMILY-SCORE Hospital IfcWindow DEFAULT designs=2 holds=0 pairs MATCH=2 MISMATCH=264 REFUSED=0
+§FAMILY-SCORE Hospital IfcWindow refused designs=1 holds=0 pairs MATCH=0 MISMATCH=0 REFUSED=664
+§FAMILY-SCORE SampleCastle IfcDoor DEFAULT designs=11 holds=0 pairs MATCH=166 MISMATCH=488 REFUSED=0
+§FAMILY-SCORE SampleCastle IfcDoor SHAPE designs=1 holds=0 pairs MATCH=0 MISMATCH=2 REFUSED=0
+§FAMILY-SCORE SampleCastle IfcDoor refused designs=2 holds=0 pairs MATCH=0 MISMATCH=0 REFUSED=92
+§FAMILY-SCORE SampleCastle IfcRailing DEFAULT designs=4 holds=0 pairs MATCH=59 MISMATCH=42 REFUSED=0
+§FAMILY-SCORE SampleCastle IfcRailing SHAPE designs=1 holds=0 pairs MATCH=0 MISMATCH=2 REFUSED=0
+§FAMILY-SCORE SampleCastle IfcRailing refused designs=2 holds=0 pairs MATCH=0 MISMATCH=0 REFUSED=25
+§FAMILY-SCORE SampleCastle IfcWindow DEFAULT designs=1 holds=0 pairs MATCH=28 MISMATCH=90 REFUSED=0
+§FAMILY-SCORE SampleCastle IfcWindow refused designs=1 holds=0 pairs MATCH=0 MISMATCH=0 REFUSED=14
+§FY PASS Y7 the census §2.3 is printed (36 resident / class / level rows) — 
+§FY Y8 ramp v=0.9965,0.0000,0.0830 run 8 → 9 (want 9) on-step 8/10 straight members 5/5 bbox -4.3445,4.1601,-0.02,0.02,-0.8218,0.7868 → -4.3445,5.1601,-0.02,0.02,-0.8218,0.8702
+§FY PASS Y8a Clinic ramp rail w + 1.0 → 9 posts on the slope at the source 3-D step — {"n":9,"want":9,"onStep":8}
+§FY PASS Y8b every sloped pipe is still one straight member (5), the low end unchanged — {"straight":5,"of":5,"lowKept":true}
+§FY PASS Y8c the Duplex 1100 mm guard rail stays refused family-oblique-band, naming two directions — 48 of 96 faces crossing the stretch plane of axis y are sloped or curved: stretching would distort them — 48 of the 96 crossing faces run along (-0.000, 0.790, 0.613), 48 along (-0.000, 1.000, 0.000): one map cannot keep both directions
+§FY SUMMARY 12 PASS / 0 FAIL / 0 INCONCLUSIVE

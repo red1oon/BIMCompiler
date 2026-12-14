@@ -1,0 +1,29 @@
+═══ W-FAMILY-YELLOW-PAGE — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=40 waitedMs=950
+§FYP pick {"out":[{"opts":[[0,0.076],[0.076,0.178],[0.178,0.787],[0.787,0.889],[0.889,0.965]],"fid":73,"cut":219,"hash":"e63bf3bae648e417"},{"opts":[[0,0.076],[0.076,0.178],[0.178,0.787],[0.787,0.889],[0.889,0.965]],"fid":74,"cut":220,"hash":"36a2acba76e61217"}]}
+  §L3-AIM fid=73 via=face-y+-1 pt=[396.8,181.5] cam=[3.04,1.03,1.25]
+§FYP copy at 16.50,-21.00 → §INSOPEN commit gid=gesture-grp-198 source=73 copy=#234 cut=#235 link=#236 target=#233 rot=0 centre=16.500,-21.000,1.248 void={"c1":[16.0934
+  §L3-AIM fid=73 via=face-y+-1 pt=[396.8,181.5] cam=[3.04,1.03,1.25]
+§FYP copy at 19.00,-21.00 → §INSOPEN commit gid=gesture-grp-199 source=73 copy=#237 cut=#238 link=#239 target=#233 rot=0 centre=19.000,-21.000,1.248 void={"c1":[18.5934
+  §L3-AIM fid=73 via=face-y+-1 pt=[396.8,181.5] cam=[3.04,1.03,1.25]
+§FYP copy at 21.60,-21.00 → §INSOPEN commit gid=gesture-grp-200 source=73 copy=#240 cut=#241 link=#242 target=#233 rot=0 centre=21.600,-21.000,1.248 void={"c1":[21.1934
+§FYP setup A=233 D1=234 D2=240 D3=237 W0=0.9650001525878906 H0=2.4960001378498475 {"d1":{"w":0.9650001525878906,"h":2.4960001378498475,"pw":[0,0.076,0.178,0.787,0.889,0.965],"hash":"a223ad0:234"},"d2":{"w":0.9650001525878906,"h":2.4960001378498475,"pw":[0,0.076,0.178,0.787,0.889,0.965],"hash":"f285cbba:234"},"d3":{"w":0.9650001525878906,"h":2.4960001378498475,"pw":[0,0.076,0.178,0.787,0.889,0.965],"hash":"854a3ad0:234"}}
+§FYP P1 panel={"group":true,"rows":[{"key":"w.stretch","level":"DEFAULT","yellow":true,"chip":"default","chipBg":"rgb(245, 217, 10)","sel":"rule.w.band","opts":["[0,0.076]","[0.076,0.178]","[0.178,0.787]","[0.787,0.889]","[0.889,0.965]"]},{"key":"w.kept","level":"SHAPE","yellow":false,"chip":"shape","chipBg":"rgba(0, 0, 0, 0)","sel":null,"opts":[]},{"key":"h.stretch","level":"DEFAULT","yellow":true,"chip":"default","chipBg":"rgb(245, 217, 10)","sel":"rule.h.band","opts":["[0,0.102]","[0.102,2.318]","[2.318,2.42]","[2.42,2.496]"]},{"key":"h.kept","level":"SHAPE","yellow":false,"chip":"shape","chipBg":"rgba(0
+  ✅ P1 D1 selected → "How it resizes"; its w stretch row is DEFAULT, yellow (dm-defrow) with the yellow default chip  {"key":"w.stretch","level":"DEFAULT","yellow":true,"chip":"default","chipBg":"rgb(245, 217, 10)","sel":"rule.w.band","opts":["[0,0.076]","[0.076,0.178]","[0.178,0.787]","[0.787,0.889]","[0.889,0.965]"]}
+§FYP P2 w= §PARAM commit row=243 fid=234 path=w 0.965→1.165 ms=66 touched=2 incremental=true openings=1 fillings=0
+§FYP P2 switch §FAMILY-RULE-SWITCH row=244 GEOM_PARAM fid=234 rule.w.band=[0.076,0.178] ms=10 verify=true rows=[{"id":244,"op_type":"GEOM_PARAM","p":{"parent":234,"path":"rule.w.band","value":[0.076,0.178]}}] bands [0.076,0.102,0.809,0.102,0.076] → [0.076,0.302,0.609,0.102,0.076] | §FAMILY-BOM part=fid 234 pieces=3 lines=3 | piece 0.965×0.025×2.496 m (66 verts) w:SPAN h:SPAN qty=1 | piece 0.965×0.076×2.496 m (134 verts) w:SPAN h:SPAN qty=1 | piece 0.609×0.0064×2.216 m (34 verts)
+  ✅ P2 the band switched in the select → ONE GEOM_PARAM rule.w.band; one band +0.2 and the centre band back by 0.2 (w unchanged)  {"rows":1,"bW":[0.076,0.102,0.809,0.102,0.076],"bS":[0.076,0.302,0.609,0.102,0.076]}
+§FYP PAR P2 switch fids=200 differ=0 | no §FOLD-INCR line
+  ✅ PAR P2 switch incremental scene = cold full replay (per fid)  0 of 200 fids differ
+  ✅ P2 Ctrl+Z → D1 byte-identical to before the switch; Ctrl+Y → the switched mesh  {"hW":"dbbda69a:234","hU":"dbbda69a:234","hS":"d5eb3bca:234","hR":"d5eb3bca:234"}
+  ✅ P4 re-selected: the w stretch row reads CHOSEN with the blue "you" chip, not yellow  {"key":"w.stretch","level":"CHOSEN","yellow":false,"chip":"user","chipBg":"rgba(0, 0, 0, 0)","sel":"rule.w.band","opts":["[0,0.076]","[0.076,0.178]","[0.178,0.787]","[0.787,0.889]","[0.889,0.965]"]}
+§FYP P3 new= §FAMILY-TYPE duplicate type=#246 name="Yellow ladder" cls=IfcDoorType from=instance #240 w=1.165 h=2.496000051498413 fid=240 rows=GEOM_TYPE+GEOM_RETYPE+GEOM_PAR
+§FYP P3 retype §TYPE-RETYPE key=246 rows=1 fids=237 moved=2 ms=60 gid=gesture-grp-205 (one gesture, one Ctrl+Z)
+§FYP P3 §FAMILY-RULE-SWITCH row=250 GEOM_TYPE_OVERRIDE type=#246 "Yellow ladder" (2 elements) rule.w.band=[0.076,0.178] ms=11 verify=true rows=[{"id":250,"op_type":"GEOM_TYPE_OVERRIDE","p":{"parent":246,"path":"rule.w.band","value":[0.076,0.178]}}] D2 [0.076,0.102,0.809,0.102,0.076] → [0.076,0.302,0.609,0.102,0.076] D3 [0.076,0.102,0.809,0.102,0.076] → [0.076,0.302,0.609,0.102,0.076]
+  ✅ P3 a typed door's switch = ONE GEOM_TYPE_OVERRIDE rule.w.band; D2 AND D3 (its type) both take the switched bands; D1 untouched  {"rows":["GEOM_TYPE_OVERRIDE"],"b2":[0.076,0.102,0.809,0.102,0.076],"b2s":[0.076,0.302,0.609,0.102,0.076],"b3":[0.076,0.102,0.809,0.102,0.076],"b3s":[0.076,0.302,0.609,0.102,0.076],"d1":true}
+§FYP PAR P3 type switch fids=200 differ=0 | no §FOLD-INCR line
+  ✅ PAR P3 type switch incremental scene = cold full replay (per fid)  0 of 200 fids differ
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-FAMILY-YELLOW-PAGE n=1 kinds=1
+§NET-FAILLOG-KIND W-FAMILY-YELLOW-PAGE x1 log: §FAMILY-CONVENTION loaded rows=2 refused=0
+W-FAMILY-YELLOW-PAGE: 8 PASS / 0 FAIL
