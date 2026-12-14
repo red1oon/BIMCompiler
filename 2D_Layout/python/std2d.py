@@ -240,6 +240,7 @@ def load_model(db_path, log, door_ops_db=None):
         "SELECT name FROM spatial_structure WHERE type='IfcBuildingStorey' ORDER BY guid")]
     hosts = dict(con.execute("SELECT filling_guid, host_guid FROM m_fills ORDER BY filling_guid"))
     opening_of = {f: o for f, o in con.execute("SELECT filling_guid, opening_guid FROM m_fills ORDER BY filling_guid") if o}
+    void_host = {o: h for o, h in con.execute("SELECT opening_guid, host_guid FROM m_openings WHERE filling_guid IS NULL AND opening_guid IS NOT NULL AND host_guid IS NOT NULL")}   # bim-ootb SPEC_SHEETS §10.24
     psets = {(g, n): v for g, n, v in con.execute("SELECT guid, name, value FROM m_psets ORDER BY guid, pset, name")}
     parts_rows = con.execute("SELECT parent_guid, child_guid, child_class FROM element_parts WHERE parent_class = 'IfcCurtainWall' ORDER BY parent_guid, child_guid").fetchall() if _has_table(con, 'element_parts') else []
     cw_rows = con.execute("SELECT guid, element_name FROM elements_meta WHERE ifc_class = 'IfcCurtainWall' ORDER BY guid").fetchall() if parts_rows else []
@@ -340,7 +341,7 @@ def load_model(db_path, log, door_ops_db=None):
                 log(f"§STOREY_BY_Z guid={dg} z0={d['z0']:.3f} -> {d['storey']!r} (curtain-wall door part)")
     door_ops = load_door_ops(db_path, door_ops_db, log)
     return dict(els=els, walls=walls, storeys=storeys, foundation=fnd,
-                grid_storey=grid_storey, roofs=roofs, roof_top=roof_top, hosts=hosts, opening_of=opening_of,
+                grid_storey=grid_storey, roofs=roofs, roof_top=roof_top, hosts=hosts, opening_of=opening_of, void_host=void_host,
                 psets=psets, voided_hosts=voided_hosts, curtains=curtains, by_guid=dict(by_el, **{c['guid']: c for c in curtains}), door_ops=door_ops)
 
 
@@ -1240,6 +1241,31 @@ def write_plan(model, grid, storey, view, db_path, out_path, log):
                 _tag(pl, c.guid)
     log(f'§PLAN wall contours={n_w} column contours={n_c} cut_z={cut_z:.3f}')
     stair_flights_plan(msp, model, storey, db_path, log)   # §STAIR_FLIGHT (bim-ootb SPEC_SHEETS §10.14)
+    wall_g, vh = {w['guid'] for w in model['walls']}, model['void_host']   # §OPENING_EMPTY (bim-ootb SPEC_SHEETS §10.24, G8.4; = std2d.js): an opening with no filling in a wall, crossed by the cut
+    wall_polys = [(g, pts) for g in [c.guid for c in cut if c.ifc_class in WALLS] + sorted(curt) for pts in polys.get(g, [])]   # walls + curtain bands (A-WALL-CURT)
+
+    def _drawn_at(px, py):   # SPEC_SHEETS §10.34: the wall contour the plan draws through a point (even-odd), else None
+        for g, pts in wall_polys:
+            ins = False
+            for i in range(len(pts)):
+                a, b = pts[i], pts[i - 1]
+                if (a[1] > py) != (b[1] > py) and px < (b[0] - a[0]) * (py - a[1]) / (b[1] - a[1]) + a[0]:
+                    ins = not ins
+            if ins:
+                return g
+        return None
+    for e in sorted((e for e in model['els'] if e['cls'] == 'IfcOpeningElement' and vh.get(e['guid']) in wall_g and e['z0'] < cut_z < e['z1']), key=lambda e: e['guid']):
+        cx, cy = (mm(e['x0']) + mm(e['x1'])) / 2, (mm(e['y0']) + mm(e['y1'])) / 2
+        through = _drawn_at(cx, cy)
+        if through is not None:   # §10.34: the plan draws a wall through the opening (no gap there): it is not a drawn opening, not marked
+            log(f"§OPENING_EMPTY_CLOSED guid={e['guid']} storey={storey['name']!r} at=({cx:.2f},{cy:.2f}) wall={through}")
+            continue
+        hw, ax = model['by_guid'].get(vh[e['guid']]), 'x' if (e['x1'] - e['x0']) >= (e['y1'] - e['y0']) else 'y'   # §10.34: a gap IN the host's run has a host jamb on both sides
+        if not hw or not (hw[ax + '0'] < e[ax + '0'] - 0.002 and hw[ax + '1'] > e[ax + '1'] + 0.002):
+            log(f"§OPENING_EMPTY_END guid={e['guid']} storey={storey['name']!r} host={vh[e['guid']]} (the opening reaches its host's end: no host jamb on one side)")
+            continue
+        log(f"§OPENING_EMPTY guid={e['guid']} storey={storey['name']!r} box=({mm(e['x0']):.2f},{mm(e['y0']):.2f})-({mm(e['x1']):.2f},{mm(e['y1']):.2f}) "
+            f"width={max(e['x1'] - e['x0'], e['y1'] - e['y0']):.3f} z={e['z0']:.3f}..{e['z1']:.3f}")
     n_cw = 0
     for g in sorted(curt):   # §L1.14 C1: layer A-WALL-CURT, tagged with the curtain wall's GUID, no hatch (glazing)
         for pts in polys.get(g, []):
