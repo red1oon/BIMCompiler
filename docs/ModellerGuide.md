@@ -321,21 +321,22 @@ so they hold when you move a wall: its neighbour grows or shrinks to meet it.
 - **Trim / Extend to a corner (`J`)** — select two walls and press **J**: both run to their meeting point and join as
   an L. One row, one **Ctrl+Z**. Two parallel walls are refused with the reason.
 - **Offset (`o=`)** — select a drawn wall and type `o=0.5` in the dimension field: the wall moves 0.5 m along its own
-  normal, its doors ride it and its corners follow.
+  normal, its doors ride it and its corners follow. A rotated or a mirrored wall is refused, with the reason.
 - **Offset as a copy (`oc=`)** — type `oc=0.5` instead: a copy of the wall at that distance, of the same type, with copies
   of its doors and their holes. It is the same paste as **Ctrl+C / Ctrl+V**, placed by the typed distance. One **Ctrl+Z**.
 - **Mirror (`Shift+M`)** — select drawn walls, floors, ceilings or roofs, press **Shift+M**, then click two points of the
   mirror line (it snaps to wall corners and faces like the Wall tool). The elements are mirrored in place; their holes go
   with them, and their doors and windows go into the mirrored holes on the same side of the wall (a door keeps its hand:
   Revit would flip it). Corners between mirrored walls stay joined. One row, one **Ctrl+Z**. To keep the original, copy it
-  first (**Ctrl+C / Ctrl+V**) and mirror the copy. A wall of the opened model is not mirrored (refused, with the reason).
+  first (**Ctrl+C / Ctrl+V**) and mirror the copy. A mirrored wall joined to one that was not mirrored is no longer joined to it. A wall of the opened model is not mirrored (refused, with the reason).
 - **Split (`Shift+S`)** — select one drawn wall, press **Shift+S**, click the point on it: the wall becomes two walls of the
   same type, level and height meeting there. A door stays with the piece that holds it; a click inside a door's hole is
   refused (a door is never cut in two). Corners follow: the piece that now ends where the old wall ended takes its corner.
   One row, one **Ctrl+Z**.
 - **Pick walls over walls drawn separately** — the Slab and Roof tools' **Pick walls** now follows the joined corners, so
   four walls drawn one by one (each started on the previous one's corner, in either direction) give a floor or a roof
-  like a single drawn rectangle does.
+  like a single drawn rectangle does. Walls moved together (a room move, or a grid translate) keep their corners; a wall you
+  rotate keeps the corner it had.
 
 **Not yet:** offset of slabs and roofs; trimming a wall to a T (J makes an L); split of slabs or roofs; corners of rotated
 or curved walls and three-way corners (a turned wall keeps its own corner); moving a storey of an opened model (refused
@@ -402,7 +403,7 @@ Measured on Duplex (2026-12-13, the film's recording run): **Add** took 27 types
 1 roof, 6 door, 6 window); four walls of *Basic Wall:Interior - Plumbing (152mm Stud)* came out 0.184 m, the sum of its
 three layers; the door *0762 x 2032mm* went into one of them in 22 ms.
 
-**Not yet:** slab, roof and covering types are listed but cannot be drawn with (the Slab and Roof tools take a
+**Not yet:** **Add types from a file…** (bringing the types of a file you downloaded from **Find on…** into the palette) is specified, not built, so a downloaded file does not come back through the palette yet; slab, roof and covering types are listed but cannot be drawn with (the Slab and Roof tools take a
 typed thickness); a door or window cannot stand free of a wall; a type whose openings were never authored in the
 source model is greyed with the reason (on Duplex, one window type: `entry-no-opening`).
 
@@ -596,7 +597,7 @@ or sloped (a round fitting, a skylight's height), where stretching would bend it
 end of the wall, above its top, or into the next door or its frame; depth (`d=`); moving a door to a type of
 another design (that is a different part).
 
-Not yet: parts that get more pieces as they grow (more glazing bars, balusters, treads).
+Not yet: a door or window that gets more pieces as it grows (more glazing bars) and a stair, whose treads cannot be separated from the flight. A railing does get more balusters: see [the next section](#railings-that-grow-more-balusters-not-wider-gaps).
 
 Measured on Duplex (headless test machine): a size change lands in about 60 ms, re-cutting only that door's wall.
 On export each door keeps its type (`IfcDoorType`) and carries its new `OverallWidth` / `OverallHeight`.
@@ -1340,8 +1341,9 @@ Tap the **Export** pill. The menu offers:
 - **Load Summary…** — own weight by part and per footing, as a report for the structural engineer (needs a converted 2D set).
 - **Regulatory Report…** — the facts of the model for a submission (checks, loads, bill, assumptions) as a page to attach (needs a converted 2D set). A facts form asks for what the model cannot state.
 - **Analytical model (STAAD)…** — nodes, members, sections, supports and self-weight as a `.std` file, from a converted drawing set or any `.ifc`: a starting model, not a design.
+- **Check against IDS…** — check the model against an IDS file ([below](#check-against-an-ids-file)).
 - **BCF issue (.bcfzip)** — your current view and selection, as an issue (see below).
-- **2D drawings (DXF)** — plans, elevations, roof and section with markings, so a model goes back to drawings (the reverse of [2D Drawings → BIM](DXF2BIMGuide.md)). Its **SHEET** section puts several views on one ISO sheet at chosen scales, with a title block, as DXF and vector PDF ([Sheets](#sheets-views-at-a-scale-on-one-iso-sheet-as-dxf-and-pdf)).
+- **2D drawings (DXF)** — plans, elevations, roof and section with markings, so a model goes back to drawings (the reverse of [2D Drawings → BIM](DXF2BIMGuide.md)). Its **SHEET** section puts several views on one ISO sheet at chosen scales, with a title block, as DXF and vector PDF ([Sheets](#sheets-views-at-a-scale-on-one-iso-sheet-as-dxf-and-pdf)). To read the set back into a model and see what comes back, see [Round trip](#round-trip).
 
 ### Sheets — views at a scale on one ISO sheet, as DXF and PDF
 
@@ -1350,16 +1352,16 @@ several of those views on **one printed sheet**:
 
 1. Tick the views you want and give each its **scale** (1:10 … 1:500, the ISO 5455 list). Plans at 1:50 and elevations at 1:100 on
    the same sheet is fine: every view keeps its own scale in its title, the title block names the main one.
-2. Pick the **paper** (A4 … A0, ISO 5457) or leave **Auto**: the smallest sheet that holds the views. Pick the **line group**
+2. Pick the **paper** (A4 … A0, ISO 5457) or leave **Auto**: the smallest sheet that holds the views. The sample sheet of two plans at 1:50 with the front and the section at 1:100 still needs **A0**: on A1 the section, with its level labels, is 18.3 mm wider than the column A1 leaves beside the two plans, so a view you pick for A1 is refused (no fit). Pick the **line group**
    (0.5 by default: cut walls 0.5 mm, everything seen, dimensions and grid 0.25 mm, symbols 0.35 mm, the frame 0.7 mm).
 3. **Compose sheet.** The views are placed automatically (their rows show in yellow: a first fit). Type an x / y for a view to move
    it, then **Apply rows + title block**. A view never lands on another view or on the title block: such a row is refused.
 
-![The SHEET section after Compose: views with their scales, the paper, and one row per view (yellow = placed automatically)](img/modeller/sheet-panel.png)
+![The SHEET section after Compose: views with their scales, the paper, and one row per view (yellow = placed automatically). This picture was taken before the Register input was added, which now sits in the same section](img/modeller/sheet-panel.png)
 
 **The title block** (ISO 7200) fills itself from your model where the model says it: the project name from the IFC project, the
 author from the IFC's owner. What the model does not say (drawing number, date of issue, revision, approved by, legal owner) stays a
-**yellow placeholder with a `?`** until you type it (the TITLE BLOCK rows in the picture above). Nothing is made up.
+**yellow placeholder with a `?`** until you type it or, for the drawing number, revision and status, load the project's register (below) (the TITLE BLOCK rows in the picture above). Nothing is made up.
 
 **Download sheet PDF** gives a vector PDF at the true paper size: lines are real lines with their weights, text is real text (you
 can search and copy it), and a 1 m wall at 1:50 measures exactly 20 mm on the printed page. **Download sheet DXF** gives the same
@@ -1388,12 +1390,57 @@ yellow until you type them. The ERP is only read, never changed.
 in yellow, for example 0.562 m above the foundation level). Type another height in **Foundation plan cut** in the 2D export panel to
 set it yourself, or empty the field to go back. If a foundation wall is not cut at your height, the panel says so beside the field.
 
-![The downloaded PDF sheet: two plans at 1:50, an elevation and the section at 1:100, the ISO frame and the title block](img/modeller/sheet-pdf.png)
+![The downloaded PDF sheet: two plans at 1:50, an elevation and the section at 1:100, the ISO frame and the title block. This picture was taken before the centring marks and the grid reference were added to the frame, so it does not show them](img/modeller/sheet-pdf.png)
 
 **After an edit**, export again: the sheet you composed comes back (same paper, scales, positions and title block), so only what you
 changed moves on paper. The 2D export reads the IFC you opened; **Redraw from the current model** draws from the Modeller's own IFC
 of your edited model instead, with the opened building's own storeys and the parts you do not edit here (footings, beams, the
 roof) carried along, so an unedited model draws the same set as the opened file.
+
+<a id="round-trip"></a>
+### Round trip — model → drawings → model
+*Writing drawings changes nothing in the model. Reading them back is the same reader as [2D Drawings → BIM](DXF2BIMGuide.md).*
+
+**How to do it**
+
+1. **Export ▸ 2D drawings (DXF)** writes the standard set: plans, elevations, roof and section, with the markings that state what a drawing cannot (see [the metadata, for CAD users](DXF2BIMGuide.md#the-metadata-for-cad-users)). The per-view `.dxf` files are in the `.zip`, in model millimetres.
+2. **📂 Open ▸ Open 2D drawings (.dxf)…**, and select all the sheets of the set at once ([step 1 of the 2D guide](DXF2BIMGuide.md#1-open-the-drawings)).
+3. **Convert** ([step 5](DXF2BIMGuide.md#5-convert)).
+4. **Compare** the converted building with the one you started from. The comparison below was made by a test (W-ROUNDTRIP-CLOSED) that pairs every element by its position: a plan position must agree within 6.25 mm and a height within 12.5 mm (half of a 0.25 mm line, at 1:50 for plans and 1:100 for heights). Every difference is written in the test's log with its reason.
+
+**What comes back — the Duplex (public sample), class by class.** Every class matches, at 0.000 m deviation:
+
+| Class | In the model | Back from the drawings | Left out by rule |
+|---|---|---|---|
+| Walls | 57 | 43 of 43 drawn | 14 (7 of the 43 are a yellow default, see the foundation plan below) |
+| Doors | 14 | 14 of 14 | 0 |
+| Windows | 24 | 24 of 24, the 2 roof skylights included | 0 |
+| Slabs | 20 | 6 of 6 drawn | 14 floor finishes |
+| Footings | 7 | 7 of 7 | 0 |
+| Stairs | 2 | 2 of 2 | 0 |
+| Roof, grid lines, levels | 1, 7, 3 | 1, 7, 3 | 0 |
+
+**A second lap also holds.** The building that came back was written out as IFC and drawn again: its grid is the original's (3 lines one way, 4 the other), and a wall moved 0.5 m moves exactly its 2 drawn lines by 10.00 mm at 1:50, with every other line unchanged.
+
+**What stays out of the drawing, by a plain rule** (each is named in the writer's log, so it is a stated difference, not a loss):
+
+- **Floor finishes under 50 mm.** A slab thinner than 50 mm is not drawn as a floor (Duplex: 14 finishes, 13 and 19 mm thick).
+- **Walls above a plan's cut.** A plan draws a wall only where its cut plane crosses it. Duplex has 10 thin walls (furring of 54 mm, a 124 mm partition) above their plan's cut, and 4 roof-level parapets (6.000 to 6.609 m) under any 1.2 m cut.
+- **Furniture, beams, coverings, railings and spaces.** A 2D set does not carry them: the set writer does not read these classes (Duplex: 61 furniture items, 8 beams, 13 coverings, 4 railings, 21 spaces).
+
+**The foundation plan.** A building with footings gets a foundation plan: its footings are drawn dashed below the cut and the reader makes them back as footings (`@BODYZ=footing`). The foundation walls are usually lower than the 1.2 m cut of the other plans, so, when the lowest foundation wall's top is under 1.2 m above the foundation level, this plan is cut at half of that height (Duplex: 0.562 m above its level), which cuts every foundation wall. No published drafting rule for this height was found, so it is the Modeller's own stated method and it is **yellow**, with `@DEFAULT=plan.foundation_cut` written on the sheet. To set it yourself, type a height in **Foundation plan cut** in the 2D export panel (empty the field to go back to the method). Try 1.2 m on the Duplex and the panel warns in amber that one of its 7 foundation walls is not cut.
+
+**The Clinic (public sample), honestly: about 98%.** Walls come back 989 of 1012 (97.7%) and doors 243 of 250 on the set (97.2%); windows 58 of 58, slabs 3 of 3, stairs 6 of 6, grid lines 52 of 52 and levels 3 of 3 match, and roofs and footings had nothing to judge. The remainder, each with its measured reason:
+
+- **7 doors.** Six curtain-wall glass doors come back 40 to 45 mm off the centre of their curtain band: the set states no door depth inside a band. One 1.73 m double door comes back 0.183 m off, because its wall is only the part over the door, which no plan cuts.
+- **14 walls** where the plan draws less than the wall, or an empty opening it hosts is not marked. Two 18.5 m parapets among them still start 5.18 m late.
+- **7 walls** whose original is not a rectangle at the cut (an L, or a narrowing outline): the wall comes back as its box.
+- **2 walls** not yet probed.
+- **Four fence-gate doors** lie wholly below the lowest plan cut, so they are outside the set by the cut rule above: they are not counted in the 250.
+
+**Not read back.** A sheet exported as **PDF** is not read back: the PDF reader knows its own house types only. A skylight comes back as an opening record in the roof (size, sill and head), not as its library body.
+
+**After an edit.** Edit the building, then **Redraw from the current model**: the opened building's storeys are written (Duplex: T/FDN, Level 1, Level 2, Roof) and the parts you do not edit here (footings, beams, the roof) are carried along, so an unedited model draws the same views, grid and storeys as the file you opened. Then read the new set back as above.
 
 ### IFC — the whole building you opened
 

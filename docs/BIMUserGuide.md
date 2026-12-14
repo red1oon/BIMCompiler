@@ -352,8 +352,9 @@ the **Navigate** drawer (key **L**).
   **↻ Re-run** in its title bar runs every clash rule on the whole building (box test, then the exact shape test) and keeps the
   result on this device. When you later open a **new version** of the same building, the run repeats by itself and a panel lists the
   clashes **NEW** in this version, **RESOLVED** since the last one, and **STILL OPEN**, matched by the elements' GlobalIds; click a pair
-  to fly to it, or **BCF** to export them as BCF issues (resolved ones with the status *Resolved*). A building on which you never ran
-  clashes costs nothing on open.
+  to fly to it, or **BCF** to export them as BCF issues (new and still-open ones with the status *Open*, resolved ones *Resolved*). A pair whose shapes are not loaded is counted apart:
+  it is never called new or resolved. If the clash rules changed between the two runs, the panel says so. A whole run on the Duplex
+  (528 box tests) takes about 1 to 1.3 seconds. A building on which you never ran clashes costs nothing on open.
 - **Time Machine** (key **T**) opens the 4D construction timeline — author a schedule, play it back,
   try a What-if slip, share a `?tm=play` link. On a large building (100K+ elements), a box-cube pill
   in the panel header trims GPU cost by rendering already-built-but-out-of-view elements as lightweight
@@ -826,7 +827,7 @@ click on an imported issue restores its view: the camera, the selected elements,
 person set, and the **colours** they gave to elements (an element the open building does not hold is counted, never guessed). When
 you **Export BCF** again, an imported issue goes back exactly as it came — the same issue (Topic Guid), title, author, dates, every
 comment and view — with only what you changed here: marking it *Fixed* writes the BCF status *Resolved* and the modified date. Their
-tool therefore updates its own issue instead of creating a new one. Every number in the file is in the model's coordinates (metres).
+tool therefore updates its own issue instead of creating a new one. Every number in the file is in the model's coordinates (metres). **Not kept:** the BCF archive's own project and schema files are not carried per issue, so a reference to the schema file inside an issue dangles after re-export; an issue's lines and pictures go back unchanged but are not shown here.
 
 *Written from the code and the witness W-BCF-ROUNDTRIP, 2026-12-14. No screenshot yet.*
 
