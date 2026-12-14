@@ -1477,11 +1477,34 @@ def write_section(model, grid, out_path, log):
     return True
 
 
-def write_std_set(db_path, out_dir, prefix=None, png=False, door_ops=None):
+ISO_SCALES = (1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000)   # ISO 5455:1979 §5.1 reductions + full size (bim-ootb prompts/SPEC_SHEETS.md §3.1)
+
+
+def set_scale(s):
+    """SPEC_SHEETS §3.1: every paper-sized annotation is paper mm x SCALE; 84 * s / 10 and 9 * s are exact (840 / 900 at 1:100)."""
+    global SCALE, BUBBLE_MIN_SPACING, GRID_STAGGER
+    SCALE, BUBBLE_MIN_SPACING, GRID_STAGGER = s, 84 * s / 10, 9 * s
+    if s == 100:
+        BUBBLE_MIN_SPACING, GRID_STAGGER = 840, 900   # the ints the module always had (log text unchanged at 1:100)
+
+
+def write_std_set(db_path, out_dir, prefix=None, png=False, door_ops=None, scale=100):
+    if scale not in ISO_SCALES:
+        raise SystemExit(f'§GAP:scale_not_iso scale={scale} (ISO 5455 §5.1); nothing written')
+    set_scale(scale)
+    try:
+        return _write_std_set(db_path, out_dir, prefix, png, door_ops, scale)
+    finally:
+        set_scale(100)
+
+
+def _write_std_set(db_path, out_dir, prefix, png, door_ops, scale):
     os.makedirs(out_dir, exist_ok=True)
     prefix = prefix or os.path.basename(db_path).split('_')[0].upper()
     log = Log()
     log(f'§ENTRY std2d db={os.path.basename(db_path)} prefix={prefix}')
+    if scale != 100:
+        log(f'§SCALE 1:{scale} (ISO 5455 §5.1; annotation = paper mm x {scale})')
     model = load_model(db_path, log, door_ops)
     resolve_hosts(model, log)   # §L1.6 O1
     grid = derive_grid(model, log)
@@ -1542,8 +1565,9 @@ def main():
     ap.add_argument('--out', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'output', 'STD'))
     ap.add_argument('--png', action='store_true', help='also render FLOOR_GF and FRONT PNGs')
     ap.add_argument('--door-ops', default=None, help='DB holding door_operation (§L1.2), joined on GUID')
+    ap.add_argument('--scale', type=int, default=100, help='ISO 5455 reduction scale 1:N (SPEC_SHEETS §3.1); default 100')
     a = ap.parse_args()
-    r = write_std_set(a.db_path, os.path.normpath(a.out), png=a.png, door_ops=a.door_ops)
+    r = write_std_set(a.db_path, os.path.normpath(a.out), png=a.png, door_ops=a.door_ops, scale=a.scale)
     for v, p in r['paths'].items():
         print(f'{v}: {p}')
     print(f'gaps={len(r["gaps"])} log={os.path.normpath(a.out)}/log_*_std.txt')

@@ -1,17 +1,18 @@
 // ⚠ DO NOT REMOVE — W-S2..S4 (lane spec §L5.6): the JS std set equals the Python oracle's. Issue it proves/disproves: "the port writes a different set than
 // std2d.py" (grid, hosts, openings, dims, entities per layer). Control: a doctored JS log line must make the comparison FAIL. Read the diff output.
 // Env STD2D_PY = oracle std2d.py (default: this tree's; use the §L1.7 version until BIMCompiler #200 is merged).
-// Usage: node tests/dxf2bim/witness_std2d_set.js <Node model DB> <PREFIX> [node_modules dir holding better-sqlite3] [door-ops DB: unused, door_operation is in the model DB]
+// Env STD2D_SCALE=<n>: both writers at 1:n (ISO 5455 list). Usage: node tests/dxf2bim/witness_std2d_set.js <Node model DB> <PREFIX> [node_modules dir holding better-sqlite3] [door-ops DB: unused, door_operation is in the model DB]
 'use strict';
 const path = require('path'), cp = require('child_process'), fs = require('fs'), os = require('os');
 const db = process.argv[2], prefix = process.argv[3], nm = process.argv[4] || path.join(__dirname, '../../node_modules');
 const Database = require(path.join(nm, 'better-sqlite3')), S = require('../../deploy/dev/std2d.js');
 const con = new Database(db, { readonly: true });
 const q = sql => con.prepare(sql).all();
-const t0 = Date.now(), R = S.writeStdSet(q, prefix);
+const SC = process.env.STD2D_SCALE ? Number(process.env.STD2D_SCALE) : null;   // bim-ootb prompts/SPEC_SHEETS.md §3.1: both writers at one ISO 5455 scale (unset = 1:100, as before)
+const t0 = Date.now(), R = S.writeStdSet(q, prefix, SC ? { scale: SC } : undefined);
 console.log(`JS wrote ${Object.keys(R.files).length} files in ${Date.now() - t0} ms`);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 's2py_'));
-cp.execFileSync('python3', [process.env.STD2D_PY || path.join(__dirname, '../../2D_Layout/python/std2d.py'), db, '--out', tmp], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+cp.execFileSync('python3', [process.env.STD2D_PY || path.join(__dirname, '../../2D_Layout/python/std2d.py'), db, '--out', tmp].concat(SC ? ['--scale', String(SC)] : []), { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 const pyLog = fs.readFileSync(fs.readdirSync(tmp).filter(f => f.startsWith('log_')).map(f => path.join(tmp, f))[0], 'utf8').split('\n').filter(Boolean);
 const norm = l => l.replace(/-0\.0+(?![0-9])/g, m => m.slice(1)).replace(/^§ENTRY.*$/, '§ENTRY').replace(/^§DB .*$/, '§DB').replace(/^§DOOR_OPS.*rows=/, '§DOOR_OPS rows=').replace(/^§WRITE .*$/, '§WRITE').replace(/\[-?0\.0+\]/g, '[0]');
 // the log lines the oracle writes that the port must reproduce exactly (order inside a family can differ by float ties, so compare as sorted multisets per § tag)
