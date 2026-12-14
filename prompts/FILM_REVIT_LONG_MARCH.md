@@ -9,8 +9,8 @@ Read the log after every run.
 ```
 
 ## ▶ RESUME HERE — "resume film" (2026-12-14, after Part V "Blitzkrieg" v1)
-**Part V "Blitzkrieg" v1 is BUILT** (`~/Videos/Revit_The_Long_March_Part_V_EN_v1_2026-12-14.mp4` + `_phone`, 2:13; builder `scripts/film_long_march_p5/`;
-record: §PART V BUILD RESULT v1 at the end of this file). Awaiting red1's one viewing. **Next film = Part VI "Normandy"**, then **Part VII, the vault** (themed
+**Part V "Blitzkrieg" v2 is BUILT** (`~/Videos/Revit_The_Long_March_Part_V_EN_v2_2026-12-14.mp4` + `_phone`, 2:13, the house rule "details into the guide" applied;
+v1 kept beside it; builder `scripts/film_long_march_p5/`; record: §PART V BUILD RESULT v1 + v2 at the end of this file). Awaiting red1's one viewing. **Next film = Part VI "Normandy"**, then **Part VII, the vault** (themed
 on the heist-film box; read its notes and the ⛔ HARD GUARDRAIL in §PART VI / VII below before building either). Part IV v1 stands (`…_Part_IV_EN_v1_2026-12-14.mp4`).
 Earlier status, kept:
 **Part IV (owner 2026-12-13: "Wrap up for a larger challenge in new session for part IV") = "the railing that grows"**, gated on the COUNT rule
@@ -41,6 +41,9 @@ stairs / railings, floor-roof-covering palette types, storey picker, author per 
   names), sheet-grade drawings, and the closed 2D → 3D → 2D round trip. A WIN is claimed ONLY on the closed round trip, once W-ROUNDTRIP-CLOSED is green;
   everything else is shown with its gap. Blitzkrieg's done items (#3998–#4004) are NOT reused.
 - **Opening idea:** a public-domain D-Day map, the five beaches' arrows converging; the camera follows the arrows, as in Part V. Nothing built for it yet.
+- **House rule for Part VI and every later part (owner 2026-12-14: *"Details goes into the guide. Films are to dramatize the highlights."*):** the
+  highlight in plain words, at most ONE number per beat (the one that carries the story); algorithm names, key sizes, PR numbers, byte counts and file names
+  go into the guide, which the last card points to; credits stay small on the last card. (FILM_NARRATION.md PLAYBOOK house rule.)
 - **Part VII = the vault** (reading the author's real family rules, MODELLER_MASTER §REVIT-VAULT-STUDY), formerly planned as Part VI.
 - **Part VII's theme (owner 2026-12-14: *"It fits the Inside Man bank vault story"*):** the heist-film idea of the insider who waits inside the bank and walks
   out the front door. Limits: our OWN staging only (cards, our own diagrams, the Modeller); no clips, stills (amended below: ONE publicity still, by the owner's
@@ -72,6 +75,9 @@ stairs / railings, floor-roof-covering palette types, storey picker, author per 
   endorsement by the film's makers or cast."; (4) the dialogue stays in OUR words in the F / M voices, never the film's lines (the drafted lines above stand);
   (5) not monetised; removed at once on a rights holder's request; the drawn version kept as a ready replacement. The other guardrail stands: the "secret in
   the box" is technical only, with no suggestion about Autodesk or any real person.
+- **Part VII under the house rule (owner 2026-12-14: *"Details goes into the guide. Films are to dramatize the highlights."*):** the defence beat becomes
+  **"two keys, two kinds of lock: break one, the box stays shut"**. ML-KEM / ECDH / SLH-DSA and the sizes go to `docs/PostQuantumSecurity.md`, not the film;
+  the notes above that name them are the builder's proof list, not narration.
 - **The vault photo and the sub-plot (owner 2026-12-14: *"On the bank vault secret we can use a public pic of a safe deposit inside vault etc with the narrative
   explaining the sub plot and how our defense works."*):** a REAL photograph of a bank vault / safe-deposit boxes under a reuse licence (Commons CC BY / CC BY-SA /
   public domain), its licence checked on the file page and its source, author and licence recorded here before the take, credited on the last card; no bank's
@@ -639,4 +645,24 @@ selection fly toward the glass door, a real camera change). Cards overflow 0. No
    MISSES on Clinic furniture 0/13, Clinic railings 0/2, SampleCastle doors 0/2 and railings 0/2, Hospital doors 0/1. The honest card shows every row as measured.
 2. The cost ledger shows only once a MOVE exists (a nudge), not after a drawn wall, a door copy and a room alone (take D's first runs: `ledger:false`).
 3. The map's unit labels name the 1940 commanders as text (e.g. "Reinhardt", "Guderian", "Kleist") — standard on a campaign map, no portrait or symbol; kept, said here.
+
+## PART V BUILD RESULT v2 (2026-12-14; the house rule applied — owner: *"Details goes into the guide. Films are to dramatize the highlights."*)
+**Film:** `~/Videos/Revit_The_Long_March_Part_V_EN_v2_2026-12-14.mp4` (132.8 s, 23 beats) + `…_v2_…_phone.mp4` (6.0 MB); **v1 kept** (`…_v1_…`).
+**Same takes and gates as v1** (S 3/0, C 5/0, D 8/0; the re-run witnesses unchanged); only the cards, the chips and the progress card changed, so the CPU
+build was re-run whole (`build.sh v2`): **D1 PASS · D2 PASS · K2 PASS (5 runs) · ASR 17/17 · FLICKER PASS · decode 0 · black none · SILENCE PASS · cards
+overflow 0**; OUTLIER the same 8 frames of beat 8's selection fly.
+**What changed against v1 (the voice lines did not change: each already held at most one number):**
+- **Chips:** one plain chip per beat, at most ONE number — "one click: +1 bay, frames and sheets included" · "1,942 parts read as bills of materials, at once" ·
+  "the railing: 13 → 17 balusters, the gaps unchanged" · "the door: wider, its frame kept" · "yellow: a guess you can switch" · "another band stretches: one
+  row" / "one undo: back exactly" · "every gap under 100 mm" · "longer along its own slope" · "its real shape, at once" / "no real shape: refused, never a box" ·
+  "the fields: clear" / "Save: clean, the room included". Cut: ms, the bands' numbers, the BOM qty, byte counts, the standard's clause.
+- **ONE ENGINE card:** the highlight only ("a shed's bay and a railing's balusters are sized by the same engine"); the file name and the counted calls
+  (REPEAT ×1 / SPAN ×14; REPEAT ×22 / SPAN ×62) stay in the logs and the v1 record.
+- **CONQUEST TABLE:** PR numbers and Revit API names removed from the cells (same rows, same verdicts); its footnote points to the guide.
+- **Honest card:** the highlight — "Duplex's windows: 12 right, 0 wrong" beside "the hospital's doors: 32 right, 1,286 wrong" (never softened); the full
+  36-row census stays in the v1 record above and the witness log.
+- **Progress card:** Now / Next in plain words ("Part VI, Normandy: drawings to model and back, closed. Part VII, the vault: the real family rules."); one
+  measured number under it.
+- **Last card:** "The details: red1oon.github.io/BIMCompiler/ModellerGuide/#how-a-part-resizes-yellow-means-a-guess-you-can-switch" (checked: HTTP 200, the
+  anchor present); the credentials and the PR list stay, small.
 
