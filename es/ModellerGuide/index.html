@@ -5597,10 +5597,24 @@ so they hold when you move a wall: its neighbour grows or shrinks to meet it.</p
   an L. One row, one <strong>Ctrl+Z</strong>. Two parallel walls are refused with the reason.</li>
 <li><strong>Offset (<code>o=</code>)</strong> — select a drawn wall and type <code>o=0.5</code> in the dimension field: the wall moves 0.5 m along its own
   normal, its doors ride it and its corners follow.</li>
+<li><strong>Offset as a copy (<code>oc=</code>)</strong> — type <code>oc=0.5</code> instead: a copy of the wall at that distance, of the same type, with copies
+  of its doors and their holes. It is the same paste as <strong>Ctrl+C / Ctrl+V</strong>, placed by the typed distance. One <strong>Ctrl+Z</strong>.</li>
+<li><strong>Mirror (<code>Shift+M</code>)</strong> — select drawn walls, floors, ceilings or roofs, press <strong>Shift+M</strong>, then click two points of the
+  mirror line (it snaps to wall corners and faces like the Wall tool). The elements are mirrored in place; their holes go
+  with them, and their doors and windows go into the mirrored holes on the same side of the wall (a door keeps its hand:
+  Revit would flip it). Corners between mirrored walls stay joined. One row, one <strong>Ctrl+Z</strong>. To keep the original, copy it
+  first (<strong>Ctrl+C / Ctrl+V</strong>) and mirror the copy. A wall of the opened model is not mirrored (refused, with the reason).</li>
+<li><strong>Split (<code>Shift+S</code>)</strong> — select one drawn wall, press <strong>Shift+S</strong>, click the point on it: the wall becomes two walls of the
+  same type, level and height meeting there. A door stays with the piece that holds it; a click inside a door's hole is
+  refused (a door is never cut in two). Corners follow: the piece that now ends where the old wall ended takes its corner.
+  One row, one <strong>Ctrl+Z</strong>.</li>
+<li><strong>Pick walls over walls drawn separately</strong> — the Slab and Roof tools' <strong>Pick walls</strong> now follows the joined corners, so
+  four walls drawn one by one (each started on the previous one's corner, in either direction) give a floor or a roof
+  like a single drawn rectangle does.</li>
 </ul>
-<p><strong>Not yet:</strong> mirror and split; offset as a copy; offset of slabs and roofs; trimming a wall to a T (J makes an L);
-corners of rotated or curved walls and three-way corners; <strong>Pick walls</strong> under an L whose walls were drawn separately;
-moving a storey of an opened model (refused <code>level-from-model</code>).</p>
+<p><strong>Not yet:</strong> offset of slabs and roofs; trimming a wall to a T (J makes an L); split of slabs or roofs; corners of rotated
+or curved walls and three-way corners (a turned wall keeps its own corner); moving a storey of an opened model (refused
+<code>level-from-model</code>).</p>
 <h3 id="copy-into-wall-a-door-or-window-with-its-own-opening">Copy into wall — a door or window with its own opening<a class="headerlink" href="#copy-into-wall-a-door-or-window-with-its-own-opening" title="Permanent link">&para;</a></h3>
 <p><em>Commits ONE gesture: <code>GEOM_INSERT</code> (the copy) + <code>GEOM_CUT</code> (its opening) + <code>GEOM_LINK</code> (the copy belongs to the wall).</em></p>
 <ol>
@@ -5629,6 +5643,11 @@ in any model, offline too.</p>
    its own real shape, and its opening is cut, in <strong>one</strong> step (one Ctrl+Z). <strong>Esc</strong> cancels.</li>
 </ol>
 <p><img alt="A palette door placed into a wall drawn with a palette wall type, on an empty model; the opening is cut" src="../../img/modeller/palette-door.png" /></p>
+<p><strong>Find on…</strong> — the row under the Palette's title opens a free online library in a new tab: choose door, window or wall
+type, type a size if you like (<code>900 x 2100</code>), and press <strong>NBS Source</strong> or <strong>BIMobject</strong>. Sign in and download there, with
+your own account and under their terms. What you chose (<code>door 900 × 2100 mm</code>) is put on your clipboard to paste into
+their search box. Each link is the page their terms allow (NBS Source: its home page; BIMobject: its doors page for
+doors, else its home page). The Modeller sends and fetches nothing; with no network the row is hidden.</p>
 <p>The palette is kept <strong>in this browser</strong>: it stays when you <strong>Clear</strong> to start a new model, after the browser restarts, and with
 no network. A type you have used is changed like any other (<a href="#wall-types-edit-the-type-once-every-wall-follows">Wall types</a>):
 edit it once and every wall of it follows.</p>
@@ -6673,8 +6692,8 @@ millimetres, for CAD work and for re-import).</p>
 <p><img alt="The downloaded PDF sheet: two plans at 1:50, an elevation and the section at 1:100, the ISO frame and the title block" src="../../img/modeller/sheet-pdf.png" /></p>
 <p><strong>After an edit</strong>, export again: the sheet you composed comes back (same paper, scales, positions and title block), so only what you
 changed moves on paper. The 2D export reads the IFC you opened; <strong>Redraw from the current model</strong> draws from the Modeller's own IFC
-of your edited model instead. For a building you opened from an IFC that IFC does not carry its storeys yet (see
-<a href="#ifc-the-whole-building-you-opened">IFC</a>, "Not in the file yet"), so the button says so and the drawings stay those of the opened file.</p>
+of your edited model instead, with the opened building's own storeys and the parts you do not edit here (footings, beams, the
+roof) carried along, so an unedited model draws the same set as the opened file.</p>
 <h3 id="ifc-the-whole-building-you-opened">IFC — the whole building you opened<a class="headerlink" href="#ifc-the-whole-building-you-opened" title="Permanent link">&para;</a></h3>
 <p>Export ▸ IFC downloads <code>bonsai_model.ifc</code>. It carries <strong>every element of the building you opened</strong> plus
 everything you drew, placed or cut:</p>
@@ -6699,8 +6718,10 @@ everything you drew, placed or cut:</p>
 </ul>
 <p>Checked by re-reading the exported file: Duplex's 196 elements come back as 196 products (about 4 MB);
 SampleCastle's 3,225 come back as 3,225 (about 26 MB).</p>
-<p><strong>Not in the file yet</strong> for the opened building's own elements: materials and colours, property sets, and their
-storey structure. It carries the building's real shapes and openings, not yet a fully furnished IFC. What you <strong>drew</strong>
+<p>Each storey the opened building declares leaves as an <code>IfcBuildingStorey</code> (its own name, height and GlobalId) with its
+elements in it; an element the source puts in no storey stays in the building.
+<strong>Not in the file yet</strong> for the opened building's own elements: materials and colours, and property sets. It carries the
+building's real shapes, openings and storeys, not yet a fully furnished IFC. What you <strong>drew</strong>
 does carry its structure: each level as an <code>IfcBuildingStorey</code> with its elements in it, and each room as an <code>IfcSpace</code>
 with its floor area.</p>
 <p>The status line after an IFC export (<code>IFC exported walls=4 openings=1 24832 bytes</code>) counts only the walls and
