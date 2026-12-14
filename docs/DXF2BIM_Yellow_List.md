@@ -134,6 +134,8 @@ A 2D drawing carries only some of what a model needs. Everything it does not sta
 
 Rule of resolution, strongest first: the drawing set's `@DEFAULT` marking → a choice made in the editor → the building type's cited value → the registry value above. The building type is a preset of four facets (`building.country`, `building.use`, `building.construction`, `building.style`); a cited value is filed under the facets it varies with, and when several apply the most specific wins (style, then construction, then use with country, then use, then country). A typo in a key is an error, never a silent default; a value that is not a non-negative number is refused and the default is used.
 
+**Written by the Modeller on a drawn set, not in the registry above.** `plan.foundation_cut` (unit m, above the foundation level): the height at which the **foundation plan** is cut. The Modeller chooses it by its own stated method (the lowest foundation wall's top is under 1.2 m, so the plan is cut at half that height; Duplex 0.562 m), because no published drafting rule for it was found. It is therefore yellow, and the sheet carries `@DEFAULT=plan.foundation_cut,<m>`. You set your own value in the Modeller's 2D export panel (**Foundation plan cut**); then the marking is not written. See [Round trip](ModellerGuide.md#round-trip).
+
 ## C. Building type: Farming Shed
 
 Stating `building.type = Farming Shed` (use: `agricultural_shed`) switches on cited values (sources: the TNAU poultry-house construction guide, and a Bangladesh agricultural-university broiler-shed lecture; both medium confidence):
