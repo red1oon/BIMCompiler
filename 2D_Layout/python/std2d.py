@@ -61,6 +61,7 @@ BUBBLE_MIN_SPACING = 840    # mm model, §L1.10: grid lines closer than this (1.
 GRID_STAGGER = 900          # mm model, §L1.10: tier t extends line and bubble outward by t x this
 ELEV_DIM_CHAIN, ELEV_DIM_OVERALL = 10, 18
 DIM_NARROW = 4.5           # paper mm, narrow-dim text offset (R7)
+DIM_GAP = 0.6               # paper mm, the STD100 dimgap (value above its line); also the clearance between values (bim-ootb SPEC_SHEETS §11.1)
 LEVEL_EXT = 6               # paper mm, datum line beyond the face extents
 ROMAN_SKIP = ('I', 'O')
 WALLS = ('IfcWall', 'IfcWallStandardCase')
@@ -625,7 +626,7 @@ def new_doc():
     ds.dxf.dimexo = 1.5
     ds.dxf.dimexe = 1.5
     ds.dxf.dimdec = 0
-    ds.dxf.dimgap = 0.6
+    ds.dxf.dimgap = DIM_GAP
     ds.dxf.dimtad = 1
     ds.dxf.dimtih = 0
     ds.dxf.dimtoh = 0
@@ -665,11 +666,15 @@ def _bubble(msp, cx, cy, label):
     _text(msp, label, (cx, cy), TXT_BUBBLE, 'A-GRID')
 
 
-def _dim(msp, p1, p2, base, angle, log, tag, outward=(0, 1)):
+def _dim(msp, p1, p2, base, angle, log, tag, outward=(0, 1), at=False):
+    """at: the value's place from _dim_run (None = above its line); False = R7 alone."""
     meas = math.hypot(p2[0] - p1[0], p2[1] - p1[1])
     need = (len(f'{meas:.0f}') * 0.9 * TXT_DIM + 1.0) * SCALE   # text width + margin, model mm
     kw = {}
-    if meas < need:   # R7 narrow: text moved outward by DIM_NARROW, leader to the dim line
+    if at is not False:
+        if at is not None:
+            kw = dict(location=at, override={'dimtmove': 1})
+    elif meas < need:   # R7 narrow: text moved outward by DIM_NARROW, leader to the dim line
         if angle == 0:
             mid = ((p1[0] + p2[0]) / 2, base[1] + outward[1] * DIM_NARROW * SCALE)
         else:
@@ -680,6 +685,44 @@ def _dim(msp, p1, p2, base, angle, log, tag, outward=(0, 1)):
     d.render()
     log(f'§DIM {tag} p1=({p1[0]:.2f},{p1[1]:.2f}) p2=({p2[0]:.2f},{p2[1]:.2f}) value={meas:.2f}')
     return meas
+
+
+def _dim_run(msp, jobs, log):
+    """bim-ootb SPEC_SHEETS §11.1 (= std2d.js dimRun): the values of one view's dimensions placed before any is written; jobs = (p1, p2, base, angle, tag, outward).
+    A value that fits stands above its line (STD100: dimtad 1, dimgap); a narrow one (R7) starts DIM_NARROW outward and, if its box meets a value already
+    placed (DIM_GAP clear), slides along its line to the nearest free spot (just before / after each box it meets; least shift, a tie to +). STATED METHOD."""
+    cl, ht, up, placed, J = DIM_GAP * SCALE, TXT_DIM * SCALE / 2, (DIM_GAP + TXT_DIM / 2) * SCALE, [], []
+
+    def box_at(c, j):
+        return ((c[0] - j['hw'], c[1] - ht, c[0] + j['hw'], c[1] + ht) if j['ax'] == 0 else (c[0] - ht, c[1] - j['hw'], c[0] + ht, c[1] + j['hw']))
+
+    def hits(a, b):
+        return b[0] < a[2] + cl - 1e-6 and a[0] < b[2] + cl - 1e-6 and b[1] < a[3] + cl - 1e-6 and a[1] < b[3] + cl - 1e-6
+    for p1, p2, base, angle, tag, outward in jobs:
+        meas = math.hypot(p2[0] - p1[0], p2[1] - p1[1])
+        v = f'{meas:.0f}'
+        j = dict(p1=p1, p2=p2, base=base, angle=angle, tag=tag, outward=outward, v=v, ax=0 if angle == 0 else 1,
+                 hw=len(v) * 0.9 * TXT_DIM * SCALE / 2, narrow=meas < (len(v) * 0.9 * TXT_DIM + 1.0) * SCALE, at=None)
+        if not j['narrow']:
+            m = ((p1[0] + p2[0]) / 2, base[1] + up) if j['ax'] == 0 else (base[0] - up, (p1[1] + p2[1]) / 2)
+            placed.append(box_at(m, j))
+        J.append(j)
+    for j in [j for j in J if j['narrow']]:
+        p1, p2, base, o, ax = j['p1'], j['p2'], j['base'], j['outward'], j['ax']
+        c0 = ((p1[0] + p2[0]) / 2, base[1] + o[1] * DIM_NARROW * SCALE) if ax == 0 else (base[0] + o[0] * DIM_NARROW * SCALE, (p1[1] + p2[1]) / 2)
+        b0, cr, sh = box_at(c0, j), 1 - ax, [0]
+        for b in placed:
+            if b[cr] < b0[cr + 2] + cl and b0[cr] < b[cr + 2] + cl:
+                sh += [b[ax] - cl - j['hw'] - c0[ax], b[ax + 2] + cl + j['hw'] - c0[ax]]
+        sh.sort(key=lambda c: (abs(c), -c))
+        at = (lambda c: (c0[0] + c, c0[1]) if ax == 0 else (c0[0], c0[1] + c))
+        s = next(c for c in sh if not any(hits(box_at(at(c), j), b) for b in placed))
+        j['at'] = at(s)
+        placed.append(box_at(j['at'], j))
+        if s != 0:
+            log(f"§DIM_TEXT_SLID {j['tag']} value={j['v']} along={s / SCALE:.2f}")
+    for j in J:
+        _dim(msp, j['p1'], j['p2'], j['base'], j['angle'], log, j['tag'], j['outward'], at=j['at'])
 
 
 def _run_ends(runs, env_ends):
@@ -1367,6 +1410,7 @@ def write_plan(model, grid, storey, view, db_path, out_path, log):
     gy = [mm(p) for _, p, _ in grid['y']]
     sides = {   # side: (face coord, outward sign, horizontal?)
         'S': (E[2], -1, True), 'N': (E[3], +1, True), 'W': (E[0], -1, False), 'E': (E[1], +1, False)}
+    jobs = []
     for side, (fc, sg, horiz) in sides.items():
         strings = [('T3', DIM_T3, _run_ends(face_runs[side], (E[0], E[1]) if horiz else (E[2], E[3]))),
                    ('T2', DIM_T2, gx if horiz else gy),
@@ -1375,9 +1419,10 @@ def write_plan(model, grid, storey, view, db_path, out_path, log):
             base_c = fc + sg * off * SCALE
             for a, b in zip(pts, pts[1:]):
                 if horiz:
-                    _dim(msp, (a, fc), (b, fc), (a, base_c), 0, log, f'{view}/{side}/{tier}', (0, sg))
+                    jobs.append(((a, fc), (b, fc), (a, base_c), 0, f'{view}/{side}/{tier}', (0, sg)))
                 else:
-                    _dim(msp, (fc, a), (fc, b), (base_c, a), 90, log, f'{view}/{side}/{tier}', (sg, 0))
+                    jobs.append(((fc, a), (fc, b), (base_c, a), 90, f'{view}/{side}/{tier}', (sg, 0)))
+    _dim_run(msp, jobs, log)
     if storey.get('foundation'):   # §FDN_PLAN: the footings of this storey, below the cut plane: their outline at mid-height, hidden (= std2d.js)
         for e in sorted((e for e in model['els'] if e['cls'] == 'IfcFooting' and e['storey'] == storey['name'] and len(e['v']) and len(e['f'])), key=lambda e: e['guid']):
             g = _slice_poly(e, (e['z0'] + e['z1']) / 2)
@@ -1486,10 +1531,10 @@ def write_elevation(model, grid, face, out_path, log):
               align=TextEntityAlignment.BOTTOM_LEFT)
         log(f'§LEVEL_DRAWN {face} {name} z={z:.4f}')
     zs = [mm(z) for _, z in levels]
-    for a, b in zip(zs, zs[1:]):
-        _dim(msp, (H0, a), (H0, b), (H0 - ELEV_DIM_CHAIN * SCALE, a), 90, log, f'{face}/H/chain', (-1, 0))
+    hj = [((H0, a), (H0, b), (H0 - ELEV_DIM_CHAIN * SCALE, a), 90, f'{face}/H/chain', (-1, 0)) for a, b in zip(zs, zs[1:])]
     if len(zs) > 1:
-        _dim(msp, (H0, zs[0]), (H0, zs[-1]), (H0 - ELEV_DIM_OVERALL * SCALE, zs[0]), 90, log, f'{face}/H/overall', (-1, 0))
+        hj.append(((H0, zs[0]), (H0, zs[-1]), (H0 - ELEV_DIM_OVERALL * SCALE, zs[0]), 90, f'{face}/H/overall', (-1, 0)))
+    _dim_run(msp, hj, log)
     # grid bubbles projected on the face (perpendicular grid lines)
     ax = 'x' if face in ('FRONT', 'REAR') else 'y'
     zb, zt = zs[0], zs[-1] + LEVEL_EXT * SCALE
@@ -1567,14 +1612,16 @@ def _plan_dims(msp, E, grid, log, view):
     gx = [mm(p) for _, p, _ in grid['x']]
     gy = [mm(p) for _, p, _ in grid['y']]
     sides = {'S': (E[2], -1, True), 'N': (E[3], +1, True), 'W': (E[0], -1, False), 'E': (E[1], +1, False)}
+    jobs = []
     for side, (fc, sg, horiz) in sides.items():
         for tier, off, pts in (('T2', DIM_T2, gx if horiz else gy), ('T1', DIM_T1, [E[0], E[1]] if horiz else [E[2], E[3]])):
             base_c = fc + sg * off * SCALE
             for a, b in zip(pts, pts[1:]):
                 if horiz:
-                    _dim(msp, (a, fc), (b, fc), (a, base_c), 0, log, f'{view}/{side}/{tier}', (0, sg))
+                    jobs.append(((a, fc), (b, fc), (a, base_c), 0, f'{view}/{side}/{tier}', (0, sg)))
                 else:
-                    _dim(msp, (fc, a), (fc, b), (base_c, a), 90, log, f'{view}/{side}/{tier}', (sg, 0))
+                    jobs.append(((fc, a), (fc, b), (base_c, a), 90, f'{view}/{side}/{tier}', (sg, 0)))
+    _dim_run(msp, jobs, log)
 
 
 def _grid_plan(msp, E, grid):
@@ -1698,10 +1745,10 @@ def write_section(model, grid, out_path, log):
               align=TextEntityAlignment.BOTTOM_LEFT)
         log(f'§LEVEL_DRAWN SECTION {name} z={z:.4f}')
     zs = [mm(z) for _, z in levels]
-    for a, b in zip(zs, zs[1:]):
-        _dim(msp, (H0, a), (H0, b), (H0 - ELEV_DIM_CHAIN * SCALE, a), 90, log, 'SECTION/H/chain', (-1, 0))
+    hj = [((H0, a), (H0, b), (H0 - ELEV_DIM_CHAIN * SCALE, a), 90, 'SECTION/H/chain', (-1, 0)) for a, b in zip(zs, zs[1:])]
     if len(zs) > 1:
-        _dim(msp, (H0, zs[0]), (H0, zs[-1]), (H0 - ELEV_DIM_OVERALL * SCALE, zs[0]), 90, log, 'SECTION/H/overall', (-1, 0))
+        hj.append(((H0, zs[0]), (H0, zs[-1]), (H0 - ELEV_DIM_OVERALL * SCALE, zs[0]), 90, 'SECTION/H/overall', (-1, 0)))
+    _dim_run(msp, hj, log)
     zb, zt = min(zs + zlo), max(zs + zhi) + LEVEL_EXT * SCALE
     hs = [mm(g[1]) for g in grid['y']]
     for (lab, p, _), h, t in zip(grid['y'], hs, _tiers(hs)):   # §L1.10
