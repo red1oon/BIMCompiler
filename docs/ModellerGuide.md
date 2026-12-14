@@ -191,9 +191,10 @@ too.
 found, the Modeller does not draw a plain box in its place — it leaves that element out and reports it by
 name in the browser console.
 
-**Only Duplex, for now.** Duplex is the only resident that ships its layer data today. The other
-residents still draw each wall as the one outer shape its file gives — real geometry at the detail the
-file authored, not a placeholder.
+**Only Duplex, for now.** Duplex is the only resident that ships the layer data of each wall today (its patch adds the per-element
+layer table). The other residents ship the *types'* layer sets (Clinic, Garage, HHS, Hospital, SampleCastle and SampleHouse each carry
+their wall-type layers, which the [Palette](#palette-draw-and-place-with-your-own-models-types) lists), but not the per-wall layer slabs, so they
+still draw each wall as the one outer shape its file gives — real geometry at the detail the file authored, not a placeholder.
 
 **Why the Viewer shows more on the same building.** The Viewer also loads the services (pipes, ducts and the
 rest: 904 more parts on Duplex). The Modeller opens architecture and structure only; the services are added by
@@ -249,8 +250,8 @@ starts on the other's face (see [Levels and corners](#levels-and-corners-draw-on
 **Known limits:**
 - New walls stand on the **active level** (the Level list, below). With "no level" chosen they stand on height 0 of
   the model, as before.
-- Two walls that simply cross, with no corner, still overlap and fail on **Save**: that is a real clash.
-- No doors in curved walls.
+- Two walls that simply cross (an X, with no corner) still overlap and **Save** names them: that is a real clash, kept on purpose. An L or a T drawn as above is a corner, not a clash.
+- No doors in curved walls: a door put into an arc wall is refused (`target-curved`).
 
 ### Slab — floors, ceilings and flat roofs
 *Commits one `GEOM_SLAB` row; the kind is a field of the row, so each leaves the file as what it is.*
@@ -1470,7 +1471,9 @@ SampleCastle's 3,225 come back as 3,225 (about 26 MB).
 
 Each storey the opened building declares leaves as an `IfcBuildingStorey` (its own name, height and GlobalId) with its
 elements in it; an element the source puts in no storey stays in the building.
-**Not in the file yet** for the opened building's own elements: materials and colours, and property sets. It carries the
+**Not in the file yet** for the opened building's own elements: the property sets they carry (the file's only property set is the
+Modeller's own, on walked devices), the materials they named, and the rooms (`IfcSpace`) the source declares. An unedited element keeps its
+source shape together with the colour (style) the source gave that shape; an edited one is written as the triangles you see. It carries the
 building's real shapes, openings and storeys, not yet a fully furnished IFC. What you **drew**
 does carry its structure: each level as an `IfcBuildingStorey` with its elements in it, and each room as an `IfcSpace`
 with its floor area.
@@ -1586,7 +1589,7 @@ always a safe retreat.
 | Symptom | Why | What to do |
 |---|---|---|
 | **A pill looks stuck in the top-left corner** and won't click | A mode-revealed pill (Extrude, Sweep-Run, Apply) is shown only after you start its mode; the rail lays them out on reveal. | Start the mode first (e.g. finish the Sketch before reaching for **Extrude**). The rail re-positions the pill as it appears — if one still looks stranded, toggle the **⋯** rail folded and unfolded. |
-| **Cut / Scale seems to do nothing on a wall from an opened building** | A seeded ARC wall is a *baked* mesh, not a B-rep. Cut promotes it to a B-rep just-in-time — from its box, or on a layered wall from its real layer slabs; an insert that is neither a plain box nor layered is refused up-front (logged) rather than approximated. | Nothing to do for a normal axis-aligned wall — the op commits and renders. If a specific insert is *refused*, it can't be cut exactly; sketch the void instead. |
+| **Cut / Scale seems to do nothing on a wall from an opened building** | A seeded ARC wall is a *baked* mesh, not a B-rep. Cut promotes it to a B-rep just-in-time — from its box, or on a layered wall from its real layer slabs; an insert that is neither a plain box nor layered is refused up-front (logged) rather than approximated. | Nothing to do for a normal axis-aligned wall — the op commits and renders. If a specific insert is *refused*, it can't be cut exactly, so it is left as it is: nothing is approximated. |
 | **A Walk seems to hang on a big building** | A discipline walk places hundreds of fixtures; they commit as **one batched signed group**, so a large walk takes a couple of seconds, not a frozen minute. | Wait for the batch — the status line reports the result when it lands (e.g. `ELEC — 267 placed across 5 storeys · 0 routed`). Scrub the slider back to clear them. |
 | **I want to "make an opening" but there's no Opening tool** | Opening is not a separate authoring tool — the real "cut a window/door" is the **Cut** tool (`GEOM_CUT`). | Select the wall, tap **Cut**. `GEOM_OPENING` is only a legacy sample primitive, never a user action. |
 | **Fillet won't pick an edge** | Fillet needs a **B-rep solid**; a seeded ARC insert has no worker edges to round. | Author a solid first (Sketch → Extrude), select it, then **Fillet** — its edges become pickable markers. |
