@@ -8,7 +8,8 @@ Every sentence the film says must be tied to a witness that proves it (bim-ootb 
 Read the log after every run.
 ```
 
-## ▶ RESUME HERE — "resume film" (2026-12-15: Part VI "Normandy" **v2 BUILT**, awaiting red1's one viewing; v1 kept)
+## ▶ RESUME HERE — "resume film" (2026-12-15: Part VI "Normandy" **v3 SPLICED (phone only)**, awaiting red1's viewing; v1 + v2 kept)
+**Part VI v3 is a SPLICE of v2** (`~/Videos/Revit_The_Long_March_Part_VI_EN_v3_2026-12-15_phone.mp4`, 2:19, phone only): beat 3 re-taken on the app's own pair view (bim-ootb #4048), 2 s holds at 0:13 and 0:45; every film check PASS + the new SPLICE check; builder `scripts/film_long_march_p6v3/`; record: §PART VI BUILD RESULT v3 at the end of this file. v2 status, kept:
 **Part VI v2 is BUILT** (`~/Videos/Revit_The_Long_March_Part_VI_EN_v2_2026-12-15.mp4` + `_phone`, 2:15, takes V 4/0 · M 4/0 · R 3/0, every film check PASS incl. FIT + GHOST; builder `scripts/film_long_march_p6v2/`; record: §PART VI BUILD RESULT v2 at the end of this file). Next film = Part VII, the vault. Earlier status, kept:
 **Owner on v1, verbatim:** *"The film is a bit crude, Duplex was too small on canvas, not clear how the clashes appear. No clear also where the 2D comes from. It be good
 if some frames on menu calls, can be quick to just give some idea. Ideally a flow that I can follow comfortably."* The v1 builder stopped here (context); a fresh builder
@@ -871,3 +872,27 @@ only on the chart, so "–"), voiced "Four of the five, shown live today."; spli
 `userData.guid`, and none carries these GUIDs: `[S225] §ZOOM_SET_MISS n=2` (take_V.log `§TAKE_V_FINDING`). (2) `A.findSelectSet` is not loaded on a fresh Viewer page (lazy). (3) v1's two
 findings stand (roof skylights get no library body; the title block carries the public sample's author user name).
 
+## PART VI BUILD RESULT v3 (2026-12-15; SPLICE of v2, phone only; scripts + logs `scripts/film_long_march_p6v3/`, film NOT in git)
+**Owner, verbatim:** *"Yes to the zoom correction splice. Also 2 scenes have frames too short, 0.13 and 0.45, I can't see long enough. Just pause/freeze 2 secs more. So all these splices will be fast? Is it easier just to splice for my phone to view? No need make big file sizes as quality is same."*
+**Film:** `~/Videos/Revit_The_Long_March_Part_VI_EN_v3_2026-12-15_phone.mp4` (139.125 s = v2 135.083 + 4.000 holds + 0.042 beat 3; 1280 wide, 6.8 MB, v2's phone settings: crf 25, aac 128k, faststart). No 1080p master. v1 + v2 kept.
+**Method (`compose.py`, a patched copy of v2's; `splice_v3.json`):** every beat is planned by v2's own code from v2's inputs, so the cut list is v2's; 20 of v2's 22 segments are reused as files
+(sha256 unchanged, `logs/v2_seg_sha_before.txt`); encoded: beat 3 (take V3), beat 0b (its tail clamped) and the two 2.0 s hold segments. Audio and subtitles are v2's own, spliced: room tone
+sampled from v2's track at each hold point (the film's floor there is digital silence, −240 dBFS); beat 3's +1 frame padded at its quiet tail. `§SPLICE_PROOF PASS`: the code's v3 voice (18),
+key (20) and subtitle (18) times = v2's + the shift (max error 0.0 / 0.1 / 8 ms, the ASS 10 ms grid).
+**Beat 3, re-taken (take V3, `run_take3.sh` → `take_viewer.js`, bim-ootb origin/main `d47663214` = #4048, a detached worktree served from disk; GPU 185 MiB, no client; headless EGL in Xvfb, DBus unset):**
+the NEW row's real click drives `A._flyToClashPair`: `§CLASH_PAIR_VIEW from=diff-new … present=2/2 sel=<X>,<Y> overlap=1 target=4.12,-0.90,0.98 span=17.38` — the app's own 2 s flight and red / blue
+overlays. v2's scripted fly and the take's `A.showRuleModeTint` are removed. **NEWPAIR3 PASS:** the row = the pair; the camera reached the line's target (1.88 s); framed by W-CLASH-DIFF's rule
+(the target inside the pair's box, both centres in view) and the moved terminal wholly in view (h_frac 0.246); the flight recorded (92 frames, 48.9 fps; longest hold 0.31 s at the click);
+no other camera move after the app's. Length 4.667 s (v2 4.625), the voice line and the step bar unchanged.
+- **FINDING (take, measured):** on a cold page the click's first frame came **3.69 s** late (`logs/take_V3_first.log`): the app's 2 s flight was never on screen. The pair view switches
+  local clipping on, which recompiles every program. The take now switches `renderer.localClippingEnabled` on 3 s BEFORE the beat's window (`§TAKE_V3_WARM`); camera and overlays stay the app's.
+  The same stall would hit a real user's first click on a big model (the Viewer could pre-warm it).
+- The v2 FIT rule (the whole pair box inside the view) does not hold for the app's view and is printed as INFO: the app frames the overlap from 2 m and the wall is 17.4 m long.
+**The two holds:** **0:13 = beat 0b** (the map's Force line landing on the fitted Duplex). In v2 the model was fully in (the morph's blend at 1) for only 0.38 s (13.40–13.78 s), and the beat's last 5 frames
+came from after take V's `v2_open` mark (the page reload; its "BIM OOTB" splash is on the last frame): the morph ran 0.2 s past it. v3 clamps the footage at the last frame before `v2_open` (`§HOLD_CLAMP`) and holds the fitted Duplex +2.0 s.
+**0:45 = beat 4** (Issues ▸ Export BCF → "as sent / as read back", "same title, same comment"): its last frame, the read-back panel, held +2.0 s. If the owner meant the export view before it
+(0:44–0:46), say so: that is a hold inside the voice line, a different splice.
+**Film checks (`logs/film_checks.log`, on the phone cut):** D1 PASS (8 app beats; beat 4 = 5.75 s with its hold; the by-name allowance was not needed) · D2 PASS · K2 PASS (10 runs) · ASR PASS 18/18 ·
+decode 0 · black none · SILENCE PASS (the beat 4 hold's 2.0 s allowed by name, strict elsewhere) · FLICKER PASS · OUTLIER 3 frames, all in beat 3's flight (mid-flight speed) · FIT PASS (10) ·
+GHOST PASS · **SPLICE PASS**: length 139.125 s = v2's phone 135.104 + 4.000 + 0.042 (±0.03, v2's AAC tail); all 22 beats start at v2 + the shift before them (cut list); picture v2 frame i vs
+v3 frame i + shift, every reused beat ≤ 1.55 (64×36 grey); sound best lag 0.00–0.06 ms every voiced beat; the hold frames are freezes (≤ 0.02) over silence.

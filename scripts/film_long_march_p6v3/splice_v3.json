@@ -1,0 +1,11 @@
+{
+  "_doc": "PART VI v3 splice (owner 2026-12-15): beat 3 from take V3 (the app's own pair view, bim-ootb #4048); 2.0 s holds on beat 0b (0:13, the fitted Duplex; its footage clamped before take V's v2 page reload) and beat 4 (0:45, the BCF as sent / as read back)",
+  "beats": {
+    "3": {"take": "V3", "win": [["V3", "new_click", "new_held", [-0.4, 0.0]]], "menu_end": "new_click", "result": "new_close",
+          "proof": "§CLASH_PAIR_VIEW (the row click → A._flyToClashPair) + §TAKE_V3_FRAMED + §TAKE_V3_XVIEW (take_V3.log, NEWPAIR3)"}
+  },
+  "holds": {
+    "0b": {"s": 2.0, "clamp_mark": ["V", "v2_open"]},
+    "4": {"s": 2.0}
+  }
+}

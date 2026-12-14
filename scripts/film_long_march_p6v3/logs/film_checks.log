@@ -1,0 +1,100 @@
+§CHK_FILM /home/red1/Videos/Revit_The_Long_March_Part_VI_EN_v3_2026-12-15_phone.mp4 dur=139.125000s size=6842430
+§CHK_D1_HOLDS allowed by name: {'0b': 2.0, '4': 2.0}
+§CHK_D1 OK   beat=2 D=4.79s
+§CHK_D1 OK   beat=3 D=4.67s
+§CHK_D1 OK   beat=4 D=5.75s (the named hold 2.00s; without it 3.75s)
+§CHK_D1 OK   beat=5 D=5.33s
+§CHK_D1 OK   beat=6 D=3.75s
+§CHK_D1 OK   beat=7 D=3.00s
+§CHK_D1 OK   beat=8 D=5.08s
+§CHK_D1 OK   beat=10 D=6.92s
+§CHK_D1_VERDICT PASS app_beats=8 over_7s=[]
+§CHK_D2_VERDICT PASS sentences!=1: []
+§K2 OK   run 36.83-36.93 keys=1 returns=0 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -15.4 dBFS
+§K2 OK   run 38.08-38.18 keys=1 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -7.0 dBFS
+§K2 OK   run 41.82-41.92 keys=1 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -6.2 dBFS
+§K2 OK   run 46.81-46.91 keys=1 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -11.2 dBFS
+§K2 OK   run 52.73-52.83 keys=1 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -9.6 dBFS
+§K2 OK   run 58.37-58.47 keys=1 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -5.6 dBFS
+§K2 OK   run 61.32-61.42 keys=1 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -6.2 dBFS
+§K2 OK   run 68.66-69.32 keys=2 returns=2 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -7.5 dBFS
+§K2 OK   run 85.41-86.50 keys=10 returns=0 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -11.1 dBFS
+§K2 OK   run 87.60-87.70 keys=1 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -5.0 dBFS
+§K2_VERDICT PASS runs=10 bad=0 mean_key_peak=-8.5 dBFS
+§CHK_DECODE errors=0
+§CHK_BLACK none
+§CHK_SILENCE OK   4.67-16.52s (11.85s) over beats ['0a:still', '0b:morph', '1:card']
+§CHK_SILENCE OK   20.78-24.50s (3.73s) over beats ['1:card', '1b:card']
+§CHK_SILENCE OK   26.43-36.84s (10.40s) over beats ['1b:card', '2:app'] app part [('2', 0.21)] − named hold 0.00s = 0.21s
+§CHK_SILENCE OK   49.25-52.75s (3.50s) over beats ['4:app', '5:app'] app part [('4', 2.58), ('5', 0.92)] − named hold 2.00s = 1.50s
+§CHK_SILENCE OK   63.53-68.68s (5.15s) over beats ['7:app', '7b:card', '8:app'] app part [('7', 0.39), ('8', 1.55)] − named hold 0.00s = 1.94s
+§CHK_SILENCE OK   74.27-78.73s (4.46s) over beats ['8b:card', '9:card']
+§CHK_SILENCE OK   81.04-85.42s (4.38s) over beats ['9:card', '10:app'] app part [('10', 1.21)] − named hold 0.00s = 1.21s
+§CHK_SILENCE OK   93.26-96.15s (2.89s) over beats ['10b:card', '11:card']
+§CHK_SILENCE OK   100.15-105.15s (4.99s) over beats ['11:card', '12:card']
+§CHK_SILENCE OK   108.70-113.15s (4.45s) over beats ['12:card', '13:card']
+§CHK_SILENCE OK   114.00-124.64s (10.65s) over beats ['13:card', '14:closing', '15:card']
+§CHK_SILENCE OK   126.75-139.14s (12.38s) over beats ['15:card', '16:card']
+§CHK_SILENCE_VERDICT PASS runs=12 on_app_beats=0
+§CHK_FIT OK   take=V fit=0 film_beat=0b h_frac=0.700 bbox=[428.4,162,1491.5,918]
+§CHK_FIT OK   take=V fit=2 film_beat=2 h_frac=0.700 bbox=[428.4,162,1491.5,918]
+§CHK_FIT SKIP take=V fit=3 pair (v2's scripted fly: its beat is replaced by take V3 in v3)
+§CHK_FIT OK   take=V fit=4 film_beat=4 h_frac=0.700 bbox=[428.4,162,1491.5,918]
+§CHK_FIT OK   take=M fit=0M film_beat=5 h_frac=0.700 bbox=[391.7,162,1528.3,918]
+§CHK_FIT OK   take=M fit=5 film_beat=5 h_frac=0.700 bbox=[391.7,162,1528.3,918]
+§CHK_FIT OK   take=M fit=6 film_beat=6 h_frac=0.660 bbox=[28.8,183.5,931.2,896.5]
+§CHK_FIT OK   take=M fit=10 film_beat=10 h_frac=0.700 bbox=[391.7,162,1528.3,918]
+§CHK_FIT OK   take=R fit=8 film_beat=8 h_frac=0.700 bbox=[393.8,162,1526.2,918]
+§CHK_FIT OK   take=R fit=8s film_beat=8 h_frac=0.658 bbox=[28.8,184.9,931.2,895.1]
+§CHK_FIT OK   take=V3 fit=3 the app's pair view (W-CLASH-DIFF rule): present=2/2 target in the pair box=true both centres in view=true the moved element wholly in view=true (h_frac 0.246) | INFO the v2 rule (the whole pair box inside) = false: the app frames the overlap from 2 m, the wall is 17.4 m long
+§CHK_FIT_VERDICT PASS judged=10 bad=[]
+§CHK_GHOST_VERDICT PASS lines=7 of 7 max_px=0.000 (±3 px)
+§FILM_ASR FOUND beat=0a "one plan" at 1.80s slot=0.00-9.00 | heard: five beaches one plan can many hands work on one model like that
+§FILM_ASR FOUND beat=1 "objectives" at 16.62s slot=16.00-24.00 | heard: the objectives coordination drawings and the way back from drawings
+§FILM_ASR FOUND beat=1b "new since part five|new since part 5" at 25.20s slot=24.00-36.62 | heard: here is what is new since part 5
+§FILM_ASR FOUND beat=2 "run again" at 40.38s slot=36.62-41.42 | heard: a new version comes in the clashes are run again
+§FILM_ASR FOUND beat=3 "inside a wall" at 44.08s slot=41.42-46.08 | heard: this one is new something now sits inside a wall
+§FILM_ASR FOUND beat=4 "comes back the same" at 48.22s slot=46.08-51.83 | heard: the issue goes out and comes back the same
+§FILM_ASR FOUND beat=5 "reference checker" at 55.95s slot=51.83-57.17 | heard: the client's rules check the model and agree with the reference checker
+§FILM_ASR FOUND beat=6 "cut at a height" at 59.93s slot=57.17-60.92 | heard: the drawing is the model cut at a height
+§FILM_ASR FOUND beat=7 "vector" at 62.40s slot=60.92-63.92 | heard: and it prints as a vector pdf
+§FILM_ASR FOUND beat=8 "model again" at 70.64s slot=67.12-72.21 | heard: drawings back in the model again
+§FILM_ASR FOUND beat=8b "all pass" at 73.45s slot=72.21-78.21 | heard: class by class all pass
+§FILM_ASR FOUND beat=9 "only its line|only it's line" at 80.03s slot=78.21-84.21 | heard: move one wall only its line moves
+§FILM_ASR FOUND beat=10 "library's own page|libraries own page|library own page" at 89.23s slot=84.21-91.12 | heard: find on opens a public library's own page
+§FILM_ASR FOUND beat=10b "shown live" at 92.33s slot=91.12-95.62 | heard: four of the five shown live today
+§FILM_ASR FOUND beat=11 "ninety-eight|98" at 97.22s slot=95.62-104.62 | heard: the clinic reaches about 98 percent what is left is named
+§FILM_ASR FOUND beat=12 "front moves" at 105.22s slot=104.62-112.62 | heard: the front moves about 55 % of revit's ground
+§FILM_ASR FOUND beat=13 "the vault" at 113.42s slot=112.62-116.62 | heard: next the vault
+§FILM_ASR FOUND beat=15 "testers are welcome" at 125.92s slot=124.12-128.12 | heard: still on trial testers are welcome
+§FILM_ASR_VERDICT PASS 18/18 key phrases inside their beats
+§CHK_SHEET /home/red1/.cache/film_long_march/work_p6v3/contact_sheet.png frames=22
+§CHK_FLICKER frames=3339 runs=0 []
+§CHK_FLICKER_VERDICT PASS
+§CHK_OUTLIER frames_off_median=3 [('3', 42.88, 13.7), ('3', 42.92, 12.0), ('3', 42.96, 8.3)]
+§CHK_OUTLIER_INFO 3 frames off their 13-frame median (a camera flight counts too: each listed frame was looked at in the contact pass)
+§CHK_SPLICE_LEN v2=135.104s v3=139.125s want v2 + holds 4.000s + beat 3 delta +0.042s = 139.146s -> OK
+§CHK_SPLICE_CUT beats=22 every beat starts at v2 + the holds/delta before it: OK
+§CHK_SPLICE_BEAT beat=0a shift=+0 frames | picture mean 0.38 max 1.55 (±1 frame: 1.91 / 1.87) | sound best lag +0.00 ms corr 0.9992
+§CHK_SPLICE_BEAT beat=1 shift=+48 frames | picture mean 0.15 max 0.21 (±1 frame: 0.22 / 0.22) | sound best lag +0.00 ms corr 0.9985
+§CHK_SPLICE_BEAT beat=1b shift=+48 frames | picture mean 0.03 max 0.05 (±1 frame: 0.05 / 0.05) | sound best lag +0.00 ms corr 0.9988
+§CHK_SPLICE_BEAT beat=2 shift=+48 frames | picture mean 0.05 max 0.07 (±1 frame: 0.11 / 0.11) | sound best lag +0.00 ms corr 0.9985
+§CHK_SPLICE_BEAT beat=4 shift=+49 frames | picture mean 0.07 max 0.20 (±1 frame: 0.24 / 0.25) | sound best lag +0.00 ms corr 0.9861
+§CHK_SPLICE_BEAT beat=5 shift=+97 frames | picture mean 0.14 max 0.17 (±1 frame: 0.56 / 0.57) | sound best lag +0.00 ms corr 0.9745
+§CHK_SPLICE_BEAT beat=6 shift=+97 frames | picture mean 0.12 max 0.18 (±1 frame: 0.99 / 0.98) | sound best lag +0.06 ms corr 0.9893
+§CHK_SPLICE_BEAT beat=7 shift=+97 frames | picture mean 0.13 max 0.15 (±1 frame: 0.20 / 0.20) | sound best lag +0.06 ms corr 0.9815
+§CHK_SPLICE_BEAT beat=7b shift=+97 frames | picture mean 0.12 max 0.15 (±1 frame: 1.60 / 1.45) | sound silent (rms<30)
+§CHK_SPLICE_BEAT beat=8 shift=+97 frames | picture mean 0.15 max 0.57 (±1 frame: 0.49 / 0.49) | sound best lag +0.00 ms corr 0.9914
+§CHK_SPLICE_BEAT beat=8b shift=+97 frames | picture mean 0.04 max 0.04 (±1 frame: 0.04 / 0.04) | sound best lag +0.00 ms corr 0.9841
+§CHK_SPLICE_BEAT beat=9 shift=+97 frames | picture mean 0.10 max 0.16 (±1 frame: 0.82 / 0.75) | sound best lag +0.00 ms corr 0.9830
+§CHK_SPLICE_BEAT beat=10 shift=+97 frames | picture mean 0.12 max 0.13 (±1 frame: 0.16 / 0.16) | sound best lag +0.00 ms corr 0.9844
+§CHK_SPLICE_BEAT beat=10b shift=+97 frames | picture mean 0.06 max 0.07 (±1 frame: 0.12 / 0.12) | sound best lag +0.00 ms corr 0.9865
+§CHK_SPLICE_BEAT beat=11 shift=+97 frames | picture mean 0.05 max 0.06 (±1 frame: 0.09 / 0.09) | sound best lag +0.00 ms corr 0.9778
+§CHK_SPLICE_BEAT beat=12 shift=+97 frames | picture mean 0.14 max 0.18 (±1 frame: 0.20 / 0.20) | sound best lag +0.00 ms corr 0.9779
+§CHK_SPLICE_BEAT beat=13 shift=+97 frames | picture mean 0.01 max 0.02 (±1 frame: 0.04 / 0.04) | sound best lag +0.00 ms corr 0.9883
+§CHK_SPLICE_BEAT beat=14 shift=+97 frames | picture mean 0.22 max 0.59 (±1 frame: 2.09 / 2.20) | sound silent (rms<30)
+§CHK_SPLICE_BEAT beat=15 shift=+97 frames | picture mean 0.03 max 0.03 (±1 frame: 0.09 / 0.08) | sound best lag +0.00 ms corr 0.9846
+§CHK_SPLICE_BEAT beat=16 shift=+97 frames | picture mean 0.10 max 0.12 (±1 frame: 0.13 / 0.13) | sound silent (rms<30)
+§CHK_SPLICE_HOLD beat=0b frames 336..383 vs the beat's last frame: max diff 0.01 (a freeze) | audio peak there 0 (room tone)
+§CHK_SPLICE_HOLD beat=4 frames 1196..1243 vs the beat's last frame: max diff 0.02 (a freeze) | audio peak there 0 (room tone)
+§CHK_SPLICE_VERDICT PASS len=OK cut=OK picture_bad=[] sound_bad=[]

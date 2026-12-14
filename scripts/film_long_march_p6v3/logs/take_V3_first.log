@@ -1,0 +1,36 @@
+§TAKE_V3_OOTB d47663214 Viewer: a row in "Clashes since the last version" frames the pair (SPEC_COORDINATION §C2.1) (#4048)
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_MACHINE {"cpu":"13th Gen Intel(R) Core(TM) i5-13500HX","gpu":"NVIDIA GeForce RTX 4060 Laptop GPU","ram_gb":31,"chrome":""} chrome=Chrome/147.0.7727.57
+§TAKE_V_FIT box=[-2.422,-22.312,-1.55,11.222,4.512,9] cam=[19.337,12.415,-18.364] tgt=[0.475,-1.801,-2.536] h_frac=0.7
+§FILM_FIT beat=0 kind=overview bbox_px=[428.4,162,1491.5,918] h_frac=0.7
+§FILM_MORPH_TARGET axisPx=[[900.8,236.4],[910.8,562.1]] (the model's top centre → base centre on the fitted camera)
+§FILM_TRACK world_speed=0 m/s; px_per_s=[0,0] (the Viewer camera holds still)
+§TAKE_CLOCK V node=1797272157.415 firstFrameTs=1797272157.446
+§TAKE_MARK V open_view t=1797272159.527 {"axisPx":[[900.8291960504768,236.438663448166],[910.8461683536487,562.076635988295]]}
+§TAKE_MARK V diff_menu t=1797272159.536
+§TAKE_MARK V diff_rerun_click t=1797272161.065
+§TAKE_MARK V diff_v1_stored t=1797272162.478 {"line":"§CLASH-RUN model=Ifc2x3_Duplex_Federated version=5dbd8cac9e92 box=528 open=373 unknown=18 ms=712"}
+§TAKE_V_DIFF v1 rows=391 open=373 A=2OrWItJ6zAwBNp0OUxK$Dv (pair 2O2Fr$t4X7Zf8NOew3FNtn|2OrWItJ6zAwBNp0OUxK$Dv) X=29iJ3Qorb7pw3KGs9fdkw3 (IfcFlowTerminal) into Y=2O2Fr$t4X7Zf8NOew3FNqI (IfcWallStandardCase) | §CLASH-RUN model=Ifc2x3_Duplex_Federated version=5dbd8cac9e92 box=528 open=373 unknown=18 ms=712
+§TAKE_V_PAIR_CLASSES x=IfcFlowTerminal y=IfcWallStandardCase
+§TAKE_MARK V v2_open t=1797272162.551
+§TAKE_V_OFFSET v1={"x":4.298818826731833,"y":-8.941020998556127,"z":2.25215921617647} v2={"x":4.466717268551185,"y":-8.937511697924208,"z":2.251702038360378} (the v2 page re-centres on its own bounds: the helpers and the fit are redone in its frame)
+§TAKE_MARK V diff_panel t=1797272173.243
+§FILM_FIT beat=2 kind=overview bbox_px=[428.4,162,1491.5,918] h_frac=0.7
+§TAKE_MARK V diff_shown t=1797272175.889 {"counts":"NEW 1 · RESOLVED 1 · STILL OPEN 372 · unjudged 18","panel":{"x":16,"y":70,"w":360,"h":203},"still":372}
+§TAKE_V_DIFF §CLASH-DIFF model=Ifc2x3_Duplex_Federated from=5dbd8cac9e92 to=6ac438c9201d new=1 resolved=1 still=372 unknown=18 rulesChanged=0 | counts="NEW 1 · RESOLVED 1 · STILL OPEN 372 · unjudged 18" expected new=1 resolved=1 still=372
+  ✅ V DIFF Clashes ▸ ↻ on v1 stored the run; opening v2 re-ran the clashes by itself; NEW = {X|Y}, RESOLVED = {A|B}, STILL OPEN = v1 open − {A|B} (set equality); the counts shown  {"n":["29iJ3Qorb7pw3KGs9fdkw3|2O2Fr$t4X7Zf8NOew3FNqI"],"r":["2O2Fr$t4X7Zf8NOew3FNtn|2OrWItJ6zAwBNp0OUxK$Dv"],"s":372}
+§TAKE_V_VERDICT DIFF=PASS
+§TAKE_MARK V new_click t=1797272176.561
+§TAKE_V3_PAIRVIEW §CLASH_PAIR_VIEW from=diff-new a=29iJ3Qorb7pw3KGs9fdkw3 b=2O2Fr$t4X7Zf8NOew3FNqI present=2/2 missing=none sel=29iJ3Qorb7pw3KGs9fdkw3,2O2Fr$t4X7Zf8NOew3FNqI overlap=1 target=4.12,-0.90,0.98 span=17.38
+§TAKE_V3_ARRIVE arrived=true after_ms=3687 target=[4.12,-0.9,0.98] flyId=1
+§TAKE_V3_FRAMED inBox=true inView=true ndc=[[0,0,0.898],[0,0,0.898]] sel=["29iJ3Qorb7pw3KGs9fdkw3","2O2Fr$t4X7Zf8NOew3FNqI"] (the app's own overlays) selOk=true
+§FILM_FIT beat=3 kind=pair bbox_px=[1646,-1159.2,3401.1,338.2] h_frac=1.386 inside=false (by=app)
+§TAKE_MARK V new_close t=1797272180.467 {"classes":["IfcFlowTerminal","IfcWallStandardCase"],"pairview":"§CLASH_PAIR_VIEW from=diff-new a=29iJ3Qorb7pw3KGs9fdkw3 b=2O2Fr$t4X7Zf8NOew3FNqI present=2/2 missing=none sel=29iJ3Qorb7pw3KGs9fdkw3,2O2Fr$t4X7Zf8NOew3FNqI overlap=1 target=4.12,-0.90,0.98 span=17.38"}
+§TAKE_MARK V new_held t=1797272182.112
+§TAKE_V3_NOMOVE flyId after hold=1 (= 1: no other camera move after the app's)
+  ✅ V NEWPAIR3 the NEW row clicked = the pair X|Y; the click drove the app's OWN pair view (§CLASH_PAIR_VIEW present=2/2, sel = {X, Y}: its red / blue overlays); the camera reached its target; framed: the target inside the pair's box, both centres in view; no scripted move  {"rowPair":["29iJ3Qorb7pw3KGs9fdkw3","2O2Fr$t4X7Zf8NOew3FNqI"],"arrived":true,"ms":3687,"selOk":true,"inBox":true,"inView":true,"inside":false}
+§TAKE_V_VERDICT NEWPAIR3=PASS
+§TAKE_V_ERRORS page=0 
+§TAKE V frames=254 span_s=24.6 marks=10 keys=3
+§TAKE_V_RESULT 2 PASS / 0 FAIL
+exit=0
