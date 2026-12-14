@@ -701,3 +701,49 @@ after the insert copied to their shifted index names, `cmp` identical), only 14c
 beat before 14c at its v2 start, every beat after shifted by exactly 9.000 s, every D unchanged.
 **Checks (`logs/film_checks.log`): D1 PASS (11 app beats ≤ 6 s) · D2 PASS · K2 PASS (5 runs) · ASR 18/18 (14c "normandy is next" at 90.95 s inside its
 slot) · FLICKER PASS · decode 0 · black none · SILENCE PASS (the two runs touching 14c are on cards) · cards overflow 0**; OUTLIER the same 8 frames of beat 8.
+
+## PART VI STORYBOARD v1 (written 2026-12-14 before the takes; owner's go 2026-12-14: *"Can film be cut?"*)
+**Gate re-run on the recording machine first (`scripts/film_long_march_p6/prewit.sh`, logs in `logs/`), bim-ootb origin/main `45d57c3b2` (#4047):** W-BCF-ROUNDTRIP
+12/0 · W-CLASH-DIFF 6/0 · W-IDS-APP 7/0 · W-PQ-BADGE 4/0 · W-BIMDOC-ISO 6/0 · W-SHEET-GRADE 25/0 · W-E2E-SHEET 7/0 · W-E2E-SHEET-REGEN 5/0 · W-PALETTE-LINKOUT 7/0 ·
+W-ROUNDTRIP-CLOSED **Duplex 10/10 rows PASS** (walls 43/43, doors 14/14, windows 24/24, slabs 6/6, roofs 1/1, grid 7/7, footings 7/7, levels 3/3, stairs 2/2, lap-2
+grid, second lap moved=2 other=0) · Clinic walls 989/1012 + doors 243/250 FAIL (parked, every residual named in SPEC_SHEETS §10.39) · PDF lap INCONCLUSIVE.
+**The map:** Commons `File:Allied Invasion Force.jpg` (West Point atlas, map 54 "Northwestern France, 1944: Allied invasion force and German dispositions, 6 June
+1944", USMA History Dept), Public domain ({{PD-USGov-Military}}), 1265 × 966, sha1 78a1c1c2… = the API's (`logs/commons.log`). The push follows the blue dashed
+Force lines converging on the five beaches (`§FILM_ARROW`, picks snapped to the printed blue); north up, no roll. The map's unit labels name the 1944 commanders
+as text (standard on a campaign map, no portrait); kept, said here as in Part V.
+**Takes (each ALONE under the GPU + browser locks, RTX via EGL, 1920 × 1080; every beat asserted live in the take):**
+- **V (Viewer, Duplex):** (1) "Import BCF" through the real file chooser: buildingSMART's MaximumInformation.bcf (another tool's issues) + one Duplex issue with two
+  clip planes and colour; the Duplex card clicked → its view restored (planes = the file's, as W-BCF-ROUNDTRIP P2); "Export BCF" clicked, the download caught →
+  `bcf_leaves.py` (stdlib, not our JS): every leaf of MaximumInformation's topic folders equal in the re-export (X of N, N > 0). (2) v1 clashes run and stored, v2 =
+  a copy with two elements moved (W-CLASH-DIFF's choice rule) opened at the same url → the page re-runs by itself → NEW = {X|Y}, RESOLVED = {A|B}, STILL OPEN = v1's
+  open minus A|B (set equality), the panel's counts shown.
+- **M (Modeller, Open ▸ Duplex · ARC.ifc):** (3) Export ▸ "Check against IDS…", the IDS through the real chooser → the page's report = ifctester's (`ids_oracle.py`)
+  requirement by requirement, 0 different; a failing row clicked → its elements selected. (4) Export ▸ 2D drawings: plan 1 at 1:50, Compose sheet, "PDF" clicked,
+  the download caught → pdfinfo: the §SHEET paper; pdftotext: the view titles and the scale are text; pdfimages: 0 raster images (vector). (5) Palette ▸ "Find on…":
+  door, typed "900 x 2100", NBS Source → ONE window.open of the library's own page (recorded, never followed), 0 requests to the provider.
+- **R (Modeller, the round trip, Duplex):** the drawings = the std2d sheet set of Duplex_ARC.ifc with its markings, made in node exactly as W-ROUNDTRIP-CLOSED makes
+  them; (6) Open ▸ DXF with those sheets through the real chooser → Convert → the model on screen; the page's converted counts per class = node's convert of the
+  same files. (7) the witness itself re-run inside the take (its log kept): every Duplex row PASS. (8) the second lap: the same move as the witness (one wall
+  +0.5 m), the sheet before / after rendered from OUR PDF writer (pdftoppm), the changed pixels COMPUTED (a diff, nothing drawn by hand) = the moved wall only.
+- **PQ badge: CUT from the action** — the badge renders only in the Team panel of an ENROLLED team device, which needs a live relay team; staging one headless
+  is not possible without faking the roster. Its witness (W-PQ-BADGE 4/0) is green, so it counts on the "after" chart's Collaboration bar only.
+| # | beat | picture | voice (one line, ≤ 1 number) | rests on |
+|---|---|---|---|---|
+| 0a | the map | push along the converging Force lines | F: "Five beaches, one plan. Can many hands work on one model like that?" | §COMMONS |
+| 0b | title + morph | title over the map → the Force line → take V's model axis | — | §FILM_ARROW, §FILM_MORPH_TARGET |
+| 1 | chart BEFORE | the Part V chart, orange = "the landing's objectives" | M: "The objectives: coordination, drawings, and the way back from drawings." | revit_gap_chart.py ROWS |
+| 2 | CH 1 THE ALLIES | card | — | — |
+| 3 | V BCF | import → card → view restored → export | M: "Another tool's issues come in, and go back out whole." | V.BCF |
+| 4 | V clash diff | v2 opens → NEW · RESOLVED · STILL OPEN | F: "A new version re-runs the clashes: new, resolved, still open." | V.DIFF |
+| 5 | M IDS | report → failing row → selected | M: "The client's rules check the model, and agree with the reference checker." | M.IDS |
+| 6 | CH 2 THE DRAWINGS | card | — | — |
+| 7 | M sheet | 1:50 → Compose → PDF; then the PDF itself | F: "Views at their scales on one sheet, the title block from the model, a vector PDF." | M.SHEET |
+| 8 | M Find on… | Palette → door 900 x 2100 → NBS | M: "Find on opens a public library's own page." | M.FIND |
+| 9 | CH 3 THE LANDING | card | — | — |
+| 10 | R drawings → model | the sheets opened, Convert, the model | F: "Drawings in. A model out." | R.CONVERT |
+| 11 | R class by class | card: the witness's rows, all PASS | M: "Back to drawings, compared class by class: all pass." | R.RT |
+| 12 | R second lap | before / after, the computed diff | F: "Move one wall: only its line moves." | R.LAP |
+| 13 | honest | Clinic ~98% (walls 989/1012, doors 243/250, the rest named) · PDF lap not covered · every other row keeps its gap | M: "The clinic reaches about ninety-eight percent; what is left is named." | W-ROUNDTRIP-CLOSED Clinic rows |
+| 14 | chart AFTER | re-rendered; orange → blue only where its witness is green here | M: "The front moves." + the computed % (one number) | prewit logs |
+| 15 | teaser | "Part VII: the vault" | F: "Next: the vault." | — |
+| 16 | trial + last | "Still on trial" · credits + the guide pages | M: "Still on trial. Testers are welcome." | house style |
