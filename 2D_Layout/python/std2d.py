@@ -959,7 +959,10 @@ def write_plan(model, grid, storey, view, db_path, out_path, log):
     msp = doc.modelspace()
     cut_z = storey['cut'] if 'cut' in storey else storey['elev'] + CUT_OFFSET
     if storey.get('foundation'):
-        log(f"§FDN_PLAN storey={storey['name']!r} elev={storey['elev']:.4f} cut_z={cut_z:.3f} (half the lowest foundation wall top above the level, under the {CUT_OFFSET} m cut)")
+        log(f"§FDN_PLAN storey={storey['name']!r} elev={storey['elev']:.4f} cut_z={cut_z:.3f} by={storey['by']} walls_cut={storey['walls_cut']}/{storey['walls']} "
+            f"(STATED METHOD half the lowest foundation wall top above the level, under the {CUT_OFFSET} m cut; basis: every foundation wall reads as cut; YELLOW default)")
+        if storey['walls_cut'] < storey['walls']:
+            log(f"§FDN_PLAN_FALSIFIED storey={storey['name']!r} walls_cut={storey['walls_cut']}/{storey['walls']}: a foundation wall is not cut at {cut_z:.3f}")
     cut = run_section_cut(db_path, cut_z=cut_z)
     # §L1.5 P1: every element the cut plane cuts (section_cut CUT: minZ < cut_z < maxZ), whatever its storey
     cut = sorted([c for c in cut if c.category == 'CUT' and c.ifc_class in PLAN_CUT_CLASSES], key=lambda c: c.guid)
@@ -1335,11 +1338,14 @@ def fdn_plan(model):
     fw = [w for w in model['walls'] if w['storey'] == fnd and w['z1'] > st['elev']]
     if not fw:
         return None
+    # the cut height is a STATED METHOD (bim-ootb SPEC_SHEETS §10.12), basis: every foundation wall reads as cut; falsifier: walls_cut < walls (§FDN_PLAN_FALSIFIED)
     top = min(w['z1'] for w in fw)
-    cut = st['elev'] + min(CUT_OFFSET, (top - st['elev']) / 2)
-    if not any(w['z0'] < cut < w['z1'] for w in fw):
+    above = min(CUT_OFFSET, (top - st['elev']) / 2)
+    cut = st['elev'] + above
+    n_cut = sum(1 for w in fw if w['z0'] < cut < w['z1'])
+    if not n_cut:
         return None
-    return dict(st, cut=cut, foundation=True)
+    return dict(st, cut=cut, above=above, by='method', walls_cut=n_cut, walls=len(fw), foundation=True)
 
 
 def roof_storey(model):
