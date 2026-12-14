@@ -1,0 +1,45 @@
+═══ W-MIRROR — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=40 waitedMs=2290
+§MI SETUP clear ground 15,-15 page Shift+M handler=true
+§MI wall A §WALL commit rows=1 ms=97 gid=gesture-grp-197 ids=233 mode=line chain=open verify=true axis=[[14.999999557094734,-13.000000000000083],[20.00000044290526,-13.000000000000083]]
+§MI wall B §WALL commit rows=1 ms=92 gid=gesture-grp-198 ids=234 mode=line chain=open verify=true axis=[[20,-12.899999618530273],[20,-9.899999831404902]]
+§MI door source=44 §INSOPEN commit gid=gesture-grp-199 source=44 copy=#235 cut=#236 link=#237 target=#233 rot=90 centre=16.500,-13.000,1.043 void={"c1":[15.875000218992867,-13.100 copy=235 placement={"x":16.507530339474727,"y":-12.962825583486694,"z":0.002698807523935365,"rot":90}
+§MI SETUP A=233 B=234 door=235 hole=236 floor=238 roof=239 | §SLAB commit rows=1 ms=97 gid=gesture-grp-200 ids=238 mode=rect floor class=IfcS | §ROOF commit rows=1 ms=14 gid=gesture-grp-201 ids=239 mode=rect roof HIP_ROOF pi
+§MI PRE L Σ=4.357500369197574 union=4.357500369197572 volumes={"233":2.497500268040438,"234":1.8600001011571359,"238":1.499999852859537,"239":2.0207259188344384}
+§MI M1 armed=§MIRROR armed ids=233,234,238,239 — click two points of the mirror line (Escape cancels) | §MIRROR commit row=240 members=233,234,238,239 riders=[[235,7.499994,-7.499999,-90.000037]] line=[[21.999999223810235,-14.999999555978166],[24.000000088143587,-13.000000000000014]] ms=96 verify=true rows=[["GEOM_MIRROR","geom-grp-202"]] row={"line":[[21.999999223810235,-14.999999555978166],[24.000000088143587,-13.000000000000014]],"members":[233,234,238,239],"riders":[{"fid":235,"host":233,"dx":7.499994228138057,"dy":-7.499999134467366,"drot":-90.00003748161157}]}
+  ✅ M1 Shift+M + two clicks on 4 selected drawn elements = ONE GEOM_MIRROR row (members = the 4, riders = the door)  ["GEOM_MIRROR"]
+§MI M2 fid=233 verts pre=48 post=48 hausdorff=1.322e-6 vol pre=2.497500268040438 post=2.4975002680404415
+  ✅ M2 #233 mesh = its mesh before reflected about the line (Hausdorff ≤1e-5 m), B-rep volume equal (≤1e-9 rel)  hd=0.0000013216700068809497 vol rel=1.4225078268311833e-15
+§MI M2 fid=234 verts pre=24 post=24 hausdorff=1.230e-6 vol pre=1.8600001011571359 post=1.8600001011571337
+  ✅ M2 #234 mesh = its mesh before reflected about the line (Hausdorff ≤1e-5 m), B-rep volume equal (≤1e-9 rel)  hd=0.0000012303334097129884 vol rel=1.1937881335968412e-15
+§MI M2 fid=238 verts pre=24 post=24 hausdorff=1.151e-6 vol pre=1.499999852859537 post=1.499999852859537
+  ✅ M2 #238 mesh = its mesh before reflected about the line (Hausdorff ≤1e-5 m), B-rep volume equal (≤1e-9 rel)  hd=0.000001150954851831124 vol rel=0
+§MI M2 fid=239 verts pre=44 post=44 hausdorff=1.199e-6 vol pre=2.0207259188344384 post=2.0207259188344326
+  ✅ M2 #239 mesh = its mesh before reflected about the line (Hausdorff ≤1e-5 m), B-rep volume equal (≤1e-9 rel)  hd=0.0000011987684443389218 vol rel=2.8569731670392944e-15
+§MI M3 door box=[23.766494750976562,-21.201000213623047,2.841779433992997e-8,24.233495712280273,-19.798999786376953,2.0859999656677246] want=[23.76649424258229,-21.200999500840723,2.841779433992997e-8,24.23349516736814,-19.798999721768332,2.0859999656677246] err=7.127823238306519e-7 holeCentre=[23.999995181812203,-20.49999986914913] open=true offPre=[0.007529838975653291,0.03717490276658353] offPost=[0.03717394909226712,-0.007529913660992094] acrossWant=[0.03717490276657557,-2.4318986119413186e-8] alongMirror=[4.925851472432993e-9,0.00752983897565168] rider={"fid":235,"host":233,"dx":7.499994228138057,"dy":-7.499999134467366,"drot":-90.00003748161157}
+  ✅ M3 the door: box = the reflected box (≤1e-5 m) and the mirrored hole is open (a ray through its centre misses wall A)  err=7.127823238306519e-7 open=true
+  ✅ M3 the door keeps its swing side: the across-wall offset of its vertex centroid = the reflected one (≤1e-4)  {"across1":[0.03717394909226712,0],"acrossWant":[0.03717490276657557,-2.4318986119413186e-8]}
+  ✅ M3 the door keeps its hand: its along-wall offset is NOT the reflected one (a mesh is never reflected) but its opposite  {"along1":[0,-0.007529913660992094],"alongTrue":[4.925851472432993e-9,0.00752983897565168]}
+§MI M4 Σ=4.3575003691975756 union=4.357500369197573 before Σ=4.357500369197574 union=4.357500369197572 | §BONSAI §WALL-JOINS fold walls=2 joined=1 L=1 T=0 derived=2 keptStored=0 broken=0 skipped=0 ms=0
+  ✅ M4 the L stays joined: Σ and union of A, B unchanged (≤1e-6 rel), Σ = union, no broken join of A / B  {"sum":4.3575003691975756,"union":4.357500369197573,"brk":false}
+§MI M6 PAR fids=201 differ=0 [] | §BONSAI §FOLD-INCR changed=1 touched=5 rebuilt=1 removed=5 kept=196 ms=85 worker=1 wNew=4 wKept=18 wGone=0 outsideFold=4 regen[rebuilt=4 hits=41 tess=4 tessHits=18 seedBuilt=0 seedHits=18]
+  ✅ M6 incremental scene after the mirror = cold full replay (per fid)  0 of 201 differ
+§MI M7 {"products":{"Roof 239":{"volume":2.020725918834612,"box":[28.999994786405793,-21.500005253244602,2.7690598923241496,31.499996853660242,-18.000003346895923,3.721687772295338]},"Floor 238":{"volume":1.4999998528595382,"box":[25.499994226614376,-21.50000261360765,-0.2,27.999996569549822,-18.50000172892968,0]},"Wall 233":{"volume":2.497504562990677,"box":[23.899994200545407,-22.0000005964647,-9.189146332744258e-9,24.099997406015554,-16.900000022725013,3]},"Wall 234":{"volume":1.860000101157081,"box":[23.899997536851103,-17.100002116093187,0,27.099997705445602,-16.900000022725013,3]}},"statementsOurs":0,"first":["{'level': 'error', 'message': 'With attribute:\\n    <attribute PredefinedType?: <enumeration IfcWallTypeEnum: (MOVABLE, PARAPET, PARTITIONING, PLUMBINGWALL, SHEAR, SOLIDWALL, STANDARD, POLYGONAL, ELEM","{'level': 'error', 'message': 'With attribute:\\n    <attribute PredefinedType?: <enumeration IfcWallTypeEnum: (MOVABLE, PARAPET, PARTITIONING, PLUMBINGWALL, SHEAR, SOLIDWALL, STANDARD, POLYGONAL, ELEM"]} screen={"233":2.4975002680404415,"234":1.8600001011571337,"238":1.499999852859537,"239":2.0207259188344326} bad=[]
+  ✅ M7 IfcOpenShell reads the mirrored walls, floor and roof at their on-screen volumes and world boxes (≤1e-4), 0 statements on them  bad=[]
+§MI M5 Ctrl+Z differ=0 [] Ctrl+Y differ=0 []
+  ✅ M5 one Ctrl+Z → every fid identical to before the mirror; Ctrl+Y → identical to after  undo 0 redo 0
+§MI M8 nothing §MIRROR-REFUSE reason=nothing-selected ids= — select the drawn walls, floors or roofs to mirror, then Shift+M (nothing committed) rows=0
+  ✅ M8 Shift+M with nothing selected is refused nothing-selected, 0 rows  §MIRROR-REFUSE reason=nothing-selected ids= — select the drawn walls, floors or roofs to mirror, then Shift+M (nothing c
+§MI M8 opened-wall §MIRROR-REFUSE reason=not-drawn ids=1 — #1 is not a drawn wall, slab or roof (a mesh of the opened model is never mirrored) (nothing committed) rows=0
+  ✅ M8 an opened Duplex wall is refused not-drawn, 0 rows  §MIRROR-REFUSE reason=not-drawn ids=1 — #1 is not a drawn wall, slab or roof (a mesh of the opened model is never mirror
+§MI M8 one-point §MIRROR-REFUSE reason=line-too-short ids=238 — the two points of the mirror line are closer than 1 mm (nothing committed) rows=0
+  ✅ M8 two clicks on one point are refused line-too-short, 0 rows  §MIRROR-REFUSE reason=line-too-short ids=238 — the two points of the mirror line are closer than 1 mm (nothing committed
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-MIRROR n=6 kinds=6
+§NET-FAILLOG-KIND W-MIRROR x1 log: §FAMILY-CONVENTION loaded rows=2 refused=0
+§NET-FAILLOG-KIND W-MIRROR x1 log: §MIRROR-REFUSE reason=nothing-selected ids= — select the drawn walls, floors or roofs to mirror, then Shift+M (nothing committed)
+§NET-FAILLOG-KIND W-MIRROR x1 log: §FAMILY-RULE fid=1 hash=b6ddf8656fba6916 role=h kind=stretch level=SHAPE value=[0.273158,2.321842] basis=the one interior band whose crossing faces all run along the axis; sibling fa02b731d5c25f5a (h 
+§NET-FAILLOG-KIND W-MIRROR x1 log: §FAMILY-RULE fid=1 hash=b6ddf8656fba6916 role=h kind=kept level=SHAPE value=[0.273158,0.273158] basis=measured on the mesh (§0 bands); sibling fa02b731d5c25f5a (h 2.795): planes differ by 0.0211; sibl
+§NET-FAILLOG-KIND W-MIRROR x1 log: §MIRROR-REFUSE reason=not-drawn ids=1 — #1 is not a drawn wall, slab or roof (a mesh of the opened model is never mirrored) (nothing committed)
+§NET-FAILLOG-KIND W-MIRROR x1 log: §MIRROR-REFUSE reason=line-too-short ids=238 — the two points of the mirror line are closer than 1 mm (nothing committed)
+W-MIRROR: 16 PASS / 0 FAIL

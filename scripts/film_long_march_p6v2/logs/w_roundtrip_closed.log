@@ -1,0 +1,559 @@
+§INCONCLUSIVE RT PDF lap | the PDF2BIM reader reads only the house types it has rules for (modeller/pdf2dxf/types: low_cost_house*); a std2d sheet is not one, and the lane is PAUSED (prompts/PDF2BIM_VECTOR_PROBE.md ⏸)
+§DXF-FDN storey=Level 1 level=-1.25 no floor slab (a foundation plan: @BODYZ=footing, no slab edge, no section slab at the level) gaps_dropped=[GAP:slab_no_top,GAP:section_no_slab]
+§DXF-FOOTING storey=Level 1 footings=7 z=-1.55..-1.25 (@BODYZ=footing, S-FNDN outlines)
+§DXF-ROOF-WINDOW handle=A1 centre=1.376,-10.665 w=1.2245 sill=3.357 (above Level 3 3.1) h=0.1778 src=schedule (SPEC_SHEETS §10.16; body not placed: fills take wall voids)
+§DXF-ROOF-WINDOW handle=A2 centre=7.409,-7.135 w=1.2245 sill=3.357 (above Level 3 3.1) h=0.1778 src=schedule (SPEC_SHEETS §10.16; body not placed: fills take wall voids)
+§DXF-STAIR storey=Level 2 mark=(924.2,-5975.1) risers=16 rise_label=193.75 going=250 rise_model=193.75 walk_m=3.7724 start_m=0.0112 z=0..3.05 treads=15 top_riser=true verts=128 (§10.14 positioned, fill)
+§DXF-STAIR storey=Level 2 mark=(7875.8,-11824.9) risers=16 rise_label=193.75 going=250 rise_model=193.75 walk_m=3.7724 start_m=0.0112 z=0..3.05 treads=15 top_riser=true verts=128 (§10.14 positioned, fill)
+§RT_SET Duplex sheets=9 (plans 1:50, others 1:100) roles=plan,plan,plan,elev,elev,elev,elev,roof,section convert_ms=107 verdict=blocked blocking=36
+§RT_THICK_AT Duplex 1aj$VJZFn2TxepZUBcKpZw cut z 4.300 meets no solid of the original at station(s) 5.532,5.913 (an opening): measured at 5.532@5.566, 5.913@5.566 (station@z), both models
+§RT_THICK_AT Duplex 1aj$VJZFn2TxepZUBcKpvt cut z 4.300 meets no solid of the original at station(s) 2.887,3.268 (an opening): measured at 2.887@5.566, 3.268@5.566 (station@z), both models
+§RT_THICK_AT Duplex 2O2Fr$t4X7Zf8NOew3FKST cut z 1.200 meets no solid of the original at station(s) -9.535 (an opening): measured at -9.535@2.413 (station@z), both models
+§RT_THICK_AT Duplex 2O2Fr$t4X7Zf8NOew3FL8v cut z 4.306 meets no solid of the original at station(s) 6.816 (an opening): measured at 6.816@5.566 (station@z), both models
+§RT_THICK_AT Duplex 2O2Fr$t4X7Zf8NOew3FL96 cut z 4.300 meets no solid of the original at station(s) 6.909 (an opening): measured at 6.909@5.566 (station@z), both models
+§RT_THICK_AT Duplex 2O2Fr$t4X7Zf8NOew3FLJd cut z 4.300 meets no solid of the original at station(s) 1.891 (an opening): measured at 1.891@5.566 (station@z), both models
+§RT_THICK_AT Duplex 2O2Fr$t4X7Zf8NOew3FLOH cut z 4.300 meets no solid of the original at station(s) 6.600 (an opening): measured at 6.600@5.805 (station@z), both models
+§RT_THICK_AT Duplex 2O2Fr$t4X7Zf8NOew3FLQD cut z 4.300 meets no solid of the original at station(s) 2.200 (an opening): measured at 2.200@5.805 (station@z), both models
+§RT_THICK_AT Duplex 2O2Fr$t4X7Zf8NOew3FLTF cut z 4.306 meets no solid of the original at station(s) 1.984 (an opening): measured at 1.984@5.566 (station@z), both models
+§RT_THICK_AT Duplex 2O2Fr$t4X7Zf8NOew3FNau cut z 1.200 meets no solid of the original at station(s) -8.265 (an opening): measured at -8.265@2.413 (station@z), both models
+§RT_THICK_AT Duplex 2O2Fr$t4X7Zf8NOew3FNr2 cut z 1.200 meets no solid of the original at station(s) 2.096,4.191 (an opening): measured at 2.096@2.810, 4.191@2.810 (station@z), both models
+§RT_THICK_AT Duplex 2O2Fr$t4X7Zf8NOew3FNtn cut z 1.200 meets no solid of the original at station(s) 4.400,6.600 (an opening): measured at 4.400@2.810, 6.600@2.810 (station@z), both models
+§RT_WIDTH Duplex doors: 0 compared as the LEAF span vs the box - 2 x the door's head frame (no frame line on the plan), 14 as the drawn box (frame included) vs the box
+§RT_STAIR Duplex 1oKjKg9PD3fP1iIwXLh3lK plan_box_dev=0.000 base 0.000 vs 0.000 top 3.050 vs 3.050 re-imported 7.419,-11.825..8.333,-8.053 (handle 17C)
+§RT_STAIR Duplex 3KMJUyUe9DfQ2FOCd5ZoiN plan_box_dev=0.000 base 0.000 vs 0.000 top 3.050 vs 3.050 re-imported 0.467,-9.748..1.381,-5.975 (handle 17E)
+§RT_TABLE Duplex | class | original | re-imported | matched | max dev (m) | OUT-OF-SET | YELLOW | differences (tolerance: plan 0.00625 m, heights 0.0125 m)
+§RT_ROW Duplex | walls | 57 (43 on the set) | 127 pieces | 43 | 0.000 | 14 | 7 | 0
+§RT_ROW Duplex | doors | 14 (14 on the set) | 14 | 14 | 0.000 | 0 | 0 | 0
+§RT_ROW Duplex | windows | 24 (24 on the set) | 24 | 24 | 0.000 | 0 | 0 | 0
+§RT_ROW Duplex | slabs | 20 (6 on the set) | 6 bodies | 6 | 0.000 | 14 | 0 | 0
+§RT_ROW Duplex | roofs | 1 | 1 | 1 | 0.000 | 0 | 0 | 0
+§RT_ROW Duplex | grid lines | 7 | 7 | 7 | 0.000 | 0 | 0 | 0
+§RT_ROW Duplex | footings | 7 | 7 | 7 | 0.000 | 0 | 0 | 0
+§RT_ROW Duplex | levels | 3 | 3 | 3 | 0.000 | 0 | 0 | 0
+§RT_ROW Duplex | stairs | 2 | 2 | 2 | 0.000 | 0 | 0 | 0
+§RT_OUT Duplex walls: 0jf0rYHfX3RAB3bSIRjmmy (Roof, x-wall 8.800 x 0.417 m): storey 'Roof' has no wall plan in the set (std2d: §STOREY / roof storey; it is drawn only where the SECTION cuts it)
+§RT_OUT Duplex walls: 0jf0rYHfX3RAB3bSIRjmoa (Roof, x-wall 8.383 x 0.417 m): storey 'Roof' has no wall plan in the set (std2d: §STOREY / roof storey; it is drawn only where the SECTION cuts it)
+§RT_OUT Duplex walls: 0jf0rYHfX3RAB3bSIRjmpw (Roof, y-wall 17.383 x 0.417 m): storey 'Roof' has no wall plan in the set (std2d: §STOREY / roof storey; it is drawn only where the SECTION cuts it)
+§RT_OUT Duplex walls: 0jf0rYHfX3RAB3bSIRjmr1 (Roof, y-wall 16.966 x 0.417 m): storey 'Roof' has no wall plan in the set (std2d: §STOREY / roof storey; it is drawn only where the SECTION cuts it)
+§RT_OUT Duplex walls: 1aj$VJZFn2TxepZUBcKpee (Level 1, y-wall 3.475 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.612..3.100)
+§RT_OUT Duplex walls: 1aj$VJZFn2TxepZUBcKphf (Level 1, y-wall 3.475 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.612..3.100)
+§RT_OUT Duplex walls: 3Y4YRln2r91vflHcHE5ITm (Level 2, y-wall 1.135 x 0.054 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 5.712..6.000)
+§RT_OUT Duplex walls: 3Y4YRln2r91vflHcHE5ITn (Level 2, x-wall 1.083 x 0.054 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 5.712..6.000)
+§RT_OUT Duplex walls: 3Y4YRln2r91vflHcHE5ITp (Level 2, x-wall 1.083 x 0.054 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 5.712..6.000)
+§RT_OUT Duplex walls: 3Y4YRln2r91vflHcHE5ITs (Level 2, y-wall 1.135 x 0.054 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 5.712..6.000)
+§RT_OUT Duplex walls: 3Y4YRln2r91vflHcHE5IVI (Level 2, x-wall 1.083 x 0.054 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 5.712..6.000)
+§RT_OUT Duplex walls: 3Y4YRln2r91vflHcHE5IVJ (Level 2, y-wall 1.135 x 0.054 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 5.712..6.000)
+§RT_OUT Duplex walls: 3Y4YRln2r91vflHcHE5IVS (Level 2, x-wall 1.083 x 0.054 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 5.712..6.000)
+§RT_OUT Duplex walls: 3Y4YRln2r91vflHcHE5IVT (Level 2, y-wall 1.135 x 0.054 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 5.712..6.000)
+§RT_OUT Duplex slabs: 2OBrcmyk58NupXoVOHUt0F (Level 2, 6.340 m2, 0.013 m thick, top 3.113): a floor finish thinner than std2d SLAB_MIN_THICK 0.05 m, not drawn on the plan (std2d §D70 §SLAB_FINISH; the section draws its band where it cuts it, no plan outline)
+§RT_OUT Duplex slabs: 2OBrcmyk58NupXoVOHUt2f (Level 2, 6.340 m2, 0.013 m thick, top 3.113): a floor finish thinner than std2d SLAB_MIN_THICK 0.05 m, not drawn on the plan (std2d §D70 §SLAB_FINISH; the section draws its band where it cuts it, no plan outline)
+§RT_OUT Duplex slabs: 2OBrcmyk58NupXoVOHUt5W (Level 2, 11.590 m2, 0.019 m thick, top 3.119): a floor finish thinner than std2d SLAB_MIN_THICK 0.05 m, not drawn on the plan (std2d §D70 §SLAB_FINISH; the section draws its band where it cuts it, no plan outline)
+§RT_OUT Duplex slabs: 2OBrcmyk58NupXoVOHUt8F (Level 2, 23.171 m2, 0.019 m thick, top 3.119): a floor finish thinner than std2d SLAB_MIN_THICK 0.05 m, not drawn on the plan (std2d §D70 §SLAB_FINISH; the section draws its band where it cuts it, no plan outline)
+§RT_OUT Duplex slabs: 2OBrcmyk58NupXoVOHUt8s (Level 2, 11.590 m2, 0.019 m thick, top 3.119): a floor finish thinner than std2d SLAB_MIN_THICK 0.05 m, not drawn on the plan (std2d §D70 §SLAB_FINISH; the section draws its band where it cuts it, no plan outline)
+§RT_OUT Duplex slabs: 2OBrcmyk58NupXoVOHUtBP (Level 2, 23.231 m2, 0.019 m thick, top 3.119): a floor finish thinner than std2d SLAB_MIN_THICK 0.05 m, not drawn on the plan (std2d §D70 §SLAB_FINISH; the section draws its band where it cuts it, no plan outline)
+§RT_OUT Duplex slabs: 2OBrcmyk58NupXoVOHUtC0 (Level 2, 23.171 m2, 0.019 m thick, top 3.119): a floor finish thinner than std2d SLAB_MIN_THICK 0.05 m, not drawn on the plan (std2d §D70 §SLAB_FINISH; the section draws its band where it cuts it, no plan outline)
+§RT_OUT Duplex slabs: 2OBrcmyk58NupXoVOHUtDX (Level 2, 23.171 m2, 0.019 m thick, top 3.119): a floor finish thinner than std2d SLAB_MIN_THICK 0.05 m, not drawn on the plan (std2d §D70 §SLAB_FINISH; the section draws its band where it cuts it, no plan outline)
+§RT_OUT Duplex slabs: 2OBrcmyk58NupXoVOHUten (Level 1, 12.954 m2, 0.013 m thick, top 0.013): a floor finish thinner than std2d SLAB_MIN_THICK 0.05 m, not drawn on the plan (std2d §D70 §SLAB_FINISH; the section draws its band where it cuts it, no plan outline)
+§RT_OUT Duplex slabs: 2OBrcmyk58NupXoVOHUtgP (Level 1, 74.148 m2, 0.019 m thick, top 0.019): a floor finish thinner than std2d SLAB_MIN_THICK 0.05 m, not drawn on the plan (std2d §D70 §SLAB_FINISH; the section draws its band where it cuts it, no plan outline)
+§RT_OUT Duplex slabs: 2OBrcmyk58NupXoVOHUtjR (Level 1, 3.161 m2, 0.013 m thick, top 0.013): a floor finish thinner than std2d SLAB_MIN_THICK 0.05 m, not drawn on the plan (std2d §D70 §SLAB_FINISH; the section draws its band where it cuts it, no plan outline)
+§RT_OUT Duplex slabs: 2OBrcmyk58NupXoVOHUtju (Level 1, 3.161 m2, 0.013 m thick, top 0.013): a floor finish thinner than std2d SLAB_MIN_THICK 0.05 m, not drawn on the plan (std2d §D70 §SLAB_FINISH; the section draws its band where it cuts it, no plan outline)
+§RT_OUT Duplex slabs: 2OBrcmyk58NupXoVOHUtoa (Level 1, 12.954 m2, 0.013 m thick, top 0.013): a floor finish thinner than std2d SLAB_MIN_THICK 0.05 m, not drawn on the plan (std2d §D70 §SLAB_FINISH; the section draws its band where it cuts it, no plan outline)
+§RT_OUT Duplex slabs: 2OBrcmyk58NupXoVOHUtxr (Level 1, 74.148 m2, 0.019 m thick, top 0.019): a floor finish thinner than std2d SLAB_MIN_THICK 0.05 m, not drawn on the plan (std2d §D70 §SLAB_FINISH; the section draws its band where it cuts it, no plan outline)
+§RT_OUT_OF_SET Duplex IfcBeam x8, IfcCovering x13, IfcFurnishingElement x61, IfcRailing x4, IfcSpace x21 (reason: std2d.js loadModel reads only IfcWall IfcWallStandardCase IfcDoor IfcWindow IfcSlab IfcRoof IfcFooting IfcColumn IfcOpeningElement IfcStair IfcStairFlight: furniture, spaces, coverings, MEP, beams, railings are not on the architectural set)
+§RT_YELLOW Duplex openings_from_defaults=7 default_doors=0 total=7
+§PASS RT Duplex walls | the re-imported walls differ from the original (count, position, size or height beyond the drawing's tolerance) | 43/43 matched, re-imported 127 pieces, max dev 0.000 m
+§PASS RT Duplex doors | the re-imported doors differ from the original (count, position, size or height beyond the drawing's tolerance) | 14/14 matched, re-imported 14, max dev 0.000 m
+§PASS RT Duplex windows | the re-imported windows differ from the original (count, position, size or height beyond the drawing's tolerance) | 24/24 matched, re-imported 24, max dev 0.000 m
+§PASS RT Duplex slabs | the re-imported slabs differ from the original (count, position, size or height beyond the drawing's tolerance) | 6/6 matched, re-imported 6 bodies, max dev 0.000 m
+§PASS RT Duplex roofs | the re-imported roofs differ from the original (count, position, size or height beyond the drawing's tolerance) | 1/1 matched, re-imported 1, max dev 0.000 m
+§PASS RT Duplex grid lines | the re-imported grid lines differ from the original (count, position, size or height beyond the drawing's tolerance) | 7/7 matched, re-imported 7, max dev 0.000 m
+§PASS RT Duplex footings | the re-imported footings differ from the original (count, position, size or height beyond the drawing's tolerance) | 7/7 matched, re-imported 7, max dev 0.000 m
+§PASS RT Duplex levels | the re-imported levels differ from the original (count, position, size or height beyond the drawing's tolerance) | 3/3 matched, re-imported 3, max dev 0.000 m
+§PASS RT Duplex stairs | the re-imported stairs differ from the original (count, position, size or height beyond the drawing's tolerance) | 2/2 matched, re-imported 2, max dev 0.000 m
+§PASS RT Duplex lap-2 grid | the round-tripped model derives another grid than the original (the sheets lose the facts the grid rule reads) | original x=[1@0.208,2@4.400,3@8.591] y=[A@-17.591,B@-9.972,C@-7.829,D@-0.208] round-tripped x=[1@0.208,2@4.400,3@8.591] y=[A@-17.591,B@-9.972,C@-7.829,D@-0.208]
+§RT_LAP2 Duplex ifc_bytes=95253 seeded=143 elements=143 views=9 grid_x=[1@0.208,2@4.400,3@8.591] grid_y=[A@-17.591,B@-9.972,C@-7.829,D@-0.208] (original x=[1@0.208,2@4.400,3@8.591] y=[A@-17.591,B@-9.972,C@-7.829,D@-0.208])
+  §RT wall=1P1S0YqvIACk1WRUAAAAAa storey='Level 2' moved +0.5 m in X; candidates=25; §WALL guid=1P1S0YqvIACk1WRUAAAAAa storey='Level 2' axis=x=2.5380 len=3.583 bear=False ext=False pset_lb=False stacked=No
+§PASS RT Duplex second lap | an edit changes more than the edited element on the sheet, or the edited element does not move 500/scale mm | wall_entities_moved=2 (500/50 = 10.00 mm in x) unchanged=894 other_changed=0 wrong=0 pdf_paths_removed=1 added=1 wall_paths=1
+§DXF-DOOR-BOX door=B86 candidates=2 gaps=y:1.83,y:21.43496 width=1.83 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B8A candidates=2 gaps=y:1.83,y:21.43496 width=1.83 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B8E candidates=2 gaps=y:3.87,y:1.8 width=1.8 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B92 candidates=2 gaps=y:1.077,y:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B96 candidates=2 gaps=y:8.1204,x:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=BC0 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 13.936..14.06
+§DXF-DOOR-BOX door=BE0 candidates=2 gaps=y:14.74,x:0.91499 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=BF0 candidates=2 gaps=y:7.322,x:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=C06 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 15.84..15.964
+§DXF-DOOR-BOX door=C44 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 38.826..38.95
+§DXF-DOOR-BOX door=C62 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 42.156..42.28
+§DXF-DOOR-BOX door=C6A candidates=2 gaps=x:0.915,y:7.322 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=C70 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 43.99..44.114
+§DXF-DOOR-BOX door=CA6 layered wall: jambs 1/1 pieces, gap 1.73 = width 1.73 band -38.666..-38.284
+§DXF-DOOR-BOX door=CAA candidates=2 gaps=y:0.915,y:15.82635 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=CAE candidates=2 gaps=y:3.87,y:1.8 width=1.8 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B86 candidates=2 gaps=y:1.83,y:21.43496 width=1.83 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B8A candidates=2 gaps=y:1.83,y:21.43496 width=1.83 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B8E candidates=2 gaps=y:3.87,y:1.8 width=1.8 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B92 candidates=2 gaps=y:1.077,y:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B96 candidates=2 gaps=y:8.1204,x:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=BC0 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 13.936..14.06
+§DXF-DOOR-BOX door=BE0 candidates=2 gaps=y:14.74,x:0.91499 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=BF0 candidates=2 gaps=y:7.322,x:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=C06 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 15.84..15.964
+§DXF-DOOR-BOX door=C44 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 38.826..38.95
+§DXF-DOOR-BOX door=C62 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 42.156..42.28
+§DXF-DOOR-BOX door=C6A candidates=2 gaps=x:0.915,y:7.322 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=C70 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 43.99..44.114
+§DXF-DOOR-BOX door=CA6 layered wall: jambs 1/1 pieces, gap 1.73 = width 1.73 band -38.666..-38.284
+§DXF-DOOR-BOX door=CAA candidates=2 gaps=y:0.915,y:15.82635 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=CAE candidates=2 gaps=y:3.87,y:1.8 width=1.8 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B86 candidates=2 gaps=y:1.83,y:21.43496 width=1.83 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B8A candidates=2 gaps=y:1.83,y:21.43496 width=1.83 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B8E candidates=2 gaps=y:3.87,y:1.8 width=1.8 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B92 candidates=2 gaps=y:1.077,y:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B96 candidates=2 gaps=y:8.1204,x:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=BC0 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 13.936..14.06
+§DXF-DOOR-BOX door=BE0 candidates=2 gaps=y:14.74,x:0.91499 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=BF0 candidates=2 gaps=y:7.322,x:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=C06 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 15.84..15.964
+§DXF-DOOR-BOX door=C44 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 38.826..38.95
+§DXF-DOOR-BOX door=C62 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 42.156..42.28
+§DXF-DOOR-BOX door=C6A candidates=2 gaps=x:0.915,y:7.322 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=C70 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 43.99..44.114
+§DXF-DOOR-BOX door=CA6 layered wall: jambs 1/1 pieces, gap 1.73 = width 1.73 band -38.666..-38.284
+§DXF-DOOR-BOX door=CAA candidates=2 gaps=y:0.915,y:15.82635 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=CAE candidates=2 gaps=y:3.87,y:1.8 width=1.8 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=847 candidates=2 gaps=x:0.915,y:16.38592 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=881 candidates=2 gaps=x:31.504,x:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=847 candidates=2 gaps=x:0.915,y:16.38592 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=881 candidates=2 gaps=x:31.504,x:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=847 candidates=2 gaps=x:0.915,y:16.38592 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=881 candidates=2 gaps=x:31.504,x:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B86 candidates=2 gaps=y:1.83,y:21.43496 width=1.83 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B8A candidates=2 gaps=y:1.83,y:21.43496 width=1.83 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B8E candidates=2 gaps=y:3.87,y:1.8 width=1.8 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B92 candidates=2 gaps=y:1.077,y:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B96 candidates=2 gaps=y:8.1204,x:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=BC0 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 13.936..14.06
+§DXF-DOOR-BOX door=BE0 candidates=2 gaps=y:14.74,x:0.91499 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=BF0 candidates=2 gaps=y:7.322,x:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=C06 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 15.84..15.964
+§DXF-DOOR-BOX door=C44 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 38.826..38.95
+§DXF-DOOR-BOX door=C62 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 42.156..42.28
+§DXF-DOOR-BOX door=C6A candidates=2 gaps=x:0.915,y:7.322 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=C70 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 43.99..44.114
+§DXF-DOOR-BOX door=CA6 layered wall: jambs 1/1 pieces, gap 1.73 = width 1.73 band -38.666..-38.284
+§DXF-DOOR-BOX door=CAA candidates=2 gaps=y:0.915,y:15.82635 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=CAE candidates=2 gaps=y:3.87,y:1.8 width=1.8 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B86 candidates=2 gaps=y:1.83,y:21.43496 width=1.83 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B8A candidates=2 gaps=y:1.83,y:21.43496 width=1.83 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B8E candidates=2 gaps=y:3.87,y:1.8 width=1.8 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B92 candidates=2 gaps=y:1.077,y:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B96 candidates=2 gaps=y:8.1204,x:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=BC0 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 13.936..14.06
+§DXF-DOOR-BOX door=BE0 candidates=2 gaps=y:14.74,x:0.91499 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=BF0 candidates=2 gaps=y:7.322,x:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=C06 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 15.84..15.964
+§DXF-DOOR-BOX door=C44 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 38.826..38.95
+§DXF-DOOR-BOX door=C62 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 42.156..42.28
+§DXF-DOOR-BOX door=C6A candidates=2 gaps=x:0.915,y:7.322 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=C70 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 43.99..44.114
+§DXF-DOOR-BOX door=CA6 layered wall: jambs 1/1 pieces, gap 1.73 = width 1.73 band -38.666..-38.284
+§DXF-DOOR-BOX door=CAA candidates=2 gaps=y:0.915,y:15.82635 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=CAE candidates=2 gaps=y:3.87,y:1.8 width=1.8 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B86 candidates=2 gaps=y:1.83,y:21.43496 width=1.83 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B8A candidates=2 gaps=y:1.83,y:21.43496 width=1.83 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B8E candidates=2 gaps=y:3.87,y:1.8 width=1.8 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B92 candidates=2 gaps=y:1.077,y:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B96 candidates=2 gaps=y:8.1204,x:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=BC0 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 13.936..14.06
+§DXF-DOOR-BOX door=BE0 candidates=2 gaps=y:14.74,x:0.91499 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=BF0 candidates=2 gaps=y:7.322,x:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=C06 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 15.84..15.964
+§DXF-DOOR-BOX door=C44 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 38.826..38.95
+§DXF-DOOR-BOX door=C62 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 42.156..42.28
+§DXF-DOOR-BOX door=C6A candidates=2 gaps=x:0.915,y:7.322 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=C70 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 43.99..44.114
+§DXF-DOOR-BOX door=CA6 layered wall: jambs 1/1 pieces, gap 1.73 = width 1.73 band -38.666..-38.284
+§DXF-DOOR-BOX door=CAA candidates=2 gaps=y:0.915,y:15.82635 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=CAE candidates=2 gaps=y:3.87,y:1.8 width=1.8 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=847 candidates=2 gaps=x:0.915,y:16.38592 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=881 candidates=2 gaps=x:31.504,x:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=847 candidates=2 gaps=x:0.915,y:16.38592 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=881 candidates=2 gaps=x:31.504,x:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=847 candidates=2 gaps=x:0.915,y:16.38592 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=881 candidates=2 gaps=x:31.504,x:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B86 candidates=2 gaps=y:1.83,y:21.43496 width=1.83 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B8A candidates=2 gaps=y:1.83,y:21.43496 width=1.83 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B8E candidates=2 gaps=y:3.87,y:1.8 width=1.8 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B92 candidates=2 gaps=y:1.077,y:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=B96 candidates=2 gaps=y:8.1204,x:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=BC0 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 13.936..14.06
+§DXF-DOOR-BOX door=BE0 candidates=2 gaps=y:14.74,x:0.91499 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=BF0 candidates=2 gaps=y:7.322,x:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=C06 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 15.84..15.964
+§DXF-DOOR-BOX door=C44 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 38.826..38.95
+§DXF-DOOR-BOX door=C62 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 42.156..42.28
+§DXF-DOOR-BOX door=C6A candidates=2 gaps=x:0.915,y:7.322 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=C70 layered wall: jambs 1/1 pieces, gap 0.915 = width 0.915 band 43.99..44.114
+§DXF-DOOR-BOX door=CA6 layered wall: jambs 1/1 pieces, gap 1.73 = width 1.73 band -38.666..-38.284
+§DXF-DOOR-BOX door=CAA candidates=2 gaps=y:0.915,y:15.82635 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=CAE candidates=2 gaps=y:3.87,y:1.8 width=1.8 fit=1 (the gap the closed leaf spans)
+§DXF-TAG-COINCIDENT text=M_Curtain Wall Sgl Glass [901.0x2325.0 S50.0 F0.0] doors=2 handles=B7C,CA4 (one drawn door repeated: the tag names each)
+§DXF-TAG-COINCIDENT text=M_Curtain Wall Sgl Glass [899.5x2325.0 S50.0 F0.0] doors=2 handles=B7A,CAC (one drawn door repeated: the tag names each)
+§DXF-TAG-COINCIDENT text=M_Curtain Wall Dbl Glass doors=2 handles=B8E,CAE (one drawn door repeated: the tag names each)
+§DXF-WALL-BEHIND handle=8AE part=0 face=minY span=-19.949..-19.682 rect=A5@0..5.027 (a nearer piece covers its span: not its rectangle)
+§DXF-DOOR-BOX door=847 candidates=2 gaps=x:0.915,y:16.38592 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-DOOR-BOX door=881 candidates=2 gaps=x:31.504,x:0.915 width=0.915 fit=1 (the gap the closed leaf spans)
+§DXF-WALL-BEHIND handle=A0 part=0 face=maxX span=35.71749..35.98449 rect=A1@9.25..10.60083 (a nearer piece covers its span: not its rectangle)
+§DXF-WALL-BEHIND handle=A4 part=0 face=maxX span=27.40551..27.67251 rect=A2@9.25..10.60083 (a nearer piece covers its span: not its rectangle)
+§DXF-WALL-BEHIND handle=B6 part=0 face=maxX span=35.71749..35.98449 rect=A1@9.25..10.60083 (a nearer piece covers its span: not its rectangle)
+§DXF-WALL-BEHIND handle=B8 part=0 face=maxX span=35.71749..35.98449 rect=A1@9.25..10.60083 (a nearer piece covers its span: not its rectangle)
+§DXF-WALL-BEHIND handle=BA part=0 face=maxX span=35.71749..35.98449 rect=A1@9.25..10.60083 (a nearer piece covers its span: not its rectangle)
+§DXF-WALL-BEHIND handle=BE part=0 face=maxX span=27.40601..27.67301 rect=A2@9.25..10.60083 (a nearer piece covers its span: not its rectangle)
+§DXF-WALL-BEHIND handle=C0 part=0 face=maxX span=27.40601..27.67301 rect=A2@9.25..10.60083 (a nearer piece covers its span: not its rectangle)
+§DXF-WALL-BEHIND handle=C2 part=0 face=maxX span=27.40601..27.67301 rect=A2@9.25..10.60083 (a nearer piece covers its span: not its rectangle)
+§DXF-VOID storey=Level 1 mark=(-42928.5,-246.5) gap=2.044 sill=0 h=2.8 (8E4,8E0) (@VOID, §10.24)
+§DXF-VOID storey=Level 1 mark=(-42385.1,13948.7) gap=0.29845 sill=0.36 h=1.362 (274,274) (@VOID, §10.24)
+§DXF-VOID storey=Level 1 mark=(-41199.1,24272.7) gap=0.29845 sill=0.36 h=1.362 (DA,DA) (@VOID, §10.24)
+§DXF-VOID storey=Level 1 mark=(-40524.3,38988.3) gap=0.29845 sill=0.36 h=1.362 (533,533) (@VOID, §10.24)
+§DXF-VOID storey=Level 1 mark=(-40524.3,55113.1) gap=0.29846 sill=0.056 h=1.362 (87E,87E) (@VOID, §10.24)
+§DXF-VOID storey=Level 1 mark=(-37674.9,38838.7) gap=0.29845 sill=0.36 h=1.362 (9A4,9A4) (@VOID, §10.24)
+§DXF-VOID storey=Level 1 mark=(-36912.3,12809.1) gap=0.29845 sill=0.36 h=1.362 (6B8,6B8) (@VOID, §10.24)
+§DXF-VOID storey=Level 1 mark=(-36557.7,12789.1) gap=0.29845 sill=0.36 h=1.362 (6B6,6B6) (@VOID, §10.24)
+§DXF-VOID storey=Level 1 mark=(-29051.3,12042) gap=0.915 sill=1 h=1 (66E,67A) (@VOID, §10.24)
+§DXF-VOID storey=Level 1 mark=(-22268.7,39015.1) gap=0.29845 sill=0.36 h=1.362 (8FC,8FC) (@VOID, §10.24)
+§DXF-VOID storey=Level 1 mark=(-17467.49,34807) gap=5.13102 sill=0 h=3 (193,195) (@VOID, §10.24)
+§DXF-VOID storey=Level 1 mark=(-17290.9,44101.3) gap=0.29844 sill=0.36 h=1.362 (724,724) (@VOID, §10.24)
+§DXF-VOID storey=Level 1 mark=(-17197.9,50215.7) gap=0.29845 sill=0.36 h=1.362 (8BE,8BE) (@VOID, §10.24)
+§DXF-VOID storey=Level 1 mark=(-16587.6,27583.9) gap=0.9144 sill=0 h=2.134 (7AA,7A8) (@VOID, §10.24)
+§DXF-VOID storey=Level 1 mark=(-13419.1,42168.7) gap=0.29845 sill=0.36 h=1.362 (708,708) (@VOID, §10.24)
+§DXF-VOID storey=Level 1 mark=(-6504.9,15951.3) gap=0.29845 sill=0.36 h=1.362 (766,766) (@VOID, §10.24)
+§DXF-VOID storey=Level 1 mark=(-5825.08,21557.3) gap=0.29845 sill=0.36 h=1.362 (7C8,7C8) (@VOID, §10.24)
+§DXF-VOID storey=Level 1 mark=(-217.3,26400.9) gap=0.29845 sill=0.36 h=1.362 (798,796) (@VOID, §10.24)
+§DXF-VOID storey=Level 2 mark=(-42998.7,12839.33) gap=0.29845 sill=0.36 h=1.362 (6B3,6B3) (@VOID, §10.24)
+§DXF-VOID storey=Level 2 mark=(-31498.7,41231.65) gap=0.29845 sill=0.36 h=1.362 (1C7,1C7) (@VOID, §10.24)
+§DXF-VOID storey=Level 2 mark=(-27137.3,40296.65) gap=0.29845 sill=0.36 h=1.362 (753,753) (@VOID, §10.24)
+§DXF-VOID storey=Level 2 mark=(-21869.1,46816.44) gap=0.915 sill=0 h=2.4 (42A,432) (@VOID, §10.24)
+§DXF-VOID storey=Level 2 mark=(-20277.3,36019.54) gap=0.29845 sill=0.36 h=1.362 (4F9,4F9) (@VOID, §10.24)
+§DXF-VOID storey=Level 2 mark=(-20277.3,40749.54) gap=0.29845 sill=0.36 h=1.362 (747,745) (@VOID, §10.24)
+§DXF-VOID storey=Level 2 mark=(-18459.1,46816.44) gap=0.915 sill=0 h=2.4 (432,434) (@VOID, §10.24)
+§DXF-VOID storey=Level 2 mark=(-16587.6,27583.9) gap=0.9144 sill=0 h=2.134 (559,557) (@VOID, §10.24)
+§DXF-VOID storey=Level 2 mark=(-15049.1,46816.44) gap=0.915 sill=0 h=2.4 (434,436) (@VOID, §10.24)
+§DXF-VOID storey=Level 2 mark=(-11646.29,46816.44) gap=0.90062 sill=0 h=2.4 (436,438) (@VOID, §10.24)
+§DXF-VOID storey=Level 2 mark=(-8238.3,46816.44) gap=0.9166 sill=0 h=2.4 (438,43A) (@VOID, §10.24)
+§DXF-VOID storey=Level 2 mark=(-7237.3,22146.14) gap=0.29845 sill=0.36 h=1.362 (6EB,6EB) (@VOID, §10.24)
+§DXF-VOID storey=Level 2 mark=(-6882.7,20971.93) gap=0.29845 sill=0.36 h=1.362 (6E9,6E9) (@VOID, §10.24)
+§DXF-VOID storey=Level 2 mark=(-4836.29,46816.44) gap=0.90062 sill=0 h=2.4 (43A,43C) (@VOID, §10.24)
+§DXF-VOID storey=Level 2 mark=(-1974.9,14627.14) gap=0.29846 sill=0.36 h=1.362 (5D5,5D5) (@VOID, §10.24)
+§DXF-VOID storey=Level 3 mark=(-29991.5,27539.51) gap=6.905 sill=1.067 h=1.8 (C0,C2) (@VOID, §10.24)
+§DXF-VOID storey=Level 3 mark=(-29991.5,35850.99) gap=6.905 sill=1.067 h=1.8 (B8,BA) (@VOID, §10.24)
+§DXF-VOID storey=Level 3 mark=(-24405,27539.51) gap=3.89 sill=1.067 h=1.8 (C2,BE) (@VOID, §10.24)
+§DXF-VOID storey=Level 3 mark=(-24405,35850.99) gap=3.89 sill=1.067 h=1.8 (BA,B6) (@VOID, §10.24)
+§DXF-LANDING storey=Level 1 mark=(-36950,55409.44) ring=B68 z=2.059..2.109 area_m2=2.668 (@LANDING, §10.22)
+§DXF-LANDING storey=Level 1 mark=(-16662.5,41531) ring=B69 z=2.059..2.109 area_m2=2.97275 (@LANDING, §10.22)
+§DXF-LANDING storey=Level 1 mark=(-12299,11463) ring=B67 z=2.059..2.109 area_m2=2.6289 (@LANDING, §10.22)
+§DXF-STAIR storey=Level 1 mark=(-37560,54834.44) risers=14 rise_label=175.77 going=280 rise_model=175.77 walk_m=3.6525 start_m=0.00625 z=2.059..4.52 treads=13 top_riser=true verts=112 (§10.14 positioned, fill)
+§DXF-STAIR storey=Level 1 mark=(-36340,51754.44) risers=12 rise_label=175.77 going=280 rise_model=175.77 walk_m=3.0925 start_m=0.00625 z=0..2.059 treads=11 top_riser=true verts=96 (§10.14 positioned, fill)
+§DXF-STAIR storey=Level 1 mark=(-17405,37876) risers=12 rise_label=175.77 going=280 rise_model=175.77 walk_m=3.0925 start_m=0.00625 z=0..2.059 treads=11 top_riser=true verts=96 (§10.14 positioned, fill)
+§DXF-STAIR storey=Level 1 mark=(-15954,12081) risers=12 rise_label=175.77 going=280 rise_model=175.77 walk_m=3.0925 start_m=0.00625 z=0..2.059 treads=11 top_riser=true verts=96 (§10.14 positioned, fill)
+§DXF-STAIR storey=Level 1 mark=(-15920,40956) risers=14 rise_label=175.77 going=280 rise_model=175.77 walk_m=3.6525 start_m=0.00625 z=2.059..4.52 treads=13 top_riser=true verts=112 (§10.14 positioned, fill)
+§DXF-STAIR storey=Level 1 mark=(-12874,10845) risers=14 rise_label=175.77 going=280 rise_model=175.77 walk_m=3.6525 start_m=0.00625 z=2.059..4.52 treads=13 top_riser=true verts=112 (§10.14 positioned, fill)
+§RT_SET Clinic sheets=9 (plans 1:50, others 1:100) roles=plan,plan,plan,elev,elev,elev,elev,roof,section convert_ms=2661 verdict=blocked blocking=333
+§RT_THICK_AT Clinic 0$T_kKFfj6eQu9LjJc1L4V cut z 1.200 meets no solid of the original at station(s) 46.477 (an opening): measured at 46.477@3.833 (station@z), both models
+§RT_THICK_AT Clinic 0ClPCUC7jCQRnj1dhupHgw cut z 5.770 meets no solid of the original at station(s) -31.115,-30.745 (an opening): measured at -31.115@7.609, -30.745@7.609 (station@z), both models
+§RT_THICK_AT Clinic 0ClPCUC7jCQRnj1dhupHkw cut z 5.770 meets no solid of the original at station(s) -28.045,-27.598 (an opening): measured at -28.045@7.609, -27.598@7.609 (station@z), both models
+§RT_THICK_AT Clinic 0ayGa9swL6Jvmb9DQx3xNk cut z 10.450 meets no solid of the original at station(s) 29.251,31.828,34.406 (an opening): measured at 29.251@9.843, 31.828@9.843, 34.406@9.843 (station@z), both models
+§RT_THICK_AT Clinic 0bk1ZfURb7DB4FOIglu73X cut z 1.200 meets no solid of the original at station(s) -45.802 (an opening): measured at -45.802@3.301 (station@z), both models
+§RT_THICK_AT Clinic 0bpfxAz3XBrAx$RjFuHwuL cut z 5.770 meets no solid of the original at station(s) -13.558,-12.032,-10.507 (an opening): measured at -13.558@8.059, -12.032@8.059, -10.507@8.059 (station@z), both models
+§RT_THICK_AT Clinic 0otfaO0qPDAhynjJ6DnL_y cut z 1.200 meets no solid of the original at station(s) 14.685 (an opening): measured at 14.685@3.605 (station@z), both models
+§RT_THICK_AT Clinic 0tIhQ6hmz02e5gznEed4Ci cut z 1.200 meets no solid of the original at station(s) 26.288,26.530,26.773 (an opening): measured at 26.288@3.301, 26.530@3.301, 26.773@3.301 (station@z), both models
+§RT_THICK_AT Clinic 0tIhQ6hmz02e5gznEed4N9 cut z 1.200 meets no solid of the original at station(s) -43.722,-42.304 (an opening): measured at -43.722@3.301, -42.304@3.301 (station@z), both models
+§RT_THICK_AT Clinic 0tIhQ6hmz02e5gznEed55U cut z 1.200 meets no solid of the original at station(s) -18.064,-14.937 (an opening): measured at -18.064@3.734, -14.937@3.734 (station@z), both models
+§RT_THICK_AT Clinic 0ztdC3L1HAzhbhMHypqcD5 cut z 1.200 meets no solid of the original at station(s) -40.003,-39.575 (an opening): measured at -40.003@3.301, -39.575@3.301 (station@z), both models
+§RT_THICK_AT Clinic 0ztdC3L1HAzhbhMHypqcSl cut z 1.200 meets no solid of the original at station(s) 6.981 (an opening): measured at 6.981@3.301 (station@z), both models
+§RT_THICK_AT Clinic 197mqEVor8ZRDjVbXCppnN cut z 5.770 meets no solid of the original at station(s) 43.939 (an opening): measured at 43.939@7.926 (station@z), both models
+§RT_THICK_AT Clinic 1byTDaqS91rBnWJlv$n$0l cut z 1.200 meets no solid of the original at station(s) -40.003,-39.575 (an opening): measured at -40.003@3.301, -39.575@3.301 (station@z), both models
+§RT_THICK_AT Clinic 1byTDaqS91rBnWJlv$n$IO cut z 1.200 meets no solid of the original at station(s) -41.254 (an opening): measured at -41.254@3.301 (station@z), both models
+§RT_THICK_AT Clinic 1byTDaqS91rBnWJlv$n$kI cut z 1.200 meets no solid of the original at station(s) 10.710,11.133 (an opening): measured at 10.710@3.301, 11.133@3.301 (station@z), both models
+§RT_THICK_AT Clinic 1byTDaqS91rBnWJlv$n_yW cut z 1.200 meets no solid of the original at station(s) -25.225,-24.797 (an opening): measured at -25.225@3.301, -24.797@3.301 (station@z), both models
+§RT_THICK_AT Clinic 1byTDaqS91rBnWJlv$nm2B cut z 1.200 meets no solid of the original at station(s) -2.815,-2.387 (an opening): measured at -2.815@3.301, -2.387@3.301 (station@z), both models
+§RT_THICK_AT Clinic 1byTDaqS91rBnWJlv$nm7d cut z 1.200 meets no solid of the original at station(s) -8.435,-8.007 (an opening): measured at -8.435@3.301, -8.007@3.301 (station@z), both models
+§RT_THICK_AT Clinic 1byTDaqS91rBnWJlv$nnCv cut z 1.200 meets no solid of the original at station(s) -25.225,-24.797 (an opening): measured at -25.225@3.301, -24.797@3.301 (station@z), both models
+§RT_THICK_AT Clinic 2$JMvrgrHFRuiT5gJ_sd8v cut z 10.450 meets no solid of the original at station(s) -34.192,-29.558,-24.924 (an opening): measured at -34.192@9.784, -29.558@9.784, -24.924@9.784 (station@z), both models
+§RT_THICK_AT Clinic 2d8HbdSu9Fr9Na0iagzMM0 cut z 5.770 meets no solid of the original at station(s) -24.528 (an opening): measured at -24.528@7.926 (station@z), both models
+§RT_THICK_AT Clinic 2d8HbdSu9Fr9Na0iagzMb4 cut z 5.770 meets no solid of the original at station(s) -42.462 (an opening): measured at -42.462@7.926 (station@z), both models
+§RT_THICK_AT Clinic 2d8HbdSu9Fr9Na0iagzNLT cut z 5.770 meets no solid of the original at station(s) -21.020 (an opening): measured at -21.020@7.926 (station@z), both models
+§RT_THICK_AT Clinic 2j55VthSj3Lu0J6fyrpG5t cut z 10.450 meets no solid of the original at station(s) -34.192,-29.558,-24.924 (an opening): measured at -34.192@9.784, -29.558@9.784, -24.924@9.784 (station@z), both models
+§RT_THICK_AT Clinic 2j55VthSj3Lu0J6fyrpGQy cut z 10.450 meets no solid of the original at station(s) 27.449 (an opening): measured at 27.449@11.535 (station@z), both models
+§RT_THICK_AT Clinic 2j55VthSj3Lu0J6fyrpGR8 cut z 9.328 meets no solid of the original at station(s) 27.796,28.053,28.310 (an opening): measured at 27.796@8.653, 28.053@8.653, 28.310@8.653 (station@z), both models
+§RT_THICK_AT Clinic 2j55VthSj3Lu0J6fyrpHlW cut z 5.770 meets no solid of the original at station(s) -13.531,-12.015,-10.498 (an opening): measured at -13.531@8.059, -12.015@8.059, -10.498@8.059 (station@z), both models
+§RT_THICK_AT Clinic 2j55VthSj3Lu0J6fyrpKqw cut z 1.200 meets no solid of the original at station(s) -19.330,-18.830 (an opening): measured at -19.330@3.301, -18.830@3.301 (station@z), both models
+§RT_THICK_AT Clinic 2j55VthSj3Lu0J6fyrpMco cut z 10.450 meets no solid of the original at station(s) 35.942 (an opening): measured at 35.942@11.535 (station@z), both models
+§RT_THICK_AT Clinic 2j55VthSj3Lu0J6fyrpMqO cut z 9.328 meets no solid of the original at station(s) 35.055,35.276,35.497 (an opening): measured at 35.055@8.653, 35.276@8.653, 35.497@8.653 (station@z), both models
+§RT_THICK_AT Clinic 2j55VthSj3Lu0J6fyrpN4I cut z 1.200 meets no solid of the original at station(s) -10.557,-9.565,-8.572 (an opening): measured at -10.557@3.301, -9.565@3.301, -8.572@3.301 (station@z), both models
+§RT_THICK_AT Clinic 35QeWibpT4DfyH3NIf2nyh cut z 5.770 meets no solid of the original at station(s) 23.709,24.034,24.359 (an opening): measured at 23.709@7.926, 24.034@7.926, 24.359@7.926 (station@z), both models
+§RT_THICK_AT Clinic 35QeWibpT4DfyH3NIf2o$C cut z 5.770 meets no solid of the original at station(s) -28.510 (an opening): measured at -28.510@8.059 (station@z), both models
+§RT_THICK_AT Clinic 35QeWibpT4DfyH3NIf2o5n cut z 5.770 meets no solid of the original at station(s) 45.899,46.327 (an opening): measured at 45.899@7.926, 46.327@7.926 (station@z), both models
+§RT_THICK_AT Clinic 35QeWibpT4DfyH3NIf2o87 cut z 5.770 meets no solid of the original at station(s) -45.434 (an opening): measured at -45.434@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4beCt cut z 5.770 meets no solid of the original at station(s) -20.830,-19.029 (an opening): measured at -20.830@7.926, -19.029@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4beb8 cut z 5.770 meets no solid of the original at station(s) 40.399,40.827 (an opening): measured at 40.399@7.926, 40.827@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4begU cut z 5.770 meets no solid of the original at station(s) -5.125,-4.697 (an opening): measured at -5.125@7.926, -4.697@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4betD cut z 5.770 meets no solid of the original at station(s) 35.755,36.236 (an opening): measured at 35.755@7.320, 36.236@7.320 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bfOX cut z 5.770 meets no solid of the original at station(s) -3.425 (an opening): measured at -3.425@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bfai cut z 5.770 meets no solid of the original at station(s) 23.005,26.458 (an opening): measured at 23.005@7.926, 26.458@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bfms cut z 5.770 meets no solid of the original at station(s) -16.588 (an opening): measured at -16.588@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bg4I cut z 5.770 meets no solid of the original at station(s) 13.216,13.652 (an opening): measured at 13.216@7.926, 13.652@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bg4m cut z 5.770 meets no solid of the original at station(s) 10.609,11.291 (an opening): measured at 10.609@7.926, 11.291@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bgZj cut z 5.770 meets no solid of the original at station(s) 18.122 (an opening): measured at 18.122@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bgbX cut z 5.770 meets no solid of the original at station(s) 22.393,22.889 (an opening): measured at 22.393@7.926, 22.889@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bge1 cut z 5.770 meets no solid of the original at station(s) -9.043 (an opening): measured at -9.043@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bggK cut z 5.770 meets no solid of the original at station(s) -4.283,-3.825 (an opening): measured at -4.283@7.926, -3.825@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bghB cut z 5.770 meets no solid of the original at station(s) 16.699,20.800 (an opening): measured at 16.699@7.926, 20.800@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bgjv cut z 5.770 meets no solid of the original at station(s) 23.309,23.767 (an opening): measured at 23.309@7.926, 23.767@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bgmK cut z 5.770 meets no solid of the original at station(s) -8.804,-3.187 (an opening): measured at -8.804@7.926, -3.187@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bgw1 cut z 5.770 meets no solid of the original at station(s) 13.239,13.697 (an opening): measured at 13.239@7.926, 13.697@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bm23 cut z 1.200 meets no solid of the original at station(s) 26.525 (an opening): measured at 26.525@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bmWa cut z 1.200 meets no solid of the original at station(s) -29.275 (an opening): measured at -29.275@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bmq4 cut z 1.200 meets no solid of the original at station(s) 26.379 (an opening): measured at 26.379@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bmu5 cut z 1.200 meets no solid of the original at station(s) 26.911,27.342,27.773 (an opening): measured at 26.911@3.301, 27.342@3.301, 27.773@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bmzE cut z 1.200 meets no solid of the original at station(s) -29.443 (an opening): measured at -29.443@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bn9P cut z 1.200 meets no solid of the original at station(s) 15.332 (an opening): measured at 15.332@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bnPB cut z 1.200 meets no solid of the original at station(s) 46.128 (an opening): measured at 46.128@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bo02 cut z 1.200 meets no solid of the original at station(s) -3.469 (an opening): measured at -3.469@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4boGz cut z 1.200 meets no solid of the original at station(s) 36.969 (an opening): measured at 36.969@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4boIX cut z 1.200 meets no solid of the original at station(s) -14.595 (an opening): measured at -14.595@3.352 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bofD cut z 1.200 meets no solid of the original at station(s) -12.501 (an opening): measured at -12.501@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bow4 cut z 1.200 meets no solid of the original at station(s) 47.690 (an opening): measured at 47.690@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bpNc cut z 1.200 meets no solid of the original at station(s) -5.564,-1.779 (an opening): measured at -5.564@3.301, -1.779@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bpQ7 cut z 1.200 meets no solid of the original at station(s) 14.557,14.985 (an opening): measured at 14.557@3.301, 14.985@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bpR0 cut z 1.200 meets no solid of the original at station(s) -5.528 (an opening): measured at -5.528@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bpVj cut z 1.200 meets no solid of the original at station(s) 22.016 (an opening): measured at 22.016@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bpeQ cut z 1.200 meets no solid of the original at station(s) 36.992 (an opening): measured at 36.992@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bpqV cut z 1.200 meets no solid of the original at station(s) -3.211,-2.753 (an opening): measured at -3.211@3.301, -2.753@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bptd cut z 1.200 meets no solid of the original at station(s) 25.526 (an opening): measured at 25.526@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bq6o cut z 1.200 meets no solid of the original at station(s) -16.521 (an opening): measured at -16.521@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bqfO cut z 1.200 meets no solid of the original at station(s) 18.895,19.363 (an opening): measured at 18.895@3.301, 19.363@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bqt2 cut z 1.200 meets no solid of the original at station(s) 13.635,14.063 (an opening): measured at 13.635@3.301, 14.063@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bqyj cut z 1.200 meets no solid of the original at station(s) 12.067 (an opening): measured at 12.067@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4br0g cut z 1.200 meets no solid of the original at station(s) 1.395,2.903 (an opening): measured at 1.395@3.301, 2.903@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4br7V cut z 1.200 meets no solid of the original at station(s) -43.373,-42.929,-42.484 (an opening): measured at -43.373@3.301, -42.929@3.301, -42.484@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4brWy cut z 1.200 meets no solid of the original at station(s) -23.519 (an opening): measured at -23.519@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4brfr cut z 1.200 meets no solid of the original at station(s) -17.723,-15.412 (an opening): measured at -17.723@3.734, -15.412@3.734 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4brzp cut z 1.200 meets no solid of the original at station(s) 7.066 (an opening): measured at 7.066@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bs0u cut z 5.770 meets no solid of the original at station(s) -37.829,-37.375 (an opening): measured at -37.829@7.926, -37.375@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bsGX cut z 5.770 meets no solid of the original at station(s) 45.616 (an opening): measured at 45.616@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bsUQ cut z 5.770 meets no solid of the original at station(s) -40.153,-39.797,-39.441 (an opening): measured at -40.153@7.926, -39.797@7.926, -39.441@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bshb cut z 1.200 meets no solid of the original at station(s) 9.224 (an opening): measured at 9.224@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bsiq cut z 1.200 meets no solid of the original at station(s) 5.251 (an opening): measured at 5.251@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bt2T cut z 5.770 meets no solid of the original at station(s) 43.866 (an opening): measured at 43.866@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4bt6T cut z 5.770 meets no solid of the original at station(s) 43.994,44.303,44.612 (an opening): measured at 43.994@7.926, 44.303@7.926, 44.612@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4btFU cut z 5.770 meets no solid of the original at station(s) -12.460 (an opening): measured at -12.460@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4btmg cut z 5.770 meets no solid of the original at station(s) -37.550,-34.730 (an opening): measured at -37.550@7.926, -34.730@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4btp5 cut z 5.770 meets no solid of the original at station(s) -18.913,-18.455 (an opening): measured at -18.913@7.926, -18.455@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3Egy$LBd99weR14rW4btxe cut z 5.770 meets no solid of the original at station(s) -2.017 (an opening): measured at -2.017@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwA3e cut z 1.200 meets no solid of the original at station(s) 53.770 (an opening): measured at 53.770@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwA4P cut z 1.200 meets no solid of the original at station(s) 52.449 (an opening): measured at 52.449@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwAJL cut z 5.770 meets no solid of the original at station(s) -8.698 (an opening): measured at -8.698@8.459 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwALs cut z 1.200 meets no solid of the original at station(s) -49.113 (an opening): measured at -49.113@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwARp cut z 5.770 meets no solid of the original at station(s) 20.071 (an opening): measured at 20.071@8.459 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwAYU cut z 5.770 meets no solid of the original at station(s) 19.710 (an opening): measured at 19.710@7.834 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwAes cut z 5.770 meets no solid of the original at station(s) 42.050 (an opening): measured at 42.050@7.834 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwB1J cut z 1.200 meets no solid of the original at station(s) -39.442,-39.027 (an opening): measured at -39.442@3.042, -39.027@3.042 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwB8Q cut z 1.200 meets no solid of the original at station(s) -18.926,-18.548 (an opening): measured at -18.926@3.042, -18.548@3.042 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwBCx cut z 1.200 meets no solid of the original at station(s) -3.803,-3.421 (an opening): measured at -3.803@3.042, -3.421@3.042 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwBG4 cut z 1.200 meets no solid of the original at station(s) 16.384 (an opening): measured at 16.384@3.833 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwBTv cut z 1.200 meets no solid of the original at station(s) 11.338,11.793 (an opening): measured at 11.338@3.042, 11.793@3.042 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwBWM cut z 1.200 meets no solid of the original at station(s) 2.130 (an opening): measured at 2.130@3.833 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwBdQ cut z 1.200 meets no solid of the original at station(s) -36.114 (an opening): measured at -36.114@3.913 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwBiP cut z 1.200 meets no solid of the original at station(s) 42.050,46.260 (an opening): measured at 42.050@3.605, 46.260@3.605 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwC91 cut z 1.200 meets no solid of the original at station(s) -24.509,-23.103 (an opening): measured at -24.509@3.301, -23.103@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwCO7 cut z 1.200 meets no solid of the original at station(s) 37.095 (an opening): measured at 37.095@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwCk3 cut z 1.200 meets no solid of the original at station(s) 48.573,48.996 (an opening): measured at 48.573@3.301, 48.996@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwCoN cut z 1.200 meets no solid of the original at station(s) 53.180 (an opening): measured at 53.180@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwCp6 cut z 1.200 meets no solid of the original at station(s) -27.444 (an opening): measured at -27.444@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwCwj cut z 1.200 meets no solid of the original at station(s) 53.118 (an opening): measured at 53.118@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwCzq cut z 1.200 meets no solid of the original at station(s) -30.969 (an opening): measured at -30.969@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwDK4 cut z 1.200 meets no solid of the original at station(s) 50.595,50.993 (an opening): measured at 50.595@2.977, 50.993@2.977 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwDrR cut z 1.200 meets no solid of the original at station(s) 45.574 (an opening): measured at 45.574@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwDxk cut z 1.200 meets no solid of the original at station(s) -43.596 (an opening): measured at -43.596@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwEXt cut z 1.200 meets no solid of the original at station(s) 33.610,34.000,34.390 (an opening): measured at 33.610@3.301, 34.000@3.301, 34.390@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwEcT cut z 1.200 meets no solid of the original at station(s) 29.000,29.390,29.780 (an opening): measured at 29.000@3.301, 29.390@3.301, 29.780@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwEd0 cut z 1.200 meets no solid of the original at station(s) 30.933,31.695,32.457 (an opening): measured at 30.933@3.234, 31.695@3.234, 32.457@3.234 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwFDy cut z 1.200 meets no solid of the original at station(s) -39.567,-39.143 (an opening): measured at -39.567@3.301, -39.143@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwFMn cut z 1.200 meets no solid of the original at station(s) 35.586,35.986,36.386 (an opening): measured at 35.586@3.301, 35.986@3.301, 36.386@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwFhT cut z 1.200 meets no solid of the original at station(s) -31.400,-27.585 (an opening): measured at -31.400@3.301, -27.585@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3LbNSBzHHBSuzhUUvuwFzQ cut z 1.200 meets no solid of the original at station(s) -35.669,-29.566 (an opening): measured at -35.669@3.301, -29.566@3.301 (station@z), both models
+§RT_THICK_AT Clinic 3NhaIUfh12PAdrGa$S3w05 cut z 5.770 meets no solid of the original at station(s) 25.006 (an opening): measured at 25.006@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3NhaIUfh12PAdrGa$S3x2Y cut z 5.770 meets no solid of the original at station(s) -44.025 (an opening): measured at -44.025@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3NhaIUfh12PAdrGa$S3x3H cut z 5.770 meets no solid of the original at station(s) 15.632 (an opening): measured at 15.632@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3NhaIUfh12PAdrGa$S3xEc cut z 5.770 meets no solid of the original at station(s) -42.512 (an opening): measured at -42.512@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3NhaIUfh12PAdrGa$S3xcZ cut z 5.770 meets no solid of the original at station(s) 14.361 (an opening): measured at 14.361@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3NhaIUfh12PAdrGa$S3xgh cut z 5.770 meets no solid of the original at station(s) 14.359 (an opening): measured at 14.359@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3NhaIUfh12PAdrGa$S3y91 cut z 5.770 meets no solid of the original at station(s) -41.165 (an opening): measured at -41.165@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3NhaIUfh12PAdrGa$S3yAc cut z 5.770 meets no solid of the original at station(s) 45.497,45.916 (an opening): measured at 45.497@7.926, 45.916@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3NhaIUfh12PAdrGa$S3yIx cut z 5.770 meets no solid of the original at station(s) -32.861,-32.403 (an opening): measured at -32.861@8.059, -32.403@8.059 (station@z), both models
+§RT_THICK_AT Clinic 3NhaIUfh12PAdrGa$S3ycL cut z 5.770 meets no solid of the original at station(s) -32.940,-32.560 (an opening): measured at -32.940@7.926, -32.560@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3NhaIUfh12PAdrGa$S3ytQ cut z 5.770 meets no solid of the original at station(s) 30.160 (an opening): measured at 30.160@7.977 (station@z), both models
+§RT_THICK_AT Clinic 3NhaIUfh12PAdrGa$S3zt9 cut z 5.770 meets no solid of the original at station(s) 36.243 (an opening): measured at 36.243@7.926 (station@z), both models
+§RT_THICK_AT Clinic 3NhaIUfh12PAdrGa$S3zuw cut z 5.770 meets no solid of the original at station(s) -25.720 (an opening): measured at -25.720@7.926 (station@z), both models
+§RT_OWN_GAP Clinic 3qpE7fVkr8dRZ2wfCc6tU4 gap=47.244..48.109 (the original's mesh is not solid there at any of 3 stations x 5 heights)
+§RT_OWN_GAP Clinic 3qpE7fVkr8dRZ2wfCc6tU4 gap=49.255..50.120 (the original's mesh is not solid there at any of 3 stations x 5 heights)
+§RT_OWN_GAP Clinic 3qpE7fVkr8dRZ2wfCc6tnB gap=-22.785..-21.920 (the original's mesh is not solid there at any of 3 stations x 5 heights)
+§RT_OWN_GAP Clinic 3qpE7fVkr8dRZ2wfCc6tpI gap=46.175..47.040 (the original's mesh is not solid there at any of 3 stations x 5 heights)
+§RT_OWN_GAP Clinic 3qpE7fVkr8dRZ2wfCc6tqA gap=39.594..40.459 (the original's mesh is not solid there at any of 3 stations x 5 heights)
+§RT_OWN_GAP Clinic 3qpE7fVkr8dRZ2wfCc6tqA gap=40.595..41.460 (the original's mesh is not solid there at any of 3 stations x 5 heights)
+§RT_REASON Clinic 0bpfxAz3XBrAx$RjFuHwYQ: ends 0.062 m early <- the plan draws (-3.9140,24.8084)-(-3.7900,28.5824) of its box (-3.9140,24.8084)-(-3.7900,28.6444) (§GRID_DRAWN_WALL, D25)
+§RT_REASON Clinic 0bpfxAz3XBrAx$RjFuHwgV: gap 0.124 m in the run <- the plan draws (-8.9817,33.6300)-(-8.8577,34.7098) of its box (-8.9817,33.6300)-(-8.8577,34.8338) (§GRID_DRAWN_WALL, D25); drawn on another storey's plan (§PLAN_CUT other-storey)
+§RT_REASON Clinic 0bpfxAz3XBrAx$RjFuHwuL: gap 4.891 m in the run, thickness off 0.124 m <- the plan draws (-15.0830,34.7098)-(-13.8725,34.8338) of its box (-15.0830,34.7098)-(-8.9817,34.8338) (§GRID_DRAWN_WALL, D25); empty opening(s) not marked: 3eM8WbY_59RR5TDWs3xUG9 (the plan draws 0bpfxAz3XBrAx$RjFuHvOG through it) (§OPENING_EMPTY_CLOSED)
+§RT_REASON Clinic 2$JMvrgrHFRuiT5gJ_sd8v: starts 5.180 m late, thickness off 0.267 m <- the plan draws (-33.6460,35.7175)-(-20.2900,35.9845) of its box (-38.8260,35.7175)-(-20.2900,35.9845) (§GRID_DRAWN_WALL, D25); empty opening(s) not marked, no host jamb on one side: 3eM8WbY_59RR5TDWs3xHbS (§OPENING_EMPTY_END)
+§RT_REASON Clinic 2j55VthSj3Lu0J6fyrpG5t: starts 5.180 m late, thickness off 0.267 m <- the plan draws (-33.6460,27.4060)-(-20.2900,27.6730) of its box (-38.8260,27.4060)-(-20.2900,27.6730) (§GRID_DRAWN_WALL, D25); empty opening(s) not marked, no host jamb on one side: 3eM8WbY_59RR5TDWs3x6gC (§OPENING_EMPTY_END)
+§RT_REASON Clinic 2j55VthSj3Lu0J6fyrpG7s: ends 13.733 m early, thickness off 0.267 m <- the plan draws (-15.0965,27.4931)-(-13.6200,27.7601) of its box (-15.0965,27.4931)-(0.1130,27.7601) (§GRID_DRAWN_WALL, D25); empty opening(s) not marked, no host jamb on one side: 2j55VthSj3Lu0J6fyrpG5c (§OPENING_EMPTY_END); drawn on another storey's plan (§PLAN_CUT other-storey)
+§RT_REASON Clinic 2j55VthSj3Lu0J6fyrpGQy: ends 0.301 m early, thickness off 0.267 m <- the plan draws (-20.5570,26.6730)-(-20.2900,27.4060) of its box (-20.5570,26.6730)-(-20.2900,27.7075) (§GRID_DRAWN_WALL, D25)
+§RT_REASON Clinic 2j55VthSj3Lu0J6fyrpGR8: ends 0.806 m early, thickness off 0.267 m <- the plan draws (-15.3635,27.5395)-(-15.0965,27.7601) of its box (-15.3635,27.5395)-(-15.0965,28.5662) (§GRID_DRAWN_WALL, D25); empty opening(s) not marked: 3eM8WbY_59RR5TDWs3x6f3 (the plan draws 2cDwFtdqL6M96IeSv7p9EP through it) (§OPENING_EMPTY_CLOSED); drawn on another storey's plan (§PLAN_CUT other-storey)
+§RT_REASON Clinic 2j55VthSj3Lu0J6fyrpHlW: ends 4.891 m early, thickness off 0.124 m <- the plan draws (-15.0480,28.5662)-(-13.8725,28.6902) of its box (-15.0480,28.5662)-(-8.9817,28.6902) (§GRID_DRAWN_WALL, D25); empty opening(s) not marked: 3eM8WbY_59RR5TDWs3x718 (the plan draws 2j55VthSj3Lu0J6fyrpHlx through it) (§OPENING_EMPTY_CLOSED)
+§RT_REASON Clinic 2j55VthSj3Lu0J6fyrpMco: starts 0.301 m late, thickness off 0.267 m <- the plan draws (-20.5570,35.9845)-(-20.2900,36.7175) of its box (-20.5570,35.6830)-(-20.2900,36.7175) (§GRID_DRAWN_WALL, D25)
+§RT_REASON Clinic 2j55VthSj3Lu0J6fyrpMqO: starts 0.797 m late, thickness off 0.267 m <- the plan draws (-15.3635,35.6304)-(-15.0965,35.7175) of its box (-15.3635,34.8338)-(-15.0965,35.7175) (§GRID_DRAWN_WALL, D25); empty opening(s) not marked: 3eM8WbY_59RR5TDWs3xJGw (the plan draws 2cDwFtdqL6M96IeSv7p9EP through it) (§OPENING_EMPTY_CLOSED); drawn on another storey's plan (§PLAN_CUT other-storey)
+§RT_REASON Clinic 2rYzycbvf66xRydQGFbjyx: ends 13.733 m early, thickness off 0.267 m <- the plan draws (-15.0965,35.6304)-(-13.6200,35.8974) of its box (-15.0965,35.6304)-(0.1130,35.8974) (§GRID_DRAWN_WALL, D25); empty opening(s) not marked, no host jamb on one side: 2j55VthSj3Lu0J6fyrpNqh (§OPENING_EMPTY_END); drawn on another storey's plan (§PLAN_CUT other-storey)
+§RT_REASON Clinic 3Egy$LBd99weR14rW4brfr: gap 5.104 m in the run, thickness off 0.168 m <- the plan draws (-14.9020,28.4420)-(-10.7918,28.6100) of its box (-20.0330,28.4420)-(-10.7918,28.6100) (§GRID_DRAWN_WALL, D25); empty opening(s) not marked, no host jamb on one side: 0tTO3wIajFFBfNysG1P$ZZ (§OPENING_EMPTY_END)
+§RT_REASON Clinic 3LbNSBzHHBSuzhUUvuwEd0: gap 1.534 m in the run, thickness off 0.124 m <- empty opening(s) not marked: 3eM8WbY_59RR5TDWs3xUwu (the plan draws 0bpfxAz3XBrAx$RjFuHvoX through it) (§OPENING_EMPTY_CLOSED)
+§RT_REASONED Clinic walls: 14 of 23 differences carry a writer-log reason; not by the writer's log: 0ayGa9swL6Jvmb9DQx3xNk 3Egy$LBd99weR14rW4bgtU 3Egy$LBd99weR14rW4bqUb 3Egy$LBd99weR14rW4bqVN 3Egy$LBd99weR14rW4bt0o 3LbNSBzHHBSuzhUUvuwBEp 3LbNSBzHHBSuzhUUvuwFXR 3LbNSBzHHBSuzhUUvuwFjP 3LbNSBzHHBSuzhUUvuwFks
+§RT_LEAF Clinic 0mxk1RW8H5mvX1dNnpRqn4 leaf 1.830 vs box 1.982 - 2 x 0.076 = 1.830
+§RT_LEAF Clinic 0mxk1RW8H5mvX1dNnpRqwu leaf 1.830 vs box 1.982 - 2 x 0.076 = 1.830
+§RT_LEAF Clinic 0mxk1RW8H5mvX1dNnpRqy_ leaf 1.830 vs box 1.982 - 2 x 0.076 = 1.830
+§RT_LEAF Clinic 0otfaO0qPDAhynjJ6DnLXx leaf 1.800 vs box 1.800 - 2 x -0.002 = 1.804
+§RT_LEAF Clinic 1qc5HjZvrCsga38tqxQ3VC leaf 1.730 vs box 1.882 - 2 x 0.076 = 1.730
+§RT_LEAF Clinic 2H9Xpd9Nf1Uu7_jFnBZWSx leaf 1.830 vs box 1.982 - 2 x 0.076 = 1.830
+§RT_LEAF Clinic 35QeWibpT4DfyH3NIf2sUZ leaf 1.830 vs box 1.982 - 2 x 0.076 = 1.830
+§RT_LEAF Clinic 3o5ntlA212uQCF0q6eQsZI leaf 1.800 vs box 1.800 - 2 x -0.002 = 1.804
+§RT_WIDTH Clinic doors: 20 compared as the LEAF span vs the box - 2 x the door's head frame (no frame line on the plan), 230 as the drawn box (frame included) vs the box
+§RT_STAIR Clinic 09Eh99qNP7cx7E8HsVBkZD plan_box_dev=0.000 base 0.000 vs 0.000 top 2.059 vs 2.059 re-imported -17.955,37.876..-16.855,40.968 (handle B5B)
+§RT_STAIR Clinic 1KxPBY$LnB1RgPYBOJi93N plan_box_dev=0.000 base 0.000 vs 0.000 top 2.059 vs 2.059 re-imported -15.954,11.556..-12.861,12.606 (handle B5D)
+§RT_STAIR Clinic 1Qj_TeRaL3sQOJS_Vp7NV9 plan_box_dev=0.000 base 2.059 vs 2.059 top 4.520 vs 4.520 re-imported -38.110,51.182..-37.010,54.834 (handle B5F)
+§RT_STAIR Clinic 2FCboZIL5Ayu2zKs7z$f2_ plan_box_dev=0.000 base 2.059 vs 2.059 top 4.520 vs 4.520 re-imported -16.526,10.320..-12.874,11.370 (handle B61)
+§RT_STAIR Clinic 2WWhBASrbFDewMXv_ETBWF plan_box_dev=0.000 base 2.059 vs 2.059 top 4.520 vs 4.520 re-imported -16.470,37.303..-15.370,40.956 (handle B63)
+§RT_STAIR Clinic 33Cz6csc5FFxencoHrRTRc plan_box_dev=0.000 base 0.000 vs 0.000 top 2.059 vs 2.059 re-imported -36.890,51.754..-35.790,54.847 (handle B65)
+§RT_TABLE Clinic | class | original | re-imported | matched | max dev (m) | OUT-OF-SET | YELLOW | differences (tolerance: plan 0.00625 m, heights 0.0125 m)
+§RT_ROW Clinic | walls | 1080 (1012 on the set) | 1800 pieces | 989 | 13.733 | 68 | 0 | 24
+§RT_ROW Clinic | doors | 254 (250 on the set) | 250 | 243 | 0.183 | 4 | 0 | 7
+§RT_ROW Clinic | windows | 58 (58 on the set) | 58 | 58 | 0.000 | 0 | 0 | 0
+§RT_ROW Clinic | slabs | 3 (3 on the set) | 4 bodies | 3 | 0.000 | 0 | 0 | 0
+§RT_ROW Clinic | roofs | 0 | 0 | 0 | - | 0 | 0 | 0
+§RT_ROW Clinic | grid lines | 52 | 52 | 52 | 0.000 | 0 | 0 | 0
+§RT_ROW Clinic | footings | 0 | 0 | 0 | 0.000 | 0 | 0 | 0
+§RT_ROW Clinic | levels | 3 | 3 | 3 | 0.000 | 0 | 0 | 0
+§RT_ROW Clinic | stairs | 6 | 6 | 6 | 0.000 | 0 | 0 | 0
+§RT_OUT Clinic walls: 0$T_kKFfj6eQu9LjJc1L7L (First Floor, y-wall 4.000 x 0.267 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.540..5.027)
+§RT_OUT Clinic walls: 0$T_kKFfj6eQu9LjJc1L7M (First Floor, y-wall 4.000 x 0.267 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 0.000..0.905)
+§RT_OUT Clinic walls: 0$T_kKFfj6eQu9LjJc1LC9 (First Floor, y-wall 5.000 x 0.267 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.540..5.027)
+§RT_OUT Clinic walls: 0$T_kKFfj6eQu9LjJc1LCA (First Floor, y-wall 5.000 x 0.267 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 0.000..0.905)
+§RT_OUT Clinic walls: 0GqcYYjeX4e8lXEYRY1v2O (First Floor, y-wall 3.230 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.800..4.450)
+§RT_OUT Clinic walls: 0GqcYYjeX4e8lXEYRY1v3B (First Floor, y-wall 1.421 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.800..4.450)
+§RT_OUT Clinic walls: 0GqcYYjeX4e8lXEYRY1v3l (First Floor, x-wall 6.220 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.800..4.450)
+§RT_OUT Clinic walls: 0GqcYYjeX4e8lXEYRY1v44 (First Floor, y-wall 3.204 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.800..4.450)
+§RT_OUT Clinic walls: 0GqcYYjeX4e8lXEYRY1v50 (First Floor, x-wall 6.220 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.800..4.450)
+§RT_OUT Clinic walls: 0GqcYYjeX4e8lXEYRY1v6V (First Floor, y-wall 1.421 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.800..4.450)
+§RT_OUT Clinic walls: 0GqcYYjeX4e8lXEYRY1vQn (First Floor, y-wall 1.524 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.800..4.450)
+§RT_OUT Clinic walls: 0GqcYYjeX4e8lXEYRY1vT3 (First Floor, y-wall 1.470 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.800..4.450)
+§RT_OUT Clinic walls: 0GqcYYjeX4e8lXEYRY1vmV (First Floor, y-wall 3.204 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.800..4.450)
+§RT_OUT Clinic walls: 0bpfxAz3XBrAx$RjFuHuKE (Second Floor, y-wall 6.176 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 6.970..9.250)
+§RT_OUT Clinic walls: 0bpfxAz3XBrAx$RjFuHuSJ (Second Floor, y-wall 1.830 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 6.970..9.148)
+§RT_OUT Clinic walls: 0bpfxAz3XBrAx$RjFuHuV1 (Second Floor, x-wall 4.720 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 6.970..9.250)
+§RT_OUT Clinic walls: 0niaWDKEXA48tluuFcC0m6 (First Floor, x-wall 1.512 x 0.267 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 3.000..4.570)
+§RT_OUT Clinic walls: 0niaWDKEXA48tluuFcC0nG (First Floor, x-wall 1.525 x 0.267 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 3.000..4.570)
+§RT_OUT Clinic walls: 0niaWDKEXA48tluuFcC0op (First Floor, x-wall 1.657 x 0.267 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 3.000..5.027)
+§RT_OUT Clinic walls: 0niaWDKEXA48tluuFcC0tN (First Floor, y-wall 1.550 x 0.267 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 3.000..5.027)
+§RT_OUT Clinic walls: 0tIhQ6hmz02e5gznEed5Hk (First Floor, x-wall 0.920 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 0.000..0.890)
+§RT_OUT Clinic walls: 0tIhQ6hmz02e5gznEed5J2 (First Floor, x-wall 0.982 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 0.000..0.890)
+§RT_OUT Clinic walls: 2$FBrUmUz2c9e1OcADYm9P (First Floor, y-wall 3.994 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 3.800..5.278)
+§RT_OUT Clinic walls: 2$FBrUmUz2c9e1OcADYmDo (First Floor, x-wall 1.108 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.500..4.468)
+§RT_OUT Clinic walls: 2$FBrUmUz2c9e1OcADYmIu (First Floor, x-wall 1.108 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.500..4.468)
+§RT_OUT Clinic walls: 2$FBrUmUz2c9e1OcADYmrb (First Floor, y-wall 6.170 x 1.185 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 3.800..4.468)
+§RT_OUT Clinic walls: 2$FBrUmUz2c9e1OcADYnGH (First Floor, x-wall 1.764 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 3.000..4.468)
+§RT_OUT Clinic walls: 2$FBrUmUz2c9e1OcADYnvN (First Floor, y-wall 6.145 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.800..4.450)
+§RT_OUT Clinic walls: 2Xm8mTFlXE_vTXaS55sSYP (Second Floor, x-wall 1.710 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 6.970..9.148)
+§RT_OUT Clinic walls: 2Xm8mTFlXE_vTXaS55sSaL (Second Floor, y-wall 1.744 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 6.970..9.148)
+§RT_OUT Clinic walls: 2Xm8mTFlXE_vTXaS55sSmh (Second Floor, x-wall 1.805 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 6.970..9.148)
+§RT_OUT Clinic walls: 2Xm8mTFlXE_vTXaS55sSnt (Second Floor, x-wall 0.915 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 6.970..9.148)
+§RT_OUT Clinic walls: 2Xm8mTFlXE_vTXaS55sSoO (Second Floor, x-wall 1.608 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 6.970..9.148)
+§RT_OUT Clinic walls: 2Ynk$BaAz6sA1QNF3FzSDF (First Floor, y-wall 6.170 x 1.213 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 3.800..4.468)
+§RT_OUT Clinic walls: 2_TmT90dD0x8tJSTjyTbM8 (First Floor, x-wall 1.693 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.400..4.468)
+§RT_OUT Clinic walls: 2_TmT90dD0x8tJSTjyTbNo (First Floor, x-wall 4.537 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.500..4.468)
+§RT_OUT Clinic walls: 2_TmT90dD0x8tJSTjyTcXg (First Floor, x-wall 3.373 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.400..4.468)
+§RT_OUT Clinic walls: 2_TmT90dD0x8tJSTjyTc_T (First Floor, x-wall 1.710 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.400..4.468)
+§RT_OUT Clinic walls: 2_TmT90dD0x8tJSTjyTcco (First Floor, x-wall 2.126 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 3.000..4.468)
+§RT_OUT Clinic walls: 2_TmT90dD0x8tJSTjyTcfu (First Floor, x-wall 0.982 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 3.000..4.468)
+§RT_OUT Clinic walls: 2_TmT90dD0x8tJSTjyTcgj (First Floor, x-wall 0.982 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.500..4.468)
+§RT_OUT Clinic walls: 2_TmT90dD0x8tJSTjyTckN (First Floor, x-wall 1.710 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.400..4.468)
+§RT_OUT Clinic walls: 2_TmT90dD0x8tJSTjyTclP (First Floor, x-wall 1.215 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.400..4.468)
+§RT_OUT Clinic walls: 2_TmT90dD0x8tJSTjyTcuF (First Floor, x-wall 1.799 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.400..4.468)
+§RT_OUT Clinic walls: 2_TmT90dD0x8tJSTjyTcwx (First Floor, x-wall 1.920 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.400..4.468)
+§RT_OUT Clinic walls: 2d8HbdSu9Fr9Na0iagzN0q (Second Floor, y-wall 1.275 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 4.570..5.460)
+§RT_OUT Clinic walls: 2g$QZpOGbBUxSNx_ZgxJK2 (First Floor, y-wall 5.001 x 0.267 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.540..5.027)
+§RT_OUT Clinic walls: 2g$QZpOGbBUxSNx_ZgxJQB (First Floor, y-wall 5.001 x 0.267 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 0.000..0.905)
+§RT_OUT Clinic walls: 2j55VthSj3Lu0J6fyrpGLI (Roof - Main, x-wall 0.988 x 0.267 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 10.928..12.670)
+§RT_OUT Clinic walls: 2j55VthSj3Lu0J6fyrpGXk (Second Floor, y-wall 0.886 x 0.143 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 6.762..7.640)
+§RT_OUT Clinic walls: 2j55VthSj3Lu0J6fyrpGuc (Second Floor, y-wall 0.886 x 0.143 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 6.762..7.640)
+§RT_OUT Clinic walls: 2j55VthSj3Lu0J6fyrpH1B (First Floor, y-wall 4.993 x 0.054 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.800..4.570)
+§RT_OUT Clinic walls: 2j55VthSj3Lu0J6fyrpH1c (First Floor, x-wall 2.685 x 0.054 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.800..4.570)
+§RT_OUT Clinic walls: 2j55VthSj3Lu0J6fyrpHL7 (Second Floor, x-wall 8.971 x 0.267 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 6.761..9.176)
+§RT_OUT Clinic walls: 2j55VthSj3Lu0J6fyrpHP0 (First Floor, x-wall 4.774 x 0.054 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.500..3.000)
+§RT_OUT Clinic walls: 2j55VthSj3Lu0J6fyrpHPO (First Floor, x-wall 1.764 x 0.054 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.500..3.000)
+§RT_OUT Clinic walls: 2j55VthSj3Lu0J6fyrpHPa (First Floor, x-wall 3.338 x 0.054 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.500..3.000)
+§RT_OUT Clinic walls: 2j55VthSj3Lu0J6fyrpHVz (First Floor, x-wall 3.338 x 0.054 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.500..3.000)
+§RT_OUT Clinic walls: 2j55VthSj3Lu0J6fyrpHlw (Second Floor, x-wall 4.720 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 6.970..9.250)
+§RT_OUT Clinic walls: 2j55VthSj3Lu0J6fyrpM_H (Roof - Main, x-wall 0.988 x 0.267 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 10.928..12.670)
+§RT_OUT Clinic walls: 2j55VthSj3Lu0J6fyrpNMZ (First Floor, x-wall 3.284 x 0.054 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.500..3.000)
+§RT_OUT Clinic walls: 2j55VthSj3Lu0J6fyrpNPq (First Floor, x-wall 1.764 x 0.054 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.500..3.000)
+§RT_OUT Clinic walls: 2j55VthSj3Lu0J6fyrpNiV (First Floor, x-wall 4.774 x 0.054 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.500..3.000)
+§RT_OUT Clinic walls: 2j55VthSj3Lu0J6fyrpNkx (First Floor, x-wall 1.764 x 0.054 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.500..3.000)
+§RT_OUT Clinic walls: 2rYzycbvf66xRydQGFbjyk (Second Floor, x-wall 9.238 x 0.267 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 6.761..9.176)
+§RT_OUT Clinic walls: 3LbNSBzHHBSuzhUUvuwDUC (First Floor, y-wall 1.730 x 0.124 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 2.134..4.468)
+§RT_OUT Clinic walls: 3lmrkmjnnA7OcfIKaqMV2d (Second Floor, x-wall 3.559 x 0.054 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 6.120..7.936)
+§RT_OUT Clinic walls: 3lmrkmjnnA7OcfIKaqMV6S (Second Floor, x-wall 3.916 x 0.054 m): not cut by its plan's cut plane (std2d §PLAN_CUT; the wall spans z 6.120..7.936)
+§RT_OUT Clinic doors: 1I_Rp6d3j27fE7zFUMgaqf (TOF Footing, 2.702 m wide at -36.679,-9.558, z -1.000..0.962): no plan's cut plane crosses it (plan cuts at 1.200, 5.770, 10.450; std2d §L1.5 P1 cuts an element only where minZ < cut_z < maxZ; §PLAN_CUT)
+§RT_OUT Clinic doors: 1I_Rp6d3j27fE7zFUMgaqj (TOF Footing, 2.702 m wide at -32.879,-9.558, z -1.000..0.962): no plan's cut plane crosses it (plan cuts at 1.200, 5.770, 10.450; std2d §L1.5 P1 cuts an element only where minZ < cut_z < maxZ; §PLAN_CUT)
+§RT_OUT Clinic doors: 2NHD_$8fb3ZexljM$wSStT (TOF Footing, 2.702 m wide at -36.679,-9.558, z -1.000..0.962): no plan's cut plane crosses it (plan cuts at 1.200, 5.770, 10.450; std2d §L1.5 P1 cuts an element only where minZ < cut_z < maxZ; §PLAN_CUT)
+§RT_OUT Clinic doors: 3eIXtbz01CQuZOCQ8qhuxf (TOF Footing, 2.702 m wide at -32.879,-9.558, z -1.000..0.962): no plan's cut plane crosses it (plan cuts at 1.200, 5.770, 10.450; std2d §L1.5 P1 cuts an element only where minZ < cut_z < maxZ; §PLAN_CUT)
+§RT_DIFF Clinic walls: 0ayGa9swL6Jvmb9DQx3xNk (Roof - Main, y-wall 10.312 x 0.267 m): gap 7.916 m in the run, thickness off 0.267 m
+§RT_DIFF Clinic walls: 0bpfxAz3XBrAx$RjFuHwYQ (Second Floor, y-wall 3.836 x 0.124 m): ends 0.062 m early
+§RT_DIFF Clinic walls: 0bpfxAz3XBrAx$RjFuHwgV (First Floor, y-wall 1.204 x 0.124 m): gap 0.124 m in the run
+§RT_DIFF Clinic walls: 0bpfxAz3XBrAx$RjFuHwuL (Second Floor, x-wall 6.101 x 0.124 m): gap 4.891 m in the run, thickness off 0.124 m
+§RT_DIFF Clinic walls: 2$JMvrgrHFRuiT5gJ_sd8v (Roof - Main, x-wall 18.536 x 0.267 m): starts 5.180 m late, thickness off 0.267 m
+§RT_DIFF Clinic walls: 2j55VthSj3Lu0J6fyrpG5t (Roof - Main, x-wall 18.536 x 0.267 m): starts 5.180 m late, thickness off 0.267 m
+§RT_DIFF Clinic walls: 2j55VthSj3Lu0J6fyrpG7s (Second Floor, x-wall 15.210 x 0.267 m): ends 13.733 m early, thickness off 0.267 m
+§RT_DIFF Clinic walls: 2j55VthSj3Lu0J6fyrpGQy (Roof - Main, y-wall 1.034 x 0.267 m): ends 0.301 m early, thickness off 0.267 m
+§RT_DIFF Clinic walls: 2j55VthSj3Lu0J6fyrpGR8 (Second Floor, y-wall 1.027 x 0.267 m): ends 0.806 m early, thickness off 0.267 m
+§RT_DIFF Clinic walls: 2j55VthSj3Lu0J6fyrpHlW (Second Floor, x-wall 6.066 x 0.124 m): ends 4.891 m early, thickness off 0.124 m
+§RT_DIFF Clinic walls: 2j55VthSj3Lu0J6fyrpMco (Roof - Main, y-wall 1.034 x 0.267 m): starts 0.301 m late, thickness off 0.267 m
+§RT_DIFF Clinic walls: 2j55VthSj3Lu0J6fyrpMqO (Second Floor, y-wall 0.884 x 0.267 m): starts 0.797 m late, thickness off 0.267 m
+§RT_DIFF Clinic walls: 2rYzycbvf66xRydQGFbjyx (Second Floor, x-wall 15.210 x 0.267 m): ends 13.733 m early, thickness off 0.267 m
+§RT_DIFF Clinic walls: 3Egy$LBd99weR14rW4bgtU (Second Floor, y-wall 0.262 x 0.124 m): thickness off 0.058 m
+§RT_DIFF Clinic walls: 3Egy$LBd99weR14rW4bqUb (First Floor, x-wall 0.289 x 0.124 m): thickness off 0.052 m
+§RT_DIFF Clinic walls: 3Egy$LBd99weR14rW4bqVN (First Floor, x-wall 0.751 x 0.751 m): thickness off 0.576 m
+§RT_DIFF Clinic walls: 3Egy$LBd99weR14rW4brfr (First Floor, x-wall 9.241 x 0.168 m): gap 5.104 m in the run, thickness off 0.168 m
+§RT_DIFF Clinic walls: 3Egy$LBd99weR14rW4bt0o (Second Floor, y-wall 0.603 x 0.603 m): thickness off 0.452 m
+§RT_DIFF Clinic walls: 3LbNSBzHHBSuzhUUvuwBEp (First Floor, x-wall 13.071 x 0.267 m): gap 1.000 m in the run
+§RT_DIFF Clinic walls: 3LbNSBzHHBSuzhUUvuwEd0 (First Floor, y-wall 3.050 x 0.124 m): gap 1.534 m in the run, thickness off 0.124 m
+§RT_DIFF Clinic walls: 3LbNSBzHHBSuzhUUvuwFXR (First Floor, x-wall 4.560 x 0.054 m): thickness off 0.019 m
+§RT_DIFF Clinic walls: 3LbNSBzHHBSuzhUUvuwFjP (First Floor, x-wall 7.150 x 0.339 m): thickness off 0.215 m
+§RT_DIFF Clinic walls: 3LbNSBzHHBSuzhUUvuwFks (First Floor, x-wall 3.810 x 0.826 m): thickness off 0.700 m
+§RT_DIFF Clinic walls: re-imported piece 500 (Level 1) -38.666,52.583..-38.284,54.313 z 2.210..4.468 overlaps no original wall
+§RT_DIFF Clinic doors: 0bpfxAz3XBrAx$RjFuHv4q (First Floor): centre off 0.045 m
+§RT_DIFF Clinic doors: 0bpfxAz3XBrAx$RjFuHvgA (First Floor): centre off 0.045 m
+§RT_DIFF Clinic doors: 0otfaO0qPDAhynjJ6DnLXx (First Floor): centre off 0.040 m
+§RT_DIFF Clinic doors: 1oCmeD_UH0NAQ13DTKAKXn (First Floor): centre off 0.045 m
+§RT_DIFF Clinic doors: 1qc5HjZvrCsga38tqxQ3VC (First Floor): centre off 0.183 m
+§RT_DIFF Clinic doors: 3LjuaIy0TB9BYwqsSadrQS (First Floor): centre off 0.045 m
+§RT_DIFF Clinic doors: 3o5ntlA212uQCF0q6eQsZI (First Floor): centre off 0.040 m
+§RT_OUT_OF_SET Clinic IfcCovering x250, IfcFlowTerminal x102, IfcFurnishingElement x118, IfcRailing x9, IfcSpace x269 (reason: std2d.js loadModel reads only IfcWall IfcWallStandardCase IfcDoor IfcWindow IfcSlab IfcRoof IfcFooting IfcColumn IfcOpeningElement IfcStair IfcStairFlight: furniture, spaces, coverings, MEP, beams, railings are not on the architectural set)
+§RT_YELLOW Clinic openings_from_defaults=0 default_doors=0 total=0
+§INCONCLUSIVE RT Clinic roofs | VACUOUS: the model has no roofs and the set none
+§INCONCLUSIVE RT Clinic footings | VACUOUS: the model has no footings and the set none
+§FAIL RT Clinic walls | the re-imported walls differ from the original (count, position, size or height beyond the drawing's tolerance) | 989/1012 matched, re-imported 1800 pieces, max dev 13.733 m, 24 difference(s), first: 0ayGa9swL6Jvmb9DQx3xNk (Roof - Main, y-wall 10.312 x 0.267 m): gap 7.916 m in the run, thickness off 0.267 m
+§FAIL RT Clinic doors | the re-imported doors differ from the original (count, position, size or height beyond the drawing's tolerance) | 243/250 matched, re-imported 250, max dev 0.183 m, 7 difference(s), first: 0bpfxAz3XBrAx$RjFuHv4q (First Floor): centre off 0.045 m
+§PASS RT Clinic windows | the re-imported windows differ from the original (count, position, size or height beyond the drawing's tolerance) | 58/58 matched, re-imported 58, max dev 0.000 m
+§PASS RT Clinic slabs | the re-imported slabs differ from the original (count, position, size or height beyond the drawing's tolerance) | 3/3 matched, re-imported 4 bodies, max dev 0.000 m
+§PASS RT Clinic grid lines | the re-imported grid lines differ from the original (count, position, size or height beyond the drawing's tolerance) | 52/52 matched, re-imported 52, max dev 0.000 m
+§PASS RT Clinic levels | the re-imported levels differ from the original (count, position, size or height beyond the drawing's tolerance) | 3/3 matched, re-imported 3, max dev 0.000 m
+§PASS RT Clinic stairs | the re-imported stairs differ from the original (count, position, size or height beyond the drawing's tolerance) | 6/6 matched, re-imported 6, max dev 0.000 m
+§RESULT judged=18 fails=2 inconclusive=3 FAIL

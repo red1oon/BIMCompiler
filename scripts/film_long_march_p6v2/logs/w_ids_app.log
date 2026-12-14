@@ -1,0 +1,19 @@
+§W-IDS-APP ORACLE duplex tools={"ifcopenshell":"0.9.0.post1","ifctester":"0.9.0"} schema=IFC2X3 specs=7 reqs=11
+§W-IDS-APP ORACLE windows tools={"ifcopenshell":"0.9.0.post1","ifctester":"0.9.0"} schema=IFC2X3 specs=6 reqs=28
+§W-IDS-APP PASS N1 duplex: of 11 requirements ifctester judged, 11 same verdict + same failing GlobalIds, 0 not checked (listed), 0 different; applicable sets equal 7 of 7
+§W-IDS-APP N2 spec=5 "Paneel" req=6 property Pset_PlateCommon.ThermalTransmittance [IFCTHERMALTRANSMITTANCEMEASURE] = {"minExclusive":"0.5","maxExclusive":"2.1"} (required) NOT-CHECKED oracle=pass why=per element: 1
+§W-IDS-APP PASS N2 windows: of 28 requirements ifctester judged, 27 same verdict + same failing GlobalIds, 1 not checked (listed), 0 different; applicable sets equal 6 of 6
+§W-IDS-APP C1 Deur req 1 before: oracle=true after: oracle=false/1 app=fail/1
+§W-IDS-APP PASS C1 control: one door value changed -> both tools flip "Deur" requirement 1 to fail for the same 1 element
+═══ W-IDS-APP — real-user, maths-asserted (headless swiftshader) ═══
+§W-IDS-APP P1 page line §IDS-CHECK file=dxf2bim-evidence-1.ids model=Duplex_ARC.ifc source=opened schema=IFC2X3 specs=7 applicable=286 reqs=11 pass=4 fail=7 notChecked=0 ms=136
+§W-IDS-APP PASS P1 Export ▸ Check against IDS… on the opened Duplex · ARC.ifc: 11 of 11 same as ifctester, 0 not checked, 0 different (model=Duplex_ARC.ifc)
+§W-IDS-APP PASS P3 click the failing "material" requirement -> its failing elements selected in the model: §IDS-SELECT spec=5 idx=0 failed=50 selected=39  selSet=39
+§W-IDS-APP P2 spec=5 "Paneel" req=6 property Pset_PlateCommon.ThermalTransmittance [IFCTHERMALTRANSMITTANCEMEASURE] = {"minExclusive":"0.5","maxExclusive":"2.1"} (required) NOT-CHECKED oracle=pass why=per element: 1
+§W-IDS-APP PASS P2 wooden-windows on the page: 27 of 28 same as ifctester, 1 not checked, 0 different
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-IDS-APP n=1 kinds=1
+§NET-FAILLOG-KIND W-IDS-APP x1 log: §STRWALK-OL §SRC-SHAPE elements=265 lines=22898 bytes=1109640 (4187 per element) refused={"noRepresentation":3} angleUnitLine=21 ms=151
+W-IDS-APP: 1 PASS / 0 FAIL
+§W-IDS-APP PASS P0 the page ran with no pageerror / no fatal (the harness NO-ERROR assertion)  {"name":"W-IDS-APP","pass":1,"fail":0}
+§W-IDS-APP VERDICT PASS pass=7 fail=0 inconclusive=0

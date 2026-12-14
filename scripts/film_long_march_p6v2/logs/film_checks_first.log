@@ -1,0 +1,72 @@
+§CHK_FILM /home/red1/Videos/Revit_The_Long_March_Part_VI_EN_v2_2026-12-15.mp4 dur=148.958333s size=92751328
+§CHK_D1 OK   beat=2 D=5.58s
+§CHK_D1 FAIL beat=3 D=15.67s
+§CHK_D1 OK   beat=4 D=4.46s
+§CHK_D1 OK   beat=5 D=5.96s
+§CHK_D1 OK   beat=6 D=4.46s
+§CHK_D1 OK   beat=7 D=3.00s
+§CHK_D1 OK   beat=8 D=5.08s
+§CHK_D1 OK   beat=10 D=6.92s
+§CHK_D1_VERDICT FAIL app_beats=8 over_7s=[('3', 15.667)]
+§CHK_D2_VERDICT PASS sentences!=1: []
+§K2 OK   run 34.83-34.93 keys=1 returns=0 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -15.4 dBFS
+§K2 OK   run 36.08-36.18 keys=1 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -6.9 dBFS
+§K2 OK   run 40.91-41.01 keys=1 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -5.5 dBFS
+§K2 OK   run 56.61-56.71 keys=1 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -11.0 dBFS
+§K2 OK   run 61.83-61.93 keys=1 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -9.1 dBFS
+§K2 OK   run 68.19-68.29 keys=1 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -5.6 dBFS
+§K2 OK   run 71.15-71.25 keys=1 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -6.2 dBFS
+§K2 OK   run 78.49-79.15 keys=2 returns=2 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -7.5 dBFS
+§K2 OK   run 95.24-96.33 keys=10 returns=0 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -13.1 dBFS
+§K2 OK   run 97.44-97.54 keys=1 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.7 dB (gap 163.3) | film peak -5.0 dBFS
+§K2_VERDICT PASS runs=10 bad=0 mean_key_peak=-8.5 dBFS
+§CHK_DECODE errors=0
+§CHK_BLACK none
+§CHK_SILENCE OK   4.67-14.52s (9.85s) over beats ['0a:still', '0b:morph', '1:card']
+§CHK_SILENCE OK   18.78-22.50s (3.73s) over beats ['1:card', '1b:card']
+§CHK_SILENCE OK   24.43-34.84s (10.40s) over beats ['1b:card', '2:app'] app part [('2', 0.21)] = 0.21s
+§CHK_SILENCE FAIL 38.89-40.93s (2.03s) over beats ['2:app', '3:app'] app part [('2', 1.31), ('3', 0.72)] = 2.03s
+§CHK_SILENCE FAIL 44.14-56.63s (12.48s) over beats ['3:app', '4:app'] app part [('3', 11.73), ('4', 0.75)] = 12.48s
+§CHK_SILENCE FAIL 59.05-61.85s (2.81s) over beats ['4:app', '5:app'] app part [('4', 1.29), ('5', 1.52)] = 2.81s
+§CHK_SILENCE FAIL 65.93-68.21s (2.29s) over beats ['5:app', '6:app'] app part [('5', 0.36), ('6', 1.92)] = 2.29s
+§CHK_SILENCE OK   73.36-78.51s (5.15s) over beats ['7:app', '7b:card', '8:app'] app part [('7', 0.39), ('8', 1.55)] = 1.94s
+§CHK_SILENCE OK   84.11-88.56s (4.46s) over beats ['8b:card', '9:card']
+§CHK_SILENCE OK   90.87-95.25s (4.38s) over beats ['9:card', '10:app'] app part [('10', 1.21)] = 1.21s
+§CHK_SILENCE OK   103.09-105.98s (2.89s) over beats ['10b:card', '11:card']
+§CHK_SILENCE OK   109.99-114.98s (4.99s) over beats ['11:card', '12:card']
+§CHK_SILENCE OK   118.53-122.98s (4.45s) over beats ['12:card', '13:card']
+§CHK_SILENCE OK   123.83-134.48s (10.64s) over beats ['13:card', '14:closing', '15:card']
+§CHK_SILENCE OK   136.59-148.97s (12.38s) over beats ['15:card', '16:card']
+§CHK_SILENCE_VERDICT FAIL runs=15 on_app_beats=4
+§CHK_FIT OK   take=V fit=0 film_beat=0b h_frac=0.700 bbox=[428.4,162,1491.5,918]
+§CHK_FIT OK   take=V fit=2 film_beat=2 h_frac=0.700 bbox=[428.4,162,1491.5,918]
+§CHK_FIT OK   take=V fit=3 pair inside=true h_frac=0.450
+§CHK_FIT OK   take=V fit=4 film_beat=4 h_frac=0.700 bbox=[428.4,162,1491.5,918]
+§CHK_FIT OK   take=M fit=0M film_beat=5 h_frac=0.700 bbox=[391.7,162,1528.3,918]
+§CHK_FIT OK   take=M fit=5 film_beat=5 h_frac=0.700 bbox=[391.7,162,1528.3,918]
+§CHK_FIT OK   take=M fit=6 film_beat=6 h_frac=0.660 bbox=[28.8,183.5,931.2,896.5]
+§CHK_FIT OK   take=M fit=10 film_beat=10 h_frac=0.700 bbox=[391.7,162,1528.3,918]
+§CHK_FIT OK   take=R fit=8 film_beat=8 h_frac=0.700 bbox=[393.8,162,1526.2,918]
+§CHK_FIT OK   take=R fit=8s film_beat=8 h_frac=0.658 bbox=[28.8,184.9,931.2,895.1]
+§CHK_FIT_VERDICT PASS judged=10 bad=[]
+§CHK_GHOST_VERDICT PASS lines=7 of 7 max_px=0.000 (±3 px)
+§FILM_ASR FOUND beat=0a "one plan" at 1.80s slot=0.00-9.00 | heard: five beaches one plan can many hands work on one model like that
+§FILM_ASR FOUND beat=1 "objectives" at 14.62s slot=14.00-22.00 | heard: the objectives coordination drawings and the way back from drawings
+§FILM_ASR MISSING beat=3 "back out whole" slot=40.21-55.88 | heard: this one is new something now sits inside a wall
+§FILM_ASR MISSING beat=4 "still open" slot=55.88-60.33 | heard: the issue goes out and comes back the same
+§FILM_ASR FOUND beat=5 "reference checker" at 65.05s slot=60.33-66.29 | heard: the client's rules check the model and agree with the reference checker
+§FILM_ASR MISSING beat=7 "title block" slot=70.75-73.75 | heard: and it prints as a vector pdf
+§FILM_ASR MISSING beat=8 "library's own page|libraries own page|library own page" slot=76.96-82.04 | heard: drawings back in the model again
+§FILM_ASR MISSING beat=10 "comes a model" slot=94.04-100.96 | heard: find on opens a public library's own page
+§FILM_ASR MISSING beat=11 "class by class" slot=105.46-114.46 | heard: the clinic reaches about 98 percent what is left is named
+§FILM_ASR MISSING beat=12 "only its line|only it's line" slot=114.46-122.46 | heard: the front moves about 55 % of revit's ground
+§FILM_ASR MISSING beat=13 "ninety-eight|98" slot=122.46-126.46 | heard: next the vault
+§FILM_ASR MISSING beat=14 "front moves" slot=126.46-133.96 | heard: you
+§FILM_ASR MISSING beat=15 "the vault" slot=133.96-137.96 | heard: still on trial testers are welcome
+§FILM_ASR SKIP beat=17 (not in the cut)
+§FILM_ASR_VERDICT FAIL 3/13 key phrases inside their beats
+§CHK_SHEET /home/red1/.cache/film_long_march/work_p6v2/contact_sheet.png frames=22
+§CHK_FLICKER frames=3575 runs=0 []
+§CHK_FLICKER_VERDICT PASS
+§CHK_OUTLIER frames_off_median=0 []
+§CHK_OUTLIER_INFO 0 frames off their 13-frame median (a camera flight counts too: each listed frame was looked at in the contact pass)

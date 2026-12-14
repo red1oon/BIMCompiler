@@ -1,0 +1,55 @@
+§VOICE_ASR_TURN card=0.0 F
+  said : Five beaches, one plan. Can many hands work on one model like that?
+  heard: Five beaches, one plan. Can many hands work on one model like that?
+§VOICE_ASR_TURN card=2.0 M
+  said : The objectives: coordination, drawings, and the way back from drawings.
+  heard: the objectives, coordination, drawings, and the way back from drawings.
+§VOICE_ASR_TURN card=3.0 M
+  said : Here is what is new since Part Five.
+  heard: Here is what is new since part 5.
+§VOICE_ASR_TURN card=4.0 F
+  said : A new version comes in; the clashes are run again.
+  heard: A new version comes in, the clashes are run again.
+§VOICE_ASR_TURN card=5.0 M
+  said : This one is new: something now sits inside a wall.
+  heard: This one is new. Something now sits inside a wall.
+§VOICE_ASR_TURN card=6.0 F
+  said : The issue goes out, and comes back the same.
+  heard: The issue goes out and comes back the same.
+§VOICE_ASR_TURN card=7.0 M
+  said : The client's rules check the model, and agree with the reference checker.
+  heard: The client's rules check the model and agree with the reference checker.
+§VOICE_ASR_TURN card=8.0 F
+  said : The drawing is the model, cut at a height.
+  heard: The drawing is the model, cut at a height.
+§VOICE_ASR_TURN card=9.0 M
+  said : And it prints as a vector PDF.
+  heard: and it prints as a vector PDF.
+§VOICE_ASR_TURN card=11.0 F
+  said : Drawings back in: the model again.
+  heard: Drawings back in, the model again.
+§VOICE_ASR_TURN card=12.0 M
+  said : Class by class, all pass.
+  heard: Class by class all pass.
+§VOICE_ASR_TURN card=13.0 M
+  said : Move one wall: only its line moves.
+  heard: Move one wall, only its line moves.
+§VOICE_ASR_TURN card=14.0 M
+  said : Find on opens a public library's own page.
+  heard: Find On opens a public library's own page.
+§VOICE_ASR_TURN card=15.0 F
+  said : Four of the five, shown live today.
+  heard: Four of the five shown live today.
+§VOICE_ASR_TURN card=16.0 M
+  said : The clinic reaches about ninety-eight percent; what is left is named.
+  heard: the clinic reaches about 98%. What is left is named.
+§VOICE_ASR_TURN card=17.0 M
+  said : The front moves: about fifty-five percent of Revit's ground.
+  heard: The front moves, about 55% of Revit's ground.
+§VOICE_ASR_TURN card=18.0 F
+  said : Next: the vault.
+  heard: Next the vault.
+§VOICE_ASR_TURN card=20.0 M
+  said : Still on trial. Testers are welcome.
+  heard: Still on trial, testers are welcome.
+§VOICE_WORDS cards=18 words=149

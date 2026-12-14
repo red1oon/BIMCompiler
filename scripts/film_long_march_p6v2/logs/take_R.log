@@ -1,0 +1,50 @@
+§DXF-FDN storey=Level 1 level=-1.25 no floor slab (a foundation plan: @BODYZ=footing, no slab edge, no section slab at the level) gaps_dropped=[GAP:slab_no_top,GAP:section_no_slab]
+§DXF-FOOTING storey=Level 1 footings=7 z=-1.55..-1.25 (@BODYZ=footing, S-FNDN outlines)
+§DXF-ROOF-WINDOW handle=A1 centre=1.376,-10.665 w=1.2245 sill=3.357 (above Level 3 3.1) h=0.1778 src=schedule (SPEC_SHEETS §10.16; body not placed: fills take wall voids)
+§DXF-ROOF-WINDOW handle=A2 centre=7.409,-7.135 w=1.2245 sill=3.357 (above Level 3 3.1) h=0.1778 src=schedule (SPEC_SHEETS §10.16; body not placed: fills take wall voids)
+§DXF-STAIR storey=Level 2 mark=(924.2,-5975.1) risers=16 rise_label=193.75 going=250 rise_model=193.75 walk_m=3.7724 start_m=0.0112 z=0..3.05 treads=15 top_riser=true verts=128 (§10.14 positioned, fill)
+§DXF-STAIR storey=Level 2 mark=(7875.8,-11824.9) risers=16 rise_label=193.75 going=250 rise_model=193.75 walk_m=3.7724 start_m=0.0112 z=0..3.05 treads=15 top_riser=true verts=128 (§10.14 positioned, fill)
+§TAKE_R_SET sheets=9 (DUPLEX_FLOOR_LEVEL_1_std.dxf,DUPLEX_FLOOR_LEVEL_2_std.dxf,DUPLEX_FLOOR_T_FDN_std.dxf,DUPLEX_FRONT_std.dxf,DUPLEX_LEFT_std.dxf,DUPLEX_REAR_std.dxf,DUPLEX_RIGHT_std.dxf,DUPLEX_ROOF_std.dxf,DUPLEX_SECTION_std.dxf) node convert els=143 by class={"IfcWall":127,"IfcSlab":6,"IfcFooting":7,"IfcRoof":1,"IfcStairFlight":2,"opening:door":14,"opening:window":24}
+§TAKE_R_LAP   §RT wall=1P1S0YqvIACk1WRUAAAAAa storey='Level 2' moved +0.5 m in X; candidates=25; §WALL guid=1P1S0YqvIACk1WRUAAAAAa storey='Level 2' axis=x=2.5380 len=3.583 bear=False ext=False pset_lb=False stacked=No
+§TAKE_R_LAP PASS RT Duplex second lap | wall_entities_moved=2 (500/50 = 10.00 mm in x) unchanged=894 other_changed=0 wrong=0 pdf_paths_removed=1 added=1 wall_paths=1
+§TAKE_R_LAP_PIXELS {"size":[3371,2384],"changed":3467,"box":[341,329,377,532]} (72 dpi renders of OUR PDF writer's before / after sheets; changed = |Δgrey| > 40)
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_MACHINE {"cpu":"13th Gen Intel(R) Core(TM) i5-13500HX","gpu":"NVIDIA GeForce RTX 4060 Laptop GPU","ram_gb":31,"chrome":""} chrome=Chrome/147.0.7727.57
+§TAKE_CLOCK R node=1797263978.012 firstFrameTs=1797263978.037
+§TAKE_MARK R rt_start t=1797263979.435
+§TAKE_MARK R rt_menu t=1797263979.435
+§TAKE_MARK R rt_chosen t=1797263980.926
+§TAKE_MARK R rt_sheets t=1797263992.533
+§TAKE_MARK R rt_convert_press t=1797263993.634
+§TAKE_OUTLINER folded
+§TAKE_R_FIT box=[-0.242,-22.183,-1.55,9.042,4.383,6.457] cam=[21.389,8.43,12.834] h_frac=0.7
+§TAKE_MARK R rt_model t=1797263997.401
+§FILM_FIT beat=8 kind=overview bbox_px=[393.8,162,1526.2,918] h_frac=0.7
+§FILM_FIT beat=8s kind=overview bbox_px=[28.8,184.9,931.2,895.1] h_frac=0.658
+§TAKE_MARK R rt_split t=1797264000.011
+§TAKE_MARK R rt_split_end t=1797264002.516
+§TAKE_MARK R rt_orbit_start t=1797264002.972
+§TAKE_MARK R rt_orbit_end t=1797264007.268
+§TAKE_R_CONVERT page inserts=103 (shown: {"Level 1/IfcWall":7,"Level 2/IfcWall":21,"Level 2/IfcSlab":4,"Level 3/IfcWall":23,"Level 3/IfcSlab":2,"Level 1/IfcFooting":7,"Roof/IfcRoof":1,"Level 2/IfcStairFlight":2,"Level 2/IfcDoor":6,"Level 2/IfcWindow":4,"Level 3/IfcDoor":8,"Level 3/IfcWindow":18}) the page's convert by class={"IfcWall":127,"IfcSlab":6,"IfcDoor":14,"IfcWindow":22,"IfcFooting":7,"IfcRoof":1,"IfcStairFlight":2,"opening:door":14,"opening:window":24} | node={"IfcWall":127,"IfcSlab":6,"IfcFooting":7,"IfcRoof":1,"IfcStairFlight":2,"opening:door":14,"opening:window":24} | §DXF-CONVERT counts={"Level 1/IfcWall":7,"Level 2/IfcWall":21,"Level 2/IfcSlab":4,"Level 3/IfcWall":23,"Level 3/IfcSlab":2,"Level 1/IfcFooting":7,"Roof/IfcRoof":1,"Level 2/IfcStairFlight":2,"Level 2/I
+  ✅ R CONVERT Open ▸ DXF with Duplex's drawing set (9 sheets) → Convert: the page's own convert (state.gate.R) = node's convert of the same files (the witness's reader) for every class and opening kind node reads; the page adds only door / window bodies from the project library, never more than the openings  {"pageBy":{"IfcWall":127,"IfcSlab":6,"IfcDoor":14,"IfcWindow":22,"IfcFooting":7,"IfcRoof":1,"IfcStairFlight":2,"opening:door":14,"opening:window":24},"nodeBy":{"IfcWall":127,"IfcSlab":6,"IfcFooting":7,"IfcRoof":1,"IfcStairFlight":2,"opening:door":14,"opening:window":24},"extra":["IfcDoor","IfcWindow"]}
+§TAKE_R_VERDICT CONVERT=PASS
+§TAKE_R_OUTSIDE requests=31 hosts=["https://objectstorage.ap-kulai-2.oraclecloud.com"] first=["https://objectstorage.ap-kulai-2.oraclecloud.com/n/ax3cp6tzwuy2/b/bim-ootb/o/dxf2bim/library/latest.json","https://objectstorage.ap-kulai-2.oraclecloud.com/n/ax3cp6tzwuy2/b/bim-ootb/o/dxf2bim/library/ca2eefeaaa93/index.json","https://objectstorage.ap-kulai-2.oraclecloud.com/n/ax3cp6tzwuy2/b/bim-ootb/o/dxf2bim/library/ca2eefeaaa93/shard_0d.json"]
+§TAKE_R_ERRORS page=0 
+§TAKE_R_RT PASS walls | 43/43 matched, re-imported 127 pieces, max dev 0.000 m
+§TAKE_R_RT PASS doors | 14/14 matched, re-imported 14, max dev 0.000 m
+§TAKE_R_RT PASS windows | 24/24 matched, re-imported 24, max dev 0.000 m
+§TAKE_R_RT PASS slabs | 6/6 matched, re-imported 6 bodies, max dev 0.000 m
+§TAKE_R_RT PASS roofs | 1/1 matched, re-imported 1, max dev 0.000 m
+§TAKE_R_RT PASS grid lines | 7/7 matched, re-imported 7, max dev 0.000 m
+§TAKE_R_RT PASS footings | 7/7 matched, re-imported 7, max dev 0.000 m
+§TAKE_R_RT PASS levels | 3/3 matched, re-imported 3, max dev 0.000 m
+§TAKE_R_RT PASS stairs | 2/2 matched, re-imported 2, max dev 0.000 m
+§TAKE_R_RT PASS lap-2 grid | original x=[1@0.208,2@4.400,3@8.591] y=[A@-17.591,B@-9.972,C@-7.829,D@-0.208] ro
+§TAKE_R_RT PASS second lap | wall_entities_moved=2 (500/50 = 10.00 mm in x) unchanged=894 other_changed=0 wro
+  ✅ R RT W-ROUNDTRIP-CLOSED re-run inside the take: every Duplex row PASS (11 of 11)  walls=PASS, doors=PASS, windows=PASS, slabs=PASS, roofs=PASS, grid lines=PASS, footings=PASS, levels=PASS, stairs=PASS, lap-2 grid=PASS, second lap=PASS
+§TAKE_R_VERDICT RT=PASS
+  ✅ R LAP the second lap (one wall +0.5 m on the round-tripped model): moveArm PASS, the before / after sheets from OUR PDF writer differ only in a computed box  {"size":[3371,2384],"changed":3467,"box":[341,329,377,532]}
+§TAKE_R_VERDICT LAP=PASS
+§TAKE R frames=1741 span_s=29.2 marks=10 keys=2
+§TAKE_R_RESULT 3 PASS / 0 FAIL
+exit=0

@@ -1,0 +1,24 @@
+═══ W-PICK-JOINED — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=40 waitedMs=1187
+§PJ SETUP clear ground 15,-15
+§PJ wall w1 §WALL commit rows=1 ms=99 gid=gesture-grp-197 ids=233 mode=line chain=open verify=true axis=[[15.000000059637067,-15.000000000000012],[20.99999994036293,-15.000000000000012]]
+§PJ wall w2 §WALL commit rows=1 ms=95 gid=gesture-grp-198 ids=234 mode=line chain=open verify=true axis=[[21,-14.899999618530273],[21,-10.999999837746387]]
+§PJ wall w3 §WALL commit rows=1 ms=93 gid=gesture-grp-199 ids=235 mode=line chain=open verify=true axis=[[20.899999618530273,-11],[14.99999975953548,-11.000000000000014]]
+§PJ wall w4 (backwards) §WALL commit rows=1 ms=96 gid=gesture-grp-200 ids=236 mode=line chain=open verify=true axis=[[15,-14.899999618530273],[15,-11.100000381469727]]
+§PJ P1 §SLAB commit rows=1 ms=21 gid=gesture-grp-201 ids=237 mode=pick floor class=IfcSlab FLOOR verify=true | §SLAB pick walls=233,234,235,236 side=inner corners=4 area=22.040000 joins stored=0 derived=4 reversed=1 ring=[[15.1,-14.900000000000013],[20.9,-14.900000000000013],[20.9,-11.1],[15.1,-11.100000000000014]] area=22.04000000000005 want=22.04000000000007 keys=["boundary","thickness","base","kind","ifc_class","predefined_type","boundaryFrom"]
+  ✅ P1 four walls of four gestures (the fourth backwards) → Pick walls = ONE GEOM_SLAB, ring area = (Lx − t)(Ly − t) (≤1e-6 rel)  {"rows":1,"got":22.04000000000005,"want":22.04000000000007}
+  ✅ P1 the chain was followed over joined corners with one wall reversed (§… pick … reversed=1)  §SLAB pick walls=233,234,235,236 side=inner corners=4 area=22.040000 joins stored=0 derived=4 reversed=1
+§PJ P5 PAR fids=201 differ=0
+  ✅ P5 incremental = cold full replay after the slab  0 of 201 differ
+§PJ wall a1 §WALL commit rows=1 ms=97 gid=gesture-grp-202 ids=238 mode=line chain=open verify=true axis=[[14.999999497894843,-7.000000000000013],[19.000000502105156,-7.000000000000013]]
+§PJ wall a2 §WALL commit rows=1 ms=94 gid=gesture-grp-203 ids=239 mode=line chain=open verify=true axis=[[19,-6.900000095367432],[19,-3.900000022912532]]
+§PJ P2 §SLAB-REFUSE reason=pick-walls-not-closed mode=pick kind=floor — no drawn wall is joined where #239 ends — the chain is open (walls that merely butt are not joined: draw against the wall, or J) (nothi rows=0
+  ✅ P2 Pick walls on an open L is refused pick-walls-not-closed, 0 rows  §SLAB-REFUSE reason=pick-walls-not-closed mode=pick kind=floor — no drawn wall is joined where #239 ends — the chain is 
+§PJ P3 rows=["GEOM_ROOM_MOVE"] Σ=4.260000287515602 union=4.260000287515603 closedL=4.2600002875155845 | §BONSAI §WALL-JOINS fold walls=6 joined=5 L=5 T=0 derived=6 keptStored=0 broken=0 skipped=0 ms=0
+  ✅ P3 the L moved by one GEOM_ROOM_MOVE stays joined: union = Σ = the closed L (≤1e-6 rel)  {"sum":4.260000287515602,"union":4.260000287515603,"want":4.2600002875155845}
+§PJ P4 §SLAB commit rows=1 ms=14 gid=gesture-grp-207 ids=246 mode=pick floor class=IfcSlab FLOOR verify=true box=[24.099999316076612,-0.9000002055985412,28.899999803999286,1.8999998711294641] want=[24.1,-0.9,28.9,1.9] area=13.440001734477946 want=13.44
+  ✅ P4 Pick walls on a mirrored rectangle: area = the inner rectangle, box = the mirrored one (≤1e-6)  {"box":[24.099999316076612,-0.9000002055985412,28.899999803999286,1.8999998711294641],"wbox":[24.1,-0.9,28.9,1.9]}
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-PICK-JOINED n=1 kinds=1
+§NET-FAILLOG-KIND W-PICK-JOINED x1 log: §SLAB-REFUSE reason=pick-walls-not-closed mode=pick kind=floor — no drawn wall is joined where #239 ends — the chain is open (walls that merely butt are not joined: draw against the wall, or J) (nothi
+W-PICK-JOINED: 7 PASS / 0 FAIL

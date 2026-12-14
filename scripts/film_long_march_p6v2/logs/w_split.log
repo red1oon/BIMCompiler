@@ -1,0 +1,38 @@
+═══ W-SPLIT — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=40 waitedMs=2065
+§SP SETUP clear ground 15,-15 page split hook=true
+§SP wall W §WALL commit rows=1 ms=98 gid=gesture-grp-197 ids=233 +type typeRef=234 mode=line chain=open verify=true row={"axis":{"line":[[15.000000082483709,-14.999999979379535],[22.999999917516284,-14.999999979379533]]},"justify":"centre","base":{"z":0},"ifc_class":"IfcWall","typeRef":234}
+§SP wall C §WALL commit rows=1 ms=96 gid=gesture-grp-198 ids=235 mode=line chain=open verify=true
+§SP door at x=17 §INSOPEN commit gid=gesture-grp-199 source=44 copy=#236 cut=#237 link=#238 target=#233 rot=90 centre=17.000,-15.000,1.043 void={"c1":[16.375 copy=236 cut=237
+§SP door at x=21 §INSOPEN commit gid=gesture-grp-200 source=44 copy=#239 cut=#240 link=#241 target=#233 rot=90 centre=21.000,-15.000,1.043 void={"c1":[20.374 copy=239 cut=240
+§SP SETUP W=233 C=235 doors=236,239 holes=237,240
+§SP PRE volumes={"233":4.74374992692594,"235":1.8749999943107507} Σ=6.618749921236691 union=6.618749921236698
+§SP S1 armed=§SPLIT armed fid=233 — click the point on the wall (Escape cancels) | §SPLIT commit row=242 of=233 s=4.000000 len=8.000000 cuts=240 riders=239 typeRef=234 level=- ms=96 verify=true rows=["GEOM_WALL"] row={"axis":{"line":[[19,-14.999999979],[22.999999918,-14.999999979]]},"justify":"centre","base":{"z":0},"ifc_class":"IfcWall","typeRef":234,"provenance":"derived:user-edit","split":{"of":233,"s":3.999999918,"cuts":[240],"riders":[{"fid":239,"via":240}]}}
+  ✅ S1 Shift+S + a click on W = ONE GEOM_WALL row (split.of = W, the same typeRef / level / base, riders = the second door)  ["GEOM_WALL"]
+§SP S2 P=[19,-14.999999979] boxW=[15,-15.125,0,19,-14.875,3] boxN=[19,-15.125,0,23.125,-14.875,3] err=0 volumes={"233":2.37187494137161,"235":1.8749999943107507,"242":2.3718749859171115} Σ=6.6187499215994725 union=6.618749921122832 | §BONSAI §WALL-JOINS fold walls=3 joined=1 L=1 T=0 derived=2 keptStored=1 broken=0 skipped=0 ms=0
+  ✅ S2 W ends at P and N spans P → B (AABBs ≤1e-5)  err=0
+  ✅ S2 vol(W') + vol(N) = vol(W) (≤1e-6 rel); Σ = union over {W', N, C} (no overlap); union = before (no gap)  {"sum":6.6187499215994725,"union":6.618749921122832,"before":6.618749921236698}
+§SP S6 PAR fids=201 differ=0 [] | §BONSAI §FOLD-INCR changed=1 touched=1 rebuilt=0 removed=1 kept=199 ms=84 worker=1 wNew=2 wKept=19 wGone=0 outsideFold=1 regen[rebuilt=4 hits=37 tess=2 tessHits=19 seedBuilt=0 seedHits=18]
+  ✅ S6 incremental scene after the split = cold full replay (per fid)  0 of 201 differ
+§SP S7 {"products":{"Wall 233":{"volume":2.3718749445303935,"box":[15.000000082483709,-15.124999979379535,-9.189146332744258e-9,19.00000000048371,-14.874999979379531,3]},"Wall 235":{"volume":1.8749999940830597,"box":[22.8999999954788,-15.099999979,0,23.100000542544016,-11.87499997077687,3]},"Wall 242":{"volume":2.3718749890279955,"box":[19,-15.124999979,-9.189146332744258e-9,23.124999954788006,-14.874999979,3]}},"statementsOurs":0} screen={"233":2.37187494137161,"235":1.8749999940830318,"242":2.3718749859171115} bad=[]
+  ✅ S7 IfcOpenShell reads W', N and C at their on-screen volumes and boxes (≤1e-4), 0 statements on them  bad=[]
+§SP S3 hole open in N=true host(door2)=242 nudge N §LINK-RIDE derived host=242 children=[239] (1 row, the children ride on screen) dy=[0,1] nudge W §LINK-RIDE derived host=233 children=[236] (1 row, the children ride on screen) dy=[1,0]
+  ✅ S3 the second door's hole is open in N and its host is N  {"open":true,"host":242}
+  ✅ S3 N nudged 1 m carries the second door (Δ = 1), the first stays; W' nudged carries the first door, the second stays  {"dyN":[0,1],"dyW":[1,0]}
+§SP S4 §TYPE-EDIT key=234 n=2 follow=2 ms=111 checkMs=58 row=245 path=layers[0].thickness 0.1→0.15 checked=2 (one GEOM_TYPE_OVERRIDE row, one Ctrl+Z) thick after=[0.2999992370605469,0.2999992370605469] undo=[0.25,0.25]
+  ✅ S4 an Edit type layer1=0.15 → both pieces 0.30 thick (≤1e-5); Ctrl+Z → 0.25  {"th1":[0.2999992370605469,0.2999992370605469],"th0":[0.25,0.25]}
+§SP S5 Ctrl+Z differ=0 [] Ctrl+Y differ=0 []
+  ✅ S5 one Ctrl+Z → every fid identical to before the split; Ctrl+Y → identical to after  undo 0 redo 0
+  ✅ S8 a click inside the first door's hole is refused through-opening, 0 rows  §SPLIT-REFUSE reason=through-opening fid=233 — the point is inside hole #237 (from 1.375 to 2.625 m along the wall): a door is never cut in 
+§SP S8 hole §SPLIT-REFUSE reason=through-opening fid=233 — the point is inside hole #237 (from 1.375 to 2.625 m along the wall): a door is never cut in two (nothing committed)
+  ✅ S8 Shift+S with nothing selected is refused not-one-wall, 0 rows  §SPLIT-REFUSE reason=not-one-wall fid= — select ONE drawn wall, then Shift+S (a wall of the opened model is not split) (nothing committed)
+  ✅ S8 an opened Duplex wall is refused not-one-wall, 0 rows  §SPLIT-REFUSE reason=not-one-wall fid=1 — select ONE drawn wall, then Shift+S (a wall of the opened model is not split) (nothing committed)
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-SPLIT n=6 kinds=6
+§NET-FAILLOG-KIND W-SPLIT x1 log: §FAMILY-CONVENTION loaded rows=2 refused=0
+§NET-FAILLOG-KIND W-SPLIT x1 log: §SPLIT-REFUSE reason=through-opening fid=233 — the point is inside hole #237 (from 1.375 to 2.625 m along the wall): a door is never cut in two (nothing committed)
+§NET-FAILLOG-KIND W-SPLIT x1 log: §SPLIT-REFUSE reason=not-one-wall fid= — select ONE drawn wall, then Shift+S (a wall of the opened model is not split) (nothing committed)
+§NET-FAILLOG-KIND W-SPLIT x1 log: §FAMILY-RULE fid=1 hash=b6ddf8656fba6916 role=h kind=stretch level=SHAPE value=[0.273158,2.321842] basis=the one interior band whose crossing faces all run along the axis; sibling fa02b731d5c25f5a (h 
+§NET-FAILLOG-KIND W-SPLIT x1 log: §FAMILY-RULE fid=1 hash=b6ddf8656fba6916 role=h kind=kept level=SHAPE value=[0.273158,0.273158] basis=measured on the mesh (§0 bands); sibling fa02b731d5c25f5a (h 2.795): planes differ by 0.0211; sibl
+§NET-FAILLOG-KIND W-SPLIT x1 log: §SPLIT-REFUSE reason=not-one-wall fid=1 — select ONE drawn wall, then Shift+S (a wall of the opened model is not split) (nothing committed)
+W-SPLIT: 13 PASS / 0 FAIL

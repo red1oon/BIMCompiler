@@ -1,0 +1,46 @@
+§TAKE_M_ORACLE tools={"ifcopenshell":"0.9.0.post1","ifctester":"0.9.0"} specs=7
+§TAKE_M_GHOST_SRC plan=DUPLEX_FLOOR_LEVEL_1_std.dxf (1:50, mm) cut_z=1.2 grid lines=7 labels=["1","2","3","A","B","C","D"] wall polylines=27 | model grid (std2d §GRID)=[{"label":"1","axis":"x","pos":0.2085},{"label":"2","axis":"x","pos":4.4},{"label":"3","axis":"x","pos":8.5915},{"label":"A","axis":"y","pos":-17.5915},{"label":"B","axis":"y","pos":-9.9715},{"label":"C","axis":"y","pos":-7.8285},{"label":"D","axis":"y","pos":-0.2085}]
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_MACHINE {"cpu":"13th Gen Intel(R) Core(TM) i5-13500HX","gpu":"NVIDIA GeForce RTX 4060 Laptop GPU","ram_gb":31,"chrome":""} chrome=Chrome/147.0.7727.57
+§TAKE_OUTLINER folded
+§TAKE_M_FIT box=[-0.025,-22.183,-1.25,8.825,4.383,6.635] cam=[21.07,8.276,12.923] h_frac=0.7
+§TAKE_CLOCK M node=1797263637.487 firstFrameTs=1797263637.505
+§TAKE_MARK M open_view t=1797263639.316
+§FILM_FIT beat=0M kind=overview bbox_px=[391.7,162,1528.3,918] h_frac=0.7
+§TAKE_MARK M ids_start t=1797263639.318
+§TAKE_MARK M ids_menu t=1797263639.318
+§TAKE_MARK M ids_row_click t=1797263641.621
+§TAKE_MARK M ids_report t=1797263643.349 {"panel":null}
+§FILM_FIT beat=5 kind=overview bbox_px=[391.7,162,1528.3,918] h_frac=0.7
+§TAKE_M_IDS §IDS-CHECK file=dxf2bim-evidence-1.ids model=Duplex_ARC.ifc source=opened schema=IFC2X3 specs=7 applicable=286 reqs=11 pass=4 fail=7 notChecked=0 ms=115 | of 11 requirements ifctester judged: same 11, not checked 0, different 0
+§TAKE_MARK M ids_select t=1797263646.117 {"line":"§IDS-SELECT spec=5 idx=0 failed=50 selected=39"}
+  ✅ M IDS Check against IDS on the opened Duplex: of 11 requirements ifctester judged, 11 the same verdict + failing GlobalIds, 0 not checked, 0 different; a failing row selects its elements  §IDS-SELECT spec=5 idx=0 failed=50 selected=39
+§TAKE_M_VERDICT IDS=PASS
+§FILM_GHOST lines=7 of model grid 7 max_px=0.000 per=[{"label":"1","px":0},{"label":"2","px":0},{"label":"3","px":0},{"label":"A","px":0},{"label":"B","px":0},{"label":"C","px":0},{"label":"D","px":0}] PASS (plan 1 A-GRID mm→m at cut_z=1.2 vs std2d §GRID on the model box, the page camera)
+§FILM_FIT beat=6 kind=overview bbox_px=[28.8,183.5,931.2,896.5] h_frac=0.66
+§TAKE_MARK M ghost_frame t=1797263648.436
+§TAKE_MARK M ghost_held t=1797263649.982
+  ✅ M GHOST plan 1's grid lines (DXF mm → m at the cut height) project within ±3 px of the model's grid (std2d §GRID) on the page camera, every line  {"n":7,"max":0}
+§TAKE_M_VERDICT GHOST=PASS
+§TAKE_MARK M sheet_start t=1797263649.982
+§TAKE_MARK M sheet_menu t=1797263649.982
+§TAKE_MARK M sheet_compose_click t=1797263654.197
+§TAKE_MARK M sheet_composed t=1797263655.269 {"panel":null,"head":"§SHEET paper=A1 by=auto mm=841x594 views=3 main_scale=1:50 (ISO 5455 §4.2: FLOOR_LEVEL_1)"}
+§TAKE_MARK M pdf_menu t=1797263655.950
+§TAKE_MARK M sheet_pdf t=1797263657.133
+§TAKE_M_SHEET §SHEET paper=A1 by=auto mm=841x594 views=3 main_scale=1:50 (ISO 5455 §4.2: FLOOR_LEVEL_1) | §SHEET_PROJECT {"name":"0001","longName":"Duplex Apartment","phase":"Project Status","person":"cskender","organization":null} | pdf {"sheet":["841","594"],"pdf_mm":[841,594],"scale150":true,"titleblock_from_model":["Duplex Apartment","cskender"],"images":0,"bytes":32373}
+  ✅ M SHEET Compose sheet (plan 1 at 1:50) → PDF: the page is the §SHEET paper, "1:50" and a title-block value from the model are TEXT, 0 raster images (vector)  {"sheet":["841","594"],"pdf_mm":[841,594],"scale150":true,"titleblock_from_model":["Duplex Apartment","cskender"],"images":0,"bytes":32373}
+§TAKE_M_VERDICT SHEET=PASS
+§TAKE_MARK M find_start t=1797263659.452
+§FILM_FIT beat=10 kind=overview bbox_px=[391.7,162,1528.3,918] h_frac=0.7
+§TAKE_MARK M find_menu t=1797263659.455
+§TAKE_MARK M find_field t=1797263661.322 {"field":{"x":1549,"y":100,"w":290,"h":46}}
+§TAKE_MARK M find_done t=1797263665.109 {"field":{"x":1549,"y":100,"w":290,"h":46},"opened":[["https://source.thenbs.com/","_blank","noopener"]],"line":"§PALETTE-FIND provider=nbs kind=door url=https://source.thenbs.com/ query=\"door 900 × 2100 mm\" (a new tab; the query is on your clipboard for their search box; nothing fetched here)"}
+§TAKE_M_FIND opened=[["https://source.thenbs.com/","_blank","noopener"]] | §PALETTE-FIND provider=nbs kind=door url=https://source.thenbs.com/ query="door 900 × 2100 mm" (a new tab; the query is on your clipboard for their search box; nothing fetched here) | provider requests=0
+  ✅ M FIND Find on…: door + "900 x 2100" + NBS Source → ONE window.open of the library's own page (https://source.thenbs.com/, _blank, noopener), query "door 900 × 2100 mm"; 0 requests to a provider  [["https://source.thenbs.com/","_blank","noopener"]]
+§TAKE_M_VERDICT FIND=PASS
+§TAKE_M_OUTSIDE requests=0 hosts=[]
+§TAKE_M_ERRORS page=0 
+§TAKE M frames=1595 span_s=27.6 marks=18 keys=14
+§TAKE_M_RESULT 4 PASS / 0 FAIL
+exit=0

@@ -8,7 +8,8 @@ Every sentence the film says must be tied to a witness that proves it (bim-ootb 
 Read the log after every run.
 ```
 
-## ▶ RESUME HERE — "resume film" (2026-12-14 late: Part VI "Normandy" **v2 TO BUILD**, storyboard below; v1 stays)
+## ▶ RESUME HERE — "resume film" (2026-12-15: Part VI "Normandy" **v2 BUILT**, awaiting red1's one viewing; v1 kept)
+**Part VI v2 is BUILT** (`~/Videos/Revit_The_Long_March_Part_VI_EN_v2_2026-12-15.mp4` + `_phone`, 2:15, takes V 4/0 · M 4/0 · R 3/0, every film check PASS incl. FIT + GHOST; builder `scripts/film_long_march_p6v2/`; record: §PART VI BUILD RESULT v2 at the end of this file). Next film = Part VII, the vault. Earlier status, kept:
 **Owner on v1, verbatim:** *"The film is a bit crude, Duplex was too small on canvas, not clear how the clashes appear. No clear also where the 2D comes from. It be good
 if some frames on menu calls, can be quick to just give some idea. Ideally a flow that I can follow comfortably."* The v1 builder stopped here (context); a fresh builder
 builds v2 from **§PART VI v2 STORYBOARD** (end of this file): copy `scripts/film_long_march_p6/` → keep the gate (`prewit.sh`, re-run first), re-shoot takes V / M / R.
@@ -839,3 +840,34 @@ numbers, no algorithm names; held ≈ 1 s per line + 2 s:
 - **Everyday tools:** mirror · split · offset a copy · floors from separately drawn walls (W-MIRROR, W-SPLIT, W-OFFSET-COPY, W-PICK-JOINED — **add these four to
   `prewit.sh` and re-run them**; a line whose witness is not green on the recording machine is LEFT OFF the card, never shown)
 Card data from facts.py's green map (extend it with the four new witnesses), never typed. The closing ✓ copy (10b) reads the takes' verdicts.
+
+## PART VI BUILD RESULT v2 (2026-12-15; scripts + logs `scripts/film_long_march_p6v2/`, film NOT in git; spec: §PART VI v2 STORYBOARD)
+**Film:** `~/Videos/Revit_The_Long_March_Part_VI_EN_v2_2026-12-15.mp4` (135.1 s, 1920×1080, 24 fps, 22 beats, 8 app beats) + `…_phone.mp4` (1280 wide, 6.7 MB). v1 kept.
+**Recorded against** bim-ootb origin/main `ecf8ff23e` (release 1.99.2, = #4047 + the release commit), a detached worktree served from disk. GPU free before every take (185 MiB, no client).
+**Gate re-run first (`prewit.sh`, `logs/`), 14 witnesses:** W-BCF-ROUNDTRIP 12/0 · W-CLASH-DIFF 6/0 · W-IDS-APP 7/0 · W-PQ-BADGE 4/0 · W-BIMDOC-ISO 6/0 · W-SHEET-GRADE 25/0 ·
+W-E2E-SHEET 7/0 · W-E2E-SHEET-REGEN 5/0 · W-PALETTE-LINKOUT 7/0 · W-ROUNDTRIP-CLOSED Duplex 11/11 rows PASS (Clinic walls 989/1012 + doors 243/250 FAIL, parked) · **new:**
+W-MIRROR 16/0 · W-SPLIT 13/0 · W-OFFSET-COPY 8/0 · W-PICK-JOINED 7/0. Every NEW SINCE PART V line is green, so none is left off the card.
+**Takes (RTX 4060 via EGL, each alone under the GPU + browser locks; the Viewer now forced to redraw each tick: take V 690 frames in 36 s, v1 had 74 in 20 s):**
+- **V 4/0:** fitted 3/4 view (az 40°, el 30°) `§FILM_FIT` h_frac 0.70. DIFF: Clashes ▸ ↻ through the real C key + ↻ click, v1 391 rows / 373 open stored; v2 (an ELEC terminal moved into a
+  wall, one element moved 200 m) at the same url → "NEW 1 · RESOLVED 1 · STILL OPEN 372", the sets equal. NEWPAIR: the NEW row clicked = the pair; tinted through `A.showRuleModeTint`;
+  the pair box inside the view (h_frac 0.45). BCF: MaximumInformation + the new-clash issue (title + one comment, 2 clip planes, the fitted view) through the chooser, planes ≤ 1e-9,
+  Export BCF → 265 of 265 leaves equal; BCFTC: the issue's title + comment as sent = as exported, the export re-imported through the chooser.
+- **M 4/0:** IDS 11 of 11 the same as ifctester, the failing row selects 39. GHOST: plan 1 at 1:50 (the node std2d set) A-GRID lines mm → m at the cut height (1.2 m) vs std2d's
+  `§GRID` positions on the model box, the page camera: 7 of 7 lines, max 0.000 px. SHEET A1 841 × 594 mm, "1:50" + model values as text, 0 images. FIND: one window.open, 0 provider requests.
+- **R 3/0:** the page's convert = node's for every class; W-ROUNDTRIP-CLOSED re-run inside the take: Duplex 11/11 PASS; second lap 2 wall entities moved, 894 unchanged, 3,467 px changed.
+  Only outside host: the project's own OCI bucket (31 requests, the door / window library).
+**Film checks (`logs/film_checks.log`):** D1 PASS (8 app beats ≤ 7 s, longest 6.92 s) · D2 PASS · K2 PASS (10 runs) · ASR PASS 18/18 · FLICKER PASS · OUTLIER 0 · decode 0 · black none ·
+SILENCE PASS · cards overflow 0 · **FIT PASS** (10 judged, every overview ≥ 0.658; the pair inside) · **GHOST PASS** (7/7, max 0.000 px, ±3 px).
+**What the film does (per the storyboard):** the map's Force line lands on the STEP BAR (① lit; its dashes in the map's printed blue, `§FILM_BLUE` [5, 38, 148]) then the fitted Duplex;
+every app beat = the menu path chip → the action → ONE caption; NEW SINCE PART V typed group by group after the BEFORE chart; closed copy ✓ on 4 of 5 groups (everyday tools shown
+only on the chart, so "–"), voiced "Four of the five, shown live today."; splits: model | sheet with the ghost (beat 6), original | rebuilt (beat 8); the class checklist ticks row by row.
+**Changed against the storyboard (and why):**
+- **The NEW row's fly is the take's, not the app's (FINDING, below).** The row click is real and logged; the camera move after it is the take's eased 0.9 s fly to the pair box.
+- Beat 8's one line split in two (F "Drawings back in: the model again." on the split; M "Class by class, all pass." on the checklist card), so each picture carries its line.
+- The PDF beat = a short app beat (Sheet ▸ PDF, voiced) + the silent PDF card. No chapter cards (the step bar carries the structure). The second lap stays the v1 sheet card.
+- Take R frames its rebuilt model in its LEFT half, as take M frames the original; compose pastes it on the right (framed on the right half the off-axis view spread the box: h_frac 0.494).
+- The ghost check agrees to 0.000 px because the drawing's grid lines and std2d's grid positions are the same numbers (mm ↔ m): it proves the mapping and the placement, not a tolerance.
+**FINDINGS (for the coordinator):** (1) **Viewer: a NEW / RESOLVED row in "Clashes since the last version" does not frame its pair** — `A.zoomToGuids` looks meshes up by
+`userData.guid`, and none carries these GUIDs: `[S225] §ZOOM_SET_MISS n=2` (take_V.log `§TAKE_V_FINDING`). (2) `A.findSelectSet` is not loaded on a fresh Viewer page (lazy). (3) v1's two
+findings stand (roof skylights get no library body; the title block carries the public sample's author user name).
+

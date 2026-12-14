@@ -1,0 +1,12 @@
+═══ W-E2E-SHEET — real-user, maths-asserted (headless swiftshader) ═══
+  §OPEN-SETTLE candidates=40 waitedMs=1
+  ✅ E1 LAZY (no SheetCompose before the first compose, present after)  before=undefined after=object
+  ✅ E2 COMPOSE (§SHEET names the paper, plan 1 at 1:50, every view has a row)  §SHEET paper=A1 by=auto mm=841x594 views=3 main_scale=1:50 (ISO 5455 §4.2: FLOOR_LEVEL_1) rows=FLOOR_LEVEL_1,FLOOR_LEVEL_2,FLOOR_T_FDN plans=FLOOR_LEVEL_1,FLOOR_LEVEL_2,FLOOR_T_FDN
+  ✅ E3 PLACE (a typed row is taken: by=user at the typed x)  §SHEET_VIEW id=FLOOR_LEVEL_2 scale=1:100 box=328.00,274.40,508.00,579.00 anchor=374.00,533.00 by=user items=421 title="LEVEL 2 PLAN (FFL +3.100)  1:100"
+  ✅ E4 PARITY (downloaded sheet DXF == node compose, byte for byte)  page=194118 node=194118 paper=A1
+  ✅ E5 REGISTER (a loaded register row of this file fills the drawing number; the downloaded DXF carries it)  §SHEET_TB_REGISTER loaded file=w_e2e_sheet_register.json rows=2 | §SHEET_TB_REGISTER file_sha=b347a2c8aa8f states=4 | §SHEET_TB_REGISTER rows=2 matched=A-201/2 by=sha256 sha=b347a2c8aa8f status=CO input=A-201 dxf_has=true
+  ✅ E6 FDN-CUT (the foundation plan cut: 0.562 yellow by method; typed 1.2 -> by=user cut_z=-0.050 walls_cut=6/7, falsified, no @DEFAULT; emptied -> by=method cut_z=-0.688, @DEFAULT back)  before={"has":true,"value":"0.562","yellow":true,"dflt":true} typed: §FDN_PLAN storey='T/FDN' elev=-1.2500 cut_z=-0.050 by=user walls_cut=6/7 (the cut height s | §FDN_PLAN_FALSIFIED storey='T/FDN' walls_cut=6/7: a foundation wall is after={"has":true,"value":"1.200","yellow":false,"dflt":false} emptied: §FDN_PLAN storey='T/FDN' elev=-1.2500 cut_z=-0.688 by=method walls_cut=7/7 (STATED METHOD  after={"has":true,"value":"0.562","yellow":true,"dflt":true}
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-E2E-SHEET n=1 kinds=1
+§NET-FAILLOG-KIND W-E2E-SHEET x1 log: §STRWALK-OL §SRC-SHAPE elements=265 lines=22898 bytes=1109640 (4187 per element) refused={"noRepresentation":3} angleUnitLine=21 ms=132
+W-E2E-SHEET: 7 PASS / 0 FAIL

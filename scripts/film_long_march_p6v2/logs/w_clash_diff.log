@@ -1,0 +1,22 @@
+  [page] §CLASH_VERSIONS_MODULE loaded
+  [page] §LAZY name=clashver files=1 fetched=1 ms=5 ok=true
+  [page] §CLASH-RUN model=Ifc2x3_Duplex_Federated version=5dbd8cac9e92 box=528 open=373 unknown=18 ms=1414
+  [page] §CLASH-DIFF model=Ifc2x3_Duplex_Federated from=none to=5dbd8cac9e92 (first run of this model: stored, nothing to compare)
+§W-CLASH-DIFF v1 model=Ifc2x3_Duplex_Federated version=5dbd8cac9e92 rows=391 open=373 first=true
+§W-CLASH-DIFF PASS C1 control: v1 classified against itself -> new=0 resolved=0 still=373
+§W-CLASH-DIFF choice A=2OrWItJ6zAwBNp0OUxK$Dv (its one open pair 2O2Fr$t4X7Zf8NOew3FNtn|2OrWItJ6zAwBNp0OUxK$Dv) X=29iJ3Qorb7pw3KGs9fdkw3 (IfcFlowTerminal, no row in v1) -> centre of Y=2O2Fr$t4X7Zf8NOew3FNqI (IfcWallStandardCase)
+  [page] §CLASH-DIFF stored runs for model=Ifc2x3_Duplex_Federated n=1: re-run when the model has streamed
+  [page] §CLASH_VERSIONS_MODULE loaded
+  [page] §LAZY name=clashver files=1 fetched=1 ms=9 ok=true
+  [page] §CLASH-RUN model=Ifc2x3_Duplex_Federated version=6ac438c9201d box=525 open=373 unknown=18 ms=1599
+  [page] §CLASH-DIFF model=Ifc2x3_Duplex_Federated from=5dbd8cac9e92 to=6ac438c9201d new=1 resolved=1 still=372 unknown=18 rulesChanged=0
+  [page] §CLASH-DIFF-PAIR kind=NEW a=29iJ3Qorb7pw3KGs9fdkw3 b=2O2Fr$t4X7Zf8NOew3FNqI
+  [page] §CLASH-DIFF-PAIR kind=RESOLVED a=2O2Fr$t4X7Zf8NOew3FNtn b=2OrWItJ6zAwBNp0OUxK$Dv
+§W-CLASH-DIFF PASS D1 opening v2 re-ran the clash matrix by itself: §CLASH-DIFF model=Ifc2x3_Duplex_Federated from=5dbd8cac9e92 to=6ac438c9201d new=1 resolved=1 still=372 unknown=18 rulesChanged=0
+§W-CLASH-DIFF expected new=["29iJ3Qorb7pw3KGs9fdkw3|2O2Fr$t4X7Zf8NOew3FNqI"] resolved=["2O2Fr$t4X7Zf8NOew3FNtn|2OrWItJ6zAwBNp0OUxK$Dv"] still=372 | page new=["29iJ3Qorb7pw3KGs9fdkw3|2O2Fr$t4X7Zf8NOew3FNqI"] resolved=["2O2Fr$t4X7Zf8NOew3FNtn|2OrWItJ6zAwBNp0OUxK$Dv"] still=372 unknown=18
+§W-CLASH-DIFF PASS C2 the narrow verdict of X|Y is CLASH
+§W-CLASH-DIFF PASS D2 NEW / RESOLVED / STILL OPEN equal the expected sets exactly: new 1/1, resolved 1/1, still 372/372
+§W-CLASH-DIFF PASS D3 the classification is shown: "NEW 1 · RESOLVED 1 · STILL OPEN 372 · unjudged 18"
+  [page] §CLASH-DIFF-BCF topics=374 bytes=806752
+§W-CLASH-DIFF PASS D4 BCF export re-read: 374 topics (want 374), Resolved = ["2O2Fr$t4X7Zf8NOew3FNtn|2OrWItJ6zAwBNp0OUxK$Dv"], NEW = ["29iJ3Qorb7pw3KGs9fdkw3|2O2Fr$t4X7Zf8NOew3FNqI"]
+§W-CLASH-DIFF VERDICT PASS pass=6 fail=0 inconclusive=0
