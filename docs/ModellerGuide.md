@@ -1350,8 +1350,8 @@ millimetres, for CAD work and for re-import).
 
 **After an edit**, export again: the sheet you composed comes back (same paper, scales, positions and title block), so only what you
 changed moves on paper. The 2D export reads the IFC you opened; **Redraw from the current model** draws from the Modeller's own IFC
-of your edited model instead. For a building you opened from an IFC that IFC does not carry its storeys yet (see
-[IFC](#ifc-the-whole-building-you-opened), "Not in the file yet"), so the button says so and the drawings stay those of the opened file.
+of your edited model instead, with the opened building's own storeys and the parts you do not edit here (footings, beams, the
+roof) carried along, so an unedited model draws the same set as the opened file.
 
 ### IFC — the whole building you opened
 
@@ -1379,8 +1379,10 @@ everything you drew, placed or cut:
 Checked by re-reading the exported file: Duplex's 196 elements come back as 196 products (about 4 MB);
 SampleCastle's 3,225 come back as 3,225 (about 26 MB).
 
-**Not in the file yet** for the opened building's own elements: materials and colours, property sets, and their
-storey structure. It carries the building's real shapes and openings, not yet a fully furnished IFC. What you **drew**
+Each storey the opened building declares leaves as an `IfcBuildingStorey` (its own name, height and GlobalId) with its
+elements in it; an element the source puts in no storey stays in the building.
+**Not in the file yet** for the opened building's own elements: materials and colours, and property sets. It carries the
+building's real shapes, openings and storeys, not yet a fully furnished IFC. What you **drew**
 does carry its structure: each level as an `IfcBuildingStorey` with its elements in it, and each room as an `IfcSpace`
 with its floor area.
 

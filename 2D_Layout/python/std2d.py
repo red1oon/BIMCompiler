@@ -50,6 +50,7 @@ LEAF_MIRROR_TOL = 0.001     # m, R9 a vertex coordinate with no mirror partner =
 VERTICAL_TOL = 1e-6         # §L1.2 H1: door z_axis must be (0,0,1)
 SINGLE_SWING = ('SINGLE_SWING_LEFT', 'SINGLE_SWING_RIGHT')   # §L1.2 H1: the only types drawn
 CUT_OFFSET = 1.2            # m, R7 (existing §5.1a)
+SLAB_TOP_BELOW, SLAB_TOP_ABOVE, SLAB_MIN_THICK = 0.5, 0.3, 0.05   # m, the JS §D70 slab window (std2d.js); here only to name the finishes it leaves off the plan
 # ── R7/R11 sheet conventions (paper mm at 1:100; model = paper * SCALE) ──
 SCALE = 100
 DIM_T3, DIM_T2, DIM_T1 = 10, 18, 26
@@ -962,6 +963,11 @@ def write_plan(model, grid, storey, view, db_path, out_path, log):
     sw = [w for w in model['walls'] if w['z0'] < cut_z < w['z1']]
     other = sorted(f"{w['guid']}@{w['storey']}" for w in sw if w['storey'] != storey['name'])
     log(f"§PLAN_CUT view={view} cut_z={cut_z:.3f} walls={len(sw)} (other-storey walls={len(other)}: {' '.join(other)})")
+    # bim-ootb SPEC_SHEETS §ROUND-TRIP-CLOSING G2: a slab in the storey's window thinner than SLAB_MIN_THICK is a floor finish, not drawn on the plan: said by name (= std2d.js)
+    roof_g0 = {r['guid'] for r in model['roofs']}
+    for e in sorted((e for e in model['els'] if e['cls'] == 'IfcSlab' and e['guid'] not in roof_g0 and storey['elev'] - SLAB_TOP_BELOW <= e['z1'] <= storey['elev'] + SLAB_TOP_ABOVE
+                     and e['z1'] - e['z0'] < SLAB_MIN_THICK), key=lambda e: e['guid']):
+        log(f"§SLAB_FINISH storey={storey['name']!r} guid={e['guid']} thick={e['z1'] - e['z0']:.3f} top={e['z1']:.3f} (thinner than SLAB_MIN_THICK {SLAB_MIN_THICK} m: a finish, not drawn on the plan, §D70)")
     curt = curtain_bands(model, cut_z, log)   # §L1.14
     env = envelope(sw)
     for c in curt.values():   # C3: a curtain-wall facade is part of the plan envelope
