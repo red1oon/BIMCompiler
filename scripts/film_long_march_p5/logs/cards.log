@@ -6,6 +6,8 @@
 §CARD engine voiced=True
 §CARD_CONQUEST rows=8 taken=6 revit_ahead=2 bottom_y=743
 §CARD conquest voiced=True
+§CARD_FRONT now=48.4 target=55.1 rows=9 next_rows=3
+§CARD front voiced=True
 §CARD_HONEST duplex_windows={'res': 'Duplex', 'cls': 'IfcWindow', 'level': 'DEFAULT', 'match': 12, 'miss': 0, 'refused': 0} hospital_doors={'res': 'Hospital', 'cls': 'IfcDoor', 'level': 'DEFAULT', 'match': 32, 'miss': 1286, 'refused': 0}
 §CARD honest voiced=True
 §CARD trial voiced=True
