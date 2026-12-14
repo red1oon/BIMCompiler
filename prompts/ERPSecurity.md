@@ -13,6 +13,8 @@
 - **Claim limit now:** no "quantum-safe", "safe haven" or "scalability" line may be printed (see Limits).
 - Docker `postgres` (databases `idempiere`, `idempiere_pilot`) was up 2026-12-02: read-only SELECTs only. Real GitHub test relay: private `red1oon/bim-teams-pipe` (token from `gh auth token`, never written to a file; delete only the branches a run created).
 
+- **2026-12-14 (display slice, another lane):** the per-device "locks" badge in the Team panel is specified and witnessed in bim-ootb `prompts/SPEC_COORDINATION.md` §C6 (W-PQ-BADGE, bim-ootb #4016); display only, nothing in this lane's crypto paths changed. The closed-books "sealed ×2" line is not built.
+
 ---
 ## Sections (§ numbers are stable; every old link `ERPSecurity.md §N` lands on a row)
 | § | Title | Status | Key number / verdict | PRs | Pointer |

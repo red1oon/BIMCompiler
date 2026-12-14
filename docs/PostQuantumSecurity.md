@@ -41,7 +41,7 @@ Why two *different* kinds of maths: if one family is ever broken (a curve by a q
 
 ## What you notice
 
-- **Nothing changes on screen.** Joining a team, approving a device, Visit and sync work as before.
+- **The team list shows each device's locks.** Joining a team, approving a device, Visit and sync work as before; the Team panel now lists every device with a badge read from its key grant for the current key period: **2 locks · ML-KEM-1024 + ECDH**, **2 locks · ML-KEM-768** (an older device), or **1 lock (classical)** (a device without a post-quantum key upgrades at its next visit). An admin also sees *start a new key period to lock new data twice* when the current period was granted before a device got its key (limit 2 below). The badge only reads what is stored; it changes nothing. *(bim-ootb `prompts/SPEC_COORDINATION.md` §C6, witness W-PQ-BADGE, 2026-12-14. No screenshot yet.)*
 - **When you close a period**, sealing takes a few seconds in the background, and the browser offers a small file, `period-<n>-seal.json`. **Keep it with the period's archive.** Its key is what an auditor checks later seals against. Without it, a seal can only be checked against the key on the device that made it.
 
 ## How it was checked

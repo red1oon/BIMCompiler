@@ -1397,6 +1397,33 @@ Solibri, BIMcollab, Revit (via plugin), or Trimble Connect — never a synthetic
 something inside this app. See [Clash Detection §8.5](CLASH_DETECTION.md#85-bcf-export-shipped) for exporting a
 whole batch of detected clashes as one topic set.
 
+The camera in the file is in the **model's own coordinates** (IFC world, metres, Z up), the frame every other BIM tool reads: the
+Modeller's 3D view already works in that frame, measured against IfcOpenShell on the Duplex sample (12 of 12 elements equal to
+0.0004 mm). The file is valid BCF 2.1 (checked against buildingSMART's schema). An issue someone sends back can be read in the
+**Viewer** (Issues ▸ Import BCF), and the Viewer exports it again unchanged — same issue, title, comments and dates — so their tool
+sees its own issue come back, with only the status you changed.
+
+*Written from the code and the witnesses W-E2E-BCF and W-BCF-ROUNDTRIP, 2026-12-14. No screenshot yet.*
+
+### Check against an IDS file
+
+A client or a consultant may send an **IDS** file (buildingSMART *Information Delivery Specification*, IDS 1.0): the information
+your model must carry, for example "every door has a fire rating" or "every element has a material". Pick **Export ▸ Check
+against IDS…** and choose the `.ids` file. The check runs on the model you opened (the `.ifc` you opened, or the current model as it
+would export), in the browser, and a panel lists every specification and, under it, every requirement:
+
+- **pass** — every element the specification applies to meets the requirement;
+- **fail** — with the number of failing elements; click the row to select them in the model;
+- **not checked** — a requirement this checker does not evaluate yet (for example a value that needs a unit conversion). It is
+  never counted as a pass.
+
+The checks are the ones buildingSMART's own tester (`ifctester`, IfcOpenShell) makes: on the Duplex sample against our own IDS, 11
+of 11 requirements give the same verdict and the same failing elements; on buildingSMART's *wooden windows* example, 27 of 28, the
+28th shown as *not checked*. Checked today: entity, attribute, property, classification, material and part-of (aggregation and
+containment). Other part-of relations are listed as *not checked*.
+
+*Written from the code and the witness W-IDS-APP, 2026-12-14. No screenshot yet.*
+
 ---
 
 ## Collaborate on the design — Team mode
@@ -1443,7 +1470,7 @@ The toolbar is a **⋯ pill rail** at the right edge: the rail starts open (**�
 | **Fillet** | Round a selected solid's picked edges (`GEOM_FILLET`) |
 | **Apply** | Commit the pending fillet / chamfer |
 | **Insert** | Insert a library component — assemble, don't draw (`GEOM_INSERT`) |
-| **Export** | Export menu — Native `.db`, Viewer `.db`, IFC4, Load Summary, Regulatory Report, Analytical model (STAAD), BCF 2.1 issue, 2D drawings (DXF) (see [Export](#export-db-ifc-reports-bcf-issue-2d-drawings)) |
+| **Export** | Export menu — Native `.db`, Viewer `.db`, IFC4, Load Summary, Regulatory Report, Analytical model (STAAD), Check against IDS, BCF 2.1 issue, 2D drawings (DXF) (see [Export](#export-db-ifc-reports-bcf-issue-2d-drawings)) |
 | **Save** | Clash-check + auto-heal, then write a physical-DB snapshot — blocks on residual RED (see [Save](#save)) |
 | **History** | World History — the cross-page timeline shared with the Viewer, iDempiere, and Gravity |
 | **Language** | Flag button — the Modeller speaks the 13 film languages |
