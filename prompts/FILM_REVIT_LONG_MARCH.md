@@ -34,6 +34,15 @@ stairs / railings, floor-roof-covering palette types, storey picker, author per 
   same screen side as the arrow. The arrow's direction is computed from two points on the printed arrow (`§FILM_ARROW`, `morph.py`), never eyeballed.
 
 ## PART VI — "Normandy" (the NEXT film; owner 2026-12-14) — and the vault moves to Part VII
+**MATERIAL = the work done SINCE Part V (Blitzkrieg covered bim-ootb #3998–#4004 only). Owner 2026-12-14: "which is work done since last film?";
+the coordinator's split, owner "Yes".** Each beat needs its witness green on the recording machine; status as of 2026-12-14 17:20:
+| group | PRs (bim-ootb) | witness | in the film as |
+|---|---|---|---|
+| coordination | #4005 #4008 #4011 #4013 #4015 #4016 | W-BCF-ROUNDTRIP, W-CLASH-DIFF, W-IDS-APP, W-BIMDOC-ISO, W-PQ-BADGE (all green) | the Allies coordinating: issues go out and come back whole, clashes tracked per version, the model checked against the client's rules |
+| sheet-grade drawings | #4006–#4014 | W-SHEET-GRADE, W-E2E-SHEET(-REGEN) (green) | the drawings Revit firms deliver, from the model |
+| THE WIN: closed round trip 2D → 3D → 2D | #4017–#4030, #4033 (+ BIMCompiler #1923 #1931 #1932 #1934 #1936 #1938) | W-ROUNDTRIP-CLOSED: Duplex ALL PASS; Clinic walls / doors still red (in build) | the encirclement: drawings → model → drawings, compared element by element. Claim the win on Duplex; Clinic only if green by the take |
+| allied libraries | #4031 "Find on…" (+ "Add types from a file" in build) | its witness | the public libraries landing beside us (owner: "public use online usage with our inbuilt links … fits the Allied map") |
+| NOT in Normandy's action | #4032 mirror, #4034 split, offset-copy, pick walls (in build) | their witnesses | only as the "after the landing" chart's Modelling bar (blue only where green); otherwise a later "mopping up" beat |
 - **Owner:** Allied coordination, *"full coordinated Allied coordination"*, the round trip as the Allies enclosing the target territory; *"we winning only that
   2D3D roundtrip, the rest keeps the gap honestly"*.
 - **Its items are ONLY the ones now in build:** the coordination group (BCF round trip, clash diff per version, IDS in the app, an author per change, ISO 19650
