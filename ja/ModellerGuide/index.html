@@ -5509,9 +5509,10 @@ too.</p>
 <p><strong>No layers, no stand-in.</strong> If an element is authored with several layers but its layer slabs can't be
 found, the Modeller does not draw a plain box in its place — it leaves that element out and reports it by
 name in the browser console.</p>
-<p><strong>Only Duplex, for now.</strong> Duplex is the only resident that ships its layer data today. The other
-residents still draw each wall as the one outer shape its file gives — real geometry at the detail the
-file authored, not a placeholder.</p>
+<p><strong>Only Duplex, for now.</strong> Duplex is the only resident that ships the layer data of each wall today (its patch adds the per-element
+layer table). The other residents ship the <em>types'</em> layer sets (Clinic, Garage, HHS, Hospital, SampleCastle and SampleHouse each carry
+their wall-type layers, which the <a href="#palette-draw-and-place-with-your-own-models-types">Palette</a> lists), but not the per-wall layer slabs, so they
+still draw each wall as the one outer shape its file gives — real geometry at the detail the file authored, not a placeholder.</p>
 <p><strong>Why the Viewer shows more on the same building.</strong> The Viewer also loads the services (pipes, ducts and the
 rest: 904 more parts on Duplex). The Modeller opens architecture and structure only; the services are added by
 <a href="#generate-walkers-fill-the-arc">walking</a>.</p>
@@ -5555,8 +5556,8 @@ starts on the other's face (see <a href="#levels-and-corners-draw-on-a-level-rai
 <p><strong>Known limits:</strong>
 - New walls stand on the <strong>active level</strong> (the Level list, below). With "no level" chosen they stand on height 0 of
   the model, as before.
-- Two walls that simply cross, with no corner, still overlap and fail on <strong>Save</strong>: that is a real clash.
-- No doors in curved walls.</p>
+- Two walls that simply cross (an X, with no corner) still overlap and <strong>Save</strong> names them: that is a real clash, kept on purpose. An L or a T drawn as above is a corner, not a clash.
+- No doors in curved walls: a door put into an arc wall is refused (<code>target-curved</code>).</p>
 <h3 id="slab-floors-ceilings-and-flat-roofs">Slab — floors, ceilings and flat roofs<a class="headerlink" href="#slab-floors-ceilings-and-flat-roofs" title="Permanent link">&para;</a></h3>
 <p><em>Commits one <code>GEOM_SLAB</code> row; the kind is a field of the row, so each leaves the file as what it is.</em></p>
 <ol>
@@ -6844,7 +6845,9 @@ everything you drew, placed or cut:</p>
 SampleCastle's 3,225 come back as 3,225 (about 26 MB).</p>
 <p>Each storey the opened building declares leaves as an <code>IfcBuildingStorey</code> (its own name, height and GlobalId) with its
 elements in it; an element the source puts in no storey stays in the building.
-<strong>Not in the file yet</strong> for the opened building's own elements: materials and colours, and property sets. It carries the
+<strong>Not in the file yet</strong> for the opened building's own elements: the property sets they carry (the file's only property set is the
+Modeller's own, on walked devices), the materials they named, and the rooms (<code>IfcSpace</code>) the source declares. An unedited element keeps its
+source shape together with the colour (style) the source gave that shape; an edited one is written as the triangles you see. It carries the
 building's real shapes, openings and storeys, not yet a fully furnished IFC. What you <strong>drew</strong>
 does carry its structure: each level as an <code>IfcBuildingStorey</code> with its elements in it, and each room as an <code>IfcSpace</code>
 with its floor area.</p>
@@ -7073,7 +7076,7 @@ always a safe retreat.</p>
 <tr>
 <td><strong>Cut / Scale seems to do nothing on a wall from an opened building</strong></td>
 <td>A seeded ARC wall is a <em>baked</em> mesh, not a B-rep. Cut promotes it to a B-rep just-in-time — from its box, or on a layered wall from its real layer slabs; an insert that is neither a plain box nor layered is refused up-front (logged) rather than approximated.</td>
-<td>Nothing to do for a normal axis-aligned wall — the op commits and renders. If a specific insert is <em>refused</em>, it can't be cut exactly; sketch the void instead.</td>
+<td>Nothing to do for a normal axis-aligned wall — the op commits and renders. If a specific insert is <em>refused</em>, it can't be cut exactly, so it is left as it is: nothing is approximated.</td>
 </tr>
 <tr>
 <td><strong>A Walk seems to hang on a big building</strong></td>
