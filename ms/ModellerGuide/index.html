@@ -6689,6 +6689,23 @@ author from the IFC's owner. What the model does not say (drawing number, date o
 can search and copy it), and a 1 m wall at 1:50 measures exactly 20 mm on the printed page. <strong>Download sheet DXF</strong> gives the same
 sheet as one drawing in paper millimetres, which any DXF viewer shows the same way (the per-view DXF set in the .zip stays in model
 millimetres, for CAD work and for re-import).</p>
+<p><strong>Dimension values</strong> stand just above their dimension line and run along it (the left and right strings read sideways), so the
+strings beside each other never print over one another. A value too long for its own short piece is moved off the line and slid
+along it until it is clear of every other value, at any scale.</p>
+<p><strong>General notes</strong> under a plan (such as the slab edge note) wrap to the width of the plan they belong to, so they never make a view
+wider than its drawing on the sheet.</p>
+<p><strong>The sheet frame follows ISO 5457:</strong> four <strong>centring marks</strong> in the middle of each edge, and the <strong>grid reference system</strong> around the
+frame: fields 50 mm long counted from those marks, numbered 1, 2, 3 … along the top and bottom and lettered A, B, C … (no I or O) down
+the sides (on A4 only along the top and the right). Say "detail in C4" and everyone finds it. Views are placed so a centring mark never
+runs into a drawing.</p>
+<p><strong>Title block from the project register.</strong> If the project keeps its sheets as <strong>BIM Documents</strong> in the ERP, run <strong>Export Register
+(JSON)</strong> there and load that file with <strong>Register</strong> in the SHEET section. The register row of the file you opened (matched by the file's
+own fingerprint, never by name) fills the <strong>drawing number</strong>, the <strong>revision</strong> and the <strong>document status</strong> (the register's own words,
+for example "Published - A Authorized and accepted"). Nothing else is taken from it: the date of issue, approval and legal owner stay
+yellow until you type them. The ERP is only read, never changed.</p>
+<p><strong>Foundation plan cut.</strong> A building with footings gets a foundation plan, cut at a height the Modeller states as its own method (shown
+in yellow, for example 0.562 m above the foundation level). Type another height in <strong>Foundation plan cut</strong> in the 2D export panel to
+set it yourself, or empty the field to go back. If a foundation wall is not cut at your height, the panel says so beside the field.</p>
 <p><img alt="The downloaded PDF sheet: two plans at 1:50, an elevation and the section at 1:100, the ISO frame and the title block" src="../../img/modeller/sheet-pdf.png" /></p>
 <p><strong>After an edit</strong>, export again: the sheet you composed comes back (same paper, scales, positions and title block), so only what you
 changed moves on paper. The 2D export reads the IFC you opened; <strong>Redraw from the current model</strong> draws from the Modeller's own IFC
