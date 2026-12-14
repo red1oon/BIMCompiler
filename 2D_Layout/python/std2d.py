@@ -957,7 +957,7 @@ def _stair_els(db_path):
     """§STAIR_FLIGHT: the stair / flight meshes (load_model reads no stairs; the plan draws them from section_cut). Same joins and decoding as load_model."""
     con = model_db.connect(db_path)
     rows = con.execute(
-        """SELECT m.guid, m.ifc_class, r.minZ, r.maxZ, COALESCE(t.center_x,0), COALESCE(t.center_y,0), COALESCE(t.center_z,0), b.vertices, b.faces
+        """SELECT m.guid, m.ifc_class, r.minX, r.maxX, r.minY, r.maxY, r.minZ, r.maxZ, COALESCE(t.center_x,0), COALESCE(t.center_y,0), COALESCE(t.center_z,0), b.vertices, b.faces
            FROM elements_meta m JOIN m_bbox r ON r.guid = m.guid
            LEFT JOIN element_transforms t ON t.guid = m.guid
            LEFT JOIN element_instances i ON i.guid = m.guid
@@ -965,10 +965,10 @@ def _stair_els(db_path):
            WHERE m.ifc_class IN ('IfcStair','IfcStairFlight') ORDER BY m.guid""").fetchall()
     con.close()
     out = []
-    for (g, cls, z0, z1, cx, cy, cz, vb, fb) in rows:
+    for (g, cls, x0, x1, y0, y1, z0, z1, cx, cy, cz, vb, fb) in rows:
         if not vb or not fb:
             continue
-        out.append(dict(guid=g, cls=cls, z0=z0, z1=z1, c=(cx, cy, cz),
+        out.append(dict(guid=g, cls=cls, x0=x0, x1=x1, y0=y0, y1=y1, z0=z0, z1=z1, c=(cx, cy, cz),
                         v=np.frombuffer(vb, dtype=np.float32).reshape(-1, 3).astype(np.float64), f=np.frombuffer(fb, dtype=np.int32).reshape(-1, 3)))
     return out
 
@@ -1061,6 +1061,7 @@ def stair_flights_plan(msp, model, storey, db_path, log):
     """§STAIR_FLIGHT: every flight whose mesh base lies on this storey (storey elev - 2 mm <= z0 < the next storey's elev), on A-FLOR-STRS-OVHD (= std2d.js)."""
     ups = sorted(s['elev'] for s in model['storeys'] if s['elev'] is not None and s['elev'] > storey['elev'] + 0.002)
     top = ups[0] if ups else float('inf')
+    flights = []
     for e in _stair_els(db_path):
         if not (e['z0'] >= storey['elev'] - 0.002 and e['z0'] < top):
             continue
@@ -1074,6 +1075,49 @@ def stair_flights_plan(msp, model, storey, db_path, log):
         wl = sum(math.hypot(f['walk'][i][0] - f['walk'][i - 1][0], f['walk'][i][1] - f['walk'][i - 1][1]) for i in range(1, len(f['walk'])))
         log(f"§STAIR_FLIGHT guid={e['guid']} storey={storey['name']!r} risers={f['risers']} rise_mm={f['rise']:.2f} going_mm={f['going']:.2f} seen={f['seen']} "
             f"box=({min(xs):.2f},{min(ys):.2f})-({max(xs):.2f},{max(ys):.2f}) start=({f['walk'][0][0]:.2f},{f['walk'][0][1]:.2f}) walk_m={wl / 1000:.3f} z={e['z0']:.3f}..{e['z1']:.3f}")
+        flights.append(e)
+    stair_landings(msp, model, flights, storey, log)
+
+
+def stair_landings(msp, model, flights, storey, log):
+    """§STAIR_LANDING (bim-ootb SPEC_SHEETS §10.22, G8.3; = std2d.js stairLandings): a slab no plan's slab window takes (a half landing) is drawn with the flight it
+    serves: its top strictly inside the flight's z range (z0 < top < z1 - 2 mm) and its plan box touching the flight's (gap <= 2 mm). R11's fallback roof (the highest
+    IfcSlab when there is no IfcRoof) is not excluded: on Clinic it IS the landings. Footprint = the union of its face projections (outer ring), as the flight's;
+    at = the box centre when inside the ring (the reader's @LANDING mark point), else none."""
+    if not flights:
+        return
+    T = 0.002
+    in_win = lambda e: any(s['elev'] is not None and s['elev'] - SLAB_TOP_BELOW <= e['z1'] <= s['elev'] + SLAB_TOP_ABOVE for s in model['storeys'])
+    touch = lambda a, b: max(a['x0'] - b['x1'], b['x0'] - a['x1']) <= T and max(a['y0'] - b['y1'], b['y0'] - a['y1']) <= T
+    for e in sorted((e for e in model['els'] if e['cls'] == 'IfcSlab' and len(e['v']) and len(e['f']) and not in_win(e)), key=lambda e: e['guid']):
+        fl = sorted((f for f in flights if f['z0'] < e['z1'] < f['z1'] - T and touch(e, f)), key=lambda f: f['guid'])
+        if not fl:
+            continue
+        fl = fl[0]
+        V = e['v'] + np.array(e['c'])
+        polys = []
+        for fa in e['f']:
+            P = [(mm(V[int(i)][0]), mm(V[int(i)][1])) for i in fa]
+            if abs((P[1][0] - P[0][0]) * (P[2][1] - P[0][1]) - (P[1][1] - P[0][1]) * (P[2][0] - P[0][0])) > 1e-9:
+                polys.append(Polygon(P))
+        U = unary_union([p for p in polys if p.area > 0]) if polys else None
+        big = max(list(U.geoms) if hasattr(U, 'geoms') else [U], key=lambda g: g.area) if U is not None and not U.is_empty else None
+        if big is None:
+            log(f"§STAIR_LANDING guid={e['guid']} storey={storey['name']!r} flight={fl['guid']} none (no plan footprint in its mesh)")
+            continue
+        ring = _drop_collinear([(float(x), float(y)) for x, y in list(big.exterior.coords)[:-1]])
+        xs, ys = [p[0] for p in ring], [p[1] for p in ring]
+        c = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
+        inside = False
+        j = len(ring) - 1
+        for i in range(len(ring)):
+            a, b = ring[i], ring[j]
+            if (a[1] > c[1]) != (b[1] > c[1]) and c[0] < (b[0] - a[0]) * (c[1] - a[1]) / (b[1] - a[1]) + a[0]:
+                inside = not inside
+            j = i
+        _tag(msp.add_lwpolyline(ring, close=True, dxfattribs={'layer': 'A-FLOR-STRS-OVHD'}), e['guid'])
+        at = f"({c[0]:.2f},{c[1]:.2f})" if inside else 'none'
+        log(f"§STAIR_LANDING guid={e['guid']} storey={storey['name']!r} flight={fl['guid']} box=({min(xs):.2f},{min(ys):.2f})-({max(xs):.2f},{max(ys):.2f}) at={at} z={e['z0']:.3f}..{e['z1']:.3f}")
 
 
 def write_plan(model, grid, storey, view, db_path, out_path, log):
