@@ -1,0 +1,43 @@
+§VOICE_ASR_TURN card=0.0 F
+  said : Five beaches, one plan. Can many hands work on one model like that?
+  heard: Five beaches, one plan. Can many hands work on one model like that?
+§VOICE_ASR_TURN card=2.0 M
+  said : The objectives: coordination, drawings, and the way back from drawings.
+  heard: the objectives, coordination, drawings, and the way back from drawings.
+§VOICE_ASR_TURN card=4.0 M
+  said : Another tool's issues come in, and go back out whole.
+  heard: Another tool's issues come in and go back out whole.
+§VOICE_ASR_TURN card=5.0 F
+  said : A new version re-runs the clashes: new, resolved, still open.
+  heard: A new version reruns the clashes. New resolved, still open.
+§VOICE_ASR_TURN card=6.0 M
+  said : The client's rules check the model, and agree with the reference checker.
+  heard: The client's rules check the model and agree with the reference checker.
+§VOICE_ASR_TURN card=8.0 F
+  said : Views at their scales on one sheet, the title block from the model, a vector PDF.
+  heard: views at their scales on one sheet, the title block from the model, a vector PDF.
+§VOICE_ASR_TURN card=10.0 M
+  said : Find on opens a public library's own page.
+  heard: Find On opens a public library's own page.
+§VOICE_ASR_TURN card=12.0 F
+  said : Drawings go in, and out comes a model.
+  heard: Drawings go in, and out comes a model.
+§VOICE_ASR_TURN card=13.0 M
+  said : Back to drawings, compared class by class: all pass.
+  heard: Back to drawings compared class by class. All pass.
+§VOICE_ASR_TURN card=14.0 F
+  said : Move one wall: only its line moves.
+  heard: Move one wall, only it's line moves.
+§VOICE_ASR_TURN card=15.0 M
+  said : The clinic reaches about ninety-eight percent; what is left is named.
+  heard: the clinic reaches about 98%. What is left is named.
+§VOICE_ASR_TURN card=16.0 M
+  said : The front moves: about fifty-five percent of Revit's ground.
+  heard: The front moves, about 55% of Revit's ground.
+§VOICE_ASR_TURN card=17.0 F
+  said : Next: the vault.
+  heard: Next the vault.
+§VOICE_ASR_TURN card=19.0 M
+  said : Still on trial. Testers are welcome.
+  heard: Still on trial, testers are welcome.
+§VOICE_WORDS cards=14 words=131

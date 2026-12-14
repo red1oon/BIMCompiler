@@ -1,0 +1,28 @@
+§TAKE_M_ORACLE tools={"ifcopenshell":"0.9.0.post1","ifctester":"0.9.0"} specs=7
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_MACHINE {"cpu":"13th Gen Intel(R) Core(TM) i5-13500HX","gpu":"NVIDIA GeForce RTX 4060 Laptop GPU","ram_gb":31,"chrome":""} chrome=Chrome/147.0.7727.57
+§TAKE_CLOCK M node=1797258966.310 firstFrameTs=1797258966.323
+§TAKE_MARK M open_view t=1797258968.119
+§TAKE_MARK M ids_start t=1797258968.120
+§TAKE_MARK M ids_report t=1797258972.225 {"panel":null}
+§TAKE_M_IDS §IDS-CHECK file=dxf2bim-evidence-1.ids model=Duplex_ARC.ifc source=opened schema=IFC2X3 specs=7 applicable=286 reqs=11 pass=4 fail=7 notChecked=0 ms=116 | of 11 requirements ifctester judged: same 11, not checked 0, different 0
+§TAKE_MARK M ids_select t=1797258974.952 {"line":"§IDS-SELECT spec=5 idx=0 failed=50 selected=39"}
+  ✅ M IDS Check against IDS on the opened Duplex: of 11 requirements ifctester judged, 11 the same verdict + failing GlobalIds, 0 not checked, 0 different; a failing row selects its elements  §IDS-SELECT spec=5 idx=0 failed=50 selected=39
+§TAKE_M_VERDICT IDS=PASS
+§TAKE_MARK M sheet_start t=1797258975.569
+§TAKE_MARK M sheet_composed t=1797258980.789 {"panel":null,"head":"§SHEET paper=A1 by=auto mm=841x594 views=3 main_scale=1:50 (ISO 5455 §4.2: FLOOR_LEVEL_1)"}
+§TAKE_MARK M sheet_pdf t=1797258982.651
+§TAKE_M_SHEET §SHEET paper=A1 by=auto mm=841x594 views=3 main_scale=1:50 (ISO 5455 §4.2: FLOOR_LEVEL_1) | §SHEET_PROJECT {"name":"0001","longName":"Duplex Apartment","phase":"Project Status","person":"cskender","organization":null} | pdf {"sheet":["841","594"],"pdf_mm":[841,594],"scale150":true,"titleblock_from_model":["Duplex Apartment","cskender"],"images":0,"bytes":32373}
+  ✅ M SHEET Compose sheet (plan 1 at 1:50) → PDF: the page is the §SHEET paper, "1:50" and a title-block value from the model are TEXT, 0 raster images (vector)  {"sheet":["841","594"],"pdf_mm":[841,594],"scale150":true,"titleblock_from_model":["Duplex Apartment","cskender"],"images":0,"bytes":32373}
+§TAKE_M_VERDICT SHEET=PASS
+§TAKE_MARK M find_start t=1797258983.452
+§TAKE_MARK M find_field t=1797258985.416 {"field":{"x":1549,"y":100,"w":290,"h":46}}
+§TAKE_MARK M find_done t=1797258989.189 {"field":{"x":1549,"y":100,"w":290,"h":46},"opened":[["https://source.thenbs.com/","_blank","noopener"]],"line":"§PALETTE-FIND provider=nbs kind=door url=https://source.thenbs.com/ query=\"door 900 × 2100 mm\" (a new tab; the query is on your clipboard for their search box; nothing fetched here)"}
+§TAKE_M_FIND opened=[["https://source.thenbs.com/","_blank","noopener"]] | §PALETTE-FIND provider=nbs kind=door url=https://source.thenbs.com/ query="door 900 × 2100 mm" (a new tab; the query is on your clipboard for their search box; nothing fetched here) | provider requests=0
+  ✅ M FIND Find on…: door + "900 x 2100" + NBS Source → ONE window.open of the library's own page (https://source.thenbs.com/, _blank, noopener), query "door 900 × 2100 mm"; 0 requests to a provider  [["https://source.thenbs.com/","_blank","noopener"]]
+§TAKE_M_VERDICT FIND=PASS
+§TAKE_M_OUTSIDE requests=0 hosts=[]
+§TAKE_M_ERRORS page=0 
+§TAKE M frames=1310 span_s=22.8 marks=10 keys=11
+§TAKE_M_RESULT 3 PASS / 0 FAIL
+exit=0

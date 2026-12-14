@@ -1,0 +1,18 @@
+═══ W-PALETTE-LINKOUT — real-user, maths-asserted (headless swiftshader) ═══
+§PL F1 panel=§PALETTE panel open entries=0 row=true
+  ✅ F1 the Palette panel has a "Find on…" row  true
+§PL go door "900 x 2100" nbs → [["https://source.thenbs.com/","_blank","noopener"]] | §PALETTE-FIND provider=nbs kind=door url=https://source.thenbs.com/ query="door 900 × 2100 mm" (a new tab; the query is on your clipboard for their search box; nothing fetched here)
+  ✅ F2 door + 900 x 2100 + NBS Source → ONE window.open(https://source.thenbs.com/, _blank, noopener), query "door 900 × 2100 mm"  [["https://source.thenbs.com/","_blank","noopener"]]
+§PL go door "" bimobject → [["https://www.bimobject.com/en/categories/doors/interior-doors","_blank","noopener"]] | §PALETTE-FIND provider=bimobject kind=door url=https://www.bimobject.com/en/categories/doors/interior-doors query="door" (a new tab; the query is on your clipboard for their search box; nothing fetched here)
+§PL go window "1200 x 1500" bimobject → [["https://www.bimobject.com/en","_blank","noopener"]] | §PALETTE-FIND provider=bimobject kind=window url=https://www.bimobject.com/en query="window 1200 × 1500 mm" (a new tab; the query is on your clipboard for their search box; nothing fetched here)
+  ✅ F3 door + BIMobject → the interior-doors category page; window + BIMobject → the home page  [[["https://www.bimobject.com/en/categories/doors/interior-doors","_blank","noopener"]],[["https://www.bimobject.com/en","_blank","noopener"]]]
+§PL go door "Duplex' OR 1" nbs → [] | §PALETTE-FIND-REFUSE reason=size — size as w x h in mm, e.g. 900 x 2100 (nothing else is sent) (nothing opened)
+  ✅ F5 a size that is not "w x h" is refused, nothing opened  §PALETTE-FIND-REFUSE reason=size — size as w x h in mm, e.g. 900 x 2100 (nothing else is sent) (nothing opened)
+§PL F4 provider requests=0 []
+  ✅ F4 the page made 0 requests to any provider host  0 requests
+§PL F6 offline display=none online display=flex
+  ✅ F6 offline → the row is hidden; online → shown  {"off":"none","on":"flex"}
+  ✅ NO-ERROR (no pageerror / no fatal)   
+§NET-FAILLOG W-PALETTE-LINKOUT n=1 kinds=1
+§NET-FAILLOG-KIND W-PALETTE-LINKOUT x1 log: §PALETTE-FIND-REFUSE reason=size — size as w x h in mm, e.g. 900 x 2100 (nothing else is sent) (nothing opened)
+W-PALETTE-LINKOUT: 7 PASS / 0 FAIL

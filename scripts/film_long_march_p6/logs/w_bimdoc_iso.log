@@ -1,0 +1,8 @@
+§W-BIMDOC-ISO N=4 rows=[["DR","Work in progress (S0)","Draft"],["IP","Shared - S3 Suitable for review and comment","Issued for review"],["CO","Published - A Authorized and accepted","Issued for construction"],["RE","Archive (superseded)","Superseded"]]
+§W-BIMDOC-ISO S1 NAMES PASS 4 of 4
+§W-BIMDOC-ISO S2 STORED PASS 4 of 4 values in {DR,IP,CO,RE}
+§W-BIMDOC-ISO S3 OLDWORDS PASS 4 of 4
+§W-BIMDOC-ISO S4 FSM PASS allow={"DR":["PR","CO"],"IN":["PR"],"IP":["CO"],"CO":[],"RE":[]} labelsMatchList=true
+§W-BIMDOC-ISO S5 LITERALS PASS 9 literals, outside the 4 codes: []
+§W-BIMDOC-ISO R1 RED PASS S1 judge fed rows carrying the old names: 0 of 4 (S1 would say FAIL: the claim can fail)
+§W-BIMDOC-ISO VERDICT PASS pass=6 fail=0

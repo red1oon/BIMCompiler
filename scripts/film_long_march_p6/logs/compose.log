@@ -1,0 +1,52 @@
+§COMPOSE_TAKE V frames=74 flash_skipped=0
+§COMPOSE_TAKE M frames=1310 flash_skipped=0
+§COMPOSE_TAKE R frames=1365 flash_skipped=0
+§OPENING the map 0-9.00s: push along the arrow at 40.0 px/s on screen (fixed), zoom 2.000, roll 0.0° (north up), the question 0.80-4.71s
+§VOICE_AT beat=0a start=0.80 dur=3.91 end=4.71 (beat 0.00+0.80)
+§CUT beat=0a kind=still start=0.000 D=9.000 picture=9.000 keys=0 voice=3.914 card=
+§MORPH_ARROW at the morph start the printed Force line's head is on screen at [960.0, 567.0] (want take V's model base [960.0, 567.0])
+§MORPH_PLAY title over the moving map 1.8s · the arrow line (120 pts) → take V's model axis (top → base), drift [0.0, 0.0] px/s, 2.0s · then the chart card (beat 1) · D=3.80s
+§CUT beat=0b kind=morph start=9.000 D=3.792 picture=3.800 keys=0 voice=None card=
+§VOICE_AT beat=1 start=13.29 dur=4.32 end=17.61 (beat 12.79+0.50)
+§CUT beat=1 kind=card start=12.792 D=8.000 picture=8.000 keys=0 voice=4.323 card=front_before
+§CUT beat=2 kind=card start=20.792 D=3.000 picture=3.000 keys=0 voice=None card=ch
+§DEFLICKER beat=3 frames=110 replaced=0
+§VOICE_AT beat=3 start=23.99 dur=3.02 end=27.01 (beat 23.79+0.20)
+§CUT beat=3 kind=app start=23.792 D=4.583 picture=4.600 keys=0 voice=3.017 card=
+§DEFLICKER beat=4 frames=104 replaced=0
+§VOICE_AT beat=4 start=28.57 dur=3.79 end=32.36 (beat 28.37+0.20)
+§CUT beat=4 kind=app start=28.375 D=4.333 picture=4.200 keys=0 voice=3.786 card=
+§DEFLICKER beat=5 frames=106 replaced=0
+§VOICE_AT beat=5 start=32.91 dur=3.85 end=36.76 (beat 32.71+0.20)
+§CUT beat=5 kind=app start=32.708 D=4.417 picture=4.400 keys=0 voice=3.854 card=
+§CUT beat=6 kind=card start=37.125 D=3.000 picture=3.000 keys=0 voice=None card=ch
+§DEFLICKER beat=7 frames=127 replaced=0
+§VOICE_AT beat=7 start=40.32 dur=4.72 end=45.05 (beat 40.12+0.20)
+§CUT beat=7 kind=app start=40.125 D=5.292 picture=4.200 keys=0 voice=4.724 card=
+§CUT beat=7b kind=card start=45.417 D=3.583 picture=3.600 keys=0 voice=None card=sheetpdf
+§DEFLICKER beat=8 frames=144 replaced=0
+§VOICE_AT beat=8 start=51.72 dur=2.91 end=54.64 (beat 49.00+2.73)
+§CUT beat=8 kind=app start=49.000 D=6.000 picture=4.273 keys=11 voice=2.912 card=
+§CUT beat=9 kind=card start=55.000 D=3.000 picture=3.000 keys=0 voice=None card=ch
+§DEFLICKER beat=10 frames=98 replaced=0
+§VOICE_AT beat=10 start=58.20 dur=2.16 end=60.36 (beat 58.00+0.20)
+§CUT beat=10 kind=app start=58.000 D=4.083 picture=4.103 keys=0 voice=2.159 card=
+§VOICE_AT beat=11 start=62.58 dur=3.13 end=65.72 (beat 62.08+0.50)
+§CUT beat=11 kind=card start=62.083 D=7.000 picture=7.000 keys=0 voice=3.134 card=rt
+§VOICE_AT beat=12 start=69.58 dur=2.02 end=71.61 (beat 69.08+0.50)
+§CUT beat=12 kind=card start=69.083 D=6.000 picture=6.000 keys=0 voice=2.022 card=lap
+§VOICE_AT beat=13 start=75.58 dur=4.07 end=79.66 (beat 75.08+0.50)
+§CUT beat=13 kind=card start=75.083 D=9.000 picture=9.000 keys=0 voice=4.073 card=honest
+§VOICE_AT beat=14 start=84.58 dur=3.62 end=88.20 (beat 84.08+0.50)
+§CUT beat=14 kind=card start=84.083 D=8.000 picture=8.000 keys=0 voice=3.619 card=front_after
+§VOICE_AT beat=15 start=92.58 dur=0.92 end=93.50 (beat 92.08+0.50)
+§CUT beat=15 kind=card start=92.083 D=4.000 picture=4.000 keys=0 voice=0.915 card=teaser
+§CLOSING the round-tripped Duplex turning 4.82s (take R rt_orbit_start..rt_orbit_end) → the map 3.2s
+§CUT beat=16 kind=closing start=96.083 D=8.000 picture=8.019 keys=0 voice=None card=
+§VOICE_AT beat=17 start=104.58 dur=2.17 end=106.76 (beat 104.08+0.50)
+§CUT beat=17 kind=card start=104.083 D=4.000 picture=4.000 keys=0 voice=2.174 card=trial
+§CUT beat=18 kind=card start=108.083 D=11.000 picture=11.000 keys=0 voice=None card=last
+§FILM_LEN 119.083s beats=21
+§KEYS typed=10 of 10 returns=1 of 1 track_s=119.083 film_s=119.083 peak_before_scale=1.413 | §KEYS_VERDICT PASS
+§SUBS lines=14 file=/home/red1/.cache/film_long_march/work_p6/film.ass
+§MIX out=/home/red1/Videos/Revit_The_Long_March_Part_VI_EN_v1_2026-12-14.mp4 voice_only=/home/red1/.cache/film_long_march/work_p6/voice_only.mp4 T=119.083
