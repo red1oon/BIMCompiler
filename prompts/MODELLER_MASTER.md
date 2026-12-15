@@ -1651,6 +1651,20 @@ that trailer is computed. **The one cheap, decisive test for the owner's Revit s
 leave its trailer, open in Revit: (a) opens showing the change → the trailer is not checked, A0 proceeds; (b) opens with the byte silently put
 back → it is an ECC that Revit uses to repair, our edit would be undone; (c) refuses / audit error → the trailer must be computed (research,
 upstream). Route B is unaffected and stays the critical path.
+**A0 BYTE-PATTERN PAIR 2026-12-15 (owner: *"Can we avoid .Net check by comparing its format byte pattern between the rvt files?"*): the team's
+architecture .rvt and its Revit backup `.0001.rvt` (two consecutive saves), every checksum-paged stream, logs local `~/.cache/rvt_bridge/runs/a0/pair/`:**
+- **The trailer is DETERMINISTIC:** 1,851 page payloads occur in both saves at the same stream + position, and their trailers are identical in
+  **1,851 of 1,851**: no per-save salt, time or random bytes. So it is a computable function of the page (and maybe its position: no payload
+  repeats at another position, so that is untested). Trailer byte 0 never changed; bytes 1–352 change together.
+- **Save identity:** BasicFileInfo "Unique Document GUID" differs between the two saves and "Unique Document Increments" goes 345 → 346, so the
+  B2b whole-file guard is sound on the .rvt side (the Revit API name that reports it is still [?]).
+- **Not yet decodable from these files:** only 6 pages changed between the saves, each rewritten almost whole (54,641–64,700 bytes), so the files
+  do not show how ONE small change moves the trailer. What would: **two saves that differ by one tiny known edit** (e.g. one Mark changed, saved;
+  changed back, saved). A pair like that lets a GF(2)-linearity test (an ECC parity is linear: T(a) ⊕ T(b) depends only on a ⊕ b) and a fit,
+  with no .NET and no add-in: it needs Revit only to open, edit, save. Same owner session as the 5-min test above.
+- **Answer to the owner:** byte comparison CAN replace the add-in for Route A (that is how Route A would be built), but only once the trailer is
+  computed; for Route B, Revit itself writes the file, and the add-in (.NET) is the only public way to ask it to. RvtDelta.Core (B7) is written and
+  COMPILES (net8.0, warnings as errors), bim-ootb branch `feat/rvtdelta-addin-core` (pushed, no PR); its witness W-RVTDELTA-CORE is next.
 **Nothing built.** Next on the owner's go: B's spec (change-file format + add-in scope), and the A0 experiment (needs one Revit session on the
 Windows partition, ~30–45 min of the owner's time).
 
