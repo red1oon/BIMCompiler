@@ -1665,6 +1665,13 @@ architecture .rvt and its Revit backup `.0001.rvt` (two consecutive saves), ever
 - **Answer to the owner:** byte comparison CAN replace the add-in for Route A (that is how Route A would be built), but only once the trailer is
   computed; for Route B, Revit itself writes the file, and the add-in (.NET) is the only public way to ask it to. RvtDelta.Core (B7) is written and
   COMPILES (net8.0, warnings as errors), bim-ootb branch `feat/rvtdelta-addin-core` (pushed, no PR); its witness W-RVTDELTA-CORE is next.
+- **Owner, same day: *"Or sandbox an item round to modeller canvas to be correct? … by coming out correct isn't attributable?"*** — the sandbox round
+  trip (.rvt → Modeller canvas → edit → write → our reader → canvas, element-by-element diff) is A0 step 3 and stays the FIRST check: it proves our
+  edit changed exactly the intended bytes and nothing else. It cannot prove Revit accepts the file, because our reader STRIPS the 353-byte trailers
+  without checking them: a stale trailer reads back "correct", so a green round trip there is attributable to the reader's tolerance, not to the
+  file's validity (circular for exactly the part we cannot compute). Escape tried: a value in a ONE-page stream (< 65,249 bytes stored: no trailer,
+  rvt-rs's writer allows it). Measured: 0 of the 496 one-off values are in one: 488 in the 95.6 MB partition, 8 in partitions of 168 KB–1 MB. A
+  tiny owner-made .rvt (new project, one element, one Mark) MAY have single-page partitions [?]: then the round trip + one Revit open is a full A0.
 **Nothing built.** Next on the owner's go: B's spec (change-file format + add-in scope), and the A0 experiment (needs one Revit session on the
 Windows partition, ~30–45 min of the owner's time).
 
