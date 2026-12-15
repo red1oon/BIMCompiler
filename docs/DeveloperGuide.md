@@ -995,6 +995,7 @@ Each one either reaches the app or produces a diff nobody can review.
 | How the in-browser database works | [How the Database Works](SQLiteWasmArchitectureActual.html) |
 | Code navigation, measured | `internal/CodeScrapBook.md`, `internal/APP_SURFACE.md` (bim-ootb) |
 | Editor setup and why each piece exists | `prompts/EDITOR_MAINTAINABILITY_STUDY.md` (this repo) |
+| Writing back into a Revit `.rvt` (page seals, record checksums, the one-value proof) | [Writing back to .rvt](RvtWriteBack.md) |
 
 **Sources.** Every path above is in [BIMCompiler](https://github.com/red1oon/BIMCompiler) or [bim-ootb](https://github.com/red1oon/bim-ootb).
 Counts were measured on 2026-11-13 (bim-ootb `main` @ `cc9988c2`, BIMCompiler `master` @ `90684efbe`).
