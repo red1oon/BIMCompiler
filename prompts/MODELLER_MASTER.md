@@ -1600,6 +1600,18 @@ that still has one Revit seat), **A as a measured research track** gated exactly
    implemented from the spec; no Autodesk binary is disassembled; the test files are the team's own, saved by its licensed Revit. **The open point
    for the owner / counsel is the Revit EULA's reverse-engineering clause for the act of saving test files and comparing them** (w6), not the
    copyright law.
+**A0 SET-UP, measured 2026-12-15 (owner go; local files only, values stay in `~/.cache/rvt_bridge/runs/a0/`):**
+- **Target chosen:** a MATERIAL's Mark (6 characters), one of 133 Mark values and 496 text values that occur EXACTLY ONCE (UTF-16LE) across all
+  of one team file's decompressed streams, so the edit cannot land in the wrong place. (On doors / walls the reader surfaced no Mark: empty in
+  that model.) It lives in the bulk partition stream (95.6 MB stored, 560 MB decompressed).
+- **Container measured:** a 44-byte header (u32s: 9, 0, 913, …, 4, 506, 18112, 122762, 101, 0: meanings partly in rvt-rs's own reconnaissance
+  notes, F7 / F8), then gzip chunks of ~128 KB decompressed each, separated by **32-byte blocks** (very likely a per-chunk header: sizes and / or
+  a checksum [?]). A naive magic-byte scan recovered 401 of 560 MB: some chunks start differently, so the chunk table must be read, not guessed.
+- **So A0 = three steps, in order:** (1) decode the 32-byte block (compare its fields with each chunk's stored / inflated sizes; look for a
+  CRC / Adler of the chunk); (2) re-compress ONLY the chunk holding the Mark, same-length text, and rewrite its 32-byte block (and the 44-byte
+  header if a total changes); write through rvt-rs `writer::write_with_patches` (Verbatim framing for this stream); (3) our own check first: the
+  reader re-reads the written file, every element identical except that one Mark (element-by-element diff), then the owner's Revit session:
+  opens? Mark shows the new value? Revit's own "Audit" on open clean? Saved by Revit again → which streams changed? Only then A1.
 **Nothing built.** Next on the owner's go: B's spec (change-file format + add-in scope), and the A0 experiment (needs one Revit session on the
 Windows partition, ~30–45 min of the owner's time).
 
