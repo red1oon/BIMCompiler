@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// # ⚠ DO NOT REMOVE — scope: READ-ONLY population feed for scripts/probe_4d_rvt_referee.py (prompts/4D_MODEL_INTEGRITY.md §Q.10 RVT REFEREE, §Q.10R.2).
+// # ⚠ DO NOT REMOVE — scope: READ-ONLY population feed for scripts/probe_4d_rvt_referee.py (prompts/4D_MODEL_INTEGRITY.md §Q.38 RVT REFEREE, §Q.38R.2).
 // Proves or disproves nothing alone: it prints, as JSON, every IfcBeam / IfcColumn of one persisted 4D run with the OWNERS' verdict on it (hanging = SupportSweep.midairAudit guid,
 // or designatedSupport elected none) and the support the owner elected. Owners are CALLED, never re-derived (§I); loaded from bim-ootb origin/main via `git show` exactly as
 // probe_4d_beam_midair.js does. Self-check: recount == playStats.midairPlayed, else `selfcheck:"MISMATCH"` and the consumer must refuse the run. Read the log after every run.
