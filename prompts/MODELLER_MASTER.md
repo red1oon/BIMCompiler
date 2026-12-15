@@ -309,7 +309,7 @@ resume."*)**
      segments with an off GlobalId, 28 exported as openings, 21 not exported; reader gives no UniqueId → B2a); ~~then the change-file writer in the Modeller +
      W-RVTDELTA-MAKE (Linux, no Revit)~~ BUILT bim-ootb #4051 (B6 RESULT); then the C# add-in for Revit 2025 + W-RVTDELTA-APPLY in one owner Revit session (apply, read back,
      apply again = all skipped, no duplicate).
-  2. **A0 in parallel** (§RVT-WRITEBACK-STUDY A0 set-up) — trailer UNBLOCKED by code 2026-12-15 (§RVT-PAGE-HANDLER: 9,663 / 9,663 pages re-encoded); next = last-page codes, checking re-open, then the one-value patch: decode the partition's 32-byte chunk blocks, patch the one Mark, reader diff = only
+  2. **A0 in parallel** (§RVT-WRITEBACK-STUDY A0 set-up) — trailer UNBLOCKED by code 2026-12-15 (§RVT-PAGE-HANDLER: 9,662 / 9,662 non-last pages re-encoded); next = last-page codes, checking re-open, then the one-value patch: decode the partition's 32-byte chunk blocks, patch the one Mark, reader diff = only
      that Mark; then the same owner Revit session opens it (audit clean?). Stop at the first refusal and report why.
   3. **Release the local instrument** (Win / macOS / Linux) + measure the live-site permission prompt + flip `?rvt=1`: opening is the other half
      of the path, already built and witnessed on Linux.
@@ -1685,7 +1685,7 @@ page's check bytes with the same codec, not strip them unchecked as rvt-rs and o
   string; 519,168 payload bits + 12 zero bits = 255 interleaved lanes (bit k → lane k mod 255) of 2,036 data bits; each lane a cyclic Hamming
   (2047, 2036) code, generator y^11 + y^9 + 1; trailer = 12 zero bits + 2,805 parity bits + 7 zero bits. Of the 4 bit-order variants, exactly one
   reproduces Revit (data bits fed last-first, parity bits low-first).
-- **Result: 9,663 of 9,663 non-last full pages reproduced byte for byte**, on all 8 Revit 2025 files of set 1 (both saves of the architecture model:
+- **Result: 9,662 of 9,662 non-last full pages reproduced byte for byte** (of 9,663 full-size pages; corrected 2026-12-15 from "9,663 of 9,663", an arithmetic slip caught by the Part VII film builder: the per-file counts sum to 9,662), on all 8 Revit 2025 files of set 1 (both saves of the architecture model:
   1,858 / 1,858 and 1,857 / 1,857; the other six: 1,087, 474, 943, 828, 794, 1,821 of 1,822). The one miss is a stream's LAST page (that stream
   ends exactly on a page boundary, 4 × 65,249 bytes): the last page has its own code (RvtIO: short-tail codes / odd lane count + 2 slack bytes),
   NOT built yet. RED: one flipped payload bit → the codec disagrees with the stored trailer (the check can say WRONG).

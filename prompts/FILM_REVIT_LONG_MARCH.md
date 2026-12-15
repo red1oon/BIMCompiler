@@ -149,12 +149,12 @@ the parallel to look for → narration draft → evidence):
 | 0 | — black, the owner's line as a card | (silent) "The following parody paints the story of getting into Revit's vault well." | owner |
 | 1 | the robber's opening address to camera | M: "Every Revit model is a vault. Your own work goes in, and only one key opens it." | framing |
 | 2 | casing the bank / the plan on paper | F: "An outside review said the vault holds the family rules. We checked: a clean-room reader already walks them." | §RVT-PARAM-CENSUS |
-| 3 | walking in through the front doors | M: "A file under a hundred megabytes opens right in the browser tab. Nothing uploaded. Its IFC equals the native reader's, eight files of eight." | §RVT-OPEN-VIEWER |
-| 4 | a wall / a locked door | F: "A one gigabyte model hits the browser's four gigabyte wall." · card: **"Definitely cannot hide in vault. Install local instrument."** | §RVT-VAULT-HELPER |
+| 3 | walking in through the front doors | M: "A file of up to a hundred and sixty megabytes opens right in the browser tab. Nothing uploaded. Its IFC equals the native reader's, eight files of eight." | §RVT-OPEN-VIEWER |
+| 4 | a wall / a locked door | F: "A one point one gigabyte model hits the browser's four gigabyte wall." · card: **"Definitely cannot hide in vault. Install local instrument."** | §RVT-VAULT-HELPER |
 | 5 | the insider waiting inside | M: "So the insider waits inside: a small local instrument. The page carries on by itself. A hundred and eight seconds, and the tab stays at one point four gigabytes." | §RVT-VAULT-HELPER |
 | 6 | the safe-deposit boxes | F: "Inside: every door's frame, rail and panel widths. The IFC export leaves them behind. The reader sees them." | §RVT-PARAM-CENSUS (reading only; resizing NOT built) |
 | 7 | the detectives / the seal on the vault | M: "But every sixty-four kilobyte page carries three hundred fifty-three check bytes. Change one byte and the seal breaks." · OUR card: page → 255 lanes → 11 check bits | §RVT-PAGE-HANDLER |
-| 8 | the crew at work | F: "The crew had cracked the seal before us: RvtIO, then reviter. We wrote the seal again ourselves and matched Revit on nine thousand six hundred sixty-three pages of nine thousand six hundred sixty-three." · split screen: the codec run, real key sounds | W-RVT-PAGE-CODEC (credit on screen) |
+| 8 | the crew at work | F: "The crew had cracked the seal before us: RvtIO, then reviter. We wrote the seal again ourselves and matched Revit on nine thousand six hundred sixty-two pages of nine thousand six hundred sixty-two." · split screen: the codec run, real key sounds | W-RVT-PAGE-CODEC (credit on screen) |
 | 9 | a tense standoff | M: "The tamper test: flip one bit, and the check catches it. Every time." · OUR card in red | W-RVT-PAGES-VERIFY RED |
 | 10 | the plan going wrong | F: "Our first exit: our own checks said yes. The crew's check said no: a record checksum we had not seen." | RvtIO check on A0 v1 |
 | 11 | the insider never works alone | M: "Fixed, and checked twice. Ours, and theirs. Both say yes." | W-RVT-A0 5 / 5 + RvtIO accepted v2 |
