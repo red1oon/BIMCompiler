@@ -97,6 +97,19 @@ the coordinator's split, owner "Yes".** Each beat needs its witness green on the
   endorsement by the film's makers or cast."; (4) the dialogue stays in OUR words in the F / M voices, never the film's lines (the drafted lines above stand);
   (5) not monetised; removed at once on a rights holder's request; the drawn version kept as a ready replacement. The other guardrail stands: the "secret in
   the box" is technical only, with no suggestion about Autodesk or any real person.
+- **AMENDED AGAIN — a CLIP (owner 2026-12-15: *"Find a good clip to use under parody not selling business fair use"* → *"Agree, proceed as you
+  planned, while I try to land the clip for you to cut."*):** ONE short clip from the film's OFFICIAL trailer (Universal's verified channel / site,
+  never a fan re-upload or a copy of the film), the walk-out-the-front-door beat, a few seconds, ideally no dialogue; the owner lands the file, the
+  builder cuts it. The five still-conditions carry over (credit + disclaimer on screen, our words not the film's lines, parody framing, not
+  monetised, removed on request). **Act 3 "out the front door" is now EARNED** (MODELLER_MASTER §RVT-PAGE-HANDLER RESULT: one value written back,
+  every page seal recomputed, re-open 5 / 5 PASS + the stale-seal RED); the storyboard says only that, plus the unchecked record layer as the honest
+  ledger line, and credits RvtIO / reviter as "the crew". Style: diagram slides (page → 255 lanes → seal; the tamper RED in red) + one split-screen
+  codec run with real key sounds.
+  **Owner 2026-12-15 asked about playing the WHOLE trailer under our script; coordinator advised against (whole work = weakest fair-use factor; a full
+  studio trailer is near-certain to be matched by Content ID) and proposed 3–4 short trailer cuts (~15–20 s total) each answered by one of our cards:
+  setup → our vault opens · planning → the page seal (255 lanes) · tension → the red tamper test · the walk-out → one value written back, all checks
+  green. Owner's choice pending.** The act-3 beat gained a better twist: our own checks passed v1, the SECOND crew member's check (RvtIO) caught the
+  record's Adler-32, v2 passed both (MODELLER_MASTER §RVT-PAGE-HANDLER RESULT): "the insider never works alone".
 - **Part VII under the house rule (owner 2026-12-14: *"Details goes into the guide. Films are to dramatize the highlights."*):** the defence beat becomes
   **"two keys, two kinds of lock: break one, the box stays shut"**. ML-KEM / ECDH / SLH-DSA and the sizes go to `docs/PostQuantumSecurity.md`, not the film;
   the notes above that name them are the builder's proof list, not narration.
@@ -122,6 +135,46 @@ the coordinator's split, owner "Yes".** Each beat needs its witness green on the
 then the vault teaser. Revit is framed as the SUPERIOR side; rows = ONLY this film's items (bim-ootb #3998–#4004); columns ground · Revit · us now · verdict;
 verdicts only GROUND TAKEN or REVIT AHEAD (with what Revit still has), never "we win". Wording from MODELLER_MASTER §VS-REVIT 2026-12-14; every Revit-side cell
 is a statement read on Autodesk's own Revit API pages (§REVIT-VAULT-STUDY table 1), or "—" where none was checked.
+
+## PART VII "Inside Man" — STORYBOARD v1 (written 2026-12-15 before any cut; owner: *"'The following parody paints the story of getting into Revit's vault well'. Ok make snap shots along its playtime while we play our audio narrative over them. You can use imagination where to find exact analogies parallels to splice into."*)
+**Form (owner's):** an opening card with the owner's line, then SNAPSHOTS (still frames) taken along the trailer's own play order, each held under one
+narration beat whose parallel it shows; our own cards / screen captures spliced between where the claim needs the real thing on screen. Credit +
+disclaimer card (the five conditions above). Voices F / M (house); highlights only; Part VI v3 lessons (fit ≥ 60 %, holds ≥ 2 s, splice for fixes).
+**Source:** the owner's copy of the official trailer (Drive, "InsideManTrailee", 130 MB mp4; on this machine only, never committed). Frame
+picking: ffmpeg scene-change detection → a contact sheet → one frame per beat, chosen by its parallel; the frame times are recorded here.
+**Claims = measured only (MODELLER_MASTER §RVT-BRIDGE / §RVT-VAULT-HELPER / §RVT-PARAM-CENSUS / §RVT-PAGE-HANDLER).** Beats, in order (frame slot →
+the parallel to look for → narration draft → evidence):
+| # | snapshot parallel (trailer) | narration (draft) | evidence |
+|---|---|---|---|
+| 0 | — black, the owner's line as a card | (silent) "The following parody paints the story of getting into Revit's vault well." | owner |
+| 1 | the robber's opening address to camera | M: "Every Revit model is a vault. Your own work goes in, and only one key opens it." | framing |
+| 2 | casing the bank / the plan on paper | F: "An outside review said the vault holds the family rules. We checked: a clean-room reader already walks them." | §RVT-PARAM-CENSUS |
+| 3 | walking in through the front doors | M: "A file under a hundred megabytes opens right in the browser tab. Nothing uploaded. Its IFC equals the native reader's, eight files of eight." | §RVT-OPEN-VIEWER |
+| 4 | a wall / a locked door | F: "A one gigabyte model hits the browser's four gigabyte wall." · card: **"Definitely cannot hide in vault. Install local instrument."** | §RVT-VAULT-HELPER |
+| 5 | the insider waiting inside | M: "So the insider waits inside: a small local instrument. The page carries on by itself. A hundred and eight seconds, and the tab stays at one point four gigabytes." | §RVT-VAULT-HELPER |
+| 6 | the safe-deposit boxes | F: "Inside: every door's frame, rail and panel widths. The IFC export leaves them behind. The reader sees them." | §RVT-PARAM-CENSUS (reading only; resizing NOT built) |
+| 7 | the detectives / the seal on the vault | M: "But every sixty-four kilobyte page carries three hundred fifty-three check bytes. Change one byte and the seal breaks." · OUR card: page → 255 lanes → 11 check bits | §RVT-PAGE-HANDLER |
+| 8 | the crew at work | F: "The crew had cracked the seal before us: RvtIO, then reviter. We wrote the seal again ourselves and matched Revit on nine thousand six hundred sixty-three pages of nine thousand six hundred sixty-three." · split screen: the codec run, real key sounds | W-RVT-PAGE-CODEC (credit on screen) |
+| 9 | a tense standoff | M: "The tamper test: flip one bit, and the check catches it. Every time." · OUR card in red | W-RVT-PAGES-VERIFY RED |
+| 10 | the plan going wrong | F: "Our first exit: our own checks said yes. The crew's check said no: a record checksum we had not seen." | RvtIO check on A0 v1 |
+| 11 | the insider never works alone | M: "Fixed, and checked twice. Ours, and theirs. Both say yes." | W-RVT-A0 5 / 5 + RvtIO accepted v2 |
+| 12 | walking out the front door | F: "One value, written back into the vault. Out the front door, and nothing broken." | §RVT-PAGE-HANDLER RESULT |
+| 13 | — our ledger card | M: "What we have not claimed: one text value only, and Revit itself has not yet opened it." | the honest ledger |
+| 14 | — credit + disclaimer card | "Stills from the Inside Man (2006) trailer © Universal Pictures, used for parody and commentary. No connection with or endorsement by the film's makers or cast. Page code: RvtIO (MIT, mahach666); reviter." | conditions |
+**FRAMES PICKED 2026-12-15** (source `~/.cache/film_vault/trailer.mp4`: the owner's phone screen-recording of the official trailer on flicks.com.au,
+720 × 1602, 138.6 s, picture rotated: upright = ffmpeg `transpose=2`; 65 scene changes; contact sheets `~/.cache/film_vault/sheet_*.png`,
+`pick_sheet.png`). One still per beat, picked for its parallel (not strict play order), times in the source:
+0 → OUR green card (the trailer's 3.8 s "The following preview…" card is the cue; its MPA layout / rating box NOT copied) · 1 → 108.8 s (close-up to
+camera) · 2 → 32.8 s (overhead of the block) · 3 → 35.3 s (at the front entrance) · 4 → 44.7 s (masked, steel walls) · 5 → 128.2 s (hooded figure)
+· 6 → 64.9 s (chairman and the lady) · 7 → 78.6 s (detective, watchful) · 8 → 88.9 s (whiteboard room) · 9 → 101.8 s (detective faces the masked
+robber) · 10 → 117.0 s (smoky corridor) · 11 → 107.3 s (the round vault door, open) · 12 → 121.2 s (the bank's front doors) · 13 → 118.9 s (robber
+seated, calm) · 14 → 129.6 s (detective at the door).
+**Excluded on purpose:** 54.8 s (a gun), 40.4 s (hostages undressed), 99.2 / 100.5 s (smoke chaos), any frame with the phone player's overlay.
+**Split-screen codec run (beat 8):** the terminal must show NO private path or name: run `w_rvt_pages_verify.py` through a variable (`$SET1`)
+so only `file#0…7` and counts appear.
+**Guardrails (unchanged):** nothing suggests wrongdoing by Autodesk or any person; "the vault" = the user's own file; the box holds technical rules only;
+no film lines quoted; the owner's line is the only nod in words. **Open:** the trailer file must reach this machine (Drive link sharing, or
+`~/Videos/`); then frames are picked, this table gets the frame times, and ONE fresh builder builds it (PLAYBOOK D + the split-screen house rule).
 
 ## PART V STORYBOARD v1 (written 2026-12-14 before the takes)
 **Gate (re-run on the recording machine first, `scripts/film_long_march_p5/prewit.sh`, logs in `logs/`):** W-FAMILY-BOM (FF_OLD = main's family_flex.js at
