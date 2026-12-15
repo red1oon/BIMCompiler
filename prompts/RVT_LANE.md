@@ -37,6 +37,11 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
    hassle" was about OUR testing; a Revit user already has Revit). State: `RvtDelta.Core` (every decision: file-version guard, frame fit,
    per-element id checks, result file) compiles on Linux, bim-ootb branch `feat/rvtdelta-addin-core`, no PR; its witness W-RVTDELTA-CORE and the
    thin Revit adapter are not written. The adapter needs one Revit machine to build and test (a partner's or the owner's, once).
+   **→ PARKED again, for a reason this time (owner 2026-12-16: *"If users just work on their stored local copy, the cloud add-on doesn't
+   arise? … I think not touching their cloud is for their security but we can park the plan for later."*):** we do not touch a user's cloud
+   (their security). Users who want a hand-back work on a STANDALONE local copy (one "Detach / Save As" in Revit if their copy is still
+   cloud-flagged); RvtIO then writes it. No add-in of any kind is needed on the user's side for local files. Resume the add-in only on the
+   owner's word.
 5. **Engine risks named (review 2026-12-16):** both readers are young and single-maintainer (RvtIO created 2026-10-31, ~1,034 commits by its
    author, weekly releases v0.7–v0.9; rvt-rs created 2026-04, ~1,885 commits, weekly releases to v0.29; both read Revit 2027 today). Each new
    Revit year is a gap until they catch up. Mitigations: pin both; our page checker stays the independent judge; the change file stays
@@ -117,10 +122,12 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
       plus the UPDATE RULE: before moving the RvtIO pin, re-read its source for network / process / native calls and its package licences
       (2026-12-16 baseline @14db78c: MIT; deps BouncyCastle MIT, SharpZipLib MIT, IOScene MIT, OpenMcdf MPL-2.0; no network code; 3 / 3
       traced runs: 0 inet sockets, 1 AF_UNIX diagnostics socket).
-   c. **The add-in for cloud / workshared models** (decision 4): W-RVTDELTA-CORE on Linux first (spec in MODELLER_MASTER §RVT-ROUNDTRIP-B B7),
-      then the adapter, then one Revit-machine session.
+   c. ~~The add-in for cloud / workshared models~~ PARKED (decision 4, owner: do not touch the user's cloud).
+   d. **Delivering the write step to users:** RvtIO runs on THIS machine today. The natural carrier is the local instrument users already
+      install for big files (`tools/rvt-vault`), with RvtIO published self-contained (no separate .NET install), behind the same no-network
+      wrapper (7b). Spec first: size per platform, how the page hands it the change file over 127.0.0.1, and the result file it returns.
 
-**Open owner decisions:** Part VII v1 notes after viewing; who provides the one Revit machine for the add-in test (7c).
+**Open owner decisions:** Part VII v1 notes after viewing.
 
 ## Where the detail lives (read these, do not copy them here)
 
