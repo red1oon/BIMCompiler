@@ -30,6 +30,38 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
    present (top of the yellow ladder, with its provenance). A lesson harvested from .rvt reaches IFC-only buildings only as a RULE that passes
    the held-out-building test (scored on a building it was not tuned on), carrying its citation, never as a silent default.
 
+**Decided the same day, after the engine review (owner: "Yes. The cloud rvts Revit add-on is it what we created here for Revit users?"):**
+4. **Two write paths, ONE change file.** Local, non-workshared .rvt → RvtIO writes it on this machine (no Revit). Cloud / workshared .rvt
+   (RvtIO refuses them; set 2 is one) → the REVIT ADD-IN, run by the Revit user inside their own Revit: Revit opens the cloud model itself,
+   applies the change file through its public API, and syncs. The add-in is therefore UN-PARKED for that case (the owner's "no Windows Revit
+   hassle" was about OUR testing; a Revit user already has Revit). State: `RvtDelta.Core` (every decision: file-version guard, frame fit,
+   per-element id checks, result file) compiles on Linux, bim-ootb branch `feat/rvtdelta-addin-core`, no PR; its witness W-RVTDELTA-CORE and the
+   thin Revit adapter are not written. The adapter needs one Revit machine to build and test (a partner's or the owner's, once).
+   **→ PARKED again, for a reason this time (owner 2026-12-16: *"If users just work on their stored local copy, the cloud add-on doesn't
+   arise? … I think not touching their cloud is for their security but we can park the plan for later."*):** we do not touch a user's cloud
+   (their security). Users who want a hand-back work on a STANDALONE local copy (one "Detach / Save As" in Revit if their copy is still
+   cloud-flagged); RvtIO then writes it. No add-in of any kind is needed on the user's side for local files. Resume the add-in only on the
+   owner's word.
+5. **Engine risks named (review 2026-12-16):** both readers are young and single-maintainer (RvtIO created 2026-10-31, ~1,034 commits by its
+   author, weekly releases v0.7–v0.9; rvt-rs created 2026-04, ~1,885 commits, weekly releases to v0.29; both read Revit 2027 today). Each new
+   Revit year is a gap until they catch up. Mitigations: pin both; our page checker stays the independent judge; the change file stays
+   engine-neutral (RvtIO or the add-in can apply it); re-run the witnesses on a file saved by each new Revit release before trusting a new
+   reader version. The Revit EULA reverse-engineering point (§RVT-WRITEBACK-STUDY w6): decided by the owner, see decision 6.
+
+6. **Reverse engineering: PROCEED under interoperability, the licensed user's prerogative** (owner 2026-12-16, verbatim: *"Where does the
+   reverse engineering question touch? It should proceed under interoperability licensed users perogative."*). This CLOSES the open point
+   §RVT-WRITEBACK-STUDY w6 as the owner's decision. Where it touches, so the boundary stays visible: (a) we READ the file format with
+   third-party clean-room readers (rvt-rs, RvtIO), never Revit's program code; (b) our own observation work (A0 byte comparisons, the page
+   code port, the record framing learned from RvtIO's MIT source) runs only on files saved by the team's licensed Revit or under a stated
+   licence; (c) no Autodesk binary is ever disassembled, no Autodesk SDK is used by the readers or the writer (the Revit add-in uses Revit's
+   public API inside the user's own licensed Revit, which is ordinary add-in use). Keep these three lines true; a step that would break one
+   goes back to the owner first.
+7. **Cloud models and local copies (2026-12-16, owner: "Don't Revit cloud users store theirs locally first as copy?"):** they do hold local
+   copies, but a copy of a cloud model stays FLAGGED as a cloud model (set 2 is exactly that: local files, RvtIO says `cloud-model`), and an edit
+   to it does not flow back to the cloud model. RvtIO's refusal is its own policy (no fork, decision 1). Two supported routes: the user
+   DETACHES / saves a standalone local copy in Revit (then RvtIO writes it), or the add-in applies the change inside Revit on the cloud model
+   itself (decision 4). Unmeasured, not to be assumed: what Revit does when it opens an edited copy that is still cloud-flagged.
+
 ## ▶ RESUME HERE (state 2026-12-16)
 
 **Done and witnessed:**
@@ -58,6 +90,12 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
    c. the Modeller menu "Hand back to Revit" once (b) is green.
 2. **Release the local instrument** (Windows / macOS / Linux binaries from a tag, SHA-256, README + the Vault dialog link the release); measure
    what each browser shows when the live https page calls 127.0.0.1:47800; then flip `?rvt=1` on by default (owner said "Proceed").
+   **Windows (owner 2026-12-16: "Will our code runs on their windows machines?"):** by design yes (the Viewer / Modeller and the in-tab reader
+   run in Chrome / Edge; the instrument builds for Windows; RvtIO is .NET, Windows is its home platform), but NOTHING is tested on Windows yet
+   (the in-tab read was measured in Chromium on Linux; the instrument is built and witnessed on Linux only; RvtIO only ran here). The witness:
+   a GitHub Actions `windows-latest` job builds the instrument and a self-contained RvtIO, opens a PUBLIC MIT .rvt (magnetar-io) in the
+   instrument and in Chrome (W-RVT-OPEN / W-RVT-VAULT), writes one value with RvtIO into a copy and runs our checks on it. No private file goes
+   to CI. The owner's Windows partition is the optional real-machine check afterwards.
 3. **Upstream report to rvt-rs** (Discussion #982 asks for diagnostics; counts only, never a building or a value): GlobalId off on 91 MEP
    segments (§RVT-ROUNDTRIP-B B3(b)); built-in Width / Height type parameters not exported; formulas not read; `rvt-elements` prints
    `m_constraintLevelIds` as its length only.
@@ -80,7 +118,62 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
    e. Housekeeping: prune the clean, pushed `/tmp/wt-*` worktrees of this lane (`wt-rvt-extra`, `wt-rvtdelta`, `wt-4dref`, `wt-film-p7`) once
       their PRs are merged and nobody is inside them.
 
+7. **Added 2026-12-16 (owner "Yes"):**
+   a. **Reader comparison on set 1** (before Part VIII's write-back): rvt-rs vs RvtIO, both against Revit's own IFC as the oracle — element
+      ids, GlobalIds (rvt-rs's are off on 91 MEP segments), type names (the Modeller NO-GO classes: beams, members, conduits), storeys of hosted
+      families, column / wall level spans. It decides how the change file names an element for RvtIO (B2a's GlobalId check was defined for the
+      Revit add-in's `ExportUtils.GetExportId`) and whether the Modeller "Open .rvt" verdict changes.
+   b. **The no-network wrapper for RvtIO:** every run goes through one script that sets `DOTNET_EnableDiagnostics=0` (no local socket either),
+      runs under `strace -e trace=network`, logs a `§RVTIO_NONET` line (socket / connect count) and refuses to report success unless it is 0;
+      plus the UPDATE RULE: before moving the RvtIO pin, re-read its source for network / process / native calls and its package licences
+      (2026-12-16 baseline @14db78c: MIT; deps BouncyCastle MIT, SharpZipLib MIT, IOScene MIT, OpenMcdf MPL-2.0; no network code; 3 / 3
+      traced runs: 0 inet sockets, 1 AF_UNIX diagnostics socket).
+   c. ~~The add-in for cloud / workshared models~~ PARKED (decision 4, owner: do not touch the user's cloud).
+   d. **Delivering the write step to users:** RvtIO runs on THIS machine today. The natural carrier is the local instrument users already
+      install for big files (`tools/rvt-vault`), with RvtIO published self-contained (no separate .NET install), behind the same no-network
+      wrapper (7b). Spec first: size per platform, how the page hands it the change file over 127.0.0.1, and the result file it returns.
+
 **Open owner decisions:** Part VII v1 notes after viewing.
+
+## §MIGRATION TO THE WINDOWS (.NET) PARTITION (owner 2026-12-16)
+> *"At a planned time after clearing next session, we be switching Claude Code work to our .Net partition, where this lane's prompts/# shall
+> be pulled to resume there. Thus all context must be recorded to allow smooth resume there without need to reboot back. It does have rvt
+> there, so the handling mechanism work files here should be pushed for its pull. Advise what else before we reboot so not to forget any
+> luggage. Or advise to update a USB that we can refer over."*
+
+**Why a USB is needed:** the Windows partition is BitLocker-encrypted (Linux does not mount it) and Windows does not read this ext4 disk, so
+nothing crosses except git and a carried folder. **Two halves:**
+1. **Git (public):** this file and every section it maps to, all `scripts/rvt_bridge/` witnesses, the film builders, the docs. Pushed.
+2. **The luggage (PRIVATE, USB or the owner's own Drive, never git):** staged by the Linux session at `~/rvt_luggage/` with its own
+   README (setup order + what each item is): Claude's global CLAUDE.md, the memory folder and hooks (they live outside the repos); the no-LFS
+   git guard and settings; a manifest (path, size, SHA-256) of the 16 .rvt files, the two set-1 building DBs and the Revit IFC export
+   folders, so the Windows session finds the SAME files on its own disk by hash; 103 small run logs (the baselines); the trailer and Part VII
+   films. Not carried: the 3 GB of dumps / IFCs (regenerate) and the 14 GB 4D caches (rebuild).
+
+**Setup on Windows, in this order:**
+1. The no-LFS settings FIRST (luggage `git/`), then clone bim-compiler (master) and bim-ootb (main), then install the guard hooks.
+2. Claude Code: global CLAUDE.md + the memory folder into the new project's memory path + hooks (luggage README step 2). Then `resume rvt`.
+3. Toolchains: Git + `gh auth login`; Python 3 with ifcopenshell, olefile, numpy, pillow; Node + `npm ci` (web-ifc, sql.js, puppeteer);
+   Rust (rvt-rs); the .NET 10 SDK (RvtIO's `global.json` pins 10.0.100; it builds `-f net8.0` too); ffmpeg and mkdocs for films / docs.
+   WSL2 is the easy way to run the bash scripts (`run_pair.sh`, the film `build.sh`, the hooks).
+4. Rebuild the readers at the SAME pins: rvt-rs v0.29.0 @ `4980cbe` (github.com/DrunkOnJava/rvt-rs, `cargo build --locked --release`);
+   RvtIO @ `14db78c` (github.com/IOExtend/RvtIO, formerly mahach666/RvtIO; `dotnet build src/RvtIO.Cli/RvtIO.Cli.csproj -c Release -f net8.0`).
+   Same commits = the supply-chain reads already done still hold.
+5. **Re-baseline before any new work (this is also the lane's first REAL Windows test, item 2):** W-RVT-PAGES-VERIFY on set 1 (423 paged
+   streams valid across its 8 files), the page codec (9,662 / 9,662 non-last pages), RvtIO `save-as --check` on the A0 v2 copy (regenerate it
+   with `scripts/rvt_bridge/a0/` first), and the 4D / 5D census on two files: every number must equal the luggage logs; a difference is a
+   Windows finding, logged here, never silently re-baselined.
+
+**Windows differences to handle, not to guess:** there is no `strace`: the no-network wrapper (7b) becomes a Windows Firewall outbound-block
+rule for the reader binaries plus a connection check (`Get-NetTCPConnection` before / after), or the run moves into WSL; cache root
+`%USERPROFILE%\.cache\rvt_bridge\`; private paths stay arguments only. If Revit is installed on that partition, the add-in becomes testable,
+but it stays PARKED until the owner says otherwise.
+
+**Before the reboot (the next Linux session's closeout checklist):** (1) every lane branch pushed (`git rev-list --count origin/<b>..<b>` = 0;
+2026-12-16: all lane PRs merged except this file's last PR); (2) the SHARED checkouts hold uncommitted files from OTHER sessions (68 in
+bim-compiler, 10 in bim-ootb at staging; listed in the luggage's `private/UNCOMMITTED_*.txt`): their owners commit and push them, or they
+stay on the Linux disk; (3) re-stage the luggage if any log changed after 2026-12-16 (same command as the staging, recorded in the luggage
+README), then copy `~/rvt_luggage/` to the USB and check its README opens; (4) note on the USB which Linux session staged it.
 
 ## Where the detail lives (read these, do not copy them here)
 
