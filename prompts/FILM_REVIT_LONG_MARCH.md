@@ -10,6 +10,7 @@ Read the log after every run.
 
 ## ▶ RESUME HERE — "resume film" (2026-12-15: Part VI "Normandy" **v3 SPLICED (phone only)**, awaiting red1's viewing; v1 + v2 kept)
 **Part VI v3 is a SPLICE of v2** (`~/Videos/Revit_The_Long_March_Part_VI_EN_v3_2026-12-15_phone.mp4`, 2:19, phone only): beat 3 re-taken on the app's own pair view (bim-ootb #4048), 2 s holds at 0:13 and 0:45; every film check PASS + the new SPLICE check; builder `scripts/film_long_march_p6v3/`; record: §PART VI BUILD RESULT v3 at the end of this file. v2 status, kept:
+**▶ Part VII "Inside Man" READY-LIST (2026-12-15 late): the vault opens for real, measured; the next session's ordered work + the film's measured beats = MODELLER_MASTER "▶ NEXT SESSION — INSIDE MAN (Part VII) READY-LIST". Storyboard from those beats only.**
 **▶ Part VII main story = THE RVT BRIDGE (owner 2026-12-15): the user's own .rvt as the insider; next session = POC on public .rvt; see MODELLER_MASTER "▶ VAULT = THE RVT BRIDGE".**
 **▶ Part VII work plan + the pipeline list for the next session: MODELLER_MASTER "▶ NEXT SESSION 2026-12-15". Part VI v3 (phone, 2:19) BUILT, record §PART VI BUILD RESULT v3.**
 **Part VI v2 is BUILT** (`~/Videos/Revit_The_Long_March_Part_VI_EN_v2_2026-12-15.mp4` + `_phone`, 2:15, takes V 4/0 · M 4/0 · R 3/0, every film check PASS incl. FIT + GHOST; builder `scripts/film_long_march_p6v2/`; record: §PART VI BUILD RESULT v2 at the end of this file). Next film = Part VII, the vault. Earlier status, kept:
