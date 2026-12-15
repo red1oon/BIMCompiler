@@ -34,8 +34,8 @@ stairs / railings, floor-roof-covering palette types, storey picker, author per 
 
 ## SERIES ROADMAP — PROPOSAL 2026-12-15 (owner: *"Review our progress and Revit parity roadmap so we pose ongoing work into further film narratives."*)
 **Rule carried over:** a film claims only what is built and witnessed; each part below names its GATE (the work that must be green first). The
-scoreboard every film quotes is MODELLER_MASTER's conquest table: refresh it FIRST (step 0), because its rows for sheets (⏳ → built #4006–#4017),
-the closed round trip (⏳ → Duplex ALL PASS) and mirror / split (missing → #4032 #4034) are stale.
+scoreboard every film quotes is MODELLER_MASTER "§VS-REVIT — THE COMPARISON MAP, CONSOLIDATED 2026-12-15" (step 0 DONE: the stale
+⏳ / missing rows replaced, the .rvt rows added).
 **Where we stand (measured):** Parts I–VII BUILT. WE LEAD: palette harvested from any IFC, evidence per rule (yellow ladder), one recipe into cost /
 ERP, signed edits, browser / offline / MIT, walker MEP, 4D / 5D / ERP in one kernel, 2D → BIM, the closed 2D → 3D → 2D round trip (Duplex).
 Vault: .rvt read in the tab (≤ 160 MB, EQUAL to the native reader on 8 / 8), the local instrument (1.1 GB in 108 s), family parameters READ
