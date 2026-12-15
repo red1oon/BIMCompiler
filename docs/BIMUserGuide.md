@@ -44,6 +44,41 @@ Full navigation, panels, and the keyboard cheat-sheet are below.
 
 ---
 
+## Open a Revit .rvt file (trial)
+
+You can open a Revit model directly, without Revit and without exporting IFC first. **This is a trial:** turn it on by adding
+`?rvt=1` to the Viewer's address, for example `viewer.html?rvt=1`.
+
+1. Press **Open Building** (or **Ctrl+O**) and choose your `.rvt` file.
+2. **Files up to 100 MB** are read right in this browser tab. The status line says *"Reading the Revit file in this tab (nothing is
+   uploaded)…"*. Your file never leaves your computer.
+3. **Files from 100 MB to about 160 MB** show a choice. **Continue in browser** reads it in the tab, which is slower. Or install the
+   local instrument (below), which is faster.
+4. **Files above about 160 MB** are too big for a browser tab. The dialog says *"Definitely cannot hide in vault. Install local
+   instrument."* and offers no browser option.
+5. When the model opens, a yellow line says it was *"Opened from a Revit file by a third-party reader (YELLOW: check before relying
+   on it)"*. It then names every kind of element that was not read reliably, and why.
+
+**The local instrument** is a small program, `rvt-vault`, that runs on your own computer and reads large Revit files for the Viewer.
+It only answers your own machine, never the network. Start it, and the waiting page carries on by itself. Measured on a 1.1 GB
+model: read in about 108 seconds, while the browser tab stayed at 1.4 GB of memory. (Downloads for Windows, macOS and Linux are
+still being prepared.)
+
+**What it reads well, and what not yet** (measured on real Revit 2025 projects, each compared with Revit's own IFC export):
+
+- **Good:** slabs, columns, plates, windows, railings and duct fittings; stairs and curtain walls by id and type (their shape was
+  not compared). 93 % of elements match Revit's
+  own ids, and 98 % of shapes sit within 100 mm of Revit's own.
+- **Use with care:** pipe fittings are drawn coarsely; some doors, light fixtures and stair flights differ in shape.
+- **Not yet:** beam, member and conduit type names; valves, element assemblies and grids; and furniture or terminals that Revit's export
+  places on a different storey.
+- Files up to 160 MB read in the tab give the same result as the native reader, entity for entity (8 of 8 files measured).
+
+Opening is read-only. Sending edits back into a `.rvt` is being built: see
+[Writing back to .rvt](RvtWriteBack.md) for where that stands.
+
+---
+
 ## Run it on your own machine
 
 **Local setup (3 steps):**
