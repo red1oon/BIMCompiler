@@ -1745,6 +1745,24 @@ STUDY e). C#, one build per Revit year (2025 first, the team's files), loaded by
 (no kept ElementId → 0 ops, 5 listed `no_element_id`) and RED-B (forged GlobalId fails the pair check). Not on a menu yet: the add-in comes first.
 **Next (Route B):** the C# add-in for Revit 2025 + W-RVTDELTA-APPLY = one owner Revit session (apply a known file to a COPY of the .rvt, read the
 saved file back with the reader, apply again → all SKIPPED). Then the Modeller menu item "Hand back to Revit" once an add-in run is green.
+**B6 CORRECTNESS REVIEW 2026-12-15 (owner: "test its correctness"): two real bugs + one wrong tolerance, found by reading the live op-log and measuring.**
+- **Bug 1, op shape:** committed op-log rows carry `parameters` (an object from `Bonsai.oplog._geomOps()`, a JSON string in `kernel_ops`),
+  `bonsai_oplog.js:399`; `rvt_delta.js` read `params` (the pre-commit shape) only, so a live session would have produced moves of 0. The witness
+  missed it because it built its own ops in the pre-commit shape (scope-blind). Fix: read `parameters` (object or string) or `params`; skip a
+  row with `undone` set (undo flips the flag, `bonsai_oplog.js:678`, it never deletes the row).
+- **Bug 2, seed rows:** the live list also holds the open's seed `GEOM_INSERT` rows (one per element, the bridge's own ids, `arc_editable.js:520`),
+  which v1 listed as thousands of `v1_kind_not_mapped`. Fix: an insert whose id is in the bridge is the opened model, not an edit: counted, not listed.
+- **Checked, correct:** a Modeller ride (`ride:'derived'`) covers only `fills-opening` (`sdg_cascade.js` `LINK_KINDS`), the same doors / windows Revit
+  carries with their wall, so writing the host move alone is right.
+- **Tolerance, measured (W-RVT-EXPECT, set 1, reader box centre vs Revit's own export after a SHIFT-ONLY fit; the fitted turn was noise):**
+  within 0.5 mm on 2,430 / 2,630 (structure), 1,164 / 1,355 (architecture), 61 / 78 (fire protection); within 50 mm on 99 % / 98 % / 99 %. The
+  element's placement point is worse (16 / 1,367 within 0.5 mm: the reader and the exporter place elements differently). So a 0.5 mm box check
+  would refuse 8–22 % of untouched elements as "changed".
+- **B2b (decided, coordinator):** the EXACT freshness guard is the whole file: `source.document_guid` + `source.document_increments` (BasicFileInfo
+  "Unique Document GUID" / "Unique Document Increments", read by the reader) vs the add-in's `Document.GetDocumentVersion` (VersionGUID /
+  NumberOfSaves): mismatch → the whole file is refused. That these pairs correspond is [?] until the owner's Revit session; until then the add-in
+  logs both. The per-op location check is a SANITY check: `tolerance_m: 0.1`, in a frame the add-in fits itself (median shift) from
+  `frame_refs` = up to 50 unedited elements with an ElementId and a mesh body, carried in the file; the add-in reports the fit's residual.
 ### B5. Witnesses
 - **W-RVTDELTA-MAKE (ours, Linux, no Revit):** a scripted Modeller edit session on a .rvt-opened model produces a change file in which 100 % of ops
   target an (ElementId, GlobalId) pair present in the reader's output (B2a), 0 ops target a (b) / (c) element, every `create` in a gap category carries the flag, and the file
