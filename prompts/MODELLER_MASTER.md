@@ -1697,6 +1697,26 @@ page's check bytes with the same codec, not strip them unchecked as rvt-rs and o
 (2) the checking re-open (verify every page, report the first bad one); (3) A0: one value in a non-last page, same-length re-deflate, page bytes
 re-encoded, written through our own container patch; proof = the checking re-open + the element-by-element reader diff (only that value changed).
 Revit opening it stays optional evidence, never a gate (owner).
+**§RVT-PAGE-HANDLER RESULT 2026-12-15 (owner: *"Agree, proceed as you planned"*) — steps 1–3 BUILT and witnessed, code only, no Revit, no .NET:**
+- **Step 1+2, `scripts/rvt_bridge/rvt_pages.py`** (port of RvtIO `PageCodec.cs`, MIT notice kept: seal / verify / encode / strip, full pages AND
+  the six short last-page codes + odd lane counts). **W-RVT-PAGES-VERIFY: 423 of 423 paged streams verify on all 8 set-1 files** (last pages
+  included); RED: one flipped bit caught on 3 / 3 full pages and 3 / 3 last pages. With the check bytes stripped first, the bulk partition is
+  **6,537 members, 560,222,986 bytes = the reader's dump exactly, every CRC32 + ISIZE right**: the earlier "irregular members" were ALL page
+  check bytes inside members, nothing else.
+- **Step 3, A0 = one value written back** (`scripts/rvt_bridge/a0/`): one 6-character Material text value, last character changed (same UTF-16
+  length), in member 227. Revit's compressor is not zlib (no level reproduces its bytes), so the member is re-deflated to EXACTLY its stored length
+  (zlib level 9 + one byte-exact stored block, a standard DEFLATE stream); new gzip CRC32; only pages 69–70 re-sealed; same-length stream patched
+  into a COPY of the .rvt (original untouched; `~/.cache/rvt_bridge/runs/a0/edit/`). **W-RVT-A0 (the checking re-open) 5 / 5 PASS:** V1 78 / 78
+  paged streams verify · V2 only `Partitions/266` changed of 83 streams · V3 the inflated stream differs in 1 byte, inside the planned value ·
+  V4 6,537 / 6,537 member CRCs right · V5 the pinned reader's element dump: 1,948 elements, ONLY element 423 differs, the new value read back.
+  **RED:** the same edit with the OLD seals → `bad-page 69` (the re-open is not circular).
+- **What our code does NOT check (stated, not hidden):** the record layer inside a member — RvtIO / reviter walk every record and check Adler-32s
+  (channels 102, 103) and empty an edited block's `SignatureMarker`; whether either applies to this material record is unmeasured [?]. The
+  independent check is RvtIO's own strict read (`rvtio … --strict`, exit 6 on a checksum mismatch) — its build needs NuGet downloads, refused by
+  the session's permission gate 2026-12-15: one owner approval runs it. Revit opening the file stays optional evidence (owner's rule).
+- **Prior art (credit in docs and film):** RvtIO (MIT, mahach666) already writes verified parameter edits (`rvtio set-parameter`, 2020–2027
+  local projects) and reviter ports it; ours is the page layer + a one-value proof, not a new writer. Using RvtIO as the write engine for
+  parameter hand-back is an open owner decision.
 
 ## §RVT-ROUNDTRIP-B — SPEC 2026-12-15: the change file + the Revit add-in that applies it (owner go, relaying an outside review: *"Go ahead with Route B's spec (change-file format with provenance, exact-id-only application, and a defined rule for the 7% id mismatches) and set up the A0 test"*). Written before any code.
 **Goal:** our user edits a model opened from a .rvt; a partner who has Revit receives the SAME .rvt changed by Revit itself: updated, never
