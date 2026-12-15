@@ -1389,6 +1389,8 @@ The Revit facts the coordinator gave from memory are checked row by row in table
 
 **Next film idea (owner 2026-12-14): "Breaking into the vault"**, staged after a famous insider-film scene. Our own staging only: no clips and no recreated footage from that film; the narration must make clear the vault opens with the public API, the user's own licence and the user's own files.
 
+> **RVT lane entry point (2026-12-16):** `prompts/RVT_LANE.md` ("resume rvt") — the ordered next work and a map to the §RVT-* sections below.
+
 ## §RVT-BRIDGE — W-RVT-BRIDGE spec (2026-12-15). Written before any code. Reader: rvt-rs v0.29.0 (tag, commit 4980cbe), built from source.
 **Question:** how much of a real Revit 2025 project does a clean-room reader give, measured against Revit's own IFC export of the same file?
 The answer decides "Open .rvt" in Modeller + Viewer (go / no-go table at the end of this section). No code goes into bim-ootb until it is green and the owner says go.
