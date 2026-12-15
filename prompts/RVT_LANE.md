@@ -135,6 +135,46 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
 
 **Open owner decisions:** Part VII v1 notes after viewing.
 
+## §MIGRATION TO THE WINDOWS (.NET) PARTITION (owner 2026-12-16)
+> *"At a planned time after clearing next session, we be switching Claude Code work to our .Net partition, where this lane's prompts/# shall
+> be pulled to resume there. Thus all context must be recorded to allow smooth resume there without need to reboot back. It does have rvt
+> there, so the handling mechanism work files here should be pushed for its pull. Advise what else before we reboot so not to forget any
+> luggage. Or advise to update a USB that we can refer over."*
+
+**Why a USB is needed:** the Windows partition is BitLocker-encrypted (Linux does not mount it) and Windows does not read this ext4 disk, so
+nothing crosses except git and a carried folder. **Two halves:**
+1. **Git (public):** this file and every section it maps to, all `scripts/rvt_bridge/` witnesses, the film builders, the docs. Pushed.
+2. **The luggage (PRIVATE, USB or the owner's own Drive, never git):** staged by the Linux session at `~/rvt_luggage/` with its own
+   README (setup order + what each item is): Claude's global CLAUDE.md, the memory folder and hooks (they live outside the repos); the no-LFS
+   git guard and settings; a manifest (path, size, SHA-256) of the 16 .rvt files, the two set-1 building DBs and the Revit IFC export
+   folders, so the Windows session finds the SAME files on its own disk by hash; 103 small run logs (the baselines); the trailer and Part VII
+   films. Not carried: the 3 GB of dumps / IFCs (regenerate) and the 14 GB 4D caches (rebuild).
+
+**Setup on Windows, in this order:**
+1. The no-LFS settings FIRST (luggage `git/`), then clone bim-compiler (master) and bim-ootb (main), then install the guard hooks.
+2. Claude Code: global CLAUDE.md + the memory folder into the new project's memory path + hooks (luggage README step 2). Then `resume rvt`.
+3. Toolchains: Git + `gh auth login`; Python 3 with ifcopenshell, olefile, numpy, pillow; Node + `npm ci` (web-ifc, sql.js, puppeteer);
+   Rust (rvt-rs); the .NET 10 SDK (RvtIO's `global.json` pins 10.0.100; it builds `-f net8.0` too); ffmpeg and mkdocs for films / docs.
+   WSL2 is the easy way to run the bash scripts (`run_pair.sh`, the film `build.sh`, the hooks).
+4. Rebuild the readers at the SAME pins: rvt-rs v0.29.0 @ `4980cbe` (github.com/DrunkOnJava/rvt-rs, `cargo build --locked --release`);
+   RvtIO @ `14db78c` (github.com/IOExtend/RvtIO, formerly mahach666/RvtIO; `dotnet build src/RvtIO.Cli/RvtIO.Cli.csproj -c Release -f net8.0`).
+   Same commits = the supply-chain reads already done still hold.
+5. **Re-baseline before any new work (this is also the lane's first REAL Windows test, item 2):** W-RVT-PAGES-VERIFY on set 1 (423 paged
+   streams valid across its 8 files), the page codec (9,662 / 9,662 non-last pages), RvtIO `save-as --check` on the A0 v2 copy (regenerate it
+   with `scripts/rvt_bridge/a0/` first), and the 4D / 5D census on two files: every number must equal the luggage logs; a difference is a
+   Windows finding, logged here, never silently re-baselined.
+
+**Windows differences to handle, not to guess:** there is no `strace`: the no-network wrapper (7b) becomes a Windows Firewall outbound-block
+rule for the reader binaries plus a connection check (`Get-NetTCPConnection` before / after), or the run moves into WSL; cache root
+`%USERPROFILE%\.cache\rvt_bridge\`; private paths stay arguments only. If Revit is installed on that partition, the add-in becomes testable,
+but it stays PARKED until the owner says otherwise.
+
+**Before the reboot (the next Linux session's closeout checklist):** (1) every lane branch pushed (`git rev-list --count origin/<b>..<b>` = 0;
+2026-12-16: all lane PRs merged except this file's last PR); (2) the SHARED checkouts hold uncommitted files from OTHER sessions (68 in
+bim-compiler, 10 in bim-ootb at staging; listed in the luggage's `private/UNCOMMITTED_*.txt`): their owners commit and push them, or they
+stay on the Linux disk; (3) re-stage the luggage if any log changed after 2026-12-16 (same command as the staging, recorded in the luggage
+README), then copy `~/rvt_luggage/` to the USB and check its README opens; (4) note on the USB which Linux session staged it.
+
 ## Where the detail lives (read these, do not copy them here)
 
 | topic | section |
