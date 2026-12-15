@@ -90,6 +90,12 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
    c. the Modeller menu "Hand back to Revit" once (b) is green.
 2. **Release the local instrument** (Windows / macOS / Linux binaries from a tag, SHA-256, README + the Vault dialog link the release); measure
    what each browser shows when the live https page calls 127.0.0.1:47800; then flip `?rvt=1` on by default (owner said "Proceed").
+   **Windows (owner 2026-12-16: "Will our code runs on their windows machines?"):** by design yes (the Viewer / Modeller and the in-tab reader
+   run in Chrome / Edge; the instrument builds for Windows; RvtIO is .NET, Windows is its home platform), but NOTHING is tested on Windows yet
+   (the in-tab read was measured in Chromium on Linux; the instrument is built and witnessed on Linux only; RvtIO only ran here). The witness:
+   a GitHub Actions `windows-latest` job builds the instrument and a self-contained RvtIO, opens a PUBLIC MIT .rvt (magnetar-io) in the
+   instrument and in Chrome (W-RVT-OPEN / W-RVT-VAULT), writes one value with RvtIO into a copy and runs our checks on it. No private file goes
+   to CI. The owner's Windows partition is the optional real-machine check afterwards.
 3. **Upstream report to rvt-rs** (Discussion #982 asks for diagnostics; counts only, never a building or a value): GlobalId off on 91 MEP
    segments (§RVT-ROUNDTRIP-B B3(b)); built-in Width / Height type parameters not exported; formulas not read; `rvt-elements` prints
    `m_constraintLevelIds` as its length only.
