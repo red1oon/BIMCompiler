@@ -1624,6 +1624,22 @@ that still has one Revit seat), **A as a measured research track** gated exactly
   header if a total changes); write through rvt-rs `writer::write_with_patches` (Verbatim framing for this stream); (3) our own check first: the
   reader re-reads the written file, every element identical except that one Mark (element-by-element diff), then the owner's Revit session:
   opens? Mark shows the new value? Revit's own "Audit" on open clean? Saved by Revit again → which streams changed? Only then A1.
+**A0 STEP 1 MEASURED 2026-12-15 (one team file's bulk partition, 95.6 MB stored; scripts + logs local in `~/.cache/rvt_bridge/runs/a0/`
+`a0_walk2.log`, `a0_map.log`; anonymous numbers only):**
+- The stream = a 12-byte header (u32: 9, 0, 913) then, before a gzip member, a 32-byte block of 8 u32. Found by its constant fields (w2 = 4, w6 = 101,
+  w7 = 0): 1,333 blocks. Measured on them: **w4 = the member's stored bytes + 8** (all 191 spans that hold exactly one regular member); **the
+  inflated size = w5 + 16 × w3** (1,170 of 1,333; = the trailer's ISIZE on 1,257: so w3 counts 16-byte records); hi16(w0) = lo16 of the previous
+  block's w4 (a back link, 241 of 1,332 consecutive found pairs); **no field is a checksum** (0 of 1,333 hold the CRC32). The CRC32 + ISIZE are in
+  each member's own gzip trailer, correct on 5,129 members.
+- **Not uniform:** 1,067 spans inflate to MORE than their trailer's ISIZE (e.g. 134,370 vs 130,978) and 75 do not inflate from the block's position;
+  only 1,333 blocks carry the constant fields while the reader inflates 6,537 members. A plain magic scan finds 6,050 members (511.9 MB) against
+  the reader's 6,537 (560.2 MB), so a candidate's offset in the reader's dump CANNOT yet be mapped to its member.
+- **Decision for A0 (coordinator):** the SAME-LENGTH patch. Re-deflate the edited member to exactly its stored byte count (zlib level / strategy /
+  empty stored blocks to pad) and rewrite only its DEFLATE bytes + its trailer CRC32; then no 32-byte block, no header and no stream length changes,
+  so none of the unknown fields above is touched. Only on a REGULAR member.
+- **Next A0 step:** a probe in the local rvt-rs clone that prints the reader's own member list (offset, consumed, inflated length;
+  `compression.rs` `inflate_all_members_with_limits` already computes it) → map each of the 496 one-off values to its member → pick one in a regular
+  member → same-length patch → `writer::write_with_patches` → our reader diff (only that value changed) → then the owner's Revit session.
 **Nothing built.** Next on the owner's go: B's spec (change-file format + add-in scope), and the A0 experiment (needs one Revit session on the
 Windows partition, ~30–45 min of the owner's time).
 
