@@ -6054,6 +6054,8 @@ is within the owner's GAP of the element (it touches what it hangs from). Share 
   own total: Jebel hi-res 6,467 vs 6,461 in the low-res bake — not looked into). Scripts: `scripts/film_bake_3_projects/` (montage.py, cards.py, shed_ring.py). Not looked at: the picture.
 
 ## §Q.69 RVT REFEREE (2026-12-16) — does the .rvt CONFIRM or CORRECT the 4D pipeline's hanging beams / columns? (owner: "Ok" to the §RVT-4D5D-CENSUS "Next", 2026-12-16)
+> **Lane (owner 2026-12-16):** this section and every .rvt-related 4D question (the DB frame / scale gate, any ".rvt" rung) are managed by
+> `prompts/RVT_LANE.md` ("resume rvt") until settled; "resume 4D" keeps D1 / D3 / D4. Rule: IFC-only buildings must give identical results.
 > Name note: numbered §Q.69 (the next free number; §Q.9, §Q.10 and §Q.38 are taken). Sub-numbers are **Q.69R.n**.
 > Read first (PRIMAL LAW 0 / 0a): §E (proxies measured wrong) and §I (owners: `SupportSweep.contactGraph / designatedSupport / midairAudit`, `ScheduleGate.supportPool`). **This section re-derives
 > no 4D relation: the pipeline's hanging list and its elected support are the owners' own output; the .rvt side is computed only from the .rvt's stored relations (ids, levels, centre lines).**
