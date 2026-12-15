@@ -303,6 +303,7 @@ resume."*)**
   - **Part VI Normandy** (next): only the items in build now (SPEC_COORDINATION, SPEC_SHEETS, W-ROUNDTRIP-CLOSED); a WIN is claimed ONLY on the closed
     2D → 3D → 2D round trip once green; every other row keeps its gap; Blitzkrieg's done items are not reused. **Part VII** = the vault.
   - The WE LEAD rows above are standing facts for the lane, not win claims for these two films.
+  **▶ WRITE-BACK: owner go 2026-12-15 on B + A0 → B SPEC WRITTEN: §RVT-ROUNDTRIP-B (change file with provenance, exact-UniqueId-only, the 7 % rule). A0 set-up: §RVT-WRITEBACK-STUDY A0.**
   **▶ WRITE-BACK (round-trip killer) — research done 2026-12-15: §RVT-WRITEBACK-STUDY. Recommendation: B (change file + Revit add-in, public API) first; A (clean-room
   binary write, upstream in rvt-rs, ADR-002-gated) as a measured track starting with A0 = one Mark value, checked by opening in the owner's Revit. ⛔ OWNER: go on B + A0?**
   **▶ NEXT SESSION — "INSIDE MAN" (Part VII) READY-LIST (2026-12-15 late; owner: *"Proceed. Update what new session can tackle to move towards a good Inside Man film."*).**
@@ -1599,8 +1600,72 @@ that still has one Revit seat), **A as a measured research track** gated exactly
    implemented from the spec; no Autodesk binary is disassembled; the test files are the team's own, saved by its licensed Revit. **The open point
    for the owner / counsel is the Revit EULA's reverse-engineering clause for the act of saving test files and comparing them** (w6), not the
    copyright law.
+**A0 SET-UP, measured 2026-12-15 (owner go; local files only, values stay in `~/.cache/rvt_bridge/runs/a0/`):**
+- **Target chosen:** a MATERIAL's Mark (6 characters), one of 133 Mark values and 496 text values that occur EXACTLY ONCE (UTF-16LE) across all
+  of one team file's decompressed streams, so the edit cannot land in the wrong place. (On doors / walls the reader surfaced no Mark: empty in
+  that model.) It lives in the bulk partition stream (95.6 MB stored, 560 MB decompressed).
+- **Container measured:** a 44-byte header (u32s: 9, 0, 913, …, 4, 506, 18112, 122762, 101, 0: meanings partly in rvt-rs's own reconnaissance
+  notes, F7 / F8), then gzip chunks of ~128 KB decompressed each, separated by **32-byte blocks** (very likely a per-chunk header: sizes and / or
+  a checksum [?]). A naive magic-byte scan recovered 401 of 560 MB: some chunks start differently, so the chunk table must be read, not guessed.
+- **So A0 = three steps, in order:** (1) decode the 32-byte block (compare its fields with each chunk's stored / inflated sizes; look for a
+  CRC / Adler of the chunk); (2) re-compress ONLY the chunk holding the Mark, same-length text, and rewrite its 32-byte block (and the 44-byte
+  header if a total changes); write through rvt-rs `writer::write_with_patches` (Verbatim framing for this stream); (3) our own check first: the
+  reader re-reads the written file, every element identical except that one Mark (element-by-element diff), then the owner's Revit session:
+  opens? Mark shows the new value? Revit's own "Audit" on open clean? Saved by Revit again → which streams changed? Only then A1.
 **Nothing built.** Next on the owner's go: B's spec (change-file format + add-in scope), and the A0 experiment (needs one Revit session on the
 Windows partition, ~30–45 min of the owner's time).
+
+## §RVT-ROUNDTRIP-B — SPEC 2026-12-15: the change file + the Revit add-in that applies it (owner go, relaying an outside review: *"Go ahead with Route B's spec (change-file format with provenance, exact-id-only application, and a defined rule for the 7% id mismatches) and set up the A0 test"*). Written before any code.
+**Goal:** our user edits a model opened from a .rvt; a partner who has Revit receives the SAME .rvt changed by Revit itself: updated, never
+duplicated. Revit writes the file (public API, no reverse engineering); we only say what changed and prove where it came from.
+
+### B1. The change file `<model>.rvtdelta.json` (one per hand-back; text, diffable, schema-versioned)
+```
+{ "format": "bimootb.rvtdelta", "version": 1,
+  "source": { "sha256": "<the .rvt the reader read>", "revit": 2025, "file_guid": "<BasicFileInfo GUID>", "saved": "<last-saved stamp>",
+              "reader": "rvt-rs 0.29.0 @ 4980cbe", "read_at": "…" },
+  "made": { "by": "<user>", "at": "…", "app": "BIM OOTB Modeller <version>" },
+  "ops": [ … ], "not_applied_here": [ … ] }
+```
+**Op kinds (v1, nothing else):** `set_param` (one parameter of one element), `move` (one element's location by a vector), `create` (one wall / door
+/ window / slab of an existing Revit TYPE, by type UniqueId), `delete` (one element). Every op carries:
+- `target`: `{ unique_id, element_id, category, class }` (absent for `create`; `create` carries `type_unique_id` and, for a hosted part, `host_unique_id`);
+- `expect` (the precondition): the value / location / type the reader saw, so a model changed since it was read is detected, not overwritten;
+- `value` in SI units with its kind (`length_m`, `angle_rad`, `text`, `int`, `bool`, `elem_ref`);
+- `provenance`: where `expect` came from: `{ source: "rvt_element_record" | "rvt_saved_parameter" | "rvt_type_parameter", stream, offset,
+  reader_confidence }`, and for `create` the user action that made it (`modeller:<tool>`).
+### B2. EXACT-ID-ONLY application (the rule that prevents Speckle's duplicate-instead-of-update)
+1. An op targets an element ONLY by its Revit **UniqueId**, as the reader read it from that element's own record. `element_id` is a cross-check
+   only (ElementIds can change under worksharing / copy); a mismatch between the two is reported, and the op is skipped.
+2. Before applying, the add-in checks in order: the document's file GUID == `source.file_guid` (else refuse the whole file); the target exists;
+   its category == `target.category`; the current value / location == `expect` (tolerance: 0.5 mm, 0.01°, exact text). Any failure → the op is
+   SKIPPED and reported with its reason. **It never falls back to "find something similar", and never creates an element in place of an
+   update that failed.**
+3. One TransactionGroup; each op in its own sub-transaction (one failure rolls back that op only); an `--all-or-nothing` switch rolls back all.
+4. The add-in writes `<model>.rvtdelta.result.json`: per op `applied | skipped(reason) | failed(Revit message)`, and for `create` the new element's
+   UniqueId and ElementId, so the next read keys on them (the loop closes).
+### B3. The 7 % rule (measured 2026-12-15 on the clean pair, §RVT-BRIDGE RESULT)
+- **(a) Revit elements the reader does not produce: 675 of 10,005 (6.7 %)**, all of them MISSING, not mis-identified: conduit segments + fittings
+  428, pipe segments 67, valves 58, element assemblies 39, duct segments 36, proxies 29, coverings 8, grids 7, slabs 3. They are not in our model,
+  so no op can target them: they stay exactly as Revit has them. The danger is a user ADDING one that already exists (a valve the reader did not
+  show). Rule: a `create` op in a category with reader gaps carries `gap_category: true`; the add-in looks for an existing element of the same
+  category whose bounding box overlaps the new one by > 50 %; found → SKIPPED (`probable_duplicate`, the existing UniqueId reported), never created.
+- **(b) Reader-only elements: 140** (in the reader's output, with no counterpart in Revit's own IFC export; WHAT they are is NOT measured: real
+  elements Revit's exporter skips, or pieces the reader makes [?]). Until measured: read-only (YELLOW) in the Modeller, and an edit to one goes to
+  `not_applied_here` with the reason, never into `ops`. Measuring them (does each carry a UniqueId the add-in finds?) is the first B task.
+- **(c) Elements whose GlobalId came from the ElementId fallback** (no shared GlobalId, §RVT-BRIDGE KEY): editable only when the reader also gives
+  the UniqueId; otherwise read-only, same as (b).
+### B4. Scope v1 and costs
+Parameters first (the family parameters of §RVT-PARAM-CENSUS: frame / rail / panel widths, switches), then move, then create / delete. System
+families (walls, floors, roofs, stairs, railings) take `set_param` + `move` only in v1 (their type editing is not exposed by the API, §REVIT-VAULT-
+STUDY e). C#, one build per Revit year (2025 first, the team's files), loaded by an `.addin` manifest; no App Store.
+### B5. Witnesses
+- **W-RVTDELTA-MAKE (ours, Linux, no Revit):** a scripted Modeller edit session on a .rvt-opened model produces a change file in which 100 % of ops
+  target a UniqueId present in the reader's output, 0 ops target a (b) / (c) element, every `create` in a gap category carries the flag, and the file
+  validates against its JSON schema. RED-able: an edit on a reader-only element must land in `not_applied_here`.
+- **W-RVTDELTA-APPLY (the owner's Revit session):** apply a known change file to a COPY of the source .rvt → the result file says applied N / N;
+  reading the saved .rvt back with the reader shows exactly those changes and nothing else (element-by-element diff); applying the SAME file a
+  second time → every op SKIPPED (`expect` no longer matches): idempotent, no duplicate.
 
 ## §EXPORT-ROUNDTRIP — SPEC DRAFT 2026-11-08 (owner's queue item 2: "export gaps"). Measure first, then finish the spec, then code
 **Issue (measured in G2, §RESUME 2026-11-07, on the private set):** a walked export held 0 `IfcBuildingStorey` (everything sat directly in the building) and none of the 3,170 routed runs (0 swept solids, 0 ports). Only 2,323 of the DB's 6,461 elements came through the seed. So what the Modeller assembles does not reach the hand-off. Writer owner: `modeller/bonsai_ifc.js`; export entry `viewer_db_export.js` / the Export menu.
