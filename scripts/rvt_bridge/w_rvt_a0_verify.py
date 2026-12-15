@@ -34,8 +34,10 @@ da, na, oa = members(A["Partitions/266"]); db, nb, ob = members(B["Partitions/26
 say(nb == na and ob == nb, "V4 MEMBERS", f"members {nb} (source {na}), CRC32+ISIZE right {ob}")
 diff = [i for i in range(min(len(da), len(db))) if da[i] != db[i]] if len(da) == len(db) else None
 lo, hi = E["offset"], E["offset"] + 2 * len(E["old"])
-say(diff is not None and diff and all(lo <= i < hi for i in diff) and db[lo:hi] == E["new"].encode("utf-16-le"), "V3 ONLY-THE-VALUE",
-    f"inflated {len(db)} bytes (source {len(da)}), bytes differing={len(diff) if diff is not None else 'length differs'}, all inside the planned value={bool(diff) and all(lo <= i < hi for i in diff)}")
+planned = [(lo, hi)] + [tuple(r) for r in E.get("extra_ranges", [])]   # v2: + the record's Adler-32
+inside = lambda i: any(a <= i < b for a, b in planned)
+say(diff is not None and diff and all(inside(i) for i in diff) and db[lo:hi] == E["new"].encode("utf-16-le"), "V3 ONLY-THE-VALUE",
+    f"inflated {len(db)} bytes (source {len(da)}), bytes differing={len(diff) if diff is not None else 'length differs'}, all inside the planned ranges={bool(diff) and all(inside(i) for i in diff)} ranges={planned}")
 def elements(p):
     r = subprocess.run([bin_, p], capture_output=True, timeout=1800)
     return json.loads(r.stdout) if r.returncode == 0 else None

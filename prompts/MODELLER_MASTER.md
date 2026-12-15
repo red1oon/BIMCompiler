@@ -1714,6 +1714,14 @@ Revit opening it stays optional evidence, never a gate (owner).
   (channels 102, 103) and empty an edited block's `SignatureMarker`; whether either applies to this material record is unmeasured [?]. The
   independent check is RvtIO's own strict read (`rvtio … --strict`, exit 6 on a checksum mismatch) — its build needs NuGet downloads, refused by
   the session's permission gate 2026-12-15: one owner approval runs it. Revit opening the file stays optional evidence (owner's rule).
+- **INDEPENDENT CHECK RAN 2026-12-15 (owner-approved: .NET 10 SDK + RvtIO built from source @14db78c, no prebuilt binaries, network = one local
+  AF_UNIX socket only): `rvtio save-as <copy> --check`** — on the source: save-as / paged-stream-rewrite / partition-record-rewrite all supported;
+  on A0 v1: pages + framing accepted, **record layer REFUSED: "mismatched Adler-32 checksum on channel 102, owner 423"** — exactly the gap stated
+  above, found by the second implementation, not by ours (our checks were scope-blind to the record layer). Record framing (RvtIO
+  `PartitionFraming.RecordSequence.cs`): channels ≠ 101 = owner id (8 bytes) + u32 Adler-32 of the body + u32 size + body + u32 size; the stored
+  Adler-32 matched a standard Adler-32 of the original body (14,821 bytes). **A0 v2 (`a0/a0_edit2.py`): the value AND its record's Adler-32**,
+  same member 227, pages 69–70 re-sealed. W-RVT-A0 on v2: **5 / 5 PASS**, 4 inflated bytes differ, all inside the two planned ranges.
+  RvtIO's check on v2: next run (owner approval per command).
 - **Prior art (credit in docs and film):** RvtIO (MIT, mahach666) already writes verified parameter edits (`rvtio set-parameter`, 2020–2027
   local projects) and reviter ports it; ours is the page layer + a one-value proof, not a new writer. Using RvtIO as the write engine for
   parameter hand-back is an open owner decision.
