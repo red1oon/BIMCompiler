@@ -305,10 +305,11 @@ resume."*)**
   - The WE LEAD rows above are standing facts for the lane, not win claims for these two films.
   **▶▶ CRITICAL PATH TO REVIT-USER ADOPTION (owner 2026-12-15: *"If you agree so it's a killer critical path to whole Revit user adoption."* —
   coordinator agrees: a Revit user switches only when work goes BACK to Revit intact). The next session works THIS order, ahead of the film list:
-  1. **Route B build** (§RVT-ROUNDTRIP-B): first measure what the 140 reader-only elements are; then the change-file writer in the Modeller +
-     W-RVTDELTA-MAKE (Linux, no Revit); then the C# add-in for Revit 2025 + W-RVTDELTA-APPLY in one owner Revit session (apply, read back,
+  1. **Route B build** (§RVT-ROUNDTRIP-B): ~~first measure what the 140 reader-only elements are~~ MEASURED 2026-12-15 (B3(b): all real; 91 MEP
+     segments with an off GlobalId, 28 exported as openings, 21 not exported; reader gives no UniqueId → B2a); ~~then the change-file writer in the Modeller +
+     W-RVTDELTA-MAKE (Linux, no Revit)~~ BUILT bim-ootb #4051 (B6 RESULT); then the C# add-in for Revit 2025 + W-RVTDELTA-APPLY in one owner Revit session (apply, read back,
      apply again = all skipped, no duplicate).
-  2. **A0 in parallel** (§RVT-WRITEBACK-STUDY A0 set-up): decode the partition's 32-byte chunk blocks, patch the one Mark, reader diff = only
+  2. **A0 in parallel** (§RVT-WRITEBACK-STUDY A0 set-up) — trailer UNBLOCKED by code 2026-12-15 (§RVT-PAGE-HANDLER: 9,663 / 9,663 pages re-encoded); next = last-page codes, checking re-open, then the one-value patch: decode the partition's 32-byte chunk blocks, patch the one Mark, reader diff = only
      that Mark; then the same owner Revit session opens it (audit clean?). Stop at the first refusal and report why.
   3. **Release the local instrument** (Win / macOS / Linux) + measure the live-site permission prompt + flip `?rvt=1`: opening is the other half
      of the path, already built and witnessed on Linux.
@@ -1623,8 +1624,79 @@ that still has one Revit seat), **A as a measured research track** gated exactly
   header if a total changes); write through rvt-rs `writer::write_with_patches` (Verbatim framing for this stream); (3) our own check first: the
   reader re-reads the written file, every element identical except that one Mark (element-by-element diff), then the owner's Revit session:
   opens? Mark shows the new value? Revit's own "Audit" on open clean? Saved by Revit again → which streams changed? Only then A1.
+**A0 STEP 1 MEASURED 2026-12-15 (one team file's bulk partition, 95.6 MB stored; scripts + logs local in `~/.cache/rvt_bridge/runs/a0/`
+`a0_walk2.log`, `a0_map.log`; anonymous numbers only):**
+- The stream = a 12-byte header (u32: 9, 0, 913) then, before a gzip member, a 32-byte block of 8 u32. Found by its constant fields (w2 = 4, w6 = 101,
+  w7 = 0): 1,333 blocks. Measured on them: **w4 = the member's stored bytes + 8** (all 191 spans that hold exactly one regular member); **the
+  inflated size = w5 + 16 × w3** (1,170 of 1,333; = the trailer's ISIZE on 1,257: so w3 counts 16-byte records); hi16(w0) = lo16 of the previous
+  block's w4 (a back link, 241 of 1,332 consecutive found pairs); **no field is a checksum** (0 of 1,333 hold the CRC32). The CRC32 + ISIZE are in
+  each member's own gzip trailer, correct on 5,129 members.
+- **Not uniform:** 1,067 spans inflate to MORE than their trailer's ISIZE (e.g. 134,370 vs 130,978) and 75 do not inflate from the block's position;
+  only 1,333 blocks carry the constant fields while the reader inflates 6,537 members. A plain magic scan finds 6,050 members (511.9 MB) against
+  the reader's 6,537 (560.2 MB), so a candidate's offset in the reader's dump CANNOT yet be mapped to its member.
+- **Decision for A0 (coordinator):** the SAME-LENGTH patch. Re-deflate the edited member to exactly its stored byte count (zlib level / strategy /
+  empty stored blocks to pad) and rewrite only its DEFLATE bytes + its trailer CRC32; then no 32-byte block, no header and no stream length changes,
+  so none of the unknown fields above is touched. Only on a REGULAR member.
+- **Next A0 step:** a probe in the local rvt-rs clone that prints the reader's own member list (offset, consumed, inflated length;
+  `compression.rs` `inflate_all_members_with_limits` already computes it) → map each of the 496 one-off values to its member → pick one in a regular
+  member → same-length patch → `writer::write_with_patches` → our reader diff (only that value changed) → then the owner's Revit session.
+**A0 ⛔ BLOCKED 2026-12-15 (late) — the page trailer, not the 32-byte block, is the wall.** The partition is CHECKSUM-PAGED: every 65,249 stored
+bytes = 64,896 payload + a **353-byte trailer** (rvt-rs `compression.rs` `REVIT_STORED_PAGE_BYTES`, after Discussion #112 / reviter / ODA
+`PagedStreamImplReader<…, 65249>`); this file: 1,464 full pages + 38,126. That trailer is exactly the 353 bytes inside every "irregular" member
+above (18,284 − 17,931 = 353): a member that crosses a page boundary carries one. **rvt-rs's own writer refuses** any patch whose stream spans a page:
+"Revit ends each page of this stream with a 353-byte checksum rvt-rs cannot compute" (`writer.rs:188-215`). Measured here: the trailer holds no
+CRC32 / Adler-32 / MD5 / SHA-1 / SHA-256 of its payload (0 of 40 pages, both byte orders), and its bytes look random (185–204 distinct of 353, as
+random bytes give): an error-correcting code is likely [?]. So Route A cannot write ANY element data (all of it lives in multi-page streams) until
+that trailer is computed. **The one cheap, decisive test for the owner's Revit session (~5 min, on a COPY):** change one payload byte of one page,
+leave its trailer, open in Revit: (a) opens showing the change → the trailer is not checked, A0 proceeds; (b) opens with the byte silently put
+back → it is an ECC that Revit uses to repair, our edit would be undone; (c) refuses / audit error → the trailer must be computed (research,
+upstream). Route B is unaffected and stays the critical path.
+**A0 BYTE-PATTERN PAIR 2026-12-15 (owner: *"Can we avoid .Net check by comparing its format byte pattern between the rvt files?"*): the team's
+architecture .rvt and its Revit backup `.0001.rvt` (two consecutive saves), every checksum-paged stream, logs local `~/.cache/rvt_bridge/runs/a0/pair/`:**
+- **The trailer is DETERMINISTIC:** 1,851 page payloads occur in both saves at the same stream + position, and their trailers are identical in
+  **1,851 of 1,851**: no per-save salt, time or random bytes. So it is a computable function of the page (and maybe its position: no payload
+  repeats at another position, so that is untested). Trailer byte 0 never changed; bytes 1–352 change together.
+- **Save identity:** BasicFileInfo "Unique Document GUID" differs between the two saves and "Unique Document Increments" goes 345 → 346, so the
+  B2b whole-file guard is sound on the .rvt side (the Revit API name that reports it is still [?]).
+- **Not yet decodable from these files:** only 6 pages changed between the saves, each rewritten almost whole (54,641–64,700 bytes), so the files
+  do not show how ONE small change moves the trailer. What would: **two saves that differ by one tiny known edit** (e.g. one Mark changed, saved;
+  changed back, saved). A pair like that lets a GF(2)-linearity test (an ECC parity is linear: T(a) ⊕ T(b) depends only on a ⊕ b) and a fit,
+  with no .NET and no add-in: it needs Revit only to open, edit, save. Same owner session as the 5-min test above.
+- **Answer to the owner:** byte comparison CAN replace the add-in for Route A (that is how Route A would be built), but only once the trailer is
+  computed; for Route B, Revit itself writes the file, and the add-in (.NET) is the only public way to ask it to. RvtDelta.Core (B7) is written and
+  COMPILES (net8.0, warnings as errors), bim-ootb branch `feat/rvtdelta-addin-core` (pushed, no PR); its witness W-RVTDELTA-CORE is next.
+- **Owner, same day: *"Or sandbox an item round to modeller canvas to be correct? … by coming out correct isn't attributable?"*** — the sandbox round
+  trip (.rvt → Modeller canvas → edit → write → our reader → canvas, element-by-element diff) is A0 step 3 and stays the FIRST check: it proves our
+  edit changed exactly the intended bytes and nothing else. It cannot prove Revit accepts the file, because our reader STRIPS the 353-byte trailers
+  without checking them: a stale trailer reads back "correct", so a green round trip there is attributable to the reader's tolerance, not to the
+  file's validity (circular for exactly the part we cannot compute). Escape tried: a value in a ONE-page stream (< 65,249 bytes stored: no trailer,
+  rvt-rs's writer allows it). Measured: 0 of the 496 one-off values are in one: 488 in the 95.6 MB partition, 8 in partitions of 168 KB–1 MB. A
+  tiny owner-made .rvt (new project, one element, one Mark) MAY have single-page partitions [?]: then the round trip + one Revit open is a full A0.
 **Nothing built.** Next on the owner's go: B's spec (change-file format + add-in scope), and the A0 experiment (needs one Revit session on the
 Windows partition, ~30–45 min of the owner's time).
+
+## §RVT-PAGE-HANDLER — SPEC 2026-12-15 (owner: *"We have to decide such a handler then."* → *"Yes just that I wanna avoid the hassle of reporting to windows Revit and also I am away. If code can do it I think as ability to open it back must be proof it's ok."*)
+**The rule (owner's go):** ONE handler owns the page check bytes of every checksum-paged stream. It never writes a page whose check bytes it cannot
+produce, and the proof of a written .rvt is OUR OWN re-open, with no Windows Revit. To make that proof non-circular, the re-open must CHECK every
+page's check bytes with the same codec, not strip them unchecked as rvt-rs and our reader do today (a stale trailer would otherwise read back "correct").
+**The codec is now computed by code, MEASURED 2026-12-15 (W-RVT-PAGE-CODEC, `scripts/rvt_bridge/w_rvt_page_codec.py`):**
+- Source of the layout: RvtIO `PageCodec.cs` (MIT, (c) 2026 mahach666), as described in reviter `docs/rvt-writing.md` / `page-codec.ts`
+  ("353 Hamming check bytes per 64,896-byte page"). Our encoder is written from that description, not copied: the page as a little-endian bit
+  string; 519,168 payload bits + 12 zero bits = 255 interleaved lanes (bit k → lane k mod 255) of 2,036 data bits; each lane a cyclic Hamming
+  (2047, 2036) code, generator y^11 + y^9 + 1; trailer = 12 zero bits + 2,805 parity bits + 7 zero bits. Of the 4 bit-order variants, exactly one
+  reproduces Revit (data bits fed last-first, parity bits low-first).
+- **Result: 9,663 of 9,663 non-last full pages reproduced byte for byte**, on all 8 Revit 2025 files of set 1 (both saves of the architecture model:
+  1,858 / 1,858 and 1,857 / 1,857; the other six: 1,087, 474, 943, 828, 794, 1,821 of 1,822). The one miss is a stream's LAST page (that stream
+  ends exactly on a page boundary, 4 × 65,249 bytes): the last page has its own code (RvtIO: short-tail codes / odd lane count + 2 slack bytes),
+  NOT built yet. RED: one flipped payload bit → the codec disagrees with the stored trailer (the check can say WRONG).
+- **Corrections this makes:** the trailer is no longer "a checksum nobody can compute" (rvt-rs `writer.rs:188`): it is computable, and Route A is
+  unblocked for edits inside non-last pages. A ONE-page stream is NOT trailer-free (RvtIO: the last page is "a shorter code word"), so the
+  earlier "single-page escape" line below is withdrawn. Prior art to credit and to compare against before building further: RvtIO (.NET, MIT)
+  and reviter already WRITE edited .rvt files (reviter: `PROJECT_NAME` on 4 files, accepted by RvtIO's `save-as --check`).
+**Build order (code only, each spec → RED → build → witness):** (1) the last-page codes, until every page of all 8 files re-encodes;
+(2) the checking re-open (verify every page, report the first bad one); (3) A0: one value in a non-last page, same-length re-deflate, page bytes
+re-encoded, written through our own container patch; proof = the checking re-open + the element-by-element reader diff (only that value changed).
+Revit opening it stays optional evidence, never a gate (owner).
 
 ## §RVT-ROUNDTRIP-B — SPEC 2026-12-15: the change file + the Revit add-in that applies it (owner go, relaying an outside review: *"Go ahead with Route B's spec (change-file format with provenance, exact-id-only application, and a defined rule for the 7% id mismatches) and set up the A0 test"*). Written before any code.
 **Goal:** our user edits a model opened from a .rvt; a partner who has Revit receives the SAME .rvt changed by Revit itself: updated, never
@@ -1661,18 +1733,121 @@ duplicated. Revit writes the file (public API, no reverse engineering); we only 
   so no op can target them: they stay exactly as Revit has them. The danger is a user ADDING one that already exists (a valve the reader did not
   show). Rule: a `create` op in a category with reader gaps carries `gap_category: true`; the add-in looks for an existing element of the same
   category whose bounding box overlaps the new one by > 50 %; found → SKIPPED (`probable_duplicate`, the existing UniqueId reported), never created.
-- **(b) Reader-only elements: 140** (in the reader's output, with no counterpart in Revit's own IFC export; WHAT they are is NOT measured: real
-  elements Revit's exporter skips, or pieces the reader makes [?]). Until measured: read-only (YELLOW) in the Modeller, and an edit to one goes to
-  `not_applied_here` with the reason, never into `ops`. Measuring them (does each carry a UniqueId the add-in finds?) is the first B task.
+- **(b) Reader-only elements: 140, MEASURED 2026-12-15 (W-RVT-EXTRA, `scripts/rvt_bridge/w_rvt_extra.py`; anonymous totals over set 1's
+  seven files; per-file lists stay in `~/.cache/rvt_bridge/runs/set1/extra/`).** All 140 are REAL Revit elements (each is a Revit element record
+  with its own ElementId and type); none is a piece the reader made up. Three kinds:
+  | kind | n | what | measured by |
+  |---|---|---|---|
+  | same element, other GlobalId | **91** | pipe segments 67, conduits 22, duct segments 2: Revit's export holds the SAME ElementId (Tag) in the SAME class, under another GlobalId. The reader's id is off in its episode half on 48, in its ElementId half on 43 | `§RVT_EXTRA_WHY same_elementid_same_class:*` |
+  | exported by Revit as an opening only | **28** | doors 10, void-cutting generic models 18 (scupper drains 16, rectangular voids 2): Revit's export has only an IfcOpeningElement with that ElementId; the reader writes the element itself (doors with their mesh; the generic models as a box) | `…exported_as_opening_only` |
+  | not in Revit's export at all | **21** | mechanical equipment 18, rectangular voids 3. Each has NO saved graphics in the file (`SavedMeshRefusal=no_saved_mesh`), so the reader draws a box. Why Revit's exporter left them out is NOT measured (not visible in the exported view? [?]) | `…elementid_absent_from_export` |
+  - **Bodies:** 40 of the 140 are boxes (`partition_element_record_bbox` 38, `…turned_box` 2): the Viewer's YELLOW badge covers them; the Modeller must
+    not offer them for editing as if they were shapes (§no-cubes).
+  - **The reader writes NO UniqueId** (0 of 140 here, and the word does not occur in any of the seven reader IFCs). Only GlobalId (derived from the
+    UniqueId, RE-48) and Tag (= ElementId) reach us. That changes how B2 rule 1 is met, see **B2a** below.
+  - **Rule, now measured:** the 140 stay read-only (YELLOW) and an edit to one goes to `not_applied_here` (reason `reader_only:<kind>`). The 91
+    MEP segments are the only ones a later version could unlock, once the reader's GlobalId agrees with Revit's (reported upstream, counts only, Inside
+    Man item 3). The 28 + 21 stay read-only: a door Revit exports only as an opening, and an element Revit does not export, are not hand-back targets.
+- **B2a. Identity without a UniqueId (decided 2026-12-15, coordinator; owner rule "details inside a feature: decide yourself"):** since the reader
+  gives no UniqueId, an op's `target` carries `{ element_id, global_id, category, class }`, and `unique_id` only when a later reader gives it. The
+  add-in finds the element by ElementId, then requires `ExportUtils.GetExportId(doc, id)` (the public call revit-ifc uses to make the GlobalId,
+  cited by rvt-rs RE-220) == `global_id`, and the category to match. Two independent keys must agree, so the rule stays EXACT-ID-ONLY; the 91 above
+  would fail that check and be SKIPPED (`id_mismatch`), never applied to the wrong element. The result file reports the element's real UniqueId, so
+  the next hand-back can carry it.
 - **(c) Elements whose GlobalId came from the ElementId fallback** (no shared GlobalId, §RVT-BRIDGE KEY): editable only when the reader also gives
   the UniqueId; otherwise read-only, same as (b).
 ### B4. Scope v1 and costs
 Parameters first (the family parameters of §RVT-PARAM-CENSUS: frame / rail / panel widths, switches), then move, then create / delete. System
 families (walls, floors, roofs, stairs, railings) take `set_param` + `move` only in v1 (their type editing is not exposed by the API, §REVIT-VAULT-
 STUDY e). C#, one build per Revit year (2025 first, the team's files), loaded by an `.addin` manifest; no App Store.
+### B6. The change-file writer in the Modeller: BUILD SPEC (2026-12-15, written before any code; facts read from bim-ootb origin/main 15a2f2466)
+**Measured facts it builds on:**
+- An opened IFC element is keyed on its GlobalId (`elements_meta.guid`, `dxf2bim/ifc_extract_core.js:480`); edits reference it by the seed op's
+  feature id, bridged both ways by `arc_editable.js` `buildBridge` (`window.__arcFidByGuid` / `__arcGuidByFid`, :520-531).
+- **The ElementId is LOST at open today:** the extractor reads `el.GlobalId` and `el.Name` but never `el.Tag` (0 hits for `Tag` in
+  `ifc_extract_core.js`), and `elements_meta` has no column for it (:1106). The reader puts the ElementId ONLY in Tag (B3(b)).
+- Edit ops the Modeller already writes: `GEOM_MOVE {parent, dx, dy, dz, induced?}` (`induced` = a move the Modeller derived: `hosted-by`
+  riders, `bay-add`, `block-shift`, `sdg-autoheal`, `copy-of-room-move`), `GEOM_DELETE {featureId, rows}`, `GEOM_PARAM {parent, path, value}` with
+  Modeller paths (`w`, `h` …), `GEOM_RETYPE`, `GEOM_INSERT` (new elements).
+**Build (bim-ootb), in order:**
+1. **Keep the ElementId:** the extractor writes `element_source_id (guid TEXT PRIMARY KEY, tag TEXT)` for every element whose IFC Tag is set
+   (additive table; residents and every other consumer untouched; any Revit-exported IFC fills it too). `ifc_open_db.js` lists it in
+   `ELEMENT_TABLES` so the resident rule drops it with its element.
+2. **`modeller/rvt_delta.js`** (pure, dual export browser / Node): `build({ db, ops, guidByFid, source, made })` → the B1 change file. Op mapping v1:
+   - `GEOM_MOVE` → `move` with `value: {dx, dy, dz}` in metres, `expect` = the element's bbox centre as read (`element_world_bbox`) plus the
+     recorded georef offset, so it is in the READER's frame. Consecutive moves of one element are summed into one op.
+   - **`induced: 'hosted-by'` is NOT written:** Revit moves hosted elements with their host by itself, so writing the rider would move it twice.
+     Every other `induced` move is a real move of an independent element and is written.
+   - `GEOM_DELETE` → `delete`.
+   - `GEOM_PARAM`, `GEOM_RETYPE`, `GEOM_INSERT` and everything else → `not_applied_here` with reason `v1_kind_not_mapped:<op>`. Parameters come
+     with Inside Man item 2 (the door's real family parameters give the Revit parameter name a Modeller path maps to); until then nothing guesses
+     a name. (So v1 = move + delete; B4's "parameters first" waits for a producer, decided by the coordinator.)
+   - Target = B2a `{ element_id, global_id, category, class }`; an element with no `element_source_id` row, a reader-only element (B3(b): read
+     from a `reader_only` list the open step records when a W-RVT-EXTRA result is present, else unknown), or a box body (`RvtElementRecordGeometry.
+     BodySource` ending in `bbox` / `box`) → `not_applied_here` with the reason. Never a guessed id.
+   - `source` from the opened file (sha256 of the .rvt when it came through the Vault / `?rvt=1`, else of the IFC, with `kind`), `made` from the app.
+   - Log: `§RVTDELTA ops=N move=a delete=b not_applied=c (by reason …) hosted_rider_skipped=d`.
+3. **W-RVTDELTA-MAKE** (`modeller/tests/witness_rvtdelta_make.js`, Node, no browser, no Revit): opens a reader IFC through `ifc_open_db.js`,
+   seeds ops for a scripted session (move a wall, move a door hosted in it with `induced:'hosted-by'`, delete a column, flex a door `GEOM_PARAM`,
+   move an element whose Tag is absent), runs `build`, then asserts: every `ops[]` target's (element_id, global_id) is a pair in the opened DB; the
+   hosted rider is absent; the param op and the no-Tag element are in `not_applied_here` with their reasons; the file passes
+   `RvtDelta.validate` (the B1 shape in code, no schema dependency). RED controls: (a) the extractor without step 1 → every op lands in `not_applied_here` (`no_element_id`) and the
+   witness says so; (b) a forged op with a wrong GlobalId must FAIL the pair check. Private inputs: `RVTDELTA_IFC=<reader ifc>` only; log outside
+   the repo. The public default runs on a public Revit-exported IFC (its Tags are ElementIds too) until a public .rvt fixture exists (Inside Man item 4).
+**B6 RESULT 2026-12-15 — BUILT, bim-ootb #4051 (sw v446).** `element_source_id` kept at open; `modeller/rvt_delta.js` (`build` / `validate` /
+`target`); W-RVTDELTA-MAKE: public Duplex 9 PASS + D7 INCONCLUSIVE (a Revit export has no reader box pset); a .rvt reader IFC of set 1 (log in
+`~/.cache/rvt_bridge/runs/set1/extra/`) **10 of 10 PASS** incl. D7 (225 of 1,403 opened elements have a box body, all refused as targets), RED-A
+(no kept ElementId → 0 ops, 5 listed `no_element_id`) and RED-B (forged GlobalId fails the pair check). Not on a menu yet: the add-in comes first.
+**Next (Route B):** the C# add-in for Revit 2025 + W-RVTDELTA-APPLY = one owner Revit session (apply a known file to a COPY of the .rvt, read the
+saved file back with the reader, apply again → all SKIPPED). Then the Modeller menu item "Hand back to Revit" once an add-in run is green.
+**B6 CORRECTNESS REVIEW 2026-12-15 (owner: "test its correctness"): two real bugs + one wrong tolerance, found by reading the live op-log and measuring.**
+- **Bug 1, op shape:** committed op-log rows carry `parameters` (an object from `Bonsai.oplog._geomOps()`, a JSON string in `kernel_ops`),
+  `bonsai_oplog.js:399`; `rvt_delta.js` read `params` (the pre-commit shape) only, so a live session would have produced moves of 0. The witness
+  missed it because it built its own ops in the pre-commit shape (scope-blind). Fix: read `parameters` (object or string) or `params`; skip a
+  row with `undone` set (undo flips the flag, `bonsai_oplog.js:678`, it never deletes the row).
+- **Bug 2, seed rows:** the live list also holds the open's seed `GEOM_INSERT` rows (one per element, the bridge's own ids, `arc_editable.js:520`),
+  which v1 listed as thousands of `v1_kind_not_mapped`. Fix: an insert whose id is in the bridge is the opened model, not an edit: counted, not listed.
+- **Checked, correct:** a Modeller ride (`ride:'derived'`) covers only `fills-opening` (`sdg_cascade.js` `LINK_KINDS`), the same doors / windows Revit
+  carries with their wall, so writing the host move alone is right.
+- **Tolerance, measured (W-RVT-EXPECT, set 1, reader box centre vs Revit's own export after a SHIFT-ONLY fit; the fitted turn was noise):**
+  within 0.5 mm on 2,430 / 2,630 (structure), 1,164 / 1,355 (architecture), 61 / 78 (fire protection); within 50 mm on 99 % / 98 % / 99 %. The
+  element's placement point is worse (16 / 1,367 within 0.5 mm: the reader and the exporter place elements differently). So a 0.5 mm box check
+  would refuse 8–22 % of untouched elements as "changed".
+- **B2b (decided, coordinator):** the EXACT freshness guard is the whole file: `source.document_guid` + `source.document_increments` (BasicFileInfo
+  "Unique Document GUID" / "Unique Document Increments", read by the reader) vs the add-in's `Document.GetDocumentVersion` (VersionGUID /
+  NumberOfSaves): mismatch → the whole file is refused. That these pairs correspond is [?] until the owner's Revit session; until then the add-in
+  logs both. The per-op location check is a SANITY check: `tolerance_m: 0.1`, in a frame the add-in fits itself (median shift) from
+  `frame_refs` = up to 50 unedited elements with an ElementId and a mesh body, carried in the file; the add-in reports the fit's residual.
+**B6 FIX RESULT 2026-12-15 — bim-ootb #4052:** the builder reads the live op-log; W-RVTDELTA-MAKE gained D8 UNDONE / D9 SEEDS / D10 SHAPES / D11 FRAME.
+RED: #4051's builder under the new witness = 6 FAIL + a crash (0 moves, 218 seed rows listed). New builder: Duplex 13 PASS + D7 INCONCLUSIVE; the reader IFC 14 / 14 PASS.
+### B7. The add-in: BUILD SPEC (2026-12-15, written before any code)
+**Shape (decided, coordinator): a Revit-free CORE + a thin Revit ADAPTER**, both in bim-ootb `tools/rvt-delta-addin/` (MIT):
+- `RvtDelta.Core` (net8.0, NO Revit reference): read + validate the change file; the decisions; the frame fit; the result file. It talks to the model
+  only through `IModel` { `DocumentGuid`, `DocumentIncrements`, `FileGuid`; `Find(elementId)` → { `ExportId`, `Category`, `BoxCentreM` } or null;
+  `Move(elementId, dxM, dyM, dzM)`; `Delete(elementId)`; `AppliedDeltas` (read / add); `Begin/Commit/Rollback(op)` }. Compiled AND tested on Linux.
+- `RvtDelta.Revit` (net8.0-windows, references the RevitAPI.dll / RevitAPIUI.dll of the Revit installed on that machine, copy-local off; no Autodesk
+  binary is ever downloaded or committed): an `IExternalCommand` "Apply BIM OOTB change file" + the `IModel` adapter: `ExportUtils.GetExportId`,
+  `Element.Category`, `get_BoundingBox(null)` (feet → metres), `ElementTransformUtils.MoveElement`, `Document.Delete`, one `TransactionGroup` with a
+  `Transaction` per op, the applied-delta record in extensible storage (a project-level `DataStorage`), and the document version
+  (`Document.GetDocumentVersion` [? confirm the name in the owner's Revit 2025 API]). Built only on the owner's Windows machine; README gives the steps.
+**Decisions, in order (Core):**
+1. The file fails `validate` → refuse all. `source.document_guid` / `document_increments` differ from the model's → refuse all (`file_saved_since_read`).
+   The delta's SHA-256 is already in `AppliedDeltas` → refuse all (`already_applied`): this, not the location check, makes a second apply a no-op
+   (a move smaller than the 0.1 m sanity tolerance would otherwise apply twice).
+2. Frame: for each `frame.refs` entry found by ElementId with a matching ExportId, shift_i = model centre − reader location; shift = the median per
+   axis; residual = the median distance after the shift. Fewer than 3 refs, or residual > 0.1 m → refuse all (`frame_not_established`).
+3. Per op (each its own transaction; one failure rolls back that op only): `Find` null → `skipped(missing)`; ExportId ≠ global_id → `skipped(id_mismatch)`;
+   category differs → `skipped(category_mismatch)`; for move / delete, |model centre − (expect + shift)| > tolerance → `skipped(expect_mismatch, gap)`.
+   Then apply → `applied` or `failed(message)`. Never a lookup by anything but the ElementId, never a create in place of a failed update.
+4. Result file `<model>.rvtdelta.result.json`: per op status + reason + measured gap, the frame shift / residual / refs used; on success the delta's
+   SHA-256 joins `AppliedDeltas`.
+**W-RVTDELTA-CORE (Linux, no Revit):** a fake `IModel` built from the opened reader IFC (ExportId = GlobalId, centres from the DB, shifted by a known
+vector) applies W-RVTDELTA-MAKE's file. Asserts: moves land by the summed vector, the delete happens, the frame shift recovered = the known vector;
+second apply → `already_applied`; REDs: version changed → refused all; a forged ExportId → `id_mismatch`; an element moved 0.5 m before apply →
+`expect_mismatch`; refs removed → `frame_not_established`.
 ### B5. Witnesses
 - **W-RVTDELTA-MAKE (ours, Linux, no Revit):** a scripted Modeller edit session on a .rvt-opened model produces a change file in which 100 % of ops
-  target a UniqueId present in the reader's output, 0 ops target a (b) / (c) element, every `create` in a gap category carries the flag, and the file
+  target an (ElementId, GlobalId) pair present in the reader's output (B2a), 0 ops target a (b) / (c) element, every `create` in a gap category carries the flag, and the file
   validates against its JSON schema. RED-able: an edit on a reader-only element must land in `not_applied_here`.
 - **W-RVTDELTA-APPLY (the owner's Revit session):** apply a known change file to a COPY of the source .rvt → the result file says applied N / N;
   reading the saved .rvt back with the reader shows exactly those changes and nothing else (element-by-element diff); applying the SAME file a
