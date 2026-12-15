@@ -305,7 +305,8 @@ resume."*)**
   - The WE LEAD rows above are standing facts for the lane, not win claims for these two films.
   **▶▶ CRITICAL PATH TO REVIT-USER ADOPTION (owner 2026-12-15: *"If you agree so it's a killer critical path to whole Revit user adoption."* —
   coordinator agrees: a Revit user switches only when work goes BACK to Revit intact). The next session works THIS order, ahead of the film list:
-  1. **Route B build** (§RVT-ROUNDTRIP-B): first measure what the 140 reader-only elements are; then the change-file writer in the Modeller +
+  1. **Route B build** (§RVT-ROUNDTRIP-B): ~~first measure what the 140 reader-only elements are~~ MEASURED 2026-12-15 (B3(b): all real; 91 MEP
+     segments with an off GlobalId, 28 exported as openings, 21 not exported; reader gives no UniqueId → B2a); then the change-file writer in the Modeller +
      W-RVTDELTA-MAKE (Linux, no Revit); then the C# add-in for Revit 2025 + W-RVTDELTA-APPLY in one owner Revit session (apply, read back,
      apply again = all skipped, no duplicate).
   2. **A0 in parallel** (§RVT-WRITEBACK-STUDY A0 set-up): decode the partition's 32-byte chunk blocks, patch the one Mark, reader diff = only
@@ -1661,9 +1662,27 @@ duplicated. Revit writes the file (public API, no reverse engineering); we only 
   so no op can target them: they stay exactly as Revit has them. The danger is a user ADDING one that already exists (a valve the reader did not
   show). Rule: a `create` op in a category with reader gaps carries `gap_category: true`; the add-in looks for an existing element of the same
   category whose bounding box overlaps the new one by > 50 %; found → SKIPPED (`probable_duplicate`, the existing UniqueId reported), never created.
-- **(b) Reader-only elements: 140** (in the reader's output, with no counterpart in Revit's own IFC export; WHAT they are is NOT measured: real
-  elements Revit's exporter skips, or pieces the reader makes [?]). Until measured: read-only (YELLOW) in the Modeller, and an edit to one goes to
-  `not_applied_here` with the reason, never into `ops`. Measuring them (does each carry a UniqueId the add-in finds?) is the first B task.
+- **(b) Reader-only elements: 140, MEASURED 2026-12-15 (W-RVT-EXTRA, `scripts/rvt_bridge/w_rvt_extra.py`; anonymous totals over set 1's
+  seven files; per-file lists stay in `~/.cache/rvt_bridge/runs/set1/extra/`).** All 140 are REAL Revit elements (each is a Revit element record
+  with its own ElementId and type); none is a piece the reader made up. Three kinds:
+  | kind | n | what | measured by |
+  |---|---|---|---|
+  | same element, other GlobalId | **91** | pipe segments 67, conduits 22, duct segments 2: Revit's export holds the SAME ElementId (Tag) in the SAME class, under another GlobalId. The reader's id is off in its episode half on 48, in its ElementId half on 43 | `§RVT_EXTRA_WHY same_elementid_same_class:*` |
+  | exported by Revit as an opening only | **28** | doors 10, void-cutting generic models 18 (scupper drains 16, rectangular voids 2): Revit's export has only an IfcOpeningElement with that ElementId; the reader writes the element itself (doors with their mesh; the generic models as a box) | `…exported_as_opening_only` |
+  | not in Revit's export at all | **21** | mechanical equipment 18, rectangular voids 3. Each has NO saved graphics in the file (`SavedMeshRefusal=no_saved_mesh`), so the reader draws a box. Why Revit's exporter left them out is NOT measured (not visible in the exported view? [?]) | `…elementid_absent_from_export` |
+  - **Bodies:** 40 of the 140 are boxes (`partition_element_record_bbox` 38, `…turned_box` 2): the Viewer's YELLOW badge covers them; the Modeller must
+    not offer them for editing as if they were shapes (§no-cubes).
+  - **The reader writes NO UniqueId** (0 of 140 here, and the word does not occur in any of the seven reader IFCs). Only GlobalId (derived from the
+    UniqueId, RE-48) and Tag (= ElementId) reach us. That changes how B2 rule 1 is met, see **B2a** below.
+  - **Rule, now measured:** the 140 stay read-only (YELLOW) and an edit to one goes to `not_applied_here` (reason `reader_only:<kind>`). The 91
+    MEP segments are the only ones a later version could unlock, once the reader's GlobalId agrees with Revit's (reported upstream, counts only, Inside
+    Man item 3). The 28 + 21 stay read-only: a door Revit exports only as an opening, and an element Revit does not export, are not hand-back targets.
+- **B2a. Identity without a UniqueId (decided 2026-12-15, coordinator; owner rule "details inside a feature: decide yourself"):** since the reader
+  gives no UniqueId, an op's `target` carries `{ element_id, global_id, category, class }`, and `unique_id` only when a later reader gives it. The
+  add-in finds the element by ElementId, then requires `ExportUtils.GetExportId(doc, id)` (the public call revit-ifc uses to make the GlobalId,
+  cited by rvt-rs RE-220) == `global_id`, and the category to match. Two independent keys must agree, so the rule stays EXACT-ID-ONLY; the 91 above
+  would fail that check and be SKIPPED (`id_mismatch`), never applied to the wrong element. The result file reports the element's real UniqueId, so
+  the next hand-back can carry it.
 - **(c) Elements whose GlobalId came from the ElementId fallback** (no shared GlobalId, §RVT-BRIDGE KEY): editable only when the reader also gives
   the UniqueId; otherwise read-only, same as (b).
 ### B4. Scope v1 and costs
@@ -1672,7 +1691,7 @@ families (walls, floors, roofs, stairs, railings) take `set_param` + `move` only
 STUDY e). C#, one build per Revit year (2025 first, the team's files), loaded by an `.addin` manifest; no App Store.
 ### B5. Witnesses
 - **W-RVTDELTA-MAKE (ours, Linux, no Revit):** a scripted Modeller edit session on a .rvt-opened model produces a change file in which 100 % of ops
-  target a UniqueId present in the reader's output, 0 ops target a (b) / (c) element, every `create` in a gap category carries the flag, and the file
+  target an (ElementId, GlobalId) pair present in the reader's output (B2a), 0 ops target a (b) / (c) element, every `create` in a gap category carries the flag, and the file
   validates against its JSON schema. RED-able: an edit on a reader-only element must land in `not_applied_here`.
 - **W-RVTDELTA-APPLY (the owner's Revit session):** apply a known change file to a COPY of the source .rvt → the result file says applied N / N;
   reading the saved .rvt back with the reader shows exactly those changes and nothing else (element-by-element diff); applying the SAME file a
