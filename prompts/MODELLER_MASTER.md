@@ -303,6 +303,8 @@ resume."*)**
   - **Part VI Normandy** (next): only the items in build now (SPEC_COORDINATION, SPEC_SHEETS, W-ROUNDTRIP-CLOSED); a WIN is claimed ONLY on the closed
     2D → 3D → 2D round trip once green; every other row keeps its gap; Blitzkrieg's done items are not reused. **Part VII** = the vault.
   - The WE LEAD rows above are standing facts for the lane, not win claims for these two films.
+  **▶ WRITE-BACK (round-trip killer) — research done 2026-12-15: §RVT-WRITEBACK-STUDY. Recommendation: B (change file + Revit add-in, public API) first; A (clean-room
+  binary write, upstream in rvt-rs, ADR-002-gated) as a measured track starting with A0 = one Mark value, checked by opening in the owner's Revit. ⛔ OWNER: go on B + A0?**
   **▶ NEXT SESSION — "INSIDE MAN" (Part VII) READY-LIST (2026-12-15 late; owner: *"Proceed. Update what new session can tackle to move towards a good Inside Man film."*).**
   The vault now OPENS for real, measured (MODELLER_MASTER §RVT-BRIDGE → §RVT-WASM-MEM → §RVT-OPEN-VIEWER → §RVT-VAULT-HELPER → §RVT-PARAM-CENSUS; bim-ootb #4049 #4050,
   bim-compiler #1955–#1958). All behind `viewer.html?rvt=1`. The owner said **"Proceed"** to all four open items; take them in this order, each spec → RED → build → witness → PR:
@@ -1565,6 +1567,40 @@ parameters and switches (frame, rails, stiles, panels), which Revit's IFC export
 (clean pair 148 / 148). For the Modeller: these become the top rung of the family ladder for a .rvt-opened model ("the author's own parameter
 values" above sibling sizes / shape bands / convention / YELLOW), so resizing a door reads its real frame and rail widths instead of guessing
 them from the mesh. Not built; next on the owner's go. Formulas stay a separate, larger item, only if the held-out census shows they matter.
+
+## §RVT-WRITEBACK-STUDY 2026-12-15 — writing back to .rvt: the round-trip killer (owner: *"If write back rvt is also important round trip killer, proceed its research. We can clean room under FOSS objective under US law for interoperability and we have license in our RVT files."*) · status: STUDY, nothing built
+**Measured / read here** (local clone of rvt-rs v0.29.0; web pages 2026-12-15; tags as in §REVIT-VAULT-STUDY):
+| # | Fact | Status | Source |
+|---|---|---|---|
+| w1 | rvt-rs writes TODAY at the container level only: byte-exact copy, and replacing whole named streams (re-gzipped, framing kept), GUID / history preserved; "13/13 streams byte-preserving" on its family corpus | VERIFIED [code] | `src/writer.rs` header; `docs/evidence.md` row "Stream-level modifying writer" |
+| w2 | Field-level semantic writing (e.g. "wall height = 3000") is NOT built and deliberately GATED: "Do not ship a stable user-facing semantic write API until … a written file can be shown to open in Revit"; any prototype behind `experimental-semantic-write` | VERIFIED [code] | `docs/decisions/ADR-002-semantic-write-api-gate.md` (Accepted 2026-04-25) |
+| w3 | rvt-rs already has the per-field symmetric pieces it would need: `walker::write_field_by_type` / `encode_instance`, proven byte-exact against the reader by `round_trip::verify_instance_round_trip` | VERIFIED [code], scope per class UNKNOWN | `src/round_trip.rs` |
+| w4 | A commercial writer exists: ODA BimRv saves .rvt / .rfa (full or incremental save), but only in the LATEST supported version; re-save for 2015+; creates simple elements; members-only licence (§REVIT-VAULT-STUDY h1: $3,000–$37,500 a year, the Revit extension priced separately) | PARTLY (2023 docs) | docs.intellicad.org/files/oda/2023_10/oda_bimrv_docs/bimrv_incremental_saving.html · opendesign.com/faq/bimrv |
+| w5 | The public-API route exists and is what connectors do: Speckle's Revit connector "Update" mode modifies existing elements in place keyed on applicationId (keeps ElementIds, dimensions); its forum reports duplicates instead of updates in some round trips | PARTLY (docs + forum) | docs.speckle.systems/legacy/user/revit/receiving-models · speckle.community threads |
+| w6 | US law (secondary sources, NOT legal advice; the owner / counsel decides): reverse engineering for interoperability has been held fair use (Sega v. Accolade, 9th Cir. 1992; Sony v. Connectix, 9th Cir. 2000); 17 U.S.C. §1201(f) permits circumvention for interoperability; BUT a contract term barring reverse engineering was enforced in Bowers v. Baystate (Fed. Cir.; citation given two ways in the sources: verify). So the EULA of the Revit the TEST files come from is the open point, not copyright | PARTLY | copyright.gov fair-use summary (Sega); EFF-hosted briefs (Blizzard v. bnetd, Bowers amicus) |
+**Three routes:**
+- **(A) Clean-room binary write** (extend rvt-rs's gated semantic writer, upstream, Apache-2.0): our Modeller's change → the exact field bytes in the
+  element's partition record → a new .rvt. The only route with no Revit anywhere. Risk is the user's model: a wrong byte = a file Revit refuses or,
+  worse, opens subtly wrong (history, element tables, checksums, join / host references). Every edit kind needs Revit itself as the oracle (open the
+  written file, read the value back), which is exactly rvt-rs's own ADR-002 gate. Size: research-grade, open-ended; one field kind at a time.
+- **(B) Change file + a Revit add-in that applies it** (public Revit API, no reverse engineering at all): our side writes a change set keyed on
+  Revit UniqueId (parameter values, moves, new walls / doors by type); the add-in in the partner's Revit applies it in one transaction, Revit writes
+  its own file. Round trip for the common case "our user edits, a Revit-using partner receives a native .rvt". Prior art w5 shows the hard part is
+  identity (update, not duplicate): we have it, since the reader gives every element's UniqueId-based GlobalId and ElementId (W-RVT-BRIDGE 93 %).
+  Costs as §REVIT-VAULT-STUDY (b): C#, one build per Revit year, testing needs Revit (the owner's Windows partition).
+- **(C) ODA BimRv**: closed, paid, latest-version-only save; cannot sit in the MIT repo; only as a separate commercial instrument. Not recommended.
+**Recommendation (coordinator):** both A and B, because they answer different users: **B first** (safe, buildable, legally clean, serves every team
+that still has one Revit seat), **A as a measured research track** gated exactly as ADR-002, contributed UPSTREAM to rvt-rs rather than forked:
+1. A0, the smallest experiment: change ONE text parameter (an element's Mark) through stream-level patching with a clean-room field encoder on a
+   PUBLIC or team .rvt; the owner opens the written file in Revit (Windows partition) and reports: opens? value shown? anything else changed?
+   (The read-back can be ours: re-read the written file with the reader and diff every element.) A1 = one numeric family parameter (a door's frame
+   width, §RVT-PARAM-CENSUS), A2 = a move. Stop at the first kind Revit refuses and report why, never ship a file Revit has not opened.
+2. Clean-room discipline for A: observation notes (what changed in the bytes when Revit saved a known edit) are written as a spec by one side and
+   implemented from the spec; no Autodesk binary is disassembled; the test files are the team's own, saved by its licensed Revit. **The open point
+   for the owner / counsel is the Revit EULA's reverse-engineering clause for the act of saving test files and comparing them** (w6), not the
+   copyright law.
+**Nothing built.** Next on the owner's go: B's spec (change-file format + add-in scope), and the A0 experiment (needs one Revit session on the
+Windows partition, ~30–45 min of the owner's time).
 
 ## §EXPORT-ROUNDTRIP — SPEC DRAFT 2026-11-08 (owner's queue item 2: "export gaps"). Measure first, then finish the spec, then code
 **Issue (measured in G2, §RESUME 2026-11-07, on the private set):** a walked export held 0 `IfcBuildingStorey` (everything sat directly in the building) and none of the 3,170 routed runs (0 swept solids, 0 ports). Only 2,323 of the DB's 6,461 elements came through the seed. So what the Modeller assembles does not reach the hand-off. Writer owner: `modeller/bonsai_ifc.js`; export entry `viewer_db_export.js` / the Export menu.
