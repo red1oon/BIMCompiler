@@ -97,6 +97,14 @@ the coordinator's split, owner "Yes".** Each beat needs its witness green on the
   endorsement by the film's makers or cast."; (4) the dialogue stays in OUR words in the F / M voices, never the film's lines (the drafted lines above stand);
   (5) not monetised; removed at once on a rights holder's request; the drawn version kept as a ready replacement. The other guardrail stands: the "secret in
   the box" is technical only, with no suggestion about Autodesk or any real person.
+- **AMENDED AGAIN — a CLIP (owner 2026-12-15: *"Find a good clip to use under parody not selling business fair use"* → *"Agree, proceed as you
+  planned, while I try to land the clip for you to cut."*):** ONE short clip from the film's OFFICIAL trailer (Universal's verified channel / site,
+  never a fan re-upload or a copy of the film), the walk-out-the-front-door beat, a few seconds, ideally no dialogue; the owner lands the file, the
+  builder cuts it. The five still-conditions carry over (credit + disclaimer on screen, our words not the film's lines, parody framing, not
+  monetised, removed on request). **Act 3 "out the front door" is now EARNED** (MODELLER_MASTER §RVT-PAGE-HANDLER RESULT: one value written back,
+  every page seal recomputed, re-open 5 / 5 PASS + the stale-seal RED); the storyboard says only that, plus the unchecked record layer as the honest
+  ledger line, and credits RvtIO / reviter as "the crew". Style: diagram slides (page → 255 lanes → seal; the tamper RED in red) + one split-screen
+  codec run with real key sounds.
 - **Part VII under the house rule (owner 2026-12-14: *"Details goes into the guide. Films are to dramatize the highlights."*):** the defence beat becomes
   **"two keys, two kinds of lock: break one, the box stays shut"**. ML-KEM / ECDH / SLH-DSA and the sizes go to `docs/PostQuantumSecurity.md`, not the film;
   the notes above that name them are the builder's proof list, not narration.
