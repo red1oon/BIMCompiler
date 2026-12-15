@@ -319,7 +319,8 @@ resume."*)**
     No code into bim-ootb until the POC is green and the owner says go. Legal comfort with shipping a third-party clean-room reader = the owner's call.
   - **POC DONE 2026-12-15 → §RVT-BRIDGE RESULT:** in the Viewer, "Open .rvt" is a GO-candidate for architecture / structure (93 % of elements by
     id, 98 % of bodies within 100 mm); the Modeller is NO-GO (framing and conduit types missing, hosted-family storeys differ). The gate before
-    any build is the in-tab memory measurement (native peak 7.4 GB on the largest file). ⛔ OWNER: go for the WASM measurement + Viewer spike?
+    any build is the in-tab memory measurement (native peak 7.4 GB on the largest file). Owner: go (2026-12-15) → **§RVT-WASM-MEM / §RVT-OPEN-VIEWER
+    RESULT**: tab reads ≤ 160 MB files with output EQUAL to native, the trial is built behind `?rvt=1` (bim-ootb #4049). ⛔ OWNER: the native converter for bigger files?
   - **LATER, serious trials:** the owner will pass .rvt files from the Windows partition of this machine (read-only mount; never write to it), each with
     Revit's own IFC export made there as the oracle. Private: never committed, never named in a diff or PR.
   - **2026-12-15, owner: the POC runs on the team's local .rvt sets** (*"They are my team projects for use just not post to GitHub other than its
@@ -1418,6 +1419,62 @@ pinned v0.29.0 @ 4980cbe, built from source (`cargo build --locked`). Shipping i
 **Next, only on the owner's go:** (1) the WASM-in-tab memory measurement per file size (`rvt-wasm`, the 13 bindings); (2) an "Open .rvt" Viewer spike
 behind a YELLOW per-class badge, reusing this witness as its gate; (3) report the four reader gaps (framing / conduit types, hosted-family storey,
 shading-device class, valves) upstream with diagnostics only, never the buildings (the project invites that in its Discussion #982).
+
+## §RVT-WASM-MEM + §RVT-OPEN-VIEWER — SPEC 2026-12-15 (owner: "Yes" to the in-tab memory measurement, then a small Viewer trial). Written before any code.
+### Part 1 — §RVT-WASM-MEM: what one browser tab can read
+**Build:** the same pinned reader (v0.29.0 @ 4980cbe), crate `rvt-wasm`, `cargo build --release --locked --target wasm32-unknown-unknown`, then
+`wasm-bindgen 0.2.118 --target web` (the version Cargo.lock pins). wasm32 caps linear memory at 4 GB whatever the machine has.
+**Harness** (`scripts/rvt_bridge/wasm_mem.mjs`, Playwright, headless Chromium, no GPU): a page on 127.0.0.1 only loads the reader in a Worker,
+as a Viewer would. The worker fetches the .rvt from the same local server (private files never leave the machine), then calls
+`open_rvt_bytes_with_diagnostics_mode(bytes, "default")` and `js_model_to_ifc_step(model)`.
+**Logged per file:** `§RVT_WASM_MEM file_mb= step= wasm_mb= secs=`. `wasm_mb` = `WebAssembly.Memory.buffer.byteLength` after each step; linear memory never
+shrinks, so the last value is the high-water mark. Also `peak_rss_mb` = the highest RSS of the Chromium renderer processes, sampled every 200 ms
+from /proc, which counts the JS heap and the copies too. `§RVT_WASM_PARITY`: the WASM IFC's IfcProduct count vs the native `rvt-ifc` output of
+the same file (they must be equal; a difference means the browser build reads differently). A failure prints its error text: `§RVT_WASM_FAIL`.
+**Verdict:** the gate for Part 2 is the largest file size with `peak_rss_mb` ≤ 3,000 (leaves room for the Viewer's own model in a ~3.5 GB tab,
+PERF BUDGET; YELLOW). Above it, the Viewer refuses .rvt with a plain message, never a partial model.
+
+**§RVT-WASM-MEM RESULT 2026-12-15** (9 real Revit 2025 files from the two local sets, headless Chromium 1217, no GPU; logs local):
+| .rvt size | tab peak RSS | reader's wasm memory | read time | parity with the native reader |
+|---|---|---|---|---|
+| 30 MB | 689 MB | 410 MB | 8 s | EQUAL (25,632 entities) |
+| 50 MB | 1,073 MB | 630 MB | 13 s | EQUAL (52,085) |
+| 52 MB | 956 MB | 684 MB | 12 s | EQUAL (6,270) |
+| 59 MB | 1,200 MB | 720 MB | 15 s | EQUAL (81,357) |
+| 69 MB | 1,471 MB | 896 MB | 20 s | EQUAL (75,264) |
+| 118 MB | 2,030 MB | 1,404 MB | 58 s | EQUAL (85,797) |
+| 119 MB | 2,044 MB | 1,260 MB | 36 s | EQUAL (113,840) |
+| 160 MB | 2,215 MB | 1,698 MB | 54 s | EQUAL (221,137) |
+| 1,099 MB | 4,700 MB | 3,467 MB | fails at 6 s: `unreachable` | — (no output) |
+- **Parity:** on every file it read, the browser build's IFC equals the native `rvt-ifc` output entity type by entity type (`differing=0`).
+- **Ceiling:** the 1.1 GB file stops at ~3.5 GB of wasm memory, the wasm32 4 GB address space every browser has; a setting cannot change it.
+- **Gate (YELLOW, coordinator's default per the spec):** `RVT_MAX_BYTES = 167,362,560`, the largest measured pass (2.2 GB peak, under the 3 GB
+  budget). Not extrapolated: a file between 160 MB and 1.1 GB may work, it was not measured; the Viewer refuses it and says to export IFC.
+- Harness: `scripts/rvt_bridge/wasm_mem.mjs` (RSS from /proc via Playwright `launchServer`: plain `launch()` exposes no pid, the first run read 0).
+
+### Part 2 — §RVT-OPEN-VIEWER: "Open .rvt" trial
+- **Off by default** (owner flips it): `viewer.html?rvt=1`. The legal call on shipping the third-party reader stays the owner's; it ships with its
+  LICENSE + NOTICE beside it (Apache-2.0 §4).
+- **One import route, no new one:** the Open door also accepts `.rvt`. A Worker (`viewer/rvt_worker.js`, lazy: loaded only on a .rvt) converts it
+  to IFC4 text, which becomes a `File` handed to the EXISTING `A._openIfcFiles` → `A.importMultiIFC`. Over the Part 1 size gate → refuse with a message.
+- **YELLOW per class:** after open, one status line names the classes present in the file whose W-RVT-BRIDGE verdict (set-1 table, shipped as
+  `viewer/vendor/rvt/rvt_bridge_classes.json`, anonymous counts) is PARTIAL or NO-GO, with the reason ("doors: shape partial", "beams: no type").
+- **§ lines:** `§RVT_OPEN_START name bytes`, `§RVT_OPEN_CONVERT secs ifc_bytes products`, `§RVT_OPEN_YELLOW classes=…`, `§RVT_OPEN_REFUSE reason=…`.
+- **Witness W-RVT-OPEN** (local, private files by path from env; never a committed fixture): headless Viewer at `?rvt=1` opens a .rvt → asserts
+  `§RVT_OPEN_CONVERT products` = the native reader's product count for that file, then `§OPEN_IFC_DB` (the existing import produced a DB), then
+  the opened DB's element count vs the IFC's element count. Without `?rvt=1`, a .rvt must NOT be accepted (the flag is real). INCONCLUSIVE when no file is given.
+
+**§RVT-OPEN-VIEWER RESULT 2026-12-15: built, bim-ootb PR #4049 (off unless `?rvt=1`).** W-RVT-OPEN `verdict=PASS` (local, private files by env):
+- **Flag off:** a .rvt is refused (`reason=flag_off`) and never reaches the DB route. **Size gate:** the 1.1 GB file is refused (`reason=size`) and not read.
+- **End to end, 30 MB file:** the tab's IFC equals the native reader's (25,633 entities); the existing importer stored 486 elements; the DB holds
+  6 of 6 measured classes with the same counts; the YELLOW banner showed after the reload; peak 0.8 GB.
+- **End to end, 118 MB file:** EQUAL (85,798 entities); 1,331 of 1,340 measured-class rows in the DB, 14 of 16 classes equal; the 2 others are
+  curtain walls 0 / 7 and stairs 0 / 2, bodiless containers whose panels and flights are stored, which the existing importer skips as for any IFC.
+  Peak 2.2 GB for conversion and import together. A building already open asks "merge or new" (the existing door); the witness answers New.
+- **Boot cost 0:** the 14 MB reader is fetched only when a .rvt is picked and is not precached; boot-weight ratchet PASS; manifest 68/68, order PASS.
+- **Owner question open (2026-12-15):** a native "heavy" route for files above the tab gate (native read of the 1.1 GB file: 104 s, 7.4 GB, a
+  78 MB IFC out). Recommended: a command-line converter the user runs (.rvt → IFC / Viewer DB), the Viewer's "too large" message pointing to it;
+  not a localhost helper (server surface, install promise), not a page-spawned process (browsers forbid it).
 
 ## §EXPORT-ROUNDTRIP — SPEC DRAFT 2026-11-08 (owner's queue item 2: "export gaps"). Measure first, then finish the spec, then code
 **Issue (measured in G2, §RESUME 2026-11-07, on the private set):** a walked export held 0 `IfcBuildingStorey` (everything sat directly in the building) and none of the 3,170 routed runs (0 swept solids, 0 ports). Only 2,323 of the DB's 6,461 elements came through the seed. So what the Modeller assembles does not reach the hand-off. Writer owner: `modeller/bonsai_ifc.js`; export entry `viewer_db_export.js` / the Export menu.
