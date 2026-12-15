@@ -303,6 +303,17 @@ resume."*)**
   - **Part VI Normandy** (next): only the items in build now (SPEC_COORDINATION, SPEC_SHEETS, W-ROUNDTRIP-CLOSED); a WIN is claimed ONLY on the closed
     2D → 3D → 2D round trip once green; every other row keeps its gap; Blitzkrieg's done items are not reused. **Part VII** = the vault.
   - The WE LEAD rows above are standing facts for the lane, not win claims for these two films.
+  **▶▶ CRITICAL PATH TO REVIT-USER ADOPTION (owner 2026-12-15: *"If you agree so it's a killer critical path to whole Revit user adoption."* —
+  coordinator agrees: a Revit user switches only when work goes BACK to Revit intact). The next session works THIS order, ahead of the film list:
+  1. **Route B build** (§RVT-ROUNDTRIP-B): first measure what the 140 reader-only elements are; then the change-file writer in the Modeller +
+     W-RVTDELTA-MAKE (Linux, no Revit); then the C# add-in for Revit 2025 + W-RVTDELTA-APPLY in one owner Revit session (apply, read back,
+     apply again = all skipped, no duplicate).
+  2. **A0 in parallel** (§RVT-WRITEBACK-STUDY A0 set-up): decode the partition's 32-byte chunk blocks, patch the one Mark, reader diff = only
+     that Mark; then the same owner Revit session opens it (audit clean?). Stop at the first refusal and report why.
+  3. **Release the local instrument** (Win / macOS / Linux) + measure the live-site permission prompt + flip `?rvt=1`: opening is the other half
+     of the path, already built and witnessed on Linux.
+  Then the Inside Man list below (family-parameter rung, upstream report, public fixture, film): the film's last beat becomes the round trip
+  once 1 is green.
   **▶ WRITE-BACK: owner go 2026-12-15 on B + A0 → B SPEC WRITTEN: §RVT-ROUNDTRIP-B (change file with provenance, exact-UniqueId-only, the 7 % rule). A0 set-up: §RVT-WRITEBACK-STUDY A0.**
   **▶ WRITE-BACK (round-trip killer) — research done 2026-12-15: §RVT-WRITEBACK-STUDY. Recommendation: B (change file + Revit add-in, public API) first; A (clean-room
   binary write, upstream in rvt-rs, ADR-002-gated) as a measured track starting with A0 = one Mark value, checked by opening in the owner's Revit. ⛔ OWNER: go on B + A0?**
