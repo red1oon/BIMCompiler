@@ -305,6 +305,9 @@ resume."*)**
   | .rvt | the family parameters the IFC export drops (frame / rail / panel widths, switches) | READ: 65 / 65 doors, 83 / 83 windows (§RVT-PARAM-CENSUS); used for resizing NOT built | WE LEAD on reach (Revit's own IFC drops them) |
   | .rvt | write back into a .rvt with no Revit | ONE same-length text value: W-RVT-A0 5 / 5 + stale-seal RED + RvtIO `--check` accepts (§RVT-PAGE-HANDLER); page code 9,662 / 9,662 | REVIT AHEAD (any edit); ours = one value proven |
   | .rvt | change file for a Revit add-in (Route B) | writer #4051 #4052 (W-RVTDELTA-MAKE 14 / 14); the add-in PARKED (owner: no Windows Revit) | — |
+  **The gap chart ("How close to Revit?"), re-scored from this map 2026-12-15:** ~56 % now → ~65 % after Parts VIII–XI (design-firm weights;
+  ESTIMATES, judgment from what is built and witnessed); data + renderer `scripts/film_long_march_roadmap/revit_gap_chart.py` (one ROWS block,
+  each row names what it rests on and the gate that turns its orange blue). Part V's 2026-12-14 copy stays as that film's record.
   **Film use:** Parts V (conquest table), VI (the round-trip win) and VII (the vault + one value written back) are BUILT from this map. Next parts
   and their gates: FILM_REVIT_LONG_MARCH "## SERIES ROADMAP". A WIN is claimed only on a WE LEAD row with its proof; every REVIT AHEAD row keeps
   its gap on screen.
