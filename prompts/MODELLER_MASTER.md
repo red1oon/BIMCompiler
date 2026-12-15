@@ -303,6 +303,32 @@ resume."*)**
   - **Part VI Normandy** (next): only the items in build now (SPEC_COORDINATION, SPEC_SHEETS, W-ROUNDTRIP-CLOSED); a WIN is claimed ONLY on the closed
     2D → 3D → 2D round trip once green; every other row keeps its gap; Blitzkrieg's done items are not reused. **Part VII** = the vault.
   - The WE LEAD rows above are standing facts for the lane, not win claims for these two films.
+  **▶ NEXT SESSION — "INSIDE MAN" (Part VII) READY-LIST (2026-12-15 late; owner: *"Proceed. Update what new session can tackle to move towards a good Inside Man film."*).**
+  The vault now OPENS for real, measured (MODELLER_MASTER §RVT-BRIDGE → §RVT-WASM-MEM → §RVT-OPEN-VIEWER → §RVT-VAULT-HELPER → §RVT-PARAM-CENSUS; bim-ootb #4049 #4050,
+  bim-compiler #1955–#1958). All behind `viewer.html?rvt=1`. The owner said **"Proceed"** to all four open items; take them in this order, each spec → RED → build → witness → PR:
+  1. **Release the local instrument** (bim-ootb `tools/rvt-vault`): a CI workflow builds Linux / Windows / macOS binaries from the pinned reader on a tag
+     `rvt-vault-v0.1.0`, publishes them as a GitHub release with SHA-256; README + the Vault dialog link the release, not the source folder.
+     Built and witnessed on Linux only so far. **Measure first on the LIVE https site:** what Chrome / Edge / Firefox / Safari show when the page
+     calls 127.0.0.1:47800 (Chrome's local-network permission prompt) [?]; record it in §RVT-VAULT-HELPER. Then flip `?rvt=1` to default (owner's "Proceed").
+  2. **The loot, made visible in the Modeller:** a .rvt-opened door / window resizes from its REAL family parameters (frame / rail / stile / panel
+     widths, §RVT-PARAM-CENSUS: on every door of both sets) as the TOP rung of the family ladder (`family_flex.js`: author's parameters → sibling
+     sizes → shape bands → convention → YELLOW). Witness: resize one door type by its read frame width, compare against the sibling type's own mesh.
+     This is the film's payoff shot: "the IFC drops it, the vault has it".
+  3. **Upstream report to rvt-rs** (its Discussion #982 asks for diagnostics; NEVER a building, a name or a value from the team's files): built-in
+     Width / Height type parameters not exported by `--revit-property-sets`; formula text / values not read. Give counts only (e.g. "0 of 133 doors").
+  4. **A PUBLIC film fixture:** the team's sets may not appear on screen (owner: "not post to GitHub other than its abstract coding"). Find an MIT
+     / CC .rvt with a stated licence (rvt-rs's own viewer stages `magnetar-io/revit-test-datasets`, MIT, hash-pinned; read its licence file first),
+     prefer one > 160 MB (to stage the "cannot hide in vault" beat) and one with Revit's own IFC (to show EQUAL). Run W-RVT-BRIDGE / W-RVT-VAULT on it.
+  5. **Then the film:** storyboard first (FILM_REVIT_LONG_MARCH Part VII), from the measured beats only:
+     - *casing the bank:* an outside review (DeepSeek) said the vault holds the family rules; we checked: the reader already walks them.
+     - *the front door:* a ≤ 100 MB .rvt opens in the tab, nothing uploaded, its IFC EQUAL to the native reader's (8 of 8 files).
+     - *the wall:* a 1.1 GB file stops at the browser's 4 GB wall → the dialog: **"Definitely cannot hide in vault. Install local instrument."**
+     - *the insider:* the instrument starts, the page carries on by itself, 108 s, the tab stays at 1.4 GB.
+     - *the loot:* the door's frame / rail / panel widths and its switches, which Revit's own IFC export throws away (item 2 on screen).
+     - *the honest ledger:* the YELLOW line per class (what is not yet reliable), and what the reader does not read (built-in Width / Height, formulas).
+     - *the defence beat* and the vault photo / two keys stay as already noted below (unchanged).
+     House rules: split screen + real key sounds, voice after the return key; highlights only, details in the guide; Part VI v3 lessons (fit ≥ 60 %,
+     step bar, holds ≥ 2 s, splice for fixes); no private file or project names on screen or in narration.
   **▶ VAULT = THE RVT BRIDGE (owner 2026-12-15: "can we make the RVT bridge as the main story in The Vault (Inside Man film inspiration)?" → yes; then:
   "new session will research public rvt for POC. Later during serious trials will pass you my machine's other partition rvts.")** — supersedes the order below.
   - **Story:** the user's own .rvt is the insider: read in their own browser tab, uploaded nowhere, no Autodesk software touched. It opens the OUTER door
