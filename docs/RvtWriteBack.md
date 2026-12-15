@@ -63,7 +63,9 @@ RvtIO's MIT notice.
 ## Credits
 
 - **RvtIO** (MIT, mahach666): the page-code layout, the record framing, the independent checker. RvtIO can already write verified
-  parameter edits itself (`rvtio set-parameter`). Whether our hand-back should use it is an open decision.
+  parameter edits itself (`rvtio set-parameter`). **Decided 2026-12-16: RvtIO is the write engine for parameter hand-back** (we do not fork it);
+  our page code and checks stay as the independent second judge. It edits parameters and wall offsets on local, non-workshared Revit
+  2020–2027 files; it refuses cloud and workshared models, and it does not move or delete elements.
 - **reviter**: the documentation that pointed us to the page code.
 - **rvt-rs** (Apache-2.0): the clean-room reader our Viewer trial uses, and the element dump used in the checks.
 

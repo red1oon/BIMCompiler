@@ -10,6 +10,26 @@ names, paths and outputs stay on this machine (~/.cache/rvt_bridge/), never in a
 Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session just 'resume rvt'?").
 ```
 
+## ⚖ OWNER DECISIONS (2026-12-16, verbatim; they rank above every item below)
+> *"If rvtio is active use it instead since it's on machine and can work efficiently without maintaining a fork. The 4D lane work on this is
+> also managed by this rvt lane until the questions raised and objective tied to them settled. It be backward compatible with IFC only source
+> but also harvested lessons. Check if left out anything related."*
+1. **RvtIO is the WRITE ENGINE** (MIT, mahach666; active: last push 2026-12-15; on this machine, built from source). We do NOT fork or patch it:
+   pin a commit, update by pulling, report problems upstream. Our own page layer (`scripts/rvt_bridge/rvt_pages.py`) and W-RVT-A0 stay as the
+   INDEPENDENT CHECKER, so every written file is still judged by two implementations. **Measured scope (2026-12-16, its `--help`, its
+   `docs/writing.md` write-capability matrix, and `save-as --check`):** parameter edits, single or batched (`set-parameter`,
+   `SetParameters`), family parameters in .rfa, wall base / top offsets; NO general move or delete; local non-workshared Revit 2020–2027 only.
+   **Set 1 (8 files) and the 2 public files are writable; set 2 is a CLOUD model: refused ("cloud-model") → read-only.** Consequence: the
+   Modeller's change file is applied by RvtIO on Linux (Route B with no Revit at all) for `set_param` ops; `move` / `delete` stay in
+   `not_applied_here` (reason `rvtio_unsupported`). The C# add-in (`feat/rvtdelta-addin-core`, no PR) is SUPERSEDED: kept, not continued.
+2. **The RVT-related 4D work is managed by THIS lane** until its questions and objective are settled: 4D_MODEL_INTEGRITY §Q.69 (the referee),
+   the building-DB frame / scale gate, and any ".rvt" rung. Objective: decide, by measurement, whether lessons harvested from .rvt make the 4D
+   schedule better, without breaking IFC-only buildings. "resume 4D" keeps D1 / D3 / D4 and everything not about .rvt.
+3. **Backward compatible with IFC-only sources, plus harvested lessons:** every feature built here must give IDENTICAL results on an
+   IFC-only building (witness: before / after on the residents, byte-equal or count-equal, logged); .rvt data only ADDS a rung or evidence when
+   present (top of the yellow ladder, with its provenance). A lesson harvested from .rvt reaches IFC-only buildings only as a RULE that passes
+   the held-out-building test (scored on a building it was not tuned on), carrying its citation, never as a silent default.
+
 ## ▶ RESUME HERE (state 2026-12-16)
 
 **Done and witnessed:**
@@ -31,20 +51,36 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
 1. **Part VIII gate, "A Bridge Too Far"** (FILM_REVIT_LONG_MARCH SERIES ROADMAP):
    a. the family-parameter rung in `modeller/family_flex.js`: a .rvt-opened door resizes from its REAL frame / rail widths (top of the
       ladder: author's parameters → sibling sizes → shape bands → convention → YELLOW); witness against the sibling type's own mesh;
-   b. **numeric parameter write-back** into a copy, proven like A0 (our re-open + RvtIO `--check`); ⛔ OWNER DECISION first: our own writer
-      (page layer `scripts/rvt_bridge/rvt_pages.py` + record layer) or RvtIO's `set-parameter` (MIT, .NET, already guarded) as the engine;
+   b. **numeric parameter write-back through RvtIO** (decision 1): the change file's `set_param` ops → one RvtIO `SetParameters` batch on a
+      COPY; proof = our checking re-open (pages, members, reader diff = only the planned elements) + RvtIO `--check`; idempotency: applying
+      the same file again must refuse or change nothing (measure how RvtIO's save moves BasicFileInfo's increment first). The change-file
+      writer gains `set_param` (map a Modeller `GEOM_PARAM` path to the Revit parameter id the .rvt itself names; no guessed names);
    c. the Modeller menu "Hand back to Revit" once (b) is green.
 2. **Release the local instrument** (Windows / macOS / Linux binaries from a tag, SHA-256, README + the Vault dialog link the release); measure
    what each browser shows when the live https page calls 127.0.0.1:47800; then flip `?rvt=1` on by default (owner said "Proceed").
 3. **Upstream report to rvt-rs** (Discussion #982 asks for diagnostics; counts only, never a building or a value): GlobalId off on 91 MEP
    segments (§RVT-ROUNDTRIP-B B3(b)); built-in Width / Height type parameters not exported; formulas not read; `rvt-elements` prints
    `m_constraintLevelIds` as its length only.
-4. **4D lane candidate (not this lane's build):** a building-DB frame / scale gate. The referee found the pipeline accepts a DB whose placements
-   disagree with its own .rvt without complaint (§Q.69). Hand to "resume 4D" as a named item.
+4. **4D, owned here (decision 2):** (a) a building-DB frame / scale gate: the referee found the pipeline accepts a DB whose placements disagree
+   with its own .rvt without complaint (§Q.69), spec it with an IFC-only witness (decision 3); (b) the open referee questions (§Q.69: 53
+   columns / beams with no elected support left undecided; cross-file duplicates such as one column drawn in two disciplines); (c) only if a
+   measurement shows gain on a held-out building: a ".rvt" rung.
 5. **A public film fixture** with a stated licence (the two MIT magnetar-io files are single-phase and nearly empty of 5D; Autodesk's samples
    have unclear terms: not for a film until the download page's own terms are read).
 
-**Open owner decisions:** the write engine (1b); Part VII v1 notes after viewing.
+6. **Audit 2026-12-16 — related items that were not on this list:**
+   a. **RvtIO as a second READER:** its full JSON names every parameter and its IFC export has a Revit-like profile; measure it against rvt-rs
+      on the Modeller NO-GO classes (beam / member / conduit type names, hosted-family storeys) and on `m_constraintLevelIds` (rvt-rs prints only
+      its length). If it closes them, the Modeller "Open .rvt" verdict may change. The browser keeps rvt-rs (WASM); RvtIO runs on this machine.
+   b. **"Add types from a file"** (⛔ in SPEC_PALETTE_LIBRARY §3a): RvtIO reads and edits .rfa families: a candidate source for the user's own
+      library (Part X gate).
+   c. `docs/RvtWriteBack.md` says the engine is "an open decision": update it to decision 1 (and re-publish through the safe deploy).
+   d. Film Part VIII storyboard: the crew now WRITES (RvtIO) and we CHECK; the comparison map's ".rvt write back" row and the gap chart's
+      "Exchange with Revit" row name the engine when that work lands.
+   e. Housekeeping: prune the clean, pushed `/tmp/wt-*` worktrees of this lane (`wt-rvt-extra`, `wt-rvtdelta`, `wt-4dref`, `wt-film-p7`) once
+      their PRs are merged and nobody is inside them.
+
+**Open owner decisions:** Part VII v1 notes after viewing.
 
 ## Where the detail lives (read these, do not copy them here)
 
