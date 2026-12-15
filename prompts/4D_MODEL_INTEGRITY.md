@@ -6163,3 +6163,30 @@ majority, or the population is under 5 items (too few to decide a rung on: repor
   3. **The beam gate's Z leg is wrong.** Revit's reference line may sit above the body (two of the six: line 0.15 m above the body's top), so "line Z inside the body's Z box ± 0.10 m" rejected true joins (XY identical). Beam gate becomes XY only (midpoint of the centre line in the widened XY box); the end-support rules' own Z tests (Q.9R.5) are unchanged.
 - **New class rule (amended only):** if the pipeline's elected support lives in a DIFFERENT Revit file than the item (the item's and the support's GlobalIds are in different Revit IFC exports), no single .rvt can hold the relation: **RVT-silent, sub-count "cross-file"**.
 - Verdict reading (Q.9R.7) is applied to the amended midair table, with the as-registered table printed beside it.
+
+### Q.9R.11 RESULT 2026-12-16 (counts only; logs private, `~/.cache/rvt_bridge/runs/4dref/`; pipeline = bim-ootb origin/main `ec2784c8`, code key `5ebfbc4fda77`, read from the persisted run, `selfcheck=MATCH` on both probes)
+**One-line verdict: on this model the .rvt does NOT fix, and does NOT confirm, the hanging beams / columns — it says nothing useful about 5 of the 6 midair items and confirms none of them; the rung does not earn its place on this evidence (one model, 6 items).**
+1. **The named DB is not the building (Q.9R.8).** First run, named DB: pipeline did not refuse it; midair 347 of 8,985 (1 column, 0 beams); the referee's frame check said NO (residual XY p50 12.7 m, 0 of 117 columns inside 0.10 m): placements scaled 1/1000. That run is discarded.
+2. **Pipeline on the corrected twin (same 8,985 elements):** `§TM_PLAYED_LAYER midairPlayed=21` of 8,985 judged; by class IfcSlab 5, IfcColumn 4, IfcBuildingElementProxy 4, IfcCableCarrierFitting 3, IfcBeam 2, IfcWall 2, IfcDuctFitting 1.
+   `§BEAM_MIDAIR`: 189 beams, **midair 2** (both sameTask, both elected `embedded<-IfcBeam`, 0.04 day before the host), **noElectedSupport 4**. `§COL_MIDAIR`: 244 columns, **midair 4** (all elected `embedded<-IfcColumn`), **noElectedSupport 49**.
+   Hanging = midair beams + columns = **6** (2 + 4). Elected-none 53 (4 + 49) is NOT midair (`_midairAudit` skips it) and is kept apart.
+3. **Join coverage (Q.9R.3):** the DB's 8,985 GlobalIds are found in the seven Revit IFC exports **8,985 of 8,985** (disjoint: 1,329 / 2,630 / 2,508 / 1,204 / 742 / 491 / 81). Beams + columns: join A (GlobalId → reader Tag → dump record) **433 of 433**, join B (ElementId in the name) **433 of 433**, **agree 433 of 433**, in neither 0.
+   Frame (columns only): architecture 117 of 117 within 0.10 m (p50 0.1 mm), structure 127 of 127 (p50 10 mm, max 93 mm). Mis-join control: a deliberately wrong record is NOT-JOINED for 59 of 59 hanging items, 244 of 244 columns, 186 of 189 beams (the 3 that pass are the gate's known weakness; identity carries beams).
+4. **Classes, the 6 midair (AMENDED rules / AS-REGISTERED in brackets):**
+
+| | columns (4) | beams (2), strict 0 mm | beams (2), ≤ 10 mm | beams (2), ≤ 50 mm |
+|---|---:|---:|---:|---:|
+| CONFIRMED-hanging | 0 (0) | 0 | 0 | 0 |
+| RVT-gives-support | 0 (4, k1 — not evidence, see Q.9R.10) | **1** | 1 | 0 |
+| RVT-silent | **4**, all `cross-file` (2 of 2 columns' elected host is in the other discipline's file) | 1 (`agrees`) | 1 | 2 (`agrees`) |
+| NOT-JOINED | 0 (0) | 0 (as-registered: 2, the beam gate's Z leg) | 0 | 0 |
+
+   - **The 4 columns are one physical column drawn twice** (architecture file and structure file, the two boxes 0.3 × 0.3 m, bottoms 3 to 45 mm apart): the "midair" is 0.01-0.09 day of start order between the two copies. No relation inside either .rvt can speak to it.
+   - **The 2 beams** are 0.15 m and 0.27 m stubs (transfer-beam pieces) embedded in an 8.8 m beam of the same depth in the same file; at ≤ 50 mm both stubs' ends lie on the elected host (the .rvt agrees with the pipeline); at 0 mm one of the two lies on a different member than the host — the only item where the .rvt names a support the pipeline did not elect.
+5. **Secondary, elected-none (53: 49 columns + 4 beams):** every column has a floor of its base Level whose box contains its point (as-registered RVT-gives-support 49 of 49), but all 49 floor tops are ABOVE the column base (`§RVT_REF_K1_GAP`: 49 below −50 mm, 0 within ±50 mm): the floor is crossed, not stood on. Not a support. Beams: 4 of 4 have a column / wall / beam within 0 mm at an end. Left undecided.
+6. **Rule controls (Q.9R.6):** k1 passes 243 of 244 columns, so it does not discriminate (Q.9R.10). Beam rule, whole population, ≤ 50 mm: names a support 149 of 189, names the pipeline's elected one 51, names none 40 (some of those rest on a member of another discipline's file: not visible to one .rvt).
+   Pipeline vs .rvt over the 244 columns: .rvt names the elected support 48, names supports but not the elected one 146, names none 1, pipeline elected none 49.
+7. **What this does and does not say.** It says: on this model, the hanging beams / columns are federation artefacts (a duplicate across two files, stubs of one beam), not wrong levels or unknown spans; a "from .rvt" rung would not have fixed them. It does not say: that no model would profit (one
+   model, a federated one, 6 items; a single-file model could differ); nothing about the other 15 midair elements (pipes, slabs, walls, proxies, fittings), which were out of scope and are counted; nothing about the 53 elected-none.
+   **Not done / limits:** top Level of beams is not stored in the dumps (beams carry one Level); k1 is a box test, the floor outline (`m_plan_profile_*`) is not in the dump; the reader had to be rebuilt with vector items (scratch copy, one-line change, outside every repo).
+8. **Side finding for the owner (not the question):** the named set-1 DB (July import) has placements 1/1000 of the building while sizes are true, and the pipeline accepts it without a word (`§CACHE_BUILT … failed=0`, 347 midair on a building that is a few metres wide). A DB scale gate would have caught it.
