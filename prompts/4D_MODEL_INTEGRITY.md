@@ -6130,3 +6130,15 @@ A class is reported as a count, with the sub-counts. Sub-counts are never merged
 ### Q.9R.7 READING THE RESULT (decided before the number; YELLOW, the owner may change it)
 "The .rvt fixes them" = RVT-gives-support is the majority of the JOINED hanging items. "The .rvt confirms them" = CONFIRMED-hanging is the majority. "The .rvt says nothing" = RVT-silent + NOT-JOINED is the
 majority, or the population is under 5 items (too few to decide a rung on: reported as INCONCLUSIVE for the rung, with the counts).
+
+### Q.9R.8 AMENDMENT 2026-12-16 — the named DB is mis-scaled; the run is repeated on its corrected twin (written after the first run, BEFORE any classification of a valid run)
+- **What happened.** The first run used the named set-1 DB (the July import). The pipeline did NOT refuse it (`§CACHE_BUILT … failed=0`) and found 1 hanging column (`§COL_MIDAIR` midair=1, `§BEAM_MIDAIR` 0).
+  The referee's FRAME check (Q.9R.4) then returned INCONCLUSIVE on the architecture set: residual XY p50 12.7 m after the shift, p90 28.4 m, 0 of 117 inside 0.10 m. Diagnosis from the data (not a patch):
+  the DB's element placements (`element_transforms.center_*`) are scaled by 1/1000 against the .rvt (slope of DB vs .rvt location = 0.000999, residual 4.6e-5), while sizes are not (a 0.3 m column is still 0.3 m).
+  So every element of that DB sits inside a few-metre box with full-size bodies: the pipeline judged a model that is not the building (244 of 244 columns pairwise overlapping; "bearing-below<-IfcColumn" 234 of 244 is that overlap).
+  **Its 1-hanging-column result is not evidence about the building and is not used.** The instrument said NO, as Q.9R.6 requires.
+- **The corrected twin.** The same 8,985 GlobalIds, identical `elements_meta`, exist in the private "aligned" re-import (project name suffix `aligned`, July 26): centres exactly ×1000 of the named DB for 6,156 of 8,985 elements and re-aligned for the other
+  2,829; rotations and sizes identical; its transforms are identical to the viewer's own shipped DB for this building (9,410 elements, the 425 extra are not in the 8,985) for all 8,985. Revit's IFC identity is therefore the same (Q.9R.3 repeated on it).
+  Q.9R.1's "pipeline side" is now this DB, run read-only through the same runner and the same code key (`5ebfbc4fda77`, origin/main `ec2784c84`); everything else in Q.9R.0-Q.9R.7 is unchanged, including the frame rule (a per-set shift; a failing residual is INCONCLUSIVE, not refitted with a rotation).
+- **Reporting rule added (population is no longer ~1).** The hanging items are two populations with different meanings and are reported SEPARATELY and together: **midair** (`midairAudit` guid: the elected support is not finished when the element starts) and
+  **noElected** (`designatedSupport` elected none: no contact the judge accepts). The headline is the union; neither is dropped into the other.
