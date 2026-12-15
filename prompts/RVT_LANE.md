@@ -30,6 +30,19 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
    present (top of the yellow ladder, with its provenance). A lesson harvested from .rvt reaches IFC-only buildings only as a RULE that passes
    the held-out-building test (scored on a building it was not tuned on), carrying its citation, never as a silent default.
 
+**Decided the same day, after the engine review (owner: "Yes. The cloud rvts Revit add-on is it what we created here for Revit users?"):**
+4. **Two write paths, ONE change file.** Local, non-workshared .rvt → RvtIO writes it on this machine (no Revit). Cloud / workshared .rvt
+   (RvtIO refuses them; set 2 is one) → the REVIT ADD-IN, run by the Revit user inside their own Revit: Revit opens the cloud model itself,
+   applies the change file through its public API, and syncs. The add-in is therefore UN-PARKED for that case (the owner's "no Windows Revit
+   hassle" was about OUR testing; a Revit user already has Revit). State: `RvtDelta.Core` (every decision: file-version guard, frame fit,
+   per-element id checks, result file) compiles on Linux, bim-ootb branch `feat/rvtdelta-addin-core`, no PR; its witness W-RVTDELTA-CORE and the
+   thin Revit adapter are not written. The adapter needs one Revit machine to build and test (a partner's or the owner's, once).
+5. **Engine risks named (review 2026-12-16):** both readers are young and single-maintainer (RvtIO created 2026-10-31, ~1,034 commits by its
+   author, weekly releases v0.7–v0.9; rvt-rs created 2026-04, ~1,885 commits, weekly releases to v0.29; both read Revit 2027 today). Each new
+   Revit year is a gap until they catch up. Mitigations: pin both; our page checker stays the independent judge; the change file stays
+   engine-neutral (RvtIO or the add-in can apply it); re-run the witnesses on a file saved by each new Revit release before trusting a new
+   reader version. Open, unchanged: the Revit EULA reverse-engineering point (§RVT-WRITEBACK-STUDY w6) is the owner's / counsel's call.
+
 ## ▶ RESUME HERE (state 2026-12-16)
 
 **Done and witnessed:**
@@ -80,7 +93,20 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
    e. Housekeeping: prune the clean, pushed `/tmp/wt-*` worktrees of this lane (`wt-rvt-extra`, `wt-rvtdelta`, `wt-4dref`, `wt-film-p7`) once
       their PRs are merged and nobody is inside them.
 
-**Open owner decisions:** Part VII v1 notes after viewing.
+7. **Added 2026-12-16 (owner "Yes"):**
+   a. **Reader comparison on set 1** (before Part VIII's write-back): rvt-rs vs RvtIO, both against Revit's own IFC as the oracle — element
+      ids, GlobalIds (rvt-rs's are off on 91 MEP segments), type names (the Modeller NO-GO classes: beams, members, conduits), storeys of hosted
+      families, column / wall level spans. It decides how the change file names an element for RvtIO (B2a's GlobalId check was defined for the
+      Revit add-in's `ExportUtils.GetExportId`) and whether the Modeller "Open .rvt" verdict changes.
+   b. **The no-network wrapper for RvtIO:** every run goes through one script that sets `DOTNET_EnableDiagnostics=0` (no local socket either),
+      runs under `strace -e trace=network`, logs a `§RVTIO_NONET` line (socket / connect count) and refuses to report success unless it is 0;
+      plus the UPDATE RULE: before moving the RvtIO pin, re-read its source for network / process / native calls and its package licences
+      (2026-12-16 baseline @14db78c: MIT; deps BouncyCastle MIT, SharpZipLib MIT, IOScene MIT, OpenMcdf MPL-2.0; no network code; 3 / 3
+      traced runs: 0 inet sockets, 1 AF_UNIX diagnostics socket).
+   c. **The add-in for cloud / workshared models** (decision 4): W-RVTDELTA-CORE on Linux first (spec in MODELLER_MASTER §RVT-ROUNDTRIP-B B7),
+      then the adapter, then one Revit-machine session.
+
+**Open owner decisions:** Part VII v1 notes after viewing; who provides the one Revit machine for the add-in test (7c).
 
 ## Where the detail lives (read these, do not copy them here)
 
