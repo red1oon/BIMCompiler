@@ -32,6 +32,28 @@ still waits on the height-0 work plane (designer_wall.js `_ground` = Plane z=0).
 could replace Part I's text prior-art lines on a Part I rebuild; a Part III would start from the card's roadmap row (parametric families, curtain walls /
 stairs / railings, floor-roof-covering palette types, storey picker, author per change, sync back to Revit, scale past ~63K).
 
+## SERIES ROADMAP — PROPOSAL 2026-12-15 (owner: *"Review our progress and Revit parity roadmap so we pose ongoing work into further film narratives."*)
+**Rule carried over:** a film claims only what is built and witnessed; each part below names its GATE (the work that must be green first). The
+scoreboard every film quotes is MODELLER_MASTER's conquest table: refresh it FIRST (step 0), because its rows for sheets (⏳ → built #4006–#4017),
+the closed round trip (⏳ → Duplex ALL PASS) and mirror / split (missing → #4032 #4034) are stale.
+**Where we stand (measured):** Parts I–VII BUILT. WE LEAD: palette harvested from any IFC, evidence per rule (yellow ladder), one recipe into cost /
+ERP, signed edits, browser / offline / MIT, walker MEP, 4D / 5D / ERP in one kernel, 2D → BIM, the closed 2D → 3D → 2D round trip (Duplex).
+Vault: .rvt read in the tab (≤ 160 MB, EQUAL to the native reader on 8 / 8), the local instrument (1.1 GB in 108 s), family parameters READ
+(65 / 65 doors, 83 / 83 windows carry them; the IFC export drops them), one value WRITTEN back (W-RVT-A0 5 / 5 + RvtIO accepts).
+REVIT AHEAD: family depth (formulas, visibility, nesting), all wall-join kinds, section views / templates, 100k+ models, content libraries,
+writing more than one value kind, its own family import ("Add types from a file" ⛔), accuracy at scale (held-out census: Hospital doors 32 / 1,286).
+**Proposed parts (titles keep the WWII / campaign thread; the owner picks; one theme each):**
+| Part | working title | the highlight | GATE (build first, each spec → RED → build → witness) |
+|---|---|---|---|
+| VIII | **"A Bridge Too Far"** (Market Garden) | the round trip back to Revit: a door resized in the Modeller by its REAL frame / rail widths, written into the .rvt, re-opened and checked twice; and, honestly, the bridge we did not reach (formulas, built-in Width / Height) | (1) family-parameter rung in `family_flex.js` (Inside Man item 2); (2) numeric parameter write-back (our page layer + record layer; owner decision: our writer vs RvtIO `set-parameter` as the engine); (3) Modeller menu "Hand back to Revit"; proof = W-RVT-A0 shape + RvtIO check |
+| IX | **"Bletchley Park"** (the code breakers) | family depth: formulas between parameters, yes / no visibility switches, nesting by BOM recursion, round parts; the held-out census mismatches FALLING, leave-one-building-out | the census per class (why it misses), new rule kinds with citations, formulas only if the census shows they matter; the falling count is the film's chart |
+| X | **"The Berlin Airlift"** | scale: a 100k+-element model and content libraries delivered by air (streaming, evict-behind, chainage tiles), heap per million vertices logged | PERF BUDGET lane: evict-behind + streaming on a 100k+ model, `§` heap / verts lines; the content-route spec + "Add types from a file" for libraries |
+| XI | **"The Engineers"** (Mulberry harbours) | the craftsman's gaps closed in the field: doors in curved walls, joins for rotated / arc walls and three-way corners, T-trim, non-convex roofs, stairs and curtain walls, section views | the "Not vault — the modelling pipeline" list in MODELLER_MASTER, each with its witness |
+| XII | **"V-E Day"** (the release) | everything on by default: the instrument downloadable (Win / macOS / Linux, SHA-256), `?rvt=1` flipped, the conquest table re-scored row by row, gaps kept honest | instrument release CI + the live-site permission prompt measured; the table re-scored from witnesses only |
+**Order:** VIII first (it is the critical path to Revit-user adoption: work goes BACK intact), then IX (it raises every score the later films
+quote), X and XI in either order, XII last. Route B's Revit add-in is parked (owner: avoid the Windows Revit hassle); it returns only if the
+write-back engine decision chooses it. Prior art stays credited in every part that uses it (RvtIO, reviter, rvt-rs).
+
 ## PART V — "Blitzkrieg" (owner 2026-12-14: *"Can we make this film as the WWII Blitzkrieg due to its speed of parts so vault can be the next theme for more deeper expose?"*)
 - **Decided:** "Revit — The Long March, Part V: Blitzkrieg", kicker `THE LONG MARCH · PART V`. Subject = the yellow ladder + family-as-BOM work (bim-ootb #3998–#4004).
   The "vault" (reading Revit's real family rules, MODELLER_MASTER §REVIT-VAULT-STUDY) becomes **Part VI**, teased at the end. The theme is SPEED and COMBINED
