@@ -309,7 +309,7 @@ resume."*)**
      segments with an off GlobalId, 28 exported as openings, 21 not exported; reader gives no UniqueId → B2a); ~~then the change-file writer in the Modeller +
      W-RVTDELTA-MAKE (Linux, no Revit)~~ BUILT bim-ootb #4051 (B6 RESULT); then the C# add-in for Revit 2025 + W-RVTDELTA-APPLY in one owner Revit session (apply, read back,
      apply again = all skipped, no duplicate).
-  2. **A0 in parallel** (§RVT-WRITEBACK-STUDY A0 set-up): decode the partition's 32-byte chunk blocks, patch the one Mark, reader diff = only
+  2. **A0 in parallel** (§RVT-WRITEBACK-STUDY A0 set-up) — ⛔ BLOCKED 2026-12-15 on the 353-byte page trailer (A0 ⛔ block; one 5-min owner test decides): decode the partition's 32-byte chunk blocks, patch the one Mark, reader diff = only
      that Mark; then the same owner Revit session opens it (audit clean?). Stop at the first refusal and report why.
   3. **Release the local instrument** (Win / macOS / Linux) + measure the live-site permission prompt + flip `?rvt=1`: opening is the other half
      of the path, already built and witnessed on Linux.
@@ -1640,6 +1640,17 @@ that still has one Revit seat), **A as a measured research track** gated exactly
 - **Next A0 step:** a probe in the local rvt-rs clone that prints the reader's own member list (offset, consumed, inflated length;
   `compression.rs` `inflate_all_members_with_limits` already computes it) → map each of the 496 one-off values to its member → pick one in a regular
   member → same-length patch → `writer::write_with_patches` → our reader diff (only that value changed) → then the owner's Revit session.
+**A0 ⛔ BLOCKED 2026-12-15 (late) — the page trailer, not the 32-byte block, is the wall.** The partition is CHECKSUM-PAGED: every 65,249 stored
+bytes = 64,896 payload + a **353-byte trailer** (rvt-rs `compression.rs` `REVIT_STORED_PAGE_BYTES`, after Discussion #112 / reviter / ODA
+`PagedStreamImplReader<…, 65249>`); this file: 1,464 full pages + 38,126. That trailer is exactly the 353 bytes inside every "irregular" member
+above (18,284 − 17,931 = 353): a member that crosses a page boundary carries one. **rvt-rs's own writer refuses** any patch whose stream spans a page:
+"Revit ends each page of this stream with a 353-byte checksum rvt-rs cannot compute" (`writer.rs:188-215`). Measured here: the trailer holds no
+CRC32 / Adler-32 / MD5 / SHA-1 / SHA-256 of its payload (0 of 40 pages, both byte orders), and its bytes look random (185–204 distinct of 353, as
+random bytes give): an error-correcting code is likely [?]. So Route A cannot write ANY element data (all of it lives in multi-page streams) until
+that trailer is computed. **The one cheap, decisive test for the owner's Revit session (~5 min, on a COPY):** change one payload byte of one page,
+leave its trailer, open in Revit: (a) opens showing the change → the trailer is not checked, A0 proceeds; (b) opens with the byte silently put
+back → it is an ECC that Revit uses to repair, our edit would be undone; (c) refuses / audit error → the trailer must be computed (research,
+upstream). Route B is unaffected and stays the critical path.
 **Nothing built.** Next on the owner's go: B's spec (change-file format + add-in scope), and the A0 experiment (needs one Revit session on the
 Windows partition, ~30–45 min of the owner's time).
 
