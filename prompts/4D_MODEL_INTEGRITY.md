@@ -6142,3 +6142,12 @@ majority, or the population is under 5 items (too few to decide a rung on: repor
   Q.9R.1's "pipeline side" is now this DB, run read-only through the same runner and the same code key (`5ebfbc4fda77`, origin/main `ec2784c84`); everything else in Q.9R.0-Q.9R.7 is unchanged, including the frame rule (a per-set shift; a failing residual is INCONCLUSIVE, not refitted with a rotation).
 - **Reporting rule added (population is no longer ~1).** The hanging items are two populations with different meanings and are reported SEPARATELY and together: **midair** (`midairAudit` guid: the elected support is not finished when the element starts) and
   **noElected** (`designatedSupport` elected none: no contact the judge accepts). The headline is the union; neither is dropped into the other.
+
+### Q.9R.9 AMENDMENT 2026-12-16 (second; made on seeing the frame check's output, BEFORE any classification of a valid run)
+- **Seen:** on the corrected twin, join A (GlobalId) and join B (ElementId in the name) both reach 433 of 433 beams + columns and agree on 433 of 433. The shift-only frame fits the 244 columns tightly (architecture 117 of 117 within 0.10 m, p50 0.1 mm;
+  structure 127 of 127 within 0.093 m) and FAILS on the 189 beams (p90 0.82 m, max 1.72 m): the record's `m_location` of a beam is not the centre of the IFC body (the IFC beam is trimmed at the column faces; the record keeps the untrimmed line). That is
+  a difference in what is measured, not a wrong join, and it showed because the frame was fitted over beams + columns together.
+- **Rule change (frame + geometry gate only; classification rules Q.9R.5 untouched):** (1) the shift is fitted on COLUMNS only (centre = location, no trimming); the INCONCLUSIVE rule on a residual p90 above 0.10 m applies to the columns' residual.
+  (2) a column's geometry gate stays the 0.10 m centre distance. (3) a beam's geometry gate is "the midpoint of the record's centre line, after the shift, lies inside the DB element's XY box widened by 0.10 m, and the line's Z lies inside its Z box widened by 0.10 m";
+  for beams the identity (A and B agreeing) carries the join and this gate is a sanity check only. (4) The mis-join control is reported per class; its pass/fail verdict is taken from the columns (where the gate has power), and the beam line is printed with the count that still passes
+  so the reader sees how weak that gate is.

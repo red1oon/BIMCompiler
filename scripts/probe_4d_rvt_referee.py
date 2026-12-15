@@ -143,7 +143,7 @@ frame = {}
 for label, S in sets.items():
     dx, dy, dz = [], [], []
     for it, best in rows:
-        if best is None or best[0] != label: continue
+        if best is None or best[0] != label or it['cls'] != 'IfcColumn': continue     # spec Q.9R.9: the shift is fitted on COLUMNS only (a beam's record location is the untrimmed line, not the trimmed body)
         _, A, B = best
         rid = A if A is not None and (B is None or A == B) else (B if B is not None and A is None else None)
         if rid is None: continue
@@ -173,8 +173,15 @@ def resolve(it, best, label_hint=None, force_rid=None):
     f = frame[label]
     if f is None or val(r, 'm_locationX') is None: return label, None, 'no-geometry'
     cx, cy, _ = dbc(it)
-    d = math.hypot(cx - (val(r, 'm_locationX') * FT + f[0]), cy - (val(r, 'm_locationY') * FT + f[1]))
-    if d > a.geom_tol_m: return label, None, 'geometry'
+    if it['cls'] == 'IfcColumn':
+        d = math.hypot(cx - (val(r, 'm_locationX') * FT + f[0]), cy - (val(r, 'm_locationY') * FT + f[1]))
+        if d > a.geom_tol_m: return label, None, 'geometry'
+    else:                                                  # spec Q.9R.9 (3): midpoint of the record's centre line inside the DB box widened by the tolerance
+        if val(r, 'm_beam_line_start_x') is None: return label, None, 'no-geometry'
+        t = a.geom_tol_m
+        mx = (val(r, 'm_beam_line_start_x') + val(r, 'm_beam_line_end_x')) / 2 * FT + f[0]; my = (val(r, 'm_beam_line_start_y') + val(r, 'm_beam_line_end_y')) / 2 * FT + f[1]
+        mz = (val(r, 'm_beam_line_start_z') + val(r, 'm_beam_line_end_z')) / 2 * FT + f[2]
+        if not (it['x0'] - t <= mx <= it['x1'] + t and it['y0'] - t <= my <= it['y1'] + t and it['bz'] - t <= mz <= it['tz'] + t): return label, None, 'geometry'
     return label, rid, None
 
 # ── .rvt supports (spec Q.9R.5) — pure dump coordinates (feet) ───────────────────────────────────────────
@@ -330,16 +337,17 @@ def misjoin_control(pop_items, tag):
         n += 1
         nr = next_rid(label, rid, class_of[it['cls']])
         r0, r1 = sets[label]['recs'][rid], sets[label]['recs'][nr]
-        close = math.hypot(val(r0, 'm_locationX') - val(r1, 'm_locationX'), val(r0, 'm_locationY') - val(r1, 'm_locationY')) * FT <= a.geom_tol_m
+        close = it['cls'] == 'IfcColumn' and math.hypot(val(r0, 'm_locationX') - val(r1, 'm_locationX'), val(r0, 'm_locationY') - val(r1, 'm_locationY')) * FT <= a.geom_tol_m
         l2, rid2, why2 = resolve(it, best_of[it['guid']], force_rid=nr)
         if why2 == 'geometry': notj += 1
         elif rid2 is not None: still += 1; near += close
     say('§RVT_REF_SELFCHECK_MISJOIN %s deliberately-wrong-record: items=%d NOT-JOINED(geometry)=%d still-joined=%d (of which the wrong record is itself within %.2f m: %d)  %s' % (
         tag, n, notj, still, a.geom_tol_m, near, 'OK' if n and (still - near) <= 0.10 * n else ('VACUOUS' if not n else 'WRONG — the geometry check does not reject a wrong record')))
     return n, still - near
-misjoin_control(hanging, 'hanging')
-n_all, bad_all = misjoin_control(items, 'all beams+columns')
-if n_all and bad_all > 0.10 * n_all: say('§RVT_REF_VERDICT INCONCLUSIVE mis-join control failed'); sys.exit(3)
+misjoin_control(hanging, 'hanging beams+columns')
+n_c, bad_c = misjoin_control([i for i in items if i['cls'] == 'IfcColumn'], 'all columns (the verdict class, spec Q.9R.9)')
+misjoin_control([i for i in items if i['cls'] == 'IfcBeam'], 'all beams (identity carries the join; gate is a sanity check)')
+if n_c and bad_c > 0.10 * n_c: say('§RVT_REF_VERDICT INCONCLUSIVE mis-join control failed on columns'); sys.exit(3)
 say('§RVT_REF_SELFCHECK_JOIN A-vs-B on beams+columns: both=%d agree=%d disagree=%d' % (nBoth, nAgree, join_disagree))
 
 # (b) rule positive control: the same rules on EVERY joined column and beam
