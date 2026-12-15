@@ -1,0 +1,48 @@
+§CHK_FILM ~/Videos/Revit_The_Long_March_Part_VII_EN_v1_2026-12-15.mp4 dur=136.542000s size=16407016
+§CHK_HOLD OK   beat=7 still=2.20s last_stage=2.00s
+§CHK_HOLD OK   beat=9 still=2.00s last_stage=2.00s
+§CHK_HOLDS_VERDICT PASS judged=19 under_2s=[]
+§K2 OK   run 68.29-73.84 keys=62 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -17.4 dB (gap 162.6) | film peak -11.5 dBFS
+§K2_VERDICT PASS runs=1 bad=0 mean_key_peak=-11.5 dBFS
+§CHK_DECODE errors=0
+§CHK_BLACK none
+§CHK_SILENCE OK   0.00-8.02s (8.02s) opening
+§CHK_SILENCE OK   120.14-136.56s (16.41s) credits (the silence before them <= 2.0 s)
+§CHK_SILENCE_VERDICT PASS runs>2s=2 outside_opening_and_credits=0
+§CHK_FIT OK   beat=1 kind=still content_h_frac=0.837
+§CHK_FIT OK   beat=2 kind=still content_h_frac=0.833
+§CHK_FIT OK   beat=3 kind=still content_h_frac=0.841
+§CHK_FIT OK   beat=4 kind=still content_h_frac=0.841
+§CHK_FIT OK   beat=5 kind=still content_h_frac=0.837
+§CHK_FIT OK   beat=6 kind=still content_h_frac=0.833
+§CHK_FIT OK   beat=7 kind=still content_h_frac=0.863
+§CHK_FIT OK   beat=8 kind=split content_h_frac=0.819
+§CHK_FIT OK   beat=9 kind=still content_h_frac=0.867
+§CHK_FIT OK   beat=10 kind=still content_h_frac=0.833
+§CHK_FIT OK   beat=11 kind=still content_h_frac=0.837
+§CHK_FIT OK   beat=12 kind=still content_h_frac=0.837
+§CHK_FIT OK   beat=13 kind=card_ledger content_h_frac=0.841
+§CHK_FIT OK   beat=14 kind=card_credit content_h_frac=0.763
+§CHK_FIT_VERDICT PASS judged=14 below_60pct=[]
+§FILM_ASR FOUND beat=1 "only one key" at 11.82s slot=6.00-14.08 | heard: every revit model is a vault your own work goes in and only one key opens it
+§FILM_ASR FOUND beat=2 "family rules" at 16.70s slot=14.08-21.58 | heard: an outside review said the vault holds the family rules we checked a clean room reader already walks them
+§FILM_ASR FOUND beat=3 "eight files of eight|8 files of 8" at 31.54s slot=21.58-33.42 | heard: a revit file up to 160 mb opens right in the browser tab nothing uploaded its ifc equals the native readers 8 files of 8
+§FILM_ASR FOUND beat=4 "four gigabyte wall|4 gigabyte wall" at 36.86s slot=33.42-38.92 | heard: a 1 1 gigabyte model hits the browser's 4 gigabyte wall
+§FILM_ASR FOUND beat=5 "local instrument" at 42.16s slot=38.92-51.54 | heard: so the insider waits inside a small local instrument the page carries on by itself 108 seconds and the tab stays at 1 4 gigabytes
+§FILM_ASR FOUND beat=6 "rail and panel" at 54.02s slot=51.54-59.79 | heard: inside every door's frame rail and panel widths the ifc export leaves them behind the reader sees them
+§FILM_ASR FOUND beat=7 "check bytes" at 62.77s slot=59.79-67.42 | heard: but every page carries 353 check bytes change one byte and the seal breaks
+§FILM_ASR FOUND beat=8 "ordinary pages" at 83.64s slot=67.42-89.25 | heard: the crew had cracked the seal before us rvtio then revider we wrote the seal again ourselves and matched revit on 9 662 ordinary pages of 9 662
+§FILM_ASR FOUND beat=9 "catches it" at 92.01s slot=89.25-95.75 | heard: the tamper test flip one bit and the check catches it every time six of six
+§FILM_ASR FOUND beat=10 "our first exit" at 95.75s slot=95.75-103.12 | heard: our first exit our own check said yes the crew's check said no the records had a check we had not seen
+§FILM_ASR FOUND beat=11 "checked twice" at 104.17s slot=103.12-108.54 | heard: fixed and checked twice by our code and by theirs both say yes
+§FILM_ASR FOUND beat=12 "front door" at 111.74s slot=108.54-114.04 | heard: one value written back into the vault out the front door and nothing broken
+§FILM_ASR FOUND beat=13 "not claimed" at 115.14s slot=114.04-121.54 | heard: and what we have not claimed one text value only and revit itself has not yet opened it
+§FILM_ASR_VERDICT PASS 13/13 key phrases inside their beats
+§CHK_FLICKER frames=3277 runs=0 []
+§CHK_FLICKER_VERDICT PASS
+§CHK_SOURCE_VERDICT PASS stills=14 at the storyboard times, no excluded frame (['108.8', '32.8', '35.3', '44.7', '128.2', '64.9', '78.6', '88.9', '101.8', '117.0', '107.3', '121.2', '118.9', '129.6'])
+§CHK_TERM_VERDICT PASS recorded_lines=11 drawn_lines=11 no_path_or_name_in_output=True
+§CHK_PRIVACY_NAMES runtime_file_stems=8 (RVT_DIR set)
+§CHK_PRIVACY files=35 hits=[]
+§CHK_PRIVACY_VERDICT PASS
+§CHK_SHEET ~/.cache/film_long_march/work_p7/contact_sheet.png frames=15

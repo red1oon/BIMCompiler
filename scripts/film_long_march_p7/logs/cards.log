@@ -1,0 +1,14 @@
+§CARD green texts=1 overflow=0 overlap=[]
+§CARD seal1 texts=5 overflow=0 overlap=[]
+§CARD seal2 texts=6 overflow=0 overlap=[]
+§CARD seal3 texts=9 overflow=0 overlap=[]
+§CARD tamper1 texts=4 overflow=0 overlap=[]
+§CARD tamper2 texts=5 overflow=0 overlap=[]
+§CARD tamper3 texts=8 overflow=0 overlap=[]
+§CARD dialog texts=2 overflow=0 overlap=[]
+§CARD title texts=2 overflow=0 overlap=[]
+§CARD ledger texts=8 overflow=0 overlap=[]
+§CARD credit texts=6 overflow=0 overlap=[]
+§PANEL_OVERFLOW none
+§DIAG_TEXT_OVERLAP none
+§CARDS_VERDICT PASS

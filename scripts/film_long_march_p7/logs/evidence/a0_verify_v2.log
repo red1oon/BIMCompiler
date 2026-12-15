@@ -1,0 +1,6 @@
+§EVID_A0V2 PASS V1 PAGES | 78 of 78 paged streams verify; bad=[]
+§EVID_A0V2 PASS V2 OTHERS | streams changed=['Partitions/266'] of 83
+§EVID_A0V2 PASS V4 MEMBERS | members 6537 (source 6537), CRC32+ISIZE right 6537
+§EVID_A0V2 PASS V3 ONLY-THE-VALUE | inflated 560222986 bytes (source 560222986), bytes differing=4, all inside the planned ranges=True ranges=[(27995681, 27995693), (27995178, 27995182)]
+§EVID_A0V2 PASS V5 READER | elements 1948 (source 1948), differing ids=['423'] (planned 423), new value read back=True
+§EVID_A0V2 §W_RVT_A0_VERDICT PASS fail=0

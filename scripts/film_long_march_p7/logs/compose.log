@@ -1,0 +1,35 @@
+§CUT beat=0 kind=card_green start=0.000 D=6.000 keys=0 voice=None still=
+§VOICE_AT beat=1 start=8.00 dur=5.28 end=13.28 (beat 6.00+2.00)
+§CUT beat=1 kind=still start=6.000 D=8.083 keys=0 voice=5.278 still=1
+§VOICE_AT beat=2 start=14.68 dur=6.09 end=20.77 (beat 14.08+0.60)
+§CUT beat=2 kind=still start=14.083 D=7.500 keys=0 voice=6.09 still=2
+§VOICE_AT beat=3 start=22.18 dur=10.41 end=32.60 (beat 21.58+0.60)
+§CUT beat=3 kind=still start=21.583 D=11.833 keys=0 voice=10.413 still=3
+§VOICE_AT beat=4 start=34.02 dur=3.89 end=37.90 (beat 33.42+0.60)
+§CUT beat=4 kind=still start=33.417 D=5.500 keys=0 voice=3.888 still=4
+§VOICE_AT beat=5 start=39.52 dur=11.22 end=50.74 (beat 38.92+0.60)
+§CUT beat=5 kind=still start=38.917 D=12.625 keys=0 voice=11.222 still=5
+§VOICE_AT beat=6 start=52.14 dur=6.86 end=59.00 (beat 51.54+0.60)
+§CUT beat=6 kind=still start=51.542 D=8.250 keys=0 voice=6.86 still=6
+§STAGES beat=7 still 0-2.20s dissolve to seal card 2.20-2.70s, stage2 at 3.10s (voice word), stage3 at 5.64s, held 2.00s
+§VOICE_AT beat=7 start=60.39 dur=6.01 end=66.40 (beat 59.79+0.60)
+§CUT beat=7 kind=still start=59.792 D=7.625 keys=0 voice=6.009 still=7
+§TERM_REPLAY typed 61 chars 0.87-5.82s, return at 6.32s, output lines 11 at 8.48-15.80s (real run 36.7s replayed x4), voice 6.82-20.64s, D=21.84s
+§VOICE_AT beat=8 start=74.24 dur=13.81 end=88.05 (beat 67.42+6.82)
+§CUT beat=8 kind=split start=67.417 D=21.833 keys=62 voice=13.815 still=8
+§STAGES beat=9 still 0-2.00s dissolve to tamper card 2.00-2.50s, stage2 at 2.90s (voice word), stage3 at 4.50s, held 2.00s
+§VOICE_AT beat=9 start=89.85 dur=4.71 end=94.56 (beat 89.25+0.60)
+§CUT beat=9 kind=still start=89.250 D=6.500 keys=0 voice=4.707 still=9
+§VOICE_AT beat=10 start=96.35 dur=5.97 end=102.32 (beat 95.75+0.60)
+§CUT beat=10 kind=still start=95.750 D=7.375 keys=0 voice=5.969 still=10
+§VOICE_AT beat=11 start=103.72 dur=4.01 end=107.73 (beat 103.12+0.60)
+§CUT beat=11 kind=still start=103.125 D=5.417 keys=0 voice=4.007 still=11
+§VOICE_AT beat=12 start=109.14 dur=4.08 end=113.22 (beat 108.54+0.60)
+§CUT beat=12 kind=still start=108.542 D=5.500 keys=0 voice=4.08 still=12
+§VOICE_AT beat=13 start=114.64 dur=5.51 end=120.15 (beat 114.04+0.60)
+§CUT beat=13 kind=card_ledger start=114.042 D=7.500 keys=0 voice=5.513 still=13
+§CUT beat=14 kind=card_credit start=121.542 D=15.000 keys=0 voice=None still=14
+§FILM_LEN 136.542s beats=15
+§KEYS typed=61 of 61 returns=1 of 1 track_s=136.542 film_s=136.542 peak_before_scale=1.441 | §KEYS_VERDICT PASS
+§SUBS lines=13 file=~/.cache/film_long_march/work_p7/film.ass
+§MIX out=~/Videos/Revit_The_Long_March_Part_VII_EN_v1_2026-12-15.mp4 voice_only=~/.cache/film_long_march/work_p7/voice_only.mp4 T=136.542

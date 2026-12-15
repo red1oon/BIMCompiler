@@ -1,0 +1,16 @@
+§CUES beats=15 voiced=13 cut=[] verdicts={'VERIFY': True, 'RED': True, 'CODEC': True, 'CONST': True, 'OPEN': True, 'WALL': True, 'HELPER': True, 'A0': True}
+§CUE 0 card_green |  | proof: the owner's line (storyboard row 0); our own green card, the trailer's rating layout NOT copied
+§CUE 1 still | M: Every Revit model is a vault. Your own work goes in, and only one key opens it. | proof: framing
+§CUE 2 still | F: An outside review said the vault holds the family rules. We checked: a clean-room reader already walks them. | proof: §RVT-PARAM-CENSUS (MODELLER_MASTER)
+§CUE 3 still | M: A Revit file up to one hundred and sixty megabytes opens right in the browser tab. Nothing uploaded. Its IFC equals the native reader's, eight files of eight. | proof: logs/evidence/wasm_parity.log (§RVT_WASM_PARITY EQUAL x8, max file_mb)
+§CUE 4 still | F: A one point one gigabyte model hits the browser's four gigabyte wall. | proof: logs/evidence/wasm_parity.log (file_mb=1099 no output) + vault.log (dialog=true continue=false)
+§CUE 5 still | M: So the insider waits inside: a small local instrument. The page carries on by itself. One hundred and eight seconds, and the tab stays at one point four gigabytes. | proof: logs/evidence/vault.log (secs=107.7 tab_peak_mb=1423)
+§CUE 6 still | F: Inside: every door's frame, rail and panel widths. The IFC export leaves them behind. The reader sees them. | proof: §RVT-PARAM-CENSUS (reading only; resizing NOT built)
+§CUE 7 still | M: But every page carries three hundred and fifty-three check bytes. Change one byte, and the seal breaks. | proof: facts.py CONST (page codec constants)
+§CUE 8 split | F: The crew had cracked the seal before us: RvtIO, then reviter. We wrote the seal again ourselves, and matched Revit on nine thousand six hundred and sixty-two ordinary pages of nine thousand six hundred and sixty-two. | proof: logs/term_run.log (real run) + logs/page_codec.log (full=9663 equal=9662, the one miss a last page)
+§CUE 9 still | M: The tamper test: flip one bit, and the check catches it. Every time: six of six. | proof: logs/term_run.log §RVT_PAGES_RED
+§CUE 10 still | F: Our first exit: our own checks said yes. The crew's check said no: the records had a check we had not seen. | proof: MODELLER_MASTER §RVT-PAGE-HANDLER (RvtIO save-as --check on A0 v1: REFUSED, Adler-32 channel 102) — recorded, not re-run
+§CUE 11 still | M: Fixed, and checked twice, by our code and by theirs. Both say yes. | proof: logs/evidence/a0_verify_v2.log (5 PASS) + MODELLER_MASTER (RvtIO accepted v2, recorded)
+§CUE 12 still | F: One value, written back into the vault. Out the front door, and nothing broken. | proof: logs/evidence/a0_verify_v2.log (V5: one element differs of 1,948; V2: one stream changed of 83)
+§CUE 13 card_ledger | M: And what we have not claimed: one text value only, and Revit itself has not yet opened it. | proof: MODELLER_MASTER §RVT-PAGE-HANDLER "Not claimed"
+§CUE 14 card_credit |  | proof: storyboard row 14 + the five conditions

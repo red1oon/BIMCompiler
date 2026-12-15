@@ -1,0 +1,16 @@
+§FRAME_BOX content x 64..1598 y 30..688 = 1534x658 (per frame boxes: [(59, 27, 1601, 692)])
+§FRAME beat=1 t=108.8s size=1534x658 sha256=019ecb289dffbab3
+§FRAME beat=2 t=32.8s size=1534x658 sha256=9ee7c102c7865007
+§FRAME beat=3 t=35.3s size=1534x658 sha256=4e32216ad83944a8
+§FRAME beat=4 t=44.7s size=1534x658 sha256=76f6a85affdbed6c
+§FRAME beat=5 t=128.2s size=1534x658 sha256=16b3e0db6350fb0e
+§FRAME beat=6 t=64.9s size=1534x658 sha256=e01c539303d68e64
+§FRAME beat=7 t=78.6s size=1534x658 sha256=f5f199daa53fab56
+§FRAME beat=8 t=88.9s size=1534x658 sha256=e19255f1861b198e
+§FRAME beat=9 t=101.8s size=1534x658 sha256=08767ede8537ab85
+§FRAME beat=10 t=117.0s size=1534x658 sha256=84212f96dc7ef03f
+§FRAME beat=11 t=107.3s size=1534x658 sha256=4d84a329421346b0
+§FRAME beat=12 t=121.2s size=1534x658 sha256=4d2906de2053500e
+§FRAME beat=13 t=118.9s size=1534x658 sha256=9ee7cbc35276e601
+§FRAME beat=14 t=129.6s size=1534x658 sha256=99f5cfaa0ba3ca84
+§FRAMES_VERDICT PASS stills=14 excluded_clear=True

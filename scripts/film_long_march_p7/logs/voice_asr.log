@@ -1,0 +1,40 @@
+§VOICE_ASR_TURN card=1.0 M
+  said : Every Revit model is a vault. Your own work goes in, and only one key opens it.
+  heard: Every Revit model is a vault. Your own work goes in and only one key opens it.
+§VOICE_ASR_TURN card=2.0 F
+  said : An outside review said the vault holds the family rules. We checked: a clean-room reader already walks them.
+  heard: An outside review said the vault holds the family rules. We checked. A clean room reader already walks them.
+§VOICE_ASR_TURN card=3.0 M
+  said : A Revit file up to one hundred and sixty megabytes opens right in the browser tab. Nothing uploaded. Its IFC equals the native reader's, eight files of eight.
+  heard: A Revit file up to 160 MB opens right in the browser tab. Nothing uploaded. Its IFC equals the native readers, 8 files of 8.
+§VOICE_ASR_TURN card=4.0 F
+  said : A one point one gigabyte model hits the browser's four gigabyte wall.
+  heard: A 1.1 gigabyte model hits the browser's 4 gigabyte wall.
+§VOICE_ASR_TURN card=5.0 M
+  said : So the insider waits inside: a small local instrument. The page carries on by itself. One hundred and eight seconds, and the tab stays at one point four gigabytes.
+  heard: So the insider waits inside, a small local instrument. The page carries on by itself, 108 seconds, and the tab stays at 1.4 gigabytes.
+§VOICE_ASR_TURN card=6.0 F
+  said : Inside: every door's frame, rail and panel widths. The IFC export leaves them behind. The reader sees them.
+  heard: Inside every door's frame, rail and panel widths, the IFC export leaves them behind. The reader sees them.
+§VOICE_ASR_TURN card=7.0 M
+  said : But every page carries three hundred and fifty-three check bytes. Change one byte, and the seal breaks.
+  heard: but every page carries 353 check bytes. Change one byte and the seal breaks.
+§VOICE_ASR_TURN card=8.0 F
+  said : The crew had cracked the seal before us: RvtIO, then reviter. We wrote the seal again ourselves, and matched Revit on nine thousand six hundred and sixty-two ordinary pages of nine thousand six hundred and sixty-two.
+  heard: The crew had cracked the seal before us, R-V-T-I-O, then Revider. We wrote the seal again ourselves and matched Revit on 9,662 ordinary pages of 9,662.
+§VOICE_ASR_TURN card=9.0 M
+  said : The tamper test: flip one bit, and the check catches it. Every time: six of six.
+  heard: The tamper test, flip one bit and the check catches it, every time six of six.
+§VOICE_ASR_TURN card=10.0 F
+  said : Our first exit: our own checks said yes. The crew's check said no: the records had a check we had not seen.
+  heard: Our first exit, our own check said yes. The crew's check said no. The records had a check we had not seen.
+§VOICE_ASR_TURN card=11.0 M
+  said : Fixed, and checked twice, by our code and by theirs. Both say yes.
+  heard: Fixed and checked twice by our code and by theirs. Both say yes.
+§VOICE_ASR_TURN card=12.0 F
+  said : One value, written back into the vault. Out the front door, and nothing broken.
+  heard: One value written back into the vault, out the front door and nothing broken.
+§VOICE_ASR_TURN card=13.0 M
+  said : And what we have not claimed: one text value only, and Revit itself has not yet opened it.
+  heard: and what we have not claimed. One text value only and Revit itself has not yet opened it.
+§VOICE_WORDS cards=13 words=244

@@ -1,0 +1,9 @@
+§EVID_WASM §RVT_WASM_PARITY file_mb=30 entities_wasm=25632 entities_native=25632 types=59 differing=0 → EQUAL
+§EVID_WASM §RVT_WASM_PARITY file_mb=50 entities_wasm=52085 entities_native=52085 types=54 differing=0 → EQUAL
+§EVID_WASM §RVT_WASM_PARITY file_mb=52 entities_wasm=6270 entities_native=6270 types=58 differing=0 → EQUAL
+§EVID_WASM §RVT_WASM_PARITY file_mb=59 entities_wasm=81357 entities_native=81357 types=59 differing=0 → EQUAL
+§EVID_WASM §RVT_WASM_PARITY file_mb=69 entities_wasm=75264 entities_native=75264 types=62 differing=0 → EQUAL
+§EVID_WASM §RVT_WASM_PARITY file_mb=118 entities_wasm=85797 entities_native=85797 types=101 differing=0 → EQUAL
+§EVID_WASM §RVT_WASM_PARITY file_mb=119 entities_wasm=113840 entities_native=113840 types=66 differing=0 → EQUAL
+§EVID_WASM §RVT_WASM_PARITY file_mb=160 entities_wasm=221137 entities_native=221137 types=74 differing=0 → EQUAL
+§EVID_WASM §RVT_WASM_PARITY file_mb=1099 INCONCLUSIVE (no WASM output)
