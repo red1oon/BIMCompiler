@@ -161,6 +161,17 @@ the parallel to look for → narration draft → evidence):
 | 12 | walking out the front door | F: "One value, written back into the vault. Out the front door, and nothing broken." | §RVT-PAGE-HANDLER RESULT |
 | 13 | — our ledger card | M: "What we have not claimed: one text value only, and Revit itself has not yet opened it." | the honest ledger |
 | 14 | — credit + disclaimer card | "Stills from the Inside Man (2006) trailer © Universal Pictures, used for parody and commentary. No connection with or endorsement by the film's makers or cast. Page code: RvtIO (MIT, mahach666); reviter." | conditions |
+**FRAMES PICKED 2026-12-15** (source `~/.cache/film_vault/trailer.mp4`: the owner's phone screen-recording of the official trailer on flicks.com.au,
+720 × 1602, 138.6 s, picture rotated: upright = ffmpeg `transpose=2`; 65 scene changes; contact sheets `~/.cache/film_vault/sheet_*.png`,
+`pick_sheet.png`). One still per beat, picked for its parallel (not strict play order), times in the source:
+0 → OUR green card (the trailer's 3.8 s "The following preview…" card is the cue; its MPA layout / rating box NOT copied) · 1 → 108.8 s (close-up to
+camera) · 2 → 32.8 s (overhead of the block) · 3 → 35.3 s (at the front entrance) · 4 → 44.7 s (masked, steel walls) · 5 → 128.2 s (hooded figure)
+· 6 → 64.9 s (chairman and the lady) · 7 → 78.6 s (detective, watchful) · 8 → 88.9 s (whiteboard room) · 9 → 101.8 s (detective faces the masked
+robber) · 10 → 117.0 s (smoky corridor) · 11 → 107.3 s (the round vault door, open) · 12 → 121.2 s (the bank's front doors) · 13 → 118.9 s (robber
+seated, calm) · 14 → 129.6 s (detective at the door).
+**Excluded on purpose:** 54.8 s (a gun), 40.4 s (hostages undressed), 99.2 / 100.5 s (smoke chaos), any frame with the phone player's overlay.
+**Split-screen codec run (beat 8):** the terminal must show NO private path or name: run `w_rvt_pages_verify.py` through a variable (`$SET1`)
+so only `file#0…7` and counts appear.
 **Guardrails (unchanged):** nothing suggests wrongdoing by Autodesk or any person; "the vault" = the user's own file; the box holds technical rules only;
 no film lines quoted; the owner's line is the only nod in words. **Open:** the trailer file must reach this machine (Drive link sharing, or
 `~/Videos/`); then frames are picked, this table gets the frame times, and ONE fresh builder builds it (PLAYBOOK D + the split-screen house rule).
