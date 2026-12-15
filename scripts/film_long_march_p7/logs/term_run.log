@@ -1,0 +1,14 @@
+§TERM_SET files=8
+§TERM_RUN rc=0 real_seconds=36.743 lines=11 first_line_at=7.448
+§TERM_LINE t=7.45 §RVT_PAGES_VERIFY file#0 streams=77 {'valid': 77} first_not_valid=[]
+§TERM_LINE t=14.42 §RVT_PAGES_VERIFY file#1 streams=78 {'valid': 78} first_not_valid=[]
+§TERM_LINE t=18.50 §RVT_PAGES_VERIFY file#2 streams=30 {'valid': 30} first_not_valid=[]
+§TERM_LINE t=20.27 §RVT_PAGES_VERIFY file#3 streams=14 {'valid': 14} first_not_valid=[]
+§TERM_LINE t=23.77 §RVT_PAGES_VERIFY file#4 streams=12 {'valid': 12} first_not_valid=[]
+§TERM_LINE t=26.84 §RVT_PAGES_VERIFY file#5 streams=10 {'valid': 10} first_not_valid=[]
+§TERM_LINE t=29.80 §RVT_PAGES_VERIFY file#6 streams=19 {'valid': 19} first_not_valid=[]
+§TERM_LINE t=36.73 §RVT_PAGES_VERIFY file#7 streams=183 {'valid': 183} first_not_valid=[]
+§TERM_LINE t=36.73 §RVT_PAGES_VERIFY_TOTAL files=8 {'valid': 423}
+§TERM_LINE t=36.73 §RVT_PAGES_RED full 3/3 caught · last-page 3/3 caught
+§TERM_LINE t=36.73 §RVT_PAGES_VERDICT PASS
+§TERM_VERDICT PASS output_has_no_path_or_name=True

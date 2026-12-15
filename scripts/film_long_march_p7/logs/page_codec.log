@@ -1,0 +1,17 @@
+§PAGE_CODEC_VARIANT msb_first=True parity_reversed=False pages_equal=0/2
+§PAGE_CODEC_VARIANT msb_first=True parity_reversed=True pages_equal=0/2
+§PAGE_CODEC_VARIANT msb_first=False parity_reversed=False pages_equal=0/2
+§PAGE_CODEC_VARIANT msb_first=False parity_reversed=True pages_equal=2/2
+§PAGE_CODEC_FULL file=backup paged_streams=77 full_pages=1857 equal=1857 first_bad=[]
+§PAGE_CODEC_FULL file=new paged_streams=78 full_pages=1858 equal=1858 first_bad=[]
+§PAGE_CODEC_FULL file=new paged_streams=30 full_pages=1087 equal=1087 first_bad=[]
+§PAGE_CODEC_FULL file=new paged_streams=14 full_pages=474 equal=474 first_bad=[]
+§PAGE_CODEC_FULL file=new paged_streams=12 full_pages=943 equal=943 first_bad=[]
+§PAGE_CODEC_FULL file=new paged_streams=10 full_pages=828 equal=828 first_bad=[]
+§PAGE_CODEC_FULL file=new paged_streams=19 full_pages=794 equal=794 first_bad=[]
+§PAGE_CODEC_FULL file=new paged_streams=183 full_pages=1822 equal=1821 first_bad=[('Partitions/288', 3)]
+§PAGE_CODEC_VARIANT msb_first=True parity_reversed=False pages_equal=0/2
+§PAGE_CODEC_VARIANT msb_first=True parity_reversed=True pages_equal=0/2
+§PAGE_CODEC_VARIANT msb_first=False parity_reversed=False pages_equal=0/2
+§PAGE_CODEC_VARIANT msb_first=False parity_reversed=True pages_equal=2/2
+§PAGE_CODEC_RED unflipped_equal=True one_bit_flipped_equal=False → PASS (the check can say WRONG)

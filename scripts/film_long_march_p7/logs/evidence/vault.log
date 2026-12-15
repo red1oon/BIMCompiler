@@ -1,0 +1,4 @@
+§EVID_VAULT §W_RVT_VAULT_T big_mb=1099 dialog=true continue=false limit_line=true
+§EVID_VAULT §RVT_OPEN_CONVERT via=helper secs=107.7 ifc_bytes=77840279 entities=106161 types=106 measured_class_elements=2006 
+§EVID_VAULT §W_RVT_VAULT_B route=helper dialog=false parity=EQUAL import_done=true db_rows=2098 yellow=after_reload tab_peak_mb=1423 helper_peak_mb=7239 secs=115
+§EVID_VAULT §W_RVT_VAULT verdict=PASS (partial; INCONCLUSIVE: T_small,T_mid,T_ifc,I) judged=H,T_big,B
