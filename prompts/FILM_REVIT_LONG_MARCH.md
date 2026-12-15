@@ -136,6 +136,35 @@ then the vault teaser. Revit is framed as the SUPERIOR side; rows = ONLY this fi
 verdicts only GROUND TAKEN or REVIT AHEAD (with what Revit still has), never "we win". Wording from MODELLER_MASTER §VS-REVIT 2026-12-14; every Revit-side cell
 is a statement read on Autodesk's own Revit API pages (§REVIT-VAULT-STUDY table 1), or "—" where none was checked.
 
+## PART VII "Inside Man" — STORYBOARD v1 (written 2026-12-15 before any cut; owner: *"'The following parody paints the story of getting into Revit's vault well'. Ok make snap shots along its playtime while we play our audio narrative over them. You can use imagination where to find exact analogies parallels to splice into."*)
+**Form (owner's):** an opening card with the owner's line, then SNAPSHOTS (still frames) taken along the trailer's own play order, each held under one
+narration beat whose parallel it shows; our own cards / screen captures spliced between where the claim needs the real thing on screen. Credit +
+disclaimer card (the five conditions above). Voices F / M (house); highlights only; Part VI v3 lessons (fit ≥ 60 %, holds ≥ 2 s, splice for fixes).
+**Source:** the owner's copy of the official trailer (Drive, "InsideManTrailee", 130 MB mp4; on this machine only, never committed). Frame
+picking: ffmpeg scene-change detection → a contact sheet → one frame per beat, chosen by its parallel; the frame times are recorded here.
+**Claims = measured only (MODELLER_MASTER §RVT-BRIDGE / §RVT-VAULT-HELPER / §RVT-PARAM-CENSUS / §RVT-PAGE-HANDLER).** Beats, in order (frame slot →
+the parallel to look for → narration draft → evidence):
+| # | snapshot parallel (trailer) | narration (draft) | evidence |
+|---|---|---|---|
+| 0 | — black, the owner's line as a card | (silent) "The following parody paints the story of getting into Revit's vault well." | owner |
+| 1 | the robber's opening address to camera | M: "Every Revit model is a vault. Your own work goes in, and only one key opens it." | framing |
+| 2 | casing the bank / the plan on paper | F: "An outside review said the vault holds the family rules. We checked: a clean-room reader already walks them." | §RVT-PARAM-CENSUS |
+| 3 | walking in through the front doors | M: "A file under a hundred megabytes opens right in the browser tab. Nothing uploaded. Its IFC equals the native reader's, eight files of eight." | §RVT-OPEN-VIEWER |
+| 4 | a wall / a locked door | F: "A one gigabyte model hits the browser's four gigabyte wall." · card: **"Definitely cannot hide in vault. Install local instrument."** | §RVT-VAULT-HELPER |
+| 5 | the insider waiting inside | M: "So the insider waits inside: a small local instrument. The page carries on by itself. A hundred and eight seconds, and the tab stays at one point four gigabytes." | §RVT-VAULT-HELPER |
+| 6 | the safe-deposit boxes | F: "Inside: every door's frame, rail and panel widths. The IFC export leaves them behind. The reader sees them." | §RVT-PARAM-CENSUS (reading only; resizing NOT built) |
+| 7 | the detectives / the seal on the vault | M: "But every sixty-four kilobyte page carries three hundred fifty-three check bytes. Change one byte and the seal breaks." · OUR card: page → 255 lanes → 11 check bits | §RVT-PAGE-HANDLER |
+| 8 | the crew at work | F: "The crew had cracked the seal before us: RvtIO, then reviter. We wrote the seal again ourselves and matched Revit on nine thousand six hundred sixty-three pages of nine thousand six hundred sixty-three." · split screen: the codec run, real key sounds | W-RVT-PAGE-CODEC (credit on screen) |
+| 9 | a tense standoff | M: "The tamper test: flip one bit, and the check catches it. Every time." · OUR card in red | W-RVT-PAGES-VERIFY RED |
+| 10 | the plan going wrong | F: "Our first exit: our own checks said yes. The crew's check said no: a record checksum we had not seen." | RvtIO check on A0 v1 |
+| 11 | the insider never works alone | M: "Fixed, and checked twice. Ours, and theirs. Both say yes." | W-RVT-A0 5 / 5 + RvtIO accepted v2 |
+| 12 | walking out the front door | F: "One value, written back into the vault. Out the front door, and nothing broken." | §RVT-PAGE-HANDLER RESULT |
+| 13 | — our ledger card | M: "What we have not claimed: one text value only, and Revit itself has not yet opened it." | the honest ledger |
+| 14 | — credit + disclaimer card | "Stills from the Inside Man (2006) trailer © Universal Pictures, used for parody and commentary. No connection with or endorsement by the film's makers or cast. Page code: RvtIO (MIT, mahach666); reviter." | conditions |
+**Guardrails (unchanged):** nothing suggests wrongdoing by Autodesk or any person; "the vault" = the user's own file; the box holds technical rules only;
+no film lines quoted; the owner's line is the only nod in words. **Open:** the trailer file must reach this machine (Drive link sharing, or
+`~/Videos/`); then frames are picked, this table gets the frame times, and ONE fresh builder builds it (PLAYBOOK D + the split-screen house rule).
+
 ## PART V STORYBOARD v1 (written 2026-12-14 before the takes)
 **Gate (re-run on the recording machine first, `scripts/film_long_march_p5/prewit.sh`, logs in `logs/`):** W-FAMILY-BOM (FF_OLD = main's family_flex.js at
 34c041963), W-FAMILY-BOM-REPLAY (main's saved models), W-FAMILY-YELLOW node + page, W-BOM-ONE-ENGINE, W-DXF-ADD-BAY (the private marked shed sheets through
