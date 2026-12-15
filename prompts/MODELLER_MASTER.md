@@ -1763,6 +1763,33 @@ saved file back with the reader, apply again → all SKIPPED). Then the Modeller
   NumberOfSaves): mismatch → the whole file is refused. That these pairs correspond is [?] until the owner's Revit session; until then the add-in
   logs both. The per-op location check is a SANITY check: `tolerance_m: 0.1`, in a frame the add-in fits itself (median shift) from
   `frame_refs` = up to 50 unedited elements with an ElementId and a mesh body, carried in the file; the add-in reports the fit's residual.
+**B6 FIX RESULT 2026-12-15 — bim-ootb #4052:** the builder reads the live op-log; W-RVTDELTA-MAKE gained D8 UNDONE / D9 SEEDS / D10 SHAPES / D11 FRAME.
+RED: #4051's builder under the new witness = 6 FAIL + a crash (0 moves, 218 seed rows listed). New builder: Duplex 13 PASS + D7 INCONCLUSIVE; the reader IFC 14 / 14 PASS.
+### B7. The add-in: BUILD SPEC (2026-12-15, written before any code)
+**Shape (decided, coordinator): a Revit-free CORE + a thin Revit ADAPTER**, both in bim-ootb `tools/rvt-delta-addin/` (MIT):
+- `RvtDelta.Core` (net8.0, NO Revit reference): read + validate the change file; the decisions; the frame fit; the result file. It talks to the model
+  only through `IModel` { `DocumentGuid`, `DocumentIncrements`, `FileGuid`; `Find(elementId)` → { `ExportId`, `Category`, `BoxCentreM` } or null;
+  `Move(elementId, dxM, dyM, dzM)`; `Delete(elementId)`; `AppliedDeltas` (read / add); `Begin/Commit/Rollback(op)` }. Compiled AND tested on Linux.
+- `RvtDelta.Revit` (net8.0-windows, references the RevitAPI.dll / RevitAPIUI.dll of the Revit installed on that machine, copy-local off; no Autodesk
+  binary is ever downloaded or committed): an `IExternalCommand` "Apply BIM OOTB change file" + the `IModel` adapter: `ExportUtils.GetExportId`,
+  `Element.Category`, `get_BoundingBox(null)` (feet → metres), `ElementTransformUtils.MoveElement`, `Document.Delete`, one `TransactionGroup` with a
+  `Transaction` per op, the applied-delta record in extensible storage (a project-level `DataStorage`), and the document version
+  (`Document.GetDocumentVersion` [? confirm the name in the owner's Revit 2025 API]). Built only on the owner's Windows machine; README gives the steps.
+**Decisions, in order (Core):**
+1. The file fails `validate` → refuse all. `source.document_guid` / `document_increments` differ from the model's → refuse all (`file_saved_since_read`).
+   The delta's SHA-256 is already in `AppliedDeltas` → refuse all (`already_applied`): this, not the location check, makes a second apply a no-op
+   (a move smaller than the 0.1 m sanity tolerance would otherwise apply twice).
+2. Frame: for each `frame.refs` entry found by ElementId with a matching ExportId, shift_i = model centre − reader location; shift = the median per
+   axis; residual = the median distance after the shift. Fewer than 3 refs, or residual > 0.1 m → refuse all (`frame_not_established`).
+3. Per op (each its own transaction; one failure rolls back that op only): `Find` null → `skipped(missing)`; ExportId ≠ global_id → `skipped(id_mismatch)`;
+   category differs → `skipped(category_mismatch)`; for move / delete, |model centre − (expect + shift)| > tolerance → `skipped(expect_mismatch, gap)`.
+   Then apply → `applied` or `failed(message)`. Never a lookup by anything but the ElementId, never a create in place of a failed update.
+4. Result file `<model>.rvtdelta.result.json`: per op status + reason + measured gap, the frame shift / residual / refs used; on success the delta's
+   SHA-256 joins `AppliedDeltas`.
+**W-RVTDELTA-CORE (Linux, no Revit):** a fake `IModel` built from the opened reader IFC (ExportId = GlobalId, centres from the DB, shifted by a known
+vector) applies W-RVTDELTA-MAKE's file. Asserts: moves land by the summed vector, the delete happens, the frame shift recovered = the known vector;
+second apply → `already_applied`; REDs: version changed → refused all; a forged ExportId → `id_mismatch`; an element moved 0.5 m before apply →
+`expect_mismatch`; refs removed → `frame_not_established`.
 ### B5. Witnesses
 - **W-RVTDELTA-MAKE (ours, Linux, no Revit):** a scripted Modeller edit session on a .rvt-opened model produces a change file in which 100 % of ops
   target an (ElementId, GlobalId) pair present in the reader's output (B2a), 0 ops target a (b) / (c) element, every `create` in a gap category carries the flag, and the file
