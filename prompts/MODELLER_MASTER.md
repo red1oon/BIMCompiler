@@ -320,7 +320,8 @@ resume."*)**
   - **POC DONE 2026-12-15 → §RVT-BRIDGE RESULT:** in the Viewer, "Open .rvt" is a GO-candidate for architecture / structure (93 % of elements by
     id, 98 % of bodies within 100 mm); the Modeller is NO-GO (framing and conduit types missing, hosted-family storeys differ). The gate before
     any build is the in-tab memory measurement (native peak 7.4 GB on the largest file). Owner: go (2026-12-15) → **§RVT-WASM-MEM / §RVT-OPEN-VIEWER
-    RESULT**: tab reads ≤ 160 MB files with output EQUAL to native, the trial is built behind `?rvt=1` (bim-ootb #4049). ⛔ OWNER: the native converter for bigger files?
+    RESULT**: tab reads ≤ 160 MB files with output EQUAL to native, the trial is built behind `?rvt=1` (bim-ootb #4049). Owner 2026-12-15:
+    install exception for .rvt, the local helper = "the panel to open the vault", 100 MB practical tier for .rvt AND .ifc → **§RVT-VAULT-HELPER**.
   - **LATER, serious trials:** the owner will pass .rvt files from the Windows partition of this machine (read-only mount; never write to it), each with
     Revit's own IFC export made there as the oracle. Private: never committed, never named in a diff or PR.
   - **2026-12-15, owner: the POC runs on the team's local .rvt sets** (*"They are my team projects for use just not post to GitHub other than its
@@ -1475,6 +1476,42 @@ PERF BUDGET; YELLOW). Above it, the Viewer refuses .rvt with a plain message, ne
 - **Owner question open (2026-12-15):** a native "heavy" route for files above the tab gate (native read of the 1.1 GB file: 104 s, 7.4 GB, a
   78 MB IFC out). Recommended: a command-line converter the user runs (.rvt → IFC / Viewer DB), the Viewer's "too large" message pointing to it;
   not a localhost helper (server surface, install promise), not a page-spawned process (browsers forbid it).
+
+## §RVT-VAULT-HELPER — SPEC 2026-12-15 (owner: *"our no install rule is for non RVT case. This is a serious parity objective Nd install exception is warranted. So if option 2 is more user friendly then it is the panel to open the vault."*). Written before any code.
+**The rule, recorded:** "no install" holds for everything EXCEPT opening a .rvt. There, a small native helper on the user's own machine is allowed,
+because the tab cannot read big models (§RVT-WASM-MEM: a 1.1 GB file stops at the wasm32 4 GB ceiling; natively it reads in 104 s at 7.4 GB).
+The page still holds no Autodesk code and uploads nothing anywhere: the helper is the user's own process on the user's own machine.
+
+**What it is: `rvt-vault`**, one native program per OS, built from the same pinned reader (rvt-rs v0.29.0 @ 4980cbe, Apache-2.0) plus ~200 lines
+of ours. Source: bim-ootb `tools/rvt-vault/` (Rust; the second toolchain stays in that folder, nothing of it reaches the browser path).
+Decided details (coordinator, one line each; the owner switches any):
+1. **Listens on 127.0.0.1 only, port 47800** (fixed, so the page can find it; busy → it says so and exits). Never on a LAN address.
+2. **Two endpoints, nothing else:** `GET /v1/hello` → `{name, version, reader}`; `POST /v1/convert` (body = the .rvt bytes the user picked in
+   the page) → IFC4 text, plus a one-line diagnostics summary header. It never reads a path from a request, never writes a file, keeps nothing.
+3. **Origin allow-list:** the Viewer's own origins (GitHub Pages, the OCI dev site, `http://localhost:*`, `http://127.0.0.1:*`); any other
+   Origin, or none, → 403. CORS answers only those, plus `Access-Control-Allow-Private-Network: true` on the preflight.
+4. **Viewer side, the Vault dialog — SIZE TIERS (owner 2026-12-15: *"Be practical set is 100Mb since it's faster and do for IFC file import
+   too. We still non install for most long tail DIY projects. This option is for serious replacement. Mark an above browser limit with extra
+   dialog line 'Definitely cannot hide in vault. Install local instrument.'"*):**
+   | file | ≤ 100 MB | 100 MB < size ≤ browser limit | above the browser limit |
+   |---|---|---|---|
+   | .rvt (browser limit 167,362,560 B, §RVT-WASM-MEM) | the tab, no dialog | dialog: install the local instrument (faster) · **Continue in browser** | dialog + the line *"Definitely cannot hide in vault. Install local instrument."*, no browser option |
+   | .ifc (browser limit 900 MB, the existing §OPEN_IFC_WASM_RISK / §KUL009 threshold) | the existing import, no dialog | same dialog · Continue in browser | same, + the line; the browser no longer imports a PARTIAL model above it |
+   Helper already running (`/v1/hello` answers in 300 ms) → a .rvt over 100 MB goes to it with no dialog. The dialog's **Install** shows how
+   to get and start the helper, then polls `/v1/hello` every 2 s and continues by itself when it answers (the user does not pick the file
+   again). Stage 1: the helper converts .rvt only; an .ifc over 100 MB still imports in the browser after the dialog (Continue), and above
+   900 MB waits for Stage 2 (the helper writes the Viewer DB itself and serves its geometry by range requests: boxes until loaded).
+   The YELLOW per-class banner is the same either way. **The dialog stays behind `?rvt=1` until the helper ships** (coordinator: otherwise it
+   would point real users at an install that does not exist yet); the owner flips both together.
+5. **Install v1 = run one file:** the user downloads `rvt-vault` for their OS and runs it; no service, no auto-start, no updater (later, on ask).
+   Binaries are built by CI from the pinned tag; their SHA-256 is printed on the panel.
+**§ lines:** helper: `§VAULT_LISTEN port`, `§VAULT_CONVERT bytes secs ifc_bytes entities`, `§VAULT_REFUSE origin=…`; page: `§RVT_OPEN_ROUTE
+via=helper|tab|refuse`, `§VAULT_PANEL shown reason=…`.
+**Witness W-RVT-VAULT** (local, private files by env): (a) helper up, page on a localhost origin opens the 1.1 GB file → via=helper, IFC equal to
+`rvt-ifc` (entity histogram), existing import done, DB rows per class, YELLOW after reload, tab peak RSS logged; (b) wrong Origin → 403, no body
+read; (c) any other path or method → 404; (d) helper stopped → a ≤ 100 MB file opens in the tab with no dialog; 100–160 MB shows the dialog with Continue; above 160 MB shows the
+dialog with the extra line and no Continue; (e) the same three tiers for .ifc at 100 MB / 900 MB. Unknown until measured on the real site: the browser's local-network permission prompt when an https page calls 127.0.0.1 [?] —
+the first live trial records what Chrome / Edge / Firefox / Safari show.
 
 ## §EXPORT-ROUNDTRIP — SPEC DRAFT 2026-11-08 (owner's queue item 2: "export gaps"). Measure first, then finish the spec, then code
 **Issue (measured in G2, §RESUME 2026-11-07, on the private set):** a walked export held 0 `IfcBuildingStorey` (everything sat directly in the building) and none of the 3,170 routed runs (0 swept solids, 0 ports). Only 2,323 of the DB's 6,461 elements came through the seed. So what the Modeller assembles does not reach the hand-off. Writer owner: `modeller/bonsai_ifc.js`; export entry `viewer_db_export.js` / the Export menu.
