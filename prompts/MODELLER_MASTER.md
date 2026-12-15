@@ -306,8 +306,8 @@ resume."*)**
   **▶▶ CRITICAL PATH TO REVIT-USER ADOPTION (owner 2026-12-15: *"If you agree so it's a killer critical path to whole Revit user adoption."* —
   coordinator agrees: a Revit user switches only when work goes BACK to Revit intact). The next session works THIS order, ahead of the film list:
   1. **Route B build** (§RVT-ROUNDTRIP-B): ~~first measure what the 140 reader-only elements are~~ MEASURED 2026-12-15 (B3(b): all real; 91 MEP
-     segments with an off GlobalId, 28 exported as openings, 21 not exported; reader gives no UniqueId → B2a); then the change-file writer in the Modeller +
-     W-RVTDELTA-MAKE (Linux, no Revit); then the C# add-in for Revit 2025 + W-RVTDELTA-APPLY in one owner Revit session (apply, read back,
+     segments with an off GlobalId, 28 exported as openings, 21 not exported; reader gives no UniqueId → B2a); ~~then the change-file writer in the Modeller +
+     W-RVTDELTA-MAKE (Linux, no Revit)~~ BUILT bim-ootb #4051 (B6 RESULT); then the C# add-in for Revit 2025 + W-RVTDELTA-APPLY in one owner Revit session (apply, read back,
      apply again = all skipped, no duplicate).
   2. **A0 in parallel** (§RVT-WRITEBACK-STUDY A0 set-up): decode the partition's 32-byte chunk blocks, patch the one Mark, reader diff = only
      that Mark; then the same owner Revit session opens it (audit clean?). Stop at the first refusal and report why.
@@ -1719,10 +1719,16 @@ STUDY e). C#, one build per Revit year (2025 first, the team's files), loaded by
 3. **W-RVTDELTA-MAKE** (`modeller/tests/witness_rvtdelta_make.js`, Node, no browser, no Revit): opens a reader IFC through `ifc_open_db.js`,
    seeds ops for a scripted session (move a wall, move a door hosted in it with `induced:'hosted-by'`, delete a column, flex a door `GEOM_PARAM`,
    move an element whose Tag is absent), runs `build`, then asserts: every `ops[]` target's (element_id, global_id) is a pair in the opened DB; the
-   hosted rider is absent; the param op and the no-Tag element are in `not_applied_here` with their reasons; the JSON validates against
-   `modeller/rvtdelta.schema.json`. RED controls: (a) the extractor without step 1 → every op lands in `not_applied_here` (`no_element_id`) and the
+   hosted rider is absent; the param op and the no-Tag element are in `not_applied_here` with their reasons; the file passes
+   `RvtDelta.validate` (the B1 shape in code, no schema dependency). RED controls: (a) the extractor without step 1 → every op lands in `not_applied_here` (`no_element_id`) and the
    witness says so; (b) a forged op with a wrong GlobalId must FAIL the pair check. Private inputs: `RVTDELTA_IFC=<reader ifc>` only; log outside
    the repo. The public default runs on a public Revit-exported IFC (its Tags are ElementIds too) until a public .rvt fixture exists (Inside Man item 4).
+**B6 RESULT 2026-12-15 — BUILT, bim-ootb #4051 (sw v446).** `element_source_id` kept at open; `modeller/rvt_delta.js` (`build` / `validate` /
+`target`); W-RVTDELTA-MAKE: public Duplex 9 PASS + D7 INCONCLUSIVE (a Revit export has no reader box pset); a .rvt reader IFC of set 1 (log in
+`~/.cache/rvt_bridge/runs/set1/extra/`) **10 of 10 PASS** incl. D7 (225 of 1,403 opened elements have a box body, all refused as targets), RED-A
+(no kept ElementId → 0 ops, 5 listed `no_element_id`) and RED-B (forged GlobalId fails the pair check). Not on a menu yet: the add-in comes first.
+**Next (Route B):** the C# add-in for Revit 2025 + W-RVTDELTA-APPLY = one owner Revit session (apply a known file to a COPY of the .rvt, read the
+saved file back with the reader, apply again → all SKIPPED). Then the Modeller menu item "Hand back to Revit" once an add-in run is green.
 ### B5. Witnesses
 - **W-RVTDELTA-MAKE (ours, Linux, no Revit):** a scripted Modeller edit session on a .rvt-opened model produces a change file in which 100 % of ops
   target an (ElementId, GlobalId) pair present in the reader's output (B2a), 0 ops target a (b) / (c) element, every `create` in a gap category carries the flag, and the file
