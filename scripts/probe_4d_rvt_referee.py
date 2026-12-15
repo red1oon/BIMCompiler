@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# ⚠ DO NOT REMOVE — scope: READ-ONLY referee for prompts/4D_MODEL_INTEGRITY.md §Q.9 RVT REFEREE (spec §Q.9R.0-§Q.9R.7, written before this ran).
+# ⚠ DO NOT REMOVE — scope: READ-ONLY referee for prompts/4D_MODEL_INTEGRITY.md §Q.10 RVT REFEREE (spec §Q.10R.0-§Q.10R.7, written before this ran).
 # ISSUE IT PROVES OR DISPROVES: "of the 4D pipeline's hanging beams / columns, how many do the .rvt's own relations CONFIRM (truly unsupported there too),
 # CORRECT (the .rvt names a support the pipeline did not elect) or say nothing about?"  Read the log after every run: every verdict is a § line, counts only.
 # The pipeline side is NOT recomputed: it is the JSON of scripts/probe_4d_rvt_referee_pop.js (the owners' own output, §I). The .rvt side uses only stored relations
@@ -18,8 +18,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--pop', required=True); ap.add_argument('--db', required=True); ap.add_argument('--revit-ifc-dir', required=True)
 ap.add_argument('--set', action='append', required=True, help='LABEL=dump.json,reader.ifc')
 ap.add_argument('--run-json', help='persisted cache_4d_run run.json (heights of supports for the k1 gap report)')
-ap.add_argument('--geom-tol-m', type=float, default=0.10)     # spec Q.9R.3 item 3
-ap.add_argument('--zslack-ft', type=float, default=0.001)     # spec Q.9R.5: a feet float, not a band
+ap.add_argument('--geom-tol-m', type=float, default=0.10)     # spec Q.10R.3 item 3
+ap.add_argument('--zslack-ft', type=float, default=0.001)     # spec Q.10R.5: a feet float, not a band
 a = ap.parse_args()
 def say(s): print(s, flush=True)
 
@@ -36,7 +36,7 @@ hanging = [i for i in items if i['midair'] or i['noElected']]
 say('§RVT_REF_POPULATION hanging=%d (midair=%d, noElectedSupport=%d) of beams+columns=%d' % (
     len(hanging), sum(i['midair'] for i in items), sum(i['noElected'] for i in items), len(items)))
 
-# ── identity (spec Q.9R.3) ───────────────────────────────────────────────────────────────────────────────
+# ── identity (spec Q.10R.3) ───────────────────────────────────────────────────────────────────────────────
 db = sqlite3.connect('file:%s?mode=ro' % a.db, uri=True)
 dbname = {g: n for g, n in db.execute('select guid, element_name from elements_meta')}
 pat = re.compile(r"=IFC[A-Z0-9]+\('([0-9A-Za-z_$]{22})'")
@@ -70,7 +70,7 @@ def val(r, k, d=None):
 def eid(r, k):
     f = r['F'].get(k); return None if f is None else f.get('id')
 def level_pair(r):
-    """(base, top) Level ids; top = the other id of m_constraintLevelIds (spec Q.9R.5). None where the record does not name exactly two distinct."""
+    """(base, top) Level ids; top = the other id of m_constraintLevelIds (spec Q.10R.5). None where the record does not name exactly two distinct."""
     base = eid(r, 'm_levelId'); f = r['F'].get('m_constraintLevelIds'); top = None
     if f and f.get('items'):
         ids = sorted({it['id'] for it in f['items']})
@@ -146,7 +146,7 @@ frame = {}
 for label, S in sets.items():
     dx, dy, dz = [], [], []
     for it, best in rows:
-        if best is None or best[0] != label or it['cls'] != 'IfcColumn': continue     # spec Q.9R.9: the shift is fitted on COLUMNS only (a beam's record location is the untrimmed line, not the trimmed body)
+        if best is None or best[0] != label or it['cls'] != 'IfcColumn': continue     # spec Q.10R.9: the shift is fitted on COLUMNS only (a beam's record location is the untrimmed line, not the trimmed body)
         _, A, B = best
         rid = A if A is not None and (B is None or A == B) else (B if B is not None and A is None else None)
         if rid is None: continue
@@ -164,7 +164,7 @@ for label, S in sets.items():
         say('§RVT_REF_VERDICT INCONCLUSIVE frame residual p90 > tolerance for set %s — the shift-only frame does not hold' % label); sys.exit(3)
 
 def resolve(it, best, label_hint=None, force_rid=None, beam_z=True):
-    """-> (set label, record id, reason) ; reason None when JOINED (spec Q.9R.3)."""
+    """-> (set label, record id, reason) ; reason None when JOINED (spec Q.10R.3)."""
     if best is None: return None, None, 'no-dump'
     label, A, B = best; S = sets[label]
     if force_rid is not None: rid = force_rid
@@ -179,7 +179,7 @@ def resolve(it, best, label_hint=None, force_rid=None, beam_z=True):
     if it['cls'] == 'IfcColumn':
         d = math.hypot(cx - (val(r, 'm_locationX') * FT + f[0]), cy - (val(r, 'm_locationY') * FT + f[1]))
         if d > a.geom_tol_m: return label, None, 'geometry'
-    else:                                                  # spec Q.9R.9 (3): midpoint of the record's centre line inside the DB box widened by the tolerance
+    else:                                                  # spec Q.10R.9 (3): midpoint of the record's centre line inside the DB box widened by the tolerance
         if val(r, 'm_beam_line_start_x') is None: return label, None, 'no-geometry'
         t = a.geom_tol_m
         mx = (val(r, 'm_beam_line_start_x') + val(r, 'm_beam_line_end_x')) / 2 * FT + f[0]; my = (val(r, 'm_beam_line_start_y') + val(r, 'm_beam_line_end_y')) / 2 * FT + f[1]
@@ -187,7 +187,7 @@ def resolve(it, best, label_hint=None, force_rid=None, beam_z=True):
         if not (it['x0'] - t <= mx <= it['x1'] + t and it['y0'] - t <= my <= it['y1'] + t and (not beam_z or it['bz'] - t <= mz <= it['tz'] + t)): return label, None, 'geometry'
     return label, rid, None
 
-# ── .rvt supports (spec Q.9R.5) — pure dump coordinates (feet) ───────────────────────────────────────────
+# ── .rvt supports (spec Q.10R.5) — pure dump coordinates (feet) ───────────────────────────────────────────
 def rect_dist_ft(px, py, r):
     cx, cy, w, d = val(r, 'm_locationX'), val(r, 'm_locationY'), val(r, 'm_bboxWidth'), val(r, 'm_bboxDepth')
     ex, ey = max(abs(px - cx) - w / 2, 0.0), max(abs(py - cy) - d / 2, 0.0)
@@ -273,7 +273,7 @@ def beam_supports(label, rid):
             if b: [found[n].add(('b3', q['id'])) for n, _ in BUCKETS[[n for n, _ in BUCKETS].index(b):]]
     return found
 
-# ── classify (spec Q.9R.5) ──────────────────────────────────────────────────────────────────────────────
+# ── classify (spec Q.10R.5) ──────────────────────────────────────────────────────────────────────────────
 def classify_column(it, best, force_rid=None, amended=False):
     label, rid, why = resolve(it, best, force_rid=force_rid, beam_z=not amended)
     if why: return 'NOT-JOINED', why, None
@@ -308,7 +308,7 @@ def classify_beam(it, best, force_rid=None, amended=False):
 
 best_of = {it['guid']: b for it, b in rows}
 
-# ── 1. THE ANSWER (spec Q.9R.10: headline = MIDAIR; elected-none is secondary; as-registered AND amended printed side by side) ──────────
+# ── 1. THE ANSWER (spec Q.10R.10: headline = MIDAIR; elected-none is secondary; as-registered AND amended printed side by side) ──────────
 rev_file = lambda g: revit_of.get(g)
 def judge_item(it, amended):
     """-> list of (key, class, why) ; key = 'IfcColumn' or 'IfcBeam@<bucket>'."""
@@ -341,7 +341,7 @@ for name, pi in pops:
         say('§RVT_REF_CLASSES %s %s n=%d (columns=%d beams=%d) %s' % (name, 'AMENDED' if amended else 'AS-REGISTERED', len(pi), sum(i['cls'] == 'IfcColumn' for i in pi),
             sum(i['cls'] == 'IfcBeam' for i in pi), json.dumps({'%s|%s' % k: v for k, v in sorted(tg.items())})))
         for k, v in sorted(dt.items()): say('§RVT_REF_CLASS_DETAIL %s %s | %s | %s | %s : %d' % (name.split(' ')[0], 'AMENDED' if amended else 'AS-REGISTERED', k[0], k[1], k[2], v))
-# k1 gap report (spec Q.9R.10 item 2): column base minus the k1 floor's top, 3 bins
+# k1 gap report (spec Q.10R.10 item 2): column base minus the k1 floor's top, 3 bins
 if els_run:
     for name, pi in pops:
         gb = collections.Counter(); nk = 0
@@ -357,7 +357,7 @@ if els_run:
                 gb['below -50mm (floor top is ABOVE the column base: crossed, not stood on)' if gap < -0.05 else ('within +-50mm (column base on the floor top)' if gap <= 0.05 else 'above +50mm (column base is above the floor)')] += 1
         say('§RVT_REF_K1_GAP %s columns: %s' % (name, json.dumps(dict(sorted(gb.items())))))
 
-# ── 2. SELF-CHECKS (spec Q.9R.6) ────────────────────────────────────────────────────────────────────────
+# ── 2. SELF-CHECKS (spec Q.10R.6) ────────────────────────────────────────────────────────────────────────
 # (a) mis-join control: every item re-judged against the NEXT record (by ElementId) of its own class; must come out NOT-JOINED (geometry) unless the two records are within tolerance
 def next_rid(label, rid, cls):
     ids = sorted(r['id'] for r in by_class[label][cls]); k = ids.index(rid); return ids[(k + 1) % len(ids)]
@@ -377,7 +377,7 @@ def misjoin_control(pop_items, tag):
         tag, n, notj, still, a.geom_tol_m, near, 'OK' if n and (still - near) <= 0.10 * n else ('VACUOUS' if not n else 'WRONG — the geometry check does not reject a wrong record')))
     return n, still - near
 misjoin_control(hanging, 'hanging beams+columns')
-n_c, bad_c = misjoin_control([i for i in items if i['cls'] == 'IfcColumn'], 'all columns (the verdict class, spec Q.9R.9)')
+n_c, bad_c = misjoin_control([i for i in items if i['cls'] == 'IfcColumn'], 'all columns (the verdict class, spec Q.10R.9)')
 misjoin_control([i for i in items if i['cls'] == 'IfcBeam'], 'all beams (identity carries the join; gate is a sanity check)')
 if n_c and bad_c > 0.10 * n_c: say('§RVT_REF_VERDICT INCONCLUSIVE mis-join control failed on columns'); sys.exit(3)
 say('§RVT_REF_SELFCHECK_JOIN A-vs-B on beams+columns: both=%d agree=%d disagree=%d' % (nBoth, nAgree, join_disagree))
@@ -413,7 +413,7 @@ for it in items:
         agree['beam(<=50mm): .rvt names the elected support' if it['sup']['guid'] in gs else ('beam(<=50mm): .rvt names supports, not the elected one' if gs else 'beam(<=50mm): .rvt names none')] += 1
 say('§RVT_REF_PIPELINE_VS_RVT whole population %s' % json.dumps(dict(sorted(agree.items()))))
 
-# ── 3. VERDICT (spec Q.9R.7 / Q.9R.10) ─────────────────────────────────────────────────────────────────
+# ── 3. VERDICT (spec Q.10R.7 / Q.10R.10) ─────────────────────────────────────────────────────────────────
 for amended in (False, True):
     tg = tallies.get(('MIDAIR (headline)', amended))
     if not tg: continue
