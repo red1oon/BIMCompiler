@@ -309,7 +309,7 @@ resume."*)**
      segments with an off GlobalId, 28 exported as openings, 21 not exported; reader gives no UniqueId → B2a); ~~then the change-file writer in the Modeller +
      W-RVTDELTA-MAKE (Linux, no Revit)~~ BUILT bim-ootb #4051 (B6 RESULT); then the C# add-in for Revit 2025 + W-RVTDELTA-APPLY in one owner Revit session (apply, read back,
      apply again = all skipped, no duplicate).
-  2. **A0 in parallel** (§RVT-WRITEBACK-STUDY A0 set-up) — ⛔ BLOCKED 2026-12-15 on the 353-byte page trailer (A0 ⛔ block; one 5-min owner test decides): decode the partition's 32-byte chunk blocks, patch the one Mark, reader diff = only
+  2. **A0 in parallel** (§RVT-WRITEBACK-STUDY A0 set-up) — trailer UNBLOCKED by code 2026-12-15 (§RVT-PAGE-HANDLER: 9,663 / 9,663 pages re-encoded); next = last-page codes, checking re-open, then the one-value patch: decode the partition's 32-byte chunk blocks, patch the one Mark, reader diff = only
      that Mark; then the same owner Revit session opens it (audit clean?). Stop at the first refusal and report why.
   3. **Release the local instrument** (Win / macOS / Linux) + measure the live-site permission prompt + flip `?rvt=1`: opening is the other half
      of the path, already built and witnessed on Linux.
@@ -1674,6 +1674,29 @@ architecture .rvt and its Revit backup `.0001.rvt` (two consecutive saves), ever
   tiny owner-made .rvt (new project, one element, one Mark) MAY have single-page partitions [?]: then the round trip + one Revit open is a full A0.
 **Nothing built.** Next on the owner's go: B's spec (change-file format + add-in scope), and the A0 experiment (needs one Revit session on the
 Windows partition, ~30–45 min of the owner's time).
+
+## §RVT-PAGE-HANDLER — SPEC 2026-12-15 (owner: *"We have to decide such a handler then."* → *"Yes just that I wanna avoid the hassle of reporting to windows Revit and also I am away. If code can do it I think as ability to open it back must be proof it's ok."*)
+**The rule (owner's go):** ONE handler owns the page check bytes of every checksum-paged stream. It never writes a page whose check bytes it cannot
+produce, and the proof of a written .rvt is OUR OWN re-open, with no Windows Revit. To make that proof non-circular, the re-open must CHECK every
+page's check bytes with the same codec, not strip them unchecked as rvt-rs and our reader do today (a stale trailer would otherwise read back "correct").
+**The codec is now computed by code, MEASURED 2026-12-15 (W-RVT-PAGE-CODEC, `scripts/rvt_bridge/w_rvt_page_codec.py`):**
+- Source of the layout: RvtIO `PageCodec.cs` (MIT, (c) 2026 mahach666), as described in reviter `docs/rvt-writing.md` / `page-codec.ts`
+  ("353 Hamming check bytes per 64,896-byte page"). Our encoder is written from that description, not copied: the page as a little-endian bit
+  string; 519,168 payload bits + 12 zero bits = 255 interleaved lanes (bit k → lane k mod 255) of 2,036 data bits; each lane a cyclic Hamming
+  (2047, 2036) code, generator y^11 + y^9 + 1; trailer = 12 zero bits + 2,805 parity bits + 7 zero bits. Of the 4 bit-order variants, exactly one
+  reproduces Revit (data bits fed last-first, parity bits low-first).
+- **Result: 9,663 of 9,663 non-last full pages reproduced byte for byte**, on all 8 Revit 2025 files of set 1 (both saves of the architecture model:
+  1,858 / 1,858 and 1,857 / 1,857; the other six: 1,087, 474, 943, 828, 794, 1,821 of 1,822). The one miss is a stream's LAST page (that stream
+  ends exactly on a page boundary, 4 × 65,249 bytes): the last page has its own code (RvtIO: short-tail codes / odd lane count + 2 slack bytes),
+  NOT built yet. RED: one flipped payload bit → the codec disagrees with the stored trailer (the check can say WRONG).
+- **Corrections this makes:** the trailer is no longer "a checksum nobody can compute" (rvt-rs `writer.rs:188`): it is computable, and Route A is
+  unblocked for edits inside non-last pages. A ONE-page stream is NOT trailer-free (RvtIO: the last page is "a shorter code word"), so the
+  earlier "single-page escape" line below is withdrawn. Prior art to credit and to compare against before building further: RvtIO (.NET, MIT)
+  and reviter already WRITE edited .rvt files (reviter: `PROJECT_NAME` on 4 files, accepted by RvtIO's `save-as --check`).
+**Build order (code only, each spec → RED → build → witness):** (1) the last-page codes, until every page of all 8 files re-encodes;
+(2) the checking re-open (verify every page, report the first bad one); (3) A0: one value in a non-last page, same-length re-deflate, page bytes
+re-encoded, written through our own container patch; proof = the checking re-open + the element-by-element reader diff (only that value changed).
+Revit opening it stays optional evidence, never a gate (owner).
 
 ## §RVT-ROUNDTRIP-B — SPEC 2026-12-15: the change file + the Revit add-in that applies it (owner go, relaying an outside review: *"Go ahead with Route B's spec (change-file format with provenance, exact-id-only application, and a defined rule for the 7% id mismatches) and set up the A0 test"*). Written before any code.
 **Goal:** our user edits a model opened from a .rvt; a partner who has Revit receives the SAME .rvt changed by Revit itself: updated, never
