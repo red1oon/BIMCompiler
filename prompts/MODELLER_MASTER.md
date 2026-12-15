@@ -1513,6 +1513,33 @@ read; (c) any other path or method → 404; (d) helper stopped → a ≤ 100 MB 
 dialog with the extra line and no Continue; (e) the same three tiers for .ifc at 100 MB / 900 MB. Unknown until measured on the real site: the browser's local-network permission prompt when an https page calls 127.0.0.1 [?] —
 the first live trial records what Chrome / Edge / Firefox / Safari show.
 
+## §RVT-PARAM-CENSUS 2026-12-15 — do the .rvt's family parameters push the needle? (owner: "Yes if it pushes the needle on our Revit quest", after an outside review proposed family depth)
+**Method** (recorded AFTER the first exploratory run, not before: a spec-first slip, named here): `rvt-ifc --revit-property-sets` (the pinned
+reader writes each element's and its type's saved Revit parameters, one set per parameter group) on the two local sets' architecture files;
+for every door and window matched to Revit's own IFC export (GlobalId, else Revit ElementId; openings and ports excluded from the id table:
+a first run mismatched, because the reader gives an opening its host door's id): count the parameters and yes/no switches per element; test
+whether a parameter's value equals Revit's OverallWidth / OverallHeight (≤ 1 mm); test the reader's own IfcDoor / IfcWindow OverallWidth /
+OverallHeight against Revit's (each file's unit scale; a first run assumed mm and read 0 / 80 wrongly).
+**Outside review fact-checked:** "rvt-rs has not walked the parameter table": WRONG (it reads family parameter definitions and slots, RE-207,
+and every element's saved parameters). "mitcad-rvt" as a clean-room reference: NOT FOUND (search 2026-12-15; `ParamElemFamily` is a name in
+rvt-rs's own code); not to be studied or cited without a URL and a licence. "Families ~40 % → 60–70 %": unsourced.
+**Result:**
+| | set 1 (clean pair) | set 2 (later revision) |
+|---|---|---|
+| doors / windows carrying family parameters | 65 / 65 · 83 / 83 | 80 / 81 · 0 / 2 |
+| parameters per door (median) · yes/no switches | 18 · 1 | 30 · 3 |
+| what they hold (examples) | frame width and thickness, panel width / height / thickness, door width / height, handle position, visibility switches | top / bottom / lock / intermediate rail widths, stile, mullion, frame width and projection, top panel height |
+| Revit's own IFC export of the same doors | none of these (Pset_DoorCommon: Reference, IsExternal; a set named after the type) | same |
+| a parameter equal to Revit's overall width / height | windows 82 / 83, doors 13 / 65 (only where the author stored it in a named parameter) | 0 / 81 |
+| the reader's own OverallWidth / OverallHeight equal to Revit's | **65 / 65 doors, 83 / 83 windows** | 59 / 80 doors (16 without one, 5 differ: mixed with revision changes), 2 / 2 windows |
+**Not read:** Revit's BUILT-IN Width / Height type parameters (absent on every door whose size is not in a named parameter), and formulas
+(no text, no evaluated value: the reader says so). Upstream report candidate, diagnostics only, never the building.
+**Verdict: it moves the needle, on the part the IFC route can never reach.** The .rvt gives each door / window family's own dimension
+parameters and switches (frame, rails, stiles, panels), which Revit's IFC export drops; overall size is already exact from the reader's IFC
+(clean pair 148 / 148). For the Modeller: these become the top rung of the family ladder for a .rvt-opened model ("the author's own parameter
+values" above sibling sizes / shape bands / convention / YELLOW), so resizing a door reads its real frame and rail widths instead of guessing
+them from the mesh. Not built; next on the owner's go. Formulas stay a separate, larger item, only if the held-out census shows they matter.
+
 ## §EXPORT-ROUNDTRIP — SPEC DRAFT 2026-11-08 (owner's queue item 2: "export gaps"). Measure first, then finish the spec, then code
 **Issue (measured in G2, §RESUME 2026-11-07, on the private set):** a walked export held 0 `IfcBuildingStorey` (everything sat directly in the building) and none of the 3,170 routed runs (0 swept solids, 0 ports). Only 2,323 of the DB's 6,461 elements came through the seed. So what the Modeller assembles does not reach the hand-off. Writer owner: `modeller/bonsai_ifc.js`; export entry `viewer_db_export.js` / the Export menu.
 **Design points (design lane, 2026-11-08; not measured by it):**
