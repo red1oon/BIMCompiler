@@ -6052,3 +6052,81 @@ is within the owner's GAP of the element (it touches what it hangs from). Share 
   = prior art (PRIOR_ART_BIM_FILM_2026-09-27.md + docs/4DGenerator.md §2.2-2.3) + credits. Voice: Kokoro am_michael, one line per card only, ≈ −17.5 LUFS per card. The "nothing
   customised" line is gated: `§MONTAGE_SAME_CODE` = same commit + same template v1.3.0 on all three logs, PASS. Card numbers are read from each bake log (pieces = the build-up's
   own total: Jebel hi-res 6,467 vs 6,461 in the low-res bake — not looked into). Scripts: `scripts/film_bake_3_projects/` (montage.py, cards.py, shed_ring.py). Not looked at: the picture.
+
+## §Q.9 RVT REFEREE (2026-12-16) — does the .rvt CONFIRM or CORRECT the 4D pipeline's hanging beams / columns? (owner: "Ok" to the §RVT-4D5D-CENSUS "Next", 2026-12-16)
+> Name note: §Q.9 above is the 2026-11-17 once-over; this section keeps the heading the owner's job named, its sub-numbers are **Q.9R.n**.
+> Read first (PRIMAL LAW 0 / 0a): §E (proxies measured wrong) and §I (owners: `SupportSweep.contactGraph / designatedSupport / midairAudit`, `ScheduleGate.supportPool`). **This section re-derives
+> no 4D relation: the pipeline's hanging list and its elected support are the owners' own output; the .rvt side is computed only from the .rvt's stored relations (ids, levels, centre lines).**
+> Written BEFORE the comparison was run. (Order of work as actually done: the 4D run and the two probes of Q.9R.2 were run first because they are the pipeline's side and fix the population;
+> the .rvt side — join, frame, classification — was NOT run until this text was committed to the working tree.)
+
+### Q.9R.0 THE QUESTION
+On one real model that has BOTH a Revit .rvt and the 4D pipeline's output ("set 1": 7 disciplines, 8,985 elements, federated from Revit's own IFC export), how many of the pipeline's hanging beams / columns does
+the .rvt's own relations (a) CONFIRM (truly unsupported in the .rvt too), (b) CORRECT (the .rvt names a support or a level span the pipeline did not elect), (c) say nothing about? That count alone decides
+whether a "from .rvt" rung enters the 4D ladder. **Measure only; no rung is built, no pipeline code is touched.**
+
+### Q.9R.1 DATA (private; paths are arguments, outputs stay in `~/.cache/rvt_bridge/runs/4dref/`; only counts enter this file)
+- Pipeline side: the set-1 building DB (read-only, symlinked as `SET1_extracted.db`; no spatial_structure table, no patch file), run by bim-ootb `scripts/cache_4d_run.js` at origin/main `ec2784c84`
+  (`BLD_DIR`, `CACHE_4D_DIR` private, `DB_KIND=extracted`). Hanging = the played layer's `SupportSweep.midairAudit` guids of class IfcBeam / IfcColumn (the probes' own definition,
+  `scripts/probe_4d_beam_midair.js`, `scripts/probe_4d_column_midair.js`), **plus** any IfcBeam / IfcColumn for which `designatedSupport` elected NO support (the probes' `noElectedSupport`).
+- .rvt side: the pinned reader's (rvt-rs 0.29.0) element dumps (`rvt-elements`) of set-1 architecture and structure (the only two disciplines holding IfcBeam / IfcColumn); Revit's own IFC exports
+  (IFC4 folder) and the reader's IFCs (`GlobalId`, `Tag` = Revit ElementId) for identity and for level names.
+- Reader limit found while writing this spec: the shipped `rvt-elements` JSON prints a vector field as `{len}` only, so `m_constraintLevelIds` (base + top Level ids) is NOT in the existing dumps. A
+  scratch copy of the reader source (outside every repo) is built with ONE change, `items` added to the vector field, and the two dumps are re-run with it. Nothing in the reader's decoding changes.
+
+### Q.9R.2 PIPELINE POPULATION (read from the persisted run, never recomputed)
+`node scripts/probe_4d_beam_midair.js <cacheDir>` and `node scripts/probe_4d_column_midair.js <cacheDir>` → `§BEAM_MIDAIR` / `§COL_MIDAIR` (selfcheck MATCH required; MISMATCH = nothing below is quoted).
+`scripts/probe_4d_rvt_referee.py` (new, generic; private paths are arguments) lists the same population by calling nothing new: it reads `run.json` (`els`, `play`, `playStats`) and the owners' result is
+replayed through the same `git show` loader the two probes use, via the small node helper in the same script directory (see its header).
+
+### Q.9R.3 IDENTITY — measured BEFORE any join is trusted
+1. Which Revit IFC export the DB was built from: overlap of the DB's element GlobalIds with each of the 7 exports (IFC4 folder) and, separately, with each discipline's reader IFC. Reported `X of N`.
+2. Join A (primary): DB GlobalId → reader-IFC GlobalId → reader `Tag` (= ElementId) → dump record `id`. Join B (independent): the trailing `:<digits>` of the DB `element_name` (Revit's export writes the
+   ElementId there) → dump record `id`. Reported: A-joined X of N, B-joined Y of N, A and B agree on Z of the items both joined. **An item is JOINED only where A and B agree, or where only one
+   exists and the geometry check below passes. Else NOT-JOINED.**
+3. Geometry check of every join (so a wrong join cannot hide): the dump record's location, after the fitted frame (Q.9R.4), must lie within 0.10 m in XY of the DB element's bbox centre. Else NOT-JOINED
+   (reason `geometry`).
+
+### Q.9R.4 FRAME
+The dump is in Revit internal feet; the DB is in metres in the IFC frame. The dump record's `m_locationX/Y/Z` × 0.3048 against the DB bbox centre; the frame = the **median** per-axis difference over
+every joined beam + column (a shift only — set 1's two frames differ only by a shift, §RVT-BRIDGE). Logged with the residual quantiles (p50 / p90 / max, XY). No rotation is fitted; if the residual p90 is
+> 0.10 m the whole run is INCONCLUSIVE and says so.
+
+### Q.9R.5 CLASSIFICATION — each hanging item gets exactly one class
+Level names: a Revit Level ElementId (dump `m_levelId`, `m_constraintLevelIds`) is mapped to a storey name by Revit's own containment, in the reader IFC: the storey that holds the elements whose
+`m_levelId` is that id (reported with its purity; an id whose elements split storeys is UNRESOLVED, not guessed). Elevation = that storey's `Elevation`.
+**S_pipe** = the element `designatedSupport` elected for the item (none allowed). **S_rvt** = the set of DB elements the .rvt's relations name as supporting it, computed with **exact containment,
+no tolerance band, no class whitelist beyond the three kinds below**:
+- **Column C** (record R, base Level B = `m_levelId`, top Level T = the other id of `m_constraintLevelIds`):
+  (k1) a `Floor` / `StructuralFoundation` record whose `m_levelId` == B and whose bbox (the record's own XY box) contains C's location point (closed interval, 0 mm);
+  (k2) a `StructuralColumn` record whose TOP Level == B and whose location point lies inside C's bbox (closed interval, 0 mm) — a column standing on the column below;
+  (k3) a `StructuralFraming` record whose `m_levelId` == B and whose centre line passes within its own half-width of C's location (a transfer beam under the column).
+  Level B is "lowest" when its storey's elevation is the minimum over every Level the dump references (UNRESOLVED when any is unresolved).
+- **Beam W** (record R, centre line from `m_beam_line_start/end_x/y/z`): for each of the two ends, a support exists when the end point lies on
+  (b1) a `StructuralColumn` record: end XY inside the column's bbox rectangle, AND the end Z inside the column's closed Z span [base, base + bboxHeight] + 0.001 ft;
+  (b2) a `Wall` record: end XY within the wall's `m_wall_axis_start/end` strip (half `m_wall_thickness`) AND end Z within [wall base, wall top] + 0.001 ft (a wall top);
+  (b3) another `StructuralFraming` record: end XY within that beam's half-width of its centre line AND end Z within 0.001 ft of its line Z.
+  **XY distance to the support's rectangle / strip is reported in three buckets, never one band: 0 mm (inside, closed), ≤ 10 mm, ≤ 50 mm.** Z is NOT banded (the closed span + 1 mm of a feet float).
+Classes (one per item; for beams one class per bucket):
+1. **NOT-JOINED** — Q.9R.3 failed (no record, A/B disagree, or the geometry check failed).
+2. **RVT-gives-support** — joined, the rule above yields S_rvt ≠ ∅ and S_pipe ∉ S_rvt (sub-count "pipeline elected none" shown apart). The .rvt names a support the pipeline did not elect.
+3. **CONFIRMED-hanging** — joined, S_rvt = ∅ at the strictest bucket that applies (columns: 0 mm; beams: reported at each bucket), the base Level is resolvable and NOT the lowest Level.
+4. **RVT-silent** — everything else that is joined: S_pipe ∈ S_rvt (the .rvt agrees with the pipeline's relation, so the hanging is an ORDER defect the .rvt cannot fix; sub-count "agrees"), or the item sits on the
+   lowest Level with S_rvt = ∅ (soil), or a Level id is UNRESOLVED.
+A class is reported as a count, with the sub-counts. Sub-counts are never merged to improve a headline.
+
+### Q.9R.6 SELF-CHECKS (the instrument must be able to say WRONG / VACUOUS)
+- **VACUOUS:** if the hanging population (Q.9R.1) is 0 the section prints `VACUOUS — nothing judged`, never a 0 of classes.
+- **Mis-join control:** every hanging item is re-judged against a DIFFERENT record of its own class (the next record by ElementId, deterministic). It must come out NOT-JOINED (`geometry`) except where the two
+  records are within 0.10 m of each other; the count that survives is reported. A control that still classes as joined > 10 % means the geometry check is vacuous → the run is INCONCLUSIVE.
+- **Join agreement:** Join A vs Join B on the whole beam + column population (not only the hanging items): `Z of Y agree`. Disagreement is printed, never resolved by choosing one.
+- **Rule positive control (the rule must recognise ordinary support):** the S_rvt rules run on EVERY joined column and beam, not only the hanging ones. Share of columns with S_rvt ≠ ∅ or on the lowest
+  Level; share of beams with ≥ 1 end supported (each bucket). A share near 0 would mean the rules or the frame cannot see support at all, and "CONFIRMED-hanging" above would be a statement about the
+  instrument, not the building. Reported next to the verdict.
+- **Pipeline self-check:** the probes' `selfcheck=MATCH` (recount == `playStats.midairPlayed`).
+- **Scope-blind caution:** the hanging population is only what `midairAudit` + `noElectedSupport` name for IfcBeam / IfcColumn. The other classes the judge calls midair on this model are COUNTED (by class)
+  and left out of the question; they are not silently dropped.
+
+### Q.9R.7 READING THE RESULT (decided before the number; YELLOW, the owner may change it)
+"The .rvt fixes them" = RVT-gives-support is the majority of the JOINED hanging items. "The .rvt confirms them" = CONFIRMED-hanging is the majority. "The .rvt says nothing" = RVT-silent + NOT-JOINED is the
+majority, or the population is under 5 items (too few to decide a rung on: reported as INCONCLUSIVE for the rung, with the counts).
