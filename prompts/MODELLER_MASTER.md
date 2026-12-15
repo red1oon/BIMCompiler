@@ -1589,6 +1589,39 @@ parameters and switches (frame, rails, stiles, panels), which Revit's IFC export
 values" above sibling sizes / shape bands / convention / YELLOW), so resizing a door reads its real frame and rail widths instead of guessing
 them from the mesh. Not built; next on the owner's go. Formulas stay a separate, larger item, only if the held-out census shows they matter.
 
+## §RVT-4D5D-CENSUS 2026-12-15 — what 4D / 5D data can a .rvt give the DB? (owner: *"test what 4/5D metadata it can extract and set into the DB. Find any RVT that has such first"* → *"Return the verdict first if this solves the elusive 4D construction schedule hell of hanging items. It should also help our IFC only model to have any proper rules that RVT may possess. Advice if such assumptions are not true."*)
+**Method:** the pinned reader's element dump (`rvt-elements`) per file; `scripts/rvt_bridge/w_rvt_4d5d_census.py` counts Revit built-in parameters by
+id (ids from RvtIO's BuiltInParameter table: PHASE_CREATED −1012100, PHASE_DEMOLISHED −1012101, workset −1002053, ALL_MODEL_COST −1001205,
+UNIFORMAT_CODE −1002500, OMNICLASS −1002502, KEYNOTE −1140422, computed area / volume / length) + the relation fields the reader decodes.
+16 files: set 1 (8, Revit 2025), set 2 (7, the 1.1 GB architecture included: 82 s, 7.4 GB), and the two MIT public files (magnetar-io). Counts
+only; logs local `~/.cache/rvt_bridge/runs/4d5d/`, `public/magnetar/`.
+**Result:**
+| data | found | worth for 4D / 5D |
+|---|---|---|
+| **phase created** | 12 of 16 files carry it; **every one has exactly ONE distinct phase**; structural / several MEP files carry none | **none**: no sequence in any file |
+| phase demolished | 0 elements in all 16 | none |
+| workset | 0 | none |
+| **cost** | the field on materials / types in most files; **0 non-zero values in all 16** | none |
+| Uniformat code | floor types only (set-1 arch 150, set-2 structure 32, set-2 arch 9) | thin: one code per file mostly |
+| **keynote** | sparse, except set-2 architecture: **458 elements, 54 distinct keynotes**; set-2 mech 48 / 29 | the one usable 5D key (keynote → specification / cost item), where the author used it |
+| computed area / volume / length | not stored (Revit computes them on demand) | ours from geometry already |
+| **level binding** | 1,426 elements (set-1 arch: walls, floors, windows, furniture) | the correct storey (Revit's own IFC moves 50–90 % of hosted families to another storey, §RVT-BRIDGE) |
+| **base / top level constraints** | 280 walls + all 117 columns (set-1 arch); structure files: every column | spans level A → level B: an ordering rule |
+| wall tops joined / roofs cutting wall tops | 406 walls / 9 roofs | roof after the walls under it |
+| wall-to-wall joins | ~170 each end | adjacency |
+| hosts | doors / windows only (157) | IFC has them already (fills) |
+| **beam centre lines** | 745 / 764 and 3,780 / 3,810 framing members, exact start / end points | a support relation can be COMPUTED (beam end on a column's footprint); none is STORED |
+**Verdict (owner's question):** the .rvt does NOT hold a construction schedule (one phase everywhere, no sequence parameters) and does NOT store
+gravity support ("this beam rests on that column" is not a field). It DOES hold the skeleton IFC lacks: true level / storey binding, base-top
+level spans for walls and columns, roof-to-wall-top cuts, and exact beam centre lines. So it can fix the hanging items whose cause is a wrong
+storey or an unknown span, and it can serve as the REFEREE for our IFC-side 4D inference on a model that has both (set 1: .rvt + Revit's IFC).
+Rules transferred to IFC-only models must pass the held-out-building rule (adopted 2026-12-15) before use; most of these are ordinary building
+logic, so the expected gain is the referee more than new rules. 5D: only keynotes, where authors use them. Not measured: an analytical
+structural model, and any shared "construction sequence" parameter a contractor model may add (none in these 16).
+**Next (spec before code; read `prompts/4D_MODEL_INTEGRITY.md` §I ownership table FIRST, per the PRIMAL LAW):** on set 1, run the shipped 4D
+pipeline on the IFC (cached run if one exists), list its hanging items with the owner function's own `§` lines, and count how many the .rvt's
+level spans / roof cuts / beam lines confirm or would correct. Only that count decides whether a "from .rvt" rung enters the 4D ladder.
+
 ## §RVT-WRITEBACK-STUDY 2026-12-15 — writing back to .rvt: the round-trip killer (owner: *"If write back rvt is also important round trip killer, proceed its research. We can clean room under FOSS objective under US law for interoperability and we have license in our RVT files."*) · status: STUDY, nothing built
 **Measured / read here** (local clone of rvt-rs v0.29.0; web pages 2026-12-15; tags as in §REVIT-VAULT-STUDY):
 | # | Fact | Status | Source |
