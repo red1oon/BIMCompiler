@@ -6,7 +6,8 @@
 # (Revit ElementIds, Level ids, centre lines) with EXACT containment; distances are reported in buckets 0 / <=10 / <=50 mm, never one band.
 # Private paths are ARGUMENTS only; nothing private is printed (no names, no values, no file names).
 # usage: probe_4d_rvt_referee.py --pop pop.json --db building.db --revit-ifc-dir "<IFC4 folder>" \
-#           --set LABEL=dump.json,reader.ifc  [--set LABEL2=dump2.json,reader2.ifc ...]
+#           --set LABEL=dump.json,reader.ifc  [--set LABEL2=dump2.json,reader2.ifc ...]  [--run-json run.json]
+#   pop.json = node scripts/probe_4d_rvt_referee_pop.js <cacheDir>   (needs python3 + ifcopenshell; node for the pop feed)
 #   dump.json = `rvt-elements` output WITH vector items (m_constraintLevelIds ids; the stock dump prints only len), reader.ifc = `rvt-ifc` output of the same .rvt.
 import argparse, collections, glob, json, math, re, sqlite3, statistics, sys
 import ifcopenshell

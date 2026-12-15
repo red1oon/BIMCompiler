@@ -6178,11 +6178,11 @@ majority, or the population is under 5 items (too few to decide a rung on: repor
 |---|---:|---:|---:|---:|
 | CONFIRMED-hanging | 0 (0) | 0 | 0 | 0 |
 | RVT-gives-support | 0 (4, k1 — not evidence, see Q.9R.10) | **1** | 1 | 0 |
-| RVT-silent | **4**, all `cross-file` (2 of 2 columns' elected host is in the other discipline's file) | 1 (`agrees`) | 1 | 2 (`agrees`) |
+| RVT-silent | **4**, all `cross-file` (the elected host of 4 of 4 is in the other discipline's file) | 1 (`agrees`) | 1 | 2 (`agrees`) |
 | NOT-JOINED | 0 (0) | 0 (as-registered: 2, the beam gate's Z leg) | 0 | 0 |
 
    - **The 4 columns are one physical column drawn twice** (architecture file and structure file, the two boxes 0.3 × 0.3 m, bottoms 3 to 45 mm apart): the "midair" is 0.01-0.09 day of start order between the two copies. No relation inside either .rvt can speak to it.
-   - **The 2 beams** are 0.15 m and 0.27 m stubs (transfer-beam pieces) embedded in an 8.8 m beam of the same depth in the same file; at ≤ 50 mm both stubs' ends lie on the elected host (the .rvt agrees with the pipeline); at 0 mm one of the two lies on a different member than the host — the only item where the .rvt names a support the pipeline did not elect.
+   - **The 2 beams** are 0.15 m and 0.27 m stubs embedded in an 8.8 m beam of the same depth in the same file; at ≤ 50 mm both stubs' ends lie on the elected host (the .rvt agrees with the pipeline); at 0 mm one of the two lies on a different member than the host — the only item where the .rvt names a support the pipeline did not elect.
 5. **Secondary, elected-none (53: 49 columns + 4 beams):** every column has a floor of its base Level whose box contains its point (as-registered RVT-gives-support 49 of 49), but all 49 floor tops are ABOVE the column base (`§RVT_REF_K1_GAP`: 49 below −50 mm, 0 within ±50 mm): the floor is crossed, not stood on. Not a support. Beams: 4 of 4 have a column / wall / beam within 0 mm at an end. Left undecided.
 6. **Rule controls (Q.9R.6):** k1 passes 243 of 244 columns, so it does not discriminate (Q.9R.10). Beam rule, whole population, ≤ 50 mm: names a support 149 of 189, names the pipeline's elected one 51, names none 40 (some of those rest on a member of another discipline's file: not visible to one .rvt).
    Pipeline vs .rvt over the 244 columns: .rvt names the elected support 48, names supports but not the elected one 146, names none 1, pipeline elected none 49.
