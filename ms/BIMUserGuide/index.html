@@ -1133,6 +1133,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#open-a-revit-rvt-file-trial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open a Revit .rvt file (trial)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#run-it-on-your-own-machine" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3876,6 +3887,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#open-a-revit-rvt-file-trial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open a Revit .rvt file (trial)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#run-it-on-your-own-machine" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4403,6 +4425,37 @@ the <strong>BUILDINGS &amp; IFC hub</strong> opens:</p>
 <li>Open another building → the first pauses; tap back to resume.</li>
 </ol>
 <p>Full navigation, panels, and the keyboard cheat-sheet are below.</p>
+<hr />
+<h2 id="open-a-revit-rvt-file-trial">Open a Revit .rvt file (trial)<a class="headerlink" href="#open-a-revit-rvt-file-trial" title="Permanent link">&para;</a></h2>
+<p>You can open a Revit model directly, without Revit and without exporting IFC first. <strong>This is a trial:</strong> turn it on by adding
+<code>?rvt=1</code> to the Viewer's address, for example <code>viewer.html?rvt=1</code>.</p>
+<ol>
+<li>Press <strong>Open Building</strong> (or <strong>Ctrl+O</strong>) and choose your <code>.rvt</code> file.</li>
+<li><strong>Files up to 100 MB</strong> are read right in this browser tab. The status line says <em>"Reading the Revit file in this tab (nothing is
+   uploaded)…"</em>. Your file never leaves your computer.</li>
+<li><strong>Files from 100 MB to about 160 MB</strong> show a choice. <strong>Continue in browser</strong> reads it in the tab, which is slower. Or install the
+   local instrument (below), which is faster.</li>
+<li><strong>Files above about 160 MB</strong> are too big for a browser tab. The dialog says <em>"Definitely cannot hide in vault. Install local
+   instrument."</em> and offers no browser option.</li>
+<li>When the model opens, a yellow line says it was <em>"Opened from a Revit file by a third-party reader (YELLOW: check before relying
+   on it)"</em>. It then names every kind of element that was not read reliably, and why.</li>
+</ol>
+<p><strong>The local instrument</strong> is a small program, <code>rvt-vault</code>, that runs on your own computer and reads large Revit files for the Viewer.
+It only answers your own machine, never the network. Start it, and the waiting page carries on by itself. Measured on a 1.1 GB
+model: read in about 108 seconds, while the browser tab stayed at 1.4 GB of memory. (Downloads for Windows, macOS and Linux are
+still being prepared.)</p>
+<p><strong>What it reads well, and what not yet</strong> (measured on real Revit 2025 projects, each compared with Revit's own IFC export):</p>
+<ul>
+<li><strong>Good:</strong> slabs, columns, plates, windows, railings and duct fittings; stairs and curtain walls by id and type (their shape was
+  not compared). 93 % of elements match Revit's
+  own ids, and 98 % of shapes sit within 100 mm of Revit's own.</li>
+<li><strong>Use with care:</strong> pipe fittings are drawn coarsely; some doors, light fixtures and stair flights differ in shape.</li>
+<li><strong>Not yet:</strong> beam, member and conduit type names; valves, element assemblies and grids; and furniture or terminals that Revit's export
+  places on a different storey.</li>
+<li>Files up to 160 MB read in the tab give the same result as the native reader, entity for entity (8 of 8 files measured).</li>
+</ul>
+<p>Opening is read-only. Sending edits back into a <code>.rvt</code> is being built: see
+<a href="../RvtWriteBack/">Writing back to .rvt</a> for where that stands.</p>
 <hr />
 <h2 id="run-it-on-your-own-machine">Run it on your own machine<a class="headerlink" href="#run-it-on-your-own-machine" title="Permanent link">&para;</a></h2>
 <p><strong>Local setup (3 steps):</strong></p>
