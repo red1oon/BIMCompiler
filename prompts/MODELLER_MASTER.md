@@ -1721,7 +1721,9 @@ Revit opening it stays optional evidence, never a gate (owner).
   `PartitionFraming.RecordSequence.cs`): channels ≠ 101 = owner id (8 bytes) + u32 Adler-32 of the body + u32 size + body + u32 size; the stored
   Adler-32 matched a standard Adler-32 of the original body (14,821 bytes). **A0 v2 (`a0/a0_edit2.py`): the value AND its record's Adler-32**,
   same member 227, pages 69–70 re-sealed. W-RVT-A0 on v2: **5 / 5 PASS**, 4 inflated bytes differ, all inside the two planned ranges.
-  RvtIO's check on v2: next run (owner approval per command).
+  **RvtIO's check on v2: ACCEPTED on all three layers** (save-as / paged-stream-rewrite / partition-record-rewrite: supported; network = the one local
+  AF_UNIX socket). **A0 is DONE under the owner's rule:** one value written back by our code, proven by our checking re-open AND by a second,
+  independent implementation. Revit opening it stays optional evidence. Not claimed: any value kind other than a same-length text in a non-last page.
 - **Prior art (credit in docs and film):** RvtIO (MIT, mahach666) already writes verified parameter edits (`rvtio set-parameter`, 2020–2027
   local projects) and reviter ports it; ours is the page layer + a one-value proof, not a new writer. Using RvtIO as the write engine for
   parameter hand-back is an open owner decision.

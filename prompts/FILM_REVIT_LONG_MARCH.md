@@ -105,6 +105,11 @@ the coordinator's split, owner "Yes".** Each beat needs its witness green on the
   every page seal recomputed, re-open 5 / 5 PASS + the stale-seal RED); the storyboard says only that, plus the unchecked record layer as the honest
   ledger line, and credits RvtIO / reviter as "the crew". Style: diagram slides (page → 255 lanes → seal; the tamper RED in red) + one split-screen
   codec run with real key sounds.
+  **Owner 2026-12-15 asked about playing the WHOLE trailer under our script; coordinator advised against (whole work = weakest fair-use factor; a full
+  studio trailer is near-certain to be matched by Content ID) and proposed 3–4 short trailer cuts (~15–20 s total) each answered by one of our cards:
+  setup → our vault opens · planning → the page seal (255 lanes) · tension → the red tamper test · the walk-out → one value written back, all checks
+  green. Owner's choice pending.** The act-3 beat gained a better twist: our own checks passed v1, the SECOND crew member's check (RvtIO) caught the
+  record's Adler-32, v2 passed both (MODELLER_MASTER §RVT-PAGE-HANDLER RESULT): "the insider never works alone".
 - **Part VII under the house rule (owner 2026-12-14: *"Details goes into the guide. Films are to dramatize the highlights."*):** the defence beat becomes
   **"two keys, two kinds of lock: break one, the box stays shut"**. ML-KEM / ECDH / SLH-DSA and the sizes go to `docs/PostQuantumSecurity.md`, not the film;
   the notes above that name them are the builder's proof list, not narration.
