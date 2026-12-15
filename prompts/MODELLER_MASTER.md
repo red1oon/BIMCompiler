@@ -1689,6 +1689,40 @@ duplicated. Revit writes the file (public API, no reverse engineering); we only 
 Parameters first (the family parameters of §RVT-PARAM-CENSUS: frame / rail / panel widths, switches), then move, then create / delete. System
 families (walls, floors, roofs, stairs, railings) take `set_param` + `move` only in v1 (their type editing is not exposed by the API, §REVIT-VAULT-
 STUDY e). C#, one build per Revit year (2025 first, the team's files), loaded by an `.addin` manifest; no App Store.
+### B6. The change-file writer in the Modeller: BUILD SPEC (2026-12-15, written before any code; facts read from bim-ootb origin/main 15a2f2466)
+**Measured facts it builds on:**
+- An opened IFC element is keyed on its GlobalId (`elements_meta.guid`, `dxf2bim/ifc_extract_core.js:480`); edits reference it by the seed op's
+  feature id, bridged both ways by `arc_editable.js` `buildBridge` (`window.__arcFidByGuid` / `__arcGuidByFid`, :520-531).
+- **The ElementId is LOST at open today:** the extractor reads `el.GlobalId` and `el.Name` but never `el.Tag` (0 hits for `Tag` in
+  `ifc_extract_core.js`), and `elements_meta` has no column for it (:1106). The reader puts the ElementId ONLY in Tag (B3(b)).
+- Edit ops the Modeller already writes: `GEOM_MOVE {parent, dx, dy, dz, induced?}` (`induced` = a move the Modeller derived: `hosted-by`
+  riders, `bay-add`, `block-shift`, `sdg-autoheal`, `copy-of-room-move`), `GEOM_DELETE {featureId, rows}`, `GEOM_PARAM {parent, path, value}` with
+  Modeller paths (`w`, `h` …), `GEOM_RETYPE`, `GEOM_INSERT` (new elements).
+**Build (bim-ootb), in order:**
+1. **Keep the ElementId:** the extractor writes `element_source_id (guid TEXT PRIMARY KEY, tag TEXT)` for every element whose IFC Tag is set
+   (additive table; residents and every other consumer untouched; any Revit-exported IFC fills it too). `ifc_open_db.js` lists it in
+   `ELEMENT_TABLES` so the resident rule drops it with its element.
+2. **`modeller/rvt_delta.js`** (pure, dual export browser / Node): `build({ db, ops, guidByFid, source, made })` → the B1 change file. Op mapping v1:
+   - `GEOM_MOVE` → `move` with `value: {dx, dy, dz}` in metres, `expect` = the element's bbox centre as read (`element_world_bbox`) plus the
+     recorded georef offset, so it is in the READER's frame. Consecutive moves of one element are summed into one op.
+   - **`induced: 'hosted-by'` is NOT written:** Revit moves hosted elements with their host by itself, so writing the rider would move it twice.
+     Every other `induced` move is a real move of an independent element and is written.
+   - `GEOM_DELETE` → `delete`.
+   - `GEOM_PARAM`, `GEOM_RETYPE`, `GEOM_INSERT` and everything else → `not_applied_here` with reason `v1_kind_not_mapped:<op>`. Parameters come
+     with Inside Man item 2 (the door's real family parameters give the Revit parameter name a Modeller path maps to); until then nothing guesses
+     a name. (So v1 = move + delete; B4's "parameters first" waits for a producer, decided by the coordinator.)
+   - Target = B2a `{ element_id, global_id, category, class }`; an element with no `element_source_id` row, a reader-only element (B3(b): read
+     from a `reader_only` list the open step records when a W-RVT-EXTRA result is present, else unknown), or a box body (`RvtElementRecordGeometry.
+     BodySource` ending in `bbox` / `box`) → `not_applied_here` with the reason. Never a guessed id.
+   - `source` from the opened file (sha256 of the .rvt when it came through the Vault / `?rvt=1`, else of the IFC, with `kind`), `made` from the app.
+   - Log: `§RVTDELTA ops=N move=a delete=b not_applied=c (by reason …) hosted_rider_skipped=d`.
+3. **W-RVTDELTA-MAKE** (`modeller/tests/witness_rvtdelta_make.js`, Node, no browser, no Revit): opens a reader IFC through `ifc_open_db.js`,
+   seeds ops for a scripted session (move a wall, move a door hosted in it with `induced:'hosted-by'`, delete a column, flex a door `GEOM_PARAM`,
+   move an element whose Tag is absent), runs `build`, then asserts: every `ops[]` target's (element_id, global_id) is a pair in the opened DB; the
+   hosted rider is absent; the param op and the no-Tag element are in `not_applied_here` with their reasons; the JSON validates against
+   `modeller/rvtdelta.schema.json`. RED controls: (a) the extractor without step 1 → every op lands in `not_applied_here` (`no_element_id`) and the
+   witness says so; (b) a forged op with a wrong GlobalId must FAIL the pair check. Private inputs: `RVTDELTA_IFC=<reader ifc>` only; log outside
+   the repo. The public default runs on a public Revit-exported IFC (its Tags are ElementIds too) until a public .rvt fixture exists (Inside Man item 4).
 ### B5. Witnesses
 - **W-RVTDELTA-MAKE (ours, Linux, no Revit):** a scripted Modeller edit session on a .rvt-opened model produces a change file in which 100 % of ops
   target an (ElementId, GlobalId) pair present in the reader's output (B2a), 0 ops target a (b) / (c) element, every `create` in a gap category carries the flag, and the file
