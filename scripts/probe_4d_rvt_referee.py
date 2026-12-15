@@ -16,6 +16,7 @@ FT = 0.3048
 ap = argparse.ArgumentParser()
 ap.add_argument('--pop', required=True); ap.add_argument('--db', required=True); ap.add_argument('--revit-ifc-dir', required=True)
 ap.add_argument('--set', action='append', required=True, help='LABEL=dump.json,reader.ifc')
+ap.add_argument('--run-json', help='persisted cache_4d_run run.json (heights of supports for the k1 gap report)')
 ap.add_argument('--geom-tol-m', type=float, default=0.10)     # spec Q.9R.3 item 3
 ap.add_argument('--zslack-ft', type=float, default=0.001)     # spec Q.9R.5: a feet float, not a band
 a = ap.parse_args()
@@ -28,6 +29,7 @@ say('§RVT_REF_PIPELINE %s judge=%s judged=%d midair=%d persisted=%d selfcheck=%
     sum(i['cls'] == 'IfcBeam' for i in pop['items']), sum(i['cls'] == 'IfcColumn' for i in pop['items']), json.dumps(pop['midairByClass'], sort_keys=True)))
 if pop['selfcheck'] != 'MATCH':
     say('§RVT_REF_VERDICT INCONCLUSIVE pipeline selfcheck MISMATCH — nothing below may be quoted'); sys.exit(3)
+els_run = {e['guid']: e for e in json.load(open(a.run_json))['els']} if a.run_json else {}
 items = pop['items']; byguid = {i['guid']: i for i in items}
 hanging = [i for i in items if i['midair'] or i['noElected']]
 say('§RVT_REF_POPULATION hanging=%d (midair=%d, noElectedSupport=%d) of beams+columns=%d' % (
@@ -160,7 +162,7 @@ for label, S in sets.items():
     if q(.9) > a.geom_tol_m:
         say('§RVT_REF_VERDICT INCONCLUSIVE frame residual p90 > tolerance for set %s — the shift-only frame does not hold' % label); sys.exit(3)
 
-def resolve(it, best, label_hint=None, force_rid=None):
+def resolve(it, best, label_hint=None, force_rid=None, beam_z=True):
     """-> (set label, record id, reason) ; reason None when JOINED (spec Q.9R.3)."""
     if best is None: return None, None, 'no-dump'
     label, A, B = best; S = sets[label]
@@ -181,7 +183,7 @@ def resolve(it, best, label_hint=None, force_rid=None):
         t = a.geom_tol_m
         mx = (val(r, 'm_beam_line_start_x') + val(r, 'm_beam_line_end_x')) / 2 * FT + f[0]; my = (val(r, 'm_beam_line_start_y') + val(r, 'm_beam_line_end_y')) / 2 * FT + f[1]
         mz = (val(r, 'm_beam_line_start_z') + val(r, 'm_beam_line_end_z')) / 2 * FT + f[2]
-        if not (it['x0'] - t <= mx <= it['x1'] + t and it['y0'] - t <= my <= it['y1'] + t and it['bz'] - t <= mz <= it['tz'] + t): return label, None, 'geometry'
+        if not (it['x0'] - t <= mx <= it['x1'] + t and it['y0'] - t <= my <= it['y1'] + t and (not beam_z or it['bz'] - t <= mz <= it['tz'] + t)): return label, None, 'geometry'
     return label, rid, None
 
 # ── .rvt supports (spec Q.9R.5) — pure dump coordinates (feet) ───────────────────────────────────────────
@@ -271,8 +273,8 @@ def beam_supports(label, rid):
     return found
 
 # ── classify (spec Q.9R.5) ──────────────────────────────────────────────────────────────────────────────
-def classify_column(it, best, force_rid=None):
-    label, rid, why = resolve(it, best, force_rid=force_rid)
+def classify_column(it, best, force_rid=None, amended=False):
+    label, rid, why = resolve(it, best, force_rid=force_rid, beam_z=not amended)
     if why: return 'NOT-JOINED', why, None
     sup, B, T = column_supports(label, rid)
     S = sets[label]; allids = sup['k1'] + sup['k2'] + sup['k3']
@@ -289,8 +291,8 @@ def classify_column(it, best, force_rid=None):
     if S['lowest'] is None: return 'RVT-silent', 'lowest-level-unresolvable', kinds
     return 'CONFIRMED-hanging', 'no floor/foundation/column/transfer-beam names this base level at this point', kinds
 
-def classify_beam(it, best, force_rid=None):
-    label, rid, why = resolve(it, best, force_rid=force_rid)
+def classify_beam(it, best, force_rid=None, amended=False):
+    label, rid, why = resolve(it, best, force_rid=force_rid, beam_z=not amended)
     if why: return {n: ('NOT-JOINED', why) for n, _ in BUCKETS}, None
     found = beam_supports(label, rid)
     if found is None: return {n: ('RVT-silent', 'no-centre-line') for n, _ in BUCKETS}, None
@@ -305,25 +307,54 @@ def classify_beam(it, best, force_rid=None):
 
 best_of = {it['guid']: b for it, b in rows}
 
-# ── 1. THE ANSWER: hanging population ───────────────────────────────────────────────────────────────────
+# ── 1. THE ANSWER (spec Q.9R.10: headline = MIDAIR; elected-none is secondary; as-registered AND amended printed side by side) ──────────
+rev_file = lambda g: revit_of.get(g)
+def judge_item(it, amended):
+    """-> list of (key, class, why) ; key = 'IfcColumn' or 'IfcBeam@<bucket>'."""
+    best = best_of[it['guid']]
+    cross = bool(amended and it['sup'] and rev_file(it['sup']['guid']) is not None and rev_file(it['sup']['guid']) != rev_file(it['guid']))
+    if it['cls'] == 'IfcColumn':
+        c, why, kinds = classify_column(it, best, amended=amended)
+        if cross and c != 'NOT-JOINED': c, why = 'RVT-silent', 'cross-file(the pipeline\'s elected support is in another .rvt)'
+        return [('IfcColumn', c, why)]
+    cb, cnt = classify_beam(it, best, amended=amended)
+    out = []
+    for n, _ in BUCKETS:
+        c, why = cb[n]
+        if cross and c != 'NOT-JOINED': c, why = 'RVT-silent', 'cross-file(the pipeline\'s elected support is in another .rvt)'
+        out.append(('IfcBeam@' + n, c, why))
+    return out
+def tally_for(pop_items, amended):
+    t = collections.Counter(); d = collections.Counter()
+    for it in pop_items:
+        for k, c, why in judge_item(it, amended): t[(k, c)] += 1; d[(k, c, why)] += 1
+    return t, d
+pops = [('MIDAIR (headline)', [i for i in hanging if i['midair']]), ('ELECTED-NONE (secondary, not what the judge calls hanging)', [i for i in hanging if i['noElected'] and not i['midair']])]
+tallies = {}
 if not hanging:
     say('§RVT_REF_VERDICT VACUOUS — the pipeline judged no beam / column hanging; nothing was classified')
-else:
-    tally = collections.Counter(); detail = collections.Counter()
-    for it in hanging:
-        if it['cls'] == 'IfcColumn':
-            c, why, kinds = classify_column(it, best_of[it['guid']])
-            tally[('IfcColumn', c)] += 1; detail[('IfcColumn', c, why)] += 1
-            say('§RVT_REF_ITEM IfcColumn midair=%s noElected=%s electedRel=%s -> %s [%s] rvtSupportKinds=%s' % (
-                it['midair'], it['noElected'], it['sup'] and (it['sup']['cls'] + '/' + it['sup']['rel']), c, why, json.dumps(kinds)))
-        else:
-            cb, cnt = classify_beam(it, best_of[it['guid']])
-            for n, _ in BUCKETS:
-                tally[('IfcBeam@' + n, cb[n][0])] += 1; detail[('IfcBeam@' + n, cb[n][0], cb[n][1])] += 1
-            say('§RVT_REF_ITEM IfcBeam midair=%s noElected=%s electedRel=%s -> %s rvtSupportCounts=%s' % (
-                it['midair'], it['noElected'], it['sup'] and (it['sup']['cls'] + '/' + it['sup']['rel']), json.dumps({n: cb[n][0] for n, _ in BUCKETS}), json.dumps(cnt)))
-    say('§RVT_REF_CLASSES hanging=%d %s' % (len(hanging), json.dumps({'%s|%s' % k: v for k, v in sorted(tally.items())})))
-    for k, v in sorted(detail.items()): say('§RVT_REF_CLASS_DETAIL %s | %s | %s : %d' % (k[0], k[1], k[2], v))
+for name, pi in pops:
+    if not pi: say('§RVT_REF_CLASSES %s VACUOUS — empty population' % name); continue
+    for amended in (False, True):
+        tg, dt = tally_for(pi, amended); tallies[(name, amended)] = tg
+        say('§RVT_REF_CLASSES %s %s n=%d (columns=%d beams=%d) %s' % (name, 'AMENDED' if amended else 'AS-REGISTERED', len(pi), sum(i['cls'] == 'IfcColumn' for i in pi),
+            sum(i['cls'] == 'IfcBeam' for i in pi), json.dumps({'%s|%s' % k: v for k, v in sorted(tg.items())})))
+        for k, v in sorted(dt.items()): say('§RVT_REF_CLASS_DETAIL %s %s | %s | %s | %s : %d' % (name.split(' ')[0], 'AMENDED' if amended else 'AS-REGISTERED', k[0], k[1], k[2], v))
+# k1 gap report (spec Q.9R.10 item 2): column base minus the k1 floor's top, 3 bins
+if els_run:
+    for name, pi in pops:
+        gb = collections.Counter(); nk = 0
+        for it in pi:
+            if it['cls'] != 'IfcColumn': continue
+            label, rid, why = resolve(it, best_of[it['guid']])
+            if why: continue
+            sup, B, T = column_supports(label, rid)
+            for q in sup['k1']:
+                g = rid_to_db(label, q); e = els_run.get(g) if g else None
+                if e is None: gb['support has no db element'] += 1; continue
+                gap = it['bz'] - e['tz']; nk += 1
+                gb['below -50mm (floor top is ABOVE the column base: crossed, not stood on)' if gap < -0.05 else ('within +-50mm (column base on the floor top)' if gap <= 0.05 else 'above +50mm (column base is above the floor)')] += 1
+        say('§RVT_REF_K1_GAP %s columns: %s' % (name, json.dumps(dict(sorted(gb.items())))))
 
 # ── 2. SELF-CHECKS (spec Q.9R.6) ────────────────────────────────────────────────────────────────────────
 # (a) mis-join control: every item re-judged against the NEXT record (by ElementId) of its own class; must come out NOT-JOINED (geometry) unless the two records are within tolerance
@@ -332,13 +363,13 @@ def next_rid(label, rid, cls):
 def misjoin_control(pop_items, tag):
     n = notj = still = 0; near = 0
     for it in pop_items:
-        label, rid, why = resolve(it, best_of[it['guid']])
+        label, rid, why = resolve(it, best_of[it['guid']], beam_z=False)
         if rid is None: continue
         n += 1
         nr = next_rid(label, rid, class_of[it['cls']])
         r0, r1 = sets[label]['recs'][rid], sets[label]['recs'][nr]
         close = it['cls'] == 'IfcColumn' and math.hypot(val(r0, 'm_locationX') - val(r1, 'm_locationX'), val(r0, 'm_locationY') - val(r1, 'm_locationY')) * FT <= a.geom_tol_m
-        l2, rid2, why2 = resolve(it, best_of[it['guid']], force_rid=nr)
+        l2, rid2, why2 = resolve(it, best_of[it['guid']], force_rid=nr, beam_z=False)
         if why2 == 'geometry': notj += 1
         elif rid2 is not None: still += 1; near += close
     say('§RVT_REF_SELFCHECK_MISJOIN %s deliberately-wrong-record: items=%d NOT-JOINED(geometry)=%d still-joined=%d (of which the wrong record is itself within %.2f m: %d)  %s' % (
@@ -354,11 +385,11 @@ say('§RVT_REF_SELFCHECK_JOIN A-vs-B on beams+columns: both=%d agree=%d disagree
 colc = collections.Counter(); bmc = {n: collections.Counter() for n, _ in BUCKETS}; agree_col = 0; col_with = 0
 for it in items:
     if it['cls'] == 'IfcColumn':
-        c, why, kinds = classify_column(it, best_of[it['guid']])
+        c, why, kinds = classify_column(it, best_of[it['guid']], amended=True)
         colc[(c, why.split(';')[0].split('(')[0] if c != 'RVT-gives-support' else c)] += 1
         if kinds: col_with += 1
     else:
-        cb, cnt = classify_beam(it, best_of[it['guid']])
+        cb, cnt = classify_beam(it, best_of[it['guid']], amended=True)
         for n, _ in BUCKETS: bmc[n][cb[n][0]] += 1
 say('§RVT_REF_CONTROL_COLUMNS all=%d %s' % (sum(it['cls'] == 'IfcColumn' for it in items), json.dumps({'%s|%s' % k: v for k, v in sorted(colc.items())})))
 for n, _ in BUCKETS:
@@ -370,7 +401,7 @@ say('§RVT_REF_CONTROL_NOTE columns with ANY .rvt support named=%d; a share near
 agree = collections.Counter()
 for it in items:
     if not it['sup']: agree['pipeline-elected-none'] += 1; continue
-    label, rid, why = resolve(it, best_of[it['guid']])
+    label, rid, why = resolve(it, best_of[it['guid']], beam_z=False)
     if why: agree['not-joined'] += 1; continue
     if it['cls'] == 'IfcColumn':
         sup, B, T = column_supports(label, rid); gs = {rid_to_db(label, x) for k in sup.values() for x in k} - {None}
@@ -381,12 +412,12 @@ for it in items:
         agree['beam(<=50mm): .rvt names the elected support' if it['sup']['guid'] in gs else ('beam(<=50mm): .rvt names supports, not the elected one' if gs else 'beam(<=50mm): .rvt names none')] += 1
 say('§RVT_REF_PIPELINE_VS_RVT whole population %s' % json.dumps(dict(sorted(agree.items()))))
 
-# ── 3. VERDICT (spec Q.9R.7, decided before the number) ────────────────────────────────────────────────
-if hanging:
-    judged = [k for k in tally if k[1] != 'NOT-JOINED']
-    n_hang = len(hanging); nj = sum(v for (k, c), v in tally.items() if c == 'NOT-JOINED' and k in ('IfcColumn', 'IfcBeam@0mm'))
-    rg = sum(v for (k, c), v in tally.items() if c == 'RVT-gives-support' and k in ('IfcColumn', 'IfcBeam@0mm'))
-    ch = sum(v for (k, c), v in tally.items() if c == 'CONFIRMED-hanging' and k in ('IfcColumn', 'IfcBeam@0mm'))
-    si = sum(v for (k, c), v in tally.items() if c == 'RVT-silent' and k in ('IfcColumn', 'IfcBeam@0mm'))
-    say('§RVT_REF_VERDICT hanging=%d (columns/beams at the strictest 0 mm bucket): RVT-gives-support=%d CONFIRMED-hanging=%d RVT-silent=%d NOT-JOINED=%d%s' % (
-        n_hang, rg, ch, si, nj, '  ->  INCONCLUSIVE for the rung: population < 5, too few to decide on' if n_hang < 5 else ''))
+# ── 3. VERDICT (spec Q.9R.7 / Q.9R.10) ─────────────────────────────────────────────────────────────────
+for amended in (False, True):
+    tg = tallies.get(('MIDAIR (headline)', amended))
+    if not tg: continue
+    n = sum(1 for i in hanging if i['midair'])
+    def cnt(c, keys=('IfcColumn', 'IfcBeam@0mm')): return sum(v for (k, cc), v in tg.items() if cc == c and k in keys)
+    say('§RVT_REF_VERDICT %s midair=%d (columns + beams at the strictest 0 mm bucket): RVT-gives-support=%d CONFIRMED-hanging=%d RVT-silent=%d NOT-JOINED=%d%s' % (
+        'AMENDED' if amended else 'AS-REGISTERED', n, cnt('RVT-gives-support'), cnt('CONFIRMED-hanging'), cnt('RVT-silent'), cnt('NOT-JOINED'),
+        '  ->  population < 5 would be INCONCLUSIVE for the rung' if n < 5 else ''))
