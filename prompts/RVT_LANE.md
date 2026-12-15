@@ -41,7 +41,21 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
    author, weekly releases v0.7–v0.9; rvt-rs created 2026-04, ~1,885 commits, weekly releases to v0.29; both read Revit 2027 today). Each new
    Revit year is a gap until they catch up. Mitigations: pin both; our page checker stays the independent judge; the change file stays
    engine-neutral (RvtIO or the add-in can apply it); re-run the witnesses on a file saved by each new Revit release before trusting a new
-   reader version. Open, unchanged: the Revit EULA reverse-engineering point (§RVT-WRITEBACK-STUDY w6) is the owner's / counsel's call.
+   reader version. The Revit EULA reverse-engineering point (§RVT-WRITEBACK-STUDY w6): decided by the owner, see decision 6.
+
+6. **Reverse engineering: PROCEED under interoperability, the licensed user's prerogative** (owner 2026-12-16, verbatim: *"Where does the
+   reverse engineering question touch? It should proceed under interoperability licensed users perogative."*). This CLOSES the open point
+   §RVT-WRITEBACK-STUDY w6 as the owner's decision. Where it touches, so the boundary stays visible: (a) we READ the file format with
+   third-party clean-room readers (rvt-rs, RvtIO), never Revit's program code; (b) our own observation work (A0 byte comparisons, the page
+   code port, the record framing learned from RvtIO's MIT source) runs only on files saved by the team's licensed Revit or under a stated
+   licence; (c) no Autodesk binary is ever disassembled, no Autodesk SDK is used by the readers or the writer (the Revit add-in uses Revit's
+   public API inside the user's own licensed Revit, which is ordinary add-in use). Keep these three lines true; a step that would break one
+   goes back to the owner first.
+7. **Cloud models and local copies (2026-12-16, owner: "Don't Revit cloud users store theirs locally first as copy?"):** they do hold local
+   copies, but a copy of a cloud model stays FLAGGED as a cloud model (set 2 is exactly that: local files, RvtIO says `cloud-model`), and an edit
+   to it does not flow back to the cloud model. RvtIO's refusal is its own policy (no fork, decision 1). Two supported routes: the user
+   DETACHES / saves a standalone local copy in Revit (then RvtIO writes it), or the add-in applies the change inside Revit on the cloud model
+   itself (decision 4). Unmeasured, not to be assumed: what Revit does when it opens an edited copy that is still cloud-flagged.
 
 ## ▶ RESUME HERE (state 2026-12-16)
 

@@ -1654,7 +1654,7 @@ that still has one Revit seat), **A as a measured research track** gated exactly
 2. Clean-room discipline for A: observation notes (what changed in the bytes when Revit saved a known edit) are written as a spec by one side and
    implemented from the spec; no Autodesk binary is disassembled; the test files are the team's own, saved by its licensed Revit. **The open point
    for the owner / counsel is the Revit EULA's reverse-engineering clause for the act of saving test files and comparing them** (w6), not the
-   copyright law.
+   copyright law. **DECIDED 2026-12-16 by the owner: proceed under interoperability, the licensed user's prerogative (RVT_LANE.md decision 6).**
 **A0 SET-UP, measured 2026-12-15 (owner go; local files only, values stay in `~/.cache/rvt_bridge/runs/a0/`):**
 - **Target chosen:** a MATERIAL's Mark (6 characters), one of 133 Mark values and 496 text values that occur EXACTLY ONCE (UTF-16LE) across all
   of one team file's decompressed streams, so the edit cannot land in the wrong place. (On doors / walls the reader surfaced no Mark: empty in
