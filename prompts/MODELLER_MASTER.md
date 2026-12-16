@@ -2161,6 +2161,41 @@ the Viewer's start page, which has no building (vacuous): R4 now imports a real 
 **Round trip, end to end, on the public file:** read 93 (rvt-rs) → set W-01 (one signed row) → RvtIO writes it through the no-network contract
 (two-reader proof GREEN) → downloaded → reopened → rvt-rs reads W-01. Not covered here: G1 (release), G2 (flag flip), G8 (the tour), Windows.
 
+### T-G1 install locally — the instrument's release (SPEC 2026-12-16, written before the code) — W-RVT-RELEASE
+**What ships:** a GitHub pre-release of bim-ootb, tag `rvt-vault-v<version>-rc.<n>` (the owner promotes it), built ONLY by Actions
+(`.github/workflows/rvt-vault-release.yml`, on that tag pattern; no local binary is ever uploaded). One archive per platform:
+`rvt-vault-<version>-linux-x64.tar.gz`, `-macos-arm64.tar.gz`, `-windows-x64.zip`, each holding: `rvt-vault[.exe]` (cargo `--locked`, the
+pinned reader rvt-rs 0.29.0 @ 4980cbe); `rvtio/` = RvtIO.Cli published SELF-CONTAINED for that platform (`dotnet publish src/RvtIO.Cli -f net8.0
+-r <rid> --self-contained`, source IOExtend/RvtIO at the pinned `14db78c024f45a62e5e6e41e7cf9b592e586948d`, so the user installs no .NET);
+`LICENSES/`: bim-ootb's MIT, rvt-rs's LICENSE + NOTICE (Apache-2.0 §4), RvtIO's LICENSE (MIT) + its THIRD-PARTY-NOTICES.md (OpenMcdf MPL-2.0,
+SharpZipLib, BouncyCastle, IOScene, NwcIO); `README.md` (the tools/rvt-vault README); `NOTICE.md` naming each component, version, source and
+licence. Plus `SHA256SUMS` over the archives; the release notes print the same sums. The Vault dialog's Install link opens the releases page
+filtered to the tag prefix; its panel prints no sum yet (until a promoted release exists).
+**The instrument finds RvtIO beside itself** (`rvtio/RvtIO.Cli[.exe]`, else `--rvtio <exe>`, else the lane's traced `--rvtio-nonet <wrapper>`);
+`§VAULT_LISTEN … apply=rvtio-bundled|rvtio-nonet|off`.
+**No-network on the user's machine — what the instrument itself enforces, every platform:** (1) it binds 127.0.0.1 only and makes no outbound
+connection (its source holds one network call, `TcpListener::bind(("127.0.0.1", port))`: grep-checked by the witness); (2) the RvtIO child runs
+with `DOTNET_EnableDiagnostics=0` (no diagnostics IPC socket, the one socket measured by §RVTIO-NONET), telemetry and logo off, its working
+folder the private temp folder; (3) it accepts requests only from the Viewer's origins. In bundled mode the result says `nonet: "SELF"`
+(self-enforced, not traced). **The traced proof is a LINUX witness:** the downloaded instrument + its bundled RvtIO under `strace -f`: the only
+INET socket is the listener bound to 127.0.0.1, `connect=0`, and RvtIO opens no socket. **G1b (NOT built now):** Windows / macOS enforcement
+(a per-program outbound firewall rule the user may add, or a connection check at start-up) is its own row.
+**W-RVT-RELEASE** (`scripts/rvt_bridge/w_rvt_release.py`, bim-compiler): (a) the release exists, is a PRE-release, has the 3 archives +
+SHA256SUMS, and every archive's SHA-256 matches; (b) the Linux archive holds the binary, `rvtio/RvtIO.Cli`, and the licence files (RvtIO LICENSE,
+THIRD-PARTY-NOTICES naming OpenMcdf MPL-2.0, rvt-rs LICENSE + NOTICE); (c) the DOWNLOADED Linux instrument converts the public fixture
+(`/v1/convert`: entities > 0, 6 IfcWindow) and (d) runs W-RVT-APPLY in bundled mode (`VAULT_BIN=<downloaded>`, no wrapper; A1–F GREEN, A1
+accepts `nonet=SELF`); (e) the whole run under strace: INET sockets = 1 (the listener, 127.0.0.1), connect = 0. RED: a tampered archive (one
+byte) fails (a); a release lacking `rvtio/` → (d) `no_rvtio`. Windows / macOS archives are judged by (a) only (CI built them; nothing here runs them).
+### T-G2 flip `?rvt=1` on (SPEC 2026-12-16) — W-RVT-OPEN without the flag
+1. **Measure first:** headless Chromium, the LIVE https Viewer origin (GitHub Pages) calling `http://127.0.0.1:47800/v1/hello` and `/v1/convert`
+   against the running instrument: record what the browser does (Private Network Access preflight with `Access-Control-Request-Private-Network`,
+   mixed-content block or allow, the console message). The instrument already answers every allowed-origin preflight with
+   `Access-Control-Allow-Private-Network: true`; change it only if the measurement says so. Logged `§RVT_PNA_MEASURE origin=… hello=… convert=…`.
+2. Then the gate: `rvt` ON unless `?rvt=0` (the kill switch), in the Viewer (`A.rvtOpenOn`) and the Modeller (`_rvtOn`); a `localStorage`
+   `rvt_off=1` also switches it off (owner's emergency switch with no deploy). The 14 MB reader stays lazy (boot-weight ratchet PASS).
+3. **Witness:** W-RVT-OPEN phase A becomes "without any flag a .rvt IS accepted" and a new phase A0 "with `?rvt=0` it is refused
+   (`reason=flag_off`)"; phase C runs with no flag on the PUBLIC fixture; W-RVT-PROP-EDIT runs without `?rvt=1`.
+
 ## §EXPORT-ROUNDTRIP — SPEC DRAFT 2026-11-08 (owner's queue item 2: "export gaps"). Measure first, then finish the spec, then code
 **Issue (measured in G2, §RESUME 2026-11-07, on the private set):** a walked export held 0 `IfcBuildingStorey` (everything sat directly in the building) and none of the 3,170 routed runs (0 swept solids, 0 ports). Only 2,323 of the DB's 6,461 elements came through the seed. So what the Modeller assembles does not reach the hand-off. Writer owner: `modeller/bonsai_ifc.js`; export entry `viewer_db_export.js` / the Export menu.
 **Design points (design lane, 2026-11-08; not measured by it):**
