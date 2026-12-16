@@ -71,7 +71,7 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
    what Revit says about a write (opened / refused / warned) changes ONE DATA TABLE (§RVT-PARITY, the capability table), never engine or UI code.
 
 ## ▶ RESUME HERE — SESSION CLOSE 2026-12-16 (read this first; the older block below is history)
-**2026-12-16 later: NEXT = §RVT-PARITY (spec below, decisions 8 + 9). Build order is its §6; steps 1 + 2 + 3 DONE (bim-ootb #4062 table, #4063 consumers obey it, #4064 feedback intake; 1 of 42 kinds applicable); next is the L2 record round-trip (moved up, step 5) then step 4 (increment-history study). The BIM colleague's feedback (2026-12-17) lands as a feedback record, not code.**
+**2026-12-16 later: NEXT = §RVT-PARITY (spec below, decisions 8 + 9). Build order is its §6; steps 1 + 2 + 3 DONE (bim-ootb #4062 table, #4063 consumers obey it, #4064 feedback intake; 1 of 42 kinds applicable); L2 header witness DONE (W-RVT-L2-HEADER, three files PASS); next: the ElemTable inversion (the id source for 984 + 554 records) then step 4 (increment-history study). The BIM colleague's feedback (2026-12-17) lands as a feedback record, not code.**
 **Done this session:** §RVTIO-NONET wrapper; rvt-rs vs RvtIO comparison (§RVT-READER-COMPARE); RvtIO write sweep + correction (3/36 fair, two-reader
 proof GREEN); upstream issue IOExtend/RvtIO#452 (watch it); REDEMPTION GATE G1–G9 ✅ (round trip on the public sample, release
 `rvt-vault-v0.2.0-rc.2` PRE-release, .rvt on by default labelled "Revit file (trial)", tour features on .rvt-opened buildings, G8a–g2 fixed);
@@ -304,13 +304,26 @@ cited by the Window Mark / 2024 cell (`file_sha256 67c806a19af3…`, expect Mark
 - **The fixed element-record HEADER is invertible today.** rvt-rs documents the layout (`src/research/partition_element_records.rs`: ElementId `+0x00`, flags `+0x08`, category `+0x12`, container `+0x32`,
   placement kind `+0x42`, class tag `+0x4a`, bbox marker `+0x50`, bbox 6 × f64 `+0x58`; header = 0x88 = 136 bytes, every record the same length). Parse by those offsets and re-encode: **970 / 970 byte-equal**
   (86 elements have no record range: types / materials). Id, category and class tag equal the reader's decode on all of them.
-- **But the reader's decoded `fields` are a PROJECTION, not the bytes.** `m_locationX/Y`, `m_bboxWidth/Depth` equal the header bbox's centre / extent on only **791 / 970**: for the other 179 (walls and columns) the
+- **But the reader's decoded `fields` are a PROJECTION, not the bytes.** `m_locationX/Y`, `m_bboxWidth/Depth` equal the header bbox's centre / extent on only **791 / 970** (X, Z and width only; with Y and depth: 568 / 970, corrected in the RESULT below): for the other 179 (walls and columns) the
   reader refines them from further structures (plan profiles, joins, cuts; `element_record_decoded`), and `m_source_*`, the cut-loop / filler-opening fields are computed, not stored. So an L2 over the decoder's
   OUTPUT can never be byte-exact; L2 must be defined on the raw layout, one structure at a time.
 - **Consequence for a MOVE (hypothesis, to be measured by H2, not assumed):** editing the header bbox alone would not move a wall or column as Revit sees it, because the true placement / profile live in other
   structures the reader reads for those classes. What Revit changes on a real move is exactly what the increment-history study (§6 step 4) has to show first.
 - **What a Revit verdict changes (owner question 2026-12-17):** OK → the Window Mark row becomes `revit_opened`; it licenses building the next write class on the same container layer and any public wording
   "opened in Revit". NOT OK → the row becomes `revit_refused` (written at no threshold), Revit's own text says which layer it objects to, and new write classes wait. Read-only work (L2, H1 / H2) does not.
+### RESULT W-RVT-L2-HEADER (2026-12-17) — the first L2 witness: `scripts/rvt_bridge/w_rvt_l2_header.py FILE.rvt [OUTDIR]` (the reader tools run under strace; any socket = FAIL)
+Judged on the RAW inflated stream bytes, per record: L2a encode-from-values equals the original documented bytes · L2b the layout equals the reader's id / category / class tag · L2c a bbox patch changes exactly the 48 bbox
+bytes and re-parses · L2d coverage stated · RED: an encoder with a wrong offset is caught on every record. **Three files, all `PASS`, `revit=not_opened`, network_syscalls=0:**
+| file | release marker | records judged | L2a | L2b (id equal / id sentinel / OTHER · category · class tag) | L2c | RED caught | reader location = header box |
+|---|---|---|---|---|---|---|---|
+| public Core Interior | 2024 | 970 | 970 | 970 / 0 / 0 · 970 · 970 | 970 | 970 | 568 (402 refined from other structures) |
+| set 1 architecture (Revit 2025) | 2025 | 1,434 | 1,434 | 450 / 984 / 0 · 1,434 · 1,434 | 1,434 | 1,434 | 1,126 (308 refined) |
+| set 1 structure (Revit 2025) | 2025 | 2,645 | 2,645 | 2,091 / 554 / 0 · 2,645 · 2,645 | 2,645 | 2,645 | 2,645 (0 refined) |
+**Documented bytes: 86 of 136 per header; the other 50 are OPAQUE, kept verbatim, never claimed understood.** Findings the witness made (it first FAILED on the 2025 files, as it must when the layout is wrong):
+1. **The record's own id slot holds the sentinel `0xffffffff` on 984 / 1,434 (architecture) and 554 / 2,645 (structure) 2025 records**: the reader then takes the id from `Global/ElemTable`. An id-keyed writer must therefore
+   resolve ids through the ElemTable, not the header: that is the NEXT structure to invert (and the ElemTable's own checksums).  2. The offsets of the 2024 layout hold for 2025 (only the marker changes).
+3. **Correction:** the first ad-hoc measurement said the reader's location equals the header box on 791 / 970; that checked X / Z / width only. With Y and depth it is **568 / 970** on the public file.
+4. A patch of the header bbox is LOCAL (only its 48 bytes change) on every record: whether Revit then treats the element as moved is the H2 question, not answered here.
 ### 6. Order (each: spec → RED → build → witness → PR)
 1. ✅ **DONE 2026-12-16 (witness, see RESULT above)** **W-RVT-CAPABILITY + the table + seed rows** (bim-ootb): RED = a registry kind with no row → INCONCLUSIVE; a `two_reader_proven` row citing no GREEN log → WRONG.
 2. ✅ **DONE 2026-12-16 (witness, bim-ootb #4063)** `rvt_delta.js` and the menu read the table instead of the hard-coded `rvtio_unsupported` / text-only rule (deletion budget: the special cases go).
