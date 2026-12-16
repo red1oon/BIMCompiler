@@ -1154,3 +1154,7 @@ keys / terminal lines), the conversion time-lapse labelled with its real seconds
 `takeC/term.json`, keys from the take's own stamps (voice after the return key), the chapter strip, the stills per the FINAL STILLS ORDER; then the
 credit + disclaimer card and the PRIOR ART card(s) (row 21, sources listed there; the prior-art libs = the `libs` arrays in take B / D JSON);
 (4) every film check of the storyboard must PASS before the report; output names `~/Videos/Revit_The_Long_March_Part_VIII_Redemption_EN_v1_<date>.mp4` + `_phone`.
+- **D re-run (2026-12-16, at handoff):** queued behind `/tmp/rvt_browser.lock` (another builder's walk probes held it); it runs by itself when the lock frees and
+  writes `scripts/film_long_march_p8/logs/take_D.log` in the worktree `/tmp/wt-film-p8-doc` (uncommitted there; frames in `work_p8/takeD`). Read that log first.
+**Diff-grep note:** the 6–7 digit numbers left in the committed logs are entity counts (106161), byte counts, and decimal digits of the PUBLIC sample's
+window box (local metres); none is a Jebel coordinate; `save_back.py` carries RvtIO's built-in Mark id -1001203. Code timeouts are written as `NNe3`.
