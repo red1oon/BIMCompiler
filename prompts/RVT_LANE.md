@@ -79,6 +79,10 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
 - **Film:** Part VII "Inside Man" v1 BUILT (`~/Videos/Revit_The_Long_March_Part_VII_EN_v1_2026-12-15.mp4` + `_phone`, 2:16; record
   FILM_REVIT_LONG_MARCH §PART VII BUILD RESULT v1), awaiting the owner's viewing. Guide: BIMUserGuide "Open a Revit .rvt file (trial)" (live).
 
+- **2026-12-16 (this Linux session):** every RvtIO run now goes through the no-network wrapper (W-RVTIO-NONET GREEN 4 / 4); the
+  reader comparison on set 1 is measured (§RVT-READER-COMPARE: RvtIO 98 % by id vs 93 %, type values right, but IFC2X3, furniture storey 0,
+  3–9 GB). Next up = item 1b (numeric write-back through RvtIO), now that the change file's element naming is measured.
+
 **Next, in order (each: spec → RED → build → witness → PR):**
 1. **Part VIII gate, "A Bridge Too Far"** (FILM_REVIT_LONG_MARCH SERIES ROADMAP):
    a. the family-parameter rung in `modeller/family_flex.js`: a .rvt-opened door resizes from its REAL frame / rail widths (top of the
@@ -96,8 +100,8 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
    a GitHub Actions `windows-latest` job builds the instrument and a self-contained RvtIO, opens a PUBLIC MIT .rvt (magnetar-io) in the
    instrument and in Chrome (W-RVT-OPEN / W-RVT-VAULT), writes one value with RvtIO into a copy and runs our checks on it. No private file goes
    to CI. The owner's Windows partition is the optional real-machine check afterwards.
-3. **Upstream report to rvt-rs** (Discussion #982 asks for diagnostics; counts only, never a building or a value): GlobalId off on 91 MEP
-   segments (§RVT-ROUNDTRIP-B B3(b)); built-in Width / Height type parameters not exported; formulas not read; `rvt-elements` prints
+3. **Upstream report to rvt-rs** (Discussion #982 asks for diagnostics; counts only, never a building or a value): ~~GlobalId off on 91 MEP
+   segments~~ (DROPPED 2026-12-16: RvtIO computes the same GlobalIds, the difference is Revit's exporter, §RVT-READER-COMPARE); built-in Width / Height type parameters not exported; formulas not read; `rvt-elements` prints
    `m_constraintLevelIds` as its length only.
 4. **4D, owned here (decision 2):** (a) a building-DB frame / scale gate: the referee found the pipeline accepts a DB whose placements disagree
    with its own .rvt without complaint (§Q.69), spec it with an IFC-only witness (decision 3); (b) the open referee questions (§Q.69: 53
@@ -119,11 +123,18 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
       their PRs are merged and nobody is inside them.
 
 7. **Added 2026-12-16 (owner "Yes"):**
-   a. **Reader comparison on set 1** (before Part VIII's write-back): rvt-rs vs RvtIO, both against Revit's own IFC as the oracle — element
+   a. ✅ **DONE 2026-12-16 (witness: MODELLER_MASTER §RVT-READER-COMPARE).** RvtIO matches 9,840 / 10,005 by GlobalId (rvt-rs 9,330), reads
+      the valves / conduits / duct segments rvt-rs misses, type VALUE right on 9,827 (family prefix missing, recoverable from its own IFC on 9,824;
+      Revit-exact 3), but writes IFC2X3, no storey for furniture (0 / 132) and peaks 3.4–9.3 GB (rvt-rs 0.3–1.1). The 91 "GlobalId off"
+      segments: RvtIO gives the SAME GlobalIds → exporter-side, not an rvt-rs bug. Change file for RvtIO: ElementId + category, cross-checked by
+      the GlobalId both readers compute. **Still open from this item:** column / wall level spans and `m_constraintLevelIds` (not measured
+      yet), and the per-class "best reader" with a composed "Family:Type" scored to EXACT before the Open .rvt verdict moves.
+      *Original item:* **Reader comparison on set 1** (before Part VIII's write-back): rvt-rs vs RvtIO, both against Revit's own IFC as the oracle — element
       ids, GlobalIds (rvt-rs's are off on 91 MEP segments), type names (the Modeller NO-GO classes: beams, members, conduits), storeys of hosted
       families, column / wall level spans. It decides how the change file names an element for RvtIO (B2a's GlobalId check was defined for the
       Revit add-in's `ExportUtils.GetExportId`) and whether the Modeller "Open .rvt" verdict changes.
-   b. **The no-network wrapper for RvtIO:** every run goes through one script that sets `DOTNET_EnableDiagnostics=0` (no local socket either),
+   b. ✅ **DONE 2026-12-16 (witness W-RVTIO-NONET GREEN 4 / 4, §RVTIO-NONET below):** `scripts/rvt_bridge/rvtio_nonet.sh`.
+      *Original item:* **The no-network wrapper for RvtIO:** every run goes through one script that sets `DOTNET_EnableDiagnostics=0` (no local socket either),
       runs under `strace -e trace=network`, logs a `§RVTIO_NONET` line (socket / connect count) and refuses to report success unless it is 0;
       plus the UPDATE RULE: before moving the RvtIO pin, re-read its source for network / process / native calls and its package licences
       (2026-12-16 baseline @14db78c: MIT; deps BouncyCastle MIT, SharpZipLib MIT, IOScene MIT, OpenMcdf MPL-2.0; no network code; 3 / 3
@@ -134,6 +145,30 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
       wrapper (7b). Spec first: size per platform, how the page hands it the change file over 127.0.0.1, and the result file it returns.
 
 **Open owner decisions:** Part VII v1 notes after viewing.
+
+## §RVTIO-NONET — the no-network wrapper (item 7b) · SPEC 2026-12-16
+Issue it closes: RvtIO is a third-party .NET program that reads (and will write) the team's private .rvt files; a run that opens
+any socket is a possible leak, and today nothing would notice one. Every RvtIO run in this lane goes through ONE script:
+`scripts/rvt_bridge/rvtio_nonet.sh <rvtio args...>`.
+1. **Pin gate:** refuses (exit 90, `§RVTIO_PIN ... verdict=REFUSED`) unless the RvtIO source checkout HEAD is the pinned commit
+   (`RVTIO_PIN`, today `14db78c`) and the binary is newer than that checkout (built from it). Moving the pin = the UPDATE RULE first.
+2. **Environment:** `DOTNET_EnableDiagnostics=0` (removes the diagnostics IPC socket), `DOTNET_CLI_TELEMETRY_OPTOUT=1`,
+   `DOTNET_ROOT=~/.dotnet`.
+3. **Trace:** runs under `strace -f -e trace=socket,socketpair,connect,bind,sendto,execve`; the trace goes to a log next to the run.
+4. **Verdict line** `§RVTIO_NONET exit=<rvtio exit> execve=<n> socket=<n> inet=<n> inet6=<n> unix=<n> netlink=<n> connect=<n> verdict=…`:
+   PASS only when socket = socketpair = connect = 0 AND execve ≥ 1 (the trace saw the program start); **INCONCLUSIVE** when execve = 0
+   (strace traced nothing: a vacuous 0) or strace is missing; **FAIL** on any socket. The script exits non-zero on FAIL / INCONCLUSIVE /
+   REFUSED even when RvtIO itself succeeded, so a caller cannot mistake a leaking run for a good one. RvtIO's own exit code is reported.
+5. **Witness W-RVTIO-NONET** (proves the wrapper can say WRONG, not only PASS): on a PUBLIC file (magnetar-io MIT), run `info` twice:
+   (a) with `RVTIO_NONET_KEEP_DIAG=1` (diagnostics left ON) → expect FAIL with unix ≥ 1 (the baseline's AF_UNIX socket);
+   (b) default → expect PASS with socket = 0; (c) a fake pin → expect REFUSED. All three must hold; any other outcome is RED.
+Windows (migration): no strace there; the same verdict contract is kept by a firewall block + connection check (§MIGRATION).
+
+**§RVTIO-NONET RESULT 2026-12-16 — W-RVTIO-NONET GREEN 4 / 4** (public file 2024_Core_Interior.rvt, magnetar-io MIT; log
+`~/.cache/rvt_bridge/runs/nonet/w_rvtio_nonet.log`): diagnostics ON → `socket=1 unix=1 verdict=FAIL` (reproduces the baseline's one AF_UNIX
+socket, so the wrapper can say WRONG); diagnostics OFF (the default) → `socket=0 connect=0 execve=1 verdict=PASS`, both for `info` and a full
+read to JSON; a wrong pin → `§RVTIO_PIN … verdict=REFUSED`, RvtIO not started. From now on no RvtIO run in this lane counts unless its
+`§RVTIO_NONET` line says PASS.
 
 ## §MIGRATION TO THE WINDOWS (.NET) PARTITION (owner 2026-12-16)
 > *"At a planned time after clearing next session, we be switching Claude Code work to our .Net partition, where this lane's prompts/# shall
@@ -186,6 +221,8 @@ README), then copy `~/rvt_luggage/` to the USB and check its README opens; (4) n
 | write-back routes, A0 study | §RVT-WRITEBACK-STUDY (+ A0 STEP 1, BYTE-PATTERN PAIR, ⛔ BLOCKED → unblocked) |
 | page seals, the one-value proof, RvtIO's check | §RVT-PAGE-HANDLER + RESULT |
 | the change file + add-in spec | §RVT-ROUNDTRIP-B (B1–B7) |
+| rvt-rs vs RvtIO, one ruler, set 1 | MODELLER_MASTER §RVT-READER-COMPARE |
+| the RvtIO no-network wrapper | §RVTIO-NONET (this file) |
 | 4D / 5D data in .rvt | §RVT-4D5D-CENSUS; the referee: 4D_MODEL_INTEGRITY §Q.69 |
 | the comparison map + the gap chart | MODELLER_MASTER §VS-REVIT (consolidated 2026-12-15); `scripts/film_long_march_roadmap/revit_gap_chart.py` |
 | films | FILM_REVIT_LONG_MARCH: PART VII storyboard / build result, SERIES ROADMAP |
@@ -196,7 +233,8 @@ README), then copy `~/rvt_luggage/` to the USB and check its README opens; (4) n
 - Reader: rvt-rs v0.29.0 @ 4980cbe, built from source, `~/.cache/rvt_bridge/src/rvt-rs/target/release/` (`rvt-ifc`, `rvt-elements`,
   `rvt-info`, `rvt-dump`, `rvt-write`). Supply-chain read done (no network code; runs logged under strace).
 - RvtIO @ 14db78c (MIT), built from source with the .NET 10 SDK (`~/.dotnet`, 8 and 10 side by side):
-  `~/.cache/rvt_bridge/src/RvtIO/src/RvtIO.Cli/bin/Release/net8.0/RvtIO.Cli` (`save-as <file> --check`). Network = one local socket only.
+  `~/.cache/rvt_bridge/src/RvtIO/src/RvtIO.Cli/bin/Release/net8.0/RvtIO.Cli` (`save-as <file> --check`). Network = one local socket only, and NONE through the wrapper: **run it only via
+  `scripts/rvt_bridge/rvtio_nonet.sh`** (§RVTIO-NONET).
 - Scripts (this repo, counts only): `scripts/rvt_bridge/` — `w_rvt_bridge.py`, `w_rvt_extra.py`, `w_rvt_expect.py`, `w_rvt_place.py`,
   `rvt_pages.py` (the ONE page-seal owner), `w_rvt_page_codec.py`, `w_rvt_pages_verify.py`, `w_rvt_a0_verify.py`, `a0/`,
   `w_rvt_4d5d_census.py`; `scripts/probe_4d_rvt_referee.py`.
