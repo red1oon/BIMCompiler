@@ -5,14 +5,13 @@
 #   H2 (header level): between copies of one element, WHICH header fields differ: bbox (and is it a pure translation: same extent, shifted centre), flags, category, container, placement kind,
 #   class tag, or only the opaque bytes. Counts only: no ids, names, values or paths leave this script.
 #   VALIDITY (a scan that finds nothing means nothing): the scan must find EVERY record offset the reader itself decoded (completeness) or the verdict is INCONCLUSIVE; RED: the scan with a
-#   wrong release marker must find none of them (so the completeness check can fail). Copies are grouped by the header ElementId; a record whose id slot is the 0xffffffff sentinel (its id lives in
-#   Global/ElemTable) cannot be grouped and is COUNTED, not judged.
+#   wrong release marker must find none of them (so the completeness check can fail). Copies are grouped by the header ElementId; a record whose id slot is the 0xffffffff sentinel (a nested second-prologue frame: its id is the ENCLOSING record's, W-RVT-L2-CHAIN L2f) cannot be grouped and is COUNTED, not judged.
 #   Order of two copies: the later offset inside one stream is taken as the newer; across streams the order is NOT known and such pairs are counted separately, never mixed in.
 # usage: w_rvt_h1_copies.py FILE.rvt [OUTDIR]      (RVT_L2_KEEP=1 keeps the inflated streams)
 import sys, os, struct, math, shutil, collections, importlib.util
 here = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("l2", os.path.join(here, "w_rvt_l2_header.py")); L2 = importlib.util.module_from_spec(spec); spec.loader.exec_module(L2)
-FIELDS = ("flags", "category", "container", "placement_kind", "class_tag", "bbox")
+FIELDS = ("size_or_flags", "category", "container", "placement_kind", "class_tag", "bbox")
 def scan(buf, marker):
     out, p = [], buf.find(marker)
     while p >= 0:

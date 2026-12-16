@@ -5,7 +5,7 @@
 #   bbox marker +0x50, bbox 6 x f64 +0x58). Judged per record, on the RAW inflated stream bytes (not the decoder's output: the decoder's fields are a projection, §RVT-PARITY first measurement).
 #   L2a  every documented field re-encoded FROM ITS VALUE over a zeroed copy equals the original bytes (an encoder that is not the inverse fails here)
 #   L2b  the documented fields equal the reader's own decode (id, category, class tag): the layout table is the reader's, not a guess. The id slot may hold the sentinel 0xffffffff
-#        (the reader then takes the id from Global/ElemTable): counted on its own, not an error; any other id mismatch is.
+#        (a nested second-prologue frame: the reader takes the id of the ENCLOSING record, proven by W-RVT-L2-CHAIN L2f; NOT Global/ElemTable): counted on its own, not an error; any other id mismatch is.
 #   L2c  PATCH LOCALITY: shifting the bbox by a vector changes exactly the 48 bbox bytes and no other byte of the record, and re-parses to the shifted box
 #   L2d  coverage, stated: documented bytes / 136, the rest is OPAQUE and kept verbatim (never claimed understood)
 #   RED  an encoder with a wrong offset must be caught (L2a DIFF > 0); a record with an unknown release marker must be counted, not judged; zero records judged = INCONCLUSIVE
@@ -17,7 +17,7 @@ HDR = 0x88
 MARKERS = {2024: bytes([0x46, 0x01, 0xff, 0xff, 0xff, 0xff, 0xab, 0x05]), 2025: bytes([0x59, 0x01, 0xff, 0xff, 0xff, 0xff, 0xd3, 0x05]),
            2026: bytes([0x61, 0x01, 0xff, 0xff, 0xff, 0xff, 0xf1, 0x05]), 2027: bytes([0x64, 0x01, 0xff, 0xff, 0xff, 0xff, 0x10, 0x06])}   # rvt-rs BBOX_MARKER_*
 # name: (offset, struct format): the documented fields. Anything not listed is OPAQUE.
-LAYOUT = {"element_id": (0x00, "<I"), "flags": (0x08, "<I"), "category": (0x12, "<q"), "container": (0x32, "<Q"), "placement_kind": (0x42, "<I"), "class_tag": (0x4a, "<H"),
+LAYOUT = {"element_id": (0x00, "<I"), "size_or_flags": (0x08, "<I"), "category": (0x12, "<q"), "container": (0x32, "<Q"), "placement_kind": (0x42, "<I"), "class_tag": (0x4a, "<H"),
           "marker": (0x50, "8s"), "bbox": (0x58, "<6d")}
 def parse(h, layout=LAYOUT):
     return {k: struct.unpack_from(f, h, o) if f.endswith("d") else struct.unpack_from(f, h, o)[0] for k, (o, f) in layout.items()}
@@ -78,7 +78,7 @@ def main():
         except Exception: C["red_wrong_offset_caught"] += 1
         # L2b: layout vs the reader's decode
         f = {x["name"]: x["value"] for x in e["fields"] if "value" in x}
-        # the id slot is the record's own ElementId, OR the sentinel 0xffffffff when the reader takes the id from Global/ElemTable instead (measured, set 1 Revit 2025: 554 of 2,645
+        # the id slot is the record's own ElementId, OR the sentinel 0xffffffff in a nested second-prologue frame, whose id is the ENCLOSING record's (W-RVT-L2-CHAIN L2f; first read wrongly as Global/ElemTable) (measured, set 1 Revit 2025: 554 of 2,645
         # structure records). A sentinel is counted on its own line, never as agreement with an id and never as a layout error; any OTHER mismatch is a layout error.
         idk = "equal" if v["element_id"] == e["id"] else ("sentinel" if v["element_id"] == 0xffffffff else "OTHER"); C["l2b_id_" + idk] += 1
         fa = (idk != "OTHER", v["category"] == f.get("m_builtinCategory"), v["class_tag"] == f.get("m_class_tag"))
@@ -94,7 +94,7 @@ def main():
     j = C["judged"]
     print(f"§RVT_L2 records_with_range={j + C['unknown_marker'] + C['short'] + C['no_stream']} judged={j} no_record={C['no_record']} unknown_marker={C['unknown_marker']} markers={dict(markers)} "
           f"documented_bytes={doc_bytes}/{HDR} opaque_bytes_kept_verbatim={HDR - doc_bytes}")
-    print(f"§RVT_L2 L2a header_encode_equal={C['l2a_equal']}/{j} L2b layout_equals_reader(id,category,class)={C['l2b_agree']}/{j} [id: equal={C['l2b_id_equal']} sentinel_0xffffffff_id_from_ElemTable={C['l2b_id_sentinel']} OTHER={C['l2b_id_OTHER']} · category={C['l2b_category']} class_tag={C['l2b_class_tag']}] L2c patch_local={C['l2c_local']}/{j} "
+    print(f"§RVT_L2 L2a header_encode_equal={C['l2a_equal']}/{j} L2b layout_equals_reader(id,category,class)={C['l2b_agree']}/{j} [id: equal={C['l2b_id_equal']} sentinel_0xffffffff_id_from_enclosing_record={C['l2b_id_sentinel']} OTHER={C['l2b_id_OTHER']} · category={C['l2b_category']} class_tag={C['l2b_class_tag']}] L2c patch_local={C['l2c_local']}/{j} "
           f"projection: reader_location_equals_header_box={C['proj_agree']}/{j} refined_from_other_structures={C['proj_refined']}")
     print(f"§RVT_L2_RED wrong_offset_encoder_caught={C['red_wrong_offset_caught']}/{j} network_syscalls={net_bad}")
     ok = j > 0 and C["l2a_equal"] == j and C["l2b_agree"] == j and C["l2c_local"] == j and C["red_wrong_offset_caught"] == j and net_bad == 0
