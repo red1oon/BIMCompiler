@@ -63,7 +63,15 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
    DETACHES / saves a standalone local copy in Revit (then RvtIO writes it), or the add-in applies the change inside Revit on the cloud model
    itself (decision 4). Unmeasured, not to be assumed: what Revit does when it opens an edited copy that is still cloud-flagged.
 
+8. **Proof without Revit, Revit feedback later (owner 2026-12-16, verbatim):** *"I rather we programmatically prove it without [rebooting to Windows], by
+   checking it opens back out OK with comparing with IFC version to measure fidelity."* and *"Thus resume completing the full read and full write back
+   capability."* The Windows / real-Revit check (G10 a–e) stays on the list but is NOT a gate for building. One public test file (a window Mark written
+   by RvtIO) went to the owner's BIM colleague for 2026-12-17 (checklist in the Drive folder "Revit open test 2026-12-16"; counts only here).
+9. **SEPARATION OF CONCERN (owner 2026-12-16, verbatim):** *"Separation of concern so that feedback only impact a control/config pattern."* Meaning:
+   what Revit says about a write (opened / refused / warned) changes ONE DATA TABLE (§RVT-PARITY, the capability table), never engine or UI code.
+
 ## ▶ RESUME HERE — SESSION CLOSE 2026-12-16 (read this first; the older block below is history)
+**2026-12-16 later: NEXT = §RVT-PARITY (spec below, decisions 8 + 9). Build order is its §6; step 1 DONE (bim-ootb #4062, 1 of 42 kinds applicable); next is step 2 (rvt_delta.js + the menu read the table) and the L2 record round-trip (moved up). The BIM colleague's feedback (2026-12-17) lands as a feedback record, not code.**
 **Done this session:** §RVTIO-NONET wrapper; rvt-rs vs RvtIO comparison (§RVT-READER-COMPARE); RvtIO write sweep + correction (3/36 fair, two-reader
 proof GREEN); upstream issue IOExtend/RvtIO#452 (watch it); REDEMPTION GATE G1–G9 ✅ (round trip on the public sample, release
 `rvt-vault-v0.2.0-rc.2` PRE-release, .rvt on by default labelled "Revit file (trial)", tour features on .rvt-opened buildings, G8a–g2 fixed);
@@ -228,6 +236,65 @@ e. RED cases: a change file made from another model → refused whole (file iden
 
 **Standing note (owner 2026-12-16):** once on the .NET partition, contribute improvements UPSTREAM to RvtIO / rvt-rs, see
 §MIGRATION ⚑ UPSTREAM CONTRIBUTIONS.
+
+## §RVT-PARITY — SPEC 2026-12-16: full read + full write-back as a DENOMINATOR, with Revit feedback as DATA (owner decisions 8 + 9). Written before any code.
+**Issue it closes:** "write-back works" has been claimed on one window's Mark. The Modeller logs ~40 kinds of edit (`GEOM_MOVE`, `GEOM_DELETE`, `GEOM_INSERT`,
+`GEOM_PARAM`, `GEOM_ROTATE`, `GEOM_SCALE`, `GEOM_TYPE`, `GEOM_RETYPE`, `GEOM_LEVEL`, `GEOM_WALL`, `GEOM_SLAB`, … counted from `modeller/*.js` string literals
+2026-12-16, a rough count: the authoritative list is the op registry the census reads); write-back reaches ONE (text parameters on ~3 classes). Parity is
+stated as **X of N (edit kind × element class)** cells, N from the registry, never from a hand-picked example (the AD-LAYER LAW's rule, applied here).
+### 1. Three layers, one direction of dependency (this is decision 9)
+| layer | knows | never knows | files |
+|---|---|---|---|
+| ENGINES (mechanism) | how to write bytes: RvtIO (params), our page writer (`rvt_pages.py`), later a record writer; the add-in stays parked | whether an edit is *allowed* | `tools/rvt-vault` apply step, `scripts/rvt_bridge/` |
+| CONTROL TABLE (policy, DATA) | for each cell: what has been PROVEN and by whom | how any engine works | `modeller/rvt_write_capability.json` (bim-ootb; one copy, read by the page AND the instrument) |
+| CONSUMERS (UI, change-file builder, witnesses) | read the table and obey it | what any engine does | `modeller/rvt_delta.js`, the "Save back to Revit" menu, W-RVT-CAPABILITY |
+**Rule:** feedback (Revit's, the BIM colleague's, a new RvtIO release) edits a ROW; if acting on it needs a code change, the layering is wrong: fix the layering,
+not the code path. An engine returns facts per op; only the table decides whether an op is attempted.
+### 2. The control table
+One row per cell `(op_kind, element_class, revit_release, engine)`: `{status, evidence[], note, since}`. Status ladder (each rung needs its evidence, a witness
+cannot claim a rung above its reach):
+`untested` < `engine_refuses` (engine said no, its reason kept) < `two_reader_proven` (TODAY = W-RVT-WRITE-NUM's five checks: L1 + L3 + value read back; L2 and L4 are not built, so they do not count yet: when they land they are added as a stricter rung between this one and `revit_opened`, by editing the ladder in the table, §RESULT) < `revit_opened` (a person opened it in Revit:
+record, see §4) ; side rung `revit_refused` (opened with a warning / repair / refusal): DEMOTES the cell below `two_reader_proven` until a new proof.
+Header: `min_status_to_apply` (default `two_reader_proven`; the owner can raise it to `revit_opened` by editing one value), `engine_pins`, `schema_version`.
+Consumers: an op whose cell is below the threshold goes to `not_applied_here` with reason `capability:<status>` and the row's `note` (YELLOW line in the UI);
+a cell absent from the table = `untested` AND the witness says INCONCLUSIVE (a registry kind with no row is a hole, not a pass).
+**Seed rows (all measured, no new claim):** `set_param Mark/Comments × Window` public file = `two_reader_proven` (§RVT-ROUNDTRIP-TOUR, W-RVT-APPLY GREEN);
+Door / Wall / Furniture on the public file = `engine_refuses` (RvtIO's reasons); wall height = `engine_refuses` (0 of 110); `move`, `delete`, `insert` =
+`engine_refuses` (`rvtio_unsupported`); everything else `untested`.
+### 3. The proof ladder with NO Revit (decision 8) — what each rung can and cannot say
+| rung | check | witness owner | says |
+|---|---|---|---|
+| L1 container | pages / seals / streams valid, RvtIO `save-as --check` | `w_rvt_pages_verify.py`, `rvtio_nonet.sh` | the file is well-formed |
+| L2 record | re-decode of the written record equals what was written; every other record byte-equal | to build (one decoder per class: the READ side) | the write did what was planned |
+| L3 element diff | rvt-rs element read: ONLY the planned elements differ (1 of 1,056 on the window case, 2026-12-16, key `parameter_id` / `source_element_id`) | W-RVT-WRITE-NUM (c, e) | nothing else moved |
+| L4 IFC delta | IFC of source vs IFC of edited, two readers (rvt-ifc, RvtIO): only the planned entities' property / placement differ | to build | the edit shows in the interchange view |
+| L5 decode oracle | our reader vs REVIT'S OWN IFC EXPORT of the source, per class (set 1 has both: §RVT-READER-COMPARE) | exists, per-class table | the class is read right BEFORE we trust a write of it |
+| L6 Revit | a person opens the written file | feedback record, §4 | the ONLY rung that says Revit accepts it |
+L1–L5 prove consistency between our implementations and Revit's own earlier output. **None of them proves Revit accepts the file; every result line says `revit=not_opened`.**
+Fidelity measure (L4 / L5): per class, the share of elements whose GlobalId-matched properties are equal, reported with the denominator; INCONCLUSIVE when the class is empty.
+### 4. Feedback intake (decision 9: data in, no code)
+`modeller/rvt_feedback/<date>_<who>.json`, fields the checklist already asks for: `file_sha256`, `revit_release`, `opened_ok`, `dialog_text`, `mark_seen`,
+`audit_messages`, `saveas_ok`, `notes`. A small script (`rvt_feedback_apply.py`) validates it against the table (the sha256 must belong to a written file
+the table cites) and moves the cell's status: `opened_ok` true and no dialog → `revit_opened`; any warning / repair / refusal → `revit_refused` with the
+text in `evidence`. It edits the table only. RED cases: a sha256 the table never cited → refused; a feedback that claims `opened_ok` with a non-empty `dialog_text` → refused as contradictory.
+### 5. The READ side is the same pattern
+`modeller/rvt_read_fidelity.json`: per class, the L5 measured fidelity and the verdict (`reads_right` / `partial` / `no_go`), from the existing comparison; the Modeller
+"Open .rvt" and the writer both consult it (a class that reads `no_go` is never a write target). Updating it after a new reader release = re-running the measurement, not editing code.
+### RESULT step 1 (2026-12-16) — W-RVT-CAPABILITY GREEN (bim-ootb #4062: `modeller/rvt_write_capability.json`, `modeller/rvt_capability.js`, `modeller/tests/witness_rvt_capability.js`)
+`§W_RVT_CAPABILITY_VERDICT judged=12 fail=0 inconclusive=0 edit_kinds=42 revit=not_opened verdict=PASS` (log `~/.cache/rvt_bridge/runs/cap/witness.log`). The denominator is read from the
+Modeller's own registries (history `OP_TYPES` 31, kernel `_WORKER_OPS` 20, fold cases 13) PLUS a literal scan of `modeller/*.js` (3 kinds named by none of them: `STR_REANCHOR`, `STR_RESPAN`,
+`STR_SIGNAL`: a registry gap, now rows). **The number this lane reports from now on: `§RVT_PARITY kinds_with_an_applicable_cell=1/42`** (GEOM_PARAM on window Mark / Comments and wall Comments;
+3 kinds `engine_refuses`: move, delete, insert through RvtIO; 38 `untested`). RED, in-process (R1–R5) and end to end on the real table (dropping GEOM_ROTATE + stripping one proof's evidence → exit 1,
+`FAIL K3 holes=GEOM_ROTATE`, `FAIL K4`). Not yet wired into any consumer (step 2), so no behaviour changed.
+### 6. Order (each: spec → RED → build → witness → PR)
+1. ✅ **DONE 2026-12-16 (witness, see RESULT above)** **W-RVT-CAPABILITY + the table + seed rows** (bim-ootb): RED = a registry kind with no row → INCONCLUSIVE; a `two_reader_proven` row citing no GREEN log → WRONG.
+2. `rvt_delta.js` and the menu read the table instead of the hard-coded `rvtio_unsupported` / text-only rule (deletion budget: the special cases go).
+3. `rvt_feedback_apply.py` + its two RED cases.
+4. **Increment-history study H1 / H2** (counts only; files saved by the team's licensed Revit, decision 6b): H1 = per file, how many elements hold more than one record copy;
+   H2 = for those, which FIELD CLASSES differ between copies (placement / parameter / relationship / cached geometry). Question it answers: what Revit itself changes on an
+   edit, learned from its own saves, before we write a move. Output: field-class counts, never values or names.
+5. L2 per-class record round-trip (decode → encode → byte-equal on every record of the corpus): **moved up (owner 2026-12-16: *"if rvtio is giving us insight into rvt makeup, parsing it out, why can't we reverse track back in, now that we can compute its trailing checksum back?"*)**. The checksum is solved (page seals + record checksums: our page code wrote a same-length value two readers accept); what is not solved is the exact inverse of each class's field encoding and everything that points at the changed bytes (lengths, offsets, increment tables, re-cut compressed pages). L2 IS that inverse, proven per class on the corpus BEFORE any new write class, and its reach (which classes round-trip, which do not) becomes rows in the table. Then the L4 IFC-delta witness.
+6. Only then: a class beyond RvtIO's scope (numbers, then move), each ending as a table row, each with `revit=not_opened` until a feedback record says otherwise.
 
 ## §RVTIO-NONET — the no-network wrapper (item 7b) · SPEC 2026-12-16
 Issue it closes: RvtIO is a third-party .NET program that reads (and will write) the team's private .rvt files; a run that opens
