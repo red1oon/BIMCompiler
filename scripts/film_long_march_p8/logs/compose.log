@@ -1,0 +1,84 @@
+§VOICE_AT beat=0 start=0.60 dur=1.74 end=2.33 (beat 0.00+0.60)
+§CUT beat=0 kind=title start=0.000 D=3.250 keys=0 voice=1.735 ch=
+§VOICE_AT beat=1 start=3.85 dur=8.02 end=11.87 (beat 3.25+0.60)
+§CUT beat=1 kind=still start=3.250 D=9.417 keys=0 voice=8.018 ch=
+§VOICE_AT beat=2 start=13.27 dur=3.31 end=16.57 (beat 12.67+0.60)
+§CUT beat=2 kind=still start=12.667 D=4.708 keys=0 voice=3.306 ch=
+§CLIP beat=3 take=A real=9.02s speed=x1.00 film=0.00-9.02s zoom=(400, 225, 1520, 855)
+§VOICE_AT beat=3 start=17.98 dur=10.10 end=28.08 (beat 17.38+0.60)
+§CUT beat=3 kind=app start=17.375 D=11.583 keys=0 voice=10.102 ch=1
+§TERM_REPLAY beat=4a take=A cmd=0 typed 98 chars (the take's own key stamps) return at 10.33s, output lines 0 at []s, voice from 10.78s, D=13.53s
+§VOICE_AT beat=4a start=39.74 dur=1.71 end=41.45 (beat 28.96+10.78)
+§CUT beat=4a kind=term start=28.958 D=13.542 keys=99 voice=1.707 ch=1
+§TERM_REPLAY beat=4b take=A cmd=1 typed 40 chars (the take's own key stamps) return at 4.50s, output lines 1 at [4.78]s, voice from 4.95s, D=6.62s
+§VOICE_AT beat=4b start=47.45 dur=1.07 end=48.52 (beat 42.50+4.95)
+§CUT beat=4b kind=term start=42.500 D=6.625 keys=41 voice=1.073 ch=1
+§TERM_REPLAY beat=4c take=A cmd=2 typed 64 chars (the take's own key stamps) return at 6.87s, output lines 0 at []s, voice from 7.32s, D=8.08s
+§CUT beat=4c kind=term start=49.125 D=8.083 keys=65 voice=None ch=1
+§TERM_REPLAY beat=4d take=A cmd=3 typed 11 chars (the take's own key stamps) return at 1.58s, output lines 1 at [1.79]s, voice from 2.03s, D=9.05s
+§TERM_ALLOW beat=4d the voice holds take A frame at install_clicked+0.6 s (the dialog text with "choose Allow") from 2.03s
+§VOICE_AT beat=4d start=59.24 dur=6.42 end=65.66 (beat 57.21+2.03)
+§CUT beat=4d kind=term start=57.208 D=9.042 keys=12 voice=6.418 ch=1
+§CLIP beat=5 take=A real=108.98s speed=x52.27 film=0.00-2.08s label="conversion  ·  {secs} s, sped up"
+§CLIP beat=5 take=A real=3.00s speed=x1.00 film=2.08-5.08s
+§CLIP beat=5 take=A real=4.05s speed=x1.00 film=5.08-9.13s label="zoomed in: the building framed (walls, doors, windows, slabs)" zoom=(1080, 600, 1880, 1050)
+§VOICE_AT beat=5 start=66.85 dur=7.63 end=74.48 (beat 66.25+0.60)
+§CUT beat=5 kind=app start=66.250 D=9.125 keys=0 voice=7.633 ch=1
+§CLIP beat=6 take=B real=6.72s speed=x1.00 film=0.00-6.72s
+§VOICE_AT beat=6 start=75.97 dur=6.73 end=82.71 (beat 75.38+0.60)
+§CUT beat=6 kind=app start=75.375 D=8.250 keys=0 voice=6.731 ch=2
+§CLIP beat=7 take=B real=7.39s speed=x1.00 film=0.00-7.39s
+§VOICE_AT beat=7 start=86.20 dur=4.20 end=90.40 (beat 83.62+2.58)
+§CUT beat=7 kind=app start=83.625 D=7.667 keys=5 voice=4.196 ch=2
+§VOICE_AT beat=8a start=91.89 dur=1.80 end=93.70 (beat 91.29+0.60)
+§CUT beat=8a kind=term start=91.292 D=3.125 keys=0 voice=1.805 ch=3
+§TERM_REPLAY beat=8b take=C typed 60 chars (seeded times) return at 6.07s, output lines 4 at real offsets 6.28-7.92s (real run 1.9s, not sped up), voice from 7.81s
+§VOICE_AT beat=8b start=102.23 dur=7.08 end=109.31 (beat 94.42+7.81)
+§CUT beat=8b kind=term start=94.417 D=15.708 keys=61 voice=7.083 ch=3
+§CLIP beat=9 take=B real=15.33s speed=x1.47 film=0.00-10.45s
+§VOICE_AT beat=9 start=110.72 dur=8.95 end=119.67 (beat 110.12+0.60)
+§CUT beat=9 kind=app start=110.125 D=10.458 keys=0 voice=8.949 ch=3
+§CUT beat=10 kind=interm start=120.583 D=2.208 keys=0 voice=None ch=
+§CLIP beat=11 take=D real=19.72s speed=x13.11 film=0.00-1.50s
+§CLIP beat=11 take=D real=1.80s speed=x1.00 film=1.50-3.30s
+§CLIP beat=11 take=D real=3.50s speed=x1.00 film=3.30-6.80s label="zoomed in: the info panel" zoom=(1560, 940, 1880, 1030)
+§VOICE_AT beat=11 start=123.39 dur=5.30 end=128.70 (beat 122.79+0.60)
+§CUT beat=11 kind=app start=122.792 D=6.792 keys=0 voice=5.304 ch=4
+§VOICE_AT beat=12 start=130.18 dur=4.20 end=134.38 (beat 129.58+0.60)
+§CUT beat=12 kind=still start=129.583 D=5.583 keys=0 voice=4.2 ch=
+§CLIP beat=13a take=D real=2.10s speed=x1.00 film=0.00-2.10s
+§CLIP beat=13a take=D real=2.10s speed=x1.00 film=2.10-4.20s
+§VOICE_AT beat=13a start=135.77 dur=3.38 end=139.15 (beat 135.17+0.60)
+§CUT beat=13a kind=app start=135.167 D=4.875 keys=0 voice=3.38 ch=5
+§CLIP beat=13b take=B real=10.82s speed=x9.27 film=0.00-1.17s
+§CLIP beat=13b take=D real=3.00s speed=x1.00 film=1.17-4.17s
+§CLIP beat=13b take=D4 real=4.50s speed=x1.00 film=4.17-8.67s
+§VOICE_AT beat=13b start=140.64 dur=7.17 end=147.81 (beat 140.04+0.60)
+§CUT beat=13b kind=app start=140.042 D=8.667 keys=0 voice=7.167 ch=5
+§CLIP beat=14 take=D real=9.32s speed=x2.10 film=0.00-4.43s
+§CLIP beat=14 take=D3 real=3.40s speed=x1.00 film=4.43-7.83s
+§VOICE_AT beat=14 start=149.31 dur=6.33 end=155.64 (beat 148.71+0.60)
+§CUT beat=14 kind=app start=148.708 D=7.833 keys=0 voice=6.332 ch=6
+§CLIP beat=15 take=D real=4.90s speed=x1.00 film=0.00-4.90s
+§VOICE_AT beat=15 start=157.14 dur=3.67 end=160.82 (beat 156.54+0.60)
+§CUT beat=15 kind=app start=156.542 D=5.167 keys=0 voice=3.674 ch=7
+§CLIP beat=16 take=D real=13.00s speed=x2.47 film=0.00-5.26s
+§VOICE_AT beat=16 start=162.31 dur=3.76 end=166.07 (beat 161.71+0.60)
+§CUT beat=16 kind=app start=161.708 D=5.250 keys=0 voice=3.761 ch=8
+§CLIP beat=17 take=D real=3.00s speed=x1.00 film=0.00-3.00s
+§CLIP beat=17 take=D2 real=3.50s speed=x1.00 film=3.00-6.50s
+§VOICE_AT beat=17 start=167.56 dur=5.71 end=173.27 (beat 166.96+0.60)
+§CUT beat=17 kind=app start=166.958 D=7.208 keys=0 voice=5.708 ch=9
+§CLIP beat=18 take=E real=19.17s speed=x2.65 film=0.00-7.23s
+§VOICE_AT beat=18 start=174.77 dur=5.73 end=180.49 (beat 174.17+0.60)
+§CUT beat=18 kind=app start=174.167 D=7.208 keys=0 voice=5.726 ch=10
+§VOICE_AT beat=19 start=181.97 dur=3.43 end=185.41 (beat 181.38+0.60)
+§CUT beat=19 kind=still start=181.375 D=4.833 keys=0 voice=3.43 ch=
+§CUT beat=20 kind=credit start=186.208 D=9.000 keys=0 voice=None ch=
+§CUT beat=211 kind=priorart start=195.208 D=11.000 keys=0 voice=None
+§CUT beat=212 kind=priorart start=206.208 D=11.000 keys=0 voice=None
+§FILM_LEN 217.208s beats=28
+§CHAPTERS 1=17.4s 2=75.4s 3=91.3s 4=122.8s 5=135.2s 6=148.7s 7=156.5s 8=161.7s 9=167.0s 10=174.2s
+§KEYS typed=277 of 277 returns=6 of 6 track_s=217.208 film_s=217.208 peak_before_scale=1.441 | §KEYS_VERDICT PASS
+§SUBS lines=27 file=~/.cache/film_long_march/work_p8/film.ass
+§MIX out=~/Videos/Revit_The_Long_March_Part_VIII_Redemption_EN_v1_2026-12-16.mp4 voice_only=~/.cache/film_long_march/work_p8/voice_only.mp4 T=217.208

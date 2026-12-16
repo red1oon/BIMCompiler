@@ -1,0 +1,28 @@
+§CUES beats=27 voiced=23 cut=[] verdicts={'INSTALL': True, 'OPEN': True, 'OVER_LIMIT': True, 'MARK0': True, 'EDIT': True, 'HANDBACK': True, 'CLOUD': True, 'REOPEN': True, 'PLAN': True, 'TM': True, 'MEASURE': True, 'CLASH': True, 'SHARE': True, 'CHARTS': True, 'ERP': True, 'PUSH_COUNTS': True, 'MEASURE_LWH': True, 'SHARE_CLASH': True, 'NO_ERROR_D': True, 'WALK': True, 'DOOR': True}
+§CUE 0 title | M: Keep your Revit, not your prison. | proof: owner's tagline (spec)
+§CUE 1 still | M: The Shawshank Redemption is probably the best analogy to draw from for a crime proprietary software license buyers didn't commit. | proof: owner's card line (FINAL STILLS ORDER row 2)
+§CUE 2 still | F: All your hard work goes to someone else. It's time to reclaim it. | proof: owner's card line (row 3, before chapter 1)
+§CUE 3 app | F: Jebel's architecture model is a one point one gigabyte Revit file, over the browser tab's limit. / M: So the page offers a small local instrument. Nothing is uploaded. | proof: take A dialog mark ("This Revit file is N MB … Nothing is uploaded anywhere.") + §VAULT_PANEL tier=above_browser_limit
+§CUE 4a term | M: Download it from the release page. | proof: take A term[0] code=0
+§CUE 4b term | F: Check its fingerprint. | proof: take A term[1] "…: OK"
+§CUE 4c term |  | proof: take A term[2] code=0
+§CUE 4d term | M: Run it. It listens on this computer only. / F: If the browser asks to let this site reach apps on this computer, choose Allow. | proof: take A term[3] §VAULT_LISTEN (127.0.0.1) + the Vault dialog text after Install (rvt_open.js: "…choose Allow…")
+§CUE 5 app | M: The page finds it and carries on. One hundred and eight seconds later, Jebel is on screen: over two thousand elements. | proof: take A §VAULT_PANEL helper_found, §RVT_OPEN_CONVERT secs=, the status line read after the reload (model_loaded.status)
+§CUE 6 app | F: To change a model, we take a public Revit sample. Pick a window: its Mark, read from the Revit file, is ninety-three. | proof: take B selected.panel {value 93, src Revit}
+§CUE 7 app | M: Type the new Mark, and set it. One change, and the window does not move. | proof: take B set: one op row {rvt.ALL_MODEL_MARK W-01 expect 93}, box_diff 0
+§CUE 8a term | F: Save back into Jebel's own model? | proof: take C (the same /v1/apply request as the menu)
+§CUE 8b term | M: Refused: it is a cloud model. Save a standalone local copy in Revit first. Your model is untouched. | proof: take C term: refused: cloud-model · file back: none · your model: unchanged
+§CUE 9 app | F: On a local file: Save back to Revit. / M: Written into a new copy beside it. Today, that means text values, on verified element classes. | proof: take B §RVT_HANDBACK applied=1, download sha = output_sha256
+§CUE 10 interm |  | proof: owner: the wide hole shot, ~2 s, no words
+§CUE 11 app | F: Open the edited file in the Viewer. / M: Our own reader reads the window back: W-01. | proof: take D §RVT_INFO Mark="W-01" + #info-rvt Mark shown
+§CUE 12 still | M: You are not escaping but merely using back your work and content elsewhere. | proof: owner's card line (row 5, before chapter 5)
+§CUE 13a app | F: The same building, in plan and in elevation, drawn from the model. | proof: take D §GRID_VIEW (GF) + §GRID_VIEW contours=elevation edges>0
+§CUE 13b app | M: Model it further. Then fold it into an ERP project order. / F: One push builds it: four phases, forty tasks. | proof: take B modelling snip + take D §PROJ_PUSH + the ERP window (D4), every amount hidden (§MASK)
+§CUE 14 app | F: A 4D schedule, made from the building. / M: And 5D, as charts: a page that opens in any browser. | proof: take D §TIME_MACHINE ON + Gantt; D3 §RENDER_CHARTS done, money hidden (§MASK)
+§CUE 15 app | M: Double-click any element to measure it: its length, width and height. | proof: take D §MEASURE_ITEM
+§CUE 16 app | F: Clash: where elements cut into each other, listed. One tap flies you there. | proof: take D §CLASH_MATRIX shown → §CLASH_REVEAL → §CLASH_PAIR_VIEW (no count voiced: G8h open)
+§CUE 17 app | M: Share a link: it opens the same building, from the same view. / F: Even the clash you were looking at comes with it. | proof: take D §SHARE_PREVIEW + D2 camera distance < 0.5 m
+§CUE 18 app | F: On a phone, the walk begins at a door. Turn the phone, and the view turns. / M: Take a step, and it walks with you. | proof: take E §WALK_DOOR, yaw turned (deg), 5 steps (metres)
+§CUE 19 still | F: When you are out, come and find me. / M: The details are in the guide. | proof: owner's closing card line + BIMUserGuide
+§CUE 20 credit |  | proof: spec credit + disclaimer wording
+§CUE 21 priorart |  | proof: row 21: extracted from the shipped notices (prior_art.json)

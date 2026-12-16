@@ -1,0 +1,97 @@
+§VOICE_ASR_TURN card=0.0 M
+  said : Keep your Revit, not your prison.
+  heard: Keep your Revit, not your prison.
+§VOICE_ASR_TURN card=1.0 M
+  said : The Shawshank Redemption is probably the best analogy to draw from for a crime proprietary software license buyers didn't commit.
+  heard: The Shawshank Redemption is probably the best analogy to draw from for a crime proprietary software license buyers didn't commit.
+§VOICE_ASR_TURN card=2.0 F
+  said : All your hard work goes to someone else. It's time to reclaim it.
+  heard: All your hard work goes to someone else. It's time to reclaim it.
+§VOICE_ASR_TURN card=3.0 F
+  said : Jebel's architecture model is a one point one gigabyte Revit file, over the browser tab's limit.
+  heard: Jebel's architecture model is a 1.1 gigabyte Revit file over the browser tabs limit.
+§VOICE_ASR_TURN card=3.1 M
+  said : So the page offers a small local instrument. Nothing is uploaded.
+  heard: So the page offers a small local instrument. Nothing is uploaded.
+§VOICE_ASR_TURN card=4.0 M
+  said : Download it from the release page.
+  heard: download it from the release page.
+§VOICE_ASR_TURN card=5.0 F
+  said : Check its fingerprint.
+  heard: Check its fingerprint.
+§VOICE_ASR_TURN card=7.0 M
+  said : Run it. It listens on this computer only.
+  heard: Run it, it listens on this computer only.
+§VOICE_ASR_TURN card=7.1 F
+  said : If the browser asks to let this site reach apps on this computer, choose Allow.
+  heard: If the browser asks to let the site reach apps on this computer, choose Allow.
+§VOICE_ASR_TURN card=8.0 M
+  said : The page finds it and carries on. One hundred and eight seconds later, Jebel is on screen: over two thousand elements.
+  heard: The page finds it and carries on. 108 seconds later, Jebel is on screen, over 2,000 elements.
+§VOICE_ASR_TURN card=9.0 F
+  said : To change a model, we take a public Revit sample. Pick a window: its Mark, read from the Revit file, is ninety-three.
+  heard: To change a model, we take a public Revit sample. Pick a window, it's mark, read from the Revit file is 93.
+§VOICE_ASR_TURN card=10.0 M
+  said : Type the new Mark, and set it. One change, and the window does not move.
+  heard: type the new mark and set it. One change and the window does not move.
+§VOICE_ASR_TURN card=11.0 F
+  said : Save back into Jebel's own model?
+  heard: Save back into Jebel's own model.
+§VOICE_ASR_TURN card=12.0 M
+  said : Refused: it is a cloud model. Save a standalone local copy in Revit first. Your model is untouched.
+  heard: Refused, it is a cloud model. Save a standalone local copy and Revit first. Your model is untouched.
+§VOICE_ASR_TURN card=13.0 F
+  said : On a local file: Save back to Revit.
+  heard: On a local file, save back to Revit.
+§VOICE_ASR_TURN card=13.1 M
+  said : Written into a new copy beside it. Today, that means text values, on verified element classes.
+  heard: written into a new copy beside it. Today, that means text values on verified element classes.
+§VOICE_ASR_TURN card=15.0 F
+  said : Open the edited file in the Viewer.
+  heard: Open the edited file in the viewer.
+§VOICE_ASR_TURN card=15.1 M
+  said : Our own reader reads the window back: W-01.
+  heard: Our own reader reads the window back, W01.
+§VOICE_ASR_TURN card=16.0 M
+  said : You are not escaping but merely using back your work and content elsewhere.
+  heard: You are not escaping, but merely using back your work and content elsewhere.
+§VOICE_ASR_TURN card=17.0 F
+  said : The same building, in plan and in elevation, drawn from the model.
+  heard: The same building, in plan and in elevation, drawn from the model.
+§VOICE_ASR_TURN card=18.0 M
+  said : Model it further. Then fold it into an ERP project order.
+  heard: Model it further, then fold it into an ERP project order.
+§VOICE_ASR_TURN card=18.1 F
+  said : One push builds it: four phases, forty tasks.
+  heard: One push builds it, four phases, 40 tasks.
+§VOICE_ASR_TURN card=19.0 F
+  said : A 4D schedule, made from the building.
+  heard: A 4D schedule made from the building.
+§VOICE_ASR_TURN card=19.1 M
+  said : And 5D, as charts: a page that opens in any browser.
+  heard: and 5D as charts, a page that opens in any browser.
+§VOICE_ASR_TURN card=20.0 M
+  said : Double-click any element to measure it: its length, width and height.
+  heard: Double-click any element to measure it. It's length, width, and height.
+§VOICE_ASR_TURN card=21.0 F
+  said : Clash: where elements cut into each other, listed. One tap flies you there.
+  heard: Clash where elements cut into each other listed. One tap flies you there.
+§VOICE_ASR_TURN card=22.0 M
+  said : Share a link: it opens the same building, from the same view.
+  heard: Share a link. It opens the same building from the same view.
+§VOICE_ASR_TURN card=22.1 F
+  said : Even the clash you were looking at comes with it.
+  heard: Even the clash you were looking at comes with it.
+§VOICE_ASR_TURN card=23.0 F
+  said : On a phone, the walk begins at a door. Turn the phone, and the view turns.
+  heard: On a phone, the walk begins at a door. Turn the phone and the view turns.
+§VOICE_ASR_TURN card=23.1 M
+  said : Take a step, and it walks with you.
+  heard: Take a step and it walks with you.
+§VOICE_ASR_TURN card=24.0 F
+  said : When you are out, come and find me.
+  heard: When you are out, come and find me.
+§VOICE_ASR_TURN card=24.1 M
+  said : The details are in the guide.
+  heard: The details are in the guide.
+§VOICE_WORDS cards=23 words=362

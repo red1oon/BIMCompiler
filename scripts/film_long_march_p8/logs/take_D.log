@@ -1,0 +1,34 @@
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_CLOCK D node=1797398728.618 firstFrameTs=1797398728.643
+§TAKE_MARK D boot t=1797398730.756
+§TAKE_MARK D picked t=1797398730.775
+§TAKE_CLOCK D node=1797398746.865 firstFrameTs=1797398728.643
+§TAKE_MARK D reopened t=1797398750.499 {"elements":834}
+§TAKE_D_EXPORT db_bytes=995328
+§TAKE_D canvas pick did not reach the window: APP._rvtInfo(guid) used
+§TAKE_MARK D rvt_info t=1797398762.575 {"line":"§RVT_INFO guid=2vrSC4nbr48v Mark=\"W-01\"","shown":"W-01"}
+§TAKE_MARK D plan_gf t=1797398772.187 {"line":"§GRID_VIEW contours=section mode=floor cutZ=1.00"}
+§TAKE_MARK D elev_front t=1797398777.787 {"line":"§GRID_VIEW contours=elevation mode=front edges=834"}
+§TAKE_MARK D tm_on t=1797398784.786 {"line":"§TIME_MACHINE ON — 837 ops, 18 days, project: 12/16/2026 → 1/3/2027"}
+§TAKE_MARK D tm_gantt t=1797398793.810
+§TAKE_MARK D measure t=1797398797.136 {"line":"§MEASURE_ITEM guid=2vrSC4nbr48vzSSOTHS463 class=IfcWall L=2.591 W=0.152 H=4.369 area=17.939 verts=96 batch=true","target":[672,450,"2vrSC4nbr48vzSSOTHS463","IfcWall"]}
+§TAKE_MARK D clash t=1797398811.094 {"cell":{"n":0,"pair":"ARC|STR"},"reveal":"§CLASH_REVEAL storey=active showing=20","view":"§CLASH_PAIR_VIEW from=list a=2vrSC4nbr48vzSSOTHS459 b=2vrSC4nbr48vzSSOTHS5_r present=2/2 missing=none sel=2vrSC4nbr48vzSSOTHS459,2vrSC4nbr48vzSSOTHS5_r overlap=1 target=-20.42,-5.67,-11.34 span=5.87"}
+§TAKE_MARK D share t=1797398816.175 {"line":"§SHARE_CLASH title=Clash: ARC vs STR — Hard clash"}
+§TAKE_CLOCK D2 node=1797398821.597 firstFrameTs=1797398821.614
+§TAKE_MARK D2 share_opened t=1797398827.456 {"dist_m":0.002064227302668574}
+§TAKE D2 frames=272 span_s=9.8 marks=1 keys=0
+§TAKE_MARK D cost5d_click t=1797398835.946 {"url":"boq_charts.html?db=import%3A%2F%2F2024_Core_Interior.edited.db%2Fv0&bld=2024_Core_Interior.edited&export=5d&v=1797398833738"}
+§TAKE_CLOCK D3 node=1797398836.133 firstFrameTs=1797398836.147
+§TAKE_MARK D3 charts t=1797398846.290 {"line":"§RENDER_CHARTS: done — 6 charts rendered, all OK","pies":2}
+§TAKE D3 frames=76 span_s=6.7 marks=1 keys=0
+§MASK viewer css=#find-selected-cost,#info-cost,#status
+§TAKE_MARK D erp_find t=1797398848.729 {"scoped":true}
+§TAKE_MARK D erp_push t=1797398853.000 {"push":"§PROJ_PUSH project=\"2024_Core_Interior.edited\" scope=\"Zoom Across · 834 items\" phases=+4 tasks=+40 lines=+55 products=+0 order=- plannedAmt=MASKED notes=[\"§PROJ_VERSION project=2024_Core_Interior.edited tag=eb1f80384d8c state=new\",\"NO_TASK_DATE_COLUMNS C_ProjectTask has no BIM_StartDate/BIM_EndDate (BIM Document plugin not started): task rows carry no dates\",\"NO_TASK_DATE_COLUMNS
+§TAKE_CLOCK D4 node=1797398856.374 firstFrameTs=1797398856.396
+§TAKE_MARK D4 erp_login t=1797398861.489
+§TAKE_D erp login user clicked
+§TAKE_D erp clicked Log In ›
+§TAKE_MARK D4 erp_window t=1797398873.092 {"rows":0}
+§TAKE D4 frames=269 span_s=12.1 marks=2 keys=0
+§TAKE D frames=2153 span_s=127.4 marks=14 keys=0
+§TAKE_D_RESULT OK {"elements":834,"rvt_info":"§RVT_INFO guid=2vrSC4nbr48v Mark=\"W-01\"","shown":"W-01","gf":"§GRID_VIEW contours=section mode=floor cutZ=1.00","front":"§GRID_VIEW contours=elevation mode=front edges=834","tm":"§TIME_MACHINE ON — 837 ops, 18 days, project: 12/16/2026 → 1/3/2027","measure":"§MEASURE_ITEM guid=2vrSC4nbr48vzSSOTHS463 class=IfcWall L=2.591 W=0.152 H=4.369 area=17.939 verts=96 batch=true","measure_target":"2vrSC4nbr48vzSSOTHS463","clash_reveal":"§CLASH_REVEAL storey=active showing=20","clash_view":"§CLASH_PAIR_VIEW from=list a=2vrSC4nbr48vzSSOTHS459 b=2vrSC4nbr48vzSSOTHS5_r present=2/2 missing=none sel=2vrSC4nbr48vzSSOTHS459,2vrSC4nbr48vzSSOTHS5_r overlap=1 target=-20.42,-5.67,-11.34 span=5.87","share_preview":"§SHARE_CLASH title=Clash: ARC vs STR — Hard clash","share_url":"http://HOST/viewer/viewer.html?db=import%3A%2F%2F2024_Core_Interior.edited.db%2Fv0#clash=2vrSC4nbr48vzSSOTHS459~2vrSC4nbr48vzSSOTHS5_r&st=Level%206&cam=-16.03,-2.01,-6.95&tgt=-20.42,-5.67,-11.34&tol=25","share_dist_m":0.002064227302668574,"boq_url":"boq_charts.html?db=import%3A%2F%2F2024_Core_Interior.edited.db%2Fv0&bld=2024_Core_Interior.edited&export=5d&v=1797398833738","charts":"§RENDER_CHARTS: done — 6 charts rendered, all OK","chart_mask":{"hid":["Cost Components by Discipline ($)","5D — Bill of Quantities (RS Means 2024 /","6D — Embodied carbon (EN 15978 stages), "],"kept":["pie: 5D — Cost by Discipline ($)","pie: Task Distribution by Phase","Task Count by Discipline","4D — Phase Duration (Total Days)","4D — Resource Workload (Man-Days by Phas","4D — S-Curve Progress","4D — Milestone Timeline","4D — Gantt Timeline (Strategic Tasks by ","🚧 Site Resources",""]},"mask":4,"find_cost":"§FIND_COST scope=\"Zoom Across · 834 items\" elements=834 cost=MASKED costExact=MASKED basis=tasks:40 lines=55 precision=null cur=USD pack=rsmeans2024_us ms=13","push":"§PROJ_PUSH project=\"2024_Core_Interior.edited\" scope=\"Zoom Across · 834 items\" phases=+4 tasks=+40 lines=+55 products=+0 order=- plannedAmt=MASKED notes=[\"§PROJ_VERSION project=2024_Core_Interior.edited tag=eb1f80384d8c state=new\",\"NO_TASK_DATE_COLUMNS C_ProjectTask has no BIM_StartDate/BIM_EndDate (BIM Document plugin not started): task rows carry no dates\",\"NO_TASK_DATE_COLUMNS C_ProjectTask has no BIM_StartDate/BIM_EndDate (BIM Document plugin not started): task rows carry no dates\",\"NO_TASK_DATE_COLUMNS C_ProjectTask has no BIM_StartDate/BIM_EndDate (BIM Document plugin not started): task rows carry no dates\",\"

@@ -1,0 +1,7 @@
+§GPU_PRE take=D used_mib=194
+§TAKES D exit=0 §TAKE_D_RESULT OK {"elements":834,"rvt_info":"§RVT_INFO guid=2vrSC4nbr48v Mark=\"W-01\"","shown":"W-01","gf":"§GRID_VIEW contours=section mode=floor cutZ=1.00","front":"§GRID_VIEW contours=elevation mode=front edge
+§GPU_PRE take=E used_mib=194
+Terminated
+§TAKES E exit=143 
+§GPU_PRE take=A used_mib=194
+§TAKES A exit=0 §TAKE_A_RESULT OK {"file_mb":1152,"elements":2098,"status_line":"DONE — PJAM - A 2,092 elements (65 instanced groups). 1 building(s) rendered.","biggest":[["IfcBuildingElementProxy","3DKmh4KYU088rGC_I0w4OF",207159.

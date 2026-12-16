@@ -1,0 +1,2 @@
+§GPU_PRE take=E used_mib=194
+§TAKES E exit=0 §TAKE_E_RESULT OK {"phone":{"isMobile":true,"phone":true,"w":412,"h":915},"elements":834,"prompt":true,"door":"§WALK_DOOR picked (31.2,23.9,1.2) dist=87.2m from 1 doors","walk":true,"turn_deg":58,"turn_lines":["§WA

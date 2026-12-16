@@ -1,0 +1,15 @@
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_CLOCK E node=1797398399.673 firstFrameTs=1797398399.701
+§TAKE_MARK E opened t=1797398403.288 {"elements":834,"phone":{"isMobile":true,"phone":true,"w":412,"h":915}}
+§TAKE_E pill-walk not visible: APP.toggleWalkMode() used
+§TAKE_E step pill done
+§TAKE_MARK E walk_prompt t=1797398404.808 {"prompt":true}
+§TAKE_E step set done
+§TAKE_E dialog confirm "Voice needs a one-time download of the English speech model (39 MB). It is kept in this browser, so voice then works off" accepted
+§TAKE_MARK E at_door t=1797398410.211 {"door":"§WALK_DOOR picked (31.2,23.9,1.2) dist=87.2m from 1 doors","walk":true}
+§TAKE_MARK E turn_start t=1797398411.012 {"yaw":-116.6}
+§TAKE_MARK E turned t=1797398415.778 {"yaw0":-116.6,"yaw1":-174.6,"deg":58}
+§TAKE_MARK E steps_start t=1797398417.328
+§TAKE_MARK E stepped t=1797398420.977 {"steps":5,"metres":3}
+§TAKE E frames=1159 span_s=24.3 marks=7 keys=0
+§TAKE_E_RESULT OK {"phone":{"isMobile":true,"phone":true,"w":412,"h":915},"elements":834,"prompt":true,"door":"§WALK_DOOR picked (31.2,23.9,1.2) dist=87.2m from 1 doors","walk":true,"turn_deg":58,"turn_lines":["§WALK_BASELINE alpha=2.0 offset=114.6° — camera frozen at door","§WALK_UNLOCK delta=6.0° — camera now follows device"],"steps":5,"step_m":3}
