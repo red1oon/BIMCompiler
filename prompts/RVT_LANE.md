@@ -70,8 +70,38 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
 9. **SEPARATION OF CONCERN (owner 2026-12-16, verbatim):** *"Separation of concern so that feedback only impact a control/config pattern."* Meaning:
    what Revit says about a write (opened / refused / warned) changes ONE DATA TABLE (§RVT-PARITY, the capability table), never engine or UI code.
 
-## ▶ RESUME HERE — SESSION CLOSE 2026-12-16 (read this first; the older block below is history)
-**2026-12-16 later: NEXT = §RVT-PARITY (spec below, decisions 8 + 9). Build order is its §6; steps 1 + 2 + 3 DONE (bim-ootb #4062 table, #4063 consumers obey it, #4064 feedback intake; 1 of 42 kinds applicable); L2 header witness DONE (W-RVT-L2-HEADER, three files PASS); H1 / H2 at header level DONE (W-RVT-H1-COPIES, no move write justified yet); L2 chain DONE (W-RVT-L2-CHAIN: size word, enclosing-record ids, in-stream resize arithmetic); W-RVT-OFFSET-REFS DONE (no u32 offset references in 3 files; one false positive caught); H2 body DONE (the header bbox is a cache: 19/19 + 3/3; placement source not located): the open decision is owner's: un-park the Revit add-in for geometry edits, or ask upstream RvtIO for a public record-body replace. The BIM colleague's feedback (2026-12-17) lands as a feedback record, not code.**
+## ▶ RESUME HERE — SESSION CLOSE 2026-12-17 (READ THIS FIRST; everything below it is history or detail)
+**Goal (owner): native .rvt use = full read + full write-back, proven WITHOUT a Windows reboot (decision 8), Revit's verdict arriving as DATA (decision 9).** Where it stands, measured: write-back is **parameter text only**, on a few classes (table: `1 of 42` edit kinds
+applicable, `§RVT_PARITY kinds_with_an_applicable_cell=1/42`); geometry writes (move / delete / insert) are **blocked on research**: Revit's real placement source is not located (below). **Nothing has been opened in Revit yet: every line says `revit=not_opened`.**
+**Waiting on the owner's BIM colleague (a real Revit machine, asked 2026-12-16 for 2026-12-17):** the test file `2024_Core_Interior.edited.rvt` (public MIT sample, ONE value written without Revit: window 20898 Mark `93` -> `W-01`, sha256 `67c806a19af3…`),
+checklist in the Drive folder "Revit open test 2026-12-16" (README only; the 33 MB files exceed the connector's ~7 MB cap, the owner sends them) and in `~/revit_open_test/`. **When the answers arrive:** write them as ONE record (§RVT-PARITY RESULT step 3: `dialog_kind`
+none|upgrade|warning|repair|error, `mark_seen`, `audit_messages`, `saveas_ok`, reporter = a role never a name) to `modeller/rvt_feedback/<date>_bim_colleague.json` in bim-ootb and run `node scripts/rvt_feedback_apply.js <record>` (dry run), then `--write`; no code changes. OK -> `revit_opened`; NOT OK -> `revit_refused` + Revit's text = the spec of what to fix.
+**Built this session (all merged unless marked; bim-ootb #4062 #4063 #4064; bim-compiler #1996-#2001, #2002 = this block, auto-merge):**
+| what | where | latest result (counts only; logs `~/.cache/rvt_bridge/runs/<dir>/`) |
+|---|---|---|
+| control table + policy module + witness | bim-ootb `modeller/rvt_write_capability.json`, `rvt_capability.js`, `tests/witness_rvt_capability.js` | `judged=12 fail=0`, 42 edit kinds, 1 applicable (`cap/`) |
+| Save back reads the table (fails closed), special case deleted | `rvt_delta.js`, `rvt_params.js`; W-RVTDELTA-MAKE D13 / D16 / D17, W-RVT-HANDBACK-UI + RED NO-TABLE | PASS; written file sha256 reproducible |
+| feedback intake | `scripts/rvt_feedback_apply.js`, `tests/witness_rvt_feedback.js` | `judged=18 fail=0`, 7 RED |
+| L2 header (136 bytes) | `scripts/rvt_bridge/w_rvt_l2_header.py` | 3 files PASS (970 + 1,434 + 2,645 records, RED caught) (`l2/`) |
+| L2 chain (record size word, trailer echo, resize arithmetic) | `w_rvt_l2_chain.py` | 3 files PASS (`l2chain/`) |
+| earlier copies (H1 / H2 header level) | `w_rvt_h1_copies.py` | measured, scan 100 % of reader records (`h1/`) |
+| offset references in other streams | `w_rvt_offset_refs.py` | 3 files CLEAN, RED valid, one false positive caught (`offrefs/`) |
+| H2 body level | `w_rvt_h2_body.py`, `w_rvt_h2_locate.py` | 22 / 22 translation pairs differ ONLY in the header bbox; placement not located (`h2body/`, `h2loc/`) |
+**Facts learned (measured; do not re-derive; each has its RESULT block in §RVT-PARITY):** (1) an element record = 16-byte header (u64 id, u32 SIZE, u16 release constant) + body + 16-byte trailer (flags 0 / 0x01000000, size ECHO); the first 136 bytes of a record-starting frame hold id, size,
+category `+0x12`, container `+0x32`, placement kind `+0x42`, class tag `+0x4a`, release marker `+0x50`, bbox 6 x f64 `+0x58`; 86 of 136 bytes documented, 50 opaque. (2) The id slot `0xffffffff` = a second-prologue frame nested in another element's record; its id is the ENCLOSING record's.
+(3) **The header bbox is a CACHE**: Revit's own moves change only it (22 / 22); the reader builds geometry from record bboxes (sketch lines etc.). (4) No other stream stores a record offset (u32). (5) A partition = 44-byte header + gzip members of ~128 KiB, each with a 32-byte header holding its compressed length + 8, member boundaries cut records;
+RvtIO's `PartitionStreamEditor` already does framing, Adler-32, segments, page seals and verification (internal; only SaveAs / PagedStreamRewrite / PartitionRecordRewrite + parameter edits are public). (6) Revit's earlier record copies sit in DIFFERENT partition streams; an edit that leaves the header alone changed the body (parameters).
+(7) Four of my own earlier readings were WRONG and are corrected inline: the word at `+0x08` is the record size (not flags); sentinel ids come from the enclosing record (not Global/ElemTable); location equals the header box on 568 / 970 (not 791); a repeated constant in a table looks like an offset table (count DISTINCT values).
+**Do NOT:** build a bbox / header move (it writes a cache); claim Revit accepts anything before a feedback record says so; rebuild RvtIO's container layers; fork RvtIO; name a private file, id or value in any repo, PR, film or guide (counts only); count occurrences where distinct values are meant.
+**OPEN OWNER DECISION (asked, unanswered):** geometry edits (move / delete / insert) need either (a) the **Revit add-in** applying them through Revit's public API on a local copy (parked since 2026-12-16; needs one Revit machine to build + test), or (b) an **upstream RvtIO "replace this record body"** operation (upstream candidate (e); NOT posted: it publishes to a third-party repo, needs the owner's word) plus our body-layout research
+with no end date. Also still open from 2026-12-16: promote rc.2; flat-contact clash (G8h); 5D slab quantity; G10.
+**Next work, in order (none needs an owner answer):** (1) apply the colleague's feedback record when it arrives. (2) Widen PARAMETER coverage: run W-RVT-WRITE-NUM on more classes / releases (RvtIO writes parameters on verified classes), each GREEN becomes a table row with its evidence; the one cell today is window Mark 2024. (3) Placement-source hunt, read-only:
+enumerate ALL records owned by one element id across the partition (RvtIO channels 101 / 102 / 103 framing, read its source `Parsing/PartitionFraming.cs`) and diff them between Revit's own before / after copies; the move must be in some record we have not compared. (4) Item 1a (family-parameter rung in `modeller/family_flex.js`). (5) `docs/RvtWriteBack.md` still calls the engine "an open decision": update to decision 1 + the status table (re-publish through the safe deploy). (6) 4D items owned here (decision 2): building-DB frame / scale gate (§Q.69), IFC-only identical.
+**Environment (so the next session does not rediscover it):** run the bridge witnesses with `python3 -I` EXCEPT anything importing `rvt_pages` (needs numpy: plain `python3`); reader tools run under strace from `RVT_BIN` (default `~/.cache/rvt_bridge/src/rvt-rs/target/release`); every RvtIO run through `scripts/rvt_bridge/rvtio_nonet.sh`; dumps of the 1 GB team files take ~3 min each (run long jobs in the background); in a bim-ootb worktree `ln -s ~/bim-ootb/node_modules node_modules` (untracked) to run
+`scripts/gen_manifest.js` / `bump.js` (`?v=` = first 8 hex of the file's SHA-256, modules.json lists every lazy module AND its JSON asset); after a squash-merge never push more commits to the merged branch (they orphan): new branch off fresh origin/master; check `gh pr view` before every follow-up.
+**Migration (Windows .NET partition, owner plan):** unchanged below; the luggage (`~/rvt_luggage`, `restage.sh`) was re-staged at the close of 2026-12-17 (`STAGED_AT.txt`); the Windows session starts with the no-LFS settings, then reads THIS block.
+
+## ▶ RESUME HERE — SESSION CLOSE 2026-12-16 (HISTORY, superseded by the block above)
 **Done this session:** §RVTIO-NONET wrapper; rvt-rs vs RvtIO comparison (§RVT-READER-COMPARE); RvtIO write sweep + correction (3/36 fair, two-reader
 proof GREEN); upstream issue IOExtend/RvtIO#452 (watch it); REDEMPTION GATE G1–G9 ✅ (round trip on the public sample, release
 `rvt-vault-v0.2.0-rc.2` PRE-release, .rvt on by default labelled "Revit file (trial)", tour features on .rvt-opened buildings, G8a–g2 fixed);
@@ -495,6 +525,7 @@ README), then copy `~/rvt_luggage/` to the USB and check its README opens; (4) n
 | the comparison map + the gap chart | MODELLER_MASTER §VS-REVIT (consolidated 2026-12-15); `scripts/film_long_march_roadmap/revit_gap_chart.py` |
 | films | FILM_REVIT_LONG_MARCH: PART VII storyboard / build result, SERIES ROADMAP |
 | guides | `docs/BIMUserGuide.md` (Open a Revit .rvt file), `docs/RvtWriteBack.md` |
+| parity denominator, control table, feedback intake, proof ladder L1-L6 | §RVT-PARITY (this file) + its RESULT blocks (step 1-3, W-RVT-L2-HEADER, -L2-CHAIN, -OFFSET-REFS, -H1-COPIES, -H2-BODY / -H2-LOCATE, the RvtIO container FINDING) |
 
 ## Tools and caches (this machine)
 
@@ -506,6 +537,6 @@ README), then copy `~/rvt_luggage/` to the USB and check its README opens; (4) n
 - Scripts (this repo, counts only): `scripts/rvt_bridge/` — `w_rvt_bridge.py`, `w_rvt_extra.py`, `w_rvt_expect.py`, `w_rvt_place.py`,
   `rvt_pages.py` (the ONE page-seal owner), `w_rvt_page_codec.py`, `w_rvt_pages_verify.py`, `w_rvt_a0_verify.py`, `a0/`,
   `w_rvt_4d5d_census.py`; `scripts/probe_4d_rvt_referee.py`.
-- Private runs and file lists: `~/.cache/rvt_bridge/runs/` (`set1/`, `set2/`, `a0/`, `4d5d/files.txt`, `4dref/`, `params/`),
+- Private runs and file lists: `~/.cache/rvt_bridge/runs/` (`set1/`, `set2/`, `a0/`, `4d5d/files.txt`, `4dref/`, `params/`; 2026-12-17: `cap/`, `l2/`, `l2chain/`, `h1/`, `offrefs/`, `h2body/`, `h2loc/`), the shareable test files `~/.cache/rvt_bridge/share/` and `~/revit_open_test/`,
   public files `~/.cache/rvt_bridge/public/magnetar/`. Film sources: `~/.cache/film_vault/`.
 - Credits in every guide and film that uses them: RvtIO (mahach666, MIT), reviter, rvt-rs (Apache-2.0).
