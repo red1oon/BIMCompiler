@@ -1,0 +1,47 @@
+§FACT file_mb=1099
+§FACT dialog_allow=null
+§FACT convert_s=108.0
+§FACT entities=106161
+§FACT status_elements=2092
+§FACT db_elements=2098
+§FACT framed={"shell": 624, "moved_m": 166.12}
+§FACT mark0="93"
+§FACT mark1="W-01"
+§FACT box_diff=0
+§FACT cloud_lines=4
+§FACT reopen_elements=834
+§FACT rvt_info="\u00a7RVT_INFO guid=2vrSC4nbr48v Mark=\"W-01\""
+§FACT shown_mark="W-01"
+§FACT elev_edges=834
+§FACT share_dist_m=0.002064227302668574
+§FACT erp_mask="\u00a7MASK erp hidden=2"
+§FACT push_phases=4
+§FACT push_tasks=40
+§FACT push_lines=55
+§FACT measure_lwh=[2.591, 0.152, 4.369]
+§FACT d_error=null
+§FACT turn_deg=58
+§FACT step_m=3
+§FACT steps=5
+§VERDICT INSTALL=True
+§VERDICT OPEN=True
+§VERDICT OVER_LIMIT=True
+§VERDICT MARK0=True
+§VERDICT EDIT=True
+§VERDICT HANDBACK=True
+§VERDICT CLOUD=True
+§VERDICT REOPEN=True
+§VERDICT PLAN=True
+§VERDICT TM=True
+§VERDICT MEASURE=True
+§VERDICT CLASH=True
+§VERDICT SHARE=True
+§VERDICT CHARTS=True
+§VERDICT ERP=True
+§VERDICT PUSH_COUNTS=True
+§VERDICT MEASURE_LWH=True
+§VERDICT SHARE_CLASH=True
+§VERDICT NO_ERROR_D=True
+§VERDICT WALK=True
+§VERDICT DOOR=True
+§FACTS takes=['A', 'B', 'C', 'D', 'E'] verdicts_true=21/21

@@ -45,12 +45,25 @@ const INST = path.join(OUT, 'install'), REL = 'rvt-vault-v0.2.0-rc.2';
     const found = await R.waitLine(/§VAULT_PANEL helper_found/, mm, 30e3); await R.mark('helper_found', { line: found });
     const conv = await R.waitLine(/§RVT_OPEN_CONVERT|§RVT_OPEN_FAIL/, mm, 900e3); await R.mark('converted', { line: conv });
     const shown = await R.waitLine(/§RVT_OPEN_YELLOW_SHOWN|§RVT_OPEN_FAIL/, mm, 900e3);
-    for (let i = 0; i < 600; i++) { const ok = await pg.evaluate(() => { try { return window.APP.db && window.APP.streaming === false && window.APP.dbQuery('SELECT COUNT(*) FROM elements_meta')[0][0] > 0; } catch (e) { return false; } }); if (ok) break; await R.hold(500); }
+    // v1b: the page reloads at ?db=… — every evaluate here may meet a detached frame (run 2 died on it): retried, and the screencast restarted on the new document (as take D)
+    await R.stopRec(); await R.startRec(); await R.mark('rec_restart');
+    for (let i = 0; i < 600; i++) { const ok = await pg.evaluate(() => { try { return window.APP.db && window.APP.streaming === false && window.APP.dbQuery('SELECT COUNT(*) FROM elements_meta')[0][0] > 0; } catch (e) { return false; } }).catch(() => false); if (ok) break; await R.hold(500); }
     clearInterval(mergeWatch);
-    res.elements = await pg.evaluate(() => { try { return window.APP.dbQuery('SELECT COUNT(*) FROM elements_meta')[0][0]; } catch (e) { return null; } });
-    await R.mark('model_loaded', { elements: res.elements, yellow: shown });
-    // close any yellow note the open shows after a short read, then hold on the model
+    res.elements = await pg.evaluate(() => { try { return window.APP.dbQuery('SELECT COUNT(*) FROM elements_meta')[0][0]; } catch (e) { return null; } }).catch(() => null);
+    res.status_line = await pg.evaluate(() => { const e = document.getElementById('status') || document.querySelector('.status-bar, #status-bar'); return e ? e.innerText.slice(0, 200) : null; }).catch(() => null);
+    await R.mark('model_loaded', { elements: res.elements, yellow: shown, status: res.status_line });
+    // hold 1: the default view with the YELLOW note + status line (the handoff's "different hold")
     await R.hold(6e3); await R.mark('model_hold_end');
+    // hold 2 (handoff finding: the default view is dominated by one large box): what dominates, measured, then the building's own shell framed the way Find frames a group
+    res.biggest = await pg.evaluate(() => { try { return window.APP.dbQuery("SELECT m.ifc_class, m.guid, t.bbox_x*t.bbox_y*t.bbox_z v, t.bbox_x, t.bbox_y, t.bbox_z FROM elements_meta m JOIN element_transforms t ON t.guid=m.guid ORDER BY v DESC LIMIT 3"); } catch (e) { return String(e.message); } }).catch(e => String(e.message));
+    console.log('§TAKE_A_BIGGEST ' + JSON.stringify(res.biggest));
+    const cam0 = await pg.evaluate(() => window.APP.camera.position.toArray()).catch(() => null);
+    await pg.evaluate(() => window.APP.loadNavigate && window.APP.loadNavigate()).catch(() => { }); await R.hold(1500);   // v1b run 1: focusElement lives in the lazily loaded navigate module
+    const shell = await pg.evaluate(() => { try { const g = window.APP.dbQuery("SELECT guid FROM elements_meta WHERE ifc_class IN ('IfcWall','IfcWallStandardCase','IfcCurtainWall','IfcWindow','IfcDoor','IfcSlab','IfcRoof','IfcColumn','IfcStair')").map(r => r[0]); window.APP.focusElement(g, { item: false, frame: true }); return g.length; } catch (e) { return 'ERR ' + e.message; } }).catch(e => 'ERR ' + e.message);
+    await R.hold(3e3); const cam1 = await pg.evaluate(() => window.APP.camera.position.toArray()).catch(() => null);
+    res.frame = { shell, moved_m: cam0 && cam1 ? +Math.hypot(cam0[0] - cam1[0], cam0[1] - cam1[1], cam0[2] - cam1[2]).toFixed(2) : null };
+    console.log('§TAKE_A_FRAME shell_elements=' + shell + ' camera_moved_m=' + res.frame.moved_m + ' (focusElement group frame = Find\'s group zoom)'); await R.mark('framed', res.frame);
+    await R.hold(6e3); await R.mark('framed_hold_end');
     res.convert = conv; res.helper_found = found; res.listen = (r4.rec.lines.find(l => /§VAULT_LISTEN/.test(l.text)) || {}).text; res.popups = await pg.evaluate(() => window.__popups);
     res.sha_ok = R.term[1] && R.term[1].lines.some(l => / OK$/.test(l.text)) && R.term[1].code === 0;
     res.download_ok = R.term[0] && R.term[0].code === 0;

@@ -9,7 +9,7 @@ Read the log after every run.
 ```
 
 ## ▶ RESUME HERE — "resume film" (2026-12-15: Part VI "Normandy" **v3 SPLICED (phone only)**, awaiting red1's viewing; v1 + v2 kept)
-**▶ PART VIII "REDEMPTION" BUILD IN PROGRESS (2026-12-16): storyboard v1 written, takes A (install + open Jebel) / B (Modeller edit + save back) / C (Jebel cloud refusal) recorded GREEN; NOT composed yet. Next builder: read "▶ FILM BUILDER HANDOFF — PART VIII" at the end of this file.**
+**▶ PART VIII "REDEMPTION" v1 BUILT (2026-12-16), awaiting red1's viewing: `~/Videos/Revit_The_Long_March_Part_VIII_Redemption_EN_v1_2026-12-16.mp4` (3:37) + `_phone.mp4` (5.6 MB); every film check PASS; record = §PART VIII BUILD RESULT v1 at the end of this file (what is shown, what is not and why). Builder `scripts/film_long_march_p8/` (`run_takes.sh A B C D E` then `build.sh v1`).**
 **▶ NEXT FILM (2026-12-16): Part VIII "REDEMPTION" — the guide for Autodesk users ("Keep your Revit, not your prison."); spec §PART VIII "REDEMPTION"; GATE = RVT_LANE ▶ REDEMPTION GATE G1–G9, no take before it is green.**
 **Part VI v3 is a SPLICE of v2** (`~/Videos/Revit_The_Long_March_Part_VI_EN_v3_2026-12-15_phone.mp4`, 2:19, phone only): beat 3 re-taken on the app's own pair view (bim-ootb #4048), 2 s holds at 0:13 and 0:45; every film check PASS + the new SPLICE check; builder `scripts/film_long_march_p6v3/`; record: §PART VI BUILD RESULT v3 at the end of this file. v2 status, kept:
 **▶ Part VII "Inside Man" READY-LIST (2026-12-15 late): the vault opens for real, measured; the next session's ordered work + the film's measured beats = MODELLER_MASTER "▶ NEXT SESSION — INSIDE MAN (Part VII) READY-LIST". Storyboard from those beats only.**
@@ -1169,3 +1169,42 @@ credit + disclaimer card and the PRIOR ART card(s) (row 21, sources listed there
   writes `scripts/film_long_march_p8/logs/take_D.log` in the worktree `/tmp/wt-film-p8-doc` (uncommitted there; frames in `work_p8/takeD`). Read that log first.
 **Diff-grep note:** the 6–7 digit numbers left in the committed logs are entity counts (106161), byte counts, and decimal digits of the PUBLIC sample's
 window box (local metres); none is a Jebel coordinate; `save_back.py` carries RvtIO's built-in Mark id -1001203. Code timeouts are written as `NNe3`.
+
+## PART VIII BUILD RESULT v1 (2026-12-16; scripts + logs `scripts/film_long_march_p8/`, film NOT in git; spec §PART VIII + STORYBOARD v1 rows 0–21; handoff above)
+**Output:** `~/Videos/Revit_The_Long_March_Part_VIII_Redemption_EN_v1_2026-12-16.mp4` (217.2 s, 1920x1080, 15.4 MB) + `…_phone.mp4` (1280 px, 5.6 MB).
+**Build:** takes `JEBEL=<Revit Models folder> bash run_takes.sh A B C D E` (headless, Xvfb, no DBus, `flock -o /tmp/rvt_browser.lock`, nvidia-smi gate; bim-ootb
+origin/main c61aa7857 in `/tmp/wt-film-p8`), then `bash build.sh v1` (CPU: facts → prior_art → cues → voice (Kokoro af_heart / am_michael 1.10) → voice_asr →
+cards → compose → film_checks → phone copy). Every spoken number is generated from `figures.json` (facts.py: 18/18 claim verdicts True, none cut).
+**Chapter timings (film s):** title 0 · Red 3.3 · Andy at the books 12.7 · 1 Revit open 17.4 (install split 4a–4d, open) · 2 model change 75.4 · 3 save back 91.3 ·
+wide hole 120.6 (2.2 s, no words) · 4 reopen 122.8 · Warden card 129.6 · 5 main features 135.2 · 6 4D 5D 148.7 · 7 measure 156.5 · 8 clash 161.7 · 9 share 167.0 ·
+10 walk 174.2 · beach 181.4 · credit 186.2 · prior art 1/2 195.2, 2/2 206.2.
+**Film checks (logs/film_checks.log):** HOLDS PASS 28 · K2 PASS 7 typed runs (keys −11.6 dBFS, no voice over typing) · DECODE 0 · BLACK none · SILENCE PASS (two runs > 2 s:
+the wide-hole intermission and the credits) · FIT PASS 24 · ASR PASS 23/23 key phrases in their beats · NO-MONEY PASS (OCR of every second, 217 frames: no figure;
+nothing voiced/captioned; §MASK lines from the takes) · PRIVACY PASS (OCR + every committed file: no private path / names; 6–7 digit numbers on screen are only in
+public-sample beats) · §PANEL_OVERFLOW none · §DIAG_TEXT_OVERLAP none · contact sheet read once by the builder.
+**Takes, v1b fixes (each a script fix, logged):** A re-run (v1's frames had been wiped by a queued re-run's `rm -rf` before the lock → `run_takes.sh` now waits for the
+lock first; a detached-frame crash at the reload → retried + screencast restarted). Handoff finding "building not legible": measured — the three largest elements are
+`IfcBuildingElementProxy` boxes about 120 x 120 x 14 m (`§TAKE_A_BIGGEST`); the film holds the status line (2,092 elements, voiced "over two thousand") then the shell
+(624 walls/doors/windows/slabs/…) framed by the Viewer's own group focus (`§TAKE_A_FRAME camera_moved_m=166.12`), shown zoomed and labelled. Conversion 108 s
+(`§RVT_OPEN_CONVERT secs=`), shown x52 and labelled with its real seconds. The browser's local-network "Allow" prompt is not capturable headless: the split's page side
+holds the Vault dialog's own text ("… choose Allow …", visible for 2 s after Install) while F voices it. D: ERP route added (Find → whole model as scope →
+› ERP `§PROJ_PUSH phases=+4 tasks=+40 lines=+55` → open ↗ → sign-in as GardenAdmin → the Project window `§IDEMPIERE window=Project(130)`), money hidden (`§MASK`);
+the 5D charts page keeps the pies and the 4D charts, the cost-components bar chart, the BoQ table and the carbon chart hidden (`chart_mask` in take_D.log); the cost bar draws for ~1 s before
+the mask, so the film uses only the frames after it); cost / plannedAmt never written to the take log. E written: Pixel-7 page on take D's own DB export, Walk →
+`§WALK_DOOR` ground-floor door → phone turn 0→60° = view 58° → 5 steps = 3.0 m (a native confirm, the voice model download, froze v1 of E; a dialog handler added).
+**Not shown, and why:** the canvas pick did not reach window 20898 in D (it sits behind a column at the framed pose); the info panel was opened by the Viewer's
+own `APP._rvtInfo(guid)` (logged), so the panel's generic rows read "—" and only the REVIT block "Mark: W-01" is zoomed. No element count, cost, clash count
+(G8h open) or the walk's degrees/metres are voiced. The cloud refusal (Jebel S) is the terminal run of the same `/v1/apply` request, the round trip is on the public
+sample (G10 not green). Hands-free = the phone turn + steps as the take shows; no voice actions filmed.
+**Prior art (row 21, `§FILM_PRIOR_ART n=16`):** two cards, extracted: the release NOTICE.md + LICENSES (rvt-vault, rvt-rs, RvtIO.Cli) and RvtIO's third-party
+notices (BouncyCastle, OpenMcdf, SharpZipLib, IOScene, NwcIO, .NET runtime libraries); bim-ootb THIRD_PARTY_NOTICES rows for the libraries the captured pages
+fetched (three.js, sql.js, three-mesh-bvh, web-ifc, sql.js-httpvfs) + Chart.js 4.4.1 from its file header; kokoro-onnx 0.6.1 from its dist-info. **Left out,
+logged:** the Kokoro-82M model weights (no licence file on this machine: only `kokoro-v1.0.onnx`, `voices-v1.0.bin`). reviter is credited on the credit card
+as the spec does (no licence file read).
+**Voice:** owner's card lines verbatim (title respelled "Revvit" for the voice only: ASR heard "rivet"); reworded for ASR: "a page that opens in any browser",
+"the walk begins at a door".
+**Findings for other lanes (not voiced):** `/v1/hello` answers `version=0.1.0` from the 0.2.0-rc.2 release (RVT_LANE); the Viewer's info panel stays empty when
+opened by guid without a pick.
+**Diff-grep:** 6–7 digit numbers in the committed logs = entity count 106161, byte counts (995328 DB export, 5613414 phone file), the three proxy VOLUMES in m³
+(207159 / 200981 / 200436, not coordinates), and OCR readings of public-sample screens (4101320, 1887200 …); no Jebel coordinate.
+

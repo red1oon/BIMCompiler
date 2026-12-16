@@ -1,0 +1,18 @@
+§CARD title texts=4 overflow=0 overlap=[]
+§CARD credit texts=6 overflow=0 overlap=[]
+§CARD strip1 texts=0 overflow=0 overlap=[]
+§CARD strip2 texts=0 overflow=0 overlap=[]
+§CARD strip3 texts=0 overflow=0 overlap=[]
+§CARD strip4 texts=0 overflow=0 overlap=[]
+§CARD strip5 texts=0 overflow=0 overlap=[]
+§CARD strip6 texts=0 overflow=0 overlap=[]
+§CARD strip7 texts=0 overflow=0 overlap=[]
+§CARD strip8 texts=0 overflow=0 overlap=[]
+§CARD strip9 texts=0 overflow=0 overlap=[]
+§CARD strip10 texts=0 overflow=0 overlap=[]
+§CARD priorart1 texts=11 overflow=0 overlap=[]
+§CARD priorart2 texts=11 overflow=0 overlap=[]
+§CARD_PRIORART parts=2
+§PANEL_OVERFLOW none
+§DIAG_TEXT_OVERLAP none
+§CARDS_VERDICT PASS

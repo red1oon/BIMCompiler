@@ -1,0 +1,67 @@
+§CHK_FILM ~/Videos/Revit_The_Long_March_Part_VIII_Redemption_EN_v1_2026-12-16.mp4 dur=217.208333s size=15356125
+§CHK_HOLDS_VERDICT PASS judged=28 under_2s=[]
+§K2 OK   run 85.70-85.80 keys=1 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.8 dB (gap 163.2) | film peak -13.7 dBFS
+§K2 OK   run 95.00-100.58 keys=61 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.8 dB (gap 163.2) | film peak -10.7 dBFS
+§K2_VERDICT PASS runs=7 bad=0 mean_key_peak=-11.6 dBFS
+§CHK_DECODE errors=0
+§CHK_BLACK none
+§CHK_SILENCE OK   119.62-123.42s (3.79s) inside the intermission / credits
+§CHK_SILENCE OK   185.36-217.22s (31.85s) inside the intermission / credits
+§CHK_SILENCE_VERDICT PASS runs>2s=2 outside_allowed=0
+§CHK_FIT OK   beat=1 kind=still content_h_frac=1.000
+§CHK_FIT OK   beat=2 kind=still content_h_frac=0.996
+§CHK_FIT OK   beat=3 kind=app content_h_frac=0.952
+§CHK_FIT OK   beat=4a kind=term content_h_frac=0.859
+§CHK_FIT OK   beat=4b kind=term content_h_frac=0.859
+§CHK_FIT OK   beat=4c kind=term content_h_frac=0.859
+§CHK_FIT OK   beat=4d kind=term content_h_frac=0.952
+§CHK_FIT OK   beat=5 kind=app content_h_frac=0.948
+§CHK_FIT OK   beat=6 kind=app content_h_frac=0.948
+§CHK_FIT OK   beat=7 kind=app content_h_frac=0.952
+§CHK_FIT OK   beat=8a kind=term content_h_frac=0.948
+§CHK_FIT OK   beat=8b kind=term content_h_frac=0.948
+§CHK_FIT OK   beat=9 kind=app content_h_frac=0.948
+§CHK_FIT OK   beat=10 kind=interm content_h_frac=1.000
+§CHK_FIT OK   beat=11 kind=app content_h_frac=0.948
+§CHK_FIT OK   beat=12 kind=still content_h_frac=0.993
+§CHK_FIT OK   beat=13a kind=app content_h_frac=0.952
+§CHK_FIT OK   beat=13b kind=app content_h_frac=0.952
+§CHK_FIT OK   beat=14 kind=app content_h_frac=0.952
+§CHK_FIT OK   beat=15 kind=app content_h_frac=0.952
+§CHK_FIT OK   beat=16 kind=app content_h_frac=0.952
+§CHK_FIT OK   beat=17 kind=app content_h_frac=0.952
+§CHK_FIT OK   beat=18 kind=app content_h_frac=0.952
+§CHK_FIT OK   beat=19 kind=still content_h_frac=1.000
+§CHK_FIT_VERDICT PASS judged=24 below_60pct=[]
+§FILM_ASR FOUND beat=0 "not your prison" at 1.54s slot=0.00-3.25 | heard: keep your revit not your prison
+§FILM_ASR FOUND beat=1 "best analogy" at 6.21s slot=3.25-12.67 | heard: the shawshank redemption is probably the best analogy to draw from for a crime proprietary software license buyers didn't commit
+§FILM_ASR FOUND beat=2 "reclaim it" at 15.99s slot=12.67-17.38 | heard: all your hard work goes to someone else it's time to reclaim it
+§FILM_ASR FOUND beat=3 "local instrument" at 25.52s slot=17.38-28.96 | heard: jebel's architecture model is a 1 1 gigabyte revit file over the browser tabs limit so the page offers a small local instrument nothing is uploaded
+§FILM_ASR FOUND beat=4a "release page" at 40.62s slot=28.96-42.50 | heard: download it from the release page
+§FILM_ASR FOUND beat=4b "fingerprint" at 47.82s slot=42.50-49.12 | heard: check its fingerprint
+§FILM_ASR FOUND beat=4d "choose allow" at 64.99s slot=57.21-66.25 | heard: run it it listens on this computer only if the browser asks to let the site reach apps on this computer choose allow
+§FILM_ASR FOUND beat=5 "carries on" at 68.13s slot=66.25-75.38 | heard: the page finds it and carries on 108 seconds later jebel is on screen over 2 000 elements
+§FILM_ASR FOUND beat=6 "public revit sample" at 77.28s slot=75.38-83.62 | heard: to change a model we take a public revit sample pick a window its mark read from the revit file is 93
+§FILM_ASR FOUND beat=7 "does not move" at 89.25s slot=83.62-91.29 | heard: type the new mark and set it one change and the window does not move
+§FILM_ASR FOUND beat=8a "own model" at 93.07s slot=91.29-94.42 | heard: save back into jebel's own model
+§FILM_ASR FOUND beat=8b "cloud model" at 103.22s slot=94.42-110.12 | heard: refused it is a cloud model save a stand alone local copy in revit first your model is untouched
+§FILM_ASR FOUND beat=9 "verified element classes" at 118.03s slot=110.12-120.58 | heard: on a local file save back to revit written into a new copy beside it today that means text values on verified element classes
+§FILM_ASR FOUND beat=11 "window back" at 126.53s slot=122.79-129.58 | heard: open the edited file in the viewer our own reader reads the window back w01
+§FILM_ASR FOUND beat=12 "not escaping" at 130.38s slot=129.58-135.17 | heard: you are not escaping but merely using back your work and content elsewhere
+§FILM_ASR FOUND beat=13a "in elevation" at 137.45s slot=135.17-140.04 | heard: the same building in plan and in elevation drawn from the model
+§FILM_ASR FOUND beat=13b "project order" at 143.72s slot=140.04-148.71 | heard: model it further then fold it into an erp project order one push builds it four phases 40 tasks
+§FILM_ASR FOUND beat=14 "any browser" at 154.89s slot=148.71-156.54 | heard: a 4d schedule made from the building and 5d as charts a page that opens in any browser
+§FILM_ASR FOUND beat=15 "measure it" at 158.44s slot=156.54-161.71 | heard: double click any element to measure it its length width and height
+§FILM_ASR FOUND beat=16 "one tap" at 164.95s slot=161.71-166.96 | heard: clash where elements cut into each other listed one tap flies you there
+§FILM_ASR FOUND beat=17 "same view" at 170.44s slot=166.96-174.17 | heard: share a link it opens the same building from the same view even the class you were looking at comes with it
+§FILM_ASR FOUND beat=18 "view turns" at 177.83s slot=174.17-181.38 | heard: on a phone the walk begins at a door turn the phone and the view turns take a step and it walks with you
+§FILM_ASR FOUND beat=19 "find me" at 183.01s slot=181.38-186.21 | heard: when you are out come and find me the details are in the guide
+§FILM_ASR_VERDICT PASS 23/23 key phrases inside their beats
+§CHK_NO_MONEY ocr_frames=217 on_screen_hits=[] voiced_or_captioned=[] mask_lines=6 ['§MASK erp hidden=1', '§MASK erp hidden=2', '§MASK css="#info, .total-row, .chart-box.full, #carbon6d, #find-selected-cost, #info-cost, #tm-dash-col, #tm-var-box { visibility: hidden !important; }"', '§MASK erp hidden=1']
+§CHK_NO_MONEY_VERDICT PASS
+§CHK_PRIVACY ocr_hits=[] file_hits=[] files=47 six_seven_digit_on_screen=[(86, '7', '4101320'), (87, '7', '4101320'), (88, '7', '4101320'), (89, '7', '4101320'), (90, '7', '401320'), (117, '9', '4101320'), (118, '9', '4101320'), (119, '9', '4101320'), (140, '13a', '4101320'), (141, '13b', '1097200'), (142, '13b', '187200'), (143, '13b', '1887200')]
+§CHK_PRIVACY_VERDICT PASS
+§PANEL_OVERFLOW none
+§DIAG_TEXT_OVERLAP none
+§CARDS_VERDICT PASS
+§CHK_SHEET ~/.cache/film_long_march/work_p8/contact_sheet.png frames=28
