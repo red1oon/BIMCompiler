@@ -102,7 +102,35 @@ no menu; the instrument is not released; RvtIO is not delivered to users.
 | G7 | reopen on Viewer | the written .rvt reopens through the same Open door; the window's new Mark is read back by OUR reader (rvt-rs path) and shown in its properties | W-RVT-REOPEN: the value in the reopened DB equals the edit |
 | G8 | the tour on an .rvt-opened building | 2D plan, modelling snips, ERP dashboard, 4D / 5D HTML export, measure, clash, share link, hands-free walk on mobile: each run once on the .rvt-opened public building with its EXISTING witness; any that fails on an .rvt-sourced DB becomes its own fix row here | one `§` line per feature, `§RVT_TOUR feature=… verdict=…` |
 | G9 | the fixture | record the public file's source + licence beside it (MIT, magnetar-io), its SHA-256, and the measured writable classes | the fixture README; `§RVT_FIXTURE sha256=…` |
-Order: G9 → G3 → G4 → G5 → G6 → G7 (the round trip, one builder) ‖ G8 (the tour audit, a second builder) → G1 → G2 (release, then the flip).
+| G10 | **a REAL cloud model, "prove locally, replay in the cloud"** (owner 2026-12-16: *"You may use on a real rvt such as Jebel's"* → *"We can write local copy to prove further versatility?"* → *"Yes that's the idea, if it means Revit can open it back as local copy and update its cloud version later. That's the user security step. Code it's technicalities on concept first."*) | CONCEPT below; Windows + Revit needed for steps 1, 3, 4 | W-RVT-LOCALCOPY (concept rows a–e below) |
+Order: G9 → G3 → G4 → G5 → G6 → G7 (the round trip, one builder) ‖ G8 (the tour audit, a second builder) → G1 → G2 (release, then the flip) → G10 (on the .NET partition, with Revit).
+
+### G10 CONCEPT — "prove locally, replay in the cloud" (written 2026-12-16 before any code)
+**Measured first (the Jebel set, PJAM, name-released; files never in git):** all 7 .rvt are CLOUD models (RvtIO `save-as --check`: refused,
+`cloud-model`) and WORKSHARED ones (BasicFileInfo `Model is singleUserCloudModel = False`, a central model path on Autodesk Docs, worksets).
+**Consequence, stated plainly:** a Revit *Detach* breaks the link to the central model, so an edited local copy can NEVER be synchronised back
+into the cloud version (not by Revit, not by us). "Update its cloud version later" therefore means: the SAME CHANGE replayed inside the user's
+cloud session, by the user. The change file was made engine-neutral for exactly this (decision 5).
+**The flow (who does what):**
+1. **User, in Revit (their security step):** open the cloud model → Detach from Central → Save As a standalone local .rvt. Our tools never
+   touch the cloud, never hold its credentials.
+2. **Our app:** open the local copy (Viewer, the instrument for big files) → change → "Save back to Revit" → RvtIO writes a NEW copy beside it
+   (G5), plus `<model>.rvtdelta.json` (the change file) and `<model>.rvtdelta.result.json` (per op: applied / refused + reason). Two readers
+   prove it (W-RVT-WRITE-NUM's five checks).
+3. **User, in Revit:** open the edited local copy, review it. Trust is earned here, on a copy, before anything reaches the cloud.
+4. **User, in Revit, on the cloud model:** replay the SAME change file → Synchronise with Central as usual. The replay tool is the Revit add-in
+   (`RvtDelta.Core`, compiles, bim-ootb branch `feat/rvtdelta-addin-core`): it runs inside the user's own licensed Revit at the user's command,
+   with the EXACT-ID-ONLY rules of §RVT-ROUNDTRIP-B (B2 / B2a: refuse on a file-identity mismatch, skip an op whose target or expected value
+   differs, never "find something similar", result file per op). **The add-in stays PARKED until the owner says so** (decision 4); this concept
+   is the case that would un-park it: we still never touch the cloud, the user does, in Revit.
+**Unknowns, MEASURED on the .NET partition with Revit, never assumed (W-RVT-LOCALCOPY a–e):**
+a. Revit opens the RvtIO-edited DETACHED copy without errors or audit warnings, and shows the written value (the real-Revit proof the
+   Linux checks cannot give).  b. Detach keeps every element's identity: UniqueId (and ElementId) of a sample of elements are equal in the
+   cloud model and in the detached copy — the replay keys on them.  c. The add-in replays the change file on the cloud model: every op
+   `applied`, the values equal the local copy's.  d. Sync with Central succeeds and a second user (or a fresh open) sees the value.
+e. RED cases: a change file made from another model → refused whole (file identity); a target edited by someone else since the copy (expect ≠
+   current) → that op skipped, reported. Until (a)–(e) are green the film says only what is proven: the refusal on the cloud file, the round
+   trip on a local copy.
 
 **Next, in order (each: spec → RED → build → witness → PR):**
 1. **Part VIII gate, "A Bridge Too Far"** (FILM_REVIT_LONG_MARCH SERIES ROADMAP):
