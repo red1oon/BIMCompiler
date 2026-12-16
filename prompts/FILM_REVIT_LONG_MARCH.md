@@ -50,6 +50,11 @@ something, save it back into the .rvt, reopen it, then the tour. It replaces the
 | end | credit + disclaimer card | (wording above) |
 Why these spots (coordinator, said to the owner): each line explains the chapter that follows it; "using back your work elsewhere" sits right before the tour (chapters 5–10) because that is what they show.
 
+**5D IN THE FILM (owner 2026-12-16, verbatim: *"If it affects the film but if it's not apparent and your film going thru, then let it thru, fix can take its time."*):** the
+slab 5D quantity is overstated (bounding-box face; public sample 2.0x the IFC's own area; MODELLER_MASTER §RVT-TOUR FIXES slab investigation;
+fix held in bim-ootb CAPEX_DASHBOARD §COST-ONE-BASIS). So chapter 6 shows the 4D schedule and the 5D HTML / charts WORKING, and NO cost total is
+quoted, captioned, zoomed or narrated (no money figure on screen as a claim). The fix follows on its own time.
+
 **OWNER'S SCRIPT + STILLS (owner 2026-12-16, verbatim: *"Use these 3 snaps. I shall craft a script around it. Title (as given above) / "The Shawshank Redemption is probably the best analogy to draw from for a crime proprietary software license buyers didn't commit." Pic of Morgan Freeman. / "You are not escaping but merely using back your work and content elsewhere. Pic of Warden.. / "(Given also for closing scene)"*). These three stills ARE the film's stills; the trailer route above is no longer needed.**
 Files (owner-supplied, on this machine only, never committed): `~/.cache/film_vault/shawshank/`
 | still | file | size | sha256[:16] | beat |
