@@ -46,23 +46,26 @@ Full navigation, panels, and the keyboard cheat-sheet are below.
 
 ## Open a Revit .rvt file (trial)
 
-You can open a Revit model directly, without Revit and without exporting IFC first. **This is a trial:** turn it on by adding
-`?rvt=1` to the Viewer's address, for example `viewer.html?rvt=1`.
+You can open a Revit model directly, without Revit and without exporting IFC first. **This is a trial, and IFC stays the standard
+route:** an IFC exported from Revit is still the way we recommend for work you rely on. The Revit route is on by default in the Viewer
+and the Modeller; to turn it off, add `?rvt=0` to the address.
 
 1. Press **Open Building** (or **Ctrl+O**) and choose your `.rvt` file.
-2. **Files up to 100 MB** are read right in this browser tab. The status line says *"Reading the Revit file in this tab (nothing is
+2. **Files up to 100 MB** are read right in this browser tab. The status line says *"Reading the Revit file (trial) in this tab (nothing is
    uploaded)…"*. Your file never leaves your computer.
 3. **Files from 100 MB to about 160 MB** show a choice. **Continue in browser** reads it in the tab, which is slower. Or install the
    local instrument (below), which is faster.
 4. **Files above about 160 MB** are too big for a browser tab. The dialog says *"Definitely cannot hide in vault. Install local
    instrument."* and offers no browser option.
-5. When the model opens, a yellow line says it was *"Opened from a Revit file by a third-party reader (YELLOW: check before relying
-   on it)"*. It then names every kind of element that was not read reliably, and why.
+5. When the model opens, a yellow line says *"Revit file (trial): opened by a third-party reader (YELLOW: check before relying on
+   it). IFC stays the standard route."* It then names every kind of element that was not read reliably, and why.
 
 **The local instrument** is a small program, `rvt-vault`, that runs on your own computer and reads large Revit files for the Viewer.
 It only answers your own machine, never the network. Start it, and the waiting page carries on by itself. Measured on a 1.1 GB
-model: read in about 108 seconds, while the browser tab stayed at 1.4 GB of memory. (Downloads for Windows, macOS and Linux are
-still being prepared.)
+model: read in about 108 seconds, while the browser tab stayed at 1.4 GB of memory. Downloads for Windows, macOS and Linux are
+on the [bim-ootb releases page](https://github.com/red1oon/bim-ootb/releases) as a **pre-release** (`rvt-vault-v0.2.0-rc.2`), each with
+its SHA-256 in `SHA256SUMS`; nothing else to install. The first time, your browser asks whether this site may reach apps on this
+computer: choose **Allow**.
 
 **What it reads well, and what not yet** (measured on real Revit 2025 projects, each compared with Revit's own IFC export):
 
@@ -74,8 +77,11 @@ still being prepared.)
   places on a different storey.
 - Files up to 160 MB read in the tab give the same result as the native reader, entity for entity (8 of 8 files measured).
 
-Opening is read-only. Sending edits back into a `.rvt` is being built: see
-[Writing back to .rvt](RvtWriteBack.md) for where that stands.
+**Save back to Revit (trial).** In the Modeller you can change an element's **Mark** or **Comments** (proven end to end on windows) and choose **Save back to
+Revit (trial)…**. The local instrument writes a NEW copy of your `.rvt` (your original is never changed) and shows, per change, what was
+written and what was not, and why. Today it covers text values on the element kinds its writer has verified; moves, deletes and other
+changes are listed as not written. A model kept in Autodesk's cloud is refused: save a standalone local copy in Revit first. Details:
+[Writing back to .rvt](RvtWriteBack.md).
 
 ---
 
