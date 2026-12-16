@@ -1107,3 +1107,50 @@ Copyright (c) 2026 mahach666 / IOExtend; RvtIO's THIRD-PARTY-NOTICES: OpenMcdf M
 in that table (Chart.js v4.4.1 MIT header in `viewer/lib/chart.umd.min.js`); (3) kokoro-onnx 0.6.1 MIT (venv dist-info LICENSE, thewh1teagle). reviter as
 the spec credits it. **Left out, logged:** the Kokoro-82M model weights (no licence file on this machine: only `kokoro-v1.0.onnx` + `voices-v1.0.bin`).
 Log line: `§FILM_PRIOR_ART n=… sources=…`.
+
+## ▶ FILM BUILDER HANDOFF — PART VIII "REDEMPTION" (2026-12-16, film builder; context ran low at a clean boundary: TAKES recorded, nothing composed yet)
+**State:** storyboard v1 + row 21 (prior-art card) written before any take. Builder `scripts/film_long_march_p8/` (takes + their logs, no media). Work dir
+`~/.cache/film_long_march/work_p8/` (frames, take JSON with marks / key stamps / terminal records / fetched libs; never in git). bim-ootb capture worktree
+`/tmp/wt-film-p8` (origin/main c61aa7857, detached, clean). Driver: `JEBEL=<Revit Models folder> bash scripts/film_long_march_p8/run_takes.sh [A B C D]`
+(browser lock `flock -o /tmp/rvt_browser.lock`, Xvfb, no DBus, nvidia-smi gate > 3 GB). **No film exists yet; no film check has run.**
+**Takes, measured (logs/take_<k>.log):**
+- **A ✅** (install + open Jebel `PJAM - A.rvt`, GPU EGL, 3,347 frames): the Vault dialog ("This Revit file is 1099 MB … Nothing is uploaded anywhere." + the
+  over-limit line) → Install clicked → REAL terminal: `gh release download rvt-vault-v0.2.0-rc.2 …` exit 0 · `sha256sum -c --ignore-missing SHA256SUMS` →
+  `rvt-vault-0.2.0-rc.2-linux-x64.tar.gz: OK` · `tar xzf … && cd …` · `./rvt-vault` → `§VAULT_LISTEN port=47800 … apply=rvtio-bundled` → the page found it 1 s
+  later (`§VAULT_PANEL helper_found`) → `§RVT_OPEN_CONVERT via=helper secs=108.4 entities=106161` → Merge/New modal answered New → reload →
+  `§RVT_OPEN_YELLOW_SHOWN` (the YELLOW note lists 10 classes) → elements_meta **2,098**; the status line on screen reads **"2,092 elements (65 instanced
+  groups)"** (use the on-screen figure or say "about two thousand"; do not voice one while the other shows). 217 key stamps. **Picture finding:** the
+  framed model is dominated by one large cyan box (a site/mass-like element) with a pillar: the building itself is not legible in the default view;
+  the next builder may orbit / isolate before the hold (any camera move must be a logged user gesture) or choose the YELLOW note + status line as the hold.
+  Also: `/v1/hello` answers `version=0.1.0` while the release is 0.2.0-rc.2 (finding for RVT_LANE, not voiced). Outside request at boot: the default
+  Duplex DB from OCI (the Viewer's start building).
+- **B ✅** (Modeller, public MIT sample, software GL): Open panel → local-file row → file chooser → window 20898 selected → panel `93 (Revit)` → `W-01`
+  typed key by key (4 keys) + Set → ONE row `{rvt.ALL_MODEL_MARK, W-01, expect 93}`, panel `W-01 (you)`, window box diff **0** → Export → "Save back to
+  Revit…" → `§RVT_HANDBACK ops=1 applied=1 yellow=0 bytes=33669120 sha256=67c806a19af3 code=200 nonet=SELF secs=5.1`, row "mark of element 20898 = "W-01" —
+  written into the .rvt"; downloaded `.edited.rvt` sha256 = `output_sha256` (**true**); same output hash as W-RVT-APPLY / W-RVT-HANDBACK-UI (deterministic).
+- **C ✅** (terminal, Jebel structure model, 167 MB, cloud): `python3 save_back.py "$JEBEL/2. Structure/PJAM - S.rvt" W-01` →
+  `change 1: refused: cloud-model — save a standalone local copy in Revit first` · `file back: none` · `your model: unchanged`; `§SAVE_BACK code=200
+  status=['refused'] back_bytes=0 source_unchanged=True secs=1.6`; instrument `§VAULT_APPLY ops=1 applied=0 refused=1 nonet=SELF`. Record `takeC/term.json`.
+- **D** (Viewer reopen + tour): first run reopened the edited file (834 elements) then stopped on a script error (`ifc2three` returns a plain object;
+  fixed); result of the re-run: see the line appended below.
+- **E (phone walk) NOT written:** a Pixel-7-emulated page on the reopened DB (export it from take D's page like `scripts/rvt_bridge/rvt_open_export.js`),
+  `#pill-walk` → `#walk-anchor-prompt` SET (`APP.setWalkAnchor`), `deviceorientation` turns, steps (`APP.walkStepCount++; APP.advanceWalkStep()`); the
+  measured numbers come from that take (G8 probe: 60.0 deg turn, 5 steps = 3.000 m). There is no feature literally called "hands-free": the Viewer's
+  hands-free controls are the phone turn + tap/hold steps and the Talk voice actions (find_talk.js FREE WALK: step / turn / glide); word the line by what
+  the take shows.
+**Entry points (Explore read of origin/main, for take D/E):** Open `#pill-open`/`APP.openModelDb`; pick = real canvas pointerdown/up → `§PICK` →
+`A._rvtInfo` → `#info-rvt [data-rvt-info=Mark] b`, `§RVT_INFO`; 2D `window.open2DPlans`, `.grid-view-btn[data-view=floor|front]` (pointerup), `§GRID_VIEW`;
+4D `window.toggleTimeMachine` → `§TIME_MACHINE ON`, Gantt `#tm-gantt` (pointerup); **money: `#tm-dash-*`, `#tm-var-box`**; 5D `APP.openExportMenu` →
+`.ve-row[data-key=cost5d]` → `boq_charts.html` (`§RENDER_CHARTS: done`; charts draw only when scrolled into view); **money: `#info` subtitle, `.total-row`,
+`.chart-box.full` tables + summary footer, `#carbon6d`**; measure `A.toggleMeasure` + dblclick → `§MEASURE_ITEM`; clash `_shortcuts['c']` →
+`§CLASH_MATRIX shown`, cells `[data-pair]`, list rows `[data-clash-idx]` → `§CLASH_PAIR_VIEW`; share `A.quickShare` → `#share-preview-overlay`,
+`§SHARE_PREVIEW` (the URL shows the host); **ERP: the Viewer has NO link to `capex/index.html`**; its route is Find (`f`) → a group → `#find-erp-btn`
+("› ERP", `§PROJ_PUSH … plannedAmt=`) → `#find-erp-open` = `erp/idempiere.html?client=garden&window=130&record=<id>` — **money: `#find-selected-cost`,
+`#info-cost`, `#status` after a push, the ERP window's amounts**: chapter 5's "ERP dashboard" frame needs those masked (log `§MASK`) per the 5D rule.
+**Next builder, in order:** (1) read take D's line below; fix / re-run D if a beat failed (each failure = a script fix, or a product finding logged here,
+never hidden); (2) write + run take E; (3) copy Part VII's CPU chain (`facts.py` → `cues.py` → `voice.py` → `voice_asr.py` → `cards.py` → `compose.py` →
+`film_checks.sh` → phone copy) and adapt `compose.py`: app clips cut from each take's frames by its marks (frame ts = the page clock, the same clock as
+keys / terminal lines), the conversion time-lapse labelled with its real seconds, the split-screen terminal drawn from `take_A.json` `term[]` /
+`takeC/term.json`, keys from the take's own stamps (voice after the return key), the chapter strip, the stills per the FINAL STILLS ORDER; then the
+credit + disclaimer card and the PRIOR ART card(s) (row 21, sources listed there; the prior-art libs = the `libs` arrays in take B / D JSON);
+(4) every film check of the storyboard must PASS before the report; output names `~/Videos/Revit_The_Long_March_Part_VIII_Redemption_EN_v1_<date>.mp4` + `_phone`.
