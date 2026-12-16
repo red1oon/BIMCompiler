@@ -1,0 +1,6 @@
+§GPU_PRE take=C used_mib=194
+§TAKES C exit=0 §TAKE_C_RESULT code=0 lines=4 real_s=1.9
+§GPU_PRE take=B used_mib=194
+§TAKES B exit=0 §TAKE_B_RESULT OK {"edit":{"rows":[{"parent":83,"path":"rvt.ALL_MODEL_MARK","value":"W-01","expect":"93"}],"panel":{"value":"W-01","src":"you"},"box":[9.261598587036133,25.50481414794922,24.606508255004883,9.473999
+§GPU_PRE take=D used_mib=194
+§TAKES D exit=0 §TAKE_D_RESULT FAIL A.ifc2three(...).clone is not a function {"elements":834,"error":"A.ifc2three(...).clone is not a function"}

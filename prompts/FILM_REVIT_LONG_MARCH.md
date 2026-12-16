@@ -9,6 +9,7 @@ Read the log after every run.
 ```
 
 ## ▶ RESUME HERE — "resume film" (2026-12-15: Part VI "Normandy" **v3 SPLICED (phone only)**, awaiting red1's viewing; v1 + v2 kept)
+**▶ PART VIII "REDEMPTION" BUILD IN PROGRESS (2026-12-16): storyboard v1 written, takes A (install + open Jebel) / B (Modeller edit + save back) / C (Jebel cloud refusal) recorded GREEN; NOT composed yet. Next builder: read "▶ FILM BUILDER HANDOFF — PART VIII" at the end of this file.**
 **▶ NEXT FILM (2026-12-16): Part VIII "REDEMPTION" — the guide for Autodesk users ("Keep your Revit, not your prison."); spec §PART VIII "REDEMPTION"; GATE = RVT_LANE ▶ REDEMPTION GATE G1–G9, no take before it is green.**
 **Part VI v3 is a SPLICE of v2** (`~/Videos/Revit_The_Long_March_Part_VI_EN_v3_2026-12-15_phone.mp4`, 2:19, phone only): beat 3 re-taken on the app's own pair view (bim-ootb #4048), 2 s holds at 0:13 and 0:45; every film check PASS + the new SPLICE check; builder `scripts/film_long_march_p6v3/`; record: §PART VI BUILD RESULT v3 at the end of this file. v2 status, kept:
 **▶ Part VII "Inside Man" READY-LIST (2026-12-15 late): the vault opens for real, measured; the next session's ordered work + the film's measured beats = MODELLER_MASTER "▶ NEXT SESSION — INSIDE MAN (Part VII) READY-LIST". Storyboard from those beats only.**
@@ -1058,3 +1059,113 @@ v3 frame i + shift, every reused beat ≤ 1.55 (64×36 grey); sound best lag 0.0
 8. **Recorded, not re-run:** the RvtIO check results on A0 v1 (REFUSED, record Adler-32) and v2 (ACCEPTED), beats 10-11, rest on MODELLER_MASTER §RVT-PAGE-HANDLER (needs the .NET build); the film re-reads only W-RVT-A0 v2's own log (5 PASS, `logs/evidence/a0_verify_v2.log`). The helper beat (108 s, tab 1.4 GB) reads the recorded W-RVT-VAULT B run (`logs/evidence/vault.log`: secs=107.7, tab_peak_mb=1423); beats 2 and 6 rest on §RVT-PARAM-CENSUS as written.
 9. Not shipped as asked: nothing. All 15 beats are built; none was cut.
 **Conditions on screen:** parody framing (beat 0), credit + disclaimer + "Not monetised. Removed on request." + RvtIO / reviter credit (last card), our words only (no film line spoken or shown), nothing about the vendor or any person.
+
+## PART VIII "REDEMPTION" — STORYBOARD v1 (written 2026-12-16 before any take; film builder; spec: §PART VIII "REDEMPTION" + its VOICE / WHO WRITES WHAT / 5D IN THE FILM paragraphs, the last two still on PR branches `prompts/redemption-voice` / `prompts/redemption-5d-rule`)
+**Form:** PLAYBOOK D cards for the owner's intermissions + app takes (Style 1) for the ten chapters, house M/F dialogue (af_heart / am_michael, no imitation), split
+screen + REAL key sounds for every typed terminal step (voice after the return key), subtitles burned. A chapter strip across the top marks the ten chapters,
+the current one lit. App frames sit in a 1600x900 window (top 52 px = the strip, bottom band = subtitles). Every spoken number comes from this build's own
+take logs (`facts.py` → `figures.json`); a claim whose verdict is not True is CUT, never narrated. Owner's card lines are voiced verbatim by the house
+voices (PLAYBOOK D 7: no silent hold > 2 s outside the credits; the wide hole still is the owner's ~2 s, no words). Builder: `scripts/film_long_march_p8/`.
+**Takes (bim-ootb origin/main worktree `/tmp/wt-film-p8`, served from disk, headless Chrome under Xvfb, `flock -o /tmp/rvt_browser.lock`, nvidia-smi checked first):**
+- **TA install + open (Viewer, Jebel `PJAM - A.rvt`, 1.1 GB):** Open → the Vault dialog (file over the browser limit) → Install local instrument → the REAL
+  terminal run beside it: download the pre-release `rvt-vault-v0.2.0-rc.2` Linux archive + SHA256SUMS from bim-ootb releases, `sha256sum -c`, unpack, run
+  (`§VAULT_LISTEN`) → the page finds it (`§VAULT_PANEL helper_found`) → `§RVT_OPEN_CONVERT via=helper secs=` → the building on screen. Conversion shown
+  sped up and labelled with its real seconds. No site coordinates, no title-block names on screen (no georef panel opened; the camera frames the model only).
+- **TB model change + save back (Modeller, the public MIT sample `2024_Core_Interior.rvt`):** open → select window 20898 → the Properties panel's Revit
+  block (Mark `93`, source Revit) → type `W-01` key by key, Set → `W-01 (you)` → Export → "Save back to Revit…" → the result rows (`§RVT_HANDBACK applied=`)
+  → `2024_Core_Interior.edited.rvt` downloaded (sha256 = the result's `output_sha256`).
+- **TC Jebel save back (terminal, split screen):** the same `/v1/apply` request the Modeller's menu sends, posted to the running instrument with Jebel's
+  structure model + a one-Mark change file → the per-op answer `refused: cloud-model — save a standalone local copy in Revit first`, no bytes; SHA-256 of
+  the source before = after (printed as "unchanged", no hash, no path).
+- **TD reopen + tour (Viewer, the edited file):** Open the `.edited.rvt` → pick window 20898 → the info panel's Revit block `Mark W-01` (`§RVT_INFO`) →
+  2D plans (GF) + one elevation → 4D Time Machine → Export → 5D charts page (NO cost total on screen: any money figure region masked and logged
+  `§MASK`) → measure (a double-click) → clash → share link reopened in a second page at the same pose → ERP dashboard (Project Order) frames, money
+  figures masked the same way. **TE phone walk:** the same DB in a Pixel-7 emulated page: walk in from a door, a phone turn turns the view, steps move it.
+**Beats (draft lines; `[n]` = the number comes from the take log):**
+| # | chapter / card | picture | dialogue (draft) | evidence |
+|---|---|---|---|---|
+| 0 | title | our title card | M: "Keep your Revit, not your prison." | owner (tagline) |
+| 1 | Red | `s2_red.jpg` + card line | M: the owner's line verbatim | owner card |
+| 2 | Andy at the books | `s4_books.jpg` + card line | F: the owner's line verbatim | owner card |
+| 3 | 1 Revit open · install | TA: the Vault dialog | F: "Jebel's architecture model is a [1.1] gigabyte Revit file. Too big for a browser tab alone." M: "So the page offers a small local instrument. Nothing is uploaded." | TA `§VAULT_PANEL shown … tier=above_browser_limit` + the dialog's own text |
+| 4 | 1 · install (split) | terminal typed + TA page | M: "Download it, check its fingerprint, run it." F: "It listens on this computer only. If the browser asks to let this site reach apps on this computer, choose Allow." | TA term log (`sha256sum: OK`, `§VAULT_LISTEN 127.0.0.1`) + W-RVT-RELEASE (e) connect=0 + T-G2 measured prompt |
+| 5 | 1 · open | TA: helper found → model | M: "The page finds it and carries on. [n] seconds later, [n] elements of Jebel are on screen." | TA `§VAULT_PANEL helper_found`, `§RVT_OPEN_CONVERT secs=`, element count |
+| 6 | 2 model change | TB: open + Revit block | F: "To change a model we take a public Revit sample. Pick a window: its Mark, read from the Revit file, is [93]." | TB `§RVT_SAVED_PARAMS`, panel value |
+| 7 | 2 · edit | TB: typed W-01, Set | M: "Type the new Mark and set it. One signed change, and the window does not move." | TB op-log row + box diff 0 |
+| 8 | 3 save back · Jebel (split) | TC terminal | F: "Save back into Jebel's own model?" M: "Refused: it is a cloud model. Save a standalone local copy in Revit first. The source is untouched." | TC result + sha before = after |
+| 9 | 3 · the sample | TB: Save back to Revit rows | F: "On a local file: Save back to Revit." M: "Written into a new copy beside it. Today that means text values, on verified element classes." | TB `§RVT_HANDBACK applied=1`, download sha = output_sha256 |
+| 10 | intermission | `s1_warden_hole_v2_crop.jpg` ~2 s | (no words) | owner |
+| 11 | 4 reopen on Viewer | TD: info panel | F: "Open the edited file in the Viewer." M: "Our own reader reads the window back: W-01." | TD `§RVT_INFO … Mark="W-01"` |
+| 12 | intermission | `s1_warden_hole.jpg` pillar-boxed + card line | M: the owner's line verbatim | owner card |
+| 13 | 5 main features | TD 2D plan + elevation, TB modelling snips, TD ERP dashboard | F: "The same building in plan and elevation, drawn from the model." M: "Model it further, and fold it into an E R P project order." | TD `§GRID_VIEW` edges > 0; G8 erp_dashboard PASS |
+| 14 | 6 4D 5D HTML | TD Time Machine + 5D charts page | F: "A 4D schedule made from the building." M: "And 5D quantities as charts, a page any browser opens." (no total) | TD `§TM`/schedule line, `§BOQ` page line; 5D rule |
+| 15 | 7 measure | TD measure | M: "Double-click any element to measure it." | TD measure result (guid = picked) |
+| 16 | 8 clash | TD clash | F: "Clash: where elements cut into each other, listed, one tap flies you there." | TD clash lines (no count voiced: G8h open) |
+| 17 | 9 share | TD share | M: "Share a link: it opens the same building from the same view." | TD share pose distance |
+| 18 | 10 walk hands-free on mobile | TE phone | F: "On a phone, start at a door. Turn the phone, the view turns. Walk, and it walks." | TE gyro deg + step metres |
+| 19 | close | `s3_beach.jpg` + card line | F: the owner's line verbatim; M: "The details are in the guide." | owner card + BIMUserGuide |
+| 20 | credit + disclaimer | our card | (no voice) | spec credit wording + RvtIO (MIT, IOExtend/mahach666), rvt-rs (Apache-2.0), reviter, stills © line, synthetic voices, key sounds CC BY 3.0 |
+**Film checks (PLAYBOOK D 7 + Part VII's):** HOLDS, K2 (no voice over typing, keys heard), DECODE, BLACK, SILENCE (> 2 s only the wide-hole beat and the
+credits), FIT (the app window's content fills it), ASR (a key phrase per voiced beat inside its slot), PRIVACY (no private path / client / firm names /
+coordinates in any log, card, subtitle, or terminal line), NO-MONEY (no voiced/captioned money figure; masks logged), `§PANEL_OVERFLOW none`,
+`§DIAG_TEXT_OVERLAP none`, a contact sheet read once by the builder.
+**Row 21 added 2026-12-16 (owner, verbatim: *"Append last card prior art credentials"*): a PRIOR ART card AFTER the credit + disclaimer card** (two cards if one is
+not legible on the 1280-px phone cut), held long enough to read; each line = "name — what it does here — licence — author/org", EXTRACTED from files only:
+(1) the downloaded release's `NOTICE.md` + `LICENSES/` (rvt-vault MIT; rvt-rs 0.29.0 Apache-2.0, Copyright 2026 Griffin Long, NOTICE; RvtIO.Cli MIT,
+Copyright (c) 2026 mahach666 / IOExtend; RvtIO's THIRD-PARTY-NOTICES: OpenMcdf MPL-2.0, SharpZipLib MIT, BouncyCastle MIT-based, IOScene MIT, NwcIO MIT,
+.NET runtime libraries MIT); (2) bim-ootb `THIRD_PARTY_NOTICES.md` rows for the libraries the CAPTURED pages actually requested (each take logs
+`libs` = every `/lib/` or `.wasm` path the page fetched; e.g. web-ifc MPL-2.0, sql.js MIT, three.js MIT, three-mesh-bvh MIT) + file headers for those not
+in that table (Chart.js v4.4.1 MIT header in `viewer/lib/chart.umd.min.js`); (3) kokoro-onnx 0.6.1 MIT (venv dist-info LICENSE, thewh1teagle). reviter as
+the spec credits it. **Left out, logged:** the Kokoro-82M model weights (no licence file on this machine: only `kokoro-v1.0.onnx` + `voices-v1.0.bin`).
+Log line: `§FILM_PRIOR_ART n=… sources=…`.
+
+## ▶ FILM BUILDER HANDOFF — PART VIII "REDEMPTION" (2026-12-16, film builder; context ran low at a clean boundary: TAKES recorded, nothing composed yet)
+**State:** storyboard v1 + row 21 (prior-art card) written before any take. Builder `scripts/film_long_march_p8/` (takes + their logs, no media). Work dir
+`~/.cache/film_long_march/work_p8/` (frames, take JSON with marks / key stamps / terminal records / fetched libs; never in git). bim-ootb capture worktree
+`/tmp/wt-film-p8` (origin/main c61aa7857, detached, clean). Driver: `JEBEL=<Revit Models folder> bash scripts/film_long_march_p8/run_takes.sh [A B C D]`
+(browser lock `flock -o /tmp/rvt_browser.lock`, Xvfb, no DBus, nvidia-smi gate > 3 GB). **No film exists yet; no film check has run.**
+**Takes, measured (logs/take_<k>.log):**
+- **A ✅** (install + open Jebel `PJAM - A.rvt`, GPU EGL, 3,347 frames): the Vault dialog ("This Revit file is 1099 MB … Nothing is uploaded anywhere." + the
+  over-limit line) → Install clicked → REAL terminal: `gh release download rvt-vault-v0.2.0-rc.2 …` exit 0 · `sha256sum -c --ignore-missing SHA256SUMS` →
+  `rvt-vault-0.2.0-rc.2-linux-x64.tar.gz: OK` · `tar xzf … && cd …` · `./rvt-vault` → `§VAULT_LISTEN port=47800 … apply=rvtio-bundled` → the page found it 1 s
+  later (`§VAULT_PANEL helper_found`) → `§RVT_OPEN_CONVERT via=helper secs=108.4 entities=106161` → Merge/New modal answered New → reload →
+  `§RVT_OPEN_YELLOW_SHOWN` (the YELLOW note lists 10 classes) → elements_meta **2,098**; the status line on screen reads **"2,092 elements (65 instanced
+  groups)"** (use the on-screen figure or say "about two thousand"; do not voice one while the other shows). 217 key stamps. **Picture finding:** the
+  framed model is dominated by one large cyan box (a site/mass-like element) with a pillar: the building itself is not legible in the default view;
+  the next builder may orbit / isolate before the hold (any camera move must be a logged user gesture) or choose the YELLOW note + status line as the hold.
+  Also: `/v1/hello` answers `version=0.1.0` while the release is 0.2.0-rc.2 (finding for RVT_LANE, not voiced). Outside request at boot: the default
+  Duplex DB from OCI (the Viewer's start building).
+- **B ✅** (Modeller, public MIT sample, software GL): Open panel → local-file row → file chooser → window 20898 selected → panel `93 (Revit)` → `W-01`
+  typed key by key (4 keys) + Set → ONE row `{rvt.ALL_MODEL_MARK, W-01, expect 93}`, panel `W-01 (you)`, window box diff **0** → Export → "Save back to
+  Revit…" → `§RVT_HANDBACK ops=1 applied=1 yellow=0 bytes=33669120 sha256=67c806a19af3 code=200 nonet=SELF secs=5.1`, row "mark of element 20898 = "W-01" —
+  written into the .rvt"; downloaded `.edited.rvt` sha256 = `output_sha256` (**true**); same output hash as W-RVT-APPLY / W-RVT-HANDBACK-UI (deterministic).
+- **C ✅** (terminal, Jebel structure model, 167 MB, cloud): `python3 save_back.py "$JEBEL/2. Structure/PJAM - S.rvt" W-01` →
+  `change 1: refused: cloud-model — save a standalone local copy in Revit first` · `file back: none` · `your model: unchanged`; `§SAVE_BACK code=200
+  status=['refused'] back_bytes=0 source_unchanged=True secs=1.6`; instrument `§VAULT_APPLY ops=1 applied=0 refused=1 nonet=SELF`. Record `takeC/term.json`.
+- **D** (Viewer reopen + tour): first run reopened the edited file (834 elements) then stopped on a script error (`ifc2three` returns a plain object;
+  fixed); result of the re-run: see the line appended below.
+- **E (phone walk) NOT written:** a Pixel-7-emulated page on the reopened DB (export it from take D's page like `scripts/rvt_bridge/rvt_open_export.js`),
+  `#pill-walk` → `#walk-anchor-prompt` SET (`APP.setWalkAnchor`), `deviceorientation` turns, steps (`APP.walkStepCount++; APP.advanceWalkStep()`); the
+  measured numbers come from that take (G8 probe: 60.0 deg turn, 5 steps = 3.000 m). There is no feature literally called "hands-free": the Viewer's
+  hands-free controls are the phone turn + tap/hold steps and the Talk voice actions (find_talk.js FREE WALK: step / turn / glide); word the line by what
+  the take shows.
+**Entry points (Explore read of origin/main, for take D/E):** Open `#pill-open`/`APP.openModelDb`; pick = real canvas pointerdown/up → `§PICK` →
+`A._rvtInfo` → `#info-rvt [data-rvt-info=Mark] b`, `§RVT_INFO`; 2D `window.open2DPlans`, `.grid-view-btn[data-view=floor|front]` (pointerup), `§GRID_VIEW`;
+4D `window.toggleTimeMachine` → `§TIME_MACHINE ON`, Gantt `#tm-gantt` (pointerup); **money: `#tm-dash-*`, `#tm-var-box`**; 5D `APP.openExportMenu` →
+`.ve-row[data-key=cost5d]` → `boq_charts.html` (`§RENDER_CHARTS: done`; charts draw only when scrolled into view); **money: `#info` subtitle, `.total-row`,
+`.chart-box.full` tables + summary footer, `#carbon6d`**; measure `A.toggleMeasure` + dblclick → `§MEASURE_ITEM`; clash `_shortcuts['c']` →
+`§CLASH_MATRIX shown`, cells `[data-pair]`, list rows `[data-clash-idx]` → `§CLASH_PAIR_VIEW`; share `A.quickShare` → `#share-preview-overlay`,
+`§SHARE_PREVIEW` (the URL shows the host); **ERP: the Viewer has NO link to `capex/index.html`**; its route is Find (`f`) → a group → `#find-erp-btn`
+("› ERP", `§PROJ_PUSH … plannedAmt=`) → `#find-erp-open` = `erp/idempiere.html?client=garden&window=130&record=<id>` — **money: `#find-selected-cost`,
+`#info-cost`, `#status` after a push, the ERP window's amounts**: chapter 5's "ERP dashboard" frame needs those masked (log `§MASK`) per the 5D rule.
+**Next builder, in order:** (1) read take D's line below; fix / re-run D if a beat failed (each failure = a script fix, or a product finding logged here,
+never hidden); (2) write + run take E; (3) copy Part VII's CPU chain (`facts.py` → `cues.py` → `voice.py` → `voice_asr.py` → `cards.py` → `compose.py` →
+`film_checks.sh` → phone copy) and adapt `compose.py`: app clips cut from each take's frames by its marks (frame ts = the page clock, the same clock as
+keys / terminal lines), the conversion time-lapse labelled with its real seconds, the split-screen terminal drawn from `take_A.json` `term[]` /
+`takeC/term.json`, keys from the take's own stamps (voice after the return key), the chapter strip, the stills per the FINAL STILLS ORDER; then the
+credit + disclaimer card and the PRIOR ART card(s) (row 21, sources listed there; the prior-art libs = the `libs` arrays in take B / D JSON);
+(4) every film check of the storyboard must PASS before the report; output names `~/Videos/Revit_The_Long_March_Part_VIII_Redemption_EN_v1_<date>.mp4` + `_phone`.
+- **D re-run (2026-12-16, at handoff):** queued behind `/tmp/rvt_browser.lock` (another builder's walk probes held it); it runs by itself when the lock frees and
+  writes `scripts/film_long_march_p8/logs/take_D.log` in the worktree `/tmp/wt-film-p8-doc` (uncommitted there; frames in `work_p8/takeD`). Read that log first.
+**Diff-grep note:** the 6–7 digit numbers left in the committed logs are entity counts (106161), byte counts, and decimal digits of the PUBLIC sample's
+window box (local metres); none is a Jebel coordinate; `save_back.py` carries RvtIO's built-in Mark id -1001203. Code timeouts are written as `NNe3`.

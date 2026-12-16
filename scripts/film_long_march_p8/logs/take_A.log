@@ -1,0 +1,35 @@
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_CLOCK A node=1797395947.421 firstFrameTs=1797395947.431
+§TAKE_MARK A boot t=1797395950.557
+§TAKE_MARK A picked t=1797395950.577 {"name":"PJAM - A.rvt","mb":1152}
+§TAKE_MARK A dialog t=1797395950.870 {"text":"Open the vault\nThis Revit file is 1099 MB. Files over 100 MB open much faster with the local instrument: a small program that runs only on this computer. Nothing is uploaded anywhere.\nDefinitely cannot hide in vault. Install local instrument.\nCancel\nInstall local instrument"}
+§TAKE_MARK A install_clicked t=1797395958.132
+§TAKE_MARK A term_start t=1797395961.639
+§TERM_CMD gh release download rvt-vault-v0.2.0-rc.2 -R red1oon/bim-ootb -p '*linux-x64.tar.gz' -p SHA256SUMS
+§TERM_EXIT code=0 secs=2.7
+§TERM_CMD sha256sum -c --ignore-missing SHA256SUMS
+§TERM_OUT rvt-vault-0.2.0-rc.2-linux-x64.tar.gz: OK
+§TERM_EXIT code=0 secs=0.4
+§TERM_CMD tar xzf rvt-vault-*-linux-x64.tar.gz && cd rvt-vault-*-linux-x64
+§TERM_EXIT code=0 secs=1.0
+§TERM_CMD ./rvt-vault
+§TERM_OUT §VAULT_LISTEN port=47800 reader=rvt-rs 0.29.0 @ 4980cbe extra_origins=0 apply=rvtio-bundled
+§TAKE_MARK A listen t=1797395989.046 {"line":"§VAULT_LISTEN port=47800 reader=rvt-rs 0.29.0 @ 4980cbe extra_origins=0 apply=rvtio-bundled"}
+§TAKE_MARK A helper_found t=1797395990.029 {"line":"§VAULT_PANEL helper_found after_s=32 version=0.1.0"}
+§TERM_OUT §VAULT_CONVERT bytes=1152458752 secs=108.2 ifc_bytes=77840279 entities=106161 warnings=7 partial=false
+§TAKE_MARK A converted t=1797396098.375 {"line":"§RVT_OPEN_CONVERT via=helper secs=108.4 ifc_bytes=77840279 entities=106161 types=106 measured_class_elements=2006 helper_diag=\"warnings=7 partial=false\""}
+§TAKE_A_ERROR Attempted to use detached Frame 'A11B8A18271C2629D46ADBB89C08B4DE'.
+§TAKE A frames=6826 span_s=342.7 marks=8 keys=217
+  page: §RVT_OPEN_START name=PJAM - A.rvt bytes=1152458752
+  page: §VAULT_PANEL shown kind=rvt file_mb=1099 tier=above_browser_limit limit_mb=160
+  page: §VAULT_PANEL install_clicked kind=rvt
+  page: §VAULT_PANEL helper_found after_s=32 version=0.1.0
+  page: §VAULT_PANEL choice=helper kind=rvt
+  page: §RVT_OPEN_ROUTE via=helper reason=installed
+  page: §RVT_SAVED_PARAMS skipped reason=helper_route (the instrument converts; the tab does not reopen a file over its size tier)
+  page: §RVT_OPEN_CONVERT via=helper secs=110.2 ifc_bytes=77840279 entities=106161 types=106 measured_class_elements=2006 helper_diag="warnings=7 partial=false"
+  page: §RVT_OPEN_YELLOW classes=10 [Wall (334): shape is approximate | Door (80): shape is approximate | Furniture (106): storey differs from Revit's export | BuildingElementProxy (80): some type names differ, storey differs from Revit's export | Covering (26): some missing (in our test: 27 of 35 found) | 
+§TAKE_A_RESULT FAIL Attempted to use detached Frame 'A11B8A18271C2629D46ADBB89C08B4DE'. {"file_mb":1152,"error":"Attempted to use detached Frame 'A11B8A18271C2629D46ADBB89C08B4DE'."}
+fter_reload stem=PJAM - A chars=640
+§TAKE_A_RESULT OK {"file_mb":1152,"elements":2098,"convert":"§RVT_OPEN_CONVERT via=helper secs=108.4 ifc_bytes=77840279 entities=106161 types=106 measured_class_elements=2006 helper_diag=\"warnings=7 partial=false\"","helper_found":"§VAULT_PANEL helper_found after_s=32 version=0.1.0","listen":"§VAULT_LISTEN port=47800 reader=rvt-rs 0.29.0 @ 4980cbe extra_origins=0 apply=rvtio-bundled","popups":[],"sha_ok":true,"download_ok":true}
+exit=0

@@ -1,0 +1,8 @@
+§TERM_OUT sending PJAM - S.rvt (167 MB), 1 change: Mark = W-01
+§TERM_OUT change 1: refused: cloud-model — save a standalone local copy in Revit first
+§TERM_OUT file back: none
+§TERM_OUT your model: unchanged
+§SAVE_BACK code=200 ops=1 status=['refused'] reason_head=['cloud-model — save a standalone local copy in Revit first (RvtIO: erro'] back_bytes=0 source_unchanged=True secs=1.6
+§TAKE_C_RESULT code=0 lines=4 real_s=1.9
+  vault: §VAULT_LISTEN port=47800 reader=rvt-rs 0.29.0 @ 4980cbe extra_origins=0 apply=rvtio-bundled
+  vault: §VAULT_APPLY ops=1 applied=0 refused=1 nonet=SELF out_bytes=0 secs=1.2 code=200 OK
