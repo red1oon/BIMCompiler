@@ -2036,6 +2036,90 @@ wrapper (all `§RVTIO_NONET … verdict=PASS`); logs `~/.cache/rvt_bridge/runs/w
   releases, which we cannot do from here. Drafted instead: one issue, a follow-up to their #32 (the reader already resolves the current copy;
   can the writer?), no names / counts / values from our files; posting it waits for the owner's word.
 
+## §RVT-ROUNDTRIP-TOUR — SPEC 2026-12-16: the REDEMPTION round trip on the PUBLIC file (RVT_LANE ▶ REDEMPTION GATE rows G9, G3–G7). Written before any code.
+**Goal:** an Autodesk user opens the public `2024_Core_Interior.rvt` in our app, changes ONE window's Mark, saves it back into a .rvt, and reopens
+it; every link proven by a witness. Public file only (magnetar-io, MIT); the team's sets never appear here.
+**Measured first (2026-12-16, this builder; logs `~/.cache/rvt_bridge/runs/rt/`):**
+- M1: the fixture's SHA-256 `c805df44…600b8014`, 33,718,272 B, equals the hash rvt-rs pins for the same file in its own witness corpus
+  (`research/witness`, source `magnetar-io/revit-test-datasets Revit/2024_Core_Interior.rvt`, MIT, authored by Revit 2024). 6 windows.
+- M2: **rvt-rs's IFC carries NO Mark and NO Comments** (0 `'Mark'` properties in `rvt-ifc`'s output), but **its element read does**:
+  `rvt-elements` `parameters[]` of window 20898 holds built-in `-1001203` (Mark) = `"93"` in the source and `"W-01"` after RvtIO wrote it. The
+  browser build exposes the same read as `savedParameters(bytes, ids)` (lib/rvt-0.29.0). So the read route for G3 and G7 is that call, not the IFC.
+- M3: RvtIO `edit-parameters` (Mark → `W-01` on window 20898, output beside the source) through `rvtio_nonet.sh`: `Saved`, `verdict=PASS`.
+**Decisions (coordinator rule "details inside a feature: decide yourself, say it in one line"):**
+1. **The edit happens in the MODELLER** (it alone keeps the ElementId: `element_source_id`, the op-log, `rvt_delta.js`); the Viewer's import drops
+   the Tag. The Modeller gains "Open .rvt" behind `?rvt=1` (the same switch as the Viewer; G2 flips both): the Viewer's own worker
+   (`viewer/rvt_worker.js`, the same vendored reader) converts it and the IFC text goes to the Modeller's EXISTING `openIfcFile` (no new import route).
+2. **Saved parameters ride inside the IFC** (one place, both apps' existing IFC routes carry them): the worker, after `modelToIfcStep`, calls
+   `savedParameters(bytes, <every IfcProduct Tag>)` once and appends, per element with a non-empty Mark or Comments, one `IfcPropertySet
+   'RvtSavedParameters'` (`Mark`, `Comments`, IFCTEXT) + its `IfcRelDefinesByProperties`; the header's FILE_DESCRIPTION gains the word
+   `RvtSavedParameters` so a reader can tell in its first 2 KB. Also returned: `fileMetadata(bytes)` (document GUID, save counter) for the change
+   file's `source`. `§RVT_SAVED_PARAMS asked= mark= comments= secs=`.
+3. **The op is the EXISTING `GEOM_PARAM`** `{parent: fid, path: 'rvt.ALL_MODEL_MARK' | 'rvt.ALL_MODEL_INSTANCE_COMMENTS', value: text, expect:
+   <the value the reader read>}`: the fold drops GEOM_PARAM rows (`designer_param.js` `resolveAll`) and an insert reads only its `w` / `h` rows (`familyOf`), so a
+   text path cannot move geometry (the G3 witness asserts the window's box unchanged); undo flips its flag,
+   the op-log key `mo_ifc_<name>` survives a reload. No new op kind.
+4. **Save back = bytes in, bytes out** (the page cannot know the source's path): the instrument writes the received .rvt into a private temp
+   folder and RvtIO's output BESIDE it (the same-folder rule M3), returns the result + the edited bytes, deletes the folder; the page saves
+   `<stem>.edited.rvt` next to wherever the user keeps it. Freshness guard = the SHA-256 of the .rvt the reader read (`source.sha256`): any other
+   file is refused whole (`source_mismatch`); so a second apply of the same change file onto the edited file is refused, never doubled.
+5. **move / delete stay in the change file for the add-in route**; `RvtDelta.build({engine:'rvtio'})` lists them in `not_applied_here` with
+   reason `rvtio_unsupported`, so the RvtIO route never sees them and the UI shows them YELLOW.
+### T-G9 the fixture
+`scripts/rvt_bridge/fixtures/README.md` (committed; the .rvt never is): source URL, licence, SHA-256, size, Revit release, the measured writable
+classes (windows: Mark + Comments, 6/6; doors / walls / furniture refused, with RvtIO's reasons), the same-folder rule; a copy lands beside the
+file. `scripts/rvt_bridge/fixture_check.sh` → `§RVT_FIXTURE file=… sha256=… bytes=… verdict=MATCH|MISMATCH|MISSING` (RED: a copy with one byte changed → MISMATCH).
+**T-G9 RESULT 2026-12-16 ✅** (`~/.cache/rvt_bridge/runs/rt/g9.log`): `§RVT_FIXTURE file=2024_Core_Interior.rvt sha256=c805df44…600b8014 bytes=33718272
+readme=beside verdict=MATCH`; RED: one byte inverted → `verdict=MISMATCH` exit 1 (the first RED attempt wrote a byte that was already 0x00: same hash,
+so the check said MATCH: the RED control was vacuous and was redone); no file → `MISSING` exit 2.
+### T-G3 model change (Modeller) — W-RVT-PROP-EDIT
+`modeller/rvt_params.js` (pure core + a small DOM block in the Properties panel): for a selected element with an ElementId and an
+`RvtSavedParameters` / any reader-read row, two rows Mark / Comments: current = the latest active `rvt.*` GEOM_PARAM else the reader's value;
+Edit commits ONE GEOM_PARAM (decision 3) with `expect` = the reader's value. Refused (nothing committed, `§RVT_PARAM_REFUSE reason=`): no
+ElementId, unchanged value, a path other than the two. **Witness (headless Modeller `?rvt=1`, public file):** opens the .rvt → `§RVT_SAVED_PARAMS
+mark>=6`; sets window 20898's Mark to `W-01` → the op-log holds one active row with that path/value/expect; RELOAD + reopen → the row is still
+active and the panel's current value is `W-01`; Ctrl+Z (the shipped undo) → panel current = `93`, row `undone=1`. RED: the same steps with
+the commit stubbed out → FAIL at the op-log check.
+### T-G4 the change file — W-RVTDELTA-MAKE D12–D15
+`rvt_delta.js`: `rvt.*` GEOM_PARAM → `{kind:'set_param', target (as move), param:{name, id}, value:{kind:'text', text}, expect:{text},
+provenance:{source:'rvt_saved_parameter', user_action:'modeller:GEOM_PARAM', op_ids}}`; latest active row per (element, param) wins; a final
+value equal to `expect` writes nothing. PARAMS whitelist = {ALL_MODEL_MARK: -1001203, ALL_MODEL_INSTANCE_COMMENTS: -1010106} (RvtIO's built-in
+names); any other `rvt.*` path → `not_applied_here` `param_not_supported`. Other GEOM_PARAM paths stay `v1_kind_not_mapped` (door resize).
+Witness additions: D12 SETPARAM (two Mark rows on one window → one op, latest value, expect kept); D13 ENGINE (engine rvtio: the move /
+delete → `rvtio_unsupported`, set_param kept); D14 UNSUPPORTED (`rvt.FOO` listed); D15 NOOP (Mark set back to expect → no op); RED-C
+(validate rejects a set_param without `param.id`).
+### T-G5 save back (the instrument) — W-RVT-APPLY
+`tools/rvt-vault`: `POST /v1/apply`, body = 4-byte big-endian JSON length + the change file + the .rvt bytes; same Origin rule. Steps: sha256
+== `source.sha256` else 409 `source_mismatch`; only `set_param` ops are taken (anything else → `rvtio_unsupported`); a private temp folder
+(`src.rvt`, `edits.json`, `out.rvt` side by side); RvtIO runs ONLY through the no-network contract: the instrument execs the wrapper given by
+`--rvtio-nonet <path>` (Linux/macOS; the Windows port of the contract is a later row) and requires its `§RVTIO_NONET … verdict=PASS`; no wrapper
+→ 503 `no_rvtio`. One batch; if RvtIO refuses it, each op alone (chained) so every op gets RvtIO's own reason. Answer = 4-byte length + result
+JSON (`{format:'bimootb.rvtdelta.result', ops:[{i, status: applied|refused, reason}], nonet, source_sha256, output_sha256}`) + the edited
+bytes (none when nothing applied). The folder is removed before answering. `§VAULT_APPLY ops= applied= refused= nonet= secs=`.
+**Witness** `scripts/rvt_bridge/w_rvt_apply.sh` (bim-compiler): instrument up → POST the fixture + a change file (Mark `W-01` on 20898) → the
+returned bytes saved BESIDE a copy of the source → `w_rvt_write_num.py` (W-RVT-WRITE-NUM, reused: RvtIO check, our pages, diff = only the
+planned element, value read back, rvt-rs: nothing else moved) must say GREEN. REDs: the same change file posted with the EDITED bytes →
+409 `source_mismatch`; a door (34913) Mark → `refused` with RvtIO's reason and no bytes; a foreign Origin → 403.
+**Cloud-flagged file (owner 2026-12-16: "You may use on a real rvt"; the team's set-2 files are all cloud-flagged, RvtIO `save-as --check`
+→ `refused (cloud-model)`):** the instrument answers a clean per-op result `refused: cloud-model — save a standalone local copy in Revit first`,
+no bytes, and the source is untouched. Witnessed on ONE team file locally (SHA-256 before / after equal; logs only under
+`~/.cache/rvt_bridge/runs/`, never in git; this file names no team file, path or coordinate).
+### T-G6 the menu — W-RVT-HANDBACK-UI
+Modeller Export menu row "Save back to Revit…" (behind `?rvt=1`, enabled only after a .rvt open): RvtDelta.build(engine rvtio) over the live
+op-log → `/v1/apply` with the kept .rvt bytes → a result panel: one row per op (green applied / YELLOW refused + reason) and one YELLOW row per
+`not_applied_here` entry; downloads `<stem>.edited.rvt` + `<stem>.rvtdelta.result.json`. Instrument absent → `§RVT_HANDBACK refused
+reason=no_instrument` and the panel says how to start it (the Vault dialog's text). `§RVT_HANDBACK ops= applied= yellow= bytes= sha256=`.
+**Witness (data level, never a screenshot):** headless Modeller, instrument up: open, Mark → `W-01`, a move on a wall, Save back → the panel's
+rows = [applied set_param] + [YELLOW rvtio_unsupported move]; the downloaded file's sha256 = the result's `output_sha256`. RED: instrument
+stopped → `reason=no_instrument`, no download.
+### T-G7 reopen on the Viewer — W-RVT-REOPEN
+The edited .rvt reopens through the Viewer's own Open door (`?rvt=1`); decision 2 puts the Mark into its IFC; the Viewer import's
+`§CIVIL_PSETS` pass also runs when the header carries `RvtSavedParameters`, keeping ONLY that pset (every other building import unchanged,
+`§RVT_PSETS kept=`); the info panel shows a "Revit" block (Mark, Comments) for the picked element. **Witness:** headless Viewer opens the
+edited file → in the reopened DB, `element_psets` (window 20898's guid, `RvtSavedParameters`, `Mark`) = `W-01`; the source file gives `93`
+(RED control: the same check against the source must FAIL); the pick path renders the block with that value (DOM text read, not pixels).
+Also run once on one team .rvt (local only): the reopen path opens it and the witness logs the kept-pset counts (no values, no names in git).
+
 ## §EXPORT-ROUNDTRIP — SPEC DRAFT 2026-11-08 (owner's queue item 2: "export gaps"). Measure first, then finish the spec, then code
 **Issue (measured in G2, §RESUME 2026-11-07, on the private set):** a walked export held 0 `IfcBuildingStorey` (everything sat directly in the building) and none of the 3,170 routed runs (0 swept solids, 0 ports). Only 2,323 of the DB's 6,461 elements came through the seed. So what the Modeller assembles does not reach the hand-off. Writer owner: `modeller/bonsai_ifc.js`; export entry `viewer_db_export.js` / the Export menu.
 **Design points (design lane, 2026-11-08; not measured by it):**
