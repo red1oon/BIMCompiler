@@ -48,7 +48,16 @@ only their builders; highlights on screen, details in the guide (BIMUserGuide "O
 RvtIO writes Comments / Mark on its WINDOWS (6 / 6 accepted, output beside the source); doors / walls there are refused (group membership,
 multi-record), so the film's model change is a WINDOW's Mark (honest: the save-back today covers text values on verified classes; the film says
 so in one line, details in the guide). The team's .rvt sets never appear.
-**GATE = RVT_LANE "▶ REDEMPTION GATE" G1–G9, every one green before any take.** Storyboard v1 is written from the measured beats only, after the gate.
+**Real files (owner 2026-12-16: "You may use on a real rvt such as Jebel's"):** the Jebel set (PJAM, name-released) may be on screen:
+install + open (its 1.1 GB architecture file is THE reason to install the instrument), reopen, the whole tour. Its 7 files are WORKSHARED
+CLOUD models: RvtIO refuses to write them, so chapter 3 shows that refusal honestly ("cloud model: save a standalone local copy in Revit
+first"), then the real round trip on the public sample. When G10 is green (Windows + Revit), chapter 3 becomes the Jebel round trip itself:
+detach → our save back → Revit opens it → the same change replayed on the cloud model by the user. Never on screen: the set's site
+coordinates; the title-block client / firm names.
+**Closing (owner 2026-12-16):** the last card carries *"When you are out, come and find me."* (the owner's line) over an ORIGINAL drawn homage of
+the redemption film's final beach scene (open sea, a small boat on the sand, two figures meeting), not a still from the film (copyrighted),
+same rule as the cover.
+**GATE = RVT_LANE "▶ REDEMPTION GATE" G1–G9, every one green before any take (G10 upgrades chapter 3 when it lands).** Storyboard v1 is written from the measured beats only, after the gate.
 
 ## SERIES ROADMAP — PROPOSAL 2026-12-15 (owner: *"Review our progress and Revit parity roadmap so we pose ongoing work into further film narratives."*)
 **Rule carried over:** a film claims only what is built and witnessed; each part below names its GATE (the work that must be green first). The
