@@ -2186,6 +2186,16 @@ THIRD-PARTY-NOTICES naming OpenMcdf MPL-2.0, rvt-rs LICENSE + NOTICE); (c) the D
 (`/v1/convert`: entities > 0, 6 IfcWindow) and (d) runs W-RVT-APPLY in bundled mode (`VAULT_BIN=<downloaded>`, no wrapper; A1–F GREEN, A1
 accepts `nonet=SELF`); (e) the whole run under strace: INET sockets = 1 (the listener, 127.0.0.1), connect = 0. RED: a tampered archive (one
 byte) fails (a); a release lacking `rvtio/` → (d) `no_rvtio`. Windows / macOS archives are judged by (a) only (CI built them; nothing here runs them).
+**T-G1 RESULT 2026-12-16 ✅ W-RVT-RELEASE `verdict=GREEN judged=5 fail=0`** on `rvt-vault-v0.2.0-rc.1` (log `rt/g1_green.log`; workflow bim-ootb #4054,
+all 3 platforms built on the first run: Linux x64, macOS arm64, Windows x64): (a) PRE-release, 3 archives, all match SHA256SUMS; (b) the Linux
+archive holds the binary, `rvtio/RvtIO.Cli` self-contained (`libcoreclr.so` inside), every licence file, OpenMcdf MPL-2.0 named; (c) the DOWNLOADED
+program, no .NET on the path, converts the fixture: 66,719 entities, 6 IfcWindow, 3.6 s, `§VAULT_LISTEN … apply=rvtio-bundled`; (d) W-RVT-APPLY in
+bundled mode `judged=7 fail=0 verdict=GREEN` incl. `§RVT_WNUM_VERDICT … verdict=GREEN`; (e) traced `inet_sockets=1 binds=1 bind_127=True connect=0
+unix_or_netlink=0`. RED first: one byte of the downloaded Linux archive inverted → (a) FAIL (+ (b) cannot unpack). The same direct mode was GREEN
+locally first (`rt/g1_direct.log`). `rc.2` was then cut from main (`05e987cd`, same inputs: tools/rvt-vault, workflow, reader licences) for clean provenance:
+**W-RVT-RELEASE on rc.2 `verdict=GREEN judged=5 fail=0`** (`rt/g1_rc2.log`; convert 4.9 s); rc.1 (built from the PR branch) was deleted. The owner promotes rc.2. W-RVT-APPLY gained `VAULT_BUNDLED` / `VAULT_RVTIO` / `STRACE_OUT` and check N; under strace it stops the traced
+instrument by its port (strace forwards no SIGTERM: the first traced run hung there).
+**G1b (named, not built):** Windows / macOS no-network enforcement beyond what the instrument does itself.
 ### T-G2 flip `?rvt=1` on (SPEC 2026-12-16) — W-RVT-OPEN without the flag
 1. **Measure first:** headless Chromium, the LIVE https Viewer origin (GitHub Pages) calling `http://127.0.0.1:47800/v1/hello` and `/v1/convert`
    against the running instrument: record what the browser does (Private Network Access preflight with `Access-Control-Request-Private-Network`,
@@ -2195,6 +2205,17 @@ byte) fails (a); a release lacking `rvtio/` → (d) `no_rvtio`. Windows / macOS 
    `rvt_off=1` also switches it off (owner's emergency switch with no deploy). The 14 MB reader stays lazy (boot-weight ratchet PASS).
 3. **Witness:** W-RVT-OPEN phase A becomes "without any flag a .rvt IS accepted" and a new phase A0 "with `?rvt=0` it is refused
    (`reason=flag_off`)"; phase C runs with no flag on the PUBLIC fixture; W-RVT-PROP-EDIT runs without `?rvt=1`.
+
+**T-G2 RESULT 2026-12-16 ✅ W-RVT-OPEN `verdict=PASS` with NO flag** (bim-ootb #4055; log `rt/g2/w_open_green.log`): A `?rvt=0` refused
+(`flag_off`, no DB route); C the public fixture with no flag: tab IFC EQUAL to native (66,719 entities), 834 elements imported, YELLOW after the
+reload; B INCONCLUSIVE (no file over the 160 MB gate given). RED: the same witness against main's scene.js → C FAIL (refused). W-RVT-PROP-EDIT
+with no flag: PASS. Boot weight PASS, manifest PASS.
+- **Measured (step 1), headless Chrome 147, LIVE origin `https://red1oon.github.io` → `http://127.0.0.1:47800`:** no grant → both calls blocked,
+  console *"Permission was denied for this request to access the `loopback` address space"* (Chrome's local-network permission; a real user gets a
+  prompt). Granting `localNetworkAccess` did NOT unblock it; granting `loopbackNetwork` did: hello 200, convert 200 (913 KB → 168 KB IFC). No
+  mixed-content block; the instrument's existing CORS + `Access-Control-Allow-Private-Network` headers needed no change. The Vault dialog now tells
+  the user to choose Allow. Not measured: Edge / Firefox / Safari, and the prompt's exact wording in a headed browser.
+- Kill switch: `?rvt=0` or `localStorage rvt_off=1` (Viewer and Modeller).
 
 ## §EXPORT-ROUNDTRIP — SPEC DRAFT 2026-11-08 (owner's queue item 2: "export gaps"). Measure first, then finish the spec, then code
 **Issue (measured in G2, §RESUME 2026-11-07, on the private set):** a walked export held 0 `IfcBuildingStorey` (everything sat directly in the building) and none of the 3,170 routed runs (0 swept solids, 0 ports). Only 2,323 of the DB's 6,461 elements came through the seed. So what the Modeller assembles does not reach the hand-off. Writer owner: `modeller/bonsai_ifc.js`; export entry `viewer_db_export.js` / the Export menu.

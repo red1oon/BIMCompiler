@@ -3,7 +3,7 @@
 # Issue it exposes: "Save back to Revit" goes through the local instrument (tools/rvt-vault POST /v1/apply). Does the file it hands back
 # hold exactly the planned edit and nothing else (W-RVT-WRITE-NUM's five checks, reused), can it never double an edit, does it refuse what
 # RvtIO cannot write with RvtIO's own reason, and does a cloud-flagged model come back refused with the source untouched?
-# usage: w_rvt_apply.py OUTDIR   env: VAULT_NO_NONET=1 (the RED run), VAULT_BIN (the built rvt-vault), RVT_FILE (default: the public fixture),
+# usage: w_rvt_apply.py OUTDIR   env: VAULT_NO_NONET=1 (the RED run), VAULT_BUNDLED=1 / VAULT_RVTIO=<exe> / STRACE_OUT=<file> (T-G1), VAULT_BIN (the built rvt-vault), RVT_FILE (default: the public fixture),
 #        RVT_CLOUD_FILE (optional: one cloud-flagged .rvt, a private path given here only; counts / verdicts only are logged)
 # Logs stay outside every repo (OUTDIR). Exit 0 only when every judged check is GREEN.
 import hashlib, json, os, shutil, socket, struct, subprocess, sys, time, urllib.request, urllib.error
@@ -71,7 +71,13 @@ def main():
     s = socket.socket(); s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]; s.close()
     vlog = open(os.path.join(out, "vault.log"), "w")
     red = os.environ.get("VAULT_NO_NONET") == "1"   # RED run: the instrument without the RvtIO contract must hand back nothing (A1/A2 FAIL)
-    p = subprocess.Popen([VAULT, "--port", str(port)] + ([] if red else ["--rvtio-nonet", NONET]), stdout=vlog, stderr=subprocess.STDOUT)
+    # T-G1 (W-RVT-RELEASE): VAULT_BUNDLED=1 = the release layout (RvtIO in rvtio/ beside the binary, no flag); VAULT_RVTIO=<exe> = direct mode;
+    # STRACE_OUT=<file> = the whole instrument tree under strace (the Linux no-network proof, judged in check N)
+    bundled, direct = os.environ.get("VAULT_BUNDLED") == "1", os.environ.get("VAULT_RVTIO")
+    eng = [] if (red or bundled) else (["--rvtio", direct] if direct else ["--rvtio-nonet", NONET])
+    st = os.environ.get("STRACE_OUT")
+    pre = ["strace", "-f", "-qq", "-o", st, "-e", "trace=socket,socketpair,connect,bind"] if st else []
+    p = subprocess.Popen(pre + [VAULT, "--port", str(port)] + eng, stdout=vlog, stderr=subprocess.STDOUT)
     try:
         for _ in range(50):
             try:
@@ -84,7 +90,7 @@ def main():
         t0 = time.time()
         code, res, edited = post(port, delta(s0, [mark_op(WINDOW, GID, NEWV, "93")]), src)
         log(f"§RVT_APPLY_A code={code} secs={time.time() - t0:.1f} result={json.dumps({k: res.get(k) for k in ('nonet', 'output_sha256')})} ops={json.dumps(res.get('ops'))}")
-        ok_a = code == 200 and res.get("nonet") == "PASS" and [o["status"] for o in res.get("ops", [])] == ["applied"] and edited and sha(edited) == res.get("output_sha256")
+        ok_a = code == 200 and res.get("nonet") in ("PASS", "SELF") and [o["status"] for o in res.get("ops", [])] == ["applied"] and edited and sha(edited) == res.get("output_sha256")
         check("A1 APPLIED", "the instrument writes the set_param op and hands back the bytes it names", bool(ok_a), f"code={code} bytes={len(edited)} output_sha256_matches={bool(edited) and sha(edited) == res.get('output_sha256')}")
         wdir = os.path.join(out, "wn"); os.makedirs(wdir, exist_ok=True)
         shutil.copyfile(RVT, os.path.join(wdir, "src.rvt"))
@@ -124,10 +130,22 @@ def main():
         else:
             log("INCONCLUSIVE E CLOUD | no RVT_CLOUD_FILE given")
     finally:
+        if st:   # strace forwards nothing on SIGTERM: stop the traced instrument itself (found by its unique port), then strace exits
+            subprocess.run(["pkill", "-f", f"rvt-vault --port {port}( |$)"])
         p.terminate(); p.wait(); vlog.close()
     for l in open(os.path.join(out, "vault.log")):
         if l.startswith("§VAULT"):
             log("  vault: " + l.rstrip())
+    if st:
+        import re
+        tr = open(st).read().splitlines()
+        inet = [l for l in tr if re.search(r"socket\(AF_INET6?,", l)]
+        binds = [l for l in tr if " bind(" in l]
+        conn = [l for l in tr if " connect(" in l]
+        other = [l for l in tr if re.search(r"socket(pair)?\(AF_(UNIX|LOCAL|NETLINK)", l)]
+        ok_n = len(inet) == 1 and conn == [] and all("127.0.0.1" in b for b in binds) and len(binds) == 1
+        check("N NO-NETWORK (traced)", "the instrument + its RvtIO child: one INET socket (the 127.0.0.1 listener), no connect, no other bind",
+              ok_n, f"inet_sockets={len(inet)} binds={len(binds)} bind_127={all('127.0.0.1' in b for b in binds)} connect={len(conn)} unix_or_netlink={len(other)}")
     left = [d for d in os.listdir(os.environ.get("TMPDIR", "/tmp")) if d.startswith("rvt-vault-apply-")]
     check("F CLEAN", "the instrument keeps nothing: no temp folder left", not left, f"left={len(left)}")
     v = "GREEN" if judged and not fails else ("RED" if fails else "INCONCLUSIVE")
