@@ -63,6 +63,19 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
    DETACHES / saves a standalone local copy in Revit (then RvtIO writes it), or the add-in applies the change inside Revit on the cloud model
    itself (decision 4). Unmeasured, not to be assumed: what Revit does when it opens an edited copy that is still cloud-flagged.
 
+## ▶ RESUME HERE — SESSION CLOSE 2026-12-16 (read this first; the older block below is history)
+**Done this session:** §RVTIO-NONET wrapper; rvt-rs vs RvtIO comparison (§RVT-READER-COMPARE); RvtIO write sweep + correction (3/36 fair, two-reader
+proof GREEN); upstream issue IOExtend/RvtIO#452 (watch it); REDEMPTION GATE G1–G9 ✅ (round trip on the public sample, release
+`rvt-vault-v0.2.0-rc.2` PRE-release, .rvt on by default labelled "Revit file (trial)", tour features on .rvt-opened buildings, G8a–g2 fixed);
+guide live; film Part VIII "Redemption" v1 BUILT (`~/Videos/Revit_The_Long_March_Part_VIII_Redemption_EN_v1_2026-12-16.mp4` + `_phone`, 3:37,
+all film checks PASS; FILM_REVIT_LONG_MARCH §PART VIII BUILD RESULT v1), awaiting the owner's viewing.
+**Open, owner calls:** (1) promote rc.2 to a full release; (2) does a flat face-to-face contact ≤ 1 mm count as a clash (G8h); (3) the 5D slab
+quantity fix (bbox face vs real area, held per CAPEX_DASHBOARD §COST-ONE-BASIS; the film shows no money); (4) un-park the Revit add-in for G10.
+**Open, work:** G10 on the .NET partition with Revit (detach → our save back → Revit opens it → replay on the cloud model; unknowns a–e);
+G1b Windows / macOS no-network enforcement; G8g3 (walk start ≠ route entrance on small Duplex); `/v1/hello` says 0.1.0 on the 0.2.0-rc.2
+build; Viewer info panel empty when opened by guid without a click; item 1a (family-parameter rung) still not built; MIGRATION checklist
+(luggage re-staged at session close).
+
 ## ▶ RESUME HERE (state 2026-12-16)
 
 **Done and witnessed:**
