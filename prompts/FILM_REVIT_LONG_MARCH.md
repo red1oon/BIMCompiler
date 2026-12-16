@@ -1098,3 +1098,12 @@ voices (PLAYBOOK D 7: no silent hold > 2 s outside the credits; the wide hole st
 credits), FIT (the app window's content fills it), ASR (a key phrase per voiced beat inside its slot), PRIVACY (no private path / client / firm names /
 coordinates in any log, card, subtitle, or terminal line), NO-MONEY (no voiced/captioned money figure; masks logged), `§PANEL_OVERFLOW none`,
 `§DIAG_TEXT_OVERLAP none`, a contact sheet read once by the builder.
+**Row 21 added 2026-12-16 (owner, verbatim: *"Append last card prior art credentials"*): a PRIOR ART card AFTER the credit + disclaimer card** (two cards if one is
+not legible on the 1280-px phone cut), held long enough to read; each line = "name — what it does here — licence — author/org", EXTRACTED from files only:
+(1) the downloaded release's `NOTICE.md` + `LICENSES/` (rvt-vault MIT; rvt-rs 0.29.0 Apache-2.0, Copyright 2026 Griffin Long, NOTICE; RvtIO.Cli MIT,
+Copyright (c) 2026 mahach666 / IOExtend; RvtIO's THIRD-PARTY-NOTICES: OpenMcdf MPL-2.0, SharpZipLib MIT, BouncyCastle MIT-based, IOScene MIT, NwcIO MIT,
+.NET runtime libraries MIT); (2) bim-ootb `THIRD_PARTY_NOTICES.md` rows for the libraries the CAPTURED pages actually requested (each take logs
+`libs` = every `/lib/` or `.wasm` path the page fetched; e.g. web-ifc MPL-2.0, sql.js MIT, three.js MIT, three-mesh-bvh MIT) + file headers for those not
+in that table (Chart.js v4.4.1 MIT header in `viewer/lib/chart.umd.min.js`); (3) kokoro-onnx 0.6.1 MIT (venv dist-info LICENSE, thewh1teagle). reviter as
+the spec credits it. **Left out, logged:** the Kokoro-82M model weights (no licence file on this machine: only `kokoro-v1.0.onnx` + `voices-v1.0.bin`).
+Log line: `§FILM_PRIOR_ART n=… sources=…`.
