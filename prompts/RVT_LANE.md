@@ -300,6 +300,17 @@ prompt* is normal and is NOT a warning), `dialog_text` is the evidence, `mark_se
 `unknown_file` / `cell_not_proven` / `already_applied`) → the table is left byte-equal. Only rows whose evidence cites the file's sha256 can move. **Tomorrow's procedure (no code change):** write the colleague's answers
 as `modeller/rvt_feedback/<date>_bim_colleague.json` (reporter = a role, never a name) and run `node scripts/rvt_feedback_apply.js <record> --write` in bim-ootb; dry run first (the default). The shared test file is
 cited by the Window Mark / 2024 cell (`file_sha256 67c806a19af3…`, expect Mark `W-01`, original `93`).
+### FIRST L2 MEASUREMENT (2026-12-17, public 2024 file, counts only; probe was ad hoc: the witness is still to build) — what "track back in" really needs
+- **The fixed element-record HEADER is invertible today.** rvt-rs documents the layout (`src/research/partition_element_records.rs`: ElementId `+0x00`, flags `+0x08`, category `+0x12`, container `+0x32`,
+  placement kind `+0x42`, class tag `+0x4a`, bbox marker `+0x50`, bbox 6 × f64 `+0x58`; header = 0x88 = 136 bytes, every record the same length). Parse by those offsets and re-encode: **970 / 970 byte-equal**
+  (86 elements have no record range: types / materials). Id, category and class tag equal the reader's decode on all of them.
+- **But the reader's decoded `fields` are a PROJECTION, not the bytes.** `m_locationX/Y`, `m_bboxWidth/Depth` equal the header bbox's centre / extent on only **791 / 970** (X, Z and width only; with Y and depth: 568 / 970, corrected in the RESULT below): for the other 179 (walls and columns) the
+  reader refines them from further structures (plan profiles, joins, cuts; `element_record_decoded`), and `m_source_*`, the cut-loop / filler-opening fields are computed, not stored. So an L2 over the decoder's
+  OUTPUT can never be byte-exact; L2 must be defined on the raw layout, one structure at a time.
+- **Consequence for a MOVE (hypothesis, to be measured by H2, not assumed):** editing the header bbox alone would not move a wall or column as Revit sees it, because the true placement / profile live in other
+  structures the reader reads for those classes. What Revit changes on a real move is exactly what the increment-history study (§6 step 4) has to show first.
+- **What a Revit verdict changes (owner question 2026-12-17):** OK → the Window Mark row becomes `revit_opened`; it licenses building the next write class on the same container layer and any public wording
+  "opened in Revit". NOT OK → the row becomes `revit_refused` (written at no threshold), Revit's own text says which layer it objects to, and new write classes wait. Read-only work (L2, H1 / H2) does not.
 ### RESULT W-RVT-L2-HEADER (2026-12-17) — the first L2 witness: `scripts/rvt_bridge/w_rvt_l2_header.py FILE.rvt [OUTDIR]` (the reader tools run under strace; any socket = FAIL)
 Judged on the RAW inflated stream bytes, per record: L2a encode-from-values equals the original documented bytes · L2b the layout equals the reader's id / category / class tag · L2c a bbox patch changes exactly the 48 bbox
 bytes and re-parses · L2d coverage stated · RED: an encoder with a wrong offset is caught on every record. **Three files, all `PASS`, `revit=not_opened`, network_syscalls=0:**
