@@ -68,6 +68,13 @@ the redemption film's final beach scene (open sea, a small boat on the sand, two
 same rule as the cover.
 **GATE = RVT_LANE "▶ REDEMPTION GATE" G1–G9, every one green before any take (G10 upgrades chapter 3 when it lands).** Storyboard v1 is written from the measured beats only, after the gate.
 
+**MID-FILM BEAT (owner 2026-12-16: *"Giving you a better one you can crop from"* → *"Use this somewhere in the middle to keep up the excitement"*):** the
+owner's wide shot of the Warden, Red and a guard peering into the escape hole (`~/.cache/film_vault/shawshank/s1_warden_hole_v2.jpg`, 1894x1080,
+sha256[:16] 4f1e922110223cc6; cropped to the measured content box (0,36,1857,1080) — the 37-px black strip on the right removed — and scaled
+to 1920x1080 → `s1_warden_hole_v2_crop.jpg`, sha256[:16] dab520a535807303). Placed BETWEEN chapter 3 (save back) and chapter 4 (reopen on
+Viewer): the discovery moment, the edited .rvt has come back out and is about to reopen; held ~2 s, no added words (coordinator's reading of
+"this" = the wide shot, said to the owner; the opening Warden card keeps the first, closer still `s1_warden_hole.jpg`).
+
 ## SERIES ROADMAP — PROPOSAL 2026-12-15 (owner: *"Review our progress and Revit parity roadmap so we pose ongoing work into further film narratives."*)
 **Rule carried over:** a film claims only what is built and witnessed; each part below names its GATE (the work that must be green first). The
 scoreboard every film quotes is MODELLER_MASTER "§VS-REVIT — THE COMPARISON MAP, CONSOLIDATED 2026-12-15" (step 0 DONE: the stale
