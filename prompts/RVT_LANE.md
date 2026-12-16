@@ -71,7 +71,7 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
    what Revit says about a write (opened / refused / warned) changes ONE DATA TABLE (§RVT-PARITY, the capability table), never engine or UI code.
 
 ## ▶ RESUME HERE — SESSION CLOSE 2026-12-16 (read this first; the older block below is history)
-**2026-12-16 later: NEXT = §RVT-PARITY (spec below, decisions 8 + 9). Build order is its §6; step 1 DONE (bim-ootb #4062, 1 of 42 kinds applicable); next is step 2 (rvt_delta.js + the menu read the table) and the L2 record round-trip (moved up). The BIM colleague's feedback (2026-12-17) lands as a feedback record, not code.**
+**2026-12-16 later: NEXT = §RVT-PARITY (spec below, decisions 8 + 9). Build order is its §6; steps 1 + 2 DONE (bim-ootb #4062 table + witness, #4063 consumers obey it; 1 of 42 kinds applicable); next is step 3 (`rvt_feedback_apply.py`: the colleague's answer becomes a feedback record that moves a row) and the L2 record round-trip (moved up). The BIM colleague's feedback (2026-12-17) lands as a feedback record, not code.**
 **Done this session:** §RVTIO-NONET wrapper; rvt-rs vs RvtIO comparison (§RVT-READER-COMPARE); RvtIO write sweep + correction (3/36 fair, two-reader
 proof GREEN); upstream issue IOExtend/RvtIO#452 (watch it); REDEMPTION GATE G1–G9 ✅ (round trip on the public sample, release
 `rvt-vault-v0.2.0-rc.2` PRE-release, .rvt on by default labelled "Revit file (trial)", tour features on .rvt-opened buildings, G8a–g2 fixed);
@@ -286,9 +286,16 @@ Modeller's own registries (history `OP_TYPES` 31, kernel `_WORKER_OPS` 20, fold 
 `STR_SIGNAL`: a registry gap, now rows). **The number this lane reports from now on: `§RVT_PARITY kinds_with_an_applicable_cell=1/42`** (GEOM_PARAM on window Mark / Comments and wall Comments;
 3 kinds `engine_refuses`: move, delete, insert through RvtIO; 38 `untested`). RED, in-process (R1–R5) and end to end on the real table (dropping GEOM_ROTATE + stripping one proof's evidence → exit 1,
 `FAIL K3 holes=GEOM_ROTATE`, `FAIL K4`). Not yet wired into any consumer (step 2), so no behaviour changed.
+### RESULT step 2 (2026-12-16) — consumers obey the table (bim-ootb #4063; +55 / −22, the `engine === 'rvtio'` filter deleted)
+`RvtDelta.build` takes an injected `o.capability(q)`; a refused op is listed under `not_applied_here` with the table's `reason` (`capability:<status>`) and `note`. No table = no gate (the writer on its own, so the
+add-in route's witnesses stay valid). The Modeller menu loads `rvt_capability.js` + `rvt_write_capability.json` and **fails closed**: no table, no write (`no_capability_table`).
+Witnesses (logs `~/.cache/rvt_bridge/runs/cap/`): W-RVTDELTA-MAKE D13 gate, **D16 FEEDBACK-IS-DATA** (same builder and ops, ONE row moved to `revit_refused` → the set_param is listed `capability:revit_refused`), D17 no-table-no-gate;
+W-RVT-HANDBACK-UI H1 / H2 PASS on the live Modeller + the instrument (the written file's sha256 `67c806a19af3…` is IDENTICAL to the file shared on 2026-12-16: RvtIO's write is deterministic), new RED NO-TABLE
+(table unreadable → files 2→2, reason `no_capability_table`); W-RVT-CAPABILITY, W-RVT-PROP-EDIT, W-MANIFEST-ROUNDTRIP, W-PROOF-MAP PASS. `revit=not_opened`. Side finding: the Modeller's CI manifest
+check wants every lazy module AND its JSON asset in `modeller/modules.json` with its owner spec (`prompts/RVT_LANE.md`), `?v=` = first 8 hex of the file's SHA-256 (`node scripts/bump.js`).
 ### 6. Order (each: spec → RED → build → witness → PR)
 1. ✅ **DONE 2026-12-16 (witness, see RESULT above)** **W-RVT-CAPABILITY + the table + seed rows** (bim-ootb): RED = a registry kind with no row → INCONCLUSIVE; a `two_reader_proven` row citing no GREEN log → WRONG.
-2. `rvt_delta.js` and the menu read the table instead of the hard-coded `rvtio_unsupported` / text-only rule (deletion budget: the special cases go).
+2. ✅ **DONE 2026-12-16 (witness, bim-ootb #4063)** `rvt_delta.js` and the menu read the table instead of the hard-coded `rvtio_unsupported` / text-only rule (deletion budget: the special cases go).
 3. `rvt_feedback_apply.py` + its two RED cases.
 4. **Increment-history study H1 / H2** (counts only; files saved by the team's licensed Revit, decision 6b): H1 = per file, how many elements hold more than one record copy;
    H2 = for those, which FIELD CLASSES differ between copies (placement / parameter / relationship / cached geometry). Question it answers: what Revit itself changes on an
