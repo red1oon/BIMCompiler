@@ -71,7 +71,7 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
    what Revit says about a write (opened / refused / warned) changes ONE DATA TABLE (§RVT-PARITY, the capability table), never engine or UI code.
 
 ## ▶ RESUME HERE — SESSION CLOSE 2026-12-16 (read this first; the older block below is history)
-**2026-12-16 later: NEXT = §RVT-PARITY (spec below, decisions 8 + 9). Build order is its §6; steps 1 + 2 DONE (bim-ootb #4062 table + witness, #4063 consumers obey it; 1 of 42 kinds applicable); next is step 3 (`rvt_feedback_apply.py`: the colleague's answer becomes a feedback record that moves a row) and the L2 record round-trip (moved up). The BIM colleague's feedback (2026-12-17) lands as a feedback record, not code.**
+**2026-12-16 later: NEXT = §RVT-PARITY (spec below, decisions 8 + 9). Build order is its §6; steps 1 + 2 + 3 DONE (bim-ootb #4062 table, #4063 consumers obey it, #4064 feedback intake; 1 of 42 kinds applicable); next is the L2 record round-trip (moved up, step 5) then step 4 (increment-history study). The BIM colleague's feedback (2026-12-17) lands as a feedback record, not code.**
 **Done this session:** §RVTIO-NONET wrapper; rvt-rs vs RvtIO comparison (§RVT-READER-COMPARE); RvtIO write sweep + correction (3/36 fair, two-reader
 proof GREEN); upstream issue IOExtend/RvtIO#452 (watch it); REDEMPTION GATE G1–G9 ✅ (round trip on the public sample, release
 `rvt-vault-v0.2.0-rc.2` PRE-release, .rvt on by default labelled "Revit file (trial)", tour features on .rvt-opened buildings, G8a–g2 fixed);
@@ -293,10 +293,17 @@ Witnesses (logs `~/.cache/rvt_bridge/runs/cap/`): W-RVTDELTA-MAKE D13 gate, **D1
 W-RVT-HANDBACK-UI H1 / H2 PASS on the live Modeller + the instrument (the written file's sha256 `67c806a19af3…` is IDENTICAL to the file shared on 2026-12-16: RvtIO's write is deterministic), new RED NO-TABLE
 (table unreadable → files 2→2, reason `no_capability_table`); W-RVT-CAPABILITY, W-RVT-PROP-EDIT, W-MANIFEST-ROUNDTRIP, W-PROOF-MAP PASS. `revit=not_opened`. Side finding: the Modeller's CI manifest
 check wants every lazy module AND its JSON asset in `modeller/modules.json` with its owner spec (`prompts/RVT_LANE.md`), `?v=` = first 8 hex of the file's SHA-256 (`node scripts/bump.js`).
+### RESULT step 3 (2026-12-16) — feedback is a record, W-RVT-FEEDBACK GREEN (bim-ootb #4064)
+`§W_RVT_FEEDBACK_VERDICT judged=18 fail=0 verdict=PASS` (synthetic answers; `revit=not_opened`). **Refinement of §4:** the record's `dialog_kind` is one of `none|upgrade|warning|repair|error` (a newer Revit's *upgrade
+prompt* is normal and is NOT a warning), `dialog_text` is the evidence, `mark_seen` is required when `opened_ok`. Rules: clean (opened, kind none/upgrade, no audit messages, Save As ok, Mark seen = Mark written)
+→ the cited cell `revit_opened`; opened with warning / repair, audit messages, failed Save As, or the OLD value seen → `revit_refused`; refused outright (`contradictory` / `incomplete` / `schema` /
+`unknown_file` / `cell_not_proven` / `already_applied`) → the table is left byte-equal. Only rows whose evidence cites the file's sha256 can move. **Tomorrow's procedure (no code change):** write the colleague's answers
+as `modeller/rvt_feedback/<date>_bim_colleague.json` (reporter = a role, never a name) and run `node scripts/rvt_feedback_apply.js <record> --write` in bim-ootb; dry run first (the default). The shared test file is
+cited by the Window Mark / 2024 cell (`file_sha256 67c806a19af3…`, expect Mark `W-01`, original `93`).
 ### 6. Order (each: spec → RED → build → witness → PR)
 1. ✅ **DONE 2026-12-16 (witness, see RESULT above)** **W-RVT-CAPABILITY + the table + seed rows** (bim-ootb): RED = a registry kind with no row → INCONCLUSIVE; a `two_reader_proven` row citing no GREEN log → WRONG.
 2. ✅ **DONE 2026-12-16 (witness, bim-ootb #4063)** `rvt_delta.js` and the menu read the table instead of the hard-coded `rvtio_unsupported` / text-only rule (deletion budget: the special cases go).
-3. `rvt_feedback_apply.py` + its two RED cases.
+3. ✅ **DONE 2026-12-16 (witness, bim-ootb #4064)** the feedback intake (written as `scripts/rvt_feedback_apply.js` + `applyFeedback` in `modeller/rvt_capability.js`, JS not Python: the table's other readers are JS).
 4. **Increment-history study H1 / H2** (counts only; files saved by the team's licensed Revit, decision 6b): H1 = per file, how many elements hold more than one record copy;
    H2 = for those, which FIELD CLASSES differ between copies (placement / parameter / relationship / cached geometry). Question it answers: what Revit itself changes on an
    edit, learned from its own saves, before we write a move. Output: field-class counts, never values or names.
