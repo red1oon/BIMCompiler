@@ -1970,6 +1970,49 @@ read under another GlobalId with the same ElementId). Logs (private, counts only
   measurement:** a per-class "best reader" for the local instrument, with the composed "Family:Type" scored by the same witness (it must reach
   exact, not "recoverable") before the Modeller "Open .rvt" verdict moves.
 
+## §RVT-WRITE-NUMERIC — SPEC 2026-12-16: one numeric value written by RvtIO, proven by two readers (RVT_LANE item 1b; owner decision 1)
+**Scope measured first (RvtIO `docs/writing.md` @14db78c):** in a PROJECT .rvt RvtIO writes, among numbers: wall Unconnected Height
+(`WALL_USER_HEIGHT_PARAM`, unconnected top), Base / Top Offset (`WALL_BASE_OFFSET` / `WALL_TOP_OFFSET`), level Elevation (`LEVEL_ELEV`), type Cost,
+and project / shared parameters bound to walls, rooms, floors, roofs, ceilings. It does **not** write a door's or window's family dimensions inside
+a project (only in a standalone .rfa). So a Modeller door resize (item 1a) has NO RvtIO hand-back in a .rvt: it goes to `not_applied_here`
+(reason `rvtio_unsupported`), like move / delete. The first numeric hand-back is the WALL HEIGHT.
+**The proof, on a COPY of one set-1 file (private, `~/.cache/rvt_bridge/runs/wb1/`), every RvtIO call through `rvtio_nonet.sh`:**
+1. Pick, by measurement (RvtIO `--inspect`), one straight basic wall whose top is unconnected; record its height H0 as RvtIO reads it and its
+   body height as rvt-rs reads it.
+2. Apply ONE edit `{elementId, parameterId: WALL_USER_HEIGHT_PARAM, value: "H0+100 mm"}` with `edit-parameters` → `edited.rvt`.
+3. Witness W-RVT-WRITE-NUM (each line a `§RVT_WNUM_*`):
+   a. RvtIO `save-as edited.rvt --check` accepts it;  b. our page checker (`w_rvt_pages_verify.py`) passes on it (every paged stream valid);
+   c. RvtIO `diff source edited`: the changed elements are ONLY the planned wall (and what Revit itself ties to it, listed, never hidden);
+   d. RvtIO re-reads the parameter = H0+100 mm; e. **the INDEPENDENT reader** (rvt-rs) re-reads the wall: its body top rose 100 mm ± 1 mm, other
+      elements' bodies unchanged — or, if RvtIO changes the parameter but not the stored geometry, that is logged as the finding (Revit would
+      regenerate on open; we do not guess which);  f. idempotency: applying the same edit to `edited.rvt` again → refused, or a file whose
+      parameter and bodies equal `edited.rvt` (BasicFileInfo's increment move recorded).
+   RED first: run the witness on the UNEDITED copy → it must say WRONG at (d) / (e) (no change seen), proving it can fail.
+4. Only after 3 is green: the change-file writer (bim-ootb `modeller/rvt_delta.js`) gains `set_param` for wall height, naming the element by
+   ElementId + category cross-checked by the GlobalId both readers compute (§RVT-READER-COMPARE), the parameter by the built-in name RvtIO
+   documents (no guessed names); and a `rvtdelta_apply.sh` turns `set_param` ops into one `edit-parameters` batch.
+
+**RESULT 2026-12-16 — ⛔ RvtIO writes NOTHING into the team's files today (0 accepted edits).** Every attempt went through the no-network
+wrapper (all `§RVTIO_NONET … verdict=PASS`); logs `~/.cache/rvt_bridge/runs/wb1/`, `wbcmt/`, `wbpub/` (private).
+| attempt | tried | accepted | RvtIO's refusal (its own words, counts) |
+|---|---|---|---|
+| wall height (Unconnected Height / Top Offset +100 mm), every wall of the structure file | 110 | 0 | "wall height or dependent geometry does not have a verified layout" 57; "dependencies not verified for height changes" 53 |
+| type Cost on that wall's type; Comments on that wall | 2 | 0 | "Element … has more than one project record" (`ParameterWriter.cs:233`: the file was saved in increments; the writer accepts only an element with ONE record copy) |
+| Comments on walls / doors, structure + architecture files | 12 | 0 | structure: "the external path of image … could not be verified" 4; architecture: `missing-metadata` (TransmissionData lists no external reference with a saved path) 8 |
+| Comments on fixtures, the 5 MEP / electrical files (output in another folder) | 10 | 0 | `missing-metadata` 6 (3 files); `relative-reference-relocation` 4 (2 files: output folder ≠ source folder) |
+| the same 2 files, source and output in ONE folder; Comments, then Mark | 10 | 0 | the folder refusal is gone; then "cannot be written on this element class" 10 (fixtures are not among the classes its writer verifies) |
+| public MIT files (wall height) | 62 | 0 | Core_Interior: `missing-metadata` 60; Einhoven: "no verified layout" 1, "outside the verified basic wall context" 1 |
+- **What this changes:** decision 1 read "set 1 is writable" from `save-as --check`, which checks the FILE (format, release, not cloud), not an
+  element edit. Measured per edit, the writer's own safety gates refuse every one: 4 of 7 set-1 files at the file level (TransmissionData), 1 on
+  an image path, and on the rest the element classes / layouts it has verified do not cover what is there. It refuses cleanly (no file written,
+  source untouched) — the right failure, but no write.
+- **The witness is ready and proven able to fail:** `scripts/rvt_bridge/w_rvt_write_num.py` (W-RVT-WRITE-NUM). RED run (source vs an unedited copy):
+  `a_rvtio_check=1 b_pages=1 (183 / 183 streams valid) c_diff_only_planned=0 d_value=0 e_independent=0 verdict=RED` — the file-level checks
+  pass and the change checks say WRONG, as they must. Its GREEN path is unproven: no accepted edit exists yet (check (c) has never parsed a
+  non-empty RvtIO diff).
+- **Still true:** our own page code wrote one same-length text value that RvtIO's `--check` and our checker accept (§RVT-PAGE-HANDLER RESULT);
+  that path is not RvtIO's writer and handles no numbers. Upstream candidates (a)–(c) in RVT_LANE §MIGRATION ⚑ come from this table.
+
 ## §EXPORT-ROUNDTRIP — SPEC DRAFT 2026-11-08 (owner's queue item 2: "export gaps"). Measure first, then finish the spec, then code
 **Issue (measured in G2, §RESUME 2026-11-07, on the private set):** a walked export held 0 `IfcBuildingStorey` (everything sat directly in the building) and none of the 3,170 routed runs (0 swept solids, 0 ports). Only 2,323 of the DB's 6,461 elements came through the seed. So what the Modeller assembles does not reach the hand-off. Writer owner: `modeller/bonsai_ifc.js`; export entry `viewer_db_export.js` / the Export menu.
 **Design points (design lane, 2026-11-08; not measured by it):**

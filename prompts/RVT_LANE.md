@@ -19,7 +19,8 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
    INDEPENDENT CHECKER, so every written file is still judged by two implementations. **Measured scope (2026-12-16, its `--help`, its
    `docs/writing.md` write-capability matrix, and `save-as --check`):** parameter edits, single or batched (`set-parameter`,
    `SetParameters`), family parameters in .rfa, wall base / top offsets; NO general move or delete; local non-workshared Revit 2020–2027 only.
-   **Set 1 (8 files) and the 2 public files are writable; set 2 is a CLOUD model: refused ("cloud-model") → read-only.** Consequence: the
+   **Set 1 (8 files) and the 2 public files pass `save-as --check` (FILE level only; per EDIT, 0 of 136 accepted, 2026-12-16,
+   §RVT-WRITE-NUMERIC); set 2 is a CLOUD model: refused ("cloud-model") → read-only.** Consequence: the
    Modeller's change file is applied by RvtIO on Linux (Route B with no Revit at all) for `set_param` ops; `move` / `delete` stay in
    `not_applied_here` (reason `rvtio_unsupported`). The C# add-in (`feat/rvtdelta-addin-core`, no PR) is SUPERSEDED: kept, not continued.
 2. **The RVT-related 4D work is managed by THIS lane** until its questions and objective are settled: 4D_MODEL_INTEGRITY §Q.69 (the referee),
@@ -81,13 +82,19 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
 
 - **2026-12-16 (this Linux session):** every RvtIO run now goes through the no-network wrapper (W-RVTIO-NONET GREEN 4 / 4); the
   reader comparison on set 1 is measured (§RVT-READER-COMPARE: RvtIO 98 % by id vs 93 %, type values right, but IFC2X3, furniture storey 0,
-  3–9 GB). Next up = item 1b (numeric write-back through RvtIO), now that the change file's element naming is measured.
+  3–9 GB). Item 1b then MEASURED: RvtIO accepted 0 of 136 edits on set 1 → ⛔ owner question in 1b. Next without that answer: 1a
+  (family-parameter rung, read side only), 2 (instrument release), 4a (DB frame / scale gate).
 
 **Next, in order (each: spec → RED → build → witness → PR):**
 1. **Part VIII gate, "A Bridge Too Far"** (FILM_REVIT_LONG_MARCH SERIES ROADMAP):
    a. the family-parameter rung in `modeller/family_flex.js`: a .rvt-opened door resizes from its REAL frame / rail widths (top of the
       ladder: author's parameters → sibling sizes → shape bands → convention → YELLOW); witness against the sibling type's own mesh;
-   b. **numeric parameter write-back through RvtIO** (decision 1): the change file's `set_param` ops → one RvtIO `SetParameters` batch on a
+   b. ⛔ **BLOCKED 2026-12-16 (MODELLER_MASTER §RVT-WRITE-NUMERIC RESULT): RvtIO accepted 0 of 136 edits on set 1** (file-level
+      metadata / image-path gates on 5 of 7 files; unverified wall layouts, multi-record elements and unsupported classes on the rest; 0 of 62
+      on the public files). The witness W-RVT-WRITE-NUM is built and RED-proven. **Owner question:** with RvtIO writing nothing on our files
+      today, which route carries the hand-back: (1) wait for / contribute RvtIO fixes upstream on the .NET partition (⚑ note in §MIGRATION),
+      (2) extend our own page code (it already wrote one text value) to numbers, or (3) un-park the Revit add-in for these local files?
+      *Original item:* **numeric parameter write-back through RvtIO** (decision 1): the change file's `set_param` ops → one RvtIO `SetParameters` batch on a
       COPY; proof = our checking re-open (pages, members, reader diff = only the planned elements) + RvtIO `--check`; idempotency: applying
       the same file again must refuse or change nothing (measure how RvtIO's save moves BasicFileInfo's increment first). The change-file
       writer gains `set_param` (map a Modeller `GEOM_PARAM` path to the Revit parameter id the .rvt itself names; no guessed names);
@@ -144,7 +151,10 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
       install for big files (`tools/rvt-vault`), with RvtIO published self-contained (no separate .NET install), behind the same no-network
       wrapper (7b). Spec first: size per platform, how the page hands it the change file over 127.0.0.1, and the result file it returns.
 
-**Open owner decisions:** Part VII v1 notes after viewing.
+**Open owner decisions:** Part VII v1 notes after viewing; **item 1b's route** (RvtIO wrote 0 of 136 edits, question in 1b).
+
+**Standing note (owner 2026-12-16):** once on the .NET partition, contribute improvements UPSTREAM to RvtIO / rvt-rs, see
+§MIGRATION ⚑ UPSTREAM CONTRIBUTIONS.
 
 ## §RVTIO-NONET — the no-network wrapper (item 7b) · SPEC 2026-12-16
 Issue it closes: RvtIO is a third-party .NET program that reads (and will write) the team's private .rvt files; a run that opens
@@ -198,6 +208,21 @@ nothing crosses except git and a carried folder. **Two halves:**
    streams valid across its 8 files), the page codec (9,662 / 9,662 non-last pages), RvtIO `save-as --check` on the A0 v2 copy (regenerate it
    with `scripts/rvt_bridge/a0/` first), and the 4D / 5D census on two files: every number must equal the luggage logs; a difference is a
    Windows finding, logged here, never silently re-baselined.
+
+**⚑ UPSTREAM CONTRIBUTIONS, once on the .NET partition (owner 2026-12-16, verbatim: *"Make a note when we ready to contribute any
+improvement to the repo once we switched to .Net"*).** On Windows we build and test RvtIO natively (its home platform) and, where Revit is on that
+partition, can check an edited file in real Revit, which RvtIO's own write claims rest on. From then on, improvements we find go UPSTREAM as pull
+requests to RvtIO (MIT; and to rvt-rs, Apache-2.0, for reader points), never as a fork (decision 1 stands: we pin, pull, and contribute).
+Rules: one problem per PR, each with a public fixture or a synthetic test (never a team .rvt, a name, a path or a value; counts only, as in the
+upstream report item 3); the boundary lines of decision 6 hold (observe only licensed / owned files; no Autodesk binary disassembled); credit
+both ways. **Ready when:** the re-baseline (step 5 above) is green on Windows and RvtIO builds there from the pin with its own test suite passing.
+**Candidates, all measured on Linux 2026-12-16 (MODELLER_MASTER §RVT-READER-COMPARE, §RVT-WRITE-NUMERIC):**
+(a) the writer refuses any element whose record occurs more than once in the file (`ParameterWriter.cs:233`, files saved in increments),
+which may block every write on the team's files: first ask upstream whether "current copy" resolution (the reader already has it,
+`--resolve-current-copies` is its default) can be reused by the writer; (b) wall Unconnected Height / Top Offset refused on real walls
+("no verified layout" / "dependencies not verified"); (c) a public file refused for `missing-metadata` (TransmissionData without a saved path);
+(d) IFC export: an IFC4 option, the type name as Revit writes it ("Family:Type"), a storey for furniture (0 / 132), the 26 plumbing terminals
+not read. Each goes upstream as an issue first, a PR only where the maintainer agrees on the approach.
 
 **Windows differences to handle, not to guess:** there is no `strace`: the no-network wrapper (7b) becomes a Windows Firewall outbound-block
 rule for the reader binaries plus a connection check (`Get-NetTCPConnection` before / after), or the run moves into WSL; cache root
