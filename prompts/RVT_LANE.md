@@ -71,7 +71,7 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
    what Revit says about a write (opened / refused / warned) changes ONE DATA TABLE (§RVT-PARITY, the capability table), never engine or UI code.
 
 ## ▶ RESUME HERE — SESSION CLOSE 2026-12-16 (read this first; the older block below is history)
-**2026-12-16 later: NEXT = §RVT-PARITY (spec below, decisions 8 + 9). Build order is its §6; steps 1 + 2 + 3 DONE (bim-ootb #4062 table, #4063 consumers obey it, #4064 feedback intake; 1 of 42 kinds applicable); L2 header witness DONE (W-RVT-L2-HEADER, three files PASS); next: the ElemTable inversion (the id source for 984 + 554 records) then step 4 (increment-history study). The BIM colleague's feedback (2026-12-17) lands as a feedback record, not code.**
+**2026-12-16 later: NEXT = §RVT-PARITY (spec below, decisions 8 + 9). Build order is its §6; steps 1 + 2 + 3 DONE (bim-ootb #4062 table, #4063 consumers obey it, #4064 feedback intake; 1 of 42 kinds applicable); L2 header witness DONE (W-RVT-L2-HEADER, three files PASS); H1 / H2 at header level DONE (W-RVT-H1-COPIES, no move write justified yet); L2 chain DONE (W-RVT-L2-CHAIN: size word, enclosing-record ids, in-stream resize arithmetic); W-RVT-OFFSET-REFS DONE (no u32 offset references in 3 files; one false positive caught); next: witness the member-header layer (the two unexplained words, N and X) and read how RvtIO re-slices, then H2 at BODY level. The BIM colleague's feedback (2026-12-17) lands as a feedback record, not code.**
 **Done this session:** §RVTIO-NONET wrapper; rvt-rs vs RvtIO comparison (§RVT-READER-COMPARE); RvtIO write sweep + correction (3/36 fair, two-reader
 proof GREEN); upstream issue IOExtend/RvtIO#452 (watch it); REDEMPTION GATE G1–G9 ✅ (round trip on the public sample, release
 `rvt-vault-v0.2.0-rc.2` PRE-release, .rvt on by default labelled "Revit file (trial)", tour features on .rvt-opened buildings, G8a–g2 fixed);
@@ -320,10 +320,65 @@ bytes and re-parses · L2d coverage stated · RED: an encoder with a wrong offse
 | set 1 architecture (Revit 2025) | 2025 | 1,434 | 1,434 | 450 / 984 / 0 · 1,434 · 1,434 | 1,434 | 1,434 | 1,126 (308 refined) |
 | set 1 structure (Revit 2025) | 2025 | 2,645 | 2,645 | 2,091 / 554 / 0 · 2,645 · 2,645 | 2,645 | 2,645 | 2,645 (0 refined) |
 **Documented bytes: 86 of 136 per header; the other 50 are OPAQUE, kept verbatim, never claimed understood.** Findings the witness made (it first FAILED on the 2025 files, as it must when the layout is wrong):
-1. **The record's own id slot holds the sentinel `0xffffffff` on 984 / 1,434 (architecture) and 554 / 2,645 (structure) 2025 records**: the reader then takes the id from `Global/ElemTable`. An id-keyed writer must therefore
-   resolve ids through the ElemTable, not the header: that is the NEXT structure to invert (and the ElemTable's own checksums).  2. The offsets of the 2024 layout hold for 2025 (only the marker changes).
+1. **The record's own id slot holds the sentinel `0xffffffff` on 984 / 1,434 (architecture) and 554 / 2,645 (structure) 2025 records.** ~~The reader then takes the id from `Global/ElemTable`~~ **CORRECTED 2026-12-17 (rvt-rs source + W-RVT-L2-CHAIN L2f, 984 / 984 and 554 / 554): these are SECOND-PROLOGUE frames nested INSIDE another element's record; their id is the ENCLOSING record's id (the ElemTable only validates it).**  2. The offsets of the 2024 layout hold for 2025 (only the marker changes).
 3. **Correction:** the first ad-hoc measurement said the reader's location equals the header box on 791 / 970; that checked X / Z / width only. With Y and depth it is **568 / 970** on the public file.
 4. A patch of the header bbox is LOCAL (only its 48 bytes change) on every record: whether Revit then treats the element as moved is the H2 question, not answered here.
+### RESULT W-RVT-H1-COPIES (2026-12-17) — Revit's own before / after pairs, header level: `scripts/rvt_bridge/w_rvt_h1_copies.py FILE.rvt [OUTDIR]` (counts only; reader tools under strace, 0 network syscalls)
+Method: scan every inflated partition stream for the release's bbox marker, parse the 136-byte header (W-RVT-L2-HEADER's layout), group by header ElementId. **Valid only because the scan finds ALL of the reader's own records
+(970 / 970, 1,434 / 1,434, 2,645 / 2,645) and a scan with another release's marker finds none (RED).** Records whose id slot is the sentinel (id in `Global/ElemTable`) cannot be grouped: counted, not judged.
+| file | headers found (reader decoded) | elements with > 1 copy (copies) | id-sentinel, not grouped | pairs: header identical / differs | bbox changes: translation / resize | translations by distance |
+|---|---|---|---|---|---|---|
+| public (2024, one save) | 17,157 (970) | 1,269 (2,557) | 0 | 853 / 435 | 7 / 390 | all < 1 mm |
+| set 1 architecture (2025) | 35,005 (1,434) | 1,161 (2,613) | 2,469 | 1,088 / 364 | 20 / 113 | 13 < 1 mm, 3 < 10 cm, 4 < 1 m |
+| set 1 structure (2025) | 15,287 (2,645) | 2,621 (5,788) | 2,255 | 2,915 / 252 | 12 / 169 | 2 < 1 mm, 1 < 10 cm, 6 < 1 m, 3 >= 1 m |
+**What it says (header level only; each point is a measured count, the reading is marked):**
+1. **Every duplicate pair sits in DIFFERENT partition streams; same-stream duplicates: 0 in all three files.** The "increments" are across streams, and Revit's order of two copies is NOT known from the header, so
+   no pair is called "older / newer". (RvtIO's "more than one project record" is this: 1,161 and 2,621 elements.)
+2. **Most pairs have an IDENTICAL header** (75 % / 75 % / 92 %): an edit that leaves the header alone changed the body after it (parameters, reference lists): a parameter write does not touch the header.
+3. **A header bbox change is usually a RESIZE, not a move**: pure translations are 7 / 20 / 12 against 390 / 113 / 169 resizes; sub-millimetre resizes (208 of 390 on the public file, one save) look like recomputation
+   noise, not user edits. So a "move" is RARE in this evidence and its body-level signature is not yet seen.
+4. **When the header bbox changes, the other header fields mostly stay the same** (e.g. structure: 10 of 12 translations change nothing else; flags change in the rest). The word at `+0x08` changes on its own in
+   223 / 70 pairs: ~~a per-save state~~ **CORRECTED 2026-12-17: for a frame that starts a record it IS the record SIZE (W-RVT-L2-CHAIN L2e, 970 / 970 + 450 + 2,091): those pairs are an edit that made the record's body longer or shorter.**
+5. **Limit, stated:** the header is only the first 136 bytes. Where Revit keeps an element's PLACEMENT and PROFILE (the reader refines walls / columns from them) is the body after the header; H2 at BODY level is the
+   next measurement, and the ElemTable inversion (ids for the 2,469 / 2,255 sentinel records) is the prerequisite for seeing all the history. **No move write is justified by header evidence.**
+### RESULT W-RVT-L2-CHAIN (2026-12-17) — the second L2 structure: the record CHAIN. `scripts/rvt_bridge/w_rvt_l2_chain.py FILE.rvt [OUTDIR]`; three files PASS, `revit=not_opened`, 0 network syscalls
+Structure (rvt-rs `partition_record_chain`; measured, not assumed): a partition opens with element records back to back: **16-byte header [u64 ElementId, u32 SIZE, u16 release constant, 2 opaque] + body + 16-byte trailer
+[8 opaque, u32 flags (0 or 0x01000000), u32 size ECHO]**; what follows the chain is loaded families' own documents. The chain covers 6.0 MB of 124 MB (public), 10.0 MB of 652 MB (architecture), 17.7 MB of 444 MB (structure).
+| file | chain records | L2e size word = record size, id equal | L2f sentinel frame id = enclosing record id | L2g header + trailer encode equal (wrong-offset RED caught) | L2h resize simulation (RED: forgot echo breaks the walk) |
+|---|---|---|---|---|---|
+| public Core Interior | 21,797 | 970 / 970 | 0 / 0 | 21,797 / 21,797 (21,797) | 330 / 330 (165 / 165) |
+| set 1 architecture | 50,289 | 450 / 450 | 984 / 984 | 50,289 / 50,289 (50,289) | 2,256 / 2,256 (1,128 / 1,128) |
+| set 1 structure | 85,366 | 2,091 / 2,091 | 554 / 554 | 85,366 / 85,366 (85,366) | 5,472 / 5,472 (2,736 / 2,736) |
+**What this changes (measured):** (1) the `+0x08` word of a record-starting frame is the record SIZE, so the earlier "flags" label and the "per-save state" reading in H1 were wrong (corrected inline above);
+(2) a frame with the sentinel id is nested in an element's record and takes the ENCLOSING record's id, not the ElemTable's (corrected inline above); (3) the **in-stream arithmetic of a length-changing write is proven**:
+grow or shrink any record's body, update the size word and the trailer echo, and the re-walked chain has the same records, ids and order, every other record byte-equal (shifted), the same end; forgetting the echo is caught
+(the walk stops). **Scope, stated: this is inside ONE inflated stream. It does NOT prove the layers above:** the compressed members, the page seals and checksums of the stored stream (our page code handles these for a
+same-length write), and any table that holds a record's OFFSET (the document increment table, Global tables): whether a length change survives those is the NEXT measurement, and only Revit can say it opens.
+### RESULT W-RVT-OFFSET-REFS (2026-12-17) — does any other stream store a record's OFFSET? `scripts/rvt_bridge/w_rvt_offset_refs.py FILE.rvt [OUTDIR]`; three files, all `PASS`, `revit=not_opened`, 0 network syscalls
+Question: a length change moves every later record of a partition; a stream that stores a record offset would go stale. Method: for each non-partition stream (Global/*, Formats/Latest, Contents), the number of DISTINCT u32 values equal to a
+chain-record start offset (starts >= 300,000), against the same count for the starts shifted by +3, +16, -5 (a measured chance, not an assumed one). RED: a planted table of 200 true starts is flagged REFERENCES (200 hits vs controls 0 to 17),
+200 non-starts are not. **Result: 8 / 8 streams CLEAN on the public file (24,925 starts), the architecture file (41,447) and the structure file (71,984): no u32 reference to a record start above chance.**
+*A false positive caught and fixed on the way:* the first version counted occurrences and flagged the architecture file's `Global/DocumentIncrementTable` (178 hits, controls <= 23); all 178 were ONE value, 5,767,237 = the UTF-16 text "EX"
+repeated in every entry, equal to a single record start by coincidence. The witness now counts distinct values; the lesson is recorded here because a repeated constant looks exactly like a table.
+**Scope, stated:** u32-aligned absolute values only; NOT u64, unaligned, relative or compressed-coordinate offsets. "CLEAN" = no reference found, not "none exists".
+### AD-HOC MEASUREMENT (not yet a witness) — the layer BELOW the chain: how a partition is stored (public file, `Partitions/46` and `/48`, page layer valid)
+A stored partition = a 44-byte header + gzip members, each member followed by a 32-byte header of the next. In every member measured (695 / 695 and 139 / 139) the header word four from the end equals that member's own
+**compressed length + 8**; the neighbouring words (518, 492, ... a count-like word; 122,664, ... a size-like word, both unexplained) and the constants 101 and 0 are not yet understood. **Each member inflates to ~128 KiB and the member boundaries are NOT
+record boundaries (42 of 694 land on a record start): the chain is one continuous byte stream cut into windows.** Consequence (measured structure, not yet proven by a write): a length-changing edit in a record must (a) update the record's size word and
+trailer echo (proven in-stream, W-RVT-L2-CHAIN), (b) re-slice and RE-COMPRESS every later member of that partition, (c) rewrite each affected member header (compressed length + 8, and the two unexplained words), (d) change the stored stream's length,
+(e) re-seal the page layer (our page code does this for a same-length write) , and (f) leave the other streams alone (no offset references found, above). Even a SAME-length edit changes one member's compressed length, so (b) to (e) apply to it too
+for the member it lives in: how RvtIO and our one-value proof handled this on a partition vs a Global stream is the next thing to read, before any numeric or length-changing write of ours.
+### FINDING (source read, 2026-12-17, RvtIO @14db78c `src/RvtIO/Writing/PartitionStreamEditor.cs` + `Parsing/PartitionFraming.cs`; read, not run): the CONTAINER layers of a partition write are already built there
+RvtIO's internal `PartitionStreamEditor.Apply(raw, tags, idWidth, edits, additions, removals)` replaces whole records (`PartitionRecordEdit(Block, Channel, Owner, Body)`), writes the `[size]...[size]` framing, recomputes the channel 102 / 103
+Adler-32 checksums, emits the chain in 128 KB-bounded segments (`flags & 3`), keeps untouched blocks byte-for-byte, writes an EMPTY block signature on an edited block (its bytes are no longer signed by Revit), seals with the page codec and
+VERIFIES (page parity, framing, every unedited record byte-equal) before returning. It also has owner REMOVAL and ADDITION internally (for its downgrade writer; removing an owner needs exactly one record in each channel 101 / 102 / 103).
+**Public today: only `SaveAs`, `PagedStreamRewrite`, `PartitionRecordRewrite` and the parameter edits built on them.** What this means for the division of work:
+1. **We do NOT rebuild the container** (member headers with their length words, re-slicing, re-compression, Adler-32, page seals): that duplicates ~600 lines RvtIO's author validated against real Revit. The ad-hoc member-header measurement above is therefore a
+   cross-check of what they implement, not a build item; its two unexplained words are theirs to explain.
+2. **What is OURS is the BODY SEMANTICS:** which bytes inside a record body ARE the placement, profile, parameters of an element. That is H2 at body level, and it is the input any move / delete / insert needs, whoever writes the container.
+3. **Upstream candidate (e), for the owner's word before anything is posted:** ask IOExtend/RvtIO whether a public "replace this record body" operation (and later owner removal) could be exposed, with the body bytes supplied by the caller and their editor doing
+   the framing, checksums, segments, seals and verification. Our contribution would be the body-layout witnesses. This keeps decision 1 (no fork; contribute upstream) and puts the risk where the real-Revit validation is.
+Our W-RVT-L2-CHAIN records are their block-0 records (`[size]...[size]`, trailer echo); the mapping channel 101 / 102 / 103 <-> our header / trailer fields is NOT yet checked.
 ### 6. Order (each: spec → RED → build → witness → PR)
 1. ✅ **DONE 2026-12-16 (witness, see RESULT above)** **W-RVT-CAPABILITY + the table + seed rows** (bim-ootb): RED = a registry kind with no row → INCONCLUSIVE; a `two_reader_proven` row citing no GREEN log → WRONG.
 2. ✅ **DONE 2026-12-16 (witness, bim-ootb #4063)** `rvt_delta.js` and the menu read the table instead of the hard-coded `rvtio_unsupported` / text-only rule (deletion budget: the special cases go).
