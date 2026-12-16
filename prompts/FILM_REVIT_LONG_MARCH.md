@@ -1048,3 +1048,53 @@ v3 frame i + shift, every reused beat ≤ 1.55 (64×36 grey); sound best lag 0.0
 8. **Recorded, not re-run:** the RvtIO check results on A0 v1 (REFUSED, record Adler-32) and v2 (ACCEPTED), beats 10-11, rest on MODELLER_MASTER §RVT-PAGE-HANDLER (needs the .NET build); the film re-reads only W-RVT-A0 v2's own log (5 PASS, `logs/evidence/a0_verify_v2.log`). The helper beat (108 s, tab 1.4 GB) reads the recorded W-RVT-VAULT B run (`logs/evidence/vault.log`: secs=107.7, tab_peak_mb=1423); beats 2 and 6 rest on §RVT-PARAM-CENSUS as written.
 9. Not shipped as asked: nothing. All 15 beats are built; none was cut.
 **Conditions on screen:** parody framing (beat 0), credit + disclaimer + "Not monetised. Removed on request." + RvtIO / reviter credit (last card), our words only (no film line spoken or shown), nothing about the vendor or any person.
+
+## PART VIII "REDEMPTION" — STORYBOARD v1 (written 2026-12-16 before any take; film builder; spec: §PART VIII "REDEMPTION" + its VOICE / WHO WRITES WHAT / 5D IN THE FILM paragraphs, the last two still on PR branches `prompts/redemption-voice` / `prompts/redemption-5d-rule`)
+**Form:** PLAYBOOK D cards for the owner's intermissions + app takes (Style 1) for the ten chapters, house M/F dialogue (af_heart / am_michael, no imitation), split
+screen + REAL key sounds for every typed terminal step (voice after the return key), subtitles burned. A chapter strip across the top marks the ten chapters,
+the current one lit. App frames sit in a 1600x900 window (top 52 px = the strip, bottom band = subtitles). Every spoken number comes from this build's own
+take logs (`facts.py` → `figures.json`); a claim whose verdict is not True is CUT, never narrated. Owner's card lines are voiced verbatim by the house
+voices (PLAYBOOK D 7: no silent hold > 2 s outside the credits; the wide hole still is the owner's ~2 s, no words). Builder: `scripts/film_long_march_p8/`.
+**Takes (bim-ootb origin/main worktree `/tmp/wt-film-p8`, served from disk, headless Chrome under Xvfb, `flock -o /tmp/rvt_browser.lock`, nvidia-smi checked first):**
+- **TA install + open (Viewer, Jebel `PJAM - A.rvt`, 1.1 GB):** Open → the Vault dialog (file over the browser limit) → Install local instrument → the REAL
+  terminal run beside it: download the pre-release `rvt-vault-v0.2.0-rc.2` Linux archive + SHA256SUMS from bim-ootb releases, `sha256sum -c`, unpack, run
+  (`§VAULT_LISTEN`) → the page finds it (`§VAULT_PANEL helper_found`) → `§RVT_OPEN_CONVERT via=helper secs=` → the building on screen. Conversion shown
+  sped up and labelled with its real seconds. No site coordinates, no title-block names on screen (no georef panel opened; the camera frames the model only).
+- **TB model change + save back (Modeller, the public MIT sample `2024_Core_Interior.rvt`):** open → select window 20898 → the Properties panel's Revit
+  block (Mark `93`, source Revit) → type `W-01` key by key, Set → `W-01 (you)` → Export → "Save back to Revit…" → the result rows (`§RVT_HANDBACK applied=`)
+  → `2024_Core_Interior.edited.rvt` downloaded (sha256 = the result's `output_sha256`).
+- **TC Jebel save back (terminal, split screen):** the same `/v1/apply` request the Modeller's menu sends, posted to the running instrument with Jebel's
+  structure model + a one-Mark change file → the per-op answer `refused: cloud-model — save a standalone local copy in Revit first`, no bytes; SHA-256 of
+  the source before = after (printed as "unchanged", no hash, no path).
+- **TD reopen + tour (Viewer, the edited file):** Open the `.edited.rvt` → pick window 20898 → the info panel's Revit block `Mark W-01` (`§RVT_INFO`) →
+  2D plans (GF) + one elevation → 4D Time Machine → Export → 5D charts page (NO cost total on screen: any money figure region masked and logged
+  `§MASK`) → measure (a double-click) → clash → share link reopened in a second page at the same pose → ERP dashboard (Project Order) frames, money
+  figures masked the same way. **TE phone walk:** the same DB in a Pixel-7 emulated page: walk in from a door, a phone turn turns the view, steps move it.
+**Beats (draft lines; `[n]` = the number comes from the take log):**
+| # | chapter / card | picture | dialogue (draft) | evidence |
+|---|---|---|---|---|
+| 0 | title | our title card | M: "Keep your Revit, not your prison." | owner (tagline) |
+| 1 | Red | `s2_red.jpg` + card line | M: the owner's line verbatim | owner card |
+| 2 | Andy at the books | `s4_books.jpg` + card line | F: the owner's line verbatim | owner card |
+| 3 | 1 Revit open · install | TA: the Vault dialog | F: "Jebel's architecture model is a [1.1] gigabyte Revit file. Too big for a browser tab alone." M: "So the page offers a small local instrument. Nothing is uploaded." | TA `§VAULT_PANEL shown … tier=above_browser_limit` + the dialog's own text |
+| 4 | 1 · install (split) | terminal typed + TA page | M: "Download it, check its fingerprint, run it." F: "It listens on this computer only. If the browser asks to let this site reach apps on this computer, choose Allow." | TA term log (`sha256sum: OK`, `§VAULT_LISTEN 127.0.0.1`) + W-RVT-RELEASE (e) connect=0 + T-G2 measured prompt |
+| 5 | 1 · open | TA: helper found → model | M: "The page finds it and carries on. [n] seconds later, [n] elements of Jebel are on screen." | TA `§VAULT_PANEL helper_found`, `§RVT_OPEN_CONVERT secs=`, element count |
+| 6 | 2 model change | TB: open + Revit block | F: "To change a model we take a public Revit sample. Pick a window: its Mark, read from the Revit file, is [93]." | TB `§RVT_SAVED_PARAMS`, panel value |
+| 7 | 2 · edit | TB: typed W-01, Set | M: "Type the new Mark and set it. One signed change, and the window does not move." | TB op-log row + box diff 0 |
+| 8 | 3 save back · Jebel (split) | TC terminal | F: "Save back into Jebel's own model?" M: "Refused: it is a cloud model. Save a standalone local copy in Revit first. The source is untouched." | TC result + sha before = after |
+| 9 | 3 · the sample | TB: Save back to Revit rows | F: "On a local file: Save back to Revit." M: "Written into a new copy beside it. Today that means text values, on verified element classes." | TB `§RVT_HANDBACK applied=1`, download sha = output_sha256 |
+| 10 | intermission | `s1_warden_hole_v2_crop.jpg` ~2 s | (no words) | owner |
+| 11 | 4 reopen on Viewer | TD: info panel | F: "Open the edited file in the Viewer." M: "Our own reader reads the window back: W-01." | TD `§RVT_INFO … Mark="W-01"` |
+| 12 | intermission | `s1_warden_hole.jpg` pillar-boxed + card line | M: the owner's line verbatim | owner card |
+| 13 | 5 main features | TD 2D plan + elevation, TB modelling snips, TD ERP dashboard | F: "The same building in plan and elevation, drawn from the model." M: "Model it further, and fold it into an E R P project order." | TD `§GRID_VIEW` edges > 0; G8 erp_dashboard PASS |
+| 14 | 6 4D 5D HTML | TD Time Machine + 5D charts page | F: "A 4D schedule made from the building." M: "And 5D quantities as charts, a page any browser opens." (no total) | TD `§TM`/schedule line, `§BOQ` page line; 5D rule |
+| 15 | 7 measure | TD measure | M: "Double-click any element to measure it." | TD measure result (guid = picked) |
+| 16 | 8 clash | TD clash | F: "Clash: where elements cut into each other, listed, one tap flies you there." | TD clash lines (no count voiced: G8h open) |
+| 17 | 9 share | TD share | M: "Share a link: it opens the same building from the same view." | TD share pose distance |
+| 18 | 10 walk hands-free on mobile | TE phone | F: "On a phone, start at a door. Turn the phone, the view turns. Walk, and it walks." | TE gyro deg + step metres |
+| 19 | close | `s3_beach.jpg` + card line | F: the owner's line verbatim; M: "The details are in the guide." | owner card + BIMUserGuide |
+| 20 | credit + disclaimer | our card | (no voice) | spec credit wording + RvtIO (MIT, IOExtend/mahach666), rvt-rs (Apache-2.0), reviter, stills © line, synthetic voices, key sounds CC BY 3.0 |
+**Film checks (PLAYBOOK D 7 + Part VII's):** HOLDS, K2 (no voice over typing, keys heard), DECODE, BLACK, SILENCE (> 2 s only the wide-hole beat and the
+credits), FIT (the app window's content fills it), ASR (a key phrase per voiced beat inside its slot), PRIVACY (no private path / client / firm names /
+coordinates in any log, card, subtitle, or terminal line), NO-MONEY (no voiced/captioned money figure; masks logged), `§PANEL_OVERFLOW none`,
+`§DIAG_TEXT_OVERLAP none`, a contact sheet read once by the builder.
