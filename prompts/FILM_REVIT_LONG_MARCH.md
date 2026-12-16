@@ -58,6 +58,7 @@ coordinates; the title-block client / firm names.
 **Closing (owner 2026-12-16):** the last card carries *"When you are out, come and find me."* (the owner's line) over an ORIGINAL drawn homage of
 the redemption film's final beach scene (open sea, a small boat on the sand, two figures meeting), not a still from the film (copyrighted),
 same rule as the cover.
+**FOURTH STILL + CARD (owner 2026-12-16, verbatim: *"It's that hole pic is what I meant. And I got another one here "All your hard work goes to someone else. It's time to reclaim it.""*):** Andy at the Warden's desk keeping the books, the Warden in the doorway (`~/.cache/film_vault/shawshank/s4_books.jpg`, owner-supplied, never committed). Card line: *"All your hard work goes to someone else. It's time to reclaim it."* Placed as the THIRD opening card (coordinator, said to the owner): title → Red ("…a crime … didn't commit") → **Andy at the books** → the Warden at the hole ("You are not escaping…") → chapters 1–10 (the wide hole shot between chapters 3 and 4, confirmed by the owner: "It's that hole pic is what I meant") → the beach close → credit card.
 **GATE = RVT_LANE "▶ REDEMPTION GATE" G1–G9, every one green before any take (G10 upgrades chapter 3 when it lands).** Storyboard v1 is written from the measured beats only, after the gate.
 
 ## SERIES ROADMAP — PROPOSAL 2026-12-15 (owner: *"Review our progress and Revit parity roadmap so we pose ongoing work into further film narratives."*)
