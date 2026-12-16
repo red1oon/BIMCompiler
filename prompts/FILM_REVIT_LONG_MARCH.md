@@ -41,6 +41,9 @@ something, save it back into the .rvt, reopen it, then the tour. It replaces the
 **VOICE (owner 2026-12-16, verbatim: *"I think drop trying to imitate. Just use our usual M/F dialog. It's a documentary"*):** the house M/F dialogue
 voices (Kokoro defaults `af_heart` / `am_michael`, FILM_NARRATION ▶ PLAYBOOK D), no deep-voice preset, no imitation of any actor. (A pitch
 measurement of the 13 English male presets was made first and is not used: am_onyx / bm_lewis 86 Hz median vs am_michael 114 Hz.)
+**WHO WRITES WHAT (owner 2026-12-16: *"No, do the usual narrating the scenes as scripted. Or you mean something else?"*):** the owner's lines are the
+INTERMISSION CARDS only (the stills table). The chapters are narrated the usual way: the film builder writes the M/F dialogue per scene from
+the witnessed beats (PLAYBOOK D, every sentence tied to a witness), as in Parts I–VII. Nothing further is waited on from the owner.
 
 **OWNER'S SCRIPT + STILLS (owner 2026-12-16, verbatim: *"Use these 3 snaps. I shall craft a script around it. Title (as given above) / "The Shawshank Redemption is probably the best analogy to draw from for a crime proprietary software license buyers didn't commit." Pic of Morgan Freeman. / "You are not escaping but merely using back your work and content elsewhere. Pic of Warden.. / "(Given also for closing scene)"*). These three stills ARE the film's stills; the trailer route above is no longer needed.**
 Files (owner-supplied, on this machine only, never committed): `~/.cache/film_vault/shawshank/`
