@@ -89,9 +89,12 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
 1. **Part VIII gate, "A Bridge Too Far"** (FILM_REVIT_LONG_MARCH SERIES ROADMAP):
    a. the family-parameter rung in `modeller/family_flex.js`: a .rvt-opened door resizes from its REAL frame / rail widths (top of the
       ladder: author's parameters → sibling sizes → shape bands → convention → YELLOW); witness against the sibling type's own mesh;
-   b. ⛔ **BLOCKED 2026-12-16 (MODELLER_MASTER §RVT-WRITE-NUMERIC RESULT): RvtIO accepted 0 of 136 edits on set 1** (file-level
-      metadata / image-path gates on 5 of 7 files; unverified wall layouts, multi-record elements and unsupported classes on the rest; 0 of 62
-      on the public files). The witness W-RVT-WRITE-NUM is built and RED-proven. **Owner question:** with RvtIO writing nothing on our files
+   b. **PARTLY OPEN 2026-12-16 (MODELLER_MASTER §RVT-WRITE-NUMERIC RESULT + CORRECTION).** The first "0 of 136" was partly our setup
+      (output in another folder). Fair re-sweep, output beside the source: **3 of 36 text edits accepted**; W-RVT-WRITE-NUM **GREEN** on one
+      (RvtIO check, 183 / 183 pages, diff = only the planned element, value read back, rvt-rs: nothing moved). Still out of RvtIO's scope here:
+      every wall HEIGHT (0 / 110), unverified classes, and elements stored several times ("more than one project record"). Owner said
+      "Proceed" with route (1) upstream; a PR was judged not welcome yet (issue first per their CONTRIBUTING); an issue is DRAFTED (follow-up
+      to their #32), posting waits for the owner's word. *Earlier owner question, kept for the record:* with RvtIO writing nothing on our files
       today, which route carries the hand-back: (1) wait for / contribute RvtIO fixes upstream on the .NET partition (⚑ note in §MIGRATION),
       (2) extend our own page code (it already wrote one text value) to numbers, or (3) un-park the Revit add-in for these local files?
       *Original item:* **numeric parameter write-back through RvtIO** (decision 1): the change file's `set_param` ops → one RvtIO `SetParameters` batch on a
@@ -151,7 +154,7 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
       install for big files (`tools/rvt-vault`), with RvtIO published self-contained (no separate .NET install), behind the same no-network
       wrapper (7b). Spec first: size per platform, how the page hands it the change file over 127.0.0.1, and the result file it returns.
 
-**Open owner decisions:** Part VII v1 notes after viewing; **item 1b's route** (RvtIO wrote 0 of 136 edits, question in 1b).
+**Open owner decisions:** Part VII v1 notes after viewing; **post the drafted RvtIO issue?** (item 1b; route (1) upstream chosen 2026-12-16).
 
 **Standing note (owner 2026-12-16):** once on the .NET partition, contribute improvements UPSTREAM to RvtIO / rvt-rs, see
 §MIGRATION ⚑ UPSTREAM CONTRIBUTIONS.
@@ -217,10 +220,10 @@ Rules: one problem per PR, each with a public fixture or a synthetic test (never
 upstream report item 3); the boundary lines of decision 6 hold (observe only licensed / owned files; no Autodesk binary disassembled); credit
 both ways. **Ready when:** the re-baseline (step 5 above) is green on Windows and RvtIO builds there from the pin with its own test suite passing.
 **Candidates, all measured on Linux 2026-12-16 (MODELLER_MASTER §RVT-READER-COMPARE, §RVT-WRITE-NUMERIC):**
-(a) the writer refuses any element whose record occurs more than once in the file (`ParameterWriter.cs:233`, files saved in increments),
-which may block every write on the team's files: first ask upstream whether "current copy" resolution (the reader already has it,
+(a) the writer refuses any element whose record occurs more than once in the file (`ParameterWriter.cs:233`, files saved in increments;
+fair sweep: 10 of 14 tries in the architecture file; issue DRAFTED as a follow-up to their #32): first ask upstream whether "current copy" resolution (the reader already has it,
 `--resolve-current-copies` is its default) can be reused by the writer; (b) wall Unconnected Height / Top Offset refused on real walls
-("no verified layout" / "dependencies not verified"); (c) a public file refused for `missing-metadata` (TransmissionData without a saved path);
+("no verified layout" / "dependencies not verified"); ~~(c) `missing-metadata`~~ (our setup: output in another folder; not an upstream point);
 (d) IFC export: an IFC4 option, the type name as Revit writes it ("Family:Type"), a storey for furniture (0 / 132), the 26 plumbing terminals
 not read. Each goes upstream as an issue first, a PR only where the maintainer agrees on the approach.
 
