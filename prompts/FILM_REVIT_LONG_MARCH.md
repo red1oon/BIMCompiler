@@ -9,6 +9,7 @@ Read the log after every run.
 ```
 
 ## ▶ RESUME HERE — "resume film" (2026-12-15: Part VI "Normandy" **v3 SPLICED (phone only)**, awaiting red1's viewing; v1 + v2 kept)
+**▶ PART VIII "REDEMPTION" BUILD IN PROGRESS (2026-12-16): storyboard v1 written, takes A (install + open Jebel) / B (Modeller edit + save back) / C (Jebel cloud refusal) recorded GREEN; NOT composed yet. Next builder: read "▶ FILM BUILDER HANDOFF — PART VIII" at the end of this file.**
 **▶ NEXT FILM (2026-12-16): Part VIII "REDEMPTION" — the guide for Autodesk users ("Keep your Revit, not your prison."); spec §PART VIII "REDEMPTION"; GATE = RVT_LANE ▶ REDEMPTION GATE G1–G9, no take before it is green.**
 **Part VI v3 is a SPLICE of v2** (`~/Videos/Revit_The_Long_March_Part_VI_EN_v3_2026-12-15_phone.mp4`, 2:19, phone only): beat 3 re-taken on the app's own pair view (bim-ootb #4048), 2 s holds at 0:13 and 0:45; every film check PASS + the new SPLICE check; builder `scripts/film_long_march_p6v3/`; record: §PART VI BUILD RESULT v3 at the end of this file. v2 status, kept:
 **▶ Part VII "Inside Man" READY-LIST (2026-12-15 late): the vault opens for real, measured; the next session's ordered work + the film's measured beats = MODELLER_MASTER "▶ NEXT SESSION — INSIDE MAN (Part VII) READY-LIST". Storyboard from those beats only.**
