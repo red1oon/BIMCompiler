@@ -85,6 +85,25 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
   3–9 GB). Item 1b then MEASURED: RvtIO accepted 0 of 136 edits on set 1 → ⛔ owner question in 1b. Next without that answer: 1a
   (family-parameter rung, read side only), 2 (instrument release), 4a (DB frame / scale gate).
 
+## ▶ REDEMPTION GATE (owner 2026-12-16: "Fix gaps for that whole process to happen first") — the film Part VIII "Redemption" waits on all of these
+Spec of the film: FILM_REVIT_LONG_MARCH §PART VIII "REDEMPTION". The chain, on the PUBLIC file only (`2024_Core_Interior.rvt`, magnetar-io MIT),
+each link spec → RED → build → witness → PR; measured detail goes to MODELLER_MASTER §RVT-ROUNDTRIP-TOUR (new, the builder writes it).
+Audit 2026-12-16 (coordinator, code read): the Viewer opens .rvt (`viewer/rvt_open.js`, behind `?rvt=1`; vault `tools/rvt-vault`); the Modeller
+has NO .rvt code of its own; `modeller/rvt_delta.js` v1 maps only `move` / `delete` (RvtIO writes neither); nothing applies a change file;
+no menu; the instrument is not released; RvtIO is not delivered to users.
+| # | link | gap (measured / read) | witness (name) |
+|---|---|---|---|
+| G1 | install locally | `tools/rvt-vault` has no release: build Win / macOS / Linux binaries from a tag (CI), SHA-256, README + the Vault dialog link it; RvtIO published self-contained beside it (pinned 14db78c, licences in NOTICE) | W-RVT-RELEASE: CI artifacts + checksums; the downloaded Linux build opens the public .rvt (W-RVT-VAULT) |
+| G2 | Revit open | `?rvt=1` is off by default; measure what the live https page gets when it calls 127.0.0.1:47800 (Chrome / Edge Private Network Access), then flip on | W-RVT-OPEN with the flag removed; the measured browser answer logged |
+| G3 | model change | no way to set a text parameter (Mark / Comments) on an element in the app: add it as an op on the op-log (reuse an existing op kind if one fits, else one new kind, spec first), shown in the properties panel | W-RVT-PROP-EDIT: the op is logged, survives reload, undo restores |
+| G4 | change file | `rvt_delta.js` gains `set_param` (text): element by ElementId (IFC Tag) + category, cross-checked by the GlobalId both readers compute (§RVT-READER-COMPARE); parameter by RvtIO's built-in name (`ALL_MODEL_MARK`, `ALL_MODEL_INSTANCE_COMMENTS`); move / delete stay `not_applied_here` (`rvtio_unsupported`) | W-RVTDELTA-MAKE extended (set_param cases + RED) |
+| G5 | save back | the instrument gains an APPLY step: change file → RvtIO `edit-parameters` on a COPY saved BESIDE the source (folder rule measured 2026-12-16) → result file per op (applied / refused + RvtIO's reason); no network (the §RVTIO-NONET contract), refuses cloud | W-RVT-APPLY = W-RVT-WRITE-NUM's five checks on the public window edit (RvtIO check, our pages, diff = only the planned element, value read back, rvt-rs: nothing else moved) |
+| G6 | the menu | "Save back to Revit" in the app: makes the change file, calls the instrument, shows the result per op; YELLOW lines for every op not applied | W-RVT-HANDBACK-UI: data-level (the result rows), never a screenshot |
+| G7 | reopen on Viewer | the written .rvt reopens through the same Open door; the window's new Mark is read back by OUR reader (rvt-rs path) and shown in its properties | W-RVT-REOPEN: the value in the reopened DB equals the edit |
+| G8 | the tour on an .rvt-opened building | 2D plan, modelling snips, ERP dashboard, 4D / 5D HTML export, measure, clash, share link, hands-free walk on mobile: each run once on the .rvt-opened public building with its EXISTING witness; any that fails on an .rvt-sourced DB becomes its own fix row here | one `§` line per feature, `§RVT_TOUR feature=… verdict=…` |
+| G9 | the fixture | record the public file's source + licence beside it (MIT, magnetar-io), its SHA-256, and the measured writable classes | the fixture README; `§RVT_FIXTURE sha256=…` |
+Order: G9 → G3 → G4 → G5 → G6 → G7 (the round trip, one builder) ‖ G8 (the tour audit, a second builder) → G1 → G2 (release, then the flip).
+
 **Next, in order (each: spec → RED → build → witness → PR):**
 1. **Part VIII gate, "A Bridge Too Far"** (FILM_REVIT_LONG_MARCH SERIES ROADMAP):
    a. the family-parameter rung in `modeller/family_flex.js`: a .rvt-opened door resizes from its REAL frame / rail widths (top of the
@@ -93,8 +112,8 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
       (output in another folder). Fair re-sweep, output beside the source: **3 of 36 text edits accepted**; W-RVT-WRITE-NUM **GREEN** on one
       (RvtIO check, 183 / 183 pages, diff = only the planned element, value read back, rvt-rs: nothing moved). Still out of RvtIO's scope here:
       every wall HEIGHT (0 / 110), unverified classes, and elements stored several times ("more than one project record"). Owner said
-      "Proceed" with route (1) upstream; a PR was judged not welcome yet (issue first per their CONTRIBUTING); an issue is DRAFTED (follow-up
-      to their #32), posting waits for the owner's word. *Earlier owner question, kept for the record:* with RvtIO writing nothing on our files
+      "Proceed" with route (1) upstream; a PR was judged not welcome yet (issue first per their CONTRIBUTING); the issue is POSTED with the
+      owner's yes: **IOExtend/RvtIO#452** (follow-up to their #32). Watch it; a PR only once the maintainer agrees on the approach. *Earlier owner question, kept for the record:* with RvtIO writing nothing on our files
       today, which route carries the hand-back: (1) wait for / contribute RvtIO fixes upstream on the .NET partition (⚑ note in §MIGRATION),
       (2) extend our own page code (it already wrote one text value) to numbers, or (3) un-park the Revit add-in for these local files?
       *Original item:* **numeric parameter write-back through RvtIO** (decision 1): the change file's `set_param` ops → one RvtIO `SetParameters` batch on a
@@ -154,7 +173,7 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
       install for big files (`tools/rvt-vault`), with RvtIO published self-contained (no separate .NET install), behind the same no-network
       wrapper (7b). Spec first: size per platform, how the page hands it the change file over 127.0.0.1, and the result file it returns.
 
-**Open owner decisions:** Part VII v1 notes after viewing; **post the drafted RvtIO issue?** (item 1b; route (1) upstream chosen 2026-12-16).
+**Open owner decisions:** Part VII v1 notes after viewing; none open on 1b (RvtIO#452 posted 2026-12-16).
 
 **Standing note (owner 2026-12-16):** once on the .NET partition, contribute improvements UPSTREAM to RvtIO / rvt-rs, see
 §MIGRATION ⚑ UPSTREAM CONTRIBUTIONS.

@@ -9,6 +9,7 @@ Read the log after every run.
 ```
 
 ## ▶ RESUME HERE — "resume film" (2026-12-15: Part VI "Normandy" **v3 SPLICED (phone only)**, awaiting red1's viewing; v1 + v2 kept)
+**▶ NEXT FILM (2026-12-16): Part VIII "REDEMPTION" — the guide for Autodesk users ("Keep your Revit, not your prison."); spec §PART VIII "REDEMPTION"; GATE = RVT_LANE ▶ REDEMPTION GATE G1–G9, no take before it is green.**
 **Part VI v3 is a SPLICE of v2** (`~/Videos/Revit_The_Long_March_Part_VI_EN_v3_2026-12-15_phone.mp4`, 2:19, phone only): beat 3 re-taken on the app's own pair view (bim-ootb #4048), 2 s holds at 0:13 and 0:45; every film check PASS + the new SPLICE check; builder `scripts/film_long_march_p6v3/`; record: §PART VI BUILD RESULT v3 at the end of this file. v2 status, kept:
 **▶ Part VII "Inside Man" READY-LIST (2026-12-15 late): the vault opens for real, measured; the next session's ordered work + the film's measured beats = MODELLER_MASTER "▶ NEXT SESSION — INSIDE MAN (Part VII) READY-LIST". Storyboard from those beats only.**
 **▶ Part VII main story = THE RVT BRIDGE (owner 2026-12-15): the user's own .rvt as the insider; next session = POC on public .rvt; see MODELLER_MASTER "▶ VAULT = THE RVT BRIDGE".**
@@ -31,6 +32,23 @@ record: §PART II BUILD RESULT v1 below). Awaiting red1's one viewing. Part I v1
 still waits on the height-0 work plane (designer_wall.js `_ground` = Plane z=0). Open owner options, none started: the prior-art TABLE card (17a, Part II)
 could replace Part I's text prior-art lines on a Part I rebuild; a Part III would start from the card's roadmap row (parametric families, curtain walls /
 stairs / railings, floor-roof-covering palette types, storey picker, author per change, sync back to Revit, scale past ~63K).
+
+## PART VIII "REDEMPTION" — SPEC 2026-12-16 (owner, verbatim: *"prepare a film that guides Autodesk users, how to install locally and open a rvt and go thru the basic 2Dthru to ERP Dashboard (collage of snapshots and snips of modelling). Then save back to rvt. Fix gaps for that whole process to happen first. Mark the film as Revit open, model change, save back, reopen on Viewer, main features, 4D 5D html, measure, clash, share, walk hands free on mobile. "Keep your Revit, not your prison." A famous Redemption movie cover pic be good."*)
+**What it is:** a GUIDE film for Autodesk users (not a campaign episode): install the local instrument, open THEIR .rvt, look around, change
+something, save it back into the .rvt, reopen it, then the tour. It replaces the roadmap's Part VIII "A Bridge Too Far" in the series slot
+(the round trip is its spine) and takes the install half of Part XII. **Tagline (owner):** *"Keep your Revit, not your prison."*
+**Cover:** an ORIGINAL homage to the famous prison-redemption film poster (a figure in the rain, arms raised, seen from below; our tagline
+under it). NOT the real poster (copyrighted art; same rule as every still we use: our own or licensed). Drawn for this film, credited as homage.
+**Chapters, marked on screen in this order (owner's list):** 1 Revit open · 2 model change · 3 save back · 4 reopen on Viewer · 5 main features
+(collage: 2D → modelling snips → ERP dashboard) · 6 4D 5D HTML · 7 measure · 8 clash · 9 share · 10 walk hands-free on mobile. Opening chapter 0 =
+install locally (the instrument), shown as the first marked step of chapter 1.
+**Film rules carried over:** split screen + REAL key sounds, voice after the return key; every sentence tied to a witness; films never pushed,
+only their builders; highlights on screen, details in the guide (BIMUserGuide "Open a Revit .rvt file" + a new "Save back to Revit" section).
+**ON SCREEN ONLY PUBLIC FILES:** the magnetar-io MIT sample `2024_Core_Interior.rvt` (licence recorded with the fixture). Measured 2026-12-16:
+RvtIO writes Comments / Mark on its WINDOWS (6 / 6 accepted, output beside the source); doors / walls there are refused (group membership,
+multi-record), so the film's model change is a WINDOW's Mark (honest: the save-back today covers text values on verified classes; the film says
+so in one line, details in the guide). The team's .rvt sets never appear.
+**GATE = RVT_LANE "▶ REDEMPTION GATE" G1–G9, every one green before any take.** Storyboard v1 is written from the measured beats only, after the gate.
 
 ## SERIES ROADMAP — PROPOSAL 2026-12-15 (owner: *"Review our progress and Revit parity roadmap so we pose ongoing work into further film narratives."*)
 **Rule carried over:** a film claims only what is built and witnessed; each part below names its GATE (the work that must be green first). The
