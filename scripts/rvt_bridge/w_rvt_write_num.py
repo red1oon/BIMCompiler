@@ -5,7 +5,8 @@
 # new value per RvtIO, and (e) seen with the new height by the INDEPENDENT reader (rvt-rs), every other element unchanged?
 # RED mode: pass the SOURCE as EDITED: (c)(d)(e) must say WRONG, proving the witness can fail.
 # Every RvtIO call goes through rvtio_nonet.sh. Counts / ids only; private paths are arguments; logs stay outside the repo.
-"""usage: w_rvt_write_num.py SOURCE.rvt EDITED.rvt ELEMENT_ID PARAM_NAME DELTA_MM OUTDIR"""
+"""usage: w_rvt_write_num.py SOURCE.rvt EDITED.rvt ELEMENT_ID PARAM_NAME DELTA_MM|=TEXT OUTDIR
+   DELTA_MM: a numeric length edit (the body height must move by it); =TEXT: a text edit (the value must read TEXT, no body may move)"""
 import json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -31,8 +32,10 @@ def rvtio(out, tag, *args):
 
 def param(out, tag, f, eid, name):
     rc, txt = rvtio(out, tag, f, "--inspect", str(eid))
-    m = re.search(rf"\] {name} = (\S+)", txt or "")
-    return float(m.group(1)) if m else None
+    m = re.search(rf"\] {name} = (.*?) \((\w+)\)\s*$", txt or "", re.M)
+    if not m:
+        return None
+    return float(m.group(1)) if m.group(2) == "Double" else m.group(1)
 
 
 def rvtrs_walls(f):
@@ -46,7 +49,9 @@ def rvtrs_walls(f):
 
 
 def main(src, ed, eid, pname, dmm, out):
-    eid, dmm = int(eid), float(dmm)
+    eid = int(eid)
+    text = dmm[1:] if dmm.startswith("=") else None
+    dmm = 0.0 if text is not None else float(dmm)
     os.makedirs(out, exist_ok=True)
     ok = {}
     rc, txt = rvtio(out, "check", "save-as", ed, "--check")
@@ -61,26 +66,32 @@ def main(src, ed, eid, pname, dmm, out):
 
     dj = os.path.join(out, "wn_diff.json")
     rc, txt = rvtio(out, "diff", "diff", src, ed, "--json", dj)
-    changed = set()
+    changed, partial_only = set(), 0
     if rc is not None and os.path.exists(dj):
-        d = json.load(open(dj))
-        def walk(x):
-            if isinstance(x, dict):
-                for k in ("elementId", "ElementId", "id", "Id"):
-                    if isinstance(x.get(k), int) and any(s in json.dumps(x)[:400].lower() for s in ("modif", "changed", "parameter")):
-                        changed.add(x[k])
-                for v in x.values(): walk(v)
-            elif isinstance(x, list):
-                for v in x: walk(v)
-        walk(d.get("modified", d.get("changed", d)))
+        d = json.load(open(dj))      # schema rvtio-diff/1: modified[] = {element{elementId}, parameterChanges, geometryChange{changedAspects},
+        for m in d.get("modified", []):  #   relationshipChanges, placementChange, unavailableAspects}
+            el = (m.get("element") or {}).get("elementId")
+            real = bool(m.get("parameterChanges")) or bool((m.get("geometryChange") or {}).get("changedAspects")) \
+                or bool(m.get("relationshipChanges")) or bool(m.get("placementChange"))
+            if real:
+                changed.add(el)
+            else:
+                partial_only += 1   # listed only because an aspect could not be decoded on either side: not a change
+        changed |= {(x.get("element") or x).get("elementId") for x in d.get("added", []) + d.get("removed", []) if isinstance(x, dict)}
+        log(f"§RVT_WNUM_C_DIFF relation={d.get('relation')} modified={len(d.get('modified', []))} real={len(changed)} undecodable_only={partial_only} "
+            f"added={len(d.get('added', []))} removed={len(d.get('removed', []))}")
     others = sorted(changed - {eid})
     ok["c_diff_only_planned"] = eid in changed and not others
     log(f"§RVT_WNUM_C diff changed={len(changed)} planned_in={eid in changed} others={len(others)} sample={others[:5]} ok={ok['c_diff_only_planned']}")
 
     v0, v1 = param(out, "p0", src, eid, pname), param(out, "p1", ed, eid, pname)
-    dv = None if v0 is None or v1 is None else (v1 - v0) * FT_MM
-    ok["d_value"] = dv is not None and abs(dv - dmm) < 0.01
-    log(f"§RVT_WNUM_D rvtio {pname} before_mm={v0 and round(v0*FT_MM,3)} after_mm={v1 and round(v1*FT_MM,3)} delta_mm={dv and round(dv,3)} want={dmm} ok={ok['d_value']}")
+    if text is not None:
+        ok["d_value"] = v1 == text and v0 != text
+        log(f"§RVT_WNUM_D rvtio {pname} text before_set={v0 is not None} after_equals_want={v1 == text} ok={ok['d_value']}")
+    else:
+      dv = None if v0 is None or v1 is None else (v1 - v0) * FT_MM
+      ok["d_value"] = dv is not None and abs(dv - dmm) < 0.01
+      log(f"§RVT_WNUM_D rvtio {pname} before_mm={v0 and round(v0*FT_MM,3)} after_mm={v1 and round(v1*FT_MM,3)} delta_mm={dv and round(dv,3)} want={dmm} ok={ok['d_value']}")
 
     A, B = rvtrs_walls(src), rvtrs_walls(ed)
     if eid in A and eid in B:

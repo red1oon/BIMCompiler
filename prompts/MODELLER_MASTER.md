@@ -2012,6 +2012,29 @@ wrapper (all `§RVTIO_NONET … verdict=PASS`); logs `~/.cache/rvt_bridge/runs/w
   non-empty RvtIO diff).
 - **Still true:** our own page code wrote one same-length text value that RvtIO's `--check` and our checker accept (§RVT-PAGE-HANDLER RESULT);
   that path is not RvtIO's writer and handles no numbers. Upstream candidates (a)–(c) in RVT_LANE §MIGRATION ⚑ come from this table.
+- **⚠ CORRECTION, same day (2026-12-16, later): the table above overstates RvtIO's refusals; our test setup caused part of them.** Of the rows
+  above, `missing-metadata`, `relative-reference-relocation` and the "external path of image" refusals came from writing the OUTPUT into a
+  different folder than the source: RvtIO then must verify every external link across folders (`RvtWriter.cs:848`, the message ends "…cannot be
+  verified across directories", which our log line had cut off). With the output BESIDE the source, those gates do not fire. **Fair re-sweep**
+  (`wbfair/`, private; copy of each set-1 file, output in the same folder, Comments on the classes RvtIO documents: walls, doors, windows,
+  furniture, generic models, up to 3 each): **3 of 36 accepted** (2 walls in the structure file, 1 window in the architecture file). Refusals:
+  "cannot be written on this element class" 20 (the element is not of a class its writer has verified), "more than one project record" 11
+  (10 in the architecture file: saved in many increments), "FamilyParams store could not be read exactly" 2. The 110 wall-HEIGHT refusals stand
+  (they were run beside the source): numbers on walls are not writable in these files today.
+- **W-RVT-WRITE-NUM GREEN on a real edit** (structure file, Comments on one wall, `ST/wn_green.log`): `a_rvtio_check=1 b_pages=1 (183 / 183)
+  c_diff_only_planned=1 d_value=1 e_independent=1 verdict=GREEN`. RvtIO's diff lists 193 "modified": 1 real (the wall, `parameterChanges:
+  ALL_MODEL_INSTANCE_COMMENTS added`), 192 only "geometry could not be decoded" — the same 192 appear when the file is diffed against ITSELF
+  (RED run: `real=0 undecodable_only=192`), so the witness counts only real changes (parameter, geometry aspect, placement, relationship).
+  RED run (file vs itself): `c=0 d=0 → RED`. For a text edit check (e) only proves nothing moved; it cannot see the value. Witness now takes
+  `=TEXT` as well as a length delta.
+  Second GREEN, architecture file, Comments on one window (`arc/wn_green.log`): 78 / 78 pages, diff 69 listed = 1 real + 68 undecodable,
+  value read back, rvt-rs: 0 of 1,948 elements changed.
+- **So, for item 1b:** RvtIO's writer works on our files where its scope reaches (text on verified classes, beside the source), and the whole
+  two-reader proof holds on it. Numbers on walls and most elements of a many-times-saved file are out of its scope today. **Upstream:** a direct
+  PR was judged NOT appropriate (owner allowed one only "if confident it will be welcome"): RvtIO's CONTRIBUTING asks for an issue first on
+  larger changes, and the blocking gate ("more than one project record") is a write-safety check its maintainer validates against real Revit
+  releases, which we cannot do from here. Drafted instead: one issue, a follow-up to their #32 (the reader already resolves the current copy;
+  can the writer?), no names / counts / values from our files; posting it waits for the owner's word.
 
 ## §EXPORT-ROUNDTRIP — SPEC DRAFT 2026-11-08 (owner's queue item 2: "export gaps"). Measure first, then finish the spec, then code
 **Issue (measured in G2, §RESUME 2026-11-07, on the private set):** a walked export held 0 `IfcBuildingStorey` (everything sat directly in the building) and none of the 3,170 routed runs (0 swept solids, 0 ports). Only 2,323 of the DB's 6,461 elements came through the seed. So what the Modeller assembles does not reach the hand-off. Writer owner: `modeller/bonsai_ifc.js`; export entry `viewer_db_export.js` / the Export menu.
