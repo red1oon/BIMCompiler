@@ -71,7 +71,7 @@ Created 2026-12-16 (owner: "Can we lump these into a RVT lane and new session ju
    what Revit says about a write (opened / refused / warned) changes ONE DATA TABLE (§RVT-PARITY, the capability table), never engine or UI code.
 
 ## ▶ RESUME HERE — SESSION CLOSE 2026-12-16 (read this first; the older block below is history)
-**2026-12-16 later: NEXT = §RVT-PARITY (spec below, decisions 8 + 9). Build order is its §6; steps 1 + 2 + 3 DONE (bim-ootb #4062 table, #4063 consumers obey it, #4064 feedback intake; 1 of 42 kinds applicable); L2 header witness DONE (W-RVT-L2-HEADER, three files PASS); next: the ElemTable inversion (the id source for 984 + 554 records) then step 4 (increment-history study). The BIM colleague's feedback (2026-12-17) lands as a feedback record, not code.**
+**2026-12-16 later: NEXT = §RVT-PARITY (spec below, decisions 8 + 9). Build order is its §6; steps 1 + 2 + 3 DONE (bim-ootb #4062 table, #4063 consumers obey it, #4064 feedback intake; 1 of 42 kinds applicable); L2 header witness DONE (W-RVT-L2-HEADER, three files PASS); H1 / H2 at header level DONE (W-RVT-H1-COPIES, no move write justified yet); next: the ElemTable inversion (the id source for the sentinel records) then H2 at BODY level. The BIM colleague's feedback (2026-12-17) lands as a feedback record, not code.**
 **Done this session:** §RVTIO-NONET wrapper; rvt-rs vs RvtIO comparison (§RVT-READER-COMPARE); RvtIO write sweep + correction (3/36 fair, two-reader
 proof GREEN); upstream issue IOExtend/RvtIO#452 (watch it); REDEMPTION GATE G1–G9 ✅ (round trip on the public sample, release
 `rvt-vault-v0.2.0-rc.2` PRE-release, .rvt on by default labelled "Revit file (trial)", tour features on .rvt-opened buildings, G8a–g2 fixed);
@@ -324,6 +324,24 @@ bytes and re-parses · L2d coverage stated · RED: an encoder with a wrong offse
    resolve ids through the ElemTable, not the header: that is the NEXT structure to invert (and the ElemTable's own checksums).  2. The offsets of the 2024 layout hold for 2025 (only the marker changes).
 3. **Correction:** the first ad-hoc measurement said the reader's location equals the header box on 791 / 970; that checked X / Z / width only. With Y and depth it is **568 / 970** on the public file.
 4. A patch of the header bbox is LOCAL (only its 48 bytes change) on every record: whether Revit then treats the element as moved is the H2 question, not answered here.
+### RESULT W-RVT-H1-COPIES (2026-12-17) — Revit's own before / after pairs, header level: `scripts/rvt_bridge/w_rvt_h1_copies.py FILE.rvt [OUTDIR]` (counts only; reader tools under strace, 0 network syscalls)
+Method: scan every inflated partition stream for the release's bbox marker, parse the 136-byte header (W-RVT-L2-HEADER's layout), group by header ElementId. **Valid only because the scan finds ALL of the reader's own records
+(970 / 970, 1,434 / 1,434, 2,645 / 2,645) and a scan with another release's marker finds none (RED).** Records whose id slot is the sentinel (id in `Global/ElemTable`) cannot be grouped: counted, not judged.
+| file | headers found (reader decoded) | elements with > 1 copy (copies) | id-sentinel, not grouped | pairs: header identical / differs | bbox changes: translation / resize | translations by distance |
+|---|---|---|---|---|---|---|
+| public (2024, one save) | 17,157 (970) | 1,269 (2,557) | 0 | 853 / 435 | 7 / 390 | all < 1 mm |
+| set 1 architecture (2025) | 35,005 (1,434) | 1,161 (2,613) | 2,469 | 1,088 / 364 | 20 / 113 | 13 < 1 mm, 3 < 10 cm, 4 < 1 m |
+| set 1 structure (2025) | 15,287 (2,645) | 2,621 (5,788) | 2,255 | 2,915 / 252 | 12 / 169 | 2 < 1 mm, 1 < 10 cm, 6 < 1 m, 3 >= 1 m |
+**What it says (header level only; each point is a measured count, the reading is marked):**
+1. **Every duplicate pair sits in DIFFERENT partition streams; same-stream duplicates: 0 in all three files.** The "increments" are across streams, and Revit's order of two copies is NOT known from the header, so
+   no pair is called "older / newer". (RvtIO's "more than one project record" is this: 1,161 and 2,621 elements.)
+2. **Most pairs have an IDENTICAL header** (75 % / 75 % / 92 %): an edit that leaves the header alone changed the body after it (parameters, reference lists): a parameter write does not touch the header.
+3. **A header bbox change is usually a RESIZE, not a move**: pure translations are 7 / 20 / 12 against 390 / 113 / 169 resizes; sub-millimetre resizes (208 of 390 on the public file, one save) look like recomputation
+   noise, not user edits. So a "move" is RARE in this evidence and its body-level signature is not yet seen.
+4. **When the header bbox changes, the other header fields mostly stay the same** (e.g. structure: 10 of 12 translations change nothing else; flags change in the rest). The `flags` word changes on its own in
+   223 / 70 pairs: it behaves like a per-save state, not an edit marker (reading, not proven).
+5. **Limit, stated:** the header is only the first 136 bytes. Where Revit keeps an element's PLACEMENT and PROFILE (the reader refines walls / columns from them) is the body after the header; H2 at BODY level is the
+   next measurement, and the ElemTable inversion (ids for the 2,469 / 2,255 sentinel records) is the prerequisite for seeing all the history. **No move write is justified by header evidence.**
 ### 6. Order (each: spec → RED → build → witness → PR)
 1. ✅ **DONE 2026-12-16 (witness, see RESULT above)** **W-RVT-CAPABILITY + the table + seed rows** (bim-ootb): RED = a registry kind with no row → INCONCLUSIVE; a `two_reader_proven` row citing no GREEN log → WRONG.
 2. ✅ **DONE 2026-12-16 (witness, bim-ootb #4063)** `rvt_delta.js` and the menu read the table instead of the hard-coded `rvtio_unsupported` / text-only rule (deletion budget: the special cases go).
