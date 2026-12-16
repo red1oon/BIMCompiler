@@ -55,6 +55,11 @@ slab 5D quantity is overstated (bounding-box face; public sample 2.0x the IFC's 
 fix held in bim-ootb CAPEX_DASHBOARD §COST-ONE-BASIS). So chapter 6 shows the 4D schedule and the 5D HTML / charts WORKING, and NO cost total is
 quoted, captioned, zoomed or narrated (no money figure on screen as a claim). The fix follows on its own time.
 
+**LAST CARD = PRIOR ART (owner 2026-12-16, verbatim: *"Append last card prior art credentials"*):** after the credit + disclaimer card, a final
+PRIOR ART card: each third-party work the chapters use — name, what it does here, licence, author / org — EXTRACTED from the shipped notices
+(the instrument release's NOTICE.md + LICENSES/, bim-ootb's viewer / modeller library licence files, the TTS model card), never from memory; a
+component whose licence cannot be read from a file is left out and logged. Split into two cards if it is not legible on the phone cut.
+
 **OWNER'S SCRIPT + STILLS (owner 2026-12-16, verbatim: *"Use these 3 snaps. I shall craft a script around it. Title (as given above) / "The Shawshank Redemption is probably the best analogy to draw from for a crime proprietary software license buyers didn't commit." Pic of Morgan Freeman. / "You are not escaping but merely using back your work and content elsewhere. Pic of Warden.. / "(Given also for closing scene)"*). These three stills ARE the film's stills; the trailer route above is no longer needed.**
 Files (owner-supplied, on this machine only, never committed): `~/.cache/film_vault/shawshank/`
 | still | file | size | sha256[:16] | beat |
