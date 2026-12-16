@@ -1820,7 +1820,8 @@ duplicated. Revit writes the file (public API, no reverse engineering); we only 
     UniqueId, RE-48) and Tag (= ElementId) reach us. That changes how B2 rule 1 is met, see **B2a** below.
   - **Rule, now measured:** the 140 stay read-only (YELLOW) and an edit to one goes to `not_applied_here` (reason `reader_only:<kind>`). The 91
     MEP segments are the only ones a later version could unlock, once the reader's GlobalId agrees with Revit's (reported upstream, counts only, Inside
-    Man item 3). The 28 + 21 stay read-only: a door Revit exports only as an opening, and an element Revit does not export, are not hand-back targets.
+    Man item 3). **→ Corrected 2026-12-16 (§RVT-READER-COMPARE): RvtIO computes the SAME GlobalIds for these segments; the
+    difference is on Revit's exporter side, not an rvt-rs bug.** The 28 + 21 stay read-only: a door Revit exports only as an opening, and an element Revit does not export, are not hand-back targets.
 - **B2a. Identity without a UniqueId (decided 2026-12-15, coordinator; owner rule "details inside a feature: decide yourself"):** since the reader
   gives no UniqueId, an op's `target` carries `{ element_id, global_id, category, class }`, and `unique_id` only when a later reader gives it. The
   add-in finds the element by ElementId, then requires `ExportUtils.GetExportId(doc, id)` (the public call revit-ifc uses to make the GlobalId,
@@ -1925,6 +1926,49 @@ second apply → `already_applied`; REDs: version changed → refused all; a for
 - **W-RVTDELTA-APPLY (the owner's Revit session):** apply a known change file to a COPY of the source .rvt → the result file says applied N / N;
   reading the saved .rvt back with the reader shows exactly those changes and nothing else (element-by-element diff); applying the SAME file a
   second time → every op SKIPPED (`expect` no longer matches): idempotent, no duplicate.
+
+## §RVT-READER-COMPARE 2026-12-16 — rvt-rs vs RvtIO on set 1, one ruler (RVT_LANE item 7a; owner "Yes", 2026-12-16)
+**Spec (written before the runs):** the SAME witness (`w_rvt_bridge.py`), the SAME 7 clean pairs of set 1 (Revit 25.0.2 oracle exported one save
+before), only the reader changes. RvtIO @14db78c (pinned) writes its IFC (`--ifc`, default "current" profile) through the no-network wrapper
+(`scripts/rvt_bridge/rvtio_nonet.sh`, §RVTIO-NONET in RVT_LANE; a pair is judged only when its `§RVTIO_NONET` says PASS); driver
+`scripts/rvt_bridge/run_rvtio_pair.sh`. Questions: id, class, type name, storey, body, area per class; the NO-GO classes; the 91 MEP segments.
+Two helpers added because the first table judged FORMAT, not content: `w_rvt_typename.py` (splits the type column: exact / value right but the
+family prefix missing / family recoverable from the reader's own IFC / wrong) and `w_rvt_idmiss.py` (an unmatched oracle element: not read, or
+read under another GlobalId with the same ElementId). Logs (private, counts only here): `~/.cache/rvt_bridge/runs/rvtio_set1/`.
+
+**RESULT (measured 2026-12-16; witness health: 7 / 7 `§RVTIO_NONET … socket=0 connect=0 verdict=PASS`; every pair judged):**
+| set 1, 7 files, 10,005 oracle elements (ports / openings excluded) | rvt-rs 0.29.0 | RvtIO @14db78c |
+|---|---|---|
+| matched by GlobalId | 9,330 (93 %) | **9,840 (98 %)** |
+| body within 100 mm (of those the oracle gives a body) | 9,100 / 9,316 (98 %) | **9,740 / 9,826 (99 %)** |
+| surface area within 2 % | 7,085 / 9,316 (76 %) | 7,475 / 9,826 (76 %) |
+| storey = Revit's | 8,673 / 9,330 (93 %) | 9,210 / 9,840 (94 %) |
+| type name EXACTLY Revit's ("Family:Type") | **6,126 / 9,330 (66 %)** | 3 / 9,840 (0 %) |
+| type VALUE right, family prefix missing | 0 | 9,827 / 9,840 |
+| … of which the family name is in RvtIO's own IFC (so "Family:Type" is recoverable, no guessing) | — | 9,824 |
+| type wrong | 3,204 (conduits, beams, members: category name only) | 10 |
+| IFC schema written | IFC4 | IFC2X3 (no option for IFC4) |
+| time / peak memory per file (31–124 MB .rvt) | 2.8–18 s / 0.3–1.1 GB | 18.7–45 s / **3.4–9.3 GB** |
+- **The NO-GO classes of §RVT-BRIDGE RESULT:** RvtIO READS what rvt-rs misses: valves 58 / 58 (rvt-rs 0), conduit / cable-tray segments
+  1,445 / 1,468 (rvt-rs 1,216), their fittings 1,127 / 1,127 (951), duct segments 146 / 148 (112), coverings 35 / 35 (27); beams body + area
+  189 / 189 (rvt-rs 140 / 143), walls area 490 / 509 (369), doors area 65 / 65 (51), pipe fittings area 270 / 1,148 (8). Type VALUE right on
+  beams 189, members 575, conduits all (rvt-rs 0 on each). Storey: air terminals 26 / 26 (rvt-rs 13).
+- **Where RvtIO is worse:** furniture storey **0 / 132** (it writes NO storey for them; rvt-rs 100); flow terminals 267 / 293 by id (26
+  plumbing terminals in one file not read); light fixtures body 107 / 189 (rvt-rs 189); members area 29 / 575 (rvt-rs 348). Both still read 0 of the
+  39 element assemblies and 0 of the 7 grids; both write 84 of 575 members as another class.
+- **Class:** against Revit's IFC4 export every MEP class reads 0 % "compatible" only because RvtIO writes IFC2X3 (IfcFlowSegment for
+  IfcCableCarrierSegment …). Judged against Revit's own IFC2X3 export of the same save (`x3/`, exported 3–4 min earlier in the same session):
+  every class compatible except members 85 %, coverings 80 %, proxies 97 % — a schema artefact, not a reading error.
+- **The 91 "GlobalId off" MEP segments (B3(b)) are NOT an rvt-rs bug.** On the three files that hold 88 of them, RvtIO gives the SAME GlobalIds as
+  rvt-rs for every one (`§RVT_IDMISS_OVERLAP both=24 / 41 / 23 only_rvtio=0`), and both carry the right ElementId in Tag. Two independent
+  readers agree; the difference is on the Revit exporter's side (cause not measured). **Consequences:** (1) the upstream report to rvt-rs drops this
+  point (RVT_LANE item 3); (2) for the RvtIO write route the change file names an element by **ElementId + category, cross-checked by the GlobalId
+  BOTH readers compute** (two implementations must agree), not by Revit's exported GlobalId; B2a's `GetExportId` check stays for the parked add-in.
+- **What it decides:** RvtIO is the better reader for identity, type values, MEP elements and beam / wall / door shape; rvt-rs stays better on
+  furniture storeys, light fixtures and member shapes, writes IFC4, and is ~5–10× lighter (the browser keeps rvt-rs, decision 1). Under the twin rule
+  the type name must equal Revit's "Family:Type": RvtIO's IFC does not, but carries both halves for 9,824 / 9,840. **Not yet decided, the next
+  measurement:** a per-class "best reader" for the local instrument, with the composed "Family:Type" scored by the same witness (it must reach
+  exact, not "recoverable") before the Modeller "Open .rvt" verdict moves.
 
 ## §EXPORT-ROUNDTRIP — SPEC DRAFT 2026-11-08 (owner's queue item 2: "export gaps"). Measure first, then finish the spec, then code
 **Issue (measured in G2, §RESUME 2026-11-07, on the private set):** a walked export held 0 `IfcBuildingStorey` (everything sat directly in the building) and none of the 3,170 routed runs (0 swept solids, 0 ports). Only 2,323 of the DB's 6,461 elements came through the seed. So what the Modeller assembles does not reach the hand-off. Writer owner: `modeller/bonsai_ifc.js`; export entry `viewer_db_export.js` / the Export menu.
