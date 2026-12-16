@@ -38,6 +38,18 @@ stairs / railings, floor-roof-covering palette types, storey picker, author per 
 something, save it back into the .rvt, reopen it, then the tour. It replaces the roadmap's Part VIII "A Bridge Too Far" in the series slot
 (the round trip is its spine) and takes the install half of Part XII. **Tagline (owner):** *"Keep your Revit, not your prison."*
 **STILLS DECISION (owner 2026-12-16, verbatim: *"Do take stills from the film. as we operate under parody not for commercial"* → *"So you give me a trailer link so that I save on this mobile for you to take the stills from."*) — supersedes the two "ORIGINAL homage" lines below:** real stills, the Part VII route: the owner's phone screen-recording of the OFFICIAL trailer (links given: IMDb vi3877612057 "Official Trailer" 2:11; flicks.co.uk trailer page), uploaded to the owner's Drive with "Shawshank" in the name, downloaded to this machine only (`~/.cache/film_vault/`, never committed); stills only (no lines quoted from the film), each held under our narration; the cover = the rain / arms-raised frame; the closing = the final beach scene (if the trailer lacks it, the owner supplies a short screen recording of the film's last scene); a credit + disclaimer card ("Stills from The Shawshank Redemption (1994) trailer © Castle Rock Entertainment, distributed by Warner Bros., used for parody and commentary, non-commercial. No connection with or endorsement by the film's makers or cast."). **Waiting on:** the recording on Drive.
+**▶ FINAL STILLS ORDER = INTERMISSIONS (owner 2026-12-16, verbatim: *"Use them as intermissions at right spots along the film"*) — supersedes every earlier order line (the 3-cards-up-front order, the "third opening card" line):**
+| where | still (`~/.cache/film_vault/shawshank/`) | card line (owner's) |
+|---|---|---|
+| opening | title / cover | *"Keep your Revit, not your prison."* |
+| opening | `s2_red.jpg` Red | *"The Shawshank Redemption is probably the best analogy to draw from for a crime proprietary software license buyers didn't commit."* |
+| before ch 1 Revit open (with the install) | `s4_books.jpg` Andy at the Warden's books | *"All your hard work goes to someone else. It's time to reclaim it."* |
+| between ch 3 save back and ch 4 reopen | `s1_warden_hole_v2_crop.jpg` the wide hole shot | held ~2 s, no words (the discovery) |
+| before ch 5 main features (2D → ERP) | `s1_warden_hole.jpg` the Warden at the hole, close | *"You are not escaping but merely using back your work and content elsewhere."* |
+| close | `s3_beach.jpg` Andy on the beach | *"When you are out, come and find me."* |
+| end | credit + disclaimer card | (wording above) |
+Why these spots (coordinator, said to the owner): each line explains the chapter that follows it; "using back your work elsewhere" sits right before the tour (chapters 5–10) because that is what they show.
+
 **OWNER'S SCRIPT + STILLS (owner 2026-12-16, verbatim: *"Use these 3 snaps. I shall craft a script around it. Title (as given above) / "The Shawshank Redemption is probably the best analogy to draw from for a crime proprietary software license buyers didn't commit." Pic of Morgan Freeman. / "You are not escaping but merely using back your work and content elsewhere. Pic of Warden.. / "(Given also for closing scene)"*). These three stills ARE the film's stills; the trailer route above is no longer needed.**
 Files (owner-supplied, on this machine only, never committed): `~/.cache/film_vault/shawshank/`
 | still | file | size | sha256[:16] | beat |
