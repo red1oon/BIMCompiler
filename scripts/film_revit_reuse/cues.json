@@ -1,0 +1,12 @@
+{"cards": [
+ {"id":"title","say":["M: Revit reuse."]},
+ {"id":"line","say":["M: We can now work on a Revit file and write back to a Revit file."]},
+ {"id":"open","say":["M: Open the file."]},
+ {"id":"move","say":["M: Move a column."]},
+ {"id":"mark","say":["M: Edit a mark."]},
+ {"id":"delete","say":["M: Delete an element."]},
+ {"id":"retype","say":["M: Change a type."]},
+ {"id":"wall","say":["M: Move a wall."]},
+ {"id":"save","say":["M: Save back to Revit."]},
+ {"id":"last","say":["M: Alpha. A proof of concept.","M: As far as I know, we are the first to write back well."]}
+]}
