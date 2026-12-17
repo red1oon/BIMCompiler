@@ -1,27 +1,52 @@
-# VISIT 3 (R4 + version-copy hunt) — written 2026-12-17 on Linux for the Windows Claude. PRIVATE. No git push, no clone, no upload. Copy results to THIS stick only.
-Say to Windows Claude: `read E:\FINAL_REVIT_VISIT\R4_AND_VERSION_HUNT.md and do it` (use the stick's real drive letter).
-Before Revit: clock sync first (see the end of README.md: elevated `w32tm /resync`, Singapore zone), then launch. Revit 2026.1 as before.
+# VISIT 3 — THE ONE COMPLETE VISIT (written 2026-12-17 on Linux for the Windows Claude). PRIVATE. No git push, no clone, no upload. Everything goes back on THIS stick.
+Say to Windows Claude: `read E:\FINAL_REVIT_VISIT\R4_AND_VERSION_HUNT.md and do ALL of it, decide by the rules in it, ask the owner only for the clicks listed` (use the stick's real drive letter).
+**Owner rule: no second trip. This file is written so nothing needs a follow-up. If something is not covered, take the SAFE choice written in the "Rules" block and record it; do not stop.**
 
-## WHY
-Revit ignored the columns we moved by editing bytes: it rebuilt their bounding box at the OLD place. We need ONE move made by Revit itself, saved, so we can diff it against `results\original_resaved.rvt` and see which bytes hold position. Plus: any older/newer copies of the same Revit file that a person already edited in Revit give the same answer for free.
+## Rules (so nobody has to ask)
+1. Clock first: elevated `w32tm /resync` (owner clicks UAC Yes), Singapore zone; check `Leap Indicator: 0`. Then Revit. Revit 2026.1 as before.
+2. Always work from COPIES in `C:\RvtTest\final\` (copy `files\*` there; verify SHA256SUMS.txt first). Never open from the stick.
+3. Record for every run: start time, every dialog text word for word, the journal file name. Copy every new journal to `results3\journals\`.
+4. A refused / crashed file is a valid answer: note it, move on, never retry more than once.
+5. Do not copy private files without the owner's per-group "yes" (Part E). Do not push, do not upload.
+6. A compile error in the adapter: fix it in the Windows copy of the source, keep going, and copy the FIXED source back to `results3\adapter_src_fixed\` with a one-line note per fix. Give the build 30 minutes of fixing; if it will not compile, do Part C-manual and skip A/B/D, and say why.
 
-## PART 1 — R4: move something in Revit, Save As (owner does the clicks, about 10)
-Always start from `files\00_original_untouched.rvt` (copy to `C:\RvtTest\final\`, open from there; accept the upgrade prompt). Do each run from a FRESH open of that file. After each Save As close Revit, answer No to any save prompt.
-| run | do in Revit | Save As (into `C:\RvtTest\final\out\`) |
+## PART A — build the Revit adapter (Windows Claude, no owner clicks)
+Source is in `adapter_src\` (RvtDelta.Core = decisions, RvtDelta.Revit = Revit calls). Needs the .NET 8 SDK (`dotnet --list-sdks`; if absent, `winget install Microsoft.DotNet.SDK.8` and tell the owner). Build: `dotnet build adapter_src\RvtDelta.Revit -c Release -p:RevitDir="C:\Program Files\Autodesk\Revit 2026"`.
+Install: copy `RvtDelta.Revit.dll`, `RvtDelta.Core.dll` and `RvtDelta.addin` into `%APPDATA%\Autodesk\Revit\Addins\2026\` (edit the `<Assembly>` lines in the .addin to the full path of the dll if Revit does not find it). The first Revit start shows "unsigned add-in": the owner clicks **Always Load**.
+What it does: (1) **Probe** runs by itself every time any file opens and writes `C:\RvtTest\final\probe\<file>.opened.probe.json` = what Revit itself holds for every column, wall, door, window (location, bounding box, level, offsets, mark). No clicks. (2) Add-Ins > External Tools has **Self-test** (builds a change file from the open model and applies it: moves column 20381 by +2 ft in X and deletes column 20394, all through Revit's own API) and **Dump Now**.
+Check after the first open: the probe json exists and `count` > 0; if not, read `%TEMP%\rvtdelta_probe_error.txt` and fix.
+
+## PART B — what Revit holds for EVERY file we wrote (the decisive reading; owner: only the upgrade prompt per file)
+Open each file in `C:\RvtTest\final\` ONE AT A TIME with `Start-Process Revit.exe -ArgumentList '"<file>"'`, owner accepts the upgrade prompt, wait for the 3D/plan view, confirm the probe json appeared, close Revit WITHOUT saving (answer No). Order: `00_original_untouched`, `01_MAIN_final_edited`, `02`, `03`, `04`, `05`, `06`, `07_delete_probe_EXPERIMENTAL` (may be refused: that is an answer), `08`, `09`, `10`, `11`. Also open `results\main_resaved.rvt` and `results\original_resaved.rvt` (Revit's own re-saves) the same way. Copy all probe json files to `results3\probe\`.
+This answers, with no guessing: for 01/02/03/06/09 does Revit's own model hold the NEW position or the OLD one; whether 10 (retype) and 11 (180° flip) took effect; whether 07 (delete) removed the column.
+
+## PART C — Revit-made edits as ground truth (owner clicks listed per run)
+Each run starts from a fresh copy of `00_original_untouched.rvt`; after Save As close Revit, answer No to any save prompt. Save into `C:\RvtTest\final\out\`.
+| run | how | Save As |
 |---|---|---|
-| **R4a** | Manage tab > Inquire > **Select by ID**, type `20381`, Show (a column). Modify > **Move**; click any point, move the cursor to the RIGHT (+X, along the screen's horizontal), TYPE `2000` and Enter. Nothing else. | `moved_rvt_X2000.rvt` |
-| **R4b** | Select by ID `20381` again, but this time move it UP the screen (+Y): Move, click a point, cursor straight UP, type `1500`, Enter. | `moved_rvt_Y1500.rvt` |
-| **R4c** | Select by ID `20395` (a column), Properties palette > **Base Offset** (Constraints): type `1000` (mm), Enter. If there is no Base Offset, say so and skip. | `moved_rvt_Z1000.rvt` |
-| **R4d** | NO edit: just Save As. (Control: Revit's own re-save of a fresh open.) | `control_noedit.rvt` |
-Write down for EACH run, exactly: the id, the values you typed, what Revit showed afterwards (e.g. the Properties of the column: its Location / Base Level / Offset), any message. If Move shows a warning, copy its text and carry on. R4a + R4d are the minimum; R4b/R4c only if the owner has time.
-Copy each journal created since the start of the visit to `results3\journals\<run>_journal.NNNN.txt`; copy the Save As files to `results3\`.
+| **C1 (adapter move + delete)** | open the file; Add-Ins > External Tools > **BIM OOTB Self-test**; write the dialog text; then File > Save As | `selftest_moved.rvt` |
+| **C2 (continue-work proof on OUR edited file)** | open `01_MAIN_final_edited.rvt` (our edits); Self-test would find column 20381 already moved, so instead do ONE manual edit: Manage > Inquire > **Select by ID** `20386` > Modify > **Move**, click a point, cursor right, type `1000`, Enter; File > Save As | `continue_edit_main.rvt` |
+| **C3 (manual move, the baseline)** | open fresh; Select by ID `20381`, Move, cursor RIGHT, type `2000`, Enter; Save As | `moved_rvt_X2000.rvt` |
+| **C4 (manual vertical move)** | fresh; Select by ID `20381`, Move, cursor UP the screen, type `1500`, Enter; Save As | `moved_rvt_Y1500.rvt` |
+| **C5 (base offset)** | fresh; Select by ID `20395`; Properties > Base Offset (Constraints) = `1000` mm; Save As (skip with a note if no Base Offset field) | `moved_rvt_Z1000.rvt` |
+| **C6 (rotate)** | fresh; Select by ID `20392`; Modify > **Rotate**, type `90` Enter; Save As | `rotated_90.rvt` |
+| **C7 (delete)** | fresh; Select by ID `20393`; Delete key; Save As | `deleted_one.rvt` |
+| **C8 (control)** | fresh; NO edit; Save As | `control_noedit.rvt` |
+| **C9 (parameter, native)** | fresh; Select by ID `20898` (a window); Properties > Mark = `NAT-1`; Save As | `mark_native.rvt` |
+The probe runs on every open; after each run also click **Dump Now** BEFORE Save As (it writes the after-edit state). Minimum if the owner is short on time: C1, C3, C8 (C2 next). Copy the Save As files and the probe json to `results3\`.
 
-## PART 2 — version-copy hunt (read-only first; ONLY a list, then the owner decides)
-Goal: find copies of the SAME Revit model in different states (older / newer versions saved by Revit, backups, per-release copies), because a pair of the same model before/after a human edit in Revit shows what Revit writes.
-1. **Public sample first.** Search the whole PC for any file whose name contains `Core_Interior` or `Core Interior` (any extension .rvt/.rfa/.rte), and for the same sample saved by other Revit years (`2024_`, `2025_`, `2026_` prefixes), plus Autodesk's `Samples` folders of every installed Revit release. List: path, size, last-write time, Revit release (the first 8 MB hash is not enough; read the file's "Revit Build" text with `findstr /m /c:"Format: 20"` or just report the folder's release). Copy ALL of these (they are public) to `results3\public_versions\` with the folder structure flattened by `__`.
-2. **Revit's own versions of a file.** For every .rvt that is NOT an Autodesk sample, find siblings: `<name>.0001.rvt`, `<name>.0002.rvt` (Revit incremental backups), `<name>_backup\` folders (they hold `Backup` copies), and files with the same name stem differing only by a date / v1 / v2 / _copy / (1). Group them. Output a table `results3\version_groups.tsv`: group stem, each file's path, size, date, and whether it sits under OneDrive / a client folder. **Do NOT copy any of the non-public ones.** Show the owner the group list (names + sizes + dates) and ask once: "copy which groups to the stick?" The owner answers per group. Copy only those, to `results3\private_versions\<group>\`. They stay on the stick and this PC only.
-3. Also list (names only) Revit **journal** folders and the **collaboration cache** (`%LOCALAPPDATA%\Autodesk\Revit\Autodesk Revit 2026\CollaborationCache`) — do not copy.
-4. Count only in the note: how many groups, how many files per group.
+## PART D — Audit (owner ticks a box, 2 minutes, optional but cheap now)
+Open `01_MAIN_final_edited.rvt` with **Audit** ticked (File > Open > Project, the small arrow beside Open or the Audit box), write every message word for word, close without saving. Same for `00_original_untouched.rvt`. If the box cannot be found in 2 minutes, skip and say so.
+
+## PART E — version copies hunt (read-only list FIRST, then ONE question to the owner)
+Goal: pairs of the same Revit model in different states (older/newer saves, backups) show what Revit writes after human edits.
+1. Public: every file whose name contains `Core_Interior` or `Core Interior` (any year prefix 2024_/2025_/2026_), and the Autodesk `Samples` folder of EVERY installed Revit release. Copy ALL of these (public) to `results3\public_versions\` (flatten folders with `__`). Report Revit release per file.
+2. Non-public groups: for every .rvt that is not an Autodesk sample find siblings: `<name>.0001.rvt` (Revit backups), `<name>_backup\`, same name stem differing only by date / v1 / v2 / _copy / (1). Write `results3\version_groups.tsv` (group stem, each file's path, size, date, OneDrive/client-folder flag). Copy NOTHING from it.
+3. THE ONE QUESTION to the owner, once, showing the group list (names, sizes, dates): "copy which groups?" Copy only those, to `results3\private_versions\<group>\`; they stay on the stick and this PC only.
+4. List (names only, no copying) the Revit journal folders and `%LOCALAPPDATA%\Autodesk\Revit\Autodesk Revit 2026\CollaborationCache`.
 
 ## FINISH
-Write `results3\WINDOWS_NOTE3.txt` (clock check, build, every dialog text, per-run what was typed and what Revit displayed, hashes of every file copied). `Get-FileHash -Algorithm SHA256` every copied file into `results3\SHA256SUMS3.txt`. Then tell the owner: "done; on Linux say: **resume rvt, visit 3 results are on the USB**". No push, no upload.
+`results3\WINDOWS_NOTE3.txt`: clock check, build outcome (+ fixes), every dialog text, per-run what was done and what Revit displayed, which runs were skipped and why. `Get-FileHash -Algorithm SHA256` of every copied file into `results3\SHA256SUMS3.txt`. Tell the owner: "done; on Linux say: **resume rvt, visit 3 results are on the USB**". No push, no upload.
+
+# FOR THE LINUX SESSION (not for Windows)
+1. Compare probe json: for each variant, Revit's own location vs the written one (feet): ACCEPTED / REVERTED / MOVED_ELSEWHERE. 2. Diff `selftest_moved` / `moved_rvt_X2000` against `control_noedit` (Revit re-save of a fresh open) to find the record Revit writes position into; patch the move writer to write there; re-test the writer against `moved_rvt_X2000` bytes. 3. `continue_edit_main` + `rvt_final_read` = our edits survive further Revit work. 4. The adapter: if C1 applied move+delete and the probe agrees, the Revit add-in route is proven. 5. Version groups: diff pairs the same way.
