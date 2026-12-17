@@ -42,11 +42,11 @@ def learn(group, tidx, sizes):
         res[ri] = sorted((p, next(iter(a))) for p, a in found.items() if len(a) == 1)
     return res
 def main():
-    argv = sys.argv[1:]; red = "--red" in argv; build_dst = None
+    argv = sys.argv[1:]; red = "--red" in argv; tup = "--tuples" in argv; build_dst = None
     for i_, x_ in enumerate(argv):
         if x_ == "--build-only": build_dst = argv[i_ + 1]
     a = [x for i_, x in enumerate(argv) if not x.startswith("--") and not (i_ > 0 and argv[i_ - 1] == "--build-only")]
-    if len(a) < 6: print("usage: w_rvt_move_learn.py SOURCE.rvt ELEMENT_ID DX_FT DY_FT DZ_FT OUTDIR [--red] [--build-only DST]"); return 2
+    if len(a) < 6: print("usage: w_rvt_move_learn.py SOURCE.rvt ELEMENT_ID DX_FT DY_FT DZ_FT OUTDIR [--red] [--tuples] [--build-only DST]"); return 2
     src0, eid, d, out = a[0], int(a[1]), [float(a[2]), float(a[3]), float(a[4])], a[5]
     if subprocess.run(["git", "-C", out if os.path.isdir(out) else os.path.dirname(out) or ".", "rev-parse", "--show-toplevel"], capture_output=True).returncode == 0: say("§RVT_ML_REFUSE OUTDIR inside a git repo"); return 3
     os.makedirs(out, exist_ok=True); work = os.path.join(out, "work"); shutil.rmtree(work, ignore_errors=True); os.makedirs(work)
@@ -71,10 +71,22 @@ def main():
     if eid not in bbox or not recs[eid]: say("§RVT_ML_VERDICT REFUSED reason=target_records_not_found"); return 5
     ts = sig(eid); group_ids = [i for i in ids if i in bbox and sig(i) == ts]
     say(f"§RVT_ML_GROUP class={tcls} signature={list(ts)} group_size={len(group_ids)} class_size={len(ids)}")
-    if len(group_ids) < 3: say("§RVT_ML_VERDICT REFUSED reason=layout_shared_by_fewer_than_3_elements_cannot_be_learned"); return 5
+    if len(group_ids) < 3 and not tup: say("§RVT_ML_VERDICT REFUSED reason=layout_shared_by_fewer_than_3_elements_cannot_be_learned"); return 5
     def ordered(i): return sorted(recs[i], key=lambda r: (r[2], r[0], r[1]))
     G = [dict(id=i, bbox=bbox[i], recs=[bufs[n][p + 16:p + 16 + s] for n, p, s in ordered(i)]) for i in group_ids]; tidx = group_ids.index(eid)
-    L = learn(G, tidx, ts)
+    if tup:   # W-RVT-MOVE-TUPLES: element-intrinsic copies, no group needed (x, y[, z] consecutive doubles equal to the element's own box references, corners included)
+        TW = load("w_rvt_move_tuples"); L = {}; claim = collections.defaultdict(set)
+        for k_, (n_, p_, s_) in enumerate(ordered(eid)):
+            body_ = bufs[n_][p_ + 16:p_ + 16 + s_]; items = collections.defaultdict(set)
+            for off_, kk_, hz_ in TW.find_tuples(body_, bbox[eid]):
+                items[off_].add(0); items[off_ + 8].add(1)
+                if hz_: items[off_ + 16].add(2)
+            bad_ = [o_ for o_, ax_ in items.items() if len(ax_) > 1 and len({d[a_] for a_ in ax_}) > 1]
+            if bad_: say(f"§RVT_ML_VERDICT REFUSED reason=ambiguous_offset_claimed_by_two_axes_with_different_shifts n={len(bad_)}"); return 5
+            L[k_] = sorted((o_, min(ax_)) for o_, ax_ in items.items())
+        say(f"§RVT_ML_TUPLES mode=element_intrinsic offsets_per_record={[len(L[r_]) for r_ in sorted(L)]}")
+    else:
+        L = learn(G, tidx, ts)
     cnt = {ax: sum(1 for ri in L for p, a_ in L[ri] if a_ == ax) for ax in range(3)}
     say(f"§RVT_ML_LEARNED records={len(ts)} offsets_per_record={[len(L[r]) for r in sorted(L)]} copies(x,y,z)={[cnt[0], cnt[1], cnt[2]]}")
     miss = [ "xyz"[ax] for ax in range(3) if d[ax] != 0 and cnt[ax] == 0 ]
