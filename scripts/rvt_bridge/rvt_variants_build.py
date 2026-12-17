@@ -44,7 +44,9 @@ def main():
         return ok
     def f09(d): return sh([sys.executable, os.path.join(here, "w_rvt_move_learn.py"), start(), "20848", "-0.4", "0.9", "0.5", os.path.join(out, "mv_v9"), "--build-only", d])[0] == 0
     def f07(d): return sh([sys.executable, os.path.join(here, "w_rvt_delete.py"), start(), "20395", os.path.join(out, "del_v"), "--build-only", d])[0] == 0
-    for name, fn in (("02_moves_A_B_C_only", f02), ("03_controls_D_E_only", f03), ("04_window_marks_only", f04), ("05_column_marks_only", f05), ("06_wall_move_xy", f06), ("07_delete_probe_EXPERIMENTAL", f07), ("08_roundtrip_noedit_RvtIO_only", f08), ("09_wall_move_xyz", f09)):
+    def f10(d): return sh([sys.executable, os.path.join(here, "w_rvt_retype.py"), start(), "20810", "17331", os.path.join(out, "rt_v10"), "--build-only", d])[0] == 0
+    def f11(d): return sh([sys.executable, os.path.join(here, "w_rvt_flip.py"), start(), "20395", os.path.join(out, "flip_v11"), "--build-only", d])[0] == 0
+    for name, fn in (("02_moves_A_B_C_only", f02), ("03_controls_D_E_only", f03), ("04_window_marks_only", f04), ("05_column_marks_only", f05), ("06_wall_move_xy", f06), ("07_delete_probe_EXPERIMENTAL", f07), ("08_roundtrip_noedit_RvtIO_only", f08), ("09_wall_move_xyz", f09), ("10_retype_door_EXPERIMENTAL", f10), ("11_flip180_column_EXPERIMENTAL", f11)):
         if only is None or name[:2] in only: step(name, fn)
     json.dump(res, open(os.path.join(out, "variants_" + ("_".join(only) if only else "all") + ".json"), "w"), indent=1); print("§RVT_VARIANTS_VERDICT", "PASS" if all(v == "PASS" for v in res.values()) else "FAIL", json.dumps(res)); return 0 if all(v == "PASS" for v in res.values()) else 1
 if __name__ == "__main__": sys.exit(main())
