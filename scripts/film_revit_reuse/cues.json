@@ -1,0 +1,91 @@
+{
+ "cards": [
+  {
+   "id": "title",
+   "say": [
+    "M: Revit reuse."
+   ]
+  },
+  {
+   "id": "line",
+   "say": [
+    "M: We can now work on a Revit file and write back to a Revit file."
+   ]
+  },
+  {
+   "id": "open",
+   "say": [
+    "M: Open the file."
+   ]
+  },
+  {
+   "id": "move",
+   "say": [
+    "M: Move a column."
+   ]
+  },
+  {
+   "id": "mark",
+   "say": [
+    "M: Edit a mark."
+   ]
+  },
+  {
+   "id": "delete",
+   "say": [
+    "M: Delete an element."
+   ]
+  },
+  {
+   "id": "retype",
+   "say": [
+    "M: Change a type."
+   ]
+  },
+  {
+   "id": "wall",
+   "say": [
+    "M: Move a wall."
+   ]
+  },
+  {
+   "id": "save",
+   "say": [
+    "M: Save back to Revit."
+   ]
+  },
+  {
+   "id": "into",
+   "say": [
+    "M: This quick turnaround is still being tested. It will save time on a quick handoff from Revit to BIM-OOTB.",
+    "M: Traversing two D, three D, four D, five D, six D and seven D features, with integration to ERP."
+   ],
+   "pron": {
+    "ERP": "E. R. P."
+   }
+  },
+  {
+   "id": "back",
+   "say": [
+    "M: The Modeller is also built to do quick, smart edits, and hand them back to Revit."
+   ]
+  },
+  {
+   "id": "prior",
+   "say": [
+    "M: Prior art."
+   ],
+   "hold": 9
+  },
+  {
+   "id": "last",
+   "say": [
+    "M: Alpha. A proof of concept.",
+    "M: As far as I know, we are the first FOSS Project to write back well."
+   ],
+   "pron": {
+    "FOSS": "foss"
+   }
+  }
+ ]
+}
