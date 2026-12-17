@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- W-RVT-MOVE (RVT_LANE §RVT-FORMAT-GATE / placement): a console tool that CALLS RvtIO's public RvtWriter.Rewrite. No fork, no patch of RvtIO.
+       Build: RVTIO_BIN=~/.cache/rvt_bridge/src/RvtIO/src/RvtIO/bin/Release/net8.0 dotnet build -c Release -o ~/.cache/rvt_bridge/rvtmove-bin -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RvtIoBin Condition="'$(RVTIO_BIN)' != ''">$(RVTIO_BIN)</RvtIoBin>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="RvtIO"><HintPath>$(RvtIoBin)/RvtIO.dll</HintPath></Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
+    <PackageReference Include="OpenMcdf" Version="3.4.0" />
+    <PackageReference Include="SharpZipLib" Version="1.4.2" />
+  </ItemGroup>
+</Project>
