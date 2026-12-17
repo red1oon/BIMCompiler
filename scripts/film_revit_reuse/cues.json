@@ -71,11 +71,21 @@
    ]
   },
   {
+   "id": "prior",
+   "say": [
+    "M: Prior art."
+   ],
+   "hold": 9
+  },
+  {
    "id": "last",
    "say": [
     "M: Alpha. A proof of concept.",
-    "M: As far as I know, we are the first to write back well."
-   ]
+    "M: As far as I know, we are the first FOSS Project to write back well."
+   ],
+   "pron": {
+    "FOSS": "foss"
+   }
   }
  ]
 }

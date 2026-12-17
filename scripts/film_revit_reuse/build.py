@@ -67,13 +67,26 @@ d.text((VW // 2, 720), 'features, with integration to ERP', font=SB(52), fill=OF
 im, d = base('HANDOFF · BACK'); y = 330
 for ln in textwrap.wrap('The Modeller is also built to do quick, smart edits, and hand them back to Revit.', 32): d.text((VW // 2, y), ln, font=SB(84), fill=OFFW, anchor='ma'); y += 112
 cards['back'] = im
+im, d = base('PRIOR ART', 'web search + source reads 2026-12-17 (prompts/RVT_LANE.md PRIOR ART CHECK): a lead list, not a survey'); d.text((80, 120), 'Prior art — the projects we stand on', font=SB(54), fill=OFFW)
+ROWS = [('rvt-rs', 'reads; byte-preserving stream writer, semantic edits deliberately gated', 'Apache-2.0 · our reader of the format'),
+        ('RvtIO · mahach666', 'writes parameters and wall offsets; refuses cloud and workshared files', 'MIT · our write engine for parameters; its record layout taught us the rest'),
+        ('reviter', 'writes edited .rvt files (page codec, a project-name value); docs of the writing layout', 'layout notes and write proofs we learned from'),
+        ('ODA BimRv SDK', 'reads, writes the latest RVT, "limited creation support" (vendor\'s words); depth not verified here', 'commercial · the open question'),
+        ('Autodesk Revit API · APS', 'needs Revit itself, or runs Revit for you in the cloud', 'the official route'),
+        ('This work', 'moves, deletes, retypes, edits parameters; Revit 2026.1 read them back (alpha)', 'open source · stands on the four above')]
+X = (80, 560, 1300); d.text((X[0], 218), 'Project', font=SB(26), fill=GREY); d.text((X[1], 218), 'What it does', font=SB(26), fill=GREY); d.text((X[2], 218), 'What we owe / how it sits with ours', font=SB(26), fill=GREY)
+for k, (t_, w_, r_) in enumerate(ROWS):
+    y = 258 + k * 118; hi = (t_ == 'This work'); d.rounded_rectangle([60, y - 8, VW - 60, y + 100], 14, fill=(24, 31, 45), outline=AMBER if hi else None, width=3)
+    d.text((X[0], y + 10), t_, font=SB(32), fill=AMBER if hi else OFFW)
+    for j, ln in enumerate(textwrap.wrap(w_, 46)[:3]): d.text((X[1], y + 2 + j * 32), ln, font=S(26), fill=OFFW)
+    for j, ln in enumerate(textwrap.wrap(r_, 36)[:3]): d.text((X[2], y + 2 + j * 32), ln, font=S(26), fill=GREEN if hi else (AMBER if 'open question' in r_ else GREY))
+cards['prior'] = im
 im, d = base('ALPHA · PROOF OF CONCEPT'); d.text((VW // 2, 200), 'ALPHA — PROOF OF CONCEPT', font=SB(60), fill=AMBER, anchor='ma')
-LAST = 'AFAIK, we are the first to write back well'
-d.text((VW // 2, 320), LAST, font=SB(78), fill=OFFW, anchor='ma')
-y = 500
+LAST = 'AFAIK, we are the first FOSS Project to write back well'
+d.text((VW // 2, 300), 'AFAIK, we are the first FOSS Project', font=SB(80), fill=OFFW, anchor='ma'); d.text((VW // 2, 395), 'to write back well', font=SB(80), fill=OFFW, anchor='ma')
+y = 560
 for ln in textwrap.wrap(f'Public sample only. Revit {F["revit"].split()[0]} (trial) reopened our files. A moved column\'s location is accepted, but its stored box is not yet regenerated ({F["cols_bbox_stale"]} of {len(F["cols_moved"])}). One machine, one file. Not every edit is verified in Revit.', 78): d.text((VW // 2, y), ln, font=S(34), fill=GREY, anchor='ma'); y += 48
 d.text((VW // 2, 780), 'Credits: RvtIO (MIT) · rvt-rs (Apache-2.0) · reviter — their open work is what we stand on.', font=S(32), fill=OFFW, anchor='ma')
-d.text((VW // 2, 840), 'Prior art: AFAIK none open-source writes element position or delete into a .rvt without Revit. ODA\'s commercial SDK is the open question.', font=S(26), fill=GREY, anchor='ma')
 cards['last'] = im
 for k, im in cards.items(): im.save(f'{W}/cards/{k}.png')
 # exact-string witnesses
@@ -83,7 +96,7 @@ log(f'§EXACT line="We can now work on a Revit file and write back to a Revit fi
 def enc(args, out): subprocess.run(['ffmpeg', '-y', '-loglevel', 'error'] + args + [out], check=True)
 segs = []; t = 0.0
 for i, c in enumerate(CUES):
-    v = VI.get(str(i)); dur = max(MINHOLD, (v['dur'] if v else 0) + VLEAD + VTAIL); seg = f'{W}/seg/{i:02d}_{c["id"]}.mp4'
+    v = VI.get(str(i)); dur = max(c.get('hold', MINHOLD), (v['dur'] if v else 0) + VLEAD + VTAIL); seg = f'{W}/seg/{i:02d}_{c["id"]}.mp4'
     a = ['-loop', '1', '-framerate', str(FPS), '-t', f'{dur:.3f}', '-i', f'{W}/cards/{c["id"]}.png']
     if v: a += ['-i', v['wav'], '-filter_complex', f'[1:a]adelay={int(VLEAD*1000)}|{int(VLEAD*1000)},apad[a]', '-map', '0:v', '-map', '[a]']
     else: a += ['-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-map', '0:v', '-map', '1:a']
