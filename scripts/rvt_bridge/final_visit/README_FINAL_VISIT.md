@@ -13,6 +13,7 @@ Everything is on this stick; nothing needs the internet except Revit's own sign-
 | `00_original_untouched.rvt` | the untouched public sample (Revit 2024) | baseline: Revit's own re-save of it shows what Revit changes by itself |
 | `01_MAIN_final_edited.rvt` | **THE TEST**: 6 window Marks + 3 columns moved (body AND header) + 1 control moved in the body only + 1 control moved in the header only | opens; re-save tells us which half of a position Revit trusts |
 | `02_moves_A_B_C_only.rvt`, `03_controls_D_E_only.rvt`, `04_window_marks_only.rvt`, `05_column_marks_only.rvt`, `06_wall_move_xy.rvt` | the same edit families, one per file | **only needed to find WHICH edit Revit refused if the MAIN file is refused**; open-only, no Save As |
+| `08_roundtrip_noedit_RvtIO_only.rvt`, `09_wall_move_xyz.rvt` | 08 = the untouched sample rewritten by RvtIO with NO edit (isolates our container writer); 09 = one wall moved in x, y AND z | open-only, same rule as 02–06 |
 | `07_delete_probe_EXPERIMENTAL.rvt` | one column's row removed from the element table (our guess of "delete") | experimental: Revit may refuse it; that is a valid answer |
 | `tools\find_rvt_artifacts.ps1` | read-only census of Revit files on this PC | Step 6 |
 | `tools\open_save_quit.template.txt` | Revit journal template (open, Save As, quit) built from Revit 2026.1's own journal of the earlier visit | Step 3A (try first) |
@@ -25,13 +26,16 @@ Everything is on this stick; nothing needs the internet except Revit's own sign-
 4. Find Revit: `Get-ChildItem "C:\Program Files\Autodesk" -Recurse -Filter Revit.exe -ErrorAction SilentlyContinue`. Note the year / build (last time: Revit 2026.1, build 20250519_1515, unregistered trial). If the trial has expired or Revit will not start, STOP and tell the owner; do the artifact census (Step 6) anyway.
 5. Note the journals folder: `%LOCALAPPDATA%\Autodesk\Revit\Autodesk Revit <year>\Journals\` and the newest `journal.NNNN.txt` number BEFORE you start (so you can tell which are new).
 
-## Step 1 — the order of runs (do not change)
-| run | file | needs Save As? | result file to keep |
+## Step 1 — what is MANDATORY and what is only if needed (do not change the order)
+**Why a clean opening log is not enough:** "opens, no error" only says Revit accepted the file. Revit can silently repair, regenerate or ignore an edit with no warning. The proof that Revit KEPT our edits is its own re-save read back on Linux. So the mandatory part is just two files, each opened once and Saved As once, plus the Audit pass on the same two:
+| run | file | action | keep |
 |---|---|---|---|
-| R1 | `01_MAIN_final_edited.rvt` | **YES** → `C:\RvtTest\final\out\main_resaved.rvt` | the re-save + its journal |
-| R2 | `00_original_untouched.rvt` | **YES** → `out\original_resaved.rvt` | baseline re-save + journal |
-| R3 | `02` … `07` | NO: open, wait until the model is on screen, quit WITHOUT saving | the journal of each |
-Run R3 for ALL six variants even if R1 succeeded (cheap, and it tells us per edit family). If R1 is refused, R3 is what localises the refusal. Do not retry a refused file more than once.
+| **R1 (MANDATORY)** | `01_MAIN_final_edited.rvt` | open → **Save As** `out\main_resaved.rvt` | re-save + journal |
+| **R2 (MANDATORY)** | `00_original_untouched.rvt` | open → **Save As** `out\original_resaved.rvt` | re-save + journal (baseline of what Revit changes by itself) |
+| **R1a / R2a (MANDATORY)** | the same two files | open with **Audit** ticked (Step 3C), quit without saving | every Audit message, word for word |
+| R3 (ONLY IF R1 is refused, or if the automatic replay in 3A works so it costs no clicks) | `02` … `09` | open only, quit WITHOUT saving | the journal of each: names the edit family Revit objects to |
+| R4 (OPTIONAL bonus, owner decides at the machine) | a copy of `00_original_untouched.rvt` | Revit-native edit as ground truth, Step 3D | the re-save + journal |
+`07` may fail: that is a valid answer. Do not retry a refused file more than once.
 
 ## Step 2 — what to write down for EVERY run (Windows Claude)
 Start time, the exact text of EVERY dialog or message Revit shows (copy it word for word; "Your model is being upgraded" is the normal 2024→2026 prompt), whether the model reached the screen, whether Save As worked, the journal file name. After each run: copy the journal(s) created since you started into `results\journals\<run>_journal.NNNN.txt`, search them for `Warning`, `Error`, `Audit`, `repair`, `corrupt`, `Upgrade`, `unable`, `cannot`, and put the matching lines in `results\WINDOWS_NOTE.txt`.
@@ -41,8 +45,11 @@ Start time, the exact text of EVERY dialog or message Revit shows (copy it word 
 Make one journal per run from `tools\open_save_quit.template.txt`: replace `{OPEN}` with the full path of the file in `C:\RvtTest\final\`, `{SAVEAS}` with the `out\` path (for R3 delete the two `Save the active project…` lines, i.e. the `Jrn.Command "Ribbon" …SAVE_AS` line and the `Jrn.Data` line under it). Save it as `C:\RvtTest\final\replay_<run>.txt`, then run `"<Revit.exe>" "C:\RvtTest\final\replay_<run>.txt"`. **This replay is untested.** If Revit shows a dialog the replay cannot answer (sign-in, the Autodesk profile page with a **Skip** button, a warning) and nothing moves for 3 minutes, tell the owner which dialog it is, let them click it, and keep going; if the replay is simply not understood, close ONLY the Revit process you started and use 3B.
 ### 3B. Manual (the owner's clicks, about five per file)
 Launch Revit on the file: `Start-Process "<Revit.exe>" -ArgumentList '"C:\RvtTest\final\<file>"'` (this worked last visit). Owner: (a) sign in or click **Skip** if asked; (b) accept the upgrade prompt with its default button; (c) wait until a plan or 3D view is on screen; (d) for R1 and R2 only: **File > Save As > Project**, name exactly `main_resaved.rvt` (R1) or `original_resaved.rvt` (R2) in `C:\RvtTest\final\out\`, Save; (e) close Revit; if it asks to save changes, answer **No**. Then say "done".
-### 3C. Audit (optional, once, for R1 only, after everything else)
-File > Open > Project, pick `01_MAIN_final_edited.rvt`, click the small arrow beside **Open** (or the **Audit** tick box beside it, depending on the version), tick **Audit**, Open. Write down every message word for word; close WITHOUT saving. If the owner cannot find the box, skip it.
+### 3C. Audit (MANDATORY for R1 and R2; do these two after both Save As runs)
+File > Open > Project, pick `01_MAIN_final_edited.rvt` (then again for `00_original_untouched.rvt`), click the small arrow beside **Open** (or the **Audit** tick box beside it, depending on the version), tick **Audit**, Open. Write down every message word for word; close WITHOUT saving. If the owner cannot find the box within 2 minutes, skip it and say so in the note.
+
+### 3D. OPTIONAL bonus R4 — a Revit-native edit, the best data for tuning offsets (only if the owner agrees; about 6 clicks)
+Copy `00_original_untouched.rvt` to `C:\RvtTest\final\r4_native.rvt` and open it (Step 3B a–c). **Manage tab > Inquire panel > Select by ID**, type `20395`, Show (this selects one column). In the **Properties** palette find **Base Offset** (under Constraints), type `1000 mm`, press Enter. If there is no Base Offset, STOP R4 (nothing else to try). Then **File > Save As > Project** `out\r4_native_resaved.rvt`, close Revit, answer **No** to any save prompt. Write down the exact Base Offset value shown before and after.
 
 ## Step 4 — if something goes wrong (decide, do not ask)
 * Revit refuses R1 (error / corrupt / cannot open): copy the text and the journal, then run R3 for all variants and record which are refused. Do not re-run R1.
@@ -64,6 +71,17 @@ File > Open > Project, pick `01_MAIN_final_edited.rvt`, click the small arrow be
 
 ## Step 7 — put the results on the stick and finish
 Layout (all inside `FINAL_REVIT_VISIT\results\`): `main_resaved.rvt`, `original_resaved.rvt`, `journals\`, `artifacts_list.tsv`, `artifacts\` (if any), `WINDOWS_NOTE.txt` (Revit year/build, the clock check, per-run times, every dialog text, which runs worked, the Audit text, anything odd). Check the copies with `Get-FileHash`. Then tell the owner: "done; on Linux say: **resume rvt, the final Revit visit results are on the USB**". **No push, no upload.**
+
+## Which of the Modeller's 42 edit kinds this visit can vouch for (the rest are refused, with the reason)
+| kind | in this visit | note |
+|---|---|---|
+| `GEOM_PARAM` (set a parameter) | window Marks (01, 04), column Marks (05) | RvtIO writes only a short list of classes; walls / doors / rooms are refused by RvtIO itself ("more than one project record") |
+| `GEOM_MOVE` plan and z | columns (01, 02, 03), wall x,y (06), wall x,y,z (09) | the written position is in the record body; controls D and E in 01 / 03 tell which half Revit trusts |
+| `GEOM_DELETE` | `07` (experimental) | row removed from the element table; other records left in place |
+| container integrity | `08` (RvtIO rewrite, no edit) | isolates the writer from the edits |
+| `GEOM_INSERT` and the shape-creating kinds (`EXTRUDE`, `LOFT`, `SWEEP`, `REVOLVE`, `WALL`, `SLAB`, `ROOF`, `SHELL`, `OPENING`, …) | NONE | RvtIO's public writer can only replace existing records, not add one |
+| `GEOM_LEVEL_SET` | NONE | RvtIO refuses ("duplicate headers": the level has several copies in the history) |
+| `GEOM_ROTATE`, `GEOM_MIRROR`, `GEOM_SCALE`, `GEOM_ARRAY`, fillet / chamfer / cut / join, retype, MEP / STR kinds | NONE | the transform / profile fields are not located yet; each stays `untested` in the control table |
 
 ## What is deliberately NOT here
 * **Insert** (adding a new element): RvtIO's public writer can only replace existing records; nothing on this stick tries it.

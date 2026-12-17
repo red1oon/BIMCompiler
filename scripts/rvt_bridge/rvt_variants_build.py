@@ -38,7 +38,13 @@ def main():
     def f05(d): return marks(start(), d, [{"elementId": 20375, "parameterId": -1001203, "value": "COL-1"}, {"elementId": 20376, "parameterId": -1001203, "value": "COL-2"}], out, "v5")
     def f06(d): return sh([sys.executable, os.path.join(here, "w_rvt_move_learn.py"), start(), "20847", "-0.6", "1.3", "0.0", os.path.join(out, "mv_v6"), "--build-only", d])[0] == 0
     only = os.environ.get("VARIANTS_ONLY", "").split(",") if os.environ.get("VARIANTS_ONLY") else None
-    for name, fn in (("02_moves_A_B_C_only", f02), ("03_controls_D_E_only", f03), ("04_window_marks_only", f04), ("05_column_marks_only", f05), ("06_wall_move_xy", f06)):
+    def f08(d):   # RvtIO save-as with NO edit, source and output in one folder: isolates the container writer from the edits
+        s0 = start(); tmp = os.path.join(work, "rt8.rvt"); ok = sh([os.path.join(here, "rvtio_nonet.sh"), "save-as", s0, tmp], {"RVTIO_NONET_LOG": os.path.join(out, "v8.strace")})[0] == 0 and os.path.exists(tmp)
+        if ok: shutil.copyfile(tmp, d)
+        return ok
+    def f09(d): return sh([sys.executable, os.path.join(here, "w_rvt_move_learn.py"), start(), "20848", "-0.4", "0.9", "0.5", os.path.join(out, "mv_v9"), "--build-only", d])[0] == 0
+    def f07(d): return sh([sys.executable, os.path.join(here, "w_rvt_delete.py"), start(), "20395", os.path.join(out, "del_v"), "--build-only", d])[0] == 0
+    for name, fn in (("02_moves_A_B_C_only", f02), ("03_controls_D_E_only", f03), ("04_window_marks_only", f04), ("05_column_marks_only", f05), ("06_wall_move_xy", f06), ("07_delete_probe_EXPERIMENTAL", f07), ("08_roundtrip_noedit_RvtIO_only", f08), ("09_wall_move_xyz", f09)):
         if only is None or name[:2] in only: step(name, fn)
     json.dump(res, open(os.path.join(out, "variants_" + ("_".join(only) if only else "all") + ".json"), "w"), indent=1); print("§RVT_VARIANTS_VERDICT", "PASS" if all(v == "PASS" for v in res.values()) else "FAIL", json.dumps(res)); return 0 if all(v == "PASS" for v in res.values()) else 1
 if __name__ == "__main__": sys.exit(main())
