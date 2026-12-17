@@ -9,7 +9,7 @@
 #   M5  every OTHER element's header bbox and parameters are unchanged (count differing = 0)
 #   RED  patch ONLY the channel-101 cache (leave channel 102): M4 must say the body did not move (or M1/M3 must differ) — a witness that cannot tell the two apart is not a witness.
 #   REFUSE (never a silent pass): element has more than one channel-102 record in the project block; layout not the measured one; no network proof; any reader fails.
-# usage: w_rvt_move.py SOURCE.rvt ELEMENT_ID DX_FT DY_FT OUTDIR [--red]      (counts / ids only; OUTDIR outside every repo; source and output are put in ONE folder)
+# usage: w_rvt_move.py SOURCE.rvt ELEMENT_ID DX_FT DY_FT OUTDIR [--red | --mode full|cache|body] [--build-only DST.rvt]   (cache = RED control; body = control with the header cache left old)      (counts / ids only; OUTDIR outside every repo; source and output are put in ONE folder)
 import sys, os, struct, glob, json, shutil, subprocess, importlib.util, re, collections
 here = os.path.dirname(os.path.abspath(__file__))
 def load(n):
@@ -35,9 +35,13 @@ def nonet(cmd, tag, out):
     n = sum(1 for l in open(tr) if re.search(r"\b(socket|connect|socketpair)\(", l)) if os.path.exists(tr) else -1
     return p.returncode, p.stdout + p.stderr, n
 def main():
-    a = [x for x in sys.argv[1:] if not x.startswith("--")]
+    argv = sys.argv[1:]; mode = "cache" if "--red" in argv else "full"; build_dst = None
+    for i_, x_ in enumerate(argv):
+        if x_ == "--mode": mode = argv[i_ + 1]
+        if x_ == "--build-only": build_dst = argv[i_ + 1]
+    a = [x for i_, x in enumerate(argv) if not x.startswith("--") and not (i_ > 0 and argv[i_ - 1] in ("--mode", "--build-only"))]
     if len(a) < 5: print("usage: w_rvt_move.py SOURCE.rvt ELEMENT_ID DX_FT DY_FT OUTDIR [--red]"); return 2
-    src0, eid, dx, dy, out = a[0], int(a[1]), float(a[2]), float(a[3]), a[4]; red = "--red" in sys.argv
+    src0, eid, dx, dy, out = a[0], int(a[1]), float(a[2]), float(a[3]), a[4]; red = mode == "cache"; body_only = mode == "body"
     if subprocess.run(["git", "-C", out if os.path.isdir(out) else os.path.dirname(out) or ".", "rev-parse", "--show-toplevel"], capture_output=True).returncode == 0: say("§RVT_MOVE_REFUSE OUTDIR inside a git repo"); return 3
     os.makedirs(out, exist_ok=True); work = os.path.join(out, "work"); shutil.rmtree(work, ignore_errors=True); os.makedirs(work)
     src = os.path.join(work, "src.rvt"); shutil.copyfile(src0, src); dst = os.path.join(work, "moved.rvt")
@@ -78,18 +82,37 @@ def main():
     ys = [q for q in range(0, len(body102) - 8) if abs(struct.unpack_from("<d", body102, q)[0] - cy) < 1e-9]
     say(f"§RVT_MOVE_M1 layout body102={s102} x_copies={len(xs)} y_copies={len(ys)} (layout is accepted when x and y copy counts are equal and >= 1)")
     if len(xs) < 1 or len(xs) != len(ys): say("§RVT_MOVE_VERDICT REFUSED reason=position_copies_not_found_or_unequal"); return 5
-    new101 = bytearray(body101); 
-    for k, d in ((0, dx), (3, dx), (1, dy), (4, dy)): struct.pack_into("<d", new101, 0x58 - 12 + 8 * k, bb[k] + d)
+    extras = []   # other framed records of the same owner (class 2111 geometry fragments, channel 103) that hold a copy of the position
+    for (n_, p_, s_) in found[102]:
+        if n_ == n102 and p_ != p102:
+            bd = bytearray(B[p_ + 16:p_ + 16 + s_]); ex_ = [q for q in range(0, len(bd) - 8) if abs(struct.unpack_from("<d", bd, q)[0] - cx) < 1e-9]; ey_ = [q for q in range(0, len(bd) - 8) if abs(struct.unpack_from("<d", bd, q)[0] - cy) < 1e-9]
+            if ex_ or ey_: extras.append((p_, s_, bd, ex_, ey_))
+    say(f"§RVT_MOVE_EXTRAS other_records_with_a_position_copy={len(extras)} copies(x,y)={[(len(e[3]), len(e[4])) for e in extras]}")
+    new101 = bytearray(body101)
+    if not body_only:   # mode body = control: body moved, header cache left at the OLD position
+        for k, d in ((0, dx), (3, dx), (1, dy), (4, dy)): struct.pack_into("<d", new101, 0x58 - 12 + 8 * k, bb[k] + d)
     new102 = bytearray(body102)
     if not red:
         for q in xs: struct.pack_into("<d", new102, q, cx + dx)
         for q in ys: struct.pack_into("<d", new102, q, cy + dy)
     open(os.path.join(work, "b101.bin"), "wb").write(new101); open(os.path.join(work, "b102.bin"), "wb").write(new102)
-    spec = {"edits": [{"partition": part, "channel": 101, "owner": eid, "block": 0, "bodyFile": os.path.join(work, "b101.bin")}, {"partition": part, "channel": 102, "owner": eid, "block": 0, "bodyFile": os.path.join(work, "b102.bin")}]}
-    json.dump(spec, open(os.path.join(work, "spec.json"), "w"))
-    rc, txt, net = nonet([os.path.join(os.path.expanduser("~/.dotnet"), "dotnet"), os.path.join(BIN, "rvtmove.dll"), src, dst, os.path.join(work, "spec.json")], "write", out)
+    ex_edits = []
+    for k_, (p_, s_, bd, ex_, ey_) in enumerate(extras):
+        if not red:
+            for q in ex_: struct.pack_into("<d", bd, q, cx + dx)
+            for q in ey_: struct.pack_into("<d", bd, q, cy + dy)
+        fn = os.path.join(work, f"bx{k_}.bin"); open(fn, "wb").write(bd); ex_edits.append(fn)
+    rc = 5
+    for ech in (103, 102):   # the channel of the extra record is not in the inflated stream: try 103 (geometry fragments), then 102; the writer refuses a channel that has no such record
+        spec = {"edits": [{"partition": part, "channel": 101, "owner": eid, "block": 0, "bodyFile": os.path.join(work, "b101.bin")}, {"partition": part, "channel": 102, "owner": eid, "block": 0, "bodyFile": os.path.join(work, "b102.bin")}] + [{"partition": part, "channel": ech, "owner": eid, "block": 0, "bodyFile": fn} for fn in ex_edits]}
+        json.dump(spec, open(os.path.join(work, "spec.json"), "w"))
+        rc, txt, net = nonet([os.path.join(os.path.expanduser("~/.dotnet"), "dotnet"), os.path.join(BIN, "rvtmove.dll"), src, dst, os.path.join(work, "spec.json")], "write", out)
+        say(f"§RVT_MOVE_CHANNEL extras_tried_as_channel={ech} rc={rc}")
+        if rc == 0 or not ex_edits: break
     say(f"§RVT_MOVE_WRITE rc={rc} network_syscalls={net} {txt.strip().splitlines()[-1][:160] if txt.strip() else ''}")
     if rc != 0 or net != 0 or not os.path.exists(dst): say("§RVT_MOVE_VERDICT " + ("INCONCLUSIVE reason=network_or_tool" if net != 0 else "REFUSED reason=writer_refused")); return 5
+    if build_dst:
+        shutil.copyfile(dst, build_dst); say(f"§RVT_MOVE_BUILT mode={mode} element_edit_written=1 output_sha256={__import__('hashlib').sha256(open(build_dst, 'rb').read()).hexdigest()[:12]} (judged by the caller's final gate; revit=not_opened)"); return 0
     ok = {}
     g = subprocess.run([sys.executable, "-I", os.path.join(here, "w_rvt_format_gate.py"), dst, os.path.join(out, "gate")], capture_output=True, text=True); gv = re.findall(r"§RVT_GATE_VERDICT (\w+)", g.stdout); ok["M2_gate"] = bool(gv and gv[-1] == "PASS"); say(f"§RVT_MOVE_M2 gate={gv[-1] if gv else None}")
     def elements(f):
@@ -108,7 +131,12 @@ def main():
     f102 = [(n, p, s) for n, b in B2.items() for ch, p, s in frames(b, eid) if ch == 102 and s == s102 and n == n102]
     nbody = B2[f102[0][0]][f102[0][1] + 16:f102[0][1] + 16 + s102] if f102 else None
     body_moved = nbody is not None and all(abs(struct.unpack_from("<d", nbody, q)[0] - (cx + dx)) < 1e-9 for q in xs) and all(abs(struct.unpack_from("<d", nbody, q)[0] - (cy + dy)) < 1e-9 for q in ys)
-    ok["M4_body_coordinates"] = body_moved; say(f"§RVT_MOVE_M4 channel-102 coordinate copies equal the new position={body_moved} (RED expects False)")
+    for p_, s_, bd, ex_, ey_ in extras:
+        fx = [(n, pp, ss) for n, b in B2.items() for ch, pp, ss in frames(b, eid) if ch == 102 and ss == s_ and n == n102]
+        nb_ = [B2[n][pp + 16:pp + 16 + ss] for n, pp, ss in fx]
+        okx = any(all(abs(struct.unpack_from("<d", nb, q)[0] - (cx + dx)) < 1e-9 for q in ex_) and all(abs(struct.unpack_from("<d", nb, q)[0] - (cy + dy)) < 1e-9 for q in ey_) for nb in nb_)
+        body_moved = body_moved and okx
+    ok["M4_body_coordinates"] = body_moved; say(f"§RVT_MOVE_M4 channel-102 coordinate copies equal the new position={body_moved} (all records of the owner; RED expects False)")
     # M5 all other elements unchanged (reader level): parameters + class
     diff = [i for i in E0 if i != eid and (i not in E1 or json.dumps(E0[i]["parameters"], sort_keys=True) != json.dumps(E1[i]["parameters"], sort_keys=True))]
     ok["M5_others_unchanged"] = not diff and set(E0) == set(E1); say(f"§RVT_MOVE_M5 elements={len(E0)}/{len(E1)} others_with_changed_parameters={len(diff)}")

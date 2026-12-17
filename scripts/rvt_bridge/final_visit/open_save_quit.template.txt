@@ -1,0 +1,12 @@
+' ⚠ DO NOT REMOVE — Revit journal replay TEMPLATE for the final visit (bim-compiler prompts/RVT_LANE.md §RVT-FINAL-TEST). Built from the commands in Revit 2026.1's own journal.0037 of 2026-12-17.
+' Replace {OPEN} (file to open) and {SAVEAS} (new file; delete the two SaveAs lines for an OPEN-ONLY run). Run:  "<Revit.exe>" "<this journal>"
+' UNTESTED as a replay: if Revit stops on a dialog for > 3 minutes, close only the Revit process you started and fall back to the manual clicks in the README.
+Dim Jrn
+Set Jrn = CrsJournalScript
+ Jrn.Command "Internal"  , "Open an existing project , ID_REVIT_FILE_OPEN"
+ Jrn.Data  _
+          "File Name"  , "IDOK" , "{OPEN}"
+ Jrn.Command "Ribbon"  , "Save the active project with a new name , ID_REVIT_FILE_SAVE_AS"
+ Jrn.Data  _
+          "File Name"  , "IDOK" , "{SAVEAS}"
+ Jrn.Command "Internal"  , "Quit the application; prompts to save projects , ID_APP_EXIT"
