@@ -1,0 +1,8 @@
+{"source": "TRANSCRIBED from the visit-3 probe read of 2026-12-17 (session log, RVT_LANE.md 'VISIT 3 RESULTS READ'); USB unplugged when the film was built. Re-run figures.py on the probe folder to replace this file.",
+ "marks": [{"id":20898,"before":"93","after":"FIN-1"},{"id":59416,"before":"1","after":"FIN-2"},{"id":60297,"before":"2","after":"FIN-3"},{"id":61178,"before":"3","after":"FIN-4"},{"id":62059,"before":"4","after":"FIN-5"},{"id":62940,"before":"5","after":"FIN-6"}],
+ "marks_kept": 6, "marks_written": 6,
+ "cols_moved": [{"id":20381,"dx":2.0,"dy":-1.5},{"id":20386,"dx":-3.25,"dy":0.5},{"id":20392,"dx":0.75,"dy":4.0},{"id":20393,"dx":1.4,"dy":0.9}],
+ "cols_bbox_stale": 4, "deleted": [20395], "count_before": 754, "count_after": 753,
+ "retype": [{"id":20810,"before":"3 x 8","after":"3 x 8 2 Hour"}],
+ "walls": [{"id":20847,"bbox_followed":true},{"id":20848,"bbox_followed":true}],
+ "revit": "2026 26.1.0.35"}
