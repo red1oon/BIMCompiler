@@ -7,7 +7,7 @@
 | card | on screen | voice | row |
 |---|---|---|---|
 | title | big "CH  REVIT REUSE" | "Revit reuse." | R |
-| SpaceX | the owner's recording of both boosters reused (`SPACEX=<file>`; owner supplied https://www.youtube.com/shorts/7EhjnDBlvqs 2026-12-17 = "The Hardest Catch in Spaceflight", Space.Agency, 13 s portrait; kept in `~/Videos/Revit_Reuse_sources/`, NEVER git. Owner, verbatim: *"there is credit display on this recording so we allow it under fair reuse for parody and non commercial promotion"*; the card carries the clip's credit line + that note; clip muted) | none (clip muted) | R |
+| SpaceX | the owner's recording of both boosters reused (`SPACEX=<file>`; owner supplied https://www.youtube.com/shorts/7EhjnDBlvqs 2026-12-17 = "The Hardest Catch in Spaceflight", Space.Agency, 13 s portrait; kept in `~/Videos/Revit_Reuse_sources/`, NEVER git. Owner, verbatim: *"there is credit display on this recording so we allow it under fair reuse for parody and non commercial promotion"*; the card carries the clip's credit line + that note; clip's own sound kept from v2 — owner: *"Why mute the amazing background sound effect?"*) | none (clip's own sound kept from v2 — owner: *"Why mute the amazing background sound effect?"*) | R |
 | line | "We can now work on a Revit file and write back to a Revit file." EXACT | same, exact | R |
 | open | pill Open · guide `workspace-open.png` | "Open the file." | G |
 | move | pill Move · guide `move-gizmo.png` · "4 of 4 columns: Revit reads the new place" | "Move a column." | G S |
@@ -22,3 +22,6 @@ Build: `figures.py` → `voice.py` (copied reference `scripts/film_cutting_bloat
 
 ## BUILD RESULT v1 (2026-12-17)
 `~/Videos/Revit_Reuse_EN_v1_2026-12-17.mp4` (+ `_phone`), 48.8 s, 10 cards + the clip. Builder `scripts/film_revit_reuse/` (`figures.py` → `voice.py` → `SPACEX=<clip> python3 build.py <work> <out>`), log `build.log` (§EXACT, §CARD, §SPACEX, §FILM). Checks run: decode errors 0 · black segments 0 · contact sheet read by me (two defects found and fixed: right-hand captions clipped, clip note unreadable under the clip). **Open:** `figures.json` is TRANSCRIBED (USB unplugged at build): re-run `figures.py` on the visit-3 probe folder when the stick is back; no whole-film ASR pass yet; the act snips are cards + guide screenshots, no live recording (owner's brief).
+
+## v2 (2026-12-17, owner's two asks)
+(1) The clip's OWN sound is back (v1 muted it for no good reason). (2) Two narrative cards before the last card, owner's words lightly tidied: *"This quick turnaround is still being tested. It will save time on a quick handoff from Revit to BIM-OOTB, traversing 2D, 3D, 4D, 5D, 6D and 7D features, with integration to ERP."* · *"The Modeller is also built to do quick, smart edits, and hand them back to Revit."* (card 'into' 15.2 s with the six D chips, card 'back' 5.7 s). `~/Videos/Revit_Reuse_EN_v2_2026-12-17.mp4` (+ `_phone`), 69.7 s, 12 cards + clip; decode errors 0; audio inside the clip window measured (mean -15.6 dB, so the sound is in the file). v1 kept.

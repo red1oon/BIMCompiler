@@ -58,6 +58,15 @@ cards['delete'] = act('ACT 4 · DELETE', 'Delete', f'Revit opens it: the element
 cards['retype'] = act('ACT 5 · RETYPE', 'Retype', 'the new type took effect in Revit', 'palette', drawn=retype_art, source=SRC)
 cards['wall'] = act('ACT 6 · WALL', 'Walls', 'location and box both follow in Revit', 'gridmove', shot='gridstretch-after.png', source='Modeller guide screenshot · ' + SRC)
 cards['save'] = act('ACT 7 · SAVE', 'Save', 'Export ▸ "Save back to Revit (trial)…"', 'export', shot='first-steps-step9-save-button.png', source='Modeller guide screenshot')
+im, d = base('HANDOFF · IN'); y = 190
+for ln in textwrap.wrap('This quick turnaround is still being tested. It will save time on a quick handoff from Revit to BIM-OOTB,', 44): d.text((VW // 2, y), ln, font=SB(56), fill=OFFW, anchor='ma'); y += 76
+d.text((VW // 2, 420), 'traversing', font=S(40), fill=GREY, anchor='ma'); x0 = 330
+for k, lab in enumerate(['2D', '3D', '4D', '5D', '6D', '7D']):
+    X = x0 + k * 220; d.rounded_rectangle([X, 500, X + 180, 620], 24, fill=(24, 31, 45), outline=AMBER, width=4); d.text((X + 90, 560), lab, font=SB(64), fill=AMBER, anchor='mm')
+d.text((VW // 2, 720), 'features, with integration to ERP', font=SB(52), fill=OFFW, anchor='ma'); cards['into'] = im
+im, d = base('HANDOFF · BACK'); y = 330
+for ln in textwrap.wrap('The Modeller is also built to do quick, smart edits, and hand them back to Revit.', 32): d.text((VW // 2, y), ln, font=SB(84), fill=OFFW, anchor='ma'); y += 112
+cards['back'] = im
 im, d = base('ALPHA · PROOF OF CONCEPT'); d.text((VW // 2, 200), 'ALPHA — PROOF OF CONCEPT', font=SB(60), fill=AMBER, anchor='ma')
 LAST = 'AFAIK, we are the first to write back well'
 d.text((VW // 2, 320), LAST, font=SB(78), fill=OFFW, anchor='ma')
@@ -77,8 +86,8 @@ for i, c in enumerate(CUES):
     v = VI.get(str(i)); dur = max(MINHOLD, (v['dur'] if v else 0) + VLEAD + VTAIL); seg = f'{W}/seg/{i:02d}_{c["id"]}.mp4'
     a = ['-loop', '1', '-framerate', str(FPS), '-t', f'{dur:.3f}', '-i', f'{W}/cards/{c["id"]}.png']
     if v: a += ['-i', v['wav'], '-filter_complex', f'[1:a]adelay={int(VLEAD*1000)}|{int(VLEAD*1000)},apad[a]', '-map', '0:v', '-map', '[a]']
-    else: a += ['-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-map', '0:v', '-map', '1:a']
-    enc(a + ['-t', f'{dur:.3f}', '-vf', 'format=yuv420p', '-c:v', 'libx264', '-crf', '20', '-r', str(FPS), '-c:a', 'aac', '-ar', '24000', '-ac', '1'], seg); segs.append(seg)
+    else: a += ['-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-map', '0:v', '-map', '1:a']
+    enc(a + ['-t', f'{dur:.3f}', '-vf', 'format=yuv420p', '-c:v', 'libx264', '-crf', '20', '-r', str(FPS), '-c:a', 'aac', '-ar', '44100', '-ac', '2'], seg); segs.append(seg)
     log(f'§CARD {i} {c["id"]} start={t:.2f} dur={dur:.2f} voice={"%.2f" % v["dur"] if v else "none"}'); t += dur
     if c['id'] == 'title' and os.environ.get('SPACEX'):
         sx = f'{W}/seg/00b_spacex.mp4'; CR = os.environ.get('SPACEX_CREDIT', 'Clip: "The Hardest Catch in Spaceflight" · Space.Agency (YouTube)')
@@ -86,9 +95,9 @@ for i, c in enumerate(CUES):
         od.text((80, 56), 'REUSE', font=SB(30), fill=CORAL); od.text((60, 380), 'Both parts', font=SB(72), fill=OFFW); od.text((60, 470), 'come back.', font=SB(72), fill=AMBER)
         y_ = VH - 250
         for ln_ in textwrap.wrap(CR, 36) + [''] + textwrap.wrap('Shown as parody and non-commercial promotion; the credit is in the recording itself.', 40): od.text((60, y_), ln_, font=S(24), fill=OFFW if y_ < VH - 150 else GREY); y_ += 32; ov.save(f'{W}/cards/spacex_overlay.png')
-        enc(['-i', os.environ['SPACEX'], '-i', f'{W}/cards/spacex_overlay.png', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-filter_complex',
+        enc(['-i', os.environ['SPACEX'], '-i', f'{W}/cards/spacex_overlay.png', '-filter_complex',
              f'[0:v]split[a][b];[a]scale={VW}:{VH}:force_original_aspect_ratio=increase,crop={VW}:{VH},boxblur=40:8,eq=brightness=-0.25[bg];[b]scale=-2:{VH}[fg];[bg][fg]overlay=(W-w)/2:0[m];[m][1:v]overlay=0:0,fps={FPS},format=yuv420p[v]',
-             '-map', '[v]', '-map', '2:a', '-shortest', '-c:v', 'libx264', '-crf', '20', '-c:a', 'aac', '-ar', '24000', '-ac', '1'], sx); segs.append(sx); log('§SPACEX included (clip muted, own credit line + parody/non-commercial note added)')
+             '-map', '[v]', '-map', '0:a', '-shortest', '-c:v', 'libx264', '-crf', '20', '-c:a', 'aac', '-ar', '44100', '-ac', '2'], sx); segs.append(sx); log('§SPACEX included (clip own sound kept, own credit line + parody/non-commercial note added)')
 if not os.environ.get('SPACEX'): log('§SPACEX NOT INCLUDED — clip not supplied (set SPACEX=<file>); the film builds without it')
 open(f'{W}/seg/list.txt', 'w').write(''.join(f"file '{s}'\n" for s in segs))
 enc(['-f', 'concat', '-safe', '0', '-i', f'{W}/seg/list.txt', '-c', 'copy'], OUT)
