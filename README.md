@@ -1,108 +1,46 @@
-> **This repo is the compiler backend, giving way to a PWA now active at → [bim-ootb](https://github.com/red1oon/bim-ootb)**
+> **The main gate is [bim-ootb](https://github.com/red1oon/bim-ootb)** — the browser product (viewer, modeller, ERP, the Revit connector). **This repo is where it was born, and where it is specified, witnessed and documented.**
 
 <div align="center">
 
 # BIM Intent Compiler
 
 **[Construction is manufacturing. A building IS its Bill of Materials.](https://red1oon.github.io/BIMCompiler/)**
-**BIM and ERP on one substrate — [a signed operation log, folded in the browser](https://red1oon.github.io/BIMCompiler/OpLogERP/).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![BIM OOTB](https://img.shields.io/badge/BIM_OOTB-Browser_Native-4fc3f7.svg)](#bim-ootb--browser-native-bim-viewer)
-[![Op-Log ERP](https://img.shields.io/badge/Op--Log_ERP-Browser_Native-9c6ade.svg)](#op-log-erp--browser-native-erp-engine)
+[![Main gate: bim-ootb](https://img.shields.io/badge/Main_gate-bim--ootb-4fc3f7.svg)](https://github.com/red1oon/bim-ootb)
 [![Java 17+](https://img.shields.io/badge/Java-17+-orange.svg)](https://openjdk.org/)
 [![SQLite](https://img.shields.io/badge/Database-SQLite-003B57.svg)](https://www.sqlite.org/)
 [![Tests](https://img.shields.io/badge/Tests-382_PASS_%2F_94_intentional_RED-brightgreen.svg)](#project-stats)
 [![Docs](https://img.shields.io/badge/Docs-78_pages-8CA1AF.svg)](https://red1oon.github.io/BIMCompiler/)
 
-### [Try It Live — drop IFC or OBJ in your browser, zero install](https://objectstorage.ap-kulai-2.oraclecloud.com/n/ax3cp6tzwuy2/b/bim-ootb-live/o/index.html)
-
-### [▶ Watch the film — BIM and ERP, one engine](https://youtu.be/hnLYNcRihzs) · [Explore the ERP engine as data — Glassbowl](https://red1oon.github.io/BIMCompiler/glassbowl.html)
+### [▶ Open the app — bim-ootb (zero install)](https://red1oon.github.io/bim-ootb/) · [Read the docs](https://red1oon.github.io/BIMCompiler/) · [Watch the film](https://youtu.be/hnLYNcRihzs)
 
 </div>
 
 ---
 
-<img align="right" src="docs/assets/images/GeneralTall.png" alt="Multi-storey building compiled from BOM — 6 disciplines colour-coded in Blender/Bonsai viewport" width="260">
+## What this repo is now
 
-What started as a deterministic BIM compiler has grown into something bigger. The compiler still proves every output through 6 mathematical gates — but the project's centre of gravity has shifted to the browser, where anyone with a phone can open a building model, run clash detection, and share findings on WhatsApp. No install. No server. No login.
+The project started here as a deterministic Java compiler: IFC in, Bill of Materials out, six mathematical gates to prove every output. In 2026 the browser framework in **bim-ootb** replaced it as the main line, and this repo settled into four jobs:
 
-**Three threads, one engine:**
-1. **BIM OOTB** — Browser-native BIM viewer and collaboration tool. Drop any 3D file (IFC, OBJ, DAE, GLB, FBX, STL). Get storey filtering, discipline toggles, clash detection, 5D costing, 2D floor plans, walk mode with GPS, and site camera — all from a single HTML page and a SQLite database.
-2. **BIM Intent Compiler** — Deterministic spatial compilation pipeline. 48K elements to 700 BOM lines. 6 mathematical gates prove every output. ERP-native data model.
-3. **Op-Log ERP** — A browser-native ERP kernel forked from the iDempiere lineage (Compiere → ADempiere → iDempiere). State is a deterministic fold over a signed operation log; iDempiere's Application Dictionary (≈925 tables) is re-expressed as five relations plus verbs, so the *same* operation log that drives the BIM model also folds a building into a procurement order. A proven kernel and architecture, not a shipped product.
-
-The [film](https://youtu.be/hnLYNcRihzs) shows the two halves as one.
-
-| | |
-|:---|:---|
-| **35 buildings** compiled (126K elements largest) | **~1.08M lines** of JS + HTML in ~3,480 files, tests and witnesses included (measured 2026-11-18) |
-| **1M elements** federated in browser | **6 mathematical gates** prove every output |
-| **Multi-format import** — IFC, OBJ, DAE, GLB, FBX, STL | **Auto-classifies** mesh names to IFC schema |
-| **Clash detection** — R-tree spatial index, per-pair analysis | **18 languages** — localized from day one |
-| **Zero infrastructure** — no server, no API, no account | **Works offline** — service worker + IndexedDB |
-
-<br clear="right"/>
-
----
-
-## Our role — a BIM data-first value model in a fragmented field
-
-BIM work is spread over many tools, and the hand-offs between them lose data: the authoring tool, the IFC export, the checker, the 4D planner, the estimator, the ERP. Each hop copies facts, drops some, and nobody can say which copy is right. This project's role is the **data layer that sits across those tools**: one kernel (a SQLite file per building, plus the signed operation log) that holds *identity, ownership and derived mirrors* — and a way to prove its copy equals the source.
-
-**The model, in four lines** (full design: [`prompts/RVT_FIELDSET.md`](prompts/RVT_FIELDSET.md) Part B):
-1. **One parent per building** — the authoring file the user holds (`.rvt` for a Revit building, the IFC for an IFC-only one). Our model is its **twin**, judged by *parity against the source* — the same discipline that pairs our ERP kernel to legacy iDempiere. A difference is fixed on our side, never excused.
-2. **One owner per field** — **R** the authoring file, **O** our overlay (what the source has no field for: 4D dates, 5D build-ups, site notes, ERP links), **E** the ERP (prices, orders), **M** a stamped, regenerated mirror. A fact is entered once, in its owner.
-3. **Other tools are parents or consumers per field, not rivals** — Solibri and Navisworks consume a derived model and return issues (BCF); Synchro is the natural parent of 4D dates when a user plans there; Bentley's own authoring files are the parent of Bentley buildings. They are reached through open lanes first: IFC, BCF, IDS, DXF, schedule tables.
-4. **Value chain across the Ds to the ERP without redundancy** — 2D drawings and 3D geometry derive from the parent; 4D time, 5D cost and 6D/7D asset facts hang on the same element key; the ERP links by that key ([Project Order](docs/4D5DAnalysis.md), [Op-Log ERP](#op-log-erp--browser-native-erp-engine)).
-
-### What the `.rvt` mapping adds over using IFC alone
-
-Measured on the public MIT sample `2024_Core_Interior` (Revit 2026.1 as the reader of our written files; counts only, no private models):
-
-| | IFC only | With the `.rvt` mapping |
+| Role | Where | State |
 |:---|:---|:---|
-| **Rooms** | present only if the exporter's "rooms" setting is on; some exports duplicate spaces | the 116 rooms are read from the `.rvt` itself; injecting them into the model with the `.rvt` winning over the IFC is the next build |
-| **Family parameters** (frame, rail, panel widths, switches) | dropped by the export | read on **65 of 65 doors and 83 of 83 windows** |
-| **Identity** | a GlobalId per element | keyed on the Revit UniqueId so every edit and mirror lands on one element (the per-class coverage count is the next witness) |
-| **Parity** | "the export looks right" | per-class counts against the source file (the fidelity measure is specified) and a catalogue of what the IFC export loses (the generator is the next build) |
-| **Direction** | one way (out) | **back in**, to the user's own local copy. Read back by Revit 2026.1: window Marks (6 of 6 kept after Revit's own re-save), column and wall position, delete, type swap. Checked by independent readers only, not yet opened in Revit: Comments on windows, walls and doors, door Mark |
-| **Validation** | none after export | independent readers, a six-layer format gate, "nothing else changed", then Revit itself opens the copy |
-| **Where light work happens** | needs a Revit seat | designed: capture on a phone or another device, relay a small signed change file, the licensed desktop applies it to a local copy — nothing is uploaded (the change-file and relay pieces exist; the device path for `.rvt` is not wired yet) |
+| **Documentation site** — 78 pages with search | [`docs/`](docs/) → [red1oon.github.io/BIMCompiler](https://red1oon.github.io/BIMCompiler/) | active; published only through `scripts/safe_gh_deploy.sh` |
+| **Specification base** — the living lane specs the product is built against (BIM, ERP parity, Modeller, 4D/5D, the Revit connector) | [`prompts/`](prompts/) | active |
+| **Witness and oracle base** — a claim here is a script you can run: the parity runner against legacy iDempiere, the Revit file readers and writers, the proofs and POCs | [`scripts/`](scripts/), `build/` | active |
+| **The original compiler** — extract, classify, compile, six gates; the reference implementation of the BOM algebra and the Rosetta Stone proofs | `DAGCompiler/`, `IFCtoBOM/`, `BIM_COBOL/`, `BIMEyes/`, `orm-core/` | kept as reference: the pipeline last changed 2026-10-17, the other modules earlier; **not on the browser path** |
 
-**What it does not do (stated plainly):** Revit remains where elements are *created* and designed; we maintain and interoperate. It is an **alpha proof of concept** on one public sample: not every edit kind is written (creating elements is out of scope), rooms and some door data go through our overlay because the write engine does not support those classes, and the Revit-side proof of the latest position fix is still to be done. The `.rvt` held no construction schedule or cost in the files we checked, so 4D and 5D data come from our overlay, not from Revit. Writing a Revit file needs the user's own licence; the legal basis for the interoperability work (US) and its limits are in the [Modeller guide](docs/ModellerGuide.md). Revit and Autodesk are trademarks of Autodesk; this project is independent and not affiliated. As far as we know, we are the first open-source (FOSS) project to write back to a Revit file this way — credit to the open work it stands on: RvtIO (MIT), rvt-rs (Apache-2.0) and reviter.
+Also here: append-only SQL [`migration/`](migration/) scripts and the product catalogue in `library/`. `deploy/dev/` holds reader copies that are refreshed **from bim-ootb** (the source since 2026-10-23) for the oracles and tests; it is not the product. Large building databases are not in git; they are distributed through object storage.
 
----
+## The higher picture, in short
 
-## BIM OOTB — Browser-Native BIM Viewer
-
-The pivot to browser happened at session S195. The Blender/Bonsai desktop pipeline was proven and working — but it needed Python, Blender, and a desktop machine. The question was: *what if the same data could stream directly in a browser?*
-
-The answer turned out to be yes. A single `index.html`, a SQLite database loaded via WebAssembly, and Three.js for rendering. The same geometry hashing and spatial ordering that made the Blender pipeline fast translates directly to the browser. Today BIM OOTB is a complete site-to-office collaboration tool:
-
-- **3D viewer** — stream building geometry from SQLite BLOBs via sql.js WASM + Three.js
-- **Clash detection** — R-tree spatial index, discipline matrix, severity classification, HTML reports with Chart.js
-- **2D floor plans** — dynamic section cuts, grid overlays, dimension chains, DXF export
-- **Walk mode** — GPS blue dot, compass orientation, step detection, wall X-ray
-- **Site camera** — snap photos with BIM overlay, GPS coordinates, share via WhatsApp/Email
-- **Multi-format import** — drop IFC, OBJ, DAE, GLB, FBX, or STL; auto-classify to IFC schema
-- **Offline-capable** — service worker caches all JS/WASM; buildings cached in IndexedDB
-- **18 languages** — iDempiere-style `_TRL` locale system
-- **4D/5D analytics** — schedule, cost, discipline breakdown (9 charts matching Excel output)
-- **Talk to it** — typed or spoken questions in **Find › Ask** with spoken one-sentence answers; say a storey to hear its cost, *send to ERP* + *yes* to make a Project Order. No AI model, no server, speech recognised on the device — [the guide](https://red1oon.github.io/BIMCompiler/NLGuide/)
-
-**No server. No database server. No API. No account. No install.**
-One HTML page. One SQLite file. One browser tab.
-
-```
-https://objectstorage.ap-kulai-2.oraclecloud.com/n/ax3cp6tzwuy2/b/bim-ootb-live/o/index.html
-```
+BIM data lives in many tools and every hand-off loses some of it. The role of this project is the **data layer across them**: a building held once, owned once, and proven equal to its source — **one parent per building** (the authoring file), **one owner per field**, our copy a **twin** judged by parity exactly as our ERP kernel is judged against legacy iDempiere. Revit creates; we maintain and interoperate. The easy-read version, with what the `.rvt` mapping adds over IFC alone, is in the [**bim-ootb README**](https://github.com/red1oon/bim-ootb#the-higher-picture--a-bim-data-first-value-model); the full design (fields, owners, validation ladder, Solibri / Navisworks / Synchro / Bentley as parents or consumers) is [`prompts/RVT_FIELDSET.md`](prompts/RVT_FIELDSET.md).
 
 ---
 
 ## BIM Intent Compiler — Deterministic Pipeline
 
-The original compiler remains the backbone for verified BIM data production:
+The original compiler, kept as the reference implementation (it is not on the browser path; the pipeline last changed 2026-10-17):
 
 ```
 IFC file → extract → classify.yaml → IFCtoBOM → BOM.db → compile → output.db → gates
@@ -138,20 +76,15 @@ lifecycle (7D), and safety plans (8D) from the same compiled database. 37 buildi
 
 ---
 
-## Op-Log ERP — Browser-Native ERP Engine
+## Parity with legacy iDempiere — where the ERP is proven
 
-A companion line of work forks the iDempiere lineage into the browser. State is a *deterministic fold over an append-only, signed operation log* — a fact is computed by replaying the log, never stored as a guarded scalar — so an accounting kernel runs serverless, over SQLite, and keeps working while offline.
+The ERP kernel itself (a deterministic fold over a signed operation log) lives in **bim-ootb**. What lives **here** is the evidence that it matches the real thing:
 
 - **AD → five relations** — iDempiere's Application Dictionary (≈925 tables) reduces to *documents, lines, journal, containers, items* plus a small verb set, validated by diffing the kernel's projection against iDempiere's executed records (the GardenWorld dataset).
-- **Parity runner** — `scripts/bridge/run_all.sh` submits the same scenarios to a live legacy iDempiere and to the kernel and compares documents, books, stock, cost and refusals; every difference is a numbered finding fixed on the kernel side. It needs a legacy iDempiere to compare against (a local pilot with the GardenWorld seed today). Method: [Legacy-as-Oracle Adapter](https://red1oon.github.io/BIMCompiler/LegacyOracleAdapterSpec/); where it sits: [Strategic Positioning](https://red1oon.github.io/BIMCompiler/StrategicIndustryPositioning/).
-- **Lenses over the one log** — a uniCenta-style [till and kitchen screen](https://red1oon.github.io/BIMCompiler/TillUserGuide/), Kanban, Chat, Pivot, the Teams overlay, Tenancy and Warehouse Walk all read the same signed log; [the table of lenses](https://red1oon.github.io/BIMCompiler/ERPUserGuide/#other-views-of-the-same-log-the-lens-family) says which are shipped and which are concept demos.
-- **One substrate** — the same operation log drives the BIM model; a building folds into a Project Order through the same kernel.
-- **Talk in the help panel** — the ERP's How To panel narrows as you type, lights the answer's menu row, offers its links as buttons and answers out loud; `#number` or spoken *number* + digits opens a record of any window ([the guide](https://red1oon.github.io/BIMCompiler/NLGuide/#talk-in-the-erps-own-help-panel-no-extra-tab))
-- **Witnessed, not asserted** — op-group atomicity, period-close checkpointing (compaction as balance-carried-forward), and a single compare-and-set class for the one shared resource are proven by `§`-tagged POCs (`scripts/poc_showstopper.js`, `poc_volume.js`, `diff_oracle.js`).
+- **Parity runner** — `scripts/bridge/run_all.sh` submits the same scenarios to a live legacy iDempiere and to the kernel and compares documents, books, stock, cost and refusals; every difference is a numbered finding fixed on the kernel side. It needs a legacy iDempiere to compare against (a local one is enough).
+- **Witnessed, not asserted** — op-group atomicity, period-close checkpointing and a single compare-and-set class for the one shared resource are proven by `§`-tagged POCs (`scripts/poc_showstopper.js`, `poc_volume.js`, `diff_oracle.js`).
 
-This is a proven kernel and architecture, not a finished ERP. The constituent techniques are established — event sourcing / Datomic, hash-chained ledgers / QLDB / immudb, single-writer-at-the-edge / Durable Objects, local-first / CRDT — and the contribution is their composition under ERP semantics together with the BIM↔ERP unification. No head-to-head benchmark against iDempiere is claimed. Parity with legacy iDempiere is measured scenario by scenario against a live instance (25 of 25 shop-day scenarios, 19 of 34 document tables with a compared scenario, as of 2026-10-12) and has to be re-run per iDempiere version — see [how closely the kernel matches](https://red1oon.github.io/BIMCompiler/FeatureComparison/#how-closely-the-kernel-matches-legacy-idempiere).
-
-**Read** the [technical abstract](https://red1oon.github.io/BIMCompiler/OpLogERP/) · **explore** the [engine as data — Glassbowl](https://red1oon.github.io/BIMCompiler/glassbowl.html) · **specs:** [AD-in-Browser](https://red1oon.github.io/BIMCompiler/ERP/), [The Holy Grail](https://red1oon.github.io/BIMCompiler/HolyGrail/), [Distributed ERP](https://red1oon.github.io/BIMCompiler/DistributedERP/).
+Read the [technical abstract](https://red1oon.github.io/BIMCompiler/OpLogERP/) · explore the [engine as data — Glassbowl](https://red1oon.github.io/BIMCompiler/glassbowl.html) · specs: [AD-in-Browser](https://red1oon.github.io/BIMCompiler/ERP/). This is a proven kernel and architecture, not a finished ERP.
 
 ---
 
@@ -159,12 +92,11 @@ This is a proven kernel and architecture, not a finished ERP. The constituent te
 
 | Link | What |
 |:---|:---|
-| [BIM OOTB viewer](https://objectstorage.ap-kulai-2.oraclecloud.com/n/ax3cp6tzwuy2/b/bim-ootb-live/o/index.html) | Drop IFC/OBJ in the browser, zero install |
+| [bim-ootb — the app](https://red1oon.github.io/bim-ootb/) · [source](https://github.com/red1oon/bim-ootb) | The main gate: viewer, modeller, ERP, zero install |
+| [Documentation](https://red1oon.github.io/BIMCompiler/) | 78 pages, full-text search |
 | [Glassbowl](https://red1oon.github.io/BIMCompiler/glassbowl.html) | The ERP engine rendered from its own data |
 | [Op-Log ERP abstract](https://red1oon.github.io/BIMCompiler/OpLogERP/) | The fold-over-a-signed-log engine, technical |
-| [Documentation](https://red1oon.github.io/BIMCompiler/) | 78 pages, full-text search |
 | [The film](https://youtu.be/hnLYNcRihzs) | BIM and ERP, one engine |
-| [Viewer source (bim-ootb)](https://github.com/red1oon/bim-ootb) | The browser viewer code repository |
 | [Pair-programming walkthrough](https://youtu.be/bOcwiILBVUE) | How the Creator pairs with Claude |
 
 ## Quick Start
@@ -188,7 +120,7 @@ mvn compile -q                                        # Compile all modules
 
 **https://red1oon.github.io/BIMCompiler/**
 
-73 pages with full-text search, dark mode, and sidebar navigation. Live demos and the film are in [Live & Online](#live--online) above.
+78 pages with full-text search, dark mode, and sidebar navigation. Live demos and the film are in [Live & Online](#live--online) above.
 
 Where to start: the [User Guide](https://red1oon.github.io/BIMCompiler/USER_GUIDE/) for everyone; the [Fast Script Guide](https://red1oon.github.io/BIMCompiler/FastScriptGuide/) to drive the apps from the command line or with an AI; the [Migration User Guide](https://red1oon.github.io/BIMCompiler/MigrationGuide/) to move a company in from Odoo, Business Central or SAP Business One; the [Developer Guide](https://red1oon.github.io/BIMCompiler/DeveloperGuide/) to read or change the code.
 
@@ -196,22 +128,20 @@ Where to start: the [User Guide](https://red1oon.github.io/BIMCompiler/USER_GUID
 
 ```
 bim-compiler/
-├── deploy/
-│   ├── dev/               # BIM OOTB working copy (53 JS + 6 HTML modules)
-│   ├── live/              # Production snapshot (promoted from dev)
-│   └── buildings/         # Per-building SQLite databases
-├── DAGCompiler/           # 11-stage compilation pipeline (G1-G6 gates; steps numbered 1-12, Step 3 retired)
-├── BIM_COBOL/             # 77 domain verbs, witness engine
-├── BIMEyes/               # Geometric comprehension: 28 shape proofs
-├── IFCtoBOM/              # IFC extraction → BOM database pipeline
-├── BonsaiBIMDesigner/     # GUI server + validation (TCP :9876)
-├── BIMBackOffice/         # ERP reporting + portfolio (HTTP :9877)
-├── orm-core/              # Base ORM, BIMLogger, shared utilities
-├── library/               # SQLite databases (product catalog, BOMs)
+├── docs/                  # the documentation site source (78 pages in the nav)
+├── prompts/               # the living specs and lane documents (the specification base)
+├── scripts/               # witnesses, oracles, POCs, tools: parity runner (bridge/), Revit file bridge (rvt_bridge/), film builders
+├── build/                 # run outputs and the GardenWorld oracle (ad_full.db)
 ├── migration/             # SQL migration scripts (append-only)
-├── scripts/               # Build, test, docs, audit — and the op-log ERP POCs (poc_*.js, erp_kernel.js)
-├── build/erp/             # Glassbowl (engine-as-data explorer) + GardenWorld oracle (ad_full.db)
-└── docs/                  # docs site source (78 pages in the nav)
+├── library/               # SQLite databases (product catalog, BOMs)
+├── deploy/dev/            # reader copies refreshed FROM bim-ootb, for oracles and tests (not the product)
+├── DAGCompiler/           # the original compiler: 11-stage pipeline (G1-G6 gates)
+├── IFCtoBOM/              # IFC extraction → BOM database
+├── BIM_COBOL/             # 77 domain verbs, witness engine
+├── BIMEyes/               # geometric comprehension: 28 shape proofs
+├── BonsaiBIMDesigner/     # earlier GUI server + validation (TCP :9876)
+├── BIMBackOffice/         # earlier ERP reporting + portfolio (HTTP :9877)
+└── orm-core/              # base ORM, BIMLogger, shared utilities
 ```
 
 ## About
@@ -226,7 +156,7 @@ Led [ADempiere](https://www.adempierebr.com/User:Red1) (2006), paved the way for
 
 | | |
 |:---|:---|
-| **BIM OOTB (Browser)** | ~3,480 JS + HTML files, ~1.08M lines tracked (app code 1,034 JS files / 316,459 lines + 63 HTML pages / 38,665 lines, by `scripts/code_arch/size_stack.sh` on 2026-11-18; the rest is witnesses, third-party libraries, tests, sandbox, scripts), 53 Playwright spec files |
+| **BIM OOTB (Browser)** — lives in the bim-ootb repo | ~3,480 JS + HTML files, ~1.08M lines tracked (app code 1,034 JS files / 316,459 lines + 63 HTML pages / 38,665 lines, by `scripts/code_arch/size_stack.sh` on 2026-11-18; the rest is witnesses, third-party libraries, tests, sandbox, scripts), 53 Playwright spec files |
 | **Java Compiler** | 1,207 files, 278K lines across 10 Maven modules |
 | **Java Tests** | 201 test classes; gate baseline 382 PASS / 94 intentional RED / 1 SKIP |
 | **SQL** | 365 migration scripts (append-only) |
