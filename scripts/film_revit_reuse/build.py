@@ -10,6 +10,11 @@ BG, CORAL, OFFW, GREY, AMBER, GREEN = (11, 15, 23), (255, 107, 120), (243, 238, 
 CUES = json.load(open(os.path.join(HERE, 'cues.json')))['cards']; VI = json.load(open(os.path.join(W, 'voice', 'voice_index.json'))); F = json.load(open(os.path.join(HERE, 'figures.json')))
 os.makedirs(W + '/cards', exist_ok=True); os.makedirs(W + '/seg', exist_ok=True); LOG = []
 def log(s): print(s, flush=True); LOG.append(s)
+def lufs(path, ss=None, t=None):
+    a = ['ffmpeg', '-nostats', '-i', path] + (['-ss', str(ss)] if ss is not None else []) + (['-t', str(t)] if t else []) + ['-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-']
+    o = subprocess.run(a, capture_output=True, text=True).stderr; sm = o[o.rindex('Summary'):]
+    return float([l for l in sm.splitlines() if l.strip().startswith('I:')][0].split()[1])
+VOICE_LUFS, CLIP_LUFS = -16.0, -14.0
 def pill(name, px=190):
     sv = os.path.join(HERE, 'pills', name + '.svg'); png = os.path.join(W, 'cards', 'pill_' + name + '.png')
     subprocess.run(['convert', '-background', 'none', '-density', '600', sv, '-resize', f'{px}x{px}', png], check=True)
@@ -98,19 +103,20 @@ segs = []; t = 0.0
 for i, c in enumerate(CUES):
     v = VI.get(str(i)); dur = max(c.get('hold', MINHOLD), (v['dur'] if v else 0) + VLEAD + VTAIL); seg = f'{W}/seg/{i:02d}_{c["id"]}.mp4'
     a = ['-loop', '1', '-framerate', str(FPS), '-t', f'{dur:.3f}', '-i', f'{W}/cards/{c["id"]}.png']
-    if v: a += ['-i', v['wav'], '-filter_complex', f'[1:a]adelay={int(VLEAD*1000)}|{int(VLEAD*1000)},apad[a]', '-map', '0:v', '-map', '[a]']
+    if v: a += ['-i', v['wav'], '-filter_complex', f'[1:a]volume={VOICE_LUFS - lufs(v["wav"]):.2f}dB,alimiter=limit=0.89,adelay={int(VLEAD*1000)}|{int(VLEAD*1000)},apad[a]', '-map', '0:v', '-map', '[a]']
     else: a += ['-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-map', '0:v', '-map', '1:a']
     enc(a + ['-t', f'{dur:.3f}', '-vf', 'format=yuv420p', '-c:v', 'libx264', '-crf', '20', '-r', str(FPS), '-c:a', 'aac', '-ar', '44100', '-ac', '2'], seg); segs.append(seg)
+    if v: log(f'§LOUD voice card {i} {c["id"]} raw={lufs(v["wav"]):.1f} -> {VOICE_LUFS} LUFS')
     log(f'§CARD {i} {c["id"]} start={t:.2f} dur={dur:.2f} voice={"%.2f" % v["dur"] if v else "none"}'); t += dur
     if c['id'] == 'title' and os.environ.get('SPACEX'):
-        sx = f'{W}/seg/00b_spacex.mp4'; CR = os.environ.get('SPACEX_CREDIT', 'Clip: "The Hardest Catch in Spaceflight" · Space.Agency (YouTube)')
+        sx = f'{W}/seg/00b_spacex.mp4'; cg = CLIP_LUFS - lufs(os.environ['SPACEX']); log(f'§LOUD clip gain={cg:.2f}dB -> {CLIP_LUFS} LUFS'); CR = os.environ.get('SPACEX_CREDIT', 'Clip: "The Hardest Catch in Spaceflight" · Space.Agency (YouTube)')
         ov = Image.new('RGBA', (VW, VH), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
         od.text((80, 56), 'REUSE', font=SB(30), fill=CORAL); od.text((60, 380), 'Both parts', font=SB(72), fill=OFFW); od.text((60, 470), 'come back.', font=SB(72), fill=AMBER)
         y_ = VH - 250
         for ln_ in textwrap.wrap(CR, 36) + [''] + textwrap.wrap('Shown as parody and non-commercial promotion; the credit is in the recording itself.', 40): od.text((60, y_), ln_, font=S(24), fill=OFFW if y_ < VH - 150 else GREY); y_ += 32; ov.save(f'{W}/cards/spacex_overlay.png')
         enc(['-i', os.environ['SPACEX'], '-i', f'{W}/cards/spacex_overlay.png', '-filter_complex',
-             f'[0:v]split[a][b];[a]scale={VW}:{VH}:force_original_aspect_ratio=increase,crop={VW}:{VH},boxblur=40:8,eq=brightness=-0.25[bg];[b]scale=-2:{VH}[fg];[bg][fg]overlay=(W-w)/2:0[m];[m][1:v]overlay=0:0,fps={FPS},format=yuv420p[v]',
-             '-map', '[v]', '-map', '0:a', '-shortest', '-c:v', 'libx264', '-crf', '20', '-c:a', 'aac', '-ar', '44100', '-ac', '2'], sx); segs.append(sx); log('§SPACEX included (clip own sound kept, own credit line + parody/non-commercial note added)')
+             f'[0:v]split[a][b];[a]scale={VW}:{VH}:force_original_aspect_ratio=increase,crop={VW}:{VH},boxblur=40:8,eq=brightness=-0.25[bg];[b]scale=-2:{VH}[fg];[bg][fg]overlay=(W-w)/2:0[m];[m][1:v]overlay=0:0,fps={FPS},format=yuv420p[v];[0:a]volume={cg:.2f}dB,alimiter=limit=0.89[ca]',
+             '-map', '[v]', '-map', '[ca]', '-shortest', '-c:v', 'libx264', '-crf', '20', '-c:a', 'aac', '-ar', '44100', '-ac', '2'], sx); segs.append(sx); log('§SPACEX included (clip own sound kept, own credit line + parody/non-commercial note added)')
 if not os.environ.get('SPACEX'): log('§SPACEX NOT INCLUDED — clip not supplied (set SPACEX=<file>); the film builds without it')
 open(f'{W}/seg/list.txt', 'w').write(''.join(f"file '{s}'\n" for s in segs))
 enc(['-f', 'concat', '-safe', '0', '-i', f'{W}/seg/list.txt', '-c', 'copy'], OUT)
