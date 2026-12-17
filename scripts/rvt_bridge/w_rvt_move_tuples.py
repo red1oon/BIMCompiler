@@ -18,7 +18,7 @@ MV = load("w_rvt_move")
 KINDS = ("min", "max", "ctr")
 def refs(bb):
     return {"min": (bb[0], bb[1], bb[2]), "max": (bb[3], bb[4], bb[5]), "ctr": tuple((bb[i] + bb[i + 3]) / 2 for i in range(3))}
-MARGIN = float(os.environ.get("MT_MARGIN", "20")); ZWIN = float(os.environ.get("MT_ZWIN", "0"))   # feet around the element's box within which a z-level triple counts as one of its solid's vertices (calibrated on the sample; the witness fails if it over-matches)
+MARGIN = float(os.environ.get("MT_MARGIN", "20")); ZWIN = float(os.environ.get("MT_ZWIN", "0")); ZSTACK = float(os.environ.get("MT_ZSTACK", "5"))   # feet around the element's box within which a z-level triple counts as one of its solid's vertices (calibrated on the sample; the witness fails if it over-matches)
 def find_tuples(body, bb, kinds=KINDS, tol=1e-9, vertices=True):
     """[(offset, (kx, ky), has_z)] of consecutive doubles (x, y[, z]) where x equals one of the element's x references and y one of its y references (any kind each: min / max / centre, so box corners count)"""
     out = []; R = refs(bb)
@@ -39,6 +39,15 @@ def find_tuples(body, bb, kinds=KINDS, tol=1e-9, vertices=True):
                     for i in np.nonzero(near & (np.abs(v[2:] - R[kz][2]) < tol))[0]: out.append((ph + 8 * int(i), ("v", "v"), True))
                 if ZWIN > 0:   # any z inside the element's height band (+/- ZWIN ft)
                     for i in np.nonzero(near & (v[2:] >= bb[2] - ZWIN) & (v[2:] <= bb[5] + ZWIN))[0]: out.append((ph + 8 * int(i), ("v", "v"), True))
+    if vertices and len(kinds) == 3 and ZSTACK > 0 and out:   # the same corner at another height: exact (x, y) of an already detected tuple, z inside the element's band (+/- ZSTACK ft)
+        anchors = sorted({(round(float(np.frombuffer(body[o:o + 8], "<f8")[0]), 9), round(float(np.frombuffer(body[o + 8:o + 16], "<f8")[0]), 9)) for o, kk, hz in out if o + 16 <= len(body)})
+        for ph in range(8):
+            n = (len(body) - ph) // 8
+            if n < 3: continue
+            v = np.frombuffer(body[ph:ph + n * 8], dtype="<f8"); zin = (v[2:] >= bb[2] - ZSTACK) & (v[2:] <= bb[5] + ZSTACK)
+            with np.errstate(invalid="ignore"):
+                for ax_, ay_ in anchors:
+                    for i in np.nonzero((np.abs(v[:-2] - ax_) < tol) & (np.abs(v[1:-1] - ay_) < tol) & zin)[0]: out.append((ph + 8 * int(i), ("s", "s"), True))
     return sorted(set(out))
 def frames_of(bufs, mk, eid):
     bb, recs = None, []
