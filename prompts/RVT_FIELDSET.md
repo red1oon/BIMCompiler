@@ -1,5 +1,6 @@
 <!-- Copyright (c) 2025-2026 Redhuan D. Oon <red1org@gmail.com> · SPDX-License-Identifier: MIT -->
 # ⚠ DO NOT REMOVE — RVT FIELD SET v0: which fields and datasets we write back into a .rvt, and how each is validated (SPEC, owner 2026-12-17). Read the witness logs after every run (Log Mandate). Spec before code.
+**PART B at the end of this file (FIELD MAP AND SOURCE OF TRUTH, design only) is the governing design; Part A is its write-back slice.**
 **Owner direction (decision 10, RVT_LANE.md):** Revit creates; we MAINTAIN and INTEROPERATE. Licensed users gather or edit facts about EXISTING elements on local-first devices (phone, tablet, site laptop, offline); a small signed change file is relayed; the licensed desktop applies it to a standalone local copy with the local writer (no network, nothing uploaded); Revit opens the copy and is the final validator. Cloud / workshared models are refused (owner decision 4).
 **Rule of the field set:** a field is only ever written into a parameter or property that ALREADY exists on the element (no new parameters, no new elements). Structured text rides in Comments / Mark (`STATUS=installed;DATE=2026-12-17;BY=…`).
 
@@ -40,3 +41,73 @@ Not in the set, ever (Revit's role): new elements, families, views, sheets, sche
 - **Rooms:** the refusal is a different one: `unsupported-parameter-owner` (a class whitelist in `ParameterWriter.cs`; RoomElem is not on it). Reading that MIT source is inside our boundary line (a): third-party clean-room readers.
 - **RvtIO's own verified list (docs/writing.md) is wider than what we offer:** wall unconnected height, base / top offsets; level name and elevation; grid name; TYPE-level Comments, Description, Manufacturer, Model, URL, **Cost** (a 5D carrier); door type **Fire rating**. Each is a candidate F-row, adopted only by evidence (a table row with its denominator).
 - **Clean-room route for what RvtIO will not write (rooms):** locate the parameter text in the element's single project record with our own readers (rvt-rs decodes the RoomElem schema, 7,487-byte body for the sample room), patch it through the public `RvtWriter.Rewrite` exactly as our move writer does, and judge with the same ladder (two readers, gate, others unchanged). No Autodesk code is touched. Effort: moderate; Revit proof needs the licensed copy.
+
+---
+# ▶ PART B — FIELD MAP AND SOURCE OF TRUTH: the design, before any further code (owner 2026-12-17)
+> *"How should we document this? A fields map? Let's lay it all out before coding anything further. The design need to be proper. Ie since IFC drops room class and ours injects such, the map table should remark that it be resolved who is source of truth which rvt has to be and thus our IFC need parity to, similar to how we pair to iDempiere legacy for ERP. This be high value from data model pov, a good reason to have such rvt connector to build a value chain across the Ds till ERP without redundancy."*
+**Status: DESIGN ONLY. No code is written against Part B until the owner reads it.** Builds on, does not repeat: §RVT-PARITY in `RVT_LANE.md` (denominator, control table, L4 / L5 fidelity per class), the TWIN CARDINAL RULE (`CLAUDE.md`, `prompts/SQLiteIDEMPIERE.md`), Part A above (the write field set).
+
+## B1. The rule (one paragraph)
+**The `.rvt` is the SOURCE OF TRUTH for everything that exists in it. Our IFC / overlay / building DB is a TWIN of the `.rvt`, judged by parity against it exactly as our SQLite ERP is judged against legacy iDempiere.** A difference found by the parallel read is fixed on OUR side; it is never accepted as "IFC is close enough", and an exemption exists only in the owner's own words. Where the `.rvt` holds nothing (a 4D schedule, a cost build-up, an ERP link, a site photo), OUR layer is the origin and is marked as such, with the `.rvt` receiving at most a projection through an existing carrier. **Every field has exactly ONE owner; everything else is a derived mirror that is regenerated, never edited.** That single rule is what removes the redundancy.
+
+## B2. Four owners, no overlap
+| code | owner | meaning | examples | edited where |
+|---|---|---|---|---|
+| **R** | the `.rvt` | Revit holds it; it stays the truth even when edited from a phone | geometry, type, level, Mark, Comments, room name / number, door fire rating, wall height | device -> change file -> the licensed desktop writes a local copy -> Revit validates -> the overlay is REFRESHED from the `.rvt` |
+| **O** | our overlay | Revit has no field for it, or we must not write it | 4D dates and status, 5D build-ups, 6D / 7D facts, site notes and photos, ERP links | on any device, keyed by element id; the `.rvt` may carry a read-only PROJECTION in Comments (`STATUS=…`), never the owner |
+| **E** | the ERP | commercial truth | price, stock, order and invoice status | in the ERP; our rows only LINK to it |
+| **M** | mirror | derived copy | the IFC export, the viewer DB, the ERP link rows' cached descriptions | nowhere; regenerated; carries the owner's version stamp |
+**Version stamp on every mirror and every change:** `.rvt` document guid + save counter (`number_of_saves`, already read by the probe) + file sha-256. A mirror older than its source is stale by construction, not by opinion.
+
+## B3. Identity (what makes "one element, one row" possible)
+Element key = the Revit **UniqueId**; IFC GlobalId is derived from it by the Revit IFC exporter (a compressed form); the Revit integer ElementId is only the local handle inside one file. The map `guidByFid` already exists in `modeller/rvt_delta.js`. **Witness (to build): coverage per class = X of N elements mapped one-to-one, N from the `.rvt` reader; INCONCLUSIVE when a class is empty; a re-export of the IFC re-bases overlay rows by key and lists orphans (deleted elements) instead of dropping them.**
+
+## B4. Where IFC and the `.rvt` DISAGREE — the loss catalogue (this is the high-value table)
+The Revit IFC export is lossy by design and by setting. Our reader of the `.rvt` is the oracle, so each loss is MEASURED, named, and closed on our side:
+| what IFC loses or varies | measured / known | our rule |
+|---|---|---|
+| **Rooms** (IfcSpace only when "Export rooms in 3D views" is on; some exports duplicate spaces) | sample: 116 rooms in the `.rvt`; the IFC route gave 116 in the Viewer, other files may give 0 or 2x | rooms are **injected from the `.rvt`** with `source=rvt`; if the IFC also has them, RVT wins and the IFC row is compared, not trusted |
+| **Family parameters** (frame / rail / panel widths, switches) | read from the `.rvt` on 65 / 65 doors, 83 / 83 windows (§RVT-PARAM-CENSUS) | injected as R-owned properties |
+| **Parameter naming / units** | `.rvt` internal units are feet; IFC export uses its own property sets | compare in one unit with a stated tolerance (1e-6 m); the property-set name is a MAPPING column, not a truth |
+| **Phase** | sample: one phase per file, cost all zero, keynotes the one 5D key (§RVT-4D5D-CENSUS) | 4D / 5D fields are **O-owned** until a project holds real data |
+| **Anything Revit does not export** (area boundaries, schedule layout, workset detail) | by export design | not mirrored; listed so nobody searches for it |
+**The loss catalogue is itself an output:** a per-class table "field, in `.rvt`, in IFC, equal", with denominators, regenerated by the parity witness (B6). It tells a user exactly what their IFC pipeline throws away and what our connector restores.
+
+## B5. The field map (columns are the contract; rows grow by evidence, one row = one witness)
+Columns: **RVT carrier** (class / built-in parameter / record) · **IFC** (entity.property, a MAPPING) · **overlay / DB column** · **owner** · **write-back** (Part A id and status) · **ERP link** · **parity witness**.
+| group | field | RVT carrier | IFC mapping (verify, do not assume) | owner | write-back | ERP / D |
+|---|---|---|---|---|---|---|
+| identity | UniqueId, ElementId, category, class | element header | GlobalId, entity | R | none (never edited) | key for every link |
+| identity | type name, family | type element | type object | R | F5 retype | product / BOM key (3D) |
+| place | level | element -> level | storey containment | R | none yet | cost centre (5D) |
+| place | position (x, y, z), rotation | placement copies in the body, header box | ObjectPlacement | R | F3 (columns, walls) | 3D |
+| text | Mark | `ALL_MODEL_MARK` | Tag | R | F1 (window, column, door on 2026-saved files) | asset tag (7D) |
+| text | Comments | `ALL_MODEL_INSTANCE_COMMENTS` | property set text | R | F2 — also the PROJECTION carrier for O fields | status line |
+| text | type description / manufacturer / model / URL | type parameters | type property set | R | RvtIO verified list (candidate rows) | catalogue (7D) |
+| cost | type Cost; keynote | `ALL_MODEL_COST`, keynote | cost item / classification | R (cost), O (build-up) | RvtIO verified list (cost) | 5D line, product price in E |
+| room | name, number | room element | IfcSpace Name / LongName (mapping differs by exporter, the witness decides) | R | overlay until a room writer exists | location, department |
+| room | area, perimeter, boundary | computed from bounding elements | quantity set | R, **read-only** (never written) | none | 5D quantity |
+| door | fire rating (type), hardware, finish | type / instance parameters | pset | R | fire rating = RvtIO verified; hardware / finish via overlay | 7D |
+| wall | height, base / top offset, base constraint | wall parameters | quantity / placement | R | F6 (RvtIO verified list on the right wall kinds) | 5D |
+| datum | level name, elevation, grid name | datum elements | storey / axis | R | RvtIO verified list | 2D / 3D |
+| time | construction start / finish, installed %, status | **none in the sample** | task / work schedule | **O** | projection in Comments only | **4D** -> ERP Project Order dates |
+| cost | rate, quantity build-up, variation | none (Cost is one number) | cost schedule | **O** (+ E for prices) | none | **5D** -> ERP |
+| life | asset id, warranty, maintainer, energy facts | partly Mark / Comments / type parameters | asset / pset | **O** (R where Revit has the parameter) | projection in Comments | **6D / 7D** |
+| site | note, photo ref, punch item, inspection | none | BCF topic | **O** | BCF side channel; `.rvt` untouched | issue -> ERP Request |
+| link | ERP product, BOM line, Project Order, BP | none | none | **E link on O row** | none | the chain's end |
+
+## B6. Parity discipline (the twin rule applied to the `.rvt`)
+1. **Parallel read, not a claim:** for each class, our model vs the `.rvt` oracle: `§RVT_TWIN class=Door n=132 equal=…/132 fields=…`; denominators from the reader, INCONCLUSIVE on an empty class, RED control per witness (a deliberately wrong mirror must fail).
+2. **A divergence is fixed on our side** (reader, overlay builder, mapping), never excused. The IFC may be proven lossy (B4 catalogue) — that is a finding about the IFC, and our model must still equal the `.rvt`.
+3. **Read-after-write:** after any change is applied and Revit has opened the copy, the overlay is refreshed from the NEW `.rvt` and re-judged; an overlay that disagrees with the file it just wrote is a defect of the writer or the reader, found by this witness.
+4. **Conflicts:** every change carries `before` (the value it saw) and the version stamp; if the file moved on, the change is listed as a CONFLICT and never applied silently. Default policy: reject-and-list; the user decides in Revit.
+5. **Public dataset first, held-out second:** the sample (1,056 elements: Wall 360 · Column 256 · Door 132 · Room 116 · Floor 99 · Material 86 · Window 6) judges the rows; another public Autodesk sample is the held-out set so no row is tuned and judged on one file.
+
+## B7. The value chain across the Ds without redundancy
+`2D` drawings = derived (DXF) from the R geometry · `3D` = R geometry + R type -> product key · `4D` = **O** schedule keyed by element, dates flow to the ERP Project Order · `5D` = R quantities and Cost + **O** build-up + **E** prices -> ERP cost lines · `6D / 7D` = R parameters + **O** facts -> asset records · `ERP` = E commercial rows LINKED by element key and product key. **Each fact is entered once, in its owner; every other place holds a derived, stamped mirror.** That is the claim a connector built this way can make and a lossy IFC hand-off cannot.
+
+## B8. Defaults taken (owner may overturn; they follow existing rules)
+(1) 4D / 5D / 6D / 7D facts are **O-owned**, with an optional read-only Comments projection (rule: never write what Revit does not hold as a field). (2) Conflicts: reject-and-list. (3) Rooms and door extras ride the overlay until a clean-room writer exists. (4) Units compared in metres, tolerance 1e-6. (5) Class order for the map: Room, Door, Window, Wall, Column, then Level / Grid / Material. (6) Nothing is written to a cloud or workshared model (decision 4).
+
+## B9. Build order — ONLY after the owner has read this part
+(a) the identity coverage witness (B3) and the room injection with its parity witness, read-only; (b) the loss catalogue generator (B4); (c) one change-file vocabulary for Part A + the overlay rows; (d) the device relay and signature; (e) Modeller wiring; (f) the Revit POC visit already prepared (`~/rvt_luggage/final_poc/`) is unchanged and is the only Revit contact.
