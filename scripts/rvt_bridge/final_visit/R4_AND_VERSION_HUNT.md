@@ -45,6 +45,9 @@ Goal: pairs of the same Revit model in different states (older/newer saves, back
 3. THE ONE QUESTION to the owner, once, showing the group list (names, sizes, dates): "copy which groups?" Copy only those, to `results3\private_versions\<group>\`; they stay on the stick and this PC only.
 4. List (names only, no copying) the Revit journal folders and `%LOCALAPPDATA%\Autodesk\Revit\Autodesk Revit 2026\CollaborationCache`.
 
+## PART F — headless attempt (Windows Claude, LAST step; the owner only presses go)
+Goal: no clicks at all. 1) Take the journal of run C1 (it contains the line that ran **BIM OOTB Self-test**: look for `Jrn.RibbonEvent` / `Execute external command` / the add-in's FullClassName). 2) Build `C:\RvtTest\final\headless\run_headless.ps1` that writes a NEW journal from Revit's OWN journal lines: open `{file}` (Jrn.Command "Ribbon" / the same File-Open lines as the C1 journal), run the Self-test command line, run Save As `{out}`, then Exit; launch `Revit.exe <journal>`. Replace ONLY the file paths in the lines Revit wrote; do not invent lines. 3) Try it once on a fresh copy of `00_original_untouched.rvt`; success = a new `headless_selftest.rvt` appears and its probe json shows column 20381 moved +2 ft and 20394 gone, with nobody clicking. If a dialog blocks it (upgrade prompt, add-in trust), write which one: a Revit-2026-native file avoids the upgrade prompt, so also try it on `results\original_resaved.rvt`. 4) Copy script + new journal + result to `results3\headless\`. If it fails, note the exact point it stopped; do not retry more than once.
+
 ## FINISH
 `results3\WINDOWS_NOTE3.txt`: clock check, build outcome (+ fixes), every dialog text, per-run what was done and what Revit displayed, which runs were skipped and why. `Get-FileHash -Algorithm SHA256` of every copied file into `results3\SHA256SUMS3.txt`. Tell the owner: "done; on Linux say: **resume rvt, visit 3 results are on the USB**". No push, no upload.
 
