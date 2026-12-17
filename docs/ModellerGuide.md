@@ -1520,6 +1520,40 @@ containment). Other part-of relations are listed as *not checked*.
 
 ---
 
+## Revit files (.rvt) — alpha proof of concept, and the legal basis
+
+**Status: alpha, a proof of concept.** Open a Revit file, make quick edits in the Modeller, and write them back into a copy of the `.rvt`. Measured on the public *2024_Core_Interior* sample, read back by Revit 2026.1 (trial), 2026-12-17: window **Marks** written and kept (6 of 6, also after Revit's own re-save); a **deleted** element is gone when Revit opens the file (754 → 753); a **retyped** door shows its new type; **walls** moved, with Revit's location and box following; **columns** moved, Revit reads the new location, but the stored box is not yet regenerated (4 of 4). One machine, one file; not every edit is verified in Revit. Details and the open items: `prompts/RVT_LANE.md`.
+
+**How.** Open the `.rvt` in the Modeller, edit, then **Export ▸ Save back to Revit (trial)…**. Your edits are written into a **copy** of the file you opened, by the local instrument on your machine; nothing is uploaded. With no `.rvt` opened it refuses and says why. Cloud-model and workshared files are refused (work on a standalone local copy: in Revit, *Detach / Save As*).
+
+### Legal basis (United States) — why reading and writing a `.rvt` for interoperability is allowed
+
+*This is the project's reading of the law, written down so the boundary stays visible. It is **not legal advice**; check with a lawyer before relying on it, especially outside the United States.*
+
+| Provision | What it says, in short | How it applies here |
+|---|---|---|
+| **17 U.S.C. § 102(b)** | Copyright never covers an idea, procedure, process, system or method of operation, however it is described or embodied. | A file format's *layout* (where a coordinate or a Mark sits) is a functional fact about how the program stores data, not protected expression. |
+| **17 U.S.C. § 107** (fair use) | Use for purposes such as criticism, comment, research and teaching can be fair, judged on four factors: purpose, nature of the work, amount used, market effect. | Studying files we are licensed to hold, to make our own program work with them, takes no Revit code and does not replace Revit in the market. |
+| **17 U.S.C. § 1201(f)** (DMCA, reverse engineering) | A person who has **lawfully obtained** a program may identify and analyse the elements needed to achieve **interoperability** of an *independently created* program with other programs, to the extent that does not infringe, and may develop and use the tools for it (§ 1201(f)(1)–(2)); the information and tools may be shared with others **solely** to enable that interoperability (§ 1201(f)(3)). | Our writer is an independently created program that must read and write Revit's files. Files and Revit copies are lawfully obtained (the user's licence, or a public sample under its own licence). |
+| **17 U.S.C. § 117(a)** | The owner of a copy of a program may make a copy or adaptation as an essential step in using it, and in no other manner. | Covers the user's own use of their own licensed copy; it is not a licence to publish Autodesk's code, and we do not. |
+| ***Sega v. Accolade***, 977 F.2d 1510 (9th Cir. 1992) · ***Sony v. Connectix***, 203 F.3d 596 (9th Cir. 2000) · ***Atari v. Nintendo***, 975 F.2d 832 (Fed. Cir. 1992) | Copying done only to reach the unprotected, functional elements of a program, so that a new, independent product can work with it, can be fair use. | The closest case law for studying a format so that an independent tool can interoperate. |
+| ***Google LLC v. Oracle America***, 593 U.S. 1 (2021) | The Supreme Court held that copying the declaring code of an API, as needed to let programmers use their skills in a new product, was fair use. | Supports reuse of what is needed to interoperate, with new expression of our own. |
+
+**The three boundary lines this project keeps** (owner decision 2026-12-16, `prompts/RVT_LANE.md`):
+1. We read the file format with third-party, clean-room open readers (rvt-rs, RvtIO), never Revit's program code.
+2. We observe only files saved by a licensed copy of Revit, or public files under a stated licence.
+3. We never disassemble an Autodesk binary and never use an Autodesk SDK outside the user's own Revit.
+
+**What this does *not* settle — said plainly:**
+- **Contract is a separate question.** A licence agreement (EULA) can forbid reverse engineering even where copyright law would allow it, and some courts enforce such terms (*Bowers v. Baystate Technologies*, 320 F.3d 1317, Fed. Cir. 2003). The owner has decided to proceed under the interoperability right of the licensed user; whether a given licence's wording changes that for **you** is yours to check.
+- **Other countries differ** (for example the EU Software Directive 2009/24/EC, Art. 6, has its own interoperability rule). This table is US only.
+- **No trademark or endorsement is implied.** "Revit" and "Autodesk" belong to Autodesk; this project is independent and not affiliated.
+- **Credits:** RvtIO (MIT, mahach666), rvt-rs (Apache-2.0) and reviter, whose open work this stands on.
+
+*Written 2026-12-17 from `prompts/RVT_LANE.md` (decision 6 and the measured results) and the statutes and cases named above; citations are from the project's own notes and should be confirmed against the primary sources before any formal use.*
+
+---
+
 ## Collaborate on the design — Team mode
 
 The Modeller shares **one signed op-log** with the Viewer and the Kernel-ERP, so a team can work on **one model
