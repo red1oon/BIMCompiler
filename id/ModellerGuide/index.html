@@ -2143,6 +2143,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#revit-files-rvt-alpha-proof-of-concept-and-the-legal-basis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revit files (.rvt) — alpha proof of concept, and the legal basis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Revit files (.rvt) — alpha proof of concept, and the legal basis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#legal-basis-united-states-why-reading-and-writing-a-rvt-for-interoperability-is-allowed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Legal basis (United States) — why reading and writing a .rvt for interoperability is allowed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#collaborate-on-the-design-team-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5290,6 +5318,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#revit-files-rvt-alpha-proof-of-concept-and-the-legal-basis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revit files (.rvt) — alpha proof of concept, and the legal basis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Revit files (.rvt) — alpha proof of concept, and the legal basis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#legal-basis-united-states-why-reading-and-writing-a-rvt-for-interoperability-is-allowed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Legal basis (United States) — why reading and writing a .rvt for interoperability is allowed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#collaborate-on-the-design-team-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6883,6 +6939,63 @@ of 11 requirements give the same verdict and the same failing elements; on build
 28th shown as <em>not checked</em>. Checked today: entity, attribute, property, classification, material and part-of (aggregation and
 containment). Other part-of relations are listed as <em>not checked</em>.</p>
 <p><em>Written from the code and the witness W-IDS-APP, 2026-12-14. No screenshot yet.</em></p>
+<hr />
+<h2 id="revit-files-rvt-alpha-proof-of-concept-and-the-legal-basis">Revit files (.rvt) — alpha proof of concept, and the legal basis<a class="headerlink" href="#revit-files-rvt-alpha-proof-of-concept-and-the-legal-basis" title="Permanent link">&para;</a></h2>
+<p><strong>Status: alpha, a proof of concept.</strong> Open a Revit file, make quick edits in the Modeller, and write them back into a copy of the <code>.rvt</code>. Measured on the public <em>2024_Core_Interior</em> sample, read back by Revit 2026.1 (trial), 2026-12-17: window <strong>Marks</strong> written and kept (6 of 6, also after Revit's own re-save); a <strong>deleted</strong> element is gone when Revit opens the file (754 → 753); a <strong>retyped</strong> door shows its new type; <strong>walls</strong> moved, with Revit's location and box following; <strong>columns</strong> moved, Revit reads the new location, but the stored box is not yet regenerated (4 of 4). One machine, one file; not every edit is verified in Revit. Details and the open items: <code>prompts/RVT_LANE.md</code>.</p>
+<p><strong>How.</strong> Open the <code>.rvt</code> in the Modeller, edit, then <strong>Export ▸ Save back to Revit (trial)…</strong>. Your edits are written into a <strong>copy</strong> of the file you opened, by the local instrument on your machine; nothing is uploaded. With no <code>.rvt</code> opened it refuses and says why. Cloud-model and workshared files are refused (work on a standalone local copy: in Revit, <em>Detach / Save As</em>).</p>
+<h3 id="legal-basis-united-states-why-reading-and-writing-a-rvt-for-interoperability-is-allowed">Legal basis (United States) — why reading and writing a <code>.rvt</code> for interoperability is allowed<a class="headerlink" href="#legal-basis-united-states-why-reading-and-writing-a-rvt-for-interoperability-is-allowed" title="Permanent link">&para;</a></h3>
+<p><em>This is the project's reading of the law, written down so the boundary stays visible. It is </em><em>not legal advice</em><em>; check with a lawyer before relying on it, especially outside the United States.</em></p>
+<table>
+<thead>
+<tr>
+<th>Provision</th>
+<th>What it says, in short</th>
+<th>How it applies here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>17 U.S.C. § 102(b)</strong></td>
+<td>Copyright never covers an idea, procedure, process, system or method of operation, however it is described or embodied.</td>
+<td>A file format's <em>layout</em> (where a coordinate or a Mark sits) is a functional fact about how the program stores data, not protected expression.</td>
+</tr>
+<tr>
+<td><strong>17 U.S.C. § 107</strong> (fair use)</td>
+<td>Use for purposes such as criticism, comment, research and teaching can be fair, judged on four factors: purpose, nature of the work, amount used, market effect.</td>
+<td>Studying files we are licensed to hold, to make our own program work with them, takes no Revit code and does not replace Revit in the market.</td>
+</tr>
+<tr>
+<td><strong>17 U.S.C. § 1201(f)</strong> (DMCA, reverse engineering)</td>
+<td>A person who has <strong>lawfully obtained</strong> a program may identify and analyse the elements needed to achieve <strong>interoperability</strong> of an <em>independently created</em> program with other programs, to the extent that does not infringe, and may develop and use the tools for it (§ 1201(f)(1)–(2)); the information and tools may be shared with others <strong>solely</strong> to enable that interoperability (§ 1201(f)(3)).</td>
+<td>Our writer is an independently created program that must read and write Revit's files. Files and Revit copies are lawfully obtained (the user's licence, or a public sample under its own licence).</td>
+</tr>
+<tr>
+<td><strong>17 U.S.C. § 117(a)</strong></td>
+<td>The owner of a copy of a program may make a copy or adaptation as an essential step in using it, and in no other manner.</td>
+<td>Covers the user's own use of their own licensed copy; it is not a licence to publish Autodesk's code, and we do not.</td>
+</tr>
+<tr>
+<td><strong><em>Sega v. Accolade</em></strong>, 977 F.2d 1510 (9th Cir. 1992) · <strong><em>Sony v. Connectix</em></strong>, 203 F.3d 596 (9th Cir. 2000) · <strong><em>Atari v. Nintendo</em></strong>, 975 F.2d 832 (Fed. Cir. 1992)</td>
+<td>Copying done only to reach the unprotected, functional elements of a program, so that a new, independent product can work with it, can be fair use.</td>
+<td>The closest case law for studying a format so that an independent tool can interoperate.</td>
+</tr>
+<tr>
+<td><strong><em>Google LLC v. Oracle America</em></strong>, 593 U.S. 1 (2021)</td>
+<td>The Supreme Court held that copying the declaring code of an API, as needed to let programmers use their skills in a new product, was fair use.</td>
+<td>Supports reuse of what is needed to interoperate, with new expression of our own.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The three boundary lines this project keeps</strong> (owner decision 2026-12-16, <code>prompts/RVT_LANE.md</code>):
+1. We read the file format with third-party, clean-room open readers (rvt-rs, RvtIO), never Revit's program code.
+2. We observe only files saved by a licensed copy of Revit, or public files under a stated licence.
+3. We never disassemble an Autodesk binary and never use an Autodesk SDK outside the user's own Revit.</p>
+<p><strong>What this does <em>not</em> settle — said plainly:</strong>
+- <strong>Contract is a separate question.</strong> A licence agreement (EULA) can forbid reverse engineering even where copyright law would allow it, and some courts enforce such terms (<em>Bowers v. Baystate Technologies</em>, 320 F.3d 1317, Fed. Cir. 2003). The owner has decided to proceed under the interoperability right of the licensed user; whether a given licence's wording changes that for <strong>you</strong> is yours to check.
+- <strong>Other countries differ</strong> (for example the EU Software Directive 2009/24/EC, Art. 6, has its own interoperability rule). This table is US only.
+- <strong>No trademark or endorsement is implied.</strong> "Revit" and "Autodesk" belong to Autodesk; this project is independent and not affiliated.
+- <strong>Credits:</strong> RvtIO (MIT, mahach666), rvt-rs (Apache-2.0) and reviter, whose open work this stands on.</p>
+<p><em>Written 2026-12-17 from <code>prompts/RVT_LANE.md</code> (decision 6 and the measured results) and the statutes and cases named above; citations are from the project's own notes and should be confirmed against the primary sources before any formal use.</em></p>
 <hr />
 <h2 id="collaborate-on-the-design-team-mode">Collaborate on the design — Team mode<a class="headerlink" href="#collaborate-on-the-design-team-mode" title="Permanent link">&para;</a></h2>
 <p>The Modeller shares <strong>one signed op-log</strong> with the Viewer and the Kernel-ERP, so a team can work on <strong>one model
