@@ -62,13 +62,13 @@ Measured on the public MIT sample `2024_Core_Interior` (Revit 2026.1 as the read
 
 | | IFC only | With the `.rvt` mapping |
 |:---|:---|:---|
-| **Rooms** | present only if the exporter's "rooms" setting is on; some exports duplicate spaces | the 116 rooms are read from the `.rvt` itself and injected; the `.rvt` wins over the IFC |
+| **Rooms** | present only if the exporter's "rooms" setting is on; some exports duplicate spaces | the 116 rooms are read from the `.rvt` itself; injecting them into the model with the `.rvt` winning over the IFC is the next build |
 | **Family parameters** (frame, rail, panel widths, switches) | dropped by the export | read on **65 of 65 doors and 83 of 83 windows** |
-| **Identity** | a GlobalId per element | the same key tied to the Revit UniqueId, so every edit and mirror lands on one element |
-| **Parity** | "the export looks right" | a per-class count against the source file, plus a catalogue of what the IFC export loses |
-| **Direction** | one way (out) | **back in**, to the user's own local copy: window Marks (6 of 6 kept after Revit's own re-save), door / window / wall Comments, column and wall position, delete and type swap — read back by Revit 2026.1 |
+| **Identity** | a GlobalId per element | keyed on the Revit UniqueId so every edit and mirror lands on one element (the per-class coverage count is the next witness) |
+| **Parity** | "the export looks right" | per-class counts against the source file (the fidelity measure is specified) and a catalogue of what the IFC export loses (the generator is the next build) |
+| **Direction** | one way (out) | **back in**, to the user's own local copy. Read back by Revit 2026.1: window Marks (6 of 6 kept after Revit's own re-save), column and wall position, delete, type swap. Checked by independent readers only, not yet opened in Revit: Comments on windows, walls and doors, door Mark |
 | **Validation** | none after export | independent readers, a six-layer format gate, "nothing else changed", then Revit itself opens the copy |
-| **Where light work happens** | needs a Revit seat | capture on a phone or another device, relay a small signed change file, the licensed desktop applies it to a local copy — nothing is uploaded |
+| **Where light work happens** | needs a Revit seat | designed: capture on a phone or another device, relay a small signed change file, the licensed desktop applies it to a local copy — nothing is uploaded (the change-file and relay pieces exist; the device path for `.rvt` is not wired yet) |
 
 **What it does not do (stated plainly):** Revit remains where elements are *created* and designed; we maintain and interoperate. It is an **alpha proof of concept** on one public sample: not every edit kind is written (creating elements is out of scope), rooms and some door data go through our overlay because the write engine does not support those classes, and the Revit-side proof of the latest position fix is still to be done. The `.rvt` held no construction schedule or cost in the files we checked, so 4D and 5D data come from our overlay, not from Revit. Writing a Revit file needs the user's own licence; the legal basis for the interoperability work (US) and its limits are in the [Modeller guide](docs/ModellerGuide.md). Revit and Autodesk are trademarks of Autodesk; this project is independent and not affiliated. As far as we know, we are the first open-source (FOSS) project to write back to a Revit file this way — credit to the open work it stands on: RvtIO (MIT), rvt-rs (Apache-2.0) and reviter.
 
