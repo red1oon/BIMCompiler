@@ -351,6 +351,14 @@ no posting is pressed.
   bim-ootb **#4109** (legacy measured); (2) the headless kernel (`ws_kernel.js`) never binds the pricing runtime's DB (`callouts/pricing.js:220` null `prepareStatement`
   in MOrder.explodeBOM → setPrice) — a web-service doc action on such an order would crash; **to fix** (spec next). **NEXT (e3):** legacy MTO case on the pilot
   (makedoc a GardenWorld Standard Order with an MTO product, compare MO / BOM lines / MRP / schedule with the twin); then receipt/issue + cost collector; then the film.
+- **(e3) legacy MTO case ✅ session 6** (`scripts/film_cw/sequel/legacy/mto_order_req.json`, oracle makedoc rolled back, fixture = `witness_libero_mto.js` M1: GardenWorld Standard
+  Order, product 50007 qty 10, BOM 50005 set O/M, promise 2026-10-20). **Pilot fixture drift found + aligned for the probe, then restored:** BOM 50005's two lines were
+  INACTIVE on the pilot (active in the seed) and 50007 unverified; aligned by psql + the new oracle op **`cachereset`** (`scripts/pilot/oracle`, bundle 410 rebuilt +
+  `update 410`; `{"op":"cachereset","tables":[...]}` → CacheMgt.reset) + BOM Verify (needs the type-A default BOM, so verify BEFORE switching to O/M). With DocAction CO set
+  (as the window sets it; without it MOrder "just prepares" → IP): legacy SO **CO** and **twin == legacy on every compared value**: MO (product, qty 10, wh 50002, plant 50000,
+  BOM 50005, routing 50017, planner 101, org 50001, priority 3, DR + DocAction CO, "Make-To-Order Order : <SO no>", start = finish 2026-10-19 23:59:53), SO MRP row (IP,
+  23:59:53 → 2026-10-20 00:00, resource null), resource assignment ("MRP:<id> Order:<SO no>", resource 50006, from = to, qty 0, "Fertilizer #70 10"). Not yet compared:
+  the MO BOM-line quantities (legacy 707.07 / 10; the twin witness does not print them) → add to W-LIBERO-MTO M2. Pilot left with 50007 IsVerified Y (the seed's state).
 - **G2 extract** the resource book + the item chapters above, page images at 250 dpi, into a BDT price-list builder with provenance per price.
 - **G3 recipe quantities (consumption per unit) and productivity per day: source not yet found in the SoR files** (the PWD pages give item RATES and
   resource PRICES, not consumption). Look first in ANNEXURE-B and the chapter notes; else YELLOW default by a stated convention (e.g. dry-volume factor for

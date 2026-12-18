@@ -111,6 +111,13 @@ public class Oracle implements Runnable {
 			if ("callout".equals(op)) return callout(ctx, req);
 			if ("process".equals(op)) return process(ctx, req);
 			if ("sql".equals(op)) return sql(req);
+			// §CACHERESET (bim-compiler prompts/FILM_CIVILWORKS_ERP_LIBERO.md §12.5 (e3), 2026-12-19): a fixture changed by psql is invisible to the server while its rows sit in a cache
+			//   (MPPProductBOM lines, MProduct): reset the named tables' caches so the next model read sees the database. {"op":"cachereset","tables":["PP_Product_BOM",...]}
+			if ("cachereset".equals(op)) {
+				JSONObject o = new JSONObject(); JSONArray ts = req.getJSONArray("tables"); int total = 0;
+				for (int i = 0; i < ts.length(); i++) { int n = org.compiere.util.CacheMgt.get().reset(ts.getString(i)); o.put(ts.getString(i), n); total += n; }
+				o.put("ok", true).put("total", total); System.out.println("§CACHERESET " + o.toString()); return o;
+			}
 			if ("ctx".equals(op)) return ctxDump(ctx);
 			if ("pinstances".equals(op)) return pinstances(ctx, req);
 			if ("findquery".equals(op)) return findquery(ctx, req);
