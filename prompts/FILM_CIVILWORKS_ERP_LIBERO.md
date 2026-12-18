@@ -507,6 +507,10 @@ list, so Manufacturing Resource / Manufacturing Workflows / Product Planning Dat
 the seed lacks); W-LIBERO-BUNDLE L1m PASS 34/34, break `handmenu` FAIL; 23 related witnesses identical to main. Until #4118 merges, run the recorder with `ERP_REPO=<its worktree>`.
 **Builder change:** S11p — the driven piles' Product Planning names the works-order BOM (it was set before that BOM existed); W-CW-SEQ-COST still PASS 49/49, break FAIL 2.
 **Seen, not chased:** the Order Activity tab lists 2 activities ("Record 1 of 2") but the grid shows the current row only after the tab opens; fine for the film.
-**NEXT:** the take (`DRY=0`), then cards + narration (PLAYBOOK C): F asks / M answers; every spoken number a `§SEQ_FACT` / `§CW-SEQ` value; the card before the closing card =
+**TAKE 1 recorded (session 7):** `build/film_cw_sequel/take1/seq.mp4` (not pushed: films never are) — 235.3 s, 1920x1080/24, 5,648 frames, `§SEQ_VERDICT COMPLETE facts=14`,
+0 page errors; beat times in `take1/rec_seq.log` (b1 4.2 s … b10 221.2 s, end 233.8 s) = the cut list; stills in `take1/stills/`. **To check (layout look, not yet measured):** the
+last seconds sit on a Cost Collector record in FORM view whose "Manufacturing Order" and "BOM Line" fields read blank although the row has pp_order_id — likely the lookup's
+validation (closed orders) hiding the current value; compare with legacy's display before the film shows that screen (twin L&F rule), else cut it.
+**NEXT:** cards + narration (PLAYBOOK C): F asks / M answers; every spoken number a `§SEQ_FACT` / `§CW-SEQ` value; the card before the closing card =
 the data-first value chain (owner directive 2026-12-19); English only; Libero beat stops before posting (D3).
 
