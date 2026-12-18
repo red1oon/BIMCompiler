@@ -1,0 +1,5 @@
+{"op":"makedoc","ctx":{"client":11,"org":11,"role":102,"user":100,"wh":103},
+ "header":{"table":"C_Project","fields":{"AD_Org_ID":11,"Value":"CPMARGIN","Name":"CP margin probe","C_Currency_ID":100,"M_PriceList_Version_ID":103,"ProjectCategory":"N"}},
+ "lines":[{"table":"C_ProjectLine","parentColumn":"C_Project_ID","fields":{"AD_Org_ID":11,"Line":10,"M_Product_ID":123,"PlannedQty":3,"PlannedPrice":40.86}},
+          {"table":"C_ProjectLine","parentColumn":"C_Project_ID","fields":{"AD_Org_ID":11,"Line":20,"M_Product_ID":123,"PlannedQty":2.5,"PlannedPrice":36.123456}}],
+ "queries":{"lines":"SELECT Line,PlannedQty,PlannedPrice,PlannedAmt,PlannedMarginAmt FROM C_ProjectLine WHERE C_Project_ID=? ORDER BY Line","header":"SELECT PlannedAmt,PlannedQty,PlannedMarginAmt FROM C_Project WHERE C_Project_ID=?"}}
