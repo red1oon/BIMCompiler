@@ -218,6 +218,8 @@ no posting is pressed.
   recipe cannot be priced from PWD alone. NEXT: look for a PUBLIC Bangladesh source of material prices and, ideally, rate analyses — RHD (Roads & Highways)
   SoR / Analysis of Rates for road works, LGED SoR, BWDB SoR (the prospect's file cites "BWDB Materials Price": the PUBLIC book is fair to use, the prospect's
   sheet is not). Until found: labour + plant children from PWD, the material child priced YELLOW (card) — never a guessed number.
+- **OWNER DECISION 2026-12-18 (verbatim): "no prices, estimates can be used."** So: basic material prices = ESTIMATES from public Bangladesh market
+  sources (source + date kept per price, flagged ESTIMATE on the price list and on a card); PWD stays the source for labour, plant and item rates.
 - **G2 extract** the resource book + the item chapters above, page images at 250 dpi, into a BDT price-list builder with provenance per price.
 - **G3 recipe quantities (consumption per unit) and productivity per day: source not yet found in the SoR files** (the PWD pages give item RATES and
   resource PRICES, not consumption). Look first in ANNEXURE-B and the chapter notes; else YELLOW default by a stated convention (e.g. dry-volume factor for
