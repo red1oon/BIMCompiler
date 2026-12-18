@@ -218,12 +218,51 @@ const BDT = 322, BD = 127;
   //    node, Manufacturing → no AD_Table, role access granted, AD_WF_Node.Duration is an INTEGER in DurationUnit → hours here ──
   const RIG = Number(k.one('SELECT s_resource_id id FROM s_resource WHERE ad_client_id=? AND value=?', [CL, WORKCENTRE]).id);
   const SITE = Number(k.one("SELECT s_resource_id id FROM s_resource WHERE ad_client_id=? AND value='CW-SITE'", [CL]).id);
-  const ROUTE = { setupH: 1, drivingH: 1, perCycle: DATA.conventions.pile_rigs * DATA.conventions.piles_driven_per_rig_day };   // DurationUnit Day (the recipe's rig-day; no time slot - LG12): mobilisation 1 day (YELLOW; PWD 09.14 prices it, gives no time), driving 1 day per cycle of rigs x 2 piles
+  const ROUTE = { setupH: 1, drivingH: 1, perCycle: DATA.conventions.pile_rigs * DATA.conventions.piles_driven_per_rig_day };
+  // ── §12.5 (f), owner 2026-12-19 "Routing carries them": labour + plant are costed by the ROUTING (Activity Control), not issued from the works-order BOM (legacy MPPOrder.java:1597
+  //    books an un-issued resource line as usage variance on Close). One CREW per routing step = a work centre whose day rate = UnitsCycles x sum(recipe resource line qty x its standard
+  //    cost): the recipe's own resources for one cycle, nothing new. Crew sizes come from the driving rate (24 piles/day): mixers = ceil(24 x 1.7318 / 10), rod-binders = ceil(24 x 135.946 / 100).
+  //    Activity Control reads the cost elements with CostingMethod S of type R/O/B (libero_cost.mjs elements + createActivityControl :442-483) -> a "Resource" element (type R, method S;
+  //    MCostElement.beforeSave only keeps Material/Outside Processing unique per method) ──
+  const C = DATA.conventions, RES = new Set(RESP.map((r) => r.v)), RCP = (c) => recipes.find((r) => r.code === c);
+  const lineOf = (c, child) => RCP(c).lines.find((ln) => ln[0] === child)[1];
+  const PER_DAY = ROUTE.perCycle, MIXERS = Math.ceil(PER_DAY * lineOf('PILE-PC-350', 'CON-124') / C.mixer_output_m3_per_day), BINDERS = Math.ceil(PER_DAY * lineOf('PILE-PC-350', 'REB-60') / C.rodbinder_kg_per_day);
+  const CREWS = [
+    { v: 'WC-PILING', recipe: 'CW-GT-01', per: PER_DAY, n: 'Piling crew (' + C.pile_rigs + ' rigs)' },
+    { v: 'WC-BATCHING', recipe: 'CON-124', per: MIXERS * C.mixer_output_m3_per_day, n: 'Batching crew (' + MIXERS + ' mixers)' },
+    { v: 'WC-RODBINDING', recipe: 'REB-60', per: BINDERS * C.rodbinder_kg_per_day, n: 'Rod-binding crew (' + BINDERS + ' rod-binders)' },
+    { v: 'WC-CASTING', recipe: 'PILE-PC-350', per: PER_DAY, n: 'Casting yard (' + PER_DAY + ' piles a day)' }];   // YELLOW: casting keeps pace with driving; the recipe names no casting resource -> rate 0
+  const stdM = (code) => Number((k.one('SELECT currentcostprice c FROM m_cost WHERE m_product_id=? AND m_costelement_id=? AND c_acctschema_id=?', [PID[code], CE, as.id]) || {}).c || 0);
+  CREWS.forEach((cw) => { cw.mix = resLinesOf(cw.recipe).map((ln) => [ln[0], ln[1] * cw.per]); cw.rate = Math.round(cw.mix.reduce((a, [c, q]) => a + q * stdM(c), 0) * 10000) / 10000; });
+  function resLinesOf(c) { return RCP(c).lines.filter((ln) => RES.has(ln[0])); }
+  // LG16 (Libero, source read): CRP reads the resource type UOM SYMBOL (DefaultRoutingServiceImpl.java:519, needs D) and Activity Control reads its X12DE355 (getDurationBaseSec :735-760,
+  //   isDay = DA only) - stock "Day" is d/DA (CRP refuses, LG13), stock "Work Day" is D/WD (Activity Control refuses "@NotSupported@ @C_UOM_ID@=Work Day"). The tenant's own UOM
+  //   "Crew day" (symbol D, X12 DA; legacy C_UOM is unique on (client, name) only) satisfies both readers.
+  step('S9u', (trx) => { const u = mk(trx, 'c_uom', { x12de355: 'DA', uomsymbol: 'D', name: 'Crew day', stdprecision: 2, costingprecision: 4, isdefault: 'N' });
+    mk(trx, 's_resourcetype', { value: 'CREW-DAY', name: 'Crew (day)', c_uom_id: u.id(), m_product_category_id: CAT.RES, c_taxcategory_id: R.taxCategoryId, allowuomfractions: 'Y', isdateslot: 'Y', istimeslot: 'N', issingleassignment: 'N',
+      onmonday: 'Y', ontuesday: 'Y', onwednesday: 'Y', onthursday: 'Y', onfriday: 'Y', onsaturday: 'Y', onsunday: 'N' }); });
+  RTYPE['CREW-DAY'] = Number(k.one("SELECT s_resourcetype_id id FROM s_resourcetype WHERE ad_client_id=? AND value='CREW-DAY'", [CL]).id);
+  step('S9g', (trx) => {
+    mk(trx, 'm_costelement', { name: 'Resource', description: 'Labour and plant booked by the routing (Activity Control)', costelementtype: 'R', costingmethod: 'S', iscalculated: 'N' });
+    CREWS.forEach((cw) => mk(trx, 's_resource', { ad_org_id: OG, value: cw.v, name: cw.n, description: 'per day: ' + cw.mix.map(([c, q]) => q + ' ' + c).join(' + '), s_resourcetype_id: RTYPE['CREW-DAY'], m_warehouse_id: R.warehouseId,
+      isavailable: 'Y', percentutilization: 100, dailycapacity: 8, ismanufacturingresource: 'Y', manufacturingresourcetype: 'WC' }));
+  });
+  const CE_R = Number(k.one("SELECT m_costelement_id id FROM m_costelement WHERE ad_client_id=? AND costelementtype='R'", [CL]).id);
+  const COSTTYPE = Number(k.one('SELECT m_costtype_id id FROM c_acctschema WHERE c_acctschema_id=?', [as.id]).id);
+  CREWS.forEach((cw) => { cw.res = Number(k.one('SELECT s_resource_id id FROM s_resource WHERE ad_client_id=? AND value=?', [CL, cw.v]).id); cw.prod = Number(k.one('SELECT m_product_id id FROM m_product WHERE s_resource_id=?', [cw.res]).id); });
+  step('S9h', (trx) => {   // the Product Costs tab: the crew's Resource-element standard cost = its day rate
+    CREWS.forEach((cw) => { const ex = k.one('SELECT * FROM m_cost WHERE m_product_id=? AND m_costelement_id=? AND c_acctschema_id=?', [cw.prod, CE_R, as.id]);
+      if (ex) ML.saveEx(trx, 'm_cost', trx.get('m_cost', ex.m_cost_id), { currentcostprice: cw.rate });
+      else mk(trx, 'm_cost', { m_product_id: cw.prod, m_attributesetinstance_id: 0, c_acctschema_id: as.id, m_costtype_id: COSTTYPE, m_costelement_id: CE_R, currentcostprice: cw.rate, futurecostprice: 0, currentqty: 0, cumulatedamt: 0, cumulatedqty: 0 }); });
+  });
+  const CREWRATE = CREWS.map((cw) => [cw.v, cw.per, cw.rate, Number((k.one('SELECT currentcostprice c FROM m_cost WHERE m_product_id=? AND m_costelement_id=?', [cw.prod, CE_R]) || {}).c)]);
+  say('§CW-SEQ-S9 crews mixers=' + MIXERS + ' rodbinders=' + BINDERS + ' ' + JSON.stringify(CREWS.map((cw) => ({ v: cw.v, per: cw.per, mix: cw.mix, rate: cw.rate }))) + ' stored=' + JSON.stringify(CREWRATE) + ' resourceElement=' + CE_R);
+  const PILECREW = CREWS[0].res;   // DurationUnit Day (the recipe's rig-day; no time slot - LG12): mobilisation 1 day (YELLOW; PWD 09.14 prices it, gives no time), driving 1 day per cycle of rigs x 2 piles
   step('S9a', (trx) => {
-    const w = ML.newRecord(trx, 'ad_workflow', { ad_client_id: CL, ad_org_id: 0, value: 'CW-GT-01', name: 'Driven piles 350 mm, 18 m (routing)', workflowtype: 'M', accesslevel: '3', entitytype: 'U', author: 'Civil Works', durationunit: 'D', s_resource_id: RIG,
+    const w = ML.newRecord(trx, 'ad_workflow', { ad_client_id: CL, ad_org_id: 0, value: 'CW-GT-01', name: 'Driven piles 350 mm, 18 m (routing)', workflowtype: 'M', accesslevel: '3', entitytype: 'U', author: 'Civil Works', durationunit: 'D', s_resource_id: PILECREW,
       description: 'Mobilisation (setup ' + ROUTE.setupH + ' day) then driving ' + ROUTE.drivingH + ' day per cycle of ' + ROUTE.perCycle + ' piles (' + DATA.conventions.pile_rigs + ' rigs x ' + DATA.conventions.piles_driven_per_rig_day + ' piles per rig-day)' }).saveEx();
-    const n1 = ML.newRecord(trx, 'ad_wf_node', { ad_client_id: CL, ad_org_id: 0, ad_workflow_id: w.id(), value: '10', name: 'Mobilisation', action: 'Z', entitytype: 'U', s_resource_id: RIG, setuptime: ROUTE.setupH, duration: 0, unitscycles: 1 }).saveEx();
-    const n2 = ML.newRecord(trx, 'ad_wf_node', { ad_client_id: CL, ad_org_id: 0, ad_workflow_id: w.id(), value: '20', name: 'Driving', action: 'Z', entitytype: 'U', s_resource_id: RIG, duration: ROUTE.drivingH, unitscycles: ROUTE.perCycle }).saveEx();
+    const n1 = ML.newRecord(trx, 'ad_wf_node', { ad_client_id: CL, ad_org_id: 0, ad_workflow_id: w.id(), value: '10', name: 'Mobilisation', action: 'Z', entitytype: 'U', s_resource_id: PILECREW, setuptime: ROUTE.setupH, duration: 0, unitscycles: 1 }).saveEx();
+    const n2 = ML.newRecord(trx, 'ad_wf_node', { ad_client_id: CL, ad_org_id: 0, ad_workflow_id: w.id(), value: '20', name: 'Driving', action: 'Z', entitytype: 'U', s_resource_id: PILECREW, duration: ROUTE.drivingH, unitscycles: ROUTE.perCycle }).saveEx();
     ML.newRecord(trx, 'ad_wf_nodenext', { ad_client_id: CL, ad_org_id: 0, ad_wf_node_id: n1.id(), ad_wf_next_id: n2.id(), entitytype: 'U' }).saveEx();
   });
   const WF = Number(k.one("SELECT ad_workflow_id id FROM ad_workflow WHERE ad_client_id=? AND value='CW-GT-01'", [CL]).id);
@@ -276,7 +315,7 @@ const BDT = 322, BD = 127;
     step('S11r', (trx) => { ML.saveEx(trx, 'pp_product_bom', trx.get('pp_product_bom', BOM['CW-GT-01']), { value: 'CW-GT-01-COST', name: GT.name + ' (costing)' }); });
     step('S11a', (trx) => {
       const b = mk(trx, 'pp_product_bom', { ad_org_id: 0, m_product_id: PID['CW-GT-01'], value: 'CW-GT-01', name: GT.name + ' (make-to-order)', bomtype: 'O', bomuse: 'M', validfrom: '2022-06-15 00:00:00', c_uom_id: uomOf(GT.uom), description: 'Manufacturing BOM for works orders from the Project Order' });
-      GT.lines.forEach((ln, i) => mk(trx, 'pp_product_bomline', { ad_org_id: 0, pp_product_bom_id: b.id(), m_product_id: PID[ln[0]], line: (i + 1) * 10, qtybom: ln[1], scrap: (ln[2] || {}).scrap_pct || 0, componenttype: 'CO', isqtypercentage: 'N', c_uom_id: Number(k.one('SELECT c_uom_id u FROM m_product WHERE m_product_id=?', [PID[ln[0]]]).u), validfrom: '2022-06-15 00:00:00' }));
+      GT.lines.filter((ln) => !RES.has(ln[0])).forEach((ln, i) => mk(trx, 'pp_product_bomline', { ad_org_id: 0, pp_product_bom_id: b.id(), m_product_id: PID[ln[0]], line: (i + 1) * 10, qtybom: ln[1], scrap: (ln[2] || {}).scrap_pct || 0, componenttype: 'CO', isqtypercentage: 'N', c_uom_id: Number(k.one('SELECT c_uom_id u FROM m_product WHERE m_product_id=?', [PID[ln[0]]]).u), validfrom: '2022-06-15 00:00:00' }));
     });
     const SOdt = Number(k.one("SELECT c_doctype_id id FROM c_doctype WHERE ad_client_id=? AND docbasetype='SOO' AND docsubtypeso='SO'", [CL]).id);
     step('S11b', (trx) => { ML.saveEx(trx, 'c_order', trx.get('c_order', ORD.c_order_id), { c_doctypetarget_id: SOdt }); });
@@ -293,6 +332,147 @@ const BDT = 322, BD = 127;
     say('§CW-SEQ-S11 complete ok=' + CO.ok + ' ' + (CO.error || '') + ' order=' + JSON.stringify(ordNow) + ' MO=' + (MO && JSON.stringify({ no: MO.documentno, st: MO.docstatus, q: MO.qtyordered, bom: MO.pp_product_bom_id, wf: MO.ad_workflow_id, plant: MO.s_resource_id, start: MO.datestartschedule, finish: MO.datefinishschedule, desc: MO.description })));
     say('§CW-SEQ-S11 MO bomlines=' + JSON.stringify(MOB.map((b) => [b.v, b.qb, b.qr])) + ' nodes=' + JSON.stringify(MON.map((n) => [n.value, n.name, n.setuptime, n.duration, n.sr, n.dr])) + ' mrp=' + JSON.stringify(MRP.map((m) => [m.ordertype, m.typemrp, m.docstatus, m.qty, m.ds && String(m.ds).slice(0, 10), m.df && String(m.df).slice(0, 10)])));
   }
+  // ── S12 the works orders WORKED (§12.5 (f)): routings + works-order BOMs for the made items, planner-made MOs read off the parent's BOM line, the raw materials bought and received,
+  //    then bottom-up per order: Activity Control per routing step (as planned) -> Order Receipt & Issue BackFlush -> Close. Every quantity is read from the previous document. ──
+  let S12 = null;
+  if (MO) {
+    const lib = (await import('file://' + path.join(ERP, 'plugins', 'libero_cost.mjs'))).create({ docAction: ML });   // the collector entry points (as witness_libero_activity.js imports them)
+    const CASTPER = PER_DAY;   // YELLOW: casting keeps pace with driving (the recipe names no casting resource)
+    const ROUTES = [
+      { code: 'CON-124', n: 'Concrete batching (routing)', res: CREWS[1].res, nodes: [['10', 'Batching', 0, 1, CREWS[1].per]] },
+      { code: 'REB-60', n: 'Reinforcement cut and bend (routing)', res: CREWS[2].res, nodes: [['10', 'Cut and bend', 0, 1, CREWS[2].per]] },
+      { code: 'PILE-PC-350', n: 'Precast pile casting (routing)', res: CREWS[3].res, nodes: [['10', 'Casting', 0, 1, CASTPER]] }];
+    step('S12a', (trx) => {
+      ROUTES.forEach((rt) => {
+        const w = ML.newRecord(trx, 'ad_workflow', { ad_client_id: CL, ad_org_id: 0, value: rt.code, name: rt.n, workflowtype: 'M', accesslevel: '3', entitytype: 'U', author: 'Civil Works', durationunit: 'D', s_resource_id: rt.res,
+          description: rt.nodes.map((x) => x[1] + ' ' + x[3] + ' day per cycle of ' + x[4]).join(', ') }).saveEx();
+        rt.nodes.forEach((x) => ML.newRecord(trx, 'ad_wf_node', { ad_client_id: CL, ad_org_id: 0, ad_workflow_id: w.id(), value: x[0], name: x[1], action: 'Z', entitytype: 'U', s_resource_id: rt.res, setuptime: x[2], duration: x[3], unitscycles: x[4] }).saveEx());
+      });
+    });
+    ROUTES.forEach((rt) => { rt.wf = Number(k.one('SELECT ad_workflow_id id FROM ad_workflow WHERE ad_client_id=? AND value=?', [CL, rt.code]).id); rt.start = Number(k.one("SELECT ad_wf_node_id id FROM ad_wf_node WHERE ad_workflow_id=? AND value='10'", [rt.wf]).id); });
+    step('S12b', (trx) => { ROUTES.forEach((rt) => ML.saveEx(trx, 'ad_workflow', trx.get('ad_workflow', rt.wf), { ad_wf_node_id: rt.start })); });
+    // works-order BOMs (BOMUse M): the materials of each recipe; the A/A costing BOMs stay for Rollup BOM Cost
+    step('S12c', (trx) => {
+      ROUTES.forEach((rt) => { const r = RCP(rt.code); const b = mk(trx, 'pp_product_bom', { ad_org_id: 0, m_product_id: PID[rt.code], value: rt.code + '-WO', name: r.name + ' (works order)', bomtype: 'A', bomuse: 'M', validfrom: '2022-06-15 00:00:00', c_uom_id: uomOf(r.uom), description: 'Materials only; labour and plant ride the routing' });
+        r.lines.filter((ln) => !RES.has(ln[0])).forEach((ln, i) => mk(trx, 'pp_product_bomline', { ad_org_id: 0, pp_product_bom_id: b.id(), m_product_id: PID[ln[0]], line: (i + 1) * 10, qtybom: ln[1], scrap: (ln[2] || {}).scrap_pct || 0, componenttype: 'CO', isqtypercentage: 'N',
+          c_uom_id: Number(k.one('SELECT c_uom_id u FROM m_product WHERE m_product_id=?', [PID[ln[0]]]).u), validfrom: '2022-06-15 00:00:00' })); });
+    });
+    ROUTES.forEach((rt) => { rt.bom = Number(k.one('SELECT pp_product_bom_id id FROM pp_product_bom WHERE ad_client_id=? AND value=?', [CL, rt.code + '-WO']).id); });
+    step('S12d', (trx) => {   // Product Planning: BOM + routing + plant + warehouse (PILE-PC-350's S9 row gains them; the made items get theirs)
+      ROUTES.forEach((rt) => { const ex = k.one('SELECT pp_product_planning_id id FROM pp_product_planning WHERE m_product_id=?', [PID[rt.code]]);
+        if (ex) ML.saveEx(trx, 'pp_product_planning', trx.get('pp_product_planning', ex.id), { pp_product_bom_id: rt.bom, ad_workflow_id: rt.wf });
+        else mk(trx, 'pp_product_planning', { ad_org_id: OG, m_warehouse_id: R.warehouseId, s_resource_id: SITE, iscreateplan: 'Y', isrequiredmrp: 'Y', ismps: 'N', isphantom: 'N', isissue: 'N', isrequireddrp: 'N', m_product_id: PID[rt.code], pp_product_bom_id: rt.bom, ad_workflow_id: rt.wf }); });
+    });
+    const MOP = Number(k.one("SELECT c_doctype_id id FROM c_doctype WHERE ad_client_id=? AND docbasetype='MOP' ORDER BY isdefault DESC, 1 LIMIT 1", [CL]).id);
+    const reqOf = (oid, code) => Number(k.one('SELECT qtyrequiered q FROM pp_order_bomline WHERE pp_order_id=? AND m_product_id=?', [oid, PID[code]]).q);
+    // the Manufacturing Order window: product -> CalloutOrder.product fills BOM + routing from Product Planning; DateOrdered / DateStartSchedule default @#Date@; DatePromised typed = the parent's start
+    function makeMO(code, qty, parent) {
+      const pl = k.one('SELECT * FROM pp_product_planning WHERE m_product_id=?', [PID[code]]);
+      let id = null;
+      step('S12-mo-' + code, (trx) => { const o = mk(trx, 'pp_order', { ad_org_id: OG, line: 10, m_product_id: PID[code], pp_product_bom_id: pl.pp_product_bom_id, ad_workflow_id: pl.ad_workflow_id, s_resource_id: pl.s_resource_id, m_warehouse_id: pl.m_warehouse_id,
+        c_uom_id: Number(k.one('SELECT c_uom_id u FROM m_product WHERE m_product_id=?', [PID[code]]).u), qtyentered: qty, qtyordered: qty, dateordered: MO.dateordered, datestartschedule: MO.dateordered, datepromised: parent.datestartschedule, datefinishschedule: parent.datestartschedule,
+        c_doctype_id: MOP, c_doctypetarget_id: MOP, docstatus: 'DR', docaction: 'CO', priorityrule: '5', description: 'For ' + parent.documentno + ' (' + k.one('SELECT value v FROM m_product WHERE m_product_id=?', [parent.m_product_id]).v + ')' }); });
+      id = Number(k.one('SELECT pp_order_id id FROM pp_order WHERE ad_client_id=? AND m_product_id=? ORDER BY pp_order_id DESC LIMIT 1', [CL, PID[code]]).id);
+      const r = k.inTrx(S, { ws: 'cw-seq-mo-co-' + code }, (trx) => { const x = ML.runWorkflow(trx, 'pp_order', id, 'CO'); return { ok: !!x && x.ok !== false, error: x && (x.msg || x.error) }; });
+      const o = k.one('SELECT * FROM pp_order WHERE pp_order_id=?', [id]);
+      say('§CW-SEQ-S12 MO ' + o.documentno + ' ' + code + ' qty=' + o.qtyordered + ' promised=' + o.datepromised + ' complete ok=' + r.ok + ' ' + (r.error || '') + ' status=' + o.docstatus + ' lines=' + JSON.stringify(k.q('SELECT m.value v, bl.qtyrequiered q, bl.scrap s FROM pp_order_bomline bl JOIN m_product m ON m.m_product_id=bl.m_product_id WHERE bl.pp_order_id=? ORDER BY bl.line', [id]).map((b) => [b.v, b.q, b.s])) + ' nodes=' + JSON.stringify(k.q('SELECT name, durationrequiered d, setuptimerequiered s, qtyrequiered q, s_resource_id r FROM pp_order_node WHERE pp_order_id=?', [id]).map((n) => [n.name, n.q, n.d, n.s, n.r])));
+      if (!r.ok) r.log.filter((l) => /§|ERR/.test(l)).slice(0, 10).forEach((l) => say('    ' + String(l).slice(0, 240)));
+      return o;
+    }
+    const MOCAST = makeMO('PILE-PC-350', reqOf(MO.pp_order_id, 'PILE-PC-350'), MO);
+    const MOCON = makeMO('CON-124', reqOf(MOCAST.pp_order_id, 'CON-124'), MOCAST);
+    const MOREB = makeMO('REB-60', reqOf(MOCAST.pp_order_id, 'REB-60'), MOCAST);
+    // ── purchase: the materials the works orders need (sum of QtyRequired over the MO BOM lines), one Purchase Order, one Material Receipt ──
+    const NEED = {}; [MOCON, MOREB].forEach((o) => k.q('SELECT m_product_id p, qtyrequiered q FROM pp_order_bomline WHERE pp_order_id=?', [o.pp_order_id]).forEach((b) => { NEED[b.p] = (NEED[b.p] || 0) + Number(b.q); }));
+    const PT = Number(k.one("SELECT c_paymentterm_id id FROM c_paymentterm WHERE ad_client_id=? AND isdefault='Y' ORDER BY 1 LIMIT 1", [CL]).id);
+    step('S12e', (trx) => {
+      const loc = mk(trx, 'c_location', { ad_org_id: 0, c_country_id: BD, city: 'Dhaka', address1: 'Supplier yard' });
+      const bp = mk(trx, 'c_bpartner', { ad_org_id: 0, value: 'CW-SUPPLIER', name: 'Materials supplier', iscustomer: 'N', isvendor: 'Y', isemployee: 'N', c_bp_group_id: Number(k.one('SELECT c_bp_group_id id FROM c_bp_group WHERE ad_client_id=? ORDER BY isdefault DESC, 1 LIMIT 1', [CL]).id), po_paymentterm_id: PT, c_paymentterm_id: PT });
+      mk(trx, 'c_bpartner_location', { ad_org_id: 0, c_bpartner_id: bp.id(), c_location_id: loc.id(), name: 'Dhaka', isbillto: 'Y', isshipto: 'Y', ispayfrom: 'Y', isremitto: 'Y' });
+    });
+    const VBP = Number(k.one("SELECT c_bpartner_id id FROM c_bpartner WHERE ad_client_id=? AND value='CW-SUPPLIER'", [CL]).id), VBPL = Number(k.one('SELECT c_bpartner_location_id id FROM c_bpartner_location WHERE c_bpartner_id=?', [VBP]).id);
+    const MATPL = Number(k.one("SELECT m_pricelist_id id FROM m_pricelist WHERE ad_client_id=? AND name LIKE 'Material estimates%'", [CL]).id);
+    const POO = Number(k.one("SELECT c_doctype_id id FROM c_doctype WHERE ad_client_id=? AND docbasetype='POO' AND name='Purchase Order'", [CL]).id);
+    const priceOf = (p) => Number(k.one('SELECT pp.pricestd s FROM m_productprice pp JOIN m_pricelist_version v ON v.m_pricelist_version_id=pp.m_pricelist_version_id WHERE v.m_pricelist_id=? AND pp.m_product_id=?', [MATPL, p]).s);
+    step('S12f', (trx) => {
+      const po = mk(trx, 'c_order', { ad_org_id: OG, issotrx: 'N', c_doctypetarget_id: POO, c_doctype_id: POO, c_bpartner_id: VBP, c_bpartner_location_id: VBPL, bill_bpartner_id: VBP, bill_location_id: VBPL, m_warehouse_id: R.warehouseId, m_pricelist_id: MATPL, c_currency_id: BDT,
+        c_paymentterm_id: PT, salesrep_id: Number(k.one("SELECT ad_user_id id FROM ad_user WHERE ad_client_id=? AND name='cwadmin'", [CL]).id), dateordered: MO.dateordered, dateacct: MO.dateordered, datepromised: MOCON.datestartschedule, description: 'Materials for works orders ' + [MOCON, MOREB].map((o) => o.documentno).join(', '),
+        docstatus: 'DR', docaction: 'CO', deliveryrule: 'A', invoicerule: 'D', deliveryviarule: 'P', priorityrule: '5', freightcostrule: 'I', paymentrule: 'P' });
+      Object.keys(NEED).forEach((p, i) => { const pr = priceOf(Number(p)); mk(trx, 'c_orderline', { ad_org_id: OG, c_order_id: po.id(), line: (i + 1) * 10, m_product_id: Number(p), c_uom_id: Number(k.one('SELECT c_uom_id u FROM m_product WHERE m_product_id=?', [Number(p)]).u),
+        qtyentered: NEED[p], qtyordered: NEED[p], priceentered: pr, priceactual: pr, pricelist: pr, m_warehouse_id: R.warehouseId, c_currency_id: BDT, c_tax_id: Number(k.one("SELECT c_tax_id id FROM c_tax WHERE ad_client_id=? AND isactive='Y' ORDER BY isdefault DESC, 1 LIMIT 1", [CL]).id), datepromised: MOCON.datestartschedule, dateordered: MO.dateordered }); });
+    });
+    const PO = k.one("SELECT * FROM c_order WHERE ad_client_id=? AND issotrx='N' ORDER BY c_order_id DESC LIMIT 1", [CL]);
+    const POCO = k.inTrx(S, { ws: 'cw-seq-po-co' }, (trx) => { const x = ML.runWorkflow(trx, 'c_order', PO.c_order_id, 'CO'); return { ok: !!x && x.ok !== false, error: x && (x.msg || x.error) }; });
+    if (!POCO.ok) POCO.log.filter((l) => /§|ERR/.test(l)).slice(0, 10).forEach((l) => say('    ' + String(l).slice(0, 240)));
+    const POL = k.q('SELECT ol.c_orderline_id id, m.value v, ol.m_product_id p, ol.qtyordered q, ol.priceactual pr, ol.linenetamt a, ol.c_uom_id u FROM c_orderline ol JOIN m_product m ON m.m_product_id=ol.m_product_id WHERE ol.c_order_id=? ORDER BY ol.line', [PO.c_order_id]);
+    say('§CW-SEQ-S12 PO ' + PO.documentno + ' complete ok=' + POCO.ok + ' ' + (POCO.error || '') + ' status=' + k.one('SELECT docstatus s FROM c_order WHERE c_order_id=?', [PO.c_order_id]).s + ' total=' + k.one('SELECT grandtotal g FROM c_order WHERE c_order_id=?', [PO.c_order_id]).g + ' lines=' + JSON.stringify(POL.map((l) => [l.v, l.q, l.pr, l.a])));
+    const MMR = Number(k.one("SELECT c_doctype_id id FROM c_doctype WHERE ad_client_id=? AND docbasetype='MMR' AND name='MM Receipt'", [CL]).id);
+    const LOC = Number(k.one("SELECT m_locator_id id FROM m_locator WHERE m_warehouse_id=? ORDER BY isdefault DESC, 1 LIMIT 1", [R.warehouseId]).id);
+    step('S12g', (trx) => {   // Material Receipt window, lines picked from the PO (C_OrderLine_ID), quantity = the ordered quantity
+      const io = mk(trx, 'm_inout', { ad_org_id: OG, issotrx: 'N', c_doctype_id: MMR, movementtype: 'V+', c_order_id: PO.c_order_id, c_bpartner_id: VBP, c_bpartner_location_id: VBPL, m_warehouse_id: R.warehouseId, movementdate: MO.dateordered, dateacct: MO.dateordered, dateordered: MO.dateordered,
+        docstatus: 'DR', docaction: 'CO', deliveryrule: 'A', deliveryviarule: 'P', freightcostrule: 'I', priorityrule: '5', salesrep_id: PO.salesrep_id });
+      POL.forEach((l, i) => mk(trx, 'm_inoutline', { ad_org_id: OG, m_inout_id: io.id(), line: (i + 1) * 10, m_product_id: l.p, c_orderline_id: l.id, m_locator_id: LOC, c_uom_id: l.u, qtyentered: l.q, movementqty: l.q }));
+    });
+    const IO = k.one('SELECT * FROM m_inout WHERE ad_client_id=? AND c_order_id=? ORDER BY m_inout_id DESC LIMIT 1', [CL, PO.c_order_id]);
+    const IOCO = k.inTrx(S, { ws: 'cw-seq-mr-co' }, (trx) => { const x = ML.runWorkflow(trx, 'm_inout', IO.m_inout_id, 'CO'); return { ok: !!x && x.ok !== false, error: x && (x.msg || x.error) }; });
+    if (!IOCO.ok) IOCO.log.filter((l) => /§|ERR/.test(l)).slice(0, 10).forEach((l) => say('    ' + String(l).slice(0, 240)));
+    const onHand = (code) => Number(k.one('SELECT COALESCE(SUM(qtyonhand),0) s FROM m_storageonhand WHERE m_product_id=?', [PID[code]]).s);
+    const MATS = Object.keys(NEED).map((p) => k.one('SELECT value v FROM m_product WHERE m_product_id=?', [Number(p)]).v);
+    const OH0 = MATS.map((v) => [v, onHand(v)]);
+    say('§CW-SEQ-S12 MR ' + IO.documentno + ' complete ok=' + IOCO.ok + ' ' + (IOCO.error || '') + ' status=' + k.one('SELECT docstatus s FROM m_inout WHERE m_inout_id=?', [IO.m_inout_id]).s + ' onhand=' + JSON.stringify(OH0));
+    // ── work each order bottom-up: Activity Control per routing step, as planned (qty = the step's open qty; duration = Duration x ceil(qty / UnitsCycles), the collector callout;
+    //    setup = the step's required setup), dated the order's promise; then Order Receipt & Issue BackFlush (--break=noIssue: OnlyReceipt); then Close ──
+    // the site reports on the day the work finishes: the session #Date of that login = the report day (legacy WS/UI session date; auto period control judges the
+    //   MovementDate against it: a report dated in the future is refused @PeriodClosed@, as legacy does)
+    function inTrxOn(day, meta, fn) {
+      const e = k.env(S); e.date = String(day).slice(0, 10) + ' 00:00:00'; e.now = String(day).slice(0, 10) + ' 17:00:00';
+      const trx = new ML.Trx(k.q, e); let r;
+      try { r = fn(trx) || { ok: true }; } catch (ex) { r = { ok: false, error: 'model threw: ' + (ex && ex.message) }; trx.say('§MODEL-ERR ' + (ex && ex.stack || ex)); }
+      const ok = r.ok !== false, ops = ok ? trx.groupOps() : []; if (ok && ops.length) k.commit(S, ops, meta);
+      return Object.assign({}, r, { ok, ops, log: trx.log });
+    }
+    // the calendar for every year a report falls in (C_Year + Create Periods, AD_Process 100 YearCreatePeriods)
+    const CAL = Number(k.one('SELECT c_calendar_id id FROM c_year WHERE ad_client_id=? LIMIT 1', [CL]).id);
+    const YEARS = [...new Set([MOCON, MOREB, MOCAST, MO].map((o) => String(o.datepromised).slice(0, 4)))].filter((y) => !k.one('SELECT 1 x FROM c_year WHERE ad_client_id=? AND fiscalyear=?', [CL, y]));
+    YEARS.forEach((y) => { step('S12y' + y, (trx) => { mk(trx, 'c_year', { c_calendar_id: CAL, fiscalyear: y }); });
+      const yid = Number(k.one('SELECT c_year_id id FROM c_year WHERE ad_client_id=? AND fiscalyear=?', [CL, y]).id);
+      const x = k.inTrx(S, { ws: 'cw-seq-proc-100' }, (trx) => { const tx = AP.runInTrx(trx, 100, { tableId: 177, recordId: yid, params: {} }); return { ok: !!tx.ok, summary: tx.summary }; });
+      say('§CW-SEQ-S12 year ' + y + ' create periods ok=' + x.ok + ' "' + String(x.summary || x.error || '').slice(0, 60) + '" periods=' + k.one('SELECT count(*) n FROM c_period WHERE c_year_id=?', [yid]).n); });
+    // the Make-To-Order works order is created Drafted (createMO: DocAction CO); the planner completes it
+    const MOCO = k.inTrx(S, { ws: 'cw-seq-mto-co' }, (trx) => { const x = ML.runWorkflow(trx, 'pp_order', MO.pp_order_id, 'CO'); return { ok: !!x && x.ok !== false, error: x && (x.msg || x.error) }; });
+    say('§CW-SEQ-S12 MTO order ' + MO.documentno + ' complete ok=' + MOCO.ok + ' ' + (MOCO.error || '') + ' status=' + k.one('SELECT docstatus s FROM pp_order WHERE pp_order_id=?', [MO.pp_order_id]).s);
+    const DONE = [];
+    function work(o) {
+      const when = o.datepromised, nodes = k.q('SELECT * FROM pp_order_node WHERE pp_order_id=? ORDER BY value', [o.pp_order_id]);
+      const r = inTrxOn(when, { ws: 'cw-seq-work-' + o.documentno }, (trx) => {
+        const DT = lib.mccDocType(trx);
+        nodes.forEach((n) => { const qty = Number(n.qtyrequiered) - Number(n.qtydelivered), cyc = Number(n.unitscycles) > 0 ? Math.ceil(qty / Number(n.unitscycles)) : Math.trunc(qty);
+          lib.createCollector(trx, trx.get('pp_order', o.pp_order_id), { type: '160', docTypeId: DT, locatorId: LOC, asiId: 0, movementDate: when, qty, scrap: 0, reject: 0, bomLineId: 0, nodeId: n.pp_order_node_id, resourceId: n.s_resource_id, productId: o.m_product_id,
+            durationSetup: Number(n.setuptimerequiered || 0), duration: Number(n.duration) * cyc }); });
+        // Order Receipt & Issue run twice, "Only Issue" then "Only Receipt": the BackFlush rule issues toDeliver x QtyBOM unscaled and without scrap (OrderReceiptIssue.java:469-478,
+        //   "TODO: set Number scale"; twin equal) -> 5,772.0894 m3 asked of 5,772.089 bought ("Should not happen", LG17) and the 5% rod allowance left over (LG18). Only Issue issues the
+        //   OPEN required quantity (rounded, scrap included) = what was bought.  --break=noIssue: receipt only.
+        if (BREAK !== 'noIssue') lib.backflush(trx, o.pp_order_id, { rule: 'OnlyIssue', movementDate: when });
+        lib.backflush(trx, o.pp_order_id, { rule: 'OnlyReceipt', movementDate: when });
+        return { ok: true };
+      });
+      if (!r.ok) { say('§CW-SEQ-S12 work ' + o.documentno + ' FAILED ' + r.error); r.log.filter((l) => /§|ERR/.test(l)).slice(-12).forEach((l) => say('    ' + String(l).slice(0, 260))); }
+      const cl = r.ok ? inTrxOn(when, { ws: 'cw-seq-close-' + o.documentno }, (trx) => { const x = ML.runWorkflow(trx, 'pp_order', o.pp_order_id, 'CL'); return { ok: !!x && x.ok !== false, error: x && (x.msg || x.error) }; }) : { ok: false, error: 'not worked' };
+      if (r.ok && !cl.ok) cl.log.filter((l) => /§|ERR/.test(l)).slice(-10).forEach((l) => say('    ' + String(l).slice(0, 260)));
+      const cc = k.q('SELECT costcollectortype t, docstatus s, movementqty q, durationreal d, setuptimereal su, m_product_id p, s_resource_id res FROM pp_cost_collector WHERE pp_order_id=? ORDER BY pp_cost_collector_id', [o.pp_order_id]);
+      const act = k.q("SELECT cd.amt a, cd.qty q FROM m_costdetail cd JOIN pp_cost_collector c ON c.pp_cost_collector_id=cd.pp_cost_collector_id WHERE c.pp_order_id=? AND c.costcollectortype='160' AND cd.c_acctschema_id=?", [o.pp_order_id, as.id]);
+      const fin = k.one('SELECT docstatus s, qtydelivered d, qtyordered q FROM pp_order WHERE pp_order_id=?', [o.pp_order_id]);
+      const byType = {}; k.q('SELECT c.costcollectortype t, SUM(cd.amt) a FROM m_costdetail cd JOIN pp_cost_collector c ON c.pp_cost_collector_id=cd.pp_cost_collector_id WHERE c.pp_order_id=? AND cd.c_acctschema_id=? GROUP BY c.costcollectortype', [o.pp_order_id, as.id]).forEach((x) => { byType[x.t] = Math.round(Number(x.a) * 10000) / 10000; });
+      const rec = { no: o.documentno, code: k.one('SELECT value v FROM m_product WHERE m_product_id=?', [o.m_product_id]).v, work: r.ok, close: cl.ok, st: fin.s, delivered: Number(fin.d), ordered: Number(fin.q),
+        cc: cc.map((c) => [c.t, c.s, Number(c.q), Number(c.d || 0), Number(c.su || 0)]), activityCost: act.reduce((a, x) => a + Number(x.a), 0), activityQty: act.reduce((a, x) => a + Number(x.q), 0), costByType: byType };
+      say('§CW-SEQ-S12 worked ' + JSON.stringify(rec) + (cl.ok ? '' : ' close=' + cl.error));
+      DONE.push(rec); return rec;
+    }
+    [MOCON, MOREB, MOCAST, k.one('SELECT * FROM pp_order WHERE pp_order_id=?', [MO.pp_order_id])].forEach(work);
+    const OH1 = ['MAT-CEMENT', 'MAT-SAND', 'MAT-CHIPS', 'MAT-ROD', 'CON-124', 'REB-60', 'PILE-PC-350', 'CW-GT-01'].map((v) => [v, onHand(v)]);
+    say('§CW-SEQ-S12 onhand-after ' + JSON.stringify(OH1));
+    S12 = { MOCAST, MOCON, MOREB, NEED, POL, POCO, IOCO, OH0, OH1, DONE, MATS };
+  }
   // ── witness W-CW-SEQ-COST: rolled-up current cost == the hand values; 3 runs move (CW-GT-01 sits 3 levels above the leaves) ──
   const got = cur(); let judged = 0, failed = 0;
   Object.keys(HAND).forEach((c) => { judged++; const ok = got[c] != null && Math.abs(got[c] - HAND[c]) < 0.00005; if (!ok) failed++; say('  §CW-SEQ-CHECK ' + c + ' current=' + got[c] + ' hand=' + HAND[c] + ' ' + (ok ? 'OK' : 'FAIL')); });
@@ -305,7 +485,7 @@ const BDT = 322, BD = 127;
       tot += Number(r.a); const ok = Math.abs(Number(r.a) - amt) < 0.0051 && Math.abs(Number(r.mg) - mg) < 0.0051; if (!ok) failed++; say('  §CW-SEQ-CHECK line ' + r.line + ' ' + r.v + ' amt=' + r.a + '/' + amt + ' margin=' + r.mg + '/' + mg + ' ' + (ok ? 'OK' : 'FAIL')); });
     judged++; const hok = Math.abs(Number(global.__S8.H.a) - tot) < 0.0051; if (!hok) failed++; say('  §CW-SEQ-CHECK header plannedamt=' + global.__S8.H.a + ' sum(lines)=' + tot.toFixed(2) + ' ' + (hok ? 'OK' : 'FAIL'));
   }
-  { judged++; const ok = WFR.isvalid === 'Y' && WFR.ad_table_id == null && WFR.durationunit === 'D' && NODES.length === 2 && Number(NODES[0].setuptime) === ROUTE.setupH && Number(NODES[1].duration) === ROUTE.drivingH && NODES.every((n) => Number(n.s_resource_id) === RIG) && NEXT.length === 1 && Number(NEXT[0].seqno) === 10 && ACC.length === 1;
+  { judged++; const ok = WFR.isvalid === 'Y' && WFR.ad_table_id == null && WFR.durationunit === 'D' && NODES.length === 2 && Number(NODES[0].setuptime) === ROUTE.setupH && Number(NODES[1].duration) === ROUTE.drivingH && NODES.every((n) => Number(n.s_resource_id) === PILECREW) && NEXT.length === 1 && Number(NEXT[0].seqno) === 10 && ACC.length === 1;
     if (!ok) failed++; say('  §CW-SEQ-CHECK routing valid=' + WFR.isvalid + ' setup=' + (NODES[0] && NODES[0].setuptime) + 'd driving=' + (NODES[1] && NODES[1].duration) + 'd/' + ROUTE.perCycle + ' piles next=' + NEXT.length + ' access=' + ACC.length + ' ' + (ok ? 'OK' : 'FAIL')); }
   { judged++; const ok = PLANS.length === 2 && PLANS.every((p) => p.op === 'LFL' && Number(p.res) === SITE) && PLANS.find((p) => p.v === 'CW-GT-01' && Number(p.wf) === WF);
     if (!ok) failed++; say('  §CW-SEQ-CHECK planning rows=' + PLANS.length + ' ' + JSON.stringify(PLANS) + ' ' + (ok ? 'OK' : 'FAIL')); }
@@ -320,12 +500,29 @@ const BDT = 322, BD = 127;
     const n = Number(OLINES.find((l) => l.v === 'CW-GT-01').q), GT = recipes.find((r) => r.code === 'CW-GT-01'), cyc = Math.ceil(n / ROUTE.perCycle);
     judged++; const okMo = CO && CO.ok && !!MO && Number(MO.qtyordered) === n && /^Make-To-Order/.test(String(MO.description)) && Number(MO.ad_workflow_id) === WF && Number(MO.s_resource_id) === SITE;
     if (!okMo) failed++; say('  §CW-SEQ-CHECK mto-order order=' + (CO && CO.ok) + ' MO=' + (MO && MO.documentno) + ' qty=' + (MO && MO.qtyordered) + '/' + n + ' ' + (okMo ? 'OK' : 'FAIL'));
-    judged++; const okB = MOB.length === GT.lines.length && GT.lines.every((ln) => { const b = MOB.find((x) => x.v === ln[0]); return b && Math.abs(Number(b.qr) - ln[1] * n) < 1e-6; });
-    if (!okB) failed++; say('  §CW-SEQ-CHECK mto-bom ' + JSON.stringify(MOB.map((b) => [b.v, b.qr])) + ' hand=' + JSON.stringify(GT.lines.map((ln) => [ln[0], ln[1] * n])) + ' ' + (okB ? 'OK' : 'FAIL'));
+    const GTM = GT.lines.filter((ln) => !RES.has(ln[0]));   // §12.5 (f): the works-order BOM carries the materials; labour + plant ride the routing
+    judged++; const okB = MOB.length === GTM.length && GTM.every((ln) => { const b = MOB.find((x) => x.v === ln[0]); return b && Math.abs(Number(b.qr) - ln[1] * n) < 1e-6; });
+    if (!okB) failed++; say('  §CW-SEQ-CHECK mto-bom ' + JSON.stringify(MOB.map((b) => [b.v, b.qr])) + ' hand=' + JSON.stringify(GTM.map((ln) => [ln[0], ln[1] * n])) + ' ' + (okB ? 'OK' : 'FAIL'));
     judged++; const mob = MON.find((x) => x.name === 'Mobilisation'), drv = MON.find((x) => x.name === 'Driving'), okR = !!mob && !!drv && Number(mob.sr) === ROUTE.setupH && Number(drv.dr) === cyc * ROUTE.drivingH;
     if (!okR) failed++; say('  §CW-SEQ-CHECK mto-routing mobilisation setup=' + (mob && mob.sr) + ' driving=' + (drv && drv.dr) + ' hand=' + (cyc * ROUTE.drivingH) + ' (' + cyc + ' cycles of ' + ROUTE.perCycle + ') ' + (okR ? 'OK' : 'FAIL'));
     judged++; const sup = MRP.filter((m) => m.ordertype === 'MOP' && m.typemrp === 'S'), okM = sup.length === 1 && Number(sup[0].qty) === n && MRP.some((m) => m.ordertype === 'SOO' && m.typemrp === 'D');
     if (!okM) failed++; say('  §CW-SEQ-CHECK mto-mrp supply=' + sup.length + ' rows=' + MRP.length + ' ' + (okM ? 'OK' : 'FAIL'));
+  }
+  if (S12) {   // S12 by hand (§12.5 (f)); precision = the UOM's (Bag 2, m3 3, Kg 2)
+    const rd = (x, p) => Math.round(x * Math.pow(10, p)) / Math.pow(10, p), n = 7575, chk = (name, ok, info) => { judged++; if (!ok) failed++; say('  §CW-SEQ-CHECK s12 ' + name + ' ' + info + ' ' + (ok ? 'OK' : 'FAIL')); };
+    const con = rd(n * 1.7318, 3), reb = rd(n * 135.946, 2);
+    chk('mo-quantities', Number(S12.MOCAST.qtyordered) === n && Math.abs(Number(S12.MOCON.qtyordered) - con) < 1e-9 && Math.abs(Number(S12.MOREB.qtyordered) - reb) < 1e-9, 'cast=' + S12.MOCAST.qtyordered + '/' + n + ' concrete=' + S12.MOCON.qtyordered + '/' + con + ' rebar=' + S12.MOREB.qtyordered + '/' + reb);
+    const PH = { 'MAT-CEMENT': rd(con * 6.336, 2), 'MAT-SAND': rd(con * 0.44, 3), 'MAT-CHIPS': rd(con * 0.88, 3), 'MAT-ROD': rd(reb / (1 - 0.05), 2) };
+    chk('purchase-need', S12.POCO.ok && S12.POL.length === 4 && S12.POL.every((l) => Math.abs(Number(l.q) - PH[l.v]) < 1e-9), JSON.stringify(S12.POL.map((l) => [l.v, Number(l.q), PH[l.v]])));
+    chk('receipt-onhand', S12.IOCO.ok && S12.OH0.every(([v, q]) => Math.abs(q - PH[v]) < 1e-9), JSON.stringify(S12.OH0));
+    chk('orders-closed', S12.DONE.length === 4 && S12.DONE.every((d) => d.work && d.close && d.st === 'CL' && Math.abs(d.delivered - d.ordered) < 1e-9), JSON.stringify(S12.DONE.map((d) => [d.no, d.code, d.st, d.delivered])));
+    const AH = { 'CON-124': [Math.ceil(con / 50), 0, 46125], 'REB-60': [Math.ceil(reb / 3300), 0, 23100], 'PILE-PC-350': [Math.ceil(n / 24), 0, 0], 'CW-GT-01': [Math.ceil(n / 24), 1, 98400] };   // hand: days, setup days, crew rate (24 x 4,100 · 50 x 922.5 · 3,300 x 7 · none)
+    S12.DONE.forEach((d) => { const h = AH[d.code], act = d.cc.filter((c) => c[0] === '160'), dur = act.reduce((a, c) => a + c[3], 0), su = act.reduce((a, c) => a + c[4], 0), cost = -(h[0] + h[1]) * h[2];
+      chk('activity ' + d.code, dur === h[0] && su === h[1] && Math.abs(d.activityCost - cost) < 0.005, 'days=' + dur + '/' + h[0] + ' setup=' + su + '/' + h[1] + ' cost=' + d.activityCost + '/' + cost); });
+    chk('no-usage-variance', S12.DONE.every((d) => !d.cc.some((c) => c[0] === '120')), JSON.stringify(S12.DONE.map((d) => [d.code, d.cc.filter((c) => c[0] === '120').length])));
+    const OHH = { 'CW-GT-01': n }; chk('onhand-after', S12.OH1.every(([v, q]) => Math.abs(q - (OHH[v] || 0)) < 1e-9), JSON.stringify(S12.OH1));
+    const drv = S12.DONE.find((d) => d.code === 'CW-GT-01'), bookedVsRecipe = -drv.activityCost - n * (0.5 * 6000 + 2 * 550);   // the routing books 317 crew-days; the recipe priced 7,575 x 4,100
+    say('§CW-SEQ-S12 FINDING driving booked-vs-recipe=' + bookedVsRecipe + ' (mobilisation 98,400 + ' + (Math.ceil(n / 24) * 24 - n) + ' idle pile-slots x 4,100 in the last cycle)');
   }
   judged++; const runsOk = moving === 3; if (!runsOk) failed++; say('  §CW-SEQ-CHECK moving_runs=' + moving + ' expect=3 ' + (runsOk ? 'OK' : 'FAIL'));
   if (!leafCosted) say('§CW-SEQ-VACUOUS no leaf carries a cost: every roll-up sums zeros');
