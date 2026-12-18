@@ -207,3 +207,28 @@ no posting is pressed.
 - **G4 the check the film can voice:** rolled-up own cost + book mark-ups vs the SoR item rate, per line; the difference is SHOWN as a finding, not hidden.
 - G5 film DB builder + witness with a break that must FAIL; G6 recorder (DRY first, `§ERP_FILM_FACT` per beat); G7 cards + narration (PLAYBOOK C, English).
 Prospect1.md restructure (chain as §1; §3/§10/§13 folded; §10's "PP_Product_BOM is plugin" corrected) is a private-file edit, done with this lane.
+
+### 12.6 The BOQ beefed up (owner 2026-12-18: *"Beef up the BoQ given to be more complete where needed ... particularly the Libero Mfg setup ... there is
+prelim works, batching, and other features from it that fits a construction job too"*)
+**Quantity rule (PRIME RULE):** a measured line's quantity comes from the model (film 1's `§ERP_FILM_FACT` sources) or from a STATED formula on a model
+quantity (e.g. reinforcement kg = concrete m3 × steel % × unit weight, the rule `pwd2024_bd.json material_adds` already carries, % editable); a preliminary is
+an item (qty 1) or a time line (months, from the CRP schedule); a line with neither source is NOT added (or is a provisional sum, YELLOW, on a card).
+Film 1's 24 lines are regrouped into standard bills; NEW lines marked ＋.
+| Bill | Lines (PWD SoR 2022 chapter) | Quantity source | Libero feature it shows |
+|---|---|---|---|
+| 1 Preliminaries & General | ＋site establishment (office, store, labour shed, signboard), ＋site safety, ＋mobilisation/demobilisation of plant, ＋setting out and survey (Ch 01, Ch 31) | item / months from the CRP schedule | **Make-to-Kit** (the establishment kit is a BOM order, completed as one kit) · **routing setup time** = mobilisation |
+| 2 Earthworks | CW-EW-01 (+ cut/fill split from film 1 §11 if the owner wants it voiced; it is INFERRED) (Ch 02) | model | **resource-priced works item**: BOM of plant-days, labour-days, diesel; **Activity Control** books labour/plant cost per routing step |
+| 3 Concrete | CW-ST-01/03/04, CW-DR-01 concrete; ＋blinding/CC (Ch 07, Ch 03) | model m3 | **Batching**: concrete as a FORMULA BOM (`IsQtyPercentage` + `QtyBatch`), routing `QtyBatchSize` = the plant's batch, the order shows N batches (`libero_pporder.mjs updateQtyBatchs`); each batch a **lot** → **lot genealogy** (W-MFG-TRACE) = which batch went into which pour, for the cube test |
+| 4 Reinforcement | ＋bar, kg (Ch 08) | formula on Bill 3 volume | **scrap %** on the BOM line = cutting/lap wastage; **rate variance** at issue |
+| 5 Piling | CW-GT-01/02, ＋pile test (Ch 09) | model | **routing on a work centre** (piling rig): setup = rig mobilisation, duration per pile; **CRP backward scheduling** from the required date; **resource lease** refuses double booking of the rig (W-MFG-LEASE) |
+| 6 Geotechnical | CW-GT-03..06 soil nails, horizontal drains | model | no SoR row expected → "no SoR row" flag (shown, not guessed) |
+| 7 Drainage & pipes | CW-DR-01, CW-PL-01/02 (Ch 26) | model | **Distribution Order**: central store → site store (DD_Order → movement) |
+| 8 Gabions | CW-GB-01 | model | made item (wire + stone) BOM |
+| 9 Road & pavement | CW-RD-01..05 (Ch 24) | model; layer quantities are a known GAP (thickness only, film 1 §7) | **what-if** branch: bitumen/chips +10% re-prices the bill, then discarded (W-MFG-WHATIF) |
+| 10 Road furniture | CW-RF-01..04 | model | purchased items (no BOM): **ProjectGenPO** straight to vendors |
+| 11 Provisional / contingency | ＋per the SoR's Annexure B guidance, if it states one; else not added | Annexure B | none |
+**The link to the Project Order (the owner's "relate to Project Order"):** the award runs `ProjectGenOrder` → the Project Order; its BOM lines with a
+planning row make their manufacturing orders by **Make-to-Order** (`libero_mto.mjs`, MPPMRP.createMOMakeTo), so the order itself starts the works orders,
+backward-scheduled by CRP from the order's dates. Purchased lines go by `ProjectGenPO`. That is one chain, no re-keying, and the film can follow it.
+**Before any take:** re-run each Libero witness named above on current main (specs in `bim-ootb prompts/mfg/`: LIBERO_MTO, _BACKFLUSH_SLICE4, _COST_SLICE3,
+_ACTIVITY_SLICE6, _ORDER_END_SLICE7, _TRACE_M9, _DD) and read the verdict lines; a beat whose feature is not green is cut, not narrated.
