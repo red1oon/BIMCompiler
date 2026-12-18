@@ -208,10 +208,16 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
             await vp.waitForTimeout(3000);
             const kids = await vp.evaluate(() => { const r = document.querySelector('[data-find-parent="GEOTECH"]'); const box = r.nextElementSibling; return box ? Array.from(box.querySelectorAll(':scope > .find-tree-row')).map(k => k.children[1].textContent.trim() + ' ' + k.children[2].textContent.trim()) : []; });
             say('§ERP_FILM_BEAT b6 GEOTECH children=' + JSON.stringify(kids).slice(0, 400));
-            const tapped = await vp.evaluate(() => { const r = document.querySelector('[data-find-parent="GEOTECH"]'); const box = r.nextElementSibling; const k = box && Array.from(box.querySelectorAll(':scope > .find-tree-row')).find(x => /PILE/i.test(x.children[1].textContent));
+            // §KIND_PROPERTY (bim-ootb prompts/BIM_PROJECT_FINANCE_LANE.md): the type row's arrow lists the KINDS from the data; tap the piles kind row
+            await vp.evaluate(() => { const r = document.querySelector('[data-find-parent="GEOTECH"]'); const t = r.nextElementSibling && r.nextElementSibling.querySelector(':scope > .find-tree-row');
+              if (t) t.children[0].dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); });
+            for (let i = 0; i < 30 && !seen(/§FIND_KIND (col=|none)/); i++) await vp.waitForTimeout(1000);
+            say('§ERP_FILM_BEAT b6 ' + ((VLOG.find(l => /§FIND_KIND (col=|none)/.test(l)) || '§FIND_KIND (no line: viewer without §KIND_PROPERTY)').trim().slice(0, 300)));
+            await vp.waitForTimeout(2500);   // on camera: the four kinds stay on screen before the tap
+            const tapped = await vp.evaluate(() => { const k = document.querySelector('[data-find-kind="PILE EMBANKMENT"]');
               if (!k) return null; k.children[1].dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); return k.children[1].textContent.trim() + ' ' + k.children[2].textContent.trim(); });
-            if (!tapped) {   // MEASURED 2026-12-18: the only type row is "Building Element Proxy (9145)"; piles are a property (15_Name), which Find does not read. Select the discipline (a real Find tap).
-              say('§ERP_FILM_BEAT b6 no piles row under GEOTECH (Find reads no property): selecting the Geotechnical discipline instead — the 7,575 piles are NOT on a Find screen (owner question in the spec)');
+            if (!tapped) {   // a viewer without §KIND_PROPERTY: the only type row is "Building Element Proxy (9145)" (measured 2026-12-18). Select the discipline (a real Find tap).
+              say('§ERP_FILM_BEAT b6 no piles kind row under GEOTECH: selecting the Geotechnical discipline instead (the 7,575 is then NOT on a Find screen)');
               await vp.evaluate(() => { const r = document.querySelector('[data-find-parent="GEOTECH"]'); r.children[1].dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); });
             } else say('§ERP_FILM_BEAT b6 tapped=' + tapped);
             await vp.waitForTimeout(4000);
