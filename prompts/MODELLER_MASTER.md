@@ -89,6 +89,7 @@ is ours" ⇒ aligned; move it from ⛔ to the queue after the catalog rebind.
 C3 lands with the REPLACE verb.
 
 ## ▶ START HERE — "resume modeller" (the ONE entry point; consolidated 2026-12-12 evening)
+> **2026-12-19 (read first if the question is the .rvt school):** §RVT-SCHOOL-ELEC-WALK (end of file) — the MEP walk of the team's .rvt school, investigated dry: it runs, 1,503 ELEC items but 1,308 provisional; 3 data gaps + ONE owner question (school building class).
 > Consolidated 2026-12-12 (owner: *"Consolidate the prompt from stale information"*). The superseded blocks — START HERE 2026-11-10,
 > §RESUME 2026-12-02, §RESUME 2026-12-11 with §AUTHOR-FEASIBILITY RESULT / §DONE / §NEXT 2026-12-11, and the 2026-12-12 START HERE with
 > its handoffs b and c — are verbatim in `prompts/archive/MODELLER_MASTER_stint_2026-11-10_to_12-12.md`. Older blocks:
@@ -2561,3 +2562,13 @@ are ISO 22014:2024 (library objects, LOIN; replaces BS 8541) and ISO 23387:2025 
 browser tab, offline, signed first use, source GlobalId kept on export.
 **Next = owner decision** (proposal in the session reply 2026-12-13): which sources form library v1, and the per-entry fitness badge set.
 
+
+## §RVT-SCHOOL-ELEC-WALK — can the Modeller's MEP walk add Electrical to the team's .rvt school? INVESTIGATION 2026-12-19 (owner: *"the bim-ootb/RVT school building seems well furnished but lacking Electrical fixtures can we MEP walk it in Modeller? … Investigate first."*). Counts only: the file is the team's private set (RVT_LANE standing rule). Nothing was built or committed to the model.
+**Method:** the shipped walker, dry (`modeller/tools/walk_node.js` `loadStack` → `openBuildingRules` → `walkLive` → `summarize`, the same calls as `modeller/tools/walk_cli.js`, which only takes buildings in the Modeller's Open list), on the Viewer DB the .rvt open produced; log read in full.
+**What the file holds (three sources agree):** our .rvt read and the Autodesk-written .nwd copy both carry **0** electrical elements and **14** ceilings; our read has 6,749 ARC / 1,226 plumbing / 714 STR / 5 other; 67 named rooms (66 distinct). So the missing Electrical is the source's, not the reader's.
+**Dry walk, ELEC (5.1 s):** rules = `terminal_rules.db` (the name matches neither the residential nor the farm pattern of `common/walk_rules.js`, so the large-complex class), room schedule borrowed from `duplex_rules.db` (`SCHEDULE_SOURCE`, "projected rows, not measured on this class"). Result **1,503 items: 195 placed by room schedule, 1,308 provisional** (storey-band cadence measured on the Terminal) — 1,257 light fixtures, 195 flow terminals, 51 appliances. Rooms: 66 → **28 typed** (exact 7, alias 1, word 20), **38 untyped** (school room words — workshop, kitchen, store, staff, co-op shop … — are not in `rule_space_alias`), 21 served by a schedule. Lights: **1,257 of 1,257 have no ceiling host** (`§WALK-AREAHOST hosts=14 bound=0`), so they float at band heights. Data points: 56 refused, no real mesh in the catalog (`§LOD400-REFUSE`, correct: never a fallback shape).
+**Reading:** the walk RUNS on a .rvt-opened building, but on this school most of what it would add is provisional: Terminal (airport) cadence, a residential room schedule, 58 % of rooms untyped, lights with nothing to hang from. Three gaps, each data, not code:
+1. **School room words** → rows in `rule_space_alias` (the owner is a native Malay speaker; the words come from the file's own 66 room names, mapped to existing types). Lifts the typed share; costs no code (§DISC_WALK_SPACE_TYPE_WORDS resolution order).
+2. **Building class:** a school is neither the residential nor the Terminal class (WalkerDoctrine §1: the walk axis is BUILDING-CLASS). No institutional reference is mined, so there is no measured cadence for a school. ⛔ owner question (one): walk a school as the large-complex class (today), or mine an institutional class from a school IFC the owner has?
+3. **Ceilings:** 14 in the source, so lights cannot host; that is the source's state (the .nwd agrees), not ours to invent.
+**Not checked:** a committed walk in the Modeller tab (clash gate against live placements, render), and the walk of ACMV/FP/PLB on this file. Pointer for 'resume rvt': bim-ootb `prompts/RVT_LANE.md`.
