@@ -2086,3 +2086,16 @@ Why: the Civil Works sequel (`prompts/FILM_CIVILWORKS_ERP_LIBERO.md` §12.3 step
 (5) a product with no M_Cost row for the element is skipped (0 lines) — vacuity guard: a run judging 0 products prints INCONCLUSIVE.
 Breaks that must FAIL: `ROLLUP_BREAK=noRecurse` (children not rolled first), `ROLLUP_BREAK=directCost` (M_Cost written without the document).
 **Oracle:** W-CP-PROC-ORACLE case on the legacy pilot (GardenWorld, a BOM product with Standard M_Cost rows): table diff MATCH, `--off` DIFF.
+
+## §CP-PLC-COSTBASE — 2026-12-18 · M_PriceList_Create List/Std/Limit_Base 'P' = Product Cost (SPEC before the port)
+**Gap:** `erp/processes/M_PriceList_Create.js:66` answers base 'P' with `MT.dep(...)` and `calc = null` ("costs treated as null"), so a price list
+cannot be made FROM product cost — the Civil Works sequel (bim-compiler `prompts/FILM_CIVILWORKS_ERP_LIBERO.md` §12.5 S7) had to copy M_Cost into the
+own-cost list by hand. **Legacy** (`M_PriceList_Create.java:407-418`): `as = MClientInfo.get(ctx, plv.AD_Client_ID).getMAcctSchema1()`;
+`ProductCost(ctx, M_Product_ID, 0, trx).setQty(ONE).getProductCosts(as, plv.AD_Org_ID, null, 0, false)` (= the 8-arg form with dateAcct null, costDetail null,
+back-date false, `ProductCost.java:309-313` → `MCost.getCost`); zero/null costs only log a warning for a stocked product; `calc = costs`. Because calc is then
+non-null, **AddAmt and Discount are NOT applied** to a 'P' base (:420-425 run only when calc == null); rounding still is. A null cost leaves calc null →
+dd (0) + AddAmt, x discount.
+**Port:** the same call through `model_cost.getProductCosts(trx, product, 0, model_master.clientAcctSchemas(trx, client)[0], plv.ad_org_id, null, 1, 0, false,
+null, null, false)`; no new costing code. **Witness (W-CP-PROC-ORACLE):** a case in `scripts/pilot/scenarios/cp/proc_M_PriceList_Create.json` with a
+discount schema line base P (+ a non-zero discount, to prove legacy ignores it on P) over GardenWorld products with Standard costs; MATCH on
+`m_productprice`, `--off` DIFF. Deletion: the `MT.dep` line goes.

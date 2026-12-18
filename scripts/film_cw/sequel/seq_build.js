@@ -10,7 +10,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const OOTB = process.env.OOTB || path.join(process.env.HOME, 'bim-ootb'), ERP = path.join(OOTB, 'erp');
-const SQLJS = path.join(OOTB, 'tests/node_modules/sql.js');
+const SQLJS = process.env.SQLJS_DIR || path.join(OOTB, 'tests/node_modules/sql.js');
 if (!process.env.SQLJS) process.env.SQLJS = SQLJS;
 if (!global.window) global.window = {};
 if (!global.crypto || !global.crypto.subtle) global.crypto = require('crypto').webcrypto;
@@ -138,34 +138,45 @@ const BDT = 322, BD = 127;
     if (!moved) break;
   }
 
-  // ── S7 own-cost list (the ONE copy step: version prices = M_Cost current; legacy's List_Base 'P' = product cost is unported in the twin,
-  //    M_PriceList_Create.js:66) → tender quote list by M_PriceList_Create (103): list/std discount -13.5 (= x1.135); LIMIT discount 0 = own cost, so the
-  //    project line's PlannedMarginAmt (PlannedPrice - limit, MProjectLine.java:170-225) is the mark-up money ──
+  // ── S7 own-cost list made BY THE PROCESS: M_PriceList_Create (103) with a discount-schema line base 'P' = product cost (legacy :407-418,
+  //    bim-compiler prompts/ERP_IDEMPIERE_UX_PARITY.md §CP-PLC-COSTBASE) on a version whose base is ITSELF (legacy recalculates its own rows in place,
+  //    :269-325 skip the delete/insert when base == plv); the 6 recipe items are put on that list first (the Product Price tab: no number typed).
+  //    Then the tender quote list from it: list/std discount -13.5 (= x1.135); LIMIT discount 0 = own cost, so the project line's PlannedMarginAmt
+  //    (PlannedPrice - limit, MProjectLine.java:170-225) is the mark-up money ──
   const mkUp = DATA.markups.contractor_profit_pct + DATA.markups.contractor_overhead_pct;
   const CT = Number(k.one("SELECT c_conversiontype_id id FROM c_conversiontype WHERE isdefault='Y' AND ad_client_id IN (0,?) ORDER BY ad_client_id DESC LIMIT 1", [CL]).id);
+  const dsLine = (ds, desc, b, disc, lim) => ({ m_discountschema_id: ds, seqno: 10, description: desc, c_conversiontype_id: CT, conversiondate: '2026-12-18 00:00:00', isignoreiscurrentvendor: 'N',
+    list_base: b[0], list_addamt: 0, list_discount: disc, list_rounding: b[3], list_minamt: 0, list_maxamt: 0, std_base: b[1], std_addamt: 0, std_discount: disc, std_rounding: b[3], std_minamt: 0, std_maxamt: 0,
+    limit_base: b[2], limit_addamt: 0, limit_discount: lim, limit_rounding: 'C', limit_minamt: 0, limit_maxamt: 0 });
   step('S7a', (trx) => {
     mk(trx, 'm_pricelist', { name: 'Own cost (rolled up)', c_currency_id: BDT, issopricelist: 'N', istaxincluded: 'N', enforcepricelimit: 'N', priceprecision: 4, isdefault: 'N' });
     mk(trx, 'm_pricelist', { name: 'Tender quote 2026', c_currency_id: BDT, issopricelist: 'Y', istaxincluded: 'N', enforcepricelimit: 'N', priceprecision: 2, isdefault: 'N' });
+    mk(trx, 'm_discountschema', { name: 'Product cost', discounttype: 'P', validfrom: '2022-06-15 00:00:00', isquantitybased: 'N', isbpartnerflatdiscount: 'N', flatdiscount: 0, cumulativelevel: 'L' });
     mk(trx, 'm_discountschema', { name: 'Tender mark-ups (PWD: profit ' + DATA.markups.contractor_profit_pct + '% + overhead ' + DATA.markups.contractor_overhead_pct + '%)', discounttype: 'P', validfrom: '2022-06-15 00:00:00', isquantitybased: 'N', isbpartnerflatdiscount: 'N', flatdiscount: 0, cumulativelevel: 'L' });
   });
   const PLO = Number(k.one("SELECT m_pricelist_id id FROM m_pricelist WHERE ad_client_id=? AND name='Own cost (rolled up)'", [CL]).id);
   const PLQ = Number(k.one("SELECT m_pricelist_id id FROM m_pricelist WHERE ad_client_id=? AND name='Tender quote 2026'", [CL]).id);
+  const DSC = Number(k.one("SELECT m_discountschema_id id FROM m_discountschema WHERE ad_client_id=? AND name='Product cost'", [CL]).id);
   const DSQ = Number(k.one("SELECT m_discountschema_id id FROM m_discountschema WHERE ad_client_id=? AND name LIKE 'Tender mark-ups%'", [CL]).id);
   step('S7b', (trx) => {
-    mk(trx, 'm_discountschemaline', { m_discountschema_id: DSQ, seqno: 10, description: 'quote = own cost x (1 + ' + mkUp + '%)', c_conversiontype_id: CT, conversiondate: '2026-12-18 00:00:00', isignoreiscurrentvendor: 'N',
-      list_base: 'L', list_addamt: 0, list_discount: -mkUp, list_rounding: 'C', list_minamt: 0, list_maxamt: 0, std_base: 'S', std_addamt: 0, std_discount: -mkUp, std_rounding: 'C', std_minamt: 0, std_maxamt: 0,
-      limit_base: 'X', limit_addamt: 0, limit_discount: 0, limit_rounding: 'C', limit_minamt: 0, limit_maxamt: 0 });
-    mk(trx, 'm_pricelist_version', { m_pricelist_id: PLO, m_discountschema_id: DS, name: 'Own cost 2026-12', validfrom: '2026-12-18 00:00:00' });
+    mk(trx, 'm_discountschemaline', dsLine(DSC, 'price = product cost (Standard, as rolled up)', ['P', 'P', 'P', 'N'], 0, 0));
+    mk(trx, 'm_discountschemaline', dsLine(DSQ, 'quote = own cost x (1 + ' + mkUp + '%)', ['L', 'S', 'X', 'C'], -mkUp, 0));
+    mk(trx, 'm_pricelist_version', { m_pricelist_id: PLO, m_discountschema_id: DSC, name: 'Own cost 2026-12', validfrom: '2026-12-18 00:00:00' });
   });
   const PLVO = Number(k.one('SELECT m_pricelist_version_id id FROM m_pricelist_version WHERE m_pricelist_id=?', [PLO]).id);
   step('S7c', (trx) => {
-    recipes.forEach((r) => { const c = k.one('SELECT currentcostprice c FROM m_cost WHERE m_product_id=? AND m_costelement_id=? AND c_acctschema_id=?', [PID[r.code], CE, as.id]).c; mk(trx, 'm_productprice', { m_pricelist_version_id: PLVO, m_product_id: PID[r.code], pricelist: c, pricestd: c, pricelimit: c }); });
+    ML.saveEx(trx, 'm_pricelist_version', trx.get('m_pricelist_version', PLVO), { m_pricelist_version_base_id: PLVO });   // base = itself
+    recipes.forEach((r) => mk(trx, 'm_productprice', { m_pricelist_version_id: PLVO, m_product_id: PID[r.code], pricelist: 0, pricestd: 0, pricelimit: 0 }));
     mk(trx, 'm_pricelist_version', { m_pricelist_id: PLQ, m_discountschema_id: DSQ, m_pricelist_version_base_id: PLVO, name: 'Tender quote 2026-12', validfrom: '2026-12-18 00:00:00' });
   });
   const PLVQ = Number(k.one('SELECT m_pricelist_version_id id FROM m_pricelist_version WHERE m_pricelist_id=?', [PLQ]).id);
-  const xq = (() => { const r = k.inTrx(S, { ws: 'cw-seq-proc-103' }, (trx) => { const tx = AP.runInTrx(trx, 103, { tableId: 295, recordId: PLVQ, params: { DeleteOld: 'N' } }); return { ok: !!tx.ok, summary: tx.summary, logs: tx.logs }; }); return r; })();
+  const plc = (plv) => k.inTrx(S, { ws: 'cw-seq-proc-103' }, (trx) => { const tx = AP.runInTrx(trx, 103, { tableId: 295, recordId: plv, params: { DeleteOld: 'N' } }); return { ok: !!tx.ok, summary: tx.summary }; });
+  const xo = plc(PLVO);
+  const OWN = {}; k.q('SELECT m.value v, pp.pricestd p FROM m_productprice pp JOIN m_product m ON m.m_product_id=pp.m_product_id WHERE pp.m_pricelist_version_id=?', [PLVO]).forEach((r) => { OWN[r.v] = Number(r.p); });
+  const xq = plc(PLVQ);
   const QUOTE = {}, QLIM = {}; k.q('SELECT m.value v, pp.pricestd p, pp.pricelimit l FROM m_productprice pp JOIN m_product m ON m.m_product_id=pp.m_product_id WHERE pp.m_pricelist_version_id=?', [PLVQ]).forEach((r) => { QUOTE[r.v] = Number(r.p); QLIM[r.v] = Number(r.l); });
-  say('§CW-SEQ-S7 ownList=' + PLVO + ' quoteList=' + PLVQ + ' process ok=' + xq.ok + ' summary="' + String(xq.summary || '').slice(0, 100) + '" quote=' + JSON.stringify(QUOTE));
+  say('§CW-SEQ-S7 ownList=' + PLVO + ' own process ok=' + xo.ok + ' "' + String(xo.summary || '').slice(0, 60) + '" own=' + JSON.stringify(OWN));
+  say('§CW-SEQ-S7 quoteList=' + PLVQ + ' quote process ok=' + xq.ok + ' "' + String(xq.summary || '').slice(0, 60) + '" quote=' + JSON.stringify(QUOTE));
   // ── S8 the BDT project = the BOQ: one line per recipe-backed BOQ line, quantity from the model (private BOQ, --boq=<json {code: qty}>), PlannedPrice =
   //    the tender quote list's price (legacy: typed by the user, CalloutProject.planned only multiplies; here read off the list, never a new number) ──
   const BOQARG = (args.find((a) => a.startsWith('--boq=')) || '').slice(6);
@@ -187,6 +198,7 @@ const BDT = 322, BD = 127;
   Object.keys(HAND).forEach((c) => { judged++; const ok = got[c] != null && Math.abs(got[c] - HAND[c]) < 0.00005; if (!ok) failed++; say('  §CW-SEQ-CHECK ' + c + ' current=' + got[c] + ' hand=' + HAND[c] + ' ' + (ok ? 'OK' : 'FAIL')); });
   const QHAND = { 'CON-124': 13072.19, 'REB-60': 106.69, 'PILE-PC-350': 37142.51, 'CW-GT-01': 41796.01, 'CW-EW-01': 178.54, 'CW-ST-CONC': 21447.36 };   // g4_check.py quotes (own x 1.135, 2 dp)
   Object.keys(QHAND).forEach((c) => { judged++; const ok = QUOTE[c] != null && Math.abs(QUOTE[c] - QHAND[c]) < 0.005; if (!ok) failed++; say('  §CW-SEQ-CHECK quote ' + c + ' list=' + QUOTE[c] + ' hand=' + QHAND[c] + ' ' + (ok ? 'OK' : 'FAIL')); });
+  Object.keys(HAND).forEach((c) => { judged++; const ok = OWN[c] != null && Math.abs(OWN[c] - HAND[c]) < 0.00005; if (!ok) failed++; say('  §CW-SEQ-CHECK own-list ' + c + ' price=' + OWN[c] + ' cost(hand)=' + HAND[c] + ' ' + (ok ? 'OK' : 'FAIL')); });
   Object.keys(HAND).forEach((c) => { judged++; const want = Math.round(HAND[c] * 100) / 100, ok = QLIM[c] != null && Math.abs(QLIM[c] - want) < 0.005; if (!ok) failed++; say('  §CW-SEQ-CHECK limit ' + c + ' list=' + QLIM[c] + ' own(2dp)=' + want + ' ' + (ok ? 'OK' : 'FAIL')); });
   if (global.__S8) {   // by hand: amt = qty x quote; margin = (quote - own at 2 dp) x qty; header = sum of the lines (MProjectLine.updateHeader)
     let tot = 0; global.__S8.L.forEach((r) => { judged++; const item = r.v, q = Number(r.q), amt = Math.round(q * QHAND[item] * 100) / 100, mg = Math.round((QHAND[item] - Math.round(HAND[item] * 100) / 100) * q * 100) / 100;

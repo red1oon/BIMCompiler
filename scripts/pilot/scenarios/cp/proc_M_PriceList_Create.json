@@ -109,5 +109,55 @@
     "where": "M_PriceList_ID=1009802"
    }
   ]
+ },
+ {
+  "name": "cp_plc_costbase",
+  "_why": "bim-compiler prompts/ERP_IDEMPIERE_UX_PARITY.md \u00a7CP-PLC-COSTBASE: base P = product cost (MCost.getCost via ProductCost); AddAmt 5 + Discount 50 on the list/std lines must be IGNORED by legacy (calc non-null); list/limit rounding C, std rounding N",
+  "process": 103,
+  "recordId": 1009803,
+  "tableId": 293,
+  "params": [
+   {
+    "name": "DeleteOld",
+    "value": "N"
+   }
+  ],
+  "preSql": [
+   "UPDATE ad_sequence SET currentnext=1009900 WHERE name='AD_PInstance' AND currentnext<1009900",
+   "DELETE FROM m_productprice WHERE m_pricelist_version_id=1009803",
+   "DELETE FROM m_pricelist_version WHERE m_pricelist_version_id=1009803",
+   "DELETE FROM m_pricelist WHERE m_pricelist_id=1009803",
+   "DELETE FROM m_discountschemaline WHERE m_discountschemaline_id=1009803",
+   "DELETE FROM m_discountschema WHERE m_discountschema_id=1009803",
+   "INSERT INTO m_discountschema (m_discountschema_id,ad_client_id,ad_org_id,isactive,created,createdby,updated,updatedby,name,discounttype,validfrom,isquantitybased,isbpartnerflatdiscount,flatdiscount,cumulativelevel,m_discountschema_uu) VALUES (1009803,11,0,'Y','2026-12-18 00:00:00',100,'2026-12-18 00:00:00',100,'CP product cost','P','2026-12-18 00:00:00','N','N',0,'L','a1b2c3d4-0000-4000-8000-0000010098e2')",
+   "INSERT INTO m_discountschemaline (m_discountschemaline_id,m_discountschema_id,ad_client_id,ad_org_id,isactive,created,createdby,updated,updatedby,seqno,c_conversiontype_id,conversiondate,isignoreiscurrentvendor,list_base,list_addamt,list_discount,list_rounding,list_minamt,list_maxamt,std_base,std_addamt,std_discount,std_rounding,std_minamt,std_maxamt,limit_base,limit_addamt,limit_discount,limit_rounding,limit_minamt,limit_maxamt,m_discountschemaline_uu) VALUES (1009803,1009803,11,0,'Y','2026-12-18 00:00:00',100,'2026-12-18 00:00:00',100,10,114,'2026-12-18 00:00:00','N','P',5,50,'C',0,0,'P',0,50,'N',0,0,'P',0,0,'C',0,0,'a1b2c3d4-0000-4000-8000-0000010098e3')",
+   "INSERT INTO m_pricelist (m_pricelist_id,ad_client_id,ad_org_id,isactive,created,createdby,updated,updatedby,name,description,basepricelist_id,istaxincluded,issopricelist,isdefault,c_currency_id,enforcepricelimit,priceprecision,ismandatory,ispresentforproduct,m_pricelist_uu) SELECT 1009803,ad_client_id,ad_org_id,isactive,created,createdby,updated,updatedby,'CP PL 1009803',description,basepricelist_id,istaxincluded,issopricelist,'N',c_currency_id,enforcepricelimit,priceprecision,ismandatory,ispresentforproduct,'00000000-0000-0000-0000-000001009803' FROM m_pricelist WHERE m_pricelist_id=101",
+   "INSERT INTO m_pricelist_version (m_pricelist_version_id,ad_client_id,ad_org_id,isactive,created,createdby,updated,updatedby,name,m_pricelist_id,m_discountschema_id,validfrom,m_pricelist_version_base_id,m_pricelist_version_uu) VALUES (1009803,11,11,'Y','2026-12-18 00:00:00',100,'2026-12-18 00:00:00',100,'CP PLV 1009803',1009803,1009803,'2026-12-18 00:00:00',103,'a1b2c3d4-0000-4000-8000-000001009803')"
+  ],
+  "tables": [
+   "m_productprice"
+  ],
+  "alignFromSeed": [
+   {
+    "table": "M_Product",
+    "where": "M_Product_ID=1009500"
+   },
+   {
+    "table": "M_ProductPrice",
+    "where": "M_PriceList_Version_ID=103"
+   },
+   {
+    "table": "M_PriceList",
+    "where": "M_PriceList_ID=1009803"
+   },
+   {
+    "table": "M_Cost",
+    "where": "AD_Client_ID=11 AND M_Product_ID IN (SELECT M_Product_ID FROM M_ProductPrice WHERE M_PriceList_Version_ID=103)"
+   },
+   {
+    "table": "M_CostDetail",
+    "where": "AD_Client_ID=11 AND Processed='N' AND M_Product_ID IN (SELECT M_Product_ID FROM M_ProductPrice WHERE M_PriceList_Version_ID=103)"
+   }
+  ]
  }
 ]
