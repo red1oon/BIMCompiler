@@ -1,7 +1,7 @@
 # ⚠ DO NOT REMOVE — Civil Works film v3 closing cards (spec prompts/FILM_CIVILWORKS_ERP_LIBERO.md §11). Owner 2026-12-18: "closing card prior art/credentials".
 # NO NEW CLAIM IS WRITTEN HERE. Every line is copied from an approved source:
 #   prior art, cut/fill + licence fees: prompts/film_earthworks_clip_cards.py T['en'] close_head / prior / close (web search 2026-10-09, used in the Earthworks clip)
-#   prior art, road standards: prompts/CIVIL_HIGHWAY_JELAPANG.md §PRIOR_ART_ROAD_STANDARDS ("Claim wording allowed: a combination our search did not find elsewhere
+#   prior art, road standards: the civil-highway lane spec (prompts/CIVIL_HIGHWAY_*.md) §PRIOR_ART_ROAD_STANDARDS ("Claim wording allowed: a combination our search did not find elsewhere
 #     (8 Oct 2026, passing search)"; what was found / not found together). Agency names are not written (owner rule); the standard is named as the viewer's panel names it (ATJ).
 #   credentials: the CAPEX UAT Guide film's own end card (~/Videos/CAPEX_UAT_Guide_film_EN_2026-11-14_rc3.mp4, last frame), reused as it is; its top credit line is
 #     blanked because the narration track adds the same credit line itself.
