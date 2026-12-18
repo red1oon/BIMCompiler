@@ -1,0 +1,13 @@
+§PRIOR_ROW rvt-rs 0.29.0 — reads the Revit file in the browser tab and in the instrument — Apache-2.0 — Griffin Long
+§PRIOR_ROW rvt-vault 0.4.0 — the local instrument — MIT — Redhuan D. Oon / red1oon
+§PRIOR_ROW RvtIO.Cli 14db78c024 — the writer — MIT — mahach666 / IOExtend
+§PRIOR_ROW IOScene — scene contract used by RvtIO.Scene and RvtIO.Nwc — MIT — mahach666
+§PRIOR_ROW NwcIO 0.20.0 — NWC writer bundled with RvtIO.Nwc — MIT — mahach666
+§PRIOR_ROW three.js — draws the 3D model — MIT — mrdoob
+§PRIOR_ROW sql.js — the building database in the page — MIT — sql-js
+§PRIOR_ROW three-mesh-bvh — fast picking and measure — MIT — gkjohnson
+§PRIOR_ROW web-ifc 0.0.77 — reads and writes IFC in the page — MPL-2.0 — ThatOpen
+§PRIOR_ROW sql.js-httpvfs build — reads big databases in ranges — Apache-2.0 — phiresky
+§PRIOR_ROW kokoro-onnx 0.6.1 — speaks the two narrators — MIT — thewh1teagle
+§PRIOR_LEFT_OUT Kokoro-82M model weights (no licence file on this machine: only kokoro-v1.0.onnx, voices-v1.0.bin)
+§FILM_PRIOR_ART n=11 left_out=1 sources=['viewer/lib/rvt-0.29.0 LICENSE + NOTICE', 'release NOTICE.md + LICENSES/', 'RvtIO THIRD-PARTY-NOTICES.md', 'bim-ootb THIRD_PARTY_NOTICES.md', 'kokoro-onnx dist-info'] libs=34

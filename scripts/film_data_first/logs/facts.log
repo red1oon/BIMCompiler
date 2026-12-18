@@ -1,0 +1,29 @@
+§FACT small_bytes=63803392
+§FACT small_mb=61
+§FACT revit=2025
+§FACT reader_s=55.8
+§FACT first_s=87.58500003814697
+§FACT again_s=26.230000019073486
+§FACT elements=8694
+§FACT rooms=67
+§FACT outlines=67
+§FACT small_db_mb=285
+§FACT big_bytes=1152458752
+§FACT big_mib=1099
+§FACT big_convert_s=131.0
+§FACT big_first_s=140.80100011825562
+§FACT big_again_s=9.544999837875366
+§FACT big_elements=2098
+§FACT big_db_mb=99
+§FACT big_gb=1.1
+§FACT vault_bind=127.0.0.1
+§FACT big_ratio=0.09
+§FACT_EXTRA KEEP Rooms with their real outlines, numbers and names; search by either, route between rooms | this take (67/67) + W-ROOM-OUTLINE private PASS 14/14
+§FACT_EXTRA KEEP Revit's own ids on every element, the same ids Navisworks uses | W-NWD-R1 PASS judged=10 fail=0 (NWD_PRIOR_ART.md)
+§FACT_EXTRA KEEP Mark and Comments: read, edit, and saved back into the .rvt | RVT_LANE: Revit 2026.1 opened it, Marks 6 / 6 read back
+§FACT_EXTRA KEEP Move, retype and delete saved back into the .rvt, on the proven element types | RVT_LANE §RVT-ONE-APPLY, control-table cells two_reader_proven
+§FACT_EXTRA KEEP Railing top rails recovered from the Navisworks file | W-NWD-SUPPLEMENT PASS fail=0 (NWD_PRIOR_ART.md)
+§FACT_EXTRA KEEP The building's 4D schedule as a Navisworks Timeliner schedule | W-RVT-TIMELINER PASS judged=5 fail=0
+§FACT_EXTRA KEEP Convert once, reopen fast: the file is known by its fingerprint | this take: §RVT_CACHE hit, reopen faster
+§FACT_VERDICTS {'AFFIRM': True, 'TAB_OPEN': True, 'ROOMS': True, 'CACHE_A': True, 'FASTER_A': True, 'VAULT_DIALOG': True, 'INSTRUMENT': True, 'BIG_OPEN': True, 'LIGHTER': True, 'CACHE_B': True}
+§FACTS_VERDICT PASS true=10/10

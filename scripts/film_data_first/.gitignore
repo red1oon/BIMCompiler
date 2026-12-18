@@ -1,0 +1,6 @@
+# films, frames, audio and full take logs never go to git (only scripts + counts-only logs)
+*.mp4
+*.wav
+*.jpg
+*.png
+__pycache__/

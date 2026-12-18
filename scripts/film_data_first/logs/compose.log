@@ -1,0 +1,46 @@
+§VOICE_AT beat=0 start=0.60 dur=1.97 end=2.57 (beat 0.00+0.60)
+§CUT beat=0 kind=title start=0.000 D=3.458 keys=0 voice=1.972 ch=
+§VOICE_AT beat=1 start=4.06 dur=4.16 end=8.21 (beat 3.46+0.60)
+§CUT beat=1 kind=card start=3.458 D=5.542 keys=0 voice=4.156 ch=
+§CLIP beat=2 take=A real=10.58s speed=x1.90 film=0.00-5.57s zoom=(480, 200, 1440, 740)
+§VOICE_AT beat=2 start=9.60 dur=4.07 end=13.67 (beat 9.00+0.60)
+§CUT beat=2 kind=app start=9.000 D=5.583 keys=0 voice=4.074 ch=
+§CLIP beat=3 take=A real=90.42s speed=x22.06 film=0.00-4.10s label="the browser reads it  ·  {first_s} s in real time, sped up"
+§CLIP beat=3 take=A real=4.75s speed=x1.00 film=4.10-8.85s
+§VOICE_AT beat=3 start=15.18 dur=7.35 end=22.53 (beat 14.58+0.60)
+§CUT beat=3 kind=app start=14.583 D=8.833 keys=0 voice=7.349 ch=
+§CLIP beat=4 take=A real=6.55s speed=x1.06 film=0.00-6.17s
+§CLIP beat=4 take=A real=5.00s speed=x1.00 film=6.17-11.17s
+§VOICE_AT beat=4 start=24.02 dur=9.67 end=33.69 (beat 23.42+0.60)
+§CUT beat=4 kind=app start=23.417 D=11.167 keys=0 voice=9.674 ch=
+§CLIP beat=5 take=A real=29.50s speed=x18.99 film=0.00-1.55s label="opened again  ·  {again_s} s in real time, sped up"
+§CLIP beat=5 take=A real=4.72s speed=x1.00 film=1.55-6.28s
+§VOICE_AT beat=5 start=35.18 dur=4.78 end=39.96 (beat 34.58+0.60)
+§CUT beat=5 kind=app start=34.583 D=6.292 keys=0 voice=4.777 ch=
+§CLIP beat=6 take=B real=9.81s speed=x1.00 film=0.00-9.81s zoom=(660, 410, 1260, 670)
+§VOICE_AT beat=6 start=41.47 dur=8.41 end=49.89 (beat 40.87+0.60)
+§CUT beat=6 kind=app start=40.875 D=9.917 keys=0 voice=8.411 ch=
+§MASK beat=7 terminal lines with a file hash hidden: 1 of 10
+§TERM_REPLAY beat=7 take=B typed 11 chars (the take's own key stamps) return at 1.59s, output lines 10 at [1.86, 3.25, 3.89, 4.66, 5.29, 5.31]s, page found it at 2.61s, voice from 2.04s, D=7.39s
+§VOICE_AT beat=7 start=52.84 dur=4.75 end=57.58 (beat 50.79+2.04)
+§CUT beat=7 kind=term start=50.792 D=7.375 keys=12 voice=4.748 ch=
+§CLIP beat=8 take=B real=143.71s speed=x60.56 film=0.00-2.37s label="the instrument reads it  ·  {big_first_s} s in real time, sped up"
+§CLIP beat=8 take=B real=5.82s speed=x1.00 film=2.37-8.20s label="zoomed in: the building, framed by the Viewer" zoom=(1160, 680, 1800, 1060)
+§VOICE_AT beat=8 start=58.77 dur=6.70 end=65.46 (beat 58.17+0.60)
+§CUT beat=8 kind=app start=58.167 D=8.208 keys=0 voice=6.697 ch=
+§CLIP beat=9 take=B real=12.64s speed=x3.07 film=0.00-4.12s label="opened again  ·  {big_again_s} s in real time, sped up"
+§CLIP beat=9 take=B real=3.30s speed=x1.00 film=4.12-7.42s label="zoomed in: the building, framed by the Viewer" zoom=(1160, 680, 1800, 1060)
+§VOICE_AT beat=9 start=66.97 dur=5.92 end=72.89 (beat 66.37+0.60)
+§CUT beat=9 kind=app start=66.375 D=7.417 keys=0 voice=5.917 ch=
+§VOICE_AT beat=10 start=74.39 dur=12.61 end=87.00 (beat 73.79+0.60)
+§CUT beat=10 kind=card start=73.792 D=14.000 keys=0 voice=12.605 ch=
+§VOICE_AT beat=11 start=88.39 dur=10.74 end=99.13 (beat 87.79+0.60)
+§CUT beat=11 kind=card start=87.792 D=12.125 keys=0 voice=10.742 ch=
+§CUT beat=12 kind=credit start=99.917 D=9.000 keys=0 voice=None ch=
+§CUT beat=131 kind=priorart start=108.917 D=10.000 keys=0 voice=None
+§CUT beat=132 kind=priorart start=118.917 D=10.000 keys=0 voice=None
+§FILM_LEN 128.917s beats=15
+§CHAPTERS 
+§KEYS typed=11 of 11 returns=1 of 1 track_s=128.917 film_s=128.917 peak_before_scale=1.413 | §KEYS_VERDICT PASS
+§SUBS lines=16 file=~/.cache/film_data_first/work/film.ass
+§MIX out=~/Videos/Data_First_BIM_Concept_EN_v1_2026-12-18.mp4 voice_only=~/.cache/film_data_first/work/voice_only.mp4 T=128.917

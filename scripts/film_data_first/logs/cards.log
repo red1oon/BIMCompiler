@@ -1,0 +1,11 @@
+§CARD title texts=4 overflow=0 overlap=[]
+§CARD file texts=4 overflow=0 overlap=[]
+§CARD extra texts=9 overflow=0 overlap=[]
+§CARD datafirst texts=5 overflow=0 overlap=[]
+§CARD credit texts=6 overflow=0 overlap=[]
+§CARD priorart1 texts=10 overflow=0 overlap=[]
+§CARD priorart2 texts=5 overflow=0 overlap=[]
+§CARD_PRIORART parts=2
+§PANEL_OVERFLOW none
+§DIAG_TEXT_OVERLAP none
+§CARDS_VERDICT PASS

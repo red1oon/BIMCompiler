@@ -1,0 +1,38 @@
+§CHK_FILM ~/Videos/Data_First_BIM_Concept_EN_v1_2026-12-18.mp4 dur=128.917000s size=6950766
+§CHK_HOLDS_VERDICT PASS judged=15 under_2s=[]
+§K2 OK   run 51.04-52.49 keys=12 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -16.8 dB (gap 163.2) | film peak -12.9 dBFS
+§K2_VERDICT PASS runs=1 bad=0 mean_key_peak=-12.9 dBFS
+§CHK_DECODE errors=0
+§CHK_BLACK none
+§CHK_SILENCE OK   99.10-128.92s (29.82s) inside the intermission / credits
+§CHK_SILENCE_VERDICT PASS runs>2s=1 outside_allowed=0
+§CHK_FIT OK   beat=2 kind=app content_h_frac=0.874
+§CHK_FIT OK   beat=3 kind=app content_h_frac=0.900
+§CHK_FIT OK   beat=4 kind=app content_h_frac=0.837
+§CHK_FIT OK   beat=5 kind=app content_h_frac=0.896
+§CHK_FIT OK   beat=6 kind=app content_h_frac=0.681
+§CHK_FIT OK   beat=7 kind=term content_h_frac=0.819
+§CHK_FIT OK   beat=8 kind=app content_h_frac=0.900
+§CHK_FIT OK   beat=9 kind=app content_h_frac=0.900
+§CHK_FIT_VERDICT PASS judged=8 below_60pct=[]
+§FILM_ASR FOUND beat=0 "data first" at 0.00s slot=0.00-3.46 | heard: data first bim a concept
+§FILM_ASR FOUND beat=1 "no revit" at 6.76s slot=3.46-9.00 | heard: a revit model of 61 megabytes there is no revit on this computer
+§FILM_ASR FOUND beat=2 "licensed revit user" at 12.34s slot=9.00-14.58 | heard: one box first you confirm that you are a licensed revit user
+§FILM_ASR FOUND beat=3 "building database" at 20.44s slot=14.58-23.42 | heard: under 100 megabytes the browser reads it by itself in 88 seconds it is a building database in sqlite
+§FILM_ASR FOUND beat=4 "real outlines" at 25.20s slot=23.42-34.58 | heard: its rooms come with their real outlines all 67 of them found by number or by name pick one and it is drawn by its own footprint not by a box
+§FILM_ASR FOUND beat=5 "converted once" at 37.14s slot=34.58-40.88 | heard: open the same file again it was converted once so it is back in 26 seconds
+§FILM_ASR FOUND beat=6 "local instrument" at 47.48s slot=40.88-50.79 | heard: a file of 1 1 gigabytes is too big for a browser tab alone so the page offers a small local instrument nothing is uploaded
+§FILM_ASR FOUND beat=7 "finds it" at 56.15s slot=50.79-58.17 | heard: run it it listens on this computer only and the page finds it by itself
+§FILM_ASR FOUND beat=8 "megabyte database" at 64.13s slot=58.17-66.38 | heard: 141 seconds later the 1 1 gigabyte file is a 99 megabyte database
+§FILM_ASR FOUND beat=9 "next time" at 67.17s slot=66.38-73.79 | heard: and the next time 10 seconds the file is known by its fingerprint so it is not converted again
+§FILM_ASR FOUND beat=10 "beyond the picture" at 76.85s slot=73.79-87.79 | heard: and the data that revit users can now use beyond the picture rooms and their outlines revit's own ids marks and comments saved back into the file and the schedule as navisworks reads it
+§FILM_ASR FOUND beat=11 "your data" at 89.85s slot=87.79-99.92 | heard: data first your model your data u s law recognizes a licensed user's right to access their own files for interoperability no revit no cloud no upload
+§FILM_ASR_VERDICT PASS 12/12 key phrases inside their beats
+§CHK_NO_MONEY ocr_frames=128 on_screen_hits=[] voiced_or_captioned=[] mask_lines=0 []
+§CHK_NO_MONEY_VERDICT PASS
+§CHK_PRIVACY deny_words=30 ocr_hits=0 file_hits=[] files=34 six_seven_digit_on_screen=[]
+§CHK_PRIVACY_VERDICT PASS
+§PANEL_OVERFLOW none
+§DIAG_TEXT_OVERLAP none
+§CARDS_VERDICT PASS
+§CHK_SHEET ~/.cache/film_data_first/work/contact_sheet.png frames=15
