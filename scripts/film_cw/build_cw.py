@@ -84,6 +84,8 @@ def spoken(fid):
     if f['kind'] == 'unit':
         m = re.fullmatch(r'([\d.]+)\s*([A-Za-z]+)', v); return words(int(float(m.group(1)))) + ' ' + UNIT_WORDS[m.group(2)]
     if f['kind'] == 'text': return v
+    if f['kind'] == 'kilo':   # rounded in words to the thousand, exact on screen (PLAYBOOK C §2)
+        return 'about ' + words(int(round(float(v) / 1000.0))) + ' thousand'
     raise ValueError(fid)
 def shown(fid):
     f = FACTS[fid]; v = f['value']
@@ -175,6 +177,7 @@ def assets():
         elif kind == 'boq': boq_card(name, d['label'])
         elif kind == 'two': comp_two(name, d['label'], d['parts'], d.get('strip'))
         elif kind == 'assoc': comp_assoc(name, d)
+        elif kind == 'png': sh('cp', d['png'], f'{IMG}/{name}.png'); print(f'§FILM_CW ASSET {name} kind=png src={d["png"]} (a finished card, reused as it is)')
         if kind in ('card', 'still', 'boq', 'two', 'assoc'):
             ok = band_empty(f'{IMG}/{name}.png'); print(f'§FILM_CW ASSET {name} kind={kind} caption_band_empty={ok}')
             if not ok: sys.exit(f'§FILM_CW GUARD {name}: something drawn in the caption band')
@@ -211,8 +214,8 @@ def video():
         lead = d.get('lead', 0.6)
         need = (lead + dur[name] + SLACK) if name in dur else 0
         out = f'{SEG}/{len(lst):02d}_{name}.mp4'
-        if kind == 'card':
-            sec = d.get('dur', 3.6)
+        if kind in ('card', 'png'):
+            sec = max(d.get('dur', 3.6), need)   # an end card that carries a line (UAT film precedent) waits for its voice
             fr = round(sec * FPS); sh('ffmpeg', '-y', '-v', 'error', '-loop', '1', '-i', f'{IMG}/{name}.png', '-vf', f'fade=t=in:st=0:d=0.4,fade=t=out:st={fr / FPS - 0.4:.3f}:d=0.4,format=yuv420p', '-frames:v', str(fr), '-r', str(FPS), '-c:v', 'libx264', '-crf', '17', out)
         elif kind == 'clip':
             src = f'{BT.SNIPS}/{d["clip"]}'; ss = d.get('ss', 0.0); cd = probe_dur(src) - ss; sec = max(min(cd, d.get('min_clip', cd)), need)   # min_clip: trim a clip whose line is short (PLAYBOOK C: silence before a card <= ~7 s)

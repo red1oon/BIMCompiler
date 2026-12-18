@@ -217,6 +217,50 @@ async function legViewer(base) {
   }
 }
 
+// civil leg (owner 2026-12-18: "the CW reports dedicated for CW only ... 'Civil Works Dedicated Layers'"): the civil-only rows of the viewer's Inspect drawer
+//   (panels.js civilOnly: Road standards j + its Speed zones, Earthworks u = Cut & Fill, Road report r) + the Section tool's civil Long / Cross modes + Night n
+async function legCivil(base) {
+  if (!MODEL || !fs.existsSync(MODEL)) { say('§CW3_FACT civil INCONCLUSIVE MODEL_DB_PATH not set'); return; }
+  const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox', '--use-angle=gl-egl', '--ignore-gpu-blocklist', '--enable-gpu-rasterization'],
+    env: Object.assign({}, process.env, { __EGL_VENDOR_LIBRARY_FILENAMES: '/usr/share/glvnd/egl_vendor.d/10_nvidia.json' }) });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 810 }, deviceScaleFactor: 4 / 3 }); await ctx.addInitScript(CURSOR);
+  const page = await ctx.newPage(); const VL = []; page.on('console', m => VL.push(m.text())); page.on('pageerror', e => VL.push('PAGEERR ' + e));
+  const cast = caster(ctx, 'civil'); const K = await pageKit(ctx, page, cast, 'civil'); const { hold, beat, hclick } = K;
+  const key = async (k) => { await page.evaluate(() => document.activeElement && document.activeElement.blur && document.activeElement.blur()); await page.keyboard.press(k); };
+  const seen = re => VL.filter(l => re.test(l)).slice(-1)[0] || '';
+  try {
+    await page.goto(base + '/viewer/viewer.html?db=buildings/CivilWorksFilm.db&bld=CivilWorks', { waitUntil: 'domcontentloaded', timeout: 180000 });
+    for (let i = 0; i < 360 && !VL.some(l => /§MERGE_CONTRACT .*verdict=COMPLETE/.test(l)); i++) await page.waitForTimeout(2000);
+    await hold(4000);
+    if (await page.evaluate(() => !!(window.APP && window.APP._tmOn))) { await page.evaluate(() => window.toggleTimeMachine()); await hold(2500); }   // the TM opens itself on this model
+    await cast.on(page); await hold(1500); beat('civil_start');
+    beat('roadstd'); await page.mouse.move(720, 380, { steps: 16 }); await key('j'); await hold(3000);
+    say('§CW3_FACT roadstd ' + seen(/§SIGN_CHECK|§ROAD_STD|§RS_/).slice(0, 220));
+    if (await page.$('.sz-toggle')) { beat('speedzones'); await hclick('.sz-toggle'); await hold(4500); say('§CW3_FACT speed ' + seen(/§SPEED_ZONES_PANEL|§SPEED_ZONES /).slice(0, 220)); }
+    await key('j'); await hold(800);
+    beat('cutfill'); await key('u'); await hold(1500); if (await page.$('#ew-cutfill-cb')) { await hclick('#ew-cutfill-cb'); }
+    for (let i = 0; i < 40 && !/§EW_CUTFILL|§CUTFILL/.test(seen(/§EW_CUTFILL|§CUTFILL/)); i++) await page.waitForTimeout(500);
+    await hold(4500); say('§CW3_FACT cutfill ' + seen(/§EW_CUTFILL|§CUTFILL/).slice(0, 240) + ' panel="' + (await page.$eval('#ew-cutfill-out', e => e.innerText.replace(/\s+/g, ' ')).catch(() => '')).slice(0, 200) + '"');
+    if (await page.$('#ew-cutfill-cb')) await hclick('#ew-cutfill-cb');
+    await key('u'); await hold(800);
+    beat('cross'); await key('x'); await hold(1500);
+    if (await page.$('#sec-axis-cross')) { await hclick('#sec-axis-cross'); await hold(2000);
+      const sb = await page.locator('#section-slider').boundingBox().catch(() => null);
+      if (sb) { const y = sb.y + sb.height / 2; await page.mouse.move(sb.x + sb.width * 0.2, y, { steps: 12 }); await page.mouse.down();
+        for (let k = 0; k <= 60; k++) { await page.mouse.move(sb.x + sb.width * (0.2 + 0.5 * k / 60), y); await page.waitForTimeout(90); } await page.mouse.up(); }
+      await hold(2500); say('§CW3_FACT cross ' + seen(/§CROSS|§SECTION_CIVIL/).slice(0, 220)); }
+    if (await page.$('#sec-axis-long')) { beat('long'); await hclick('#sec-axis-long'); await hold(4000); say('§CW3_FACT long ' + seen(/§LONG|§SECTION_CIVIL/).slice(0, 220)); }
+    await key('x'); await hold(800);
+    beat('roadreport'); await key('r'); await hold(3500);
+    say('§CW3_FACT roadreport ' + seen(/§ROAD_REPORT/).slice(0, 220));
+    await page.evaluate(() => { const p = document.getElementById('road-report-panel'); const sc = p && (Array.from(p.querySelectorAll('*')).find(e => e.scrollHeight > e.clientHeight + 40) || p); if (sc) sc.scrollTo({ top: 600, behavior: 'smooth' }); }); await hold(3500);
+    await key('r'); await hold(800);
+    beat('night'); await key('n'); await hold(6000); say('§CW3_FACT night ' + seen(/§NIGHT|§CIVIL_LAMP/).slice(0, 200));
+    beat('civil_end'); await hold(600);
+    say('§CW3_FACT civil_pageerrors=' + VL.filter(l => /^PAGEERR/.test(l)).length);
+  } finally { await cast.stop().catch(e => say('§CW3_ERR civil stitch ' + e.message)); await browser.close().catch(() => {}); }
+}
+
 (async () => {
   await new Promise(r => server.listen(0, r)); const base = 'http://127.0.0.1:' + server.address().port;
   say('§CW3 rec_v3 legs=' + LEGS.join(',') + ' repo=' + REPO + ' out=' + OUT);
@@ -228,5 +272,6 @@ async function legViewer(base) {
       await browser.close();
     }
     if (LEGS.includes('viewer')) await legViewer(base).catch(e => say('§CW3_ERR viewer ' + String(e.stack || e).slice(0, 600)));
+    if (LEGS.includes('civil')) await legCivil(base).catch(e => say('§CW3_ERR civil ' + String(e.stack || e).slice(0, 600)));
   } finally { server.close(); say('§CW3 done'); }
 })();

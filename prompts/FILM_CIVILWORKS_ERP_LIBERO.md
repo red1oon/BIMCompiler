@@ -139,3 +139,15 @@ V list inserts rows below itself while every address is fixed before painting).
 **Recorders:** `scripts/film_cw/rec_v3.js` (LEG=erp,dash,viewer; viewer on the real GPU), `scripts/film_cw/rec_calc.sh` (Calc on Xvfb, no D-Bus; needs libreoffice-calc,
 installed 2026-12-18), builder `CW_BEATS=beats_cw3 build_cw.py`. NOTE the ERP clip was recorded before the mock projects were injected (its Project window shows the BOQ
 project alone); re-record the erp leg if that matters (the window then opens on a 13-row grid).
+
+## 11. v3b — "6 · Civil Works dedicated layers" + prior-art / credentials, appended (owner 2026-12-18)
+Owner: *"did u forget the CW reports dedicated for CW only? ... splice into last CH as 'Civil Works Dedicated Layers' and closing card prior art/credentials"* · *"just append"*.
+**Delivered:** `~/Videos/CivilWorks_Model_to_ERP_EN_v3b_2026-12-18.mp4` (272.4 s, master) + `..._share.mp4` (29.0 MB: 2-pass x264 800k + AAC 80k, 1080p kept; text legible).
+v3 unchanged up to the dashboard; appended: ch6 card · civil-only layers recorded on the real GPU (`rec_v3.js LEG=civil`, 0 pageerrors): Road standards
+(`§SIGN_CHECK_PANEL` OK 107 · UNKNOWN 13 · MISSING 18 — MISSING = no sign-code property, road_standards.js:8, so the voice says only "107 pass") + Speed zones (9) ·
+Earthworks Cut & Fill (CUT 119,703 / FILL 278,307 m³, inferred; spoken rounded) · Section tool Cross (live popup, zoomed) + Long · Road report (CRITICAL 4, WARNING 25,
+zoomed) · Night (lamps; the switch lands at ~79 s of the recording — measured luma 41 -> 6.3) · closing card · PRIOR ART card (`scripts/film_cw/cards_v3.py`: ONLY approved
+wording — film_earthworks_clip_cards.py cut/fill + fees, search 2026-10-09; CIVIL_HIGHWAY_JELAPANG.md §PRIOR_ART_ROAD_STANDARDS allowed claim, 8 Oct 2026; no agency name)
+· CREDENTIALS card = the CAPEX UAT Guide film's own end card (reused, top credit line blanked), voiced "The contact is on screen." as that film did.
+Narration 23/23 DETAIL, tones OK, longest silence 7.2 s (prior-art reading), −16.7 LUFS. The air-horn/trucks end bed (10-08 decision) is no longer on disk (WAV + CC0
+sources gone): not substituted.
