@@ -10,7 +10,8 @@
 #   fit    : re-fit with the measured cues -> captions (.ass) + plan ; mux: narration + captions onto silent.mp4
 import sys, os, re, json, subprocess, sqlite3
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import beats_cw as BT
+import importlib
+BT = importlib.import_module(os.environ.get('CW_BEATS', 'beats_cw'))   # v3: CW_BEATS=beats_cw3
 STAGE, B = sys.argv[1], os.path.abspath(sys.argv[2])
 IMG, SEG = f'{B}/img', f'{B}/seg'
 FPS, FONT, FONTB = 24, 'DejaVu-Sans', 'DejaVu-Sans-Bold'
@@ -50,6 +51,15 @@ def resolve():
     grab('push_qty', r'scope="KIND_SELECT:PILE EMBANKMENT @ GEOTECH"[^\n]*?lines=\+(\d+)')
     grab('n_projects', r'§DASH_SOURCE sqlite url=\S+ projects=(\d+)')
     grab('budget_myr', r'approved_budget value=[^ ;]*?301:([\d.]+)', 'myr')
+    for fid, logp, rx, kind in getattr(BT, 'EXTRA_FACTS', []):   # v3: facts printed by the real-screen recorders (rec_v3.js §CW3_FACT lines)
+        m = re.search(rx, open(logp).read())
+        if not m: sys.exit(f'§FILM_CW FACT_MISSING {fid} /{rx}/ in {logp}')
+        F[fid] = {'value': m.group(1), 'kind': kind, 'src': logp + ' /' + rx + '/'}
+    for fid, code, col in getattr(BT, 'CSV_FACTS', []):   # v3: values of the ERP's OWN workbook (the Output sheet as Calc computed it)
+        import csv as _csv
+        row = next((r for r in _csv.reader(open(BT.OUTPUT_CSV, encoding='utf-8')) if len(r) > col and r[2] == code), None)
+        if not row: sys.exit(f'§FILM_CW FACT_MISSING {fid} {code} in {BT.OUTPUT_CSV}')
+        v = row[col]; F[fid] = {'value': str(int(round(float(v)))) if re.fullmatch(r'[\d.]+', v) else v, 'kind': 'int' if re.fullmatch(r'[\d.]+', v) else 'text', 'src': f'{BT.OUTPUT_CSV} {code} col {col}'}
     db = sqlite3.connect(BT.MODEL_DB)
     for fid, prop in (('pile_len', '22_DRIVEN_LENGTH'), ('pile_load', '21_PILE_WORKING_LOAD'), ('pile_dia', '20_PILE_DIAMETER')):
         v = db.execute("SELECT DISTINCT p.value FROM element_psets p JOIN element_psets k ON k.guid=p.guid AND k.name='15_Name' AND k.value='PILE EMBANKMENT' WHERE p.name=?", (prop,)).fetchall()
@@ -73,6 +83,7 @@ def spoken(fid):
         return f"{words(a)}{' point ' + ONES[b] if b else ''} million ringgit"
     if f['kind'] == 'unit':
         m = re.fullmatch(r'([\d.]+)\s*([A-Za-z]+)', v); return words(int(float(m.group(1)))) + ' ' + UNIT_WORDS[m.group(2)]
+    if f['kind'] == 'text': return v
     raise ValueError(fid)
 def shown(fid):
     f = FACTS[fid]; v = f['value']
@@ -137,6 +148,21 @@ def boq_card(name, title):
     convert(*args)
     print(f'§FILM_CW BOQ_CARD phases={len(rows)} lines={sum(r[1] for r in rows)} total={tot:.2f} gt01={gt}')
     return p
+def comp_assoc(name, d):   # v3: one BOQ row of the ERP's own workbook beside the model element it counts (a frame of the GPU snip)
+    import csv as _csv
+    row = next(r for r in _csv.reader(open(BT.OUTPUT_CSV, encoding='utf-8')) if len(r) > 8 and r[2] == d['code'])
+    p = f'{IMG}/{name}.png'; card_base(p, BG_COMP); label(d['label'], f'{IMG}/_l.png', 42, SKY)
+    fr = f'{IMG}/_af.png'; sh('ffmpeg', '-y', '-v', 'error', '-ss', str(d['t']), '-i', f"{BT.SNIPS}/{d['clip']}", '-frames:v', '1', '-vf', BT.CLIP_CROP + ',scale=1920:1080', fr)
+    convert(fr, '-resize', '900x506', fr)
+    q = float(row[5]); qty = f'{q:,.2f}'.rstrip('0').rstrip('.') if q != int(q) else f'{int(q):,}'
+    lines = [(f"{row[2]}  ·  Bill: {row[1]}", 34, CORAL, True), (row[3], 32, OFF, False), (f"Quantity: {qty} {row[4].strip()}", 44, SKY, True),
+             ('Quantity basis (from the model):', 28, SKY, False), (row[8], 30, OFF, False)]
+    args = [p, f'{IMG}/_l.png', '-gravity', 'NorthWest', '-geometry', '+110+100', '-composite', fr, '-gravity', 'NorthWest', '-geometry', '+90+190', '-composite']
+    y = 200
+    for k, (t, sz, col, b) in enumerate(lines):
+        f = f'{IMG}/_as{k}.png'; label(t, f, sz, col, b, 820); h = int(sh('identify', '-format', '%h', f)); args += [f, '-gravity', 'NorthWest', '-geometry', f'+1020+{y}', '-composite']; y += h + (22 if k != 2 else 30)
+    if y > 840: sys.exit(f'§FILM_CW GUARD assoc {name} overflows into the caption band y={y}')
+    convert(*args, p); print(f'§FILM_CW ASSOC {name} code={row[2]} qty={row[5]} unit={row[4].strip()} basis="{row[8][:60]}"'); return p
 def band_empty(p):   # PLAYBOOK C witness: the bottom 230 px stay the background (captions live there)
     v = float(sh('convert', p, '-crop', '1920x230+0+850', '-format', '%[fx:standard_deviation]', 'info:'))
     return v < 0.002
@@ -148,7 +174,8 @@ def assets():
         elif kind == 'still': comp_shot(name, d['still'], d['label'], d.get('crop'), d.get('strip'))
         elif kind == 'boq': boq_card(name, d['label'])
         elif kind == 'two': comp_two(name, d['label'], d['parts'], d.get('strip'))
-        if kind in ('card', 'still', 'boq', 'two'):
+        elif kind == 'assoc': comp_assoc(name, d)
+        if kind in ('card', 'still', 'boq', 'two', 'assoc'):
             ok = band_empty(f'{IMG}/{name}.png'); print(f'§FILM_CW ASSET {name} kind={kind} caption_band_empty={ok}')
             if not ok: sys.exit(f'§FILM_CW GUARD {name}: something drawn in the caption band')
 
@@ -191,6 +218,17 @@ def video():
             src = f'{BT.SNIPS}/{d["clip"]}'; ss = d.get('ss', 0.0); cd = probe_dur(src) - ss; sec = max(min(cd, d.get('min_clip', cd)), need)   # min_clip: trim a clip whose line is short (PLAYBOOK C: silence before a card <= ~7 s)
             fr = round(sec * FPS); pad = max(0.0, sec - cd)
             sh('ffmpeg', '-y', '-v', 'error', '-ss', f'{ss:.3f}', '-i', src, '-vf', f'fps={FPS},{BT.CLIP_CROP},scale=1920:1080:flags=lanczos,tpad=stop_mode=clone:stop_duration={pad:.3f},fade=t=in:st=0:d=0.4,fade=t=out:st={fr / FPS - 0.4:.3f}:d=0.4,format=yuv420p', '-frames:v', str(fr), '-an', '-c:v', 'libx264', '-crf', '17', out)
+        elif kind == 'sub':   # v3: ranges of a real-screen recording (cuts between ranges), optional zoom crop per range
+            parts = []
+            for k, rg in enumerate(d['ranges']):
+                a0, b0, crop = rg[0], rg[1], (rg[2] if len(rg) > 2 else None)
+                pf = f'{SEG}/_sub_{name}_{k}.mp4'; vf = f'fps={FPS},' + (crop + ',' if crop else '') + 'scale=1920:1080:flags=lanczos,format=yuv420p'
+                sh('ffmpeg', '-y', '-v', 'error', '-ss', f'{a0:.3f}', '-to', f'{b0:.3f}', '-i', d['src'], '-vf', vf, '-an', '-c:v', 'libx264', '-crf', '17', pf); parts.append(pf)
+            open(f'{SEG}/_sub_{name}.txt', 'w').write(''.join(f"file '{x}'\n" for x in parts))
+            raw = f'{SEG}/_sub_{name}_raw.mp4'; sh('ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{SEG}/_sub_{name}.txt', '-c', 'copy', raw)
+            cd = probe_dur(raw); sec = max(cd, need); fr = round(sec * FPS); pad = max(0.0, sec - cd)
+            if pad > 0.05: print(f'§FILM_CW SUB_PAD {name} hold_last={pad:.2f}s (the voice is longer than the ranges)')
+            sh('ffmpeg', '-y', '-v', 'error', '-i', raw, '-vf', f'tpad=stop_mode=clone:stop_duration={pad:.3f},fade=t=in:st=0:d=0.3,fade=t=out:st={fr / FPS - 0.3:.3f}:d=0.3,format=yuv420p', '-frames:v', str(fr), '-an', '-c:v', 'libx264', '-crf', '17', out)
         else:
             sec = max(need, d.get('min', 4.0)); fr = round(sec * FPS)
             sh('ffmpeg', '-y', '-v', 'error', '-loop', '1', '-i', f'{IMG}/{name}.png', '-vf', f'fade=t=in:st=0:d=0.4,fade=t=out:st={fr / FPS - 0.4:.3f}:d=0.4,format=yuv420p', '-frames:v', str(fr), '-r', str(FPS), '-c:v', 'libx264', '-crf', '17', out)

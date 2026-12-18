@@ -120,3 +120,22 @@ Owner, verbatim: *"The short clip is not exemplary of the CivilWorks. There are 
 - **Narration:** F asks / M answers, Kokoro local (af_heart / am_adam), the picture waits for the voice; every spoken number is `{fact:id}` resolved from the DRY log / model / film DB (`build_cw.py facts`, refuses a typed digit and a piles ≠ BOQ mismatch).
 - Builder `scripts/film_cw/build_cw.py` + `beats_cw.py` + `scripts/film_cw/bake_arc.sh` (overrides in `scripts/film_cw/arcs/`); build dir `build/film_cw/` (films never pushed).
 - **BUILT 2026-12-18 (v2): `~/Videos/CivilWorks_Model_to_ERP_EN_2026-12-18.mp4`**, 115.5 s, 2,772 frames, 1920x1080 / 24 fps. 4 GPU snips (road + embankment between the two viaducts, bridge pass, the pile walls through the see-through earthworks, under the bridge onto the deck), 5 chapter cards, 5 real-screen cards (Find kinds + piles outlined, › ERP linked order, the Request, the BOQ by phase from the film DB, the dashboard). Narration 9/9 DETAIL, tones 9/9 OK (one rising WH reworded), longest silence 5.98 s, −16.7 LUFS, caption band empty on all 11 visuals, OCR of every card: no old name / place name. Facts: build/film_cw/v2/facts.json (piles 7,575 == BOQ CW-GT-01 7,575, checked by the builder). Road snip re-baked closer (the first, 420 m off, was a thin line) and starts at 2.5 s (a measure dimension clears there). Known on screen: the viewer push reads USD (the viewer's own ERP store), the BOQ reads MYR — the voice says the line has no rate yet; the dashboard is cropped above its NO_ACCT lines (item 4 twin gap). NEXT: owner's view; Libero is not in this cut (owner's list); other languages on the same picture if asked.
+
+## 10. Film v3 — the BOQ section boosted (owner 2026-12-18: "0 to 100 secs is perfect corelation ... the BOQ at about 1:17 onwards needs boosting")
+**Delivered:** `~/Videos/CivilWorks_Model_to_ERP_EN_v3_2026-12-18.mp4` — 199.0 s, 1920x1080/24, v2's first 1:17 unchanged, then: the Kernel ERP itself (Project > Phase grid >
+Geotechnical > Task > Task Line, CW-GT-01 7,575; `§GRID-SELECT`), NinjaExcel called (Excel Report pill: template dropped, Run, preview; `§NINJA-PILL report done statements=10
+formulaErrors=0`, client 17 from the session), the ERP's workbook in real LibreOffice Calc (Cover > Input > Process = the design > Output: Grand Summary `=SUM(H8:H15)`
+29,919,836.40, Bill 4, piles 7,575, `=SUM(H40:H46)`), 3 association cards (each BOQ row beside the model element it counts + its quantity basis, from the ERP's own
+Output values), the Time Machine on the GPU (Gantt + Site Resources drawers, scrub to DAY 163 / 19,559 placed) and the 4D/5D page, the Civil Works dashboard (13 projects,
+MYR 29,923,904.20, 35 PA tiles 0 errors). Narration 16/16 DETAIL, tones 16/16 OK, longest silence 6.5 s, −16.7 LUFS.
+**Product fixes it took (bim-ootb, each witnessed, falsifier + break):** #4084 Excel Report runs for the logged-in tenant (was the lowest client id: cross-tenant read) ·
+#4085 header/sign-in logos from `theme/default/images`, set per installation by AD_SysConfig ZK_LOGO_SMALL/LARGE (legacy ThemeManager; the Sysnova logo in the film is
+this key on the film DB) · #4091 CAPEX dashboard Source A runs for the login's client (`?client=`) · #4092 CAPEX tile definitions at System (pack 1.0.9), so every tenant has
+its dashboard (owner chose both). #4084/#4085/#4091 MERGED; #4092 auto-merge on at close.
+**Film DB changes (private, backups `CivilWorksERP.db.bak-20261218-{logo,td,sysdefs}`):** ZK_LOGO_SMALL/LARGE keys (logo file served from `Prospect1_work/brand/`); the 12
+CAPEX UAT mock projects copied into client 17 (`Prospect1_work/cw_td_inject.py`, owner: "use the same CAPEXUAT mock projects"); the §SYSTEM-DEFS migration applied.
+The BOQ template is PRIVATE (the prospect's form): `Prospect1_work/make_cw_boq_template.py` + witness `test_cw_boq_template.js` 13/13 (bills painted bottom-up: a growing
+V list inserts rows below itself while every address is fixed before painting).
+**Recorders:** `scripts/film_cw/rec_v3.js` (LEG=erp,dash,viewer; viewer on the real GPU), `scripts/film_cw/rec_calc.sh` (Calc on Xvfb, no D-Bus; needs libreoffice-calc,
+installed 2026-12-18), builder `CW_BEATS=beats_cw3 build_cw.py`. NOTE the ERP clip was recorded before the mock projects were injected (its Project window shows the BOQ
+project alone); re-record the erp leg if that matters (the window then opens on a 13-row grid).
