@@ -121,6 +121,7 @@ public class Oracle implements Runnable {
 			if ("postdoc".equals(op)) return postdoc(ctx, req);
 			if ("creditmemo".equals(op)) return creditmemo(ctx, req);
 			if ("makedoc".equals(op)) return makedoc(ctx, req);
+			if ("packin".equals(op)) return packin(ctx, req);
 			if ("validactions".equals(op)) return validactions(ctx, req);
 			if ("userqueries".equals(op)) {   // §UDP-3: FindWindow's saved-query list (MUserQuery.get) + userCanSave per entry
 				JSONArray a = new JSONArray();
@@ -430,6 +431,50 @@ public class Oracle implements Runnable {
 		return new JSONObject().put("ok", true).put("docs", out);
 	}
 
+
+	// §PACKIN-OVERRIDE (bim-compiler prompts/FILM_CIVILWORKS_ERP_LIBERO.md §12.8 LG10): the body of org.adempiere.pipo2.PackInProcess.doIt :76-150 without the attachment
+	//   step - the 2Pack zip is given by path; an AD_Package_Imp_Proc row is made as the Pack In window makes it (Name, AD_Override_Dict); PackIn.importXML with
+	//   setUpdateDictionary(AD_Override_Dict) :123-140; committed like the process (commitEx). req: zip, name, version, overrideDict (Y/N).
+	private static JSONObject packin(Properties ctx, JSONObject req) throws Exception {
+		File zip = new File(req.getString("zip"));
+		File target = new File(System.getProperty("java.io.tmpdir"), "oracle_packin_" + System.currentTimeMillis());
+		target.mkdirs();
+		String parentDir = org.adempiere.pipo2.Zipper.getParentDir(zip);
+		org.adempiere.pipo2.Zipper.unpackFile(zip, target);
+		String pkgDir = target.getPath() + File.separator + parentDir + File.separator;
+		String dictFile = pkgDir + "dict" + File.separator + "PackOut.xml";
+		boolean override = "Y".equals(req.optString("overrideDict", "N"));
+		String trxName = Trx.createTrxName("OraclePackIn");
+		Trx trx = Trx.get(trxName, true);
+		JSONObject o = new JSONObject();
+		try {
+			X_AD_Package_Imp_Proc proc = new X_AD_Package_Imp_Proc(ctx, 0, null);   // saved + committed first, as the window does; PackInProcess.doIt :78 reads it out of trx
+			proc.setName(req.getString("name"));
+			proc.setAD_Override_Dict(override);
+			proc.setAD_Package_Source_Type("File");   // the window default (AD_Column.DefaultValue 'File', list 50005)
+			proc.saveEx();
+			org.adempiere.pipo2.PackIn packIn = new org.adempiere.pipo2.PackIn();
+			packIn.setPackageDirectory(pkgDir);
+			packIn.setPackageName(req.getString("name"));
+			packIn.setPackageVersion(req.getString("version"));
+			packIn.setUpdateDictionary(override);
+			packIn.getNotifier().setFileName(zip.getName());
+			packIn.setAD_Package_Imp_Proc(proc);
+			String msg = packIn.importXML(dictFile, ctx, trxName);
+			proc.setDateProcessed(new java.sql.Timestamp(System.currentTimeMillis()));
+			proc.setP_Msg(msg);
+			proc.saveEx();
+			trx.commit(true);
+			o.put("ok", true).put("msg", msg).put("success", packIn.isSuccess()).put("procId", proc.getAD_Package_Imp_Proc_ID());
+		} catch (Throwable e) {
+			trx.rollback();
+			o.put("ok", false).put("exception", e.getClass().getSimpleName() + ": " + String.valueOf(e.getMessage()));
+		} finally {
+			trx.close();
+		}
+		System.out.println("§PACKIN-OVERRIDE " + o.toString());
+		return o;
+	}
 
 	// §MAKEDOC (ERP_FRIENDLY_OPS_LENS.md §54): a fixture document built through the REAL model classes inside one rolled-back trx - header PO + line POs (MTable.getPO, set_ValueOfColumn),
 	//   DocAction (processIt) on the header, then the rows of the asked queries (SQL with ? = the new header id), and a rollback. The twin builds the same document with the same field values.
