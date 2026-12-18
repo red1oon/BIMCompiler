@@ -1,0 +1,150 @@
+#!/usr/bin/env node
+// ⚠ DO NOT REMOVE — Implementing bim-compiler prompts/FILM_CIVILWORKS_ERP_LIBERO.md §12.5 (b) — Witness: W-CW-SEQ-COST
+//   Sequel film DB ("Civil Works Project - ERP setup"): a BDT "Civil Works" tenant whose recipe costs come out of the twin's own processes.
+//   READ THE LOG after every run: every step prints a §CW-SEQ-<step> line; the verdict is §CW-SEQ-VERDICT, never the exit code alone.
+//   Every write goes through the kernel model layer (ML.newRecord(...).saveEx() = PO.save with beforeSave/validators/afterSave) or a ported process
+//   (AP.runInTrx); never a raw INSERT. Data: rates_bd.json beside this file (public). Writes only the output path.
+// THE ISSUE it proves or disproves: does the chain resource price -> standard cost -> recipe (BOM) -> Rollup BOM Cost give each recipe item the unit
+//   cost computed by hand from the same data (§12.5 hand values), with no number typed in?
+// Usage: node seq_build.js <out.db> [--break=noLeafCost|oneRun]      (OOTB=<bim-ootb checkout>, default ~/bim-ootb)
+'use strict';
+const fs = require('fs'), path = require('path');
+const OOTB = process.env.OOTB || path.join(process.env.HOME, 'bim-ootb'), ERP = path.join(OOTB, 'erp');
+const SQLJS = path.join(OOTB, 'tests/node_modules/sql.js');
+if (!process.env.SQLJS) process.env.SQLJS = SQLJS;
+if (!global.window) global.window = {};
+if (!global.crypto || !global.crypto.subtle) global.crypto = require('crypto').webcrypto;
+const initSqlJs = require(SQLJS);
+const _log = console.log; const KLOG = [];
+console.log = function () { KLOG.push(Array.prototype.join.call(arguments, ' ')); };   // kernel chatter kept, printed on demand (§-lines of the kernel are evidence too)
+const say = (s) => _log(s);
+const args = process.argv.slice(2), OUT = args.find((a) => !a.startsWith('--')), BREAK = ((args.find((a) => a.startsWith('--break=')) || '').split('=')[1]) || '';
+const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'rates_bd.json'), 'utf8'));
+const HAND = { 'CON-124': 11517.3524, 'REB-60': 94.0000, 'PILE-PC-350': 32724.6749, 'CW-GT-01': 36824.6749, 'CW-EW-01': 157.3000, 'CW-ST-CONC': 18896.3524 };   // §12.5, by hand (g4_check.py)
+const BDT = 322, BD = 127;
+
+(async function main() {
+  if (!OUT) { say('usage: node seq_build.js <out.db> [--break=noLeafCost|oneRun]'); process.exit(2); }
+  const SQL = await initSqlJs({ locateFile: (f) => path.join(SQLJS, 'dist', f) });
+  const db = new SQL.Database(new Uint8Array(fs.readFileSync(path.join(ERP, 'ad_seed.db'))));
+  let pOk = 0, pBad = 0;
+  fs.readFileSync(path.join(ERP, 'patches/ad_seed.db.sql'), 'utf8').split(/;\s*\n/).forEach((st) => { st = st.replace(/^\s*--[^\n]*\n?/gm, '').trim(); if (!st) return; try { db.run(st); pOk++; } catch (e) { pBad++; } });
+  say('§CW-SEQ-S0 seed patch ok=' + pOk + ' failed=' + pBad + ' break=' + (BREAK || 'none'));
+
+  // ── S0 Genesis: the ERP's own tenant birth (idempiere.html installGenesis), in BDT ──
+  const K = require(path.join(ERP, 'ws_kernel.js')), k = K.build(db), ML = k.ML, AP = require(path.join(ERP, 'ad_process.js'));
+  require(path.join(ERP, 'model_cost.js')); require(path.join(ERP, 'model_inventory.js'));
+  const Genesis = require(path.join(ERP, 'genesis.js'));
+  // the better-sqlite3-shaped handle Genesis takes: the SAME wrapper film 1's builder used (cw_erp_build.js b3w; named params bound as @name)
+  function b3w(dbh) {
+    const lc = (o) => { if (!o) return o; const r = {}; for (const x in o) r[x.toLowerCase()] = o[x]; return r; };
+    const bindp = (st, sql, a) => { if (!a.length) return; const p = a[0]; if (p != null && typeof p === 'object' && !Array.isArray(p)) { const b = {}; Object.keys(p).forEach((x) => { const m = sql.match(new RegExp('[@:$]' + x + '\\b')); b[(m ? m[0][0] : '@') + x] = p[x]; }); st.bind(b); } else st.bind(a.slice()); };
+    const exec = (sql, a, all) => { const st = dbh.prepare(sql); let out = all ? [] : undefined; try { bindp(st, sql, a); if (all) { while (st.step()) out.push(lc(st.getAsObject())); } else if (st.step()) out = lc(st.getAsObject()); } finally { st.free(); } return out; };
+    return { prepare: (sql) => ({ get: (...a) => exec(sql, a, false), all: (...a) => exec(sql, a, true), run: (...a) => { const st = dbh.prepare(sql); try { bindp(st, sql, a); st.step(); } finally { st.free(); } return {}; } }) };
+  }
+  const dbw = b3w(db);
+  const bundle = Genesis.birthTenant({ clientName: 'Civil Works', currencyId: BDT, currencyIso: 'BDT', currencyPrecision: 2, adminUser: 'cwadmin', dateAcct: '2026-12-18', countryId: BD });
+  const newId = Genesis.nextClientId(dbw), rb = Genesis.rebandGenesis(bundle, { clientId: newId });
+  const rowsN = Genesis.mergeGenesisInto(rb.groups, dbw, { now: '2026-12-18 09:00:00', user: 100, initialDefaults: ML.initialDefaultsOf });
+  Genesis.grantFullAccess(dbw, rb.refs.roleAdminId, newId, rb.refs.orgId);
+  const R = rb.refs, CL = newId, OG = R.orgId;
+  const as = k.one('SELECT s.c_acctschema_id id, c.iso_code iso, s.costingmethod cm, s.costinglevel cl, c.costingprecision cp FROM c_acctschema s JOIN c_currency c ON c.c_currency_id=s.c_currency_id WHERE s.ad_client_id=?', [CL]);
+  say('§CW-SEQ-S0 tenant client=' + CL + ' org=' + OG + ' rows=' + rowsN + ' schema=' + as.id + ' ' + as.iso + ' costing=' + as.cm + '/' + as.cl + ' costingPrecision=' + as.cp + ' warehouse=' + R.warehouseId);
+  const S = { clientId: CL, orgId: OG, userId: R.userId || 100, roleId: R.roleAdminId, warehouseId: R.warehouseId, actor: 'builder:cw-seq' };
+
+  // one Trx per step, committed like a WS call; a failed save stops the build (no half state)
+  function step(name, fn) {
+    const r = k.inTrx(S, { ws: 'cw-seq-' + name }, (trx) => { fn(trx); return { ok: true }; });
+    r.log.filter((l) => /§/.test(l)).forEach((l) => say('    ' + l));
+    if (!r.ok) { say('§CW-SEQ-VERDICT FAIL step=' + name + ' error=' + r.error); KLOG.slice(-20).forEach((l) => say('  kernel: ' + l)); process.exit(1); }
+    return r;
+  }
+  const mk = (trx, table, f) => ML.newRecord(trx, table, Object.assign({ ad_client_id: CL, ad_org_id: 0 }, f)).saveEx();
+
+  // ── S1 UOMs: the tenant's own (legacy UOMs are client data; system has Each/Day) + Bag -> kg ──
+  const UOM = { Day: 102, Ea: 100 };
+  step('S1', (trx) => {
+    [['Kg', 'KG', 'Kilogram', 2], ['m3', 'M3', 'Cubic metre', 3], ['L', 'L', 'Litre', 2], ['Bag', 'BAG', 'Bag (50 kg)', 2], ['Trip', 'TRP', 'Truck trip', 2]].forEach(([k0, x, n, p]) => {
+      const po = mk(trx, 'c_uom', { x12de355: x, uomsymbol: k0, name: n, stdprecision: p, costingprecision: 4, isdefault: 'N' }); UOM[k0] = po.id();
+    });
+  });
+  // ids are placeholders until commit: re-read them
+  ['Kg', 'm3', 'L', 'Bag', 'Trip'].forEach((u) => { UOM[u] = Number(k.one('SELECT c_uom_id id FROM c_uom WHERE ad_client_id=? AND uomsymbol=?', [CL, u]).id); });
+  step('S1b', (trx) => { mk(trx, 'c_uom_conversion', { c_uom_id: UOM.Bag, c_uom_to_id: UOM.Kg, multiplyrate: 50, dividerate: 0.02 }); });
+  say('§CW-SEQ-S1 uoms=' + JSON.stringify(UOM) + ' conversions=' + k.one('SELECT count(*) n FROM c_uom_conversion WHERE ad_client_id=?', [CL]).n);
+
+  // ── S2 products: resources (labour, plant, materials) + recipe items ──
+  const uomOf = (u) => UOM[{ kg: 'Kg', Litre: 'L' }[u] || u] || (() => { throw new Error('no UOM ' + u); })();
+  const CAT = {};
+  step('S2a', (trx) => { [['RES', 'Resources'], ['MADE', 'Made items'], ['WORKS', 'Works items']].forEach(([v, n]) => { mk(trx, 'm_product_category', { value: 'CW-' + v, name: n, plannedmargin: 0, isdefault: 'N', isselfservice: 'N', mmpolicy: 'F' }); }); });
+  ['RES', 'MADE', 'WORKS'].forEach((v) => { CAT[v] = Number(k.one('SELECT m_product_category_id id FROM m_product_category WHERE ad_client_id=? AND value=?', [CL, 'CW-' + v]).id); });
+  const leaves = [];
+  ['labour', 'plant', 'materials_estimate'].forEach((sec) => Object.keys(DATA[sec]).filter((x) => !x.startsWith('_')).forEach((code) => leaves.push(Object.assign({ code: code, sec: sec }, DATA[sec][code]))));
+  const recipes = Object.keys(DATA.recipes).filter((x) => !x.startsWith('_')).map((code) => Object.assign({ code: code }, DATA.recipes[code]));
+  step('S2b', (trx) => {
+    leaves.forEach((l) => mk(trx, 'm_product', { value: l.code, name: l.name, description: (l.sec === 'materials_estimate' ? 'ESTIMATE: ' + l.src : 'PWD SoR 2022 Zone A, ' + (l.sl ? 'item ' + l.sl : '')), m_product_category_id: CAT.RES, c_uom_id: uomOf(l.uom), c_taxcategory_id: R.taxCategoryId, producttype: l.sec === 'materials_estimate' ? 'I' : 'R', isstocked: l.sec === 'materials_estimate' ? 'Y' : 'N', ispurchased: 'Y', issold: 'N', isbom: 'N' }));
+    recipes.forEach((r) => mk(trx, 'm_product', { value: r.code, name: r.name, description: 'Recipe kind ' + r.kind + ': ' + r.note, m_product_category_id: r.kind === 1 ? CAT.MADE : CAT.WORKS, c_uom_id: uomOf(r.uom), c_taxcategory_id: R.taxCategoryId, producttype: 'I', isstocked: r.kind === 1 ? 'Y' : 'N', ispurchased: 'N', issold: 'Y', isbom: 'Y', isverified: 'N' }));
+  });
+  const PID = {}; k.q('SELECT m_product_id id, value FROM m_product WHERE ad_client_id=?', [CL]).forEach((r) => { PID[r.value] = Number(r.id); });
+  const nCost = k.one('SELECT count(*) n FROM m_cost WHERE ad_client_id=? AND m_product_id IN (SELECT m_product_id FROM m_product WHERE ad_client_id=? AND value NOT LIKE \'Standard%\')', [CL, CL]).n;
+  const nAcct = k.one('SELECT count(*) n FROM m_product_acct WHERE ad_client_id=?', [CL]).n;
+  say('§CW-SEQ-S2 products leaves=' + leaves.length + ' recipes=' + recipes.length + ' ids=' + Object.keys(PID).length + ' m_cost_rows=' + nCost + ' product_acct=' + nAcct);
+
+  // ── S3 two purchase price lists in BDT (one per source), one version each, a price per resource ──
+  const DS = Number(k.one("SELECT m_discountschema_id id FROM m_discountschema WHERE ad_client_id=? AND discounttype='P'", [CL]).id);
+  const LISTS = [['PWD SoR 2022 Zone A - labour and plant', (l) => l.sec !== 'materials_estimate', '2022-06-15'], ['Material estimates 2026 (public sources)', (l) => l.sec === 'materials_estimate', '2026-12-18']];
+  step('S3a', (trx) => { LISTS.forEach(([n]) => mk(trx, 'm_pricelist', { ad_org_id: 0, name: n, c_currency_id: BDT, issopricelist: 'N', istaxincluded: 'N', enforcepricelimit: 'N', priceprecision: 2, isdefault: 'N' })); });
+  const PL = LISTS.map(([n]) => Number(k.one('SELECT m_pricelist_id id FROM m_pricelist WHERE ad_client_id=? AND name=?', [CL, n]).id));
+  step('S3b', (trx) => { LISTS.forEach(([n, , from], i) => mk(trx, 'm_pricelist_version', { m_pricelist_id: PL[i], m_discountschema_id: DS, name: n + ' ' + from.slice(0, 4), validfrom: from + ' 00:00:00' })); });
+  const PLV = PL.map((id) => Number(k.one('SELECT m_pricelist_version_id id FROM m_pricelist_version WHERE m_pricelist_id=?', [id]).id));
+  step('S3c', (trx) => { leaves.forEach((l) => { const i = LISTS.findIndex(([, f]) => f(l)); mk(trx, 'm_productprice', { m_pricelist_version_id: PLV[i], m_product_id: PID[l.code], pricelist: l.price, pricestd: l.price, pricelimit: l.price }); }); });
+  say('§CW-SEQ-S3 pricelists=' + JSON.stringify(PL) + ' versions=' + JSON.stringify(PLV) + ' prices=' + JSON.stringify(PLV.map((v) => Number(k.one('SELECT count(*) n FROM m_productprice WHERE m_pricelist_version_id=?', [v]).n))));
+
+  // ── S4 leaf STANDARD cost = the list price, set the legacy way: a completed Cost Adjustment document (MInventory, DocSubTypeInv CA) ──
+  const CE = Number(k.one("SELECT m_costelement_id id FROM m_costelement WHERE ad_client_id=? AND costingmethod='S' AND costelementtype='M'", [CL]).id);
+  const CA = Number(k.one("SELECT c_doctype_id id FROM c_doctype WHERE ad_client_id=? AND docbasetype='MMI' AND docsubtypeinv='CA'", [CL]).id);
+  if (BREAK !== 'noLeafCost') {
+    step('S4', (trx) => {
+      const doc = ML.newRecord(trx, 'm_inventory', { ad_client_id: CL, ad_org_id: OG, c_doctype_id: CA, costingmethod: 'S', description: 'Standard cost of resources = PWD SoR 2022 Zone A / material estimates (price lists)', docaction: 'CO' }).saveEx();
+      leaves.forEach((l, i) => { ML.newRecord(trx, 'm_inventoryline', { ad_client_id: CL, ad_org_id: OG, m_inventory_id: doc.id(), m_product_id: PID[l.code], m_attributesetinstance_id: 0, currentcostprice: 0, newcostprice: l.price, m_locator_id: 0 }).saveEx(); });
+      const r = ML.runWorkflow(trx, 'm_inventory', doc.id(), 'CO');
+      if (!r || r.ok === false) throw new Error('Cost Adjustment did not complete: ' + JSON.stringify(r && (r.msg || r)).slice(0, 300));
+    });
+  }
+  const leafCosted = k.one('SELECT count(*) n FROM m_cost WHERE c_acctschema_id=? AND m_costelement_id=? AND currentcostprice<>0 AND m_product_id IN (' + leaves.map((l) => PID[l.code]).join(',') + ')', [as.id, CE]).n;
+  const caDoc = k.one("SELECT documentno, docstatus FROM m_inventory WHERE ad_client_id=? AND c_doctype_id=? ORDER BY m_inventory_id LIMIT 1", [CL, CA]);
+  say('§CW-SEQ-S4 costElement=' + CE + ' caDoc=' + JSON.stringify(caDoc) + ' leaves_costed=' + leafCosted + '/' + leaves.length);
+
+  // ── S5 recipes as manufacturing BOMs (PP_Product_BOM, core) + BOM Verify (53229) per parent ──
+  step('S5a', (trx) => { recipes.forEach((r) => mk(trx, 'pp_product_bom', { ad_org_id: 0, m_product_id: PID[r.code], value: r.code, name: r.name, bomtype: 'A', bomuse: 'A', validfrom: '2022-06-15 00:00:00', c_uom_id: uomOf(r.uom), description: r.note })); });
+  const BOM = {}; recipes.forEach((r) => { BOM[r.code] = Number(k.one('SELECT pp_product_bom_id id FROM pp_product_bom WHERE m_product_id=?', [PID[r.code]]).id); });
+  step('S5b', (trx) => { recipes.forEach((r) => r.lines.forEach((ln, i) => { const child = ln[0], qty = ln[1], opt = ln[2] || {}; const cu = Number(k.one('SELECT c_uom_id u FROM m_product WHERE m_product_id=?', [PID[child]]).u);
+    mk(trx, 'pp_product_bomline', { ad_org_id: 0, pp_product_bom_id: BOM[r.code], m_product_id: PID[child], line: (i + 1) * 10, qtybom: qty, scrap: opt.scrap_pct || 0, componenttype: 'CO', isqtypercentage: 'N', c_uom_id: cu, validfrom: '2022-06-15 00:00:00' }); })); });
+  function proc(id, params, recordId) {
+    const r = k.inTrx(S, { ws: 'cw-seq-proc-' + id }, (trx) => { const tx = AP.runInTrx(trx, id, { tableId: recordId ? 208 : 0, recordId: recordId || 0, params: params }); return { ok: !!tx.ok, summary: tx.summary, error: tx.ok ? null : (tx.summary || tx.error) }; });
+    return r;
+  }
+  const ver = recipes.map((r) => { const x = proc(53229, { M_Product_ID: PID[r.code] }); return r.code + ':' + (x.ok ? 'ok' : 'FAIL') + ':' + String(x.summary || x.error || '').slice(0, 60); });
+  const verified = k.q("SELECT value, isverified FROM m_product WHERE ad_client_id=? AND isbom='Y' ORDER BY value", [CL]).map((r) => r.value + '=' + r.isverified);
+  say('§CW-SEQ-S5 boms=' + Object.keys(BOM).length + ' lines=' + k.one('SELECT count(*) n FROM pp_product_bomline WHERE ad_client_id=?', [CL]).n + ' verify=' + JSON.stringify(ver) + ' isverified=' + JSON.stringify(verified));
+
+  // ── S6 Rollup BOM Cost (53230), all BOM products, until a run moves no current cost ──
+  const cur = () => { const o = {}; recipes.forEach((r) => { const c = k.one('SELECT currentcostprice c FROM m_cost WHERE m_product_id=? AND m_costelement_id=? AND c_acctschema_id=?', [PID[r.code], CE, as.id]); o[r.code] = c ? Number(c.c) : null; }); return o; };
+  let moving = 0, runs = 0; const maxRuns = BREAK === 'oneRun' ? 1 : 6;
+  for (; runs < maxRuns;) {
+    const before = JSON.stringify(cur()); const x = proc(53230, { M_CostElement_ID: CE }); runs++;
+    const after = cur(); const moved = JSON.stringify(after) !== before; if (moved) moving++;
+    say('§CW-SEQ-S6 run=' + runs + ' ok=' + x.ok + ' summary="' + String(x.summary || x.error || '').slice(0, 80) + '" moved=' + moved + ' current=' + JSON.stringify(after));
+    if (!moved) break;
+  }
+
+  // ── witness W-CW-SEQ-COST: rolled-up current cost == the hand values; 3 runs move (CW-GT-01 sits 3 levels above the leaves) ──
+  const got = cur(); let judged = 0, failed = 0;
+  Object.keys(HAND).forEach((c) => { judged++; const ok = got[c] != null && Math.abs(got[c] - HAND[c]) < 0.00005; if (!ok) failed++; say('  §CW-SEQ-CHECK ' + c + ' current=' + got[c] + ' hand=' + HAND[c] + ' ' + (ok ? 'OK' : 'FAIL')); });
+  judged++; const runsOk = moving === 3; if (!runsOk) failed++; say('  §CW-SEQ-CHECK moving_runs=' + moving + ' expect=3 ' + (runsOk ? 'OK' : 'FAIL'));
+  if (!leafCosted) say('§CW-SEQ-VACUOUS no leaf carries a cost: every roll-up sums zeros');
+  say('§CW-SEQ-VERDICT ' + (!judged ? 'INCONCLUSIVE' : failed ? 'FAIL' : 'PASS') + ' judged=' + judged + ' failed=' + failed + ' break=' + (BREAK || 'none'));
+  fs.writeFileSync(OUT, Buffer.from(db.export()));
+  say('§CW-SEQ-WROTE ' + OUT + ' ' + fs.statSync(OUT).size);
+  process.exit(failed ? 1 : 0);
+})().catch((e) => { say('§CW-SEQ-VERDICT FAIL harness: ' + (e && e.stack || e)); KLOG.slice(-30).forEach((l) => say('  kernel: ' + l)); process.exit(2); });
