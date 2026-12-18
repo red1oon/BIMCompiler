@@ -6,12 +6,14 @@
 #   RVTIO_NONET_LOG  where the strace trace goes (default: a temp file; give a path outside every git repo for private runs)
 #   RVTIO_PIN        the pinned RvtIO commit (default 14db78c; moving it = the UPDATE RULE in RVT_LANE.md first)
 #   RVTIO_SRC        the RvtIO source checkout (default ~/.cache/rvt_bridge/src/RvtIO)
+#   RVTIO_BIN        the executable to run (default RvtIO.Cli in RVTIO_SRC). The same wrapper runs the NWD lane's tools
+#                    (§NWD-R1): NwcIO (RVTIO_SRC=~/.cache/rvt_bridge/src/NwcIO RVTIO_PIN=421d248) and RvtIO's tools/RvtIO.Nwc.
 #   RVTIO_NONET_KEEP_DIAG=1  leave the .NET diagnostics socket ON (W-RVTIO-NONET's RED case only)
 # exit: RvtIO's own code when PASS; 90 REFUSED (pin); 91 FAIL (a socket); 92 INCONCLUSIVE (nothing traced / no strace).
 set -u
 PIN=${RVTIO_PIN:-14db78c}
 SRC=${RVTIO_SRC:-$HOME/.cache/rvt_bridge/src/RvtIO}
-BIN=$SRC/src/RvtIO.Cli/bin/Release/net8.0/RvtIO.Cli
+BIN=${RVTIO_BIN:-$SRC/src/RvtIO.Cli/bin/Release/net8.0/RvtIO.Cli}
 TRACE=${RVTIO_NONET_LOG:-$(mktemp -t rvtio_nonet.XXXXXX)}
 
 head=$(git -C "$SRC" rev-parse --short=7 HEAD 2>/dev/null || echo none)
