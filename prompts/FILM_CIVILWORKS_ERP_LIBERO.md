@@ -232,3 +232,19 @@ planning row make their manufacturing orders by **Make-to-Order** (`libero_mto.m
 backward-scheduled by CRP from the order's dates. Purchased lines go by `ProjectGenPO`. That is one chain, no re-keying, and the film can follow it.
 **Before any take:** re-run each Libero witness named above on current main (specs in `bim-ootb prompts/mfg/`: LIBERO_MTO, _BACKFLUSH_SLICE4, _COST_SLICE3,
 _ACTIVITY_SLICE6, _ORDER_END_SLICE7, _TRACE_M9, _DD) and read the verdict lines; a beat whose feature is not green is cut, not narrated.
+
+### 12.7 PARITY: kernel twin == legacy iDempiere WITH Libero (owner 2026-12-18: *"as done in parity, achieve between kernel and idempiere with Libero plugin"*)
+This SUPERSEDES the 2026-10-15 scoping "Mfg/HR are outside parity scope; oracle = the Libero Java read verbatim" (`~/Projects/Mfg/RESUME.md:9`) for the
+features this sequel uses: from now the oracle is the RUNNING legacy server with the Libero bundle installed, same method as the parity lane.
+- **Legacy side:** pilot server `~/idempiere-pilot` (iDempiere 13.0.0.202601182106, DB `idempiere_pilot` in docker `postgres`, :8088; OSGi gogo :12612;
+  oracle bundle :8097 = `scripts/pilot/oracle/`). Snapshot first (`scripts/bridge/pilot/snapshot.sh take`). Never the reference DB `idempiere`.
+- **Libero bundle:** source `pshepetko/org.idempiere.mfg` @ `b2adfea0` (the same lineage the twin ports cite), cloned to `~/.cache/libero_src/` (outside
+  the repos). It declares iDempiere 14 bundles; the pilot is 13: build by javac against the pilot's own plugin jars with the Require-Bundle versions set to
+  the pilot's (a BUILD adaptation, recorded; any source that does not compile on 13 is a finding, not patched silently). Its `META-INF/2Pack_*.zip` carry
+  its dictionary; install + start through the gogo console, read the server log for the PackIn result.
+- **Witness:** `scripts/pilot/cp_process_oracle.js` (W-CP-PROC-ORACLE: same AD_Process + params on both, whole-DB diff vs our Trx ops, `--off` must DIFF)
+  for RollUpCosts (core) and the Libero processes the film uses; document flows (PP_Order create/complete, cost collector, DD_Order) by the parity
+  runner's doc path (`scripts/bridge/ad_client.js` composite + docAction). Per feature: ≥1 non-vacuous MATCH case, else INCONCLUSIVE and the beat is cut.
+- **Order:** (1) pilot up + snapshot; (2) Libero bundle built + installed + started on the pilot (`§LIBERO-PILOT` lines from the server log); (3) RollUpCosts
+  ported to the twin + oracle case MATCH; (4) one Libero case per film feature (BOM order + snapshot, batch formula, MTO from a sales order, CRP, cost
+  collector issue/receipt/variance, DD order, lot trace); (5) then the film DB.
