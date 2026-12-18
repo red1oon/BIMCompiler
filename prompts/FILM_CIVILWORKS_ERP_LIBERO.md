@@ -1,4 +1,4 @@
-# ▶ RESUME HERE ('resume cw'): state at session close 2026-12-18 (fourth session). FILM DONE: `~/Videos/CivilWorks_Model_to_ERP_EN_v3b_2026-12-18.mp4` (272 s master) + `_share.mp4` (29.0 MB). Shape and every fact: §9 (snips + cards), §10 (v3, BOQ boosted), §11 (v3b, Civil layers + prior art/credentials). Read §11 first.
+# ▶ RESUME HERE ('resume cw'): state at session close 2026-12-18 (fourth session). FILM DONE: `~/Videos/CivilWorks_Model_to_ERP_EN_v3b_2026-12-18.mp4` (272 s master) + `_share.mp4` (29.0 MB). Shape and every fact: §9 (snips + cards), §10 (v3, BOQ boosted), §11 (v3b, Civil layers + prior art/credentials). Read §11 first. **SEQUEL PLANNED 2026-12-18: "Civil Works Project - ERP setup" = §12** (BOQ from products/BOM/price lists → Project Order → Libero set up in detail; PWD Bangladesh SoR 2022 rates). Nothing built; next = G1-G3 of §12.5.
 **State:** the one-take screenplay of §3 is SUPERSEDED by §9-§11 (owner: snips + real-screen cards). Product fixes merged in bim-ootb: #4075 Find kinds, #4084 report for the login tenant, #4085 logos from theme/default/images + AD_SysConfig, #4091 dashboard per login client, #4092 CAPEX definitions at System (pack 1.0.9). Film DB (private) changed this session: logo keys, 12 CAPEX mock projects in client 17, §SYSTEM-DEFS applied (backups `CivilWorksERP.db.bak-20261218-*`). Builder: `CW_BEATS=beats_cw3 CW_DRY_LOG=build/film_cw/cw_dry11.out python3 scripts/film_cw/build_cw.py <stage> build/film_cw/v3`. **OPEN (only on the owner's word):** (1) re-record the ERP leg so the Project window shows the 13 projects (it was recorded before the mock projects were injected); (2) the 10-08 air-horn/trucks end bed is gone from disk — add it if the owner supplies it; (3) Libero (§4) is not in this cut; (4) other languages on the same picture; (5) the Viewer's 5D shows $ (its rate pack) beside the MYR bill — a viewer-side currency question, not voiced.
 **Owner decisions (all recorded in §5):** standard MYR rates (CIDB Malaysia 2024, nearest class, POC accuracy) · Civil Works shown as an EXISTING TENANT · Libero beat = BOM, routing, order, needs, variance only; narrate over the posting box WITHOUT pressing it · English only.
 **Built and witnessed (2026-12-18):**
@@ -151,3 +151,59 @@ wording — film_earthworks_clip_cards.py cut/fill + fees, search 2026-10-09; th
 · CREDENTIALS card = the CAPEX UAT Guide film's own end card (reused, top credit line blanked), voiced "The contact is on screen." as that film did.
 Narration 23/23 DETAIL, tones OK, longest silence 7.2 s (prior-art reading), −16.7 LUFS. The air-horn/trucks end bed (10-08 decision) is no longer on disk (WAV + CC0
 sources gone): not substituted.
+
+## 12. SEQUEL — "Civil Works Project - ERP setup" (owner 2026-12-18; PLAN, nothing built or recorded)
+Owner, verbatim: *"look at the SYSNOVA/Prospect1.md its data given let's brush it up and make it as the central piece in the ERP flow ie how the BOQ comes from the
+Product/BOM data, and relate to Project Order"* · *"the Libero setup as previous film is not detailed enough. So this is a sequel that follows thru"* ·
+*"use standard working rates u can get from Bangladesh which we did for Shed exervise before"* · *"So the Film can be 'Civil Works Project - ERP setup'"*.
+
+### 12.1 The one-line story
+*The bill of quantities is not typed: it is the OUTPUT of products, their recipes and price lists, and on award it becomes the Project Order, the purchase
+needs and the Libero works orders.* Film 1 showed the BOQ arriving from the model; the sequel shows where each PRICE comes from, and sets Libero up window by window.
+
+### 12.2 Data rules (from the repo, not invented)
+- **Rates = PWD Bangladesh SoR 2022**, the source the Shed exercise used (`bim-ootb viewer/rates/pwd2024_bd.json` meta; method in
+  `bim-ootb prompts/archive/DXF2BIM_ARCHITECT_REVIEW_resume_history_s1-s13.md:15,232,297`): chapter PDFs from `https://ss.pwd.gov.bd/sor/sordownload/1`,
+  every value read off the PAGE IMAGE at 250 dpi (`pdftoppm -r 250`), never the OCR text; page + item number kept per price. Currency BDT.
+- **The resource book exists:** "Rates of Man, Materials and Mark-ups" (8 pages; first look at 60 dpi 2026-12-18: page 1 = MARK-UPS (contractor's profit,
+  overhead, VAT, gas-line add) then LABOUR & MAN-POWER per day, four zone columns A Dhaka/Mymensingh · B Chattogram/Sylhet · C Khulna/Barisal/Gopalganj ·
+  D Rajshahi/Rangpur; later pages = plant hire charges and materials). These are the BOM CHILDREN and the markup rule. Values to be re-read at 250 dpi.
+- **Item chapters for the Civil Works lines:** 02 excavation/filling (CW-EW), 03 brick soling/CC, 09 piles (CW-GT-01/02), 24 road and pavement (CW-RD),
+  30 concrete blocks/paving; others mapped per line in the builder with a "no SoR row" flag where none fits (never a guessed rate).
+- **Zone (decided, one line):** Zone A (Dhaka, Mymensingh), the column the Shed used; the model is not a Bangladeshi site, so the zone is a stated choice on a card.
+- **No prospect data.** Only the PATTERNS of Prospect1 (rate block = BOM with a basis quantity, one BOQ with several price lists, a stored quote rule,
+  margin per line, recipe → purchase needs). Never its figures, sheets or names (private, outside the repos).
+- **Project (decided, one line):** a NEW project in the Civil Works tenant (client 17), priced in BDT, beside film 1's MYR "Civil Works BOQ"; quantities are
+  the same model quantities as film 1 (same `§ERP_FILM_FACT` sources).
+
+### 12.3 The chain (every step a legacy process; twin status checked 2026-12-18)
+| # | Step | Legacy owner (source) | Twin |
+|---|---|---|---|
+| 1 | Resources (cement, sand, stone chips, labour-day, mason-day, plant hire-day) as products, UOM + conversion as data | `M_Product`, `C_UOM_Conversion` | yes |
+| 2 | Price list "PWD SoR 2022 Zone A — resources" (one price per resource) | `M_PriceList_Version`, `M_ProductPrice` | yes |
+| 3 | BOQ item = product + BOM (recipe per unit) + Verify | `PP_Product_BOM` (CORE: `org.adempiere.base/src/org/eevolution/model/MPPProductBOM.java`), `BOMVerify` | yes (`erp/processes/BOMVerify.js`) |
+| 4 | Recipe → unit cost | **`RollUpCosts`** (core, `org.adempiere.base.process/.../RollUpCosts.java`, 369 lines; AD_Process 53230 "Rollup BOM Cost"; completes a Cost Adjustment inventory doc) | **NO — the one port** |
+| 5 | Own-cost list → Tender/Quote list by the book's mark-ups (profit + overhead) | `M_DiscountSchema` + `M_PriceList_Create` | yes (`erp/processes/M_PriceList_Create.js`) |
+| 6 | Project = the BOQ: lines from products, planned price from the list, margin per line | `C_ProjectLine.PlannedMarginAmt` | yes |
+| 7 | Award → Project Order | `ProjectGenOrder.java` (copies lines, qty = planned − invoiced, price = planned) | yes (`erp/processes/ProjectGenOrder.js`) |
+| 8 | Buying: PO per line; non-stocked BOM explodes into its resources | `ProjectGenPO`, `MOrder.explodeBOM` (`MOrder.java:1854`) | yes (`erp/model_order.js:161`) |
+| 9 | Libero works orders (see 12.4) | Libero plugin | yes (film 1 b8) |
+| 10 | Actual cost to site, Requests per order, dashboard | `ProjectIssue`, `R_Request`, PA | yes |
+
+### 12.4 Libero setup in detail (the gap in film 1: it showed a finished order, not how it is set up)
+One window per step, each saved on screen, for ONE works unit (the piles, CW-GT-01, chapter 09) and ONE made item (a concrete/CC item):
+Plugins & Releases (install, start) → **Resource** (work centre: piling rig crew; type, daily capacity, hours) → **Routing** (AD_Workflow: Mobilisation node
+with SetupTime, then the work node with Duration and units per cycle) → **Product BOM** (manufacturing BOM: the resources per unit) → **Product Planning**
+(BOM + routing + resource + warehouse on the product) → **standard cost** (cost element, from step 4's roll-up) → **Manufacturing Order** (BOM and routing
+snapshot at creation) → **MRP** (purchase needs = recipe × quantity) → **Order Receipt & Issue** (backflush) → **cost collector** (actual vs recipe). D3 holds:
+no posting is pressed.
+
+### 12.5 Open before build (each a spec item; one is a decision)
+- **G1 port RollUpCosts** to the twin (generic process, twin law; witness = parity with legacy on the same BOM via the bridge runner).
+- **G2 extract** the resource book + the item chapters above, page images at 250 dpi, into a BDT price-list builder with provenance per price.
+- **G3 recipe quantities (consumption per unit) and productivity per day: source not yet found in the SoR files** (the PWD pages give item RATES and
+  resource PRICES, not consumption). Look first in ANNEXURE-B and the chapter notes; else YELLOW default by a stated convention (e.g. dry-volume factor for
+  a mix), labelled on a card, user can switch. Never the prospect's figures.
+- **G4 the check the film can voice:** rolled-up own cost + book mark-ups vs the SoR item rate, per line; the difference is SHOWN as a finding, not hidden.
+- G5 film DB builder + witness with a break that must FAIL; G6 recorder (DRY first, `§ERP_FILM_FACT` per beat); G7 cards + narration (PLAYBOOK C, English).
+Prospect1.md restructure (chain as §1; §3/§10/§13 folded; §10's "PP_Product_BOM is plugin" corrected) is a private-file edit, done with this lane.
