@@ -199,7 +199,19 @@ snapshot at creation) → **MRP** (purchase needs = recipe × quantity) → **Or
 no posting is pressed.
 
 ### 12.5 Open before build (each a spec item; one is a decision)
-- **G1 port RollUpCosts** to the twin (generic process, twin law; witness = parity with legacy on the same BOM via the bridge runner).
+- **G1 port RollUpCosts** — ✅ BUILT 2026-12-18 (bim-ootb `feat/rollup-bom-cost`, worktree `/tmp/wt-rollup`; spec `ERP_IDEMPIERE_UX_PARITY.md §CP-ROLLUP`).
+  `erp/processes/RollUpCosts.js` + witness `erp/tests/witness_rollup_costs.js`: `§ROLLUPW-VERDICT PASS judged=12 failed=0`; breaks noRecurse / directCost /
+  unported FAIL 7 / 7 / 12. **Legacy-measured on the pilot** (same fixture, AD_PInstance 1011645, M_Inventory 1010306): summary "1 Product Cost Updated.", one CA
+  doc CO + Posted Y, lines 10/20/30 (50000 7.8, 50001 7.1, 133 21), M_Cost current 7.8/7.1/21 and future 11.1/9.55/43.65, cost details schema 101 21/7.8/7.1 and
+  schema 200000 (EUR) 17.85/6.63/6.035, 0 Fact_Acct — the twin equals all of it (case O). **Legacy fact learned:** one run moves the CURRENT cost ONE level (the
+  parent reads its children's current before the CA document completes: chair 21, then 35.9 on a second run); FUTURE climbs every level in one run.
+  **Twin defect fixed on the way (twin law):** `model_post.js` Doc_Inventory CA refused with "no cost info (legacy NullPointerException)"; legacy's call is the
+  `MCost.getCostInfo(product, ..)` wrapper (`MCost.java:1470-1483`) that returns a new MCost (CurrentQty 0), so it posts. Regression: costing_sweep, import_inventory,
+  libero_cost, seed_cost_history, project_issue_cost_method PASS; f9_cost_history FAILs identically on main (pre-existing); inventory_diff runs inside the bump parity gate.
+- **G3 FINDING 2026-12-18:** PWD publishes item RATES and resource PRICES only; ANNEXURE-B says items outside the SoR "shall be accompanied by analysis" — no
+  consumption coefficients exist in the 2022 files. So recipe quantities = YELLOW default by stated convention (on a card), productivity = the pack's own
+  labour productivity table (`pwd2024_bd.json labor.*.productivity`, marked unverified in its meta). PDFs downloaded (01,02,03,07,08,09,24,30,31, Annexure B, rates
+  book) to the session scratch; extraction = crop the needed rows at 250 dpi.
 - **G2 extract** the resource book + the item chapters above, page images at 250 dpi, into a BDT price-list builder with provenance per price.
 - **G3 recipe quantities (consumption per unit) and productivity per day: source not yet found in the SoR files** (the PWD pages give item RATES and
   resource PRICES, not consumption). Look first in ANNEXURE-B and the chapter notes; else YELLOW default by a stated convention (e.g. dry-volume factor for
