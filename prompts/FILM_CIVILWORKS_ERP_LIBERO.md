@@ -409,6 +409,7 @@ no posting is pressed.
   LG19 + LG20, `~/.cache/libero_src/build/LG19_LG20_costengine.patch`; earlier jars kept). **Upstream: pshepetko/org.idempiere.mfg PR #13 (LG19, branch `fix/costdetail-dateacct`) + PR #14 (LG20, `fix/costdetail-schema-filter`)**, fork red1oon, both compiled against the pilot jars, no conflict between them. Without LG19/LG20 legacy Libero cannot complete
   ANY collector on stock iDempiere 13 (measured). **NEXT:** (g2) ~~LG16~~ (measured, = twin) + LG17 measured on the pilot (LG17 needs the form path `OrderReceiptIssue`, not headless-callable as is);
   (g3) ✅ LG19/LG20 sent upstream (PR #13, #14); (h) recorder + cards + narration.
+- **(h) the recorder ✅ session 7 (owner: "go ahead with the sequel film recorder") — see §13.**
 - **G2 extract** the resource book + the item chapters above, page images at 250 dpi, into a BDT price-list builder with provenance per price.
 - **G3 recipe quantities (consumption per unit) and productivity per day: source not yet found in the SoR files** (the PWD pages give item RATES and
   resource PRICES, not consumption). Look first in ANNEXURE-B and the chapter notes; else YELLOW default by a stated convention (e.g. dry-volume factor for
@@ -489,3 +490,23 @@ under the plain twin law.
 | LG21 | `CostEngine.calculateFG` (:199-225) costs the finished-goods receipt from ONE detail per collector by `getCostDetail(cc).first()` (:227-234: no ORDER BY, schema or element) → depends on Postgres row order (updated rows move): measured legacy receipt Material = **1.5025** (the activity's Burden; the issues' first rows were 0-amount elements) for a true 17,676.775 + 40 + 6.01 + 1.5025 | kernel: the FIRST-INSERTED detail per collector (Material per issue + Labor of the activity = 17,722.785, misses Burden). Pristine target: sum per (schema, element) | **Libero DEFECT** (non-deterministic). Case cells reported LIBERO-GAP. **Civil Works numbers unaffected**: the CW tenant has only Material + Resource elements, so first-inserted = the whole cost. Kernel per-element sum: open |
 **For the film:** a beat may show a kernel-only behaviour (LG3, LG4...) only if the card/voice says it is ours ("the kernel refuses the double booking"),
 never as "Libero does".
+
+## 13. The sequel recorder (session 7, 2026-12-19; owner: "go ahead with the sequel film recorder")
+**Recorder** `scripts/film_cw/sequel/rec_seq.js` + beats `rec_seq_beats.js`: the real Kernel ERP page (idempiere.html) on the sequel film DB
+(`~/Projects/SYSNOVA/CivilWorksSequel.db` = `seq_build.js --boq=~/Projects/SYSNOVA/Prospect1_work/cw_sequel_boq.json`, private, never in a repo), served in place of the seed and
+loaded in the browser's memory. Off camera: System installs + starts Libero in Plugins & Releases (as film 1 b8). On camera, Civil Works / cwadmin, cursor-led: each window opened
+from the menu, then menu + help hidden, the record picked by its exact Document No cell (a regex on row text matched "For 1000000"), the grid scrolled to the beat's number column.
+`DRY=1` (default) = facts + `STILLS=<dir>`; `DRY=0` = one CDP screencast → `seq.mp4` (headless, software GL, no GPU). **DRY on the rebuilt DB: `§SEQ_VERDICT COMPLETE facts=14
+inconclusive=0`, 0 page errors.** Beats: b1 project = the BOQ (5 lines, Tk 719,081,675.86) · b2 the public rates list (rig 6,000, labourer 550, mixer 1,200, rod-binder 700) · b3 the
+recipe (driven pile = 1 pile + 0.5 rig-day + 2 labour-days) · b4 rolled-up cost (Product > Costs: 36,824.67; the window opens its legacy initial Find dialog, used as a user would) ·
+b5 the tender list (41,796.01) · b6 Project Order 60000 (Standard Order, CO) · b7 the 4 crews (Manufacturing Resource), routings (Manufacturing Workflows > Activity), Product
+Planning Data · b8 the 4 works orders all CL, the driving order's activities (316 / 316 days, setup 1) · b9 PO 800000 (4 materials) + receipt 1000000 · b10 the collectors + their
+cost (activity 31,192,800 / 12,130,875 / 7,230,300 / 0; driven piles Tk 279,082,212.37 = 36,842.54 a pile).
+**Twin gap found + fixed on the way (TWIN rule, L&F): bim-ootb PR #4118** — legacy with Libero shows 88 Libero menu rows (all active, pilot measured); the twin staged a 7-row hand
+list, so Manufacturing Resource / Manufacturing Workflows / Product Planning Data (and 75 more) were missing. Now the whole menu is extracted (78 staged + 10 named skips whose target
+the seed lacks); W-LIBERO-BUNDLE L1m PASS 34/34, break `handmenu` FAIL; 23 related witnesses identical to main. Until #4118 merges, run the recorder with `ERP_REPO=<its worktree>`.
+**Builder change:** S11p — the driven piles' Product Planning names the works-order BOM (it was set before that BOM existed); W-CW-SEQ-COST still PASS 49/49, break FAIL 2.
+**Seen, not chased:** the Order Activity tab lists 2 activities ("Record 1 of 2") but the grid shows the current row only after the tab opens; fine for the film.
+**NEXT:** the take (`DRY=0`), then cards + narration (PLAYBOOK C): F asks / M answers; every spoken number a `§SEQ_FACT` / `§CW-SEQ` value; the card before the closing card =
+the data-first value chain (owner directive 2026-12-19); English only; Libero beat stops before posting (D3).
+

@@ -317,6 +317,9 @@ const BDT = 322, BD = 127;
       const b = mk(trx, 'pp_product_bom', { ad_org_id: 0, m_product_id: PID['CW-GT-01'], value: 'CW-GT-01', name: GT.name + ' (make-to-order)', bomtype: 'O', bomuse: 'M', validfrom: '2022-06-15 00:00:00', c_uom_id: uomOf(GT.uom), description: 'Manufacturing BOM for works orders from the Project Order' });
       GT.lines.filter((ln) => !RES.has(ln[0])).forEach((ln, i) => mk(trx, 'pp_product_bomline', { ad_org_id: 0, pp_product_bom_id: b.id(), m_product_id: PID[ln[0]], line: (i + 1) * 10, qtybom: ln[1], scrap: (ln[2] || {}).scrap_pct || 0, componenttype: 'CO', isqtypercentage: 'N', c_uom_id: Number(k.one('SELECT c_uom_id u FROM m_product WHERE m_product_id=?', [PID[ln[0]]]).u), validfrom: '2022-06-15 00:00:00' }));
     });
+    // Product Planning of the driven piles names the works-order BOM (it was set before that BOM existed; MTO itself finds the BOM by search key, MPPMRP.createMOMakeTo)
+    step('S11p', (trx) => { const pl = k.one('SELECT pp_product_planning_id id FROM pp_product_planning WHERE m_product_id=?', [PID['CW-GT-01']]); const b = k.one("SELECT pp_product_bom_id id FROM pp_product_bom WHERE ad_client_id=? AND value='CW-GT-01'", [CL]);
+      ML.saveEx(trx, 'pp_product_planning', trx.get('pp_product_planning', pl.id), { pp_product_bom_id: b.id }); });
     const SOdt = Number(k.one("SELECT c_doctype_id id FROM c_doctype WHERE ad_client_id=? AND docbasetype='SOO' AND docsubtypeso='SO'", [CL]).id);
     step('S11b', (trx) => { ML.saveEx(trx, 'c_order', trx.get('c_order', ORD.c_order_id), { c_doctypetarget_id: SOdt }); });
     CO = k.inTrx(S, { ws: 'cw-seq-complete' }, (trx) => { const r = ML.runWorkflow(trx, 'c_order', ORD.c_order_id, 'CO'); return { ok: !!r && r.ok !== false, error: r && (r.msg || r.error) }; });
