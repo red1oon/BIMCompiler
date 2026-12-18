@@ -210,8 +210,10 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
             say('§ERP_FILM_BEAT b6 GEOTECH children=' + JSON.stringify(kids).slice(0, 400));
             const tapped = await vp.evaluate(() => { const r = document.querySelector('[data-find-parent="GEOTECH"]'); const box = r.nextElementSibling; const k = box && Array.from(box.querySelectorAll(':scope > .find-tree-row')).find(x => /PILE/i.test(x.children[1].textContent));
               if (!k) return null; k.children[1].dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); return k.children[1].textContent.trim() + ' ' + k.children[2].textContent.trim(); });
-            if (!tapped) NO('b6', 'no piles row under GEOTECH (children above); the disc row stays the selection');
-            else say('§ERP_FILM_BEAT b6 tapped=' + tapped);
+            if (!tapped) {   // MEASURED 2026-12-18: the only type row is "Building Element Proxy (9145)"; piles are a property (15_Name), which Find does not read. Select the discipline (a real Find tap).
+              say('§ERP_FILM_BEAT b6 no piles row under GEOTECH (Find reads no property): selecting the Geotechnical discipline instead — the 7,575 piles are NOT on a Find screen (owner question in the spec)');
+              await vp.evaluate(() => { const r = document.querySelector('[data-find-parent="GEOTECH"]'); r.children[1].dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); });
+            } else say('§ERP_FILM_BEAT b6 tapped=' + tapped);
             await vp.waitForTimeout(4000);
             const bar = await vp.evaluate(() => ({ t: (document.getElementById('find-selected-text') || {}).textContent, c: (document.getElementById('find-selected-cost') || {}).textContent }));
             FACT('b6', 'find GEOTECH discipline=' + gt.n + ' selected=' + (tapped || 'GEOTECH (no piles row)') + ' bar_text="' + bar.t + '" bar_cost="' + bar.c + '" (GEOTECH has no civil rate: the push line reads rate not set)');
