@@ -36,6 +36,17 @@ prompts/FILM_REVIT_LONG_MARCH.md, prompts/FILM_REVIT_REUSE.md.
    "Data First. Your model, your data. US law recognises a licensed user's right to access their own files for interoperability
    (17 U.S.C. §1201(f); §107, §117). No Revit, no cloud, no upload." Legal basis = the deployed Modeller guide section
    "Revit files (.rvt) — alpha, and the legal basis" (RVT_LANE decision 6); state US only, contract / non-US not settled.
+   **Same last card, a second panel (owner 2026-12-18: "the last card in film also list down the extra data from Revit users can now use
+   fully") — list ONLY what is witnessed and merged on the day of the cut; re-check each line against its witness before recording,
+   and drop any line whose witness is not green. "Fully" is the owner's word for the card's spirit; each line states its own scope:**
+   - Rooms with their real outlines, numbers and names — search by either, route between rooms (W-ROOM-OUTLINE, #4098)
+   - Revit's own ids on every element (ElementId, UniqueId, IFC GlobalId) — the same ids Navisworks uses (W-NWD-R1 / pair, #4079 #4089)
+   - Mark and Comments: read, edit, and saved back into the .rvt (W-RVT-APPLY, Revit opened it)
+   - Move, retype and delete saved back into the .rvt — on the proven element types (control table; W-RVT-APPLY 18/0, #4086)
+   - Railing top rails recovered from the Navisworks cache (W-NWD-SUPPLEMENT, #4093 #4094)
+   - The building's 4D schedule as a Navisworks Timeliner schedule (W-RVT-TIMELINER 42,768/42,768, #4096)
+   - File identity and save history kept with the data (convert once, reopen fast: W-RVT-CACHE)
+   NOT on the card until witnessed: phases, family parameters, design options, worksets, views / sheets (queued: RVT_LANE items 9, 12, 13).
 
 ## Status
 - 2026-12-18: brief written. Nothing recorded. Prerequisite: the room-outline fix (bim-ootb #4098, sw v2036) LIVE, and the team .rvt
