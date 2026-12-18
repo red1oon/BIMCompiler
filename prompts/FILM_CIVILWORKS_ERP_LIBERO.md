@@ -319,6 +319,21 @@ no posting is pressed.
   the wf classes (a new routing was refused, NOT NULL cost; generator fixed in bim-compiler `scripts/gen_initial_defaults.js`). W-WFSAVE PASS 9/9.
   **Legacy facts for S9:** a routing is IsValid only once its start node is set; **node Duration is an INTEGER** in DurationUnit → the pile driving node is
   given in hours (4 h per pile = the recipe's 2 piles per rig-day at 8 h), Mobilisation as SetupTime; the role gets workflow access on save.
+- **(d) SPEC — builder S9 = Libero setup, part 1 (resources, routing, planning) — W-CW-SEQ-COST extended (session 6).** Uses #4105/#4106 (merged).
+  S2 changes: labour + plant are created as **S_Resource** rows (their products are BORN from them, legacy MResource), not as bare products; materials stay
+  products. Resource types (S_ResourceType, all days Mon-Sat on, no time slot): "Labour (day)" and "Plant (day)" = UOM Day; "Plant (trip)" = UOM Trip; category
+  Resources. Work centre = the pile rig PLT-PILERIG-PC (IsManufacturingResource Y, type WC); a Plant resource "Civil Works site" (type PT, PlanningHorizon 365).
+  Routing CW-GT-01 (AD_Workflow, WorkflowType M, DurationUnit **h**, resource = the rig): node "Mobilisation" SetupTime 8 h (YELLOW convention: one rig-day;
+  PWD 09.14 prices it, gives no time), node "Driving" Duration **4 h per pile** (= the recipe's 2 piles per 8-h rig-day), transition Mobilisation → Driving,
+  start node set → IsValid Y. Product Planning: CW-GT-01 (BOM + routing + plant + warehouse, LFL, IsCreatePlan Y, IsRequiredMRP Y) and PILE-PC-350 (BOM, plant).
+  **Witness adds:** 29 resource products with S_Resource_ID and the type's UOM; the S6/S7/S8 values UNCHANGED (costs, quotes, project); routing IsValid Y +
+  node 4 h / setup 8 h; 2 planning rows LFL. Legacy cases: resource/routing/planning saves already measured (§CP-MRESOURCE, §CP-WORKFLOW-SAVE).
+- **(d) S9 part 1 ✅ DONE session 6:** `§CW-SEQ-VERDICT PASS judged=34` on bim-ootb main (#4105 + #4106). 3 resource types; 29 labour/plant resources + the
+  plant "Civil Works site" (PT, horizon 365) → 30 products BORN from them (type R, UOM Day 28 / Trip 2); costs, quotes, project UNCHANGED. Routing CW-GT-01: IsValid Y,
+  AD_Table null, DurationUnit h, Mobilisation setup 8 h, Driving 4 h, one transition SeqNo 10, access for role 1700003. Planning: CW-GT-01 (BOM + routing) and
+  PILE-PC-350 (BOM), both LFL on the plant. **NEXT (e):** S10 = the Libero bundle in the builder (activate `erp/plugins/libero_manufacturing.mjs` headless, as
+  `witness_libero_bundle.js` does) → Project Order (ProjectGenOrder) → Make-to-Order PP_Order for CW-GT-01 (snapshot: BOM + routing) → MRP rows → receipt/issue →
+  cost collector; one legacy case per feature on the pilot (bundle 411), a Libero gap reported as `LIBERO-GAP <id>`.
 - **G2 extract** the resource book + the item chapters above, page images at 250 dpi, into a BDT price-list builder with provenance per price.
 - **G3 recipe quantities (consumption per unit) and productivity per day: source not yet found in the SoR files** (the PWD pages give item RATES and
   resource PRICES, not consumption). Look first in ANNEXURE-B and the chapter notes; else YELLOW default by a stated convention (e.g. dry-volume factor for

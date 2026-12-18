@@ -81,13 +81,32 @@ const BDT = 322, BD = 127;
   const leaves = [];
   ['labour', 'plant', 'materials_estimate'].forEach((sec) => Object.keys(DATA[sec]).filter((x) => !x.startsWith('_')).forEach((code) => leaves.push(Object.assign({ code: code, sec: sec }, DATA[sec][code]))));
   const recipes = Object.keys(DATA.recipes).filter((x) => !x.startsWith('_')).map((code) => Object.assign({ code: code }, DATA.recipes[code]));
+  // §12.5 (d): labour + plant are S_Resource rows; legacy MResource.beforeSave gives each its own product (Value/Name/Description of the resource, UOM/category/tax of
+  //   its type, ProductType R) - bim-ootb #4105. Materials stay plain products. The pile rig is the work centre; "Civil Works site" is the Plant (PlanningHorizon 365).
+  const RTYPE = {};
+  step('S2r', (trx) => {
+    [['LAB-DAY', 'Labour (day)', 'Day'], ['PLT-DAY', 'Plant (day)', 'Day'], ['PLT-TRIP', 'Plant (trip)', 'Trip']].forEach(([v, n, u]) => mk(trx, 's_resourcetype', { value: v, name: n, c_uom_id: UOM[u], m_product_category_id: CAT.RES, c_taxcategory_id: R.taxCategoryId,
+      allowuomfractions: 'Y', isdateslot: 'Y', istimeslot: 'N', issingleassignment: 'N', onmonday: 'Y', ontuesday: 'Y', onwednesday: 'Y', onthursday: 'Y', onfriday: 'Y', onsaturday: 'Y', onsunday: 'N' }));
+  });
+  k.q('SELECT s_resourcetype_id id, value FROM s_resourcetype WHERE ad_client_id=?', [CL]).forEach((r) => { RTYPE[r.value] = Number(r.id); });
+  const WORKCENTRE = 'PLT-PILERIG-PC';
+  step('S2s', (trx) => {
+    leaves.filter((l) => l.sec !== 'materials_estimate').forEach((l) => {
+      const t = l.sec === 'labour' ? RTYPE['LAB-DAY'] : (l.uom === 'Trip' ? RTYPE['PLT-TRIP'] : RTYPE['PLT-DAY']);
+      mk(trx, 's_resource', { ad_org_id: OG, value: l.code, name: l.name, description: 'PWD SoR 2022 Zone A, ' + (l.sl ? 'item ' + l.sl : ''), s_resourcetype_id: t, m_warehouse_id: R.warehouseId, isavailable: 'Y', percentutilization: 100, dailycapacity: 8,
+        ismanufacturingresource: l.code === WORKCENTRE ? 'Y' : 'N', manufacturingresourcetype: l.code === WORKCENTRE ? 'WC' : null });
+    });
+    mk(trx, 's_resource', { ad_org_id: OG, value: 'CW-SITE', name: 'Civil Works site (plant)', s_resourcetype_id: RTYPE['PLT-DAY'], m_warehouse_id: R.warehouseId, isavailable: 'Y', percentutilization: 100, dailycapacity: 8, ismanufacturingresource: 'Y', manufacturingresourcetype: 'PT', planninghorizon: 365 });
+  });
   step('S2b', (trx) => {
-    leaves.forEach((l) => mk(trx, 'm_product', { value: l.code, name: l.name, description: (l.sec === 'materials_estimate' ? 'ESTIMATE: ' + l.src : 'PWD SoR 2022 Zone A, ' + (l.sl ? 'item ' + l.sl : '')), m_product_category_id: CAT.RES, c_uom_id: uomOf(l.uom), c_taxcategory_id: R.taxCategoryId, producttype: l.sec === 'materials_estimate' ? 'I' : 'R', isstocked: l.sec === 'materials_estimate' ? 'Y' : 'N', ispurchased: 'Y', issold: 'N', isbom: 'N' }));
+    leaves.filter((l) => l.sec === 'materials_estimate').forEach((l) => mk(trx, 'm_product', { value: l.code, name: l.name, description: 'ESTIMATE: ' + l.src, m_product_category_id: CAT.RES, c_uom_id: uomOf(l.uom), c_taxcategory_id: R.taxCategoryId, producttype: 'I', isstocked: 'Y', ispurchased: 'Y', issold: 'N', isbom: 'N' }));
     recipes.forEach((r) => mk(trx, 'm_product', { value: r.code, name: r.name, description: 'Recipe kind ' + r.kind + ': ' + r.note, m_product_category_id: r.kind === 1 ? CAT.MADE : CAT.WORKS, c_uom_id: uomOf(r.uom), c_taxcategory_id: R.taxCategoryId, producttype: 'I', isstocked: r.kind === 1 ? 'Y' : 'N', ispurchased: 'N', issold: 'Y', isbom: 'Y', isverified: 'N' }));
   });
   const PID = {}; k.q('SELECT m_product_id id, value FROM m_product WHERE ad_client_id=?', [CL]).forEach((r) => { PID[r.value] = Number(r.id); });
   const nCost = k.one('SELECT count(*) n FROM m_cost WHERE ad_client_id=? AND m_product_id IN (SELECT m_product_id FROM m_product WHERE ad_client_id=? AND value NOT LIKE \'Standard%\')', [CL, CL]).n;
   const nAcct = k.one('SELECT count(*) n FROM m_product_acct WHERE ad_client_id=?', [CL]).n;
+  const RESP = k.q('SELECT p.value v, p.c_uom_id u, p.producttype t FROM m_product p WHERE p.ad_client_id=? AND p.s_resource_id IS NOT NULL AND p.s_resource_id<>0', [CL]);
+  say('§CW-SEQ-S2 resources types=' + JSON.stringify(RTYPE) + ' resource_products=' + RESP.length + ' (expect ' + (leaves.filter((l) => l.sec !== 'materials_estimate').length + 1) + ') uoms=' + JSON.stringify(RESP.reduce((o, r) => { o[r.u] = (o[r.u] || 0) + 1; return o; }, {})));
   say('§CW-SEQ-S2 products leaves=' + leaves.length + ' recipes=' + recipes.length + ' ids=' + Object.keys(PID).length + ' m_cost_rows=' + nCost + ' product_acct=' + nAcct);
 
   // ── S3 two purchase price lists in BDT (one per source), one version each, a price per resource ──
@@ -193,6 +212,32 @@ const BDT = 322, BD = 127;
     say('§CW-SEQ-S8 project=' + PJ + ' lines=' + L.length + ' header_plannedamt=' + H.a + ' rows=' + JSON.stringify(L.map((r) => [r.line, r.v, r.q, r.p, r.a, r.mg])));
     global.__S8 = { L: L, H: H };
   } else say('§CW-SEQ-S8 SKIPPED (no --boq): project lines need the private model quantities');
+  // ── S9 Libero setup part 1 (§12.4, spec §12.5 (d)): routing on the pile rig + product planning. Legacy rules on save (bim-ootb #4106): IsValid only with a start
+  //    node, Manufacturing → no AD_Table, role access granted, AD_WF_Node.Duration is an INTEGER in DurationUnit → hours here ──
+  const RIG = Number(k.one('SELECT s_resource_id id FROM s_resource WHERE ad_client_id=? AND value=?', [CL, WORKCENTRE]).id);
+  const SITE = Number(k.one("SELECT s_resource_id id FROM s_resource WHERE ad_client_id=? AND value='CW-SITE'", [CL]).id);
+  const ROUTE = { setupH: 8, drivingH: 4 };   // YELLOW: mobilisation = one rig-day (PWD 09.14 prices it, gives no time); driving = recipe's 2 piles per 8-h rig-day
+  step('S9a', (trx) => {
+    const w = ML.newRecord(trx, 'ad_workflow', { ad_client_id: CL, ad_org_id: 0, value: 'CW-GT-01', name: 'Driven piles 350 mm, 18 m (routing)', workflowtype: 'M', accesslevel: '3', entitytype: 'U', author: 'Civil Works', durationunit: 'h', s_resource_id: RIG,
+      description: 'Mobilisation (setup ' + ROUTE.setupH + ' h) then driving ' + ROUTE.drivingH + ' h per pile on the pile rig' }).saveEx();
+    const n1 = ML.newRecord(trx, 'ad_wf_node', { ad_client_id: CL, ad_org_id: 0, ad_workflow_id: w.id(), value: '10', name: 'Mobilisation', action: 'Z', entitytype: 'U', s_resource_id: RIG, setuptime: ROUTE.setupH, duration: 0, unitscycles: 1 }).saveEx();
+    const n2 = ML.newRecord(trx, 'ad_wf_node', { ad_client_id: CL, ad_org_id: 0, ad_workflow_id: w.id(), value: '20', name: 'Driving', action: 'Z', entitytype: 'U', s_resource_id: RIG, duration: ROUTE.drivingH, unitscycles: 1 }).saveEx();
+    ML.newRecord(trx, 'ad_wf_nodenext', { ad_client_id: CL, ad_org_id: 0, ad_wf_node_id: n1.id(), ad_wf_next_id: n2.id(), entitytype: 'U' }).saveEx();
+  });
+  const WF = Number(k.one("SELECT ad_workflow_id id FROM ad_workflow WHERE ad_client_id=? AND value='CW-GT-01'", [CL]).id);
+  const N10 = Number(k.one("SELECT ad_wf_node_id id FROM ad_wf_node WHERE ad_workflow_id=? AND value='10'", [WF]).id);
+  step('S9b', (trx) => { ML.saveEx(trx, 'ad_workflow', trx.get('ad_workflow', WF), { ad_wf_node_id: N10 }); });   // the start node -> validate() sets IsValid Y
+  step('S9c', (trx) => {
+    const plan = { ad_org_id: OG, m_warehouse_id: R.warehouseId, s_resource_id: SITE, iscreateplan: 'Y', isrequiredmrp: 'Y', ismps: 'N', isphantom: 'N', isissue: 'N', isrequireddrp: 'N', order_policy: null };
+    mk(trx, 'pp_product_planning', Object.assign({}, plan, { m_product_id: PID['CW-GT-01'], pp_product_bom_id: BOM['CW-GT-01'], ad_workflow_id: WF }));
+    mk(trx, 'pp_product_planning', Object.assign({}, plan, { m_product_id: PID['PILE-PC-350'], pp_product_bom_id: BOM['PILE-PC-350'] }));
+  });
+  const WFR = k.one('SELECT isvalid, ad_table_id, durationunit, ad_wf_node_id FROM ad_workflow WHERE ad_workflow_id=?', [WF]);
+  const NODES = k.q('SELECT value, name, setuptime, duration, s_resource_id FROM ad_wf_node WHERE ad_workflow_id=? ORDER BY value', [WF]);
+  const NEXT = k.q('SELECT seqno FROM ad_wf_nodenext WHERE ad_wf_node_id=?', [N10]);
+  const ACC = k.q('SELECT ad_role_id, isreadwrite FROM ad_workflow_access WHERE ad_workflow_id=?', [WF]);
+  const PLANS = k.q('SELECT m.value v, pl.order_policy op, pl.ad_workflow_id wf, pl.s_resource_id res FROM pp_product_planning pl JOIN m_product m ON m.m_product_id=pl.m_product_id WHERE pl.ad_client_id=? ORDER BY m.value', [CL]);
+  say('§CW-SEQ-S9 routing=' + WF + ' ' + JSON.stringify(WFR) + ' nodes=' + JSON.stringify(NODES.map((n) => [n.value, n.name, n.setuptime, n.duration])) + ' next=' + JSON.stringify(NEXT) + ' access=' + JSON.stringify(ACC) + ' planning=' + JSON.stringify(PLANS));
   // ── witness W-CW-SEQ-COST: rolled-up current cost == the hand values; 3 runs move (CW-GT-01 sits 3 levels above the leaves) ──
   const got = cur(); let judged = 0, failed = 0;
   Object.keys(HAND).forEach((c) => { judged++; const ok = got[c] != null && Math.abs(got[c] - HAND[c]) < 0.00005; if (!ok) failed++; say('  §CW-SEQ-CHECK ' + c + ' current=' + got[c] + ' hand=' + HAND[c] + ' ' + (ok ? 'OK' : 'FAIL')); });
@@ -205,6 +250,12 @@ const BDT = 322, BD = 127;
       tot += Number(r.a); const ok = Math.abs(Number(r.a) - amt) < 0.0051 && Math.abs(Number(r.mg) - mg) < 0.0051; if (!ok) failed++; say('  §CW-SEQ-CHECK line ' + r.line + ' ' + r.v + ' amt=' + r.a + '/' + amt + ' margin=' + r.mg + '/' + mg + ' ' + (ok ? 'OK' : 'FAIL')); });
     judged++; const hok = Math.abs(Number(global.__S8.H.a) - tot) < 0.0051; if (!hok) failed++; say('  §CW-SEQ-CHECK header plannedamt=' + global.__S8.H.a + ' sum(lines)=' + tot.toFixed(2) + ' ' + (hok ? 'OK' : 'FAIL'));
   }
+  { judged++; const ok = WFR.isvalid === 'Y' && WFR.ad_table_id == null && WFR.durationunit === 'h' && NODES.length === 2 && Number(NODES[0].setuptime) === ROUTE.setupH && Number(NODES[1].duration) === ROUTE.drivingH && NODES.every((n) => Number(n.s_resource_id) === RIG) && NEXT.length === 1 && Number(NEXT[0].seqno) === 10 && ACC.length === 1;
+    if (!ok) failed++; say('  §CW-SEQ-CHECK routing valid=' + WFR.isvalid + ' setup=' + (NODES[0] && NODES[0].setuptime) + 'h driving=' + (NODES[1] && NODES[1].duration) + 'h next=' + NEXT.length + ' access=' + ACC.length + ' ' + (ok ? 'OK' : 'FAIL')); }
+  { judged++; const ok = PLANS.length === 2 && PLANS.every((p) => p.op === 'LFL' && Number(p.res) === SITE) && PLANS.find((p) => p.v === 'CW-GT-01' && Number(p.wf) === WF);
+    if (!ok) failed++; say('  §CW-SEQ-CHECK planning rows=' + PLANS.length + ' ' + JSON.stringify(PLANS) + ' ' + (ok ? 'OK' : 'FAIL')); }
+  { judged++; const ok = RESP.length === leaves.filter((l) => l.sec !== 'materials_estimate').length + 1 && RESP.every((r) => r.t === 'R');
+    if (!ok) failed++; say('  §CW-SEQ-CHECK resource-born products=' + RESP.length + ' ' + (ok ? 'OK' : 'FAIL')); }
   judged++; const runsOk = moving === 3; if (!runsOk) failed++; say('  §CW-SEQ-CHECK moving_runs=' + moving + ' expect=3 ' + (runsOk ? 'OK' : 'FAIL'));
   if (!leafCosted) say('§CW-SEQ-VACUOUS no leaf carries a cost: every roll-up sums zeros');
   say('§CW-SEQ-VERDICT ' + (!judged ? 'INCONCLUSIVE' : failed ? 'FAIL' : 'PASS') + ' judged=' + judged + ' failed=' + failed + ' break=' + (BREAK || 'none'));
