@@ -306,6 +306,14 @@ no posting is pressed.
   `cp_plc_costbase` MATCH 21/21 (main DIFF, `--off` DIFF), parity gate PASS. **S7 now uses it:** own-cost version based on ITSELF + the 6 items put on it at 0 →
   M_PriceList_Create base P → own prices == the rolled-up costs (no copy step) → quote list as before. `W-CW-SEQ-COST PASS judged=31` with the port
   (`OOTB=/tmp/wt-plc-costbase`); on main before #4104 merges: FAIL 18/25 (own list 0) — the correct signal. Builder takes `SQLJS_DIR` for a worktree.
+- **§12.4 step 1 (Resource) — twin defect found and fixed, session 5:** saving an S_Resource on the Kernel made NO M_Product (legacy `MResource.beforeSave`
+  makes one; Libero reads it). Spec `ERP_IDEMPIERE_UX_PARITY.md §CP-MRESOURCE`; bim-ootb branch `feat/mresource-product` (worktree `/tmp/wt-mresource`):
+  model_master.js s_resource / s_resourcetype hooks + MProduct.beforeSave IsStocked reset (rest of MProduct.beforeSave logged NP-4, unported) + generic
+  `beforeDelete` in install(). Legacy measured (oracle makedoc, rolled back): product RIGPROBE type R, UOM/category/tax from the type, IsStocked N, 2 M_Cost,
+  2 M_Product_Acct; rename → product follows; Plant without horizon → "Planning Horizon <= zero !". Witness W-MRESOURCE `erp/tests/witness_mresource.js`
+  PASS 6/6, break (hooks unregistered) FAIL 6/6. Regression: 38 product-touching witnesses main vs branch, identical verdicts after one fix (an omitted
+  ProductType = DB default 'I', caught by witness_master_save_rules); parity gate PASS (new=[]). **Then S9 of the builder:** the plant/labour resources as
+  S_Resources (their products born from them), routing on the pile rig, product planning — §12.4 in order.
 - **G2 extract** the resource book + the item chapters above, page images at 250 dpi, into a BDT price-list builder with provenance per price.
 - **G3 recipe quantities (consumption per unit) and productivity per day: source not yet found in the SoR files** (the PWD pages give item RATES and
   resource PRICES, not consumption). Look first in ANNEXURE-B and the chapter notes; else YELLOW default by a stated convention (e.g. dry-volume factor for

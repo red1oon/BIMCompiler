@@ -2099,3 +2099,22 @@ dd (0) + AddAmt, x discount.
 null, null, false)`; no new costing code. **Witness (W-CP-PROC-ORACLE):** a case in `scripts/pilot/scenarios/cp/proc_M_PriceList_Create.json` with a
 discount schema line base P (+ a non-zero discount, to prove legacy ignores it on P) over GardenWorld products with Standard costs; MATCH on
 `m_productprice`, `--off` DIFF. Deletion: the `MT.dep` line goes.
+
+## §CP-MRESOURCE — 2026-12-18 · MResource / MResourceType save hooks (core) — a resource makes its own product (SPEC before the port)
+**Gap (measured):** saving an S_Resource through the kernel model layer creates NO M_Product (`§RES-TWIN product []`), yet legacy does, and the Libero
+ports read that product (`libero_cost.mjs:324` MProduct.forS_Resource_ID, `libero_pporder.mjs:630` "no product for resource"). Found on the Civil Works
+sequel's Libero setup (bim-compiler `prompts/FILM_CIVILWORKS_ERP_LIBERO.md` §12.4: the piling rig is a work centre).
+**Legacy, measured on the pilot** (oracle makedoc, rolled back; S_Resource RIGPROBE, type 100 Consultant = UOM 101 / category 105 / tax category 107):
+M_Product Value RIGPROBE, Name "Rig probe", ProductType R, S_Resource_ID = the resource, C_UOM 101, category 105, tax category 107, IsStocked N, IsSold Y,
+IsPurchased Y, Description null; + 2 M_Cost + 2 M_Product_Acct (the product's own afterSave, two schemas).
+**Port (model_master.js MASTER registry, source `org.adempiere.base/src/org/compiere/model/MResource.java` + `MResourceType.java` + `MProduct.java`):**
+- `s_resource.before` (MResource.beforeSave): new row → Value := Name when empty; `new MProduct(resource, resourceType)` = Org of the resource, ProductType R,
+  setResource(resource) (S_Resource_ID, IsActive, Value, Name, Description) + setResource(type) (C_UOM, category, tax category), saveEx — through
+  ML.newRecord so MProduct's own hooks run. Manufacturing resource of type Plant ('PT') with PlanningHorizon <= 0 → "@PlanningHorizon@ <= @0@ !".
+- `s_resource` afterNew/afterChange (MResource.afterSave): the product (cached from beforeSave, else forS_Resource_ID) gets setResource(resource) when it changes.
+- `s_resource` beforeDelete (MResource.beforeDelete): the product is deleted (resource reference removed first). Needs `beforeDelete` in `install()` (generic).
+- `s_resourcetype.before` (MResourceType.beforeSave): IsTimeSlot → TimeSlotStart/End mandatory and start < end ("@TimeSlotStart@ > @TimeSlotEnd@").
+- `s_resourcetype` afterChange (MResourceType.afterSave, not new): every product of its resources gets setResource(type) when it changes.
+**Witness W-MRESOURCE (`erp/tests/witness_mresource.js`):** case O = the legacy values above, the same save on the seed; plus rename → product renamed;
+type UOM change → product UOM; Plant without horizon → refused; delete → product gone. Break: hooks unregistered → O FAILs. Deletion: none (add-only by
+nature: legacy behaviour that had no port).
