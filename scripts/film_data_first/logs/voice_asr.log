@@ -1,0 +1,52 @@
+§VOICE_ASR_TURN card=0.0 M
+  said : Data First BIM. A concept.
+  heard: Data First BIM, a concept.
+§VOICE_ASR_TURN card=1.0 F
+  said : A Revit model of sixty-one megabytes. There is no Revit on this computer.
+  heard: A Revit model of 61 megabytes, there is no Revit on this computer.
+§VOICE_ASR_TURN card=2.0 M
+  said : One box first. You confirm that you are a licensed Revit user.
+  heard: One box first. You confirm that you are a licensed Revit user.
+§VOICE_ASR_TURN card=3.0 F
+  said : Under a hundred megabytes, the browser reads it by itself. In eighty-eight seconds it is a building database, in SQLite.
+  heard: Under 100 megabytes, the browser reads it by itself. In 88 seconds, it is a building database in SQLite.
+§VOICE_ASR_TURN card=4.0 M
+  said : Its rooms come with their real outlines. All sixty-seven of them, found by number or by name.
+  heard: Its rooms come with their real outlines, all 67 of them found by number or by name.
+§VOICE_ASR_TURN card=4.1 F
+  said : Pick one, and it is drawn by its own footprint, not by a box.
+  heard: Pick one and it is drawn by its own footprint, not by a box.
+§VOICE_ASR_TURN card=5.0 F
+  said : Open the same file again. It was converted once, so it is back in twenty-six seconds.
+  heard: open the same file again. It was converted once, so it is back in 26 seconds.
+§VOICE_ASR_TURN card=6.0 M
+  said : A file of one point one gigabytes is too big for a browser tab alone.
+  heard: A file of 1.1 gigabytes is too big for a browser tab alone.
+§VOICE_ASR_TURN card=6.1 F
+  said : So the page offers a small local instrument. Nothing is uploaded.
+  heard: So the page offers a small local instrument. Nothing is uploaded.
+§VOICE_ASR_TURN card=7.0 M
+  said : Run it. It listens on this computer only, and the page finds it by itself.
+  heard: Run it. It listens on this computer only, and the page finds it by itself.
+§VOICE_ASR_TURN card=8.0 F
+  said : One hundred and forty-one seconds later, the one point one gigabyte file is a ninety-nine megabyte database.
+  heard: 141 seconds later, the 1.1 gigabyte file is a 99 megabyte database.
+§VOICE_ASR_TURN card=9.0 M
+  said : And the next time, ten seconds. The file is known by its fingerprint, so it is not converted again.
+  heard: and the next time 10 seconds. The file is known by its fingerprint, so it is not converted again.
+§VOICE_ASR_TURN card=10.0 F
+  said : And the data that Revit users can now use, beyond the picture.
+  heard: and the data that Revit users can now use beyond the picture.
+§VOICE_ASR_TURN card=10.1 M
+  said : Rooms and their outlines. Revit's own ids. Marks and comments, saved back into the file. And the schedule, as Navisworks reads it.
+  heard: rooms and their outlines, Revit's own IDs, marks and comments saved back into the file, and the schedule as Navisworks reads it.
+§VOICE_ASR_TURN card=11.0 M
+  said : Data first. Your model, your data.
+  heard: Data First, your model, your data.
+§VOICE_ASR_TURN card=11.1 F
+  said : US law recognises a licensed user's right to access their own files, for interoperability.
+  heard: U.S. law recognizes a licensed user's right to access their own files for interoperability.
+§VOICE_ASR_TURN card=11.2 M
+  said : No Revit, no cloud, no upload.
+  heard: No Revit, no cloud, no upload.
+§VOICE_WORDS cards=12 words=229

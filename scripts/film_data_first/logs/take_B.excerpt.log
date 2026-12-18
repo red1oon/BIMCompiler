@@ -1,0 +1,25 @@
+# excerpt of the take log (counts and timings only; the full log stays private in ~/.cache/film_data_first/logs_private)
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_MARK B first_picked t=1797596153.251 {"mb":1099}
+§TAKE_MARK B first_affirmed t=1797596162.343
+§TAKE_MARK B install_clicked t=1797596171.058
+§TAKE_MARK B listen t=1797596176.328 {"line":"§VAULT_LISTEN port=47800 reader=rvt-rs 0.29.0 @ 4980cbe extra_origins=0 apply=off"}
+§TAKE_MARK B helper_found t=1797596176.924 {"line":"§VAULT_PANEL helper_found after_s=6 version=0.4.0"}
+§TAKE_MARK B first_converted t=1797596309.717 {"line":"§RVT_OPEN_CONVERT via=helper secs=131.0 ifc_bytes=77866199 entities=106462 types=106 measured_class_elements=2006 helper_diag=\"warnings=7 partial=false\" sha256=…"}
+§TAKE_B_RELOAD first navigated=true
+§TAKE_B_TIME first from=first_answer to=model wall_s=143.4 prompt_wait_s=2.6 machine_s=140.8
+§TAKE_B_OPEN first name_is_copy=true loaded=true secs=167.1 elements=2098 spaces=97 outlines=90 convert="§RVT_OPEN_CONVERT via=helper secs=131.0 ifc_bytes=77866199 entities=106462 types=106 measured_class_elements=2006 helper_diag="warnings=7 partial=false" sha256=…"
+§TAKE_MARK B first_model_loaded t=1797596320.336 {"secs":167.08000016212463,"machine":140.80100011825562,"n":{"elements":2098,"spaces":97,"outlines":90,"status":"…","name_is_copy":true},"convert":"§RVT_OPEN_CONVERT via=helper secs=131.0 ifc_bytes=77866199 entities=106462 types=106 measured_class_elements=2006 helper_diag=\"warnings=7 partial=false\" sha256=cc3
+§TAKE_B_FRAME first shell_elements=624 camera_moved_m=166.12 (focusElement group frame = Find's group zoom)
+§TAKE_MARK B first_framed t=1797596327.746 {"shell":624,"moved":166.12}
+§TAKE_B_DB bytes=104136704
+§TAKE_MARK B again_picked t=1797596332.861 {"mb":1099}
+§TAKE_MARK B again_converted t=1797596334.375 {"line":"§RVT_OPEN_CONVERT via=helper+cache secs=1.4 ifc_bytes=77866199 entities=106462 types=106 measured_class_elements=2006 helper_diag=\"\" sha256=…"}
+§TAKE_B_RELOAD again navigated=true
+§TAKE_B_TIME again from=again_answer to=model wall_s=12.3 prompt_wait_s=2.8 machine_s=9.5
+§TAKE_B_OPEN again name_is_copy=true loaded=true secs=12.3 elements=2098 spaces=97 outlines=90 convert="§RVT_OPEN_CONVERT via=helper+cache secs=1.4 ifc_bytes=77866199 entities=106462 types=106 measured_class_elements=2006 helper_diag="" sha256=…"
+§TAKE_MARK B again_model_loaded t=1797596345.200 {"secs":12.33299994468689,"machine":9.544999837875366,"n":{"elements":2098,"spaces":97,"outlines":90,"status":"…","name_is_copy":true},"convert":"§RVT_OPEN_CONVERT via=helper+cache secs=1.4 ifc_bytes=77866199 entities=106462 types=106 measured_class_elements=2006 helper_diag=\"\" sha256=…"}
+§TAKE_B_FRAME again shell_elements=624 camera_moved_m=166.12 (focusElement group frame = Find's group zoom)
+§TAKE_MARK B again_framed t=1797596352.592 {"shell":624,"moved":166.12}
+§TAKE B frames=4051 span_s=207.9 marks=158 keys=12
+§TAKE_B_PRIVACY slog_deny_hits=3 tags=§ESCAPE_ROUTE_INIT outside=142

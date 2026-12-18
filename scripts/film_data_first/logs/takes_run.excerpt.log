@@ -1,0 +1,10 @@
+# excerpt of the take log (counts and timings only; the full log stays private in ~/.cache/film_data_first/logs_private)
+§GPU_PRE take=B used_mib=736
+§TAKE_B_CLEANUP stopped the take's own instrument pid=480099
+§TAKES B exit=0 
+§GPU_PRE take=B used_mib=743
+§TAKES B exit=0 §TAKE_B_RESULT OK {"first":{"ok":true,"secs":166.751,"n":{"elements":2098,"spaces":97,"outlines":90,"status":"…","name_is_copy"
+§GPU_PRE take=A used_mib=592
+§TAKES A exit=0 §TAKE_A_RESULT OK {"first":{"ok":true,"secs":99.5,"n":{"elements":8694,"spaces":67,"outlines":67,"status":"…","name_is_copy":true},"
+§GPU_PRE take=B used_mib=592
+§TAKES B exit=0 §TAKE_B_RESULT OK {"first":{"ok":true,"secs":167.08000016212463,"n":{"elements":2098,"spaces":97,"outlines":90,"status":"…","na

@@ -1,0 +1,18 @@
+# excerpt of the take log (counts and timings only; the full log stays private in ~/.cache/film_data_first/logs_private)
+§TAKE_GL nvidia-egl args=["--no-sandbox","--ignore-gpu-blocklist","--hide-scrollbars","--window-size=1940,1180","--use-angle=gl-egl"]
+§TAKE_MARK A first_picked t=1797595972.238 {"mb":61}
+§TAKE_MARK A first_affirmed t=1797595981.316
+§TAKE_MARK A first_converted t=1797596044.347 {"line":"§RVT_OPEN_CONVERT via=tab secs=55.8 wasm_mb=1087 ifc_bytes=364905078 entities=383805 types=104 measured_class_elements=8300 revit=2025 reader_warnings=5"}
+§TAKE_A_RELOAD first navigated=true
+§TAKE_A_TIME first from=first_answer to=model wall_s=90.4 prompt_wait_s=2.8 machine_s=87.6
+§TAKE_A_OPEN first name_is_copy=true loaded=true secs=99.5 elements=8694 spaces=67 outlines=67 convert="§RVT_OPEN_CONVERT via=tab secs=55.8 wasm_mb=1087 ifc_bytes=364905078 entities=383805 types=104 measured_class_elements=8300 revit=2025 reader_warnings=5"
+§TAKE_MARK A first_model_loaded t=1797596071.740 {"secs":99.5,"machine":87.58500003814697,"n":{"elements":8694,"spaces":67,"outlines":67,"status":"…","name_is_copy":true},"convert":"§RVT_OPEN_CONVERT via=tab secs=55.8 wasm_mb=1087 ifc_bytes=364905078 entities=383805 types=104 measured_class_elements=8300 revit=2025 reader_warnings=5"}
+§TAKE_A_DB bytes=298418176
+§TAKE_MARK A again_picked t=1797596099.131 {"mb":61}
+§TAKE_MARK A again_converted t=1797596100.796 {"line":"§RVT_OPEN_CONVERT via=tab+cache secs=0.5 ifc_bytes=364905078 entities=387438 types=104 measured_class_elements=8300 cache=hit"}
+§TAKE_A_RELOAD again navigated=true
+§TAKE_A_TIME again from=again_answer to=model wall_s=29.2 prompt_wait_s=3.0 machine_s=26.2
+§TAKE_A_OPEN again name_is_copy=true loaded=true secs=29.2 elements=8694 spaces=67 outlines=67 convert="§RVT_OPEN_CONVERT via=tab+cache secs=0.5 ifc_bytes=364905078 entities=387438 types=104 measured_class_elements=8300 cache=hit"
+§TAKE_MARK A again_model_loaded t=1797596128.329 {"secs":29.194999933242798,"machine":26.230000019073486,"n":{"elements":8694,"spaces":67,"outlines":67,"status":"…","name_is_copy":true},"convert":"§RVT_OPEN_CONVERT via=tab+cache secs=0.5 ifc_bytes=364905078 entities=387438 types=104 measured_class_elements=8300 cache=hit"}
+§TAKE A frames=2730 span_s=164.7 marks=21 keys=0
+§TAKE_A_PRIVACY slog_deny_hits=11 tags=§ESCAPE_ROUTE_INIT,§TRIPLANAR_INIT,§ROOM_GRAPH_AMBIGUOUS_DOOR,§ISLAND_BRIDGE outside=1

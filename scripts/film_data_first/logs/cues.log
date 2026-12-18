@@ -1,0 +1,15 @@
+§CUES beats=14 voiced=12 cut=[] verdicts={'AFFIRM': True, 'TAB_OPEN': True, 'ROOMS': True, 'CACHE_A': True, 'FASTER_A': True, 'VAULT_DIALOG': True, 'INSTRUMENT': True, 'BIG_OPEN': True, 'LIGHTER': True, 'CACHE_B': True}
+§CUE 0 title | M: Data First BIM. A concept. | proof: the film title
+§CUE 1 card | F: A Revit model of sixty-one megabytes. There is no Revit on this computer. | proof: take A file bytes (the app's MB) + §RVT_OPEN_CONVERT revit=; the take machine is Linux (Revit is Windows-only)
+§CUE 2 app | M: One box first. You confirm that you are a licensed Revit user. | proof: take A §RVT_AFFIRM state=affirmed shown=true
+§CUE 3 app | F: Under a hundred megabytes, the browser reads it by itself. In eighty-eight seconds it is a building database, in SQLite. | proof: take A §RVT_OPEN_CONVERT via=tab, pick→model seconds on the page clock (first_s), the copy's name on the DB
+§CUE 4 app | M: Its rooms come with their real outlines. All sixty-seven of them, found by number or by name. / F: Pick one, and it is drawn by its own footprint, not by a box. | proof: take A §IMPORT_SPACES_DB outlines=67 of 67 + §ROOM_MARK shape=outline (outline area < box area)
+§CUE 5 app | F: Open the same file again. It was converted once, so it is back in twenty-six seconds. | proof: take A §RVT_CACHE hit (the reader is not run), pick→model seconds
+§CUE 6 app | M: A file of one point one gigabytes is too big for a browser tab alone. / F: So the page offers a small local instrument. Nothing is uploaded. | proof: take B the Vault dialog's own text (size + "Nothing is uploaded anywhere." + the over-limit line), §VAULT_PANEL tier=above_browser_limit
+§CUE 7 term | M: Run it. It listens on this computer only, and the page finds it by itself. | proof: take B term §VAULT_LISTEN 127.0.0.1 + §VAULT_PANEL helper_found
+§CUE 8 app | F: One hundred and forty-one seconds later, the one point one gigabyte file is a ninety-nine megabyte database. | proof: take B §RVT_OPEN_CONVERT via=helper, pick→model seconds, APP.db.export() bytes < the file's bytes
+§CUE 9 app | M: And the next time, ten seconds. The file is known by its fingerprint, so it is not converted again. | proof: take B §RVT_CACHE hit by=instrument
+§CUE 10 card | F: And the data that Revit users can now use, beyond the picture. / M: Rooms and their outlines. Revit's own ids. Marks and comments, saved back into the file. And the schedule, as Navisworks reads it. | proof: figures.extra: each line kept only with its witness found (facts.py §FACT_EXTRA); the voice names only kept lines
+§CUE 11 card | M: Data first. Your model, your data. / F: US law recognises a licensed user's right to access their own files, for interoperability. / M: No Revit, no cloud, no upload. | proof: the brief's end-card draft (owner to approve wording)
+§CUE 12 credit |  | proof: credit wording
+§CUE 13 priorart |  | proof: extracted from the shipped notices (prior_art.json)
