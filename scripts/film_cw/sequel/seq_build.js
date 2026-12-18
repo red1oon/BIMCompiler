@@ -138,9 +138,61 @@ const BDT = 322, BD = 127;
     if (!moved) break;
   }
 
+  // ── S7 own-cost list (the ONE copy step: version prices = M_Cost current; legacy's List_Base 'P' = product cost is unported in the twin,
+  //    M_PriceList_Create.js:66) → tender quote list by M_PriceList_Create (103): list/std discount -13.5 (= x1.135); LIMIT discount 0 = own cost, so the
+  //    project line's PlannedMarginAmt (PlannedPrice - limit, MProjectLine.java:170-225) is the mark-up money ──
+  const mkUp = DATA.markups.contractor_profit_pct + DATA.markups.contractor_overhead_pct;
+  const CT = Number(k.one("SELECT c_conversiontype_id id FROM c_conversiontype WHERE isdefault='Y' AND ad_client_id IN (0,?) ORDER BY ad_client_id DESC LIMIT 1", [CL]).id);
+  step('S7a', (trx) => {
+    mk(trx, 'm_pricelist', { name: 'Own cost (rolled up)', c_currency_id: BDT, issopricelist: 'N', istaxincluded: 'N', enforcepricelimit: 'N', priceprecision: 4, isdefault: 'N' });
+    mk(trx, 'm_pricelist', { name: 'Tender quote 2026', c_currency_id: BDT, issopricelist: 'Y', istaxincluded: 'N', enforcepricelimit: 'N', priceprecision: 2, isdefault: 'N' });
+    mk(trx, 'm_discountschema', { name: 'Tender mark-ups (PWD: profit ' + DATA.markups.contractor_profit_pct + '% + overhead ' + DATA.markups.contractor_overhead_pct + '%)', discounttype: 'P', validfrom: '2022-06-15 00:00:00', isquantitybased: 'N', isbpartnerflatdiscount: 'N', flatdiscount: 0, cumulativelevel: 'L' });
+  });
+  const PLO = Number(k.one("SELECT m_pricelist_id id FROM m_pricelist WHERE ad_client_id=? AND name='Own cost (rolled up)'", [CL]).id);
+  const PLQ = Number(k.one("SELECT m_pricelist_id id FROM m_pricelist WHERE ad_client_id=? AND name='Tender quote 2026'", [CL]).id);
+  const DSQ = Number(k.one("SELECT m_discountschema_id id FROM m_discountschema WHERE ad_client_id=? AND name LIKE 'Tender mark-ups%'", [CL]).id);
+  step('S7b', (trx) => {
+    mk(trx, 'm_discountschemaline', { m_discountschema_id: DSQ, seqno: 10, description: 'quote = own cost x (1 + ' + mkUp + '%)', c_conversiontype_id: CT, conversiondate: '2026-12-18 00:00:00', isignoreiscurrentvendor: 'N',
+      list_base: 'L', list_addamt: 0, list_discount: -mkUp, list_rounding: 'C', list_minamt: 0, list_maxamt: 0, std_base: 'S', std_addamt: 0, std_discount: -mkUp, std_rounding: 'C', std_minamt: 0, std_maxamt: 0,
+      limit_base: 'X', limit_addamt: 0, limit_discount: 0, limit_rounding: 'C', limit_minamt: 0, limit_maxamt: 0 });
+    mk(trx, 'm_pricelist_version', { m_pricelist_id: PLO, m_discountschema_id: DS, name: 'Own cost 2026-12', validfrom: '2026-12-18 00:00:00' });
+  });
+  const PLVO = Number(k.one('SELECT m_pricelist_version_id id FROM m_pricelist_version WHERE m_pricelist_id=?', [PLO]).id);
+  step('S7c', (trx) => {
+    recipes.forEach((r) => { const c = k.one('SELECT currentcostprice c FROM m_cost WHERE m_product_id=? AND m_costelement_id=? AND c_acctschema_id=?', [PID[r.code], CE, as.id]).c; mk(trx, 'm_productprice', { m_pricelist_version_id: PLVO, m_product_id: PID[r.code], pricelist: c, pricestd: c, pricelimit: c }); });
+    mk(trx, 'm_pricelist_version', { m_pricelist_id: PLQ, m_discountschema_id: DSQ, m_pricelist_version_base_id: PLVO, name: 'Tender quote 2026-12', validfrom: '2026-12-18 00:00:00' });
+  });
+  const PLVQ = Number(k.one('SELECT m_pricelist_version_id id FROM m_pricelist_version WHERE m_pricelist_id=?', [PLQ]).id);
+  const xq = (() => { const r = k.inTrx(S, { ws: 'cw-seq-proc-103' }, (trx) => { const tx = AP.runInTrx(trx, 103, { tableId: 295, recordId: PLVQ, params: { DeleteOld: 'N' } }); return { ok: !!tx.ok, summary: tx.summary, logs: tx.logs }; }); return r; })();
+  const QUOTE = {}, QLIM = {}; k.q('SELECT m.value v, pp.pricestd p, pp.pricelimit l FROM m_productprice pp JOIN m_product m ON m.m_product_id=pp.m_product_id WHERE pp.m_pricelist_version_id=?', [PLVQ]).forEach((r) => { QUOTE[r.v] = Number(r.p); QLIM[r.v] = Number(r.l); });
+  say('§CW-SEQ-S7 ownList=' + PLVO + ' quoteList=' + PLVQ + ' process ok=' + xq.ok + ' summary="' + String(xq.summary || '').slice(0, 100) + '" quote=' + JSON.stringify(QUOTE));
+  // ── S8 the BDT project = the BOQ: one line per recipe-backed BOQ line, quantity from the model (private BOQ, --boq=<json {code: qty}>), PlannedPrice =
+  //    the tender quote list's price (legacy: typed by the user, CalloutProject.planned only multiplies; here read off the list, never a new number) ──
+  const BOQARG = (args.find((a) => a.startsWith('--boq=')) || '').slice(6);
+  const PLINES = [['CW-EW-01', 'CW-EW-01'], ['CW-GT-01', 'CW-GT-01'], ['CW-ST-01', 'CW-ST-CONC'], ['CW-ST-03', 'CW-ST-CONC'], ['CW-ST-04', 'CW-ST-CONC']];   // BOQ line -> recipe item
+  let BOQ = null;
+  if (BOQARG) {
+    BOQ = JSON.parse(fs.readFileSync(BOQARG, 'utf8'));
+    step('S8a', (trx) => { mk(trx, 'c_project', { ad_org_id: OG, value: 'CW-SEQ', name: 'Civil Works Project (BDT, PWD SoR 2022)', c_currency_id: BDT, m_pricelist_version_id: PLVQ, projectcategory: 'N', iscommitment: 'N', issummary: 'N', processed: 'N', projectlinelevel: 'P', projinvoicerule: '-' }); });
+    const PJ = Number(k.one("SELECT c_project_id id FROM c_project WHERE ad_client_id=? AND value='CW-SEQ'", [CL]).id);
+    step('S8b', (trx) => { PLINES.forEach(([bq, item], i) => { if (BOQ[bq] == null) throw new Error('BOQ has no quantity for ' + bq);
+      ML.newRecord(trx, 'c_projectline', { ad_client_id: CL, ad_org_id: OG, c_project_id: PJ, line: (i + 1) * 10, m_product_id: PID[item], plannedqty: BOQ[bq], plannedprice: QUOTE[item], description: 'BOQ ' + bq + ' (model quantity) priced as ' + item }).saveEx(); }); });
+    const L = k.q('SELECT l.line, m.value v, l.plannedqty q, l.plannedprice p, l.plannedamt a, l.plannedmarginamt mg FROM c_projectline l JOIN m_product m ON m.m_product_id=l.m_product_id WHERE l.c_project_id=? ORDER BY l.line', [PJ]);
+    const H = k.one('SELECT plannedamt a, plannedqty q FROM c_project WHERE c_project_id=?', [PJ]);
+    say('§CW-SEQ-S8 project=' + PJ + ' lines=' + L.length + ' header_plannedamt=' + H.a + ' rows=' + JSON.stringify(L.map((r) => [r.line, r.v, r.q, r.p, r.a, r.mg])));
+    global.__S8 = { L: L, H: H };
+  } else say('§CW-SEQ-S8 SKIPPED (no --boq): project lines need the private model quantities');
   // ── witness W-CW-SEQ-COST: rolled-up current cost == the hand values; 3 runs move (CW-GT-01 sits 3 levels above the leaves) ──
   const got = cur(); let judged = 0, failed = 0;
   Object.keys(HAND).forEach((c) => { judged++; const ok = got[c] != null && Math.abs(got[c] - HAND[c]) < 0.00005; if (!ok) failed++; say('  §CW-SEQ-CHECK ' + c + ' current=' + got[c] + ' hand=' + HAND[c] + ' ' + (ok ? 'OK' : 'FAIL')); });
+  const QHAND = { 'CON-124': 13072.19, 'REB-60': 106.69, 'PILE-PC-350': 37142.51, 'CW-GT-01': 41796.01, 'CW-EW-01': 178.54, 'CW-ST-CONC': 21447.36 };   // g4_check.py quotes (own x 1.135, 2 dp)
+  Object.keys(QHAND).forEach((c) => { judged++; const ok = QUOTE[c] != null && Math.abs(QUOTE[c] - QHAND[c]) < 0.005; if (!ok) failed++; say('  §CW-SEQ-CHECK quote ' + c + ' list=' + QUOTE[c] + ' hand=' + QHAND[c] + ' ' + (ok ? 'OK' : 'FAIL')); });
+  Object.keys(HAND).forEach((c) => { judged++; const want = Math.round(HAND[c] * 100) / 100, ok = QLIM[c] != null && Math.abs(QLIM[c] - want) < 0.005; if (!ok) failed++; say('  §CW-SEQ-CHECK limit ' + c + ' list=' + QLIM[c] + ' own(2dp)=' + want + ' ' + (ok ? 'OK' : 'FAIL')); });
+  if (global.__S8) {   // by hand: amt = qty x quote; margin = (quote - own at 2 dp) x qty; header = sum of the lines (MProjectLine.updateHeader)
+    let tot = 0; global.__S8.L.forEach((r) => { judged++; const item = r.v, q = Number(r.q), amt = Math.round(q * QHAND[item] * 100) / 100, mg = Math.round((QHAND[item] - Math.round(HAND[item] * 100) / 100) * q * 100) / 100;
+      tot += Number(r.a); const ok = Math.abs(Number(r.a) - amt) < 0.0051 && Math.abs(Number(r.mg) - mg) < 0.0051; if (!ok) failed++; say('  §CW-SEQ-CHECK line ' + r.line + ' ' + r.v + ' amt=' + r.a + '/' + amt + ' margin=' + r.mg + '/' + mg + ' ' + (ok ? 'OK' : 'FAIL')); });
+    judged++; const hok = Math.abs(Number(global.__S8.H.a) - tot) < 0.0051; if (!hok) failed++; say('  §CW-SEQ-CHECK header plannedamt=' + global.__S8.H.a + ' sum(lines)=' + tot.toFixed(2) + ' ' + (hok ? 'OK' : 'FAIL'));
+  }
   judged++; const runsOk = moving === 3; if (!runsOk) failed++; say('  §CW-SEQ-CHECK moving_runs=' + moving + ' expect=3 ' + (runsOk ? 'OK' : 'FAIL'));
   if (!leafCosted) say('§CW-SEQ-VACUOUS no leaf carries a cost: every roll-up sums zeros');
   say('§CW-SEQ-VERDICT ' + (!judged ? 'INCONCLUSIVE' : failed ? 'FAIL' : 'PASS') + ' judged=' + judged + ' failed=' + failed + ' break=' + (BREAK || 'none'));
