@@ -2064,3 +2064,25 @@ the viewer read the ERP's committed values (or the overlay write back). Not star
 ## §GRID-CLICK-2-RESULT + §CP-EDITOR status — 2026-11-05
 **§GRID-CLICK-2 ✅ (witness): W-GRID-CLICK 6/6, red on main at C6.** C4 `§GRID-CLICK-RO table=C_BPartner col=AD_Org_ID`, rows 24, no form. C5 a double-click on a non-current row opens record 1600009. C6 the indicator moves with the current row. Harness moved to the repo root, so its old page error is gone. Regression: W-DELETE-PO 18/18, `witness_friendly_ops` 6/0, `witness_gridtab_contract` 6/0 (282); `poc_inplace_grid_live` 10/11, the same single page error on main. **Kept on purpose, not parity:** a script's `tr.click()` (the row itself as target, which a real click never is) still opens the record, because 42 witness files use it. **Not run:** film scripts and the other row-clicking witnesses that use a real click and then expect a form will now only select; a double-click replaces it.
 **§CP-EDITOR "Still open — Witness": the witness exists, the note above is stale.** Oracle `lookupMiss` (`scripts/pilot/oracle/.../Oracle.java:576-579,671`), judged in `cp_callout_live.js:38,62-63`. Last recorded run (`scripts/pilot/logs/cp/live_CalloutInvoice.log`): `cp_inv_po_hdr #2 … MATCH`, `zkEditorResets=1`, summary 8 of 9 steps. **NOT re-run on today's tree:** `pilot_ours.openWin` times out waiting for the toolbar (a stale title selector, and a corrected selector still times out). That helper belongs to the parallel-run lane (`prompts/SQLiteIDEMPIERE.md`), so anything driving it needs the same repair before its results count.
+
+## §CP-ROLLUP — 2026-12-18 · RollUpCosts ("Rollup BOM Cost", AD_Process 53230), verbatim (SPEC before the port)
+Why: the Civil Works sequel (`prompts/FILM_CIVILWORKS_ERP_LIBERO.md` §12.3 step 4, §12.5 G1) needs recipe → unit cost; the twin had no roll-up. Core, not Libero.
+**Source:** `org.adempiere.base.process/src/org/compiere/process/RollUpCosts.java` (369 lines). Behaviour to port, with lines:
+- prepare: params M_Product_Category_ID, M_Product_ID, M_CostElement_ID, C_Charge_ID; on the Product window (Table_ID 208) the record id wins, else the param.
+- doIt: the Cost Adjustment doc type = first of `MDocType.getOfDocBaseType(ctx,'MMI')` (client, active, ORDER BY IsDefault DESC, C_DocType_ID) with
+  DocSubTypeInv 'CA', else IllegalStateException "Failed to find cost adjustment document type"; rollUp(); then each costing document is completed by
+  `MWorkflow.runDocumentActionWorkflow(doc, CO)` (twin: `ModelLayer.runWorkflow`); an error → addLog "ProcessFailed: <summary>", else addBufferLog(doc).
+- rollUp: one product / a category (products with an active BOMType A, BOMUse A BOM; savepoint per product, rolled back on an error) / all such products of
+  the client; returns "<n> Product Cost Updated."
+- rollUpCosts(product): children first (recursive, `processed` set); then for every M_Cost row of (product, client, cost element, the client's FIRST
+  accounting schema) whose product has such a BOM: new current = SUM(QtyBOM × child CurrentCostPrice) over BOM A/A lines (all M_Cost rows of the child
+  for that element + schema, no cost-type/org/ASI filter — verbatim); new future = the same with FutureCostPrice (no BOMType/BOMUse filter — verbatim);
+  QtyOnHand is computed and NOT used (verbatim, no side effect, not ported); a changed CURRENT price → a Cost Adjustment line (one document per org,
+  one line per product+ASI, CurrentCostPrice = old, NewCostPrice = new, C_Charge = param, Locator 0); a changed FUTURE price is saved on M_Cost directly.
+  So the CURRENT cost moves only through the document's completion (MInventory CA, already in `erp/model_inventory.js:65,198`).
+**Witness W-CP-ROLLUP (claims, each names its issue):** (1) a 2-level BOM (parent → sub-BOM → leaves) rolls children first: parent current cost =
+Σ QtyBOM × child current AFTER the child's own roll-up; (2) current cost moves through ONE completed CA document per org, never a bare M_Cost write
+(document count, line Current/New prices, M_Cost after completion); (3) future cost is written directly; (4) no CA doc type → the legacy exception text;
+(5) a product with no M_Cost row for the element is skipped (0 lines) — vacuity guard: a run judging 0 products prints INCONCLUSIVE.
+Breaks that must FAIL: `ROLLUP_BREAK=noRecurse` (children not rolled first), `ROLLUP_BREAK=directCost` (M_Cost written without the document).
+**Oracle:** W-CP-PROC-ORACLE case on the legacy pilot (GardenWorld, a BOM product with Standard M_Cost rows): table diff MATCH, `--off` DIFF.
