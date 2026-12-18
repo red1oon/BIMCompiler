@@ -11,7 +11,10 @@
 'use strict';
 var fs = require('fs'), path = require('path'), cp = require('child_process'), crypto = require('crypto');
 var ERP = process.argv[2] || path.join(process.env.HOME, 'bim-ootb/erp');
-var SRC = path.join(process.env.HOME, 'idempiere-dev-setup/idempiere/org.adempiere.base/src/org/compiere/model');
+var BASE = path.join(process.env.HOME, 'idempiere-dev-setup/idempiere/org.adempiere.base/src/org');
+// §CP-WORKFLOW-SAVE (bim-compiler prompts/ERP_IDEMPIERE_UX_PARITY.md, 2026-12-19): the core model classes also live in org/compiere/wf (MWorkflow, MWFNode...)
+//   and org/eevolution/model (MPPProductBOM, MPPProductPlanning...); scanning only compiere/model left their ctor defaults out (AD_Workflow.Cost NOT NULL refused).
+var SRCS = [path.join(BASE, 'compiere/model'), path.join(BASE, 'compiere/wf'), path.join(BASE, 'eevolution/model')], SRC = SRCS[0];
 var LOGF = path.join(__dirname, '..', 'build/erp/logs_migrate_2026-11-09/gen_initial_defaults.log');
 var log = [];
 function L(s) { console.log(s); log.push(s); }
@@ -21,7 +24,7 @@ sq("SELECT lower(t.tablename) AS t, lower(c.columnname) AS c, c.ad_reference_id 
   .forEach(function (r) { (COLS[r.t] = COLS[r.t] || {})[r.c] = r.r; });
 
 var srcCache = {};
-function src(name) { if (srcCache[name] !== undefined) return srcCache[name]; var f = name === 'DocAction' ? path.join(SRC, '..', 'process', 'DocAction.java') : path.join(SRC, name + '.java');
+function src(name) { if (srcCache[name] !== undefined) return srcCache[name]; var f = name === 'DocAction' ? path.join(SRC, '..', 'process', 'DocAction.java') : (SRCS.map(function (d) { return path.join(d, name + '.java'); }).filter(function (x) { return fs.existsSync(x); })[0] || path.join(SRC, name + '.java'));
   return (srcCache[name] = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null); }
 function constOf(name, classes) {   // public static final String NAME = "v";  /  int NAME = 3;
   for (var i = 0; i < classes.length; i++) {
@@ -55,7 +58,8 @@ function value(expr, classes, ref) {
 }
 
 var GEN = {}, stats = { classes: 0, tables: 0, cols: 0, clock: 0, skipped: 0, unresolved: 0 }, unresolved = [], skipped = [];
-fs.readdirSync(SRC).filter(function (f) { return /^M[A-Z]\w*\.java$/.test(f); }).sort().forEach(function (f) {
+var FILES = []; SRCS.forEach(function (d) { fs.readdirSync(d).filter(function (f) { return /^M[A-Z]\w*\.java$/.test(f) && FILES.indexOf(f) < 0; }).forEach(function (f) { FILES.push(f); }); });
+FILES.sort().forEach(function (f) {
   var cls = f.replace(/\.java$/, ''), raw = src(cls), code = strip(raw);
   var ext = new RegExp('class\\s+' + cls + '\\s+extends\\s+(X_\\w+)').exec(code); if (!ext) return;
   var table = ext[1].slice(2).toLowerCase(); if (!COLS[table]) return;
@@ -91,14 +95,14 @@ fs.readdirSync(SRC).filter(function (f) { return /^M[A-Z]\w*\.java$/.test(f); })
   if (clock.length) { GEN[table].clock = clock; stats.clock += clock.length; }
   stats.tables++; stats.cols += Object.keys(init).length;
 });
-L('§INITDEF-GEN source=' + SRC + ' classes=' + stats.classes + ' tables=' + stats.tables + ' columns=' + stats.cols + ' clock=' + stats.clock + ' skippedSetters=' + stats.skipped + ' unresolved=' + stats.unresolved);
+L('§INITDEF-GEN source=' + SRCS.join(',') + ' classes=' + stats.classes + ' tables=' + stats.tables + ' columns=' + stats.cols + ' clock=' + stats.clock + ' skippedSetters=' + stats.skipped + ' unresolved=' + stats.unresolved);
 unresolved.forEach(function (u) { L('   §INITDEF-UNRESOLVED ' + u); });
 L('   §INITDEF-SKIPPED (setter is not a column of the table) ' + skipped.join(' '));
 var ordered = {}; Object.keys(GEN).sort().forEach(function (t) { var g = GEN[t], o = { src: g.src, init: {} }; Object.keys(g.init).sort().forEach(function (c) { o.init[c] = g.init[c]; }); if (g.clock) o.clock = g.clock.slice().sort(); ordered[t] = o; });
 var body = '{\n' + Object.keys(ordered).map(function (t) { return '    ' + JSON.stringify(t) + ': ' + JSON.stringify(ordered[t]); }).join(',\n') + '\n  }';
 var sha = crypto.createHash('sha256').update(body).digest('hex').slice(0, 16);
 var out = '// Copyright (c) 2025-2026 Redhuan D. Oon <red1org@gmail.com>\n// SPDX-License-Identifier: MIT\n' +
-  '// ⚠ GENERATED — do not edit. bim-compiler scripts/gen_initial_defaults.js from iDempiere 13 org.adempiere.base/src/org/compiere/model (M*.java setInitialDefaults /\n' +
+  '// ⚠ GENERATED — do not edit. bim-compiler scripts/gen_initial_defaults.js from iDempiere 13 org.adempiere.base/src/org/{compiere/model,compiere/wf,eevolution/model} (M*.java setInitialDefaults /\n' +
   '//   the ctor `if (<Key>_ID == 0)` block; constants from X_*.java). bim-compiler prompts/MIGRATE_INSTALL_TENANT.md §G1-SPEC — Witness: W-GENESIS-COMPLETE.\n' +
   '// What `new MXxx(ctx, 0, trx)` sets before anything else: ModelLayer.newPO applies it UNDER a hand-registered MODEL[t].initialDefaults (the hand entry wins), and\n' +
   '//   `clock` columns take the session date (the ctor\'s own new Timestamp). ' + stats.tables + ' tables, ' + stats.cols + ' columns, sha ' + sha + '.\n' +

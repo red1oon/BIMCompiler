@@ -2118,3 +2118,32 @@ IsPurchased Y, Description null; + 2 M_Cost + 2 M_Product_Acct (the product's ow
 **Witness W-MRESOURCE (`erp/tests/witness_mresource.js`):** case O = the legacy values above, the same save on the seed; plus rename → product renamed;
 type UOM change → product UOM; Plant without horizon → refused; delete → product gone. Break: hooks unregistered → O FAILs. Deletion: none (add-only by
 nature: legacy behaviour that had no port).
+
+## §CP-WORKFLOW-SAVE — 2026-12-19 · MWorkflow / MWFNode / MWFNodeNext / MPPProductPlanning save hooks (core) (SPEC before the port)
+**Gap:** the Kernel model layer has NO hooks for AD_Workflow, AD_WF_Node, AD_WF_NodeNext or PP_Product_Planning saves (grep: no registerModel / MASTER entry),
+so a routing or a planning row saved on the Kernel skips legacy's validation and side effects. Found on the Civil Works sequel's Libero setup (bim-compiler
+`prompts/FILM_CIVILWORKS_ERP_LIBERO.md` §12.4: routing on the pile rig, product planning). All four classes are CORE (`org.compiere.wf`, `org.eevolution.model`).
+**Legacy, measured on the pilot (oracle makedoc, rolled back, 2026-12-19):**
+- AD_Workflow WFPROBE, WorkflowType M, AD_Table_ID 259 given, two nodes, no start node → IsValid **N**, AD_Table_ID **null** (Manufacturing → setAD_Table_ID(0)),
+  AD_Workflow_Access row **role 102, IsReadWrite Y**. Nodes (ctor defaults): JoinElement X, SplitElement X, Cost 0, X/YPosition 0, WaitingTime 0,
+  IsCentrallyMaintained Y, UnitsCycles 0, Duration 0 when not given. **Duration is an INTEGER** ("0.5" → NumberFormatException): a part-day is given in a
+  smaller DurationUnit.
+- AD_WF_Node Action D without DocAction → refused "Fill mandatory fields: Document Action".
+- PP_Product_Planning Order_Min 10 > Order_Max 5 → refused "Error: Minimum Order Qty > Maximum Order Qty"; Order_Policy empty → LFL.
+**Port (model_master.js MASTER registry; source MWorkflow.java beforeSave/validate/afterSave, MWFNode.java beforeSave, MWFNodeNext.java beforeSave,
+MPPProductPlanning.java:190-215):**
+- `ad_workflow.before` = validate(): IsValid = (AD_WF_Node_ID set) and (WorkflowType 'V' → DocValueLogic set); WorkflowType 'M' → AD_Table_ID null.
+- `ad_workflow` afterNew: `MWorkflowAccess(this, role)` for the session role (IsReadWrite Y) when not already there; (new nodes saved: none on a new row).
+  afterChange: IsActive/Name/Description changed → its AD_Menu rows follow (NP-5 logged if the table is absent).
+- `ad_wf_node.before`: the per-Action mandatory checks (P/R AD_Process, T AD_Task, D DocAction, M R_MailText, V AttributeValue (+ secure/advanced column
+  access: NP-6), F AD_Workflow, C AD_Column, X AD_Form, W AD_Window, I AD_InfoWindow) → "FillMandatory <element>".
+- `ad_wf_nodenext.before`: SeqNo 0 → COALESCE(MAX(SeqNo),0)+10 of the node.
+- `pp_product_planning.before`: Order_Policy null → LFL; Min > Max (both > 0) → "@Order_Min@ > @Order_Max@"; POQ with Order_Period <= 0 → "@Order_Period@ <= 0";
+  FOQ with Order_Qty <= 0 → "@Order_Qty@ <= 0".
+**Witness W-WFSAVE (`erp/tests/witness_wf_save.js`):** the measured cases above on the seed (+ a start node set → IsValid Y; nodenext SeqNo 10/20; POQ/FOQ
+refusals from the Java). Break: hooks unregistered → the measured cases FAIL.
+**Found while porting (2026-12-19):** a new AD_Workflow was refused on the Kernel by NOT NULL `cost` — legacy's ctor sets it (MWorkflow.setInitialDefaults),
+but `scripts/gen_initial_defaults.js` scanned only `org/compiere/model`. It now also scans `org/compiere/wf` and `org/eevolution/model` (class looked up across
+the three): `model_initial_defaults.js` 182 → 189 tables, strictly additive (ad_workflow, ad_wf_node, ad_wf_nodenext, ad_workflow_access,
+ad_workflowprocessorlog, dd_order, dd_orderline), no existing entry changed.
+
