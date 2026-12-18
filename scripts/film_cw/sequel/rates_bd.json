@@ -7,7 +7,8 @@
   "BDSTALL_STONE": "bdstall.com 'Stone Price in Bangladesh 2026' listing: Tk 195-226 per unit (unit taken as cft; listing undated) — weakest source of this file",
   "DS_ROD": "The Daily Star 2025: 60-grade MS rod Tk 85,000-89,000 per tonne retail",
   "DIESEL_2026": "bdnews24 / Business Recorder, September 2026 revision: diesel Tk 135 per litre",
-  "BPC_BITUMEN": "TBS report quoting BPC officials (date unclear): 60/70 grade about Tk 59,330 per tonne — weak source"
+  "BPC_BITUMEN": "TBS report quoting BPC officials (date unclear): 60/70 grade about Tk 59,330 per tonne — weak source",
+  "PWD_SOR_CH": "PWD SoR 2022 for Civil Works (15-06-22) item chapters, https://ss.pwd.gov.bd/sor/sordownload/1 — each row read off the page image at 250 dpi, Zone-A column, 2026-12-18 (session 5)"
  },
  "markups": {
   "_src": "PWD_RMM p1 item 1.1-1.3",
@@ -409,6 +410,216 @@
     ]
    ],
    "note": "steel 1.0% x 7850"
+  }
+ },
+ "anchors": {
+  "_rule": "W-CW-G4 (prompts/FILM_CIVILWORKS_ERP_LIBERO.md §12.5 (a)). anchor per recipe unit = SUM(rate x factor) over its rows; quote = own x (1 + profit% + overhead%). A row's factor is geometry or the modelled thickness (stated in basis). A large diff is a FINDING, never a reason to tune a recipe.",
+  "_rows": {
+   "02.17": {
+    "ch": "02",
+    "page": 3,
+    "unit": "cum",
+    "rate": 222.0,
+    "text": "Mechanical compaction of earth beyond plinth area, 150 mm layers, chain dozer/grader/roller, 95% MDD"
+   },
+   "24.1.1": {
+    "ch": "24",
+    "page": 1,
+    "unit": "cum",
+    "rate": 201.0,
+    "text": "Earth work in road embankment, cutting and throwing in 150 mm layers, ramming, initial lift 1.5 m"
+   },
+   "08.1.2": {
+    "ch": "08",
+    "page": 1,
+    "unit": "kg",
+    "rate": 100.0,
+    "text": "Supplying, fabrication and fixing ribbed bar, Grade 400 (B400DWR/B420DWR), up to ground floor"
+   },
+   "09.10": {
+    "ch": "09",
+    "page": 4,
+    "unit": "cum",
+    "rate": 14287.0,
+    "text": "Pre-cast pile made in RCC, mix 1:1.25:2.5, f'cr 38.5 MPa, placing reinforcement cages (bar supply not included: 08.1)"
+   },
+   "09.14": {
+    "ch": "09",
+    "page": 5,
+    "unit": "per set per site",
+    "rate": 11964.0,
+    "text": "Mobilization and demobilization of drop hammer type pre-cast pile driving rig"
+   },
+   "09.16": {
+    "ch": "09",
+    "page": 5,
+    "unit": "meter",
+    "rate": 817.0,
+    "text": "Driving 300x300 to 350x350 mm pre-cast pile with drop hammer type rig, driving log"
+   },
+   "24.10.1": {
+    "ch": "24",
+    "page": 3,
+    "unit": "cum",
+    "rate": 5449.0,
+    "text": "Compacted sub-base course, crushed picked jhama / brick bats and sand 2:1, 8-10 t roller"
+   },
+   "24.10.3": {
+    "ch": "24",
+    "page": 3,
+    "unit": "cum",
+    "rate": 10063.0,
+    "text": "Compacted aggregate base type-I, crushed boulder and Sylhet sand 2:1, 150 mm compacted, vibratory roller, 98% MDD"
+   },
+   "24.16": {
+    "ch": "24",
+    "page": 6,
+    "unit": "cum",
+    "rate": 21695.0,
+    "text": "Pre-mixed dense bituminous carpeting, hot mix plant, 60/70 bitumen, paver finisher"
+   },
+   "24.17": {
+    "ch": "24",
+    "page": 6,
+    "unit": "sqm",
+    "rate": 89.0,
+    "text": "Tack coat @ 7.50 kg bitumen per 10 sqm (bitumen included)"
+   },
+   "24.19.1": {
+    "ch": "24",
+    "page": 6,
+    "unit": "sqm",
+    "rate": 110.0,
+    "text": "Prime coat @ 1.2 L/sqm cutback bitumen, hand device"
+   },
+   "07.2.1": {
+    "ch": "07",
+    "page": 2,
+    "unit": "cum",
+    "rate": 13504.0,
+    "text": "RCC 1:2:4, f'cr 30.5 MPa: footing, pile cap, raft, floor slab, foundation beam up to plinth (excl. reinforcement and shuttering)"
+   },
+   "07.2.3": {
+    "ch": "07",
+    "page": 2,
+    "unit": "cum",
+    "rate": 13648.0,
+    "text": "RCC 1:2:4: floor/roof slab, T/L/rectangular beam, tie beam, lintel, stair slab up to ground floor (excl. reinforcement and shuttering)"
+   }
+  },
+  "CON-124": {
+   "rows": [
+    [
+     "07.2.1",
+     1
+    ]
+   ],
+   "basis": "1 m3 RCC 1:2:4 = the same mix; both exclude bar and shuttering"
+  },
+  "REB-60": {
+   "rows": [
+    [
+     "08.1.2",
+     1
+    ]
+   ],
+   "basis": "1 kg = 1 kg"
+  },
+  "PILE-PC-350": {
+   "rows": [
+    [
+     "09.10",
+     1.7318
+    ],
+    [
+     "08.1.2",
+     135.946
+    ]
+   ],
+   "basis": "pile concrete 1.7318 m3 and steel 135.946 kg = the recipe's own geometry (conventions); SoR mix is 1:1.25:2.5 (ours 1:2:4) and SoR piles are square"
+  },
+  "CW-GT-01": {
+   "rows": [
+    [
+     "09.10",
+     1.7318
+    ],
+    [
+     "08.1.2",
+     135.946
+    ],
+    [
+     "09.16",
+     18
+    ]
+   ],
+   "basis": "one pile = casting + bar + 18 m driven (BOQ CW-GT-02 / CW-GT-01); rig mobilisation 09.14 is once per site, a Preliminaries line, not per pile"
+  },
+  "CW-EW-01": {
+   "rows": [
+    [
+     "24.1.1",
+     1
+    ]
+   ],
+   "basis": "road embankment earthwork, initial lift (the single closest row); 02.17 mechanical compaction to 95% MDD would ADD 222/cum if specified, recorded not added"
+  },
+  "CW-ST-CONC": {
+   "rows": [
+    [
+     "07.2.3",
+     1
+    ],
+    [
+     "08.1.2",
+     78.5
+    ]
+   ],
+   "basis": "bridge beams/slabs: 07.2.3 (beam/slab row, nearest; SoR is a building schedule) + bar 78.5 kg/m3 (recipe convention)"
+  },
+  "_road_no_recipe_yet": {
+   "CW-RD-02": {
+    "rows": [
+     [
+      "24.16",
+      0.05
+     ]
+    ],
+    "per": "m2",
+    "basis": "50 mm wearing course (model parameter)"
+   },
+   "CW-RD-03": {
+    "rows": [
+     [
+      "24.16",
+      0.19
+     ]
+    ],
+    "per": "m2",
+    "basis": "190 mm binder course (model parameter)"
+   },
+   "CW-RD-04": {
+    "rows": [
+     [
+      "24.10.3",
+      0.2
+     ]
+    ],
+    "per": "m2",
+    "basis": "200 mm aggregate base (model parameter; SoR lays 150 mm compacted layers, paid on compacted volume)"
+   },
+   "CW-RD-05": {
+    "rows": [
+     [
+      "24.10.1",
+      0.2
+     ]
+    ],
+    "per": "m2",
+    "basis": "200 mm sub-base (model parameter)"
+   },
+   "_coats": "prime coat 24.19.1 and tack coat 24.17 are per-sqm items of their own (BOQ lines, not in a layer rate)",
+   "_quantity_gap": "plan area is the known model GAP (film 1 §7): rates usable, quantities not"
   }
  }
 }
