@@ -254,7 +254,10 @@
    "dumptruck": 125,
    "roller": 500,
    "watertank": 500
-  }
+  },
+  "pile_rigs": 12,
+  "_pile_rigs": "YELLOW (session 6): 12 rigs in parallel x 2 piles per rig-day (piles_driven_per_rig_day) = 24 piles per one-day cycle = the driving node's UnitsCycles, DurationUnit Day: 7,575 / 24 -> 316 cycles = 316 days. One rig alone is refused by Libero CRP (CRP.MaxIterationsNo 1000 days), as legacy does.",
+  "_plant_working_hours": "Not used: a resource-type time slot (08:00-16:00) makes Libero CRP refuse a date-only promise (@TimeSlotStart@ > @TimeSlotEnd@: the first day 'ends' at 00:00) - LG12 candidate, to be tested on the pilot. The routing is in Days instead (no time slot), which is the recipe's own unit (rig-day)."
  },
  "recipes": {
   "_kinds": "Prospect1 §13.2 pattern: 1 made item (full BOM, Libero), 2 works item priced from resources (BOM of plant/labour per unit; Libero routing gives time), 3 lump/time item (no BOM). Quantities per ONE unit of the parent; every quantity = a CONVENTION above (YELLOW) or BOQ geometry.",
