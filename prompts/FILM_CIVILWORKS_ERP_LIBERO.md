@@ -248,3 +248,23 @@ features this sequel uses: from now the oracle is the RUNNING legacy server with
 - **Order:** (1) pilot up + snapshot; (2) Libero bundle built + installed + started on the pilot (`§LIBERO-PILOT` lines from the server log); (3) RollUpCosts
   ported to the twin + oracle case MATCH; (4) one Libero case per film feature (BOM order + snapshot, batch formula, MTO from a sales order, CRP, cost
   collector issue/receipt/variance, DD order, lot trace); (5) then the film DB.
+
+### 12.8 Libero GAP REGISTER + the kernel is the PRISTINE, FULL version (owner 2026-12-18: *"take note if Libero has gaps which we noted before under Mfg,
+and our Kernel version is to be pristine that we interested to develop fully"*)
+**Rule (owner's words above = the written authority the twin law asks for):** where legacy Libero WORKS, the kernel equals it (parity, §12.7). Where Libero
+has a GAP (a bug, a dead path, an unported/unfinished piece), the kernel does the complete, correct thing; the row below names the legacy behaviour, the
+kernel behaviour, and the witness. A gap is never hidden: the parity case for it reports `LIBERO-GAP <id>` (not MATCH, not DIFF). Core (non-Libero) stays
+under the plain twin law.
+| Id | Legacy Libero (source of the note) | Kernel (pristine) | State |
+|---|---|---|---|
+| LG1 | PP_Order / PP_Cost_Collector / DD_Order completion refused "Doc Class invalid" under CLIENT_ACCOUNTING=I (`prompts/mfg/CONVENTIONS_STUDY.md:33,64`): the pilot carried Libero's DICTIONARY but no bundle, so no doc factory | completes; posting per Libero's Doc_ classes | **re-test with the bundle installed (§12.7)**: may be a pilot-setup gap, not a Libero gap |
+| LG2 | Doc_PPOrder / Doc_DDOrder `loadDocumentDetails` returns STATUS_Posted as p_Error → nothing posted (`libero_pporder.mjs`/`libero_dd.mjs` DEFERRED, Doc.java:611-613) | posts the order's facts | open |
+| LG3 | Resource leases: legacy allows overlapping bookings (`~/Projects/Mfg/STATUS.md:15`, W-MFG-LEASE) | refuses a double booking of a rig/plant | kernel-only, opt-in (`CONVENTIONS_STUDY.md:46`) |
+| LG4 | `MPPMRP` static C_Order_ID leaks into DD MRP rows (MPPMRP :635-652) | written without the leak (declared deviation, `libero_dd.mjs` DEFERRED) | done in kernel |
+| LG5 | `§LIBERO-DOUBLE-EXPLODE`: a new order with QtyEntered set explodes its BOM twice (`~/Projects/Mfg/START_HERE.md:6`) | explodes once | open decision → now: pristine = once |
+| LG6 | Host refusal in AFTER_SAVE does not roll back (`STATUS.md` L1) | refusal rolls back | open |
+| LG7 | CRP `getAvailableDate`: S_ResourceUnAvailable never moves the date (loop recomputes from the original date; `libero_mto.mjs` header) | unavailability moves the date | kernel keeps legacy today → to fix |
+| LG8 | Unported / deferred in the kernel (gaps on OUR side, to develop fully): MPPOrder.closeIt; cost collector reverseCorrect/void; Receipt scrap posting; explodePhantom; createMOMakeTo product change (void of generated MO); deleteMRP voiding MRP requisitions; createWFActivity; DD processes (DistributionRun, MovementGenerate, ReplenishReport); lot/serial generation in `newAsi` | to port in full | open, each a slice |
+| LG9 | Shipped legacy demo orders 8000/8001 are 2008 data, not output of the current source (`~/Projects/Mfg/RESUME.md:60`) | the SOURCE is the oracle | decided 2026-10 |
+**For the film:** a beat may show a kernel-only behaviour (LG3, LG4...) only if the card/voice says it is ours ("the kernel refuses the double booking"),
+never as "Libero does".
