@@ -18,6 +18,8 @@ const FILM_DB = process.env.FILM_DB || path.join(HOME, 'Projects/SYSNOVA/CivilWo
 const DRY = process.env.DRY !== '0';
 const MODEL_DB = process.env.MODEL_DB || '';   // the owner's private Civil Works model db (outside the repos), served as /viewer/buildings/CivilWorks.db for the viewer leg
 const VIEWER = process.env.VIEWER === '1';
+const STILLS = process.env.STILLS ? path.resolve(process.env.STILLS) : null;   // STILLS=<dir>: a 1920x1080 still of the REAL page at each beat (the film's cards are built from them, PLAYBOOK C)
+if (STILLS) fs.mkdirSync(STILLS, { recursive: true });
 const OUT = path.resolve(process.argv[2] || path.join(process.env.TMPDIR || '/tmp', 'film_cw_out')); fs.mkdirSync(OUT, { recursive: true });
 const FR = path.join(OUT, 'frames'); if (!DRY) fs.mkdirSync(FR, { recursive: true });
 const LOG = [], PAGELOG = [];
@@ -52,7 +54,8 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
   await new Promise(r => server.listen(0, r));
   const base = 'http://127.0.0.1:' + server.address().port;
   const browser = await chromium.launch({ args: ['--no-sandbox', '--disable-gpu'] });
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 810 } });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 810 }, deviceScaleFactor: STILLS ? 4 / 3 : 1 });
+  const shot = async (p, name) => { if (!STILLS) return; const f = path.join(STILLS, name + '.png'); await p.screenshot({ path: f }).catch(e => say('§ERP_FILM_STILL_ERR ' + name + ' ' + e.message)); say('§ERP_FILM_STILL ' + name + ' ' + f); };
   await ctx.addInitScript(CURSOR);
   const page = await ctx.newPage();
   page.on('console', m => PAGELOG.push(m.text())); page.on('pageerror', e => PAGELOG.push('PAGEERR ' + e));
@@ -92,6 +95,7 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
     const cwIdx = tenants.indexOf('Civil Works');
     if (tenants.length >= 2 && cwIdx >= 0) FACT('b1', 'tenants_listed=' + tenants.length + ' list=' + tenants.join(' | ') + ' civil_works_listed=true');
     else NO('b1', 'tenants=' + JSON.stringify(tenants));
+    await shot(page, 'b1_login_tenants');
     await hclick("#idmp-login-clients .idmp-login-user:has(.nm:text-is('Civil Works'))"); await page.waitForSelector('#idmp-login-step1:visible'); await hold(400);
     const users = await page.$$eval('#idmp-login-users .idmp-login-user .nm', e => e.map(x => x.textContent.trim()));
     say('§ERP_FILM_BEAT b1 users=' + users.join('|'));
@@ -125,6 +129,7 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
       // open the record on screen (cursor-led): the form shows the project header the audience sees
       if (await page.locator('.idmp-grid tbody tr[data-ad-record="' + pid + '"]').count()) { await hclick('.idmp-grid tbody tr[data-ad-record="' + pid + '"]'); await hold(700); }   // one project → the window is already on its form
       FACT('b3', 'ui_status="' + (await page.$eval('#idmp-status', e => e.innerText).catch(() => 'no status')) + '" form_fields_visible=' + (await page.$$eval('#idmp-inline-mount input, #idmp-inline-mount select', e => e.length)));
+      await shot(page, 'b3_project_window');
       // b4: the link the "BIM Model" field carries (the viewer leg opens it)
       const lk = await q("SELECT BIM_ViewerURL FROM C_Project WHERE C_Project_ID=" + pid);
       if (Array.isArray(lk) && lk[0] && lk[0][0]) FACT('b4', 'bim_link=' + lk[0][0] + ' model_db=' + new URL(lk[0][0]).searchParams.get('db') + ' (viewer leg reads elements/load ms)'); else NO('b4', 'no BIM_ViewerURL');
@@ -164,6 +169,7 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
         const rq2 = [[rq2r[0].n, rq2r[0].s, rq2r[0].t, rq2r[0].sr]];
         const saved = PAGELOG.slice(nR).some(l => /§CRUD-PERSIST key=r_request .*op=CRUD_CREATE/.test(l));
         (saved && Array.isArray(rq2) && rq2[0][0] > 0 ? FACT : NO)('b7', 'request saved=' + saved + ' prefill=' + JSON.stringify(pre) + ' requests_on_project_after=' + JSON.stringify(rq2) + ' ' + PAGELOG.slice(nR).filter(l => /CRUD validate .*REJECT|refused|MODEL-ERR/.test(l)).slice(-1).join('').slice(0, 200));
+        await shot(page, 'b7_request_saved');
       } catch (e) { NO('b7', 'request flow: ' + e.message.split('\n')[0].slice(0, 200)); }
     }
 
@@ -223,10 +229,12 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
             await vp.waitForTimeout(4000);
             const bar = await vp.evaluate(() => ({ t: (document.getElementById('find-selected-text') || {}).textContent, c: (document.getElementById('find-selected-cost') || {}).textContent }));
             FACT('b6', 'find GEOTECH discipline=' + gt.n + ' selected=' + (tapped || 'GEOTECH (no piles row)') + ' bar_text="' + bar.t + '" bar_cost="' + bar.c + '" (GEOTECH has no civil rate: the push line reads rate not set)');
+            await shot(vp, 'b6_find_piles_bar');
             await vp.evaluate(() => { const b = document.getElementById('find-erp-btn'); if (b) b.click(); });
             for (let i = 0; i < 400 && !seen(/§PROJ_PUSH_LINK|§PROJ_PUSH_DEFER|§PROJ_PUSH_DBERR|§PROJ_PUSH_ERR/); i++) await vp.waitForTimeout(1000);
             const pl = VLOG.filter(l => /§PROJ_PUSH_LINK|§PROJ_PUSH /.test(l)).map(l => l.trim().slice(0, 220)).join(' || ');
             pl ? FACT('b6', '› ERP ' + pl) : NO('b6', '› ERP produced no §PROJ_PUSH line');
+            await vp.waitForTimeout(1500); await shot(vp, 'b6_pushed');
           }
         }
         await vp.close(); await page.bringToFront();
@@ -288,6 +296,7 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
         const bl = await tip("SELECT COUNT(*) AS n FROM pp_order_bomline WHERE pp_order_id=" + ord.id);
         const nd = await tip("SELECT value AS v, name AS nm, setuptime AS su FROM pp_order_node WHERE pp_order_id=" + ord.id + " ORDER BY CAST(value AS INTEGER)");   // new rows carry negative keys until folded: order by the node value (10, 20, ...), as the routing lists them
         FACT('b8', 'order=' + JSON.stringify(ord) + ' bomlines=' + bl[0].n + ' nodes=' + nd.length + ' first_node=' + JSON.stringify(nd[0] || null));
+        await shot(page, 'b8_package_order');
         const mrp = await tip("SELECT typemrp AS t, ordertype AS o, COUNT(*) AS n FROM pp_mrp WHERE pp_order_id=" + ord.id + " GROUP BY 1,2");
         FACT('b8', 'mrp_rows=' + JSON.stringify(mrp));
         // complete (doc action, not posting) — the posting box is narrated WITHOUT pressing it (owner 2026-12-18)
@@ -346,6 +355,7 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
       for (let i = 0; i < 120 && !DL.some(l => /§DASH_RENDER/.test(l)); i++) await dp.waitForTimeout(500);
       const pick = re => DL.filter(l => re.test(l)).map(l => l.trim().slice(0, 260));
       const src = pick(/§DASH_SOURCE sqlite/).pop(), pa = pick(/§DASH_PA /).pop(), tiles = pick(/§DASH_TILE /);
+      await dp.waitForTimeout(1500); await shot(dp, 'b9_dashboard');
       if (src && tiles.length) FACT('b9', src + ' || ' + (pa || 'no §DASH_PA') + ' || tiles: ' + tiles.map(t => t.replace(/^.*tile=/, '')).join(' ; ').slice(0, 600));
       else NO('b9', 'no §DASH_SOURCE/§DASH_TILE line: ' + DL.slice(-3).join(' | ').slice(0, 300));
       const civ = await dp.evaluate(() => !!Array.from(document.querySelectorAll('select option, [data-open-project], td, b')).find(e => /Civil Works BOQ/.test(e.textContent)));
