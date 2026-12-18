@@ -511,6 +511,17 @@ the seed lacks); W-LIBERO-BUNDLE L1m PASS 34/34, break `handmenu` FAIL; 23 relat
 0 page errors; beat times in `take1/rec_seq.log` (b1 4.2 s … b10 221.2 s, end 233.8 s) = the cut list; stills in `take1/stills/`. **To check (layout look, not yet measured):** the
 last seconds sit on a Cost Collector record in FORM view whose "Manufacturing Order" and "BOM Line" fields read blank although the row has pp_order_id — likely the lookup's
 validation (closed orders) hiding the current value; compare with legacy's display before the film shows that screen (twin L&F rule), else cut it.
-**NEXT:** cards + narration (PLAYBOOK C): F asks / M answers; every spoken number a `§SEQ_FACT` / `§CW-SEQ` value; the card before the closing card =
+**FILM BUILT (session 7, owner "proceed"): `~/Videos/CivilWorks_Project_ERP_Setup_EN_2026-12-19.mp4`** — 201.4 s, 1920x1080/24, 14.8 MB (no share copy needed:
+the master is smaller than a 800k re-encode). Build: `CW_BEATS=beats_seq python3 scripts/film_cw/build_cw.py <facts|assets|voice|video|fit|mux> build/film_cw_sequel` +
+`python3 scripts/film_cw/cards_seq.py build/film_cw_sequel` after facts. **Shape (PLAYBOOK C):** title · idea card (the chain as plain boxes, "Who typed the prices?" — "Nobody") ·
+ch1 Where each price comes from (rates, recipe, rolled-up cost, tender price, the bill) · ch2 The award · ch3 Libero set up (crews, routing, planning) · ch4 The works, made (orders,
+purchase, site reports) · Priced vs made card (Tk 36,824.67 recipe vs Tk 36,842.54 made; gap Tk 17.86 a pile = Tk 135,300.10 = mobilisation day 98,400 + 9 idle slots × 4,100)
+· Found on the way (LG19/LG20, sent back; 267 of 267) · **the data-first value chain card with its numbers (owner directive: the card before the closing card)** · closing
+"Priced from data. Made by Libero." · film 1's credentials card. **Witness:** 27+2 facts resolved from `take1/rec_seq.log` + `build_s12.log` + `legacy_case.log`, cross-checks pass
+(receipt − recipe = booked gap; rigs × 2 = piles a day; gap = mobilisation + idle × recipe resources), no digit typed in a voiced line (guard) and none on the cards (facts.json);
+narration 17/17 DETAIL, tones 11/11 OK (one rising-WH reworded: "Did it cost as priced?"), longest silence 6.7 s, −16.6 LUFS, every composite's caption band empty. Sub-clips are cut
+from the take at the logged beat times (`rng()` in beats_seq.py; the collector beat starts after its form→grid toggle, so the blank-lookup form is not in the film).
+**Open:** the blank Manufacturing Order lookup on the collector FORM (not in the film) — compare with legacy; LG17 on the pilot.
+**Earlier plan (kept):** cards + narration (PLAYBOOK C): F asks / M answers; every spoken number a `§SEQ_FACT` / `§CW-SEQ` value; the card before the closing card =
 the data-first value chain (owner directive 2026-12-19); English only; Libero beat stops before posting (D3).
 

@@ -34,8 +34,13 @@ def words(n):
     if n < 100: return TENS[n // 10] + ('' if n % 10 == 0 else '-' + ONES[n % 10])
     if n < 1000: return ONES[n // 100] + ' hundred' + ('' if n % 100 == 0 else ' ' + words(n % 100))
     if n < 1000000: return words(n // 1000) + ' thousand' + ('' if n % 1000 == 0 else (' and ' if n % 1000 < 100 else ' ') + words(n % 1000))
+    if n < 1000000000: return words(n // 1000000) + ' million' + ('' if n % 1000000 == 0 else ' ' + words(n % 1000000))
     raise ValueError(n)
 def resolve():
+    if hasattr(BT, 'resolve_facts'):   # a beat table that reads its own logs (the sequel: rec_seq.js §SEQ_FACT + seq_build.js §CW-SEQ)
+        F = BT.resolve_facts(); json.dump(F, open(f'{B}/facts.json', 'w'), indent=1)
+        for k, v in F.items(): print(f"§FILM_CW FACT {k}={v['value']} kind={v['kind']} src={v['src']}")
+        return
     L = open(BT.DRY_LOG).read(); F = {}
     def grab(fid, rx, kind='int', src=''):
         m = re.search(rx, L)
@@ -84,6 +89,11 @@ def spoken(fid):
     if f['kind'] == 'unit':
         m = re.fullmatch(r'([\d.]+)\s*([A-Za-z]+)', v); return words(int(float(m.group(1)))) + ' ' + UNIT_WORDS[m.group(2)]
     if f['kind'] == 'text': return v
+    if f['kind'] == 'bdt':   # taka: millions rounded in words, smaller amounts to the whole taka; exact on screen (PLAYBOOK C §2)
+        x = float(v)
+        if x >= 1e6: return 'about ' + words(int(round(x / 1e6))) + ' million taka'
+        return words(int(round(x))) + ' taka'
+    if f['kind'] == 'half': return 'half' if float(v) == 0.5 else words(int(float(v)))
     if f['kind'] == 'kilo':   # rounded in words to the thousand, exact on screen (PLAYBOOK C §2)
         return 'about ' + words(int(round(float(v) / 1000.0))) + ' thousand'
     raise ValueError(fid)
@@ -91,6 +101,7 @@ def shown(fid):
     f = FACTS[fid]; v = f['value']
     if f['kind'] == 'int': return f'{int(v):,}'
     if f['kind'] == 'myr': return f'MYR {float(v):,.2f}'
+    if f['kind'] == 'bdt': return f'Tk {float(v):,.2f}'
     return v
 def expand(t, fn): return re.sub(r'\{(?:fact:)?([a-z0-9_]+)\}', lambda m: fn(m.group(1)), t)
 def guard_digits(t, where):
