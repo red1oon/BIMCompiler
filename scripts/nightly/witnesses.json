@@ -18,7 +18,7 @@
   { "id": "uat_b31_per_pack", "repo": "ootb", "core": true, "inputs": ["UAT_PACK"], "needs": ["uat_chain"], "timeout": 900, "dirs": ["viewer/", "capex/"],
     "cmd": "cp ${RUN}/chainA/tester/SHED_extracted.db ${RUN}/b31.db && SHED_DB_DRAWING=${RUN}/b31.db UAT_PACK=${UAT_PACK} UAT_MANIFEST=${RUN}/pack/manifest.json node capex/tests/witness_uat_b31_per_pack.js" },
   { "id": "modeller_runner", "repo": "ootb", "core": true, "split": true, "inputs": ["SHED_RAW_DIR", "SHED_MARKED_DIR", "SCAN_SET_DIR"], "timeout": 4800, "dirs": ["modeller/"],
-    "cmd": "SHED_RAW_DIR=${SHED_RAW_DIR} SHED_MARKED_DIR=${SHED_MARKED_DIR} SHED_MARKED=${SHED_MARKED_DIR} SCAN_SET_DIR=${SCAN_SET_DIR} node modeller/tests/run_all_witnesses.js" },
+    "cmd": "BTDIR=${BC}/scripts SHED_RAW_DIR=${SHED_RAW_DIR} SHED_MARKED_DIR=${SHED_MARKED_DIR} SHED_MARKED=${SHED_MARKED_DIR} SCAN_SET_DIR=${SCAN_SET_DIR} node modeller/tests/run_all_witnesses.js" },
   { "id": "scan_house_page", "repo": "ootb", "core": true, "inputs": ["SCAN_SET_DIR"], "timeout": 900, "dirs": ["modeller/"],
     "cmd": "SCAN_SET_DIR=${SCAN_SET_DIR} SCAN_EXPECT_FIXTURES=9 SCAN_EXPECT_STAIR=1 SCAN_DB_OUT=${RUN}/scan_house.db node modeller/tests/witness_dxf_scan_set_page.js" },
   { "id": "catalogue_c56", "repo": "bc", "core": true, "inputs": ["CATALOGUE_DIR"], "timeout": 3000, "dirs": ["scripts/pdf2bim/"],
