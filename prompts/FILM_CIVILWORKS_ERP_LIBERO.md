@@ -212,6 +212,12 @@ no posting is pressed.
   consumption coefficients exist in the 2022 files. So recipe quantities = YELLOW default by stated convention (on a card), productivity = the pack's own
   labour productivity table (`pwd2024_bd.json labor.*.productivity`, marked unverified in its meta). PDFs downloaded (01,02,03,07,08,09,24,30,31, Annexure B, rates
   book) to the session scratch; extraction = crop the needed rows at 250 dpi.
+- **G2 FINDING 2026-12-18 (page 8 read):** the PWD rates book is C1 labour/day · C2 plant hire (rollers, asphalt plant, dump truck, pile rigs, mixer,
+  vibrator, excavator, pay loader, grader) · C3 work rates without materials · C4 work rates with materials · C5 bricks/blocks (ends at item 169). **It has NO
+  basic material prices** (cement, sand, stone chips, MS rod, bitumen). The SoR item rates (e.g. RCC 1:2:4 07.2.x) are complete rates. So a concrete / pavement
+  recipe cannot be priced from PWD alone. NEXT: look for a PUBLIC Bangladesh source of material prices and, ideally, rate analyses — RHD (Roads & Highways)
+  SoR / Analysis of Rates for road works, LGED SoR, BWDB SoR (the prospect's file cites "BWDB Materials Price": the PUBLIC book is fair to use, the prospect's
+  sheet is not). Until found: labour + plant children from PWD, the material child priced YELLOW (card) — never a guessed number.
 - **G2 extract** the resource book + the item chapters above, page images at 250 dpi, into a BDT price-list builder with provenance per price.
 - **G3 recipe quantities (consumption per unit) and productivity per day: source not yet found in the SoR files** (the PWD pages give item RATES and
   resource PRICES, not consumption). Look first in ANNEXURE-B and the chapter notes; else YELLOW default by a stated convention (e.g. dry-volume factor for
