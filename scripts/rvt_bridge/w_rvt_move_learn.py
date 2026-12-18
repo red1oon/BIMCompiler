@@ -7,7 +7,12 @@
 #   L1 group size >= 3 and the target satisfies the learned offsets (else REFUSE: a layout nobody else shares cannot be learned)    L2 x and y copies found for an xy move, z copies for a dz != 0 (else REFUSE with the missing axis: e.g. host-relative doors)
 #   L3 the written file passes the FORMAT GATE   L4 every learned offset of every record of the target now equals old + d (all records of the owner)   L5 header bbox cache = old + d   L6 no other element's parameters changed
 #   RED  patch only the header cache: L4 must be False.     No network syscall (strace) else INCONCLUSIVE.
-# usage: w_rvt_move_learn.py SOURCE.rvt ELEMENT_ID DX_FT DY_FT DZ_FT OUTDIR [--red] [--build-only DST.rvt]   (counts / ids only; OUTDIR outside every repo)
+#   §RVT-ONE-APPLY (bim-ootb prompts/RVT_LANE.md, 2026-12-18): with --tuples this script NO LONGER WRITES. The tuple writer was ported to the instrument
+#   (bim-ootb tools/rvt-vault/src/geom.rs; golden: byte-identical output on both POC bundle files); the write goes through rvt_shipped.apply (rvt-vault --apply-file),
+#   and this script keeps only the JUDGE (L3-L6) with its OWN find_tuples offsets as the expectation (the second implementation). --judge EDITED.rvt judges a file
+#   written elsewhere (W-RVT-APPLY's /v1/apply answer); --red (tuples) judges the UNEDITED source as if written: L4 must be False. Without --tuples the
+#   group-learning mode is a research tool and still writes through rvtmove itself (never shipped).
+# usage: w_rvt_move_learn.py SOURCE.rvt ELEMENT_ID DX_FT DY_FT DZ_FT OUTDIR [--red] [--tuples] [--judge EDITED.rvt] [--build-only DST.rvt]   (counts / ids only; OUTDIR outside every repo)
 import sys, os, struct, glob, json, shutil, subprocess, importlib.util, re, collections
 import numpy as np
 here = os.path.dirname(os.path.abspath(__file__))
@@ -42,10 +47,11 @@ def learn(group, tidx, sizes):
         res[ri] = sorted((p, next(iter(a))) for p, a in found.items() if len(a) == 1)
     return res
 def main():
-    argv = sys.argv[1:]; red = "--red" in argv; tup = "--tuples" in argv; build_dst = None
+    argv = sys.argv[1:]; red = "--red" in argv; tup = "--tuples" in argv; build_dst = None; judge = None
     for i_, x_ in enumerate(argv):
         if x_ == "--build-only": build_dst = argv[i_ + 1]
-    a = [x for i_, x in enumerate(argv) if not x.startswith("--") and not (i_ > 0 and argv[i_ - 1] == "--build-only")]
+        if x_ == "--judge": judge = argv[i_ + 1]
+    a = [x for i_, x in enumerate(argv) if not x.startswith("--") and not (i_ > 0 and argv[i_ - 1] in ("--build-only", "--judge"))]
     if len(a) < 6: print("usage: w_rvt_move_learn.py SOURCE.rvt ELEMENT_ID DX_FT DY_FT DZ_FT OUTDIR [--red] [--tuples] [--build-only DST]"); return 2
     src0, eid, d, out = a[0], int(a[1]), [float(a[2]), float(a[3]), float(a[4])], a[5]
     if subprocess.run(["git", "-C", out if os.path.isdir(out) else os.path.dirname(out) or ".", "rev-parse", "--show-toplevel"], capture_output=True).returncode == 0: say("§RVT_ML_REFUSE OUTDIR inside a git repo"); return 3
@@ -91,30 +97,45 @@ def main():
     say(f"§RVT_ML_LEARNED records={len(ts)} offsets_per_record={[len(L[r]) for r in sorted(L)]} copies(x,y,z)={[cnt[0], cnt[1], cnt[2]]}")
     miss = [ "xyz"[ax] for ax in range(3) if d[ax] != 0 and cnt[ax] == 0 ]
     if miss: say(f"§RVT_ML_VERDICT REFUSED reason=no_{'_'.join(miss)}_coordinate_copies_learned (position on that axis is not an absolute copy in the body: host-relative or parametric)"); return 5
-    # patch
     tr = ordered(eid); part = int(re.search(r"Partitions_(\d+)", tr[0][0]).group(1))
     if any(int(re.search(r"Partitions_(\d+)", n_).group(1)) != part for n_, p_, s_ in tr): say("§RVT_ML_VERDICT REFUSED reason=records_in_different_partitions"); return 5
-    new = []
-    for k, (n_, p_, s_) in enumerate(tr):
-        bd = bytearray(bufs[n_][p_ + 16:p_ + 16 + s_])
-        if not red:
-            for off, ax in L[k]: struct.pack_into("<d", bd, off, struct.unpack_from("<d", bd, off)[0] + d[ax])
-        fn = os.path.join(work, f"r{k}.bin"); open(fn, "wb").write(bd); new.append((fn, s_))
-    cn, cp, cs = chain[eid]; h = bytearray(bufs[cn][cp:cp + 12 + cs]); body101 = bytearray(h[12:]); bb = list(struct.unpack_from("<6d", h, 0x58))
-    for k in range(6): struct.pack_into("<d", body101, 0x58 - 12 + 8 * k, bb[k] + d[k % 3])
-    open(os.path.join(work, "b101.bin"), "wb").write(body101)
-    # channel of each record: RvtIO's trace names the 102 FamilyInstance-like record; everything else is tried as 103 first
-    env = dict(os.environ, RVTIO_NONET_LOG=os.path.join(out, "trace.strace")); tp = subprocess.run([os.path.join(here, "rvtio_nonet.sh"), "coverage", src, "--trace", str(eid), "--trace-max", "20", "--trace-bytes", "0"], capture_output=True, text=True, env=env)
-    traced = {int(f_): int(b_) for a_, b_, o_, c_, t_, f_ in re.findall(r"=== Partitions/(\d+) channel (\d+) owner (\d+) class (\S+) \((\d+)\) body (\d+) bytes", tp.stdout + tp.stderr) if int(o_) == eid}
-    say(f"§RVT_ML_TRACE channels_of_records(size:channel)={traced}")
-    rc = 5
-    for guess in (103, 102):
-        edits = [{"partition": part, "channel": 101, "owner": eid, "block": 0, "bodyFile": os.path.join(work, "b101.bin")}] + [{"partition": part, "channel": traced.get(s_, guess), "owner": eid, "block": 0, "bodyFile": fn} for fn, s_ in new]
-        json.dump({"edits": edits}, open(os.path.join(work, "spec.json"), "w"))
-        rc, txt, net = MV.nonet([os.path.join(os.path.expanduser("~/.dotnet"), "dotnet"), os.path.join(BIN, "rvtmove.dll"), src, dst, os.path.join(work, "spec.json")], "write", out)
-        say(f"§RVT_ML_WRITE untraced_records_as_channel={guess} rc={rc} network_syscalls={net} {txt.strip().splitlines()[-1][:150] if txt.strip() else ''}")
-        if rc == 0 or all(s_ in traced for fn, s_ in new): break
-    if rc != 0 or net != 0 or not os.path.exists(dst): say("§RVT_ML_VERDICT " + ("INCONCLUSIVE reason=network_or_tool" if net != 0 else "REFUSED reason=writer_refused")); return 5
+    cn, cp, cs = chain[eid]; bb = list(struct.unpack_from("<6d", bufs[cn], cp + 0x58))
+    if tup:   # §RVT-ONE-APPLY: the shipped writer writes; this script only judges
+        if judge: dst = judge; say(f"§RVT_ML_SHIPPED mode=judge file={os.path.basename(judge)}")
+        elif red: dst = src; say("§RVT_ML_SHIPPED mode=red (the UNEDITED source judged as if written: L4 must be False)")
+        else:
+            SH = load("rvt_shipped"); t_ = SH.target(src, eid, out)
+            rc, res, txt = SH.apply(src, [{"kind": "move", "target": t_, "value": {"kind": "vector_ft", "dx": d[0], "dy": d[1], "dz": d[2]}, "expect": {"location_m": None}, "provenance": {"source": "w_rvt_move_learn.py --tuples"}}], dst, work)
+            r_ = (res.get("ops") or [{}])[0]
+            say(f"§RVT_ML_SHIPPED mode=write rc={rc} status={r_.get('status')} reason={(r_.get('reason') or '')[:160]!r} detail={json.dumps(r_.get('detail'))} output_sha256={(res.get('output_sha256') or '-')[:12]}")
+            for l_ in txt.splitlines():
+                if l_.startswith("§VAULT_GEOM_TRY"): say("  " + l_[:220])
+            if r_.get("status") != "applied" or not os.path.exists(dst): say("§RVT_ML_VERDICT REFUSED reason=shipped_writer_refused"); return 5
+    else:
+        # patch
+        tr = ordered(eid); part = int(re.search(r"Partitions_(\d+)", tr[0][0]).group(1))
+        if any(int(re.search(r"Partitions_(\d+)", n_).group(1)) != part for n_, p_, s_ in tr): say("§RVT_ML_VERDICT REFUSED reason=records_in_different_partitions"); return 5
+        new = []
+        for k, (n_, p_, s_) in enumerate(tr):
+            bd = bytearray(bufs[n_][p_ + 16:p_ + 16 + s_])
+            if not red:
+                for off, ax in L[k]: struct.pack_into("<d", bd, off, struct.unpack_from("<d", bd, off)[0] + d[ax])
+            fn = os.path.join(work, f"r{k}.bin"); open(fn, "wb").write(bd); new.append((fn, s_))
+        cn, cp, cs = chain[eid]; h = bytearray(bufs[cn][cp:cp + 12 + cs]); body101 = bytearray(h[12:]); bb = list(struct.unpack_from("<6d", h, 0x58))
+        for k in range(6): struct.pack_into("<d", body101, 0x58 - 12 + 8 * k, bb[k] + d[k % 3])
+        open(os.path.join(work, "b101.bin"), "wb").write(body101)
+        # channel of each record: RvtIO's trace names the 102 FamilyInstance-like record; everything else is tried as 103 first
+        env = dict(os.environ, RVTIO_NONET_LOG=os.path.join(out, "trace.strace")); tp = subprocess.run([os.path.join(here, "rvtio_nonet.sh"), "coverage", src, "--trace", str(eid), "--trace-max", "20", "--trace-bytes", "0"], capture_output=True, text=True, env=env)
+        traced = {int(f_): int(b_) for a_, b_, o_, c_, t_, f_ in re.findall(r"=== Partitions/(\d+) channel (\d+) owner (\d+) class (\S+) \((\d+)\) body (\d+) bytes", tp.stdout + tp.stderr) if int(o_) == eid}
+        say(f"§RVT_ML_TRACE channels_of_records(size:channel)={traced}")
+        rc = 5
+        for guess in (103, 102):
+            edits = [{"partition": part, "channel": 101, "owner": eid, "block": 0, "bodyFile": os.path.join(work, "b101.bin")}] + [{"partition": part, "channel": traced.get(s_, guess), "owner": eid, "block": 0, "bodyFile": fn} for fn, s_ in new]
+            json.dump({"edits": edits}, open(os.path.join(work, "spec.json"), "w"))
+            rc, txt, net = MV.nonet([os.path.join(os.path.expanduser("~/.dotnet"), "dotnet"), os.path.join(BIN, "rvtmove.dll"), src, dst, os.path.join(work, "spec.json")], "write", out)
+            say(f"§RVT_ML_WRITE untraced_records_as_channel={guess} rc={rc} network_syscalls={net} {txt.strip().splitlines()[-1][:150] if txt.strip() else ''}")
+            if rc == 0 or all(s_ in traced for fn, s_ in new): break
+        if rc != 0 or net != 0 or not os.path.exists(dst): say("§RVT_ML_VERDICT " + ("INCONCLUSIVE reason=network_or_tool" if net != 0 else "REFUSED reason=writer_refused")); return 5
     if build_dst: shutil.copyfile(dst, build_dst); say(f"§RVT_ML_BUILT output={os.path.basename(build_dst)} (judged by the caller)"); return 0
     ok = {}
     g = subprocess.run([sys.executable, "-I", os.path.join(here, "w_rvt_format_gate.py"), dst, os.path.join(out, "gate")], capture_output=True, text=True); gv = re.findall(r"§RVT_GATE_VERDICT (\w+)", g.stdout); ok["L3_gate"] = bool(gv and gv[-1] == "PASS"); say(f"§RVT_ML_L3 gate={gv[-1] if gv else None}")
@@ -136,6 +157,12 @@ def main():
     def pars(f):
         p = subprocess.run([os.path.join(RVT_BIN, "rvt-elements"), f], capture_output=True, text=True); dd = json.loads(p.stdout); return {e["id"]: json.dumps(e["parameters"], sort_keys=True) for e in (dd["elements"] if isinstance(dd, dict) else dd)}
     P0, P1 = pars(src), pars(dst); ok["L6_others_unchanged"] = all(P0[i] == P1.get(i) for i in P0 if i != eid) and set(P0) == set(P1); say(f"§RVT_ML_L6 others_with_changed_parameters={sum(1 for i in P0 if i != eid and P0[i] != P1.get(i))}")
+    if tup:   # §RVT-ONE-APPLY: the second reader's own view of the element (RvtIO --inspect BBox, feet; it reads the header cache: honest limit, W-RVT-MOVE)
+        def rbox(f):
+            pr = subprocess.run([os.path.join(here, "rvtio_nonet.sh"), f, "--inspect", str(eid)], capture_output=True, text=True, env=dict(os.environ, RVTIO_NONET_LOG=os.path.join(out, "i.strace")))
+            m_ = re.search(r"BBox: ([-\d.]+), ([-\d.]+), ([-\d.]+), ([-\d.]+), ([-\d.]+), ([-\d.]+)", pr.stdout + pr.stderr); return [float(x) for x in m_.groups()] if m_ else None
+        r0, r1 = rbox(src), rbox(dst)
+        ok["L7_rvtio_box_moved_by_d"] = bool(r0 and r1 and all(abs(r1[k] - r0[k] - d[k % 3]) < 1e-3 for k in range(6))); say(f"§RVT_ML_L7 rvtio_bbox_before={r0} after={r1} moved_by_d={ok['L7_rvtio_box_moved_by_d']}")
     shutil.rmtree(sd, ignore_errors=True); shutil.rmtree(sd2, ignore_errors=True)
     expect = all(ok.values()) if not red else not ok["L4_all_learned_offsets_moved"]
     say(f"§RVT_ML_{'RED' if red else 'VERDICT'} {'PASS' if expect else 'FAIL'} class={tcls} group={len(group_ids)} d_ft={d} copies(x,y,z)={[cnt[0], cnt[1], cnt[2]]} checks={json.dumps(ok)} COVERS=position_of_learned_layout NOT_COVERED=revit_acceptance revit=not_opened")
