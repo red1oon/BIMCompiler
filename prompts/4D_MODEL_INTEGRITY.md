@@ -6192,3 +6192,14 @@ majority, or the population is under 5 items (too few to decide a rung on: repor
    model, a federated one, 6 items; a single-file model could differ); nothing about the other 15 midair elements (pipes, slabs, walls, proxies, fittings), which were out of scope and are counted; nothing about the 53 elected-none.
    **Not done / limits:** top Level of beams is not stored in the dumps (beams carry one Level); k1 is a box test, the floor outline (`m_plan_profile_*`) is not in the dump; the reader had to be rebuilt with vector items (scratch copy, one-line change, outside every repo).
 8. **Side finding for the owner (not the question):** the named set-1 DB (July import) has placements 1/1000 of the building while sizes are true, and the pipeline accepts it without a word (`§CACHE_BUILT … failed=0`, 347 midair on a building that is a few metres wide). A DB scale gate would have caught it.
+
+### Q.69R.12 PHASES STUDY 2026-12-18 (bim-ootb prompts/RVT_LANE.md §RVT-4D-PHASES; owner: *"4D too? study how they align to ours or we learn from it"*) — written with its result; no product change
+**Question:** do Revit's own phases (PHASE_CREATED / PHASE_DEMOLISHED, built-ins -1012101 / -1012102) order the elements the way the 4D schedule's phases / tasks do, and is there a rule to learn (held-out-tested only, decision 3)?
+**Measured (rvt-rs 0.29.0 `rvt-elements`, saved parameters; counts only, private files by path, logs `~/.cache/rvt_bridge/runs/phases/`):**
+| file | elements read | with PHASE_CREATED | distinct created phases | demolished set |
+|---|---|---|---|---|
+| public 2024 sample | 1,056 | 754 | 1 (value -1: no phase id resolved) | 0 |
+| team file (63.8 MB, Revit 2025) | 9,152 | 8,309 | **1** | 0 |
+| 1.1 GB team file | 3,192 | 1,824 | **1** | 0 |
+The Autodesk-written .nwc of the team file agrees: its "Phase Created" tab names ONE phase on 7,547 of 7,548 elements. (§RVT-4D5D-CENSUS had found one phase on all 16 files.)
+**Reading:** every element of every local file sits in ONE Revit phase and none is demolished, so Revit's phasing carries **no ordering** here: an agreement rate with the schedule's tasks would be computed over a single class and is **VACUOUS (INCONCLUSIVE, PRIMAL LAW 4)**, not 100 %. Nothing to learn from phases on these files; no owned relation was re-derived and no 4D run was needed (the comparison is empty before it starts). What would make it judgeable: a .rvt saved with ≥ 2 construction phases (existing / new, or staged phases) — then the rung is "phase order vs task order per class, disagreements judged by the support rule (§I owner)", tested held-out.
