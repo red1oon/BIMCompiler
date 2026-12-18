@@ -238,6 +238,25 @@ const BDT = 322, BD = 127;
   const ACC = k.q('SELECT ad_role_id, isreadwrite FROM ad_workflow_access WHERE ad_workflow_id=?', [WF]);
   const PLANS = k.q('SELECT m.value v, pl.order_policy op, pl.ad_workflow_id wf, pl.s_resource_id res FROM pp_product_planning pl JOIN m_product m ON m.m_product_id=pl.m_product_id WHERE pl.ad_client_id=? ORDER BY m.value', [CL]);
   say('§CW-SEQ-S9 routing=' + WF + ' ' + JSON.stringify(WFR) + ' nodes=' + JSON.stringify(NODES.map((n) => [n.value, n.name, n.setuptime, n.duration])) + ' next=' + JSON.stringify(NEXT) + ' access=' + JSON.stringify(ACC) + ' planning=' + JSON.stringify(PLANS));
+  // ── S10 award: the project generates its Project Order (ProjectGenOrder, AD_Process 164; legacy needs BP + location, warehouse, price list version - ProjectGenOrder.java:125-130) ──
+  let ORD = null, OLINES = [];
+  if (global.__S8) {
+    const PJ = Number(k.one("SELECT c_project_id id FROM c_project WHERE ad_client_id=? AND value='CW-SEQ'", [CL]).id);
+    const PT = Number(k.one("SELECT c_paymentterm_id id FROM c_paymentterm WHERE ad_client_id=? AND isdefault='Y' ORDER BY 1 LIMIT 1", [CL]).id);
+    const REP = Number(k.one("SELECT ad_user_id id FROM ad_user WHERE ad_client_id=? AND name='cwadmin'", [CL]).id);
+    step('S10a', (trx) => {
+      const loc = mk(trx, 'c_location', { ad_org_id: 0, c_country_id: BD, city: 'Dhaka', address1: 'Project office' });
+      const bp = mk(trx, 'c_bpartner', { ad_org_id: 0, value: 'CW-OWNER', name: 'Project owner (employer)', iscustomer: 'Y', isvendor: 'N', isemployee: 'N', c_bp_group_id: Number(k.one('SELECT c_bp_group_id id FROM c_bp_group WHERE ad_client_id=? ORDER BY isdefault DESC, 1 LIMIT 1', [CL]).id), c_paymentterm_id: PT });
+      mk(trx, 'c_bpartner_location', { ad_org_id: 0, c_bpartner_id: bp.id(), c_location_id: loc.id(), name: 'Dhaka', isbillto: 'Y', isshipto: 'Y', ispayfrom: 'Y', isremitto: 'Y' });
+    });
+    const BP = Number(k.one("SELECT c_bpartner_id id FROM c_bpartner WHERE ad_client_id=? AND value='CW-OWNER'", [CL]).id);
+    const BPL = Number(k.one('SELECT c_bpartner_location_id id FROM c_bpartner_location WHERE c_bpartner_id=?', [BP]).id);
+    step('S10b', (trx) => { ML.saveEx(trx, 'c_project', trx.get('c_project', PJ), { c_bpartner_id: BP, c_bpartner_location_id: BPL, m_warehouse_id: R.warehouseId, c_paymentterm_id: PT, salesrep_id: REP, datecontract: '2026-12-18 00:00:00', datefinish: '2027-12-31 00:00:00' }); });
+    const xg = k.inTrx(S, { ws: 'cw-seq-proc-164' }, (trx) => { const tx = AP.runInTrx(trx, 164, { tableId: 203, recordId: PJ, params: {} }); return { ok: !!tx.ok, summary: tx.summary }; });
+    ORD = k.one('SELECT * FROM c_order WHERE ad_client_id=? AND c_project_id=? ORDER BY c_order_id DESC LIMIT 1', [CL, PJ]);
+    OLINES = ORD ? k.q('SELECT ol.line, m.value v, ol.qtyordered q, ol.priceactual p, ol.linenetamt a FROM c_orderline ol JOIN m_product m ON m.m_product_id=ol.m_product_id WHERE ol.c_order_id=? ORDER BY ol.line', [ORD.c_order_id]) : [];
+    say('§CW-SEQ-S10 generate ok=' + xg.ok + ' "' + String(xg.summary || xg.error || '').slice(0, 120) + '" order=' + (ORD && JSON.stringify({ no: ORD.documentno, st: ORD.docstatus, so: ORD.issotrx, bp: ORD.c_bpartner_id, total: ORD.totallines, promised: ORD.datepromised })) + ' lines=' + JSON.stringify(OLINES.map((l) => [l.line, l.v, l.q, l.p, l.a])));
+  }
   // ── witness W-CW-SEQ-COST: rolled-up current cost == the hand values; 3 runs move (CW-GT-01 sits 3 levels above the leaves) ──
   const got = cur(); let judged = 0, failed = 0;
   Object.keys(HAND).forEach((c) => { judged++; const ok = got[c] != null && Math.abs(got[c] - HAND[c]) < 0.00005; if (!ok) failed++; say('  §CW-SEQ-CHECK ' + c + ' current=' + got[c] + ' hand=' + HAND[c] + ' ' + (ok ? 'OK' : 'FAIL')); });
@@ -256,6 +275,11 @@ const BDT = 322, BD = 127;
     if (!ok) failed++; say('  §CW-SEQ-CHECK planning rows=' + PLANS.length + ' ' + JSON.stringify(PLANS) + ' ' + (ok ? 'OK' : 'FAIL')); }
   { judged++; const ok = RESP.length === leaves.filter((l) => l.sec !== 'materials_estimate').length + 1 && RESP.every((r) => r.t === 'R');
     if (!ok) failed++; say('  §CW-SEQ-CHECK resource-born products=' + RESP.length + ' ' + (ok ? 'OK' : 'FAIL')); }
+  if (global.__S8) {   // S10: the Project Order = the project, line for line (ProjectGenOrder: qty = planned - invoiced, price = planned; amounts at the order's 2 dp)
+    judged++; const L = global.__S8.L, ok = !!ORD && ORD.issotrx === 'Y' && ORD.docstatus === 'DR' && OLINES.length === L.length && OLINES.every((o, i) => o.v === L[i].v && Math.abs(Number(o.q) - Number(L[i].q)) < 1e-9 && Math.abs(Number(o.p) - Number(L[i].p)) < 1e-9)
+      && Math.abs(Number(ORD.totallines) - Math.round(Number(global.__S8.H.a) * 100) / 100) < 0.0051;
+    if (!ok) failed++; say('  §CW-SEQ-CHECK project-order ' + (ORD && ORD.documentno) + ' lines=' + OLINES.length + ' total=' + (ORD && ORD.totallines) + ' project=' + global.__S8.H.a + ' ' + (ok ? 'OK' : 'FAIL'));
+  }
   judged++; const runsOk = moving === 3; if (!runsOk) failed++; say('  §CW-SEQ-CHECK moving_runs=' + moving + ' expect=3 ' + (runsOk ? 'OK' : 'FAIL'));
   if (!leafCosted) say('§CW-SEQ-VACUOUS no leaf carries a cost: every roll-up sums zeros');
   say('§CW-SEQ-VERDICT ' + (!judged ? 'INCONCLUSIVE' : failed ? 'FAIL' : 'PASS') + ' judged=' + judged + ' failed=' + failed + ' break=' + (BREAK || 'none'));

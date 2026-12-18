@@ -1,0 +1,28 @@
+[
+ {
+  "name": "cp_pgo_landscape",
+  "_why": "bim-compiler prompts/FILM_CIVILWORKS_ERP_LIBERO.md \u00a712.5 (e): the award step of the Civil Works sequel = ProjectGenOrder (AD_Process 164). GardenWorld project 101 Landscape (BP 117, location 112, 1 line: product 132 qty 10 price 60) given a warehouse and a sales price list version (legacy refuses without them, ProjectGenOrder.java:125-130). The project line is pointed at product 123 (on PLV 104) with planned qty 10, price 60, invoiced 0: with its own product 132 (a resource, not on the list) BOTH sides make the order header and NO line (measured: 'Product is not on Price List'), a vacuous line case.",
+  "process": 164,
+  "recordId": 101,
+  "tableId": 203,
+  "preSql": [
+   "UPDATE ad_sequence SET currentnext=1009900 WHERE name='AD_PInstance' AND currentnext<1009900",
+   "UPDATE c_project SET m_warehouse_id=103, m_pricelist_version_id=104, c_paymentterm_id=105, salesrep_id=101 WHERE c_project_id=101",
+   "UPDATE c_projectline SET m_product_id=123, plannedqty=10, plannedprice=60, invoicedqty=0 WHERE c_project_id=101 AND line=10"
+  ],
+  "tables": [
+   "c_order",
+   "c_orderline"
+  ],
+  "alignFromSeed": [
+   {
+    "table": "C_Project",
+    "where": "C_Project_ID=101"
+   },
+   {
+    "table": "C_ProjectLine",
+    "where": "C_Project_ID=101"
+   }
+  ]
+ }
+]

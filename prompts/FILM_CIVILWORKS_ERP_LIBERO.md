@@ -334,6 +334,12 @@ no posting is pressed.
   PILE-PC-350 (BOM), both LFL on the plant. **NEXT (e):** S10 = the Libero bundle in the builder (activate `erp/plugins/libero_manufacturing.mjs` headless, as
   `witness_libero_bundle.js` does) → Project Order (ProjectGenOrder) → Make-to-Order PP_Order for CW-GT-01 (snapshot: BOM + routing) → MRP rows → receipt/issue →
   cost collector; one legacy case per feature on the pilot (bundle 411), a Libero gap reported as `LIBERO-GAP <id>`.
+- **(e) S10 award ✅ session 6:** customer "Project owner (employer)" + Dhaka location; project given warehouse, payment term, sales rep, dates; **ProjectGenOrder (164)
+  → Project Order 60000, DR, 5 lines = the project, total Tk 719,081,675.86** (`§CW-SEQ-VERDICT PASS judged=35`). **Legacy case** `scripts/pilot/scenarios/cp/proc_ProjectGenOrder.json`
+  (GardenWorld project 101 + warehouse 103 + PLV 104, line on product 123): `c_order ins 1/1 MATCH`, `c_orderline ins 1/1 MATCH`, `--off` DIFF. Found on the way: with the
+  line's own product (a resource not on the list) BOTH sides make the header and no line ("Product is not on Price List") — equal, recorded as the vacuous variant.
+  **NEXT (e2):** Libero bundle started in the builder; CW-GT-01 gets a Make-To-Order manufacturing BOM (BOMType O, BOMUse M; the A/A BOM stays for costing);
+  completing the Project Order → Libero MTO creates the MO (createMOMakeTo), BOM + routing snapshot, MRP rows; legacy case on the pilot (bundle 411).
 - **G2 extract** the resource book + the item chapters above, page images at 250 dpi, into a BDT price-list builder with provenance per price.
 - **G3 recipe quantities (consumption per unit) and productivity per day: source not yet found in the SoR files** (the PWD pages give item RATES and
   resource PRICES, not consumption). Look first in ANNEXURE-B and the chapter notes; else YELLOW default by a stated convention (e.g. dry-volume factor for
