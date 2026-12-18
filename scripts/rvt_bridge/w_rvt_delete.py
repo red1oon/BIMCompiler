@@ -5,8 +5,12 @@
 #   variant so a refusal cannot spoil the main file.
 #   D0  identity: rewriting Global/ElemTable with the UNCHANGED payload gives a file whose every stream equals the source (else the payload we hand RvtIO is not what it expects: INCONCLUSIVE)
 #   D1  layout: [u16 class][u32 count][count x 40-byte rows (u64 id at row offset 20, strictly increasing)][tail]: else REFUSE     D2 format gate PASS on the probe file
-#   D3  rvt-rs reads the probe: the id is gone, count - 1, every other element's parameters unchanged     D4 refuse to delete an element another element names as its host / owner (hosted elements would dangle)
-# usage: w_rvt_delete.py SOURCE.rvt ELEMENT_ID OUTDIR [--build-only DST.rvt]     (counts / ids only; OUTDIR outside every repo; the Revit-side result is NOT judged here)
+#   D3  rvt-rs reads the probe: the id is gone, count - 1, every other element's parameters unchanged (+ D6: RvtIO reads its ElemTable one row shorter)     D4 refuse to delete an element another element names as its host / owner (hosted elements would dangle)
+#   §RVT-ONE-APPLY (bim-ootb prompts/RVT_LANE.md, 2026-12-18): this script NO LONGER WRITES the delete. The writer was ported to the instrument (bim-ootb
+#   tools/rvt-vault/src/geom.rs, byte-identical output on the public sample); the write goes through rvt_shipped.apply (rvt-vault --apply-file). Kept here: D0 (the
+#   identity rewrite: a test of the payload round trip, not a delete), D1 / D4 as the expectation, the judge D2 / D3, and D5 = the shipped plan removed the row this
+#   script's own layout read names. --judge EDITED.rvt judges a file written elsewhere (/v1/apply); --red judges the UNEDITED source: D3 must say the element is still there.
+# usage: w_rvt_delete.py SOURCE.rvt ELEMENT_ID OUTDIR [--red] [--judge EDITED.rvt] [--build-only DST.rvt]     (counts / ids only; OUTDIR outside every repo; the Revit-side result is NOT judged here)
 import sys, os, struct, glob, json, shutil, subprocess, importlib.util, re
 here = os.path.dirname(os.path.abspath(__file__))
 def load(n):
@@ -21,10 +25,11 @@ def write(src, dst, payload_file, work, out, tag):
     json.dump({"edits": [], "streams": [{"path": "Global/ElemTable", "payloadFile": payload_file}]}, open(os.path.join(work, tag + ".json"), "w"))
     return MV.nonet([os.path.join(os.path.expanduser("~/.dotnet"), "dotnet"), os.path.join(BIN, "rvtmove.dll"), src, dst, os.path.join(work, tag + ".json")], tag, out)
 def main():
-    argv = sys.argv[1:]; build_dst = None
+    argv = sys.argv[1:]; build_dst = None; judge = None; red = "--red" in argv
     for i_, x_ in enumerate(argv):
         if x_ == "--build-only": build_dst = argv[i_ + 1]
-    a = [x for i_, x in enumerate(argv) if not x.startswith("--") and not (i_ > 0 and argv[i_ - 1] == "--build-only")]
+        if x_ == "--judge": judge = argv[i_ + 1]
+    a = [x for i_, x in enumerate(argv) if not x.startswith("--") and not (i_ > 0 and argv[i_ - 1] in ("--build-only", "--judge"))]
     if len(a) < 3: print("usage: w_rvt_delete.py SOURCE.rvt ELEMENT_ID OUTDIR [--build-only DST]"); return 2
     src0, eid, out = a[0], int(a[1]), a[2]
     if subprocess.run(["git", "-C", out if os.path.isdir(out) else os.path.dirname(out) or ".", "rev-parse", "--show-toplevel"], capture_output=True).returncode == 0: say("§RVT_DEL_REFUSE OUTDIR inside a git repo"); return 3
@@ -52,10 +57,15 @@ def main():
     same_payload = infl(B["Global/ElemTable"]) == d
     say(f"§RVT_DEL_D0 identity rewrite of Global/ElemTable: other_streams_differing={len(diff)} inflated_payload_equal={same_payload}")
     if diff or not same_payload: say("§RVT_DEL_VERDICT INCONCLUSIVE reason=payload_is_not_what_the_writer_round_trips"); return 2
-    k = ids.index(eid); nd = bytearray(d[:6 + k * RL] + d[6 + (k + 1) * RL:]); struct.pack_into("<I", nd, 2, cnt - 1)
-    pf = os.path.join(work, "elemtable_minus_row.bin"); open(pf, "wb").write(nd); dst = os.path.join(work, "deleted.rvt")
-    rc, txt, net = write(src, dst, pf, work, out, "delete"); say(f"§RVT_DEL_WRITE rc={rc} network_syscalls={net} {txt.strip().splitlines()[-1][:150] if txt.strip() else ''}")
-    if rc != 0 or net != 0 or not os.path.exists(dst): say("§RVT_DEL_VERDICT REFUSED reason=writer_refused_or_network"); return 5
+    dst = os.path.join(work, "deleted.rvt"); shipped = None
+    if judge: dst = judge; say(f"§RVT_DEL_SHIPPED mode=judge file={os.path.basename(judge)}")
+    elif red: dst = src; say("§RVT_DEL_SHIPPED mode=red (the UNEDITED source judged as if written: D3 must say the element is still there)")
+    else:   # §RVT-ONE-APPLY: the shipped writer writes
+        SH = load("rvt_shipped"); t_ = SH.target(src, eid, out)
+        rc, res, txt = SH.apply(src, [{"kind": "delete", "target": t_, "expect": {"exists": True, "location_m": None}, "provenance": {"source": "w_rvt_delete.py"}}], dst, work)
+        shipped = (res.get("ops") or [{}])[0]
+        say(f"§RVT_DEL_SHIPPED mode=write rc={rc} status={shipped.get('status')} reason={(shipped.get('reason') or '')[:160]!r} detail={json.dumps(shipped.get('detail'))} output_sha256={(res.get('output_sha256') or '-')[:12]}")
+        if shipped.get("status") != "applied" or not os.path.exists(dst): say("§RVT_DEL_VERDICT REFUSED reason=shipped_writer_refused"); return 5
     if build_dst: shutil.copyfile(dst, build_dst); say(f"§RVT_DEL_BUILT output={os.path.basename(build_dst)} (judged by the caller; EXPERIMENTAL)"); return 0
     g = subprocess.run([sys.executable, "-I", os.path.join(here, "w_rvt_format_gate.py"), dst, os.path.join(out, "gate")], capture_output=True, text=True); gv = re.findall(r"§RVT_GATE_VERDICT (\w+)", g.stdout); say(f"§RVT_DEL_D2 gate={gv[-1] if gv else None}")
     def els_of(f):
@@ -63,7 +73,16 @@ def main():
     E0, E1 = els_of(src), els_of(dst); ok3 = eid in E0 and eid not in E1 and len(E1) == len(E0) - 1 and all(E0[i] == E1[i] for i in E1)
     say(f"§RVT_DEL_D3 element_gone={eid not in E1} count {len(E0)} -> {len(E1)} others_unchanged={all(E0[i] == E1[i] for i in E1)}")
     shutil.rmtree(sd, ignore_errors=True)
-    v = bool(gv and gv[-1] == "PASS" and ok3)
-    say(f"§RVT_DEL_VERDICT {'PASS_AS_PROBE' if v else 'FAIL'} gate={gv[-1] if gv else None} d3={ok3} EXPERIMENTAL COVERS=element_row_removed NOT_COVERED=revit_acceptance,increment_table_counts revit=not_opened")
+    def rvtio_rows(f):   # the second reader: RvtIO's own ElemTable count ("ElemTable: N elements")
+        pr = subprocess.run([os.path.join(here, "rvtio_nonet.sh"), f, "--inspect", str(eid)], capture_output=True, text=True, env=dict(os.environ, RVTIO_NONET_LOG=os.path.join(out, "i.strace")))
+        m_ = re.search(r"ElemTable: (\d+) elements", pr.stdout + pr.stderr); nn = re.findall(r"§RVTIO_NONET .*verdict=(\w+)", pr.stdout + pr.stderr)
+        return int(m_.group(1)) if m_ and nn and nn[-1] == "PASS" else None
+    n0, n1 = rvtio_rows(src), rvtio_rows(dst); ok6 = n0 is not None and n1 == n0 - 1
+    say(f"§RVT_DEL_D6 RvtIO ElemTable {n0} -> {n1} (one row fewer: {ok6})")
+    ok3 = ok3 and ok6
+    ok5 = shipped is None or ((shipped.get("detail") or {}).get("row") == ids.index(eid) and (shipped.get("detail") or {}).get("elemtable_rows") == cnt)
+    if shipped is not None: say(f"§RVT_DEL_D5 shipped plan removed row {(shipped.get('detail') or {}).get('row')} of {(shipped.get('detail') or {}).get('elemtable_rows')}; this script's read: row {ids.index(eid)} of {cnt} -> {ok5}")
+    v = bool(gv and gv[-1] == "PASS" and ok3 and ok5) if not red else (eid in E1 and not ok3)
+    say(f"§RVT_DEL_{'RED' if red else 'VERDICT'} {('PASS_AS_PROBE' if not red else 'PASS') if v else 'FAIL'} gate={gv[-1] if gv else None} d3={ok3} EXPERIMENTAL COVERS=element_row_removed NOT_COVERED=revit_acceptance,increment_table_counts revit=not_opened")
     return 0 if v else 1
 if __name__ == "__main__": sys.exit(main())
