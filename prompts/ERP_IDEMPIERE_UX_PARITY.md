@@ -2147,3 +2147,15 @@ but `scripts/gen_initial_defaults.js` scanned only `org/compiere/model`. It now 
 the three): `model_initial_defaults.js` 182 → 189 tables, strictly additive (ad_workflow, ad_wf_node, ad_wf_nodenext, ad_workflow_access,
 ad_workflowprocessorlog, dd_order, dd_orderline), no existing entry changed.
 
+
+## §CP-WSKERNEL-PRICING — 2026-12-19 · the headless kernel binds the pricing runtime (SPEC before the fix)
+**Defect (measured):** `erp/ws_kernel.js build()` loads `callouts/pricing.js` but never binds the AdCallout runtime DB; the page does (`crud_overlay.js:444`
+`A.bind(_modelQuery(db))`). So model code that prices through the runtime crashes headless: `MOrder.prepareIt → explodeBOM → MOrderLine_setPrice →
+pricing.calculatePL` → "Cannot read properties of null (reading 'prepareStatement')" (Civil Works sequel, `FILM_CIVILWORKS_ERP_LIBERO.md` §12.5 (e2)). A web-service
+doc action on such an order fails the same way.
+**Legacy, measured on the pilot** (oracle makedoc, rolled back; GardenWorld Standard Order, line PBackLeg 50000 qty 3 = a verified NON-stocked BOM; fixture prices on
+PLV 104 inserted then deleted: 50000 20/18/15, 50016 5/4/3, 50002 0.2/0.15/0.1, 50003 0.01/0.008/0.005; DocAction PR): SO **IP**, TotalLines **42.60**; line 10 = description
+"Assembly Back Leg", no product, qty 3, prices 0; line 20 = 50016 qty 6 × 4 = 24; line 30 = 50002 qty 24 × 0.15 = 3.60; line 40 = 50003 qty 1500 × **0.01** (0.008 rounded to the
+list's price precision 2) = 15.00.
+**Fix:** `build()` binds `A.bind(q)` once (as the page). **Witness W-WSK-PRICING (`erp/tests/witness_ws_kernel_pricing.js`):** the measured order through the kernel
+(newRecord saves + processIt PR) == the legacy lines/total; break: no bind → FAIL (the crash).
