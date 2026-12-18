@@ -49,6 +49,7 @@ prompts/FILM_REVIT_LONG_MARCH.md, prompts/FILM_REVIT_REUSE.md.
    NOT on the card until witnessed: phases, family parameters, design options, worksets, views / sheets (queued: RVT_LANE items 9, 12, 13).
 
 ## Status
+- 2026-12-18 evening: **v1 BUILT** (see BUILD RESULT v1 at the end), awaiting the owner's one viewing; the end-card wording is still the brief's DRAFT.
 - 2026-12-18: brief written. Nothing recorded. Prerequisite: the room-outline fix (bim-ootb #4098, sw v2036) LIVE, and the team .rvt
   re-opened so its DB carries outlines (the saved RVT/*.db predates the fix).
 
@@ -59,7 +60,7 @@ Builder `scripts/film_data_first/` (copied from `scripts/film_long_march_p8/`). 
 logs (`facts.py` → `figures.json`); a claim whose verdict is not True is CUT, never narrated.
 **Privacy by construction:** the takes open COPIES / links named `Project model.rvt` (64 MB) and `Large project model.rvt` (1.1 GB) in a scratch
 folder, so the page's own name lines (status, YELLOW note, building list, tab title, `§RVT_OPEN_START name=`) carry only those names.
-`deny.py` builds a private deny-list outside git (`~/.cache/film_data_first/deny.txt`: "jkr", the original file stems and their tokens,
+`deny.py` builds a private deny-list outside git (`~/.cache/film_data_first/deny.txt`: the agency's initials, the original file stems and their tokens,
 `project_metadata` names of both DBs, every storey name, every room name not on the film's pick list); the take logs and the final cut's OCR
 (one frame per second) are checked against it (W-FILM-DATAFIRST-PRIVACY). Room shown: one with a generic function name, picked by the take
 from the file's own list, never voiced by name. No property panel is opened (type-custom parameter names carry the forbidden string).
@@ -91,3 +92,37 @@ from the file's own list, never voiced by name. No property panel is opened (typ
 | 12 | credits + prior art | (no voice) | release NOTICE, THIRD_PARTY_NOTICES, kokoro, keys CC BY 3.0 |
 **Film checks:** HOLDS, K2, DECODE, BLACK, SILENCE, FIT, ASR (a key phrase per voiced beat), PRIVACY (OCR every second against the deny-list +
 every committed file), a contact sheet read once by the builder.
+
+## BUILD RESULT v1 (2026-12-18 evening; scripts + counts-only logs `scripts/film_data_first/`, film NOT in git)
+**Output:** `~/Videos/Data_First_BIM_Concept_EN_v1_2026-12-18.mp4` (2:09, 1920x1080) + `…_phone.mp4` (1280 px, 3.1 MB).
+**Build:** `SMALL=<64 MB .rvt> BIG=<1.1 GB .rvt> bash run_takes.sh A B` (bim-ootb origin/main a9ea62b8c in `/tmp/wt-film-datafirst`, the instrument 0.4.0
+rebuilt offline from that tree; headless GPU under Xvfb, browser lock, nvidia-smi 0.7 GB before each take), then `OO=<that worktree> bash build.sh v1` (CPU: facts →
+prior_art → cues → Kokoro voices → per-turn ASR → cards → compose → film_checks → phone copy). Full take logs stay private (`~/.cache/film_data_first/logs_private`:
+they carry the private files' hash prefixes and room areas); the committed `logs/take_*.excerpt.log` keep counts, timings and verdict lines only.
+**Measured on the takes (every voiced number generated from these, 10 / 10 claim verdicts True, nothing cut):**
+| beat | figure | source line |
+|---|---|---|
+| the file | 61 MB (the app's MB = 1,048,576 bytes, as its Vault dialog prints sizes; the brief's "64 MB" is the decimal size of the same 63,803,392 bytes), Revit 2025 | take A file bytes, `§RVT_OPEN_CONVERT revit=2025` |
+| licence box | shown once, affirmed | `§RVT_AFFIRM state=affirmed shown=true` |
+| tab read | 87.6 s from "I affirm" to the model (reader 55.8 s of it); 8,694 elements | `§TAKE_A_TIME first … machine_s=87.6` |
+| rooms | 67 rooms, 67 outlines; the picked room (a generic office) drawn by its outline, outline/box area 0.76 | `§IMPORT_SPACES_DB spaces=67 outlines=67`, `§ROOM_MARK shape=outline` |
+| reopen (tab) | 26.2 s, the reader not run | `§RVT_CACHE hit … by=tab`, `§TAKE_A_TIME again machine_s=26.2` |
+| big file | 1099 MB → the Vault dialog with the over-limit line; `./rvt-vault` typed (11 keys + return), `§VAULT_LISTEN port=47800`, bound to 127.0.0.1 (tools/rvt-vault/src/main.rs `TcpListener::bind(("127.0.0.1", port))`) | take B dialog text, term record |
+| instrument read | 140.8 s from the page finding the instrument to the model (instrument 131.0 s); 2,098 elements; the DB **99 MB** (`APP.db.export()`, 9 % of the file's bytes) | `§TAKE_B_TIME first machine_s=140.8`, `§TAKE_B_DB` |
+| reopen (instrument) | 9.5 s (voiced "ten") | `§RVT_CACHE hit … by=instrument`, `§TAKE_B_TIME again machine_s=9.5` |
+**Timing rule (found in the first cut, fixed before v1):** a voiced "N seconds" counts machine time only: from the user's LAST answer (the licence box / the page finding
+the instrument / the pick) to the model, minus the time the Merge / New prompt waited for its click (`pauses`, logged per take). The first cut voiced 99 s and 167 s,
+which included the film's own held boxes and the terminal step.
+**Extra-data card (brief's second panel):** all 7 lines kept; rooms and convert-once are re-proved by these takes; the other 5 are the merged witnesses' recorded PASS
+lines found in the bim-ootb docs at a9ea62b8c by `facts.py` (W-NWD-R1 judged=10 fail=0, W-NWD-SUPPLEMENT fail=0, W-RVT-TIMELINER judged=5 fail=0, Marks 6 / 6 read back after
+Revit's re-save, control-table `two_reader_proven`) — **not re-run for this cut**. Not on the card (not witnessed): phases, family parameters, design options, worksets, views / sheets.
+**Film checks (logs/film_checks.log):** HOLDS PASS 15 · K2 PASS (1 typed run, keys −12.9 dBFS, no voice over the typing) · DECODE 0 · BLACK none · SILENCE PASS (one run > 2 s:
+the credits) · FIT PASS 8 · ASR PASS 12 / 12 · NO-MONEY PASS · **PRIVACY PASS** (W-FILM-DATAFIRST-PRIVACY: OCR of all 128 one-second frames against the private deny-list of 30 words
+(`deny.py`: the agency's initials, both private stems + their tokens, both files' rvt-info project fields, the DBs' project names) + a file-hash pattern + every committed
+file: 0 hits) · cards: no overflow / overlap · contact sheet read by the builder.
+**Found and fixed during the build (each logged):** (1) take B froze its picture right after "Install local instrument": the page opens the releases page in a new tab, which
+came to the front in the headless take; the take now stubs `window.open` and logs the URL (`§TAKE_POPUP`), as Part VIII did; (2) the terminal printed the private file's
+SHA-256 prefix (`§VAULT_IDENTITY … sha256=`): masked on screen, `§MASK beat=7 … 1 of 10`, and the privacy check now also looks for a hash; (3) the big model's default view
+and its group frame are dominated by far-off elements: the two holds are shown zoomed and labelled "zoomed in: the building, framed by the Viewer" (crop logged in §CLIP).
+**Open, owner's call:** the end-card wording (the brief's draft: US law, §1201(f), §107, §117) and its voiced line; 61 MB on screen vs "64 MB" in the brief (the app's unit was used
+throughout); the 64 MB model's DB is 285 MB (larger than the file: it carries meshes) — not voiced; only the big file's DB is called lighter.
