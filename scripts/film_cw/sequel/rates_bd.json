@@ -269,7 +269,9 @@
     "MAT-CHIPS": 3,
     "MAT-ROD": 21
    },
-   "planning_horizon_days": 400
+   "planning_horizon_days": 400,
+   "pile_rigs_plan": 14,
+   "_pile_rigs_plan": "YELLOW (sessions 12-13, §14.7-14.8, owner: 'Shift start' + 'Keep end, add rig'): the PLAN run (--plan) works the SMALLEST rig count whose whole lead chain falls on or after the award with the promise kept. Measured: 13 rigs (156 a week, 49 orders) still wants the rod ordered 2026-12-11, 7 days before the award; 14 rigs x 2 piles = 28 a day, 168 a week -> 46 weekly orders, week 1 promised 2027-02-13, rod ordered by 2027-01-01. The one-order baseline keeps pile_rigs = 12."
   }
  },
  "recipes": {

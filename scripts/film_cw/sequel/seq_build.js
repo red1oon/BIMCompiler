@@ -7,7 +7,7 @@
 // THE ISSUE it proves or disproves: does the chain resource price -> standard cost -> recipe (BOM) -> Rollup BOM Cost give each recipe item the unit
 //   cost computed by hand from the same data (§12.5 hand values), with no number typed in?
 // Usage: node seq_build.js <out.db> [--break=noLeafCost|oneRun]      (OOTB=<bim-ootb checkout>, default ~/bim-ootb)
-//        node seq_build.js <out.db> --plan [--break=noPlan]            §14.4: S13 the job PLANNED (material plan + capacity plan) instead of S12's one order; Witness: W-CW-SEQ-MRP
+//        node seq_build.js <out.db> --plan [--break=noPlan|oneRig]            §14.4: S13 the job PLANNED (material plan + capacity plan) instead of S12's one order; Witness: W-CW-SEQ-MRP
 'use strict';
 const fs = require('fs'), path = require('path');
 const OOTB = process.env.OOTB || path.join(process.env.HOME, 'bim-ootb'), ERP = path.join(OOTB, 'erp');
@@ -23,6 +23,8 @@ const args = process.argv.slice(2), PLAN = args.includes('--plan'), OUT = args.f
 const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'rates_bd.json'), 'utf8'));
 const HAND = { 'CON-124': 11517.3524, 'REB-60': 94.0000, 'PILE-PC-350': 32724.6749, 'CW-GT-01': 36824.6749, 'CW-EW-01': 157.3000, 'CW-ST-CONC': 18896.3524 };   // §12.5, by hand (g4_check.py)
 const BDT = 322, BD = 127;
+// §14.7: the PLAN run works the planning rig count (14, YELLOW) from the start - crews, routing and day rates follow it; --break=oneRig leaves 12 and the 156-a-week / 49-order claims must fail
+const RIGS_PLAN = DATA.conventions.planning.pile_rigs_plan, RIGS = PLAN && BREAK !== 'oneRig' ? RIGS_PLAN : DATA.conventions.pile_rigs;
 
 (async function main() {
   if (!OUT) { say('usage: node seq_build.js <out.db> [--break=noLeafCost|oneRun]'); process.exit(2); }
@@ -219,7 +221,7 @@ const BDT = 322, BD = 127;
   //    node, Manufacturing → no AD_Table, role access granted, AD_WF_Node.Duration is an INTEGER in DurationUnit → hours here ──
   const RIG = Number(k.one('SELECT s_resource_id id FROM s_resource WHERE ad_client_id=? AND value=?', [CL, WORKCENTRE]).id);
   const SITE = Number(k.one("SELECT s_resource_id id FROM s_resource WHERE ad_client_id=? AND value='CW-SITE'", [CL]).id);
-  const ROUTE = { setupH: 1, drivingH: 1, perCycle: DATA.conventions.pile_rigs * DATA.conventions.piles_driven_per_rig_day };
+  const ROUTE = { setupH: 1, drivingH: 1, perCycle: RIGS * DATA.conventions.piles_driven_per_rig_day };
   // ── §12.5 (f), owner 2026-12-19 "Routing carries them": labour + plant are costed by the ROUTING (Activity Control), not issued from the works-order BOM (legacy MPPOrder.java:1597
   //    books an un-issued resource line as usage variance on Close). One CREW per routing step = a work centre whose day rate = UnitsCycles x sum(recipe resource line qty x its standard
   //    cost): the recipe's own resources for one cycle, nothing new. Crew sizes come from the driving rate (24 piles/day): mixers = ceil(24 x 1.7318 / 10), rod-binders = ceil(24 x 135.946 / 100).
@@ -229,7 +231,7 @@ const BDT = 322, BD = 127;
   const lineOf = (c, child) => RCP(c).lines.find((ln) => ln[0] === child)[1];
   const PER_DAY = ROUTE.perCycle, MIXERS = Math.ceil(PER_DAY * lineOf('PILE-PC-350', 'CON-124') / C.mixer_output_m3_per_day), BINDERS = Math.ceil(PER_DAY * lineOf('PILE-PC-350', 'REB-60') / C.rodbinder_kg_per_day);
   const CREWS = [
-    { v: 'WC-PILING', recipe: 'CW-GT-01', per: PER_DAY, n: 'Piling crew (' + C.pile_rigs + ' rigs)' },
+    { v: 'WC-PILING', recipe: 'CW-GT-01', per: PER_DAY, n: 'Piling crew (' + RIGS + ' rigs)' },
     { v: 'WC-BATCHING', recipe: 'CON-124', per: MIXERS * C.mixer_output_m3_per_day, n: 'Batching crew (' + MIXERS + ' mixers)' },
     { v: 'WC-RODBINDING', recipe: 'REB-60', per: BINDERS * C.rodbinder_kg_per_day, n: 'Rod-binding crew (' + BINDERS + ' rod-binders)' },
     { v: 'WC-CASTING', recipe: 'PILE-PC-350', per: PER_DAY, n: 'Casting yard (' + PER_DAY + ' piles a day)' }];   // YELLOW: casting keeps pace with driving; the recipe names no casting resource -> rate 0
@@ -261,7 +263,7 @@ const BDT = 322, BD = 127;
   const PILECREW = CREWS[0].res;   // DurationUnit Day (the recipe's rig-day; no time slot - LG12): mobilisation 1 day (YELLOW; PWD 09.14 prices it, gives no time), driving 1 day per cycle of rigs x 2 piles
   step('S9a', (trx) => {
     const w = ML.newRecord(trx, 'ad_workflow', { ad_client_id: CL, ad_org_id: 0, value: 'CW-GT-01', name: 'Driven piles 350 mm, 18 m (routing)', workflowtype: 'M', accesslevel: '3', entitytype: 'U', author: 'Civil Works', durationunit: 'D', s_resource_id: PILECREW,
-      description: 'Mobilisation (setup ' + ROUTE.setupH + ' day) then driving ' + ROUTE.drivingH + ' day per cycle of ' + ROUTE.perCycle + ' piles (' + DATA.conventions.pile_rigs + ' rigs x ' + DATA.conventions.piles_driven_per_rig_day + ' piles per rig-day)' }).saveEx();
+      description: 'Mobilisation (setup ' + ROUTE.setupH + ' day) then driving ' + ROUTE.drivingH + ' day per cycle of ' + ROUTE.perCycle + ' piles (' + RIGS + ' rigs x ' + DATA.conventions.piles_driven_per_rig_day + ' piles per rig-day)' }).saveEx();
     const n1 = ML.newRecord(trx, 'ad_wf_node', { ad_client_id: CL, ad_org_id: 0, ad_workflow_id: w.id(), value: '10', name: 'Mobilisation', action: 'Z', entitytype: 'U', s_resource_id: PILECREW, setuptime: ROUTE.setupH, duration: 0, unitscycles: 1 }).saveEx();
     const n2 = ML.newRecord(trx, 'ad_wf_node', { ad_client_id: CL, ad_org_id: 0, ad_workflow_id: w.id(), value: '20', name: 'Driving', action: 'Z', entitytype: 'U', s_resource_id: PILECREW, duration: ROUTE.drivingH, unitscycles: ROUTE.perCycle }).saveEx();
     ML.newRecord(trx, 'ad_wf_nodenext', { ad_client_id: CL, ad_org_id: 0, ad_wf_node_id: n1.id(), ad_wf_next_id: n2.id(), entitytype: 'U' }).saveEx();
@@ -413,17 +415,28 @@ const BDT = 322, BD = 127;
     db.run("UPDATE ad_process SET classname='org.libero.process.MRP' WHERE ad_process_id=53016"); db.run("UPDATE ad_process SET classname='org.libero.process.CRP' WHERE ad_process_id=53020");   // labelled: a headless host applies no Pack In; = what the bundle's 2Pack writes
     say('§CW-SEQ-S13 c vendor current for ' + JSON.stringify(MATS.map((v) => [v, LEAD[v]])) + ' (lead days, YELLOW) policy POQ ' + P.material_order_period_days + ' horizon=' + P.planning_horizon_days + ' crew capacity=1 crew-day');
     // S13b the weekly driving orders, made in the Manufacturing Order window and completed
+    // §14.7 (owner: the weekly orders carry driving only, mobilisation once): a second routing 'Driving (weekly)' = the Driving step alone. A works order carries its OWN routing
+    //   (PP_Order.AD_Workflow_ID: MPPOrder.java:101 + :1059 read the order's; MRP.java:1135 copies Product Planning's only onto PLANNED orders), so the planner picks it on the order.
+    //   Week 1 keeps the full routing: the job mobilises once, on its first order.
+    step('S13b-wf', (trx) => {
+      const w = ML.newRecord(trx, 'ad_workflow', { ad_client_id: CL, ad_org_id: 0, value: 'CW-GT-01-WK', name: 'Driving (weekly)', workflowtype: 'M', accesslevel: '3', entitytype: 'U', author: 'Civil Works', durationunit: 'D', s_resource_id: PILECREW,
+        description: 'Driving ' + ROUTE.drivingH + ' day per cycle of ' + ROUTE.perCycle + ' piles; no mobilisation (the job mobilises once, on the first order)' }).saveEx();
+      ML.newRecord(trx, 'ad_wf_node', { ad_client_id: CL, ad_org_id: 0, ad_workflow_id: w.id(), value: '10', name: 'Driving', action: 'Z', entitytype: 'U', s_resource_id: PILECREW, duration: ROUTE.drivingH, unitscycles: ROUTE.perCycle }).saveEx();
+    });
+    const WFW = Number(k.one("SELECT ad_workflow_id id FROM ad_workflow WHERE ad_client_id=? AND value='CW-GT-01-WK'", [CL]).id);
+    step('S13b-wf2', (trx) => { ML.saveEx(trx, 'ad_workflow', trx.get('ad_workflow', WFW), { ad_wf_node_id: Number(k.one('SELECT ad_wf_node_id id FROM ad_wf_node WHERE ad_workflow_id=?', [WFW]).id) }); });
+    say('§CW-SEQ-S13 b weekly routing ' + JSON.stringify(k.one('SELECT value v, isvalid ok, durationunit du FROM ad_workflow WHERE ad_workflow_id=?', [WFW])) + ' nodes=' + JSON.stringify(k.q('SELECT name n, setuptime st, duration d, unitscycles uc FROM ad_wf_node WHERE ad_workflow_id=?', [WFW])) + ' rigs=' + RIGS + ' (plan convention ' + RIGS_PLAN + ')');
     const plGT = k.one('SELECT * FROM pp_product_planning WHERE m_product_id=?', [PID['CW-GT-01']]), uGT = Number(k.one('SELECT c_uom_id u FROM m_product WHERE m_product_id=?', [PID['CW-GT-01']]).u);
     let coBad = 0;
     QW.forEach((q) => {
-      step('S13b-' + q.w, (trx) => { mk(trx, 'pp_order', { ad_org_id: OG, line: 10, m_product_id: PID['CW-GT-01'], pp_product_bom_id: plGT.pp_product_bom_id, ad_workflow_id: plGT.ad_workflow_id, s_resource_id: plGT.s_resource_id, m_warehouse_id: plGT.m_warehouse_id, c_uom_id: uGT,
+      step('S13b-' + q.w, (trx) => { mk(trx, 'pp_order', { ad_org_id: OG, line: 10, m_product_id: PID['CW-GT-01'], pp_product_bom_id: plGT.pp_product_bom_id, ad_workflow_id: q.w === 1 ? plGT.ad_workflow_id : WFW, s_resource_id: plGT.s_resource_id, m_warehouse_id: plGT.m_warehouse_id, c_uom_id: uGT,
         qtyentered: q.qty, qtyordered: q.qty, dateordered: MO.dateordered, datestartschedule: MO.dateordered, datepromised: q.promised + ' 23:59:59', datefinishschedule: q.promised + ' 23:59:59', c_doctype_id: MOP, c_doctypetarget_id: MOP, docstatus: 'DR', docaction: 'CO', priorityrule: '5',
         description: 'Driving week ' + q.w + ' of ' + weeks + ' for Order ' + ORD.documentno }); });
       q.id = Number(k.one('SELECT pp_order_id id FROM pp_order WHERE ad_client_id=? AND m_product_id=? ORDER BY pp_order_id DESC LIMIT 1', [CL, PID['CW-GT-01']]).id);
       const r = k.inTrx(S, { ws: 'cw-seq-s13-co-' + q.w }, (trx) => { const x = ML.runWorkflow(trx, 'pp_order', q.id, 'CO'); return { ok: !!x && x.ok !== false, error: x && (x.msg || x.error) }; });
       if (!r.ok) { coBad++; if (coBad < 3) { say('§CW-SEQ-S13 b week ' + q.w + ' complete FAILED ' + r.error); r.log.filter((l) => /§|ERR/.test(l)).slice(0, 8).forEach((l) => say('    ' + String(l).slice(0, 240))); } }
     });
-    const drvRows = () => k.q("SELECT pp_order_id id, documentno no, docstatus s, qtyordered q, datepromised p, datestartschedule ds, datefinishschedule df FROM pp_order WHERE ad_client_id=? AND m_product_id=? AND docstatus NOT IN ('VO','DR') ORDER BY datepromised", [CL, PID['CW-GT-01']]);
+    const drvRows = () => k.q("SELECT pp_order_id id, documentno no, docstatus s, ad_workflow_id wf, qtyordered q, datepromised p, datestartschedule ds, datefinishschedule df FROM pp_order WHERE ad_client_id=? AND m_product_id=? AND docstatus NOT IN ('VO','DR') ORDER BY datepromised", [CL, PID['CW-GT-01']]);
     say('§CW-SEQ-S13 b driving orders=' + drvRows().length + ' failed=' + coBad + ' sum=' + drvRows().reduce((a, o) => a + Number(o.q), 0) + ' per week=' + perWeek + ' first promised=' + QW[0].promised + ' last=' + QW[weeks - 1].promised + ' (order promise ' + promise + ')');
     // S13d the two processes
     const runP = (id, params) => { const r = k.inTrx(S, { ws: 'cw-seq-s13-proc-' + id }, (trx) => { const tx = AP.runInTrx(trx, id, { tableId: 0, recordId: 0, params }); return { ok: !!tx.ok, summary: tx.summary, error: tx.ok ? null : (tx.summary || tx.error) }; });
@@ -456,7 +469,7 @@ const BDT = 322, BD = 127;
     say('§CW-SEQ-S13 d driving week 1 ' + JSON.stringify(d2[0] && [d2[0].no, d2[0].q, d2[0].ds, d2[0].df]) + ' week ' + weeks + ' ' + JSON.stringify(d2[weeks - 1] && [d2[weeks - 1].no, d2[weeks - 1].q, d2[weeks - 1].ds, d2[weeks - 1].df]));
     ['PILE-PC-350', 'CON-124', 'REB-60'].forEach((c) => { const x = PL1[c][0]; if (x) say('§CW-SEQ-S13 d after capacity plan ' + c + ' first order ' + x.no + ' qty=' + x.q + ' ' + x.ds + ' .. ' + x.df + ' (planned due ' + d10(PL0[c][0].p) + ')'); });
     const LOW = k.q('SELECT value v, lowlevel l FROM m_product WHERE ad_client_id=? AND value IN (?,?,?,?,?,?,?,?) ORDER BY lowlevel, value', [CL, 'CW-GT-01', 'PILE-PC-350', 'CON-124', 'REB-60', 'MAT-CEMENT', 'MAT-SAND', 'MAT-CHIPS', 'MAT-ROD']).map((x) => [x.v, Number(x.l)]);
-    S13 = { NOTEREF, LOW, QW, VO, moAfter, mrpLeft, coBad, DRV1, DRV2: d2, PL0, PL1, REQ, NOTES, LOAD, crp1, crp2, mrpRun, LEAD, MATS, weeks, perWeek, n, lastSat, d10, dAdd };
+    S13 = { promise, WFW, WF, award: d10(ORD.dateordered), NOTEREF, LOW, QW, VO, moAfter, mrpLeft, coBad, DRV1, DRV2: d2, PL0, PL1, REQ, NOTES, LOAD, crp1, crp2, mrpRun, LEAD, MATS, weeks, perWeek, n, lastSat, d10, dAdd };
     } else {
     const MOCAST = makeMO('PILE-PC-350', reqOf(MO.pp_order_id, 'PILE-PC-350'), MO);
     const MOCON = makeMO('CON-124', reqOf(MOCAST.pp_order_id, 'CON-124'), MOCAST);
@@ -614,37 +627,46 @@ const BDT = 322, BD = 127;
       //   :519-545 detaches the SALES row instead of the supply row, whose Qty-0 row then goes with the deletes :571-582 (from the source; the legacy case on this shape is §14 step 2)
       chk('void', X.VO.ok && X.moAfter.s === 'VO' && X.mrpLeft.every((m) => m.mo == null) && X.mrpLeft.filter((m) => m.o === 'SOO').length === 5 && X.mrpLeft.length === 5, 'status=' + X.moAfter.s + ' mrp left=' + JSON.stringify(X.mrpLeft.map((m) => [m.o, m.t, m.q, m.mo])));
       chk('low-levels', JSON.stringify(X.LOW) === JSON.stringify([['CW-GT-01', 0], ['PILE-PC-350', 1], ['CON-124', 2], ['REB-60', 2], ['MAT-CEMENT', 3], ['MAT-CHIPS', 3], ['MAT-ROD', 3], ['MAT-SAND', 3]]), JSON.stringify(X.LOW));
+      // §14.7/§14.8 by hand from the PLANNING rig count (not from the run): week = rigs x 2 piles x 6 days; orders = ceil(7,575 / week); week 1 on the full routing, the rest driving only
+      const HW = RIGS_PLAN * C.piles_driven_per_rig_day * C.planning.driving_days_per_week, HN = Math.ceil(X.n / HW), HL = X.n - HW * (HN - 1), HD = RIGS_PLAN * C.piles_driven_per_rig_day;
+      chk('plan-rigs', X.perWeek === HW && X.weeks === HN && q[q.length - 1] === HL, 'weekly=' + X.perWeek + '/' + HW + ' orders=' + X.weeks + '/' + HN + ' last=' + q[q.length - 1] + '/' + HL + ' (' + RIGS_PLAN + ' rigs x ' + C.piles_driven_per_rig_day + ' x ' + C.planning.driving_days_per_week + ')');
+      chk('weekly-routing', X.WFW !== X.WF && X.DRV2.length > 1 && X.DRV2.every((o, i) => Number(o.wf) === (i === 0 ? X.WF : X.WFW)), 'week 1 routing=' + (X.DRV2[0] && X.DRV2[0].wf) + ' (full ' + X.WF + ') weeks 2..' + X.weeks + ' on driving-only ' + X.WFW + ': ' + X.DRV2.filter((o, i) => i > 0 && Number(o.wf) === X.WFW).length + '/' + (X.weeks - 1));
       chk('driving-programme', X.coBad === 0 && X.DRV2.length === X.weeks && near(sum(X.DRV2.map((o) => Number(o.q))), X.n) && X.DRV2.every((o, i) => Number(o.q) === q[i] && d10(o.p) === X.QW[i].promised && new Date(d10(o.p) + 'T00:00:00Z').getUTCDay() === 6) && X.QW[X.weeks - 1].promised === X.lastSat,
         'orders=' + X.DRV2.length + '/' + X.weeks + ' sum=' + sum(X.DRV2.map((o) => Number(o.q))) + '/' + X.n + ' weekly=' + X.perWeek + ' last=' + q[q.length - 1]);
       // LG25 (bim-ootb LIBERO_MRP_SPEC §LG25): the plan is time-phased. A component is due the day its parent STARTS; a planned order starts its routing duration before it is due,
-      //   walked back over the crews' Monday-Saturday week, whole days. By hand, for a full week of 144 piles (weeks 1-52):
-      //     casting   144 / 24 a day = 6 days, ending the night the driving order starts (a Friday) -> Sat, Mon..Fri = 7 calendar days back
-      //     concrete  ceil(249.379 / 50 a day) = 5 days, due at 00:00 of a Friday (that day gives nothing) -> Thu, Wed, Tue, Mon, Sat = 6 calendar days back
-      //     rebar     ceil(19,576.22 / 3,300 a day) = 6 days, same due -> Thu, Wed, Tue, Mon, Sat, Fri = 7 calendar days back
-      //   Week 53 (87 piles) is judged on the relations only (due = the parent's start, start before due).
-      const LEADH = { 'PILE-PC-350': 7, 'CON-124': 6, 'REB-60': 7 }, full = (i) => i < X.weeks - 1;
+      //   walked back over the crews' Monday-Saturday week, whole days. By hand, for a full week of 168 piles (14 rigs; 13 rigs / 156 give the same day counts):
+      //     driving   week 1: 168 / 28 = 6 days + 1 mobilisation, back from its Saturday -> starts the Friday night 8 days before; later weeks 6 days -> the Saturday night before
+      //     casting   168 / 28 a day = 6 days, ending the night the driving order starts -> 6 working days span one Sunday = 7 calendar days back
+      //     concrete  ceil(290.942 / 50 a day) = 6 days, due at 00:00 (that day gives nothing) -> 7 calendar days back
+      //     rebar     ceil(22,838.93 / 3,900 a day) = 6 days, same due -> 7 calendar days back
+      //   The last, short week is judged on the relations only (due = the parent's start, start before due).
+      const LEADH = { 'PILE-PC-350': 7, 'CON-124': 7, 'REB-60': 7 }, full = (i) => i < X.weeks - 1;
       const starts = X.DRV1.map((o) => d10(o.ds)), cast = X.PL0['PILE-PC-350'], pc = X.PL0['CON-124'], pr = X.PL0['REB-60'];
       const phased = (rows, dueDays, code) => rows.length === X.weeks && rows.every((o, i) => d10(o.p) === dueDays[i] && d10(o.ds) < d10(o.p) && (!full(i) || d10(o.ds) === X.dAdd(d10(o.p), -LEADH[code])));
       chk('casting-plan', cast.every((o, i) => Number(o.q) === q[i]) && phased(cast, starts, 'PILE-PC-350'), 'orders=' + cast.length + '/' + X.weeks + ' sum=' + sum(cast.map((o) => Number(o.q))) + '/' + X.n + ' week 1: due=' + (cast[0] && d10(cast[0].p)) + ' (driving starts ' + starts[0] + ') start=' + (cast[0] && d10(cast[0].ds)) + ' = due - ' + LEADH['PILE-PC-350']);
       const castStart = cast.map((o) => d10(o.ds));
       chk('concrete-plan', near(sum(pc.map((o) => Number(o.q))), sum(con), 1e-6) && pc.every((o, i) => near(Number(o.q), con[i], 1e-9)) && phased(pc, castStart, 'CON-124'), 'orders=' + pc.length + ' sum=' + rd(sum(pc.map((o) => Number(o.q))), 3) + '/' + rd(sum(con), 3) + ' week 1: due=' + (pc[0] && d10(pc[0].p)) + ' (casting starts ' + castStart[0] + ') start=' + (pc[0] && d10(pc[0].ds)) + ' = due - ' + LEADH['CON-124']);
       chk('rebar-plan', near(sum(pr.map((o) => Number(o.q))), sum(reb), 1e-6) && pr.every((o, i) => near(Number(o.q), reb[i], 1e-9)) && phased(pr, castStart, 'REB-60'), 'orders=' + pr.length + ' sum=' + rd(sum(pr.map((o) => Number(o.q))), 2) + '/' + rd(sum(reb), 2) + ' week 1: due=' + (pr[0] && d10(pr[0].p)) + ' start=' + (pr[0] && d10(pr[0].ds)) + ' = due - ' + LEADH['REB-60']);
-      chk('driven-piles-covered', X.PL0['CW-GT-01'].length === 0, 'planned driving orders=' + X.PL0['CW-GT-01'].length + ' (the 53 weekly orders cover the Project Order)');
+      chk('driven-piles-covered', X.PL0['CW-GT-01'].length === 0, 'planned driving orders=' + X.PL0['CW-GT-01'].length + ' (the ' + X.weeks + ' weekly orders cover the Project Order)');
       const H = { 'MAT-CEMENT': con.map((v) => rd(v * 6.336, 2)), 'MAT-SAND': con.map((v) => rd(v * 0.44, 3)), 'MAT-CHIPS': con.map((v) => rd(v * 0.88, 3)), 'MAT-ROD': reb.map((v) => rd(v / (1 - 0.05), 2)) };
       const due = { 'MAT-CEMENT': pc, 'MAT-SAND': pc, 'MAT-CHIPS': pc, 'MAT-ROD': pr };   // a material is needed the day its (planned) works order STARTS, and bought its lead time earlier
       X.MATS.forEach((v) => { const rq = X.REQ.filter((x) => x.v === v), want = due[v].map((o) => X.dAdd(d10(o.ds), -X.LEAD[v]));
         chk('requisitions ' + v, rq.length === X.weeks && rq.every((x, i) => near(Number(x.q), H[v][i], 1e-9) && d10(x.d) === want[i] && x.s === 'DR'), 'n=' + rq.length + '/' + X.weeks + ' sum=' + rd(sum(rq.map((x) => Number(x.q))), 3) + '/' + rd(sum(H[v]), 3) + ' first required=' + (rq[0] && d10(rq[0].d)) + '/' + want[0] + ' (works order starts ' + d10(due[v][0].ds) + ', lead ' + X.LEAD[v] + ' d)'); });
-      // the promise as typed cannot be met from the run day: week 1's driving starts on it, so everything beneath is already late - the plan says so on every item of the chain
-      const late = X.NOTEREF.filter((x) => x.code === 'MRP-150').map((x) => String(x.ref).split(' ')[0]).sort();
-      chk('past-due-said', JSON.stringify(late) === JSON.stringify(['CON-124', 'MAT-CEMENT', 'MAT-CHIPS', 'MAT-ROD', 'MAT-SAND', 'PILE-PC-350', 'REB-60']), 'MRP-150 on ' + JSON.stringify(X.NOTEREF.filter((x) => x.code === 'MRP-150').map((x) => [String(x.ref).split(' ')[0], x.c])));
+      // W-CW-SEQ-START (§14.7 item 4): with the start shifted, the whole chain falls on or after the award. Libero says Past Due only for a DEMAND dated before today (MRP.java:484);
+      //   a requisition whose order-by date is already gone raises nothing upstream, so the dates are judged here, each one, and the offenders named
+      const firstOf = (rows, f) => rows.map(f).filter(Boolean).sort()[0], late = X.NOTEREF.filter((x) => x.code === 'MRP-150').map((x) => [String(x.ref).split(' ')[0], x.c]);
+      const firsts = [['driving', firstOf(X.DRV2, (o) => d10(o.ds))], ['PILE-PC-350', firstOf(cast, (o) => d10(o.ds))], ['CON-124', firstOf(pc, (o) => d10(o.ds))], ['REB-60', firstOf(pr, (o) => d10(o.ds))]].concat(X.MATS.map((v) => [v + ' order-by', firstOf(X.REQ.filter((x) => x.v === v), (x) => d10(x.d))]));
+      const early = firsts.filter((f) => !f[1] || f[1] < X.award);
+      chk('start-after-award', !!X.award && late.length === 0 && early.length === 0 && firsts.length === 4 + X.MATS.length, 'award=' + X.award + ' first dates=' + JSON.stringify(firsts) + ' before the award=' + JSON.stringify(early) + ' Past Due notices (MRP-150)=' + JSON.stringify(late));
       chk('capacity-plan', X.crp1.ok && X.crp2.ok && X.DRV2.every((o) => d10(o.df) === d10(o.p) && d10(o.ds) < d10(o.df)) && ['PILE-PC-350', 'CON-124', 'REB-60'].every((c) => X.PL1[c].length === X.weeks && X.PL1[c].every((o) => o.ds != null && String(o.ds) <= String(o.df))),
         'crp1="' + X.crp1.summary + '" crp2="' + X.crp2.summary + '"');
       const pil = X.LOAD.find((l) => l.v === 'WC-PILING');
-      // by hand: an order takes ceil(q / 24) driving days + 1 mobilisation day, walked back from its Saturday over Monday-Saturday; with 7 days it reaches the Saturday before = the last driving day of the previous order
-      const need = q.map((v) => Math.ceil(v / 24) + 1), over = need.filter((d, i) => i > 0 && d > 6).length, crewDays = sum(need);
-      chk('piling-crew-load', !!pil && pil.capacity === 1 && pil.peak === 2 && pil.overloaded === over && near(pil.crewDays, crewDays, 0.011), JSON.stringify(pil) + ' hand: crew-days=' + crewDays + ' overloaded days=' + over + ' (each at 2 crew-days against 1)');
-      say('§CW-SEQ-S13 FINDING mobilisation repeats on every weekly order: ' + X.weeks + ' mobilisation days against 1 in the one-order run (S12) = ' + (X.weeks - 1) + ' extra piling crew-days x 98,400 = ' + ((X.weeks - 1) * 98400) + '; the load data shows ' + (pil && pil.overloaded) + ' overloaded days (the last, short week does not reach back)');
-      say('§CW-SEQ-S13 FINDING time-phased (LG25): week 1 drives from ' + starts[0] + ', its piles are cast from ' + castStart[0] + ', concrete batched from ' + d10(pc[0].ds) + ', rod cut from ' + d10(pr[0].ds) + '; cement is wanted ' + X.dAdd(d10(pc[0].ds), -X.LEAD['MAT-CEMENT']) + ' and rod ' + X.dAdd(d10(pr[0].ds), -X.LEAD['MAT-ROD']) + ' - before the order was even awarded (2026-12-18): the plan raises Past Due on the whole chain. Upstream Libero dated all of it on the driving week\'s Saturday and raised nothing');
+      // by hand: an order takes ceil(q / (rigs x 2)) driving days; week 1 alone adds the 1 mobilisation day. No order reaches into the week before: the crew is never asked twice a day
+      const need = q.map((v, i) => Math.ceil(v / HD) + (i === 0 ? 1 : 0)), crewDays = sum(need);
+      chk('piling-crew-load', !!pil && pil.capacity === 1 && pil.peak === 1 && pil.overloaded === 0 && near(pil.crewDays, crewDays, 0.011), JSON.stringify(pil) + ' hand: crew-days=' + crewDays + ' (driving ' + (crewDays - 1) + ' + mobilisation 1) overloaded days=0');
+      say('§CW-SEQ-S13 FINDING mobilisation once: week 1 runs the full routing (mobilisation 1 day + driving), weeks 2-' + X.weeks + ' the driving-only routing picked on the order; piling crew ' + (pil && pil.crewDays) + ' crew-days, ' + (pil && pil.overloaded) + ' overloaded days (the 12-rig programme of 53 orders on one routing: 369 crew-days, 51 days at 2 against 1, §14.5)');
+      say('§CW-SEQ-S13 FINDING time-phased, start shifted: awarded ' + X.award + '; rod ordered by ' + firstOf(X.REQ.filter((x) => x.v === 'MAT-ROD'), (x) => d10(x.d)) + ', cement by ' + firstOf(X.REQ.filter((x) => x.v === 'MAT-CEMENT'), (x) => d10(x.d)) + ', rod cut from ' + d10(pr[0].ds) + ', concrete batched from ' + d10(pc[0].ds) + ', piles cast from ' + castStart[0] + ', week 1 drives from ' + starts[0] + ', the last week ends ' + X.QW[X.weeks - 1].promised + ' (promise ' + d10(X.promise) + ')');
+      say('§CW-SEQ-S13 FINDING upstream trait (source, MRP.java:484): Past Due is raised for a demand dated before today only; an order-by date already gone raises no notice - with 13 rigs the rod was to be ordered 7 days before the award and the plan said nothing (measured, build/erp/logs_cw_plan13/run1.log)');
       say('§CW-SEQ-S13 FINDING low levels follow the order the BOMs were typed in (no cascade): with the works-order BOMs entered bottom-up the materials sat on level 2 beside concrete and rebar and the plan wrote 0 requisitions (LG26, kernel = legacy; entered top-down here)');
     }
   }
