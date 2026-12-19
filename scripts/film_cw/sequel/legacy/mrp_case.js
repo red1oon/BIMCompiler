@@ -18,7 +18,8 @@ const ymd = (d) => d.toISOString().slice(0, 10);
 async function waitPilot() { for (let i = 0; i < 90; i++) { try { await sql('SELECT 1 AS x'); return true; } catch (e) { await new Promise((r) => setTimeout(r, 5000)); } } return false; }
 (async function main() {
   const today = new Date(), D = new Date(today.getTime() + (REQ.promiseDays || 0) * 86400000);
-  const sub = (s) => s.replace(/\{TODAY\}/g, ymd(today) + ' 00:00:00').replace(/\{D\}/g, ymd(D) + ' 00:00:00');
+  const off = (b, n) => ymd(new Date(b.getTime() + Number(n || 0) * 86400000)) + ' 00:00:00';   // {D+n} / {TODAY-n}: a day offset from the promise day / the run day
+  const sub = (s) => s.replace(/\{TODAY([+-]\d+)?\}/g, (m, n) => off(today, n)).replace(/\{D([+-]\d+)?\}/g, (m, n) => off(D, n));
   const take = cp.execFileSync('sh', [SNAP, 'take'], { encoding: 'utf8' }); say(take.trim());
   const dump = (take.match(/§SNAPSHOT take (\S+)/) || [])[1]; if (!dump || !/verify OK/.test(take)) { say('§MRPCASE-VERDICT INCONCLUSIVE snapshot failed - nothing run'); process.exit(2); }
   let reply = { req: path.basename(REQF), today: ymd(today), promised: ymd(D), dump };
@@ -39,6 +40,8 @@ async function waitPilot() { for (let i = 0; i < 90; i++) { try { await sql('SEL
       const t1 = Date.now(), r = st.process ? await oracle(Object.assign({ op: 'process', ctx: Object.assign({ date: ymd(today) }, REQ.ctx) }, st.process)) : { ok: true, summary: 'read only' }, rows = {};
       say('§MRPCASE-STEP ' + st.name + ' ok=' + r.ok + ' ms=' + (Date.now() - t1) + ' summary=' + JSON.stringify(r.summary || r.error || r).slice(0, 400));
       for (const [k, q] of Object.entries(REQ.stepQueries || {})) { rows[k] = await sql(q); say('§MRPCASE-STEPROWS ' + st.name + ' ' + k + ' n=' + rows[k].length); }
+      (rows.m_requisition || []).forEach((q) => say('§MRPCASE-STEP-REQ ' + st.name + ' ' + q.documentno + ' ' + q.docstatus + ' required=' + q.daterequired + ' prod=' + q.m_product_id + ' qty=' + q.qty + ' price=' + q.priceactual));
+      (rows.ad_note || []).forEach((n) => say('§MRPCASE-STEP-NOTE ' + st.name + ' ' + n.code + ' rec=' + n.record_id + ' ref=' + n.reference + ' | ' + String(n.textmsg).replace(/\s+/g, ' ').slice(-70)));
       (rows.pp_order || []).forEach((o) => say('§MRPCASE-STEP-MO ' + st.name + ' ' + o.documentno + ' prod=' + o.m_product_id + ' start=' + o.datestartschedule + ' finish=' + o.datefinishschedule));
       (rows.pp_order_node || []).forEach((n) => say('§MRPCASE-STEP-NODE ' + st.name + ' mo=' + n.documentno + ' node=' + n.value + ' res=' + n.s_resource_id + ' qtyreq=' + n.qtyrequiered + ' start=' + n.datestartschedule + ' finish=' + n.datefinishschedule));
       (rows.s_resourceassignment || []).forEach((a) => say('§MRPCASE-STEP-ASSIGN ' + st.name + ' res=' + a.s_resource_id + ' "' + a.name + '" ' + a.assigndatefrom + ' .. ' + a.assigndateto + ' qty=' + a.qty + ' | ' + a.description));

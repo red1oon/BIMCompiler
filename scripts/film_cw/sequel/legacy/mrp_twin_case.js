@@ -20,7 +20,8 @@ const REQ = JSON.parse(fs.readFileSync(REQF, 'utf8')), LEG = JSON.parse(fs.readF
   const db = new SQL.Database(new Uint8Array(fs.readFileSync(path.join(ERP, 'ad_seed.db'))));
   ['ad_seed.db.sql', 'mfg.sql'].forEach((pf) => fs.readFileSync(path.join(ERP, 'patches', pf), 'utf8').split(/;\s*\n/).forEach((st) => { st = st.replace(/^\s*--[^\n]*\n?/gm, '').trim(); if (st) try { db.run(st); } catch (e) { /* as the builder */ } }));
   const TODAY = LEG.today + ' 00:00:00', NOW = LEG.today + ' 09:00:00', D30 = LEG.promised + ' 00:00:00';
-  const sub = (s) => s.replace(/\{TODAY\}/g, TODAY).replace(/\{D\}/g, D30);
+  const off = (b, n) => new Date(Date.parse(b.slice(0, 10) + 'T00:00:00Z') + Number(n || 0) * 86400000).toISOString().slice(0, 10) + ' 00:00:00';
+  const sub = (s) => s.replace(/\{TODAY([+-]\d+)?\}/g, (m, n) => off(TODAY, n)).replace(/\{D([+-]\d+)?\}/g, (m, n) => off(D30, n));
   (REQ.fixtureSql || []).forEach((s) => { const q = sub(s).replace(/\(m_product_id, c_bpartner_id\) IN \(([^;]*)\)$/, (m, l) => '(' + l.replace(/\((\d+),(\d+)\)/g, '(m_product_id=$1 AND c_bpartner_id=$2)').split('),(').join(') OR (') + ')'); db.run(q); });   // SQLite has no row-value IN
   const K = require(path.join(ERP, 'ws_kernel.js')), k = K.build(db), ML = k.ML, AP = require(path.join(ERP, 'ad_process.js')), AC = require(path.join(ERP, 'ad_callout.js'));
   ['support', 'support_stock', 'views', 'currency', 'uom', 'pricing', 'tax', 'sqlfn'].forEach((m) => require(path.join(ERP, 'callouts', m + '.js')));
@@ -44,37 +45,41 @@ const REQ = JSON.parse(fs.readFileSync(REQF, 'utf8')), LEG = JSON.parse(fs.readF
   const ops = pr && pr.ok ? trx.groupOps() : []; if (ops.length) k.commit(S, ops, { ws: 'mrp-gw1' });
   say('§MRPTWIN-PROCESS ok=' + !!(pr && pr.ok) + ' ops=' + ops.length + ' summary=' + JSON.stringify(pr && (pr.summary || pr.error)).slice(0, 300) + (OFF ? ' (--off)' : ''));
   (trx.log || []).filter((l) => /§LMRP|§MODEL-ERR|§PROC/.test(l)).slice(0, 40).forEach((l) => say('    ' + String(l).slice(0, 220)));
-  // ── the twin's rows, same scope as the legacy queries ──
-  const T = {
+  // ── the twin's rows, same scope as the legacy queries; judgeMrp = the whole-diff of one MRP state (the first run, and every `compare: "mrp"` step) ──
+  const readT = () => ({
     pp_mrp: k.q('SELECT * FROM pp_mrp WHERE ad_client_id=11 AND ad_org_id=50001'),
     pp_order: k.q('SELECT * FROM pp_order WHERE ad_client_id=11 AND ad_org_id=50001'),
     pp_order_bomline: k.q('SELECT bl.*, o.m_product_id AS parent FROM pp_order_bomline bl JOIN pp_order o ON o.pp_order_id=bl.pp_order_id WHERE o.ad_client_id=11 AND o.ad_org_id=50001'),
     m_requisition: k.q('SELECT r.*, l.line, l.m_product_id, l.qty, l.priceactual, l.c_bpartner_id FROM m_requisition r LEFT JOIN m_requisitionline l ON l.m_requisition_id=r.m_requisition_id WHERE r.ad_client_id=11 AND r.ad_org_id=50001'),
-    ad_note: k.q("SELECT n.*, m.value AS code FROM ad_note n JOIN ad_message m ON m.ad_message_id=n.ad_message_id WHERE n.ad_table_id=(SELECT ad_table_id FROM ad_table WHERE tablename='PP_MRP') AND n.ad_client_id=11 AND n.ad_org_id=50001") };
-  const L = LEG.rows, prodOfMO = {}, mrpKey = {};
-  [[L.pp_order, 'L'], [T.pp_order, 'T']].forEach(([rows, s]) => rows.forEach((o) => { prodOfMO[s + o.pp_order_id] = o.m_product_id; }));
+    ad_note: k.q("SELECT n.*, m.value AS code FROM ad_note n JOIN ad_message m ON m.ad_message_id=n.ad_message_id WHERE n.ad_table_id=(SELECT ad_table_id FROM ad_table WHERE tablename='PP_MRP') AND n.ad_client_id=11 AND n.ad_org_id=50001") });
   const num = (v) => (v == null || v === '' || isNaN(Number(v)) ? null : Number(v)), d10 = (v) => (v == null ? '' : String(v).slice(0, 10));
-  const kMrp = (m, s) => [m.ordertype, m.typemrp, m.docstatus, m.m_product_id, num(m.qty), d10(m.datepromised), m.pp_order_id ? prodOfMO[s + m.pp_order_id] : '', m.m_requisition_id ? 'req' : ''].join('|');
-  [[L.pp_mrp, 'L'], [T.pp_mrp, 'T']].forEach(([rows, s]) => rows.forEach((m) => { mrpKey[s + m.pp_mrp_id] = kMrp(m, s); }));
-  const SPEC = {   // query -> [key(row, side), compared columns (value + date day)]
-    pp_mrp: [kMrp, ['isavailable', 'dateordered', 'datestartschedule', 'datefinishschedule', 's_resource_id', 'planner_id']],
-    pp_order: [(o) => String(o.m_product_id), ['docstatus', 'docaction', 'c_doctype_id', 'qtyentered', 'qtyordered', 'pp_product_bom_id', 'ad_workflow_id', 's_resource_id', 'm_warehouse_id', 'planner_id', 'priorityrule', 'scheduletype', 'yield', 'dateordered', 'datepromised', 'datestartschedule', 'datefinishschedule', 'description']],
-    pp_order_bomline: [(b, s) => prodOfMO[s + b.pp_order_id] + '>' + b.m_product_id, ['line', 'qtybom', 'scrap', 'qtyrequiered', 'componenttype']],
-    m_requisition: [(r) => String(r.m_product_id), ['docstatus', 'daterequired', 'm_pricelist_id', 'description', 'line', 'qty', 'priceactual', 'c_bpartner_id']],
-    ad_note: [(n, s) => n.code + '@' + (Number(n.record_id) ? mrpKey[s + n.record_id] || ('?' + n.record_id) : '0') + '@' + n.reference, ['ad_user_id', 'textmsg']] };
   const sameV = (col, a, b) => { if (/^date/.test(col)) return d10(a) === d10(b); const x = num(a), y = num(b); if (x != null && y != null) return Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(x)); return String(a == null ? '' : a) === String(b == null ? '' : b); };
   let judged = 0, diffs = 0;
-  for (const q of Object.keys(SPEC)) {
-    const [key, cols] = SPEC[q], lm = {}, tm = {};
-    (L[q] || []).forEach((r) => { lm[key(r, 'L')] = r; }); (T[q] || []).forEach((r) => { tm[key(r, 'T')] = r; });
-    let qd = 0; const keys = [...new Set([...Object.keys(lm), ...Object.keys(tm)])];
-    for (const kk of keys) {
-      judged++;
-      if (!lm[kk] || !tm[kk]) { diffs++; qd++; say('  §MRPTWIN-DIFF ' + q + ' ' + (lm[kk] ? 'legacy-only' : 'twin-only') + ' ' + kk); continue; }
-      for (const col of cols) { judged++; if (!sameV(col, lm[kk][col], tm[kk][col])) { diffs++; qd++; say('  §MRPTWIN-DIFF ' + q + ' ' + kk + ' .' + col + ' legacy=' + JSON.stringify(lm[kk][col]) + ' twin=' + JSON.stringify(tm[kk][col])); } }
+  function judgeMrp(label, L, T) {
+    const prodOfMO = {}, mrpKey = {};
+    [[L.pp_order, 'L'], [T.pp_order, 'T']].forEach(([rows, s]) => (rows || []).forEach((o) => { prodOfMO[s + o.pp_order_id] = o.m_product_id; }));
+    const kMrp = (m, s) => [m.ordertype, m.typemrp, m.docstatus, m.m_product_id, num(m.qty), d10(m.datepromised), m.pp_order_id ? prodOfMO[s + m.pp_order_id] : '', m.m_requisition_id ? 'req' : ''].join('|');
+    [[L.pp_mrp, 'L'], [T.pp_mrp, 'T']].forEach(([rows, s]) => (rows || []).forEach((m) => { mrpKey[s + m.pp_mrp_id] = kMrp(m, s); }));
+    const SPEC = {   // query -> [key(row, side), compared columns (value + date day)]. Rows sharing a key (legacy re-plans the same thing twice with DeleteMRP=N) are numbered in key order.
+      pp_mrp: [kMrp, ['isavailable', 'dateordered', 'datestartschedule', 'datefinishschedule', 's_resource_id', 'planner_id']],
+      pp_order: [(o) => [o.m_product_id, num(o.qtyordered), d10(o.datepromised)].join('/'), ['docstatus', 'docaction', 'c_doctype_id', 'qtyentered', 'qtyordered', 'pp_product_bom_id', 'ad_workflow_id', 's_resource_id', 'm_warehouse_id', 'planner_id', 'priorityrule', 'scheduletype', 'yield', 'dateordered', 'datepromised', 'datestartschedule', 'datefinishschedule', 'description']],
+      pp_order_bomline: [(b, s) => prodOfMO[s + b.pp_order_id] + '>' + b.m_product_id + '/' + num(b.qtyrequiered), ['line', 'qtybom', 'scrap', 'qtyrequiered', 'componenttype']],
+      m_requisition: [(r) => [r.m_product_id, num(r.qty), d10(r.daterequired)].join('/'), ['docstatus', 'daterequired', 'm_pricelist_id', 'description', 'line', 'qty', 'priceactual', 'c_bpartner_id']],
+      ad_note: [(n, s) => n.code + '@' + (Number(n.record_id) ? mrpKey[s + n.record_id] || ('?' + n.record_id) : '0') + '@' + n.reference, ['ad_user_id', 'textmsg']] };
+    for (const q of Object.keys(SPEC)) {
+      const [key, cols] = SPEC[q], lm = {}, tm = {};
+      const put = (m, rows, s) => { const seen = {}; (rows || []).map((r) => [key(r, s), r]).sort((x, y) => (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0)).forEach(([kk, r]) => { seen[kk] = (seen[kk] || 0) + 1; m[kk + (seen[kk] > 1 ? ' #' + seen[kk] : '')] = r; }); };
+      put(lm, L[q], 'L'); put(tm, T[q], 'T');
+      let qd = 0; const keys = [...new Set([...Object.keys(lm), ...Object.keys(tm)])];
+      for (const kk of keys) {
+        judged++;
+        if (!lm[kk] || !tm[kk]) { diffs++; qd++; say('  §MRPTWIN-DIFF ' + label + q + ' ' + (lm[kk] ? 'legacy-only' : 'twin-only') + ' ' + kk); continue; }
+        for (const col of cols) { judged++; if (!sameV(col, lm[kk][col], tm[kk][col])) { diffs++; qd++; say('  §MRPTWIN-DIFF ' + label + q + ' ' + kk + ' .' + col + ' legacy=' + JSON.stringify(lm[kk][col]) + ' twin=' + JSON.stringify(tm[kk][col])); } }
+      }
+      say('  §MRPTWIN ' + label + q + ' rows legacy=' + (L[q] || []).length + ' twin=' + (T[q] || []).length + ' ' + (qd ? 'DIFF ' + qd : 'MATCH'));
     }
-    say('  §MRPTWIN ' + q + ' rows legacy=' + (L[q] || []).length + ' twin=' + (T[q] || []).length + ' ' + (qd ? 'DIFF ' + qd : 'MATCH'));
   }
+  const T = readT(); judgeMrp('', LEG.rows, T);
   // ── REQ.then steps (CRP after MRP; LIBERO_MRP_SPEC §CRP legacy case GWC): the same processes in the same order on the twin, each step's rows whole-diffed against the legacy step.
   //   Scope = every order of the plant (legacy CRP walks them all, also the two 2008 seed orders). Step dates are compared to the SECOND (CRP's output is a time of day).
   let stepsJudged = 0; const gaps = {};
@@ -87,7 +92,9 @@ const REQ = JSON.parse(fs.readFileSync(REQF, 'utf8')), LEG = JSON.parse(fs.readF
       const o2 = sr && sr.ok ? t2.groupOps() : []; if (o2.length) k.commit(S, o2, { ws: 'crp-' + st.name });
       say('§MRPTWIN-STEP ' + st.name + ' ok=' + !!(sr && sr.ok) + ' ops=' + o2.length + ' summary=' + JSON.stringify(sr && (sr.summary || sr.error)).slice(0, 300));
       (t2.log || []).filter((l) => /§LCRP|§MODEL-ERR|§PROC/.test(l)).slice(0, 30).forEach((l) => say('    ' + String(l).slice(0, 230)));
-      judged++; if (String(sr && sr.summary) !== String(LS.process.summary)) { diffs++; say('  §MRPTWIN-DIFF ' + st.name + ' summary legacy=' + JSON.stringify(LS.process.summary) + ' twin=' + JSON.stringify(sr && sr.summary)); } }
+      const noClock = (v) => String(v).replace(/\d\d\/\d\d\/\d\d \d\d:\d\d:\d\d/g, '<t>');   // the result text carries the run's wall clock (legacy's, the twin's fixed NOW): not a business value
+      judged++; if (noClock(sr && sr.summary) !== noClock(LS.process.summary)) { diffs++; say('  §MRPTWIN-DIFF ' + st.name + ' summary legacy=' + JSON.stringify(LS.process.summary) + ' twin=' + JSON.stringify(sr && sr.summary)); } }
+    if (st.compare === 'mrp') { const before = diffs; judgeMrp(st.name + ' ', LS.rows, readT()); stepsJudged++; say('  §MRPTWIN ' + st.name + ' ' + (diffs === before ? 'MATCH' : 'DIFF ' + (diffs - before))); continue; }
     const W = 'o.ad_client_id=11 AND o.s_resource_id=50000';
     const TS = { pp_order: k.q('SELECT o.* FROM pp_order o WHERE ' + W), pp_order_workflow: k.q('SELECT w.* FROM pp_order_workflow w JOIN pp_order o ON o.pp_order_id=w.pp_order_id WHERE ' + W),
       pp_order_node: k.q('SELECT n.* FROM pp_order_node n JOIN pp_order o ON o.pp_order_id=n.pp_order_id WHERE ' + W), pp_order_nodenext: k.q('SELECT x.* FROM pp_order_nodenext x JOIN pp_order o ON o.pp_order_id=x.pp_order_id WHERE ' + W),

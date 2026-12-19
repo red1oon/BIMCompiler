@@ -1,0 +1,127 @@
+{
+ "_spec": "bim-ootb prompts/mfg/LIBERO_MRP_SPEC.md \u00a7MRP legacy case GWR (claims R1 R2 R4 R5 + FOQ) \u2014 independent demands of PURCHASED GardenWorld products in org 50001 / wh 50002 / plant 50000, one Calculate Material Plan run, then the run again with DeleteMRP=Y and once more with DeleteMRP=N. {D} = run day + 30, {D+n} / {TODAY-n} = offsets",
+ "ctx": {
+  "client": 11,
+  "org": 50001,
+  "role": 102,
+  "user": 100,
+  "wh": 50002
+ },
+ "promiseDays": 30,
+ "fixtureSql": [
+  "UPDATE pp_product_bomline SET isactive='Y' WHERE pp_product_bomline_id IN (50012,50013)",
+  "UPDATE m_product_po SET order_min=0, order_pack=0 WHERE (m_product_id, c_bpartner_id) IN ((133,121),(134,121),(135,121),(136,120),(137,120),(138,120))",
+  "UPDATE pp_product_planning SET order_policy='LFL' WHERE pp_product_planning_id=50080",
+  "INSERT INTO pp_mrp (pp_mrp_id, ad_client_id, ad_org_id, isactive, created, createdby, updated, updatedby, value, name, ordertype, typemrp, docstatus, m_product_id, m_warehouse_id, qty, dateordered, datepromised, datestartschedule, datefinishschedule, datesimulation, isavailable) VALUES (9900011, 11, 50001, 'Y', '{TODAY}', 100, '{TODAY}', 100, 'MRP', 'MRP', 'SOO', 'D', 'IP', 50005, 50002, 30, '{TODAY}', '{D+10}', '{D+10}', '{D+10}', '{TODAY}', 'Y')",
+  "INSERT INTO pp_mrp (pp_mrp_id, ad_client_id, ad_org_id, isactive, created, createdby, updated, updatedby, value, name, ordertype, typemrp, docstatus, m_product_id, m_warehouse_id, qty, dateordered, datepromised, datestartschedule, datefinishschedule, datesimulation, isavailable) VALUES (9900021, 11, 50001, 'Y', '{TODAY}', 100, '{TODAY}', 100, 'MRP', 'MRP', 'SOO', 'D', 'IP', 50012, 50002, 300, '{TODAY}', '{D+10}', '{D+10}', '{D+10}', '{TODAY}', 'Y')",
+  "INSERT INTO pp_mrp (pp_mrp_id, ad_client_id, ad_org_id, isactive, created, createdby, updated, updatedby, value, name, ordertype, typemrp, docstatus, m_product_id, m_warehouse_id, qty, dateordered, datepromised, datestartschedule, datefinishschedule, datesimulation, isavailable) VALUES (9900022, 11, 50001, 'Y', '{TODAY}', 100, '{TODAY}', 100, 'MRP', 'MRP', 'SOO', 'D', 'IP', 50012, 50002, 400, '{TODAY}', '{D+12}', '{D+12}', '{D+12}', '{TODAY}', 'Y')",
+  "INSERT INTO pp_mrp (pp_mrp_id, ad_client_id, ad_org_id, isactive, created, createdby, updated, updatedby, value, name, ordertype, typemrp, docstatus, m_product_id, m_warehouse_id, qty, dateordered, datepromised, datestartschedule, datefinishschedule, datesimulation, isavailable) VALUES (9900023, 11, 50001, 'Y', '{TODAY}', 100, '{TODAY}', 100, 'MRP', 'MRP', 'SOO', 'D', 'IP', 50012, 50002, 500, '{TODAY}', '{D+14}', '{D+14}', '{D+14}', '{TODAY}', 'Y')",
+  "INSERT INTO pp_mrp (pp_mrp_id, ad_client_id, ad_org_id, isactive, created, createdby, updated, updatedby, value, name, ordertype, typemrp, docstatus, m_product_id, m_warehouse_id, qty, dateordered, datepromised, datestartschedule, datefinishschedule, datesimulation, isavailable) VALUES (9900024, 11, 50001, 'Y', '{TODAY}', 100, '{TODAY}', 100, 'MRP', 'MRP', 'SOO', 'D', 'IP', 50012, 50002, 250, '{TODAY}', '{D+20}', '{D+20}', '{D+20}', '{TODAY}', 'Y')",
+  "INSERT INTO pp_mrp (pp_mrp_id, ad_client_id, ad_org_id, isactive, created, createdby, updated, updatedby, value, name, ordertype, typemrp, docstatus, m_product_id, m_warehouse_id, qty, dateordered, datepromised, datestartschedule, datefinishschedule, datesimulation, isavailable) VALUES (9900031, 11, 50001, 'Y', '{TODAY}', 100, '{TODAY}', 100, 'MRP', 'MRP', 'SOO', 'D', 'IP', 50015, 50002, 10, '{TODAY}', '{TODAY-3}', '{TODAY-3}', '{TODAY-3}', '{TODAY}', 'Y')",
+  "UPDATE pp_product_planning SET isactive='N' WHERE m_product_id=138 AND ad_client_id=11",
+  "INSERT INTO pp_mrp (pp_mrp_id, ad_client_id, ad_org_id, isactive, created, createdby, updated, updatedby, value, name, ordertype, typemrp, docstatus, m_product_id, m_warehouse_id, qty, dateordered, datepromised, datestartschedule, datefinishschedule, datesimulation, isavailable) VALUES (9900032, 11, 50001, 'Y', '{TODAY}', 100, '{TODAY}', 100, 'MRP', 'MRP', 'SOO', 'D', 'IP', 138, 50002, 5, '{TODAY}', '{D+10}', '{D+10}', '{D+10}', '{TODAY}', 'Y')",
+  "UPDATE pp_product_planning SET timefence=100 WHERE pp_product_planning_id=50082",
+  "INSERT INTO pp_mrp (pp_mrp_id, ad_client_id, ad_org_id, isactive, created, createdby, updated, updatedby, value, name, ordertype, typemrp, docstatus, m_product_id, m_warehouse_id, qty, dateordered, datepromised, datestartschedule, datefinishschedule, datesimulation, isavailable) VALUES (9900033, 11, 50001, 'Y', '{TODAY}', 100, '{TODAY}', 100, 'MRP', 'MRP', 'SOO', 'D', 'IP', 50016, 50002, 12, '{TODAY}', '{D+10}', '{D+10}', '{D+10}', '{TODAY}', 'Y')",
+  "INSERT INTO pp_mrp (pp_mrp_id, ad_client_id, ad_org_id, isactive, created, createdby, updated, updatedby, value, name, ordertype, typemrp, docstatus, m_product_id, m_warehouse_id, qty, dateordered, datepromised, datestartschedule, datefinishschedule, datesimulation, isavailable) VALUES (9900034, 11, 50001, 'Y', '{TODAY}', 100, '{TODAY}', 100, 'MRP', 'MRP', 'POO', 'S', 'CO', 50003, 50002, 50, '{TODAY}', '{D+5}', '{D+5}', '{D+5}', '{TODAY}', 'Y')",
+  "INSERT INTO pp_mrp (pp_mrp_id, ad_client_id, ad_org_id, isactive, created, createdby, updated, updatedby, value, name, ordertype, typemrp, docstatus, m_product_id, m_warehouse_id, qty, dateordered, datepromised, datestartschedule, datefinishschedule, datesimulation, isavailable) VALUES (9900035, 11, 50001, 'Y', '{TODAY}', 100, '{TODAY}', 100, 'MRP', 'MRP', 'SOO', 'D', 'IP', 50003, 50002, 40, '{TODAY}', '{D+10}', '{D+10}', '{D+10}', '{TODAY}', 'Y')",
+  "UPDATE pp_product_planning SET order_policy='FOQ', order_qty=500 WHERE pp_product_planning_id=50093",
+  "INSERT INTO pp_mrp (pp_mrp_id, ad_client_id, ad_org_id, isactive, created, createdby, updated, updatedby, value, name, ordertype, typemrp, docstatus, m_product_id, m_warehouse_id, qty, dateordered, datepromised, datestartschedule, datefinishschedule, datesimulation, isavailable) VALUES (9900041, 11, 50001, 'Y', '{TODAY}', 100, '{TODAY}', 100, 'MRP', 'MRP', 'SOO', 'D', 'IP', 50009, 50002, 700, '{TODAY}', '{D+10}', '{D+10}', '{D+10}', '{TODAY}', 'Y')"
+ ],
+ "_fixture": "R1 BackSupport 50005 LFL (vendor lead 20, min 60, pack 20) demand 30 \u00b7 R2 Potassium 50012 POQ 5 (lead 30, min 1000, pack 100) demands 300/400/500 inside one period + 250 six days later \u00b7 R4a FrontLeg 50015 demand dated 3 days ago \u00b7 R4b Hoe 138 planning switched off \u00b7 R4c BackLeg 50016 time fence 100 days, demand at day 40 \u00b7 R4d UltraGlue 50003 a released PO supply 50 five days before a demand of 40 \u00b7 FOQ Nitrogen 50009 Order_Qty 500, demand 700",
+ "process": {
+  "process": 53016,
+  "params": [
+   {
+    "name": "DeleteMRP",
+    "value": "Y"
+   },
+   {
+    "name": "AD_Org_ID",
+    "value": 50001,
+    "type": "int"
+   },
+   {
+    "name": "S_Resource_ID",
+    "value": 50000,
+    "type": "int"
+   },
+   {
+    "name": "M_Warehouse_ID",
+    "value": 50002,
+    "type": "int"
+   }
+  ]
+ },
+ "queries": {
+  "pp_mrp": "SELECT pp_mrp_id, ordertype, typemrp, docstatus, m_product_id, qty, isavailable, dateordered, datepromised, datestartschedule, datefinishschedule, pp_order_id, pp_order_bomline_id, m_requisition_id, s_resource_id, planner_id FROM pp_mrp WHERE ad_client_id=11 AND ad_org_id=50001 ORDER BY m_product_id, typemrp, pp_mrp_id",
+  "pp_order": "SELECT pp_order_id, documentno, docstatus, docaction, c_doctype_id, m_product_id, qtyentered, qtyordered, pp_product_bom_id, ad_workflow_id, s_resource_id, m_warehouse_id, planner_id, priorityrule, scheduletype, yield, dateordered, datepromised, datestartschedule, datefinishschedule, description FROM pp_order WHERE ad_client_id=11 AND ad_org_id=50001 ORDER BY pp_order_id",
+  "pp_order_bomline": "SELECT bl.pp_order_id, bl.line, bl.m_product_id, bl.qtybom, bl.scrap, bl.qtyrequiered, bl.componenttype FROM pp_order_bomline bl JOIN pp_order o ON o.pp_order_id=bl.pp_order_id WHERE o.ad_client_id=11 AND o.ad_org_id=50001 ORDER BY bl.pp_order_id, bl.line",
+  "m_requisition": "SELECT r.m_requisition_id, r.documentno, r.docstatus, r.daterequired, r.m_pricelist_id, r.description, l.line, l.m_product_id, l.qty, l.priceactual, l.c_bpartner_id FROM m_requisition r LEFT JOIN m_requisitionline l ON l.m_requisition_id=r.m_requisition_id WHERE r.ad_client_id=11 AND r.ad_org_id=50001 ORDER BY r.m_requisition_id, l.line",
+  "ad_note": "SELECT n.ad_note_id, m.value AS code, n.record_id, n.ad_user_id, n.reference, n.textmsg FROM ad_note n JOIN ad_message m ON m.ad_message_id=n.ad_message_id WHERE n.ad_table_id=(SELECT ad_table_id FROM ad_table WHERE tablename='PP_MRP') AND n.ad_client_id=11 AND n.ad_org_id=50001 ORDER BY n.ad_note_id"
+ },
+ "then": [
+  {
+   "name": "againY",
+   "compare": "mrp",
+   "process": {
+    "process": 53016,
+    "params": [
+     {
+      "name": "DeleteMRP",
+      "value": "Y"
+     },
+     {
+      "name": "AD_Org_ID",
+      "value": 50001,
+      "type": "int"
+     },
+     {
+      "name": "S_Resource_ID",
+      "value": 50000,
+      "type": "int"
+     },
+     {
+      "name": "M_Warehouse_ID",
+      "value": 50002,
+      "type": "int"
+     }
+    ]
+   }
+  },
+  {
+   "name": "againN",
+   "compare": "mrp",
+   "process": {
+    "process": 53016,
+    "params": [
+     {
+      "name": "DeleteMRP",
+      "value": "N"
+     },
+     {
+      "name": "AD_Org_ID",
+      "value": 50001,
+      "type": "int"
+     },
+     {
+      "name": "S_Resource_ID",
+      "value": 50000,
+      "type": "int"
+     },
+     {
+      "name": "M_Warehouse_ID",
+      "value": 50002,
+      "type": "int"
+     }
+    ]
+   }
+  }
+ ],
+ "stepQueries": {
+  "pp_mrp": "SELECT pp_mrp_id, ordertype, typemrp, docstatus, m_product_id, qty, isavailable, dateordered, datepromised, datestartschedule, datefinishschedule, pp_order_id, pp_order_bomline_id, m_requisition_id, s_resource_id, planner_id FROM pp_mrp WHERE ad_client_id=11 AND ad_org_id=50001 ORDER BY m_product_id, typemrp, pp_mrp_id",
+  "pp_order": "SELECT pp_order_id, documentno, docstatus, docaction, c_doctype_id, m_product_id, qtyentered, qtyordered, pp_product_bom_id, ad_workflow_id, s_resource_id, m_warehouse_id, planner_id, priorityrule, scheduletype, yield, dateordered, datepromised, datestartschedule, datefinishschedule, description FROM pp_order WHERE ad_client_id=11 AND ad_org_id=50001 ORDER BY pp_order_id",
+  "pp_order_bomline": "SELECT bl.pp_order_id, bl.line, bl.m_product_id, bl.qtybom, bl.scrap, bl.qtyrequiered, bl.componenttype FROM pp_order_bomline bl JOIN pp_order o ON o.pp_order_id=bl.pp_order_id WHERE o.ad_client_id=11 AND o.ad_org_id=50001 ORDER BY bl.pp_order_id, bl.line",
+  "m_requisition": "SELECT r.m_requisition_id, r.documentno, r.docstatus, r.daterequired, r.m_pricelist_id, r.description, l.line, l.m_product_id, l.qty, l.priceactual, l.c_bpartner_id FROM m_requisition r LEFT JOIN m_requisitionline l ON l.m_requisition_id=r.m_requisition_id WHERE r.ad_client_id=11 AND r.ad_org_id=50001 ORDER BY r.m_requisition_id, l.line",
+  "ad_note": "SELECT n.ad_note_id, m.value AS code, n.record_id, n.ad_user_id, n.reference, n.textmsg FROM ad_note n JOIN ad_message m ON m.ad_message_id=n.ad_message_id WHERE n.ad_table_id=(SELECT ad_table_id FROM ad_table WHERE tablename='PP_MRP') AND n.ad_client_id=11 AND n.ad_org_id=50001 ORDER BY n.ad_note_id"
+ }
+}
