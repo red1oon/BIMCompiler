@@ -476,6 +476,7 @@ const BDT = 322, BD = 127;
     // S13e the crew load (CRPDatasetFactory port) over the job
     const MTOc = (await import('file://' + path.join(ERP, 'plugins', 'libero_mto.mjs'))).create({ docAction: ML }), MRPc = (await import('file://' + path.join(ERP, 'plugins', 'libero_mrp.mjs'))).create({ docAction: ML, libero: { mto: MTOc }, callout: require(path.join(ERP, 'ad_callout.js')) });
     // §14.9 PROBE (read-only): the planned-order lead of each plant routing, as MRP computes it (libero_mrp.mjs:184-211 -> routingMinutes), at a midnight and an end-of-day demand
+    if (process.env.CW_PROBE_SAT_OFF) db.run("UPDATE s_resourcetype SET isdateslot='Y', onsaturday='N', onsunday='N' WHERE s_resourcetype_id=1000004");   // diagnostic only: the legacy Saturday-off shape (§14.9)
     const LPROBE = k.inTrx(S, { ws: 'cw-seq-probe-lead' }, (trx) => { const site = trx.get('s_resource', SITE); return [['CON-124', 270.161], ['PILE-PC-350', 156], ['REB-60', 21207.58]].map(([code, q]) => {
       const wf = trx.find('ad_workflow', { value: code, ad_client_id: CL })[0], res = [];
       [['00:00:00', '2027-01-08 00:00:00'], ['23:59:59', '2027-01-08 23:59:59']].forEach(([lbl, when]) => { const mins = MTOc.routingMinutes(trx, wf, site, q, when); res.push([lbl, mins, mins / 1440]); });
