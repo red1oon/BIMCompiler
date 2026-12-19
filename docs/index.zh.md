@@ -138,7 +138,7 @@ lang: zh-CN
 | 看一栋建筑变成项目订单和 CAPEX 仪表板 | [BIM → ERP 与 CAPEX 仪表板](CapexDashboardGuide.md) · [CAPEX UAT 指南](CapexUATGuide.md) |
 | 让外部 AI 向 Modeller 提出修改建议 | [AI 提议者指南](ProposerGuide.md) · [防御性披露](AIProposerDefensiveDisclosure.md) |
 | 阅读或修改代码 | [开发者指南](DeveloperGuide.md) |
-| 试用原型（概念验证，仅限示例数据） | [清真溯源](HalalTrace.md) · [打开](halal/index.html) · [大规模零售](RetailScaleStory.html) · [Glassbowl Gravity](glassbowl_gravity.html) · [架构之旅](bim_architecture_viz.html) |
+| 试用原型（概念验证，仅限示例数据） | [清真溯源](HalalTrace.md) · [打开](halal/index.html) · [大规模零售](RetailScaleStory.html) · [架构之旅](bim_architecture_viz.html) |
 | 了解 ERP 世界观 | [MANIFESTO——请先读](MANIFESTO.md) |
 | 与其他工具比较 | [功能对比](FeatureComparison.md) · [迁移与对比（ERP）](MigrateComparisonPaper.md) |
 | 看看它在行业中的位置 | [战略定位](StrategicIndustryPositioning.md) |

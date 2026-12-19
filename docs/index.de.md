@@ -138,7 +138,7 @@ Aufgebaut auf den Konventionen des [iDempiere](https://idempiere.org/)-ERP und a
 | Sehen, wie aus einem Gebäude ein Projektauftrag und ein CAPEX-Dashboard wird | [BIM → ERP und das CAPEX-Dashboard](CapexDashboardGuide.md) · [CAPEX-UAT-Handbuch](CapexUATGuide.md) |
 | Eine externe KI Änderungen am Modeller vorschlagen lassen | [Handbuch für KI-Vorschläge](ProposerGuide.md) · [Defensive Offenlegung](AIProposerDefensiveDisclosure.md) |
 | Den Code lesen oder ändern | [Entwicklerhandbuch](DeveloperGuide.md) |
-| Die Prototypen ausprobieren (Machbarkeitsnachweise, nur Beispieldaten) | [Halal-Rückverfolgung](HalalTrace.md) · [öffnen](halal/index.html) · [Einzelhandel im großen Maßstab](RetailScaleStory.html) · [Glassbowl Gravity](glassbowl_gravity.html) · [Architekturtour](bim_architecture_viz.html) |
+| Die Prototypen ausprobieren (Machbarkeitsnachweise, nur Beispieldaten) | [Halal-Rückverfolgung](HalalTrace.md) · [öffnen](halal/index.html) · [Einzelhandel im großen Maßstab](RetailScaleStory.html) · [Architekturtour](bim_architecture_viz.html) |
 | Das ERP-Weltbild verstehen | [MANIFESTO — zuerst lesen](MANIFESTO.md) |
 | Mit anderen Werkzeugen vergleichen | [Funktionsvergleich](FeatureComparison.md) · [Migrieren & Vergleichen (ERP)](MigrateComparisonPaper.md) |
 | Sehen, wo dies in der Branche steht | [Strategische Positionierung](StrategicIndustryPositioning.md) |

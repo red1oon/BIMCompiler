@@ -138,7 +138,7 @@ BOM を読み取り、検証済みの 3D 座標を出力します。[ERP シス�
 | 建物がプロジェクト注文と CAPEX ダッシュボードになるのを見る | [BIM → ERP と CAPEX ダッシュボード](CapexDashboardGuide.md) · [CAPEX UAT ガイド](CapexUATGuide.md) |
 | 外部の AI に Modeller への変更を提案させる | [AI Proposer ガイド](ProposerGuide.md) · [防衛的開示](AIProposerDefensiveDisclosure.md) |
 | コードを読む、または変更する | [開発者ガイド](DeveloperGuide.md) |
-| プロトタイプを試す（概念実証、サンプルデータのみ） | [ハラール トラック＆トレース](HalalTrace.md) · [開く](halal/index.html) · [大規模リテール](RetailScaleStory.html) · [Glassbowl Gravity](glassbowl_gravity.html) · [アーキテクチャツアー](bim_architecture_viz.html) |
+| プロトタイプを試す（概念実証、サンプルデータのみ） | [ハラール トラック＆トレース](HalalTrace.md) · [開く](halal/index.html) · [大規模リテール](RetailScaleStory.html) · [アーキテクチャツアー](bim_architecture_viz.html) |
 | ERP の世界観を理解する | [MANIFESTO — 最初にお読みください](MANIFESTO.md) |
 | ほかのツールと比べる | [機能比較](FeatureComparison.md) · [移行と比較（ERP）](MigrateComparisonPaper.md) |
 | 業界のどこに位置するかを見る | [戦略的ポジショニング](StrategicIndustryPositioning.md) |

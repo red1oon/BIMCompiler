@@ -138,7 +138,7 @@ Construido sobre las convenciones del ERP [iDempiere](https://idempiere.org/) y 
 | Ver cómo un edificio se convierte en una orden de proyecto y un tablero de CAPEX | [BIM → ERP y el tablero de CAPEX](CapexDashboardGuide.md) · [Guía de UAT de CAPEX](CapexUATGuide.md) |
 | Dejar que una IA externa proponga cambios al Modeller | [Guía del proponente de IA](ProposerGuide.md) · [Divulgación defensiva](AIProposerDefensiveDisclosure.md) |
 | Leer o cambiar el código | [Guía del desarrollador](DeveloperGuide.md) |
-| Probar los prototipos (pruebas de concepto, solo datos de muestra) | [Rastreo halal](HalalTrace.md) · [abrirlo](halal/index.html) · [Comercio minorista a escala](RetailScaleStory.html) · [Glassbowl Gravity](glassbowl_gravity.html) · [Recorrido de la arquitectura](bim_architecture_viz.html) |
+| Probar los prototipos (pruebas de concepto, solo datos de muestra) | [Rastreo halal](HalalTrace.md) · [abrirlo](halal/index.html) · [Comercio minorista a escala](RetailScaleStory.html) · [Recorrido de la arquitectura](bim_architecture_viz.html) |
 | Entender la visión del mundo ERP | [MANIFESTO: léalo primero](MANIFESTO.md) |
 | Comparar con otras herramientas | [Comparación de funciones](FeatureComparison.md) · [Migrar y comparar (ERP)](MigrateComparisonPaper.md) |
 | Ver dónde encaja esto en la industria | [Posicionamiento estratégico](StrategicIndustryPositioning.md) |
