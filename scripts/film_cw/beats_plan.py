@@ -13,13 +13,17 @@ TAKE = B + '/take4/seq.mp4'
 TAKE_LOG = B + '/take4/rec_seq.log'
 BUILD_LOG = B + '/build_s13.log'
 W4D_LOG, W5D_LOG = B + '/witness_master.log', B + '/witness_5d.log'
+# the CAPEX UAT dashboard leg, the way film one recorded it (rec_v3.js legDash: LEG=dash, the login's client 17, default Classic layout); the film DB is film one's (13 projects, the PA rows), not plan.db
+DASH = B + '/take_dash/dash.mp4'; DASH_LOG = B + '/take_dash/rec_v3.log'
 LEG = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sequel/legacy'))
 STILLS = ''; SNIPS = ''; CLIP_CROP = 'null'
-OUT_NAME = 'CivilWorks_Civil_Works_Project_Using_Libero_Mfg_EN_2026-12-19_themelogo.mp4'
+OUT_NAME = 'CivilWorks_Civil_Works_Project_Using_Libero_Mfg_EN_2026-12-19_dashboard.mp4'
 CARDS = B + '/cards'
 CRED = HOME + '/bim-compiler/build/film_cw/cards3/credentials.png'
 _BT = [(m.group(1), float(m.group(2))) for m in re.finditer(r'§SEQ_BEAT id=(\S+) t=([\d.]+)', open(TAKE_LOG).read())] if os.path.exists(TAKE_LOG) else []
 def t0(beat): return dict(_BT)[beat]
+_DB = dict((m.group(1), float(m.group(2))) for m in re.finditer(r'§CW3_BEAT leg=dash id=(\S+) t=([\d.]+)', open(DASH_LOG).read())) if os.path.exists(DASH_LOG) else {}
+def dash_range(a, b): return (_DB[a], round(_DB[b] - 0.1, 2))   # the recorder's own beat times: from the top of the page to just before the bottom beat
 def seg(beat, a, b, crop=None):
     """the window [beat+a, beat+b] of the take (a, b in seconds after the beat's §SEQ_BEAT time); guarded to end 0.3 s before the next beat marker"""
     i = [k for k, _ in _BT].index(beat); end = _BT[i + 1][1] - 0.3; s = _BT[i][1] + a; e = min(_BT[i][1] + b, end)
@@ -29,11 +33,11 @@ def seg(beat, a, b, crop=None):
 def resolve_facts():
     T, L = open(TAKE_LOG).read(), open(BUILD_LOG).read(); F = {}
     def g(fid, src, rx, kind='int', fn=None):
-        text = {'take': T, 'build': L, 'w4d': open(W4D_LOG).read(), 'w5d': open(W5D_LOG).read()}[src]
+        text = {'dash': open(DASH_LOG).read(), 'take': T, 'build': L, 'w4d': open(W4D_LOG).read(), 'w5d': open(W5D_LOG).read()}[src]
         m = re.search(rx, text, re.S)
         if not m: sys.exit(f'§FILM_CW FACT_MISSING {fid} /{rx}/ in {src}')
         v = m.group(1) if fn is None else fn(m)
-        F[fid] = {'value': str(v), 'kind': kind, 'src': {'take': TAKE_LOG, 'build': BUILD_LOG, 'w4d': W4D_LOG, 'w5d': W5D_LOG}[src] + ' /' + rx + '/'}
+        F[fid] = {'value': str(v), 'kind': kind, 'src': {'take': TAKE_LOG, 'build': BUILD_LOG, 'w4d': W4D_LOG, 'w5d': W5D_LOG, 'dash': DASH_LOG}[src] + ' /' + rx + '/'}
     # recorder (the screens)
     g('n_orders', 'take', r'§SEQ_FACT pl1 driving_orders=(\d+)')
     g('piles', 'take', r'§SEQ_FACT pl1 driving_orders=\d+ piles=(\d+)')
@@ -55,6 +59,9 @@ def resolve_facts():
     g('n_030', 'take', r'§SEQ_FACT pl4 notices=\[\["MRP-030",(\d+)\]')
     g('n_120', 'take', r'§SEQ_FACT pl4 notices=.*?\["MRP-120",(\d+)\]')
     g('promise', 'take', r'§SEQ_FACT pl4 .*? promise=(\d{4}-\d\d-\d\d)', 'date')
+    # the dashboard (film one's own facts: §DASH_TILE lines of the leg's log)
+    g('dash_projects', 'dash', r'§DASH_TILE source=sqlite tile=total_projects value=(\d+)')
+    g('dash_budget', 'dash', r'§DASH_TILE source=sqlite tile=approved_budget value=301:([\d.]+)', 'myr')
     # builder (the plans)
     g('name_a', 'build', r'§CW-SEQ-S13 d notice MRP-120 x1 CW-EW-01 (.*?) \(BOQ line\)', 'text', lambda m: m.group(1).lower().replace('/', ' and '))
     g('name_b', 'build', r'§CW-SEQ-S13 d notice MRP-120 x1 CW-ST-CONC (.*?) \(CW-ST', 'text', lambda m: m.group(1).lower())
@@ -153,6 +160,10 @@ ITEMS = [
  ("png", "master5d", dict(dur=6.0, png=CARDS + '/master5d.png', lead=0.8, src="cards_plan.py master5d: §CW-SEQ-S13 MS 5d.v1 + witness_master_sidecar + witness_5d_rates_no_db",
    short="F: And the money? | M: A purchases file and a rates file, checked against the viewer's own fields.",
    detail="F: And the money? | M: A second file of purchases, {rows5d} rows, and a third of rates. Priced, {cost5d}. Both checked against the viewer's own fields: {w4d} of {w4d}, and {w5d} of {w5d}. The four D page cannot open a schedule without a model yet.")),
+ ("card", "ch7", dict(dur=3.6, kicker="7", l1="The", l2="dashboard", line="")),
+ ("sub", "dash", dict(src=DASH, ranges=[dash_range('dash_top', 'dash_bottom')], src_note="§DASH_SCOPE client=17; §DASH_PA judged=35 errors=0; §DASH_TILE",
+   short="F: And the owner's view? | M: The Civil Works dashboard, from the same rows.",
+   detail="F: And the owner's view? | M: The Civil Works dashboard. Its {dash_projects} projects, the tender beside the CAPEX test projects, about {dash_budget} approved. Health, schedule and budget, from the same rows.")),
  ("png", "chain", dict(dur=7.0, png=CARDS + '/chain.png', lead=0.8, src="cards_plan.py chain: every value a fact",
    short="M: A data-first chain. No number typed.",
    detail="M: A data-first chain, now through manufacturing. Model quantities, recipes and routings go in. Weekly orders, plans, requisitions, notices and a schedule come out. No number typed.")),
