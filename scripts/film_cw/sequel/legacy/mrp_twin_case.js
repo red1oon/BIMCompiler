@@ -75,8 +75,55 @@ const REQ = JSON.parse(fs.readFileSync(REQF, 'utf8')), LEG = JSON.parse(fs.readF
     }
     say('  §MRPTWIN ' + q + ' rows legacy=' + (L[q] || []).length + ' twin=' + (T[q] || []).length + ' ' + (qd ? 'DIFF ' + qd : 'MATCH'));
   }
+  // ── REQ.then steps (CRP after MRP; LIBERO_MRP_SPEC §CRP legacy case GWC): the same processes in the same order on the twin, each step's rows whole-diffed against the legacy step.
+  //   Scope = every order of the plant (legacy CRP walks them all, also the two 2008 seed orders). Step dates are compared to the SECOND (CRP's output is a time of day).
+  let stepsJudged = 0; const gaps = {};
+  if (!OFF) db.run("UPDATE ad_process SET classname='org.libero.process.CRP' WHERE ad_process_id=53020");   // as 53016 above: the 2Pack's class name, a labelled fixture on a headless host
+  for (const st of REQ.then || []) {
+    const LS = (LEG.steps || {})[st.name]; if (!LS) { say('§MRPTWIN-STEP ' + st.name + ' no legacy step in the reply - not judged'); continue; }
+    let sr = { ok: true, summary: 'read only' };
+    if (st.process) { const p2 = {}; st.process.params.forEach((p) => { p2[p.name] = p.value; }); const e2 = k.env(S); e2.date = TODAY; e2.now = NOW; const t2 = new ML.Trx(k.q, e2);
+      try { sr = AP.runInTrx(t2, st.process.process, { tableId: 0, recordId: 0, params: p2 }); } catch (ex) { sr = { ok: false, summary: ex && ex.message }; }
+      const o2 = sr && sr.ok ? t2.groupOps() : []; if (o2.length) k.commit(S, o2, { ws: 'crp-' + st.name });
+      say('§MRPTWIN-STEP ' + st.name + ' ok=' + !!(sr && sr.ok) + ' ops=' + o2.length + ' summary=' + JSON.stringify(sr && (sr.summary || sr.error)).slice(0, 300));
+      (t2.log || []).filter((l) => /§LCRP|§MODEL-ERR|§PROC/.test(l)).slice(0, 30).forEach((l) => say('    ' + String(l).slice(0, 230)));
+      judged++; if (String(sr && sr.summary) !== String(LS.process.summary)) { diffs++; say('  §MRPTWIN-DIFF ' + st.name + ' summary legacy=' + JSON.stringify(LS.process.summary) + ' twin=' + JSON.stringify(sr && sr.summary)); } }
+    const W = 'o.ad_client_id=11 AND o.s_resource_id=50000';
+    const TS = { pp_order: k.q('SELECT o.* FROM pp_order o WHERE ' + W), pp_order_workflow: k.q('SELECT w.* FROM pp_order_workflow w JOIN pp_order o ON o.pp_order_id=w.pp_order_id WHERE ' + W),
+      pp_order_node: k.q('SELECT n.* FROM pp_order_node n JOIN pp_order o ON o.pp_order_id=n.pp_order_id WHERE ' + W), pp_order_nodenext: k.q('SELECT x.* FROM pp_order_nodenext x JOIN pp_order o ON o.pp_order_id=x.pp_order_id WHERE ' + W),
+      s_resourceassignment: k.q("SELECT * FROM s_resourceassignment WHERE name LIKE 'MRP:%'"), pp_mrp: k.q('SELECT m.* FROM pp_mrp m JOIN pp_order o ON o.pp_order_id=m.pp_order_id WHERE ' + W) };
+    const oKey = {}, nKey = {}, mKey = {}, docKey = {}, LR = LS.rows;
+    const kO = (o) => [o.m_product_id, num(o.qtyordered), d10(o.datepromised)].join('/');
+    [[LR, 'L'], [TS, 'T']].forEach(([R, s]) => { R.pp_order.forEach((o) => { oKey[s + o.pp_order_id] = kO(o); docKey[s + o.documentno] = kO(o); });
+      R.pp_order_node.forEach((n) => { nKey[s + n.pp_order_node_id] = oKey[s + n.pp_order_id] + '>' + n.value; });
+      R.pp_mrp.forEach((m) => { mKey[s + m.pp_mrp_id] = [oKey[s + m.pp_order_id], m.ordertype, m.typemrp, m.docstatus, m.m_product_id, num(m.qty)].join('|'); }); });
+    const kA = (a, s) => a.s_resource_id + '|' + String(a.name).replace(/^MRP:(\d+)/, (m, id) => 'MRP:<' + (mKey[s + id] || '?' + id) + '>').replace(/ MO:(\S+)/, (m, d) => ' MO:<' + (docKey[s + d] || '?' + d) + '>');
+    const SP = { pp_order: [(o) => kO(o), ['ad_org_id', 'docstatus', 's_resource_id', 'scheduletype', 'datestartschedule', 'datefinishschedule']],
+      pp_order_workflow: [(w, s) => oKey[s + w.pp_order_id], ['durationunit', 'qtybatchsize']],
+      pp_order_node: [(n, s) => nKey[s + n.pp_order_node_id], ['isactive', 's_resource_id', 'duration', 'setuptime', 'queuingtime', 'waitingtime', 'movingtime', 'unitscycles', 'qtyrequiered', 'qtydelivered', 'docstatus', 'datestartschedule', 'datefinishschedule']],
+      pp_order_nodenext: [(x, s) => nKey[s + x.pp_order_node_id] + '->' + nKey[s + x.pp_order_next_id], ['seqno', 'isactive']],
+      s_resourceassignment: [kA, ['ad_org_id', 'description', 'assigndatefrom', 'assigndateto', 'qty', 'isconfirmed']],
+      pp_mrp: [(m, s) => mKey[s + m.pp_mrp_id], ['ad_org_id', 'datepromised', 'datestartschedule', 'datefinishschedule', 'c_order_id', 'c_orderline_id']] };
+    const d19 = (v) => (v == null ? '' : String(v).replace('T', ' ').slice(0, 19));
+    const same2 = (col, a, b) => { if (/^(date|assigndate)/.test(col)) return d19(a) === d19(b) || (d19(a).length === 10 && d19(a) + ' 00:00:00' === d19(b)) || (d19(b).length === 10 && d19(b) + ' 00:00:00' === d19(a)); const x = num(a), y = num(b); if (x != null && y != null) return Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(x)); if ((x === 0 && (b == null || b === '')) || (y === 0 && (a == null || a === ''))) return /_id$/.test(col); return String(a == null ? '' : a) === String(b == null ? '' : b); };
+    for (const q of Object.keys(SP)) {
+      const [key, cols] = SP[q], lm = {}, tm = {}; let qd = 0;
+      (LR[q] || []).forEach((r) => { lm[key(r, 'L')] = r; }); (TS[q] || []).forEach((r) => { tm[key(r, 'T')] = r; });
+      for (const kk of [...new Set([...Object.keys(lm), ...Object.keys(tm)])]) {
+        judged++; stepsJudged++;
+        if (!lm[kk] || !tm[kk]) { diffs++; qd++; say('  §MRPTWIN-DIFF ' + st.name + ' ' + q + ' ' + (lm[kk] ? 'legacy-only' : 'twin-only') + ' ' + kk); continue; }
+        for (const col of cols) { judged++;
+          // LG23 (bim-compiler prompts/FILM_CIVILWORKS_ERP_LIBERO.md §12.8): legacy's FORWARD assignment Qty = nodeMillis*1000*60 "minutes" in hours = nodeMillis*1000; the kernel writes the node's hours.
+          //   A cell is the gap only when the twin value IS the legacy value put right (trunc(legacy/1000 ms to minutes)/60) and legacy is not already right - reported LIBERO-GAP, never MATCH or DIFF.
+          if (q === 's_resourceassignment' && col === 'qty' && /"F"|ScheduleType.*F/.test(JSON.stringify(st.process || {})) && !same2(col, lm[kk][col], tm[kk][col]) && Math.abs(Math.trunc(Number(lm[kk][col]) / 1000 / 60000) / 60 - Number(tm[kk][col])) < 1e-6) { gaps.LG23 = (gaps.LG23 || 0) + 1; say('  §MRPTWIN-LIBERO-GAP LG23 ' + st.name + ' ' + q + ' ' + kk + ' .qty legacy=' + lm[kk][col] + ' twin=' + tm[kk][col]); continue; }
+          if (!same2(col, lm[kk][col], tm[kk][col])) { diffs++; qd++; say('  §MRPTWIN-DIFF ' + st.name + ' ' + q + ' ' + kk + ' .' + col + ' legacy=' + JSON.stringify(lm[kk][col]) + ' twin=' + JSON.stringify(tm[kk][col])); } }
+      }
+      say('  §MRPTWIN ' + st.name + ' ' + q + ' rows legacy=' + (LR[q] || []).length + ' twin=' + (TS[q] || []).length + ' ' + (qd ? 'DIFF ' + qd : 'MATCH'));
+    }
+  }
+  if ((REQ.then || []).length) say('§MRPTWIN-STEPS judged=' + stepsJudged + ((REQ.then || []).length && !stepsJudged ? ' VACUOUS' : ''));
   const nT = T.pp_order.length + T.m_requisition.length + T.ad_note.length;
   const verdict = !(pr && pr.ok) || nT === 0 ? (diffs ? 'DIFF' : 'INCONCLUSIVE') : (diffs ? 'DIFF' : 'MATCH');
-  say('§MRPTWIN-VERDICT ' + verdict + ' judged=' + judged + ' diffs=' + diffs + (OFF ? ' (--off)' : ''));
+  say('§MRPTWIN-VERDICT ' + verdict + ' judged=' + judged + ' diffs=' + diffs + (typeof gaps === 'object' && Object.keys(gaps).length ? ' libero-gaps=' + JSON.stringify(gaps) : '') + (OFF ? ' (--off)' : ''));
   process.exit(verdict === 'MATCH' ? 0 : 1);
 })().catch((e) => { _log('§MRPTWIN-VERDICT INCONCLUSIVE error ' + (e && e.stack || e)); process.exit(2); });

@@ -33,6 +33,17 @@ async function waitPilot() { for (let i = 0; i < 90; i++) { try { await sql('SEL
     (reply.rows.pp_mrp || []).forEach((m) => say('§MRPCASE-MRP ' + m.pp_mrp_id + ' ' + m.ordertype + '/' + m.typemrp + '/' + m.docstatus + ' prod=' + m.m_product_id + ' qty=' + m.qty + ' avail=' + m.isavailable + ' promised=' + m.datepromised + ' mo=' + (m.pp_order_id || '') + ' req=' + (m.m_requisition_id || '')));
     (reply.rows.pp_mrp_new || []).forEach((m) => say('§MRPCASE-MRPNEW ' + m.pp_mrp_id + ' org=' + m.ad_org_id + ' ' + m.ordertype + '/' + m.typemrp + '/' + m.docstatus + ' prod=' + m.m_product_id + ' wh=' + m.m_warehouse_id + ' qty=' + m.qty + ' avail=' + m.isavailable + ' active=' + m.isactive + ' promised=' + m.datepromised + ' start=' + m.datestartschedule + ' mo=' + (m.pp_order_id || '') + ' bl=' + (m.pp_order_bomline_id || '')));
     (reply.rows.ad_note_any || []).forEach((n) => say('§MRPCASE-NOTEANY org=' + n.ad_org_id + ' ' + n.code + ' rec=' + n.record_id + ' | ' + String(n.textmsg).replace(/\s+/g, ' ').slice(0, 160)));
+    // REQ.then = further processes on the SAME pilot state (CRP after MRP; LIBERO_MRP_SPEC §CRP legacy case GWC): each step's reply + reads are kept under reply.steps[name]
+    reply.steps = {};
+    for (const st of REQ.then || []) {
+      const t1 = Date.now(), r = st.process ? await oracle(Object.assign({ op: 'process', ctx: Object.assign({ date: ymd(today) }, REQ.ctx) }, st.process)) : { ok: true, summary: 'read only' }, rows = {};
+      say('§MRPCASE-STEP ' + st.name + ' ok=' + r.ok + ' ms=' + (Date.now() - t1) + ' summary=' + JSON.stringify(r.summary || r.error || r).slice(0, 400));
+      for (const [k, q] of Object.entries(REQ.stepQueries || {})) { rows[k] = await sql(q); say('§MRPCASE-STEPROWS ' + st.name + ' ' + k + ' n=' + rows[k].length); }
+      (rows.pp_order || []).forEach((o) => say('§MRPCASE-STEP-MO ' + st.name + ' ' + o.documentno + ' prod=' + o.m_product_id + ' start=' + o.datestartschedule + ' finish=' + o.datefinishschedule));
+      (rows.pp_order_node || []).forEach((n) => say('§MRPCASE-STEP-NODE ' + st.name + ' mo=' + n.documentno + ' node=' + n.value + ' res=' + n.s_resource_id + ' qtyreq=' + n.qtyrequiered + ' start=' + n.datestartschedule + ' finish=' + n.datefinishschedule));
+      (rows.s_resourceassignment || []).forEach((a) => say('§MRPCASE-STEP-ASSIGN ' + st.name + ' res=' + a.s_resource_id + ' "' + a.name + '" ' + a.assigndatefrom + ' .. ' + a.assigndateto + ' qty=' + a.qty + ' | ' + a.description));
+      reply.steps[st.name] = { process: r, rows };
+    }
     fs.writeFileSync(OUT, JSON.stringify(reply, null, 1)); say('§MRPCASE-SAVED ' + OUT);
     const written = (reply.rows.pp_order || []).length + (reply.rows.m_requisition || []).length + (reply.rows.ad_note || []).length;
     say('§MRPCASE-VERDICT ' + (pr.ok && written > 0 ? 'MEASURED' : 'INCONCLUSIVE') + ' mo=' + (reply.rows.pp_order || []).length + ' req=' + (reply.rows.m_requisition || []).length + ' notes=' + (reply.rows.ad_note || []).length + ' mrp=' + (reply.rows.pp_mrp || []).length);
