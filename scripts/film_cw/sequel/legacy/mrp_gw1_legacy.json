@@ -1,0 +1,114 @@
+{
+ "req": "mrp_gw1_req.json",
+ "today": "2026-12-19",
+ "promised": "2027-01-18",
+ "dump": "/home/red1/.cache/bim_bridge/snapshots/idempiere_pilot_20261219_083903.dump",
+ "process": {
+  "summary": "MRP process started at 19/12/26 08:39:18<br>Created MO=1, DO=0, MR=0, Notice=1 for Plant Fertilizer Plant<br>MRP process finished  at 19/12/26 08:39:18",
+  "pinstance": 1011739,
+  "isError": false,
+  "classname": "org.libero.process.MRP",
+  "ok": true,
+  "logs": []
+ },
+ "rows": {
+  "pp_mrp": [
+   {
+    "m_product_id": "50007",
+    "m_requisition_id": null,
+    "datestartschedule": "2027-01-18 00:00:00",
+    "pp_order_bomline_id": null,
+    "datefinishschedule": "2027-01-18 00:00:00",
+    "pp_order_id": null,
+    "datepromised": "2027-01-18 00:00:00",
+    "dateordered": "2026-12-19 00:00:00",
+    "pp_mrp_id": "9900001",
+    "planner_id": null,
+    "isavailable": "Y",
+    "typemrp": "D",
+    "qty": "10",
+    "s_resource_id": null,
+    "docstatus": "IP",
+    "ordertype": "SOO"
+   }
+  ],
+  "pp_order": [
+   {
+    "priorityrule": "5",
+    "ad_workflow_id": "50017",
+    "scheduletype": "D",
+    "m_product_id": "50007",
+    "datestartschedule": "2027-01-18 00:00:00",
+    "description": " | MO generated from MRP",
+    "datefinishschedule": "2027-01-18 00:00:00",
+    "c_doctype_id": "50002",
+    "pp_order_id": "1000020",
+    "datepromised": "2027-01-18 00:00:00",
+    "dateordered": "2026-12-19 08:39:18",
+    "documentno": "80000",
+    "planner_id": "101",
+    "yield": "0.0",
+    "docaction": "CO",
+    "qtyentered": "100.000000000000",
+    "s_resource_id": "50000",
+    "docstatus": "DR",
+    "qtyordered": "100.000000000000",
+    "pp_product_bom_id": "50005",
+    "m_warehouse_id": "50002"
+   }
+  ],
+  "pp_order_bomline": [
+   {
+    "scrap": "1.000000000000",
+    "m_product_id": "50008",
+    "componenttype": "CO",
+    "qtybom": "70.000000000000",
+    "line": "10",
+    "qtyrequiered": "7070.71",
+    "pp_order_id": "1000020"
+   },
+   {
+    "scrap": "0",
+    "m_product_id": "50014",
+    "componenttype": "PK",
+    "qtybom": "1.000000000000",
+    "line": "20",
+    "qtyrequiered": "100",
+    "pp_order_id": "1000020"
+   }
+  ],
+  "m_requisition": [],
+  "ad_note": [
+   {
+    "reference": "Fertilizer#70 Fertilizer #70",
+    "record_id": "9900001",
+    "code": "MRP-080",
+    "ad_note_id": "1000128",
+    "textmsg": "Quantity  Less than Minimum \n\nIndicates that a supply order was created for a quantity less than the minimum quantity set in Product Planning Data Quantity Plan:10.0000 Minimum Order Qty:100.000000000000",
+    "ad_user_id": "101"
+   }
+  ],
+  "pp_mrp_new": [],
+  "pp_order_any": [
+   {
+    "documentno": "80000",
+    "m_product_id": "50007",
+    "ad_org_id": "50001",
+    "created": "2026-12-19 08:39:18",
+    "isactive": "Y",
+    "pp_order_id": "1000020",
+    "docstatus": "DR",
+    "qtyordered": "100.000000000000"
+   }
+  ],
+  "ad_note_any": [
+   {
+    "record_id": "9900001",
+    "code": "MRP-080",
+    "ad_note_id": "1000128",
+    "ad_org_id": "50001",
+    "textmsg": "Quantity  Less than Minimum \n\nIndicates that a supply order was created for a quantity less than the minimum quantity set in Product Planning Data Quantity Plan:10.0000 Minimum Order Qty:100.000000000000"
+   }
+  ]
+ }
+}

@@ -22,6 +22,9 @@ case "$1" in
    $PG psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c "drop database if exists \"$T\"" -c "create database \"$T\""
    $PG pg_restore -U postgres -d "$T" --no-owner --role=postgres < "$f" 2>"$DIR/restore_$T.err" || echo "§SNAPSHOT restore pg_restore rc!=0 (see $DIR/restore_$T.err; owner/ext warnings are normal)"
    echo "§SNAPSHOT restore db=$T from=$f"
-   if [ "$T" = "$DB" ]; then ~/idempiere-pilot/start.sh; echo "§SNAPSHOT server starting; wait for /webui/ 200 then sleep 10"; fi;;
+   # first LIVE restore (2026-12-19, MRP case GW1): the server was started while Postgres still refused TCP after the restore ("Connection to localhost:5432 refused" ->
+   # "Adempiere.startupEnvironment: No Database", never retried, /webui/ 503). Wait until a TCP login as the server's user works before starting it.
+   if [ "$T" = "$DB" ]; then i=0; until docker exec postgres psql -h localhost -U adempiere -d "$DB" -Atc "select 1" >/dev/null 2>&1 || [ $i -ge 60 ]; do i=$((i+1)); sleep 2; done
+     echo "§SNAPSHOT postgres tcp ready after ${i} tries"; ~/idempiere-pilot/start.sh; echo "§SNAPSHOT server starting; wait for /webui/ 200 then sleep 10"; fi;;
  *) echo "usage: $0 take|restore [dump]|list|verify <dump>"; exit 2;;
 esac
