@@ -48,6 +48,9 @@ module.exports = async function beats(K) {
     b7_routing: ['Units by Cycles'], b7_planning: ['Workflow'], b8_orders: ['Quantity'], b8_mo_activities: ['Duration Real'], b9_po: ['Price'], b10_collectors: ['Movement Quantity'] };
   const fmt = (n) => Number(n).toLocaleString('en-US', { maximumFractionDigits: 4 });
 
+  // FILM_PLAN=only: film 3 (planning) - its own beats file, no baseline beats; every helper above is handed over
+  if (process.env.FILM_PLAN === 'only') { await require(process.env.PLAN_BEATS || './rec_plan_beats.js')({ win, pick, pickCell, find, toGrid, toForm, hidePanels, cols, visRows, tabGo, sql, one, page, PL, FACT, NO, say, hold, beat, hclick, shot, status, CL }); return; }
+
   // ── B1 the BOQ is a project: 5 lines, quantities from the model, prices from the tender list ──
   beat('b1_project');
   if (await win(116, 'Project') && await pick(/CW-SEQ|Civil Works Project/)) {
