@@ -15,6 +15,20 @@ const _log = console.log, KLOG = []; console.log = function () { KLOG.push(Array
 const args = process.argv.slice(2), REQF = args.find((a) => !a.startsWith('--')), OFF = args.includes('--off');
 const LEGF = (args.find((a) => a.startsWith('--legacy=')) || '').slice(9) || REQF.replace(/_req\.json$/, '_legacy.json');
 const REQ = JSON.parse(fs.readFileSync(REQF, 'utf8')), LEG = JSON.parse(fs.readFileSync(LEGF, 'utf8'));
+// LG25 (bim-ootb LIBERO_MRP_SPEC §LG25): the kernel dates a plan differently from legacy BY DECISION. So a case runs TWICE: under legacy's rule (MRPTWIN_RULE=legacy, SOURCE.lg25 off) the
+//   port must MATCH legacy - that verdict is the case's verdict; under the kernel's rule every cell that moves is reported LIBERO-GAP LG25 (never MATCH, never DIFF) and counted.
+if (!process.env.MRPTWIN_RULE) {
+  const cp = require('child_process'), run = (rule) => cp.spawnSync(process.execPath, [__filename].concat(args), { encoding: 'utf8', env: Object.assign({}, process.env, { MRPTWIN_RULE: rule }), maxBuffer: 1 << 28 });
+  const leg = run('legacy'), ker = OFF ? null : run('kernel');
+  process.stdout.write(leg.stdout || ''); if (leg.stderr) process.stdout.write(leg.stderr);
+  if (ker) {
+    const dl = (o) => new Set(String(o.stdout || '').split('\n').filter((l) => /§MRPTWIN-DIFF/.test(l)).map((l) => l.trim())), a = dl(leg), moved = [...dl(ker)].filter((l) => !a.has(l));
+    moved.slice(0, 12).forEach((l) => _log('  §MRPTWIN-LIBERO-GAP LG25 ' + l.replace('§MRPTWIN-DIFF ', '').slice(0, 200)));
+    const kv = (String(ker.stdout || '').match(/§MRPTWIN-VERDICT[^\n]*/) || ['(no verdict)'])[0];
+    _log('§MRPTWIN-LG25 kernel rule: ' + moved.length + ' cells differ from legacy that match under legacy\'s rule = LIBERO-GAP LG25' + (moved.length > 12 ? ' (first 12 shown)' : '') + ' | kernel-rule run: ' + kv.replace('§MRPTWIN-VERDICT ', ''));
+  }
+  process.exit(leg.status == null ? 2 : leg.status);
+}
 (async function main() {
   const initSqlJs = require(SQLJS), SQL = await initSqlJs({ locateFile: (f) => path.join(SQLJS, 'dist', f) });
   const db = new SQL.Database(new Uint8Array(fs.readFileSync(path.join(ERP, 'ad_seed.db'))));
@@ -35,6 +49,7 @@ const REQ = JSON.parse(fs.readFileSync(REQF, 'utf8')), LEG = JSON.parse(fs.readF
   const reg = PR.create(host); await reg.installBundle('file://' + path.join(ERP, 'plugins', 'libero_manufacturing.mjs'));
   if (!OFF) { await reg.startBundle('org.idempiere.mfg'); await reg.need({ table: 'pp_order' }); }
   say('§MRPTWIN-BUNDLE ' + KLOG.filter((l) => /2Pack|PACK|Pack In|packin|§PLUGIN/i.test(l)).slice(-6).map((l) => String(l).slice(0, 160)).join(' || '));
+  if (!OFF) { (await import('file://' + path.join(ERP, 'plugins', 'libero_mrp.mjs'))).SOURCE.lg25 = process.env.MRPTWIN_RULE === 'kernel'; say('§MRPTWIN-RULE ' + process.env.MRPTWIN_RULE + ' (SOURCE.lg25=' + (process.env.MRPTWIN_RULE === 'kernel') + ')'); }
   say('§MRPTWIN-CLASS 53016=' + (k.one('SELECT classname c FROM ad_process WHERE ad_process_id=53016') || {}).c);
   const c = REQ.ctx, S = { clientId: c.client, orgId: c.org, userId: c.user, roleId: c.role, warehouseId: c.wh, actor: 'case:mrp-gw1' };
   const maxBefore = { pp_mrp: Number(k.one('SELECT MAX(pp_mrp_id) m FROM pp_mrp').m || 0), pp_order: Number(k.one('SELECT MAX(pp_order_id) m FROM pp_order').m || 0) };
