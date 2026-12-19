@@ -49,3 +49,13 @@ Beats, cards and narration each pass their witness; the film is delivered; the s
 - **Run:** builder `seq_build.js <db> --plan --boq=…` → `§CW-SEQ-VERDICT PASS judged=56` (the earlier text said 55; the builder now judges 56); recorder `FILM_PLAN=only DRY=0 rec_seq.js` with `rec_plan_beats.js` (take2, 123 s, `§SEQ_VERDICT COMPLETE facts=7 inconclusive=0`); `cards_plan.py`; `build_cw.py` facts/assets/voice/video/fit/mux with `CW_BEATS=beats_plan`; narration `prompts/film_narration_civilworks_planning_film3_en.tsv`.
 - **Witnesses:** fit 15 of 15 DETAIL, 0 SHORT, 0 SKIP, 0 WRONG tone; `witness_plan_film.py` PASS judged=24 failed=0 (log `~/bim-compiler/build/film_cw_plan/witness_film.log`, not committed): longest silence 6.71 s, loudness -16.7 LUFS, 39 facts each found in its named log, frames 6,212 = silent picture, cards at their times, no name but "Civil Works". Sidecar witnesses: `witness_master_sidecar.js` PASS 8 of 8, `witness_5d_rates_no_db.js` PASS 5 of 5.
 - **Found while recording (not hidden):** (1) the ERP's Activity grids (Manufacturing Workflows and the order's Order Activity) show **Units by Cycles blank** although the row holds 26 (and the baseline's 24): a twin L&F gap against legacy, so the film never claims the per-day figure is visible on that screen; it is said from the order's duration and the plan cards. (2) The builder's last FINDING line ("plant crews at the 24-a-day routing rates … not yet scaled") is stale after §14.9 scaled the plant; the film does not use it. (3) The plan routings' descriptions still read "Casting 1 day per cycle of 24" (baseline text) while their nodes hold 26.
+
+## 7. Owner direction 2026-12-19 (after DONE): the 4D5D page is a shared lens
+- The 4D5D HTML page is a **graphical extraction** that takes its inputs from one of two sources: the BIM side (the building's extracted database) or the ERP side (the `4d.v1` schedule JSON and `5d.v1` quantity JSON, plus the rates JSON). It is one page, not two.
+- The ERP side needs no geometry. Elements are optional; without them the page shows schedule and cost only.
+- Built pieces (branch `feat/schedule-rates-json` in bim-ootb): `json4D`, `json5D`, and the Node witness `tests/witness_sep_schedule_rates_json.js` (PASS 7 of 7 on the plan's files). Not yet built: the standalone page and its browser check.
+
+## 8. Film 3 title (proposed, for the cover card)
+- Line 1: **Civil Works**
+- Line 2: **From one order to a programme**
+- Line 3: **Planned by the ERP from its own rows · 19 December 2026**
