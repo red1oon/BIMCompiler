@@ -35,6 +35,8 @@ counting `CACHE_VERSION`) · Developer Guide §5.1/§5.2 live (fetched back) · 
 **Handed over, not this lane's:** `index.html:181` dead `viewer/bonsai_kernel.js` tag (landing page's occt-wasm preload silent since #550) · `modeller/dxf_import_ui.js:12` / `dxf_export_ui.js:11` hand `?v=` (Modeller lane) · 5 ERP wiring witnesses failing on main before and after B4-HASH.
 Kept worktrees (untracked renders for a recut, owner may delete): `/tmp/wt-film5`, `/tmp/wt-film6`.
 
+**000. 2026-12-19 (owner: "resume software/VSC" … "Viewer first, write the spec in the prompt file"): PART G — The Code Dictionary is SPECCED (the codebase as an AD window over `CF_` tables, asked with a port of iDempiere `Query`; table writers as a contract = Part D's owner table). Nothing built. READY: G0 (viewer extractor + W-CODE-DICT), then G1. Open: G-1 name, G-2 Query in the kernel or dev-only, G-3 several declared writers.**
+
 **0. SESSION CLOSE 2026-11-18 (tenth session; owner: "resume VSC" → "proceed").** Done, merged, verified on main:
 B1-Q1..Q3 answered (A / yes / session cites + owner OK; #944) · the 37 order edges read in code and confirmed by the owner (#947) · **B1 ✅**: deps tool + W-DEPS-CAND (bim-ootb #3245),
 the modeller written from `modeller/modules.json` (#3250 → `b9b2e522`; `§MANIFEST_ROUNDTRIP … claims=15/15 red=12/12 order_check=PASS deps_declared=25 verdict=PASS`; live `modeller/sw.js` v295 fetched back;
@@ -66,6 +68,7 @@ Done this session (tenth): B1, E0, E1, F-25 `x0`, F-26 `x0 session` + SessionEnd
 | B | **B0 ✅** (#3200, W-MANIFEST-ROUNDTRIP in CI) · **B1 ✅** 2026-11-18 (#3245, #3250: modeller written from modules.json, 25 deps declared) · **B-1 ✅** 2026-11-18 content hashes, own step · **B-2 ✅** 2026-11-18 per-module flag as today · **B-5 ✅** tool proposes deps, a person confirms · **B-3 ✅** owner + witnesses per module · **B-4 ✅** plugin precache derived, `BUILTINS` untouched | **B2 ✅** and **B3 ✅** 2026-11-20 (#3367, #3373, #3378): viewer, ERP and modeller written from `modules.json`, 261 deps declared. **B3-Q2 ✅** 2026-11-21 (outside pages in now). **B3-Q3 ✅** (gallery frozen). **B3-OUT ✅** 2026-11-22 (bim-ootb #3385 → `0fa163b8`). B4-HASH design started: Q1 ✅ (hash the git file), Q2 ✅ (counting `vNNN` kept, raised by the tool), **B4-HASH ✅** 2026-11-23 (#3402 → `fc2f8216`). Part B done; next: FILM 6, then Part D |
 | C, D | not started; B's data is now there for all three apps (D can start: D spec) | — |
 | E | **E0 ✅** 2026-11-18 `witness_kit/paths.js` (#3256) | ask E-1 (the `PROVES:` header) |
+| G | specced 2026-12-19 (Code Dictionary); nothing built | G0: viewer extractor + W-CODE-DICT (no decision needed) |
 | F | every row that needs no data from B to E is built (§F index, F.0 to F.35) | F-2 ceilings on 2026-11-30; the F-1 headless Fetch-back button (unbuilt, browser go given); rows waiting on B/D/E data |
 
 **3. The tools (bim-ootb `devtools/`; Developer Guide §4.1, §4.2, §5.6, §6, §6.1 live).** **Code Facts** (formerly X0, renamed 2026-11-18, §F.40) answers questions about this code from the repo's own indexes (where a name is written, what a tag means, how a file reaches users, what a change costs). Read-only, no network. Two forms: a VS Code extension (`devtools/vscode/code-facts/`) and a terminal command (`node devtools/code-facts/code-facts.js <verb>`, verbs `where uses tag loaded cost last context check pure bump session`); an optional facts server for an AI assistant, `devtools/mcp/code-facts/`, is OFF by default. In the editor: F12 / hover / Find All References on
@@ -1416,6 +1419,105 @@ T0 *the documented fetch URL is alive*: `curl -sIL https://github.com/red1oon/bi
 **Not in this slice:** starting VS Code from the process on a machine where the `vscode://` handler is not registered (the guide's existing trap row says how to check); the `?devhover=1` page switch (rejected here: it would put a devtools path in a shipped page, which the isolation witness `pages_naming_it=0` forbids for Code Facts and which the hover lane keeps the same way); the Modeller's overlay (`dxf_hover.js`) stays a bookmarklet.
 
 **§F.42 RESULT — BUILT 2026-12-03 (bim-ootb PR #3632; Developer Guide §3.1 + §4.3 updated in the same bim-compiler PR).** `scripts/dev.js` (D1 setup · D2 hover indexes of this tree · D3 server for this tree · D4 `code <workspace>` · D5 URLs), the plugin `erp/plugins/dev_tools.mjs` + `dev_tools_process.mjs` (AD_Process 9560001 `Developer Tools (VS Code)`, AccessLevel 4 like Sequence Check, menu leaf in General Rules next to SQL Doctor, installed STOPPED), witnesses `scripts/tests/witness_dev_start.js` and `erp/tests/witness_dev_tools_plugin.js`. **Logs:** `§DEVS verdict=PASS judged=6 failed=0` (DEV1 dry run: every step listed, no file changed, no listener; DEV2 real run: both indexes with `root` = this tree, server answers the index with the same root, 3 URLs; DEV3 second run `skipped=present`, pid file unchanged; DEV4 a port serving another tree is named with its root, run ends FAIL with a gap, nothing started over it; DEV8 the guide names the command, the process and every documented flag) and `§DEVP verdict=PASS judged=11 failed=0` (DEV5 class registered, 2 of 2 parameters, same AccessLevel as Sequence Check, wiring; DEV6 in a real Chromium on `127.0.0.1` the overlay is loaded (`§ERP_HOVER installed index_entries=317`) and exactly one link `vscode://file/<root>` is built, with both parameters off nothing happens; DEV7 on `dev.example` (mapped to 127.0.0.1) it refuses and loads/links nothing, and the FALSIFIER, the same chunk with its host check removed, makes the same judge fail). **Design notes:** the VS Code step is `code <workspace>` (not `-r`): it focuses the window that already holds the workspace, else opens one, and starts VS Code when it was not running; from the page the same effect is the `vscode://file/<root>` link (the OS starts the app). The `?devhover=1` page switch was REJECTED in the spec (a devtools path in a shipped page). **Honest limits:** the link reaches only the DEFAULT profile (a window started by `setup.js --open` on its throwaway profile is not reachable: `dev.js --install` is the answer, said in the guide); `dev.js` was not run with VS Code actually started in this session's witness (`--no-code`; the launch line is covered by `--dry-run` and by the owner's manual run); on a machine without a registered `vscode://` handler the process builds the link and nothing opens.
+
+## PART G — The Code Dictionary: the codebase as an AD window, asked with Query   (owner 2026-12-19; spec only, nothing built)
+
+**Owner, 2026-12-19:** *"how myself can resume your AI level vibe coding ingenuity when tokens run out … they are daunting from my iDempiere Java
+background. Perhaps something that lets me visualize the business side of the codebase from my strength"* · on the first idea (the code as an AD
+window): *"I can go with 1, if you think further how the other BIM Viewer and Modeller also can be done as such. Note that i heavily use and very
+efficient to think in MQuery class ORM"* · *"Viewer first, write the spec in the prompt file. Will this also help as a template or pattern to
+ensure a more disciplined orderly manner to how our codebase design. Sort of a code to a contract concept?"*
+
+**The principle.** In iDempiere a developer starts from a TABLE and asks who touches it. All three apps are SQLite underneath, so the same start
+works everywhere: ERP tables (`c_order` …), the Viewer's building DB (`elements_meta`, `element_transforms`, `tasks` …), the Modeller's rules /
+library / .rvt record tables. ONE dictionary, ONE window, the apps differ only in rows (AD-LAYER LAW: no per-app screen).
+
+**Now vs Ours (the same question, "who writes element positions in the Viewer?").** Now: ask an AI, or grep 271 files. Ours: open the window
+*Table* on `element_transforms`, tab *Writers*; or type `new Query("CF_TableAccess", "TableName=? AND Mode=?").setParameters("element_transforms","W").setOrderBy("Module").list()`.
+An answer is a saved query that reruns with no tokens.
+
+**Measured 2026-12-19, bim-ootb main `b90f73554`, by grep (an upper estimate; G0's parser count replaces it, see traps in ▶▶ 7):**
+`viewer/*.js` = 271 files (top level) · 160 hold a SQL keyword line, 1,342 such lines · 34 lines build the table name at run time ·
+most-named tables: `elements_meta` 443, `element_transforms` 263, `tasks` 102, `spatial_structure` 49, `kernel_ops` 39, `task_sequences` 38,
+`task_elements` 38, `element_instances` 34 · the grep also counted a "table" called `the` 19 times (prose "from the"): the reason G0 parses and
+lets SQLite judge · SQL is run through `db.exec` 170, `db.run` 162, `db.prepare` 62, `A.db.exec` 59 and ≥ 11 other handles (`A.libDb`,
+`A.diffDb`, `A.cityDb`, `_rwDb` …) · no port of iDempiere's `Query` exists in `erp/` or `common/` (grep for the class and for
+`setParameters(` / `firstOnly(` / `setOrderBy(`: 0 hits) · `espree` and `sql.js` are in `node_modules`; 36 building DBs in `buildings/`.
+
+**Design.**
+- **The data: `code_facts.db`**, a dev-side SQLite file, GENERATED by `scripts/gen_code_dict.js`, never committed, never shipped, named by no
+  page / `sw.js` (minimalism §13; perf budget: 0 bytes to users). Tables, named the iDempiere way:
+  `CF_App` · `CF_Module` (from `<app>/modules.json`: file, deps, lazy / boot, owner) · `CF_Table` (name, which DB it lives in, columns from a
+  real DB's schema) · `CF_Function` (module, name, line) · **`CF_TableAccess`** (function, table, `Mode` R / W / DDL, file, line, DB handle,
+  `Certainty` EXACT / DYNAMIC / UNKNOWN, the SQL text). Later slices add `CF_Tag` (the `§` index Code Facts already has), `CF_Witness`
+  (Part E's proof map), `CF_Verb` (door verbs), `CF_Panel`, `CF_Pipeline` + `CF_PipelineStep` (ordered steps, each reading and writing tables:
+  the job-stream view). Existing indexes are READ, not rebuilt (one implementation per responsibility): modules.json, the Code Facts field /
+  tag index, the hover indexes.
+- **The extractor (G0), parser first, SQLite as the judge.** `espree` finds every string / template literal handed to a call; a literal that
+  starts a SQL statement is one unit of the denominator. A small tokenizer names its tables and mode. The independent side: the same literal is
+  PREPARED by SQLite against a real building DB's schema and its `EXPLAIN` program is read (`OpenRead` / `OpenWrite` root pages, mapped to
+  tables through `sqlite_master`); the two answers must agree. A literal with a `${}` or `+` in the table position cannot be prepared: it is
+  kept as a `DYNAMIC` row with its file:line, never dropped and never guessed.
+- **The question language (G1): a port of `org.compiere.model.Query`** (oracle:
+  `~/idempiere-dev-setup/idempiere/org.adempiere.base/src/org/compiere/model/Query.java`: `setParameters` :163, `setOrderBy` :189,
+  `setOnlyActiveRecords` :226, `list` :320, `first` :353, `firstOnly` :411, `firstId` :457, `aggregate` :549, `count` :654, `match` :674).
+  Slice 1 = `new Query(table, where)` + `setParameters` · `setOrderBy` · `list` · `first` · `firstOnly` (throws on a second row, as the Java
+  does) · `count` · `match` · `aggregate`; READ-ONLY, rows are plain objects (no PO). Lives dev-side at `devtools/code-facts/query.js`, with
+  a verb `code-facts q '<Query expression>' [--db <file>]`: default DB = `code_facts.db`; `--db buildings/<x>.db` asks a building with the
+  same syntax. Whether the class later enters the kernel for ERP data is G-2 (open).
+- **The window (G2): a plugin, zero host code.** `erp/plugins/code_dict.mjs`, the §F.42 pattern (`dev_tools.mjs`): installed STOPPED,
+  refuses unless the page is on `localhost` / `127.0.0.1`, menu leaf beside Developer Tools. It stages AD windows over the `CF_` tables, and the
+  generic engine draws them: *Table* (tabs Columns · Readers · Writers · Proof), *Module* (Functions · Depends on · Used by · Tables touched),
+  later *Verb / Panel* and *Pipeline* (Steps). Zoom between them is the engine's own zoom; a file:line field opens VS Code (`vscode://file/…`,
+  as §F.42 builds it). **To read in code before G2 is specced further (not assumed here):** how a plugin hands the engine a second SQLite file
+  (attach, or stage the rows into the running DB), and what a staged read-only window needs. If the engine cannot do it generically, that is a
+  generic-engine gap to fix there, never a special case for this plugin.
+- **Code to a contract (G3) — the answer to the owner's question: yes, and it is Part D's owner table with the table as the question.**
+  Extract first, then freeze (never author-then-gate): once G0's map is stable for an app, each table's WRITERS are declared (one line per
+  table: the owning module(s)), reads stay free. From then on a write from an undeclared module is a red check, and a new table without a
+  declared writer is a red check. So the dictionary is not only a map for reading: it is the declared shape the code must keep, the same way
+  W-MANIFEST-ROUNDTRIP holds the load order and W-CORE-PURE holds the core. The declaration lives where D-1 already decided
+  (`<app>/questions.json`, question form "writes `<table>`"), so there is ONE owner table, not a second one beside Part D.
+  The pattern for any later rule of design: **extract what is → show it in the window → declare it → gate the difference.**
+
+**Slices, in order.** G0 extractor + `CF_Module` / `CF_Table` / `CF_Function` / `CF_TableAccess`, VIEWER only · G1 `Query` port + the `q`
+verb · G2 the window plugin · G3 the writers contract for the viewer · G4 the Modeller (same generator, new rows; the .rvt record tables are
+the lab-bench case) · G5 the ERP (the field-layer hover's index joins as rows) · later: Verb / Panel / Pipeline tabs, "follow one document"
+(a recorded run shown as ordered rows), the Java ↔ JS index as a column.
+
+**Witnesses (each names its issue; X of N, N from the data, never a hand-picked list).**
+- **W-CODE-DICT** *(issue: "the map misses a writer, or invents a table")*: N = every SQL literal the parser finds in `viewer/`; for each
+  static one the tokenizer's tables + mode = SQLite's own `EXPLAIN` answer. Red controls: a planted write in a copy of one file must appear
+  as a new `W` row; a table name planted in a comment and in a prose string must NOT appear. Verdict
+  `§CODE_DICT app= literals= static= dynamic= unknown= tables= same_as_sqlite= red= verdict=`; INCONCLUSIVE (never PASS) when no building
+  DB is there to prepare against, or `static=0`.
+- **W-CF-QUERY** *(issue: "the port answers differently from the Java it copies")*: each method's result = the rows of the hand-written SQL
+  for the same question on the same DB; `firstOnly` on two rows throws; a wrong parameter count throws; the SQL text it builds is compared
+  with what `Query.java` builds for the same call (read from the Java, cited by line). Verdict `§CF_QUERY methods= same= red= verdict=`.
+- **W-CODE-DICT-WINDOW** *(issue: "a window that opens but shows other rows")*: X of N dictionary windows open through the generic engine;
+  per tab, grid row count and parent id per row = the DB's count; one zoom per window lands on the right record; on a non-local host the
+  plugin refuses, and the falsifier (host check removed) makes the judge fail. No per-window code: the PR states lines + / − in the engine (target 0 / 0).
+- **W-TABLE-CONTRACT** *(issue: "a second writer slips in unseen")*: every `W` / `DDL` row's module is a declared writer of its table; red
+  control: a planted undeclared writer → FAIL; `DYNAMIC` rows are listed and counted, never passed silently.
+
+**Honest limits.** SQL built at run time (34 lines by today's grep) stays `DYNAMIC` until a recorded run names its tables (a later slice,
+from a run's own statement log). Writes that never pass through SQL (typed arrays, mesh buffers, the shared object's fields) are not in
+`CF_TableAccess`; the shared-object fields are already in the Code Facts index and join as their own tab. The tool gives the map and the
+question language; forming the hypothesis stays with the person.
+
+**OPEN DECISIONS (one per message, with the recommendation).**
+- **G-1** the name on screen and in the guide. Recommendation: **Code Dictionary** (window names *Table*, *Module*; tables `CF_…`).
+- **G-2** does `Query` stay a dev tool, or also enter the kernel so ERP plugins can use it? Recommendation: dev tool now (kernel stays light,
+  §13); decide again when G5 is reached.
+- **G-3** when G3 freezes the viewer's writers: a table written by several modules on purpose (e.g. `elements_meta`). Recommendation: allow
+  a declared list, as D-2 allowed `"extends"`; only an UNDECLARED writer is red.
+**READY with no decision:** G0 (generator + W-CODE-DICT, viewer). G1 can follow it without waiting.
+**Done when:** W-CODE-DICT, W-CF-QUERY, W-CODE-DICT-WINDOW and W-TABLE-CONTRACT PASS for the viewer with their red controls failing, the
+Developer Guide has a section the owner has walked himself, and the Modeller rows come from the same generator with no new window code.
+**DECISIONS:**
+- **G-0 (2026-12-19):** which app first. Owner: **"Viewer first"**.
+
+---
 
 ## ADVICE — from the session that built Part F, for the owner and the sessions that follow (2026-11-14)
 
