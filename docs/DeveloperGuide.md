@@ -740,6 +740,45 @@ tables of that statement; `PARTIAL` means confirmed with a run-time fragment lef
 runs, so it is listed and not guessed; `UNKNOWN` means the statement could not be checked against any real database on this machine.
 End a query with `.getSQL()` to see the statement instead of running it. `--json` prints whole values, `--limit 200` shows more rows.
 
+**The tables, and what their coded columns mean.** `W` is not a switch you set: it is a VALUE of the column `Mode`, written by the generator
+when it reads a statement. The dictionary has four such coded columns; everything else is a name, a number or text.
+
+| Table | One row per | Columns you will ask most |
+|---|---|---|
+| `CF_App` | app | `Name` (viewer, modeller, erp) |
+| `CF_Module` | code file | `Name` / `File`, `App`, `IsInManifest`, `LoadMode`, `Owner`, `DepsCount` |
+| `CF_Function` | named function | `Name`, `Line`, `CF_Module_ID` |
+| `CF_Table` | table any statement names | `Name`, `Apps`, `Kind`, `Source`, `Columns`, `Readers`, `Writers` |
+| `CF_TableAccess` | place where a statement touches a table | `TableName`, `Mode`, `File`, `Line`, `FunctionName`, `Certainty`, `Why`, `SqlText`, `DbHandle` |
+| `CF_ModuleTable` | file × table × mode | `Name`, `Mode`, `Sites` (how many places) |
+| `CF_Meta` | fact about this build | `head` (the commit it was built from), `generated`, `stats`, `refs` |
+
+| Column | Value | Meaning |
+|---|---|---|
+| `Mode` | `R` | the statement reads the table (`SELECT … FROM`, a `JOIN`) |
+| | `W` | the statement changes its rows (`INSERT`, `UPDATE`, `DELETE`, `REPLACE`) |
+| | `DDL` | the statement changes the table itself (`CREATE`, `ALTER`, `DROP`, an index on it) |
+| `Certainty` | `EXACT` | SQLite prepared the statement on a real schema and named the same tables |
+| | `PARTIAL` | the same, with a run-time fragment left out to prepare it; the fragment may add tables |
+| | `DYNAMIC` | the table's name is built while the program runs; listed, never guessed |
+| | `UNKNOWN` | the tables were read from the text only; SQLite could not prepare it here (`Why` says why) |
+| | `DIFF` | SQLite and the reader disagree; the build's witness fails on any such row |
+| `Why` (only when `UNKNOWN`) | `no_table` | no reference database on this machine has that table |
+| | `no_column` | the table is known, a column the statement names is not |
+| | `column_count` | an `INSERT … VALUES` with a number of values that fits no known shape of the table |
+| | `syntax` | SQLite cannot parse it once the run-time parts are taken out |
+| | `ambiguous_column` | a column name that two joined tables both have, used without its table |
+| | `no_function` / `no_module` / `other` | an SQL function or module this SQLite build lacks; anything else |
+| `Kind` (of a table) | `table` / `view` | found in a reference database or made by the code's own `CREATE` |
+| | `run-time name` | stands for names built while the program runs (shown as `${}`) |
+| | `none` | a statement that names no table at all |
+| | empty | named in code, in no reference database here |
+| `IsInManifest` | `Y` / `N` | the file is listed in its app's `modules.json`, or not |
+| `LoadMode` | `boot` / `lazy` / empty | loaded at start-up, on first use, or not in the manifest |
+
+`Readers` and `Writers` on `CF_Table` count places; `Writers` includes the `DDL` places. `Source` says where the table's shape was read from:
+`db:<file>` (a real database), `code:<file:line>` (the code creates it), or that no schema here has it.
+
 **3. Ask a building or the ERP with the same words:**
 
 ```
