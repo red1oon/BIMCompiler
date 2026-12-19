@@ -11,7 +11,7 @@
  "fixtureSql": [
   "UPDATE pp_product_bomline SET isactive='Y' WHERE pp_product_bomline_id IN (50012,50013)",
   "UPDATE m_product_po SET order_min=0, order_pack=0 WHERE (m_product_id, c_bpartner_id) IN ((133,121),(134,121),(135,121),(136,120),(137,120),(138,120))",
-  "INSERT INTO pp_mrp (pp_mrp_id, ad_client_id, ad_org_id, isactive, created, createdby, updated, updatedby, value, name, ordertype, typemrp, docstatus, m_product_id, m_warehouse_id, qty, dateordered, datepromised, datestartschedule, datefinishschedule, datesimulation, isavailable) VALUES (9900001, 11, 50001, 'Y', now(), 100, now(), 100, 'MRP', 'MRP', 'SOO', 'D', 'IP', 50007, 50002, 10, '{TODAY}', '{D}', '{D}', '{D}', '{TODAY}', 'Y')"
+  "INSERT INTO pp_mrp (pp_mrp_id, ad_client_id, ad_org_id, isactive, created, createdby, updated, updatedby, value, name, ordertype, typemrp, docstatus, m_product_id, m_warehouse_id, qty, dateordered, datepromised, datestartschedule, datefinishschedule, datesimulation, isavailable) VALUES (9900001, 11, 50001, 'Y', '{TODAY}', 100, '{TODAY}', 100, 'MRP', 'MRP', 'SOO', 'D', 'IP', 50007, 50002, 10, '{TODAY}', '{D}', '{D}', '{D}', '{TODAY}', 'Y')"
  ],
  "process": {
   "process": 53016,
