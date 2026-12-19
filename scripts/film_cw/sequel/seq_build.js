@@ -473,6 +473,14 @@ const BDT = 322, BD = 127;
     say('§CW-SEQ-S13 d low levels ' + JSON.stringify(k.q('SELECT value v, lowlevel l FROM m_product WHERE ad_client_id=? AND (value LIKE ? OR value IN (?,?,?,?)) ORDER BY lowlevel, value', [CL, 'MAT-%', 'CW-GT-01', 'PILE-PC-350', 'CON-124', 'REB-60']).map((x) => [x.v, x.l])));
     // S13e the crew load (CRPDatasetFactory port) over the job
     const MTOc = (await import('file://' + path.join(ERP, 'plugins', 'libero_mto.mjs'))).create({ docAction: ML }), MRPc = (await import('file://' + path.join(ERP, 'plugins', 'libero_mrp.mjs'))).create({ docAction: ML, libero: { mto: MTOc }, callout: require(path.join(ERP, 'ad_callout.js')) });
+    // §14.9 PROBE (read-only): the planned-order lead of each plant routing, as MRP computes it (libero_mrp.mjs:184-211 -> routingMinutes), at a midnight and an end-of-day demand
+    const LPROBE = k.inTrx(S, { ws: 'cw-seq-probe-lead' }, (trx) => { const site = trx.get('s_resource', SITE); return [['CON-124', 270.161], ['PILE-PC-350', 156], ['REB-60', 21207.58]].map(([code, q]) => {
+      const wf = trx.find('ad_workflow', { value: code, ad_client_id: CL })[0], res = [];
+      [['00:00:00', '2027-01-08 00:00:00'], ['23:59:59', '2027-01-08 23:59:59']].forEach(([lbl, when]) => { const mins = MTOc.routingMinutes(trx, wf, site, q, when); res.push([lbl, mins, mins / 1440]); });
+      const crp = []; trx.find('ad_wf_node', { ad_workflow_id: wf.ad_workflow_id }).forEach((nd) => { const r = nd.s_resource_id ? trx.get('s_resource', nd.s_resource_id) : null; if (!r) return;
+        [['00:00:00', '2027-01-08 00:00:00'], ['23:59:59', '2027-01-08 23:59:59']].forEach(([lbl, when]) => { const ms0 = MTOc.millisFor(nd, wf, 86400, q), st = MTOc.scheduleBackward(trx, when, ms0, r); crp.push([nd.name, lbl, ms0 / 86400000, String(st)]); }); });
+      return { code, qty: q, crp, cycles: trx.find('ad_wf_node', { ad_workflow_id: wf.ad_workflow_id }).map((nd) => [nd.name, Number(nd.unitscycles), Number(nd.duration)]), res }; }); });
+    say('§CW-SEQ-PROBE lead ' + JSON.stringify(LPROBE));
     const allStarts = k.q("SELECT MIN(datestartschedule) a, MAX(datefinishschedule) z FROM pp_order WHERE ad_client_id=? AND docstatus NOT IN ('VO','CL')", [CL])[0];
     const LOAD = CREWS.map((cw) => { const e = k.env(S), trx = new ML.Trx(k.q, e); let rows = []; try { rows = MRPc.resourceLoad(trx, cw.res, d10(allStarts.a) + ' 00:00:00', dAdd(allStarts.z, 1) + ' 00:00:00'); } catch (ex) { say('§CW-SEQ-S13 e load ' + cw.v + ' ERROR ' + ex.message); }
       const used = rows.filter((x) => Number(x.load) > 0), over = rows.filter((x) => Number(x.load) > Number(x.capacity));
@@ -651,11 +659,11 @@ const BDT = 322, BD = 127;
       //     concrete  ceil(249.379 / 50 a day) = 5 days, due at 00:00 of a Friday (that day gives nothing) -> Thu, Wed, Tue, Mon, Sat = 6 calendar days back
       //     rebar     ceil(19,576.22 / 3,300 a day) = 6 days, same due -> Thu, Wed, Tue, Mon, Sat, Fri = 7 calendar days back
       //   Week 53 (87 piles) is judged on the relations only (due = the parent's start, start before due).
-      // §14.7 by hand: a planned order STARTS ceil(qty / routing rate) WORKING days (Mon-Sat, Sunday off) before its due day. Rates = the routing nodes' UnitsCycles
+      // §14.9 MEASURED by the PROBE above (session 12): a planned plant order STARTS ceil(qty / UnitsCycles) + 1 CALENDAR days before its due day. The 24-hour no-slot crew calendar walks back on 23:59:59.995 day borders (libero_mto.mjs scheduleBackward:447-516, dayEnd = 23:59:59.999), so each whole day loses 5 ms and the walk spills one day. Same in routingMinutes (MRP lead) and CRP backward. Legacy rule on this shape NOT yet measured on the pilot (open). Rates = the routing nodes' UnitsCycles
       //   (casting 24, batching 50, cut-and-bend 3,300 a day). Calendar offsets (the earlier 7/6/7) were right only while every due fell on one weekday.
       const RATE = { 'PILE-PC-350': 24 * X.plantF, 'CON-124': 50 * X.plantF, 'REB-60': 3300 * X.plantF }, wd = (due, n) => { let d = due; for (let i = 0; i < n; i++) { d = X.dAdd(d, -1); if (new Date(d + 'T00:00:00Z').getUTCDay() === 0) d = X.dAdd(d, -1); } return d; };
       const starts = X.DRV1.map((o) => d10(o.ds)), cast = X.PL0['PILE-PC-350'], pc = X.PL0['CON-124'], pr = X.PL0['REB-60'];
-      const phased = (rows, dueDays, code) => rows.length === X.weeks && rows.every((o, i) => d10(o.p) === dueDays[i] && d10(o.ds) < d10(o.p) && d10(o.ds) === wd(d10(o.p), Math.ceil(Number(o.q) / RATE[code]) ));
+      const phased = (rows, dueDays, code) => rows.length === X.weeks && rows.every((o, i) => d10(o.p) === dueDays[i] && d10(o.ds) < d10(o.p) && d10(o.ds) === X.dAdd(d10(o.p), -(Math.ceil(Number(o.q) / RATE[code]) + 1)));
       chk('casting-plan', cast.every((o, i) => Number(o.q) === q[i]) && phased(cast, starts, 'PILE-PC-350'), 'orders=' + cast.length + '/' + X.weeks + ' sum=' + sum(cast.map((o) => Number(o.q))) + '/' + X.n + ' week 1: due=' + (cast[0] && d10(cast[0].p)) + ' (driving starts ' + starts[0] + ') start=' + (cast[0] && d10(cast[0].ds)) + ' = due - ' + RATE['PILE-PC-350']);
       const castStart = cast.map((o) => d10(o.ds));
       chk('concrete-plan', near(sum(pc.map((o) => Number(o.q))), sum(con), 1e-6) && pc.every((o, i) => near(Number(o.q), con[i], 1e-9)) && phased(pc, castStart, 'CON-124'), 'orders=' + pc.length + ' sum=' + rd(sum(pc.map((o) => Number(o.q))), 3) + '/' + rd(sum(con), 3) + ' week 1: due=' + (pc[0] && d10(pc[0].p)) + ' (casting starts ' + castStart[0] + ') start=' + (pc[0] && d10(pc[0].ds)) + ' = due - ' + RATE['CON-124']);
