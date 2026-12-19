@@ -76,3 +76,27 @@ Beats, cards and narration each pass their witness; the film is delivered; the s
 - **Recorder (unchanged `rec_v3.js` legDash):** `LEG=dash ERP_REPO=~/bim-ootb FILM_DB=~/Projects/SYSNOVA/CivilWorksERP.db BRAND_LOGO= node scripts/film_cw/rec_v3.js build/film_cw_plan/take_dash` (software GL, Classic layout, no `DASH_THEME`). ERP_REPO = bim-ootb main (capex at #4092, no 4D/5D nav link; the `/tmp/wt-sep` tree carries that link, so it was NOT used). Log `take_dash/rec_v3.log`: beats dash_top 1.60, dash_bottom 17.24, dash_end 20.75; `dash_pageerrors=0`.
 - **Beat table:** `beats_plan.py` chapter card `ch7` (kicker "7": chapters 1-6 already exist, so "5" would repeat) + `sub` beat `dash`, one range cut at the recorder's beats (1.60 to 17.14 s), narration from `{dash_projects}` and `{dash_budget}` only; placed after the master-schedule chapter, before the chain card. Other chapters and numbers unchanged.
 - **Film:** `~/bim-compiler/build/film_cw_plan/CivilWorks_Civil_Works_Project_Using_Libero_Mfg_EN_2026-12-19_dashboard.mp4` (277.96 s, 6,671 frames, 24 fps). Earlier files untouched. Not pushed. `witness_plan_film.py` PASS judged=27 failed=0 (now also: ranges against their own recording, `dashboard-leg`, `dashboard-no-4d5d`); sidecar witnesses PASS 8 and PASS 5; fit 16 of 16 DETAIL, tone_wrong=0.
+
+## ▶ RESUME — wrap-up 2026-12-19 (read this first in a new session)
+**State**
+- **Film 3** ("Civil Works Project Using Libero Mfg"): built. Latest file `build/film_cw_plan/CivilWorks_Civil_Works_Project_Using_Libero_Mfg_EN_2026-12-19_dashboard.mp4` (277.96 s, has the CAPEX dashboard chapter, no 4D/5D link). Not yet sent to the owner. The header still shows the text "Kernel-ERP" beside the SYSNOVA logo; the owner has not decided its replacement.
+- **Dashboard** (`capex/` in bim-ootb, branch `feat/schedule-rates-json`, head `df9021343`): title "Civil Works Dashboard" set through config; "Libero Schedule" is a standard link on every project row beside BIM, reading the dashboard's own database and client. Config `CFG.libero` points Civil Works BOQ (9000013) at the planning database project CW-SEQ (1000001). Database must be served at `capex/sample/cw_plan.db`; it is NOT committed.
+- **Libero Schedule** (`capex/libero_schedule.html`): reads works orders (pp_order with c_project_id) and project lines from the ERP database; "No Mfg record" where a record is missing. Headless: 49 works orders, 5 lines, total 719,081,676.
+- **Data:** CapexUAT database `~/Projects/SYSNOVA/CivilWorksERP.db`, client 17. Its Civil Works project "Civil Works BOQ" (9000013) has 24 lines and no works orders. Readme: `~/Projects/SYSNOVA/Prospect1.md` (dated section).
+- **Planning builder** (`scripts/film_cw/sequel/seq_build.js`): weekly driving orders carry c_project_id (plan PASS 56 of 56).
+
+**Open**
+1. Owner decision: attach the works orders to CapexUAT project 9000013 (recommended), or keep the planning-database configuration.
+2. Film 3: decide the replacement for "Kernel-ERP" text in the header; then send the dashboard-chapter film to the owner.
+3. The planning database must be served for the link; decide where it lives in the deployed tree.
+4. Not verified on screen: the Libero Schedule and dashboard visuals (headless numeric checks only).
+
+**Recurring errors (do not repeat)**
+1. Reporting a feature as done before it existed on main or in the film (dashboard link, 4D/5D button) — verify the artefact, then claim it.
+2. Dropping an agreed design step and calling the blocked remainder finished (the JSON separation, the Libero launch).
+3. Making films without reading the film pipeline, playbook and owner directive first; the result had no cards, no storyline and content not checked against the picture.
+4. Trusting numeric witnesses as proof of what a viewer sees; not looking at frames when the question is about the picture.
+5. Checking the wrong database (a planning database instead of the CapexUAT data) and reporting the result as the answer.
+6. Pushing branches that fail CI: the cache-version bump was not run after editing served files (fixed in `df9021343`; run `node scripts/bump.js <files> --write` before every push that edits a served file).
+7. Re-inventing wiring that CapexUAT already has, instead of reusing its configuration.
+8. Handing work to agents without the approval/tone rules or the owner's exact words, and sending approval gates to the owner.
