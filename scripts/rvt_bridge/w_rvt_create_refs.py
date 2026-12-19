@@ -69,20 +69,22 @@ def census(lab, rvt, out, want_cat=None):
     if want_cat:
         T = bycat.get(want_cat, set()); u = sorted(i for i in T if not refs.get(i) and sorted(own[i]) == [101, 102, 103] and rows[i]["owner"] == -1)
         open(os.path.join(out, f"usable_{want_cat}.txt"), "w").write("\n".join(map(str, u)))
+        open(os.path.join(out, f"named_{want_cat}.txt"), "w").write("\n".join(map(str, sorted(i for i in T if refs.get(i) and rows[i]["owner"] == -1))))   # the RED templates of W-RVT-CREATE-INSERT
         print(f"§CREATE_TEMPLATES {lab} {want_cat} n={len(T)} alone={sum(1 for i in T if not refs.get(i))} top_level={sum(1 for i in T if rows[i]['owner']==-1)} usable(alone, top-level, one 101/102/103 set)={len(u)}" + (" INCONCLUSIVE" if not T else ""))
     return 0 if v == "PASS" else 1 if v == "FAIL" else 2
 def memberships(sets, i): return sorted((k, s["key"]) for k, s in enumerate(sets) if i in s["ids"])
-def judge_clone(lab, src, clone, tpl, out):
+def judge_clone(lab, src, clone, tpl, out, tmap=None):   # tmap: new id -> its template (several templates in one file); default every new id -> tpl
     a = read_all(src, os.path.join(out, "src")); b = read_all(clone, os.path.join(out, "clone"))
     if not (a["ok"] and b["ok"]): return dict(v="INCONCLUSIVE", why=f"reads_ok src={a['ok']} clone={b['ok']}")
     n0, c0, r0, f0, o0, s0 = load(a); n1, c1, r1, f1, o1, s1 = load(b)
     new = sorted(set(r1) - set(r0)); lost = len(set(r0) - set(r1))
     if not new: return dict(v="INCONCLUSIVE", why="no new ElemTable id (nothing was cloned)")
+    tof = lambda i: (tmap or {}).get(i, tpl)
     mt = memberships(s1, tpl); res = dict(new=len(new), lost=lost, template_sets=len(mt), sets_equal=0, named=0, own_ok=0, class_ok=0)
     for i in new:
-        res["sets_equal"] += memberships(s1, i) == mt
-        res["named"] += bool(f1.get(i)); res["own_ok"] += sorted(o1[i]) == sorted(o0[tpl]); res["class_ok"] += (n1.get(i), c1.get(i)) == (n0.get(tpl), c0.get(tpl))
-    res["rvtio_elements"] = (len(n0), len(n1)); res["sets_sorted"] = all(s["ids"] == sorted(s["ids"]) for k, _ in mt for s in [s1[k]])
+        t = tof(i); res["sets_equal"] += memberships(s1, i) == memberships(s1, t)
+        res["named"] += bool(f1.get(i)); res["own_ok"] += sorted(o1[i]) == sorted(o0[t]); res["class_ok"] += (n1.get(i), c1.get(i)) == (n0.get(t), c0.get(t))
+    res["rvtio_elements"] = (len(n0), len(n1)); res["sets_sorted"] = all(s["ids"] == sorted(s["ids"]) for s in s1 if set(s["ids"]) & set(new))
     res["other_sets_unchanged"] = sum(1 for x, y in zip(s0, s1) if x["ids"] != [i for i in y["ids"] if i not in new])
     ok = (lost == 0 and res["sets_equal"] == len(new) and res["named"] == 0 and res["own_ok"] == len(new) and res["class_ok"] == len(new)
           and len(n1) == len(n0) + len(new) and res["sets_sorted"] and res["other_sets_unchanged"] == 0 and len(s0) == len(s1))
