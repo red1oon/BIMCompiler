@@ -374,6 +374,12 @@ HHS / Hospital / JELAPANG bake logs); JELAPANG (22 M verts) peaks 3.4–3.8 GB w
 - **Log the cost:** heap (performance.memory) and verts in a `§` line at the end of any heavy pass, so the bake log keeps the benchmark current.
 Phones (~0.6 GB per tab, unverified) fit only ~4 M verts as a whole model — design new features so they degrade, not crash.
 
+## Table writers contract (bim-ootb CI, 2026-12-19, owner: "Go with your advice")
+`viewer/questions.json` lists, per SQLite table, the viewer files allowed to write it; `fast-checks` fails a PR whose viewer file writes a table it is not
+listed for and prints the line to add. Fix = that one line (or `node scripts/gen_code_dict.js --declare`: adds, never removes) + one sentence in the PR on why
+the new writer is needed. Never delete another file's line to get green. Ask the code first: `node devtools/code-facts/code-facts.js q '…'` (Developer Guide §4.4;
+spec `prompts/CODE_ARCHITECTURE_DESIGN.md` PART G). Modeller / ERP are declared, not yet gated.
+
 ## Sacred Files (edit with extreme care)
 - `deploy/live/*` — PRODUCTION snapshot, never edit (see PRIME RULE)
 - `migration/*.sql` — append only, never modify existing migrations. EXEMPT: `DV_<prefix>_rules.sql` — regenerated
