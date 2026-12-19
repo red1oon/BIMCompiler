@@ -98,7 +98,7 @@ def seg_plan(b, i):
             log(f'§CLIP beat={b["id"]} take={tag} {s["from"]}→{s["to"]} real={z - a:.2f}s speed=x{sp:.2f} film={t:.2f}-{t + n / FPS:.2f}s' + (f' label="{lab}"' if lab else '')); t += n / FPS
         elif s['type'] == 'hold':
             tag = s['take']; at = mark(tag, s['at']) + s.get('o', 0); lab = fmt(s['label']); n = int(round(s['dur'] * FPS))
-            plan.append({'type': 'hold', 'tag': tag, 'at': at, 'n': n, 'lab': lab, 'crop': tuple(s['crop']) if s.get('crop') else None}); log(f'§HOLD beat={b["id"]} take={tag} at={s["at"]} dur={s["dur"]:.2f}s label="{lab}"'); t += n / FPS
+            plan.append({'type': 'hold', 'tag': tag, 'at': at, 'n': n, 'lab': lab, 'badge': s.get('badge'), 'crop': tuple(s['crop']) if s.get('crop') else None}); log(f'§HOLD beat={b["id"]} take={tag} at={s["at"]} dur={s["dur"]:.2f}s label="{lab}"'); t += n / FPS
         elif s['type'] == 'cut':   # the logged cut between two clips: the real seconds removed (a→b of the take) and why
             tag = s['take']; a = mark(tag, s['from']) + s.get('o0', 0); z = mark(tag, s['to']) + s.get('o1', 0)
             if z <= a: log(f'§EDIT_CUT_EMPTY beat={b["id"]} {s["from"]}→{s["to"]}: nothing to remove ({z - a:.1f}s)'); continue
@@ -117,6 +117,8 @@ def iter_plan(plan):
             while c < p['n'] and last is not None: c += 1; yield last
         else:
             im = still(p['tag'], p['at'], (APP_W, APP_H), p['crop']).copy(); d = ImageDraw.Draw(im, 'RGBA'); chip(d, (APP_W // 2, 56), p['lab'], AMBER, 34, 'ma')
+            if p.get('badge'):   # v2: BEFORE / AFTER, large, on the two snapshots that replace each other (owner 2026-12-20)
+                col = (255, 120, 90) if p['badge'] == 'BEFORE' else (110, 230, 140); f2 = SANSB(96); bb = d.textbbox((60, 130), p['badge'], font=f2, anchor='la'); d.rounded_rectangle([bb[0] - 26, bb[1] - 18, bb[2] + 26, bb[3] + 18], 16, fill=(11, 15, 23, 235), outline=col, width=5); d.text((60, 130), p['badge'], font=f2, fill=col, anchor='la')
             for _ in range(p['n']): yield im
 def beat_app(i, b):
     plan, keys, lead = seg_plan(b, i); need = lead + vdur(i) + 0.9
