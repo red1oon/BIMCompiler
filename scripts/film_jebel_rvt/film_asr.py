@@ -5,9 +5,9 @@
 import sys, re, subprocess, numpy as np
 from faster_whisper import WhisperModel
 film, CL = sys.argv[1], open(sys.argv[2]).read()
-KEY = {'cover': 'edited revit files', 'ch1': 'chapter one', '1_instrument': 'local instrument', '2_blank': 'blank viewer', '3_arch': 'progress bar', '4_struct': 'the viewer asks', '5_plumb': 'one canvas', '6_yellow': 'third party reader',
-       '7_data': 'named rooms', '8_savedb': 'save the merged scene', '9_reopen': 'reopen that database', 'ch2': 'chapter two', '12_open2': 'second project', '13_props': 'properties panel', '14_find_before': 'before the walk',
-       '15_walk': 'rooms that have none', '16_find_after': 'find again', '17_saveback': 'save back', '18_reopen2': 'fresh page', '10_card1': 'open work', '11_card2': 'licensed user'}
+KEY = {'cover': 'edited revit files', 'ch1': 'chapter', '1_instrument': 'local instrument', '2_blank': 'blank viewer', '3_arch': 'progress bar', '4a_struct': 'structure file', '4b_struct': 'viewer asks', '5a_plumb': 'plumbing file', '5b_plumb': 'one canvas', '6_yellow': 'third party reader',
+       '7_data': 'named rooms', '8_savedb': 'save the merged scene', '9_reopen': 'reopen that database', 'ch2': 'chapter', '12_open2': 'second project', '13_props': 'properties panel', '14_find_before': 'before the walk',
+       '15_walk': 'rooms that have none', '16_find_after': 'find again', '17a_saveback': 'save back', '17b_saveback': 'written into a copy', '18a_reopen2': 'fresh page', '18b_reopen2': 'still there', '10_card1': 'open work', '11_card2': 'interoperability'}
 slots = {m.group(1): (float(m.group(2)), float(m.group(2)) + float(m.group(3))) for m in re.finditer(r'§CUT beat=(\S+) kind=\S+ start=([\d.]+) D=([\d.]+)', CL)}
 pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', film, '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True).stdout
 a = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768

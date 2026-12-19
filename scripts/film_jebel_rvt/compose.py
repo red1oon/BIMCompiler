@@ -33,6 +33,14 @@ def mark(tag, name):
         _, a, b = name.split(':'); a, b = mark(tag, a), mark(tag, b); ms = [m for m in marks(tag, 'bar') if a <= m['t'] <= b]
         if not ms: raise SystemExit(f'§MARK_MISSING take {tag} selector {name}: no bar mark in [{a:.1f},{b:.1f}]')
         ms2 = [m for m in ms if (m.get('state') or {}).get('now') not in (None, '')] or ms; return max(ms2, key=lambda m: float((m['state'] or {}).get('now') or 0))['t']
+    if name.startswith('key1:'):   # 'key1:<mark>' = the first key stamp after that mark (the typed path starts there)
+        a = mark(tag, name[5:]); ks = [k['t'] for k in take(tag)['keys'] if k['t'] >= a]
+        if not ks: raise SystemExit(f'§MARK_MISSING take {tag} selector {name}: no key stamp after the mark')
+        return ks[0]
+    if name.startswith('stream:'):   # 'stream:<from>:<to>' = the loading-percentage status mark in the middle between two marks
+        _, a, b = name.split(':'); a, b = mark(tag, a), mark(tag, b); ms = [m for m in marks(tag, 'stream') if a <= m['t'] <= b]
+        if not ms: raise SystemExit(f'§MARK_MISSING take {tag} selector {name}: no stream mark in [{a:.1f},{b:.1f}]')
+        return ms[len(ms) // 2]['t']
     if '@' in name:
         kind, oo = name.split('@'); a = mark(tag, oo + '_' + ('picked' if kind == 'bar' else 'converted')); b = mark(tag, oo + '_' + ('converted' if kind == 'bar' else 'ready'))
         ms = [m for m in marks(tag, kind) if a <= m['t'] <= b]
@@ -47,21 +55,23 @@ _FC = {}
 def still(tag, t, size, crop=None):
     k = (tag, round(t, 2), size, crop)
     if k not in _FC:
-        T = take(tag); vf = ([f'crop={crop[2] - crop[0]}:{crop[3] - crop[1]}:{crop[0]}:{crop[1]}'] if crop else []) + [f'scale={size[0]}:{size[1]}']
+        T = take(tag); vf = ([f'crop={crop[2] - crop[0]}:{crop[3] - crop[1]}:{crop[0]}:{crop[1]}'] if crop else []) + ([f'scale={size[0]}:{size[1]}:force_original_aspect_ratio=decrease', f'pad={size[0]}:{size[1]}:(ow-iw)/2:(oh-ih)/2:color=0x0b0f17'] if crop else [f'scale={size[0]}:{size[1]}'])
         raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{max(t - T["_T0"], 0):.3f}', '-i', T['_mkv'], '-frames:v', '1', '-vf', ','.join(vf), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
         if len(_FC) > 60: _FC.clear()
         _FC[k] = Image.frombytes('RGB', size, raw) if len(raw) == size[0] * size[1] * 3 else Image.new('RGB', size, BG)
     return _FC[k]
 def frames(tag, t0, t1, speed, size, crop=None):
     """the take's own frames from wall time t0 to t1, played at `speed`, 24 fps, as PIL images (a generator: a beat may be a minute long)"""
-    T = take(tag); dur = t1 - t0; vf = [f'setpts=(PTS-STARTPTS)/{speed}', f'fps={FPS}'] + ([f'crop={crop[2] - crop[0]}:{crop[3] - crop[1]}:{crop[0]}:{crop[1]}'] if crop else []) + [f'scale={size[0]}:{size[1]}']
+    T = take(tag); dur = t1 - t0; vf = [f'setpts=(PTS-STARTPTS)/{speed}', f'fps={FPS}'] + ([f'crop={crop[2] - crop[0]}:{crop[3] - crop[1]}:{crop[0]}:{crop[1]}'] if crop else []) + ([f'scale={size[0]}:{size[1]}:force_original_aspect_ratio=decrease', f'pad={size[0]}:{size[1]}:(ow-iw)/2:(oh-ih)/2:color=0x0b0f17'] if crop else [f'scale={size[0]}:{size[1]}'])
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{max(t0 - T["_T0"], 0):.3f}', '-t', f'{dur:.3f}', '-i', T['_mkv'], '-vf', ','.join(vf), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     n = size[0] * size[1] * 3
-    while True:
-        b = p.stdout.read(n)
-        if len(b) < n: break
-        yield Image.frombytes('RGB', size, b)
-    p.stdout.close(); p.wait()
+    try:
+        while True:
+            b = p.stdout.read(n)
+            if len(b) < n: break
+            yield Image.frombytes('RGB', size, b)
+    finally:
+        p.kill(); p.stdout.close(); p.wait()   # killed first: no 'broken pipe' noise from an ffmpeg still writing to a closed pipe
 def chip(d, xy, txt, col=OFFW, size=30, anchor='ra'):
     f = SANSB(size); b = d.textbbox(xy, txt, font=f, anchor=anchor); d.rounded_rectangle([b[0] - 14, b[1] - 9, b[2] + 14, b[3] + 9], 10, fill=(11, 15, 23, 230)); d.text(xy, txt, font=f, fill=col, anchor=anchor)
 CARDS = {os.path.basename(p)[:-4]: Image.open(p).convert('RGB') for p in glob.glob(os.path.join(W, 'cards', '*.png'))}
@@ -82,8 +92,8 @@ def seg_plan(b, i):
             if sp == 'fit':
                 need = max(b.get('min', 0), 0.6 + vdur(i) + 0.9) - fixed; sp = min(max(1.0, (z - a) / max(need, 1.0)), b.get('maxspeed', 4.0))
             n = int(round((z - a) / sp * FPS)); lab = fmt(s['label']) if s.get('label') else None
-            if b.get('typed') and s is first_clip:
-                ks = [k for k in take(tag)['keys'] if a <= k['t'] <= z]; keys = [{'t': round(t + (k['t'] - a) / sp, 4), 'k': k['k']} for k in ks]
+            if s.get('keys'):   # the take's own key stamps inside the clips flagged keys (the typed chooser path / the typed instrument); (the chooser's typed path), placed on the film clock; the voice starts after the last one
+                ks = [k for k in take(tag)['keys'] if a <= k['t'] <= z]; keys += [{'t': round(t + (k['t'] - a) / sp, 4), 'k': k['k']} for k in ks]
             plan.append({'type': 'clip', 'tag': tag, 'a': a, 'z': z, 'sp': sp, 'n': n, 'lab': lab, 'crop': tuple(s['crop']) if s.get('crop') else None, 'from': s['from'], 'to': s['to'], 't': t})
             log(f'§CLIP beat={b["id"]} take={tag} {s["from"]}→{s["to"]} real={z - a:.2f}s speed=x{sp:.2f} film={t:.2f}-{t + n / FPS:.2f}s' + (f' label="{lab}"' if lab else '')); t += n / FPS
         elif s['type'] == 'hold':
@@ -106,7 +116,7 @@ def iter_plan(plan):
                 last = im; c += 1; yield im
             while c < p['n'] and last is not None: c += 1; yield last
         else:
-            im = still(p['tag'], p['at'], (APP_W, APP_H), p['crop']).copy(); d = ImageDraw.Draw(im, 'RGBA'); chip(d, (APP_W // 2, APP_H - 70), p['lab'], AMBER, 34, 'ma')
+            im = still(p['tag'], p['at'], (APP_W, APP_H), p['crop']).copy(); d = ImageDraw.Draw(im, 'RGBA'); chip(d, (APP_W // 2, 56), p['lab'], AMBER, 34, 'ma')
             for _ in range(p['n']): yield im
 def beat_app(i, b):
     plan, keys, lead = seg_plan(b, i); need = lead + vdur(i) + 0.9

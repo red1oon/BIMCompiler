@@ -6,7 +6,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const L = require('./lib.js'), sleep = L.sleep;
-const FINDW = process.env.FINDW || 'sink', OUT = process.argv[2], OO = process.env.OO, TAG = 'C2', HOME = process.env.HOME, INST = HOME + '/.cache/film_jebel_rvt/inst', DIR2 = '/tmp/RevitFiles2', SRC = DIR2 + '/Project model.rvt', EDITED = DIR2 + '/Project model.edited.rvt', DISC = 'PLB';
+const FINDW = process.env.FINDW || 'sink', OUT = process.argv[2], OO = process.env.OO, TAG = 'C2', HOME = process.env.HOME, INST = '/tmp/RevitInstrument', DIR2 = '/tmp/RevitFiles2', SRC = DIR2 + '/Project model.rvt', EDITED = DIR2 + '/Project model.edited.rvt', DISC = 'PLB';
 const DENY = fs.existsSync(HOME + '/.cache/film_jebel_rvt/deny.txt') ? fs.readFileSync(HOME + '/.cache/film_jebel_rvt/deny.txt', 'utf8').split('\n').filter(Boolean) : [];
 fs.mkdirSync(OUT, { recursive: true });
 (async () => {
@@ -17,8 +17,16 @@ fs.mkdirSync(OUT, { recursive: true });
   const X = await L.startX(), S = await L.serve(OO, 8398), base = 'http://127.0.0.1:' + S.port, br = await L.launch(X, udd), pg = (await br.pages())[0] || await br.newPage(), R = L.rig(pg, OUT, TAG); R.setX(X);
   const cdp = await br.target().createCDPSession(); await cdp.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: DIR2 }).catch(e => console.log('§TAKE_DL setDownloadBehavior ' + e.message));
   await pg.evaluateOnNewDocument(h => { try { localStorage.setItem('bimootb_rvt_affirm_v1', JSON.stringify({ v: 1, textHash: h, at: 'film' })); } catch (e) { } }, AFF);
+
+  // PRIVACY REDACTION (owner: the second project's ids never show; counts only). A DOM text pass over the panels that print ids: ElementIds (6-7 digit runs), GlobalIds (20-22 character tokens), the outliner's truncated GlobalId labels (token + …) become bullets. The data and the handlers are untouched; the film shows "•••••••" where an id would be.
+  await pg.evaluateOnNewDocument(() => { const RN = /\b\d{6,7}\b/g, RG = /\b[0-9A-Za-z_$]{20,22}\b/g, RT = /\b[0-9A-Za-z_$]{8,14}…/g, SEL = '#rvt-handback, #pp-panel, #bo-tree, #bo-foot';
+    const mask = s => s.replace(RN, m => '•'.repeat(m.length)).replace(RG, m => (/\d/.test(m) && /[A-Za-z]/.test(m)) ? '•'.repeat(m.length) : m).replace(RT, m => '•'.repeat(m.length - 1) + '…');
+    const walk = root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.nodeValue; if (!t || t.length < 6) continue; const u = mask(t); if (u !== t) n.nodeValue = u; } };
+    let pend = false; const run = () => { pend = false; try { document.querySelectorAll(SEL).forEach(walk); window.__redactN = (window.__redactN || 0) + 1; } catch (e) { } };
+    const start = () => { new MutationObserver(() => { if (!pend) { pend = true; setTimeout(run, 120); } }).observe(document.documentElement, { subtree: true, childList: true, characterData: true }); run(); };
+    if (document.documentElement) start(); else document.addEventListener('DOMContentLoaded', start); });
   const res = {}; let inst = null;
-  if (!process.env.INST_RUNNING) { const lg = fs.openSync(path.join(OUT, 'vault.log'), 'w'); inst = cp.spawn('./rvt-vault', ['--rvtio-nonet', './rvtio_nonet.sh', '--rvtmove', './move/rvtmove', '--rvtclone', './clone/RvtIO.RootProbe'], { cwd: INST, env: Object.assign({}, process.env, { DOTNET_ROOT: HOME + '/.dotnet' }), stdio: ['ignore', lg, lg], detached: true }); await sleep(2000); }
+  if (!process.env.INST_RUNNING) { const lg = fs.openSync(path.join(OUT, 'vault.log'), 'w'); inst = cp.spawn('./rvt-vault', ['--rvtio-nonet', INST + '/rvtio_nonet.sh', '--rvtmove', INST + '/move/rvtmove', '--rvtclone', INST + '/clone/RvtIO.RootProbe'], { cwd: INST, env: Object.assign({}, process.env, { DOTNET_ROOT: HOME + '/.dotnet' }), stdio: ['ignore', lg, lg], detached: true }); await sleep(2000); }
   const visible = sel => pg.evaluate(s => { const e = document.querySelector(s); if (!e) return false; const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return r.width > 4 && r.height > 4 && cs.display !== 'none' && cs.visibility !== 'hidden'; }, sel).catch(() => false);
   const waitVisible = async (sel, ms) => { const t0 = Date.now(); while (Date.now() - t0 < (ms || 30e3)) { if (await visible(sel)) return true; await sleep(250); } return false; };
   const idle = async (ms) => { try { await pg.evaluate((lim) => new Promise(res => { let n = 0, last = performance.now(); const t0 = last; (function f() { const t = performance.now(); n = (t - last < 150) ? n + 1 : 0; last = t; if (n >= 6) return res(true); if (t - t0 > lim) return res(false); requestAnimationFrame(f); })(); }), ms || 60e3); } catch (e) { } };
@@ -51,19 +59,17 @@ fs.mkdirSync(OUT, { recursive: true });
     if (process.env.EXPLORE) { await pg.screenshot({ path: path.join(OUT, 'explore_props.png') }); }
     // beat 8: the Find panel (the Outliner) BEFORE the walk: collapsed to its top level; the walked items are not listed
     const topText = () => pg.evaluate(() => ({ tree: ((document.getElementById('bo-tree') || {}).innerText || '').slice(0, 600), foot: ((document.getElementById('bo-foot') || {}).innerText || '').slice(0, 60), walked: ((((document.getElementById('bo-tree') || {}).innerText || '').match(/Walked Fixtures\s*\((\d+)\)/)) || [])[1] || null }));
-    await R.clickEl('#bo-collapseall', 800); await sleep(2500); res.findBefore = await topText(); fs.writeFileSync(path.join(OUT, 'find_before_private.json'), JSON.stringify(res.findBefore)); R.mark('find_before', { foot: res.findBefore.foot, walked: res.findBefore.walked }); console.log('§TAKE_C2_FIND_BEFORE foot="' + res.findBefore.foot + '" walked_fixtures_listed=' + res.findBefore.walked); await sleep(6000); R.mark('find_before_end');
+    await pg.evaluate(() => { const e = document.getElementById('bo-tree'); if (e) e.scrollTop = 0; }); await sleep(1500); res.findBefore = await topText(); fs.writeFileSync(path.join(OUT, 'find_before_private.json'), JSON.stringify(res.findBefore)); R.mark('find_before', { foot: res.findBefore.foot, walked: res.findBefore.walked }); console.log('§TAKE_C2_FIND_BEFORE foot="' + res.findBefore.foot + '" walked_fixtures_listed=' + res.findBefore.walked); await sleep(7000); R.mark('find_before_end');
     // beat 9: the walk row (cleared Find first, so the roster shows)
-    const rowSel = '[data-bnode="dw-' + DISC + '"]'; let row = await visible(rowSel); if (!row) { await pg.evaluate(() => { const g = document.querySelector('[data-bnode="dw-held"]'); if (g) g.click(); }); await sleep(1500); row = await visible(rowSel); }
-    R.mark('walk_row_visible', { visible: row }); if (!row) throw new Error('no walk row ' + DISC);
+    const rowSel = '[data-bnode="dw-' + DISC + '"]'; const row = await visible(rowSel);
+    R.mark('walk_row_visible', { visible: row }); if (!row) { fs.writeFileSync(path.join(OUT, 'outliner_dump_private.json'), JSON.stringify(await pg.evaluate(() => Array.from(document.querySelectorAll('#bo-tree [data-bnode]')).slice(0, 120).map(e => e.getAttribute('data-bnode') + '|' + (e.innerText || '').trim().split('\n')[0].slice(0, 60))))); throw new Error('no walk row ' + DISC); }
     await sleep(2500); await idle(); await R.clickEl(rowSel, 900); R.mark('walk_clicked'); const mmW = R.slog.length;
     let W = [], stable = 0; const walked = () => pg.evaluate(d => window.Bonsai.oplog._geomOps().filter(o => o.parameters && o.parameters._dw && o.parameters._dw.disc === d && o.parameters._dw.ifc && !o.undone).length, DISC).catch(() => 0);
     for (let i = 0; i < 240 && stable < 4; i++) { await sleep(2000); const w = await walked(); stable = (w && w === res.walked) ? stable + 1 : 0; res.walked = w; }
     res.unfinished = R.slog.slice(mmW).filter(l => /§DW-UNFINISHED/.test(l)).map(l => l.slice(0, 400)); console.log('§TAKE_C2_WALK walked_rows=' + res.walked + ' ' + res.unfinished.join(' || ')); R.mark('walk_done', { walked: res.walked, lines: res.unfinished }); await sleep(6000);
-    // beat 10: the Find panel AFTER the walk: collapsed again, "Walked Fixtures (N)" now listed; expanded by a click
-    await R.clickEl('#bo-collapseall', 800); await sleep(2500); res.findAfter = await topText(); R.mark('find_after', { foot: res.findAfter.foot, walked: res.findAfter.walked }); console.log('§TAKE_C2_FIND_AFTER foot="' + res.findAfter.foot + '" walked_fixtures_listed=' + res.findAfter.walked);
-    const wf = await pg.evaluate(() => { const e = Array.from(document.querySelectorAll('#bo-tree *')).filter(x => x.children.length === 0 && /^Walked Fixtures/.test((x.innerText || '').trim()))[0]; if (!e) return false; (e.closest('[data-bnode]') || e).setAttribute('data-film', 'wf'); return true; });
-    if (wf) { await R.clickEl('[data-film="wf"]', 800); await sleep(2500); const d1 = await pg.evaluate(() => { const e = Array.from(document.querySelectorAll('#bo-tree [data-bnode]')).filter(x => /^PLB/.test((x.innerText || '').trim()))[0]; if (!e) return false; e.setAttribute('data-film', 'wfd'); return true; }); if (d1) { await R.clickEl('[data-film="wfd"]', 800); await sleep(2000); } }
-    res.findAfterOpen = await topText(); fs.writeFileSync(path.join(OUT, 'find_after_private.json'), JSON.stringify(res.findAfterOpen)); await sleep(6000); R.mark('find_after_end');
+    // beat 10: the Find panel AFTER the walk: the outliner itself scrolls the new "Walked Fixtures (N)" category into view (§OL-REVEAL); the footer count has grown
+    await sleep(2500); res.findAfter = await topText(); R.mark('find_after', { foot: res.findAfter.foot, walked: res.findAfter.walked }); console.log('§TAKE_C2_FIND_AFTER foot="' + res.findAfter.foot + '" walked_fixtures_listed=' + res.findAfter.walked + ' reveal=' + R.slog.filter(l => /§OL-REVEAL/.test(l)).length);
+    fs.writeFileSync(path.join(OUT, 'find_after_private.json'), JSON.stringify(res.findAfter)); await sleep(8000); R.mark('find_after_end');
     // beat 11: Export ▸ Save back to Revit… → the result panel
     const mmS = R.slog.length; await idle(); await R.clickEl('#b-export', 900); R.mark('export_menu'); await waitVisible('#m-export-panel .me-row[data-key="rvt"]', 15e3); await sleep(2500);
     await idle(); await R.clickEl('#m-export-panel .me-row[data-key="rvt"]', 800); R.mark('saveback_clicked');

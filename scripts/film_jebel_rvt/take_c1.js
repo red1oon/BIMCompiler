@@ -7,7 +7,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const L = require('./lib.js'), sleep = L.sleep;
-const OUT = process.argv[2], OO = process.env.OO, TAG = 'C1', HOME = process.env.HOME, INST = HOME + '/.cache/film_jebel_rvt/inst';
+const OUT = process.argv[2], OO = process.env.OO, TAG = 'C1', HOME = process.env.HOME, INST = '/tmp/RevitInstrument';
 const FILES = (process.env.FILES || '/tmp/RevitFiles/PJAM - A.rvt|/tmp/RevitFiles/PJAM - S.rvt|/tmp/RevitFiles/PJAM-PL.rvt').split('|'), STOP = +(process.env.STOP_AFTER || FILES.length), SAVE_AS = '/tmp/RevitFiles/PJAM merged.db', SAVE_TYPED = '/tmp/RevitFiles/PJAM merged';   // the picker adds the .db itself: typing the extension gave 'x.db.db' (measured)
 const DENY = fs.existsSync(HOME + '/.cache/film_jebel_rvt/deny.txt') ? fs.readFileSync(HOME + '/.cache/film_jebel_rvt/deny.txt', 'utf8').split('\n').filter(Boolean) : [];
 fs.mkdirSync(OUT, { recursive: true });
@@ -42,7 +42,7 @@ fs.mkdirSync(OUT, { recursive: true });
   try {
     await pg.goto(base + '/index.html', { waitUntil: 'domcontentloaded', timeout: 120e3 }); await sleep(2500); R.mark('landing');
     // beat 1 (split screen): the instrument, typed key by key (key sounds) and run; the page finds it by itself later
-    const cmd = './rvt-vault --rvtio-nonet ./rvtio_nonet.sh --rvtmove ./move/rvtmove --rvtclone ./clone/RvtIO.RootProbe';
+    const cmd = './rvt-vault --rvtio-nonet /tmp/RevitInstrument/rvtio_nonet.sh --rvtmove /tmp/RevitInstrument/move/rvtmove --rvtclone /tmp/RevitInstrument/clone/RvtIO.RootProbe';
     R.mark('term_start'); const tr = await R.termRun(cmd, cmd, { cwd: INST, env: { DOTNET_ROOT: HOME + '/.dotnet' }, until: /§VAULT_LISTEN/, waitMs: 30e3, cps: 15 }); inst = tr.child;
     res.listen = (tr.rec.lines.find(l => /§VAULT_LISTEN/.test(l.text)) || {}).text || null; R.mark('listen', { line: res.listen }); if (!res.listen) throw new Error('the instrument did not listen');
     await sleep(2500);
