@@ -269,7 +269,9 @@
     "MAT-CHIPS": 3,
     "MAT-ROD": 21
    },
-   "planning_horizon_days": 400
+   "planning_horizon_days": 400,
+   "pile_rigs_plan": 13,
+   "_pile_rigs_plan": "YELLOW (session 12, §14.7): owner 2026-12-19 \"Keep end, add rig\": 13 rigs in the PLAN only so 7,575 piles finish by the promise after a 5-week later start (156 a week, 49 weekly orders). Baseline S9-S12 stay at pile_rigs 12."
   }
  },
  "recipes": {
