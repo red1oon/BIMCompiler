@@ -696,6 +696,78 @@ separate converter run (W-BIM-LAYERS); `devtools/hover/tests/witness_dxf_hover.j
 and checks the tooltip against the same answer and that it stays inside the window (W-DXF-HOVER); `devtools/hover/tests/witness_erp_hover.js`
 covers every field of every active ERP window (W-ERP-HOVER). Spec: bim-compiler `prompts/CODE_ARCHITECTURE_DESIGN.md` §F.21–§F.23.
 
+### 4.4 The Code Dictionary: the code as tables, asked with Query
+
+**The idea.** In iDempiere you start from a table and ask who touches it. All three apps here are SQLite underneath, so the same start works:
+the ERP's tables, a building's tables (`elements_meta`, `element_transforms`, `tasks`), the Modeller's rule tables. The Code Dictionary is a small
+generated database that holds, for every SQL statement in the code, which function in which file reads or writes which table. You ask it with the
+`Query` class you know from iDempiere. Nothing here reaches a user: it is generated on your machine and never stored in the repository.
+
+| The same question: "who writes element positions?" | |
+|---|---|
+| **Before** | ask an AI, or search 960 files by hand |
+| **Now** | one line in the terminal, or open the window *CF_Table* on `element_transforms` |
+
+**1. Build it** (about 10 seconds; do it again after a pull, the tool says `stale` when the code has moved):
+
+```
+cd ~/bim-ootb
+node scripts/gen_code_dict.js
+```
+
+**2. Ask in the terminal.** `Query` is a read-only port of `org.compiere.model.Query`. The database takes the place of `ctx` and `trxName`, the rest
+is as you know it:
+
+```
+node devtools/code-facts/code-facts.js q 'new Query("CF_TableAccess","TableName=? AND Mode=?").setParameters("element_transforms","W").setOrderBy("Module, Line").list()'
+node devtools/code-facts/code-facts.js q 'new Query("CF_Table","Apps LIKE ?").setParameters("%,%").setOrderBy("Writers DESC").list()'
+node devtools/code-facts/code-facts.js q 'new Query("CF_Module","App=?").setParameters("modeller").count()'
+```
+
+`Mode` is `R` (reads), `W` (writes) or `DDL` (creates or alters). `Certainty` says how sure a row is: `EXACT` means SQLite itself confirmed the
+tables of that statement; `PARTIAL` means confirmed with a run-time fragment left out; `DYNAMIC` means the table name is built while the program
+runs, so it is listed and not guessed; `UNKNOWN` means the statement could not be checked against any real database on this machine.
+End a query with `.getSQL()` to see the statement instead of running it. `--json` prints whole values, `--limit 200` shows more rows.
+
+**3. Ask a building or the ERP with the same words:**
+
+```
+node devtools/code-facts/code-facts.js q 'new Query("elements_meta","ifc_class=?").setParameters("IfcDoor").count()' --db buildings/Duplex_extracted.db
+node devtools/code-facts/code-facts.js q 'new Query("AD_Window","Name LIKE ?").setParameters("Sales%").setOnlyActiveRecords(true).list()' --db erp/ad_seed.db
+```
+
+**4. Open it as windows in the ERP** (on your own machine only; it refuses on a deployed site):
+
+1. `node scripts/gen_code_dict.js --bundle` then `node scripts/dev.js` (the local server).
+2. Open the ERP on `localhost`, log in as **System Administrator** (only that role may install a plugin).
+3. Plugins pill, Install, paste `http://localhost:<port>/devtools/code-facts/code_dictionary.bundle.mjs`.
+
+Two windows appear in the menu. **CF_Table**: one record per table, with a tab of every function that reads or writes it; Zoom on a row's module.
+**CF_Module**: one record per file, with its functions and the tables it touches; Zoom on a table. A table used by more than one app is one record
+(`Apps` lists them), so you see where the viewer, the modeller and the ERP meet. Stop the bundle in the Plugins pill and windows and rows are gone.
+There is no window code for this: the bundle is a Ninja model, staged by the same engine that stages any Ninja module. All three apps are about
+32,000 rows and cost about 135 MB of page memory while the bundle is active; `--app viewer --bundle` makes a smaller one.
+
+**5. Query in the browser console** (localhost only). ERP: run *Developer Tools (VS Code)* with *Load Query into the console* ticked, then type
+`new Query("C_Order","DocStatus=?").setParameters("CO").count()`: it asks the page's live database. Viewer or Modeller: use the bookmark in
+`devtools/code-facts/README.md`, then `Q = Query.on(APP.db)`.
+
+**6. The contract.** `viewer/questions.json`, `modeller/questions.json` and `erp/questions.json` list, per table, the files allowed to write it.
+They were extracted from the code as it stood on 2026-12-19 and frozen. Check them with:
+
+```
+node scripts/tests/witness_table_contract.js
+```
+
+It fails when a file that is not on a table's line starts writing that table, or when a new table has no line, and it prints the line to add. That
+one-line edit is what a reviewer then sees. A table name built at run time is listed, not judged (the ERP's generic engine writes most tables
+that way, on purpose).
+
+**What it cannot see.** SQL put together from pieces while the program runs; writes that never pass through SQL (geometry buffers, the shared
+object's fields: for those use *Find All References* of §4.1). The numbers behind this section: `prompts/CODE_ARCHITECTURE_DESIGN.md` PART G.
+
+---
+
 ## 5. Changing things
 
 ### 5.1 Any edit to a file the browser loads
