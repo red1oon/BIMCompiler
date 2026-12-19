@@ -138,7 +138,7 @@ Dibangun di atas konvensi ERP [iDempiere](https://idempiere.org/) dan [SQLite](h
 | Melihat sebuah gedung menjadi pesanan proyek dan dasbor CAPEX | [BIM → ERP dan Dasbor CAPEX](CapexDashboardGuide.md) · [Panduan UAT CAPEX](CapexUATGuide.md) |
 | Membiarkan AI dari luar mengusulkan perubahan ke Modeller | [Panduan Pengusul AI](ProposerGuide.md) · [Pengungkapan defensif](AIProposerDefensiveDisclosure.md) |
 | Membaca atau mengubah kode | [Panduan Pengembang](DeveloperGuide.md) |
-| Mencoba prototipe (bukti konsep, hanya data contoh) | [Pelacakan halal](HalalTrace.md) · [buka](halal/index.html) · [Ritel berskala besar](RetailScaleStory.html) · [Glassbowl Gravity](glassbowl_gravity.html) · [Tur arsitektur](bim_architecture_viz.html) |
+| Mencoba prototipe (bukti konsep, hanya data contoh) | [Pelacakan halal](HalalTrace.md) · [buka](halal/index.html) · [Ritel berskala besar](RetailScaleStory.html) · [Tur arsitektur](bim_architecture_viz.html) |
 | Memahami pandangan dunia ERP | [MANIFESTO — baca lebih dulu](MANIFESTO.md) |
 | Membandingkan dengan alat lain | [Perbandingan Fitur](FeatureComparison.md) · [Migrasi & Bandingkan (ERP)](MigrateComparisonPaper.md) |
 | Melihat posisi ini di industri | [Posisi Strategis](StrategicIndustryPositioning.md) |
