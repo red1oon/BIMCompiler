@@ -525,6 +525,20 @@ public class Oracle implements Runnable {
 				try {
 					PO cur = MTable.get(ctx, h.getString("table")).getPO(id, trxName);
 					JSONObject setObj = acts.optJSONObject(i);
+					if (setObj != null && setObj.has("on")) {   // {"on":{"table":T,"idSql":"SELECT .. ?"},"action":"VO"} = a doc action on a document the header GAVE RISE TO (? = the header id), e.g. the works order a sales order made (FILM_CIVILWORKS_ERP_LIBERO.md §14.11)
+						JSONObject on = setObj.getJSONObject("on");
+						int did = DB.getSQLValueEx(trxName, on.getString("idSql"), id);
+						st.put("action", setObj.getString("action")).put("on", on.getString("table")).put("onId", did);
+						if (did <= 0) throw new IllegalStateException("no " + on.getString("table") + " found for the header");
+						PO d = MTable.get(ctx, on.getString("table")).getPO(did, trxName);
+						org.compiere.process.DocAction dda = (org.compiere.process.DocAction) d;
+						boolean dok = dda.processIt(setObj.getString("action"));
+						d.saveEx();
+						st.put("processed", dok).put("docStatus", dda.getDocStatus()).put("processMsg", dda.getProcessMsg() == null ? JSONObject.NULL : dda.getProcessMsg());
+						if (qs != null && req.optBoolean("queriesEach")) st.put("rows", runQueries(qs, id, trxName));
+						steps.put(st);
+						continue;
+					}
 					if (setObj != null) {   // {"set":{"Col":v,..}} = an edit of the header (a window save), not a doc action
 						st.put("action", "set");
 						JSONObject sf = setObj.getJSONObject("set");
