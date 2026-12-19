@@ -1,9 +1,9 @@
 {
- "head": "88ab5f34032245600691da9bf1b7f73021e6570c",
+ "head": "bb06a8efe04087f307730e89f5198266fe4c221e",
  "steps": {},
  "gen": {
   "typed": "node scripts/gen_code_dict.js",
-  "ms": 9064,
+  "ms": 9230,
   "total": "§CODE_DICT app=viewer+modeller+erp files=963 parse_errors=0 literals=4632 statements=4643 static=3834 judged_by_sqlite=3834 same_as_sqlite=3834/3834 (exact=3737 partial=97) diff=0 dynamic=360 unknown=449 (no_column=47 no_table=282 syntax=106 ambiguous_column=1 column_count=12 other=1) control=205 not_sql=57 app_functions=14 tables=441 functions=22046 access_rows=5493",
   "files": 963,
   "statements": 4643,
@@ -11,20 +11,83 @@
   "same": "3834/3834"
  },
  "query": {
-  "typed": "node devtools/code-facts/code-facts.js q 'new Query(\"CF_TableAccess\",\"TableName=? AND Mode=?\").setParameters(\"element_transforms\",\"W\").setSelectColumns(\"Module\",\"Line\",\"FunctionName\").setOrderBy(\"Module, Line\").list()' --limit 6",
+  "typed": "node devtools/code-facts/code-facts.js q 'new Query(\"CF_TableAccess\",\"TableName=? AND Mode=?\").setParameters(\"element_transforms\",\"W\").setSelectColumns(\"Module\",\"Line\",\"FunctionName\").setOrderBy(\"Module, Line\").list()' --limit 5",
   "shown": [
-   "Module               Line  FunctionName",
-   "grid_drag.js         682   onPointerUp",
-   "grid_drag.js         773   undo",
-   "grid_drag.js         902   _replayCascade",
-   "grid_overlay.js      1683  A.toggleGridOverlay",
-   "grid_recompose.js    527   _persistCenter",
-   "ifc_extract_core.js  1173  extractToDb",
-   "21 row(s), 15 more not shown (--limit 21, or --json)"
+   "Module             Line  FunctionName",
+   "grid_drag.js       682   onPointerUp",
+   "grid_drag.js       773   undo",
+   "grid_drag.js       902   _replayCascade",
+   "grid_overlay.js    1683  A.toggleGridOverlay",
+   "grid_recompose.js  527   _persistCenter",
+   "21 row(s), 16 more not shown (--limit 21, or --json)"
   ],
   "rows": 21,
-  "rowLine": "21 row(s), 15 more not shown (--limit 21, or --json)"
+  "rowLine": "21 row(s), 16 more not shown (--limit 21, or --json)"
  },
+ "sheet": [
+  {
+   "name": "CF_Table",
+   "master": "",
+   "own": [
+    "Name",
+    "Apps",
+    "Source",
+    "Kind",
+    "Columns",
+    "Readers",
+    "Writers"
+   ]
+  },
+  {
+   "name": "CF_TableAccess",
+   "master": "CF_Table",
+   "own": [
+    "Name",
+    "CF_Module_ID",
+    "FunctionName",
+    "Line",
+    "Mode",
+    "Certainty",
+    "Why",
+    "SqlText",
+    "File",
+    "DbHandle",
+    "CF_Table_ID"
+   ]
+  },
+  {
+   "name": "CF_Module",
+   "master": "",
+   "own": [
+    "Name",
+    "App",
+    "IsInManifest",
+    "LoadMode",
+    "Owner",
+    "DepsCount"
+   ]
+  },
+  {
+   "name": "CF_Function",
+   "master": "CF_Module",
+   "own": [
+    "Name",
+    "Line",
+    "CF_Module_ID"
+   ]
+  },
+  {
+   "name": "CF_ModuleTable",
+   "master": "CF_Module",
+   "own": [
+    "Name",
+    "CF_Table_ID",
+    "Mode",
+    "Sites",
+    "CF_Module_ID"
+   ]
+  }
+ ],
  "building": {
   "typed": "node devtools/code-facts/code-facts.js q 'new Query(\"elements_meta\",\"ifc_class=?\").setParameters(\"IfcDoor\").count()' --db buildings/Duplex_extracted.db",
   "shown": [
@@ -32,7 +95,7 @@
   ],
   "doors": 14
  },
- "contractHead": "88ab5f34032245600691da9bf1b7f73021e6570c",
+ "contractHead": "bb06a8efe04087f307730e89f5198266fe4c221e",
  "contract": {
   "demoFile": "viewer/zz_second_writer_demo.js",
   "demoSrc": "// added for the film: a second writer of the tasks table\nfunction renameTask(db, id, name) {\n  db.run(\"UPDATE tasks SET name = ? WHERE task_id = ?\", [name, id]);\n}\n",
@@ -52,7 +115,26 @@
   "dict": "W-CODE-DICT apps=3/3 verdict=PASS",
   "query": "W-CF-QUERY cases=26 same_rows=26/26 red=4/4 verdict=PASS",
   "window": "W-CODE-DICT-WINDOW windows=2/2 parents=2378/2378 red=4/4 verdict=PASS",
-  "contract": "W-TABLE-CONTRACT apps=3/3 verdict=PASS"
+  "contract": "W-TABLE-CONTRACT apps=3/3 verdict=PASS",
+  "vsc": "W-CODEFACTS-DICT tables=40 hover_same=40/40 refs=3040 verdict=PASS"
+ },
+ "stage": {
+  "tables": 5,
+  "windows": 2,
+  "tabs": 5,
+  "fields": 77
+ },
+ "vsc": {
+  "file": "viewer/grid_drag.js",
+  "line": 682,
+  "fn": "onPointerUp",
+  "hover": "Y",
+  "writers": 26,
+  "readers": 297,
+  "places": 323,
+  "files": 100,
+  "questions": 7,
+  "savedRows": 26
  },
  "guide": {
   "url": "https://red1oon.github.io/BIMCompiler/DeveloperGuide/#44-the-code-dictionary-the-code-as-tables-asked-with-query",

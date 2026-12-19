@@ -54,5 +54,12 @@ asked at the end, not mid-run.
 ⛔ QUESTIONS · `cites=N ok=N`.
 Chat report: PR link, the worst number in one line, question count. No code, no new runtime measurements, no docs page.
 
+## §ASSESSMENT 2026-12-19 (the "resume software / VSC" session; owner: *"there is also a 'resume Fable Review' task, but i think it is overlapping your lane of codebase to review. See if it has any merit to pursue."*)
+▶ TASK was never run (§RESULT is empty). Read against what exists on 2026-12-19:
+- **Already done elsewhere (do not redo here):** "one implementation per job" = the writers contract (`<app>/questions.json`, W-TABLE-CONTRACT, in CI for the viewer; CODE_ARCHITECTURE_DESIGN PART G, G3 + G-4) · "every file covered by a witness" = the proof map and the CI fast tier (Part E) · the measuring commands (§M) and the code-as-data source the task lacked (the Code Dictionary: 963 files, 4,643 SQL statements as tables, asked with `code-facts q`).
+- **Still unowned, and worth doing:** (1) the size and memory ceilings F-2 promised "after 2026-11-30" (CODE_ARCHITECTURE_DESIGN ▶▶ 1 item 5 still lists them as to propose); (2) the SCALE numbers as guarded baselines (heap per million vertices, the largest building that loads, release of off-screen geometry: `docs/BrowserScaleBenchmark.md`); (3) three SUSTAIN numbers nothing guards: one version per vendored library, files too long to read whole, files that always change together.
+- **The method is the same one PART G arrived at** (extract what is → declare it → fail when it gets worse), so a separate Fable lane would build a second copy of it.
+- **Recommendation (not decided by the owner):** fold the three unowned groups into the software lane as its next part: ONE baseline file + a `code-facts ratchet` verb in the "Ship safely" group (the checker this file's step 4 describes), F-2's ceilings first. Then retire the 'resume Fable review' trigger, or point it at that part. Static measurement only still holds; the 4D fence still holds.
+
 ## §RESULT
-_(empty)_
+_(empty; see §ASSESSMENT 2026-12-19)_

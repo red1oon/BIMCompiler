@@ -22,6 +22,10 @@ $ node devtools/code-facts/tests/witness_cf_query.js
   PASS red: firstOnly no longer throws is caught
   PASS red: parameter-count check removed is caught
   PASS Q7 code-facts q: missing DB names the generator=true · --json rows = the class=true · table with the count line=true · stale said=true (head stored=true) · --db building=true · error exits 1=true · in help=true
+  PASS Q10 verbs: dict prints the generator's own total line and writes the dictionary; contract prints the witness's own verdict line (exit 0 = 0)
+  PASS Q11 help: verbs=16, each under exactly one of 4 headings (Ask the code=8, Ship safely=5, Look at data=2, This session=1)
+  PASS Q12 saved questions: 7/7 give the rows of their Query written out (343 rows) · listed=true · unknown name exit=1 · missing argument exit=1 · a quote and a ';' in an argument stay a value (rows=[], tables left=122)
+  PASS Q13 a person's own ~/.config/code-facts/queries.json adds @apps and overrides @writers (both marked "yours" in the list)
   PASS Q8 dev-side only: pages/sw/manifests naming it=0 of 111 read, the file itself requires nothing
-§CF_QUERY cases=26 same_rows=26/26 same_sql=11/11 throws=8/8 readonly=Y not_ported=11/11 hosts=2/2 handles=2/2 cli=7/7 dev_only=Y red=4/4 dbs=dictionary+building+erp(AD_Window) verdict=PASS
+§CF_QUERY cases=26 same_rows=26/26 same_sql=11/11 throws=8/8 readonly=Y not_ported=11/11 hosts=2/2 handles=2/2 cli=7/7 cockpit=4/4 dev_only=Y red=4/4 dbs=dictionary+building+erp(AD_Window) verdict=PASS
 §EXIT 0

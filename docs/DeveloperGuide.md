@@ -712,7 +712,7 @@ generated database that holds, for every SQL statement in the code, which functi
 
 ```
 cd ~/bim-ootb
-node scripts/gen_code_dict.js
+node devtools/code-facts/code-facts.js dict
 ```
 
 **2. Ask in the terminal.** `Query` is a read-only port of `org.compiere.model.Query`. The database takes the place of `ctx` and `trxName`, the rest
@@ -724,10 +724,81 @@ node devtools/code-facts/code-facts.js q 'new Query("CF_Table","Apps LIKE ?").se
 node devtools/code-facts/code-facts.js q 'new Query("CF_Module","App=?").setParameters("modeller").count()'
 ```
 
+**Saved questions.** The questions you ask often have names. `code-facts q @` lists them:
+
+```
+node devtools/code-facts/code-facts.js q @writers element_transforms
+node devtools/code-facts/code-facts.js q @tables-of viewer/scene.js
+node devtools/code-facts/code-facts.js q @shared
+```
+
+The starter list is `devtools/code-facts/queries.json`. Put your own in `~/.config/code-facts/queries.json` (the same shape; your name wins): they
+are your saved reports, and they keep working with no assistant.
+
 `Mode` is `R` (reads), `W` (writes) or `DDL` (creates or alters). `Certainty` says how sure a row is: `EXACT` means SQLite itself confirmed the
 tables of that statement; `PARTIAL` means confirmed with a run-time fragment left out; `DYNAMIC` means the table name is built while the program
 runs, so it is listed and not guessed; `UNKNOWN` means the statement could not be checked against any real database on this machine.
 End a query with `.getSQL()` to see the statement instead of running it. `--json` prints whole values, `--limit 200` shows more rows.
+
+**The tables, and what their coded columns mean.** `W` is not a switch you set: it is a VALUE of the column `Mode`, written by the generator
+when it reads a statement. The dictionary has four such coded columns; everything else is a name, a number or text.
+
+| Table | One row per | Columns you will ask most |
+|---|---|---|
+| `CF_App` | app | `Name` (viewer, modeller, erp) |
+| `CF_Module` | code file | `Name` / `File`, `App`, `IsInManifest`, `LoadMode`, `Owner`, `DepsCount` |
+| `CF_Function` | named function | `Name`, `Line`, `CF_Module_ID` |
+| `CF_Table` | table any statement names | `Name`, `Apps`, `Kind`, `Source`, `Columns`, `Readers`, `Writers` |
+| `CF_TableAccess` | place where a statement touches a table | `TableName`, `Mode`, `File`, `Line`, `FunctionName`, `Certainty`, `Why`, `SqlText`, `DbHandle` |
+| `CF_ModuleTable` | file × table × mode | `Name`, `Mode`, `Sites` (how many places) |
+| `CF_Field` / `CF_FieldAccess` | field of the shared object `APP` / place that sets or reads it | `FieldName`, `Mode` (`W` sets, `R` reads), `File`, `Line`, `FunctionName` |
+| `CF_Tag` / `CF_TagSite` | `§` tag / place that prints it | `TagName`, `File`, `Line`, `FunctionName` |
+| `CF_Global` / `CF_GlobalUse` | module a file publishes (`Bonsai`, `ModelTrade` …) / place another file uses it | `GlobalName`, `Member`, `Mode` (`C` calls, `R` reads, `W` sets), `File`, `Line`, `FunctionName` |
+| `CF_Touch` (a view) | anything a function touches | `What` (`table`, `field`, `tag`, `module`), `Name`, `Mode`, `File`, `Line`, `FunctionName`, `App` |
+| `CF_FunctionKind` (a view) | function that touches something | `Kind`, `WritesTables`, `ReadsTables`, `SetsFields`, `ReadsFields`, `Tags`, `Modules` |
+| `CF_Meta` | fact about this build | `head` (the commit it was built from), `generated`, `stats`, `refs` |
+
+| Column | Value | Meaning |
+|---|---|---|
+| `Mode` | `R` | the statement reads the table (`SELECT … FROM`, a `JOIN`) |
+| | `W` | the statement changes its rows (`INSERT`, `UPDATE`, `DELETE`, `REPLACE`) |
+| | `DDL` | the statement changes the table itself (`CREATE`, `ALTER`, `DROP`, an index on it) |
+| `Certainty` | `EXACT` | SQLite prepared the statement on a real schema and named the same tables |
+| | `PARTIAL` | the same, with a run-time fragment left out to prepare it; the fragment may add tables |
+| | `DYNAMIC` | the table's name is built while the program runs; listed, never guessed |
+| | `UNKNOWN` | the tables were read from the text only; SQLite could not prepare it here (`Why` says why) |
+| | `DIFF` | SQLite and the reader disagree; the build's witness fails on any such row |
+| `Why` (only when `UNKNOWN`) | `no_table` | no reference database on this machine has that table |
+| | `no_column` | the table is known, a column the statement names is not |
+| | `column_count` | an `INSERT … VALUES` with a number of values that fits no known shape of the table |
+| | `syntax` | SQLite cannot parse it once the run-time parts are taken out |
+| | `ambiguous_column` | a column name that two joined tables both have, used without its table |
+| | `no_function` / `no_module` / `other` | an SQL function or module this SQLite build lacks; anything else |
+| `Kind` (of a table) | `table` / `view` | found in a reference database or made by the code's own `CREATE` |
+| | `run-time name` | stands for names built while the program runs (shown as `${}`) |
+| | `none` | a statement that names no table at all |
+| | empty | named in code, in no reference database here |
+| `IsInManifest` | `Y` / `N` | the file is listed in its app's `modules.json`, or not |
+| `LoadMode` | `boot` / `lazy` / empty | loaded at start-up, on first use, or not in the manifest |
+
+**The two ends and the middle.** Only about 1 function in 12 holds SQL: reading from tables and writing to them are the two ENDS of the work. The middle is in
+memory, and it hangs on different things in each app: in the Viewer on the fields of one shared object (`APP`, written `A.x` inside modules); in the Modeller
+and the ERP on named modules (`Bonsai`, `AdProcess`, `ModelTrade`); in all three on the `§` lines a step prints. The dictionary holds all of these, so one
+question gives a function's whole profile and its kind:
+
+```
+node devtools/code-facts/code-facts.js q @touches viewer/grid_drag.js onPointerUp
+node devtools/code-facts/code-facts.js q @kinds viewer/grid_drag.js
+node devtools/code-facts/code-facts.js q @field-writers camera
+node devtools/code-facts/code-facts.js q @uses-of ModelTrade
+node devtools/code-facts/code-facts.js q @who-prints §DRAG_PERSIST
+```
+
+`Kind` is the first that applies: *writes data*, *reads data*, *sets shared state*, *reads shared state*, *calls other modules*, *prints only*. A function that
+touches none of the four has no row there: it computes or draws, or works only on what it is handed. The dictionary still does not show the STEPS inside a function.
+
+`Readers` and `Writers` on `CF_Table` count places; `Writers` includes the `DDL` places. `Source` says where the table's shape was read from:
+`db:<file>` (a real database), `code:<file:line>` (the code creates it), or that no schema here has it.
 
 **3. Ask a building or the ERP with the same words:**
 
@@ -738,7 +809,7 @@ node devtools/code-facts/code-facts.js q 'new Query("AD_Window","Name LIKE ?").s
 
 **4. Open it as windows in the ERP** (on your own machine only; it refuses on a deployed site):
 
-1. `node scripts/gen_code_dict.js --bundle` then `node scripts/dev.js` (the local server).
+1. `node devtools/code-facts/code-facts.js dict --bundle` then `node scripts/dev.js` (the local server).
 2. Open the ERP on `localhost`, log in as **System Administrator** (only that role may install a plugin).
 3. Plugins pill, Install, paste `http://localhost:<port>/devtools/code-facts/code_dictionary.bundle.mjs`.
 4. Reload the page and log in with your usual role (a role's menu is built at login).
@@ -747,7 +818,12 @@ Two windows are then in the menu of every automatic role. **CF_Table**: one reco
 **CF_Module**: one record per file, with its functions and the tables it touches; Zoom on a table. A table used by more than one app is one record
 (`Apps` lists them), so you see where the viewer, the modeller and the ERP meet. Stop the bundle in the Plugins pill and windows and rows are gone.
 There is no window code for this: the bundle is a Ninja model, staged by the same engine that stages any Ninja module. All three apps are about
-32,000 rows and cost about 135 MB of page memory while the bundle is active; `--app viewer --bundle` makes a smaller one.
+32,000 rows and cost about 135 MB of page memory while the bundle is active; `dict --app viewer --bundle` makes a smaller one.
+
+**In VS Code.** With the Code Facts add-on (§4.1), point at a table name inside SQL: the hover says which apps use the table and how many places write
+and read it, and links the first writers. **Shift+F12** lists every reading and writing place. From the command palette: *Code Facts: Ask a saved
+question* (the list of `q @`; Enter on a row opens the place), *Who touches this table*, *Build the Code Dictionary*. It reads the same file as the
+terminal. After a pull, reinstall the add-on: `node devtools/vscode/pack.js --install`.
 
 **5. Query in the browser console** (localhost only). ERP: run *Developer Tools (VS Code)* with *Load Query into the console* ticked, then type
 `new Query("C_Order","DocStatus=?").setParameters("CO").count()`: it asks the page's live database. Viewer or Modeller: use the bookmark in
@@ -757,17 +833,57 @@ There is no window code for this: the bundle is a Ninja model, staged by the sam
 They were extracted from the code as it stood on 2026-12-19 and frozen. Check them with:
 
 ```
-node scripts/tests/witness_table_contract.js
+node devtools/code-facts/code-facts.js contract
 ```
 
 It fails when a file that is not on a table's line starts writing that table, or when a new table has no line, and it prints the line to add. That
 one-line edit is what a reviewer then sees. A table name built at run time is listed, not judged (the ERP's generic engine writes most tables
 that way, on purpose).
 
-**See it in two minutes:** the film *When the AI stops, ask the code* (CH 0) walks these six steps on the real page.
+**See it in four minutes:** the film *When the AI stops, ask the code* (CH 0) walks these steps slowly, on the real page and in the real VS Code.
 
 **What it cannot see.** SQL put together from pieces while the program runs; writes that never pass through SQL (geometry buffers, the shared
 object's fields: for those use *Find All References* of §4.1). The numbers behind this section: `prompts/CODE_ARCHITECTURE_DESIGN.md` PART G.
+
+---
+
+### 4.5 The cockpit: which seat answers which question
+
+There are four seats. Learn which question belongs to which, and the rest is one line each.
+
+| Seat | What it is | Who it is for |
+|---|---|---|
+| **Product command line** | `bim`, `mis`, `erp` and their `red1` help, inside the apps and in a terminal | anyone running the business or the model |
+| **Developer terminal** | `node devtools/code-facts/code-facts.js <verb>` (`help` lists the verbs in four groups) | a developer, with no editor and no assistant needed |
+| **VS Code** | the Code Facts add-on: hover, F12, Find All References, Run & Ship, the Bump button (§4.1) | a developer reading a file |
+| **The browser on localhost** | the *Developer Tools (VS Code)* process, the code-layer hover, the Code Dictionary windows (§4.3, §4.4) | a developer looking at a live page |
+
+Only the first seat reaches users. The other three are developer tools: free software like the rest (MIT), run on your own machine, and never
+loaded by a deployed page.
+
+| I want to know… | Seat | The one line |
+|---|---|---|
+| who writes (or reads) this table | terminal | `code-facts q @writers <table>` · `q @readers <table>` |
+| what tables this file touches | terminal | `code-facts q @tables-of <file>` |
+| where the three apps meet | terminal | `code-facts q @shared` |
+| the same, while reading the code | VS Code | hover a table name inside SQL · Shift+F12 · *Code Facts: Ask a saved question* |
+| the same, as windows with Zoom | browser | `code-facts dict --bundle`, then install it from the Plugins pill (§4.4) |
+| where a field of the shared object is written | VS Code / terminal | hover or F12 on it · `code-facts where <field>` |
+| what a `§TAG` means and its last value | VS Code / terminal | hover on it · `code-facts tag <§TAG>` · `code-facts last <file>` |
+| everything known about one file | VS Code / terminal | *Context for this file* · `code-facts context <file>` |
+| which code is behind this field on the page | browser | *Developer Tools (VS Code)*, hover the field, press 1-9 |
+| is my change safe to ship | terminal / VS Code | `code-facts check` · `code-facts cost` · the Bump button |
+| did I add a writer nobody declared | terminal | `code-facts contract` |
+| what changed this record, and who | terminal | `code-facts story <journal> --record <table>:<id>` |
+| is this database healthy | terminal | `code-facts doctor <file.db>` |
+| a question on a building or the ERP data | terminal / browser console | `code-facts q '<Query>' --db <file>` · `new Query(…)` in the console |
+
+**How the names relate.** *Code Facts* is the tool (the add-on and the terminal command). The *Code Dictionary* is one of its data sets, the SQL
+of the three apps as tables. *Developer Tools (VS Code)* is the ERP process that brings Code Facts into a running page. The *SQL Doctor* looks at
+business data, not at code.
+
+**To practise:** `code-facts help`, then `code-facts q @`, then one line from the table above each day. Nothing here writes anything except
+`bump --write` and `dict --declare`.
 
 ---
 
