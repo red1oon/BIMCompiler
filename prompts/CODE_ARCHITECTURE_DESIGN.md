@@ -35,7 +35,7 @@ counting `CACHE_VERSION`) · Developer Guide §5.1/§5.2 live (fetched back) · 
 **Handed over, not this lane's:** `index.html:181` dead `viewer/bonsai_kernel.js` tag (landing page's occt-wasm preload silent since #550) · `modeller/dxf_import_ui.js:12` / `dxf_export_ui.js:11` hand `?v=` (Modeller lane) · 5 ERP wiring witnesses failing on main before and after B4-HASH.
 Kept worktrees (untracked renders for a recut, owner may delete): `/tmp/wt-film5`, `/tmp/wt-film6`.
 
-**000. 2026-12-19 (owner: "resume software/VSC" … "Viewer first, write the spec in the prompt file"): PART G — The Code Dictionary is SPECCED (the codebase as an AD window over `CF_` tables, asked with a port of iDempiere `Query`; table writers as a contract = Part D's owner table). Nothing built. READY: G0 (viewer extractor + W-CODE-DICT), then G1. Open: G-1 name, G-2 Query in the kernel or dev-only, G-3 several declared writers.**
+**000. 2026-12-19 (owner: "resume software/VSC" … "Viewer first, write the spec in the prompt file"): PART G — The Code Dictionary is SPECCED (the codebase as an AD window over `CF_` tables, asked with a port of iDempiere `Query`; table writers as a contract = Part D's owner table). Nothing built. READY: G0 (viewer extractor + W-CODE-DICT), then G1. G-1..G-3 answered 2026-12-19 (name Code Dictionary; `Query` dev-only, loadable into a localhost page; declared writer lists allowed). No open decision.**
 
 **0. SESSION CLOSE 2026-11-18 (tenth session; owner: "resume VSC" → "proceed").** Done, merged, verified on main:
 B1-Q1..Q3 answered (A / yes / session cites + owner OK; #944) · the 37 order edges read in code and confirmed by the owner (#947) · **B1 ✅**: deps tool + W-DEPS-CAND (bim-ootb #3245),
@@ -1505,17 +1505,25 @@ from a run's own statement log). Writes that never pass through SQL (typed array
 `CF_TableAccess`; the shared-object fields are already in the Code Facts index and join as their own tab. The tool gives the map and the
 question language; forming the hypothesis stays with the person.
 
-**OPEN DECISIONS (one per message, with the recommendation).**
-- **G-1** the name on screen and in the guide. Recommendation: **Code Dictionary** (window names *Table*, *Module*; tables `CF_…`).
-- **G-2** does `Query` stay a dev tool, or also enter the kernel so ERP plugins can use it? Recommendation: dev tool now (kernel stays light,
-  §13); decide again when G5 is reached.
-- **G-3** when G3 freezes the viewer's writers: a table written by several modules on purpose (e.g. `elements_meta`). Recommendation: allow
-  a declared list, as D-2 allowed `"extends"`; only an UNDECLARED writer is red.
+**OPEN DECISIONS:** none (G-1, G-2, G-3 answered 2026-12-19, below).
 **READY with no decision:** G0 (generator + W-CODE-DICT, viewer). G1 can follow it without waiting.
 **Done when:** W-CODE-DICT, W-CF-QUERY, W-CODE-DICT-WINDOW and W-TABLE-CONTRACT PASS for the viewer with their red controls failing, the
 Developer Guide has a section the owner has walked himself, and the Modeller rows come from the same generator with no new window code.
 **DECISIONS:**
 - **G-0 (2026-12-19):** which app first. Owner: **"Viewer first"**.
+- **G-1 (2026-12-19)** the name. Recommended: Code Dictionary (windows *Table*, *Module*; tables `CF_…`). Owner: **"Go with your advice."**
+- **G-2 (2026-12-19)** `Query` in the kernel or dev-only. Owner: *"You advice on entering the kernel question as i am not clear if kernel is useful to debug and code likewise."* →
+  advice taken as the decision: **dev-only, not in the kernel.** Reason: the kernel ships to every user (§13), and a second data-access path beside the model layer breaks
+  one-implementation-per-responsibility. The debugging use is kept another way: on `localhost` the Developer Tools plugin (§F.42 pattern) loads `query.js` into the running page,
+  so `new Query(...)` in the browser console asks the LIVE page's database (ERP, a building, the Modeller's DBs), read-only. Nothing ships. Asked again only if, at G5, a plugin
+  needs it at run time. G1 gains a claim: the same `query.js` file answers in node and in the page (one implementation), and a deployed host never loads it (falsifier as DEV7).
+- **G-3 (2026-12-19)** several writers on one table. Owner: **"Follow convention for writers on table."** → the D-2 convention: a declared list of writers is allowed; only an
+  UNDECLARED writer is red.
+- **Is this a DSL compiler? (owner 2026-12-19: *"Can we say we are creating some sort of DSL domain specific language compiler? As long there is good separtion of concern."*)**
+  Said plainly so no later text overclaims: it is a **dictionary with a checker and a query language**, the same kind of thing as iDempiere's Application Dictionary.
+  Three concerns kept apart: WHAT is declared (tables, their writers, modules: data in `modules.json` / `questions.json`) · HOW it is done (the JS, free inside the declaration) ·
+  PROOF (the witnesses that compare the two). The compiler half already exists where a declaration GENERATES what runs (`modules.json` → `sw.js` and the pages, Part B);
+  Part G's contract only CHECKS. It becomes a compiler for tables on the day a declaration generates the access code; that is not specced and needs its own decision.
 
 ---
 
