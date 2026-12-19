@@ -5522,6 +5522,167 @@ are your saved reports, and they keep working with no assistant.</p>
 tables of that statement; <code>PARTIAL</code> means confirmed with a run-time fragment left out; <code>DYNAMIC</code> means the table name is built while the program
 runs, so it is listed and not guessed; <code>UNKNOWN</code> means the statement could not be checked against any real database on this machine.
 End a query with <code>.getSQL()</code> to see the statement instead of running it. <code>--json</code> prints whole values, <code>--limit 200</code> shows more rows.</p>
+<p><strong>The tables, and what their coded columns mean.</strong> <code>W</code> is not a switch you set: it is a VALUE of the column <code>Mode</code>, written by the generator
+when it reads a statement. The dictionary has four such coded columns; everything else is a name, a number or text.</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>One row per</th>
+<th>Columns you will ask most</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CF_App</code></td>
+<td>app</td>
+<td><code>Name</code> (viewer, modeller, erp)</td>
+</tr>
+<tr>
+<td><code>CF_Module</code></td>
+<td>code file</td>
+<td><code>Name</code> / <code>File</code>, <code>App</code>, <code>IsInManifest</code>, <code>LoadMode</code>, <code>Owner</code>, <code>DepsCount</code></td>
+</tr>
+<tr>
+<td><code>CF_Function</code></td>
+<td>named function</td>
+<td><code>Name</code>, <code>Line</code>, <code>CF_Module_ID</code></td>
+</tr>
+<tr>
+<td><code>CF_Table</code></td>
+<td>table any statement names</td>
+<td><code>Name</code>, <code>Apps</code>, <code>Kind</code>, <code>Source</code>, <code>Columns</code>, <code>Readers</code>, <code>Writers</code></td>
+</tr>
+<tr>
+<td><code>CF_TableAccess</code></td>
+<td>place where a statement touches a table</td>
+<td><code>TableName</code>, <code>Mode</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>Certainty</code>, <code>Why</code>, <code>SqlText</code>, <code>DbHandle</code></td>
+</tr>
+<tr>
+<td><code>CF_ModuleTable</code></td>
+<td>file × table × mode</td>
+<td><code>Name</code>, <code>Mode</code>, <code>Sites</code> (how many places)</td>
+</tr>
+<tr>
+<td><code>CF_Meta</code></td>
+<td>fact about this build</td>
+<td><code>head</code> (the commit it was built from), <code>generated</code>, <code>stats</code>, <code>refs</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mode</code></td>
+<td><code>R</code></td>
+<td>the statement reads the table (<code>SELECT … FROM</code>, a <code>JOIN</code>)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>W</code></td>
+<td>the statement changes its rows (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>REPLACE</code>)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>DDL</code></td>
+<td>the statement changes the table itself (<code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, an index on it)</td>
+</tr>
+<tr>
+<td><code>Certainty</code></td>
+<td><code>EXACT</code></td>
+<td>SQLite prepared the statement on a real schema and named the same tables</td>
+</tr>
+<tr>
+<td></td>
+<td><code>PARTIAL</code></td>
+<td>the same, with a run-time fragment left out to prepare it; the fragment may add tables</td>
+</tr>
+<tr>
+<td></td>
+<td><code>DYNAMIC</code></td>
+<td>the table's name is built while the program runs; listed, never guessed</td>
+</tr>
+<tr>
+<td></td>
+<td><code>UNKNOWN</code></td>
+<td>the tables were read from the text only; SQLite could not prepare it here (<code>Why</code> says why)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>DIFF</code></td>
+<td>SQLite and the reader disagree; the build's witness fails on any such row</td>
+</tr>
+<tr>
+<td><code>Why</code> (only when <code>UNKNOWN</code>)</td>
+<td><code>no_table</code></td>
+<td>no reference database on this machine has that table</td>
+</tr>
+<tr>
+<td></td>
+<td><code>no_column</code></td>
+<td>the table is known, a column the statement names is not</td>
+</tr>
+<tr>
+<td></td>
+<td><code>column_count</code></td>
+<td>an <code>INSERT … VALUES</code> with a number of values that fits no known shape of the table</td>
+</tr>
+<tr>
+<td></td>
+<td><code>syntax</code></td>
+<td>SQLite cannot parse it once the run-time parts are taken out</td>
+</tr>
+<tr>
+<td></td>
+<td><code>ambiguous_column</code></td>
+<td>a column name that two joined tables both have, used without its table</td>
+</tr>
+<tr>
+<td></td>
+<td><code>no_function</code> / <code>no_module</code> / <code>other</code></td>
+<td>an SQL function or module this SQLite build lacks; anything else</td>
+</tr>
+<tr>
+<td><code>Kind</code> (of a table)</td>
+<td><code>table</code> / <code>view</code></td>
+<td>found in a reference database or made by the code's own <code>CREATE</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>run-time name</code></td>
+<td>stands for names built while the program runs (shown as <code>${}</code>)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>none</code></td>
+<td>a statement that names no table at all</td>
+</tr>
+<tr>
+<td></td>
+<td>empty</td>
+<td>named in code, in no reference database here</td>
+</tr>
+<tr>
+<td><code>IsInManifest</code></td>
+<td><code>Y</code> / <code>N</code></td>
+<td>the file is listed in its app's <code>modules.json</code>, or not</td>
+</tr>
+<tr>
+<td><code>LoadMode</code></td>
+<td><code>boot</code> / <code>lazy</code> / empty</td>
+<td>loaded at start-up, on first use, or not in the manifest</td>
+</tr>
+</tbody>
+</table>
+<p><code>Readers</code> and <code>Writers</code> on <code>CF_Table</code> count places; <code>Writers</code> includes the <code>DDL</code> places. <code>Source</code> says where the table's shape was read from:
+<code>db:&lt;file&gt;</code> (a real database), <code>code:&lt;file:line&gt;</code> (the code creates it), or that no schema here has it.</p>
 <p><strong>3. Ask a building or the ERP with the same words:</strong></p>
 <div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js q &#39;new Query(&quot;elements_meta&quot;,&quot;ifc_class=?&quot;).setParameters(&quot;IfcDoor&quot;).count()&#39; --db buildings/Duplex_extracted.db
 node devtools/code-facts/code-facts.js q &#39;new Query(&quot;AD_Window&quot;,&quot;Name LIKE ?&quot;).setParameters(&quot;Sales%&quot;).setOnlyActiveRecords(true).list()&#39; --db erp/ad_seed.db
