@@ -1,0 +1,45 @@
+# ⚠ DO NOT REMOVE — Civil Works FILM 3 (planning). Scope: the third film of the Civil Works series only. Read this file, then the two prior films' scripts. Read the log after every run (`§SEQ_BEAT`, `§SEQ_FACT`, `§CW-SEQ-VERDICT`). A film is judged by its script and cards, never by the exit code. Honour this block until the film is DONE.
+
+## ▶ RESUME (trigger: "resume cw film 3")
+**Film series (in order):** (1) `CivilWorks_Model_to_ERP_EN_v3b_2026-12-18` — model to ERP. (2) `CivilWorks_Project_ERP_Setup_EN_2026-12-19` — project, one works order. (3) THIS film — planning: one order becomes a programme.
+**Reference scripts, read first:** film 1 `scripts/film_cw/beats_cw3.py` (+ `cards_v3.py`); film 2 `scripts/film_cw/beats_seq.py` (+ `cards_seq.py`, `build_cw.py`). Copy their structure (chapter cards, `{fact:id}` narration, chain card before closing card, credentials card), not their text.
+**Pipeline references:** `prompts/FILM_NARRATION.md` PLAYBOOK (steps, voices, Kokoro fit, mux, witness) and PLAYBOOK C (the explainer layout). Read both in full before writing a single line.
+**Superseded:** any earlier plan-film script, card or narration file made outside this pipeline. Do not reuse their text. Do not publish them.
+
+## 1. Owner directive (verbatim, 2026-12-19)
+- "The good Mfg workings has to be shown in the film where CW truly uses a Mfg process and its closing prior card has to affirm such novelty data first value chain."
+- Films dramatize highlights; details go in the guide.
+- Owner rules carried from films 1-2: name "Civil Works" only (no project, agency or prospect name); English; no digit typed in a voiced line; honest limits voiced.
+
+## 2. What film 3 must show (the gap after film 2)
+Film 2 ends at one closed works order. Film 3 shows how one order becomes a planned programme, and what the planner says:
+1. **Planning** — the one order is replaced by 49 weekly driving orders (Σ 7,575 piles, 156 a week = 13 rigs × 2 piles × 6 days). Source: `§SEQ_FACT p3`.
+2. **Purchase by need** — requisitions dated by when each material is needed, lead time before the work. Source: `§SEQ_FACT p2`.
+3. **The planner's notices** — MRP-030 × 49 (each weekly order due before the single promise), MRP-120 × 2 (no planning data). Source: `§SEQ_FACT p1`.
+4. **Crew load and the plant** — the plant scaled to the driving rate (CW_PLAN_PLANT_SCALED); crew overload removed. Source: builder `§CW-SEQ-S13` lines (not yet on screen).
+5. **Decisions and limits, voiced** — 13 rigs (YELLOW convention); start shifted to after award; mobilisation once; lead times are stated conventions; the lead rule measured on two shapes only (24-hour crew; Monday–Friday crew). Source: `prompts/FILM_CIVILWORKS_ERP_LIBERO.md` §14.2–§14.11.
+6. **Master schedule** — 4D schedule and 5D rates as separate JSON files, no geometry. Source: `<out>_4d.json`, `<out>_5d.json`, `<out>_rates.json`; witnesses `scripts/film_cw/sequel/witness_master_sidecar.js`, `witness_5d_rates_no_db.js`.
+7. **Chain card** before the closing card: the data-first value chain, as film 2 does it.
+8. **Closing card** and credentials card.
+
+## 3. Verified numbers (the only numbers allowed unless re-measured)
+From `scripts/film_cw/sequel/seq_build.js --plan` (plan run, 55 of 55 checks; baseline 49 of 49): 49 driving orders, Σ 7,575 piles, 156 a week, last order 87 piles, promises Saturdays 2027-01-23 to 2027-12-25; cement 83,118.15 bags; chips 11,544.203; rod 1,083,990.75 kg; sand 5,772.101; MRP-030 × 49; MRP-120 × 2; rolled-up cost per pile 36,824.67; quote per pile 41,796.01; project order 60000, 783,799,026.69 incl. tax. Re-run to confirm before use; if a value moves, the script moves with it.
+
+## 4. Steps (spec first; no implementation without a written section)
+1. **Owner approves the outline in §2.** Not yet approved. Do not record or narrate before it is.
+2. **Beat table** `scripts/film_cw/beats_plan.py` (copy the shape of `beats_seq.py`): every range cut at a `§SEQ_BEAT` time the recorder logged; every number `{fact:id}`.
+3. **Recorder** for film 3's beats only (the plan's own screens). Log every `§SEQ_FACT`. A beat whose fact is absent is INCONCLUSIVE and is not voiced.
+4. **Cards** from `cards_seq.py` pattern: title, one card per chapter, chain card, closing, credentials. Card text is approved by the owner before build.
+5. **Narration** TSV, English, one row per beat or gap. Gap rows carry a fact; no filler. Questions per PLAYBOOK rules.
+6. **Fit** (Kokoro v3) → 0 SHORT, 0 SKIP, 0 WRONG. **Mux** (`film_narration_mux.py`) → new file name; never overwrite.
+7. **Witness** — every number in the script found in the log; cards present at their times; longest silence ≤ 7 s; loudness −16 ± 1 LUFS; frame count equals the recording; no name other than "Civil Works".
+8. **Deliver** the film file to the owner (SendUserFile). Films are not pushed; only the scripts and this file go to git.
+
+## 5. Open items (say so on screen or in the guide; do not hide)
+- The LG27 requisition rule is shared with legacy (no Past Due on purchase dates) — say it, do not claim a warning.
+- The policy dropdown in the AD window is not built; the policy is a validated sysconfig value.
+- The 4D/5D page has no schedule-only mode yet; the JSON files are the output, not a playable page.
+- Lead rule: measured on two shapes only.
+
+## 6. Done when
+Owner approved the outline; beats, cards and narration each pass their witness; the film is delivered; the scripts are committed to `feat/cw-plan-weekly-routing` (or its successor branch). Then update this block to ✅ DONE with the file name.
