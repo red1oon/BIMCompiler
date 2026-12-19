@@ -1,0 +1,53 @@
+{
+ "_spec": "bim-compiler prompts/FILM_CIVILWORKS_ERP_LIBERO.md \u00a712.8 LG26 \u2014 GW1 with the three purchased components of Fertilizer (Nitrogen, Phosphorus, Potassium) left on their PARENT's low level (1), as BOMs typed bottom-up leave them: does legacy still plan them?",
+ "ctx": {
+  "client": 11,
+  "org": 50001,
+  "role": 102,
+  "user": 100,
+  "wh": 50002
+ },
+ "promiseDays": 30,
+ "fixtureSql": [
+  "UPDATE pp_product_bomline SET isactive='Y' WHERE pp_product_bomline_id IN (50012,50013)",
+  "UPDATE m_product_po SET order_min=0, order_pack=0 WHERE (m_product_id, c_bpartner_id) IN ((133,121),(134,121),(135,121),(136,120),(137,120),(138,120))",
+  "INSERT INTO pp_mrp (pp_mrp_id, ad_client_id, ad_org_id, isactive, created, createdby, updated, updatedby, value, name, ordertype, typemrp, docstatus, m_product_id, m_warehouse_id, qty, dateordered, datepromised, datestartschedule, datefinishschedule, datesimulation, isavailable) VALUES (9900001, 11, 50001, 'Y', '{TODAY}', 100, '{TODAY}', 100, 'MRP', 'MRP', 'SOO', 'D', 'IP', 50007, 50002, 10, '{TODAY}', '{D}', '{D}', '{D}', '{TODAY}', 'Y')",
+  "UPDATE m_product SET lowlevel=1 WHERE m_product_id IN (50009,50010,50012)"
+ ],
+ "process": {
+  "process": 53016,
+  "params": [
+   {
+    "name": "DeleteMRP",
+    "value": "Y"
+   },
+   {
+    "name": "AD_Org_ID",
+    "value": 50001,
+    "type": "int"
+   },
+   {
+    "name": "S_Resource_ID",
+    "value": 50000,
+    "type": "int"
+   },
+   {
+    "name": "M_Warehouse_ID",
+    "value": 50002,
+    "type": "int"
+   }
+  ]
+ },
+ "queries": {
+  "pp_mrp": "SELECT pp_mrp_id, ordertype, typemrp, docstatus, m_product_id, qty, isavailable, dateordered, datepromised, datestartschedule, datefinishschedule, pp_order_id, pp_order_bomline_id, m_requisition_id, s_resource_id, planner_id FROM pp_mrp WHERE ad_client_id=11 AND ad_org_id=50001 ORDER BY m_product_id, typemrp, pp_mrp_id",
+  "pp_order": "SELECT pp_order_id, documentno, docstatus, docaction, c_doctype_id, m_product_id, qtyentered, qtyordered, pp_product_bom_id, ad_workflow_id, s_resource_id, m_warehouse_id, planner_id, priorityrule, scheduletype, yield, dateordered, datepromised, datestartschedule, datefinishschedule, description FROM pp_order WHERE ad_client_id=11 AND ad_org_id=50001 ORDER BY pp_order_id",
+  "pp_order_bomline": "SELECT bl.pp_order_id, bl.line, bl.m_product_id, bl.qtybom, bl.scrap, bl.qtyrequiered, bl.componenttype FROM pp_order_bomline bl JOIN pp_order o ON o.pp_order_id=bl.pp_order_id WHERE o.ad_client_id=11 AND o.ad_org_id=50001 ORDER BY bl.pp_order_id, bl.line",
+  "m_requisition": "SELECT r.m_requisition_id, r.documentno, r.docstatus, r.daterequired, r.m_pricelist_id, r.description, l.line, l.m_product_id, l.qty, l.priceactual, l.c_bpartner_id FROM m_requisition r LEFT JOIN m_requisitionline l ON l.m_requisition_id=r.m_requisition_id WHERE r.ad_client_id=11 AND r.ad_org_id=50001 ORDER BY r.m_requisition_id, l.line",
+  "ad_note": "SELECT n.ad_note_id, m.value AS code, n.record_id, n.ad_user_id, n.reference, n.textmsg FROM ad_note n JOIN ad_message m ON m.ad_message_id=n.ad_message_id WHERE n.ad_table_id=(SELECT ad_table_id FROM ad_table WHERE tablename='PP_MRP') AND n.ad_client_id=11 AND n.ad_org_id=50001 ORDER BY n.ad_note_id"
+ },
+ "scopePinSql": [
+  "UPDATE pp_product_bomline SET isactive='Y' WHERE pp_product_bomline_id IN (50012,50013)",
+  "UPDATE m_product_po SET order_min=0, order_pack=0 WHERE (m_product_id, c_bpartner_id) IN ((133,121),(134,121),(135,121),(136,120),(137,120),(138,120))"
+ ],
+ "_scopePin": "pilot drift pinned to the twin seed values inside the snapshot window (scope_diff 2026-12-19: BOM 50005 lines left inactive by scripts/pilot/scenarios/cp/proc_BOMVerify.json cp_bomv_nolines_50007; 6 m_product_po rows order_min/pack 1 vs seed 0, Updated identical, origin unknown)"
+}
