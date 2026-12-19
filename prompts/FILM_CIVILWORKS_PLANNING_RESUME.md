@@ -59,3 +59,9 @@ Beats, cards and narration each pass their witness; the film is delivered; the s
 - Line 1: **Civil Works**
 - Line 2: **From one order to a programme**
 - Line 3: **Planned by the ERP from its own rows · 19 December 2026**
+
+## ✅ REBUILD 2026-12-19 (owner: cover title, SYSNOVA logo)
+- **Film:** `~/bim-compiler/build/film_cw_plan/CivilWorks_Civil_Works_Project_Using_Libero_Mfg_EN_2026-12-19.mp4` (258.83 s, 6,212 frames). The earlier `CivilWorks_Planning_One_Order_To_Programme_EN_2026-12-19.mp4` is untouched. Not pushed.
+- **Cover card (owner's wording, exact):** "Civil Works Project" / "Using Libero Mfg" / "Planned by the ERP from its own rows · 19 December 2026" (`beats_plan.py` title item; no kicker). Other cards name no product; the credentials card carries the SYSNOVA mark already.
+- **Logo recipe (the ERP page, `idempiere.html` W-THEME-LOGO, legacy ThemeManager):** `ZK_LOGO_SMALL` / `ZK_LOGO_LARGE` are read at **SYSTEM level (AD_Client_ID=0, AD_Org_ID=0)** and the value is a path **inside the app's folder with a leading slash stripped**: value `/theme/default/images/sysnova-logo.png`, file `erp/theme/default/images/sysnova-logo.png`. Rows at client 17, or a value starting `/erp/…`, silently fall back to the Kernel ERP default (first take3 attempts: default logos served; then `/erp/erp/…` 404). The recorder now logs `§SEQ_HTTP <logo path> -> <status>`.
+- **Run:** take3 (`FILM_PLAN=only DRY=0 ERP_REPO=/tmp/wt-sep FILM_DB=<plan db copy with the two logo rows>`), 120.25 s, `§SEQ_VERDICT COMPLETE facts=7 inconclusive=0`, the seven `§SEQ_FACT` lines identical to take2; `§SEQ_HTTP /erp/theme/default/images/sysnova-logo.png -> 200`. `beats_plan.py` now reads take3. Witnesses: `witness_plan_film.py` PASS judged=24 failed=0; `witness_master_sidecar.js` PASS 8 of 8; `witness_5d_rates_no_db.js` PASS 5 of 5.
