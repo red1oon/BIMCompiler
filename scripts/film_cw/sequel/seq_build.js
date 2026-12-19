@@ -397,6 +397,8 @@ const BDT = 322, BD = 127;
     const cfg = (name) => { const r = k.one('SELECT value v FROM ad_sysconfig WHERE ad_client_id=? AND name=?', [CL, name]); if (!r) throw new Error('missing AD_SysConfig ' + name); return r.v; };
     const PLAN_RIGS = Number(cfg('CW_PLAN_PILE_RIGS')), PLAN_PER_DAY = PLAN_RIGS * DATA.conventions.piles_driven_per_rig_day, POLICY = cfg('CW_PLAN_ORDER_POLICY'), PERIOD = Number(cfg('CW_PLAN_ORDER_PERIOD_DAYS')), HORIZON = Number(cfg('CW_PLAN_HORIZON_DAYS'));
     const MOB_ONCE = cfg('CW_PLAN_MOBILISATION_ONCE') === 'Y', AWARD = cfg('CW_PLAN_AWARD_DATE');
+    // §14.10 chooser rule: the policy must be a value of the AD list (PP_Product_Planning Order Policy), exactly as the window's dropdown would allow
+    if (!k.one("SELECT l.value v FROM ad_ref_list l JOIN ad_reference r ON r.ad_reference_id=l.ad_reference_id WHERE r.name='PP_Product_Planning Order Policy' AND l.value=?", [POLICY])) throw new Error('CW_PLAN_ORDER_POLICY ' + POLICY + ' is not in the AD list');
     const n = Number(MO.qtyordered), perWeek = PLAN_PER_DAY * Number(cfg('CW_PLAN_DRIVING_DAYS_WEEK')), weeks = Math.ceil(n / perWeek);
     const PLANT_F = cfg('CW_PLAN_PLANT_SCALED') === 'Y' ? PLAN_PER_DAY / PER_DAY : 1;
     const dAdd = (d, x) => new Date(Date.parse(String(d).slice(0, 10) + 'T00:00:00Z') + x * 86400000).toISOString().slice(0, 10), d10 = (v) => (v == null ? null : String(v).slice(0, 10));
