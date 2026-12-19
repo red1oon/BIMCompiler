@@ -444,7 +444,7 @@ const BDT = 322, BD = 127;
     const plGT = k.one('SELECT * FROM pp_product_planning WHERE m_product_id=?', [PID['CW-GT-01']]), uGT = Number(k.one('SELECT c_uom_id u FROM m_product WHERE m_product_id=?', [PID['CW-GT-01']]).u);
     let coBad = 0;
     QW.forEach((q) => {
-      step('S13b-' + q.w, (trx) => { mk(trx, 'pp_order', { ad_org_id: OG, line: 10, m_product_id: PID['CW-GT-01'], pp_product_bom_id: plGT.pp_product_bom_id, ad_workflow_id: (q.w === 1 || !MOB_ONCE) ? WF_M : WF_W, s_resource_id: plGT.s_resource_id, m_warehouse_id: plGT.m_warehouse_id, c_uom_id: uGT,
+      step('S13b-' + q.w, (trx) => { mk(trx, 'pp_order', { ad_org_id: OG, line: 10, c_project_id: Number(k.one("SELECT c_project_id id FROM c_project WHERE ad_client_id=? AND value='CW-SEQ'", [CL]).id), m_product_id: PID['CW-GT-01'], pp_product_bom_id: plGT.pp_product_bom_id, ad_workflow_id: (q.w === 1 || !MOB_ONCE) ? WF_M : WF_W, s_resource_id: plGT.s_resource_id, m_warehouse_id: plGT.m_warehouse_id, c_uom_id: uGT,
         qtyentered: q.qty, qtyordered: q.qty, dateordered: MO.dateordered, datestartschedule: MO.dateordered, datepromised: q.promised + ' 23:59:59', datefinishschedule: q.promised + ' 23:59:59', c_doctype_id: MOP, c_doctypetarget_id: MOP, docstatus: 'DR', docaction: 'CO', priorityrule: '5',
         description: 'Driving week ' + q.w + ' of ' + weeks + ' for Order ' + ORD.documentno }); });
       q.id = Number(k.one('SELECT pp_order_id id FROM pp_order WHERE ad_client_id=? AND m_product_id=? ORDER BY pp_order_id DESC LIMIT 1', [CL, PID['CW-GT-01']]).id);
