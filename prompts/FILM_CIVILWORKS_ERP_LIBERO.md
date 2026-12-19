@@ -635,3 +635,29 @@ bundle, generic); (4) builder S13 + W-CW-SEQ-MRP; (5) the 6 outputs on screen (r
   2. **Requisitions dated before the award:** MAT-ROD 2026-12-09 and 2026-12-17 (rod is bought 21 days before its rebar cut). The kernel tests the DEMAND date against the run day (`libero_mrp.mjs:268`), so no MRP-150 fires for purchase dates — LG27 candidate, to check against upstream MRP before any claim.
   3. LG26 (low levels, unchanged) and the NUM-SCALE texts are not touched.
 - **Not done:** commit to main; push (the owner's push permission is on, but nothing was asked); the film/recorder beats for the plan; the master schedule (§14.2).
+
+### 14.9 Session 12 (cont.) — plant scaled to 26 a day (owner: "Agree"): 54 of 55 judged, one OPEN
+- **Built (uncommitted, this worktree):** the plan's Casting / Batching / Cut-and-bend nodes at PLAN_PER_DAY/PER_DAY = 26/24 of their baseline UnitsCycles (planning only). Result: WC-CASTING, WC-RODBINDING, WC-BATCHING all peak 1, 0 overloaded days (was peak 2, 46 days).
+- **OPEN, judged FAIL:** `concrete-plan` start dates. The hand walk (ceil(qty/rate) working days back from the due day) gives 5 days for 270.161 m³ at 54.17 m³/day; the kernel's planned concrete orders start 7 working days back (e.g. due 2027-01-08, start 2026-12-31). Casting (rate 26, exact 6.0) and the baseline batching (rate 50) match the walk. Likely cause: the kernel's lead is `routingMinutes` walked over the batching resource's calendar, rounded UP to whole days (`erp/plugins/libero_mrp.mjs:184-211`, `erp/plugins/libero_mto.mjs:151-163`), so a fractional 4.99-day batch is not the same as 5 working days. NOT verified — needs a read of `scheduleBackward`/`millisFor` for the batching resource before the witness is changed. Do not relax the check to pass.
+- **Also open (unchanged):** requisitions dated before the award (MAT-ROD) — LG27 candidate, §14.8 finding 2.
+- **Session 12 follow-up (measured, not a fix yet):** the batching resource has no time slot and no date slot (`s_resourcetype` 1000004 'Crew (day)'), so `rtAvailable`/`rtDayAvailable` treat every calendar day, Sunday included, as available (`libero_mto.mjs:35-45`). `estimateWorkingTime` gives cycles = ceil(qty/unitscycles) × node.duration (`libero_mto.mjs:80`), i.e. 5 for concrete, 6 for casting and rod. **But every planned plant order in the plan run spans exactly 7.00 calendar days** (casting 6 cycles, concrete 5, rod 6; before and after the 26/24 scaling). So the planned plant start is NOT driven by the routing cycles in this run. The working-day hand walk only matched the baseline by coincidence. Next: find which upstream step sets the 7-day span (MRP lead on the planned MO vs CRP backward on the order), then rewrite the hand rule from that. Do not change the witness until then.
+
+### 14.10 Session 12 — SPEC: planning preferences move from JSON into AD (owner: "Yes u may start", after "as iDempiere AD: lookup, reference table or chooser")
+- **Rule (iDempiere AD, not a settings file):** scalar preferences = `AD_SysConfig` rows on the Civil Works client (`configurationlevel` C); choices = an existing `AD_Reference` list (chooser); rate data (prices, productivity, SoR) stays in `rates_bd.json` (iDempiere loads these as price lists / rate books, not as preferences). Verified: `PP_Product_Planning Order Policy` list exists in the seed (POQ / FOQ / LFL); `ad_sysconfig` table exists and Libero reads it via `sysInt` (`CRP.MaxIterationsNo`).
+- **Keys (seeded by the PLAN branch from the builder's own default list, one place):**
+  | AD_SysConfig name | default | type |
+  |---|---|---|
+  | CW_PLAN_PILE_RIGS | 13 | number |
+  | CW_PLAN_DRIVING_DAYS_WEEK | 6 | number |
+  | CW_PLAN_ORDER_POLICY | POQ | list `PP_Product_Planning Order Policy` |
+  | CW_PLAN_ORDER_PERIOD_DAYS | 7 | number |
+  | CW_PLAN_LEAD_MAT-CEMENT / MAT-SAND / MAT-CHIPS / MAT-ROD | 7 / 3 / 3 / 21 | number (YELLOW) |
+  | CW_PLAN_HORIZON_DAYS | 400 | number |
+  | CW_PLAN_PLANT_SCALED | Y | YesNo |
+  | CW_PLAN_MOBILISATION_ONCE | Y | YesNo |
+  | CW_PLAN_AWARD_DATE | 2026-12-18 | date |
+- **Builder:** `cfg(name)` reads the row from `ad_sysconfig` (the seeded value, not a constant). Plan-only code reads ONLY these; `rates_bd.json` `planning` block is removed (no second source). `pile_rigs` (baseline 12) stays in the JSON as rate/resource data; baseline S9-S12 do not read the keys.
+- **Behaviour switches:** PLANT_SCALED = N → plant factor 1; MOBILISATION_ONCE = N → every weekly order takes the mobilisation workflow (`CW-GT-01-M`); the load need adds 1 day per order instead of week 1 only.
+- **Witnesses (no fixed plan numbers):** weeks = ceil(7,575 / (rigs × 2 × days)) and last = 7,575 − (weeks−1) × per-week (arithmetic on the keys); start-after-award = week 1 driving > CW_PLAN_AWARD_DATE and < award + 42 d; requisition-before-award finding uses the same date; rate for the plant witness = base × factor from the keys. `past-due-said` stays [] (demand dates vs run day, unchanged).
+- **Break:** `--break=oneRig` now sets CW_PLAN_PILE_RIGS = 12 in the seeded row (the same failure as before, through the AD key). `--break=noPlan` unchanged.
+- **Not changed:** the open concrete-lead check (§14.9) — still failing, not tuned.
