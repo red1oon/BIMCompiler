@@ -760,6 +760,11 @@ Two windows are then in the menu of every automatic role. **CF_Table**: one reco
 There is no window code for this: the bundle is a Ninja model, staged by the same engine that stages any Ninja module. All three apps are about
 32,000 rows and cost about 135 MB of page memory while the bundle is active; `dict --app viewer --bundle` makes a smaller one.
 
+**In VS Code.** With the Code Facts add-on (§4.1), point at a table name inside SQL: the hover says which apps use the table and how many places write
+and read it, and links the first writers. **Shift+F12** lists every reading and writing place. From the command palette: *Code Facts: Ask a saved
+question* (the list of `q @`; Enter on a row opens the place), *Who touches this table*, *Build the Code Dictionary*. It reads the same file as the
+terminal. After a pull, reinstall the add-on: `node devtools/vscode/pack.js --install`.
+
 **5. Query in the browser console** (localhost only). ERP: run *Developer Tools (VS Code)* with *Load Query into the console* ticked, then type
 `new Query("C_Order","DocStatus=?").setParameters("CO").count()`: it asks the page's live database. Viewer or Modeller: use the bookmark in
 `devtools/code-facts/README.md`, then `Q = Query.on(APP.db)`.
@@ -775,7 +780,7 @@ It fails when a file that is not on a table's line starts writing that table, or
 one-line edit is what a reviewer then sees. A table name built at run time is listed, not judged (the ERP's generic engine writes most tables
 that way, on purpose).
 
-**See it in two minutes:** the film *When the AI stops, ask the code* (CH 0) walks these six steps on the real page.
+**See it in four minutes:** the film *When the AI stops, ask the code* (CH 0) walks these steps slowly, on the real page and in the real VS Code.
 
 **What it cannot see.** SQL put together from pieces while the program runs; writes that never pass through SQL (geometry buffers, the shared
 object's fields: for those use *Find All References* of §4.1). The numbers behind this section: `prompts/CODE_ARCHITECTURE_DESIGN.md` PART G.
@@ -801,6 +806,7 @@ loaded by a deployed page.
 | who writes (or reads) this table | terminal | `code-facts q @writers <table>` · `q @readers <table>` |
 | what tables this file touches | terminal | `code-facts q @tables-of <file>` |
 | where the three apps meet | terminal | `code-facts q @shared` |
+| the same, while reading the code | VS Code | hover a table name inside SQL · Shift+F12 · *Code Facts: Ask a saved question* |
 | the same, as windows with Zoom | browser | `code-facts dict --bundle`, then install it from the Plugins pill (§4.4) |
 | where a field of the shared object is written | VS Code / terminal | hover or F12 on it · `code-facts where <field>` |
 | what a `§TAG` means and its last value | VS Code / terminal | hover on it · `code-facts tag <§TAG>` · `code-facts last <file>` |
