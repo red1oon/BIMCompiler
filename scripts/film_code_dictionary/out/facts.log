@@ -1,14 +1,17 @@
-§FACT_CMD id=gen exit=0 ms=9062 lines=995
-§FACT_CMD id=query exit=0 ms=207 lines=9
-§FACT_CMD id=building exit=0 ms=190 lines=2
-§FACT_CMD id=contract_before exit=0 ms=4300 lines=22
-§FACT_CMD id=contract_red exit=1 ms=4315 lines=23
-§FACT_CMD id=declare exit=0 ms=2835 lines=202
-§FACT_CMD id=contract_green exit=0 ms=4312 lines=22
-§FACT_CMD id=w_dict exit=0 ms=15430 lines=104
-§FACT_CMD id=w_query exit=0 ms=4317 lines=26
-§FACT_CMD id=w_window exit=0 ms=29002 lines=32
-§FACT_CMD id=w_contract exit=0 ms=14385 lines=136
-§FACT_WITNESS {"dict":"W-CODE-DICT apps=3/3 verdict=PASS","query":"W-CF-QUERY cases=26 same_rows=26/26 red=4/4 verdict=PASS","window":"W-CODE-DICT-WINDOW windows=2/2 parents=2378/2378 red=4/4 verdict=PASS","contract":"W-TABLE-CONTRACT apps=3/3 verdict=PASS"}
+§FACT_CMD id=gen exit=0 ms=9228 lines=995
+§FACT_CMD id=query exit=0 ms=211 lines=8
+§FACT_SHEET tables=5 CF_Table:7 CF_TableAccess<CF_Table:11 CF_Module:6 CF_Function<CF_Module:3 CF_ModuleTable<CF_Module:5
+§FACT_CMD id=building exit=0 ms=225 lines=2
+§FACT_CMD id=contract_before exit=0 ms=4520 lines=22
+§FACT_CMD id=contract_red exit=1 ms=4323 lines=23
+§FACT_CMD id=declare exit=0 ms=2935 lines=202
+§FACT_CMD id=contract_green exit=0 ms=4529 lines=22
+§FACT_CMD id=w_dict exit=0 ms=16161 lines=104
+§FACT_CMD id=w_query exit=0 ms=19849 lines=30
+§FACT_CMD id=w_window exit=0 ms=39309 lines=32
+§FACT_CMD id=w_contract exit=0 ms=15449 lines=136
+§FACT_CMD id=w_vsc exit=0 ms=13271 lines=15
+§FACT_WITNESS {"dict":"W-CODE-DICT apps=3/3 verdict=PASS","query":"W-CF-QUERY cases=26 same_rows=26/26 red=4/4 verdict=PASS","window":"W-CODE-DICT-WINDOW windows=2/2 parents=2378/2378 red=4/4 verdict=PASS","contract":"W-TABLE-CONTRACT apps=3/3 verdict=PASS","vsc":"W-CODEFACTS-DICT tables=40 hover_same=40/40 refs=3040 verdict=PASS"}
+§FACT_STAGE {"tables":5,"windows":2,"tabs":5,"fields":77} §FACT_VSC {"file":"viewer/grid_drag.js","line":682,"fn":"onPointerUp","hover":"Y","writers":26,"readers":297,"places":323,"files":100,"questions":7,"savedRows":26}
 §FILM_GUIDE url=https://red1oon.github.io/BIMCompiler/DeveloperGuide/#44-the-code-dictionary-the-code-as-tables-asked-with-query http=200 anchor=Y
-§FACTS head=88ab5f340 files=963 statements=4643 judged=3834 same=3834/3834 query_rows=21 doors=14 contract_red_exit=1 green_exit=0 guide=200/Y
+§FACTS head=bb06a8efe files=963 statements=4643 judged=3834 same=3834/3834 query_rows=21 doors=14 contract_red_exit=1 green_exit=0 guide=200/Y

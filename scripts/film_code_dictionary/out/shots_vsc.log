@@ -1,0 +1,14 @@
+§FILM_VSC_TREE work=/tmp/wt-vsc head=bb06a8efe profile=/home/red1/.cache/film_code_dict/vscode (throwaway) display=:97
+§FILM_CODEFACTS active=true version=0.1.0 from=/tmp/wt-vsc/devtools/vscode/code-facts dict_ok=true dict_stale=false tables=441 vscode=1.151.0
+§FILM_STILL name=v_code geometry=1440x900+240+90 bytes=193310
+§FILM_SHOT name=v_code {"kind":"code","file":"viewer/grid_drag.js","line":682,"fn":"onPointerUp","text":"A.db.run('UPDATE element_transforms SET center_x = ?, center_y = ? WHERE guid = ?',"}
+§FILM_STILL name=v_hover geometry=1440x900+240+90 bytes=270661
+§FILM_SHOT name=v_hover {"kind":"hover","file":"viewer/grid_drag.js","line":682,"dictionary_hover":true,"writers":26,"readers":297,"apps":"modeller, viewer","links":8}
+§FILM_STILL name=v_refs geometry=1440x900+240+90 bytes=253267
+§FILM_SHOT name=v_refs {"kind":"refs","places":323,"files":100}
+§FILM_STILL name=v_savedlist geometry=1440x900+240+90 bytes=186809
+§FILM_SHOT name=v_savedlist {"kind":"savedlist","questions":7,"names":"@writers @readers @tables-of @functions-of @shared @most-written @run-time"}
+§FILM_STILL name=v_saved geometry=1440x900+240+90 bytes=223318
+§FILM_SHOT name=v_saved {"kind":"saved","question":"@writers element_transforms","rows":26,"first":"modeller/dxf2bim/ifc_extract_core.js:1109"}
+§FILM_VSC_DONE stills=5
+§FILM_VSC_SHOOT stills=5 errors=0 done=Y

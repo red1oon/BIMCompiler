@@ -1,12 +1,23 @@
 §BEATLEN beat=cover voice=0 typing=0.00 -> hold from narr.js
-§BEATLEN beat=b1 voice=12.27 typing=1.54 -> 13.81 (typing 1.54 + gap 0.3 + voice 10.77 + tail 1.2)
-§BEATLEN beat=b2 voice=11.6 typing=5.67 -> 17.27 (typing 5.67 + gap 0.3 + voice 10.1 + tail 1.2)
-§BEATLEN beat=b3 voice=14.4 typing=0.00 -> 14.9
-§BEATLEN beat=b4 voice=9.79 typing=0.00 -> 10.29
-§BEATLEN beat=b5 voice=6.41 typing=4.08 -> 10.49 (typing 4.08 + gap 0.3 + voice 4.91 + tail 1.2)
-§BEATLEN beat=b6 voice=10.7 typing=2.13 -> 12.82 (typing 2.13 + gap 0.3 + voice 9.2 + tail 1.2)
-§BEATLEN beat=b7 voice=5.93 typing=4.88 -> 10.8 (typing 4.88 + gap 0.3 + voice 4.43 + tail 1.2)
+§BEATLEN beat=b1 voice=12.93 typing=1.54 -> 14.47 (typing 1.54 + gap 0.3 + voice 11.43 + tail 1.2)
+§BEATLEN beat=b2 voice=10.64 typing=5.67 -> 16.31 (typing 5.67 + gap 0.3 + voice 9.14 + tail 1.2)
+§BEATLEN beat=q1 voice=7.51 typing=0.00 -> 8.01
+§BEATLEN beat=q2 voice=8.68 typing=0.00 -> 9.18
+§BEATLEN beat=q3 voice=7.77 typing=0.00 -> 8.27
+§BEATLEN beat=q4 voice=7.1 typing=0.00 -> 7.6
+§BEATLEN beat=a1 voice=10.29 typing=0.00 -> 10.79
+§BEATLEN beat=a2 voice=6.87 typing=0.00 -> 7.37
+§BEATLEN beat=a3 voice=7.34 typing=0.00 -> 7.84
+§BEATLEN beat=a4 voice=9.62 typing=0.00 -> 10.12
+§BEATLEN beat=b3 voice=8.53 typing=0.00 -> 9.03
+§BEATLEN beat=b4 voice=7.29 typing=0.00 -> 7.79
+§BEATLEN beat=v1 voice=9.86 typing=0.00 -> 10.36
+§BEATLEN beat=v2 voice=6.94 typing=0.00 -> 7.44
+§BEATLEN beat=v3 voice=7.11 typing=0.00 -> 7.61
+§BEATLEN beat=b5 voice=6.64 typing=4.08 -> 10.72 (typing 4.08 + gap 0.3 + voice 5.14 + tail 1.2)
+§BEATLEN beat=b6 voice=11.07 typing=2.13 -> 13.2 (typing 2.13 + gap 0.3 + voice 9.57 + tail 1.2)
+§BEATLEN beat=b7 voice=6.23 typing=4.88 -> 11.11 (typing 4.88 + gap 0.3 + voice 4.73 + tail 1.2)
 §BEATLEN beat=recap voice=0 typing=0.00 -> hold from narr.js
-§BEATLEN beat=trial voice=3.7 typing=0.00 -> 4.2
+§BEATLEN beat=trial voice=3.85 typing=0.00 -> 4.35
 §BEATLEN beat=close voice=0 typing=0.00 -> hold from narr.js
-§BEATLEN_DONE beats=8 total=94.6s
+§BEATLEN_DONE beats=19 total=204.3s

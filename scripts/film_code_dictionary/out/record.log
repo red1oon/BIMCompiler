@@ -1,13 +1,24 @@
 §FILM_CUE beat=cover t=0.000 frames=101 typing=0 answer_hold_frames=101 x1
-§FILM_CUE beat=b1 t=4.208 frames=331 typing=37 answer_hold_frames=294 x1
-§FILM_CUE beat=b2 t=18.000 frames=414 typing=136 answer_hold_frames=278 x1
-§FILM_CUE beat=b3 t=35.250 frames=358 typing=0 answer_hold_frames=179 x2
-§FILM_CUE beat=b4 t=50.167 frames=247 typing=0 answer_hold_frames=82 x3
-§FILM_CUE beat=b5 t=60.458 frames=252 typing=98 answer_hold_frames=154 x1
-§FILM_CUE beat=b6 t=70.958 frames=308 typing=51 answer_hold_frames=257 x1
-§FILM_CUE beat=b7 t=83.792 frames=259 typing=117 answer_hold_frames=142 x1
-§FILM_CUE beat=recap t=94.583 frames=156 typing=0 answer_hold_frames=156 x1
-§FILM_CUE beat=trial t=101.083 frames=101 typing=0 answer_hold_frames=101 x1
-§FILM_CUE beat=close t=105.292 frames=264 typing=0 answer_hold_frames=264 x1
+§FILM_CUE beat=b1 t=4.208 frames=347 typing=37 answer_hold_frames=310 x1
+§FILM_CUE beat=b2 t=18.667 frames=427 typing=136 answer_hold_frames=291 x1
+§FILM_CUE beat=q1 t=36.458 frames=228 typing=0 answer_hold_frames=228 x1
+§FILM_CUE beat=q2 t=45.958 frames=256 typing=0 answer_hold_frames=256 x1
+§FILM_CUE beat=q3 t=56.625 frames=234 typing=0 answer_hold_frames=234 x1
+§FILM_CUE beat=q4 t=66.375 frames=230 typing=0 answer_hold_frames=230 x1
+§FILM_CUE beat=a1 t=75.958 frames=288 typing=0 answer_hold_frames=288 x1
+§FILM_CUE beat=a2 t=87.958 frames=213 typing=0 answer_hold_frames=213 x1
+§FILM_CUE beat=a3 t=96.833 frames=224 typing=0 answer_hold_frames=224 x1
+§FILM_CUE beat=a4 t=106.167 frames=291 typing=0 answer_hold_frames=291 x1
+§FILM_CUE beat=b3 t=118.292 frames=265 typing=0 answer_hold_frames=132 x2
+§FILM_CUE beat=b4 t=129.333 frames=211 typing=0 answer_hold_frames=70 x3
+§FILM_CUE beat=v1 t=138.125 frames=297 typing=0 answer_hold_frames=148 x2
+§FILM_CUE beat=v2 t=150.500 frames=227 typing=0 answer_hold_frames=227 x1
+§FILM_CUE beat=v3 t=159.958 frames=219 typing=0 answer_hold_frames=109 x2
+§FILM_CUE beat=b5 t=169.083 frames=257 typing=98 answer_hold_frames=159 x1
+§FILM_CUE beat=b6 t=179.792 frames=317 typing=51 answer_hold_frames=266 x1
+§FILM_CUE beat=b7 t=193.000 frames=267 typing=117 answer_hold_frames=150 x1
+§FILM_CUE beat=recap t=204.125 frames=168 typing=0 answer_hold_frames=168 x1
+§FILM_CUE beat=trial t=211.125 frames=104 typing=0 answer_hold_frames=104 x1
+§FILM_CUE beat=close t=215.458 frames=264 typing=0 answer_hold_frames=264 x1
 §FILM_KEYS typed=289 returns=6
-§FILM_DONE dur=116.292 frames=2791 planned=2791
+§FILM_DONE dur=226.458 frames=5435 planned=5435

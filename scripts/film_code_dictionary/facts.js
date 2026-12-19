@@ -10,7 +10,7 @@ const sh = (id, typed, cwd) => { const t0 = Date.now(), r = cp.spawnSync('bash',
   fs.writeFileSync(path.join(OUT, 'cmd_' + id + '.log'), '$ ' + typed + '\n' + out + '§EXIT ' + r.status + '\n'); say('§FACT_CMD id=' + id + ' exit=' + r.status + ' ms=' + (Date.now() - t0) + ' lines=' + out.split('\n').length);
   return { id, typed, exit: r.status, ms: Date.now() - t0, lines: out.split('\n').filter(Boolean) }; };
 const Q = 'node devtools/code-facts/code-facts.js q ';
-const QW = Q + `'new Query("CF_TableAccess","TableName=? AND Mode=?").setParameters("element_transforms","W").setSelectColumns("Module","Line","FunctionName").setOrderBy("Module, Line").list()' --limit 6`;
+const QW = Q + `'new Query("CF_TableAccess","TableName=? AND Mode=?").setParameters("element_transforms","W").setSelectColumns("Module","Line","FunctionName").setOrderBy("Module, Line").list()' --limit 5`;
 const QB = Q + `'new Query("elements_meta","ifc_class=?").setParameters("IfcDoor").count()' --db buildings/Duplex_extracted.db`;
 const DEMO = 'viewer/zz_second_writer_demo.js', DEMO_SRC = '// added for the film: a second writer of the tasks table\nfunction renameTask(db, id, name) {\n  db.run("UPDATE tasks SET name = ? WHERE task_id = ?", [name, id]);\n}\n';
 (async () => {
@@ -20,6 +20,9 @@ const DEMO = 'viewer/zz_second_writer_demo.js', DEMO_SRC = '// added for the fil
   F.gen = { typed: g.typed, ms: g.ms, total: tot, files: +(/files=(\d+)/.exec(tot) || [])[1], statements: +(/statements=(\d+)/.exec(tot) || [])[1], judged: +(/judged_by_sqlite=(\d+)/.exec(tot) || [])[1], same: (/same_as_sqlite=(\S+)/.exec(tot) || [])[1] };
   const q = sh('query', QW, ROOT), rl = q.lines.filter(l => /^\d+ row\(s\)/.test(l)).pop() || '';
   F.query = { typed: q.typed, shown: q.lines, rows: +(/^(\d+) row/.exec(rl) || [])[1], rowLine: rl };
+  // the Ninja sheet the generator writes for the windows (FILM 9 v4, the "how is that one" beat): read from the generator itself, on this tree
+  { const gen = require(path.join(ROOT, 'scripts', 'gen_code_dict.js')), parts = gen.bundleParts(await gen.build({ root: ROOT, app: 'viewer' }));
+    F.sheet = parts.model.tables.map(t => ({ name: t.name, master: t.master || '', own: t.columns.filter(c => !c.isStandard).map(c => c.name) })); say('§FACT_SHEET tables=' + F.sheet.length + ' ' + F.sheet.map(t => t.name + (t.master ? '<' + t.master : '') + ':' + t.own.length).join(' ')); }
   const b = sh('building', QB, ROOT); F.building = { typed: b.typed, shown: b.lines, doors: +b.lines[b.lines.length - 1] };
   // the contract, on the scratch worktree
   const gitC = a => cp.spawnSync('git', ['-C', CT].concat(a), { encoding: 'utf8' });
@@ -38,8 +41,16 @@ const DEMO = 'viewer/zz_second_writer_demo.js', DEMO_SRC = '// added for the fil
   // the credentials of the last card: the four witnesses, run here on this tree; their own last line is kept whole in out/cmd_w_*.log
   const wv = (id, file, re, keep) => { const r = sh(id, 'node ' + file, ROOT), l = r.lines.filter(x => re.test(x)).pop() || ''; return keep.map(k => (new RegExp('(?:^|\\s)(' + k + '=\\S+)').exec(l) || [])[1]).filter(Boolean).join(' '); };
   F.witness = { dict: 'W-CODE-DICT ' + wv('w_dict', 'scripts/tests/witness_code_dict.js', /^§CODE_DICT_W_ALL/, ['apps', 'verdict']), query: 'W-CF-QUERY ' + wv('w_query', 'devtools/code-facts/tests/witness_cf_query.js', /^§CF_QUERY /, ['cases', 'same_rows', 'red', 'verdict']),
-    window: 'W-CODE-DICT-WINDOW ' + wv('w_window', 'scripts/tests/witness_code_dict_window.js', /^§CODE_DICT_WINDOW /, ['windows', 'parents', 'red', 'verdict']), contract: 'W-TABLE-CONTRACT ' + wv('w_contract', 'scripts/tests/witness_table_contract.js', /^§TABLE_CONTRACT_ALL/, ['apps', 'verdict']) };
+    window: 'W-CODE-DICT-WINDOW ' + wv('w_window', 'scripts/tests/witness_code_dict_window.js', /^§CODE_DICT_WINDOW /, ['windows', 'parents', 'red', 'verdict']), contract: 'W-TABLE-CONTRACT ' + wv('w_contract', 'scripts/tests/witness_table_contract.js', /^§TABLE_CONTRACT_ALL/, ['apps', 'verdict']),
+    vsc: 'W-CODEFACTS-DICT ' + wv('w_vsc', 'devtools/vscode/code-facts/tests/witness_codefacts_dict.js', /^§CODEFACTS_DICT /, ['tables', 'hover_same', 'refs', 'verdict']) };
   say('§FACT_WITNESS ' + JSON.stringify(F.witness));
+  // read by narr.js (v4): what the staging wrote (the ERP shoot's own line) and what the real VS Code answered (the editor shoot's own lines); shoot.js and shoot_vsc.sh run BEFORE facts.js
+  { const rdl = f => { try { return fs.readFileSync(path.join(OUT, f), 'utf8'); } catch (e) { return ''; } }, sh1 = rdl('shots.log'), sv = rdl('shots_vsc.log'), shot = n => { const l = sv.split('\n').filter(x => x.startsWith('§FILM_SHOT name=' + n + ' ')).pop(); return l ? JSON.parse(l.slice(('§FILM_SHOT name=' + n + ' ').length)) : {}; };
+    const st = /§CODE_DICT_BUNDLE staged .*tables=(\d+) windows=(\d+) tabs=(\d+) fields=(\d+)/.exec(sh1) || [];
+    F.stage = { tables: +st[1], windows: +st[2], tabs: +st[3], fields: +st[4] };
+    const h = shot('v_hover'), r = shot('v_refs'), sl = shot('v_savedlist'), sd = shot('v_saved'), c = shot('v_code');
+    F.vsc = { file: c.file, line: c.line, fn: c.fn, hover: h.dictionary_hover ? 'Y' : 'N', writers: h.writers, readers: h.readers, places: r.places, files: r.files, questions: sl.questions, savedRows: sd.rows };
+    say('§FACT_STAGE ' + JSON.stringify(F.stage) + ' §FACT_VSC ' + JSON.stringify(F.vsc)); }
   // the guide link (HOUSE STYLE: always give a guide link, checked)
   const GUIDE = 'https://red1oon.github.io/BIMCompiler/DeveloperGuide/', ANCHOR = '44-the-code-dictionary-the-code-as-tables-asked-with-query';
   const page = await new Promise(res => https.get(GUIDE, r => { let s = ''; r.on('data', c => s += c); r.on('end', () => res({ http: r.statusCode, body: s })); }).on('error', e => res({ http: 0, body: String(e) })));
