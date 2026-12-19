@@ -1586,7 +1586,7 @@ Read first, as the design asked: `erp/ninja_stage.js` (`stageModels` stages a mo
 - **Found by the live run:** the registry lets only role 0 (System Administrator) install (`§PLUGIN-ROLE refused role=102`), so the owner's sheet says "as System Administrator". The first live run failed on exactly that; the node witness alone would not have shown it.
 - **Not judged, said plainly:** the grid as drawn in the DOM (the rows a tab selects are judged through the same generic layer the page uses, not by reading the screen); the window titles are the Ninja defaults (the table names).
 
-**G3 RESULT — BUILT 2026-12-19 (bim-ootb issue #4155, PR #4156).**
+**G3 RESULT — BUILT 2026-12-19 (bim-ootb issue #4155, PR #4156 → `64a85a3f4`).**
 `§TABLE_CONTRACT app=viewer written_tables=48 writers=106 declared=106/106 (lines in the file: 48 tables, 106 owners) undeclared=0 new_tables=0 stale=0 dynamic=11 same_without_schema=Y red=3/3 verdict=PASS`.
 `viewer/questions.json` now exists (D-1's file, first content: 48 "writes <table>" lines). A FAIL prints the line to add. `--declare` adds, never removes.
 - ⛔ **ONE owner question (G-4): switch the contract on as a CI check?** Today it is a witness a person runs. As a CI check, any lane's PR that adds a writer goes red until that lane adds one line to `<app>/questions.json`. Recommendation: yes, after the live sessions are told once, starting with the viewer.
@@ -1606,7 +1606,7 @@ Read first, as the design asked: `erp/ninja_stage.js` (`stageModels` stages a mo
 - **The contract for all three:** `modeller/questions.json`, `erp/questions.json` written by `--declare`; W-TABLE-CONTRACT takes `--app` and, with none, judges every app that has a `questions.json` (X of N apps).
 - **Witnesses:** W-CODE-DICT takes `--app` (default: all three, one verdict line per app and one total; the planted-file controls run per app) · W-CODE-DICT-WINDOW on the merged dictionary, with the claim **W8** a table touched by two apps appears ONCE and its Access tab holds both apps' rows · W-TABLE-CONTRACT 3 of 3 apps.
 
-**G4 + G5 RESULT — BUILT 2026-12-19 (bim-ootb issue #4157, PR #4158).** Dev-side only; no shipped file changed; no window code.
+**G4 + G5 RESULT — BUILT 2026-12-19 (bim-ootb issue #4157, PR #4158 → `e9096af6c`, the four node witnesses re-run on main: same lines).** Dev-side only; no shipped file changed; no window code.
 `§CODE_DICT_W_ALL apps=3/3 viewer=PASS modeller=PASS erp=PASS verdict=PASS` (judged by SQLite 1,222 + 496 + 2,108 = 3,826 of 4,635 statements, same 3,826/3,826; dynamic 360, unknown 449; the whole run takes 10 s) ·
 `§TABLE_CONTRACT_ALL apps=3/3 … verdict=PASS` (declared 106/106, 67/67, 200/200; run-time writers listed: 11, 5, 88) ·
 `§CODE_DICT_WINDOW windows=2/2 tabs=5/5 parents=2378/2378 rows=30358/30358 fk=2/2 same_as_terminal=Y apps=3 one_table_many_apps=Y stop=Y restart=Y refused=Y red=3/3 verdict=PASS` ·
