@@ -3600,10 +3600,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#timeline-of-key-dependencies-npm-exact-dates" class="md-nav__link">
+  <a href="#timeline-of-key-dependencies-npm-github-release-dates" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Timeline of Key Dependencies (npm exact dates)
+        Timeline of Key Dependencies (npm / GitHub release dates)
       
     </span>
   </a>
@@ -3615,6 +3615,17 @@
     <span class="md-ellipsis">
       
         The Critical Convergence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-second-convergence-native-revit-files-dec-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Second Convergence — Native Revit Files (Dec 2026)
       
     </span>
   </a>
@@ -4336,10 +4347,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#timeline-of-key-dependencies-npm-exact-dates" class="md-nav__link">
+  <a href="#timeline-of-key-dependencies-npm-github-release-dates" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Timeline of Key Dependencies (npm exact dates)
+        Timeline of Key Dependencies (npm / GitHub release dates)
       
     </span>
   </a>
@@ -4351,6 +4362,17 @@
     <span class="md-ellipsis">
       
         The Critical Convergence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-second-convergence-native-revit-files-dec-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Second Convergence — Native Revit Files (Dec 2026)
       
     </span>
   </a>
@@ -5238,7 +5260,7 @@ Proven at 126K elements (LTU AHouse).
 <hr />
 <h2 id="the-technology-convergence-why-this-was-impossible-before-2025">The Technology Convergence — Why This Was Impossible Before 2025<a class="headerlink" href="#the-technology-convergence-why-this-was-impossible-before-2025" title="Permanent link">&para;</a></h2>
 <p>The BIM OOTB browser viewer and clash detection system depends on a stack that only became viable in 2025-2026. None of these components existed in production-ready form two years earlier.</p>
-<h3 id="timeline-of-key-dependencies-npm-exact-dates">Timeline of Key Dependencies (npm exact dates)<a class="headerlink" href="#timeline-of-key-dependencies-npm-exact-dates" title="Permanent link">&para;</a></h3>
+<h3 id="timeline-of-key-dependencies-npm-github-release-dates">Timeline of Key Dependencies (npm / GitHub release dates)<a class="headerlink" href="#timeline-of-key-dependencies-npm-github-release-dates" title="Permanent link">&para;</a></h3>
 <p>The packages existed for years. But <strong>production stability</strong> — the point where you can trust them with a 48K-element building on a phone — converged in a narrow window.</p>
 <table>
 <thead>
@@ -5314,6 +5336,27 @@ Proven at 126K elements (LTU AHouse).
 <td><strong>2025</strong></td>
 <td>AI pair programming — domain expert + AI</td>
 </tr>
+<tr>
+<td><strong>rvt-rs</strong></td>
+<td>repo 19 Apr 2026; v0.2.0 (23 Sep 2026)</td>
+<td>v0.29.0</td>
+<td><strong>9 Dec 2026</strong></td>
+<td>Open clean-room reader of Revit's native <code>.rvt</code> (Apache-2.0): a Revit file read to IFC inside a browser tab — no Revit, no Autodesk code</td>
+</tr>
+<tr>
+<td><strong>RvtIO</strong></td>
+<td>v0.1.0 (<strong>31 Oct 2026</strong>)</td>
+<td>v0.9.0</td>
+<td><strong>15 Dec 2026</strong></td>
+<td>Open clean-room <code>.rvt</code> reader that also <strong>writes</strong> parameters (MIT, IOExtend). Our write engine from 16 Dec 2026; Revit 2026.1 opened a file it edited and the edited Marks read back on 17 Dec 2026</td>
+</tr>
+<tr>
+<td><strong>NwcIO</strong></td>
+<td>v0.1.1 (10 Nov 2026)</td>
+<td>v0.21.0</td>
+<td><strong>14 Dec 2026</strong></td>
+<td>Open reader of Navisworks <code>.nwc</code> / <code>.nwd</code> (MIT), same main author as RvtIO — the coordination layer (federated model, clash, Timeliner)</td>
+</tr>
 </tbody>
 </table>
 <h3 id="the-critical-convergence">The Critical Convergence<a class="headerlink" href="#the-critical-convergence" title="Permanent link">&para;</a></h3>
@@ -5323,6 +5366,14 @@ Proven at 126K elements (LTU AHouse).
 <li><strong>web-ifc v0.0.57–0.0.72</strong> (Aug 2024 – Oct 2025) — a burst of 16 releases that hardened IFC4 tessellation. The parser we built on (v0.0.72) was released the same month we started the project.</li>
 <li><strong>rtree-sql.js v1.7.0</strong> (Jun 2022) — existed for 3 years but was obscure. Nobody had combined it with Three.js for BIM clash detection. The discovery was ours.</li>
 </ol>
+<h3 id="the-second-convergence-native-revit-files-dec-2026">The Second Convergence — Native Revit Files (Dec 2026)<a class="headerlink" href="#the-second-convergence-native-revit-files-dec-2026" title="Permanent link">&para;</a></h3>
+<p>The first convergence opened IFC in the browser. The second opened <strong>Revit's own file format</strong>, and it came even closer in time:</p>
+<ol>
+<li><strong>rvt-rs</strong> (repo April 2026, v0.29.0 on 9 Dec 2026) — read a native <code>.rvt</code> to IFC with no Revit installed; we pinned v0.29.0 and run it in the tab and in a local helper.</li>
+<li><strong>RvtIO</strong> — its first release (v0.1.0) is dated <strong>31 Oct 2026</strong>. The version we pinned (v0.9.0) was released on <strong>15 Dec 2026, one day before we adopted it</strong> as our write engine (16 Dec 2026). On <strong>17 Dec 2026</strong> Revit 2026.1 opened a file it had edited for us and the edited Marks read back: <strong>47 days</strong> from RvtIO's first release to a Revit-accepted write-back. For comparison, the IFC parser of the first convergence (web-ifc v0.0.72) was released in the same month the project started.</li>
+<li><strong>NwcIO</strong> (10 Nov 2026, same main author) — the Navisworks side, read the same way.</li>
+</ol>
+<p>What this enabled: a licensed Revit user's own file read, edited and handed back as a <code>.rvt</code>, proven without Revit by two independent readers (rvt-rs and RvtIO) judging every write. The legal basis is interoperability (the RVT lane's decision 6). Credit for the format work is theirs. Our part is the change file, the control table that decides what may be written, the witnesses, and the writers for move / retype / delete built on RvtIO's public writer.</p>
 <h3 id="the-discovery-chain-how-ai-found-what-google-could-not">The Discovery Chain — How AI Found What Google Could Not<a class="headerlink" href="#the-discovery-chain-how-ai-found-what-google-could-not" title="Permanent link">&para;</a></h3>
 <p>The turning point of this entire project was not a line of code. It was a <strong>discovery</strong>: that an obscure npm package called <code>rtree-sql.js</code> — a fork of sql.js with one Makefile flag changed (<code>-DSQLITE_ENABLE_RTREE=1</code>) — could turn a browser tab into a spatial database engine capable of O(n log N) clash detection on 48,000 building elements.</p>
 <p>Consider the chain of people who made this possible, none of whom knew each other or intended what we built:</p>
