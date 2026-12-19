@@ -7,7 +7,7 @@
 // THE ISSUE it proves or disproves: does the chain resource price -> standard cost -> recipe (BOM) -> Rollup BOM Cost give each recipe item the unit
 //   cost computed by hand from the same data (§12.5 hand values), with no number typed in?
 // Usage: node seq_build.js <out.db> [--break=noLeafCost|oneRun]      (OOTB=<bim-ootb checkout>, default ~/bim-ootb)
-//        node seq_build.js <out.db> --plan [--break=noPlan|oneRig]            §14.4: S13 the job PLANNED (material plan + capacity plan) instead of S12's one order; Witness: W-CW-SEQ-MRP
+//        node seq_build.js <out.db> --plan [--break=noPlan|oneRig|no4D]            §14.4: S13 the job PLANNED (material plan + capacity plan) instead of S12's one order; Witness: W-CW-SEQ-MRP
 'use strict';
 const fs = require('fs'), path = require('path');
 const OOTB = process.env.OOTB || path.join(process.env.HOME, 'bim-ootb'), ERP = path.join(OOTB, 'erp');
@@ -465,11 +465,31 @@ const RIGS_PLAN = DATA.conventions.planning.pile_rigs_plan, RIGS = PLAN && BREAK
       const used = rows.filter((x) => Number(x.load) > 0), over = rows.filter((x) => Number(x.load) > Number(x.capacity));
       const o = { v: cw.v, days: rows.length, working: rows.filter((x) => x.available).length, loaded: used.length, crewDays: Math.round(used.reduce((a, x) => a + Number(x.load), 0) * 100) / 100, peak: used.reduce((m, x) => Math.max(m, Number(x.load)), 0), overloaded: over.length, firstOver: over[0] ? over[0].date : null, capacity: rows.find((x) => x.available) ? Number(rows.find((x) => x.available).capacity) : null };
       say('§CW-SEQ-S13 e load ' + JSON.stringify(o)); return o; });
+    // ── S14 (§14.9, owner 2026-12-19 "go with your take"): the finished plan COPIED into the viewer's schedule tables through the door the viewer already has for a programme with
+    //    no model behind it (ForeignSchedule.adoptIntoDb), and its rates written in the viewer's rate-pack shape. Read back with the viewer's OWN readers. Witness: W-CW-SEQ-4D ──
+    let S14 = null;
+    try {
+      const e14 = k.env(S), t14 = new ML.Trx(k.q, e14), MS = MRPc.masterSchedule(t14, SITE), RP = MRPc.ratesPack(t14, SITE);
+      (t14.log || []).filter((l) => /§LMS/.test(l)).forEach((l) => say('    ' + String(l).slice(0, 240)));
+      const VW = path.join(OOTB, 'viewer'), FS4 = require(path.join(VW, 'foreign_schedule.js')), SA4 = require(path.join(VW, 'schedule_author.js')), RD4 = require(path.join(VW, 'schedule_read_4d.js'));
+      const db4 = new SQL.Database(); let active = null, read = null;
+      if (BREAK !== 'no4D') { FS4.adoptIntoDb(db4, MS); active = SA4.activeSchedule(db4); read = RD4.readTasks(db4, { scheduleAuthor: SA4, rules: {}, laborRates: {}, equipmentAllocation: {}, equipmentRates: {}, hierarchy: {} }); }
+      const cnt = (t) => { try { return Number(db4.exec('SELECT count(*) FROM ' + t)[0].values[0][0]); } catch (ex) { return null; } };
+      const F4 = OUT.replace(/\.db$/, '') + '.4d.db', FR = OUT.replace(/\.db$/, '') + '.rates.json';
+      fs.writeFileSync(F4, Buffer.from(db4.export())); fs.writeFileSync(FR, JSON.stringify(RP, null, 1));
+      S14 = { MS, RP, active, read, nEl: cnt('task_elements'), nSeq: cnt('task_sequences'), nTask: cnt('tasks'), F4, FR,
+        orders: k.q("SELECT documentno no, datestartschedule ds, datefinishschedule df FROM pp_order WHERE ad_client_id=? AND s_resource_id=? AND docstatus NOT IN ('VO','CL')", [CL, SITE]),
+        buys: k.q("SELECT r.documentno no, m.datestartschedule ds, m.datefinishschedule df FROM pp_mrp m JOIN m_requisition r ON r.m_requisition_id=m.m_requisition_id WHERE m.ad_client_id=? AND m.ordertype='POR' AND m.typemrp='S'", [CL]),
+        prices: MATS.map((v) => [v, priceOf(PID[v]), LEAD[v]]), crewRates: CREWS.map((cw) => [cw.v, cw.rate]) };
+      say('§CW-SEQ-S14 schedule ' + JSON.stringify(MS && MS.schedules[0]) + ' meta=' + JSON.stringify(MS && MS._meta) + ' adopted tasks=' + S14.nTask + ' elements=' + S14.nEl + ' sequences=' + S14.nSeq + ' active=' + JSON.stringify(active && { id: active.id, n: active.taskCount, captured: active.captured }) + ' read back=' + (read ? read.length : null));
+      say('§CW-SEQ-S14 rates ' + JSON.stringify(RP && { meta: RP.meta, materials: RP.materials, labor: RP.labor }).slice(0, 900));
+      say('§CW-SEQ-S14 files ' + F4 + ' (' + fs.statSync(F4).size + ' bytes) ' + FR + ' (' + fs.statSync(FR).size + ' bytes)');
+    } catch (ex) { say('§CW-SEQ-S14 ERROR ' + (ex && ex.stack || ex)); }
     const d2 = drvRows();
     say('§CW-SEQ-S13 d driving week 1 ' + JSON.stringify(d2[0] && [d2[0].no, d2[0].q, d2[0].ds, d2[0].df]) + ' week ' + weeks + ' ' + JSON.stringify(d2[weeks - 1] && [d2[weeks - 1].no, d2[weeks - 1].q, d2[weeks - 1].ds, d2[weeks - 1].df]));
     ['PILE-PC-350', 'CON-124', 'REB-60'].forEach((c) => { const x = PL1[c][0]; if (x) say('§CW-SEQ-S13 d after capacity plan ' + c + ' first order ' + x.no + ' qty=' + x.q + ' ' + x.ds + ' .. ' + x.df + ' (planned due ' + d10(PL0[c][0].p) + ')'); });
     const LOW = k.q('SELECT value v, lowlevel l FROM m_product WHERE ad_client_id=? AND value IN (?,?,?,?,?,?,?,?) ORDER BY lowlevel, value', [CL, 'CW-GT-01', 'PILE-PC-350', 'CON-124', 'REB-60', 'MAT-CEMENT', 'MAT-SAND', 'MAT-CHIPS', 'MAT-ROD']).map((x) => [x.v, Number(x.l)]);
-    S13 = { promise, WFW, WF, award: d10(ORD.dateordered), NOTEREF, LOW, QW, VO, moAfter, mrpLeft, coBad, DRV1, DRV2: d2, PL0, PL1, REQ, NOTES, LOAD, crp1, crp2, mrpRun, LEAD, MATS, weeks, perWeek, n, lastSat, d10, dAdd };
+    S13 = { S14, promise, WFW, WF, award: d10(ORD.dateordered), NOTEREF, LOW, QW, VO, moAfter, mrpLeft, coBad, DRV1, DRV2: d2, PL0, PL1, REQ, NOTES, LOAD, crp1, crp2, mrpRun, LEAD, MATS, weeks, perWeek, n, lastSat, d10, dAdd };
     } else {
     const MOCAST = makeMO('PILE-PC-350', reqOf(MO.pp_order_id, 'PILE-PC-350'), MO);
     const MOCON = makeMO('CON-124', reqOf(MOCAST.pp_order_id, 'CON-124'), MOCAST);
@@ -667,6 +687,22 @@ const RIGS_PLAN = DATA.conventions.planning.pile_rigs_plan, RIGS = PLAN && BREAK
       say('§CW-SEQ-S13 FINDING mobilisation once: week 1 runs the full routing (mobilisation 1 day + driving), weeks 2-' + X.weeks + ' the driving-only routing picked on the order; piling crew ' + (pil && pil.crewDays) + ' crew-days, ' + (pil && pil.overloaded) + ' overloaded days (the 12-rig programme of 53 orders on one routing: 369 crew-days, 51 days at 2 against 1, §14.5)');
       say('§CW-SEQ-S13 FINDING time-phased, start shifted: awarded ' + X.award + '; rod ordered by ' + firstOf(X.REQ.filter((x) => x.v === 'MAT-ROD'), (x) => d10(x.d)) + ', cement by ' + firstOf(X.REQ.filter((x) => x.v === 'MAT-CEMENT'), (x) => d10(x.d)) + ', rod cut from ' + d10(pr[0].ds) + ', concrete batched from ' + d10(pc[0].ds) + ', piles cast from ' + castStart[0] + ', week 1 drives from ' + starts[0] + ', the last week ends ' + X.QW[X.weeks - 1].promised + ' (promise ' + d10(X.promise) + ')');
       say('§CW-SEQ-S13 FINDING upstream trait (source, MRP.java:484): Past Due is raised for a demand dated before today only; an order-by date already gone raises no notice - with 13 rigs the rod was to be ordered 7 days before the award and the plan said nothing (measured, build/erp/logs_cw_plan13/run1.log)');
+      // W-CW-SEQ-4D (§14.9). THE ISSUE: does the plan the ERP worked out reach the viewer's schedule AS IT IS - every order and purchase one dated task, the dates the ERP's own, nothing
+      //   recomputed - when no model element exists? By hand: works orders = 4 a week (driving + casting + concrete + rebar), purchases = 4 materials a week; 4 + 4 summary rows.
+      const Z = X.S14;
+      if (!Z || !Z.read || !Z.read.length) { judged++; failed++; say('  §CW-SEQ-CHECK s14 INCONCLUSIVE the viewer reader returned no task (' + (Z ? 'adopted tasks=' + Z.nTask + ' active=' + JSON.stringify(Z.active) : 'S14 did not run') + ') - no S14 claim was judged FAIL'); }
+      else {
+        const want = {}; Z.orders.forEach((o) => { want['MO:' + o.no] = [d10(o.ds), d10(o.df)]; }); Z.buys.forEach((b) => { want['PR:' + b.no] = [d10(b.ds), d10(b.df)]; });
+        const got = {}; Z.read.forEach((t) => { got[t.taskId] = [t.startDate, t.finishDate]; });
+        const ids = Object.keys(want), bad = ids.filter((id) => !got[id] || got[id][0] !== want[id][0] || got[id][1] !== want[id][1]);
+        chk('4d-count', Z.orders.length === 4 * X.weeks && Z.buys.length === 4 * X.weeks && Z.read.length === 8 * X.weeks && Z.nTask === 8 * X.weeks + 8 && Z.MS._meta.summaryCount === 8, 'works orders=' + Z.orders.length + '/' + 4 * X.weeks + ' purchases=' + Z.buys.length + '/' + 4 * X.weeks + ' tasks read by the viewer reader=' + Z.read.length + '/' + 8 * X.weeks + ' rows stored=' + Z.nTask + ' (8 summaries)');
+        chk('4d-dates-copied', ids.length === Z.read.length && bad.length === 0, 'tasks whose dates = the ERP document dates: ' + (ids.length - bad.length) + '/' + ids.length + (bad.length ? ' first off=' + JSON.stringify([bad[0], got[bad[0]], want[bad[0]]]) : '') + ' span ' + Z.read.map((t) => t.startDate).sort()[0] + ' .. ' + Z.read.map((t) => t.finishDate).sort().pop());
+        chk('4d-active', !!Z.active && Z.active.id === 'ERP_PLAN_CW-SITE' && Number(Z.active.taskCount) === 8 * X.weeks && !Z.active.authored, 'the viewer sees schedule ' + JSON.stringify(Z.active && [Z.active.id, Z.active.name, Z.active.taskCount]));
+        chk('4d-no-invention', Z.nEl === 0 && Z.nSeq === 0, 'model elements=' + Z.nEl + ' (no BoQ line is mapped to a model yet) dependency rows=' + Z.nSeq + ' (upstream keeps no order-to-order link)');
+        const mOk = Z.prices.every((p) => { const m = Z.RP.materials[p[0]]; return m && near(m.rate, p[1], 1e-9) && m.lead_days === p[2]; }) && Object.keys(Z.RP.materials).length === Z.prices.length;
+        const lOk = Z.crewRates.every((c) => { const l = Z.RP.labor[c[0]]; return l && near(l.rate_per_day, c[1], 0.00006); }) && Object.keys(Z.RP.labor).length === Z.crewRates.length;
+        chk('4d-rates', mOk && lOk && Z.RP.meta.currency === 'BDT', 'currency=' + Z.RP.meta.currency + ' materials=' + JSON.stringify(Object.keys(Z.RP.materials).map((v) => [v, Z.RP.materials[v].rate])) + ' / ' + JSON.stringify(Z.prices.map((p) => [p[0], p[1]])) + ' crews=' + JSON.stringify(Object.keys(Z.RP.labor).map((v) => [v, Z.RP.labor[v].rate_per_day])) + ' / ' + JSON.stringify(Z.crewRates));
+      }
       say('§CW-SEQ-S13 FINDING low levels follow the order the BOMs were typed in (no cascade): with the works-order BOMs entered bottom-up the materials sat on level 2 beside concrete and rebar and the plan wrote 0 requisitions (LG26, kernel = legacy; entered top-down here)');
     }
   }
