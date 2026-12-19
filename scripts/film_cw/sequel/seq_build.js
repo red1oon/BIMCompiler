@@ -469,21 +469,23 @@ const RIGS_PLAN = DATA.conventions.planning.pile_rigs_plan, RIGS = PLAN && BREAK
     //    no model behind it (ForeignSchedule.adoptIntoDb), and its rates written in the viewer's rate-pack shape. Read back with the viewer's OWN readers. Witness: W-CW-SEQ-4D ──
     let S14 = null;
     try {
-      const e14 = k.env(S), t14 = new ML.Trx(k.q, e14), MS = MRPc.masterSchedule(t14, SITE), RP = MRPc.ratesPack(t14, SITE);
+      const e14 = k.env(S), t14 = new ML.Trx(k.q, e14), MS = MRPc.masterSchedule(t14, SITE), RP = MRPc.ratesPack(t14, SITE), TP = MRPc.planTemplate(t14, SITE);
       (t14.log || []).filter((l) => /§LMS/.test(l)).forEach((l) => say('    ' + String(l).slice(0, 240)));
       const VW = path.join(OOTB, 'viewer'), FS4 = require(path.join(VW, 'foreign_schedule.js')), SA4 = require(path.join(VW, 'schedule_author.js')), RD4 = require(path.join(VW, 'schedule_read_4d.js'));
       const db4 = new SQL.Database(); let active = null, read = null;
       if (BREAK !== 'no4D') { FS4.adoptIntoDb(db4, MS); active = SA4.activeSchedule(db4); read = RD4.readTasks(db4, { scheduleAuthor: SA4, rules: {}, laborRates: {}, equipmentAllocation: {}, equipmentRates: {}, hierarchy: {} }); }
       const cnt = (t) => { try { return Number(db4.exec('SELECT count(*) FROM ' + t)[0].values[0][0]); } catch (ex) { return null; } };
       const F4 = OUT.replace(/\.db$/, '') + '.4d.db', FR = OUT.replace(/\.db$/, '') + '.rates.json';
-      fs.writeFileSync(F4, Buffer.from(db4.export())); fs.writeFileSync(FR, JSON.stringify(RP, null, 1));
-      S14 = { MS, RP, active, read, nEl: cnt('task_elements'), nSeq: cnt('task_sequences'), nTask: cnt('tasks'), F4, FR,
+      fs.writeFileSync(F4, Buffer.from(db4.export())); fs.writeFileSync(FR, JSON.stringify(RP, null, 1)); const FT = OUT.replace(/\.db$/, '') + '.4d_template.json'; fs.writeFileSync(FT, JSON.stringify(TP, null, 1));
+      S14 = { MS, RP, TP, FT, LOAD, seqs: (() => { try { return db4.exec('SELECT s.predecessor_id, s.successor_id, s.sequence_type, p.schedule_finish, q.schedule_start FROM task_sequences s JOIN tasks p ON p.task_id=s.predecessor_id JOIN tasks q ON q.task_id=s.successor_id')[0].values; } catch (ex) { return []; } })(),
+        kinds: k.q("SELECT o.documentno no, m.value v FROM pp_order o JOIN m_product m ON m.m_product_id=o.m_product_id WHERE o.ad_client_id=? AND o.docstatus NOT IN ('VO','CL')", [CL]), active, read, nEl: cnt('task_elements'), nSeq: cnt('task_sequences'), nTask: cnt('tasks'), F4, FR,
         orders: k.q("SELECT documentno no, datestartschedule ds, datefinishschedule df FROM pp_order WHERE ad_client_id=? AND s_resource_id=? AND docstatus NOT IN ('VO','CL')", [CL, SITE]),
         buys: k.q("SELECT r.documentno no, m.datestartschedule ds, m.datefinishschedule df FROM pp_mrp m JOIN m_requisition r ON r.m_requisition_id=m.m_requisition_id WHERE m.ad_client_id=? AND m.ordertype='POR' AND m.typemrp='S'", [CL]),
         prices: MATS.map((v) => [v, priceOf(PID[v]), LEAD[v]]), crewRates: CREWS.map((cw) => [cw.v, cw.rate]) };
       say('§CW-SEQ-S14 schedule ' + JSON.stringify(MS && MS.schedules[0]) + ' meta=' + JSON.stringify(MS && MS._meta) + ' adopted tasks=' + S14.nTask + ' elements=' + S14.nEl + ' sequences=' + S14.nSeq + ' active=' + JSON.stringify(active && { id: active.id, n: active.taskCount, captured: active.captured }) + ' read back=' + (read ? read.length : null));
       say('§CW-SEQ-S14 rates ' + JSON.stringify(RP && { meta: RP.meta, materials: RP.materials, labor: RP.labor }).slice(0, 900));
-      say('§CW-SEQ-S14 files ' + F4 + ' (' + fs.statSync(F4).size + ' bytes) ' + FR + ' (' + fs.statSync(FR).size + ' bytes)');
+      say('§CW-SEQ-S14 template ' + JSON.stringify(TP).slice(0, 1500));
+      say('§CW-SEQ-S14 files ' + FT + ' ' + F4 + ' (' + fs.statSync(F4).size + ' bytes) ' + FR + ' (' + fs.statSync(FR).size + ' bytes)');
     } catch (ex) { say('§CW-SEQ-S14 ERROR ' + (ex && ex.stack || ex)); }
     const d2 = drvRows();
     say('§CW-SEQ-S13 d driving week 1 ' + JSON.stringify(d2[0] && [d2[0].no, d2[0].q, d2[0].ds, d2[0].df]) + ' week ' + weeks + ' ' + JSON.stringify(d2[weeks - 1] && [d2[weeks - 1].no, d2[weeks - 1].q, d2[weeks - 1].ds, d2[weeks - 1].df]));
@@ -692,13 +694,34 @@ const RIGS_PLAN = DATA.conventions.planning.pile_rigs_plan, RIGS = PLAN && BREAK
       const Z = X.S14;
       if (!Z || !Z.read || !Z.read.length) { judged++; failed++; say('  §CW-SEQ-CHECK s14 INCONCLUSIVE the viewer reader returned no task (' + (Z ? 'adopted tasks=' + Z.nTask + ' active=' + JSON.stringify(Z.active) : 'S14 did not run') + ') - no S14 claim was judged FAIL'); }
       else {
-        const want = {}; Z.orders.forEach((o) => { want['MO:' + o.no] = [d10(o.ds), d10(o.df)]; }); Z.buys.forEach((b) => { want['PR:' + b.no] = [d10(b.ds), d10(b.df)]; });
+        // by hand: a start stored inside the last minute of a day (the capacity plan's 23:59:57) is the next day, the day the work begins; a finish is its own day
+        const sDay = (v) => { const t = Date.parse(String(v).slice(0, 19).replace(' ', 'T') + 'Z'), nx = Math.ceil(t / 86400000) * 86400000; return nx !== t && nx - t <= 60000 ? new Date(nx).toISOString().slice(0, 10) : d10(v); };
+        const want = {}; Z.orders.forEach((o) => { want['MO:' + o.no] = [sDay(o.ds), d10(o.df)]; }); Z.buys.forEach((b) => { want['PR:' + b.no] = [sDay(b.ds), d10(b.df)]; });
         const got = {}; Z.read.forEach((t) => { got[t.taskId] = [t.startDate, t.finishDate]; });
         const ids = Object.keys(want), bad = ids.filter((id) => !got[id] || got[id][0] !== want[id][0] || got[id][1] !== want[id][1]);
         chk('4d-count', Z.orders.length === 4 * X.weeks && Z.buys.length === 4 * X.weeks && Z.read.length === 8 * X.weeks && Z.nTask === 8 * X.weeks + 8 && Z.MS._meta.summaryCount === 8, 'works orders=' + Z.orders.length + '/' + 4 * X.weeks + ' purchases=' + Z.buys.length + '/' + 4 * X.weeks + ' tasks read by the viewer reader=' + Z.read.length + '/' + 8 * X.weeks + ' rows stored=' + Z.nTask + ' (8 summaries)');
         chk('4d-dates-copied', ids.length === Z.read.length && bad.length === 0, 'tasks whose dates = the ERP document dates: ' + (ids.length - bad.length) + '/' + ids.length + (bad.length ? ' first off=' + JSON.stringify([bad[0], got[bad[0]], want[bad[0]]]) : '') + ' span ' + Z.read.map((t) => t.startDate).sort()[0] + ' .. ' + Z.read.map((t) => t.finishDate).sort().pop());
         chk('4d-active', !!Z.active && Z.active.id === 'ERP_PLAN_CW-SITE' && Number(Z.active.taskCount) === 8 * X.weeks && !Z.active.authored, 'the viewer sees schedule ' + JSON.stringify(Z.active && [Z.active.id, Z.active.name, Z.active.taskCount]));
-        chk('4d-no-invention', Z.nEl === 0 && Z.nSeq === 0, 'model elements=' + Z.nEl + ' (no BoQ line is mapped to a model yet) dependency rows=' + Z.nSeq + ' (upstream keeps no order-to-order link)');
+        chk('4d-no-elements', Z.nEl === 0, 'model elements=' + Z.nEl + ' (no BoQ line is mapped to a model yet)');
+        // links by hand from the recipes: a driving order is fed by 1 casting order, a casting order by 1 concrete + 1 rebar, a concrete order by 3 purchases (cement, sand, chips),
+        //   a rebar order by 1 (rod) = 7 a week; and every feeding task finishes on or before the day the fed task starts
+        const kindOf = {}; Z.kinds.forEach((x) => { kindOf['MO:' + x.no] = x.v; }); const fed = {}; Z.seqs.forEach((r) => { const kd = kindOf[r[1]]; fed[kd] = (fed[kd] || 0) + 1; });
+        const lateFeed = Z.seqs.filter((r) => !(r[3] <= r[4]) || r[2] !== 'FS'), sameWeek = Z.seqs.filter((r) => (Date.parse(r[4]) - Date.parse(r[3])) / 86400000 <= 1).length;
+        chk('4d-links', Z.seqs.length === 7 * X.weeks && Z.nSeq === 7 * X.weeks && fed['CW-GT-01'] === X.weeks && fed['PILE-PC-350'] === 2 * X.weeks && fed['CON-124'] === 3 * X.weeks && fed['REB-60'] === X.weeks && lateFeed.length === 0 && sameWeek === Z.seqs.length && Z.MS._meta.unfedLines === 0,
+          'links=' + Z.seqs.length + '/' + 7 * X.weeks + ' fed ' + JSON.stringify(fed) + ' feeding task finishes after its successor starts=' + lateFeed.length + ' feeding task ends within a day of the start it feeds=' + sameWeek + '/' + Z.seqs.length + ' recipe lines with no supply=' + Z.MS._meta.unfedLines);
+        // cost by hand: purchases = sum(requisition qty x price, 2 dp each); a works order = its crew's days x the crew day rate (S13e load: one crew-day a working day)
+        const buyHand = rd(sum(X.REQ.map((x) => rd(Number(x.q) * Number(x.pr), 2))), 2), crewHand = rd(sum(Z.crewRates.map((c) => { const l = Z.LOAD.find((y) => y.v === c[0]); return (l ? l.crewDays : 0) * c[1]; })), 2);
+        const readTot = rd(sum(Z.read.map((t) => t.planCost || 0)), 2), buyGot = rd(sum(Z.MS.taskCosts.filter((c) => c.source === 'purchase').map((c) => c.cost)), 2), crewGot = rd(sum(Z.MS.taskCosts.filter((c) => c.source === 'routing').map((c) => c.cost || 0)), 2);
+        chk('4d-cost', Z.MS._meta.uncosted === 0 && near(buyGot, buyHand, 0.006) && near(crewGot, crewHand, 0.006) && near(readTot, buyHand + crewHand, 0.011) && Z.read.every((t) => t.planCurrency === 'BDT' && t.qty > 0),
+          'purchases=' + buyGot + '/' + buyHand + ' crews=' + crewGot + '/' + crewHand + ' total read by the viewer reader=' + readTot + ' BDT; uncosted tasks=' + Z.MS._meta.uncosted);
+        // the plan against the BoQ line (7,575 x the rolled-up rate), split by hand: the rod the plan buys for cutting waste (rod = rebar / (1 - 5%), S12's purchase formula) that the
+        //   rolled-up rate does not carry, and the rest = crews paid whole days + the one mobilisation day
+        const boq = rd(X.n * HAND['CW-GT-01'], 2), rodPr = Z.prices.find((x) => x[0] === 'MAT-ROD')[1], waste = rd((sum(X.REQ.filter((x) => x.v === 'MAT-ROD').map((x) => Number(x.q))) - sum(reb)) * rodPr, 2);
+        say('§CW-SEQ-S14 FINDING plan cost ' + readTot + ' BDT against the BoQ line ' + boq + ' (7,575 x 36,824.6749): +' + rd(readTot - boq, 2) + ' (' + rd((readTot - boq) / boq * 100, 2) + '%) = rod bought for cutting waste ' + waste + ' (not in the rolled-up rate) + ' + rd(readTot - boq - waste, 2) + ' crews paid whole days, the mobilisation day and rounding');
+        const T = Z.TP, ph = T.phases.map((p) => [p.sequence, p.id]);
+        chk('4d-template', JSON.stringify(ph) === JSON.stringify([[1, 'CON-124'], [1, 'REB-60'], [2, 'PILE-PC-350'], [3, 'CW-GT-01']]) && T.dependencies.within_level.length === 7 && T.purchases.length === 4 && T.purchases.every((b) => b.lead_days === X.LEAD[b.id] && b.order_policy === 'POQ')
+          && T.calendar.days_per_week === C.planning.driving_days_per_week && T.phases.find((p) => p.id === 'CW-GT-01').steps.some((st) => st.step === 'Driving' && st.units_per_cycle === HD) && T.phases.find((p) => p.id === 'CW-GT-01').trades.join() === 'WC-PILING',
+          'phases=' + JSON.stringify(ph) + ' dependencies=' + JSON.stringify(T.dependencies.within_level.map((d) => d.pred + '>' + d.succ)) + ' purchases=' + JSON.stringify(T.purchases.map((b) => [b.id, b.lead_days])) + ' week=' + T.calendar.days_per_week + ' days, driving ' + HD + ' a cycle');
         const mOk = Z.prices.every((p) => { const m = Z.RP.materials[p[0]]; return m && near(m.rate, p[1], 1e-9) && m.lead_days === p[2]; }) && Object.keys(Z.RP.materials).length === Z.prices.length;
         const lOk = Z.crewRates.every((c) => { const l = Z.RP.labor[c[0]]; return l && near(l.rate_per_day, c[1], 0.00006); }) && Object.keys(Z.RP.labor).length === Z.crewRates.length;
         chk('4d-rates', mOk && lOk && Z.RP.meta.currency === 'BDT', 'currency=' + Z.RP.meta.currency + ' materials=' + JSON.stringify(Object.keys(Z.RP.materials).map((v) => [v, Z.RP.materials[v].rate])) + ' / ' + JSON.stringify(Z.prices.map((p) => [p[0], p[1]])) + ' crews=' + JSON.stringify(Object.keys(Z.RP.labor).map((v) => [v, Z.RP.labor[v].rate_per_day])) + ' / ' + JSON.stringify(Z.crewRates));
