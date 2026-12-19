@@ -1,0 +1,33 @@
+$ node scripts/tests/witness_code_dict_window.js
+§CODE_DICT_WINDOW_BUNDLE tables=5 rows=31793 bytes=10454027
+§AD_PARSER_LOADED v1
+§IDMP-SESSION_LOADED v3
+§CODE_DICT_WINDOW_START state=ACTIVE log=§CODE_DICT_BUNDLE staged app=viewer+modeller+erp head=88ab5f340 tables=5 windows=2 tabs=5 fields=77 rows=31793 grid_fields=77 window_access=24
+  PASS W1 window of CF_Table: AD_Window_ID=7100001 active=true menu_leaves=1 in the window set of role 102 / role 0=true / true
+  PASS W1 window of CF_Module: AD_Window_ID=7100003 active=true menu_leaves=1 in the window set of role 102 / role 0=true / true
+  PASS W2 tab CF_Table: the master tab, rows=452 want=452 grid=[AD_Org_ID,Name,Apps,Source,Kind,Columns,Readers,Writers,IsActive]
+  PASS W2 tab CF_TableAccess under CF_Table: level=1 link=CF_Table_ID grid=[AD_Org_ID,CF_Table_ID,Name,CF_Module_ID,FunctionName,Line,Mode,Certainty,Why,SqlText,File,DbHandle,IsActive]
+  PASS W2 tab CF_Module: the master tab, rows=963 want=963 grid=[AD_Org_ID,Name,App,IsInManifest,LoadMode,Owner,DepsCount,IsActive]
+  PASS W2 tab CF_Function under CF_Module: level=1 link=CF_Module_ID grid=[AD_Org_ID,CF_Module_ID,Name,Line,IsActive]
+  PASS W2 tab CF_ModuleTable under CF_Module: level=1 link=CF_Module_ID grid=[AD_Org_ID,CF_Module_ID,Name,CF_Table_ID,Mode,Sites,IsActive]
+  PASS W3 no orphan in CF_TableAccess: rows seen under their parents=5493 of 5493
+  PASS W3 no orphan in CF_Function: rows seen under their parents=22046 of 22046
+  PASS W3 no orphan in CF_ModuleTable: rows seen under their parents=2839 of 2839
+  PASS W4 lookup CF_TableAccess.CF_Module_ID: reference=18 target window=7100003 filled=5493 missing=0
+  PASS W4 lookup CF_ModuleTable.CF_Table_ID: reference=18 target window=7100001 filled=2839 missing=0
+  PASS population-nonempty (2378 rows)
+  PASS schema-valid (all 2378 rows)
+  PASS W3 every master record shows exactly its own detail rows
+  PASS W3 the population is not empty tabs only
+  PASS redControl-detected (witness can fail)
+§WITNESS_CODE_DICT_WINDOW pass=5 fail=0 ran=2378
+  PASS W5 writers of element_transforms: in the window's table=26, the generator's rows=26
+  PASS W8 apps=viewer+modeller+erp tables touched by more than one app=91; elements_meta: records=1, apps in its Access tab=[modeller, viewer] want=[modeller, viewer]
+  PASS W6 Stop: rows left=[0,0,0,0,0] active windows left=0
+  PASS W6 Start again: rows=[452,5493,963,22046,2839] (first start [452,5493,963,22046,2839])
+  PASS W7 on dev.example: refused=true staged tables=0 (Code Dictionary is a developer aid: it installs only on a page served from local)
+  PASS red: guard removed, the bundle stages on dev.example (staged=2) and the refused judge fails
+  PASS red: staged the old way (no access rows, no grid flags): no role sees a window (false/false false/false) and no tab has a grid (5/5 fail)
+  PASS red: one access row moved to another table's key is seen by W3 (parents off=2)
+§CODE_DICT_WINDOW windows=2/2 tabs=5/5 parents=2378/2378 rows=30378/30378 fk=2/2 same_as_terminal=Y apps=3 one_table_many_apps=Y stop=Y restart=Y refused=Y red=4/4 verdict=PASS
+§EXIT 0

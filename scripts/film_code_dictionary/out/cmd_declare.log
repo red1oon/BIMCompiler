@@ -1,0 +1,203 @@
+$ node scripts/gen_code_dict.js --app viewer --declare
+§CODE_DICT_REF file=HHS_Office_Federated_2d.db objects=12 added_to_union=12
+§CODE_DICT_REF file=Clinic_meta.db objects=10 added_to_union=6
+§CODE_DICT_REF file=Duplex_extracted.db objects=9 added_to_union=0
+§CODE_DICT_REF file=Hospital_meta.db objects=13 added_to_union=3
+§CODE_DICT_REF file=TermRooms_extracted.db objects=10 added_to_union=3
+§CODE_DICT_REF file=Terminal_extracted.db objects=10 added_to_union=0
+§CODE_DICT_REF file=Terminal_meta.db objects=8 added_to_union=0
+§CODE_DICT_REF file=Terminal_rooms.db objects=10 added_to_union=0
+§CODE_DICT_REF file=mep_rw.db objects=11 added_to_union=10
+§CODE_DICT_REF file=ad_seed.db objects=402 added_to_union=400
+§CODE_DICT_DYNAMIC viewer/blue_fold.js:27 DDL ${} why=- :: ALTER TABLE "${}" ADD COLUMN branch_id TEXT
+§CODE_DICT_DYNAMIC viewer/blue_fold.js:37 W ${} why=- :: UPDATE "${}" SET branch_id=? WHERE "${}"=?
+§CODE_DICT_UNKNOWN viewer/blue_fold.js:48 R c_order why=no_column (no such column: branch_id) :: SELECT C_Order_ID FROM C_Order WHERE branch_id=${}
+§CODE_DICT_UNKNOWN viewer/blue_fold.js:58 R c_project why=no_column (no such column: branch_id) :: SELECT C_Project_ID FROM C_Project WHERE branch_id=${}
+§CODE_DICT_UNKNOWN viewer/blue_fold.js:74 W c_order why=no_column (no such column: branch_id) :: UPDATE C_Order SET branch_id=NULL WHERE branch_id=?
+§CODE_DICT_UNKNOWN viewer/blue_fold.js:75 W c_project why=no_column (no such column: branch_id) :: UPDATE C_Project SET branch_id=NULL WHERE branch_id=?
+§CODE_DICT_UNKNOWN viewer/city.js:326 R building_archetype why=no_table (no such table: building_archetype) :: SELECT DISTINCT archetype FROM building_archetype
+§CODE_DICT_UNKNOWN viewer/city.js:337 R building_summary why=no_table (no such table: building_summary) :: SELECT building, SUM(element_count), AVG(center_x), AVG(center_y), AVG(center_z) FROM building_summary WHERE discipline IN ('ARC','STR') GROUP BY buil
+§CODE_DICT_UNKNOWN viewer/city.js:349 R building_summary why=no_table (no such table: building_summary) :: SELECT building, SUM(element_count), AVG(center_x), AVG(center_y), AVG(center_z) FROM building_summary GROUP BY building
+§CODE_DICT_UNKNOWN viewer/city.js:363 R building_archetype why=no_table (no such table: building_archetype) :: SELECT SUM(total_elements) FROM building_archetype
+§CODE_DICT_UNKNOWN viewer/city.js:366 R building_summary why=no_table (no such table: building_summary) :: SELECT discipline, SUM(element_count) FROM building_summary GROUP BY discipline ORDER BY SUM(element_count) DESC
+§CODE_DICT_UNKNOWN viewer/city.js:406 R building_archetype why=no_table (no such table: building_archetype) :: SELECT ba.building, ba.archetype, AVG(bs.center_x), AVG(bs.center_y), AVG(bs.center_z) FROM building_archetype ba JOIN building_summary bs ON ba.build
+§CODE_DICT_UNKNOWN viewer/city.js:406 R building_summary why=no_table (no such table: building_archetype) :: SELECT ba.building, ba.archetype, AVG(bs.center_x), AVG(bs.center_y), AVG(bs.center_z) FROM building_archetype ba JOIN building_summary bs ON ba.build
+§CODE_DICT_UNKNOWN viewer/city.js:647 R building_archetype why=no_table (no such table: building_archetype) :: SELECT archetype FROM building_archetype WHERE building = ?
+§CODE_DICT_UNKNOWN viewer/clash_matrix.js:59 R elements_rtree why=no_table (no such table: elements_rtree) :: SELECT r.id FROM elements_rtree r WHERE r.maxX >= ${} AND r.minX <= ${} AND r.maxY >= ${} AND r.minY <= ${} AND r.maxZ >= ${} AND r.minZ <= ${}
+§CODE_DICT_DYNAMIC viewer/clash_narrow.js:402 R ${} why=- :: SELECT ${} FROM ${} WHERE geometry_hash IN (${})
+§CODE_DICT_UNKNOWN viewer/cpe_drawn_services.js:29 R drawn_walk_line why=no_table (no such table: drawn_walk_line) :: SELECT * FROM drawn_walk_line
+§CODE_DICT_UNKNOWN viewer/cpe_drawn_services.js:29 R drawn_walk_marker why=no_table (no such table: drawn_walk_marker) :: SELECT * FROM drawn_walk_marker
+§CODE_DICT_UNKNOWN viewer/cpe_freeze_perf.js:78 R (none) why=syntax :: SELECT${}, room_guid${}
+§CODE_DICT_UNKNOWN viewer/cpe_freeze_perf.js:78 R (none) why=syntax :: SELECT${}, NULL${}
+§CODE_DICT_UNKNOWN viewer/cpe_ledger_ticker.js:92 R kernel_ops why=no_column (no such column: op_hash) :: SELECT COUNT(*) FROM kernel_ops WHERE op_hash IS NOT NULL
+§CODE_DICT_UNKNOWN viewer/cpe_ledger_ticker.js:125 R kernel_ops why=no_column (no such column: op_hash) :: SELECT COUNT(*) FROM kernel_ops WHERE op_hash IS NOT NULL
+§CODE_DICT_UNKNOWN viewer/cpe_ledger_ticker.js:143 R kernel_ops why=no_column (no such column: op_hash) :: SELECT op_hash FROM kernel_ops ORDER BY id DESC LIMIT 1
+§CODE_DICT_UNKNOWN viewer/cpe_resource_panel.js:505 R elements_meta why=syntax (near "?": syntax error) :: SELECT storey, ${} FROM elements_meta WHERE discipline='MEP'${}GROUP BY 1 ORDER BY 2 DESC LIMIT 1
+§CODE_DICT_DYNAMIC viewer/decoder.js:486 R elements_meta${} why=- :: SELECT COALESCE(NULLIF(material_name, ''), '${}') AS material, ${} AS count FROM elements_meta${} GROUP BY 1 ORDER BY count DESC
+§CODE_DICT_DYNAMIC viewer/decoder.js:491 R elements_meta${} why=- :: SELECT discipline, ${} AS count FROM elements_meta${} GROUP BY discipline ORDER BY count DESC
+§CODE_DICT_DYNAMIC viewer/decoder.js:495 R elements_meta${} why=- :: SELECT storey, ${} AS count FROM elements_meta${} GROUP BY storey ORDER BY count DESC
+§CODE_DICT_UNKNOWN viewer/decoder.js:514 R elements_meta why=syntax (near "?": syntax error) :: SELECT label, count FROM (SELECT storey AS label, ${} AS count FROM elements_meta WHERE ${} GROUP BY storey UNION ALL SELECT storey, 0 FROM (SELECT DI
+§CODE_DICT_DYNAMIC viewer/decoder.js:520 R elements_meta${} why=- :: SELECT ${} AS label, ${} AS count FROM elements_meta${} GROUP BY ${} ORDER BY count ${} LIMIT 1
+§CODE_DICT_DYNAMIC viewer/decoder.js:534 R elements_meta${} why=- :: SELECT guid FROM elements_meta${}
+§CODE_DICT_DYNAMIC viewer/decoder.js:550 R elements_meta${} why=- :: SELECT guid FROM elements_meta${}
+§CODE_DICT_DYNAMIC viewer/decoder.js:577 R elements_meta${} why=- :: SELECT ifc_class, ${} AS count FROM elements_meta${} GROUP BY ifc_class ORDER BY count DESC
+§CODE_DICT_DYNAMIC viewer/decoder.js:580 R elements_meta${} why=- :: SELECT guid, ifc_class, element_name, storey FROM elements_meta${} ORDER BY ifc_class LIMIT 500
+§CODE_DICT_DYNAMIC viewer/decoder.js:581 R elements_meta${} why=- :: SELECT guid FROM elements_meta${}
+§CODE_DICT_DYNAMIC viewer/decoder.js:582 R elements_meta${} why=- :: SELECT ${} AS n FROM elements_meta${}
+§CODE_DICT_DYNAMIC viewer/diff.js:117 R ${} why=- :: SELECT geometry_hash, vertices, faces FROM ${} WHERE geometry_hash IN (${})
+§CODE_DICT_UNKNOWN viewer/doc_canvas.js:379 R elements_meta why=ambiguous_column (ambiguous column name: guid) :: SELECT guid, center_z FROM elements_meta m JOIN element_transforms t ON m.guid = t.guid WHERE m.ifc_class = 'IfcRoof' AND m.guid IN (${})
+§CODE_DICT_UNKNOWN viewer/doc_canvas.js:379 R element_transforms why=ambiguous_column (ambiguous column name: guid) :: SELECT guid, center_z FROM elements_meta m JOIN element_transforms t ON m.guid = t.guid WHERE m.ifc_class = 'IfcRoof' AND m.guid IN (${})
+§CODE_DICT_UNKNOWN viewer/edit_delta_viewer.js:26 R kernel_ops why=no_column (no such column: op_hash) :: SELECT id, op_type, parameters, op_hash FROM kernel_ops WHERE undone=0 AND op_type LIKE 'GEOM%' ORDER BY id
+§CODE_DICT_DYNAMIC viewer/elevation.js:99 R ${} why=- :: SELECT vertices, faces FROM ${} WHERE geometry_hash = '${}' LIMIT 1
+§CODE_DICT_UNKNOWN viewer/elevation.js:143 R elements_rtree why=syntax (near "?": syntax error) :: SELECT MIN(min${}), MAX(max${}) FROM elements_rtree
+§CODE_DICT_DYNAMIC viewer/find_ask.js:193 R qto_cache${} why=- :: SELECT ROUND(SUM(${})), SUM(element_count), count(*), GROUP_CONCAT(DISTINCT rate_template) FROM qto_cache${}
+§CODE_DICT_DYNAMIC viewer/find_ask.js:196 R qto_cache${} why=- :: SELECT discipline, storey, ifc_class, qty, uom, element_count, ROUND(${}) FROM qto_cache${} ORDER BY 7 DESC
+§CODE_DICT_UNKNOWN viewer/find_erp_push.js:492 R c_project why=no_column (no such column: BIM_ViewerURL) :: SELECT BIM_ViewerURL FROM C_Project WHERE C_Project_ID=?
+§CODE_DICT_UNKNOWN viewer/find_erp_push.js:496 W c_project why=no_column (no such column: BIM_ViewerURL) :: UPDATE C_Project SET BIM_ViewerURL=? WHERE C_Project_ID=?
+§CODE_DICT_DYNAMIC viewer/foreign_schedule.js:440 DDL ${} why=- :: CREATE TABLE IF NOT EXISTS ${}
+§CODE_DICT_DYNAMIC viewer/foreign_schedule.js:451 DDL ${} why=- :: CREATE TABLE ${}
+§CODE_DICT_UNKNOWN viewer/fx_props_staffage.js:218 R (none) why=syntax :: SELECT MIN(et.center_x), MAX(et.center_x), MIN(et.center_y), MAX(et.center_y), MIN(et.center_z), MAX(et.center_z) ${} ${}
+§CODE_DICT_UNKNOWN viewer/fx_props_staffage.js:224 R (none) why=syntax :: SELECT et.center_z ${} ${} ORDER BY et.center_z LIMIT 1 OFFSET ${}
+§CODE_DICT_UNKNOWN viewer/fx_props_staffage.js:225 R (none) why=syntax :: SELECT et.center_z ${} ${} ORDER BY et.center_z LIMIT 1 OFFSET ${}
+§CODE_DICT_UNKNOWN viewer/fx_props_staffage.js:230 R (none) why=syntax :: SELECT MIN(et.center_x), MAX(et.center_x), MIN(et.center_y), MAX(et.center_y), MIN(et.center_z), MAX(et.center_z), COUNT(*) ${} ${}et.center_z >= ${} 
+§CODE_DICT_UNKNOWN viewer/grid_drag.js:171 R element_transforms why=syntax (near "?": syntax error) :: SELECT t.guid, t.center_x, t.center_y, m.ifc_class FROM element_transforms t JOIN elements_meta m ON t.guid = m.guid WHERE m.ifc_class IN (${}) AND t.
+§CODE_DICT_UNKNOWN viewer/grid_drag.js:171 R elements_meta why=syntax (near "?": syntax error) :: SELECT t.guid, t.center_x, t.center_y, m.ifc_class FROM element_transforms t JOIN elements_meta m ON t.guid = m.guid WHERE m.ifc_class IN (${}) AND t.
+§CODE_DICT_UNKNOWN viewer/grid_scissors.js:254 R elements_meta why=syntax (near "?": syntax error) :: SELECT m.guid, t.center_x, t.center_y, t.center_z FROM elements_meta m JOIN element_transforms t ON m.guid = t.guid WHERE m.ifc_class IN ('IfcColumn',
+§CODE_DICT_UNKNOWN viewer/grid_scissors.js:254 R element_transforms why=syntax (near "?": syntax error) :: SELECT m.guid, t.center_x, t.center_y, t.center_z FROM elements_meta m JOIN element_transforms t ON m.guid = t.guid WHERE m.ifc_class IN ('IfcColumn',
+§CODE_DICT_UNKNOWN viewer/handlers/construction.js:11 R documents why=no_table (no such table: documents) :: SELECT metadata FROM documents WHERE id = ?
+§CODE_DICT_UNKNOWN viewer/handlers/construction.js:15 W documents why=no_table (no such table: documents) :: UPDATE documents SET metadata = ? WHERE id = ?
+§CODE_DICT_UNKNOWN viewer/handlers/construction.js:21 R documents why=no_table (no such table: documents) :: SELECT metadata FROM documents WHERE id = ?
+§CODE_DICT_UNKNOWN viewer/handlers/construction.js:57 R documents why=no_table (no such table: documents) :: SELECT id FROM documents WHERE id = ?
+§CODE_DICT_UNKNOWN viewer/handlers/construction.js:61 W documents why=no_table (no such table: documents) :: INSERT INTO documents (id, doc_type, doc_status, created, description, metadata) VALUES (?, ?, ?, ?, ?, ?)
+§CODE_DICT_UNKNOWN viewer/handlers/construction.js:69 R documents why=no_table (no such table: documents) :: SELECT metadata FROM documents WHERE id = ?
+§CODE_DICT_UNKNOWN viewer/handlers/construction.js:72 W documents why=no_table (no such table: documents) :: UPDATE documents SET metadata = ? WHERE id = ?
+§CODE_DICT_UNKNOWN viewer/handlers/construction.js:159 W document_lines why=no_table (no such table: document_lines) :: INSERT OR REPLACE INTO document_lines (id, doc_id, item_id, container_id, qty, unit_price, metadata) VALUES (?, ?, ?, ?, ?, ?, ?)
+§CODE_DICT_UNKNOWN viewer/handlers/construction.js:188 R document_lines why=no_table (no such table: document_lines) :: SELECT COUNT(*) FROM document_lines WHERE doc_id = ?
+§CODE_DICT_UNKNOWN viewer/handlers/construction.js:192 W document_lines why=no_table (no such table: document_lines) :: INSERT INTO document_lines (id, doc_id, qty, unit_price, metadata) VALUES (?, ?, 1, ?, ?)
+§CODE_DICT_DYNAMIC viewer/ifc_export_shared.js:73 R ${} why=- :: SELECT geometry_hash, length(vertices), length(faces) FROM ${} WHERE vertices IS NOT NULL AND length(vertices) >= 36 AND (faces IS NULL OR length(face
+§CODE_DICT_UNKNOWN viewer/ifc_export_shared.js:79 R upgrade_changes why=no_table (no such table: upgrade_changes) :: SELECT guid, host_guid, rule, detail FROM upgrade_changes WHERE change = 'ADDED' ORDER BY seq
+§CODE_DICT_UNKNOWN viewer/import_db_builder.js:87 W element_transforms why=column_count (table element_transforms has 11 columns but 10 values were supplied) :: INSERT OR IGNORE INTO element_transforms VALUES (?,?,?,?,?,?,?,?,?,?)
+§CODE_DICT_UNKNOWN viewer/import_db_builder.js:182 W schedules why=column_count (table schedules has 6 columns but 4 values were supplied) :: INSERT OR IGNORE INTO schedules VALUES (?,?,?,?)
+§CODE_DICT_DYNAMIC viewer/import_db_builder.js:293 R ${} why=- :: SELECT * FROM ${}
+§CODE_DICT_DYNAMIC viewer/import_db_builder.js:297 W ${} why=- :: INSERT INTO ${} VALUES (${})
+§CODE_DICT_DYNAMIC viewer/import_db_builder.js:321 R ${} why=- :: SELECT * FROM ${}
+§CODE_DICT_DYNAMIC viewer/import_db_builder.js:326 W ${} why=- :: INSERT INTO ${} VALUES (${})
+§CODE_DICT_UNKNOWN viewer/info_dxf2bim.js:18 R element_dxf2bim why=no_table (no such table: element_dxf2bim) :: SELECT name, value FROM element_dxf2bim WHERE guid = ?
+§CODE_DICT_DYNAMIC viewer/lod400_upgrade.js:53 R ${} why=- :: SELECT geometry_hash, vertices, faces FROM ${} WHERE length(vertices)/12 >= ${}
+§CODE_DICT_DYNAMIC viewer/lod400_upgrade.js:62 W ${} why=- :: UPDATE ${} SET vertices=?, faces=?, normals=? WHERE geometry_hash=?
+§CODE_DICT_DYNAMIC viewer/lod400_upgrade.js:63 W ${} why=- :: UPDATE ${} SET vertices=?, faces=? WHERE geometry_hash=?
+§CODE_DICT_UNKNOWN viewer/measure.js:115 R elements_rtree why=no_table (no such table: elements_rtree) :: SELECT COUNT(*) FROM elements_rtree
+§CODE_DICT_UNKNOWN viewer/measure.js:145 W elements_rtree why=no_table (no such table: elements_rtree) :: INSERT INTO elements_rtree SELECT rowid, center_x - bbox_x/2, center_x + bbox_x/2, center_y - bbox_y/2, center_y + bbox_y/2, center_z - bbox_z/2, cent
+§CODE_DICT_UNKNOWN viewer/measure.js:145 R element_transforms why=no_table (no such table: elements_rtree) :: INSERT INTO elements_rtree SELECT rowid, center_x - bbox_x/2, center_x + bbox_x/2, center_y - bbox_y/2, center_y + bbox_y/2, center_z - bbox_z/2, cent
+§CODE_DICT_UNKNOWN viewer/measure.js:311 R elements_rtree why=no_table (no such table: elements_rtree) :: SELECT r.id FROM elements_rtree r WHERE r.maxX >= ${} AND r.minX <= ${} AND r.maxY >= ${} AND r.minY <= ${} AND r.maxZ >= ${} AND r.minZ <= ${}
+§CODE_DICT_UNKNOWN viewer/measure.js:1870 R elements_rtree why=syntax (near "?": syntax error) :: SELECT id FROM elements_rtree WHERE maxX >= ${} AND minX <= ${}${} AND maxY >= ${} AND minY <= ${}${} AND maxZ >= ${} AND minZ <= ${}${}
+§CODE_DICT_UNKNOWN viewer/mesh_volume.js:50 R element_instances why=syntax (near "?": syntax error) :: SELECT m.guid, i.geometry_hash, g.vertices, g.faces FROM (${}) m LEFT JOIN element_instances i ON i.guid = m.guid LEFT JOIN component_geometries g ON 
+§CODE_DICT_UNKNOWN viewer/mesh_volume.js:50 R component_geometries why=syntax (near "?": syntax error) :: SELECT m.guid, i.geometry_hash, g.vertices, g.faces FROM (${}) m LEFT JOIN element_instances i ON i.guid = m.guid LEFT JOIN component_geometries g ON 
+§CODE_DICT_DYNAMIC viewer/mission_processor.js:407 R ${} why=- :: SELECT ${} AS id FROM ${} WHERE ${} = ?
+§CODE_DICT_UNKNOWN viewer/mission_processor.js:769 R c_projectissue why=no_table (no such table: c_projectissue) :: SELECT COALESCE(SUM(movementqty), 0) AS q FROM c_projectissue WHERE c_project_id = ? AND m_product_id = ? AND docstatus = 'CO'
+§CODE_DICT_DYNAMIC viewer/nf_isolate_drill.js:54 R elements_meta${} why=- :: SELECT ${} FROM elements_meta${}
+§CODE_DICT_UNKNOWN viewer/nf_isolate_drill.js:121 R elements_meta why=syntax (near "?": syntax error) :: SELECT storey, ${} as cnt FROM elements_meta WHERE storey IS NOT NULL${} GROUP BY storey ORDER BY storey
+§CODE_DICT_UNKNOWN viewer/nf_isolate_drill.js:126 R elements_meta why=syntax (near "?": syntax error) :: SELECT discipline, ${} as cnt FROM elements_meta WHERE discipline IS NOT NULL${} GROUP BY discipline ORDER BY cnt DESC
+§CODE_DICT_UNKNOWN viewer/nf_isolate_drill.js:361 R elements_meta why=syntax (near "?": syntax error) :: SELECT element_name, ${} as cnt FROM elements_meta WHERE storey = ? AND ifc_class IN ('IfcSpace','IfcRoom','IfcZone')${} GROUP BY element_name ORDER B
+§CODE_DICT_UNKNOWN viewer/nf_panel_search.js:196 R elements_meta why=syntax (near "?": syntax error) :: SELECT storey, ${} as cnt FROM elements_meta WHERE storey IS NOT NULL AND (LOWER(element_name) LIKE LOWER(?) OR LOWER(ifc_class) LIKE LOWER(?))${} GRO
+§CODE_DICT_UNKNOWN viewer/nf_panel_search.js:206 R elements_meta why=syntax (near "?": syntax error) :: SELECT storey, ${} as cnt FROM elements_meta WHERE storey IS NOT NULL${} GROUP BY storey ORDER BY storey
+§CODE_DICT_UNKNOWN viewer/nf_panel_search.js:265 R elements_meta why=syntax (near "?": syntax error) :: SELECT ifc_class, ${} as cnt FROM elements_meta WHERE (LOWER(element_name) LIKE LOWER(?) OR LOWER(ifc_class) LIKE LOWER(?))${}${} GROUP BY ifc_class
+§CODE_DICT_DYNAMIC viewer/nf_panel_search.js:282 R elements_meta${} why=- :: SELECT ifc_class, ${} as cnt FROM elements_meta${} GROUP BY ifc_class ORDER BY cnt DESC
+§CODE_DICT_UNKNOWN viewer/nf_panel_search.js:398 R elements_meta why=syntax (near "?": syntax error) :: SELECT DISTINCT m.element_name, m.ifc_class, m.storey, ${} as cnt FROM elements_meta m WHERE (${})${} GROUP BY m.element_name, m.ifc_class, m.storey O
+§CODE_DICT_UNKNOWN viewer/nf_panel_search.js:415 R elements_meta why=syntax (near "?": syntax error) :: SELECT DISTINCT m.element_name, m.ifc_class, m.storey, ${} as cnt FROM elements_meta m WHERE (LOWER(m.element_name) LIKE LOWER(?) OR LOWER(m.ifc_class
+§CODE_DICT_DYNAMIC viewer/nf_tree_lens.js:315 R elements_meta${} why=- :: SELECT COUNT(*) FROM elements_meta${}
+§CODE_DICT_UNKNOWN viewer/nlp.js:107 R elements_meta why=syntax (near "?": syntax error) :: SELECT ifc_class, ${} as count, storey FROM elements_meta WHERE (${}) AND LOWER(storey) LIKE LOWER(?) ${} GROUP BY ifc_class, storey
+§CODE_DICT_UNKNOWN viewer/nlp.js:118 R elements_meta why=syntax (near "?": syntax error) :: SELECT ifc_class, ${} as count, storey FROM elements_meta WHERE (${}) AND LOWER(storey) LIKE LOWER(?) ${} GROUP BY ifc_class, storey
+§CODE_DICT_UNKNOWN viewer/nlp.js:130 R elements_meta why=syntax (near "?": syntax error) :: SELECT ifc_class, ${} as count FROM elements_meta WHERE (${}) ${} GROUP BY ifc_class
+§CODE_DICT_UNKNOWN viewer/nlp.js:142 R elements_meta why=syntax (near "?": syntax error) :: SELECT ifc_class, ${} as qty FROM elements_meta WHERE (${}) ${} GROUP BY ifc_class ORDER BY qty DESC
+§CODE_DICT_UNKNOWN viewer/nlp.js:149 R elements_meta why=syntax (near "?": syntax error) :: SELECT ifc_class, ${} as qty FROM elements_meta ${} GROUP BY ifc_class ORDER BY qty DESC
+§CODE_DICT_UNKNOWN viewer/nlp.js:158 R elements_meta why=syntax (near "?": syntax error) :: SELECT ifc_class, ${} as qty FROM elements_meta WHERE LOWER(ifc_class) LIKE '%slab%' ${} GROUP BY ifc_class
+§CODE_DICT_UNKNOWN viewer/nlp.js:171 R elements_meta why=syntax (near "?": syntax error) :: SELECT ifc_class, ${} as count FROM elements_meta WHERE discipline = ? ${} GROUP BY ifc_class ORDER BY count DESC
+§CODE_DICT_UNKNOWN viewer/nlp.js:184 R elements_meta why=syntax (near "?": syntax error) :: SELECT discipline, ${} as count FROM elements_meta ${} GROUP BY discipline ORDER BY discipline
+§CODE_DICT_UNKNOWN viewer/panels.js:1455 R (none) why=syntax :: Select design to open:\n${}\n\nEnter number or name:
+§CODE_DICT_DYNAMIC viewer/proj_claim.js:30 R ${} why=- :: SELECT COALESCE(MAX("${}"),0) FROM "${}"
+§CODE_DICT_DYNAMIC viewer/proj_fold.js:39 R ${} why=- :: SELECT COALESCE(MAX("${}"),0) FROM "${}"
+§CODE_DICT_UNKNOWN viewer/proj_fold.js:41 R erp_base why=no_table (no such table: erp_base) :: SELECT COALESCE(MAX(id),0) FROM erp_base WHERE tbl='${}'
+§CODE_DICT_UNKNOWN viewer/proj_fold.js:58 R ad_ddl_default why=no_table (no such table: ad_ddl_default) :: SELECT columnname, defaultvalue FROM ad_ddl_default WHERE tablename=?
+§CODE_DICT_DYNAMIC viewer/proj_fold.js:61 W ${} why=- :: UPDATE ${} SET ${}=? WHERE ${}=? AND ${} IS NULL
+§CODE_DICT_UNKNOWN viewer/proj_fold.js:124 W m_product_category_acct why=syntax (near "?": syntax error) :: INSERT INTO M_Product_Category_Acct (m_product_category_id,c_acctschema_id,ad_client_id,ad_org_id,isactive,created,createdby,updated,updatedby,${},m_p
+§CODE_DICT_UNKNOWN viewer/proj_fold.js:248 R c_projectissue why=no_table (no such table: C_ProjectIssue) :: SELECT COUNT(*) FROM C_ProjectIssue WHERE C_Project_ID=?
+§CODE_DICT_UNKNOWN viewer/proj_fold.js:348 W c_projecttask why=no_column (no such column: BIM_StartDate) :: UPDATE C_ProjectTask SET BIM_StartDate=?, BIM_EndDate=? WHERE C_ProjectTask_ID=?
+§CODE_DICT_UNKNOWN viewer/rule_checklist.js:81 R element_transforms why=syntax (near "PH": syntax error) :: SELECT guid, center_x, center_y, center_z, bbox_x, bbox_y, bbox_z FROM element_transforms WHERE guid IN (?PH?)
+§CODE_DICT_UNKNOWN viewer/rule_checklist.js:84 R spatial_structure why=syntax (near "PH": syntax error) :: SELECT guid, center_x, center_y, center_z, size_x, size_y, size_z FROM spatial_structure WHERE guid IN (?PH?)
+§CODE_DICT_DYNAMIC viewer/scene.js:1017 R ${} why=- :: SELECT * FROM ${}
+§CODE_DICT_DYNAMIC viewer/scene.js:1020 W ${} why=- :: INSERT INTO ${} VALUES (${})
+§CODE_DICT_DYNAMIC viewer/scene.js:1184 R ${} why=- :: SELECT COUNT(*) FROM "${}"
+§CODE_DICT_DYNAMIC viewer/scene.js:1189 R ${} why=- :: SELECT ${} FROM "${}"
+§CODE_DICT_DYNAMIC viewer/scene.js:1190 W ${} why=- :: INSERT OR IGNORE INTO "${}" (${}) VALUES (${})
+§CODE_DICT_DYNAMIC viewer/scene.js:1196 R ${} why=- :: SELECT COUNT(*) FROM "${}"
+§CODE_DICT_UNKNOWN viewer/scene.js:2435 R geometry_wind_flip why=no_table (no such table: geometry_wind_flip) :: SELECT geometry_hash, conflict_edges, rule FROM geometry_wind_flip
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:324 R elements_meta why=- :: SELECT m.ifc_class, COUNT(*), SUM(${}) FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND m.ifc_class IN (
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:324 R ${} why=- :: SELECT m.ifc_class, COUNT(*), SUM(${}) FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND m.ifc_class IN (
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:344 R elements_meta why=- :: SELECT m.guid, ${} FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND m.ifc_class IN (${})
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:344 R ${} why=- :: SELECT m.guid, ${} FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND m.ifc_class IN (${})
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:383 R elements_meta why=- :: SELECT m.ifc_class, COUNT(*), SUM(${}) FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND m.ifc_class IN (
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:383 R ${} why=- :: SELECT m.ifc_class, COUNT(*), SUM(${}) FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND m.ifc_class IN (
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:402 R elements_meta why=- :: SELECT m.guid, ${} FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND m.ifc_class IN (${})
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:402 R ${} why=- :: SELECT m.guid, ${} FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND m.ifc_class IN (${})
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:452 R elements_meta why=- :: SELECT m.ifc_class, COUNT(*), SUM(${}) FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND (${}) > 0 AND m.
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:452 R ${} why=- :: SELECT m.ifc_class, COUNT(*), SUM(${}) FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND (${}) > 0 AND m.
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:490 R elements_meta why=- :: SELECT m.guid, ${} FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND (${}) > 0 AND m.ifc_class IN (${})
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:490 R ${} why=- :: SELECT m.guid, ${} FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND (${}) > 0 AND m.ifc_class IN (${})
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:538 R elements_meta why=- :: SELECT m.ifc_class, COUNT(*), SUM(${}) FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND (${}) > 0 AND m.
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:538 R ${} why=- :: SELECT m.ifc_class, COUNT(*), SUM(${}) FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND (${}) > 0 AND m.
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:576 R elements_meta why=- :: SELECT m.guid, ${} FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND (${}) > 0 AND m.ifc_class IN (${})
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:576 R ${} why=- :: SELECT m.guid, ${} FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND (${}) > 0 AND m.ifc_class IN (${})
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:840 R elements_meta why=- :: SELECT m.guid, m.ifc_class, COALESCE(m.element_name,''), COALESCE(m.storey,'_UNKNOWN'), COALESCE(t.center_x,0), COALESCE(t.center_y,0), COALESCE(t.cen
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:840 R ${} why=- :: SELECT m.guid, m.ifc_class, COALESCE(m.element_name,''), COALESCE(m.storey,'_UNKNOWN'), COALESCE(t.center_x,0), COALESCE(t.center_y,0), COALESCE(t.cen
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:2685 R task_elements why=- :: SELECT te.task_id, m.ifc_class, MAX(t.bbox_x,t.bbox_y,t.bbox_z) AS lng, ${} AS area, t.bbox_x*t.bbox_y*t.bbox_z AS vol FROM task_elements te JOIN task
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:2685 R tasks why=- :: SELECT te.task_id, m.ifc_class, MAX(t.bbox_x,t.bbox_y,t.bbox_z) AS lng, ${} AS area, t.bbox_x*t.bbox_y*t.bbox_z AS vol FROM task_elements te JOIN task
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:2685 R elements_meta why=- :: SELECT te.task_id, m.ifc_class, MAX(t.bbox_x,t.bbox_y,t.bbox_z) AS lng, ${} AS area, t.bbox_x*t.bbox_y*t.bbox_z AS vol FROM task_elements te JOIN task
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:2685 R ${} why=- :: SELECT te.task_id, m.ifc_class, MAX(t.bbox_x,t.bbox_y,t.bbox_z) AS lng, ${} AS area, t.bbox_x*t.bbox_y*t.bbox_z AS vol FROM task_elements te JOIN task
+§CODE_DICT_UNKNOWN viewer/schedule_author.js:3606 R task_elements why=syntax (near "?": syntax error) :: SELECT COALESCE(NULLIF(m.${},''),'(none)') v, te.guid FROM task_elements te JOIN elements_meta m ON m.guid=te.guid WHERE te.task_id=? ORDER BY v
+§CODE_DICT_UNKNOWN viewer/schedule_author.js:3606 R elements_meta why=syntax (near "?": syntax error) :: SELECT COALESCE(NULLIF(m.${},''),'(none)') v, te.guid FROM task_elements te JOIN elements_meta m ON m.guid=te.guid WHERE te.task_id=? ORDER BY v
+§CODE_DICT_UNKNOWN viewer/section_cut.js:304 R elements_meta why=no_table (no such table: elements_rtree) :: SELECT m.storey, MIN(r.minZ) as floor_z, COUNT(*) as n FROM elements_meta m JOIN elements_rtree r ON m.id = r.id WHERE m.storey IS NOT NULL GROUP BY m
+§CODE_DICT_UNKNOWN viewer/section_cut.js:304 R elements_rtree why=no_table (no such table: elements_rtree) :: SELECT m.storey, MIN(r.minZ) as floor_z, COUNT(*) as n FROM elements_meta m JOIN elements_rtree r ON m.id = r.id WHERE m.storey IS NOT NULL GROUP BY m
+§CODE_DICT_DYNAMIC viewer/section_cut.js:349 R ${} why=- :: SELECT vertices, faces, vertex_count, face_count FROM ${} WHERE geometry_hash = '${}' LIMIT 1
+§CODE_DICT_DYNAMIC viewer/section_cut.js:357 R ${} why=- :: SELECT vertices, faces FROM ${} WHERE geometry_hash = '${}' LIMIT 1
+§CODE_DICT_UNKNOWN viewer/section_cut.js:443 R elements_meta why=no_table (no such table: elements_rtree) :: SELECT m.guid, m.ifc_class, m.element_name, m.storey, ei.geometry_hash, r.minX, r.maxX, r.minY, r.maxY, r.minZ, r.maxZ, COALESCE(et.center_x, 0.0), CO
+§CODE_DICT_UNKNOWN viewer/section_cut.js:443 R element_instances why=no_table (no such table: elements_rtree) :: SELECT m.guid, m.ifc_class, m.element_name, m.storey, ei.geometry_hash, r.minX, r.maxX, r.minY, r.maxY, r.minZ, r.maxZ, COALESCE(et.center_x, 0.0), CO
+§CODE_DICT_UNKNOWN viewer/section_cut.js:443 R elements_rtree why=no_table (no such table: elements_rtree) :: SELECT m.guid, m.ifc_class, m.element_name, m.storey, ei.geometry_hash, r.minX, r.maxX, r.minY, r.maxY, r.minZ, r.maxZ, COALESCE(et.center_x, 0.0), CO
+§CODE_DICT_UNKNOWN viewer/section_cut.js:443 R element_transforms why=no_table (no such table: elements_rtree) :: SELECT m.guid, m.ifc_class, m.element_name, m.storey, ei.geometry_hash, r.minX, r.maxX, r.minY, r.maxY, r.minZ, r.maxZ, COALESCE(et.center_x, 0.0), CO
+§CODE_DICT_UNKNOWN viewer/share.js:57 R meshes why=no_table (no such table: meshes) :: SELECT vertices FROM meshes LIMIT 3
+§CODE_DICT_UNKNOWN viewer/share.js:68 R building why=no_table (no such table: building) :: SELECT COUNT(*) FROM building
+§CODE_DICT_UNKNOWN viewer/shim_bonds.js:30 R element_predefined_type why=no_table (no such table: element_predefined_type) :: SELECT guid, predefined_type FROM element_predefined_type
+§CODE_DICT_UNKNOWN viewer/streaming.js:435 W elements_meta why=column_count (table elements_meta has 8 columns but 5 values were supplied) :: INSERT OR IGNORE INTO elements_meta VALUES (?,?,?,?,?)
+§CODE_DICT_UNKNOWN viewer/streaming.js:436 W element_transforms why=column_count (table element_transforms has 11 columns but 7 values were supplied) :: INSERT OR IGNORE INTO element_transforms VALUES (?,?,?,?,?,?,?)
+§CODE_DICT_UNKNOWN viewer/streaming.js:478 R elements_meta why=syntax (near "?": syntax error) :: SELECT m.guid, i.geometry_hash, m.material_rgba, m.discipline, t.center_x, t.center_y, t.center_z, t.rotation_x, t.rotation_y, t.rotation_z, m.storey,
+§CODE_DICT_UNKNOWN viewer/streaming.js:478 R element_instances why=syntax (near "?": syntax error) :: SELECT m.guid, i.geometry_hash, m.material_rgba, m.discipline, t.center_x, t.center_y, t.center_z, t.rotation_x, t.rotation_y, t.rotation_z, m.storey,
+§CODE_DICT_UNKNOWN viewer/streaming.js:478 R element_transforms why=syntax (near "?": syntax error) :: SELECT m.guid, i.geometry_hash, m.material_rgba, m.discipline, t.center_x, t.center_y, t.center_z, t.rotation_x, t.rotation_y, t.rotation_z, m.storey,
+§CODE_DICT_DYNAMIC viewer/streaming.js:2707 R ${} why=- :: SELECT ${} FROM ${} WHERE geometry_hash IN (${})
+§CODE_DICT_DYNAMIC viewer/streaming.js:2761 R ${} why=- :: SELECT ${} FROM ${} WHERE geometry_hash IN (${})
+§CODE_DICT_DYNAMIC viewer/streaming.js:2978 R ${} why=- :: SELECT vertices, faces${} FROM ${} WHERE geometry_hash = ?
+§CODE_DICT_DYNAMIC viewer/tm_core.js:885 R ${} why=- :: SELECT t.guid, t.center_x, t.center_y, t.center_z, t.bbox_x, t.bbox_y, t.bbox_z, m.discipline FROM ${} t JOIN elements_meta m ON m.guid = t.guid WHERE
+§CODE_DICT_DYNAMIC viewer/tm_core.js:885 R elements_meta why=- :: SELECT t.guid, t.center_x, t.center_y, t.center_z, t.bbox_x, t.bbox_y, t.bbox_z, m.discipline FROM ${} t JOIN elements_meta m ON m.guid = t.guid WHERE
+§CODE_DICT_DYNAMIC viewer/tm_gantt_build.js:183 R elements_meta why=- :: SELECT m.guid, m.ifc_class, m.element_name, m.storey, m.discipline, COALESCE(t.center_z, 0) as cz, COALESCE(t.bbox_z, 0) as bz, COALESCE(t.center_x, 0
+§CODE_DICT_DYNAMIC viewer/tm_gantt_build.js:183 R ${} why=- :: SELECT m.guid, m.ifc_class, m.element_name, m.storey, m.discipline, COALESCE(t.center_z, 0) as cz, COALESCE(t.bbox_z, 0) as bz, COALESCE(t.center_x, 0
+§CODE_DICT_DYNAMIC viewer/tm_sched_xray.js:304 R elements_meta why=- :: SELECT m.guid, m.ifc_class, m.element_name, m.storey, COALESCE(t.center_z, 0) as cz, COALESCE(t.bbox_z, 0) as bz, COALESCE(t.center_x, 0) as cx, COALE
+§CODE_DICT_DYNAMIC viewer/tm_sched_xray.js:304 R ${} why=- :: SELECT m.guid, m.ifc_class, m.element_name, m.storey, COALESCE(t.center_z, 0) as cz, COALESCE(t.bbox_z, 0) as bz, COALESCE(t.center_x, 0) as cx, COALE
+§CODE_DICT_DYNAMIC viewer/tm_sched_xray.js:789 R elements_meta why=- :: SELECT m.guid, m.ifc_class, m.element_name, COALESCE(t.bbox_x, 0) as bx, COALESCE(t.bbox_y, 0) as by, COALESCE(t.bbox_z, 0) as bz FROM elements_meta m
+§CODE_DICT_DYNAMIC viewer/tm_sched_xray.js:789 R ${} why=- :: SELECT m.guid, m.ifc_class, m.element_name, COALESCE(t.bbox_x, 0) as bx, COALESCE(t.bbox_y, 0) as by, COALESCE(t.bbox_z, 0) as bz FROM elements_meta m
+§CODE_DICT_UNKNOWN viewer/tools.js:64 R element_transforms why=syntax (near "?": syntax error) :: SELECT t.center_z - t.bbox_z/2 AS bottom, t.bbox_x * t.bbox_y AS area, t.center_z, m.storey FROM element_transforms t JOIN elements_meta m ON t.guid=m
+§CODE_DICT_UNKNOWN viewer/tools.js:64 R elements_meta why=syntax (near "?": syntax error) :: SELECT t.center_z - t.bbox_z/2 AS bottom, t.bbox_x * t.bbox_y AS area, t.center_z, m.storey FROM element_transforms t JOIN elements_meta m ON t.guid=m
+§CODE_DICT_UNKNOWN viewer/tools/film_path_vis.js:49 R drawn_walk_line why=no_table (no such table: drawn_walk_line) :: SELECT rowid,x0,y0,z0,x1,y1,z1,system,basis FROM drawn_walk_line ORDER BY rowid
+§CODE_DICT_UNKNOWN viewer/tools/film_path_vis.js:50 R drawn_walk_marker why=no_table (no such table: drawn_walk_marker) :: SELECT rowid,x,y,z,kind,basis FROM drawn_walk_marker ORDER BY rowid
+§CODE_DICT_UNKNOWN viewer/tour.js:1009 R rel_contained_in_space why=no_column (no such column: s.storey) :: SELECT s.storey, s.name, AVG(t.center_x) cx, AVG(t.center_y) cy, AVG(t.center_z) cz, COUNT(*) cnt FROM rel_contained_in_space r JOIN spatial_structure
+§CODE_DICT_UNKNOWN viewer/tour.js:1009 R spatial_structure why=no_column (no such column: s.storey) :: SELECT s.storey, s.name, AVG(t.center_x) cx, AVG(t.center_y) cy, AVG(t.center_z) cz, COUNT(*) cnt FROM rel_contained_in_space r JOIN spatial_structure
+§CODE_DICT_UNKNOWN viewer/tour.js:1009 R element_transforms why=no_column (no such column: s.storey) :: SELECT s.storey, s.name, AVG(t.center_x) cx, AVG(t.center_y) cy, AVG(t.center_z) cz, COUNT(*) cnt FROM rel_contained_in_space r JOIN spatial_structure
+§CODE_DICT_UNKNOWN viewer/tour.js:2088 R walk_graph why=no_table (no such table: walk_graph) :: SELECT DISTINCT via_door_guid FROM walk_graph
+§CODE_DICT_UNKNOWN viewer/tour.js:2107 R walk_graph why=no_table (no such table: walk_graph) :: SELECT from_space_guid, to_space_guid, via_door_guid, door_x, door_y, door_z, storey FROM walk_graph ORDER BY storey, rowid
+§CODE_DICT_DYNAMIC viewer/vo_fold.js:55 R ${} why=- :: SELECT COALESCE(MAX("${}"),0) FROM "${}"
+§CODE_DICT_UNKNOWN viewer/vo_fold.js:57 R erp_base why=no_table (no such table: erp_base) :: SELECT COALESCE(MAX(id),0) FROM erp_base WHERE tbl='${}'
+§CODE_DICT_UNKNOWN viewer/wh_walk.js:132 R kernel_ops why=no_column (no such column: gid) :: SELECT gid, parameters FROM kernel_ops ORDER BY id
+§CODE_DICT_UNKNOWN viewer/whatif.js:187 W c_projectphase why=syntax (near "?": syntax error) :: INSERT INTO C_ProjectPhase (${}) VALUES (${})
+§CODE_DICT_UNKNOWN viewer/wizard_storeys.js:255 R element_transforms why=syntax (near "?": syntax error) :: SELECT t.guid, t.${} FROM element_transforms t
+§CODE_DICT app=viewer files=342 parse_errors=0 literals=1378 statements=1379 static=1223 judged_by_sqlite=1223 same_as_sqlite=1223/1223 (exact=1184 partial=39) diff=0 dynamic=60 unknown=96 (no_column=13 no_table=40 syntax=38 ambiguous_column=1 column_count=4) control=83 not_sql=15 app_functions=0 tables=118 functions=8544 access_rows=1686
+§CODE_DICT_OUT file=/home/red1/.cache/bim_code_facts/code_facts.db bytes=868352
+§CODE_DICT_DECLARE file=/tmp/wt-film-contract/viewer/questions.json questions=48 added_questions=0 added_owners=1 had=48
+§EXIT 0

@@ -1,0 +1,137 @@
+$ node scripts/tests/witness_table_contract.js
+  run-time table name, not judged: viewer/blue_fold.js:27 ${}
+  run-time table name, not judged: viewer/blue_fold.js:37 ${}
+  run-time table name, not judged: viewer/foreign_schedule.js:440 ${}
+  run-time table name, not judged: viewer/foreign_schedule.js:451 ${}
+  run-time table name, not judged: viewer/import_db_builder.js:297 ${}
+  run-time table name, not judged: viewer/import_db_builder.js:326 ${}
+  run-time table name, not judged: viewer/lod400_upgrade.js:62 ${}
+  run-time table name, not judged: viewer/lod400_upgrade.js:63 ${}
+  run-time table name, not judged: viewer/proj_fold.js:61 ${}
+  run-time table name, not judged: viewer/scene.js:1020 ${}
+  run-time table name, not judged: viewer/scene.js:1190 ${}
+  PASS population-nonempty (106 rows)
+  PASS schema-valid (all 106 rows)
+  PASS T1 every writer is declared
+  PASS T2 every written table has its question
+  PASS every declared writer file exists
+  PASS redControl-detected (witness can fail)
+§WITNESS_TABLE_CONTRACT pass=6 fail=0 ran=106
+  PASS red: a planted undeclared writer of bom_tree is caught and named
+  PASS red: a planted write to a new table is caught and named
+§TABLE_CONTRACT app=viewer written_tables=48 writers=106 declared=106/106 (lines in the file: 48 tables, 106 owners) undeclared=0 new_tables=0 stale=0 dynamic=11 same_without_schema=Y red=3/3 verdict=PASS
+  run-time table name, not judged: modeller/disc_walker.js:211 ${}
+  run-time table name, not judged: modeller/dxf2bim/ifc_extract_core.js:1304 ${}
+  run-time table name, not judged: modeller/dxf2bim/std2d_sidecar.js:30 ${}
+  run-time table name, not judged: modeller/ifc_open_db.js:30 ${}
+  run-time table name, not judged: modeller/rules_editor.js:55 ${}
+  PASS population-nonempty (67 rows)
+  PASS schema-valid (all 67 rows)
+  PASS T1 every writer is declared
+  PASS T2 every written table has its question
+  PASS every declared writer file exists
+  PASS redControl-detected (witness can fail)
+§WITNESS_TABLE_CONTRACT pass=6 fail=0 ran=67
+  PASS red: a planted undeclared writer of _px_drop is caught and named
+  PASS red: a planted write to a new table is caught and named
+§TABLE_CONTRACT app=modeller written_tables=49 writers=67 declared=67/67 (lines in the file: 49 tables, 67 owners) undeclared=0 new_tables=0 stale=0 dynamic=5 same_without_schema=Y red=3/3 verdict=PASS
+  run-time table name, not judged: erp/ad_bim_link_overlay.js:27 ${}
+  run-time table name, not judged: erp/ad_bim_link_overlay.js:35 ${}
+  run-time table name, not judged: erp/ad_bim_link_overlay.js:56 ${}
+  run-time table name, not judged: erp/ad_data.js:134 ${}
+  run-time table name, not judged: erp/ad_data.js:139 ${}
+  run-time table name, not judged: erp/ad_data.js:164 ${}
+  run-time table name, not judged: erp/ad_data.js:247 ${}
+  run-time table name, not judged: erp/ad_data.js:257 ${}
+  run-time table name, not judged: erp/ad_data.js:280 ${}
+  run-time table name, not judged: erp/ad_hba_seed_overlay.js:20 ${}
+  run-time table name, not judged: erp/ad_index_overlay.js:22 ${}
+  run-time table name, not judged: erp/ad_index_overlay.js:30 ${}
+  run-time table name, not judged: erp/ad_search_overlay.js:16 ${}
+  run-time table name, not judged: erp/ad_search_overlay.js:18 ${}
+  run-time table name, not judged: erp/ad_tables_overlay.js:30 ${}
+  run-time table name, not judged: erp/ad_views_overlay.js:20 ${}
+  run-time table name, not judged: erp/bim_orders_overlay.js:106 ${}
+  run-time table name, not judged: erp/bim_orders_overlay.js:123 ${}
+  run-time table name, not judged: erp/bim_orders_overlay.js:124 ${}
+  run-time table name, not judged: erp/bim_orders_overlay.js:128 ${}
+  run-time table name, not judged: erp/bim_orders_overlay.js:129 ${}
+  run-time table name, not judged: erp/bim_orders_overlay.js:130 ${}
+  run-time table name, not judged: erp/bim_orders_overlay.js:58 ${}
+  run-time table name, not judged: erp/bim_orders_overlay.js:59 ${}
+  run-time table name, not judged: erp/bim_orders_overlay.js:78 ${}
+  run-time table name, not judged: erp/bim_orders_overlay.js:79 ${}
+  run-time table name, not judged: erp/crud_overlay.js:1329 ${}
+  run-time table name, not judged: erp/crud_overlay.js:1330 ${}
+  run-time table name, not judged: erp/crud_overlay.js:1332 ${}
+  run-time table name, not judged: erp/crud_overlay.js:1367 ${}
+  run-time table name, not judged: erp/doc_poster.js:173 ${}
+  run-time table name, not judged: erp/erp_kernel.js:178 ${}
+  run-time table name, not judged: erp/erp_kernel.js:258 ${}
+  run-time table name, not judged: erp/erp_kernel.js:261 ${}
+  run-time table name, not judged: erp/genesis.js:483 ${}
+  run-time table name, not judged: erp/genesis.js:489 ${}
+  run-time table name, not judged: erp/genesis.js:630 ${}
+  run-time table name, not judged: erp/genesis.js:664 ${}
+  run-time table name, not judged: erp/genesis.js:727 ${}
+  run-time table name, not judged: erp/genesis.js:739 ${}
+  run-time table name, not judged: erp/idempiere_agent/migrate_agent.js:292 ${}
+  run-time table name, not judged: erp/idempiere_agent/migrate_agent.js:312 ${}
+  run-time table name, not judged: erp/idmp_session.js:129 ${}
+  run-time table name, not judged: erp/ledger_core.js:54 ${}
+  run-time table name, not judged: erp/ledger_core.js:55 ${}
+  run-time table name, not judged: erp/ledger_core.js:56 ${}
+  run-time table name, not judged: erp/ledger_core.js:63 ${}
+  run-time table name, not judged: erp/ledger_core.js:76 ${}
+  run-time table name, not judged: erp/ledger_core.js:94 ${}
+  run-time table name, not judged: erp/ninja_stage.js:412 ${}
+  run-time table name, not judged: erp/ninja_stage.js:60 ${}
+  run-time table name, not judged: erp/ninja_stage.js:86 ${}
+  run-time table name, not judged: erp/ninja_stage.js:90 ${}
+  run-time table name, not judged: erp/odoo_agent/erp_kernel.js:211 ${}
+  run-time table name, not judged: erp/odoo_agent/erp_kernel.js:214 ${}
+  run-time table name, not judged: erp/odoo_descriptor.js:62 ${}
+  run-time table name, not judged: erp/odoo_descriptor.js:63 ${}
+  run-time table name, not judged: erp/odoo_descriptor.js:64 ${}
+  run-time table name, not judged: erp/pg_view_sql.js:28 ${}
+  run-time table name, not judged: erp/pg_view_sql.js:30 ${}
+  run-time table name, not judged: erp/pipo_packgen.js:72 ${}
+  run-time table name, not judged: erp/pipo_packin.js:108 ${}
+  run-time table name, not judged: erp/pipo_packin.js:111 ${}
+  run-time table name, not judged: erp/pipo_packin.js:113 ${}
+  run-time table name, not judged: erp/pipo_packin.js:198 ${}
+  run-time table name, not judged: erp/pipo_packin.js:204 ${}
+  run-time table name, not judged: erp/pipo_packin.js:232 ${}
+  run-time table name, not judged: erp/plugin_registry.js:235 ${}
+  run-time table name, not judged: erp/plugin_registry.js:236 ${}
+  run-time table name, not judged: erp/plugin_registry.js:252 ${}
+  run-time table name, not judged: erp/plugin_registry.js:253 ${}
+  run-time table name, not judged: erp/plugins/einvoice_my.mjs:153 ${}
+  run-time table name, not judged: erp/plugins/einvoice_my.mjs:204 ${}
+  run-time table name, not judged: erp/plugins/einvoice_my.mjs:215 ${}
+  run-time table name, not judged: erp/processes/FactAcctReset.js:112 ${}
+  run-time table name, not judged: erp/processes/FactAcctReset.js:47 ${}
+  run-time table name, not judged: erp/processes/FactAcctReset.js:49 ${}
+  run-time table name, not judged: erp/processes/FactAcctReset.js:90 ${}
+  run-time table name, not judged: erp/seed_patch.js:17 ${}
+  run-time table name, not judged: erp/system_monitor.js:294 ${}
+  run-time table name, not judged: erp/system_tenant.js:71 ${}
+  run-time table name, not judged: erp/tools/build_help_pack.js:280 ${}
+  run-time table name, not judged: erp/tools/build_help_pack.js:505 ${}
+  run-time table name, not judged: erp/ws_kernel.js:116 ${}
+  run-time table name, not judged: erp/ws_kernel.js:117 ${}
+  run-time table name, not judged: erp/ws_kernel.js:146 ${}
+  run-time table name, not judged: erp/ws_kernel.js:150 ${}
+  run-time table name, not judged: erp/ws_kernel.js:152 ${}
+  PASS population-nonempty (201 rows)
+  PASS schema-valid (all 201 rows)
+  PASS T1 every writer is declared
+  PASS T2 every written table has its question
+  PASS every declared writer file exists
+  PASS redControl-detected (witness can fail)
+§WITNESS_TABLE_CONTRACT pass=6 fail=0 ran=201
+  PASS red: a planted undeclared writer of _migration_meta is caught and named
+  PASS red: a planted write to a new table is caught and named
+§TABLE_CONTRACT app=erp written_tables=150 writers=201 declared=201/201 (lines in the file: 150 tables, 201 owners) undeclared=0 new_tables=0 stale=0 dynamic=88 same_without_schema=Y red=3/3 verdict=PASS
+§TABLE_CONTRACT_ALL apps=3/3 viewer=PASS modeller=PASS erp=PASS verdict=PASS
+§EXIT 0

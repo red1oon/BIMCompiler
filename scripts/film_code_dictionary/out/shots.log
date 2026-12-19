@@ -1,0 +1,9 @@
+§FILM_BUNDLE tables=5 rows=31793 bytes=10454027
+§FILM_INSTALL state=ACTIVE ms=2224 §CODE_DICT_BUNDLE staged app=viewer+modeller+erp head=88ab5f340 tables=5 windows=2 tabs=5 fields=77 rows=31793 grid_fields=77 window_access=24
+§FILM_IDS {"wT":7100001,"wM":7100003,"et":[245,297,26,"modeller, viewer"],"mod":[214,"viewer/scene.js"]}
+§FILM_SHOT name=s_table {"tabs":["CF Table*","CF TableAccess"],"cols":[],"rows":0,"form":true,"fields":["cf_table_id=245","cf_table_uu=cf-cf_table-245","ad_client_id=0","ad_client_id=","ad_org_id=0","ad_org_id=","isactive=on","isactive=","created=2026-01-01","createdby=100","createdby=","updated=2026-01-01","updatedby=100","updatedby=","name=element_transforms","apps=modeller, viewer","source=db:Duplex_extracted.db","kind=table","columns=guid, center_x, center_y, center_z, rota","readers=297","writers=26"]}
+§FILM_SHOT name=s_access {"tabs":["CF Table","CF TableAccess*"],"cols":["AD_Org_ID","CF_Table_ID","Name","CF_Module_ID","FunctionName","Line","Mode","Certainty","Why","SqlText","File","DbHandle","IsActive"],"rows":200,"form":false,"fields":[]}
+§FILM_SHOT name=s_module {"tabs":["CF Module*","CF Function","CF ModuleTable"],"cols":[],"rows":0,"form":true,"fields":["cf_module_id=214","cf_module_uu=cf-cf_module-214","ad_client_id=0","ad_client_id=","ad_org_id=0","ad_org_id=","isactive=on","isactive=","created=2026-01-01","createdby=100","createdby=","updated=2026-01-01","updatedby=100","updatedby=","name=viewer/scene.js","app=viewer","isinmanifest=on","isinmanifest=","loadmode=boot","owner=","depscount=0"]}
+§FILM_SHOT name=s_module_tables {"tabs":["CF Module","CF Function","CF ModuleTable*"],"cols":["AD_Org_ID","CF_Module_ID","Name","CF_Table_ID","Mode","Sites","IsActive"],"rows":28,"form":false,"fields":[]}
+§FILM_SHOT name=s_module_functions {"tabs":["CF Module","CF Function*","CF ModuleTable"],"cols":["AD_Org_ID","CF_Module_ID","Name","Line","IsActive"],"rows":200,"form":false,"fields":[]}
+§FILM_HEAP mb=159
