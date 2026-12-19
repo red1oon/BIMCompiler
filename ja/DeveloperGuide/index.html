@@ -5564,6 +5564,31 @@ when it reads a statement. The dictionary has four such coded columns; everythin
 <td><code>Name</code>, <code>Mode</code>, <code>Sites</code> (how many places)</td>
 </tr>
 <tr>
+<td><code>CF_Field</code> / <code>CF_FieldAccess</code></td>
+<td>field of the shared object <code>APP</code> / place that sets or reads it</td>
+<td><code>FieldName</code>, <code>Mode</code> (<code>W</code> sets, <code>R</code> reads), <code>File</code>, <code>Line</code>, <code>FunctionName</code></td>
+</tr>
+<tr>
+<td><code>CF_Tag</code> / <code>CF_TagSite</code></td>
+<td><code>§</code> tag / place that prints it</td>
+<td><code>TagName</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code></td>
+</tr>
+<tr>
+<td><code>CF_Global</code> / <code>CF_GlobalUse</code></td>
+<td>module a file publishes (<code>Bonsai</code>, <code>ModelTrade</code> …) / place another file uses it</td>
+<td><code>GlobalName</code>, <code>Member</code>, <code>Mode</code> (<code>C</code> calls, <code>R</code> reads, <code>W</code> sets), <code>File</code>, <code>Line</code>, <code>FunctionName</code></td>
+</tr>
+<tr>
+<td><code>CF_Touch</code> (a view)</td>
+<td>anything a function touches</td>
+<td><code>What</code> (<code>table</code>, <code>field</code>, <code>tag</code>, <code>module</code>), <code>Name</code>, <code>Mode</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>App</code></td>
+</tr>
+<tr>
+<td><code>CF_FunctionKind</code> (a view)</td>
+<td>function that touches something</td>
+<td><code>Kind</code>, <code>WritesTables</code>, <code>ReadsTables</code>, <code>SetsFields</code>, <code>ReadsFields</code>, <code>Tags</code>, <code>Modules</code></td>
+</tr>
+<tr>
 <td><code>CF_Meta</code></td>
 <td>fact about this build</td>
 <td><code>head</code> (the commit it was built from), <code>generated</code>, <code>stats</code>, <code>refs</code></td>
@@ -5681,6 +5706,18 @@ when it reads a statement. The dictionary has four such coded columns; everythin
 </tr>
 </tbody>
 </table>
+<p><strong>The two ends and the middle.</strong> Only about 1 function in 12 holds SQL: reading from tables and writing to them are the two ENDS of the work. The middle is in
+memory, and it hangs on different things in each app: in the Viewer on the fields of one shared object (<code>APP</code>, written <code>A.x</code> inside modules); in the Modeller
+and the ERP on named modules (<code>Bonsai</code>, <code>AdProcess</code>, <code>ModelTrade</code>); in all three on the <code>§</code> lines a step prints. The dictionary holds all of these, so one
+question gives a function's whole profile and its kind:</p>
+<div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js q @touches viewer/grid_drag.js onPointerUp
+node devtools/code-facts/code-facts.js q @kinds viewer/grid_drag.js
+node devtools/code-facts/code-facts.js q @field-writers camera
+node devtools/code-facts/code-facts.js q @uses-of ModelTrade
+node devtools/code-facts/code-facts.js q @who-prints §DRAG_PERSIST
+</code></pre></div>
+<p><code>Kind</code> is the first that applies: <em>writes data</em>, <em>reads data</em>, <em>sets shared state</em>, <em>reads shared state</em>, <em>calls other modules</em>, <em>prints only</em>. A function that
+touches none of the four has no row there: it computes or draws, or works only on what it is handed. The dictionary still does not show the STEPS inside a function.</p>
 <p><code>Readers</code> and <code>Writers</code> on <code>CF_Table</code> count places; <code>Writers</code> includes the <code>DDL</code> places. <code>Source</code> says where the table's shape was read from:
 <code>db:&lt;file&gt;</code> (a real database), <code>code:&lt;file:line&gt;</code> (the code creates it), or that no schema here has it.</p>
 <p><strong>3. Ask a building or the ERP with the same words:</strong></p>
