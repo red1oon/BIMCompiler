@@ -1,6 +1,6 @@
 # ⚠ DO NOT REMOVE — Civil Works FILM 3 (planning) beat table (EN). Spec: prompts/FILM_CIVILWORKS_PLANNING_RESUME.md §2 (outline as written, no approval gate; owner reviews the film).
 # Build: CW_BEATS=beats_plan python3 build_cw.py <facts|assets|voice|video|fit|mux> ~/bim-compiler/build/film_cw_plan ; cards: python3 cards_plan.py <builddir> (after facts).
-# READ the §FILM_CW lines after every stage. Every range is cut at a §SEQ_BEAT time the recorder logged (take3/rec_seq.log); every spoken number is {fact:id} read from the recorder's
+# READ the §FILM_CW lines after every stage. Every range is cut at a §SEQ_BEAT time the recorder logged (take4/rec_seq.log); every spoken number is {fact:id} read from the recorder's
 #   §SEQ_FACT lines, the builder's §CW-SEQ-S13 lines (build_s13.log), the two sidecar witnesses' own logs, or the legacy pilot case files (resolve_facts below refuses a missing one,
 #   cross-checks the ones that must agree). No digit typed in a voiced line; no counting word typed either (a count is a fact).
 # Owner rules: "Civil Works" only (no project, agency or prospect name); English; the card BEFORE the closing card affirms the data-first value chain; the Mfg process (Libero: weekly
@@ -9,13 +9,13 @@
 import os, re, sys, json
 HOME = os.path.expanduser('~')
 B = HOME + '/bim-compiler/build/film_cw_plan'
-TAKE = B + '/take3/seq.mp4'
-TAKE_LOG = B + '/take3/rec_seq.log'
+TAKE = B + '/take4/seq.mp4'
+TAKE_LOG = B + '/take4/rec_seq.log'
 BUILD_LOG = B + '/build_s13.log'
 W4D_LOG, W5D_LOG = B + '/witness_master.log', B + '/witness_5d.log'
 LEG = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sequel/legacy'))
 STILLS = ''; SNIPS = ''; CLIP_CROP = 'null'
-OUT_NAME = 'CivilWorks_Civil_Works_Project_Using_Libero_Mfg_EN_2026-12-19.mp4'
+OUT_NAME = 'CivilWorks_Civil_Works_Project_Using_Libero_Mfg_EN_2026-12-19_themelogo.mp4'
 CARDS = B + '/cards'
 CRED = HOME + '/bim-compiler/build/film_cw/cards3/credentials.png'
 _BT = [(m.group(1), float(m.group(2))) for m in re.finditer(r'§SEQ_BEAT id=(\S+) t=([\d.]+)', open(TAKE_LOG).read())] if os.path.exists(TAKE_LOG) else []
