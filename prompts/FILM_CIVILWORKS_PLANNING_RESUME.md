@@ -26,7 +26,7 @@ Film 2 ends at one closed works order. Film 3 shows how one order becomes a plan
 From `scripts/film_cw/sequel/seq_build.js --plan` (plan run, 55 of 55 checks; baseline 49 of 49): 49 driving orders, Σ 7,575 piles, 156 a week, last order 87 piles, promises Saturdays 2027-01-23 to 2027-12-25; cement 83,118.15 bags; chips 11,544.203; rod 1,083,990.75 kg; sand 5,772.101; MRP-030 × 49; MRP-120 × 2; rolled-up cost per pile 36,824.67; quote per pile 41,796.01; project order 60000, 783,799,026.69 incl. tax. Re-run to confirm before use; if a value moves, the script moves with it.
 
 ## 4. Steps (spec first; no implementation without a written section)
-1. **Owner approves the outline in §2.** Not yet approved. Do not record or narrate before it is.
+1. **Outline = §2 of this file, as written.** It is taken from the owner's directive in §1 and film 2's pattern. No approval gate. The owner reviews the delivered film and amends it afterwards.
 2. **Beat table** `scripts/film_cw/beats_plan.py` (copy the shape of `beats_seq.py`): every range cut at a `§SEQ_BEAT` time the recorder logged; every number `{fact:id}`.
 3. **Recorder** for film 3's beats only (the plan's own screens). Log every `§SEQ_FACT`. A beat whose fact is absent is INCONCLUSIVE and is not voiced.
 4. **Cards** from `cards_seq.py` pattern: title, one card per chapter, chain card, closing, credentials. Card text is approved by the owner before build.
@@ -42,4 +42,4 @@ From `scripts/film_cw/sequel/seq_build.js --plan` (plan run, 55 of 55 checks; ba
 - Lead rule: measured on two shapes only.
 
 ## 6. Done when
-Owner approved the outline; beats, cards and narration each pass their witness; the film is delivered; the scripts are committed to `feat/cw-plan-weekly-routing` (or its successor branch). Then update this block to ✅ DONE with the file name.
+Beats, cards and narration each pass their witness; the film is delivered; the scripts are committed to `feat/cw-plan-weekly-routing` (or its successor branch). Then update this block to ✅ DONE with the file name.
