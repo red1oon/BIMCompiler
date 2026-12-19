@@ -18,7 +18,8 @@ libero_reregister() {   # $1 = server.log line count before the start (for the c
   L2=$(wc -l < ~/idempiere-pilot/server.log); python3 "$O" "stop $B" "start $B" >/dev/null; sleep 15
   nb=$(tail -n +$L2 ~/idempiere-pilot/server.log | grep -c "No bundle context" || true); ok=$(tail -n +$L2 ~/idempiere-pilot/server.log | grep -c "MFG MODEL VALIDATOR IS NOW INITIALIZED" || true)
   cold=$(sed -n "${L},${L2}p" ~/idempiere-pilot/server.log | grep -c "No bundle context" || true)
-  if [ "$nb" = 0 ] && [ "$ok" -ge 1 ]; then echo "§SNAPSHOT libero validator RE-REGISTERED bundle=$B (before: $cold 'No bundle context')"; else echo "§SNAPSHOT libero validator FAIL bundle=$B no_ctx=$nb init=$ok"; fi; }
+  st=$(python3 "$O" "ss org.idempiere.mfg" | awk -v b="$B" '$1==b{print $2}')   # the INITIALIZED line is INFO: absent at TraceLevel WARNING, so it is reported, not required
+  if [ "$nb" = 0 ] && [ "$st" = ACTIVE ]; then echo "§SNAPSHOT libero validator RE-REGISTERED bundle=$B state=$st init_lines=$ok (before: $cold 'No bundle context')"; else echo "§SNAPSHOT libero validator FAIL bundle=$B state=$st no_ctx=$nb init_lines=$ok"; fi; }
 case "$1" in
  take) f="$DIR/${DB}_$(date +%Y%m%d_%H%M%S).dump"
    $PG pg_dump -U postgres -Fc "$DB" > "$f"; echo "§SNAPSHOT take $f bytes=$(stat -c%s "$f")"; verify "$f";;
