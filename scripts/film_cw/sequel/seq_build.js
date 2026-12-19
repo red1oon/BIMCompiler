@@ -509,6 +509,11 @@ const BDT = 322, BD = 127;
     say('§CW-SEQ-S13 MS 4d.v1 tasks=' + MS.tasks.length + ' piling=' + MS.tasks.filter((t) => t.phase === 'Piling').length + ' piles=' + MS.tasks.filter((t) => t.phase === 'Piling').reduce((a, t) => a + t.qty, 0) + ' base=' + MS.base + ' -> ' + OUTB + '_4d.json');
     globalThis.__msJudged = true; const pil = MS.tasks.filter((t) => t.phase === 'Piling'), msOk = MS.tasks.length === 4 * 49 && pil.reduce((a, t) => a + t.qty, 0) === 7575 && MS.tasks.every((t) => t.startDay >= 0 && t.finishDay > t.startDay && t.elements.length === 0);
     globalThis.__msOk = msOk; say('  §CW-SEQ-CHECK s14 master-schedule tasks=' + MS.tasks.length + '/196 piles=' + pil.reduce((a, t) => a + t.qty, 0) + '/7575 no-geometry=' + MS.tasks.every((t) => t.elements.length === 0) + ' ' + (msOk ? 'OK' : 'FAIL'));
+    // §14.2 SEPARATION (owner 2026-12-19: 4D schedule and 5D rates are JSON the page refers to, no geometry): the RATE PACK is a separate JSON in the viewer's shape
+    //   (viewer analysis_sidecar.js apply5DRates: RATES[cls] = {rate, unit, desc}), priced from the purchase price of each requisition line.
+    const RATEPACK = {}; REQ.forEach((x) => { if (!RATEPACK[x.v]) RATEPACK[x.v] = { rate: Number(x.pr), unit: 'EA', desc: x.v }; });
+    fs.writeFileSync(OUTB + '_rates.json', JSON.stringify(RATEPACK, null, 1));
+    say('§CW-SEQ-S13 MS rates pack ' + JSON.stringify(RATEPACK) + ' -> ' + OUTB + '_rates.json');
     say('§CW-SEQ-S13 MS 5d.v1 rows=' + MS.rows.length + ' ' + JSON.stringify(MS.rows.map((r) => [r.cls, r.count])) + ' -> ' + OUTB + '_5d.json');
     S13 = { NOTEREF, LOW, QW, VO, moAfter, mrpLeft, coBad, DRV1, DRV2: d2, PL0, PL1, REQ, NOTES, LOAD, crp1, crp2, mrpRun, LEAD, MATS, weeks, perWeek, perDay: PLAN_PER_DAY, rigs: PLAN_RIGS, plantF: PLANT_F, mobOnce: MOB_ONCE, award: AWARD, n, lastSat, d10, dAdd };
     } else {
