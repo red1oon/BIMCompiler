@@ -53,66 +53,71 @@ def still(tag, t, size, crop=None):
         _FC[k] = Image.frombytes('RGB', size, raw) if len(raw) == size[0] * size[1] * 3 else Image.new('RGB', size, BG)
     return _FC[k]
 def frames(tag, t0, t1, speed, size, crop=None):
-    """the take's own frames from wall time t0 to t1, played at `speed`, 24 fps, as PIL images"""
+    """the take's own frames from wall time t0 to t1, played at `speed`, 24 fps, as PIL images (a generator: a beat may be a minute long)"""
     T = take(tag); dur = t1 - t0; vf = [f'setpts=(PTS-STARTPTS)/{speed}', f'fps={FPS}'] + ([f'crop={crop[2] - crop[0]}:{crop[3] - crop[1]}:{crop[0]}:{crop[1]}'] if crop else []) + [f'scale={size[0]}:{size[1]}']
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{max(t0 - T["_T0"], 0):.3f}', '-t', f'{dur:.3f}', '-i', T['_mkv'], '-vf', ','.join(vf), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-    n = size[0] * size[1] * 3; out = []
+    n = size[0] * size[1] * 3
     while True:
         b = p.stdout.read(n)
         if len(b) < n: break
-        out.append(Image.frombytes('RGB', size, b))
-    p.wait(); return out
+        yield Image.frombytes('RGB', size, b)
+    p.stdout.close(); p.wait()
 def chip(d, xy, txt, col=OFFW, size=30, anchor='ra'):
     f = SANSB(size); b = d.textbbox(xy, txt, font=f, anchor=anchor); d.rounded_rectangle([b[0] - 14, b[1] - 9, b[2] + 14, b[3] + 9], 10, fill=(11, 15, 23, 230)); d.text(xy, txt, font=f, fill=col, anchor=anchor)
 CARDS = {os.path.basename(p)[:-4]: Image.open(p).convert('RGB') for p in glob.glob(os.path.join(W, 'cards', '*.png'))}
 def vdur(i): v = VI.get(str(i)); return v['dur'] if v else 0.0
 def fmt(s, **kw): return s.format(**kw, **{k: (f'{v:.1f}' if isinstance(v, float) else v) for k, v in F.items() if not isinstance(v, (list, dict, bool))})
 # ── a beat = a list of segments → frames; D = max(segments, voice) with the last frame held ──
-def seg_frames(b, i):
-    """returns (frames, keys, lead): every frame is the app region 1600x900 PIL image with its chips already drawn"""
-    out = []; keys = []; t = 0.0; speed_fit = []
-    segs = b['segs']
-    fixed = 0.0
+def seg_plan(b, i):
+    """plans the beat's segments without decoding a frame: each gets its exact frame count; returns (plan, keys, lead)"""
+    plan = []; keys = []; t = 0.0; segs = b['segs']; fixed = 0.0; lead = 0.6
     for s in segs:
         if s['type'] == 'clip' and s.get('speed') != 'fit': fixed += (mark(s['take'], s['to']) + s.get('o1', 0) - mark(s['take'], s['from']) - s.get('o0', 0)) / s.get('speed', 1.0)
         elif s['type'] == 'hold': fixed += s['dur']
-    lead = 0.6
-    if b.get('typed'):   # a typed run inside the beat: the take's own key stamps inside its clip; the voice starts after the last one
-        s0 = next(s for s in segs if s['type'] == 'clip'); a = mark(s0['take'], s0['from']) + s0.get('o0', 0); z = mark(s0['take'], s0['to']) + s0.get('o1', 0)
+    first_clip = next((x for x in segs if x['type'] == 'clip'), None)
     for s in segs:
         if s['type'] == 'clip':
             tag = s['take']; a = mark(tag, s['from']) + s.get('o0', 0); z = mark(tag, s['to']) + s.get('o1', 0); sp = s.get('speed', 1.0)
             if z <= a: raise SystemExit(f'§CLIP_EMPTY beat {b["id"]} {s}')
             if sp == 'fit':
-                need = max(b.get('min', 0), 0.6 + vdur(i) + 0.9) - fixed - sum(len(x) / FPS for x in [])
-                sp = max(1.0, (z - a) / max(need, 1.0)); sp = min(sp, b.get('maxspeed', 4.0))
-            fr = frames(tag, a, z, sp, (APP_W, APP_H), tuple(s['crop']) if s.get('crop') else None)
-            if b.get('typed') and s is next(x for x in segs if x['type'] == 'clip'):
+                need = max(b.get('min', 0), 0.6 + vdur(i) + 0.9) - fixed; sp = min(max(1.0, (z - a) / max(need, 1.0)), b.get('maxspeed', 4.0))
+            n = int(round((z - a) / sp * FPS)); lab = fmt(s['label']) if s.get('label') else None
+            if b.get('typed') and s is first_clip:
                 ks = [k for k in take(tag)['keys'] if a <= k['t'] <= z]; keys = [{'t': round(t + (k['t'] - a) / sp, 4), 'k': k['k']} for k in ks]
-            lab = fmt(s['label']) if s.get('label') else None
-            for j, im in enumerate(fr):
-                if lab or sp > 1.4:
-                    im = im.copy(); d = ImageDraw.Draw(im, 'RGBA'); chip(d, (APP_W - 20, 20), (lab + ('  ·  x%.0f' % sp if sp > 1.4 else '')) if lab else 'sped up x%.0f' % sp, AMBER, 26, 'ra')
-                out.append(im)
-            log(f'§CLIP beat={b["id"]} take={tag} {s["from"]}→{s["to"]} real={z - a:.2f}s speed=x{sp:.2f} film={t:.2f}-{t + len(fr) / FPS:.2f}s' + (f' label="{lab}"' if lab else '')); t += len(fr) / FPS
+            plan.append({'type': 'clip', 'tag': tag, 'a': a, 'z': z, 'sp': sp, 'n': n, 'lab': lab, 'crop': tuple(s['crop']) if s.get('crop') else None, 'from': s['from'], 'to': s['to'], 't': t})
+            log(f'§CLIP beat={b["id"]} take={tag} {s["from"]}→{s["to"]} real={z - a:.2f}s speed=x{sp:.2f} film={t:.2f}-{t + n / FPS:.2f}s' + (f' label="{lab}"' if lab else '')); t += n / FPS
         elif s['type'] == 'hold':
-            tag = s['take']; at = mark(tag, s['at']) + s.get('o', 0); im0 = still(tag, at, (APP_W, APP_H), tuple(s['crop']) if s.get('crop') else None); lab = fmt(s['label'])
-            n = int(round(s['dur'] * FPS)); im = im0.copy(); d = ImageDraw.Draw(im, 'RGBA'); chip(d, (APP_W // 2, APP_H - 70), lab, AMBER, 34, 'ma')
-            for j in range(n): out.append(im)
-            log(f'§HOLD beat={b["id"]} take={tag} at={s["at"]} dur={s["dur"]:.2f}s label="{lab}"'); t += n / FPS
+            tag = s['take']; at = mark(tag, s['at']) + s.get('o', 0); lab = fmt(s['label']); n = int(round(s['dur'] * FPS))
+            plan.append({'type': 'hold', 'tag': tag, 'at': at, 'n': n, 'lab': lab, 'crop': tuple(s['crop']) if s.get('crop') else None}); log(f'§HOLD beat={b["id"]} take={tag} at={s["at"]} dur={s["dur"]:.2f}s label="{lab}"'); t += n / FPS
         elif s['type'] == 'cut':   # the logged cut between two clips: the real seconds removed (a→b of the take) and why
             tag = s['take']; a = mark(tag, s['from']) + s.get('o0', 0); z = mark(tag, s['to']) + s.get('o1', 0)
+            if z <= a: log(f'§EDIT_CUT_EMPTY beat={b["id"]} {s["from"]}→{s["to"]}: nothing to remove ({z - a:.1f}s)'); continue
             EDITS.append({'beat': b['id'], 'take': tag, 'kind': s['kind'], 'from_mark': s['from'], 'to_mark': s['to'], 'cut_s': round(z - a, 1), 'caption': fmt(s['caption']), 'film_t': round(t, 2)})
             log(f'§EDIT_CUT beat={b["id"]} take={tag} kind={s["kind"]} cut={s["from"]}→{s["to"]} removed={z - a:.1f}s of real time; film_t={t:.2f}s caption="{fmt(s["caption"])}"')
-    return out, keys, lead
+    return plan, keys, lead
+def iter_plan(plan):
+    for p in plan:
+        if p['type'] == 'clip':
+            c = 0; last = None
+            for im in frames(p['tag'], p['a'], p['z'], p['sp'], (APP_W, APP_H), p['crop']):
+                if c >= p['n']: break
+                if p['lab'] or p['sp'] > 1.4:
+                    im = im.copy(); d = ImageDraw.Draw(im, 'RGBA'); chip(d, (APP_W - 20, 20), (p['lab'] + ('  ·  x%.0f' % p['sp'] if p['sp'] > 1.4 else '')) if p['lab'] else 'sped up x%.0f' % p['sp'], AMBER, 26, 'ra')
+                last = im; c += 1; yield im
+            while c < p['n'] and last is not None: c += 1; yield last
+        else:
+            im = still(p['tag'], p['at'], (APP_W, APP_H), p['crop']).copy(); d = ImageDraw.Draw(im, 'RGBA'); chip(d, (APP_W // 2, APP_H - 70), p['lab'], AMBER, 34, 'ma')
+            for _ in range(p['n']): yield im
 def beat_app(i, b):
-    fr, keys, lead = seg_frames(b, i); need = lead + vdur(i) + 0.9
+    plan, keys, lead = seg_plan(b, i); need = lead + vdur(i) + 0.9
     if keys: lead = max(lead, keys[-1]['t'] + 0.5); need = lead + vdur(i) + 0.9
-    D = max(len(fr) / FPS, need, b.get('min', 0)); n = int(round(D * FPS))
-    while len(fr) < n: fr.append(fr[-1])
+    tot = sum(p['n'] for p in plan); D = max(tot / FPS, need, b.get('min', 0)); n = int(round(D * FPS))
     def gen():
-        for im in fr[:n]:
-            f = Image.new('RGB', (VW, VH), BG); f.paste(im, (APP_X, APP_Y)); yield f
+        c = 0; last = None
+        for im in iter_plan(plan):
+            if c >= n: break
+            f = Image.new('RGB', (VW, VH), BG); f.paste(im, (APP_X, APP_Y)); last = f; c += 1; yield f
+        while c < n and last is not None: c += 1; yield last
     return n / FPS, gen, keys, lead
 def beat_card(i, b):
     C = CARDS[b['card']]; lead = b.get('lead', 0.6); D = max(b.get('min', 0), lead + vdur(i) + 0.8); n = int(round(D * FPS))
@@ -145,12 +150,13 @@ def beat_term(i, b):
     lead = t_ret + 0.45; D = max(lead + vd + 0.8, outs[-1][0] + 1.5 if outs else 0); keys = [{'t': round(x['t'] - T0, 4), 'k': x['k']} for x in ks]; n = int(round(D * FPS))
     log(f'§TERM_REPLAY beat={b["id"]} take={tag} typed {nk} chars (the take\'s own key stamps) return at {t_ret:.2f}s, output lines {len(outs)}, voice from {lead:.2f}s, D={D:.2f}s')
     PW = 1120; PH = 630; PX = (VW - PW) // 2; PY = 360
-    fr = frames(tag, T0 + take(tag)['_T0'] * 0 + (rec['t_type'] - 0.3), rec['t_type'] - 0.3 + D, 1.0, (PW, PH))
-    while len(fr) < n: fr.append(fr[-1])
+    fr_it = frames(tag, rec['t_type'] - 0.3, rec['t_type'] - 0.3 + D, 1.0, (PW, PH))
     def gen():
+        lastp = None
         for k in range(n):
+            lastp = next(fr_it, lastp)
             t = k / FPS; im = Image.new('RGB', (VW, VH), BG); m = sum(1 for x in kt if x <= t); o = [txt for (x, txt) in outs if x <= t] if t >= t_ret else []
-            draw_term(im, rec['shown'][:m], o, int(t * 2) % 2 == 0); im.paste(fr[min(k, len(fr) - 1)], (PX, PY)); d = ImageDraw.Draw(im, 'RGBA'); d.rectangle([PX - 1, PY - 1, PX + PW, PY + PH], outline=(60, 70, 90), width=2); yield im
+            draw_term(im, rec['shown'][:m], o, int(t * 2) % 2 == 0); im.paste(lastp, (PX, PY)) if lastp is not None else None; d = ImageDraw.Draw(im, 'RGBA'); d.rectangle([PX - 1, PY - 1, PX + PW, PY + PH], outline=(60, 70, 90), width=2); yield im
     return n / FPS, gen, keys, lead
 def encode(path, n, gen):
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{VW}x{VH}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', str(FPS), path], stdin=subprocess.PIPE)

@@ -62,14 +62,27 @@ BEATS = [
  {'id': '10_card1', 'kind': 'card', 'card': 'card1', 'ch': 'END', 'say': ['M: Built on open work.'], 'proof': 'the brief: card 1', 'min': 17.0, 'lead': 0.8, 'nosub': True},
  {'id': '11_card2', 'kind': 'card', 'card': 'card2', 'say': ["F: Interoperability is the licensed user's right, in the United States."], 'proof': 'the brief: card 2', 'min': 19.0, 'lead': 0.8, 'nosub': True},
 ]
-# CH 2 beats are appended by cues_c2() once take C2's marks are known (see below)
-def cues_c2():
-    L = []
-    def seg(frm, to, o0=0.0, o1=0.0, sp=1.0, **k): d = {'type': 'clip', 'take': 'C2', 'from': frm, 'to': to, 'o0': o0, 'o1': o1, 'speed': sp}; d.update(k); return d
-    L.append({'id': '12_open2', 'kind': 'app', 'typed': True, 'need': ['C2_OPEN'], 'say': [f"M: The second project, a Revit file, opened in the Modeller. The same progress bar: {dec(f('c2_open_s'))} seconds, recorded."], 'proof': 'take C2 §RVT_OPEN_CONVERT secs=',
-              'segs': [seg('o_b_open', 'o_picked', -0.4, 0.0, 'fit'), {'type': 'hold', 'take': 'C2', 'at': 'bar@o', 'o': 0.0, 'dur': 3.4, 'label': 'the progress bar  ·  read in {c2_open_s} s (recorded)  ·  the waiting is cut'},
-                       {'type': 'cut', 'take': 'C2', 'from': 'o_picked', 'to': 'o_ready', 'o0': 4.0, 'o1': -1.5, 'kind': 'open_wait', 'caption': 'project read in {c2_open_s} s'}, seg('o_ready', 'o_ready', -1.5, 3.0)]})
-    return L
+# ── CH 2 (take C2, the Modeller; the second project is NEVER named: counts only) ──
+def C(frm, to, o0=0.0, o1=0.0, sp=1.0, **k): d = {'type': 'clip', 'take': 'C2', 'from': frm, 'to': to, 'o0': o0, 'o1': o1, 'speed': sp}; d.update(k); return d
+def H(at, dur, label, o=0.0, **k): d = {'type': 'hold', 'take': 'C2', 'at': at, 'o': o, 'dur': dur, 'label': label}; d.update(k); return d
+def X(frm, to, o0, o1, kind, cap): return {'type': 'cut', 'take': 'C2', 'from': frm, 'to': to, 'o0': o0, 'o1': o1, 'kind': kind, 'caption': cap}
+BEATS_C2 = [
+ {'id': '12_open2', 'kind': 'app', 'typed': True, 'need': ['C2_OPEN'], 'say': [f"M: The second project, a Revit file, opened in the Modeller. The same progress bar: {dec(f('c2_open_s'))} seconds, recorded."], 'proof': 'take C2 §RVT_OPEN_CONVERT secs= (via=tab)',
+  'segs': [C('o_b_open', 'o_picked', -0.4, 0.0, 'fit'), C('o_picked', 'o_picked', 0.0, 3.0), H('bar:o_picked:o_converted', 3.4, 'the progress bar  ·  read in {c2_open_s} s (recorded)  ·  the waiting is cut'),
+           X('o_picked', 'o_converted', 3.0, -0.4, 'open_wait', 'project read in {c2_open_s} s'), C('o_converted', 'o_converted', -0.4, 1.5), X('o_converted', 'fit', 1.5, -0.8, 'verify_wait', 'the Modeller verifies the elements, not timed'), C('fit', 'fit', -0.8, 3.5)]},
+ {'id': '13_props', 'kind': 'app', 'need': ['C2_PROPS'], 'say': ["F: Its family and type names are in the Properties panel, with the element's Revit id."], 'proof': 'take C2 Properties panel (Revit block: element id, Mark, Comments, Type)', 'segs': [C('props', 'props_end', -0.6, 0.0, 1.0)]},
+ {'id': '14_find_before', 'kind': 'app', 'need': ['C2_FIND_BEFORE'], 'say': ["M: The Find panel before the walk. The walked items are not listed."], 'proof': 'take C2 outliner top level: no "Walked Fixtures" category (§TAKE_C2_FIND_BEFORE walked_fixtures_listed=None)', 'segs': [C('find_before', 'find_before_end', -0.8, 0.0, 1.0)]},
+ {'id': '15_walk', 'kind': 'app', 'need': ['C2_WALKED'], 'say': [f"F: The outliner's row for plumbing, in the model: fill the rooms that have none. {words(f('walk_placements'))} placements walked, {words(f('walk_dropped'))} dropped because their room already has one, {words(f('walk_kept'))} kept."], 'proof': 'take C2 §DW-UNFINISHED placements= dropped_fitted_room= kept=',
+  'segs': [C('walk_clicked', 'walk_clicked', -3.0, 5.0), X('walk_clicked', 'walk_done', 5.0, -3.0, 'walk_wait', 'the walk, not timed'), C('walk_done', 'walk_done', -3.0, 6.0, label='{walk_kept} walked rows kept')]},
+ {'id': '16_find_after', 'kind': 'app', 'need': ['C2_FIND_AFTER'], 'say': [f"M: Find again: Walked Fixtures is there now, {words(f('find_after_walked'))} items."], 'proof': 'take C2 outliner top level after the walk: Walked Fixtures (N)', 'segs': [C('find_after', 'find_after_end', -0.8, 0.0, 1.0)]},
+ {'id': '17_saveback', 'kind': 'app', 'need': ['C2_SAVEBACK'], 'say': [f"F: Save back to Revit. {words(f('sb_applied'))} are written into a copy of the file, copies of the family already in your file. {words(f('sb_listed'))} are listed with their reason, not written. {dec(f('sb_secs'))} seconds, recorded."],
+  'proof': 'take C2 result panel rows (applied / listed) + the instrument\'s §VAULT_APPLY secs=', 'segs': [C('export_menu', 'saveback_clicked', -0.8, 3.0, 'fit'), H('bar:saveback_clicked:saveback_done', 3.4, 'the progress bar  ·  written in {sb_secs} s (recorded)  ·  the waiting is cut'),
+           X('saveback_clicked', 'saveback_done', 3.0, -1.0, 'saveback_wait', 'Save back written in {sb_secs} s'), C('saveback_done', 'saveback_end', -1.0, 0.0, 1.0)]},
+ {'id': '18_reopen2', 'kind': 'app', 'typed': True, 'need': ['C2_REOPEN'], 'say': [f"M: A fresh page opens the saved copy: sanitary fixtures {words(f('c2_terminals_before'))}, now {words(f('c2_terminals_after'))}. The walked items are still there."], 'proof': 'take C2 reopened model: IfcSanitaryTerminal count before → after',
+  'segs': [C('r_b_open', 'r_picked', -0.4, 0.0, 'fit'), C('r_picked', 'r_picked', 0.0, 3.0), H('bar:r_picked:r_converted', 3.4, 'the progress bar  ·  read in {c2_reopen_s} s (recorded)  ·  the waiting is cut'), X('r_picked', 'r_converted', 3.0, -0.4, 'reopen_wait', 'copy read in {c2_reopen_s} s'),
+           C('r_converted', 'r_converted', -0.4, 1.5), X('r_converted', 'r_fit', 1.5, -0.8, 'verify_wait', 'the Modeller verifies the elements, not timed'), C('r_fit', 'reopen_end', -0.8, 0.0, 1.0, label='sanitary fixtures {c2_terminals_before} → {c2_terminals_after}')]},
+]
+k = next(i for i, b in enumerate(BEATS) if b['id'] == 'ch2') + 1; BEATS[k:k] = BEATS_C2
 cut = []
 for b in BEATS:
     b['pron'] = PRON; bad = [k for k in b.get('need', []) if VER.get(k) is not True and not (k == 'TERM')]
