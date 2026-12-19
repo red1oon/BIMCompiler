@@ -447,7 +447,7 @@ Each constraint was discovered in practice, not anticipated. Claude Code explore
 
 The BIM OOTB browser viewer and clash detection system depends on a stack that only became viable in 2025-2026. None of these components existed in production-ready form two years earlier.
 
-### Timeline of Key Dependencies (npm exact dates)
+### Timeline of Key Dependencies (npm / GitHub release dates)
 
 The packages existed for years. But **production stability** — the point where you can trust them with a 48K-element building on a phone — converged in a narrow window.
 
@@ -462,6 +462,9 @@ The packages existed for years. But **production stability** — the point where
 | **Web Share API** | Chrome 89 (Mar 2021) | Safari 15 | **Sep 2021** | File sharing (images + text) to WhatsApp/Telegram |
 | **Service Workers** | Chrome 40 (2015) | Safari + Chrome stable | **2023–2024** | Reliable offline PWA with WASM + DB caching |
 | **Claude Code** | | Anthropic CLI | **2025** | AI pair programming — domain expert + AI |
+| **rvt-rs** | repo 19 Apr 2026; v0.2.0 (23 Sep 2026) | v0.29.0 | **9 Dec 2026** | Open clean-room reader of Revit's native `.rvt` (Apache-2.0): a Revit file read to IFC inside a browser tab — no Revit, no Autodesk code |
+| **RvtIO** | v0.1.0 (**31 Oct 2026**) | v0.9.0 | **15 Dec 2026** | Open clean-room `.rvt` reader that also **writes** parameters (MIT, IOExtend). Our write engine from 16 Dec 2026; Revit 2026.1 opened a file it edited and the edited Marks read back on 17 Dec 2026 |
+| **NwcIO** | v0.1.1 (10 Nov 2026) | v0.21.0 | **14 Dec 2026** | Open reader of Navisworks `.nwc` / `.nwd` (MIT), same main author as RvtIO — the coordination layer (federated model, clash, Timeliner) |
 
 ### The Critical Convergence
 
@@ -470,6 +473,16 @@ Three things happened in the same narrow window:
 1. **sql.js v1.12.0** (29 Oct 2024) — fixed WASM memory stability for large databases. Without this, a 48K-element building would crash the browser tab.
 2. **web-ifc v0.0.57–0.0.72** (Aug 2024 – Oct 2025) — a burst of 16 releases that hardened IFC4 tessellation. The parser we built on (v0.0.72) was released the same month we started the project.
 3. **rtree-sql.js v1.7.0** (Jun 2022) — existed for 3 years but was obscure. Nobody had combined it with Three.js for BIM clash detection. The discovery was ours.
+
+### The Second Convergence — Native Revit Files (Dec 2026)
+
+The first convergence opened IFC in the browser. The second opened **Revit's own file format**, and it came even closer in time:
+
+1. **rvt-rs** (repo April 2026, v0.29.0 on 9 Dec 2026) — read a native `.rvt` to IFC with no Revit installed; we pinned v0.29.0 and run it in the tab and in a local helper.
+2. **RvtIO** — its first release (v0.1.0) is dated **31 Oct 2026**. The version we pinned (v0.9.0) was released on **15 Dec 2026, one day before we adopted it** as our write engine (16 Dec 2026). On **17 Dec 2026** Revit 2026.1 opened a file it had edited for us and the edited Marks read back: **47 days** from RvtIO's first release to a Revit-accepted write-back. For comparison, the IFC parser of the first convergence (web-ifc v0.0.72) was released in the same month the project started.
+3. **NwcIO** (10 Nov 2026, same main author) — the Navisworks side, read the same way.
+
+What this enabled: a licensed Revit user's own file read, edited and handed back as a `.rvt`, proven without Revit by two independent readers (rvt-rs and RvtIO) judging every write. The legal basis is interoperability (the RVT lane's decision 6). Credit for the format work is theirs. Our part is the change file, the control table that decides what may be written, the witnesses, and the writers for move / retype / delete built on RvtIO's public writer.
 
 ### The Discovery Chain — How AI Found What Google Could Not
 
