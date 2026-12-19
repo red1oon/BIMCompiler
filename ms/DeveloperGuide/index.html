@@ -2162,6 +2162,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#45-the-cockpit-which-seat-answers-which-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 The cockpit: which seat answers which question
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4012,6 +4023,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#45-the-cockpit-which-seat-answers-which-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 The cockpit: which seat answers which question
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5481,7 +5503,7 @@ generated database that holds, for every SQL statement in the code, which functi
 </table>
 <p><strong>1. Build it</strong> (about 10 seconds; do it again after a pull, the tool says <code>stale</code> when the code has moved):</p>
 <div class="highlight"><pre><span></span><code>cd ~/bim-ootb
-node scripts/gen_code_dict.js
+node devtools/code-facts/code-facts.js dict
 </code></pre></div>
 <p><strong>2. Ask in the terminal.</strong> <code>Query</code> is a read-only port of <code>org.compiere.model.Query</code>. The database takes the place of <code>ctx</code> and <code>trxName</code>, the rest
 is as you know it:</p>
@@ -5489,6 +5511,13 @@ is as you know it:</p>
 node devtools/code-facts/code-facts.js q &#39;new Query(&quot;CF_Table&quot;,&quot;Apps LIKE ?&quot;).setParameters(&quot;%,%&quot;).setOrderBy(&quot;Writers DESC&quot;).list()&#39;
 node devtools/code-facts/code-facts.js q &#39;new Query(&quot;CF_Module&quot;,&quot;App=?&quot;).setParameters(&quot;modeller&quot;).count()&#39;
 </code></pre></div>
+<p><strong>Saved questions.</strong> The questions you ask often have names. <code>code-facts q @</code> lists them:</p>
+<div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js q @writers element_transforms
+node devtools/code-facts/code-facts.js q @tables-of viewer/scene.js
+node devtools/code-facts/code-facts.js q @shared
+</code></pre></div>
+<p>The starter list is <code>devtools/code-facts/queries.json</code>. Put your own in <code>~/.config/code-facts/queries.json</code> (the same shape; your name wins): they
+are your saved reports, and they keep working with no assistant.</p>
 <p><code>Mode</code> is <code>R</code> (reads), <code>W</code> (writes) or <code>DDL</code> (creates or alters). <code>Certainty</code> says how sure a row is: <code>EXACT</code> means SQLite itself confirmed the
 tables of that statement; <code>PARTIAL</code> means confirmed with a run-time fragment left out; <code>DYNAMIC</code> means the table name is built while the program
 runs, so it is listed and not guessed; <code>UNKNOWN</code> means the statement could not be checked against any real database on this machine.
@@ -5499,7 +5528,7 @@ node devtools/code-facts/code-facts.js q &#39;new Query(&quot;AD_Window&quot;,&q
 </code></pre></div>
 <p><strong>4. Open it as windows in the ERP</strong> (on your own machine only; it refuses on a deployed site):</p>
 <ol>
-<li><code>node scripts/gen_code_dict.js --bundle</code> then <code>node scripts/dev.js</code> (the local server).</li>
+<li><code>node devtools/code-facts/code-facts.js dict --bundle</code> then <code>node scripts/dev.js</code> (the local server).</li>
 <li>Open the ERP on <code>localhost</code>, log in as <strong>System Administrator</strong> (only that role may install a plugin).</li>
 <li>Plugins pill, Install, paste <code>http://localhost:&lt;port&gt;/devtools/code-facts/code_dictionary.bundle.mjs</code>.</li>
 <li>Reload the page and log in with your usual role (a role's menu is built at login).</li>
@@ -5508,20 +5537,146 @@ node devtools/code-facts/code-facts.js q &#39;new Query(&quot;AD_Window&quot;,&q
 <strong>CF_Module</strong>: one record per file, with its functions and the tables it touches; Zoom on a table. A table used by more than one app is one record
 (<code>Apps</code> lists them), so you see where the viewer, the modeller and the ERP meet. Stop the bundle in the Plugins pill and windows and rows are gone.
 There is no window code for this: the bundle is a Ninja model, staged by the same engine that stages any Ninja module. All three apps are about
-32,000 rows and cost about 135 MB of page memory while the bundle is active; <code>--app viewer --bundle</code> makes a smaller one.</p>
+32,000 rows and cost about 135 MB of page memory while the bundle is active; <code>dict --app viewer --bundle</code> makes a smaller one.</p>
+<p><strong>In VS Code.</strong> With the Code Facts add-on (§4.1), point at a table name inside SQL: the hover says which apps use the table and how many places write
+and read it, and links the first writers. <strong>Shift+F12</strong> lists every reading and writing place. From the command palette: <em>Code Facts: Ask a saved
+question</em> (the list of <code>q @</code>; Enter on a row opens the place), <em>Who touches this table</em>, <em>Build the Code Dictionary</em>. It reads the same file as the
+terminal. After a pull, reinstall the add-on: <code>node devtools/vscode/pack.js --install</code>.</p>
 <p><strong>5. Query in the browser console</strong> (localhost only). ERP: run <em>Developer Tools (VS Code)</em> with <em>Load Query into the console</em> ticked, then type
 <code>new Query("C_Order","DocStatus=?").setParameters("CO").count()</code>: it asks the page's live database. Viewer or Modeller: use the bookmark in
 <code>devtools/code-facts/README.md</code>, then <code>Q = Query.on(APP.db)</code>.</p>
 <p><strong>6. The contract.</strong> <code>viewer/questions.json</code>, <code>modeller/questions.json</code> and <code>erp/questions.json</code> list, per table, the files allowed to write it.
 They were extracted from the code as it stood on 2026-12-19 and frozen. Check them with:</p>
-<div class="highlight"><pre><span></span><code>node scripts/tests/witness_table_contract.js
+<div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js contract
 </code></pre></div>
 <p>It fails when a file that is not on a table's line starts writing that table, or when a new table has no line, and it prints the line to add. That
 one-line edit is what a reviewer then sees. A table name built at run time is listed, not judged (the ERP's generic engine writes most tables
 that way, on purpose).</p>
-<p><strong>See it in two minutes:</strong> the film <em>When the AI stops, ask the code</em> (CH 0) walks these six steps on the real page.</p>
+<p><strong>See it in four minutes:</strong> the film <em>When the AI stops, ask the code</em> (CH 0) walks these steps slowly, on the real page and in the real VS Code.</p>
 <p><strong>What it cannot see.</strong> SQL put together from pieces while the program runs; writes that never pass through SQL (geometry buffers, the shared
 object's fields: for those use <em>Find All References</em> of §4.1). The numbers behind this section: <code>prompts/CODE_ARCHITECTURE_DESIGN.md</code> PART G.</p>
+<hr />
+<h3 id="45-the-cockpit-which-seat-answers-which-question">4.5 The cockpit: which seat answers which question<a class="headerlink" href="#45-the-cockpit-which-seat-answers-which-question" title="Permanent link">&para;</a></h3>
+<p>There are four seats. Learn which question belongs to which, and the rest is one line each.</p>
+<table>
+<thead>
+<tr>
+<th>Seat</th>
+<th>What it is</th>
+<th>Who it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Product command line</strong></td>
+<td><code>bim</code>, <code>mis</code>, <code>erp</code> and their <code>red1</code> help, inside the apps and in a terminal</td>
+<td>anyone running the business or the model</td>
+</tr>
+<tr>
+<td><strong>Developer terminal</strong></td>
+<td><code>node devtools/code-facts/code-facts.js &lt;verb&gt;</code> (<code>help</code> lists the verbs in four groups)</td>
+<td>a developer, with no editor and no assistant needed</td>
+</tr>
+<tr>
+<td><strong>VS Code</strong></td>
+<td>the Code Facts add-on: hover, F12, Find All References, Run &amp; Ship, the Bump button (§4.1)</td>
+<td>a developer reading a file</td>
+</tr>
+<tr>
+<td><strong>The browser on localhost</strong></td>
+<td>the <em>Developer Tools (VS Code)</em> process, the code-layer hover, the Code Dictionary windows (§4.3, §4.4)</td>
+<td>a developer looking at a live page</td>
+</tr>
+</tbody>
+</table>
+<p>Only the first seat reaches users. The other three are developer tools: free software like the rest (MIT), run on your own machine, and never
+loaded by a deployed page.</p>
+<table>
+<thead>
+<tr>
+<th>I want to know…</th>
+<th>Seat</th>
+<th>The one line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>who writes (or reads) this table</td>
+<td>terminal</td>
+<td><code>code-facts q @writers &lt;table&gt;</code> · <code>q @readers &lt;table&gt;</code></td>
+</tr>
+<tr>
+<td>what tables this file touches</td>
+<td>terminal</td>
+<td><code>code-facts q @tables-of &lt;file&gt;</code></td>
+</tr>
+<tr>
+<td>where the three apps meet</td>
+<td>terminal</td>
+<td><code>code-facts q @shared</code></td>
+</tr>
+<tr>
+<td>the same, while reading the code</td>
+<td>VS Code</td>
+<td>hover a table name inside SQL · Shift+F12 · <em>Code Facts: Ask a saved question</em></td>
+</tr>
+<tr>
+<td>the same, as windows with Zoom</td>
+<td>browser</td>
+<td><code>code-facts dict --bundle</code>, then install it from the Plugins pill (§4.4)</td>
+</tr>
+<tr>
+<td>where a field of the shared object is written</td>
+<td>VS Code / terminal</td>
+<td>hover or F12 on it · <code>code-facts where &lt;field&gt;</code></td>
+</tr>
+<tr>
+<td>what a <code>§TAG</code> means and its last value</td>
+<td>VS Code / terminal</td>
+<td>hover on it · <code>code-facts tag &lt;§TAG&gt;</code> · <code>code-facts last &lt;file&gt;</code></td>
+</tr>
+<tr>
+<td>everything known about one file</td>
+<td>VS Code / terminal</td>
+<td><em>Context for this file</em> · <code>code-facts context &lt;file&gt;</code></td>
+</tr>
+<tr>
+<td>which code is behind this field on the page</td>
+<td>browser</td>
+<td><em>Developer Tools (VS Code)</em>, hover the field, press 1-9</td>
+</tr>
+<tr>
+<td>is my change safe to ship</td>
+<td>terminal / VS Code</td>
+<td><code>code-facts check</code> · <code>code-facts cost</code> · the Bump button</td>
+</tr>
+<tr>
+<td>did I add a writer nobody declared</td>
+<td>terminal</td>
+<td><code>code-facts contract</code></td>
+</tr>
+<tr>
+<td>what changed this record, and who</td>
+<td>terminal</td>
+<td><code>code-facts story &lt;journal&gt; --record &lt;table&gt;:&lt;id&gt;</code></td>
+</tr>
+<tr>
+<td>is this database healthy</td>
+<td>terminal</td>
+<td><code>code-facts doctor &lt;file.db&gt;</code></td>
+</tr>
+<tr>
+<td>a question on a building or the ERP data</td>
+<td>terminal / browser console</td>
+<td><code>code-facts q '&lt;Query&gt;' --db &lt;file&gt;</code> · <code>new Query(…)</code> in the console</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How the names relate.</strong> <em>Code Facts</em> is the tool (the add-on and the terminal command). The <em>Code Dictionary</em> is one of its data sets, the SQL
+of the three apps as tables. <em>Developer Tools (VS Code)</em> is the ERP process that brings Code Facts into a running page. The <em>SQL Doctor</em> looks at
+business data, not at code.</p>
+<p><strong>To practise:</strong> <code>code-facts help</code>, then <code>code-facts q @</code>, then one line from the table above each day. Nothing here writes anything except
+<code>bump --write</code> and <code>dict --declare</code>.</p>
 <hr />
 <h2 id="5-changing-things">5. Changing things<a class="headerlink" href="#5-changing-things" title="Permanent link">&para;</a></h2>
 <h3 id="51-any-edit-to-a-file-the-browser-loads">5.1 Any edit to a file the browser loads<a class="headerlink" href="#51-any-edit-to-a-file-the-browser-loads" title="Permanent link">&para;</a></h3>
