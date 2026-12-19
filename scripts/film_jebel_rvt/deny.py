@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # ⚠ DO NOT REMOVE — film "Revit Reusability CH 0" (bim-compiler prompts/FILM_JEBEL_RVT_TOUR.md): builds the PRIVATE deny-list for W-FILM-JEBEL-PRIVACY (the OCR check of the final cut).
-# Words that must NEVER appear on screen or in a committed file: "JKR", the place / location words of the project info of every .rvt this film opens, the second project's (private team file) stem, project info
+# Words that must NEVER appear on screen or in a committed file: "the agency initials", the place / location words of the project info of every .rvt this film opens, the second project's (private team file) stem, project info
 # and project name, its DB's project names; the word "Jebel" is kept off the film too (a place name; the owner's code name for the brief only). The Jebel file names (PJAM ...) are ALLOWED (owner).
 # Output: ~/.cache/film_jebel_rvt/deny.txt (NEVER in git). Prints COUNTS only. usage: python3 -I deny.py   Read the output.
 import json, os, re, sqlite3, subprocess, glob

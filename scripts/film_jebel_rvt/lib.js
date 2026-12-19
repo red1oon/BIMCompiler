@@ -16,7 +16,8 @@ function serve(OO, port, extra) {
   return new Promise(r => srv.listen(port || 0, '127.0.0.1', () => r({ srv, port: srv.address().port, close: () => new Promise(z => { srv.close(z); socks.forEach(k => k.destroy()); }) })));
 }
 async function startX() {
-  const env = Object.assign({}, process.env, { DISPLAY: DISP }); delete env.DBUS_SESSION_BUS_ADDRESS; delete env.WAYLAND_DISPLAY;
+  const env = Object.assign({}, process.env, { DISPLAY: DISP, XDG_CONFIG_HOME: '/tmp/film_xdg/config', XDG_DATA_HOME: '/tmp/film_xdg/data', XDG_CACHE_HOME: '/tmp/film_xdg/cache' }); delete env.DBUS_SESSION_BUS_ADDRESS; delete env.WAYLAND_DISPLAY;   // a private GTK / XDG home: the file dialogs show no bookmark of the owner's, no recent file
+  fs.mkdirSync('/tmp/film_xdg/config/gtk-3.0', { recursive: true }); fs.mkdirSync('/tmp/film_xdg/data', { recursive: true }); fs.mkdirSync('/tmp/film_xdg/cache', { recursive: true });
   const x = cp.spawn('Xvfb', [DISP, '-screen', '0', VW + 'x' + VH + 'x24', '-nolisten', 'tcp'], { stdio: 'ignore' });
   for (let i = 0; i < 50 && !fs.existsSync('/tmp/.X11-unix/X' + DISP.slice(1)); i++) await sleep(100);
   const wm = cp.spawn('openbox', [], { env, stdio: 'ignore' }); await sleep(800);

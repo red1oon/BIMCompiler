@@ -19,6 +19,7 @@ if c1:
     cn = res.get('counts') or {}; F.update(scene_elements=cn.get('elements'), rooms=cn.get('rooms'), rooms_named=cn.get('rooms_named'), saved_rows=cn.get('saved_rows'), models=cn.get('buildings'))
     V['SCENE'] = len(opens) == 3 and (cn.get('elements') or 0) > 0 and cn.get('buildings') == 3; V['ROOMS'] = (cn.get('rooms_named') or 0) > 0 and cn.get('rooms') == cn.get('rooms_named'); V['SAVED_PARAMS'] = (cn.get('saved_rows') or 0) > 0
     sv = res.get('save') or ''; F['save_ms'] = num(r'ms=(\d+)', sv, 1, int); F['db_bytes'] = num(r'bytes=(\d+)', sv, 1, int); F['db_mb'] = round(F['db_bytes'] / 1048576, 1) if F['db_bytes'] else None; V['SAVE'] = F['save_ms'] is not None and F['db_bytes'] is not None
+    F['save_label'] = (f"{F['save_ms'] / 1000:.1f} s" if F['save_ms'] >= 10000 else f"{F['save_ms']} ms") if F['save_ms'] is not None else None
     rl = res.get('reopen') or ''; F['reopen_s'] = num(r'secs=([\d.]+)', rl); F['reopen_elements'] = num(r'elements=(\d+)', rl, 1, int); af = res.get('after') or {}
     V['REOPEN'] = F['reopen_s'] is not None; V['SAME_MODEL'] = bool(cn) and bool(af) and cn == af and F['reopen_elements'] == cn.get('elements'); F['same_counts'] = V['SAME_MODEL']
     V['BAR_SEEN'] = all(any(m['name'] == 'bar' and m['t'] >= next(x['t'] for x in c1['marks'] if x['name'] == f'o{k}_picked') for m in c1['marks']) for k in range(1, len(opens) + 1)) and bool(opens)

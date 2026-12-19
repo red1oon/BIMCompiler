@@ -19,11 +19,12 @@ fs.mkdirSync(OUT, { recursive: true });
   await pg.evaluateOnNewDocument(h => { try { localStorage.setItem('bimootb_rvt_affirm_v1', JSON.stringify({ v: 1, textHash: h, at: 'film' })); } catch (e) { } }, AFF);
 
   // PRIVACY REDACTION (owner: the second project's ids never show; counts only). A DOM text pass over the panels that print ids: ElementIds (6-7 digit runs), GlobalIds (20-22 character tokens), the outliner's truncated GlobalId labels (token + …) become bullets. The data and the handlers are untouched; the film shows "•••••••" where an id would be.
-  await pg.evaluateOnNewDocument(() => { const RN = /\b\d{6,7}\b/g, RG = /\b[0-9A-Za-z_$]{20,22}\b/g, RT = /\b[0-9A-Za-z_$]{8,14}…/g, SEL = '#rvt-handback, #pp-panel, #bo-tree, #bo-foot';
+  await pg.evaluateOnNewDocument(() => { const RN = /\b\d{6,7}\b/g, RG = /\b[0-9A-Za-z_$]{20,22}\$*/g, RT = /\b[0-9A-Za-z_$]{8,14}…/g, SEL = '#rvt-handback, #pp-panel, #bo-tree, #bo-foot';
     const mask = s => s.replace(RN, m => '•'.repeat(m.length)).replace(RG, m => (/\d/.test(m) && /[A-Za-z]/.test(m)) ? '•'.repeat(m.length) : m).replace(RT, m => '•'.repeat(m.length - 1) + '…');
-    const walk = root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.nodeValue; if (!t || t.length < 6) continue; const u = mask(t); if (u !== t) n.nodeValue = u; } };
-    let pend = false; const run = () => { pend = false; try { document.querySelectorAll(SEL).forEach(walk); window.__redactN = (window.__redactN || 0) + 1; } catch (e) { } };
-    const start = () => { new MutationObserver(() => { if (!pend) { pend = true; setTimeout(run, 120); } }).observe(document.documentElement, { subtree: true, childList: true, characterData: true }); run(); };
+    const fix = n => { const t = n.nodeValue; if (!t || t.length < 6) return; const u = mask(t); if (u !== t) n.nodeValue = u; };
+    const walk = root => { if (root.nodeType === 3) { if (root.parentElement && root.parentElement.closest(SEL)) fix(root); return; } if (root.nodeType !== 1) return; if (!root.closest(SEL) && !root.querySelector(SEL)) return; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (n.parentElement && n.parentElement.closest(SEL)) fix(n); };
+    // SYNCHRONOUS: a MutationObserver callback runs as a microtask, before the next paint — no frame shows an id (a timer-based pass ran seconds late on a busy page: measured)
+    const start = () => { new MutationObserver(recs => { for (const r of recs) { if (r.type === 'characterData') { if (r.target.parentElement && r.target.parentElement.closest(SEL)) fix(r.target); } else r.addedNodes.forEach(walk); } }).observe(document.documentElement, { subtree: true, childList: true, characterData: true }); document.querySelectorAll(SEL).forEach(walk); };
     if (document.documentElement) start(); else document.addEventListener('DOMContentLoaded', start); });
   const res = {}; let inst = null;
   if (!process.env.INST_RUNNING) { const lg = fs.openSync(path.join(OUT, 'vault.log'), 'w'); inst = cp.spawn('./rvt-vault', ['--rvtio-nonet', INST + '/rvtio_nonet.sh', '--rvtmove', INST + '/move/rvtmove', '--rvtclone', INST + '/clone/RvtIO.RootProbe'], { cwd: INST, env: Object.assign({}, process.env, { DOTNET_ROOT: HOME + '/.dotnet' }), stdio: ['ignore', lg, lg], detached: true }); await sleep(2000); }
@@ -40,7 +41,7 @@ fs.mkdirSync(OUT, { recursive: true });
   const openLocal = async (label, file) => {
     const mm = R.slog.length; await idle(); await R.clickEl('#b-open', 900); R.mark(label + '_b_open'); await waitVisible('#m-open-panel .mo-row[data-key="__local"]', 15e3); await sleep(1200);
     await idle(); await R.clickEl('#m-open-panel .mo-row[data-key="__local"]', 800); R.mark(label + '_local_clicked');
-    if (!(await L.chooserPick(R, X, file, { label, title: '^(Open|Select|Warning)', dwell: 3000 }))) throw new Error('no chooser ' + label);
+    if (!(await L.chooserPick(R, X, path.basename(file), { label, title: '^(Open|Select|Warning)', dwell: 3000 }))) throw new Error('no chooser ' + label);
     R.mark(label + '_picked'); const t0 = Date.now(); R.waitLine(/§RVT_OPEN_CONVERT|§RVT_OPEN_FAIL/, mm, 1500e3).then(l => R.mark(label + '_converted', { line: l }));
     await pg.waitForFunction(() => window.__rvtSource && window.__arcFidByGuid && Object.keys(window.__arcFidByGuid).length > 0, { timeout: 1500e3, polling: 1000 }); await sleep(2500);
     const conv = R.slog.slice(mm).find(l => /§RVT_OPEN_CONVERT/.test(l)) || null; R.mark(label + '_ready', { line: conv, wall_s: (Date.now() - t0) / 1e3 }); return conv;

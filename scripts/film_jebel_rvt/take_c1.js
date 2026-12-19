@@ -58,7 +58,7 @@ fs.mkdirSync(OUT, { recursive: true });
       if (k === 0) { if (!(await visible('#pill-open'))) { await R.clickEl('#mobile-trigger', 900); await waitVisible('#pill-open', 10e3); await sleep(800); } await R.clickEl('#pill-open', 800); }
       else { await idle(); await R.chord('o'); }   // Ctrl+O = Open Building: the real key (a click on a loaded scene reached the page with its gesture expired)
       R.mark('o' + n + '_open_clicked');
-      if (!(await L.chooserPick(R, X, f, { label: 'o' + n, title: '^(Open|Select|Warning)', dwell: 3000 }))) throw new Error('no chooser for file ' + n);
+      if (!(await L.chooserPick(R, X, path.basename(f), { label: 'o' + n, title: '^(Open|Select|Warning)', dwell: 3000 }))) throw new Error('no chooser for file ' + n);
       R.mark('o' + n + '_picked', o);
       if (k > 0) { if (!(await waitVisible('#merge-btn', 60e3))) throw new Error('no merge dialog for file ' + n); R.mark('o' + n + '_merge_dialog'); await sleep(3500); await R.clickEl('#merge-btn', 700); R.mark('o' + n + '_merge_clicked'); }
       const conv = await R.waitLine(/§RVT_OPEN_CONVERT|§RVT_OPEN_FAIL/, mm, 1500e3); R.mark('o' + n + '_converted', { line: conv }); o.conv = conv;
@@ -86,13 +86,14 @@ fs.mkdirSync(OUT, { recursive: true });
     // beat 6: Export ▸ Building (.db) (the native Save As, the name typed) → a FRESH page → Open → that .db. The bar of the reopen = the status line's n / N (%) readout.
     if (!process.env.NO_SAVE) {
       await pg.keyboard.press('Escape'); await sleep(500);
+      const lost = await pg.evaluate(() => { const e = Array.from(document.querySelectorAll('div,span')).find(x => /3D view lost/.test(x.innerText || '') && x.children.length < 3 && x.getBoundingClientRect().width > 100); if (!e) return false; e.click(); return true; }).catch(() => false); console.log('§TAKE_C1_CTXLOST banner_seen=' + lost); if (lost) { await sleep(5000); for (let i = 0; i < 240 && !(await ready()); i++) await sleep(500); }
       const mmS = R.slog.length; await idle(); await R.chord('s'); R.mark('save_clicked');   // Ctrl+S = Save Building → the native Save As
-      if (!(await L.chooserPick(R, X, SAVE_TYPED, { label: 'save', title: '^(Save|Select|Warning)', save: true, dwell: 2500 }))) throw new Error('no Save As dialog');
+      if (!(await L.chooserPick(R, X, path.basename(SAVE_TYPED), { label: 'save', title: '^(Save|Select|Warning)', save: true, dwell: 2500 }))) throw new Error('no Save As dialog');
       res.save = await R.waitLine(/§SAVE_DONE/, mmS, 300e3); R.mark('save_done', { line: res.save }); console.log('§TAKE_C1_SAVE ' + (res.save || 'NO §SAVE_DONE').replace(/name=\S+/, 'name=…')); await sleep(5000); R.mark('save_end');
       // a FRESH page: the Blank Viewer again, then Open → the saved file
       await pg.goto(base + '/viewer/viewer.html?blank=1&ghost=1', { waitUntil: 'domcontentloaded', timeout: 120e3 }); await pg.waitForFunction(() => window.APP && typeof window.APP.openModelDb === 'function', { timeout: 120e3 }); await sleep(3500); R.mark('reopen_blank');
       const mmR = R.slog.length; await R.clickEl('#mobile-trigger', 900); await waitVisible('#pill-open', 10e3); await sleep(800); await idle(); await R.clickEl('#pill-open', 800); R.mark('reopen_open_clicked');
-      if (!(await L.chooserPick(R, X, SAVE_AS, { label: 'reopen', title: '^(Open|Select|Warning)', dwell: 3000 }))) throw new Error('no chooser for the reopen');
+      if (!(await L.chooserPick(R, X, path.basename(SAVE_AS), { label: 'reopen', title: '^(Open|Select|Warning)', dwell: 3000 }))) throw new Error('no chooser for the reopen');
       R.mark('reopen_picked'); res.reopen = await R.waitLine(/§DB_REOPEN/, mmR, 900e3); R.mark('reopen_line', { line: res.reopen });
       for (let i = 0; i < 1200 && !(await ready()); i++) await sleep(500); R.mark('reopen_ready'); await sleep(4000);
       res.after = { elements: (await q('SELECT COUNT(*) FROM elements_meta') || [[0]])[0][0], rooms: (await q('SELECT COUNT(*) FROM ifc_spaces') || [[0]])[0][0], rooms_named: (await q("SELECT COUNT(*) FROM ifc_spaces WHERE COALESCE(long_name,'')<>''") || [[0]])[0][0], saved_rows: (await q("SELECT COUNT(*) FROM element_psets WHERE pset LIKE 'RvtSavedPar%'") || [[0]])[0][0], buildings: (await q('SELECT COUNT(DISTINCT building) FROM elements_meta') || [[0]])[0][0] };

@@ -3,7 +3,7 @@
 # letter-spaced kicker over a large off-white title and a grey sub-line, DejaVu Sans; nothing in the bottom band of a voiced card = the subtitle band). Cards: cover CH 0 · chapter CH 1 · chapter CH 2 ·
 # CARD 1 "Built on open work" (a TABLE: prior art + credentials, numbers from figures.json = this build's own logs) · CARD 2 "Interoperability is the licensed user's right (United States)" (a TABLE: the deployed
 # Modeller guide's legal-basis rows, shortened, never reworded beyond it). Each text is measured: §CARD_OVERFLOW / §DIAG_TEXT_OVERLAP / a table taller than its card are FAILs (the house card check).
-# PRIVACY: no place name, no file name of the second project, no JKR on any card. usage: python3 cards.py <work dir> -> <work>/cards/*.png ; read the §CARD lines.
+# PRIVACY: no place name, no file name of the second project, no agency initials on any card. usage: python3 cards.py <work dir> -> <work>/cards/*.png ; read the §CARD lines.
 import sys, os, json
 from PIL import Image, ImageDraw, ImageFont
 VW, VH = 1920, 1080
