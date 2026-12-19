@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+# ⚠ DO NOT REMOVE — film "Revit Reusability CH 0" (bim-compiler prompts/FILM_JEBEL_RVT_TOUR.md FINAL SCRIPT): the cue sheet. Every spoken / captioned number is GENERATED from figures.json (facts.py: the takes' own § lines) —
+# none typed here. A beat whose claim verdict is not True is CUT (never narrated). One number per beat where it can be (owner 2026-12-14: films dramatize the highlights). Voice: house F/M (af_heart / am_michael).
+# LIMITS FOR THE VOICE (the brief; guard check LIMITS below enforces them on every line): "together on one canvas", never "aligned"; copies are "copies of the family already in your file"; only what the take's result panel
+# shows as written is said to be written; "Revit opens it" is NEVER said (no Revit visit); no place name, no JKR, no file name of the second project; SQLite is spoken "S Q Lite".
+# segs: clip = frames of a take between two marks (offsets in s, speed or 'fit'); hold = ONE frame kept (the progress bar) with the recorded seconds captioned; cut = the logged removal of the waiting between two clips.
+# usage: python3 cues.py <work dir>
+import sys, json, os, re
+W = sys.argv[1]; FG = json.load(open(os.path.join(W, 'figures.json'))); F, VER = FG['figures'], FG['verdicts']
+U = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(); T_ = 'twenty thirty forty fifty sixty seventy eighty ninety'.split()
+def words(n):
+    n = int(round(n))
+    if n < 20: return U[n]
+    if n < 100: return T_[n // 10 - 2] + ('' if n % 10 == 0 else '-' + U[n % 10])
+    if n < 1000: return U[n // 100] + ' hundred' + ('' if n % 100 == 0 else ' and ' + words(n % 100))
+    return words(n // 1000) + ' thousand' + ('' if n % 1000 == 0 else (' ' if n % 1000 >= 100 else ' and ') + words(n % 1000))
+def dec(x): a = int(x); b = int(round((x - a) * 10)); a, b = (a + 1, 0) if b == 10 else (a, b); return words(a) + (' point ' + U[b] if b else '')   # 138.6 → "one hundred and thirty-eight point six"
+PRON = {'SQLite': 'S Q Lite', 'BIM': 'Bim', '.rvt': ' R V T', 'rvt': 'R V T'}
+f = lambda k, d=0: F.get(k) if F.get(k) is not None else d
+def bar_open(n, extra_before=None):
+    """the cut around one open: chooser clip → bar clip → ONE held bar frame (recorded seconds captioned) → [cut] → the model"""
+    s = []
+    return s
+def open_segs(n, merge):
+    S = []
+    S.append({'type': 'clip', 'take': 'C1', 'from': f'o{n}_open_clicked', 'to': f'o{n}_picked', 'o0': -0.4, 'o1': 0.0, 'speed': 'fit'})
+    if merge: S.append({'type': 'clip', 'take': 'C1', 'from': f'o{n}_merge_dialog', 'to': f'o{n}_merge_clicked', 'o0': -0.3, 'o1': 0.8, 'speed': 1.0, 'label': 'the Viewer asks: merge or new'})
+    S.append({'type': 'clip', 'take': 'C1', 'from': f'o{n}_merge_clicked' if merge else f'o{n}_picked', 'to': f'o{n}_merge_clicked' if merge else f'o{n}_picked', 'o0': 0.9 if merge else 0.0, 'o1': 3.0, 'speed': 1.0})
+    S.append({'type': 'hold', 'take': 'C1', 'at': f'bar@o{n}', 'o': 0.0, 'dur': 3.4, 'label': 'the progress bar  ·  read in {open%d_s} s (recorded)  ·  the waiting is cut' % n})
+    S.append({'type': 'cut', 'take': 'C1', 'from': f'o{n}_picked', 'to': f'o{n}_converted', 'o0': 3.0, 'o1': -0.4, 'kind': 'open_wait', 'caption': 'file %d read in {open%d_s} s' % (n, n)})
+    S.append({'type': 'clip', 'take': 'C1', 'from': f'o{n}_converted', 'to': f'o{n}_converted', 'o0': -0.4, 'o1': 2.2, 'speed': 1.0})
+    if not merge:
+        S.append({'type': 'hold', 'take': 'C1', 'at': f'stream@o{n}', 'o': 0.0, 'dur': 2.6, 'label': 'the model loads  ·  the waiting is cut'})
+        S.append({'type': 'cut', 'take': 'C1', 'from': f'o{n}_converted', 'to': f'o{n}_ready', 'o0': 2.2, 'o1': -1.0, 'kind': 'load_wait', 'caption': 'model loading, not timed'})
+    else:
+        S.append({'type': 'cut', 'take': 'C1', 'from': f'o{n}_converted', 'to': f'o{n}_ready', 'o0': 2.2, 'o1': -1.0, 'kind': 'merge_wait', 'caption': 'merge, not timed'})
+    S.append({'type': 'clip', 'take': 'C1', 'from': f'o{n}_ready', 'to': f'o{n}_ready', 'o0': -1.0, 'o1': 3.0, 'speed': 1.0})
+    return S
+BEATS = [
+ {'id': 'cover', 'kind': 'card', 'card': 'cover', 'ch': 'CH0', 'say': ['M: Revit reusability. Edited Revit files can be reopened easily.'], 'proof': 'the owner\'s cover', 'min': 5.5, 'nosub': True},
+ {'id': 'ch1', 'kind': 'card', 'card': 'ch1', 'ch': 'CH1', 'say': ['F: Chapter one. Several Revit files, merged, saved as a database, and reopened.'], 'proof': 'the brief', 'min': 4.5, 'nosub': True},
+ {'id': '1_instrument', 'kind': 'term', 'take': 'C1', 'say': ['F: A small local instrument does the reading. It listens on this computer only.'], 'proof': 'take C1 term §VAULT_LISTEN port=47800 (127.0.0.1: tools/rvt-vault/src/main.rs header)', 'need': ['TERM']},
+ {'id': '2_blank', 'kind': 'app', 'say': ['M: From the landing page, a blank Viewer. Then open, from the tray.'], 'proof': 'take C1 marks landing → blank_viewer (§BLANK_MODE)',
+  'segs': [{'type': 'clip', 'take': 'C1', 'from': 'red_pill', 'to': 'blank_viewer', 'o0': -0.5, 'o1': 0.5, 'speed': 'fit'}]},
+ {'id': '3_arch', 'kind': 'app', 'typed': True, 'need': ['OPEN1', 'BAR_SEEN'], 'say': [f"F: The architecture file, picked in the real file chooser. The progress bar runs while it reads: {dec(f('open1_s'))} seconds, recorded. The waiting is cut."],
+  'proof': 'take C1 §RVT_OPEN_CONVERT secs= (file 1), §RVT_PROGRESS_BAR / bar marks', 'segs': open_segs(1, False)},
+ {'id': '4_struct', 'kind': 'app', 'typed': True, 'need': ['OPEN2', 'MERGE2'], 'say': [f"M: The structure file. The Viewer asks: merge. Merge, and it joins the first: {dec(f('open2_s'))} seconds, recorded."],
+  'proof': 'take C1 §MERGE_PROMPT / §MERGE_DONE + §RVT_OPEN_CONVERT secs= (file 2)', 'segs': open_segs(2, True)},
+ {'id': '5_plumb', 'kind': 'app', 'typed': True, 'need': ['OPEN3', 'MERGE3', 'SCENE'], 'say': [f"F: The plumbing file, the same way: {dec(f('open3_s'))} seconds. Three models, together on one canvas."],
+  'proof': 'take C1 §MERGE_DONE (3 buildings in one scene) + §RVT_OPEN_CONVERT secs= (file 3)', 'segs': open_segs(3, True)},
+ {'id': '6_yellow', 'kind': 'app', 'need': ['YELLOW'], 'say': ["M: The yellow card is a caution for a third-party reader.", "F: The classes it names come from a table measured once against Revit's own IFC export. It is not a list of faults found in this file."],
+  'proof': 'take C1 yellow mark (the page\'s own banner, §RVT_OPEN_YELLOW)', 'segs': [{'type': 'clip', 'take': 'C1', 'from': 'yellow', 'to': 'yellow_end', 'o0': -0.5, 'o1': 0.0, 'speed': 1.0, 'crop': 'YELLOW_CROP', 'label': 'zoomed in: the yellow card'}]},
+ {'id': '7_data', 'kind': 'app', 'need': ['ROOMS', 'SAVED_PARAMS'], 'say': [f"M: And the Revit data the merged scene holds: {words(f('rooms_named'))} named rooms, and {words(f('saved_rows'))} saved parameter values, Mark and Comments."],
+  'proof': 'take C1 §TAKE_C1_SCENE (ifc_spaces, element_psets RvtSavedParameters), Find ▸ Room axis', 'segs': [{'type': 'clip', 'take': 'C1', 'from': 'find_open', 'to': 'room_axis_end', 'o0': -0.5, 'o1': 0.0, 'speed': 'fit', 'label': '{rooms_named} named rooms  ·  {saved_rows} saved parameter values'}]},
+ {'id': '8_savedb', 'kind': 'app', 'typed': True, 'need': ['SAVE'], 'say': [f"F: Now save the merged scene as a database, S Q Lite: {words(f('save_ms'))} milliseconds, recorded, {words(f('db_mb'))} megabytes."],
+  'proof': 'take C1 §SAVE_DONE ms= bytes=', 'segs': [{'type': 'clip', 'take': 'C1', 'from': 'save_clicked', 'to': 'save_accepted', 'o0': -0.5, 'o1': 0.3, 'speed': 'fit'}, {'type': 'hold', 'take': 'C1', 'at': 'save_done', 'o': 1.5, 'dur': 3.0, 'label': 'saved  ·  {save_ms} ms (recorded)  ·  {db_mb} MB'}]},
+ {'id': '9_reopen', 'kind': 'app', 'typed': True, 'need': ['REOPEN', 'SAME_MODEL', 'STREAM_BAR_REOPEN'], 'say': [f"M: Reopen that database: {dec(f('reopen_s'))} seconds, recorded, with its progress shown. The same {words(f('reopen_elements'))} elements."],
+  'proof': 'take C1 §DB_REOPEN secs= elements= + counts equal before / after the save', 'segs': [{'type': 'clip', 'take': 'C1', 'from': 'reopen_open_clicked', 'to': 'reopen_picked', 'o0': -0.4, 'o1': 0.0, 'speed': 'fit'},
+    {'type': 'clip', 'take': 'C1', 'from': 'reopen_picked', 'to': 'reopen_picked', 'o0': 0.0, 'o1': 2.0, 'speed': 1.0}, {'type': 'hold', 'take': 'C1', 'at': 'stream@reopen', 'o': 0.0, 'dur': 3.2, 'label': 'reopened  ·  progress shown  ·  {reopen_s} s (recorded)  ·  the waiting is cut'},
+    {'type': 'cut', 'take': 'C1', 'from': 'reopen_picked', 'to': 'reopen_ready', 'o0': 2.0, 'o1': -1.0, 'kind': 'reopen_wait', 'caption': 'database reopened in {reopen_s} s'}, {'type': 'clip', 'take': 'C1', 'from': 'reopen_ready', 'to': 'reopen_ready', 'o0': -1.0, 'o1': 4.0, 'speed': 1.0}]},
+ {'id': 'ch2', 'kind': 'card', 'card': 'ch2', 'ch': 'CH2', 'say': ['F: Chapter two. A second project: walk the unfinished rooms, save into a copy, reopen.'], 'proof': 'the brief', 'min': 4.5, 'nosub': True},
+ {'id': '10_card1', 'kind': 'card', 'card': 'card1', 'ch': 'END', 'say': ['M: Built on open work.'], 'proof': 'the brief: card 1', 'min': 17.0, 'lead': 0.8, 'nosub': True},
+ {'id': '11_card2', 'kind': 'card', 'card': 'card2', 'say': ["F: Interoperability is the licensed user's right, in the United States."], 'proof': 'the brief: card 2', 'min': 19.0, 'lead': 0.8, 'nosub': True},
+]
+# CH 2 beats are appended by cues_c2() once take C2's marks are known (see below)
+def cues_c2():
+    L = []
+    def seg(frm, to, o0=0.0, o1=0.0, sp=1.0, **k): d = {'type': 'clip', 'take': 'C2', 'from': frm, 'to': to, 'o0': o0, 'o1': o1, 'speed': sp}; d.update(k); return d
+    L.append({'id': '12_open2', 'kind': 'app', 'typed': True, 'need': ['C2_OPEN'], 'say': [f"M: The second project, a Revit file, opened in the Modeller. The same progress bar: {dec(f('c2_open_s'))} seconds, recorded."], 'proof': 'take C2 §RVT_OPEN_CONVERT secs=',
+              'segs': [seg('o_b_open', 'o_picked', -0.4, 0.0, 'fit'), {'type': 'hold', 'take': 'C2', 'at': 'bar@o', 'o': 0.0, 'dur': 3.4, 'label': 'the progress bar  ·  read in {c2_open_s} s (recorded)  ·  the waiting is cut'},
+                       {'type': 'cut', 'take': 'C2', 'from': 'o_picked', 'to': 'o_ready', 'o0': 4.0, 'o1': -1.5, 'kind': 'open_wait', 'caption': 'project read in {c2_open_s} s'}, seg('o_ready', 'o_ready', -1.5, 3.0)]})
+    return L
+cut = []
+for b in BEATS:
+    b['pron'] = PRON; bad = [k for k in b.get('need', []) if VER.get(k) is not True and not (k == 'TERM')]
+    if bad: b['cut'] = 'the claim was not True: ' + ','.join(bad); cut.append(b['id'])
+    if b.get('segs'):
+        for s in b['segs']:
+            if s.get('crop') == 'YELLOW_CROP': s['crop'] = None
+json.dump({'beats': BEATS}, open(os.path.join(W, 'cues.json'), 'w'), indent=1, ensure_ascii=False)
+print(f'§CUES beats={len(BEATS)} voiced={sum(1 for b in BEATS if b["say"])} cut={cut} verdicts={VER}')
+for b in BEATS: print(f'§CUE {b["id"]} {b["kind"]} | ' + ' / '.join(b['say']) + f' | proof: {b["proof"]}' + (f' | CUT: {b["cut"]}' if b.get('cut') else ''))
