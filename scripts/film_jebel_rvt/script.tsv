@@ -1,0 +1,26 @@
+id	kind	chapter	lines	words	proof (the § source of every number)	status
+cover	card	CH0	M: Revit reusability. Edited Revit files can be reopened easily.	9	the owner's cover	in the film
+ch1	card	CH1	F: Chapter one. Several Revit files, merged, saved as a database, and reopened.	12	the brief	in the film
+1_instrument	term		F: A small local instrument does the reading. It listens on this computer only.	13	take C1 term §VAULT_LISTEN port=47800 (127.0.0.1: tools/rvt-vault/src/main.rs header)	in the film
+2_blank	app		M: From the landing page, a blank Viewer. Then open, from the tray.	12	take C1 marks landing → blank_viewer (§BLANK_MODE)	in the film
+3_arch	app		F: The architecture file, picked in the real file chooser. The progress bar runs while it reads: one hundred and twenty-four point seven seconds, recorded. The waiting is cut.	28	take C1 §RVT_OPEN_CONVERT secs= (file 1), §RVT_PROGRESS_BAR / bar marks	in the film
+4a_struct	app		M: The structure file, picked the same way: thirty-one seconds, recorded.	10	take C1 §RVT_OPEN_CONVERT secs= (file 2)	in the film
+4b_struct	app		F: The Viewer asks: merge. Merge, and it joins the first.	10	take C1 §MERGE_PROMPT / §MERGE_DONE (file 2)	in the film
+5a_plumb	app		F: The plumbing file, the same way: nineteen point four seconds.	10	take C1 §RVT_OPEN_CONVERT secs= (file 3)	in the film
+5b_plumb	app		M: Merge again. Three models, together on one canvas.	8	take C1 §MERGE_DONE (3 buildings in one scene)	in the film
+6_yellow	app		M: The yellow card is a caution for a third-party reader. | F: The classes it names come from a table measured once against Revit's own IFC export. It is not a list of faults found in this file.	36	take C1 yellow mark (the page's own banner, §RVT_OPEN_YELLOW)	in the film
+7_data	app		M: And the Revit data the merged scene holds: ninety-seven named rooms, and five hundred and six saved parameter values, Mark and Comments.	22	take C1 §TAKE_C1_SCENE (ifc_spaces, element_psets RvtSavedParameters), Find ▸ Room axis	in the film
+8_savedb	app		F: Now save the merged scene as a database, S Q Lite: thirty-five seconds, recorded, two hundred and seventy-nine megabytes.	19	take C1 §SAVE_DONE ms= bytes=	in the film
+9_reopen	app		M: Reopen that database: sixteen point four seconds, recorded, with its progress shown. The same nine thousand one hundred and twenty-nine elements.	21	take C1 §DB_REOPEN secs= elements= + counts equal before / after the save	in the film
+ch2	card	CH2	F: Chapter two. A second project: walk the unfinished rooms, save into a copy, reopen.	14	the brief	in the film
+12_open2	app		M: The second project, a Revit file, opened in the Modeller. The same progress bar: ninety-one point six seconds, recorded.	19	take C2 §RVT_OPEN_CONVERT secs= (via=tab)	in the film
+13_props	app		F: Its family and type names are in the Properties panel. Ids are withheld on screen.	15	take C2 Properties panel (Revit block: element id, Mark, Comments, Type)	in the film
+14_find_before	app		M: The Find panel before the walk. The walked items are not listed.	12	take C2 outliner top level: no "Walked Fixtures" category (§TAKE_C2_FIND_BEFORE walked_fixtures_listed=None)	in the film
+15_walk	app		F: The outliner's row for plumbing, in the model: fill the rooms that have none. Forty-three placements walked, eighteen dropped because their room already has one, twenty-five kept.	27	take C2 §DW-UNFINISHED placements= dropped_fitted_room= kept=	in the film
+16_find_after	app		M: Find again: Walked Fixtures is there now, twenty-five items.	9	take C2 outliner top level after the walk: Walked Fixtures (N)	in the film
+17a_saveback	app		F: Export, then Save back to Revit. The instrument writes into a copy of the file: eighty-seven point two seconds, recorded.	20	the instrument's §VAULT_APPLY secs=	in the film
+17b_saveback	app		M: Eleven are written into a copy of the file, copies of the family already in your file. Fourteen are listed with their reason, not written.	25	take C2 result panel rows (applied / listed)	in the film
+18a_reopen2	app		F: Now a fresh page opens the saved copy: ninety-two seconds, recorded.	11	take C2 §RVT_OPEN_CONVERT secs= (the saved copy)	in the film
+18b_reopen2	app		M: Sanitary fixtures three hundred and ninety-nine, now four hundred and ten. The walked items are still there.	17	take C2 reopened model: IfcSanitaryTerminal count before → after	in the film
+10_card1	card	END	M: Built on open work.	4	the brief: card 1	in the film
+11_card2	card		F: Interoperability is the licensed user's right, in the United States.	10	the brief: card 2	in the film
