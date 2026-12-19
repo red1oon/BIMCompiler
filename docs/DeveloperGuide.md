@@ -751,6 +751,11 @@ when it reads a statement. The dictionary has four such coded columns; everythin
 | `CF_Table` | table any statement names | `Name`, `Apps`, `Kind`, `Source`, `Columns`, `Readers`, `Writers` |
 | `CF_TableAccess` | place where a statement touches a table | `TableName`, `Mode`, `File`, `Line`, `FunctionName`, `Certainty`, `Why`, `SqlText`, `DbHandle` |
 | `CF_ModuleTable` | file × table × mode | `Name`, `Mode`, `Sites` (how many places) |
+| `CF_Field` / `CF_FieldAccess` | field of the shared object `APP` / place that sets or reads it | `FieldName`, `Mode` (`W` sets, `R` reads), `File`, `Line`, `FunctionName` |
+| `CF_Tag` / `CF_TagSite` | `§` tag / place that prints it | `TagName`, `File`, `Line`, `FunctionName` |
+| `CF_Global` / `CF_GlobalUse` | module a file publishes (`Bonsai`, `ModelTrade` …) / place another file uses it | `GlobalName`, `Member`, `Mode` (`C` calls, `R` reads, `W` sets), `File`, `Line`, `FunctionName` |
+| `CF_Touch` (a view) | anything a function touches | `What` (`table`, `field`, `tag`, `module`), `Name`, `Mode`, `File`, `Line`, `FunctionName`, `App` |
+| `CF_FunctionKind` (a view) | function that touches something | `Kind`, `WritesTables`, `ReadsTables`, `SetsFields`, `ReadsFields`, `Tags`, `Modules` |
 | `CF_Meta` | fact about this build | `head` (the commit it was built from), `generated`, `stats`, `refs` |
 
 | Column | Value | Meaning |
@@ -775,6 +780,22 @@ when it reads a statement. The dictionary has four such coded columns; everythin
 | | empty | named in code, in no reference database here |
 | `IsInManifest` | `Y` / `N` | the file is listed in its app's `modules.json`, or not |
 | `LoadMode` | `boot` / `lazy` / empty | loaded at start-up, on first use, or not in the manifest |
+
+**The two ends and the middle.** Only about 1 function in 12 holds SQL: reading from tables and writing to them are the two ENDS of the work. The middle is in
+memory, and it hangs on different things in each app: in the Viewer on the fields of one shared object (`APP`, written `A.x` inside modules); in the Modeller
+and the ERP on named modules (`Bonsai`, `AdProcess`, `ModelTrade`); in all three on the `§` lines a step prints. The dictionary holds all of these, so one
+question gives a function's whole profile and its kind:
+
+```
+node devtools/code-facts/code-facts.js q @touches viewer/grid_drag.js onPointerUp
+node devtools/code-facts/code-facts.js q @kinds viewer/grid_drag.js
+node devtools/code-facts/code-facts.js q @field-writers camera
+node devtools/code-facts/code-facts.js q @uses-of ModelTrade
+node devtools/code-facts/code-facts.js q @who-prints §DRAG_PERSIST
+```
+
+`Kind` is the first that applies: *writes data*, *reads data*, *sets shared state*, *reads shared state*, *calls other modules*, *prints only*. A function that
+touches none of the four has no row there: it computes or draws, or works only on what it is handed. The dictionary still does not show the STEPS inside a function.
 
 `Readers` and `Writers` on `CF_Table` count places; `Writers` includes the `DDL` places. `Source` says where the table's shape was read from:
 `db:<file>` (a real database), `code:<file:line>` (the code creates it), or that no schema here has it.
