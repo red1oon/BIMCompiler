@@ -5,6 +5,7 @@
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, 'out'), N = require('./narr.js');
 const rd = f => fs.readFileSync(path.join(OUT, f), 'utf8'), last = (txt, re) => { const m = txt.split('\n').filter(l => re.test(l)).pop(); return m || ''; };
 const shots = {}; rd('shots.log').split('\n').forEach(l => { const m = /^§FILM_SHOT name=(\S+) (.*)$/.exec(l); if (m) shots[m[1]] = JSON.parse(m[2]); });
+const vshots = {}; rd('shots_vsc.log').split('\n').forEach(l => { const m = /^§FILM_SHOT name=(\S+) (.*)$/.exec(l); if (m) vshots[m[1]] = JSON.parse(m[2]); });
 const RAW = {
   'gen.files': () => (/files=(\d+)/.exec(last(rd('cmd_gen.log'), /^§CODE_DICT app=viewer\+modeller\+erp /)) || [])[1],
   'query.rows': () => (/^(\d+) row\(s\)/.exec(last(rd('cmd_query.log'), /^\d+ row\(s\)/)) || [])[1],
@@ -12,12 +13,16 @@ const RAW = {
   'contract.red': () => (/verdict=(\w+)/.exec(last(rd('cmd_contract_red.log'), /^§TABLE_CONTRACT app=viewer/)) || [])[1],
   'contract.red_names_line': () => /UNDECLARED writer: viewer\/zz_second_writer_demo\.js writes tasks\..*"question":"writes tasks"/.test(rd('cmd_contract_red.log')) && /verdict=PASS/.test(last(rd('cmd_contract_before.log'), /^§TABLE_CONTRACT app=viewer/)) ? 'Y' : 'N',
   'contract.green': () => (/verdict=(\w+)/.exec(last(rd('cmd_contract_green.log'), /^§TABLE_CONTRACT app=viewer/)) || [])[1],
+  'stage.fields': () => (/§CODE_DICT_BUNDLE staged .*fields=(\d+)/.exec(rd('shots.log')) || [])[1],
+  'vsc.hover': () => { const h = vshots.v_hover || {}; return h.dictionary_hover && h.writers > 0 && h.readers > 0 && h.links > 0 ? 'Y' : 'N'; },
+  'vsc.places': () => String((vshots.v_refs || {}).places),
+  'vsc.saved': () => { const a = vshots.v_savedlist || {}, b = vshots.v_saved || {}; return a.questions >= 6 && b.rows > 0 ? 'Y' : 'N'; },
   'shot.table.name': () => ((shots.s_table || { fields: [] }).fields.find(x => /^name=/.test(x)) || '').slice(5),
   'shot.access.rows': () => (shots.s_access && shots.s_access.rows > 0 && shots.s_access.cols.includes('FunctionName') && /CF TableAccess\*/.test(shots.s_access.tabs.join('|')) ? '>0' : '0'),
   'shot.module.tabs': () => String((shots.s_module || { tabs: [] }).tabs.length) + ((shots.s_module_tables || {}).rows > 0 && (shots.s_module_functions || {}).rows > 0 ? '' : ' (a tab is empty)')
 };
 const NUMW = /\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\b/gi;
-const ALLOWED = /\b(one command|one record|one line|first window|second window|second writer|the three apps|One command)\b/gi;   // counting words that are not measurements
+const ALLOWED = /\b(one command|one record|one line|one row|one engine|each one|pick one|one on its line|first window|second window|second writer|the three apps|One command|First|Shift F twelve)\b/gi;   // counting words that are not measurements
 function judge(beats, sayLine) {
   let bad = 0, n = 0;
   for (const b of beats) {
