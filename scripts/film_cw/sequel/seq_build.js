@@ -493,6 +493,23 @@ const BDT = 322, BD = 127;
     say('§CW-SEQ-S13 d driving week 1 ' + JSON.stringify(d2[0] && [d2[0].no, d2[0].q, d2[0].ds, d2[0].df]) + ' week ' + weeks + ' ' + JSON.stringify(d2[weeks - 1] && [d2[weeks - 1].no, d2[weeks - 1].q, d2[weeks - 1].ds, d2[weeks - 1].df]));
     ['PILE-PC-350', 'CON-124', 'REB-60'].forEach((c) => { const x = PL1[c][0]; if (x) say('§CW-SEQ-S13 d after capacity plan ' + c + ' first order ' + x.no + ' qty=' + x.q + ' ' + x.ds + ' .. ' + x.df + ' (planned due ' + d10(PL0[c][0].p) + ')'); });
     const LOW = k.q('SELECT value v, lowlevel l FROM m_product WHERE ad_client_id=? AND value IN (?,?,?,?,?,?,?,?) ORDER BY lowlevel, value', [CL, 'CW-GT-01', 'PILE-PC-350', 'CON-124', 'REB-60', 'MAT-CEMENT', 'MAT-SAND', 'MAT-CHIPS', 'MAT-ROD']).map((x) => [x.v, Number(x.l)]);
+    // §14.2 MASTER SCHEDULE (session 12): the planner's output as the viewer's 4D and 5D sidecars (analysis_sidecar.js: 4d.v1 {tasks}, 5d.v1 {rows}).
+    //   One task per planned order (weekly driving + casting + concrete + rebar), NO elements (no geometry yet: the BoQ-to-element mapping is a later feature, owner 2026-12-19).
+    //   5D rows = the purchase quantities of the requisitions, cls = material code, count = quantity in purchase units (rates applied by the viewer from its pack).
+    const MS = (() => {
+      const base = [...d2, ...PL1['PILE-PC-350'], ...PL1['CON-124'], ...PL1['REB-60']].map((o) => d10(o.ds)).sort()[0];   // day 0 = the earliest start of ANY task (planned plant starts before week 1's driving)
+      const mk4 = (phase, o, name) => ({ id: o.no, name, phase, discipline: 'CIV', startDate: d10(o.ds), finishDate: d10(o.df), startDay: Math.round((Date.parse(d10(o.ds) + 'T00:00:00Z') - Date.parse(base + 'T00:00:00Z')) / 86400000), finishDay: Math.round((Date.parse(d10(o.df) + 'T00:00:00Z') - Date.parse(base + 'T00:00:00Z')) / 86400000), qty: Number(o.q), elements: [] });
+      const tasks = [...d2.map((o, i) => mk4('Piling', o, 'Driven piles, week ' + (i + 1))), ...PL1['PILE-PC-350'].map((o, i) => mk4('Casting', o, 'Cast piles, week ' + (i + 1))), ...PL1['CON-124'].map((o, i) => mk4('Batching', o, 'Concrete, week ' + (i + 1))), ...PL1['REB-60'].map((o, i) => mk4('Rod-binding', o, 'Rod cut and bend, week ' + (i + 1)))];
+      const rows = {}; REQ.forEach((x) => { rows[x.v] = (rows[x.v] || 0) + Number(x.q); });
+      return { tasks, rows: Object.entries(rows).map(([cls, count]) => ({ disc: 'CIV', cls, count: Math.round(count * 1000) / 1000, length_m: 0, area_m2: 0, vol_m3: 0 })), base };
+    })();
+    const OUTB = OUT.replace(/\.db$/, '');
+    fs.writeFileSync(OUTB + '_4d.json', JSON.stringify({ building: 'civil_works_sequel', schema: '4d.v1', source: 'generated', tasks: MS.tasks }, null, 1));
+    fs.writeFileSync(OUTB + '_5d.json', JSON.stringify({ building: 'civil_works_sequel', schema: '5d.v1', basis: 'purchase_qty', rows: MS.rows }, null, 1));
+    say('§CW-SEQ-S13 MS 4d.v1 tasks=' + MS.tasks.length + ' piling=' + MS.tasks.filter((t) => t.phase === 'Piling').length + ' piles=' + MS.tasks.filter((t) => t.phase === 'Piling').reduce((a, t) => a + t.qty, 0) + ' base=' + MS.base + ' -> ' + OUTB + '_4d.json');
+    globalThis.__msJudged = true; const pil = MS.tasks.filter((t) => t.phase === 'Piling'), msOk = MS.tasks.length === 4 * 49 && pil.reduce((a, t) => a + t.qty, 0) === 7575 && MS.tasks.every((t) => t.startDay >= 0 && t.finishDay > t.startDay && t.elements.length === 0);
+    globalThis.__msOk = msOk; say('  §CW-SEQ-CHECK s14 master-schedule tasks=' + MS.tasks.length + '/196 piles=' + pil.reduce((a, t) => a + t.qty, 0) + '/7575 no-geometry=' + MS.tasks.every((t) => t.elements.length === 0) + ' ' + (msOk ? 'OK' : 'FAIL'));
+    say('§CW-SEQ-S13 MS 5d.v1 rows=' + MS.rows.length + ' ' + JSON.stringify(MS.rows.map((r) => [r.cls, r.count])) + ' -> ' + OUTB + '_5d.json');
     S13 = { NOTEREF, LOW, QW, VO, moAfter, mrpLeft, coBad, DRV1, DRV2: d2, PL0, PL1, REQ, NOTES, LOAD, crp1, crp2, mrpRun, LEAD, MATS, weeks, perWeek, perDay: PLAN_PER_DAY, rigs: PLAN_RIGS, plantF: PLANT_F, mobOnce: MOB_ONCE, award: AWARD, n, lastSat, d10, dAdd };
     } else {
     const MOCAST = makeMO('PILE-PC-350', reqOf(MO.pp_order_id, 'PILE-PC-350'), MO);
@@ -695,6 +712,7 @@ const BDT = 322, BD = 127;
       say('§CW-SEQ-S13 FINDING low levels follow the order the BOMs were typed in (no cascade): with the works-order BOMs entered bottom-up the materials sat on level 2 beside concrete and rebar and the plan wrote 0 requisitions (LG26, kernel = legacy; entered top-down here)');
     }
   }
+  if (globalThis.__msJudged) { judged++; if (!globalThis.__msOk) failed++; }
   judged++; const runsOk = moving === 3; if (!runsOk) failed++; say('  §CW-SEQ-CHECK moving_runs=' + moving + ' expect=3 ' + (runsOk ? 'OK' : 'FAIL'));
   if (!leafCosted) say('§CW-SEQ-VACUOUS no leaf carries a cost: every roll-up sums zeros');
   say('§CW-SEQ-VERDICT ' + (!judged ? 'INCONCLUSIVE' : failed ? 'FAIL' : 'PASS') + ' judged=' + judged + ' failed=' + failed + ' break=' + (BREAK || 'none'));
