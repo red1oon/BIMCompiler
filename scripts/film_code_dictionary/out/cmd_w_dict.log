@@ -1,0 +1,105 @@
+$ node scripts/tests/witness_code_dict.js
+§CODE_DICT_REF file=Duplex_extracted.db objects=9 added_to_union=9
+§CODE_DICT_REF file=HHS_Office_Federated_2d.db objects=12 added_to_union=8
+§CODE_DICT_REF file=Clinic_meta.db objects=10 added_to_union=1
+§CODE_DICT_REF file=Hospital_meta.db objects=13 added_to_union=3
+§CODE_DICT_REF file=TermRooms_extracted.db objects=10 added_to_union=3
+§CODE_DICT_REF file=Terminal_extracted.db objects=10 added_to_union=0
+§CODE_DICT_REF file=Terminal_meta.db objects=8 added_to_union=0
+§CODE_DICT_REF file=Terminal_rooms.db objects=10 added_to_union=0
+§CODE_DICT_REF file=mep_rw.db objects=11 added_to_union=10
+§CODE_DICT_REF file=ad_seed.db objects=402 added_to_union=400
+§CODE_DICT app=viewer files=341 parse_errors=0 literals=1377 statements=1378 static=1222 judged_by_sqlite=1222 same_as_sqlite=1222/1222 (exact=1183 partial=39) diff=0 dynamic=60 unknown=96 (no_column=13 no_table=40 syntax=38 ambiguous_column=1 column_count=4) control=83 not_sql=15 app_functions=0 tables=118 functions=8543 access_rows=1685
+  PASS population-nonempty (1685 rows)
+  PASS schema-valid (all 1685 rows)
+  PASS sqlite-agrees (no DIFF row)
+  PASS source-text-holds-the-table (plain read of file:line, no parser)
+  PASS written-db = rows (re-opened: access, writers, modules, functions)
+  PASS no file failed to parse
+  PASS redControl-detected (witness can fail)
+§WITNESS_CODE_DICT pass=7 fail=0 ran=1685
+  PASS planted: baseline tree holds no planted row
+  PASS planted: planted writer APPEARS (W element_transforms, EXACT, in plantedWriter, line 3)
+  PASS planted: table named in a comment does NOT appear
+  PASS planted: prose "Select a wall from …" is not a statement (not_sql 0 -> 1)
+  PASS planted: run-time table name is DYNAMIC, not guessed
+  PASS planted: table in no schema is UNKNOWN, never EXACT
+  PASS red: hidden trigger write comes out DIFF (SQLite sees zz_b, the tokenizer does not)
+  PASS red: contract red control detected
+  PASS dev-side only: pages/sw/manifests naming it=0 of 111 read, no network module
+§CODE_DICT_W app=viewer files=341 literals=1377 statements=1378 judged_by_sqlite=1222 same_as_sqlite=1222/1222 dynamic=60 unknown=96 tables=118 access_rows=1685 db_rows=1685 text_miss=0 planted=6/6 red=2/2 dev_only=Y refs=10 verdict=PASS
+§CODE_DICT_REF file=Duplex_extracted.db objects=9 added_to_union=9
+§CODE_DICT_REF file=HHS_Office_Federated_2d.db objects=12 added_to_union=8
+§CODE_DICT_REF file=Clinic_meta.db objects=10 added_to_union=1
+§CODE_DICT_REF file=Hospital_meta.db objects=13 added_to_union=3
+§CODE_DICT_REF file=TermRooms_extracted.db objects=10 added_to_union=3
+§CODE_DICT_REF file=Terminal_extracted.db objects=10 added_to_union=0
+§CODE_DICT_REF file=Terminal_meta.db objects=8 added_to_union=0
+§CODE_DICT_REF file=Terminal_rooms.db objects=10 added_to_union=0
+§CODE_DICT_REF file=Clinic_ARC.db objects=8 added_to_union=0
+§CODE_DICT_REF file=Duplex_ARC.db objects=9 added_to_union=0
+§CODE_DICT_REF file=Garage_ARC.db objects=8 added_to_union=0
+§CODE_DICT_REF file=HHS_ARC.db objects=8 added_to_union=0
+§CODE_DICT_REF file=Hospital_ARC.db objects=8 added_to_union=0
+§CODE_DICT_REF file=Ifc4_Revit_extracted.db objects=9 added_to_union=0
+§CODE_DICT_REF file=SampleCastle_ARC.db objects=11 added_to_union=0
+§CODE_DICT_REF file=SampleCastle_ARC_extracted.db objects=12 added_to_union=0
+§CODE_DICT_REF file=SampleCastle_extracted.db objects=12 added_to_union=0
+§CODE_DICT_REF file=SampleHouse_extracted.db objects=20 added_to_union=11
+§CODE_DICT_REF file=Terminal_ARC.db objects=6 added_to_union=0
+§CODE_DICT_REF file=duplex_rules.db objects=13 added_to_union=13
+§CODE_DICT_REF file=mep_rw.db objects=11 added_to_union=10
+§CODE_DICT_REF file=terminal_rules.db objects=12 added_to_union=3
+§CODE_DICT_REF file=JKR_ARC.db objects=9 added_to_union=0
+§CODE_DICT_REF file=Terminal_arcstr_proof.db objects=4 added_to_union=0
+§CODE_DICT_REF file=Terminal_plates_proof.db objects=2 added_to_union=0
+§CODE_DICT_REF file=ad_seed.db objects=402 added_to_union=400
+§CODE_DICT app=modeller files=182 parse_errors=0 literals=557 statements=557 static=496 judged_by_sqlite=496 same_as_sqlite=496/496 (exact=491 partial=5) diff=0 dynamic=23 unknown=38 (no_table=27 syntax=8 no_column=2 column_count=1) control=29 not_sql=12 app_functions=0 tables=87 functions=4441 access_rows=633
+  PASS population-nonempty (633 rows)
+  PASS schema-valid (all 633 rows)
+  PASS sqlite-agrees (no DIFF row)
+  PASS source-text-holds-the-table (plain read of file:line, no parser)
+  PASS written-db = rows (re-opened: access, writers, modules, functions)
+  PASS no file failed to parse
+  PASS redControl-detected (witness can fail)
+§WITNESS_CODE_DICT pass=7 fail=0 ran=633
+  PASS planted: baseline tree holds no planted row
+  PASS planted: planted writer APPEARS (W element_transforms, EXACT, in plantedWriter, line 3)
+  PASS planted: table named in a comment does NOT appear
+  PASS planted: prose "Select a wall from …" is not a statement (not_sql 0 -> 1)
+  PASS planted: run-time table name is DYNAMIC, not guessed
+  PASS planted: table in no schema is UNKNOWN, never EXACT
+  PASS red: hidden trigger write comes out DIFF (SQLite sees zz_b, the tokenizer does not)
+  PASS red: contract red control detected
+  PASS dev-side only: pages/sw/manifests naming it=0 of 111 read, no network module
+§CODE_DICT_W app=modeller files=182 literals=557 statements=557 judged_by_sqlite=496 same_as_sqlite=496/496 dynamic=23 unknown=38 tables=87 access_rows=633 db_rows=633 text_miss=0 planted=6/6 red=2/2 dev_only=Y refs=26 verdict=PASS
+§CODE_DICT_REF file=Duplex_extracted.db objects=9 added_to_union=9
+§CODE_DICT_REF file=HHS_Office_Federated_2d.db objects=12 added_to_union=8
+§CODE_DICT_REF file=Clinic_meta.db objects=10 added_to_union=1
+§CODE_DICT_REF file=Hospital_meta.db objects=13 added_to_union=3
+§CODE_DICT_REF file=TermRooms_extracted.db objects=10 added_to_union=3
+§CODE_DICT_REF file=Terminal_extracted.db objects=10 added_to_union=0
+§CODE_DICT_REF file=Terminal_meta.db objects=8 added_to_union=0
+§CODE_DICT_REF file=Terminal_rooms.db objects=10 added_to_union=0
+§CODE_DICT_REF file=ad_seed.db objects=402 added_to_union=400
+§CODE_DICT app=erp files=440 parse_errors=0 literals=2698 statements=2708 static=2116 judged_by_sqlite=2116 same_as_sqlite=2116/2116 (exact=2063 partial=53) diff=0 dynamic=277 unknown=315 (no_table=215 no_column=32 syntax=60 column_count=7 other=1) control=93 not_sql=30 app_functions=14 tables=326 functions=9062 access_rows=3175
+  PASS population-nonempty (3175 rows)
+  PASS schema-valid (all 3175 rows)
+  PASS sqlite-agrees (no DIFF row)
+  PASS source-text-holds-the-table (plain read of file:line, no parser)
+  PASS written-db = rows (re-opened: access, writers, modules, functions)
+  PASS no file failed to parse
+  PASS redControl-detected (witness can fail)
+§WITNESS_CODE_DICT pass=7 fail=0 ran=3175
+  PASS planted: baseline tree holds no planted row
+  PASS planted: planted writer APPEARS (W element_transforms, EXACT, in plantedWriter, line 3)
+  PASS planted: table named in a comment does NOT appear
+  PASS planted: prose "Select a wall from …" is not a statement (not_sql 3 -> 4)
+  PASS planted: run-time table name is DYNAMIC, not guessed
+  PASS planted: table in no schema is UNKNOWN, never EXACT
+  PASS red: hidden trigger write comes out DIFF (SQLite sees zz_b, the tokenizer does not)
+  PASS red: contract red control detected
+  PASS dev-side only: pages/sw/manifests naming it=0 of 111 read, no network module
+§CODE_DICT_W app=erp files=440 literals=2698 statements=2708 judged_by_sqlite=2116 same_as_sqlite=2116/2116 dynamic=277 unknown=315 tables=326 access_rows=3175 db_rows=3175 text_miss=0 planted=6/6 red=2/2 dev_only=Y refs=9 verdict=PASS
+§CODE_DICT_W_ALL apps=3/3 viewer=PASS modeller=PASS erp=PASS verdict=PASS
+§EXIT 0

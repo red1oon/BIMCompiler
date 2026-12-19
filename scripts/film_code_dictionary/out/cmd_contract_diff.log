@@ -1,0 +1,12 @@
+diff --git a/viewer/questions.json b/viewer/questions.json
+index b76249e00..5e33bc8f0 100644
+--- a/viewer/questions.json
++++ b/viewer/questions.json
+@@ -50,6 +50,6 @@
+   {"question":"writes task_bind_selectors","owners":["viewer/foreign_schedule.js"]},
+   {"question":"writes task_elements","owners":["viewer/foreign_schedule.js","viewer/import_db_builder.js","viewer/schedule_author.js"]},
+   {"question":"writes task_sequences","owners":["viewer/foreign_schedule.js","viewer/import_db_builder.js","viewer/schedule_author.js","viewer/schedule_author_ui.js","viewer/tm_gantt_edit.js"]},
+-  {"question":"writes tasks","owners":["viewer/foreign_schedule.js","viewer/import_db_builder.js","viewer/schedule_author.js","viewer/schedule_author_ui.js","viewer/tm_gantt_edit.js"]}
++  {"question":"writes tasks","owners":["viewer/foreign_schedule.js","viewer/import_db_builder.js","viewer/schedule_author.js","viewer/schedule_author_ui.js","viewer/tm_gantt_edit.js","viewer/zz_second_writer_demo.js"]}
+  ]
+ }

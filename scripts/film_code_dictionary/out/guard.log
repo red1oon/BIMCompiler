@@ -1,0 +1,12 @@
+§GUARD_FACT beat=b1 key=gen.files voice=963 raw=963 words_in_text=Y OK
+§GUARD_FACT beat=b2 key=query.rows voice=21 raw=21 words_in_text=Y OK
+§GUARD_FACT beat=b3 key=shot.table.name voice=element_transforms raw=element_transforms words_in_text=Y OK
+§GUARD_FACT beat=b3 key=shot.access.rows voice=>0 raw=>0 words_in_text=Y OK
+§GUARD_FACT beat=b4 key=shot.module.tabs voice=3 raw=3 words_in_text=Y OK
+§GUARD_FACT beat=b5 key=building.doors voice=14 raw=14 words_in_text=Y OK
+§GUARD_FACT beat=b6 key=contract.red voice=FAIL raw=FAIL words_in_text=Y OK
+§GUARD_FACT beat=b6 key=contract.red_names_line voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=b7 key=contract.green voice=PASS raw=PASS words_in_text=Y OK
+§GUARD_GUIDE url=https://red1oon.github.io/BIMCompiler/DeveloperGuide/#44-the-code-dictionary-the-code-as-tables-asked-with-query http=200 anchor=Y OK
+§GUARD_RED planted a changed number in b5: judge FAILED it (good)
+§GUARD facts=9 bad=0 guide=Y red=1/1 verdict=PASS

@@ -1,0 +1,62 @@
+{
+ "head": "88ab5f34032245600691da9bf1b7f73021e6570c",
+ "steps": {},
+ "gen": {
+  "typed": "node scripts/gen_code_dict.js",
+  "ms": 9064,
+  "total": "§CODE_DICT app=viewer+modeller+erp files=963 parse_errors=0 literals=4632 statements=4643 static=3834 judged_by_sqlite=3834 same_as_sqlite=3834/3834 (exact=3737 partial=97) diff=0 dynamic=360 unknown=449 (no_column=47 no_table=282 syntax=106 ambiguous_column=1 column_count=12 other=1) control=205 not_sql=57 app_functions=14 tables=441 functions=22046 access_rows=5493",
+  "files": 963,
+  "statements": 4643,
+  "judged": 3834,
+  "same": "3834/3834"
+ },
+ "query": {
+  "typed": "node devtools/code-facts/code-facts.js q 'new Query(\"CF_TableAccess\",\"TableName=? AND Mode=?\").setParameters(\"element_transforms\",\"W\").setSelectColumns(\"Module\",\"Line\",\"FunctionName\").setOrderBy(\"Module, Line\").list()' --limit 6",
+  "shown": [
+   "Module               Line  FunctionName",
+   "grid_drag.js         682   onPointerUp",
+   "grid_drag.js         773   undo",
+   "grid_drag.js         902   _replayCascade",
+   "grid_overlay.js      1683  A.toggleGridOverlay",
+   "grid_recompose.js    527   _persistCenter",
+   "ifc_extract_core.js  1173  extractToDb",
+   "21 row(s), 15 more not shown (--limit 21, or --json)"
+  ],
+  "rows": 21,
+  "rowLine": "21 row(s), 15 more not shown (--limit 21, or --json)"
+ },
+ "building": {
+  "typed": "node devtools/code-facts/code-facts.js q 'new Query(\"elements_meta\",\"ifc_class=?\").setParameters(\"IfcDoor\").count()' --db buildings/Duplex_extracted.db",
+  "shown": [
+   "14"
+  ],
+  "doors": 14
+ },
+ "contractHead": "88ab5f34032245600691da9bf1b7f73021e6570c",
+ "contract": {
+  "demoFile": "viewer/zz_second_writer_demo.js",
+  "demoSrc": "// added for the film: a second writer of the tasks table\nfunction renameTask(db, id, name) {\n  db.run(\"UPDATE tasks SET name = ? WHERE task_id = ?\", [name, id]);\n}\n",
+  "typed": "node scripts/tests/witness_table_contract.js --app viewer",
+  "before": "§TABLE_CONTRACT app=viewer written_tables=48 writers=106 declared=106/106 (lines in the file: 48 tables, 106 owners) undeclared=0 new_tables=0 stale=0 dynamic=11 same_without_schema=Y red=3/3 verdict=PASS",
+  "red": "§TABLE_CONTRACT app=viewer written_tables=48 writers=107 declared=106/107 (lines in the file: 48 tables, 106 owners) undeclared=1 new_tables=0 stale=0 dynamic=11 same_without_schema=Y red=3/3 verdict=FAIL",
+  "redLine": "  UNDECLARED writer: viewer/zz_second_writer_demo.js writes tasks. To allow it, add \"viewer/zz_second_writer_demo.js\" to the owners of {\"question\":\"writes tasks\"} in viewer/questions.json",
+  "redExit": 1,
+  "declareTyped": "node scripts/gen_code_dict.js --app viewer --declare",
+  "declare": "§CODE_DICT_DECLARE file=/tmp/wt-film-contract/viewer/questions.json questions=48 added_questions=0 added_owners=1 had=48",
+  "green": "§TABLE_CONTRACT app=viewer written_tables=48 writers=107 declared=107/107 (lines in the file: 48 tables, 107 owners) undeclared=0 new_tables=0 stale=0 dynamic=11 same_without_schema=Y red=3/3 verdict=PASS",
+  "greenExit": 0,
+  "minus": "{\"question\":\"writes tasks\",\"owners\":[\"viewer/foreign_schedule.js\",\"viewer/import_db_builder.js\",\"viewer/schedule_author.js\",\"viewer/schedule_author_ui.js\",\"viewer/tm_gantt_edit.js\"]}",
+  "plus": "{\"question\":\"writes tasks\",\"owners\":[\"viewer/foreign_schedule.js\",\"viewer/import_db_builder.js\",\"viewer/schedule_author.js\",\"viewer/schedule_author_ui.js\",\"viewer/tm_gantt_edit.js\",\"viewer/zz_second_writer_demo.js\"]}"
+ },
+ "witness": {
+  "dict": "W-CODE-DICT apps=3/3 verdict=PASS",
+  "query": "W-CF-QUERY cases=26 same_rows=26/26 red=4/4 verdict=PASS",
+  "window": "W-CODE-DICT-WINDOW windows=2/2 parents=2378/2378 red=4/4 verdict=PASS",
+  "contract": "W-TABLE-CONTRACT apps=3/3 verdict=PASS"
+ },
+ "guide": {
+  "url": "https://red1oon.github.io/BIMCompiler/DeveloperGuide/#44-the-code-dictionary-the-code-as-tables-asked-with-query",
+  "http": 200,
+  "anchor": "Y"
+ }
+}

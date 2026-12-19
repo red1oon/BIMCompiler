@@ -741,8 +741,9 @@ node devtools/code-facts/code-facts.js q 'new Query("AD_Window","Name LIKE ?").s
 1. `node scripts/gen_code_dict.js --bundle` then `node scripts/dev.js` (the local server).
 2. Open the ERP on `localhost`, log in as **System Administrator** (only that role may install a plugin).
 3. Plugins pill, Install, paste `http://localhost:<port>/devtools/code-facts/code_dictionary.bundle.mjs`.
+4. Reload the page and log in with your usual role (a role's menu is built at login).
 
-Two windows appear in the menu. **CF_Table**: one record per table, with a tab of every function that reads or writes it; Zoom on a row's module.
+Two windows are then in the menu of every automatic role. **CF_Table**: one record per table, with a tab of every function that reads or writes it; Zoom on a row's module.
 **CF_Module**: one record per file, with its functions and the tables it touches; Zoom on a table. A table used by more than one app is one record
 (`Apps` lists them), so you see where the viewer, the modeller and the ERP meet. Stop the bundle in the Plugins pill and windows and rows are gone.
 There is no window code for this: the bundle is a Ninja model, staged by the same engine that stages any Ninja module. All three apps are about
@@ -762,6 +763,8 @@ node scripts/tests/witness_table_contract.js
 It fails when a file that is not on a table's line starts writing that table, or when a new table has no line, and it prints the line to add. That
 one-line edit is what a reviewer then sees. A table name built at run time is listed, not judged (the ERP's generic engine writes most tables
 that way, on purpose).
+
+**See it in two minutes:** the film *When the AI stops, ask the code* (CH 0) walks these six steps on the real page.
 
 **What it cannot see.** SQL put together from pieces while the program runs; writes that never pass through SQL (geometry buffers, the shared
 object's fields: for those use *Find All References* of §4.1). The numbers behind this section: `prompts/CODE_ARCHITECTURE_DESIGN.md` PART G.

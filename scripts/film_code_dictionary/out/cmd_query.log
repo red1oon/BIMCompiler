@@ -1,0 +1,10 @@
+$ node devtools/code-facts/code-facts.js q 'new Query("CF_TableAccess","TableName=? AND Mode=?").setParameters("element_transforms","W").setSelectColumns("Module","Line","FunctionName").setOrderBy("Module, Line").list()' --limit 6
+Module               Line  FunctionName
+grid_drag.js         682   onPointerUp
+grid_drag.js         773   undo
+grid_drag.js         902   _replayCascade
+grid_overlay.js      1683  A.toggleGridOverlay
+grid_recompose.js    527   _persistCenter
+ifc_extract_core.js  1173  extractToDb
+21 row(s), 15 more not shown (--limit 21, or --json)
+§EXIT 0

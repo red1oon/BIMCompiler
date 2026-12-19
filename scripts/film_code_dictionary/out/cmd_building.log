@@ -1,0 +1,3 @@
+$ node devtools/code-facts/code-facts.js q 'new Query("elements_meta","ifc_class=?").setParameters("IfcDoor").count()' --db buildings/Duplex_extracted.db
+14
+§EXIT 0

@@ -1,0 +1,12 @@
+§CARD beat=cover entries=1 overflow_px=0
+§CARD beat=b1 entries=18 overflow_px=0
+§CARD beat=b2 entries=117 overflow_px=0
+§CARD beat=b3 entries=2 overflow_px=0
+§CARD beat=b4 entries=3 overflow_px=0
+§CARD beat=b5 entries=79 overflow_px=0
+§CARD beat=b6 entries=32 overflow_px=0
+§CARD beat=b7 entries=61 overflow_px=0
+§CARD beat=recap entries=1 overflow_px=0
+§CARD beat=trial entries=1 overflow_px=0
+§CARD beat=close entries=1 overflow_px=0
+§CARDS_DONE beats=11 stills=310 too_tall=0 key_cues=289 return_cues=6 chars_per_line=153 rows=9 font_px=20 (one font for the whole film)

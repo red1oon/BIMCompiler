@@ -1,0 +1,27 @@
+$ node devtools/code-facts/tests/witness_cf_query.js
+  PASS throws: firstOnly on more than one row (QueryMoreThanOneRecordsFound)
+  PASS throws: unknown table (Query: table not found: CF_NoSuch)
+  PASS throws: fewer parameters than ? (Query: the statement has 2 parameter(s), 1 given. SQL = SELECT CF_TableAccess_ID,CF_App_ID)
+  PASS throws: more parameters than ? (Query: the statement has 1 parameter(s), 2 given. SQL = SELECT COUNT(*) FROM CF_TableAcces)
+  PASS throws: firstId, table with no key (Table nokey has 0 or more than 1 key columns)
+  PASS throws: firstId, table with two keys (Table twokeys has 0 or more than 1 key columns)
+  PASS throws: aggregate with no function (No Aggregate Function defined)
+  PASS throws: no database handle (Query: the first argument is the database (a sql.js Database, or a handle with query(sql, )
+  PASS population-nonempty (26 rows)
+  PASS schema-valid (all 26 rows)
+  PASS Q1 every method = the hand-written SQL
+  PASS Q2 the statement = what Query.java builds
+  PASS a list case really returned rows (not empty = empty)
+  PASS redControl-detected (witness can fail)
+§WITNESS_CF_QUERY pass=6 fail=0 ran=26
+  PASS Q4 read-only: smuggled writes refused=6/6, row counts unchanged=true
+  PASS Q5 not-ported methods throw=11/11
+  PASS Q6 one file, two hosts: bare context defines the class=true, cases there=26, same verdict per case=true
+  PASS Q9 the {query} handle: cases=26 same=26
+  PASS red: where brackets removed is caught
+  PASS red: firstOnly no longer throws is caught
+  PASS red: parameter-count check removed is caught
+  PASS Q7 code-facts q: missing DB names the generator=true · --json rows = the class=true · table with the count line=true · stale said=true (head stored=true) · --db building=true · error exits 1=true · in help=true
+  PASS Q8 dev-side only: pages/sw/manifests naming it=0 of 111 read, the file itself requires nothing
+§CF_QUERY cases=26 same_rows=26/26 same_sql=11/11 throws=8/8 readonly=Y not_ported=11/11 hosts=2/2 handles=2/2 cli=7/7 dev_only=Y red=4/4 dbs=dictionary+building+erp(AD_Window) verdict=PASS
+§EXIT 0

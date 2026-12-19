@@ -1,0 +1,18 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT b1 cue=6.05 room=11.65 dur=10.77 -> DETAIL slack=+0.88 words=27
+§NARR_TONE b1#0 F WH rose=0st endDelta=-1.2st want=fall OK "Who writes the element positions?"
+§NARR_FIT b2 cue=23.97 room=10.98 dur=10.10 -> DETAIL slack=+0.88 words=29
+§NARR_TONE b2#0 F WH rose=0st endDelta=-4.4st want=fall OK "And how do I ask?"
+§NARR_FIT b3 cue=36.05 room=13.82 dur=12.90 -> DETAIL slack=+0.92 words=40
+§NARR_TONE b3#0 F YN rose=5.0st endDelta=+4.6st want=rise OK "Can I see it as a window?"
+§NARR_FIT b4 cue=50.97 room=9.19 dur=8.29 -> DETAIL slack=+0.90 words=25
+§NARR_TONE b4#0 F YN rose=5.0st endDelta=+2.6st want=rise OK "And the other way round?"
+§NARR_FIT b5 cue=64.84 room=5.82 dur=4.91 -> DETAIL slack=+0.91 words=14
+§NARR_TONE b5#0 F YN rose=5.0st endDelta=+4.1st want=rise OK "Is it only for code?"
+§NARR_FIT b6 cue=73.38 room=10.11 dur=9.20 -> DETAIL slack=+0.91 words=32
+§NARR_TONE b6#0 F YN rose=5.0st endDelta=+4.5st want=rise OK "And if someone adds a second writer by mistake?"
+§NARR_FIT b7 cue=88.97 room=5.31 dur=4.43 -> DETAIL slack=+0.88 words=14
+§NARR_TONE b7#0 F YN rose=5.0st endDelta=+1.9st want=rise OK "And then?"
+§NARR_FIT trial cue=101.88 room=3.11 dur=2.20 -> DETAIL slack=+0.91 words=6
