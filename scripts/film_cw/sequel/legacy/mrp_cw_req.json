@@ -1,0 +1,75 @@
+{
+ "_spec": "\u00a714.9 legacy parity probe (session 12): a 24-hour no-slot crew (resource type 50000 with isdateslot N = the CW 'Crew (day)' shape) on the Fertilizer#70 routing, UnitsCycles 5, duration 1 day, demand 100 -> legacy planned MO start vs due. Kernel rule to test: start = due - (ceil(100/5) + 1) = due - 21 calendar days. {D} = run day + promiseDays.",
+ "ctx": {
+  "client": 11,
+  "org": 50001,
+  "role": 102,
+  "user": 100,
+  "wh": 50002
+ },
+ "promiseDays": 30,
+ "fixtureSql": [
+  "UPDATE s_resourcetype SET isdateslot='N' WHERE s_resourcetype_id=50000",
+  "UPDATE s_resource SET s_resourcetype_id=50000 WHERE s_resource_id=50006",
+  "UPDATE ad_workflow SET durationunit='D' WHERE ad_workflow_id=50017",
+  "UPDATE ad_wf_node SET duration=1, unitscycles=5, setuptime=0, queuingtime=0, waitingtime=0, movingtime=0 WHERE ad_wf_node_id=50092",
+  "INSERT INTO pp_mrp (pp_mrp_id, ad_client_id, ad_org_id, isactive, created, createdby, updated, updatedby, value, name, ordertype, typemrp, docstatus, m_product_id, m_warehouse_id, qty, dateordered, datepromised, datestartschedule, datefinishschedule, datesimulation, isavailable) VALUES (9900001, 11, 50001, 'Y', '{TODAY}', 100, '{TODAY}', 100, 'MRP', 'MRP', 'SOO', 'D', 'IP', 50007, 50002, 100, '{TODAY}', '{D}', '{D}', '{D}', '{TODAY}', 'Y')"
+ ],
+ "scopePinSql": [
+  "UPDATE pp_product_bomline SET isactive='Y' WHERE pp_product_bomline_id IN (50012,50013)",
+  "UPDATE m_product_po SET order_min=0, order_pack=0 WHERE (m_product_id, c_bpartner_id) IN ((133,121),(134,121),(135,121),(136,120),(137,120),(138,120))"
+ ],
+ "_scopePin": "pilot drift pinned to the twin seed values inside the snapshot window (scope_diff 2026-12-19: BOM 50005 lines left inactive by scripts/pilot/scenarios/cp/proc_BOMVerify.json cp_bomv_nolines_50007; 6 m_product_po rows order_min/pack 1 vs seed 0, Updated identical, origin unknown)",
+ "process": {
+  "process": 53016,
+  "params": [
+   {
+    "name": "DeleteMRP",
+    "value": "Y"
+   },
+   {
+    "name": "AD_Org_ID",
+    "value": 50001,
+    "type": "int"
+   },
+   {
+    "name": "S_Resource_ID",
+    "value": 50000,
+    "type": "int"
+   },
+   {
+    "name": "M_Warehouse_ID",
+    "value": 50002,
+    "type": "int"
+   }
+  ]
+ },
+ "queries": {
+  "pp_order": "SELECT o.pp_order_id, o.documentno, o.docstatus, o.m_product_id, o.qtyordered, o.s_resource_id, o.scheduletype, o.datepromised, o.datestartschedule, o.datefinishschedule FROM pp_order o WHERE o.ad_client_id=11 AND o.m_product_id=50007 ORDER BY o.pp_order_id",
+  "pp_order_node": "SELECT n.pp_order_id, n.value, n.duration, n.unitscycles, n.datestartschedule, n.datefinishschedule FROM pp_order_node n JOIN pp_order o ON o.pp_order_id=n.pp_order_id WHERE o.ad_client_id=11 AND o.m_product_id=50007 ORDER BY n.pp_order_id, n.value",
+  "pp_mrp_new": "SELECT pp_mrp_id, ad_org_id, ordertype, typemrp, docstatus, m_product_id, m_warehouse_id, qty, isavailable, isactive, dateordered, datepromised, datestartschedule, datefinishschedule, pp_order_id, pp_order_bomline_id, m_requisition_id, s_resource_id, planner_id FROM pp_mrp WHERE pp_mrp_id > 1000170 AND pp_mrp_id <> 9900001 ORDER BY pp_mrp_id"
+ },
+ "then": [
+  {
+   "name": "crpB",
+   "process": {
+    "process": 53020,
+    "params": [
+     {
+      "name": "S_Resource_ID",
+      "value": 50000,
+      "type": "int"
+     },
+     {
+      "name": "ScheduleType",
+      "value": "B"
+     }
+    ]
+   }
+  }
+ ],
+ "stepQueries": {
+  "pp_order": "SELECT o.pp_order_id, o.documentno, o.docstatus, o.m_product_id, o.qtyordered, o.s_resource_id, o.scheduletype, o.datepromised, o.datestartschedule, o.datefinishschedule FROM pp_order o WHERE o.ad_client_id=11 AND o.m_product_id=50007 ORDER BY o.pp_order_id",
+  "pp_order_node": "SELECT n.pp_order_id, n.value, n.duration, n.unitscycles, n.datestartschedule, n.datefinishschedule FROM pp_order_node n JOIN pp_order o ON o.pp_order_id=n.pp_order_id WHERE o.ad_client_id=11 AND o.m_product_id=50007 ORDER BY n.pp_order_id, n.value"
+ }
+}
