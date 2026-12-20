@@ -1,0 +1,6 @@
+§K2_LEVEL keys (mixed, typing windows) mean rms -31.1 dB, mean peak -6.2 dBFS; voice mean rms -17.2 dB -> keys are 13.9 dB under the voice rms
+§K2_VERDICT PASS beats=4 bad=0 audible=True
+§AUDIO longest_silence_s=12.1532 integrated_lufs=-16.7
+§FIT detail=20 short_or_skip=0 tone_wrong=0
+§MOBILE /home/red1/Videos/Read_The_Function_CH0_EN_AFTER_2026-12-20_v1_mobile.mp4 bytes=5201192
+§BUILD_DONE /home/red1/Videos/Read_The_Function_CH0_EN_AFTER_2026-12-20_v1.mp4

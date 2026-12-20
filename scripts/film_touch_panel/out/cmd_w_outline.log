@@ -1,0 +1,19 @@
+$ node scripts/tests/witness_code_dict_outline.js
+§CODE_DICT_OUTLINE app=viewer functions=8476 outlined=7961 empty=515 steps=100296 touches=26229 placed=24618 own_line=1611 unplaced=0 untouched_outlined=4431
+§CODE_DICT_OUTLINE app=modeller functions=4441 outlined=4271 empty=170 steps=54696 touches=3258 placed=3258 own_line=0 unplaced=0 untouched_outlined=3504
+§CODE_DICT_OUTLINE app=erp functions=8182 outlined=7991 empty=191 steps=76475 touches=5744 placed=5744 own_line=0 unplaced=0 untouched_outlined=5863
+§CODE_DICT_OUTLINE app=viewer+modeller+erp functions=21099 outlined=20223 empty=876 steps=231467 touches=35231 placed=33620 own_line=1611 unplaced=0 untouched_outlined=13798
+  PASS population-nonempty (231467 rows)
+  PASS schema-valid (all 231467 rows)
+  PASS O1 every step's text stands in the file within the step's own lines, and its depth marks match
+  PASS every kind of step is present
+  PASS redControl-detected (witness can fail)
+§WITNESS_CODE_DICT_OUTLINE pass=5 fail=0 ran=231467
+  PASS O3 order: in 20223 functions Seq runs 1..n, Line never goes back, Depth rises by at most 1 (4 more share a name and a line with another function) (bad=0)
+  PASS O2 touches: 33620/35231 touch rows of named functions are on a step of their function · 1611 more are a field site on the function's own first line (`A.f = function …`: the definition, the generator counts 1611) · on no step: 0
+  INFO O4 of 21099 named functions 20219 have an outline (876 have no step: arithmetic only, or an empty body) · 13794 of the about 14663 functions with no touch row now have an outline
+  PASS O5 asked with Query: @outline erp/ad_bim_link_overlay.js ensure gives 74 rows (the table has 74), a table write among them · the two saved questions' own examples return rows: [39,1]
+  PASS planted: the known function gives its 15 expected rows, row for row (got 15)
+  PASS red: with two statements swapped the rows are no longer the expected ones (15 rows; the order is seen)
+§CODE_DICT_OUTLINE_W apps=3 functions=21099 outlined=20219 empty=876 steps=231467 text_miss=0/231467 touches_placed=33620/35231 own_line=1611 on_no_step=0 order_bad=0 same_name_same_line=4 untouched_outlined=13794 planted=1/1 red=2/2 verdict=PASS
+§EXIT 0

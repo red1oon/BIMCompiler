@@ -1,0 +1,17 @@
+§FACT_CMD id=dict exit=0 ms=24237 lines=1007
+§FACT_CMD id=outline exit=0 ms=230 lines=9
+§FACT_CMD id=outline_full exit=0 ms=228 lines=42
+§FACT_CMD id=callsof exit=0 ms=243 lines=6
+§FACT_CMD id=callsof_full exit=0 ms=238 lines=16
+§FACT_CMD id=callers_casc exit=0 ms=230 lines=5
+§FACT_CMD id=callers_up exit=0 ms=231 lines=2
+§FACT_CMD id=touches_up exit=0 ms=231 lines=21
+§FACT_CMD id=wire exit=0 ms=5 lines=2
+§FACT_PANEL up(lit=20 writes=20 rows=18 off=17) casc(reads=20 tableRows=2) strat(lit=0 steps=14) pick_rows=39
+§FACT_CMD id=w_outline exit=0 ms=27308 lines=18
+§FACT_CMD id=w_calls exit=0 ms=27455 lines=23
+§FACT_CMD id=w_panel exit=0 ms=50211 lines=17
+§FACT_CMD id=w_dict exit=0 ms=59008 lines=17
+§FACT_WITNESS {"outline":"W-CODE-DICT-OUTLINE functions=21099 text_miss=0/231467 order_bad=0 red=2/2 verdict=PASS","calls":"W-CODE-DICT-CALLS caller_miss=0/45757 target_miss=0/45757 planted=4/4 red=2/2 verdict=PASS","panel":"W-CODEFACTS-PANEL functions=36 rows_same=36/36 lit_backed=36/36 drawn_same=36/36 mapped=44/116 not_on_picture=212 red=3/3 verdict=PASS","dict":"W-CODEFACTS-DICT outline_here=Y callers_here=Y verdict=PASS"}
+§FILM_GUIDE url=https://red1oon.github.io/BIMCompiler/DeveloperGuide/#44-the-code-dictionary-the-code-as-tables-asked-with-query http=200 anchor=Y outline=Y callers=Y touch_panel=N
+§FACTS head=9608d1bf2 outline_rows=39 callsof_rows=13 callers_casc=2 callers_up=0 model_classes=20 model_tables=45 wire_line=802 guide=200/Y

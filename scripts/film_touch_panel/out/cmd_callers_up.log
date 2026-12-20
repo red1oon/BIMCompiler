@@ -1,0 +1,3 @@
+$ node devtools/code-facts/code-facts.js q @callers onPointerUp
+0 row(s)
+§EXIT 0

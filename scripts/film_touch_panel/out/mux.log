@@ -1,0 +1,2 @@
+§LOUDNORM_PASS1 input_i=-23.34 input_tp=-2.45 input_lra=7.50 input_thresh=-33.81 target_offset=1.17
+§MUX rc=0 clips=20 out=../film_voice.mp4
