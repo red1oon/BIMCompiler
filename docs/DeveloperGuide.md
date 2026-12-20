@@ -963,6 +963,8 @@ business data, not at code.
 **To practise:** `code-facts help`, then `code-facts q @`, then one line from the table above each day. Nothing here writes anything except
 `bump --write` and `dict --declare`.
 
+**The course.** For practice with a question first, a picture of every step and an answer key, work through the [JASAD course: student exercise guide](JASADCourse.md) (a printable PDF too): reading, trusting a change, and changing the code and putting it back.
+
 ---
 
 ## 5. Changing things

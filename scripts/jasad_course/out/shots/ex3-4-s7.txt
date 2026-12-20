@@ -1,0 +1,1 @@
+$ rm viewer/tests/witness_vo_approve.js

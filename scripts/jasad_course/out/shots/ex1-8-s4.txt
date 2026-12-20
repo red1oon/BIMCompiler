@@ -1,0 +1,23 @@
+$ cf q @outline viewer/vo_fold.js foldVariationOrder --limit 20
+Line  Step                                                          Calls                                                         Touches
+94    var now = opts.now || (function ()
+94    · function ()
+94    · · try
+94    · · · return new Date().toISOString().replace('T', ' ').sli…  new Date, new Date.toISOString, new Date.toISOString().repl…
+94    · · catch (e)
+94    · · · return '2026-01-01 00:00:00';
+95    var id = _allocator(db);                                      _allocator
+98    if (!voRows || !voRows.length)
+98    · notes.push('EMPTY_DELTA no rows to fold');                  notes.push
+98    · return { orderId: null, created: created, grandTotal: '0'…
+102   var curId = _resolveCurrency(db, curCode);                    _resolveCurrency
+103   if (curId == null)
+103   · notes.push('CUR_FALLBACK pack=' + curCode + '→USD(100) (s…  notes.push
+106   var projId = _scalar(db, "SELECT C_Project_ID FROM C_Projec…  _scalar                                                       R table c_project
+107   if (projId == null)
+107   · notes.push('NO_PROJECT building=' + building + ' (VO not …  notes.push
+109   var refOrderId = _scalar(db, "SELECT C_Order_ID FROM C_Orde…  _scalar                                                       R table c_order
+112   var load = BD.of('1').add(BD.of(String(C.overheadPct))).add…  BD.of, BD.of().add, String, BD.of().add().add, BD.of().add(…
+116   var digest = _digest(voRows);                                 _digest
+117   var orderId = _scalar(db, "SELECT C_Order_ID FROM C_Order W…  _scalar                                                       R table c_order
+52 row(s), 32 more not shown (--limit 52, or --json)

@@ -1,0 +1,20 @@
+$ cf q @calls-of viewer/vo_fold.js foldVariationOrder --limit 100
+Line  Callee            How        Certainty  TargetFile         TargetFunction    TargetLine
+95    _allocator        same file  EXACT      viewer/vo_fold.js  _allocator        51
+102   _resolveCurrency  same file  EXACT      viewer/vo_fold.js  _resolveCurrency  70
+106   _scalar           same file  EXACT      viewer/vo_fold.js  _scalar           47
+109   _scalar           same file  EXACT      viewer/vo_fold.js  _scalar           47
+116   _digest           same file  EXACT      viewer/vo_fold.js  _digest           76
+117   _scalar           same file  EXACT      viewer/vo_fold.js  _scalar           47
+120   _scalar           same file  EXACT      viewer/vo_fold.js  _scalar           47
+124   _scalar           same file  EXACT      viewer/vo_fold.js  _scalar           47
+130   _scalar           same file  EXACT      viewer/vo_fold.js  _scalar           47
+135   _uu               same file  EXACT      viewer/vo_fold.js  _uu               63
+142   _factor           same file  EXACT      viewer/vo_fold.js  _factor           41
+152   _scalar           same file  EXACT      viewer/vo_fold.js  _scalar           47
+157   _uu               same file  EXACT      viewer/vo_fold.js  _uu               63
+161   _scalar           same file  EXACT      viewer/vo_fold.js  _scalar           47
+163   _scalar           same file  EXACT      viewer/vo_fold.js  _scalar           47
+169   _uu               same file  EXACT      viewer/vo_fold.js  _uu               63
+180   _uu               same file  EXACT      viewer/vo_fold.js  _uu               63
+17 row(s)

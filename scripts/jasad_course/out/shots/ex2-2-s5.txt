@@ -1,0 +1,4 @@
+$ cf q @proofs-of viewer/grid_drag.js
+WitnessFile                                 Strength  Rules  LastVerdict
+scripts/tests/witness_code_dict_witness.js  NAMES            no run recorded
+1 row(s)

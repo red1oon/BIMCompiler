@@ -1,0 +1,13 @@
+$ git diff
+diff --git a/viewer/vo_approve.js b/viewer/vo_approve.js
+index f6d721d5a..7f7a4e0d1 100644
+--- a/viewer/vo_approve.js
++++ b/viewer/vo_approve.js
+@@ -27,6 +27,7 @@
+
+   // approveVariationOrder(db, orderId, opts) — opts: { user=100, now }
+   function approveVariationOrder(db, orderId, opts) {
++    console.log("§MY_FIRST_TAG ok");
+     opts = opts || {};
+     var U = opts.user != null ? opts.user : 100;
+     var now = opts.now || (function () { try { return new Date().toISOString().replace('T', ' ').slice(0, 19); } catch (e) { return '2026-01-01 00:00:00'; } })();

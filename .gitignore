@@ -158,3 +158,6 @@ build/erp/.demo_controller_key.json
 !**/patches/*.sql
 # safe_gh_deploy.sh step 2b writes the printable guides' PDFs here for the publish, then removes them (prompts/DOCS_DEPLOY_GUARD.md)
 docs/CapexUATGuide.pdf
+
+# JASAD course book: the full-window editor stills (cropped copies are committed under docs/img/jasad_course/)
+scripts/jasad_course/out/vsc/
