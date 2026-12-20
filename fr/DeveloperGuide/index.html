@@ -5501,7 +5501,7 @@ generated database that holds, for every SQL statement in the code, which functi
 </tr>
 </tbody>
 </table>
-<p><strong>1. Build it</strong> (about 10 seconds; do it again after a pull, the tool says <code>stale</code> when the code has moved):</p>
+<p><strong>1. Build it</strong> (about half a minute; do it again after a pull, the tool says <code>stale</code> when the code has moved):</p>
 <div class="highlight"><pre><span></span><code>cd ~/bim-ootb
 node devtools/code-facts/code-facts.js dict
 </code></pre></div>
@@ -5717,7 +5717,79 @@ node devtools/code-facts/code-facts.js q @uses-of ModelTrade
 node devtools/code-facts/code-facts.js q @who-prints §DRAG_PERSIST
 </code></pre></div>
 <p><code>Kind</code> is the first that applies: <em>writes data</em>, <em>reads data</em>, <em>sets shared state</em>, <em>reads shared state</em>, <em>calls other modules</em>, <em>prints only</em>. A function that
-touches none of the four has no row there: it computes or draws, or works only on what it is handed. The dictionary still does not show the STEPS inside a function.</p>
+touches none of the four has no row there: it computes or draws, or works only on what it is handed.</p>
+<p><strong>The steps inside a function (the outline).</strong> About two functions in three touch none of the four kinds, so the dictionary also keeps every named function's
+STEPS in order (<code>CF_Step</code>): each condition, loop, <code>try</code>, <code>return</code>, each statement that calls something, with the real source text, the names it calls and what
+that step touches. Read a function this way before you open it:</p>
+<div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js q @outline viewer/grid_drag.js onPointerUp
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Line  Step                                                          Calls             Touches
+649   if (!dragging)
+649   · return;
+656   if (Math.abs(delta) &gt; 0.001)                                  Math.abs
+658   · var cascadeMoves = cascadeElements( dragAxis, dragIdx, dr…  cascadeElements
+678   · if (A.db &amp;&amp; cascadeMoves.length)
+679   · · for (var ci = 0; ci &lt; cascadeMoves.length; ci++)
+681   · · · try
+682   · · · · A.db.run(&#39;UPDATE element_transforms SET center_x = …  A.db.run          W table element_transforms
+684   · · · catch (e)
+686   · · log(&#39;§DRAG_PERSIST updated &#39; + cascadeMoves.length + &#39; …  log               P §DRAG_PERSIST
+716   else
+717   · log(&#39;§GRID_DRAG cancel label=&#39; + dragLabel + &#39; (no moveme…  log               P §GRID_DRAG
+</code></pre></div>
+<p>(a cut from its 36 rows). <code>·</code> marks the depth. The kinds of step: <code>if</code> / <code>else if</code> / <code>else</code>, <code>loop</code>, <code>switch</code> / <code>case</code>, <code>try</code> / <code>catch</code> / <code>finally</code>, <code>return</code> /
+<code>throw</code>, <code>call</code>, <code>set</code> (a plain statement a touch sits on), <code>callback</code> (an unnamed function written inside a statement: its body follows one level deeper),
+<code>defines</code> (a named inner function: ask for its own outline). <code>q @steps-of-kind &lt;file&gt; throw</code> lists one kind across a file. In VS Code the same rows come from
+<strong>Code Facts: Outline of the function under the cursor</strong>: nothing to type, and Enter on a step jumps to its line.
+What it does not do: a step is a statement, so a condition inside an expression (<code>a &amp;&amp; b()</code>, <code>x ? y : z</code>) stays in the text of its step; a plain statement that
+calls nothing and touches nothing (<code>var i = 0;</code>) is left out; code outside any named function has no outline.</p>
+<p><strong>Where a call lands, and who calls a function.</strong> The outline's <code>Calls</code> are names as written. <code>CF_Call</code> adds where each one goes, when the text proves it:</p>
+<div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js q @calls-of viewer/grid_drag.js onPointerUp
+node devtools/code-facts/code-facts.js q @callers cascadeElements
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>File                 Line  FunctionName   How        Certainty  TargetFile           TargetLine
+viewer/grid_drag.js  635   onPointerMove  same file  EXACT      viewer/grid_drag.js  126
+viewer/grid_drag.js  658   onPointerUp    same file  EXACT      viewer/grid_drag.js  126
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th><code>How</code></th>
+<th>the call</th>
+<th><code>Certainty</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>same file</code></td>
+<td><code>helper()</code>, a function visible from the call by scope</td>
+<td><code>EXACT</code></td>
+</tr>
+<tr>
+<td><code>module</code></td>
+<td><code>ModelTrade.post()</code>, a member of a published module</td>
+<td><code>EXACT</code>, or <code>AMBIGUOUS</code></td>
+</tr>
+<tr>
+<td><code>shared object</code></td>
+<td><code>A.markDirty()</code>, where <code>A.markDirty</code> is set to a function</td>
+<td><code>EXACT</code>, or <code>AMBIGUOUS</code> when several files set it</td>
+</tr>
+<tr>
+<td><code>this</code></td>
+<td><code>this.m()</code>, matched by name in the same file</td>
+<td><code>PROBABLE</code></td>
+</tr>
+<tr>
+<td><code>global function</code></td>
+<td>a top-level function of another file of the app</td>
+<td><code>PROBABLE</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>AMBIGUOUS</code> means 2 to 4 candidates, one row each. About one call in four gets a row. The rest are not followed: a method of an object (<code>list.push</code>,
+<code>Math.abs</code>), a parameter or variable that holds a function, a built-in, a chained callee. So an empty <code>@callers</code> means "no call the text proves", never
+"nobody calls it": a function handed over as a value or wired to an event has no row. In VS Code: <strong>Code Facts: Who calls the function under the cursor</strong>.</p>
 <p><code>Readers</code> and <code>Writers</code> on <code>CF_Table</code> count places; <code>Writers</code> includes the <code>DDL</code> places. <code>Source</code> says where the table's shape was read from:
 <code>db:&lt;file&gt;</code> (a real database), <code>code:&lt;file:line&gt;</code> (the code creates it), or that no schema here has it.</p>
 <p><strong>3. Ask a building or the ERP with the same words:</strong></p>
