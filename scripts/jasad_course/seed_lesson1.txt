@@ -1,0 +1,99 @@
+JASAD COURSE - LESSON SET 1: READ THE CODE FROM MEMORY
+=======================================================
+Written 2026-12-20. Every answer below was run that day on bim-ootb main 241a51d3c.
+Counts drift as the code changes: if yours differs by a little, the method is still right.
+
+HOW TO USE IT (this is what builds memory)
+  1. Read the QUESTION. Do not look at HOW yet.
+  2. Say which saved question you would use. Type it from memory.
+  3. Write your answer on paper. Only then read CHECK.
+  4. Next day, do the same set again with HOW covered. Stop when you need no HOW.
+
+Where:      cd <your own worktree>     (your own copy; ~/VSCcheatsheet.txt PART 0 makes it)
+Short form: cf = node devtools/code-facts/code-facts.js
+If a line says "stale": run  cf dict  (half a minute), then ask again.
+
+THE EIGHT WORDS TO KNOW BY HEART
+  cf q @                 the list of saved questions (your crib sheet, always there)
+  @most-written <app>    which tables matter most
+  @writers <table>       who changes a table          @readers <table>   who depends on it
+  @functions-of <file>   what is in a file            @touches <file> <function>   what one function does
+  @outline <file> <fn>   its steps in order           @callers <fn>      who calls it
+
+-------------------------------------------------------------------------------
+PART A - START FROM A TABLE (the iDempiere way)
+-------------------------------------------------------------------------------
+A1. QUESTION  Which three tables does the Viewer write from the most places?
+    HOW       cf q @most-written viewer --limit 3
+    CHECK     kernel_ops (83 writers), tasks (37), task_sequences (29).
+
+A2. QUESTION  How many places write the table "tasks"? Which function is the last in the list?
+    HOW       cf q @writers tasks --limit 300
+    CHECK     37 rows. Last: viewer/tm_gantt_edit.js line 1079, undoLastGanttEdit.
+    THEN      open that file at that line in VS Code (Ctrl+P, type the file, then Ctrl+G 1079).
+              Read the 5 lines around it. Say aloud what the UPDATE changes.
+
+A3. QUESTION  How many places READ c_project?
+    HOW       cf q @readers c_project --limit 300
+    CHECK     38 rows.
+
+-------------------------------------------------------------------------------
+PART B - START FROM A FILE YOU HAVE NEVER OPENED
+-------------------------------------------------------------------------------
+B1. QUESTION  What named functions are in viewer/vo_approve.js?
+    HOW       cf q @functions-of viewer/vo_approve.js
+    CHECK     2: _scalar (line 23), approveVariationOrder (line 29).
+
+B2. QUESTION  Without opening the file: what does approveVariationOrder read and write?
+    HOW       cf q @touches viewer/vo_approve.js approveVariationOrder
+    CHECK     4 rows: c_order read (34) and written (47); c_project read (53) and written (54).
+    THEN      say the business meaning in one sentence before you open the file. Open it. Were you right?
+
+B3. QUESTION  Who calls approveVariationOrder?
+    HOW       cf q @callers approveVariationOrder
+    CHECK     0 rows. LESSON: no row means "the text does not prove a caller", not "nobody calls it".
+              A function wired to a button or passed as a value has no row. Now find the caller by
+              hand: Ctrl+Shift+F in VS Code, search approveVariationOrder. That is the tool's limit;
+              know where it is.
+
+B4. QUESTION  Read its steps in order, as rows.
+    HOW       cf q @outline viewer/vo_approve.js approveVariationOrder
+    CHECK     no number given: read the rows top to bottom and find the two rows marked W.
+              Are they inside an "if"? What must be true for the write to happen?
+
+-------------------------------------------------------------------------------
+PART C - THE SHARED OBJECT AND THE § LINES
+-------------------------------------------------------------------------------
+C1. QUESTION  Where is the camera set? (the field "camera" of the shared object)
+    HOW       cf q @field-writers camera --limit 300
+    CHECK     3 places: viewer/grid_views.js swapCamera (83) and unlockView (365);
+              viewer/scene.js setupScene (165).
+
+C2. QUESTION  You see "§DRAG_PERSIST" in a log. Which line of code printed it?
+    HOW       cf q @who-prints §DRAG_PERSIST
+    CHECK     viewer/grid_drag.js line 686, in onPointerUp.
+
+-------------------------------------------------------------------------------
+PART D - WRITE THE QUESTION YOURSELF (your Query habit)
+-------------------------------------------------------------------------------
+D1. QUESTION  How many named functions does the dictionary hold?
+    HOW       cf q 'new Query("CF_Function","1=1").setOrderBy("Name").list()' --limit 1
+    CHECK     the last line says 21107 row(s). Columns: CF_Function_ID, CF_Module_ID, Name, Line, EndLine.
+
+D2. QUESTION  The same sentence on a real building: how many IfcWall rows in the Duplex?
+    HOW       cf q 'new Query("elements_meta","ifc_class=?").setParameters("IfcWall").count()' --db <your checkout>/buildings/Duplex_extracted.db
+    CHECK     1. Now change IfcWall to another class you expect and predict the number first.
+
+D3. TASK      Save one question of your own (cheat sheet step 37) and run it by name.
+
+-------------------------------------------------------------------------------
+THE DAILY DRILL (5 minutes, the part that makes it stick)
+-------------------------------------------------------------------------------
+Pick ANY file you have never opened. Do, from memory, no notes:
+  @functions-of  ->  pick one function  ->  @touches  ->  @outline  ->  @callers
+Then say in one sentence what the function does. Open it and check yourself.
+One file a day. After two weeks the five steps are in your hands.
+
+NEXT (not written yet): LESSON SET 2 - CHANGE THE CODE.
+  Add a § line and find it again; make the writers contract go red on purpose and repair it;
+  write a witness from the snippet; ship one small edit. Each will be tried first, as this set was.
