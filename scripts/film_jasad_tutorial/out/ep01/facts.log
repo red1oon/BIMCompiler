@@ -1,0 +1,4 @@
+§FACT_CMD id=dict exit=0 ms=26618 lines=1006 rows=null
+§FACT_SHOTS e_ext,e_open,e_palette
+§FILM_GUIDE url=https://red1oon.github.io/BIMCompiler/DeveloperGuide/#44-the-code-dictionary-the-code-as-tables-asked-with-query http=200 anchor=Y
+§FACTS ep=01 head=59cbad42e cmds=dict shots=3

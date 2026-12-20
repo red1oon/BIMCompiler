@@ -1,0 +1,10 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT k1 cue=8.13 room=14.32 dur=11.44 -> DETAIL slack=+2.88 words=34
+§NARR_TONE k1#0 F WH rose=0st endDelta=-1.2st want=fall OK "What if someone adds a second writer of a table, by mistake?"
+§NARR_FIT k2 cue=28.88 room=5.36 dur=2.97 -> DETAIL slack=+2.39 words=10
+§NARR_FIT k3 cue=37.93 room=8.23 dur=4.85 -> DETAIL slack=+3.38 words=16
+§NARR_FIT k4 cue=52.84 room=8.99 dur=5.60 -> DETAIL slack=+3.39 words=17
+§NARR_FIT k5 cue=65.26 room=4.57 dur=1.68 -> DETAIL slack=+2.89 words=6
+§NARR_FIT trial cue=70.92 room=3.24 dur=2.35 -> DETAIL slack=+0.89 words=6

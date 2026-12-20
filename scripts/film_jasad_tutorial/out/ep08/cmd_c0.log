@@ -1,0 +1,3 @@
+$ node devtools/code-facts/code-facts.js contract --app viewer | grep -E '§TABLE_CONTRACT app'
+§TABLE_CONTRACT app=viewer written_tables=49 writers=107 declared=107/107 (lines in the file: 49 tables, 107 owners) undeclared=0 new_tables=0 stale=0 dynamic=11 same_without_schema=Y red=3/3 verdict=PASS
+§EXIT 0

@@ -1,0 +1,93 @@
+[Parsed_ass_0 @ 0x55ec83144800] libass API version: 0x1701000
+[Parsed_ass_0 @ 0x55ec83144800] libass source: tarball: 0.17.1
+[Parsed_ass_0 @ 0x55ec83144800] Shaper: FriBidi 1.0.13 (SIMPLE) HarfBuzz-ng 8.3.0 (COMPLEX)
+[Parsed_ass_0 @ 0x55ec83144800] Using font provider fontconfig
+[Parsed_ass_0 @ 0x55ec83144800] Added subtitle file: 'en.ass' (4 styles, 11 events)
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '../../rec/film_silent.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf60.16.100
+  Duration: 00:01:23.96, start: 0.000000, bitrate: 233 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1920x1080, 230 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+      encoder         : Lavc60.31.102 libx264
+[aist#1:0/pcm_s16le @ 0x55ec8314cbc0] Guessed Channel Layout: mono
+Input #1, wav, from 'en_mix.wav':
+  Metadata:
+    encoder         : Lavf60.16.100
+  Duration: 00:01:23.96, bitrate: 768 kb/s
+  Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, 1 channels, s16, 768 kb/s
+Stream mapping:
+  Stream #0:0 (h264) -> ass:default
+  Stream #1:0 (pcm_s16le) -> loudnorm:default
+  ass:default -> Stream #0:0 (libx264)
+  loudnorm:default -> Stream #0:1 (aac)
+Press [q] to stop, [?] for help
+[Parsed_ass_0 @ 0x55ec8315e500] libass API version: 0x1701000
+[Parsed_ass_0 @ 0x55ec8315e500] libass source: tarball: 0.17.1
+[Parsed_ass_0 @ 0x55ec8315e500] Shaper: FriBidi 1.0.13 (SIMPLE) HarfBuzz-ng 8.3.0 (COMPLEX)
+[Parsed_ass_0 @ 0x55ec8315e500] Using font provider fontconfig
+[Parsed_ass_0 @ 0x55ec8315e500] Added subtitle file: 'en.ass' (4 styles, 11 events)
+[libx264 @ 0x55ec83fd8d40] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0x55ec83fd8d40] profile High, level 4.0, 4:2:0, 8-bit
+[libx264 @ 0x55ec83fd8d40] 264 - core 164 r3108 31e19f9 - H.264/MPEG-4 AVC codec - Copyleft 2003-2023 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=30 lookahead_threads=5 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=24 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=17.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to '../film_voice.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf60.16.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(progressive), 1920x1080, q=2-31, 24 fps, 12288 tbn
+    Metadata:
+      encoder         : Lavc60.31.102 libx264
+    Side data:
+      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 192 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 aac
+frame=    0 fps=0.0 q=0.0 size=       0kB time=00:00:00.02 bitrate=  18.0kbits/s speed=0.271x    
+frame=   69 fps=0.0 q=22.0 size=       0kB time=00:00:06.01 bitrate=   0.1kbits/s speed=10.4x    
+[Parsed_ass_0 @ 0x55ec8315e500] fontselect: (DejaVu Sans, 400, 0) -> /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf, 0, DejaVuSans
+frame=  191 fps=176 q=22.0 size=     512kB time=00:00:11.11 bitrate= 377.4kbits/s speed=10.3x    
+frame=  290 fps=183 q=22.0 size=     512kB time=00:00:15.12 bitrate= 277.3kbits/s speed=9.52x    
+frame=  409 fps=196 q=19.0 size=     768kB time=00:00:20.11 bitrate= 312.8kbits/s speed=9.62x    
+frame=  494 fps=191 q=22.0 size=    1024kB time=00:00:23.72 bitrate= 353.6kbits/s speed=9.15x    
+frame=  577 fps=187 q=22.0 size=    1280kB time=00:00:27.11 bitrate= 386.7kbits/s speed=8.77x    
+frame=  692 fps=193 q=22.0 size=    1536kB time=00:00:31.91 bitrate= 394.3kbits/s speed=8.89x    
+frame=  810 fps=198 q=22.0 size=    1792kB time=00:00:36.82 bitrate= 398.7kbits/s speed=8.99x    
+frame=  919 fps=200 q=22.0 size=    1792kB time=00:00:41.32 bitrate= 355.3kbits/s speed=8.99x    
+frame= 1046 fps=205 q=22.0 size=    2304kB time=00:00:46.63 bitrate= 404.7kbits/s speed=9.15x    
+frame= 1147 fps=205 q=22.0 size=    2304kB time=00:00:50.92 bitrate= 370.7kbits/s speed= 9.1x    
+frame= 1271 fps=208 q=22.0 size=    2560kB time=00:00:56.12 bitrate= 373.6kbits/s speed= 9.2x    
+frame= 1354 fps=205 q=22.0 size=    2816kB time=00:00:59.52 bitrate= 387.6kbits/s speed=9.01x    
+frame= 1437 fps=202 q=22.0 size=    2816kB time=00:01:02.93 bitrate= 366.6kbits/s speed=8.86x    
+frame= 1516 fps=199 q=22.0 size=    3072kB time=00:01:06.32 bitrate= 379.4kbits/s speed=8.72x    
+frame= 1654 fps=204 q=22.0 size=    3072kB time=00:01:12.02 bitrate= 349.4kbits/s speed=8.88x    
+[Parsed_ass_0 @ 0x55ec8315e500] fontselect: (DejaVu Sans, 400, 100) -> /usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf, 0, DejaVuSans-Oblique
+frame= 1775 fps=206 q=22.0 size=    3328kB time=00:01:17.12 bitrate= 353.5kbits/s speed=8.96x    
+frame= 1920 fps=211 q=22.0 size=    3584kB time=00:01:23.88 bitrate= 350.0kbits/s speed=9.21x    
+[out#0/mp4 @ 0x55ec83fd7c00] video:2603kB audio:1024kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 1.608694%
+frame= 2015 fps=218 q=-1.0 Lsize=    3685kB time=00:01:23.94 bitrate= 359.6kbits/s speed=9.09x    
+[libx264 @ 0x55ec83fd8d40] frame I:11    Avg QP: 4.82  size:160820
+[libx264 @ 0x55ec83fd8d40] frame P:506   Avg QP:15.97  size:  1537
+[libx264 @ 0x55ec83fd8d40] frame B:1498  Avg QP:23.76  size:    79
+[libx264 @ 0x55ec83fd8d40] consecutive B-frames:  0.8%  0.0%  0.7% 98.5%
+[libx264 @ 0x55ec83fd8d40] mb I  I16..4: 76.4%  2.0% 21.6%
+[libx264 @ 0x55ec83fd8d40] mb P  I16..4:  0.2%  0.1%  0.2%  P16..4:  0.1%  0.0%  0.0%  0.0%  0.0%    skip:99.4%
+[libx264 @ 0x55ec83fd8d40] mb B  I16..4:  0.0%  0.0%  0.0%  B16..8:  0.1%  0.0%  0.0%  direct: 0.0%  skip:99.9%  L0:49.7% L1:50.3% BI: 0.0%
+[libx264 @ 0x55ec83fd8d40] 8x8 transform intra:4.8% inter:13.8%
+[libx264 @ 0x55ec83fd8d40] coded y,uvDC,uvAC intra: 17.5% 19.2% 18.5% inter: 0.0% 0.0% 0.0%
+[libx264 @ 0x55ec83fd8d40] i16 v,h,dc,p: 79% 20%  1%  0%
+[libx264 @ 0x55ec83fd8d40] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 37%  7% 55%  0%  0%  0%  0%  0%  0%
+[libx264 @ 0x55ec83fd8d40] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 38% 29% 10%  2%  4%  4%  4%  3%  4%
+[libx264 @ 0x55ec83fd8d40] i8c dc,h,v,p: 75% 17%  8%  1%
+[libx264 @ 0x55ec83fd8d40] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 0x55ec83fd8d40] ref P L0: 68.4%  1.4% 21.2%  9.1%
+[libx264 @ 0x55ec83fd8d40] ref B L0: 61.0% 38.7%  0.3%
+[libx264 @ 0x55ec83fd8d40] ref B L1: 96.0%  4.0%
+[libx264 @ 0x55ec83fd8d40] kb/s:253.90
+[aac @ 0x55ec83fda740] Qavg: 48499.938

@@ -1,0 +1,24 @@
+$ node scripts/tests/witness_code_dict_calls.js
+§CODE_DICT_CALLS app=viewer calls=67786 resolved=14960 rows=15613 (same_file=11643 module=488 shared_object=2757 this=39 global_function=33; ambiguous=259) not_followed=52826 (a_local_or_parameter=1091 method_on_an_object=33957 built_in_or_unknown_name=4104 computed_or_chained=13491 no_function_of_that_name=182 more_than_4_candidates=1)
+§CODE_DICT_CALLS app=modeller calls=45397 resolved=11451 rows=11466 (same_file=10405 module=408 shared_object=0 this=638 global_function=0; ambiguous=15) not_followed=33946 (a_local_or_parameter=1978 method_on_an_object=19113 built_in_or_unknown_name=3221 computed_or_chained=9392 no_function_of_that_name=242 more_than_4_candidates=0)
+§CODE_DICT_CALLS app=erp calls=69407 resolved=18587 rows=18678 (same_file=17579 module=719 shared_object=0 this=289 global_function=0; ambiguous=90) not_followed=50820 (a_local_or_parameter=3214 method_on_an_object=26514 built_in_or_unknown_name=8070 computed_or_chained=12938 no_function_of_that_name=84 more_than_4_candidates=0)
+§CODE_DICT_CALLS app=viewer+modeller+erp calls=182590 resolved=44998 rows=45757 (same_file=39627 module=1615 shared_object=2757 this=966 global_function=33; ambiguous=364) not_followed=137592 (a_local_or_parameter=6283 method_on_an_object=79584 built_in_or_unknown_name=15395 computed_or_chained=35821 no_function_of_that_name=508 more_than_4_candidates=1)
+  PASS population-nonempty (45757 rows)
+  PASS schema-valid (all 45757 rows)
+  PASS C1 the caller's line holds the call (the callee's last name and an opening bracket)
+  PASS C2 the target's line holds that function's name
+  PASS the call and its target bear the same last name
+  PASS this and global-function rows are never EXACT; a same-file row is never PROBABLE
+  PASS every way of landing is present
+  PASS redControl-detected (witness can fail)
+§WITNESS_CODE_DICT_CALLS pass=8 fail=0 ran=45757
+  PASS C3 module calls: 1699/1699 rows stand on a CF_GlobalUse call row of the same file, line and Name.member
+  PASS counts: the table has 45757 rows = the generator's 45757, for 44998 resolved calls of 182590 (137592 not followed, by reason in the line above)
+  PASS C4 asked with Query: @callers A.dbQuery gives 292 rows (hand SQL 292) · @calls-of modeller/bonsai_ifc.js _build gives 158 (hand SQL 158) · the two saved questions' own examples return rows: [13,2]
+  PASS planted: the five calls the text proves give their five rows, exactly
+  PASS planted: a call of a PARAMETER (cb, helperArg) gives no row
+  PASS planted: a built-in (Math.abs) and a variable that holds a function (held) give no row
+  PASS planted: an inner function hides the top-level one of its name (shadow -> line 9, not 13)
+  PASS red: with the target renamed, the call on line 3 has no row any more (4 rows left)
+§CODE_DICT_CALLS_W apps=3 calls=182590 resolved=44998 rows=45757 (same_file=39627 module=1699 shared_object=3407 this=990 global_function=34) not_followed=137592 caller_miss=0/45757 target_miss=0/45757 module_backed=1699/1699 planted=4/4 red=2/2 verdict=PASS
+§EXIT 0

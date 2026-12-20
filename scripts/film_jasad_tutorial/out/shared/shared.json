@@ -1,0 +1,28 @@
+{
+ "head": "59cbad42e315fc061d99795e62952c94b16b151e",
+ "dict": {
+  "ms": 27635,
+  "exit": 0,
+  "total": "§CODE_DICT app=viewer+modeller+erp files=960 parse_errors=0 literals=4640 statements=4651 static=3842 judged_by_sqlite=3842 same_as_sqlite=3842/3842 (exact=3745 partial=97) diff=0 dynamic=360 unknown=449 (no_column=47 no_table=282 syntax=106 ambiguous_column=1 column_count=12 other=1) control=205 not_sql=57 app_functions=14 tables=442 functions=21099 access_rows=5502",
+  "out": "§CODE_DICT_OUT file=/home/red1/.cache/bim_code_facts/code_facts.db bytes=58503168",
+  "bytes": 58503168
+ },
+ "witness": {
+  "outline": "W-CODE-DICT-OUTLINE functions=21099 text_miss=0/231467 order_bad=0 red=2/2 verdict=PASS",
+  "calls": "W-CODE-DICT-CALLS caller_miss=0/45757 target_miss=0/45757 planted=4/4 red=2/2 verdict=PASS",
+  "panel": "W-CODEFACTS-PANEL functions=78 rows_same=78/78 lit_backed=78/78 drawn_same=78/78 mapped=44/116 not_on_picture=489 red=6/6 verdict=PASS",
+  "contract": "W-TABLE-CONTRACT declared=107/107 undeclared=0 red=3/3 verdict=PASS"
+ },
+ "guide": {
+  "url": "https://red1oon.github.io/BIMCompiler/DeveloperGuide/",
+  "http": 200,
+  "anchors": [
+   "44-the-code-dictionary-the-code-as-tables-asked-with-query",
+   "45-the-cockpit-which-seat-answers-which-question"
+  ],
+  "a44": "44-the-code-dictionary-the-code-as-tables-asked-with-query",
+  "a45": "45-the-cockpit-which-seat-answers-which-question",
+  "mentionsTouchPanel": "Y",
+  "mentionsOutline": "Y"
+ }
+}

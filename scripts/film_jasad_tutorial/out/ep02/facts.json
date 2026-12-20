@@ -1,0 +1,70 @@
+{
+ "ep": "02",
+ "head": "59cbad42e315fc061d99795e62952c94b16b151e",
+ "cmds": {
+  "where_db": {
+   "typed": "node devtools/code-facts/code-facts.js where db",
+   "exit": 0,
+   "ms": 5998,
+   "shown": [
+    "APP.db is written at viewer/city.js:717 (spelled A.db there) · 14 writes · 1027 reads. Source: fresh copy (§APP_SURFACE files=4279 fields=2160 alias_only=1821 phantom=221 untied=19)."
+   ],
+   "rows": null
+  },
+  "where_ph": {
+   "typed": "node devtools/code-facts/code-facts.js where _applyViewFilter",
+   "exit": 0,
+   "ms": 5945,
+   "shown": [
+    "APP._applyViewFilter: PHANTOM. It is read but never written (first read at viewer/panels.js:2881). A guard on it can never be true, or its writer was removed."
+   ],
+   "rows": null
+  }
+ },
+ "shots": {
+  "h_hover": {
+   "kind": "hover",
+   "file": "viewer/cost_panel.js",
+   "line": 60,
+   "text": "if (!APP || !APP.db || !gridData) return;",
+   "hover": "**APP.db**\n\nwritten at [viewer/city.js:717](file:///tmp/wt-ootb-jasad-film/viewer/city.js#L717) · 14 writes · 1027 reads | \n```typescript\nany\n```\n "
+  },
+  "h_def": {
+   "kind": "definition",
+   "provider": {
+    "file": "viewer/city.js",
+    "line": 717
+   },
+   "landed": {
+    "file": "viewer/city.js",
+    "line": 717,
+    "text": "A.db = A.cityBuildingDbs[archetype].db;"
+   },
+   "definitions": 1
+  },
+  "h_back": {
+   "kind": "back",
+   "file": "viewer/cost_panel.js",
+   "line": 60
+  },
+  "h_refs": {
+   "kind": "refs",
+   "places": 955,
+   "files": 227,
+   "inCityJs": 6
+  },
+  "h_phantom": {
+   "kind": "hover",
+   "file": "viewer/panels.js",
+   "line": 2881,
+   "text": "else if (A._applyViewFilter) A._applyViewFilter(vfOps[vfOps.length - 1].parameters);",
+   "hover": "**APP._applyViewFilter**\n\nPHANTOM — read, never written (first read `viewer/panels.js:2881`)",
+   "phantom": true
+  }
+ },
+ "guide": {
+  "url": "https://red1oon.github.io/BIMCompiler/DeveloperGuide/#44-the-code-dictionary-the-code-as-tables-asked-with-query",
+  "http": 200,
+  "anchor": "Y"
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "ep": "07",
+ "head": "59cbad42e315fc061d99795e62952c94b16b151e",
+ "cmds": {
+  "touches_erp": {
+   "typed": "node devtools/code-facts/code-facts.js q @touches erp/doc_cycle_validator.js postERPLedger --limit 20",
+   "exit": 0,
+   "ms": 228,
+   "shown": [
+    "Line  What   Name       Mode",
+    "231   table  fact_acct  W",
+    "236   table  fact_acct  W",
+    "2 row(s)"
+   ],
+   "rows": 2
+  }
+ },
+ "shots": {
+  "q_code": {
+   "kind": "code",
+   "file": "erp/doc_cycle_validator.js",
+   "fn": "postERPLedger",
+   "line": 224,
+   "endLine": 240
+  },
+  "q_palette": {
+   "kind": "palette",
+   "typed": "Code Facts: Show what this function touches",
+   "top_item": "Code Facts: Show what this function touches (rows and a light model; follows the cursor)"
+  },
+  "q_top": {
+   "kind": "panel",
+   "head": "postERPLedger  ·  erp/doc_cycle_validator.js:224",
+   "msg": "",
+   "rows": 2,
+   "tableRows": 2,
+   "tableNames": [
+    "fact_acct W",
+    "fact_acct W"
+   ],
+   "tiles": 29,
+   "litWrites": 1,
+   "litReads": 0,
+   "lit": 1,
+   "off": 0,
+   "steps": 5,
+   "effects": "writes: Accounting Fact Details",
+   "fn": "postERPLedger",
+   "cursor_line": 231,
+   "scrolled": "top",
+   "docs": 9,
+   "litDocs": [
+    "Posting [writes]"
+   ],
+   "litBeside": [],
+   "tablesRows": [
+    "fact_acct W",
+    "fact_acct W"
+   ],
+   "buildingLit": 0,
+   "esrc": "(the documents of the trade cycle; a table stands on the window the dictionary gives it, of 373 windows; nothing is run)",
+   "litDocSub": [
+    "3 windows"
+   ],
+   "why": []
+  },
+  "q_docs": {
+   "kind": "panel",
+   "head": "postERPLedger  ·  erp/doc_cycle_validator.js:224",
+   "msg": "",
+   "rows": 2,
+   "tableRows": 2,
+   "tableNames": [
+    "fact_acct W",
+    "fact_acct W"
+   ],
+   "tiles": 29,
+   "litWrites": 1,
+   "litReads": 0,
+   "lit": 1,
+   "off": 0,
+   "steps": 5,
+   "effects": "writes: Accounting Fact Details",
+   "fn": "postERPLedger",
+   "cursor_line": 231,
+   "scrolled": "docs",
+   "docs": 9,
+   "litDocs": [
+    "Posting [writes]"
+   ],
+   "litBeside": [],
+   "tablesRows": [
+    "fact_acct W",
+    "fact_acct W"
+   ],
+   "buildingLit": 0,
+   "esrc": "(the documents of the trade cycle; a table stands on the window the dictionary gives it, of 373 windows; nothing is run)",
+   "litDocSub": [
+    "3 windows"
+   ],
+   "why": []
+  }
+ },
+ "guide": {
+  "url": "https://red1oon.github.io/BIMCompiler/DeveloperGuide/#45-the-cockpit-which-seat-answers-which-question",
+  "http": 200,
+  "anchor": "Y"
+ },
+ "panel": {
+  "top": {
+   "kind": "panel",
+   "head": "postERPLedger  ·  erp/doc_cycle_validator.js:224",
+   "msg": "",
+   "rows": 2,
+   "tableRows": 2,
+   "tableNames": [
+    "fact_acct W",
+    "fact_acct W"
+   ],
+   "tiles": 29,
+   "litWrites": 1,
+   "litReads": 0,
+   "lit": 1,
+   "off": 0,
+   "steps": 5,
+   "effects": "writes: Accounting Fact Details",
+   "fn": "postERPLedger",
+   "cursor_line": 231,
+   "scrolled": "top",
+   "docs": 9,
+   "litDocs": [
+    "Posting [writes]"
+   ],
+   "litBeside": [],
+   "tablesRows": [
+    "fact_acct W",
+    "fact_acct W"
+   ],
+   "buildingLit": 0,
+   "esrc": "(the documents of the trade cycle; a table stands on the window the dictionary gives it, of 373 windows; nothing is run)",
+   "litDocSub": [
+    "3 windows"
+   ],
+   "why": []
+  },
+  "docs": {
+   "kind": "panel",
+   "head": "postERPLedger  ·  erp/doc_cycle_validator.js:224",
+   "msg": "",
+   "rows": 2,
+   "tableRows": 2,
+   "tableNames": [
+    "fact_acct W",
+    "fact_acct W"
+   ],
+   "tiles": 29,
+   "litWrites": 1,
+   "litReads": 0,
+   "lit": 1,
+   "off": 0,
+   "steps": 5,
+   "effects": "writes: Accounting Fact Details",
+   "fn": "postERPLedger",
+   "cursor_line": 231,
+   "scrolled": "docs",
+   "docs": 9,
+   "litDocs": [
+    "Posting [writes]"
+   ],
+   "litBeside": [],
+   "tablesRows": [
+    "fact_acct W",
+    "fact_acct W"
+   ],
+   "buildingLit": 0,
+   "esrc": "(the documents of the trade cycle; a table stands on the window the dictionary gives it, of 373 windows; nothing is run)",
+   "litDocSub": [
+    "3 windows"
+   ],
+   "why": []
+  },
+  "palette": {
+   "kind": "palette",
+   "typed": "Code Facts: Show what this function touches",
+   "top_item": "Code Facts: Show what this function touches (rows and a light model; follows the cursor)"
+  },
+  "code": {
+   "kind": "code",
+   "file": "erp/doc_cycle_validator.js",
+   "fn": "postERPLedger",
+   "line": 224,
+   "endLine": 240
+  }
+ },
+ "windows": 373
+}

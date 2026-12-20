@@ -1,0 +1,3 @@
+$ node devtools/code-facts/code-facts.js where db
+APP.db is written at viewer/city.js:717 (spelled A.db there) · 14 writes · 1027 reads. Source: fresh copy (§APP_SURFACE files=4279 fields=2160 alias_only=1821 phantom=221 untied=19).
+§EXIT 0

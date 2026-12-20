@@ -1,0 +1,3 @@
+$ node devtools/code-facts/code-facts.js q @outline viewer/grid_drag.js onPointerUp --limit 100 | grep 'W table'
+682   · · · · A.db.run('UPDATE element_transforms SET center_x = …  A.db.run                                                  W table element_transforms; R field db
+§EXIT 0

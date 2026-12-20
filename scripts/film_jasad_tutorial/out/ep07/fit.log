@@ -1,0 +1,10 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT q1 cue=8.13 room=10.99 dur=8.08 -> DETAIL slack=+2.91 words=23
+§NARR_TONE q1#0 F YN rose=5.0st endDelta=+1.2st want=rise OK "P.?"
+§NARR_FIT q2 cue=20.22 room=11.06 dur=7.66 -> DETAIL slack=+3.40 words=22
+§NARR_FIT q3 cue=32.38 room=11.82 dur=7.93 -> DETAIL slack=+3.89 words=22
+§NARR_FIT q4 cue=45.30 room=16.78 dur=12.89 -> DETAIL slack=+3.89 words=33
+§NARR_TONE q4#0 F WH rose=0st endDelta=-4.9st want=fall OK "How does it know?"
+§NARR_FIT trial cue=63.17 room=3.24 dur=2.35 -> DETAIL slack=+0.89 words=6

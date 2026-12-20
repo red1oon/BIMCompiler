@@ -1,0 +1,11 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT k1 cue=7.59 room=8.61 dur=6.21 -> DETAIL slack=+2.40 words=17
+§NARR_TONE k1#0 F WH rose=0st endDelta=-0.6st want=fall OK "Who calls cascade elements?"
+§NARR_FIT k2 cue=17.30 room=7.53 dur=4.63 -> DETAIL slack=+2.90 words=17
+§NARR_FIT k3 cue=28.26 room=8.98 dur=6.10 -> DETAIL slack=+2.88 words=18
+§NARR_TONE k3#0 F WH rose=0st endDelta=-2.1st want=fall OK "And what does on pointer up call?"
+§NARR_FIT k4 cue=43.22 room=15.48 dur=11.59 -> DETAIL slack=+3.89 words=36
+§NARR_TONE k4#0 F WH rose=0st endDelta=-1.9st want=fall OK "And who calls on pointer up?"
+§NARR_FIT trial cue=59.80 room=3.23 dur=2.35 -> DETAIL slack=+0.88 words=6

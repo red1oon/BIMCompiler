@@ -1,0 +1,11 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT a1 cue=0.00 room=998.70 dur=5.96 -> DETAIL slack=+992.74 words=16
+§NARR_TONE a1#0 F WH rose=0st endDelta=-4.8st want=fall OK "What can I ask?"
+§NARR_FIT a2 cue=0.00 room=998.70 dur=7.00 -> DETAIL slack=+991.70 words=18
+§NARR_TONE a2#0 F WH rose=0st endDelta=-0.4st want=fall OK "Which functions write the element positions?"
+§NARR_FIT a3 cue=0.00 room=998.70 dur=9.30 -> DETAIL slack=+989.40 words=25
+§NARR_FIT a4 cue=0.00 room=998.70 dur=7.42 -> DETAIL slack=+991.28 words=20
+§NARR_TONE a4#0 F WH rose=0st endDelta=-3.6st want=fall OK "And what does one function touch?"
+§NARR_FIT trial cue=0.00 room=998.70 dur=2.35 -> DETAIL slack=+996.35 words=6

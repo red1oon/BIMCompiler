@@ -1,0 +1,14 @@
+§FILM_VSC_TREE ep=04 work=/tmp/wt-ootb-jasad-film head=59cbad42e profile=/home/red1/.cache/film_jasad_tutorial/vscode04 (throwaway) display=:88
+§FILM_VSC_WINDOW id=2097155 size=Window 2097155   Position: 0,0 (screen: 0)   Geometry: 1920x1080 
+§FILM_CODEFACTS ep=04 active=true version=0.1.0 from=/tmp/wt-ootb-jasad-film/devtools/vscode/code-facts dict_ok=true dict_stale=false tables=442 vscode=1.151.0
+§FILM_OUTLINE fn=onPointerUp rows=39 writes_row_index=12 writes_row_line=682
+§FILM_STILL name=o_code geometry=1920x1080+0+0 bytes=235732
+§FILM_SHOT name=o_code {"kind":"code","file":"viewer/grid_drag.js","fn":"onPointerUp","line":644,"endLine":751}
+§FILM_STILL name=o_pick geometry=1920x1080+0+0 bytes=316925
+§FILM_SHOT name=o_pick {"kind":"outline_pick","fn":"onPointerUp","rows":39,"first":"646 if (longPressTimer)"}
+§FILM_STILL name=o_sel geometry=1920x1080+0+0 bytes=316820
+§FILM_SHOT name=o_sel {"kind":"outline_selected","index":12,"line":682,"step":"· · · · A.db.run('UPDATE element_transforms SET center_x = ?, center_y = ? WHERE guid = ?', [cm.newX, cm.newY, cm.gui…"}
+§FILM_STILL name=o_jump geometry=1920x1080+0+0 bytes=223135
+§FILM_SHOT name=o_jump {"kind":"jump","expected_line":682,"landed_line":682,"text":"A.db.run('UPDATE element_transforms SET center_x = ?, center_y = ? WHERE guid = ?',"}
+§FILM_VSC_DONE ep=04
+§FILM_VSC_SHOOT ep=04 stills=4 errors=0 done=Y

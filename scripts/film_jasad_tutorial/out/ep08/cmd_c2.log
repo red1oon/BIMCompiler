@@ -1,0 +1,4 @@
+$ node devtools/code-facts/code-facts.js contract --app viewer | grep -E 'UNDECLARED|§TABLE_CONTRACT app'
+  UNDECLARED writer: viewer/zz_second_writer_demo.js writes tasks. To allow it, add "viewer/zz_second_writer_demo.js" to the owners of {"question":"writes tasks"} in viewer/questions.json
+§TABLE_CONTRACT app=viewer written_tables=49 writers=108 declared=107/108 (lines in the file: 49 tables, 107 owners) undeclared=1 new_tables=0 stale=0 dynamic=11 same_without_schema=Y red=3/3 verdict=FAIL
+§EXIT 0

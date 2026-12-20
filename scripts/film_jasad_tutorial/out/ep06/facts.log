@@ -1,0 +1,4 @@
+§FACT_CMD id=touches_up exit=0 ms=239 lines=20 rows=18
+§FACT_SHOTS p_code,p_palette,p_up,p_off,p_steps,p_casc,p_strat
+§FILM_GUIDE url=https://red1oon.github.io/BIMCompiler/DeveloperGuide/#45-the-cockpit-which-seat-answers-which-question http=200 anchor=Y
+§FACTS ep=06 head=59cbad42e cmds=touches_up shots=7

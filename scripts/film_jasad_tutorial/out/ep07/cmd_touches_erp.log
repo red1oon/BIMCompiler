@@ -1,0 +1,6 @@
+$ node devtools/code-facts/code-facts.js q @touches erp/doc_cycle_validator.js postERPLedger --limit 20
+Line  What   Name       Mode
+231   table  fact_acct  W
+236   table  fact_acct  W
+2 row(s)
+§EXIT 0

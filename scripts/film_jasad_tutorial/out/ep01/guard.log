@@ -1,0 +1,8 @@
+§GUARD_FACT beat=i2 key=ext.listed voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=i4 key=dict.files voice=960 raw=960 words_in_text=Y OK
+§GUARD_FACT beat=i5 key=ext.commands voice=18 raw=18 words_in_text=Y OK
+§GUARD_GUIDE url=https://red1oon.github.io/BIMCompiler/DeveloperGuide/#44-the-code-dictionary-the-code-as-tables-asked-with-query http=200 anchor=Y OK
+§GUARD_CHECK the add-on ran from the INSTALLED copy, not from the repo OK FILM_CODEFACTS from=
+§GUARD_CHECK the pack line is there OK 
+§GUARD_RED planted a changed number in i4: judge FAILED it (good)
+§GUARD ep=01 facts=3 bad=0 checks_bad=0 guide=Y red=1/1 verdict=PASS

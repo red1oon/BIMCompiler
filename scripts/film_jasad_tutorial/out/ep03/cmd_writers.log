@@ -1,0 +1,8 @@
+$ node devtools/code-facts/code-facts.js q @writers element_transforms --limit 4
+File                                  Line  FunctionName      Mode  Certainty
+modeller/dxf2bim/ifc_extract_core.js  1109  extractToDb       DDL   EXACT
+modeller/dxf2bim/ifc_extract_core.js  1173  extractToDb       W     UNKNOWN
+modeller/routewalker.js               221   rwWalk            W     EXACT
+modeller/routewalker.js               1421  _rwInsertElement  W     EXACT
+26 row(s), 22 more not shown (--limit 26, or --json)
+§EXIT 0

@@ -1,0 +1,85 @@
+{
+ "ep": "05",
+ "head": "59cbad42e315fc061d99795e62952c94b16b151e",
+ "cmds": {
+  "callers": {
+   "typed": "node devtools/code-facts/code-facts.js q @callers cascadeElements",
+   "exit": 0,
+   "ms": 228,
+   "shown": [
+    "File                 Line  FunctionName   How        Certainty  TargetFile           TargetLine",
+    "viewer/grid_drag.js  635   onPointerMove  same file  EXACT      viewer/grid_drag.js  126",
+    "viewer/grid_drag.js  658   onPointerUp    same file  EXACT      viewer/grid_drag.js  126",
+    "2 row(s)"
+   ],
+   "rows": 2
+  },
+  "callsof": {
+   "typed": "node devtools/code-facts/code-facts.js q @calls-of viewer/grid_drag.js onPointerUp --limit 3",
+   "exit": 0,
+   "ms": 229,
+   "shown": [
+    "Line  Callee           How        Certainty  TargetFile           TargetFunction   TargetLine",
+    "658   cascadeElements  same file  EXACT      viewer/grid_drag.js  cascadeElements  126",
+    "684   log              same file  EXACT      viewer/grid_drag.js  log              53",
+    "686   log              same file  EXACT      viewer/grid_drag.js  log              53",
+    "13 row(s), 10 more not shown (--limit 13, or --json)"
+   ],
+   "rows": 13
+  },
+  "callers_up": {
+   "typed": "node devtools/code-facts/code-facts.js q @callers onPointerUp",
+   "exit": 0,
+   "ms": 231,
+   "shown": [
+    "0 row(s)"
+   ],
+   "rows": 0
+  },
+  "wire": {
+   "typed": "grep -n \"addEventListener('pointerup', onPointerUp)\" viewer/grid_drag.js",
+   "exit": 0,
+   "ms": 4,
+   "shown": [
+    "802:    canvas.addEventListener('pointerup', onPointerUp);"
+   ],
+   "rows": null
+  }
+ },
+ "shots": {
+  "c_code": {
+   "kind": "code",
+   "fn": "cascadeElements",
+   "line": 126
+  },
+  "c_pick": {
+   "kind": "callers_pick",
+   "fn": "cascadeElements",
+   "rows": 2,
+   "list": "onPointerMove:635 onPointerUp:658"
+  },
+  "c_jump": {
+   "kind": "jump",
+   "expected_line": 658,
+   "expected_fn": "onPointerUp",
+   "landed_line": 658,
+   "text": "var cascadeMoves = cascadeElements("
+  },
+  "c_none": {
+   "kind": "callers_none",
+   "fn": "onPointerUp",
+   "rows": 0,
+   "message": "Code Facts: no call to onPointerUp that the text proves (it may be handed over as a value, called as a method of an object, or wired to an event)"
+  },
+  "c_wire": {
+   "kind": "code",
+   "line": 802,
+   "text": "canvas.addEventListener('pointerup', onPointerUp);"
+  }
+ },
+ "guide": {
+  "url": "https://red1oon.github.io/BIMCompiler/DeveloperGuide/#44-the-code-dictionary-the-code-as-tables-asked-with-query",
+  "http": 200,
+  "anchor": "Y"
+ }
+}

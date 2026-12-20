@@ -1,0 +1,3 @@
+$ git diff -U0 --word-diff=porcelain --word-diff-regex='"[^"]+"' -- viewer/questions.json | grep '^+"'
++"viewer/zz_second_writer_demo.js"
+§EXIT 0

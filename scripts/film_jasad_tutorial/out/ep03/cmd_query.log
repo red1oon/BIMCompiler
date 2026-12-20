@@ -1,0 +1,8 @@
+$ node devtools/code-facts/code-facts.js q 'new Query("CF_TableAccess","TableName=? AND Mode=?").setParameters("element_transforms","W").setSelectColumns("File","Line","FunctionName").setOrderBy("File, Line").list()' --limit 4
+File                                  Line  FunctionName
+modeller/dxf2bim/ifc_extract_core.js  1173  extractToDb
+modeller/routewalker.js               221   rwWalk
+modeller/routewalker.js               1421  _rwInsertElement
+modeller/str_walker_outliner.js       216   _openBuffer
+21 row(s), 17 more not shown (--limit 21, or --json)
+§EXIT 0

@@ -1,0 +1,16 @@
+§FILM_VSC_TREE ep=05 work=/tmp/wt-ootb-jasad-film head=59cbad42e profile=/home/red1/.cache/film_jasad_tutorial/vscode05 (throwaway) display=:88
+§FILM_VSC_WINDOW id=2097155 size=Window 2097155   Position: 0,0 (screen: 0)   Geometry: 1920x1080 
+§FILM_CODEFACTS ep=05 active=true version=0.1.0 from=/tmp/wt-ootb-jasad-film/devtools/vscode/code-facts dict_ok=true dict_stale=false tables=442 vscode=1.151.0
+§FILM_CALLERS fn=cascadeElements rows=2 onPointerMove@635,onPointerUp@658
+§FILM_STILL name=c_code geometry=1920x1080+0+0 bytes=217514
+§FILM_SHOT name=c_code {"kind":"code","fn":"cascadeElements","line":126}
+§FILM_STILL name=c_pick geometry=1920x1080+0+0 bytes=230560
+§FILM_SHOT name=c_pick {"kind":"callers_pick","fn":"cascadeElements","rows":2,"list":"onPointerMove:635 onPointerUp:658"}
+§FILM_STILL name=c_jump geometry=1920x1080+0+0 bytes=210187
+§FILM_SHOT name=c_jump {"kind":"jump","expected_line":658,"expected_fn":"onPointerUp","landed_line":658,"text":"var cascadeMoves = cascadeElements("}
+§FILM_STILL name=c_none geometry=1920x1080+0+0 bytes=231085
+§FILM_SHOT name=c_none {"kind":"callers_none","fn":"onPointerUp","rows":0,"message":"Code Facts: no call to onPointerUp that the text proves (it may be handed over as a value, called as a method of an object, or wired to an event)"}
+§FILM_STILL name=c_wire geometry=1920x1080+0+0 bytes=248172
+§FILM_SHOT name=c_wire {"kind":"code","line":802,"text":"canvas.addEventListener('pointerup', onPointerUp);"}
+§FILM_VSC_DONE ep=05
+§FILM_VSC_SHOOT ep=05 stills=5 errors=0 done=Y

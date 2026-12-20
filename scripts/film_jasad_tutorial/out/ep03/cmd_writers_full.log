@@ -1,0 +1,30 @@
+$ node devtools/code-facts/code-facts.js q @writers element_transforms --limit 100
+File                                  Line  FunctionName                   Mode  Certainty
+modeller/dxf2bim/ifc_extract_core.js  1109  extractToDb                    DDL   EXACT
+modeller/dxf2bim/ifc_extract_core.js  1173  extractToDb                    W     UNKNOWN
+modeller/routewalker.js               221   rwWalk                         W     EXACT
+modeller/routewalker.js               1421  _rwInsertElement               W     EXACT
+modeller/str_walker_outliner.js       216   _openBuffer                    W     EXACT
+modeller/str_walker_outliner.js       607   _reDeriveXEdgesWithGeo         W     EXACT
+modeller/str_walker_outliner.js       629   _reinitStrWalkWithGeo          W     EXACT
+modeller/str_walker_outliner.js       911   composeGhostsFromAggregates    DDL   EXACT
+modeller/str_walker_outliner.js       946   composeGhostsFromAggregates    W     EXACT
+modeller/tools/walk_node.js           71    walkLive                       W     EXACT
+viewer/grid_drag.js                   682   onPointerUp                    W     EXACT
+viewer/grid_drag.js                   773   undo                           W     EXACT
+viewer/grid_drag.js                   902   _replayCascade                 W     EXACT
+viewer/grid_overlay.js                1683  A.toggleGridOverlay            W     EXACT
+viewer/grid_recompose.js              527   _persistCenter                 W     EXACT
+viewer/import_db_builder.js           64    buildImportDBs                 DDL   EXACT
+viewer/import_db_builder.js           87    buildImportDBs                 W     UNKNOWN
+viewer/measure.js                     95    A._ensureClashIndexes          DDL   EXACT
+viewer/routewalker.js                 121   rwWalk                         W     EXACT
+viewer/routewalker.js                 1244  _rwInsertElement               W     EXACT
+viewer/scene.js                       1325  A._mergeDbIntoScene            W     EXACT
+viewer/scene.js                       1450  A._mergeSplitDbIntoScene       W     EXACT
+viewer/scene.js                       2346  A.composeGhostsFromAggregates  DDL   EXACT
+viewer/scene.js                       2385  A.composeGhostsFromAggregates  W     EXACT
+viewer/streaming.js                   436   A.streamBuilding               W     UNKNOWN
+viewer/wizard_orientation.js          87    applyFlip                      W     EXACT
+26 row(s)
+§EXIT 0

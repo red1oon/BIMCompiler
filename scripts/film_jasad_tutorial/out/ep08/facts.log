@@ -1,0 +1,11 @@
+§FACT_CMD id=c0 exit=0 ms=15210 lines=1 rows=null
+§FACT_CMD id=c1 exit=0 ms=17 lines=3 rows=null
+§FACT_CMD id=c2 exit=0 ms=15373 lines=2 rows=null
+§FACT_CMD id=c2x exit=0 ms=15419 lines=1 rows=null
+§FACT_CMD id=c3 exit=0 ms=12286 lines=1 rows=null
+§FACT_CMD id=c4 exit=0 ms=14 lines=1 rows=null
+§FACT_CMD id=c5 exit=0 ms=15409 lines=1 rows=null
+§FACT_SHOTS 
+§FILM_GUIDE url=https://red1oon.github.io/BIMCompiler/DeveloperGuide/#44-the-code-dictionary-the-code-as-tables-asked-with-query http=200 anchor=Y
+§FACT_CLEAN tree after the demo: clean (the scratch file and the staged change are gone)
+§FACTS ep=08 head=59cbad42e cmds=c0,c1,c2,c2x,c3,c4,c5 shots=0

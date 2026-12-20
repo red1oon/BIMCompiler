@@ -1,0 +1,21 @@
+$ node devtools/code-facts/code-facts.js q @
+saved questions (code-facts q @<name> [arguments]):
+  @writers         every place that writes a table   e.g. code-facts q @writers element_transforms
+  @readers         every place that reads a table   e.g. code-facts q @readers tasks
+  @tables-of       the tables one file touches, and how   e.g. code-facts q @tables-of viewer/scene.js
+  @functions-of    the named functions of one file   e.g. code-facts q @functions-of viewer/scene.js
+  @shared          tables touched by more than one app (where the apps meet)   e.g. code-facts q @shared
+  @most-written    the tables with the most writing places in one app   e.g. code-facts q @most-written viewer
+  @run-time        statements whose table name is built while the program runs (listed, not guessed)   e.g. code-facts q @run-time modeller
+  @field-writers   every place that sets a field of the shared object (APP.x / A.x)   e.g. code-facts q @field-writers camera
+  @field-readers   every place that reads a field of the shared object   e.g. code-facts q @field-readers camera
+  @who-prints      every place that prints a § tag   e.g. code-facts q @who-prints §DRAG_PERSIST
+  @uses-of         every place that uses a module (a published global such as ModelLayer, Bonsai, ScheduleGate), with the member it uses   e.g. code-facts q @uses-of ScheduleGate
+  @touches         everything one function touches: tables, shared-object fields, § tags, other modules (its profile)   e.g. code-facts q @touches viewer/grid_drag.js onPointerUp
+  @kinds           each function of a file and its kind (writes data, reads data, sets shared state …), with what it touches counted   e.g. code-facts q @kinds viewer/grid_drag.js
+  @outline         the steps of one function, in order: conditions, loops, calls, returns, with what each step touches (· marks the depth)   e.g. code-facts q @outline viewer/grid_drag.js onPointerUp
+  @steps-of-kind   every step of one kind in a file (if, loop, try, return, throw, call, set, callback, defines …)   e.g. code-facts q @steps-of-kind viewer/grid_drag.js throw
+  @calls-of        what one function calls, and the function each call lands on (only calls the text proves; see How and Certainty)   e.g. code-facts q @calls-of viewer/grid_drag.js onPointerUp
+  @callers         who calls a function of this name (TargetFile tells two functions of one name apart)   e.g. code-facts q @callers cascadeElements
+your own: ~/.config/code-facts/queries.json (same shape as devtools/code-facts/queries.json)
+§EXIT 0

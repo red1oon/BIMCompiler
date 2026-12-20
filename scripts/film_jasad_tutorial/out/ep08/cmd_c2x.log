@@ -1,0 +1,3 @@
+$ node devtools/code-facts/code-facts.js contract --app viewer > /dev/null 2>&1; echo "contract exit code: $?"
+contract exit code: 1
+§EXIT 0

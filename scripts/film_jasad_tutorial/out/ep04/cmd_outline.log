@@ -1,0 +1,12 @@
+$ node devtools/code-facts/code-facts.js q @outline viewer/grid_drag.js onPointerUp --limit 8
+Line  Step                                                          Calls            Touches
+646   if (longPressTimer)
+646   · clearTimeout(longPressTimer);                               clearTimeout
+649   if (!dragging)
+649   · return;
+650   if (A.controls)
+650   · A.controls.enabled = true;                                                   R field controls
+656   if (Math.abs(delta) > 0.001)                                  Math.abs
+658   · var cascadeMoves = cascadeElements( dragAxis, dragIdx, dr…  cascadeElements  R field db
+39 row(s), 31 more not shown (--limit 39, or --json)
+§EXIT 0

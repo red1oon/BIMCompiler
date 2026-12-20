@@ -1,0 +1,21 @@
+$ node devtools/vscode/code-facts/tests/witness_codefacts_panel.js
+  PASS population-nonempty (78 rows)
+  PASS schema-valid (all 78 rows)
+  PASS the panel answers for the function the line is in
+  PASS T1 the panel's rows = the terminal's `q @touches` rows
+  PASS T2 every lit shape names rows of that function, a shape of the model and a declared effect; an ERP document lights only through a window the dictionary gives the table
+  PASS T3 every row is drawn or listed "not on the picture", never both, never neither
+  PASS T9 the page draws it so: as many lit tiles as lit shapes, every class tile present, as many rows, off-rows and steps as the object holds
+  PASS the sample holds all three apps and at least one function that lights a shape
+  PASS redControl-detected (witness can fail)
+§WITNESS_CODEFACTS_PANEL pass=9 fail=0 ran=78
+  PASS T4 the panel's 20 shapes = the 20 classes of buildings/Duplex_extracted.db (1193 elements), and the committed light_model.gen.json is what the DB gives
+  PASS T5 light_model.json: 45 lines, 0 name a table or effect that does not exist · coverage: 44 of 116 BIM tables the viewer and the modeller touch (1624 of 1815 touching places); 55 more are ERP tables (the trade cycle, T11) · red: a planted line for a table that does not exist is caught=true
+  PASS T10 erp_model.gen.json is what erp/ad_seed.db gives (710 tables by their Zoom window, 24 by a tab, 373 windows); hand SQL on the dictionary disagrees on 0 of 734 tables
+  PASS T11 light_model.json "erp": 9 documents and 6 groups name 78 windows, 0 not an active window of the dictionary, 0 named twice, 0 hand-placed tables wrong · coverage: 136 of 188 ERP tables the code touches (2305 of 2543 touching places); 45 are another module's (218 places), 7 stand on no window (20 places): each listed "not on the picture" · red: a planted window the dictionary does not hold is caught=true; a document lit through a window that is not the table's is refused=true
+  PASS T12 the class refinement: 242 statements name a class on a table of the building picture; 153 are narrowed to the classes named (0 of them wrongly), 89 keep the whole building (a negative test 35 · a part of the statement is built at run time 15 · no class named 14 · an outer join 9 · an OR with another test 8 · a class named outside a plain class test 6 · a CASE 2) · planted statements exact 14/14 · red: a NOT IN and a NOT IN (sub-select) are not narrowed=true
+  PASS T6 a function that touches nothing: 10/10 say so, light no shape, and still show their steps
+  PASS T7 opened on isAdministrator, cursor moved into getWindowFromMenu: the object posted is getWindowFromMenu (followed=true) · line 1 of erp/ad_parser.js (top-level code) posts "no function", not the last function=true · a click on a row opens its file=true
+  PASS T8 the page names no http(s) URL, forbids every source but its own nonce, may load no file, holds the 20 shapes and the 9 documents; its script parses and carries the very render function T9 ran (true); the command is registered and listed
+§CODEFACTS_PANEL functions=78 rows_same=78/78 lit=617 lit_backed=78/78 drawn_same=78/78 not_on_picture=489 mapped=44/116 shapes=20 erp_lit=78 erp_mapped=136/188 docs=9 class_named=153/242 named_lit=10 empty_said=10/10 follows_cursor=Y red=6/6 verdict=PASS
+§EXIT 0

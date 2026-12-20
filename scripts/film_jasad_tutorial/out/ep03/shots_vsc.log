@@ -1,0 +1,11 @@
+§FILM_VSC_TREE ep=03 work=/tmp/wt-ootb-jasad-film head=59cbad42e profile=/home/red1/.cache/film_jasad_tutorial/vscode03 (throwaway) display=:88
+§FILM_VSC_WINDOW id=2097155 size=Window 2097155   Position: 0,0 (screen: 0)   Geometry: 1920x1080 
+§FILM_CODEFACTS ep=03 active=true version=0.1.0 from=/tmp/wt-ootb-jasad-film/devtools/vscode/code-facts dict_ok=true dict_stale=false tables=442 vscode=1.151.0
+§FILM_STILL name=v_savedlist geometry=1920x1080+0+0 bytes=341621
+§FILM_SHOT name=v_savedlist {"kind":"savedlist","questions":17,"names":"@writers @readers @tables-of @functions-of @shared @most-written @run-time @field-writers @field-readers @who-prints @uses-of @touches @kinds @outline @steps-of-kind @calls-of @callers"}
+§FILM_STILL name=v_saved_writers geometry=1920x1080+0+0 bytes=342918
+§FILM_SHOT name=v_saved_writers {"kind":"saved","question":"@writers element_transforms","rows":26,"first":"modeller/dxf2bim/ifc_extract_core.js:1109"}
+§FILM_STILL name=v_saved_touches geometry=1920x1080+0+0 bytes=241876
+§FILM_SHOT name=v_saved_touches {"kind":"saved","question":"@touches viewer/grid_drag.js onPointerUp","rows":18,"first":"650 field controls"}
+§FILM_VSC_DONE ep=03
+§FILM_VSC_SHOOT ep=03 stills=3 errors=0 done=Y
