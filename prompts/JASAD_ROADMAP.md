@@ -17,7 +17,8 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | B1 | `code-facts dict` honours a private output path | 4 One door | ✅ #4205 | nothing |
 | B2 | Modeller and ERP writers contracts in CI | 2 Trust | ✅ #4205 | tell live sessions once |
 | C1 | `code-facts ratchet` + one baseline file | 2 Trust | READY | nothing |
-| D1 | The dictionary windows: read-only, plain titles, tabs for steps / calls / fields | 4 One door | ⛔ shipped engine | nothing |
+| C2 | The ratchet in CI: the dictionary may not read less after a PR | 2 Trust | READY | C1; tell live sessions once |
+| D1 | The dictionary windows: read-only (the tables staged as views, legacy `GridTab.java:155`), plain titles, tabs for steps / calls / fields | 4 One door | READY (owner said yes 2026-12-20) | tell live sessions once |
 | D2 | `scripts/dev.js` builds the dictionary | 4 One door | READY | B1 |
 | E1 | `code-facts new`: a row in, a stub + its declaration + its witness out | 3 Write | READY | A1 |
 | F1 | The cheat sheet as a guide page in the repo | 5 Community | READY | nothing |
@@ -28,6 +29,14 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | H4 | `code-facts drill`: the tool sets a new exercise each day | 5 Community | READY | nothing |
 | H5 | Course lesson 4 "Start something new" | 5 Community | WAITS | E1 |
 | H6 | The course as a BOOK: a student exercise guide, a picture beside every step, printable PDF | 5 Community | READY (binding on H1 to H3) | H1 |
+| I1 | Completions from the dictionary (tables, columns, shared fields, § tags, global members) | 3 Write | READY | nothing |
+| I2 | Warnings as you type: what CI will say, before the push | 3 Write | READY | B2 (merged) |
+| I3 | Insert the house pattern: a read / write of a table copied from how the app already does it | 3 Write | READY | nothing |
+| J1 | The SUSTAIN ratchets (long files, vendored versions, co-changed pairs, files per commit, `sw.js` share) | 2 Trust | READY (a resume JASAD session) | C1 (merged) |
+| J2 | The SCALE ratchets, harvested from saved logs (heap per million vertices, largest model, geometry released) | 2 Trust | READY | C1 (merged) |
+| J3 | The scorecard (`ratchet --scorecard`), the Fable review's deliverable | 2 Trust | READY | J1, J2 |
+| ⛔ J4 | Three levers: one three.js, one copy of identical libraries, `sw.js` written at deploy | 2 Trust | OWNER | three questions, each measured first |
+| J5 | Close `SCALE_SUSTAIN_RATCHETS.md` (the Fable review DONE) | 2 Trust | READY | J1 to J3 |
 | ⛔ G1 | The commit gate RUNS the impact's witnesses | 2 Trust | OWNER | "May the bump gate run the witnesses of files that read what a changed file writes, within the 10-minute budget?" |
 | ⛔ G2 | A declaration GENERATES the access code that runs | 3 Write | OWNER | "May a row in the dictionary generate code a user's browser runs (today it only checks)?" |
 | ⛔ G3 | The add-on as a released install file | 5 Community | OWNER | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
@@ -156,6 +165,18 @@ number), value, direction ("down" = may only fall, "up" = may only rise), tolera
 `untied=` (down) · `§CODE_DICT parse_errors=` (down) · `§TABLE_CONTRACT_ALL` undeclared (down) · the boot weight per app
 (`scripts/boot_weight.js`, its `boot_weight_baseline.json` is absorbed or pointed at: ONE baseline) · witnesses with a `PROVES:` line
 (up; 89 today) · functions with an outline (up). The value written is the one measured on the commit of the PR.
+**The 'resume Fable review' task is FOLDED IN HERE (owner 2026-12-20: *"you also examined 'resume Fable review' as overlapping some of
+your resume software tasks, have you attended to them?"*).** Its three unowned groups (`SCALE_SUSTAIN_RATCHETS.md` §ASSESSMENT) are
+ratchets of this file, each named so none is lost; all static, the 4D fence holds (measure 4D files, change none):
+(a) **size and memory ceilings (F-2)**: below · (b) **SCALE**: heap per million vertices, the largest building that loads, geometry
+released off screen: each read from a number a saved log or `docs/BrowserScaleBenchmark.md` already states (its command or log path is
+the `how`); none is re-run; one with no saved number is `"how": "manual: …"`, `NOT MEASURED` · (c) **SUSTAIN**: *one version per
+vendored library* (count of libraries present in more than one version, read from each copy's own header; down) · *files a session
+can read whole* (count of app files over the line count the task's measuring step names; if it names none, use the count over 2,000
+lines and say so; down) · *files that always change together* (from `git log` over 90 days: the count of file pairs co-changed in more
+than half of either's commits; down; report the top 5 pairs). The measuring code for (c) is small functions in `ratchet.js` (no such
+command exists yet: say so in STATUS). When C1 is on main: write the pointer in `SCALE_SUSTAIN_RATCHETS.md` §RESULT with the three
+groups' first values, so that file is closed.
 F-2's size and memory ceilings: take each from the number `code-facts cost` / the bake logs already print; one that needs a browser
 or GPU run is listed `"how": "manual: <the command>"` and reported `NOT MEASURED`, never guessed. Static measurement only; the 4D fence holds.
 **Witness** `devtools/code-facts/tests/witness_ratchet.js`, `§RATCHET_W ratchets= measured= not_measured= same= better= worse= planted= red= verdict=`:
@@ -165,13 +186,56 @@ than now on a "down" ratchet → WORSE, exit 1 (**red**) · `--write` on a WORSE
 'resume Fable review' trigger (a memory file: not the builder's to edit).
 **Not in this item:** the ratchet as a CI check (after a week of local use; own decision).
 
+## C2 — The ratchet in CI: the dictionary may not read LESS after a PR   (READY; needs C1; tell the live sessions once)
+**Issue (owner 2026-12-20):** *"JASAD and present vibe coding is compatible but I am worried they may drift apart perhaps some
+structural change during code expansion."* Measured state: CI fails an undeclared module, an undeclared table writer, an impure core
+file. It does NOT fail code written in a shape the dictionary cannot read: that code merges green and the dictionary just knows less.
+It happened once: `viewer/grid_drag.js` bound the shared object late and the field index saw 0 of its 61 sites until G11.
+**Decided (session; this replaces C1's line "Not in this item: the ratchet as a CI check"):** the READ-COVERAGE ratchets gate every
+PR from the day C1 is on main; the size / memory ratchets (F-2) stay local.
+**Build.** (1) In `ratchets.json` mark the coverage ratchets `"gate": true`. They are numbers the generators ALREADY print (extract,
+never invent): `§APP_SURFACE phantom=` and `untied=` (down) · `§CODE_DICT parse_errors=` (down) · statements with `Certainty` DYNAMIC
+or UNKNOWN (down) · the count of distinct `DbHandle` names in `CF_TableAccess` (down: a new handle NAME is a new shape) ·
+`§CODE_DICT_CALLS ambiguous=` (down) · functions with an outline as a share of named functions (up, tolerance 0.5 point) ·
+`§TABLE_CONTRACT_ALL` undeclared (down). Read the real line names in the generators before writing a `how`; a number none of them
+prints is NOT added. (2) `code-facts ratchet --gate`: runs only the gated ones off ONE private dictionary build, exits 1 on any WORSE,
+and for each WORSE prints WHERE: the rows that are new against the base (`--base origin/main`: the new DYNAMIC statements, the new
+untied sites, the new handle name, each as `File | Line | Function | What`), then the two ways out in plain words: *write it in a
+shape the dictionary reads (see the rows of the same table: `code-facts q @writers <table>`)*, or *accept it:
+`code-facts ratchet --accept <name> --why "<reason>"`*, which moves the baseline AND stores `why`, `accepted_at` (commit) on that
+line, so the acceptance is a reviewed line of the PR's diff. `--write` still never stores a worse value. (3) `ci.yml` `fast-checks`:
+one step "The dictionary reads no less (W-RATCHET-GATE)", same "the verdict line must say PASS" rule as its neighbours. Measure the
+step on the runner; over 90 s → build the dictionary once in the job and share the file with the contract step (say which was done).
+**Before the merge:** one information-only message to each live local session (as B2): "after this PR, a change that makes the code
+dictionary read less (SQL built at run time, a new database handle name, an untied use of the shared object) fails CI with the rows
+and the fix; `code-facts ratchet --gate` shows it locally".
+**Witness** `devtools/code-facts/tests/witness_ratchet_gate.js`, `§RATCHET_GATE_W gated= measured= worse_caught= where_rows= accepted_with_why=
+accept_without_why_refused= planted= red= verdict=`: in a temp copy of a small tree with its own baseline: R1 a planted file with one
+run-time-built statement → that ratchet WORSE, exit 1, the WHERE rows name the planted file and line · R2 a planted new handle name
+→ caught, named · R3 `--accept` without `--why` refuses; with it the gate passes and the line holds the reason · R4 an unchanged tree
+= SAME, exit 0 · **red:** a gate that compares totals but skips the handle count lets R2 through · INCONCLUSIVE when no gated ratchet
+could be measured. Then the fast checks.
+**Guide:** Developer Guide §4.5 table: "did my change make the code harder to read for the tools | terminal | `code-facts ratchet --gate`";
+§9 (breakers) one line.
+
 ## D1 — The dictionary windows: read-only, plain titles, tabs for steps, calls and fields   (READY)
 **State.** `code-facts dict --bundle` stages two windows through Ninja (`CF Table`, `CF Module`); a row can be typed over (it changes
 only the ERP copy, never the code); `CF_Step`, `CF_Call`, `CF_FieldAccess.Certainty`, `CF_Function` are not shown.
 **AD-LAYER LAW applies in full:** no window code. Everything below is DATA in the generated bundle, handled by the one generic
 engine; if the engine cannot do it from data, the fix is in the generic layer with the iDempiere class cited
 (`GridTab.isReadOnly`, `AD_Tab.IsReadOnly`, `AD_Table.AccessLevel`), never a `CF_` special case.
-**Build.** In the bundle generator: (1) every tab `IsReadOnly = Y`, `IsInsertRecord = N`, no delete; (2) window and tab names in
+**UNBLOCKED and CORRECTED 2026-12-20 (owner, to the builder's ⛔ question on the shipped Ninja engine): *"Yes you may improve the
+Ninja that way. But I thought a read only is governed at AD Table level as a View?"*** He is right, and it replaces item (1) below:
+read-only comes from the TABLE being a view, as in legacy: `GridTab.java:155` `m_mTable.setReadOnly(m_vo.IsReadOnly || m_vo.IsView)`
+(`GridTabVO.java:150-151` reads `AD_Table.IsView`). The `CF_` tables are a view of the code, so the bundle stages them
+`AD_Table.IsView = 'Y'`; no per-tab `IsReadOnly`. The mechanism is PORTED into the generic engine: the Ninja staging carries `IsView`
+and the window / tab names from the model; the generic grid (`erp/ad_gridtab.js`, today `isReadOnly: !!tab.isReadOnly` and no
+`IsView`) takes read-only = `IsReadOnly || the table's IsView`. **Denominator from the dictionary:** `erp/ad_seed.db` holds 158 of
+1,004 `AD_Table` rows with `IsView='Y'` (measured 2026-12-20): the witness states X of N view-backed tabs refuse edit / New / Delete
+for the role, N from the seed, plus the staged `CF_` windows; **red:** a view-backed tab that still offers New. An existing window
+whose behaviour changes is named in STATUS (the twin rule at work). Shipped ERP files change: bump + the ERP parity gate, the live
+sessions told once, its own bim-ootb PR.
+**Build.** In the bundle generator: (1) ~~every tab `IsReadOnly = Y`, `IsInsertRecord = N`, no delete~~ the `CF_` tables staged as views (above); (2) window and tab names in
 plain words: *Code: Tables* (tabs *Table* → *Read and written at*) · *Code: Files* (tabs *File* → *Tables it touches* →
 *Functions* → *Steps* / *Calls* / *Fields it uses*) · a third window *Code: Functions* only if the tab depth of the engine
 forbids the chain (measure; say which); (3) `Certainty` shown as a list column on the field and call tabs; (4) Zoom from a
@@ -466,6 +530,189 @@ pointing at the course. The owner's local sheet is not the builder's to edit: re
   **Dropped (Decided 6).** D4 of the seed "save one question of your own": it writes the learner's own `~/.config` file; no honest picture or check of it. The seed's `@proofs-of viewer/grid_drag.js` row changed meaning: it answers one `NAMES` row, not "0 rows", and became a teaching step (2.2). H3's six candidates all behaved; the witness applies each in a scratch worktree and finds the tree hash unchanged.
   **H4 `code-facts drill` stays READY**, not started (owner 2026-12-20: go easy on PRs until the session closes).
   **Found in the tool, not fixed here.** `cf check` prints `verdict=FAIL` and exits 0. `cf q` ignores `CODE_FACTS_DICT` (it reads `~/.cache` or `--db`), while `cf impact` honours it. The new witness skeleton FAILs on an empty population (the spec said INCONCLUSIVE). `cf contract` with one undeclared writer also prints `FAIL red: a planted undeclared writer ... is caught` (the red control is fooled by the real undeclared one). `cf dict --out <file>` already works on main (`gen_code_dict.js` has `--out`), so the private dictionary needs no B1 for the terminal. The terminal `cf tag` output names `bim-compiler — checkout not found` when no compiler checkout is given.
+
+---
+
+## I — JASAD WRITES WITH YOU: help while you type, fed only by the dictionary   (owner 2026-12-20: "Yes do that")
+
+**Owner, 2026-12-20:** *"Does the roadmap also lay out how JASAD can be a writer or code assistant?"* It did only in part (E1 starts a
+skeleton; A2 / A3 say what a change touches). This letter is the part that works WHILE the developer types. **No AI, no network, no
+guess:** every suggestion is a row of the dictionary or a pattern COPIED from code that already exists (the project's prime rule:
+extract, copy patterns you find, never invent); where the dictionary has no row the tool offers nothing and says why.
+**One implementation:** the logic of each item is ONE lib under `devtools/code-facts/` that takes (file text, cursor, dictionary) and
+returns ROWS; the VS Code add-on and a terminal verb both call it (the terminal verb is also how the witness judges it). The add-on
+stays plain JS with no dependency (`§CODEFACTS_ISOLATION deps=0`). Nothing a deployed page loads changes.
+**Keep it quiet (the lane's rule):** a WARNING only where CI would fail the same thing; everything else is a suggestion that appears
+when asked for (the completion list) or a grey hint. A setting `codeFacts.assist` (`on` / `hints-off` / `off`) turns it down.
+**Order: I1 → I2 → I3.** One bim-ootb PR per item (each is useful alone), one BIMCompiler PR per item for status + guide + cheat sheet step.
+
+### I1 — Completions from the dictionary   (READY)
+**Build.** `devtools/code-facts/complete.js` `complete({ file, text, offset, dict })` → rows `Label | Kind | Detail | Insert | From`;
+the verb `code-facts complete <file> <line> <col> [--json]`; in the add-on ONE `registerCompletionItemProvider` for JavaScript that
+maps the rows to items. What is offered, each only in its own place (found by the PARSER, `lib/js_facts.js` / espree: inside which
+string literal, after which token; never a regex over the line):
+| Where the cursor is | Offered | From |
+|---|---|---|
+| in a SQL string, after `FROM` / `JOIN` / `INTO` / `UPDATE` / `TABLE` | table names of THIS app's databases, most-used first; Detail = "N writers, M readers" | `CF_Table`, `CF_TableAccess` |
+| in a SQL string, where a column fits and the statement's table is known | that table's columns | `CF_Table.Columns` |
+| after the shared object's name and a dot (the name TIED in this file, G13) | its fields, Detail = the file that sets it | `CF_Field`, `CF_FieldAccess` |
+| in a string that starts with `§` | the § tags this file or its module already prints, then the app's | `CF_Tag`, `CF_TagSite` |
+| after a published global's name and a dot (`ModelLayer.`, `Bonsai.` …) | the members other files use | `CF_Global`, `CF_GlobalUse` |
+Nothing is offered in comments, in a string that is not SQL (judged as G0 judges: the text parses as a statement prefix), or when the
+dictionary is stale for this file (the status bar says "dictionary is older than this file: run Build").
+**Witness** `devtools/code-facts/tests/witness_complete.js`, `§COMPLETE_W places= cases= same_as_hand_sql= offered_in_comment= offered_in_plain_string=
+stale_said= addon_same= planted= red= verdict=`: population = 40 real cursor places taken from the dictionary (10 table places from
+`CF_TableAccess` lines, 10 field places, 10 tag places, 10 global places): the offered set equals a hand-SQL list written apart ·
+planted file: a cursor in a comment and in a plain string offer nothing (**red:** a line-regex version offers there) · the add-on
+provider (through the shared vscode stub) returns the same labels as the verb · INCONCLUSIVE with an empty dictionary.
+**Guide:** §4.1 list of what the add-on does; cheat sheet / Quick Start: one step "type FROM and pick a table".
+
+### I2 — Warnings as you type: the rules CI will apply, before you push   (READY; B2 is merged)
+**Build.** `devtools/code-facts/advise.js` `advise({ file, text, dict, questions })` → rows `Line | Col | Rule | Severity | Message | Fix`;
+the verb `code-facts advise <file>`; in the add-on ONE diagnostic collection `code-facts-advise` refreshed on save (not on every key).
+| Rule | Fires when | Severity | Quick fix (a code action) |
+|---|---|---|---|
+| `undeclared-writer` | this file writes a table and is not on that table's line in `<app>/questions.json` (the SAME function W-TABLE-CONTRACT uses: import it, do not rewrite it) | Warning (CI fails it) | add this file to that line (`gen_code_dict --declare`'s own writer) |
+| `unknown-table` | a SQL literal names a table no database of this app has | Information | the three nearest names |
+| `unknown-column` | a column the named table does not have | Information | the nearest names |
+| `run-time-sql` | a statement whose table name is built while the program runs, where every piece is a literal in the same function | Hint | none: the message names C2's ratchet |
+| `new-field` | the first write anywhere of a field of the shared object | Hint | "declare its owner: `code-facts new field …`" (text only until E1 is on main) |
+| `untied` | a use of the shared object the index cannot tie (G13's `untied`) | Hint | none |
+Existing collections (`code-facts-core-pure`, `-catalog`, `-bump`) are not touched and nothing is reported twice.
+**Witness** `devtools/code-facts/tests/witness_advise.js`, `§ADVISE_W rules= clean_files= false_alarms= planted= caught= contract_same= fix_applied= red= verdict=`:
+V1 on main, for all three apps: `undeclared-writer` rows = W-TABLE-CONTRACT's undeclared list (0 today) and `false_alarms` on the
+Warning rule = 0 over every file · V2 the Information / Hint rules counted over the whole tree and the count STATED (a rule that
+fires on more than 3 % of files is too loud: lower it to off-by-default and say so) · V3 planted file per rule → caught at the right
+line · V4 the `undeclared-writer` quick fix makes the contract pass · **red:** a writer rule that ignores `questions.json` flags every
+writer · INCONCLUSIVE with no dictionary.
+**Guide:** §4.1; §5 (change flow) one line: "the editor shows what CI will say".
+
+### I3 — Insert the house pattern: a read or a write of a table, copied from how this app already does it   (READY)
+**Why.** The fastest way to keep new code in the shape the dictionary reads is to hand the developer that shape.
+**Build.** `devtools/code-facts/pattern.js` `pattern({ app, file, table, mode, dict })` → rows `Rank | Uses | Handle | SqlText | ExampleFile | ExampleLine`:
+the statements of `CF_TableAccess` for that table and mode in that app, grouped by their SHAPE (the SQL text with literals and
+parameter values replaced by `?`), most used first; the handle offered is the one THIS file already uses most (else the app's most
+used for that table). The verb `code-facts pattern <table> --mode R|W [--file <file>]`; the add-on command *Code Facts: Insert a read /
+write of a table…* (pick the table, pick a ranked row, it inserts the statement at the cursor with the handle and `?` parameters and a
+comment naming the example it was copied from). It inserts TEXT a person completes; it never writes a file by itself, and for a write
+it reminds of `undeclared-writer` (I2 shows it on save). A table with no statement of that mode in the app: "no example in this app",
+nothing invented.
+**Witness** `devtools/code-facts/tests/witness_pattern.js`, `§PATTERN_W tables= shapes= rank_same= inserted_parses= inserted_is_read_by_dict=
+no_example_said= planted= red= verdict=`: for the 20 most-written tables the top shape and its count equal hand SQL · the inserted text,
+put into a scratch file and run through `gen_code_dict`, yields the SAME table, mode and `Certainty=EXACT` (the pattern is one the
+dictionary reads: the point of the item) · a table with no writer says so · **red:** a version that offers the most recent statement
+instead of the most used fails `rank_same`.
+**Guide:** §4.4 one paragraph "copy how the app already does it"; a course exercise (the course builder adds a row to lesson 4).
+
+### For the owner, not built here: the rule for AI sessions
+The three lines proposed for `~/bim-compiler/CLAUDE.md` (use `context` / `impact` before a change, start code with `new`, no new shape
+without its dictionary rule) are the owner's to approve; the session lead holds the draft.
+
+### STATUS — C2 and I (the builder appends here)
+_(nothing built yet: specced 2026-12-20)_
+
+---
+
+## J — THE FABLE REVIEW, FINISHED: the SCALE and SUSTAIN ratchets, the scorecard, three levers   (owner 2026-12-20)
+
+**Owner, 2026-12-20:** *"Finish off Fable review as more detailed implementation specs, so a resume JASAD will handle them."*
+**What this is.** `prompts/SCALE_SUSTAIN_RATCHETS.md` ▶ TASK (never run as written) asked for: measure → scorecard → ONE baseline file +
+checker → three levers → close. Its checker exists (C1, bim-ootb #4207: `code-facts ratchet`, `devtools/code-facts/ratchets.json`, 13
+lines on 2026-12-20; C2 gates the read-coverage ones). This letter is everything of that task still open, as build specs. When J is ✅
+the Fable review is DONE and its file is closed with a pointer here. **A "resume JASAD" session picks J up after the roadmap builder's
+list (E1, D1, I1 to I3, F1, F2), or sooner on the owner's word.** Static measurement only; the 4D fence holds (measure `schedule_*`,
+`support_sweep`, `cpm_schedule`, `rates`, `tm_*`; change none; what is found there goes under "→ 4D lane" in STATUS).
+**Measured by the session that wrote this, bim-ootb main 2026-12-20 (re-measure before quoting; each number has its command below):**
+22 app `.js` files over 2,000 lines, of which 4 are vendored copies (`web-ifc-api-iife.js` ×3 at 73,617 lines, `pdfkit.standalone.js`
+53,498), so **18 of the project's own**; the longest own files: `viewer/streaming.js` 4,915 · `viewer/cinema_path_editor.js` 4,461
+(protected lane) · `viewer/scene.js` 4,004 · `viewer/schedule_author.js` 3,825 (4D fence) · **vendored copies:** `sql-wasm.js` 4 copies
+/ 1 distinct, `sql-wasm.wasm` 4 / 1, `web-ifc-api-iife.js` 3 / 1, `sql-wasm-fts5.js` 2 / 1, **`three.core.min.js` 2 copies / 2 distinct,
+`three.module.min.js` 2 / 2 (the Viewer and the Modeller ship different three.js builds)** · **90 days of `git log origin/main`,
+no merges:** 2,407 commits; files per commit median 5, p90 15; **1,211 commits (50 %) touch a `sw.js`**; 16 pairs of app files
+co-changed in more than half of either's commits (at least 5 times), top: `common/door/red1.js` + `words_core.js` (19) ·
+`modeller/dxf_export_ui.js` + `viewer/wing_2d.js` (17) · `common/comm/comm_roster.js` + `comm_store.js` (16); churn: `viewer/main.js`
+132 commits, `modeller/dxf2bim_import.js` 67, `modeller/dxf_import_ui.js` 67, `viewer/scene.js` 63.
+
+**Order: J1 → J2 → J3 → J4 → J5.** J1 + J2 + J3 = ONE bim-ootb PR (dev-side only) and ONE BIMCompiler PR; J4 is three owner questions.
+
+### J1 — the SUSTAIN ratchets   (READY)
+**Build.** `devtools/code-facts/sustain.js` (one lib, plain node, `git` and `fs` only; no dictionary needed) with one function per
+number, each returning `{ value, rows }` (the rows are what a person reads when the number is worse); a verb
+`code-facts sustain [<name>] [--json]` prints `Name | Value | Top rows`; one line per number in `ratchets.json`, `how` =
+`node devtools/code-facts/code-facts.js sustain <name> --value` (prints ONE number). None is gated in CI in this item (Decided below).
+| `name` | Definition (exact) | Direction | Expect about |
+|---|---|---|---|
+| `own_files_over_2000_lines` | tracked `*.js` under `viewer/ modeller/ erp/ common/ capex/`, not under a `tests/` or `lib/` folder, not `*.min.js`, not a file a `lib/` copy of exists for (vendored: decided by `vendored()` below), with more than 2,000 lines (`\n` count) | down | 18 |
+| `longest_own_file_lines` | the largest of that population | down | 4,915 |
+| `vendored_names_with_two_versions` | `vendored()` = tracked files under any `lib/`, `sqljs/`, `pdfwriter/` folder (not `node_modules`, not `sandbox/`), grouped by base name; the count of names with two or more copies whose sha256 differ | down | 2 |
+| `vendored_duplicate_bytes` | for names whose copies are byte-identical: bytes × (copies − 1), summed | down | measure |
+| `cochanged_pairs` | over `git log --since="90 days ago" --no-merges --name-only origin/main`: pairs of own app files (population of row 1, any length; commits touching more than 30 such files skipped; `sw.js` excluded) changed together at least 5 times AND in more than half of EACH file's commits | down | 16 |
+| `files_per_commit_p90` | the same log, all files: the 90th percentile of files per commit | down, tolerance 2 | 15 |
+| `sw_commit_share_pct` | the same log: commits touching any `sw.js` ÷ commits, in percent, rounded | down, tolerance 3 | 50 |
+The 90-day numbers move with the calendar: store `measured_at` and the window's two dates; `ratchet` compares them with their tolerance.
+**Witness** `devtools/code-facts/tests/witness_sustain.js`, `§SUSTAIN_W numbers= measured= same_as_hand= planted= red= verdict=`:
+each number equals an independent count written apart (a shell pipeline: `git ls-files | xargs wc -l`, `sha256sum`, `git log` +
+`sort | uniq -c`), on the real tree · planted temp repo: one file of 2,001 lines → 1; two copies of `lib/x.js` differing by a byte →
+1; two files committed together 5 times out of 6 → 1 pair · **red:** a count that includes `tests/` · a pair rule that needs only ONE
+file's half · INCONCLUSIVE in a tree with no git history (a shallow CI checkout: `fetch-depth` is 1; the witness says so, it does not
+print 0).
+**Decided (session):** *not gated in CI.* A long file grows while a lane works in it; a gate would stop work to make a point. The
+numbers are shown by `code-facts ratchet` and by the scorecard; C2's `--accept --why` path is kept for the day the owner wants a gate.
+
+### J2 — the SCALE ratchets, read from what was already run   (READY; nothing is run in a browser)
+**State.** `ratchets.json` has `f2_heap_per_million_vertices` and `f2_init_ms` as `manual:` with no value. CLAUDE.md §PERF BUDGET and
+`docs/BrowserScaleBenchmark.md` state: heap ≈ 0.17 GB per million vertices; the largest reference model about 22 million vertices,
+peak 3.4 to 3.8 GB.
+**Build.** `devtools/code-facts/scale.js`: a HARVESTER, not a measurer. It reads saved logs only: the folders `witness_kit/paths.js`
+knows plus `~/.cache/bim4d/*/witness.log` and the bake logs (find the real places first: `grep -rl "performance.memory\|§MEM_LEDGER\|§MEM_PROBE"`
+over the viewer source names the `§` lines that carry heap and vertex counts; list them in STATUS). For each building found in a log:
+`Building | Vertices | HeapPeakBytes | HeapPerMillionVerts | Log | LoggedAt | CodeStamp`. Numbers: `heap_gb_per_million_vertices` (the
+median over the buildings with both values; down, tolerance 0.02) · `largest_model_loaded_vertices` (up) ·
+`geometry_released_off_screen` (bytes or meshes disposed, from the `§` line that reports a dispose; up; `NOT MEASURED` when no log holds
+one, which is the expected first answer: CLAUDE.md says nothing is disposed today). A log older than 60 days or with no code stamp is
+shown `STALE`, its number reported and not stored. Building names are printed as the logs give them in the terminal; in any committed
+file use "reference building 1, 2, 3" (no client name).
+**Witness** `devtools/code-facts/tests/witness_scale.js`, `§SCALE_W logs= buildings= with_both= stale= harvested_same= planted= red= verdict=`:
+a planted log folder with two buildings' lines → the two rows and the median by hand · a log with heap and no vertex count → not
+in the median, listed · **red:** a harvester that takes the LAST heap line instead of the peak · INCONCLUSIVE when no log is found
+(a CI runner), never 0.
+**Lever it opens (not built here):** a bake that prints one closing `§SCALE_SUMMARY building= verts= heap_peak= disposed=` line makes
+this exact; that touches the bake code: hand it to the lane that owns the bake, as information.
+
+### J3 — the scorecard   (READY; needs J1, J2)
+`code-facts ratchet --scorecard [--md]`: ONE table of every line of `ratchets.json`:
+`Metric | Scalable or Sustainable | Baseline | At commit | How it is measured | Gated in CI | Now | Verdict`. `--md` prints the Markdown that
+is pasted into `prompts/SCALE_SUSTAIN_RATCHETS.md` §RESULT (the task's deliverable), with the date and commit. Witness: in W-RATCHET,
+`scorecard_rows = ratchets` and every `NOT MEASURED` shown as such (**red:** a row printed with value 0 for a number never measured).
+Developer Guide §9 (what breaks): one paragraph "the numbers that must not get worse", linking the scorecard command.
+
+### J4 — the three levers (each changes what users load or how a deploy works: the OWNER's, one question each)
+- **⛔ L1 one three.js for the Viewer and the Modeller.** Measured: `viewer/lib/three.core.min.js` and `modeller/lib/three.core.min.js`
+  differ in bytes (also `three.module.min.js`). Before asking: read each copy's version from its own header (the release number) and
+  state both. *Question:* "The Viewer and the Modeller ship two different three.js builds (rN and rM). Move both to one, with the
+  render witnesses of both apps re-run, or keep them apart?" Proposal: one, the newer, as its own PR with both apps' witness suites.
+- **⛔ L2 one copy of each identical library.** Measured: `sql-wasm.js` + `.wasm` ×4 and `web-ifc-api-iife.js` ×3 are byte-identical
+  copies in different app folders. Each app precaches its own. *Question:* "Serve one shared copy from `common/lib/` (a manifest
+  change in three `modules.json`, new precache paths, a bump of all three apps), saving about N MB of repeated download for a user of
+  two apps (N = `vendored_duplicate_bytes`, J1), or leave the apps self-contained?" Proposal: measure N first; do it only if N is
+  above 5 MB, because self-contained apps are simpler to move.
+- **⛔ L3 `sw.js` out of the commit stream.** Measured: half of all commits in 90 days touch a `sw.js`; CLAUDE.md calls it "the conflict
+  magnet". Part B already writes `sw.js` from `modules.json` with content hashes. Before asking: measure the share for commits AFTER
+  2026-11-23 (B4-HASH) alone. *Question:* "Write `sw.js` at deploy time only (not committed), so parallel sessions stop colliding on
+  it?" Cost: the deploy workflow changes and a local run needs one generate step (`scripts/dev.js` can do it). Proposal: yes if the
+  share after B4-HASH is still above 25 %.
+The long files are NOT a lever here: splitting them is `prompts/REFACTOR_FOR_READERS.md`'s job and two of the four longest are fenced
+(film / camera, 4D). The ratchet only stops the count from growing unseen.
+
+### J5 — close the Fable review   (after J1 to J3; J4's questions asked)
+In `prompts/SCALE_SUSTAIN_RATCHETS.md`: §RESULT = the J3 scorecard + "what this adds over the code-design parts" (three lines) + the
+three ⛔ questions with the owner's answers or "open" + `cites=N ok=N` from a script that checks every `file:line` this letter and
+§RESULT cite at the commit measured (the task's step 6); first line of the file: "DONE <date>: see §RESULT; live numbers:
+`code-facts ratchet --scorecard`". Tell the session lead to retire the 'resume Fable review' memory trigger (a memory file: not a
+builder's to edit).
+
+### STATUS — J (appended by whoever builds it)
+_(nothing built yet: specced and baselined 2026-12-20)_
 
 ---
 
