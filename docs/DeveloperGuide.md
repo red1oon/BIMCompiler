@@ -889,11 +889,16 @@ node devtools/code-facts/code-facts.js q 'new Query("AD_Window","Name LIKE ?").s
 3. Plugins pill, Install, paste `http://localhost:<port>/devtools/code-facts/code_dictionary.bundle.mjs`.
 4. Reload the page and log in with your usual role (a role's menu is built at login).
 
-Two windows are then in the menu of every automatic role. **CF_Table**: one record per table, with a tab of every function that reads or writes it; Zoom on a row's module.
-**CF_Module**: one record per file, with its functions and the tables it touches; Zoom on a table. A table used by more than one app is one record
-(`Apps` lists them), so you see where the viewer, the modeller and the ERP meet. Stop the bundle in the Plugins pill and windows and rows are gone.
+Two windows are then in the menu of every automatic role. **Code: Tables**: one record per table, with a tab *Read and written at*, every
+place that reads or writes it; Zoom on a row's table. **Code: Files**: one record per file, with the tabs *Tables it touches*, *Functions*,
+*Calls* (each call, where it lands and how sure that is) and *Fields it uses* (the shared object's fields, read or written); a call or a field
+use that sits outside any function is still on its file. A table used by more than one app is one record (`Apps` lists them), so you see where
+the viewer, the modeller and the ERP meet. Stop the bundle in the Plugins pill and windows and rows are gone.
+The windows are **read-only**: the dictionary describes the code, so its tables are staged as views (`AD_Table.IsView`), and the one generic
+grid shows a tab on a view without New, Copy or Delete, as iDempiere does. A function's steps are not a tab (they would be most of the bundle):
+ask them with `q @outline <file> <function>` or the add-on's outline command.
 There is no window code for this: the bundle is a Ninja model, staged by the same engine that stages any Ninja module. All three apps are about
-32,000 rows and cost about 135 MB of page memory while the bundle is active; `dict --app viewer --bundle` makes a smaller one.
+96,000 rows, a 19 MB bundle and about 170 MB of page memory while it is active; `dict --app viewer --bundle` makes a smaller one.
 
 **In VS Code.** With the Code Facts add-on (§4.1), point at a table name inside SQL: the hover says which apps use the table and how many places write
 and read it, and links the first writers. **Shift+F12** lists every reading and writing place. From the command palette: *Code Facts: Ask a saved
