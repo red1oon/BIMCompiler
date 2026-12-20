@@ -23,7 +23,7 @@ JASAD tutorial series (`prompts/FILM_IMMERSIVE_SOFTWARE.md`).
 **NEXT = `prompts/JASAD_ROADMAP.md`**: the roadmap as build specs; its TRIAGE table is the work list and each letter has its own STATUS
 block (read those first: they say what merged). **As of 2026-12-21 (nineteenth session):**
 - merged: A1 to A3, B1, B2, C1, C2, D1 (the dictionary windows read-only by `AD_Table.IsView`, a generic grid fix that also closed 12 seed tabs on views), D2, E1, F1 (live `/JASADQuickStart/`), F2, H1 to H4, I1, J1 to J3, K1, K2; the Fable review is closed (`SCALE_SUSTAIN_RATCHETS.md` §RESULT);
-- **with one Opus builder:** I2 (`feat/jasad-i2-advise`), then I3. Check `gh pr list` and its STATUS line first;
+- I2 (`code-facts advise`, #4240) and I3 (`code-facts pattern`, #4242) merged too: **every READY roadmap item is ✅**;
 - **left:** the course's daily-drill row (a course-builder job) · the ⛔ owner items (G1 to G5, J4's three levers).
 
 The rule for every session is one link line in `CLAUDE.md` to bim-ootb `devtools/code-facts/README.md` §"The JASAD rule". CI: a `§LIVE_RETRY … FLAKY` warning on a `live-json-editor` run is the place to read why its 'ready' wait hangs (not yet known).
