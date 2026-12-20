@@ -4987,6 +4987,7 @@ in VS Code, Command Palette ▸ <em>Shell Command: Install 'code' command in PAT
 To run the browser witnesses you also need a Chromium (Playwright's copy is used by <code>npm test</code>).</p>
 <hr />
 <h2 id="4-finding-things">4. Finding things<a class="headerlink" href="#4-finding-things" title="Permanent link">&para;</a></h2>
+<p>The tools of this section have one name: <strong>JASAD, "JS in AD"</strong>: our JavaScript described in an Application Dictionary (tables, fields, functions, calls as rows), so the code can be read, asked and changed with near the help of an AI assistant, and with no AI in the tool. Code Facts (§4.1) is its hands, the Code Dictionary (§4.4) its tables, the cockpit (§4.5) its map.</p>
 <table>
 <thead>
 <tr>
@@ -5566,7 +5567,7 @@ when it reads a statement. The dictionary has four such coded columns; everythin
 <tr>
 <td><code>CF_Field</code> / <code>CF_FieldAccess</code></td>
 <td>field of the shared object <code>APP</code> / place that sets or reads it</td>
-<td><code>FieldName</code>, <code>Mode</code> (<code>W</code> sets, <code>R</code> reads), <code>File</code>, <code>Line</code>, <code>FunctionName</code></td>
+<td><code>FieldName</code>, <code>Mode</code> (<code>W</code> sets, <code>R</code> reads), <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>Certainty</code> (<code>EXACT</code>: the name is the shared object by its declaration; <code>PROBABLE</code>: by its name only, as a parameter <code>A</code> or <code>D.A</code>; <code>TEXT</code>: inside a string)</td>
 </tr>
 <tr>
 <td><code>CF_Tag</code> / <code>CF_TagSite</code></td>
