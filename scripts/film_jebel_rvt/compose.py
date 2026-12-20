@@ -84,8 +84,9 @@ def seg_plan(b, i):
     for s in segs:
         if s['type'] == 'clip' and s.get('speed') != 'fit': fixed += (mark(s['take'], s['to']) + s.get('o1', 0) - mark(s['take'], s['from']) - s.get('o0', 0)) / s.get('speed', 1.0)
         elif s['type'] == 'hold': fixed += s['dur']
-    first_clip = next((x for x in segs if x['type'] == 'clip'), None)
+    first_clip = next((x for x in segs if x['type'] == 'clip'), None); SEG_T[b['id']] = []
     for s in segs:
+        SEG_T[b['id']].append(t)   # v2.1: where each segment starts on the beat clock (a voice turn may be pinned to it: cue 'turn_at')
         if s['type'] == 'clip':
             tag = s['take']; a = mark(tag, s['from']) + s.get('o0', 0); z = mark(tag, s['to']) + s.get('o1', 0); sp = s.get('speed', 1.0)
             if z <= a: raise SystemExit(f'§CLIP_EMPTY beat {b["id"]} {s}')
@@ -98,7 +99,7 @@ def seg_plan(b, i):
             log(f'§CLIP beat={b["id"]} take={tag} {s["from"]}→{s["to"]} real={z - a:.2f}s speed=x{sp:.2f} film={t:.2f}-{t + n / FPS:.2f}s' + (f' label="{lab}"' if lab else '')); t += n / FPS
         elif s['type'] == 'hold':
             tag = s['take']; at = mark(tag, s['at']) + s.get('o', 0); lab = fmt(s['label']); n = int(round(s['dur'] * FPS))
-            plan.append({'type': 'hold', 'tag': tag, 'at': at, 'n': n, 'lab': lab, 'crop': tuple(s['crop']) if s.get('crop') else None}); log(f'§HOLD beat={b["id"]} take={tag} at={s["at"]} dur={s["dur"]:.2f}s label="{lab}"'); t += n / FPS
+            plan.append({'type': 'hold', 'tag': tag, 'at': at, 'n': n, 'lab': lab, 'badge': s.get('badge'), 'crop': tuple(s['crop']) if s.get('crop') else None}); log(f'§HOLD beat={b["id"]} take={tag} at={s["at"]} dur={s["dur"]:.2f}s label="{lab}"'); t += n / FPS
         elif s['type'] == 'cut':   # the logged cut between two clips: the real seconds removed (a→b of the take) and why
             tag = s['take']; a = mark(tag, s['from']) + s.get('o0', 0); z = mark(tag, s['to']) + s.get('o1', 0)
             if z <= a: log(f'§EDIT_CUT_EMPTY beat={b["id"]} {s["from"]}→{s["to"]}: nothing to remove ({z - a:.1f}s)'); continue
@@ -117,10 +118,29 @@ def iter_plan(plan):
             while c < p['n'] and last is not None: c += 1; yield last
         else:
             im = still(p['tag'], p['at'], (APP_W, APP_H), p['crop']).copy(); d = ImageDraw.Draw(im, 'RGBA'); chip(d, (APP_W // 2, 56), p['lab'], AMBER, 34, 'ma')
+            if p.get('badge'):   # v2: BEFORE / AFTER, large, on the two snapshots that replace each other (owner 2026-12-20)
+                col = (255, 120, 90) if p['badge'] == 'BEFORE' else (110, 230, 140); f2 = SANSB(96); bb = d.textbbox((60, 130), p['badge'], font=f2, anchor='la'); d.rounded_rectangle([bb[0] - 26, bb[1] - 18, bb[2] + 26, bb[3] + 18], 16, fill=(11, 15, 23, 235), outline=col, width=5); d.text((60, 130), p['badge'], font=f2, fill=col, anchor='la')
             for _ in range(p['n']): yield im
+SEG_T = {}
+def turn_slots(i, b, lead):
+    """v2.1 (W-FILM-SPOT-SYNC): each voice turn's (start on the beat clock, wav from, wav to). Default = the beat's voice as one piece from lead.
+    cue 'turn_at' {turn index: segment index} pins a turn to the start of that segment (never before the previous turn's end + 0.3 s), so a sentence
+    plays over the frames it describes; an unpinned turn keeps its gap to the turn before it. (v2 run: the spot beat's 'Before… After…' was said
+    during the zoom, then 18.2 s of BEFORE / AFTER frames ran silent: §CHK_SILENCE FAIL 241.96-260.15.)"""
+    v = VI.get(str(i))
+    if not v: return []
+    T = v['turns']; pins = {int(k): int(x) for k, x in (b.get('turn_at') or {}).items()}; out = []; prev_end = None
+    for k, tu in enumerate(T):
+        w0 = tu['start']; w1 = T[k + 1]['start'] if k + 1 < len(T) else v['dur']
+        if k == 0 and k not in pins: at = lead
+        elif k in pins: at = max(SEG_T[b['id']][pins[k]], (prev_end + 0.3) if prev_end is not None else lead)
+        else: at = prev_end + (tu['start'] - T[k - 1]['end'])
+        out.append((round(at, 3), w0, w1, tu)); prev_end = at + (tu['end'] - tu['start'])
+    return out
 def beat_app(i, b):
     plan, keys, lead = seg_plan(b, i); need = lead + vdur(i) + 0.9
     if keys: lead = max(lead, keys[-1]['t'] + 0.5); need = lead + vdur(i) + 0.9
+    if b.get('turn_at'): sl = turn_slots(i, b, lead); need = max(need, max(a + (tu['end'] - tu['start']) for a, w0, w1, tu in sl) + 0.9)
     tot = sum(p['n'] for p in plan); D = max(tot / FPS, need, b.get('min', 0)); n = int(round(D * FPS))
     def gen():
         c = 0; last = None
@@ -183,8 +203,15 @@ def main():
         plan.append(path)
         for k in K: keys.append({'t': round(t + k['t'], 4), 'k': k['k']})
         v = VI.get(str(i))
-        if v:
-            a0 = t + vs; vplace.append((a0, v['wav'], b['id']))
+        if v and b.get('turn_at'):
+            for k, (at, w0, w1, tu) in enumerate(turn_slots(i, b, vs)):
+                a0 = t + at; vplace.append((a0, v['wav'], b['id'], w0, w1))
+                if not b.get('nosub'): ev.append(f"Dialogue: 0,{ass_time(a0)},{ass_time(a0 + tu['end'] - tu['start'] + 0.25)},{tu['spk']},,0,0,0,,{tu['text']}")
+                seg = {int(x): int(y) for x, y in b['turn_at'].items()}.get(k)
+                log(f'§VOICE_TURN_AT beat={b["id"]} turn={k} start={a0:.2f} dur={tu["end"] - tu["start"]:.2f} end={a0 + tu["end"] - tu["start"]:.2f} ' + (f'pinned=seg{seg}@{t + SEG_T[b["id"]][seg]:.2f}' if seg is not None else 'follows'))
+            log(f'§VOICE_AT beat={b["id"]} start={t + vs:.2f} dur={v["dur"]:.2f} end={a0 + tu["end"] - tu["start"]:.2f} (beat {t:.2f}+{vs:.2f}) turns_pinned={len(b["turn_at"])}')
+        elif v:
+            a0 = t + vs; vplace.append((a0, v['wav'], b['id'], 0.0, v['dur']))
             for tu in v['turns']:
                 if b.get('nosub'): continue
                 ev.append(f"Dialogue: 0,{ass_time(a0 + tu['start'])},{ass_time(a0 + tu['end'] + 0.25)},{tu['spk']},,0,0,0,,{tu['text']}")
@@ -199,9 +226,9 @@ def main():
     lst = os.path.join(SEG, 'concat.txt'); open(lst, 'w').write(''.join(f"file '{p}'\n" for p in plan)); pic = os.path.join(W, 'picture.mp4')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', pic], check=True)
     SR = 48000; V = np.zeros(int((T + 1) * SR))
-    for a0, wav, bid in vplace:
+    for a0, wav, bid, w0, w1 in vplace:
         raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', wav, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
-        a = np.frombuffer(raw, dtype='<f4').astype(np.float64); i0 = int(a0 * SR); V[i0:i0 + len(a)] += a[:len(V) - i0]
+        a = np.frombuffer(raw, dtype='<f4').astype(np.float64)[int(w0 * SR):int(w1 * SR)]; i0 = int(a0 * SR); V[i0:i0 + len(a)] += a[:len(V) - i0]
     V = V[:int(T * SR)]
     def wr(path, x): w = wave.open(path, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype('<i2').tobytes()); w.close()
     vraw = os.path.join(W, 'voice_raw.wav'); wr(vraw, V / (np.abs(V).max() or 1) * 0.7); vtrack = os.path.join(W, 'voice_track.wav')
