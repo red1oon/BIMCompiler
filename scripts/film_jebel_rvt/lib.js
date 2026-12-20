@@ -38,7 +38,8 @@ function launch(X, udd, extra) {
 }
 function rig(pg, out, tag, X) {
   const R = { pg, out, tag, slog: [], errs: [], outside: [], marks: [], keys: [], term: [] };
-  pg.on('console', m => { const x = m.text(); const i = x.indexOf('§'); if (i >= 0) R.slog.push(x.slice(i)); });
+  const live = fs.openSync(path.join(out, 'slog_live.txt'), 'a');   // v2: the page's § lines reach the disk AS THEY COME (v1 wrote them only at the take's end: a stuck take left no log to read)
+  pg.on('console', m => { const x = m.text(); const i = x.indexOf('§'); if (i >= 0) { R.slog.push(x.slice(i)); try { fs.writeSync(live, (Date.now() / 1e3).toFixed(1) + ' ' + x.slice(i, i + 1500) + '\n'); } catch (e) { } } });
   pg.on('pageerror', e => R.errs.push(String(e).slice(0, 200)));
   R.mark = (name, state) => { const m = { name, t: Date.now() / 1e3, take: tag }; if (state !== undefined) m.state = state; R.marks.push(m); console.log('§TAKE_MARK ' + tag + ' ' + name + ' t=' + m.t.toFixed(3) + (state !== undefined ? ' ' + JSON.stringify(state).slice(0, 300) : '')); return m.t; };
   R.waitLine = async (re, from, ms) => { const t0 = Date.now(); while (Date.now() - t0 < (ms || 30e3)) { const l = R.slog.slice(from).find(x => re.test(x)); if (l) return l; await sleep(150); } return null; };
