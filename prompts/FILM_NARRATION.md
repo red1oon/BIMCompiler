@@ -706,7 +706,7 @@ only), the §GC generalization table (bim-compiler node script), the 7-layer rea
 ## 10. §DOCUMENTARY — Film 2: "who is building this, and why" (SPEC ONLY, 2026-10-04 — after §8 and §9 ship)
 **Ask (red1, 2026-10-04, verbatim — the narration source; keep his words, fix only spelling):**
 > Chapter 1. Who is building this and why. The narrative beasically begins with I am Redhuan D. Oon.. has been a fierce
-> advocate of Information is Free, Yuo have to know, Contributors are Pricess, You have to be. I debut as the founding
+> advocate of Information is Free, Yuo have to know, Contributors are Priceless, You have to be. I debut as the founding
 > leader of ADempiere ERP back in 2006, but ERP and Java is so boring and i love art. And AI been evolving so fast it
 > literally helped me do everything i specify right up to this movie.
 > Chapter 2. When and How i started. It was just middle of last year, when a BIM engineer friend suggested to me the
@@ -765,7 +765,7 @@ those repos → shown as red1's account unless older evidence (GitHub, Bonsai sa
 **Open — only red1 can answer (ask when this film starts, not now):**
 1. Voice: his own recorded voice (authentic; we time the footage to it), or an AI voice reading his words, labelled
    "Voice: AI · Words: Redhuan D. Oon"? A synthetic voice speaking as a real person must be labelled either way.
-2. Spelling of the motto — "Contributors are **Princes**, you have to be"? (written "Pricess").
+2. Spelling of the motto — red1, 2026-12-09: "Contributors are **priceless**, you have to be."
 3. Personal material for Ch 1–2 (photos, ADempiere 2006 era, art) — what he can supply.
 4. Language: English narration with the 13 trailer languages as subtitles, or English only?
 
@@ -1875,3 +1875,51 @@ Witness: 42/42 clicks on target, 0 PAGEERR; numbers spoken match the run's §ERP
 **Fit plan (numbers):** per beat `room = EN window − 0.3 s`; audio `dur ≤ room` with DETAIL text; any beat falling to SHORT/SKIP = translation shortened (TH: always; others: speed-up within the rule) and re-run (clips cached). Verdict per language: `§FILM-MA-VERDICT-<LANG> PASS judged=N failed=0` (INCONCLUSIVE if nothing judged): every fact placeholder resolved with the SAME §-traced value as EN, two-card gate with mutants, forbidden-name list (untracked `forbidden.txt`), subtitle band empty, loudness −16 ± 1.5 LUFS, longest silence ≤ 7.5 s, frames = EN frames.
 Outputs `build/film_migrating_accounting/lang_<lang>/` → `~/Videos/Migrating_Legacy_Accounting_<LANG>_v2.mp4`.
 **§LANG-SPEC RUN 2026-11-12:** all three built from the EN v2 plan (6307 frames, 252.28 s each); every beat DETAIL-fitted inside its EN window (`lang_*/fit.log`; TH rate −10 % base, never faster; MS up to ×1.06; ZH ×1.05 on one beat). Verdicts (verify_v2.py, `LANG_FILM=<l> VERDICT_SUFFIX=-<L> PROV_FILE=PROVENANCE_V2_facts.md`): `§FILM-MA-VERDICT-ZH/-TH/-MS PASS judged=73 failed=0` + `§FILM-MA-V2-EXTRA-<L> judged=34 failed=0` (incl. translation-integrity: same ids/facts/turns per beat, dropped-fact mutant caught). Files `~/Videos/Migrating_Legacy_Accounting_{ZH,TH,MS}_v2.mp4`. Pitfalls found: Edge TH refuses the bare chunk "แล้ว SAP?" at a slowed rate (use "แล้ว SAP ล่ะ?"); verify7's fit-row regex now accepts "DETAIL x1.05". Native check wanted: closings (pun), ZH/MS reading of "Steven Sackett"/"Adaxa" (Edge ZH says "Adaxa" oddly), TH/MS number readings of large dollar figures.
+
+## §PRESENTER-OVERLAY — owner's face in a corner of tutorial films (discussed 2026-12-07, NOTHING BUILT)
+
+**Ask:** red1 brought a Gemini plan (new `/make-tutorial` command: Kokoro + Playwright capture + MuseTalk avatar + ffmpeg overlay), then asked for a free route using their own face.
+**Assessment:** do not adopt the plan as written. Voice, capture and assembly already exist (this file). Only the presenter face is new.
+**Options (from web search / model knowledge, none tested here):** SadTalker = still photo + audio, head moves; reported stiff, background smear, slow. MuseTalk = redraws the mouth only; best fed with a real video. Studies of instructor-on-screen: no clear learning gain or loss (https://link.springer.com/content/pdf/10.1007/s10639-022-11532-4.pdf).
+**Next (waits on red1's recording):**
+1. red1 records ~10 s, saves to `~/Videos/`, gives the file name. Script: "Hello, I'm red1. This is BIM OOTB. It opens building models right in your browser. Let me show you how it works."
+   Recording: eye level on a stand · head and shoulders · plain background · light in front · look into the lens · 1 s still, mouth closed, before and after.
+2. Overlay it in a corner of an existing film clip with ffmpeg, keeping their own voice. No AI, no GPU, no install. red1 judges.
+3. Only if liked, and on red1's go: MuseTalk to re-match lips to new narration. GPU: `nvidia-smi` gave `Driver/library version mismatch` on 2026-12-07 (reboot first).
+**Suggested, not decided:** face on the opening and closing only.
+**Privacy:** the face recording and clips made from it are never committed.
+
+### §PRESENTER-OVERLAY HANDOFF 2026-12-07 — red1's recording is cut, ready for a film session
+| Clip (`~/Videos/`) | Length | Words (use these spellings for captions) |
+|---|---|---|
+| `Presenter_Opening.mp4` | 7.8 s | "Selamat datang! Welcome to the BIM OOTB project. Do enjoy our latest feature." |
+| `Presenter_Closing.mp4` | 9.7 s | "If you have any more suggestions to our BIM OOTB project, we welcome it. Terima kasih. Jumpa lagi." |
+- 368×656 portrait, 29.97 fps, red1's own voice, audio set to −15.8 LUFS. Source (untouched): `~/Downloads/WhatsApp Video 2026-12-07 at 18.57.13.mp4`.
+- Use as a corner overlay (soft if shown full screen: WhatsApp compression). Dark plain background; face is centred, upper half.
+- The opening starts on the first word: hold the first frame ~0.5 s before playing. Convert 29.97 fps to the film's frame rate.
+- red1's real voice, so no TTS and no lip tool for these two. **Never commit the clips or frames from them.**
+- **Transcript confirmed correct by red1 (2026-12-07).**
+
+### OPTION for any film: red1 as presenter
+| Option | What it gives | State |
+|---|---|---|
+| A. Real clips on opening and closing | red1's face and voice, no AI | **Ready** (table above) |
+| B. red1's voice for the male narration lines (replaces Kokoro `am_michael`) | cloned voice, audio only. Candidate: Chatterbox (MIT, watermarked output; Malay support and maintenance status unverified) | Not installed, not tested |
+| C. red1's face lip-synced to the male lines | MuseTalk over red1's footage; it repeats the footage, so record ~1 min of natural talking first | Not installed, not tested; needs the GPU |
+Order: test B on one line before C. Install only on red1's go, in a folder outside the repos. Reboot (GPU driver mismatch) only when no other session is working. Voice samples and face footage are never committed.
+
+## ▶ RESUME presenter (red1 says `resume presenter` after a restart; written 2026-12-07)
+That phrase is red1's go for **option B only**: install the voice tool and make two test lines. Not option C (face), not a film.
+1. `nvidia-smi` must work (it failed with a driver mismatch before the restart). Check no bake or other GPU job is running.
+2. From the official Chatterbox repo, check: licence, still maintained, Malay (`ms`) supported. If it fails any of these, say so before installing something else.
+3. Install in `~/.local/share/presenter_voice/` (own venv, outside every repo). Everything runs locally; the voice sample is never uploaded.
+4. Voice sample: audio of `~/Videos/Presenter_Opening.mp4` + `~/Videos/Presenter_Closing.mp4` (red1 confirmed the words in the HANDOFF table above).
+5. Make `~/Videos/Presenter_VoiceTest_EN.wav`: "Welcome to the BIM OOTB project. Today I will show you how it works."
+   and `~/Videos/Presenter_VoiceTest_MS.wav`: "Selamat datang ke projek BIM OOTB. Hari ini saya tunjukkan cara ia berfungsi."
+6. red1 judges by ear. Report only the two file paths and anything that failed. Never commit samples or output.
+
+## §CLEANUP — film outputs in `~/Videos/` and committed scripts (noted 2026-12-21, owner)
+- Once a film is finished and its scripts are committed and pushed, its intermediates are deleted. Keep only the final `.mp4` in `~/Videos/`.
+- Before deleting a film's working folder, confirm `git status` shows no uncommitted changes under its script folder. Films are never pushed; only their scripts are.
+- Check any film folder you delete against its scripts on origin first. Example: 2026-12-21, `~/.cache/uat_film_part3` (23 GB) and `~/.cache/film_long_march` (17 GB) were removed after this check.
+- The owner pushes at session end or at a checkpoint they pick. Local commits and local witnesses are fine in between.
