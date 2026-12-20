@@ -1,3 +1,5 @@
+**DONE 2026-12-21: see §RESULT; live numbers: `code-facts ratchet --scorecard`** (built as JASAD roadmap letter J, bim-ootb #4239).
+
 # ⚠ DO NOT REMOVE — SCOPE: design the RATCHETS that keep bim-ootb scalable and sustainable, done by ONE Fable 5.2 session.
 # Output = §RESULT of this file + a merged PR. Static measurement only: no browser, bake or GPU runs, and no bim-ootb code changes.
 # Read every log you produce before concluding.
@@ -62,6 +64,56 @@ Chat report: PR link, the worst number in one line, question count. No code, no 
 - **Recommendation (not decided by the owner):** fold the three unowned groups into the software lane as its next part: ONE baseline file + a `code-facts ratchet` verb in the "Ship safely" group (the checker this file's step 4 describes), F-2's ceilings first. Then retire the 'resume Fable review' trigger, or point it at that part. Static measurement only still holds; the 4D fence still holds.
 
 ## §RESULT
+**2026-12-21, the task finished (JASAD J1-J3, bim-ootb #4239 → main `2b9612aa6`).** The numbers come from three libraries:
+- SUSTAIN: `devtools/code-facts/sustain.js:47` (`code-facts sustain`). Its 90-day window is `devtools/code-facts/sustain.js:36`; a vendored library is named by its path under the vendor folder, `devtools/code-facts/sustain.js:19`.
+- SCALE: `devtools/code-facts/scale.js:50` (`code-facts scale`), a harvester of saved logs.
+- The scorecard: `devtools/code-facts/ratchet.js:126`. A command that says NOT MEASURED is never read as a 0 (`devtools/code-facts/ratchet.js:48`).
+
+Witnesses on main: `§SUSTAIN_W numbers=7 measured=7 same_as_hand=7/7 planted=3/3 red=2/2 shallow=Y verdict=PASS` · `§SCALE_W … harvested_same=7/7 planted=Y red=1/1 empty=Y real_logs=69 verdict=PASS` · `§RATCHET_W ratchets=26 … scorecard_rows=26 red=5/5 verdict=PASS`. These supersede the "first values" paragraph below: there, 6 / 19 / 472 were the looser C1 definitions, now replaced.
+
+**Scorecard** (`code-facts ratchet --scorecard --md`, 2026-12-20, commit `2b9612aa6`): 26 numbers, 8 gated in CI, 4 not measured.
+
+| Metric | Scalable or Sustainable | Baseline | At commit | How it is measured | Gated in CI | Now | Verdict |
+|---|---|---|---|---|---|---|---|
+| `app_surface_phantom` | Sustainable | 137 | c46d63a97 (main) + the JASAD C tree | `APPSURF_OUT="$RATCHET_DIR" node scripts/gen_app_surface.js` | yes | 137 | SAME |
+| `app_surface_untied` | Sustainable | 0 | c46d63a97 (main) + the JASAD C tree | `APPSURF_OUT="$RATCHET_DIR" node scripts/gen_app_surface.js` | yes | 0 | SAME |
+| `code_dict_parse_errors` | Sustainable | 0 | c46d63a97 (main) + the JASAD C tree | `node scripts/gen_code_dict.js --out "$RATCHET_DIR/code_facts.db"` | yes | 0 | SAME |
+| `code_dict_dynamic` | Sustainable | 360 | 307bd8f6c (main) + the JASAD C2 tree | `node scripts/gen_code_dict.js --out "$RATCHET_DIR/code_facts.db"` | yes | 360 | SAME |
+| `code_dict_handles` | Sustainable | 240 | 307bd8f6c (main) + the JASAD C2 tree | `node scripts/gen_code_dict.js --out "$RATCHET_DIR/code_facts.db"` | yes | 240 | SAME |
+| `code_dict_calls_ambiguous` | Sustainable | 385 | 307bd8f6c (main) + the JASAD C2 tree | `node scripts/gen_code_dict.js --out "$RATCHET_DIR/code_facts.db"` | yes | 385 | SAME |
+| `functions_outlined_pct` | Sustainable | 95.78 | 307bd8f6c (main) + the JASAD C2 tree | `node scripts/gen_code_dict.js --out "$RATCHET_DIR/code_facts.db"` | yes | 95.78 | SAME |
+| `table_contract_undeclared` | Sustainable | 0 | c46d63a97 (main) + the JASAD C tree | `node scripts/tests/witness_table_contract.js` | yes | 0 | SAME |
+| `viewer_boot_eager_bytes` | Scalable | 4293506 | - | `node scripts/boot_weight.js` | no | 4293506 | SAME |
+| `viewer_boot_fetch_bytes` | Scalable | 6819373 | - | `node scripts/boot_weight.js` | no | 6819373 | SAME |
+| `witnesses_with_proves` | Sustainable | 33 | 307bd8f6c (main) + the JASAD C2 tree | `node scripts/gen_code_dict.js --out "$RATCHET_DIR/code_facts.db"` | no | 41 | BETTER |
+| `functions_outlined` | Sustainable | 20217 | c46d63a97 (main) + the JASAD C tree | `node scripts/gen_code_dict.js --out "$RATCHET_DIR/code_facts.db"` | no | 20224 | BETTER |
+| `f2_boot_bytes_viewer` | Scalable | 6592469 | c46d63a97 (main) + the JASAD C tree | `node devtools/code-facts/code-facts.js cost origin/main` | no | 6598563 | SAME |
+| `f2_boot_bytes_modeller` | Scalable | 2136747 | c46d63a97 (main) + the JASAD C tree | `node devtools/code-facts/code-facts.js cost origin/main` | no | 2137880 | SAME |
+| `f2_boot_bytes_erp` | Scalable | 6304373 | c46d63a97 (main) + the JASAD C tree | `node devtools/code-facts/code-facts.js cost origin/main` | no | 6306111 | SAME |
+| `scale_heap_gb_per_million_vertices` | Scalable | 0.173 | docs/BrowserScaleBenchmark.md THRESHOLD, fitted by hand 2026-10-06 over 48 bake logs (3 reference buildings) | `node devtools/code-facts/code-facts.js scale heap_gb_per_million_vertices --value` | no | NOT MEASURED | NOT MEASURED: 69 logs, 7 buildings with a heap peak, none with a vertex count: no log prints one yet (§SCALE_SUMMARY, the bake lane) |
+| `scale_largest_model_loaded_vertices` | Scalable | 21960000 | docs/BrowserScaleBenchmark.md §SCALE, 2026-10-06 (reference building 3) | `node devtools/code-facts/code-facts.js scale largest_model_loaded_vertices --value` | no | NOT MEASURED | NOT MEASURED: no saved log prints a model's vertex count yet (§SCALE_SUMMARY) |
+| `scale_geometry_released_off_screen` | Scalable | none yet | never: nothing is disposed off screen today (CLAUDE.md §PERF BUDGET) | `node devtools/code-facts/code-facts.js scale geometry_released_off_screen --value` | no | NOT MEASURED | NOT MEASURED: no saved log reports geometry disposed (CLAUDE.md: nothing is disposed off screen today) |
+| `f2_init_ms` | Scalable | none yet | - | `manual: a viewer page load of the reference buildings (a browser run); read its §INIT lines` | no | NOT MEASURED | NOT MEASURED |
+| `sustain_own_files_over_2000_lines` | Sustainable | 17 | 3353a458d (main) + the JASAD J tree | `node devtools/code-facts/code-facts.js sustain own_files_over_2000_lines --value` | no | 17 | SAME |
+| `sustain_longest_own_file_lines` | Sustainable | 4921 | 3353a458d (main) + the JASAD J tree | `node devtools/code-facts/code-facts.js sustain longest_own_file_lines --value` | no | 4921 | SAME |
+| `sustain_vendored_names_with_two_versions` | Sustainable | 3 | 3353a458d (main) + the JASAD J tree | `node devtools/code-facts/code-facts.js sustain vendored_names_with_two_versions --value` | no | 3 | SAME |
+| `sustain_vendored_duplicate_bytes` | Sustainable | 19372397 | 3353a458d (main) + the JASAD J tree | `node devtools/code-facts/code-facts.js sustain vendored_duplicate_bytes --value` | no | 19372397 | SAME |
+| `sustain_cochanged_pairs` | Sustainable | 16 | 3353a458d (main) + the JASAD J tree window 2026-09-21..2026-12-20 (90 days of origin/main, no merges) | `node devtools/code-facts/code-facts.js sustain cochanged_pairs --value` | no | 16 | SAME |
+| `sustain_files_per_commit_p90` | Sustainable | 15 | 3353a458d (main) + the JASAD J tree window 2026-09-21..2026-12-20 (90 days of origin/main, no merges) | `node devtools/code-facts/code-facts.js sustain files_per_commit_p90 --value` | no | 15 | SAME |
+| `sustain_sw_commit_share_pct` | Sustainable | 50 | 3353a458d (main) + the JASAD J tree window 2026-09-21..2026-12-20 (90 days of origin/main, no merges) | `node devtools/code-facts/code-facts.js sustain sw_commit_share_pct --value` | no | 50 | SAME |
+
+**What this adds over the code-design parts (three lines).**
+1. The code-design parts keep the code READABLE by the tools: read coverage, writers, witnesses. These numbers say how hard it is to keep up (long files, two versions of one library, files that always change together, the sw.js share) and how much a tab carries (boot bytes, heap per vertex).
+2. Every one is a command of the repo with one baseline and a commit; nothing is a judgement.
+3. A number nothing measured says so. Heap per million vertices, the largest model and geometry released wait for one bake line, `§SCALE_SUMMARY building= verts= heap_peak= disposed=`. That lever is handed to the bake lane: no saved log of 69 prints a model's vertex count.
+
+**⛔ QUESTIONS (the three levers, the owner's; each measured first):**
+- **L1** The Viewer ships three.js **r186**, the Modeller **r184** (two builds of three.core / three.module / three.webgpu). Move both to one (r186), with both apps' render witnesses re-run, or keep them apart? *Proposal: one, as its own PR.* Open.
+- **L2** Identical vendored copies repeat **19.4 MB** (`sustain_vendored_duplicate_bytes` = 19,372,397: web-ifc ×3, sql-wasm ×4, …), well above the 5 MB threshold. Serve one shared copy from `common/lib/` (three `modules.json`, new precache paths, a bump of all three apps), or leave the apps self-contained? *Proposal: yes, since N > 5 MB.* Open.
+- **L3** Commits that touch a `sw.js`: 50 % over 90 days and still **49 %** after B4-HASH (374 of 766 commits since 2026-11-24). Write `sw.js` at deploy time only, not committed? *Proposal: yes, the share is above 25 %.* Open.
+
+`cites=6 ok=6`: `node scripts/code_arch/check_cites.js prompts/SCALE_SUSTAIN_RATCHETS.md --from "**2026-12-21, the task" --to "**What this adds" --ootb <bim-ootb at 2b9612aa6>`.
+
 _(2026-12-20: this task is folded into the JASAD roadmap, `prompts/JASAD_ROADMAP.md` items C1 (the ratchet verb and ONE baseline file, with this file's three unowned groups named) and C2 (the ratchet in CI). 'resume Fable review' now means: read C1 / C2 and their STATUS there. The first measured values are written here when C1 is on main.)_
 **2026-12-20: built in the software lane, not here** (as §ASSESSMENT recommended): `code-facts ratchet` + ONE baseline file `devtools/code-facts/ratchets.json` (bim-ootb #4207), the read-coverage ratchets gated in CI next (C2). Status and numbers: `prompts/JASAD_ROADMAP.md` C1 / C2. The 'resume Fable review' trigger should point there (a memory file: the session lead's to repoint).
 **First values (2026-12-20, bim-ootb main `307bd8f6c`; lines of `devtools/code-facts/ratchets.json`, the SCALE / SUSTAIN ones arrive with the C2 PR, local, not gated):**

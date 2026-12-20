@@ -26,17 +26,17 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | H1 | The course: exercises as rows, the page generated, self-checking | 5 Community | READY (its own builder) | nothing |
 | H2 | Course lessons 1 "Read" and 2 "Trust a change" | 5 Community | READY | H1; letter A (merged) |
 | H3 | Course lesson 3 "Change the code and put it back" | 5 Community | READY | H1; B1 for one row |
-| H4 | `code-facts drill`: the tool sets a new exercise each day | 5 Community | built, PR #4236 (CI) | nothing |
+| H4 | `code-facts drill`: the tool sets a new exercise each day | 5 Community | ✅ #4236 | nothing |
 | H5 | Course lesson 4 "Start something new" | 5 Community | WAITS | E1 |
 | H6 | The course as a BOOK: a student exercise guide, a picture beside every step, printable PDF | 5 Community | READY (binding on H1 to H3) | H1 |
 | I1 | Completions from the dictionary (tables, columns, shared fields, § tags, global members) | 3 Write | ✅ #4231 | nothing |
 | I2 | Warnings as you type: what CI will say, before the push | 3 Write | READY | B2 (merged) |
 | I3 | Insert the house pattern: a read / write of a table copied from how the app already does it | 3 Write | READY | nothing |
-| J1 | The SUSTAIN ratchets (long files, vendored versions, co-changed pairs, files per commit, `sw.js` share) | 2 Trust | READY (a resume JASAD session) | C1 (merged) |
-| J2 | The SCALE ratchets, harvested from saved logs (heap per million vertices, largest model, geometry released) | 2 Trust | READY | C1 (merged) |
-| J3 | The scorecard (`ratchet --scorecard`), the Fable review's deliverable | 2 Trust | READY | J1, J2 |
+| J1 | The SUSTAIN ratchets (long files, vendored versions, co-changed pairs, files per commit, `sw.js` share) | 2 Trust | ✅ #4239 | C1 (merged) |
+| J2 | The SCALE ratchets, harvested from saved logs (heap per million vertices, largest model, geometry released) | 2 Trust | ✅ #4239 (the three numbers NOT MEASURED: no log prints a vertex count) | C1 (merged) |
+| J3 | The scorecard (`ratchet --scorecard`), the Fable review's deliverable | 2 Trust | ✅ #4239 | J1, J2 |
 | ⛔ J4 | Three levers: one three.js, one copy of identical libraries, `sw.js` written at deploy | 2 Trust | OWNER | three questions, each measured first |
-| J5 | Close `SCALE_SUSTAIN_RATCHETS.md` (the Fable review DONE) | 2 Trust | READY | J1 to J3 |
+| J5 | Close `SCALE_SUSTAIN_RATCHETS.md` (the Fable review DONE) | 2 Trust | ✅ 2026-12-21 (J4 open) | J1 to J3 |
 | K1 | The Main watch heals a head that a bot merge left un-run (dispatches `ci.yml` / `deploy-pages.yml`) | 2 Trust | ✅ bim-ootb #4223 | nothing |
 | K2 | `code-facts check --ci`: CI's own fast checks, run locally from `ci.yml` itself | 2 Trust | ✅ bim-ootb #4223 | nothing |
 | ⛔ G1 | The commit gate RUNS the impact's witnesses | 2 Trust | OWNER | "May the bump gate run the witnesses of files that read what a changed file writes, within the 10-minute budget?" |
@@ -635,8 +635,9 @@ without its dictionary rule) are the owner's to approve; the session lead holds 
     - Witnesses on main: `§GT_VIEW_RO windows=17 tabs=62 view_tabs=23 refuse=23/23 changed=12 plain_same=39/39 hand_same=62/62 red=detected verdict=PASS` (on the old file: `refuse=11/23 … FAIL`) · `§CODE_DICT_WINDOW_RO tabs=7/7 readonly=7/7 names=7/7 lists=2 red=detected verdict=PASS` · `§CODE_DICT_WINDOW windows=2/2 tabs=7/7 parents=4297/4297 rows=94843/94843 … red=4/4 verdict=PASS`. Live (branch): `§CODE_DICT_WINDOW_LIVE … readonly_windows=2/2 tab_labels=2/2 rows=96257/96257 … verdict=PASS`; with the old `ad_gridtab.js` the page showed New / Copy / Delete ENABLED → `readonly_windows=0/2 … FAIL`.
     - Gates: `§BUMP_PARITY … new=[] verdict=PASS` · `§BUMP_TOUCH witnesses=18 new_fail=[] pre_fail=[witness_ninja_exec,witness_udp_order] verdict=PASS`.
     - Also: W-NEW's fixture spelled `APP.zzOld`, which W-CODEFACTS-APPDEF only saw once `APP_SURFACE.md` was regenerated; and the live witness writes `code_dictionary.bundle.mjs` into the tree, where `gen_app_surface` then reads it: delete it before regenerating.
-  - **H4 built, PR #4236** (issue #4235). `§DRILL_W seeds=50 picked=50 in_rule=50/50 answer_same=50/50 same_seed_same=50/50 cli=Y tree_clean=Y red=1/1 verdict=PASS`. Rule additions against the spec: no touch named only at run time (`${}`), and the function's name used once in its file. **Left:** merge, then the Developer Guide §4.5 row and the course's daily-drill row (exercises.json, regenerate the book).
-- **Next:** H4's merge + guide rows → I2 → I3 → J1 → J2 → J3 → J5.
+  - **H4 ✅ #4236** (→ `351339c1a`; issue #4235). `§DRILL_W seeds=50 picked=50 in_rule=50/50 answer_same=50/50 same_seed_same=50/50 cli=Y tree_clean=Y red=1/1 verdict=PASS`. Rule additions against the spec: no touch named only at run time (`${}`), and the function's name used once in its file. Developer Guide §4.5 row added. **Left:** the course's daily-drill row (one row in `scripts/jasad_course/exercises.json`, then regenerate the book: `gen_course.js` runs every step and takes the VS Code pictures, so it is a course-builder job).
+- **Letter I's last two items are with one Opus builder** (owner's standing choice, 2026-12-20): I2 on `feat/jasad-i2-advise`, then I3. It reports PRs and guide text to the lead; its results go in "STATUS — C2 and I" when they land.
+- **Next:** I2 → I3 (the builder) · the course drill row · J4's three owner questions.
 
 ---
 
@@ -739,7 +740,14 @@ three ⛔ questions with the owner's answers or "open" + `cites=N ok=N` from a s
 builder's to edit).
 
 ### STATUS — J (appended by whoever builds it)
-_(nothing built yet: specced and baselined 2026-12-20)_
+- **J1 + J2 + J3 ✅ bim-ootb #4239** (issue #4238 → main `2b9612aa6`).
+  - J1 `devtools/code-facts/sustain.js` + `code-facts sustain`: seven lines, replacing ratchet.js's three looser `--measure` numbers. On main: own files over 2,000 lines 17 · longest 4,921 · vendored in two versions 3 (the three three.js builds) · identical vendored bytes 19,372,397 · co-changed pairs 16 · files per commit p90 15 · sw.js share 50 %. `§SUSTAIN_W numbers=7 measured=7 same_as_hand=7/7 planted=3/3 red=2/2 shallow=Y verdict=PASS`.
+  - J2 `devtools/code-facts/scale.js` + `code-facts scale`: 69 logs, 7 buildings with a heap peak. **No saved log prints a model's vertex count**, so the three numbers are NOT MEASURED, each with its reason. The `§` lines found: the bake header `sw=v<N> db=<building>` and `§NIGHT_MEM_WITNESS heapMB=`; `§VERT_WELD_IMPORT` / `§STAFFAGE_CAR_MESH` / `§DUCT_SILHOUETTE` count part-meshes only. → **bake lane (information):** one closing `§SCALE_SUMMARY building= verts= heap_peak= disposed=` line per bake makes all three exact. `§SCALE_W logs=4 buildings=4 with_both=3 stale=1 harvested_same=7/7 planted=Y red=1/1 empty=Y real_logs=69 verdict=PASS`.
+  - J3 `code-facts ratchet --scorecard [--md]`: `§RATCHET_SCORECARD rows=26 ratchets=26 scalable=9 sustainable=17 gated=8 not_measured=4 zero_for_unmeasured=0` · `§RATCHET_W ratchets=26 measured=22 not_measured=4 … scorecard_rows=26 red=5/5 verdict=PASS`.
+  - **Against the spec:** vendored libraries are named by their path under the vendor folder, and docs files are not libraries (base names alone counted 7). The 90-day window uses local dates. `ratchet.js` reads a command's `NOT MEASURED: <why>` as NOT MEASURED. The doc-fitted 0.173 and 21.96 M stay as baselines.
+  - → 4D lane: nothing (no 4D file measured or changed).
+- **J4 ⛔ (measured, asked):** L1 Viewer r186 / Modeller r184 · L2 19.4 MB repeated (> 5 MB) · L3 49 % of commits after B4-HASH (> 25 %). The questions and proposals are in `SCALE_SUSTAIN_RATCHETS.md` §RESULT.
+- **J5 ✅** `SCALE_SUSTAIN_RATCHETS.md`: the DONE line, §RESULT = the scorecard + three lines + the three questions + `§CITES cites=6 ok=6 bad=0 verdict=PASS` (`scripts/code_arch/check_cites.js`, new; red: a planted bad file and a line past the end, both caught). The 'resume Fable review' memory trigger should now point at that §RESULT (a memory file, the lead's housekeeping).
 
 ---
 

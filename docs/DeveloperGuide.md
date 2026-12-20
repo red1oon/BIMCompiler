@@ -958,6 +958,8 @@ loaded by a deployed page.
 | which witnesses prove this file | terminal | `code-facts q @proofs-of <file>` · `q @proves <witness>` |
 | are the numbers that may only fall still falling (phantom fields, parse errors, boot bytes …) | terminal | `code-facts ratchet` (`--write` locks a gain in, never a loss) |
 | did I add a writer nobody declared | terminal | `code-facts contract` |
+| give me something to practise on | terminal | `code-facts drill` (one function a day, five questions), then `code-facts drill --answer` |
+| the numbers that must not get worse, all on one page | terminal | `code-facts ratchet --scorecard` (`--md` for a page) · `code-facts sustain` · `code-facts scale` |
 | what changed this record, and who | terminal | `code-facts story <journal> --record <table>:<id>` |
 | is this database healthy | terminal | `code-facts doctor <file.db>` |
 | a question on a building or the ERP data | terminal / browser console | `code-facts q '<Query>' --db <file>` · `new Query(…)` in the console |
@@ -1209,6 +1211,13 @@ model peaks at 3.4–3.8 GB. Phones have far less room per tab.
 | Rewriting the whole database to save a small change | Cost grows with model size | Save deltas |
 | Assuming "hidden" or "far away" frees memory | Level-of-detail and occlusion save drawing work, not memory: nothing is disposed | Design new geometry paths so off-screen parts can be released; streaming is the growth path, not more RAM |
 | A heavy pass with no cost line | The next person cannot tell what it costs | End it with a `§` line: heap (`performance.memory`) and vertices |
+
+**The numbers that must not get worse.** `code-facts ratchet --scorecard` prints every one of them on one page: Scalable (boot bytes, heap
+per million vertices, the largest model a tab holds, geometry released) and Sustainable (what the Code Dictionary can read, undeclared writers,
+files over 2,000 lines, a library vendored in two versions, file pairs that always change together, files per commit, the share of commits that
+touch a `sw.js`). Each row says its baseline, the commit it was measured on, the command that measures it and whether CI gates it. A number
+nothing has measured says NOT MEASURED, never 0: today the heap-per-vertex numbers wait for a bake that prints a model's vertex count. If your
+change makes a row worse, either write it the way the dictionary reads, or accept it with `code-facts ratchet --accept <name> --why "<reason>"`.
 
 ---
 
