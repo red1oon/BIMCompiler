@@ -18,7 +18,7 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | B2 | Modeller and ERP writers contracts in CI | 2 Trust | ✅ #4205 | tell live sessions once |
 | C1 | `code-facts ratchet` + one baseline file | 2 Trust | READY | nothing |
 | C2 | The ratchet in CI: the dictionary may not read less after a PR | 2 Trust | READY | C1; tell live sessions once |
-| D1 | The dictionary windows: read-only, plain titles, tabs for steps / calls / fields | 4 One door | ⛔ shipped engine | nothing |
+| D1 | The dictionary windows: read-only (the tables staged as views, legacy `GridTab.java:155`), plain titles, tabs for steps / calls / fields | 4 One door | READY (owner said yes 2026-12-20) | tell live sessions once |
 | D2 | `scripts/dev.js` builds the dictionary | 4 One door | READY | B1 |
 | E1 | `code-facts new`: a row in, a stub + its declaration + its witness out | 3 Write | READY | A1 |
 | F1 | The cheat sheet as a guide page in the repo | 5 Community | READY | nothing |
@@ -160,6 +160,18 @@ number), value, direction ("down" = may only fall, "up" = may only rise), tolera
 `untied=` (down) · `§CODE_DICT parse_errors=` (down) · `§TABLE_CONTRACT_ALL` undeclared (down) · the boot weight per app
 (`scripts/boot_weight.js`, its `boot_weight_baseline.json` is absorbed or pointed at: ONE baseline) · witnesses with a `PROVES:` line
 (up; 89 today) · functions with an outline (up). The value written is the one measured on the commit of the PR.
+**The 'resume Fable review' task is FOLDED IN HERE (owner 2026-12-20: *"you also examined 'resume Fable review' as overlapping some of
+your resume software tasks, have you attended to them?"*).** Its three unowned groups (`SCALE_SUSTAIN_RATCHETS.md` §ASSESSMENT) are
+ratchets of this file, each named so none is lost; all static, the 4D fence holds (measure 4D files, change none):
+(a) **size and memory ceilings (F-2)**: below · (b) **SCALE**: heap per million vertices, the largest building that loads, geometry
+released off screen: each read from a number a saved log or `docs/BrowserScaleBenchmark.md` already states (its command or log path is
+the `how`); none is re-run; one with no saved number is `"how": "manual: …"`, `NOT MEASURED` · (c) **SUSTAIN**: *one version per
+vendored library* (count of libraries present in more than one version, read from each copy's own header; down) · *files a session
+can read whole* (count of app files over the line count the task's measuring step names; if it names none, use the count over 2,000
+lines and say so; down) · *files that always change together* (from `git log` over 90 days: the count of file pairs co-changed in more
+than half of either's commits; down; report the top 5 pairs). The measuring code for (c) is small functions in `ratchet.js` (no such
+command exists yet: say so in STATUS). When C1 is on main: write the pointer in `SCALE_SUSTAIN_RATCHETS.md` §RESULT with the three
+groups' first values, so that file is closed.
 F-2's size and memory ceilings: take each from the number `code-facts cost` / the bake logs already print; one that needs a browser
 or GPU run is listed `"how": "manual: <the command>"` and reported `NOT MEASURED`, never guessed. Static measurement only; the 4D fence holds.
 **Witness** `devtools/code-facts/tests/witness_ratchet.js`, `§RATCHET_W ratchets= measured= not_measured= same= better= worse= planted= red= verdict=`:
@@ -207,7 +219,18 @@ only the ERP copy, never the code); `CF_Step`, `CF_Call`, `CF_FieldAccess.Certai
 **AD-LAYER LAW applies in full:** no window code. Everything below is DATA in the generated bundle, handled by the one generic
 engine; if the engine cannot do it from data, the fix is in the generic layer with the iDempiere class cited
 (`GridTab.isReadOnly`, `AD_Tab.IsReadOnly`, `AD_Table.AccessLevel`), never a `CF_` special case.
-**Build.** In the bundle generator: (1) every tab `IsReadOnly = Y`, `IsInsertRecord = N`, no delete; (2) window and tab names in
+**UNBLOCKED and CORRECTED 2026-12-20 (owner, to the builder's ⛔ question on the shipped Ninja engine): *"Yes you may improve the
+Ninja that way. But I thought a read only is governed at AD Table level as a View?"*** He is right, and it replaces item (1) below:
+read-only comes from the TABLE being a view, as in legacy: `GridTab.java:155` `m_mTable.setReadOnly(m_vo.IsReadOnly || m_vo.IsView)`
+(`GridTabVO.java:150-151` reads `AD_Table.IsView`). The `CF_` tables are a view of the code, so the bundle stages them
+`AD_Table.IsView = 'Y'`; no per-tab `IsReadOnly`. The mechanism is PORTED into the generic engine: the Ninja staging carries `IsView`
+and the window / tab names from the model; the generic grid (`erp/ad_gridtab.js`, today `isReadOnly: !!tab.isReadOnly` and no
+`IsView`) takes read-only = `IsReadOnly || the table's IsView`. **Denominator from the dictionary:** `erp/ad_seed.db` holds 158 of
+1,004 `AD_Table` rows with `IsView='Y'` (measured 2026-12-20): the witness states X of N view-backed tabs refuse edit / New / Delete
+for the role, N from the seed, plus the staged `CF_` windows; **red:** a view-backed tab that still offers New. An existing window
+whose behaviour changes is named in STATUS (the twin rule at work). Shipped ERP files change: bump + the ERP parity gate, the live
+sessions told once, its own bim-ootb PR.
+**Build.** In the bundle generator: (1) ~~every tab `IsReadOnly = Y`, `IsInsertRecord = N`, no delete~~ the `CF_` tables staged as views (above); (2) window and tab names in
 plain words: *Code: Tables* (tabs *Table* → *Read and written at*) · *Code: Files* (tabs *File* → *Tables it touches* →
 *Functions* → *Steps* / *Calls* / *Fields it uses*) · a third window *Code: Functions* only if the tab depth of the engine
 forbids the chain (measure; say which); (3) `Certainty` shown as a list column on the field and call tabs; (4) Zoom from a

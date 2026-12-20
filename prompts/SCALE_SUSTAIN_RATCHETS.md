@@ -62,4 +62,4 @@ Chat report: PR link, the worst number in one line, question count. No code, no 
 - **Recommendation (not decided by the owner):** fold the three unowned groups into the software lane as its next part: ONE baseline file + a `code-facts ratchet` verb in the "Ship safely" group (the checker this file's step 4 describes), F-2's ceilings first. Then retire the 'resume Fable review' trigger, or point it at that part. Static measurement only still holds; the 4D fence still holds.
 
 ## §RESULT
-_(empty; see §ASSESSMENT 2026-12-19)_
+_(2026-12-20: this task is folded into the JASAD roadmap, `prompts/JASAD_ROADMAP.md` items C1 (the ratchet verb and ONE baseline file, with this file's three unowned groups named) and C2 (the ratchet in CI). 'resume Fable review' now means: read C1 / C2 and their STATUS there. The first measured values are written here when C1 is on main.)_
