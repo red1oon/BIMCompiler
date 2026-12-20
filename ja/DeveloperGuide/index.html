@@ -5283,6 +5283,11 @@ a lookup misses after you saved a file. One run takes about 4 seconds in the bac
 nothing to commit and nothing to conflict on. <strong>Do not regenerate and commit <code>APP_SURFACE.md</code> in an unrelated PR</strong> for Code Facts' sake.</p>
 <p>For bim-compiler specs to show in a <code>§TAG</code> hover, keep the two clones side by side (<code>bim-ootb/</code> next to <code>bim-compiler/</code>), or set
 <code>bimDevtools.compilerRoot</code>. Its witnesses (node only, no VS Code needed) are listed in its <code>README.md</code>.</p>
+<p><strong>What CI will say, on save</strong> (<code>code-facts advise &lt;file&gt;</code>). The add-on marks, in its <code>code-facts-advise</code> list, a table this file writes
+without being on that table's line in <code>&lt;app&gt;/questions.json</code> (a Warning: CI fails it; the quick fix adds the file to the line). It also marks,
+as Information and Hints: a column the named table does not have, a table name built at run time from literals, the first write anywhere of a
+field of the shared object, and a write of the shared object the index cannot tie. A rule that fires on more than 3 % of files is off by
+default (<code>unknown-table</code>, 9.5 %): <code>codeFacts.adviseRules</code> turns it on, and <code>codeFacts.assist</code> turns off the hints or everything.</p>
 <p><strong>The same facts in a terminal: <code>code-facts</code>.</strong> <code>node devtools/code-facts/code-facts.js help</code> lists its verbs: <code>where &lt;field&gt;</code>, <code>uses &lt;field&gt;</code>, <code>tag &lt;§TAG&gt;</code>,
 <code>loaded &lt;file&gt;</code>, <code>cost [base]</code>, <code>last &lt;file&gt;</code>, <code>context &lt;file&gt;</code>, <code>check [base]</code>, <code>doctor &lt;db&gt;</code>, <code>story &lt;journal&gt;</code>, <code>pure</code>, <code>bump …</code>. It runs the same code as Code Facts and the
 code-facts server, so all three give the same answer (W-CODEFACTS-CLI checks each verb against the server). It is read-only except <code>bump</code>, which is
@@ -5877,6 +5882,13 @@ After a pull, pack and install the add-on again to get new commands: <code>node 
 <div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js q &#39;new Query(&quot;elements_meta&quot;,&quot;ifc_class=?&quot;).setParameters(&quot;IfcDoor&quot;).count()&#39; --db buildings/Duplex_extracted.db
 node devtools/code-facts/code-facts.js q &#39;new Query(&quot;AD_Window&quot;,&quot;Name LIKE ?&quot;).setParameters(&quot;Sales%&quot;).setOnlyActiveRecords(true).list()&#39; --db erp/ad_seed.db
 </code></pre></div>
+<p><strong>Copy how the app already does it.</strong> Before you write a new read or write of a table, ask how this app already does it.
+<code>code-facts pattern &lt;table&gt; --mode R|W --file &lt;your file&gt;</code> lists the app's own statements on that table, grouped by shape (literals and
+parameters as <code>?</code>), most used first. Each row names the file and line it was copied from, and the database handle your file already uses for
+that kind of statement; <code>--insert 1</code> prints the top one. In VS Code, <em>Code Facts: Insert a read / write of a table…</em> puts it at the cursor
+with a comment naming its example. It inserts text only. If the app never reads or writes that table it says "no example in this app" and
+offers nothing. For a write, save the file: the editor shows <code>undeclared-writer</code> until the file is on the table's line (use the quick fix,
+or <code>code-facts advise &lt;file&gt; --fix</code>).</p>
 <p><strong>4. Open it as windows in the ERP</strong> (on your own machine only; it refuses on a deployed site):</p>
 <ol>
 <li><code>node devtools/code-facts/code-facts.js dict --bundle</code> then <code>node scripts/dev.js</code> (the local server).</li>
@@ -6066,6 +6078,8 @@ business data, not at code.</p>
 <p><strong>The course.</strong> For practice with a question first, a picture of every step and an answer key, work through the <a href="../JASADCourse/">JASAD course: student exercise guide</a> (a printable PDF too): reading, trusting a change, and changing the code and putting it back.</p>
 <hr />
 <h2 id="5-changing-things">5. Changing things<a class="headerlink" href="#5-changing-things" title="Permanent link">&para;</a></h2>
+<p>The editor shows what CI will say: save the file and read the Code Facts problems before you push (<code>code-facts advise &lt;file&gt;</code> in a
+terminal; <code>--fix</code> declares a new writer).</p>
 <h3 id="51-any-edit-to-a-file-the-browser-loads">5.1 Any edit to a file the browser loads<a class="headerlink" href="#51-any-edit-to-a-file-the-browser-loads" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>edit  →  node scripts/bump.js &lt;file&gt;           (dry run: shows what it will change)
       →  node scripts/bump.js &lt;file&gt; --write   (every ?v= = the first 8 hex of the file&#39;s SHA-256, lazy lists and pages included; CACHE_VERSION +1 when one in the app&#39;s own folder changed)
