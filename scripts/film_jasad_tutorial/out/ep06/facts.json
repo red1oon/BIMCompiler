@@ -1,0 +1,237 @@
+{
+ "ep": "06",
+ "head": "59cbad42e315fc061d99795e62952c94b16b151e",
+ "cmds": {
+  "touches_up": {
+   "typed": "node devtools/code-facts/code-facts.js q @touches viewer/grid_drag.js onPointerUp --limit 100",
+   "exit": 0,
+   "ms": 238,
+   "shown": [
+    "Line  What   Name                Mode",
+    "650   field  controls            R",
+    "650   field  controls            R",
+    "659   field  db                  R",
+    "678   field  db                  R",
+    "682   field  db                  R",
+    "682   table  element_transforms  W",
+    "684   tag    §DRAG_PERSIST_ERR   P",
+    "686   tag    §DRAG_PERSIST       P",
+    "694   field  db                  R",
+    "695   field  db                  R",
+    "710   tag    §GRID_3D_DRAG_END   P",
+    "712   tag    §GRID_DRAG          P",
+    "717   tag    §GRID_DRAG          P",
+    "726   field  lightTheme          R",
+    "732   field  status              R",
+    "734   field  status              R",
+    "736   field  status              R",
+    "749   field  markDirty           R",
+    "18 row(s)"
+   ],
+   "rows": 18
+  }
+ },
+ "shots": {
+  "p_code": {
+   "kind": "code",
+   "file": "viewer/grid_drag.js",
+   "fn": "onPointerUp",
+   "line": 644
+  },
+  "p_palette": {
+   "kind": "palette",
+   "typed": "Code Facts: Show what this function touches",
+   "top_item": "Code Facts: Show what this function touches (rows and a light model; follows the cursor)"
+  },
+  "p_up": {
+   "kind": "panel",
+   "head": "onPointerUp  ·  viewer/grid_drag.js:644",
+   "msg": "",
+   "rows": 18,
+   "tableRows": 1,
+   "tableNames": [
+    "element_transforms W"
+   ],
+   "tiles": 29,
+   "litWrites": 20,
+   "litReads": 0,
+   "lit": 20,
+   "off": 17,
+   "steps": 39,
+   "effects": "writes: moves",
+   "fn": "onPointerUp",
+   "cursor_line": 682,
+   "scrolled": "top"
+  },
+  "p_off": {
+   "kind": "panel",
+   "head": "onPointerUp  ·  viewer/grid_drag.js:644",
+   "msg": "",
+   "rows": 18,
+   "tableRows": 1,
+   "tableNames": [
+    "element_transforms W"
+   ],
+   "tiles": 29,
+   "litWrites": 20,
+   "litReads": 0,
+   "lit": 20,
+   "off": 17,
+   "steps": 39,
+   "effects": "writes: moves",
+   "fn": "onPointerUp",
+   "cursor_line": 682,
+   "scrolled": "off"
+  },
+  "p_steps": {
+   "kind": "panel",
+   "head": "onPointerUp  ·  viewer/grid_drag.js:644",
+   "msg": "",
+   "rows": 18,
+   "tableRows": 1,
+   "tableNames": [
+    "element_transforms W"
+   ],
+   "tiles": 29,
+   "litWrites": 20,
+   "litReads": 0,
+   "lit": 20,
+   "off": 17,
+   "steps": 39,
+   "effects": "writes: moves",
+   "fn": "onPointerUp",
+   "cursor_line": 682,
+   "scrolled": "steps"
+  },
+  "p_casc": {
+   "kind": "panel",
+   "head": "cascadeElements  ·  viewer/grid_drag.js:126",
+   "msg": "",
+   "rows": 5,
+   "tableRows": 2,
+   "tableNames": [
+    "element_transforms R",
+    "elements_meta R"
+   ],
+   "tiles": 29,
+   "litWrites": 0,
+   "litReads": 20,
+   "lit": 20,
+   "off": 3,
+   "steps": 31,
+   "effects": "reads: movesreads: identifies",
+   "fn": "cascadeElements",
+   "cursor_line": 171,
+   "scrolled": "top"
+  },
+  "p_strat": {
+   "kind": "panel",
+   "head": "applyStrategy  ·  viewer/grid_drag.js:215",
+   "msg": "applyStrategy touches no table, shared field, § line or other module: it computes or draws with what it is handed. Read its steps below.",
+   "rows": 0,
+   "tableRows": 0,
+   "tableNames": [],
+   "tiles": 29,
+   "litWrites": 0,
+   "litReads": 0,
+   "lit": 0,
+   "off": 0,
+   "steps": 14,
+   "effects": "",
+   "fn": "applyStrategy",
+   "cursor_line": 225,
+   "scrolled": "top"
+  }
+ },
+ "guide": {
+  "url": "https://red1oon.github.io/BIMCompiler/DeveloperGuide/#45-the-cockpit-which-seat-answers-which-question",
+  "http": 200,
+  "anchor": "Y"
+ },
+ "panel": {
+  "up": {
+   "kind": "panel",
+   "head": "onPointerUp  ·  viewer/grid_drag.js:644",
+   "msg": "",
+   "rows": 18,
+   "tableRows": 1,
+   "tableNames": [
+    "element_transforms W"
+   ],
+   "tiles": 29,
+   "litWrites": 20,
+   "litReads": 0,
+   "lit": 20,
+   "off": 17,
+   "steps": 39,
+   "effects": "writes: moves",
+   "fn": "onPointerUp",
+   "cursor_line": 682,
+   "scrolled": "top"
+  },
+  "casc": {
+   "kind": "panel",
+   "head": "cascadeElements  ·  viewer/grid_drag.js:126",
+   "msg": "",
+   "rows": 5,
+   "tableRows": 2,
+   "tableNames": [
+    "element_transforms R",
+    "elements_meta R"
+   ],
+   "tiles": 29,
+   "litWrites": 0,
+   "litReads": 20,
+   "lit": 20,
+   "off": 3,
+   "steps": 31,
+   "effects": "reads: movesreads: identifies",
+   "fn": "cascadeElements",
+   "cursor_line": 171,
+   "scrolled": "top"
+  },
+  "strat": {
+   "kind": "panel",
+   "head": "applyStrategy  ·  viewer/grid_drag.js:215",
+   "msg": "applyStrategy touches no table, shared field, § line or other module: it computes or draws with what it is handed. Read its steps below.",
+   "rows": 0,
+   "tableRows": 0,
+   "tableNames": [],
+   "tiles": 29,
+   "litWrites": 0,
+   "litReads": 0,
+   "lit": 0,
+   "off": 0,
+   "steps": 14,
+   "effects": "",
+   "fn": "applyStrategy",
+   "cursor_line": 225,
+   "scrolled": "top"
+  },
+  "off": {
+   "kind": "panel",
+   "head": "onPointerUp  ·  viewer/grid_drag.js:644",
+   "msg": "",
+   "rows": 18,
+   "tableRows": 1,
+   "tableNames": [
+    "element_transforms W"
+   ],
+   "tiles": 29,
+   "litWrites": 20,
+   "litReads": 0,
+   "lit": 20,
+   "off": 17,
+   "steps": 39,
+   "effects": "writes: moves",
+   "fn": "onPointerUp",
+   "cursor_line": 682,
+   "scrolled": "off"
+  },
+  "palette": {
+   "kind": "palette",
+   "typed": "Code Facts: Show what this function touches",
+   "top_item": "Code Facts: Show what this function touches (rows and a light model; follows the cursor)"
+  }
+ }
+}
