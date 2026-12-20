@@ -821,7 +821,7 @@ Line  Step                                                          Calls       
 717   · log('§GRID_DRAG cancel label=' + dragLabel + ' (no moveme…  log               P §GRID_DRAG
 ```
 
-(a cut from its 36 rows). `·` marks the depth. The kinds of step: `if` / `else if` / `else`, `loop`, `switch` / `case`, `try` / `catch` / `finally`, `return` /
+(a cut from its 39 rows). `·` marks the depth. The kinds of step: `if` / `else if` / `else`, `loop`, `switch` / `case`, `try` / `catch` / `finally`, `return` /
 `throw`, `call`, `set` (a plain statement a touch sits on), `callback` (an unnamed function written inside a statement: its body follows one level deeper),
 `defines` (a named inner function: ask for its own outline). `q @steps-of-kind <file> throw` lists one kind across a file. In VS Code the same rows come from
 **Code Facts: Outline of the function under the cursor**: nothing to type, and Enter on a step jumps to its line.
@@ -852,6 +852,15 @@ viewer/grid_drag.js  658   onPointerUp    same file  EXACT      viewer/grid_drag
 `AMBIGUOUS` means 2 to 4 candidates, one row each. About one call in four gets a row. The rest are not followed: a method of an object (`list.push`,
 `Math.abs`), a parameter or variable that holds a function, a built-in, a chained callee. So an empty `@callers` means "no call the text proves", never
 "nobody calls it": a function handed over as a value or wired to an event has no row. In VS Code: **Code Facts: Who calls the function under the cursor**.
+
+**See it on a model: the touch panel.** In VS Code run **Code Facts: Show what this function touches**. A side panel opens and follows the cursor. Top: the same
+rows as `q @touches`. Middle: a light model of a building, one tile for each element class of the Duplex sample (wall, slab, door, window, beam, pipe segment …).
+A tile lights when a table the function touches concerns it: orange when it writes, blue when it reads, with what that table means (`moves`, `shapes`,
+`identifies`, `relates`, `schedules` …). Bottom: the function's steps. A click on a row or a step opens its line. Nothing is run: the panel shows what the code
+would touch. Rows that have no place on the building yet (a shared-object field, a `§` line, a call into another module, an ERP table) are listed under
+"Not on the picture", so nothing is hidden. What a table means is one hand-kept file, `devtools/code-facts/light_model.json`: add a line for a new table.
+After a pull, pack and install the add-on again to get new commands: `node devtools/vscode/pack.js`, then
+`code --install-extension devtools/vscode/dist/code-facts-0.1.0.vsix`, then *Developer: Reload Window*.
 
 `Readers` and `Writers` on `CF_Table` count places; `Writers` includes the `DDL` places. `Source` says where the table's shape was read from:
 `db:<file>` (a real database), `code:<file:line>` (the code creates it), or that no schema here has it.
