@@ -1000,6 +1000,8 @@ files, run `node scripts/gen_manifest.js --write <app>`, and keep the number abo
 raise any `CACHE_VERSION`. `archive/gallery.html` is frozen: counted, never written, never bumped. `bump.js` no longer edits a page that no list names: CI (W-MANIFEST-ROUNDTRIP, C22)
 fails on any file with a `?v=` that is in no list and not frozen, and names the command that adopts it: `node scripts/gen_manifest.js --adopt <app> <file>`.
 
+**Before every push:** `node devtools/code-facts/code-facts.js check --ci` runs CI's own fast checks (the steps of the `fast-checks` job, read from `.github/workflows/ci.yml`, so the list cannot drift; the browser job cannot be run locally). It takes about 6 minutes under `nice`; each step's output is in `logs/ci_local/`, `--list` shows the steps and what it skips, and the last line is `§CI_LOCAL … verdict=PASS`.
+
 ### 5.2 Adding a new browser file
 
 **On a page outside the three apps:** `index.html` and `capex/index.html` are in a list now (§5.1), so a new tag there goes in that list's `order` exactly as below

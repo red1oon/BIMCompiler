@@ -37,6 +37,8 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | J3 | The scorecard (`ratchet --scorecard`), the Fable review's deliverable | 2 Trust | READY | J1, J2 |
 | ⛔ J4 | Three levers: one three.js, one copy of identical libraries, `sw.js` written at deploy | 2 Trust | OWNER | three questions, each measured first |
 | J5 | Close `SCALE_SUSTAIN_RATCHETS.md` (the Fable review DONE) | 2 Trust | READY | J1 to J3 |
+| K1 | The Main watch heals a head that a bot merge left un-run (dispatches `ci.yml` / `deploy-pages.yml`) | 2 Trust | ✅ bim-ootb #4223 | nothing |
+| K2 | `code-facts check --ci`: CI's own fast checks, run locally from `ci.yml` itself | 2 Trust | ✅ bim-ootb #4223 | nothing |
 | ⛔ G1 | The commit gate RUNS the impact's witnesses | 2 Trust | OWNER | "May the bump gate run the witnesses of files that read what a changed file writes, within the 10-minute budget?" |
 | ⛔ G2 | A declaration GENERATES the access code that runs | 3 Write | OWNER | "May a row in the dictionary generate code a user's browser runs (today it only checks)?" |
 | ⛔ G3 | The add-on as a released install file | 5 Community | OWNER | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
@@ -723,6 +725,41 @@ _(nothing built yet: specced and baselined 2026-12-20)_
 
 ---
 
+## K — CI root fixes (owner 2026-12-20)
+**Issue (bim-ootb #4222, measured 2026-12-20 by the lead).** P1: a merge made by the CI bot (`ci.yml`'s last step, `gh pr merge --auto --squash` with `GITHUB_TOKEN`) starts no CI and no
+deploy on main, because events caused by that token start no workflow: main head `259146a28` sat un-checked and un-deployed until a person's merge. P2: a branch went red on a node-only
+check (W-MANIFEST-ROUNDTRIP, about a minute) that was not on the hand list of five that sessions ran before a push, while `fast-checks` has 27 steps.
+Both are fixed in ONE bim-ootb PR (#4223, merged `26e693d17`, issue #4222); this section is the record.
+
+### K1 — the Main watch heals a head that a bot merge left un-run   ✅
+**Build.** `ci.yml` gains `workflow_dispatch` (a dispatch at main behaves as a push to main). `scripts/ci/main_heal.sh <repo> <branch> <workflow…>`: dispatch a workflow only when the head
+commit has NO run of it in ANY state (queued, in progress, completed) AND is older than 10 minutes; prints `§MAIN_HEAL workflow= head= age_min= action=DISPATCHED|NONE|WOULD_DISPATCH`
+and `§MAIN_HEAL_VERDICT … verdict=PASS|INCONCLUSIVE` (exit 2 when the head cannot be read). It cannot loop (a dispatched run is a run on the head). `main-watch.yml`: a second step runs it for
+`red1oon/bim-ootb main ci.yml deploy-pages.yml` only (another repo's workflows cannot be started with this token), `actions: write`, hourly (`23 * * * *`). `main_watch.sh` stays read-only.
+**Witness** `scripts/ci/tests/witness_main_heal.sh` (read-only; `MAIN_HEAL_DRY=1` always; red control = a completed-only counter dispatches over an in-progress run):
+`§MAIN_HEAL_W cases=11 would_dispatch=3 none_has_run=4 none_too_fresh=3 red=1/1 failed=0 not_judged="real-in-progress(none exists now)" verdict=PASS`.
+**Limits, said plainly.** No run was in progress on main at test time, so the in-progress case against GitHub itself is NOT-JUDGED (the fake-`gh` cases judge the script's logic). The one real manual
+"Main watch" run after the merge (run 50636529918, 16 s, success) found the head with its runs: `§MAIN_HEAL workflow=ci.yml head=26e693d17 age_min=0 action=NONE reason=has_run runs=1`, the same for
+`deploy-pages.yml`, `§MAIN_HEAL_VERDICT … judged=2 dispatched=0 verdict=PASS`. A real `action=DISPATCHED` has NOT been seen yet: it needs a bot-merged head older than 10 minutes (the next one).
+`main_watch.sh`'s "head has no run" warning counts only COMPLETED runs, so it also fires while the head's runs are still in progress (seen in that same run); the heal does not.
+**STATUS ✅** bim-ootb #4223.
+
+### K2 — `code-facts check --ci`: CI's own fast checks, locally   ✅
+**Build.** `scripts/ci/fast_local.js` reads job `fast-checks` from `.github/workflows/ci.yml` at run time (js-yaml, installed by `npm ci`; no new dependency) and runs each step's script with `bash -e`
+under `nice -n 19`, output to `logs/ci_local/<nn>_<slug>.log`, so the local list cannot drift from CI's. Skipped by rule, each with its reason: `uses:`; a `run:` with apt-get / sudo / npm i, install, ci /
+gh pr merge / git push; an `if:` on the ref or event that is false here (an `if:` it cannot evaluate is skipped, said). Two runner conditions are reproduced: `CI=true` and an EMPTY witness-result cache
+(`BIM_WITNESS_CACHE`; found on the first real run: W-CI-TIER's `committed_equals_generated` is NOT-JUDGED on a runner and DIFFERS against a developer's cache, so the job was always red locally; `--own-cache` keeps yours).
+One guard: `git fetch --depth=N` in a step loses its depth flag (measured: in a full clone it makes the clone, and every worktree of it, shallow; the ratchet step does that fetch). Options `--list`, `--only`, `--from`.
+`node devtools/code-facts/code-facts.js check --ci` forwards to it (one implementation); `check` without the flag is unchanged; README §"The JASAD rule" point 2 says: before a push run `code-facts check --ci`.
+**Witness** `scripts/ci/tests/witness_fast_local.js` (python yaml + a text count as the independent readers; planted `exit 3` step; red = a tool with a frozen step list never sees it):
+`§CI_LOCAL_W steps_in_yml=27 steps_listed=27 same_names=Y skipped_by_rule=4+1planted planted_fail_caught=Y new_step_seen=Y if_rule=Y list_quiet=Y depth_guard=Y empty_cache=Y red=2/2 failed=0 verdict=PASS`.
+**The real job, once, on main `81a22dc84` + the PR:** `§CI_LOCAL steps=27 ran=23 passed=23 failed=0 skipped=4 not_selected=0 seconds=342.8 verdict=PASS` (slowest: ratchet gate 116 s, manifest roundtrip 82 s, table contract 69 s).
+On the runner the PR's `fast-checks` took 4 min 37 s. **Found, not fixed (the lead's call):** CI's step "JS syntax check" is `find viewer modeller -name '*.js' ! -path '*/lib/*' -exec node --check {} +`;
+`node --check a.js b.js` checks only the FIRST file (measured: a syntax error in the second file exits 0), so that step checks one file of 1,670 and runs in 0.1 s.
+**STATUS ✅** bim-ootb #4223.
+
+---
+
 ## ⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)
 - **G1 the gate runs the impact's witnesses.** Today `scripts/bump.js`'s touch gate runs the changed file's OWN witnesses, new
   failures only, 10-minute budget (§F.33). With A3 it could also run the witnesses of files that READ what the change WRITES.
@@ -734,6 +771,7 @@ _(nothing built yet: specced and baselined 2026-12-20)_
   the tutorial's first episode one download. Outward-facing: needs his go and a version rule.
 - **G4 one loader for the browser seat.** In place of the bookmarks; touches shipped plugin files (bump + ERP parity gate).
 - **G5 tutorial languages.** The film builder is English only; the narration pipeline has five languages (`prompts/FILM_NARRATION.md`).
+- **K3 a personal token for the auto-merge step** (the clean cure of P1; only the owner can create it): a fine-grained token, this repo, contents + pull requests write, saved as a repo secret, then one line in `ci.yml` uses it instead of `GITHUB_TOKEN` for `gh pr merge`, and the heal (K1) becomes a backstop.
 
 ## STATUS (the builder appends here: item, ✅ + witness line + PR, or ⛔ + the one question)
 - **A1 ✅ `CF_Witness` / `CF_WitnessProof`** (bim-ootb #4200, PR #4201 → main `c46d63a97`). `§CODE_DICT_WITNESS_W witnesses=1895 proofs=3317 proves=51 names=3266 bad_path=0 same_as_proof_map=Y(83/83) planted=4/4 red=2/2 verdict=PASS` (re-run on main). The three dictionary witnesses still PASS (STATE, OUTLINE, CALLS), PANEL / DICT / PROOF_MAP / CF_QUERY / CLI PASS. **Against the spec:** one reader of `PROVES:` = `gen_proof_map.js` now exports `provesIndex()` (the loop it had inline) and the dictionary calls it; `gen_proof_map.build(root, app, { runs: false })` skips the last-run lookup (W2 compares rows only). **Measured:** 29 witness files carry a header `PROVES:` line (45 lines) before this PR; the spec's 89 counted `PROVES:` anywhere in the text (prose such as "THIS PROVES OR DISPROVES:" is not a PROVES line). `q @proofs-of viewer/grid_drag.js` answers 0 rows: no test names that file under the proof map's rule. **Limit:** NAMES rows are per app module (`CF_Module`); a PROVES row may name any existing file (`CF_Module_ID` null outside the three apps).
