@@ -1,0 +1,264 @@
+{
+ "head": "9608d1bf27457ad0ed2cea713e9ce47b23d9c4f1",
+ "dict": {
+  "typed": "node devtools/code-facts/code-facts.js dict",
+  "ms": 24239,
+  "exit": 0,
+  "total": "§CODE_DICT app=viewer+modeller+erp files=960 parse_errors=0 literals=4640 statements=4651 static=3842 judged_by_sqlite=3842 same_as_sqlite=3842/3842 (exact=3745 partial=97) diff=0 dynamic=360 unknown=449 (no_column=47 no_table=282 syntax=106 ambiguous_column=1 column_count=12 other=1) control=205 not_sql=57 app_functions=14 tables=442 functions=21099 access_rows=5502",
+  "outline": "§CODE_DICT_OUTLINE app=viewer+modeller+erp functions=21099 outlined=20223 empty=876 steps=231467 touches=35231 placed=33620 own_line=1611 unplaced=0 untouched_outlined=13798",
+  "calls": "§CODE_DICT_CALLS app=viewer+modeller+erp calls=182590 resolved=44998 rows=45757 (same_file=39627 module=1615 shared_object=2757 this=966 global_function=33; ambiguous=364) not_followed=137592 (a_local_or_parameter=6283 method_on_an_object=79584 built_in_or_unknown_name=15395 computed_or_chained=35821 no_function_of_that_name=508 more_than_4_candidates=1)",
+  "functions": 14,
+  "steps": 231467,
+  "resolved": 44998,
+  "callsAll": 182590
+ },
+ "outline": {
+  "typed": "node devtools/code-facts/code-facts.js q @outline viewer/grid_drag.js onPointerUp --limit 6",
+  "shown": [
+   "Line  Step                             Calls         Touches",
+   "646   if (longPressTimer)",
+   "646   · clearTimeout(longPressTimer);  clearTimeout",
+   "649   if (!dragging)",
+   "649   · return;",
+   "650   if (A.controls)",
+   "650   · A.controls.enabled = true;                   R field controls",
+   "39 row(s), 33 more not shown (--limit 39, or --json)"
+  ],
+  "rows": 39
+ },
+ "outlineFull": {
+  "shown": [
+   "Line  Step                                                          Calls                                                     Touches",
+   "646   if (longPressTimer)",
+   "646   · clearTimeout(longPressTimer);                               clearTimeout",
+   "649   if (!dragging)",
+   "649   · return;",
+   "650   if (A.controls)",
+   "650   · A.controls.enabled = true;                                                                                            R field controls",
+   "656   if (Math.abs(delta) > 0.001)                                  Math.abs",
+   "658   · var cascadeMoves = cascadeElements( dragAxis, dragIdx, dr…  cascadeElements                                           R field db",
+   "674   · hist.push(record);                                          hist.push",
+   "678   · if (A.db && cascadeMoves.length)                                                                                      R field db",
+   "679   · · for (var ci = 0; ci < cascadeMoves.length; ci++)",
+   "681   · · · try",
+   "682   · · · · A.db.run('UPDATE element_transforms SET center_x = …  A.db.run                                                  W table element_transforms; R field db",
+   "684   · · · catch (e)",
+   "684   · · · · log('§DRAG_PERSIST_ERR guid=' + cm.guid + ' ' + e.m…  log                                                       P §DRAG_PERSIST_ERR",
+   "686   · · log('§DRAG_PERSIST updated ' + cascadeMoves.length + ' …  log                                                       P §DRAG_PERSIST",
+   "690   · moveSceneMeshes(cascadeMoves, +1);                          moveSceneMeshes",
+   "694   · if (window.KernelOps && A.db)                                                                                         R field db",
+   "695   · · KernelOps.commitOp(A.db, 'GRID_MOVE', { axis: dragAxis,…  KernelOps.commitOp                                        R field db",
+   "706   · if (window.CostPanel && st && st.gridData)",
+   "707   · · CostPanel.refresh(A, st.gridData);                        CostPanel.refresh",
+   "710   · log('§GRID_3D_DRAG_END axis=' + dragAxis + ' label=' + dr…  log, newPos.toFixed                                       P §GRID_3D_DRAG_END",
+   "712   · log('§GRID_DRAG label=' + dragLabel + ' axis=' + dragAxis…  log, dragStartIFC.toFixed, newPos.toFixed, delta.toFixed  P §GRID_DRAG",
+   "716   else",
+   "717   · log('§GRID_DRAG cancel label=' + dragLabel + ' (no moveme…  log                                                       P §GRID_DRAG",
+   "721   clearShadows();                                               clearShadows",
+   "722   clearDragBand();                                              clearDragBand",
+   "725   if (st.lineMeshes[dragLabel])",
+   "726   · var defColor = A.lightTheme ? 0x444444 : 0xcccccc;                                                                    R field lightTheme",
+   "727   · st.lineMeshes[dragLabel].line.material.color.setHex(defCo…  st.lineMeshes[].line.material.color.setHex",
+   "732   if (A.status)                                                                                                           R field status",
+   "733   · if (Math.abs(delta) > 0.001)                                Math.abs",
+   "734   · · A.status.textContent = 'Grid ' + dragLabel + ' moved ' …  .toFixed                                                  R field status",
+   "735   · else",
+   "736   · · A.status.textContent = 'Grid mode — ' + ((st.gridData.x…                                                            R field status",
+   "742   if (st && st.removeGridPlanes3D)",
+   "742   · st.removeGridPlanes3D();                                    st.removeGridPlanes3D",
+   "749   A.markDirty();                                                A.markDirty                                               R field markDirty",
+   "750   evt.preventDefault();                                         evt.preventDefault",
+   "39 row(s)"
+  ],
+  "rows": 39
+ },
+ "callsof": {
+  "typed": "node devtools/code-facts/code-facts.js q @calls-of viewer/grid_drag.js onPointerUp --limit 3",
+  "shown": [
+   "Line  Callee           How        Certainty  TargetFile           TargetFunction   TargetLine",
+   "658   cascadeElements  same file  EXACT      viewer/grid_drag.js  cascadeElements  126",
+   "684   log              same file  EXACT      viewer/grid_drag.js  log              53",
+   "686   log              same file  EXACT      viewer/grid_drag.js  log              53",
+   "13 row(s), 10 more not shown (--limit 13, or --json)"
+  ],
+  "rows": 13
+ },
+ "callsofFull": {
+  "shown": [
+   "Line  Callee           How            Certainty  TargetFile                 TargetFunction   TargetLine",
+   "658   cascadeElements  same file      EXACT      viewer/grid_drag.js        cascadeElements  126",
+   "684   log              same file      EXACT      viewer/grid_drag.js        log              53",
+   "686   log              same file      EXACT      viewer/grid_drag.js        log              53",
+   "690   moveSceneMeshes  same file      EXACT      viewer/grid_drag.js        moveSceneMeshes  403",
+   "710   log              same file      EXACT      viewer/grid_drag.js        log              53",
+   "712   log              same file      EXACT      viewer/grid_drag.js        log              53",
+   "717   log              same file      EXACT      viewer/grid_drag.js        log              53",
+   "721   clearShadows     same file      EXACT      viewer/grid_drag.js        clearShadows     302",
+   "722   clearDragBand    same file      EXACT      viewer/grid_drag.js        clearDragBand    382",
+   "749   A.markDirty      shared object  AMBIGUOUS  viewer/effects_gi_poc.js   A.markDirty      103",
+   "749   A.markDirty      shared object  AMBIGUOUS  viewer/effects_gi_poc.js   A.markDirty      321",
+   "749   A.markDirty      shared object  AMBIGUOUS  viewer/fx_still_refine.js  A.markDirty      442",
+   "749   A.markDirty      shared object  AMBIGUOUS  viewer/main.js             APP.markDirty    805",
+   "13 row(s)"
+  ],
+  "rows": 13
+ },
+ "callersCasc": {
+  "typed": "node devtools/code-facts/code-facts.js q @callers cascadeElements",
+  "shown": [
+   "File                 Line  FunctionName   How        Certainty  TargetFile           TargetLine",
+   "viewer/grid_drag.js  635   onPointerMove  same file  EXACT      viewer/grid_drag.js  126",
+   "viewer/grid_drag.js  658   onPointerUp    same file  EXACT      viewer/grid_drag.js  126",
+   "2 row(s)"
+  ],
+  "rows": 2
+ },
+ "callersUp": {
+  "typed": "node devtools/code-facts/code-facts.js q @callers onPointerUp",
+  "shown": [
+   "0 row(s)"
+  ],
+  "rows": 0
+ },
+ "touchesUp": {
+  "rows": 18
+ },
+ "wire": {
+  "file": "viewer/grid_drag.js",
+  "line": 802,
+  "text": "canvas.addEventListener('pointerup', onPointerUp);"
+ },
+ "wireCmd": {
+  "lines": [
+   "802:    canvas.addEventListener('pointerup', onPointerUp);"
+  ]
+ },
+ "model": {
+  "source": "buildings/Duplex_extracted.db",
+  "elements": 1193,
+  "classes": 20,
+  "tables": 45,
+  "effects": 11,
+  "moves": "its position, rotation, size or bounds",
+  "tableMoves": [
+   "element_transforms",
+   "element_world_bbox",
+   "elements_rtree",
+   "storey_elevation",
+   "ifc_grid_axis"
+  ]
+ },
+ "panel": {
+  "up": {
+   "kind": "panel",
+   "head": "onPointerUp  ·  viewer/grid_drag.js:644",
+   "msg": "",
+   "rows": 18,
+   "tableRows": 1,
+   "tableNames": [
+    "element_transforms W"
+   ],
+   "tiles": 20,
+   "litWrites": 20,
+   "litReads": 0,
+   "lit": 20,
+   "off": 17,
+   "steps": 39,
+   "effects": "writes: moves",
+   "fn": "onPointerUp",
+   "cursor_line": 682,
+   "scrolled": "top"
+  },
+  "casc": {
+   "kind": "panel",
+   "head": "cascadeElements  ·  viewer/grid_drag.js:126",
+   "msg": "",
+   "rows": 5,
+   "tableRows": 2,
+   "tableNames": [
+    "element_transforms R",
+    "elements_meta R"
+   ],
+   "tiles": 20,
+   "litWrites": 0,
+   "litReads": 20,
+   "lit": 20,
+   "off": 3,
+   "steps": 31,
+   "effects": "reads: movesreads: identifies",
+   "fn": "cascadeElements",
+   "cursor_line": 171,
+   "scrolled": "top"
+  },
+  "strat": {
+   "kind": "panel",
+   "head": "applyStrategy  ·  viewer/grid_drag.js:215",
+   "msg": "applyStrategy touches no table, shared field, § line or other module: it computes or draws with what it is handed. Read its steps below.",
+   "rows": 0,
+   "tableRows": 0,
+   "tableNames": [],
+   "tiles": 20,
+   "litWrites": 0,
+   "litReads": 0,
+   "lit": 0,
+   "off": 0,
+   "steps": 14,
+   "effects": "",
+   "fn": "applyStrategy",
+   "cursor_line": 225,
+   "scrolled": "top"
+  },
+  "off": {
+   "kind": "panel",
+   "head": "onPointerUp  ·  viewer/grid_drag.js:644",
+   "msg": "",
+   "rows": 18,
+   "tableRows": 1,
+   "tableNames": [
+    "element_transforms W"
+   ],
+   "tiles": 20,
+   "litWrites": 20,
+   "litReads": 0,
+   "lit": 20,
+   "off": 17,
+   "steps": 39,
+   "effects": "writes: moves",
+   "fn": "onPointerUp",
+   "cursor_line": 682,
+   "scrolled": "off"
+  },
+  "pick": {
+   "kind": "outline_pick",
+   "fn": "onPointerUp",
+   "rows": 39,
+   "first": "646 if (longPressTimer)"
+  },
+  "palette": {
+   "kind": "palette",
+   "typed": "Code Facts: Show what this function touches",
+   "top_item": "Code Facts: Show what this function touches (rows and a light model; follows the cursor)"
+  },
+  "code": {
+   "kind": "code",
+   "file": "viewer/grid_drag.js",
+   "fn": "onPointerUp",
+   "line": 644,
+   "endLine": 751
+  }
+ },
+ "witness": {
+  "outline": "W-CODE-DICT-OUTLINE functions=21099 text_miss=0/231467 order_bad=0 red=2/2 verdict=PASS",
+  "calls": "W-CODE-DICT-CALLS caller_miss=0/45757 target_miss=0/45757 planted=4/4 red=2/2 verdict=PASS",
+  "panel": "W-CODEFACTS-PANEL functions=36 rows_same=36/36 lit_backed=36/36 drawn_same=36/36 mapped=44/116 not_on_picture=212 red=3/3 verdict=PASS",
+  "dict": "W-CODEFACTS-DICT outline_here=Y callers_here=Y verdict=PASS"
+ },
+ "guide": {
+  "url": "https://red1oon.github.io/BIMCompiler/DeveloperGuide/#44-the-code-dictionary-the-code-as-tables-asked-with-query",
+  "http": 200,
+  "anchor": "Y",
+  "mentionsOutline": "Y",
+  "mentionsCallers": "Y",
+  "mentionsTouchPanel": "N"
+ }
+}

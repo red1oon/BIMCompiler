@@ -708,7 +708,7 @@ generated database that holds, for every SQL statement in the code, which functi
 | **Before** | ask an AI, or search 960 files by hand |
 | **Now** | one line in the terminal, or open the window *CF_Table* on `element_transforms` |
 
-**1. Build it** (about 10 seconds; do it again after a pull, the tool says `stale` when the code has moved):
+**1. Build it** (about half a minute; do it again after a pull, the tool says `stale` when the code has moved):
 
 ```
 cd ~/bim-ootb
@@ -795,7 +795,76 @@ node devtools/code-facts/code-facts.js q @who-prints §DRAG_PERSIST
 ```
 
 `Kind` is the first that applies: *writes data*, *reads data*, *sets shared state*, *reads shared state*, *calls other modules*, *prints only*. A function that
-touches none of the four has no row there: it computes or draws, or works only on what it is handed. The dictionary still does not show the STEPS inside a function.
+touches none of the four has no row there: it computes or draws, or works only on what it is handed.
+
+**The steps inside a function (the outline).** About two functions in three touch none of the four kinds, so the dictionary also keeps every named function's
+STEPS in order (`CF_Step`): each condition, loop, `try`, `return`, each statement that calls something, with the real source text, the names it calls and what
+that step touches. Read a function this way before you open it:
+
+```
+node devtools/code-facts/code-facts.js q @outline viewer/grid_drag.js onPointerUp
+```
+
+```
+Line  Step                                                          Calls             Touches
+649   if (!dragging)
+649   · return;
+656   if (Math.abs(delta) > 0.001)                                  Math.abs
+658   · var cascadeMoves = cascadeElements( dragAxis, dragIdx, dr…  cascadeElements
+678   · if (A.db && cascadeMoves.length)
+679   · · for (var ci = 0; ci < cascadeMoves.length; ci++)
+681   · · · try
+682   · · · · A.db.run('UPDATE element_transforms SET center_x = …  A.db.run          W table element_transforms
+684   · · · catch (e)
+686   · · log('§DRAG_PERSIST updated ' + cascadeMoves.length + ' …  log               P §DRAG_PERSIST
+716   else
+717   · log('§GRID_DRAG cancel label=' + dragLabel + ' (no moveme…  log               P §GRID_DRAG
+```
+
+(a cut from its 39 rows). `·` marks the depth. The kinds of step: `if` / `else if` / `else`, `loop`, `switch` / `case`, `try` / `catch` / `finally`, `return` /
+`throw`, `call`, `set` (a plain statement a touch sits on), `callback` (an unnamed function written inside a statement: its body follows one level deeper),
+`defines` (a named inner function: ask for its own outline). `q @steps-of-kind <file> throw` lists one kind across a file. In VS Code the same rows come from
+**Code Facts: Outline of the function under the cursor**: nothing to type, and Enter on a step jumps to its line.
+What it does not do: a step is a statement, so a condition inside an expression (`a && b()`, `x ? y : z`) stays in the text of its step; a plain statement that
+calls nothing and touches nothing (`var i = 0;`) is left out; code outside any named function has no outline.
+
+**Where a call lands, and who calls a function.** The outline's `Calls` are names as written. `CF_Call` adds where each one goes, when the text proves it:
+
+```
+node devtools/code-facts/code-facts.js q @calls-of viewer/grid_drag.js onPointerUp
+node devtools/code-facts/code-facts.js q @callers cascadeElements
+```
+
+```
+File                 Line  FunctionName   How        Certainty  TargetFile           TargetLine
+viewer/grid_drag.js  635   onPointerMove  same file  EXACT      viewer/grid_drag.js  126
+viewer/grid_drag.js  658   onPointerUp    same file  EXACT      viewer/grid_drag.js  126
+```
+
+| `How` | the call | `Certainty` |
+|---|---|---|
+| `same file` | `helper()`, a function visible from the call by scope | `EXACT` |
+| `module` | `ModelTrade.post()`, a member of a published module | `EXACT`, or `AMBIGUOUS` |
+| `shared object` | `A.markDirty()`, where `A.markDirty` is set to a function | `EXACT`, or `AMBIGUOUS` when several files set it |
+| `this` | `this.m()`, matched by name in the same file | `PROBABLE` |
+| `global function` | a top-level function of another file of the app | `PROBABLE` |
+
+`AMBIGUOUS` means 2 to 4 candidates, one row each. About one call in four gets a row. The rest are not followed: a method of an object (`list.push`,
+`Math.abs`), a parameter or variable that holds a function, a built-in, a chained callee. So an empty `@callers` means "no call the text proves", never
+"nobody calls it": a function handed over as a value or wired to an event has no row. In VS Code: **Code Facts: Who calls the function under the cursor**.
+
+**See it on a model: the touch panel.** In VS Code run **Code Facts: Show what this function touches**. A side panel opens and follows the cursor. Top: the same
+rows as `q @touches`. Middle: a light model of a building, one tile for each element class of the Duplex sample (wall, slab, door, window, beam, pipe segment …).
+A tile lights when a table the function touches concerns it: orange when it writes, blue when it reads, with what that table means (`moves`, `shapes`,
+`identifies`, `relates`, `schedules` …). Bottom: the function's steps. A click on a row or a step opens its line. Nothing is run: the panel shows what the code
+would touch. When the SQL tests the class itself (`ifc_class = 'IfcDoor'`) only that tile lights, marked *named in the SQL*; a statement the text does not
+prove narrow (a `NOT`, a `CASE`, an outer join …) keeps the whole building lit. Below the building is a second picture for ERP tables: the documents of the trade cycle in order (requisition, order, shipment / receipt, invoice,
+matching, payment, inventory, posting, costing). A table lights the document its window belongs to, with the window's name on the tile (`c_order` lights
+*Order* as `Sales Order + Purchase Order`); the window is the one the dictionary gives the table (its Zoom window). Rows that have no place on either picture
+(a shared-object field, a `§` line, a call into another module, a table of another ERP module) are listed under
+"Not on the picture", so nothing is hidden. What a table means is one hand-kept file, `devtools/code-facts/light_model.json`: add a line for a new table.
+After a pull, pack and install the add-on again to get new commands: `node devtools/vscode/pack.js`, then
+`code --install-extension devtools/vscode/dist/code-facts-0.1.0.vsix`, then *Developer: Reload Window*.
 
 `Readers` and `Writers` on `CF_Table` count places; `Writers` includes the `DDL` places. `Source` says where the table's shape was read from:
 `db:<file>` (a real database), `code:<file:line>` (the code creates it), or that no schema here has it.

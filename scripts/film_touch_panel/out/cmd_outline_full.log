@@ -1,0 +1,43 @@
+$ node devtools/code-facts/code-facts.js q @outline viewer/grid_drag.js onPointerUp --limit 100
+Line  Step                                                          Calls                                                     Touches
+646   if (longPressTimer)
+646   · clearTimeout(longPressTimer);                               clearTimeout
+649   if (!dragging)
+649   · return;
+650   if (A.controls)
+650   · A.controls.enabled = true;                                                                                            R field controls
+656   if (Math.abs(delta) > 0.001)                                  Math.abs
+658   · var cascadeMoves = cascadeElements( dragAxis, dragIdx, dr…  cascadeElements                                           R field db
+674   · hist.push(record);                                          hist.push
+678   · if (A.db && cascadeMoves.length)                                                                                      R field db
+679   · · for (var ci = 0; ci < cascadeMoves.length; ci++)
+681   · · · try
+682   · · · · A.db.run('UPDATE element_transforms SET center_x = …  A.db.run                                                  W table element_transforms; R field db
+684   · · · catch (e)
+684   · · · · log('§DRAG_PERSIST_ERR guid=' + cm.guid + ' ' + e.m…  log                                                       P §DRAG_PERSIST_ERR
+686   · · log('§DRAG_PERSIST updated ' + cascadeMoves.length + ' …  log                                                       P §DRAG_PERSIST
+690   · moveSceneMeshes(cascadeMoves, +1);                          moveSceneMeshes
+694   · if (window.KernelOps && A.db)                                                                                         R field db
+695   · · KernelOps.commitOp(A.db, 'GRID_MOVE', { axis: dragAxis,…  KernelOps.commitOp                                        R field db
+706   · if (window.CostPanel && st && st.gridData)
+707   · · CostPanel.refresh(A, st.gridData);                        CostPanel.refresh
+710   · log('§GRID_3D_DRAG_END axis=' + dragAxis + ' label=' + dr…  log, newPos.toFixed                                       P §GRID_3D_DRAG_END
+712   · log('§GRID_DRAG label=' + dragLabel + ' axis=' + dragAxis…  log, dragStartIFC.toFixed, newPos.toFixed, delta.toFixed  P §GRID_DRAG
+716   else
+717   · log('§GRID_DRAG cancel label=' + dragLabel + ' (no moveme…  log                                                       P §GRID_DRAG
+721   clearShadows();                                               clearShadows
+722   clearDragBand();                                              clearDragBand
+725   if (st.lineMeshes[dragLabel])
+726   · var defColor = A.lightTheme ? 0x444444 : 0xcccccc;                                                                    R field lightTheme
+727   · st.lineMeshes[dragLabel].line.material.color.setHex(defCo…  st.lineMeshes[].line.material.color.setHex
+732   if (A.status)                                                                                                           R field status
+733   · if (Math.abs(delta) > 0.001)                                Math.abs
+734   · · A.status.textContent = 'Grid ' + dragLabel + ' moved ' …  .toFixed                                                  R field status
+735   · else
+736   · · A.status.textContent = 'Grid mode — ' + ((st.gridData.x…                                                            R field status
+742   if (st && st.removeGridPlanes3D)
+742   · st.removeGridPlanes3D();                                    st.removeGridPlanes3D
+749   A.markDirty();                                                A.markDirty                                               R field markDirty
+750   evt.preventDefault();                                         evt.preventDefault
+39 row(s)
+§EXIT 0

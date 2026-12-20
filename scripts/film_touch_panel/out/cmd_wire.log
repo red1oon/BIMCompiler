@@ -1,0 +1,3 @@
+$ grep -n "addEventListener('pointerup', onPointerUp)" viewer/grid_drag.js
+802:    canvas.addEventListener('pointerup', onPointerUp);
+§EXIT 0

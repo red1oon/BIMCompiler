@@ -1,0 +1,31 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT b1 cue=7.34 room=10.40 dur=9.49 -> DETAIL slack=+0.91 words=31
+§NARR_TONE b1#0 F WH rose=0st endDelta=+0.0st want=fall OK "What does on pointer up do, when the mouse is let go?"
+§NARR_FIT o1 cue=18.84 room=7.57 dur=5.17 -> DETAIL slack=+2.40 words=16
+§NARR_FIT o2 cue=27.51 room=7.44 dur=5.04 -> DETAIL slack=+2.40 words=13
+§NARR_FIT o3 cue=36.05 room=7.90 dur=5.50 -> DETAIL slack=+2.40 words=18
+§NARR_TONE o3#0 F YN rose=5.0st endDelta=+2.7st want=rise OK "And inside the editor?"
+§NARR_FIT c1 cue=47.38 room=12.20 dur=9.79 -> DETAIL slack=+2.41 words=26
+§NARR_TONE c1#0 F WH rose=0st endDelta=-3.3st want=fall OK "Where do they land?"
+§NARR_FIT c2 cue=65.42 room=9.20 dur=6.81 -> DETAIL slack=+2.39 words=18
+§NARR_TONE c2#0 F WH rose=0st endDelta=-3.0st want=fall OK "And who calls them?"
+§NARR_FIT c3 cue=75.72 room=9.90 dur=7.00 -> DETAIL slack=+2.90 words=22
+§NARR_FIT m1 cue=86.72 room=7.90 dur=5.81 -> DETAIL slack=+2.09 words=17
+§NARR_TONE m1#0 F YN rose=5.0st endDelta=+4.8st want=rise OK "Can I see what it touches?"
+§NARR_FIT m2 cue=95.72 room=10.31 dur=7.92 -> DETAIL slack=+2.39 words=18
+§NARR_FIT m3 cue=107.13 room=8.20 dur=5.81 -> DETAIL slack=+2.39 words=17
+§NARR_FIT m4 cue=116.42 room=7.99 dur=5.09 -> DETAIL slack=+2.90 words=15
+§NARR_FIT t1 cue=127.84 room=8.65 dur=6.25 -> DETAIL slack=+2.40 words=17
+§NARR_FIT t1a cue=137.59 room=5.90 dur=3.50 -> DETAIL slack=+2.40 words=9
+§NARR_FIT t1b cue=144.59 room=6.07 dur=3.65 -> DETAIL slack=+2.42 words=12
+§NARR_FIT t1c cue=151.76 room=4.19 dur=1.78 -> DETAIL slack=+2.41 words=6
+§NARR_FIT t2 cue=157.05 room=10.65 dur=7.26 -> DETAIL slack=+3.39 words=17
+§NARR_FIT t3 cue=168.80 room=9.82 dur=6.90 -> DETAIL slack=+2.92 words=18
+§NARR_TONE t3#0 F YN rose=5.0st endDelta=+2.2st want=rise OK "And a function that only reads?"
+§NARR_FIT t4 cue=179.72 room=8.44 dur=5.55 -> DETAIL slack=+2.89 words=15
+§NARR_TONE t4#0 F YN rose=8.0st endDelta=+1.4st want=rise OK "And one that touches nothing?"
+§NARR_FIT t5 cue=189.26 room=10.65 dur=7.74 -> DETAIL slack=+2.91 words=21
+§NARR_TONE t5#0 F WH rose=0st endDelta=-3.3st want=fall OK "What has no tile?"
+§NARR_FIT trial cue=208.01 room=3.23 dur=2.35 -> DETAIL slack=+0.88 words=6

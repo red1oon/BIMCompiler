@@ -1,0 +1,18 @@
+$ node devtools/vscode/code-facts/tests/witness_codefacts_dict.js
+  PASS population-nonempty (40 rows)
+  PASS schema-valid (all 40 rows)
+  PASS D1 one dictionary hover per table name in SQL, its counts = hand SQL
+  PASS D1 the hover links its first writers
+  PASS D3 Find All References = every reading and writing place
+  PASS D3 the references land on the table name (at least 9 in 10; the rest are statements spread over lines the name is not found on)
+  PASS the population is wide (20 tables or more)
+  PASS redControl-detected (witness can fail)
+§WITNESS_CODEFACTS_DICT pass=8 fail=0 ran=40
+  PASS D2 red: "elements_meta" as a plain variable gets 0 dictionary hover(s), a made-up table 0, the same word inside SQL 1
+  PASS D4 commands: @writers elements_meta = the terminal's rows (23) · @shared = the terminal's (88) · who touches = 519 · a pick opens the place=true · unknown name refused=true
+  PASS D6 outline at erp/ad_access.js:354 = function buildRole (73 steps, the table has 73) · same rows as the terminal's @outline=true · a pick opens the file=true · line 1 (in no named function) refused with a message=true
+  PASS D7 who calls A.dbQuery (viewer/helpers.js:116) = 292 rows, the same as hand SQL (292)=true · a pick opens the calling file=true · a function with no proven caller (erp/about_window.js:130) is said so, with no row=true
+  PASS D4 the five commands are registered and listed in package.json
+  PASS D5 no dictionary: the command warns how to build and no hover appears=true · a dictionary of another commit says so in the hover=true
+§CODEFACTS_DICT tables=40 hover_same=40/40 refs=3044 landed=3044 not_sql=Y commands=Y outline_here=Y callers_here=Y missing_and_stale=Y verdict=PASS
+§EXIT 0
