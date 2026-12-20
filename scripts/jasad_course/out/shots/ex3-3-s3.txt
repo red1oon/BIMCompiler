@@ -1,0 +1,1 @@
+$ sed -i '/InvoiceGenerate.prototype.doIt = function/a\    var stamp = Date.now();' erp/processes/InvoiceGenerate.js

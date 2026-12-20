@@ -20,11 +20,18 @@ language; it becomes a compiler the day a declaration generates the access code 
 built through G14, all merged on bim-ootb main `241a51d3c`. Developer Guide §4 to §4.5 live. Films: CH 0 films 1 to 10 and the eight-episode
 JASAD tutorial series (`prompts/FILM_IMMERSIVE_SOFTWARE.md`).
 
-**NEXT = `prompts/JASAD_ROADMAP.md`** (BIMCompiler #2072): the roadmap as build specs. Eleven READY items, in order: A1 `CF_Witness` · A2
-`code-facts impact` · A3 `impact --changed` · B1 a private path for `code-facts dict` · B2 Modeller and ERP contracts in CI · C1 `code-facts
-ratchet` · D1 the dictionary windows read-only with tabs · D2 `scripts/dev.js` builds the dictionary · E1 `code-facts new` · F1 the cheat sheet
-as a guide page · F2 starter data. A builder works them; its status goes ONLY in that file. Five ⛔ items there are the owner's (the commit gate
-runs the impact's witnesses · a declaration generates code · the add-on as a released file · one loader in place of the bookmarks · tutorial languages).
+**NEXT = `prompts/JASAD_ROADMAP.md`**: the roadmap as build specs; its TRIAGE table is the work list and each letter has its own STATUS
+block (read those first: they say what merged). As the eighteenth session closed (2026-12-20, late): **merged** A1 to A3 (`CF_Witness`,
+`code-facts impact`, `impact --changed`), B1, B2, C1 (`code-facts ratchet`), D2 (bim-ootb #4201, #4205, #4207, #4211) · **in the hands of
+the Opus roadmap builder** (it may have been cut off with the session: check the STATUS block and `gh pr list`, then restart it from the
+first item not ✅): C2 the ratchet in CI → E1 `code-facts new` → D1 the dictionary windows (read-only by `AD_Table.IsView`, a generic
+Ninja + grid change the owner allowed) → I1 to I3 "JASAD writes with you" → F1 → F2 · **in the hands of the Sonnet course builder:**
+letter H, the course as a printable student exercise guide (first build 70 pages, 19 exercises; two picture fixes asked, then publish
+to `/JASADCourse/` + PDF; then H4 `code-facts drill`) · **nobody's yet:** letter J, the Fable review finished (SUSTAIN and SCALE
+ratchets, the scorecard, three owner levers), baselines measured. **The rule for every session** is one link line in `CLAUDE.md` to
+bim-ootb `devtools/code-facts/README.md` §"The JASAD rule". The owner's own practice sheet: `~/JASADcourse.txt` (superseded by the book
+once it is live). CI: `live-json-editor` now prints its whole log and tries once more (bim-ootb #4204); a `§LIVE_RETRY … FLAKY`
+warning on a run is the place to read WHY its 'ready' wait hangs (not yet known).
 
 **Open with the owner.** The five ⛔ questions above · his review of the eight tutorial episodes and of the combined cut · a tutorial episode for
 "On the app" after that · older, not re-checked: Film 4 v4c cut list, film 9 other languages, Part C's two decisions (C-1 part names and owners,

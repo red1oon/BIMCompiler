@@ -1,0 +1,2 @@
+$ git rm -f viewer/scratch_writer.js
+rm 'viewer/scratch_writer.js'

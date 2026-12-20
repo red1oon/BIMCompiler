@@ -93,12 +93,12 @@ Your checkout may be in use by other work, so practise in a worktree of it.
 | 24 | (only after step 20) ask: *use code-facts context_for_file on viewer/city.js* | the block of step 22 for that file | |
 | 25 | `viewer/cost_panel.js`, cursor on `db` in `APP.db`, Shift+F12 | every place the field is written and read (about 1,100), under any of its spellings | wait a few seconds after opening the folder: the list is made in the background the first time |
 | 26 | Repeat step 10 (a comment line in `viewer/city.js`, Ctrl+S) | a squiggle on line 1 and in Problems: "This file is served from the viewer offline cache and was edited, but viewer/sw.js is still v…"; Ctrl+. offers the bump or its dry run; nothing is bumped without your click | undo the line and save: the warning goes |
-| 27 | `node erp/tests/witness_core_clock_reads.js` | one `§CORE_CLOCK file=erp/… clockReads=0` line per migrated file (about 13), last line `§WITNESS_CORE_CLOCK_READS pass=4 fail=0` | the list grows as files are migrated; a file not on it may still read the clock |
-| 28 | Add `var t = new Date().getTime();` as the last line of `erp/processes/ImportOrder.js`, save, run step 27 again; then undo and run it once more | `ImportOrder.js … clockReads=1` and a FAIL line, `pass=3 fail=1`; back to `pass=4 fail=0` after the undo | this is the red control: a check that cannot fail would prove nothing |
+| 27 | `node erp/tests/witness_core_pure.js` | one `§CORE_PURE_INFO file=…` line per core file (about 131), last line `§CORE_PURE files=… forbidden=0 … verdict=PASS` | a parser reads each core file: a clock, random numbers or the network called inside one is a hit |
+| 28 | Add `var t = new Date().getTime();` as the last line of `erp/processes/ImportOrder.js`, save, run step 27 again; then undo and run it once more | `§CORE_PURE_HIT file=erp/processes/ImportOrder.js line=… call=new Date()`, a FAIL line and `forbidden=1 … verdict=FAIL`; back to `forbidden=0 … verdict=PASS` after the undo | this is the red control: a check that cannot fail proves nothing |
 | 29 | `node erp/tests/witness_env_views.js` | 4 lines `§ENV_VIEWS tz=… same=Y` (UTC and Asia/Kuala_Lumpur, the clock at 00:30 local, two producers), last line `§WITNESS_ENV_VIEWS pass=7 fail=0` | |
 
-<!-- check step=27: node erp/tests/witness_core_clock_reads.js => lines(/^§CORE_CLOCK file=erp\/.* clockReads=0/)~13 has(/^§WITNESS_CORE_CLOCK_READS pass=4 fail=0/) -->
-<!-- check step=29: node erp/tests/witness_env_views.js => lines(/^§ENV_VIEWS tz=.* same=Y/)=4 has(/^§WITNESS_ENV_VIEWS pass=7 fail=0/) -->
+<!-- check step=27: node erp/tests/witness_core_pure.js => lines(/^\s*§CORE_PURE_INFO file=/)~131 has(/^§CORE_PURE files=\d+ .*forbidden=0 .*verdict=PASS/) -->
+<!-- check step=29: node erp/tests/witness_env_views.js => lines(/^\s*§ENV_VIEWS tz=.* same=Y/)=4 has(/^§WITNESS_ENV_VIEWS pass=7 fail=0/) -->
 
 Seven habits (Developer Guide §4.2): plan first · read every diff · one small task per session on its own branch · make it prove the change
 with a log line · select, then say "this" · rules live in CLAUDE.md · rewind, don't argue.
@@ -116,7 +116,7 @@ Developer Guide §4.4 and §4.5. Everything here is typed in a terminal in your 
 | 30 | `cf help` | four headings, *Ask the code / Ship safely / Look at data / This session*, about 19 verbs under them | an old checkout: `git pull`, then again |
 | 31 | `cf dict`, then read its end (`cf dict \| tail -8`) | a line `§CODE_DICT app=viewer+modeller+erp files=…` with `same_as_sqlite=N/N` (the two numbers equal) and the last line `§CODE_DICT_OUT file=…` (where it was written; set `CODE_FACTS_DICT=<file>` to build a private one) | "Cannot find module": run `node scripts/setup.js` first |
 | 32 | `cf q @` | about 19 saved questions, each with an example, from `@writers` to `@proves` | |
-| 33 | `cf q @writers element_transforms` | a table File / Line / FunctionName / Mode / Certainty and a last line "about 47 row(s)"; open one File at its Line | a line "stale": run step 31 again |
+| 33 | `cf q @writers element_transforms` | a table File / Line / FunctionName / Mode / Certainty and a last line "about 26 row(s)"; open one File at its Line | a line "stale": run step 31 again |
 | 34 | `cf q 'new Query("CF_TableAccess","TableName=? AND Mode=?").setParameters("element_transforms","W").setOrderBy("File, Line").list()'`, then the same with `.getSQL()` in place of `.list()` | the rows of step 33 without the DDL ones; then the statement printed, not run | |
 | 35 | `cf q @shared --limit 10` | tables with two or three names under Apps, most-written first | |
 | 36 | `cf q 'new Query("elements_meta","ifc_class=?").setParameters("IfcDoor").count()' --db starter`, then `cf q 'new Query("AD_Window","Name LIKE ?").setParameters("Sales%").setOnlyActiveRecords(true).list()' --db erp/ad_seed.db --limit 5` | `14` (the Duplex sample, shipped as SQL in `devtools/code-facts/starter/`); then windows whose name starts with Sales | `--db starter` is new: an older checkout needs a building DB, `--db buildings/Duplex_extracted.db` |
@@ -131,7 +131,7 @@ Developer Guide §4.4 and §4.5. Everything here is typed in a terminal in your 
 <!-- check step=30: cf help => lines(/^  [a-z]+ /)~19 has(/^Ask the code$/) has(/^Ship safely$/) has(/^Look at data$/) has(/^This session$/) -->
 <!-- check step=31: cf dict => has(/^§CODE_DICT app=viewer\+modeller\+erp .*same_as_sqlite=(\d+)\/\1 /) has(/^§CODE_DICT_OUT file=/) -->
 <!-- check step=32: cf q @ => lines(/^  @/)~19 -->
-<!-- check step=33: cf q @writers element_transforms => rows~47 -->
+<!-- check step=33: cf q @writers element_transforms => rows~26 -->
 <!-- check step=36: cf q 'new Query("elements_meta","ifc_class=?").setParameters("IfcDoor").count()' --db starter => out=14 -->
 <!-- check step=38: cf contract => has(/^§TABLE_CONTRACT_ALL apps=3\/3 viewer=PASS modeller=PASS erp=PASS verdict=PASS/) -->
 <!-- check step=39: browser -->

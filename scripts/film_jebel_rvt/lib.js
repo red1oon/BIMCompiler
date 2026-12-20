@@ -32,7 +32,8 @@ function startRec(env, file, fps) {
 }
 function launch(X, udd, extra) {
   const args = ['--no-sandbox', '--kiosk', '--window-position=0,0', '--window-size=' + VW + ',' + VH, '--disable-gpu', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--hide-scrollbars',
-    '--no-first-run', '--no-default-browser-check', '--disable-infobars', '--password-store=basic', '--use-mock-keychain', '--js-flags=--max-old-space-size=8192'].concat(extra || []);
+    '--no-first-run', '--no-default-browser-check', '--disable-infobars', '--password-store=basic', '--use-mock-keychain', '--js-flags=--max-old-space-size=8192',
+    '--disable-gpu-watchdog'].concat(extra || []);   // v3: software GL draws an X-ray room frame in 10-21 s; the GPU watchdog killed the renderer twice (§WEBGL_CONTEXT_LOST), the restore's re-upload froze the page 5 min and the save never landed. Recording only: the product is unchanged.
   console.log('§TAKE_GL swiftshader (software only) headed=true args=' + JSON.stringify(args));
   return puppeteer.launch({ headless: false, defaultViewport: null, protocolTimeout: 2400e3, env: X.env, args, userDataDir: udd, ignoreDefaultArgs: ['--enable-automation'] });
 }

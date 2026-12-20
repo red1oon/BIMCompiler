@@ -141,6 +141,9 @@ top-to-bottom to zero in whatever file it lives:
 ## BOM PRINCIPLE
 A BOM is a recipe: one parent, N children, each with a quantity. Each child can itself be a BOM — building → floor → room → furniture → leaf, recursively. Each level is atomic and self-contained. **Three Concerns never merge:** WHAT (Orders, Categories, Products), HOW (BOMs, AttributeSets, Validation), WHERE (output.db for 4D–8D downstream).
 
+## ⚖ JASAD RULE — bim-ootb code is written through the code dictionary (2026-12-20, user approved; text kept out of this file)
+Before changing or adding bim-ootb app code, read **`~/bim-ootb/devtools/code-facts/README.md` §"The JASAD rule"** (four lines: look before you change, check before you push, write in the shapes the dictionary reads, start new things from a row) and follow it.
+
 ## ERP Blueprint
 ERP / secured-distributed / serverless work → **`docs/ERP.md`** is the overarching blueprint; its Companion-docs map fans out to `docs/DistributedERP.md` (the doctrine + edge suite) + the `scripts/poc_*.js` witnesses. Read it first for ERP-side sessions.
 

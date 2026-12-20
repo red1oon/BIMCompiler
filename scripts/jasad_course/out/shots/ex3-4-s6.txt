@@ -1,0 +1,6 @@
+$ node viewer/tests/witness_vo_approve.js
+  PASS population-nonempty (1 rows)
+  PASS schema-valid (all 1 rows)
+  PASS what must hold
+  PASS redControl-detected (witness can fail)
+§WITNESS_VO_APPROVE pass=4 fail=0 ran=1

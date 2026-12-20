@@ -1,0 +1,4 @@
+$ cf q @kinds viewer/vo_approve.js
+FunctionName           Kind         WritesTables  ReadsTables  SetsFields  ReadsFields  Tags  Modules
+approveVariationOrder  writes data  2             2            0           0            0     0
+1 row(s)

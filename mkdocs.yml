@@ -147,6 +147,7 @@ nav:
   - Go Deeper:
       - "Developer Guide (read first if you will change the code)": DeveloperGuide.md
       - "JASAD hands-on: the developer tools in 43 steps": JASADQuickStart.md
+      - "JASAD course: student exercise guide (practice, with pictures; a PDF to print)": JASADCourse.md
       - "Architecture Overview (for reviewers)": ArchitectureOverview.md
       - "Fold Engine Black Book (dev manual)": FoldEngineBlackBook.html
       - "The Holy Grail (editable rules, live)": HolyGrail.md

@@ -1,0 +1,17 @@
+$ cf q @touches viewer/vo_fold.js foldVariationOrder
+Line  What   Name                Mode
+106   table  c_project           R
+109   table  c_order             R
+117   table  c_order             R
+120   table  c_order             R
+124   table  c_order             R
+130   table  c_doctype           R
+131   table  c_order             W
+152   table  m_product_category  R
+155   table  m_product_category  W
+161   table  c_uom               R
+163   table  m_product           R
+166   table  m_product           W
+174   table  c_orderline         W
+186   table  c_order             W
+14 row(s)

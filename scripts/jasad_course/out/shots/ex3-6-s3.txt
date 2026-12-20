@@ -1,0 +1,1 @@
+$ sed -i '/function approveVariationOrder(/a\    console.log("§MY_FIRST_TAG ok");' viewer/vo_approve.js

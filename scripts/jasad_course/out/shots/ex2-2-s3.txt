@@ -1,0 +1,5 @@
+$ cf q @proofs-of modeller/clipboard.js
+WitnessFile                          Strength  Rules  LastVerdict
+modeller/tests/witness_clipboard.js  PROVES           no run recorded
+modeller/tests/witness_bay_ride.js   NAMES            no run recorded
+2 row(s)
