@@ -484,6 +484,26 @@ The first convergence opened IFC in the browser. The second opened **Revit's own
 
 What this enabled: a licensed Revit user's own file read, edited and handed back as a `.rvt`, proven without Revit by two independent readers (rvt-rs and RvtIO) judging every write. The legal basis is interoperability (the RVT lane's decision 6). Credit for the format work is theirs. Our part is the change file, the control table that decides what may be written, the witnesses, and the writers for move / retype / delete built on RvtIO's public writer.
 
+### Giving Back — How We Talk to Upstream (Dec 2026)
+
+Pinning someone's library means their bugs become ours, and so do our fixes. The owner set out how we report them (21 Dec 2026), in the spirit of Eric S. Raymond's hacker etiquette:
+
+1. **Look for precedent first.** Search the tracker. If someone already reported it, add to their thread rather than opening a new one.
+2. **Follow the project's own forms.** Read its issue forms and pull request template, and look at how other outsiders report and fix there.
+3. **Make it reproducible.** Give the steps and the command, and say what the output shows. If the file is private, say so, give counts only, and offer to run their branch on it.
+4. **Link the fix.** Point to our public patch, or offer a pull request in their format.
+5. **Answer every reply.** A maintainer who fixes something the same day deserves a test result, not silence.
+6. **Write like a person.** Short and plain, in the owner's voice. The owner reads the full text before anything is posted.
+
+**What happened so far:**
+
+| Thread | What we reported | Their answer | Our follow-up |
+|---|---|---|---|
+| [RvtIO #452](https://github.com/IOExtend/RvtIO/issues/452) (16 Dec) | The parameter writer refuses elements whose record is stored in several save increments: most windows, doors and walls of a project saved many times | Same day: reproduced, fixed in draft [PR #453](https://github.com/IOExtend/RvtIO/pull/453), tested in Revit 2022, asked us to run their steps on our Revit 2025 model | 21 Dec (5 days late, because nothing was watching the thread): 18 edits refused before the fix, 18 of 18 accepted with it; every check passes (theirs, the one-change diff, the source checksum and our own page check) |
+| [rvt-rs #2373](https://github.com/DrunkOnJava/rvt-rs/issues/2373) (20 Dec) | A door's one-way flip grip (`GFlipControl`) makes the reader throw away the door's whole saved shape, so it draws as a box. Skipping it like its two-way twin: doors drawn as boxes 73 → 4, and 76 of 80 doors within 5 cm of Revit's own export | None yet (their usual first reply to an outsider takes a few days) | 21 Dec: precedent checked (none), reproduction steps, link to our one-line patch, PR offered |
+
+**Lesson:** the slow reply on #452 was ours, not theirs. Every thread we open now goes into a weekly watch that reports only what changed.
+
 ### The Discovery Chain — How AI Found What Google Could Not
 
 The turning point of this entire project was not a line of code. It was a **discovery**: that an obscure npm package called `rtree-sql.js` — a fork of sql.js with one Makefile flag changed (`-DSQLITE_ENABLE_RTREE=1`) — could turn a browser tab into a spatial database engine capable of O(n log N) clash detection on 48,000 building elements.
