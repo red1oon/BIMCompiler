@@ -1,0 +1,135 @@
+{
+ "ep": "03",
+ "head": "59cbad42e315fc061d99795e62952c94b16b151e",
+ "cmds": {
+  "list": {
+   "typed": "node devtools/code-facts/code-facts.js q @",
+   "exit": 0,
+   "ms": 105,
+   "shown": [
+    "saved questions (code-facts q @<name> [arguments]):",
+    "  @writers         every place that writes a table   e.g. code-facts q @writers element_transforms",
+    "  @readers         every place that reads a table   e.g. code-facts q @readers tasks",
+    "  @tables-of       the tables one file touches, and how   e.g. code-facts q @tables-of viewer/scene.js",
+    "  @functions-of    the named functions of one file   e.g. code-facts q @functions-of viewer/scene.js",
+    "  @shared          tables touched by more than one app (where the apps meet)   e.g. code-facts q @shared",
+    "  @most-written    the tables with the most writing places in one app   e.g. code-facts q @most-written viewer",
+    "  @run-time        statements whose table name is built while the program runs (listed, not guessed)   e.g. code-facts q @run-time modeller",
+    "  @field-writers   every place that sets a field of the shared object (APP.x / A.x)   e.g. code-facts q @field-writers camera",
+    "  @field-readers   every place that reads a field of the shared object   e.g. code-facts q @field-readers camera",
+    "  @who-prints      every place that prints a § tag   e.g. code-facts q @who-prints §DRAG_PERSIST",
+    "  @uses-of         every place that uses a module (a published global such as ModelLayer, Bonsai, ScheduleGate), with the member it uses   e.g. code-facts q @uses-of ScheduleGate",
+    "  @touches         everything one function touches: tables, shared-object fields, § tags, other modules (its profile)   e.g. code-facts q @touches viewer/grid_drag.js onPointerUp",
+    "  @kinds           each function of a file and its kind (writes data, reads data, sets shared state …), with what it touches counted   e.g. code-facts q @kinds viewer/grid_drag.js",
+    "  @outline         the steps of one function, in order: conditions, loops, calls, returns, with what each step touches (· marks the depth)   e.g. code-facts q @outline viewer/grid_drag.js onPointerUp",
+    "  @steps-of-kind   every step of one kind in a file (if, loop, try, return, throw, call, set, callback, defines …)   e.g. code-facts q @steps-of-kind viewer/grid_drag.js throw",
+    "  @calls-of        what one function calls, and the function each call lands on (only calls the text proves; see How and Certainty)   e.g. code-facts q @calls-of viewer/grid_drag.js onPointerUp",
+    "  @callers         who calls a function of this name (TargetFile tells two functions of one name apart)   e.g. code-facts q @callers cascadeElements",
+    "your own: ~/.config/code-facts/queries.json (same shape as devtools/code-facts/queries.json)"
+   ],
+   "rows": null
+  },
+  "writers": {
+   "typed": "node devtools/code-facts/code-facts.js q @writers element_transforms --limit 4",
+   "exit": 0,
+   "ms": 228,
+   "shown": [
+    "File                                  Line  FunctionName      Mode  Certainty",
+    "modeller/dxf2bim/ifc_extract_core.js  1109  extractToDb       DDL   EXACT",
+    "modeller/dxf2bim/ifc_extract_core.js  1173  extractToDb       W     UNKNOWN",
+    "modeller/routewalker.js               221   rwWalk            W     EXACT",
+    "modeller/routewalker.js               1421  _rwInsertElement  W     EXACT",
+    "26 row(s), 22 more not shown (--limit 26, or --json)"
+   ],
+   "rows": 26
+  },
+  "writers_full": {
+   "typed": "node devtools/code-facts/code-facts.js q @writers element_transforms --limit 100",
+   "exit": 0,
+   "ms": 237,
+   "shown": [
+    "File                                  Line  FunctionName                   Mode  Certainty",
+    "modeller/dxf2bim/ifc_extract_core.js  1109  extractToDb                    DDL   EXACT",
+    "modeller/dxf2bim/ifc_extract_core.js  1173  extractToDb                    W     UNKNOWN",
+    "modeller/routewalker.js               221   rwWalk                         W     EXACT",
+    "modeller/routewalker.js               1421  _rwInsertElement               W     EXACT",
+    "modeller/str_walker_outliner.js       216   _openBuffer                    W     EXACT",
+    "modeller/str_walker_outliner.js       607   _reDeriveXEdgesWithGeo         W     EXACT",
+    "modeller/str_walker_outliner.js       629   _reinitStrWalkWithGeo          W     EXACT",
+    "modeller/str_walker_outliner.js       911   composeGhostsFromAggregates    DDL   EXACT",
+    "modeller/str_walker_outliner.js       946   composeGhostsFromAggregates    W     EXACT",
+    "modeller/tools/walk_node.js           71    walkLive                       W     EXACT",
+    "viewer/grid_drag.js                   682   onPointerUp                    W     EXACT",
+    "viewer/grid_drag.js                   773   undo                           W     EXACT",
+    "viewer/grid_drag.js                   902   _replayCascade                 W     EXACT",
+    "viewer/grid_overlay.js                1683  A.toggleGridOverlay            W     EXACT",
+    "viewer/grid_recompose.js              527   _persistCenter                 W     EXACT",
+    "viewer/import_db_builder.js           64    buildImportDBs                 DDL   EXACT",
+    "viewer/import_db_builder.js           87    buildImportDBs                 W     UNKNOWN",
+    "viewer/measure.js                     95    A._ensureClashIndexes          DDL   EXACT",
+    "viewer/routewalker.js                 121   rwWalk                         W     EXACT",
+    "viewer/routewalker.js                 1244  _rwInsertElement               W     EXACT",
+    "viewer/scene.js                       1325  A._mergeDbIntoScene            W     EXACT",
+    "viewer/scene.js                       1450  A._mergeSplitDbIntoScene       W     EXACT",
+    "viewer/scene.js                       2346  A.composeGhostsFromAggregates  DDL   EXACT",
+    "viewer/scene.js                       2385  A.composeGhostsFromAggregates  W     EXACT",
+    "viewer/streaming.js                   436   A.streamBuilding               W     UNKNOWN",
+    "viewer/wizard_orientation.js          87    applyFlip                      W     EXACT",
+    "26 row(s)"
+   ],
+   "rows": 26
+  },
+  "query": {
+   "typed": "node devtools/code-facts/code-facts.js q 'new Query(\"CF_TableAccess\",\"TableName=? AND Mode=?\").setParameters(\"element_transforms\",\"W\").setSelectColumns(\"File\",\"Line\",\"FunctionName\").setOrderBy(\"File, Line\").list()' --limit 4",
+   "exit": 0,
+   "ms": 233,
+   "shown": [
+    "File                                  Line  FunctionName",
+    "modeller/dxf2bim/ifc_extract_core.js  1173  extractToDb",
+    "modeller/routewalker.js               221   rwWalk",
+    "modeller/routewalker.js               1421  _rwInsertElement",
+    "modeller/str_walker_outliner.js       216   _openBuffer",
+    "21 row(s), 17 more not shown (--limit 21, or --json)"
+   ],
+   "rows": 21
+  },
+  "touches": {
+   "typed": "node devtools/code-facts/code-facts.js q @touches viewer/grid_drag.js onPointerUp --limit 4",
+   "exit": 0,
+   "ms": 227,
+   "shown": [
+    "Line  What   Name      Mode",
+    "650   field  controls  R",
+    "650   field  controls  R",
+    "659   field  db        R",
+    "678   field  db        R",
+    "18 row(s), 14 more not shown (--limit 18, or --json)"
+   ],
+   "rows": 18
+  }
+ },
+ "shots": {
+  "v_savedlist": {
+   "kind": "savedlist",
+   "questions": 17,
+   "names": "@writers @readers @tables-of @functions-of @shared @most-written @run-time @field-writers @field-readers @who-prints @uses-of @touches @kinds @outline @steps-of-kind @calls-of @callers"
+  },
+  "v_saved_writers": {
+   "kind": "saved",
+   "question": "@writers element_transforms",
+   "rows": 26,
+   "first": "modeller/dxf2bim/ifc_extract_core.js:1109"
+  },
+  "v_saved_touches": {
+   "kind": "saved",
+   "question": "@touches viewer/grid_drag.js onPointerUp",
+   "rows": 18,
+   "first": "650 field controls"
+  }
+ },
+ "guide": {
+  "url": "https://red1oon.github.io/BIMCompiler/DeveloperGuide/#44-the-code-dictionary-the-code-as-tables-asked-with-query",
+  "http": 200,
+  "anchor": "Y"
+ }
+}

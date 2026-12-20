@@ -8,7 +8,7 @@ const vshots = {}; Cm.rd('shots_vsc.log').split('\n').forEach(l => { const m = /
 const nrows = f => (/^(\d+) row\(s\)/.exec(last(rd(f), /^\d+ row\(s\)/)) || [])[1];
 const RAW = ep.resolvers({ rd, last, nrows, vshots, shared: () => Cm.readJson('shared.json', Cm.SHARED) });
 const NUMW = /\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\b/gi;
-const ALLOWED = /\b(F12|one step|one tile|one table|one command|one place|one line|This one|And one that|pick one|First|Second|Third|One dot|one dot|One command|One row|One place|Nothing is run)\b/gi;   // counting words that are not measurements
+const ALLOWED = /\b(F12|one function|one step|one tile|one table|one command|one place|one line|This one|And one that|pick one|First|Second|Third|One dot|one dot|One command|One row|One place|Nothing is run)\b/gi;   // counting words that are not measurements
 function judge(beats, sayLine) {
   let bad = 0, n = 0;
   for (const b of beats) {
@@ -23,7 +23,7 @@ function judge(beats, sayLine) {
 const say = l => console.log(l);
 const r = judge(N.beats, say);
 const F = Cm.readJson('facts.json'), guideOk = F.guide.http === 200 && F.guide.anchor === 'Y'; say('§GUARD_GUIDE url=' + F.guide.url + ' http=' + F.guide.http + ' anchor=' + F.guide.anchor + ' ' + (guideOk ? 'OK' : 'FAIL'));
-const extra = ep.checks ? ep.checks({ vshots, rd, F }) : []; extra.forEach(x => say('§GUARD_CHECK ' + x.name + ' ' + (x.ok ? 'OK' : 'FAIL') + ' ' + (x.why || ''))); const extraBad = extra.filter(x => !x.ok).length;
+const extra = ep.checks ? ep.checks({ vshots, rd, nrows, F }) : []; extra.forEach(x => say('§GUARD_CHECK ' + x.name + ' ' + (x.ok ? 'OK' : 'FAIL') + ' ' + (x.why || ''))); const extraBad = extra.filter(x => !x.ok).length;
 // planted control: one spoken number changed -> the judge must fail
 const planted = JSON.parse(JSON.stringify(N.beats)); const pb = planted.find(b => (b.says || []).some(s => /^\d+$/.test(s[1]))); let red = false;
 if (pb) { const s = pb.says.find(x => /^\d+$/.test(x[1])); s[1] = String(+s[1] + 1); red = judge(planted, () => {}).bad > 0; say('§GUARD_RED planted a changed number in ' + pb.id + ': judge ' + (red ? 'FAILED it (good)' : 'PASSED it (the guard cannot fail)')); } else say('§GUARD_RED no numeric says in this episode: planted a changed word instead'), red = (() => { const p2 = JSON.parse(JSON.stringify(N.beats)); const b2 = p2.find(b => (b.says || []).length); b2.says[0][1] = 'ZZ'; return judge(p2, () => {}).bad > 0; })();
