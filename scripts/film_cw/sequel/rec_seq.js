@@ -97,7 +97,7 @@ function caster(ctx) {
     await toLogin(); await cast.on(page); await loginAs('Civil Works', 'cwadmin');
     if (MENU) { const m = await page.$$eval('#idmp-tree .idmp-row', (e) => e.map((x) => x.getAttribute('data-menu-id') + ':' + (x.classList.contains('leaf') ? '' : '+') + x.querySelector('.nm').textContent.trim()));
       say('§SEQ_MENU n=' + m.length + ' ' + m.filter((x) => /Plan|Workflow|Manufactur|Resource|Price|Bill of|Product|Project|Order|Receipt|Collector|Cost/.test(x)).join(' ; ')); }
-    if (!MENU) await require(process.env.BEATS_FILE || './rec_seq_beats.js')({ page, PL, FACT, NO, say, hold, beat, hclick, glideTo, shot, sql, status, openMenu, last, cast, ctx, loginAs, toLogin, STILLS, DRY });   // cast/ctx/loginAs/toLogin: the plan film's beats follow a second page (rec_plan_beats.js)
+    if (!MENU) await require(process.env.BEATS_FILE || './rec_seq_beats.js')({ page, PL, FACT, NO, say, hold, beat, hclick, glideTo, shot, sql, status, openMenu, last, cast, ctx, loginAs, toLogin, STILLS, DRY });   // cast/ctx/loginAs/toLogin: the plan film's beats follow a second page (rec_plan4d_beats.js)
   } catch (e) { say('§SEQ_ERR ' + (e && e.stack || e).toString().slice(0, 600)); }
   finally {
     await cast.stop().catch((e) => say('§SEQ_ERR stitch ' + e.message));

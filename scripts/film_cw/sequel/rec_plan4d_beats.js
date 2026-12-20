@@ -120,7 +120,7 @@ module.exports = async function beats(K) {
     const okP = await choose('S_Resource_ID', /site \(plant\)/); await hold(900); await shot('p5_dialog');
     const n0 = PL.length, popP = ctx.waitForEvent('page', { timeout: 30000 }).catch(() => null);
     await hclick('[data-proc-run]'); const pop = await popP;
-    const line = (PL.slice(n0).filter((l) => /§PLAN-4D5D/.test(l)).pop() || '').slice(0, 300);
+    let line = ''; for (let i = 0; i < 240 && !line; i++) { line = (PL.slice(n0).filter((l) => /§PLAN-4D5D/.test(l)).pop() || '').slice(0, 300); if (!line) await page.waitForTimeout(500); }   // the tab opens first; the plan is stored a moment later
     (okP && pop && /stored=/.test(line) ? FACT : NO)('p5', line || 'no §PLAN-4D5D line (plant chosen=' + okP + ' popup=' + !!pop + ')');
     if (pop) {
       const PP = []; pop.on('console', (m) => PP.push(m.text())); pop.on('pageerror', (e) => PP.push('PAGEERR ' + e));

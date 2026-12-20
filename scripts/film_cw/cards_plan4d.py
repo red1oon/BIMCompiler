@@ -5,7 +5,7 @@
 #   cost   : the plan's cost against the bill's line, and what the difference is
 #   limits : what the page does not have yet (no model behind the plan), said plainly
 #   chain  : the data-first chain with the film's own numbers (owner directive 2026-12-19: the card before the closing card affirms it)
-# usage: python3 cards_plan.py <builddir>   -> <builddir>/cards/{idea,start,cost,limits,chain}.png ; READ the §CARDS_PLAN lines.
+# usage: python3 cards_plan4d.py <builddir>   -> <builddir>/cards/{idea,start,cost,limits,chain}.png ; READ the §CARDS_PLAN lines.
 import sys, os, json
 from PIL import Image, ImageDraw, ImageFont
 B = sys.argv[1]; OUT = os.path.join(B, 'cards'); os.makedirs(OUT, exist_ok=True)
