@@ -422,7 +422,7 @@ units, each with objectives; exercises as numbered single-action steps with the 
 back. (SCORM is a different thing: a packaging standard for a learning-management system. Not built; a later owner question.)
 **The model to copy for the mechanics:** `docs/CapexUATGuide.md` (read its `<style>` block, `.uat-cover`, `.uat-revhist`, `.uat-toc`,
 `.uat-sheet`, `.uat-keep`) and `prompts/DOCS_DEPLOY_GUARD.md` §"Printable guides" (all its SPEC blocks). A docs page that carries
-`window.print()` gets ONE PDF made at publish by `scripts/safe_gh_deploy.sh` step 2b and checked by `scripts/guide/print_check.js`
+a print button (the call that opens the browser print dialog) gets ONE PDF made at publish by `scripts/safe_gh_deploy.sh` step 2b and checked by `scripts/guide/print_check.js`
 (W-GUIDE-PRINT, P1 to P12). The course book is such a page: `docs/JASADCourse.md` → `/JASADCourse/` and `/JASADCourse.pdf`.
 It is GENERATED (H1): the style block and every fixed paragraph live in `scripts/jasad_course/book_template.md` + `exercises.json`;
 nobody edits `docs/JASADCourse.md` by hand.
