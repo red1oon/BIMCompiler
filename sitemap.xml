@@ -534,6 +534,32 @@
         <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/zh/IFC_ExportGuide/"/>
     </url>
     <url>
+        <loc>https://red1oon.github.io/BIMCompiler/JASAD_PROMPT/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://red1oon.github.io/BIMCompiler/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://red1oon.github.io/BIMCompiler/de/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://red1oon.github.io/BIMCompiler/es/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://red1oon.github.io/BIMCompiler/fr/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://red1oon.github.io/BIMCompiler/id/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://red1oon.github.io/BIMCompiler/ja/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="ms" href="https://red1oon.github.io/BIMCompiler/ms/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/zh/JASAD_PROMPT/"/>
+    </url>
+    <url>
+        <loc>https://red1oon.github.io/BIMCompiler/JASAD_ROADMAP/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://red1oon.github.io/BIMCompiler/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://red1oon.github.io/BIMCompiler/de/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://red1oon.github.io/BIMCompiler/es/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://red1oon.github.io/BIMCompiler/fr/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://red1oon.github.io/BIMCompiler/id/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://red1oon.github.io/BIMCompiler/ja/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="ms" href="https://red1oon.github.io/BIMCompiler/ms/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/zh/JASAD_ROADMAP/"/>
+    </url>
+    <url>
         <loc>https://red1oon.github.io/BIMCompiler/JKR_SKATA/</loc>
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
@@ -1572,6 +1598,32 @@
         <xhtml:link rel="alternate" hreflang="ja" href="https://red1oon.github.io/BIMCompiler/ja/IFC_ExportGuide/"/>
         <xhtml:link rel="alternate" hreflang="ms" href="https://red1oon.github.io/BIMCompiler/ms/IFC_ExportGuide/"/>
         <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/zh/IFC_ExportGuide/"/>
+    </url>
+    <url>
+        <loc>https://red1oon.github.io/BIMCompiler/JASAD_PROMPT/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://red1oon.github.io/BIMCompiler/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://red1oon.github.io/BIMCompiler/de/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://red1oon.github.io/BIMCompiler/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://red1oon.github.io/BIMCompiler/fr/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://red1oon.github.io/BIMCompiler/id/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://red1oon.github.io/BIMCompiler/ja/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="ms" href="https://red1oon.github.io/BIMCompiler/ms/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/zh/JASAD_PROMPT/"/>
+    </url>
+    <url>
+        <loc>https://red1oon.github.io/BIMCompiler/JASAD_ROADMAP/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://red1oon.github.io/BIMCompiler/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://red1oon.github.io/BIMCompiler/de/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://red1oon.github.io/BIMCompiler/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://red1oon.github.io/BIMCompiler/fr/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://red1oon.github.io/BIMCompiler/id/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://red1oon.github.io/BIMCompiler/ja/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="ms" href="https://red1oon.github.io/BIMCompiler/ms/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/zh/JASAD_ROADMAP/"/>
     </url>
     <url>
         <loc>https://red1oon.github.io/BIMCompiler/JKR_SKATA/</loc>
@@ -2614,6 +2666,32 @@
         <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/zh/IFC_ExportGuide/"/>
     </url>
     <url>
+        <loc>https://red1oon.github.io/BIMCompiler/JASAD_PROMPT/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://red1oon.github.io/BIMCompiler/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://red1oon.github.io/BIMCompiler/de/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://red1oon.github.io/BIMCompiler/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://red1oon.github.io/BIMCompiler/es/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://red1oon.github.io/BIMCompiler/id/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://red1oon.github.io/BIMCompiler/ja/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="ms" href="https://red1oon.github.io/BIMCompiler/ms/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/zh/JASAD_PROMPT/"/>
+    </url>
+    <url>
+        <loc>https://red1oon.github.io/BIMCompiler/JASAD_ROADMAP/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://red1oon.github.io/BIMCompiler/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://red1oon.github.io/BIMCompiler/de/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://red1oon.github.io/BIMCompiler/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://red1oon.github.io/BIMCompiler/es/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://red1oon.github.io/BIMCompiler/id/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://red1oon.github.io/BIMCompiler/ja/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="ms" href="https://red1oon.github.io/BIMCompiler/ms/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/zh/JASAD_ROADMAP/"/>
+    </url>
+    <url>
         <loc>https://red1oon.github.io/BIMCompiler/JKR_SKATA/</loc>
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
@@ -3652,6 +3730,32 @@
         <xhtml:link rel="alternate" hreflang="ja" href="https://red1oon.github.io/BIMCompiler/ja/IFC_ExportGuide/"/>
         <xhtml:link rel="alternate" hreflang="ms" href="https://red1oon.github.io/BIMCompiler/ms/IFC_ExportGuide/"/>
         <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/zh/IFC_ExportGuide/"/>
+    </url>
+    <url>
+        <loc>https://red1oon.github.io/BIMCompiler/JASAD_PROMPT/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="de" href="https://red1oon.github.io/BIMCompiler/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://red1oon.github.io/BIMCompiler/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://red1oon.github.io/BIMCompiler/es/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://red1oon.github.io/BIMCompiler/fr/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://red1oon.github.io/BIMCompiler/id/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://red1oon.github.io/BIMCompiler/ja/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="ms" href="https://red1oon.github.io/BIMCompiler/ms/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/zh/JASAD_PROMPT/"/>
+    </url>
+    <url>
+        <loc>https://red1oon.github.io/BIMCompiler/JASAD_ROADMAP/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="de" href="https://red1oon.github.io/BIMCompiler/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://red1oon.github.io/BIMCompiler/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://red1oon.github.io/BIMCompiler/es/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://red1oon.github.io/BIMCompiler/fr/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://red1oon.github.io/BIMCompiler/id/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://red1oon.github.io/BIMCompiler/ja/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="ms" href="https://red1oon.github.io/BIMCompiler/ms/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/zh/JASAD_ROADMAP/"/>
     </url>
     <url>
         <loc>https://red1oon.github.io/BIMCompiler/JKR_SKATA/</loc>
@@ -4694,6 +4798,32 @@
         <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/zh/IFC_ExportGuide/"/>
     </url>
     <url>
+        <loc>https://red1oon.github.io/BIMCompiler/JASAD_PROMPT/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="id" href="https://red1oon.github.io/BIMCompiler/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://red1oon.github.io/BIMCompiler/de/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://red1oon.github.io/BIMCompiler/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://red1oon.github.io/BIMCompiler/es/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://red1oon.github.io/BIMCompiler/fr/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://red1oon.github.io/BIMCompiler/ja/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="ms" href="https://red1oon.github.io/BIMCompiler/ms/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/zh/JASAD_PROMPT/"/>
+    </url>
+    <url>
+        <loc>https://red1oon.github.io/BIMCompiler/JASAD_ROADMAP/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="id" href="https://red1oon.github.io/BIMCompiler/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://red1oon.github.io/BIMCompiler/de/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://red1oon.github.io/BIMCompiler/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://red1oon.github.io/BIMCompiler/es/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://red1oon.github.io/BIMCompiler/fr/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://red1oon.github.io/BIMCompiler/ja/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="ms" href="https://red1oon.github.io/BIMCompiler/ms/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/zh/JASAD_ROADMAP/"/>
+    </url>
+    <url>
         <loc>https://red1oon.github.io/BIMCompiler/JKR_SKATA/</loc>
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
@@ -5732,6 +5862,32 @@
         <xhtml:link rel="alternate" hreflang="id" href="https://red1oon.github.io/BIMCompiler/id/IFC_ExportGuide/"/>
         <xhtml:link rel="alternate" hreflang="ms" href="https://red1oon.github.io/BIMCompiler/ms/IFC_ExportGuide/"/>
         <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/zh/IFC_ExportGuide/"/>
+    </url>
+    <url>
+        <loc>https://red1oon.github.io/BIMCompiler/JASAD_PROMPT/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://red1oon.github.io/BIMCompiler/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://red1oon.github.io/BIMCompiler/de/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://red1oon.github.io/BIMCompiler/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://red1oon.github.io/BIMCompiler/es/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://red1oon.github.io/BIMCompiler/fr/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://red1oon.github.io/BIMCompiler/id/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="ms" href="https://red1oon.github.io/BIMCompiler/ms/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/zh/JASAD_PROMPT/"/>
+    </url>
+    <url>
+        <loc>https://red1oon.github.io/BIMCompiler/JASAD_ROADMAP/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://red1oon.github.io/BIMCompiler/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://red1oon.github.io/BIMCompiler/de/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://red1oon.github.io/BIMCompiler/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://red1oon.github.io/BIMCompiler/es/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://red1oon.github.io/BIMCompiler/fr/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://red1oon.github.io/BIMCompiler/id/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="ms" href="https://red1oon.github.io/BIMCompiler/ms/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/zh/JASAD_ROADMAP/"/>
     </url>
     <url>
         <loc>https://red1oon.github.io/BIMCompiler/JKR_SKATA/</loc>
@@ -6774,6 +6930,32 @@
         <xhtml:link rel="alternate" hreflang="ms" href="https://red1oon.github.io/BIMCompiler/ms/IFC_ExportGuide/"/>
     </url>
     <url>
+        <loc>https://red1oon.github.io/BIMCompiler/JASAD_PROMPT/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://red1oon.github.io/BIMCompiler/de/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://red1oon.github.io/BIMCompiler/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://red1oon.github.io/BIMCompiler/es/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://red1oon.github.io/BIMCompiler/fr/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://red1oon.github.io/BIMCompiler/id/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://red1oon.github.io/BIMCompiler/ja/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="ms" href="https://red1oon.github.io/BIMCompiler/ms/JASAD_PROMPT/"/>
+    </url>
+    <url>
+        <loc>https://red1oon.github.io/BIMCompiler/JASAD_ROADMAP/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://red1oon.github.io/BIMCompiler/de/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://red1oon.github.io/BIMCompiler/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://red1oon.github.io/BIMCompiler/es/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://red1oon.github.io/BIMCompiler/fr/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://red1oon.github.io/BIMCompiler/id/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://red1oon.github.io/BIMCompiler/ja/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="ms" href="https://red1oon.github.io/BIMCompiler/ms/JASAD_ROADMAP/"/>
+    </url>
+    <url>
         <loc>https://red1oon.github.io/BIMCompiler/JKR_SKATA/</loc>
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
@@ -7812,6 +7994,32 @@
         <xhtml:link rel="alternate" hreflang="id" href="https://red1oon.github.io/BIMCompiler/id/IFC_ExportGuide/"/>
         <xhtml:link rel="alternate" hreflang="ja" href="https://red1oon.github.io/BIMCompiler/ja/IFC_ExportGuide/"/>
         <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/zh/IFC_ExportGuide/"/>
+    </url>
+    <url>
+        <loc>https://red1oon.github.io/BIMCompiler/ms/JASAD_PROMPT/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ms" href="https://red1oon.github.io/BIMCompiler/ms/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://red1oon.github.io/BIMCompiler/de/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://red1oon.github.io/BIMCompiler/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://red1oon.github.io/BIMCompiler/es/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://red1oon.github.io/BIMCompiler/fr/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://red1oon.github.io/BIMCompiler/id/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://red1oon.github.io/BIMCompiler/ja/JASAD_PROMPT/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/zh/JASAD_PROMPT/"/>
+    </url>
+    <url>
+        <loc>https://red1oon.github.io/BIMCompiler/ms/JASAD_ROADMAP/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ms" href="https://red1oon.github.io/BIMCompiler/ms/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://red1oon.github.io/BIMCompiler/de/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://red1oon.github.io/BIMCompiler/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://red1oon.github.io/BIMCompiler/es/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://red1oon.github.io/BIMCompiler/fr/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://red1oon.github.io/BIMCompiler/id/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://red1oon.github.io/BIMCompiler/ja/JASAD_ROADMAP/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://red1oon.github.io/BIMCompiler/zh/JASAD_ROADMAP/"/>
     </url>
     <url>
         <loc>https://red1oon.github.io/BIMCompiler/ms/JKR_SKATA/</loc>
