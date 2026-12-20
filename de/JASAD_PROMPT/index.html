@@ -1800,6 +1800,8 @@
       
         
       
+        
+      
     
     
     
@@ -1860,6 +1862,34 @@
     
   
     Developer Guide (read first if you will change the code)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../JASADCourse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JASAD course: student exercise guide (practice, with pictures; a PDF to print)
   
 
     
@@ -3379,11 +3409,18 @@ language; it becomes a compiler the day a declaration generates the access code 
 <p><strong>State, 2026-12-20.</strong> Parts A and B done. Part F (the VS Code add-on + terminal command <strong>Code Facts</strong>) and Part G (the <strong>Code Dictionary</strong>)
 built through G14, all merged on bim-ootb main <code>241a51d3c</code>. Developer Guide §4 to §4.5 live. Films: CH 0 films 1 to 10 and the eight-episode
 JASAD tutorial series (<code>prompts/FILM_IMMERSIVE_SOFTWARE.md</code>).</p>
-<p><strong>NEXT = <code>prompts/JASAD_ROADMAP.md</code></strong> (BIMCompiler #2072): the roadmap as build specs. Eleven READY items, in order: A1 <code>CF_Witness</code> · A2
-<code>code-facts impact</code> · A3 <code>impact --changed</code> · B1 a private path for <code>code-facts dict</code> · B2 Modeller and ERP contracts in CI · C1 <code>code-facts
-ratchet</code> · D1 the dictionary windows read-only with tabs · D2 <code>scripts/dev.js</code> builds the dictionary · E1 <code>code-facts new</code> · F1 the cheat sheet
-as a guide page · F2 starter data. A builder works them; its status goes ONLY in that file. Five ⛔ items there are the owner's (the commit gate
-runs the impact's witnesses · a declaration generates code · the add-on as a released file · one loader in place of the bookmarks · tutorial languages).</p>
+<p><strong>NEXT = <code>prompts/JASAD_ROADMAP.md</code></strong>: the roadmap as build specs; its TRIAGE table is the work list and each letter has its own STATUS
+block (read those first: they say what merged). As the eighteenth session closed (2026-12-20, late): <strong>merged</strong> A1 to A3 (<code>CF_Witness</code>,
+<code>code-facts impact</code>, <code>impact --changed</code>), B1, B2, C1 (<code>code-facts ratchet</code>), D2 (bim-ootb #4201, #4205, #4207, #4211) · <strong>in the hands of
+the Opus roadmap builder</strong> (it may have been cut off with the session: check the STATUS block and <code>gh pr list</code>, then restart it from the
+first item not ✅): C2 the ratchet in CI → E1 <code>code-facts new</code> → D1 the dictionary windows (read-only by <code>AD_Table.IsView</code>, a generic
+Ninja + grid change the owner allowed) → I1 to I3 "JASAD writes with you" → F1 → F2 · <strong>in the hands of the Sonnet course builder:</strong>
+letter H, the course as a printable student exercise guide (first build 70 pages, 19 exercises; two picture fixes asked, then publish
+to <code>/JASADCourse/</code> + PDF; then H4 <code>code-facts drill</code>) · <strong>nobody's yet:</strong> letter J, the Fable review finished (SUSTAIN and SCALE
+ratchets, the scorecard, three owner levers), baselines measured. <strong>The rule for every session</strong> is one link line in <code>CLAUDE.md</code> to
+bim-ootb <code>devtools/code-facts/README.md</code> §"The JASAD rule". The owner's own practice sheet: <code>~/JASADcourse.txt</code> (superseded by the book
+once it is live). CI: <code>live-json-editor</code> now prints its whole log and tries once more (bim-ootb #4204); a <code>§LIVE_RETRY … FLAKY</code>
+warning on a run is the place to read WHY its 'ready' wait hangs (not yet known).</p>
 <p><strong>Open with the owner.</strong> The five ⛔ questions above · his review of the eight tutorial episodes and of the combined cut · a tutorial episode for
 "On the app" after that · older, not re-checked: Film 4 v4c cut list, film 9 other languages, Part C's two decisions (C-1 part names and owners,
 C-2 rename <code>A</code> to <code>APP</code> while moving: advised yes).</p>

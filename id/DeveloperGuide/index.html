@@ -18,7 +18,7 @@
         <link rel="prev" href="../TeamsOverlayGuide/">
       
       
-        <link rel="next" href="../ArchitectureOverview/">
+        <link rel="next" href="../JASADCourse/">
       
       
         
@@ -1808,6 +1808,8 @@
       
         
       
+        
+      
     
     
     
@@ -2387,6 +2389,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../JASADCourse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JASAD course: student exercise guide (practice, with pictures; a PDF to print)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -5580,6 +5610,11 @@ when it reads a statement. The dictionary has four such coded columns; everythin
 <td><code>GlobalName</code>, <code>Member</code>, <code>Mode</code> (<code>C</code> calls, <code>R</code> reads, <code>W</code> sets), <code>File</code>, <code>Line</code>, <code>FunctionName</code></td>
 </tr>
 <tr>
+<td><code>CF_Witness</code> / <code>CF_WitnessProof</code></td>
+<td>a witness / a file it proves</td>
+<td><code>WitnessFile</code>, <code>File</code>, <code>Rules</code>, <code>Strength</code> (<code>PROVES</code>: its header says so; <code>NAMES</code>: its text names the file in a string). The last verdict is not stored: <code>code-facts q @proofs-of &lt;file&gt;</code> reads it live</td>
+</tr>
+<tr>
 <td><code>CF_Touch</code> (a view)</td>
 <td>anything a function touches</td>
 <td><code>What</code> (<code>table</code>, <code>field</code>, <code>tag</code>, <code>module</code>), <code>Name</code>, <code>Mode</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>App</code></td>
@@ -5937,6 +5972,21 @@ loaded by a deployed page.</p>
 <td><code>code-facts check</code> · <code>code-facts cost</code> · the Bump button</td>
 </tr>
 <tr>
+<td>what must I re-check if I change this function</td>
+<td>terminal / VS Code</td>
+<td><code>code-facts impact &lt;file&gt; &lt;function&gt;</code> · <em>Code Facts: Impact of the function under the cursor</em></td>
+</tr>
+<tr>
+<td>which witnesses my uncommitted change should run</td>
+<td>terminal</td>
+<td><code>code-facts impact --changed</code> (a list; it runs nothing)</td>
+</tr>
+<tr>
+<td>which witnesses prove this file</td>
+<td>terminal</td>
+<td><code>code-facts q @proofs-of &lt;file&gt;</code> · <code>q @proves &lt;witness&gt;</code></td>
+</tr>
+<tr>
 <td>did I add a writer nobody declared</td>
 <td>terminal</td>
 <td><code>code-facts contract</code></td>
@@ -5963,6 +6013,7 @@ of the three apps as tables. <em>Developer Tools (VS Code)</em> is the ERP proce
 business data, not at code.</p>
 <p><strong>To practise:</strong> <code>code-facts help</code>, then <code>code-facts q @</code>, then one line from the table above each day. Nothing here writes anything except
 <code>bump --write</code> and <code>dict --declare</code>.</p>
+<p><strong>The course.</strong> For practice with a question first, a picture of every step and an answer key, work through the <a href="../JASADCourse/">JASAD course: student exercise guide</a> (a printable PDF too): reading, trusting a change, and changing the code and putting it back.</p>
 <hr />
 <h2 id="5-changing-things">5. Changing things<a class="headerlink" href="#5-changing-things" title="Permanent link">&para;</a></h2>
 <h3 id="51-any-edit-to-a-file-the-browser-loads">5.1 Any edit to a file the browser loads<a class="headerlink" href="#51-any-edit-to-a-file-the-browser-loads" title="Permanent link">&para;</a></h3>
