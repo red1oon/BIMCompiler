@@ -21,19 +21,14 @@ built through G14, all merged on bim-ootb main `241a51d3c`. Developer Guide §4 
 JASAD tutorial series (`prompts/FILM_IMMERSIVE_SOFTWARE.md`).
 
 **NEXT = `prompts/JASAD_ROADMAP.md`**: the roadmap as build specs; its TRIAGE table is the work list and each letter has its own STATUS
-block (read those first: they say what merged). As the eighteenth session closed (2026-12-20, late): **merged** A1 to A3 (`CF_Witness`,
-`code-facts impact`, `impact --changed`), B1, B2, C1 (`code-facts ratchet`), D2 (bim-ootb #4201, #4205, #4207, #4211) · **in the hands of
-the Opus roadmap builder** (it may have been cut off with the session: check the STATUS block and `gh pr list`, then restart it from the
-first item not ✅): C2 the ratchet in CI → E1 `code-facts new` → D1 the dictionary windows (read-only by `AD_Table.IsView`, a generic
-Ninja + grid change the owner allowed) → I1 to I3 "JASAD writes with you" → F1 → F2 · **in the hands of the Sonnet course builder:**
-letter H, the course as a printable student exercise guide (first build 70 pages, 19 exercises; two picture fixes asked, then publish
-to `/JASADCourse/` + PDF; then H4 `code-facts drill`) · **nobody's yet:** letter J, the Fable review finished (SUSTAIN and SCALE
-ratchets, the scorecard, three owner levers), baselines measured. **The rule for every session** is one link line in `CLAUDE.md` to
-bim-ootb `devtools/code-facts/README.md` §"The JASAD rule". The owner's own practice sheet: `~/JASADcourse.txt` (superseded by the book
-once it is live). CI: `live-json-editor` now prints its whole log and tries once more (bim-ootb #4204); a `§LIVE_RETRY … FLAKY`
-warning on a run is the place to read WHY its 'ready' wait hangs (not yet known).
+block (read those first: they say what merged). **As of 2026-12-21 (nineteenth session):**
+- merged: A1 to A3, B1, B2, C1, C2, D1 (the dictionary windows read-only by `AD_Table.IsView`, a generic grid fix that also closed 12 seed tabs on views), D2, E1, F1 (live `/JASADQuickStart/`), F2, H1 to H4, I1, J1 to J3, K1, K2; the Fable review is closed (`SCALE_SUSTAIN_RATCHETS.md` §RESULT);
+- **with one Opus builder:** I2 (`feat/jasad-i2-advise`), then I3. Check `gh pr list` and its STATUS line first;
+- **left:** the course's daily-drill row (a course-builder job) · the ⛔ owner items (G1 to G5, J4's three levers).
 
-**Open with the owner.** The five ⛔ questions above · his review of the eight tutorial episodes and of the combined cut · a tutorial episode for
+The rule for every session is one link line in `CLAUDE.md` to bim-ootb `devtools/code-facts/README.md` §"The JASAD rule". CI: a `§LIVE_RETRY … FLAKY` warning on a `live-json-editor` run is the place to read why its 'ready' wait hangs (not yet known).
+
+**Open with the owner.** The ⛔ questions of the roadmap (G1 to G5, J4 L1 to L3) · his review of the eight tutorial episodes and of the combined cut · a tutorial episode for
 "On the app" after that · older, not re-checked: Film 4 v4c cut list, film 9 other languages, Part C's two decisions (C-1 part names and owners,
 C-2 rename `A` to `APP` while moving: advised yes).
 
