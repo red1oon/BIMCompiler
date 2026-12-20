@@ -1,0 +1,13 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT p1 cue=8.13 room=10.53 dur=7.63 -> DETAIL slack=+2.90 words=23
+§NARR_TONE p1#0 F WH rose=0st endDelta=-0.4st want=fall OK "What would this function touch on a building?"
+§NARR_FIT p2 cue=19.76 room=11.65 dur=7.77 -> DETAIL slack=+3.88 words=18
+§NARR_FIT p3 cue=32.51 room=10.32 dur=6.90 -> DETAIL slack=+3.42 words=18
+§NARR_TONE p3#0 F YN rose=5.0st endDelta=+2.2st want=rise OK "And a function that only reads?"
+§NARR_FIT p4 cue=43.92 room=9.41 dur=5.98 -> DETAIL slack=+3.43 words=16
+§NARR_TONE p4#0 F YN rose=8.0st endDelta=+1.4st want=rise OK "And one that touches nothing?"
+§NARR_FIT p5 cue=54.42 room=15.91 dur=11.98 -> DETAIL slack=+3.93 words=33
+§NARR_TONE p5#0 F WH rose=0st endDelta=-3.3st want=fall OK "What has no tile?"
+§NARR_FIT trial cue=71.42 room=3.24 dur=2.35 -> DETAIL slack=+0.89 words=6

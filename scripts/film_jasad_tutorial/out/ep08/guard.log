@@ -1,0 +1,10 @@
+§GUARD_FACT beat=k1 key=contract.declared voice=107 raw=107 words_in_text=Y OK
+§GUARD_FACT beat=k2 key=demo.writes_tasks voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=k3 key=contract.red voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=k4 key=diff.one voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=k5 key=contract.green voice=Y raw=Y words_in_text=Y OK
+§GUARD_GUIDE url=https://red1oon.github.io/BIMCompiler/DeveloperGuide/#44-the-code-dictionary-the-code-as-tables-asked-with-query http=200 anchor=Y OK
+§GUARD_CHECK the scratch change is gone from the tree after the demo OK ""
+§GUARD_CHECK the FAIL is a real failing run (planted file only: 107 before, one undeclared) OK 
+§GUARD_RED planted a changed number in k1: judge FAILED it (good)
+§GUARD ep=08 facts=5 bad=0 checks_bad=0 guide=Y red=1/1 verdict=PASS

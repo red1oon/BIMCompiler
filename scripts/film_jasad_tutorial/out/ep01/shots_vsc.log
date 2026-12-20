@@ -1,0 +1,13 @@
+§FILM_INSTALL (Use `code --trace-deprecation ...` to show where the warning was created) §EXIT 0  ext_dir=bim-devtools.code-facts-0.1.0 
+§FILM_VSC_TREE ep=01 work=/tmp/wt-ootb-jasad-film head=59cbad42e profile=/home/red1/.cache/film_jasad_tutorial/vscode01 (throwaway) display=:88
+§FILM_VSC_WINDOW id=2097155 size=Window 2097155   Position: 0,0 (screen: 0)   Geometry: 1920x1080 
+§FILM_CODEFACTS ep=01 active=true version=0.1.0 from=/home/red1/.cache/film_jasad_tutorial/vscode01/ext/bim-devtools.code-facts-0.1.0 dict_ok=true dict_stale=false tables=442 vscode=1.151.0
+§FILM_INSTALLED_COPY path=/home/red1/.cache/film_jasad_tutorial/vscode01/ext/bim-devtools.code-facts-0.1.0 id=bim-devtools.code-facts version=0.1.0
+§FILM_STILL name=e_ext geometry=1920x1080+0+0 bytes=42857
+§FILM_SHOT name=e_ext {"kind":"extensions","rows":["BIM DevTools: Code Facts17msRead-only code navigation for bim-ootb, answered from the repo's own generated files: where an APP field is set, and which rule a §TAG stands for. No AI, no network, no dependencies.bim-devtoolsMigrateUpdateInstallingSet Display LanguageClear Display LanguageInstallInstallInstall"],"from":"/home/red1/.cache/film_jasad_tutorial/vscode01/ext/bim-devtools.code-facts-0.1.0","version":"0.1.0","id":"bim-devtools.code-facts","name":"BIM DevTools: Code Facts"}
+§FILM_STILL name=e_open geometry=1920x1080+0+0 bytes=452690
+§FILM_SHOT name=e_open {"kind":"explorer","file":"devtools/vscode/pack.js","lines":88}
+§FILM_STILL name=e_palette geometry=1920x1080+0+0 bytes=484823
+§FILM_SHOT name=e_palette {"kind":"palette","typed":"Code Facts: ","top_item":"Code Facts: Ask a saved question (who writes a table, what a file touches …)","commands":18}
+§FILM_VSC_DONE ep=01
+§FILM_VSC_SHOOT ep=01 stills=3 errors=0 done=Y

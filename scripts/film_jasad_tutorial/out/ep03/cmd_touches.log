@@ -1,0 +1,8 @@
+$ node devtools/code-facts/code-facts.js q @touches viewer/grid_drag.js onPointerUp --limit 4
+Line  What   Name      Mode
+650   field  controls  R
+650   field  controls  R
+659   field  db        R
+678   field  db        R
+18 row(s), 14 more not shown (--limit 18, or --json)
+§EXIT 0

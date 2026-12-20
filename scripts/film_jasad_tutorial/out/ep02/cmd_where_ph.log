@@ -1,0 +1,3 @@
+$ node devtools/code-facts/code-facts.js where _applyViewFilter
+APP._applyViewFilter: PHANTOM. It is read but never written (first read at viewer/panels.js:2881). A guard on it can never be true, or its writer was removed.
+§EXIT 0

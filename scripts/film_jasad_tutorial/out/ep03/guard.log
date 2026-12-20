@@ -1,0 +1,10 @@
+§GUARD_FACT beat=a1 key=saved.names voice=17 raw=17 words_in_text=Y OK
+§GUARD_FACT beat=a2 key=writers.rows voice=26 raw=26 words_in_text=Y OK
+§GUARD_FACT beat=a3 key=query.fewer voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=a4 key=touches.rows voice=18 raw=18 words_in_text=Y OK
+§GUARD_GUIDE url=https://red1oon.github.io/BIMCompiler/DeveloperGuide/#44-the-code-dictionary-the-code-as-tables-asked-with-query http=200 anchor=Y OK
+§GUARD_CHECK the editor's list = the command line's (writers) OK editor 26
+§GUARD_CHECK the editor's list = the command line's (touches) OK editor 18
+§GUARD_CHECK the pick list holds the same count of saved questions OK editor 17
+§GUARD_RED planted a changed number in a1: judge FAILED it (good)
+§GUARD ep=03 facts=4 bad=0 checks_bad=0 guide=Y red=1/1 verdict=PASS

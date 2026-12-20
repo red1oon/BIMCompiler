@@ -1,0 +1,3 @@
+$ node scripts/gen_code_dict.js --app viewer --declare | grep DECLARE
+§CODE_DICT_DECLARE file=/tmp/wt-ootb-jasad-film/viewer/questions.json questions=49 added_questions=0 added_owners=1 had=49
+§EXIT 0

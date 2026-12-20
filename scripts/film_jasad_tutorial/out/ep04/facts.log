@@ -1,0 +1,6 @@
+§FACT_CMD id=outline exit=0 ms=233 lines=10 rows=39
+§FACT_CMD id=outline_full exit=0 ms=231 lines=41 rows=39
+§FACT_CMD id=writes exit=0 ms=233 lines=1 rows=null
+§FACT_SHOTS o_code,o_pick,o_sel,o_jump
+§FILM_GUIDE url=https://red1oon.github.io/BIMCompiler/DeveloperGuide/#44-the-code-dictionary-the-code-as-tables-asked-with-query http=200 anchor=Y
+§FACTS ep=04 head=59cbad42e cmds=outline,outline_full,writes shots=4

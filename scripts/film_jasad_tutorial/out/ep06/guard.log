@@ -1,0 +1,9 @@
+§GUARD_FACT beat=p1 key=vsc.palette voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=p2 key=panel.up.lit voice=20 raw=20 words_in_text=Y OK
+§GUARD_FACT beat=p3 key=panel.casc.tables voice=2 raw=2 words_in_text=Y OK
+§GUARD_FACT beat=p4 key=panel.strat.steps voice=14 raw=14 words_in_text=Y OK
+§GUARD_FACT beat=p5 key=panel.up.off voice=17 raw=17 words_in_text=Y OK
+§GUARD_GUIDE url=https://red1oon.github.io/BIMCompiler/DeveloperGuide/#45-the-cockpit-which-seat-answers-which-question http=200 anchor=Y OK
+§GUARD_CHECK the panel on onPointerUp has as many rows as @touches (the editor = the command line) OK panel 18 command 18
+§GUARD_RED planted a changed number in p2: judge FAILED it (good)
+§GUARD ep=06 facts=5 bad=0 checks_bad=0 guide=Y red=1/1 verdict=PASS

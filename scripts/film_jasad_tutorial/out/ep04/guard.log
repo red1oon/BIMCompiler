@@ -1,0 +1,8 @@
+§GUARD_FACT beat=o1 key=outline.rows voice=39 raw=39 words_in_text=Y OK
+§GUARD_FACT beat=o2 key=outline.writes voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=o3 key=pick.same voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=o3 key=jump.landed voice=Y raw=Y words_in_text=Y OK
+§GUARD_GUIDE url=https://red1oon.github.io/BIMCompiler/DeveloperGuide/#44-the-code-dictionary-the-code-as-tables-asked-with-query http=200 anchor=Y OK
+§GUARD_CHECK the writing step of the strip is the one the editor selected OK line 682
+§GUARD_RED planted a changed number in o1: judge FAILED it (good)
+§GUARD ep=04 facts=4 bad=0 checks_bad=0 guide=Y red=1/1 verdict=PASS

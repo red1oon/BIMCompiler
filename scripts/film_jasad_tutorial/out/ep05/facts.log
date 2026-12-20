@@ -1,0 +1,7 @@
+§FACT_CMD id=callers exit=0 ms=228 lines=4 rows=2
+§FACT_CMD id=callsof exit=0 ms=229 lines=5 rows=13
+§FACT_CMD id=callers_up exit=0 ms=231 lines=1 rows=0
+§FACT_CMD id=wire exit=0 ms=4 lines=1 rows=null
+§FACT_SHOTS c_code,c_pick,c_jump,c_none,c_wire
+§FILM_GUIDE url=https://red1oon.github.io/BIMCompiler/DeveloperGuide/#44-the-code-dictionary-the-code-as-tables-asked-with-query http=200 anchor=Y
+§FACTS ep=05 head=59cbad42e cmds=callers,callsof,callers_up,wire shots=5

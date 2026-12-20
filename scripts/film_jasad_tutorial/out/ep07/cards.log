@@ -1,0 +1,8 @@
+§CARD beat=cover entries=1 overflow_px=0
+§CARD beat=q1 entries=26 overflow_px=0
+§CARD beat=q2 entries=1 overflow_px=0
+§CARD beat=q3 entries=1 overflow_px=0
+§CARD beat=q4 entries=1 overflow_px=0
+§CARD beat=trial entries=1 overflow_px=0
+§CARD beat=close entries=1 overflow_px=0
+§CARDS_DONE ep=07 beats=7 stills=31 too_tall=0 key_cues=22 return_cues=1 chars_per_line=153 rows_n=9 rows_c=3 font_px=20 (one font for the whole film) lines_drawn_in_panels=0 boxcheck=OK

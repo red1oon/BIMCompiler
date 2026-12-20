@@ -1,0 +1,5 @@
+$ printf 'function renameTask(db, id, name) {\n  db.run("UPDATE tasks SET name = ? WHERE task_id = ?", [name, id]);\n}\n' > viewer/zz_second_writer_demo.js && git add viewer/zz_second_writer_demo.js && cat viewer/zz_second_writer_demo.js
+function renameTask(db, id, name) {
+  db.run("UPDATE tasks SET name = ? WHERE task_id = ?", [name, id]);
+}
+§EXIT 0

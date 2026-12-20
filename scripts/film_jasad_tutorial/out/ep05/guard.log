@@ -1,0 +1,11 @@
+§GUARD_FACT beat=k1 key=callers.rows voice=2 raw=2 words_in_text=Y OK
+§GUARD_FACT beat=k2 key=pick.same voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=k2 key=jump.landed voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=k3 key=calls.rows voice=13 raw=13 words_in_text=Y OK
+§GUARD_FACT beat=k4 key=callers.up_empty voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=k4 key=wire.found voice=Y raw=Y words_in_text=Y OK
+§GUARD_GUIDE url=https://red1oon.github.io/BIMCompiler/DeveloperGuide/#44-the-code-dictionary-the-code-as-tables-asked-with-query http=200 anchor=Y OK
+§GUARD_CHECK the editor's wiring line is the grep's line OK line 802
+§GUARD_CHECK the editor showed its own "no call the text proves" message OK "Code Facts: no call to onPointerUp that the text proves (it may be handed over 
+§GUARD_RED planted a changed number in k1: judge FAILED it (good)
+§GUARD ep=05 facts=6 bad=0 checks_bad=0 guide=Y red=1/1 verdict=PASS

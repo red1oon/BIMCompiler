@@ -1,0 +1,4 @@
+§FACT_CMD id=touches_erp exit=0 ms=228 lines=4 rows=2
+§FACT_SHOTS q_code,q_palette,q_top,q_docs
+§FILM_GUIDE url=https://red1oon.github.io/BIMCompiler/DeveloperGuide/#45-the-cockpit-which-seat-answers-which-question http=200 anchor=Y
+§FACTS ep=07 head=59cbad42e cmds=touches_erp shots=4
