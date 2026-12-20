@@ -26,8 +26,8 @@ async function panelBoxes(f) {
   const conv = v => v && v.map((n, i) => Math.round((n + (i % 2 ? off.y : off.x)) * dpr * 10) / 10);
   const out = { dpr, origin: off }; for (const k of Object.keys(raw)) out[k] = Array.isArray(raw[k]) ? conv(raw[k]) : raw[k]; out.wrowCells = raw.wrowCells ? raw.wrowCells.map(conv) : null; out.litFirst = conv(raw.litFirst); return out;
 }
-async function shoot(name, facts, boxes) {
-  await vscode.commands.executeCommand('notifications.clearAll').then(() => {}, () => {}); await sleep(400);
+async function shoot(name, facts, boxes, keepNotes) {
+  if (!keepNotes) { await vscode.commands.executeCommand('notifications.clearAll').then(() => {}, () => {}); await sleep(400); }
   const req = path.join(OUT, 'shoot.req'); fs.writeFileSync(req, name); for (let i = 0; i < 100 && fs.existsSync(req); i++) await sleep(100);
   log(SEC + 'FILM_SHOT name=' + name + ' ' + JSON.stringify(facts)); if (boxes) log(SEC + 'FILM_BOXES name=' + name + ' ' + JSON.stringify(boxes));
 }
