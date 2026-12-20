@@ -1802,6 +1802,8 @@
       
         
       
+        
+      
     
     
     
@@ -1862,6 +1864,34 @@
     
   
     Developer Guide (read first if you will change the code)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../JASADQuickStart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JASAD hands-on: the developer tools in 43 steps
   
 
     
@@ -3366,14 +3396,14 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>C1</td>
 <td><code>code-facts ratchet</code> + one baseline file</td>
 <td>2 Trust</td>
-<td>READY</td>
+<td>✅ #4207</td>
 <td>nothing</td>
 </tr>
 <tr>
 <td>C2</td>
 <td>The ratchet in CI: the dictionary may not read less after a PR</td>
 <td>2 Trust</td>
-<td>READY</td>
+<td>✅ #4216</td>
 <td>C1; tell live sessions once</td>
 </tr>
 <tr>
@@ -3387,7 +3417,7 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>D2</td>
 <td><code>scripts/dev.js</code> builds the dictionary</td>
 <td>4 One door</td>
-<td>READY</td>
+<td>✅ #4211</td>
 <td>B1</td>
 </tr>
 <tr>
@@ -3508,6 +3538,20 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>2 Trust</td>
 <td>READY</td>
 <td>J1 to J3</td>
+</tr>
+<tr>
+<td>K1</td>
+<td>The Main watch heals a head that a bot merge left un-run (dispatches <code>ci.yml</code> / <code>deploy-pages.yml</code>)</td>
+<td>2 Trust</td>
+<td>✅ bim-ootb #4223</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>K2</td>
+<td><code>code-facts check --ci</code>: CI's own fast checks, run locally from <code>ci.yml</code> itself</td>
+<td>2 Trust</td>
+<td>✅ bim-ootb #4223</td>
+<td>nothing</td>
 </tr>
 <tr>
 <td>⛔ G1</td>
@@ -4062,12 +4106,13 @@ pictures (the cover, a terminal exercise, a VS Code exercise) and wait for the r
 pointing at the course. The owner's local sheet is not the builder's to edit: report the URL so the session lead adds the pointer.</p>
 <h3 id="status-h-the-course-builder-appends-here">STATUS — H (the course builder appends here)<a class="headerlink" href="#status-h-the-course-builder-appends-here" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>H1 + H2 + H3 + H6 ✅ the course book</strong> (BIMCompiler PR #PRNUM; bim-ootb read only, measured on <code>c46d63a97</code>). <code>scripts/jasad_course/exercises.json</code> (3 units, 19 exercises, 120 steps), <code>gen_course.js</code> (runs every typed step, fills the values, saves each step's real output, writes <code>docs/JASADCourse.md</code> from <code>book_template.md</code>), <code>shots.js</code> (terminal pictures), <code>vsc_shots.js</code> + <code>shoot_vsc.sh</code> + <code>vsc_suite.js</code> (the real VS Code on display :91), <code>mini_site.js</code> (the built page the witness and the lead's look use), <code>scripts/tests/witness_jasad_course.js</code>. Last full run:
+<li><strong>H1 + H2 + H3 + H6 ✅ the course book</strong> (BIMCompiler PR #2083, merged; bim-ootb read only, measured on <code>c46d63a97</code>). <code>scripts/jasad_course/exercises.json</code> (3 units, 19 exercises, 120 steps), <code>gen_course.js</code> (runs every typed step, fills the values, saves each step's real output, writes <code>docs/JASADCourse.md</code> from <code>book_template.md</code>), <code>shots.js</code> (terminal pictures), <code>vsc_shots.js</code> + <code>shoot_vsc.sh</code> + <code>vsc_suite.js</code> (the real VS Code on display :91), <code>mini_site.js</code> (the built page the witness and the lead's look use), <code>scripts/tests/witness_jasad_course.js</code>. Last full run:
   <code>§JASAD_COURSE_W exercises=19 run=31 matched=31/31 not_run=42 page_same=Y no_machine_path=Y planted=Y red=Y changed_then_clean=6/6 worktree_removed=Y verdict=PASS</code>
   <code>§JASAD_BOOK_W units=3 exercises=19 steps=120 pictured=120/120 picture_right_of_step=121/121 stacked_below_at_600=121/121 notes_out_of_step=55/55 one_action=120/120 first_step_places=19/19 blank_pictures=0 marks_found=66/66 review_answers_in_appendix=38/38 path_rows=3/3 print=PASS four_rows_rule=Y terminal_type_pt_min=7.1 empty_area_max=59% red=6/6 verdict=PASS</code>
-  The first full run FAILED three claims that were real (a step with " then " in it, two review answers printed outside their collapsed block): fixed. The lead's look then asked for two picture fixes, both now witnessed: terminal pictures drawn at 70 columns so that the type is 7.1 pt on paper (<code>terminal_type_pt_min</code>, red: a 160-column picture), and VS Code pictures cropped to what changed (<code>empty_area_max</code>, bound 70 %, red: a blank picture with a watermark; the first VS Code picture first measured 82 % and was changed to show the Explorer beside a file). Pictures: 120 files, 0.99 MB in all (largest 56 KB), <code>docs/img/jasad_course/</code>; 112 terminal steps drawn from their saved output (<code>scripts/jasad_course/out/shots/</code>), 8 VS Code steps shot in the real editor and cropped (no red box on those: the editor gives no text position; the box is optional in H6). The PDF is 70 pages, 3.5 MB (the clean print of the built mini site; the published PDF is stated below after the publish); <code>print_check.js</code> passes (P1 to P13).
+  The first full run FAILED three claims that were real (a step with " then " in it, two review answers printed outside their collapsed block): fixed. The lead's look then asked for two picture fixes, both now witnessed: terminal pictures drawn at 70 columns so that the type is 7.1 pt on paper (<code>terminal_type_pt_min</code>, red: a 160-column picture), and VS Code pictures cropped to what changed (<code>empty_area_max</code>, bound 70 %, red: a blank picture with a watermark; the first VS Code picture first measured 82 % and was changed to show the Explorer beside a file). Pictures: 120 files, 0.99 MB in all (largest 56 KB), <code>docs/img/jasad_course/</code>; 112 terminal steps drawn from their saved output (<code>scripts/jasad_course/out/shots/</code>), 8 VS Code steps shot in the real editor and cropped (no red box on those: the editor gives no text position; the box is optional in H6). The PDF is 70 pages, 3.5 MB (the clean print of the built mini site); <code>print_check.js</code> passes (P1 to P13).
   <strong>Against the spec.</strong> (1) The row shape is H6's (units / exercises / steps); <code>check</code> may be one object or a list; a <code>read</code> step has no <code>type</code> and shows the previous output with its own <code>mark</code>. (2) The page is H6's book, not H1's collapsed blocks; the answers are in Appendix A and each review answer is a collapsed <code>&lt;details&gt;</code> on the web page and hidden in print. (3) Extended <code>scripts/guide/print_check.js</code> (ONE implementation): the row/lead/table selectors read <code>table.lab-steps</code> too, and a new P13 (at most 4 step rows per page); the UAT guide gives identical P lines before and after (P13: not judged). (4) The Developer Guide §4.5 has the one pointer line; <code>mkdocs.yml</code> has the nav line under the Developer Guide. (5) <code>needs: "hand"</code> is not in the spec's four values; it marks the exercises nobody can run (none now: the daily drill and "save a question of your own" became steps or were dropped, see below).
   <strong>Dropped (Decided 6).</strong> D4 of the seed "save one question of your own": it writes the learner's own <code>~/.config</code> file; no honest picture or check of it. The seed's <code>@proofs-of viewer/grid_drag.js</code> row changed meaning: it answers one <code>NAMES</code> row, not "0 rows", and became a teaching step (2.2). H3's six candidates all behaved; the witness applies each in a scratch worktree and finds the tree hash unchanged.
+  <strong>Published 2026-12-20</strong> with <code>scripts/safe_gh_deploy.sh</code> (<code>§DEPLOY-DONE</code>; its first attempt ABORTED harmlessly: this roadmap page said the print call literally, so step 2b took it for a printable guide; reworded). Fetched back: <code>https://red1oon.github.io/BIMCompiler/JASADCourse/</code> 200 ("Who writes a table" found), <code>.../JASADCourse.pdf</code> 200, 70 pages, 3,473,470 bytes (= the checked PDF), <code>.../DeveloperGuide/</code> holds the pointer line, a picture URL answers 200. The UAT guide's PDF was re-made and passes (P13 not judged for it).
   <strong>H4 <code>code-facts drill</code> stays READY</strong>, not started (owner 2026-12-20: go easy on PRs until the session closes).
   <strong>Found in the tool, not fixed here.</strong> <code>cf check</code> prints <code>verdict=FAIL</code> and exits 0. <code>cf q</code> ignores <code>CODE_FACTS_DICT</code> (it reads <code>~/.cache</code> or <code>--db</code>), while <code>cf impact</code> honours it. The new witness skeleton FAILs on an empty population (the spec said INCONCLUSIVE). <code>cf contract</code> with one undeclared writer also prints <code>FAIL red: a planted undeclared writer ... is caught</code> (the red control is fooled by the real undeclared one). <code>cf dict --out &lt;file&gt;</code> already works on main (<code>gen_code_dict.js</code> has <code>--out</code>), so the private dictionary needs no B1 for the terminal. The terminal <code>cf tag</code> output names <code>bim-compiler — checkout not found</code> when no compiler checkout is given.</li>
 </ul>
@@ -4142,7 +4187,15 @@ instead of the most used fails <code>rank_same</code>.
 <p>The three lines proposed for <code>~/bim-compiler/CLAUDE.md</code> (use <code>context</code> / <code>impact</code> before a change, start code with <code>new</code>, no new shape
 without its dictionary rule) are the owner's to approve; the session lead holds the draft.</p>
 <h3 id="status-c2-and-i-the-builder-appends-here">STATUS — C2 and I (the builder appends here)<a class="headerlink" href="#status-c2-and-i-the-builder-appends-here" title="Permanent link">&para;</a></h3>
-<p><em>(nothing built yet: specced 2026-12-20)</em></p>
+<ul>
+<li><strong>C2 ✅ PR #4216 (bim-ootb #4215).</strong> <code>ratchet --gate</code> + <code>--accept &lt;name&gt; --why</code>, 8 gated READ-COVERAGE ratchets (phantom, untied, parse_errors, dynamic, handles, ambiguous calls, outline share, undeclared), the CI step "The dictionary reads no less (W-RATCHET-GATE)". On the runner: <code>§RATCHET_GATE ratchets=8 measured=8 … same=8 … verdict=PASS (exit=0 seconds=100)</code>. Local: <code>§RATCHET_GATE_W gated=8 measured=8 worse_caught=2/2 where_rows=2 accepted_with_why=Y accept_without_why_refused=Y planted=4/4 red=1/1 verdict=PASS</code> · <code>§RATCHET_W ratchets=22 measured=20 not_measured=2 same=20 … planted=2/2 red=4/4 verdict=PASS</code>. Also in #4216: the SCALE / SUSTAIN lines the owner added to C1 (local, not gated; first values in <code>SCALE_SUSTAIN_RATCHETS.md</code> §RESULT). <strong>Against the spec:</strong> UNKNOWN statements are not gated (their count depends on which building DBs a machine has: a laptop and the runner differ); <code>handles=</code> is a new field on the <code>§CODE_DICT</code> line (the count of the <code>DbHandle</code> names the dictionary already holds); the step takes 100 s on the runner (&gt; 90 s): the build is NOT yet shared with the contract step (next session: build once in the job, <code>--out</code> to a file both read). <strong>Merged → main <code>259146a28</code>; re-run on main: <code>§RATCHET_GATE_W gated=8 measured=8 worse_caught=2/2 where_rows=2 accepted_with_why=Y accept_without_why_refused=Y planted=4/4 red=1/1 verdict=PASS</code>.</strong></li>
+<li><strong>E1 — built, NOT pushed as a PR</strong> (owner at close: "Go easy on PRs"): branch <code>feat/jasad-e-new</code> @ <code>ec94ceb5e</code> (bim-ootb issue #4208 open). <code>devtools/code-facts/new.js</code> + the verb <code>new</code> + <em>Code Facts: New …</em>; kinds writer / field / witness / question; <code>gen_code_dict.js</code> <code>questionsText()</code> (the ONE writer of <code>questions.json</code>, <code>--declare</code> uses it). Local before the last merge of main: <code>§NEW_W kinds=4/4 wrote=6 contract_pass=Y index_has=Y never_overwrote=Y dry_wrote_nothing=Y red=2/2 verdict=PASS</code>. <strong>Left:</strong> merge origin/main (C2 changes <code>code-facts.js</code>: keep both verbs), re-run W-NEW + W-CF-QUERY + W-CODEFACTS-CLI + the fast checks, remove "lands with the roadmap" for <code>new</code> in <code>devtools/code-facts/README.md</code> point 4, push once, PR <code>Fixes #4208</code>. <strong>Against the spec:</strong> <code>new witness</code> keeps today's stub, which FAILs (empty population, <code>§W-EMPTY-POP</code>) until filled, rather than INCONCLUSIVE.</li>
+<li><strong>F2 — built, NOT pushed as a PR:</strong> branch <code>feat/jasad-f-starter</code> @ <code>17358126c</code> (issue #4209 open). <code>devtools/code-facts/starter/duplex_meta.sql</code> (238,161 bytes &lt; the 300 KB gate; <code>elements_meta</code> only: the Duplex DB has no storeys table, the storey is a column) from <code>make_starter.js</code>; <code>q … --db starter</code>. <code>§STARTER_W bytes=238161 limit=307200 rows=1193 classes_same=Y doors=14 hand=14 cli=Y same_as_script=Y red=1/1 verdict=PASS</code>. <strong>Left:</strong> merge main, the fast checks, push once, PR <code>Fixes #4209</code>.</li>
+<li><strong>F1 — written, NOT run, NOT pushed as a PR:</strong> BIMCompiler branch <code>docs/jasad-f1-quickstart</code> @ <code>664a180f5</code>: <code>docs/JASADQuickStart.md</code> (the 43 steps as DO / EXPECT / IF NOT tables, no machine path, "about N", text to search for instead of line numbers, <code>&lt;!-- check … --&gt;</code> / <code>&lt;!-- find … --&gt;</code> markers), the mkdocs nav line under the Developer Guide, <code>scripts/tests/witness_quickstart_doc.js</code> (W-QUICKSTART-DOC). <strong>Left:</strong> needs F2 on main (step 36 is <code>--db starter</code>), then run the witness against a current bim-ootb (<code>--ootb &lt;dir&gt;</code>), fix every "about N" it reports, the owner's playlist link (marked <code>PLAYLIST</code> on the page: one question to him), then the docs publish with <code>scripts/safe_gh_deploy.sh</code>.</li>
+<li><strong>I1 — started, NOT finished:</strong> branch <code>feat/jasad-i1-complete</code> @ <code>b7a968dba</code>: <code>devtools/code-facts/complete.js</code>, the verb <code>complete</code>, the add-on's ONE completion provider + the <code>codeFacts.assist</code> setting, the stub's <code>registerCompletionItemProvider</code>, <code>witness_complete.js</code> written; NOTHING run yet. <strong>Left:</strong> build a private dictionary, run W-COMPLETE, fix, the fast checks, then the PR.</li>
+<li><strong>I2, I3 — not started</strong> (READY). <strong>D1 — not started</strong> (READY; owner: IsView, shipped engine, its own PR).</li>
+<li><strong>First thing for the next session:</strong> E1 (<code>feat/jasad-e-new</code>: merge main, re-run, push, PR).</li>
+</ul>
 <hr />
 <h2 id="j-the-fable-review-finished-the-scale-and-sustain-ratchets-the-scorecard-three-levers-owner-2026-12-20">J — THE FABLE REVIEW, FINISHED: the SCALE and SUSTAIN ratchets, the scorecard, three levers   (owner 2026-12-20)<a class="headerlink" href="#j-the-fable-review-finished-the-scale-and-sustain-ratchets-the-scorecard-three-levers-owner-2026-12-20" title="Permanent link">&para;</a></h2>
 <p><strong>Owner, 2026-12-20:</strong> <em>"Finish off Fable review as more detailed implementation specs, so a resume JASAD will handle them."</em>
@@ -4239,6 +4292,37 @@ builder's to edit).</p>
 <h3 id="status-j-appended-by-whoever-builds-it">STATUS — J (appended by whoever builds it)<a class="headerlink" href="#status-j-appended-by-whoever-builds-it" title="Permanent link">&para;</a></h3>
 <p><em>(nothing built yet: specced and baselined 2026-12-20)</em></p>
 <hr />
+<h2 id="k-ci-root-fixes-owner-2026-12-20">K — CI root fixes (owner 2026-12-20)<a class="headerlink" href="#k-ci-root-fixes-owner-2026-12-20" title="Permanent link">&para;</a></h2>
+<p><strong>Issue (bim-ootb #4222, measured 2026-12-20 by the lead).</strong> P1: a merge made by the CI bot (<code>ci.yml</code>'s last step, <code>gh pr merge --auto --squash</code> with <code>GITHUB_TOKEN</code>) starts no CI and no
+deploy on main, because events caused by that token start no workflow: main head <code>259146a28</code> sat un-checked and un-deployed until a person's merge. P2: a branch went red on a node-only
+check (W-MANIFEST-ROUNDTRIP, about a minute) that was not on the hand list of five that sessions ran before a push, while <code>fast-checks</code> has 27 steps.
+Both are fixed in ONE bim-ootb PR (#4223, merged <code>26e693d17</code>, issue #4222); this section is the record.</p>
+<h3 id="k1-the-main-watch-heals-a-head-that-a-bot-merge-left-un-run">K1 — the Main watch heals a head that a bot merge left un-run   ✅<a class="headerlink" href="#k1-the-main-watch-heals-a-head-that-a-bot-merge-left-un-run" title="Permanent link">&para;</a></h3>
+<p><strong>Build.</strong> <code>ci.yml</code> gains <code>workflow_dispatch</code> (a dispatch at main behaves as a push to main). <code>scripts/ci/main_heal.sh &lt;repo&gt; &lt;branch&gt; &lt;workflow…&gt;</code>: dispatch a workflow only when the head
+commit has NO run of it in ANY state (queued, in progress, completed) AND is older than 10 minutes; prints <code>§MAIN_HEAL workflow= head= age_min= action=DISPATCHED|NONE|WOULD_DISPATCH</code>
+and <code>§MAIN_HEAL_VERDICT … verdict=PASS|INCONCLUSIVE</code> (exit 2 when the head cannot be read). It cannot loop (a dispatched run is a run on the head). <code>main-watch.yml</code>: a second step runs it for
+<code>red1oon/bim-ootb main ci.yml deploy-pages.yml</code> only (another repo's workflows cannot be started with this token), <code>actions: write</code>, hourly (<code>23 * * * *</code>). <code>main_watch.sh</code> stays read-only.
+<strong>Witness</strong> <code>scripts/ci/tests/witness_main_heal.sh</code> (read-only; <code>MAIN_HEAL_DRY=1</code> always; red control = a completed-only counter dispatches over an in-progress run):
+<code>§MAIN_HEAL_W cases=11 would_dispatch=3 none_has_run=4 none_too_fresh=3 red=1/1 failed=0 not_judged="real-in-progress(none exists now)" verdict=PASS</code>.
+<strong>Limits, said plainly.</strong> No run was in progress on main at test time, so the in-progress case against GitHub itself is NOT-JUDGED (the fake-<code>gh</code> cases judge the script's logic). The one real manual
+"Main watch" run after the merge (run 50636529918, 16 s, success) found the head with its runs: <code>§MAIN_HEAL workflow=ci.yml head=26e693d17 age_min=0 action=NONE reason=has_run runs=1</code>, the same for
+<code>deploy-pages.yml</code>, <code>§MAIN_HEAL_VERDICT … judged=2 dispatched=0 verdict=PASS</code>. A real <code>action=DISPATCHED</code> has NOT been seen yet: it needs a bot-merged head older than 10 minutes (the next one).
+<code>main_watch.sh</code>'s "head has no run" warning counts only COMPLETED runs, so it also fires while the head's runs are still in progress (seen in that same run); the heal does not.
+<strong>STATUS ✅</strong> bim-ootb #4223.</p>
+<h3 id="k2-code-facts-check-ci-cis-own-fast-checks-locally">K2 — <code>code-facts check --ci</code>: CI's own fast checks, locally   ✅<a class="headerlink" href="#k2-code-facts-check-ci-cis-own-fast-checks-locally" title="Permanent link">&para;</a></h3>
+<p><strong>Build.</strong> <code>scripts/ci/fast_local.js</code> reads job <code>fast-checks</code> from <code>.github/workflows/ci.yml</code> at run time (js-yaml, installed by <code>npm ci</code>; no new dependency) and runs each step's script with <code>bash -e</code>
+under <code>nice -n 19</code>, output to <code>logs/ci_local/&lt;nn&gt;_&lt;slug&gt;.log</code>, so the local list cannot drift from CI's. Skipped by rule, each with its reason: <code>uses:</code>; a <code>run:</code> with apt-get / sudo / npm i, install, ci /
+gh pr merge / git push; an <code>if:</code> on the ref or event that is false here (an <code>if:</code> it cannot evaluate is skipped, said). Two runner conditions are reproduced: <code>CI=true</code> and an EMPTY witness-result cache
+(<code>BIM_WITNESS_CACHE</code>; found on the first real run: W-CI-TIER's <code>committed_equals_generated</code> is NOT-JUDGED on a runner and DIFFERS against a developer's cache, so the job was always red locally; <code>--own-cache</code> keeps yours).
+One guard: <code>git fetch --depth=N</code> in a step loses its depth flag (measured: in a full clone it makes the clone, and every worktree of it, shallow; the ratchet step does that fetch). Options <code>--list</code>, <code>--only</code>, <code>--from</code>.
+<code>node devtools/code-facts/code-facts.js check --ci</code> forwards to it (one implementation); <code>check</code> without the flag is unchanged; README §"The JASAD rule" point 2 says: before a push run <code>code-facts check --ci</code>.
+<strong>Witness</strong> <code>scripts/ci/tests/witness_fast_local.js</code> (python yaml + a text count as the independent readers; planted <code>exit 3</code> step; red = a tool with a frozen step list never sees it):
+<code>§CI_LOCAL_W steps_in_yml=27 steps_listed=27 same_names=Y skipped_by_rule=4+1planted planted_fail_caught=Y new_step_seen=Y if_rule=Y list_quiet=Y depth_guard=Y empty_cache=Y red=2/2 failed=0 verdict=PASS</code>.
+<strong>The real job, once, on main <code>81a22dc84</code> + the PR:</strong> <code>§CI_LOCAL steps=27 ran=23 passed=23 failed=0 skipped=4 not_selected=0 seconds=342.8 verdict=PASS</code> (slowest: ratchet gate 116 s, manifest roundtrip 82 s, table contract 69 s).
+On the runner the PR's <code>fast-checks</code> took 4 min 37 s. <strong>Found, not fixed (the lead's call):</strong> CI's step "JS syntax check" is <code>find viewer modeller -name '*.js' ! -path '*/lib/*' -exec node --check {} +</code>;
+<code>node --check a.js b.js</code> checks only the FIRST file (measured: a syntax error in the second file exits 0), so that step checks one file of 1,670 and runs in 0.1 s.
+<strong>STATUS ✅</strong> bim-ootb #4223.</p>
+<hr />
 <h2 id="owner-items-specced-so-that-a-yes-starts-the-work-nothing-is-built-before-the-answer">⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)<a class="headerlink" href="#owner-items-specced-so-that-a-yes-starts-the-work-nothing-is-built-before-the-answer" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>G1 the gate runs the impact's witnesses.</strong> Today <code>scripts/bump.js</code>'s touch gate runs the changed file's OWN witnesses, new
@@ -4251,6 +4335,7 @@ builder's to edit).</p>
   the tutorial's first episode one download. Outward-facing: needs his go and a version rule.</li>
 <li><strong>G4 one loader for the browser seat.</strong> In place of the bookmarks; touches shipped plugin files (bump + ERP parity gate).</li>
 <li><strong>G5 tutorial languages.</strong> The film builder is English only; the narration pipeline has five languages (<code>prompts/FILM_NARRATION.md</code>).</li>
+<li><strong>K3 a personal token for the auto-merge step</strong> (the clean cure of P1; only the owner can create it): a fine-grained token, this repo, contents + pull requests write, saved as a repo secret, then one line in <code>ci.yml</code> uses it instead of <code>GITHUB_TOKEN</code> for <code>gh pr merge</code>, and the heal (K1) becomes a backstop.</li>
 </ul>
 <h2 id="status-the-builder-appends-here-item-witness-line-pr-or-the-one-question">STATUS (the builder appends here: item, ✅ + witness line + PR, or ⛔ + the one question)<a class="headerlink" href="#status-the-builder-appends-here-item-witness-line-pr-or-the-one-question" title="Permanent link">&para;</a></h2>
 <ul>
@@ -4260,7 +4345,9 @@ builder's to edit).</p>
 <li><strong>Found, not mine:</strong> <code>devtools/vscode/code-facts/tests/witness_codefacts_activate.js</code> throws on main <code>241a51d3c</code> (<code>extension.js:91 tiedHere</code>, a stub document without <code>uri</code>, G13 code); not a CI check. Handed to the lane.</li>
 <li><strong>B1 ✅ <code>code-facts dict</code> honours a private output path</strong> (bim-ootb #4202, PR #4205 → main <code>db78efdb3</code>). <code>gen_code_dict.js</code> writes <code>lib/code_dict.js</code> <code>dictFile()</code> (<code>$CODE_FACTS_DICT</code>, else the shared file) or <code>--out</code>; <code>code-facts q</code> reads the same file. W-CODEFACTS-CLI: <code>§CODEFACTS_CLI_DICT_OUT env=Y out_flag=Y q_reads_it=Y (226 rows) shared_unchanged=Y</code> · <code>§CODEFACTS_CLI_DICT_OUT_RED default_path_writer_detected=Y</code> · <code>§CODEFACTS_CLI verbs=10 same=10/10 help_rows=17 pure=Y isolated=Y dict_private=Y red=3/3 verdict=PASS</code> (re-run on main <code>db78efdb3</code>). <strong>Against the spec:</strong> the red runs a default-path writer under a FAKE home (the old behaviour cannot be run without replacing the real shared file). <strong>Also in #4205:</strong> A had added the live <code>LastVerdict</code> to <code>q --json</code> rows, which broke W-CF-QUERY Q12 on main <code>c46d63a97</code> (not a CI check); the column is now added to the printed table only: on main <code>db78efdb3</code> <code>§CF_QUERY … cockpit=4/4 … verdict=PASS</code>.</li>
 <li><strong>B2 ✅ modeller + ERP writers contracts in CI</strong> (#4205). On the runner: <code>§TABLE_CONTRACT app=viewer … declared=107/107 … verdict=PASS (seconds=20)</code> · <code>app=modeller … declared=67/67 … verdict=PASS (seconds=18)</code> · <code>app=erp … declared=201/201 … verdict=PASS (seconds=17)</code> · <code>§TABLE_CONTRACT_CI apps=3 verdict=PASS</code>. Red (local): a scratch <code>modeller/zz_scratch_writer.js</code> writing <code>_px_drop</code>, <code>git add</code>ed → <code>UNDECLARED writer: modeller/zz_scratch_writer.js writes _px_drop …</code>, <code>undeclared=1 … verdict=FAIL</code>, exit 1 (removed after). <strong>Decided:</strong> ERP stays in CI: the 10 s limit of <code>tests/ci_fast_tier.json</code> is the fast tier's per-witness rule; the contract has its own step since G-4 and the viewer alone already took 20 s there; the three cost 55 s. The live sessions (RVT, the resume-prompts / CW one) were sent the one notice through the lead before the merge.</li>
-<li><strong>D1 ⛔ BLOCKED:</strong> "D1's read-only tabs and plain window names must come from the generic Ninja engine, <code>erp/ninja_stage.js</code> + <code>erp/ninja_model.js</code> (boot-loaded by the ERP page): today it names a window after its table and writes no <code>AD_Tab.IsReadOnly</code> / <code>IsInsertRecord</code> from the model (the generic grid, <code>erp/ad_gridtab.js</code>, already honours both). May that shipped engine take them from the model (bump + the ERP parity gate), or does D1 wait?" Measured: <code>ctx.dict</code> offers insert / activate only (no update of a staged row); no data path in the bundle reaches those columns without a shipped change.</li>
+<li><strong>D1 — the question was answered</strong> (owner 2026-12-20: <em>"Yes you may improve the Ninja that way. But I thought a read only is governed at AD Table level as a View?"</em>): read-only comes from <code>AD_Table.IsView</code> as in legacy (<code>GridTab.java:155</code>); built in the generic engine, its own PR (status follows).</li>
+<li><strong>C1 ✅ <code>code-facts ratchet</code> + ONE baseline file</strong> (bim-ootb #4206, PR #4207 → main <code>307bd8f6c</code>). Re-run on main: <code>§RATCHET ratchets=13 measured=11 not_measured=2 same=11 better=0 worse=0 failed=0 no_baseline=0 verdict=PASS</code> · <code>§RATCHET_W ratchets=13 measured=11 not_measured=2 same=11 better=0 worse=0 planted=2/2 red=4/4 verdict=PASS</code>. Baselines (measured on the PR tree over main <code>c46d63a97</code>): phantom 137, untied 0, parse_errors 0, undeclared 0, viewer boot eager 4,245,278 / boot fetch 6,771,145 (pointed at <code>scripts/boot_weight_baseline.json</code>: ONE baseline, the one CI's <code>boot_weight --check</code> reads), witnesses with a PROVES line 32, functions outlined 20,217, F-2 start-up bytes viewer 6,592,469 · modeller 2,136,747 · erp 6,304,373 (from <code>code-facts cost</code>, 1 %: boot_weight's own margin), F-2 heap per million vertices and §INIT time <code>manual:</code> → NOT MEASURED. <strong>Against the spec:</strong> a line also carries <code>read</code> (the regex that takes the number from the command's output) and <code>sum</code> (add every match: the three apps' <code>undeclared=</code>); a baseline with no value yet is <code>NO BASELINE</code> and the line says INCONCLUSIVE until <code>--write</code>. <strong>Limit:</strong> the F-2 cost ratchets need VS Code's TypeScript (<code>deploy_cost</code>): on a machine without it the command prints no number and the ratchet FAILS (never 0).</li>
+<li><strong>D2 ✅ <code>scripts/dev.js</code> builds the dictionary</strong> (bim-ootb #4210, PR #4211 → main <code>18fc1615c</code>). Step D2b: <code>dictFile()</code> built when missing or stale (another HEAD, or a tracked viewer / modeller / erp / common <code>.js</code> newer than it): <code>§DEV_DICT built why=missing|stale-head|stale-files ms=</code> · <code>§DEV_DICT skipped=fresh</code> · <code>--dry-run</code>: <code>would build</code>; a shared dictionary built from ANOTHER tree is never replaced (<code>skipped=another-tree</code> + the fix); <code>§DEV steps=6</code>. W-DEV-START with its own <code>$CODE_FACTS_DICT</code>: <code>DEV9-dict-built OK</code> · <code>DEV9-dict-fresh OK</code> · <code>DEV9-dict-touched OK</code> · <code>DEV9-dict-red-deleted OK</code>; DEV1 / DEV2-urls / DEV3 / DEV4 OK. <strong>Against the spec:</strong> states are <code>built</code> / <code>skipped=fresh</code> / <code>skipped=another-tree</code> (no "skipped=present": a present file is fresh or stale). <strong>Not mine, on main too:</strong> <code>DEV2-index-and-server</code> FAILS because <code>devtools/hover/gen_trace_index.js</code> refuses <code>dxf2bim_import:stair@modeller/dxf2bim_import.js:789,…:803</code> (a key at two lines): handed to the Modeller lane. Not re-run on main (owner: fewer runs at close).</li>
 <li><strong>CI note (#4201):</strong> <code>live-json-editor</code> red on the first branch run (<code>§LIVE_WAIT ready TIMEOUT ms=180008</code>, the G14 flake; no viewer file changed), green on <code>gh run rerun --failed</code>.</li>
 </ul>
 

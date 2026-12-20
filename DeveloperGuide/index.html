@@ -18,7 +18,7 @@
         <link rel="prev" href="../TeamsOverlayGuide/">
       
       
-        <link rel="next" href="../JASADCourse/">
+        <link rel="next" href="../JASADQuickStart/">
       
       
         
@@ -1810,6 +1810,8 @@
       
         
       
+        
+      
     
     
     
@@ -2389,6 +2391,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../JASADQuickStart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JASAD hands-on: the developer tools in 43 steps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -5987,6 +6017,11 @@ loaded by a deployed page.</p>
 <td><code>code-facts q @proofs-of &lt;file&gt;</code> · <code>q @proves &lt;witness&gt;</code></td>
 </tr>
 <tr>
+<td>are the numbers that may only fall still falling (phantom fields, parse errors, boot bytes …)</td>
+<td>terminal</td>
+<td><code>code-facts ratchet</code> (<code>--write</code> locks a gain in, never a loss)</td>
+</tr>
+<tr>
 <td>did I add a writer nobody declared</td>
 <td>terminal</td>
 <td><code>code-facts contract</code></td>
@@ -6040,6 +6075,7 @@ files, run <code>node scripts/gen_manifest.js --write &lt;app&gt;</code>, and ke
 <code>capex/index.html</code> from <code>erp/modules.json</code>, the same way. A bump of a file they load raises them too; a code in a file no service worker serves (these three) does not
 raise any <code>CACHE_VERSION</code>. <code>archive/gallery.html</code> is frozen: counted, never written, never bumped. <code>bump.js</code> no longer edits a page that no list names: CI (W-MANIFEST-ROUNDTRIP, C22)
 fails on any file with a <code>?v=</code> that is in no list and not frozen, and names the command that adopts it: <code>node scripts/gen_manifest.js --adopt &lt;app&gt; &lt;file&gt;</code>.</p>
+<p><strong>Before every push:</strong> <code>node devtools/code-facts/code-facts.js check --ci</code> runs CI's own fast checks (the steps of the <code>fast-checks</code> job, read from <code>.github/workflows/ci.yml</code>, so the list cannot drift; the browser job cannot be run locally). It takes about 6 minutes under <code>nice</code>; each step's output is in <code>logs/ci_local/</code>, <code>--list</code> shows the steps and what it skips, and the last line is <code>§CI_LOCAL … verdict=PASS</code>.</p>
 <h3 id="52-adding-a-new-browser-file">5.2 Adding a new browser file<a class="headerlink" href="#52-adding-a-new-browser-file" title="Permanent link">&para;</a></h3>
 <p><strong>On a page outside the three apps:</strong> <code>index.html</code> and <code>capex/index.html</code> are in a list now (§5.1), so a new tag there goes in that list's <code>order</code> exactly as below
 (<code>viewer</code> for <code>index.html</code>, <code>erp</code> for <code>capex/index.html</code>). A NEW page outside the apps that loads a file with <code>?v=</code> is first adopted into one list:
