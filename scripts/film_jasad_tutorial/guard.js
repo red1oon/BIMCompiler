@@ -8,7 +8,7 @@ const vshots = {}; Cm.rd('shots_vsc.log').split('\n').forEach(l => { const m = /
 const nrows = f => (/^(\d+) row\(s\)/.exec(last(rd(f), /^\d+ row\(s\)/)) || [])[1];
 const RAW = ep.resolvers({ rd, last, nrows, vshots, shared: () => Cm.readJson('shared.json', Cm.SHARED) });
 const NUMW = /\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\b/gi;
-const ALLOWED = /\b(one step|one tile|one table|one command|one place|one line|This one|And one that|pick one|First|Second|Third|One dot|one dot|One command|One row|One place|Nothing is run)\b/gi;   // counting words that are not measurements
+const ALLOWED = /\b(F12|one step|one tile|one table|one command|one place|one line|This one|And one that|pick one|First|Second|Third|One dot|one dot|One command|One row|One place|Nothing is run)\b/gi;   // counting words that are not measurements
 function judge(beats, sayLine) {
   let bad = 0, n = 0;
   for (const b of beats) {
