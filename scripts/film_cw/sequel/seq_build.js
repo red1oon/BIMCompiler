@@ -7,7 +7,7 @@
 // THE ISSUE it proves or disproves: does the chain resource price -> standard cost -> recipe (BOM) -> Rollup BOM Cost give each recipe item the unit
 //   cost computed by hand from the same data (§12.5 hand values), with no number typed in?
 // Usage: node seq_build.js <out.db> [--break=noLeafCost|oneRun]      (OOTB=<bim-ootb checkout>, default ~/bim-ootb)
-//        node seq_build.js <out.db> --plan [--break=noPlan|oneRig|no4D]            §14.4: S13 the job PLANNED (material plan + capacity plan) instead of S12's one order; Witness: W-CW-SEQ-MRP
+//        node seq_build.js <out.db> --plan [--break=noPlan|oneRig|no4D|noPanels]            §14.4: S13 the job PLANNED (material plan + capacity plan) instead of S12's one order; Witness: W-CW-SEQ-MRP
 'use strict';
 const fs = require('fs'), path = require('path');
 const OOTB = process.env.OOTB || path.join(process.env.HOME, 'bim-ootb'), ERP = path.join(OOTB, 'erp');
@@ -390,6 +390,12 @@ const RIGS_PLAN = DATA.conventions.planning.pile_rigs_plan, RIGS = PLAN && BREAK
     if (PLAN) {
     // ── S13 the job PLANNED (§14.4): the planner replaces the one Make-to-Order order by a weekly driving programme; Calculate Material Plan + Calculate Capacity Plan do the rest.
     //    Every quantity below the 53 driving orders is written by the two processes; the conventions (week, lead times, horizon) are DATA.conventions.planning (YELLOW). ──
+    // §14.13 (owner 2026-12-20: "show values on actual ERP panel rather than mockup.. may need to adjust AD. Put together into migration script"): the installation's AD adjustments,
+    //   one SQL script (cw_plan_panels.sql), applied here statement by statement. Witness: the `panels` checks of W-CW-SEQ below.
+    const PANELS = { run: 0, failed: 0, errs: [] };
+    if (BREAK !== 'noPanels') fs.readFileSync(path.join(__dirname, 'cw_plan_panels.sql'), 'utf8').split(/;\s*\n/).forEach((st) => { st = st.replace(/^\s*--[^\n]*\n?/gm, '').trim(); if (!st) return;
+      try { db.run(st); PANELS.run++; } catch (e) { PANELS.failed++; PANELS.errs.push(String(e.message).slice(0, 120)); } });
+    say('§CW-SEQ-PANELS migration cw_plan_panels.sql statements run=' + PANELS.run + ' failed=' + PANELS.failed + (PANELS.errs.length ? ' ' + JSON.stringify(PANELS.errs.slice(0, 3)) : '') + ' break=' + (BREAK || 'none'));
     const P = C.planning, n = Number(MO.qtyordered), perWeek = PER_DAY * P.driving_days_per_week, weeks = Math.ceil(n / perWeek);
     const dAdd = (d, x) => new Date(Date.parse(String(d).slice(0, 10) + 'T00:00:00Z') + x * 86400000).toISOString().slice(0, 10), d10 = (v) => (v == null ? null : String(v).slice(0, 10));
     const promise = d10(ORD.datepromised), lastSat = dAdd(promise, -((new Date(promise + 'T00:00:00Z').getUTCDay() + 1) % 7));   // the Saturday on or before the order's promise
@@ -491,7 +497,7 @@ const RIGS_PLAN = DATA.conventions.planning.pile_rigs_plan, RIGS = PLAN && BREAK
     say('§CW-SEQ-S13 d driving week 1 ' + JSON.stringify(d2[0] && [d2[0].no, d2[0].q, d2[0].ds, d2[0].df]) + ' week ' + weeks + ' ' + JSON.stringify(d2[weeks - 1] && [d2[weeks - 1].no, d2[weeks - 1].q, d2[weeks - 1].ds, d2[weeks - 1].df]));
     ['PILE-PC-350', 'CON-124', 'REB-60'].forEach((c) => { const x = PL1[c][0]; if (x) say('§CW-SEQ-S13 d after capacity plan ' + c + ' first order ' + x.no + ' qty=' + x.q + ' ' + x.ds + ' .. ' + x.df + ' (planned due ' + d10(PL0[c][0].p) + ')'); });
     const LOW = k.q('SELECT value v, lowlevel l FROM m_product WHERE ad_client_id=? AND value IN (?,?,?,?,?,?,?,?) ORDER BY lowlevel, value', [CL, 'CW-GT-01', 'PILE-PC-350', 'CON-124', 'REB-60', 'MAT-CEMENT', 'MAT-SAND', 'MAT-CHIPS', 'MAT-ROD']).map((x) => [x.v, Number(x.l)]);
-    S13 = { S14, promise, WFW, WF, award: d10(ORD.dateordered), NOTEREF, LOW, QW, VO, moAfter, mrpLeft, coBad, DRV1, DRV2: d2, PL0, PL1, REQ, NOTES, LOAD, crp1, crp2, mrpRun, LEAD, MATS, weeks, perWeek, n, lastSat, d10, dAdd };
+    S13 = { PANELS, S14, promise, WFW, WF, award: d10(ORD.dateordered), NOTEREF, LOW, QW, VO, moAfter, mrpLeft, coBad, DRV1, DRV2: d2, PL0, PL1, REQ, NOTES, LOAD, crp1, crp2, mrpRun, LEAD, MATS, weeks, perWeek, n, lastSat, d10, dAdd };
     } else {
     const MOCAST = makeMO('PILE-PC-350', reqOf(MO.pp_order_id, 'PILE-PC-350'), MO);
     const MOCON = makeMO('CON-124', reqOf(MOCAST.pp_order_id, 'CON-124'), MOCAST);
@@ -725,6 +731,23 @@ const RIGS_PLAN = DATA.conventions.planning.pile_rigs_plan, RIGS = PLAN && BREAK
         const mOk = Z.prices.every((p) => { const m = Z.RP.materials[p[0]]; return m && near(m.rate, p[1], 1e-9) && m.lead_days === p[2]; }) && Object.keys(Z.RP.materials).length === Z.prices.length;
         const lOk = Z.crewRates.every((c) => { const l = Z.RP.labor[c[0]]; return l && near(l.rate_per_day, c[1], 0.00006); }) && Object.keys(Z.RP.labor).length === Z.crewRates.length;
         chk('4d-rates', mOk && lOk && Z.RP.meta.currency === 'BDT', 'currency=' + Z.RP.meta.currency + ' materials=' + JSON.stringify(Object.keys(Z.RP.materials).map((v) => [v, Z.RP.materials[v].rate])) + ' / ' + JSON.stringify(Z.prices.map((p) => [p[0], p[1]])) + ' crews=' + JSON.stringify(Object.keys(Z.RP.labor).map((v) => [v, Z.RP.labor[v].rate_per_day])) + ' / ' + JSON.stringify(Z.crewRates));
+      }
+      // W-CW-SEQ panels (§14.13). THE ISSUE: do the ERP's own panels now carry the planner's values - the same numbers the master schedule gives - from the dictionary alone?
+      //   The computed columns are judged by running THEIR OWN stored SQL (AD_Column.ColumnSQL), not a copy of it.
+      const colSql = (id) => (k.one('SELECT columnsql s FROM ad_column WHERE ad_column_id=?', [id]) || {}).s;
+      const pcSql = colSql(9560001), mtSql = colSql(9560002);
+      if (!pcSql || !mtSql) chk('panels', false, 'the migration\'s computed columns are not in the dictionary (statements run=' + X.PANELS.run + ' failed=' + X.PANELS.failed + ')');
+      else {
+        const pc = k.q("SELECT documentno n, " + pcSql + " c FROM pp_order WHERE ad_client_id=? AND docstatus NOT IN ('VO','CL')", [CL]), pcSum = rd(sum(pc.map((r) => Number(r.c) || 0)), 2);
+        const msCost = {}; (X.S14 ? X.S14.MS.taskCosts : []).forEach((c) => { if (c.source === 'routing') msCost[c.taskId] = c.cost; });
+        const pcBad = pc.filter((r) => !near(Number(r.c) || 0, msCost['MO:' + r.n] || 0, 0.006));
+        chk('panels-planned-cost', X.PANELS.failed === 0 && pc.length === 4 * X.weeks && pcBad.length === 0 && pcSum > 0, 'Manufacturing Order "Planned Cost" (computed column): ' + (pc.length - pcBad.length) + '/' + pc.length + ' orders = the master schedule\'s cost; total ' + pcSum + (pcBad[0] ? ' first off=' + JSON.stringify([pcBad[0].n, pcBad[0].c, msCost['MO:' + pcBad[0].n]]) : ''));
+        const mt = k.q('SELECT ' + mtSql + ' m, count(*) n FROM m_requisition WHERE ad_client_id=? GROUP BY 1 ORDER BY 1', [CL]);
+        chk('panels-material', mt.length === 4 && mt.every((r) => Number(r.n) === X.weeks && r.m), 'Requisition "Material" (computed column): ' + JSON.stringify(mt.map((r) => [r.m, r.n])));
+        const grid = (tab) => k.q("SELECT c.columnname c FROM ad_field f JOIN ad_column c ON c.ad_column_id=f.ad_column_id WHERE f.ad_tab_id=? AND f.isdisplayedgrid='Y' AND f.isactive='Y' ORDER BY f.seqnogrid, f.ad_field_id", [tab]).map((r) => r.c);
+        const g1 = grid(53054).slice(0, 9), g2 = grid(641).slice(0, 5), ob = k.q('SELECT ad_tab_id t, orderbyclause o FROM ad_tab WHERE ad_tab_id IN (53054, 641) ORDER BY 1');
+        chk('panels-grid', JSON.stringify(g1) === JSON.stringify(['DocumentNo', 'M_Product_ID', 'QtyEntered', 'DateStartSchedule', 'DateFinishSchedule', 'DatePromised', 'AD_Workflow_ID', 'DocStatus', 'CW_PlannedCost']) && JSON.stringify(g2) === JSON.stringify(['DocumentNo', 'CW_Material', 'DateRequired', 'TotalLines', 'DocStatus']) && ob.every((r) => /Date/.test(String(r.o))),
+          'Manufacturing Order grid starts ' + JSON.stringify(g1) + ' · Requisition grid starts ' + JSON.stringify(g2) + ' · order by ' + JSON.stringify(ob.map((r) => r.o)));
       }
       say('§CW-SEQ-S13 FINDING low levels follow the order the BOMs were typed in (no cascade): with the works-order BOMs entered bottom-up the materials sat on level 2 beside concrete and rebar and the plan wrote 0 requisitions (LG26, kernel = legacy; entered top-down here)');
     }

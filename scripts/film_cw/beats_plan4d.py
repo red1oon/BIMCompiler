@@ -38,7 +38,9 @@ def resolve_facts():
     g('planned', 'take', r'§SEQ_FACT p2 mrp planned_orders=(\d+)')
     g('reqs', 'take', r'§SEQ_FACT p2 mrp planned_orders=\d+ requisitions=(\d+)')
     g('crp', 'take', r'§SEQ_FACT p2c crp orders=\d+ processed=(\d+)')
-    g('award', 'take', r'§SEQ_FACT p4 .*? award=([\d-]+)', 'text')
+    g('award', 'take', r'§SEQ_FACT p0 order=\d+ ordered=([\d-]+)', 'text')
+    g('promised', 'take', r'§SEQ_FACT p0 order=\d+ ordered=[\d-]+ promised=([\d-]+)', 'text')
+    g('order_no', 'take', r'§SEQ_FACT p0 order=(\d+)')
     g('rod_by', 'take', r'§SEQ_FACT p4 .*?\["MAT-ROD",\d+,"([\d-]+)"', 'text')
     g('cem_by', 'take', r'§SEQ_FACT p4 .*?\["MAT-CEMENT",\d+,"([\d-]+)"', 'text')
     g('tasks', 'take', r'§SEQ_FACT p6 page tasks=(\d+)')
@@ -86,10 +88,13 @@ ITEMS = [
  ("png", "idea", dict(dur=5.0, png=CARDS + '/idea.png', lead=0.8, src="cards_plan4d.py idea (no number)",
    short="F: The job is won. Who works out when everything happens? | M: Two processes. Watch one run plan the year.",
    detail="F: The job is won. Who works out when each crew works, and when each lorry is ordered? | M: Two processes of the ERP. Watch one run plan the whole year.")),
- ("card", "ch1", dict(dur=3.6, kicker="1", l1="The weekly", l2="programme", line="")),
- ("sub", "weekly", dict(src=TAKE, ranges=rng('p1_weekly'), src_note="§SEQ_BEAT p1_weekly; §SEQ_FACT p1",
-   short="F: Where does the planner start? | M: With the driving. {fact:weeks} weekly orders, {fact:week_qty} piles a week.",
-   detail="F: Where does the planner start? | M: With the driving. {fact:weeks} weekly orders, {fact:week_qty} piles a week. The first week carries the day to mobilise. The others, driving only.")),
+ ("card", "ch1", dict(dur=3.6, kicker="1", l1="The award and", l2="the weekly programme", line="")),
+ ("sub", "award", dict(src=TAKE, ranges=rng('p0_award'), src_note="§SEQ_BEAT p0_award; §SEQ_FACT p0",
+   short="F: Where does it start? | M: With the order. {fact:piles} driven piles, promised on its panel.",
+   detail="F: Where does it start? | M: With the order, on its own panel. {fact:piles} driven piles, the day it was awarded, and the day it is promised.")),
+ ("sub", "weekly", dict(src=TAKE, ranges=rng('p1_weekly'), src_note="§SEQ_FACT p1",
+   short="M: The planner sets the driving: {fact:weeks} weekly orders, {fact:week_qty} piles a week.",
+   detail="M: The planner sets the driving. {fact:weeks} weekly orders, {fact:week_qty} piles a week. The first week carries the day to mobilise. The others, driving only.")),
  ("card", "ch2", dict(dur=3.6, kicker="2", l1="One run", l2="plans the year", line="")),
  ("sub", "mrp", dict(src=TAKE, ranges=rng('p2_mrp', 9.5), src_note="§SEQ_FACT p2 (the result text on screen)",
    short="F: And everything under the driving? | M: Calculate Material Plan. {fact:planned} works orders, {fact:reqs} purchase requests.",
@@ -97,16 +102,13 @@ ITEMS = [
  ("sub", "crp", dict(src=TAKE, ranges=rng('p2_crp', 7.0), src_note="§SEQ_FACT p2c",
    short="M: Then Calculate Capacity Plan dates each one on its crew.",
    detail="M: Then Calculate Capacity Plan puts each order on its crew's calendar, backward from the promise date.")),
- ("sub", "planned", dict(src=TAKE, ranges=rng('p3_planned'), src_note="§SEQ_FACT p3",
-   short="M: Casting, concrete, rods: one order a week each.",
-   detail="M: Casting, concrete, rods: one order a week each, due the day the next crew starts.")),
- ("sub", "buying", dict(src=TAKE, ranges=rng('p4_buying'), src_note="§SEQ_FACT p4",
-   short="F: And the buying? | M: Each material is ordered its lead time ahead.",
-   detail="F: And the buying? | M: One request a week for each material, dated its lead time ahead. The rod, {fact:rod_lead} days.")),
- ("card", "ch3", dict(dur=3.6, kicker="3", l1="Does it fit", l2="after the award?", line="")),
- ("png", "start", dict(dur=7.0, png=CARDS + '/start.png', lead=0.8, src="cards_plan4d.py start: §SEQ_FACT p4 + p6, build_13rigs.log",
-   short="F: Can it all start after the award? | M: With {fact:rigs} rigs, yes. With {fact:rigs13}, the rod was wanted before the job was won.",
-   detail="F: Can it all start after the award? | M: With {fact:rigs} rigs, yes. The first rod is ordered {fact:gap_days} days after it. With {fact:rigs13} rigs, the rod was wanted {fact:d13} days before the job was won. So the plan takes the smallest count that fits.")),
+ ("sub", "planned", dict(src=TAKE, ranges=rng('p3_planned'), src_note="§SEQ_FACT p3; §SEQ_ROWS p3_planned",
+   short="M: On the order panel: every start, every finish, and the crew cost of each order.",
+   detail="M: On the order panel now: casting, concrete, rods, one order a week each. Every start, every finish, and the crew cost of each order.")),
+ ("card", "ch3", dict(dur=3.6, kicker="3", l1="Bought", l2="in time", line="")),
+ ("sub", "buying", dict(src=TAKE, ranges=rng('p4_buying'), src_note="§SEQ_FACT p4; §SEQ_ROWS p4_buying",
+   short="F: And the buying? | M: One request a week for each material. The first rod, {fact:gap_days} days after the award.",
+   detail="F: And the buying? | M: One request a week for each material, dated its lead time ahead. The rod needs {fact:rod_lead} days. With {fact:rigs} rigs, the first is ordered {fact:gap_days} days after the award.")),
  ("card", "ch4", dict(dur=3.6, kicker="4", l1="The plan,", l2="on one page", line="")),
  ("sub", "home", dict(src=TAKE, ranges=rng('p5_home', 9.0), src_note="§SEQ_FACT p5",
    short="F: Can I see the whole plan? | M: One button on the home page. Pick the site.",
@@ -123,11 +125,8 @@ ITEMS = [
  ("sub", "curve", dict(src=TAKE, ranges=rng('p6_curve', 5.0), src_note="§PLAN_VIEW curve (sums to the total)",
    short="M: And when it is spent, week by week.",
    detail="M: And when it is spent, week by week.")),
- ("png", "cost_card", dict(dur=6.5, png=CARDS + '/cost.png', lead=0.8, src="cards_plan4d.py cost: §CW-SEQ-S14 FINDING",
-   short="F: Is that the tender price? | M: About {fact:over_pct} per cent more. The plan buys the rod lost in cutting.",
-   detail="F: Is that the tender price? | M: About {fact:over_pct} per cent more. The plan buys the rod lost in cutting, and pays its crews whole days. The priced rate carried neither.")),
  ("png", "limits", dict(dur=6.0, png=CARDS + '/limits.png', lead=0.8, src="cards_plan4d.py limits (no number)",
-   short="F: Where is the model? | M: Not behind this plan yet. Map the bill to the model, and the same tasks play in 3D.",
+   short="F: Where is the model? | M: Not behind this plan yet. Map the bill to the model, and the same tasks play on it.",
    detail="F: And where is the model? | M: Not behind this plan yet. Map each line of the bill to its model elements, and the same tasks play on the model.")),
  ("png", "chain", dict(dur=7.0, png=CARDS + '/chain.png', lead=0.8, src="cards_plan4d.py chain: every value a fact",
    short="M: A data-first chain, planned. No date typed below the weekly orders.",

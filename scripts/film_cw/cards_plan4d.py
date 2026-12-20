@@ -1,11 +1,9 @@
 # ⚠ DO NOT REMOVE — Civil Works PLAN film cards (spec prompts/FILM_CIVILWORKS_ERP_LIBERO.md §14.12; layout PLAYBOOK C: dark #0f172a, sky labels, heading >= 95 px from the top,
 #   bottom 230 px EMPTY for captions - witnessed below). Every number and date on a card is read from <builddir>/facts.json (build_cw.py facts); none is typed here.
 #   idea   : the question card (the planning chain as plain boxes, no numbers)
-#   start  : does the plan fit after the award? the first date of each step, and why the rig count is what it is
-#   cost   : the plan's cost against the bill's line, and what the difference is
 #   limits : what the page does not have yet (no model behind the plan), said plainly
 #   chain  : the data-first chain with the film's own numbers (owner directive 2026-12-19: the card before the closing card affirms it)
-# usage: python3 cards_plan4d.py <builddir>   -> <builddir>/cards/{idea,start,cost,limits,chain}.png ; READ the §CARDS_PLAN lines.
+# usage: python3 cards_plan4d.py <builddir>   -> <builddir>/cards/{idea,limits,chain}.png ; READ the §CARDS_PLAN lines.
 import sys, os, json
 from PIL import Image, ImageDraw, ImageFont
 B = sys.argv[1]; OUT = os.path.join(B, 'cards'); os.makedirs(OUT, exist_ok=True)
@@ -37,24 +35,7 @@ STEPS = ['The order\n(the award)', 'Weekly\ndriving orders', 'Material\nplan', '
 im, d = new('The job is won: who works out when everything happens?')
 y = chain(d, [(s, None) for s in STEPS], 250, False)
 ctext(d, W / 2, y + 10, 'Each step is a document or a process of the ERP; each reads the one before it.', font(34), DIM); save(im, 'idea')
-# start: the first date of every step, after the award
-im, d = new('Does the plan fit after the award?')
-rows = [('Order awarded', F['award'], OFF), ('Rod ordered by', F['rod_by'], CORAL), ('Cement ordered by', F['cem_by'], OFF), ('Rod cut, concrete batched from', F['make_from'], OFF),
-        ('Piles cast from', F['cast_from'], OFF), ('Driving starts', F['drive_from'], OFF), ('Last week ends', F['last_end'], OFF)]
-y = 200
-for lab, val, col in rows:
-    d.text((330, y), lab, font=font(38), fill=DIM); d.text((1180, y), val, font=font(40, True), fill=col); y += 62
-d.text((330, y + 16), 'With ' + n('rigs') + ' rigs the first rod is ordered ' + n('gap_days') + ' days after the award.', font=font(36, True), fill=SKY)
-d.text((330, y + 70), 'With ' + n('rigs13') + ' rigs it had to be ordered ' + n('d13') + ' days before the award: ' + n('rigs') + ' is the smallest count that fits.', font=font(30), fill=OFF)
-d.text((330, y + 114), 'The promise date is kept. Rig count, lead times and the six-day week are stated planning rules you can switch.', font=font(28), fill=DIM); save(im, 'start')
-# cost: the plan against the bill's line
-im, d = new('The plan\'s cost against the bill')
-for x, head, val, col in ((560, 'The bill\'s line (' + n('piles') + ' driven piles)', tk('boq_line'), OFF), (1360, 'The plan, task by task', tk('total'), CORAL)):
-    ctext(d, x, 250, head, font(34), DIM); ctext(d, x, 310, val, font(64, True), col)
-ctext(d, W / 2, 460, 'The plan is ' + tk('over') + ' more  (' + F['over_pct_x'] + ' %)', font(46, True), SKY)
-ctext(d, W / 2, 550, tk('waste') + '  rod bought for the ' + n('scrap_pct') + ' % lost in cutting (the rolled-up rate does not carry it)', font(32), OFF)
-ctext(d, W / 2, 604, tk('crewpart') + '  crews paid whole days, the day to mobilise, rounding', font(32), OFF)
-ctext(d, W / 2, 690, 'Each task carries its own cost: a works order its crew days, a purchase its quantity and price. Nothing is counted twice.', font(28), DIM); save(im, 'cost')
+# (the dates and the costs are shown on the ERP's own panels and on the 4D/5D page, not on cards: owner 2026-12-20, prompts §14.13)
 # limits
 im, d = new('What this page does not have yet')
 y = 240

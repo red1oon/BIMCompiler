@@ -66,10 +66,18 @@ module.exports = async function beats(K) {
     await hclick('[data-proc-run]'); for (let i = 0; i < 480; i++) { const t = await page.evaluate(() => { const d = document.querySelector('.idmp-procresult .msg'); return d && d.offsetParent ? { t: d.innerText.replace(/\s+/g, ' ').trim(), br: d.querySelectorAll('br').length, raw: /<br/i.test(d.textContent) } : null; });
       if (t && t.t) { await hold(2600); say('§SEQ_RESULT lines=' + (t.br + 1) + ' literal_br=' + t.raw + ' "' + t.t.slice(0, 200) + '"'); return t.t; } await page.waitForTimeout(500); } return ''; };
 
+  // ── P0 the award: the Project Order on its own panel (the date it was ordered, the date promised) ──
+  beat('p0_award');
+  if (await win(129, 'Sales Order')) {
+    await toGrid(); await hold(2400); await cols('p0_award', ['Date Ordered']); await shot('p0_award');
+    const O = await one("SELECT o.documentno n, o.dateordered d, o.datepromised p, o.docstatus s, (SELECT SUM(l.qtyordered) FROM c_orderline l JOIN m_product m ON m.m_product_id=l.m_product_id WHERE l.c_order_id=o.c_order_id AND m.value='CW-GT-01') q FROM c_order o WHERE o.ad_client_id=" + CL + " AND o.issotrx='Y' ORDER BY o.c_order_id LIMIT 1");
+    (O ? FACT : NO)('p0', O ? 'order=' + O.n + ' ordered=' + String(O.d).slice(0, 10) + ' promised=' + String(O.p).slice(0, 10) + ' status=' + O.s + ' piles=' + O.q + ' grid_rows=' + (await visRows()).length : 'no sales order');
+  } else NO('p0', 'Sales Order not opened');
+
   // ── P1 the weekly driving programme: the planner's own works orders (completed), one a week ──
   beat('p1_weekly');
   if (await win(53055, 'Manufacturing Order')) {
-    await toGrid(); await hold(2600); await cols('p1_weekly', ['Quantity']); await shot('p1_weekly');
+    await toGrid(); await hold(2600); const h1 = await cols('p1_weekly', ['Date Start Schedule']); await shot('p1_weekly');
     const W = await sql("SELECT o.documentno n, o.qtyordered q, o.datestartschedule ds, o.datepromised p, w.value wf FROM pp_order o JOIN m_product m ON m.m_product_id=o.m_product_id JOIN ad_workflow w ON w.ad_workflow_id=o.ad_workflow_id WHERE o.ad_client_id=" + CL + " AND m.value='CW-GT-01' AND o.docstatus='CO' ORDER BY o.datepromised");
     (W.length ? FACT : NO)('p1', 'weekly_orders=' + W.length + ' total=' + W.reduce((a, r) => a + Number(r.q), 0) + ' week_qty=' + (W[1] && W[1].q) + ' last_qty=' + W[W.length - 1].q + ' first_promised=' + String(W[0].p).slice(0, 10) + ' last_promised=' + String(W[W.length - 1].p).slice(0, 10) +
       ' routings=' + JSON.stringify([W[0].wf, W[1] && W[1].wf]) + ' grid_rows=' + (await visRows()).length);
@@ -96,7 +104,8 @@ module.exports = async function beats(K) {
   // ── P3 what the run wrote: planned works orders (Drafted) for casting, concrete, rebar ──
   beat('p3_planned');
   if (await win(53055, 'Manufacturing Order')) {
-    await toGrid(); await hold(2600); await cols('p3_planned', ['Quantity']); await shot('p3_planned');
+    await toGrid(); await hold(2600); const h3 = await cols('p3_planned', ['Planned Cost']); await shot('p3_planned');
+    const top3 = (await visRows()).slice(0, 3).map((r) => r.t.slice(0, 150)); say('§SEQ_ROWS p3_planned planned_cost_column=' + !!h3 + ' top=' + JSON.stringify(top3));
     const P = await sql("SELECT m.value v, COUNT(*) n, MIN(o.datestartschedule) s, SUM(o.qtyordered) q FROM pp_order o JOIN m_product m ON m.m_product_id=o.m_product_id WHERE o.ad_client_id=" + CL + " AND o.docstatus='DR' GROUP BY m.value ORDER BY m.value");
     (P.length === 3 ? FACT : NO)('p3', 'planned=' + JSON.stringify(P.map((r) => [r.v, r.n, String(r.s).slice(0, 19), Math.round(Number(r.q) * 1000) / 1000])) + ' grid_rows=' + (await visRows()).length);
   } else NO('p3', 'Manufacturing Order not opened');
@@ -104,7 +113,8 @@ module.exports = async function beats(K) {
   // ── P4 the buying: one requisition a week for each material, dated by its lead time ──
   beat('p4_buying');
   if (await win(463, 'Requisition')) {
-    await toGrid(); await hold(2600); await cols('p4_buying', ['Date Required']); await shot('p4_buying');
+    await toGrid(); await hold(2600); const h4 = await cols('p4_buying', ['Date Required']); await shot('p4_buying');
+    const top4 = (await visRows()).slice(0, 3).map((r) => r.t.slice(0, 150)); say('§SEQ_ROWS p4_buying material_column=' + (await page.$$eval('.idmp-grid thead th', (e) => e.some((x) => x.offsetParent && x.textContent.trim() === 'Material'))) + ' top=' + JSON.stringify(top4));
     const R = await sql("SELECT m.value v, COUNT(*) n, MIN(r.daterequired) d, SUM(l.qty) q FROM m_requisition r JOIN m_requisitionline l ON l.m_requisition_id=r.m_requisition_id JOIN m_product m ON m.m_product_id=l.m_product_id WHERE r.ad_client_id=" + CL + " GROUP BY m.value ORDER BY m.value");
     const A = await one("SELECT dateordered d FROM c_order WHERE ad_client_id=" + CL + " AND issotrx='Y' ORDER BY c_order_id LIMIT 1");
     (R.length === 4 ? FACT : NO)('p4', 'requisitions=' + R.reduce((a, r) => a + Number(r.n), 0) + ' by_material=' + JSON.stringify(R.map((r) => [r.v, r.n, String(r.d).slice(0, 10), Math.round(Number(r.q) * 100) / 100])) + ' award=' + String(A && A.d).slice(0, 10) + ' grid_rows=' + (await visRows()).length);
