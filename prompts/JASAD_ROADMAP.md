@@ -27,6 +27,7 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | H3 | Course lesson 3 "Change the code and put it back" | 5 Community | READY | H1; B1 for one row |
 | H4 | `code-facts drill`: the tool sets a new exercise each day | 5 Community | READY | nothing |
 | H5 | Course lesson 4 "Start something new" | 5 Community | WAITS | E1 |
+| H6 | The course as a BOOK: a student exercise guide, a picture beside every step, printable PDF | 5 Community | READY (binding on H1 to H3) | H1 |
 | ⛔ G1 | The commit gate RUNS the impact's witnesses | 2 Trust | OWNER | "May the bump gate run the witnesses of files that read what a changed file writes, within the 10-minute budget?" |
 | ⛔ G2 | A declaration GENERATES the access code that runs | 3 Write | OWNER | "May a row in the dictionary generate code a user's browser runs (today it only checks)?" |
 | ⛔ G3 | The add-on as a released install file | 5 Community | OWNER | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
@@ -250,7 +251,7 @@ learner types the command from memory and writes an answer down, THEN opens the 
 **The seed.** `scripts/jasad_course/seed_lesson1.txt` (in this PR's tree: the lesson set the session wrote and ran by hand on bim-ootb
 `241a51d3c`; the owner has it as his local sheet). Its 12 exercises are lesson 1's starting rows; re-run every one, trust none.
 
-**Order: H1 → H2 → H3 → H4. H5 waits on E1.** One BIMCompiler PR for H1 + H2 + H3; H4 is one bim-ootb PR + one BIMCompiler PR.
+**Order: H1 → H2 → H3, all in the form H6 sets (read H6 before H1) → H4. H5 waits on E1.** One BIMCompiler PR for H1 + H2 + H3; H4 is one bim-ootb PR + one BIMCompiler PR.
 All RULES FOR THE BUILDER above bind. The course builder writes its status under "STATUS — H" at the end of this section, nowhere else.
 
 ### Decided (session, under the owner's standing line; do not re-open)
@@ -346,6 +347,110 @@ page's daily drill block names the verb (a one-row edit of `exercises.json`, reg
 ### H5 — Lesson 4 "Start something new"   (WAITS on E1 `code-facts new`; not READY)
 When E1 is on bim-ootb main: 4 to 6 rows (`new writer`, `new field`, `new witness`, `new question`; a dry run, then `--write`, then the
 contract passing, then UNDO). Same table, same generator, same witness. Until then the page ends with one line saying it is coming.
+
+### H6 — THE COURSE BOOK: a student exercise guide, printable   (READY; binding on H1 to H3 where it differs; owner 2026-12-20)
+
+**Owner, 2026-12-20:** *"Designed into a well formatted course book same same as CapexUAT guide format but more IBM or highly
+professional style of workshop exercise written … Each page is clear, screenshots to one side throughout. Steps one side, notes out
+of the way. Outcome explained and learning path strategy for the attendee. It's luxurious with pages, no ambiguous skipping of steps."*
+**The name of the form.** A *student exercise guide* (a hands-on lab workbook), as IBM and Red Hat training courses hand to an attendee:
+units, each with objectives; exercises as numbered single-action steps with the expected result; checkpoints; an answer key at the
+back. (SCORM is a different thing: a packaging standard for a learning-management system. Not built; a later owner question.)
+**The model to copy for the mechanics:** `docs/CapexUATGuide.md` (read its `<style>` block, `.uat-cover`, `.uat-revhist`, `.uat-toc`,
+`.uat-sheet`, `.uat-keep`) and `prompts/DOCS_DEPLOY_GUARD.md` §"Printable guides" (all its SPEC blocks). A docs page that carries
+`window.print()` gets ONE PDF made at publish by `scripts/safe_gh_deploy.sh` step 2b and checked by `scripts/guide/print_check.js`
+(W-GUIDE-PRINT, P1 to P12). The course book is such a page: `docs/JASADCourse.md` → `/JASADCourse/` and `/JASADCourse.pdf`.
+It is GENERATED (H1): the style block and every fixed paragraph live in `scripts/jasad_course/book_template.md` + `exercises.json`;
+nobody edits `docs/JASADCourse.md` by hand.
+
+#### The row shape (replaces H1's single `how`)
+Per **unit** (`units[]`): `id`, `title`, `objectives[]` ("After this unit you can …", 3 to 5, each a thing the attendee can DO),
+`minutes`, `needs[]`, `path_note` (where the unit sits on the learning path).
+Per **exercise**: `id`, `unit`, `title`, `why` (one paragraph: the working situation in which you need this), `outcome` (what you
+will have or know at the end, one sentence), `minutes`, `steps[]`, `checkpoint` (what must be true now), `review[]` (`q`, `a`: 1 to 3
+recall questions; the answers go to Appendix A), `trouble[]` (`symptom`, `cause`, `fix`), `undo` (change exercises).
+Per **step**: `do` (ONE action, in words, imperative), `type` (the exact text typed, if any), `expect` (what appears; for a count,
+"about N" by Decided 3), `shot` (picture id), `mark` (the text on the picture to box, optional), `note` (optional side note),
+`check` (`kind`, `value`, `tolerance`, as H1).
+**No skipped step (the owner's rule), made checkable:** every exercise's FIRST step states where you are (which window, which
+folder); opening a terminal, changing folder, opening a file, placing the cursor, pressing Enter after a command are each a step or a
+lettered sub-step; a step holds exactly one `type` or one click. A `do` with " and then " / " then " in it is split.
+
+#### The book, front to back
+1. **Cover** (`.uat-cover`, alone on page 1): title "JASAD course: student exercise guide", document control table (document,
+   purpose, audience, revision = date + letter, status, prepared by, the latest copy: page + PDF, the bim-ootb commit every answer
+   was measured on), Download / Print buttons as the UAT guide has them.
+2. **Revision history** (`.uat-revhist`) and **Contents** (`.uat-toc`), each as the UAT guide does it.
+3. **About this course:** who it is for (a developer who knows tables and business logic and is new to this JavaScript; no AI
+   needed) · what you need before you start (the Quick Start / Developer Guide §3 set-up, with the link) · total time ·
+   **the learning path**: one table, a row per unit: *Unit | You start able to | You finish able to | Time | Then go to*, and one
+   paragraph on the method (answer from memory first, then check; repeat the daily drill; a unit is finished when the progress
+   sheet row is ticked without opening the answer key).
+4. **How to read this book** (the conventions, each shown once as a real example): text you type · what you should see · the box on a
+   picture · the four kinds of side note and their labels (**Note**, **Tip**, **Why**, **If it goes wrong**) · the tick box before
+   each step · "about N".
+5. **Progress sheet** (`.uat-sheet`, one page of its own): a row per exercise: *Unit | Exercise | Time | Done ☐ | Date | Without the
+   answer key ☐*.
+6. **Units** (`##`, each starts a page): a unit opener page = objectives, time, what you need, its place on the path. Then its
+   **exercises** (`###`, each starts a page), each laid out as below. A unit ends with **Unit summary** (what you can now do, as the
+   objectives turned into the past tense; the three mistakes people make, from the builder's own failed tries where there were any).
+7. **Appendix A answer key** (per exercise, the `review` answers and every step's measured value) · **B command reference** (every
+   `cf` verb and saved question the book uses, one line each, generated from `cf help` and `cf q @`) · **C troubleshooting** (all
+   `trouble` rows, sorted by symptom) · **D glossary** (plain words: dictionary, saved question, witness, contract, shared object,
+   § line, worktree; one sentence each, taken from the Developer Guide's own wording).
+
+#### An exercise page (the layout the owner described)
+- Head: `### Exercise 2.3 — <title>` · a one-line strip: *Time 10 min · You need: the dictionary built · Outcome: <outcome>*.
+- **Why this matters** (the `why` paragraph), then **the steps as ONE table of two columns** (`class="lab-steps"`):
+  **left, about 44 %: the step**: `☐ 3.` the `do` sentence; under it the typed text in a mono box; under it "You should see:" and the
+  `expect`. **right, about 56 %: the picture of THAT step** (`shot`), full width of its cell, a thin border, the `mark` boxed in red,
+  a one-line caption "Step 3". A step and its picture are one table ROW, so W-GUIDE-PRINT P3 keeps them on one page.
+- **Notes out of the way:** a `note` is never inside the step's sentence. It is a small grey labelled box (**Note** / **Tip** / **Why** /
+  **If it goes wrong**) UNDER THE PICTURE in the right column, in smaller type. A step reads correctly with every note covered.
+- Foot of the exercise: **Checkpoint** (a boxed line: what must be true now) · **Review** (the `review` questions, answers in
+  Appendix A; on the web page each answer is also a collapsed block) · **Put it back** (the `undo`, for change exercises).
+- **Luxurious with pages:** an exercise starts a page and never shares one; at most 4 step rows to a printed page (set the picture
+  height so that holds: about 55 mm); white space is left, not filled. Body 10.5 pt, steps 10 pt, notes 8.5 pt, one accent colour
+  (IBM blue `#0f62fe`) for rules, step numbers and the box labels; the red `#da1e28` only for the mark on a picture. Sans-serif body,
+  mono for typed text. No emoji in the book except the tick boxes.
+- **On a phone** (width under 700 px) the two columns stack: step, then its picture, then its note.
+
+#### The pictures: real, one per step, made by a script
+`scripts/jasad_course/shots.js` (+ a shell wrapper modelled on `scripts/film_jasad_tutorial/shoot_vsc.sh`: read it, reuse `kit.js`):
+- **Terminal steps:** the REAL command is run in the bim-ootb checkout; its real output (saved as `out/shots/<id>.txt`) is drawn as a
+  terminal window by a headless page (dark ground, mono, the prompt line with the typed command, at most the 14 lines around the
+  line that matters, "… N more lines" said in grey when cut). It is a faithful rendering of saved output, and the book's conventions
+  page says so in one sentence. The `mark` box is placed on the row that holds the `mark` text, found by text search in the saved
+  output (a `mark` not found = the shot FAILS, it is not drawn somewhere else).
+- **VS Code steps:** the REAL editor on a private virtual display, a throwaway profile, the add-on loaded from the checkout, exactly as
+  `shoot_vsc.sh` does (Xvfb on its OWN display number, not `:77` or `:88`; `env -u DBUS_SESSION_BUS_ADDRESS -u WAYLAND_DISPLAY`;
+  `--disable-gpu`; nothing appears on anyone's screen). One run at a time under `nice -n 19 ionice -c3`; before it, check that no bake
+  or other capture of yours is running. The picture is cropped to the part the step is about (the palette, the panel, the hover),
+  never the whole 1920-wide window shrunk to a stamp.
+- Pictures go to `docs/img/jasad_course/<id>.png`, each under 150 KB (`pngquant` / 8-bit palette if installed; else crop tighter),
+  the whole folder under 6 MB (state the measured total in STATUS). They ARE committed (the UAT guide's `docs/img/uat/` is the
+  precedent). A picture is re-shot only when its step's saved output changed.
+- This lifts, for H6 only, the "no browser runs" line of the builder's brief: headless page rendering and the Xvfb editor are allowed
+  as above. Still no GPU, no bake, never the claude-in-chrome tools.
+
+#### Witness (W-JASAD-COURSE gains these; and W-GUIDE-PRINT must pass on the page)
+`§JASAD_BOOK_W units= exercises= steps= pictured= picture_right_of_step= notes_out_of_step= one_action= first_step_places=
+blank_pictures= marks_found= review_answers_in_appendix= path_rows= red= verdict=`
+B1 every step has a picture file that exists, is not blank (pixel variance above a floor) and is at least 600 px wide ·
+B2 on the BUILT page at 1280 px wide, for every step row the picture's left edge is right of the step text's right edge, and at 600 px
+wide it is below it (measured rectangles) · B3 every `note` box sits inside the picture cell, none inside the step cell ·
+B4 `one_action`: no step has two `type` texts, none has " then " in `do` · B5 every exercise's first step names a window or folder ·
+B6 every `mark` text is in its shot's saved output · B7 every `review` question has its answer in Appendix A and NOT within the
+exercise's printed page · B8 the learning-path table has one row per unit and every unit has 3 to 5 objectives ·
+B9 the printed PDF (run `scripts/guide/print_check.js` on the built page, as step 2b does): all its P checks pass, every exercise
+starts a page, no step row is split, at most 4 step rows on any page · **red controls:** a step with its picture removed (B1), a
+note moved into the step cell (B3), a `do` joined with " then " (B4), an exercise that shares a page (B9): each must FAIL.
+If `print_check.js` needs a small extension to read `lab-steps` rows or the "4 rows" rule, extend IT (one implementation), keep the
+UAT guide passing (`§PRINT` lines of both in the log), and say so in STATUS.
+**One look by the lead before the publish:** send the lead (SendMessage to "main") the paths of the built PDF and of three page
+pictures (the cover, a terminal exercise, a VS Code exercise) and wait for the reply; after that, layout is chased by the witness only.
+**Done when:** W-JASAD-COURSE and W-GUIDE-PRINT pass with their red controls failing, the page and the PDF are live and fetched back
+(`curl -sI …/JASADCourse.pdf` 200, `pdfinfo` page count stated), and the Developer Guide §4 has its one line pointing at the book.
 
 ### Publish (once, after H1 to H3 are merged)
 `scripts/safe_gh_deploy.sh` exactly as the RULES say (the `glassbowl_data.db` step; no timeout wrapper), then fetch
