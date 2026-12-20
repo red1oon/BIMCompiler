@@ -1,0 +1,81 @@
+{
+ "ep": "08",
+ "head": "59cbad42e315fc061d99795e62952c94b16b151e",
+ "cmds": {
+  "c0": {
+   "typed": "node devtools/code-facts/code-facts.js contract --app viewer | grep -E '§TABLE_CONTRACT app'",
+   "exit": 0,
+   "ms": 15210,
+   "shown": [
+    "§TABLE_CONTRACT app=viewer written_tables=49 writers=107 declared=107/107 (lines in the file: 49 tables, 107 owners) undeclared=0 new_tables=0 stale=0 dynamic=11 same_without_schema=Y red=3/3 verdict=PASS"
+   ],
+   "rows": null
+  },
+  "c1": {
+   "typed": "printf 'function renameTask(db, id, name) {\\n  db.run(\"UPDATE tasks SET name = ? WHERE task_id = ?\", [name, id]);\\n}\\n' > viewer/zz_second_writer_demo.js && git add viewer/zz_second_writer_demo.js && cat viewer/zz_second_writer_demo.js",
+   "exit": 0,
+   "ms": 17,
+   "shown": [
+    "function renameTask(db, id, name) {",
+    "  db.run(\"UPDATE tasks SET name = ? WHERE task_id = ?\", [name, id]);",
+    "}"
+   ],
+   "rows": null
+  },
+  "c2": {
+   "typed": "node devtools/code-facts/code-facts.js contract --app viewer | grep -E 'UNDECLARED|§TABLE_CONTRACT app'",
+   "exit": 0,
+   "ms": 15373,
+   "shown": [
+    "  UNDECLARED writer: viewer/zz_second_writer_demo.js writes tasks. To allow it, add \"viewer/zz_second_writer_demo.js\" to the owners of {\"question\":\"writes tasks\"} in viewer/questions.json",
+    "§TABLE_CONTRACT app=viewer written_tables=49 writers=108 declared=107/108 (lines in the file: 49 tables, 107 owners) undeclared=1 new_tables=0 stale=0 dynamic=11 same_without_schema=Y red=3/3 verdict=FAIL"
+   ],
+   "rows": null
+  },
+  "c2x": {
+   "typed": "node devtools/code-facts/code-facts.js contract --app viewer > /dev/null 2>&1; echo \"contract exit code: $?\"",
+   "exit": 0,
+   "ms": 15418,
+   "shown": [
+    "contract exit code: 1"
+   ],
+   "rows": null
+  },
+  "c3": {
+   "typed": "node scripts/gen_code_dict.js --app viewer --declare | grep DECLARE",
+   "exit": 0,
+   "ms": 12286,
+   "shown": [
+    "§CODE_DICT_DECLARE file=/tmp/wt-ootb-jasad-film/viewer/questions.json questions=49 added_questions=0 added_owners=1 had=49"
+   ],
+   "rows": null
+  },
+  "c4": {
+   "typed": "git diff -U0 --word-diff=porcelain --word-diff-regex='\"[^\"]+\"' -- viewer/questions.json | grep '^+\"'",
+   "exit": 0,
+   "ms": 14,
+   "shown": [
+    "+\"viewer/zz_second_writer_demo.js\""
+   ],
+   "rows": null
+  },
+  "c5": {
+   "typed": "node devtools/code-facts/code-facts.js contract --app viewer | grep -E '§TABLE_CONTRACT app'",
+   "exit": 0,
+   "ms": 15409,
+   "shown": [
+    "§TABLE_CONTRACT app=viewer written_tables=49 writers=108 declared=108/108 (lines in the file: 49 tables, 108 owners) undeclared=0 new_tables=0 stale=0 dynamic=11 same_without_schema=Y red=3/3 verdict=PASS"
+   ],
+   "rows": null
+  }
+ },
+ "shots": {},
+ "guide": {
+  "url": "https://red1oon.github.io/BIMCompiler/DeveloperGuide/#44-the-code-dictionary-the-code-as-tables-asked-with-query",
+  "http": 200,
+  "anchor": "Y"
+ },
+ "tasksLine": "{\"question\":\"writes tasks\",\"owners\":[\"viewer/foreign_schedule.js\",\"viewer/import_db_builder.js\",\"viewer/schedule_author.js\",\"viewer/schedule_author_ui.js\",\"viewer/tm_gantt_edit.js\"]}",
+ "demoSrc": "function renameTask(db, id, name) {\n  db.run(\"UPDATE tasks SET name = ? WHERE task_id = ?\", [name, id]);\n}",
+ "clean": ""
+}

@@ -4,7 +4,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), Cm = require('./common.js'), ep = Cm.ep, N = require('./narr.js');
 const rd = f => Cm.rd(f), last = (txt, re) => txt.split('\n').filter(l => re.test(l)).pop() || '';
-const vshots = {}; Cm.rd('shots_vsc.log').split('\n').forEach(l => { const m = /^§FILM_SHOT name=(\S+) (.*)$/.exec(l); if (m) vshots[m[1]] = JSON.parse(m[2]); });
+const vshots = {}; (() => { try { return Cm.rd('shots_vsc.log'); } catch (e) { return ''; } })().split('\n').forEach(l => { const m = /^§FILM_SHOT name=(\S+) (.*)$/.exec(l); if (m) vshots[m[1]] = JSON.parse(m[2]); });
 const nrows = f => (/^(\d+) row\(s\)/.exec(last(rd(f), /^\d+ row\(s\)/)) || [])[1];
 const RAW = ep.resolvers({ rd, last, nrows, vshots, shared: () => Cm.readJson('shared.json', Cm.SHARED) });
 const NUMW = /\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\b/gi;

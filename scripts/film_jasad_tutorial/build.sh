@@ -6,7 +6,7 @@ set -e; HERE="$(cd "$(dirname "$0")" && pwd)"; cd "$HERE"; OD=out/ep$EP; export 
 STEM="$(node -e "console.log(require('./common.js').ep.meta.stem)")"; OUTMP4="${OUTMP4:-$HOME/Videos/JASAD_Tutorial_${STEM}_EN_AFTER_$(date +%F)_v1.mp4}"; [ -e "$OUTMP4" ] && { echo "§REFUSED $OUTMP4 exists (never overwritten); set OUTMP4="; exit 5; }
 PY=~/.local/share/film_narration/venv/bin/python; FIT=$HERE/../film_replication_engine/film6/fit6/fit_kokoro_v3_k.py; MUX=$HERE/../film_replication_engine/film6/fit6/mux_two_pass.py; HEAD=$HERE/../../prompts/film_narration_ass_head.txt; NOV=$HERE/../film_neuro/ass_noverlap.py
 export CUDA_VISIBLE_DEVICES=""; FTAG=en; FARG="${VOICE_RATE:-1.05}"; KEYVOL="${KEYVOL:-1.0}"
-[ -s $OD/facts.json ] && [ -s $OD/shots_vsc.log ] && [ -s out/shared/shared.json ] || { echo "§FACTS_MISSING run shared.js, shoot_vsc.sh and facts.js first"; exit 3; }
+[ -s $OD/facts.json ] && [ -s out/shared/shared.json ] && { [ -s $OD/shots_vsc.log ] || [ ! -f episodes/$EP.vsc.js ]; } || { echo "§FACTS_MISSING run shared.js, shoot_vsc.sh and facts.js first"; exit 3; }
 node guard.js > $OD/guard.log 2>&1 || { echo "§GUARD_FAIL see $OD/guard.log"; tail -4 $OD/guard.log; exit 3; }
 rm -rf $OD/cards; node cards.js $OD/cards > $OD/cards.log 2>&1 || { echo "§CARDS_FAIL see $OD/cards.log"; tail -5 $OD/cards.log; exit 3; }; grep -q TOO-TALL $OD/cards.log && { echo "§CARD_TOO_TALL see $OD/cards.log"; grep TOO-TALL $OD/cards.log; exit 3; }
 node tsv.js measure $OD/work > $OD/tsv_measure.log 2>&1
