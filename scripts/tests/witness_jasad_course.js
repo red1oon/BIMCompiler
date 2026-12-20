@@ -230,10 +230,10 @@ function puppeteer() { try { return require('puppeteer'); } catch (e) { return r
   let printOk = null, printLine = '', redPrint = false, p13 = false;
   if (argv.includes('--skip-print')) incB.push('--skip-print: B9 was not judged');
   else if (site) {
-    const pc = (env) => cp.spawnSync(process.execPath, [path.join(REPO, 'scripts', 'guide', 'print_check.js'), '--site', site, '--page', 'JASADCourse', '--out', path.join(tmp, 'book.pdf')], { encoding: 'utf8', env: Object.assign({}, process.env, env || {}), maxBuffer: 1 << 26 });
+    const pc = (env, out) => cp.spawnSync(process.execPath, [path.join(REPO, 'scripts', 'guide', 'print_check.js'), '--site', site, '--page', 'JASADCourse', '--out', path.join(tmp, out || 'book.pdf')], { encoding: 'utf8', env: Object.assign({}, process.env, env || {}), maxBuffer: 1 << 26 });
     const ok = pc({ PRINT_NO_NET: process.env.PRINT_NO_NET || '' }); const L = ok.stdout.split('\n').filter(l => /^§PRINT (P\d+b?|TOC|page)|^§PRINT_VERDICT/.test(l));
     printOk = /^§PRINT_VERDICT PASS/m.test(ok.stdout); p13 = /^§PRINT P13 .* PASS/m.test(ok.stdout); printLine = (ok.stdout.match(/^§PRINT_VERDICT.*$/m) || [''])[0]; L.filter(l => /FAIL/.test(l)).forEach(l => log('  ' + l.slice(0, 300)));
-    const bad = pc({ PRINT_BREAK: 'h3', PRINT_NO_NET: '1' }); redPrint = /^§PRINT P2b .* FAIL/m.test(bad.stdout) && /^§PRINT_VERDICT FAIL/m.test(bad.stdout);
+    const bad = pc({ PRINT_BREAK: 'h3', PRINT_NO_NET: '1' }, 'red_h3.pdf'); redPrint = /^§PRINT P2b .* FAIL/m.test(bad.stdout) && /^§PRINT_VERDICT FAIL/m.test(bad.stdout);
     try { fs.copyFileSync(path.join(tmp, 'book.pdf'), path.join(os.tmpdir(), 'JASADCourse.check.pdf')); } catch (er) { /* none */ }
   }
   fs.rmSync(tmp, { recursive: true, force: true });
