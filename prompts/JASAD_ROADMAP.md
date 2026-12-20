@@ -11,9 +11,9 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 
 | # | Item | Stage | State | Needs |
 |---|---|---|---|---|
-| A1 | `CF_Witness`: which witness proves which file | 2 Trust | READY | nothing |
-| A2 | `code-facts impact`: the where-used chain | 2 Trust | READY | A1 |
-| A3 | `impact --changed`: the witnesses a change should run (report only) | 2 Trust | READY | A2 |
+| A1 | `CF_Witness`: which witness proves which file | 2 Trust | ✅ #4201 | nothing |
+| A2 | `code-facts impact`: the where-used chain | 2 Trust | ✅ #4201 | A1 |
+| A3 | `impact --changed`: the witnesses a change should run (report only) | 2 Trust | ✅ #4201 | A2 |
 | B1 | `code-facts dict` honours a private output path | 4 One door | READY | nothing |
 | B2 | Modeller and ERP writers contracts in CI | 2 Trust | READY | tell live sessions once |
 | C1 | `code-facts ratchet` + one baseline file | 2 Trust | READY | nothing |
@@ -249,4 +249,8 @@ one row removed is caught by the count.
 - **G5 tutorial languages.** The film builder is English only; the narration pipeline has five languages (`prompts/FILM_NARRATION.md`).
 
 ## STATUS (the builder appends here: item, ✅ + witness line + PR, or ⛔ + the one question)
-_(nothing built yet: written 2026-12-20)_
+- **A1 ✅ `CF_Witness` / `CF_WitnessProof`** (bim-ootb #4200, PR #4201 → main `c46d63a97`). `§CODE_DICT_WITNESS_W witnesses=1895 proofs=3317 proves=51 names=3266 bad_path=0 same_as_proof_map=Y(83/83) planted=4/4 red=2/2 verdict=PASS` (re-run on main). The three dictionary witnesses still PASS (STATE, OUTLINE, CALLS), PANEL / DICT / PROOF_MAP / CF_QUERY / CLI PASS. **Against the spec:** one reader of `PROVES:` = `gen_proof_map.js` now exports `provesIndex()` (the loop it had inline) and the dictionary calls it; `gen_proof_map.build(root, app, { runs: false })` skips the last-run lookup (W2 compares rows only). **Measured:** 29 witness files carry a header `PROVES:` line (45 lines) before this PR; the spec's 89 counted `PROVES:` anywhere in the text (prose such as "THIS PROVES OR DISPROVES:" is not a PROVES line). `q @proofs-of viewer/grid_drag.js` answers 0 rows: no test names that file under the proof map's rule. **Limit:** NAMES rows are per app module (`CF_Module`); a PROVES row may name any existing file (`CF_Module_ID` null outside the three apps).
+- **A2 ✅ `code-facts impact <file> <function>`** (#4201). `§CODE_IMPACT_W functions=9/767 rows=1506 backed=1506/1506 dropped=0 summarised=4 planted=3/3 red=4/4 verdict=PASS` (re-run on main). Lib `devtools/code-facts/impact.js`; add-on command `codeFacts.impactHere` posts the same rows as the terminal (I4, 218 rows). **Against the spec:** a ninth column `LastVerdict` (filled on `proved by` rows, read live) · the 40-reader summary applies to a TABLE as well as a field (the same reason: `element_transforms` has 203 reader functions) · the population adds the writer of the most-read table so a summary row is always judged · a table name built at run time stays a level-1 row and is not followed. **Limits:** as the help says (a function passed as a value, an event handler, a run-time table name have no row); two functions of one name in a file: `--line` picks one.
+- **A3 ✅ `impact --changed [--base origin/main]`** (#4201, in W-CODE-IMPACT I5): a temp git repo, a line changed inside `f` lists `witness_b.js PROVES no run recorded`; a line in no function gives `§IMPACT_CHANGED functions=0 witnesses=0 … verdict=LISTED`; a change made after the dictionary was built is refused, `stale, run dict`. "Of this tree" = the dictionary's HEAD is HEAD AND it was built after the last change of every changed file. Runs nothing (G1 stays the owner's).
+- **Found, not mine:** `devtools/vscode/code-facts/tests/witness_codefacts_activate.js` throws on main `241a51d3c` (`extension.js:91 tiedHere`, a stub document without `uri`, G13 code); not a CI check. Handed to the lane.
+- **CI note (#4201):** `live-json-editor` red on the first branch run (`§LIVE_WAIT ready TIMEOUT ms=180008`, the G14 flake; no viewer file changed), green on `gh run rerun --failed`.
