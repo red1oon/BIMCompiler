@@ -889,11 +889,16 @@ node devtools/code-facts/code-facts.js q 'new Query("AD_Window","Name LIKE ?").s
 3. Plugins pill, Install, paste `http://localhost:<port>/devtools/code-facts/code_dictionary.bundle.mjs`.
 4. Reload the page and log in with your usual role (a role's menu is built at login).
 
-Two windows are then in the menu of every automatic role. **CF_Table**: one record per table, with a tab of every function that reads or writes it; Zoom on a row's module.
-**CF_Module**: one record per file, with its functions and the tables it touches; Zoom on a table. A table used by more than one app is one record
-(`Apps` lists them), so you see where the viewer, the modeller and the ERP meet. Stop the bundle in the Plugins pill and windows and rows are gone.
+Two windows are then in the menu of every automatic role. **Code: Tables**: one record per table, with a tab *Read and written at*, every
+place that reads or writes it; Zoom on a row's table. **Code: Files**: one record per file, with the tabs *Tables it touches*, *Functions*,
+*Calls* (each call, where it lands and how sure that is) and *Fields it uses* (the shared object's fields, read or written); a call or a field
+use that sits outside any function is still on its file. A table used by more than one app is one record (`Apps` lists them), so you see where
+the viewer, the modeller and the ERP meet. Stop the bundle in the Plugins pill and windows and rows are gone.
+The windows are **read-only**: the dictionary describes the code, so its tables are staged as views (`AD_Table.IsView`), and the one generic
+grid shows a tab on a view without New, Copy or Delete, as iDempiere does. A function's steps are not a tab (they would be most of the bundle):
+ask them with `q @outline <file> <function>` or the add-on's outline command.
 There is no window code for this: the bundle is a Ninja model, staged by the same engine that stages any Ninja module. All three apps are about
-32,000 rows and cost about 135 MB of page memory while the bundle is active; `dict --app viewer --bundle` makes a smaller one.
+96,000 rows, a 19 MB bundle and about 170 MB of page memory while it is active; `dict --app viewer --bundle` makes a smaller one.
 
 **In VS Code.** With the Code Facts add-on (§4.1), point at a table name inside SQL: the hover says which apps use the table and how many places write
 and read it, and links the first writers. **Shift+F12** lists every reading and writing place. From the command palette: *Code Facts: Ask a saved
@@ -953,6 +958,8 @@ loaded by a deployed page.
 | which witnesses prove this file | terminal | `code-facts q @proofs-of <file>` · `q @proves <witness>` |
 | are the numbers that may only fall still falling (phantom fields, parse errors, boot bytes …) | terminal | `code-facts ratchet` (`--write` locks a gain in, never a loss) |
 | did I add a writer nobody declared | terminal | `code-facts contract` |
+| give me something to practise on | terminal | `code-facts drill` (one function a day, five questions), then `code-facts drill --answer` |
+| the numbers that must not get worse, all on one page | terminal | `code-facts ratchet --scorecard` (`--md` for a page) · `code-facts sustain` · `code-facts scale` |
 | what changed this record, and who | terminal | `code-facts story <journal> --record <table>:<id>` |
 | is this database healthy | terminal | `code-facts doctor <file.db>` |
 | a question on a building or the ERP data | terminal / browser console | `code-facts q '<Query>' --db <file>` · `new Query(…)` in the console |
@@ -1204,6 +1211,13 @@ model peaks at 3.4–3.8 GB. Phones have far less room per tab.
 | Rewriting the whole database to save a small change | Cost grows with model size | Save deltas |
 | Assuming "hidden" or "far away" frees memory | Level-of-detail and occlusion save drawing work, not memory: nothing is disposed | Design new geometry paths so off-screen parts can be released; streaming is the growth path, not more RAM |
 | A heavy pass with no cost line | The next person cannot tell what it costs | End it with a `§` line: heap (`performance.memory`) and vertices |
+
+**The numbers that must not get worse.** `code-facts ratchet --scorecard` prints every one of them on one page: Scalable (boot bytes, heap
+per million vertices, the largest model a tab holds, geometry released) and Sustainable (what the Code Dictionary can read, undeclared writers,
+files over 2,000 lines, a library vendored in two versions, file pairs that always change together, files per commit, the share of commits that
+touch a `sw.js`). Each row says its baseline, the commit it was measured on, the command that measures it and whether CI gates it. A number
+nothing has measured says NOT MEASURED, never 0: today the heap-per-vertex numbers wait for a bake that prints a model's vertex count. If your
+change makes a row worse, either write it the way the dictionary reads, or accept it with `code-facts ratchet --accept <name> --why "<reason>"`.
 
 ---
 

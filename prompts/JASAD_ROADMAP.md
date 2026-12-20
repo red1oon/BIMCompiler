@@ -18,25 +18,25 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | B2 | Modeller and ERP writers contracts in CI | 2 Trust | ✅ #4205 | tell live sessions once |
 | C1 | `code-facts ratchet` + one baseline file | 2 Trust | ✅ #4207 | nothing |
 | C2 | The ratchet in CI: the dictionary may not read less after a PR | 2 Trust | ✅ #4216 | C1; tell live sessions once |
-| D1 | The dictionary windows: read-only (the tables staged as views, legacy `GridTab.java:155`), plain titles, tabs for steps / calls / fields | 4 One door | READY (owner said yes 2026-12-20) | tell live sessions once |
+| D1 | The dictionary windows: read-only (the tables staged as views, legacy `GridTab.java:155`), plain titles, tabs for steps / calls / fields | 4 One door | ✅ bim-ootb #4234 | tell live sessions once |
 | D2 | `scripts/dev.js` builds the dictionary | 4 One door | ✅ #4211 | B1 |
-| E1 | `code-facts new`: a row in, a stub + its declaration + its witness out | 3 Write | READY | A1 |
-| F1 | The cheat sheet as a guide page in the repo | 5 Community | READY | nothing |
-| F2 | Starter data: a stranger's first `q --db` works | 5 Community | READY (size gate inside) | nothing |
+| E1 | `code-facts new`: a row in, a stub + its declaration + its witness out | 3 Write | ✅ #4227 | A1 |
+| F1 | The cheat sheet as a guide page in the repo | 5 Community | ✅ BIMCompiler #2090, live | nothing |
+| F2 | Starter data: a stranger's first `q --db` works | 5 Community | ✅ #4229 | nothing |
 | H1 | The course: exercises as rows, the page generated, self-checking | 5 Community | READY (its own builder) | nothing |
 | H2 | Course lessons 1 "Read" and 2 "Trust a change" | 5 Community | READY | H1; letter A (merged) |
 | H3 | Course lesson 3 "Change the code and put it back" | 5 Community | READY | H1; B1 for one row |
-| H4 | `code-facts drill`: the tool sets a new exercise each day | 5 Community | READY | nothing |
+| H4 | `code-facts drill`: the tool sets a new exercise each day | 5 Community | ✅ #4236 | nothing |
 | H5 | Course lesson 4 "Start something new" | 5 Community | WAITS | E1 |
 | H6 | The course as a BOOK: a student exercise guide, a picture beside every step, printable PDF | 5 Community | READY (binding on H1 to H3) | H1 |
-| I1 | Completions from the dictionary (tables, columns, shared fields, § tags, global members) | 3 Write | READY | nothing |
+| I1 | Completions from the dictionary (tables, columns, shared fields, § tags, global members) | 3 Write | ✅ #4231 | nothing |
 | I2 | Warnings as you type: what CI will say, before the push | 3 Write | READY | B2 (merged) |
 | I3 | Insert the house pattern: a read / write of a table copied from how the app already does it | 3 Write | READY | nothing |
-| J1 | The SUSTAIN ratchets (long files, vendored versions, co-changed pairs, files per commit, `sw.js` share) | 2 Trust | READY (a resume JASAD session) | C1 (merged) |
-| J2 | The SCALE ratchets, harvested from saved logs (heap per million vertices, largest model, geometry released) | 2 Trust | READY | C1 (merged) |
-| J3 | The scorecard (`ratchet --scorecard`), the Fable review's deliverable | 2 Trust | READY | J1, J2 |
+| J1 | The SUSTAIN ratchets (long files, vendored versions, co-changed pairs, files per commit, `sw.js` share) | 2 Trust | ✅ #4239 | C1 (merged) |
+| J2 | The SCALE ratchets, harvested from saved logs (heap per million vertices, largest model, geometry released) | 2 Trust | ✅ #4239 (the three numbers NOT MEASURED: no log prints a vertex count) | C1 (merged) |
+| J3 | The scorecard (`ratchet --scorecard`), the Fable review's deliverable | 2 Trust | ✅ #4239 | J1, J2 |
 | ⛔ J4 | Three levers: one three.js, one copy of identical libraries, `sw.js` written at deploy | 2 Trust | OWNER | three questions, each measured first |
-| J5 | Close `SCALE_SUSTAIN_RATCHETS.md` (the Fable review DONE) | 2 Trust | READY | J1 to J3 |
+| J5 | Close `SCALE_SUSTAIN_RATCHETS.md` (the Fable review DONE) | 2 Trust | ✅ 2026-12-21 (J4 open) | J1 to J3 |
 | K1 | The Main watch heals a head that a bot merge left un-run (dispatches `ci.yml` / `deploy-pages.yml`) | 2 Trust | ✅ bim-ootb #4223 | nothing |
 | K2 | `code-facts check --ci`: CI's own fast checks, run locally from `ci.yml` itself | 2 Trust | ✅ bim-ootb #4223 | nothing |
 | ⛔ G1 | The commit gate RUNS the impact's witnesses | 2 Trust | OWNER | "May the bump gate run the witnesses of files that read what a changed file writes, within the 10-minute budget?" |
@@ -616,9 +616,28 @@ without its dictionary rule) are the owner's to approve; the session lead holds 
 - **E1 — built, NOT pushed as a PR** (owner at close: "Go easy on PRs"): branch `feat/jasad-e-new` @ `ec94ceb5e` (bim-ootb issue #4208 open). `devtools/code-facts/new.js` + the verb `new` + *Code Facts: New …*; kinds writer / field / witness / question; `gen_code_dict.js` `questionsText()` (the ONE writer of `questions.json`, `--declare` uses it). Local before the last merge of main: `§NEW_W kinds=4/4 wrote=6 contract_pass=Y index_has=Y never_overwrote=Y dry_wrote_nothing=Y red=2/2 verdict=PASS`. **Left:** merge origin/main (C2 changes `code-facts.js`: keep both verbs), re-run W-NEW + W-CF-QUERY + W-CODEFACTS-CLI + the fast checks, remove "lands with the roadmap" for `new` in `devtools/code-facts/README.md` point 4, push once, PR `Fixes #4208`. **Against the spec:** `new witness` keeps today's stub, which FAILs (empty population, `§W-EMPTY-POP`) until filled, rather than INCONCLUSIVE.
 - **F2 — built, NOT pushed as a PR:** branch `feat/jasad-f-starter` @ `17358126c` (issue #4209 open). `devtools/code-facts/starter/duplex_meta.sql` (238,161 bytes < the 300 KB gate; `elements_meta` only: the Duplex DB has no storeys table, the storey is a column) from `make_starter.js`; `q … --db starter`. `§STARTER_W bytes=238161 limit=307200 rows=1193 classes_same=Y doors=14 hand=14 cli=Y same_as_script=Y red=1/1 verdict=PASS`. **Left:** merge main, the fast checks, push once, PR `Fixes #4209`.
 - **F1 — written, NOT run, NOT pushed as a PR:** BIMCompiler branch `docs/jasad-f1-quickstart` @ `664a180f5`: `docs/JASADQuickStart.md` (the 43 steps as DO / EXPECT / IF NOT tables, no machine path, "about N", text to search for instead of line numbers, `<!-- check … -->` / `<!-- find … -->` markers), the mkdocs nav line under the Developer Guide, `scripts/tests/witness_quickstart_doc.js` (W-QUICKSTART-DOC). **Left:** needs F2 on main (step 36 is `--db starter`), then run the witness against a current bim-ootb (`--ootb <dir>`), fix every "about N" it reports, the owner's playlist link (marked `PLAYLIST` on the page: one question to him), then the docs publish with `scripts/safe_gh_deploy.sh`.
-- **I1 — started, NOT finished:** branch `feat/jasad-i1-complete` @ `b7a968dba`: `devtools/code-facts/complete.js`, the verb `complete`, the add-on's ONE completion provider + the `codeFacts.assist` setting, the stub's `registerCompletionItemProvider`, `witness_complete.js` written; NOTHING run yet. **Left:** build a private dictionary, run W-COMPLETE, fix, the fast checks, then the PR.
+- **I1 (superseded by the 2026-12-21 line below) — started, NOT finished:** branch `feat/jasad-i1-complete` @ `b7a968dba`: `devtools/code-facts/complete.js`, the verb `complete`, the add-on's ONE completion provider + the `codeFacts.assist` setting, the stub's `registerCompletionItemProvider`, `witness_complete.js` written; NOTHING run yet. **Left:** build a private dictionary, run W-COMPLETE, fix, the fast checks, then the PR.
 - **I2, I3 — not started** (READY). **D1 — not started** (READY; owner: IsView, shipped engine, its own PR).
-- **First thing for the next session:** E1 (`feat/jasad-e-new`: merge main, re-run, push, PR).
+- **2026-12-21 (nineteenth session, Opus; it took the unfinished builder branches through to merged).**
+  - **E1 ✅ #4227** (→ main `83271cc9c`). Fixes on the way: the C2 merge (both verbs kept), and W-NEW printed the planted field in a string, so the phantom ratchet rose 137 → 138 (reworded). Re-run on main: `§NEW_W kinds=4/4 wrote=6 … red=2/2 verdict=PASS`.
+  - **F2 ✅ #4229** (→ `4dbb86ce3`). On main: `§STARTER_W bytes=238161 limit=307200 rows=1193 … red=1/1 verdict=PASS`.
+  - **I1 ✅ #4231** (→ `b393ba1b4`). Its first run FAILED (39/40, planted 2/3), so two rules were fixed:
+    - a § tag is offered right after a `§` anywhere in a string, as the dictionary counts tag sites (spec said: a string that starts with one);
+    - "SQL" = the extractor's START with an UPPER-case first keyword. Measured: 1,390 of the code's SQL strings start so; the one that does not is the prose "Select design to open:".
+    Witness: `§COMPLETE_W places=40 cases=43 same_as_hand_sql=40/40 offered_in_comment=0 offered_in_plain_string=0 stale_said=Y addon_same=Y planted=3/3 red=1/1 verdict=PASS`.
+  - **F1 ✅ BIMCompiler #2090, published** (`/JASADQuickStart/`, fetched back). Steps 27-28 now use W-CORE-PURE: the per-file clock scan moved there in bim-ootb #3180, and step 28's red was tried there. Step 33 is about 26 rows. Witness: `§QUICKSTART_W steps=15 run=12 matched=12 skipped_browser=3 finds=6/6 machine_paths=0 red=1/1 ootb=4dbb86ce3 verdict=PASS`. The playlist link is still the owner's (an HTML comment marks it).
+  - **D1 ✅ #4234** (→ `3353a458d`; issue #4233; erp sw v1250).
+    - `erp/ad_gridtab.js`: read-only = `AD_Tab.IsReadOnly || AD_Table.IsView` (port of `GridTab.java:155`).
+    - Ninja sheets gain optional `IsView` / `WindowName` / `TabName`.
+    - Windows *Code: Tables* (Table › Read and written at) and *Code: Files* (File › Tables it touches · Functions · Calls · Fields it uses).
+    - **Twin rule at work:** 12 seed tabs on views lost New / Delete (Unposted Documents, Unprocessed Documents ×2, Active Session, All Tenants / Users / Roles / User Roles), as in legacy.
+    - **Decided:** no Steps tab (231,998 rows = 85 MB of a 120 MB bundle; `q @outline` answers it); Calls / Fields hang under the File (1,005 calls and 57 field uses are top-level code); the bundle no longer carries the standard columns per row. Result: 19.2 MB, 96,257 rows, 169 MB page heap.
+    - Witnesses on main: `§GT_VIEW_RO windows=17 tabs=62 view_tabs=23 refuse=23/23 changed=12 plain_same=39/39 hand_same=62/62 red=detected verdict=PASS` (on the old file: `refuse=11/23 … FAIL`) · `§CODE_DICT_WINDOW_RO tabs=7/7 readonly=7/7 names=7/7 lists=2 red=detected verdict=PASS` · `§CODE_DICT_WINDOW windows=2/2 tabs=7/7 parents=4297/4297 rows=94843/94843 … red=4/4 verdict=PASS`. Live (branch): `§CODE_DICT_WINDOW_LIVE … readonly_windows=2/2 tab_labels=2/2 rows=96257/96257 … verdict=PASS`; with the old `ad_gridtab.js` the page showed New / Copy / Delete ENABLED → `readonly_windows=0/2 … FAIL`.
+    - Gates: `§BUMP_PARITY … new=[] verdict=PASS` · `§BUMP_TOUCH witnesses=18 new_fail=[] pre_fail=[witness_ninja_exec,witness_udp_order] verdict=PASS`.
+    - Also: W-NEW's fixture spelled `APP.zzOld`, which W-CODEFACTS-APPDEF only saw once `APP_SURFACE.md` was regenerated; and the live witness writes `code_dictionary.bundle.mjs` into the tree, where `gen_app_surface` then reads it: delete it before regenerating.
+  - **H4 ✅ #4236** (→ `351339c1a`; issue #4235). `§DRILL_W seeds=50 picked=50 in_rule=50/50 answer_same=50/50 same_seed_same=50/50 cli=Y tree_clean=Y red=1/1 verdict=PASS`. Rule additions against the spec: no touch named only at run time (`${}`), and the function's name used once in its file. Developer Guide §4.5 row added. **Left:** the course's daily-drill row (one row in `scripts/jasad_course/exercises.json`, then regenerate the book: `gen_course.js` runs every step and takes the VS Code pictures, so it is a course-builder job).
+- **Letter I's last two items are with one Opus builder** (owner's standing choice, 2026-12-20): I2 on `feat/jasad-i2-advise`, then I3. It reports PRs and guide text to the lead; its results go in "STATUS — C2 and I" when they land.
+- **Next:** I2 → I3 (the builder) · the course drill row · J4's three owner questions.
 
 ---
 
@@ -721,7 +740,14 @@ three ⛔ questions with the owner's answers or "open" + `cites=N ok=N` from a s
 builder's to edit).
 
 ### STATUS — J (appended by whoever builds it)
-_(nothing built yet: specced and baselined 2026-12-20)_
+- **J1 + J2 + J3 ✅ bim-ootb #4239** (issue #4238 → main `2b9612aa6`).
+  - J1 `devtools/code-facts/sustain.js` + `code-facts sustain`: seven lines, replacing ratchet.js's three looser `--measure` numbers. On main: own files over 2,000 lines 17 · longest 4,921 · vendored in two versions 3 (the three three.js builds) · identical vendored bytes 19,372,397 · co-changed pairs 16 · files per commit p90 15 · sw.js share 50 %. `§SUSTAIN_W numbers=7 measured=7 same_as_hand=7/7 planted=3/3 red=2/2 shallow=Y verdict=PASS`.
+  - J2 `devtools/code-facts/scale.js` + `code-facts scale`: 69 logs, 7 buildings with a heap peak. **No saved log prints a model's vertex count**, so the three numbers are NOT MEASURED, each with its reason. The `§` lines found: the bake header `sw=v<N> db=<building>` and `§NIGHT_MEM_WITNESS heapMB=`; `§VERT_WELD_IMPORT` / `§STAFFAGE_CAR_MESH` / `§DUCT_SILHOUETTE` count part-meshes only. → **bake lane (information):** one closing `§SCALE_SUMMARY building= verts= heap_peak= disposed=` line per bake makes all three exact. `§SCALE_W logs=4 buildings=4 with_both=3 stale=1 harvested_same=7/7 planted=Y red=1/1 empty=Y real_logs=69 verdict=PASS`.
+  - J3 `code-facts ratchet --scorecard [--md]`: `§RATCHET_SCORECARD rows=26 ratchets=26 scalable=9 sustainable=17 gated=8 not_measured=4 zero_for_unmeasured=0` · `§RATCHET_W ratchets=26 measured=22 not_measured=4 … scorecard_rows=26 red=5/5 verdict=PASS`.
+  - **Against the spec:** vendored libraries are named by their path under the vendor folder, and docs files are not libraries (base names alone counted 7). The 90-day window uses local dates. `ratchet.js` reads a command's `NOT MEASURED: <why>` as NOT MEASURED. The doc-fitted 0.173 and 21.96 M stay as baselines.
+  - → 4D lane: nothing (no 4D file measured or changed).
+- **J4 ⛔ (measured, asked):** L1 Viewer r186 / Modeller r184 · L2 19.4 MB repeated (> 5 MB) · L3 49 % of commits after B4-HASH (> 25 %). The questions and proposals are in `SCALE_SUSTAIN_RATCHETS.md` §RESULT.
+- **J5 ✅** `SCALE_SUSTAIN_RATCHETS.md`: the DONE line, §RESULT = the scorecard + three lines + the three questions + `§CITES cites=6 ok=6 bad=0 verdict=PASS` (`scripts/code_arch/check_cites.js`, new; red: a planted bad file and a line past the end, both caught). The 'resume Fable review' memory trigger should now point at that §RESULT (a memory file, the lead's housekeeping).
 
 ---
 
