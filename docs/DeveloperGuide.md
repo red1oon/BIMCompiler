@@ -857,7 +857,10 @@ viewer/grid_drag.js  658   onPointerUp    same file  EXACT      viewer/grid_drag
 rows as `q @touches`. Middle: a light model of a building, one tile for each element class of the Duplex sample (wall, slab, door, window, beam, pipe segment …).
 A tile lights when a table the function touches concerns it: orange when it writes, blue when it reads, with what that table means (`moves`, `shapes`,
 `identifies`, `relates`, `schedules` …). Bottom: the function's steps. A click on a row or a step opens its line. Nothing is run: the panel shows what the code
-would touch. Rows that have no place on the building yet (a shared-object field, a `§` line, a call into another module, an ERP table) are listed under
+would touch. Below the building is a second picture for ERP tables: the documents of the trade cycle in order (requisition, order, shipment / receipt, invoice,
+matching, payment, inventory, posting, costing). A table lights the document its window belongs to, with the window's name on the tile (`c_order` lights
+*Order* as `Sales Order + Purchase Order`); the window is the one the dictionary gives the table (its Zoom window). Rows that have no place on either picture
+(a shared-object field, a `§` line, a call into another module, a table of another ERP module) are listed under
 "Not on the picture", so nothing is hidden. What a table means is one hand-kept file, `devtools/code-facts/light_model.json`: add a line for a new table.
 After a pull, pack and install the add-on again to get new commands: `node devtools/vscode/pack.js`, then
 `code --install-extension devtools/vscode/dist/code-facts-0.1.0.vsix`, then *Developer: Reload Window*.
