@@ -5798,8 +5798,11 @@ A tile lights when a table the function touches concerns it: orange when it writ
 would touch. When the SQL tests the class itself (<code>ifc_class = 'IfcDoor'</code>) only that tile lights, marked <em>named in the SQL</em>; a statement the text does not
 prove narrow (a <code>NOT</code>, a <code>CASE</code>, an outer join …) keeps the whole building lit. Below the building is a second picture for ERP tables: the documents of the trade cycle in order (requisition, order, shipment / receipt, invoice,
 matching, payment, inventory, posting, costing). A table lights the document its window belongs to, with the window's name on the tile (<code>c_order</code> lights
-<em>Order</em> as <code>Sales Order + Purchase Order</code>); the window is the one the dictionary gives the table (its Zoom window). Rows that have no place on either picture
-(a shared-object field, a <code>§</code> line, a call into another module, a table of another ERP module) are listed under
+<em>Order</em> as <code>Sales Order + Purchase Order</code>); the window is the one the dictionary gives the table (its Zoom window). A third picture, <em>On the app</em>, is for
+the fields of the shared object (<code>A.camera</code>, <code>A.dbQuery</code> …): a field lights the file that SETS it, its owner, as a column belongs to a table. Blue = the
+function reads it, orange = it sets it, green = the field holds a function and this function calls it. So one look says which parts of the app a function
+leans on (<code>scene.js</code> for the camera, <code>db.js</code> for the query). Nobody keeps that list: it is read from the dictionary's own rows. Rows that have no place on
+any picture (a field no file sets, a <code>§</code> line, a call into another module, a table of another ERP module) are listed under
 "Not on the picture", so nothing is hidden. What a table means is one hand-kept file, <code>devtools/code-facts/light_model.json</code>: add a line for a new table.
 After a pull, pack and install the add-on again to get new commands: <code>node devtools/vscode/pack.js</code>, then
 <code>code --install-extension devtools/vscode/dist/code-facts-0.1.0.vsix</code>, then <em>Developer: Reload Window</em>.</p>
