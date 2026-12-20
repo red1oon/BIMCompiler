@@ -62,4 +62,4 @@ Chat report: PR link, the worst number in one line, question count. No code, no 
 - **Recommendation (not decided by the owner):** fold the three unowned groups into the software lane as its next part: ONE baseline file + a `code-facts ratchet` verb in the "Ship safely" group (the checker this file's step 4 describes), F-2's ceilings first. Then retire the 'resume Fable review' trigger, or point it at that part. Static measurement only still holds; the 4D fence still holds.
 
 ## §RESULT
-_(empty; see §ASSESSMENT 2026-12-19)_
+**2026-12-20: built in the software lane, not here** (as §ASSESSMENT recommended): `code-facts ratchet` + ONE baseline file `devtools/code-facts/ratchets.json` (bim-ootb #4207), the read-coverage ratchets gated in CI next (C2). Status and numbers: `prompts/JASAD_ROADMAP.md` C1 / C2. The 'resume Fable review' trigger should point there (a memory file: the session lead's to repoint).
