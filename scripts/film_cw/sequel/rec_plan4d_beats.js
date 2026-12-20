@@ -121,6 +121,7 @@ module.exports = async function beats(K) {
   } else NO('p4', 'Requisition not opened');
 
   // ── P5 the Home's 4D/5D button -> the plant -> the 4D/5D page (a second tab; the screencast follows it) ──
+  PL.filter((l) => /§UDP-ORDER-TIP/.test(l)).slice(-4).forEach((l) => say('§SEQ_PAGE ' + l.slice(0, 200)));
   beat('x_relogin');   // a cut marker: the Home is reached by signing in again (off the film), so the buying beat ends here
   await toLogin(); await loginAs('Civil Works', 'cwadmin'); await hold(1200);
   beat('p5_home');
