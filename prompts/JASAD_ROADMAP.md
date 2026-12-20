@@ -32,6 +32,11 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | I1 | Completions from the dictionary (tables, columns, shared fields, § tags, global members) | 3 Write | READY | nothing |
 | I2 | Warnings as you type: what CI will say, before the push | 3 Write | READY | B2 (merged) |
 | I3 | Insert the house pattern: a read / write of a table copied from how the app already does it | 3 Write | READY | nothing |
+| J1 | The SUSTAIN ratchets (long files, vendored versions, co-changed pairs, files per commit, `sw.js` share) | 2 Trust | READY (a resume JASAD session) | C1 (merged) |
+| J2 | The SCALE ratchets, harvested from saved logs (heap per million vertices, largest model, geometry released) | 2 Trust | READY | C1 (merged) |
+| J3 | The scorecard (`ratchet --scorecard`), the Fable review's deliverable | 2 Trust | READY | J1, J2 |
+| ⛔ J4 | Three levers: one three.js, one copy of identical libraries, `sw.js` written at deploy | 2 Trust | OWNER | three questions, each measured first |
+| J5 | Close `SCALE_SUSTAIN_RATCHETS.md` (the Fable review DONE) | 2 Trust | READY | J1 to J3 |
 | ⛔ G1 | The commit gate RUNS the impact's witnesses | 2 Trust | OWNER | "May the bump gate run the witnesses of files that read what a changed file writes, within the 10-minute budget?" |
 | ⛔ G2 | A declaration GENERATES the access code that runs | 3 Write | OWNER | "May a row in the dictionary generate code a user's browser runs (today it only checks)?" |
 | ⛔ G3 | The add-on as a released install file | 5 Community | OWNER | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
@@ -598,6 +603,109 @@ without its dictionary rule) are the owner's to approve; the session lead holds 
 
 ### STATUS — C2 and I (the builder appends here)
 _(nothing built yet: specced 2026-12-20)_
+
+---
+
+## J — THE FABLE REVIEW, FINISHED: the SCALE and SUSTAIN ratchets, the scorecard, three levers   (owner 2026-12-20)
+
+**Owner, 2026-12-20:** *"Finish off Fable review as more detailed implementation specs, so a resume JASAD will handle them."*
+**What this is.** `prompts/SCALE_SUSTAIN_RATCHETS.md` ▶ TASK (never run as written) asked for: measure → scorecard → ONE baseline file +
+checker → three levers → close. Its checker exists (C1, bim-ootb #4207: `code-facts ratchet`, `devtools/code-facts/ratchets.json`, 13
+lines on 2026-12-20; C2 gates the read-coverage ones). This letter is everything of that task still open, as build specs. When J is ✅
+the Fable review is DONE and its file is closed with a pointer here. **A "resume JASAD" session picks J up after the roadmap builder's
+list (E1, D1, I1 to I3, F1, F2), or sooner on the owner's word.** Static measurement only; the 4D fence holds (measure `schedule_*`,
+`support_sweep`, `cpm_schedule`, `rates`, `tm_*`; change none; what is found there goes under "→ 4D lane" in STATUS).
+**Measured by the session that wrote this, bim-ootb main 2026-12-20 (re-measure before quoting; each number has its command below):**
+22 app `.js` files over 2,000 lines, of which 4 are vendored copies (`web-ifc-api-iife.js` ×3 at 73,617 lines, `pdfkit.standalone.js`
+53,498), so **18 of the project's own**; the longest own files: `viewer/streaming.js` 4,915 · `viewer/cinema_path_editor.js` 4,461
+(protected lane) · `viewer/scene.js` 4,004 · `viewer/schedule_author.js` 3,825 (4D fence) · **vendored copies:** `sql-wasm.js` 4 copies
+/ 1 distinct, `sql-wasm.wasm` 4 / 1, `web-ifc-api-iife.js` 3 / 1, `sql-wasm-fts5.js` 2 / 1, **`three.core.min.js` 2 copies / 2 distinct,
+`three.module.min.js` 2 / 2 (the Viewer and the Modeller ship different three.js builds)** · **90 days of `git log origin/main`,
+no merges:** 2,407 commits; files per commit median 5, p90 15; **1,211 commits (50 %) touch a `sw.js`**; 16 pairs of app files
+co-changed in more than half of either's commits (at least 5 times), top: `common/door/red1.js` + `words_core.js` (19) ·
+`modeller/dxf_export_ui.js` + `viewer/wing_2d.js` (17) · `common/comm/comm_roster.js` + `comm_store.js` (16); churn: `viewer/main.js`
+132 commits, `modeller/dxf2bim_import.js` 67, `modeller/dxf_import_ui.js` 67, `viewer/scene.js` 63.
+
+**Order: J1 → J2 → J3 → J4 → J5.** J1 + J2 + J3 = ONE bim-ootb PR (dev-side only) and ONE BIMCompiler PR; J4 is three owner questions.
+
+### J1 — the SUSTAIN ratchets   (READY)
+**Build.** `devtools/code-facts/sustain.js` (one lib, plain node, `git` and `fs` only; no dictionary needed) with one function per
+number, each returning `{ value, rows }` (the rows are what a person reads when the number is worse); a verb
+`code-facts sustain [<name>] [--json]` prints `Name | Value | Top rows`; one line per number in `ratchets.json`, `how` =
+`node devtools/code-facts/code-facts.js sustain <name> --value` (prints ONE number). None is gated in CI in this item (Decided below).
+| `name` | Definition (exact) | Direction | Expect about |
+|---|---|---|---|
+| `own_files_over_2000_lines` | tracked `*.js` under `viewer/ modeller/ erp/ common/ capex/`, not under a `tests/` or `lib/` folder, not `*.min.js`, not a file a `lib/` copy of exists for (vendored: decided by `vendored()` below), with more than 2,000 lines (`\n` count) | down | 18 |
+| `longest_own_file_lines` | the largest of that population | down | 4,915 |
+| `vendored_names_with_two_versions` | `vendored()` = tracked files under any `lib/`, `sqljs/`, `pdfwriter/` folder (not `node_modules`, not `sandbox/`), grouped by base name; the count of names with two or more copies whose sha256 differ | down | 2 |
+| `vendored_duplicate_bytes` | for names whose copies are byte-identical: bytes × (copies − 1), summed | down | measure |
+| `cochanged_pairs` | over `git log --since="90 days ago" --no-merges --name-only origin/main`: pairs of own app files (population of row 1, any length; commits touching more than 30 such files skipped; `sw.js` excluded) changed together at least 5 times AND in more than half of EACH file's commits | down | 16 |
+| `files_per_commit_p90` | the same log, all files: the 90th percentile of files per commit | down, tolerance 2 | 15 |
+| `sw_commit_share_pct` | the same log: commits touching any `sw.js` ÷ commits, in percent, rounded | down, tolerance 3 | 50 |
+The 90-day numbers move with the calendar: store `measured_at` and the window's two dates; `ratchet` compares them with their tolerance.
+**Witness** `devtools/code-facts/tests/witness_sustain.js`, `§SUSTAIN_W numbers= measured= same_as_hand= planted= red= verdict=`:
+each number equals an independent count written apart (a shell pipeline: `git ls-files | xargs wc -l`, `sha256sum`, `git log` +
+`sort | uniq -c`), on the real tree · planted temp repo: one file of 2,001 lines → 1; two copies of `lib/x.js` differing by a byte →
+1; two files committed together 5 times out of 6 → 1 pair · **red:** a count that includes `tests/` · a pair rule that needs only ONE
+file's half · INCONCLUSIVE in a tree with no git history (a shallow CI checkout: `fetch-depth` is 1; the witness says so, it does not
+print 0).
+**Decided (session):** *not gated in CI.* A long file grows while a lane works in it; a gate would stop work to make a point. The
+numbers are shown by `code-facts ratchet` and by the scorecard; C2's `--accept --why` path is kept for the day the owner wants a gate.
+
+### J2 — the SCALE ratchets, read from what was already run   (READY; nothing is run in a browser)
+**State.** `ratchets.json` has `f2_heap_per_million_vertices` and `f2_init_ms` as `manual:` with no value. CLAUDE.md §PERF BUDGET and
+`docs/BrowserScaleBenchmark.md` state: heap ≈ 0.17 GB per million vertices; the largest reference model about 22 million vertices,
+peak 3.4 to 3.8 GB.
+**Build.** `devtools/code-facts/scale.js`: a HARVESTER, not a measurer. It reads saved logs only: the folders `witness_kit/paths.js`
+knows plus `~/.cache/bim4d/*/witness.log` and the bake logs (find the real places first: `grep -rl "performance.memory\|§MEM_LEDGER\|§MEM_PROBE"`
+over the viewer source names the `§` lines that carry heap and vertex counts; list them in STATUS). For each building found in a log:
+`Building | Vertices | HeapPeakBytes | HeapPerMillionVerts | Log | LoggedAt | CodeStamp`. Numbers: `heap_gb_per_million_vertices` (the
+median over the buildings with both values; down, tolerance 0.02) · `largest_model_loaded_vertices` (up) ·
+`geometry_released_off_screen` (bytes or meshes disposed, from the `§` line that reports a dispose; up; `NOT MEASURED` when no log holds
+one, which is the expected first answer: CLAUDE.md says nothing is disposed today). A log older than 60 days or with no code stamp is
+shown `STALE`, its number reported and not stored. Building names are printed as the logs give them in the terminal; in any committed
+file use "reference building 1, 2, 3" (no client name).
+**Witness** `devtools/code-facts/tests/witness_scale.js`, `§SCALE_W logs= buildings= with_both= stale= harvested_same= planted= red= verdict=`:
+a planted log folder with two buildings' lines → the two rows and the median by hand · a log with heap and no vertex count → not
+in the median, listed · **red:** a harvester that takes the LAST heap line instead of the peak · INCONCLUSIVE when no log is found
+(a CI runner), never 0.
+**Lever it opens (not built here):** a bake that prints one closing `§SCALE_SUMMARY building= verts= heap_peak= disposed=` line makes
+this exact; that touches the bake code: hand it to the lane that owns the bake, as information.
+
+### J3 — the scorecard   (READY; needs J1, J2)
+`code-facts ratchet --scorecard [--md]`: ONE table of every line of `ratchets.json`:
+`Metric | Scalable or Sustainable | Baseline | At commit | How it is measured | Gated in CI | Now | Verdict`. `--md` prints the Markdown that
+is pasted into `prompts/SCALE_SUSTAIN_RATCHETS.md` §RESULT (the task's deliverable), with the date and commit. Witness: in W-RATCHET,
+`scorecard_rows = ratchets` and every `NOT MEASURED` shown as such (**red:** a row printed with value 0 for a number never measured).
+Developer Guide §9 (what breaks): one paragraph "the numbers that must not get worse", linking the scorecard command.
+
+### J4 — the three levers (each changes what users load or how a deploy works: the OWNER's, one question each)
+- **⛔ L1 one three.js for the Viewer and the Modeller.** Measured: `viewer/lib/three.core.min.js` and `modeller/lib/three.core.min.js`
+  differ in bytes (also `three.module.min.js`). Before asking: read each copy's version from its own header (the release number) and
+  state both. *Question:* "The Viewer and the Modeller ship two different three.js builds (rN and rM). Move both to one, with the
+  render witnesses of both apps re-run, or keep them apart?" Proposal: one, the newer, as its own PR with both apps' witness suites.
+- **⛔ L2 one copy of each identical library.** Measured: `sql-wasm.js` + `.wasm` ×4 and `web-ifc-api-iife.js` ×3 are byte-identical
+  copies in different app folders. Each app precaches its own. *Question:* "Serve one shared copy from `common/lib/` (a manifest
+  change in three `modules.json`, new precache paths, a bump of all three apps), saving about N MB of repeated download for a user of
+  two apps (N = `vendored_duplicate_bytes`, J1), or leave the apps self-contained?" Proposal: measure N first; do it only if N is
+  above 5 MB, because self-contained apps are simpler to move.
+- **⛔ L3 `sw.js` out of the commit stream.** Measured: half of all commits in 90 days touch a `sw.js`; CLAUDE.md calls it "the conflict
+  magnet". Part B already writes `sw.js` from `modules.json` with content hashes. Before asking: measure the share for commits AFTER
+  2026-11-23 (B4-HASH) alone. *Question:* "Write `sw.js` at deploy time only (not committed), so parallel sessions stop colliding on
+  it?" Cost: the deploy workflow changes and a local run needs one generate step (`scripts/dev.js` can do it). Proposal: yes if the
+  share after B4-HASH is still above 25 %.
+The long files are NOT a lever here: splitting them is `prompts/REFACTOR_FOR_READERS.md`'s job and two of the four longest are fenced
+(film / camera, 4D). The ratchet only stops the count from growing unseen.
+
+### J5 — close the Fable review   (after J1 to J3; J4's questions asked)
+In `prompts/SCALE_SUSTAIN_RATCHETS.md`: §RESULT = the J3 scorecard + "what this adds over the code-design parts" (three lines) + the
+three ⛔ questions with the owner's answers or "open" + `cites=N ok=N` from a script that checks every `file:line` this letter and
+§RESULT cite at the commit measured (the task's step 6); first line of the file: "DONE <date>: see §RESULT; live numbers:
+`code-facts ratchet --scorecard`". Tell the session lead to retire the 'resume Fable review' memory trigger (a memory file: not a
+builder's to edit).
+
+### STATUS — J (appended by whoever builds it)
+_(nothing built yet: specced and baselined 2026-12-20)_
 
 ---
 
