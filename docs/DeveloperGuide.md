@@ -548,6 +548,12 @@ For bim-compiler specs to show in a `§TAG` hover, keep the two clones side by s
 `bimDevtools.compilerRoot`. Its witnesses (node only, no VS Code needed) are listed in its `README.md`.
 
 
+**What CI will say, on save** (`code-facts advise <file>`). The add-on marks, in its `code-facts-advise` list, a table this file writes
+without being on that table's line in `<app>/questions.json` (a Warning: CI fails it; the quick fix adds the file to the line). It also marks,
+as Information and Hints: a column the named table does not have, a table name built at run time from literals, the first write anywhere of a
+field of the shared object, and a write of the shared object the index cannot tie. A rule that fires on more than 3 % of files is off by
+default (`unknown-table`, 9.5 %): `codeFacts.adviseRules` turns it on, and `codeFacts.assist` turns off the hints or everything.
+
 **The same facts in a terminal: `code-facts`.** `node devtools/code-facts/code-facts.js help` lists its verbs: `where <field>`, `uses <field>`, `tag <§TAG>`,
 `loaded <file>`, `cost [base]`, `last <file>`, `context <file>`, `check [base]`, `doctor <db>`, `story <journal>`, `pure`, `bump …`. It runs the same code as Code Facts and the
 code-facts server, so all three give the same answer (W-CODEFACTS-CLI checks each verb against the server). It is read-only except `bump`, which is
@@ -882,6 +888,14 @@ node devtools/code-facts/code-facts.js q 'new Query("elements_meta","ifc_class=?
 node devtools/code-facts/code-facts.js q 'new Query("AD_Window","Name LIKE ?").setParameters("Sales%").setOnlyActiveRecords(true).list()' --db erp/ad_seed.db
 ```
 
+**Copy how the app already does it.** Before you write a new read or write of a table, ask how this app already does it.
+`code-facts pattern <table> --mode R|W --file <your file>` lists the app's own statements on that table, grouped by shape (literals and
+parameters as `?`), most used first. Each row names the file and line it was copied from, and the database handle your file already uses for
+that kind of statement; `--insert 1` prints the top one. In VS Code, *Code Facts: Insert a read / write of a table…* puts it at the cursor
+with a comment naming its example. It inserts text only. If the app never reads or writes that table it says "no example in this app" and
+offers nothing. For a write, save the file: the editor shows `undeclared-writer` until the file is on the table's line (use the quick fix,
+or `code-facts advise <file> --fix`).
+
 **4. Open it as windows in the ERP** (on your own machine only; it refuses on a deployed site):
 
 1. `node devtools/code-facts/code-facts.js dict --bundle` then `node scripts/dev.js` (the local server).
@@ -976,6 +990,9 @@ business data, not at code.
 ---
 
 ## 5. Changing things
+
+The editor shows what CI will say: save the file and read the Code Facts problems before you push (`code-facts advise <file>` in a
+terminal; `--fix` declares a new writer).
 
 ### 5.1 Any edit to a file the browser loads
 
