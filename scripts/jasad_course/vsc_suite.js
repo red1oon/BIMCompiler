@@ -18,7 +18,7 @@ async function typeText(text) { const req = path.join(OUT, 'type.req'); fs.write
 const findLine = (file, re) => { const L = fs.readFileSync(path.join(WORK, file), 'utf8').split('\n'); for (let i = 0; i < L.length; i++) if (re.test(L[i])) return i + 1; return 0; };
 exports.run = async function () {
   try {
-    for (const c of ['workbench.action.closeAuxiliaryBar', 'workbench.action.closePanel', 'workbench.action.closeSidebar', 'workbench.action.closeAllEditors']) await ex(c);
+    for (const c of ['workbench.action.closeAuxiliaryBar', 'workbench.action.closePanel', 'workbench.action.closeAllEditors']) await ex(c);
     const ext = vscode.extensions.getExtension('bim-devtools.code-facts'); if (!ext) throw new Error('Code Facts is not loaded');
     const api = await ext.activate(), st = await api.whenDict();
     log(SEC + 'FILM_CODEFACTS active=' + ext.isActive + ' version=' + ext.packageJSON.version + ' from=' + ext.extensionPath + ' dict_ok=' + !!(st && st.ok) + ' dict_stale=' + !!(st && st.stale));
@@ -27,7 +27,8 @@ exports.run = async function () {
     let doc = null, ed = null;
     for (const e of J.exercises.filter(x => x.needs === 'vscode')) for (let i = 0; i < e.steps.length; i++) {
       const v = e.steps[i].vsc || { action: 'hold' }, a = v.action;
-      if (a === 'quickOpen') { await ex('workbench.action.closeQuickOpen'); fire('workbench.action.quickOpen'); await sleep(1500); if (v.arg) await typeText(v.arg); }
+      if (a === 'explorer') { if (v.file) { doc = await vscode.workspace.openTextDocument(vscode.Uri.file(path.join(WORK, v.file))); ed = await vscode.window.showTextDocument(doc, { preview: false }); await sleep(1200); } await ex('workbench.view.explorer'); await sleep(1800); }
+      else if (a === 'quickOpen') { await ex('workbench.action.closeQuickOpen'); fire('workbench.action.quickOpen'); await sleep(1500); if (v.arg) await typeText(v.arg); }
       else if (a === 'closeQuick') { await ex('workbench.action.closeQuickOpen'); await sleep(500); }
       else if (a === 'openFile') { await ex('workbench.action.closeQuickOpen'); doc = await vscode.workspace.openTextDocument(vscode.Uri.file(path.join(WORK, v.file))); ed = await vscode.window.showTextDocument(doc, { preview: false }); await sleep(1500); }
       else if (a === 'find') { await ex('actions.find'); await ex('editor.actions.findWithArgs', { searchString: v.text, isRegex: false }); await sleep(1200); }

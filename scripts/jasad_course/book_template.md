@@ -49,13 +49,13 @@
 .md-typeset .lab-why { margin: .6em 0 1em; }
 .md-typeset table.lab-steps { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 10pt; }
 .md-typeset table.lab-steps td { vertical-align: top; border: 0; border-top: 1px solid #c6c6c6; padding: 8pt 6pt; }
-.md-typeset table.lab-steps td.lab-step { width: 44%; }
-.md-typeset table.lab-steps td.lab-pic { width: 56%; }
+.md-typeset table.lab-steps td.lab-step { width: 38%; }
+.md-typeset table.lab-steps td.lab-pic { width: 62%; }
 .lab-n { color: #0f62fe; font-weight: 700; margin-bottom: 2pt; }
 .lab-step p { margin: 2pt 0; }
 .md-typeset pre.lab-type { margin: 4pt 0; padding: 4pt 6pt; background: #f4f4f4; border-left: 3px solid #0f62fe; font-family: monospace; font-size: 9pt; white-space: pre-wrap; word-break: break-all; }
 .lab-see { font-size: 9.5pt; }
-.lab-pic img { width: 100%; max-height: 55mm; object-fit: contain; object-position: left top; border: 1px solid #8d8d8d; display: block; }
+.lab-pic img { width: 100%; max-height: 60mm; object-fit: contain; object-position: left top; border: 1px solid #8d8d8d; display: block; }
 .lab-cap { font-size: 8pt; color: #525252; margin: 1pt 0 3pt; }
 .lab-note { font-size: 8.5pt; background: #f4f4f4; border-left: 3px solid #8d8d8d; padding: 3pt 6pt; margin: 3pt 0; color: #393939; }
 .lab-note b { color: #0f62fe; }
@@ -65,7 +65,7 @@
 .md-typeset pre.lab-ref { font-size: 6.5pt; white-space: pre-wrap; word-break: break-all; }
 details.lab-ans { margin: 2pt 0 4pt 12pt; }
 @media (max-width: 700px) { .md-typeset table.lab-steps, .md-typeset table.lab-steps tbody, .md-typeset table.lab-steps tr, .md-typeset table.lab-steps td { display: block; width: 100% !important; } }
-@media print { .md-typeset table.lab-steps td { height: 62mm; } .lab-why { break-after: avoid; page-break-after: avoid; } details.lab-ans { display: none; } .md-typeset table.lab-steps tr { break-inside: avoid; page-break-inside: avoid; } .md-typeset { font-size: 10.5pt; } .lab-pic img { max-height: 55mm; } .lab-unit-open li { margin: 3pt 0; } }
+@media print { .md-typeset table.lab-steps td { height: 62mm; } .lab-why { break-after: avoid; page-break-after: avoid; } details.lab-ans { display: none; } .md-typeset table.lab-steps tr { break-inside: avoid; page-break-inside: avoid; } .md-typeset { font-size: 10.5pt; } .lab-pic img { max-height: 60mm; } .lab-unit-open li { margin: 3pt 0; } }
 </style>
 <style>.uat-cover { border: 1px solid #888; border-radius: 4px; padding: .4em 1em .8em; margin: 1em 0 1.6em; } .uat-cover table:not([class]) { width: 100%; }</style>
 

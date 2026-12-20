@@ -10,20 +10,23 @@
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process'), crypto = require('crypto');
 const HERE = __dirname, SHOTS = path.join(HERE, 'out', 'shots'), IMG = path.join(HERE, '..', '..', 'docs', 'img', 'jasad_course'), INDEX = path.join(SHOTS, 'index.json');
-const VERSION = 'terminal-v1', COLS = 84, MAXLINES = 12, MAXBYTES = 150 * 1024;
+// Geometry, chosen so that the type is readable ON PAPER: a picture is FONT px type, CHAR px per character (0.6 em, mono), PAD px of margin each side, COLS characters wide. It prints at the width of the picture cell
+// (about 111 mm of the 186 mm text width), so a letter is FONT x cell_mm / width_px mm high: at COLS 70 that is about 7.1 pt (the witness computes it for every picture: terminal_type_pt_min).
+const VERSION = 'terminal-v2', FONT = 15, CHAR = 9, PAD = 32, COLS = 70, WIDTH = COLS * CHAR + PAD + 2, CONTEXT = 5, MAXBYTES = 150 * 1024;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** The part of the saved text to draw. -> { prompt, lines:[{t, mark:[a,b]|null, grey}], markFound, markCut } */
-function layout(text, mark, wrap) {
+function layout(text, mark, wrap, last) {
   const all = text.replace(/\n$/, '').split('\n'), prompt = all[0].replace(/^\$ /, '');
   let out = all.slice(1);
   if (wrap) out = out.flatMap(l => { const r = []; for (let k = 0; k < Math.max(1, l.length); k += COLS) r.push(l.slice(k, k + COLS)); return r; });
   let mi = -1, mAt = -1;
-  if (mark) { for (let i = 0; i < out.length; i++) { const k = out[i].indexOf(mark); if (k >= 0) { mi = i; mAt = k; break; } } }
+  if (mark) { for (let i = last ? out.length - 1 : 0; last ? i >= 0 : i < out.length; i += last ? -1 : 1) { const k = out[i].indexOf(mark); if (k >= 0) { mi = i; mAt = k; break; } } }   // the first line that holds it, or the LAST when the step says `last`
   const inPrompt = mark && mi < 0 && prompt.indexOf(mark) >= 0;
   const found = !mark || mi >= 0 || inPrompt, cut = mi >= 0 && mAt + mark.length > COLS;
   let start = 0, end = out.length;
-  if (out.length > MAXLINES) { start = mi >= 0 ? Math.min(Math.max(mi - 5, 0), out.length - MAXLINES) : 0; end = start + MAXLINES; }
+  const SPAN = 2 * CONTEXT + 1;
+  if (out.length > SPAN) { start = mi >= 0 ? Math.min(Math.max(mi - CONTEXT, 0), out.length - SPAN) : 0; end = start + SPAN; }
   const lines = [];
   if (start > 0) lines.push({ t: '… ' + start + ' more line' + (start === 1 ? '' : 's') + ' above', grey: true });
   for (let i = start; i < end; i++) { let t = out[i], m = null; if (i === mi && !cut) m = [mAt, mAt + mark.length];
@@ -36,7 +39,7 @@ function html(L) {
   const line = (t, m) => m ? esc(t.slice(0, m[0])) + '<span class="mk">' + esc(t.slice(m[0], m[1])) + '</span>' + esc(t.slice(m[1])) : esc(t);
   const body = L.lines.map(l => '<div class="l' + (l.grey ? ' g' : '') + '">' + (l.grey ? esc(l.t) : line(l.t, l.mark)) + '</div>').join('');
   return '<!doctype html><html><head><meta charset="utf-8"><style>' +
-    '*{box-sizing:border-box;margin:0;padding:0} body{background:#fff;width:804px} #win{width:804px;background:#161616;border:1px solid #525252;font-family:"DejaVu Sans Mono",monospace;font-size:15px;line-height:21px;color:#e0e0e0}' +
+    '*{box-sizing:border-box;margin:0;padding:0} body{background:#fff;width:' + WIDTH + 'px} #win{width:' + WIDTH + 'px;background:#161616;border:1px solid #525252;font-family:"DejaVu Sans Mono",monospace;font-size:' + FONT + 'px;line-height:19px;color:#e0e0e0}' +
     '.bar{height:26px;background:#262626;border-bottom:1px solid #393939;color:#a8a8a8;font-size:12px;line-height:26px;padding:0 12px;font-family:"DejaVu Sans",sans-serif;position:relative}' +
     '.bar i{display:inline-block;width:10px;height:10px;border-radius:5px;background:#525252;margin-right:6px;vertical-align:-1px} .bar b{position:absolute;left:0;right:0;text-align:center;font-weight:400}' +
     '.in{padding:10px 16px 14px;white-space:pre} .p{color:#fff;white-space:pre-wrap;word-break:break-all} .p:before{content:"$ ";color:#42be65} .l{white-space:pre;color:#d0d0d0} .g{color:#8d8d8d}' +
@@ -62,7 +65,7 @@ async function makeAll(J, k) {
     ex.steps.forEach((st, i) => {
       const id = k.sid(ex, i), f = path.join(SHOTS, id + '.txt'); total++;
       if (!fs.existsSync(f)) { bad.push(id + ': no saved output'); return; }
-      const text = fs.readFileSync(f, 'utf8'), mark = markOf(st, k.tokens, k.refOf(ex, i)), key = sha(VERSION + '\n' + text + '\n' + mark + '\n' + !!st.wrap), png = path.join(IMG, id + '.png'), L = layout(text, mark, st.wrap);
+      const text = fs.readFileSync(f, 'utf8'), mark = markOf(st, k.tokens, k.refOf(ex, i)), key = sha(VERSION + '\n' + text + '\n' + mark + '\n' + !!st.wrap + !!st.last), png = path.join(IMG, id + '.png'), L = layout(text, mark, st.wrap, st.last);
       if (!L.found) { bad.push(id + ': mark "' + mark + '" not found in the saved output'); return; }
       if (L.cut) { bad.push(id + ': mark "' + mark + '" sits beyond column ' + COLS + ' (cut off)'); return; }
       if (idx[id] === key && fs.existsSync(png)) { kept++; return; }
@@ -73,7 +76,7 @@ async function makeAll(J, k) {
   if (todo.length) {
     const br = await puppeteer().launch({ headless: 'new', args: ['--no-sandbox'] });
     try {
-      const pg = await br.newPage(); await pg.setViewport({ width: 804, height: 600, deviceScaleFactor: 1 });
+      const pg = await br.newPage(); await pg.setViewport({ width: WIDTH, height: 600, deviceScaleFactor: 1 });
       for (const t of todo) {
         await pg.setContent(html(t.L), { waitUntil: 'load' }); const el = await pg.$('#win'); await el.screenshot({ path: t.png });
         squeeze(t.png); const size = fs.statSync(t.png).size;
@@ -87,4 +90,4 @@ async function makeAll(J, k) {
   let bytes = 0; try { for (const f of fs.readdirSync(IMG)) bytes += fs.statSync(path.join(IMG, f)).size; } catch (e) { /* none */ }
   return { line: '§JASAD_SHOTS terminal_steps=' + total + ' drawn=' + drawn + ' kept=' + kept + ' failed=' + bad.length + ' folder_bytes=' + bytes, failed: bad.length, drawn, kept, bad };
 }
-module.exports = { makeAll, layout, html, COLS, MAXLINES, VERSION };
+module.exports = { makeAll, layout, html, COLS, FONT, CHAR, PAD, WIDTH, CONTEXT, VERSION };

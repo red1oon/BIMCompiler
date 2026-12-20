@@ -3,8 +3,9 @@
 # (Xvfb on its OWN display number :91, 1920x1080; no session bus, no Wayland: nothing appears on anyone's screen), a THROWAWAY profile, --disable-gpu, the add-on loaded from the bim-ootb tree. ONE run at a time.
 # Usage: OOTB=<bim-ootb tree> DICT=<a code dictionary file> JSON=<exercises.json> OUTDIR=<folder for the stills and the log> ./shoot_vsc.sh     Read $OUTDIR/shots_vsc.log after every run.
 set -u
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; OUT="$OUTDIR"; WORK="$(cd "$OOTB" && pwd)"; PROF="$(mktemp -d /tmp/jasad-course-vsc-XXXXXX)"; DISP=":91"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; OUT="$OUTDIR"; REAL="$(cd "$OOTB" && pwd)"; PROF="$(mktemp -d /tmp/jasad-course-vsc-XXXXXX)"; DISP=":91"
 BIN="${VSCODE_BIN:-/snap/code/current/usr/share/code/code}"; [ -x "$BIN" ] || { echo "§JASAD_VSC REFUSED: no VS Code at $BIN"; exit 2; }
+WORK="$PROF/bim-ootb"; ln -s "$REAL" "$WORK"   # the folder is opened under a plain name: the Explorer and the title show "bim-ootb", not the name of a scratch worktree
 mkdir -p "$PROF/user/User/globalStorage" "$PROF/ext" "$OUT/stills"; rm -f "$OUT/shots_vsc.log" "$OUT/done.vsc" "$OUT/shoot.req" "$OUT"/stills/*.png
 cat > "$PROF/user/User/settings.json" <<J
 { "window.zoomLevel": 1, "editor.fontSize": 15, "editor.minimap.enabled": false, "breadcrumbs.enabled": false, "workbench.startupEditor": "none", "workbench.activityBar.location": "hidden",
@@ -14,7 +15,7 @@ cat > "$PROF/user/User/settings.json" <<J
 J
 node -e "const fs=require('fs');fs.writeFileSync(process.argv[1]+'/user/User/globalStorage/storage.json',JSON.stringify({windowsState:{lastActiveWindow:{folder:'file://'+process.argv[2],uiState:{mode:1,x:0,y:0,width:1920,height:1080}},openedWindows:[]}}))" "$PROF" "$WORK"
 Xvfb $DISP -screen 0 1920x1080x24 -nolisten tcp >/dev/null 2>&1 & XPID=$!; sleep 2
-echo "§JASAD_VSC_TREE work=$WORK head=$(git -C "$WORK" rev-parse --short HEAD) profile=$PROF (throwaway, removed at the end) display=$DISP" >> "$OUT/shots_vsc.log"
+echo "§JASAD_VSC_TREE work=$WORK head=$(git -C "$REAL" rev-parse --short HEAD) profile=$PROF (throwaway, removed at the end) display=$DISP" >> "$OUT/shots_vsc.log"
 ( env -u ELECTRON_RUN_AS_NODE -u DBUS_SESSION_BUS_ADDRESS -u WAYLAND_DISPLAY -u XDG_RUNTIME_DIR DISPLAY=$DISP FILM_OUT="$OUT" FILM_WORK="$WORK" FILM_JSON="$JSON" CODE_FACTS_DICT="$DICT" CUDA_VISIBLE_DEVICES="" \
     nice -n 19 ionice -c3 timeout 420 "$BIN" --no-sandbox --disable-gpu --disable-workspace-trust --skip-welcome --skip-release-notes \
     --extensions-dir="$PROF/ext" --user-data-dir="$PROF/user" --extensionDevelopmentPath="$WORK/devtools/vscode/code-facts" --extensionDevelopmentPath="$HERE/../film_jasad_tutorial/dummy_ext" --extensionTestsPath="$HERE/vsc_suite.js" "$WORK" >"$OUT/vsc_stdout.log" 2>&1 ) &
