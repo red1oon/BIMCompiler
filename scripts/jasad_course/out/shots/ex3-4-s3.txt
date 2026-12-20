@@ -1,0 +1,2 @@
+$ node -e "const S=require('./devtools/vscode/code-facts/lib/witness_stub.js'),fs=require('fs');const r=S.make(process.cwd(),'viewer/vo_approve.js',null);fs.writeFileSync(r.path,r.text);console.log(r.path)"
+viewer/tests/witness_vo_approve.js

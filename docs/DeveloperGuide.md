@@ -756,6 +756,7 @@ when it reads a statement. The dictionary has four such coded columns; everythin
 | `CF_Field` / `CF_FieldAccess` | field of the shared object `APP` / place that sets or reads it | `FieldName`, `Mode` (`W` sets, `R` reads), `File`, `Line`, `FunctionName`, `Certainty` (`EXACT`: the name is the shared object by its declaration; `PROBABLE`: by its name only, as a parameter `A` or `D.A`; `TEXT`: inside a string) |
 | `CF_Tag` / `CF_TagSite` | `§` tag / place that prints it | `TagName`, `File`, `Line`, `FunctionName` |
 | `CF_Global` / `CF_GlobalUse` | module a file publishes (`Bonsai`, `ModelTrade` …) / place another file uses it | `GlobalName`, `Member`, `Mode` (`C` calls, `R` reads, `W` sets), `File`, `Line`, `FunctionName` |
+| `CF_Witness` / `CF_WitnessProof` | a witness / a file it proves | `WitnessFile`, `File`, `Rules`, `Strength` (`PROVES`: its header says so; `NAMES`: its text names the file in a string). The last verdict is not stored: `code-facts q @proofs-of <file>` reads it live |
 | `CF_Touch` (a view) | anything a function touches | `What` (`table`, `field`, `tag`, `module`), `Name`, `Mode`, `File`, `Line`, `FunctionName`, `App` |
 | `CF_FunctionKind` (a view) | function that touches something | `Kind`, `WritesTables`, `ReadsTables`, `SetsFields`, `ReadsFields`, `Tags`, `Modules` |
 | `CF_Meta` | fact about this build | `head` (the commit it was built from), `generated`, `stats`, `refs` |
@@ -947,6 +948,10 @@ loaded by a deployed page.
 | everything known about one file | VS Code / terminal | *Context for this file* · `code-facts context <file>` |
 | which code is behind this field on the page | browser | *Developer Tools (VS Code)*, hover the field, press 1-9 |
 | is my change safe to ship | terminal / VS Code | `code-facts check` · `code-facts cost` · the Bump button |
+| what must I re-check if I change this function | terminal / VS Code | `code-facts impact <file> <function>` · *Code Facts: Impact of the function under the cursor* |
+| which witnesses my uncommitted change should run | terminal | `code-facts impact --changed` (a list; it runs nothing) |
+| which witnesses prove this file | terminal | `code-facts q @proofs-of <file>` · `q @proves <witness>` |
+| are the numbers that may only fall still falling (phantom fields, parse errors, boot bytes …) | terminal | `code-facts ratchet` (`--write` locks a gain in, never a loss) |
 | did I add a writer nobody declared | terminal | `code-facts contract` |
 | what changed this record, and who | terminal | `code-facts story <journal> --record <table>:<id>` |
 | is this database healthy | terminal | `code-facts doctor <file.db>` |
@@ -958,6 +963,8 @@ business data, not at code.
 
 **To practise:** `code-facts help`, then `code-facts q @`, then one line from the table above each day. Nothing here writes anything except
 `bump --write` and `dict --declare`.
+
+**The course.** For practice with a question first, a picture of every step and an answer key, work through the [JASAD course: student exercise guide](JASADCourse.md) (a printable PDF too): reading, trusting a change, and changing the code and putting it back.
 
 ---
 

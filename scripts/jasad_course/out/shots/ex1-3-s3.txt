@@ -1,0 +1,7 @@
+$ cf q @touches viewer/vo_approve.js approveVariationOrder
+Line  What   Name       Mode
+34    table  c_order    R
+47    table  c_order    W
+53    table  c_project  R
+54    table  c_project  W
+4 row(s)

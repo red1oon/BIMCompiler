@@ -14,6 +14,7 @@
 //   (spec: prompts/DOCS_DEPLOY_GUARD.md "Printable guides, 2026-11-19 SPEC")
 // PRINT_BREAK=1 removes the sheet's break-after before printing: P1 must FAIL. PRINT_BREAK=clip makes every table wider than the page: P4 must FAIL.
 // PRINT_BREAK=toc writes every Contents number +1 (P11) · PRINT_BREAK=tables drops the keep-whole rule (P10) · PRINT_BREAK=links keeps the print-server links (P8) · =footer no footer (P7) · =cover the cover keeps no break-after (P6) · =h3 no section breaks (P2b). PRINT_NO_NET=1 skips P9 (printed, not PASS).
+//   P13 (course book): at most 4 lab-steps rows on any page (only judged when the page has a table.lab-steps)
 // usage: node scripts/guide/print_check.js --site <built site dir> --page <Name> --out <file.pdf>   exit 0 PASS · 1 FAIL · 3 INCONCLUSIVE / cannot run
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http'), os = require('os'), cp = require('child_process');
@@ -59,8 +60,8 @@ const stop = (code, why) => { say('§PRINT_VERDICT ' + (code === 3 ? 'INCONCLUSI
         // so it goes missing only when the element itself is cut off
         if (atEnd) { if (getComputedStyle(el).position === 'static') el.style.position = 'relative'; s.style.right = '0'; s.style.bottom = '0'; el.appendChild(s); } else el.insertBefore(s, el.firstChild); };
       const root = document.querySelector('.md-content .md-typeset') || document.body, P = { rows: [], heads: [], subs: [], sheet: null, cover: null };
-      Array.from(root.querySelectorAll('table:not([class])')).forEach((t, ti) => Array.from(t.rows).forEach((r, ri) => { if (!r.cells.length) return; const id = 'qqR' + ti + 'X' + ri, text = r.cells[0].innerText.trim().slice(0, 40); put(r.cells[0], id + 'Aqq'); put(r.cells[r.cells.length - 1], id + 'Zqq', true);
-        P.rows.push({ id, text }); }));
+      Array.from(root.querySelectorAll('table:not([class]), table.lab-steps')).forEach((t, ti) => Array.from(t.rows).forEach((r, ri) => { if (!r.cells.length) return; const id = 'qqR' + ti + 'X' + ri, text = r.cells[0].innerText.trim().slice(0, 40); put(r.cells[0], id + 'Aqq'); put(r.cells[r.cells.length - 1], id + 'Zqq', true);
+        P.rows.push({ id, text, lab: t.classList.contains('lab-steps') }); }));
       P.toc = []; Array.from(root.querySelectorAll('.uat-toc a[href^="#"]')).forEach((a, i) => { const el = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))), nx = a.nextElementSibling;
         if (el) put(el, 'qqK' + i + 'qq'); P.toc.push({ href: a.getAttribute('href'), id: 'qqK' + i + 'qq', found: !!el, shown: nx && nx.classList.contains('uat-pg') ? Number(nx.textContent) : null }); });
       const sheet = root.querySelector('.uat-sheet');
@@ -71,7 +72,7 @@ const stop = (code, why) => { say('§PRINT_VERDICT ' + (code === 3 ? 'INCONCLUSI
       if (sheet) { put(sheet, 'qqSAqq'); put(sheet, 'qqSZqq', true); const visible = el => el && getComputedStyle(el).display !== 'none' && el.innerText.trim();
         let b = sheet.previousElementSibling; while (b && !visible(b)) b = b.previousElementSibling; let a = sheet.nextElementSibling; while (a && !visible(a)) a = a.nextElementSibling;
         if (b) put(b, 'qqBEFOREqq', true); if (a) put(a, 'qqAFTERqq'); P.sheet = { before: !!b, after: !!a }; }
-      P.leads = []; Array.from(root.querySelectorAll('table:not([class])')).forEach((t, ti) => { const w = t.closest('.md-typeset__scrollwrap') || t; let b = w.previousElementSibling;
+      P.leads = []; Array.from(root.querySelectorAll('table:not([class]), table.lab-steps')).forEach((t, ti) => { const w = t.closest('.md-typeset__scrollwrap') || t; let b = w.previousElementSibling;
         while (b && !(getComputedStyle(b).display !== 'none' && b.innerText.trim())) b = b.previousElementSibling;
         if (b && (b.matches('table, .md-typeset__scrollwrap') || b.querySelector('table'))) b = null;   // a table right after a table has no lead-in of its own
         if (b) { put(b, 'qqL' + ti + 'Aqq'); put(b, 'qqL' + ti + 'Zqq', true); const tx = b.innerText.replace(/qq[A-Z0-9]+qq/g, '').replace(/\s+/g, ' ').trim();   /* the row markers already in it are not the reader's text */ P.leads.push({ ti, text: tx.slice(0, 50), first: tx.slice(0, 40), last: tx.slice(-30) }); } });
@@ -79,7 +80,7 @@ const stop = (code, why) => { say('§PRINT_VERDICT ' + (code === 3 ? 'INCONCLUSI
     // P10: each table's height at the printed text width (A4 210 mm - 2 x 12 mm = 186 mm ~ 703 px), measured in print media, then the viewport is put back
     if (mark) { const vp = pg.viewport(); await pg.setViewport({ width: 703, height: 1000 });
       plan.tables = await pg.evaluate(() => { const root = document.querySelector('.md-content .md-typeset') || document.body;
-        return Array.from(root.querySelectorAll('table:not([class])')).map((t, ti) => ({ ti, h: Math.round(t.getBoundingClientRect().height), n: t.rows.length, text: ((t.rows[1] || t.rows[0] || {}).innerText || '').replace(/\s+/g, ' ').trim().slice(0, 40) })); });
+        return Array.from(root.querySelectorAll('table:not([class]), table.lab-steps')).map((t, ti) => ({ ti, h: Math.round(t.getBoundingClientRect().height), n: t.rows.length, text: ((t.rows[1] || t.rows[0] || {}).innerText || '').replace(/\s+/g, ' ').trim().slice(0, 40) })); });
       await pg.setViewport(vp); }
     const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');   // P7: "<title> · Page i of N" on every page (Chrome's print footer; @page margin boxes are not supported)
     await pg.pdf({ path: file, format: 'A4', printBackground: true, preferCSSPageSize: true, displayHeaderFooter: !BK('footer'), headerTemplate: '<span></span>',
@@ -108,6 +109,10 @@ const stop = (code, why) => { say('§PRINT_VERDICT ' + (code === 3 ? 'INCONCLUSI
   // P3 + P4
   const A_ = r => at[r.id + 'Aqq'], Z_ = r => at[r.id + 'Zqq'], missing = plan.rows.filter(r => !A_(r) || !Z_(r)), split = plan.rows.filter(r => A_(r) && Z_(r) && A_(r) !== Z_(r));
   ck('P3 no table row is split across pages (' + plan.rows.length + ' rows)', split.length === 0, { split: split.map(r => r.text + ' (pages ' + A_(r) + '-' + Z_(r) + ')').slice(0, 6) });
+  // P13 (the course book, JASAD_ROADMAP.md H6): a page holds at most 4 step rows of the lab-steps tables (the picture height is set so that holds)
+  { const lab = plan.rows.filter(r => r.lab), per = {}; lab.forEach(r => { const p = A_(r); if (p) per[p] = (per[p] || 0) + 1; }); const over = Object.keys(per).filter(p => per[p] > 4);
+    if (lab.length) ck('P13 no page holds more than 4 step rows (' + lab.length + ' step rows on ' + Object.keys(per).length + ' pages)', over.length === 0, { overFull: over.map(p => 'page ' + p + ': ' + per[p]).slice(0, 6), maxOnAPage: Math.max(0, ...Object.values(per)) });
+    else say('§PRINT P13 not judged: no lab-steps table'); }
   // P11: every Contents number = the page its target is on in the final marked print
   if (plan.toc && plan.toc.length) { const wrong = plan.toc.filter(t => !t.found || !t.shown || at[t.id] !== t.shown).map(t => t.href + ' shown=' + t.shown + ' at=' + at[t.id]);
     ck('P11 every Contents page number is the page of its target (' + plan.toc.length + ' entries)', wrong.length === 0, { wrong: wrong.slice(0, 8), nWrong: wrong.length }); } else say('§PRINT P11 not judged: no Contents (.uat-toc)');

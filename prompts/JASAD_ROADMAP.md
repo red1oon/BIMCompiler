@@ -1,0 +1,748 @@
+# ⚠ DO NOT REMOVE — SCOPE: the JASAD roadmap as build specs, one item per section, for an agent to implement.
+# JASAD = "JS in AD" (owner 2026-12-20): our JavaScript described in an Application Dictionary. Read the log after EVERY run:
+# an exit code is not evidence. This file holds ONLY the roadmap items; the lane's history and resume block stay in
+# `prompts/CODE_ARCHITECTURE_DESIGN.md` (▶▶ RESUME HERE FIRST, PART G). A builder working an item updates ITS section here.
+
+Owner, 2026-12-20: *"Triage out the roadmap in complete specs in the prompts/# for agent to implement."*
+Written by the seventeenth software-lane session after G13 / G14 (bim-ootb main `241a51d3c`). Every number below was measured
+that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` §M).
+
+## TRIAGE (work top to bottom; WORK-TO-ZERO: an item ends ✅ with its witness line, or ⛔ with one question)
+
+| # | Item | Stage | State | Needs |
+|---|---|---|---|---|
+| A1 | `CF_Witness`: which witness proves which file | 2 Trust | ✅ #4201 | nothing |
+| A2 | `code-facts impact`: the where-used chain | 2 Trust | ✅ #4201 | A1 |
+| A3 | `impact --changed`: the witnesses a change should run (report only) | 2 Trust | ✅ #4201 | A2 |
+| B1 | `code-facts dict` honours a private output path | 4 One door | ✅ #4205 | nothing |
+| B2 | Modeller and ERP writers contracts in CI | 2 Trust | ✅ #4205 | tell live sessions once |
+| C1 | `code-facts ratchet` + one baseline file | 2 Trust | ✅ #4207 | nothing |
+| C2 | The ratchet in CI: the dictionary may not read less after a PR | 2 Trust | ✅ #4216 | C1; tell live sessions once |
+| D1 | The dictionary windows: read-only (the tables staged as views, legacy `GridTab.java:155`), plain titles, tabs for steps / calls / fields | 4 One door | READY (owner said yes 2026-12-20) | tell live sessions once |
+| D2 | `scripts/dev.js` builds the dictionary | 4 One door | ✅ #4211 | B1 |
+| E1 | `code-facts new`: a row in, a stub + its declaration + its witness out | 3 Write | READY | A1 |
+| F1 | The cheat sheet as a guide page in the repo | 5 Community | READY | nothing |
+| F2 | Starter data: a stranger's first `q --db` works | 5 Community | READY (size gate inside) | nothing |
+| H1 | The course: exercises as rows, the page generated, self-checking | 5 Community | READY (its own builder) | nothing |
+| H2 | Course lessons 1 "Read" and 2 "Trust a change" | 5 Community | READY | H1; letter A (merged) |
+| H3 | Course lesson 3 "Change the code and put it back" | 5 Community | READY | H1; B1 for one row |
+| H4 | `code-facts drill`: the tool sets a new exercise each day | 5 Community | READY | nothing |
+| H5 | Course lesson 4 "Start something new" | 5 Community | WAITS | E1 |
+| H6 | The course as a BOOK: a student exercise guide, a picture beside every step, printable PDF | 5 Community | READY (binding on H1 to H3) | H1 |
+| I1 | Completions from the dictionary (tables, columns, shared fields, § tags, global members) | 3 Write | READY | nothing |
+| I2 | Warnings as you type: what CI will say, before the push | 3 Write | READY | B2 (merged) |
+| I3 | Insert the house pattern: a read / write of a table copied from how the app already does it | 3 Write | READY | nothing |
+| J1 | The SUSTAIN ratchets (long files, vendored versions, co-changed pairs, files per commit, `sw.js` share) | 2 Trust | READY (a resume JASAD session) | C1 (merged) |
+| J2 | The SCALE ratchets, harvested from saved logs (heap per million vertices, largest model, geometry released) | 2 Trust | READY | C1 (merged) |
+| J3 | The scorecard (`ratchet --scorecard`), the Fable review's deliverable | 2 Trust | READY | J1, J2 |
+| ⛔ J4 | Three levers: one three.js, one copy of identical libraries, `sw.js` written at deploy | 2 Trust | OWNER | three questions, each measured first |
+| J5 | Close `SCALE_SUSTAIN_RATCHETS.md` (the Fable review DONE) | 2 Trust | READY | J1 to J3 |
+| ⛔ G1 | The commit gate RUNS the impact's witnesses | 2 Trust | OWNER | "May the bump gate run the witnesses of files that read what a changed file writes, within the 10-minute budget?" |
+| ⛔ G2 | A declaration GENERATES the access code that runs | 3 Write | OWNER | "May a row in the dictionary generate code a user's browser runs (today it only checks)?" |
+| ⛔ G3 | The add-on as a released install file | 5 Community | OWNER | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
+| ⛔ G4 | One loader for the viewer / modeller in place of the bookmarks | 4 One door | OWNER | changes shipped plugin files; "Do it now, or after the windows (D1) are in use?" |
+| ⛔ G5 | Tutorial languages | 5 Community | OWNER | "Which languages after English?" |
+
+**PR grouping (owner 2026-12-20: push once, merge only when fully tested, more done per merge):** ONE bim-ootb PR per letter
+(A1+A2+A3 together; B1+B2; C1; D1+D2; E1) and ONE BIMCompiler PR per letter for this file's status + the Developer Guide lines
+(F1, F2's guide page ride with their letter). No auto-merge at PR creation: read the whole branch run, every job, then merge.
+
+## RULES FOR THE BUILDER (binding; the reasons are in `~/bim-compiler/CLAUDE.md` and the lane's resume block)
+- Dev-side only. Nothing in this file may change a file a deployed page loads, except where an item says so. No TypeScript, no new npm
+  dependency, lazy loading kept (§13 minimalism guard).
+- ONE implementation per responsibility: a verb's logic lives in ONE lib that the terminal command AND the VS Code add-on call.
+  The dictionary is asked through `st.Query` (the read-only port of iDempiere `Query`), never through a second SQL path.
+- Table-first (the owner's bias): every answer is ROWS with named columns before it is anything else.
+- A witness must be able to say NO-OP, VACUOUS and WRONG: `INCONCLUSIVE`, never `PASS`, when nothing was judged; every witness has
+  a planted case and a red control; its independent side is hand SQL or a plain text read, written apart from the code it judges.
+- Never suppress the `§` log. Never ask anyone to look at a screen.
+- bim-ootb: issue first, PR `Fixes #N`; work in `/tmp/wt-*` (`git worktree list` first; never edit `~/bim-ootb`; never `--force`
+  remove; never `git stash`). Before the ONE push: `node scripts/gen_manifest.js --check`, the four
+  `devtools/vscode/code-facts/tests/witness_codefacts_{isolation,lens,appdef,core_pure}.js`, `node scripts/gen_app_surface.js` when
+  a viewer / modeller / erp line moved, plus every witness the item names. `code-facts q` prints 50 rows unless `--limit`.
+- Workers on Sonnet or Opus as launched; no paid model calls; one heavy job at a time under `nice -n 19 ionice -c3`.
+- Add the guide line: each item names its Developer Guide (§4.4 / §4.5) sentence; publish docs only with
+  `scripts/safe_gh_deploy.sh` (it aborts on `glassbowl_data.db`, live but untracked: copy the live file's bytes into `docs/` for
+  the run, `git show origin/gh-pages:glassbowl_data.db > docs/glassbowl_data.db`, and remove it after).
+
+---
+
+## A1 — `CF_Witness`: which witness proves which file   (READY)
+**Issue.** The dictionary knows code, tables, fields and calls; it does not know PROOF. `scripts/gen_proof_map.js` (Part E) already
+reads it for one app as a report; nothing can JOIN it. Measured: 1,589 files named `witness_*` in the test folders; 89 carry a
+`// PROVES:` line.
+**Build.** In `scripts/gen_code_dict.js`, two tables, filled with the SAME functions the proof map uses (`witness_kit/proves.js`
+`provesOf`, `scripts/lib/manifest_source.js` `witnessesOf`): no second reader of `PROVES:`.
+- `CF_Witness`: `CF_Witness_ID`, `Name` (the witness file), `App`, `ProvesLines` (count), `InFastTier` (Y/N from `tests/ci_fast_tier.json`).
+- `CF_WitnessProof`: `CF_WitnessProof_ID`, `CF_Witness_ID`, `CF_Module_ID`, `Name`, `WitnessFile`, `File` (the proven file), `Rules`
+  (the words after the path), `Strength` (`PROVES` = its header says so · `NAMES` = its text names the file in a string).
+- NOT stored: the last verdict (it changes without the code changing; the dictionary must be a pure function of the tree).
+  `code-facts` reads it live from `witness_kit/results.js` when it prints.
+- Saved questions in `devtools/code-facts/queries.json`: `@proofs-of <file>` (witnesses of a file, PROVES first) and `@proves <witness>`.
+**Witness** `scripts/tests/witness_code_dict_witness.js`, line `§CODE_DICT_WITNESS_W witnesses= proofs= proves= names= bad_path= same_as_proof_map= planted= red= verdict=`:
+W1 every `PROVES` row's `File` exists and stands in that witness's header (plain text read) · W2 for the modeller, the rows equal
+`gen_proof_map.js`'s (the independent run) · W3 planted tree: a witness with `// PROVES: a.js R1, b.js` → two rows with rules; a
+`PROVES:` in the BODY → no row (**red**) · W4 a path that does not exist is counted `bad_path`, not a row. INCONCLUSIVE with 0 witnesses.
+**Guide line (§4.4 table):** `CF_Witness` / `CF_WitnessProof` | a witness / a file it proves | `WitnessFile`, `File`, `Rules`, `Strength`.
+**Done when:** the three dictionary witnesses of PART G still pass, W-CODE-DICT-WITNESS passes, `q @proofs-of viewer/grid_drag.js` answers.
+
+## A2 — `code-facts impact <file> <function>`: the where-used chain   (READY; needs A1)
+**Issue (owner 2026-12-19):** *"VSC must has its own dependency or impact of a code but are there better tooling or we can have
+specially for ours?"* Editors follow NAMES. Ours is coupled through tables, the shared object's fields and lazy loading
+(`CODE_ARCHITECTURE_DESIGN.md` PART G "IMPACT OF A CHANGE"). All the rows now exist; nothing chains them.
+**Build.** `devtools/code-facts/impact.js` (ONE lib; `st.Query` only) + the verb `impact` in the "Ship safely" group + the add-on
+command *Code Facts: Impact of the function under the cursor* (a pick list; Enter opens the place). Rows, in this order:
+
+| `Level` | `Kind` | What the row is | From |
+|---|---|---|---|
+| 0 | `function` | the function asked | `CF_Function` |
+| 1 | `writes table` / `sets field` | what it changes | `CF_TableAccess` Mode ≠ R · `CF_FieldAccess` Mode W |
+| 2 | `reads that table` / `reads that field` | every OTHER function that reads a level-1 name (file, function, line) | the same tables, Mode R |
+| 2 | `called by` | every proven caller | `CF_Call` (target = the function) |
+| 3 | `proved by` | the witnesses of the function's file and of every level-2 file, `PROVES` before `NAMES`, with the last verdict read live | `CF_WitnessProof` + `witness_kit/results.js` |
+| 3 | `reaches users as` | how the file loads (boot / lazy / offline) | `CF_Module.LoadMode` |
+
+Columns: `Level`, `Kind`, `Name`, `File`, `Line`, `Function`, `Certainty` (the row's own, `EXACT` / `PROBABLE` / `TEXT` / `AMBIGUOUS`), `Why`
+(the level-1 name that led here). One hop only: readers of what it writes, not readers of readers (`--depth 2` is a later item).
+A function that writes nothing and has no caller says so in one line (as the touch panel does for a quiet function).
+`--json` prints the rows; `--limit` as `q`.
+**Decided (session, under the owner's standing line):** *read-only tables it only READS are not followed* (the question is "what
+breaks if I change this", and a change breaks who depends on what it WRITES or on calling it) · *a field with more than 40
+readers is summarised* (`camera`, `db`: one row `reads that field: 659 places in 212 files`, listed with `--all`) so the answer stays a page.
+**Witness** `scripts/tests/witness_code_impact.js`, line `§CODE_IMPACT_W functions= rows= backed= dropped= summarised= planted= red= verdict=`:
+I1 population = every 100th function that has a write row (N from the dictionary; INCONCLUSIVE if 0): each impact row is a row
+of the dictionary found again by hand SQL · I2 nothing dropped: the distinct level-2 reader functions = a hand-SQL count
+(written apart) · I3 planted tree (generated in a temp root by `gen_code_dict.buildAll`): `a.js f()` writes table `zz_t`,
+`b.js g()` reads `zz_t`, `c.js h()` reads `zz_other`, a witness `PROVES: b.js` → impact(a.js, f) holds `g` and that witness and
+NOT `h` (**red**: a version that follows every table of the file, not of the function, lists `h`) · I4 the add-on command
+posts the same rows as the terminal (through the shared vscode stub).
+**Guide lines:** §4.5 table: "what must I re-check if I change this function | terminal / VS Code | `code-facts impact <file> <function>`".
+**Limits to print in the help:** it follows what the text proves; a function passed as a value, an event handler, a table name built
+at run time have no row (the same limit as `@callers`).
+
+## A3 — `impact --changed`: the witnesses a change should run, as a list   (READY; needs A2)
+**Build.** `code-facts impact --changed [--base origin/main]`: for every named function whose lines the working tree changed
+against the base (git diff hunks ∩ `CF_Function` line ranges; the dictionary must be of this tree, else the verb says "stale, run
+dict"), the union of its level-3 `proved by` rows: `Witness`, `Strength`, `Because` (the function and the name that led there),
+`LastVerdict`, `InFastTier`. Last line: `§IMPACT_CHANGED functions= witnesses= proves= names= never_run= verdict=LISTED`.
+It RUNS NOTHING (G1 is the owner's): it is the list to paste after `node`.
+**Witness (in W-CODE-IMPACT):** I5 in a temp git repo: change one line inside `f` → the list = I3's witness; change a line in no
+function → `functions=0`, said as such (**red**: not the last answer).
+
+## B1 — `code-facts dict` honours a private output path   (READY)
+**Issue (measured 2026-12-20, twice):** `code-facts dict` run from a `/tmp/wt-*` worktree with `CODE_FACTS_DICT` set still wrote
+`~/.cache/bim_code_facts/code_facts.db`, the ONE dictionary every window of the owner's VS Code reads. A worktree build replaces
+his dictionary with another tree's.
+**Build.** `dict` writes where `lib/code_dict.js` `dictFile()` says (it already honours `CODE_FACTS_DICT`) and takes `--out <file>`;
+`dict --declare` and `--bundle` the same. Its last line keeps naming the file written. Find where the verb resolves its
+output today before editing (`devtools/code-facts/code-facts.js` `dict`, `scripts/gen_code_dict.js` CLI).
+**Witness:** add to `witness_codefacts_cli.js` (W-CODEFACTS-CLI): with `CODE_FACTS_DICT=<tmp>` the shared file's mtime and bytes
+are unchanged and `<tmp>` holds the dictionary; **red:** the old behaviour (env ignored) fails the mtime check. Run it ALONE
+(the CLI witness reads the log folder).
+
+## B2 — Modeller and ERP writers contracts in CI   (READY; tell the live sessions once, before the merge)
+**State.** `scripts/tests/witness_table_contract.js --app viewer` is a CI fast check (G-4). Modeller and ERP are declared, not gated.
+Measured on main: `app=modeller … declared=67/67 … undeclared=0` · `app=erp … declared=201/201 … undeclared=0` ·
+`§TABLE_CONTRACT_ALL apps=3/3 … verdict=PASS`.
+**Decided (session; G-4's own reasoning, the owner then said "Go with your advice"):** gate both, the same step, the same red
+message (it prints the line to add to `<app>/questions.json`).
+**Build.** `.github/workflows/ci.yml` `fast-checks`: the viewer step becomes three (or one step over the three apps) with the same
+"exit 0 is not a pass: the verdict line must say PASS" rule the Code Facts step uses. Measure the step's time on the runner; if all
+three exceed the fast tier's limit, keep ERP local and say so in `tests/ci_fast_tier.json` with the measured reason.
+**Before the merge:** one information-only message to each live local session (ListAgents): "after this PR a new table writer in
+modeller/ or erp/ needs its line in `<app>/questions.json`; `node scripts/gen_code_dict.js --app <app> --declare` adds it".
+**Witness:** the runner's own `§TABLE_CONTRACT app=modeller …` and `app=erp …` lines, both PASS, quoted in the PR; **red** (local):
+a scratch file that writes a declared table, `git add`ed, fails with the UNDECLARED line and exit 1 (remove it after).
+
+## C1 — `code-facts ratchet` + ONE baseline file   (READY)
+**Source.** `prompts/SCALE_SUSTAIN_RATCHETS.md` §ASSESSMENT 2026-12-19 ("still unowned, and worth doing", three groups) and the
+F-2 ceilings promised for 2026-11-30 (`CODE_ARCHITECTURE_DESIGN.md` §F.3). Read both before building.
+**Build.** `devtools/code-facts/ratchets.json`: one line per ratchet `{ name, what, how (a command of THIS repo that prints the
+number), value, direction ("down" = may only fall, "up" = may only rise), tolerance, measured_at (commit) }`, and
+`devtools/code-facts/ratchet.js` + the verb `ratchet` ("Ship safely"): runs each `how`, prints
+`Name | Baseline | Now | Verdict (SAME / BETTER / WORSE)`; `--write` moves a BETTER value into the file (never a worse one).
+**The first ratchets = numbers a tool of the repo already prints (EXTRACT; never invent a ceiling):** `§APP_SURFACE phantom=` and
+`untied=` (down) · `§CODE_DICT parse_errors=` (down) · `§TABLE_CONTRACT_ALL` undeclared (down) · the boot weight per app
+(`scripts/boot_weight.js`, its `boot_weight_baseline.json` is absorbed or pointed at: ONE baseline) · witnesses with a `PROVES:` line
+(up; 89 today) · functions with an outline (up). The value written is the one measured on the commit of the PR.
+**The 'resume Fable review' task is FOLDED IN HERE (owner 2026-12-20: *"you also examined 'resume Fable review' as overlapping some of
+your resume software tasks, have you attended to them?"*).** Its three unowned groups (`SCALE_SUSTAIN_RATCHETS.md` §ASSESSMENT) are
+ratchets of this file, each named so none is lost; all static, the 4D fence holds (measure 4D files, change none):
+(a) **size and memory ceilings (F-2)**: below · (b) **SCALE**: heap per million vertices, the largest building that loads, geometry
+released off screen: each read from a number a saved log or `docs/BrowserScaleBenchmark.md` already states (its command or log path is
+the `how`); none is re-run; one with no saved number is `"how": "manual: …"`, `NOT MEASURED` · (c) **SUSTAIN**: *one version per
+vendored library* (count of libraries present in more than one version, read from each copy's own header; down) · *files a session
+can read whole* (count of app files over the line count the task's measuring step names; if it names none, use the count over 2,000
+lines and say so; down) · *files that always change together* (from `git log` over 90 days: the count of file pairs co-changed in more
+than half of either's commits; down; report the top 5 pairs). The measuring code for (c) is small functions in `ratchet.js` (no such
+command exists yet: say so in STATUS). When C1 is on main: write the pointer in `SCALE_SUSTAIN_RATCHETS.md` §RESULT with the three
+groups' first values, so that file is closed.
+F-2's size and memory ceilings: take each from the number `code-facts cost` / the bake logs already print; one that needs a browser
+or GPU run is listed `"how": "manual: <the command>"` and reported `NOT MEASURED`, never guessed. Static measurement only; the 4D fence holds.
+**Witness** `devtools/code-facts/tests/witness_ratchet.js`, `§RATCHET_W ratchets= measured= not_measured= same= better= worse= planted= red= verdict=`:
+every `how` runs and yields ONE number (a ratchet whose command prints none is FAIL, not 0) · planted file: a baseline one lower
+than now on a "down" ratchet → WORSE, exit 1 (**red**) · `--write` on a WORSE value changes nothing.
+**Then:** in `prompts/SCALE_SUSTAIN_RATCHETS.md` §RESULT write the pointer here, and tell the session lead to repoint the
+'resume Fable review' trigger (a memory file: not the builder's to edit).
+**Not in this item:** the ratchet as a CI check (after a week of local use; own decision).
+
+## C2 — The ratchet in CI: the dictionary may not read LESS after a PR   (READY; needs C1; tell the live sessions once)
+**Issue (owner 2026-12-20):** *"JASAD and present vibe coding is compatible but I am worried they may drift apart perhaps some
+structural change during code expansion."* Measured state: CI fails an undeclared module, an undeclared table writer, an impure core
+file. It does NOT fail code written in a shape the dictionary cannot read: that code merges green and the dictionary just knows less.
+It happened once: `viewer/grid_drag.js` bound the shared object late and the field index saw 0 of its 61 sites until G11.
+**Decided (session; this replaces C1's line "Not in this item: the ratchet as a CI check"):** the READ-COVERAGE ratchets gate every
+PR from the day C1 is on main; the size / memory ratchets (F-2) stay local.
+**Build.** (1) In `ratchets.json` mark the coverage ratchets `"gate": true`. They are numbers the generators ALREADY print (extract,
+never invent): `§APP_SURFACE phantom=` and `untied=` (down) · `§CODE_DICT parse_errors=` (down) · statements with `Certainty` DYNAMIC
+or UNKNOWN (down) · the count of distinct `DbHandle` names in `CF_TableAccess` (down: a new handle NAME is a new shape) ·
+`§CODE_DICT_CALLS ambiguous=` (down) · functions with an outline as a share of named functions (up, tolerance 0.5 point) ·
+`§TABLE_CONTRACT_ALL` undeclared (down). Read the real line names in the generators before writing a `how`; a number none of them
+prints is NOT added. (2) `code-facts ratchet --gate`: runs only the gated ones off ONE private dictionary build, exits 1 on any WORSE,
+and for each WORSE prints WHERE: the rows that are new against the base (`--base origin/main`: the new DYNAMIC statements, the new
+untied sites, the new handle name, each as `File | Line | Function | What`), then the two ways out in plain words: *write it in a
+shape the dictionary reads (see the rows of the same table: `code-facts q @writers <table>`)*, or *accept it:
+`code-facts ratchet --accept <name> --why "<reason>"`*, which moves the baseline AND stores `why`, `accepted_at` (commit) on that
+line, so the acceptance is a reviewed line of the PR's diff. `--write` still never stores a worse value. (3) `ci.yml` `fast-checks`:
+one step "The dictionary reads no less (W-RATCHET-GATE)", same "the verdict line must say PASS" rule as its neighbours. Measure the
+step on the runner; over 90 s → build the dictionary once in the job and share the file with the contract step (say which was done).
+**Before the merge:** one information-only message to each live local session (as B2): "after this PR, a change that makes the code
+dictionary read less (SQL built at run time, a new database handle name, an untied use of the shared object) fails CI with the rows
+and the fix; `code-facts ratchet --gate` shows it locally".
+**Witness** `devtools/code-facts/tests/witness_ratchet_gate.js`, `§RATCHET_GATE_W gated= measured= worse_caught= where_rows= accepted_with_why=
+accept_without_why_refused= planted= red= verdict=`: in a temp copy of a small tree with its own baseline: R1 a planted file with one
+run-time-built statement → that ratchet WORSE, exit 1, the WHERE rows name the planted file and line · R2 a planted new handle name
+→ caught, named · R3 `--accept` without `--why` refuses; with it the gate passes and the line holds the reason · R4 an unchanged tree
+= SAME, exit 0 · **red:** a gate that compares totals but skips the handle count lets R2 through · INCONCLUSIVE when no gated ratchet
+could be measured. Then the fast checks.
+**Guide:** Developer Guide §4.5 table: "did my change make the code harder to read for the tools | terminal | `code-facts ratchet --gate`";
+§9 (breakers) one line.
+
+## D1 — The dictionary windows: read-only, plain titles, tabs for steps, calls and fields   (READY)
+**State.** `code-facts dict --bundle` stages two windows through Ninja (`CF Table`, `CF Module`); a row can be typed over (it changes
+only the ERP copy, never the code); `CF_Step`, `CF_Call`, `CF_FieldAccess.Certainty`, `CF_Function` are not shown.
+**AD-LAYER LAW applies in full:** no window code. Everything below is DATA in the generated bundle, handled by the one generic
+engine; if the engine cannot do it from data, the fix is in the generic layer with the iDempiere class cited
+(`GridTab.isReadOnly`, `AD_Tab.IsReadOnly`, `AD_Table.AccessLevel`), never a `CF_` special case.
+**UNBLOCKED and CORRECTED 2026-12-20 (owner, to the builder's ⛔ question on the shipped Ninja engine): *"Yes you may improve the
+Ninja that way. But I thought a read only is governed at AD Table level as a View?"*** He is right, and it replaces item (1) below:
+read-only comes from the TABLE being a view, as in legacy: `GridTab.java:155` `m_mTable.setReadOnly(m_vo.IsReadOnly || m_vo.IsView)`
+(`GridTabVO.java:150-151` reads `AD_Table.IsView`). The `CF_` tables are a view of the code, so the bundle stages them
+`AD_Table.IsView = 'Y'`; no per-tab `IsReadOnly`. The mechanism is PORTED into the generic engine: the Ninja staging carries `IsView`
+and the window / tab names from the model; the generic grid (`erp/ad_gridtab.js`, today `isReadOnly: !!tab.isReadOnly` and no
+`IsView`) takes read-only = `IsReadOnly || the table's IsView`. **Denominator from the dictionary:** `erp/ad_seed.db` holds 158 of
+1,004 `AD_Table` rows with `IsView='Y'` (measured 2026-12-20): the witness states X of N view-backed tabs refuse edit / New / Delete
+for the role, N from the seed, plus the staged `CF_` windows; **red:** a view-backed tab that still offers New. An existing window
+whose behaviour changes is named in STATUS (the twin rule at work). Shipped ERP files change: bump + the ERP parity gate, the live
+sessions told once, its own bim-ootb PR.
+**Build.** In the bundle generator: (1) ~~every tab `IsReadOnly = Y`, `IsInsertRecord = N`, no delete~~ the `CF_` tables staged as views (above); (2) window and tab names in
+plain words: *Code: Tables* (tabs *Table* → *Read and written at*) · *Code: Files* (tabs *File* → *Tables it touches* →
+*Functions* → *Steps* / *Calls* / *Fields it uses*) · a third window *Code: Functions* only if the tab depth of the engine
+forbids the chain (measure; say which); (3) `Certainty` shown as a list column on the field and call tabs; (4) Zoom from a
+table name on a tab to *Code: Tables*.
+**Witness** (extend `witness_code_dict_window.js` and its `_live` companion, the G2 witnesses that judge what a ROLE sees, not what the database holds; find them with `git ls-files | grep witness_code_dict_window`): for the GardenAdmin role, X of N
+staged windows open, each tab lists its rows with the parent id on every row, switching tabs without Save keeps the parent;
+`readonly=` every field of every tab refuses an edit and no New / Delete is offered (**red:** one tab staged `IsReadOnly = N` is
+caught); the row counts per tab equal hand SQL on the dictionary. Headless browser allowed for this item, one run at a time,
+never beside a bake.
+**Guide:** §4.4 "the windows" paragraph and cheat sheet step 39 (new names).
+
+## D2 — `scripts/dev.js` builds the dictionary   (READY; needs B1)
+**Build.** A step D2b after the hover indexes: build the dictionary when the file is missing or stale against `HEAD`
+(`lib/code_dict.js` already knows "stale"); `§DEV_DICT built|skipped=present|skipped=fresh ms=`; `--dry-run` changes nothing.
+Idempotent, as every step of `dev.js`.
+**Witness:** the existing `witness_dev_start.js` gains: first run builds, second run says `skipped=fresh`, a touched source file makes
+the next run rebuild; **red:** a deleted dictionary is rebuilt, not reported present.
+
+## E1 — `code-facts new`: a row in, a stub with its declaration and its witness out   (READY; needs A1)
+**Why this is the "JS in AD" step.** Today the dictionary DESCRIBES code that exists. Here a ROW starts code: the developer says
+what the new thing is, as columns, and gets the skeleton, the line that declares it, and a witness that FAILS until it is filled.
+Nothing generated runs in a browser until a person finishes it (that further step is ⛔ G2).
+**Build.** `devtools/code-facts/new.js` + the verb `new` ("Ship safely") + the add-on command *Code Facts: New …*. Kinds, each
+writing ONLY new lines / new files, never overwriting (`_2`, `_3` as `lib/witness_stub.js` does), dry run unless `--write`:
+
+| `new <kind>` | Asked as columns | Writes |
+|---|---|---|
+| `writer` | `--file --table --function` | the function skeleton at the end of the file's own module body (or printed, when the file's shape is not one the tool knows: say so), the owner on that table's line in `<app>/questions.json` |
+| `field` | `--file --name --holds` | `A.<name> = <null>;` in that file's setup function, with a comment naming the owner; refuses a name the index already holds (prints its owner) |
+| `witness` | `--for <file>` | exactly today's *New witness for this file* (`lib/witness_stub.js`), plus its `// PROVES:` line (A1) |
+| `question` | `--name --query` | a line in the user's `~/.config/code-facts/queries.json` (cheat sheet step 37) |
+
+Every kind ends by printing the witness to run and `§NEW kind= wrote= declared= witness= verdict=WROTE|DRY`.
+The house rule from `§DOCTOR-STUBS` holds: a stub is not done until its planted fault exists; `new witness` leaves the
+population empty so the witness says INCONCLUSIVE until a person fills it.
+**Decided (session):** *`new verb` and `new module` are NOT in this item* (door verbs and `modules.json` have their own generators
+and gates; adding a second writer for them breaks one-implementation) · *no template language*: each kind's text is the
+project's existing snippet (`.vscode/witness.code-snippets`) or ten lines in `new.js`.
+**Witness** `devtools/code-facts/tests/witness_new.js`, `§NEW_W kinds= wrote= contract_pass= index_has= never_overwrote= dry_wrote_nothing= red= verdict=`:
+in a temp copy of a small tree: `new writer --write` → the writers contract passes with the new owner line, and FAILS when that
+line is removed (**red**: the generated writer really is a writer) · `new field --write` → `gen_app_surface` lists the field with
+that file as its write site · `new field` on an existing name refuses and names the owner · a dry run changes no byte (hash of
+the tree) · a second `--write` never overwrites.
+**Guide:** a short §4.6 "Starting something new" in the Developer Guide; a tutorial episode after the owner has seen it.
+
+## F1 — The cheat sheet as a guide page in the repo   (READY)
+**Source.** `~/VSCcheatsheet.txt` (the owner's hands-on sheet, outside both repos; refreshed 2026-12-20, steps 1-43).
+**Build.** `docs/JASADQuickStart.md` in bim-compiler, in the nav under the Developer Guide: the same steps, DO / EXPECT / IF NOT,
+as short tables. Community rules (owner 2026-12-19, the dev tools are a community FOSS project): no machine path (`~/bim-ootb`
+becomes "your checkout"), no private client name, every EXPECT value re-run on main the day it is written and said as "about N"
+where it drifts (the film builder found line numbers and counts stale after five weeks: cite text to search for, not a line).
+Link each PART to its tutorial episode by title (the owner holds the playlist URL: leave a marked place for it, ask once).
+**Witness** `scripts/tests/witness_quickstart_doc.js` (bim-compiler): every `cf …` / `node …` command of the page that is marked
+runnable is RUN against a bim-ootb checkout and its EXPECT number compared (a mismatch names the step) · the page holds no
+`/home/`, no `~/bim-ootb` · **red:** a planted wrong count is caught. `§QUICKSTART_W steps= run= matched= skipped_browser= red= verdict=`.
+**Then:** the owner's local sheet gets one first line pointing at the page; it is not deleted.
+
+## F2 — Starter data: a stranger's first `q --db` works   (READY, with a size gate)
+**Issue.** Cheat sheet step 36 asks a building DB (`buildings/Duplex_extracted.db`) that is not in the repo (DBs are never
+committed). A stranger's first data question fails.
+**Build (the DB rule: a script and a loader, never a binary).** `devtools/code-facts/starter/duplex_meta.sql`: the tables the
+tutorial questions touch (`elements_meta`, storeys; no geometry), generated by a script from the Duplex sample, and
+`code-facts q … --db starter` builds an in-memory database from it. **Size gate:** if the SQL text exceeds 300 KB, stop and mark
+this item ⛔ with the measured size (do not commit a large file to make a tutorial line work).
+**Witness:** `q 'new Query("elements_meta","ifc_class=?").setParameters("IfcDoor").count()' --db starter` = the count hand SQL
+gives on the real Duplex DB (14 on 2026-12-20); INCONCLUSIVE when the real DB is not on the machine; **red:** a starter file with
+one row removed is caught by the count.
+
+---
+
+## H — THE JASAD COURSE: exercises that build coding memory   (owner 2026-12-20; a SEPARATE builder from letters A to F)
+
+**Owner, 2026-12-20:** *"can you go to some exercises that I can follow?"* · *"Ie some developer course to exercise and build up coding
+memory"* · *"Triage specs for the course fully so a sonnet agent can build it."*
+**What it is.** The cheat sheet / Quick Start (F1) is a TOUR: do this, expect that. The course is PRACTICE: a QUESTION first, the
+learner types the command from memory and writes an answer down, THEN opens the hidden answer. Same tool, no new verb except H4.
+**The seed.** `scripts/jasad_course/seed_lesson1.txt` (in this PR's tree: the lesson set the session wrote and ran by hand on bim-ootb
+`241a51d3c`; the owner has it as his local sheet). Its 12 exercises are lesson 1's starting rows; re-run every one, trust none.
+
+**Order: H1 → H2 → H3, all in the form H6 sets (read H6 before H1) → H4. H5 waits on E1.** One BIMCompiler PR for H1 + H2 + H3; H4 is one bim-ootb PR + one BIMCompiler PR.
+All RULES FOR THE BUILDER above bind. The course builder writes its status under "STATUS — H" at the end of this section, nowhere else.
+
+### Decided (session, under the owner's standing line; do not re-open)
+1. **Exercises are ROWS, the page is generated.** ONE file `scripts/jasad_course/exercises.json`; ONE generator
+   `scripts/jasad_course/gen_course.js` writes `docs/JASADCourse.md`. Nobody types an answer into the page: the generator RUNS each
+   exercise's command and writes what came back. (Table-first; and the film builder found hand-typed counts stale after five weeks.)
+2. **Answers are hidden until opened**: `??? note "HOW"` and `??? success "CHECK"` (collapsed blocks; `pymdownx.details` is already on
+   in `mkdocs.yml`). The QUESTION is never collapsed.
+3. **An answer is stated so that it survives drift**: where a count moves with the code the page says "about N (measured on
+   `<short commit>`)" and the check allows the row's `tolerance`; a file or function name is exact; a line number is NEVER the answer
+   (the text to search for is).
+4. **No machine path, no private name** (the dev tools are a community FOSS project): "your checkout", never `~/bim-ootb` or `/home/`.
+   The short form `cf` is explained once at the top as `node devtools/code-facts/code-facts.js`.
+5. **A change exercise always carries its UNDO**, and is done in the learner's own worktree (the page's first block tells how to make one,
+   taken from Quick Start PART 0 when F1 exists, else from `docs/DeveloperGuide.md` §3).
+6. **A lesson the builder could not make behave as written is DROPPED with the measured reason in STATUS**, never reworded to look right.
+7. Page in the nav directly under the Developer Guide line (`mkdocs.yml` line "Developer Guide (read first …)"), title "JASAD course:
+   exercises". If F1's `JASADQuickStart.md` is already in the nav, the course goes right after it. `git merge origin/master` before the
+   push: another builder edits `mkdocs.yml` and this file's other sections.
+
+### H1 — the exercise table and the generator   (READY)
+**Build.** `scripts/jasad_course/exercises.json`, one row per exercise:
+`{ "id": "A2", "lesson": 1, "part": "Start from a table", "question": "…", "how": "cf q @writers tasks --limit 300",
+  "check": { "kind": "rows" | "count" | "last_row" | "contains" | "exit" | "none", "value": …, "tolerance": 0 },
+  "then": "… what to do by hand after (optional)", "lesson_learned": "… (optional)", "undo": "… (change exercises only)",
+  "needs": "dictionary" | "building:Duplex" | "worktree" | "vscode" }`
+- `kind` meanings: `rows` = the number in the tool's last line `N row(s)` · `count` = the single number printed · `last_row` = the last
+  data row holds these words · `contains` = the output holds this text · `exit` = the exit code · `none` = an open exercise (read and
+  reason; no number), said as such on the page.
+- `gen_course.js --root <bim-ootb checkout> [--write]`: expands `cf`, RUNS every row whose `needs` the machine has, fills `value` from
+  the run when `--write`, writes `docs/JASADCourse.md` (the header names the commit measured and the date). Without `--write` it is the
+  CHECK mode: it re-runs and prints one line per row `SAME | DRIFT (was, now) | NOT RUN (why)` and
+  `§JASAD_COURSE exercises= run= same= drift= not_run= verdict=`. `vscode` rows are never run (said as "by hand" on the page).
+- The dictionary it asks is a PRIVATE one (`CODE_FACTS_DICT=<tmp>`, built as the witnesses do:
+  `gen.writeDb(await gen.buildAll({ root }), file)`); it never runs `code-facts dict` into the shared file.
+**Witness** `scripts/tests/witness_jasad_course.js` (bim-compiler), `§JASAD_COURSE_W exercises= run= matched= not_run= page_same=
+no_machine_path= hidden= planted= red= verdict=`:
+C1 every runnable row re-run, its answer on the PAGE (read as plain text from `docs/JASADCourse.md`, not from the json) equals the
+run within tolerance · C2 `page_same`: the committed page equals what the generator writes now from the json · C3 the page holds no
+`/home/`, no `~/bim-ootb`, no private name (use the repo's existing name guard if one exists: `git grep -n "private" scripts | head`) ·
+C4 `hidden`: every HOW and CHECK is inside a collapsed block, every QUESTION is not · C5 planted: a copy of the json with one wrong
+`value` → that row is named DRIFT and the verdict is FAIL (**red**) · INCONCLUSIVE when no bim-ootb checkout is found or 0 rows ran.
+bim-ootb is found by `--root`, else `$BIM_OOTB_ROOT`, else the sibling folder `../bim-ootb`; never a hard-coded home path.
+**Done when:** the witness passes with `run ≥ 10`, and its red control fails.
+
+### H2 — Lesson 1 "Read" and Lesson 2 "Trust a change"   (READY; lesson 2 needs letter A on bim-ootb main: it is, #4201)
+**Lesson 1 (read; nothing is written).** The seed's parts, as rows: A start from a table (`@most-written`, `@writers`, `@readers`) ·
+B start from a file never opened (`@functions-of`, `@touches`, `@callers` with its 0-row lesson "no row = not proven by the text",
+`@outline` as an open exercise) · C the shared object and § lines (`@field-writers`, `@who-prints`) · D write the question yourself
+(`new Query(…)` on the dictionary and on a building; a saved question of your own). Add, each tried first: `@shared` (where the apps
+meet), `@kinds <file>`, `@calls-of`, `cf tag <§TAG>`, `cf loaded <file>`. Target 16 to 20 rows. Then **the daily drill** as its own
+block (pick any file never opened: `@functions-of` → one function → `@touches` → `@outline` → `@callers`; one sentence; open and check).
+**Lesson 2 (trust a change; still nothing written).** 6 to 8 rows on what letter A built: `cf impact <file> <function>` (question:
+"if I change this function, name two other functions that must be re-checked"), reading `Level` / `Kind` / `Why`, a function that
+writes nothing (the one-line answer), `cf q @proofs-of <file>` (which witness proves a file; `PROVES` vs `NAMES`), `@proves <witness>`.
+Read `cf help impact` and the A1 / A2 / A3 STATUS lines in this file for the real columns before writing a row.
+**Rule for both:** the builder picks the example functions FROM THE DICTIONARY (small, 2 to 6 touches, stable files), not from memory;
+no film / camera family file (`fx_*`, `effects`, `cinema_*`, `maxq_*`).
+
+### H3 — Lesson 3 "Change the code and put it back"   (READY; every exercise is TRIED by the builder in a scratch worktree first)
+Each row: DO, EXPECT (the exact line the tool prints, copied from the builder's saved log), UNDO, and the check that the tree is clean
+again (`git status --short` empty). Candidates, in this order; keep the ones that behave, drop the others under Decided 6:
+1. **A § line of your own, found again:** add `console.log('§MY_FIRST_TAG ok');` inside a small viewer function → build a private
+   dictionary → `cf q @who-prints §MY_FIRST_TAG` names the file and function. (Needs B1's private path for `dict`; if B1 is not on
+   main yet, this row is NOT RUN with that reason and the others go ahead.)
+2. **The writers contract goes red, then green:** a scratch file that writes a declared table, `git add`ed → `cf contract` prints the
+   `UNDECLARED writer:` line and exits 1 → remove the file → PASS. (B2's own red control; quote the real line.)
+3. **Core purity:** `Date.now()` added to a core ERP file → `cf pure` verdict FAIL naming the line → undo → PASS.
+4. **A witness from the stub:** `cf` / the add-on's *New witness for this file* → the new witness says INCONCLUSIVE until one check
+   is filled → the learner fills ONE check → PASS → delete the file.
+5. **The pre-ship checks on a real edit:** a one-word change in a comment of a precached file → `cf check` and `cf bump` (dry run) say
+   what a ship would need → `git checkout -- <file>`.
+6. **Impact of your own edit:** after row 1 or 5, `cf impact --changed` lists the witnesses to run.
+**Witness (added to W-JASAD-COURSE, in a TEMP worktree of the bim-ootb checkout that it creates and removes itself, never `--force`):**
+C6 each kept row's DO is applied by the witness, the EXPECT text is found, the UNDO applied, and the tree hash equals the hash before
+(`changed_then_clean=N/N`) · **red:** a row whose UNDO is left out is caught by the hash. Heavy: run alone, under `nice -n 19 ionice -c3`.
+
+### H4 — `code-facts drill`: the tool sets the exercise   (READY; a bim-ootb PR; small)
+**Why.** A page of fixed exercises is learned by heart in a week. The dictionary can set a new one every day, with no AI.
+**Build.** `devtools/code-facts/drill.js` (ONE lib, `st.Query` only) + the verb `drill` in the "Ask the code" group:
+`cf drill [--seed N] [--app viewer|modeller|erp]` picks ONE function from the dictionary (rule: 2 to 8 touch rows, at least one write,
+not a film / camera family file) and prints ONLY its file and name with five questions: which tables does it write · which does it
+read · which shared fields does it set · how many steps · who calls it. `cf drill --answer` (same seed, kept in
+`~/.cache/bim_code_facts/drill_last.json`) prints the rows from `@touches`, `@outline` (count) and `@callers`. Same seed = same
+function; no seed = the day's date as the seed, so one drill a day. Nothing is written to the tree.
+**Witness** `devtools/code-facts/tests/witness_drill.js`, `§DRILL_W seeds= picked= in_rule= answer_same= same_seed_same= red= verdict=`:
+for 50 seeds the picked function obeys the rule (hand SQL) · `--answer`'s rows equal `@touches` / `@callers` asked directly ·
+the same seed twice gives the same function · **red:** a pick rule that ignores "at least one write" is caught · INCONCLUSIVE with an
+empty dictionary. Then the four fast checks and W-CODEFACTS-CLI (the help now lists one more verb: update its expected count).
+**Guide:** Developer Guide §4.5 table: "give me something to practise on | terminal | `code-facts drill`, then `--answer`"; the course
+page's daily drill block names the verb (a one-row edit of `exercises.json`, regenerate).
+
+### H5 — Lesson 4 "Start something new"   (WAITS on E1 `code-facts new`; not READY)
+When E1 is on bim-ootb main: 4 to 6 rows (`new writer`, `new field`, `new witness`, `new question`; a dry run, then `--write`, then the
+contract passing, then UNDO). Same table, same generator, same witness. Until then the page ends with one line saying it is coming.
+
+### H6 — THE COURSE BOOK: a student exercise guide, printable   (READY; binding on H1 to H3 where it differs; owner 2026-12-20)
+
+**Owner, 2026-12-20:** *"Designed into a well formatted course book same same as CapexUAT guide format but more IBM or highly
+professional style of workshop exercise written … Each page is clear, screenshots to one side throughout. Steps one side, notes out
+of the way. Outcome explained and learning path strategy for the attendee. It's luxurious with pages, no ambiguous skipping of steps."*
+**The name of the form.** A *student exercise guide* (a hands-on lab workbook), as IBM and Red Hat training courses hand to an attendee:
+units, each with objectives; exercises as numbered single-action steps with the expected result; checkpoints; an answer key at the
+back. (SCORM is a different thing: a packaging standard for a learning-management system. Not built; a later owner question.)
+**The model to copy for the mechanics:** `docs/CapexUATGuide.md` (read its `<style>` block, `.uat-cover`, `.uat-revhist`, `.uat-toc`,
+`.uat-sheet`, `.uat-keep`) and `prompts/DOCS_DEPLOY_GUARD.md` §"Printable guides" (all its SPEC blocks). A docs page that carries
+a print button (the call that opens the browser print dialog) gets ONE PDF made at publish by `scripts/safe_gh_deploy.sh` step 2b and checked by `scripts/guide/print_check.js`
+(W-GUIDE-PRINT, P1 to P12). The course book is such a page: `docs/JASADCourse.md` → `/JASADCourse/` and `/JASADCourse.pdf`.
+It is GENERATED (H1): the style block and every fixed paragraph live in `scripts/jasad_course/book_template.md` + `exercises.json`;
+nobody edits `docs/JASADCourse.md` by hand.
+
+#### The row shape (replaces H1's single `how`)
+Per **unit** (`units[]`): `id`, `title`, `objectives[]` ("After this unit you can …", 3 to 5, each a thing the attendee can DO),
+`minutes`, `needs[]`, `path_note` (where the unit sits on the learning path).
+Per **exercise**: `id`, `unit`, `title`, `why` (one paragraph: the working situation in which you need this), `outcome` (what you
+will have or know at the end, one sentence), `minutes`, `steps[]`, `checkpoint` (what must be true now), `review[]` (`q`, `a`: 1 to 3
+recall questions; the answers go to Appendix A), `trouble[]` (`symptom`, `cause`, `fix`), `undo` (change exercises).
+Per **step**: `do` (ONE action, in words, imperative), `type` (the exact text typed, if any), `expect` (what appears; for a count,
+"about N" by Decided 3), `shot` (picture id), `mark` (the text on the picture to box, optional), `note` (optional side note),
+`check` (`kind`, `value`, `tolerance`, as H1).
+**No skipped step (the owner's rule), made checkable:** every exercise's FIRST step states where you are (which window, which
+folder); opening a terminal, changing folder, opening a file, placing the cursor, pressing Enter after a command are each a step or a
+lettered sub-step; a step holds exactly one `type` or one click. A `do` with " and then " / " then " in it is split.
+
+#### The book, front to back
+1. **Cover** (`.uat-cover`, alone on page 1): title "JASAD course: student exercise guide", document control table (document,
+   purpose, audience, revision = date + letter, status, prepared by, the latest copy: page + PDF, the bim-ootb commit every answer
+   was measured on), Download / Print buttons as the UAT guide has them.
+2. **Revision history** (`.uat-revhist`) and **Contents** (`.uat-toc`), each as the UAT guide does it.
+3. **About this course:** who it is for (a developer who knows tables and business logic and is new to this JavaScript; no AI
+   needed) · what you need before you start (the Quick Start / Developer Guide §3 set-up, with the link) · total time ·
+   **the learning path**: one table, a row per unit: *Unit | You start able to | You finish able to | Time | Then go to*, and one
+   paragraph on the method (answer from memory first, then check; repeat the daily drill; a unit is finished when the progress
+   sheet row is ticked without opening the answer key).
+4. **How to read this book** (the conventions, each shown once as a real example): text you type · what you should see · the box on a
+   picture · the four kinds of side note and their labels (**Note**, **Tip**, **Why**, **If it goes wrong**) · the tick box before
+   each step · "about N".
+5. **Progress sheet** (`.uat-sheet`, one page of its own): a row per exercise: *Unit | Exercise | Time | Done ☐ | Date | Without the
+   answer key ☐*.
+6. **Units** (`##`, each starts a page): a unit opener page = objectives, time, what you need, its place on the path. Then its
+   **exercises** (`###`, each starts a page), each laid out as below. A unit ends with **Unit summary** (what you can now do, as the
+   objectives turned into the past tense; the three mistakes people make, from the builder's own failed tries where there were any).
+7. **Appendix A answer key** (per exercise, the `review` answers and every step's measured value) · **B command reference** (every
+   `cf` verb and saved question the book uses, one line each, generated from `cf help` and `cf q @`) · **C troubleshooting** (all
+   `trouble` rows, sorted by symptom) · **D glossary** (plain words: dictionary, saved question, witness, contract, shared object,
+   § line, worktree; one sentence each, taken from the Developer Guide's own wording).
+
+#### An exercise page (the layout the owner described)
+- Head: `### Exercise 2.3 — <title>` · a one-line strip: *Time 10 min · You need: the dictionary built · Outcome: <outcome>*.
+- **Why this matters** (the `why` paragraph), then **the steps as ONE table of two columns** (`class="lab-steps"`):
+  **left, about 44 %: the step**: `☐ 3.` the `do` sentence; under it the typed text in a mono box; under it "You should see:" and the
+  `expect`. **right, about 56 %: the picture of THAT step** (`shot`), full width of its cell, a thin border, the `mark` boxed in red,
+  a one-line caption "Step 3". A step and its picture are one table ROW, so W-GUIDE-PRINT P3 keeps them on one page.
+- **Notes out of the way:** a `note` is never inside the step's sentence. It is a small grey labelled box (**Note** / **Tip** / **Why** /
+  **If it goes wrong**) UNDER THE PICTURE in the right column, in smaller type. A step reads correctly with every note covered.
+- Foot of the exercise: **Checkpoint** (a boxed line: what must be true now) · **Review** (the `review` questions, answers in
+  Appendix A; on the web page each answer is also a collapsed block) · **Put it back** (the `undo`, for change exercises).
+- **Luxurious with pages:** an exercise starts a page and never shares one; at most 4 step rows to a printed page (set the picture
+  height so that holds: about 55 mm); white space is left, not filled. Body 10.5 pt, steps 10 pt, notes 8.5 pt, one accent colour
+  (IBM blue `#0f62fe`) for rules, step numbers and the box labels; the red `#da1e28` only for the mark on a picture. Sans-serif body,
+  mono for typed text. No emoji in the book except the tick boxes.
+- **On a phone** (width under 700 px) the two columns stack: step, then its picture, then its note.
+
+#### The pictures: real, one per step, made by a script
+`scripts/jasad_course/shots.js` (+ a shell wrapper modelled on `scripts/film_jasad_tutorial/shoot_vsc.sh`: read it, reuse `kit.js`):
+- **Terminal steps:** the REAL command is run in the bim-ootb checkout; its real output (saved as `out/shots/<id>.txt`) is drawn as a
+  terminal window by a headless page (dark ground, mono, the prompt line with the typed command, at most the 14 lines around the
+  line that matters, "… N more lines" said in grey when cut). It is a faithful rendering of saved output, and the book's conventions
+  page says so in one sentence. The `mark` box is placed on the row that holds the `mark` text, found by text search in the saved
+  output (a `mark` not found = the shot FAILS, it is not drawn somewhere else).
+- **VS Code steps:** the REAL editor on a private virtual display, a throwaway profile, the add-on loaded from the checkout, exactly as
+  `shoot_vsc.sh` does (Xvfb on its OWN display number, not `:77` or `:88`; `env -u DBUS_SESSION_BUS_ADDRESS -u WAYLAND_DISPLAY`;
+  `--disable-gpu`; nothing appears on anyone's screen). One run at a time under `nice -n 19 ionice -c3`; before it, check that no bake
+  or other capture of yours is running. The picture is cropped to the part the step is about (the palette, the panel, the hover),
+  never the whole 1920-wide window shrunk to a stamp.
+- Pictures go to `docs/img/jasad_course/<id>.png`, each under 150 KB (`pngquant` / 8-bit palette if installed; else crop tighter),
+  the whole folder under 6 MB (state the measured total in STATUS). They ARE committed (the UAT guide's `docs/img/uat/` is the
+  precedent). A picture is re-shot only when its step's saved output changed.
+- This lifts, for H6 only, the "no browser runs" line of the builder's brief: headless page rendering and the Xvfb editor are allowed
+  as above. Still no GPU, no bake, never the claude-in-chrome tools.
+
+#### Witness (W-JASAD-COURSE gains these; and W-GUIDE-PRINT must pass on the page)
+`§JASAD_BOOK_W units= exercises= steps= pictured= picture_right_of_step= notes_out_of_step= one_action= first_step_places=
+blank_pictures= marks_found= review_answers_in_appendix= path_rows= red= verdict=`
+B1 every step has a picture file that exists, is not blank (pixel variance above a floor) and is at least 600 px wide ·
+B2 on the BUILT page at 1280 px wide, for every step row the picture's left edge is right of the step text's right edge, and at 600 px
+wide it is below it (measured rectangles) · B3 every `note` box sits inside the picture cell, none inside the step cell ·
+B4 `one_action`: no step has two `type` texts, none has " then " in `do` · B5 every exercise's first step names a window or folder ·
+B6 every `mark` text is in its shot's saved output · B7 every `review` question has its answer in Appendix A and NOT within the
+exercise's printed page · B8 the learning-path table has one row per unit and every unit has 3 to 5 objectives ·
+B9 the printed PDF (run `scripts/guide/print_check.js` on the built page, as step 2b does): all its P checks pass, every exercise
+starts a page, no step row is split, at most 4 step rows on any page · **red controls:** a step with its picture removed (B1), a
+note moved into the step cell (B3), a `do` joined with " then " (B4), an exercise that shares a page (B9): each must FAIL.
+If `print_check.js` needs a small extension to read `lab-steps` rows or the "4 rows" rule, extend IT (one implementation), keep the
+UAT guide passing (`§PRINT` lines of both in the log), and say so in STATUS.
+**One look by the lead before the publish:** send the lead (SendMessage to "main") the paths of the built PDF and of three page
+pictures (the cover, a terminal exercise, a VS Code exercise) and wait for the reply; after that, layout is chased by the witness only.
+**Done when:** W-JASAD-COURSE and W-GUIDE-PRINT pass with their red controls failing, the page and the PDF are live and fetched back
+(`curl -sI …/JASADCourse.pdf` 200, `pdfinfo` page count stated), and the Developer Guide §4 has its one line pointing at the book.
+
+### Publish (once, after H1 to H3 are merged)
+`scripts/safe_gh_deploy.sh` exactly as the RULES say (the `glassbowl_data.db` step; no timeout wrapper), then fetch
+`https://red1oon.github.io/BIMCompiler/JASADCourse/` and grep one QUESTION sentence. Add one line to `docs/DeveloperGuide.md` §4
+pointing at the course. The owner's local sheet is not the builder's to edit: report the URL so the session lead adds the pointer.
+
+### STATUS — H (the course builder appends here)
+- **H1 + H2 + H3 + H6 ✅ the course book** (BIMCompiler PR #2083, merged; bim-ootb read only, measured on `c46d63a97`). `scripts/jasad_course/exercises.json` (3 units, 19 exercises, 120 steps), `gen_course.js` (runs every typed step, fills the values, saves each step's real output, writes `docs/JASADCourse.md` from `book_template.md`), `shots.js` (terminal pictures), `vsc_shots.js` + `shoot_vsc.sh` + `vsc_suite.js` (the real VS Code on display :91), `mini_site.js` (the built page the witness and the lead's look use), `scripts/tests/witness_jasad_course.js`. Last full run:
+  `§JASAD_COURSE_W exercises=19 run=31 matched=31/31 not_run=42 page_same=Y no_machine_path=Y planted=Y red=Y changed_then_clean=6/6 worktree_removed=Y verdict=PASS`
+  `§JASAD_BOOK_W units=3 exercises=19 steps=120 pictured=120/120 picture_right_of_step=121/121 stacked_below_at_600=121/121 notes_out_of_step=55/55 one_action=120/120 first_step_places=19/19 blank_pictures=0 marks_found=66/66 review_answers_in_appendix=38/38 path_rows=3/3 print=PASS four_rows_rule=Y terminal_type_pt_min=7.1 empty_area_max=59% red=6/6 verdict=PASS`
+  The first full run FAILED three claims that were real (a step with " then " in it, two review answers printed outside their collapsed block): fixed. The lead's look then asked for two picture fixes, both now witnessed: terminal pictures drawn at 70 columns so that the type is 7.1 pt on paper (`terminal_type_pt_min`, red: a 160-column picture), and VS Code pictures cropped to what changed (`empty_area_max`, bound 70 %, red: a blank picture with a watermark; the first VS Code picture first measured 82 % and was changed to show the Explorer beside a file). Pictures: 120 files, 0.99 MB in all (largest 56 KB), `docs/img/jasad_course/`; 112 terminal steps drawn from their saved output (`scripts/jasad_course/out/shots/`), 8 VS Code steps shot in the real editor and cropped (no red box on those: the editor gives no text position; the box is optional in H6). The PDF is 70 pages, 3.5 MB (the clean print of the built mini site); `print_check.js` passes (P1 to P13).
+  **Against the spec.** (1) The row shape is H6's (units / exercises / steps); `check` may be one object or a list; a `read` step has no `type` and shows the previous output with its own `mark`. (2) The page is H6's book, not H1's collapsed blocks; the answers are in Appendix A and each review answer is a collapsed `<details>` on the web page and hidden in print. (3) Extended `scripts/guide/print_check.js` (ONE implementation): the row/lead/table selectors read `table.lab-steps` too, and a new P13 (at most 4 step rows per page); the UAT guide gives identical P lines before and after (P13: not judged). (4) The Developer Guide §4.5 has the one pointer line; `mkdocs.yml` has the nav line under the Developer Guide. (5) `needs: "hand"` is not in the spec's four values; it marks the exercises nobody can run (none now: the daily drill and "save a question of your own" became steps or were dropped, see below).
+  **Dropped (Decided 6).** D4 of the seed "save one question of your own": it writes the learner's own `~/.config` file; no honest picture or check of it. The seed's `@proofs-of viewer/grid_drag.js` row changed meaning: it answers one `NAMES` row, not "0 rows", and became a teaching step (2.2). H3's six candidates all behaved; the witness applies each in a scratch worktree and finds the tree hash unchanged.
+  **Published 2026-12-20** with `scripts/safe_gh_deploy.sh` (`§DEPLOY-DONE`; its first attempt ABORTED harmlessly: this roadmap page said the print call literally, so step 2b took it for a printable guide; reworded). Fetched back: `https://red1oon.github.io/BIMCompiler/JASADCourse/` 200 ("Who writes a table" found), `.../JASADCourse.pdf` 200, 70 pages, 3,473,470 bytes (= the checked PDF), `.../DeveloperGuide/` holds the pointer line, a picture URL answers 200. The UAT guide's PDF was re-made and passes (P13 not judged for it).
+  **H4 `code-facts drill` stays READY**, not started (owner 2026-12-20: go easy on PRs until the session closes).
+  **Found in the tool, not fixed here.** `cf check` prints `verdict=FAIL` and exits 0. `cf q` ignores `CODE_FACTS_DICT` (it reads `~/.cache` or `--db`), while `cf impact` honours it. The new witness skeleton FAILs on an empty population (the spec said INCONCLUSIVE). `cf contract` with one undeclared writer also prints `FAIL red: a planted undeclared writer ... is caught` (the red control is fooled by the real undeclared one). `cf dict --out <file>` already works on main (`gen_code_dict.js` has `--out`), so the private dictionary needs no B1 for the terminal. The terminal `cf tag` output names `bim-compiler — checkout not found` when no compiler checkout is given.
+
+---
+
+## I — JASAD WRITES WITH YOU: help while you type, fed only by the dictionary   (owner 2026-12-20: "Yes do that")
+
+**Owner, 2026-12-20:** *"Does the roadmap also lay out how JASAD can be a writer or code assistant?"* It did only in part (E1 starts a
+skeleton; A2 / A3 say what a change touches). This letter is the part that works WHILE the developer types. **No AI, no network, no
+guess:** every suggestion is a row of the dictionary or a pattern COPIED from code that already exists (the project's prime rule:
+extract, copy patterns you find, never invent); where the dictionary has no row the tool offers nothing and says why.
+**One implementation:** the logic of each item is ONE lib under `devtools/code-facts/` that takes (file text, cursor, dictionary) and
+returns ROWS; the VS Code add-on and a terminal verb both call it (the terminal verb is also how the witness judges it). The add-on
+stays plain JS with no dependency (`§CODEFACTS_ISOLATION deps=0`). Nothing a deployed page loads changes.
+**Keep it quiet (the lane's rule):** a WARNING only where CI would fail the same thing; everything else is a suggestion that appears
+when asked for (the completion list) or a grey hint. A setting `codeFacts.assist` (`on` / `hints-off` / `off`) turns it down.
+**Order: I1 → I2 → I3.** One bim-ootb PR per item (each is useful alone), one BIMCompiler PR per item for status + guide + cheat sheet step.
+
+### I1 — Completions from the dictionary   (READY)
+**Build.** `devtools/code-facts/complete.js` `complete({ file, text, offset, dict })` → rows `Label | Kind | Detail | Insert | From`;
+the verb `code-facts complete <file> <line> <col> [--json]`; in the add-on ONE `registerCompletionItemProvider` for JavaScript that
+maps the rows to items. What is offered, each only in its own place (found by the PARSER, `lib/js_facts.js` / espree: inside which
+string literal, after which token; never a regex over the line):
+| Where the cursor is | Offered | From |
+|---|---|---|
+| in a SQL string, after `FROM` / `JOIN` / `INTO` / `UPDATE` / `TABLE` | table names of THIS app's databases, most-used first; Detail = "N writers, M readers" | `CF_Table`, `CF_TableAccess` |
+| in a SQL string, where a column fits and the statement's table is known | that table's columns | `CF_Table.Columns` |
+| after the shared object's name and a dot (the name TIED in this file, G13) | its fields, Detail = the file that sets it | `CF_Field`, `CF_FieldAccess` |
+| in a string that starts with `§` | the § tags this file or its module already prints, then the app's | `CF_Tag`, `CF_TagSite` |
+| after a published global's name and a dot (`ModelLayer.`, `Bonsai.` …) | the members other files use | `CF_Global`, `CF_GlobalUse` |
+Nothing is offered in comments, in a string that is not SQL (judged as G0 judges: the text parses as a statement prefix), or when the
+dictionary is stale for this file (the status bar says "dictionary is older than this file: run Build").
+**Witness** `devtools/code-facts/tests/witness_complete.js`, `§COMPLETE_W places= cases= same_as_hand_sql= offered_in_comment= offered_in_plain_string=
+stale_said= addon_same= planted= red= verdict=`: population = 40 real cursor places taken from the dictionary (10 table places from
+`CF_TableAccess` lines, 10 field places, 10 tag places, 10 global places): the offered set equals a hand-SQL list written apart ·
+planted file: a cursor in a comment and in a plain string offer nothing (**red:** a line-regex version offers there) · the add-on
+provider (through the shared vscode stub) returns the same labels as the verb · INCONCLUSIVE with an empty dictionary.
+**Guide:** §4.1 list of what the add-on does; cheat sheet / Quick Start: one step "type FROM and pick a table".
+
+### I2 — Warnings as you type: the rules CI will apply, before you push   (READY; B2 is merged)
+**Build.** `devtools/code-facts/advise.js` `advise({ file, text, dict, questions })` → rows `Line | Col | Rule | Severity | Message | Fix`;
+the verb `code-facts advise <file>`; in the add-on ONE diagnostic collection `code-facts-advise` refreshed on save (not on every key).
+| Rule | Fires when | Severity | Quick fix (a code action) |
+|---|---|---|---|
+| `undeclared-writer` | this file writes a table and is not on that table's line in `<app>/questions.json` (the SAME function W-TABLE-CONTRACT uses: import it, do not rewrite it) | Warning (CI fails it) | add this file to that line (`gen_code_dict --declare`'s own writer) |
+| `unknown-table` | a SQL literal names a table no database of this app has | Information | the three nearest names |
+| `unknown-column` | a column the named table does not have | Information | the nearest names |
+| `run-time-sql` | a statement whose table name is built while the program runs, where every piece is a literal in the same function | Hint | none: the message names C2's ratchet |
+| `new-field` | the first write anywhere of a field of the shared object | Hint | "declare its owner: `code-facts new field …`" (text only until E1 is on main) |
+| `untied` | a use of the shared object the index cannot tie (G13's `untied`) | Hint | none |
+Existing collections (`code-facts-core-pure`, `-catalog`, `-bump`) are not touched and nothing is reported twice.
+**Witness** `devtools/code-facts/tests/witness_advise.js`, `§ADVISE_W rules= clean_files= false_alarms= planted= caught= contract_same= fix_applied= red= verdict=`:
+V1 on main, for all three apps: `undeclared-writer` rows = W-TABLE-CONTRACT's undeclared list (0 today) and `false_alarms` on the
+Warning rule = 0 over every file · V2 the Information / Hint rules counted over the whole tree and the count STATED (a rule that
+fires on more than 3 % of files is too loud: lower it to off-by-default and say so) · V3 planted file per rule → caught at the right
+line · V4 the `undeclared-writer` quick fix makes the contract pass · **red:** a writer rule that ignores `questions.json` flags every
+writer · INCONCLUSIVE with no dictionary.
+**Guide:** §4.1; §5 (change flow) one line: "the editor shows what CI will say".
+
+### I3 — Insert the house pattern: a read or a write of a table, copied from how this app already does it   (READY)
+**Why.** The fastest way to keep new code in the shape the dictionary reads is to hand the developer that shape.
+**Build.** `devtools/code-facts/pattern.js` `pattern({ app, file, table, mode, dict })` → rows `Rank | Uses | Handle | SqlText | ExampleFile | ExampleLine`:
+the statements of `CF_TableAccess` for that table and mode in that app, grouped by their SHAPE (the SQL text with literals and
+parameter values replaced by `?`), most used first; the handle offered is the one THIS file already uses most (else the app's most
+used for that table). The verb `code-facts pattern <table> --mode R|W [--file <file>]`; the add-on command *Code Facts: Insert a read /
+write of a table…* (pick the table, pick a ranked row, it inserts the statement at the cursor with the handle and `?` parameters and a
+comment naming the example it was copied from). It inserts TEXT a person completes; it never writes a file by itself, and for a write
+it reminds of `undeclared-writer` (I2 shows it on save). A table with no statement of that mode in the app: "no example in this app",
+nothing invented.
+**Witness** `devtools/code-facts/tests/witness_pattern.js`, `§PATTERN_W tables= shapes= rank_same= inserted_parses= inserted_is_read_by_dict=
+no_example_said= planted= red= verdict=`: for the 20 most-written tables the top shape and its count equal hand SQL · the inserted text,
+put into a scratch file and run through `gen_code_dict`, yields the SAME table, mode and `Certainty=EXACT` (the pattern is one the
+dictionary reads: the point of the item) · a table with no writer says so · **red:** a version that offers the most recent statement
+instead of the most used fails `rank_same`.
+**Guide:** §4.4 one paragraph "copy how the app already does it"; a course exercise (the course builder adds a row to lesson 4).
+
+### For the owner, not built here: the rule for AI sessions
+The three lines proposed for `~/bim-compiler/CLAUDE.md` (use `context` / `impact` before a change, start code with `new`, no new shape
+without its dictionary rule) are the owner's to approve; the session lead holds the draft.
+
+### STATUS — C2 and I (the builder appends here)
+- **C2 ✅ PR #4216 (bim-ootb #4215).** `ratchet --gate` + `--accept <name> --why`, 8 gated READ-COVERAGE ratchets (phantom, untied, parse_errors, dynamic, handles, ambiguous calls, outline share, undeclared), the CI step "The dictionary reads no less (W-RATCHET-GATE)". On the runner: `§RATCHET_GATE ratchets=8 measured=8 … same=8 … verdict=PASS (exit=0 seconds=100)`. Local: `§RATCHET_GATE_W gated=8 measured=8 worse_caught=2/2 where_rows=2 accepted_with_why=Y accept_without_why_refused=Y planted=4/4 red=1/1 verdict=PASS` · `§RATCHET_W ratchets=22 measured=20 not_measured=2 same=20 … planted=2/2 red=4/4 verdict=PASS`. Also in #4216: the SCALE / SUSTAIN lines the owner added to C1 (local, not gated; first values in `SCALE_SUSTAIN_RATCHETS.md` §RESULT). **Against the spec:** UNKNOWN statements are not gated (their count depends on which building DBs a machine has: a laptop and the runner differ); `handles=` is a new field on the `§CODE_DICT` line (the count of the `DbHandle` names the dictionary already holds); the step takes 100 s on the runner (> 90 s): the build is NOT yet shared with the contract step (next session: build once in the job, `--out` to a file both read). **Merged → main `259146a28`; re-run on main: `§RATCHET_GATE_W gated=8 measured=8 worse_caught=2/2 where_rows=2 accepted_with_why=Y accept_without_why_refused=Y planted=4/4 red=1/1 verdict=PASS`.**
+- **E1 — built, NOT pushed as a PR** (owner at close: "Go easy on PRs"): branch `feat/jasad-e-new` @ `ec94ceb5e` (bim-ootb issue #4208 open). `devtools/code-facts/new.js` + the verb `new` + *Code Facts: New …*; kinds writer / field / witness / question; `gen_code_dict.js` `questionsText()` (the ONE writer of `questions.json`, `--declare` uses it). Local before the last merge of main: `§NEW_W kinds=4/4 wrote=6 contract_pass=Y index_has=Y never_overwrote=Y dry_wrote_nothing=Y red=2/2 verdict=PASS`. **Left:** merge origin/main (C2 changes `code-facts.js`: keep both verbs), re-run W-NEW + W-CF-QUERY + W-CODEFACTS-CLI + the fast checks, remove "lands with the roadmap" for `new` in `devtools/code-facts/README.md` point 4, push once, PR `Fixes #4208`. **Against the spec:** `new witness` keeps today's stub, which FAILs (empty population, `§W-EMPTY-POP`) until filled, rather than INCONCLUSIVE.
+- **F2 — built, NOT pushed as a PR:** branch `feat/jasad-f-starter` @ `17358126c` (issue #4209 open). `devtools/code-facts/starter/duplex_meta.sql` (238,161 bytes < the 300 KB gate; `elements_meta` only: the Duplex DB has no storeys table, the storey is a column) from `make_starter.js`; `q … --db starter`. `§STARTER_W bytes=238161 limit=307200 rows=1193 classes_same=Y doors=14 hand=14 cli=Y same_as_script=Y red=1/1 verdict=PASS`. **Left:** merge main, the fast checks, push once, PR `Fixes #4209`.
+- **F1 — written, NOT run, NOT pushed as a PR:** BIMCompiler branch `docs/jasad-f1-quickstart` @ `664a180f5`: `docs/JASADQuickStart.md` (the 43 steps as DO / EXPECT / IF NOT tables, no machine path, "about N", text to search for instead of line numbers, `<!-- check … -->` / `<!-- find … -->` markers), the mkdocs nav line under the Developer Guide, `scripts/tests/witness_quickstart_doc.js` (W-QUICKSTART-DOC). **Left:** needs F2 on main (step 36 is `--db starter`), then run the witness against a current bim-ootb (`--ootb <dir>`), fix every "about N" it reports, the owner's playlist link (marked `PLAYLIST` on the page: one question to him), then the docs publish with `scripts/safe_gh_deploy.sh`.
+- **I1 — started, NOT finished:** branch `feat/jasad-i1-complete` @ `b7a968dba`: `devtools/code-facts/complete.js`, the verb `complete`, the add-on's ONE completion provider + the `codeFacts.assist` setting, the stub's `registerCompletionItemProvider`, `witness_complete.js` written; NOTHING run yet. **Left:** build a private dictionary, run W-COMPLETE, fix, the fast checks, then the PR.
+- **I2, I3 — not started** (READY). **D1 — not started** (READY; owner: IsView, shipped engine, its own PR).
+- **First thing for the next session:** E1 (`feat/jasad-e-new`: merge main, re-run, push, PR).
+
+---
+
+## J — THE FABLE REVIEW, FINISHED: the SCALE and SUSTAIN ratchets, the scorecard, three levers   (owner 2026-12-20)
+
+**Owner, 2026-12-20:** *"Finish off Fable review as more detailed implementation specs, so a resume JASAD will handle them."*
+**What this is.** `prompts/SCALE_SUSTAIN_RATCHETS.md` ▶ TASK (never run as written) asked for: measure → scorecard → ONE baseline file +
+checker → three levers → close. Its checker exists (C1, bim-ootb #4207: `code-facts ratchet`, `devtools/code-facts/ratchets.json`, 13
+lines on 2026-12-20; C2 gates the read-coverage ones). This letter is everything of that task still open, as build specs. When J is ✅
+the Fable review is DONE and its file is closed with a pointer here. **A "resume JASAD" session picks J up after the roadmap builder's
+list (E1, D1, I1 to I3, F1, F2), or sooner on the owner's word.** Static measurement only; the 4D fence holds (measure `schedule_*`,
+`support_sweep`, `cpm_schedule`, `rates`, `tm_*`; change none; what is found there goes under "→ 4D lane" in STATUS).
+**Measured by the session that wrote this, bim-ootb main 2026-12-20 (re-measure before quoting; each number has its command below):**
+22 app `.js` files over 2,000 lines, of which 4 are vendored copies (`web-ifc-api-iife.js` ×3 at 73,617 lines, `pdfkit.standalone.js`
+53,498), so **18 of the project's own**; the longest own files: `viewer/streaming.js` 4,915 · `viewer/cinema_path_editor.js` 4,461
+(protected lane) · `viewer/scene.js` 4,004 · `viewer/schedule_author.js` 3,825 (4D fence) · **vendored copies:** `sql-wasm.js` 4 copies
+/ 1 distinct, `sql-wasm.wasm` 4 / 1, `web-ifc-api-iife.js` 3 / 1, `sql-wasm-fts5.js` 2 / 1, **`three.core.min.js` 2 copies / 2 distinct,
+`three.module.min.js` 2 / 2 (the Viewer and the Modeller ship different three.js builds)** · **90 days of `git log origin/main`,
+no merges:** 2,407 commits; files per commit median 5, p90 15; **1,211 commits (50 %) touch a `sw.js`**; 16 pairs of app files
+co-changed in more than half of either's commits (at least 5 times), top: `common/door/red1.js` + `words_core.js` (19) ·
+`modeller/dxf_export_ui.js` + `viewer/wing_2d.js` (17) · `common/comm/comm_roster.js` + `comm_store.js` (16); churn: `viewer/main.js`
+132 commits, `modeller/dxf2bim_import.js` 67, `modeller/dxf_import_ui.js` 67, `viewer/scene.js` 63.
+
+**Order: J1 → J2 → J3 → J4 → J5.** J1 + J2 + J3 = ONE bim-ootb PR (dev-side only) and ONE BIMCompiler PR; J4 is three owner questions.
+
+### J1 — the SUSTAIN ratchets   (READY)
+**Build.** `devtools/code-facts/sustain.js` (one lib, plain node, `git` and `fs` only; no dictionary needed) with one function per
+number, each returning `{ value, rows }` (the rows are what a person reads when the number is worse); a verb
+`code-facts sustain [<name>] [--json]` prints `Name | Value | Top rows`; one line per number in `ratchets.json`, `how` =
+`node devtools/code-facts/code-facts.js sustain <name> --value` (prints ONE number). None is gated in CI in this item (Decided below).
+| `name` | Definition (exact) | Direction | Expect about |
+|---|---|---|---|
+| `own_files_over_2000_lines` | tracked `*.js` under `viewer/ modeller/ erp/ common/ capex/`, not under a `tests/` or `lib/` folder, not `*.min.js`, not a file a `lib/` copy of exists for (vendored: decided by `vendored()` below), with more than 2,000 lines (`\n` count) | down | 18 |
+| `longest_own_file_lines` | the largest of that population | down | 4,915 |
+| `vendored_names_with_two_versions` | `vendored()` = tracked files under any `lib/`, `sqljs/`, `pdfwriter/` folder (not `node_modules`, not `sandbox/`), grouped by base name; the count of names with two or more copies whose sha256 differ | down | 2 |
+| `vendored_duplicate_bytes` | for names whose copies are byte-identical: bytes × (copies − 1), summed | down | measure |
+| `cochanged_pairs` | over `git log --since="90 days ago" --no-merges --name-only origin/main`: pairs of own app files (population of row 1, any length; commits touching more than 30 such files skipped; `sw.js` excluded) changed together at least 5 times AND in more than half of EACH file's commits | down | 16 |
+| `files_per_commit_p90` | the same log, all files: the 90th percentile of files per commit | down, tolerance 2 | 15 |
+| `sw_commit_share_pct` | the same log: commits touching any `sw.js` ÷ commits, in percent, rounded | down, tolerance 3 | 50 |
+The 90-day numbers move with the calendar: store `measured_at` and the window's two dates; `ratchet` compares them with their tolerance.
+**Witness** `devtools/code-facts/tests/witness_sustain.js`, `§SUSTAIN_W numbers= measured= same_as_hand= planted= red= verdict=`:
+each number equals an independent count written apart (a shell pipeline: `git ls-files | xargs wc -l`, `sha256sum`, `git log` +
+`sort | uniq -c`), on the real tree · planted temp repo: one file of 2,001 lines → 1; two copies of `lib/x.js` differing by a byte →
+1; two files committed together 5 times out of 6 → 1 pair · **red:** a count that includes `tests/` · a pair rule that needs only ONE
+file's half · INCONCLUSIVE in a tree with no git history (a shallow CI checkout: `fetch-depth` is 1; the witness says so, it does not
+print 0).
+**Decided (session):** *not gated in CI.* A long file grows while a lane works in it; a gate would stop work to make a point. The
+numbers are shown by `code-facts ratchet` and by the scorecard; C2's `--accept --why` path is kept for the day the owner wants a gate.
+
+### J2 — the SCALE ratchets, read from what was already run   (READY; nothing is run in a browser)
+**State.** `ratchets.json` has `f2_heap_per_million_vertices` and `f2_init_ms` as `manual:` with no value. CLAUDE.md §PERF BUDGET and
+`docs/BrowserScaleBenchmark.md` state: heap ≈ 0.17 GB per million vertices; the largest reference model about 22 million vertices,
+peak 3.4 to 3.8 GB.
+**Build.** `devtools/code-facts/scale.js`: a HARVESTER, not a measurer. It reads saved logs only: the folders `witness_kit/paths.js`
+knows plus `~/.cache/bim4d/*/witness.log` and the bake logs (find the real places first: `grep -rl "performance.memory\|§MEM_LEDGER\|§MEM_PROBE"`
+over the viewer source names the `§` lines that carry heap and vertex counts; list them in STATUS). For each building found in a log:
+`Building | Vertices | HeapPeakBytes | HeapPerMillionVerts | Log | LoggedAt | CodeStamp`. Numbers: `heap_gb_per_million_vertices` (the
+median over the buildings with both values; down, tolerance 0.02) · `largest_model_loaded_vertices` (up) ·
+`geometry_released_off_screen` (bytes or meshes disposed, from the `§` line that reports a dispose; up; `NOT MEASURED` when no log holds
+one, which is the expected first answer: CLAUDE.md says nothing is disposed today). A log older than 60 days or with no code stamp is
+shown `STALE`, its number reported and not stored. Building names are printed as the logs give them in the terminal; in any committed
+file use "reference building 1, 2, 3" (no client name).
+**Witness** `devtools/code-facts/tests/witness_scale.js`, `§SCALE_W logs= buildings= with_both= stale= harvested_same= planted= red= verdict=`:
+a planted log folder with two buildings' lines → the two rows and the median by hand · a log with heap and no vertex count → not
+in the median, listed · **red:** a harvester that takes the LAST heap line instead of the peak · INCONCLUSIVE when no log is found
+(a CI runner), never 0.
+**Lever it opens (not built here):** a bake that prints one closing `§SCALE_SUMMARY building= verts= heap_peak= disposed=` line makes
+this exact; that touches the bake code: hand it to the lane that owns the bake, as information.
+
+### J3 — the scorecard   (READY; needs J1, J2)
+`code-facts ratchet --scorecard [--md]`: ONE table of every line of `ratchets.json`:
+`Metric | Scalable or Sustainable | Baseline | At commit | How it is measured | Gated in CI | Now | Verdict`. `--md` prints the Markdown that
+is pasted into `prompts/SCALE_SUSTAIN_RATCHETS.md` §RESULT (the task's deliverable), with the date and commit. Witness: in W-RATCHET,
+`scorecard_rows = ratchets` and every `NOT MEASURED` shown as such (**red:** a row printed with value 0 for a number never measured).
+Developer Guide §9 (what breaks): one paragraph "the numbers that must not get worse", linking the scorecard command.
+
+### J4 — the three levers (each changes what users load or how a deploy works: the OWNER's, one question each)
+- **⛔ L1 one three.js for the Viewer and the Modeller.** Measured: `viewer/lib/three.core.min.js` and `modeller/lib/three.core.min.js`
+  differ in bytes (also `three.module.min.js`). Before asking: read each copy's version from its own header (the release number) and
+  state both. *Question:* "The Viewer and the Modeller ship two different three.js builds (rN and rM). Move both to one, with the
+  render witnesses of both apps re-run, or keep them apart?" Proposal: one, the newer, as its own PR with both apps' witness suites.
+- **⛔ L2 one copy of each identical library.** Measured: `sql-wasm.js` + `.wasm` ×4 and `web-ifc-api-iife.js` ×3 are byte-identical
+  copies in different app folders. Each app precaches its own. *Question:* "Serve one shared copy from `common/lib/` (a manifest
+  change in three `modules.json`, new precache paths, a bump of all three apps), saving about N MB of repeated download for a user of
+  two apps (N = `vendored_duplicate_bytes`, J1), or leave the apps self-contained?" Proposal: measure N first; do it only if N is
+  above 5 MB, because self-contained apps are simpler to move.
+- **⛔ L3 `sw.js` out of the commit stream.** Measured: half of all commits in 90 days touch a `sw.js`; CLAUDE.md calls it "the conflict
+  magnet". Part B already writes `sw.js` from `modules.json` with content hashes. Before asking: measure the share for commits AFTER
+  2026-11-23 (B4-HASH) alone. *Question:* "Write `sw.js` at deploy time only (not committed), so parallel sessions stop colliding on
+  it?" Cost: the deploy workflow changes and a local run needs one generate step (`scripts/dev.js` can do it). Proposal: yes if the
+  share after B4-HASH is still above 25 %.
+The long files are NOT a lever here: splitting them is `prompts/REFACTOR_FOR_READERS.md`'s job and two of the four longest are fenced
+(film / camera, 4D). The ratchet only stops the count from growing unseen.
+
+### J5 — close the Fable review   (after J1 to J3; J4's questions asked)
+In `prompts/SCALE_SUSTAIN_RATCHETS.md`: §RESULT = the J3 scorecard + "what this adds over the code-design parts" (three lines) + the
+three ⛔ questions with the owner's answers or "open" + `cites=N ok=N` from a script that checks every `file:line` this letter and
+§RESULT cite at the commit measured (the task's step 6); first line of the file: "DONE <date>: see §RESULT; live numbers:
+`code-facts ratchet --scorecard`". Tell the session lead to retire the 'resume Fable review' memory trigger (a memory file: not a
+builder's to edit).
+
+### STATUS — J (appended by whoever builds it)
+_(nothing built yet: specced and baselined 2026-12-20)_
+
+---
+
+## ⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)
+- **G1 the gate runs the impact's witnesses.** Today `scripts/bump.js`'s touch gate runs the changed file's OWN witnesses, new
+  failures only, 10-minute budget (§F.33). With A3 it could also run the witnesses of files that READ what the change WRITES.
+  Cost: longer bumps for everybody. Proposal: `PROVES` witnesses only, inside the same budget, the rest listed as "not run".
+- **G2 a declaration generates the code that runs.** E1 writes a skeleton a person finishes. The next step is a declared table
+  access (`questions.json` line → the read / write function itself). It ships to users, so it is the owner's; it is also the day
+  "DSL" is the plain word for JASAD (`CODE_ARCHITECTURE_DESIGN.md` PART G DECISIONS, "Is this a DSL compiler?").
+- **G3 a released add-on.** `node devtools/vscode/pack.js` already makes `code-facts-0.1.0.vsix`. A GitHub release makes
+  the tutorial's first episode one download. Outward-facing: needs his go and a version rule.
+- **G4 one loader for the browser seat.** In place of the bookmarks; touches shipped plugin files (bump + ERP parity gate).
+- **G5 tutorial languages.** The film builder is English only; the narration pipeline has five languages (`prompts/FILM_NARRATION.md`).
+
+## STATUS (the builder appends here: item, ✅ + witness line + PR, or ⛔ + the one question)
+- **A1 ✅ `CF_Witness` / `CF_WitnessProof`** (bim-ootb #4200, PR #4201 → main `c46d63a97`). `§CODE_DICT_WITNESS_W witnesses=1895 proofs=3317 proves=51 names=3266 bad_path=0 same_as_proof_map=Y(83/83) planted=4/4 red=2/2 verdict=PASS` (re-run on main). The three dictionary witnesses still PASS (STATE, OUTLINE, CALLS), PANEL / DICT / PROOF_MAP / CF_QUERY / CLI PASS. **Against the spec:** one reader of `PROVES:` = `gen_proof_map.js` now exports `provesIndex()` (the loop it had inline) and the dictionary calls it; `gen_proof_map.build(root, app, { runs: false })` skips the last-run lookup (W2 compares rows only). **Measured:** 29 witness files carry a header `PROVES:` line (45 lines) before this PR; the spec's 89 counted `PROVES:` anywhere in the text (prose such as "THIS PROVES OR DISPROVES:" is not a PROVES line). `q @proofs-of viewer/grid_drag.js` answers 0 rows: no test names that file under the proof map's rule. **Limit:** NAMES rows are per app module (`CF_Module`); a PROVES row may name any existing file (`CF_Module_ID` null outside the three apps).
+- **A2 ✅ `code-facts impact <file> <function>`** (#4201). `§CODE_IMPACT_W functions=9/767 rows=1506 backed=1506/1506 dropped=0 summarised=4 planted=3/3 red=4/4 verdict=PASS` (re-run on main). Lib `devtools/code-facts/impact.js`; add-on command `codeFacts.impactHere` posts the same rows as the terminal (I4, 218 rows). **Against the spec:** a ninth column `LastVerdict` (filled on `proved by` rows, read live) · the 40-reader summary applies to a TABLE as well as a field (the same reason: `element_transforms` has 203 reader functions) · the population adds the writer of the most-read table so a summary row is always judged · a table name built at run time stays a level-1 row and is not followed. **Limits:** as the help says (a function passed as a value, an event handler, a run-time table name have no row); two functions of one name in a file: `--line` picks one.
+- **A3 ✅ `impact --changed [--base origin/main]`** (#4201, in W-CODE-IMPACT I5): a temp git repo, a line changed inside `f` lists `witness_b.js PROVES no run recorded`; a line in no function gives `§IMPACT_CHANGED functions=0 witnesses=0 … verdict=LISTED`; a change made after the dictionary was built is refused, `stale, run dict`. "Of this tree" = the dictionary's HEAD is HEAD AND it was built after the last change of every changed file. Runs nothing (G1 stays the owner's).
+- **Found, not mine:** `devtools/vscode/code-facts/tests/witness_codefacts_activate.js` throws on main `241a51d3c` (`extension.js:91 tiedHere`, a stub document without `uri`, G13 code); not a CI check. Handed to the lane.
+- **B1 ✅ `code-facts dict` honours a private output path** (bim-ootb #4202, PR #4205 → main `db78efdb3`). `gen_code_dict.js` writes `lib/code_dict.js` `dictFile()` (`$CODE_FACTS_DICT`, else the shared file) or `--out`; `code-facts q` reads the same file. W-CODEFACTS-CLI: `§CODEFACTS_CLI_DICT_OUT env=Y out_flag=Y q_reads_it=Y (226 rows) shared_unchanged=Y` · `§CODEFACTS_CLI_DICT_OUT_RED default_path_writer_detected=Y` · `§CODEFACTS_CLI verbs=10 same=10/10 help_rows=17 pure=Y isolated=Y dict_private=Y red=3/3 verdict=PASS` (re-run on main `db78efdb3`). **Against the spec:** the red runs a default-path writer under a FAKE home (the old behaviour cannot be run without replacing the real shared file). **Also in #4205:** A had added the live `LastVerdict` to `q --json` rows, which broke W-CF-QUERY Q12 on main `c46d63a97` (not a CI check); the column is now added to the printed table only: on main `db78efdb3` `§CF_QUERY … cockpit=4/4 … verdict=PASS`.
+- **B2 ✅ modeller + ERP writers contracts in CI** (#4205). On the runner: `§TABLE_CONTRACT app=viewer … declared=107/107 … verdict=PASS (seconds=20)` · `app=modeller … declared=67/67 … verdict=PASS (seconds=18)` · `app=erp … declared=201/201 … verdict=PASS (seconds=17)` · `§TABLE_CONTRACT_CI apps=3 verdict=PASS`. Red (local): a scratch `modeller/zz_scratch_writer.js` writing `_px_drop`, `git add`ed → `UNDECLARED writer: modeller/zz_scratch_writer.js writes _px_drop …`, `undeclared=1 … verdict=FAIL`, exit 1 (removed after). **Decided:** ERP stays in CI: the 10 s limit of `tests/ci_fast_tier.json` is the fast tier's per-witness rule; the contract has its own step since G-4 and the viewer alone already took 20 s there; the three cost 55 s. The live sessions (RVT, the resume-prompts / CW one) were sent the one notice through the lead before the merge.
+- **D1 — the question was answered** (owner 2026-12-20: *"Yes you may improve the Ninja that way. But I thought a read only is governed at AD Table level as a View?"*): read-only comes from `AD_Table.IsView` as in legacy (`GridTab.java:155`); built in the generic engine, its own PR (status follows).
+- **C1 ✅ `code-facts ratchet` + ONE baseline file** (bim-ootb #4206, PR #4207 → main `307bd8f6c`). Re-run on main: `§RATCHET ratchets=13 measured=11 not_measured=2 same=11 better=0 worse=0 failed=0 no_baseline=0 verdict=PASS` · `§RATCHET_W ratchets=13 measured=11 not_measured=2 same=11 better=0 worse=0 planted=2/2 red=4/4 verdict=PASS`. Baselines (measured on the PR tree over main `c46d63a97`): phantom 137, untied 0, parse_errors 0, undeclared 0, viewer boot eager 4,245,278 / boot fetch 6,771,145 (pointed at `scripts/boot_weight_baseline.json`: ONE baseline, the one CI's `boot_weight --check` reads), witnesses with a PROVES line 32, functions outlined 20,217, F-2 start-up bytes viewer 6,592,469 · modeller 2,136,747 · erp 6,304,373 (from `code-facts cost`, 1 %: boot_weight's own margin), F-2 heap per million vertices and §INIT time `manual:` → NOT MEASURED. **Against the spec:** a line also carries `read` (the regex that takes the number from the command's output) and `sum` (add every match: the three apps' `undeclared=`); a baseline with no value yet is `NO BASELINE` and the line says INCONCLUSIVE until `--write`. **Limit:** the F-2 cost ratchets need VS Code's TypeScript (`deploy_cost`): on a machine without it the command prints no number and the ratchet FAILS (never 0).
+- **D2 ✅ `scripts/dev.js` builds the dictionary** (bim-ootb #4210, PR #4211 → main `18fc1615c`). Step D2b: `dictFile()` built when missing or stale (another HEAD, or a tracked viewer / modeller / erp / common `.js` newer than it): `§DEV_DICT built why=missing|stale-head|stale-files ms=` · `§DEV_DICT skipped=fresh` · `--dry-run`: `would build`; a shared dictionary built from ANOTHER tree is never replaced (`skipped=another-tree` + the fix); `§DEV steps=6`. W-DEV-START with its own `$CODE_FACTS_DICT`: `DEV9-dict-built OK` · `DEV9-dict-fresh OK` · `DEV9-dict-touched OK` · `DEV9-dict-red-deleted OK`; DEV1 / DEV2-urls / DEV3 / DEV4 OK. **Against the spec:** states are `built` / `skipped=fresh` / `skipped=another-tree` (no "skipped=present": a present file is fresh or stale). **Not mine, on main too:** `DEV2-index-and-server` FAILS because `devtools/hover/gen_trace_index.js` refuses `dxf2bim_import:stair@modeller/dxf2bim_import.js:789,…:803` (a key at two lines): handed to the Modeller lane. Not re-run on main (owner: fewer runs at close).
+- **CI note (#4201):** `live-json-editor` red on the first branch run (`§LIVE_WAIT ready TIMEOUT ms=180008`, the G14 flake; no viewer file changed), green on `gh run rerun --failed`.

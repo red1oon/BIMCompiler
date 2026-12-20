@@ -1,0 +1,23 @@
+$ cf contract --app viewer
+  UNDECLARED writer: viewer/scratch_writer.js writes c_invoice. To allow it, add "viewer/scratch_writer.js" to the owners of {"question":"writes c_invoice"} in viewer/questions.json
+  run-time table name, not judged: viewer/blue_fold.js:27 ${}
+  run-time table name, not judged: viewer/blue_fold.js:37 ${}
+  run-time table name, not judged: viewer/foreign_schedule.js:440 ${}
+  run-time table name, not judged: viewer/foreign_schedule.js:451 ${}
+  run-time table name, not judged: viewer/import_db_builder.js:297 ${}
+  run-time table name, not judged: viewer/import_db_builder.js:326 ${}
+  run-time table name, not judged: viewer/lod400_upgrade.js:62 ${}
+  run-time table name, not judged: viewer/lod400_upgrade.js:63 ${}
+  run-time table name, not judged: viewer/proj_fold.js:61 ${}
+  run-time table name, not judged: viewer/scene.js:1020 ${}
+  run-time table name, not judged: viewer/scene.js:1204 ${}
+  PASS population-nonempty (108 rows)
+  PASS schema-valid (all 108 rows)
+  FAIL T1 every writer is declared
+  PASS T2 every written table has its question
+  PASS every declared writer file exists
+  PASS redControl-detected (witness can fail)
+§WITNESS_TABLE_CONTRACT pass=5 fail=1 ran=108
+  FAIL red: a planted undeclared writer of bom_tree is caught and named
+  PASS red: a planted write to a new table is caught and named
+§TABLE_CONTRACT app=viewer written_tables=49 writers=108 declared=107/108 (lines in the file: 49 tables, 107 owners) undeclared=1 new_tables=0 stale=0 dynamic=11 same_without_schema=Y red=2/3 verdict=FAIL

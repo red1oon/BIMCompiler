@@ -1,0 +1,5 @@
+$ grep -rn approveVariationOrder viewer --include=*.js
+viewer/tests/witness_s9_pure.js:97:  const ap = quiet(() => VoApprove.approveVariationOrder(erpC, vo.orderId, { now: NOW }));
+viewer/vo_approve.js:28:  // approveVariationOrder(db, orderId, opts) — opts: { user=100, now }
+viewer/vo_approve.js:29:  function approveVariationOrder(db, orderId, opts) {
+viewer/vo_approve.js:63:  var API = { approveVariationOrder: approveVariationOrder };

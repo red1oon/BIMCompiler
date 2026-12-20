@@ -1,0 +1,2 @@
+$ cf q 'new Query("elements_meta","ifc_class=?").setParameters("IfcWall").count()' --db <main-checkout>/buildings/Duplex_extracted.db
+1

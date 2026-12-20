@@ -1,0 +1,5 @@
+$ node viewer/tests/witness_vo_approve.js
+  FAIL population-nonempty — population() returned 0 rows — closes §W-EMPTY-POP
+  PASS what must hold
+  PASS redControl-detected (witness can fail)
+§WITNESS_VO_APPROVE pass=2 fail=1 ran=0

@@ -1,0 +1,1 @@
+$ git add viewer/scratch_writer.js
