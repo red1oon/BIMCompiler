@@ -862,8 +862,11 @@ A tile lights when a table the function touches concerns it: orange when it writ
 would touch. When the SQL tests the class itself (`ifc_class = 'IfcDoor'`) only that tile lights, marked *named in the SQL*; a statement the text does not
 prove narrow (a `NOT`, a `CASE`, an outer join …) keeps the whole building lit. Below the building is a second picture for ERP tables: the documents of the trade cycle in order (requisition, order, shipment / receipt, invoice,
 matching, payment, inventory, posting, costing). A table lights the document its window belongs to, with the window's name on the tile (`c_order` lights
-*Order* as `Sales Order + Purchase Order`); the window is the one the dictionary gives the table (its Zoom window). Rows that have no place on either picture
-(a shared-object field, a `§` line, a call into another module, a table of another ERP module) are listed under
+*Order* as `Sales Order + Purchase Order`); the window is the one the dictionary gives the table (its Zoom window). A third picture, *On the app*, is for
+the fields of the shared object (`A.camera`, `A.dbQuery` …): a field lights the file that SETS it, its owner, as a column belongs to a table. Blue = the
+function reads it, orange = it sets it, green = the field holds a function and this function calls it. So one look says which parts of the app a function
+leans on (`scene.js` for the camera, `db.js` for the query). Nobody keeps that list: it is read from the dictionary's own rows. Rows that have no place on
+any picture (a field no file sets, a `§` line, a call into another module, a table of another ERP module) are listed under
 "Not on the picture", so nothing is hidden. What a table means is one hand-kept file, `devtools/code-facts/light_model.json`: add a line for a new table.
 After a pull, pack and install the add-on again to get new commands: `node devtools/vscode/pack.js`, then
 `code --install-extension devtools/vscode/dist/code-facts-0.1.0.vsix`, then *Developer: Reload Window*.
