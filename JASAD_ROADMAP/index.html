@@ -3410,7 +3410,7 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>D1</td>
 <td>The dictionary windows: read-only (the tables staged as views, legacy <code>GridTab.java:155</code>), plain titles, tabs for steps / calls / fields</td>
 <td>4 One door</td>
-<td>READY (owner said yes 2026-12-20)</td>
+<td>✅ bim-ootb #4234</td>
 <td>tell live sessions once</td>
 </tr>
 <tr>
@@ -3424,21 +3424,21 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>E1</td>
 <td><code>code-facts new</code>: a row in, a stub + its declaration + its witness out</td>
 <td>3 Write</td>
-<td>READY</td>
+<td>✅ #4227</td>
 <td>A1</td>
 </tr>
 <tr>
 <td>F1</td>
 <td>The cheat sheet as a guide page in the repo</td>
 <td>5 Community</td>
-<td>READY</td>
+<td>✅ BIMCompiler #2090, live</td>
 <td>nothing</td>
 </tr>
 <tr>
 <td>F2</td>
 <td>Starter data: a stranger's first <code>q --db</code> works</td>
 <td>5 Community</td>
-<td>READY (size gate inside)</td>
+<td>✅ #4229</td>
 <td>nothing</td>
 </tr>
 <tr>
@@ -3466,7 +3466,7 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>H4</td>
 <td><code>code-facts drill</code>: the tool sets a new exercise each day</td>
 <td>5 Community</td>
-<td>READY</td>
+<td>✅ #4236</td>
 <td>nothing</td>
 </tr>
 <tr>
@@ -3487,7 +3487,7 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>I1</td>
 <td>Completions from the dictionary (tables, columns, shared fields, § tags, global members)</td>
 <td>3 Write</td>
-<td>READY</td>
+<td>✅ #4231</td>
 <td>nothing</td>
 </tr>
 <tr>
@@ -3508,21 +3508,21 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>J1</td>
 <td>The SUSTAIN ratchets (long files, vendored versions, co-changed pairs, files per commit, <code>sw.js</code> share)</td>
 <td>2 Trust</td>
-<td>READY (a resume JASAD session)</td>
+<td>✅ #4239</td>
 <td>C1 (merged)</td>
 </tr>
 <tr>
 <td>J2</td>
 <td>The SCALE ratchets, harvested from saved logs (heap per million vertices, largest model, geometry released)</td>
 <td>2 Trust</td>
-<td>READY</td>
+<td>✅ #4239 (the three numbers NOT MEASURED: no log prints a vertex count)</td>
 <td>C1 (merged)</td>
 </tr>
 <tr>
 <td>J3</td>
 <td>The scorecard (<code>ratchet --scorecard</code>), the Fable review's deliverable</td>
 <td>2 Trust</td>
-<td>READY</td>
+<td>✅ #4239</td>
 <td>J1, J2</td>
 </tr>
 <tr>
@@ -3536,7 +3536,7 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>J5</td>
 <td>Close <code>SCALE_SUSTAIN_RATCHETS.md</code> (the Fable review DONE)</td>
 <td>2 Trust</td>
-<td>READY</td>
+<td>✅ 2026-12-21 (J4 open)</td>
 <td>J1 to J3</td>
 </tr>
 <tr>
@@ -4192,9 +4192,32 @@ without its dictionary rule) are the owner's to approve; the session lead holds 
 <li><strong>E1 — built, NOT pushed as a PR</strong> (owner at close: "Go easy on PRs"): branch <code>feat/jasad-e-new</code> @ <code>ec94ceb5e</code> (bim-ootb issue #4208 open). <code>devtools/code-facts/new.js</code> + the verb <code>new</code> + <em>Code Facts: New …</em>; kinds writer / field / witness / question; <code>gen_code_dict.js</code> <code>questionsText()</code> (the ONE writer of <code>questions.json</code>, <code>--declare</code> uses it). Local before the last merge of main: <code>§NEW_W kinds=4/4 wrote=6 contract_pass=Y index_has=Y never_overwrote=Y dry_wrote_nothing=Y red=2/2 verdict=PASS</code>. <strong>Left:</strong> merge origin/main (C2 changes <code>code-facts.js</code>: keep both verbs), re-run W-NEW + W-CF-QUERY + W-CODEFACTS-CLI + the fast checks, remove "lands with the roadmap" for <code>new</code> in <code>devtools/code-facts/README.md</code> point 4, push once, PR <code>Fixes #4208</code>. <strong>Against the spec:</strong> <code>new witness</code> keeps today's stub, which FAILs (empty population, <code>§W-EMPTY-POP</code>) until filled, rather than INCONCLUSIVE.</li>
 <li><strong>F2 — built, NOT pushed as a PR:</strong> branch <code>feat/jasad-f-starter</code> @ <code>17358126c</code> (issue #4209 open). <code>devtools/code-facts/starter/duplex_meta.sql</code> (238,161 bytes &lt; the 300 KB gate; <code>elements_meta</code> only: the Duplex DB has no storeys table, the storey is a column) from <code>make_starter.js</code>; <code>q … --db starter</code>. <code>§STARTER_W bytes=238161 limit=307200 rows=1193 classes_same=Y doors=14 hand=14 cli=Y same_as_script=Y red=1/1 verdict=PASS</code>. <strong>Left:</strong> merge main, the fast checks, push once, PR <code>Fixes #4209</code>.</li>
 <li><strong>F1 — written, NOT run, NOT pushed as a PR:</strong> BIMCompiler branch <code>docs/jasad-f1-quickstart</code> @ <code>664a180f5</code>: <code>docs/JASADQuickStart.md</code> (the 43 steps as DO / EXPECT / IF NOT tables, no machine path, "about N", text to search for instead of line numbers, <code>&lt;!-- check … --&gt;</code> / <code>&lt;!-- find … --&gt;</code> markers), the mkdocs nav line under the Developer Guide, <code>scripts/tests/witness_quickstart_doc.js</code> (W-QUICKSTART-DOC). <strong>Left:</strong> needs F2 on main (step 36 is <code>--db starter</code>), then run the witness against a current bim-ootb (<code>--ootb &lt;dir&gt;</code>), fix every "about N" it reports, the owner's playlist link (marked <code>PLAYLIST</code> on the page: one question to him), then the docs publish with <code>scripts/safe_gh_deploy.sh</code>.</li>
-<li><strong>I1 — started, NOT finished:</strong> branch <code>feat/jasad-i1-complete</code> @ <code>b7a968dba</code>: <code>devtools/code-facts/complete.js</code>, the verb <code>complete</code>, the add-on's ONE completion provider + the <code>codeFacts.assist</code> setting, the stub's <code>registerCompletionItemProvider</code>, <code>witness_complete.js</code> written; NOTHING run yet. <strong>Left:</strong> build a private dictionary, run W-COMPLETE, fix, the fast checks, then the PR.</li>
+<li><strong>I1 (superseded by the 2026-12-21 line below) — started, NOT finished:</strong> branch <code>feat/jasad-i1-complete</code> @ <code>b7a968dba</code>: <code>devtools/code-facts/complete.js</code>, the verb <code>complete</code>, the add-on's ONE completion provider + the <code>codeFacts.assist</code> setting, the stub's <code>registerCompletionItemProvider</code>, <code>witness_complete.js</code> written; NOTHING run yet. <strong>Left:</strong> build a private dictionary, run W-COMPLETE, fix, the fast checks, then the PR.</li>
 <li><strong>I2, I3 — not started</strong> (READY). <strong>D1 — not started</strong> (READY; owner: IsView, shipped engine, its own PR).</li>
-<li><strong>First thing for the next session:</strong> E1 (<code>feat/jasad-e-new</code>: merge main, re-run, push, PR).</li>
+<li><strong>2026-12-21 (nineteenth session, Opus; it took the unfinished builder branches through to merged).</strong></li>
+<li><strong>E1 ✅ #4227</strong> (→ main <code>83271cc9c</code>). Fixes on the way: the C2 merge (both verbs kept), and W-NEW printed the planted field in a string, so the phantom ratchet rose 137 → 138 (reworded). Re-run on main: <code>§NEW_W kinds=4/4 wrote=6 … red=2/2 verdict=PASS</code>.</li>
+<li><strong>F2 ✅ #4229</strong> (→ <code>4dbb86ce3</code>). On main: <code>§STARTER_W bytes=238161 limit=307200 rows=1193 … red=1/1 verdict=PASS</code>.</li>
+<li><strong>I1 ✅ #4231</strong> (→ <code>b393ba1b4</code>). Its first run FAILED (39/40, planted 2/3), so two rules were fixed:<ul>
+<li>a § tag is offered right after a <code>§</code> anywhere in a string, as the dictionary counts tag sites (spec said: a string that starts with one);</li>
+<li>"SQL" = the extractor's START with an UPPER-case first keyword. Measured: 1,390 of the code's SQL strings start so; the one that does not is the prose "Select design to open:".
+Witness: <code>§COMPLETE_W places=40 cases=43 same_as_hand_sql=40/40 offered_in_comment=0 offered_in_plain_string=0 stale_said=Y addon_same=Y planted=3/3 red=1/1 verdict=PASS</code>.</li>
+</ul>
+</li>
+<li><strong>F1 ✅ BIMCompiler #2090, published</strong> (<code>/JASADQuickStart/</code>, fetched back). Steps 27-28 now use W-CORE-PURE: the per-file clock scan moved there in bim-ootb #3180, and step 28's red was tried there. Step 33 is about 26 rows. Witness: <code>§QUICKSTART_W steps=15 run=12 matched=12 skipped_browser=3 finds=6/6 machine_paths=0 red=1/1 ootb=4dbb86ce3 verdict=PASS</code>. The playlist link is still the owner's (an HTML comment marks it).</li>
+<li><strong>D1 ✅ #4234</strong> (→ <code>3353a458d</code>; issue #4233; erp sw v1250).<ul>
+<li><code>erp/ad_gridtab.js</code>: read-only = <code>AD_Tab.IsReadOnly || AD_Table.IsView</code> (port of <code>GridTab.java:155</code>).</li>
+<li>Ninja sheets gain optional <code>IsView</code> / <code>WindowName</code> / <code>TabName</code>.</li>
+<li>Windows <em>Code: Tables</em> (Table › Read and written at) and <em>Code: Files</em> (File › Tables it touches · Functions · Calls · Fields it uses).</li>
+<li><strong>Twin rule at work:</strong> 12 seed tabs on views lost New / Delete (Unposted Documents, Unprocessed Documents ×2, Active Session, All Tenants / Users / Roles / User Roles), as in legacy.</li>
+<li><strong>Decided:</strong> no Steps tab (231,998 rows = 85 MB of a 120 MB bundle; <code>q @outline</code> answers it); Calls / Fields hang under the File (1,005 calls and 57 field uses are top-level code); the bundle no longer carries the standard columns per row. Result: 19.2 MB, 96,257 rows, 169 MB page heap.</li>
+<li>Witnesses on main: <code>§GT_VIEW_RO windows=17 tabs=62 view_tabs=23 refuse=23/23 changed=12 plain_same=39/39 hand_same=62/62 red=detected verdict=PASS</code> (on the old file: <code>refuse=11/23 … FAIL</code>) · <code>§CODE_DICT_WINDOW_RO tabs=7/7 readonly=7/7 names=7/7 lists=2 red=detected verdict=PASS</code> · <code>§CODE_DICT_WINDOW windows=2/2 tabs=7/7 parents=4297/4297 rows=94843/94843 … red=4/4 verdict=PASS</code>. Live (branch): <code>§CODE_DICT_WINDOW_LIVE … readonly_windows=2/2 tab_labels=2/2 rows=96257/96257 … verdict=PASS</code>; with the old <code>ad_gridtab.js</code> the page showed New / Copy / Delete ENABLED → <code>readonly_windows=0/2 … FAIL</code>.</li>
+<li>Gates: <code>§BUMP_PARITY … new=[] verdict=PASS</code> · <code>§BUMP_TOUCH witnesses=18 new_fail=[] pre_fail=[witness_ninja_exec,witness_udp_order] verdict=PASS</code>.</li>
+<li>Also: W-NEW's fixture spelled <code>APP.zzOld</code>, which W-CODEFACTS-APPDEF only saw once <code>APP_SURFACE.md</code> was regenerated; and the live witness writes <code>code_dictionary.bundle.mjs</code> into the tree, where <code>gen_app_surface</code> then reads it: delete it before regenerating.</li>
+</ul>
+</li>
+<li><strong>H4 ✅ #4236</strong> (→ <code>351339c1a</code>; issue #4235). <code>§DRILL_W seeds=50 picked=50 in_rule=50/50 answer_same=50/50 same_seed_same=50/50 cli=Y tree_clean=Y red=1/1 verdict=PASS</code>. Rule additions against the spec: no touch named only at run time (<code>${}</code>), and the function's name used once in its file. Developer Guide §4.5 row added. <strong>Left:</strong> the course's daily-drill row (one row in <code>scripts/jasad_course/exercises.json</code>, then regenerate the book: <code>gen_course.js</code> runs every step and takes the VS Code pictures, so it is a course-builder job).</li>
+<li><strong>Letter I's last two items are with one Opus builder</strong> (owner's standing choice, 2026-12-20): I2 on <code>feat/jasad-i2-advise</code>, then I3. It reports PRs and guide text to the lead; its results go in "STATUS — C2 and I" when they land.</li>
+<li><strong>Next:</strong> I2 → I3 (the builder) · the course drill row · J4's three owner questions.</li>
 </ul>
 <hr />
 <h2 id="j-the-fable-review-finished-the-scale-and-sustain-ratchets-the-scorecard-three-levers-owner-2026-12-20">J — THE FABLE REVIEW, FINISHED: the SCALE and SUSTAIN ratchets, the scorecard, three levers   (owner 2026-12-20)<a class="headerlink" href="#j-the-fable-review-finished-the-scale-and-sustain-ratchets-the-scorecard-three-levers-owner-2026-12-20" title="Permanent link">&para;</a></h2>
@@ -4290,7 +4313,16 @@ three ⛔ questions with the owner's answers or "open" + <code>cites=N ok=N</cod
 <code>code-facts ratchet --scorecard</code>". Tell the session lead to retire the 'resume Fable review' memory trigger (a memory file: not a
 builder's to edit).</p>
 <h3 id="status-j-appended-by-whoever-builds-it">STATUS — J (appended by whoever builds it)<a class="headerlink" href="#status-j-appended-by-whoever-builds-it" title="Permanent link">&para;</a></h3>
-<p><em>(nothing built yet: specced and baselined 2026-12-20)</em></p>
+<ul>
+<li><strong>J1 + J2 + J3 ✅ bim-ootb #4239</strong> (issue #4238 → main <code>2b9612aa6</code>).</li>
+<li>J1 <code>devtools/code-facts/sustain.js</code> + <code>code-facts sustain</code>: seven lines, replacing ratchet.js's three looser <code>--measure</code> numbers. On main: own files over 2,000 lines 17 · longest 4,921 · vendored in two versions 3 (the three three.js builds) · identical vendored bytes 19,372,397 · co-changed pairs 16 · files per commit p90 15 · sw.js share 50 %. <code>§SUSTAIN_W numbers=7 measured=7 same_as_hand=7/7 planted=3/3 red=2/2 shallow=Y verdict=PASS</code>.</li>
+<li>J2 <code>devtools/code-facts/scale.js</code> + <code>code-facts scale</code>: 69 logs, 7 buildings with a heap peak. <strong>No saved log prints a model's vertex count</strong>, so the three numbers are NOT MEASURED, each with its reason. The <code>§</code> lines found: the bake header <code>sw=v&lt;N&gt; db=&lt;building&gt;</code> and <code>§NIGHT_MEM_WITNESS heapMB=</code>; <code>§VERT_WELD_IMPORT</code> / <code>§STAFFAGE_CAR_MESH</code> / <code>§DUCT_SILHOUETTE</code> count part-meshes only. → <strong>bake lane (information):</strong> one closing <code>§SCALE_SUMMARY building= verts= heap_peak= disposed=</code> line per bake makes all three exact. <code>§SCALE_W logs=4 buildings=4 with_both=3 stale=1 harvested_same=7/7 planted=Y red=1/1 empty=Y real_logs=69 verdict=PASS</code>.</li>
+<li>J3 <code>code-facts ratchet --scorecard [--md]</code>: <code>§RATCHET_SCORECARD rows=26 ratchets=26 scalable=9 sustainable=17 gated=8 not_measured=4 zero_for_unmeasured=0</code> · <code>§RATCHET_W ratchets=26 measured=22 not_measured=4 … scorecard_rows=26 red=5/5 verdict=PASS</code>.</li>
+<li><strong>Against the spec:</strong> vendored libraries are named by their path under the vendor folder, and docs files are not libraries (base names alone counted 7). The 90-day window uses local dates. <code>ratchet.js</code> reads a command's <code>NOT MEASURED: &lt;why&gt;</code> as NOT MEASURED. The doc-fitted 0.173 and 21.96 M stay as baselines.</li>
+<li>→ 4D lane: nothing (no 4D file measured or changed).</li>
+<li><strong>J4 ⛔ (measured, asked):</strong> L1 Viewer r186 / Modeller r184 · L2 19.4 MB repeated (&gt; 5 MB) · L3 49 % of commits after B4-HASH (&gt; 25 %). The questions and proposals are in <code>SCALE_SUSTAIN_RATCHETS.md</code> §RESULT.</li>
+<li><strong>J5 ✅</strong> <code>SCALE_SUSTAIN_RATCHETS.md</code>: the DONE line, §RESULT = the scorecard + three lines + the three questions + <code>§CITES cites=6 ok=6 bad=0 verdict=PASS</code> (<code>scripts/code_arch/check_cites.js</code>, new; red: a planted bad file and a line past the end, both caught). The 'resume Fable review' memory trigger should now point at that §RESULT (a memory file, the lead's housekeeping).</li>
+</ul>
 <hr />
 <h2 id="k-ci-root-fixes-owner-2026-12-20">K — CI root fixes (owner 2026-12-20)<a class="headerlink" href="#k-ci-root-fixes-owner-2026-12-20" title="Permanent link">&para;</a></h2>
 <p><strong>Issue (bim-ootb #4222, measured 2026-12-20 by the lead).</strong> P1: a merge made by the CI bot (<code>ci.yml</code>'s last step, <code>gh pr merge --auto --squash</code> with <code>GITHUB_TOKEN</code>) starts no CI and no

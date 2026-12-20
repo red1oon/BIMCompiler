@@ -5884,11 +5884,16 @@ node devtools/code-facts/code-facts.js q &#39;new Query(&quot;AD_Window&quot;,&q
 <li>Plugins pill, Install, paste <code>http://localhost:&lt;port&gt;/devtools/code-facts/code_dictionary.bundle.mjs</code>.</li>
 <li>Reload the page and log in with your usual role (a role's menu is built at login).</li>
 </ol>
-<p>Two windows are then in the menu of every automatic role. <strong>CF_Table</strong>: one record per table, with a tab of every function that reads or writes it; Zoom on a row's module.
-<strong>CF_Module</strong>: one record per file, with its functions and the tables it touches; Zoom on a table. A table used by more than one app is one record
-(<code>Apps</code> lists them), so you see where the viewer, the modeller and the ERP meet. Stop the bundle in the Plugins pill and windows and rows are gone.
+<p>Two windows are then in the menu of every automatic role. <strong>Code: Tables</strong>: one record per table, with a tab <em>Read and written at</em>, every
+place that reads or writes it; Zoom on a row's table. <strong>Code: Files</strong>: one record per file, with the tabs <em>Tables it touches</em>, <em>Functions</em>,
+<em>Calls</em> (each call, where it lands and how sure that is) and <em>Fields it uses</em> (the shared object's fields, read or written); a call or a field
+use that sits outside any function is still on its file. A table used by more than one app is one record (<code>Apps</code> lists them), so you see where
+the viewer, the modeller and the ERP meet. Stop the bundle in the Plugins pill and windows and rows are gone.
+The windows are <strong>read-only</strong>: the dictionary describes the code, so its tables are staged as views (<code>AD_Table.IsView</code>), and the one generic
+grid shows a tab on a view without New, Copy or Delete, as iDempiere does. A function's steps are not a tab (they would be most of the bundle):
+ask them with <code>q @outline &lt;file&gt; &lt;function&gt;</code> or the add-on's outline command.
 There is no window code for this: the bundle is a Ninja model, staged by the same engine that stages any Ninja module. All three apps are about
-32,000 rows and cost about 135 MB of page memory while the bundle is active; <code>dict --app viewer --bundle</code> makes a smaller one.</p>
+96,000 rows, a 19 MB bundle and about 170 MB of page memory while it is active; <code>dict --app viewer --bundle</code> makes a smaller one.</p>
 <p><strong>In VS Code.</strong> With the Code Facts add-on (§4.1), point at a table name inside SQL: the hover says which apps use the table and how many places write
 and read it, and links the first writers. <strong>Shift+F12</strong> lists every reading and writing place. From the command palette: <em>Code Facts: Ask a saved
 question</em> (the list of <code>q @</code>; Enter on a row opens the place), <em>Who touches this table</em>, <em>Build the Code Dictionary</em>. It reads the same file as the
@@ -6025,6 +6030,16 @@ loaded by a deployed page.</p>
 <td>did I add a writer nobody declared</td>
 <td>terminal</td>
 <td><code>code-facts contract</code></td>
+</tr>
+<tr>
+<td>give me something to practise on</td>
+<td>terminal</td>
+<td><code>code-facts drill</code> (one function a day, five questions), then <code>code-facts drill --answer</code></td>
+</tr>
+<tr>
+<td>the numbers that must not get worse, all on one page</td>
+<td>terminal</td>
+<td><code>code-facts ratchet --scorecard</code> (<code>--md</code> for a page) · <code>code-facts sustain</code> · <code>code-facts scale</code></td>
 </tr>
 <tr>
 <td>what changed this record, and who</td>
@@ -6513,6 +6528,12 @@ model peaks at 3.4–3.8 GB. Phones have far less room per tab.</p>
 </tr>
 </tbody>
 </table>
+<p><strong>The numbers that must not get worse.</strong> <code>code-facts ratchet --scorecard</code> prints every one of them on one page: Scalable (boot bytes, heap
+per million vertices, the largest model a tab holds, geometry released) and Sustainable (what the Code Dictionary can read, undeclared writers,
+files over 2,000 lines, a library vendored in two versions, file pairs that always change together, files per commit, the share of commits that
+touch a <code>sw.js</code>). Each row says its baseline, the commit it was measured on, the command that measures it and whether CI gates it. A number
+nothing has measured says NOT MEASURED, never 0: today the heap-per-vertex numbers wait for a bake that prints a model's vertex count. If your
+change makes a row worse, either write it the way the dictionary reads, or accept it with <code>code-facts ratchet --accept &lt;name&gt; --why "&lt;reason&gt;"</code>.</p>
 <hr />
 <h2 id="10-contributing-issue-first-then-a-pull-request">10. Contributing: issue first, then a pull request<a class="headerlink" href="#10-contributing-issue-first-then-a-pull-request" title="Permanent link">&para;</a></h2>
 <p>This is a FOSS project under the MIT licence, and it is <em>author-decided</em>: anyone may copy, change and redistribute it, and the
