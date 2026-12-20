@@ -1,0 +1,6 @@
+$ cf q @proves scripts/tests/witness_code_impact.js
+File                                     Strength  Rules
+devtools/code-facts/code-facts.js        PROVES    impact
+devtools/code-facts/impact.js            PROVES    A2 A3
+devtools/vscode/code-facts/extension.js  PROVES    impactHere
+3 row(s)

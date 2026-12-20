@@ -1,0 +1,22 @@
+$ cf q @outline viewer/vo_approve.js approveVariationOrder
+Line  Step                                                          Calls                                                         Touches
+32    var now = opts.now || (function ()
+32    · function ()
+32    · · try
+32    · · · return new Date().toISOString().replace('T', ' ').sli…  new Date, new Date.toISOString, new Date.toISOString().repl…
+32    · · catch (e)
+32    · · · return '2026-01-01 00:00:00';
+34    var row = db.exec("SELECT DocStatus,GrandTotal,C_Project_ID…  db.exec                                                       R table c_order
+35    if (!row.length || !row[0].values.length)
+35    · return { ok: false, reason: 'no-order', orderId: orderId …
+40    if (status === 'CO')
+40    · return { ok: true, idempotent: true, orderId: orderId, st…  String
+43    var d = FSM.dispatchOrder(db, { docStatus: status, isSOTrx:…  FSM.dispatchOrder
+44    if (!d.ok)
+44    · return { ok: false, reason: 'fsm-' + d.reason, from: stat…
+47    db.run("UPDATE C_Order SET DocStatus=?,DocAction='CL',IsApp…  db.run                                                        W table c_order
+52    if (process.env.VOA_BREAK === 'headerwrite' && projId != nu…
+53    · var cur = BD.of(String(_scalar(db, "SELECT COALESCE(Commi…  BD.of, String, _scalar                                        R table c_project
+54    · db.run("UPDATE C_Project SET CommittedAmt=?,IsCommitment=…  db.run, cur.add, BD.of, String, cur.add().toString            W table c_project
+56    return { ok: true, idempotent: false, orderId: orderId, fro…  String
+19 row(s)

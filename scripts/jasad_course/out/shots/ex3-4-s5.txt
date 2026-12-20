@@ -1,0 +1,1 @@
+$ sed -i 's/return \[\];/return [{ id: 1 }];/' viewer/tests/witness_vo_approve.js

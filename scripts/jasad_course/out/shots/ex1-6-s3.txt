@@ -1,0 +1,4 @@
+$ cf q @who-prints §DRAG_PERSIST
+File                 Line  FunctionName
+viewer/grid_drag.js  686   onPointerUp
+1 row(s)

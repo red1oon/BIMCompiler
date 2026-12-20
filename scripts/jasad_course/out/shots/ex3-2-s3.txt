@@ -1,0 +1,1 @@
+$ printf 'function scratch(db) { db.run("UPDATE c_invoice SET DocStatus = 1"); }\n' > viewer/scratch_writer.js

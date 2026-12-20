@@ -1,0 +1,11 @@
+$ cf tag §DRAG_PERSIST
+§DRAG_PERSIST
+
+no spec found
+
+printed by:
+- `viewer/grid_drag.js:686`
+- `tests/card_verify.js:388`
+- `tests/card_verify.js:408`
+- `tests/card_verify.js:410`
+(not searched: bim-compiler — checkout not found)
