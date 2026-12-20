@@ -1,0 +1,20 @@
+§GUARD_FACT beat=b1 key=outline.rows voice=39 raw=39 words_in_text=Y OK
+§GUARD_FACT beat=o2 key=outline.writes_table voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=o3 key=vsc.pick_same voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=c1 key=callsof.rows voice=13 raw=13 words_in_text=Y OK
+§GUARD_FACT beat=c2 key=callers.casc voice=2 raw=2 words_in_text=Y OK
+§GUARD_FACT beat=c2 key=callers.up_empty voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=c3 key=wire.found voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=m1 key=panel.rows_same voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=m2 key=model.tables voice=45 raw=45 words_in_text=Y OK
+§GUARD_FACT beat=m2 key=model.moves voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=m3 key=model.classes voice=20 raw=20 words_in_text=Y OK
+§GUARD_FACT beat=t1 key=vsc.palette voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=t1a key=panel.rows_same voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=t2 key=panel.up.writes_only voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=t3 key=panel.casc.tables voice=2 raw=2 words_in_text=Y OK
+§GUARD_FACT beat=t4 key=panel.strat.steps voice=14 raw=14 words_in_text=Y OK
+§GUARD_FACT beat=t5 key=panel.up.off voice=17 raw=17 words_in_text=Y OK
+§GUARD_GUIDE url=https://red1oon.github.io/BIMCompiler/DeveloperGuide/#44-the-code-dictionary-the-code-as-tables-asked-with-query http=200 anchor=Y OK
+§GUARD_RED planted a changed number in c1: judge FAILED it (good)
+§GUARD facts=17 bad=0 guide=Y red=1/1 verdict=PASS

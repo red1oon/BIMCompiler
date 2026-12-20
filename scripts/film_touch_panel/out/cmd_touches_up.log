@@ -1,0 +1,22 @@
+$ node devtools/code-facts/code-facts.js q @touches viewer/grid_drag.js onPointerUp --limit 100
+Line  What   Name                Mode
+650   field  controls            R
+650   field  controls            R
+659   field  db                  R
+678   field  db                  R
+682   field  db                  R
+682   table  element_transforms  W
+684   tag    §DRAG_PERSIST_ERR   P
+686   tag    §DRAG_PERSIST       P
+694   field  db                  R
+695   field  db                  R
+710   tag    §GRID_3D_DRAG_END   P
+712   tag    §GRID_DRAG          P
+717   tag    §GRID_DRAG          P
+726   field  lightTheme          R
+732   field  status              R
+734   field  status              R
+736   field  status              R
+749   field  markDirty           R
+18 row(s)
+§EXIT 0

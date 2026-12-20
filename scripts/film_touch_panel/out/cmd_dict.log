@@ -1,0 +1,1008 @@
+$ node devtools/code-facts/code-facts.js dict
+§CODE_DICT_REF file=Duplex_extracted.db objects=9 added_to_union=9
+§CODE_DICT_REF file=HHS_Office_Federated_2d.db objects=12 added_to_union=8
+§CODE_DICT_REF file=Clinic_meta.db objects=10 added_to_union=1
+§CODE_DICT_REF file=Hospital_meta.db objects=13 added_to_union=3
+§CODE_DICT_REF file=TermRooms_extracted.db objects=10 added_to_union=3
+§CODE_DICT_REF file=Terminal_extracted.db objects=10 added_to_union=0
+§CODE_DICT_REF file=Terminal_meta.db objects=8 added_to_union=0
+§CODE_DICT_REF file=Terminal_rooms.db objects=10 added_to_union=0
+§CODE_DICT_REF file=mep_rw.db objects=11 added_to_union=10
+§CODE_DICT_REF file=ad_seed.db objects=402 added_to_union=400
+§CODE_DICT_REF file=Duplex_extracted.db objects=9 added_to_union=9
+§CODE_DICT_REF file=HHS_Office_Federated_2d.db objects=12 added_to_union=8
+§CODE_DICT_REF file=Clinic_meta.db objects=10 added_to_union=1
+§CODE_DICT_REF file=Hospital_meta.db objects=13 added_to_union=3
+§CODE_DICT_REF file=TermRooms_extracted.db objects=10 added_to_union=3
+§CODE_DICT_REF file=Terminal_extracted.db objects=10 added_to_union=0
+§CODE_DICT_REF file=Terminal_meta.db objects=8 added_to_union=0
+§CODE_DICT_REF file=Terminal_rooms.db objects=10 added_to_union=0
+§CODE_DICT_REF file=Clinic_ARC.db objects=8 added_to_union=0
+§CODE_DICT_REF file=Duplex_ARC.db objects=9 added_to_union=0
+§CODE_DICT_REF file=Garage_ARC.db objects=8 added_to_union=0
+§CODE_DICT_REF file=HHS_ARC.db objects=8 added_to_union=0
+§CODE_DICT_REF file=Hospital_ARC.db objects=8 added_to_union=0
+§CODE_DICT_REF file=Ifc4_Revit_extracted.db objects=9 added_to_union=0
+§CODE_DICT_REF file=SampleCastle_ARC.db objects=11 added_to_union=0
+§CODE_DICT_REF file=SampleCastle_ARC_extracted.db objects=12 added_to_union=0
+§CODE_DICT_REF file=SampleCastle_extracted.db objects=12 added_to_union=0
+§CODE_DICT_REF file=SampleHouse_extracted.db objects=20 added_to_union=11
+§CODE_DICT_REF file=Terminal_ARC.db objects=6 added_to_union=0
+§CODE_DICT_REF file=duplex_rules.db objects=13 added_to_union=13
+§CODE_DICT_REF file=mep_rw.db objects=11 added_to_union=10
+§CODE_DICT_REF file=terminal_rules.db objects=12 added_to_union=3
+§CODE_DICT_REF file=JKR_ARC.db objects=9 added_to_union=0
+§CODE_DICT_REF file=Terminal_arcstr_proof.db objects=4 added_to_union=0
+§CODE_DICT_REF file=Terminal_plates_proof.db objects=2 added_to_union=0
+§CODE_DICT_REF file=ad_seed.db objects=402 added_to_union=400
+§CODE_DICT_REF file=Duplex_extracted.db objects=9 added_to_union=9
+§CODE_DICT_REF file=HHS_Office_Federated_2d.db objects=12 added_to_union=8
+§CODE_DICT_REF file=Clinic_meta.db objects=10 added_to_union=1
+§CODE_DICT_REF file=Hospital_meta.db objects=13 added_to_union=3
+§CODE_DICT_REF file=TermRooms_extracted.db objects=10 added_to_union=3
+§CODE_DICT_REF file=Terminal_extracted.db objects=10 added_to_union=0
+§CODE_DICT_REF file=Terminal_meta.db objects=8 added_to_union=0
+§CODE_DICT_REF file=Terminal_rooms.db objects=10 added_to_union=0
+§CODE_DICT_REF file=ad_seed.db objects=402 added_to_union=400
+§CODE_DICT app=viewer files=341 parse_errors=0 literals=1385 statements=1386 static=1230 judged_by_sqlite=1230 same_as_sqlite=1230/1230 (exact=1191 partial=39) diff=0 dynamic=60 unknown=96 (no_column=13 no_table=40 syntax=38 ambiguous_column=1 column_count=4) control=83 not_sql=15 app_functions=0 tables=119 functions=8476 access_rows=1694
+§CODE_DICT_STATE app=viewer fields=2008 field_sites=18353 tags=3159 tag_sites=5121 globals=139 global_uses=1220
+§CODE_DICT_OUTLINE app=viewer functions=8476 outlined=7961 empty=515 steps=100296 touches=26229 placed=24618 own_line=1611 unplaced=0 untouched_outlined=4431
+§CODE_DICT_CALLS app=viewer calls=67786 resolved=14960 rows=15613 (same_file=11643 module=488 shared_object=2757 this=39 global_function=33; ambiguous=259) not_followed=52826 (a_local_or_parameter=1091 method_on_an_object=33957 built_in_or_unknown_name=4104 computed_or_chained=13491 no_function_of_that_name=182 more_than_4_candidates=1)
+§CODE_DICT app=modeller files=182 parse_errors=0 literals=557 statements=557 static=496 judged_by_sqlite=496 same_as_sqlite=496/496 (exact=491 partial=5) diff=0 dynamic=23 unknown=38 (no_table=27 syntax=8 no_column=2 column_count=1) control=29 not_sql=12 app_functions=0 tables=87 functions=4441 access_rows=633
+§CODE_DICT_STATE app=modeller fields=12 field_sites=41 tags=729 tag_sites=1214 globals=175 global_uses=1604
+§CODE_DICT_OUTLINE app=modeller functions=4441 outlined=4271 empty=170 steps=54696 touches=3258 placed=3258 own_line=0 unplaced=0 untouched_outlined=3504
+§CODE_DICT_CALLS app=modeller calls=45397 resolved=11451 rows=11466 (same_file=10405 module=408 shared_object=0 this=638 global_function=0; ambiguous=15) not_followed=33946 (a_local_or_parameter=1978 method_on_an_object=19113 built_in_or_unknown_name=3221 computed_or_chained=9392 no_function_of_that_name=242 more_than_4_candidates=0)
+§CODE_DICT app=erp files=437 parse_errors=0 literals=2698 statements=2708 static=2116 judged_by_sqlite=2116 same_as_sqlite=2116/2116 (exact=2063 partial=53) diff=0 dynamic=277 unknown=315 (no_table=215 no_column=32 syntax=60 column_count=7 other=1) control=93 not_sql=30 app_functions=14 tables=326 functions=8182 access_rows=3175
+§CODE_DICT_STATE app=erp fields=27 field_sites=87 tags=933 tag_sites=2199 globals=243 global_uses=1341
+§CODE_DICT_OUTLINE app=erp functions=8182 outlined=7991 empty=191 steps=76475 touches=5744 placed=5744 own_line=0 unplaced=0 untouched_outlined=5863
+§CODE_DICT_CALLS app=erp calls=69407 resolved=18587 rows=18678 (same_file=17579 module=719 shared_object=0 this=289 global_function=0; ambiguous=90) not_followed=50820 (a_local_or_parameter=3214 method_on_an_object=26514 built_in_or_unknown_name=8070 computed_or_chained=12938 no_function_of_that_name=84 more_than_4_candidates=0)
+§CODE_DICT_APP_FUNCTIONS stand-ins used to prepare (never run): bompricelimit, bompricelist, bompricestd, bomqtyonhand, currencyconvert, currencyconvertinvoice, documentno, getdate, invoicediscount, invoiceopen, now, paymenttermduedays, productattribute, to_char
+§CODE_DICT_DYNAMIC viewer/blue_fold.js:27 DDL ${} why=- :: ALTER TABLE "${}" ADD COLUMN branch_id TEXT
+§CODE_DICT_DYNAMIC viewer/blue_fold.js:37 W ${} why=- :: UPDATE "${}" SET branch_id=? WHERE "${}"=?
+§CODE_DICT_UNKNOWN viewer/blue_fold.js:48 R c_order why=no_column (no such column: branch_id) :: SELECT C_Order_ID FROM C_Order WHERE branch_id=${}
+§CODE_DICT_UNKNOWN viewer/blue_fold.js:58 R c_project why=no_column (no such column: branch_id) :: SELECT C_Project_ID FROM C_Project WHERE branch_id=${}
+§CODE_DICT_UNKNOWN viewer/blue_fold.js:74 W c_order why=no_column (no such column: branch_id) :: UPDATE C_Order SET branch_id=NULL WHERE branch_id=?
+§CODE_DICT_UNKNOWN viewer/blue_fold.js:75 W c_project why=no_column (no such column: branch_id) :: UPDATE C_Project SET branch_id=NULL WHERE branch_id=?
+§CODE_DICT_UNKNOWN viewer/city.js:326 R building_archetype why=no_table (no such table: building_archetype) :: SELECT DISTINCT archetype FROM building_archetype
+§CODE_DICT_UNKNOWN viewer/city.js:337 R building_summary why=no_table (no such table: building_summary) :: SELECT building, SUM(element_count), AVG(center_x), AVG(center_y), AVG(center_z) FROM building_summary WHERE discipline IN ('ARC','STR') GROUP BY buil
+§CODE_DICT_UNKNOWN viewer/city.js:349 R building_summary why=no_table (no such table: building_summary) :: SELECT building, SUM(element_count), AVG(center_x), AVG(center_y), AVG(center_z) FROM building_summary GROUP BY building
+§CODE_DICT_UNKNOWN viewer/city.js:363 R building_archetype why=no_table (no such table: building_archetype) :: SELECT SUM(total_elements) FROM building_archetype
+§CODE_DICT_UNKNOWN viewer/city.js:366 R building_summary why=no_table (no such table: building_summary) :: SELECT discipline, SUM(element_count) FROM building_summary GROUP BY discipline ORDER BY SUM(element_count) DESC
+§CODE_DICT_UNKNOWN viewer/city.js:406 R building_archetype why=no_table (no such table: building_archetype) :: SELECT ba.building, ba.archetype, AVG(bs.center_x), AVG(bs.center_y), AVG(bs.center_z) FROM building_archetype ba JOIN building_summary bs ON ba.build
+§CODE_DICT_UNKNOWN viewer/city.js:406 R building_summary why=no_table (no such table: building_archetype) :: SELECT ba.building, ba.archetype, AVG(bs.center_x), AVG(bs.center_y), AVG(bs.center_z) FROM building_archetype ba JOIN building_summary bs ON ba.build
+§CODE_DICT_UNKNOWN viewer/city.js:647 R building_archetype why=no_table (no such table: building_archetype) :: SELECT archetype FROM building_archetype WHERE building = ?
+§CODE_DICT_UNKNOWN viewer/clash_matrix.js:59 R elements_rtree why=no_table (no such table: elements_rtree) :: SELECT r.id FROM elements_rtree r WHERE r.maxX >= ${} AND r.minX <= ${} AND r.maxY >= ${} AND r.minY <= ${} AND r.maxZ >= ${} AND r.minZ <= ${}
+§CODE_DICT_DYNAMIC viewer/clash_narrow.js:402 R ${} why=- :: SELECT ${} FROM ${} WHERE geometry_hash IN (${})
+§CODE_DICT_UNKNOWN viewer/cpe_drawn_services.js:29 R drawn_walk_line why=no_table (no such table: drawn_walk_line) :: SELECT * FROM drawn_walk_line
+§CODE_DICT_UNKNOWN viewer/cpe_drawn_services.js:29 R drawn_walk_marker why=no_table (no such table: drawn_walk_marker) :: SELECT * FROM drawn_walk_marker
+§CODE_DICT_UNKNOWN viewer/cpe_freeze_perf.js:78 R (none) why=syntax :: SELECT${}, room_guid${}
+§CODE_DICT_UNKNOWN viewer/cpe_freeze_perf.js:78 R (none) why=syntax :: SELECT${}, NULL${}
+§CODE_DICT_UNKNOWN viewer/cpe_ledger_ticker.js:92 R kernel_ops why=no_column (no such column: op_hash) :: SELECT COUNT(*) FROM kernel_ops WHERE op_hash IS NOT NULL
+§CODE_DICT_UNKNOWN viewer/cpe_ledger_ticker.js:125 R kernel_ops why=no_column (no such column: op_hash) :: SELECT COUNT(*) FROM kernel_ops WHERE op_hash IS NOT NULL
+§CODE_DICT_UNKNOWN viewer/cpe_ledger_ticker.js:143 R kernel_ops why=no_column (no such column: op_hash) :: SELECT op_hash FROM kernel_ops ORDER BY id DESC LIMIT 1
+§CODE_DICT_UNKNOWN viewer/cpe_resource_panel.js:505 R elements_meta why=syntax (near "?": syntax error) :: SELECT storey, ${} FROM elements_meta WHERE discipline='MEP'${}GROUP BY 1 ORDER BY 2 DESC LIMIT 1
+§CODE_DICT_DYNAMIC viewer/decoder.js:486 R elements_meta${} why=- :: SELECT COALESCE(NULLIF(material_name, ''), '${}') AS material, ${} AS count FROM elements_meta${} GROUP BY 1 ORDER BY count DESC
+§CODE_DICT_DYNAMIC viewer/decoder.js:491 R elements_meta${} why=- :: SELECT discipline, ${} AS count FROM elements_meta${} GROUP BY discipline ORDER BY count DESC
+§CODE_DICT_DYNAMIC viewer/decoder.js:495 R elements_meta${} why=- :: SELECT storey, ${} AS count FROM elements_meta${} GROUP BY storey ORDER BY count DESC
+§CODE_DICT_UNKNOWN viewer/decoder.js:514 R elements_meta why=syntax (near "?": syntax error) :: SELECT label, count FROM (SELECT storey AS label, ${} AS count FROM elements_meta WHERE ${} GROUP BY storey UNION ALL SELECT storey, 0 FROM (SELECT DI
+§CODE_DICT_DYNAMIC viewer/decoder.js:520 R elements_meta${} why=- :: SELECT ${} AS label, ${} AS count FROM elements_meta${} GROUP BY ${} ORDER BY count ${} LIMIT 1
+§CODE_DICT_DYNAMIC viewer/decoder.js:534 R elements_meta${} why=- :: SELECT guid FROM elements_meta${}
+§CODE_DICT_DYNAMIC viewer/decoder.js:550 R elements_meta${} why=- :: SELECT guid FROM elements_meta${}
+§CODE_DICT_DYNAMIC viewer/decoder.js:577 R elements_meta${} why=- :: SELECT ifc_class, ${} AS count FROM elements_meta${} GROUP BY ifc_class ORDER BY count DESC
+§CODE_DICT_DYNAMIC viewer/decoder.js:580 R elements_meta${} why=- :: SELECT guid, ifc_class, element_name, storey FROM elements_meta${} ORDER BY ifc_class LIMIT 500
+§CODE_DICT_DYNAMIC viewer/decoder.js:581 R elements_meta${} why=- :: SELECT guid FROM elements_meta${}
+§CODE_DICT_DYNAMIC viewer/decoder.js:582 R elements_meta${} why=- :: SELECT ${} AS n FROM elements_meta${}
+§CODE_DICT_DYNAMIC viewer/diff.js:117 R ${} why=- :: SELECT geometry_hash, vertices, faces FROM ${} WHERE geometry_hash IN (${})
+§CODE_DICT_UNKNOWN viewer/doc_canvas.js:379 R elements_meta why=ambiguous_column (ambiguous column name: guid) :: SELECT guid, center_z FROM elements_meta m JOIN element_transforms t ON m.guid = t.guid WHERE m.ifc_class = 'IfcRoof' AND m.guid IN (${})
+§CODE_DICT_UNKNOWN viewer/doc_canvas.js:379 R element_transforms why=ambiguous_column (ambiguous column name: guid) :: SELECT guid, center_z FROM elements_meta m JOIN element_transforms t ON m.guid = t.guid WHERE m.ifc_class = 'IfcRoof' AND m.guid IN (${})
+§CODE_DICT_UNKNOWN viewer/edit_delta_viewer.js:26 R kernel_ops why=no_column (no such column: op_hash) :: SELECT id, op_type, parameters, op_hash FROM kernel_ops WHERE undone=0 AND op_type LIKE 'GEOM%' ORDER BY id
+§CODE_DICT_DYNAMIC viewer/elevation.js:99 R ${} why=- :: SELECT vertices, faces FROM ${} WHERE geometry_hash = '${}' LIMIT 1
+§CODE_DICT_UNKNOWN viewer/elevation.js:143 R elements_rtree why=syntax (near "?": syntax error) :: SELECT MIN(min${}), MAX(max${}) FROM elements_rtree
+§CODE_DICT_DYNAMIC viewer/find_ask.js:193 R qto_cache${} why=- :: SELECT ROUND(SUM(${})), SUM(element_count), count(*), GROUP_CONCAT(DISTINCT rate_template) FROM qto_cache${}
+§CODE_DICT_DYNAMIC viewer/find_ask.js:196 R qto_cache${} why=- :: SELECT discipline, storey, ifc_class, qty, uom, element_count, ROUND(${}) FROM qto_cache${} ORDER BY 7 DESC
+§CODE_DICT_UNKNOWN viewer/find_erp_push.js:492 R c_project why=no_column (no such column: BIM_ViewerURL) :: SELECT BIM_ViewerURL FROM C_Project WHERE C_Project_ID=?
+§CODE_DICT_UNKNOWN viewer/find_erp_push.js:496 W c_project why=no_column (no such column: BIM_ViewerURL) :: UPDATE C_Project SET BIM_ViewerURL=? WHERE C_Project_ID=?
+§CODE_DICT_DYNAMIC viewer/foreign_schedule.js:440 DDL ${} why=- :: CREATE TABLE IF NOT EXISTS ${}
+§CODE_DICT_DYNAMIC viewer/foreign_schedule.js:451 DDL ${} why=- :: CREATE TABLE ${}
+§CODE_DICT_UNKNOWN viewer/fx_props_staffage.js:218 R (none) why=syntax :: SELECT MIN(et.center_x), MAX(et.center_x), MIN(et.center_y), MAX(et.center_y), MIN(et.center_z), MAX(et.center_z) ${} ${}
+§CODE_DICT_UNKNOWN viewer/fx_props_staffage.js:224 R (none) why=syntax :: SELECT et.center_z ${} ${} ORDER BY et.center_z LIMIT 1 OFFSET ${}
+§CODE_DICT_UNKNOWN viewer/fx_props_staffage.js:225 R (none) why=syntax :: SELECT et.center_z ${} ${} ORDER BY et.center_z LIMIT 1 OFFSET ${}
+§CODE_DICT_UNKNOWN viewer/fx_props_staffage.js:230 R (none) why=syntax :: SELECT MIN(et.center_x), MAX(et.center_x), MIN(et.center_y), MAX(et.center_y), MIN(et.center_z), MAX(et.center_z), COUNT(*) ${} ${}et.center_z >= ${} 
+§CODE_DICT_UNKNOWN viewer/grid_drag.js:171 R element_transforms why=syntax (near "?": syntax error) :: SELECT t.guid, t.center_x, t.center_y, m.ifc_class FROM element_transforms t JOIN elements_meta m ON t.guid = m.guid WHERE m.ifc_class IN (${}) AND t.
+§CODE_DICT_UNKNOWN viewer/grid_drag.js:171 R elements_meta why=syntax (near "?": syntax error) :: SELECT t.guid, t.center_x, t.center_y, m.ifc_class FROM element_transforms t JOIN elements_meta m ON t.guid = m.guid WHERE m.ifc_class IN (${}) AND t.
+§CODE_DICT_UNKNOWN viewer/grid_scissors.js:254 R elements_meta why=syntax (near "?": syntax error) :: SELECT m.guid, t.center_x, t.center_y, t.center_z FROM elements_meta m JOIN element_transforms t ON m.guid = t.guid WHERE m.ifc_class IN ('IfcColumn',
+§CODE_DICT_UNKNOWN viewer/grid_scissors.js:254 R element_transforms why=syntax (near "?": syntax error) :: SELECT m.guid, t.center_x, t.center_y, t.center_z FROM elements_meta m JOIN element_transforms t ON m.guid = t.guid WHERE m.ifc_class IN ('IfcColumn',
+§CODE_DICT_UNKNOWN viewer/handlers/construction.js:11 R documents why=no_table (no such table: documents) :: SELECT metadata FROM documents WHERE id = ?
+§CODE_DICT_UNKNOWN viewer/handlers/construction.js:15 W documents why=no_table (no such table: documents) :: UPDATE documents SET metadata = ? WHERE id = ?
+§CODE_DICT_UNKNOWN viewer/handlers/construction.js:21 R documents why=no_table (no such table: documents) :: SELECT metadata FROM documents WHERE id = ?
+§CODE_DICT_UNKNOWN viewer/handlers/construction.js:57 R documents why=no_table (no such table: documents) :: SELECT id FROM documents WHERE id = ?
+§CODE_DICT_UNKNOWN viewer/handlers/construction.js:61 W documents why=no_table (no such table: documents) :: INSERT INTO documents (id, doc_type, doc_status, created, description, metadata) VALUES (?, ?, ?, ?, ?, ?)
+§CODE_DICT_UNKNOWN viewer/handlers/construction.js:69 R documents why=no_table (no such table: documents) :: SELECT metadata FROM documents WHERE id = ?
+§CODE_DICT_UNKNOWN viewer/handlers/construction.js:72 W documents why=no_table (no such table: documents) :: UPDATE documents SET metadata = ? WHERE id = ?
+§CODE_DICT_UNKNOWN viewer/handlers/construction.js:159 W document_lines why=no_table (no such table: document_lines) :: INSERT OR REPLACE INTO document_lines (id, doc_id, item_id, container_id, qty, unit_price, metadata) VALUES (?, ?, ?, ?, ?, ?, ?)
+§CODE_DICT_UNKNOWN viewer/handlers/construction.js:188 R document_lines why=no_table (no such table: document_lines) :: SELECT COUNT(*) FROM document_lines WHERE doc_id = ?
+§CODE_DICT_UNKNOWN viewer/handlers/construction.js:192 W document_lines why=no_table (no such table: document_lines) :: INSERT INTO document_lines (id, doc_id, qty, unit_price, metadata) VALUES (?, ?, 1, ?, ?)
+§CODE_DICT_DYNAMIC viewer/ifc_export_shared.js:73 R ${} why=- :: SELECT geometry_hash, length(vertices), length(faces) FROM ${} WHERE vertices IS NOT NULL AND length(vertices) >= 36 AND (faces IS NULL OR length(face
+§CODE_DICT_UNKNOWN viewer/ifc_export_shared.js:79 R upgrade_changes why=no_table (no such table: upgrade_changes) :: SELECT guid, host_guid, rule, detail FROM upgrade_changes WHERE change = 'ADDED' ORDER BY seq
+§CODE_DICT_UNKNOWN viewer/import_db_builder.js:87 W element_transforms why=column_count (table element_transforms has 11 columns but 10 values were supplied) :: INSERT OR IGNORE INTO element_transforms VALUES (?,?,?,?,?,?,?,?,?,?)
+§CODE_DICT_UNKNOWN viewer/import_db_builder.js:182 W schedules why=column_count (table schedules has 6 columns but 4 values were supplied) :: INSERT OR IGNORE INTO schedules VALUES (?,?,?,?)
+§CODE_DICT_DYNAMIC viewer/import_db_builder.js:293 R ${} why=- :: SELECT * FROM ${}
+§CODE_DICT_DYNAMIC viewer/import_db_builder.js:297 W ${} why=- :: INSERT INTO ${} VALUES (${})
+§CODE_DICT_DYNAMIC viewer/import_db_builder.js:321 R ${} why=- :: SELECT * FROM ${}
+§CODE_DICT_DYNAMIC viewer/import_db_builder.js:326 W ${} why=- :: INSERT INTO ${} VALUES (${})
+§CODE_DICT_UNKNOWN viewer/info_dxf2bim.js:18 R element_dxf2bim why=no_table (no such table: element_dxf2bim) :: SELECT name, value FROM element_dxf2bim WHERE guid = ?
+§CODE_DICT_DYNAMIC viewer/lod400_upgrade.js:53 R ${} why=- :: SELECT geometry_hash, vertices, faces FROM ${} WHERE length(vertices)/12 >= ${}
+§CODE_DICT_DYNAMIC viewer/lod400_upgrade.js:62 W ${} why=- :: UPDATE ${} SET vertices=?, faces=?, normals=? WHERE geometry_hash=?
+§CODE_DICT_DYNAMIC viewer/lod400_upgrade.js:63 W ${} why=- :: UPDATE ${} SET vertices=?, faces=? WHERE geometry_hash=?
+§CODE_DICT_UNKNOWN viewer/measure.js:115 R elements_rtree why=no_table (no such table: elements_rtree) :: SELECT COUNT(*) FROM elements_rtree
+§CODE_DICT_UNKNOWN viewer/measure.js:145 W elements_rtree why=no_table (no such table: elements_rtree) :: INSERT INTO elements_rtree SELECT rowid, center_x - bbox_x/2, center_x + bbox_x/2, center_y - bbox_y/2, center_y + bbox_y/2, center_z - bbox_z/2, cent
+§CODE_DICT_UNKNOWN viewer/measure.js:145 R element_transforms why=no_table (no such table: elements_rtree) :: INSERT INTO elements_rtree SELECT rowid, center_x - bbox_x/2, center_x + bbox_x/2, center_y - bbox_y/2, center_y + bbox_y/2, center_z - bbox_z/2, cent
+§CODE_DICT_UNKNOWN viewer/measure.js:311 R elements_rtree why=no_table (no such table: elements_rtree) :: SELECT r.id FROM elements_rtree r WHERE r.maxX >= ${} AND r.minX <= ${} AND r.maxY >= ${} AND r.minY <= ${} AND r.maxZ >= ${} AND r.minZ <= ${}
+§CODE_DICT_UNKNOWN viewer/measure.js:1870 R elements_rtree why=syntax (near "?": syntax error) :: SELECT id FROM elements_rtree WHERE maxX >= ${} AND minX <= ${}${} AND maxY >= ${} AND minY <= ${}${} AND maxZ >= ${} AND minZ <= ${}${}
+§CODE_DICT_UNKNOWN viewer/mesh_volume.js:50 R element_instances why=syntax (near "?": syntax error) :: SELECT m.guid, i.geometry_hash, g.vertices, g.faces FROM (${}) m LEFT JOIN element_instances i ON i.guid = m.guid LEFT JOIN component_geometries g ON 
+§CODE_DICT_UNKNOWN viewer/mesh_volume.js:50 R component_geometries why=syntax (near "?": syntax error) :: SELECT m.guid, i.geometry_hash, g.vertices, g.faces FROM (${}) m LEFT JOIN element_instances i ON i.guid = m.guid LEFT JOIN component_geometries g ON 
+§CODE_DICT_DYNAMIC viewer/mission_processor.js:407 R ${} why=- :: SELECT ${} AS id FROM ${} WHERE ${} = ?
+§CODE_DICT_UNKNOWN viewer/mission_processor.js:769 R c_projectissue why=no_table (no such table: c_projectissue) :: SELECT COALESCE(SUM(movementqty), 0) AS q FROM c_projectissue WHERE c_project_id = ? AND m_product_id = ? AND docstatus = 'CO'
+§CODE_DICT_DYNAMIC viewer/nf_isolate_drill.js:54 R elements_meta${} why=- :: SELECT ${} FROM elements_meta${}
+§CODE_DICT_UNKNOWN viewer/nf_isolate_drill.js:121 R elements_meta why=syntax (near "?": syntax error) :: SELECT storey, ${} as cnt FROM elements_meta WHERE storey IS NOT NULL${} GROUP BY storey ORDER BY storey
+§CODE_DICT_UNKNOWN viewer/nf_isolate_drill.js:126 R elements_meta why=syntax (near "?": syntax error) :: SELECT discipline, ${} as cnt FROM elements_meta WHERE discipline IS NOT NULL${} GROUP BY discipline ORDER BY cnt DESC
+§CODE_DICT_UNKNOWN viewer/nf_isolate_drill.js:361 R elements_meta why=syntax (near "?": syntax error) :: SELECT element_name, ${} as cnt FROM elements_meta WHERE storey = ? AND ifc_class IN ('IfcSpace','IfcRoom','IfcZone')${} GROUP BY element_name ORDER B
+§CODE_DICT_UNKNOWN viewer/nf_panel_search.js:196 R elements_meta why=syntax (near "?": syntax error) :: SELECT storey, ${} as cnt FROM elements_meta WHERE storey IS NOT NULL AND (LOWER(element_name) LIKE LOWER(?) OR LOWER(ifc_class) LIKE LOWER(?))${} GRO
+§CODE_DICT_UNKNOWN viewer/nf_panel_search.js:206 R elements_meta why=syntax (near "?": syntax error) :: SELECT storey, ${} as cnt FROM elements_meta WHERE storey IS NOT NULL${} GROUP BY storey ORDER BY storey
+§CODE_DICT_UNKNOWN viewer/nf_panel_search.js:265 R elements_meta why=syntax (near "?": syntax error) :: SELECT ifc_class, ${} as cnt FROM elements_meta WHERE (LOWER(element_name) LIKE LOWER(?) OR LOWER(ifc_class) LIKE LOWER(?))${}${} GROUP BY ifc_class
+§CODE_DICT_DYNAMIC viewer/nf_panel_search.js:282 R elements_meta${} why=- :: SELECT ifc_class, ${} as cnt FROM elements_meta${} GROUP BY ifc_class ORDER BY cnt DESC
+§CODE_DICT_UNKNOWN viewer/nf_panel_search.js:398 R elements_meta why=syntax (near "?": syntax error) :: SELECT DISTINCT m.element_name, m.ifc_class, m.storey, ${} as cnt FROM elements_meta m WHERE (${})${} GROUP BY m.element_name, m.ifc_class, m.storey O
+§CODE_DICT_UNKNOWN viewer/nf_panel_search.js:415 R elements_meta why=syntax (near "?": syntax error) :: SELECT DISTINCT m.element_name, m.ifc_class, m.storey, ${} as cnt FROM elements_meta m WHERE (LOWER(m.element_name) LIKE LOWER(?) OR LOWER(m.ifc_class
+§CODE_DICT_DYNAMIC viewer/nf_tree_lens.js:315 R elements_meta${} why=- :: SELECT COUNT(*) FROM elements_meta${}
+§CODE_DICT_UNKNOWN viewer/nlp.js:107 R elements_meta why=syntax (near "?": syntax error) :: SELECT ifc_class, ${} as count, storey FROM elements_meta WHERE (${}) AND LOWER(storey) LIKE LOWER(?) ${} GROUP BY ifc_class, storey
+§CODE_DICT_UNKNOWN viewer/nlp.js:118 R elements_meta why=syntax (near "?": syntax error) :: SELECT ifc_class, ${} as count, storey FROM elements_meta WHERE (${}) AND LOWER(storey) LIKE LOWER(?) ${} GROUP BY ifc_class, storey
+§CODE_DICT_UNKNOWN viewer/nlp.js:130 R elements_meta why=syntax (near "?": syntax error) :: SELECT ifc_class, ${} as count FROM elements_meta WHERE (${}) ${} GROUP BY ifc_class
+§CODE_DICT_UNKNOWN viewer/nlp.js:142 R elements_meta why=syntax (near "?": syntax error) :: SELECT ifc_class, ${} as qty FROM elements_meta WHERE (${}) ${} GROUP BY ifc_class ORDER BY qty DESC
+§CODE_DICT_UNKNOWN viewer/nlp.js:149 R elements_meta why=syntax (near "?": syntax error) :: SELECT ifc_class, ${} as qty FROM elements_meta ${} GROUP BY ifc_class ORDER BY qty DESC
+§CODE_DICT_UNKNOWN viewer/nlp.js:158 R elements_meta why=syntax (near "?": syntax error) :: SELECT ifc_class, ${} as qty FROM elements_meta WHERE LOWER(ifc_class) LIKE '%slab%' ${} GROUP BY ifc_class
+§CODE_DICT_UNKNOWN viewer/nlp.js:171 R elements_meta why=syntax (near "?": syntax error) :: SELECT ifc_class, ${} as count FROM elements_meta WHERE discipline = ? ${} GROUP BY ifc_class ORDER BY count DESC
+§CODE_DICT_UNKNOWN viewer/nlp.js:184 R elements_meta why=syntax (near "?": syntax error) :: SELECT discipline, ${} as count FROM elements_meta ${} GROUP BY discipline ORDER BY discipline
+§CODE_DICT_UNKNOWN viewer/panels.js:1455 R (none) why=syntax :: Select design to open:\n${}\n\nEnter number or name:
+§CODE_DICT_DYNAMIC viewer/proj_claim.js:30 R ${} why=- :: SELECT COALESCE(MAX("${}"),0) FROM "${}"
+§CODE_DICT_DYNAMIC viewer/proj_fold.js:39 R ${} why=- :: SELECT COALESCE(MAX("${}"),0) FROM "${}"
+§CODE_DICT_UNKNOWN viewer/proj_fold.js:41 R erp_base why=no_table (no such table: erp_base) :: SELECT COALESCE(MAX(id),0) FROM erp_base WHERE tbl='${}'
+§CODE_DICT_UNKNOWN viewer/proj_fold.js:58 R ad_ddl_default why=no_table (no such table: ad_ddl_default) :: SELECT columnname, defaultvalue FROM ad_ddl_default WHERE tablename=?
+§CODE_DICT_DYNAMIC viewer/proj_fold.js:61 W ${} why=- :: UPDATE ${} SET ${}=? WHERE ${}=? AND ${} IS NULL
+§CODE_DICT_UNKNOWN viewer/proj_fold.js:124 W m_product_category_acct why=syntax (near "?": syntax error) :: INSERT INTO M_Product_Category_Acct (m_product_category_id,c_acctschema_id,ad_client_id,ad_org_id,isactive,created,createdby,updated,updatedby,${},m_p
+§CODE_DICT_UNKNOWN viewer/proj_fold.js:248 R c_projectissue why=no_table (no such table: C_ProjectIssue) :: SELECT COUNT(*) FROM C_ProjectIssue WHERE C_Project_ID=?
+§CODE_DICT_UNKNOWN viewer/proj_fold.js:348 W c_projecttask why=no_column (no such column: BIM_StartDate) :: UPDATE C_ProjectTask SET BIM_StartDate=?, BIM_EndDate=? WHERE C_ProjectTask_ID=?
+§CODE_DICT_UNKNOWN viewer/rule_checklist.js:81 R element_transforms why=syntax (near "PH": syntax error) :: SELECT guid, center_x, center_y, center_z, bbox_x, bbox_y, bbox_z FROM element_transforms WHERE guid IN (?PH?)
+§CODE_DICT_UNKNOWN viewer/rule_checklist.js:84 R spatial_structure why=syntax (near "PH": syntax error) :: SELECT guid, center_x, center_y, center_z, size_x, size_y, size_z FROM spatial_structure WHERE guid IN (?PH?)
+§CODE_DICT_DYNAMIC viewer/scene.js:1017 R ${} why=- :: SELECT * FROM ${}
+§CODE_DICT_DYNAMIC viewer/scene.js:1020 W ${} why=- :: INSERT INTO ${} VALUES (${})
+§CODE_DICT_DYNAMIC viewer/scene.js:1185 R ${} why=- :: SELECT COUNT(*) FROM "${}"
+§CODE_DICT_DYNAMIC viewer/scene.js:1190 R ${} why=- :: SELECT ${} FROM "${}"
+§CODE_DICT_DYNAMIC viewer/scene.js:1191 W ${} why=- :: INSERT OR IGNORE INTO "${}" (${}) VALUES (${})
+§CODE_DICT_DYNAMIC viewer/scene.js:1197 R ${} why=- :: SELECT COUNT(*) FROM "${}"
+§CODE_DICT_UNKNOWN viewer/scene.js:2438 R geometry_wind_flip why=no_table (no such table: geometry_wind_flip) :: SELECT geometry_hash, conflict_edges, rule FROM geometry_wind_flip
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:324 R elements_meta why=- :: SELECT m.ifc_class, COUNT(*), SUM(${}) FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND m.ifc_class IN (
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:324 R ${} why=- :: SELECT m.ifc_class, COUNT(*), SUM(${}) FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND m.ifc_class IN (
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:344 R elements_meta why=- :: SELECT m.guid, ${} FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND m.ifc_class IN (${})
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:344 R ${} why=- :: SELECT m.guid, ${} FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND m.ifc_class IN (${})
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:383 R elements_meta why=- :: SELECT m.ifc_class, COUNT(*), SUM(${}) FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND m.ifc_class IN (
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:383 R ${} why=- :: SELECT m.ifc_class, COUNT(*), SUM(${}) FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND m.ifc_class IN (
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:402 R elements_meta why=- :: SELECT m.guid, ${} FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND m.ifc_class IN (${})
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:402 R ${} why=- :: SELECT m.guid, ${} FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND m.ifc_class IN (${})
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:452 R elements_meta why=- :: SELECT m.ifc_class, COUNT(*), SUM(${}) FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND (${}) > 0 AND m.
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:452 R ${} why=- :: SELECT m.ifc_class, COUNT(*), SUM(${}) FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND (${}) > 0 AND m.
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:490 R elements_meta why=- :: SELECT m.guid, ${} FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND (${}) > 0 AND m.ifc_class IN (${})
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:490 R ${} why=- :: SELECT m.guid, ${} FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND (${}) > 0 AND m.ifc_class IN (${})
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:538 R elements_meta why=- :: SELECT m.ifc_class, COUNT(*), SUM(${}) FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND (${}) > 0 AND m.
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:538 R ${} why=- :: SELECT m.ifc_class, COUNT(*), SUM(${}) FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND (${}) > 0 AND m.
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:576 R elements_meta why=- :: SELECT m.guid, ${} FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND (${}) > 0 AND m.ifc_class IN (${})
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:576 R ${} why=- :: SELECT m.guid, ${} FROM elements_meta m JOIN ${} t ON m.guid=t.guid WHERE t.bbox_x IS NOT NULL AND t.bbox_x>0 AND (${}) > 0 AND m.ifc_class IN (${})
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:840 R elements_meta why=- :: SELECT m.guid, m.ifc_class, COALESCE(m.element_name,''), COALESCE(m.storey,'_UNKNOWN'), COALESCE(t.center_x,0), COALESCE(t.center_y,0), COALESCE(t.cen
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:840 R ${} why=- :: SELECT m.guid, m.ifc_class, COALESCE(m.element_name,''), COALESCE(m.storey,'_UNKNOWN'), COALESCE(t.center_x,0), COALESCE(t.center_y,0), COALESCE(t.cen
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:2685 R task_elements why=- :: SELECT te.task_id, m.ifc_class, MAX(t.bbox_x,t.bbox_y,t.bbox_z) AS lng, ${} AS area, t.bbox_x*t.bbox_y*t.bbox_z AS vol FROM task_elements te JOIN task
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:2685 R tasks why=- :: SELECT te.task_id, m.ifc_class, MAX(t.bbox_x,t.bbox_y,t.bbox_z) AS lng, ${} AS area, t.bbox_x*t.bbox_y*t.bbox_z AS vol FROM task_elements te JOIN task
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:2685 R elements_meta why=- :: SELECT te.task_id, m.ifc_class, MAX(t.bbox_x,t.bbox_y,t.bbox_z) AS lng, ${} AS area, t.bbox_x*t.bbox_y*t.bbox_z AS vol FROM task_elements te JOIN task
+§CODE_DICT_DYNAMIC viewer/schedule_author.js:2685 R ${} why=- :: SELECT te.task_id, m.ifc_class, MAX(t.bbox_x,t.bbox_y,t.bbox_z) AS lng, ${} AS area, t.bbox_x*t.bbox_y*t.bbox_z AS vol FROM task_elements te JOIN task
+§CODE_DICT_UNKNOWN viewer/schedule_author.js:3606 R task_elements why=syntax (near "?": syntax error) :: SELECT COALESCE(NULLIF(m.${},''),'(none)') v, te.guid FROM task_elements te JOIN elements_meta m ON m.guid=te.guid WHERE te.task_id=? ORDER BY v
+§CODE_DICT_UNKNOWN viewer/schedule_author.js:3606 R elements_meta why=syntax (near "?": syntax error) :: SELECT COALESCE(NULLIF(m.${},''),'(none)') v, te.guid FROM task_elements te JOIN elements_meta m ON m.guid=te.guid WHERE te.task_id=? ORDER BY v
+§CODE_DICT_UNKNOWN viewer/section_cut.js:304 R elements_meta why=no_table (no such table: elements_rtree) :: SELECT m.storey, MIN(r.minZ) as floor_z, COUNT(*) as n FROM elements_meta m JOIN elements_rtree r ON m.id = r.id WHERE m.storey IS NOT NULL GROUP BY m
+§CODE_DICT_UNKNOWN viewer/section_cut.js:304 R elements_rtree why=no_table (no such table: elements_rtree) :: SELECT m.storey, MIN(r.minZ) as floor_z, COUNT(*) as n FROM elements_meta m JOIN elements_rtree r ON m.id = r.id WHERE m.storey IS NOT NULL GROUP BY m
+§CODE_DICT_DYNAMIC viewer/section_cut.js:349 R ${} why=- :: SELECT vertices, faces, vertex_count, face_count FROM ${} WHERE geometry_hash = '${}' LIMIT 1
+§CODE_DICT_DYNAMIC viewer/section_cut.js:357 R ${} why=- :: SELECT vertices, faces FROM ${} WHERE geometry_hash = '${}' LIMIT 1
+§CODE_DICT_UNKNOWN viewer/section_cut.js:443 R elements_meta why=no_table (no such table: elements_rtree) :: SELECT m.guid, m.ifc_class, m.element_name, m.storey, ei.geometry_hash, r.minX, r.maxX, r.minY, r.maxY, r.minZ, r.maxZ, COALESCE(et.center_x, 0.0), CO
+§CODE_DICT_UNKNOWN viewer/section_cut.js:443 R element_instances why=no_table (no such table: elements_rtree) :: SELECT m.guid, m.ifc_class, m.element_name, m.storey, ei.geometry_hash, r.minX, r.maxX, r.minY, r.maxY, r.minZ, r.maxZ, COALESCE(et.center_x, 0.0), CO
+§CODE_DICT_UNKNOWN viewer/section_cut.js:443 R elements_rtree why=no_table (no such table: elements_rtree) :: SELECT m.guid, m.ifc_class, m.element_name, m.storey, ei.geometry_hash, r.minX, r.maxX, r.minY, r.maxY, r.minZ, r.maxZ, COALESCE(et.center_x, 0.0), CO
+§CODE_DICT_UNKNOWN viewer/section_cut.js:443 R element_transforms why=no_table (no such table: elements_rtree) :: SELECT m.guid, m.ifc_class, m.element_name, m.storey, ei.geometry_hash, r.minX, r.maxX, r.minY, r.maxY, r.minZ, r.maxZ, COALESCE(et.center_x, 0.0), CO
+§CODE_DICT_UNKNOWN viewer/share.js:57 R meshes why=no_table (no such table: meshes) :: SELECT vertices FROM meshes LIMIT 3
+§CODE_DICT_UNKNOWN viewer/share.js:68 R building why=no_table (no such table: building) :: SELECT COUNT(*) FROM building
+§CODE_DICT_UNKNOWN viewer/shim_bonds.js:30 R element_predefined_type why=no_table (no such table: element_predefined_type) :: SELECT guid, predefined_type FROM element_predefined_type
+§CODE_DICT_UNKNOWN viewer/streaming.js:435 W elements_meta why=column_count (table elements_meta has 8 columns but 5 values were supplied) :: INSERT OR IGNORE INTO elements_meta VALUES (?,?,?,?,?)
+§CODE_DICT_UNKNOWN viewer/streaming.js:436 W element_transforms why=column_count (table element_transforms has 11 columns but 7 values were supplied) :: INSERT OR IGNORE INTO element_transforms VALUES (?,?,?,?,?,?,?)
+§CODE_DICT_UNKNOWN viewer/streaming.js:478 R elements_meta why=syntax (near "?": syntax error) :: SELECT m.guid, i.geometry_hash, m.material_rgba, m.discipline, t.center_x, t.center_y, t.center_z, t.rotation_x, t.rotation_y, t.rotation_z, m.storey,
+§CODE_DICT_UNKNOWN viewer/streaming.js:478 R element_instances why=syntax (near "?": syntax error) :: SELECT m.guid, i.geometry_hash, m.material_rgba, m.discipline, t.center_x, t.center_y, t.center_z, t.rotation_x, t.rotation_y, t.rotation_z, m.storey,
+§CODE_DICT_UNKNOWN viewer/streaming.js:478 R element_transforms why=syntax (near "?": syntax error) :: SELECT m.guid, i.geometry_hash, m.material_rgba, m.discipline, t.center_x, t.center_y, t.center_z, t.rotation_x, t.rotation_y, t.rotation_z, m.storey,
+§CODE_DICT_DYNAMIC viewer/streaming.js:2708 R ${} why=- :: SELECT ${} FROM ${} WHERE geometry_hash IN (${})
+§CODE_DICT_DYNAMIC viewer/streaming.js:2762 R ${} why=- :: SELECT ${} FROM ${} WHERE geometry_hash IN (${})
+§CODE_DICT_DYNAMIC viewer/streaming.js:2979 R ${} why=- :: SELECT vertices, faces${} FROM ${} WHERE geometry_hash = ?
+§CODE_DICT_DYNAMIC viewer/tm_core.js:885 R ${} why=- :: SELECT t.guid, t.center_x, t.center_y, t.center_z, t.bbox_x, t.bbox_y, t.bbox_z, m.discipline FROM ${} t JOIN elements_meta m ON m.guid = t.guid WHERE
+§CODE_DICT_DYNAMIC viewer/tm_core.js:885 R elements_meta why=- :: SELECT t.guid, t.center_x, t.center_y, t.center_z, t.bbox_x, t.bbox_y, t.bbox_z, m.discipline FROM ${} t JOIN elements_meta m ON m.guid = t.guid WHERE
+§CODE_DICT_DYNAMIC viewer/tm_gantt_build.js:183 R elements_meta why=- :: SELECT m.guid, m.ifc_class, m.element_name, m.storey, m.discipline, COALESCE(t.center_z, 0) as cz, COALESCE(t.bbox_z, 0) as bz, COALESCE(t.center_x, 0
+§CODE_DICT_DYNAMIC viewer/tm_gantt_build.js:183 R ${} why=- :: SELECT m.guid, m.ifc_class, m.element_name, m.storey, m.discipline, COALESCE(t.center_z, 0) as cz, COALESCE(t.bbox_z, 0) as bz, COALESCE(t.center_x, 0
+§CODE_DICT_DYNAMIC viewer/tm_sched_xray.js:304 R elements_meta why=- :: SELECT m.guid, m.ifc_class, m.element_name, m.storey, COALESCE(t.center_z, 0) as cz, COALESCE(t.bbox_z, 0) as bz, COALESCE(t.center_x, 0) as cx, COALE
+§CODE_DICT_DYNAMIC viewer/tm_sched_xray.js:304 R ${} why=- :: SELECT m.guid, m.ifc_class, m.element_name, m.storey, COALESCE(t.center_z, 0) as cz, COALESCE(t.bbox_z, 0) as bz, COALESCE(t.center_x, 0) as cx, COALE
+§CODE_DICT_DYNAMIC viewer/tm_sched_xray.js:789 R elements_meta why=- :: SELECT m.guid, m.ifc_class, m.element_name, COALESCE(t.bbox_x, 0) as bx, COALESCE(t.bbox_y, 0) as by, COALESCE(t.bbox_z, 0) as bz FROM elements_meta m
+§CODE_DICT_DYNAMIC viewer/tm_sched_xray.js:789 R ${} why=- :: SELECT m.guid, m.ifc_class, m.element_name, COALESCE(t.bbox_x, 0) as bx, COALESCE(t.bbox_y, 0) as by, COALESCE(t.bbox_z, 0) as bz FROM elements_meta m
+§CODE_DICT_UNKNOWN viewer/tools.js:64 R element_transforms why=syntax (near "?": syntax error) :: SELECT t.center_z - t.bbox_z/2 AS bottom, t.bbox_x * t.bbox_y AS area, t.center_z, m.storey FROM element_transforms t JOIN elements_meta m ON t.guid=m
+§CODE_DICT_UNKNOWN viewer/tools.js:64 R elements_meta why=syntax (near "?": syntax error) :: SELECT t.center_z - t.bbox_z/2 AS bottom, t.bbox_x * t.bbox_y AS area, t.center_z, m.storey FROM element_transforms t JOIN elements_meta m ON t.guid=m
+§CODE_DICT_UNKNOWN viewer/tools/film_path_vis.js:49 R drawn_walk_line why=no_table (no such table: drawn_walk_line) :: SELECT rowid,x0,y0,z0,x1,y1,z1,system,basis FROM drawn_walk_line ORDER BY rowid
+§CODE_DICT_UNKNOWN viewer/tools/film_path_vis.js:50 R drawn_walk_marker why=no_table (no such table: drawn_walk_marker) :: SELECT rowid,x,y,z,kind,basis FROM drawn_walk_marker ORDER BY rowid
+§CODE_DICT_UNKNOWN viewer/tour.js:1009 R rel_contained_in_space why=no_column (no such column: s.storey) :: SELECT s.storey, s.name, AVG(t.center_x) cx, AVG(t.center_y) cy, AVG(t.center_z) cz, COUNT(*) cnt FROM rel_contained_in_space r JOIN spatial_structure
+§CODE_DICT_UNKNOWN viewer/tour.js:1009 R spatial_structure why=no_column (no such column: s.storey) :: SELECT s.storey, s.name, AVG(t.center_x) cx, AVG(t.center_y) cy, AVG(t.center_z) cz, COUNT(*) cnt FROM rel_contained_in_space r JOIN spatial_structure
+§CODE_DICT_UNKNOWN viewer/tour.js:1009 R element_transforms why=no_column (no such column: s.storey) :: SELECT s.storey, s.name, AVG(t.center_x) cx, AVG(t.center_y) cy, AVG(t.center_z) cz, COUNT(*) cnt FROM rel_contained_in_space r JOIN spatial_structure
+§CODE_DICT_UNKNOWN viewer/tour.js:2088 R walk_graph why=no_table (no such table: walk_graph) :: SELECT DISTINCT via_door_guid FROM walk_graph
+§CODE_DICT_UNKNOWN viewer/tour.js:2107 R walk_graph why=no_table (no such table: walk_graph) :: SELECT from_space_guid, to_space_guid, via_door_guid, door_x, door_y, door_z, storey FROM walk_graph ORDER BY storey, rowid
+§CODE_DICT_DYNAMIC viewer/vo_fold.js:55 R ${} why=- :: SELECT COALESCE(MAX("${}"),0) FROM "${}"
+§CODE_DICT_UNKNOWN viewer/vo_fold.js:57 R erp_base why=no_table (no such table: erp_base) :: SELECT COALESCE(MAX(id),0) FROM erp_base WHERE tbl='${}'
+§CODE_DICT_UNKNOWN viewer/wh_walk.js:132 R kernel_ops why=no_column (no such column: gid) :: SELECT gid, parameters FROM kernel_ops ORDER BY id
+§CODE_DICT_UNKNOWN viewer/whatif.js:187 W c_projectphase why=syntax (near "?": syntax error) :: INSERT INTO C_ProjectPhase (${}) VALUES (${})
+§CODE_DICT_UNKNOWN viewer/wizard_storeys.js:255 R element_transforms why=syntax (near "?": syntax error) :: SELECT t.guid, t.${} FROM element_transforms t
+§CODE_DICT_UNKNOWN modeller/arc_editable.js:76 R slide_hosts why=no_table (no such table: slide_hosts) :: SELECT host_guid, geometry_hash, vertices, faces FROM slide_hosts
+§CODE_DICT_UNKNOWN modeller/arc_editable.js:90 R slide_host_layers why=no_table (no such table: slide_host_layers) :: SELECT geometry_hash, face_start, face_count FROM slide_host_layers WHERE face_count > 0 ORDER BY geometry_hash, layer_seq
+§CODE_DICT_UNKNOWN modeller/arc_editable.js:93 R slide_openings why=no_table (no such table: slide_openings) :: SELECT opening_guid, host_guid, filling_guid, x0, y0, z0, x1, y1, z1 FROM slide_openings
+§CODE_DICT_UNKNOWN modeller/arc_editable.js:148 R rel_material_layer_set why=no_table (no such table: rel_material_layer_set) :: SELECT element_guid, layer_count, layer_set_name FROM rel_material_layer_set WHERE layer_count > 1
+§CODE_DICT_UNKNOWN modeller/arc_editable.js:151 R component_geometry_layers why=no_table (no such table: component_geometry_layers) :: SELECT DISTINCT geometry_hash FROM component_geometry_layers
+§CODE_DICT_UNKNOWN modeller/arc_editable.js:153 R component_geometry_layers why=no_table (no such table: component_geometry_layers) :: SELECT geometry_hash, layer_seq, face_start, face_count FROM component_geometry_layers WHERE face_count > 0 ORDER BY geometry_hash, layer_seq
+§CODE_DICT_UNKNOWN modeller/arc_editable.js:473 R elements_meta why=syntax (near "?": syntax error) :: SELECT COUNT(DISTINCT p.parent_guid) FROM (${}) p WHERE p.parent_guid IN (SELECT guid FROM elements_meta)
+§CODE_DICT_DYNAMIC modeller/disc_walker.js:210 R ${} why=- :: SELECT 1 FROM ${} WHERE rowid=${}
+§CODE_DICT_DYNAMIC modeller/disc_walker.js:211 W ${} why=- :: UPDATE ${} SET ${}=? WHERE rowid=?
+§CODE_DICT_DYNAMIC modeller/disc_walker.js:255 R ${} why=- :: SELECT COUNT(*) FROM ${}
+§CODE_DICT_UNKNOWN modeller/disc_walker.js:627 R rule_device_drawn why=no_table (no such table: rule_device_drawn) :: SELECT device_id d, ifc_class c, predefined_type p FROM rule_device_drawn
+§CODE_DICT_UNKNOWN modeller/disc_walker.js:630 R (none) why=no_column :: SELECT t.guid g, m.ifc_class c, t.predefined_type p, ${}
+§CODE_DICT_UNKNOWN modeller/disc_walker.js:886 R elements_meta why=syntax (near "?": syntax error) :: SELECT m.guid guid, t.center_x x, t.center_y y, t.center_z z, t.bbox_x bx, t.bbox_y by_, t.bbox_z bz${} FROM elements_meta m JOIN element_transforms t
+§CODE_DICT_UNKNOWN modeller/disc_walker.js:886 R element_transforms why=syntax (near "?": syntax error) :: SELECT m.guid guid, t.center_x x, t.center_y y, t.center_z z, t.bbox_x bx, t.bbox_y by_, t.bbox_z bz${} FROM elements_meta m JOIN element_transforms t
+§CODE_DICT_UNKNOWN modeller/disc_walker.js:933 R rule_placement_mix why=no_table (no such table: rule_placement_mix) :: SELECT ifc_class, storey_scope, geometry_hash, k, n, src_guid, bbox_dx, bbox_dy, bbox_dz FROM rule_placement_mix WHERE disc='${}' ORDER BY ifc_class, 
+§CODE_DICT_DYNAMIC modeller/disc_walker.js:1396 R ${} why=- :: SELECT vertices vb FROM ${} WHERE geometry_hash='${}'
+§CODE_DICT_DYNAMIC modeller/disc_walker.js:1506 R ${} why=- :: SELECT vertices vb, faces fb FROM ${} WHERE geometry_hash='${}'
+§CODE_DICT_DYNAMIC modeller/disc_walker.js:1527 R ${} why=- :: SELECT vertices vb, faces fb FROM ${} WHERE geometry_hash='${}'
+§CODE_DICT_UNKNOWN modeller/dxf2bim/ifc_extract_core.js:1173 W element_transforms why=column_count (table element_transforms has 11 columns but 10 values were supplied) :: INSERT OR IGNORE INTO element_transforms VALUES (?,?,?,?,?,?,?,?,?,?)
+§CODE_DICT_UNKNOWN modeller/dxf2bim/ifc_extract_core.js:1217 W ifc_grid_axis why=no_table (no such table: ifc_grid_axis) :: INSERT INTO ifc_grid_axis VALUES (?,?,?,?,?,?,?,?,?,?)
+§CODE_DICT_DYNAMIC modeller/dxf2bim/ifc_extract_core.js:1304 W ${} why=- :: INSERT OR IGNORE INTO ${} (${}) VALUES (${})
+§CODE_DICT_UNKNOWN modeller/dxf2bim/std2d_sidecar.js:20 R elements_meta why=syntax (near "?": syntax error) :: SELECT guid FROM elements_meta WHERE ifc_class IN ${}${}
+§CODE_DICT_DYNAMIC modeller/dxf2bim/std2d_sidecar.js:29 R ${}${} why=- :: SELECT * FROM ${}${}
+§CODE_DICT_DYNAMIC modeller/dxf2bim/std2d_sidecar.js:30 W ${} why=- :: INSERT INTO ${} (${}) VALUES (${})
+§CODE_DICT_DYNAMIC modeller/ifc_open_db.js:30 W ${} why=- :: DELETE FROM "${}" WHERE guid IN (SELECT guid FROM _px_drop)
+§CODE_DICT_DYNAMIC modeller/ifc_open_db.js:30 R _px_drop why=- :: DELETE FROM "${}" WHERE guid IN (SELECT guid FROM _px_drop)
+§CODE_DICT_UNKNOWN modeller/ifc_open_db.js:31 DDL _px_drop why=no_table (no such table: _px_drop) :: DROP TABLE _px_drop
+§CODE_DICT_UNKNOWN modeller/lod/lod_reader.js:28 R rel_material_layer_set why=no_table (no such table: rel_material_layer_set) :: SELECT r.element_guid, i.geometry_hash, r.layer_set_name, r.layer_count, r.total_thickness_m, r.layer_set_direction, r.direction_sense, r.offset_from_
+§CODE_DICT_UNKNOWN modeller/lod/lod_reader.js:28 R element_instances why=no_table (no such table: rel_material_layer_set) :: SELECT r.element_guid, i.geometry_hash, r.layer_set_name, r.layer_count, r.total_thickness_m, r.layer_set_direction, r.direction_sense, r.offset_from_
+§CODE_DICT_DYNAMIC modeller/lod/lod_reader.js:37 R ${} why=- :: SELECT vertices, faces FROM ${} WHERE geometry_hash = ?
+§CODE_DICT_UNKNOWN modeller/lod/lod_reader.js:41 R component_geometry_layers why=no_table (no such table: component_geometry_layers) :: SELECT layer_seq, material_name, thickness_m, face_start, face_count FROM component_geometry_layers WHERE geometry_hash = ? ORDER BY layer_seq
+§CODE_DICT_DYNAMIC modeller/lod/lod_reader.js:59 R element_instances why=- :: SELECT c.vertices, t.center_x, t.center_y, t.center_z, t.rotation_x, t.rotation_y, t.rotation_z FROM element_instances i JOIN ${} c USING(geometry_has
+§CODE_DICT_DYNAMIC modeller/lod/lod_reader.js:59 R ${} why=- :: SELECT c.vertices, t.center_x, t.center_y, t.center_z, t.rotation_x, t.rotation_y, t.rotation_z FROM element_instances i JOIN ${} c USING(geometry_has
+§CODE_DICT_DYNAMIC modeller/lod/lod_reader.js:59 R element_transforms why=- :: SELECT c.vertices, t.center_x, t.center_y, t.center_z, t.rotation_x, t.rotation_y, t.rotation_z FROM element_instances i JOIN ${} c USING(geometry_has
+§CODE_DICT_DYNAMIC modeller/lod/lod_reader.js:83 R element_instances why=- :: SELECT c.vertices, c.faces, t.center_x, t.center_y, t.center_z, t.rotation_x, t.rotation_y, t.rotation_z FROM element_instances i JOIN ${} c USING(geo
+§CODE_DICT_DYNAMIC modeller/lod/lod_reader.js:83 R ${} why=- :: SELECT c.vertices, c.faces, t.center_x, t.center_y, t.center_z, t.rotation_x, t.rotation_y, t.rotation_z FROM element_instances i JOIN ${} c USING(geo
+§CODE_DICT_DYNAMIC modeller/lod/lod_reader.js:83 R element_transforms why=- :: SELECT c.vertices, c.faces, t.center_x, t.center_y, t.center_z, t.rotation_x, t.rotation_y, t.rotation_z FROM element_instances i JOIN ${} c USING(geo
+§CODE_DICT_DYNAMIC modeller/lod/lod_reader.js:96 R element_instances why=- :: SELECT i.guid, c.vertices, t.center_x, t.center_y, t.center_z, t.rotation_x, t.rotation_y, t.rotation_z FROM element_instances i JOIN ${} c USING(geom
+§CODE_DICT_DYNAMIC modeller/lod/lod_reader.js:96 R ${} why=- :: SELECT i.guid, c.vertices, t.center_x, t.center_y, t.center_z, t.rotation_x, t.rotation_y, t.rotation_z FROM element_instances i JOIN ${} c USING(geom
+§CODE_DICT_DYNAMIC modeller/lod/lod_reader.js:96 R element_transforms why=- :: SELECT i.guid, c.vertices, t.center_x, t.center_y, t.center_z, t.rotation_x, t.rotation_y, t.rotation_z FROM element_instances i JOIN ${} c USING(geom
+§CODE_DICT_DYNAMIC modeller/lod/lod_reader.js:109 R ${} why=- :: SELECT vertices, faces FROM ${} WHERE geometry_hash = ?
+§CODE_DICT_UNKNOWN modeller/lod/lod_reader.js:126 R rel_material_layer_set why=no_table (no such table: rel_material_layer_set) :: SELECT r.element_guid, l.material_name FROM rel_material_layer_set r JOIN material_layers l ON l.layer_set_name = r.layer_set_name ORDER BY r.element_
+§CODE_DICT_UNKNOWN modeller/lod/lod_reader.js:126 R material_layers why=no_table (no such table: rel_material_layer_set) :: SELECT r.element_guid, l.material_name FROM rel_material_layer_set r JOIN material_layers l ON l.layer_set_name = r.layer_set_name ORDER BY r.element_
+§CODE_DICT_UNKNOWN modeller/proj_order_ui.js:69 R kernel_ops why=syntax (near "?": syntax error) :: SELECT id, op_hash, undone FROM kernel_ops WHERE op_type IN ${} ORDER BY id
+§CODE_DICT_UNKNOWN modeller/props_panel.js:147 R (none) why=no_column :: select[data-pp-rule]
+§CODE_DICT_DYNAMIC modeller/real_geometry.js:120 R ${} why=- :: SELECT geometry_hash, vertices, faces FROM ${} WHERE geometry_hash IN (${})
+§CODE_DICT_DYNAMIC modeller/real_geometry.js:150 R ${} why=- :: SELECT geometry_hash, vertices, faces FROM ${} WHERE geometry_hash IN (${})
+§CODE_DICT_DYNAMIC modeller/rules_editor.js:28 R ${} why=- :: SELECT rowid AS __rowid, * FROM "${}"
+§CODE_DICT_DYNAMIC modeller/rules_editor.js:55 W ${} why=- :: UPDATE "${}" SET "${}"=${} WHERE rowid=${}
+§CODE_DICT_DYNAMIC modeller/rvt_delta.js:33 R ${} why=- :: SELECT value FROM "${}" WHERE guid=? AND pset=? AND name=?
+§CODE_DICT_UNKNOWN modeller/str_walker_outliner.js:939 R bom_tree why=no_table (no such table: bom_tree) :: SELECT parent_guid, child_guid FROM bom_tree WHERE rel_type='AGGREGATES'
+§CODE_DICT_DYNAMIC modeller/team_sync.js:93 R kernel_ops${} why=- :: SELECT ${} FROM kernel_ops${} ORDER BY id
+§CODE_DICT_UNKNOWN modeller/team_sync.js:319 R cl_op why=no_table (no such table: cl_op) :: SELECT envelope FROM cl_op
+§CODE_DICT_UNKNOWN modeller/tools/extract_ifc2db.js:79 W ifc_grid_axis why=no_table (no such table: ifc_grid_axis) :: INSERT INTO ifc_grid_axis VALUES (?,?,?,?,?,?,?,?,?,?)
+§CODE_DICT_UNKNOWN modeller/tools/extract_ifc2db.js:80 R ifc_grid_axis why=no_table (no such table: ifc_grid_axis) :: SELECT * FROM ifc_grid_axis
+§CODE_DICT_UNKNOWN modeller/tools/extract_ifc2db.js:85 W ifc_spaces why=syntax (near "?": syntax error) :: INSERT OR IGNORE INTO ifc_spaces (${}) VALUES (${})
+§CODE_DICT_UNKNOWN modeller/tools/gen_type_patch.js:70 W element_type_def why=syntax (incomplete input) :: INSERT OR IGNORE INTO element_type_def (type_guid,type_class,occurrence_class,name,predefined_type,layer_set_name,source)
+§CODE_DICT_UNKNOWN modeller/tools/gen_type_patch.js:71 W element_type why=syntax (incomplete input) :: INSERT OR IGNORE INTO element_type (guid,type_name,source,type_guid,layer_set_name)
+§CODE_DICT_UNKNOWN modeller/tools/gen_type_patch.js:72 W material_layers why=syntax (incomplete input) :: INSERT OR IGNORE INTO material_layers (layer_set_name,sequence,material_name,thickness_m,is_ventilated)
+§CODE_DICT_DYNAMIC modeller/tools/library_audit.js:5 R ${} why=- :: select count(*) n from ${}
+§CODE_DICT_UNKNOWN modeller/tools/library_audit.js:6 R dbstat why=no_table (no such table: dbstat) :: select name, sum(pgsize) b from dbstat group by name
+§CODE_DICT_UNKNOWN modeller/tools/library_audit.js:7 R component_definitions why=no_table (no such table: component_definitions) :: select t.ifc_class c, t.category cat, t.discipline disc, count(*) n, count(distinct g.geometry_hash) h, coalesce(sum(length(g.vertices)+length(g.faces
+§CODE_DICT_UNKNOWN modeller/tools/library_audit.js:7 R component_types why=no_table (no such table: component_definitions) :: select t.ifc_class c, t.category cat, t.discipline disc, count(*) n, count(distinct g.geometry_hash) h, coalesce(sum(length(g.vertices)+length(g.faces
+§CODE_DICT_UNKNOWN modeller/tools/library_audit.js:7 R component_geometries why=no_table (no such table: component_definitions) :: select t.ifc_class c, t.category cat, t.discipline disc, count(*) n, count(distinct g.geometry_hash) h, coalesce(sum(length(g.vertices)+length(g.faces
+§CODE_DICT_UNKNOWN modeller/tools/library_audit.js:8 R component_definitions why=no_table (no such table: component_definitions) :: select count(*) n from component_definitions
+§CODE_DICT_UNKNOWN modeller/tools/library_audit.js:9 R component_definitions why=no_table (no such table: component_definitions) :: select name, count(*) n, count(distinct geometry_hash) h from component_definitions group by name having n>1 order by n desc limit 12
+§CODE_DICT_UNKNOWN modeller/tools/library_audit.js:11 R component_definitions why=no_table (no such table: component_definitions) :: select count(distinct geometry_hash) n from component_definitions
+§CODE_DICT_UNKNOWN modeller/tools/library_audit.js:11 R component_definitions why=no_table (no such table: component_definitions) :: select count(distinct name) n from component_definitions
+§CODE_DICT_UNKNOWN modeller/tools/library_audit.js:12 R ad_building_registry why=no_table (no such table: ad_building_registry) :: select building_id, building_name, building_type from ad_building_registry
+§CODE_DICT_UNKNOWN modeller/tools/library_audit.js:12 R ad_element_placement why=no_table (no such table: ad_element_placement) :: select building_id b, count(*) n from ad_element_placement group by 1 order by n desc limit 8
+§CODE_DICT_UNKNOWN modeller/tools/library_audit.js:17 R component_definitions why=no_table (no such table: component_definitions) :: select c.id, c.type_id, c.name from component_definitions c left join component_types t on t.id=c.type_id where t.id is null limit 10
+§CODE_DICT_UNKNOWN modeller/tools/library_audit.js:17 R component_types why=no_table (no such table: component_definitions) :: select c.id, c.type_id, c.name from component_definitions c left join component_types t on t.id=c.type_id where t.id is null limit 10
+§CODE_DICT_UNKNOWN modeller/tools/mains_to_db.js:51 R ifc_grid_axis why=no_table (no such table: ifc_grid_axis) :: SELECT grid_guid, grid_name, storey, tag, x0, y0, x1, y1 FROM ifc_grid_axis
+§CODE_DICT_DYNAMIC modeller/viewer_db_export.js:121 R ${} why=- :: select count(*) from "${}"
+§CODE_DICT_UNKNOWN erp/ad_access.js:252 R ad_private_access why=no_table (no such table: ad_private_access) :: SELECT 1 AS x FROM ad_private_access WHERE ad_table_id=? AND isactive='Y' LIMIT 1
+§CODE_DICT_UNKNOWN erp/ad_access.js:253 R ad_tablevalrule why=no_table (no such table: ad_tablevalrule) :: SELECT 1 AS x FROM ad_tablevalrule WHERE ad_table_id=? AND isactive='Y' LIMIT 1
+§CODE_DICT_UNKNOWN erp/ad_access.js:305 R ad_role_included why=no_table (no such table: ad_role_included) :: SELECT included_role_id AS id FROM ad_role_included WHERE ad_role_id=? AND isactive='Y' ORDER BY seqno, included_role_id
+§CODE_DICT_UNKNOWN erp/ad_access.js:337 R ad_task_access why=no_table (no such table: ad_task_access) :: SELECT ad_task_id AS id, isreadwrite AS rw FROM ad_task_access WHERE ad_role_id=? AND isactive='Y'
+§CODE_DICT_UNKNOWN erp/ad_access.js:354 R ad_entitytype why=no_table (no such table: ad_entitytype) :: SELECT entitytype AS et FROM ad_entitytype WHERE isactive='Y'
+§CODE_DICT_UNKNOWN erp/ad_access.js:365 R ad_column_access why=no_table (no such table: ad_column_access) :: SELECT ad_table_id AS t, ad_column_id AS c, isexclude AS ex, isreadonly AS ro FROM ad_column_access WHERE ad_role_id=? AND isactive='Y'
+§CODE_DICT_UNKNOWN erp/ad_access.js:367 R ad_record_access why=no_table (no such table: ad_record_access) :: SELECT ad_table_id AS t, record_id AS r, isexclude AS ex, isreadonly AS ro, isdependententities AS dep FROM ad_record_access WHERE ad_role_id=? AND is
+§CODE_DICT_DYNAMIC erp/ad_bim_link_overlay.js:27 DDL ${} why=- :: ALTER TABLE "${}" ADD COLUMN ${} TEXT
+§CODE_DICT_DYNAMIC erp/ad_bim_link_overlay.js:35 W ${} why=- :: UPDATE "${}" SET IsActive=? WHERE ${}=? AND IsActive<>?
+§CODE_DICT_DYNAMIC erp/ad_bim_link_overlay.js:36 R ${} why=- :: SELECT IsActive FROM "${}" WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/ad_bim_link_overlay.js:39 R ${} why=- :: SELECT COUNT(*) FROM "${}" WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/ad_bim_link_overlay.js:47 R ${} why=- :: SELECT ${} FROM "${}" WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/ad_bim_link_overlay.js:52 R ${} why=- :: SELECT COALESCE(MAX(${}),0)+1 FROM "${}"
+§CODE_DICT_DYNAMIC erp/ad_bim_link_overlay.js:56 W ${} why=- :: INSERT INTO "${}" (${}) VALUES (${})
+§CODE_DICT_UNKNOWN erp/ad_callout.js:264 R ad_message why=no_table (no such table: AD_Message) :: SELECT MsgText AS t FROM AD_Message WHERE Value=?
+§CODE_DICT_DYNAMIC erp/ad_callout.js:406 R ${} why=- :: SELECT * FROM ${} WHERE ${}_id=?
+§CODE_DICT_DYNAMIC erp/ad_callout.js:410 R ${}${} why=- :: SELECT * FROM ${}${}
+§CODE_DICT_DYNAMIC erp/ad_callout.js:414 R ${}${}${} why=- :: SELECT * FROM ${}${}${}
+§CODE_DICT_DYNAMIC erp/ad_callout.js:760 R ${} why=- :: SELECT 1 AS x FROM ${} WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/ad_callout.js:833 R ${} why=- :: SELECT 1 AS x FROM ${} WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/ad_callout.js:922 R ${} why=- :: SELECT 1 FROM ${} WHERE ${}.${}=?${}${}
+§CODE_DICT_DYNAMIC erp/ad_callout.js:1014 R ${} why=- :: SELECT ${} AS v FROM ${} WHERE IsDefault='Y' AND IsActive='Y' AND AD_Client_ID IN (0,${}) AND AD_Org_ID IN (${}) ORDER BY AD_Client_ID DESC, AD_Org_ID
+§CODE_DICT_UNKNOWN erp/ad_callout.js:1020 R c_country why=no_table (no such table: AD_Language) :: SELECT c.C_Country_ID AS c FROM C_Country c JOIN AD_Language l ON l.CountryCode=c.CountryCode JOIN AD_Client cl ON cl.AD_Language=l.AD_Language WHERE 
+§CODE_DICT_UNKNOWN erp/ad_callout.js:1020 R ad_language why=no_table (no such table: AD_Language) :: SELECT c.C_Country_ID AS c FROM C_Country c JOIN AD_Language l ON l.CountryCode=c.CountryCode JOIN AD_Client cl ON cl.AD_Language=l.AD_Language WHERE 
+§CODE_DICT_UNKNOWN erp/ad_callout.js:1020 R ad_client why=no_table (no such table: AD_Language) :: SELECT c.C_Country_ID AS c FROM C_Country c JOIN AD_Language l ON l.CountryCode=c.CountryCode JOIN AD_Client cl ON cl.AD_Language=l.AD_Language WHERE 
+§CODE_DICT_DYNAMIC erp/ad_data.js:98 R ${} why=- :: SELECT id FROM ${} WHERE id=?
+§CODE_DICT_DYNAMIC erp/ad_data.js:134 W ${} why=- :: INSERT INTO ${} (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/ad_data.js:139 W ${} why=- :: UPDATE ${} SET ${} WHERE id=?
+§CODE_DICT_DYNAMIC erp/ad_data.js:156 R ${} why=- :: SELECT * FROM ${} WHERE ${}
+§CODE_DICT_DYNAMIC erp/ad_data.js:164 W ${} why=- :: DELETE FROM ${} WHERE id=?
+§CODE_DICT_DYNAMIC erp/ad_data.js:188 R ${} why=- :: SELECT * FROM ${}
+§CODE_DICT_DYNAMIC erp/ad_data.js:247 W ${} why=- :: UPDATE ${} SET ${} WHERE ${} = ?
+§CODE_DICT_DYNAMIC erp/ad_data.js:257 W ${} why=- :: INSERT INTO ${} (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/ad_data.js:280 W ${} why=- :: DELETE FROM ${} WHERE ${} = ?
+§CODE_DICT_DYNAMIC erp/ad_data.js:296 R ${} why=- :: SELECT MAX(${}) FROM ${}
+§CODE_DICT_DYNAMIC erp/ad_data.js:309 R ${} why=- :: SELECT COUNT(*) FROM ${}
+§CODE_DICT_DYNAMIC erp/ad_data.js:393 R ${} why=- :: SELECT ${} FROM [${}] WHERE ${} = ${} LIMIT 1
+§CODE_DICT_DYNAMIC erp/ad_data.js:469 R ${} why=- :: SELECT COUNT(*) FROM [${}]
+§CODE_DICT_UNKNOWN erp/ad_docvalue_wf.js:3 W ad_workflow why=no_table (no such table: ad_workflow) :: INSERT OR IGNORE INTO ad_workflow ("ad_workflow_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedby", "name", 
+§CODE_DICT_UNKNOWN erp/ad_docvalue_wf.js:4 W ad_wf_node why=no_table (no such table: ad_wf_node) :: INSERT OR IGNORE INTO ad_wf_node ("ad_wf_node_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedby", "name", "d
+§CODE_DICT_UNKNOWN erp/ad_fact_date_overlay.js:18 W fact_acct why=no_column (no such column: dateacct) :: UPDATE fact_acct SET dateacct=COALESCE(dateacct,?), datetrx=COALESCE(datetrx,?), description=COALESCE(description,?), c_uom_id=COALESCE(c_uom_id,?), m
+§CODE_DICT_UNKNOWN erp/ad_fact_date_overlay.js:24 R fact_acct why=no_column (no such column: dateacct) :: SELECT COUNT(*) FROM fact_acct WHERE ad_client_id=11 AND fact_acct_id BETWEEN 1000000 AND 1000299 AND dateacct IS NOT NULL
+§CODE_DICT_DYNAMIC erp/ad_graph.js:188 R ${} why=- :: SELECT COUNT(*) FROM [${}]
+§CODE_DICT_DYNAMIC erp/ad_graph.js:346 R ${} why=- :: SELECT * FROM [${}] LIMIT ${}
+§CODE_DICT_DYNAMIC erp/ad_graph.js:511 R ${} why=- :: SELECT * FROM [${}] WHERE IsActive = 'Y' LIMIT 30
+§CODE_DICT_DYNAMIC erp/ad_graph.js:764 R ${} why=- :: SELECT * FROM [${}] WHERE [${}] = ? LIMIT ${}${}
+§CODE_DICT_DYNAMIC erp/ad_graph.js:894 R ${} why=- :: SELECT 1 FROM [${}] LIMIT 1
+§CODE_DICT_UNKNOWN erp/ad_gridtab.js:176 R (none) why=syntax :: SELECT 1 FROM (SELECT ${}) AS ${} WHERE ${}
+§CODE_DICT_DYNAMIC erp/ad_hba_seed_overlay.js:20 W ${} why=- :: DELETE FROM ${} WHERE ${} LIKE 'hba-%'
+§CODE_DICT_DYNAMIC erp/ad_index_overlay.js:22 DDL ${} why=- :: CREATE INDEX IF NOT EXISTS "${}" ON "${}" (${})
+§CODE_DICT_DYNAMIC erp/ad_index_overlay.js:30 DDL ${} why=- :: CREATE INDEX IF NOT EXISTS "${}" ON "${}" ("${}_id")
+§CODE_DICT_DYNAMIC erp/ad_infowin.js:55 R ${} why=- :: SELECT ${} AS x FROM ${} LIMIT 1
+§CODE_DICT_DYNAMIC erp/ad_infowin.js:105 R ${} why=- :: SELECT ${} FROM ${} WHERE ${}${}${} LIMIT ${}
+§CODE_DICT_UNKNOWN erp/ad_infowin.js:117 R ad_infoprocess why=no_table (no such table: ad_infoprocess) :: SELECT ip.ad_process_id AS id, p.name AS name FROM ad_infoprocess ip JOIN ad_process p ON p.ad_process_id=ip.ad_process_id WHERE ip.ad_infowindow_id=?
+§CODE_DICT_UNKNOWN erp/ad_infowin.js:117 R ad_process why=no_table (no such table: ad_infoprocess) :: SELECT ip.ad_process_id AS id, p.name AS name FROM ad_infoprocess ip JOIN ad_process p ON p.ad_process_id=ip.ad_process_id WHERE ip.ad_infowindow_id=?
+§CODE_DICT_DYNAMIC erp/ad_infowin.js:146 R ${} why=- :: SELECT ${} AS k, ${} AS n FROM ${} WHERE isactive='Y' AND ad_client_id IN (0,${}) ORDER BY ${} LIMIT 500
+§CODE_DICT_UNKNOWN erp/ad_infowin.js:268 R m_product_stock_v why=no_table (no such table: M_PRODUCT_STOCK_V) :: SELECT Warehouse AS wh, sum(QtyAvailable) AS av, sum(QtyOnHand) AS oh, sum(QtyReserved) AS rs FROM M_PRODUCT_STOCK_V WHERE M_Product_ID = ? GROUP BY W
+§CODE_DICT_UNKNOWN erp/ad_infowin.js:296 R m_product why=no_table (no such table: M_PRODUCT_SUBSTITUTERELATED_V) :: SELECT orgname AS orgname, (Select Value from M_Product p where p.M_Product_ID=M_PRODUCT_SUBSTITUTERELATED_V.Substitute_ID) AS value, Name AS name, Qt
+§CODE_DICT_UNKNOWN erp/ad_infowin.js:296 R m_product_substituterelated_v why=no_table (no such table: M_PRODUCT_SUBSTITUTERELATED_V) :: SELECT orgname AS orgname, (Select Value from M_Product p where p.M_Product_ID=M_PRODUCT_SUBSTITUTERELATED_V.Substitute_ID) AS value, Name AS name, Qt
+§CODE_DICT_UNKNOWN erp/ad_message_overlay.js:13 W ad_message why=no_table (no such table: ad_message) :: INSERT OR IGNORE INTO ad_message ("ad_message_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedby", "value", "
+§CODE_DICT_UNKNOWN erp/ad_message_overlay.js:14 W ad_message why=no_table (no such table: ad_message) :: INSERT OR IGNORE INTO ad_message ("ad_message_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedby", "value", "
+§CODE_DICT_UNKNOWN erp/ad_message_overlay.js:15 W ad_message why=no_table (no such table: ad_message) :: INSERT OR IGNORE INTO ad_message ("ad_message_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedby", "value", "
+§CODE_DICT_UNKNOWN erp/ad_message_overlay.js:16 W ad_message why=no_table (no such table: ad_message) :: INSERT OR IGNORE INTO ad_message ("ad_message_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedby", "value", "
+§CODE_DICT_UNKNOWN erp/ad_message_overlay.js:17 W ad_message why=no_table (no such table: ad_message) :: INSERT OR IGNORE INTO ad_message ("ad_message_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedby", "value", "
+§CODE_DICT_UNKNOWN erp/ad_message_overlay.js:18 W ad_message why=no_table (no such table: ad_message) :: INSERT OR IGNORE INTO ad_message ("ad_message_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedby", "value", "
+§CODE_DICT_UNKNOWN erp/ad_message_overlay.js:19 W ad_message why=no_table (no such table: ad_message) :: INSERT OR IGNORE INTO ad_message ("ad_message_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedby", "value", "
+§CODE_DICT_UNKNOWN erp/ad_message_overlay.js:20 W ad_message why=no_table (no such table: ad_message) :: INSERT OR IGNORE INTO ad_message ("ad_message_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedby", "value", "
+§CODE_DICT_UNKNOWN erp/ad_message_overlay.js:21 W ad_message why=no_table (no such table: ad_message) :: INSERT OR IGNORE INTO ad_message ("ad_message_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedby", "value", "
+§CODE_DICT_UNKNOWN erp/ad_message_overlay.js:22 W ad_message why=no_table (no such table: ad_message) :: INSERT OR IGNORE INTO ad_message ("ad_message_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedby", "value", "
+§CODE_DICT_UNKNOWN erp/ad_message_overlay.js:23 W ad_message why=no_table (no such table: ad_message) :: INSERT OR IGNORE INTO ad_message ("ad_message_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedby", "value", "
+§CODE_DICT_UNKNOWN erp/ad_message_overlay.js:24 W ad_message why=no_table (no such table: ad_message) :: INSERT OR IGNORE INTO ad_message ("ad_message_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedby", "value", "
+§CODE_DICT_UNKNOWN erp/ad_message_overlay.js:25 W ad_message why=no_table (no such table: ad_message) :: INSERT OR IGNORE INTO ad_message ("ad_message_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedby", "value", "
+§CODE_DICT_UNKNOWN erp/ad_message_overlay.js:26 W ad_message why=no_table (no such table: ad_message) :: INSERT OR IGNORE INTO ad_message ("ad_message_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedby", "value", "
+§CODE_DICT_UNKNOWN erp/ad_message_overlay.js:27 W ad_message why=no_table (no such table: ad_message) :: INSERT OR IGNORE INTO ad_message ("ad_message_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedby", "value", "
+§CODE_DICT_UNKNOWN erp/ad_message_overlay.js:28 W ad_message why=no_table (no such table: ad_message) :: INSERT OR IGNORE INTO ad_message ("ad_message_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedby", "value", "
+§CODE_DICT_UNKNOWN erp/ad_message_overlay.js:29 W ad_message why=no_table (no such table: ad_message) :: INSERT OR IGNORE INTO ad_message ("ad_message_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedby", "value", "
+§CODE_DICT_UNKNOWN erp/ad_message_overlay.js:30 W ad_message why=no_table (no such table: ad_message) :: INSERT OR IGNORE INTO ad_message ("ad_message_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedby", "value", "
+§CODE_DICT_UNKNOWN erp/ad_message_overlay.js:31 W ad_message why=no_table (no such table: ad_message) :: INSERT OR IGNORE INTO ad_message ("ad_message_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedby", "value", "
+§CODE_DICT_UNKNOWN erp/ad_message_overlay.js:37 R ad_message why=no_table (no such table: ad_message) :: SELECT 1 FROM ad_message WHERE ad_message_uu = '${}' OR ad_message_id = ${} LIMIT 1
+§CODE_DICT_DYNAMIC erp/ad_modelval.js:136 R ${} why=- :: SELECT ${} FROM ${} WHERE ${}${} ORDER BY ${}
+§CODE_DICT_DYNAMIC erp/ad_modelval.js:252 R ${} why=- :: SELECT 1 AS x FROM ${} WHERE ${}_id=?
+§CODE_DICT_UNKNOWN erp/ad_modelval.js:639 R ad_sysconfig why=no_table (no such table: ad_sysconfig) :: SELECT value FROM ad_sysconfig WHERE name=? AND ad_client_id IN (0,?) ORDER BY ad_client_id DESC
+§CODE_DICT_DYNAMIC erp/ad_parser.js:128 R ${} why=- :: SELECT COUNT(*) FROM ${}
+§CODE_DICT_UNKNOWN erp/ad_parser.js:284 R (none) why=no_column :: SELECT f.AD_Field_ID, f.Name, f.Description, f.Help, f.EntityType, f.SeqNo, f.IsDisplayed, f.DisplayLogic, f.IsMandatory, f.IsReadOnly, f.DefaultValue
+§CODE_DICT_UNKNOWN erp/ad_process.js:492 R c_conversion_rate why=syntax (near "?": syntax error) :: SELECT cr.multiplyrate FROM c_conversion_rate cr JOIN c_conversiontype ct ON ct.c_conversiontype_id=cr.c_conversiontype_id AND ct.isdefault='Y' WHERE 
+§CODE_DICT_UNKNOWN erp/ad_process.js:492 R c_conversiontype why=syntax (near "?": syntax error) :: SELECT cr.multiplyrate FROM c_conversion_rate cr JOIN c_conversiontype ct ON ct.c_conversiontype_id=cr.c_conversiontype_id AND ct.isdefault='Y' WHERE 
+§CODE_DICT_UNKNOWN erp/ad_process.js:641 R pa_hierarchy why=no_table (no such table: pa_hierarchy) :: SELECT ${} AS t FROM pa_hierarchy WHERE pa_hierarchy_id=${}
+§CODE_DICT_DYNAMIC erp/ad_process.js:647 R ${} why=- :: SELECT node_id, parent_id FROM ${} WHERE ad_tree_id=${}
+§CODE_DICT_DYNAMIC erp/ad_process.js:648 R ${} why=- :: SELECT ${}_id AS id, issummary FROM ${} WHERE issummary='Y'
+§CODE_DICT_UNKNOWN erp/ad_process.js:700 R ad_message why=no_table (no such table: ad_message) :: SELECT msgtext FROM ad_message WHERE value='opening.balance'
+§CODE_DICT_UNKNOWN erp/ad_process.js:702 R fact_acct why=syntax (near "?": syntax error) :: SELECT account_id, ${}, SUM(amtacctdr) AS dr, SUM(amtacctcr) AS cr, SUM(qty) AS qty FROM fact_acct WHERE ${} GROUP BY account_id${}
+§CODE_DICT_UNKNOWN erp/ad_process.js:713 R fact_acct why=no_column (no such column: dateacct) :: SELECT * FROM fact_acct WHERE ${} AND substr(dateacct,1,10) >= ${} AND substr(dateacct,1,10) <= ${}
+§CODE_DICT_UNKNOWN erp/ad_process.js:956 R ad_process why=no_table (no such table: ad_wf_node) :: SELECT DISTINCT p.ad_process_id, p.value, p.classname, p.isreport FROM ad_process p JOIN ad_wf_node n ON n.ad_process_id=p.ad_process_id AND n.isactiv
+§CODE_DICT_UNKNOWN erp/ad_process.js:956 R ad_wf_node why=no_table (no such table: ad_wf_node) :: SELECT DISTINCT p.ad_process_id, p.value, p.classname, p.isreport FROM ad_process p JOIN ad_wf_node n ON n.ad_process_id=p.ad_process_id AND n.isactiv
+§CODE_DICT_DYNAMIC erp/ad_process.js:1092 R ${}${} why=- :: SELECT * FROM ${}${}
+§CODE_DICT_DYNAMIC erp/ad_process.js:1134 R ${}${}${} why=- :: SELECT ${}.${} AS __k, ${} FROM ${}${}${}
+§CODE_DICT_DYNAMIC erp/ad_process.js:1139 R ${}${}${} why=- :: SELECT ${}.${} AS __k FROM ${}${}${}
+§CODE_DICT_UNKNOWN erp/ad_search_definitions.js:2 R c_bpartner why=syntax (unrecognized token: "@") :: SELECT b.C_BPartner_ID FROM C_BPartner b INNER JOIN AD_User u ON (b.C_BPartner_ID = u.C_BPartner_ID) WHERE (UPPER(b.name) LIKE UPPER(?) OR UPPER(u.nam
+§CODE_DICT_UNKNOWN erp/ad_search_definitions.js:2 R ad_user why=syntax (unrecognized token: "@") :: SELECT b.C_BPartner_ID FROM C_BPartner b INNER JOIN AD_User u ON (b.C_BPartner_ID = u.C_BPartner_ID) WHERE (UPPER(b.name) LIKE UPPER(?) OR UPPER(u.nam
+§CODE_DICT_DYNAMIC erp/ad_search_overlay.js:16 DDL ${} why=- :: CREATE TABLE IF NOT EXISTS ${} (${}${})
+§CODE_DICT_DYNAMIC erp/ad_search_overlay.js:17 R ${} why=- :: SELECT count(*) FROM ${}
+§CODE_DICT_DYNAMIC erp/ad_search_overlay.js:18 W ${} why=- :: INSERT OR IGNORE INTO ${} (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/ad_search_overlay.js:19 R ${} why=- :: SELECT count(*) FROM ${}
+§CODE_DICT_DYNAMIC erp/ad_site_task_overlay.js:51 R ${} why=- :: SELECT 1 FROM "${}" WHERE "${}" = '${}' OR "${}" = ${} LIMIT 1
+§CODE_DICT_UNKNOWN erp/ad_statusline.js:62 R ad_statusline why=no_table (no such table: ad_statusline) :: SELECT sl.sqlstatement, m.msgtext FROM ad_statusline sl JOIN ad_message m ON m.ad_message_id=sl.ad_message_id WHERE sl.ad_statusline_id=${}
+§CODE_DICT_UNKNOWN erp/ad_statusline.js:62 R ad_message why=no_table (no such table: ad_statusline) :: SELECT sl.sqlstatement, m.msgtext FROM ad_statusline sl JOIN ad_message m ON m.ad_message_id=sl.ad_message_id WHERE sl.ad_statusline_id=${}
+§CODE_DICT_DYNAMIC erp/ad_tables_overlay.js:30 DDL ${} why=- :: CREATE TABLE IF NOT EXISTS "${}" (${})
+§CODE_DICT_DYNAMIC erp/ad_toolbar.js:77 R ${} why=- :: SELECT Processed AS processed, COUNT(*) AS n FROM ${} WHERE ${} GROUP BY Processed ORDER BY Processed DESC
+§CODE_DICT_DYNAMIC erp/ad_ui.js:418 R ${} why=- :: SELECT COUNT(*) FROM [${}]
+§CODE_DICT_DYNAMIC erp/ad_valrule.js:113 R ${} why=- :: SELECT COUNT(*) AS n FROM ${} WHERE ${}
+§CODE_DICT_DYNAMIC erp/ad_valrule.js:118 R ${} why=- :: SELECT 1 AS m FROM ${} WHERE ${}=? AND (${})
+§CODE_DICT_DYNAMIC erp/ad_views_overlay.js:19 R ${} why=- :: SELECT * FROM ${} LIMIT 0
+§CODE_DICT_DYNAMIC erp/ad_views_overlay.js:20 DDL ${} why=- :: DROP VIEW IF EXISTS ${}
+§CODE_DICT_UNKNOWN erp/ad_workflow.js:23 R ad_workflow why=no_table (no such table: ad_workflow) :: SELECT ad_workflow_id,name,ad_wf_node_id,ad_table_id FROM ad_workflow WHERE ad_workflow_id=?
+§CODE_DICT_UNKNOWN erp/ad_workflow.js:28 R ad_wf_node why=no_table (no such table: ad_wf_node) :: SELECT ad_wf_node_id,name,action,docaction FROM ad_wf_node WHERE ad_wf_node_id=?
+§CODE_DICT_DYNAMIC erp/ad_workflow.js:180 R ${} why=- :: SELECT COALESCE(MAX(${}_id),0)+1 AS n FROM ${}
+§CODE_DICT_UNKNOWN erp/ad_workflow.js:185 R ad_wf_responsible why=no_table (no such table: ad_wf_responsible) :: SELECT * FROM ad_wf_responsible WHERE ad_wf_responsible_id=?
+§CODE_DICT_DYNAMIC erp/ad_workflow.js:214 R ${} why=- :: SELECT docstatus AS DocStatus, docaction AS DocAction FROM ${} WHERE ${}_id=?
+§CODE_DICT_UNKNOWN erp/ad_workflow.js:243 R ad_wf_node why=no_table (no such table: ad_wf_node) :: SELECT splitelement FROM ad_wf_node WHERE ad_wf_node_id=?
+§CODE_DICT_UNKNOWN erp/ad_workflow.js:247 R ad_wf_node why=no_table (no such table: ad_wf_node) :: SELECT joinelement FROM ad_wf_node WHERE ad_wf_node_id=?
+§CODE_DICT_UNKNOWN erp/ad_workflow.js:258 R ad_wf_node why=no_table (no such table: ad_wf_node) :: SELECT ad_wf_responsible_id FROM ad_wf_node WHERE ad_wf_node_id=?
+§CODE_DICT_UNKNOWN erp/ad_workflow.js:273 R ad_wf_node why=no_table (no such table: ad_wf_node) :: SELECT action, waittime FROM ad_wf_node WHERE ad_wf_node_id=?
+§CODE_DICT_UNKNOWN erp/ad_workflow.js:309 R ad_workflow why=no_table (no such table: ad_workflow) :: SELECT ad_workflow_id, ad_wf_node_id, ad_table_id, ad_wf_responsible_id, priority FROM ad_workflow WHERE ad_workflow_id=?
+§CODE_DICT_DYNAMIC erp/ad_workflow.js:312 R ${} why=- :: SELECT * FROM ${} WHERE ${}_id=?
+§CODE_DICT_UNKNOWN erp/ad_workflow.js:315 R ad_wf_responsible why=no_table (no such table: ad_wf_responsible) :: SELECT ad_wf_responsible_id AS id FROM ad_wf_responsible WHERE responsibletype='H' AND COALESCE(ad_user_id,0)=0 ORDER BY ad_client_id DESC
+§CODE_DICT_UNKNOWN erp/ad_workflow.js:348 R ad_workflow why=no_table (no such table: ad_workflow) :: SELECT COUNT(*) AS n FROM ad_workflow
+§CODE_DICT_UNKNOWN erp/ad_workflow.js:349 R ad_wf_node why=no_table (no such table: ad_wf_node) :: SELECT COUNT(*) AS n FROM ad_wf_node
+§CODE_DICT_DYNAMIC erp/bim_orders_overlay.js:50 R ${} why=- :: SELECT * FROM "${}" WHERE "${}" >= ${}
+§CODE_DICT_DYNAMIC erp/bim_orders_overlay.js:58 W ${} why=- :: DELETE FROM "${}" WHERE "${}" = ?
+§CODE_DICT_DYNAMIC erp/bim_orders_overlay.js:59 W ${} why=- :: INSERT INTO "${}" ("${}") VALUES (${})
+§CODE_DICT_DYNAMIC erp/bim_orders_overlay.js:72 R ${} why=- :: SELECT tbl, id, pushed, synced FROM ${}
+§CODE_DICT_DYNAMIC erp/bim_orders_overlay.js:78 W ${} why=- :: DELETE FROM "${}" WHERE "${}" = ?
+§CODE_DICT_DYNAMIC erp/bim_orders_overlay.js:79 W ${} why=- :: INSERT INTO "${}" ("${}") VALUES (${})
+§CODE_DICT_DYNAMIC erp/bim_orders_overlay.js:85 R ${} why=- :: SELECT * FROM "${}" WHERE "${}" = ${}
+§CODE_DICT_DYNAMIC erp/bim_orders_overlay.js:99 R ${} why=- :: SELECT * FROM ${} WHERE ${} = ${}
+§CODE_DICT_DYNAMIC erp/bim_orders_overlay.js:106 DDL ${} why=- :: CREATE TABLE IF NOT EXISTS ${} (tbl TEXT, id INTEGER, pushed TEXT, synced TEXT, PRIMARY KEY (tbl, id))
+§CODE_DICT_DYNAMIC erp/bim_orders_overlay.js:119 R ${} why=- :: SELECT pushed FROM ${} WHERE tbl='${}' AND id=${}
+§CODE_DICT_DYNAMIC erp/bim_orders_overlay.js:123 W ${} why=- :: INSERT OR REPLACE INTO ${} (tbl, id, pushed, synced) VALUES (?,?,?,?)
+§CODE_DICT_DYNAMIC erp/bim_orders_overlay.js:124 W ${} why=- :: DELETE FROM "${}" WHERE "${}" = ${}
+§CODE_DICT_DYNAMIC erp/bim_orders_overlay.js:128 W ${} why=- :: UPDATE "${}" SET ${} WHERE "${}" = ${}
+§CODE_DICT_DYNAMIC erp/bim_orders_overlay.js:129 W ${} why=- :: INSERT INTO "${}" ("${}") VALUES (${})
+§CODE_DICT_DYNAMIC erp/bim_orders_overlay.js:130 W ${} why=- :: INSERT OR REPLACE INTO ${} (tbl, id, pushed, synced) VALUES (?,?,?,?)
+§CODE_DICT_UNKNOWN erp/branch_admin.js:131 R pos_sodaref why=no_table (no such table: pos_sodaref) :: SELECT * FROM pos_sodaref WHERE ad_org_id=${} ORDER BY seq, ABS(pos_sodaref_id)
+§CODE_DICT_UNKNOWN erp/branch_admin.js:132 R m_movementconfirm why=no_table (no such table: m_movementconfirm) :: SELECT c.m_movementconfirm_id AS id, c.m_movementconfirm_uu AS uu, c.documentno AS documentno, c.m_movement_id AS mid, m.documentno AS mdoc FROM m_mov
+§CODE_DICT_UNKNOWN erp/branch_admin.js:132 R m_movement why=no_table (no such table: m_movementconfirm) :: SELECT c.m_movementconfirm_id AS id, c.m_movementconfirm_uu AS uu, c.documentno AS documentno, c.m_movement_id AS mid, m.documentno AS mdoc FROM m_mov
+§CODE_DICT_UNKNOWN erp/branch_admin.js:160 R m_movementlineconfirm why=no_table (no such table: m_movementlineconfirm) :: SELECT confirmedqty, scrappedqty, differenceqty, processed FROM m_movementlineconfirm WHERE m_movementlineconfirm_uu=${}
+§CODE_DICT_UNKNOWN erp/branch_admin.js:162 R m_movementconfirm why=no_table (no such table: m_movementconfirm) :: SELECT docstatus, isapproved, processed FROM m_movementconfirm WHERE m_movementconfirm_uu=${}
+§CODE_DICT_UNKNOWN erp/branch_admin.js:168 R m_movementlineconfirm why=no_table (no such table: m_movementlineconfirm) :: SELECT m_movementlineconfirm_uu AS lcuu, m_movementline_id AS mlid, targetqty AS t FROM m_movementlineconfirm WHERE m_movementconfirm_id=${}
+§CODE_DICT_DYNAMIC erp/branch_floors.js:15 R ${} why=- :: SELECT * FROM ${} ORDER BY ABS(${}_id)
+§CODE_DICT_UNKNOWN erp/callouts/CalloutBankStatement.js:48 R c_payment_v why=no_table (no such table: C_Payment_v) :: SELECT PayAmt FROM C_Payment_v WHERE C_Payment_ID=?
+§CODE_DICT_UNKNOWN erp/callouts/CalloutBankStatement.js:71 R c_depositbatch why=no_table (no such table: C_DepositBatch) :: SELECT DepositAmt FROM C_DepositBatch WHERE C_DepositBatch_ID=?
+§CODE_DICT_UNKNOWN erp/callouts/CalloutInvoiceBatch.js:89 R c_invoicebatchline why=no_table (no such table: C_InvoiceBatchLine) :: SELECT COALESCE(MAX(C_InvoiceBatchLine_ID),0) FROM C_InvoiceBatchLine WHERE C_InvoiceBatch_ID=?
+§CODE_DICT_UNKNOWN erp/callouts/CalloutPaySelection.js:40 R c_invoice_v why=no_column (no such column: i.C_PaymentTerm_ID) :: SELECT currencyConvertInvoice(i.C_Invoice_ID, ba.C_Currency_ID, invoiceOpen(i.C_Invoice_ID, 0), i.DateInvoiced), currencyConvert(paymentTermDiscount(i
+§CODE_DICT_UNKNOWN erp/callouts/CalloutPaySelection.js:40 R c_bankaccount why=no_column (no such column: i.C_PaymentTerm_ID) :: SELECT currencyConvertInvoice(i.C_Invoice_ID, ba.C_Currency_ID, invoiceOpen(i.C_Invoice_ID, 0), i.DateInvoiced), currencyConvert(paymentTermDiscount(i
+§CODE_DICT_UNKNOWN erp/callouts/InOutFreightCostRule.js:11 R c_bp_shippingacct why=no_table (no such table: C_BP_ShippingAcct) :: SELECT sa.ShipperAccount FROM C_BP_ShippingAcct sa WHERE sa.M_ShippingProcessor_ID IN (SELECT DISTINCT M_ShippingProcessor_ID FROM M_Shipper WHERE M_S
+§CODE_DICT_UNKNOWN erp/callouts/InOutFreightCostRule.js:11 R m_shipper why=no_table (no such table: C_BP_ShippingAcct) :: SELECT sa.ShipperAccount FROM C_BP_ShippingAcct sa WHERE sa.M_ShippingProcessor_ID IN (SELECT DISTINCT M_ShippingProcessor_ID FROM M_Shipper WHERE M_S
+§CODE_DICT_UNKNOWN erp/callouts/currency.js:56 R c_conversiontype why=no_table (no such table: C_ConversionType) :: SELECT C_ConversionType_ID FROM C_ConversionType WHERE IsActive='Y' AND AD_Client_ID IN (0,?) ORDER BY IsDefault DESC, AD_Client_ID DESC
+§CODE_DICT_UNKNOWN erp/callouts/pricing.js:155 R m_productpricevendorbreak why=no_table (no such table: M_ProductPriceVendorBreak) :: SELECT COUNT(M_Product_ID) FROM M_ProductPriceVendorBreak WHERE IsActive='Y' AND M_Product_ID=? AND (C_BPartner_ID=? OR C_BPartner_ID IS NULL)
+§CODE_DICT_UNKNOWN erp/callouts/sqlfn.js:32 R m_product_bom why=no_table (no such table: M_Product_BOM) :: SELECT b.M_ProductBOM_ID AS id, b.BOMQty AS qty FROM M_Product_BOM b, M_Product p WHERE b.M_ProductBOM_ID=p.M_Product_ID AND b.M_Product_ID=? AND b.M_
+§CODE_DICT_UNKNOWN erp/callouts/sqlfn.js:32 R m_product why=no_table (no such table: M_Product_BOM) :: SELECT b.M_ProductBOM_ID AS id, b.BOMQty AS qty FROM M_Product_BOM b, M_Product p WHERE b.M_ProductBOM_ID=p.M_Product_ID AND b.M_Product_ID=? AND b.M_
+§CODE_DICT_UNKNOWN erp/callouts/sqlfn.js:50 R c_conversiontype why=no_table (no such table: C_ConversionType) :: SELECT C_ConversionType_ID AS c FROM C_ConversionType WHERE IsActive='Y' AND IsDefault='Y' AND AD_Client_ID IN (0,?) ORDER BY AD_Client_ID DESC LIMIT 
+§CODE_DICT_UNKNOWN erp/callouts/sqlfn.js:151 R ad_client why=no_table (no such table: AD_Language) :: SELECT COALESCE(MAX(co.C_Country_ID), 100) AS c FROM AD_Client cl JOIN AD_Language l ON cl.AD_Language = l.AD_Language JOIN C_Country co ON l.CountryC
+§CODE_DICT_UNKNOWN erp/callouts/sqlfn.js:151 R ad_language why=no_table (no such table: AD_Language) :: SELECT COALESCE(MAX(co.C_Country_ID), 100) AS c FROM AD_Client cl JOIN AD_Language l ON cl.AD_Language = l.AD_Language JOIN C_Country co ON l.CountryC
+§CODE_DICT_UNKNOWN erp/callouts/sqlfn.js:151 R c_country why=no_table (no such table: AD_Language) :: SELECT COALESCE(MAX(co.C_Country_ID), 100) AS c FROM AD_Client cl JOIN AD_Language l ON cl.AD_Language = l.AD_Language JOIN C_Country co ON l.CountryC
+§CODE_DICT_UNKNOWN erp/callouts/sqlfn.js:260 R ad_sysconfig why=no_table (no such table: AD_SysConfig) :: SELECT Value AS v FROM AD_SysConfig WHERE Name='PAYSELECTION_CUSTOM_INVOICEWRITEOFF_FUNCTION' AND AD_Client_ID IN (0,?) AND AD_Org_ID IN (0,0) AND IsA
+§CODE_DICT_UNKNOWN erp/callouts/sqlfn.js:298 R ad_sysconfig why=no_table (no such table: AD_SysConfig) :: SELECT Value AS v FROM AD_SysConfig WHERE Name=? AND AD_Client_ID IN (0, ?) AND AD_Org_ID IN (0, ?) AND IsActive='Y' ORDER BY AD_Client_ID DESC, AD_Or
+§CODE_DICT_UNKNOWN erp/callouts/sqlfn.js:351 R m_productionline why=syntax (near "?": syntax error) :: SELECT COALESCE(SUM(MovementQty), 0) AS v FROM M_ProductionLine p WHERE M_Product_ID=? AND MovementQty ${} AND p.Processed = 'N' AND EXISTS (SELECT * 
+§CODE_DICT_UNKNOWN erp/callouts/sqlfn.js:351 R m_locator why=syntax (near "?": syntax error) :: SELECT COALESCE(SUM(MovementQty), 0) AS v FROM M_ProductionLine p WHERE M_Product_ID=? AND MovementQty ${} AND p.Processed = 'N' AND EXISTS (SELECT * 
+§CODE_DICT_DYNAMIC erp/callouts/sqlfn.js:386 R ${} why=- :: SELECT ${} AS id FROM ${} WHERE lower(${})=lower(?)
+§CODE_DICT_UNKNOWN erp/callouts/sqlfn.js:405 R c_invoice why=no_table (no such table: C_1099Box) :: SELECT SUM((COALESCE(il.LineNetAmt, 0) + COALESCE(il.TaxAmt, 0)) * (CASE WHEN dt.DocBaseType='API' THEN 1 WHEN dt.DocBaseType='APC' THEN -1 ELSE 0 END
+§CODE_DICT_UNKNOWN erp/callouts/sqlfn.js:405 R c_invoiceline why=no_table (no such table: C_1099Box) :: SELECT SUM((COALESCE(il.LineNetAmt, 0) + COALESCE(il.TaxAmt, 0)) * (CASE WHEN dt.DocBaseType='API' THEN 1 WHEN dt.DocBaseType='APC' THEN -1 ELSE 0 END
+§CODE_DICT_UNKNOWN erp/callouts/sqlfn.js:405 R c_1099box why=no_table (no such table: C_1099Box) :: SELECT SUM((COALESCE(il.LineNetAmt, 0) + COALESCE(il.TaxAmt, 0)) * (CASE WHEN dt.DocBaseType='API' THEN 1 WHEN dt.DocBaseType='APC' THEN -1 ELSE 0 END
+§CODE_DICT_UNKNOWN erp/callouts/sqlfn.js:405 R c_doctype why=no_table (no such table: C_1099Box) :: SELECT SUM((COALESCE(il.LineNetAmt, 0) + COALESCE(il.TaxAmt, 0)) * (CASE WHEN dt.DocBaseType='API' THEN 1 WHEN dt.DocBaseType='APC' THEN -1 ELSE 0 END
+§CODE_DICT_UNKNOWN erp/callouts/sqlfn.js:510 R m_product_bom why=no_table (no such table: M_Product_BOM) :: SELECT b.M_ProductBOM_ID AS id, b.BOMQty AS qty, p.IsBOM AS isbom, p.IsStocked AS st, p.ProductType AS pt, p.IsVerified AS ver FROM M_Product_BOM b, M
+§CODE_DICT_UNKNOWN erp/callouts/sqlfn.js:510 R m_product why=no_table (no such table: M_Product_BOM) :: SELECT b.M_ProductBOM_ID AS id, b.BOMQty AS qty, p.IsBOM AS isbom, p.IsStocked AS st, p.ProductType AS pt, p.IsVerified AS ver FROM M_Product_BOM b, M
+§CODE_DICT_UNKNOWN erp/callouts/sqlfn.js:582 R dd_order why=no_table (no such table: DD_Order) :: SELECT DocumentNo AS v FROM DD_Order WHERE DD_Order_ID=?
+§CODE_DICT_UNKNOWN erp/callouts/support_stock.js:168 R m_costhistory why=syntax (near "?": syntax error) :: SELECT c.* FROM M_CostHistory c JOIN M_CostDetail cd ON (cd.M_CostDetail_ID = c.M_CostDetail_ID AND cd.Processed='Y') LEFT JOIN M_CostDetail refcd ON 
+§CODE_DICT_UNKNOWN erp/callouts/support_stock.js:168 R m_costdetail why=syntax (near "?": syntax error) :: SELECT c.* FROM M_CostHistory c JOIN M_CostDetail cd ON (cd.M_CostDetail_ID = c.M_CostDetail_ID AND cd.Processed='Y') LEFT JOIN M_CostDetail refcd ON 
+§CODE_DICT_UNKNOWN erp/callouts/support_stock.js:168 R m_costelement why=syntax (near "?": syntax error) :: SELECT c.* FROM M_CostHistory c JOIN M_CostDetail cd ON (cd.M_CostDetail_ID = c.M_CostDetail_ID AND cd.Processed='Y') LEFT JOIN M_CostDetail refcd ON 
+§CODE_DICT_UNKNOWN erp/callouts/support_stock.js:173 R (none) why=syntax :: SELECT * FROM (${} AND c.DateAcct<=? ORDER BY c.M_CostHistory_ID DESC LIMIT 1) UNION ALL SELECT * FROM (${}ORDER BY c.DateAcct ASC, CASE WHEN COALESCE
+§CODE_DICT_UNKNOWN erp/callouts/tax.js:59 R c_countrygroupcountry why=no_table (no such table: c_countrygroupcountry) :: SELECT Count(*) FROM c_countrygroupcountry WHERE c_country_id = ? AND c_countrygroup_id = ? AND isactive = 'Y'
+§CODE_DICT_UNKNOWN erp/callouts/views.js:36 DDL c_invoice_v why=syntax (near "?": syntax error) :: CREATE TEMP VIEW IF NOT EXISTS c_invoice_v AS ${}
+§CODE_DICT_UNKNOWN erp/callouts/views.js:42 DDL c_invoice_v why=syntax (near "?": syntax error) :: CREATE TEMP VIEW IF NOT EXISTS c_invoice_v AS ${} UNION ${}
+§CODE_DICT_UNKNOWN erp/callouts/views.js:54 R c_invoice_v why=no_column (no such column: duedate) :: SELECT duedate FROM c_invoice_v LIMIT 1
+§CODE_DICT_UNKNOWN erp/crud_core.js:444 R (none) why=syntax :: SELECT id, op_type, parameters, timestamp, op_uuid${}
+§CODE_DICT_UNKNOWN erp/crud_core.js:444 R (none) why=syntax :: SELECT id, op_type, parameters, timestamp${}
+§CODE_DICT_DYNAMIC erp/crud_overlay.js:957 R ${} why=- :: SELECT currentnext FROM ${} WHERE ${}_id=?
+§CODE_DICT_DYNAMIC erp/crud_overlay.js:1147 R ${} why=- :: SELECT ${},${} FROM ${} WHERE ${}=${}
+§CODE_DICT_DYNAMIC erp/crud_overlay.js:1190 R ${} why=- :: SELECT COUNT(*) FROM ${}
+§CODE_DICT_DYNAMIC erp/crud_overlay.js:1215 R ${}${} why=- :: SELECT ${},${} FROM ${}${} ORDER BY ${} LIMIT 200
+§CODE_DICT_DYNAMIC erp/crud_overlay.js:1218 R ${} why=- :: SELECT ${},${} FROM ${} ORDER BY ${} LIMIT 200
+§CODE_DICT_DYNAMIC erp/crud_overlay.js:1228 R ${} why=- :: SELECT ${} FROM ${} WHERE (${})${}
+§CODE_DICT_DYNAMIC erp/crud_overlay.js:1235 R ${}${} why=- :: SELECT ${} FROM ${}${}
+§CODE_DICT_DYNAMIC erp/crud_overlay.js:1254 R ${} why=- :: SELECT ${},${} FROM ${} WHERE ${}=${}
+§CODE_DICT_DYNAMIC erp/crud_overlay.js:1314 R ${} why=- :: SELECT * FROM ${}
+§CODE_DICT_DYNAMIC erp/crud_overlay.js:1329 DDL ${} why=- :: DROP TABLE IF EXISTS ${}
+§CODE_DICT_DYNAMIC erp/crud_overlay.js:1330 DDL ${} why=- :: CREATE TEMP TABLE ${} (${})
+§CODE_DICT_DYNAMIC erp/crud_overlay.js:1332 W ${} why=- :: INSERT INTO ${} (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/crud_overlay.js:1367 DDL ${} why=- :: DROP TABLE IF EXISTS ${}
+§CODE_DICT_DYNAMIC erp/crud_overlay.js:2770 R ${} why=- :: SELECT * FROM ${} WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/crud_overlay.js:2906 R ${} why=- :: SELECT * FROM ${} WHERE ${}=${} LIMIT 1
+§CODE_DICT_DYNAMIC erp/crud_overlay.js:2906 R ${} why=- :: SELECT * FROM ${} ORDER BY ${} LIMIT 1
+§CODE_DICT_DYNAMIC erp/ctx_help.js:46 R ${} why=- :: SELECT t.ad_ctxhelp_id AS h FROM ${} t, ad_ctxhelp h WHERE t.ad_ctxhelp_id=h.ad_ctxhelp_id AND t.isactive='Y' AND h.isactive='Y' AND h.ad_client_id IN
+§CODE_DICT_DYNAMIC erp/ctx_help.js:46 R ad_ctxhelp why=- :: SELECT t.ad_ctxhelp_id AS h FROM ${} t, ad_ctxhelp h WHERE t.ad_ctxhelp_id=h.ad_ctxhelp_id AND t.isactive='Y' AND h.isactive='Y' AND h.ad_client_id IN
+§CODE_DICT_DYNAMIC erp/doc_peek.js:74 R ${} why=- :: SELECT * FROM ${} WHERE ${}=?
+§CODE_DICT_UNKNOWN erp/doc_poster.js:55 R ad_sysconfig why=syntax (near "?": syntax error) :: SELECT value FROM ad_sysconfig WHERE name=? AND ad_client_id IN (0,?)${}${} ORDER BY ad_client_id DESC${}
+§CODE_DICT_DYNAMIC erp/doc_poster.js:146 R ${} why=- :: SELECT * FROM ${} WHERE m_product_id=? AND c_acctschema_id=? AND m_costtype_id=? AND m_costelement_id=? AND COALESCE(m_attributesetinstance_id,0)=0 AN
+§CODE_DICT_DYNAMIC erp/doc_poster.js:148 R ${} why=- :: SELECT * FROM ${} WHERE m_product_id=? AND c_acctschema_id=? AND m_costtype_id=? AND m_costelement_id=? AND COALESCE(m_attributesetinstance_id,0)=0 OR
+§CODE_DICT_DYNAMIC erp/doc_poster.js:173 W ${} why=- :: INSERT INTO ${}(${}) VALUES(${})
+§CODE_DICT_DYNAMIC erp/doc_poster.js:175 R ${} why=- :: SELECT COALESCE(MAX(${}),0) AS m FROM ${}
+§CODE_DICT_DYNAMIC erp/doc_poster.js:205 R c_acctschema${} why=- :: SELECT c_acctschema_id AS id, backdateday AS bd FROM c_acctschema${}
+§CODE_DICT_UNKNOWN erp/doc_poster.js:517 R a_asset_acct why=no_table (no such table: a_asset_acct) :: SELECT * FROM a_asset_acct WHERE a_asset_id=? AND c_acctschema_id=? AND postingtype='A' AND (validfrom IS NULL OR validfrom='' OR validfrom<=?) ORDER 
+§CODE_DICT_UNKNOWN erp/doc_poster.js:529 R c_conversion_rate why=no_table (no such table: c_conversiontype) :: SELECT cr.multiplyrate AS rate FROM c_conversion_rate cr JOIN c_conversiontype ct ON ct.c_conversiontype_id=cr.c_conversiontype_id AND ct.isdefault='Y
+§CODE_DICT_UNKNOWN erp/doc_poster.js:529 R c_conversiontype why=no_table (no such table: c_conversiontype) :: SELECT cr.multiplyrate AS rate FROM c_conversion_rate cr JOIN c_conversiontype ct ON ct.c_conversiontype_id=cr.c_conversiontype_id AND ct.isdefault='Y
+§CODE_DICT_UNKNOWN erp/doc_poster.js:553 R a_asset_addition why=no_table (no such table: a_asset_addition) :: SELECT * FROM a_asset_addition WHERE a_asset_addition_id=?
+§CODE_DICT_UNKNOWN erp/doc_poster.js:592 R a_depreciation_entry why=no_table (no such table: a_depreciation_entry) :: SELECT * FROM a_depreciation_entry WHERE a_depreciation_entry_id=?
+§CODE_DICT_UNKNOWN erp/doc_poster.js:596 R a_depreciation_exp why=no_table (no such table: a_depreciation_exp) :: SELECT * FROM a_depreciation_exp WHERE a_depreciation_entry_id=? AND c_acctschema_id=? ORDER BY a_depreciation_exp_id
+§CODE_DICT_UNKNOWN erp/doc_poster.js:610 R a_asset_reval why=no_table (no such table: a_asset_reval) :: SELECT * FROM a_asset_reval WHERE a_asset_reval_id=?
+§CODE_DICT_UNKNOWN erp/doc_poster.js:634 R a_asset_transfer why=no_table (no such table: a_asset_transfer) :: SELECT * FROM a_asset_transfer WHERE a_asset_transfer_id=?
+§CODE_DICT_UNKNOWN erp/doc_poster.js:637 R a_depreciation_workfile why=no_table (no such table: a_depreciation_workfile) :: SELECT * FROM a_depreciation_workfile WHERE a_asset_id=? AND postingtype='A' AND c_acctschema_id=?
+§CODE_DICT_UNKNOWN erp/doc_poster.js:661 R a_asset_disposed why=no_table (no such table: a_asset_disposed) :: SELECT * FROM a_asset_disposed WHERE a_asset_disposed_id=?
+§CODE_DICT_UNKNOWN erp/doc_poster.js:664 R a_asset_change why=no_table (no such table: a_asset_change) :: SELECT * FROM a_asset_change WHERE a_asset_id=? AND changetype='DIS' AND c_acctschema_id=? ORDER BY a_asset_change_id LIMIT 1
+§CODE_DICT_UNKNOWN erp/doc_poster.js:721 R c_cash why=no_table (no such table: c_cash) :: SELECT * FROM c_cash WHERE c_cash_id=?
+§CODE_DICT_UNKNOWN erp/doc_poster.js:801 R m_costdetail why=no_table (no such table: m_costdetail) :: SELECT COUNT(*) AS n FROM m_costdetail WHERE m_product_id=? AND processed='Y' AND amt=0.00 AND qty>0 AND (c_orderline_id<>0 OR c_invoiceline_id<>0)
+§CODE_DICT_DYNAMIC erp/doc_poster.js:847 R ${} why=- :: SELECT * FROM ${} WHERE ${}=?
+§CODE_DICT_UNKNOWN erp/einvoice/my/lhdn_facts_books.mjs:15 R lhdn_einvoice why=no_table (no such table: lhdn_einvoice) :: SELECT * FROM lhdn_einvoice WHERE lhdn_einvoice_id=?
+§CODE_DICT_UNKNOWN erp/einvoice/my/lhdn_facts_books.mjs:21 R lhdn_einvoicesource why=no_table (no such table: lhdn_einvoicesource) :: SELECT * FROM lhdn_einvoicesource WHERE lhdn_einvoice_id=? AND ad_table_id=? ORDER BY receiptno
+§CODE_DICT_UNKNOWN erp/einvoice/my/lhdn_facts_books.mjs:27 R c_invoicetax why=no_column (no such column: t.lhdn_taxtype) :: SELECT it.taxbaseamt, it.taxamt, t.name, t.rate, t.lhdn_taxtype, t.lhdn_taxexemption FROM c_invoicetax it JOIN c_tax t ON t.c_tax_id=it.c_tax_id WHERE
+§CODE_DICT_UNKNOWN erp/einvoice/my/lhdn_facts_books.mjs:27 R c_tax why=no_column (no such column: t.lhdn_taxtype) :: SELECT it.taxbaseamt, it.taxamt, t.name, t.rate, t.lhdn_taxtype, t.lhdn_taxexemption FROM c_invoicetax it JOIN c_tax t ON t.c_tax_id=it.c_tax_id WHERE
+§CODE_DICT_UNKNOWN erp/einvoice/my/lhdn_facts_books.mjs:35 R c_invoiceline why=no_column (no such column: p.lhdn_classification) :: SELECT l.*, p.name AS pname, p.lhdn_classification AS pcls, ch.name AS chname, t.name, t.rate, t.lhdn_taxtype, t.lhdn_taxexemption, u.x12de355 FROM c_
+§CODE_DICT_UNKNOWN erp/einvoice/my/lhdn_facts_books.mjs:35 R m_product why=no_column (no such column: p.lhdn_classification) :: SELECT l.*, p.name AS pname, p.lhdn_classification AS pcls, ch.name AS chname, t.name, t.rate, t.lhdn_taxtype, t.lhdn_taxexemption, u.x12de355 FROM c_
+§CODE_DICT_UNKNOWN erp/einvoice/my/lhdn_facts_books.mjs:35 R c_charge why=no_column (no such column: p.lhdn_classification) :: SELECT l.*, p.name AS pname, p.lhdn_classification AS pcls, ch.name AS chname, t.name, t.rate, t.lhdn_taxtype, t.lhdn_taxexemption, u.x12de355 FROM c_
+§CODE_DICT_UNKNOWN erp/einvoice/my/lhdn_facts_books.mjs:35 R c_tax why=no_column (no such column: p.lhdn_classification) :: SELECT l.*, p.name AS pname, p.lhdn_classification AS pcls, ch.name AS chname, t.name, t.rate, t.lhdn_taxtype, t.lhdn_taxexemption, u.x12de355 FROM c_
+§CODE_DICT_UNKNOWN erp/einvoice/my/lhdn_facts_books.mjs:35 R c_uom why=no_column (no such column: p.lhdn_classification) :: SELECT l.*, p.name AS pname, p.lhdn_classification AS pcls, ch.name AS chname, t.name, t.rate, t.lhdn_taxtype, t.lhdn_taxexemption, u.x12de355 FROM c_
+§CODE_DICT_UNKNOWN erp/einvoice/my/lhdn_file.mjs:21 R ad_sysconfig why=no_table (no such table: ad_sysconfig) :: SELECT value FROM ad_sysconfig WHERE name='LHDN_EINVOICE_RELAXATION' AND ad_client_id IN (0,?) AND COALESCE(ad_org_id,0) IN (0,?) AND COALESCE(isactiv
+§CODE_DICT_DYNAMIC erp/erp_kernel.js:71 R ${} why=- :: SELECT * FROM ${} ORDER BY id
+§CODE_DICT_DYNAMIC erp/erp_kernel.js:178 W ${} why=- :: INSERT OR REPLACE INTO ${} (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/erp_kernel.js:254 R ${} why=- :: SELECT * FROM ${}
+§CODE_DICT_DYNAMIC erp/erp_kernel.js:258 W ${} why=- :: DELETE FROM ${}
+§CODE_DICT_DYNAMIC erp/erp_kernel.js:261 W ${} why=- :: INSERT INTO ${} (${}) VALUES (${})
+§CODE_DICT_UNKNOWN erp/erp_pills.js:144 W m_inout why=column_count (table m_inout has 80 columns but 6 values were supplied) :: INSERT INTO m_inout VALUES (?,?,?,?,?,?)
+§CODE_DICT_UNKNOWN erp/erp_pills.js:145 W m_inoutline why=column_count (table m_inoutline has 42 columns but 5 values were supplied) :: INSERT INTO m_inoutline VALUES (?,?,?,?,?)
+§CODE_DICT_UNKNOWN erp/erp_pills.js:146 W m_inout why=column_count (table m_inout has 80 columns but 6 values were supplied) :: INSERT INTO m_inout VALUES (?,?,?,?,?,?)
+§CODE_DICT_UNKNOWN erp/erp_pills.js:147 W m_inout why=column_count (table m_inout has 80 columns but 6 values were supplied) :: INSERT INTO m_inout VALUES (?,?,?,?,?,?)
+§CODE_DICT_UNKNOWN erp/erp_pills.js:148 W m_inout why=column_count (table m_inout has 80 columns but 6 values were supplied) :: INSERT INTO m_inout VALUES (?,?,?,?,?,?)
+§CODE_DICT_UNKNOWN erp/erp_pills.js:149 W m_inoutline why=column_count (table m_inoutline has 42 columns but 5 values were supplied) :: INSERT INTO m_inoutline VALUES (?,?,?,?,?)
+§CODE_DICT_UNKNOWN erp/erp_replay.js:53 W documents why=no_column (table documents has no column named uuid) :: INSERT OR IGNORE INTO documents (uuid,doc_type,owner,status,amount) VALUES (?,?,?,?,?)
+§CODE_DICT_UNKNOWN erp/erp_replay.js:59 R documents why=no_column (no such column: owner) :: SELECT owner,status FROM documents WHERE uuid=?
+§CODE_DICT_UNKNOWN erp/erp_replay.js:65 W documents why=no_column (no such column: owner) :: UPDATE documents SET owner=? WHERE uuid=?
+§CODE_DICT_UNKNOWN erp/erp_replay.js:67 W documents why=no_column (no such column: status) :: UPDATE documents SET status=? WHERE uuid=?
+§CODE_DICT_UNKNOWN erp/erp_replay.js:69 W documents why=no_column (no such column: status) :: UPDATE documents SET status='allocated' WHERE uuid=?
+§CODE_DICT_UNKNOWN erp/erp_replay.js:76 R documents why=no_column (no such column: owner) :: SELECT owner FROM documents WHERE uuid=?
+§CODE_DICT_UNKNOWN erp/erp_replay.js:87 R documents why=no_column (no such column: owner) :: SELECT owner FROM documents WHERE uuid=?
+§CODE_DICT_UNKNOWN erp/erp_replay.js:99 R documents why=no_column (no such column: claimed_by) :: SELECT claimed_by FROM documents WHERE uuid=?
+§CODE_DICT_UNKNOWN erp/erp_replay.js:102 W documents why=no_column (no such column: claimed_by) :: UPDATE documents SET claimed_by=? WHERE uuid=?
+§CODE_DICT_UNKNOWN erp/erp_replay.js:120 R documents why=no_column (no such column: uuid) :: SELECT uuid,doc_type,owner,status,claimed_by,amount FROM documents ORDER BY uuid
+§CODE_DICT_DYNAMIC erp/erp_seam.js:65 R ${}${}${} why=- :: SELECT ${} FROM ${}${}${}
+§CODE_DICT_DYNAMIC erp/erp_seam.js:121 R ${} why=- :: SELECT ${} AS v FROM ${} WHERE ${} = ?
+§CODE_DICT_DYNAMIC erp/erp_search.js:139 R ${} why=- :: SELECT DocStatus FROM [${}] LIMIT 0
+§CODE_DICT_DYNAMIC erp/erp_search.js:143 R ${} why=- :: SELECT ${}, ${}, ${}${} FROM [${}] WHERE IsActive = 'Y'
+§CODE_DICT_UNKNOWN erp/erp_search.js:159 W erp_search why=no_table (no such table: erp_search) :: INSERT INTO erp_search (search_text, table_name, record_id, display_text, window_id, doc_status, client) VALUES (?, ?, ?, ?, ?, ?, ?)
+§CODE_DICT_UNKNOWN erp/erp_search.js:215 R erp_search why=no_table (no such table: erp_search) :: SELECT table_name, record_id, display_text, window_id, doc_status, rank, snippet(erp_search, 0, '<b>', '</b>', '...', 32) FROM erp_search WHERE search
+§CODE_DICT_DYNAMIC erp/erp_search.js:266 R ${} why=- :: SELECT * FROM [${}] WHERE ${} LIKE ?
+§CODE_DICT_UNKNOWN erp/erp_search.js:318 R erp_search why=no_table (no such table: erp_search) :: SELECT table_name, record_id, display_text, window_id, doc_status FROM erp_search WHERE search_text LIKE ?
+§CODE_DICT_UNKNOWN erp/erp_search.js:351 R kernel_ops why=no_column (no such column: entity_id) :: SELECT op_type, entity_id, user_tag, timestamp, json_extract(metadata, '$.table') as tbl, json_extract(metadata, '$.id') as rid FROM kernel_ops ORDER 
+§CODE_DICT_UNKNOWN erp/erp_search.js:432 W erp_search why=no_table (no such table: erp_search) :: DELETE FROM erp_search WHERE table_name = ? AND record_id = ?
+§CODE_DICT_DYNAMIC erp/erp_search.js:445 R ${} why=- :: SELECT ${}, ${} FROM [${}] WHERE ${} = ${} AND IsActive = 'Y'
+§CODE_DICT_UNKNOWN erp/erp_search.js:453 W erp_search why=no_table (no such table: erp_search) :: INSERT INTO erp_search (search_text, table_name, record_id, display_text, window_id, doc_status, client) VALUES (?, ?, ?, ?, ?, ?, ?)
+§CODE_DICT_UNKNOWN erp/erp_search.js:467 W erp_search why=no_table (no such table: erp_search) :: DELETE FROM erp_search WHERE table_name = ? AND record_id = ?
+§CODE_DICT_UNKNOWN erp/erp_search.js:480 R erp_search why=no_table (no such table: erp_search) :: SELECT table_name, COUNT(*) FROM erp_search GROUP BY table_name ORDER BY COUNT(*) DESC
+§CODE_DICT_DYNAMIC erp/erp_shard.js:53 R kernel_ops${} why=- :: SELECT ${} FROM kernel_ops${} ORDER BY id
+§CODE_DICT_DYNAMIC erp/erp_shard.js:96 R ${} why=- :: SELECT * FROM ${} ORDER BY id
+§CODE_DICT_DYNAMIC erp/genesis.js:483 DDL ${} why=- :: CREATE TABLE IF NOT EXISTS ${} (${})
+§CODE_DICT_DYNAMIC erp/genesis.js:489 W ${} why=- :: INSERT INTO ${} (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/genesis.js:630 W ${} why=- :: INSERT OR IGNORE INTO "${}" (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/genesis.js:658 R ${} why=- :: SELECT ${} AS id FROM ${} WHERE IsActive='Y'${}
+§CODE_DICT_DYNAMIC erp/genesis.js:664 W ${} why=- :: INSERT OR IGNORE INTO ${} (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/genesis.js:727 W ${} why=- :: INSERT OR IGNORE INTO "${}" (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/genesis.js:739 W ${} why=- :: INSERT INTO "${}" (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/goal_engine.js:70 R ${} why=- :: SELECT 1 AS x FROM ${} WHERE type IN ('table','view') AND lower(name)=?
+§CODE_DICT_UNKNOWN erp/goal_engine.js:73 R pa_goalrestriction why=no_table (no such table: pa_goalrestriction) :: SELECT goalrestrictiontype AS t, org_id AS o FROM pa_goalrestriction WHERE pa_goal_id=? AND isactive='Y'
+§CODE_DICT_UNKNOWN erp/goal_engine.js:102 R pa_measurecalc why=no_table (no such table: pa_measurecalc) :: SELECT * FROM pa_measurecalc WHERE pa_measurecalc_id=?
+§CODE_DICT_UNKNOWN erp/goal_engine.js:112 R pa_measurecalc why=no_table (no such table: pa_measurecalc) :: SELECT * FROM pa_measurecalc WHERE pa_measurecalc_id=?
+§CODE_DICT_UNKNOWN erp/goal_engine.js:116 R (none) why=syntax :: SELECT ${} ${} ${}
+§CODE_DICT_UNKNOWN erp/goal_engine.js:132 R pa_measurecalc why=no_table (no such table: pa_measurecalc) :: SELECT * FROM pa_measurecalc WHERE pa_measurecalc_id=?
+§CODE_DICT_UNKNOWN erp/goal_engine.js:180 R ad_sysconfig why=no_table (no such table: ad_sysconfig) :: SELECT value AS v FROM ad_sysconfig WHERE name='ZK_DASHBOARD_PERFORMANCE_REFRESH_INTERVAL' AND ad_client_id IN (0,?) AND isactive='Y' ORDER BY ad_clie
+§CODE_DICT_UNKNOWN erp/goal_engine.js:189 W pa_goal why=syntax (near "?": syntax error) :: UPDATE pa_goal SET ${} WHERE pa_goal_id=?
+§CODE_DICT_DYNAMIC erp/help_actions.js:34 R ${} why=- :: SELECT 1 AS x FROM ${} WHERE ${} = ${} LIMIT 1
+§CODE_DICT_DYNAMIC erp/help_actions.js:35 R ${} why=- :: SELECT ${} AS pk FROM ${} WHERE ${}${} = ${} LIMIT ${}${}
+§CODE_DICT_DYNAMIC erp/help_actions.js:38 R ${} why=- :: SELECT ${} AS pk, documentno AS docno FROM ${} WHERE ${}UPPER(documentno) LIKE UPPER('${}%') ESCAPE '\' LIMIT ${}${}
+§CODE_DICT_DYNAMIC erp/help_actions.js:41 R ${} why=- :: SELECT 1 AS x FROM ${} WHERE UPPER(documentno) LIKE UPPER('${}%') ESCAPE '\' LIMIT 1
+§CODE_DICT_UNKNOWN erp/idempiere_agent/migrate_agent.js:93 R ad_pinstance why=syntax (near "?": syntax error) :: SELECT k.ad_pinstance_id FROM (SELECT p.ad_pinstance_id, p.name, p.isactive, ${} n, RANK() OVER (PARTITION BY p.ad_process_id, p.ad_user_id, p.ad_clie
+§CODE_DICT_UNKNOWN erp/idempiere_agent/migrate_agent.js:167 R c_bpartner why=syntax (near "?": syntax error) :: SELECT c.ad_client_id, c.name, c.isactive, (SELECT count(*) FROM ${}.c_bpartner b WHERE b.ad_client_id=c.ad_client_id) FROM ${}.ad_client c ORDER BY c
+§CODE_DICT_UNKNOWN erp/idempiere_agent/migrate_agent.js:167 R ad_client why=syntax (near "?": syntax error) :: SELECT c.ad_client_id, c.name, c.isactive, (SELECT count(*) FROM ${}.c_bpartner b WHERE b.ad_client_id=c.ad_client_id) FROM ${}.ad_client c ORDER BY c
+§CODE_DICT_UNKNOWN erp/idempiere_agent/migrate_agent.js:249 R tables why=no_table (no such table: information_schema.tables) :: SELECT table_name FROM information_schema.tables WHERE table_schema='${}' AND table_type='BASE TABLE' ORDER BY table_name
+§CODE_DICT_UNKNOWN erp/idempiere_agent/migrate_agent.js:257 R columns why=no_table (no such table: information_schema.columns) :: SELECT DISTINCT table_name FROM information_schema.columns WHERE table_schema='${}' AND column_name='docstatus'
+§CODE_DICT_UNKNOWN erp/idempiere_agent/migrate_agent.js:272 R columns why=no_table (no such table: information_schema.columns) :: SELECT table_name, column_name, data_type, ordinal_position FROM information_schema.columns WHERE table_schema='${}' ORDER BY table_name, ordinal_posi
+§CODE_DICT_DYNAMIC erp/idempiere_agent/migrate_agent.js:292 DDL ${} why=- :: CREATE TABLE ${} (${})
+§CODE_DICT_DYNAMIC erp/idempiere_agent/migrate_agent.js:306 R ${}${} why=- :: SELECT count(*) FROM ${}.${}${}
+§CODE_DICT_DYNAMIC erp/idempiere_agent/migrate_agent.js:307 R ${} why=- :: SELECT count(*) FROM ${}.${}
+§CODE_DICT_DYNAMIC erp/idempiere_agent/migrate_agent.js:312 W ${} why=- :: INSERT INTO ${} VALUES (${})
+§CODE_DICT_UNKNOWN erp/idempiere_agent/migrate_agent.js:353 R sequences why=no_table (no such table: information_schema.sequences) :: SELECT count(*) FROM information_schema.sequences WHERE sequence_schema='${}'
+§CODE_DICT_UNKNOWN erp/idempiere_agent/migrate_agent.js:355 R routines why=no_table (no such table: information_schema.routines) :: SELECT count(*) FROM information_schema.routines WHERE routine_schema='${}'
+§CODE_DICT_UNKNOWN erp/idempiere_agent/migrate_agent.js:357 R triggers why=no_table (no such table: information_schema.triggers) :: SELECT count(DISTINCT trigger_name) FROM information_schema.triggers WHERE trigger_schema='${}'
+§CODE_DICT_UNKNOWN erp/idempiere_agent/migrate_agent.js:364 R views why=no_table (no such table: information_schema.views) :: SELECT table_name FROM information_schema.views WHERE table_schema='${}' ORDER BY table_name
+§CODE_DICT_UNKNOWN erp/idempiere_agent/open_reader.js:52 R fact_acct why=no_column (no such column: f.dateacct) :: SELECT ev.c_elementvalue_id AS account_id, ev.value AS code, ev.name AS name, ev.accounttype AS account_type, SUM(f.amtacctdr - f.amtacctcr) AS balanc
+§CODE_DICT_UNKNOWN erp/idempiere_agent/open_reader.js:52 R c_elementvalue why=no_column (no such column: f.dateacct) :: SELECT ev.c_elementvalue_id AS account_id, ev.value AS code, ev.name AS name, ev.accounttype AS account_type, SUM(f.amtacctdr - f.amtacctcr) AS balanc
+§CODE_DICT_UNKNOWN erp/idempiere_agent/open_reader.js:64 R c_invoice why=syntax (near "ON": syntax error) :: SELECT DISTINCT ON (bl.c_bpartner_location_id) bp.value AS bp_value, bl.c_bpartner_location_id AS bploc_id, bl.name AS loc_name, l.c_location_id AS lo
+§CODE_DICT_UNKNOWN erp/idempiere_agent/open_reader.js:64 R c_bpartner why=syntax (near "ON": syntax error) :: SELECT DISTINCT ON (bl.c_bpartner_location_id) bp.value AS bp_value, bl.c_bpartner_location_id AS bploc_id, bl.name AS loc_name, l.c_location_id AS lo
+§CODE_DICT_UNKNOWN erp/idempiere_agent/open_reader.js:64 R c_bpartner_location why=syntax (near "ON": syntax error) :: SELECT DISTINCT ON (bl.c_bpartner_location_id) bp.value AS bp_value, bl.c_bpartner_location_id AS bploc_id, bl.name AS loc_name, l.c_location_id AS lo
+§CODE_DICT_UNKNOWN erp/idempiere_agent/open_reader.js:64 R c_location why=syntax (near "ON": syntax error) :: SELECT DISTINCT ON (bl.c_bpartner_location_id) bp.value AS bp_value, bl.c_bpartner_location_id AS bploc_id, bl.name AS loc_name, l.c_location_id AS lo
+§CODE_DICT_UNKNOWN erp/idempiere_agent/open_reader.js:64 R c_country why=syntax (near "ON": syntax error) :: SELECT DISTINCT ON (bl.c_bpartner_location_id) bp.value AS bp_value, bl.c_bpartner_location_id AS bploc_id, bl.name AS loc_name, l.c_location_id AS lo
+§CODE_DICT_UNKNOWN erp/idempiere_agent/open_reader.js:64 R c_region why=syntax (near "ON": syntax error) :: SELECT DISTINCT ON (bl.c_bpartner_location_id) bp.value AS bp_value, bl.c_bpartner_location_id AS bploc_id, bl.name AS loc_name, l.c_location_id AS lo
+§CODE_DICT_UNKNOWN erp/idempiere_agent/open_reader.js:77 R fact_acct why=no_column (no such column: dateacct) :: SELECT COUNT(*) AS n FROM fact_acct WHERE ad_client_id=${} AND c_acctschema_id=${} AND postingtype='A' AND dateacct >= ${}
+§CODE_DICT_UNKNOWN erp/idempiere_agent/open_reader.js:83 R fact_acct why=no_column (no such column: dateacct) :: SELECT COUNT(*) AS n FROM fact_acct WHERE ad_client_id=${} AND c_acctschema_id=${} AND postingtype='A' AND dateacct < ${}
+§CODE_DICT_DYNAMIC erp/idmp_session.js:109 R ${} why=- :: SELECT COUNT(*) FROM "${}" WHERE AD_Client_ID=${}
+§CODE_DICT_DYNAMIC erp/idmp_session.js:127 R ${} why=- :: SELECT COUNT(*) FROM "${}" WHERE AD_Client_ID=${}
+§CODE_DICT_DYNAMIC erp/idmp_session.js:129 W ${} why=- :: DELETE FROM "${}" WHERE AD_Client_ID=${}
+§CODE_DICT_UNKNOWN erp/invoice_open.js:14 R c_conversion_rate why=syntax (near "?": syntax error) :: SELECT cr.multiplyrate FROM c_conversion_rate cr JOIN c_conversiontype ct ON ct.c_conversiontype_id=cr.c_conversiontype_id AND ct.isdefault='Y' WHERE 
+§CODE_DICT_UNKNOWN erp/invoice_open.js:14 R c_conversiontype why=syntax (near "?": syntax error) :: SELECT cr.multiplyrate FROM c_conversion_rate cr JOIN c_conversiontype ct ON ct.c_conversiontype_id=cr.c_conversiontype_id AND ct.isdefault='Y' WHERE 
+§CODE_DICT_UNKNOWN erp/kernel_ops.js:473 W kernel_ops why=syntax (near "?": syntax error) :: INSERT OR REPLACE INTO kernel_ops (${}) VALUES (${})
+§CODE_DICT_UNKNOWN erp/kitchen.js:24 R pos_kitchenorder why=no_table (no such table: pos_kitchenorder) :: SELECT * FROM pos_kitchenorder ORDER BY ABS(pos_kitchenorder_id)
+§CODE_DICT_UNKNOWN erp/kitchen.js:24 R pos_kitchenstatus why=no_table (no such table: pos_kitchenstatus) :: SELECT * FROM pos_kitchenstatus ORDER BY ABS(pos_kitchenstatus_id)
+§CODE_DICT_DYNAMIC erp/ledger_core.js:48 R ${} why=- :: SELECT * FROM main.${}
+§CODE_DICT_DYNAMIC erp/ledger_core.js:54 DDL ${} why=- :: DROP TABLE IF EXISTS temp.${}
+§CODE_DICT_DYNAMIC erp/ledger_core.js:55 DDL ${} why=- :: CREATE TEMP TABLE ${} (${})
+§CODE_DICT_DYNAMIC erp/ledger_core.js:56 W ${} why=- :: INSERT INTO temp.${} (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/ledger_core.js:63 DDL ${} why=- :: DROP TABLE IF EXISTS temp.${}
+§CODE_DICT_DYNAMIC erp/ledger_core.js:76 DDL ${} why=- :: DROP VIEW IF EXISTS temp.${}
+§CODE_DICT_DYNAMIC erp/ledger_core.js:94 DDL ${} why=- :: DROP VIEW IF EXISTS temp.${}
+§CODE_DICT_DYNAMIC erp/ledger_core.js:94 DDL ${} why=- :: DROP TABLE IF EXISTS temp.${}
+§CODE_DICT_DYNAMIC erp/ledger_core.js:614 R ${} why=- :: SELECT * FROM "${}"
+§CODE_DICT_UNKNOWN erp/ledger_core.js:634 R ad_session why=no_table (no such table: ad_session) :: SELECT * FROM ad_session
+§CODE_DICT_UNKNOWN erp/model_asi.js:82 R m_lot why=no_table (no such table: m_lot) :: SELECT m_lot_id FROM m_lot WHERE m_product_id=? AND name=?
+§CODE_DICT_UNKNOWN erp/model_asi.js:166 R m_attributesetexclude why=no_table (no such table: m_attributesetexclude) :: SELECT 1 AS x FROM m_attributesetexclude WHERE m_attributeset_id=? AND ad_table_id=? AND issotrx=? AND isactive='Y'
+§CODE_DICT_UNKNOWN erp/model_depositbatch.js:43 R c_depositbatchline why=no_table (no such table: c_depositbatchline) :: SELECT COUNT(1) AS n FROM c_depositbatchline WHERE c_depositbatch_id=?
+§CODE_DICT_UNKNOWN erp/model_depositbatch.js:92 R c_payment why=no_table (no such table: c_depositbatchline) :: SELECT COUNT(DISTINCT p.c_currency_id) AS n FROM c_payment p INNER JOIN c_depositbatchline dbl ON dbl.c_payment_id=p.c_payment_id WHERE dbl.c_depositb
+§CODE_DICT_UNKNOWN erp/model_depositbatch.js:92 R c_depositbatchline why=no_table (no such table: c_depositbatchline) :: SELECT COUNT(DISTINCT p.c_currency_id) AS n FROM c_payment p INNER JOIN c_depositbatchline dbl ON dbl.c_payment_id=p.c_payment_id WHERE dbl.c_depositb
+§CODE_DICT_DYNAMIC erp/model_layer.js:120 R ${} why=- :: SELECT * FROM ${} WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/model_layer.js:133 R ${} why=- :: SELECT * FROM ${}
+§CODE_DICT_UNKNOWN erp/model_layer.js:389 R ad_ddl_unique why=no_table (no such table: ad_ddl_unique) :: SELECT indexname, columns FROM ad_ddl_unique WHERE tablename=?
+§CODE_DICT_DYNAMIC erp/model_layer.js:608 R ${} why=- :: SELECT ad_client_id AS c FROM ${} WHERE ${}=?
+§CODE_DICT_UNKNOWN erp/model_layer.js:654 R ad_sysconfig why=no_table (no such table: ad_sysconfig) :: SELECT value FROM ad_sysconfig WHERE name='CLIENT_ACCOUNTING' AND ad_client_id IN (0,?) AND COALESCE(ad_org_id,0)=0 AND COALESCE(isactive,'Y')='Y' ORD
+§CODE_DICT_UNKNOWN erp/model_layer.js:781 R ad_workflow why=no_table (no such table: ad_workflow) :: SELECT * FROM ad_workflow WHERE ad_workflow_id=?
+§CODE_DICT_UNKNOWN erp/model_layer.js:796 R ad_workflow why=no_table (no such table: ad_workflow) :: SELECT * FROM ad_workflow WHERE workflowtype='V' AND isvalid='Y' AND isactive='Y' AND ad_client_id=? AND ad_table_id=? ORDER BY ad_workflow_id
+§CODE_DICT_UNKNOWN erp/model_layer.js:813 R ad_wf_responsible why=no_table (no such table: ad_wf_responsible) :: SELECT * FROM ad_wf_responsible WHERE ad_wf_responsible_id=?
+§CODE_DICT_UNKNOWN erp/model_layer.js:819 R ad_wf_responsible why=no_table (no such table: ad_wf_responsible) :: SELECT ad_wf_responsible_id AS id FROM ad_wf_responsible WHERE responsibletype='H' AND COALESCE(ad_user_id,0)=0 AND ad_client_id IN (0,?) ORDER BY ad_
+§CODE_DICT_UNKNOWN erp/model_layer.js:831 R ad_role why=no_table (no such table: ad_user_orgaccess) :: SELECT r.* FROM ad_role r WHERE r.isactive='Y' AND r.ad_client_id IN (0,?) AND EXISTS (SELECT 1 FROM ad_user_roles ur WHERE ur.ad_role_id=r.ad_role_id
+§CODE_DICT_UNKNOWN erp/model_layer.js:831 R ad_user_roles why=no_table (no such table: ad_user_orgaccess) :: SELECT r.* FROM ad_role r WHERE r.isactive='Y' AND r.ad_client_id IN (0,?) AND EXISTS (SELECT 1 FROM ad_user_roles ur WHERE ur.ad_role_id=r.ad_role_id
+§CODE_DICT_UNKNOWN erp/model_layer.js:831 R ad_role_orgaccess why=no_table (no such table: ad_user_orgaccess) :: SELECT r.* FROM ad_role r WHERE r.isactive='Y' AND r.ad_client_id IN (0,?) AND EXISTS (SELECT 1 FROM ad_user_roles ur WHERE ur.ad_role_id=r.ad_role_id
+§CODE_DICT_UNKNOWN erp/model_layer.js:831 R ad_user_orgaccess why=no_table (no such table: ad_user_orgaccess) :: SELECT r.* FROM ad_role r WHERE r.isactive='Y' AND r.ad_client_id IN (0,?) AND EXISTS (SELECT 1 FROM ad_user_roles ur WHERE ur.ad_role_id=r.ad_role_id
+§CODE_DICT_DYNAMIC erp/model_layer.js:841 R ${} why=- :: SELECT DISTINCT doc.${} AS i FROM ${} doc, ad_wf_activity a, ad_wf_node n, ad_column c WHERE a.ad_wf_node_id=n.ad_wf_node_id AND n.ad_column_id=c.ad_c
+§CODE_DICT_DYNAMIC erp/model_layer.js:841 R ad_wf_activity why=- :: SELECT DISTINCT doc.${} AS i FROM ${} doc, ad_wf_activity a, ad_wf_node n, ad_column c WHERE a.ad_wf_node_id=n.ad_wf_node_id AND n.ad_column_id=c.ad_c
+§CODE_DICT_DYNAMIC erp/model_layer.js:841 R ad_wf_node why=- :: SELECT DISTINCT doc.${} AS i FROM ${} doc, ad_wf_activity a, ad_wf_node n, ad_column c WHERE a.ad_wf_node_id=n.ad_wf_node_id AND n.ad_column_id=c.ad_c
+§CODE_DICT_DYNAMIC erp/model_layer.js:841 R ad_column why=- :: SELECT DISTINCT doc.${} AS i FROM ${} doc, ad_wf_activity a, ad_wf_node n, ad_column c WHERE a.ad_wf_node_id=n.ad_wf_node_id AND n.ad_column_id=c.ad_c
+§CODE_DICT_UNKNOWN erp/model_layer.js:898 R ad_wf_activityapprover why=no_table (no such table: ad_wf_activityapprover) :: SELECT ad_user_id AS u FROM ad_wf_activityapprover WHERE ad_wf_activity_id=? AND isactive=?
+§CODE_DICT_UNKNOWN erp/model_layer.js:910 R ad_message why=no_table (no such table: ad_message) :: SELECT msgtext AS t FROM ad_message WHERE value=?
+§CODE_DICT_UNKNOWN erp/model_layer.js:915 R ad_wf_responsible why=no_table (no such table: ad_wf_responsible) :: SELECT ad_wf_responsible_id AS id FROM ad_wf_responsible WHERE ad_client_id=? AND override_id=? AND isactive='Y'
+§CODE_DICT_UNKNOWN erp/model_layer.js:942 R ad_wf_node why=no_table (no such table: ad_wf_node) :: SELECT * FROM ad_wf_node WHERE ad_wf_node_id=?
+§CODE_DICT_UNKNOWN erp/model_layer.js:970 R ad_message why=no_table (no such table: ad_message) :: SELECT ad_message_id AS i FROM ad_message WHERE value='WorkflowResult'
+§CODE_DICT_UNKNOWN erp/model_master.js:77 R ad_message why=no_table (no such table: ad_message) :: SELECT msgtext FROM ad_message WHERE value='NoParentDelete'
+§CODE_DICT_DYNAMIC erp/model_master.js:89 R ${} why=- :: SELECT 1 AS x FROM ${} WHERE c_acctschema_id=?
+§CODE_DICT_DYNAMIC erp/model_master.js:127 R ${}${} why=- :: SELECT COUNT(*) AS n FROM ${}${}
+§CODE_DICT_UNKNOWN erp/model_master.js:167 R ad_sysconfig why=no_table (no such table: ad_sysconfig) :: SELECT value FROM ad_sysconfig WHERE name='START_VALUE_BPLOCATION_NAME' AND ad_client_id IN (0,?) AND ad_org_id IN (0,?) AND isactive='Y' ORDER BY ad_
+§CODE_DICT_UNKNOWN erp/model_master.js:406 R m_product why=no_table (no such table: m_costdetail) :: SELECT DISTINCT p.value AS v FROM m_product p JOIN m_costdetail d ON p.m_product_id=d.m_product_id JOIN m_product_category_acct pc ON p.m_product_cate
+§CODE_DICT_UNKNOWN erp/model_master.js:406 R m_costdetail why=no_table (no such table: m_costdetail) :: SELECT DISTINCT p.value AS v FROM m_product p JOIN m_costdetail d ON p.m_product_id=d.m_product_id JOIN m_product_category_acct pc ON p.m_product_cate
+§CODE_DICT_UNKNOWN erp/model_master.js:406 R m_product_category_acct why=no_table (no such table: m_costdetail) :: SELECT DISTINCT p.value AS v FROM m_product p JOIN m_costdetail d ON p.m_product_id=d.m_product_id JOIN m_product_category_acct pc ON p.m_product_cate
+§CODE_DICT_UNKNOWN erp/model_master.js:468 R c_paymentschedule why=no_table (no such table: c_paymentschedule) :: SELECT COUNT(*) AS n FROM c_paymentschedule WHERE c_paymentterm_id=?
+§CODE_DICT_DYNAMIC erp/model_master.js:525 R ${} why=- :: SELECT 1 AS x FROM ${} LIMIT 1
+§CODE_DICT_DYNAMIC erp/model_master.js:530 R ${} why=- :: SELECT 1 AS x FROM ${} LIMIT 1
+§CODE_DICT_DYNAMIC erp/model_master.js:532 R ${} why=- :: SELECT 1 AS x FROM ${} WHERE ad_role_id=? AND ${}=?
+§CODE_DICT_UNKNOWN erp/model_master.js:533 R ad_window why=syntax (near "?": syntax error) :: SELECT DISTINCT w.ad_window_id AS id FROM ad_window w JOIN ad_tab t ON w.ad_window_id=t.ad_window_id JOIN ad_table tt ON t.ad_table_id=tt.ad_table_id 
+§CODE_DICT_UNKNOWN erp/model_master.js:533 R ad_tab why=syntax (near "?": syntax error) :: SELECT DISTINCT w.ad_window_id AS id FROM ad_window w JOIN ad_tab t ON w.ad_window_id=t.ad_window_id JOIN ad_table tt ON t.ad_table_id=tt.ad_table_id 
+§CODE_DICT_UNKNOWN erp/model_master.js:533 R ad_table why=syntax (near "?": syntax error) :: SELECT DISTINCT w.ad_window_id AS id FROM ad_window w JOIN ad_tab t ON w.ad_window_id=t.ad_window_id JOIN ad_table tt ON t.ad_table_id=tt.ad_table_id 
+§CODE_DICT_UNKNOWN erp/model_master.js:535 R ad_process why=syntax (near "?": syntax error) :: SELECT DISTINCT p.ad_process_id AS id FROM ad_process p WHERE p.isactive='Y' AND accesslevel IN ${} ORDER BY p.ad_process_id
+§CODE_DICT_UNKNOWN erp/model_master.js:537 R ad_form why=syntax (near "?": syntax error) :: SELECT f.ad_form_id AS id FROM ad_form f WHERE f.isactive='Y' AND accesslevel IN ${} ORDER BY f.ad_form_id
+§CODE_DICT_UNKNOWN erp/model_master.js:542 R ad_infowindow why=syntax (near "?": syntax error) :: SELECT i.ad_infowindow_id AS id FROM ad_infowindow i JOIN ad_table tt ON i.ad_table_id=tt.ad_table_id WHERE i.isactive='Y' AND i.ad_client_id IN (0,?)
+§CODE_DICT_UNKNOWN erp/model_master.js:542 R ad_table why=syntax (near "?": syntax error) :: SELECT i.ad_infowindow_id AS id FROM ad_infowindow i JOIN ad_table tt ON i.ad_table_id=tt.ad_table_id WHERE i.isactive='Y' AND i.ad_client_id IN (0,?)
+§CODE_DICT_UNKNOWN erp/model_match.js:164 R ad_sysconfig why=no_table (no such table: ad_sysconfig) :: SELECT value FROM ad_sysconfig WHERE name='VALIDATE_MATCHING_TO_ORDERED_QTY' AND ad_client_id IN (0,?) AND isactive='Y' ORDER BY ad_client_id DESC
+§CODE_DICT_UNKNOWN erp/model_match.js:210 R t_fact_acct_history why=no_table (no such table: t_fact_acct_history) :: SELECT 1 FROM t_fact_acct_history LIMIT 1
+§CODE_DICT_UNKNOWN erp/model_order.js:1058 R c_doctype why=syntax (near "?": syntax error) :: SELECT c_doctype_id AS d, ad_org_id AS org, isdefault AS def FROM c_doctype WHERE ad_client_id=? AND ad_org_id IN (0,${})${} ORDER BY ad_org_id DESC, 
+§CODE_DICT_DYNAMIC erp/model_post.js:27 R ${} why=- :: SELECT ${} AS a FROM ${} WHERE ${}=? AND c_acctschema_id=?
+§CODE_DICT_UNKNOWN erp/model_post.js:41 R m_product_category why=syntax (near "?": syntax error) :: SELECT pca.${} AS a FROM m_product_category pc, m_product_category_acct pca WHERE pc.m_product_category_id=pca.m_product_category_id AND pca.c_acctsch
+§CODE_DICT_UNKNOWN erp/model_post.js:41 R m_product_category_acct why=syntax (near "?": syntax error) :: SELECT pca.${} AS a FROM m_product_category pc, m_product_category_acct pca WHERE pc.m_product_category_id=pca.m_product_category_id AND pca.c_acctsch
+§CODE_DICT_UNKNOWN erp/model_post.js:268 R m_costdetail why=no_table (no such table: m_costdetail) :: SELECT COUNT(*) AS n FROM m_costdetail WHERE m_product_id=? AND processed='Y' AND amt=0 AND qty>0 AND (c_orderline_id<>0 OR c_invoiceline_id<>0)
+§CODE_DICT_UNKNOWN erp/model_post.js:421 R c_landedcost why=no_table (no such table: c_landedcost) :: SELECT 1 AS x FROM c_landedcost WHERE c_invoiceline_id=?
+§CODE_DICT_UNKNOWN erp/model_post.js:531 R c_orderlandedcostallocation why=no_table (no such table: c_orderlandedcostallocation) :: SELECT 1 AS x FROM c_orderlandedcostallocation WHERE c_orderline_id=?
+§CODE_DICT_UNKNOWN erp/model_post.js:593 R c_orderlandedcostallocation why=no_table (no such table: c_orderlandedcostallocation) :: SELECT 1 AS x FROM c_orderlandedcostallocation WHERE c_orderline_id=?
+§CODE_DICT_DYNAMIC erp/model_post.js:678 R ${} why=- :: SELECT ${} AS a FROM ${} WHERE ${}=? AND c_acctschema_id=?
+§CODE_DICT_UNKNOWN erp/model_post.js:719 R m_costdetail why=no_table (no such table: m_costdetail) :: SELECT COUNT(*) AS n FROM m_costdetail WHERE m_product_id=? AND processed='Y' AND amt=0 AND qty>0 AND (c_orderline_id<>0 OR c_invoiceline_id<>0)
+§CODE_DICT_UNKNOWN erp/model_post.js:833 R ad_sysconfig why=no_table (no such table: ad_sysconfig) :: SELECT value FROM ad_sysconfig WHERE name=? AND ad_client_id IN (0,?) AND COALESCE(ad_org_id,0)=0 AND COALESCE(isactive,'Y')='Y' ORDER BY ad_client_id
+§CODE_DICT_UNKNOWN erp/model_post.js:928 R c_cash why=no_table (no such table: c_cash) :: SELECT c.c_cashbook_id AS b FROM c_cash c, c_cashline cl WHERE c.c_cash_id=cl.c_cash_id AND cl.c_cashline_id=?
+§CODE_DICT_UNKNOWN erp/model_post.js:928 R c_cashline why=no_table (no such table: c_cash) :: SELECT c.c_cashbook_id AS b FROM c_cash c, c_cashline cl WHERE c.c_cash_id=cl.c_cash_id AND cl.c_cashline_id=?
+§CODE_DICT_UNKNOWN erp/model_post.js:1044 R ad_message why=no_table (no such table: ad_message) :: SELECT msgtext AS t FROM ad_message WHERE value=? AND isactive=?
+§CODE_DICT_UNKNOWN erp/model_post.js:1055 R ad_message why=no_table (no such table: ad_message) :: SELECT ad_message_id AS i FROM ad_message WHERE value=?
+§CODE_DICT_UNKNOWN erp/model_post.js:1094 R t_fact_acct_history why=no_table (no such table: t_fact_acct_history) :: SELECT 1 FROM t_fact_acct_history LIMIT 1
+§CODE_DICT_UNKNOWN erp/model_trade.js:23 R ad_message why=no_table (no such table: ad_message) :: SELECT msgtext FROM ad_message WHERE value=?
+§CODE_DICT_UNKNOWN erp/model_trade.js:313 R c_conversiontype why=no_table (no such table: c_conversiontype) :: SELECT c_conversiontype_id AS c FROM c_conversiontype WHERE isdefault='Y' AND ad_client_id IN (0,?) ORDER BY ad_client_id DESC
+§CODE_DICT_UNKNOWN erp/model_trade.js:342 R c_conversiontype why=no_table (no such table: c_conversiontype) :: SELECT c_conversiontype_id AS c FROM c_conversiontype WHERE isdefault='Y' AND ad_client_id IN (0,?) ORDER BY ad_client_id DESC
+§CODE_DICT_UNKNOWN erp/model_trade.js:345 R ad_message why=no_table (no such table: ad_message) :: SELECT msgtext AS t FROM ad_message WHERE value='ErrorConvertingCurrencyToBaseCurrency'
+§CODE_DICT_UNKNOWN erp/model_trade.js:415 R ad_sysconfig why=no_table (no such table: AD_SysConfig) :: SELECT Value AS v FROM AD_SysConfig WHERE Name=? AND AD_Client_ID IN (0,?) AND AD_Org_ID IN (0,?) AND IsActive='Y' ORDER BY AD_Client_ID DESC, AD_Org_
+§CODE_DICT_DYNAMIC erp/model_trade.js:443 R ${} why=- :: SELECT x.ad_client_id, x.ad_org_id, x.${} AS dateacct, ${} AS docstatus, ${} AS docbasetype FROM ${} x${} WHERE x.posted<>'Y'${}
+§CODE_DICT_UNKNOWN erp/model_trade.js:446 R (none) why=syntax :: WITH rv_unposted AS (${})
+§CODE_DICT_UNKNOWN erp/model_trade.js:461 R rv_unposted why=no_table (no such table: main.c_cash) :: SELECT 1 FROM rv_unposted up WHERE up.DocStatus IN('CO', 'CL', 'RE', 'VO') AND up.AD_Client_ID=? AND datetime(up.DateAcct) BETWEEN datetime(?) AND dat
+§CODE_DICT_UNKNOWN erp/model_trade.js:709 R c_subacct why=no_table (no such table: C_SubAcct) :: SELECT C_ElementValue_ID AS e FROM C_SubAcct WHERE C_SubAcct_ID=?
+§CODE_DICT_DYNAMIC erp/model_trade.js:719 R ${} why=- :: SELECT ${} AS v, ${} AS n FROM ${} WHERE ${}_ID=?
+§CODE_DICT_DYNAMIC erp/ninja_excel.js:126 R ${} why=- :: SELECT ${} FROM ${}
+§CODE_DICT_DYNAMIC erp/ninja_rule.js:150 R ${}${} why=- :: SELECT ${} FROM ${}${}
+§CODE_DICT_DYNAMIC erp/ninja_stage.js:52 R ${} why=- :: SELECT COUNT(*) FROM ${} WHERE ${}
+§CODE_DICT_DYNAMIC erp/ninja_stage.js:60 W ${} why=- :: UPDATE ${} SET IsActive='Y' WHERE ${}=${}
+§CODE_DICT_DYNAMIC erp/ninja_stage.js:86 DDL ${} why=- :: CREATE TABLE IF NOT EXISTS "${}" (${}${})
+§CODE_DICT_DYNAMIC erp/ninja_stage.js:90 DDL ${} why=- :: ALTER TABLE "${}" ADD COLUMN "${}" ${}
+§CODE_DICT_UNKNOWN erp/ninja_stage.js:337 W ad_column why=syntax (near "?": syntax error) :: UPDATE AD_Column SET IsParent='${}'${} WHERE AD_Column_ID=${}
+§CODE_DICT_DYNAMIC erp/ninja_stage.js:411 R ${} why=- :: SELECT COUNT(*) FROM ${} WHERE IsActive='Y' AND ${}
+§CODE_DICT_DYNAMIC erp/ninja_stage.js:412 W ${} why=- :: UPDATE ${} SET IsActive='N' WHERE ${}
+§CODE_DICT_UNKNOWN erp/ninja_stage.js:427 R ad_tab why=syntax (near "?": syntax error) :: SELECT AD_Tab_ID FROM AD_Tab WHERE AD_Table_ID IN ${} AND AD_Tab_ID>=${}
+§CODE_DICT_UNKNOWN erp/ninja_stage.js:427 R ad_tab why=syntax (near "?": syntax error) :: SELECT DISTINCT AD_Window_ID FROM AD_Tab WHERE AD_Table_ID IN ${} AND AD_Tab_ID>=${} AND AD_Window_ID>=${}
+§CODE_DICT_UNKNOWN erp/nl_port.js:104 R (none) why=no_column :: select-result
+§CODE_DICT_DYNAMIC erp/odoo_agent/erp_kernel.js:59 R ${} why=- :: SELECT * FROM ${} ORDER BY id
+§CODE_DICT_DYNAMIC erp/odoo_agent/erp_kernel.js:207 R ${} why=- :: SELECT * FROM ${}
+§CODE_DICT_DYNAMIC erp/odoo_agent/erp_kernel.js:211 W ${} why=- :: DELETE FROM ${}
+§CODE_DICT_DYNAMIC erp/odoo_agent/erp_kernel.js:214 W ${} why=- :: INSERT INTO ${} (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/odoo_descriptor.js:62 DDL ${} why=- :: DROP TABLE IF EXISTS ${}
+§CODE_DICT_DYNAMIC erp/odoo_descriptor.js:63 DDL ${} why=- :: CREATE TABLE ${} (${})
+§CODE_DICT_DYNAMIC erp/odoo_descriptor.js:64 W ${} why=- :: INSERT INTO ${} (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/odoo_descriptor.js:93 R ${} why=- :: SELECT * FROM ${}
+§CODE_DICT_UNKNOWN erp/overlay/dashboard_docstatus.js:19 R c_cash why=no_table (no such table: c_cash) :: SELECT c_cash.ad_client_id, c_cash.ad_org_id, c_cash.created, c_cash.createdby, c_cash.updated, c_cash.updatedby, c_cash.isactive, c_cash.name AS docu
+§CODE_DICT_UNKNOWN erp/overlay/dashboard_docstatus.js:39 DDL rv_unprocessed why=syntax (near "?": syntax error) :: CREATE TEMP VIEW rv_unprocessed AS ${}
+§CODE_DICT_UNKNOWN erp/overlay/dashboard_docstatus.js:58 R pa_documentstatusaccess why=no_table (no such table: pa_documentstatusaccess) :: SELECT * FROM pa_documentstatusaccess WHERE pa_documentstatus_id=? AND ad_client_id IN (0,?) AND isactive='Y'
+§CODE_DICT_DYNAMIC erp/overlay/dashboard_docstatus.js:78 R ${} why=- :: SELECT COUNT(*) AS n FROM ${} WHERE ${}${}
+§CODE_DICT_UNKNOWN erp/overlay/dashboard_gadgets.js:16 R pa_colorschema why=no_table (no such table: pa_colorschema) :: SELECT * FROM pa_colorschema WHERE pa_colorschema_id=?
+§CODE_DICT_UNKNOWN erp/overlay/dashboard_gadgets.js:25 R ad_printcolor why=no_table (no such table: ad_printcolor) :: SELECT code FROM ad_printcolor WHERE ad_printcolor_id=?
+§CODE_DICT_UNKNOWN erp/overlay/dashboard_home.js:29 R pa_dashboardcontent why=syntax (near "IsShowInLogin": syntax error) :: SELECT PA_DashboardContent_ID AS id, ColumnNo AS col FROM PA_DashboardContent WHERE ${}IsShowInLogin='Y' AND IsActive='Y' AND AD_Client_ID IN (0,${})$
+§CODE_DICT_DYNAMIC erp/overlay/door_drop.js:212 R ${} why=- :: SELECT * FROM ${} WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/overlay/door_drop.js:422 R ${} why=- :: SELECT * FROM ${} WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/overlay/home.js:88 R ${} why=- :: SELECT ${} AS id, Name AS n FROM ${} WHERE ${}=? AND IsActive='Y'
+§CODE_DICT_DYNAMIC erp/overlay/ninja/ninja_template.js:149 R ${} why=- :: SELECT ${} FROM ${} WHERE a.AD_Client_ID=${}${}${}${} ${}
+§CODE_DICT_UNKNOWN erp/overlay/ninja/ninja_template.js:584 R _coltype why=no_table (no such table: _coltype) :: select dt from _coltype where lower(tbl)=? and lower(col)=?
+§CODE_DICT_UNKNOWN erp/overlay/ninja/ninja_template.js:584 R _scale why=no_table (no such table: _scale) :: select scale from _scale where lower(tbl)=? and lower(col)=?
+§CODE_DICT_UNKNOWN erp/overlay/ninja/report_pill.js:54 R fact_acct why=no_column (no such column: dateacct) :: SELECT substr(max(dateacct),1,4) FROM fact_acct
+§CODE_DICT_UNKNOWN erp/patches/build_fk_rules.js:12 R pg_tables why=no_table (no such table: pg_tables) :: select lower(tablename) from pg_tables where schemaname='adempiere' order by 1
+§CODE_DICT_UNKNOWN erp/patches/build_fx_rate_patch.js:20 R c_conversiontype why=no_table (no such table: c_conversiontype) :: select c_conversiontype_id from c_conversiontype where isactive='Y' and ad_client_id in (0,11) order by isdefault desc, ad_client_id desc limit 1
+§CODE_DICT_UNKNOWN erp/patches/build_fx_rate_patch.js:29 W c_conversion_rate why=column_count (1 values for 16 columns) :: INSERT OR IGNORE INTO c_conversion_rate ("c_conversion_rate_id", "ad_client_id", "ad_org_id", "isactive", "created", "createdby", "updated", "updatedb
+§CODE_DICT_DYNAMIC erp/patches/build_genesis_dict.js:51 R ${} why=- :: SELECT ${} FROM "${}" WHERE ${} ORDER BY 1
+§CODE_DICT_DYNAMIC erp/pg_view_sql.js:28 DDL ${} why=- :: CREATE VIEW ${} AS ${}
+§CODE_DICT_DYNAMIC erp/pg_view_sql.js:30 DDL ${} why=- :: DROP VIEW IF EXISTS ${}
+§CODE_DICT_DYNAMIC erp/pipo_packgen.js:60 R ${} why=- :: SELECT ${}_ID AS id FROM ${} WHERE ${}_UU=?
+§CODE_DICT_DYNAMIC erp/pipo_packgen.js:70 R ${} why=- :: SELECT MAX(${}) AS m FROM ${}
+§CODE_DICT_DYNAMIC erp/pipo_packgen.js:72 W ${} why=- :: INSERT INTO ${} (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/pipo_packgen.js:79 R ${} why=- :: SELECT * FROM ${} WHERE ${}_UU='${}'
+§CODE_DICT_DYNAMIC erp/pipo_packin.js:73 R ${} why=- :: SELECT COALESCE(MAX(${}_id),0) AS m FROM ${}
+§CODE_DICT_DYNAMIC erp/pipo_packin.js:108 W ${} why=- :: INSERT INTO ${} (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/pipo_packin.js:111 W ${} why=- :: UPDATE ${} SET ${}${} WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/pipo_packin.js:113 W ${} why=- :: DELETE FROM ${} WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/pipo_packin.js:135 R ${} why=- :: SELECT ${}_id AS id FROM ${} WHERE ${}_uu=?
+§CODE_DICT_UNKNOWN erp/pipo_packin.js:149 W ad_process_access why=syntax (near "?": syntax error) :: INSERT INTO ad_process_access (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/pipo_packin.js:173 R ${} why=- :: SELECT * FROM ${} WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/pipo_packin.js:175 R ${} why=- :: SELECT * FROM ${} WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/pipo_packin.js:184 R ${} why=- :: SELECT ad_client_id AS c FROM ${} WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/pipo_packin.js:198 W ${} why=- :: UPDATE ${} SET ${}${} WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/pipo_packin.js:204 W ${} why=- :: INSERT INTO ${} (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/pipo_packin.js:232 DDL ${} why=- :: DROP VIEW IF EXISTS ${}
+§CODE_DICT_DYNAMIC erp/pipo_packin.js:232 R ${} why=- :: SELECT * FROM ${} LIMIT 0
+§CODE_DICT_DYNAMIC erp/pipo_packin.js:279 R ${} why=- :: SELECT 1 FROM ${} LIMIT 1
+§CODE_DICT_DYNAMIC erp/pipo_packout.js:61 R ${} why=- :: SELECT ${} AS u FROM ${} WHERE ${}_ID=?
+§CODE_DICT_DYNAMIC erp/pipo_packout.js:127 R ${} why=- :: SELECT * FROM ${} WHERE ${}_ID=?
+§CODE_DICT_DYNAMIC erp/pipo_packout.js:140 R ${} why=- :: SELECT entitytype AS e FROM ${} WHERE ${}_ID=?
+§CODE_DICT_UNKNOWN erp/pipo_packout.js:153 R ad_modification why=no_table (no such table: AD_Modification) :: SELECT * FROM AD_Modification WHERE entitytype=? ORDER BY AD_Modification_ID
+§CODE_DICT_UNKNOWN erp/pipo_packout.js:237 R ad_package_exp why=no_table (no such table: AD_Package_Exp) :: SELECT * FROM AD_Package_Exp WHERE AD_Package_Exp_ID=?
+§CODE_DICT_UNKNOWN erp/pipo_packout.js:239 R ad_package_exp_detail why=no_table (no such table: AD_Package_Exp_Detail) :: SELECT * FROM AD_Package_Exp_Detail WHERE AD_Package_Exp_ID=? AND IsActive='Y' ORDER BY Line
+§CODE_DICT_UNKNOWN erp/plugin_overlay.js:70 R (none) why=syntax :: SELECT ${}()
+§CODE_DICT_DYNAMIC erp/plugin_registry.js:232 R ${} why=- :: SELECT isactive AS a FROM ${} WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/plugin_registry.js:235 W ${} why=- :: UPDATE ${} SET isactive='Y' WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/plugin_registry.js:236 W ${} why=- :: UPDATE ${} SET isactive=? WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/plugin_registry.js:248 R ${} why=- :: SELECT 1 AS x FROM ${} WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/plugin_registry.js:252 W ${} why=- :: INSERT INTO ${} (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/plugin_registry.js:253 W ${} why=- :: DELETE FROM ${} WHERE ${}=?
+§CODE_DICT_UNKNOWN erp/plugins/bim_document.mjs:267 R bim_document why=no_table (no such table: bim_document) :: SELECT bim_document_id, filekind, deliverableno, bim_document_uu FROM bim_document WHERE bim_document_id=${}
+§CODE_DICT_UNKNOWN erp/plugins/bim_document.mjs:279 R bim_document why=no_table (no such table: bim_document) :: SELECT c_project_id AS p FROM bim_document WHERE bim_document_id=${}
+§CODE_DICT_UNKNOWN erp/plugins/bim_document.mjs:282 R bim_document why=no_table (no such table: bim_document) :: SELECT bim_document_id AS id, deliverableno AS no, revision AS rev, docstatus AS status, discipline, filekind, name, bim_document_uu AS uu FROM bim_do
+§CODE_DICT_UNKNOWN erp/plugins/bim_document.mjs:322 DDL bim_document why=syntax (near "?": syntax error) :: CREATE TABLE IF NOT EXISTS "bim_document" (${}, PRIMARY KEY ("bim_document_id"))
+§CODE_DICT_UNKNOWN erp/plugins/bim_document.mjs:325 DDL bim_document why=no_table (no such table: bim_document) :: ALTER TABLE "bim_document" ADD COLUMN "${}" ${}
+§CODE_DICT_UNKNOWN erp/plugins/einvoice_my.mjs:86 DDL lhdn_einvoicesource why=no_table (no such table: main.lhdn_einvoicesource) :: CREATE UNIQUE INDEX IF NOT EXISTS lhdn_einvoicesource_record ON lhdn_einvoicesource (ad_table_id, record_id)
+§CODE_DICT_DYNAMIC erp/plugins/einvoice_my.mjs:153 DDL ${} why=- :: ALTER TABLE "${}" ADD COLUMN "${}" TEXT
+§CODE_DICT_DYNAMIC erp/plugins/einvoice_my.mjs:204 DDL ${} why=- :: CREATE TABLE IF NOT EXISTS ${} (${}, PRIMARY KEY (${}_id))
+§CODE_DICT_DYNAMIC erp/plugins/einvoice_my.mjs:215 DDL ${} why=- :: ALTER TABLE ${} ADD COLUMN ${} ${}
+§CODE_DICT_UNKNOWN erp/plugins/einvoice_my.mjs:232 R lhdn_einvoice why=no_table (no such table: lhdn_einvoice) :: SELECT e.* FROM lhdn_einvoice e JOIN lhdn_einvoicesource s ON s.lhdn_einvoice_id=e.lhdn_einvoice_id WHERE s.ad_table_id=${} AND s.record_id=?
+§CODE_DICT_UNKNOWN erp/plugins/einvoice_my.mjs:232 R lhdn_einvoicesource why=no_table (no such table: lhdn_einvoice) :: SELECT e.* FROM lhdn_einvoice e JOIN lhdn_einvoicesource s ON s.lhdn_einvoice_id=e.lhdn_einvoice_id WHERE s.ad_table_id=${} AND s.record_id=?
+§CODE_DICT_UNKNOWN erp/plugins/einvoice_my.mjs:280 R lhdn_einvoice why=no_table (no such table: lhdn_einvoice) :: SELECT * FROM lhdn_einvoice WHERE ad_client_id=? AND ad_org_id=? AND status IN ('PR','IV') AND substr(datefrom,1,10) BETWEEN ? AND ? ORDER BY datefrom
+§CODE_DICT_UNKNOWN erp/plugins/einvoice_my.mjs:317 R lhdn_einvoice why=no_table (no such table: lhdn_einvoice) :: SELECT * FROM lhdn_einvoice WHERE ad_client_id=? AND documentno=? AND COALESCE(issotrx,'Y')='Y'
+§CODE_DICT_UNKNOWN erp/plugins/einvoice_my.mjs:318 R lhdn_einvoice why=no_table (no such table: lhdn_einvoice) :: SELECT * FROM lhdn_einvoice WHERE ad_client_id=? AND uuid=? AND issotrx='N'
+§CODE_DICT_UNKNOWN erp/plugins/einvoice_my.mjs:338 R lhdn_einvoice why=no_table (no such table: lhdn_einvoice) :: SELECT lhdn_einvoice_id AS id, documentno FROM lhdn_einvoice WHERE ad_client_id=? AND uuid=?
+§CODE_DICT_UNKNOWN erp/plugins/friendly_ops.mjs:214 R m_inout_createfrom_v why=no_table (no such table: m_inout_createfrom_v) :: SELECT c_orderline_id AS ol, c_uom_id AS uom, m_locator_id AS loc, m_product_id AS pr, qty AS q FROM m_inout_createfrom_v WHERE c_order_id=? AND qty>0
+§CODE_DICT_UNKNOWN erp/plugins/friendly_ops.mjs:279 R pos_branchdaystatement why=no_table (no such table: pos_branchdaystatement) :: SELECT * FROM pos_branchdaystatement WHERE ad_client_id=? AND ad_org_id=?
+§CODE_DICT_UNKNOWN erp/plugins/friendly_ops.mjs:502 R ad_pinstance why=no_table (no such table: ad_pinstance) :: SELECT i.ad_pinstance_id AS id, i.isprocessing AS isprocessing, i.updated AS updated, p.p_number AS org FROM ad_pinstance i JOIN ad_pinstance_para p O
+§CODE_DICT_UNKNOWN erp/plugins/friendly_ops.mjs:502 R ad_pinstance_para why=no_table (no such table: ad_pinstance) :: SELECT i.ad_pinstance_id AS id, i.isprocessing AS isprocessing, i.updated AS updated, p.p_number AS org FROM ad_pinstance i JOIN ad_pinstance_para p O
+§CODE_DICT_UNKNOWN erp/plugins/friendly_ops.mjs:505 R pos_sodaref why=no_table (no such table: pos_sodaref) :: SELECT COALESCE(MAX(seq),0) AS s FROM pos_sodaref WHERE ad_org_id=? AND kind=?
+§CODE_DICT_UNKNOWN erp/plugins/friendly_ops.mjs:509 R pos_sodaref why=no_table (no such table: pos_sodaref) :: SELECT detail FROM pos_sodaref WHERE ad_org_id=? AND kind=?
+§CODE_DICT_UNKNOWN erp/plugins/friendly_ops.mjs:511 R m_movement why=no_table (no such table: m_movementconfirm) :: SELECT DISTINCT m.m_movement_id AS id, m.documentno AS dn, m.docstatus AS st FROM m_movement m JOIN m_movementline l ON l.m_movement_id=m.m_movement_i
+§CODE_DICT_UNKNOWN erp/plugins/friendly_ops.mjs:511 R m_movementline why=no_table (no such table: m_movementconfirm) :: SELECT DISTINCT m.m_movement_id AS id, m.documentno AS dn, m.docstatus AS st FROM m_movement m JOIN m_movementline l ON l.m_movement_id=m.m_movement_i
+§CODE_DICT_UNKNOWN erp/plugins/friendly_ops.mjs:511 R m_locator why=no_table (no such table: m_movementconfirm) :: SELECT DISTINCT m.m_movement_id AS id, m.documentno AS dn, m.docstatus AS st FROM m_movement m JOIN m_movementline l ON l.m_movement_id=m.m_movement_i
+§CODE_DICT_UNKNOWN erp/plugins/friendly_ops.mjs:511 R m_warehouse why=no_table (no such table: m_movementconfirm) :: SELECT DISTINCT m.m_movement_id AS id, m.documentno AS dn, m.docstatus AS st FROM m_movement m JOIN m_movementline l ON l.m_movement_id=m.m_movement_i
+§CODE_DICT_UNKNOWN erp/plugins/friendly_ops.mjs:511 R m_movementconfirm why=no_table (no such table: m_movementconfirm) :: SELECT DISTINCT m.m_movement_id AS id, m.documentno AS dn, m.docstatus AS st FROM m_movement m JOIN m_movementline l ON l.m_movement_id=m.m_movement_i
+§CODE_DICT_UNKNOWN erp/plugins/libero_callouts.mjs:24 R ad_workflow why=no_table (no such table: ad_workflow) :: SELECT qtybatchsize FROM ad_workflow WHERE ad_workflow_id=?
+§CODE_DICT_UNKNOWN erp/plugins/libero_callouts.mjs:57 R ad_workflow why=no_table (no such table: ad_workflow) :: SELECT ad_workflow_id FROM ad_workflow WHERE value=? AND ad_client_id=?
+§CODE_DICT_UNKNOWN erp/plugins/libero_callouts.mjs:74 R pp_order_workflow why=no_table (no such table: pp_order_workflow) :: SELECT pp_order_workflow_id FROM pp_order_workflow WHERE pp_order_id=?
+§CODE_DICT_UNKNOWN erp/plugins/libero_callouts.mjs:84 R pp_order_node why=no_column (no such column: unitscycles) :: SELECT duration, unitscycles FROM pp_order_node WHERE pp_order_node_id=?
+§CODE_DICT_UNKNOWN erp/plugins/libero_callouts.mjs:92 R pp_order_node why=no_column (no such column: issubcontracting) :: SELECT s_resource_id, issubcontracting, qtyrequiered, qtydelivered FROM pp_order_node WHERE pp_order_node_id=?
+§CODE_DICT_UNKNOWN erp/plugins/libero_cost.mjs:688 R m_product why=syntax (near "?": syntax error) :: SELECT COALESCE(pa.${}, pca.${}, asd.${}) AS v FROM m_product p JOIN m_product_acct pa ON pa.m_product_id=p.m_product_id JOIN m_product_category_acct 
+§CODE_DICT_UNKNOWN erp/plugins/libero_cost.mjs:688 R m_product_acct why=syntax (near "?": syntax error) :: SELECT COALESCE(pa.${}, pca.${}, asd.${}) AS v FROM m_product p JOIN m_product_acct pa ON pa.m_product_id=p.m_product_id JOIN m_product_category_acct 
+§CODE_DICT_UNKNOWN erp/plugins/libero_cost.mjs:688 R m_product_category_acct why=syntax (near "?": syntax error) :: SELECT COALESCE(pa.${}, pca.${}, asd.${}) AS v FROM m_product p JOIN m_product_acct pa ON pa.m_product_id=p.m_product_id JOIN m_product_category_acct 
+§CODE_DICT_UNKNOWN erp/plugins/libero_cost.mjs:688 R c_acctschema_default why=syntax (near "?": syntax error) :: SELECT COALESCE(pa.${}, pca.${}, asd.${}) AS v FROM m_product p JOIN m_product_acct pa ON pa.m_product_id=p.m_product_id JOIN m_product_category_acct 
+§CODE_DICT_UNKNOWN erp/plugins/libero_sqlfn.mjs:30 R m_storage why=syntax (near "?": syntax error) :: SELECT COALESCE(SUM(s.${}), 0) AS v FROM M_Storage s WHERE s.M_Product_ID=? AND EXISTS (SELECT * FROM M_Locator l WHERE s.M_Locator_ID=l.M_Locator_ID 
+§CODE_DICT_UNKNOWN erp/plugins/libero_sqlfn.mjs:30 R m_locator why=syntax (near "?": syntax error) :: SELECT COALESCE(SUM(s.${}), 0) AS v FROM M_Storage s WHERE s.M_Product_ID=? AND EXISTS (SELECT * FROM M_Locator l WHERE s.M_Locator_ID=l.M_Locator_ID 
+§CODE_DICT_DYNAMIC erp/plugins/ninja_migrate_process.mjs:249 R ${} why=- :: SELECT ${} AS i FROM ${} WHERE ${}
+§CODE_DICT_DYNAMIC erp/plugins/odoo_migrate_form.mjs:131 R ${} why=- :: SELECT count(*) AS n FROM ${} WHERE ad_client_id=?
+§CODE_DICT_DYNAMIC erp/post_resolver.js:85 R ${} why=- :: SELECT ${} AS acct FROM ${} WHERE ${}=@k AND c_acctschema_id=@s
+§CODE_DICT_DYNAMIC erp/processes/AcctSchemaCopyAcct.js:47 R ${} why=- :: SELECT * FROM ${} WHERE C_AcctSchema_ID=?
+§CODE_DICT_UNKNOWN erp/processes/BOMVerify.js:36 R m_product why=syntax (incomplete input) :: SELECT M_Product_ID FROM M_Product WHERE IsBOM='Y' AND
+§CODE_DICT_UNKNOWN erp/processes/BankStatementMatcher.js:23 R c_bankstatementmatcher why=no_table (no such table: C_BankStatementMatcher) :: SELECT * FROM C_BankStatementMatcher WHERE AD_Client_ID IN (0,?) ORDER BY SeqNo
+§CODE_DICT_DYNAMIC erp/processes/ClientAcctProcessor.js:63 R ${} why=- :: SELECT DISTINCT processedon AS p FROM ${} WHERE ad_client_id=? AND processedon<? AND processed='Y' AND posted IN ('N','d') AND isactive='Y'
+§CODE_DICT_DYNAMIC erp/processes/ClientAcctProcessor.js:75 R ${} why=- :: SELECT * FROM ${} WHERE ad_client_id=? AND (processedon${}) AND processed='Y' AND posted IN ('N','d') AND isactive='Y' ORDER BY created
+§CODE_DICT_UNKNOWN erp/processes/ClientAcctProcessor.js:101 R m_product why=no_table (no such table: m_costdetail) :: SELECT COUNT(*) AS n FROM m_product p WHERE ad_client_id=? AND EXISTS (SELECT * FROM m_costdetail cd WHERE p.m_product_id=cd.m_product_id AND processe
+§CODE_DICT_UNKNOWN erp/processes/ClientAcctProcessor.js:101 R m_costdetail why=no_table (no such table: m_costdetail) :: SELECT COUNT(*) AS n FROM m_product p WHERE ad_client_id=? AND EXISTS (SELECT * FROM m_costdetail cd WHERE p.m_product_id=cd.m_product_id AND processe
+§CODE_DICT_DYNAMIC erp/processes/CopyProduct.js:30 R ${} why=- :: SELECT 1 FROM ${} WHERE 1=0
+§CODE_DICT_UNKNOWN erp/processes/CreateFromInOut.js:37 R t_selection why=no_table (no such table: t_selection) :: SELECT t.t_selection_id AS id, CAST(t.viewid AS INTEGER) AS tid FROM t_selection t WHERE t.ad_pinstance_id=?
+§CODE_DICT_UNKNOWN erp/processes/CreateFromInOut.js:42 R t_selection_infowindow why=no_table (no such table: t_selection_infowindow) :: SELECT t_selection_id AS id, columnname AS c, value_string AS s, value_number AS n, value_date AS d FROM t_selection_infowindow WHERE ad_pinstance_id=
+§CODE_DICT_UNKNOWN erp/processes/CreateFromInvoice.js:36 R t_selection why=no_table (no such table: t_selection) :: SELECT t.t_selection_id AS id, CAST(t.viewid AS INTEGER) AS tid FROM t_selection t WHERE t.ad_pinstance_id=?
+§CODE_DICT_UNKNOWN erp/processes/CreateFromInvoice.js:41 R t_selection_infowindow why=no_table (no such table: t_selection_infowindow) :: SELECT t_selection_id AS id, columnname AS c, value_string AS s, value_number AS n, value_date AS d FROM t_selection_infowindow WHERE ad_pinstance_id=
+§CODE_DICT_UNKNOWN erp/processes/DunningRunCreate.js:151 R c_invoice_v why=no_column (no such column: i.C_PaymentTerm_ID) :: SELECT i.C_Invoice_ID, i.C_Currency_ID, i.GrandTotal*i.MultiplierAP, invoiceOpen(i.C_Invoice_ID,i.C_InvoicePaySchedule_ID)*MultiplierAP, ips.DueDate, 
+§CODE_DICT_UNKNOWN erp/processes/DunningRunCreate.js:151 R c_invoicepayschedule why=no_column (no such column: i.C_PaymentTerm_ID) :: SELECT i.C_Invoice_ID, i.C_Currency_ID, i.GrandTotal*i.MultiplierAP, invoiceOpen(i.C_Invoice_ID,i.C_InvoicePaySchedule_ID)*MultiplierAP, ips.DueDate, 
+§CODE_DICT_UNKNOWN erp/processes/DunningRunCreate.js:151 R c_dunninglevel why=no_column (no such column: i.C_PaymentTerm_ID) :: SELECT i.C_Invoice_ID, i.C_Currency_ID, i.GrandTotal*i.MultiplierAP, invoiceOpen(i.C_Invoice_ID,i.C_InvoicePaySchedule_ID)*MultiplierAP, ips.DueDate, 
+§CODE_DICT_UNKNOWN erp/processes/DunningRunCreate.js:151 R c_bpartner why=no_column (no such column: i.C_PaymentTerm_ID) :: SELECT i.C_Invoice_ID, i.C_Currency_ID, i.GrandTotal*i.MultiplierAP, invoiceOpen(i.C_Invoice_ID,i.C_InvoicePaySchedule_ID)*MultiplierAP, ips.DueDate, 
+§CODE_DICT_UNKNOWN erp/processes/DunningRunCreate.js:151 R c_bp_group why=no_column (no such column: i.C_PaymentTerm_ID) :: SELECT i.C_Invoice_ID, i.C_Currency_ID, i.GrandTotal*i.MultiplierAP, invoiceOpen(i.C_Invoice_ID,i.C_InvoicePaySchedule_ID)*MultiplierAP, ips.DueDate, 
+§CODE_DICT_UNKNOWN erp/processes/DunningRunCreate.js:219 R c_payment_v why=no_table (no such table: C_Payment_v) :: SELECT C_Payment_ID, C_Currency_ID, PayAmt, paymentAvailable(C_Payment_ID) AS OpenAmt, C_BPartner_ID FROM C_Payment_v p WHERE AD_Client_ID=? AND IsAll
+§CODE_DICT_UNKNOWN erp/processes/DunningRunCreate.js:219 R c_dunninglevel why=no_table (no such table: C_Payment_v) :: SELECT C_Payment_ID, C_Currency_ID, PayAmt, paymentAvailable(C_Payment_ID) AS OpenAmt, C_BPartner_ID FROM C_Payment_v p WHERE AD_Client_ID=? AND IsAll
+§CODE_DICT_UNKNOWN erp/processes/DunningRunCreate.js:219 R c_bpartner why=no_table (no such table: C_Payment_v) :: SELECT C_Payment_ID, C_Currency_ID, PayAmt, paymentAvailable(C_Payment_ID) AS OpenAmt, C_BPartner_ID FROM C_Payment_v p WHERE AD_Client_ID=? AND IsAll
+§CODE_DICT_UNKNOWN erp/processes/DunningRunCreate.js:219 R c_bp_group why=no_table (no such table: C_Payment_v) :: SELECT C_Payment_ID, C_Currency_ID, PayAmt, paymentAvailable(C_Payment_ID) AS OpenAmt, C_BPartner_ID FROM C_Payment_v p WHERE AD_Client_ID=? AND IsAll
+§CODE_DICT_DYNAMIC erp/processes/FactAcctReset.js:47 W ${} why=- :: UPDATE ${} SET Processing='N' WHERE AD_Client_ID=${} AND (Processing<>'N' OR Processing IS NULL)
+§CODE_DICT_DYNAMIC erp/processes/FactAcctReset.js:49 W ${} why=- :: UPDATE ${} SET Posted='N' WHERE AD_Client_ID=${} AND (Posted NOT IN ('Y','N') OR Posted IS NULL) AND Processed='Y'
+§CODE_DICT_DYNAMIC erp/processes/FactAcctReset.js:90 W ${} why=- :: UPDATE ${} SET Posted='N', Processing='N' WHERE AD_Client_ID=${} AND (Posted<>'N' OR Posted IS NULL OR Processing<>'N' OR Processing IS NULL) AND EXIS
+§CODE_DICT_DYNAMIC erp/processes/FactAcctReset.js:90 R c_periodcontrol why=- :: UPDATE ${} SET Posted='N', Processing='N' WHERE AD_Client_ID=${} AND (Posted<>'N' OR Posted IS NULL OR Processing<>'N' OR Processing IS NULL) AND EXIS
+§CODE_DICT_DYNAMIC erp/processes/FactAcctReset.js:90 R fact_acct why=- :: UPDATE ${} SET Posted='N', Processing='N' WHERE AD_Client_ID=${} AND (Posted<>'N' OR Posted IS NULL OR Processing<>'N' OR Processing IS NULL) AND EXIS
+§CODE_DICT_DYNAMIC erp/processes/FactAcctReset.js:112 W ${} why=- :: UPDATE ${} SET Posted='N', Processing='N' WHERE AD_Client_ID=${} AND IsActive='Y' AND (Posted<>'N' OR Posted IS NULL OR Processing<>'N' OR Processing 
+§CODE_DICT_DYNAMIC erp/processes/FactAcctReset.js:112 R fact_acct why=- :: UPDATE ${} SET Posted='N', Processing='N' WHERE AD_Client_ID=${} AND IsActive='Y' AND (Posted<>'N' OR Posted IS NULL OR Processing<>'N' OR Processing 
+§CODE_DICT_UNKNOWN erp/processes/ImportGLJournal.js:152 R c_conversiontype why=no_table (no such table: c_conversiontype) :: SELECT c.c_conversiontype_id FROM c_conversiontype c WHERE c.value=? AND c.ad_client_id IN (0,?)
+§CODE_DICT_UNKNOWN erp/processes/ImportGLJournal.js:169 R (none) why=syntax :: SELECT MAX(p.c_period_id) AS pid${}
+§CODE_DICT_UNKNOWN erp/processes/ImportGLJournal.js:171 R (none) why=syntax :: SELECT p.c_period_id AS pid${}
+§CODE_DICT_UNKNOWN erp/processes/ImportGLJournal.js:203 R c_activity why=no_table (no such table: c_activity) :: SELECT p.c_activity_id FROM c_activity p WHERE p.value=? AND p.issummary='N' AND ?=p.ad_client_id
+§CODE_DICT_UNKNOWN erp/processes/ImportInvoice.js:163 R c_activity why=no_table (no such table: c_activity) :: SELECT c_activity_id FROM c_activity p WHERE ?=p.value AND ?=p.ad_client_id
+§CODE_DICT_UNKNOWN erp/processes/ImportInvoice.js:220 R c_1099box why=no_table (no such table: c_1099box) :: SELECT c_1099box_id FROM c_1099box a WHERE ?=a.value AND a.ad_client_id=?
+§CODE_DICT_UNKNOWN erp/processes/ImportOrder.js:142 R c_ordersource why=no_table (no such table: c_ordersource) :: SELECT c_ordersource_id FROM c_ordersource p WHERE ?=p.value AND ?=p.ad_client_id
+§CODE_DICT_UNKNOWN erp/processes/ImportPayment.js:173 R c_activity why=no_table (no such table: c_activity) :: SELECT MAX(ac.c_activity_id) FROM c_activity ac WHERE ?=ac.value AND ac.ad_client_id IN (0,?)
+§CODE_DICT_UNKNOWN erp/processes/InOutCreateInvoice.js:48 R c_orderpayschedule why=no_table (no such table: C_OrderPaySchedule) :: SELECT * FROM C_OrderPaySchedule ops WHERE IsActive='Y' AND C_Order_ID=? ORDER BY DueDate
+§CODE_DICT_UNKNOWN erp/processes/InOutGenerate.js:44 R c_order why=syntax (incomplete input) :: SELECT o.* FROM c_order o WHERE o.docstatus='CO' AND o.isdelivered='N' AND o.issotrx='Y' AND o.ad_client_id=? AND o.c_doctype_id IN (SELECT c_doctype_
+§CODE_DICT_UNKNOWN erp/processes/InOutGenerate.js:44 R c_doctype why=syntax (incomplete input) :: SELECT o.* FROM c_order o WHERE o.docstatus='CO' AND o.isdelivered='N' AND o.issotrx='Y' AND o.ad_client_id=? AND o.c_doctype_id IN (SELECT c_doctype_
+§CODE_DICT_UNKNOWN erp/processes/InOutGenerate.js:44 R c_orderline why=syntax (incomplete input) :: SELECT o.* FROM c_order o WHERE o.docstatus='CO' AND o.isdelivered='N' AND o.issotrx='Y' AND o.ad_client_id=? AND o.c_doctype_id IN (SELECT c_doctype_
+§CODE_DICT_UNKNOWN erp/processes/InventoryCountCreate.js:38 W m_inventorylinema why=no_table (no such table: M_InventoryLineMA) :: DELETE FROM M_InventoryLineMA WHERE EXISTS (SELECT * FROM M_InventoryLine l WHERE l.M_InventoryLine_ID=M_InventoryLineMA.M_InventoryLine_ID AND Proces
+§CODE_DICT_UNKNOWN erp/processes/InventoryCountCreate.js:38 R m_inventoryline why=no_table (no such table: M_InventoryLineMA) :: DELETE FROM M_InventoryLineMA WHERE EXISTS (SELECT * FROM M_InventoryLine l WHERE l.M_InventoryLine_ID=M_InventoryLineMA.M_InventoryLine_ID AND Proces
+§CODE_DICT_UNKNOWN erp/processes/InventoryCountCreate.js:43 W m_storageonhand why=syntax (near "?": syntax error) :: INSERT INTO M_StorageOnHand (AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy, M_Locator_ID, M_Product_ID, M_AttributeSetInst
+§CODE_DICT_UNKNOWN erp/processes/InventoryCountCreate.js:43 R m_locator why=syntax (near "?": syntax error) :: INSERT INTO M_StorageOnHand (AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy, M_Locator_ID, M_Product_ID, M_AttributeSetInst
+§CODE_DICT_UNKNOWN erp/processes/InventoryCountCreate.js:43 R m_product why=syntax (near "?": syntax error) :: INSERT INTO M_StorageOnHand (AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy, M_Locator_ID, M_Product_ID, M_AttributeSetInst
+§CODE_DICT_UNKNOWN erp/processes/InventoryCountCreate.js:43 R m_storageonhand why=syntax (near "?": syntax error) :: INSERT INTO M_StorageOnHand (AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy, M_Locator_ID, M_Product_ID, M_AttributeSetInst
+§CODE_DICT_UNKNOWN erp/processes/InventoryCountUpdate.js:34 W m_inventorylinema why=no_table (no such table: M_InventoryLineMA) :: DELETE FROM M_InventoryLineMA WHERE EXISTS (SELECT * FROM M_InventoryLine l WHERE l.M_InventoryLine_ID=M_InventoryLineMA.M_InventoryLine_ID AND M_Inve
+§CODE_DICT_UNKNOWN erp/processes/InventoryCountUpdate.js:34 R m_inventoryline why=no_table (no such table: M_InventoryLineMA) :: DELETE FROM M_InventoryLineMA WHERE EXISTS (SELECT * FROM M_InventoryLine l WHERE l.M_InventoryLine_ID=M_InventoryLineMA.M_InventoryLine_ID AND M_Inve
+§CODE_DICT_UNKNOWN erp/processes/M_PriceList_Create.js:46 R m_product_po why=syntax (near "?": syntax error) :: SELECT p.${} AS k FROM M_Product_PO p WHERE IsCurrentVendor = 'N' AND NOT EXISTS (SELECT pp.M_Product_ID FROM M_Product_PO pp WHERE pp.M_Product_ID=p.
+§CODE_DICT_UNKNOWN erp/processes/M_PriceList_Create.js:49 R m_product_po why=syntax (near "?": syntax error) :: SELECT x.${} AS k, x.m_product_id AS pid FROM M_Product_PO x WHERE IsCurrentVendor='Y' AND IsActive='Y' AND EXISTS (SELECT M_Product_ID FROM M_Product
+§CODE_DICT_UNKNOWN erp/processes/PackageCreate.js:38 R x_packagelineweight why=no_table (no such table: X_PackageLineWeight) :: SELECT SUM(LineWeight) AS s FROM X_PackageLineWeight plw WHERE plw.M_Package_ID=?
+§CODE_DICT_UNKNOWN erp/processes/PackageCreate.js:47 R m_packagemps why=no_table (no such table: M_PackageMPS) :: SELECT COUNT(*) AS c FROM M_PackageMPS WHERE M_Package_ID = ?
+§CODE_DICT_UNKNOWN erp/processes/PackageCreate.js:81 R m_shipperlabels why=syntax (near "?": syntax error) :: SELECT M_ShipperLabels_ID AS i FROM M_ShipperLabels WHERE M_Shipper_ID = ${}${}
+§CODE_DICT_UNKNOWN erp/processes/PackageCreate.js:83 R m_shipperpackaging why=syntax (near "?": syntax error) :: SELECT M_ShipperPackaging_ID AS i FROM M_ShipperPackaging WHERE M_Shipper_ID = ${}${}
+§CODE_DICT_UNKNOWN erp/processes/PackageCreate.js:85 R m_shipperpickuptypes why=syntax (near "?": syntax error) :: SELECT M_ShipperPickupTypes_ID AS i FROM M_ShipperPickupTypes WHERE M_Shipper_ID = ${}${}
+§CODE_DICT_UNKNOWN erp/processes/PackageCreate.js:104 R c_bp_shippingacct why=no_table (no such table: C_BP_ShippingAcct) :: SELECT C_BPartner_Location_ID AS i FROM C_BP_ShippingAcct WHERE C_BPartner_ID = ? AND AD_Org_ID = ${} AND M_ShippingProcessor_ID IN (SELECT DISTINCT M
+§CODE_DICT_UNKNOWN erp/processes/PackageCreate.js:104 R m_shipper why=no_table (no such table: C_BP_ShippingAcct) :: SELECT C_BPartner_Location_ID AS i FROM C_BP_ShippingAcct WHERE C_BPartner_ID = ? AND AD_Org_ID = ${} AND M_ShippingProcessor_ID IN (SELECT DISTINCT M
+§CODE_DICT_UNKNOWN erp/processes/PackageCreate.js:108 R c_bp_shippingacct why=no_table (no such table: C_BP_ShippingAcct) :: SELECT bps.C_BPartner_Location_ID AS i FROM C_BP_ShippingAcct bps, C_BPartner_Location bpl, C_Location l WHERE bps.C_BPartner_ID = ? AND bps.M_Shippin
+§CODE_DICT_UNKNOWN erp/processes/PackageCreate.js:108 R c_bpartner_location why=no_table (no such table: C_BP_ShippingAcct) :: SELECT bps.C_BPartner_Location_ID AS i FROM C_BP_ShippingAcct bps, C_BPartner_Location bpl, C_Location l WHERE bps.C_BPartner_ID = ? AND bps.M_Shippin
+§CODE_DICT_UNKNOWN erp/processes/PackageCreate.js:108 R c_location why=no_table (no such table: C_BP_ShippingAcct) :: SELECT bps.C_BPartner_Location_ID AS i FROM C_BP_ShippingAcct bps, C_BPartner_Location bpl, C_Location l WHERE bps.C_BPartner_ID = ? AND bps.M_Shippin
+§CODE_DICT_UNKNOWN erp/processes/PackageCreate.js:108 R m_shipper why=no_table (no such table: C_BP_ShippingAcct) :: SELECT bps.C_BPartner_Location_ID AS i FROM C_BP_ShippingAcct bps, C_BPartner_Location bpl, C_Location l WHERE bps.C_BPartner_ID = ? AND bps.M_Shippin
+§CODE_DICT_UNKNOWN erp/processes/PackageCreate.js:133 R m_packagemps why=no_table (no such table: M_PackageMPS) :: SELECT 1 AS x FROM M_PackageMPS WHERE 1=0
+§CODE_DICT_UNKNOWN erp/processes/PaySelectionCreateFrom.js:43 R c_invoice_v why=no_column (no such column: PaymentRule) :: SELECT C_Invoice_ID, currencyConvertInvoice(i.C_Invoice_ID,?,invoiceOpen(i.C_Invoice_ID, i.C_InvoicePaySchedule_ID), ?) AS PayAmt, currencyConvertInvo
+§CODE_DICT_UNKNOWN erp/processes/PeriodStatus.js:29 R t_selection why=no_table (no such table: T_Selection) :: SELECT T_Selection_ID FROM T_Selection WHERE AD_PInstance_ID=?
+§CODE_DICT_UNKNOWN erp/processes/PeriodStatus.js:52 W c_periodcontrol why=syntax (incomplete input) :: UPDATE C_PeriodControl SET PeriodStatus=?, PeriodAction='N', Updated=getDate(), UpdatedBy=? WHERE
+§CODE_DICT_UNKNOWN erp/processes/PeriodStatus.js:65 R ad_sysconfig why=no_table (no such table: AD_SysConfig) :: SELECT Value AS v FROM AD_SysConfig WHERE Name=? AND AD_Client_ID IN (0,?) AND IsActive='Y' ORDER BY AD_Client_ID DESC, AD_Org_ID DESC
+§CODE_DICT_UNKNOWN erp/processes/ReplenishReportProduction.js:64 W t_replenish why=no_table (no such table: T_Replenish) :: DELETE FROM T_Replenish WHERE AD_PInstance_ID=${}
+§CODE_DICT_UNKNOWN erp/processes/ReplenishReportProduction.js:107 R m_productionline why=no_table (no such table: M_ProductionLine) :: SELECT COALESCE(SUM(p.MovementQty),0) AS q FROM M_ProductionLine p, M_Locator l WHERE p.M_Product_ID=? AND l.M_Locator_ID=p.M_Locator_ID AND l.M_Wareh
+§CODE_DICT_UNKNOWN erp/processes/ReplenishReportProduction.js:107 R m_locator why=no_table (no such table: M_ProductionLine) :: SELECT COALESCE(SUM(p.MovementQty),0) AS q FROM M_ProductionLine p, M_Locator l WHERE p.M_Product_ID=? AND l.M_Locator_ID=p.M_Locator_ID AND l.M_Wareh
+§CODE_DICT_UNKNOWN erp/processes/ReplenishReportProduction.js:108 R m_productionline why=no_table (no such table: M_ProductionLine) :: SELECT COALESCE(SUM(p.MovementQty),0) AS q FROM M_ProductionLine p, M_Locator l WHERE p.M_Product_ID=? AND l.M_Locator_ID=p.M_Locator_ID AND l.M_Wareh
+§CODE_DICT_UNKNOWN erp/processes/ReplenishReportProduction.js:108 R m_locator why=no_table (no such table: M_ProductionLine) :: SELECT COALESCE(SUM(p.MovementQty),0) AS q FROM M_ProductionLine p, M_Locator l WHERE p.M_Product_ID=? AND l.M_Locator_ID=p.M_Locator_ID AND l.M_Wareh
+§CODE_DICT_DYNAMIC erp/report_overlay.js:670 R ${} why=- :: SELECT ${} FROM ${} ORDER BY ${} LIMIT 1
+§CODE_DICT_DYNAMIC erp/report_overlay.js:674 R ${} why=- :: SELECT ${} FROM ${} WHERE ${}=${} LIMIT 1
+§CODE_DICT_DYNAMIC erp/report_overlay.js:681 R ${} why=- :: SELECT * FROM ${} WHERE ${}=${} LIMIT 1
+§CODE_DICT_DYNAMIC erp/report_overlay.js:684 R ${} why=- :: SELECT * FROM ${} WHERE ${}=${} ORDER BY ${}
+§CODE_DICT_DYNAMIC erp/report_overlay.js:739 R c_elementvalue${} why=- :: SELECT c_elementvalue_id AS c_elementvalue_id, value AS value, accounttype AS accounttype, accountsign AS accountsign, issummary AS issummary FROM c_e
+§CODE_DICT_UNKNOWN erp/report_overlay.js:756 R c_period why=syntax (near "?": syntax error) :: SELECT p.c_period_id id, p.name, p.startdate sd, p.enddate ed, p.c_year_id yr FROM c_period p JOIN c_year y ON p.c_year_id=y.c_year_id WHERE y.c_calen
+§CODE_DICT_UNKNOWN erp/report_overlay.js:756 R c_year why=syntax (near "?": syntax error) :: SELECT p.c_period_id id, p.name, p.startdate sd, p.enddate ed, p.c_year_id yr FROM c_period p JOIN c_year y ON p.c_year_id=y.c_year_id WHERE y.c_calen
+§CODE_DICT_UNKNOWN erp/report_overlay.js:764 R pa_reportline why=syntax (near "?": syntax error) :: SELECT pa_reportline_id, seqno, name, linetype, calculationtype, oper_1_id, oper_2_id, paamounttype, paperiodtype FROM pa_reportline WHERE pa_reportli
+§CODE_DICT_UNKNOWN erp/report_overlay.js:765 R pa_reportcolumn why=syntax (near "?": syntax error) :: SELECT pa_reportcolumn_id, seqno, name, columntype, calculationtype, oper_1_id, oper_2_id, paamounttype, paperiodtype, relativeperiod, postingtype FRO
+§CODE_DICT_UNKNOWN erp/report_overlay.js:769 R pa_reportsource why=syntax (near "?": syntax error) :: SELECT c_elementvalue_id ev FROM pa_reportsource WHERE pa_reportline_id=${} AND isactive='Y'${}
+§CODE_DICT_DYNAMIC erp/report_overlay.js:774 R fact_acct${} why=- :: SELECT account_id, amtacctdr, amtacctcr, qty, c_period_id, c_acctschema_id, postingtype FROM fact_acct${}
+§CODE_DICT_DYNAMIC erp/report_overlay.js:876 R pa_report${} why=- :: SELECT pa_report_id id, name FROM pa_report${} ORDER BY pa_report_id
+§CODE_DICT_UNKNOWN erp/report_overlay.js:936 R ad_printformat why=no_column (no such column: tablename) :: SELECT ad_printformat_id, name, tablename, isactive FROM ad_printformat
+§CODE_DICT_DYNAMIC erp/report_overlay.js:947 R ${}${} why=- :: SELECT * FROM ${}${}
+§CODE_DICT_UNKNOWN erp/report_overlay.js:1035 R ad_menu_table why=no_table (no such table: ad_menu_table) :: SELECT ad_menu_id AS ad_menu_id, tablename AS tablename FROM ad_menu_table
+§CODE_DICT_DYNAMIC erp/request_changed.js:105 R ${} why=- :: SELECT COALESCE(MAX("${}"),0) FROM "${}"
+§CODE_DICT_UNKNOWN erp/request_changed.js:115 W r_requestaction why=syntax (near "?": syntax error) :: INSERT INTO r_requestaction (${}) VALUES (${})
+§CODE_DICT_UNKNOWN erp/request_changed.js:123 W r_requestupdate why=syntax (near "?": syntax error) :: INSERT INTO r_requestupdate (${}) VALUES (${})
+§CODE_DICT_UNKNOWN erp/request_changed.js:128 W r_request why=syntax (near "?": syntax error) :: UPDATE r_request SET ${} WHERE r_request_id=?
+§CODE_DICT_DYNAMIC erp/seed_patch.js:17 W ${} why=- :: DELETE FROM ${} WHERE rowid NOT IN (SELECT MIN(rowid) FROM ${} GROUP BY ${})
+§CODE_DICT_DYNAMIC erp/seed_patch.js:17 R ${} why=- :: DELETE FROM ${} WHERE rowid NOT IN (SELECT MIN(rowid) FROM ${} GROUP BY ${})
+§CODE_DICT_DYNAMIC erp/system_monitor.js:282 R ${} why=- :: SELECT * FROM "${}" WHERE AD_Client_ID >= ${}
+§CODE_DICT_DYNAMIC erp/system_monitor.js:294 W ${} why=- :: INSERT OR IGNORE INTO "${}" (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/system_tenant.js:71 W ${} why=- :: INSERT INTO "${}" (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/team_docno.js:46 R ${} why=- :: SELECT * FROM "${}" WHERE lower("${}_uu")=?
+§CODE_DICT_DYNAMIC erp/team_docno.js:69 R ${} why=- :: SELECT * FROM "${}" WHERE "${}_id"=?
+§CODE_DICT_DYNAMIC erp/team_sync.js:205 R ${} why=- :: SELECT ${} AS c, ${} AS o FROM "${}" WHERE lower("${}")=?
+§CODE_DICT_DYNAMIC erp/team_sync.js:211 R ${} why=- :: SELECT ${} AS k FROM "${}" WHERE lower("${}")=?
+§CODE_DICT_DYNAMIC erp/team_sync.js:216 R ${} why=- :: SELECT "${}" AS u FROM "${}" WHERE "${}"=?
+§CODE_DICT_DYNAMIC erp/team_sync.js:405 R ${} why=- :: SELECT "${}_uu" AS u FROM "${}" WHERE "${}_id"=?
+§CODE_DICT_DYNAMIC erp/team_sync.js:407 R ${} why=- :: SELECT * FROM "${}" WHERE "${}_id"=?
+§CODE_DICT_DYNAMIC erp/team_sync.js:522 R ${} why=- :: SELECT ${} FROM "${}"
+§CODE_DICT_UNKNOWN erp/team_sync.js:668 R cl_op why=no_table (no such table: cl_op) :: SELECT envelope FROM cl_op
+§CODE_DICT_DYNAMIC erp/team_sync.js:802 R ${} why=- :: SELECT ${}_uu AS uu${} FROM ${} WHERE ${} ORDER BY ${}
+§CODE_DICT_UNKNOWN erp/till.js:168 R pos_floorplan why=no_table (no such table: pos_floorplan) :: SELECT recid, value FROM pos_floorplan WHERE kind='S'
+§CODE_DICT_UNKNOWN erp/till.js:333 R pos_tillref why=no_table (no such table: pos_tillref) :: SELECT * FROM pos_tillref ORDER BY seq, ABS(pos_tillref_id)
+§CODE_DICT_DYNAMIC erp/till.js:344 R ${} why=- :: SELECT * FROM ${} WHERE ${}
+§CODE_DICT_UNKNOWN erp/till_ext.js:226 R (none) why=no_column :: Select a person
+§CODE_DICT_UNKNOWN erp/till_kds.js:12 R pos_kitchenorder why=no_table (no such table: pos_kitchenorder) :: SELECT * FROM pos_kitchenorder WHERE tillkey=${} ORDER BY ABS(pos_kitchenorder_id)
+§CODE_DICT_UNKNOWN erp/till_kds.js:13 R pos_kitchenstatus why=no_table (no such table: pos_kitchenstatus) :: SELECT * FROM pos_kitchenstatus WHERE tillkey=${} ORDER BY ABS(pos_kitchenstatus_id)
+§CODE_DICT_DYNAMIC erp/till_rest.js:11 R ${} why=- :: SELECT * FROM ${} ORDER BY ABS(${}_id)
+§CODE_DICT_UNKNOWN erp/till_rest.js:124 R (none) why=no_column :: Select a person
+§CODE_DICT_DYNAMIC erp/tools/build_help_pack.js:280 W ${} why=- :: INSERT OR IGNORE INTO ${} (${}) VALUES (${})
+§CODE_DICT_UNKNOWN erp/tools/build_help_pack.js:487 R (none) why=syntax :: WITH blk(lang, k, html, more, nextlen) AS (VALUES ${})
+§CODE_DICT_UNKNOWN erp/tools/build_help_pack.js:494 W ad_ctxhelp why=other (ON CONFLICT clause does not match any PRIMARY KEY or UNIQUE constraint) :: INSERT INTO AD_CtxHelp (AD_CtxHelp_ID, AD_CtxHelp_UU, AD_Client_ID, AD_Org_ID, Created, CreatedBy, Updated, UpdatedBy, IsActive, CtxType, Name, Descri
+§CODE_DICT_UNKNOWN erp/tools/build_help_pack.js:494 R ad_ctxhelp why=other (ON CONFLICT clause does not match any PRIMARY KEY or UNIQUE constraint) :: INSERT INTO AD_CtxHelp (AD_CtxHelp_ID, AD_CtxHelp_UU, AD_Client_ID, AD_Org_ID, Created, CreatedBy, Updated, UpdatedBy, IsActive, CtxType, Name, Descri
+§CODE_DICT_UNKNOWN erp/tools/build_help_pack.js:497 W ad_ctxhelpmsg why=syntax (incomplete input) :: INSERT INTO AD_CtxHelpMsg (AD_CtxHelpMsg_ID, AD_CtxHelpMsg_UU, AD_CtxHelp_ID, AD_Client_ID, AD_Org_ID, Created, CreatedBy, Updated, UpdatedBy, IsActiv
+§CODE_DICT_UNKNOWN erp/tools/build_help_pack.js:498 R ad_ctxhelpmsg why=syntax (incomplete input) :: SELECT COALESCE((SELECT AD_CtxHelpMsg_ID FROM AD_CtxHelpMsg WHERE AD_CtxHelpMsg_UU=
+§CODE_DICT_UNKNOWN erp/tools/build_help_pack.js:501 W ad_ctxhelpmsg_trl why=syntax (incomplete input) :: INSERT INTO AD_CtxHelpMsg_Trl (AD_CtxHelpMsg_ID, AD_Language, AD_CtxHelpMsg_Trl_UU, AD_Client_ID, AD_Org_ID, Created, CreatedBy, Updated, UpdatedBy, I
+§CODE_DICT_DYNAMIC erp/tools/build_help_pack.js:505 W ${} why=- :: UPDATE ${} SET AD_CtxHelp_ID=toRecordId('AD_CtxHelp', ${}), Updated=now() WHERE ${}_ID=${} AND AD_CtxHelp_ID IS NULL
+§CODE_DICT_UNKNOWN erp/tools/extract_libero_menu.js:18 R ad_treenodemm why=syntax (unrecognized token: ":") :: WITH RECURSIVE t(id) AS (SELECT 53014::numeric UNION SELECT n.node_id FROM ad_treenodemm n JOIN t ON n.parent_id=t.id WHERE n.ad_tree_id=10) SELECT st
+§CODE_DICT_UNKNOWN erp/tools/extract_libero_menu.js:19 R ad_menu why=no_column (no such column: m) :: SELECT json_agg(m ORDER BY m.ad_menu_id) FROM ad_menu m WHERE m.ad_menu_id IN (${})
+§CODE_DICT_DYNAMIC erp/tools/extract_libero_menu.js:25 R ${} why=- :: SELECT 1 FROM ${} WHERE ${}=${}
+§CODE_DICT_DYNAMIC erp/tools/gen_hba_demo_plugin.js:16 R ${} why=- :: SELECT * FROM ${} WHERE ${} LIKE 'hba-%' ORDER BY ${}
+§CODE_DICT_UNKNOWN erp/tools/legacy_rules.js:19 R (none) why=syntax :: SELECT coalesce(json_agg(json_build_array(${})), '[]') FROM (${}) x
+§CODE_DICT_UNKNOWN erp/tools/legacy_rules.js:52 R ad_message why=no_table (no such table: ad_message) :: SELECT value, msgtext FROM ad_message WHERE isactive='Y'
+§CODE_DICT_DYNAMIC erp/tools/manifest_to_xlsx.js:67 R ${} why=- :: SELECT ${}_uu AS uu FROM ${} WHERE ${}_id=?
+§CODE_DICT_UNKNOWN erp/tools/run_facts.js:29 R ad_message why=no_table (no such table: ad_message) :: SELECT json_agg(json_build_array(value, msgtext)) FROM ad_message WHERE isactive='Y' AND length(msgtext) >= 8 AND msgtext NOT LIKE '%@%' AND msgtext N
+§CODE_DICT_DYNAMIC erp/write_capture.js:47 R ${} why=- :: SELECT * FROM "${}"
+§CODE_DICT_DYNAMIC erp/write_capture.js:47 R ${} why=- :: SELECT * FROM "${}"
+§CODE_DICT_UNKNOWN erp/ws_adinterface.js:62 R ad_sysconfig why=no_table (no such table: ad_sysconfig) :: SELECT value FROM ad_sysconfig WHERE name='USER_PASSWORD_HASH' AND ad_client_id=0 AND isactive='Y'
+§CODE_DICT_UNKNOWN erp/ws_adinterface.js:93 R ws_webservicetypeaccess why=no_table (no such table: ad_role_included) :: SELECT isactive FROM ws_webservicetypeaccess WHERE ad_role_id IN (SELECT ad_role_id FROM ad_role WHERE ad_role_id=? UNION SELECT included_role_id FROM
+§CODE_DICT_UNKNOWN erp/ws_adinterface.js:93 R ad_role why=no_table (no such table: ad_role_included) :: SELECT isactive FROM ws_webservicetypeaccess WHERE ad_role_id IN (SELECT ad_role_id FROM ad_role WHERE ad_role_id=? UNION SELECT included_role_id FROM
+§CODE_DICT_UNKNOWN erp/ws_adinterface.js:93 R ad_role_included why=no_table (no such table: ad_role_included) :: SELECT isactive FROM ws_webservicetypeaccess WHERE ad_role_id IN (SELECT ad_role_id FROM ad_role WHERE ad_role_id=? UNION SELECT included_role_id FROM
+§CODE_DICT_DYNAMIC erp/ws_adinterface.js:145 R ${} why=- :: SELECT * FROM ${} WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/ws_adinterface.js:155 R ${} why=- :: SELECT * FROM ${} WHERE 1=1
+§CODE_DICT_DYNAMIC erp/ws_adinterface.js:301 R ${} why=- :: SELECT ${} FROM ${} WHERE ${}.isactive='Y'
+§CODE_DICT_DYNAMIC erp/ws_adinterface.js:336 R ${} why=- :: SELECT ot.${}_id AS id FROM ${} ot WHERE ${} AND ot.ad_client_id=?
+§CODE_DICT_DYNAMIC erp/ws_adinterface.js:342 R ${} why=- :: SELECT * FROM ${} WHERE ${}_id=?
+§CODE_DICT_DYNAMIC erp/ws_adinterface.js:352 R ${} why=- :: SELECT * FROM ${} WHERE ${}_id=?
+§CODE_DICT_UNKNOWN erp/ws_adinterface.js:360 R ad_message why=no_table (no such table: ad_message) :: SELECT msgtext FROM ad_message WHERE value=? AND isactive='Y'
+§CODE_DICT_DYNAMIC erp/ws_adinterface.js:397 R ${} why=- :: SELECT ${} AS id FROM ${} WHERE upper(name)=upper(?) OR upper(value)=upper(?)
+§CODE_DICT_DYNAMIC erp/ws_adinterface.js:419 R ${} why=- :: SELECT name FROM ${} WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/ws_adinterface.js:428 R ${} why=- :: SELECT 1 AS x FROM ${} WHERE ${}_id=?
+§CODE_DICT_DYNAMIC erp/ws_adinterface.js:445 R ${} why=- :: SELECT * FROM ${} WHERE ${}_id=?
+§CODE_DICT_DYNAMIC erp/ws_adinterface.js:452 R ${} why=- :: SELECT * FROM ${} WHERE ${}_id=?
+§CODE_DICT_DYNAMIC erp/ws_adinterface.js:458 R ${} why=- :: SELECT * FROM ${} WHERE ${}_id=?
+§CODE_DICT_DYNAMIC erp/ws_adinterface.js:465 R ${} why=- :: SELECT 1 AS x FROM ${} WHERE ${}_id=?
+§CODE_DICT_DYNAMIC erp/ws_adinterface.js:511 R ${} why=- :: SELECT * FROM ${} WHERE ${}_id=?
+§CODE_DICT_DYNAMIC erp/ws_adinterface.js:526 R ${} why=- :: SELECT * FROM ${} WHERE ${}_id=?
+§CODE_DICT_DYNAMIC erp/ws_kernel.js:79 R ${} why=- :: SELECT MAX(${}_id) AS m FROM ${}
+§CODE_DICT_DYNAMIC erp/ws_kernel.js:84 R ${} why=- :: SELECT * FROM ${} WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/ws_kernel.js:116 W ${} why=- :: DELETE FROM ${} WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/ws_kernel.js:117 W ${} why=- :: DELETE FROM ${} WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/ws_kernel.js:117 W ${} why=- :: INSERT INTO ${} (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/ws_kernel.js:146 W ${} why=- :: INSERT INTO ${} (${}) VALUES (${})
+§CODE_DICT_DYNAMIC erp/ws_kernel.js:150 W ${} why=- :: UPDATE ${} SET ${} WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/ws_kernel.js:152 W ${} why=- :: DELETE FROM ${} WHERE ${}=?
+§CODE_DICT_DYNAMIC erp/ws_kernel.js:168 R ${} why=- :: SELECT MAX(${}_id) AS m FROM ${}
+§CODE_DICT_DYNAMIC erp/ws_kernel.js:194 R ${} why=- :: SELECT 1 AS x FROM ${} WHERE "${}"=? LIMIT 1
+§CODE_DICT_DYNAMIC erp/ws_kernel.js:198 R ${} why=- :: SELECT * FROM ${} WHERE ${}=?
+§CODE_DICT_UNKNOWN erp/ws_server.js:33 R ad_sysconfig why=no_table (no such table: ad_sysconfig) :: SELECT value FROM ad_sysconfig WHERE name='USER_PASSWORD_HASH_ALGORITHM' AND ad_client_id=0
+§CODE_DICT_UNKNOWN erp/ws_server.js:36 W ad_sysconfig why=no_table (no such table: ad_sysconfig) :: UPDATE ad_sysconfig SET value='Y' WHERE name='USER_PASSWORD_HASH'
+§CODE_DICT app=viewer+modeller+erp files=960 parse_errors=0 literals=4640 statements=4651 static=3842 judged_by_sqlite=3842 same_as_sqlite=3842/3842 (exact=3745 partial=97) diff=0 dynamic=360 unknown=449 (no_column=47 no_table=282 syntax=106 ambiguous_column=1 column_count=12 other=1) control=205 not_sql=57 app_functions=14 tables=442 functions=21099 access_rows=5502
+§CODE_DICT_STATE app=viewer+modeller+erp fields=2039 field_sites=18481 tags=4719 tag_sites=8534 globals=437 global_uses=4165
+§CODE_DICT_OUTLINE app=viewer+modeller+erp functions=21099 outlined=20223 empty=876 steps=231467 touches=35231 placed=33620 own_line=1611 unplaced=0 untouched_outlined=13798
+§CODE_DICT_CALLS app=viewer+modeller+erp calls=182590 resolved=44998 rows=45757 (same_file=39627 module=1615 shared_object=2757 this=966 global_function=33; ambiguous=364) not_followed=137592 (a_local_or_parameter=6283 method_on_an_object=79584 built_in_or_unknown_name=15395 computed_or_chained=35821 no_function_of_that_name=508 more_than_4_candidates=1)
+§CODE_DICT_OUT file=/home/red1/.cache/bim_code_facts/code_facts.db bytes=58503168
+§EXIT 0

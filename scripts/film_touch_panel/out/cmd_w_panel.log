@@ -1,0 +1,18 @@
+$ node devtools/vscode/code-facts/tests/witness_codefacts_panel.js
+  PASS population-nonempty (36 rows)
+  PASS schema-valid (all 36 rows)
+  PASS the panel answers for the function the line is in
+  PASS T1 the panel's rows = the terminal's `q @touches` rows
+  PASS T2 every lit shape names rows of that function, a shape of the model and a declared effect
+  PASS T3 every row is drawn or listed "not on the picture", never both, never neither
+  PASS T9 the page draws it so: as many lit tiles as lit shapes, every class tile present, as many rows, off-rows and steps as the object holds
+  PASS the sample holds all three apps and at least one function that lights a shape
+  PASS redControl-detected (witness can fail)
+§WITNESS_CODEFACTS_PANEL pass=9 fail=0 ran=36
+  PASS T4 the panel's 20 shapes = the 20 classes of buildings/Duplex_extracted.db (1193 elements), and the committed light_model.gen.json is what the DB gives
+  PASS T5 light_model.json: 45 lines, 0 name a table or effect that does not exist · coverage: 44 of 116 BIM tables the viewer and the modeller touch (1624 of 1815 touching places); 55 more are ERP tables (slice S2) · red: a planted line for a table that does not exist is caught=true
+  PASS T6 a function that touches nothing: 10/10 say so, light no shape, and still show their steps
+  PASS T7 opened on replayRowsInto, cursor moved into isAdministrator: the object posted is isAdministrator (followed=true) · line 1 of erp/about_window.js (top-level code) posts "no function", not the last function=true · a click on a row opens its file=true
+  PASS T8 the page names no http(s) URL, forbids every source but its own nonce, may load no file, holds the 20 shapes; its script parses and carries the very render function T9 ran (true); the command is registered and listed
+§CODEFACTS_PANEL functions=36 rows_same=36/36 lit=104 lit_backed=36/36 drawn_same=36/36 not_on_picture=212 mapped=44/116 shapes=20 empty_said=10/10 follows_cursor=Y red=3/3 verdict=PASS
+§EXIT 0

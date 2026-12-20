@@ -1,0 +1,24 @@
+§BEATLEN beat=cover voice=0 typing=0.00 -> hold from narr.js
+§BEATLEN beat=b1 voice=10.99 typing=2.83 -> 13.82 (typing 2.83 + gap 0.3 + voice 9.49 + tail 1.2)
+§BEATLEN beat=o1 voice=6.67 typing=0.00 -> 7.17
+§BEATLEN beat=o2 voice=6.54 typing=0.00 -> 7.04
+§BEATLEN beat=o3 voice=7 typing=0.00 -> 7.5
+§BEATLEN beat=c1 voice=11.29 typing=2.83 -> 14.12 (typing 2.83 + gap 0.3 + voice 9.79 + tail 1.2)
+§BEATLEN beat=c2 voice=8.31 typing=5.25 -> 13.56 (typing 5.25 + gap 0.3 + voice 6.81 + tail 1.2)
+§BEATLEN beat=c3 voice=8.5 typing=0.00 -> 9
+§BEATLEN beat=m1 voice=7.31 typing=0.00 -> 7.81
+§BEATLEN beat=m2 voice=9.42 typing=0.00 -> 9.92
+§BEATLEN beat=m3 voice=7.31 typing=0.00 -> 7.81
+§BEATLEN beat=m4 voice=6.59 typing=0.00 -> 7.09
+§BEATLEN beat=t1 voice=7.75 typing=2.83 -> 10.58 (typing 2.83 + gap 0.3 + voice 6.25 + tail 1.2)
+§BEATLEN beat=t1a voice=5 typing=0.00 -> 5.5
+§BEATLEN beat=t1b voice=5.15 typing=0.00 -> 5.65
+§BEATLEN beat=t1c voice=3.28 typing=0.00 -> 3.78
+§BEATLEN beat=t2 voice=8.76 typing=0.00 -> 9.26
+§BEATLEN beat=t3 voice=8.4 typing=0.00 -> 8.9
+§BEATLEN beat=t4 voice=7.05 typing=0.00 -> 7.55
+§BEATLEN beat=t5 voice=9.24 typing=0.00 -> 9.74
+§BEATLEN beat=recap voice=0 typing=0.00 -> hold from narr.js
+§BEATLEN beat=trial voice=3.85 typing=0.00 -> 4.35
+§BEATLEN beat=close voice=0 typing=0.00 -> hold from narr.js
+§BEATLEN_DONE beats=20 total=200.4s
