@@ -22,6 +22,11 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | E1 | `code-facts new`: a row in, a stub + its declaration + its witness out | 3 Write | READY | A1 |
 | F1 | The cheat sheet as a guide page in the repo | 5 Community | READY | nothing |
 | F2 | Starter data: a stranger's first `q --db` works | 5 Community | READY (size gate inside) | nothing |
+| H1 | The course: exercises as rows, the page generated, self-checking | 5 Community | READY (its own builder) | nothing |
+| H2 | Course lessons 1 "Read" and 2 "Trust a change" | 5 Community | READY | H1; letter A (merged) |
+| H3 | Course lesson 3 "Change the code and put it back" | 5 Community | READY | H1; B1 for one row |
+| H4 | `code-facts drill`: the tool sets a new exercise each day | 5 Community | READY | nothing |
+| H5 | Course lesson 4 "Start something new" | 5 Community | WAITS | E1 |
 | ⛔ G1 | The commit gate RUNS the impact's witnesses | 2 Trust | OWNER | "May the bump gate run the witnesses of files that read what a changed file writes, within the 10-minute budget?" |
 | ⛔ G2 | A declaration GENERATES the access code that runs | 3 Write | OWNER | "May a row in the dictionary generate code a user's browser runs (today it only checks)?" |
 | ⛔ G3 | The add-on as a released install file | 5 Community | OWNER | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
@@ -233,6 +238,122 @@ this item ⛔ with the measured size (do not commit a large file to make a tutor
 **Witness:** `q 'new Query("elements_meta","ifc_class=?").setParameters("IfcDoor").count()' --db starter` = the count hand SQL
 gives on the real Duplex DB (14 on 2026-12-20); INCONCLUSIVE when the real DB is not on the machine; **red:** a starter file with
 one row removed is caught by the count.
+
+---
+
+## H — THE JASAD COURSE: exercises that build coding memory   (owner 2026-12-20; a SEPARATE builder from letters A to F)
+
+**Owner, 2026-12-20:** *"can you go to some exercises that I can follow?"* · *"Ie some developer course to exercise and build up coding
+memory"* · *"Triage specs for the course fully so a sonnet agent can build it."*
+**What it is.** The cheat sheet / Quick Start (F1) is a TOUR: do this, expect that. The course is PRACTICE: a QUESTION first, the
+learner types the command from memory and writes an answer down, THEN opens the hidden answer. Same tool, no new verb except H4.
+**The seed.** `scripts/jasad_course/seed_lesson1.txt` (in this PR's tree: the lesson set the session wrote and ran by hand on bim-ootb
+`241a51d3c`; the owner has it as his local sheet). Its 12 exercises are lesson 1's starting rows; re-run every one, trust none.
+
+**Order: H1 → H2 → H3 → H4. H5 waits on E1.** One BIMCompiler PR for H1 + H2 + H3; H4 is one bim-ootb PR + one BIMCompiler PR.
+All RULES FOR THE BUILDER above bind. The course builder writes its status under "STATUS — H" at the end of this section, nowhere else.
+
+### Decided (session, under the owner's standing line; do not re-open)
+1. **Exercises are ROWS, the page is generated.** ONE file `scripts/jasad_course/exercises.json`; ONE generator
+   `scripts/jasad_course/gen_course.js` writes `docs/JASADCourse.md`. Nobody types an answer into the page: the generator RUNS each
+   exercise's command and writes what came back. (Table-first; and the film builder found hand-typed counts stale after five weeks.)
+2. **Answers are hidden until opened**: `??? note "HOW"` and `??? success "CHECK"` (collapsed blocks; `pymdownx.details` is already on
+   in `mkdocs.yml`). The QUESTION is never collapsed.
+3. **An answer is stated so that it survives drift**: where a count moves with the code the page says "about N (measured on
+   `<short commit>`)" and the check allows the row's `tolerance`; a file or function name is exact; a line number is NEVER the answer
+   (the text to search for is).
+4. **No machine path, no private name** (the dev tools are a community FOSS project): "your checkout", never `~/bim-ootb` or `/home/`.
+   The short form `cf` is explained once at the top as `node devtools/code-facts/code-facts.js`.
+5. **A change exercise always carries its UNDO**, and is done in the learner's own worktree (the page's first block tells how to make one,
+   taken from Quick Start PART 0 when F1 exists, else from `docs/DeveloperGuide.md` §3).
+6. **A lesson the builder could not make behave as written is DROPPED with the measured reason in STATUS**, never reworded to look right.
+7. Page in the nav directly under the Developer Guide line (`mkdocs.yml` line "Developer Guide (read first …)"), title "JASAD course:
+   exercises". If F1's `JASADQuickStart.md` is already in the nav, the course goes right after it. `git merge origin/master` before the
+   push: another builder edits `mkdocs.yml` and this file's other sections.
+
+### H1 — the exercise table and the generator   (READY)
+**Build.** `scripts/jasad_course/exercises.json`, one row per exercise:
+`{ "id": "A2", "lesson": 1, "part": "Start from a table", "question": "…", "how": "cf q @writers tasks --limit 300",
+  "check": { "kind": "rows" | "count" | "last_row" | "contains" | "exit" | "none", "value": …, "tolerance": 0 },
+  "then": "… what to do by hand after (optional)", "lesson_learned": "… (optional)", "undo": "… (change exercises only)",
+  "needs": "dictionary" | "building:Duplex" | "worktree" | "vscode" }`
+- `kind` meanings: `rows` = the number in the tool's last line `N row(s)` · `count` = the single number printed · `last_row` = the last
+  data row holds these words · `contains` = the output holds this text · `exit` = the exit code · `none` = an open exercise (read and
+  reason; no number), said as such on the page.
+- `gen_course.js --root <bim-ootb checkout> [--write]`: expands `cf`, RUNS every row whose `needs` the machine has, fills `value` from
+  the run when `--write`, writes `docs/JASADCourse.md` (the header names the commit measured and the date). Without `--write` it is the
+  CHECK mode: it re-runs and prints one line per row `SAME | DRIFT (was, now) | NOT RUN (why)` and
+  `§JASAD_COURSE exercises= run= same= drift= not_run= verdict=`. `vscode` rows are never run (said as "by hand" on the page).
+- The dictionary it asks is a PRIVATE one (`CODE_FACTS_DICT=<tmp>`, built as the witnesses do:
+  `gen.writeDb(await gen.buildAll({ root }), file)`); it never runs `code-facts dict` into the shared file.
+**Witness** `scripts/tests/witness_jasad_course.js` (bim-compiler), `§JASAD_COURSE_W exercises= run= matched= not_run= page_same=
+no_machine_path= hidden= planted= red= verdict=`:
+C1 every runnable row re-run, its answer on the PAGE (read as plain text from `docs/JASADCourse.md`, not from the json) equals the
+run within tolerance · C2 `page_same`: the committed page equals what the generator writes now from the json · C3 the page holds no
+`/home/`, no `~/bim-ootb`, no private name (use the repo's existing name guard if one exists: `git grep -n "private" scripts | head`) ·
+C4 `hidden`: every HOW and CHECK is inside a collapsed block, every QUESTION is not · C5 planted: a copy of the json with one wrong
+`value` → that row is named DRIFT and the verdict is FAIL (**red**) · INCONCLUSIVE when no bim-ootb checkout is found or 0 rows ran.
+bim-ootb is found by `--root`, else `$BIM_OOTB_ROOT`, else the sibling folder `../bim-ootb`; never a hard-coded home path.
+**Done when:** the witness passes with `run ≥ 10`, and its red control fails.
+
+### H2 — Lesson 1 "Read" and Lesson 2 "Trust a change"   (READY; lesson 2 needs letter A on bim-ootb main: it is, #4201)
+**Lesson 1 (read; nothing is written).** The seed's parts, as rows: A start from a table (`@most-written`, `@writers`, `@readers`) ·
+B start from a file never opened (`@functions-of`, `@touches`, `@callers` with its 0-row lesson "no row = not proven by the text",
+`@outline` as an open exercise) · C the shared object and § lines (`@field-writers`, `@who-prints`) · D write the question yourself
+(`new Query(…)` on the dictionary and on a building; a saved question of your own). Add, each tried first: `@shared` (where the apps
+meet), `@kinds <file>`, `@calls-of`, `cf tag <§TAG>`, `cf loaded <file>`. Target 16 to 20 rows. Then **the daily drill** as its own
+block (pick any file never opened: `@functions-of` → one function → `@touches` → `@outline` → `@callers`; one sentence; open and check).
+**Lesson 2 (trust a change; still nothing written).** 6 to 8 rows on what letter A built: `cf impact <file> <function>` (question:
+"if I change this function, name two other functions that must be re-checked"), reading `Level` / `Kind` / `Why`, a function that
+writes nothing (the one-line answer), `cf q @proofs-of <file>` (which witness proves a file; `PROVES` vs `NAMES`), `@proves <witness>`.
+Read `cf help impact` and the A1 / A2 / A3 STATUS lines in this file for the real columns before writing a row.
+**Rule for both:** the builder picks the example functions FROM THE DICTIONARY (small, 2 to 6 touches, stable files), not from memory;
+no film / camera family file (`fx_*`, `effects`, `cinema_*`, `maxq_*`).
+
+### H3 — Lesson 3 "Change the code and put it back"   (READY; every exercise is TRIED by the builder in a scratch worktree first)
+Each row: DO, EXPECT (the exact line the tool prints, copied from the builder's saved log), UNDO, and the check that the tree is clean
+again (`git status --short` empty). Candidates, in this order; keep the ones that behave, drop the others under Decided 6:
+1. **A § line of your own, found again:** add `console.log('§MY_FIRST_TAG ok');` inside a small viewer function → build a private
+   dictionary → `cf q @who-prints §MY_FIRST_TAG` names the file and function. (Needs B1's private path for `dict`; if B1 is not on
+   main yet, this row is NOT RUN with that reason and the others go ahead.)
+2. **The writers contract goes red, then green:** a scratch file that writes a declared table, `git add`ed → `cf contract` prints the
+   `UNDECLARED writer:` line and exits 1 → remove the file → PASS. (B2's own red control; quote the real line.)
+3. **Core purity:** `Date.now()` added to a core ERP file → `cf pure` verdict FAIL naming the line → undo → PASS.
+4. **A witness from the stub:** `cf` / the add-on's *New witness for this file* → the new witness says INCONCLUSIVE until one check
+   is filled → the learner fills ONE check → PASS → delete the file.
+5. **The pre-ship checks on a real edit:** a one-word change in a comment of a precached file → `cf check` and `cf bump` (dry run) say
+   what a ship would need → `git checkout -- <file>`.
+6. **Impact of your own edit:** after row 1 or 5, `cf impact --changed` lists the witnesses to run.
+**Witness (added to W-JASAD-COURSE, in a TEMP worktree of the bim-ootb checkout that it creates and removes itself, never `--force`):**
+C6 each kept row's DO is applied by the witness, the EXPECT text is found, the UNDO applied, and the tree hash equals the hash before
+(`changed_then_clean=N/N`) · **red:** a row whose UNDO is left out is caught by the hash. Heavy: run alone, under `nice -n 19 ionice -c3`.
+
+### H4 — `code-facts drill`: the tool sets the exercise   (READY; a bim-ootb PR; small)
+**Why.** A page of fixed exercises is learned by heart in a week. The dictionary can set a new one every day, with no AI.
+**Build.** `devtools/code-facts/drill.js` (ONE lib, `st.Query` only) + the verb `drill` in the "Ask the code" group:
+`cf drill [--seed N] [--app viewer|modeller|erp]` picks ONE function from the dictionary (rule: 2 to 8 touch rows, at least one write,
+not a film / camera family file) and prints ONLY its file and name with five questions: which tables does it write · which does it
+read · which shared fields does it set · how many steps · who calls it. `cf drill --answer` (same seed, kept in
+`~/.cache/bim_code_facts/drill_last.json`) prints the rows from `@touches`, `@outline` (count) and `@callers`. Same seed = same
+function; no seed = the day's date as the seed, so one drill a day. Nothing is written to the tree.
+**Witness** `devtools/code-facts/tests/witness_drill.js`, `§DRILL_W seeds= picked= in_rule= answer_same= same_seed_same= red= verdict=`:
+for 50 seeds the picked function obeys the rule (hand SQL) · `--answer`'s rows equal `@touches` / `@callers` asked directly ·
+the same seed twice gives the same function · **red:** a pick rule that ignores "at least one write" is caught · INCONCLUSIVE with an
+empty dictionary. Then the four fast checks and W-CODEFACTS-CLI (the help now lists one more verb: update its expected count).
+**Guide:** Developer Guide §4.5 table: "give me something to practise on | terminal | `code-facts drill`, then `--answer`"; the course
+page's daily drill block names the verb (a one-row edit of `exercises.json`, regenerate).
+
+### H5 — Lesson 4 "Start something new"   (WAITS on E1 `code-facts new`; not READY)
+When E1 is on bim-ootb main: 4 to 6 rows (`new writer`, `new field`, `new witness`, `new question`; a dry run, then `--write`, then the
+contract passing, then UNDO). Same table, same generator, same witness. Until then the page ends with one line saying it is coming.
+
+### Publish (once, after H1 to H3 are merged)
+`scripts/safe_gh_deploy.sh` exactly as the RULES say (the `glassbowl_data.db` step; no timeout wrapper), then fetch
+`https://red1oon.github.io/BIMCompiler/JASADCourse/` and grep one QUESTION sentence. Add one line to `docs/DeveloperGuide.md` §4
+pointing at the course. The owner's local sheet is not the builder's to edit: report the URL so the session lead adds the pointer.
+
+### STATUS — H (the course builder appends here)
+_(nothing built yet: specced 2026-12-20)_
 
 ---
 
