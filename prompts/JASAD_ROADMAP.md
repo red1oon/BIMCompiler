@@ -17,6 +17,7 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | B1 | `code-facts dict` honours a private output path | 4 One door | ✅ #4205 | nothing |
 | B2 | Modeller and ERP writers contracts in CI | 2 Trust | ✅ #4205 | tell live sessions once |
 | C1 | `code-facts ratchet` + one baseline file | 2 Trust | READY | nothing |
+| C2 | The ratchet in CI: the dictionary may not read less after a PR | 2 Trust | READY | C1; tell live sessions once |
 | D1 | The dictionary windows: read-only, plain titles, tabs for steps / calls / fields | 4 One door | ⛔ shipped engine | nothing |
 | D2 | `scripts/dev.js` builds the dictionary | 4 One door | READY | B1 |
 | E1 | `code-facts new`: a row in, a stub + its declaration + its witness out | 3 Write | READY | A1 |
@@ -28,6 +29,9 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | H4 | `code-facts drill`: the tool sets a new exercise each day | 5 Community | READY | nothing |
 | H5 | Course lesson 4 "Start something new" | 5 Community | WAITS | E1 |
 | H6 | The course as a BOOK: a student exercise guide, a picture beside every step, printable PDF | 5 Community | READY (binding on H1 to H3) | H1 |
+| I1 | Completions from the dictionary (tables, columns, shared fields, § tags, global members) | 3 Write | READY | nothing |
+| I2 | Warnings as you type: what CI will say, before the push | 3 Write | READY | B2 (merged) |
+| I3 | Insert the house pattern: a read / write of a table copied from how the app already does it | 3 Write | READY | nothing |
 | ⛔ G1 | The commit gate RUNS the impact's witnesses | 2 Trust | OWNER | "May the bump gate run the witnesses of files that read what a changed file writes, within the 10-minute budget?" |
 | ⛔ G2 | A declaration GENERATES the access code that runs | 3 Write | OWNER | "May a row in the dictionary generate code a user's browser runs (today it only checks)?" |
 | ⛔ G3 | The add-on as a released install file | 5 Community | OWNER | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
@@ -164,6 +168,38 @@ than now on a "down" ratchet → WORSE, exit 1 (**red**) · `--write` on a WORSE
 **Then:** in `prompts/SCALE_SUSTAIN_RATCHETS.md` §RESULT write the pointer here, and tell the session lead to repoint the
 'resume Fable review' trigger (a memory file: not the builder's to edit).
 **Not in this item:** the ratchet as a CI check (after a week of local use; own decision).
+
+## C2 — The ratchet in CI: the dictionary may not read LESS after a PR   (READY; needs C1; tell the live sessions once)
+**Issue (owner 2026-12-20):** *"JASAD and present vibe coding is compatible but I am worried they may drift apart perhaps some
+structural change during code expansion."* Measured state: CI fails an undeclared module, an undeclared table writer, an impure core
+file. It does NOT fail code written in a shape the dictionary cannot read: that code merges green and the dictionary just knows less.
+It happened once: `viewer/grid_drag.js` bound the shared object late and the field index saw 0 of its 61 sites until G11.
+**Decided (session; this replaces C1's line "Not in this item: the ratchet as a CI check"):** the READ-COVERAGE ratchets gate every
+PR from the day C1 is on main; the size / memory ratchets (F-2) stay local.
+**Build.** (1) In `ratchets.json` mark the coverage ratchets `"gate": true`. They are numbers the generators ALREADY print (extract,
+never invent): `§APP_SURFACE phantom=` and `untied=` (down) · `§CODE_DICT parse_errors=` (down) · statements with `Certainty` DYNAMIC
+or UNKNOWN (down) · the count of distinct `DbHandle` names in `CF_TableAccess` (down: a new handle NAME is a new shape) ·
+`§CODE_DICT_CALLS ambiguous=` (down) · functions with an outline as a share of named functions (up, tolerance 0.5 point) ·
+`§TABLE_CONTRACT_ALL` undeclared (down). Read the real line names in the generators before writing a `how`; a number none of them
+prints is NOT added. (2) `code-facts ratchet --gate`: runs only the gated ones off ONE private dictionary build, exits 1 on any WORSE,
+and for each WORSE prints WHERE: the rows that are new against the base (`--base origin/main`: the new DYNAMIC statements, the new
+untied sites, the new handle name, each as `File | Line | Function | What`), then the two ways out in plain words: *write it in a
+shape the dictionary reads (see the rows of the same table: `code-facts q @writers <table>`)*, or *accept it:
+`code-facts ratchet --accept <name> --why "<reason>"`*, which moves the baseline AND stores `why`, `accepted_at` (commit) on that
+line, so the acceptance is a reviewed line of the PR's diff. `--write` still never stores a worse value. (3) `ci.yml` `fast-checks`:
+one step "The dictionary reads no less (W-RATCHET-GATE)", same "the verdict line must say PASS" rule as its neighbours. Measure the
+step on the runner; over 90 s → build the dictionary once in the job and share the file with the contract step (say which was done).
+**Before the merge:** one information-only message to each live local session (as B2): "after this PR, a change that makes the code
+dictionary read less (SQL built at run time, a new database handle name, an untied use of the shared object) fails CI with the rows
+and the fix; `code-facts ratchet --gate` shows it locally".
+**Witness** `devtools/code-facts/tests/witness_ratchet_gate.js`, `§RATCHET_GATE_W gated= measured= worse_caught= where_rows= accepted_with_why=
+accept_without_why_refused= planted= red= verdict=`: in a temp copy of a small tree with its own baseline: R1 a planted file with one
+run-time-built statement → that ratchet WORSE, exit 1, the WHERE rows name the planted file and line · R2 a planted new handle name
+→ caught, named · R3 `--accept` without `--why` refuses; with it the gate passes and the line holds the reason · R4 an unchanged tree
+= SAME, exit 0 · **red:** a gate that compares totals but skips the handle count lets R2 through · INCONCLUSIVE when no gated ratchet
+could be measured. Then the fast checks.
+**Guide:** Developer Guide §4.5 table: "did my change make the code harder to read for the tools | terminal | `code-facts ratchet --gate`";
+§9 (breakers) one line.
 
 ## D1 — The dictionary windows: read-only, plain titles, tabs for steps, calls and fields   (READY)
 **State.** `code-facts dict --bundle` stages two windows through Ninja (`CF Table`, `CF Module`); a row can be typed over (it changes
@@ -458,6 +494,86 @@ pictures (the cover, a terminal exercise, a VS Code exercise) and wait for the r
 pointing at the course. The owner's local sheet is not the builder's to edit: report the URL so the session lead adds the pointer.
 
 ### STATUS — H (the course builder appends here)
+_(nothing built yet: specced 2026-12-20)_
+
+---
+
+## I — JASAD WRITES WITH YOU: help while you type, fed only by the dictionary   (owner 2026-12-20: "Yes do that")
+
+**Owner, 2026-12-20:** *"Does the roadmap also lay out how JASAD can be a writer or code assistant?"* It did only in part (E1 starts a
+skeleton; A2 / A3 say what a change touches). This letter is the part that works WHILE the developer types. **No AI, no network, no
+guess:** every suggestion is a row of the dictionary or a pattern COPIED from code that already exists (the project's prime rule:
+extract, copy patterns you find, never invent); where the dictionary has no row the tool offers nothing and says why.
+**One implementation:** the logic of each item is ONE lib under `devtools/code-facts/` that takes (file text, cursor, dictionary) and
+returns ROWS; the VS Code add-on and a terminal verb both call it (the terminal verb is also how the witness judges it). The add-on
+stays plain JS with no dependency (`§CODEFACTS_ISOLATION deps=0`). Nothing a deployed page loads changes.
+**Keep it quiet (the lane's rule):** a WARNING only where CI would fail the same thing; everything else is a suggestion that appears
+when asked for (the completion list) or a grey hint. A setting `codeFacts.assist` (`on` / `hints-off` / `off`) turns it down.
+**Order: I1 → I2 → I3.** One bim-ootb PR per item (each is useful alone), one BIMCompiler PR per item for status + guide + cheat sheet step.
+
+### I1 — Completions from the dictionary   (READY)
+**Build.** `devtools/code-facts/complete.js` `complete({ file, text, offset, dict })` → rows `Label | Kind | Detail | Insert | From`;
+the verb `code-facts complete <file> <line> <col> [--json]`; in the add-on ONE `registerCompletionItemProvider` for JavaScript that
+maps the rows to items. What is offered, each only in its own place (found by the PARSER, `lib/js_facts.js` / espree: inside which
+string literal, after which token; never a regex over the line):
+| Where the cursor is | Offered | From |
+|---|---|---|
+| in a SQL string, after `FROM` / `JOIN` / `INTO` / `UPDATE` / `TABLE` | table names of THIS app's databases, most-used first; Detail = "N writers, M readers" | `CF_Table`, `CF_TableAccess` |
+| in a SQL string, where a column fits and the statement's table is known | that table's columns | `CF_Table.Columns` |
+| after the shared object's name and a dot (the name TIED in this file, G13) | its fields, Detail = the file that sets it | `CF_Field`, `CF_FieldAccess` |
+| in a string that starts with `§` | the § tags this file or its module already prints, then the app's | `CF_Tag`, `CF_TagSite` |
+| after a published global's name and a dot (`ModelLayer.`, `Bonsai.` …) | the members other files use | `CF_Global`, `CF_GlobalUse` |
+Nothing is offered in comments, in a string that is not SQL (judged as G0 judges: the text parses as a statement prefix), or when the
+dictionary is stale for this file (the status bar says "dictionary is older than this file: run Build").
+**Witness** `devtools/code-facts/tests/witness_complete.js`, `§COMPLETE_W places= cases= same_as_hand_sql= offered_in_comment= offered_in_plain_string=
+stale_said= addon_same= planted= red= verdict=`: population = 40 real cursor places taken from the dictionary (10 table places from
+`CF_TableAccess` lines, 10 field places, 10 tag places, 10 global places): the offered set equals a hand-SQL list written apart ·
+planted file: a cursor in a comment and in a plain string offer nothing (**red:** a line-regex version offers there) · the add-on
+provider (through the shared vscode stub) returns the same labels as the verb · INCONCLUSIVE with an empty dictionary.
+**Guide:** §4.1 list of what the add-on does; cheat sheet / Quick Start: one step "type FROM and pick a table".
+
+### I2 — Warnings as you type: the rules CI will apply, before you push   (READY; B2 is merged)
+**Build.** `devtools/code-facts/advise.js` `advise({ file, text, dict, questions })` → rows `Line | Col | Rule | Severity | Message | Fix`;
+the verb `code-facts advise <file>`; in the add-on ONE diagnostic collection `code-facts-advise` refreshed on save (not on every key).
+| Rule | Fires when | Severity | Quick fix (a code action) |
+|---|---|---|---|
+| `undeclared-writer` | this file writes a table and is not on that table's line in `<app>/questions.json` (the SAME function W-TABLE-CONTRACT uses: import it, do not rewrite it) | Warning (CI fails it) | add this file to that line (`gen_code_dict --declare`'s own writer) |
+| `unknown-table` | a SQL literal names a table no database of this app has | Information | the three nearest names |
+| `unknown-column` | a column the named table does not have | Information | the nearest names |
+| `run-time-sql` | a statement whose table name is built while the program runs, where every piece is a literal in the same function | Hint | none: the message names C2's ratchet |
+| `new-field` | the first write anywhere of a field of the shared object | Hint | "declare its owner: `code-facts new field …`" (text only until E1 is on main) |
+| `untied` | a use of the shared object the index cannot tie (G13's `untied`) | Hint | none |
+Existing collections (`code-facts-core-pure`, `-catalog`, `-bump`) are not touched and nothing is reported twice.
+**Witness** `devtools/code-facts/tests/witness_advise.js`, `§ADVISE_W rules= clean_files= false_alarms= planted= caught= contract_same= fix_applied= red= verdict=`:
+V1 on main, for all three apps: `undeclared-writer` rows = W-TABLE-CONTRACT's undeclared list (0 today) and `false_alarms` on the
+Warning rule = 0 over every file · V2 the Information / Hint rules counted over the whole tree and the count STATED (a rule that
+fires on more than 3 % of files is too loud: lower it to off-by-default and say so) · V3 planted file per rule → caught at the right
+line · V4 the `undeclared-writer` quick fix makes the contract pass · **red:** a writer rule that ignores `questions.json` flags every
+writer · INCONCLUSIVE with no dictionary.
+**Guide:** §4.1; §5 (change flow) one line: "the editor shows what CI will say".
+
+### I3 — Insert the house pattern: a read or a write of a table, copied from how this app already does it   (READY)
+**Why.** The fastest way to keep new code in the shape the dictionary reads is to hand the developer that shape.
+**Build.** `devtools/code-facts/pattern.js` `pattern({ app, file, table, mode, dict })` → rows `Rank | Uses | Handle | SqlText | ExampleFile | ExampleLine`:
+the statements of `CF_TableAccess` for that table and mode in that app, grouped by their SHAPE (the SQL text with literals and
+parameter values replaced by `?`), most used first; the handle offered is the one THIS file already uses most (else the app's most
+used for that table). The verb `code-facts pattern <table> --mode R|W [--file <file>]`; the add-on command *Code Facts: Insert a read /
+write of a table…* (pick the table, pick a ranked row, it inserts the statement at the cursor with the handle and `?` parameters and a
+comment naming the example it was copied from). It inserts TEXT a person completes; it never writes a file by itself, and for a write
+it reminds of `undeclared-writer` (I2 shows it on save). A table with no statement of that mode in the app: "no example in this app",
+nothing invented.
+**Witness** `devtools/code-facts/tests/witness_pattern.js`, `§PATTERN_W tables= shapes= rank_same= inserted_parses= inserted_is_read_by_dict=
+no_example_said= planted= red= verdict=`: for the 20 most-written tables the top shape and its count equal hand SQL · the inserted text,
+put into a scratch file and run through `gen_code_dict`, yields the SAME table, mode and `Certainty=EXACT` (the pattern is one the
+dictionary reads: the point of the item) · a table with no writer says so · **red:** a version that offers the most recent statement
+instead of the most used fails `rank_same`.
+**Guide:** §4.4 one paragraph "copy how the app already does it"; a course exercise (the course builder adds a row to lesson 4).
+
+### For the owner, not built here: the rule for AI sessions
+The three lines proposed for `~/bim-compiler/CLAUDE.md` (use `context` / `impact` before a change, start code with `new`, no new shape
+without its dictionary rule) are the owner's to approve; the session lead holds the draft.
+
+### STATUS — C2 and I (the builder appends here)
 _(nothing built yet: specced 2026-12-20)_
 
 ---
