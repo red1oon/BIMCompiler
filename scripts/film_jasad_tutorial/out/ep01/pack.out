@@ -1,0 +1,2 @@
+§CODEFACTS_PACK id=bim-devtools.code-facts version=0.1.0 files=21 bytes=76393 source=e4926873e0c0 file=/tmp/wt-ootb-jasad-film/devtools/vscode/dist/code-facts-0.1.0.vsix
+install:  code --install-extension devtools/vscode/dist/code-facts-0.1.0.vsix      (or: Extensions view ▸ … ▸ Install from VSIX)

@@ -1,0 +1,77 @@
+// ⚠ DO NOT REMOVE — JASAD tutorial series (prompts/FILM_IMMERSIVE_SOFTWARE.md "# JASAD TUTORIAL SERIES"; the helper half of scripts/film_touch_panel/cards.js, Film 10): the card toolkit every episode's cards use.
+// HOUSE STYLE (prompts/FILM_NARRATION.md): a TYPED terminal strip ABOVE (every line typed character by character, real key sounds; the real output lines from out/epNN/cmd_*.log; ONE font), a caption bar, the REAL thing BELOW
+// (a still of the real VS Code cropped to the part that changes, or a plain panel that says it is a panel), the bottom 210 px empty for the captions. Layout 'n' = strip 300 px + frame 540 px; 'c' = strip 120 px + frame 720 px.
+'use strict';
+const fs = require('fs'), path = require('path'), Cm = require('./common.js'), OUT = Cm.OUT, SV = (() => { try { return Cm.rd('shots_vsc.log'); } catch (e) { return ''; } })();
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'), pics = {}, img = f => pics[f] || (pics[f] = 'data:image/png;base64,' + fs.readFileSync(f).toString('base64'));
+const TERM = '#4ade80', APP = '#38bdf8', AMB = '#fbbf24', RED = '#FF6B78', ORG = '#e0843a', BLU = '#4a9be8';
+const FS = 20, CPL = Math.floor((1920 - 76) / (0.602 * FS));
+const LAYS = { n: { TH: 300, LH: 540 }, c: { TH: 120, LH: 720 } }; Object.values(LAYS).forEach(l => { l.BAR = 30; l.LY = l.TH + l.BAR; l.ROWS = Math.floor((l.TH - 28) / (FS * 1.36)); });
+const N = LAYS.n;
+const css = l => `*{box-sizing:border-box;margin:0;padding:0} body{width:1920px;height:1080px;background:#0f172a;color:#F3EEE8;font-family:'DejaVu Sans',sans-serif;overflow:hidden;position:relative}
+.term{position:absolute;left:0;top:0;width:1920px;height:${l.TH}px;background:#0b0f17;padding:10px 34px;font-family:'DejaVu Sans Mono',monospace;font-size:${FS}px;line-height:1.36;overflow:hidden;border:4px solid ${TERM}}
+.tag-t{position:absolute;right:10px;top:8px;background:${TERM};color:#04120a;font-weight:700;font-size:17px;padding:2px 10px;z-index:6}
+.cmd{white-space:pre-wrap;word-break:break-all;color:#F3EEE8} .cmd:before{content:'$ ';color:${TERM}} .cmd.pal:before{content:'> ';color:${TERM}} .ans{white-space:pre-wrap;word-break:break-all;color:${AMB}} .bad{color:#f87171;font-weight:700} .good{color:#4ade80;font-weight:700}
+.cur{display:inline-block;width:11px;height:20px;background:${TERM};vertical-align:-4px;margin-left:2px}
+.bar{position:absolute;left:0;right:0;top:${l.TH}px;height:${l.BAR}px;background:#1e293b;color:#94a3b8;font-size:18px;line-height:${l.BAR}px;padding:0 28px;letter-spacing:1px;white-space:nowrap;overflow:hidden} .bar b{color:#7dd3fc}
+.low{position:absolute;left:0;top:${l.LY}px;width:1920px;height:${l.LH}px;overflow:hidden;background:#10161f} .low img{position:absolute}
+.fr{position:absolute;left:0;top:${l.LY}px;width:1920px;height:${l.LH}px;border:4px solid ${APP};z-index:5;pointer-events:none} .tag-a{position:absolute;right:10px;top:${l.LY + 8}px;background:${APP};color:#04121f;font-weight:700;font-size:17px;padding:2px 10px;z-index:6}
+.pan{padding:44px 90px;font-size:34px;line-height:1.5;color:#e2e8f0} .pan h3{color:#94a3b8;font-size:22px;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;font-weight:400} .pan b{color:${AMB}} .pan .big{font-size:54px;font-weight:700;margin-bottom:10px} .pan .m{font-family:'DejaVu Sans Mono',monospace;font-size:25px;line-height:1.5;white-space:pre-wrap;color:#cbd5e1}`;
+const colorize = s => esc(s).replace(/verdict=PASS/g, 'verdict=<span class="good">PASS</span>').replace(/verdict=FAIL/g, 'verdict=<span class="bad">FAIL</span>');
+const rowsOf = l => Math.max(1, Math.ceil((l.s.length + 2) / CPL));
+const termHtml = (lines, typing, L, tag) => { const all = lines.concat(typing != null ? [{ t: 'cmd', s: typing.s, cur: true, pal: typing.pal }] : []); let keep = [], n = 0;
+  for (let i = all.length - 1; i >= 0; i--) { const r = rowsOf(all[i]); if (n + r > L.ROWS) break; n += r; keep.unshift(all[i]); }
+  return `<div class="term" data-rows="${n}">` + keep.map(l => l.t === 'ans' ? `<div class="ans">${colorize(l.s)}</div>` : `<div class="cmd${l.pal ? ' pal' : ''}">${esc(l.s)}${l.cur ? '<span class="cur"></span>' : ''}</div>`).join('') + `</div><div class="tag-t">${tag || 'IN THE TERMINAL'}</div>`; };
+const frame = (termH, barTxt, lowH, L) => `<!doctype html><html><head><meta charset="utf-8"><style>${css(L)}</style></head><body>${termH}<div class="bar">${barTxt}</div>${lowH}</body></html>`;
+// a plain panel (layout 'n' only: it holds 540 px)
+const cut = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
+// the real VS Code: a region of the 1920x1080 still shown full width (x, y, w in still pixels; its height is implied by the layout), with drawn boxes and lines placed in the still's own pixels
+const dims = f => { const b = fs.readFileSync(f); return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) }; };
+const boxesOf = n => { const l = SV.split('\n').filter(x => x.startsWith('§FILM_BOXES name=' + n + ' ')).pop(); return l ? JSON.parse(l.slice(('§FILM_BOXES name=' + n + ' ').length)) : {}; };
+const shotOf = n => { const l = SV.split('\n').filter(x => x.startsWith('§FILM_SHOT name=' + n + ' ')).pop(); return JSON.parse(l.slice(('§FILM_SHOT name=' + n + ' ').length)); };
+const real = (still, x, y, w, L, label, ann, tag) => { const f = path.join(OUT, 'stills', still + '.png'), d = dims(f), s = 1920 / w, h = w * L.LH / 1920; if (d.w !== 1920 || d.h !== 1080) throw new Error(still + ' is ' + d.w + 'x' + d.h);
+  const X = px => Math.round((px - x) * s * 10) / 10, Y = py => Math.round((py - y) * s * 10) / 10; let svg = '';
+  (ann || []).forEach(a => { const c = a.c || AMB;
+    if (a.box) { const b = a.box, pad = a.pad == null ? 5 : a.pad; svg += `<rect x="${X(b[0]) - pad}" y="${Y(b[1]) - pad}" width="${(b[2] - b[0]) * s + 2 * pad}" height="${(b[3] - b[1]) * s + 2 * pad}" rx="8" fill="none" stroke="${c}" stroke-width="${a.w || 4}"/>`;
+      if (a.label) { const lw = a.label.length * 11.6 + 24, lx = Math.max(6, X(b[0]) - pad - lw - 10), ly = Math.max(4, Math.min(L.LH - 36, Y(b[1]) - pad + 2)); svg += `<rect x="${lx}" y="${ly}" width="${lw}" height="30" rx="15" fill="${c}"/><text x="${lx + 12}" y="${ly + 21}" font-size="19" font-weight="700" fill="#0b0f17" font-family="DejaVu Sans">${esc(a.label)}</text>`; } }
+    if (a.line) { const p = a.line, x1 = X(p[0]), y1 = Y(p[1]), x2 = X(p[2]), y2 = Y(p[3]), cx = X(p[4]), cy = Y(p[5]), cx2 = X(p[6]), cy2 = Y(p[7]);
+      svg += `<path d="M${x1},${y1} C${cx},${cy} ${cx2},${cy2} ${x2},${y2}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="7" fill="${c}"/><circle cx="${x2}" cy="${y2}" r="7" fill="${c}"/>`; } });
+  return { html: `<div class="low"><img src="${img(f)}" style="left:${-x * s}px;top:${-y * s}px;width:${1920 * s}px"><svg style="position:absolute;left:0;top:0;width:1920px;height:${L.LH}px" xmlns="http://www.w3.org/2000/svg">${svg}</svg></div><div class="fr"></div><div class="tag-a">${tag || 'THE REAL VS CODE'}</div>`,
+    bar: '▲ <b>' + (L === LAYS.c ? 'the command typed' : 'terminal') + '</b> &nbsp;·&nbsp; ▼ <b>' + esc(label) + '</b>' + ((ann || []).length ? ' &nbsp;· boxes drawn from the panel\'s own layout' : ', the real editor with the Code Facts add-on (private display, throwaway profile)'), still, region: [x, y, w] }; };
+// a typed sequence: steps = [{ cmd, ans:[lines], low, low2, pal }]; 2 characters per still; a middle step's answer holds 28 frames, the last step's answers take the rest of the beat
+const seq = (steps, pre, L, tag) => { const s = [], lines = (pre || []).slice(); steps.forEach((p, si) => { const last = si === steps.length - 1, mk = (typing, low) => ({ html: frame(termHtml(lines, typing, L, tag), low.bar, low.html, L) });
+    s.push(Object.assign(mk({ s: '', pal: p.pal }, p.low), { frames: si === 0 ? 14 : 4 }));
+    for (let k = 2; k < p.cmd.length; k += 2) s.push(Object.assign(mk({ s: p.cmd.slice(0, k), pal: p.pal }, p.low), { frames: 1, key: 'k' }));
+    s.push(Object.assign(mk({ s: p.cmd, pal: p.pal }, p.low), { frames: 1, key: 'k' })); s.push(Object.assign(mk({ s: p.cmd, pal: p.pal }, p.low), { frames: 8, key: 'r' }));
+    lines.push({ t: 'cmd', s: p.cmd, pal: p.pal }); (p.ans || []).forEach(a => lines.push({ t: 'ans', s: a }));
+    const lows = [].concat(p.low2 || p.low), hold = p.holdFrames;
+    if (last) lows.forEach((l, i) => s.push({ html: frame(termHtml(lines, null, L, tag), l.bar, l.html, L), frames: (hold && i < lows.length - 1) ? hold : null })); else s.push({ html: frame(termHtml(lines, null, L, tag), lows[0].bar, lows[0].html, L), frames: 28 }); });
+  return { stills: s, lines }; };
+const hold = (lines, lows, L, tag) => lows.map((l, i) => ({ html: frame(termHtml(lines, null, L, tag), l.bar, l.html, L), frames: l.frames || null }));
+const CH = `*{box-sizing:border-box;margin:0;padding:0} body{width:1920px;height:1080px;background:#0b0f17;color:#F3EEE8;font-family:'DejaVu Sans',sans-serif;overflow:hidden;position:relative} .ch{text-align:center;margin-top:250px}
+.k{font-size:34px;color:${RED};letter-spacing:6px} .t1{font-size:88px;font-weight:700;margin-top:24px;line-height:1.15} .s{font-size:38px;color:#cbd5e1;margin-top:34px} .c{font-size:24px;color:#94a3b8;margin-top:60px}`;
+const full = inner => `<!doctype html><html><head><meta charset="utf-8"><style>${CH}</style></head><body>${inner}</body></html>`, CO = `<span style="color:${RED}">`, CE = '</span>';
+// a table printed by the command, cut into its columns by the header's own positions
+const parseTable = lines => { const L = lines.filter(l => l.trim() && !/^\$ /.test(l)), h = L[0], cols = [...h.matchAll(/\S+/g)].map(m => ({ name: m[0], at: m.index })); return L.slice(1).filter(l => !/row\(s\)/.test(l)).map(l => { const o = {}; cols.forEach((c, i) => { o[c.name] = l.slice(c.at, i + 1 < cols.length ? cols[i + 1].at : undefined).trim(); }); return o; }); };
+
+const LEG = (a, b, tag) => `<div class="leg"><span class="lg1">${a}</span> <span class="lg2">${b}</span><span class="lgt">${tag}</span></div>`;
+const LEGCSS = `.leg{position:absolute;left:54px;top:18px;white-space:nowrap} .lg1{font-size:54px;font-weight:800;color:#F3EEE8;letter-spacing:1px;margin-right:16px} .lg2{font-size:54px;font-weight:800;color:${RED};letter-spacing:1px} .lgt{font-size:20px;color:#94a3b8;margin-left:22px;letter-spacing:2px;text-transform:uppercase} svg.ln{position:absolute;left:0;top:0;width:1920px;height:${N.LH}px;pointer-events:none}`;
+// the script that draws the lines INSIDE a rendered panel, from the boxes the browser laid out (so a line always ends on the word it names)
+const LINES = links => `<svg class="ln" id="ln"></svg><script>(function(){var L=${JSON.stringify(links)},svg=document.getElementById('ln'),low=svg.parentElement.getBoundingClientRect();
+function box(id){var e=document.getElementById(id);if(!e)return null;var r=e.getBoundingClientRect();return{l:r.left-low.left,r:r.right-low.left,t:r.top-low.top,b:r.bottom-low.top,cx:(r.left+r.right)/2-low.left,cy:(r.top+r.bottom)/2-low.top};}
+L.forEach(function(k){var a=box(k[0]),b=box(k[1]);if(!a||!b)return;var x1,y1,x2,y2,d;if(k[4]==='down'){x1=a.cx;y1=a.b+2;x2=b.cx;y2=b.t-2;d='M'+x1+','+y1+' L'+x2+','+y2;}else{x1=a.r+3;y1=a.cy;x2=b.l-3;y2=b.cy;var m=(x1+x2)/2;d='M'+x1+','+y1+' C'+m+','+y1+' '+m+','+y2+' '+x2+','+y2;}
+svg.innerHTML+='<path d="'+d+'" fill="none" stroke="'+k[2]+'" stroke-width="'+(k[3]?2:4)+'" stroke-opacity="'+(k[3]?0.35:1)+'" stroke-linecap="round"/><circle cx="'+x1+'" cy="'+y1+'" r="'+(k[3]?4:6)+'" fill="'+k[2]+'" fill-opacity="'+(k[3]?0.35:1)+'"/><circle cx="'+x2+'" cy="'+y2+'" r="'+(k[3]?4:6)+'" fill="'+k[2]+'" fill-opacity="'+(k[3]?0.35:1)+'"/>';});document.body.setAttribute('data-lines',svg.querySelectorAll('path').length);})();</script>`;
+const panel = (inner, bar) => ({ html: `<div class="low">${inner}</div>`, bar: '▲ <b>terminal</b> &nbsp;·&nbsp; ▼ ' + bar });
+const nf = n => Number(n).toLocaleString('en-US'), Cc = LAYS.c;
+const cover = (n, question, title, sub) => [{ html: full('<div class="ch"><div class="k">JASAD &nbsp;·&nbsp; TUTORIAL ' + n + '</div><div class="t1">' + title + '</div><div class="s">' + sub + '</div><div class="c">' + question + ' · English · every line typed, every number read from a log</div></div>'), frames: null }];
+const trial = () => [{ html: full('<div class="ch" style="margin-top:330px"><div class="t1" style="font-size:72px">Still on trial. ' + CO + 'Testers are welcome.' + CE + '</div><div class="s">Please contact red1org@gmail.com</div></div>'), frames: null }];
+// the last card: prior art read for this work, credentials from the build's own logs (shared + the episode's), measured cost and limits, licence
+const closeCard = (S, F, EPX) => { const col = (h, li) => '<div><h2>' + h + '</h2><ul>' + li.map(x => '<li>' + x + '</li>').join('') + '</ul></div>', W = S.witness || {};
+  const css2 = '<style>.lc{margin:100px 70px 0} .lc h1{font-size:40px} .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:34px;margin-top:24px} .cols h2{font-size:20px;color:#94a3b8;letter-spacing:3px;text-transform:uppercase;font-weight:400;margin-bottom:10px} .cols li{font-size:20px;line-height:1.34;margin:0 0 8px 20px;color:#e2e8f0} .cols code{font-family:"DejaVu Sans Mono",monospace;font-size:17px;color:#cbd5e1} .cr{position:absolute;left:70px;right:70px;bottom:70px;font-size:17px;color:#94a3b8;line-height:1.4}</style>';
+  const prior = ['<code>prompts/CODE_ARCHITECTURE_DESIGN.md</code> PART G (the Code Dictionary, the outline, the call table, the touch panel; decisions and limits)', 'iDempiere <code>Query.java</code>: the Query the questions are written with (read for Film 9)', 'Built on VS Code\'s own hover, definition, reference and command-palette parts: the add-on adds answers, not a second editor',
+    'Not looked up for this series: other tools that index a code base into tables; none is claimed to be absent'];
+  const cred = ['bim-ootb <code>' + esc((F.head || '').slice(0, 9)) + '</code> (origin/main, read in a throwaway worktree)'].concat((EPX.credentials || []).map(x => '<code>' + esc(x) + '</code>')).concat(['<code>' + esc(W.contract || '?') + '</code>']);
+  const cost = ['Build the dictionary: <b>' + (S.dict.ms / 1000).toFixed(1) + ' s</b> on this laptop, <b>' + (S.dict.bytes / 1048576).toFixed(0) + ' MB</b> file, measured'].concat(EPX.cost || []).concat(['No assistant and no network call inside the tool: a dictionary, a checker, and questions', 'Guide: <code>' + esc(EPX.guideUrl.replace('https://', '')) + '</code>', 'MIT licence · github.com/red1oon/bim-ootb · red1org@gmail.com']);
+  return [{ html: full(css2 + '<div class="lc"><h1>JASAD: what it learned from, ' + CO + 'what proves it' + CE + ', what it costs</h1><div class="cols">' + col('prior art · read for this work', prior) + col('credentials · from the build\'s logs', cred) + col('cost · limits · licence', cost) +
+    '</div><div class="cr">Key sounds: eklee and qubodup, OpenGameArt "Single Key Press Sounds", CC BY 3.0 · pictures: the real VS Code with the Code Facts add-on (a private display, a throwaway profile, on the CPU) and the commands\' own output; panels are marked as panels · voice: Kokoro, on this machine</div></div>'), frames: null }]; };
+module.exports = { OUT, SV, TERM, APP, AMB, RED, ORG, BLU, FS, CPL, LAYS, N, C: Cc, esc, cut, dims, boxesOf, shotOf, real, seq, hold, full, CO, CE, nf, parseTable, LEG, LEGCSS, LINES, panel, frame, termHtml, cover, trial, closeCard, img };
