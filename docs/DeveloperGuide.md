@@ -384,6 +384,8 @@ To run the browser witnesses you also need a Chromium (Playwright's copy is used
 
 ## 4. Finding things
 
+The tools of this section have one name: **JASAD, "JS in AD"**: our JavaScript described in an Application Dictionary (tables, fields, functions, calls as rows), so the code can be read, asked and changed with near the help of an AI assistant, and with no AI in the tool. Code Facts (§4.1) is its hands, the Code Dictionary (§4.4) its tables, the cockpit (§4.5) its map.
+
 | You want | Do this |
 |---|---|
 | Where a function or global is defined | **F12** works for true globals (`setupScene` → `viewer/scene.js`) and, through `types/globals.gen.d.ts`, for about 6 in 10 UMD globals' members (`ADParser.init` → `erp/ad_parser.js`). The rest: search for `X = ` or `function X`. |
@@ -751,7 +753,7 @@ when it reads a statement. The dictionary has four such coded columns; everythin
 | `CF_Table` | table any statement names | `Name`, `Apps`, `Kind`, `Source`, `Columns`, `Readers`, `Writers` |
 | `CF_TableAccess` | place where a statement touches a table | `TableName`, `Mode`, `File`, `Line`, `FunctionName`, `Certainty`, `Why`, `SqlText`, `DbHandle` |
 | `CF_ModuleTable` | file × table × mode | `Name`, `Mode`, `Sites` (how many places) |
-| `CF_Field` / `CF_FieldAccess` | field of the shared object `APP` / place that sets or reads it | `FieldName`, `Mode` (`W` sets, `R` reads), `File`, `Line`, `FunctionName` |
+| `CF_Field` / `CF_FieldAccess` | field of the shared object `APP` / place that sets or reads it | `FieldName`, `Mode` (`W` sets, `R` reads), `File`, `Line`, `FunctionName`, `Certainty` (`EXACT`: the name is the shared object by its declaration; `PROBABLE`: by its name only, as a parameter `A` or `D.A`; `TEXT`: inside a string) |
 | `CF_Tag` / `CF_TagSite` | `§` tag / place that prints it | `TagName`, `File`, `Line`, `FunctionName` |
 | `CF_Global` / `CF_GlobalUse` | module a file publishes (`Bonsai`, `ModelTrade` …) / place another file uses it | `GlobalName`, `Member`, `Mode` (`C` calls, `R` reads, `W` sets), `File`, `Line`, `FunctionName` |
 | `CF_Touch` (a view) | anything a function touches | `What` (`table`, `field`, `tag`, `module`), `Name`, `Mode`, `File`, `Line`, `FunctionName`, `App` |
