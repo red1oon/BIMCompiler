@@ -3,7 +3,7 @@
 #   idea   : the question card (the planning chain as plain boxes, no numbers)
 #   limits : what the page does not have yet (no model behind the plan), said plainly
 #   chain  : the data-first chain with the film's own numbers (owner directive 2026-12-19: the card before the closing card affirms it)
-# usage: python3 cards_plan4d.py <builddir>   -> <builddir>/cards/{idea,limits,chain}.png ; READ the §CARDS_PLAN lines.
+# usage: python3 cards_plan4d.py <builddir>   -> <builddir>/cards/{idea,limits,chain,prior}.png ; READ the §CARDS_PLAN lines.
 import sys, os, json
 from PIL import Image, ImageDraw, ImageFont
 B = sys.argv[1]; OUT = os.path.join(B, 'cards'); os.makedirs(OUT, exist_ok=True)
@@ -51,3 +51,29 @@ im, d = new('A data-first value chain, planned')
 y = chain(d, list(zip(STEPS, VAL)), 190, True)
 ctext(d, W / 2, y + 6, 'No date and no quantity typed below the weekly orders: the two processes wrote them.', font(36, True), OFF)
 ctext(d, W / 2, y + 62, 'Stated planning rules: rig count · six-day week · vendor lead times · weekly buying. Switch one and run again.', font(28), DIM); save(im, 'chain')
+# prior (the LAST card; owner 2026-12-20: "Put in last prior art card what this project stands on (table form), licensing, and my 3 line mantra").
+#   NO NEW CLAIM: the table rows and the licence lines are the README's own License section of bim-ootb (MIT for the project's own code; the ERP parts ported from
+#   iDempiere / Libero stay GPL-2.0) and the licence header of the Libero source (GNU GPL version 2); the public rates book is named as film 2 names it (no agency name);
+#   the mantra is red1's, verbatim from prompts/FILM_NARRATION.md.
+im, d = new('What this project stands on')
+COLS = [(110, 'Stands on'), (560, 'What it gives this film'), (1420, 'Licence')]
+ROWS = [('iDempiere', 'the ERP: its dictionary, windows and processes', 'GPL-2.0'),
+        ('Libero Manufacturing', 'the material plan, the capacity plan, works orders', 'GPL-2.0'),
+        ('ADempiere / Compiere', 'the open ERP line both come from', 'GPL-2.0'),
+        ('A public schedule of rates', 'every price in the bill', 'public document'),
+        ('BIM OOTB (this project)', 'the kernel, the 4D/5D page, this plan', 'MIT')]
+y = 176
+for x, t in COLS: d.text((x, y), t, font=font(28, True), fill=SKY)
+y += 44; d.line((110, y, W - 110, y), fill=SKY, width=2); y += 14
+for a, b, c in ROWS:
+    d.text((110, y), a, font=font(30, True), fill=OFF); d.text((560, y), b, font=font(27), fill=DIM); d.text((1420, y), c, font=font(28, True), fill=CORAL if c == 'MIT' else OFF); y += 50
+y += 10; d.line((110, y, W - 110, y), fill=BOX, width=2); y += 20
+d.text((110, y), 'Licensing', font=font(28, True), fill=SKY)
+d.text((560, y), 'MIT for this project\'s own code.', font=font(27), fill=OFF); y += 38
+d.text((560, y), 'The ERP parts ported from iDempiere and Libero stay GPL-2.0, as their origin requires.', font=font(27), fill=OFF); y += 62
+d.text((110, y), 'Red1\'s three lines', font=font(28, True), fill=SKY)
+for ln in ('Information is free \u2014 you have to know.', 'People are not \u2014 you have to pay.', 'Contributors are priceless \u2014 you have to be.'):
+    d.text((560, y), ln, font=font(38, True), fill=OFF); y += 56
+assert y < 840, 'prior card overflows: y=%d' % y
+save(im, 'prior')
+

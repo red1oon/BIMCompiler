@@ -15,7 +15,7 @@ FILM_DB = HOME + '/Projects/SYSNOVA/CivilWorksPlan.db'
 STILLS = B + '/take1/stills'
 SNIPS = ''
 CLIP_CROP = 'null'
-OUT_NAME = 'CivilWorks_The_Job_Planned_EN.mp4'
+OUT_NAME = 'CivilWorks_Civil_Works_Project_Using_Libero_Mfg_EN_2026-12-20_panels.mp4'
 CARDS = B + '/cards'
 CRED = HOME + '/bim-compiler/build/film_cw/cards3/credentials.png'
 _BT = [(m.group(1), float(m.group(2))) for m in re.finditer(r'§SEQ_BEAT id=(\S+) t=([\d.]+)', open(TAKE_LOG).read())] if os.path.exists(TAKE_LOG) else []
@@ -84,7 +84,7 @@ def resolve_facts():
     return F
 
 ITEMS = [
- ("card", "title", dict(dur=3.6, kicker="Civil Works", l1="The job,", l2="planned", line="From the award to a year of weekly orders, in one run")),
+ ("card", "title", dict(dur=3.6, kicker="", l1="Civil Works Project", l2="Using Libero Mfg", line="Planned by the ERP from its own rows \u00b7 20 December 2026")),   # the owner's cover title (2026-12-19, film 3)
  ("png", "idea", dict(dur=5.0, png=CARDS + '/idea.png', lead=0.8, src="cards_plan4d.py idea (no number)",
    short="F: The job is won. Who works out when everything happens? | M: Two processes. Watch one run plan the year.",
    detail="F: The job is won. Who works out when each crew works, and when each lorry is ordered? | M: Two processes of the ERP. Watch one run plan the whole year.")),
@@ -134,4 +134,7 @@ ITEMS = [
  ("card", "closing", dict(dur=4.4, kicker="Civil Works", l1="Planned from data.", l2="Shown in 4D and 5D.", line="Stated planning rules · a six-day week · vendor lead times · no model behind the plan yet")),
  ("png", "credentials", dict(dur=7.0, png=CRED, lead=1.0, src_note="the UAT film's own line over this card",
    short="F: The contact is on screen.", detail="F: The contact is on screen.")),
+ ("png", "prior", dict(dur=9.0, png=CARDS + '/prior.png', lead=0.8, src="cards_plan4d.py prior: bim-ootb README License section; Libero source headers; prompts/FILM_NARRATION.md (the mantra, red1 verbatim)",
+   short="F: And what does all this stand on? | M: Open source, named on screen. And three lines he has kept since the ADempiere days.",
+   detail="F: And what does all this stand on? | M: Open source, named on screen: iDempiere, and Libero. And three lines he has kept since the ADempiere days. Information is free. People are not. Contributors are priceless.")),
 ]
