@@ -43,6 +43,8 @@ exclude_docs: |
 # Published but deliberately off the menu: developer specs reached from DXF2BIMGuide's "For developers"
 # line, and the generated Flow Row reference reached from DistributedERP.
 not_in_nav: |
+  JASAD_PROMPT.md
+  JASAD_ROADMAP.md
   OdooMigrationGuide.md
   BusinessCentralMigrationGuide.md
   DXF2BIM_SPEC.md
