@@ -407,7 +407,11 @@ The extension lives in bim-ootb `devtools/vscode/code-facts/`. It is plain JavaS
 calls an AI model, and no page loads it. Only *Fetch back* and *Deploy main now* talk to the network (GitHub). Everything else is
 answered from the repo's own files (table below), so it keeps working with no AI assistant and no connection.
 
-**Install it** (proven in VS Code 1.146.0 by `devtools/vscode/code-facts/tests/realvsc/install.js`):
+**Install it without a checkout:** download `code-facts-<version>.vsix` from the latest release (github.com/red1oon/bim-ootb/releases,
+under *Assets*; attached to every release from the first one cut after 2026-12-21), then `code --install-extension code-facts-<version>.vsix`,
+or in VS Code: Extensions view ▸ `…` ▸ *Install from VSIX*, then *Developer: Reload Window*.
+
+**Install it from a checkout** (proven in VS Code 1.146.0 by `devtools/vscode/code-facts/tests/realvsc/install.js`):
 
 1. In the bim-ootb folder: `node devtools/vscode/pack.js`. It writes `devtools/vscode/dist/code-facts-0.1.0.vsix` (plain node, no npm, no internet).
 2. `code --install-extension devtools/vscode/dist/code-facts-0.1.0.vsix`. No `code` command? In VS Code: Extensions view ▸ `…` ▸
