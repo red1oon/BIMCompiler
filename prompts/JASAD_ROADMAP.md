@@ -41,7 +41,7 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | K2 | `code-facts check --ci`: CI's own fast checks, run locally from `ci.yml` itself | 2 Trust | ✅ bim-ootb #4223 | nothing |
 | L1 | `CF_DataName` + `q @pset-flow <name>`: follow a property-set NAME (found on the .rvt stand-in bug) | 1 Read | ✅ bim-ootb #4260 | nothing |
 | ⛔ G1 | The commit gate RUNS the impact's witnesses | 2 Trust | OWNER | "May the bump gate run the witnesses of files that read what a changed file writes, within the 10-minute budget?" |
-| G2a | The dictionary save: ONE generic save function (`common/dict_save.js`), pilot on `saved_sections` | 3 Write | IN BUILD (owner's "Yes" 2026-12-22, bim-ootb #4261) | nothing |
+| G2a | The dictionary save: ONE generic save function (`common/dict_save.js`), pilot on `saved_sections` | 3 Write | BUILT, PR OPEN bim-ootb #4262 (owner's "Yes" 2026-12-22; W-DICT-SAVE PASS) | merge after the full CI run |
 | ⛔ G2 | Widen the dictionary save beyond the pilot table | 3 Write | OWNER, after G2a's RESULT | "The pilot gave identical rows on one table. Move the Viewer's other single-writer tables to it?" |
 | M1 M2 | The JASAD SDK: `devtools/sdk/pack.js` + `sdk.json`, run outside the repo and against a fresh clone | 5 Community | PLANNED (owner 2026-12-22), READY after G2a | G2a |
 | ⛔ M3 | The SDK attached to every release | 5 Community | OWNER | "Attach `jasad-sdk-<version>.zip` to every bim-ootb release, next to the add-on file?" |
@@ -974,6 +974,31 @@ written tables have exactly one writer file.
 **Guide:** Developer Guide §4.4, one sub-section "Saving through the dictionary" (Now / Ours, the four verbs, what the dictionary shows).
 
 ### STATUS — G2a (the builder appends here)
+- **G2a BUILT, PR OPEN (2026-12-22; bim-ootb #4261, PR #4262, branch `feat/jasad-g2-dict-save` `c85ad2c4b`, over main `008c4c315`).**
+  `§DICT_SAVE_W verbs=4 shapes=5 sites=6 steps=10 same_rows=6/6 site_binding_same=6/6 text_same=6/6 frozen_same_as_before=6/6 hand_writes_left=0 dict_exact=6/6 writer_kept=Y contract=PASS(undeclared=0) page_loads_engine=Y engine_bytes=3721 planted=4/4 red=4/4 verdict=PASS`
+  Local gate: `code-facts check --ci` `§CI_LOCAL steps=28 ran=24 passed=23 failed=1` on the first run, the one fail = the ratchet below; after the accept
+  `§RATCHET_GATE ratchets=8 measured=8 … same=7 better=1 worse=0 … verdict=PASS`. `§TABLE_CONTRACT_ALL apps=3/3 … verdict=PASS`; the three dictionary
+  witnesses PASS; `§MANIFEST_CHECK … identical=72/72 … verdict=PASS`; the four `witness_codefacts_*` PASS; eslint clean. The dictionary's totals are
+  unchanged (4,662 statements, exact 3,756): six hand statements out, six engine statements in.
+  **Lines:** +276 / −30 in all; `viewer/grid_overlay.js` +14 / −21.
+  **Against the spec.** (1) Witness B's BEFORE side is the six old statements and their argument expressions kept AS TEXT in the witness, checked
+  against `git show 008c4c315:viewer/grid_overlay.js` when that commit is in the clone (`frozen_same_as_before=6/6`): a `git show origin/main:` side
+  would judge nothing the day after the merge. (2) A third measure, `text_same=6/6`: the engine's SQL text equals the old text but for one space
+  after `VALUES`. (3) Four planted cases, not two (a row and a table known only at run time are kept, not guessed: `UNKNOWN syntax` with the table
+  named, and `DYNAMIC`). (4) The red for C is "the six save rows read 0", not "the contract says stale" (next line).
+  **Found.** The writers contract counts a table's `CREATE` as a write (`writersOf`: mode W or DDL), so by itself it does NOT notice a file's saves
+  going missing while its `CREATE` stays; the witness's `dict_exact` does. `common/` is outside the dictionary's three apps (an existing limit): the
+  engine's own three text builders are not rows, the calls are.
+  **Ratchet.** `code_dict_handles` 240 → 244, accepted through `code-facts ratchet --accept` with its reason in `ratchets.json`: the four verbs are
+  four handle names by design; a table moved later adds no further name.
+  **Not a CI step.** The witness runs in 19 s (over the fast tier's 10 s); it carries a `PROVES:` line for the three files, so the bump touch gate
+  runs it when one of them changes. CI's own steps 20 (writers contract) and 21 (ratchet gate) guard the tree.
+  **Found, not mine.** `types/globals.gen.d.ts` is stale on main (`--check stale=1`; a regeneration adds 40 globals) · `tests/test_grid_modules.js`
+  reads paths that no longer exist (every T1 fails on main) · `code-facts ratchet` on main: `sustain_longest_own_file_lines` 4921 → 4938 WORSE (not
+  in the gate's eight) · the SHARED dictionary `~/.cache/bim_code_facts/code_facts.db` was last built from a worktree of another lane and holds
+  the Viewer only (the B1 trap again: a `dict` run there without `CODE_FACTS_DICT`).
+  **Next (owner):** ⛔ G2, widen or not. Candidates measured: 27 Viewer tables with one writer file; the UPDATE verb is the first thing a wider
+  move needs (57 Viewer UPDATE statements; the pilot table has none).
 
 ---
 
