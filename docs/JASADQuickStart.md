@@ -1,7 +1,7 @@
 # JASAD hands-on: the developer tools in 43 steps
 
 *JASAD = "JS in AD": our JavaScript described in an Application Dictionary. This page is the hands-on sheet of the
-[Developer Guide](DeveloperGuide.md) (§3, §4.1–§4.5): each step says what to **do**, what to **expect**, and the usual cause **if not**.
+[JASAD Developer Guide](JASADDeveloperGuide.md) (set-up and the working habits: [Developer Guide](DeveloperGuide.md) §3, §4.2): each step says what to **do**, what to **expect**, and the usual cause **if not**.
 About 45 minutes for Parts 0–4, 15 more for Part 9.*
 
 **How to read it.** Numbers drift as the code grows: a count said "about N" was measured on the day this page was written and checked
@@ -108,7 +108,7 @@ with a log line · select, then say "this" · rules live in CLAUDE.md · rewind,
 
 ## Part 9 — The Code Dictionary and the cockpit (about 15 minutes)
 
-Developer Guide §4.4 and §4.5. Everything here is typed in a terminal in your worktree; nothing is written except where said.
+[JASAD Developer Guide](JASADDeveloperGuide.md) §2 and §4. Everything here is typed in a terminal in your worktree; nothing is written except where said.
 *Tutorial episode: (title and link to come)*
 
 | # | Do | Expect | If not |
@@ -142,4 +142,4 @@ Developer Guide §4.4 and §4.5. Everything here is typed in a terminal in your 
 <!-- check step=43: vscode -->
 
 **What these tools do not do yet:** Run & Ship does not commit, open a PR, merge or deploy; "Fetch back" is the only button that uses the
-network. Newer verbs (`cf impact`, `cf ratchet`, `cf new`) are in the Developer Guide §4.5 table.
+network. Newer verbs (`cf impact`, `cf ratchet`, `cf new`) are in the [JASAD Developer Guide](JASADDeveloperGuide.md), §2 and §5.

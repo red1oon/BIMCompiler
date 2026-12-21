@@ -17,7 +17,7 @@ screencasts. Honest wording: it is our JavaScript described in an Application Di
 language; it becomes a compiler the day a declaration generates the access code (roadmap ⛔ G2, his decision).
 
 **State, 2026-12-20.** Parts A and B done. Part F (the VS Code add-on + terminal command **Code Facts**) and Part G (the **Code Dictionary**)
-built through G14, all merged on bim-ootb main `241a51d3c`. Developer Guide §4 to §4.5 live. Films: CH 0 films 1 to 10 and the eight-episode
+built through G14, all merged on bim-ootb main `241a51d3c`. The guide text is live (since 2026-12-22 split into the JASAD Developer Guide and the JASAD Technical Guide). Films: CH 0 films 1 to 10 and the eight-episode
 JASAD tutorial series (`prompts/FILM_IMMERSIVE_SOFTWARE.md`).
 
 **NEXT = `prompts/JASAD_ROADMAP.md`**: the roadmap as build specs; its TRIAGE table is the work list and each letter has its own STATUS
@@ -25,6 +25,11 @@ block (read those first: they say what merged). **As of 2026-12-21 (nineteenth s
 - merged: A1 to A3, B1, B2, C1, C2, D1 (the dictionary windows read-only by `AD_Table.IsView`, a generic grid fix that also closed 12 seed tabs on views), D2, E1, F1 (live `/JASADQuickStart/`), F2, H1 to H4, I1, J1 to J3, K1, K2, L1 (`code-facts q @pset-flow <name>`: follow a property-set NAME); the Fable review is closed (`SCALE_SUSTAIN_RATCHETS.md` §RESULT);
 - I2 (`code-facts advise`, #4240) and I3 (`code-facts pattern`, #4242) merged too: **every READY roadmap item is ✅**;
 - **left:** the course's daily-drill row (a course-builder job) · the ⛔ owner items (G1 to G5, J4's three levers).
+- **2026-12-22 (twentieth session):** the owner said "Yes" to a G2 PILOT: **G2a, the dictionary save**, is merged and live (bim-ootb #4262:
+  `common/dict_save.js`, `DictSave.insert / replace / remove / clear`, the six saves of `saved_sections` in `viewer/grid_overlay.js`; the dictionary
+  reads a call through the engine's own `sqlOf()`; W-DICT-SAVE). The guides are split: `docs/JASADDeveloperGuide.md` (use) and
+  `docs/JASADTechnicalGuide.md` (how it works), `docs/DeveloperGuide.md` §4.1 only points to them. Letter **M, the JASAD SDK**, is a plan (roadmap).
+  **Open with the owner now:** ⛔ G2 widen the save beyond the pilot table · ⛔ M3 attach the SDK to every release.
 
 The rule for every session is one link line in `CLAUDE.md` to bim-ootb `devtools/code-facts/README.md` §"The JASAD rule". CI: a `§LIVE_RETRY … FLAKY` warning on a `live-json-editor` run is the place to read why its 'ready' wait hangs (not yet known).
 
@@ -94,7 +99,7 @@ same lists kept by hand in several places · P3 side effects mixed into core log
 
 **Order was** A → B → D → E → F → C: A is the only part tied to correctness; B feeds D, E and F; C is long and best done slowly.
 
-## THE TOOLS (bim-ootb `devtools/`; Developer Guide §3 set-up, §4.1 to §4.5)
+## THE TOOLS (bim-ootb `devtools/`; Developer Guide §3 set-up; `docs/JASADDeveloperGuide.md` to use them; `docs/JASADTechnicalGuide.md` how they work)
 
 **Code Facts** has two forms over ONE set of libs: the VS Code add-on (`devtools/vscode/code-facts/`) and the terminal command
 `node devtools/code-facts/code-facts.js <verb>` (help in four groups; `q` asks the dictionary, `q @name` a saved question, `dict` builds it,
@@ -167,7 +172,7 @@ function needs; read up = what a change touches and which witnesses prove it.
 ## Relation to other files
 
 - `prompts/JASAD_ROADMAP.md`: what is next, as build specs. `prompts/FILM_IMMERSIVE_SOFTWARE.md`: the lane's films.
-- `docs/DeveloperGuide.md` (live: red1oon.github.io/BIMCompiler/DeveloperGuide/): update as each part lands; publish only with `scripts/safe_gh_deploy.sh`.
+- The guides: `docs/JASADDeveloperGuide.md` (how to use the tools), `docs/JASADTechnicalGuide.md` (tables, contracts, limits, how to extend), `docs/DeveloperGuide.md` (the codebase; live: red1oon.github.io/BIMCompiler/DeveloperGuide/): update the one that owns the text as each part lands; publish only with `scripts/safe_gh_deploy.sh`.
 - `prompts/REFACTOR_FOR_READERS.md` (small readability items) · `prompts/EDITOR_MAINTAINABILITY_STUDY.md` (§13 the minimalism guard) ·
   `prompts/BACKEND_SUBSTRATE_LANE.md` (owns determinism; Part A runs under it) · `prompts/WITNESS_INTERFACE_FRAMEWORK.md` + bim-ootb
   `witness_kit/contract.js` (own the witness contract) · `prompts/SCALE_SUSTAIN_RATCHETS.md` (the ratchets, roadmap C1) · `prompts/SQL_DOCTOR.md`
