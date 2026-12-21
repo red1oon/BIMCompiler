@@ -883,6 +883,25 @@ On the runner the PR's `fast-checks` took 4 min 37 s. **Found, not fixed (the le
 
 ---
 
+## L — DATA BY NAME: which file writes, DROPS and reads a property set (owner 2026-12-21: *"yes if it is a good catch"*)
+**The catch it comes from (measured, bim-ootb prompts/RVT_LANE.md §RVT-REFUSE-STANDIN):** the .rvt reader tags every element's body
+(`RvtElementRecordGeometry` / `BodySource`, `SavedMeshRefusal`); the Viewer's import dropped that set by a plain JS filter
+(`viewer/import_worker.js` `_psName !== 'RvtSavedParameters'`, line 1093 before #4257), so no app ever read it and 105 / 37 / 1 / 215 box
+stand-ins were drawn as the elements. The Code Dictionary, asked the same day, could not show it: `q @tables-of viewer/import_worker.js` =
+**0 rows** (the worker builds rows, `import_db_builder.js:232` writes them), and "who reads `BodySource`" is a VALUE inside `element_psets`,
+not a table or a column, so no saved question reaches it.
+### L1 — `CF_DataName` + `q @pset-flow <name>`   (READY)
+- **Rows:** one per place a property-set or property NAME appears as a string literal in a data role: SQL (`pset = 'X'`, `name IN ('A','B')`),
+  a JS comparison or list used as a filter (`=== 'X'`, `!== 'X'`, `indexOf(...)` over a literal list), a writer's literal (`IFCPROPERTYSET(... 'X'`,
+  `[guid, 'X', name, value]`). Columns: `Name, Kind (pset|prop), File, Line, Function, Role (WRITE | READ | KEEP | DROP | TEST), Certainty`
+  (`EXACT` = the literal is in the statement; `PARTIAL` = in a filter whose sense the parse could not tie; never guessed).
+- **Question:** `q @pset-flow RvtElementRecordGeometry` lists it source → import (KEEP / DROP with the line) → table → readers, and prints
+  `UNREAD` when a set is written or kept but no file reads it.
+- **Witness W-CF-PSET-FLOW (names the issue it proves):** on bim-ootb at the commit BEFORE #4257 it must print `DROP viewer/import_worker.js:1093`
+  and `UNREAD` for `RvtElementRecordGeometry` (RED: the defect is visible); at #4257 it prints `KEEP` and readers `viewer/streaming.js`,
+  `modeller/arc_editable.js`; `RvtSavedParameters` reads the same on both (control). VACUOUS when no name is found → INCONCLUSIVE.
+- **Cost:** dictionary build time and file size stated in the § line (budget: < +10 % of today's `dict`).
+
 ## ⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)
 - **G1 the gate runs the impact's witnesses.** Today `scripts/bump.js`'s touch gate runs the changed file's OWN witnesses, new
   failures only, 10-minute budget (§F.33). With A3 it could also run the witnesses of files that READ what the change WRITES.
