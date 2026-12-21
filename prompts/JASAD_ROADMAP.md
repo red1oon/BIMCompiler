@@ -41,7 +41,10 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | K2 | `code-facts check --ci`: CI's own fast checks, run locally from `ci.yml` itself | 2 Trust | ✅ bim-ootb #4223 | nothing |
 | L1 | `CF_DataName` + `q @pset-flow <name>`: follow a property-set NAME (found on the .rvt stand-in bug) | 1 Read | ✅ bim-ootb #4260 | nothing |
 | ⛔ G1 | The commit gate RUNS the impact's witnesses | 2 Trust | OWNER | "May the bump gate run the witnesses of files that read what a changed file writes, within the 10-minute budget?" |
-| ⛔ G2 | A declaration GENERATES the access code that runs | 3 Write | OWNER | "May a row in the dictionary generate code a user's browser runs (today it only checks)?" |
+| G2a | The dictionary save: ONE generic save function (`common/dict_save.js`), pilot on `saved_sections` | 3 Write | IN BUILD (owner's "Yes" 2026-12-22, bim-ootb #4261) | nothing |
+| ⛔ G2 | Widen the dictionary save beyond the pilot table | 3 Write | OWNER, after G2a's RESULT | "The pilot gave identical rows on one table. Move the Viewer's other single-writer tables to it?" |
+| M1 M2 | The JASAD SDK: `devtools/sdk/pack.js` + `sdk.json`, run outside the repo and against a fresh clone | 5 Community | PLANNED (owner 2026-12-22), READY after G2a | G2a |
+| ⛔ M3 | The SDK attached to every release | 5 Community | OWNER | "Attach `jasad-sdk-<version>.zip` to every bim-ootb release, next to the add-on file?" |
 | ⛔ G3 | The add-on as a released install file | 5 Community | ✅ #4249 (WAITING for the next release to carry the file) | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
 | ⛔ G4 | One loader for the viewer / modeller in place of the bookmarks | 4 One door | OWNER | changes shipped plugin files; "Do it now, or after the windows (D1) are in use?" |
 | ⛔ G5 | Tutorial languages | 5 Community | OWNER | "Which languages after English?" |
@@ -908,11 +911,141 @@ not a table or a column, so no saved question reaches it.
   **Decided (the spec left these open):** (1) a JS filter row is always `PARTIAL`; only SQL and `IFCPROPERTYSET` literals are `EXACT`. (2) A DROP for a name no file mentions is derived at ask time from a *closed* filter (a `KEEP` row with `Gate = 1`: `skip = … && name !== 'A' && name !== 'B'`, or a keep-list such as `_psOnly`) at the line of that statement; a name the code never spells gets `DROP` from every closed pset filter, and `NOT FOUND` only when the tree holds no such filter. (3) A list of names that is the branch of a `?:` whose test names a set is the property list OF that set (`Of`), so `q @pset-flow BodySource` says KEEP and READ with the set it belongs to. (4) The sense of a comparison is read from the name of the variable it is assigned to (`skip`, `drop` … / `only`, `keep` …), from an `if` whose body is `continue` / `return` / `break`, and never from the test of a `?:` (that is `TEST`). A bare `ps` is not a pset-like name.
   **Limit, stated:** a helper call such as `pset(db, guid, 'RvtElementRecordGeometry', 'BodySource')` (`modeller/rvt_delta.js:46`, before and after) is not one of the spec's forms, so `UNREAD` means "no SQL or filter reads it", and the output says so. Names built at run time are not followed. **Found, not mine:** `gen_code_dict.js` writeDb fails (`no such column: TableName`) on a tree whose apps hold no SQL statement at all (an empty `CF_TableAccess` has no column list in `EMPTY_COLS`); the witness's planted tree holds one statement for that reason.
 
+## G2a — THE DICTIONARY SAVE: one generic save function, pilot on one table   (owner's go 2026-12-22; bim-ootb #4261)
+
+**Owner, 2026-12-22:** asked *"May I spec and build the G2 pilot: one generic save function in the Viewer, driven by the declaration row,
+proven on one single-writer table with identical saved rows?"* he answered ***"Yes"***. That answers ⛔ G2 for the PILOT only; widening
+it to more tables is his next decision, taken on this section's RESULT.
+
+**Now / Ours.** Now: a save is a hand-written SQL string in a JS file; the dictionary reads it afterwards. Ours: the call names the table
+and gives a row; ONE builder makes the SQL; the dictionary reads the call through the SAME builder. Measured on bim-ootb main `008c4c315`
+(a private dictionary of the three apps, tests left out): hand-written save statements viewer **225** over 47 tables in 36 files ·
+modeller **100** over 48 tables in 21 files · erp **678** over 71 tables in 59 files; reads 4,195 (free-form, NOT in scope). The ERP
+already has one generic save path (`erp/ws_kernel.js` `applier`, :146-152); the Viewer and the Modeller have none. 27 of the Viewer's 47
+written tables have exactly one writer file.
+
+### Decided (session, under the owner's standing line; do not re-open)
+1. **ONE engine file, `common/dict_save.js`**: pure, dual-mode (browser global `DictSave`, node `module.exports`), no DOM, no state, no
+   fetch. Verbs: `insert(db, table, row)` · `replace(db, table, row)` (INSERT OR REPLACE) · `remove(db, table, where)` (equality on every
+   key of `where`; at least one key, else a named error) · `clear(db, table)` (every row: its own verb, so an empty `where` can never
+   empty a table). `sqlOf(verb, table, cols)` returns the SQL text: the ONE builder. `VERBS` is the exported list. No UPDATE verb until
+   a table needs one (nothing is added untested).
+2. **Names.** A table or column name must match `^[A-Za-z_][A-Za-z0-9_]*$`, else a named error BEFORE any SQL runs; names are written
+   unquoted (a double-quoted unknown name can silently become a string in SQLite; unquoted, SQLite itself says "no such column").
+   Values are always bound (`?`). Column order = the row's own key order.
+3. **How the dictionary reads it.** `scripts/gen_code_dict.js` `scanFile`: a call `DictSave.<verb>(…, '<literal table>', {literal keys})`
+   becomes a statement unit whose text is `sqlOf(…)` (the extractor `require`s the engine: no second builder, no second verb list); from
+   there the existing path judges it (tokenizer + SQLite's EXPLAIN on the reference schema) → `EXACT`, or `UNKNOWN no_column` for a
+   wrong column name: the typo is caught at dictionary build, before the push. A row that is not an object literal keeps the table and
+   the writer (columns at run time); a table that is not a literal is `DYNAMIC`, as any run-time table name.
+4. **The declaration.** `<app>/questions.json` is unchanged and keeps its meaning: the line says WHO may save the table; CI's writers
+   contract judges it as today, because the dictionary still names the calling file as the writer. **Honest wording:** the row decides
+   who; the SQL comes from the engine + the names in the call; SQLite's schema judges the names. Nothing new is fetched at run time (a
+   run-time read of `questions.json` would cost a boot fetch or make a synchronous save asynchronous: measured against the boot-weight
+   ratchet, not taken).
+5. **The pilot table = `saved_sections`**, writer `viewer/grid_overlay.js` (not a fenced film / camera / 4D file): six save statements,
+   four shapes (main `008c4c315` lines 797 clear · 801 replace of 7 columns · 848 insert of 6 · 874 remove by id · 1178 and 1195 insert
+   of 5). The table's `CREATE` / `ALTER`, every read and `last_insert_rowid()` stay as they are.
+6. **Loading.** `common/dict_save.js` is a boot module of the Viewer (its first caller is a boot module): one `viewer/modules.json`
+   row; pages and `sw.js` written by `gen_manifest.js`; the file's bytes and the boot-weight line are stated in RESULT.
+7. **Relation to the ERP.** `erp/ws_kernel.js` `applier` stays the ERP's save (it carries ids, stamps and the journal). The two are not
+   merged in the pilot; whether Viewer saves should become journal ops is a later question, noted here so that nobody builds a third.
+
+### Witness W-DICT-SAVE (`common/tests/witness_dict_save.js`; node + sql.js; no browser)
+`§DICT_SAVE_W verbs= shapes= same_rows= sites= site_binding_same= hand_writes_left= dict_exact= writer_kept= contract= planted= red= verdict=`
+- **A, the engine against the old SQL (the independent side = the six old statements copied as text into the witness):** per shape, two
+  fresh databases with the table's real schema (its `CREATE` + `ALTER` read from the BEFORE file), the old statement on one and the
+  `DictSave` call on the other with the same values, in a sequence that exercises replace-over-existing and remove; the full dumps are
+  equal (`same_rows=6/6`).
+- **B, the real file before and after (parse, no run: the file needs a page):** BEFORE = `git show origin/main:viewer/grid_overlay.js`,
+  AFTER = the tree. For each of the six sites, in order: the column → value-expression pairing of the old statement (column list × the
+  argument array, by position) equals the pairing of the new call (key → value expression), compared as source text
+  (`site_binding_same=6/6`); AFTER holds no SQL literal that writes the table (`hand_writes_left=0`).
+- **C, the dictionary:** built from the tree → six rows `viewer/grid_overlay.js` × `saved_sections`, mode W, `EXACT`; the table's writer
+  list is unchanged; `witness_table_contract.js --app viewer` PASS.
+- **Planted:** a scratch file with a `DictSave.insert` of a column the table does not have → the dictionary says `UNKNOWN no_column`;
+  a scratch file writing the table through `DictSave` without a declaration line → the contract says `undeclared=1`.
+- **Red:** an engine that drops the last column fails A · a swapped pair of values at one site fails B · the extractor without the
+  call rule fails C (the writer is lost). **INCONCLUSIVE** when no shape or no site was judged.
+- Then the lane's gate before the ONE push: `gen_manifest.js --check`, the four `witness_codefacts_*`, `gen_app_surface.js`,
+  `code-facts check --ci`, the three dictionary witnesses, `witness_table_contract.js` ×3, `code-facts ratchet`.
+
+**Deletion budget.** The PR states lines + / − ; the six hand statements go.
+**Guide:** Developer Guide §4.4, one sub-section "Saving through the dictionary" (Now / Ours, the four verbs, what the dictionary shows).
+
+### STATUS — G2a (the builder appends here)
+
+---
+
+## M — THE JASAD SDK: one download for a developer   (owner 2026-12-22: *"Also plan for a JASAD SDK that developers can download. Update DeveloperGuide."*; a PLAN, nothing built)
+
+**What it is, in one line.** One file a developer downloads to read, check and extend our apps the JASAD way, without first learning
+where each tool lives in the repository.
+
+**Who it is for (decided by the session, say so if wrong).** First: a developer who works on, or builds an add-on module for, the Viewer /
+Modeller / ERP. NOT yet: someone who wants JASAD on a different JavaScript codebase (M5 says what that would take).
+
+**What exists today, measured 2026-12-22 on bim-ootb main `008c4c315`:**
+| Piece | Where | Size | State |
+|---|---|---|---|
+| The VS Code add-on | `devtools/vscode/code-facts/` → `code-facts-0.1.0.vsix` | 82,926 bytes | already attached to release `v1.99.4` (G3) |
+| The terminal command | `devtools/code-facts/code-facts.js` | loads 34 of our files, 0.33 MB (traced over ten verbs) | in the repo only |
+| Its libraries | `espree`, `acorn`, `acorn-jsx`, `eslint-visitor-keys`, `sql.js` | small, MIT / BSD | from the repo's `node_modules` |
+| Starter data | `devtools/code-facts/starter/` | 244 KB | in the repo (F2) |
+| The Code Dictionary, built | `code_facts.db`, three apps | 59.8 MB, 14.2 MB gzipped (steps + calls are 50 MB of it) | built per machine, about 30 s |
+| The witness kit | `witness_kit/` (`contract.js`, `paths.js`, `results.js`) | small | in the repo |
+| The course book | `/JASADCourse/` + PDF | 3.5 MB, 70 pages | live |
+| The dictionary save | `common/dict_save.js` | G2a | being built |
+The tool names the three apps in five places (`new.js:15`, `pattern.js:45`, `gen_code_dict.js:539`, `sustain.js:29`, the help text) and
+finds its libraries through `witness_kit/paths.js` `nodeModule()` (the repo's, then the home checkout's).
+
+### M1 — `devtools/sdk/pack.js` + `devtools/sdk/sdk.json`: the pack, from rows   (READY after G2a merges; dev-side only)
+- `sdk.json` is the ONE list of what goes in (table-first): rows `{ "from": "<repo path or glob>", "to": "<path in the SDK>", "why": "…" }`.
+  The command's own files are NOT listed by hand: `pack.js` takes them from a run-time trace of the verbs (the 34 files above came from
+  such a trace; a static `require` scan finds only 1, the verbs load their libs late), so a new lib can never be left out.
+- Output `devtools/sdk/dist/jasad-sdk-<version>.zip` (the version = the add-on's `package.json`; the source hash from
+  `code-facts/lib/build_stamp.js`, the one stamp rule). Layout: `bin/code-facts.js` · `lib/` (our files, same relative paths) ·
+  `vendor/` (the five libraries with their licence files) · `addon/code-facts-<version>.vsix` · `starter/` · `witness_kit/` ·
+  `common/dict_save.js` · `docs/` (Quick Start, the course book PDF, this README) · `LICENSE` (MIT) · `VERSION`.
+- The built dictionary is NOT inside (14 MB gzipped, stale the day after): the README's first command builds it from a clone
+  (`code-facts dict --root <clone>`), and `q --db starter/…` answers before that.
+- `paths.js` learns ONE more place for a library: the SDK's own `vendor/` (so the SDK needs no `npm install` and no home checkout).
+- **Witness W-SDK-PACK** `§SDK_PACK_W files= bytes= traced_all_in= runs_outside_repo= no_install= no_network= no_machine_path=
+  no_private_name= licences= planted= red= verdict=`: unpack into an empty folder outside any repository with an empty `HOME`; `help`,
+  `q --db starter/…`, `drill --db starter/…` answer; every traced file is in the zip; no `/home/`, no user name, no private project
+  name in any packed text (the lane's list); the run opens no socket (`unshare -n` where the kernel allows it, else `strace -e network`
+  counted 0, else INCONCLUSIVE for that claim); each vendored library carries its licence. **Planted:** a lib added to a verb and not to
+  `sdk.json` is still packed (the trace). **Red:** a pack made from the static scan fails `traced_all_in`.
+
+### M2 — the SDK against a fresh clone   (READY after M1)
+From the unpacked SDK, with only a fresh clone of bim-ootb beside it: `dict --root <clone>` builds the three apps' dictionary; `contract`
+×3 and `ratchet` print the SAME lines as the same commands run inside the tree (`§SDK_CLONE_W same_lines= verdict=`).
+
+### M3 — the SDK rides each release   (needs the owner's one answer below)
+`pack.js --attach <tag>` uploads `jasad-sdk-<version>.zip` next to the `.vsix` (the same step in `release-please.yml` /
+`auto-publish-release.yml` that G3 added); `§SDK_RELEASE_W` fetches the asset back and compares the hash.
+
+### M4 — the guide and the course   (rides M1 to M3)
+Developer Guide §3 "Download the SDK" (three commands: unpack, install the add-on, first question); the course book gains a lesson 0
+that starts from the download. Until M3 is live the guide says plainly what can be downloaded today (the add-on) and what is planned.
+
+### M5 — JASAD on another JavaScript codebase   (NOT READY; only when an outside developer asks)
+The five places that name our apps become rows of one config file (apps, the shared object's name, the database handles' names); the
+field index and the late-binding rule assume our one shared object. Measure on one outside repository before promising it.
+
+### For the owner (one question, the only one that blocks M3)
+"Attach `jasad-sdk-<version>.zip` to every bim-ootb release, next to the add-on file?" Advice: yes; it is the tutorial's first step as
+one download, MIT, built from the tree by a witnessed pack.
+
+### STATUS — M (the builder appends here)
+
+---
+
 ## ⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)
 - **G1 the gate runs the impact's witnesses.** Today `scripts/bump.js`'s touch gate runs the changed file's OWN witnesses, new
   failures only, 10-minute budget (§F.33). With A3 it could also run the witnesses of files that READ what the change WRITES.
   Cost: longer bumps for everybody. Proposal: `PROVES` witnesses only, inside the same budget, the rest listed as "not run".
-- **G2 a declaration generates the code that runs.** E1 writes a skeleton a person finishes. The next step is a declared table
+- **G2 — ANSWERED FOR THE PILOT (owner 2026-12-22: "Yes"): section G2a above; widening is the open part.** Original text: a declaration generates the code that runs. E1 writes a skeleton a person finishes. The next step is a declared table
   access (`questions.json` line → the read / write function itself). It ships to users, so it is the owner's; it is also the day
   "DSL" is the plain word for JASAD (`CODE_ARCHITECTURE_DESIGN.md` PART G DECISIONS, "Is this a DSL compiler?").
 - **G3 a released add-on.** `node devtools/vscode/pack.js` already makes `code-facts-0.1.0.vsix`. A GitHub release makes
