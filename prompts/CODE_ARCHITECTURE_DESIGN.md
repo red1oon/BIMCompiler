@@ -25,6 +25,11 @@ block (read those first: they say what merged). **As of 2026-12-21 (nineteenth s
 - merged: A1 to A3, B1, B2, C1, C2, D1 (the dictionary windows read-only by `AD_Table.IsView`, a generic grid fix that also closed 12 seed tabs on views), D2, E1, F1 (live `/JASADQuickStart/`), F2, H1 to H4, I1, J1 to J3, K1, K2, L1 (`code-facts q @pset-flow <name>`: follow a property-set NAME); the Fable review is closed (`SCALE_SUSTAIN_RATCHETS.md` §RESULT);
 - I2 (`code-facts advise`, #4240) and I3 (`code-facts pattern`, #4242) merged too: **every READY roadmap item is ✅**;
 - **left:** the course's daily-drill row (a course-builder job) · the ⛔ owner items (G1 to G5, J4's three levers).
+- **2026-12-22 (twentieth session):** the owner said "Yes" to a G2 PILOT: **G2a, the dictionary save**, is merged and live (bim-ootb #4262:
+  `common/dict_save.js`, `DictSave.insert / replace / remove / clear`, the six saves of `saved_sections` in `viewer/grid_overlay.js`; the dictionary
+  reads a call through the engine's own `sqlOf()`; W-DICT-SAVE). The guides are split: `docs/JASADDeveloperGuide.md` (use) and
+  `docs/JASADTechnicalGuide.md` (how it works), `docs/DeveloperGuide.md` §4.1 only points to them. Letter **M, the JASAD SDK**, is a plan (roadmap).
+  **Open with the owner now:** ⛔ G2 widen the save beyond the pilot table · ⛔ M3 attach the SDK to every release.
 
 The rule for every session is one link line in `CLAUDE.md` to bim-ootb `devtools/code-facts/README.md` §"The JASAD rule". CI: a `§LIVE_RETRY … FLAKY` warning on a `live-json-editor` run is the place to read why its 'ready' wait hangs (not yet known).
 

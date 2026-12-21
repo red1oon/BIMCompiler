@@ -290,7 +290,7 @@ An editor follows names. Our code is coupled through tables and the shared objec
 
 ## 8. The dictionary save's engine
 
-**State, 2026-12-22: built and witnessed on a branch, not yet merged or live.** How to call it:
+**State, 2026-12-22: merged and live (bim-ootb pull request #4262); a pilot on one table.** How to call it:
 [JASAD Developer Guide §6](JASADDeveloperGuide.md#6-saving-through-the-dictionary-a-pilot).
 
 **Why.** Hand-written save statements, tests left out, measured 2026-12-22:
@@ -396,7 +396,7 @@ measured on that commit.
 | `addon/`: the VS Code add-on | `devtools/vscode/code-facts/` | 82,926 bytes, already on the releases page |
 | `starter/`: sample data | `devtools/code-facts/starter/` | in the repository |
 | `witness_kit/` | `witness_kit/` | in the repository |
-| `common/dict_save.js`: the save engine | [§8](#8-the-dictionary-saves-engine) | on a branch |
+| `common/dict_save.js`: the save engine | [§8](#8-the-dictionary-saves-engine) | merged 2026-12-22 |
 | `docs/`: the hands-on sheet and the course book | this site | live |
 | `LICENSE` (MIT), `VERSION` | the repository; the add-on's version | |
 

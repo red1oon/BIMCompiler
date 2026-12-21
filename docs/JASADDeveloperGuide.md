@@ -505,7 +505,7 @@ What each number means: [Technical Guide §6](JASADTechnicalGuide.md#6-the-ratch
 
 ## 6. Saving through the dictionary (a pilot)
 
-> **State, 2026-12-22: built and witnessed on a branch, not yet merged or live.** It covers ONE table, `saved_sections` (the Viewer's saved
+> **State, 2026-12-22: merged and live (bim-ootb pull request #4262).** It is a pilot: it covers ONE table, `saved_sections` (the Viewer's saved
 > section cards). Whether more tables follow is the author's next decision (bim-ootb issue #4261).
 
 **The idea.** Today a save is an SQL string written by hand, and the dictionary reads it afterwards. A column and its value are paired only by
@@ -527,7 +527,7 @@ their position in two lists. With the dictionary save, the call names the table 
 
 There is no update verb: no table of the pilot needs one. Reads stay ordinary SQL.
 
-**What the dictionary then shows.** The writer is still the file that makes the call. This is the real answer on the pilot's branch; the first two
+**What the dictionary then shows.** The writer is still the file that makes the call. This is the real answer on main after the merge; the first two
 rows are the table's own `CREATE` and `ALTER`, the six `W` rows are `DictSave` calls:
 
 ```

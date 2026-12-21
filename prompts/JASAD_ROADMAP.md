@@ -41,7 +41,7 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | K2 | `code-facts check --ci`: CI's own fast checks, run locally from `ci.yml` itself | 2 Trust | ✅ bim-ootb #4223 | nothing |
 | L1 | `CF_DataName` + `q @pset-flow <name>`: follow a property-set NAME (found on the .rvt stand-in bug) | 1 Read | ✅ bim-ootb #4260 | nothing |
 | ⛔ G1 | The commit gate RUNS the impact's witnesses | 2 Trust | OWNER | "May the bump gate run the witnesses of files that read what a changed file writes, within the 10-minute budget?" |
-| G2a | The dictionary save: ONE generic save function (`common/dict_save.js`), pilot on `saved_sections` | 3 Write | BUILT, PR OPEN bim-ootb #4262 (owner's "Yes" 2026-12-22; W-DICT-SAVE PASS) | merge after the full CI run |
+| G2a | The dictionary save: ONE generic save function (`common/dict_save.js`), pilot on `saved_sections` | 3 Write | ✅ bim-ootb #4262, live (owner's "Yes" 2026-12-22; W-DICT-SAVE PASS) | nothing |
 | ⛔ G2 | Widen the dictionary save beyond the pilot table | 3 Write | OWNER, after G2a's RESULT | "The pilot gave identical rows on one table. Move the Viewer's other single-writer tables to it?" |
 | M1 M2 | The JASAD SDK: `devtools/sdk/pack.js` + `sdk.json`, run outside the repo and against a fresh clone | 5 Community | PLANNED (owner 2026-12-22), READY after G2a | G2a |
 | ⛔ M3 | The SDK attached to every release | 5 Community | OWNER | "Attach `jasad-sdk-<version>.zip` to every bim-ootb release, next to the add-on file?" |
@@ -971,9 +971,15 @@ written tables have exactly one writer file.
   `code-facts check --ci`, the three dictionary witnesses, `witness_table_contract.js` ×3, `code-facts ratchet`.
 
 **Deletion budget.** The PR states lines + / − ; the six hand statements go.
-**Guide:** Developer Guide §4.4, one sub-section "Saving through the dictionary" (Now / Ours, the four verbs, what the dictionary shows).
+**Guide:** JASAD Developer Guide §6 "Saving through the dictionary" (Now / Ours, the four verbs, what the dictionary shows) and JASAD Technical Guide §8 (the engine).
 
 ### STATUS — G2a (the builder appends here)
+- **G2a ✅ MERGED AND LIVE (2026-12-22; bim-ootb PR #4262 → main `355986291`).** The whole branch run read: `fast-checks` 32 steps, `live-json-editor`,
+  `e2e-tests`: 0 failed, 0 skipped; in its log `§RATCHET_GATE … worse=0 … verdict=PASS`, `§TABLE_CONTRACT_CI apps=3 verdict=PASS`,
+  `§BOOT_WEIGHT_VERDICT PASS within 1% of baseline 4293506` (eager 4,302,155: + 8,649 bytes). Re-run on main: the same `§DICT_SAVE_W … verdict=PASS`
+  line as below. Fetched back from the live site after the deploy: `viewer/grid_overlay.js` holds 6 `DictSave` calls (1 clear, 1 replace, 3 insert,
+  1 remove) and 0 hand-written saves of the table; `viewer.html` tags `../common/dict_save.js?v=f43b80dc`; `sw.js` (`CACHE_VERSION v98a2acbb`) lists
+  it; `§DICT_SAVE_LIVE sqlOf_same=4/4 verbs=insert,replace,remove,clear bytes_live=1569` (the served, minified engine gives the source's SQL text).
 - **G2a BUILT, PR OPEN (2026-12-22; bim-ootb #4261, PR #4262, branch `feat/jasad-g2-dict-save` `c85ad2c4b`, over main `008c4c315`).**
   `§DICT_SAVE_W verbs=4 shapes=5 sites=6 steps=10 same_rows=6/6 site_binding_same=6/6 text_same=6/6 frozen_same_as_before=6/6 hand_writes_left=0 dict_exact=6/6 writer_kept=Y contract=PASS(undeclared=0) page_loads_engine=Y engine_bytes=3721 planted=4/4 red=4/4 verdict=PASS`
   Local gate: `code-facts check --ci` `§CI_LOCAL steps=28 ran=24 passed=23 failed=1` on the first run, the one fail = the ratchet below; after the accept
@@ -1051,7 +1057,7 @@ From the unpacked SDK, with only a fresh clone of bim-ootb beside it: `dict --ro
 `auto-publish-release.yml` that G3 added); `§SDK_RELEASE_W` fetches the asset back and compares the hash.
 
 ### M4 — the guide and the course   (rides M1 to M3)
-Developer Guide §3 "Download the SDK" (three commands: unpack, install the add-on, first question); the course book gains a lesson 0
+JASAD Developer Guide §8 "Download" (three commands: unpack, install the add-on, first question) and JASAD Technical Guide §11 (the pack); the course book gains a lesson 0
 that starts from the download. Until M3 is live the guide says plainly what can be downloaded today (the add-on) and what is planned.
 
 ### M5 — JASAD on another JavaScript codebase   (NOT READY; only when an outside developer asks)
@@ -1063,6 +1069,18 @@ field index and the late-binding rule assume our one shared object. Measure on o
 one download, MIT, built from the tree by a witnessed pack.
 
 ### STATUS — M (the builder appends here)
+- **The plan is written (this section) and the guides are split (2026-12-22; BIMCompiler PR #2100, an Opus builder, checked by the lead).** Owner:
+  *"There's already a tutorial exercise guide to kickstart JASAD and decide whether instead DeveloperGuide, a more dedicated JASAD Developer Guide
+  as well a JASAD Technical Guide. Developer guide can just link to them."* Decided: three JASAD documents, one job each: the course (learn by
+  doing, unchanged) · `docs/JASADDeveloperGuide.md` (use it day to day, 596 lines) · `docs/JASADTechnicalGuide.md` (how it works, how to extend
+  it, 412 lines); `docs/DeveloperGuide.md` 1,350 → 876 lines, §4.1 is the pointer (the three old anchors kept: film scripts link to them), §4.4 and
+  §4.5 gone, §4.2 / §4.3 / §5 onwards unchanged. MOVED, not copied:
+  `§JASAD_GUIDES_SPLIT moved_lines=341 kept_same=949 lost=0 new_pages=2 links_checked=97 links_broken=0 anchors_checked=61 anchors_broken=0 nav=Y machine_paths=0 before=c1d49bd18 judged=957 reworded=8 doubled=0 old_anchors=3/3 red=4/4 verdict=PASS`
+  (`scripts/tests/witness_jasad_guides_split.js`; the lead re-ran it). **Its limit:** it treats every cited section number as equal, so a moved
+  "§4.x" pointing at the wrong section would pass; those were read, not all of them. **Left with the old section numbers (listed, not edited):**
+  bim-ootb `.github/workflows/ci.yml:122` and `devtools/code-facts/README.md:156`; bim-compiler `CLAUDE.md:385` (the old anchors still resolve).
+  **A builder updating "the guide" now updates the JASAD Developer Guide or the JASAD Technical Guide, not `DeveloperGuide.md` §4.**
+- **M1 to M3: nothing built.** READY: M1, M2. ⛔ M3: the owner's one answer.
 
 ---
 
