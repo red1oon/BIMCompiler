@@ -116,6 +116,12 @@ mvn compile -q                                        # Compile all modules
 ./scripts/run_tests.sh                                # Full test gate (382 PASS / 94 intentional RED / 1 SKIP — see script header)
 ```
 
+**Running a copy yourself (clean clone):**
+- Databases are never committed (they would bloat the repo). `./scripts/fetch_fixture_dbs.sh` downloads the sample building databases the viewer default (`buildings/Duplex_extracted.db`) and the Playwright fixtures expect into `deploy/buildings/`, from the same bucket the live site uses. git-lfs is **not** needed any more.
+- The Java modules depend on each other: if `mvn compile` cannot resolve a sibling module on a fresh machine, run `mvn install -DskipTests -q` once first.
+- The `scripts/diff_oracle.js` / `poc_fold_complete.js` parity witnesses need databases that only exist on the maintainer's machine (`build/erp/*.db`, a legacy iDempiere oracle) and are machine-local; `node scripts/dev_env_fetch.js` restores the ones published to `dev_env/manifest.json`.
+- Visitor counter: the pages load a GoatCounter beacon **only on the project's own site** (`red1oon.github.io`). On localhost, a self-hosted copy or any other host, nothing is loaded and nothing is sent.
+
 ## Documentation
 
 **https://red1oon.github.io/BIMCompiler/**

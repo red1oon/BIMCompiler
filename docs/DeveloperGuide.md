@@ -338,8 +338,9 @@ and open `http://localhost:8000/viewer/viewer.html?db=buildings/<name>.db`. With
 `buildings/Duplex_extracted.db` (`viewer/config.js`), so a saved Duplex under that name opens with no network at all. `*.db` files are
 ignored by git, so a saved building is never committed by accident (building data is not kept in git, §5.3).
 
-The viewer page also loads a small visitor counter (GoatCounter, `gc.zgo.at`), as the live site does. To keep your own visits out
-of the count, open it once with `?ignore-me` at the end of the address.
+The pages carry a small visitor counter (GoatCounter, `gc.zgo.at`), but it loads **only on the project's own site** (`red1oon.github.io`).
+On localhost, a self-hosted copy or any other host nothing is loaded and nothing is sent. On the project's own site, `?ignore-me` at the end
+of the address keeps your visits out of the count.
 
 **4. The VS Code side: what `--open` gives you, and where to look.** The repo brings its own setup in `.vscode/` (and `jsconfig.json`, `types/`, `.editorconfig`); the script only installs the extension and opens the folder.
 
