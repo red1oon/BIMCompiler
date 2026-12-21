@@ -35,7 +35,7 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | J1 | The SUSTAIN ratchets (long files, vendored versions, co-changed pairs, files per commit, `sw.js` share) | 2 Trust | ✅ #4239 | C1 (merged) |
 | J2 | The SCALE ratchets, harvested from saved logs (heap per million vertices, largest model, geometry released) | 2 Trust | ✅ #4239 (the three numbers NOT MEASURED: no log prints a vertex count) | C1 (merged) |
 | J3 | The scorecard (`ratchet --scorecard`), the Fable review's deliverable | 2 Trust | ✅ #4239 | J1, J2 |
-| ⛔ J4 | Three levers: one three.js, one copy of identical libraries, `sw.js` written at deploy | 2 Trust | L3 ✅ #4245/#4247 · L2 ⛔ owner question (below) · L1 open | three questions, each measured first |
+| ⛔ J4 | Three levers: one three.js, one copy of identical libraries, `sw.js` written at deploy | 2 Trust | L3 ✅ #4245/#4247 · L2b ✅ #4251/#4253 · L1 open (owner) | three questions, each measured first |
 | J5 | Close `SCALE_SUSTAIN_RATCHETS.md` (the Fable review DONE) | 2 Trust | ✅ 2026-12-21 (J4 open) | J1 to J3 |
 | K1 | The Main watch heals a head that a bot merge left un-run (dispatches `ci.yml` / `deploy-pages.yml`) | 2 Trust | ✅ bim-ootb #4223 | nothing |
 | K2 | `code-facts check --ci`: CI's own fast checks, run locally from `ci.yml` itself | 2 Trust | ✅ bim-ootb #4223 | nothing |
@@ -822,6 +822,11 @@ witnesses passing on it, before it counts as done.
     - **red:** a page still naming `erp/sqljs/` is caught.
     After the merge, fetch back the live `erp/sw.js` and check it names the shared path.
     No browser while the owner works in Chrome (2026-12-21).
+  - **L2b ✅** issue #4250, PR #4251 → `eb016c082`, witness fix #4253 → `6df32f058`.
+    - Witness on main: `§SHARED_SQLJS_W pages=7 loaders=5 same_sha=Y precached=3/3 double_download_bytes=681075->0 red=3/3 verdict=PASS`.
+    - Live (checked by the lead too): `erp/sw.js` `v27b3fc22` precaches `../common/lib/sql-wasm.{js,wasm}`; `erp/sqljs/sql-wasm.js` still answers 200. `§SW_GEN_W … live_fetch=6/6 … verdict=PASS`.
+    - **Against the spec:** `capex/dash.js`, `common/comm/comm_phone.html`, `comm_poc.html` and a second path in `glassbowl.html` also named `erp/sqljs/` and were moved; no shipped page names it now. Rule 5 is extended in its comment only (the viewer and modeller workers already precache files outside their folder).
+    - **Open:** the ERP parity gate could not judge it: nothing listens on 127.0.0.1:8097 (all three bridge verdicts are connection errors); it was run with `BUMP_PARITY=warn`. With the legacy server up, run `node scripts/bump.js --changed --check` to put it on record.
 - **G3 ✅** issue #4248, PR #4249 → `cf120b6c5`. One implementation `pack.js --attach <tag>`, called from BOTH workflows that cut a release (`release-please.yml`, `auto-publish-release.yml`; a release made by `GITHUB_TOKEN` starts no other workflow, so a `release: published` workflow would never run). `§VSIX_REL_W packed=Y zip_ok=Y manifest_version=0.1.0 workflow_step=Y red=4/4 release=WAITING(latest v1.99.3 published 2026-12-18, before the step) verdict=WAITING`. After the next release: `node devtools/vscode/tests/witness_vsix_release.js --release`. Developer Guide §3 has the download step.
 
 ### J5 — close the Fable review   (after J1 to J3; J4's questions asked)
