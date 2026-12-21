@@ -5093,7 +5093,10 @@ files open read-only. Edit the generator named on their first line instead.</p>
 <p>The extension lives in bim-ootb <code>devtools/vscode/code-facts/</code>. It is plain JavaScript with no dependencies and no build step, it never
 calls an AI model, and no page loads it. Only <em>Fetch back</em> and <em>Deploy main now</em> talk to the network (GitHub). Everything else is
 answered from the repo's own files (table below), so it keeps working with no AI assistant and no connection.</p>
-<p><strong>Install it</strong> (proven in VS Code 1.146.0 by <code>devtools/vscode/code-facts/tests/realvsc/install.js</code>):</p>
+<p><strong>Install it without a checkout:</strong> download <code>code-facts-&lt;version&gt;.vsix</code> from the latest release (github.com/red1oon/bim-ootb/releases,
+under <em>Assets</em>; attached to every release from the first one cut after 2026-12-21), then <code>code --install-extension code-facts-&lt;version&gt;.vsix</code>,
+or in VS Code: Extensions view ▸ <code>…</code> ▸ <em>Install from VSIX</em>, then <em>Developer: Reload Window</em>.</p>
+<p><strong>Install it from a checkout</strong> (proven in VS Code 1.146.0 by <code>devtools/vscode/code-facts/tests/realvsc/install.js</code>):</p>
 <ol>
 <li>In the bim-ootb folder: <code>node devtools/vscode/pack.js</code>. It writes <code>devtools/vscode/dist/code-facts-0.1.0.vsix</code> (plain node, no npm, no internet).</li>
 <li><code>code --install-extension devtools/vscode/dist/code-facts-0.1.0.vsix</code>. No <code>code</code> command? In VS Code: Extensions view ▸ <code>…</code> ▸
