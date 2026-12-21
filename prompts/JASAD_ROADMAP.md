@@ -64,7 +64,7 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
   `devtools/vscode/code-facts/tests/witness_codefacts_{isolation,lens,appdef,core_pure}.js`, `node scripts/gen_app_surface.js` when
   a viewer / modeller / erp line moved, plus every witness the item names. `code-facts q` prints 50 rows unless `--limit`.
 - Workers on Sonnet or Opus as launched; no paid model calls; one heavy job at a time under `nice -n 19 ionice -c3`.
-- Add the guide line: each item names its Developer Guide (§4.4 / §4.5) sentence; publish docs only with
+- Add the guide line: each item names its sentence in the JASAD Developer Guide (`docs/JASADDeveloperGuide.md`: §2 the cockpit table, §3 Code Facts, §4 the dictionary, §5 check and write; split out of the Developer Guide §4.1 / §4.4 / §4.5 on 2026-12-22) or, for a table, a coded value, a ratchet or a limit, the JASAD Technical Guide (`docs/JASADTechnicalGuide.md`); publish docs only with
   `scripts/safe_gh_deploy.sh` (it aborts on `glassbowl_data.db`, live but untracked: copy the live file's bytes into `docs/` for
   the run, `git show origin/gh-pages:glassbowl_data.db > docs/glassbowl_data.db`, and remove it after).
 
@@ -86,7 +86,7 @@ reads it for one app as a report; nothing can JOIN it. Measured: 1,589 files nam
 W1 every `PROVES` row's `File` exists and stands in that witness's header (plain text read) · W2 for the modeller, the rows equal
 `gen_proof_map.js`'s (the independent run) · W3 planted tree: a witness with `// PROVES: a.js R1, b.js` → two rows with rules; a
 `PROVES:` in the BODY → no row (**red**) · W4 a path that does not exist is counted `bad_path`, not a row. INCONCLUSIVE with 0 witnesses.
-**Guide line (§4.4 table):** `CF_Witness` / `CF_WitnessProof` | a witness / a file it proves | `WitnessFile`, `File`, `Rules`, `Strength`.
+**Guide line (JASAD Technical Guide §2 table):** `CF_Witness` / `CF_WitnessProof` | a witness / a file it proves | `WitnessFile`, `File`, `Rules`, `Strength`.
 **Done when:** the three dictionary witnesses of PART G still pass, W-CODE-DICT-WITNESS passes, `q @proofs-of viewer/grid_drag.js` answers.
 
 ## A2 — `code-facts impact <file> <function>`: the where-used chain   (READY; needs A1)
@@ -119,7 +119,7 @@ of the dictionary found again by hand SQL · I2 nothing dropped: the distinct le
 `b.js g()` reads `zz_t`, `c.js h()` reads `zz_other`, a witness `PROVES: b.js` → impact(a.js, f) holds `g` and that witness and
 NOT `h` (**red**: a version that follows every table of the file, not of the function, lists `h`) · I4 the add-on command
 posts the same rows as the terminal (through the shared vscode stub).
-**Guide lines:** §4.5 table: "what must I re-check if I change this function | terminal / VS Code | `code-facts impact <file> <function>`".
+**Guide lines:** JASAD Developer Guide §2 table: "what must I re-check if I change this function | terminal / VS Code | `code-facts impact <file> <function>`".
 **Limits to print in the help:** it follows what the text proves; a function passed as a value, an event handler, a table name built
 at run time have no row (the same limit as `@callers`).
 
@@ -218,7 +218,7 @@ run-time-built statement → that ratchet WORSE, exit 1, the WHERE rows name the
 → caught, named · R3 `--accept` without `--why` refuses; with it the gate passes and the line holds the reason · R4 an unchanged tree
 = SAME, exit 0 · **red:** a gate that compares totals but skips the handle count lets R2 through · INCONCLUSIVE when no gated ratchet
 could be measured. Then the fast checks.
-**Guide:** Developer Guide §4.5 table: "did my change make the code harder to read for the tools | terminal | `code-facts ratchet --gate`";
+**Guide:** JASAD Developer Guide §2 table: "did my change make the code harder to read for the tools | terminal | `code-facts ratchet --gate`";
 §9 (breakers) one line.
 
 ## D1 — The dictionary windows: read-only, plain titles, tabs for steps, calls and fields   (READY)
@@ -248,7 +248,7 @@ staged windows open, each tab lists its rows with the parent id on every row, sw
 `readonly=` every field of every tab refuses an edit and no New / Delete is offered (**red:** one tab staged `IsReadOnly = N` is
 caught); the row counts per tab equal hand SQL on the dictionary. Headless browser allowed for this item, one run at a time,
 never beside a bake.
-**Guide:** §4.4 "the windows" paragraph and cheat sheet step 39 (new names).
+**Guide:** JASAD Developer Guide §4.3 "the windows" paragraph and cheat sheet step 39 (new names).
 
 ## D2 — `scripts/dev.js` builds the dictionary   (READY; needs B1)
 **Build.** A step D2b after the hover indexes: build the dictionary when the file is missing or stale against `HEAD`
@@ -282,7 +282,7 @@ in a temp copy of a small tree: `new writer --write` → the writers contract pa
 line is removed (**red**: the generated writer really is a writer) · `new field --write` → `gen_app_surface` lists the field with
 that file as its write site · `new field` on an existing name refuses and names the owner · a dry run changes no byte (hash of
 the tree) · a second `--write` never overwrites.
-**Guide:** a short §4.6 "Starting something new" in the Developer Guide; a tutorial episode after the owner has seen it.
+**Guide:** JASAD Developer Guide §5.3 "Start something new from a row"; a tutorial episode after the owner has seen it.
 
 ## F1 — The cheat sheet as a guide page in the repo   (READY)
 **Source.** `~/VSCcheatsheet.txt` (the owner's hands-on sheet, outside both repos; refreshed 2026-12-20, steps 1-43).
@@ -408,7 +408,7 @@ function; no seed = the day's date as the seed, so one drill a day. Nothing is w
 for 50 seeds the picked function obeys the rule (hand SQL) · `--answer`'s rows equal `@touches` / `@callers` asked directly ·
 the same seed twice gives the same function · **red:** a pick rule that ignores "at least one write" is caught · INCONCLUSIVE with an
 empty dictionary. Then the four fast checks and W-CODEFACTS-CLI (the help now lists one more verb: update its expected count).
-**Guide:** Developer Guide §4.5 table: "give me something to practise on | terminal | `code-facts drill`, then `--answer`"; the course
+**Guide:** JASAD Developer Guide §2 table: "give me something to practise on | terminal | `code-facts drill`, then `--answer`"; the course
 page's daily drill block names the verb (a one-row edit of `exercises.json`, regenerate).
 
 ### H5 — Lesson 4 "Start something new"   (WAITS on E1 `code-facts new`; not READY)
@@ -569,7 +569,7 @@ stale_said= addon_same= planted= red= verdict=`: population = 40 real cursor pla
 `CF_TableAccess` lines, 10 field places, 10 tag places, 10 global places): the offered set equals a hand-SQL list written apart ·
 planted file: a cursor in a comment and in a plain string offer nothing (**red:** a line-regex version offers there) · the add-on
 provider (through the shared vscode stub) returns the same labels as the verb · INCONCLUSIVE with an empty dictionary.
-**Guide:** §4.1 list of what the add-on does; cheat sheet / Quick Start: one step "type FROM and pick a table".
+**Guide:** JASAD Developer Guide §3.2 list of what the add-on does; cheat sheet / Quick Start: one step "type FROM and pick a table".
 
 ### I2 — Warnings as you type: the rules CI will apply, before you push   (READY; B2 is merged)
 **Build.** `devtools/code-facts/advise.js` `advise({ file, text, dict, questions })` → rows `Line | Col | Rule | Severity | Message | Fix`;
@@ -589,7 +589,7 @@ Warning rule = 0 over every file · V2 the Information / Hint rules counted over
 fires on more than 3 % of files is too loud: lower it to off-by-default and say so) · V3 planted file per rule → caught at the right
 line · V4 the `undeclared-writer` quick fix makes the contract pass · **red:** a writer rule that ignores `questions.json` flags every
 writer · INCONCLUSIVE with no dictionary.
-**Guide:** §4.1; §5 (change flow) one line: "the editor shows what CI will say".
+**Guide:** JASAD Developer Guide §5.1; Developer Guide §5 (change flow) one line: "the editor shows what CI will say".
 
 ### I3 — Insert the house pattern: a read or a write of a table, copied from how this app already does it   (READY)
 **Why.** The fastest way to keep new code in the shape the dictionary reads is to hand the developer that shape.
@@ -606,7 +606,7 @@ no_example_said= planted= red= verdict=`: for the 20 most-written tables the top
 put into a scratch file and run through `gen_code_dict`, yields the SAME table, mode and `Certainty=EXACT` (the pattern is one the
 dictionary reads: the point of the item) · a table with no writer says so · **red:** a version that offers the most recent statement
 instead of the most used fails `rank_same`.
-**Guide:** §4.4 one paragraph "copy how the app already does it"; a course exercise (the course builder adds a row to lesson 4).
+**Guide:** JASAD Developer Guide §5.2 one paragraph "copy how the app already does it"; a course exercise (the course builder adds a row to lesson 4).
 
 ### For the owner, not built here: the rule for AI sessions
 The three lines proposed for `~/bim-compiler/CLAUDE.md` (use `context` / `impact` before a change, start code with `new`, no new shape

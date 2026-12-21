@@ -1,0 +1,105 @@
+#!/usr/bin/env node
+// # ⚠ DO NOT REMOVE — SPEC (W-JASAD-GUIDES-SPLIT). Scope: the 2026-12-22 split of docs/DeveloperGuide.md (§4.1, §4.4, §4.5) into
+//   docs/JASADDeveloperGuide.md and docs/JASADTechnicalGuide.md. Read the log after every run: the exit code is not evidence.
+// ISSUE THIS PROVES OR DISPROVES: "moving the JASAD text out of the Developer Guide lost a paragraph, left two copies of one, or broke a link".
+// BEFORE = docs/DeveloperGuide.md at the commit the split started from (BASE below; --before <ref> for another).
+// RULES: R1 every line of BEFORE that holds a word stands in the three pages together exactly as often as before (whitespace, heading level and
+//   number, and the number of a cited section are normalised), or is on the REWORDED list with its reason and its new text is there.
+//   R2 every relative link and every #anchor of the three pages resolves (mkdocs heading slugs, raw HTML ids). R3 the nav names both pages.
+//   R4 no machine path. R5 INCONCLUSIVE when BEFORE cannot be read or nothing was judged.
+// RED: a moved paragraph deleted from a copy -> lost > 0 · a moved paragraph copied twice -> doubled > 0 · a link and an anchor broken in a copy -> broken > 0.
+// RUN: node scripts/tests/witness_jasad_guides_split.js [--before <ref>] | tee logs/witness_jasad_guides_split.log     exit 0 PASS · 1 FAIL · 2 INCONCLUSIVE
+'use strict';
+const fs = require('fs'), path = require('path'), cp = require('child_process');
+const ROOT = path.resolve(__dirname, '..', '..'), DOCS = path.join(ROOT, 'docs'), say = l => console.log(l);
+const BASE = 'c1d49bd18f04307d4bb8c3b966a1d1ee1c9d47e4', bi = process.argv.indexOf('--before'), REF = bi > 0 ? process.argv[bi + 1] : BASE;
+const PAGES = ['DeveloperGuide.md', 'JASADDeveloperGuide.md', 'JASADTechnicalGuide.md'], NEW = PAGES.slice(1);
+
+// The lines whose words changed on purpose: [a piece of the OLD line, the words that stand there now, why].
+const REWORDED = [
+  ['The tools of this section have one name: **JASAD', 'The tools of this guide have one name: **JASAD', 'the paragraph moved: "this section" is now "this guide"'],
+  ['It is read-only except `bump`, which is', 'It writes only when you tell it to', 'no longer true: new --write, advise --fix, ratchet --write also write'],
+  ['`scripts/bump.js`. No page loads it. A shorter way to type it', '`bump` is `scripts/bump.js`. No page loads it. A shorter way to type it', 'the rest of the sentence above'],
+  ['The dictionary has four such coded columns; everything else is', 'The coded columns are explained in', 'there are more than four; the new page lists them'],
+  ['Nothing here writes anything except', 'Nothing here changes a file of the code except', 'the same correction'],
+  ['`bump --write` and `dict --declare`.', '`bump --write`, `dict --declare`, `new … --write`', 'the same correction'],
+  ['`this.m()`, matched by name in the same file', '`this.m()`, matched by name in the same file | `PROBABLE`, or `AMBIGUOUS` |', 'the built dictionary holds such rows (47 on 2026-12-22)'],
+  ['a top-level function of another file of the app', 'a top-level function of another file of the app | `PROBABLE`, or `AMBIGUOUS` |', 'the built dictionary holds such rows (2 on 2026-12-22)']
+];
+
+const read = p => fs.readFileSync(p, 'utf8');
+/** One line, normalised: a cited section becomes a bare "§" however it is written, a heading loses its level and number, a bold step its number. */
+const norm = l => l.replace(/\[[^\][]*§\d+(?:\.\d+)?\]\([^)\s]*\)/g, '§').replace(/§\d+(?:\.\d+)?(?![\w.]*\w)/g, '§')
+  .replace(/^#+\s+(?:\d+(?:\.\d+)*\.?\s+)?/, '').replace(/^\*\*\d+\. /, '**').replace(/\s+/g, ' ').trim();
+const lines = t => t.replace(/^---\n[\s\S]*?\n---\n/, '').split('\n').map(norm).filter(l => /[\p{L}\p{N}]/u.test(l));   // a rule, a fence, a table separator holds no word
+const count = a => { const m = new Map(); a.forEach(l => m.set(l, (m.get(l) || 0) + 1)); return m; };
+
+/** R1 */
+function split(before, pages) {
+  const b = lines(before), per = pages.map(p => count(lines(p))), all = count(pages.flatMap(lines)), flat = pages.map(p => p.replace(/\s+/g, ' ')).join('\n');
+  const r = { judged: b.length, moved: 0, same: 0, reworded: 0, lost: [], doubled: [], badReword: [] };
+  for (const [l, n] of count(b)) {
+    const now = all.get(l) || 0, rw = REWORDED.find(x => l.includes(norm(x[0])));
+    if (now === 0 && rw) { r.reworded += n; if (!flat.includes(rw[1])) r.badReword.push(rw[1]); continue; }
+    if (now < n) r.lost.push(l); else if (now > n && l.length > 40) r.doubled.push(l);   // a short line (a table heading, a command) may stand on two pages
+    const kept = Math.min(now, n); r.same += kept; r.moved += Math.min(kept, (per[1].get(l) || 0) + (per[2].get(l) || 0));
+  }
+  return r;
+}
+
+/** Python-Markdown's toc slug (the default of mkdocs), with its _1, _2 for a repeated heading; plus raw HTML ids. */
+function anchors(md) {
+  const ids = new Set(); let fence = false;
+  for (const raw of md.replace(/^---\n[\s\S]*?\n---\n/, '').split('\n')) {
+    if (/^\s*```/.test(raw)) { fence = !fence; continue; } if (fence) continue;
+    for (const m of raw.matchAll(/\bid="([^"]+)"/g)) ids.add(m[1]);
+    const h = /^#{1,6}\s+(.*?)\s*#*$/.exec(raw); if (!h) continue;
+    const base = h[1].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').normalize('NFKD').replace(/[^\x00-\x7f]/g, '').replace(/[^\w\s-]/g, '').trim().toLowerCase().replace(/[-\s]+/g, '-');
+    let id = base, n = 0; while (ids.has(id)) id = base + '_' + (++n); ids.add(id);
+  }
+  return ids;
+}
+/** R2: pages = { name: text } */
+function links(pages) {
+  const r = { links: 0, broken: [], anchors: 0, badAnchor: [] };
+  for (const [name, text] of Object.entries(pages)) {
+    const body = text.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
+    const hrefs = [...body.matchAll(/\]\(([^)\s]+)\)/g)].map(m => m[1]);
+    for (const h of hrefs) {
+      if (/^(?:[a-z]+:|\/\/)/i.test(h)) continue;
+      const [file, anc] = h.split('#'), target = file || name; r.links++;
+      const known = Object.prototype.hasOwnProperty.call(pages, target), p = path.join(DOCS, target);
+      if (!known && !fs.existsSync(p)) { r.broken.push(name + ' -> ' + h); continue; }
+      if (anc != null) { r.anchors++; if (!anchors(known ? pages[target] : read(p)).has(anc)) r.badAnchor.push(name + ' -> ' + h); }
+    }
+  }
+  return r;
+}
+
+let before = ''; try { before = cp.execFileSync('git', ['-C', ROOT, 'show', REF + ':docs/DeveloperGuide.md'], { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { /* said below */ }
+const missing = PAGES.filter(p => !fs.existsSync(path.join(DOCS, p)));
+if (missing.length) { say('§JASAD_GUIDES_SPLIT missing=' + missing.join(',') + ' verdict=FAIL'); process.exit(1); }
+const now = Object.fromEntries(PAGES.map(p => [p, read(path.join(DOCS, p))])), S = split(before, Object.values(now)), K = links(now);
+const nav = NEW.every(p => new RegExp('^\\s+- .*: ' + p.replace('.', '\\.') + '\\s*$', 'm').test(read(path.join(ROOT, 'mkdocs.yml'))));
+const mp = Object.entries(now).flatMap(([n, t]) => t.split('\n').map((l, i) => [n + ':' + (i + 1), l]).filter(x => /\/home\/|\/tmp\//.test(x[1])));
+const oldIds = ['41-code-facts-the-repos-own-vs-code-extension-and-terminal-command', '44-the-code-dictionary-the-code-as-tables-asked-with-query', '45-the-cockpit-which-seat-answers-which-question'];
+const oldKept = oldIds.filter(i => anchors(now[PAGES[0]]).has(i)).length;   // published films link to these
+
+S.lost.forEach(l => say('  LOST ' + l.slice(0, 160))); S.doubled.forEach(l => say('  DOUBLED ' + l.slice(0, 160))); S.badReword.forEach(l => say('  REWORDED TEXT NOT FOUND ' + l));
+K.broken.forEach(l => say('  BROKEN LINK ' + l)); K.badAnchor.forEach(l => say('  BROKEN ANCHOR ' + l)); mp.forEach(x => say('  MACHINE PATH ' + x[0]));
+REWORDED.forEach(x => say('  reworded: "' + x[0].slice(0, 70) + '" · ' + x[2]));
+
+// red controls, on copies in memory
+const dev = now[NEW[0]], moved = before.split('\n').filter(l => l.length > 90 && dev.includes(l))[0] || '\0';
+const r1 = split(before, [now[PAGES[0]], dev.replace(moved, ''), now[NEW[1]]]).lost.length > S.lost.length;
+const r2 = split(before, [now[PAGES[0]] + '\n' + moved + '\n', dev, now[NEW[1]]]).doubled.length > S.doubled.length;
+const r3 = links(Object.assign({}, now, { [NEW[0]]: dev.replace('](JASADTechnicalGuide.md)', '](JASADTechnicalGuideX.md)') })).broken.length > K.broken.length;
+const r4 = links(Object.assign({}, now, { [NEW[1]]: now[NEW[1]].replace(/\]\(#[^)]+\)/, '](#no-such-heading)') })).badAnchor.length > K.badAnchor.length;
+const red = [r1, r2, r3, r4].filter(Boolean).length;
+say('§JASAD_GUIDES_SPLIT_RED deleted_paragraph_lost=' + (r1 ? 'Y' : 'N') + ' second_copy_doubled=' + (r2 ? 'Y' : 'N') + ' broken_link_caught=' + (r3 ? 'Y' : 'N') + ' broken_anchor_caught=' + (r4 ? 'Y' : 'N'));
+
+const judged = S.judged > 0 && S.moved > 0 && K.links > 0;
+const ok = !S.lost.length && !S.doubled.length && !S.badReword.length && !K.broken.length && !K.badAnchor.length && nav && !mp.length && oldKept === 3 && red === 4;
+const verdict = !judged ? 'INCONCLUSIVE' : ok ? 'PASS' : 'FAIL';
+say(`§JASAD_GUIDES_SPLIT moved_lines=${S.moved} kept_same=${S.same} lost=${S.lost.length} new_pages=${NEW.length} links_checked=${K.links} links_broken=${K.broken.length} anchors_checked=${K.anchors} anchors_broken=${K.badAnchor.length} nav=${nav ? 'Y' : 'N'} machine_paths=${mp.length} before=${REF.slice(0, 9)} judged=${S.judged} reworded=${S.reworded} doubled=${S.doubled.length} old_anchors=${oldKept}/3 red=${red}/4 verdict=${verdict}`);
+process.exit(verdict === 'PASS' ? 0 : verdict === 'FAIL' ? 1 : 2);

@@ -1,0 +1,412 @@
+---
+description: JASAD Technical Guide — how the Code Dictionary is built and how sure each row is; every CF_ table and column, the writers contract, the ratchets, the where-used chain, the save engine, the limits, how to extend it, the SDK pack plan.
+---
+
+# JASAD Technical Guide
+
+*For a developer who wants to know how JASAD works inside, or to extend it. To use it, read the [JASAD Developer Guide](JASADDeveloperGuide.md) first.
+Numbers marked "measured 2026-12-22" are from bim-ootb `main` @ `008c4c315`.*
+
+---
+
+## 1. The parts
+
+**The idea.** Read the code once with a parser, write what it proves as rows of a small SQLite database, and let every tool ask that one database. The
+tools hold no knowledge of the code themselves: an answer is a row, or a named reason why there is none.
+
+| Part | File (bim-ootb) | Job |
+|---|---|---|
+| The generator | `scripts/gen_code_dict.js` | parses the three apps and writes the dictionary |
+| The field index | `scripts/gen_app_surface.js` | every write and read of the shared object `APP` / `A` |
+| The dictionary | `~/.cache/bim_code_facts/code_facts.db`, or the file named in `$CODE_FACTS_DICT` | generated on your machine, never committed |
+| The query class | `devtools/code-facts/query.js` | a read-only port of iDempiere's `org.compiere.model.Query`; it builds `SELECT`s only |
+| The saved questions | `devtools/code-facts/queries.json`, read by `saved.js` | the `q @name` list |
+| The terminal command | `devtools/code-facts/code-facts.js` | the verbs |
+| The add-on | `devtools/vscode/code-facts/` | the same answers in VS Code |
+| The facts server | `devtools/mcp/code-facts/server.js` | the same answers for an AI assistant; off by default ([Developer Guide §4.2](DeveloperGuide.md#42-working-with-an-ai-assistant-in-vs-code-optional)) |
+| The declarations | `viewer/questions.json`, `modeller/questions.json`, `erp/questions.json` | who may write which table |
+| The baselines | `devtools/code-facts/ratchets.json` | the numbers that must not get worse |
+
+**One implementation per answer.** Each verb's logic is one file that returns rows; the terminal and the add-on both call it. Everything here is
+developer-side: no app page loads any of it. (The one planned exception is the save engine of [§8](#8-the-dictionary-saves-engine), which is app code.)
+
+---
+
+## 2. The tables
+
+**The tables, and what their coded columns mean.** `W` is not a switch you set: it is a VALUE of the column `Mode`, written by the generator
+when it reads a statement. The coded columns are explained in [§3](#3-the-coded-values-and-how-sure-a-row-is); everything else is a name, a number or text.
+
+| Table | One row per | Columns you will ask most |
+|---|---|---|
+| `CF_App` | app | `Name` (viewer, modeller, erp) |
+| `CF_Module` | code file | `Name` / `File`, `App`, `IsInManifest`, `LoadMode`, `Owner`, `DepsCount` |
+| `CF_Function` | named function | `Name`, `Line`, `CF_Module_ID` |
+| `CF_Table` | table any statement names | `Name`, `Apps`, `Kind`, `Source`, `Columns`, `Readers`, `Writers` |
+| `CF_TableAccess` | place where a statement touches a table | `TableName`, `Mode`, `File`, `Line`, `FunctionName`, `Certainty`, `Why`, `SqlText`, `DbHandle` |
+| `CF_ModuleTable` | file × table × mode | `Name`, `Mode`, `Sites` (how many places) |
+| `CF_Field` / `CF_FieldAccess` | field of the shared object `APP` / place that sets or reads it | `FieldName`, `Mode` (`W` sets, `R` reads), `File`, `Line`, `FunctionName`, `Certainty` (`EXACT`: the name is the shared object by its declaration; `PROBABLE`: by its name only, as a parameter `A` or `D.A`; `TEXT`: inside a string) |
+| `CF_Tag` / `CF_TagSite` | `§` tag / place that prints it | `TagName`, `File`, `Line`, `FunctionName` |
+| `CF_Global` / `CF_GlobalUse` | module a file publishes (`Bonsai`, `ModelTrade` …) / place another file uses it | `GlobalName`, `Member`, `Mode` (`C` calls, `R` reads, `W` sets), `File`, `Line`, `FunctionName` |
+| `CF_DataName` | place where a property-set or property NAME stands as a literal in a data role | `Name`, `Kind` (`pset`, `prop`), `Of`, `Role` (`WRITE`, `READ`, `KEEP`, `DROP`, `TEST`), `File`, `Line`, `FunctionName`, `Certainty`, `Form`. Ask it with `q @pset-flow <name>` |
+| `CF_Witness` / `CF_WitnessProof` | a witness / a file it proves | `WitnessFile`, `File`, `Rules`, `Strength` (`PROVES`: its header says so; `NAMES`: its text names the file in a string). The last verdict is not stored: `code-facts q @proofs-of <file>` reads it live |
+| `CF_Touch` (a view) | anything a function touches | `What` (`table`, `field`, `tag`, `module`), `Name`, `Mode`, `File`, `Line`, `FunctionName`, `App` |
+| `CF_FunctionKind` (a view) | function that touches something | `Kind`, `WritesTables`, `ReadsTables`, `SetsFields`, `ReadsFields`, `Tags`, `Modules` |
+| `CF_Meta` | fact about this build | `head` (the commit it was built from), `generated`, `stats`, `refs` |
+| `CF_Step` | step of a named function, in order | `File`, `FunctionName`, `Seq`, `Depth`, `Line`, `Kind`, `Step` (the source text), `Calls`, `Touches`. Ask it with `q @outline <file> <function>` |
+| `CF_Call` | call whose target the text proves | `Callee`, `How`, `Certainty`, `File`, `Line`, `FunctionName`, `TargetFile`, `TargetFunction`, `TargetLine` |
+
+`Readers` and `Writers` on `CF_Table` count places; `Writers` includes the `DDL` places. `Source` says where the table's shape was read from:
+`db:<file>` (a real database), `code:<file:line>` (the code creates it), or that no schema here has it.
+
+**Every column** (read from the built database; rows measured 2026-12-22, the three apps):
+
+| Table | Rows | Columns, in order |
+|---|---|---|
+| `CF_App` | 3 | `CF_App_ID`, `Name` |
+| `CF_Module` | 961 | `CF_Module_ID`, `CF_App_ID`, `Name`, `App`, `File`, `IsInManifest`, `LoadMode`, `Owner`, `DepsCount` |
+| `CF_Function` | 21,119 | `CF_Function_ID`, `CF_Module_ID`, `Name`, `Line`, `EndLine` |
+| `CF_Table` | 453 | `CF_Table_ID`, `Name`, `TableName`, `Apps`, `Source`, `Kind`, `Columns`, `Readers`, `Writers` |
+| `CF_TableAccess` | 5,514 | `CF_TableAccess_ID`, `CF_App_ID`, `CF_Table_ID`, `CF_Module_ID`, `CF_Function_ID`, `Name`, `Module`, `FunctionName`, `FunctionLine`, `TableName`, `Mode`, `File`, `Line`, `DbHandle`, `Certainty`, `Why`, `SqlText` |
+| `CF_ModuleTable` | 2,848 | `CF_ModuleTable_ID`, `CF_Module_ID`, `CF_Table_ID`, `Name`, `Mode`, `Sites` |
+| `CF_Field` | 2,057 | `CF_Field_ID`, `Name`, `Apps`, `Kind`, `Writers`, `Readers` |
+| `CF_FieldAccess` | 19,440 | `CF_FieldAccess_ID`, `CF_Field_ID`, `CF_Module_ID`, `Name`, `FieldName`, `Mode`, `File`, `Line`, `FunctionName`, `FunctionLine`, `Certainty` |
+| `CF_Tag` | 4,733 | `CF_Tag_ID`, `Name`, `Apps`, `Sites` |
+| `CF_TagSite` | 8,556 | `CF_TagSite_ID`, `CF_Tag_ID`, `CF_Module_ID`, `Name`, `TagName`, `File`, `Line`, `FunctionName`, `FunctionLine` |
+| `CF_Global` | 438 | `CF_Global_ID`, `Name`, `PublishedBy`, `Publishers`, `Apps`, `Uses` |
+| `CF_GlobalUse` | 4,178 | `CF_GlobalUse_ID`, `CF_Global_ID`, `CF_Module_ID`, `Name`, `GlobalName`, `Member`, `Mode`, `Via`, `File`, `Line`, `FunctionName`, `FunctionLine` |
+| `CF_Step` | 232,063 | `CF_Step_ID`, `CF_Function_ID`, `CF_Module_ID`, `Name`, `File`, `FunctionName`, `FunctionLine`, `Seq`, `Depth`, `Line`, `EndLine`, `Kind`, `Step`, `Calls`, `Touches` |
+| `CF_Call` | 45,952 | `CF_Call_ID`, `CF_Function_ID`, `CF_Module_ID`, `Name`, `File`, `Line`, `FunctionName`, `FunctionLine`, `Callee`, `How`, `Certainty`, `TargetFile`, `TargetFunction`, `TargetLine` |
+| `CF_DataName` | 31 | `CF_DataName_ID`, `CF_Module_ID`, `Name`, `Kind`, `Of`, `File`, `Line`, `FunctionName`, `FunctionLine`, `Role`, `Certainty`, `Form`, `Gate`, `Stmt`, `TableName` |
+| `CF_Witness` | 1,916 | `CF_Witness_ID`, `Name`, `App`, `ProvesLines`, `InFastTier` |
+| `CF_WitnessProof` | 3,301 | `CF_WitnessProof_ID`, `CF_Witness_ID`, `CF_Module_ID`, `Name`, `WitnessFile`, `File`, `Rules`, `Strength` |
+| `CF_Meta` | 5 | `Name`, `Value` |
+| `CF_Touch` | 37,637 | `What`, `Name`, `Mode`, `File`, `Line`, `FunctionName`, `FunctionLine`, `App` |
+| `CF_FunctionKind` | 6,261 | `File`, `FunctionName`, `FunctionLine`, `App`, `WritesTables`, `ReadsTables`, `SetsFields`, `ReadsFields`, `Tags`, `Modules`, `Kind` |
+
+`CF_Touch` and `CF_FunctionKind` are views: they hold no rows of their own. `CF_Touch` joins four tables (`CF_TableAccess`, `CF_FieldAccess`, `CF_TagSite`,
+`CF_GlobalUse`), and `CF_FunctionKind` counts it per function. A column ending in `_ID` is a key, named the iDempiere way: `CF_Module_ID` points at
+`CF_Module`. `FunctionLine` tells two functions of one name in a file apart. Code outside every named function has the function name `(top level)`.
+`CF_Table` holds the 442 tables plus 11 stand-in rows: names built at run time, and `(none)` for statements that name no table.
+
+---
+
+## 3. The coded values, and how sure a row is
+
+A coded value is written by the generator, never by hand. This table covers statements and files:
+
+| Column | Value | Meaning |
+|---|---|---|
+| `Mode` | `R` | the statement reads the table (`SELECT … FROM`, a `JOIN`) |
+| | `W` | the statement changes its rows (`INSERT`, `UPDATE`, `DELETE`, `REPLACE`) |
+| | `DDL` | the statement changes the table itself (`CREATE`, `ALTER`, `DROP`, an index on it) |
+| `Certainty` | `EXACT` | SQLite prepared the statement on a real schema and named the same tables |
+| | `PARTIAL` | the same, with a run-time fragment left out to prepare it; the fragment may add tables |
+| | `DYNAMIC` | the table's name is built while the program runs; listed, never guessed |
+| | `UNKNOWN` | the tables were read from the text only; SQLite could not prepare it here (`Why` says why) |
+| | `DIFF` | SQLite and the reader disagree; the build's witness fails on any such row |
+| `Why` (only when `UNKNOWN`) | `no_table` | no reference database on this machine has that table |
+| | `no_column` | the table is known, a column the statement names is not |
+| | `column_count` | an `INSERT … VALUES` with a number of values that fits no known shape of the table |
+| | `syntax` | SQLite cannot parse it once the run-time parts are taken out |
+| | `ambiguous_column` | a column name that two joined tables both have, used without its table |
+| | `no_function` / `no_module` / `other` | an SQL function or module this SQLite build lacks; anything else |
+| `Kind` (of a table) | `table` / `view` | found in a reference database or made by the code's own `CREATE` |
+| | `run-time name` | stands for names built while the program runs (shown as `${}`) |
+| | `none` | a statement that names no table at all |
+| | empty | named in code, in no reference database here |
+| `IsInManifest` | `Y` / `N` | the file is listed in its app's `modules.json`, or not |
+| `LoadMode` | `boot` / `lazy` / empty | loaded at start-up, on first use, or not in the manifest |
+
+**A call** (`CF_Call`):
+
+| `How` | the call | `Certainty` |
+|---|---|---|
+| `same file` | `helper()`, a function visible from the call by scope | `EXACT` |
+| `module` | `ModelTrade.post()`, a member of a published module | `EXACT`, or `AMBIGUOUS` |
+| `shared object` | `A.markDirty()`, where `A.markDirty` is set to a function | `EXACT`, or `AMBIGUOUS` when several files set it |
+| `this` | `this.m()`, matched by name in the same file | `PROBABLE`, or `AMBIGUOUS` |
+| `global function` | a top-level function of another file of the app | `PROBABLE`, or `AMBIGUOUS` |
+
+`AMBIGUOUS` means 2 to 4 candidates, one row each. About one call in four gets a row. The rest are not followed: a method of an object (`list.push`,
+`Math.abs`), a parameter or variable that holds a function, a built-in, a chained callee. So an empty `@callers` means "no call the text proves", never
+"nobody calls it": a function handed over as a value or wired to an event has no row. In VS Code: **Code Facts: Who calls the function under the cursor**.
+
+**The other coded columns:**
+
+| Column | Value | Meaning |
+|---|---|---|
+| `CF_Field.Kind` | `field` / `read, no writer found` | some code sets it / no writer was found (a phantom) |
+| `CF_GlobalUse.Via` | a name, or empty | the local name the file uses for that module (`var P = …`), or none |
+| `CF_Witness.InFastTier` | `Y` / `N` | listed in `tests/ci_fast_tier.json`, the witnesses CI runs on every pull request, or not |
+| `CF_DataName.Gate` | `1` / `0` | the name is one of a filter's whole list of what passes, so every other name of that kind is dropped there / not such a list |
+| `CF_Touch.Mode` | `P` | a `§` tag is printed (the other values are those of the table it comes from) |
+
+**`Certainty` is used by four tables.** The word means how the row was proved, so the values differ (rows, measured 2026-12-22):
+
+| Table | `EXACT` | Less than exact |
+|---|---|---|
+| `CF_TableAccess` | 4,432 | `PARTIAL` 139 · `DYNAMIC` 391 · `UNKNOWN` 552 · `DIFF` 0 |
+| `CF_FieldAccess` | 18,065 | `PROBABLE` 1,346 · `TEXT` 29 |
+| `CF_Call` | 43,793 | `PROBABLE` 976 · `AMBIGUOUS` 1,183 |
+| `CF_DataName` | 22 | `PARTIAL` 9 |
+
+---
+
+## 4. How the generator reads the code
+
+**The principle: two readers that must agree.** A small tokenizer names the tables of a statement from its text. SQLite itself is then asked the same
+question. A row is `EXACT` only when both say the same.
+
+1. **Which files.** Every tracked `.js` / `.mjs` file of the three apps, without tests, bundled libraries, locales and `*.min.js`.
+2. **Parse.** The parser `espree` reads each file. Comments are not code, and a table name inside a quoted value is not read as a table.
+3. **Find the statements.** Each string, template or `+` chain that starts like an SQL statement. A part filled in at run time (`${…}`) is marked as such.
+4. **Name the tables.** The tokenizer gives each table and its mode, `R`, `W` or `DDL`. When the table's own name is a run-time part, the row is `DYNAMIC` and
+   SQLite is not asked.
+5. **Ask SQLite.** The statement is prepared with `EXPLAIN`, never run, on reference schemas: the building databases and the apps' own small databases
+   found on your machine, the ERP seed `erp/ad_seed.db`, and every table the code itself creates. The first schema that accepts it judges it. `EXPLAIN` lists which tables SQLite would
+   open for reading and for writing.
+6. **Compare.** The same tables: `EXACT`, or `PARTIAL` when a run-time fragment had to be left out. Different: `DIFF`. Not accepted by any schema: `UNKNOWN`, with
+   the reason in `Why`. For a `CREATE` / `ALTER` / `DROP`, SQLite only confirms that the statement is sound; the tokenizer names the table.
+
+An SQL function the app registers itself (`to_char`, `invoiceopen` …) gets a stand-in, so its statement can still be prepared.
+
+**The result, measured 2026-12-22:**
+
+| | |
+|---|---|
+| Files read | 961 |
+| Statements | 4,662 |
+| Judged by SQLite, all the same as SQLite | 3,853 (3,756 exact, 97 partial) |
+| Table name built at run time (`DYNAMIC`) | 360 |
+| Not judged (`UNKNOWN`) | 449 |
+| Tables | 442 |
+| Named functions | 21,119 |
+
+The number of `UNKNOWN` statements depends on which building databases your machine holds. The writers contract does not: it uses the tokenizer's names.
+
+**Fields, tags, modules, steps.** The same parse gives the rest. The shared object's fields come from the field index, one implementation for the editor and the
+dictionary, and each site is judged by the declaration it stands under. A step holds a touch when it is the smallest step around that place.
+
+**Names of property sets** (`CF_DataName`). A name counts only when it stands as a literal in one of these forms: SQL (`pset = '…'`, `pset IN (…)`), a comparison with a
+variable that looks like a set or property name, a list of such names, or an `IFCPROPERTYSET` literal.
+
+**The index looks after itself.** The committed `internal/APP_SURFACE.md` is only a snapshot: about two merges in three move its line
+numbers (26 of 39, measured 2026-11-13). Code Facts runs the generator into VS Code's own storage folder when it starts, and again when
+a lookup misses after you saved a file. One run takes about 4 seconds in the background. It never writes inside the repo, so there is
+nothing to commit and nothing to conflict on. **Do not regenerate and commit `APP_SURFACE.md` in an unrelated PR** for Code Facts' sake.
+
+---
+
+## 5. The writers contract
+
+**The contract.** `viewer/questions.json`, `modeller/questions.json` and `erp/questions.json` list, per table, the files allowed to write it.
+They were extracted from the code as it stood on 2026-12-19 and frozen. Check them with:
+
+```
+node devtools/code-facts/code-facts.js contract
+```
+
+It fails when a file that is not on a table's line starts writing that table, or when a new table has no line, and it prints the line to add. That
+one-line edit is what a reviewer then sees. A table name built at run time is listed, not judged (the ERP's generic engine writes most tables
+that way, on purpose).
+
+**One line per table**, in `<app>/questions.json`:
+
+```
+{"question":"writes bom_tree","owners":["viewer/import_db_builder.js"]}
+```
+
+| You do | What happens |
+|---|---|
+| a new file writes a declared table | `contract` fails and prints the file and the table. So does CI, for each of the three apps |
+| `code-facts advise <file> --fix`, or the editor's quick fix | the file is added to that table's line |
+| `code-facts dict --declare` | every missing line and owner is added. It never removes one: a person removes |
+| an owner no longer writes the table | it is listed as `stale`; that alone does not fail. An owner file that no longer exists does |
+
+Several declared writers on one table are allowed. Only an undeclared one is red. The witness is `scripts/tests/witness_table_contract.js` (W-TABLE-CONTRACT); the
+editor's warning calls the same function, so the two cannot disagree.
+
+---
+
+## 6. The ratchets
+
+**The idea.** A ratchet is a number that one of the repo's own commands prints, and that may move only one way. `code-facts ratchet` runs each command and compares it
+with ONE baseline file, `devtools/code-facts/ratchets.json`.
+
+| Field of a line | Meaning |
+|---|---|
+| `name`, `what` | what is counted |
+| `how` | the command that prints it. One that starts `manual:` needs a browser run and is reported NOT MEASURED |
+| `read` | the pattern that takes the number out of the command's output. `sum` adds every match; `ratio` makes a percentage of two |
+| `value`, or `baseline` | the baseline here, or the file and key that already holds it |
+| `direction`, `tolerance` | `down` may only fall, `up` may only rise; by how much it may wobble |
+| `measured_at` | the commit it was measured on |
+| `gate` | `true`: checked on every pull request |
+| `why`, `accepted_at` | the reason and commit of a worse value somebody accepted |
+
+A verdict is `SAME`, `BETTER` or `WORSE`. A command that prints no number is a FAIL, never a 0. `--write` moves a better value in, and never a worse one.
+
+**The gated ones** say how much of the code the dictionary can read:
+
+| Ratchet | Counts | Baseline |
+|---|---|---|
+| `app_surface_phantom` | fields of the shared object read somewhere, set nowhere | 137, down |
+| `app_surface_untied` | files whose `A` / `APP` the parse cannot tie to the shared object | 0, down |
+| `code_dict_parse_errors` | app files the dictionary cannot parse | 0, down |
+| `code_dict_dynamic` | statements whose table name is built at run time | 360, down |
+| `code_dict_handles` | distinct database handle names that SQL is called through | 240, down |
+| `code_dict_calls_ambiguous` | calls that land on more than one function | 385, down |
+| `functions_outlined_pct` | named functions with an outline, in percent | 95.78, up (tolerance 0.5) |
+| `table_contract_undeclared` | table writers not declared | 0, down |
+
+The others (start-up bytes, memory, file length, vendored copies …) are measured locally and do not stop a pull request. All of them on one page:
+`code-facts ratchet --scorecard` ([Developer Guide §9.2](DeveloperGuide.md#92-changes-that-break-speed-or-memory)). What to do about a WORSE:
+[JASAD Developer Guide §5.4](JASADDeveloperGuide.md#54-when-the-gate-says-worse).
+
+---
+
+## 7. The where-used chain
+
+An editor follows names. Our code is coupled through tables and the shared object's fields: two files that never call each other can meet in a table.
+`code-facts impact <file> <function>` follows that chain over the dictionary's rows, one hop:
+
+| Level | Row (`Kind`) | From |
+|---|---|---|
+| 0 | `function` | `CF_Function` |
+| 1 | `writes table`, `sets field`: what this function changes | `CF_TableAccess`, `CF_FieldAccess` |
+| 2 | `reads that table`, `reads that field`: every other function that reads it | the same two |
+| 2 | `called by` | `CF_Call` |
+| 3 | `proved by`: the witnesses of all those files, `PROVES` before `NAMES`, with their last verdict | `CF_WitnessProof`; the verdict is read live |
+| 3 | `reaches users as`: at start-up, on first use, or not in the manifest | `CF_Module` |
+
+- What the function only READS is not followed, and neither are the readers of readers.
+- A name with more than 40 reader functions is one summary row; `--all` lists them.
+- A table name built at run time is shown and not followed.
+- `impact --changed` takes the functions whose lines differ from `origin/main` and joins their `proved by` rows. It runs nothing, and it refuses a
+  dictionary older than the change.
+
+---
+
+## 8. The dictionary save's engine
+
+**State, 2026-12-22: built and witnessed on a branch, not yet merged or live.** How to call it:
+[JASAD Developer Guide §6](JASADDeveloperGuide.md#6-saving-through-the-dictionary-a-pilot).
+
+**Why.** Hand-written save statements, tests left out, measured 2026-12-22:
+
+| App | Save statements | Tables | Files |
+|---|---|---|---|
+| Viewer | 225 | 47 | 36 |
+| Modeller | 100 | 48 | 21 |
+| ERP | 678 | 71 | 59 |
+
+The apps also hold 4,195 read statements. Reads are free-form and are not in the dictionary save's scope.
+
+**The design: one text builder, used twice.** `sqlOf(verb, table, columns)` returns the SQL text. The app calls it to run a save; the generator calls it to read one.
+So, for a literal row, the dictionary judges exactly the statement the app will run.
+
+| Decision | Reason |
+|---|---|
+| `common/dict_save.js` is one pure file: no page, no state, no fetch | it loads in the browser and in Node, so a witness runs the file that ships |
+| A table or column name must be a plain identifier (`^[A-Za-z_][A-Za-z0-9_]*$`); anything else is a named error before any SQL runs | no text from a value can become SQL |
+| Names are written without quotes | SQLite can silently take a quoted unknown name for a string; unquoted, it says there is no such column |
+| Values are always bound (`?`), in the row's own key order | a value and its column cannot slip apart |
+| `clear` is a separate verb | a forgotten `where` cannot empty a table |
+| `questions.json` is not read at run time | that would cost a fetch at start-up. It is checked before a merge |
+
+**How the dictionary reads a call:**
+
+| In the call | The row |
+|---|---|
+| a literal table name and literal keys | judged by SQLite like any statement: `EXACT`, or `UNKNOWN` with `no_column` for a wrong name |
+| a literal table, a row built elsewhere | the table and the writer are kept; the columns are a run-time part |
+| a table name that is not a literal | `DYNAMIC` |
+
+**How it was proved.** The six old statements and the six new calls were run side by side on fresh databases and gave the same rows; each value still goes to the same
+column; the dictionary still names the writer; and planted mistakes were caught. The witness's own line, on the branch:
+
+```
+§DICT_SAVE_W verbs=4 shapes=5 sites=6 steps=10 same_rows=6/6 site_binding_same=6/6 text_same=6/6 frozen_same_as_before=6/6 hand_writes_left=0 dict_exact=6/6 writer_kept=Y contract=PASS(undeclared=0) page_loads_engine=Y engine_bytes=3721 planted=4/4 red=4/4 verdict=PASS
+```
+
+**What it is not.** It is a pilot on one table. It has no update verb, and it is not joined to the ERP, which has its own save path with ids, stamps and a journal
+(`erp/ws_kernel.js`).
+
+---
+
+## 9. Honest limits
+
+**What it cannot see.** SQL put together from pieces while the program runs; writes that never pass through SQL (geometry buffers, the shared
+object's fields: for those use *Find All References* of [JASAD Developer Guide §3](JASADDeveloperGuide.md#3-code-facts-the-repos-own-vs-code-extension-and-terminal-command)). The numbers behind this section: `prompts/CODE_ARCHITECTURE_DESIGN.md` PART G.
+
+| Limit | What you see instead |
+|---|---|
+| A table name built while the program runs | a `DYNAMIC` row, listed and not guessed. The ERP's generic engine writes most tables that way, on purpose |
+| A statement no reference schema accepts | an `UNKNOWN` row with its reason |
+| A function passed as a value, or wired to an event | no row: "not proven", never "nobody calls it" |
+| The body of an SQL trigger | the trigger's own table only |
+| A property-set name built at run time, or passed to a helper such as `pset(db, guid, name)` | no row, and `q @pset-flow` says so |
+| A condition inside an expression (`a && b()`, `x ? y : z`) | it stays in the text of its step |
+| Code of another project | not supported: the tools name our three apps and assume our one shared object |
+
+JASAD is a dictionary, a checker and a query language. It gives the map and the question language; forming the hypothesis stays with the person.
+
+---
+
+## 10. How to extend it
+
+Open an issue first ([Developer Guide §10](DeveloperGuide.md#10-contributing-issue-first-then-a-pull-request)). Every addition brings its witness, with a case that must fail.
+
+**A saved question.** Add a line to `devtools/code-facts/queries.json`: `name`, `what`, `example`, `query`. `$1` to `$9` are its arguments; they are put in as quoted strings,
+never as code. For yourself only, use `code-facts new question`; in your own file your name wins over the repo's.
+
+**A verb of the terminal command.**
+
+1. Write the logic as ONE file beside `devtools/code-facts/code-facts.js` that returns rows with named columns. `impact.js` is a model to copy.
+2. In `code-facts.js`, add its help row to `EXTRA` (or to `VERBS`, when the facts server answers it too), and its name under exactly one heading in `GROUPS`.
+   W-CF-QUERY fails when a verb is in no group, or in two.
+3. If VS Code should have it, the add-on's command calls the same file.
+
+**A rule of `advise`.** Add a row to `RULES` in `devtools/code-facts/advise.js`: `name`, `severity`, `on`, `ci`. A `Warning` is only for what CI would fail. A rule that fires on more
+than 3 % of files is off by default; W-ADVISE counts it.
+
+**A shape the generator does not read.** Teach `scripts/gen_code_dict.js` the shape in the same pull request that first uses it, and say so in the text. The pattern to follow
+is the dictionary save ([§8](#8-the-dictionary-saves-engine)): the call becomes a statement, and the existing judge does the rest.
+
+**A ratchet.** Add a line to `ratchets.json` ([§6](#6-the-ratchets)) whose `how` is a command that already prints the number. Never invent a ceiling: the first value is the one
+measured on that commit.
+
+**What a table means on the touch panel.** Add a line to `devtools/code-facts/light_model.json`, kept by hand.
+
+---
+
+## 11. The SDK: how it will be packed
+
+**State, 2026-12-22: a plan. Nothing of it is built.** What you can download today is in the
+[JASAD Developer Guide §8](JASADDeveloperGuide.md#8-download).
+
+**The principle: the pack is made from rows.** `devtools/sdk/sdk.json` will list what goes in (`from`, `to`, `why`), and `devtools/sdk/pack.js` will write
+`jasad-sdk-<version>.zip` from it. The terminal command's own files are not listed by hand: they are traced while its verbs run, so a new file cannot be left out.
+
+| In the zip | From | Today |
+|---|---|---|
+| `bin/`, `lib/`: the terminal command | `devtools/code-facts/` and the files it loads | 34 of our files, 0.33 MB |
+| `vendor/`: its libraries, with their licences | `espree`, `acorn`, `acorn-jsx`, `eslint-visitor-keys`, `sql.js` | taken from `node_modules` |
+| `addon/`: the VS Code add-on | `devtools/vscode/code-facts/` | 82,926 bytes, already on the releases page |
+| `starter/`: sample data | `devtools/code-facts/starter/` | in the repository |
+| `witness_kit/` | `witness_kit/` | in the repository |
+| `common/dict_save.js`: the save engine | [§8](#8-the-dictionary-saves-engine) | on a branch |
+| `docs/`: the hands-on sheet and the course book | this site | live |
+| `LICENSE` (MIT), `VERSION` | the repository; the add-on's version | |
+
+**Not in the zip:** the built dictionary (59.8 MB, 14.2 MB gzipped). The SDK's first command builds it from a clone, in about 30 seconds.
+
+**The order:**
+
+| Step | What | When |
+|---|---|---|
+| 1 | the pack, proved in an empty folder with no repository, no install and no network | after the save pilot is merged |
+| 2 | the unpacked SDK gives the same answers against a fresh clone as the commands inside the tree | after step 1 |
+| 3 | the zip attached to each release, beside the add-on | the author decides |
+| not planned yet | JASAD on another JavaScript codebase | only when an outside developer asks |

@@ -17,7 +17,7 @@ screencasts. Honest wording: it is our JavaScript described in an Application Di
 language; it becomes a compiler the day a declaration generates the access code (roadmap ⛔ G2, his decision).
 
 **State, 2026-12-20.** Parts A and B done. Part F (the VS Code add-on + terminal command **Code Facts**) and Part G (the **Code Dictionary**)
-built through G14, all merged on bim-ootb main `241a51d3c`. Developer Guide §4 to §4.5 live. Films: CH 0 films 1 to 10 and the eight-episode
+built through G14, all merged on bim-ootb main `241a51d3c`. The guide text is live (since 2026-12-22 split into the JASAD Developer Guide and the JASAD Technical Guide). Films: CH 0 films 1 to 10 and the eight-episode
 JASAD tutorial series (`prompts/FILM_IMMERSIVE_SOFTWARE.md`).
 
 **NEXT = `prompts/JASAD_ROADMAP.md`**: the roadmap as build specs; its TRIAGE table is the work list and each letter has its own STATUS
@@ -94,7 +94,7 @@ same lists kept by hand in several places · P3 side effects mixed into core log
 
 **Order was** A → B → D → E → F → C: A is the only part tied to correctness; B feeds D, E and F; C is long and best done slowly.
 
-## THE TOOLS (bim-ootb `devtools/`; Developer Guide §3 set-up, §4.1 to §4.5)
+## THE TOOLS (bim-ootb `devtools/`; Developer Guide §3 set-up; `docs/JASADDeveloperGuide.md` to use them; `docs/JASADTechnicalGuide.md` how they work)
 
 **Code Facts** has two forms over ONE set of libs: the VS Code add-on (`devtools/vscode/code-facts/`) and the terminal command
 `node devtools/code-facts/code-facts.js <verb>` (help in four groups; `q` asks the dictionary, `q @name` a saved question, `dict` builds it,
@@ -167,7 +167,7 @@ function needs; read up = what a change touches and which witnesses prove it.
 ## Relation to other files
 
 - `prompts/JASAD_ROADMAP.md`: what is next, as build specs. `prompts/FILM_IMMERSIVE_SOFTWARE.md`: the lane's films.
-- `docs/DeveloperGuide.md` (live: red1oon.github.io/BIMCompiler/DeveloperGuide/): update as each part lands; publish only with `scripts/safe_gh_deploy.sh`.
+- The guides: `docs/JASADDeveloperGuide.md` (how to use the tools), `docs/JASADTechnicalGuide.md` (tables, contracts, limits, how to extend), `docs/DeveloperGuide.md` (the codebase; live: red1oon.github.io/BIMCompiler/DeveloperGuide/): update the one that owns the text as each part lands; publish only with `scripts/safe_gh_deploy.sh`.
 - `prompts/REFACTOR_FOR_READERS.md` (small readability items) · `prompts/EDITOR_MAINTAINABILITY_STUDY.md` (§13 the minimalism guard) ·
   `prompts/BACKEND_SUBSTRATE_LANE.md` (owns determinism; Part A runs under it) · `prompts/WITNESS_INTERFACE_FRAMEWORK.md` + bim-ootb
   `witness_kit/contract.js` (own the witness contract) · `prompts/SCALE_SUSTAIN_RATCHETS.md` (the ratchets, roadmap C1) · `prompts/SQL_DOCTOR.md`
