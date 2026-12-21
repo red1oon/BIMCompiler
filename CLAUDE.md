@@ -117,11 +117,13 @@ top-to-bottom to zero in whatever file it lives:
     — but **verify it actually landed**: a squash-merge + a late push *orphans* the new commit (observed PR #138,
     2026-06-05). After a branch is squash-merged, start the follow-up off **fresh `origin/main`** — never re-use it
     (its history collides with the squash → `DIRTY`).
-  - **`sw.js` is the conflict magnet** (every deploy bumps `CACHE_VERSION` + `PRECACHE_ASSETS`). On conflict: KEEP
-    BOTH precache additions, take the HIGHER `CACHE_VERSION`. Never resolve by dropping the other session's hunk.
-    **`viewer/`, `erp/` (both 2026-11-20) and `modeller/` (2026-11-18) are written from `<app>/modules.json`:** there, keep both sides' lines in `modules.json`, take the
-    higher `cacheVersion`, run `node scripts/gen_manifest.js --write <app>`, then `--check` must print `verdict=PASS`. Never hand-edit a tag, a `?v=`,
-    a precache entry or `CACHE_VERSION` in those three apps (CI refuses it); `node scripts/bump.js <file> --write` works as before.
+  - **`sw.js` is no longer committed** (2026-12-21, owner yes; J6-L3, bim-ootb #4245/#4247, `prompts/JASAD_ROADMAP.md` §J6-L3):
+    `viewer|erp|modeller/sw.js` are WRITTEN from `<app>/sw.src.js` by `node scripts/gen_manifest.js --sw` (the deploy job, CI and
+    `scripts/dev.js` run it). `CACHE_VERSION` is derived from the files the worker serves: never type or bump it. A fresh `/tmp/wt-*`
+    worktree runs `--sw` once before serving an app or running a test that reads `sw.js`. A merge conflict can now only be in
+    `<app>/sw.src.js` or `modules.json` `precacheOrder` (two branches adding precache entries): keep BOTH entries, then run
+    `node scripts/gen_manifest.js --write <app>`; `--check` must print `verdict=PASS`. Never hand-edit a tag or a `?v=`;
+    `node scripts/bump.js <file> --write` works as before. (pdf / xls / oplogpic `sw.js` stay committed: no version to derive.)
   - The worktree isolates working-dir + checked-out branch, **NOT** line-level merge conflicts on shared files.
 - **Docs deploy (READ `prompts/DOCS_DEPLOY_POLICY.md` + `prompts/DOCS_DEPLOY_GUARD.md`):** publish docs ONLY
   via **`scripts/safe_gh_deploy.sh`** (the no-shrink seatbelt — W-DEPLOY-GUARD) from your FULL working branch.

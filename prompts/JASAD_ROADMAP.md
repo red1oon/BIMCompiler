@@ -35,13 +35,13 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | J1 | The SUSTAIN ratchets (long files, vendored versions, co-changed pairs, files per commit, `sw.js` share) | 2 Trust | ✅ #4239 | C1 (merged) |
 | J2 | The SCALE ratchets, harvested from saved logs (heap per million vertices, largest model, geometry released) | 2 Trust | ✅ #4239 (the three numbers NOT MEASURED: no log prints a vertex count) | C1 (merged) |
 | J3 | The scorecard (`ratchet --scorecard`), the Fable review's deliverable | 2 Trust | ✅ #4239 | J1, J2 |
-| ⛔ J4 | Three levers: one three.js, one copy of identical libraries, `sw.js` written at deploy | 2 Trust | L3 + L2 READY (owner yes 2026-12-21, "yes 1-3"); L1 open | three questions, each measured first |
+| ⛔ J4 | Three levers: one three.js, one copy of identical libraries, `sw.js` written at deploy | 2 Trust | L3 ✅ #4245/#4247 · L2 ⛔ owner question (below) · L1 open | three questions, each measured first |
 | J5 | Close `SCALE_SUSTAIN_RATCHETS.md` (the Fable review DONE) | 2 Trust | ✅ 2026-12-21 (J4 open) | J1 to J3 |
 | K1 | The Main watch heals a head that a bot merge left un-run (dispatches `ci.yml` / `deploy-pages.yml`) | 2 Trust | ✅ bim-ootb #4223 | nothing |
 | K2 | `code-facts check --ci`: CI's own fast checks, run locally from `ci.yml` itself | 2 Trust | ✅ bim-ootb #4223 | nothing |
 | ⛔ G1 | The commit gate RUNS the impact's witnesses | 2 Trust | OWNER | "May the bump gate run the witnesses of files that read what a changed file writes, within the 10-minute budget?" |
 | ⛔ G2 | A declaration GENERATES the access code that runs | 3 Write | OWNER | "May a row in the dictionary generate code a user's browser runs (today it only checks)?" |
-| ⛔ G3 | The add-on as a released install file | 5 Community | READY (owner yes 2026-12-21, "yes 1-3") | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
+| ⛔ G3 | The add-on as a released install file | 5 Community | ✅ #4249 (WAITING for the next release to carry the file) | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
 | ⛔ G4 | One loader for the viewer / modeller in place of the bookmarks | 4 One door | OWNER | changes shipped plugin files; "Do it now, or after the windows (D1) are in use?" |
 | ⛔ G5 | Tutorial languages | 5 Community | OWNER | "Which languages after English?" |
 
@@ -806,6 +806,23 @@ witnesses passing on it, before it counts as done.
 - The workflow YAML has the step, and it uploads that path.
 - **red:** a pack with no `extension/` folder is refused.
 - **After the next release:** `gh release view --json assets` lists the `.vsix`. If no release is cut in the sitting, the line says WAITING, not PASS.
+
+#### STATUS — J6 (the Opus builder, 2026-12-21; checked by the lead: PRs merged, live files fetched)
+- **L3 ✅** issue #4243, PR #4245 → `ac2d6156e`, then P0 fix #4247 → `dcdd55174`. `viewer|erp|modeller/sw.js` are generated from `<app>/sw.src.js` by `node scripts/gen_manifest.js --sw` (deploy, CI, `scripts/dev.js`), gitignored; CACHE_VERSION is derived. Live on 2026-12-21: viewer `v4c31358e`, erp `v22325776` (= `erp/version.json` build), modeller `v915cb8fa`. Witness on main against the live site: `§SW_GEN_W apps=6 same_as_committed=6/6 derived_version=3/3 tests_reading=9/9 deploy_step=Y live_fetch=6/6 red=4/4 verdict=PASS`. **P0 found and fixed forward:** the first deploy wrote the workers AFTER the agent-zip rebuild (node 20 packs other bytes), so the live erp version could not be reproduced from the commit (`live_fetch=5/6`; nothing broke for users); #4247 writes them first. **Against the spec:** the version hashes every file the worker can serve (its folder's tracked files except tests/ .md .db, the outside files it names, its own source), not only the precache list: it also closes the old gap that the viewer worker caches `../erp/*.js` without moving its version · pdf / xls / oplogpic stay committed (no version to derive) · the one numeric reader (`viewer/scene.js` "Check for update") is now an equality test · `bump.js --write` rewrites a local `sw.js` only if one exists. Not run: `38-offline-pwa.spec.js` (its `/dev/` URL is gone), the browser offline witnesses, realvsc. Already red on main, not this work: `poc_precache_trim` A, `witness_core_untouched` CU4, `test_s283` 4.1/5.36/11.2, roundtrip C9, `witness_one_lib_folder`. **CLAUDE.md** updated 2026-12-21 (owner: *"Yes"*): the conflict-magnet lines replaced by "`sw.js` is no longer committed"; two memory notes that said to bump `CACHE_VERSION` marked superseded for viewer / erp / modeller.
+- **L2 ⛔ stopped, nothing built (the spec's premise was wrong, the lead's).** The 19.4 MB is copies in the REPO, not repeated downloads: the viewer and the modeller already load the one `common/lib/` copy of all six shared libraries; `viewer/lib` / `modeller/lib` copies are mirrors kept on purpose (W-ONE-LIB-FOLDER, D1); `viewer/lib/sql-wasm-fts5.*` is loaded by nothing. The only real double download is `erp/sqljs/sql-wasm.{js,wasm}`, 681,075 bytes, for a user of a second app (`nl/index.html`, `reports/nl_*.html` load the viewer mirror). **Owner question:** "Delete the mirrors and `erp/sqljs` (repo clean-up; ~150 test / dev files change; old mirror links 404), make only the ERP and the nl / reports pages load `common/lib`'s sql-wasm (0.68 MB, copies kept), or close L2 as already done for users?" Lead's advice: the second (small, user-visible gain, nothing breaks).
+  - **Owner, 2026-12-21: *"Yes"* to the lead's advice → J6-L2b (READY, the same builder).** Build:
+    - the ERP's pages and loaders, `nl/index.html` and `reports/nl_*.html` load `../common/lib/sql-wasm.{js,wasm}` (byte-identical to `erp/sqljs/` and `viewer/lib/`; check the sha first);
+    - `erp/modules.json` and `erp/sw.src.js` precache the shared path (B3-OUT rule 5 in `gen_manifest.js`: extend it for `common/lib/` only, and say why in its comment);
+    - the copies stay in the repo (`erp/sqljs/`, the mirrors), so nothing 404s;
+    - bump plus the ERP parity gate (shipped ERP files).
+    Witness `scripts/tests/witness_shared_sqljs.js`, `§SHARED_SQLJS_W pages= loaders= same_sha= precached= double_download_bytes= red= verdict=`:
+    - every page / loader of those three places names the shared path;
+    - the bytes a user of the viewer plus the ERP downloads twice fall from 681,075 to 0 (counted from the two apps' load lists, not guessed);
+    - the ERP boots in node with the shared file (the existing ERP smoke / parity witnesses);
+    - **red:** a page still naming `erp/sqljs/` is caught.
+    After the merge, fetch back the live `erp/sw.js` and check it names the shared path.
+    No browser while the owner works in Chrome (2026-12-21).
+- **G3 ✅** issue #4248, PR #4249 → `cf120b6c5`. One implementation `pack.js --attach <tag>`, called from BOTH workflows that cut a release (`release-please.yml`, `auto-publish-release.yml`; a release made by `GITHUB_TOKEN` starts no other workflow, so a `release: published` workflow would never run). `§VSIX_REL_W packed=Y zip_ok=Y manifest_version=0.1.0 workflow_step=Y red=4/4 release=WAITING(latest v1.99.3 published 2026-12-18, before the step) verdict=WAITING`. After the next release: `node devtools/vscode/tests/witness_vsix_release.js --release`. Developer Guide §3 has the download step.
 
 ### J5 — close the Fable review   (after J1 to J3; J4's questions asked)
 In `prompts/SCALE_SUSTAIN_RATCHETS.md`: §RESULT = the J3 scorecard + "what this adds over the code-design parts" (three lines) + the
