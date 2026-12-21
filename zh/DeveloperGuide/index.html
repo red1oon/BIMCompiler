@@ -5648,6 +5648,11 @@ when it reads a statement. The dictionary has four such coded columns; everythin
 <td><code>GlobalName</code>, <code>Member</code>, <code>Mode</code> (<code>C</code> calls, <code>R</code> reads, <code>W</code> sets), <code>File</code>, <code>Line</code>, <code>FunctionName</code></td>
 </tr>
 <tr>
+<td><code>CF_DataName</code></td>
+<td>place where a property-set or property NAME stands as a literal in a data role</td>
+<td><code>Name</code>, <code>Kind</code> (<code>pset</code>, <code>prop</code>), <code>Of</code>, <code>Role</code> (<code>WRITE</code>, <code>READ</code>, <code>KEEP</code>, <code>DROP</code>, <code>TEST</code>), <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>Certainty</code>, <code>Form</code>. Ask it with <code>q @pset-flow &lt;name&gt;</code></td>
+</tr>
+<tr>
 <td><code>CF_Witness</code> / <code>CF_WitnessProof</code></td>
 <td>a witness / a file it proves</td>
 <td><code>WitnessFile</code>, <code>File</code>, <code>Rules</code>, <code>Strength</code> (<code>PROVES</code>: its header says so; <code>NAMES</code>: its text names the file in a string). The last verdict is not stored: <code>code-facts q @proofs-of &lt;file&gt;</code> reads it live</td>
@@ -5923,6 +5928,35 @@ They were extracted from the code as it stood on 2026-12-19 and frozen. Check th
 <p>It fails when a file that is not on a table's line starts writing that table, or when a new table has no line, and it prints the line to add. That
 one-line edit is what a reviewer then sees. A table name built at run time is listed, not judged (the ERP's generic engine writes most tables
 that way, on purpose).</p>
+<p><strong>Ask by NAME: a set no table can show.</strong> The dictionary above is by TABLE. But some of what matters is a VALUE inside a table: the name of a
+property set sits as text in a column of <code>element_psets</code>, so "who reads it?" is not a table question. A table-level dictionary cannot see a set that a
+plain JS filter throws away on the way in. For that, ask by name: <code>code-facts q @pset-flow &lt;name&gt;</code>. It lists the places where the name stands in the code
+(SQL such as <code>pset = '…'</code>, a JS filter or list, an <code>IFCPROPERTYSET</code> literal) and what each place does with it: <code>WRITE</code>, <code>KEEP</code>, <code>DROP</code>, <code>READ</code>. When nothing
+reads it, it says <code>UNREAD</code>.</p>
+<p><em>The real case.</em> Opening a team architecture file made from a <code>.rvt</code>, some elements showed as plain boxes. The reader had marked those bodies in a property
+set <code>RvtElementRecordGeometry</code> (two properties, <code>BodySource</code> and <code>SavedMeshRefusal</code>: "this body is a stand-in box, the real mesh was refused"). The question,
+at the commit just before the fix (bim-ootb #4257):</p>
+<div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js q @pset-flow RvtElementRecordGeometry
+Stage     Role    File                     Line  FunctionName    Certainty  Note
+2 import  DROP    viewer/import_worker.js  1093  self.onmessage  PARTIAL    a filter that passes only: RvtSavedParameters
+5 result  UNREAD                                                            no SQL or filter reads it (a helper call such as pset(db, guid, name) is not followed)
+2 row(s)
+</code></pre></div>
+<p>Read it top down: the import has a filter, on line 1093, that lets only <code>RvtSavedParameters</code> through, so <code>RvtElementRecordGeometry</code> is dropped there; and no
+SQL or filter anywhere reads the name. The mark never reached the database, so nothing could refuse the box. The asking of <code>@tables-of viewer/import_worker.js</code>
+gave 0 rows: the worker builds the rows and another file writes them, so the table questions were blind to this. After the fix:</p>
+<div class="highlight"><pre><span></span><code>Stage     Role  File                      Line  FunctionName       Certainty  Note
+2 import  KEEP  viewer/import_worker.js   1093  self.onmessage     PARTIAL    !== in a skip filter
+3 reader  READ  modeller/arc_editable.js  271   _readerRefusedMap  EXACT      sql pset = · table element_pset_native
+3 reader  READ  viewer/streaming.js       507   A.streamBuilding   EXACT      sql pset = · table element_psets
+4 test    TEST  viewer/import_worker.js   1094  self.onmessage     PARTIAL    ===
+4 row(s)
+</code></pre></div>
+<p>The filter on line 1093 now keeps the set, and two files read it. The same question on <code>RvtSavedParameters</code>, a set the fix did not touch, gives the same
+files before and after: that is the control. The witness <code>W-CF-PSET-FLOW</code> runs both commits and asserts exactly this.</p>
+<p><strong>The lesson in one line:</strong> a table-level dictionary cannot see a set dropped by a JS filter; ask by NAME. Limits: a name built while the program runs is
+not followed, nor a helper call such as <code>pset(db, guid, name)</code>; a JS filter row is <code>PARTIAL</code> because its sense (keep or drop) is read from where the
+comparison stands, not proved.</p>
 <p><strong>See it in four minutes:</strong> the film <em>When the AI stops, ask the code</em> (CH 0) walks these steps slowly, on the real page and in the real VS Code.</p>
 <p><strong>What it cannot see.</strong> SQL put together from pieces while the program runs; writes that never pass through SQL (geometry buffers, the shared
 object's fields: for those use <em>Find All References</em> of §4.1). The numbers behind this section: <code>prompts/CODE_ARCHITECTURE_DESIGN.md</code> PART G.</p>
@@ -6030,6 +6064,11 @@ loaded by a deployed page.</p>
 <td>which witnesses my uncommitted change should run</td>
 <td>terminal</td>
 <td><code>code-facts impact --changed</code> (a list; it runs nothing)</td>
+</tr>
+<tr>
+<td>who keeps, drops or reads a property-set NAME (a value inside a table)</td>
+<td>terminal</td>
+<td><code>code-facts q @pset-flow &lt;name&gt;</code> (§4.4, <em>Ask by name</em>)</td>
 </tr>
 <tr>
 <td>which witnesses prove this file</td>

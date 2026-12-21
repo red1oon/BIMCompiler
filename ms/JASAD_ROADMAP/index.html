@@ -3529,7 +3529,7 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>⛔ J4</td>
 <td>Three levers: one three.js, one copy of identical libraries, <code>sw.js</code> written at deploy</td>
 <td>2 Trust</td>
-<td>L3 ✅ #4245/#4247 · L2 ⛔ owner question (below) · L1 open</td>
+<td>L3 ✅ #4245/#4247 · L2b ✅ #4251/#4253 · L1 open (owner)</td>
 <td>three questions, each measured first</td>
 </tr>
 <tr>
@@ -3551,6 +3551,13 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td><code>code-facts check --ci</code>: CI's own fast checks, run locally from <code>ci.yml</code> itself</td>
 <td>2 Trust</td>
 <td>✅ bim-ootb #4223</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>L1</td>
+<td><code>CF_DataName</code> + <code>q @pset-flow &lt;name&gt;</code>: follow a property-set NAME (found on the .rvt stand-in bug)</td>
+<td>1 Read</td>
+<td>✅ bim-ootb #4260</td>
 <td>nothing</td>
 </tr>
 <tr>
@@ -4389,6 +4396,13 @@ After the merge, fetch back the live <code>erp/sw.js</code> and check it names t
 No browser while the owner works in Chrome (2026-12-21).</li>
 </ul>
 </li>
+<li><strong>L2b ✅</strong> issue #4250, PR #4251 → <code>eb016c082</code>, witness fix #4253 → <code>6df32f058</code>.<ul>
+<li>Witness on main: <code>§SHARED_SQLJS_W pages=7 loaders=5 same_sha=Y precached=3/3 double_download_bytes=681075-&gt;0 red=3/3 verdict=PASS</code>.</li>
+<li>Live (checked by the lead too): <code>erp/sw.js</code> <code>v27b3fc22</code> precaches <code>../common/lib/sql-wasm.{js,wasm}</code>; <code>erp/sqljs/sql-wasm.js</code> still answers 200. <code>§SW_GEN_W … live_fetch=6/6 … verdict=PASS</code>.</li>
+<li><strong>Against the spec:</strong> <code>capex/dash.js</code>, <code>common/comm/comm_phone.html</code>, <code>comm_poc.html</code> and a second path in <code>glassbowl.html</code> also named <code>erp/sqljs/</code> and were moved; no shipped page names it now. Rule 5 is extended in its comment only (the viewer and modeller workers already precache files outside their folder).</li>
+<li><strong>Open:</strong> the ERP parity gate could not judge it: nothing listens on 127.0.0.1:8097 (all three bridge verdicts are connection errors); it was run with <code>BUMP_PARITY=warn</code>. With the legacy server up, run <code>node scripts/bump.js --changed --check</code> to put it on record.</li>
+</ul>
+</li>
 <li><strong>G3 ✅</strong> issue #4248, PR #4249 → <code>cf120b6c5</code>. One implementation <code>pack.js --attach &lt;tag&gt;</code>, called from BOTH workflows that cut a release (<code>release-please.yml</code>, <code>auto-publish-release.yml</code>; a release made by <code>GITHUB_TOKEN</code> starts no other workflow, so a <code>release: published</code> workflow would never run). <code>§VSIX_REL_W packed=Y zip_ok=Y manifest_version=0.1.0 workflow_step=Y red=4/4 release=WAITING(latest v1.99.3 published 2026-12-18, before the step) verdict=WAITING</code>. After the next release: <code>node devtools/vscode/tests/witness_vsix_release.js --release</code>. Developer Guide §3 has the download step.</li>
 </ul>
 <h3 id="j5-close-the-fable-review-after-j1-to-j3-j4s-questions-asked">J5 — close the Fable review   (after J1 to J3; J4's questions asked)<a class="headerlink" href="#j5-close-the-fable-review-after-j1-to-j3-j4s-questions-asked" title="Permanent link">&para;</a></h3>
@@ -4440,6 +4454,32 @@ On the runner the PR's <code>fast-checks</code> took 4 min 37 s. <strong>Found, 
 <code>node --check a.js b.js</code> checks only the FIRST file (measured: a syntax error in the second file exits 0), so that step checks one file of 1,670 and runs in 0.1 s.
 <strong>STATUS ✅</strong> bim-ootb #4223.</p>
 <hr />
+<h2 id="l-data-by-name-which-file-writes-drops-and-reads-a-property-set-owner-2026-12-21-yes-if-it-is-a-good-catch">L — DATA BY NAME: which file writes, DROPS and reads a property set (owner 2026-12-21: <em>"yes if it is a good catch"</em>)<a class="headerlink" href="#l-data-by-name-which-file-writes-drops-and-reads-a-property-set-owner-2026-12-21-yes-if-it-is-a-good-catch" title="Permanent link">&para;</a></h2>
+<p><strong>The catch it comes from (measured, bim-ootb prompts/RVT_LANE.md §RVT-REFUSE-STANDIN):</strong> the .rvt reader tags every element's body
+(<code>RvtElementRecordGeometry</code> / <code>BodySource</code>, <code>SavedMeshRefusal</code>); the Viewer's import dropped that set by a plain JS filter
+(<code>viewer/import_worker.js</code> <code>_psName !== 'RvtSavedParameters'</code>, line 1093 before #4257), so no app ever read it and 105 / 37 / 1 / 215 box
+stand-ins were drawn as the elements. The Code Dictionary, asked the same day, could not show it: <code>q @tables-of viewer/import_worker.js</code> =
+<strong>0 rows</strong> (the worker builds rows, <code>import_db_builder.js:232</code> writes them), and "who reads <code>BodySource</code>" is a VALUE inside <code>element_psets</code>,
+not a table or a column, so no saved question reaches it.</p>
+<h3 id="l1-cf_dataname-q-pset-flow-name-ready">L1 — <code>CF_DataName</code> + <code>q @pset-flow &lt;name&gt;</code>   (READY)<a class="headerlink" href="#l1-cf_dataname-q-pset-flow-name-ready" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Rows:</strong> one per place a property-set or property NAME appears as a string literal in a data role: SQL (<code>pset = 'X'</code>, <code>name IN ('A','B')</code>),
+  a JS comparison or list used as a filter (<code>=== 'X'</code>, <code>!== 'X'</code>, <code>indexOf(...)</code> over a literal list), a writer's literal (<code>IFCPROPERTYSET(... 'X'</code>,
+  <code>[guid, 'X', name, value]</code>). Columns: <code>Name, Kind (pset|prop), File, Line, Function, Role (WRITE | READ | KEEP | DROP | TEST), Certainty</code>
+  (<code>EXACT</code> = the literal is in the statement; <code>PARTIAL</code> = in a filter whose sense the parse could not tie; never guessed).</li>
+<li><strong>Question:</strong> <code>q @pset-flow RvtElementRecordGeometry</code> lists it source → import (KEEP / DROP with the line) → table → readers, and prints
+  <code>UNREAD</code> when a set is written or kept but no file reads it.</li>
+<li><strong>Witness W-CF-PSET-FLOW (names the issue it proves):</strong> on bim-ootb at the commit BEFORE #4257 it must print <code>DROP viewer/import_worker.js:1093</code>
+  and <code>UNREAD</code> for <code>RvtElementRecordGeometry</code> (RED: the defect is visible); at #4257 it prints <code>KEEP</code> and readers <code>viewer/streaming.js</code>,
+  <code>modeller/arc_editable.js</code>; <code>RvtSavedParameters</code> reads the same on both (control). VACUOUS when no name is found → INCONCLUSIVE.</li>
+<li><strong>Cost:</strong> dictionary build time and file size stated in the § line (budget: &lt; +10 % of today's <code>dict</code>).</li>
+</ul>
+<h3 id="status-l-the-builder-appends-here">STATUS — L (the builder appends here)<a class="headerlink" href="#status-l-the-builder-appends-here" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>L1 ✅ <code>CF_DataName</code> + <code>q @pset-flow</code></strong> (bim-ootb #4259, PR #4260, merged: main <code>008c4c315</code>, witness re-run there with the same verdict). Witness (two <code>git archive</code> trees, the real <code>code-facts q</code> verb): BEFORE #4257 (<code>d6313e40e</code>) <code>DROP viewer/import_worker.js:1093</code> + <code>UNREAD</code>; AT #4257 (<code>a11cc6c46</code>) <code>KEEP viewer/import_worker.js:1093</code>, readers <code>viewer/streaming.js:507</code> and <code>modeller/arc_editable.js:271</code>; control <code>RvtSavedParameters</code> the same on both. <code>§CF_PSET_FLOW checks=24 passed=24 red=2 planted=14 verdict=PASS</code>. Cost: <code>§CF_DATANAME_COST rows=31 names=20 gates=4 generator_ms=18040 in_data_names_ms=266 (1.47 % of the build) table_bytes=12288 of 39362560 (0.03 %) budget=10 %</code>; the full <code>dict</code> took 33.1 s against 34.6 s before and the file is 59,809,792 B against 59,797,504 B. Developer Guide §4.4, <em>Ask by name</em>, carries the real case.
+  <strong>Decided (the spec left these open):</strong> (1) a JS filter row is always <code>PARTIAL</code>; only SQL and <code>IFCPROPERTYSET</code> literals are <code>EXACT</code>. (2) A DROP for a name no file mentions is derived at ask time from a <em>closed</em> filter (a <code>KEEP</code> row with <code>Gate = 1</code>: <code>skip = … &amp;&amp; name !== 'A' &amp;&amp; name !== 'B'</code>, or a keep-list such as <code>_psOnly</code>) at the line of that statement; a name the code never spells gets <code>DROP</code> from every closed pset filter, and <code>NOT FOUND</code> only when the tree holds no such filter. (3) A list of names that is the branch of a <code>?:</code> whose test names a set is the property list OF that set (<code>Of</code>), so <code>q @pset-flow BodySource</code> says KEEP and READ with the set it belongs to. (4) The sense of a comparison is read from the name of the variable it is assigned to (<code>skip</code>, <code>drop</code> … / <code>only</code>, <code>keep</code> …), from an <code>if</code> whose body is <code>continue</code> / <code>return</code> / <code>break</code>, and never from the test of a <code>?:</code> (that is <code>TEST</code>). A bare <code>ps</code> is not a pset-like name.
+  <strong>Limit, stated:</strong> a helper call such as <code>pset(db, guid, 'RvtElementRecordGeometry', 'BodySource')</code> (<code>modeller/rvt_delta.js:46</code>, before and after) is not one of the spec's forms, so <code>UNREAD</code> means "no SQL or filter reads it", and the output says so. Names built at run time are not followed. <strong>Found, not mine:</strong> <code>gen_code_dict.js</code> writeDb fails (<code>no such column: TableName</code>) on a tree whose apps hold no SQL statement at all (an empty <code>CF_TableAccess</code> has no column list in <code>EMPTY_COLS</code>); the witness's planted tree holds one statement for that reason.</li>
+</ul>
 <h2 id="owner-items-specced-so-that-a-yes-starts-the-work-nothing-is-built-before-the-answer">⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)<a class="headerlink" href="#owner-items-specced-so-that-a-yes-starts-the-work-nothing-is-built-before-the-answer" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>G1 the gate runs the impact's witnesses.</strong> Today <code>scripts/bump.js</code>'s touch gate runs the changed file's OWN witnesses, new
