@@ -766,6 +766,7 @@ when it reads a statement. The dictionary has four such coded columns; everythin
 | `CF_Field` / `CF_FieldAccess` | field of the shared object `APP` / place that sets or reads it | `FieldName`, `Mode` (`W` sets, `R` reads), `File`, `Line`, `FunctionName`, `Certainty` (`EXACT`: the name is the shared object by its declaration; `PROBABLE`: by its name only, as a parameter `A` or `D.A`; `TEXT`: inside a string) |
 | `CF_Tag` / `CF_TagSite` | `§` tag / place that prints it | `TagName`, `File`, `Line`, `FunctionName` |
 | `CF_Global` / `CF_GlobalUse` | module a file publishes (`Bonsai`, `ModelTrade` …) / place another file uses it | `GlobalName`, `Member`, `Mode` (`C` calls, `R` reads, `W` sets), `File`, `Line`, `FunctionName` |
+| `CF_DataName` | place where a property-set or property NAME stands as a literal in a data role | `Name`, `Kind` (`pset`, `prop`), `Of`, `Role` (`WRITE`, `READ`, `KEEP`, `DROP`, `TEST`), `File`, `Line`, `FunctionName`, `Certainty`, `Form`. Ask it with `q @pset-flow <name>` |
 | `CF_Witness` / `CF_WitnessProof` | a witness / a file it proves | `WitnessFile`, `File`, `Rules`, `Strength` (`PROVES`: its header says so; `NAMES`: its text names the file in a string). The last verdict is not stored: `code-facts q @proofs-of <file>` reads it live |
 | `CF_Touch` (a view) | anything a function touches | `What` (`table`, `field`, `tag`, `module`), `Name`, `Mode`, `File`, `Line`, `FunctionName`, `App` |
 | `CF_FunctionKind` (a view) | function that touches something | `Kind`, `WritesTables`, `ReadsTables`, `SetsFields`, `ReadsFields`, `Tags`, `Modules` |
@@ -938,6 +939,44 @@ It fails when a file that is not on a table's line starts writing that table, or
 one-line edit is what a reviewer then sees. A table name built at run time is listed, not judged (the ERP's generic engine writes most tables
 that way, on purpose).
 
+**Ask by NAME: a set no table can show.** The dictionary above is by TABLE. But some of what matters is a VALUE inside a table: the name of a
+property set sits as text in a column of `element_psets`, so "who reads it?" is not a table question. A table-level dictionary cannot see a set that a
+plain JS filter throws away on the way in. For that, ask by name: `code-facts q @pset-flow <name>`. It lists the places where the name stands in the code
+(SQL such as `pset = '…'`, a JS filter or list, an `IFCPROPERTYSET` literal) and what each place does with it: `WRITE`, `KEEP`, `DROP`, `READ`. When nothing
+reads it, it says `UNREAD`.
+
+*The real case.* Opening a team architecture file made from a `.rvt`, some elements showed as plain boxes. The reader had marked those bodies in a property
+set `RvtElementRecordGeometry` (two properties, `BodySource` and `SavedMeshRefusal`: "this body is a stand-in box, the real mesh was refused"). The question,
+at the commit just before the fix (bim-ootb #4257):
+
+```
+node devtools/code-facts/code-facts.js q @pset-flow RvtElementRecordGeometry
+Stage     Role    File                     Line  FunctionName    Certainty  Note
+2 import  DROP    viewer/import_worker.js  1093  self.onmessage  PARTIAL    a filter that passes only: RvtSavedParameters
+5 result  UNREAD                                                            no SQL or filter reads it (a helper call such as pset(db, guid, name) is not followed)
+2 row(s)
+```
+
+Read it top down: the import has a filter, on line 1093, that lets only `RvtSavedParameters` through, so `RvtElementRecordGeometry` is dropped there; and no
+SQL or filter anywhere reads the name. The mark never reached the database, so nothing could refuse the box. The asking of `@tables-of viewer/import_worker.js`
+gave 0 rows: the worker builds the rows and another file writes them, so the table questions were blind to this. After the fix:
+
+```
+Stage     Role  File                      Line  FunctionName       Certainty  Note
+2 import  KEEP  viewer/import_worker.js   1093  self.onmessage     PARTIAL    !== in a skip filter
+3 reader  READ  modeller/arc_editable.js  271   _readerRefusedMap  EXACT      sql pset = · table element_pset_native
+3 reader  READ  viewer/streaming.js       507   A.streamBuilding   EXACT      sql pset = · table element_psets
+4 test    TEST  viewer/import_worker.js   1094  self.onmessage     PARTIAL    ===
+4 row(s)
+```
+
+The filter on line 1093 now keeps the set, and two files read it. The same question on `RvtSavedParameters`, a set the fix did not touch, gives the same
+files before and after: that is the control. The witness `W-CF-PSET-FLOW` runs both commits and asserts exactly this.
+
+**The lesson in one line:** a table-level dictionary cannot see a set dropped by a JS filter; ask by NAME. Limits: a name built while the program runs is
+not followed, nor a helper call such as `pset(db, guid, name)`; a JS filter row is `PARTIAL` because its sense (keep or drop) is read from where the
+comparison stands, not proved.
+
 **See it in four minutes:** the film *When the AI stops, ask the code* (CH 0) walks these steps slowly, on the real page and in the real VS Code.
 
 **What it cannot see.** SQL put together from pieces while the program runs; writes that never pass through SQL (geometry buffers, the shared
@@ -973,6 +1012,7 @@ loaded by a deployed page.
 | is my change safe to ship | terminal / VS Code | `code-facts check` · `code-facts cost` · the Bump button |
 | what must I re-check if I change this function | terminal / VS Code | `code-facts impact <file> <function>` · *Code Facts: Impact of the function under the cursor* |
 | which witnesses my uncommitted change should run | terminal | `code-facts impact --changed` (a list; it runs nothing) |
+| who keeps, drops or reads a property-set NAME (a value inside a table) | terminal | `code-facts q @pset-flow <name>` (§4.4, *Ask by name*) |
 | which witnesses prove this file | terminal | `code-facts q @proofs-of <file>` · `q @proves <witness>` |
 | are the numbers that may only fall still falling (phantom fields, parse errors, boot bytes …) | terminal | `code-facts ratchet` (`--write` locks a gain in, never a loss) |
 | did I add a writer nobody declared | terminal | `code-facts contract` |
