@@ -4723,8 +4723,9 @@ own rules (no free <code>Filter</code>, keys bound as fields) and must print <co
 compiler, the specs and the docs site.</p>
 <p><strong>Size, measured 2026-11-13 (bim-ootb):</strong> 856 production <code>.js</code> files, 286,724 lines (vendored libraries, tests and witnesses
 not counted). You will not read it all; §6 says what to read first.</p>
-<p><strong>⚠ Copies.</strong> This repo still holds old copies of many bim-ootb files (under <code>build/scriptor/*/_kw_old/</code>, <code>deploy/live/</code>,
-<code>deploy/sandbox/</code>, <code>deploy/dev/</code>). 329 of them differ from the real file. <strong>bim-ootb is the source.</strong> The committed
+<p><strong>⚠ Copies.</strong> This repo still holds old copies of many bim-ootb files (under <code>deploy/live/</code>, <code>deploy/sandbox/</code>, <code>deploy/dev/</code>).
+The 506 run-output copies under <code>build/scriptor/*/_kw_old/</code> were removed on 2026-12-22; how many of the remaining copies differ from the real
+file has not been recounted since (329 differed on 2026-11-13, with those 506 still in). <strong>bim-ootb is the source.</strong> The committed
 <code>.vscode/settings.json</code> hides most of these copies from search, and makes <code>deploy/live/</code> (the production snapshot) read-only.</p>
 <hr />
 <h2 id="3-start-from-scratch-download-run-set-up-vs-code">3. Start from scratch: download, run, set up VS Code<a class="headerlink" href="#3-start-from-scratch-download-run-set-up-vs-code" title="Permanent link">&para;</a></h2>
@@ -5022,7 +5023,7 @@ To run the browser witnesses you also need a Chromium (Playwright's copy is used
 </tr>
 <tr>
 <td>Where an <code>APP.x</code> / <code>A.x</code> field is set</td>
-<td>With Code Facts (<a href="../JASADDeveloperGuide/#3-code-facts-the-repos-own-vs-code-extension-and-terminal-command">JASAD Developer Guide §3</a>): <strong>F12</strong> or hover on the field. Without it: <code>internal/APP_SURFACE.md</code>. Its "phantom" list (107 fields read in production but never written, counted 2026-11-14; 11 more are flagged "untied write" and are probably live) is a list of dead guards. Check before relying on one.</td>
+<td>With Code Facts (<a href="../JASADDeveloperGuide/#3-code-facts-the-repos-own-vs-code-extension-and-terminal-command">JASAD Developer Guide §3</a>): <strong>F12</strong> or hover on the field. Without it: <code>internal/APP_SURFACE.md</code>. Its "phantom" list (136 fields read in production but never written, counted 2026-12-22) is a list of dead guards. Check before relying on one.</td>
 </tr>
 <tr>
 <td>What a <code>§TAG</code> means</td>
@@ -5587,7 +5588,7 @@ no dependency, and its witness (<code>witness_codefacts_lens.js</code>) holds a 
 </tr>
 <tr>
 <td>Opened the copy instead of the source</td>
-<td>329 stale copies in this repo</td>
+<td>old copies under <code>deploy/live/</code>, <code>deploy/sandbox/</code>, <code>deploy/dev/</code> (the 506 under <code>_kw_old/</code> were removed 2026-12-22)</td>
 <td>Edit in bim-ootb. Check the path before you save</td>
 </tr>
 <tr>
@@ -5617,8 +5618,8 @@ no dependency, and its witness (<code>witness_codefacts_lens.js</code>) holds a 
 </tr>
 <tr>
 <td>Witness paths assume one machine</td>
-<td>Many witnesses hard-code the author's home folder</td>
-<td>Expect to adjust paths on a new machine; a shared resolver is an open item</td>
+<td>609 of 2,711 test and witness files hard-code a home folder; 27 use the shared resolver, <code>witness_kit/paths.js</code> (counted 2026-12-22)</td>
+<td>Expect to adjust paths on a new machine. New witnesses use the resolver; moving the old ones is an open item</td>
 </tr>
 <tr>
 <td>A saved log with no <code>§LOG_STAMP</code> line</td>
@@ -5855,14 +5856,14 @@ how much it helps a reader for how little risk. The full work order, written for
 </tr>
 <tr>
 <td>3</td>
-<td><strong>One owner per responsibility</strong>: retire the duplicates the type generator lists (<code>ERPKernel</code> in two files; <code>Bonsai</code> ×3 and <code>ERP</code> ×4 publishers; <code>modeller/routewalker.js</code> vs <code>viewer/routewalker.js</code>)</td>
+<td><strong>One owner per responsibility</strong>: retire the duplicates the type generator lists (<code>ERPKernel</code> and <code>CpmSchedule</code> in two files each; <code>Bonsai</code> ×3 and <code>ERP</code> ×4 publishers; <code>modeller/routewalker.js</code> vs <code>viewer/routewalker.js</code>)</td>
 <td>One place to read and fix</td>
 <td>Medium: callers may rely on a copy's differences</td>
 <td>Diff the copies first; witness every caller; the deleted lines are part of the change</td>
 </tr>
 <tr>
 <td>4</td>
-<td><strong>Clear the phantom fields</strong>: 107 <code>APP.x</code> fields read in production but never written (recounted 2026-11-14 after the index fix, bim-ootb #2974) (<code>internal/APP_SURFACE.md</code>)</td>
+<td><strong>Clear the phantom fields</strong>: 136 <code>APP.x</code> fields read in production but never written (counted 2026-12-22; it was 107 on 2026-11-14 under an earlier index; a gated ratchet now stops the count from growing unseen) (<code>internal/APP_SURFACE.md</code>)</td>
 <td>Dead guards gone; fewer "where is this set?" hunts</td>
 <td>Low per field</td>
 <td>The phantom count goes down; the file's witness unchanged</td>

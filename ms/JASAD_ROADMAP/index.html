@@ -3649,6 +3649,27 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>the owner's read of the draft</td>
 </tr>
 <tr>
+<td>N0 N1 N3 N4</td>
+<td>The debt list of an outside review, fact-checked: guide numbers from the tools · witnesses through <code>paths.js</code> (609 hard-code a home path) · no fifth duplicate global · long functions counted by one rule</td>
+<td>2 Trust</td>
+<td>READY (owner 2026-12-22), after G2b B1; N1 rides M2</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>N2</td>
+<td>Phantom fields down (136): the owner's own first job with the tools, one field per commit</td>
+<td>3 Write</td>
+<td>READY, not for a builder first</td>
+<td>the owner's time</td>
+</tr>
+<tr>
+<td>N5</td>
+<td>The 506 old copies under <code>build/scriptor/*/_kw_old/</code> in BIMCompiler: DELETED</td>
+<td>2 Trust</td>
+<td>✅ 2026-12-22 (owner: "Ok proceed delete stale")</td>
+<td>"Delete them (after a check that no script reads them)? <code>deploy/live/</code> stays."</td>
+</tr>
+<tr>
 <td>⛔ G3</td>
 <td>The add-on as a released install file</td>
 <td>5 Community</td>
@@ -4772,6 +4793,36 @@ classifier is a text shape test over <code>CF_TableAccess.SqlText</code>, re-mea
 <li><strong>Loading.</strong> The Modeller loads <code>common/dict_save.js</code> as the Viewer does (one <code>modeller/modules.json</code> row) in B3, not before.</li>
 </ol>
 <h3 id="status-g2b-the-builder-appends-here">STATUS — G2b (the builder appends here)<a class="headerlink" href="#status-g2b-the-builder-appends-here" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>B1 BUILT, DRAFT PR OPEN, NOT YET CHECKED BY THE LEAD (2026-12-22; bim-ootb #4265, PR #4267, branch <code>feat/jasad-g2b-b1</code> <code>b88240eca</code>, over main
+  <code>355986291</code>; worktree <code>/tmp/wt-ootb-jasad-g2b</code>, logs under its <code>logs/</code>). THE BUILDER'S REPORT, not re-run by the lead:</strong> the engine has <code>update</code>,
+  <code>insertIgnore</code> and <code>prepare</code> (5,134 bytes, was 3,721); <code>scripts/dict_save_freeze.js</code> keeps each old statement by parse; W-DICT-SAVE is
+  table-driven: <code>§DICT_SAVE_W sites=12 files=3 tables=5 moved_proved=12/12 same_rows=12/12 binding_same=12/12 text_same=12/12 dict_exact=12/12 steps=54
+  calls_with_row=12/12 calls_in_dictionary=12/12 frozen_same_as_commit=12/12 hand_writes_left=0 contract=PASS(undeclared=0 lost=0) page_loads_engine=Y
+  fixtures=5/5 verbs_proved=6/6 engine_bytes=5134 planted=8/8 red=7/7 verdict=PASS</code>; <code>§CI_LOCAL steps=28 ran=24 passed=24 failed=0 skipped=4 … verdict=PASS</code>.
+  <strong>Moved 6 of 23 candidates</strong> (<code>issue_snags</code> in <code>viewer/helpers.js</code>; <code>cinema_path</code>, <code>scene_state</code>, <code>light_field_cache</code> ×3 in <code>viewer/scene.js</code>);
+  17 stay, each listed in the PR with its reason (no <code>CREATE</code> in the Viewer to prove against · a fixed value written in the SQL · values in a
+  variable · a <code>LIKE</code> where · insert from a select · columns at run time · a command-line tool on another SQLite library). No moved site uses
+  <code>update</code> or <code>insertIgnore</code> yet (proved on five fixtures): B2 is their first real use. +413 / −240.
+  <strong>FOR THE LEAD BEFORE A MERGE (decided, or to decide):</strong>
+  (1) the new ratchet <code>hand_written_row_saves</code> (206 → 200) arrives with <code>gate: true</code>: CI would fail any NEW hand-written row save in the Viewer or the
+  Modeller. <strong>Decided by the lead: set <code>gate: false</code> in B1</strong> (reported, not gating) and turn it on in B3, when the Modeller can load the engine;
+  tell the live lanes then, once. (2) <code>viewer/scene.js</code> saves <code>cinema_path</code>: the file is not on the fence list, but it is film-adjacent
+  (<code>prompts/CINEMA_PATH_EDITOR.md</code>): read those three sites yourself before the merge. (3) Three existing witnesses were changed to hand <code>DictSave</code>
+  to the slices of <code>scene.js</code> they run: read each diff (a witness changed to pass is the thing to distrust). (4) Two provable sites in
+  <code>viewer/foreign_schedule.js</code> were backed out because the manifest then re-stamps that file's <code>?v=</code> code inside the fenced
+  <code>viewer/tm_gantt_edit.js</code>. <strong>Decided: a generated <code>?v=</code> code changing inside a fenced file is not an edit of that file's logic, but it does
+  re-publish it; leave those two sites out until the 4D lane says yes</strong> (one line to that lane, not a question for the owner).
+  (5) Freeze B2's sites from a commit ON MAIN (a row frozen on a branch commit cannot be re-read after a squash merge). (6) The builder ran two
+  browser witnesses by mistake while taking a "before" reading (<code>witness_phone_axe.js</code>, <code>witness/witness_cpe_path_portable.js</code>), stopped them, and
+  uses neither as evidence: a later builder's brief names the witnesses it may run instead of "no browser" alone.
+  <strong>Then:</strong> re-run <code>node common/tests/witness_dict_save.js</code> and <code>code-facts check --ci</code> on the branch, read the PR's whole CI run, merge, re-run on
+  main, fetch <code>viewer/scene.js</code> and <code>viewer/helpers.js</code> back from the live site, write the RESULT here.
+  <strong>Found, not this lane's:</strong> <code>witness_film_path_vis.js</code> fails on main (fail=8) · <code>witness_tm_p6_interop_fold.js</code> stops because <code>viewer/sw.js</code> is no
+  longer in the tree (L3 moved it to deploy time).</li>
+<li>(earlier the same day: B1 was dispatched to one Opus builder; its brief left out the fenced files, the import path and the Revit files
+  <code>viewer/import*.js</code>, <code>viewer/rvt_*.js</code>, <code>viewer/standin_box.js</code> (a live session works there), <code>modeller/</code>, <code>erp/</code>, and CI wiring.)</li>
+</ul>
 <hr />
 <h2 id="m-the-jasad-sdk-one-download-for-a-developer-owner-2026-12-22-also-plan-for-a-jasad-sdk-that-developers-can-download-update-developerguide-a-plan-nothing-built">M — THE JASAD SDK: one download for a developer   (owner 2026-12-22: <em>"Also plan for a JASAD SDK that developers can download. Update DeveloperGuide."</em>; a PLAN, nothing built)<a class="headerlink" href="#m-the-jasad-sdk-one-download-for-a-developer-owner-2026-12-22-also-plan-for-a-jasad-sdk-that-developers-can-download-update-developerguide-a-plan-nothing-built" title="Permanent link">&para;</a></h2>
 <p><strong>▶ REVISED BY THE OWNER, 2026-12-22 (this block wins over M1 and M3 below).</strong> Asked "Attach <code>jasad-sdk-&lt;version&gt;.zip</code> to every release?" he
@@ -4848,6 +4899,16 @@ field index and the late-binding rule assume our one shared object. Measure on o
 one download, MIT, built from the tree by a witnessed pack.</p>
 <h3 id="status-m-the-builder-appends-here">STATUS — M (the builder appends here)<a class="headerlink" href="#status-m-the-builder-appends-here" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>M3 ✅ MERGED AND LIVE (2026-12-22; bim-ootb #4263, PR #4264 → main <code>de11d6222</code>).</strong> The owner read the draft and answered: <em>"Approved, the README is
+  excellent"</em>. <code>JASAD.md</code> at the top of bim-ootb is the ONE copy of that text (one word changed from the draft he read, said to him: "attached to
+  this release" → "attached to each release"); <code>scripts/release_jasad_note.js &lt;tag&gt;</code> appends it to a release's notes once; <code>release-please.yml</code> and
+  <code>auto-publish-release.yml</code> run it right after the add-on is attached; the README's Development section links to it.
+  <code>§RELEASE_JASAD_W appended=Y idempotent=Y body_kept=Y text_same=Y workflow_step=2/2 no_machine_path=Y jasad_bytes=1669 red=2/2 verdict=PASS</code> (re-run on main).
+  The whole branch run read: <code>fast-checks</code> 32 steps, <code>live-json-editor</code>, <code>e2e-tests</code>: 0 failed, 0 skipped. Applied by hand to the current release:
+  <code>§RELEASE_JASAD_NOTE tag=v1.99.4 action=appended notes_bytes=351 jasad_bytes=1669 verdict=PASS</code>, fetched back
+  <code>§RELEASE_LIVE section_same=Y own_notes_kept=Y</code>; a second run <code>action=already</code>. <strong>Not yet seen:</strong> the step running inside a real release cut (the
+  next release is its first run: read that run's log for the <code>§RELEASE_JASAD_NOTE</code> line).</li>
+<li><strong>Left in M:</strong> M2 (<code>witness_sdk_fresh.js</code>: a fresh copy + <code>node scripts/setup.js</code> gives working tools). READY, not started.</li>
 <li><strong>The plan is written (this section) and the guides are split (2026-12-22; BIMCompiler PR #2100, an Opus builder, checked by the lead).</strong> Owner:
   <em>"There's already a tutorial exercise guide to kickstart JASAD and decide whether instead DeveloperGuide, a more dedicated JASAD Developer Guide
   as well a JASAD Technical Guide. Developer guide can just link to them."</em> Decided: three JASAD documents, one job each: the course (learn by
@@ -4861,6 +4922,92 @@ one download, MIT, built from the tree by a witnessed pack.</p>
   <strong>A builder updating "the guide" now updates the JASAD Developer Guide or the JASAD Technical Guide, not <code>DeveloperGuide.md</code> §4.</strong></li>
 <li><strong>2026-12-22, later: the owner revised the plan (top of this section): no zip, a link, a README on why.</strong> M1 withdrawn; M2 READY in its revised
   form; ⛔ M3 waits for his read of the README draft. Nothing built. The JASAD Developer Guide §8 and Technical Guide §11 say the same.</li>
+</ul>
+<hr />
+<h2 id="n-the-debt-list-fact-checked-an-outside-review-of-the-developer-guide-owner-2026-12-22-read-deepseek-analysis-here-and-weigh-to-consolidate-into-prompt-for-new-session">N — THE DEBT LIST, FACT-CHECKED: an outside review of the Developer Guide (owner 2026-12-22: <em>"Read DeepSeek analysis here and weigh to consolidate into prompt for new session"</em>)<a class="headerlink" href="#n-the-debt-list-fact-checked-an-outside-review-of-the-developer-guide-owner-2026-12-22-read-deepseek-analysis-here-and-weigh-to-consolidate-into-prompt-for-new-session" title="Permanent link">&para;</a></h2>
+<p><strong>What the review said.</strong> An outside model read <code>docs/DeveloperGuide.md</code> and listed five debts as "acknowledged, quantified, not systematically fixed":
+witnesses that hard-code a home folder · 107 phantom <code>APP</code> fields · 329 stale copies of bim-ootb files in this repo · duplicate implementations ·
+29 functions of 400+ lines. Its overall reading: the project makes a debt visible and countable first, then clears it one file at a time; the bet is
+that the debts stay manageable. <strong>That reading is fair and is the stated policy</strong> (Developer Guide §11). It read the guide as of 2026-11; three of
+its five numbers were stale because the GUIDE was stale. Each claim against the code, measured 2026-12-22 (bim-ootb main <code>de11d6222</code>, bim-compiler
+master <code>58a530353</code>):</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>The review</th>
+<th>Measured today</th>
+<th>Weighed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>no shared path resolver for witnesses</td>
+<td>the resolver EXISTS since 2026-11-18 (<code>witness_kit/paths.js</code>, Part E0); of 2,711 test / witness files <strong>27 use it</strong>, <strong>609 hard-code a <code>/home/&lt;user&gt;/</code> path</strong>, 824 build a path from the home folder + the repo's name</td>
+<td>half out of date: the tool is there, the move is 1 % done. It is the one debt that blocks the SDK's promise (a stranger cannot run the proofs)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>107 phantom fields, cleanup pending</td>
+<td><strong>136</strong> (<code>§APP_SURFACE … phantom=136</code>; the index has changed since the 107 was counted); a GATED ratchet holds it (<code>app_surface_phantom</code>, baseline 137): it cannot grow unseen</td>
+<td>true and not cleaned; the number in the guide was stale</td>
+</tr>
+<tr>
+<td>3</td>
+<td>329 stale copies, hidden not removed</td>
+<td>still tracked in this repo: <code>build/scriptor/</code> 753 files (<strong>506 under <code>_kw_old/</code></strong>), <code>deploy/dev/</code> 417, <code>deploy/live/</code> 104, <code>deploy/sandbox/</code> 27; the 329 "differ" count NOT re-measured</td>
+<td>true. <code>deploy/live/</code> is the protected production snapshot (never edited, by rule): not a cleanup target. <code>_kw_old/</code> is the real candidate, and deleting it is the owner's call</td>
+</tr>
+<tr>
+<td>4</td>
+<td>duplicates named, not retired</td>
+<td><strong>4</strong> globals with more than one publisher (the type generator's <code>multi_publisher=4</code>): <code>Bonsai</code> ×3, <code>ERP</code> ×4, <code>ERPKernel</code> ×2 and, not in the review, <code>CpmSchedule</code> ×2; <code>modeller/routewalker.js</code> and <code>viewer/routewalker.js</code> both exist and differ</td>
+<td>true, and one more than it lists. Nothing stops a fifth today</td>
+</tr>
+<tr>
+<td>5</td>
+<td>29 functions of 400+ lines, not split</td>
+<td>the guide's 29 NOT re-measured by its own rule; the dictionary counts 106 functions of 400+ lines INCLUDING whole-file wrapper functions (not the same count), 31 of them in fenced files; the ratchet <code>sustain_longest_own_file_lines</code> reads <strong>4921 → 4938, WORSE</strong>, on main</td>
+<td>true, and moving the wrong way by 17 lines; the longest are fenced (film / camera, 4D)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What the review could not see (built in 2026-12).</strong> The ratchets (C1, C2, J1): debts 2 and 5 can no longer grow unseen through a merge of the gated
+eight. The writers contract in CI. The dictionary save (G2a / G2b), which removes a whole class of hand-written code instead of tidying it.</p>
+<h3 id="decided-session-what-goes-into-the-lane-and-in-what-order-this-is-not-a-debt-sprint-g2b-stays-first">Decided (session): what goes into the lane, and in what order. This is NOT a debt sprint; G2b stays first.<a class="headerlink" href="#decided-session-what-goes-into-the-lane-and-in-what-order-this-is-not-a-debt-sprint-g2b-stays-first" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>N0 — the guide's debt numbers come from the tools, not from a hand (READY, small; BIMCompiler only).</strong> The cause of the stale review. The
+  Developer Guide's §8 / §9 / §11 rows that carry a count say where the count is read (<code>code-facts ratchet --scorecard</code>, J3) and carry the date;
+  the three stale rows were corrected by hand on 2026-12-22 (the resolver exists; 136; <code>CpmSchedule</code>). Witness: a check that every number in those
+  rows equals the scorecard's, <code>§GUIDE_DEBT_W rows= same= stale= verdict=</code>; red: one number changed by hand.</li>
+<li><strong>N1 — witnesses find their files through <code>witness_kit/paths.js</code> (READY after G2b B1; bim-ootb; rides M2).</strong> The SDK-blocking one. A codemod
+  (parse, not regex) that turns a hard-coded home path into the resolver's call, applied in batches; per batch each moved witness prints the SAME
+  verdict line before and after, and the batch's files run in a temp <code>HOME</code> (the proof that the path no longer matters). Order: the 87 of the CI
+  fast tier, then the witnesses with a <code>PROVES:</code> line, then the rest. A ratchet <code>witness_hard_coded_home</code> (609, down) so the count is seen
+  falling. M2's fresh-copy check then reports "X of N witnesses run on a fresh copy" as its denominator.</li>
+<li><strong>N2 — phantom fields down (READY; bim-ootb; LOW risk per field; a good first job done WITHOUT an AI).</strong> Advice to the owner: this is the debt
+  best suited to his own hands with the JASAD tools (hover says PHANTOM, <code>q</code> lists the readers, the gate shows the count fall, one field per
+  commit). A course exercise row for it (lesson 3's shape). Not for a builder first.</li>
+<li><strong>N3 — no fifth duplicate (READY, small; bim-ootb).</strong> A gated ratchet <code>globals_multi_publisher</code> (4, down) read from the type generator's own
+  line: the Part D item "W-OWNER-UNIQUE for globals" as a number. Retiring the four is NOT in it ("callers may rely on a copy's differences": each
+  is its own owned item; <code>CpmSchedule</code> is the 4D lane's).</li>
+<li><strong>N4 — long functions: one count rule, then a ratchet (READY, small).</strong> <code>CF_Function</code> gives lines per function; the count must leave out
+  whole-file wrapper functions (say the rule in the ratchet's <code>what</code>). Splitting stays <code>prompts/REFACTOR_FOR_READERS.md</code>'s job with the
+  byte-identical method; the fenced ones stay fenced. First: name what added 17 lines to the longest file (<code>git log</code> on it) and tell that lane.</li>
+<li><strong>⛔ N5 — the old copies in this repo (OWNER).</strong> "Delete <code>build/scriptor/*/_kw_old/</code> (506 tracked files, old copies of bim-ootb files) from
+  BIMCompiler? <code>deploy/live/</code> stays as it is." Advice: yes, as its own PR, after a check that no script reads from <code>_kw_old/</code>
+  (<code>git grep _kw_old</code>), because a deletion in git is recoverable and the copies mislead every reader, human or model.</li>
+</ul>
+<h3 id="status-n-the-builder-appends-here">STATUS — N (the builder appends here)<a class="headerlink" href="#status-n-the-builder-appends-here" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>N5 ✅ the 506 old copies are deleted (2026-12-22; owner: <em>"Ok proceed delete stale"</em>; BIMCompiler branch <code>chore/remove-kw-old-copies</code>).</strong> They were run
+  OUTPUT, not sources: <code>scripts/witness_terms.js</code> <code>kwOldEnv()</code> builds the folder itself on every run (<code>git archive 38499773^ common/comm</code> of
+  bim-ootb). Checked before the delete, by git blob hash: <code>§KW_OLD_REGEN committed=506 same_as_regenerated=506 differ=0 not_regenerated=0
+  regenerated_files=23</code> (22 run folders × the same 23 files, 9.4 MB, 71,104 lines). No script reads a committed copy (<code>git grep _kw_old</code>: the
+  editor settings, two prompt files, the guide, and that one function, which writes before it reads). <code>.gitignore</code> now holds
+  <code>build/scriptor/**/_kw_old/</code>. <code>deploy/live/</code>, <code>deploy/dev/</code>, <code>deploy/sandbox/</code> untouched. The guide's "329 differ" is marked as not recounted.</li>
+<li>2026-12-22: the table above measured; Developer Guide rows corrected by hand (N0's first half). Nothing else built.</li>
 </ul>
 <hr />
 <h2 id="owner-items-specced-so-that-a-yes-starts-the-work-nothing-is-built-before-the-answer">⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)<a class="headerlink" href="#owner-items-specced-so-that-a-yes-starts-the-work-nothing-is-built-before-the-answer" title="Permanent link">&para;</a></h2>

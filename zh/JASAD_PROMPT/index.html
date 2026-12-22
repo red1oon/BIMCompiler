@@ -3508,7 +3508,18 @@ block (read those first: they say what merged). <strong>As of 2026-12-21 (ninete
   <code>common/dict_save.js</code>, <code>DictSave.insert / replace / remove / clear</code>, the six saves of <code>saved_sections</code> in <code>viewer/grid_overlay.js</code>; the dictionary
   reads a call through the engine's own <code>sqlOf()</code>; W-DICT-SAVE). The guides are split: <code>docs/JASADDeveloperGuide.md</code> (use) and
   <code>docs/JASADTechnicalGuide.md</code> (how it works), <code>docs/DeveloperGuide.md</code> §4.1 only points to them. Letter <strong>M, the JASAD SDK</strong>, is a plan (roadmap).
-  <strong>Open with the owner now:</strong> ⛔ G2 widen the save beyond the pilot table · ⛔ M3 attach the SDK to every release.</p>
+  Both were answered the same day: widen = yes (roadmap <strong>G2b</strong>, batch B1 dispatched to one Opus builder: <strong>check its draft PR first</strong>, roadmap
+  "STATUS — G2b"); the SDK = no separate zip, the repository + the add-on file + the guides LINKED from each release, with the owner's approved
+  text on why (<code>JASAD.md</code> in bim-ootb, appended to each release's notes: M3 merged, bim-ootb #4264). <strong>▶ NEXT SESSION, in order:</strong> (1) the B1 draft
+  PR (bim-ootb #4267): the roadmap's "FOR THE LEAD BEFORE A MERGE" list under STATUS — G2b, then verify, merge, record; (2) G2b B2, then B3; (3) M2, the fresh-copy check, with N1 (witnesses through <code>paths.js</code>: roadmap letter <strong>N</strong>, the outside review's debt list, fact-checked
+  2026-12-22) as its denominator; then N0, N3, N4 (small); (4) the three stale section references the guide split left
+  (bim-ootb <code>.github/workflows/ci.yml:122</code>, <code>devtools/code-facts/README.md:156</code>; bim-compiler <code>CLAUDE.md:385</code>). <strong>Open with the owner:</strong> none new
+  (G1, G4, G5, J4 L1, K3 stand as before) except N2 (phantom fields: offered to him as his own first job with the tools).
+- <strong>Docs deploy trap (2026-12-22):</strong> the folder puppeteer keeps its Chrome in (<code>~/.cache/puppeteer</code>) was gone, so <code>scripts/safe_gh_deploy.sh</code> stopped
+  at its PDF check (<code>§PRINT_VERDICT INCONCLUSIVE … Could not find Chrome</code>), before the guard, nothing published. Worked with the browser Playwright
+  already has: <code>PUPPETEER_EXECUTABLE_PATH=$(ls ~/.cache/ms-playwright/chromium-*/*/chrome | tail -1)</code> in front of the script (both PDF checks PASS).
+  The guides split made <code>DeveloperGuide/index.html</code> shrink on purpose: that one deploy named the page and its seven language copies with
+  <code>ALLOW_SHRINK=1 paths=…</code>; later deploys need no such flag.</p>
 <p>The rule for every session is one link line in <code>CLAUDE.md</code> to bim-ootb <code>devtools/code-facts/README.md</code> §"The JASAD rule". CI: a <code>§LIVE_RETRY … FLAKY</code> warning on a <code>live-json-editor</code> run is the place to read why its 'ready' wait hangs (not yet known).</p>
 <p><strong>Open with the owner.</strong> The ⛔ questions of the roadmap (G1 to G5, J4 L1 to L3) · his review of the eight tutorial episodes and of the combined cut · a tutorial episode for
 "On the app" after that · older, not re-checked: Film 4 v4c cut list, film 9 other languages, Part C's two decisions (C-1 part names and owners,
