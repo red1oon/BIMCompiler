@@ -110,3 +110,10 @@ framing — see the corrected pointer there). This spec exists because the assis
 network on first run" over-scoped to a native-app rebuild the user never asked for — a reminder that a
 clarifying question's own multiple-choice options can smuggle in an assumption. Re-confirm §THE REAL ASK against
 this file before building anything if there's ever doubt.
+
+
+## 2026-12-22 — from the JASAD lane (roadmap letter P, open item 2): the release ZIP holds no service worker
+Since bim-ootb #4243 (2026-12-21) `viewer/sw.js`, `erp/sw.js` and `modeller/sw.js` are written at deploy from `<app>/sw.src.js` and are not in git, so a
+ZIP cut from the repository has none: a self-hosted copy keeps no offline copy in the browser (`docs/OFFLINE_INSTALL_GUIDE.md`, the limits table, names the
+command a person runs by hand). Advice given to the owner (not yet answered): cut the release ZIP AFTER the same "Write the service workers" step the
+deploy runs (`.github/workflows/deploy-pages.yml`), so the download works offline as the live site does. This lane's to build.
