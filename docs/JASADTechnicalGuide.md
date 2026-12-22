@@ -45,7 +45,7 @@ when it reads a statement. The coded columns are explained in [§3](#3-the-coded
 | `CF_Table` | table any statement names | `Name`, `Apps`, `Kind`, `Source`, `Columns`, `Readers`, `Writers` |
 | `CF_TableAccess` | place where a statement touches a table | `TableName`, `Mode`, `File`, `Line`, `FunctionName`, `Certainty`, `Why`, `SqlText`, `DbHandle` |
 | `CF_ModuleTable` | file × table × mode | `Name`, `Mode`, `Sites` (how many places) |
-| `CF_Field` / `CF_FieldAccess` | field of the shared object `APP` / place that sets or reads it | `FieldName`, `Mode` (`W` sets, `R` reads), `File`, `Line`, `FunctionName`, `Certainty` (`EXACT`: the name is the shared object by its declaration; `PROBABLE`: by its name only, as a parameter `A` or `D.A`; `TEXT`: inside a string) |
+| `CF_Field` / `CF_FieldAccess` | field of the shared object `APP` / place that sets or reads it | `FieldName`, `Mode` (`W` sets, `R` reads), `File`, `Line`, `FunctionName`, `Certainty` (`EXACT`: the name is the shared object by its declaration, whatever the name: `A`, `APP`, `app`, or another local name the file gives the object, `var a = window.APP`, `A().x`; `PROBABLE`: by its name only, as a parameter `A` or `D.A`, and only under the names `A` / `app`; `TEXT`: inside a string) |
 | `CF_Tag` / `CF_TagSite` | `§` tag / place that prints it | `TagName`, `File`, `Line`, `FunctionName` |
 | `CF_Global` / `CF_GlobalUse` | module a file publishes (`Bonsai`, `ModelTrade` …) / place another file uses it | `GlobalName`, `Member`, `Mode` (`C` calls, `R` reads, `W` sets), `File`, `Line`, `FunctionName` |
 | `CF_DataName` | place where a property-set or property NAME stands as a literal in a data role | `Name`, `Kind` (`pset`, `prop`), `Of`, `Role` (`WRITE`, `READ`, `KEEP`, `DROP`, `TEST`), `File`, `Line`, `FunctionName`, `Certainty`, `Form`. Ask it with `q @pset-flow <name>` |
@@ -311,14 +311,14 @@ directly, so they need no built dictionary.*
 | `set in a page or a module file` | a write is not in a `.js` file |
 | `fenced` · `skipped (--skip)` | the file is on the fences list, or you left it out |
 | `a write the index does not tie exactly` | the write is not proved to be on the shared object |
-| `named elsewhere in this repo` · `named in another repo` | the name stands somewhere else, in app code or in a page or data file, as `.name` or as a quoted word (`.md` and `.gen.json` files are not searched). A naming wholly inside a comment of a `.js` file does not count. In app code it is often a real read under a local name of the shared object that the field index does not tie (`a.`, `A2.`): read the line before deciding |
+| `named elsewhere in this repo` · `named in another repo` | the name stands somewhere else, in app code or in a page or data file, as `.name` or as a quoted word (`.md` and `.gen.json` files are not searched). A naming wholly inside a comment of a `.js` file does not count. In app code it can be a real read under a name the field index does not tie: a parameter that is handed the object (`function go(a) { a.x }`). A local the file itself gives the object (`var a = window.APP`, `A().x`) IS tied since bim-ootb #4294. Read the line before deciding |
 | `named only by a test or a test's baseline` | besides its writes, every naming is in a test file or a test's recorded baseline: the test is the only reader, decide per test |
 | `the write is inside a larger expression` · `the write is the whole body of an if or a loop` | taking it out would change something else |
 | `a function nobody calls` · `the value comes from a call` | the value is more than a plain one: a person decides |
 | `CUT` | none of the above |
 
 - **Two counts that may only fall** (`devtools/code-facts/ratchets.json`, reported, not gating yet): `app_fields_set_never_read` reads `§UNREAD unexplained=`
-  (the never-read fields less the kept ones; 316 on 2026-12-22), `app_functions_defined_twice` reads `§UNREAD defined_twice=` (a whole statement
+  (the never-read fields less the kept ones; 288 on 2026-12-22, after the index began to tie a local name of the object: 29 fields the films read were on the list before), `app_functions_defined_twice` reads `§UNREAD defined_twice=` (a whole statement
   `X.name = function …` at a write the index ties exactly, in two files of one app; 6 on 2026-12-22).
 - **The fences file.** `devtools/code-facts/fences.json` names the files the tool lists and never edits: `name`, `match` (a regular expression over the path) and
   `why`. Two today: the film family and the 4D schedule files. A fence is lifted by its owner, by removing its line in a reviewed pull request.
@@ -383,8 +383,21 @@ Every engine call pairs with one row: a `new` row by file, function, table, verb
 function, table and verb. A call with no row, and a row with no call (`gone=`), both fail. `--new` refuses a move: when the same function at the base
 (`git merge-base HEAD origin/main`) held a hand-written save of that table and the tree no longer does. Since bim-ootb #4278 the witness is a step of CI's `fast-checks`.
 
-**What it is not.** It is not yet the way every save works: on 2026-12-22 it carries 35 saves of 12 Viewer files into 14 tables, and 177 hand-written row saves are left (the
-ratchet `hand_written_row_saves`). The Modeller does not load it yet. It is not joined to the ERP, which has its own save path with ids, stamps and a journal
+**The runs of a prepared statement** (bim-ootb #4293). For `st = db.prepare('…')` the values are at `st.run(…)`, so the freeze reads every run of a statement that is kept in a
+plain variable, set once, and only run:
+
+| The run is written | The row keeps | |
+|---|---|---|
+| `st.run([a, b])` | `args` | one array literal |
+| `st.run(a, b)` | `args`, `each: true` | two or more plain values, one by one (the IFC extractor's database handle binds an array as ONE value, so the form is part of the save) |
+| the same statement run from several places | `args` = the first run, `more` = the later runs in source order | every run in the same form, each with as many values as the statement has `?` |
+
+Refused, each with its reason: a spread among the values (`st.run(id, ...box)`), a single value that is not an array literal (a value, or an array of values: the parse
+cannot tell), runs of two forms. `binding_same` judges the form and EVERY run: a value swapped at the second run of a statement fails it.
+
+**What it is not.** It is not yet the way every save works: on 2026-12-22 it carries 117 saves of 26 files (the Viewer, the Modeller, the shared IFC extractor and its
+command-line tool) into 49 tables, and 95 hand-written row saves are left (the ratchet `hand_written_row_saves`, which gates: a new hand-written row save fails CI). The
+Modeller's page and its IFC-open worker load the engine; the IFC extractor takes it when it is called. It is not joined to the ERP, which has its own save path with ids, stamps and a journal
 (`erp/ws_kernel.js`).
 
 ---
