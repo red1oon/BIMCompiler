@@ -29,7 +29,17 @@ block (read those first: they say what merged). **As of 2026-12-21 (nineteenth s
   `common/dict_save.js`, `DictSave.insert / replace / remove / clear`, the six saves of `saved_sections` in `viewer/grid_overlay.js`; the dictionary
   reads a call through the engine's own `sqlOf()`; W-DICT-SAVE). The guides are split: `docs/JASADDeveloperGuide.md` (use) and
   `docs/JASADTechnicalGuide.md` (how it works), `docs/DeveloperGuide.md` §4.1 only points to them. Letter **M, the JASAD SDK**, is a plan (roadmap).
-  **Open with the owner now:** ⛔ G2 widen the save beyond the pilot table · ⛔ M3 attach the SDK to every release.
+  Both were answered the same day: widen = yes (roadmap **G2b**, batch B1 dispatched to one Opus builder: **check its draft PR first**, roadmap
+  "STATUS — G2b"); the SDK = no separate zip, the repository + the add-on file + the guides LINKED from each release, with the owner's approved
+  text on why (`JASAD.md` in bim-ootb, appended to each release's notes: M3 merged, bim-ootb #4264). **▶ NEXT SESSION, in order:** (1) the B1 draft
+  PR: verify, merge, record; (2) G2b B2, then B3; (3) M2, the fresh-copy check; (4) the three stale section references the guide split left
+  (bim-ootb `.github/workflows/ci.yml:122`, `devtools/code-facts/README.md:156`; bim-compiler `CLAUDE.md:385`). **Open with the owner:** none new
+  (G1, G4, G5, J4 L1, K3 stand as before).
+- **Docs deploy trap (2026-12-22):** the folder puppeteer keeps its Chrome in (`~/.cache/puppeteer`) was gone, so `scripts/safe_gh_deploy.sh` stopped
+  at its PDF check (`§PRINT_VERDICT INCONCLUSIVE … Could not find Chrome`), before the guard, nothing published. Worked with the browser Playwright
+  already has: `PUPPETEER_EXECUTABLE_PATH=$(ls ~/.cache/ms-playwright/chromium-*/*/chrome | tail -1)` in front of the script (both PDF checks PASS).
+  The guides split made `DeveloperGuide/index.html` shrink on purpose: that one deploy named the page and its seven language copies with
+  `ALLOW_SHRINK=1 paths=…`; later deploys need no such flag.
 
 The rule for every session is one link line in `CLAUDE.md` to bim-ootb `devtools/code-facts/README.md` §"The JASAD rule". CI: a `§LIVE_RETRY … FLAKY` warning on a `live-json-editor` run is the place to read why its 'ready' wait hangs (not yet known).
 

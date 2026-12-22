@@ -1052,6 +1052,14 @@ statements go through `db.prepare(…)` and a loop (the import writes thousands 
 6. **Loading.** The Modeller loads `common/dict_save.js` as the Viewer does (one `modeller/modules.json` row) in B3, not before.
 
 ### STATUS — G2b (the builder appends here)
+- **B1 DISPATCHED 2026-12-22 to ONE Opus builder; no result recorded here yet.** Its outcome, when it finished, is a DRAFT pull request of bim-ootb from
+  branch `feat/jasad-g2b-b1` (worktree `/tmp/wt-ootb-jasad-g2b`) and an issue titled "JASAD G2b B1: widen the dictionary save …". **The next session
+  checks that FIRST** (`gh pr list --repo red1oon/bim-ootb --head feat/jasad-g2b-b1`; if there is no PR, the builder was cut off: read the
+  worktree's state before anything, never `--force` it). The lead then: re-runs `node common/tests/witness_dict_save.js` and
+  `code-facts check --ci` on the branch, reads the PR's whole CI run, merges, re-runs the witness on main, fetches the changed files back from the
+  live site, and writes the RESULT here. B1's brief left out on purpose: the fenced files, the import path and the Revit files
+  (`viewer/import*.js`, `viewer/rvt_*.js`, `viewer/standin_box.js`: a live session works there; tell it once before a later batch touches them),
+  `modeller/`, `erp/`, CI wiring.
 
 ---
 
@@ -1138,6 +1146,16 @@ field index and the late-binding rule assume our one shared object. Measure on o
 one download, MIT, built from the tree by a witnessed pack.
 
 ### STATUS — M (the builder appends here)
+- **M3 ✅ MERGED AND LIVE (2026-12-22; bim-ootb #4263, PR #4264 → main `de11d6222`).** The owner read the draft and answered: *"Approved, the README is
+  excellent"*. `JASAD.md` at the top of bim-ootb is the ONE copy of that text (one word changed from the draft he read, said to him: "attached to
+  this release" → "attached to each release"); `scripts/release_jasad_note.js <tag>` appends it to a release's notes once; `release-please.yml` and
+  `auto-publish-release.yml` run it right after the add-on is attached; the README's Development section links to it.
+  `§RELEASE_JASAD_W appended=Y idempotent=Y body_kept=Y text_same=Y workflow_step=2/2 no_machine_path=Y jasad_bytes=1669 red=2/2 verdict=PASS` (re-run on main).
+  The whole branch run read: `fast-checks` 32 steps, `live-json-editor`, `e2e-tests`: 0 failed, 0 skipped. Applied by hand to the current release:
+  `§RELEASE_JASAD_NOTE tag=v1.99.4 action=appended notes_bytes=351 jasad_bytes=1669 verdict=PASS`, fetched back
+  `§RELEASE_LIVE section_same=Y own_notes_kept=Y`; a second run `action=already`. **Not yet seen:** the step running inside a real release cut (the
+  next release is its first run: read that run's log for the `§RELEASE_JASAD_NOTE` line).
+- **Left in M:** M2 (`witness_sdk_fresh.js`: a fresh copy + `node scripts/setup.js` gives working tools). READY, not started.
 - **The plan is written (this section) and the guides are split (2026-12-22; BIMCompiler PR #2100, an Opus builder, checked by the lead).** Owner:
   *"There's already a tutorial exercise guide to kickstart JASAD and decide whether instead DeveloperGuide, a more dedicated JASAD Developer Guide
   as well a JASAD Technical Guide. Developer guide can just link to them."* Decided: three JASAD documents, one job each: the course (learn by
