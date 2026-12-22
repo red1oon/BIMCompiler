@@ -2214,6 +2214,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#55-what-did-my-change-break" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 What did my change break
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-clean-a-field-nobody-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Clean a field nobody reads
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2224,39 +2246,6 @@
     <span class="md-ellipsis">
       
         6. Saving through the dictionary (a pilot)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-deploying-from-vs-code-what-you-need" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Deploying from VS Code: what you need
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#8-download" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8. Download
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#9-practise" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9. Practise
       
     </span>
   </a>
@@ -3891,6 +3880,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#55-what-did-my-change-break" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 What did my change break
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-clean-a-field-nobody-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Clean a field nobody reads
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3901,39 +3912,6 @@
     <span class="md-ellipsis">
       
         6. Saving through the dictionary (a pilot)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-deploying-from-vs-code-what-you-need" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Deploying from VS Code: what you need
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#8-download" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8. Download
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#9-practise" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9. Practise
       
     </span>
   </a>
@@ -4014,7 +3992,7 @@
 <td><a href="#5-check-a-change-write-a-change">§5</a></td>
 </tr>
 <tr>
-<td>save rows without writing SQL (a pilot on one table)</td>
+<td>save rows without writing SQL (a pilot on five Viewer tables)</td>
 <td><a href="#6-saving-through-the-dictionary-a-pilot">§6</a></td>
 </tr>
 <tr>
@@ -4097,7 +4075,7 @@ loaded by a deployed page.</p>
 <tr>
 <td>the same, as windows with Zoom</td>
 <td>browser</td>
-<td><code>code-facts dict --bundle</code>, then install it from the Plugins pill (<a href="#4-the-code-dictionary-the-code-as-tables-asked-with-query">§4</a>)</td>
+<td><code>code-facts dict --bundle</code>, then install it from the Plugins pill (<a href="#43-ask-a-building-the-erp-or-a-live-page">§4.3</a>)</td>
 </tr>
 <tr>
 <td>where a field of the shared object is written</td>
@@ -4137,7 +4115,7 @@ loaded by a deployed page.</p>
 <tr>
 <td>who keeps, drops or reads a property-set NAME (a value inside a table)</td>
 <td>terminal</td>
-<td><code>code-facts q @pset-flow &lt;name&gt;</code> (<a href="#4-the-code-dictionary-the-code-as-tables-asked-with-query">§4</a>, <em>Ask by name</em>)</td>
+<td><code>code-facts q @pset-flow &lt;name&gt;</code> (<a href="#44-ask-by-name">§4.4</a>, <em>Ask by name</em>)</td>
 </tr>
 <tr>
 <td>which witnesses prove this file</td>
@@ -4182,17 +4160,27 @@ loaded by a deployed page.</p>
 <tr>
 <td>did my change make the code harder to read for the tools</td>
 <td>terminal</td>
-<td><code>code-facts ratchet --gate</code> (<a href="#5-check-a-change-write-a-change">§5</a>)</td>
+<td><code>code-facts ratchet --gate</code> (<a href="#54-when-the-gate-says-worse">§5.4</a>)</td>
+</tr>
+<tr>
+<td>what did my change break (<em>arrives with bim-ootb #4268</em>)</td>
+<td>terminal</td>
+<td><code>code-facts broken</code> (<a href="#55-what-did-my-change-break">§5.5</a>)</td>
+</tr>
+<tr>
+<td>which shared fields are set and read by nobody (<em>arrives with bim-ootb #4268</em>)</td>
+<td>terminal</td>
+<td><code>code-facts unread</code> (<a href="#56-clean-a-field-nobody-reads">§5.6</a>)</td>
 </tr>
 <tr>
 <td>what would CI say about this file</td>
 <td>VS Code / terminal</td>
-<td>save the file · <code>code-facts advise &lt;file&gt;</code> (<a href="#5-check-a-change-write-a-change">§5</a>)</td>
+<td>save the file · <code>code-facts advise &lt;file&gt;</code> (<a href="#51-what-ci-will-say-on-save">§5.1</a>)</td>
 </tr>
 <tr>
 <td>start a writer, a shared field, a witness or a saved question</td>
 <td>terminal / VS Code</td>
-<td><code>code-facts new …</code> · <em>Code Facts: New …</em> (<a href="#5-check-a-change-write-a-change">§5</a>)</td>
+<td><code>code-facts new …</code> · <em>Code Facts: New …</em> (<a href="#53-start-something-new-from-a-row">§5.3</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -4201,7 +4189,7 @@ of the three apps as tables. <em>Developer Tools (VS Code)</em> is the ERP proce
 business data, not at code.</p>
 <hr />
 <h2 id="3-code-facts-the-repos-own-vs-code-extension-and-terminal-command">3. Code Facts: the repo's own VS Code extension and terminal command<a class="headerlink" href="#3-code-facts-the-repos-own-vs-code-extension-and-terminal-command" title="Permanent link">&para;</a></h2>
-<p>Code Facts answers questions about this code from the repo's own indexes (where a name is written, what a tag means, how a file reaches users, what a change costs). Read-only, no network. Two forms: a VS Code extension (this section) and a terminal command (the end of this part, "The same facts in a terminal"). <em>Formerly X0 (a numbering label from the parked DEV_TOOLKIT_NO_AI's X1–X6); the screenshots below were taken before the rename and still show the old name.</em></p>
+<p>Code Facts answers questions about this code from the repo's own indexes (where a name is written, what a tag means, how a file reaches users, what a change costs). Read-only, no network. Two forms: a VS Code extension (this section) and a terminal command (<a href="#34-in-a-terminal-and-the-sql-doctor">§3.4</a>). <em>Formerly X0 (a numbering label from the parked DEV_TOOLKIT_NO_AI's X1–X6); the screenshots below were taken before the rename and still show the old name.</em></p>
 <p>The extension lives in bim-ootb <code>devtools/vscode/code-facts/</code>. It is plain JavaScript with no dependencies and no build step, it never
 calls an AI model, and no page loads it. Only <em>Fetch back</em> and <em>Deploy main now</em> talk to the network (GitHub). Everything else is
 answered from the repo's own files (table below), so it keeps working with no AI assistant and no connection.</p>
@@ -4382,8 +4370,8 @@ file reaches a user: <code>viewer: start-up · 234 KB</code>.</p>
 It appears only when that can be proven.</p>
 <p><img alt="A grey line above console.log: &quot;last: §APP_SURFACE files=… fields=1693 …&quot;, with the log name and commit" src="../figs/x0/13_value_beside_code.png" /></p>
 <h3 id="34-in-a-terminal-and-the-sql-doctor">3.4 In a terminal, and the SQL Doctor<a class="headerlink" href="#34-in-a-terminal-and-the-sql-doctor" title="Permanent link">&para;</a></h3>
-<p><strong>The same facts in a terminal: <code>code-facts</code>.</strong> <code>node devtools/code-facts/code-facts.js help</code> lists its verbs: <code>where &lt;field&gt;</code>, <code>uses &lt;field&gt;</code>, <code>tag &lt;§TAG&gt;</code>,
-<code>loaded &lt;file&gt;</code>, <code>cost [base]</code>, <code>last &lt;file&gt;</code>, <code>context &lt;file&gt;</code>, <code>check [base]</code>, <code>doctor &lt;db&gt;</code>, <code>story &lt;journal&gt;</code>, <code>pure</code>, <code>bump …</code>. It runs the same code as Code Facts and the
+<p><strong>The same facts in a terminal: <code>code-facts</code>.</strong> <code>node devtools/code-facts/code-facts.js help</code> lists its verbs. The facts and the checks: <code>where &lt;field&gt;</code>, <code>uses &lt;field&gt;</code>, <code>tag &lt;§TAG&gt;</code>,
+<code>loaded &lt;file&gt;</code>, <code>cost [base]</code>, <code>last &lt;file&gt;</code>, <code>context &lt;file&gt;</code>, <code>check [base]</code>, <code>doctor &lt;db&gt;</code>, <code>story &lt;journal&gt;</code>, <code>pure</code>, <code>bump …</code>; the others are in <a href="#2-the-cockpit-which-seat-answers-which-question">§2</a>, <a href="#4-the-code-dictionary-the-code-as-tables-asked-with-query">§4</a> and <a href="#5-check-a-change-write-a-change">§5</a>. It runs the same code as Code Facts and the
 code-facts server, so all three give the same answer (W-CODEFACTS-CLI checks each verb against the server). It writes only when you tell it to
 (<a href="#9-practise">§9</a> lists the ways); <code>bump</code> is <code>scripts/bump.js</code>. No page loads it. A shorter way to type it, optional (the repo adds no alias and puts nothing on your PATH): from inside <code>devtools/code-facts/</code>, <code>node code-facts.js where camera</code>; or add <code>alias code-facts='node devtools/code-facts/code-facts.js'</code> to your shell.</p>
 <p><strong>The SQL Doctor in your terminal and editor (read-only).</strong> <code>code-facts doctor &lt;file.db&gt; [--as-of YYYY-MM-DD] [--check ID,ID] [--limit N] [--legacy-root DIR]</code> runs the doctor's 15 invariant checks over any SQLite file that carries the AD dictionary (for example <code>erp/ad_seed.db</code>, or a tenant you saved). For each rule that found something it prints the findings, <strong>the iDempiere source line the rule comes from</strong> (with a <code>vscode://</code> link; the line is found by searching for the method, so it survives upstream edits), <strong>the ERP code that owns the table</strong> (the same registrations the field hover lists, from <code>devtools/hover/erp_index.json</code>: run <code>node scripts/dev.js</code> to write it), and the ERP process that repairs it. A check that had nothing to look at says <code>INCONCLUSIVE</code>, never clean; <code>DOC-STUCK</code> needs <code>--as-of</code> (the tool never reads the clock). <code>code-facts story &lt;journal.jsonl&gt; [--record table:key]</code> shows one record's transactions from a kernel journal (who, when as recorded, each column before -&gt; after) and whether the hash chain verifies; it needs the journal only, no database. Both write nothing and use no network; the same answers come from the code-facts server (<code>doctor_findings</code>, <code>doctor_story</code>). The same checks run inside the ERP as <strong>System Admin &gt; General Rules &gt; SQL Doctor</strong> (enable the plugin as the System Administrator). Proved by <code>devtools/code-facts/tests/witness_doctor_verb.js</code> (W-DOCTOR-VERB: same answer as the library, 8 of 8 source links land on the cited symbol, every ERP code line equals the hover's own, the file is never written) and <code>witness_doctor_story.js</code> (W-DOCTOR-STORY: 97 of 97 stories equal an independent walk of the raw journal, tampering is seen); spec bim-compiler <code>prompts/SQL_DOCTOR.md</code> §D10.</p>
@@ -4602,6 +4590,11 @@ the tools say what CI will say before you push.</p>
 <td>a skeleton with its declaration (<a href="#53-start-something-new-from-a-row">§5.3</a>)</td>
 </tr>
 <tr>
+<td>After you remove or rename something</td>
+<td><code>code-facts broken</code> (<em>arrives with bim-ootb #4268</em>)</td>
+<td>each line that still reads a shared field nothing sets any more (<a href="#55-what-did-my-change-break">§5.5</a>)</td>
+</tr>
+<tr>
 <td>Before you push</td>
 <td><code>code-facts impact --changed</code></td>
 <td>the witnesses your change should run: a list, run them yourself</td>
@@ -4686,11 +4679,94 @@ and does not write it into the file.</p>
 <p>The shapes to keep to, unless the same pull request teaches the dictionary a new one: no new name for the shared object (<code>A</code> / <code>APP</code>), no new
 database handle name, no SQL assembled at run time where a literal works, no classes or ES modules in app code (the plugins are the exception).
 What each number means: <a href="../JASADTechnicalGuide/#6-the-ratchets">Technical Guide §6</a>.</p>
+<h3 id="55-what-did-my-change-break">5.5 What did my change break<a class="headerlink" href="#55-what-did-my-change-break" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><em>Arrives with bim-ootb #4268. On an older checkout <code>code-facts help</code> does not list it.</em></p>
+</blockquote>
+<p><strong>The idea.</strong> A Java editor lists compile errors the moment you remove something that is still used. JavaScript does not: a field of the shared object
+(<code>A</code> / <code>APP</code>) is only a name, so when you delete the line that sets it, the lines that read it stay quiet and get nothing. <code>code-facts broken</code> gives
+you that list. It compares your working tree with the last commit.</p>
+<p><em>Example, on a small sample.</em> The line that set <code>count</code> was deleted from <code>viewer/a.js</code>:</p>
+<div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js broken
+viewer/a.js:4: error: APP.count is read here; nothing sets it now (it was set at viewer/a.js:2)
+viewer/b.js:2: error: APP.count is read here; nothing sets it now (it was set at viewer/a.js:2)
+§BROKEN base=ae5662610 fields=4-&gt;4 gone=0 lost_writer=1 new_no_writer=0 read_sites=2 (app=2 tests=0) set_never_read=2-&gt;2 base_index=built seconds=0.3 verdict=BROKEN
+</code></pre></div>
+<p>Go to each line and fix it, or put the setting line back. Then run it again until it says <code>CLEAN</code>.</p>
+<table>
+<thead>
+<tr>
+<th>The last word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CLEAN</code></td>
+<td>no line reads a field your change left without a setter</td>
+</tr>
+<tr>
+<td><code>TESTS-ONLY</code></td>
+<td>only a test still reads it: change the test too</td>
+</tr>
+<tr>
+<td><code>BROKEN</code></td>
+<td>app code still reads it (exit code 1)</td>
+</tr>
+</tbody>
+</table>
+<p>It also lists each read of a new name that nothing sets, which is how a typing mistake shows up. A field that nothing set before your change is not
+listed: it is not your change's doing. To compare with the main line and not with your last commit: <code>code-facts broken --base origin/main</code>. On the
+whole code it takes about 15 seconds; the first run on a commit takes longer, because the index of that commit is built once and kept.</p>
+<p>What it cannot see is at the end of <a href="#56-clean-a-field-nobody-reads">§5.6</a>. How it works:
+<a href="../JASADTechnicalGuide/#71-what-a-change-broke-and-what-may-be-cut">Technical Guide §7.1</a>.</p>
+<h3 id="56-clean-a-field-nobody-reads">5.6 Clean a field nobody reads<a class="headerlink" href="#56-clean-a-field-nobody-reads" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><em>Arrives with bim-ootb #4268.</em></p>
+</blockquote>
+<p><strong>The idea.</strong> A field that is set and never read is work done for nobody, and the next reader still has to wonder about it. The tool lists such
+fields, says why each one must stay, and removes only those that are safe by rule.</p>
+<ol>
+<li><strong>See the list.</strong> <code>code-facts unread</code>, or <code>code-facts unread viewer/</code> for one folder. Each line names the field, where it is set, and the tests that still read it.</li>
+<li><strong>Ask why.</strong> <code>code-facts unread --reasons viewer/</code> gives each field ONE reason it stays, or <code>CUT</code>. (On the whole code this took a minute and a half, 2026-12-22.)</li>
+<li><strong>Look before you cut.</strong> <code>code-facts unread viewer/ --cut</code> prints only the <code>CUT</code> ones and changes nothing.</li>
+<li><strong>Cut.</strong> <code>code-facts unread viewer/ --cut --write</code> removes those lines. A file that would no longer parse is left as it was.</li>
+<li><strong>Prove it.</strong> <code>code-facts broken</code> must say <code>lost_writer=0</code>. Then run the witnesses of each changed file (<code>code-facts q @proofs-of &lt;file&gt;</code> lists them) and read their logs.</li>
+</ol>
+<p><em>Example, on the same sample.</em> <code>viewer/a.js</code> sets <code>spare</code>, which only a test reads, and <code>zoomHint</code>, which nothing reads:</p>
+<div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js unread --reasons
+viewer/a.js:3: APP.spare: read by a test (viewer/tests/t.js)
+viewer/a.js:4: APP.zoomHint: CUT (1 statement(s))
+§COMB set_never_read=2 cut_fields=1 statements=1 files=1 stay=1 (read by a test=1) written=0 lines_removed=0 refused=0
+</code></pre></div>
+<p><strong><code>CUT</code> means all of these hold:</strong> no test reads the field; every line that sets it is a whole statement giving it a plain value (no call, no function);
+its name stands nowhere else in the repository, as <code>.name</code> or as a quoted word (<code>.md</code> files are not searched); and the file is not fenced. Fenced files (the film and the 4D
+schedule families) are listed, never cut. <code>--limit 200</code> shows more than the first 50 lines.</p>
+<table>
+<thead>
+<tr>
+<th>Add</th>
+<th>To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--also &lt;repo&gt;[@ref]</code></td>
+<td>search another repository for the name too</td>
+</tr>
+<tr>
+<td><code>--skip &lt;regex&gt;</code></td>
+<td>leave files out</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What neither command can see.</strong> A field name put together while the program runs. A field somebody reads only by typing it in the browser console.
+A function nobody calls is listed, but the tool never cuts it: that is your decision.</p>
 <hr />
 <h2 id="6-saving-through-the-dictionary-a-pilot">6. Saving through the dictionary (a pilot)<a class="headerlink" href="#6-saving-through-the-dictionary-a-pilot" title="Permanent link">&para;</a></h2>
 <blockquote>
-<p><strong>State, 2026-12-22: merged and live (bim-ootb pull request #4262).</strong> It is a pilot: it covers ONE table, <code>saved_sections</code> (the Viewer's saved
-section cards). Whether more tables follow is the author's next decision (bim-ootb issue #4261).</p>
+<p><strong>State, 2026-12-22: merged.</strong> It began as a pilot on ONE table, <code>saved_sections</code> (the Viewer's saved section cards; bim-ootb pull request</p>
+<h1 id="4262-the-second-batch-4267-added-four-tables-issue_snags-cinema_path-scene_state-light_field_cache-all-five-are-the-viewers">4262). The second batch (#4267) added four tables: <code>issue_snags</code>, <code>cinema_path</code>, <code>scene_state</code>, <code>light_field_cache</code>. All five are the Viewer's.<a class="headerlink" href="#4262-the-second-batch-4267-added-four-tables-issue_snags-cinema_path-scene_state-light_field_cache-all-five-are-the-viewers" title="Permanent link">&para;</a></h1>
 </blockquote>
 <p><strong>The idea.</strong> Today a save is an SQL string written by hand, and the dictionary reads it afterwards. A column and its value are paired only by
 their position in two lists. With the dictionary save, the call names the table and gives a row; one engine writes the SQL.</p>
@@ -4712,7 +4788,7 @@ their position in two lists. With the dictionary save, the call names the table 
 </tr>
 </tbody>
 </table>
-<p><strong>The four verbs</strong> (<code>common/dict_save.js</code>, 3,721 bytes):</p>
+<p><strong>The verbs</strong> (<code>common/dict_save.js</code>, 5,134 bytes):</p>
 <table>
 <thead>
 <tr>
@@ -4737,10 +4813,22 @@ their position in two lists. With the dictionary save, the call names the table 
 <td><code>DictSave.clear(db, table)</code></td>
 <td><code>DELETE</code> of every row. It is its own verb, so an empty <code>where</code> can never empty a table: <code>remove</code> with no key is an error</td>
 </tr>
+<tr>
+<td><code>DictSave.update(db, table, set, where)</code></td>
+<td><code>UPDATE … SET … WHERE</code>; both rows need at least one column</td>
+</tr>
+<tr>
+<td><code>DictSave.insertIgnore(db, table, row)</code></td>
+<td><code>INSERT OR IGNORE INTO</code></td>
+</tr>
+<tr>
+<td><code>DictSave.prepare(db, verb, table, columns)</code></td>
+<td>nothing yet: it hands you the database's own prepared statement of that verb, for a loop. You run it with the values in column order, and free it. For <code>update</code>, add the <code>where</code> columns as a fifth argument</td>
+</tr>
 </tbody>
 </table>
-<p>There is no update verb: no table of the pilot needs one. Reads stay ordinary SQL.</p>
-<p><strong>What the dictionary then shows.</strong> The writer is still the file that makes the call. This is the real answer on main after the merge; the first two
+<p>Reads stay ordinary SQL.</p>
+<p><strong>What the dictionary then shows.</strong> The writer is still the file that makes the call. This is the real answer on main after the first merge; the first two
 rows are the table's own <code>CREATE</code> and <code>ALTER</code>, the six <code>W</code> rows are <code>DictSave</code> calls:</p>
 <div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js q @writers saved_sections
 File                    Line  FunctionName              Mode  Certainty
@@ -4815,7 +4903,7 @@ from a clone in about 30 seconds: <code>node devtools/code-facts/code-facts.js d
 <hr />
 <h2 id="9-practise">9. Practise<a class="headerlink" href="#9-practise" title="Permanent link">&para;</a></h2>
 <p><strong>To practise:</strong> <code>code-facts help</code>, then <code>code-facts q @</code>, then one line from the table of <a href="#2-the-cockpit-which-seat-answers-which-question">§2</a> each day. Nothing here changes a file of the code except
-<code>bump --write</code>, <code>dict --declare</code>, <code>new … --write</code>, <code>advise --fix</code>, and <code>ratchet --write</code> or <code>--accept</code>.</p>
+<code>bump --write</code>, <code>dict --declare</code>, <code>new … --write</code>, <code>advise --fix</code>, <code>ratchet --write</code> or <code>--accept</code>, and <code>unread --cut --write</code> (with bim-ootb #4268).</p>
 <p><strong>The course.</strong> For practice with a question first, a picture of every step and an answer key, work through the <a href="../JASADCourse/">JASAD course: student exercise guide</a> (a printable PDF too): reading, trusting a change, and changing the code and putting it back.</p>
 
 

@@ -3638,7 +3638,7 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>G2b</td>
 <td>Widen the dictionary save: every ROW save of the Viewer (open files), then the Modeller; two more verbs + a prepared form</td>
 <td>3 Write</td>
-<td>READY (owner 2026-12-22: "As SDK it's ok to be truly comprehensive right?"), one Opus builder, batches B1 to B3</td>
+<td>B1 ✅ #4267 live · B2 measured, not dispatched · READY (owner 2026-12-22: "As SDK it's ok to be truly comprehensive right?"), one Opus builder, batches B1 to B3</td>
 <td>G2a (merged)</td>
 </tr>
 <tr>
@@ -3668,6 +3668,13 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>2 Trust</td>
 <td>✅ 2026-12-22 (owner: "Ok proceed delete stale")</td>
 <td>"Delete them (after a check that no script reads them)? <code>deploy/live/</code> stays."</td>
+</tr>
+<tr>
+<td>O</td>
+<td>NAMES and the comb: <code>code-facts broken</code> (what did my change break, as an editor lists compile errors) · <code>code-facts unread</code> (fields set for nobody) · a naming standard for NEW names</td>
+<td>1 Read / 3 Write</td>
+<td>O1 ✅ O3 first cut ✅ (18 fields) · O2 guides drafted · <strong>next: O4 the VS Code button, O5 the KEEP mark, O1b the ratchets, the next cuts</strong></td>
+<td>nothing</td>
 </tr>
 <tr>
 <td>⛔ G3</td>
@@ -4794,6 +4801,27 @@ classifier is a text shape test over <code>CF_TableAccess.SqlText</code>, re-mea
 </ol>
 <h3 id="status-g2b-the-builder-appends-here">STATUS — G2b (the builder appends here)<a class="headerlink" href="#status-g2b-the-builder-appends-here" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>B1 ✅ MERGED AND LIVE (2026-12-22, twenty-first session; bim-ootb #4267 → main <code>fb5a95bf5</code>).</strong> The lead's list below, done: (1) the ratchet
+  <code>hand_written_row_saves</code> is <code>gate: false</code> until B3; (2) the <code>cinema_path</code> / <code>scene_state</code> / <code>light_field_cache</code> sites read against their own
+  <code>CREATE</code> (29, 12 and 7 columns, same order; each table is dropped and rebuilt, or created with that one shape); only <code>viewer/viewer.html</code> loads
+  <code>scene.js</code> / <code>helpers.js</code>, and <code>dict_save.js</code> loads before <code>main.js</code> calls <code>setupScene</code>; (3) the three changed witnesses only hand <code>DictSave</code> to
+  the slice they run, no check loosened. Re-run on the branch and on main: <code>§DICT_SAVE_W sites=12 … moved_proved=12/12 same_rows=12/12
+  binding_same=12/12 dict_exact=12/12 … planted=8/8 red=7/7 verdict=PASS</code> · <code>§CI_LOCAL steps=28 ran=24 passed=24 failed=0 skipped=4 verdict=PASS</code> ·
+  the dictionary: <code>handles=245 hand_row_saves=200</code>. CI run read whole (three jobs green; <code>§RATCHET_GATE ratchets=8 … worse=0 verdict=PASS</code>).
+  <strong>Live, fetched back:</strong> <code>viewer/scene.js</code> 5 <code>DictSave.prepare</code> calls (cinema_path 1, scene_state 1, light_field_cache 3), 0 old inserts;
+  <code>viewer/helpers.js</code> 1 <code>DictSave.insert</code> on <code>issue_snags</code>; <code>viewer.html</code> carries <code>scene.js?v=eb80a97f helpers.js?v=3487b30b dict_save.js?v=fdb7987f</code>.
+  <strong>Not in CI yet:</strong> W-DICT-SAVE runs by hand; B2 adds it to the fast tier.</li>
+<li><strong>B2, MEASURED FOR ITS BRIEF (2026-12-22, a private dictionary of <code>fb5a95bf5</code>; not dispatched):</strong> 200 hand-written row saves are left: Viewer
+  open 57 (7 on single-writer tables, the B1 leftovers; <strong>50 on 12 several-writer tables</strong>), Viewer fenced 48, Viewer held 25, Modeller 70. The 50:
+  <code>elements_meta</code> 10 · <code>c_projectphase</code> 9 · <code>c_project</code> 6 · <code>element_transforms</code> 6 · <code>c_projectline</code> 5 · <code>c_order</code> 4 · <code>c_orderline</code> 3 ·
+  <code>kernel_ops</code> 2 · <code>c_projecttask</code> 2 · <code>schedules</code> 1 · <code>element_instances</code> 1 · <code>component_geometries</code> 1, in <code>routewalker</code> · <code>wizard_classify</code> ·
+  <code>wizard_storeys</code> · <code>blue_fold</code> · <code>proj_fold</code> · <code>proj_order_state</code> · <code>find_erp_push</code> · <code>grid_drag</code> · <code>grid_overlay</code> · <code>grid_recompose</code> · <code>vo_fold</code> ·
+  <code>doc_canvas</code> · <code>vertex_weld</code> (+ the three below). No open PR, remote branch or dirty worktree touches these files today.
+  <strong>Decided for B2:</strong> the schema to prove against, in order: the table's <code>CREATE</code> in the same file · else the ONE <code>CREATE</code> of it in the app's files
+  (two that differ = no schema, the site stays) · else, for a table the Viewer never creates (the ERP tables it folds into), its definition in the
+  tracked <code>erp/ad_seed.db</code>. A building database is never the schema (CI has none). <strong>Left out, one line to the owning lane first:</strong>
+  <code>viewer/streaming.js</code> (3 sites; the Revit lane has three live branches on it) · <code>viewer/whatif.js</code>, <code>viewer/schedule_inject.js</code> and
+  <code>viewer/foreign_schedule.js</code> (4D lane). Freeze the sites from a commit ON MAIN. The brief names the witnesses the builder may run.</li>
 <li><strong>B1 BUILT, DRAFT PR OPEN, NOT YET CHECKED BY THE LEAD (2026-12-22; bim-ootb #4265, PR #4267, branch <code>feat/jasad-g2b-b1</code> <code>b88240eca</code>, over main
   <code>355986291</code>; worktree <code>/tmp/wt-ootb-jasad-g2b</code>, logs under its <code>logs/</code>). THE BUILDER'S REPORT, not re-run by the lead:</strong> the engine has <code>update</code>,
   <code>insertIgnore</code> and <code>prepare</code> (5,134 bytes, was 3,721); <code>scripts/dict_save_freeze.js</code> keeps each old statement by parse; W-DICT-SAVE is
@@ -5008,6 +5036,171 @@ eight. The writers contract in CI. The dictionary save (G2a / G2b), which remove
   editor settings, two prompt files, the guide, and that one function, which writes before it reads). <code>.gitignore</code> now holds
   <code>build/scriptor/**/_kw_old/</code>. <code>deploy/live/</code>, <code>deploy/dev/</code>, <code>deploy/sandbox/</code> untouched. The guide's "329 differ" is marked as not recounted.</li>
 <li>2026-12-22: the table above measured; Developer Guide rows corrected by hand (N0's first half). Nothing else built.</li>
+</ul>
+<hr />
+<h2 id="o-names-a-standard-nomenclature-and-the-comb-owner-2026-12-22">O — NAMES: a standard nomenclature, and the comb   (owner 2026-12-22)<a class="headerlink" href="#o-names-a-standard-nomenclature-and-the-comb-owner-2026-12-22" title="Permanent link">&para;</a></h2>
+<p><strong>Owner, 2026-12-22, in order:</strong> <em>"the A.app dictionary area. That can gives a clue to comb for redundancy. Ie standardised nomenclature"</em> ·
+<em>"Proceed to clean such, there maybe impact, breakages but that's how we gonna aim for to clean thru. In Java Eclipses we can see compile errors
+right away. Can we also note from here? Then it's easy for you to measure before doing."</em> · <em>"Rope them into the JASAD toolkit document if useful
+when devs attempt the same in future?"</em> · <em>"Yes that is a good button to push in VSC after a long holiday."</em> · <em>"It be good if you learn from any
+other developer tools from their scars that make sense."</em></p>
+<p><strong>Why here.</strong> ONE OBJECT, TWO SPELLINGS: a field is a name on a plain object, so nothing says who reads it. The field index already holds every
+write and read site (<code>scripts/gen_app_surface.js</code>, <code>APPSURF_SITES=1</code>); the names and the unread ones were never counted.</p>
+<p><strong>Measured 2026-12-22</strong> (bim-ootb main <code>fb5a95bf5</code>; parse, not text):</p>
+<table>
+<thead>
+<tr>
+<th>Clue</th>
+<th>Count</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>set, read by no app code</strong></td>
+<td><strong>334</strong> over the whole tree, pages and dev scripts included (<code>code-facts unread</code>); 94 of them read by a test. (402 in the dictionary's three-app view, which sees fewer readers)</td>
+<td>the biggest clue: a value kept for nobody</td>
+</tr>
+<tr>
+<td>a FUNCTION of the object defined in more than one file of one app</td>
+<td>9 (+1 false match, <code>onclick</code>)</td>
+<td><code>toggleTheme</code> (grid_overlay / tools) · <code>flyTo</code> (city / streaming) · <code>filterByGuids</code> · <code>openShareSheet</code> · <code>downloadSitePhoto</code> · <code>markDirty</code> ×3 · <code>_openRvtFiles</code> · <code>_flyToClash</code> · <code>_revealClashes</code>: the last one loaded wins</td>
+</tr>
+<tr>
+<td>the same name but for the underscore or the case</td>
+<td>4</td>
+<td><code>_citySQL / citySQL</code> · <code>_speedZones / speedZones</code> · <code>_wlog / wlog</code> · <code>STREAM_STEP / _streamStep</code></td>
+</tr>
+<tr>
+<td>the same thing under two verbs of one meaning</td>
+<td>2</td>
+<td><code>_applyGroundTexture / setGroundTexture</code> · <code>applySectionAxis / setSectionAxis</code></td>
+</tr>
+<tr>
+<td>leading underscore</td>
+<td>1,120 of 1,957; 397 of those used in more than one file</td>
+<td>it does not mean "private"</td>
+</tr>
+<tr>
+<td>a yes / no state, by its last word</td>
+<td><code>…On</code> 21 · <code>…Active</code> 19 · <code>…Enabled</code> 6 · <code>is…</code> 3</td>
+<td>one idea, four spellings; all four in ONE save (<code>viewer/scene.js</code> <code>_writeSceneStateTable</code>)</td>
+</tr>
+<tr>
+<td>"finished", by its last word</td>
+<td><code>…Loaded</code> 4 · <code>…Ready</code> 3 · <code>…Done</code> 2</td>
+<td>one idea, three spellings</td>
+</tr>
+<tr>
+<td>functions by first word</td>
+<td>923 functions, 241 first words; <strong>690 start with a FEATURE's name</strong> (<code>flythru</code> 41 · <code>civil</code> 35 · <code>clash</code> 25 · <code>escape</code> 24 · <code>city</code> 23 · <code>film</code> 17 · <code>cpe</code> 16 · <code>sun</code> 15)</td>
+<td>Part C's part names are already written, as prefixes: C-1 can be READ from the code</td>
+</tr>
+<tr>
+<td>verbs of one meaning</td>
+<td>make it exist: <code>build</code> 16 <code>prepare</code> 7 <code>init</code> 4 <code>ensure</code> 3 … · put on screen: <code>open</code> 16 <code>show</code> 13 <code>render</code> 5 <code>draw</code> 5 · change: <code>toggle</code> 30 <code>set</code> 11 <code>apply</code> 11 <code>update</code> 9</td>
+<td>no rule today</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Honest reading.</strong> Exact twins are FEW (2 + 4 + 9). The redundancy is values nobody reads, and one idea under several words.</p>
+<h3 id="decided-session-under-the-owners-standing-line-data-decides-the-most-used-word-wins">Decided (session, under the owner's standing line; data decides: the most used word wins)<a class="headerlink" href="#decided-session-under-the-owners-standing-line-data-decides-the-most-used-word-wins" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>The naming standard binds NEW names only; no mass rename.</strong> State ends <code>…On</code> · finished ends <code>…Ready</code> · verbs <code>ensure</code> / <code>show</code> / <code>hide</code> /
+   <code>load</code> / <code>save</code> / <code>set</code> / <code>toggle</code> · a new function starts with its feature's name · no new leading underscore.</li>
+<li><strong>The comb cuts by rule, never by judgement.</strong> A field is CUT only when no test reads it, every write is a whole statement setting a plain
+   value, its name appears nowhere else (as <code>.name</code> or quoted, this repo and bim-compiler), and its file is outside the fences. Everything else is
+   LISTED with its one reason. The proof of a cut is <code>code-facts broken</code> (<code>lost_writer=0</code>), then CI.</li>
+<li><strong>The fences are a declared file</strong> (<code>devtools/code-facts/fences.json</code>: film / camera, 4D), read by the comb and by <code>drill</code>.</li>
+</ol>
+<h3 id="what-other-tools-paid-for-taken-or-left-recalled-from-those-tools-own-behaviour-not-re-read-today">What other tools paid for, taken or left (recalled from those tools' own behaviour, not re-read today)<a class="headerlink" href="#what-other-tools-paid-for-taken-or-left-recalled-from-those-tools-own-behaviour-not-re-read-today" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Their scar</th>
+<th>Tool</th>
+<th>Ours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a delete must first search strings and non-code files, and show them</td>
+<td>IDE "safe delete"</td>
+<td>TAKEN: the <code>named elsewhere</code> / <code>named in another repo</code> classes</td>
+</tr>
+<tr>
+<td>safe fixes and unsafe fixes are separate switches</td>
+<td>linters with autofix</td>
+<td>TAKEN: CUT (safe by rule) against LISTED</td>
+</tr>
+<tr>
+<td>a dead-code list is useless until false alarms can be silenced WITH a reason, at the site</td>
+<td>unused-code finders, <code>allow(dead_code)</code> marks</td>
+<td><strong>O5, next:</strong> a <code>// KEEP: &lt;why&gt;</code> mark on the line (a console probe, a hook for a film script); <code>unread</code> then lists it as kept, with the reason</td>
+</tr>
+<tr>
+<td>static search cannot see a name built at run time, or a person at the console</td>
+<td>every dead-code finder</td>
+<td>TAKEN as a stated limit; <strong>O6, an idea:</strong> a "tombstone" on localhost only (the Developer Tools plugin logs <code>§TOMBSTONE field=</code> when a listed field is read), run before cutting a function</td>
+</tr>
+<tr>
+<td>a count that may only fall keeps a cleaned thing clean</td>
+<td>baseline / ratchet files</td>
+<td><strong>O1b, next:</strong> ratchets <code>app_fields_set_never_read</code> (316, down) and <code>app_functions_defined_twice</code> (9, down), reported first</td>
+</tr>
+<tr>
+<td>errors belong in the editor's own Problems list, at the line</td>
+<td>the incremental compiler of a Java IDE</td>
+<td><strong>O4, next:</strong> the button</td>
+</tr>
+<tr>
+<td>removing a field can leave the local behind it unused</td>
+<td>linters' unused-variable rule</td>
+<td><strong>O5b, next:</strong> after a cut, the linter's unused check on the changed files only (tried by hand 2026-12-22: the run gave no usable count, NOT MEASURED)</td>
+</tr>
+<tr>
+<td>a leading underscore means "meant to be unused" in other tools</td>
+<td>linter conventions</td>
+<td>LEFT: ours means nothing (397 cross-file); decision 1 stops new ones</td>
+</tr>
+</tbody>
+</table>
+<h3 id="o1-code-facts-broken-code-facts-unread-bim-ootb-4268-pr-4269-merged">O1 ✅ — <code>code-facts broken</code> · <code>code-facts unread</code>   (bim-ootb #4268, PR #4269, merged)<a class="headerlink" href="#o1-code-facts-broken-code-facts-unread-bim-ootb-4268-pr-4269-merged" title="Permanent link">&para;</a></h3>
+<p><code>devtools/code-facts/fields.js</code>: the field index of the base commit (built once per commit from <code>git archive</code>, kept beside the dictionary, keyed
+on the commit and the generator's text) against the working tree. Each read of a field that had a writer and has none now is a row
+<code>file:line: error: APP.x is read here; nothing sets it now (it was set at …)</code>; a read only in a test is a warning. <code>devtools/code-facts/comb.js</code>:
+<code>unread --reasons [path]</code> (each field's class) and <code>unread --cut --write</code> (decision 2). About 15 s; the first run on a commit builds the base (+14 s).</p>
+<h3 id="o3-the-comb-first-cut-same-pr">O3 — the comb, first cut ✅ (same PR)<a class="headerlink" href="#o3-the-comb-first-cut-same-pr" title="Permanent link">&para;</a></h3>
+<p><code>§COMB set_never_read=334 cut_fields=18 statements=20 files=10 stay=316 (named elsewhere in this repo=127 · read by a test=94 · named in another
+repo=37 · a function nobody calls=25 · fenced=20 · the value comes from a call=5 · a write the index does not tie exactly=4 · skipped (--skip)=3 ·
+set in a page or a module file=1) written=10 lines_removed=13</code> · <code>§BROKEN base=fb5a95bf5 fields=2115-&gt;2097 gone=18 lost_writer=0 new_no_writer=0
+read_sites=0 (app=0 tests=0) set_never_read=334-&gt;316 … verdict=CLEAN</code> · <code>§APP_SURFACE … fields=2097 … phantom=136</code> (unchanged).
+The 18: <code>city.js</code> 4 · <code>cpe_resource_panel.js</code> 5 · <code>road_standards.js</code> 2 · one each in <code>gi_still</code> <code>measure</code> <code>nlp</code> <code>sky_portal</code> <code>still_fault</code> <code>tools</code> <code>walk</code>.
+<strong>Next cuts, in this order:</strong> (a) the 25 functions nobody calls (a person reads each: some are console helpers; O5's mark first) · (b) the 127
+"named elsewhere": most are a same-named member of ANOTHER object, so the text rule is too wide; tie them by the parse · (c) the 94 a test reads:
+the test is the reader, decide per test · (d) the 9 functions defined twice, each with its owning lane told first · (e) the 20 fenced: listed only.</p>
+<h3 id="o4-the-button-ready-the-owners-good-button-to-push-in-vsc-after-a-long-holiday">O4 — the button (READY; the owner's "good button to push in VSC after a long holiday")<a class="headerlink" href="#o4-the-button-ready-the-owners-good-button-to-push-in-vsc-after-a-long-holiday" title="Permanent link">&para;</a></h3>
+<p>The add-on command <strong>Code Facts: What did my change break?</strong> runs <code>fields.js broken</code> against <code>origin/main</code> (or HEAD) and puts each row in the
+editor's Problems list at its line (collection <code>code-facts-broken</code>: error for app code, warning for a test), with the <code>§BROKEN</code> line in the status
+bar; a second command lists <code>unread</code> for the open file. Proof in the lane's three levels: the lib (W-BROKEN, done) → the registered command
+through the stub (W-CODEFACTS-ACTIVATE's way) → the real editor. Then <code>node devtools/vscode/pack.js --install</code>.</p>
+<h3 id="o2-the-guides-drafted-bimcompiler-2104-one-opus-agent">O2 — the guides ✅ drafted (BIMCompiler #2104, one Opus agent)<a class="headerlink" href="#o2-the-guides-drafted-bimcompiler-2104-one-opus-agent" title="Permanent link">&para;</a></h3>
+<p>JASAD Developer Guide §5.5 "What did my change break" and §5.6 "Clean a field nobody reads"; Technical Guide §7.1; and a checker of the guides'
+cross-references <code>scripts/code_arch/doc_xref.js</code>: before <code>§DOC_XREF_W files=5 links=256 … sections=103 sections_ok=101 … broken=2 verdict=FAIL</code>,
+after <code>… links=271 links_ok=271 sections=115 sections_ok=115 verbs=279 verbs_ok=279 broken=0 verdict=PASS</code> · <code>§DOC_XREF_RED planted=5 caught=5</code>.
+It also corrected the guides where they still described the save as one table and four verbs. Merge AFTER bim-ootb #4268; then publish.
+<strong>Its list, not fixed (for N0, the guide's numbers from the tools):</strong> shared-object fields 1,676 (Developer Guide §0) against 2,097 · <code>§</code> tags
+about 9,300 against <code>CF_Tag</code> 4,733 · witness files 1,350 / 1,403 against <code>CF_Witness</code> 1,916 · the tool's help footer and README say "read-only
+except bump" while <code>new --write</code>, <code>advise --fix</code>, <code>ratchet --accept</code>, <code>dict --declare</code>, <code>unread --cut --write</code> write · <code>docs/JASADCourse.md</code> is
+generated and its printed help is older than the tool.</p>
+<h3 id="status-o-the-builder-appends-here">STATUS — O (the builder appends here)<a class="headerlink" href="#status-o-the-builder-appends-here" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>O1 + O3 first cut: BUILT, bim-ootb PR #4269 (#4268), branch <code>feat/jasad-o1-names</code> <code>f1814792f</code>, 2026-12-22.</strong> <code>§BROKEN_W cases=5 same_lines=5/5
+  verdicts=5/5 unread_planted=Y real_field=BARE_METAL_PBR real_sites=3/3 comb_classes=8/8 comb_cut_clean=Y wrong_cut_caught=Y cli_path_narrows=Y
+  blind_compare_sees=0:Y verdict=PASS</code> · <code>§CI_LOCAL steps=28 ran=24 passed=24 failed=0 skipped=4 verdict=PASS</code> · <code>§MANIFEST_CHECK … verdict=PASS</code> ·
+  the ten Viewer files bumped (<code>scripts/bump.js --changed --write</code>). +504 / −186. A bug the docs agent found before the push: the flag was
+  <code>--why</code>, which the terminal command already treats as taking a value (<code>ratchet --accept … --why</code>), so a folder after it was dropped and the
+  comb would have run over the whole tree; renamed <code>--reasons</code>, with a planted case (<code>cli_path_narrows</code>). <strong>MERGED 2026-12-22 → main <code>f904b89cd</code></strong> (the CI run read whole: three jobs green, <code>§RATCHET_GATE … worse=0 verdict=PASS</code>). Re-run on main: the same <code>§BROKEN_W … verdict=PASS</code> · <code>§UNREAD fields=2097 set_never_read=316 of_those_read_by_a_test=94</code>.</li>
 </ul>
 <hr />
 <h2 id="owner-items-specced-so-that-a-yes-starts-the-work-nothing-is-built-before-the-answer">⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)<a class="headerlink" href="#owner-items-specced-so-that-a-yes-starts-the-work-nothing-is-built-before-the-answer" title="Permanent link">&para;</a></h2>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="JASAD Technical Guide — how the Code Dictionary is built and how sure each row is; every CF_ table and column, the writers contract, the ratchets, the where-used chain, the save engine, the limits, how to extend it, the SDK pack plan.">
+        <meta name="description" content="JASAD Technical Guide — how the Code Dictionary is built and how sure each row is; every CF_ table and column, the writers contract, the ratchets, the where-used chain, the save engine, the limits, how to extend it, what the SDK is.">
       
       
         <meta name="author" content="Redhuan D. Oon">
@@ -2117,6 +2117,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="7. The where-used chain">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-what-a-change-broke-and-what-may-be-cut" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 What a change broke, and what may be cut
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3638,6 +3655,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="7. The where-used chain">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-what-a-change-broke-and-what-may-be-cut" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 What a change broke, and what may be cut
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3775,7 +3809,7 @@ tools hold no knowledge of the code themselves: an answer is a row, or a named r
 </tbody>
 </table>
 <p><strong>One implementation per answer.</strong> Each verb's logic is one file that returns rows; the terminal and the add-on both call it. Everything here is
-developer-side: no app page loads any of it. (The one planned exception is the save engine of <a href="#8-the-dictionary-saves-engine">§8</a>, which is app code.)</p>
+developer-side: no app page loads any of it. (The one exception is the save engine of <a href="#8-the-dictionary-saves-engine">§8</a>, which is app code.)</p>
 <hr />
 <h2 id="2-the-tables">2. The tables<a class="headerlink" href="#2-the-tables" title="Permanent link">&para;</a></h2>
 <p><strong>The tables, and what their coded columns mean.</strong> <code>W</code> is not a switch you set: it is a VALUE of the column <code>Mode</code>, written by the generator
@@ -4397,7 +4431,7 @@ with ONE baseline file, <code>devtools/code-facts/ratchets.json</code>.</p>
 <tr>
 <td><code>code_dict_handles</code></td>
 <td>distinct database handle names that SQL is called through</td>
-<td>240, down</td>
+<td>245, down</td>
 </tr>
 <tr>
 <td><code>code_dict_calls_ambiguous</code></td>
@@ -4416,7 +4450,8 @@ with ONE baseline file, <code>devtools/code-facts/ratchets.json</code>.</p>
 </tr>
 </tbody>
 </table>
-<p>The others (start-up bytes, memory, file length, vendored copies …) are measured locally and do not stop a pull request. All of them on one page:
+<p>The others (start-up bytes, memory, file length, vendored copies, the hand-written row saves of the Viewer and the Modeller: 200, down …) are measured locally and
+do not stop a pull request. All of them on one page:
 <code>code-facts ratchet --scorecard</code> (<a href="../DeveloperGuide/#92-changes-that-break-speed-or-memory">Developer Guide §9.2</a>). What to do about a WORSE:
 <a href="../JASADDeveloperGuide/#54-when-the-gate-says-worse">JASAD Developer Guide §5.4</a>.</p>
 <hr />
@@ -4471,9 +4506,72 @@ with ONE baseline file, <code>devtools/code-facts/ratchets.json</code>.</p>
 <li><code>impact --changed</code> takes the functions whose lines differ from <code>origin/main</code> and joins their <code>proved by</code> rows. It runs nothing, and it refuses a
   dictionary older than the change.</li>
 </ul>
+<h3 id="71-what-a-change-broke-and-what-may-be-cut">7.1 What a change broke, and what may be cut<a class="headerlink" href="#71-what-a-change-broke-and-what-may-be-cut" title="Permanent link">&para;</a></h3>
+<p><em>Arrives with bim-ootb #4268: <code>devtools/code-facts/fields.js</code> (<code>broken</code>, <code>unread</code>), <code>devtools/code-facts/comb.js</code> (<code>unread --reasons</code>, <code>--cut</code>). How to use them:
+<a href="../JASADDeveloperGuide/#55-what-did-my-change-break">JASAD Developer Guide §5.5</a> and <a href="../JASADDeveloperGuide/#56-clean-a-field-nobody-reads">§5.6</a>. They ask the field index
+directly, so they need no built dictionary.</em></p>
+<ul>
+<li><strong>The sites file.</strong> The field index (<code>scripts/gen_app_surface.js</code>) can also write every place that sets or reads a field, with file, line and how sure it is
+  (<code>APP_SITES.json</code>, asked for with <code>APPSURF_SITES=1</code>, only into a private folder). Both commands read that file. There is no second parser.</li>
+<li><strong>The base index, once per commit.</strong> <code>broken</code> needs the same file for the base commit. It unpacks that commit's <code>.js</code>, <code>.mjs</code> and <code>.html</code> files with <code>git archive</code>,
+  indexes them, and keeps the result in <code>~/.cache/bim_code_facts/sites/</code>. The key is the commit and the generator's own text, so a changed generator builds it
+  again. The line says <code>base_index=built</code> or <code>kept</code>.</li>
+<li><strong>The own-write rule.</strong> The index lists the place of a write as a read too. That place is not counted as a reader; if it were, no field would ever be unread.</li>
+<li><strong>App or test.</strong> A file with <code>test</code>, <code>witness</code>, <code>probe</code>, <code>spike</code> or <code>poc</code> in its path is a test. A test that sets a field is not a writer, and one that reads it gives
+  <code>TESTS-ONLY</code>, not <code>BROKEN</code>.</li>
+<li><strong>The classes.</strong> <code>--reasons</code> checks in a fixed order and gives the first reason that holds:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>The field stays because</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>read by a test</code></td>
+<td>a test still reads it</td>
+</tr>
+<tr>
+<td><code>set in a page or a module file</code></td>
+<td>a write is not in a <code>.js</code> file</td>
+</tr>
+<tr>
+<td><code>fenced</code> · <code>skipped (--skip)</code></td>
+<td>the file is on the fences list, or you left it out</td>
+</tr>
+<tr>
+<td><code>a write the index does not tie exactly</code></td>
+<td>the write is not proved to be on the shared object</td>
+</tr>
+<tr>
+<td><code>named elsewhere in this repo</code> · <code>named in another repo</code></td>
+<td>the name stands somewhere else as <code>.name</code> or as a quoted word (<code>.md</code> and <code>.gen.json</code> files are not searched)</td>
+</tr>
+<tr>
+<td><code>the write is inside a larger expression</code> · <code>the write is the whole body of an if or a loop</code></td>
+<td>taking it out would change something else</td>
+</tr>
+<tr>
+<td><code>a function nobody calls</code> · <code>the value comes from a call</code></td>
+<td>the value is more than a plain one: a person decides</td>
+</tr>
+<tr>
+<td><code>CUT</code></td>
+<td>none of the above</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The fences file.</strong> <code>devtools/code-facts/fences.json</code> names the files the tool lists and never edits: <code>name</code>, <code>match</code> (a regular expression over the path) and
+  <code>why</code>. Two today: the film family and the 4D schedule files. A fence is lifted by its owner, by removing its line in a reviewed pull request.</li>
+<li><strong>The cut.</strong> Whole statements are removed and the file is parsed again; one that no longer parses is left as it was and counted as <code>refused</code>.</li>
+</ul>
+<p>The witness is <code>devtools/code-facts/tests/witness_broken.js</code> (W-BROKEN).</p>
 <hr />
 <h2 id="8-the-dictionary-saves-engine">8. The dictionary save's engine<a class="headerlink" href="#8-the-dictionary-saves-engine" title="Permanent link">&para;</a></h2>
-<p><strong>State, 2026-12-22: merged and live (bim-ootb pull request #4262); a pilot on one table.</strong> How to call it:
+<p><strong>State, 2026-12-22: merged (bim-ootb pull requests #4262 and #4267); a pilot on five Viewer tables.</strong> How to call it:
 <a href="../JASADDeveloperGuide/#6-saving-through-the-dictionary-a-pilot">JASAD Developer Guide §6</a>.</p>
 <p><strong>Why.</strong> Hand-written save statements, tests left out, measured 2026-12-22:</p>
 <table>
@@ -4507,7 +4605,7 @@ with ONE baseline file, <code>devtools/code-facts/ratchets.json</code>.</p>
 </tbody>
 </table>
 <p>The apps also hold 4,195 read statements. Reads are free-form and are not in the dictionary save's scope.</p>
-<p><strong>The design: one text builder, used twice.</strong> <code>sqlOf(verb, table, columns)</code> returns the SQL text. The app calls it to run a save; the generator calls it to read one.
+<p><strong>The design: one text builder, used twice.</strong> <code>sqlOf(verb, table, columns, where)</code> returns the SQL text (<code>where</code>: the condition's columns, for an update only). The app calls it to run a save; the generator calls it to read one.
 So, for a literal row, the dictionary judges exactly the statement the app will run.</p>
 <table>
 <thead>
@@ -4566,11 +4664,13 @@ So, for a literal row, the dictionary judges exactly the statement the app will 
 </tr>
 </tbody>
 </table>
-<p><strong>How it was proved.</strong> The six old statements and the six new calls were run side by side on fresh databases and gave the same rows; each value still goes to the same
-column; the dictionary still names the writer; and planted mistakes were caught. The witness's own line, on the branch:</p>
-<div class="highlight"><pre><span></span><code>§DICT_SAVE_W verbs=4 shapes=5 sites=6 steps=10 same_rows=6/6 site_binding_same=6/6 text_same=6/6 frozen_same_as_before=6/6 hand_writes_left=0 dict_exact=6/6 writer_kept=Y contract=PASS(undeclared=0) page_loads_engine=Y engine_bytes=3721 planted=4/4 red=4/4 verdict=PASS
+<p><strong>How it was proved.</strong> Each old statement was kept before it moved (<code>common/tests/dict_save_sites.json</code>), then the old statement and the new call were run side by side on
+fresh databases: the same rows, and each value still goes to the same column. The dictionary reads each call as <code>EXACT</code>, and planted mistakes were caught. The witness's own
+line (W-DICT-SAVE), as pull request #4267 records it:</p>
+<div class="highlight"><pre><span></span><code>§DICT_SAVE_W sites=12 files=3 tables=5 moved_proved=12/12 same_rows=12/12 binding_same=12/12 text_same=12/12 dict_exact=12/12 steps=54 calls_with_row=12/12 calls_in_dictionary=12/12 frozen_same_as_commit=12/12 hand_writes_left=0 contract=PASS(undeclared=0 lost=0) page_loads_engine=Y fixtures=5/5 verbs_proved=6/6 engine_bytes=5134 planted=8/8 red=7/7 verdict=PASS
 </code></pre></div>
-<p><strong>What it is not.</strong> It is a pilot on one table. It has no update verb, and it is not joined to the ERP, which has its own save path with ids, stamps and a journal
+<p><strong>What it is not.</strong> It is a pilot on five tables, not the way every save works. No moved save uses <code>update</code> or <code>insertIgnore</code> yet: those two are proved on fixtures only. It is
+not joined to the ERP, which has its own save path with ids, stamps and a journal
 (<code>erp/ws_kernel.js</code>).</p>
 <hr />
 <h2 id="9-honest-limits">9. Honest limits<a class="headerlink" href="#9-honest-limits" title="Permanent link">&para;</a></h2>
@@ -4680,7 +4780,7 @@ have been small (about 2 MB; 5.5 MB with the course book), but everything in it 
 </tr>
 </tbody>
 </table>
-<p><strong>Not a download:</strong> the built dictionary (59.8 MB, 14.2 MB gzipped). It is built from a copy of the repository in about 30 seconds.</p>
+<p><strong>Not a download:</strong> the built dictionary (<a href="../JASADDeveloperGuide/#8-download">JASAD Developer Guide §8</a> says why).</p>
 <p><strong>What is still to do:</strong></p>
 <table>
 <thead>
@@ -4699,7 +4799,7 @@ have been small (about 2 MB; 5.5 MB with the course book), but everything in it 
 <tr>
 <td>2</td>
 <td>each release carries a short JASAD section that links to the parts above and says why JASAD exists</td>
-<td>waits for the author's read of that text</td>
+<td>merged (<code>JASAD.md</code>, bim-ootb pull request #4264): it starts with the next release</td>
 </tr>
 <tr>
 <td>not planned yet</td>

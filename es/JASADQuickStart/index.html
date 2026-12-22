@@ -3932,7 +3932,7 @@ with a log line · select, then say "this" · rules live in CLAUDE.md · rewind,
 <tr>
 <td>30</td>
 <td><code>cf help</code></td>
-<td>four headings, <em>Ask the code / Ship safely / Look at data / This session</em>, about 19 verbs under them</td>
+<td>four headings, <em>Ask the code / Ship safely / Look at data / This session</em>, about 25 verbs under them</td>
 <td>an old checkout: <code>git pull</code>, then again</td>
 </tr>
 <tr>
@@ -4015,7 +4015,7 @@ with a log line · select, then say "this" · rules live in CLAUDE.md · rewind,
 </tr>
 </tbody>
 </table>
-<!-- check step=30: cf help => lines(/^  [a-z]+ /)~19 has(/^Ask the code$/) has(/^Ship safely$/) has(/^Look at data$/) has(/^This session$/) -->
+<!-- check step=30: cf help => lines(/^  [a-z]+ /)~25 has(/^Ask the code$/) has(/^Ship safely$/) has(/^Look at data$/) has(/^This session$/) -->
 <!-- check step=31: cf dict => has(/^§CODE_DICT app=viewer\+modeller\+erp .*same_as_sqlite=(\d+)\/\1 /) has(/^§CODE_DICT_OUT file=/) -->
 <!-- check step=32: cf q @ => lines(/^  @/)~19 -->
 <!-- check step=33: cf q @writers element_transforms => rows~26 -->
@@ -4028,8 +4028,8 @@ with a log line · select, then say "this" · rules live in CLAUDE.md · rewind,
 <!-- check step=42: vscode -->
 <!-- check step=43: vscode -->
 
-<p><strong>What these tools do not do yet:</strong> Run &amp; Ship does not commit, open a PR, merge or deploy; "Fetch back" is the only button that uses the
-network. Newer verbs (<code>cf impact</code>, <code>cf ratchet</code>, <code>cf new</code>) are in the <a href="../JASADDeveloperGuide/">JASAD Developer Guide</a>, §2 and §5.</p>
+<p><strong>What these tools do not do yet:</strong> Run &amp; Ship does not commit, open a PR or merge. It deploys only when you press "Deploy main now"; that button and
+"Fetch back" are the only two that use the network. Newer verbs (<code>cf impact</code>, <code>cf ratchet</code>, <code>cf new</code>) are in the <a href="../JASADDeveloperGuide/">JASAD Developer Guide</a>, §2 and §5.</p>
 
 
 
