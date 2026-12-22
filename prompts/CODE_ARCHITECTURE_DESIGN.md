@@ -42,24 +42,27 @@ without AI"* · *"JASAD = JS in AD"*. Its strengths, in his words: the tooling, 
 screencasts. Honest wording: it is our JavaScript described in an Application Dictionary (a dictionary + a checker + a query language), not a new
 language; it becomes a compiler the day a declaration generates the access code (roadmap ⛔ G2, his decision).
 
-**STATE, 2026-12-22 (twenty-first session).** Parts A, B done. Part F (**Code Facts**: the VS Code add-on + terminal command) and Part G (the
+**STATE, 2026-12-22 (twenty-first session, closed).** Parts A, B done. Part F (**Code Facts**: the VS Code add-on + terminal command) and Part G (the
 **Code Dictionary**) built through G14. The guides are three pages: `docs/DeveloperGuide.md` (the codebase), `docs/JASADDeveloperGuide.md` (use
 the tools), `docs/JASADTechnicalGuide.md` (how they work). Films: CH 0 films 1 to 10, the eight-episode tutorial (`prompts/FILM_IMMERSIVE_SOFTWARE.md`).
 Every READY item of the roadmap's letters A to L is ✅ (the roadmap's TRIAGE table says which PR).
-- **DICTIONARY SAVE:** G2a + **G2b B1 merged and live** (bim-ootb #4262, #4267 → main `fb5a95bf5`): `common/dict_save.js`, six verbs + `prepare`,
-  12 Viewer saves through it, W-DICT-SAVE 12/12. 200 hand-written row saves left (the ratchet `hand_written_row_saves` reports, gates in B3).
-- **NAMES AND THE COMB (roadmap letter O, owner 2026-12-22):** `code-facts broken` (what did my change break, as an editor lists compile errors)
-  and `code-facts unread` (fields set for nobody; `--reasons`, `--cut --write`) built, W-BROKEN PASS; a first cut of 18 never-read fields
-  (334 → 316). Merged: bim-ootb #4269 → main `f904b89cd`. The guides for it + a checker of the guides' cross-references (`scripts/code_arch/doc_xref.js`): BIMCompiler #2104, live.
+- **DICTIONARY SAVE:** G2a, **G2b B1 and B2 merged** (bim-ootb #4262, #4267, #4276): `common/dict_save.js`, six verbs + `prepare`, 35 Viewer
+  saves through it, W-DICT-SAVE 35/35 (run by hand, not in CI yet). 177 hand-written row saves left (the ratchet reports, gates in B3).
+- **NAMES AND THE COMB (roadmap letter O):** `code-facts broken` (what did my change break, as an editor lists compile errors), `code-facts unread`
+  (`--reasons`, `--cut --write`), a first cut of 18 never-read fields (334 → 316), and **the VS Code button** (*Code Facts: What did my change
+  break?* → the Problems list). bim-ootb #4269, #4275. W-BROKEN PASS at two levels (the lib; the registered command through the stub).
+- **THE DOCUMENTATION (letter P):** the guides and the whole site checked by `scripts/code_arch/doc_xref.js` (0 broken links), a second pass on
+  the four developer pages; BIMCompiler #2104, #2108, published.
 - **SDK (letter M):** no separate zip; the repository + the add-on file + the guides linked from each release (`JASAD.md`, bim-ootb #4264).
 
 **▶ NEXT SESSION, in order** (each is a build spec in `prompts/JASAD_ROADMAP.md`; read that letter's STATUS first):
-1. **Nothing is waiting:** the guides are merged and PUBLISHED (BIMCompiler #2104, #2105; fetched back 2026-12-22: the live JASAD Developer
-   Guide has §5.5 "What did my change break" and §5.6 "Clean a field nobody reads"). Start at 2.
-2. **O4 the VS Code button** "What did my change break?" (rows into the Problems list) · **O5** the `// KEEP: <why>` mark · **O1b** the two ratchets.
-3. **O3 next cuts:** the 25 functions nobody calls (a person reads each) · the 127 "named elsewhere" tied by the parse · the 9 functions defined twice.
-4. **G2b B2** (50 saves on 12 several-writer tables: measured, its decisions written under STATUS — G2b; one Opus builder), then **B3** the Modeller.
-5. **M2** the fresh-copy check with **N1** (witnesses through `witness_kit/paths.js`) as its denominator; then **N0, N3, N4** (small).
+1. **For the owner, first:** (a) the B2 builder left three test projects on the local iDempiere pilot (STATUS — G2b, "The builder's mistake"):
+   keep or remove? (b) letter P's three OPEN items, each with its lane. (c) install the button: `node devtools/vscode/pack.js --install`.
+2. **B2b** (small): a "new save" row in the freeze script, W-DICT-SAVE into CI, the engine declared in `modules.json` for the three files that
+   take it from the page. Then **B3** the Modeller (it also frees the 20 saves that stayed because the Modeller loads their files).
+3. **O5** the `// KEEP: <why>` mark · **O1b** the two ratchets · **O3 next cuts:** the 25 functions nobody calls (a person reads each), the 127
+   "named elsewhere" tied by the parse, the 9 functions defined twice · the button's third level (the real editor) · W-CODEFACTS-ACTIVATE's four stale checks.
+4. **M2** the fresh-copy check with **N1** (witnesses through `witness_kit/paths.js`) as its denominator; then **N0, N3, N4** (small).
 **Open with the owner:** none new. Standing: G1, G4, G5, J4 L1, K3 (roadmap ⛔ list) · N2 (phantom fields: offered as his own first job with the tools).
 - **Docs deploy trap (2026-12-22):** the folder puppeteer keeps its Chrome in (`~/.cache/puppeteer`) was gone, so `scripts/safe_gh_deploy.sh` stopped
   at its PDF check (`§PRINT_VERDICT INCONCLUSIVE … Could not find Chrome`), before the guard, nothing published. Worked with the browser Playwright
@@ -88,6 +91,8 @@ in two viewer files (4D lane) · Ninja staging shows key / UU / Created* / Updat
   `devtools/vscode/code-facts/tests/witness_codefacts_{isolation,lens,appdef,core_pure}.js`, `node scripts/gen_app_surface.js` when a
   viewer / modeller / erp line moved.
 - FOSS flow: tracker issue first, PR `Fixes #N`. The dev tools are a community FOSS project (owner 2026-12-19): no machine paths in public text.
+- **A builder's brief names what it may NOT run: no browser, no GPU, and no witness that writes to the iDempiere pilot** (2026-12-22: a builder
+  left three test projects on the oracle while taking a "before" reading).
 - Workers on Sonnet; one Opus builder per task group; a code-design problem may go to one well-scoped Fable agent. One heavy job at a time under
   `nice -n 19 ionice -c3`. Headless-browser runs allowed for this lane, one at a time, never beside a bake or GPU work.
 - "ERP" = the Kernel ERP JavaScript in `erp/`; legacy iDempiere Java is a read-only oracle (cite file:line, never copy).

@@ -42,12 +42,13 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | L1 | `CF_DataName` + `q @pset-flow <name>`: follow a property-set NAME (found on the .rvt stand-in bug) | 1 Read | ✅ bim-ootb #4260 | nothing |
 | ⛔ G1 | The commit gate RUNS the impact's witnesses | 2 Trust | OWNER | "May the bump gate run the witnesses of files that read what a changed file writes, within the 10-minute budget?" |
 | G2a | The dictionary save: ONE generic save function (`common/dict_save.js`), pilot on `saved_sections` | 3 Write | ✅ bim-ootb #4262, live (owner's "Yes" 2026-12-22; W-DICT-SAVE PASS) | nothing |
-| G2b | Widen the dictionary save: every ROW save of the Viewer (open files), then the Modeller; two more verbs + a prepared form | 3 Write | B1 ✅ #4267 live · B2 measured, not dispatched · READY (owner 2026-12-22: "As SDK it's ok to be truly comprehensive right?"), one Opus builder, batches B1 to B3 | G2a (merged) |
+| G2b | Widen the dictionary save: every ROW save of the Viewer (open files), then the Modeller; two more verbs + a prepared form | 3 Write | B1 ✅ #4267 live · B2 ✅ #4276 (23 moved, 177 left) · next B2b, then B3 · READY (owner 2026-12-22: "As SDK it's ok to be truly comprehensive right?"), one Opus builder, batches B1 to B3 | G2a (merged) |
 | M | The JASAD SDK = the repository itself + the add-on file + the guides, LINKED from each release; no separate zip (owner 2026-12-22) | 5 Community | M2 READY (a fresh copy + one command gives working tools) · ⛔ M3 the release's JASAD section: the owner reads the README text first | the owner's read of the draft |
 | N0 N1 N3 N4 | The debt list of an outside review, fact-checked: guide numbers from the tools · witnesses through `paths.js` (609 hard-code a home path) · no fifth duplicate global · long functions counted by one rule | 2 Trust | READY (owner 2026-12-22), after G2b B1; N1 rides M2 | nothing |
 | N2 | Phantom fields down (136): the owner's own first job with the tools, one field per commit | 3 Write | READY, not for a builder first | the owner's time |
 | N5 | The 506 old copies under `build/scriptor/*/_kw_old/` in BIMCompiler: DELETED | 2 Trust | ✅ 2026-12-22 (owner: "Ok proceed delete stale") | "Delete them (after a check that no script reads them)? `deploy/live/` stays." |
-| O | NAMES and the comb: `code-facts broken` (what did my change break, as an editor lists compile errors) · `code-facts unread` (fields set for nobody) · a naming standard for NEW names | 1 Read / 3 Write | O1 ✅ O3 first cut ✅ (18 fields) · O2 guides drafted · **next: O4 the VS Code button, O5 the KEEP mark, O1b the ratchets, the next cuts** | nothing |
+| O | NAMES and the comb: `code-facts broken` (what did my change break, as an editor lists compile errors) · `code-facts unread` (fields set for nobody) · a naming standard for NEW names | 1 Read / 3 Write | O1 ✅ O3 first cut ✅ (18 fields) · O2 guides drafted · O4 the VS Code button ✅ · **next: O5 the KEEP mark, O1b the ratchets, the next cuts** | nothing |
+| P | The online documentation reviewed by a script and a reader: a site-wide link checker, a second pass on the four developer pages | 5 Community | ✅ BIMCompiler #2108, published · 3 items OPEN (ZIP without a service worker, the Modeller hover index, pictures on the language sites) | their owners |
 | ⛔ G3 | The add-on as a released install file | 5 Community | ✅ #4249 (WAITING for the next release to carry the file) | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
 | ⛔ G4 | One loader for the viewer / modeller in place of the bookmarks | 4 One door | OWNER | changes shipped plugin files; "Do it now, or after the windows (D1) are in use?" |
 | ⛔ G5 | Tutorial languages | 5 Community | OWNER | "Which languages after English?" |
@@ -1056,6 +1057,29 @@ statements go through `db.prepare(…)` and a loop (the import writes thousands 
 6. **Loading.** The Modeller loads `common/dict_save.js` as the Viewer does (one `modeller/modules.json` row) in B3, not before.
 
 ### STATUS — G2b (the builder appends here)
+- **B2 ✅ MERGED (2026-12-22; bim-ootb #4274, PR #4276 → main `5efbc5705`; one Opus builder, checked by the lead).** Measured 51, not 50
+  (`schedules` has 2). **Moved 23:** `elements_meta` 9 of 10 · `element_transforms` 5 of 6 · `kernel_ops` 2 · `c_project` 2 of 6 · one each of
+  `c_projectphase` `c_projectline` `c_order` `c_orderline` `component_geometries`. The first real uses of `update` and `insertIgnore`.
+  `§DICT_SAVE_W sites=35 files=12 tables=14 moved_proved=35/35 same_rows=35/35 binding_same=35/35 text_same=35/35 dict_exact=35/35 … stays=28
+  stays_in_tree=28 contract=PASS(undeclared=0 lost=0) … planted=9/9 red=7/7 verdict=PASS` · `§BROKEN … lost_writer=0 … verdict=CLEAN` ·
+  `§CI_LOCAL steps=28 ran=24 passed=24 failed=0 verdict=PASS`. Ratchet `hand_written_row_saves` 200 → **177** (`gate` still false).
+  **Stay, 28:** 20 in `viewer/proj_fold.js`, `proj_order_state.js`, `vo_fold.js`: **the Modeller loads those files too and has no engine before
+  B3** (a good catch: moving them would have broken its Project Order) · 1 with no schema (`viewer/find_erp_push.js:496` writes a column added at
+  run time) · 7 left out for their lanes (`streaming` 3, `whatif` 2, `schedule_inject` 1, `foreign_schedule` 1). The freeze script gained
+  `--stays "<reason>"`: the unmoved saves are rows too.
+  **The lead's check, X of N:** each of the 12 files that now calls the engine against every page that loads it: in `viewer/viewer.html` the
+  engine's tag (line 1088) comes before `blue_fold.js` (1135) and `vertex_weld.js` (1157), `find_erp_push.js` is lazy; the root `index.html`
+  loads `vertex_weld.js` WITHOUT the engine and never calls `weldDb` (its two callers: `viewer/scene.js`, `scripts/weld_db.js`);
+  `modeller/modeller.html` loads its OWN `routewalker.js`. **W-DICT-SAVE is NOT in CI:** the builder had listed it in `tests/ci_fast_tier.json`;
+  the lead took it out, because it fails on any engine call with no frozen row and a developer writing a brand-new save has no old statement to
+  freeze. **B2b (small, before B3):** a "new save" row in the freeze script, then the witness into CI · the three files that take the engine
+  from the page declare it in `<app>/modules.json` (`uses`), so the order check sees it.
+  **⚠ The builder's mistake, for the owner:** for a "before" reading it ran `capex/tests/witness_viewer_push_legacy.js` and
+  `viewer/tests/witness_legacy_project_note.js`, which WRITE to the local iDempiere pilot (`:8088`). Left there: `C_Project` 1000033, 1000034,
+  1000035 (the last probably incomplete), with their phases, tasks and lines. Nothing was deleted (those witnesses never clean up; removing rows
+  from the oracle is the owner's call). Neither run is evidence. **Every later brief names the pilot beside the browser: no witness that writes to it.**
+  **Found, other lanes':** `witness_find_cents` 1095648.02 against 1054482.08 · `witness_zoom_linkback_node` a SyntaxError · `test_doc_canvas`,
+  `test_grid_modules`, `test_bom_phases` name files that no longer exist · `test_s268_recompose` needs `better-sqlite3` (all fail the same before and after).
 - **B1 ✅ MERGED AND LIVE (2026-12-22, twenty-first session; bim-ootb #4267 → main `fb5a95bf5`).** The lead's list below, done: (1) the ratchet
   `hand_written_row_saves` is `gate: false` until B3; (2) the `cinema_path` / `scene_state` / `light_field_cache` sites read against their own
   `CREATE` (29, 12 and 7 columns, same order; each table is dropped and rebuilt, or created with that one shape); only `viewer/viewer.html` loads
@@ -1334,7 +1358,7 @@ The 18: `city.js` 4 · `cpe_resource_panel.js` 5 · `road_standards.js` 2 · one
 "named elsewhere": most are a same-named member of ANOTHER object, so the text rule is too wide; tie them by the parse · (c) the 94 a test reads:
 the test is the reader, decide per test · (d) the 9 functions defined twice, each with its owning lane told first · (e) the 20 fenced: listed only.
 
-### O4 — the button (READY; the owner's "good button to push in VSC after a long holiday")
+### O4 ✅ — the button (the owner's "good button to push in VSC after a long holiday"; see STATUS)
 The add-on command **Code Facts: What did my change break?** runs `fields.js broken` against `origin/main` (or HEAD) and puts each row in the
 editor's Problems list at its line (collection `code-facts-broken`: error for app code, warning for a test), with the `§BROKEN` line in the status
 bar; a second command lists `unread` for the open file. Proof in the lane's three levels: the lib (W-BROKEN, done) → the registered command
@@ -1351,12 +1375,50 @@ except bump" while `new --write`, `advise --fix`, `ratchet --accept`, `dict --de
 generated and its printed help is older than the tool.
 
 ### STATUS — O (the builder appends here)
+- **O4 ✅ the VS Code button, MERGED 2026-12-22 (bim-ootb #4272, PR #4275 → main `43fa3cb7c`).** Commands **Code Facts: What did my change
+  break?** (rows into the Problems list: error for app code, warning for a test; empty once put back; setting `codeFacts.brokenBase`) and **Code
+  Facts: Fields this file sets that no app code reads** (hints). `broken` / `unread` gained `--json`. `§BROKEN_W … cli_path_narrows=Y
+  addon_problems=2/2 addon_cleared=Y addon_unread_hints=1 … verdict=PASS` · `§VSC_OPERATIONAL entry_points=44 … gaps=0 red=5/5 verdict=PASS` ·
+  declared commands 25 = registered 25. **Not proven:** the third level, the real editor. **To use:** `node devtools/vscode/pack.js --install`,
+  then *Developer: Reload Window*. **W-CODEFACTS-ACTIVATE** (not a CI check) threw on main; it runs again (its stub document has a uri; its
+  command check reads the add-on's declared list), and four of its checks still fail as before: a quick-fix count, `reg.saves === 5`, the Ship
+  check (`stopped_at=syntax`), the unstamped-log red control: one small job, not done.
 - **O1 + O3 first cut: BUILT, bim-ootb PR #4269 (#4268), branch `feat/jasad-o1-names` `f1814792f`, 2026-12-22.** `§BROKEN_W cases=5 same_lines=5/5
   verdicts=5/5 unread_planted=Y real_field=BARE_METAL_PBR real_sites=3/3 comb_classes=8/8 comb_cut_clean=Y wrong_cut_caught=Y cli_path_narrows=Y
   blind_compare_sees=0:Y verdict=PASS` · `§CI_LOCAL steps=28 ran=24 passed=24 failed=0 skipped=4 verdict=PASS` · `§MANIFEST_CHECK … verdict=PASS` ·
   the ten Viewer files bumped (`scripts/bump.js --changed --write`). +504 / −186. A bug the docs agent found before the push: the flag was
   `--why`, which the terminal command already treats as taking a value (`ratchet --accept … --why`), so a folder after it was dropped and the
   comb would have run over the whole tree; renamed `--reasons`, with a planted case (`cli_path_narrows`). **MERGED 2026-12-22 → main `f904b89cd`** (the CI run read whole: three jobs green, `§RATCHET_GATE … worse=0 verdict=PASS`). Re-run on main: the same `§BROKEN_W … verdict=PASS` · `§UNREAD fields=2097 set_never_read=316 of_those_read_by_a_test=94`.
+
+---
+
+## P — THE ONLINE DOCUMENTATION, REVIEWED   (owner 2026-12-22: *"Let the documentation agent follow thru to full online documentation, may need review or take note if anything stale of left dangling but important"* · *"Then it should make 2nd pass to make them more readable and accurate"*)
+
+**Done by one Opus agent, BIMCompiler #2108 → master `2ac87e6b4`, published.** A checker for the whole site, `scripts/code_arch/doc_xref.js`
+(pages from `mkdocs.yml`'s nav + every `docs/*.md`): before `§DOC_SITE_W pages=123 in_nav=106 orphan=17 orphan_on_purpose=8 links=1387
+links_ok=1378 images=500 images_ok=494 broken=15 verdict=FAIL`, after `… links=1389 links_ok=1389 images=500 images_ok=500 broken=0 verdict=PASS` ·
+`§DOC_SITE_RED planted=4 caught=4` · the guides `§DOC_XREF_W … broken=0 verdict=PASS` · `§QUICKSTART_W steps=15 run=12 matched=12 … verdict=PASS`.
+The second pass (its own commit) on the four developer pages: about 76 statements corrected against their sources, long paragraphs made into
+tables and steps, every command, tag and number kept (the split witness now proves that: `rewritten_facts=104 facts_gone=0`).
+
+**The four things that matter (the first is fixed in the pages; the rest are OPEN):**
+1. **Fixed:** six pages still told a developer to raise `CACHE_VERSION` in `sw.js` by hand; since bim-ootb #4243 the worker is written at deploy.
+2. **OPEN, an app decision:** a self-hosted ZIP now has no service worker (same cause). The offline guide names the command that writes them;
+   whether the DIY installer should do it by itself is not decided.
+3. **OPEN, a code fix (Modeller lane):** the Modeller hover index does not build on main: `§DXF_HOVER_INDEX REFUSED a key at more than one
+   line: dxf2bim_import:stair` (`modeller/dxf2bim_import.js:789` and `:803`).
+4. **OPEN, the build hook:** pictures are missing on all 7 language sites: 6 English pages carry raw HTML paths that give a 404 under every
+   `/<lang>/` (137 paths; the course page has 121). Only `hooks/i18n_pages.py` can mend it.
+
+**Noted, not edited (each needs its owner or its lane; the full table is in the PR's body):** 4 published pages no page names
+(`AbuDhabiResearchOpenings.html`, `grislab_proof_run.html`, `tm_competitive_brief.html`, `NinjaExcelReport_UserManual_designer_section.md`) ·
+`WhatsNew` stops at 2026-12-06 (release v1.99.4 is 2026-12-21) · the landing page's map has no row for the PDF page, `/xls`, the NL page, BIM Tools
+or the JASAD guides (any edit marks 6 translations out of date) · `CLAUDE.md` points to `docs/ERP.md`, the file is `docs/internal/ERP.md` ·
+`OdooMigration` §7 says "Planned" where `MigrationGuide` says tested · `ERPUserGuide` §7 / §12 "5 of 476 handlers" (65 files in
+`erp/processes/` today) · the course: exercise 3.5 teaches a failure that now passes, Appendix B prints an older help (regenerate:
+`node scripts/jasad_course/gen_course.js --root <checkout> --write`, it also rewrites rows and pictures) · "29 functions over 400 lines" has no
+recorded counting rule (N4) · the tool's help and README still say "read-only except bump".
+**Not read end to end:** the pages beyond the four developer pages and the nav's top level (searched for "planned / not yet / TODO" only).
 
 ---
 
