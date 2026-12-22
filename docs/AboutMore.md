@@ -6,7 +6,7 @@
 
 **BIM OOTB — Frictionless BIM. Two DBs. One browser. Zero install.**
 
-Release 1.84.0 (31 October 2026)
+Release 1.99.4 (21 December 2026)
 Creator: Redhuan D. Oon <red1org@gmail.com>
 Tickets: github.com/red1oon/bim-ootb/issues
 License: MIT
@@ -30,7 +30,7 @@ Compare typical web BIM viewers at 100K–500K+ lines with Node backends and hea
 
 | Library | Version | License | What it does |
 |---------|---------|---------|--------------|
-| [Three.js](https://threejs.org/) | r184 | MIT | WebGL/WebGPU 3D rendering. [Release notes](https://github.com/mrdoob/three.js/releases). Upgraded from r160→r184 (24 releases, Dec 2023→Apr 2025). WebGPU-ready architecture with WebGL fallback — see [Three.js WebGPU guide](https://threejs.org/docs/#manual/en/introduction/Installation). |
+| [Three.js](https://threejs.org/) | r186 | MIT | WebGL/WebGPU 3D rendering. [Release notes](https://github.com/mrdoob/three.js/releases). Upgraded from r160 (Dec 2023). WebGPU-ready architecture with WebGL fallback — see [Three.js WebGPU guide](https://threejs.org/docs/#manual/en/introduction/Installation). |
 | [sql.js](https://github.com/sql-js/sql.js) | 1.10.3 | MIT | WASM SQLite in browser |
 | [web-ifc](https://github.com/ThatOpenCompany/engine_web-ifc) | 0.0.77 | MPL-2.0 | IFC2x3 + IFC4 parsing/tessellation |
 | [SheetJS](https://github.com/SheetJS/sheetjs) | 0.20.3 | Apache-2.0 | Excel export |

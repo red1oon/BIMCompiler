@@ -76,7 +76,7 @@ Dibangun di atas konvensi ERP [iDempiere](https://idempiere.org/) dan [SQLite](h
 ## Gagasan utama
 
 <figure style="float: right; margin: -8px 0 8px 20px; max-width: 280px; text-align: center;">
-  <img src="assets/images/GeneralTall.png" alt="Gedung bertingkat yang dikompilasi dari BOM — 6 disiplin dengan kode warna" width="280">
+  <img src="../assets/images/GeneralTall.png" alt="Gedung bertingkat yang dikompilasi dari BOM — 6 disiplin dengan kode warna" width="280">
   <figcaption style="font-size: 0.75em; color: #666; margin-top: 4px;">Dikompilasi dari BOM. Warna = disiplin (STR, ARC, ELEC, FP, ACMV, SP).</figcaption>
 </figure>
 

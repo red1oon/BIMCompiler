@@ -20,8 +20,8 @@ JavaScript app, several things will look broken when they are not. Ten things to
 | 3 | **One shared object, two spellings.** Viewer modules are `function setupX(A) { A.camera = … }`; other code reads the same object as `APP.camera`. | Every module gets the app object handed in, no registry. | `grep "APP.camera ="` finds nothing. Look it up in `internal/APP_SURFACE.md` (bim-ootb): 1,676 fields, each with the `file:line` that defines it. |
 | 4 | **Most files end with a UMD tail**: `if (typeof module …) module.exports = X`. | The same file runs in the browser *and* in Node, so witnesses can test it without a browser. | Do not remove the tail. Your editor sees these files as modules, so "go to definition" needs the generated `types/globals.gen.d.ts` (§4). |
 | 5 | **The database is SQLite running inside the browser tab** (sql.js, WebAssembly). There is no server. | Local-first: the user's data lives with the user. | Reading and writing data is SQL against a file in memory. "The backend" is a `.db` file. |
-| 6 | **A service worker caches files for offline use.** Precached files are served cache-first. | Air-gapped use. | **After you edit a precached file, the browser keeps serving the old one** until its `?v=` code and the worker's `CACHE_VERSION` change. Run `node scripts/bump.js <file> --write` (§5.1). |
-| 7 | **Some parts load only when first used** (the viewer's Find/navigate parts, from a list in `viewer/main.js`). They are not precached, on purpose. | Fast start: no bytes spent on features you have not opened. | Keep it that way. Never add a lazy module to the precache list to "fix" a warning. `bump.js` handles lazy lists for you. **Modeller:** a new feature module is lazy unless the page open (or every building Open) needs it, proved by a run; copy `Bonsai.ifc.lib()` / `viewer_db_export.js` `loadCore`, and keep it in `modeller/sw.js` while "one visit = offline" stands (`prompts/BROWSER_BOOT_WEIGHT.md` move 4, W-BOOT-WEIGHT). |
+| 6 | **A service worker caches files for offline use.** Precached files are served cache-first. | Air-gapped use. | **After you edit a precached file, the browser keeps serving the old one** until its `?v=` code and the worker's `CACHE_VERSION` change. Run `node scripts/bump.js <file> --write` for the code; the version is worked out from the files when the worker is written (§5.1). |
+| 7 | **Some parts load only when first used** (the viewer's Find/navigate parts, from a list in `viewer/main.js`). They are not precached, on purpose. | Fast start: no bytes spent on features you have not opened. | Keep it that way. Never add a lazy module to the precache list to "fix" a warning. `bump.js` handles lazy lists for you. **Modeller:** a new feature module is lazy unless the page open (or every building Open) needs it, proved by a run; copy `Bonsai.ifc.lib()` / `viewer_db_export.js` `loadCore`, and keep it in the Modeller's precache list (`modeller/modules.json`) while "one visit = offline" stands (`prompts/BROWSER_BOOT_WEIGHT.md` move 4, W-BOOT-WEIGHT). |
 | 8 | **Proof is a log line, not a screenshot.** Code prints `§TAG` lines (`console.log('§CLASH_FILM …')`); about 9,300 distinct tags. | A value you can read back is evidence; a picture is not. | When you claim something works, show the `§` line that proves it. Exit code 0 is not evidence. Read the log. |
 | 9 | **Tests are called witnesses**, and each one names the issue it proves or disproves. About 1,350 witness files. | A test that passes without telling you whether the problem is solved is not a test. | A witness must be able to say FAIL and INCONCLUSIVE (nothing was judged), not only PASS. Start new ones from `witness_kit/contract.js`. |
 | 10 | **Data changes ship as SQL, not as database files.** | A small text patch is reviewable and reaches a live user without a binary ever moving. | Never commit a `.db`. Write a patch (`migration/*.sql`, or `<app>/patches/*.sql`) **and** make sure the app's loader applies it on load (§5.3). |
@@ -304,7 +304,9 @@ node scripts/dev.js [--install] [--port N] [--no-code] [--dry-run]
 | Step | Does |
 |---|---|
 | D1 | runs `scripts/setup.js` (dependencies, tools, Code Facts) |
+| D1b | writes the three service workers, `<app>/sw.js`, which are not in git (§5.1) |
 | D2 | writes the hover indexes of THIS tree (`devtools/hover/erp_index.json`, `trace_index.json`: they hold your folder path, so they are git-ignored) |
+| D2b | builds the Code Dictionary when it is missing or stale ([JASAD Developer Guide §4](JASADDeveloperGuide.md#4-the-code-dictionary-the-code-as-tables-asked-with-query)) |
 | D3 | a server for this tree on the port (default 8000): started in the background when the port is free, left alone when it already serves this tree, and **named, not taken over** when it serves another tree |
 | D4 | `code <folder>/bim.code-workspace`: focuses the VS Code window that holds it, otherwise opens one, **starting VS Code when it is not running** |
 | D5 | prints the three page URLs |
@@ -316,7 +318,7 @@ node scripts/dev.js [--install] [--port N] [--no-code] [--dry-run]
 | `--no-code` | do not touch VS Code |
 | `--dry-run` | print every step, change nothing |
 
-It prints one `§DEV_*` line per step and ends with `§DEV steps=5 gaps=0 verdict=PASS`; a problem is a `§DEV_GAP` line with the fix. From the ERP page, **System Admin > General Rules > Developer Tools (VS Code)** (a plugin, enable it once under Plugins & Releases) does the browser half: it loads the field hover into the page and opens VS Code on the tree the page is served from, on `localhost` only (§4.3). Proved by `scripts/tests/witness_dev_start.js` (W-DEV-START) and `erp/tests/witness_dev_tools_plugin.js` (W-DEV-TOOLS-PLUGIN); spec bim-compiler `prompts/CODE_ARCHITECTURE_DESIGN.md` §F.42.
+It prints one `§DEV_*` line per step and ends with `§DEV steps=6 gaps=0 verdict=PASS`; a problem is a `§DEV_GAP` line with the fix. From the ERP page, **System Admin > General Rules > Developer Tools (VS Code)** (a plugin, enable it once under Plugins & Releases) does the browser half: it loads the field hover into the page and opens VS Code on the tree the page is served from, on `localhost` only (§4.3). Proved by `scripts/tests/witness_dev_start.js` (W-DEV-START) and `erp/tests/witness_dev_tools_plugin.js` (W-DEV-TOOLS-PLUGIN); spec bim-compiler `prompts/CODE_ARCHITECTURE_DESIGN.md` §F.42.
 
 **2. Serve it:** `node scripts/setup.js --serve` (or `python3 -m http.server 8000`, or the VS Code task **Serve repo**).
 
@@ -568,30 +570,42 @@ terminal; `--fix` declares a new writer).
 
 ```
 edit  →  node scripts/bump.js <file>           (dry run: shows what it will change)
-      →  node scripts/bump.js <file> --write   (every ?v= = the first 8 hex of the file's SHA-256, lazy lists and pages included; CACHE_VERSION +1 when one in the app's own folder changed)
+      →  node scripts/bump.js <file> --write   (every ?v= = the first 8 hex of the file's SHA-256, lazy lists and pages included)
+      →  node scripts/gen_manifest.js --sw      (writes the three service workers of this folder; they are not in git)
       →  node tests/audit_sw_precache.js        (precache list and pages agree)
       →  npx eslint viewer modeller             (no undefined globals)
       →  run the witness for what you changed, READ ITS LOG
 ```
 
-There are three service workers, each with its own `CACHE_VERSION`: `viewer/sw.js`, `erp/sw.js`, `modeller/sw.js`. Put the
-reason for a bump in the commit message, not in the `sw.js` line. The 4D schedule also has its own cache key,
-`_GANTT_CACHE_VERSION` in `viewer/tm_dash.js`. If you change how a schedule is built, bump it by hand (`bump.js` does not).
+**The service worker is written, not edited (since 2026-12-21, bim-ootb #4243).** Half of all commits used to touch a `sw.js` line, and parallel work
+collided there. Now git holds the source, and the file a browser gets is made from it:
 
-**All three apps are written from their own `modules.json`: `modeller/` (since 2026-11-18), `erp/` and `viewer/` (since 2026-11-20).**
-**A `?v=` is a code, not a number (since 2026-11-23, B4-HASH):** the first 8 hex of the SHA-256 of the file it names, as committed in git. `modules.json` holds no version: the
-code is computed when the lists are written, and the pages hold it. A loader's bytes hold its children's codes, so children are computed first (a cycle is refused, naming it).
-Every file in the repo has a code, `lib/` copies included; other sites' addresses and the service-worker register lines stay as they are.
-`node scripts/bump.js <file> --write` (the Bump button and the quick fix run it) writes every stale code of the apps that list the file and adds 1 to that app's `CACHE_VERSION`
-once when a code in the app's own folder changed. The service workers store files without the `?v=`, so the new `CACHE_VERSION` is what makes a browser fetch the file again.
-Pressing twice writes nothing the second time. For an ERP file the press still runs the legacy-parity gate first. A changed file that was not pressed is refused by
-`node scripts/gen_manifest.js --check` and CI: `<file> changed but <page>:<line> still says ?v=<old>; run: node scripts/bump.js <file> --write`.
-Do not type a code, a script tag or a `PRECACHE_ASSETS` entry by hand. `CACHE_VERSION` stays a counting `vNNN`. After a merge with main: take main's side of the generated
-files, run `node scripts/gen_manifest.js --write <app>`, and keep the number above main's. Comments between the tags stay yours.
+| Thing | Where it is | Who changes it |
+|---|---|---|
+| the list of an app's files | `<app>/modules.json` | you, when you add a file (§5.2) |
+| the `?v=` code of a file | the pages and lazy lists that load it | `node scripts/bump.js <file> --write` (the Bump button runs it) |
+| the worker's source | `<app>/sw.src.js`, its version left as a slot | `node scripts/gen_manifest.js --write <app>` keeps its file list |
+| the worker a browser gets | `<app>/sw.js`, not in git | `node scripts/gen_manifest.js --sw`. The deploy, CI and `scripts/dev.js` each run it |
+| `CACHE_VERSION` | inside `<app>/sw.js` | nobody: `v` and 8 hex, worked out from the files that worker serves, so it moves exactly when one of them does |
+
+The three apps are `viewer/`, `erp/` and `modeller/`. The 4D schedule also has its own cache key, `_GANTT_CACHE_VERSION` in `viewer/tm_dash.js`. If you change how
+a schedule is built, raise it by hand (`bump.js` does not).
+
+**A `?v=` is a code, not a number (since 2026-11-23, B4-HASH):** the first 8 hex of the SHA-256 of the file it names, as the file stands now.
+
+- `modules.json` holds no code. The code is computed when the lists are written, and the pages hold it.
+- A loader's bytes hold its children's codes, so children are computed first (a cycle is refused, naming it).
+- Every file in the repo has a code, `lib/` copies included; other sites' addresses and the service-worker register lines stay as they are.
+- The service workers store files without the `?v=`, so the new `CACHE_VERSION` is what makes a browser fetch the file again.
+- One press writes every stale code of the apps that list the file. Pressing twice writes nothing the second time. For an ERP file the press still runs the legacy-parity gate first.
+- A changed file that was not pressed is refused by `node scripts/gen_manifest.js --check` and by CI:
+  `<file> changed but <page>:<line> still says ?v=<old>; run: node scripts/bump.js <file> --write`. *Check* of Run & Ship does not look at this: use `check --ci`, below.
+
+Do not type a code, a script tag or a `PRECACHE_ASSETS` entry by hand. After a merge with main: take main's side of the generated files, then run
+`node scripts/gen_manifest.js --write <app>`. Comments between the tags stay yours.
 
 **Pages outside the three apps (since 2026-11-22, B3-OUT):** the landing page `index.html` and its loader `import_own.js` are written from `viewer/modules.json`, and
-`capex/index.html` from `erp/modules.json`, the same way. A bump of a file they load raises them too; a code in a file no service worker serves (these three) does not
-raise any `CACHE_VERSION`. `archive/gallery.html` is frozen: counted, never written, never bumped. `bump.js` no longer edits a page that no list names: CI (W-MANIFEST-ROUNDTRIP, C22)
+`capex/index.html` from `erp/modules.json`, the same way. A bump of a file they load writes their codes too. `archive/gallery.html` is frozen: counted, never written, never bumped. `bump.js` no longer edits a page that no list names: CI (W-MANIFEST-ROUNDTRIP, C22)
 fails on any file with a `?v=` that is in no list and not frozen, and names the command that adopts it: `node scripts/gen_manifest.js --adopt <app> <file>`.
 
 **Before every push:** `node devtools/code-facts/code-facts.js check --ci` runs CI's own fast checks (the steps of the `fast-checks` job, read from `.github/workflows/ci.yml`, so the list cannot drift; the browser job cannot be run locally). It takes about 6 minutes under `nice`; each step's output is in `logs/ci_local/`, `--list` shows the steps and what it skips, and the last line is `§CI_LOCAL … verdict=PASS`.

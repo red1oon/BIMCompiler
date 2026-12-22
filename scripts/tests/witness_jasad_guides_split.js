@@ -5,9 +5,11 @@
 // BEFORE = docs/DeveloperGuide.md at the commit the split started from (BASE below; --before <ref> for another).
 // RULES: R1 every line of BEFORE that holds a word stands in the three pages together exactly as often as before (whitespace, heading level and
 //   number, and the number of a cited section are normalised), or is on the REWORDED list with its reason and its new text is there.
+//   A passage rewritten as a whole is on the REWRITTEN list instead (first line, last line, why): every code span, § tag and number of the old passage must
+//   still stand in the three pages, or be named there as dropped with the passage's reason.
 //   R2 every relative link and every #anchor of the three pages resolves (mkdocs heading slugs, raw HTML ids). R3 the nav names both pages.
 //   R4 no machine path. R5 INCONCLUSIVE when BEFORE cannot be read or nothing was judged.
-// RED: a moved paragraph deleted from a copy -> lost > 0 · a moved paragraph copied twice -> doubled > 0 · a link and an anchor broken in a copy -> broken > 0.
+// RED: a fact of a rewritten passage taken out of the pages -> facts lost > 0 · a moved paragraph deleted from a copy -> lost > 0 · a moved paragraph copied twice -> doubled > 0 · a link and an anchor broken in a copy -> broken > 0.
 // RUN: node scripts/tests/witness_jasad_guides_split.js [--before <ref>] | tee logs/witness_jasad_guides_split.log     exit 0 PASS · 1 FAIL · 2 INCONCLUSIVE
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process');
@@ -33,12 +35,37 @@ const REWORDED = [
   // 2026-12-22: the 506 run-output copies under build/scriptor/*/_kw_old/ were deleted (roadmap letter N, N5): three guide lines say so
   ['**⚠ Copies.** This repo still holds old copies of many bim-ootb files (under `build/scriptor/*/_kw_old/`, `deploy/live/`,', '**⚠ Copies.** This repo still holds old copies of many bim-ootb files (under `deploy/live/`, `deploy/sandbox/`, `deploy/dev/`).', 'the _kw_old copies are gone'],
   ['`deploy/sandbox/`, `deploy/dev/`). 329 of them differ from the real file. **bim-ootb is the source.** The committed', 'has not been recounted since (329 differed on 2026-11-13', 'the count is no longer current'],
+  // 2026-12-22, site review: bim-ootb #4243 (sw.js is written, not in git) and scripts/dev.js as it stands
+  ['until its `?v=` code and the worker\'s `CACHE_VERSION` change. Run', 'the version is worked out from the files when the worker is written', '#4243'],
+  ['and keep it in `modeller/sw.js` while', 'and keep it in the Modeller\'s precache list (`modeller/modules.json`) while', '#4243'],
+  ['lazy lists and pages included; CACHE_VERSION +1 when', '(writes the three service workers of this folder; they are not in git)', '#4243'],
+  ['| A warning on line 1 after you save an edited file the offline cache serves', 'You no longer get it for the Viewer, the ERP or the Modeller:', '#4243'],
+  ['It prints one `§DEV_*` line per step and ends with `§DEV steps=5', '`§DEV steps=6 gaps=0 verdict=PASS`', 'scripts/dev.js prints steps=6'],
+  ['press again: the cache bump is written in a second', 'press again: the new `?v=` codes are written in a second', '#4243'],
   // 2026-12-22, W-DOC-XREF review: two lines that pointed at a place by words now name its section
   ['a terminal command (the end of this part, "The same facts in a terminal")', 'and a terminal command ([§3.4]', 'the text has its own section now'],
   ['lists its verbs: `where <field>`', 'lists its verbs. The facts and the checks: `where <field>`', 'the list named 12 of the verbs as if it were all of them'],
   ['`story <journal>`, `pure`, `bump …`. It runs the same code', '`story <journal>`, `pure`, `bump …`; the others are in [§2]', 'the rest of the sentence above'],
   ['| Opened the copy instead of the source | 329 stale copies in this repo |', '| Opened the copy instead of the source | old copies under `deploy/live/`', 'the same']
 ];
+
+// Passages rewritten as a whole: [a piece of the first OLD line, a piece of the last OLD line, why, the facts dropped on purpose].
+const REWRITTEN = [
+  ['There are three service workers, each with its own `CACHE_VERSION`', 'and keep the number above main\'s. Comments between the tags stay yours.', '2026-12-22 site review: sw.js left git and its version is derived (bim-ootb #4243); the text still told the reader to raise it',
+    ['vNNN', 'viewer/sw.js', 'erp/sw.js', 'modeller/sw.js', '2026-11-18', '2026-11-20', '11', '18', '20', 'sw.js']],
+  ['`capex/index.html` from `erp/modules.json`, the same way.', 'raise any `CACHE_VERSION`. `archive/gallery.html` is frozen', 'the same: no press raises a version', []]
+];
+const facts = t => [...new Set([...t.matchAll(/`([^`\n]+)`/g)].map(m => m[1]).concat(t.replace(/\]\([^)]*\)/g, ']').match(/§[A-Z][\w-]+|\b\d[\d,.]*\d\b|#\d+/g) || []))];
+/** The old passages and what of them is gone. now = the three pages' text in one line. */
+function rewritten(before, now, list) {
+  const b = before.split('\n'), covered = new Set(), gone = [], notFound = []; let judged = 0;
+  for (const [from, to, , dropped] of list) {
+    const i = b.findIndex(l => l.includes(from)), j = i < 0 ? -1 : b.findIndex((l, k) => k >= i && l.includes(to)); if (j < 0) { notFound.push(from); continue; }
+    const old = b.slice(i, j + 1); old.forEach(l => covered.add(norm(l)));
+    for (const f of facts(old.join('\n'))) { judged++; if (!now.includes(f) && !dropped.includes(f)) gone.push(from.slice(0, 40) + ' … : ' + f); }
+  }
+  return { covered, gone, notFound, judged };
+}
 
 const read = p => fs.readFileSync(p, 'utf8');
 /** One line, normalised: a cited section becomes a bare "§" however it is written, a heading loses its level and number, a bold step its number. */
@@ -50,10 +77,11 @@ const count = a => { const m = new Map(); a.forEach(l => m.set(l, (m.get(l) || 0
 /** R1 */
 function split(before, pages) {
   const b = lines(before), per = pages.map(p => count(lines(p))), all = count(pages.flatMap(lines)), flat = pages.map(p => p.replace(/\s+/g, ' ')).join('\n');
-  const r = { judged: b.length, moved: 0, same: 0, reworded: 0, lost: [], doubled: [], badReword: [] };
+  const W = rewritten(before, pages.join('\n').replace(/\s+/g, ' '), REWRITTEN), r = { facts: W.judged, gone: W.gone, notFound: W.notFound, judged: b.length, moved: 0, same: 0, reworded: 0, lost: [], doubled: [], badReword: [] };
   for (const [l, n] of count(b)) {
     const now = all.get(l) || 0, rw = REWORDED.find(x => l.includes(norm(x[0])));
     if (now === 0 && rw) { r.reworded += n; if (!flat.includes(rw[1])) r.badReword.push(rw[1]); continue; }
+    if (now < n && W.covered.has(l)) { r.reworded += n - now; r.same += now; continue; }
     if (now < n) r.lost.push(l); else if (now > n && l.length > 40) r.doubled.push(l);   // a short line (a table heading, a command) may stand on two pages
     const kept = Math.min(now, n); r.same += kept; r.moved += Math.min(kept, (per[1].get(l) || 0) + (per[2].get(l) || 0));
   }
@@ -98,7 +126,7 @@ const mp = Object.entries(now).flatMap(([n, t]) => t.split('\n').map((l, i) => [
 const oldIds = ['41-code-facts-the-repos-own-vs-code-extension-and-terminal-command', '44-the-code-dictionary-the-code-as-tables-asked-with-query', '45-the-cockpit-which-seat-answers-which-question'];
 const oldKept = oldIds.filter(i => anchors(now[PAGES[0]]).has(i)).length;   // published films link to these
 
-S.lost.forEach(l => say('  LOST ' + l.slice(0, 160))); S.doubled.forEach(l => say('  DOUBLED ' + l.slice(0, 160))); S.badReword.forEach(l => say('  REWORDED TEXT NOT FOUND ' + l));
+S.lost.forEach(l => say('  LOST ' + l.slice(0, 160))); S.doubled.forEach(l => say('  DOUBLED ' + l.slice(0, 160))); S.badReword.forEach(l => say('  REWORDED TEXT NOT FOUND ' + l)); S.gone.forEach(l => say('  FACT GONE ' + l)); S.notFound.forEach(l => say('  REWRITTEN PASSAGE NOT FOUND ' + l));
 K.broken.forEach(l => say('  BROKEN LINK ' + l)); K.badAnchor.forEach(l => say('  BROKEN ANCHOR ' + l)); mp.forEach(x => say('  MACHINE PATH ' + x[0]));
 REWORDED.forEach(x => say('  reworded: "' + x[0].slice(0, 70) + '" · ' + x[2]));
 
@@ -108,11 +136,12 @@ const r1 = split(before, [now[PAGES[0]], dev.replace(moved, ''), now[NEW[1]]]).l
 const r2 = split(before, [now[PAGES[0]] + '\n' + moved + '\n', dev, now[NEW[1]]]).doubled.length > S.doubled.length;
 const r3 = links(Object.assign({}, now, { [NEW[0]]: dev.replace('](JASADTechnicalGuide.md)', '](JASADTechnicalGuideX.md)') })).broken.length > K.broken.length;
 const r4 = links(Object.assign({}, now, { [NEW[1]]: now[NEW[1]].replace(/\]\(#[^)]+\)/, '](#no-such-heading)') })).badAnchor.length > K.badAnchor.length;
-const red = [r1, r2, r3, r4].filter(Boolean).length;
-say('§JASAD_GUIDES_SPLIT_RED deleted_paragraph_lost=' + (r1 ? 'Y' : 'N') + ' second_copy_doubled=' + (r2 ? 'Y' : 'N') + ' broken_link_caught=' + (r3 ? 'Y' : 'N') + ' broken_anchor_caught=' + (r4 ? 'Y' : 'N'));
+const oneFact = '§MANIFEST:NONE', r5 = rewritten('start here `' + oneFact + '`\nend here', now[PAGES[0]], [['start here', 'end here', '', []]]).gone.length === 1;
+const red = [r1, r2, r3, r4, r5].filter(Boolean).length;
+say('§JASAD_GUIDES_SPLIT_RED deleted_paragraph_lost=' + (r1 ? 'Y' : 'N') + ' second_copy_doubled=' + (r2 ? 'Y' : 'N') + ' broken_link_caught=' + (r3 ? 'Y' : 'N') + ' broken_anchor_caught=' + (r4 ? 'Y' : 'N') + ' rewritten_fact_caught=' + (r5 ? 'Y' : 'N'));
 
 const judged = S.judged > 0 && S.moved > 0 && K.links > 0;
-const ok = !S.lost.length && !S.doubled.length && !S.badReword.length && !K.broken.length && !K.badAnchor.length && nav && !mp.length && oldKept === 3 && red === 4;
+const ok = !S.lost.length && !S.doubled.length && !S.badReword.length && !K.broken.length && !K.badAnchor.length && nav && !mp.length && oldKept === 3 && red === 5 && !S.gone.length && !S.notFound.length;
 const verdict = !judged ? 'INCONCLUSIVE' : ok ? 'PASS' : 'FAIL';
-say(`§JASAD_GUIDES_SPLIT moved_lines=${S.moved} kept_same=${S.same} lost=${S.lost.length} new_pages=${NEW.length} links_checked=${K.links} links_broken=${K.broken.length} anchors_checked=${K.anchors} anchors_broken=${K.badAnchor.length} nav=${nav ? 'Y' : 'N'} machine_paths=${mp.length} before=${REF.slice(0, 9)} judged=${S.judged} reworded=${S.reworded} doubled=${S.doubled.length} old_anchors=${oldKept}/3 red=${red}/4 verdict=${verdict}`);
+say(`§JASAD_GUIDES_SPLIT moved_lines=${S.moved} kept_same=${S.same} lost=${S.lost.length} new_pages=${NEW.length} links_checked=${K.links} links_broken=${K.broken.length} anchors_checked=${K.anchors} anchors_broken=${K.badAnchor.length} nav=${nav ? 'Y' : 'N'} machine_paths=${mp.length} before=${REF.slice(0, 9)} judged=${S.judged} reworded=${S.reworded} doubled=${S.doubled.length} old_anchors=${oldKept}/3 rewritten_facts=${S.facts} facts_gone=${S.gone.length} red=${red}/5 verdict=${verdict}`);
 process.exit(verdict === 'PASS' ? 0 : verdict === 'FAIL' ? 1 : 2);
