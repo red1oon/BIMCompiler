@@ -1340,11 +1340,11 @@ editor's Problems list at its line (collection `code-facts-broken`: error for ap
 bar; a second command lists `unread` for the open file. Proof in the lane's three levels: the lib (W-BROKEN, done) → the registered command
 through the stub (W-CODEFACTS-ACTIVATE's way) → the real editor. Then `node devtools/vscode/pack.js --install`.
 
-### O2 — the guides ✅ drafted (BIMCompiler #2104, one Opus agent)
+### O2 — the guides ✅ merged and live (BIMCompiler #2104, one Opus agent; published 2026-12-22, `§GUARD result=PASS`, the live pages fetched back)
 JASAD Developer Guide §5.5 "What did my change break" and §5.6 "Clean a field nobody reads"; Technical Guide §7.1; and a checker of the guides'
 cross-references `scripts/code_arch/doc_xref.js`: before `§DOC_XREF_W files=5 links=256 … sections=103 sections_ok=101 … broken=2 verdict=FAIL`,
 after `… links=271 links_ok=271 sections=115 sections_ok=115 verbs=279 verbs_ok=279 broken=0 verdict=PASS` · `§DOC_XREF_RED planted=5 caught=5`.
-It also corrected the guides where they still described the save as one table and four verbs. Merge AFTER bim-ootb #4268; then publish.
+It also corrected the guides where they still described the save as one table and four verbs.
 **Its list, not fixed (for N0, the guide's numbers from the tools):** shared-object fields 1,676 (Developer Guide §0) against 2,097 · `§` tags
 about 9,300 against `CF_Tag` 4,733 · witness files 1,350 / 1,403 against `CF_Witness` 1,916 · the tool's help footer and README say "read-only
 except bump" while `new --write`, `advise --fix`, `ratchet --accept`, `dict --declare`, `unread --cut --write` write · `docs/JASADCourse.md` is
