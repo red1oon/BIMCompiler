@@ -182,7 +182,10 @@ const OOTB = (() => {
   throw new Error('§OOTB_STALE set BRIDGE_OOTB to a current bim-ootb worktree (git -C ~/bim-ootb worktree list; add one off origin/main if none) — the default checkout is stale and false-GAPs S2b');
 })();
 let ADML = null, adDb = null, adWhy = null, adQ0 = null, adPrices = 0;
-try {
+// §G6-n M3 time watch: this fixture serves ONLY the fork's AD-window adapter (localRunAD: S3, S2b). With the order corpus on the kernel nothing reads it, and loading it cost 86 s of wall time
+//   before the first arm (3 836 patch statements on a scratch file; measured 2026-12-22, outside §M3_TIME's clock) — loaded only when the corpus runs on the fork.
+if (process.env.M3_S_ENGINE !== 'fork') adWhy = 'not loaded: the order corpus runs on the kernel (M3_S_ENGINE=fork loads it)';
+else try {
   ADML = require(path.join(OOTB, 'erp/model_layer.js')); require(path.join(OOTB, 'erp/model_order.js'));
   // §FIXTURE-SHIPPED-SEED-2026-10-11: the SHIPPED seed + its self-heal patch + SQL functions (was build/erp/ad_seed_demo.db: no product prices ⇒ false S3 gap)
   const FX = require('./ad_shipped_fixture.js').loadShipped(OOTB, m => console.log(m)); adDb = FX.db; adQ0 = FX.q; adPrices = FX.prices;
@@ -848,7 +851,10 @@ const PJI_DESC = {
   pjiNoProduct: { composite: 'SyncOrder', header: { serviceType: 'BridgeCreateProjectIssue', table: 'C_ProjectIssue', fields: PJI_FIELDS }, docAction: { serviceType: 'BridgeCompleteProjectIssue', table: 'C_ProjectIssue', action: 'CO' } } };
 const pjiSpec = { keys: ['outcome', 'docstatus', 'stock_delta', 'cost_qty_delta', 'project_balance_delta', 'postings', 'postings_euro'], notCompared: {} };
 let pjiLink = null;
-const projBal = async id => String(((await query(cfg, 'QueryCProject', `C_Project_ID=${id}`))[0] || {}).ProjectBalanceAmt);
+// §G6-n.2: the pilot's QueryCProject carries Filter as a CONSTANT parameter (1=1), so the server ignores the caller's filter and returns EVERY project; `[0]` was another project
+//   (balance 0) and legacy's delta read 0.0000 for months while the database row of the project moved. The row is picked by its id here (as §DD_SCOPE_CLIENT_SIDE does for QueryMProduct).
+const projBal = async id => { const rs = await query(cfg, 'QueryCProject', `C_Project_ID=${id}`), r = rs.find(x => Number(x.C_Project_ID) === Number(id));
+  if (!r) throw new Error('§WS_CONFIG QueryCProject returned ' + rs.length + ' rows, none is C_Project_ID=' + id); return String(r.ProjectBalanceAmt); };
 const dec4 = v => (Math.round(Number(v) * 10000) / 10000).toFixed(4);
 async function legacyPJI(f) {
   if (!pjiLink) { let bytes = null; pjiLink = await createLink({ cfg, persistence: { load: () => bytes, save: b => { bytes = Uint8Array.from(b); } }, descriptors: PJI_DESC }); }
@@ -888,7 +894,7 @@ const DDO_DESC = { ddo: { composite: 'SyncOrder',
   lines: { serviceType: 'BridgeCreateDDOrderLine', table: 'DD_OrderLine', parent: 'DD_Order_ID', from: 'lines', lineNo: { col: 'Line', step: 10 },
     fields: { AD_Org_ID: { const: C.org }, M_Product_ID: { path: 'product' }, M_Locator_ID: { path: 'from' }, M_LocatorTo_ID: { path: 'to' }, QtyEntered: { path: 'qty' }, QtyOrdered: { path: 'qty' }, IsInvoiced: { const: 'N' } } },
   docAction: { serviceType: 'BridgeCompleteDDOrder', table: 'DD_Order', action: 'CO' } } };
-const ddoSpec = { keys: ['outcome', 'docstatus', 'lines', 'volume', 'weight', 'stock_delta'], notCompared: {} };
+const ddoSpec = { keys: ['outcome', 'docstatus', 'lines', 'volume', 'weight', 'stock_delta', 'posted'], notCompared: {} };   // §G6-n: `posted` = the Posted button's state (§G6-l b)
 let ddoLink = null;
 async function legacyDDO(f) {
   if (!ddoLink) { let bytes = null; ddoLink = await createLink({ cfg, persistence: { load: () => bytes, save: b => { bytes = Uint8Array.from(b); } }, descriptors: DDO_DESC }); }
@@ -902,7 +908,7 @@ async function legacyDDO(f) {
   const h = (await query(cfg, 'QueryDDOrder', `DD_Order_ID=${id}`))[0], ls = await query(cfg, 'QueryDDOrderLine', `DD_Order_ID=${id}`);
   const sd = {}; for (const k of locs) { const [lo, p] = k.split(':'); const d = (await locStock(+p, +lo)) - s0[k]; if (d) sd[k] = d; }
   return { outcome: 'COMPLETED', docstatus: h.DocStatus, lines: ls.map(l => `${l.M_Product_ID}:${Number(l.QtyOrdered)}:${Number(l.QtyReserved)}:${Number(l.QtyDelivered)}`).sort().join('|'),
-    volume: Number(h.Volume || 0), weight: Number(h.Weight || 0), stock_delta: JSON.stringify(sd) };
+    volume: Number(h.Volume || 0), weight: Number(h.Weight || 0), stock_delta: JSON.stringify(sd), posted: h.Posted === true ? 'Y' : h.Posted === false ? 'N' : String(h.Posted) };
 }
 const HAS_POSTED = t => !!seed.prepare("SELECT 1 FROM ad_column c JOIN ad_table t ON t.ad_table_id=c.ad_table_id WHERE t.tablename=? AND c.columnname='Posted'").get(t);   // the SQLite dictionary
 function localDDO(mut = 0, mode = null) {
@@ -920,7 +926,7 @@ async function localDDO1(mut, f) {
       { periodOpen: E.periodOpen(periodData, d, 'DOO', TODAY), productOf: id => { const p = lc(seed.prepare('SELECT p.isexcludeautodelivery, p.volume, p.weight, a.mandatorytype FROM m_product p LEFT JOIN m_attributeset a ON a.m_attributeset_id=p.m_attributeset_id WHERE p.m_product_id=?').get(id)) || {}; return { ...p, asimandatory: p.mandatorytype === 'Y' }; },
         postingRefusal: DP.immediatePostingRefusal(gb, 'DD_Order', HAS_POSTED('DD_Order'), 11) });
     if (!r.ok) return { outcome: 'REJECTED', reason: r.reason };
-    return { outcome: 'COMPLETED', docstatus: 'CO', lines: r.lines.map(l => `${l.m_product_id}:${l.qtyordered}:${l.qtyreserved}:${l.qtydelivered}`).sort().join('|'), volume: r.volume, weight: r.weight, stock_delta: '{}' };
+    return { outcome: 'COMPLETED', docstatus: 'CO', lines: r.lines.map(l => `${l.m_product_id}:${l.qtyordered}:${l.qtyreserved}:${l.qtydelivered}`).sort().join('|'), volume: r.volume, weight: r.weight, stock_delta: '{}', posted: 'INCONCLUSIVE:the fork has no Posted state for DD_Order' };
   };
 }
 
@@ -992,6 +998,181 @@ function kernelVoid(mut = 0) {
   };
 }
 
+// ================= §G6-n slice 3b: the ten single-document arms on the kernel =================
+// Each = the arm's OWN legacy descriptor through kernel_side.push (ONE transaction, as legacy's composite), the same payload legacy gets, then plain SQL in the legacy reader's shapes.
+// mut = negative-control perturbation (harness only). M3_DOC_ENGINE=fork = the old scripts/ sides.
+const DOC_KERNEL = process.env.M3_DOC_ENGINE !== 'fork', COMP = { composite: true }, REFUSED2 = ['REFUSED:Posted=E', 'REFUSED:Posted=E'];
+const withPre = (pre, fn) => async f => { await pre(f); return fn(f); };   // the kernel adopts legacy's start state BEFORE legacy's own push (§G6-k, S11)
+const kx = async () => { const KS = await kernelOnce(); return { KS, kq: KS.q, KR: KS.readers({ fmtPostings, cents, SCHEMA, SCHEMA2 }) }; };
+const kLoc = (kq, p, loc) => Number((kq('SELECT COALESCE(SUM(qtyonhand),0) s FROM m_storageonhand WHERE m_product_id=? AND m_locator_id=?', [p, loc])[0] || {}).s || 0);
+const kCq = (kq, p) => { const r = kq('SELECT currentqty q FROM m_cost WHERE m_product_id=? AND c_acctschema_id=? AND m_costelement_id=? AND ad_org_id=0 AND m_attributesetinstance_id=0', [p, SCHEMA, AVG_EL])[0]; return r ? Number(r.q || 0) : 0; };
+const kRej = r => ({ outcome: 'REJECTED', reason: String(r.error || '').slice(0, 120) });
+const kYN = v => (v === 'Y' || v === true ? 'Y' : 'N');
+const kClone = d => JSON.parse(JSON.stringify(d));
+// the active price of a product on a price list at a date (the newest valid version), read from the kernel — only to key a control's price 1¢ off
+const kPrice = (kq, pl, p, date) => Number((kq("SELECT pp.pricestd s FROM m_productprice pp JOIN m_pricelist_version v ON v.m_pricelist_version_id=pp.m_pricelist_version_id WHERE v.m_pricelist_id=? AND pp.m_product_id=? AND v.isactive='Y' AND pp.isactive='Y' AND v.validfrom<=? ORDER BY v.validfrom DESC LIMIT 1", [pl, p, (date || TODAY) + ' 23:59:59'])[0] || {}).s || 0);
+// books of a table legacy's posted-without-lines check does not know (323 M_Movement, 321 M_Inventory): Posted=E = refused, else the rows or NO_FACT_ACCT_ROWS (legacyMove / legacyInventory)
+const kBooksE = (KR, kq, t, table, id) => (kq(`SELECT posted FROM ${table} WHERE ${table}_id=?`, [id])[0] || {}).posted === 'E' ? REFUSED2 : [KR.facts(t, id, SCHEMA), KR.facts(t, id, SCHEMA2)];
+const preProducts = locsOf => async f => { const KS = await kernelOnce(); const ls = f.lines || [f]; for (const p of new Set(ls.map(l => l.product))) await KS.adoptProduct({ query, cfg, product: p, client: C.client, locator: locsOf(f), dates: [f.date] }); };
+
+// ---- MOVE (spec §56)
+const preMove = preProducts(f => [...new Set(f.lines.flatMap(l => [l.from, l.to]))]);
+function kernelMove(mut = 0) {
+  return async f => {
+    const { KS, kq, KR } = await kx(), locs = [...new Set(f.lines.flatMap(l => [l.from, l.to]))], before = {}, cq0 = {};
+    for (const l of f.lines) { for (const loc of locs) before[l.product + '@' + loc] = kLoc(kq, l.product, loc); cq0[l.product] = kCq(kq, l.product); }
+    const r = KS.push(MOVE_DESC.move, { date: (f.date || TODAY) + ' 00:00:00', note: 'M3 ' + f.id, lines: f.lines.map(l => ({ ...l, qty: l.qty + mut })) }, null, COMP);
+    if (!r.ok) return kRej(r);
+    const h = kq('SELECT docstatus FROM m_movement WHERE m_movement_id=?', [r.id])[0], ls = kq('SELECT m_product_id, movementqty, m_locator_id, m_locatorto_id FROM m_movementline WHERE m_movement_id=?', [r.id]);
+    const stock = {}; for (const k of Object.keys(before)) { const [p, loc] = k.split('@'); const d = kLoc(kq, +p, +loc) - before[k]; if (d) stock[k] = d; }
+    const [b1, b2] = kBooksE(KR, kq, 323, 'm_movement', r.id);
+    return { outcome: 'COMPLETED', docstatus: h.docstatus, lines: ls.map(l => `${l.m_product_id}:${Number(l.movementqty)}:${l.m_locator_id}:${l.m_locatorto_id}`).sort().join('|'),
+      stock_delta: JSON.stringify(stock), postings: b1, postings_euro: b2, cost_qty_delta: deltaStr(Object.keys(cq0), cq0, p => kCq(kq, +p)) };
+  };
+}
+// ---- PAY (spec §57): the invoice comes from a real sale on the kernel (kernelRun), then the receipt
+const prePay = async f => { if (f.invoice == null) await kernelPre({ lines: f.lines }); };
+function kernelPay(mut = 0) {
+  return async f => {
+    const { KS, kq, KR } = await kx(); let invId = f.invoice, amt;
+    if (invId == null) {
+      const sale = await kernelRun(0)({ doctype: POSDT, lines: f.lines }); if (sale.outcome !== 'COMPLETED') return { outcome: 'ERROR', error: 'sale failed: ' + sale.reason };
+      const inv = kq('SELECT c_invoice_id, grandtotal FROM c_invoice WHERE c_order_id=? ORDER BY c_invoice_id', [sale._order])[0]; invId = inv.c_invoice_id; amt = Number(inv.grandtotal);
+    } else amt = f.amt;
+    const r = KS.push(PAY_DESC.pay, { bp: f.bp || BP, invoice: invId, amt: (Math.round(amt * 100) + mut) / 100, date: (f.date || TODAY) + ' 00:00:00', note: 'M3 ' + f.id }, null, COMP);
+    if (!r.ok) return kRej(r);
+    const p = kq('SELECT docstatus, isallocated FROM c_payment WHERE c_payment_id=?', [r.id])[0], inv = kq('SELECT ispaid FROM c_invoice WHERE c_invoice_id=?', [invId])[0] || {};
+    const al = kq('SELECT al.c_allocationhdr_id, al.amount, al.writeoffamt, al.discountamt, al.c_invoice_id, h.docstatus FROM c_allocationline al JOIN c_allocationhdr h ON h.c_allocationhdr_id=al.c_allocationhdr_id WHERE al.c_payment_id=? ORDER BY al.c_allocationline_id', [r.id]);
+    const hid = al[0] && al[0].c_allocationhdr_id, bk = (t, id, sc) => id ? KR.facts(t, id, sc) : 'none';
+    return { outcome: 'COMPLETED', docstatus: p.docstatus, isallocated: kYN(p.isallocated), invoice_paid: kYN(inv.ispaid),
+      allocation: al.map(a => `${a.docstatus}:${cents(a.amount)}:${cents(a.writeoffamt)}:${cents(a.discountamt)}:${a.c_invoice_id === invId ? 'inv' : a.c_invoice_id}`).join('|') || 'none',
+      postings_payment: bk(335, r.id, SCHEMA), postings_alloc: bk(735, hid, SCHEMA), postings_payment_euro: bk(335, r.id, SCHEMA2), postings_alloc_euro: bk(735, hid, SCHEMA2) };
+  };
+}
+// ---- INV (spec §58): as the row's org session (cfgFor); the control keys the line 1¢ above the list price
+function kernelInvoice(mut = 0) {
+  return async f => {
+    const { KS, kq, KR } = await kx(), org = f.org || C.org, bp = f.bp || BP;
+    let desc = INV_DESC.inv, lines = f.lines.map(l => ({ ...l, org }));
+    if (mut) { desc = kClone(INV_DESC.inv); Object.assign(desc.lines.fields, { PriceEntered: { path: 'price' }, PriceActual: { path: 'price' } }); lines = lines.map(l => ({ ...l, price: (cents(kPrice(kq, C.pl.sales, l.product, f.date)) + mut) / 100 })); }
+    const r = KS.push(desc, { org, bp, loc: LOC[bp], date: (f.date || TODAY) + ' 00:00:00', note: 'M3 ' + f.id, lines }, { orgId: org, warehouseId: f.wh || C.wh }, COMP);
+    if (!r.ok) return kRej(r);
+    const h = kq('SELECT docstatus, totallines, grandtotal, ispaid FROM c_invoice WHERE c_invoice_id=?', [r.id])[0], ls = kq('SELECT m_product_id, qtyinvoiced, priceactual, c_tax_id FROM c_invoiceline WHERE c_invoice_id=?', [r.id]);
+    return { outcome: 'COMPLETED', docstatus: h.docstatus, lines: ls.map(l => `${l.m_product_id}:${Number(l.qtyinvoiced)}:${cents(l.priceactual)}:${l.c_tax_id}`).sort().join('|'), total_cents: cents(h.totallines),
+      invoice_tax: KR.tax('c_invoicetax', 'c_invoice_id', r.id), grand_total_cents: cents(h.grandtotal), postings: KR.facts(318, r.id, SCHEMA), postings_euro: KR.facts(318, r.id, SCHEMA2), ispaid: kYN(h.ispaid) };
+  };
+}
+// ---- PI (spec §59)
+const prePI = async f => { const KS = await kernelOnce(); for (const l of f.lines) await KS.adoptProduct({ query, cfg, product: l.product, client: C.client, locator: l.loc, dates: [f.date] }); };
+function kernelInventory(mut = 0) {
+  return async f => {
+    const { KS, kq, KR } = await kx(), before = {}, cq0 = {};
+    for (const l of f.lines) { before[l.product + '@' + l.loc] = kLoc(kq, l.product, l.loc); cq0[l.product] = kCq(kq, l.product); }
+    const r = KS.push(PI_DESC.pi, { date: (f.date || TODAY) + ' 00:00:00', note: 'M3 ' + f.id, lines: f.lines.map(l => ({ ...l, count: l.count + mut })) }, null, COMP);
+    if (!r.ok) return kRej(r);
+    const h = kq('SELECT docstatus FROM m_inventory WHERE m_inventory_id=?', [r.id])[0], ls = kq('SELECT m_product_id, qtybook, qtycount FROM m_inventoryline WHERE m_inventory_id=?', [r.id]);
+    const stock = {}; for (const k of Object.keys(before)) { const [p, loc] = k.split('@'); const d = kLoc(kq, +p, +loc) - before[k]; if (d) stock[k] = d; }
+    const [b1, b2] = kBooksE(KR, kq, 321, 'm_inventory', r.id);
+    return { outcome: 'COMPLETED', docstatus: h.docstatus, lines: ls.map(l => `${l.m_product_id}:${Number(l.qtybook)}:${Number(l.qtycount)}`).sort().join('|'), stock_delta: JSON.stringify(stock),
+      postings: b1, postings_euro: b2, cost_qty_delta: deltaStr(Object.keys(cq0), cq0, p => kCq(kq, +p)) };
+  };
+}
+// ---- REQ (spec §66): the requester = the session user (legacy: the login user); the control keys the line price 1¢ above the list price
+function kernelReq(mut = 0) {
+  return async f => {
+    const { KS, kq, KR } = await kx();
+    let desc = REQ_DESC[f.noUser ? 'reqNoUser' : 'req'], lines = f.lines;
+    if (mut) { desc = kClone(desc); desc.lines.fields.PriceActual = { path: 'price' }; lines = lines.map(l => ({ ...l, price: (cents(kPrice(kq, C.pl.purchase, l.product, f.date)) + mut) / 100 })); }
+    const r = KS.push(desc, { user: KS.S.userId, date: (f.date || TODAY) + ' 00:00:00', note: 'M3 ' + f.id, lines }, null, COMP);
+    if (!r.ok) return kRej(r);
+    const h = kq('SELECT docstatus, totallines FROM m_requisition WHERE m_requisition_id=?', [r.id])[0], ls = kq('SELECT m_product_id, qty, priceactual, linenetamt FROM m_requisitionline WHERE m_requisition_id=?', [r.id]);
+    return { outcome: 'COMPLETED', docstatus: h.docstatus, lines: ls.map(l => `${l.m_product_id}:${Number(l.qty)}:${cents(l.priceactual)}:${cents(l.linenetamt)}`).sort().join('|'), total_cents: cents(h.totallines),
+      postings: KR.facts(702, r.id, SCHEMA), postings_euro: KR.facts(702, r.id, SCHEMA2) };
+  };
+}
+// ---- CASH (spec §66 / §68): the invoice, then the cash journal in the row's transaction shape. mode = the kernel's CLIENT_ACCOUNTING flipped for one row (the §68 mode control), restored after
+const preCash = async () => { (await kernelOnce()).syncBP(BP); };
+function kernelCash(mut = 0, mode = null) {
+  return async f => {
+    const { KS, kq, KR } = await kx();
+    const was = mode ? kq("SELECT ad_sysconfig_id id, value v FROM ad_sysconfig WHERE name='CLIENT_ACCOUNTING' AND ad_client_id IN (0,?) ORDER BY ad_client_id DESC", [C.client])[0] : null;
+    if (mode && !was) return { outcome: 'ERROR', error: 'the kernel has no CLIENT_ACCOUNTING row to flip' };
+    if (mode) KS.k.db.run('UPDATE ad_sysconfig SET value=? WHERE ad_sysconfig_id=?', [mode, was.id]);
+    try {
+      const bp0 = KS.bpOf(BP), d = TODAY + ' 00:00:00';
+      const ir = KS.push(CASH_DESC[f.draft ? 'invDraft' : 'inv'], { org: 11, bp: BP, loc: LOC[BP], date: d, note: 'M3 ' + f.id, lines: f.lines.map(l => ({ ...l, org: 11 })) }, null, COMP);
+      if (!ir.ok) return { outcome: 'ERROR', error: 'invoice: ' + ir.error };
+      const inv = kq('SELECT grandtotal FROM c_invoice WHERE c_invoice_id=?', [ir.id])[0];
+      const cr = KS.push(CASH_DESC[f.split ? 'cashSaved' : f.composite ? 'cashComposite' : 'cash'], { name: 'M3 ' + f.id + ' ' + Date.now().toString(36), date: d, note: 'M3 ' + f.id, lines: [{ inv: ir.id, amt: (cents(inv.grandtotal) + mut) / 100 }] }, null, COMP);
+      if (!cr.ok) return kRej(cr);
+      if (f.split) { const a = KS.act('c_cash', cr.id, 'CO'); if (!a.ok) return kRej(a); }
+      const h = kq('SELECT docstatus, statementdifference, posted FROM c_cash WHERE c_cash_id=?', [cr.id])[0];
+      const al = kq('SELECT al.c_allocationhdr_id, al.amount, al.c_cashline_id, h.docstatus FROM c_allocationline al JOIN c_allocationhdr h ON h.c_allocationhdr_id=al.c_allocationhdr_id WHERE al.c_invoice_id=? ORDER BY al.c_allocationline_id', [ir.id]);
+      const hid = al[0] && al[0].c_allocationhdr_id, inv2 = kq('SELECT ispaid FROM c_invoice WHERE c_invoice_id=?', [ir.id])[0], bp1 = KS.bpOf(BP);
+      const [c1, c2] = h.posted === 'E' ? REFUSED2 : [KR.facts(407, cr.id, SCHEMA), KR.facts(407, cr.id, SCHEMA2)], [a1, a2] = hid ? [KR.facts(735, hid, SCHEMA), KR.facts(735, hid, SCHEMA2)] : ['none', 'none'];
+      return { outcome: 'COMPLETED', cash_status: h.docstatus, statement_diff: cents(h.statementdifference), allocation: al.map(a => `${al[0].docstatus}:${cents(a.amount)}:${a.c_cashline_id ? 'cash' : '-'}`).join('|') || 'none',
+        ispaid: kYN(inv2.ispaid), books_cash: c1, books_cash_euro: c2, books_alloc: a1, books_alloc_euro: a2, bp_delta: `${cents(bp1.open) - cents(bp0.open)}/${cents(bp1.credit) - cents(bp0.credit)}` };
+    } finally { if (mode) KS.k.db.run('UPDATE ad_sysconfig SET value=? WHERE ad_sysconfig_id=?', [was.v, was.id]); }
+  };
+}
+// ---- GLJ (spec §69): the period = the kernel's own period of today (the window's @C_Period_ID@)
+function kernelGLJ(mut = 0) {
+  return async f => {
+    const { KS, kq, KR } = await kx(), d = TODAY + ' 00:00:00';
+    const period = Number((kq("SELECT c_period_id FROM c_period WHERE ad_client_id=? AND periodtype='S' AND startdate<=? AND enddate>=?", [C.client, d, d])[0] || {}).c_period_id || 0);
+    const r = KS.push(GLJ_DESC.glj, { date: d, period, note: 'M3 ' + f.id, lines: f.lines.map((l, i) => ({ account: l.account, dr: (cents(l.dr) + (i === 0 ? mut : 0)) / 100, cr: l.cr, date: d })) }, null, COMP);
+    if (!r.ok) return kRej(r);
+    const h = kq('SELECT docstatus, totaldr, totalcr FROM gl_journal WHERE gl_journal_id=?', [r.id])[0], ls = kq('SELECT account_id, amtacctdr, amtacctcr FROM gl_journalline WHERE gl_journal_id=?', [r.id]);
+    return { outcome: 'COMPLETED', docstatus: h.docstatus, total_dr: cents(h.totaldr), total_cr: cents(h.totalcr), lines: ls.map(l => `${l.account_id}:${cents(l.amtacctdr)}:${cents(l.amtacctcr)}`).sort().join('|'),
+      postings: KR.facts(224, r.id, SCHEMA), postings_euro: KR.facts(224, r.id, SCHEMA2) };
+  };
+}
+// ---- BS (spec §70): a receipt, then the statement line that matches it; `beginning` is the bank account's running balance, so the kernel's starts where legacy's stands
+const preBS = async () => { (await kernelOnce()).adoptCols('c_bankaccount', 'c_bankaccount_id', C.bank, (await query(cfg, 'QueryCBankAccount', `C_BankAccount_ID=${C.bank}`))[0], ['CurrentBalance']); };
+let bsKernelPay = null;
+function kernelBS(mut = 0) {
+  return async f => {
+    const { KS, kq, KR } = await kx(), d = TODAY + ' 00:00:00';
+    let pay = f.reusePayment ? bsKernelPay : null;
+    if (!pay) { const pr = KS.push(BS_DESC.payNoInv, { bp: BP, amt: f.amt, date: d, note: 'M3 ' + f.id }, null, COMP); if (!pr.ok) return { outcome: 'ERROR', error: 'payment: ' + pr.error }; pay = pr.id; bsKernelPay = pay; }
+    const bal = () => cents((kq('SELECT currentbalance b FROM c_bankaccount WHERE c_bankaccount_id=?', [C.bank])[0] || {}).b), b0 = bal();
+    const r = KS.push(BS_DESC.bs, { name: 'M3 ' + f.id + ' ' + Date.now().toString(36), date: d, note: 'M3 ' + f.id, lines: [{ date: d, amt: (Math.round(f.amt * 100) + mut) / 100, pay }] }, null, COMP);
+    if (!r.ok) return kRej(r);
+    const h = kq('SELECT docstatus, beginningbalance, statementdifference, endingbalance FROM c_bankstatement WHERE c_bankstatement_id=?', [r.id])[0], p = kq('SELECT isreconciled FROM c_payment WHERE c_payment_id=?', [pay])[0];
+    return { outcome: 'COMPLETED', docstatus: h.docstatus, beginning: cents(h.beginningbalance), statement_diff: cents(h.statementdifference), ending: cents(h.endingbalance), payment_reconciled: kYN(p.isreconciled),
+      bank_balance_delta: bal() - b0, postings: KR.facts(392, r.id, SCHEMA), postings_euro: KR.facts(392, r.id, SCHEMA2) };
+  };
+}
+// ---- PJI (spec §71): the line number = the kernel's own MAX(Line)+10 (the window default)
+const prePJI = async f => { const KS = await kernelOnce(); await KS.adoptProduct({ query, cfg, product: f.product, client: C.client, locator: f.loc }); };
+function kernelPJI(mut = 0) {
+  return async f => {
+    const { KS, kq, KR } = await kx();
+    const line = Number((kq('SELECT COALESCE(MAX(line),0) m FROM c_projectissue WHERE c_project_id=?', [f.project])[0] || {}).m || 0) + 10;
+    const balK = () => Number((kq('SELECT projectbalanceamt b FROM c_project WHERE c_project_id=?', [f.project])[0] || {}).b || 0), s0 = kLoc(kq, f.product, f.loc), q0 = kCq(kq, f.product), b0 = balK();
+    const r = KS.push(PJI_DESC[f.noProduct ? 'pjiNoProduct' : 'pji'], { project: f.project, line, product: f.product, loc: f.loc, qty: f.qty + mut, date: TODAY + ' 00:00:00', note: 'M3 ' + f.id }, null, COMP);
+    if (!r.ok) return kRej(r);
+    const h = kq('SELECT docstatus FROM c_projectissue WHERE c_projectissue_id=?', [r.id])[0];
+    return { outcome: 'COMPLETED', docstatus: h.docstatus, stock_delta: JSON.stringify({ [`${f.product}@${f.loc}`]: kLoc(kq, f.product, f.loc) - s0 }), cost_qty_delta: JSON.stringify({ [f.product]: kCq(kq, f.product) - q0 }),
+      project_balance_delta: dec4(balK() - b0), postings: KR.facts(623, r.id, SCHEMA), postings_euro: KR.facts(623, r.id, SCHEMA2) };
+  };
+}
+// ---- DDO (spec §72, §G6-l): the pilot carries Libero, so the kernel runs with the twin's Libero bundle started
+const preDDO = async f => { const KS = await kernelOnce(); if (process.env.M3_DDO_BUNDLE !== 'off') await KS.startBundle('libero_manufacturing.mjs', 'org.idempiere.mfg', 'dd_order');
+  for (const p of new Set(f.lines.map(l => l.product))) await KS.adoptProduct({ query, cfg, product: p, client: C.client, locator: [...new Set(f.lines.flatMap(l => [l.from, l.to]))], dates: [f.date] }); };
+function kernelDDO(mut = 0) {
+  return async f => {
+    const { KS, kq } = await kx(), locs = [...new Set(f.lines.flatMap(l => [l.from + ':' + l.product, l.to + ':' + l.product]))], s0 = {};
+    for (const k of locs) { const [lo, p] = k.split(':'); s0[k] = kLoc(kq, +p, +lo); }
+    const r = KS.push(DDO_DESC.ddo, { date: (f.date || TODAY) + ' 00:00:00', note: 'M3 ' + f.id, lines: f.lines.map((l, i) => ({ ...l, qty: l.qty + (i === 0 ? mut : 0) })) }, null, COMP);
+    if (!r.ok) return kRej(r);
+    const h = kq('SELECT docstatus, volume, weight, posted FROM dd_order WHERE dd_order_id=?', [r.id])[0], ls = kq('SELECT m_product_id, qtyordered, qtyreserved, qtydelivered FROM dd_orderline WHERE dd_order_id=?', [r.id]);
+    const sd = {}; for (const k of locs) { const [lo, p] = k.split(':'); const dlt = kLoc(kq, +p, +lo) - s0[k]; if (dlt) sd[k] = dlt; }
+    return { outcome: 'COMPLETED', docstatus: h.docstatus, lines: ls.map(l => `${l.m_product_id}:${Number(l.qtyordered)}:${Number(l.qtyreserved)}:${Number(l.qtydelivered)}`).sort().join('|'),
+      volume: Number(h.volume || 0), weight: Number(h.weight || 0), stock_delta: JSON.stringify(sd), posted: String(h.posted) };
+  };
+}
+
 // ================= corpus (spec §23) =================
 const POSDT = C.dt.pos, STDDT = C.dt.std;
 const sc = (id, facts) => ({ id, facts, legacy: S_KERNEL ? legacyRunK : legacyRun, local: S_KERNEL ? kernelRun(0) : localRun(0) });
@@ -1026,9 +1207,14 @@ const quirks = [
   let fails = 0, incon = 0;
   const forkArms = [];   // §G6-SPEC: arms whose SQLite side is still the scripts/ fork (printed in the verdict)
   // §G6-j M3 time watch: where the witness's wall time goes, per arm (the press allows 600 s per witness; a timeout blocks every ERP press, §G6-h)
+  log(`§M3_TIME arm=module-load s=${process.uptime().toFixed(1)} (wall time before the first arm: fixtures and scratch copies, outside the per-arm clock)`);
   const T0 = Date.now(); let tPrev = T0; const tick = n => { const now = Date.now(); log(`§M3_TIME arm=${n} s=${((now - tPrev) / 1000).toFixed(1)} total=${((now - T0) / 1000).toFixed(1)}`); tPrev = now; };
   const out = (tag, ok, msg) => { log(`${tag} ${ok === 'INCONCLUSIVE' ? 'INCONCLUSIVE' : ok ? 'PASS' : 'FAIL'} ${msg}`); if (ok === 'INCONCLUSIVE') incon++; else if (!ok) fails++; };
   let o2cNeg = null;   // §64 cycle negative control rows
+  // §G6-n: a control row judged nothing unless BOTH sides completed the document — a kernel side that REFUSED differs on every key, which would read as "the perturbation surfaced" (vacuous)
+  const unjudged = r => (r.legacy.outcome === 'COMPLETED' && r.sqlite.outcome === 'COMPLETED') ? false : 'INCONCLUSIVE';
+  // §G6-n: the single-document arms — which engine judged each (printed per arm; an arm on the fork is named in the verdict)
+  const docArm = async n => { log(`§M3_ENGINE arm=${n} side=${DOC_KERNEL ? 'kernel ootb=' + (await kernelOnce()).sha : 'FORK (scripts/doc_poster.js + erp_engine.js)'}`); if (!DOC_KERNEL) forkArms.push(n); };
 
   // §37/§38 C5 handover in miniature: load the generated dict_diff patches (schema + data, legacy values) into the scratch posting db so both sides start from the SAME state
   { const DD = require('./dict_diff'); const sync = [];
@@ -1073,28 +1259,32 @@ const quirks = [
     { id: 'S12b-void-taxed-pos-sale', facts: { doctype: POSDT, action: 'VO', org: 12, wh: 104, deliveryVia: 'D', lines: [{ product: 137, qty: 1 }] }, legacy: V_KERNEL ? legacyVoidK : legacyVoid, local: V_KERNEL ? kernelVoid(0) : localVoid(0) }]), voidSpec, quirks, { log });
   rows.push(...vrows);
   tick('S12-void');
+  await docArm('MOVE');
   // MODEL Inventory Move (spec §56)
-  const mrows = await R.run(keepOnly([{ id: 'MV1-move-inter-org', facts: { id: 'MV1', lines: [{ product: 137, qty: 1, from: 101, to: 102 }] }, legacy: legacyMove, local: localMove(0) },
-    { id: 'MV-REJ-unknown-product', facts: { id: 'MVR', lines: [{ product: 999999, qty: 1, from: 101, to: 102 }] }, legacy: legacyMove, local: localMove(0) }]), moveSpec, quirks, { log });
+  const mrows = await R.run(keepOnly([{ id: 'MV1-move-inter-org', facts: { id: 'MV1', lines: [{ product: 137, qty: 1, from: 101, to: 102 }] }, legacy: DOC_KERNEL ? withPre(preMove, legacyMove) : legacyMove, local: DOC_KERNEL ? kernelMove(0) : localMove(0) },
+    { id: 'MV-REJ-unknown-product', facts: { id: 'MVR', lines: [{ product: 999999, qty: 1, from: 101, to: 102 }] }, legacy: DOC_KERNEL ? withPre(preMove, legacyMove) : legacyMove, local: DOC_KERNEL ? kernelMove(0) : localMove(0) }]), moveSpec, quirks, { log });
   rows.push(...mrows);
   tick('MOVE');
+  await docArm('PAY');
   // MODEL AR Receipt (spec §57)
-  const prows = await R.run(keepOnly([{ id: 'PAY1-receipt-settles-invoice', facts: { id: 'PAY1', lines: [{ product: 137, qty: 1 }] }, legacy: legacyPay, local: localPay(0) },
-    { id: 'PAY-REJ-unknown-invoice', facts: { id: 'PAYR', invoice: 999999999, amt: 1 }, legacy: legacyPay, local: localPay(0) }]), paySpec, quirks, { log });
+  const prows = await R.run(keepOnly([{ id: 'PAY1-receipt-settles-invoice', facts: { id: 'PAY1', lines: [{ product: 137, qty: 1 }] }, legacy: DOC_KERNEL ? withPre(prePay, legacyPay) : legacyPay, local: DOC_KERNEL ? kernelPay(0) : localPay(0) },
+    { id: 'PAY-REJ-unknown-invoice', facts: { id: 'PAYR', invoice: 999999999, amt: 1 }, legacy: DOC_KERNEL ? withPre(prePay, legacyPay) : legacyPay, local: DOC_KERNEL ? kernelPay(0) : localPay(0) }]), paySpec, quirks, { log });
   rows.push(...prows);
   tick('PAY');
+  await docArm('INV');
   // MODEL AR Invoice direct (spec §58)
-  const irows = await R.run(keepOnly([{ id: 'INV1-ar-invoice-taxed-direct', facts: { id: 'INV1', org: 12, wh: 104, lines: [{ product: 137, qty: 2 }] }, legacy: legacyInvoice, local: localInvoice(0) },
-    { id: 'INV2-ar-invoice-product-not-on-pricelist', facts: { id: 'INV2', org: 12, wh: 104, lines: [{ product: 122, qty: 1 }] }, legacy: legacyInvoice, local: localInvoice(0) },
-    { id: 'INV-REJ-unknown-product', facts: { id: 'INVR', org: 12, wh: 104, lines: [{ product: 999999, qty: 1 }] }, legacy: legacyInvoice, local: localInvoice(0) }]), invSpec, quirks, { log });
+  const irows = await R.run(keepOnly([{ id: 'INV1-ar-invoice-taxed-direct', facts: { id: 'INV1', org: 12, wh: 104, lines: [{ product: 137, qty: 2 }] }, legacy: legacyInvoice, local: DOC_KERNEL ? kernelInvoice(0) : localInvoice(0) },
+    { id: 'INV2-ar-invoice-product-not-on-pricelist', facts: { id: 'INV2', org: 12, wh: 104, lines: [{ product: 122, qty: 1 }] }, legacy: legacyInvoice, local: DOC_KERNEL ? kernelInvoice(0) : localInvoice(0) },
+    { id: 'INV-REJ-unknown-product', facts: { id: 'INVR', org: 12, wh: 104, lines: [{ product: 999999, qty: 1 }] }, legacy: legacyInvoice, local: DOC_KERNEL ? kernelInvoice(0) : localInvoice(0) }]), invSpec, quirks, { log });
   rows.push(...irows);
   tick('INV');
+  await docArm('PI');
   // MODEL Physical Inventory (spec §59): QtyBook = legacy on-hand at locator 101 now; the same book/count facts go to both sides
   const book137 = await locStock(137, 101);
   log(`§PI_FACTS product=137 locator=101 qtybook=${book137}`);
-  const pirows = await R.run(keepOnly([{ id: 'PI1-physical-inventory-gain', facts: { id: 'PI1', lines: [{ product: 137, loc: 101, book: book137, count: book137 + 2 }] }, legacy: legacyInventory, local: localInventory(0) },
-    { id: 'PI2-physical-inventory-loss', facts: { id: 'PI2', lines: [{ product: 137, loc: 101, book: book137 + 2, count: book137 + 1 }] }, legacy: legacyInventory, local: localInventory(0) },
-    { id: 'PI-REJ-unknown-product', facts: { id: 'PIR', lines: [{ product: 999999, loc: 101, book: 0, count: 1 }] }, legacy: legacyInventory, local: localInventory(0) }]), piSpec, quirks, { log });
+  const pirows = await R.run(keepOnly([{ id: 'PI1-physical-inventory-gain', facts: { id: 'PI1', lines: [{ product: 137, loc: 101, book: book137, count: book137 + 2 }] }, legacy: DOC_KERNEL ? withPre(prePI, legacyInventory) : legacyInventory, local: DOC_KERNEL ? kernelInventory(0) : localInventory(0) },
+    { id: 'PI2-physical-inventory-loss', facts: { id: 'PI2', lines: [{ product: 137, loc: 101, book: book137 + 2, count: book137 + 1 }] }, legacy: DOC_KERNEL ? withPre(prePI, legacyInventory) : legacyInventory, local: DOC_KERNEL ? kernelInventory(0) : localInventory(0) },
+    { id: 'PI-REJ-unknown-product', facts: { id: 'PIR', lines: [{ product: 999999, loc: 101, book: 0, count: 1 }] }, legacy: DOC_KERNEL ? withPre(prePI, legacyInventory) : legacyInventory, local: DOC_KERNEL ? kernelInventory(0) : localInventory(0) }]), piSpec, quirks, { log });
   rows.push(...pirows);
   tick('PI');
   // FULL CYCLE Order-to-Cash (spec §64): six chained steps, legacy first, compared after EVERY step (each step its own key set)
@@ -1160,49 +1350,58 @@ const quirks = [
   if (o2cNeg) out('§M3_O2C_NEGATIVE_CONTROL', o2cNeg[0].verdict === 'MATCH' && o2cNeg[1].verdict === 'MATCH' && o2cNeg[2].verdict === 'SQLITE-GAP' && ['inv_lines', 'grand_total', 'books', 'bp_delta'].every(k => o2cNeg[2].gaps.some(g => g.key === k)),
     `+1¢ on the SQLite invoice price ⇒ SO=${o2cNeg[0].verdict} SHIP=${o2cNeg[1].verdict} INV=${o2cNeg[2].verdict} gaps=${o2cNeg[2].gaps.map(g => g.key).join(',')}`);
   tick('P2P');
+  await docArm('REQ');
   // MODEL Purchase Requisition (spec §66)
-  rows.push(...await R.run(keepOnly([{ id: 'REQ1-purchase-requisition', facts: { id: 'REQ1', lines: [{ product: 139, qty: 3 }] }, legacy: legacyReq, local: localReq(0) },
-    { id: 'REQ-REJ-no-requester', facts: { id: 'REQR', noUser: true, lines: [{ product: 139, qty: 3 }] }, legacy: legacyReq, local: localReq(0) }]), reqSpec, quirks, { log }));
-  if (!only) { const rneg = await R.run([{ id: 'NEG-req-control', facts: { id: 'REQN', lines: [{ product: 139, qty: 3 }] }, legacy: legacyReq, local: localReq(1) }], reqSpec, quirks, { log });
-    out('§M3_REQ_NEGATIVE_CONTROL', rneg[0].verdict === 'SQLITE-GAP' && ['lines', 'total_cents'].every(k => rneg[0].gaps.some(g => g.key === k)), `+1¢ on the SQLite requisition price ⇒ verdict=${rneg[0].verdict} gaps=${rneg[0].gaps.map(g => g.key).join(',')}`); }
+  rows.push(...await R.run(keepOnly([{ id: 'REQ1-purchase-requisition', facts: { id: 'REQ1', lines: [{ product: 139, qty: 3 }] }, legacy: legacyReq, local: DOC_KERNEL ? kernelReq(0) : localReq(0) },
+    { id: 'REQ-REJ-no-requester', facts: { id: 'REQR', noUser: true, lines: [{ product: 139, qty: 3 }] }, legacy: legacyReq, local: DOC_KERNEL ? kernelReq(0) : localReq(0) }]), reqSpec, quirks, { log }));
+  if (!only) { const rneg = await R.run([{ id: 'NEG-req-control', facts: { id: 'REQN', lines: [{ product: 139, qty: 3 }] }, legacy: legacyReq, local: DOC_KERNEL ? kernelReq(1) : localReq(1) }], reqSpec, quirks, { log });
+    out('§M3_REQ_NEGATIVE_CONTROL', (DOC_KERNEL && unjudged(rneg[0])) || (rneg[0].verdict === 'SQLITE-GAP' && ['lines', 'total_cents'].every(k => rneg[0].gaps.some(g => g.key === k))), `+1¢ on the SQLite requisition price ⇒ verdict=${rneg[0].verdict} gaps=${rneg[0].gaps.map(g => g.key).join(',')}`); }
   tick('REQ');
+  await docArm('CASH');
   // MODEL Cash Journal (spec §66)
-  rows.push(...await R.run(keepOnly([{ id: 'CASH1-cash-journal-settles-invoice', facts: { id: 'CASH1', lines: [{ product: 137, qty: 1 }] }, legacy: legacyCash, local: localCash(0) },
-    { id: 'CASH1c-cash-journal-composite-control', facts: { id: 'CASH1c', composite: true, lines: [{ product: 137, qty: 1 }] }, legacy: legacyCash, local: localCash(0) },
-    { id: 'CASH1b-cash-journal-saved-then-completed', facts: { id: 'CASH1b', split: true, lines: [{ product: 137, qty: 1 }] }, legacy: legacyCash, local: localCash(0) },
-    { id: 'CASH-REJ-invoice-not-completed', facts: { id: 'CASHR', draft: true, lines: [{ product: 137, qty: 1 }] }, legacy: legacyCash, local: localCash(0) }]), cashSpec, quirks, { log }));
-  if (!only) { const cneg = await R.run([{ id: 'NEG-cash-control', facts: { id: 'CASHN', lines: [{ product: 137, qty: 1 }] }, legacy: legacyCash, local: localCash(1) }], cashSpec, quirks, { log });
-    out('§M3_CASH_NEGATIVE_CONTROL', cneg[0].verdict === 'SQLITE-GAP' && ['statement_diff', 'ispaid'].every(k => cneg[0].gaps.some(g => g.key === k)), `+1¢ on the SQLite cash line ⇒ verdict=${cneg[0].verdict} gaps=${cneg[0].gaps.map(g => g.key).join(',')}`);
+  rows.push(...await R.run(keepOnly([{ id: 'CASH1-cash-journal-settles-invoice', facts: { id: 'CASH1', lines: [{ product: 137, qty: 1 }] }, legacy: DOC_KERNEL ? withPre(preCash, legacyCash) : legacyCash, local: DOC_KERNEL ? kernelCash(0) : localCash(0) },
+    { id: 'CASH1c-cash-journal-composite-control', facts: { id: 'CASH1c', composite: true, lines: [{ product: 137, qty: 1 }] }, legacy: DOC_KERNEL ? withPre(preCash, legacyCash) : legacyCash, local: DOC_KERNEL ? kernelCash(0) : localCash(0) },
+    { id: 'CASH1b-cash-journal-saved-then-completed', facts: { id: 'CASH1b', split: true, lines: [{ product: 137, qty: 1 }] }, legacy: DOC_KERNEL ? withPre(preCash, legacyCash) : legacyCash, local: DOC_KERNEL ? kernelCash(0) : localCash(0) },
+    { id: 'CASH-REJ-invoice-not-completed', facts: { id: 'CASHR', draft: true, lines: [{ product: 137, qty: 1 }] }, legacy: DOC_KERNEL ? withPre(preCash, legacyCash) : legacyCash, local: DOC_KERNEL ? kernelCash(0) : localCash(0) }]), cashSpec, quirks, { log }));
+  if (!only) { const cneg = await R.run([{ id: 'NEG-cash-control', facts: { id: 'CASHN', lines: [{ product: 137, qty: 1 }] }, legacy: DOC_KERNEL ? withPre(preCash, legacyCash) : legacyCash, local: DOC_KERNEL ? kernelCash(1) : localCash(1) }], cashSpec, quirks, { log });
+    out('§M3_CASH_NEGATIVE_CONTROL', (DOC_KERNEL && unjudged(cneg[0])) || (cneg[0].verdict === 'SQLITE-GAP' && ['statement_diff', 'ispaid'].every(k => cneg[0].gaps.some(g => g.key === k))), `+1¢ on the SQLite cash line ⇒ verdict=${cneg[0].verdict} gaps=${cneg[0].gaps.map(g => g.key).join(',')}`);
     // §68 (F32) mode control: the SQLite side read with CLIENT_ACCOUNTING flipped to Q (legacy stays I) MUST differ on the allocation books — proves the mirrored setting governs the rule
-    const mode = (gb.prepare("SELECT value v FROM ad_sysconfig WHERE name='CLIENT_ACCOUNTING'").get() || {}).v;
-    const cmode = await R.run([{ id: 'NEG-cash-mode-control', facts: { id: 'CASHM', composite: true, lines: [{ product: 137, qty: 1 }] }, legacy: legacyCash, local: localCash(0, 'Q') }], cashSpec, quirks, { log });
-    out('§M3_CASH_MODE_CONTROL', mode === 'I' && cmode[0].verdict === 'SQLITE-GAP' && ['books_alloc', 'books_alloc_euro'].every(k => cmode[0].gaps.some(g => g.key === k)) && cmode[0].gaps.length === 2,
+    const mode = DOC_KERNEL ? ((await kernelOnce()).q("SELECT value v FROM ad_sysconfig WHERE name='CLIENT_ACCOUNTING' AND ad_client_id IN (0,?) ORDER BY ad_client_id DESC", [C.client])[0] || {}).v : (gb.prepare("SELECT value v FROM ad_sysconfig WHERE name='CLIENT_ACCOUNTING'").get() || {}).v;
+    const cmode = await R.run([{ id: 'NEG-cash-mode-control', facts: { id: 'CASHM', composite: true, lines: [{ product: 137, qty: 1 }] }, legacy: DOC_KERNEL ? withPre(preCash, legacyCash) : legacyCash, local: DOC_KERNEL ? kernelCash(0, 'Q') : localCash(0, 'Q') }], cashSpec, quirks, { log });
+    out('§M3_CASH_MODE_CONTROL', (DOC_KERNEL && unjudged(cmode[0])) || (mode === 'I' && cmode[0].verdict === 'SQLITE-GAP' && ['books_alloc', 'books_alloc_euro'].every(k => cmode[0].gaps.some(g => g.key === k)) && cmode[0].gaps.length === 2),
       `synced CLIENT_ACCOUNTING=${mode}; SQLite read as Q on the CASH1 shape ⇒ verdict=${cmode[0].verdict} gaps=${cmode[0].gaps.map(g => g.key).join(',')} (must be exactly the 2 allocation-book keys)`); }
   tick('CASH');
+  await docArm('GLJ');
   // MODEL GL Journal (spec §69)
-  rows.push(...await R.run(keepOnly([{ id: 'GLJ1-gl-journal-balanced', facts: { id: 'GLJ1', lines: [{ account: 474, dr: 100, cr: 0 }, { account: 484, dr: 0, cr: 100 }] }, legacy: legacyGLJ, local: localGLJ(0) },
-    { id: 'GLJ-UNBAL-suspense-balanced', facts: { id: 'GLJU', lines: [{ account: 474, dr: 100, cr: 0 }, { account: 484, dr: 0, cr: 90 }] }, legacy: legacyGLJ, local: localGLJ(0) },
-    { id: 'GLJ-REJ-doc-controlled-account', facts: { id: 'GLJR', lines: [{ account: 508, dr: 100, cr: 0 }, { account: 484, dr: 0, cr: 100 }] }, legacy: legacyGLJ, local: localGLJ(0) }]), gljSpec, quirks, { log }));
-  if (!only) { const gneg = await R.run([{ id: 'NEG-glj-control', facts: { id: 'GLJN', lines: [{ account: 474, dr: 100, cr: 0 }, { account: 484, dr: 0, cr: 100 }] }, legacy: legacyGLJ, local: localGLJ(1) }], gljSpec, quirks, { log });
-    out('§M3_GLJ_NEGATIVE_CONTROL', gneg[0].verdict === 'SQLITE-GAP' && ['total_dr', 'lines', 'postings'].every(k => gneg[0].gaps.some(g => g.key === k)), `+1¢ on the SQLite journal line ⇒ verdict=${gneg[0].verdict} gaps=${gneg[0].gaps.map(g => g.key).join(',')}`); }
+  rows.push(...await R.run(keepOnly([{ id: 'GLJ1-gl-journal-balanced', facts: { id: 'GLJ1', lines: [{ account: 474, dr: 100, cr: 0 }, { account: 484, dr: 0, cr: 100 }] }, legacy: legacyGLJ, local: DOC_KERNEL ? kernelGLJ(0) : localGLJ(0) },
+    { id: 'GLJ-UNBAL-suspense-balanced', facts: { id: 'GLJU', lines: [{ account: 474, dr: 100, cr: 0 }, { account: 484, dr: 0, cr: 90 }] }, legacy: legacyGLJ, local: DOC_KERNEL ? kernelGLJ(0) : localGLJ(0) },
+    { id: 'GLJ-REJ-doc-controlled-account', facts: { id: 'GLJR', lines: [{ account: 508, dr: 100, cr: 0 }, { account: 484, dr: 0, cr: 100 }] }, legacy: legacyGLJ, local: DOC_KERNEL ? kernelGLJ(0) : localGLJ(0) }]), gljSpec, quirks, { log }));
+  if (!only) { const gneg = await R.run([{ id: 'NEG-glj-control', facts: { id: 'GLJN', lines: [{ account: 474, dr: 100, cr: 0 }, { account: 484, dr: 0, cr: 100 }] }, legacy: legacyGLJ, local: DOC_KERNEL ? kernelGLJ(1) : localGLJ(1) }], gljSpec, quirks, { log });
+    out('§M3_GLJ_NEGATIVE_CONTROL', (DOC_KERNEL && unjudged(gneg[0])) || (gneg[0].verdict === 'SQLITE-GAP' && ['total_dr', 'lines', 'postings'].every(k => gneg[0].gaps.some(g => g.key === k))), `+1¢ on the SQLite journal line ⇒ verdict=${gneg[0].verdict} gaps=${gneg[0].gaps.map(g => g.key).join(',')}`); }
   tick('GLJ');
+  await docArm('BS');
   // MODEL Bank Statement (spec §70)
-  rows.push(...await R.run(keepOnly([{ id: 'BS1-bank-statement-matches-receipt', facts: { id: 'BS1', amt: 7.77 }, legacy: legacyBS, local: localBS(0) },
-    { id: 'BS-REJ-payment-already-reconciled', facts: { id: 'BSR', amt: 7.77, reusePayment: true }, legacy: legacyBS, local: localBS(0) }]), bsSpec, quirks, { log }));
-  if (!only) { const bneg = await R.run([{ id: 'NEG-bs-control', facts: { id: 'BSN', amt: 7.77 }, legacy: legacyBS, local: localBS(1) }], bsSpec, quirks, { log });
-    out('§M3_BS_NEGATIVE_CONTROL', bneg[0].verdict === 'SQLITE-GAP' && ['statement_diff', 'ending', 'postings'].every(k => bneg[0].gaps.some(g => g.key === k)), `+1¢ on the SQLite statement line ⇒ verdict=${bneg[0].verdict} gaps=${bneg[0].gaps.map(g => g.key).join(',')}`); }
+  rows.push(...await R.run(keepOnly([{ id: 'BS1-bank-statement-matches-receipt', facts: { id: 'BS1', amt: 7.77 }, legacy: DOC_KERNEL ? withPre(preBS, legacyBS) : legacyBS, local: DOC_KERNEL ? kernelBS(0) : localBS(0) },
+    { id: 'BS-REJ-payment-already-reconciled', facts: { id: 'BSR', amt: 7.77, reusePayment: true }, legacy: DOC_KERNEL ? withPre(preBS, legacyBS) : legacyBS, local: DOC_KERNEL ? kernelBS(0) : localBS(0) }]), bsSpec, quirks, { log }));
+  if (!only) { const bneg = await R.run([{ id: 'NEG-bs-control', facts: { id: 'BSN', amt: 7.77 }, legacy: DOC_KERNEL ? withPre(preBS, legacyBS) : legacyBS, local: DOC_KERNEL ? kernelBS(1) : localBS(1) }], bsSpec, quirks, { log });
+    out('§M3_BS_NEGATIVE_CONTROL', (DOC_KERNEL && unjudged(bneg[0])) || (bneg[0].verdict === 'SQLITE-GAP' && ['statement_diff', 'ending', 'postings'].every(k => bneg[0].gaps.some(g => g.key === k))), `+1¢ on the SQLite statement line ⇒ verdict=${bneg[0].verdict} gaps=${bneg[0].gaps.map(g => g.key).join(',')}`); }
   tick('BS');
+  await docArm('PJI');
   // MODEL Project Issue (spec §71) — product 139 (replenished every run by the P2P receipt): issuing 137 drained the costed qty the O2C/S12 suites ship (§76)
-  rows.push(...await R.run(keepOnly([{ id: 'PJI1-project-issue-stocked-item', facts: { id: 'PJI1', project: 100, product: 139, loc: 101, qty: 1 }, legacy: legacyPJI, local: localPJI(0) },
-    { id: 'PJI-REJ-no-product', facts: { id: 'PJIR', project: 100, product: 139, loc: 101, qty: 1, noProduct: true }, legacy: legacyPJI, local: localPJI(0) }]), pjiSpec, quirks, { log }));
-  if (!only) { const jneg = await R.run([{ id: 'NEG-pji-control', facts: { id: 'PJIN', project: 100, product: 139, loc: 101, qty: 1 }, legacy: legacyPJI, local: localPJI(1) }], pjiSpec, quirks, { log });
-    out('§M3_PJI_NEGATIVE_CONTROL', jneg[0].verdict === 'SQLITE-GAP' && ['stock_delta', 'cost_qty_delta', 'postings'].every(k => jneg[0].gaps.some(g => g.key === k)), `+1 qty on the SQLite issue ⇒ verdict=${jneg[0].verdict} gaps=${jneg[0].gaps.map(g => g.key).join(',')}`); }
+  rows.push(...await R.run(keepOnly([{ id: 'PJI1-project-issue-stocked-item', facts: { id: 'PJI1', project: 100, product: 139, loc: 101, qty: 1 }, legacy: DOC_KERNEL ? withPre(prePJI, legacyPJI) : legacyPJI, local: DOC_KERNEL ? kernelPJI(0) : localPJI(0) },
+    { id: 'PJI-REJ-no-product', facts: { id: 'PJIR', project: 100, product: 139, loc: 101, qty: 1, noProduct: true }, legacy: DOC_KERNEL ? withPre(prePJI, legacyPJI) : legacyPJI, local: DOC_KERNEL ? kernelPJI(0) : localPJI(0) }]), pjiSpec, quirks, { log }));
+  if (!only) { const jneg = await R.run([{ id: 'NEG-pji-control', facts: { id: 'PJIN', project: 100, product: 139, loc: 101, qty: 1 }, legacy: DOC_KERNEL ? withPre(prePJI, legacyPJI) : legacyPJI, local: DOC_KERNEL ? kernelPJI(1) : localPJI(1) }], pjiSpec, quirks, { log });
+    out('§M3_PJI_NEGATIVE_CONTROL', (DOC_KERNEL && unjudged(jneg[0])) || (jneg[0].verdict === 'SQLITE-GAP' && ['stock_delta', 'cost_qty_delta', 'postings'].every(k => jneg[0].gaps.some(g => g.key === k))), `+1 qty on the SQLite issue ⇒ verdict=${jneg[0].verdict} gaps=${jneg[0].gaps.map(g => g.key).join(',')}`); }
   tick('PJI');
+  await docArm('DDO');
   // MODEL Distribution Order (spec §72)
-  rows.push(...await R.run(keepOnly([{ id: 'DDO1-distribution-order-to-transit', facts: { id: 'DDO1', lines: [{ product: 137, qty: 2, from: 101, to: 50000 }] }, legacy: legacyDDO, local: localDDO(0) },
-    { id: 'DDO-REJ-date-without-period', facts: { id: 'DDOR', date: '2000-06-01', lines: [{ product: 137, qty: 2, from: 101, to: 50000 }] }, legacy: legacyDDO, local: localDDO(0) }]), ddoSpec, quirks, { log }));
-  if (!only) { const dneg = await R.run([{ id: 'NEG-ddo-control', facts: { id: 'DDON', lines: [{ product: 137, qty: 2, from: 101, to: 50000 }] }, legacy: legacyDDO, local: localDDO(0, 'Q') }], ddoSpec, quirks, { log });
-    out('§M3_DDO_NEGATIVE_CONTROL', dneg[0].verdict === 'SQLITE-GAP' && dneg[0].gaps.some(g => g.key === 'outcome'), `the SQLite side read as Q (legacy I refuses: no Doc_DDOrder class) ⇒ verdict=${dneg[0].verdict} gaps=${dneg[0].gaps.map(g => g.key).join(',')}`); }
+  rows.push(...await R.run(keepOnly([{ id: 'DDO1-distribution-order-to-transit', facts: { id: 'DDO1', lines: [{ product: 137, qty: 2, from: 101, to: 50000 }] }, legacy: DOC_KERNEL ? withPre(preDDO, legacyDDO) : legacyDDO, local: DOC_KERNEL ? kernelDDO(0) : localDDO(0) },
+    { id: 'DDO-REJ-date-without-period', facts: { id: 'DDOR', date: '2000-06-01', lines: [{ product: 137, qty: 2, from: 101, to: 50000 }] }, legacy: DOC_KERNEL ? withPre(preDDO, legacyDDO) : legacyDDO, local: DOC_KERNEL ? kernelDDO(0) : localDDO(0) }]), ddoSpec, quirks, { log }));
+  if (!only) { const dneg = await R.run([{ id: 'NEG-ddo-control', facts: { id: 'DDON', lines: [{ product: 137, qty: 2, from: 101, to: 50000 }] }, legacy: DOC_KERNEL ? withPre(preDDO, legacyDDO) : legacyDDO, local: DOC_KERNEL ? kernelDDO(1) : localDDO(0, 'Q') }], ddoSpec, quirks, { log });
+    out('§M3_DDO_NEGATIVE_CONTROL', (DOC_KERNEL && unjudged(dneg[0])) || (dneg[0].verdict === 'SQLITE-GAP' && dneg[0].gaps.some(g => g.key === (DOC_KERNEL ? 'lines' : 'outcome'))),
+      (DOC_KERNEL ? '+1 qty on the kernel order line (must surface on lines)' : 'the SQLite side read as Q (legacy I refuses: no Doc_DDOrder class)') + ` ⇒ verdict=${dneg[0].verdict} gaps=${dneg[0].gaps.map(g => g.key).join(',')}`); }
+  // §G6-n.3: the Libero bundle served the DDO arm only — stopped before the rows that follow, which legacy runs with its validator not acting
+  if (DOC_KERNEL && process.env.M3_DDO_BUNDLE !== 'off') { const sb = await (await kernelOnce()).stopBundle('org.idempiere.mfg', /libero|mfg/i); if (sb) out('§M3_DDO_BUNDLE_STOPPED', sb.hooksLeft === 0, `state=${sb.state} hooks_left=${sb.hooksLeft}`); }
   if (only) onlyExit();
   const by = Object.fromEntries(rows.map(r => [r.id, r]));
   for (const r of rows) metaLine(r);
@@ -1225,18 +1424,18 @@ const quirks = [
   const vneg = await R.run([{ id: 'NEG-void-control', facts: { doctype: POSDT, action: 'VO', lines: [{ product: 137, qty: 1 }] }, legacy: V_KERNEL ? legacyVoidK : legacyVoid, local: V_KERNEL ? kernelVoid(1) : localVoid(1) }], voidSpec, quirks, { log });
   out('§M3_VOID_NEGATIVE_CONTROL', vneg[0].verdict === 'SQLITE-GAP' && vneg[0].gaps.some(g => g.key === 'post_inv_orig'), `+1 cent on the SQLite invoice ⇒ verdict=${vneg[0].verdict} (must be SQLITE-GAP on post_inv_orig)`);
   // §56 negative control for the movement key set: +1 qty on the SQLite side MUST surface as a gap on lines/stock/books
-  const mneg = await R.run([{ id: 'NEG-move-control', facts: { id: 'MVN', lines: [{ product: 137, qty: 1, from: 101, to: 102 }] }, legacy: legacyMove, local: localMove(1) }], moveSpec, quirks, { log });
-  out('§M3_MOVE_NEGATIVE_CONTROL', mneg[0].verdict === 'SQLITE-GAP' && ['lines', 'stock_delta', 'postings'].every(k => mneg[0].gaps.some(g => g.key === k)), `+1 qty on the SQLite move ⇒ verdict=${mneg[0].verdict} gaps=${mneg[0].gaps.map(g => g.key).join(',')}`);
+  const mneg = await R.run([{ id: 'NEG-move-control', facts: { id: 'MVN', lines: [{ product: 137, qty: 1, from: 101, to: 102 }] }, legacy: DOC_KERNEL ? withPre(preMove, legacyMove) : legacyMove, local: DOC_KERNEL ? kernelMove(1) : localMove(1) }], moveSpec, quirks, { log });
+  out('§M3_MOVE_NEGATIVE_CONTROL', (DOC_KERNEL && unjudged(mneg[0])) || (mneg[0].verdict === 'SQLITE-GAP' && ['lines', 'stock_delta', 'postings'].every(k => mneg[0].gaps.some(g => g.key === k))), `+1 qty on the SQLite move ⇒ verdict=${mneg[0].verdict} gaps=${mneg[0].gaps.map(g => g.key).join(',')}`);
   // §57 negative control for the payment key set: +1¢ on the SQLite receipt MUST surface (invoice not fully paid, books differ)
-  const pneg = await R.run([{ id: 'NEG-pay-control', facts: { id: 'PAYN', lines: [{ product: 137, qty: 1 }] }, legacy: legacyPay, local: localPay(1) }], paySpec, quirks, { log });
-  out('§M3_PAY_NEGATIVE_CONTROL', pneg[0].verdict === 'SQLITE-GAP' && ['invoice_paid', 'postings_payment'].every(k => pneg[0].gaps.some(g => g.key === k)), `+1¢ on the SQLite receipt ⇒ verdict=${pneg[0].verdict} gaps=${pneg[0].gaps.map(g => g.key).join(',')}`);
+  const pneg = await R.run([{ id: 'NEG-pay-control', facts: { id: 'PAYN', lines: [{ product: 137, qty: 1 }] }, legacy: DOC_KERNEL ? withPre(prePay, legacyPay) : legacyPay, local: DOC_KERNEL ? kernelPay(1) : localPay(1) }], paySpec, quirks, { log });
+  out('§M3_PAY_NEGATIVE_CONTROL', (DOC_KERNEL && unjudged(pneg[0])) || (pneg[0].verdict === 'SQLITE-GAP' && ['invoice_paid', 'postings_payment'].every(k => pneg[0].gaps.some(g => g.key === k))), `+1¢ on the SQLite receipt ⇒ verdict=${pneg[0].verdict} gaps=${pneg[0].gaps.map(g => g.key).join(',')}`);
   // §58 negative control for the direct-invoice key set: +1¢ on the SQLite line MUST surface (totals, tax base, books)
-  const ineg = await R.run([{ id: 'NEG-inv-control', facts: { id: 'INVN', org: 12, wh: 104, lines: [{ product: 137, qty: 2 }] }, legacy: legacyInvoice, local: localInvoice(1) }], invSpec, quirks, { log });
-  out('§M3_INV_NEGATIVE_CONTROL', ineg[0].verdict === 'SQLITE-GAP' && ['total_cents', 'grand_total_cents', 'postings'].every(k => ineg[0].gaps.some(g => g.key === k)), `+1¢ on the SQLite invoice line ⇒ verdict=${ineg[0].verdict} gaps=${ineg[0].gaps.map(g => g.key).join(',')}`);
+  const ineg = await R.run([{ id: 'NEG-inv-control', facts: { id: 'INVN', org: 12, wh: 104, lines: [{ product: 137, qty: 2 }] }, legacy: legacyInvoice, local: DOC_KERNEL ? kernelInvoice(1) : localInvoice(1) }], invSpec, quirks, { log });
+  out('§M3_INV_NEGATIVE_CONTROL', (DOC_KERNEL && unjudged(ineg[0])) || (ineg[0].verdict === 'SQLITE-GAP' && ['total_cents', 'grand_total_cents', 'postings'].every(k => ineg[0].gaps.some(g => g.key === k))), `+1¢ on the SQLite invoice line ⇒ verdict=${ineg[0].verdict} gaps=${ineg[0].gaps.map(g => g.key).join(',')}`);
   // §59 negative control for the inventory key set: +1 counted on the SQLite side MUST surface (lines, stock, books, costed qty)
   const b0 = await locStock(137, 101);
-  const pineg = await R.run([{ id: 'NEG-pi-control', facts: { id: 'PIN', lines: [{ product: 137, loc: 101, book: b0, count: b0 + 1 }] }, legacy: legacyInventory, local: localInventory(1) }], piSpec, quirks, { log });
-  out('§M3_PI_NEGATIVE_CONTROL', pineg[0].verdict === 'SQLITE-GAP' && ['lines', 'stock_delta', 'postings'].every(k => pineg[0].gaps.some(g => g.key === k)), `+1 counted on the SQLite side ⇒ verdict=${pineg[0].verdict} gaps=${pineg[0].gaps.map(g => g.key).join(',')}`);
+  const pineg = await R.run([{ id: 'NEG-pi-control', facts: { id: 'PIN', lines: [{ product: 137, loc: 101, book: b0, count: b0 + 1 }] }, legacy: DOC_KERNEL ? withPre(prePI, legacyInventory) : legacyInventory, local: DOC_KERNEL ? kernelInventory(1) : localInventory(1) }], piSpec, quirks, { log });
+  out('§M3_PI_NEGATIVE_CONTROL', (DOC_KERNEL && unjudged(pineg[0])) || (pineg[0].verdict === 'SQLITE-GAP' && ['lines', 'stock_delta', 'postings'].every(k => pineg[0].gaps.some(g => g.key === k))), `+1 counted on the SQLite side ⇒ verdict=${pineg[0].verdict} gaps=${pineg[0].gaps.map(g => g.key).join(',')}`);
   // §42 F7 rule branches the corpus cannot reach (S8b/S8d stop at the price rule first, like legacy): no period, before history, inside window, standard control
   { const P = (dt, data) => E.periodOpen(data || periodData, dt, 'SOO', TODAY);
     const std = { schema: { autoperiodcontrol: 'N' }, periods: periodData.periods };
@@ -1300,6 +1499,6 @@ const quirks = [
   log(`§M3_INCONCLUSIVE_KEYS ${incKeys.join(',') || 'none'}`);
   log(`§M3_FINDINGS sqlite_gaps=${gaps.length} (${[...new Set(rows.filter(r => r.verdict === 'SQLITE-GAP').map(r => r.id))].join(',') || 'none'}) — these are the parallel-run product, not harness failures`);
   tick('harness-checks');
-  log(`§M3_VERDICT HARNESS-${fails ? 'FAIL' : incon ? 'PASS-with-INCONCLUSIVE' : 'PASS'} fails=${fails} inconclusive=${incon} findings=${gaps.length} inconclusive_keys=${incKeys.length} kernel_arms=${['S-corpus', 'S12-void', 'O2C', 'P2P'].filter(a => !forkArms.includes(a)).join(',') || 'none'} fork_arms=${forkArms.concat(['F9', 'single-doc arms']).join(',')}`);
+  log(`§M3_VERDICT HARNESS-${fails ? 'FAIL' : incon ? 'PASS-with-INCONCLUSIVE' : 'PASS'} fails=${fails} inconclusive=${incon} findings=${gaps.length} inconclusive_keys=${incKeys.length} kernel_arms=${['S-corpus', 'S12-void', 'O2C', 'P2P', 'MOVE', 'PAY', 'INV', 'PI', 'REQ', 'CASH', 'GLJ', 'BS', 'PJI', 'DDO'].filter(a => !forkArms.includes(a)).join(',') || 'none'} fork_arms=${forkArms.concat(['F9']).join(',')}`);
   process.exit(fails ? 1 : 0);
 })().catch(e => { log('§M3_VERDICT HARNESS-FAIL exception ' + e.stack); process.exit(2); });

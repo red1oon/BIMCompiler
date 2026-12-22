@@ -11,7 +11,9 @@ async function open({ ootb, session, today, log }) {
   const ERP = path.join(ootb, 'erp');
   const K = require(path.join(ERP, 'ws_kernel.js')), k = await K.load(), ML = k.ML;
   const page = fs.readFileSync(path.join(ERP, 'idempiere.html'), 'utf8');
-  (page.match(/<script src="(model_[a-z_]+\.js)/g) || []).forEach(m => require(path.join(ERP, m.replace('<script src="', ''))));   // the page's model classes, as W-REPSCOPE loads them
+  // the page's model classes, as W-REPSCOPE loads them — each also under the GLOBAL name the page gives it (`root.ModelX = factory(…)` in the file): a plugin bundle reads those globals (§G6-n, NEG-pay:
+  //   with the Libero bundle started and no globals, a sale died "Cannot read properties of undefined (reading 'D')")
+  (page.match(/<script src="(model_[a-z_]+\.js)/g) || []).forEach(m => { const f = path.join(ERP, m.replace('<script src="', '')), mod = require(f), g = (fs.readFileSync(f, 'utf8').match(/\broot\.(Model[A-Za-z]+)\s*=\s*factory/) || [])[1]; if (g && globalThis[g] === undefined) globalThis[g] = mod; });
   require(path.join(ERP, 'ad_callout.js')).bind((sql, p) => k.q(sql, p), { now: () => Date.now() });                              // the page's callout binding (crud_overlay.js), as W-DOCACTION-4
   const S = Object.assign({ clientId: 11, orgId: 11, userId: 101, roleId: 102, warehouseId: 103, actor: 'bridge:m3-kernel' }, session || {});
   const q = (sql, p) => k.q(sql, p || []);
@@ -39,8 +41,14 @@ async function open({ ootb, session, today, log }) {
   const val = (spec, src) => spec.const !== undefined ? spec.const : (spec.path ? src[spec.path] : undefined);
   function rowOf(fields, src) { const o = {}; for (const [col, spec] of Object.entries(fields || {})) { const v = val(spec, src); if (v !== undefined) o[col.toLowerCase()] = v; } return o; }
   // push(desc, payload): header -> lines -> doc action, as createLink's SyncOrder composite does on legacy
-  function push(desc, payload, session) { const prev = over; over = session || null; try { return push1(desc, payload); } finally { over = prev; } }
-  function push1(desc, payload) {
+  // opts.composite (§G6-n): header + lines + doc action are ONE transaction, as legacy's composite_operation (CompositeServiceImpl) — a refusal anywhere rolls the whole document back
+  //   (the kernel's own composite: ws_kernel.js compositeBegin / Commit / Rollback). A descriptor whose docAction is `separateCall` commits the saved document first (the window shape, §D7).
+  function push(desc, payload, session, opts) {
+    const prev = over; over = session || null; const C = opts && opts.composite ? k.composite : null; let open = false;
+    const tx = { begin() { if (C) { C.begin(); open = true; } }, commit() { if (C && open) { C.commit(); C.end(); open = false; } }, rollback() { if (C && open) { C.rollback(); C.end(); open = false; } } };
+    try { tx.begin(); const r = push1(desc, payload, tx); if (r.ok) tx.commit(); else tx.rollback(); return r; } catch (e) { tx.rollback(); throw e; } finally { over = prev; }
+  }
+  function push1(desc, payload, tx) {
     const t = desc.header.table.toLowerCase(), h = make(t, rowOf(desc.header.fields, payload));
     if (!h.ok) return { ok: false, error: h.error };
     if (desc.lines) {
@@ -51,7 +59,9 @@ async function open({ ootb, session, today, log }) {
         const l = make(lt, lr); if (!l.ok) return { ok: false, error: l.error, id: h.id };
       }
     }
-    if (desc.docAction) { const a = act(t, h.id, desc.docAction.action); if (!a.ok) return { ok: false, error: a.error, id: h.id }; }
+    if (desc.docAction) {
+      if (desc.docAction.separateCall && tx) { tx.commit(); const a = act(t, h.id, desc.docAction.action); return a.ok ? { ok: true, id: h.id } : { ok: false, error: a.error, id: h.id, saved: true }; }
+      const a = act(t, h.id, desc.docAction.action); if (!a.ok) return { ok: false, error: a.error, id: h.id }; }
     return { ok: true, id: h.id };
   }
   // state from legacy (WS query rows, CamelCase) into the kernel: the rows of one table matching `where`, replaced by legacy's
@@ -82,6 +92,37 @@ async function open({ ootb, session, today, log }) {
     if (log) log(`§M3_KERNEL_ADOPT table=${table} where="${where}" rows=${n} of legacy ${legacyRows.length}${needUU ? ' no_uu=' + noUU : ''}`);
     return n;
   }
+  // §G6-n: a denormalised value an arm reads as an ABSOLUTE (a bank account's running balance) starts where legacy's stands: the named columns of ONE row, nothing else of it
+  function adoptCols(table, keyCol, id, legacyRow, colsWanted) {
+    const lr = {}; for (const [c, v] of Object.entries(legacyRow || {})) lr[c.toLowerCase()] = v;
+    const set = colsWanted.map(c => c.toLowerCase()).filter(c => lr[c] !== undefined), before = q(`SELECT ${set.join(',') || '1'} FROM ${table} WHERE ${keyCol}=?`, [id])[0];
+    if (!before || !set.length) { if (log) log(`§M3_KERNEL_ADOPT_COL table=${table} ${keyCol}=${id} SKIPPED (${before ? 'legacy row has none of ' + colsWanted.join(',') : 'no kernel row'})`); return 0; }
+    k.db.run(`UPDATE ${table} SET ${set.map(c => c + '=?').join(',')} WHERE ${keyCol}=?`, set.map(c => lr[c]).concat([id]));
+    if (log) log(`§M3_KERNEL_ADOPT_COL table=${table} ${keyCol}=${id} ${set.map(c => `${c}: ${before[c]} -> ${lr[c]}`).join(' ')}`);
+    return set.length;
+  }
+  // §G6-n: a plugin bundle of the twin, installed and started in THIS kernel through the plugin registry, as the page does (pattern: bim-ootb erp/tests/dd_common.js startLibero)
+  const bundles = {}, regs = {};
+  async function startBundle(file, name, lazyTable) {
+    if (bundles[name]) return bundles[name];
+    const MV = require(path.join(ERP, 'ad_modelval.js')), PR = require(path.join(ERP, 'plugin_registry.js')), tokens = {}, ops = [];
+    const host = { engineVersion: '1.0.0', db: { query: (sql, p) => k.q(sql, p || []), run: (sql, p) => k.db.run(sql, p || []) }, ops: { append: t => { ops.push(t); return ops.length; } }, modelval: MV, callout: require(path.join(ERP, 'ad_callout.js')),
+      process: require(path.join(ERP, 'ad_process.js')), postTokens: tokens, docAction: ML, docClass: require(path.join(ERP, 'doc_poster.js')), docFsm: require(path.join(ERP, 'ad_docfsm.js')), import: u => import(u) };
+    const reg = PR.create(host), _l = console.log; console.log = () => {};
+    try { await reg.installBundle('file://' + path.join(ERP, 'plugins', file)); await reg.startBundle(name); if (lazyTable) await reg.need({ table: lazyTable }); } finally { console.log = _l; }
+    bundles[name] = reg.get(name).state; regs[name] = reg; if (log) log(`§M3_KERNEL_BUNDLE name=${name} file=${file} state=${bundles[name]}`);
+    return bundles[name];
+  }
+  // stop it again: the arms that follow run what legacy runs for them (§G6-n.3: the pilot's Libero validator is not acting). hooks_left = the bundle's validators still registered (must be 0)
+  async function stopBundle(name, hookNameRe) {
+    const reg = regs[name]; if (!reg) return null;
+    const _l = console.log; console.log = () => {}; try { await reg.stopBundle(name); } finally { console.log = _l; }
+    const MV = require(path.join(ERP, 'ad_modelval.js')); let left = 0;
+    for (const t of Object.keys(MV.REGISTRY || {})) for (const tm of Object.keys(MV.REGISTRY[t])) left += MV.REGISTRY[t][tm].filter(h => hookNameRe.test(String(h && h.name))).length;
+    const st = reg.get(name).state; delete bundles[name]; delete regs[name];
+    if (log) log(`§M3_KERNEL_BUNDLE name=${name} state=${st} hooks_left=${left}`);
+    return { state: st, hooksLeft: left };
+  }
   // §G6-j: the pilot's state of ONE product at one locator, so both sides start equal (§G6-SPEC State) — its m_cost rows, the cost rows the twin's cost engine reads at `today`
   // (§G6-c: model_cost.js historyByDate :140-149, cdSave :356-361, processProduct :552-568 — one WS read each, never the product's whole history) and its on-hand storage with its identity (§G6-d)
   async function adoptProduct({ query, cfg, product, client, locator, warehouse, dates }) {
@@ -105,7 +146,7 @@ async function open({ ootb, session, today, log }) {
     const groups = new Set(hist.map(h => [h.AD_Org_ID, h.M_CostType_ID, h.M_CostElement_ID, h.M_AttributeSetInstance_ID].join('/'))).size;
     if (log) log(`§M3_KERNEL_ADOPT_BOUND product=${product} groups=${groups} hist=${hist.length} details=${det.length} dates=${ds.join(',')} ms=${Date.now() - t0}${pick.endsWith('ASC') ? ' BREAK=oldest' : ''}`);
     // QueryStorage reads the VIEW M_Storage (on-hand UNION reservation rows; key = m_storageonhand_uu AS m_storage_uu) — on-hand rows only, identity mapped back
-    const LL = locator != null ? `M_Locator_ID=${Number(locator)}` : `M_Locator_ID IN (SELECT M_Locator_ID FROM M_Locator WHERE M_Warehouse_ID=${Number(warehouse)})`;   // one locator (the cycles) or a warehouse's (the order corpus sells from the warehouse)
+    const LL = Array.isArray(locator) ? `M_Locator_ID IN (${locator.map(Number).join(',')})` : locator != null ? `M_Locator_ID=${Number(locator)}` : `M_Locator_ID IN (SELECT M_Locator_ID FROM M_Locator WHERE M_Warehouse_ID=${Number(warehouse)})`;   // one locator (the cycles) or a warehouse's (the order corpus sells from the warehouse)
     adopt('m_storageonhand', `m_product_id=${Number(product)} AND ${LL.toLowerCase()}`, await query(cfg, 'QueryStorage',
       `M_Product_ID=${Number(product)} AND ${LL} AND M_Storage_UU IN (SELECT M_StorageOnHand_UU FROM M_StorageOnHand WHERE M_Product_ID=${Number(product)} AND ${LL})`), { rename: { M_Storage_UU: 'm_storageonhand_uu' } });
   }
@@ -117,7 +158,8 @@ async function open({ ootb, session, today, log }) {
     if (log) log(`§M3_KERNEL_BP_SYNC bp=${bp} stored=${b0.open}/${b0.credit} recomputed=${b1.open}/${b1.credit} ok=${!!r.ok}`);
   }
   // the books of one document as the legacy readers print them (witness_m3_gap.js legacyFactsOf): per account sums, else 'none' (posted, no lines) / 'NO_FACT_ACCT_ROWS'; Posted=E = refused
-  const HDR = { 259: ['c_order', 'c_order_id'], 318: ['c_invoice', 'c_invoice_id'], 319: ['m_inout', 'm_inout_id'], 335: ['c_payment', 'c_payment_id'], 472: ['m_matchinv', 'm_matchinv_id'], 473: ['m_matchpo', 'm_matchpo_id'], 735: ['c_allocationhdr', 'c_allocationhdr_id'] };
+  const HDR = { 259: ['c_order', 'c_order_id'], 318: ['c_invoice', 'c_invoice_id'], 319: ['m_inout', 'm_inout_id'], 335: ['c_payment', 'c_payment_id'], 472: ['m_matchinv', 'm_matchinv_id'], 473: ['m_matchpo', 'm_matchpo_id'], 735: ['c_allocationhdr', 'c_allocationhdr_id'],
+    702: ['m_requisition', 'm_requisition_id'], 407: ['c_cash', 'c_cash_id'], 224: ['gl_journal', 'gl_journal_id'], 392: ['c_bankstatement', 'c_bankstatement_id'], 623: ['c_projectissue', 'c_projectissue_id'] };   // §G6-n: the tables legacy's own posted-without-lines check knows (witness_m3_gap.js legacyFactsOf); 323 M_Movement / 321 M_Inventory are not in it
   function readers({ fmtPostings, cents, SCHEMA, SCHEMA2 }) {
     const posted = (t, id) => { const h = HDR[t] ? q(`SELECT posted FROM ${HDR[t][0]} WHERE ${HDR[t][1]}=?`, [id])[0] : null; return h && h.posted; };
     const facts = (t, id, sc) => {
@@ -129,6 +171,6 @@ async function open({ ootb, session, today, log }) {
     const tax = (t, key, id) => q(`SELECT c_tax_id, taxbaseamt, taxamt FROM ${t} WHERE ${key}=?`, [id]).map(x => `${x.c_tax_id}:${cents(x.taxbaseamt)}:${cents(x.taxamt)}`).sort().join('|') || 'none';
     return { facts, books, tax };
   }
-  return { k, ML, q, ootb, commit, make, act, push, adopt, adoptProduct, syncBP, bpOf, readers, S, sha: (() => { try { return require('child_process').execFileSync('git', ['-C', ootb, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(); } catch (e) { return '?'; } })() };
+  return { k, ML, q, ootb, commit, make, act, push, adopt, adoptCols, startBundle, stopBundle, adoptProduct, syncBP, bpOf, readers, S, sha: (() => { try { return require('child_process').execFileSync('git', ['-C', ootb, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(); } catch (e) { return '?'; } })() };
 }
 module.exports = { open };
