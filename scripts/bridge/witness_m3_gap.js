@@ -960,6 +960,38 @@ function kernelRun(mut = 0) {
   };
 }
 
+// §G6-m slice 3b: the S12 voids on the kernel — the same sale descriptor, then the doc action legacy sets on the order (BridgeDocActionCOrder); reads in legacyVoid's shapes.
+const V_KERNEL = process.env.M3_VOID_ENGINE !== 'fork';
+const legacyVoidK = async f => { await kernelPre(f); return legacyVoid(f); };
+function kernelVoid(mut = 0) {
+  return async f => {
+    const KS = await kernelOnce(), kq = KS.q, KR = KS.readers({ fmtPostings, cents, SCHEMA, SCHEMA2 });
+    const wh = f.wh || C.wh, prods = [...new Set(f.lines.map(l => l.product))], sess = { orgId: f.org || C.org, warehouseId: wh };
+    const stockK = p => Number((kq('SELECT COALESCE(SUM(qtyonhand),0) s FROM m_storageonhand WHERE m_product_id=? AND m_locator_id IN (SELECT m_locator_id FROM m_locator WHERE m_warehouse_id=?)', [p, wh])[0] || {}).s || 0);
+    const before = {}; for (const p of prods) before[p] = stockK(p);
+    let ff = f; if (mut) { const pr = priceOfAt(f.lines[0].product, f.date); ff = { ...f, keyedPrice: Number(pr.pricestd) + mut / 100 }; }   // negative-control cents (harness only)
+    const r = KS.push(descFor(ff), { lines: f.lines.map(l => ({ product: l.product, qty: l.qty, price: ff.keyedPrice })) }, sess);
+    if (!r.ok) return { outcome: 'REJECTED', reason: String(r.error || '').slice(0, 90) };
+    const id = r.id, a = KS.act('c_order', id, f.action, sess);
+    if (!a.ok) return { outcome: 'REJECTED', reason: String(a.error || '').slice(0, 120) };
+    const h = kq('SELECT docstatus, description, totallines FROM c_order WHERE c_order_id=?', [id])[0];
+    const ls = kq('SELECT qtyordered, description FROM c_orderline WHERE c_order_id=? ORDER BY c_orderline_id', [id]);
+    const io = kq('SELECT m_inout_id, docstatus, reversal_id FROM m_inout WHERE c_order_id=? ORDER BY m_inout_id', [id]), inv = kq('SELECT c_invoice_id, docstatus, grandtotal, reversal_id, ispaid FROM c_invoice WHERE c_order_id=? ORDER BY c_invoice_id', [id]);
+    const shipQ = io.map(x => kq('SELECT COALESCE(SUM(movementqty),0) q FROM m_inoutline WHERE m_inout_id=?', [x.m_inout_id])[0].q).map(Number);
+    const stock = {}; for (const p of prods) { const d = stockK(p) - before[p]; if (d) stock[p] = d; }
+    const orig = (arr, k) => arr.find(x => !x.reversal_id || x[k] < x.reversal_id), revd = (arr, k) => arr.find(x => x.reversal_id && x[k] > x.reversal_id);
+    const oi = orig(inv, 'c_invoice_id'), ri = revd(inv, 'c_invoice_id'), os = orig(io, 'm_inout_id'), rs = revd(io, 'm_inout_id'), yn = v => (v === 'Y' || v === true ? 'Y' : 'N');
+    const ids = [oi, ri].filter(Boolean).map(x => x.c_invoice_id);
+    return { outcome: 'COMPLETED', docstatus: h.docstatus, order_desc: h.description == null ? undefined : h.description, line_qty: sortStr(ls.map(l => Number(l.qtyordered))), line_desc: ls.map(l => l.description).join('|'),
+      total_cents: cents(h.totallines), shipments: sortStr(io.map(x => x.docstatus)), ship_qtys: sortStr(shipQ), invoices: sortStr(inv.map(x => x.docstatus)), invoice_totals: sortStr(inv.map(x => cents(x.grandtotal))),
+      stock_delta: JSON.stringify(stock), post_inv_orig: oi ? KR.facts(318, oi.c_invoice_id, SCHEMA) : 'none', post_inv_rev: ri ? KR.facts(318, ri.c_invoice_id, SCHEMA) : 'none',
+      invoice_tax_rev: ri ? KR.tax('c_invoicetax', 'c_invoice_id', ri.c_invoice_id) : 'none', post_ship_orig: os ? KR.facts(319, os.m_inout_id, SCHEMA) : 'none', post_ship_rev: rs ? KR.facts(319, rs.m_inout_id, SCHEMA) : 'none', _order: id,
+      inv_paid: `${oi ? yn(oi.ispaid) : '-'}/${ri ? yn(ri.ispaid) : '-'}`,
+      inv_allocations: !ids.length ? 'none' : (kq(`SELECT al.amount, al.c_invoice_id, al.c_payment_id, h.docstatus FROM c_allocationline al JOIN c_allocationhdr h ON h.c_allocationhdr_id=al.c_allocationhdr_id WHERE al.c_invoice_id IN (${ids.join(',')})`)
+        .map(al => `${al.docstatus}:${cents(al.amount)}:${al.c_invoice_id === (oi && oi.c_invoice_id) ? 'orig' : 'rev'}:${al.c_payment_id ? 'pay' : '-'}`).sort().join('|') || 'none') };
+  };
+}
+
 // ================= corpus (spec §23) =================
 const POSDT = C.dt.pos, STDDT = C.dt.std;
 const sc = (id, facts) => ({ id, facts, legacy: S_KERNEL ? legacyRunK : legacyRun, local: S_KERNEL ? kernelRun(0) : localRun(0) });
@@ -1036,8 +1068,9 @@ const quirks = [
   const onlyExit = extra => { for (const r of rows.concat(extra || [])) { metaLine(r); } for (const r of rows.concat(extra || [])) log(`§SCN_DETAIL ${r.id} legacy=${JSON.stringify({ ...r.legacy, _order: undefined })} sqlite=${JSON.stringify(r.sqlite)}`); log('§M3_VERDICT ONLY ' + only); process.exit(0); };
   tick('S-corpus');
   // S12 void (spec §33): product 136 (costed, reversal is cost-neutral), BP 112
-  const vrows = await R.run(keepOnly([{ id: 'S12-void-pos-sale', facts: { doctype: POSDT, action: 'VO', lines: [{ product: 137, qty: 1 }] }, legacy: legacyVoid, local: localVoid(0) },
-    { id: 'S12b-void-taxed-pos-sale', facts: { doctype: POSDT, action: 'VO', org: 12, wh: 104, deliveryVia: 'D', lines: [{ product: 137, qty: 1 }] }, legacy: legacyVoid, local: localVoid(0) }]), voidSpec, quirks, { log });
+  log(`§M3_ENGINE arm=S12-void side=${V_KERNEL ? 'kernel ootb=' + (await kernelOnce()).sha : 'FORK (scripts/doc_poster.js + erp_engine.js)'}`); if (!V_KERNEL) forkArms.push('S12-void');
+  const vrows = await R.run(keepOnly([{ id: 'S12-void-pos-sale', facts: { doctype: POSDT, action: 'VO', lines: [{ product: 137, qty: 1 }] }, legacy: V_KERNEL ? legacyVoidK : legacyVoid, local: V_KERNEL ? kernelVoid(0) : localVoid(0) },
+    { id: 'S12b-void-taxed-pos-sale', facts: { doctype: POSDT, action: 'VO', org: 12, wh: 104, deliveryVia: 'D', lines: [{ product: 137, qty: 1 }] }, legacy: V_KERNEL ? legacyVoidK : legacyVoid, local: V_KERNEL ? kernelVoid(0) : localVoid(0) }]), voidSpec, quirks, { log });
   rows.push(...vrows);
   tick('S12-void');
   // MODEL Inventory Move (spec §56)
@@ -1189,7 +1222,7 @@ const quirks = [
   const neg = await R.run([{ id: 'NEG-control', facts: { doctype: POSDT, lines: [{ product: 123, qty: 1 }] }, legacy: S_KERNEL ? legacyRunK : legacyRun, local: S_KERNEL ? kernelRun(1) : localRun(1) }], spec, quirks, { log });
   out('§M3_NEGATIVE_CONTROL', neg[0].verdict === 'SQLITE-GAP' && neg[0].gaps.some(g => g.key === 'total_cents') && neg[0].gaps.some(g => g.key === 'postings'), `+1 cent on the SQLite side ⇒ verdict=${neg[0].verdict} (must be SQLITE-GAP on total_cents AND postings)`);
   // negative control for the void key set: +1 cent on the SQLite original invoice MUST surface as a gap on post_inv_orig
-  const vneg = await R.run([{ id: 'NEG-void-control', facts: { doctype: POSDT, action: 'VO', lines: [{ product: 137, qty: 1 }] }, legacy: legacyVoid, local: localVoid(1) }], voidSpec, quirks, { log });
+  const vneg = await R.run([{ id: 'NEG-void-control', facts: { doctype: POSDT, action: 'VO', lines: [{ product: 137, qty: 1 }] }, legacy: V_KERNEL ? legacyVoidK : legacyVoid, local: V_KERNEL ? kernelVoid(1) : localVoid(1) }], voidSpec, quirks, { log });
   out('§M3_VOID_NEGATIVE_CONTROL', vneg[0].verdict === 'SQLITE-GAP' && vneg[0].gaps.some(g => g.key === 'post_inv_orig'), `+1 cent on the SQLite invoice ⇒ verdict=${vneg[0].verdict} (must be SQLITE-GAP on post_inv_orig)`);
   // §56 negative control for the movement key set: +1 qty on the SQLite side MUST surface as a gap on lines/stock/books
   const mneg = await R.run([{ id: 'NEG-move-control', facts: { id: 'MVN', lines: [{ product: 137, qty: 1, from: 101, to: 102 }] }, legacy: legacyMove, local: localMove(1) }], moveSpec, quirks, { log });
@@ -1267,6 +1300,6 @@ const quirks = [
   log(`§M3_INCONCLUSIVE_KEYS ${incKeys.join(',') || 'none'}`);
   log(`§M3_FINDINGS sqlite_gaps=${gaps.length} (${[...new Set(rows.filter(r => r.verdict === 'SQLITE-GAP').map(r => r.id))].join(',') || 'none'}) — these are the parallel-run product, not harness failures`);
   tick('harness-checks');
-  log(`§M3_VERDICT HARNESS-${fails ? 'FAIL' : incon ? 'PASS-with-INCONCLUSIVE' : 'PASS'} fails=${fails} inconclusive=${incon} findings=${gaps.length} inconclusive_keys=${incKeys.length} kernel_arms=${['S-corpus', 'O2C', 'P2P'].filter(a => !forkArms.includes(a)).join(',') || 'none'} fork_arms=${forkArms.concat(['F9', 'S12-void', 'single-doc arms']).join(',')}`);
+  log(`§M3_VERDICT HARNESS-${fails ? 'FAIL' : incon ? 'PASS-with-INCONCLUSIVE' : 'PASS'} fails=${fails} inconclusive=${incon} findings=${gaps.length} inconclusive_keys=${incKeys.length} kernel_arms=${['S-corpus', 'S12-void', 'O2C', 'P2P'].filter(a => !forkArms.includes(a)).join(',') || 'none'} fork_arms=${forkArms.concat(['F9', 'single-doc arms']).join(',')}`);
   process.exit(fails ? 1 : 0);
 })().catch(e => { log('§M3_VERDICT HARNESS-FAIL exception ' + e.stack); process.exit(2); });

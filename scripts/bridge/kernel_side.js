@@ -31,7 +31,8 @@ async function open({ ootb, session, today, log }) {
     const cr = (r.ops || []).find(o => o.op_type === 'CRUD_CREATE' && o.table === table);
     return { ok: !!r.ok, error: r.error || null, id: cr ? cr.fields[table + '_id'] : id };
   }
-  function act(table, id, action) {
+  function act(table, id, action, session) { const prev = over; over = session || over; try { return act1(table, id, action); } finally { over = prev; } }
+  function act1(table, id, action) {
     return commit(trx => { trx.update(table, trx.get(table, id), { docaction: action }); const rr = ML.processIt(trx, table, id, action); return { ok: !!rr.ok, error: rr.ok ? null : (rr.msg || rr.status) }; }, table + id + action);
   }
   // the legacy descriptor's value of one field: { const } or { path } into the payload / line
@@ -55,6 +56,7 @@ async function open({ ootb, session, today, log }) {
   }
   // state from legacy (WS query rows, CamelCase) into the kernel: the rows of one table matching `where`, replaced by legacy's
   // opts.rename: { LegacyCol: 'kernel_col' } — a legacy read through a VIEW names the key differently (M_Storage.M_Storage_UU = M_StorageOnHand_UU, §G6-d)
+  const KERNEL_ID_BASE = 900000000, idSpace = {};
   function adopt(table, where, legacyRows, opts) {
     const cols = new Set(q(`PRAGMA table_info(${table})`).map(c => String(c.name).toLowerCase())), ren = {};
     for (const [a, b] of Object.entries((opts && opts.rename) || {})) ren[a.toLowerCase()] = b.toLowerCase();
@@ -66,6 +68,16 @@ async function open({ ootb, session, today, log }) {
       const ks = Object.keys(o); if (!ks.length) continue;
       if (needUU && o[uuc] == null) noUU++;
       k.apply([{ op_type: 'CRUD_CREATE', table, fields: o }]); n++;   // the kernel's own replayed-op door (ws_kernel.js applier: an op that carries its id is `seen`), so the kernel's next id stays above every adopted legacy id — a raw INSERT left the cached counter behind and a later kernel row collided (§G6-j, NEG-p2p-INV UNIQUE m_costhistory)
+    }
+    // two systems, one id range: legacy and the kernel both number new rows upward from the same place, so a row legacy made later can carry an id the kernel already gave to a row of ANOTHER
+    //   product (m3_full_final_20261222.log: NEG-control UNIQUE m_costdetail). The kernel's own new rows of an adopted id-keyed table therefore start far above legacy's: one sentinel
+    //   through the kernel's op door (the counter follows it), removed again.
+    const idc = table + '_id';
+    if (n && !needUU && cols.has(idc) && !idSpace[table]) {
+      const first = q(`SELECT * FROM ${table} WHERE ${where} LIMIT 1`)[0];
+      if (first) { const sent = Object.assign({}, first, { [idc]: KERNEL_ID_BASE }); if (cols.has(uuc)) sent[uuc] = 'm3-kernel-idspace-' + table;
+        k.apply([{ op_type: 'CRUD_CREATE', table, fields: sent }]); k.db.run(`DELETE FROM ${table} WHERE ${idc}=?`, [KERNEL_ID_BASE]); idSpace[table] = true;
+        if (log) log(`§M3_KERNEL_IDSPACE table=${table} kernel rows from ${KERNEL_ID_BASE + 1} (legacy max adopted ${Math.max.apply(null, legacyRows.map(r => Number(r[Object.keys(r).find(c => c.toLowerCase() === idc)] || 0)))})`); }
     }
     if (log) log(`§M3_KERNEL_ADOPT table=${table} where="${where}" rows=${n} of legacy ${legacyRows.length}${needUU ? ' no_uu=' + noUU : ''}`);
     return n;
