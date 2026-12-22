@@ -1153,7 +1153,7 @@ You are the builder of ONE batch of an existing, specified lane. Do not redesign
 - Append your status to nothing: the lead writes the roadmap's STATUS from your report.
 
 ### STATUS — G2b (the builder appends here)
-- **B3 BUILT, DRAFT PR #4289 (2026-12-22, twenty-third session; bim-ootb #4285, branch `feat/jasad-g2b-b3` `97124c733` over main `e0d1bc237`; one
+- **B3 ✅ MERGED AND LIVE (2026-12-22, twenty-third session; bim-ootb #4285, PR #4289 → main `727b424be`; branch `feat/jasad-g2b-b3` `97124c733` over main `e0d1bc237`; one
   Opus builder, stopped once by the lead for a machine-side reason and resumed in the same worktree; +230 / −148 in 28 files). CHECKED BY THE
   LEAD:** W-DICT-SAVE re-run on the branch, `§DICT_SAVE_W sites=91 files=24 tables=32 moved_proved=91/91 same_rows=91/91 binding_same=91/91
   text_same=91/91 dict_exact=91/91 … calls_with_row=91/91 calls_in_dictionary=91/91 frozen_same_as_commit=91/91 hand_writes_left=0 stays=41
@@ -1184,6 +1184,19 @@ You are the builder of ONE batch of an existing, specified lane. Do not redesign
   builder's brief now says it in the "may NOT run" list, not only in Method.
   **Not proved beyond W-DICT-SAVE (no browser was run):** the saves of `viewer_db_export.js`, `lod/lod_ui.js` and `storeRealGeometry`; the
   worker by its import order, not by running it. 16 node witnesses fail on main and the same after (listed in the PR).
+  **Merged and proved at the end of the chain.** The PR's CI run read whole (three jobs, 0 steps failed; on the runner `§DICT_SAVE_W sites=91
+  … verdict=PASS`, `§RATCHET_GATE ratchets=9 … same=8 better=1 worse=0 … verdict=PASS`, `§CI_TIER_RESULT listed=45 green=45 red=0 …
+  verdict=PASS`). The Pages deploy ran for `727b424b`; fetched back: the live `modeller/modeller.html` tags `dict_save.js?v=aebb7e3f` before
+  `kernel_ops.js`, the live `modeller/kernel_ops.js` holds 5 engine calls and no hand-written `INSERT INTO kernel_ops`, the live worker
+  imports `'../common/dict_save.js', 'source_shape.js'`, `erp/version.json` says `"sha":"727b424b","pr":4289`. Re-run on main `4b6862718`:
+  the same `§DICT_SAVE_W … 91/91 … verdict=PASS`.
+  **THE REAL PAGE (new, W-DICT-SAVE-PAGE; bim-compiler `scripts/code_arch/dict_save_page_probe.js <bim-ootb root>`, headless, software GL,
+  one run):** the Modeller page of merged main commits two ops through `KernelOps.commitOp`, they are read back by plain SQL, a counter put
+  on `DictSave` itself sees 2 inserts and the seal's 2 updates, the chain verifies, a row changed behind the log is caught, and the
+  IFC-open worker, asked inside itself, holds the engine: `§DICT_SAVE_PAGE page_engine=Y rows_read_back=Y through_engine=Y chain_and_red=Y
+  worker_engine=Y page_errors=0 judged=5 failed=0 verdict=PASS`. Red, the same probe on the tree before B3 (`e0d1bc237`): `page_engine=N …
+  worker_engine=N … verdict=FAIL`. This closes "the worker was checked by its import order" for the worker's LOAD; `viewer_db_export.js`,
+  `lod/lod_ui.js` and `storeRealGeometry` are still proved by W-DICT-SAVE alone.
   **NEXT in G2b, B3b (READY, small tool change first):** the freeze script reads a prepared statement whose values are given one by one
   (`stmt.run(a, b)`); then the 27 sites, with the import timed before and after (Decided 5: slower by more than 3 % = not moved).
 - **B2b ✅ MERGED AND LIVE (bim-ootb #4280 → main `93551534f`; main's CI and the Pages deploy green on it; fetched back: the live
@@ -1370,7 +1383,7 @@ field index and the late-binding rule assume our one shared object. Measure on o
 one download, MIT, built from the tree by a witnessed pack.
 
 ### STATUS — M (the builder appends here)
-- **M2 ✅ BUILT (2026-12-22, twenty-third session, by the lead; bim-ootb #4288, PR #4290): `scripts/tests/witness_sdk_fresh.js`, W-SDK-FRESH**
+- **M2 ✅ MERGED (2026-12-22, twenty-third session, by the lead; bim-ootb #4288, PR #4290 → main `4b6862718`): `scripts/tests/witness_sdk_fresh.js`, W-SDK-FRESH**
   (local only: `npm ci` needs the network; about ten minutes). A shallow clone of the repository's own objects, `HOME` an empty folder for every
   command: `§SDK_FRESH_W setup=Y help=Y dict=Y contract_same=Y ratchet_same=Y ratchets_not_compared=7 addon_packs=Y no_home_checkout=Y
   red_before_setup=Y judged=8 failed=0 verdict=PASS`. Red, in the same run: before the set-up `dict` fails and names `espree` and every folder
@@ -1624,7 +1637,7 @@ first: how many of the 316 never-read fields gain a reader, and how many `broken
 fenced files are READ by the index, never edited.
 
 ### STATUS — O (the builder appends here)
-- **O6 + O3b BUILT (2026-12-22, twenty-third session, by the lead; bim-ootb #4288, branch `feat/jasad-o3-s23`; specs above).**
+- **O6 + O3b ✅ MERGED (2026-12-22, twenty-third session, by the lead; bim-ootb #4288, PR #4290 → main `4b6862718`; +216 / −19 in 6 files, all dev-side; specs above; the PR's CI run read whole: three jobs, 0 steps failed; `§CI_LOCAL steps=29 ran=25 passed=25 failed=0 verdict=PASS` before the one push; the four witnesses re-run on main: W-BROKEN, W-CODEFACTS-ACTIVATE, W-CODEFACTS-SHIP PASS as below).**
   *O6.* `lib/ship.js` `check` writes the workers with the repo's own writer before the audit. Before, on a fresh tree: `§SHIP_CHECK verdict=FAIL
   stopped_at=audit` (`ENOENT … viewer/sw.js`), `§CODEFACTS_ACTIVATE … checks_failed=5 verdict=FAIL`, `§SHIP_PANEL … real_check=N … verdict=FAIL`.
   After: `§SHIP_SW verdict=PASS apps=3 written=3 fails=0` · `§SHIP_AUDIT verdict=PASS §SW_AUDIT_SUMMARY 343 found, 0 missing` · `§SHIP_PANEL …
@@ -1691,7 +1704,7 @@ tables and steps, every command, tag and number kept (the split witness now prov
 2. **HANDED TO THE RELEASE LANE (2026-12-22, twenty-third session):** a self-hosted ZIP now has no service worker (same cause). The offline guide
    names the command that writes them. Advice given to the owner (not yet answered): cut the release ZIP after the same "Write the service
    workers" step the deploy runs. One dated section in `prompts/OFFLINE_GITHUB_RELEASE_BUNDLE.md`; not this lane's to build.
-3. **✅ FIXED (2026-12-22, twenty-third session; bim-ootb #4286, PR #4287):** the Modeller hover index did not build on main: `§DXF_HOVER_INDEX
+3. **✅ FIXED, MERGED AND LIVE (2026-12-22, twenty-third session; bim-ootb #4286, PR #4287 → main `5e1d45a68`; the live `modeller/dxf2bim_import.js` holds one `dxf2bim_import:stair` and one `dxf2bim_import:stair-mark`):** the Modeller hover index did not build on main: `§DXF_HOVER_INDEX
    REFUSED a key at more than one line: dxf2bim_import:stair` (`modeller/dxf2bim_import.js:789` and `:803`). The NEWER site (`:789`, the stair at
    an `@STAIR` mark, added 2026-12-14) now has its own key, `dxf2bim_import:stair-mark`; no witness or file read either key. `§DXF_HOVER_INDEX
    keys=33 defaults=106` · `§DXF_TRACE_W VERDICT PASS bodies=512 keys=12 fail=0` (T1 identical=Y, T3 stamp_sites=33; on a marked shed set found

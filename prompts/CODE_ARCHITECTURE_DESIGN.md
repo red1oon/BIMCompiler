@@ -51,13 +51,15 @@ Every READY item of the roadmap's letters A to L is ✅ (the roadmap's TRIAGE ta
   <file>:<line>`; `--changed`, `--drop <file>`; a move said to be new is REFUSED), **W-DICT-SAVE is a CI step**, and the engine is in the
   load-order check (12 edges). **B3 the Modeller** (bim-ootb #4289; roadmap STATUS — G2b): the Modeller's page and its IFC-open worker load
   the engine; 56 more saves moved (91 through the engine in all); the ratchet `hand_written_row_saves` is 121 and **GATES** (the live
-  sessions were told once). 34 stay with a reason each; 27 of them wait only for B3b.
+  sessions were told once). 34 stay with a reason each; 27 of them wait only for B3b. Merged and live (main `727b424be`), and proved on the
+  REAL page: `scripts/code_arch/dict_save_page_probe.js <bim-ootb root>` (headless, software GL) → `§DICT_SAVE_PAGE … verdict=PASS`, red on
+  the tree before B3.
 - **NAMES AND THE COMB (roadmap letter O):** `code-facts broken` (what did my change break, as an editor lists compile errors), `code-facts unread`
   (`--reasons`, `--cut --write`), a first cut of 18 never-read fields (334 → 316), and **the VS Code button** (*Code Facts: What did my change
   break?* → the Problems list). bim-ootb #4269, #4275. W-BROKEN PASS at two levels (the lib; the registered command through the stub).
   **O5 + O1b** (bim-ootb #4279): `// KEEP: <why>` on the line of a write keeps a field (class `kept`, never cut); `unread --twice`; two
   reported ratchets, `app_fields_set_never_read` 316 and `app_functions_defined_twice` 6.
-  **O6 + O3b** (bim-ootb #4288): the add-on's **Check** writes the service workers before its audit (it failed on EVERY fresh checkout since
+  **O6 + O3b** (bim-ootb #4290, main `4b6862718`): the add-on's **Check** writes the service workers before its audit (it failed on EVERY fresh checkout since
   the workers left git: the Quick Start's step 6); the comb says what keeps a field by the parse (`named only by a test or a test's
   baseline` 105 · `named elsewhere in this repo` 17 · a comment is no reader). **The plan to cut "members of another object" by the parse is
   WITHDRAWN:** each one read was a real read of the shared object under a local name (`a.`, `A2.`, `A()`), which the field index does not
