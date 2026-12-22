@@ -1183,7 +1183,7 @@ needed if you see an old `CACHE_VERSION` number in the console.
 |---|---|---|
 | **Posting Preview** empty | Same — acct linkage absent in default seed | Same fix |
 | **POS live ring to the cent** | posting-config needed for the live ring | `MIGRATE_POSTING_CONFIG.md` |
-| **T_Aging / T_ReportStatement** folds | 13 `T_*` temp-table folds not yet built | Phase B §H-7..§H-11 (future) |
+| **T_ReportStatement** and the other `T_*` temp-table folds | not yet built. Aging is: it runs from the menu ([First Setup, step 11b](ERP_FirstSetup.md#step-11b-aging-who-owes-you-and-since-when)) | Phase B §H-7..§H-11 (future) |
 | **Warehouse viewer: "Failed to fetch …oraclecloud…"** on a bare open | OCI-era `pwa_last_db` resumed the retired bucket URL | Fixed — self-heals to the landing; or clear site data once |
 
 ### Engine-gated (code exists, not yet wired to live UI)

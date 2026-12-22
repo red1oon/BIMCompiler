@@ -168,7 +168,7 @@ The Viewer is a static web app. SQLite runs in the page through sql.js (WebAssem
 
 **Other modules.** Each is a top-level file in `viewer/`: `time_machine.js` (4D/5D playback and the Gantt editor, section 7), `panels.js`, `city.js`, `import.js` (import of IFC, OBJ, DAE, GLB, FBX and STL), and `room_walker.js` in `lib/`.
 
-**Offline.** `viewer.html` links a web manifest and registers `sw.js`. Every deploy must bump `CACHE_VERSION`. Otherwise users keep running stale code, which is the error recorded in §CRISIS (section 9).
+**Offline.** `viewer.html` links a web manifest and registers `sw.js`. Its `CACHE_VERSION` must change with every deploy that changes a file. Otherwise users keep running stale code, which is the error recorded in §CRISIS (section 9). Since 2026-12-21 the version is worked out from the files when the worker is written at deploy (bim-ootb #4243), so nobody raises it by hand.
 
 **Measured browser limit** (`prompts/IFC_LARGE_PRIVATE_STRESS_TEST.md`, closed 2026-07-30). Importing IFC in the browser hits the 4 GB WebAssembly (wasm32) memory ceiling. A real Chrome Web Worker failed at 63,608 elements, while Node on the main thread reached 125,570. A 2.0 GB IFC (KUL070, 66,214 elements) was extracted without loss by splitting it into 8 regions, recovering 100% of GUIDs. The earlier suspect, a call-stack overflow in `.apply()`, was real but minor.
 
@@ -342,7 +342,7 @@ The biggest risks come from how the knowledge is held, not from the core model. 
 3. **Keep the Three Concerns apart.** A new product goes in WHAT, a new recipe or rule in HOW, and a new projection reads WHERE (`output.db`). Never mix them in one table or file.
 4. **Change DBs by script.** Write a migration in `migration/` or a patch in `patches/`, together with the loader that applies it. Never commit a `.db` file.
 5. **Run the gates for the building type** you touched (`run_RosettaStones.sh classify_<prefix>.yaml`) and `system_is_real.sh` before merging.
-6. **Deploy only through the guards:** `safe_gh_deploy.sh` for docs, `oci_patch_gate.js` for buckets, and a `CACHE_VERSION` bump for app code.
+6. **Deploy only through the guards:** `safe_gh_deploy.sh` for docs, `oci_patch_gate.js` for buckets, and `scripts/bump.js` for app code (it writes the `?v=` codes; the cache version follows by itself).
 7. **Turn each new lesson into a check.** If a rule is worth writing down, make a hook, audit or witness enforce it. History shows written-only rules get broken again.
 
 ## 12. How the methods evolved

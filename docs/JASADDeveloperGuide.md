@@ -24,7 +24,7 @@ The tools of this guide have one name: **JASAD, "JS in AD"**: our JavaScript des
 | install it, and use it in the editor or a terminal | [§3](#3-code-facts-the-repos-own-vs-code-extension-and-terminal-command) |
 | ask which code reads or writes a table, a field, a name | [§4](#4-the-code-dictionary-the-code-as-tables-asked-with-query) |
 | check a change, or start new code | [§5](#5-check-a-change-write-a-change) |
-| save rows without writing SQL (a pilot on one table) | [§6](#6-saving-through-the-dictionary-a-pilot) |
+| save rows without writing SQL (a pilot on five Viewer tables) | [§6](#6-saving-through-the-dictionary-a-pilot) |
 | put `main` on the live site | [§7](#7-deploying-from-vs-code-what-you-need) |
 | download something | [§8](#8-download) |
 
@@ -53,7 +53,7 @@ loaded by a deployed page.
 | what tables this file touches | terminal | `code-facts q @tables-of <file>` |
 | where the three apps meet | terminal | `code-facts q @shared` |
 | the same, while reading the code | VS Code | hover a table name inside SQL · Shift+F12 · *Code Facts: Ask a saved question* |
-| the same, as windows with Zoom | browser | `code-facts dict --bundle`, then install it from the Plugins pill ([§4](#4-the-code-dictionary-the-code-as-tables-asked-with-query)) |
+| the same, as windows with Zoom | browser | `code-facts dict --bundle`, then install it from the Plugins pill ([§4.3](#43-ask-a-building-the-erp-or-a-live-page)) |
 | where a field of the shared object is written | VS Code / terminal | hover or F12 on it · `code-facts where <field>` |
 | what a `§TAG` means and its last value | VS Code / terminal | hover on it · `code-facts tag <§TAG>` · `code-facts last <file>` |
 | everything known about one file | VS Code / terminal | *Context for this file* · `code-facts context <file>` |
@@ -61,7 +61,7 @@ loaded by a deployed page.
 | is my change safe to ship | terminal / VS Code | `code-facts check` · `code-facts cost` · the Bump button |
 | what must I re-check if I change this function | terminal / VS Code | `code-facts impact <file> <function>` · *Code Facts: Impact of the function under the cursor* |
 | which witnesses my uncommitted change should run | terminal | `code-facts impact --changed` (a list; it runs nothing) |
-| who keeps, drops or reads a property-set NAME (a value inside a table) | terminal | `code-facts q @pset-flow <name>` ([§4](#4-the-code-dictionary-the-code-as-tables-asked-with-query), *Ask by name*) |
+| who keeps, drops or reads a property-set NAME (a value inside a table) | terminal | `code-facts q @pset-flow <name>` ([§4.4](#44-ask-by-name), *Ask by name*) |
 | which witnesses prove this file | terminal | `code-facts q @proofs-of <file>` · `q @proves <witness>` |
 | are the numbers that may only fall still falling (phantom fields, parse errors, boot bytes …) | terminal | `code-facts ratchet` (`--write` locks a gain in, never a loss) |
 | did I add a writer nobody declared | terminal | `code-facts contract` |
@@ -70,9 +70,11 @@ loaded by a deployed page.
 | what changed this record, and who | terminal | `code-facts story <journal> --record <table>:<id>` |
 | is this database healthy | terminal | `code-facts doctor <file.db>` |
 | a question on a building or the ERP data | terminal / browser console | `code-facts q '<Query>' --db <file>` · `new Query(…)` in the console |
-| did my change make the code harder to read for the tools | terminal | `code-facts ratchet --gate` ([§5](#5-check-a-change-write-a-change)) |
-| what would CI say about this file | VS Code / terminal | save the file · `code-facts advise <file>` ([§5](#5-check-a-change-write-a-change)) |
-| start a writer, a shared field, a witness or a saved question | terminal / VS Code | `code-facts new …` · *Code Facts: New …* ([§5](#5-check-a-change-write-a-change)) |
+| did my change make the code harder to read for the tools | terminal | `code-facts ratchet --gate` ([§5.4](#54-when-the-gate-says-worse)) |
+| what did my change break (*arrives with bim-ootb #4268*) | terminal | `code-facts broken` ([§5.5](#55-what-did-my-change-break)) |
+| which shared fields are set and read by nobody (*arrives with bim-ootb #4268*) | terminal | `code-facts unread` ([§5.6](#56-clean-a-field-nobody-reads)) |
+| what would CI say about this file | VS Code / terminal | save the file · `code-facts advise <file>` ([§5.1](#51-what-ci-will-say-on-save)) |
+| start a writer, a shared field, a witness or a saved question | terminal / VS Code | `code-facts new …` · *Code Facts: New …* ([§5.3](#53-start-something-new-from-a-row)) |
 
 **How the names relate.** *Code Facts* is the tool (the add-on and the terminal command). The *Code Dictionary* is one of its data sets, the SQL
 of the three apps as tables. *Developer Tools (VS Code)* is the ERP process that brings Code Facts into a running page. The *SQL Doctor* looks at
@@ -82,7 +84,7 @@ business data, not at code.
 
 ## 3. Code Facts: the repo's own VS Code extension and terminal command
 
-Code Facts answers questions about this code from the repo's own indexes (where a name is written, what a tag means, how a file reaches users, what a change costs). Read-only, no network. Two forms: a VS Code extension (this section) and a terminal command (the end of this part, "The same facts in a terminal"). *Formerly X0 (a numbering label from the parked DEV_TOOLKIT_NO_AI's X1–X6); the screenshots below were taken before the rename and still show the old name.*
+Code Facts answers questions about this code from the repo's own indexes (where a name is written, what a tag means, how a file reaches users, what a change costs). Read-only, no network. Two forms: a VS Code extension (this section) and a terminal command ([§3.4](#34-in-a-terminal-and-the-sql-doctor)). *Formerly X0 (a numbering label from the parked DEV_TOOLKIT_NO_AI's X1–X6); the screenshots below were taken before the rename and still show the old name.*
 
 The extension lives in bim-ootb `devtools/vscode/code-facts/`. It is plain JavaScript with no dependencies and no build step, it never
 calls an AI model, and no page loads it. Only *Fetch back* and *Deploy main now* talk to the network (GitHub). Everything else is
@@ -124,12 +126,13 @@ For bim-compiler specs to show in a `§TAG` hover, keep the two clones side by s
 | Status bar, and command **Cost if deployed** | `viewer: start-up · 103 KB` for the open file; the command prints, per app, start-up and offline-cache bytes of your tree against `origin/main` | each `sw.js` cache list and the pages' script tags |
 | Run & Ship ▸ **3m · Memory of the three pages** (command *Memory of the three pages*) | boots the viewer, ERP and Modeller pages headless, your tree and `origin/main` side by side, and prints the JS heap each holds after boot: `§HEAP_IMPACT_DELTA page=erp/idempiere.html jsMB=+0.0 … verdict=SAME`. The status bar keeps the last result, `MB V 18.4 · E 4.2 · M 10.9`, marked *(stale)* after a save. A few minutes; **runs only when you press it**; needs the Playwright that `tests/` installs | a headless Chromium on this machine (software GL, service worker off); the same building data on both sides, so the delta is the code's (§F.31) |
 | **Shift+F12** (Find All References) on the same field | every place the field is written and read, under any of its spellings; VS Code's own JavaScript support cannot give this, because the object is written under one name and read under another | every site the repo's generator recorded, kept beside Code Facts' own fresh index (nothing added to the repo) |
-| A warning on line 1 after you save an edited file the offline cache serves, with a quick fix (the light bulb, or **Ctrl+.**) | *Bump the cache version for this file* (one click: the repo's `scripts/bump.js --write`), or *Show what the bump would change* (the dry run). Never done silently. For an ERP file the quick fix starts the **Bump** button instead (next row), because its checks take minutes | the *Check* step's own bump rule, for this one file |
-| Status bar ▸ **Bump** (press when your feature is complete) | one background check of every file your branch changed that a page loads: the legacy-parity check and each changed file's own witnesses. You can keep working. It shows `Bump: checking n/N`, then **Bump ✓** (press again: the cache bump is written in a second, nothing re-runs) or **Bump ✗** with the first failing check (its lines are in the *Code Facts* output). Saving a file after the check puts it back to plain **Bump** | `scripts/bump.js --changed --check`, then `--write` |
+| A warning on line 1 after you save an edited file, with a quick fix (the light bulb, or **Ctrl+.**) | *Bump the cache version for this file* (one click: the repo's `scripts/bump.js --write`), or *Show what the bump would change* (the dry run). Never done silently. **You no longer get it for the Viewer, the ERP or the Modeller:** since 2026-12-21 their cache version is worked out from the files ([Developer Guide §5.1](DeveloperGuide.md#51-any-edit-to-a-file-the-browser-loads)). It is left for an app that still keeps its `sw.js` in git | the *Check* step's own bump rule, for this one file |
+| Status bar ▸ **Bump** (press when your feature is complete) | one background check of every file your branch changed that a page loads: the legacy-parity check and each changed file's own witnesses. You can keep working. It shows `Bump: checking n/N`, then **Bump ✓** (press again: the new `?v=` codes are written in a second, nothing re-runs) or **Bump ✗** with the first failing check (its lines are in the *Code Facts* output). Saving a file after the check puts it back to plain **Bump** | `scripts/bump.js --changed --check`, then `--write` |
 | A yellow underline on a clock, random or network call in a **core** file, when you open or save it | the reason (`… reads the clock itself, so a replay or a test gets a different value`) and what to call instead (`Env.edge().nowMs()`, `Env.edge().uuid()`, `Env.elapsed()` for a timing); CI fails the same call (W-CORE-PURE). A comment, a string or a file outside the core list gets no warning | the one scanner and core list in bim-ootb `scripts/lib/core_pure.js` ([Developer Guide §5.6](DeveloperGuide.md#56-the-clock-rule-time-dates-and-ids-in-erp-code)) |
 | A grey line above code that prints a `§TAG` | `last: <the line a saved log holds for that tag> · <log> @ <commit>`; click it to open the log | `logs/*.log` whose first line is a `§LOG_STAMP` ([Developer Guide §6](DeveloperGuide.md#6-proving-it)) |
 | Hover a `§TAG` on the line that prints it | the same hover, ending in `last value: <line> — <log>:<line> @ <commit>`, or `last value not shown: <reason>` (`no stamped log found` · `tag not in any stamped log` · `file changed since the log` · `file was dirty when the log was made`) | the same stamped logs; the grey line stays silent without proof, the hover says why |
 | Command **Code Facts: Context for this file** | one block of markdown about the open file, opened beside the code and copied: its header comment, how it reaches a user and the bump command, the `APP` fields set in it, each `§TAG` it prints with its spec place and last provable value | all the indexes above. Code Facts calls no model: you paste the block where you like ([Developer Guide §4.2](DeveloperGuide.md#42-working-with-an-ai-assistant-in-vs-code-optional)) |
+| Commands **Code Facts: What did my change break?** and **Code Facts: Fields this file sets that no app code reads** (*arrive with bim-ootb #4272*) | each line that reads a shared field nothing sets any more, in the Problems list; and hints on the fields of the open file that nobody reads ([§5.5](#55-what-did-my-change-break)) | the same check as `code-facts broken` and `code-facts unread` |
 
 **It never guesses.** Each answer below is on purpose:
 
@@ -141,13 +144,15 @@ For bim-compiler specs to show in a `§TAG` hover, keep the two clones side by s
 | `index stale`, and F12 does nothing | the line the index points at no longer mentions the field | hover again in a few seconds, or run **Code Facts: Rebuild indexes** |
 | `no spec found` on a `§TAG` | no file in `prompts/` or `docs/` names the tag | the code that prints it is all there is: read that |
 
-**The last three rows are first versions (2026-11-13). What they do not do yet:** Run & Ship does not commit, open a PR or merge; it
-deploys only when you press *Deploy main now*, and it runs no browser. Cost counts raw bytes (not minified), all of an app's pages together, with no budget. The grey value line appears only
-when the log names its commit and the file that prints the tag is unchanged since; otherwise it shows nothing, so expect few at first.
-It reads the checkout's `logs/` and the folders in the setting `bimDevtools.extraLogDirs` (default `~/.cache/bim4d`, where bake logs are
-kept; read-only). A bake log counts from the first bake after 2026-11-14, when the bake script began writing the `§LOG_STAMP` line.
-*Fetch back* answers INCONCLUSIVE when the live site carries no deploy stamp, and FAIL when a version or the commit differs: right after a
-merge, wait a minute or two and press it again.
+**What Run & Ship, the cost figures and the grey value line do not do yet** (first versions, 2026-11-13):
+
+- **Run & Ship** does not commit, open a PR or merge; it deploys only when you press *Deploy main now*, and it runs no browser.
+- **Cost** counts raw bytes (not minified), all of an app's pages together, with no budget.
+- **The grey value line** appears only when the log names its commit and the file that prints the tag is unchanged since. Otherwise it shows nothing, so expect few at
+  first. It reads the checkout's `logs/` and the folders in the setting `bimDevtools.extraLogDirs` (default `~/.cache/bim4d`, where bake logs are kept; read-only). A
+  bake log counts from the first bake after 2026-11-14, when the bake script began writing the `§LOG_STAMP` line.
+- ***Fetch back*** answers INCONCLUSIVE when the live site carries no deploy stamp, and FAIL when a version or the commit differs: right after a merge, wait a minute or
+  two and press it again.
 
 ### 3.3 What you see, step by step
 
@@ -215,12 +220,50 @@ It appears only when that can be proven.
 
 ### 3.4 In a terminal, and the SQL Doctor
 
-**The same facts in a terminal: `code-facts`.** `node devtools/code-facts/code-facts.js help` lists its verbs: `where <field>`, `uses <field>`, `tag <§TAG>`,
-`loaded <file>`, `cost [base]`, `last <file>`, `context <file>`, `check [base]`, `doctor <db>`, `story <journal>`, `pure`, `bump …`. It runs the same code as Code Facts and the
-code-facts server, so all three give the same answer (W-CODEFACTS-CLI checks each verb against the server). It writes only when you tell it to
-([§9](#9-practise) lists the ways); `bump` is `scripts/bump.js`. No page loads it. A shorter way to type it, optional (the repo adds no alias and puts nothing on your PATH): from inside `devtools/code-facts/`, `node code-facts.js where camera`; or add `alias code-facts='node devtools/code-facts/code-facts.js'` to your shell.
+**The same facts in a terminal: `code-facts`.** `node devtools/code-facts/code-facts.js help` lists its verbs. No page loads it.
 
-**The SQL Doctor in your terminal and editor (read-only).** `code-facts doctor <file.db> [--as-of YYYY-MM-DD] [--check ID,ID] [--limit N] [--legacy-root DIR]` runs the doctor's 15 invariant checks over any SQLite file that carries the AD dictionary (for example `erp/ad_seed.db`, or a tenant you saved). For each rule that found something it prints the findings, **the iDempiere source line the rule comes from** (with a `vscode://` link; the line is found by searching for the method, so it survives upstream edits), **the ERP code that owns the table** (the same registrations the field hover lists, from `devtools/hover/erp_index.json`: run `node scripts/dev.js` to write it), and the ERP process that repairs it. A check that had nothing to look at says `INCONCLUSIVE`, never clean; `DOC-STUCK` needs `--as-of` (the tool never reads the clock). `code-facts story <journal.jsonl> [--record table:key]` shows one record's transactions from a kernel journal (who, when as recorded, each column before -> after) and whether the hash chain verifies; it needs the journal only, no database. Both write nothing and use no network; the same answers come from the code-facts server (`doctor_findings`, `doctor_story`). The same checks run inside the ERP as **System Admin > General Rules > SQL Doctor** (enable the plugin as the System Administrator). Proved by `devtools/code-facts/tests/witness_doctor_verb.js` (W-DOCTOR-VERB: same answer as the library, 8 of 8 source links land on the cited symbol, every ERP code line equals the hover's own, the file is never written) and `witness_doctor_story.js` (W-DOCTOR-STORY: 97 of 97 stories equal an independent walk of the raw journal, tampering is seen); spec bim-compiler `prompts/SQL_DOCTOR.md` §D10.
+| To ask | Type |
+|---|---|
+| where a field is written, or every use of it | `where <field>` · `uses <field>` |
+| what a tag means, and its last logged value | `tag <§TAG>` · `last <file>` |
+| how a file reaches a user, or all that is known about it | `loaded <file>` · `context <file>` |
+| what a deploy would cost, and whether the change is safe to ship | `cost [base]` · `check [base]` · `pure` |
+| to write the new file codes | `bump …` (it is `scripts/bump.js`) |
+| about business data | `doctor <db>` · `story <journal>` (below) |
+
+The other verbs are in [§2](#2-the-cockpit-which-seat-answers-which-question), [§4](#4-the-code-dictionary-the-code-as-tables-asked-with-query) and
+[§5](#5-check-a-change-write-a-change).
+
+- It runs the same code as Code Facts and the code-facts server, so all three give the same answer (W-CODEFACTS-CLI checks each verb against the server).
+- It writes only when you tell it to ([§9](#9-practise) lists the ways).
+- A shorter way to type it, optional (the repo adds no alias and puts nothing on your PATH): from inside `devtools/code-facts/`, `node code-facts.js where camera`;
+  or add `alias code-facts='node devtools/code-facts/code-facts.js'` to your shell.
+
+**The SQL Doctor in your terminal and editor (read-only).** It looks at business data, not at code: is this database sound, and if not, which rule does it break?
+
+```
+code-facts doctor <file.db> [--as-of YYYY-MM-DD] [--check ID,ID] [--limit N] [--legacy-root DIR]
+```
+
+It runs 15 invariant checks over any SQLite file that carries the AD dictionary (for example `erp/ad_seed.db`, or a tenant you saved). For each rule that found
+something it prints:
+
+1. the findings;
+2. **the iDempiere source line the rule comes from**, with a `vscode://` link (the line is found by searching for the method, so it survives upstream edits);
+3. **the ERP code that owns the table**: the same registrations the field hover lists, from `devtools/hover/erp_index.json` (run `node scripts/dev.js` to write it);
+4. the ERP process that repairs it.
+
+A check that had nothing to look at says `INCONCLUSIVE`, never clean. `DOC-STUCK` needs `--as-of`, because the tool never reads the clock.
+
+**One record's history:** `code-facts story <journal.jsonl> [--record table:key]` shows its transactions from a kernel journal (who, when as recorded, each column
+before -> after) and whether the hash chain verifies. It needs the journal only, no database.
+
+Both write nothing and use no network. The same answers come from the code-facts server (`doctor_findings`, `doctor_story`), and the same checks run inside the ERP
+as **System Admin > General Rules > SQL Doctor** (enable the plugin as the System Administrator).
+
+*Proof:* `devtools/code-facts/tests/witness_doctor_verb.js` (W-DOCTOR-VERB: same answer as the library, 8 of 8 source links land on the cited symbol, every ERP code
+line equals the hover's own, the file is never written) and `witness_doctor_story.js` (W-DOCTOR-STORY: 97 of 97 stories equal an independent walk of the raw journal,
+tampering is seen). Spec: bim-compiler `prompts/SQL_DOCTOR.md` §D10.
 
 ---
 
@@ -233,7 +276,7 @@ generated database that holds, for every SQL statement in the code, which functi
 
 | The same question: "who writes element positions?" | |
 |---|---|
-| **Before** | ask an AI, or search 960 files by hand |
+| **Before** | ask an AI, or search 961 files by hand |
 | **Now** | one line in the terminal, or open the window *CF_Table* on `element_transforms` |
 
 **Build it** (about half a minute; do it again after a pull, the tool says `stale` when the code has moved):
@@ -338,26 +381,30 @@ How a call is followed, what `How` and `Certainty` say, and why an empty answer 
 
 ### 4.2 See it on a model, and in VS Code
 
-**See it on a model: the touch panel.** In VS Code run **Code Facts: Show what this function touches**. A side panel opens and follows the cursor. Top: the same
-rows as `q @touches`. Middle: a light model of a building, one tile for each element class of the Duplex sample (wall, slab, door, window, beam, pipe segment …).
-A tile lights when a table the function touches concerns it: orange when it writes, blue when it reads, with what that table means (`moves`, `shapes`,
-`identifies`, `relates`, `schedules` …). Bottom: the function's steps. A click on a row or a step opens its line. Nothing is run: the panel shows what the code
-would touch. When the SQL tests the class itself (`ifc_class = 'IfcDoor'`) only that tile lights, marked *named in the SQL*; a statement the text does not
-prove narrow (a `NOT`, a `CASE`, an outer join …) keeps the whole building lit. Below the building is a second picture for ERP tables: the documents of the trade cycle in order (requisition, order, shipment / receipt, invoice,
-matching, payment, inventory, posting, costing). A table lights the document its window belongs to, with the window's name on the tile (`c_order` lights
-*Order* as `Sales Order + Purchase Order`); the window is the one the dictionary gives the table (its Zoom window). A third picture, *On the app*, is for
-the fields of the shared object (`A.camera`, `A.dbQuery` …): a field lights the file that SETS it, its owner, as a column belongs to a table. Blue = the
-function reads it, orange = it sets it, green = the field holds a function and this function calls it. So one look says which parts of the app a function
-leans on (`scene.js` for the camera, `db.js` for the query). Nobody keeps that list: it is read from the dictionary's own rows. Rows that have no place on
-any picture (a field no file sets, a `§` line, a call into another module, a table of another ERP module) are listed under
-"Not on the picture", so nothing is hidden. What a table means is one hand-kept file, `devtools/code-facts/light_model.json`: add a line for a new table.
-After a pull, pack and install the add-on again to get new commands: `node devtools/vscode/pack.js`, then
-`code --install-extension devtools/vscode/dist/code-facts-0.1.0.vsix`, then *Developer: Reload Window*.
+**See it on a model: the touch panel.** In VS Code run **Code Facts: Show what this function touches**. A side panel opens and follows the cursor. Nothing is run: the
+panel shows what the code would touch. From top to bottom:
+
+| Part | What it shows |
+|---|---|
+| The rows | the same rows as `q @touches` |
+| Picture 1, *a light model of a building* | one tile for each element class of the Duplex sample (wall, slab, door, window, beam, pipe segment …). A tile lights when a table the function touches concerns it: orange when it writes, blue when it reads, with what that table means (`moves`, `shapes`, `identifies`, `relates`, `schedules` …) |
+| Picture 2, *the ERP tables* | the documents of the trade cycle in order (requisition, order, shipment / receipt, invoice, matching, payment, inventory, posting, costing). A table lights the document its window belongs to, with the window's name on the tile (`c_order` lights *Order* as `Sales Order + Purchase Order`); the window is the one the dictionary gives the table (its Zoom window) |
+| Picture 3, *On the app* | the fields of the shared object (`A.camera`, `A.dbQuery` …). A field lights the file that SETS it, its owner, as a column belongs to a table. Blue = the function reads it, orange = it sets it, green = the field holds a function and this function calls it |
+| *Not on the picture* | rows that have no place on any picture (a field no file sets, a `§` line, a call into another module, a table of another ERP module), so nothing is hidden |
+| The steps | the function's steps |
+
+- A click on a row or a step opens its line.
+- When the SQL tests the class itself (`ifc_class = 'IfcDoor'`) only that tile lights, marked *named in the SQL*. A statement the text does not prove narrow (a `NOT`,
+  a `CASE`, an outer join …) keeps the whole building lit.
+- One look at picture 3 says which parts of the app a function leans on (`helpers.js` for the query, `A.dbQuery`). Nobody keeps that list: it is read from the
+  dictionary's own rows.
+- What a table means is one hand-kept file, `devtools/code-facts/light_model.json`: add a line for a new table.
 
 **In VS Code.** With the Code Facts add-on ([§3](#3-code-facts-the-repos-own-vs-code-extension-and-terminal-command)), point at a table name inside SQL: the hover says which apps use the table and how many places write
 and read it, and links the first writers. **Shift+F12** lists every reading and writing place. From the command palette: *Code Facts: Ask a saved
-question* (the list of `q @`; Enter on a row opens the place), *Who touches this table*, *Build the Code Dictionary*. It reads the same file as the
-terminal. After a pull, reinstall the add-on: `node devtools/vscode/pack.js --install`.
+question* (the list of `q @`; Enter on a row opens the place), *Who touches this table*, *Build the Code Dictionary*. It reads the same file as the terminal.
+
+After a pull, install the add-on again to get new commands ([§3.1](#31-set-up)).
 
 ### 4.3 Ask a building, the ERP, or a live page
 
@@ -447,6 +494,7 @@ the tools say what CI will say before you push.
 | | `code-facts pattern <table> --mode R --file <file>` (`W` for a write) | the app's own statements to copy ([§5.2](#52-copy-how-the-app-already-does-it)) |
 | | `code-facts complete <file> <line> <col>` | what the editor offers at that place: tables and columns inside SQL, fields of the shared object, `§` tags, members of a module |
 | | `code-facts new <kind> …` | a skeleton with its declaration ([§5.3](#53-start-something-new-from-a-row)) |
+| After you remove or rename something | `code-facts broken` (*arrives with bim-ootb #4268*) | each line that still reads a shared field nothing sets any more ([§5.5](#55-what-did-my-change-break)) |
 | Before you push | `code-facts impact --changed` | the witnesses your change should run: a list, run them yourself |
 | | `code-facts contract` | is every table writer declared |
 | | `code-facts ratchet --gate` | does the dictionary still read as much as before ([§5.4](#54-when-the-gate-says-worse)) |
@@ -501,12 +549,83 @@ The shapes to keep to, unless the same pull request teaches the dictionary a new
 database handle name, no SQL assembled at run time where a literal works, no classes or ES modules in app code (the plugins are the exception).
 What each number means: [Technical Guide §6](JASADTechnicalGuide.md#6-the-ratchets).
 
+### 5.5 What did my change break
+
+> *Arrives with bim-ootb #4268. On an older checkout `code-facts help` does not list it.*
+
+**The idea.** A Java editor lists compile errors the moment you remove something that is still used. JavaScript does not: a field of the shared object
+(`A` / `APP`) is only a name, so when you delete the line that sets it, the lines that read it stay quiet and get nothing. `code-facts broken` gives
+you that list. It compares your working tree with the last commit.
+
+*Example, on a small sample.* The line that set `count` was deleted from `viewer/a.js`:
+
+```
+node devtools/code-facts/code-facts.js broken
+viewer/a.js:4: error: APP.count is read here; nothing sets it now (it was set at viewer/a.js:2)
+viewer/b.js:2: error: APP.count is read here; nothing sets it now (it was set at viewer/a.js:2)
+§BROKEN base=ae5662610 fields=4->4 gone=0 lost_writer=1 new_no_writer=0 read_sites=2 (app=2 tests=0) set_never_read=2->2 base_index=built seconds=0.3 verdict=BROKEN
+```
+
+Go to each line and fix it, or put the setting line back. Then run it again until it says `CLEAN`.
+
+| The last word | Meaning |
+|---|---|
+| `CLEAN` | no line reads a field your change left without a setter |
+| `TESTS-ONLY` | only a test still reads it: change the test too |
+| `BROKEN` | app code still reads it (exit code 1) |
+
+It also lists each read of a new name that nothing sets, which is how a typing mistake shows up. A field that nothing set before your change is not
+listed: it is not your change's doing. To compare with the main line and not with your last commit: `code-facts broken --base origin/main`. On the
+whole code it takes about 15 seconds; the first run on a commit takes longer, because the index of that commit is built once and kept.
+
+**In VS Code** (*arrives with bim-ootb #4272*). *Code Facts: What did my change break?* runs the same check and puts each row in the Problems list, at its
+line: an error for app code, a warning for a test. Put the change back, run it again, and the list is empty. The setting `codeFacts.brokenBase` says what it
+compares with (`HEAD`, your last commit, unless you change it; for example `origin/main`). *Code Facts: Fields this file sets that no app code reads* marks
+those fields in the open file as hints. New commands reach the editor only when the add-on is installed again ([§3.1](#31-set-up)).
+
+What it cannot see is at the end of [§5.6](#56-clean-a-field-nobody-reads). How it works:
+[Technical Guide §7.1](JASADTechnicalGuide.md#71-what-a-change-broke-and-what-may-be-cut).
+
+### 5.6 Clean a field nobody reads
+
+> *Arrives with bim-ootb #4268.*
+
+**The idea.** A field that is set and never read is work done for nobody, and the next reader still has to wonder about it. The tool lists such
+fields, says why each one must stay, and removes only those that are safe by rule.
+
+1. **See the list.** `code-facts unread`, or `code-facts unread viewer/` for one folder. Each line names the field, where it is set, and the tests that still read it.
+2. **Ask why.** `code-facts unread --reasons viewer/` gives each field ONE reason it stays, or `CUT`. (On the whole code this took a minute and a half, 2026-12-22.)
+3. **Look before you cut.** `code-facts unread viewer/ --cut` prints only the `CUT` ones and changes nothing.
+4. **Cut.** `code-facts unread viewer/ --cut --write` removes those lines. A file that would no longer parse is left as it was.
+5. **Prove it.** `code-facts broken` must say `lost_writer=0`. Then run the witnesses of each changed file (`code-facts q @proofs-of <file>` lists them) and read their logs.
+
+*Example, on the same sample.* `viewer/a.js` sets `spare`, which only a test reads, and `zoomHint`, which nothing reads:
+
+```
+node devtools/code-facts/code-facts.js unread --reasons
+viewer/a.js:3: APP.spare: read by a test (viewer/tests/t.js)
+viewer/a.js:4: APP.zoomHint: CUT (1 statement(s))
+§COMB set_never_read=2 cut_fields=1 statements=1 files=1 stay=1 (read by a test=1) written=0 lines_removed=0 refused=0
+```
+
+**`CUT` means all of these hold:** no test reads the field; every line that sets it is a whole statement giving it a plain value (no call, no function);
+its name stands nowhere else in the repository, as `.name` or as a quoted word (`.md` files are not searched); and the file is not fenced. Fenced files (the film and the 4D
+schedule families) are listed, never cut. `--limit 200` shows more than the first 50 lines.
+
+| Add | To |
+|---|---|
+| `--also <repo>[@ref]` | search another repository for the name too |
+| `--skip <regex>` | leave files out |
+
+**What neither command can see.** A field name put together while the program runs. A field somebody reads only by typing it in the browser console.
+A function nobody calls is listed, but the tool never cuts it: that is your decision.
+
 ---
 
 ## 6. Saving through the dictionary (a pilot)
 
-> **State, 2026-12-22: merged and live (bim-ootb pull request #4262).** It is a pilot: it covers ONE table, `saved_sections` (the Viewer's saved
-> section cards). Whether more tables follow is the author's next decision (bim-ootb issue #4261).
+> **State, 2026-12-22: merged.** It began as a pilot on ONE table, `saved_sections` (the Viewer's saved section cards; bim-ootb pull request
+> #4262). The second batch (#4267) added four tables: `issue_snags`, `cinema_path`, `scene_state`, `light_field_cache`. All five are the Viewer's.
 
 **The idea.** Today a save is an SQL string written by hand, and the dictionary reads it afterwards. A column and its value are paired only by
 their position in two lists. With the dictionary save, the call names the table and gives a row; one engine writes the SQL.
@@ -516,7 +635,7 @@ their position in two lists. With the dictionary save, the call names the table 
 | **Now** | `A.db.run('INSERT INTO saved_sections (name,cut_value,plane_normal,detected_grids,timestamp,view_state) VALUES(?,?,?,?,?,?)', [name, cutVal, normal, dwellJson, ts, vsJson]);` |
 | **Ours** | `DictSave.insert(A.db, 'saved_sections', { name: name, cut_value: cutVal, plane_normal: normal, detected_grids: dwellJson, timestamp: ts, view_state: vsJson });` |
 
-**The four verbs** (`common/dict_save.js`, 3,721 bytes):
+**The verbs** (`common/dict_save.js`, 5,134 bytes):
 
 | Call | What it runs |
 |---|---|
@@ -524,10 +643,13 @@ their position in two lists. With the dictionary save, the call names the table 
 | `DictSave.replace(db, table, row)` | `INSERT OR REPLACE INTO` |
 | `DictSave.remove(db, table, where)` | `DELETE … WHERE`, every key of `where` joined by `AND` |
 | `DictSave.clear(db, table)` | `DELETE` of every row. It is its own verb, so an empty `where` can never empty a table: `remove` with no key is an error |
+| `DictSave.update(db, table, set, where)` | `UPDATE … SET … WHERE`; both rows need at least one column |
+| `DictSave.insertIgnore(db, table, row)` | `INSERT OR IGNORE INTO` |
+| `DictSave.prepare(db, verb, table, columns)` | nothing yet: it hands you the database's own prepared statement of that verb, for a loop. You run it with the values in column order, and free it. For `update`, add the `where` columns as a fifth argument |
 
-There is no update verb: no table of the pilot needs one. Reads stay ordinary SQL.
+Reads stay ordinary SQL.
 
-**What the dictionary then shows.** The writer is still the file that makes the call. This is the real answer on main after the merge; the first two
+**What the dictionary then shows.** The writer is still the file that makes the call. This is the real answer on main after the first merge; the first two
 rows are the table's own `CREATE` and `ALTER`, the six `W` rows are `DictSave` calls:
 
 ```
@@ -592,6 +714,6 @@ from a clone in about 30 seconds: `node devtools/code-facts/code-facts.js dict`.
 ## 9. Practise
 
 **To practise:** `code-facts help`, then `code-facts q @`, then one line from the table of [§2](#2-the-cockpit-which-seat-answers-which-question) each day. Nothing here changes a file of the code except
-`bump --write`, `dict --declare`, `new … --write`, `advise --fix`, and `ratchet --write` or `--accept`.
+`bump --write`, `dict --declare`, `new … --write`, `advise --fix`, `ratchet --write` or `--accept`, and `unread --cut --write` (with bim-ootb #4268).
 
 **The course.** For practice with a question first, a picture of every step and an answer key, work through the [JASAD course: student exercise guide](JASADCourse.md) (a printable PDF too): reading, trusting a change, and changing the code and putting it back.

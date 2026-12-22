@@ -4,7 +4,7 @@ description: Developer guide for BIM Compiler and bim-ootb — what is unusual a
 
 # Developer Guide
 
-*As of 2026-11-13 · for a developer who will read or change the code by hand · replaces the April 2026 guide (now in `docs/archive/DEVELOPER_GUIDE.md`)*
+*First written 2026-11-13; counts read again on 2026-12-22 (bim-ootb `main` @ `1cb007479`) unless a line gives another date · for a developer who will read or change the code by hand · replaces the April 2026 guide (now in `docs/archive/DEVELOPER_GUIDE.md`)*
 
 ---
 
@@ -16,14 +16,14 @@ JavaScript app, several things will look broken when they are not. Ten things to
 | # | What you will notice | Why it is like this | What it means for you |
 |---|---|---|---|
 | 1 | **No framework, no build step, no bundler.** The `.js` files you edit are the files the browser runs. | The app must work offline and air-gapped, from a static folder, for years. Nothing to compile means nothing to break. | Save the file, reload the page. There is no `npm run build`. Do not add one. |
-| 2 | **No `import`/`export`.** One production file uses ES modules. Files are plain `<script>` tags. | Same reason: plain scripts load from any static host, with no tooling. | **The order of `<script>` tags in the HTML page is the dependency graph.** Move a tag above what it needs and the app breaks with an "undefined" error. `viewer/viewer.html` (247 tags) and `erp/idempiere.html` (205) are the closest thing to a build manifest. |
-| 3 | **One shared object, two spellings.** Viewer modules are `function setupX(A) { A.camera = … }`; other code reads the same object as `APP.camera`. | Every module gets the app object handed in, no registry. | `grep "APP.camera ="` finds nothing. Look it up in `internal/APP_SURFACE.md` (bim-ootb): 1,676 fields, each with the `file:line` that defines it. |
+| 2 | **No `import`/`export`.** Two app files do (`modeller/bonsai_kernel_worker.js`, `viewer/rvt_worker.js`). Files are plain `<script>` tags. | Same reason: plain scripts load from any static host, with no tooling. | **The order of `<script>` tags in the HTML page is the dependency graph.** Move a tag above what it needs and the app breaks with an "undefined" error. `viewer/viewer.html` (151 tags) and `erp/idempiere.html` (264) are the closest thing to a build manifest. |
+| 3 | **One shared object, two spellings.** Viewer modules are `function setupX(A) { A.camera = … }`; other code reads the same object as `APP.camera`. | Every module gets the app object handed in, no registry. | `grep "APP.camera ="` finds nothing. Look it up in `internal/APP_SURFACE.md` (bim-ootb): 2,097 fields, each with the `file:line` that defines it. |
 | 4 | **Most files end with a UMD tail**: `if (typeof module …) module.exports = X`. | The same file runs in the browser *and* in Node, so witnesses can test it without a browser. | Do not remove the tail. Your editor sees these files as modules, so "go to definition" needs the generated `types/globals.gen.d.ts` (§4). |
 | 5 | **The database is SQLite running inside the browser tab** (sql.js, WebAssembly). There is no server. | Local-first: the user's data lives with the user. | Reading and writing data is SQL against a file in memory. "The backend" is a `.db` file. |
-| 6 | **A service worker caches files for offline use.** Precached files are served cache-first. | Air-gapped use. | **After you edit a precached file, the browser keeps serving the old one** until its `?v=` code and the worker's `CACHE_VERSION` change. Run `node scripts/bump.js <file> --write` (§5.1). |
-| 7 | **Some parts load only when first used** (the viewer's Find/navigate parts, from a list in `viewer/main.js`). They are not precached, on purpose. | Fast start: no bytes spent on features you have not opened. | Keep it that way. Never add a lazy module to the precache list to "fix" a warning. `bump.js` handles lazy lists for you. **Modeller:** a new feature module is lazy unless the page open (or every building Open) needs it, proved by a run; copy `Bonsai.ifc.lib()` / `viewer_db_export.js` `loadCore`, and keep it in `modeller/sw.js` while "one visit = offline" stands (`prompts/BROWSER_BOOT_WEIGHT.md` move 4, W-BOOT-WEIGHT). |
-| 8 | **Proof is a log line, not a screenshot.** Code prints `§TAG` lines (`console.log('§CLASH_FILM …')`); about 9,300 distinct tags. | A value you can read back is evidence; a picture is not. | When you claim something works, show the `§` line that proves it. Exit code 0 is not evidence. Read the log. |
-| 9 | **Tests are called witnesses**, and each one names the issue it proves or disproves. About 1,350 witness files. | A test that passes without telling you whether the problem is solved is not a test. | A witness must be able to say FAIL and INCONCLUSIVE (nothing was judged), not only PASS. Start new ones from `witness_kit/contract.js`. |
+| 6 | **A service worker caches files for offline use.** Precached files are served cache-first. | Air-gapped use. | **After you edit a precached file, the browser keeps serving the old one** until its `?v=` code and the worker's `CACHE_VERSION` change. Run `node scripts/bump.js <file> --write` for the code; the version is worked out from the files when the worker is written (§5.1). |
+| 7 | **Some parts load only when first used** (the viewer's Find/navigate parts, from a list in `viewer/main.js`). They are not precached, on purpose. | Fast start: no bytes spent on features you have not opened. | Keep it that way. Never add a lazy module to the precache list to "fix" a warning. `bump.js` handles lazy lists for you. **Modeller:** a new feature module is lazy unless the page open (or every building Open) needs it, proved by a run; copy `Bonsai.ifc.lib()` / `viewer_db_export.js` `loadCore`, and keep it in the Modeller's precache list (`modeller/modules.json`) while "one visit = offline" stands (`prompts/BROWSER_BOOT_WEIGHT.md` move 4, W-BOOT-WEIGHT). |
+| 8 | **Proof is a log line, not a screenshot.** Code prints `§TAG` lines (`console.log('§CLASH_FILM …')`); the three apps print 4,734 different tags (`§CODE_DICT_STATE tags=`, from `code-facts dict`). | A value you can read back is evidence; a picture is not. | When you claim something works, show the `§` line that proves it. Exit code 0 is not evidence. Read the log. |
+| 9 | **Tests are called witnesses**, and each one names the issue it proves or disproves. 1,691 files are named `witness_*.js`. | A test that passes without telling you whether the problem is solved is not a test. | A witness must be able to say FAIL and INCONCLUSIVE (nothing was judged), not only PASS. Start new ones from `witness_kit/contract.js`. |
 | 10 | **Data changes ship as SQL, not as database files.** | A small text patch is reviewable and reaches a live user without a binary ever moving. | Never commit a `.db`. Write a patch (`migration/*.sql`, or `<app>/patches/*.sql`) **and** make sure the app's loader applies it on load (§5.3). |
 
 Two more habits run through every file:
@@ -37,7 +37,7 @@ Two more habits run through every file:
 
 ### 0.1 Witnesses: how the proof works, and why it costs the user nothing
 
-A **witness** is this project's test: a plain Node script, `witness_*.js`, 1,403 of them. Each one is a **unit test of one item**: one
+A **witness** is this project's test: a plain Node script, `witness_*.js`, 1,691 of them. Each one is a **unit test of one item**: one
 function, one rule, one bug. It names the issue it proves or disproves, and it can say **FAIL** and **INCONCLUSIVE** (nothing was judged),
 not only PASS. Run one with `node <file>` from anywhere. It exits 0 (pass), 1 (fail) or 2 (inconclusive). There is no test runner and no build.
 
@@ -46,7 +46,7 @@ not only PASS. Run one with `node <file>` from anywhere. It exits 0 (pass), 1 (f
 
 **How it can test the app without a browser.** Most app files end with a small tail (pattern 4 in the table above):
 `if (typeof module !== 'undefined' && module.exports) module.exports = API; else global.ScheduleInject = API;`
-(`viewer/schedule_inject.js:259`). So the **same file** the browser loads
+(the end of `viewer/schedule_inject.js`). So the **same file** the browser loads
 can also be `require`d by Node. A witness loads the real file, feeds it a known input, and judges the output. Example:
 `erp/tests/witness_core_timing.js` requires `viewer/schedule_inject.js` and `viewer/egress_sanity.js`, runs them under a fake clock, and
 checks every `ms=` it prints. Nothing is copied, so the code that passes is the code the user gets.
@@ -65,24 +65,24 @@ lines and checks the values in them. A saved witness log starts with `§LOG_STAM
 So proof adds no weight to a page load: the witnesses sit beside the app, never inside it. The only part of the proof
 that ships is the `§` lines, and those are part of the code anyway.
 
-**The whole picture: the dev side beside the deployed side** (bim-ootb `main` @ `9b7d2f86`, 2026-11-16).
+**The whole picture: the dev side beside the deployed side** (bim-ootb `main` @ `1cb007479`, 2026-12-22).
 
 ```mermaid
 flowchart LR
   subgraph DEV["DEV SIDE: a developer's machine or CI (never loaded by a page)"]
-    W["Witnesses<br/>1,403 witness_*.js<br/>2,112 JS files in test folders<br/>284,795 lines"]
-    T["Dev tools<br/>devtools/ (VS Code Code Facts): 52 files, 5,385 lines<br/>scripts/: 133 files, 17,400 lines"]
+    W["Witnesses<br/>1,691 witness_*.js<br/>2,532 JS files in test folders<br/>338,635 lines"]
+    T["Dev tools<br/>devtools/ (VS Code Code Facts): 110 files, 10,996 lines<br/>scripts/: 262 files, 26,495 lines"]
     N["node witness_x.js<br/>exit 0 / 1 / 2<br/>log in logs/, line 1 = §LOG_STAMP"]
     W --> N
     T --> N
   end
   subgraph APP["THE SAME FILES: the app code"]
-    C["App code<br/>1,004 JS files, 313,887 lines<br/>63 HTML pages<br/>22,429 lines carry a § tag"]
-    V["Vendored libraries<br/>127 files, 30.1 MB"]
+    C["App code<br/>1,286 JS files, 424,659 lines<br/>78 HTML pages<br/>26,680 lines carry a § tag"]
+    V["Vendored libraries<br/>149 files, 31.2 MB"]
   end
   subgraph LIVE["DEPLOYED SIDE: github.io, then the user's browser"]
-    D["Deploy (deploy-pages.yml)<br/>minifies its own JS: 644 files<br/>16.6 MB to 8.6 MB, gzip 5.4 MB to 2.8 MB"]
-    P["Page load<br/>service-worker precache:<br/>viewer 268, ERP 403, Modeller 157 entries<br/>witness entries: 0<br/>the rest loads lazily, on use"]
+    D["Deploy (deploy-pages.yml)<br/>minifies its own JS: 795 files<br/>22.0 MB to 12.1 MB, gzip 6.9 MB to 3.7 MB"]
+    P["Page load<br/>service-worker precache:<br/>viewer 343, ERP 466, Modeller 206 entries<br/>witness entries: 0<br/>the rest loads lazily, on use"]
     K["Browser console<br/>the § lines print here too"]
     D --> P --> K
   end
@@ -93,14 +93,14 @@ flowchart LR
 
 | Number | Value | Where it comes from |
 |---|---|---|
-| Witness files | 1,403 named `witness_*.js`; 2,112 JS files in test folders (with helpers and fixtures), 284,795 lines, 23.4 MB | `git ls-files` at `9b7d2f86` |
-| App code | 1,004 JS files, 313,887 lines, 23.6 MB, plus 63 HTML pages (38,399 lines) | the same, without test folders, `scripts/`, `devtools/`, `docs/`, `prompts/` and vendored `lib/` |
-| What the deploy ships of its own JS | 644 files; 16,959 KB to 8,841 KB minified; 5,543 KB to 2,831 KB gzipped | the deploy's own log line, `§PAYLOAD-MIN-TOTAL`, run `43830642465` |
-| What a page caches up front | viewer 268, ERP 403, Modeller 157 precache entries; **0** of them a witness | `PRECACHE_ASSETS` in the three `sw.js` |
-| `§` lines that ship | 22,429 lines of app code contain `§` (a text count: comments that mention a tag count too) | grep over the app files |
+| Witness files | 1,691 named `witness_*.js`; 2,532 JS files in test folders (with helpers and fixtures), 338,635 lines, 32.1 MB | `size_stack.sh` (below) at `1cb007479` |
+| App code | 1,286 JS files, 424,659 lines, 31.9 MB, plus 78 HTML pages (44,511 lines) | the same, without test folders, `scripts/`, `devtools/`, `docs/`, `prompts/` and vendored `lib/` |
+| What the deploy ships of its own JS | 795 files; 22,513 KB to 12,390 KB minified; 7,104 KB to 3,824 KB gzipped | the deploy's own log line, `§PAYLOAD-MIN-TOTAL`, run `50962113033` |
+| What a page caches up front | viewer 343, ERP 466, Modeller 206 precache entries; **0** of them a witness | `PRECACHE_ASSETS` in the three written `sw.js` (§5.1) |
+| `§` lines that ship | 26,680 lines of app code contain `§` (a text count: comments that mention a tag count too) | grep over the app files |
 
 The two sides share one set of files. A developer's witness runs that exact file in Node. A user's browser runs it from the site, minified,
-with no witness beside it. Re-measure with `bim-compiler/scripts/code_arch/size_stack.sh <bim-ootb tree>`; it prints one `§STACK_SIZE` line per number.
+with no witness beside it. Re-measure with `bim-compiler/scripts/code_arch/size_stack.sh <bim-ootb tree>`; it prints one `§STACK_SIZE` line per number (run `node scripts/gen_manifest.js --sw` in that tree first: the precache counts are read from the written workers).
 
 **Why this shape.** (1) The proof runs on the exact file that ships, with no test copy that can drift. (2) No build step and no test
 framework, which keeps the project's no-install rule (§3). (3) A test that cannot fail is not a test. Every new witness carries a
@@ -139,14 +139,14 @@ flowchart LR
   C["BIMCompiler (Java/Python)<br/>extract IFC, mine rules, compile BOM"] -- ".db files + SQL patches" --> DB
 ```
 
-**bim-ootb folders, by role** (file counts 2026-11-13):
+**bim-ootb folders, by role** (tracked files, 2026-12-22):
 
 | Folder | Role |
 |---|---|
-| `viewer/` (926) | The BIM viewer: scene, streaming, panels, tools, 4D schedule ("time machine", `tm_*`), film/camera (`cpe_*`, `fx_*`, `maxq_*`), Find (`nf_*`, lazy) |
-| `erp/` (1,063) | Kernel-ERP: dictionary parser (`ad_*`), windows (`crud_*`), models (`model_*`), processes, posting, op-log (`kernel_ops.js`), migration readers |
-| `modeller/` (717) | The Modeller (assemble and hand off): walkers, DXF to BIM (`dxf2bim/`), rules editor |
-| `common/` (269) | Shared by more than one app: room graph, history bar, the relay layer (`common/comm/`), file store |
+| `viewer/` (1,249) | The BIM viewer: scene, streaming, panels, tools, 4D schedule ("time machine", `tm_*`), film/camera (`cpe_*`, `fx_*`, `maxq_*`), Find (`nf_*`, lazy) |
+| `erp/` (1,420) | Kernel-ERP: dictionary parser (`ad_*`), windows (`crud_*`), models (`model_*`), processes, posting, op-log (`kernel_ops.js`), migration readers |
+| `modeller/` (918) | The Modeller (assemble and hand off): walkers, DXF to BIM (`dxf2bim/`), rules editor |
+| `common/` (442) | Shared by more than one app: room graph, history bar, the relay layer (`common/comm/`), file store |
 | `capex/`, `teams/`, `hr_bim_asset/` | Add-on apps and overlays: CAPEX dashboard, Teams collaboration overlay, HR/tenancy module |
 | `bim/`, `geomapping/`, `readiness/`, `standards/`, `schema/` | Tools and data: IFC utility knife, IFC-to-BOM geomapping, readiness toolkit, jurisdiction packs, the building DB schema |
 | `buildings/` | Building DB patches and analysis (the full DBs are served from object storage) |
@@ -157,14 +157,14 @@ flowchart LR
 
 | # | Pattern | What it looks like (real code) | Example |
 |---|---|---|---|
-| 1 | **Viewer module**: a function that receives the shared object and hangs its parts on it | `async function setupScene(A) {` … `A.camera = camera;` | `viewer/scene.js:8`, `:163` |
-| 2 | **Shared service (UMD)**: one closure, published to the browser *and* to Node | `(function (global) {` … `global.CpmSchedule = API;` `if (typeof module !== 'undefined' && module.exports) module.exports = API;` | `viewer/cpm_schedule.js:44`, `:935-937` |
-| 3 | **Spec header**: the file's contract, with the witness that proves it | `// # ⚠ DO NOT REMOVE — SPEC (W-DB-404-OCI-RETRY)` `// SCOPE: one pure decision — …` `// WHY: …` | `viewer/db_resolve.js:6-14` |
-| 4 | **`§` log line**: the proof that code ran, with the values | `console.log('§TAG key=value …')`, about 9,300 distinct tags | any production file |
-| 5 | **Lazy loader list**: parts fetched on first use, not at boot | `var modules = [ 'find_erp_push.js?v=5', … 'nf_room.js?v=1', … 'navigate_find.js?v=65' ]` | `viewer/main.js` (Find/navigate) |
+| 1 | **Viewer module**: a function that receives the shared object and hangs its parts on it | `async function setupScene(A) {` … `A.camera = camera;` | `viewer/scene.js`, `setupScene` |
+| 2 | **Shared service (UMD)**: one closure, published to the browser *and* to Node | `(function (global) {` … `global.CpmSchedule = API;` `if (typeof module !== 'undefined' && module.exports) module.exports = API;` | `viewer/cpm_schedule.js`, its first and last lines |
+| 3 | **Spec header**: the file's contract, with the witness that proves it | `// # ⚠ DO NOT REMOVE — SPEC (W-DB-404-OCI-RETRY)` `// SCOPE: one pure decision — …` `// WHY: …` | the top of `viewer/db_resolve.js` |
+| 4 | **`§` log line**: the proof that code ran, with the values | `console.log('§TAG key=value …')` | any production file |
+| 5 | **Lazy loader list**: parts fetched on first use, not at boot | `var modules = [ 'find_erp_push.js?v=9e8580f7', … 'nf_room.js?v=e0b3d05f', … 'navigate_find.js?v=1d41ff5f' ]` | `viewer/main.js` (Find/navigate) |
 | 6 | **Dictionary-driven ERP**: windows, tabs and fields read from the iDempiere dictionary, not hand-coded | `// ad_parser.js — iDempiere Application Dictionary parser for SQLite` `// Reads AD_Menu, AD_Window, AD_Tab, AD_Field, AD_Column from SQLite.` | `erp/ad_parser.js`, then `erp/crud_*.js` |
-| 7 | **Op-log**: every change is a hash-chained operation, so history can be replayed and checked | `function commitOp(db, opType, params, inputGuids, outputGuid, opUuid, ts) {` | `erp/kernel_ops.js:79` |
-| 8 | **Self-heal patch**: a shipped DB is fixed by a SQL patch the page applies on load | `A._applyPendingPatch = async function(buf, url) {` + `buildings/patches/*.sql` | `viewer/scene.js:2111` |
+| 7 | **Op-log**: every change is a hash-chained operation, so history can be replayed and checked | `function commitOp(db, opType, params, inputGuids, outputGuid, opUuid, ts) {` | `erp/kernel_ops.js`, `commitOp` |
+| 8 | **Self-heal patch**: a shipped DB is fixed by a SQL patch the page applies on load | `A._applyPendingPatch = async function(buf, url) {` + `buildings/patches/*.sql` | `viewer/scene.js`, `_applyPendingPatch` |
 
 Most files are pattern 1 or 2, with a 3 at the top, printing 4s.
 
@@ -225,8 +225,8 @@ own rules (no free `Filter`, keys bound as fields) and must print `§POC_ERP_RES
 The browser app was split out of this repo in May 2026. Since then bim-ootb is where the product changes; this repo holds the
 compiler, the specs and the docs site.
 
-**Size, measured 2026-11-13 (bim-ootb):** 856 production `.js` files, 286,724 lines (vendored libraries, tests and witnesses
-not counted). You will not read it all; §6 says what to read first.
+**Size (bim-ootb):** 1,286 app `.js` files, 424,659 lines (vendored libraries, tests and witnesses not counted; the table in §0.1). You will not read
+it all; §6 says what to read first.
 
 **⚠ Copies.** This repo still holds old copies of many bim-ootb files (under `deploy/live/`, `deploy/sandbox/`, `deploy/dev/`).
 The 506 run-output copies under `build/scriptor/*/_kw_old/` were removed on 2026-12-22; how many of the remaining copies differ from the real
@@ -252,7 +252,7 @@ tools installed and checked, Code Facts installed, VS Code opened on the folder.
 | VS Code, with its `code` command on your PATH | the VS Code side (optional) | 1.146 |
 | git | only to contribute a change (§10); setup does not need it | 2.43 |
 
-**0. Fetch the code** (no git, no GitHub account; about 4,800 files, about 540 MB):
+**0. Fetch the code** (no git, no GitHub account; about 6,100 files, about 630 MB):
 
 ```
 curl -L https://github.com/red1oon/bim-ootb/archive/refs/heads/main.tar.gz | tar xz
@@ -304,7 +304,9 @@ node scripts/dev.js [--install] [--port N] [--no-code] [--dry-run]
 | Step | Does |
 |---|---|
 | D1 | runs `scripts/setup.js` (dependencies, tools, Code Facts) |
+| D1b | writes the three service workers, `<app>/sw.js`, which are not in git (§5.1) |
 | D2 | writes the hover indexes of THIS tree (`devtools/hover/erp_index.json`, `trace_index.json`: they hold your folder path, so they are git-ignored) |
+| D2b | builds the Code Dictionary when it is missing or stale ([JASAD Developer Guide §4](JASADDeveloperGuide.md#4-the-code-dictionary-the-code-as-tables-asked-with-query)) |
 | D3 | a server for this tree on the port (default 8000): started in the background when the port is free, left alone when it already serves this tree, and **named, not taken over** when it serves another tree |
 | D4 | `code <folder>/bim.code-workspace`: focuses the VS Code window that holds it, otherwise opens one, **starting VS Code when it is not running** |
 | D5 | prints the three page URLs |
@@ -316,7 +318,7 @@ node scripts/dev.js [--install] [--port N] [--no-code] [--dry-run]
 | `--no-code` | do not touch VS Code |
 | `--dry-run` | print every step, change nothing |
 
-It prints one `§DEV_*` line per step and ends with `§DEV steps=5 gaps=0 verdict=PASS`; a problem is a `§DEV_GAP` line with the fix. From the ERP page, **System Admin > General Rules > Developer Tools (VS Code)** (a plugin, enable it once under Plugins & Releases) does the browser half: it loads the field hover into the page and opens VS Code on the tree the page is served from, on `localhost` only (§4.3). Proved by `scripts/tests/witness_dev_start.js` (W-DEV-START) and `erp/tests/witness_dev_tools_plugin.js` (W-DEV-TOOLS-PLUGIN); spec bim-compiler `prompts/CODE_ARCHITECTURE_DESIGN.md` §F.42.
+It prints one `§DEV_*` line per step and ends with `§DEV steps=6 gaps=0 verdict=PASS`; a problem is a `§DEV_GAP` line with the fix. From the ERP page, **System Admin > General Rules > Developer Tools (VS Code)** (a plugin, enable it once under Plugins & Releases) does the browser half: it loads the field hover into the page and opens VS Code on the tree the page is served from, on `localhost` only (§4.3). Proved by `scripts/tests/witness_dev_start.js` (W-DEV-START) and `erp/tests/witness_dev_tools_plugin.js` (W-DEV-TOOLS-PLUGIN); spec bim-compiler `prompts/CODE_ARCHITECTURE_DESIGN.md` §F.42.
 
 **2. Serve it:** `node scripts/setup.js --serve` (or `python3 -m http.server 8000`, or the VS Code task **Serve repo**).
 
@@ -412,7 +414,7 @@ JASAD is our JavaScript described in an Application Dictionary: a dictionary, a 
 | [JASAD Developer Guide](JASADDeveloperGuide.md) | you are working: set up Code Facts, find things, ask the Code Dictionary, check a change, write, deploy, download |
 | [JASAD Technical Guide](JASADTechnicalGuide.md) | you want to know how it works inside, or to extend it: every table and column, how the code is read, the writers contract, the ratchets, the limits |
 
-*Until 2026-12-22 this guide held that text as its §4.1 (Code Facts), §4.4 (the Code Dictionary) and §4.5 (the cockpit). Old links to those sections land here.*
+*Until 2026-12-22 this guide held that text itself, as three sections: Code Facts, the Code Dictionary and the cockpit. They are now [§3](JASADDeveloperGuide.md#3-code-facts-the-repos-own-vs-code-extension-and-terminal-command), [§4](JASADDeveloperGuide.md#4-the-code-dictionary-the-code-as-tables-asked-with-query) and [§2](JASADDeveloperGuide.md#2-the-cockpit-which-seat-answers-which-question) of the JASAD Developer Guide. Old links to them land here.*
 
 ### 4.2 Working with an AI assistant in VS Code (optional)
 
@@ -478,6 +480,7 @@ context window is, and `/usage` opens an *Account & usage* dialog (plan users se
 tokens). In the terminal: `/usage` (also typed `/cost`) shows session cost and plan limits, and `/context` shows what fills the context
 window, item by item. A terminal status line can show cost and context percentage all the time (`statusLine` in the settings). Not
 documented: a status line inside the VS Code panel.
+
 ---
 
 ### 4.3 The provenance hover: the code behind what you see on the page
@@ -493,7 +496,8 @@ tab and it is gone. Nothing is guessed: when the data does not name a line, the 
 
 1. In bim-ootb, run `node devtools/hover/gen_trace_index.js`. It prints `§DXF_HOVER_INDEX keys=28 defaults=99` (counted 2026-11-15) and writes
    `devtools/hover/trace_index.json`. That file holds your machine's folder path, so it is git-ignored. Run it again after you edit a builder or
-   `modeller/element_defaults.json`.
+   `modeller/element_defaults.json`. **On `main` of 2026-12-22 it stops instead**, with `§DXF_HOVER_INDEX REFUSED a key at more than one line: dxf2bim_import:stair`:
+   two lines of `modeller/dxf2bim_import.js` carry one trace key, and until one is renamed the Modeller hover has no index. The ERP hover is not affected.
 2. Serve the repo (VS Code task **Serve repo**, `http://localhost:8000`) and open `/modeller/modeller.html`.
 3. Make a bookmark whose address is:
    `javascript:(function(){var s=document.createElement('script');s.src='/devtools/hover/dxf_hover.js?'+Date.now();document.head.appendChild(s)})()`
@@ -568,30 +572,42 @@ terminal; `--fix` declares a new writer).
 
 ```
 edit  →  node scripts/bump.js <file>           (dry run: shows what it will change)
-      →  node scripts/bump.js <file> --write   (every ?v= = the first 8 hex of the file's SHA-256, lazy lists and pages included; CACHE_VERSION +1 when one in the app's own folder changed)
+      →  node scripts/bump.js <file> --write   (every ?v= = the first 8 hex of the file's SHA-256, lazy lists and pages included)
+      →  node scripts/gen_manifest.js --sw      (writes the three service workers of this folder; they are not in git)
       →  node tests/audit_sw_precache.js        (precache list and pages agree)
       →  npx eslint viewer modeller             (no undefined globals)
       →  run the witness for what you changed, READ ITS LOG
 ```
 
-There are three service workers, each with its own `CACHE_VERSION`: `viewer/sw.js`, `erp/sw.js`, `modeller/sw.js`. Put the
-reason for a bump in the commit message, not in the `sw.js` line. The 4D schedule also has its own cache key,
-`_GANTT_CACHE_VERSION` in `viewer/tm_dash.js`. If you change how a schedule is built, bump it by hand (`bump.js` does not).
+**The service worker is written, not edited (since 2026-12-21, bim-ootb #4243).** Half of all commits used to touch a `sw.js` line, and parallel work
+collided there. Now git holds the source, and the file a browser gets is made from it:
 
-**All three apps are written from their own `modules.json`: `modeller/` (since 2026-11-18), `erp/` and `viewer/` (since 2026-11-20).**
-**A `?v=` is a code, not a number (since 2026-11-23, B4-HASH):** the first 8 hex of the SHA-256 of the file it names, as committed in git. `modules.json` holds no version: the
-code is computed when the lists are written, and the pages hold it. A loader's bytes hold its children's codes, so children are computed first (a cycle is refused, naming it).
-Every file in the repo has a code, `lib/` copies included; other sites' addresses and the service-worker register lines stay as they are.
-`node scripts/bump.js <file> --write` (the Bump button and the quick fix run it) writes every stale code of the apps that list the file and adds 1 to that app's `CACHE_VERSION`
-once when a code in the app's own folder changed. The service workers store files without the `?v=`, so the new `CACHE_VERSION` is what makes a browser fetch the file again.
-Pressing twice writes nothing the second time. For an ERP file the press still runs the legacy-parity gate first. A changed file that was not pressed is refused by
-`node scripts/gen_manifest.js --check` and CI: `<file> changed but <page>:<line> still says ?v=<old>; run: node scripts/bump.js <file> --write`.
-Do not type a code, a script tag or a `PRECACHE_ASSETS` entry by hand. `CACHE_VERSION` stays a counting `vNNN`. After a merge with main: take main's side of the generated
-files, run `node scripts/gen_manifest.js --write <app>`, and keep the number above main's. Comments between the tags stay yours.
+| Thing | Where it is | Who changes it |
+|---|---|---|
+| the list of an app's files | `<app>/modules.json` | you, when you add a file (§5.2) |
+| the `?v=` code of a file | the pages and lazy lists that load it | `node scripts/bump.js <file> --write` (the Bump button runs it) |
+| the worker's source | `<app>/sw.src.js`, its version left as a slot | `node scripts/gen_manifest.js --write <app>` keeps its file list |
+| the worker a browser gets | `<app>/sw.js`, not in git | `node scripts/gen_manifest.js --sw`. The deploy, CI and `scripts/dev.js` each run it |
+| `CACHE_VERSION` | inside `<app>/sw.js` | nobody: `v` and 8 hex, worked out from the files that worker serves, so it moves exactly when one of them does |
+
+The three apps are `viewer/`, `erp/` and `modeller/`. The 4D schedule also has its own cache key, `_GANTT_CACHE_VERSION` in `viewer/tm_dash.js`. If you change how
+a schedule is built, raise it by hand (`bump.js` does not).
+
+**A `?v=` is a code, not a number (since 2026-11-23, B4-HASH):** the first 8 hex of the SHA-256 of the file it names, as the file stands now.
+
+- `modules.json` holds no code. The code is computed when the lists are written, and the pages hold it.
+- A loader's bytes hold its children's codes, so children are computed first (a cycle is refused, naming it).
+- Every file in the repo has a code, `lib/` copies included; other sites' addresses and the service-worker register lines stay as they are.
+- The service workers store files without the `?v=`, so the new `CACHE_VERSION` is what makes a browser fetch the file again.
+- One press writes every stale code of the apps that list the file. Pressing twice writes nothing the second time. For an ERP file the press still runs the legacy-parity gate first.
+- A changed file that was not pressed is refused by `node scripts/gen_manifest.js --check` and by CI:
+  `<file> changed but <page>:<line> still says ?v=<old>; run: node scripts/bump.js <file> --write`. *Check* of Run & Ship does not look at this: use `check --ci`, below.
+
+Do not type a code, a script tag or a `PRECACHE_ASSETS` entry by hand. After a merge with main: take main's side of the generated files, then run
+`node scripts/gen_manifest.js --write <app>`. Comments between the tags stay yours.
 
 **Pages outside the three apps (since 2026-11-22, B3-OUT):** the landing page `index.html` and its loader `import_own.js` are written from `viewer/modules.json`, and
-`capex/index.html` from `erp/modules.json`, the same way. A bump of a file they load raises them too; a code in a file no service worker serves (these three) does not
-raise any `CACHE_VERSION`. `archive/gallery.html` is frozen: counted, never written, never bumped. `bump.js` no longer edits a page that no list names: CI (W-MANIFEST-ROUNDTRIP, C22)
+`capex/index.html` from `erp/modules.json`, the same way. A bump of a file they load writes their codes too. `archive/gallery.html` is frozen: counted, never written, never bumped. `bump.js` no longer edits a page that no list names: CI (W-MANIFEST-ROUNDTRIP, C22)
 fails on any file with a `?v=` that is in no list and not frozen, and names the command that adopts it: `node scripts/gen_manifest.js --adopt <app> <file>`.
 
 **Before every push:** `node devtools/code-facts/code-facts.js check --ci` runs CI's own fast checks (the steps of the `fast-checks` job, read from `.github/workflows/ci.yml`, so the list cannot drift; the browser job cannot be run locally). It takes about 6 minutes under `nice`; each step's output is in `logs/ci_local/`, `--list` shows the steps and what it skips, and the last line is `§CI_LOCAL … verdict=PASS`.
@@ -629,9 +645,7 @@ oracle. The SQLite kernel must behave like legacy iDempiere, look and feel inclu
 The largest viewer files were split in 2026-10 by a generator that keeps every statement byte-identical
 (`scripts/split_closure.js`, checked by `scripts/split_verify.js`). The film/camera files (`effects`, `cinema_path_editor`,
 `cinema_maxq` families) are a protected lane: only small helper extraction there. Still long and worth care: 29 functions of
-400+ lines, for example `_cinemaPathPlan` (2,823 lines), `injectGantt`, `renderAtTime`, `computeSchedule`.
-
----
+400+ lines (counted 2026-11-13, not counted again), for example `_cinemaPathPlan` (2,823 lines), `injectGantt`, `renderAtTime`, `computeSchedule`.
 
 ### 5.6 The clock rule: time, dates and ids in ERP code
 
@@ -650,7 +664,7 @@ The largest viewer files were split in 2026-10 by a generator that keeps every s
 **The day is the LOCAL day, never the UTC day.** Legacy dates by the server's local day (the reference: iDempiere's web-service login sets `#Date` from the JVM's local time). `toISOString()` is UTC, so between local midnight and the zone offset the date comes out as *yesterday*. That was bim-ootb #2996: the headless kernel dated an invoice made at 00:30 in a +08 zone the 12th instead of the 13th. Test any date change at **00:30 in a +08 zone**; a test that only runs in UTC proves nothing here.
 
 **Prove it:** `node erp/tests/witness_core_clock_reads.js` scans the files already migrated for a clock call and must print `clockReads=0` on every line, ending `§WITNESS_CORE_CLOCK_READS … fail=0`; `node erp/tests/witness_env_views.js` checks the day in UTC and Asia/Kuala_Lumpur (`§ENV_VIEWS … same=Y`); `node erp/tests/witness_replay_clock.js` replays a journal three days later (`§REPLAY_CLOCK … match=Y`). Both new witnesses carry a red control: a planted clock read must make them fail.
-**Where it stands (2026-11-17): done.** Every core file asks the installed edge; `node erp/tests/witness_core_pure.js` parses the whole core list (bim-ootb `scripts/lib/core_pure.js`, 125 files) and prints `§CORE_PURE … forbidden=0 … verdict=PASS`. CI runs it on every pull request, and Code Facts underlines the same call in the editor as you save ([JASAD Developer Guide §3](JASADDeveloperGuide.md#3-code-facts-the-repos-own-vs-code-extension-and-terminal-command)), so you hear about it before CI does.
+**Where it stands (2026-11-17): done.** Every core file asks the installed edge; `node erp/tests/witness_core_pure.js` parses the whole core list (bim-ootb `scripts/lib/core_pure.js`, 131 files on 2026-12-22) and prints `§CORE_PURE … forbidden=0 … verdict=PASS`. CI runs it on every pull request, and Code Facts underlines the same call in the editor as you save ([JASAD Developer Guide §3](JASADDeveloperGuide.md#3-code-facts-the-repos-own-vs-code-extension-and-terminal-command)), so you hear about it before CI does.
 
 ## 6. Proving it
 
@@ -721,7 +735,7 @@ What the April guide described is still here, and it is still the compiler. The 
 | Proof gates G1–G6 (compiler reconstruction truth) | `RosettaStoneGateTest.java` | `./scripts/run_RosettaStones.sh classify_sh.yaml`. **Local discipline: no CI runs these.** |
 | Headless smoke subset | `.github/workflows/ci.yml` | `scripts/system_is_real.sh` |
 | Pre-commit hook | `.git/hooks/pre-commit` | gates: block library · compile check · tamper seal · data integrity |
-| Migrations | `migration/` (186 files) | append-only |
+| Migrations | `migration/` (382 files, 2026-12-22) | append-only |
 | Schema reference | `docs/internal/DATA_MODEL.md`, `docs/internal/SQLite3D_Schema.md` | |
 | Walker rules (which rules DB a building class walks) | `docs/internal/WalkerDoctrine.md` | locked, read before walker work |
 
@@ -777,7 +791,7 @@ behind a witness, and only when asked.
 | Removing a file's UMD tail, or moving a `<script>` tag | The Node witnesses can no longer load the file / the page breaks on an undefined global | Keep the tail; respect load order (§0 #2) |
 | Editing a generated file (`erp/genesis_dict.js`, `internal/APP_SURFACE.md`, `types/globals.gen.d.ts`, …) or a copy in this repo | Overwritten on the next regeneration / edits the wrong file | Edit the generator named on line 1 / edit bim-ootb |
 | Writing change history into code comments | Slow to read; one comment grew to 234,833 characters on one line | Commit message and `prompts/`; comments say what the code does now |
-| Growing an already long function (29 functions are 400+ lines) | Harder to read and to witness | Add a small named function beside it; split only with the byte-identical method (§5.5) |
+| Growing an already long function (§5.5) | Harder to read and to witness | Add a small named function beside it; split only with the byte-identical method (§5.5) |
 | Hard-coded personal paths, invented values, defaults dressed up as data | Fails on another machine / breaks *extract, don't invent* | Paths from config; values from a named source |
 | A witness that cannot fail (no red control, PASS on an empty set) | Green forever, proves nothing | INCONCLUSIVE when nothing was judged; one case that must fail |
 | Mass reformat, rename sweep (e.g. `A` → `APP` across the tree), big multi-purpose PRs | One giant diff that collides with every open branch | One module at a time, behind its witness |
@@ -850,7 +864,7 @@ how much it helps a reader for how little risk. The full work order, written for
 | 2 | **Move the export to the top level** for the UMD globals F12 cannot follow (17 of 44 sampled, e.g. `Dxf2Bim`, `ScheduleEngine`): `var X = (function(){ … return api; })(); if (typeof module …) module.exports = X;` | F12 and find-references start working for that global | Low: same object, same name | `scripts/tests/witness_global_types.js` resolves one more; the file's own witness unchanged |
 | 3 | **One owner per responsibility**: retire the duplicates the type generator lists (`ERPKernel` and `CpmSchedule` in two files each; `Bonsai` ×3 and `ERP` ×4 publishers; `modeller/routewalker.js` vs `viewer/routewalker.js`) | One place to read and fix | Medium: callers may rely on a copy's differences | Diff the copies first; witness every caller; the deleted lines are part of the change |
 | 4 | **Clear the phantom fields**: 136 `APP.x` fields read in production but never written (counted 2026-12-22; it was 107 on 2026-11-14 under an earlier index; a gated ratchet now stops the count from growing unseen) (`internal/APP_SURFACE.md`) | Dead guards gone; fewer "where is this set?" hunts | Low per field | The phantom count goes down; the file's witness unchanged |
-| 5 | **Split the longest functions** with the byte-identical method: `injectGantt` (992 lines), `renderAtTime` (961), `_getMaterial` (762), `computeSchedule` (654) | Readable units, each with a name | Medium: shared closure variables | `scripts/split_closure.js` + `split_verify.js` (every statement identical, in order); 4D: the cached run identical |
+| 5 | **Split the longest functions** with the byte-identical method: `injectGantt` (989 lines), `renderAtTime` (961), `_getMaterial` (762), `computeSchedule` (669) | Readable units, each with a name | Medium: shared closure variables | `scripts/split_closure.js` + `split_verify.js` (every statement identical, in order); 4D: the cached run identical |
 | 6 | **Rename `A` to `APP` in one module** (`viewer/scene.js` first, 606 sites) | grep finds definitions again | Low per module, high as a sweep | `APP_SURFACE.md` field and phantom counts identical before and after |
 | 7 | **One path resolver for witnesses** instead of hard-coded home folders | Witnesses run on a second machine | Medium: touches the proof chain | Every converted witness gives the same verdict before and after |
 | 8 | **A rule for where new witnesses go** (today six folders) | Fewer places to look | None for the rule; moving files is a change (CI and scripts name some files) | Every reference updated in the same change |
@@ -874,4 +888,5 @@ Each one either reaches the app or produces a diff nobody can review.
 | Writing back into a Revit `.rvt` (page seals, record checksums, the one-value proof) | [Writing back to .rvt](RvtWriteBack.md) |
 
 **Sources.** Every path above is in [BIMCompiler](https://github.com/red1oon/BIMCompiler) or [bim-ootb](https://github.com/red1oon/bim-ootb).
-Counts were measured on 2026-11-13 (bim-ootb `main` @ `cc9988c2`, BIMCompiler `master` @ `90684efbe`).
+Counts were first measured on 2026-11-13 (bim-ootb `main` @ `cc9988c2`, BIMCompiler `master` @ `90684efbe`) and read again on
+2026-12-22 (bim-ootb `main` @ `1cb007479`); a line with its own date keeps it.

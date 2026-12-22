@@ -145,6 +145,9 @@ A BOM is a recipe: one parent, N children, each with a quantity. Each child can 
 
 ## ⚖ JASAD RULE — bim-ootb code is written through the code dictionary (2026-12-20, user approved; text kept out of this file)
 Before changing or adding bim-ootb app code, read **`~/bim-ootb/devtools/code-facts/README.md` §"The JASAD rule"** (four lines: look before you change, check before you push, write in the shapes the dictionary reads, start new things from a row) and follow it.
+**KEYWORDS (anti-drift, 2026-12-22; the table that maps each to its file is the top of `prompts/CODE_ARCHITECTURE_DESIGN.md`):** our code is a PORT
+of iDempiere, to be read as RECOGNITION, never explained as a new framework: DICTIONARY-DRIVEN · NEVER PER-WINDOW · ORACLE = LEGACY · CLOCK RULE
+(core code asks `trx.env.date`, never `new Date()`; bim-ootb #2996) · QUERY · OP-LOG · NO BUILD · WITNESS · FACTS REPLACE TYPES · DICTIONARY SAVE.
 
 ## ERP Blueprint
 ERP / secured-distributed / serverless work → **`docs/ERP.md`** is the overarching blueprint; its Companion-docs map fans out to `docs/DistributedERP.md` (the doctrine + edge suite) + the `scripts/poc_*.js` witnesses. Read it first for ERP-side sessions.
@@ -380,10 +383,10 @@ HHS / Hospital / JELAPANG bake logs); JELAPANG (22 M verts) peaks 3.4–3.8 GB w
 Phones (~0.6 GB per tab, unverified) fit only ~4 M verts as a whole model — design new features so they degrade, not crash.
 
 ## Table writers contract (bim-ootb CI, 2026-12-19, owner: "Go with your advice")
-`viewer/questions.json` lists, per SQLite table, the viewer files allowed to write it; `fast-checks` fails a PR whose viewer file writes a table it is not
-listed for and prints the line to add. Fix = that one line (or `node scripts/gen_code_dict.js --declare`: adds, never removes) + one sentence in the PR on why
-the new writer is needed. Never delete another file's line to get green. Ask the code first: `node devtools/code-facts/code-facts.js q '…'` (Developer Guide §4.4;
-spec `prompts/CODE_ARCHITECTURE_DESIGN.md` PART G). Modeller / ERP are declared, not yet gated.
+`<app>/questions.json` (viewer, modeller, erp: all three gated in `fast-checks`) lists, per SQLite table, the files allowed to write it; a PR whose
+file writes a table it is not listed for fails and prints the line to add. Fix = that one line (or `node scripts/gen_code_dict.js --app <app> --declare`:
+adds, never removes) + one sentence in the PR on why the new writer is needed. Never delete another file's line to get green. Ask the code first:
+`node devtools/code-facts/code-facts.js q '…'` (JASAD Developer Guide §4; how the contract works: JASAD Technical Guide §5).
 
 ## Sacred Files (edit with extreme care)
 - `deploy/live/*` — PRODUCTION snapshot, never edit (see PRIME RULE)

@@ -76,7 +76,7 @@ lang: zh-CN
 ## 核心理念
 
 <figure style="float: right; margin: -8px 0 8px 20px; max-width: 280px; text-align: center;">
-  <img src="assets/images/GeneralTall.png" alt="由 BOM 编译出的多层建筑——6 个专业用颜色区分" width="280">
+  <img src="../assets/images/GeneralTall.png" alt="由 BOM 编译出的多层建筑——6 个专业用颜色区分" width="280">
   <figcaption style="font-size: 0.75em; color: #666; margin-top: 4px;">由 BOM 编译而成。颜色 = 专业（STR、ARC、ELEC、FP、ACMV、SP）。</figcaption>
 </figure>
 

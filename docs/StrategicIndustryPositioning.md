@@ -139,8 +139,9 @@ Real markets, short runway. Stated as targets — not yet shipped.
   has buckled under server-side load — a structural opening for a **serverless, local-first**
   POS that each merchant runs themselves. The sale loop is landed; the wedge is hardening it
   against real-world bugs and adding the compliance surface. The signed orderline is already
-  a receipt artifact — evolving it into a MyInvois-format submission is the build. *(Not yet
-  in code; this is the target.)*
+  a receipt artifact — evolving it into a MyInvois-format submission is the build. *(Since December 2026 the e-Invoice
+  Malaysia plugin makes the portal's file from the sales in the books: [guide](EInvoiceMalaysia.md).
+  Nothing calls LHDN. A submission straight from the till is the target.)*
 - **iDempiere branch / offline kit — legacy untouched.** A branch runs the same iDempiere
   windows and documents offline in the browser, exchanging signed changes through a passive
   post box, while head office keeps running legacy iDempiere unchanged. The legacy system is the

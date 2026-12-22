@@ -64,7 +64,7 @@ Your checkout may be in use by other work, so practise in a worktree of it.
 |---|---|---|---|
 | 10 | In `viewer/city.js` above `A.db = A.cityBuildingDbs` add a line `// dry run`, Ctrl+S, then hover `APP.db` in `viewer/cost_panel.js` at once | "index stale - hover again in a few seconds" (F12 does nothing); a few seconds later the write site is one line lower | |
 | 11 | Source Control (Ctrl+Shift+G) → click `viewer/city.js` | a side-by-side diff with your one line | |
-| 12 | Run & Ship → Check; then in the terminal `node scripts/bump.js viewer/city.js` | the bump step objects: city.js is in the viewer's offline cache and you changed it without raising `CACHE_VERSION` (the rule working); the bump command is a DRY RUN listing what it would raise, writing nothing without `--write` | do not add `--write` now |
+| 12 | In the terminal `node scripts/bump.js viewer/city.js` | a DRY RUN: a line `§BUMP page=viewer/viewer.html ref=city.js v=…->…` (the page names the file by a code made from its content, and the content changed), then `mode=dry-run written=0`. The cache version itself needs no hand: it is worked out from the files when the service worker is written | do not add `--write` now |
 | 13 | Source Control → right-click `viewer/city.js` → Discard Changes (or `git checkout viewer/city.js`), then Check again | `verdict PASS` again | |
 
 ## Part 4 — Claude Code inside VS Code (optional, small steps, you approve all)
@@ -92,7 +92,7 @@ Your checkout may be in use by other work, so practise in a worktree of it.
 | 23 | Hover `HOSTED_BEFORE_HOST` in `viewer/schedule_gate.js` again | the hover of step 4, ending in "last value not shown: <a named reason>" or the value when a log proves it | |
 | 24 | (only after step 20) ask: *use code-facts context_for_file on viewer/city.js* | the block of step 22 for that file | |
 | 25 | `viewer/cost_panel.js`, cursor on `db` in `APP.db`, Shift+F12 | every place the field is written and read (about 1,100), under any of its spellings | wait a few seconds after opening the folder: the list is made in the background the first time |
-| 26 | Repeat step 10 (a comment line in `viewer/city.js`, Ctrl+S) | a squiggle on line 1 and in Problems: "This file is served from the viewer offline cache and was edited, but viewer/sw.js is still v…"; Ctrl+. offers the bump or its dry run; nothing is bumped without your click | undo the line and save: the warning goes |
+| 26 | Repeat step 10 (a comment line in `viewer/city.js`, Ctrl+S), then in the terminal `node scripts/gen_manifest.js --check \| grep -e 'still says' -e MANIFEST_CHECK` | a line ending "viewer/city.js changed but viewer/viewer.html:… still says ?v=…; run: node scripts/bump.js viewer/city.js --write", then `§MANIFEST_CHECK … verdict=FAIL`: CI refuses a changed file whose code was not written again | undo the line, save and run it again: `verdict=PASS` |
 | 27 | `node erp/tests/witness_core_pure.js` | one `§CORE_PURE_INFO file=…` line per core file (about 131), last line `§CORE_PURE files=… forbidden=0 … verdict=PASS` | a parser reads each core file: a clock, random numbers or the network called inside one is a hit |
 | 28 | Add `var t = new Date().getTime();` as the last line of `erp/processes/ImportOrder.js`, save, run step 27 again; then undo and run it once more | `§CORE_PURE_HIT file=erp/processes/ImportOrder.js line=… call=new Date()`, a FAIL line and `forbidden=1 … verdict=FAIL`; back to `forbidden=0 … verdict=PASS` after the undo | this is the red control: a check that cannot fail proves nothing |
 | 29 | `node erp/tests/witness_env_views.js` | 4 lines `§ENV_VIEWS tz=… same=Y` (UTC and Asia/Kuala_Lumpur, the clock at 00:30 local, two producers), last line `§WITNESS_ENV_VIEWS pass=7 fail=0` | |
@@ -113,7 +113,7 @@ with a log line · select, then say "this" · rules live in CLAUDE.md · rewind,
 
 | # | Do | Expect | If not |
 |---|---|---|---|
-| 30 | `cf help` | four headings, *Ask the code / Ship safely / Look at data / This session*, about 19 verbs under them | an old checkout: `git pull`, then again |
+| 30 | `cf help` | four headings, *Ask the code / Ship safely / Look at data / This session*, about 25 verbs under them | an old checkout: `git pull`, then again |
 | 31 | `cf dict`, then read its end (`cf dict \| tail -8`) | a line `§CODE_DICT app=viewer+modeller+erp files=…` with `same_as_sqlite=N/N` (the two numbers equal) and the last line `§CODE_DICT_OUT file=…` (where it was written; set `CODE_FACTS_DICT=<file>` to build a private one) | "Cannot find module": run `node scripts/setup.js` first |
 | 32 | `cf q @` | about 19 saved questions, each with an example, from `@writers` to `@proves` | |
 | 33 | `cf q @writers element_transforms` | a table File / Line / FunctionName / Mode / Certainty and a last line "about 26 row(s)"; open one File at its Line | a line "stale": run step 31 again |
@@ -128,7 +128,7 @@ with a log line · select, then say "this" · rules live in CLAUDE.md · rewind,
 | 42 | Pack and install the add-on again (step 0b), Reload Window; in `viewer/grid_drag.js`, cursor inside `onPointerUp`, Ctrl+Shift+P → "Show what this function touches" | a panel beside the code: the rows of step 40's function, 20 tiles (one per kind of element, all lit orange "writes: moves": it writes `element_transforms`), its steps; a click on a row jumps there; the panel follows the cursor | nothing is run; rows with no place on the building are under "Not on the picture" |
 | 43 | The panel of step 42, cursor inside `onPointerUp` | a third picture, "On the app": one tile per FILE that sets a field this function uses (blue reads, orange sets, green calls), e.g. a tile `city.js` "reads: db" | "(2 by name only)" on a tile: tied by the name `A` alone, not by its declaration; a field no file sets is under "Not on the picture" |
 
-<!-- check step=30: cf help => lines(/^  [a-z]+ /)~19 has(/^Ask the code$/) has(/^Ship safely$/) has(/^Look at data$/) has(/^This session$/) -->
+<!-- check step=30: cf help => lines(/^  [a-z]+ /)~25 has(/^Ask the code$/) has(/^Ship safely$/) has(/^Look at data$/) has(/^This session$/) -->
 <!-- check step=31: cf dict => has(/^§CODE_DICT app=viewer\+modeller\+erp .*same_as_sqlite=(\d+)\/\1 /) has(/^§CODE_DICT_OUT file=/) -->
 <!-- check step=32: cf q @ => lines(/^  @/)~19 -->
 <!-- check step=33: cf q @writers element_transforms => rows~26 -->
@@ -141,5 +141,5 @@ with a log line · select, then say "this" · rules live in CLAUDE.md · rewind,
 <!-- check step=42: vscode -->
 <!-- check step=43: vscode -->
 
-**What these tools do not do yet:** Run & Ship does not commit, open a PR, merge or deploy; "Fetch back" is the only button that uses the
-network. Newer verbs (`cf impact`, `cf ratchet`, `cf new`) are in the [JASAD Developer Guide](JASADDeveloperGuide.md), §2 and §5.
+**What these tools do not do yet:** Run & Ship does not commit, open a PR or merge. It deploys only when you press "Deploy main now"; that button and
+"Fetch back" are the only two that use the network. Newer verbs (`cf impact`, `cf ratchet`, `cf new`) are in the [JASAD Developer Guide](JASADDeveloperGuide.md), §2 and §5.

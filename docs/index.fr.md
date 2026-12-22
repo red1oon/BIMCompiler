@@ -76,7 +76,7 @@ Construit sur les conventions de l'ERP [iDempiere](https://idempiere.org/) et su
 ## Les idées maîtresses
 
 <figure style="float: right; margin: -8px 0 8px 20px; max-width: 280px; text-align: center;">
-  <img src="assets/images/GeneralTall.png" alt="Immeuble à étages compilé à partir d'une BOM — 6 disciplines codées par couleur" width="280">
+  <img src="../assets/images/GeneralTall.png" alt="Immeuble à étages compilé à partir d'une BOM — 6 disciplines codées par couleur" width="280">
   <figcaption style="font-size: 0.75em; color: #666; margin-top: 4px;">Compilé à partir d'une BOM. Couleur = discipline (STR, ARC, ELEC, FP, ACMV, SP).</figcaption>
 </figure>
 
