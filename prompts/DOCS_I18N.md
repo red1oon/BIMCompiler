@@ -222,6 +222,26 @@ Cost of each English edit is now up to six translations: the staleness check (§
 - This applies to generated edits too (`gen_fast_script_guide.js --refresh` rewrites the English page).
 - A translated page left "out of date" is a defect of the change that caused it, not of the translation lane.
 
+## 6h. Pictures and files on a language's site (JASAD roadmap letter P, open item 4; spec and result 2026-12-22)
+**Issue.** Under `/<lang>/` only pages are built. A path mkdocs writes itself (a markdown link or image) already reaches the English site's file. A raw HTML
+`src` / `href` is not rewritten: `../assets/x.png` is right on the English page at `/Page/` and a 404 on its copy at `/<lang>/Page/`. Measured on the built
+site: **967 of 7,282** relative paths on the pages under the seven language folders reached nothing (43 pages: the copies of 6 English pages, `ms/index`,
+and two print files, `JASADCourse.pdf` and `CapexUATGuide.pdf`).
+**Rule (one, `hooks/i18n_pages.py` rule 4, `on_page_content`, every page of a non-English build).** A relative `src` / `href` in a tag (outside `script`,
+`pre`, `code`, comments) that reaches nothing from the page's own address, and reaches a file of `docs/` that is not a page (or a page's print file,
+`<Page>.pdf`) from the ENGLISH page's address, is rewritten to reach that same file. Anything else stays as written: a link to a page stays inside the
+language; a path that is wrong on the English page too stays wrong, for `scripts/code_arch/doc_xref.js --site` to report. So a translator may copy the
+English raw HTML as it is. Log, once per language build: `§I18N raw-paths build=<lang> pages= rewritten=` (`NO-OP` said when 0).
+**Witness W-DOCS-I18N I12** (`scripts/guide/witness_docs_i18n.js`): every relative path in the article of EVERY built page under `/<lang>/` reaches a
+built file, judged by the files of the built site and never by the hook's rule; a page's print file is accepted by name and counted apart; VACUOUS when
+no page or no path was judged; falsifier `DOCS_BREAK=rawpath`.
+**Result.** Before (master `d03e805d2`): `§W-DOCS-I18N I12 pages judged=602 paths judged=7282 reach_a_built_file=6315 print_file_made_at_deploy=0 broken=967
+on_pages=43`. After: `§I18N raw-paths build=es pages=6 rewritten=138` (the same for de, fr, id, ja, zh; `ms pages=7 rewritten=139`; 967 in all) ·
+`§W-DOCS-I18N I12 pages judged=602 paths judged=7282 reach_a_built_file=7268 print_file_made_at_deploy=14 broken=0 on_pages=0` · planted:
+`… broken=1 on_pages=1 first=["es/4D5DAnalysis -> ../assets/images/zz_not_there.png"]`. The two builds differ in 43 files, all under a language folder: no
+English file changed. **Found, not this item's:** W-DOCS-I18N **I11 FAILS before and after** (`USER_GUIDE.de / .es / .fr … en=110 tr=107 at line 86`: an
+English edit of `USER_GUIDE.md` was not carried into its translations, §6g).
+
 ## 7. Open, one question at a time (owner)
 1. ~~Reviewers~~: decided, none (§6b).
 2. ~~Pilot~~: decided, the CLI user guide `FastScriptGuide.md`, every language progressively (§6b).

@@ -42,37 +42,60 @@ without AI"* · *"JASAD = JS in AD"*. Its strengths, in his words: the tooling, 
 screencasts. Honest wording: it is our JavaScript described in an Application Dictionary (a dictionary + a checker + a query language), not a new
 language; it becomes a compiler the day a declaration generates the access code (roadmap ⛔ G2, his decision).
 
-**STATE, 2026-12-22 (twenty-second session).** Parts A, B done. Part F (**Code Facts**: the VS Code add-on + terminal command) and Part G (the
+**STATE, 2026-12-22 (twenty-third session).** Parts A, B done. Part F (**Code Facts**: the VS Code add-on + terminal command) and Part G (the
 **Code Dictionary**) built through G14. The guides are three pages: `docs/DeveloperGuide.md` (the codebase), `docs/JASADDeveloperGuide.md` (use
 the tools), `docs/JASADTechnicalGuide.md` (how they work). Films: CH 0 films 1 to 10, the eight-episode tutorial (`prompts/FILM_IMMERSIVE_SOFTWARE.md`).
 Every READY item of the roadmap's letters A to L is ✅ (the roadmap's TRIAGE table says which PR).
 - **DICTIONARY SAVE:** G2a, **G2b B1 and B2 merged** (bim-ootb #4262, #4267, #4276): `common/dict_save.js`, six verbs + `prepare`, 35 Viewer
   saves through it. **B2b** (bim-ootb #4278; roadmap G2b "B2b"): a save written new is declared (`node scripts/dict_save_freeze.js --new
   <file>:<line>`; `--changed`, `--drop <file>`; a move said to be new is REFUSED), **W-DICT-SAVE is a CI step**, and the engine is in the
-  load-order check (12 edges). 177 hand-written row saves left (the ratchet reports, gates in B3).
+  load-order check (12 edges). **B3 the Modeller** (bim-ootb #4289; roadmap STATUS — G2b): the Modeller's page and its IFC-open worker load
+  the engine; 56 more saves moved (91 through the engine in all); the ratchet `hand_written_row_saves` is 121 and **GATES** (the live
+  sessions were told once). 34 stay with a reason each; 27 of them wait only for B3b. Merged and live (main `727b424be`), and proved on the
+  REAL page: `scripts/code_arch/dict_save_page_probe.js <bim-ootb root>` (headless, software GL) → `§DICT_SAVE_PAGE … verdict=PASS`, red on
+  the tree before B3.
 - **NAMES AND THE COMB (roadmap letter O):** `code-facts broken` (what did my change break, as an editor lists compile errors), `code-facts unread`
   (`--reasons`, `--cut --write`), a first cut of 18 never-read fields (334 → 316), and **the VS Code button** (*Code Facts: What did my change
   break?* → the Problems list). bim-ootb #4269, #4275. W-BROKEN PASS at two levels (the lib; the registered command through the stub).
   **O5 + O1b** (bim-ootb #4279): `// KEEP: <why>` on the line of a write keeps a field (class `kept`, never cut); `unread --twice`; two
   reported ratchets, `app_fields_set_never_read` 316 and `app_functions_defined_twice` 6.
+  **O6 + O3b** (bim-ootb #4290, main `4b6862718`): the add-on's **Check** writes the service workers before its audit (it failed on EVERY fresh checkout since
+  the workers left git: the Quick Start's step 6); the comb says what keeps a field by the parse (`named only by a test or a test's
+  baseline` 105 · `named elsewhere in this repo` 17 · a comment is no reader). **The plan to cut "members of another object" by the parse is
+  WITHDRAWN:** each one read was a real read of the shared object under a local name (`a.`, `A2.`, `A()`), which the field index does not
+  tie (roadmap O7).
 - **THE DOCUMENTATION (letter P):** the guides and the whole site checked by `scripts/code_arch/doc_xref.js` (0 broken links), a second pass on
-  the four developer pages; BIMCompiler #2104, #2108, published.
+  the four developer pages; BIMCompiler #2104, #2108, published. Its open items: the Modeller hover index builds again (bim-ootb #4287) · the
+  language sites' pictures reach the English site's files (`hooks/i18n_pages.py` rule 4, W-DOCS-I18N I12: 967 broken paths → 0;
+  `prompts/DOCS_I18N.md` §6h) · the ZIP without service workers is handed to the release lane (`prompts/OFFLINE_GITHUB_RELEASE_BUNDLE.md`).
 - **SDK (letter M):** no separate zip; the repository + the add-on file + the guides linked from each release (`JASAD.md`, bim-ootb #4264).
+  **M2 W-SDK-FRESH** (bim-ootb #4290): a fresh clone with an empty home folder + `node scripts/setup.js` gives working tools (8 of 8); a
+  stranger's dictionary judges 45 fewer Viewer statements (this machine's reference databases are not in a fresh copy).
 
 **▶ NEXT SESSION, in order** (each is a build spec in `prompts/JASAD_ROADMAP.md`; read that letter's STATUS first). **Merges are bunched at the
 close** (owner 2026-12-22; standing rule below): build and commit locally, merge together at the end.
-1. **For the owner, still open:** (a) the B2 builder left three test projects on the local iDempiere pilot (`C_Project` 1000033 to 1000035;
-   roadmap STATUS — G2b, "The builder's mistake"): keep or remove? (b) letter P's three OPEN items, each with its lane. (c) install the button:
-   `node devtools/vscode/pack.js --install`.
-2. **B3 the Modeller** (roadmap G2b, "B3 — THE BUILDER'S BRIEF": hand that text, as it stands, to ONE Opus builder; B2b is on main, so it can
-   start at once; the lead tells the live lanes before the ratchet `hand_written_row_saves` gates). Its PR is merged at the close.
-3. **O3 next cuts:** (a) a person reads the 25 functions nobody calls and marks the console helpers `// KEEP: <why>` (O5 is built), (b) the 127
-   "named elsewhere" tied by the parse, (d) the 6 functions defined twice, each with its lane told first · the button's third level (the real
-   editor) · W-CODEFACTS-ACTIVATE's four stale checks.
-4. **B5** (roadmap G2b, after "B2b"): the order check sees a local alias of the global object; 32 order-forcing edges to read one by one.
+1. **For the owner, still open:** (a) the release ZIP: advice given, not answered (cut it after the "Write the service workers" step; the
+   release lane's file holds it). (b) after a pull: `node devtools/vscode/pack.js --install`, then *Developer: Reload Window* (O6 changed the
+   add-on's Check).
+2. **G2b B3b** (roadmap STATUS — G2b, last line): the freeze script reads a prepared statement whose values come one by one (`stmt.run(a, b)`),
+   then the 27 sites that stay only for that (25 in the shared IFC extractor), the import timed before and after.
+3. **O7** (roadmap, after O3b): the field index ties a local name of the shared object; MEASURE FIRST how many of the 316 gain a reader.
+   Until then `unread` over-counts and `broken` misses those readers, mostly in the film files.
+4. **O3 next cuts:** (a) a person reads the 26 functions nobody calls and marks the console helpers `// KEEP: <why>` · (c) the test-only
+   bucket (105 + 94), per test · (d) the 6 functions defined twice, each with its lane told first · two fields that can be cut in
+   `viewer/streaming.js` (`_mepSpecificTrade`, `_mepProxyDisc`): the Revit lane's file, tell it first · the button's third level (the real editor).
+5. **B5** (roadmap G2b, after "B2b"): the order check sees a local alias of the global object; 32 order-forcing edges to read one by one.
    Then **N3** by the dependency tool's count (roadmap STATUS — N says why the specced way cannot gate).
-5. **M2** the fresh-copy check with **N1** (witnesses through `witness_kit/paths.js`) as its denominator; then **N0, N4** (small).
+6. **M2's findings** (roadmap STATUS — M) and **N1** (witnesses through `witness_kit/paths.js`); then **N0, N4** (N0 has almost nothing to
+   compare until N1 and N4 have their ratchets).
 **Open with the owner:** none new. Standing: G1, G4, G5, J4 L1, K3 (roadmap ⛔ list) · N2 (phantom fields: offered as his own first job with the tools).
+**The owner's three answers of 2026-12-22, done:** (1) the test projects a builder's "before" run left on the local iDempiere pilot: *"if the
+test projects are in use by ops such as CapexUAT, then save as a formal project script. Else may remove."* Checked (no order, invoice,
+request, posting or note; no repo file names them) and REMOVED with their own rows: `C_Project` 1000033 to 1000035, then, on his "yes",
+1000028 to 1000031 left by the same witnesses on 2026-11-28; CSV backups under `~/.cache/bim_bridge/pilot_removed_2026-12-22/`; the pilot
+holds 24 projects. **Root cause NOT fixed:** `capex/tests/witness_viewer_push_legacy.js` and `viewer/tests/witness_legacy_project_note.js`
+never clean up, so the pilot fills again each time they run. (2) Letter P's three open items: *"Advice on those."* Two are fixed, one
+handed over (above). (3) The button: *"IF it makes life easy for devs"*: installed.
 - **Docs deploy trap (2026-12-22):** the folder puppeteer keeps its Chrome in (`~/.cache/puppeteer`) was gone, so `scripts/safe_gh_deploy.sh` stopped
   at its PDF check (`§PRINT_VERDICT INCONCLUSIVE … Could not find Chrome`), before the guard, nothing published. Worked with the browser Playwright
   already has: `PUPPETEER_EXECUTABLE_PATH=$(ls ~/.cache/ms-playwright/chromium-*/*/chrome | tail -1)` in front of the script (both PDF checks PASS).
@@ -88,7 +111,12 @@ C-2 rename `A` to `APP` while moving: advised yes).
 **Open, no owner needed (older, re-measure first).** W-CODEFACTS-ACTIVATE's red-control check fails on main (unstamped log) · eight dev files
 hard-require `<root>/node_modules/…` instead of `witness_kit/paths.js` `nodeModule()` (so some witnesses fail in a bare worktree) · 11 `PHANTOM?`
 fields (a Part C question) · the F-1 headless Fetch-back button, unbuilt · B-4's own step (7 ERP plugin `.mjs` not precached).
-**Handed to other lanes as information:** `viewer/doc_canvas.js:379` a query SQLite rejects (`ambiguous column name: guid`) · `_ensureWideTasks`
+**Handed to other lanes as information (2026-12-22, twenty-third session):** `modeller/tests/witness_dxf_trace.js` is in the CI fast tier
+and prints `§SKIP` with exit 0 when its marked shed set is missing (the default folder under `~/Videos` is gone here too; it judged 512
+bodies only with `SHED_MARKED` pointed at a copy found under `/tmp`): a green that judges nothing (DXF2BIM lane) · W-DOCS-I18N **I11 fails**
+on `USER_GUIDE`'s translations (`en=110 tr=107 at line 86`: an English edit not carried, DOCS_I18N §6g) · the two pilot-writing witnesses
+above never clean up (legacy-integration lane).
+**Handed to other lanes as information (older):** `viewer/doc_canvas.js:379` a query SQLite rejects (`ambiguous column name: guid`) · `_ensureWideTasks`
 in two viewer files (4D lane) · Ninja staging shows key / UU / Created* / Updated* in the form (Ninja lane) · `witness_ninja_exec` fails before and after.
 
 **Standing rules.**
@@ -116,8 +144,9 @@ in two viewer files (4D lane) · Ninja staging shows key / UU / Created* / Updat
   with windows nobody could open). When a check fails, suspect the instrument first (it was the instrument about half the time).
 - *Counting.* Parser, never regex over source; comments and strings are not code. `code-facts q` prints 50 rows unless `--limit`. A glob that
   matches a file twice inflates counts. Measure before quoting (§M).
-- *The dictionary.* `code-facts dict` writes the SHARED `~/.cache/bim_code_facts/code_facts.db` even with `CODE_FACTS_DICT` set: from a worktree it
-  replaces the owner's dictionary (roadmap B1). The add-on holds a verbatim COPY of the field index's binding gate (`lib/app_surface_index.js`):
+- *The dictionary.* `code-facts dict` AND `scripts/gen_code_dict.js` write the SHARED `~/.cache/bim_code_facts/code_facts.db` unless
+  `CODE_FACTS_DICT` is set on THAT command: from a worktree it replaces the owner's dictionary (it happened again in B3: one command without
+  the variable; repair = `code-facts dict` in the shared checkout; check `CF_Meta` `root`). A builder's brief says it under "may NOT run". The add-on holds a verbatim COPY of the field index's binding gate (`lib/app_surface_index.js`):
   change both. A devtools file that spells the shared object's access in a string becomes a fake field (W-CODEFACTS-APPDEF catches it).
   eslint-scope does not tie a write inside a function to a top-level `var` of a script: pool those by name.
 - *Worktrees.* A bare `/tmp/wt-*` has no `node_modules`: link the shared checkout's, remove the link before regenerating `APP_SURFACE.md`.
