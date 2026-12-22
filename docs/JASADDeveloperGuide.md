@@ -544,15 +544,15 @@ What it cannot see is at the end of [§5.6](#56-clean-a-field-nobody-reads). How
 fields, says why each one must stay, and removes only those that are safe by rule.
 
 1. **See the list.** `code-facts unread`, or `code-facts unread viewer/` for one folder. Each line names the field, where it is set, and the tests that still read it.
-2. **Ask why.** `code-facts unread viewer/ --why` gives each field ONE reason it stays, or `CUT`. (On the whole code this took a minute and a half, 2026-12-22.)
+2. **Ask why.** `code-facts unread --reasons viewer/` gives each field ONE reason it stays, or `CUT`. (On the whole code this took a minute and a half, 2026-12-22.)
 3. **Look before you cut.** `code-facts unread viewer/ --cut` prints only the `CUT` ones and changes nothing.
-4. **Cut.** `code-facts unread viewer/ --cut --write` removes those lines. Type the folder first, before the flags, as here. A file that would no longer parse is left as it was.
+4. **Cut.** `code-facts unread viewer/ --cut --write` removes those lines. A file that would no longer parse is left as it was.
 5. **Prove it.** `code-facts broken` must say `lost_writer=0`. Then run the witnesses of each changed file (`code-facts q @proofs-of <file>` lists them) and read their logs.
 
 *Example, on the same sample.* `viewer/a.js` sets `spare`, which only a test reads, and `zoomHint`, which nothing reads:
 
 ```
-node devtools/code-facts/code-facts.js unread --why
+node devtools/code-facts/code-facts.js unread --reasons
 viewer/a.js:3: APP.spare: read by a test (viewer/tests/t.js)
 viewer/a.js:4: APP.zoomHint: CUT (1 statement(s))
 §COMB set_never_read=2 cut_fields=1 statements=1 files=1 stay=1 (read by a test=1) written=0 lines_removed=0 refused=0

@@ -289,7 +289,7 @@ An editor follows names. Our code is coupled through tables and the shared objec
 
 ### 7.1 What a change broke, and what may be cut
 
-*Arrives with bim-ootb #4268: `devtools/code-facts/fields.js` (`broken`, `unread`), `devtools/code-facts/comb.js` (`unread --why`, `--cut`). How to use them:
+*Arrives with bim-ootb #4268: `devtools/code-facts/fields.js` (`broken`, `unread`), `devtools/code-facts/comb.js` (`unread --reasons`, `--cut`). How to use them:
 [JASAD Developer Guide §5.5](JASADDeveloperGuide.md#55-what-did-my-change-break) and [§5.6](JASADDeveloperGuide.md#56-clean-a-field-nobody-reads). They ask the field index
 directly, so they need no built dictionary.*
 
@@ -301,7 +301,7 @@ directly, so they need no built dictionary.*
 - **The own-write rule.** The index lists the place of a write as a read too. That place is not counted as a reader; if it were, no field would ever be unread.
 - **App or test.** A file with `test`, `witness`, `probe`, `spike` or `poc` in its path is a test. A test that sets a field is not a writer, and one that reads it gives
   `TESTS-ONLY`, not `BROKEN`.
-- **The classes.** `--why` checks in a fixed order and gives the first reason that holds:
+- **The classes.** `--reasons` checks in a fixed order and gives the first reason that holds:
 
 | Class | The field stays because |
 |---|---|
