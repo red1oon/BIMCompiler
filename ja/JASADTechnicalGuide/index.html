@@ -3742,7 +3742,7 @@
 
 <h1 id="jasad-technical-guide">JASAD Technical Guide<a class="headerlink" href="#jasad-technical-guide" title="Permanent link">&para;</a></h1>
 <p><em>For a developer who wants to know how JASAD works inside, or to extend it. To use it, read the <a href="../JASADDeveloperGuide/">JASAD Developer Guide</a> first.
-Numbers marked "measured 2026-12-22" are from bim-ootb <code>main</code> @ <code>008c4c315</code>.</em></p>
+Numbers marked "measured 2026-12-22" are from a dictionary built on bim-ootb <code>main</code> @ <code>1cb007479</code> (<code>code-facts dict</code>).</em></p>
 <hr />
 <h2 id="1-the-parts">1. The parts<a class="headerlink" href="#1-the-parts" title="Permanent link">&para;</a></h2>
 <p><strong>The idea.</strong> Read the code once with a parser, write what it proves as rows of a small SQLite database, and let every tool ask that one database. The
@@ -3929,7 +3929,7 @@ when it reads a statement. The coded columns are explained in <a href="#3-the-co
 </tr>
 <tr>
 <td><code>CF_Function</code></td>
-<td>21,119</td>
+<td>21,159</td>
 <td><code>CF_Function_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>Line</code>, <code>EndLine</code></td>
 </tr>
 <tr>
@@ -3939,32 +3939,32 @@ when it reads a statement. The coded columns are explained in <a href="#3-the-co
 </tr>
 <tr>
 <td><code>CF_TableAccess</code></td>
-<td>5,514</td>
+<td>5,513</td>
 <td><code>CF_TableAccess_ID</code>, <code>CF_App_ID</code>, <code>CF_Table_ID</code>, <code>CF_Module_ID</code>, <code>CF_Function_ID</code>, <code>Name</code>, <code>Module</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>TableName</code>, <code>Mode</code>, <code>File</code>, <code>Line</code>, <code>DbHandle</code>, <code>Certainty</code>, <code>Why</code>, <code>SqlText</code></td>
 </tr>
 <tr>
 <td><code>CF_ModuleTable</code></td>
-<td>2,848</td>
+<td>2,847</td>
 <td><code>CF_ModuleTable_ID</code>, <code>CF_Module_ID</code>, <code>CF_Table_ID</code>, <code>Name</code>, <code>Mode</code>, <code>Sites</code></td>
 </tr>
 <tr>
 <td><code>CF_Field</code></td>
-<td>2,057</td>
+<td>2,039</td>
 <td><code>CF_Field_ID</code>, <code>Name</code>, <code>Apps</code>, <code>Kind</code>, <code>Writers</code>, <code>Readers</code></td>
 </tr>
 <tr>
 <td><code>CF_FieldAccess</code></td>
-<td>19,440</td>
+<td>19,400</td>
 <td><code>CF_FieldAccess_ID</code>, <code>CF_Field_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>FieldName</code>, <code>Mode</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>Certainty</code></td>
 </tr>
 <tr>
 <td><code>CF_Tag</code></td>
-<td>4,733</td>
+<td>4,734</td>
 <td><code>CF_Tag_ID</code>, <code>Name</code>, <code>Apps</code>, <code>Sites</code></td>
 </tr>
 <tr>
 <td><code>CF_TagSite</code></td>
-<td>8,556</td>
+<td>8,559</td>
 <td><code>CF_TagSite_ID</code>, <code>CF_Tag_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>TagName</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>FunctionLine</code></td>
 </tr>
 <tr>
@@ -3974,17 +3974,17 @@ when it reads a statement. The coded columns are explained in <a href="#3-the-co
 </tr>
 <tr>
 <td><code>CF_GlobalUse</code></td>
-<td>4,178</td>
+<td>4,193</td>
 <td><code>CF_GlobalUse_ID</code>, <code>CF_Global_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>GlobalName</code>, <code>Member</code>, <code>Mode</code>, <code>Via</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>FunctionLine</code></td>
 </tr>
 <tr>
 <td><code>CF_Step</code></td>
-<td>232,063</td>
+<td>232,467</td>
 <td><code>CF_Step_ID</code>, <code>CF_Function_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>File</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>Seq</code>, <code>Depth</code>, <code>Line</code>, <code>EndLine</code>, <code>Kind</code>, <code>Step</code>, <code>Calls</code>, <code>Touches</code></td>
 </tr>
 <tr>
 <td><code>CF_Call</code></td>
-<td>45,952</td>
+<td>46,112</td>
 <td><code>CF_Call_ID</code>, <code>CF_Function_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>Callee</code>, <code>How</code>, <code>Certainty</code>, <code>TargetFile</code>, <code>TargetFunction</code>, <code>TargetLine</code></td>
 </tr>
 <tr>
@@ -3994,12 +3994,12 @@ when it reads a statement. The coded columns are explained in <a href="#3-the-co
 </tr>
 <tr>
 <td><code>CF_Witness</code></td>
-<td>1,916</td>
+<td>1,923</td>
 <td><code>CF_Witness_ID</code>, <code>Name</code>, <code>App</code>, <code>ProvesLines</code>, <code>InFastTier</code></td>
 </tr>
 <tr>
 <td><code>CF_WitnessProof</code></td>
-<td>3,301</td>
+<td>3,330</td>
 <td><code>CF_WitnessProof_ID</code>, <code>CF_Witness_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>WitnessFile</code>, <code>File</code>, <code>Rules</code>, <code>Strength</code></td>
 </tr>
 <tr>
@@ -4009,12 +4009,12 @@ when it reads a statement. The coded columns are explained in <a href="#3-the-co
 </tr>
 <tr>
 <td><code>CF_Touch</code></td>
-<td>37,637</td>
+<td>37,614</td>
 <td><code>What</code>, <code>Name</code>, <code>Mode</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>App</code></td>
 </tr>
 <tr>
 <td><code>CF_FunctionKind</code></td>
-<td>6,261</td>
+<td>6,265</td>
 <td><code>File</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>App</code>, <code>WritesTables</code>, <code>ReadsTables</code>, <code>SetsFields</code>, <code>ReadsFields</code>, <code>Tags</code>, <code>Modules</code>, <code>Kind</code></td>
 </tr>
 </tbody>
@@ -4226,18 +4226,18 @@ when it reads a statement. The coded columns are explained in <a href="#3-the-co
 <tbody>
 <tr>
 <td><code>CF_TableAccess</code></td>
-<td>4,432</td>
+<td>4,431</td>
 <td><code>PARTIAL</code> 139 · <code>DYNAMIC</code> 391 · <code>UNKNOWN</code> 552 · <code>DIFF</code> 0</td>
 </tr>
 <tr>
 <td><code>CF_FieldAccess</code></td>
-<td>18,065</td>
+<td>18,025</td>
 <td><code>PROBABLE</code> 1,346 · <code>TEXT</code> 29</td>
 </tr>
 <tr>
 <td><code>CF_Call</code></td>
-<td>43,793</td>
-<td><code>PROBABLE</code> 976 · <code>AMBIGUOUS</code> 1,183</td>
+<td>43,947</td>
+<td><code>PROBABLE</code> 982 · <code>AMBIGUOUS</code> 1,183</td>
 </tr>
 <tr>
 <td><code>CF_DataName</code></td>
@@ -4278,11 +4278,11 @@ question. A row is <code>EXACT</code> only when both say the same.</p>
 </tr>
 <tr>
 <td>Statements</td>
-<td>4,662</td>
+<td>4,661</td>
 </tr>
 <tr>
 <td>Judged by SQLite, all the same as SQLite</td>
-<td>3,853 (3,756 exact, 97 partial)</td>
+<td>3,852 (3,755 exact, 97 partial)</td>
 </tr>
 <tr>
 <td>Table name built at run time (<code>DYNAMIC</code>)</td>
@@ -4298,7 +4298,7 @@ question. A row is <code>EXACT</code> only when both say the same.</p>
 </tr>
 <tr>
 <td>Named functions</td>
-<td>21,119</td>
+<td>21,159</td>
 </tr>
 </tbody>
 </table>

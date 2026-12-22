@@ -3773,8 +3773,8 @@ Short form in the terminal: <strong><code>cf</code></strong> = <code>node devtoo
 </tr>
 <tr>
 <td>12</td>
-<td>Run &amp; Ship → Check; then in the terminal <code>node scripts/bump.js viewer/city.js</code></td>
-<td>the bump step objects: city.js is in the viewer's offline cache and you changed it without raising <code>CACHE_VERSION</code> (the rule working); the bump command is a DRY RUN listing what it would raise, writing nothing without <code>--write</code></td>
+<td>In the terminal <code>node scripts/bump.js viewer/city.js</code></td>
+<td>a DRY RUN: a line <code>§BUMP page=viewer/viewer.html ref=city.js v=…-&gt;…</code> (the page names the file by a code made from its content, and the content changed), then <code>mode=dry-run written=0</code>. The cache version itself needs no hand: it is worked out from the files when the service worker is written</td>
 <td>do not add <code>--write</code> now</td>
 </tr>
 <tr>
@@ -3885,9 +3885,9 @@ Short form in the terminal: <strong><code>cf</code></strong> = <code>node devtoo
 </tr>
 <tr>
 <td>26</td>
-<td>Repeat step 10 (a comment line in <code>viewer/city.js</code>, Ctrl+S)</td>
-<td>a squiggle on line 1 and in Problems: "This file is served from the viewer offline cache and was edited, but viewer/sw.js is still v…"; Ctrl+. offers the bump or its dry run; nothing is bumped without your click</td>
-<td>undo the line and save: the warning goes</td>
+<td>Repeat step 10 (a comment line in <code>viewer/city.js</code>, Ctrl+S), then in the terminal <code>node scripts/gen_manifest.js --check \| grep -e 'still says' -e MANIFEST_CHECK</code></td>
+<td>a line ending "viewer/city.js changed but viewer/viewer.html:… still says ?v=…; run: node scripts/bump.js viewer/city.js --write", then <code>§MANIFEST_CHECK … verdict=FAIL</code>: CI refuses a changed file whose code was not written again</td>
+<td>undo the line, save and run it again: <code>verdict=PASS</code></td>
 </tr>
 <tr>
 <td>27</td>

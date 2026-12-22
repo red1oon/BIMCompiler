@@ -4287,7 +4287,7 @@
 
 
 <h1 id="developer-guide">Developer Guide<a class="headerlink" href="#developer-guide" title="Permanent link">&para;</a></h1>
-<p><em>As of 2026-11-13 · for a developer who will read or change the code by hand · replaces the April 2026 guide (now in <code>docs/archive/DEVELOPER_GUIDE.md</code>)</em></p>
+<p><em>First written 2026-11-13; counts read again on 2026-12-22 (bim-ootb <code>main</code> @ <code>1cb007479</code>) unless a line gives another date · for a developer who will read or change the code by hand · replaces the April 2026 guide (now in <code>docs/archive/DEVELOPER_GUIDE.md</code>)</em></p>
 <hr />
 <h2 id="0-read-this-first-what-is-unusual-here">0. Read this first: what is unusual here<a class="headerlink" href="#0-read-this-first-what-is-unusual-here" title="Permanent link">&para;</a></h2>
 <p>This codebase is different from most web projects, and the differences are on purpose. If you open it expecting a normal
@@ -4310,15 +4310,15 @@ JavaScript app, several things will look broken when they are not. Ten things to
 </tr>
 <tr>
 <td>2</td>
-<td><strong>No <code>import</code>/<code>export</code>.</strong> One production file uses ES modules. Files are plain <code>&lt;script&gt;</code> tags.</td>
+<td><strong>No <code>import</code>/<code>export</code>.</strong> Two app files do (<code>modeller/bonsai_kernel_worker.js</code>, <code>viewer/rvt_worker.js</code>). Files are plain <code>&lt;script&gt;</code> tags.</td>
 <td>Same reason: plain scripts load from any static host, with no tooling.</td>
-<td><strong>The order of <code>&lt;script&gt;</code> tags in the HTML page is the dependency graph.</strong> Move a tag above what it needs and the app breaks with an "undefined" error. <code>viewer/viewer.html</code> (247 tags) and <code>erp/idempiere.html</code> (205) are the closest thing to a build manifest.</td>
+<td><strong>The order of <code>&lt;script&gt;</code> tags in the HTML page is the dependency graph.</strong> Move a tag above what it needs and the app breaks with an "undefined" error. <code>viewer/viewer.html</code> (151 tags) and <code>erp/idempiere.html</code> (264) are the closest thing to a build manifest.</td>
 </tr>
 <tr>
 <td>3</td>
 <td><strong>One shared object, two spellings.</strong> Viewer modules are <code>function setupX(A) { A.camera = … }</code>; other code reads the same object as <code>APP.camera</code>.</td>
 <td>Every module gets the app object handed in, no registry.</td>
-<td><code>grep "APP.camera ="</code> finds nothing. Look it up in <code>internal/APP_SURFACE.md</code> (bim-ootb): 1,676 fields, each with the <code>file:line</code> that defines it.</td>
+<td><code>grep "APP.camera ="</code> finds nothing. Look it up in <code>internal/APP_SURFACE.md</code> (bim-ootb): 2,097 fields, each with the <code>file:line</code> that defines it.</td>
 </tr>
 <tr>
 <td>4</td>
@@ -4336,23 +4336,23 @@ JavaScript app, several things will look broken when they are not. Ten things to
 <td>6</td>
 <td><strong>A service worker caches files for offline use.</strong> Precached files are served cache-first.</td>
 <td>Air-gapped use.</td>
-<td><strong>After you edit a precached file, the browser keeps serving the old one</strong> until its <code>?v=</code> code and the worker's <code>CACHE_VERSION</code> change. Run <code>node scripts/bump.js &lt;file&gt; --write</code> (§5.1).</td>
+<td><strong>After you edit a precached file, the browser keeps serving the old one</strong> until its <code>?v=</code> code and the worker's <code>CACHE_VERSION</code> change. Run <code>node scripts/bump.js &lt;file&gt; --write</code> for the code; the version is worked out from the files when the worker is written (§5.1).</td>
 </tr>
 <tr>
 <td>7</td>
 <td><strong>Some parts load only when first used</strong> (the viewer's Find/navigate parts, from a list in <code>viewer/main.js</code>). They are not precached, on purpose.</td>
 <td>Fast start: no bytes spent on features you have not opened.</td>
-<td>Keep it that way. Never add a lazy module to the precache list to "fix" a warning. <code>bump.js</code> handles lazy lists for you. <strong>Modeller:</strong> a new feature module is lazy unless the page open (or every building Open) needs it, proved by a run; copy <code>Bonsai.ifc.lib()</code> / <code>viewer_db_export.js</code> <code>loadCore</code>, and keep it in <code>modeller/sw.js</code> while "one visit = offline" stands (<code>prompts/BROWSER_BOOT_WEIGHT.md</code> move 4, W-BOOT-WEIGHT).</td>
+<td>Keep it that way. Never add a lazy module to the precache list to "fix" a warning. <code>bump.js</code> handles lazy lists for you. <strong>Modeller:</strong> a new feature module is lazy unless the page open (or every building Open) needs it, proved by a run; copy <code>Bonsai.ifc.lib()</code> / <code>viewer_db_export.js</code> <code>loadCore</code>, and keep it in the Modeller's precache list (<code>modeller/modules.json</code>) while "one visit = offline" stands (<code>prompts/BROWSER_BOOT_WEIGHT.md</code> move 4, W-BOOT-WEIGHT).</td>
 </tr>
 <tr>
 <td>8</td>
-<td><strong>Proof is a log line, not a screenshot.</strong> Code prints <code>§TAG</code> lines (<code>console.log('§CLASH_FILM …')</code>); about 9,300 distinct tags.</td>
+<td><strong>Proof is a log line, not a screenshot.</strong> Code prints <code>§TAG</code> lines (<code>console.log('§CLASH_FILM …')</code>); the three apps print 4,734 different tags (<code>§CODE_DICT_STATE tags=</code>, from <code>code-facts dict</code>).</td>
 <td>A value you can read back is evidence; a picture is not.</td>
 <td>When you claim something works, show the <code>§</code> line that proves it. Exit code 0 is not evidence. Read the log.</td>
 </tr>
 <tr>
 <td>9</td>
-<td><strong>Tests are called witnesses</strong>, and each one names the issue it proves or disproves. About 1,350 witness files.</td>
+<td><strong>Tests are called witnesses</strong>, and each one names the issue it proves or disproves. 1,691 files are named <code>witness_*.js</code>.</td>
 <td>A test that passes without telling you whether the problem is solved is not a test.</td>
 <td>A witness must be able to say FAIL and INCONCLUSIVE (nothing was judged), not only PASS. Start new ones from <code>witness_kit/contract.js</code>.</td>
 </tr>
@@ -4374,7 +4374,7 @@ JavaScript app, several things will look broken when they are not. Ten things to
   links it. See §10.</li>
 </ul>
 <h3 id="01-witnesses-how-the-proof-works-and-why-it-costs-the-user-nothing">0.1 Witnesses: how the proof works, and why it costs the user nothing<a class="headerlink" href="#01-witnesses-how-the-proof-works-and-why-it-costs-the-user-nothing" title="Permanent link">&para;</a></h3>
-<p>A <strong>witness</strong> is this project's test: a plain Node script, <code>witness_*.js</code>, 1,403 of them. Each one is a <strong>unit test of one item</strong>: one
+<p>A <strong>witness</strong> is this project's test: a plain Node script, <code>witness_*.js</code>, 1,691 of them. Each one is a <strong>unit test of one item</strong>: one
 function, one rule, one bug. It names the issue it proves or disproves, and it can say <strong>FAIL</strong> and <strong>INCONCLUSIVE</strong> (nothing was judged),
 not only PASS. Run one with <code>node &lt;file&gt;</code> from anywhere. It exits 0 (pass), 1 (fail) or 2 (inconclusive). There is no test runner and no build.</p>
 <blockquote>
@@ -4383,7 +4383,7 @@ not only PASS. Run one with <code>node &lt;file&gt;</code> from anywhere. It exi
 </blockquote>
 <p><strong>How it can test the app without a browser.</strong> Most app files end with a small tail (pattern 4 in the table above):
 <code>if (typeof module !== 'undefined' &amp;&amp; module.exports) module.exports = API; else global.ScheduleInject = API;</code>
-(<code>viewer/schedule_inject.js:259</code>). So the <strong>same file</strong> the browser loads
+(the end of <code>viewer/schedule_inject.js</code>). So the <strong>same file</strong> the browser loads
 can also be <code>require</code>d by Node. A witness loads the real file, feeds it a known input, and judges the output. Example:
 <code>erp/tests/witness_core_timing.js</code> requires <code>viewer/schedule_inject.js</code> and <code>viewer/egress_sanity.js</code>, runs them under a fake clock, and
 checks every <code>ms=</code> it prints. Nothing is copied, so the code that passes is the code the user gets.</p>
@@ -4418,22 +4418,22 @@ lines and checks the values in them. A saved witness log starts with <code>§LOG
 </table>
 <p>So proof adds no weight to a page load: the witnesses sit beside the app, never inside it. The only part of the proof
 that ships is the <code>§</code> lines, and those are part of the code anyway.</p>
-<p><strong>The whole picture: the dev side beside the deployed side</strong> (bim-ootb <code>main</code> @ <code>9b7d2f86</code>, 2026-11-16).</p>
+<p><strong>The whole picture: the dev side beside the deployed side</strong> (bim-ootb <code>main</code> @ <code>1cb007479</code>, 2026-12-22).</p>
 <pre class="mermaid"><code>flowchart LR
   subgraph DEV["DEV SIDE: a developer's machine or CI (never loaded by a page)"]
-    W["Witnesses&lt;br/&gt;1,403 witness_*.js&lt;br/&gt;2,112 JS files in test folders&lt;br/&gt;284,795 lines"]
-    T["Dev tools&lt;br/&gt;devtools/ (VS Code Code Facts): 52 files, 5,385 lines&lt;br/&gt;scripts/: 133 files, 17,400 lines"]
+    W["Witnesses&lt;br/&gt;1,691 witness_*.js&lt;br/&gt;2,532 JS files in test folders&lt;br/&gt;338,635 lines"]
+    T["Dev tools&lt;br/&gt;devtools/ (VS Code Code Facts): 110 files, 10,996 lines&lt;br/&gt;scripts/: 262 files, 26,495 lines"]
     N["node witness_x.js&lt;br/&gt;exit 0 / 1 / 2&lt;br/&gt;log in logs/, line 1 = §LOG_STAMP"]
     W --&gt; N
     T --&gt; N
   end
   subgraph APP["THE SAME FILES: the app code"]
-    C["App code&lt;br/&gt;1,004 JS files, 313,887 lines&lt;br/&gt;63 HTML pages&lt;br/&gt;22,429 lines carry a § tag"]
-    V["Vendored libraries&lt;br/&gt;127 files, 30.1 MB"]
+    C["App code&lt;br/&gt;1,286 JS files, 424,659 lines&lt;br/&gt;78 HTML pages&lt;br/&gt;26,680 lines carry a § tag"]
+    V["Vendored libraries&lt;br/&gt;149 files, 31.2 MB"]
   end
   subgraph LIVE["DEPLOYED SIDE: github.io, then the user's browser"]
-    D["Deploy (deploy-pages.yml)&lt;br/&gt;minifies its own JS: 644 files&lt;br/&gt;16.6 MB to 8.6 MB, gzip 5.4 MB to 2.8 MB"]
-    P["Page load&lt;br/&gt;service-worker precache:&lt;br/&gt;viewer 268, ERP 403, Modeller 157 entries&lt;br/&gt;witness entries: 0&lt;br/&gt;the rest loads lazily, on use"]
+    D["Deploy (deploy-pages.yml)&lt;br/&gt;minifies its own JS: 795 files&lt;br/&gt;22.0 MB to 12.1 MB, gzip 6.9 MB to 3.7 MB"]
+    P["Page load&lt;br/&gt;service-worker precache:&lt;br/&gt;viewer 343, ERP 466, Modeller 206 entries&lt;br/&gt;witness entries: 0&lt;br/&gt;the rest loads lazily, on use"]
     K["Browser console&lt;br/&gt;the § lines print here too"]
     D --&gt; P --&gt; K
   end
@@ -4451,33 +4451,33 @@ that ships is the <code>§</code> lines, and those are part of the code anyway.<
 <tbody>
 <tr>
 <td>Witness files</td>
-<td>1,403 named <code>witness_*.js</code>; 2,112 JS files in test folders (with helpers and fixtures), 284,795 lines, 23.4 MB</td>
-<td><code>git ls-files</code> at <code>9b7d2f86</code></td>
+<td>1,691 named <code>witness_*.js</code>; 2,532 JS files in test folders (with helpers and fixtures), 338,635 lines, 32.1 MB</td>
+<td><code>size_stack.sh</code> (below) at <code>1cb007479</code></td>
 </tr>
 <tr>
 <td>App code</td>
-<td>1,004 JS files, 313,887 lines, 23.6 MB, plus 63 HTML pages (38,399 lines)</td>
+<td>1,286 JS files, 424,659 lines, 31.9 MB, plus 78 HTML pages (44,511 lines)</td>
 <td>the same, without test folders, <code>scripts/</code>, <code>devtools/</code>, <code>docs/</code>, <code>prompts/</code> and vendored <code>lib/</code></td>
 </tr>
 <tr>
 <td>What the deploy ships of its own JS</td>
-<td>644 files; 16,959 KB to 8,841 KB minified; 5,543 KB to 2,831 KB gzipped</td>
-<td>the deploy's own log line, <code>§PAYLOAD-MIN-TOTAL</code>, run <code>43830642465</code></td>
+<td>795 files; 22,513 KB to 12,390 KB minified; 7,104 KB to 3,824 KB gzipped</td>
+<td>the deploy's own log line, <code>§PAYLOAD-MIN-TOTAL</code>, run <code>50962113033</code></td>
 </tr>
 <tr>
 <td>What a page caches up front</td>
-<td>viewer 268, ERP 403, Modeller 157 precache entries; <strong>0</strong> of them a witness</td>
-<td><code>PRECACHE_ASSETS</code> in the three <code>sw.js</code></td>
+<td>viewer 343, ERP 466, Modeller 206 precache entries; <strong>0</strong> of them a witness</td>
+<td><code>PRECACHE_ASSETS</code> in the three written <code>sw.js</code> (§5.1)</td>
 </tr>
 <tr>
 <td><code>§</code> lines that ship</td>
-<td>22,429 lines of app code contain <code>§</code> (a text count: comments that mention a tag count too)</td>
+<td>26,680 lines of app code contain <code>§</code> (a text count: comments that mention a tag count too)</td>
 <td>grep over the app files</td>
 </tr>
 </tbody>
 </table>
 <p>The two sides share one set of files. A developer's witness runs that exact file in Node. A user's browser runs it from the site, minified,
-with no witness beside it. Re-measure with <code>bim-compiler/scripts/code_arch/size_stack.sh &lt;bim-ootb tree&gt;</code>; it prints one <code>§STACK_SIZE</code> line per number.</p>
+with no witness beside it. Re-measure with <code>bim-compiler/scripts/code_arch/size_stack.sh &lt;bim-ootb tree&gt;</code>; it prints one <code>§STACK_SIZE</code> line per number (run <code>node scripts/gen_manifest.js --sw</code> in that tree first: the precache counts are read from the written workers).</p>
 <p><strong>Why this shape.</strong> (1) The proof runs on the exact file that ships, with no test copy that can drift. (2) No build step and no test
 framework, which keeps the project's no-install rule (§3). (3) A test that cannot fail is not a test. Every new witness carries a
 <strong>red control</strong>, a case that must FAIL, and it is run once against the old code to show that it does.</p>
@@ -4507,7 +4507,7 @@ but the default is Node. How to write one: §6.</p>
   SW -. "serves files" .-&gt; P
   W["Witnesses in Node&lt;br/&gt;load the same .js files"] -. "prove" .-&gt; S
   C["BIMCompiler (Java/Python)&lt;br/&gt;extract IFC, mine rules, compile BOM"] -- ".db files + SQL patches" --&gt; DB</code></pre>
-<p><strong>bim-ootb folders, by role</strong> (file counts 2026-11-13):</p>
+<p><strong>bim-ootb folders, by role</strong> (tracked files, 2026-12-22):</p>
 <table>
 <thead>
 <tr>
@@ -4517,19 +4517,19 @@ but the default is Node. How to write one: §6.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>viewer/</code> (926)</td>
+<td><code>viewer/</code> (1,249)</td>
 <td>The BIM viewer: scene, streaming, panels, tools, 4D schedule ("time machine", <code>tm_*</code>), film/camera (<code>cpe_*</code>, <code>fx_*</code>, <code>maxq_*</code>), Find (<code>nf_*</code>, lazy)</td>
 </tr>
 <tr>
-<td><code>erp/</code> (1,063)</td>
+<td><code>erp/</code> (1,420)</td>
 <td>Kernel-ERP: dictionary parser (<code>ad_*</code>), windows (<code>crud_*</code>), models (<code>model_*</code>), processes, posting, op-log (<code>kernel_ops.js</code>), migration readers</td>
 </tr>
 <tr>
-<td><code>modeller/</code> (717)</td>
+<td><code>modeller/</code> (918)</td>
 <td>The Modeller (assemble and hand off): walkers, DXF to BIM (<code>dxf2bim/</code>), rules editor</td>
 </tr>
 <tr>
-<td><code>common/</code> (269)</td>
+<td><code>common/</code> (442)</td>
 <td>Shared by more than one app: room graph, history bar, the relay layer (<code>common/comm/</code>), file store</td>
 </tr>
 <tr>
@@ -4569,30 +4569,30 @@ but the default is Node. How to write one: §6.</p>
 <td>1</td>
 <td><strong>Viewer module</strong>: a function that receives the shared object and hangs its parts on it</td>
 <td><code>async function setupScene(A) {</code> … <code>A.camera = camera;</code></td>
-<td><code>viewer/scene.js:8</code>, <code>:163</code></td>
+<td><code>viewer/scene.js</code>, <code>setupScene</code></td>
 </tr>
 <tr>
 <td>2</td>
 <td><strong>Shared service (UMD)</strong>: one closure, published to the browser <em>and</em> to Node</td>
 <td><code>(function (global) {</code> … <code>global.CpmSchedule = API;</code> <code>if (typeof module !== 'undefined' &amp;&amp; module.exports) module.exports = API;</code></td>
-<td><code>viewer/cpm_schedule.js:44</code>, <code>:935-937</code></td>
+<td><code>viewer/cpm_schedule.js</code>, its first and last lines</td>
 </tr>
 <tr>
 <td>3</td>
 <td><strong>Spec header</strong>: the file's contract, with the witness that proves it</td>
 <td><code>// # ⚠ DO NOT REMOVE — SPEC (W-DB-404-OCI-RETRY)</code> <code>// SCOPE: one pure decision — …</code> <code>// WHY: …</code></td>
-<td><code>viewer/db_resolve.js:6-14</code></td>
+<td>the top of <code>viewer/db_resolve.js</code></td>
 </tr>
 <tr>
 <td>4</td>
 <td><strong><code>§</code> log line</strong>: the proof that code ran, with the values</td>
-<td><code>console.log('§TAG key=value …')</code>, about 9,300 distinct tags</td>
+<td><code>console.log('§TAG key=value …')</code></td>
 <td>any production file</td>
 </tr>
 <tr>
 <td>5</td>
 <td><strong>Lazy loader list</strong>: parts fetched on first use, not at boot</td>
-<td><code>var modules = [ 'find_erp_push.js?v=5', … 'nf_room.js?v=1', … 'navigate_find.js?v=65' ]</code></td>
+<td><code>var modules = [ 'find_erp_push.js?v=9e8580f7', … 'nf_room.js?v=e0b3d05f', … 'navigate_find.js?v=1d41ff5f' ]</code></td>
 <td><code>viewer/main.js</code> (Find/navigate)</td>
 </tr>
 <tr>
@@ -4605,13 +4605,13 @@ but the default is Node. How to write one: §6.</p>
 <td>7</td>
 <td><strong>Op-log</strong>: every change is a hash-chained operation, so history can be replayed and checked</td>
 <td><code>function commitOp(db, opType, params, inputGuids, outputGuid, opUuid, ts) {</code></td>
-<td><code>erp/kernel_ops.js:79</code></td>
+<td><code>erp/kernel_ops.js</code>, <code>commitOp</code></td>
 </tr>
 <tr>
 <td>8</td>
 <td><strong>Self-heal patch</strong>: a shipped DB is fixed by a SQL patch the page applies on load</td>
 <td><code>A._applyPendingPatch = async function(buf, url) {</code> + <code>buildings/patches/*.sql</code></td>
-<td><code>viewer/scene.js:2111</code></td>
+<td><code>viewer/scene.js</code>, <code>_applyPendingPatch</code></td>
 </tr>
 </tbody>
 </table>
@@ -4721,8 +4721,8 @@ own rules (no free <code>Filter</code>, keys bound as fields) and must print <co
 </table>
 <p>The browser app was split out of this repo in May 2026. Since then bim-ootb is where the product changes; this repo holds the
 compiler, the specs and the docs site.</p>
-<p><strong>Size, measured 2026-11-13 (bim-ootb):</strong> 856 production <code>.js</code> files, 286,724 lines (vendored libraries, tests and witnesses
-not counted). You will not read it all; §6 says what to read first.</p>
+<p><strong>Size (bim-ootb):</strong> 1,286 app <code>.js</code> files, 424,659 lines (vendored libraries, tests and witnesses not counted; the table in §0.1). You will not read
+it all; §6 says what to read first.</p>
 <p><strong>⚠ Copies.</strong> This repo still holds old copies of many bim-ootb files (under <code>deploy/live/</code>, <code>deploy/sandbox/</code>, <code>deploy/dev/</code>).
 The 506 run-output copies under <code>build/scriptor/*/_kw_old/</code> were removed on 2026-12-22; how many of the remaining copies differ from the real
 file has not been recounted since (329 differed on 2026-11-13, with those 506 still in). <strong>bim-ootb is the source.</strong> The committed
@@ -4770,7 +4770,7 @@ tools installed and checked, Code Facts installed, VS Code opened on the folder.
 </tr>
 </tbody>
 </table>
-<p><strong>0. Fetch the code</strong> (no git, no GitHub account; about 4,800 files, about 540 MB):</p>
+<p><strong>0. Fetch the code</strong> (no git, no GitHub account; about 6,100 files, about 630 MB):</p>
 <div class="highlight"><pre><span></span><code>curl -L https://github.com/red1oon/bim-ootb/archive/refs/heads/main.tar.gz | tar xz
 cd bim-ootb-main
 </code></pre></div>
@@ -4838,8 +4838,16 @@ and your own profile is untouched (W-SETUP T4 checks that nothing is created und
 <td>runs <code>scripts/setup.js</code> (dependencies, tools, Code Facts)</td>
 </tr>
 <tr>
+<td>D1b</td>
+<td>writes the three service workers, <code>&lt;app&gt;/sw.js</code>, which are not in git (§5.1)</td>
+</tr>
+<tr>
 <td>D2</td>
 <td>writes the hover indexes of THIS tree (<code>devtools/hover/erp_index.json</code>, <code>trace_index.json</code>: they hold your folder path, so they are git-ignored)</td>
+</tr>
+<tr>
+<td>D2b</td>
+<td>builds the Code Dictionary when it is missing or stale (<a href="../JASADDeveloperGuide/#4-the-code-dictionary-the-code-as-tables-asked-with-query">JASAD Developer Guide §4</a>)</td>
 </tr>
 <tr>
 <td>D3</td>
@@ -4881,7 +4889,7 @@ and your own profile is untouched (W-SETUP T4 checks that nothing is created und
 </tr>
 </tbody>
 </table>
-<p>It prints one <code>§DEV_*</code> line per step and ends with <code>§DEV steps=5 gaps=0 verdict=PASS</code>; a problem is a <code>§DEV_GAP</code> line with the fix. From the ERP page, <strong>System Admin &gt; General Rules &gt; Developer Tools (VS Code)</strong> (a plugin, enable it once under Plugins &amp; Releases) does the browser half: it loads the field hover into the page and opens VS Code on the tree the page is served from, on <code>localhost</code> only (§4.3). Proved by <code>scripts/tests/witness_dev_start.js</code> (W-DEV-START) and <code>erp/tests/witness_dev_tools_plugin.js</code> (W-DEV-TOOLS-PLUGIN); spec bim-compiler <code>prompts/CODE_ARCHITECTURE_DESIGN.md</code> §F.42.</p>
+<p>It prints one <code>§DEV_*</code> line per step and ends with <code>§DEV steps=6 gaps=0 verdict=PASS</code>; a problem is a <code>§DEV_GAP</code> line with the fix. From the ERP page, <strong>System Admin &gt; General Rules &gt; Developer Tools (VS Code)</strong> (a plugin, enable it once under Plugins &amp; Releases) does the browser half: it loads the field hover into the page and opens VS Code on the tree the page is served from, on <code>localhost</code> only (§4.3). Proved by <code>scripts/tests/witness_dev_start.js</code> (W-DEV-START) and <code>erp/tests/witness_dev_tools_plugin.js</code> (W-DEV-TOOLS-PLUGIN); spec bim-compiler <code>prompts/CODE_ARCHITECTURE_DESIGN.md</code> §F.42.</p>
 <p><strong>2. Serve it:</strong> <code>node scripts/setup.js --serve</code> (or <code>python3 -m http.server 8000</code>, or the VS Code task <strong>Serve repo</strong>).</p>
 <p><strong>3. Open the apps</strong> in your browser:</p>
 <table>
@@ -5206,7 +5214,8 @@ tab and it is gone. Nothing is guessed: when the data does not name a line, the 
 <ol>
 <li>In bim-ootb, run <code>node devtools/hover/gen_trace_index.js</code>. It prints <code>§DXF_HOVER_INDEX keys=28 defaults=99</code> (counted 2026-11-15) and writes
    <code>devtools/hover/trace_index.json</code>. That file holds your machine's folder path, so it is git-ignored. Run it again after you edit a builder or
-   <code>modeller/element_defaults.json</code>.</li>
+   <code>modeller/element_defaults.json</code>. <strong>On <code>main</code> of 2026-12-22 it stops instead</strong>, with <code>§DXF_HOVER_INDEX REFUSED a key at more than one line: dxf2bim_import:stair</code>:
+   two lines of <code>modeller/dxf2bim_import.js</code> carry one trace key, and until one is renamed the Modeller hover has no index. The ERP hover is not affected.</li>
 <li>Serve the repo (VS Code task <strong>Serve repo</strong>, <code>http://localhost:8000</code>) and open <code>/modeller/modeller.html</code>.</li>
 <li>Make a bookmark whose address is:
    <code>javascript:(function(){var s=document.createElement('script');s.src='/devtools/hover/dxf_hover.js?'+Date.now();document.head.appendChild(s)})()</code>
@@ -5332,27 +5341,66 @@ covers every field of every active ERP window (W-ERP-HOVER). Spec: bim-compiler 
 terminal; <code>--fix</code> declares a new writer).</p>
 <h3 id="51-any-edit-to-a-file-the-browser-loads">5.1 Any edit to a file the browser loads<a class="headerlink" href="#51-any-edit-to-a-file-the-browser-loads" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>edit  →  node scripts/bump.js &lt;file&gt;           (dry run: shows what it will change)
-      →  node scripts/bump.js &lt;file&gt; --write   (every ?v= = the first 8 hex of the file&#39;s SHA-256, lazy lists and pages included; CACHE_VERSION +1 when one in the app&#39;s own folder changed)
+      →  node scripts/bump.js &lt;file&gt; --write   (every ?v= = the first 8 hex of the file&#39;s SHA-256, lazy lists and pages included)
+      →  node scripts/gen_manifest.js --sw      (writes the three service workers of this folder; they are not in git)
       →  node tests/audit_sw_precache.js        (precache list and pages agree)
       →  npx eslint viewer modeller             (no undefined globals)
       →  run the witness for what you changed, READ ITS LOG
 </code></pre></div>
-<p>There are three service workers, each with its own <code>CACHE_VERSION</code>: <code>viewer/sw.js</code>, <code>erp/sw.js</code>, <code>modeller/sw.js</code>. Put the
-reason for a bump in the commit message, not in the <code>sw.js</code> line. The 4D schedule also has its own cache key,
-<code>_GANTT_CACHE_VERSION</code> in <code>viewer/tm_dash.js</code>. If you change how a schedule is built, bump it by hand (<code>bump.js</code> does not).</p>
-<p><strong>All three apps are written from their own <code>modules.json</code>: <code>modeller/</code> (since 2026-11-18), <code>erp/</code> and <code>viewer/</code> (since 2026-11-20).</strong>
-<strong>A <code>?v=</code> is a code, not a number (since 2026-11-23, B4-HASH):</strong> the first 8 hex of the SHA-256 of the file it names, as committed in git. <code>modules.json</code> holds no version: the
-code is computed when the lists are written, and the pages hold it. A loader's bytes hold its children's codes, so children are computed first (a cycle is refused, naming it).
-Every file in the repo has a code, <code>lib/</code> copies included; other sites' addresses and the service-worker register lines stay as they are.
-<code>node scripts/bump.js &lt;file&gt; --write</code> (the Bump button and the quick fix run it) writes every stale code of the apps that list the file and adds 1 to that app's <code>CACHE_VERSION</code>
-once when a code in the app's own folder changed. The service workers store files without the <code>?v=</code>, so the new <code>CACHE_VERSION</code> is what makes a browser fetch the file again.
-Pressing twice writes nothing the second time. For an ERP file the press still runs the legacy-parity gate first. A changed file that was not pressed is refused by
-<code>node scripts/gen_manifest.js --check</code> and CI: <code>&lt;file&gt; changed but &lt;page&gt;:&lt;line&gt; still says ?v=&lt;old&gt;; run: node scripts/bump.js &lt;file&gt; --write</code>.
-Do not type a code, a script tag or a <code>PRECACHE_ASSETS</code> entry by hand. <code>CACHE_VERSION</code> stays a counting <code>vNNN</code>. After a merge with main: take main's side of the generated
-files, run <code>node scripts/gen_manifest.js --write &lt;app&gt;</code>, and keep the number above main's. Comments between the tags stay yours.</p>
+<p><strong>The service worker is written, not edited (since 2026-12-21, bim-ootb #4243).</strong> Half of all commits used to touch a <code>sw.js</code> line, and parallel work
+collided there. Now git holds the source, and the file a browser gets is made from it:</p>
+<table>
+<thead>
+<tr>
+<th>Thing</th>
+<th>Where it is</th>
+<th>Who changes it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the list of an app's files</td>
+<td><code>&lt;app&gt;/modules.json</code></td>
+<td>you, when you add a file (§5.2)</td>
+</tr>
+<tr>
+<td>the <code>?v=</code> code of a file</td>
+<td>the pages and lazy lists that load it</td>
+<td><code>node scripts/bump.js &lt;file&gt; --write</code> (the Bump button runs it)</td>
+</tr>
+<tr>
+<td>the worker's source</td>
+<td><code>&lt;app&gt;/sw.src.js</code>, its version left as a slot</td>
+<td><code>node scripts/gen_manifest.js --write &lt;app&gt;</code> keeps its file list</td>
+</tr>
+<tr>
+<td>the worker a browser gets</td>
+<td><code>&lt;app&gt;/sw.js</code>, not in git</td>
+<td><code>node scripts/gen_manifest.js --sw</code>. The deploy, CI and <code>scripts/dev.js</code> each run it</td>
+</tr>
+<tr>
+<td><code>CACHE_VERSION</code></td>
+<td>inside <code>&lt;app&gt;/sw.js</code></td>
+<td>nobody: <code>v</code> and 8 hex, worked out from the files that worker serves, so it moves exactly when one of them does</td>
+</tr>
+</tbody>
+</table>
+<p>The three apps are <code>viewer/</code>, <code>erp/</code> and <code>modeller/</code>. The 4D schedule also has its own cache key, <code>_GANTT_CACHE_VERSION</code> in <code>viewer/tm_dash.js</code>. If you change how
+a schedule is built, raise it by hand (<code>bump.js</code> does not).</p>
+<p><strong>A <code>?v=</code> is a code, not a number (since 2026-11-23, B4-HASH):</strong> the first 8 hex of the SHA-256 of the file it names, as the file stands now.</p>
+<ul>
+<li><code>modules.json</code> holds no code. The code is computed when the lists are written, and the pages hold it.</li>
+<li>A loader's bytes hold its children's codes, so children are computed first (a cycle is refused, naming it).</li>
+<li>Every file in the repo has a code, <code>lib/</code> copies included; other sites' addresses and the service-worker register lines stay as they are.</li>
+<li>The service workers store files without the <code>?v=</code>, so the new <code>CACHE_VERSION</code> is what makes a browser fetch the file again.</li>
+<li>One press writes every stale code of the apps that list the file. Pressing twice writes nothing the second time. For an ERP file the press still runs the legacy-parity gate first.</li>
+<li>A changed file that was not pressed is refused by <code>node scripts/gen_manifest.js --check</code> and by CI:
+  <code>&lt;file&gt; changed but &lt;page&gt;:&lt;line&gt; still says ?v=&lt;old&gt;; run: node scripts/bump.js &lt;file&gt; --write</code>. <em>Check</em> of Run &amp; Ship does not look at this: use <code>check --ci</code>, below.</li>
+</ul>
+<p>Do not type a code, a script tag or a <code>PRECACHE_ASSETS</code> entry by hand. After a merge with main: take main's side of the generated files, then run
+<code>node scripts/gen_manifest.js --write &lt;app&gt;</code>. Comments between the tags stay yours.</p>
 <p><strong>Pages outside the three apps (since 2026-11-22, B3-OUT):</strong> the landing page <code>index.html</code> and its loader <code>import_own.js</code> are written from <code>viewer/modules.json</code>, and
-<code>capex/index.html</code> from <code>erp/modules.json</code>, the same way. A bump of a file they load raises them too; a code in a file no service worker serves (these three) does not
-raise any <code>CACHE_VERSION</code>. <code>archive/gallery.html</code> is frozen: counted, never written, never bumped. <code>bump.js</code> no longer edits a page that no list names: CI (W-MANIFEST-ROUNDTRIP, C22)
+<code>capex/index.html</code> from <code>erp/modules.json</code>, the same way. A bump of a file they load writes their codes too. <code>archive/gallery.html</code> is frozen: counted, never written, never bumped. <code>bump.js</code> no longer edits a page that no list names: CI (W-MANIFEST-ROUNDTRIP, C22)
 fails on any file with a <code>?v=</code> that is in no list and not frozen, and names the command that adopts it: <code>node scripts/gen_manifest.js --adopt &lt;app&gt; &lt;file&gt;</code>.</p>
 <p><strong>Before every push:</strong> <code>node devtools/code-facts/code-facts.js check --ci</code> runs CI's own fast checks (the steps of the <code>fast-checks</code> job, read from <code>.github/workflows/ci.yml</code>, so the list cannot drift; the browser job cannot be run locally). It takes about 6 minutes under <code>nice</code>; each step's output is in <code>logs/ci_local/</code>, <code>--list</code> shows the steps and what it skips, and the last line is <code>§CI_LOCAL … verdict=PASS</code>.</p>
 <h3 id="52-adding-a-new-browser-file">5.2 Adding a new browser file<a class="headerlink" href="#52-adding-a-new-browser-file" title="Permanent link">&para;</a></h3>
@@ -5382,8 +5430,7 @@ oracle. The SQLite kernel must behave like legacy iDempiere, look and feel inclu
 <p>The largest viewer files were split in 2026-10 by a generator that keeps every statement byte-identical
 (<code>scripts/split_closure.js</code>, checked by <code>scripts/split_verify.js</code>). The film/camera files (<code>effects</code>, <code>cinema_path_editor</code>,
 <code>cinema_maxq</code> families) are a protected lane: only small helper extraction there. Still long and worth care: 29 functions of
-400+ lines, for example <code>_cinemaPathPlan</code> (2,823 lines), <code>injectGantt</code>, <code>renderAtTime</code>, <code>computeSchedule</code>.</p>
-<hr />
+400+ lines (counted 2026-11-13, not counted again), for example <code>_cinemaPathPlan</code> (2,823 lines), <code>injectGantt</code>, <code>renderAtTime</code>, <code>computeSchedule</code>.</p>
 <h3 id="56-the-clock-rule-time-dates-and-ids-in-erp-code">5.6 The clock rule: time, dates and ids in ERP code<a class="headerlink" href="#56-the-clock-rule-time-dates-and-ids-in-erp-code" title="Permanent link">&para;</a></h3>
 <p><strong>The rule (owner decisions A-2, A-3, A-4, 2026-11-14).</strong> Code that calculates (ERP processes, callouts, posting, the op-log fold, the schedule maths) never asks the machine for the time. The <strong>shell</strong> (the page, the service worker, the web-service kernel) reads the clock once, and everything else asks the transaction's env. Replaying a recorded operation must give the same rows on any day, in any time zone; a hidden <code>new Date()</code> breaks that quietly.</p>
 <table>
@@ -5425,7 +5472,7 @@ oracle. The SQLite kernel must behave like legacy iDempiere, look and feel inclu
 <p><code>A</code> is <code>X.A</code> (<code>AdCallout</code>) inside a process. If the env has no clock the call <strong>throws and logs <code>§ENV_NO_DATE</code></strong>: that is the design, the core never falls back to a wall clock.</p>
 <p><strong>The day is the LOCAL day, never the UTC day.</strong> Legacy dates by the server's local day (the reference: iDempiere's web-service login sets <code>#Date</code> from the JVM's local time). <code>toISOString()</code> is UTC, so between local midnight and the zone offset the date comes out as <em>yesterday</em>. That was bim-ootb #2996: the headless kernel dated an invoice made at 00:30 in a +08 zone the 12th instead of the 13th. Test any date change at <strong>00:30 in a +08 zone</strong>; a test that only runs in UTC proves nothing here.</p>
 <p><strong>Prove it:</strong> <code>node erp/tests/witness_core_clock_reads.js</code> scans the files already migrated for a clock call and must print <code>clockReads=0</code> on every line, ending <code>§WITNESS_CORE_CLOCK_READS … fail=0</code>; <code>node erp/tests/witness_env_views.js</code> checks the day in UTC and Asia/Kuala_Lumpur (<code>§ENV_VIEWS … same=Y</code>); <code>node erp/tests/witness_replay_clock.js</code> replays a journal three days later (<code>§REPLAY_CLOCK … match=Y</code>). Both new witnesses carry a red control: a planted clock read must make them fail.
-<strong>Where it stands (2026-11-17): done.</strong> Every core file asks the installed edge; <code>node erp/tests/witness_core_pure.js</code> parses the whole core list (bim-ootb <code>scripts/lib/core_pure.js</code>, 125 files) and prints <code>§CORE_PURE … forbidden=0 … verdict=PASS</code>. CI runs it on every pull request, and Code Facts underlines the same call in the editor as you save (<a href="../JASADDeveloperGuide/#3-code-facts-the-repos-own-vs-code-extension-and-terminal-command">JASAD Developer Guide §3</a>), so you hear about it before CI does.</p>
+<strong>Where it stands (2026-11-17): done.</strong> Every core file asks the installed edge; <code>node erp/tests/witness_core_pure.js</code> parses the whole core list (bim-ootb <code>scripts/lib/core_pure.js</code>, 131 files on 2026-12-22) and prints <code>§CORE_PURE … forbidden=0 … verdict=PASS</code>. CI runs it on every pull request, and Code Facts underlines the same call in the editor as you save (<a href="../JASADDeveloperGuide/#3-code-facts-the-repos-own-vs-code-extension-and-terminal-command">JASAD Developer Guide §3</a>), so you hear about it before CI does.</p>
 <h2 id="6-proving-it">6. Proving it<a class="headerlink" href="#6-proving-it" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Witnesses</strong> live in <code>viewer/tests/</code>, <code>erp/tests/</code>, <code>modeller/tests/</code>, <code>tests/</code>, <code>witness/</code> and <code>scripts/tests/</code>. Run one with
@@ -5547,7 +5594,7 @@ no dependency, and its witness (<code>witness_codefacts_lens.js</code>) holds a 
 </tr>
 <tr>
 <td>Migrations</td>
-<td><code>migration/</code> (186 files)</td>
+<td><code>migration/</code> (382 files, 2026-12-22)</td>
 <td>append-only</td>
 </tr>
 <tr>
@@ -5716,7 +5763,7 @@ behind a witness, and only when asked.</p>
 <td>Commit message and <code>prompts/</code>; comments say what the code does now</td>
 </tr>
 <tr>
-<td>Growing an already long function (29 functions are 400+ lines)</td>
+<td>Growing an already long function (§5.5)</td>
 <td>Harder to read and to witness</td>
 <td>Add a small named function beside it; split only with the byte-identical method (§5.5)</td>
 </tr>
@@ -5870,7 +5917,7 @@ how much it helps a reader for how little risk. The full work order, written for
 </tr>
 <tr>
 <td>5</td>
-<td><strong>Split the longest functions</strong> with the byte-identical method: <code>injectGantt</code> (992 lines), <code>renderAtTime</code> (961), <code>_getMaterial</code> (762), <code>computeSchedule</code> (654)</td>
+<td><strong>Split the longest functions</strong> with the byte-identical method: <code>injectGantt</code> (989 lines), <code>renderAtTime</code> (961), <code>_getMaterial</code> (762), <code>computeSchedule</code> (669)</td>
 <td>Readable units, each with a name</td>
 <td>Medium: shared closure variables</td>
 <td><code>scripts/split_closure.js</code> + <code>split_verify.js</code> (every statement identical, in order); 4D: the cached run identical</td>
@@ -5945,7 +5992,8 @@ Each one either reaches the app or produces a diff nobody can review.</p>
 </tbody>
 </table>
 <p><strong>Sources.</strong> Every path above is in <a href="https://github.com/red1oon/BIMCompiler">BIMCompiler</a> or <a href="https://github.com/red1oon/bim-ootb">bim-ootb</a>.
-Counts were measured on 2026-11-13 (bim-ootb <code>main</code> @ <code>cc9988c2</code>, BIMCompiler <code>master</code> @ <code>90684efbe</code>).</p>
+Counts were first measured on 2026-11-13 (bim-ootb <code>main</code> @ <code>cc9988c2</code>, BIMCompiler <code>master</code> @ <code>90684efbe</code>) and read again on
+2026-12-22 (bim-ootb <code>main</code> @ <code>1cb007479</code>); a line with its own date keeps it.</p>
 
 
 

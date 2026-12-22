@@ -3666,7 +3666,7 @@ own. Full walkthrough: <strong><a href="../SYSTEMS_INSTALLER_GUIDE/">Self-Host (
 <h2 id="bim-viewer-proven-offline-behaviour">BIM Viewer — proven offline behaviour<a class="headerlink" href="#bim-viewer-proven-offline-behaviour" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The Viewer and the ERP each ship their own service worker (<code>viewer/sw.js</code>, <code>erp/sw.js</code>) with their own
-  version and precache list — 173 assets for the Viewer (all JS modules, entry HTML, the web manifest),
+  version and precache list — 343 entries for the Viewer (counted 2026-12-22; JS modules, entry HTML, the web manifest),
   split into an auto-cached "shell" (THREE.js, sql.js/wasm, ~1.5 MB) and larger libraries fetched on
   first use (web-ifc, xlsx — a few MB each, cached after that).</li>
 <li>Fetch strategy: pages/local scripts are network-first (fall back to cache when offline); libraries,
@@ -3758,6 +3758,11 @@ Two honest exceptions worth knowing, neither of which touches <em>your</em> data
 <td>No service worker at the site root</td>
 <td>Cold offline start at the front door fails; direct app bookmarks work</td>
 <td><code>prompts/OFFLINE_HUB_SW_SCOPE_GAP.md</code></td>
+</tr>
+<tr>
+<td>The downloaded ZIP holds no service worker (since 2026-12-21 the three <code>sw.js</code> files are written at deploy, not kept in the repository)</td>
+<td>Your self-hosted copy works while your own local server runs; the browser keeps no offline copy of it</td>
+<td>Write them once in the unzipped folder, with Node: <code>npm ci</code>, then <code>node scripts/gen_manifest.js --sw</code></td>
 </tr>
 <tr>
 <td>80-entry building cache is LRU</td>
