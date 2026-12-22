@@ -1527,6 +1527,30 @@ app), printed as `§UNREAD … defined_twice=<n>`; event-handler names of DOM ob
 object) are not fields and are not counted. Baselines are measured on the PR's tree and written with `ratchet --write`; the gate is turned on
 later, with one notice to the live lanes. Guide: JASAD Developer Guide §5.6 (one sentence on the mark), Technical Guide §7 (the two ratchets).
 
+### O6 — BUILD SPEC (2026-12-22, twenty-third session; small, by the lead; ONE bim-ootb PR, dev-side only)
+
+**Measured first (bim-ootb main `e0d1bc237`, a fresh worktree).** `§CODEFACTS_ACTIVATE … checks_failed=5 verdict=FAIL` and W-CODEFACTS-SHIP
+`real_check=N … verdict=FAIL`. Read one by one (suspect the instrument first):
+- **One is the tool's fault.** The add-on's **2 · Check** (`lib/ship.js` `check`, step 2) runs `tests/audit_sw_precache.js`, which opens
+  `<app>/sw.js`; since J6-L3 (bim-ootb #4243) that file is written at deploy and is not in git, so on a fresh checkout the step ends
+  `§SHIP_AUDIT verdict=FAIL exit=1` (`ENOENT … viewer/sw.js`). CI writes the workers first (`node scripts/gen_manifest.js --sw`); the add-on did not.
+- **Four are the witness's own.** `(reg.actions).length === 1` and `reg.saves === 5` are fixed counts gone stale (the add-on registers 2 code-action
+  providers and more save listeners since letter I); the two "unstamped log" red controls look for `hostedTotal=7`, which also matches a REAL stamped
+  value `hostedTotal=725` from the 4D cache, and they assume no stamped log anywhere holds that tag.
+
+1. **Check writes the workers as CI does.** Step 2 of `check`: when an app's worker is generated (`apps()` already says `generated`) and the repo has
+   `scripts/gen_manifest.js`, run it with `--sw` first; it must print `§MANIFEST_SW_DONE … verdict=PASS`, else `§SHIP_SW verdict=FAIL` and
+   `stopped_at=sw`. On success one line, `§SHIP_SW verdict=PASS written=<n>`, then the audit as before. The written files are git-ignored. No new
+   knowledge in the tool: the generator and the audit are the repo's own.
+2. **The witness counts from the source, not from a number typed once.** Code-action providers and save listeners: the count the stub saw = the
+   count of `registerCodeActionsProvider(` / `onDidSaveTextDocument(` call sites in the add-on's `extension.js`, by a parse (a call site that did not
+   run is named). The bump quick fix is found by what it answers, not by position.
+3. **The red control owns its value.** The probe writes a value no real log can hold (a number made from the run's own time); the unstamped control
+   asserts that THIS value is in no lens and no hover. When another stamped log holds the tag the hover may show that log's value: then the line says
+   so (`other_stamped_log=Y`) and the "names a reason" half is INCONCLUSIVE-counted, not failed.
+Witness lines wanted: `§CODEFACTS_ACTIVATE … checks_failed=0 verdict=PASS` · `§SHIP_PANEL … real_check=Y … verdict=PASS` · red, by hand, both sides
+recorded: the old `ship.js` on the same tree gives `stopped_at=audit`.
+
 ### STATUS — O (the builder appends here)
 - **O5 + O1b ✅ MERGED (2026-12-22, twenty-second session, by the lead; bim-ootb #4279, PR #4282 → main `698ff4ac0`; +66 / −13 in 7 files, all
   dev-side; `§CI_LOCAL steps=29 ran=25 passed=25 failed=0 … verdict=PASS` over the new main, the PR's three CI jobs green, `§RATCHET_GATE … worse=0 verdict=PASS`).**
