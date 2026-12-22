@@ -1,0 +1,7 @@
+§CHK_FILM /home/red1/Videos/Financials_ERP_Web_Back_And_Front_EN_v1_2026-12-11.mp4 dur=142.458333s video=h264,1920,1080,24/1 audio=aac,48000
+§CHK_DECODE errors=0
+§CHK_BLACK none
+§CHK_SILENCE start=130.154s inside the last card (from 128.458s): allowed
+§CHK_SILENCE_DONE last_card_at=128.458s
+§CHK_SHEET /tmp/claude-1000/s/136874806713/scratchpad/sheet3.png beats=12
+§CHK_BEATS cover=5.5s files=13.6s dict=14.2s tenants=10.6s match=16.0s period=14.2s reqpost=10.0s kanban=15.9s parity=13.6s honest=11.2s invite=3.7s end=14.0s

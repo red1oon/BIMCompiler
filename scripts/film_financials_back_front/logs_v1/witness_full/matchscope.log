@@ -1,0 +1,14 @@
+§MATCHSCOPE-EXPECT own(0,11)={"I>S":4,"O>S":4,"S>I":5} client13={"I>S":4,"O>S":4,"S>I":0} break=none
+§MATCHSCOPE-MENU leaves=467
+§MATCHSCOPE-SESSION client={"id":11,"name":"GardenWorld"}
+§MATCHSCOPE-DIR I>S page="§AD-FORM-MATCH dir=I>S mode=notmatched headers=4 linesScanned=18 junctionKeys=18 rows=0" scope="§MATCHSCOPE dir=I>S table=c_invoice access="AD_Client_ID IN (0,11) AND AD_Org_ID IN (0,11,12,50000,50001,50002,50004,50005,50006,50007)" baseHeaders=8" rows=0
+  §MATCHSCOPE-CHECK M1 I>S OK rule="headers in scope == the CO/CL c_invoice headers of client {0,11} only (Match.java:372 addAccessSQL)" got={"got":4,"want":4,"allTenants":8}
+§MATCHSCOPE-NOTE I>S no result rows in the default mode: M2 not judged here
+§MATCHSCOPE-DIR O>S page="§AD-FORM-MATCH dir=O>S mode=notmatched headers=4 linesScanned=21 junctionKeys=21 rows=0" scope="§MATCHSCOPE dir=O>S table=c_order access="AD_Client_ID IN (0,11) AND AD_Org_ID IN (0,11,12,50000,50001,50002,50004,50005,50006,50007)" baseHeaders=9" rows=0
+  §MATCHSCOPE-CHECK M1 O>S OK rule="headers in scope == the CO/CL c_order headers of client {0,11} only (Match.java:372 addAccessSQL)" got={"got":4,"want":4,"allTenants":8}
+§MATCHSCOPE-NOTE O>S no result rows in the default mode: M2 not judged here
+§MATCHSCOPE-DIR S>I page="§AD-FORM-MATCH dir=S>I mode=notmatched headers=5 linesScanned=21 junctionKeys=18 rows=3" scope="§MATCHSCOPE dir=S>I table=m_inout access="AD_Client_ID IN (0,11) AND AD_Org_ID IN (0,11,12,50000,50001,50002,50004,50005,50006,50007)" baseHeaders=9" rows=3
+  §MATCHSCOPE-CHECK M3 S>I OK rule="control: headers in scope == independent count of client {0,11} (no other tenant holds receipts)" got={"got":5,"want":5}
+  §MATCHSCOPE-CHECK M2 S>I OK rule="every document shown belongs to client {0,11}" got={"rows":3,"stray":[]}
+§MATCHSCOPE pageErrors=0
+§MATCHSCOPE-VERDICT PASS judged=4 failed=0 inconclusive=0

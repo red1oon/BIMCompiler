@@ -1,0 +1,74 @@
+§REQPOST-LOAD erp=/tmp/wt-film-ootb/erp break=0 day=2026-12-11
+§REQPOST-SCHEMAS 101:type=N:cur=100 200000:type=N:cur=102
+§REQPOST-EXPECT precision=2 lines=21.01,21.75 total=42.76
+  §REQPOST-LOG req=1000001 §MODEL-POST table=m_requisition id=1000001 posted=Y facts=0
+§REQPOST-RUN case=R1 type=N req=1000001 docstatus=CO posted=Y facts=0
+  §REQPOST-CHECK case=R1 key=completed-N OK rule="type N: the requisition completes (CO)"
+  §REQPOST-CHECK case=R1 key=posted-N OK rule="type N: Posted=Y (Doc.postLogic with an empty facts list; was N "no Doc class ported")"
+  §REQPOST-CHECK case=R1 key=nofacts-N OK rule="type N: 0 Fact_Acct rows (isCreateReservation false, Doc_Requisition.java:134)"
+  §REQPOST-LOG req=1000002 §MODEL-POST table=m_requisition id=1000002 posted=Y facts=0
+§REQPOST-RUN case=R1 type=C req=1000002 docstatus=CO posted=Y facts=0
+  §REQPOST-CHECK case=R1 key=completed-C OK rule="type C: the requisition completes (CO)"
+  §REQPOST-CHECK case=R1 key=posted-C OK rule="type C: Posted=Y (Doc.postLogic with an empty facts list; was N "no Doc class ported")"
+  §REQPOST-CHECK case=R1 key=nofacts-C OK rule="type C: 0 Fact_Acct rows (isCreateReservation false, Doc_Requisition.java:134)"
+  §REQPOST-LOG req=1000003 §MODEL-POST table=m_requisition id=1000003 posted=Y facts=0
+§REQPOST-RUN case=R1 type=O req=1000003 docstatus=CO posted=Y facts=0
+  §REQPOST-CHECK case=R1 key=completed-O OK rule="type O: the requisition completes (CO)"
+  §REQPOST-CHECK case=R1 key=posted-O OK rule="type O: Posted=Y (Doc.postLogic with an empty facts list; was N "no Doc class ported")"
+  §REQPOST-CHECK case=R1 key=nofacts-O OK rule="type O: 0 Fact_Acct rows (isCreateReservation false, Doc_Requisition.java:134)"
+  §REQPOST-LOG req=1000004 §MODEL-POST table=m_requisition id=1000004 posted=Y facts=0
+§REQPOST-RUN case=R1 type=S req=1000004 docstatus=CO posted=Y facts=0
+  §REQPOST-CHECK case=R1 key=completed-S OK rule="type S: the requisition completes (CO)"
+  §REQPOST-CHECK case=R1 key=posted-S OK rule="type S: Posted=Y (Doc.postLogic with an empty facts list; was N "no Doc class ported")"
+  §REQPOST-CHECK case=R1 key=nofacts-S OK rule="type S: 0 Fact_Acct rows (isCreateReservation false, Doc_Requisition.java:134)"
+§REQPOST-R1 verdict=PASS judged=12 failed=0
+  §REQPOST-LOG req=1000005 §MODEL-POST table=m_requisition id=1000005 posted=Y facts=6
+§REQPOST-RUN case=R2 req=1000005 docstatus=CO posted=Y facts=6
+  §REQPOST-FACT case=R2 schema=101 acct=431 dr=21.01 cr=0 src=21.01/0 cur=100 type=R line=1000009 dateacct=2026-12-11 00:00:00 period=200179 desc="REQPOST-R2B-422072 #10 (REQPOST R2B)"
+  §REQPOST-FACT case=R2 schema=101 acct=431 dr=21.75 cr=0 src=21.75/0 cur=100 type=R line=1000010 dateacct=2026-12-11 00:00:00 period=200179 desc="REQPOST-R2B-422072 #20 (REQPOST R2B)"
+  §REQPOST-FACT case=R2 schema=101 acct=736 dr=0 cr=42.76 src=0/42.76 cur=100 type=R line=null dateacct=2026-12-11 00:00:00 period=200179 desc="REQPOST-R2B-422072 (REQPOST R2B)"
+  §REQPOST-FACT case=R2 schema=200000 acct=431 dr=21.01 cr=0 src=21.01/0 cur=102 type=R line=1000009 dateacct=2026-12-11 00:00:00 period=200179 desc="REQPOST-R2B-422072 #10 (REQPOST R2B)"
+  §REQPOST-FACT case=R2 schema=200000 acct=431 dr=21.75 cr=0 src=21.75/0 cur=102 type=R line=1000010 dateacct=2026-12-11 00:00:00 period=200179 desc="REQPOST-R2B-422072 #20 (REQPOST R2B)"
+  §REQPOST-FACT case=R2 schema=200000 acct=736 dr=0 cr=42.76 src=0/42.76 cur=102 type=R line=null dateacct=2026-12-11 00:00:00 period=200179 desc="REQPOST-R2B-422072 (REQPOST R2B)"
+  §REQPOST-CHECK case=R2 key=posted OK rule="the completed requisition is Posted=Y"
+  §REQPOST-CHECK case=R2 key=count OK rule="3 fact lines per active schema (2 schemas): one DR per line + the offset (Doc_Requisition.createFacts :136-149)"
+  §REQPOST-CHECK case=R2 key=dr-101-1 OK rule="schema 101 line 1: DR account 431 (M_Product_Acct.P_Expense) = 21.01 (Qty x PriceActual = LineNetAmt 21.01) in currency 100, PostingType R, DateAcct = DateDoc, 702"
+  §REQPOST-CHECK case=R2 key=dr-101-2 OK rule="schema 101 line 2: DR account 431 (M_Product_Acct.P_Expense) = 21.75 (Qty x PriceActual = LineNetAmt 21.75) in currency 100, PostingType R, DateAcct = DateDoc, 702"
+  §REQPOST-CHECK case=R2 key=cr-101 OK rule="schema 101: ONE CR on CommitmentOffset account 736 (C_AcctSchema_GL) = total 42.76, no line, PostingType R"
+  §REQPOST-CHECK case=R2 key=balanced-101 OK rule="schema 101: DR total 42.76 == CR total 42.76 == 42.76 (balanced)"
+  §REQPOST-CHECK case=R2 key=dr-200000-1 OK rule="schema 200000 line 1: DR account 431 (M_Product_Acct.P_Expense) = 21.01 (Qty x PriceActual = LineNetAmt 21.01) in currency 102, PostingType R, DateAcct = DateDoc, 702"
+  §REQPOST-CHECK case=R2 key=dr-200000-2 OK rule="schema 200000 line 2: DR account 431 (M_Product_Acct.P_Expense) = 21.75 (Qty x PriceActual = LineNetAmt 21.75) in currency 102, PostingType R, DateAcct = DateDoc, 702"
+  §REQPOST-CHECK case=R2 key=cr-200000 OK rule="schema 200000: ONE CR on CommitmentOffset account 736 (C_AcctSchema_GL) = total 42.76, no line, PostingType R"
+  §REQPOST-CHECK case=R2 key=balanced-200000 OK rule="schema 200000: DR total 42.76 == CR total 42.76 == 42.76 (balanced)"
+  §REQPOST-LOG req=1000006 §MODEL-POST table=m_requisition id=1000006 posted=Y facts=6
+§REQPOST-RUN case=R2 req=1000006 docstatus=CO posted=Y facts=6
+  §REQPOST-FACT case=R2 schema=101 acct=431 dr=21.01 cr=0 src=21.01/0 cur=100 type=R line=1000011 dateacct=2026-12-11 00:00:00 period=200179 desc="REQPOST-R2A-422072 #10 (REQPOST R2A)"
+  §REQPOST-FACT case=R2 schema=101 acct=431 dr=21.75 cr=0 src=21.75/0 cur=100 type=R line=1000012 dateacct=2026-12-11 00:00:00 period=200179 desc="REQPOST-R2A-422072 #20 (REQPOST R2A)"
+  §REQPOST-FACT case=R2 schema=101 acct=736 dr=0 cr=42.76 src=0/42.76 cur=100 type=R line=null dateacct=2026-12-11 00:00:00 period=200179 desc="REQPOST-R2A-422072 (REQPOST R2A)"
+  §REQPOST-FACT case=R2 schema=200000 acct=431 dr=21.01 cr=0 src=21.01/0 cur=102 type=R line=1000011 dateacct=2026-12-11 00:00:00 period=200179 desc="REQPOST-R2A-422072 #10 (REQPOST R2A)"
+  §REQPOST-FACT case=R2 schema=200000 acct=431 dr=21.75 cr=0 src=21.75/0 cur=102 type=R line=1000012 dateacct=2026-12-11 00:00:00 period=200179 desc="REQPOST-R2A-422072 #20 (REQPOST R2A)"
+  §REQPOST-FACT case=R2 schema=200000 acct=736 dr=0 cr=42.76 src=0/42.76 cur=102 type=R line=null dateacct=2026-12-11 00:00:00 period=200179 desc="REQPOST-R2A-422072 (REQPOST R2A)"
+  §REQPOST-CHECK case=R2 key=posted OK rule="the completed requisition is Posted=Y"
+  §REQPOST-CHECK case=R2 key=count OK rule="3 fact lines per active schema (2 schemas): one DR per line + the offset (Doc_Requisition.createFacts :136-149)"
+  §REQPOST-CHECK case=R2 key=dr-101-1 OK rule="schema 101 line 1: DR account 431 (M_Product_Acct.P_Expense) = 21.01 (Qty x PriceActual = LineNetAmt 21.01) in currency 100, PostingType R, DateAcct = DateDoc, 702"
+  §REQPOST-CHECK case=R2 key=dr-101-2 OK rule="schema 101 line 2: DR account 431 (M_Product_Acct.P_Expense) = 21.75 (Qty x PriceActual = LineNetAmt 21.75) in currency 100, PostingType R, DateAcct = DateDoc, 702"
+  §REQPOST-CHECK case=R2 key=cr-101 OK rule="schema 101: ONE CR on CommitmentOffset account 736 (C_AcctSchema_GL) = total 42.76, no line, PostingType R"
+  §REQPOST-CHECK case=R2 key=balanced-101 OK rule="schema 101: DR total 42.76 == CR total 42.76 == 42.76 (balanced)"
+  §REQPOST-CHECK case=R2 key=dr-200000-1 OK rule="schema 200000 line 1: DR account 431 (M_Product_Acct.P_Expense) = 21.01 (Qty x PriceActual = LineNetAmt 21.01) in currency 102, PostingType R, DateAcct = DateDoc, 702"
+  §REQPOST-CHECK case=R2 key=dr-200000-2 OK rule="schema 200000 line 2: DR account 431 (M_Product_Acct.P_Expense) = 21.75 (Qty x PriceActual = LineNetAmt 21.75) in currency 102, PostingType R, DateAcct = DateDoc, 702"
+  §REQPOST-CHECK case=R2 key=cr-200000 OK rule="schema 200000: ONE CR on CommitmentOffset account 736 (C_AcctSchema_GL) = total 42.76, no line, PostingType R"
+  §REQPOST-CHECK case=R2 key=balanced-200000 OK rule="schema 200000: DR total 42.76 == CR total 42.76 == 42.76 (balanced)"
+  §REQPOST-LOG req=1000007 §MODEL-POST table=m_requisition id=1000007 posted=E error="@NotFound@ @CommitmentOffset_Acct@"
+§REQPOST-RUN case=R2 noOffset req=1000007 posted=E facts=0
+  §REQPOST-CHECK case=R2 key=noOffset OK rule="Posted=E and 0 Fact_Acct (the savepoint rolls every schema back)"
+§REQPOST-R2 verdict=PASS judged=21 failed=0
+  §REQPOST-LOG case=R3 §MODEL-POST table=m_requisition id=1000005 AlreadyPosted
+  §REQPOST-CHECK case=R3 key=noop OK rule="post(repost=false) on a Posted=Y requisition: AlreadyPosted, returns false, the same 6 Fact_Acct rows (same ids)"
+  §REQPOST-CHECK case=R3 key=repost OK rule="a deliberate repost (Doc.deleteAcct :768-802) replaces the facts: count stays 6, never doubles"
+§REQPOST-R3 verdict=PASS judged=2 failed=0
+§REQPOST-RUN case=R4 invoice=100 seedFacts=6 repostFacts=6 res=true
+  §REQPOST-CHECK case=R4 key=invoice OK rule="invoice 100 reposted: 6 Fact_Acct rows as in the seed"
+§REQPOST-RUN case=R4 order=100 facts=0 posted=Y res=true
+  §REQPOST-CHECK case=R4 key=order OK rule="order 100 posts as before (Doc_Order: no commitment type here -> Posted=Y, 0 facts)"
+§REQPOST-R4 verdict=PASS judged=2 failed=0
+§REQPOST-VERDICT PASS judged=37 failed=0 inconclusive=0

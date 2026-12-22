@@ -1,0 +1,14 @@
+§FILM_CUE beat=cover t=0.000 frames=132 typing=0 answer_hold_frames=132 x1
+§FILM_CUE beat=files t=5.500 frames=327 typing=88 answer_hold_frames=239 x1
+§FILM_CUE beat=dict t=19.125 frames=340 typing=136 answer_hold_frames=204 x1
+§FILM_CUE beat=tenants t=33.292 frames=255 typing=106 answer_hold_frames=149 x1
+§FILM_CUE beat=match t=43.917 frames=383 typing=138 answer_hold_frames=245 x1
+§FILM_CUE beat=period t=59.875 frames=340 typing=148 answer_hold_frames=192 x1
+§FILM_CUE beat=reqpost t=74.042 frames=241 typing=104 answer_hold_frames=137 x1
+§FILM_CUE beat=kanban t=84.083 frames=381 typing=144 answer_hold_frames=118 x2
+§FILM_CUE beat=parity t=99.958 frames=326 typing=148 answer_hold_frames=178 x1
+§FILM_CUE beat=honest t=113.542 frames=269 typing=0 answer_hold_frames=269 x1
+§FILM_CUE beat=invite t=124.750 frames=89 typing=0 answer_hold_frames=89 x1
+§FILM_CUE beat=end t=128.458 frames=336 typing=0 answer_hold_frames=336 x1
+§FILM_KEYS typed=471 returns=8
+§FILM_DONE dur=142.458 frames=3419 planned=3419

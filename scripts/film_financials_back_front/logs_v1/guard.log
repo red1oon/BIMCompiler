@@ -1,0 +1,30 @@
+§GUARD OK   beat=dict dict.n=1004 expect=1004 spoken="one thousand and four tables"
+§GUARD OK   beat=tenants tenants.n=4 expect=4 spoken="four companies"
+§GUARD OK   beat=match match.I.got=4 expect=4 spoken="four invoices"
+§GUARD OK   beat=match match.I.all=8 expect=8 spoken="the eight in"
+§GUARD OK   beat=honest demo.n=5 expect=5 spoken="five demo companies"
+§GUARD OK   beat=cover number words spoken=0 covered by a fact=0 idiom=0 digits=0
+§GUARD OK   beat=files number words spoken=2 covered by a fact=0 idiom=2 digits=0
+§GUARD OK   beat=dict number words spoken=4 covered by a fact=3 idiom=1 digits=0
+§GUARD OK   beat=tenants number words spoken=2 covered by a fact=1 idiom=1 digits=0
+§GUARD OK   beat=match number words spoken=2 covered by a fact=2 idiom=0 digits=0
+§GUARD OK   beat=period number words spoken=0 covered by a fact=0 idiom=0 digits=0
+§GUARD OK   beat=reqpost number words spoken=0 covered by a fact=0 idiom=0 digits=0
+§GUARD OK   beat=kanban number words spoken=0 covered by a fact=0 idiom=0 digits=0
+§GUARD OK   beat=parity number words spoken=0 covered by a fact=0 idiom=0 digits=0
+§GUARD OK   beat=honest number words spoken=2 covered by a fact=1 idiom=1 digits=0
+§GUARD OK   beat=invite number words spoken=0 covered by a fact=0 idiom=0 digits=0
+§GUARD OK   beat=end number words spoken=0 covered by a fact=0 idiom=0 digits=0
+§GUARD sentences per beat: cover=2 files=2 dict=1 tenants=1 match=1 period=1 reqpost=1 kanban=1 parity=1 honest=1 invite=2 end=1 | more than two: none (the invitation says its two sentences; every other beat speaks one or two short ones, not a lecture)
+§GUARD proof talk, "identical", first/novel/unique: none
+§GUARD not-said N (a live link between the terminal and the page), named in the voice: none
+§GUARD OK   beat=parity says /no new difference/i
+§GUARD OK   beat=honest says /not yet/i
+§GUARD OK   beat=invite says /still on trial/i
+§GUARD private names: none
+§GUARD OK   prior art iDempiere MPeriod.java:981 · MPeriod.java:981 holds "getC_Calendar_ID(Properties ctx,int AD_Org_ID)"
+§GUARD OK   prior art iDempiere Match.java:372 · Match.java:372 holds "addAccessSQL"
+§GUARD OK   prior art iDempiere Doc_Requisition.java:130 · Doc_Requisition.java:130 holds "isCreateReservation"
+§GUARD OK   prior art Ninja MKanbanCard.java:165 · MKanbanCard.java:165 holds "KDB_CompletedCard"
+§GUARD facts verdict in facts.json: bad=0 inconclusive=0
+§GUARD_VERDICT PASS facts=5 bad=0 inconclusive=0

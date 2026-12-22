@@ -1,0 +1,29 @@
+§REPSCOPE-SETUP migrated stage1=true stage2=true Opening stock completed: 1 inventory document(s), 25 line(s). Open balances completed: opening journ
+§REPSCOPE-TENANTS {"GW":11,"SEED13":13,"BORN":17,"MIG":18} withFacts=GW,SEED13,BORN,MIG
+§REPSCOPE-CONFIG src=/tmp/wt-film-ootb/erp/report_overlay.js mutant=none hasScopeSeam=true
+§REPSCOPE-TB tenant=GW(11) shownAccts=21 expAccts=21 shownDr=46574.97 expDr=46574.97 shownCr=46574.97 expCr=46574.97 chart=379/379
+  §REPSCOPE-CHECK key=GW.R1 OK rule="TB account set == accounts of GW fact rows (independent SQL)"
+  §REPSCOPE-CHECK key=GW.R2 OK rule="TB total Dr and Cr (cents) == SUM of GW fact rows"
+  §REPSCOPE-CHECK key=GW.R3 OK rule="TB account names are GW's chart rows; accounts map holds only client 0/11 rows"
+§REPSCOPE-TB tenant=SEED13(13) shownAccts=21 expAccts=21 shownDr=46574.97 expDr=46574.97 shownCr=46574.97 expCr=46574.97 chart=379/379
+  §REPSCOPE-CHECK key=SEED13.R1 OK rule="TB account set == accounts of SEED13 fact rows (independent SQL)"
+  §REPSCOPE-CHECK key=SEED13.R2 OK rule="TB total Dr and Cr (cents) == SUM of SEED13 fact rows"
+  §REPSCOPE-CHECK key=SEED13.R3 OK rule="TB account names are SEED13's chart rows; accounts map holds only client 0/13 rows"
+§REPSCOPE-TB tenant=BORN(17) shownAccts=2 expAccts=2 shownDr=1234.56 expDr=1234.56 shownCr=1234.56 expCr=1234.56 chart=311/311
+  §REPSCOPE-CHECK key=BORN.R1 OK rule="TB account set == accounts of BORN fact rows (independent SQL)"
+  §REPSCOPE-CHECK key=BORN.R2 OK rule="TB total Dr and Cr (cents) == SUM of BORN fact rows"
+  §REPSCOPE-CHECK key=BORN.R3 OK rule="TB account names are BORN's chart rows; accounts map holds only client 0/17 rows"
+§REPSCOPE-TB tenant=MIG(18) shownAccts=12 expAccts=12 shownDr=360226.08 expDr=360226.08 shownCr=360226.08 expCr=360226.08 chart=361/361
+  §REPSCOPE-CHECK key=MIG.R1 OK rule="TB account set == accounts of MIG fact rows (independent SQL)"
+  §REPSCOPE-CHECK key=MIG.R2 OK rule="TB total Dr and Cr (cents) == SUM of MIG fact rows"
+  §REPSCOPE-CHECK key=MIG.R3 OK rule="TB account names are MIG's chart rows; accounts map holds only client 0/18 rows"
+  §REPSCOPE-CHECK key=GW.R4 OK rule="another tenant (MIG) posting a 987654.32 Dr row does not move GW's Trial Balance"
+  §REPSCOPE-CHECK key=SEED13.R4 OK rule="another tenant (MIG) posting a 987654.32 Dr row does not move SEED13's Trial Balance"
+  §REPSCOPE-CHECK key=BORN.R4 OK rule="another tenant (MIG) posting a 987654.32 Dr row does not move BORN's Trial Balance"
+§REPSCOPE-GOLDEN gw tbDr=4657497 tbCr=4657497 accts=21
+  §REPSCOPE-CHECK key=GW.R5 OK rule="GardenWorld TB unchanged vs before the fix (golden = GW own seed sum, cents)"
+  §REPSCOPE-CHECK key=GW.R6a OK rule="every GardenWorld PA_Report (3) folds to the same cells with/without another tenant's fact on a GW account"
+  §REPSCOPE-CHECK key=GW.R6b OK rule="GardenWorld statement is non-vacuous (>0 lines, cells folded)"
+  §REPSCOPE-CHECK key=BORN.R6c OK rule="a tenant that does not own the PA_Report cannot fold GardenWorld's statement (legacy: PA_Report is client data)"
+  §REPSCOPE-CHECK key=GW.R7 OK rule="opts.factRows seam: of 2 mixed-client rows only the session client's survives"
+§REPSCOPE-VERDICT PASS judged=20 failed=0 mutant=none tenants=GW,SEED13,BORN,MIG

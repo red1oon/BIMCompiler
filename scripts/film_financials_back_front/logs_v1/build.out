@@ -1,0 +1,8 @@
+§K2 OK   beat=parity return=105.79 voice_start=106.42 ass_start=106.42 | voice-only track in typing window -180.0 dB vs in voice -16.0 dB (gap 164.0) | mixed in typing: peak -8.4 dBFS rms -36.6 dB
+§K2_LEVEL keys (mixed, typing windows) mean rms -36.4 dB, mean peak -8.7 dBFS; voice mean rms -16.4 dB -> keys are 20.1 dB under the voice rms
+§K2_VERDICT PASS beats=8 bad=0 audible=True
+§BUILD_DONE /home/red1/Videos/Financials_ERP_Web_Back_And_Front_EN_v1_2026-12-11.mp4
+
+real	5m48.105s
+user	15m6.100s
+sys	0m39.108s

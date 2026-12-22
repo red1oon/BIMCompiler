@@ -1,0 +1,10 @@
+[
+ {"id": "files",   "do": [{"line": "ls -lh erp/idempiere.html erp/ad_seed.db"}, {"wait": "$ ", "quiet": 0.6, "max": 30}]},
+ {"id": "dict",    "do": [{"key": "CtrlL"}, {"wait": "$ "}, {"line": "sqlite3 -readonly erp/ad_seed.db \"SELECT count(*) FROM ad_table\""}, {"wait": "$ ", "quiet": 0.6, "max": 30}]},
+ {"id": "tenants", "do": [{"key": "CtrlL"}, {"wait": "$ "}, {"line": "node erp/tests/witness_repscope.js | grep VERDICT"}, {"wait": "$ ", "quiet": 1.0, "max": 240}]},
+ {"id": "match",   "do": [{"key": "CtrlL"}, {"wait": "$ "}, {"line": "node erp/tests/witness_matchscope.js | grep -E 'CHECK|VERDICT'"}, {"wait": "$ ", "quiet": 1.0, "max": 240}]},
+ {"id": "period",  "do": [{"key": "CtrlL"}, {"wait": "$ "}, {"line": "node erp/tests/witness_periodscope.js | grep -E 'CHECK P[12] |VERDICT'"}, {"wait": "$ ", "quiet": 1.0, "max": 240}]},
+ {"id": "reqpost", "do": [{"key": "CtrlL"}, {"wait": "$ "}, {"line": "node erp/tests/witness_reqpost.js | grep VERDICT"}, {"wait": "$ ", "quiet": 1.0, "max": 240}]},
+ {"id": "kanban",  "do": [{"key": "CtrlL"}, {"wait": "$ "}, {"line": "node erp/tests/witness_kanban_field.js | grep -E 'KF[23] a |VERDICT'"}, {"wait": "$ ", "quiet": 1.0, "max": 300}]},
+ {"id": "parity",  "do": [{"key": "CtrlL"}, {"wait": "$ "}, {"line": "grep -o '§BUMP_PARITY mode.* known=[^ ]*' evidence/bump_2026-12-11.log"}, {"wait": "$ ", "quiet": 0.6, "max": 30}]}
+]

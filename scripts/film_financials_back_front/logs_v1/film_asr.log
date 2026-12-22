@@ -1,0 +1,25 @@
+§FILM_ASR_SLOT cover 0.0-5.5: financial's erp, fully web-based. a glimpse of the back and the front.
+§FILM_ASR FOUND "glimpse of the back" in slot cover 0.0-5.5
+§FILM_ASR_SLOT files 5.5-19.1: the whole erp is one web page and one sq lite file. no application server, no database server in this recording.
+§FILM_ASR FOUND "one web page" in slot files 5.5-19.1
+§FILM_ASR_SLOT dict 19.1-33.3: behind it sits idempierre's own dictionary 1004 tables read by one generic engine.
+§FILM_ASR FOUND "one thousand and four|1,004|1004" in slot dict 19.1-33.3
+§FILM_ASR_SLOT tenants 33.3-43.9: in this, check for companies share the file, and each one sees only its own books.
+§FILM_ASR FOUND "own books" in slot tenants 33.3-43.9
+§FILM_ASR_SLOT match 43.9-59.9: the matching form now lists only your company's documents, four invoices here, not the eight in the whole file, as idempierre does.
+§FILM_ASR FOUND "your company" in slot match 43.9-59.9
+§FILM_ASR_SLOT period 59.9-74.0: whether a document may be reversed follows your company's own calendar, not another company's closed month.
+§FILM_ASR FOUND "own calendar" in slot period 59.9-74.0
+§FILM_ASR_SLOT reqpost 74.0-84.1: a completed requisition is now posted, as idempierre posts it.
+§FILM_ASR FOUND "now posted" in slot reqpost 74.0-84.1
+§FILM_ASR_SLOT kanban 84.1-100.0: on the task board, a card moves between priorities and a completed document refuses to move with idempierre's own message.
+§FILM_ASR FOUND "refuses to move" in slot kanban 84.1-100.0
+§FILM_ASR_SLOT parity 100.0-113.5: before any change ships, it is run beside the real idempierre, and no new difference is allowed.
+§FILM_ASR FOUND "no new difference" in slot parity 100.0-113.5
+§FILM_ASR_SLOT honest 113.5-124.8: not yet. commitment posting for orders, one comparison that still fails in its own harness, and five demo companies with no accounting setup of their own.
+§FILM_ASR FOUND "not yet" in slot honest 113.5-124.8
+§FILM_ASR_SLOT invite 124.8-128.5: still on trial, testers are welcome.
+§FILM_ASR FOUND "still on trial" in slot invite 124.8-128.5
+§FILM_ASR_SLOT end 128.5-142.5: the link is on the screen.
+§FILM_ASR FOUND "link is on the screen" in slot end 128.5-142.5
+§FILM_ASR_SUMMARY 12/12 key phrases inside their slots

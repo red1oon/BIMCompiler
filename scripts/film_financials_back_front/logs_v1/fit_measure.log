@@ -1,0 +1,15 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT cover cue=0.00 room=998.70 dur=4.59 -> DETAIL slack=+994.11 words=15
+§NARR_FIT files cue=0.00 room=998.70 dur=8.47 -> DETAIL slack=+990.23 words=24
+§NARR_FIT dict cue=0.00 room=998.70 dur=7.01 -> DETAIL slack=+991.69 words=17
+§NARR_FIT tenants cue=0.00 room=998.70 dur=4.72 -> DETAIL slack=+993.98 words=16
+§NARR_FIT match cue=0.00 room=998.70 dur=8.70 -> DETAIL slack=+990.00 words=23
+§NARR_FIT period cue=0.00 room=998.70 dur=6.49 -> DETAIL slack=+992.21 words=16
+§NARR_FIT reqpost cue=0.00 room=998.70 dur=4.23 -> DETAIL slack=+994.47 words=11
+§NARR_FIT kanban cue=0.00 room=998.70 dur=8.37 -> DETAIL slack=+990.33 words=21
+§NARR_FIT parity cue=0.00 room=998.70 dur=5.92 -> DETAIL slack=+992.78 words=18
+§NARR_FIT honest cue=0.00 room=998.70 dur=9.70 -> DETAIL slack=+989.00 words=26
+§NARR_FIT invite cue=0.00 room=998.70 dur=2.20 -> DETAIL slack=+996.50 words=6
+§NARR_FIT end cue=0.00 room=998.70 dur=1.42 -> DETAIL slack=+997.28 words=6
