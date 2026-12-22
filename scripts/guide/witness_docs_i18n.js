@@ -13,7 +13,10 @@
 //      only English), and every alternate href resolves to a built file.
 //   I11 ISSUE (an English edit can no longer be carried into the translation line by line, §6f): the translated body has as many lines as the English, with
 //      every fence, comment and blank line at the same position (scripts/guide/i18n_lines.js, the reader i18n_sync.js uses).
-//   Falsifiers (DOCS_BREAK=): joinlines (I11) · blockdigit (I2) · codespan (I3) · swapdigits (I4) · dropheading (I5) · noreview (I6) · addalt (I7).
+//   I12 ISSUE (a picture or a file missing on a language's site, §6h): under /<lang>/ only pages are built, so a raw HTML path that is right on the English page
+//      is a 404 on its copy. Every relative src / href in the article of EVERY built page under /<lang>/ (outside script, pre, code) reaches a built file; a page's own
+//      print file (<Page>.pdf, made at deploy) is accepted by name and counted apart. Judged by the files of the built site only, never by the hook's own rule.
+//   Falsifiers (DOCS_BREAK=): joinlines (I11) · blockdigit (I2) · codespan (I3) · swapdigits (I4) · dropheading (I5) · noreview (I6) · addalt (I7) · rawpath (I12).
 //   Run: node scripts/guide/witness_docs_i18n.js <built_site_dir> > build/witness_docs_i18n.log 2>&1
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), cp = require('child_process'), os = require('os');
@@ -166,5 +169,25 @@ let n7 = 0, withAlt = 0; const bad7 = [];
 }); })(SITE);
 L('I7 pages judged=' + n7 + ' with a chooser=' + withAlt + ' bad=' + JSON.stringify(bad7.slice(0, 6)));
 if (!n7) incon('I7', 'VACUOUS: no built page of docs/'); else chk('I7 every page lists exactly the languages it exists in, and every alternate link is built (' + n7 + ' pages, ' + withAlt + ' with a chooser)', !bad7.length, bad7.slice(0, 3).join(' | '));
+// ── I12 pictures, files and pages that a page under /<lang>/ points at (§6h) ──
+let n12 = 0, pages12 = 0, atDeploy = 0, planted12 = false; const bad12 = [], badPages = new Set();
+OTHER.forEach(lang => { const base = path.join(SITE, lang); if (!fs.existsSync(base)) return;
+  (function walk(d) { fs.readdirSync(d).forEach(f => { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) return walk(p); if (f !== 'index.html') return;
+    const a = /<article\b[^>]*>([\s\S]*?)<\/article>/.exec(fs.readFileSync(p, 'utf8')); if (!a) return; pages12++;
+    let art = a[1].replace(/<script[\s\S]*?<\/script>|<pre[\s\S]*?<\/pre>|<code[\s\S]*?<\/code>|<!--[\s\S]*?-->/g, ' ');
+    if (BRK === 'rawpath' && !planted12) { planted12 = true; art += '<img src="../assets/images/zz_not_there.png">'; }
+    const id = path.relative(SITE, path.dirname(p)).split(path.sep).join('/');
+    for (const tag of art.match(/<[a-zA-Z][^<>]*>/g) || []) for (const m of tag.matchAll(/\s(?:src|href)=("|')([^"']*)\1/g)) {
+      let u = m[2].replace(/&#(\d+);/g, (x, n) => String.fromCharCode(+n)).replace(/&#x([0-9a-f]+);/gi, (x, n) => String.fromCharCode(parseInt(n, 16))).replace(/&amp;/g, '&').replace(/[?#].*$/, ''); if (!u || /^[a-z][a-z0-9+.-]*:/i.test(u) || /^\/\//.test(u)) continue;   // mkdocs writes a mailto: as numeric entities
+      if (/^\//.test(u)) { if (!/^\/BIMCompiler\//.test(u)) continue; u = path.join(SITE, u.replace(/^\/BIMCompiler\//, '')); } else { try { u = decodeURIComponent(u); } catch (e) { } u = path.resolve(path.dirname(p), u); }
+      n12++; let t = u; if (fs.existsSync(t) && fs.statSync(t).isDirectory()) t = path.join(t, 'index.html');
+      if (fs.existsSync(t)) continue;
+      const pm = /^([^/\\]+)\.pdf$/.exec(path.relative(SITE, t)); if (pm && fs.existsSync(path.join(DOCS, pm[1] + '.md'))) { atDeploy++; continue; }
+      bad12.push(id + ' -> ' + m[2]); badPages.add(id);
+    } }); })(base); });
+L('I12 pages judged=' + pages12 + ' paths judged=' + n12 + ' reach_a_built_file=' + (n12 - bad12.length - atDeploy) + ' print_file_made_at_deploy=' + atDeploy + ' broken=' + bad12.length + ' on_pages=' + badPages.size + ' first=' + JSON.stringify(bad12.slice(0, 4)));
+if (process.env.DOCS_I12_LIST) bad12.forEach(b => console.log('  I12-BROKEN ' + b));
+if (!pages12 || !n12) incon('I12', 'VACUOUS: no page under a language folder, or no relative path in any of them');
+else chk('I12 every picture, file and page a page under /<lang>/ points at is in the built site (' + (n12 - bad12.length) + ' of ' + n12 + ' paths, ' + pages12 + ' pages)', !bad12.length, bad12.slice(0, 3).join(' | '));
 console.log('§WITNESS_DOCS_I18N pass=' + pass + ' fail=' + fail + ' inconclusive=' + inc + ' verdict=' + (fail ? 'FAIL' : inc ? 'INCONCLUSIVE' : 'PASS') + (BRK ? ' (DOCS_BREAK=' + BRK + ')' : ''));
 process.exit(fail ? 1 : inc ? 2 : 0);

@@ -42,13 +42,13 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | L1 | `CF_DataName` + `q @pset-flow <name>`: follow a property-set NAME (found on the .rvt stand-in bug) | 1 Read | ✅ bim-ootb #4260 | nothing |
 | ⛔ G1 | The commit gate RUNS the impact's witnesses | 2 Trust | OWNER | "May the bump gate run the witnesses of files that read what a changed file writes, within the 10-minute budget?" |
 | G2a | The dictionary save: ONE generic save function (`common/dict_save.js`), pilot on `saved_sections` | 3 Write | ✅ bim-ootb #4262, live (owner's "Yes" 2026-12-22; W-DICT-SAVE PASS) | nothing |
-| G2b | Widen the dictionary save: every ROW save of the Viewer (open files), then the Modeller; two more verbs + a prepared form | 3 Write | B1 ✅ #4267 live · B2 ✅ #4276 (23 moved, 177 left) · B2b ✅ #4280 live (a new save's row, W-DICT-SAVE in CI, the engine in the order check) · **next B3: the builder's brief is in section G2b** · READY (owner 2026-12-22: "As SDK it's ok to be truly comprehensive right?"), one Opus builder, batches B1 to B3 | G2a (merged) |
-| M | The JASAD SDK = the repository itself + the add-on file + the guides, LINKED from each release; no separate zip (owner 2026-12-22) | 5 Community | M2 READY (a fresh copy + one command gives working tools) · ⛔ M3 the release's JASAD section: the owner reads the README text first | the owner's read of the draft |
+| G2b | Widen the dictionary save: every ROW save of the Viewer (open files), then the Modeller; two more verbs + a prepared form | 3 Write | B1 ✅ #4267 live · B2 ✅ #4276 (23 moved, 177 left) · B2b ✅ #4280 live (a new save's row, W-DICT-SAVE in CI, the engine in the order check) · **next B3: the builder's brief is in section G2b** · READY (owner 2026-12-22: "As SDK it's ok to be truly comprehensive right?"), one Opus builder, batches B1 to B3 · **B3 ✅ #4289** (the Modeller: 91 saves through the engine, 121 hand-written left, the ratchet GATES) · B3b READY (27 sites wait for the freeze script to read `run(a, b)`) | G2a (merged) |
+| M | The JASAD SDK = the repository itself + the add-on file + the guides, LINKED from each release; no separate zip (owner 2026-12-22) | 5 Community | M2 ✅ #4290 (W-SDK-FRESH PASS; a fresh copy judges 45 fewer Viewer statements: no reference databases) · ⛔ M3 the release's JASAD section: the owner reads the README text first | the owner's read of the draft |
 | N0 N1 N3 N4 | The debt list of an outside review, fact-checked: guide numbers from the tools · witnesses through `paths.js` (609 hard-code a home path) · no fifth duplicate global · long functions counted by one rule | 2 Trust | READY (owner 2026-12-22), after G2b B1; N1 rides M2 | nothing |
 | N2 | Phantom fields down (136): the owner's own first job with the tools, one field per commit | 3 Write | READY, not for a builder first | the owner's time |
 | N5 | The 506 old copies under `build/scriptor/*/_kw_old/` in BIMCompiler: DELETED | 2 Trust | ✅ 2026-12-22 (owner: "Ok proceed delete stale") | "Delete them (after a check that no script reads them)? `deploy/live/` stays." |
-| O | NAMES and the comb: `code-facts broken` (what did my change break, as an editor lists compile errors) · `code-facts unread` (fields set for nobody) · a naming standard for NEW names | 1 Read / 3 Write | O1 ✅ O3 first cut ✅ (18 fields) · O2 guides ✅ · O4 the VS Code button ✅ · O5 the KEEP mark + O1b two ratchets ✅ #4282 · **next: the next cuts (O3 a to e)** | nothing |
-| P | The online documentation reviewed by a script and a reader: a site-wide link checker, a second pass on the four developer pages | 5 Community | ✅ BIMCompiler #2108, published · 3 items OPEN (ZIP without a service worker, the Modeller hover index, pictures on the language sites) | their owners |
+| O | NAMES and the comb: `code-facts broken` (what did my change break, as an editor lists compile errors) · `code-facts unread` (fields set for nobody) · a naming standard for NEW names | 1 Read / 3 Write | O1 ✅ O3 first cut ✅ (18 fields) · O2 guides ✅ · O4 the VS Code button ✅ · O5 the KEEP mark + O1b two ratchets ✅ #4282 · **next: the next cuts (O3 a to e)** · O6 ✅ + O3b ✅ #4290 (Check on a fresh checkout; the comb's reasons by the parse; the "tie by the parse" cut WITHDRAWN) · O7 READY (the index ties a local name of the shared object) | nothing |
+| P | The online documentation reviewed by a script and a reader: a site-wide link checker, a second pass on the four developer pages | 5 Community | ✅ BIMCompiler #2108, published · the 3 open items closed 2026-12-22: the hover index ✅ bim-ootb #4287 · the language sites' pictures ✅ (`DOCS_I18N.md` §6h) · the ZIP without a service worker handed to the release lane | their owners |
 | ⛔ G3 | The add-on as a released install file | 5 Community | ✅ #4249 (WAITING for the next release to carry the file) | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
 | ⛔ G4 | One loader for the viewer / modeller in place of the bookmarks | 4 One door | OWNER | changes shipped plugin files; "Do it now, or after the windows (D1) are in use?" |
 | ⛔ G5 | Tutorial languages | 5 Community | OWNER | "Which languages after English?" |
@@ -1153,6 +1153,52 @@ You are the builder of ONE batch of an existing, specified lane. Do not redesign
 - Append your status to nothing: the lead writes the roadmap's STATUS from your report.
 
 ### STATUS — G2b (the builder appends here)
+- **B3 ✅ MERGED AND LIVE (2026-12-22, twenty-third session; bim-ootb #4285, PR #4289 → main `727b424be`; branch `feat/jasad-g2b-b3` `97124c733` over main `e0d1bc237`; one
+  Opus builder, stopped once by the lead for a machine-side reason and resumed in the same worktree; +230 / −148 in 28 files). CHECKED BY THE
+  LEAD:** W-DICT-SAVE re-run on the branch, `§DICT_SAVE_W sites=91 files=24 tables=32 moved_proved=91/91 same_rows=91/91 binding_same=91/91
+  text_same=91/91 dict_exact=91/91 … calls_with_row=91/91 calls_in_dictionary=91/91 frozen_same_as_commit=91/91 hand_writes_left=0 stays=41
+  stays_in_tree=41 contract=PASS(undeclared=0 lost=0) page_loads_engine=Y(viewer,modeller,ifc_open_worker) fixtures=5/5 verbs_proved=6/6
+  engine_bytes=5249 planted=17/17 red=9/9 verdict=PASS` · the builder's `§MANIFEST_CHECK … order_check=PASS deps_declared=328 unreviewed=0 …
+  verdict=PASS` · `§BROKEN … lost_writer=0 … verdict=CLEAN` · `§CI_LOCAL steps=29 ran=25 passed=25 failed=0 skipped=4 … verdict=PASS` ·
+  `§RATCHET_GATE ratchets=9 … same=8 better=1 worse=0 … verdict=PASS`.
+  **Moved 56 of 90:** the Modeller 37 of 70 (`kernel_ops` 6 of 6, the `drawn_*` tables, `geom_assets`, `source_shape_line`,
+  `element_source_shape`, `project_metadata` 3 of 4 …) and 19 of the 20 Viewer saves that had waited for the Modeller (`c_projectphase` 6,
+  `c_projectline` 4, `c_order` 3, `c_project` 3, `c_orderline` 2, `c_projecttask` 1 of 2). The Modeller's page AND its IFC-open worker load
+  the engine. Ratchet `hand_written_row_saves` 177 → **121**, `gate: true`; the three live sessions (Revit, parity, one more) were told once
+  by the lead before the merge.
+  **Stay, 34, each a row with its reason:** 27 only because the freeze script pairs ONE array of values and these prepared statements get
+  theirs one by one, `run(a, b)` (25 in the shared IFC extractor `modeller/dxf2bim/ifc_extract_core.js`, 2 in `modeller/tools/extract_ifc2db.js`)
+  · 2 on `ifc_grid_axis` (its CREATE is text in `common/ifc_grid_read.js`: no schema to prove against) · 3 whose values are in a variable ·
+  `viewer/proj_fold.js:348` (columns added at run time) · `modeller/tools/mine_storey_floor.js:27` (a line of a generated SQL patch file, not
+  a database call: the ratchet counts it, the freeze script rightly refuses it).
+  **The lead's own check:** the three tool changes read line by line (the freeze script's `<file>:<line>#2` for a line with two saves; the
+  witness's schema rule skips an ALTER of a column the CREATE already has, the only error it swallows, with a planted case: all the
+  `kernel_ops` moves rest on it; the page check now covers both pages and the worker, with a red). The op-log writes of
+  `modeller/kernel_ops.js` (insert, the two hash-chain updates, the import insert, the delete) name the same columns as before. Page × file,
+  X of N by a script of the lead's: 20 of 21 (file, page) pairs have the engine before the file; the one without is the root `index.html` →
+  `viewer/vertex_weld.js`, known since B2 (that page never calls `weldDb`). `erp/write_capture.js` wraps the handle's `run` / `prepare`, which
+  the engine calls: W-POST-FOLD on the branch and on main, `§WITNESS_POST_FOLD pass=6 fail=0 inconclusive=0 verdict=PASS` both.
+  **⚠ The builder's mistake, repaired:** one `gen_code_dict.js --app modeller` without `CODE_FACTS_DICT` replaced the SHARED dictionary with a
+  Modeller-only one read from its worktree (`CF_Meta root=/tmp/wt-ootb-jasad-g2b-b3`, 182 modules). Rebuilt by the lead from the shared
+  checkout: `§CODE_DICT app=viewer+modeller+erp files=961 …`, `root=<the shared checkout>`. The trap is already in the resume block; a
+  builder's brief now says it in the "may NOT run" list, not only in Method.
+  **Not proved beyond W-DICT-SAVE (no browser was run):** the saves of `viewer_db_export.js`, `lod/lod_ui.js` and `storeRealGeometry`; the
+  worker by its import order, not by running it. 16 node witnesses fail on main and the same after (listed in the PR).
+  **Merged and proved at the end of the chain.** The PR's CI run read whole (three jobs, 0 steps failed; on the runner `§DICT_SAVE_W sites=91
+  … verdict=PASS`, `§RATCHET_GATE ratchets=9 … same=8 better=1 worse=0 … verdict=PASS`, `§CI_TIER_RESULT listed=45 green=45 red=0 …
+  verdict=PASS`). The Pages deploy ran for `727b424b`; fetched back: the live `modeller/modeller.html` tags `dict_save.js?v=aebb7e3f` before
+  `kernel_ops.js`, the live `modeller/kernel_ops.js` holds 5 engine calls and no hand-written `INSERT INTO kernel_ops`, the live worker
+  imports `'../common/dict_save.js', 'source_shape.js'`, `erp/version.json` says `"sha":"727b424b","pr":4289`. Re-run on main `4b6862718`:
+  the same `§DICT_SAVE_W … 91/91 … verdict=PASS`.
+  **THE REAL PAGE (new, W-DICT-SAVE-PAGE; bim-compiler `scripts/code_arch/dict_save_page_probe.js <bim-ootb root>`, headless, software GL,
+  one run):** the Modeller page of merged main commits two ops through `KernelOps.commitOp`, they are read back by plain SQL, a counter put
+  on `DictSave` itself sees 2 inserts and the seal's 2 updates, the chain verifies, a row changed behind the log is caught, and the
+  IFC-open worker, asked inside itself, holds the engine: `§DICT_SAVE_PAGE page_engine=Y rows_read_back=Y through_engine=Y chain_and_red=Y
+  worker_engine=Y page_errors=0 judged=5 failed=0 verdict=PASS`. Red, the same probe on the tree before B3 (`e0d1bc237`): `page_engine=N …
+  worker_engine=N … verdict=FAIL`. This closes "the worker was checked by its import order" for the worker's LOAD; `viewer_db_export.js`,
+  `lod/lod_ui.js` and `storeRealGeometry` are still proved by W-DICT-SAVE alone.
+  **NEXT in G2b, B3b (READY, small tool change first):** the freeze script reads a prepared statement whose values are given one by one
+  (`stmt.run(a, b)`); then the 27 sites, with the import timed before and after (Decided 5: slower by more than 3 % = not moved).
 - **B2b ✅ MERGED AND LIVE (bim-ootb #4280 → main `93551534f`; main's CI and the Pages deploy green on it; fetched back: the live
   `common/dict_save.js` is `(function(ROOT){…` (the deploy minifies it), the live Viewer page loads `dict_save.js?v=aebb7e3f`). The PR's CI run read whole: `fast-checks`, `live-json-editor`, `e2e-tests` green; on the runner
   `§DICT_SAVE_W … new_fixtures=3/3 gone=0 … frozen_same_as_commit=0/0(35 not in this clone) …`, `§RATCHET_GATE ratchets=8 … worse=0 verdict=PASS`,
@@ -1337,6 +1383,18 @@ field index and the late-binding rule assume our one shared object. Measure on o
 one download, MIT, built from the tree by a witnessed pack.
 
 ### STATUS — M (the builder appends here)
+- **M2 ✅ MERGED (2026-12-22, twenty-third session, by the lead; bim-ootb #4288, PR #4290 → main `4b6862718`): `scripts/tests/witness_sdk_fresh.js`, W-SDK-FRESH**
+  (local only: `npm ci` needs the network; about ten minutes). A shallow clone of the repository's own objects, `HOME` an empty folder for every
+  command: `§SDK_FRESH_W setup=Y help=Y dict=Y contract_same=Y ratchet_same=Y ratchets_not_compared=7 addon_packs=Y no_home_checkout=Y
+  red_before_setup=Y judged=8 failed=0 verdict=PASS`. Red, in the same run: before the set-up `dict` fails and names `espree` and every folder
+  it tried. **Against the spec:** the clone is made from the tree's own `.git` through the file transport (no network, no LFS download; the
+  spec allowed the network), and the ratchets are compared row by row where BOTH sides measured (22 of 22 the same); 7 read the machine
+  and are named with both reasons, not compared (3 need 90 days of git history, which a shallow clone has not; 4 read saved bake logs).
+  **Two faults of the witness's own, found by its first run and fixed:** it counted the combined `§CODE_DICT` line as a fourth app, and
+  its clone had no `origin/main` (it was taken from a feature branch), so the three cost ratchets stopped with "Not a valid object name".
+  **Reported, not judged (a stranger's real difference):** `§SDK_FRESH_DICT judged_by_sqlite fresh=3808 tree=3853 unknown fresh=494
+  tree=449`: 45 Viewer statements are judged here only because this machine holds reference databases (building files outside git) that a
+  fresh copy does not. F2's starter data does not cover them. **Its denominator, N1 (witnesses through `paths.js`), is not started.**
 - **M3 ✅ MERGED AND LIVE (2026-12-22; bim-ootb #4263, PR #4264 → main `de11d6222`).** The owner read the draft and answered: *"Approved, the README is
   excellent"*. `JASAD.md` at the top of bim-ootb is the ONE copy of that text (one word changed from the draft he read, said to him: "attached to
   this release" → "attached to each release"); `scripts/release_jasad_note.js <tag>` appends it to a release's notes once; `release-please.yml` and
@@ -1485,7 +1543,7 @@ set in a page or a module file=1) written=10 lines_removed=13` · `§BROKEN base
 read_sites=0 (app=0 tests=0) set_never_read=334->316 … verdict=CLEAN` · `§APP_SURFACE … fields=2097 … phantom=136` (unchanged).
 The 18: `city.js` 4 · `cpe_resource_panel.js` 5 · `road_standards.js` 2 · one each in `gi_still` `measure` `nlp` `sky_portal` `still_fault` `tools` `walk`.
 **Next cuts, in this order:** (a) the 25 functions nobody calls (a person reads each: some are console helpers; O5's mark first) · (b) the 127
-"named elsewhere": most are a same-named member of ANOTHER object, so the text rule is too wide; tie them by the parse · (c) the 94 a test reads:
+"named elsewhere": ~~most are a same-named member of ANOTHER object, so the text rule is too wide; tie them by the parse~~ **WITHDRAWN, measured: section O3b below** · (c) the 94 a test reads:
 the test is the reader, decide per test · (d) the 9 functions defined twice, each with its owning lane told first · (e) the 20 fenced: listed only.
 
 ### O4 ✅ — the button (the owner's "good button to push in VSC after a long holiday"; see STATUS)
@@ -1527,7 +1585,74 @@ app), printed as `§UNREAD … defined_twice=<n>`; event-handler names of DOM ob
 object) are not fields and are not counted. Baselines are measured on the PR's tree and written with `ratchet --write`; the gate is turned on
 later, with one notice to the live lanes. Guide: JASAD Developer Guide §5.6 (one sentence on the mark), Technical Guide §7 (the two ratchets).
 
+### O6 — BUILD SPEC (2026-12-22, twenty-third session; small, by the lead; ONE bim-ootb PR, dev-side only)
+
+**Measured first (bim-ootb main `e0d1bc237`, a fresh worktree).** `§CODEFACTS_ACTIVATE … checks_failed=5 verdict=FAIL` and W-CODEFACTS-SHIP
+`real_check=N … verdict=FAIL`. Read one by one (suspect the instrument first):
+- **One is the tool's fault.** The add-on's **2 · Check** (`lib/ship.js` `check`, step 2) runs `tests/audit_sw_precache.js`, which opens
+  `<app>/sw.js`; since J6-L3 (bim-ootb #4243) that file is written at deploy and is not in git, so on a fresh checkout the step ends
+  `§SHIP_AUDIT verdict=FAIL exit=1` (`ENOENT … viewer/sw.js`). CI writes the workers first (`node scripts/gen_manifest.js --sw`); the add-on did not.
+- **Four are the witness's own.** `(reg.actions).length === 1` and `reg.saves === 5` are fixed counts gone stale (the add-on registers 2 code-action
+  providers and more save listeners since letter I); the two "unstamped log" red controls look for `hostedTotal=7`, which also matches a REAL stamped
+  value `hostedTotal=725` from the 4D cache, and they assume no stamped log anywhere holds that tag.
+
+1. **Check writes the workers as CI does.** Step 2 of `check`: when an app's worker is generated (`apps()` already says `generated`) and the repo has
+   `scripts/gen_manifest.js`, run it with `--sw` first; it must print `§MANIFEST_SW_DONE … verdict=PASS`, else `§SHIP_SW verdict=FAIL` and
+   `stopped_at=sw`. On success one line, `§SHIP_SW verdict=PASS written=<n>`, then the audit as before. The written files are git-ignored. No new
+   knowledge in the tool: the generator and the audit are the repo's own.
+2. **The witness counts from the source, not from a number typed once.** Code-action providers and save listeners: the count the stub saw = the
+   count of `registerCodeActionsProvider(` / `onDidSaveTextDocument(` call sites in the add-on's `extension.js`, by a parse (a call site that did not
+   run is named). The bump quick fix is found by what it answers, not by position.
+3. **The red control owns its value.** The probe writes a value no real log can hold (a number made from the run's own time); the unstamped control
+   asserts that THIS value is in no lens and no hover. When another stamped log holds the tag the hover may show that log's value: then the line says
+   so (`other_stamped_log=Y`) and the "names a reason" half is INCONCLUSIVE-counted, not failed.
+Witness lines wanted: `§CODEFACTS_ACTIVATE … checks_failed=0 verdict=PASS` · `§SHIP_PANEL … real_check=Y … verdict=PASS` · red, by hand, both sides
+recorded: the old `ship.js` on the same tree gives `stopped_at=audit`.
+
+### O3b — "named elsewhere", MEASURED: the plan to tie them by the parse is WITHDRAWN (2026-12-22, twenty-third session; build spec, same PR as O6)
+
+**Measured (bim-ootb main `e0d1bc237`; every mention of each of the 127 fields read with the parser, a scratch script, not kept).** The note under
+O3 said "most are a same-named member of ANOTHER object, so the text rule is too wide; tie them by the parse". The data says otherwise:
+- **54** are named only in a test's baseline (`viewer/tests/baselines/split_surface_*.json`, the recorded surface a split must keep);
+- **about 40** only by a test the field index does not tie (a witness reads `A.x` inside a page, `F.x`, `AP.x`);
+- **8** only in a comment (5 in app code: `loadCityManual`, `cityClear`, `roomTitleBandSize`, `goBackStep`, `resetToStart`);
+- **the rest (about 25)** in app code, and of the ones read here EVERY "member of another object" was a REAL read of the shared object under another
+  name: `a.dayCounterLiveStart` (`viewer/cinema_path_editor.js:2935`, a local `a`), `A2.drawnServicesApply` (`viewer/maxq_start.js:2750`),
+  `A()._lastPickCenter` (`viewer/precision_cam.js:110`). **Tying by the parse would have cut live film code.** The text rule is the guard that works.
+**What this also shows (a limit of the field index, NOT fixed here; its own item, "O7" below):** `unread` and `broken` do not see a read made through
+a local name of the shared object that the index cannot tie (`a`, `A2`, a function that returns it). So `app_fields_set_never_read` 316 counts some
+fields that ARE read, and `code-facts broken` would not list those readers if the writer went.
+
+**Built instead: the comb says the true reason, by the parse.**
+1. A naming that sits wholly inside a COMMENT of a `.js` file (the parser's own comment ranges) is not a reader: such a field goes on to the cut checks.
+2. A field whose every other naming is in a test or a test's baseline is class **`named only by a test or a test's baseline`** (it joins cut (c):
+   decide per test). `fields.js` `isProd` is the one rule for what a test file is.
+3. `named elsewhere in this repo` is left for a naming in APP code or in a page / data file: the ones a person must read.
+No cut is written in this PR. W-BROKEN gains three planted fields (a comment only, a baseline only, a local name of the shared object in app code)
+and a red: the comment-only field under the old rule is kept.
+
+**O7 (new, READY, NOT small): the field index ties a local name of the shared object.** `scripts/lib/shared_object_binding.js`: a parameter or a
+local that only ever receives the shared object (`setup(A)` → `function setup(a)`, `var A2 = A`, a zero-argument function that returns it). Measure
+first: how many of the 316 never-read fields gain a reader, and how many `broken` rows appear for a planted lost writer in the film files. The
+fenced files are READ by the index, never edited.
+
 ### STATUS — O (the builder appends here)
+- **O6 + O3b ✅ MERGED (2026-12-22, twenty-third session, by the lead; bim-ootb #4288, PR #4290 → main `4b6862718`; +216 / −19 in 6 files, all dev-side; specs above; the PR's CI run read whole: three jobs, 0 steps failed; `§CI_LOCAL steps=29 ran=25 passed=25 failed=0 verdict=PASS` before the one push; the four witnesses re-run on main: W-BROKEN, W-CODEFACTS-ACTIVATE, W-CODEFACTS-SHIP PASS as below).**
+  *O6.* `lib/ship.js` `check` writes the workers with the repo's own writer before the audit. Before, on a fresh tree: `§SHIP_CHECK verdict=FAIL
+  stopped_at=audit` (`ENOENT … viewer/sw.js`), `§CODEFACTS_ACTIVATE … checks_failed=5 verdict=FAIL`, `§SHIP_PANEL … real_check=N … verdict=FAIL`.
+  After: `§SHIP_SW verdict=PASS apps=3 written=3 fails=0` · `§SHIP_AUDIT verdict=PASS §SW_AUDIT_SUMMARY 343 found, 0 missing` · `§SHIP_PANEL …
+  sw_written=Y sw_red=Y real_run=Y real_check=Y real_live=not_run verdict=PASS` (planted: a stand-in writer that says PASS, FAIL, nothing) ·
+  `§CODEFACTS_ACTIVATE definition=2 hover=4 commands=25 fresh=Y checks_failed=0 inconclusive=1 verdict=PASS-WITH-INCONCLUSIVE` (the one
+  INCONCLUSIVE: "the hover names a reason when no stamped log holds the tag" cannot be judged while a real stamped log, the 4D cache's, holds
+  it). **This was a stranger's first failure:** the JASAD Quick Start's step 6 tells a new developer to press Check and expect `verdict PASS`;
+  W-QUICKSTART never ran that step (`steps=15 run=12`).
+  *O3b.* The comb's reasons by the parse; W-BROKEN `comb_classes=11/11 … verdict=PASS`, and with the old `comb.js` `comb_classes=9/11
+  verdict=FAIL`. The real tree (main `e0d1bc237`, `--also` bim-compiler `origin/master`): `§COMB set_never_read=316 cut_fields=2 … (named only
+  by a test or a test's baseline=105 · read by a test=94 · named in another repo=42 · a function nobody calls=26 · fenced=20 · named elsewhere
+  in this repo=17 · the value comes from a call=5 · a write the index does not tie exactly=4 · set in a page or a module file=1)`. The 2 that
+  can be cut (`_mepSpecificTrade`, `_mepProxyDisc`) are in `viewer/streaming.js`, the Revit lane's file: NOT cut. The 17 are the list to read;
+  11 of them are film / CPE reads through a local name (O7). **No app file changed.** Guides: Technical Guide §7 (the two rows), Developer
+  Guide (Check).
 - **O5 + O1b ✅ MERGED (2026-12-22, twenty-second session, by the lead; bim-ootb #4279, PR #4282 → main `698ff4ac0`; +66 / −13 in 7 files, all
   dev-side; `§CI_LOCAL steps=29 ran=25 passed=25 failed=0 … verdict=PASS` over the new main, the PR's three CI jobs green, `§RATCHET_GATE … worse=0 verdict=PASS`).**
   `devtools/code-facts/fields.js` `markKept` reads the mark with the parser (a line comment on the line of a write); `comb.js` gives the class
@@ -1576,12 +1701,22 @@ tables and steps, every command, tag and number kept (the split witness now prov
 
 **The four things that matter (the first is fixed in the pages; the rest are OPEN):**
 1. **Fixed:** six pages still told a developer to raise `CACHE_VERSION` in `sw.js` by hand; since bim-ootb #4243 the worker is written at deploy.
-2. **OPEN, an app decision:** a self-hosted ZIP now has no service worker (same cause). The offline guide names the command that writes them;
-   whether the DIY installer should do it by itself is not decided.
-3. **OPEN, a code fix (Modeller lane):** the Modeller hover index does not build on main: `§DXF_HOVER_INDEX REFUSED a key at more than one
-   line: dxf2bim_import:stair` (`modeller/dxf2bim_import.js:789` and `:803`).
-4. **OPEN, the build hook:** pictures are missing on all 7 language sites: 6 English pages carry raw HTML paths that give a 404 under every
-   `/<lang>/` (137 paths; the course page has 121). Only `hooks/i18n_pages.py` can mend it.
+2. **HANDED TO THE RELEASE LANE (2026-12-22, twenty-third session):** a self-hosted ZIP now has no service worker (same cause). The offline guide
+   names the command that writes them. Advice given to the owner (not yet answered): cut the release ZIP after the same "Write the service
+   workers" step the deploy runs. One dated section in `prompts/OFFLINE_GITHUB_RELEASE_BUNDLE.md`; not this lane's to build.
+3. **✅ FIXED, MERGED AND LIVE (2026-12-22, twenty-third session; bim-ootb #4286, PR #4287 → main `5e1d45a68`; the live `modeller/dxf2bim_import.js` holds one `dxf2bim_import:stair` and one `dxf2bim_import:stair-mark`):** the Modeller hover index did not build on main: `§DXF_HOVER_INDEX
+   REFUSED a key at more than one line: dxf2bim_import:stair` (`modeller/dxf2bim_import.js:789` and `:803`). The NEWER site (`:789`, the stair at
+   an `@STAIR` mark, added 2026-12-14) now has its own key, `dxf2bim_import:stair-mark`; no witness or file read either key. `§DXF_HOVER_INDEX
+   keys=33 defaults=106` · `§DXF_TRACE_W VERDICT PASS bodies=512 keys=12 fail=0` (T1 identical=Y, T3 stamp_sites=33; on a marked shed set found
+   under `/tmp`, the usual one under `~/Videos` is gone: without `SHED_MARKED` the witness SKIPS, it judges nothing) · `§DEVS-CHECK
+   key=DEV2-index-and-server OK` · `§CI_LOCAL steps=29 ran=25 passed=25 failed=0 verdict=PASS`; the PR's three CI jobs green. The browser witness
+   W-DXF-HOVER was not run.
+4. **✅ FIXED (2026-12-22, twenty-third session; spec and result `prompts/DOCS_I18N.md` §6h):** pictures were missing on all 7 language sites: 6
+   English pages carry raw HTML paths that gave a 404 under every `/<lang>/`. Measured on the BUILT site: 967 of 7,282 paths (the checker's 137
+   per language, less the six translated front pages, plus two print files). `hooks/i18n_pages.py` rule 4 rewrites such a path to the same file
+   of the English site. W-DOCS-I18N gained claim I12: before `broken=967 on_pages=43`, after `broken=0` (`reach_a_built_file=7268
+   print_file_made_at_deploy=14`), planted `broken=1`; the two builds differ in 43 files, all under a language folder. **Found, not this
+   item's:** W-DOCS-I18N I11 fails before and after (`USER_GUIDE`'s translations: `en=110 tr=107 at line 86`).
 
 **Noted, not edited (each needs its owner or its lane; the full table is in the PR's body):** 4 published pages no page names
 (`AbuDhabiResearchOpenings.html`, `grislab_proof_run.html`, `tm_competitive_brief.html`, `NinjaExcelReport_UserManual_designer_section.md`) ·

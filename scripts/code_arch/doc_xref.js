@@ -22,7 +22,7 @@
 //   links, raw href / src (outside <script>), and our own absolute https links to this site. A link is resolved as mkdocs does (a source file beside the page),
 //   else as the browser does from the address the page is served at. A target that is excluded from the build is broken: the file is there, the page is not.
 //   A language copy is served at /<lang>/, where no picture is copied: a raw picture path that is right on the English page is a 404 there. In a translated page it is
-//   broken; in the English page shown in its place it is counted apart (§DOC_SITE_LANG), because only the build can mend it.
+//   broken; in the English page shown in its place it is counted apart (§DOC_SITE_LANG): the build mends it (hooks/i18n_pages.py rule 4, prompts/DOCS_I18N.md §6h).
 //   Red control: a dead link, a dead #anchor, a dead picture, a link into an excluded folder, planted in temp copies. INCONCLUSIVE: no page or no link judged.
 // RUN: node scripts/code_arch/doc_xref.js --site | tee logs/doc_site.log
 // RUN: node scripts/code_arch/doc_xref.js --ootb <bim-ootb checkout> [--docs <dir>] | tee logs/doc_xref.log       exit 0 PASS · 1 FAIL · 2 INCONCLUSIVE
@@ -161,7 +161,7 @@ function site() {
   const inbound = f => names.some(g => g !== f && english(g) !== english(f) && texts[g].includes(path.posix.basename(f).replace(/\.(md|html)$/, '')));
   orphan.forEach(f => say('  ORPHAN ' + f + (OFF.includes(f) ? '  (on purpose: not_in_nav)' : '') + (inbound(f) ? '  (another page names it)' : '  (NO page names it)')));
   const langRaw = [...R.lang.values()].reduce((a, b) => a + b, 0);
-  R.lang.forEach((n, f) => say('  LANG ' + f + ': ' + n + ' raw picture or file path(s), a 404 in the copy under each /<lang>/'));
+  R.lang.forEach((n, f) => say('  LANG ' + f + ': ' + n + ' raw picture or file path(s), rewritten in the copy under each /<lang>/'));
   say('  not judged: ' + R.external + ' http(s) links to other sites; links to our own site by full address, judged: ' + R.own);
   const PLANT = [['a dead link', 'index.md', 'See [x](NoSuchPage.md).', 'nothing at'], ['a dead anchor', 'index.md', 'See [x](DeveloperGuide.md#no-such-heading).', 'no heading or id'],
     ['a dead picture', 'DeveloperGuide.md', '<img src="../figs/none.png">', 'nothing at'], ['a link into an excluded folder', 'index.md', 'See [x](archive/DEVELOPER_GUIDE.md).', 'excluded from the site']];
@@ -171,7 +171,7 @@ function site() {
     const seen = look(Object.assign({}, texts, { [f]: text }), [f]).rows.some(x => x.at === at && x.why.includes(why)); if (seen) caught++; say('  red: ' + what + ' planted at ' + at + ': ' + (seen ? 'reported' : 'MISSED'));
   } } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   say('§DOC_SITE_RED planted=' + PLANT.length + ' caught=' + caught);
-  say('§DOC_SITE_LANG languages=' + LANGS.length + ' english_pages_with_raw_paths=' + R.lang.size + ' raw_paths=' + langRaw + ' (each a 404 under every /<lang>/ that shows the English page)');
+  say('§DOC_SITE_LANG languages=' + LANGS.length + ' english_pages_with_raw_paths=' + R.lang.size + ' raw_paths=' + langRaw + ' (mended at build by hooks/i18n_pages.py rule 4; the built site is judged by W-DOCS-I18N I12)');
   const verdict = R.rows.length || caught !== PLANT.length ? 'FAIL' : !pagesOf || !R.links ? 'INCONCLUSIVE' : 'PASS';
   say(`§DOC_SITE_W pages=${pagesOf} in_nav=${pagesOf - orphan.length} orphan=${orphan.length} orphan_on_purpose=${orphan.filter(f => OFF.includes(f)).length} links=${R.links} links_ok=${R.links_ok} images=${R.images} images_ok=${R.images_ok} broken=${R.rows.length} verdict=${verdict}`);
   process.exit(verdict === 'PASS' ? 0 : verdict === 'FAIL' ? 1 : 2);
