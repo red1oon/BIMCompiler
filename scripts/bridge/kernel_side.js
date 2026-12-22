@@ -67,6 +67,49 @@ async function open({ ootb, session, today, log }) {
     if (log) log(`§M3_KERNEL_ADOPT table=${table} where="${where}" rows=${n} of legacy ${legacyRows.length}${needUU ? ' no_uu=' + noUU : ''}`);
     return n;
   }
-  return { k, ML, q, ootb, commit, make, act, push, adopt, S, sha: (() => { try { return require('child_process').execFileSync('git', ['-C', ootb, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(); } catch (e) { return '?'; } })() };
+  // §G6-j: the pilot's state of ONE product at one locator, so both sides start equal (§G6-SPEC State) — its m_cost rows, the cost rows the twin's cost engine reads at `today`
+  // (§G6-c: model_cost.js historyByDate :140-149, cdSave :356-361, processProduct :552-568 — one WS read each, never the product's whole history) and its on-hand storage with its identity (§G6-d)
+  async function adoptProduct({ query, cfg, product, client, locator }) {
+    const P = `M_Product_ID=${Number(product)} AND AD_Client_ID=${Number(client)}`, Pk = `m_product_id=${Number(product)} AND ad_client_id=${Number(client)}`;
+    adopt('m_cost', Pk, await query(cfg, 'QueryMCost', P));
+    const t0 = Date.now(), GRP = 'PARTITION BY h.AD_Org_ID, h.M_CostType_ID, COALESCE(h.M_CostElement_ID,0), h.M_AttributeSetInstance_ID, cd.C_AcctSchema_ID';
+    const pick = process.env.M3_ADOPT_BREAK === 'oldest' ? 'h.M_CostHistory_ID ASC' : 'h.M_CostHistory_ID DESC';   // falsifier: the group's OLDEST row instead of the newest
+    const H = `SELECT x.id FROM (SELECT h.M_CostHistory_ID AS id, ROW_NUMBER() OVER (${GRP} ORDER BY CASE WHEN h.DateAcct < TO_DATE('${today}','YYYY-MM-DD')+1 THEN 0 ELSE 1 END, ${pick}) AS rn,`
+      + ` RANK() OVER (${GRP} ORDER BY TRUNC(h.DateAcct)) AS rk FROM M_CostHistory h JOIN M_CostDetail cd ON cd.M_CostDetail_ID=h.M_CostDetail_ID`
+      + ` WHERE h.M_Product_ID=${Number(product)} AND h.AD_Client_ID=${Number(client)} AND cd.Processed='Y') x WHERE x.rn=1 OR x.rk=1`;
+    const hist = await query(cfg, 'QueryMCostHistory', `M_CostHistory_ID IN (${H})`);
+    const HD = `SELECT M_CostDetail_ID FROM M_CostHistory WHERE M_CostHistory_ID IN (${H})`;
+    const det = await query(cfg, 'QueryMCostDetail', `${P} AND (M_CostDetail_ID IN (${HD}) OR M_CostDetail_ID IN (SELECT Ref_CostDetail_ID FROM M_CostDetail WHERE M_CostDetail_ID IN (${HD}))`
+      + ` OR Processed='N' OR M_CostDetail_ID=(SELECT MAX(M_CostDetail_ID) FROM M_CostDetail WHERE ${P} AND Processed='Y' AND DateAcct=(SELECT MAX(DateAcct) FROM M_CostDetail WHERE ${P} AND Processed='Y')))`);
+    k.db.run(`DELETE FROM m_costhistory WHERE m_costdetail_id IN (SELECT m_costdetail_id FROM m_costdetail WHERE ${Pk})`);
+    adopt('m_costdetail', Pk, det);
+    adopt('m_costhistory', Pk, hist);
+    const groups = new Set(hist.map(h => [h.AD_Org_ID, h.M_CostType_ID, h.M_CostElement_ID, h.M_AttributeSetInstance_ID].join('/'))).size;
+    if (log) log(`§M3_KERNEL_ADOPT_BOUND product=${product} groups=${groups} hist=${hist.length} details=${det.length} ms=${Date.now() - t0}${pick.endsWith('ASC') ? ' BREAK=oldest' : ''}`);
+    // QueryStorage reads the VIEW M_Storage (on-hand UNION reservation rows; key = m_storageonhand_uu AS m_storage_uu) — on-hand rows only, identity mapped back
+    adopt('m_storageonhand', `m_product_id=${Number(product)} AND m_locator_id=${Number(locator)}`, await query(cfg, 'QueryStorage',
+      `M_Product_ID=${Number(product)} AND M_Locator_ID=${Number(locator)} AND M_Storage_UU IN (SELECT M_StorageOnHand_UU FROM M_StorageOnHand WHERE M_Product_ID=${Number(product)} AND M_Locator_ID=${Number(locator)})`), { rename: { M_Storage_UU: 'm_storageonhand_uu' } });
+  }
+  // §G6-f: a partner's denormalised balance starts where its OWN documents say (the twin's MBPartner.setTotalOpenBalance, model_trade.js) — legacy's already does; no legacy value copied
+  const bpOf = bp => { const b = q('SELECT totalopenbalance o, so_creditused c FROM c_bpartner WHERE c_bpartner_id=?', [bp])[0] || {}; return { open: b.o || 0, credit: b.c || 0 }; };
+  function syncBP(bp) {
+    const b0 = bpOf(bp), T = require(path.join(ERP, 'model_trade.js'));
+    const r = commit(trx => { T.setTotalOpenBalance(trx, bp); return { ok: true }; }, 'bp sync ' + bp), b1 = bpOf(bp);
+    if (log) log(`§M3_KERNEL_BP_SYNC bp=${bp} stored=${b0.open}/${b0.credit} recomputed=${b1.open}/${b1.credit} ok=${!!r.ok}`);
+  }
+  // the books of one document as the legacy readers print them (witness_m3_gap.js legacyFactsOf): per account sums, else 'none' (posted, no lines) / 'NO_FACT_ACCT_ROWS'; Posted=E = refused
+  const HDR = { 259: ['c_order', 'c_order_id'], 318: ['c_invoice', 'c_invoice_id'], 319: ['m_inout', 'm_inout_id'], 335: ['c_payment', 'c_payment_id'], 472: ['m_matchinv', 'm_matchinv_id'], 473: ['m_matchpo', 'm_matchpo_id'], 735: ['c_allocationhdr', 'c_allocationhdr_id'] };
+  function readers({ fmtPostings, cents, SCHEMA, SCHEMA2 }) {
+    const posted = (t, id) => { const h = HDR[t] ? q(`SELECT posted FROM ${HDR[t][0]} WHERE ${HDR[t][1]}=?`, [id])[0] : null; return h && h.posted; };
+    const facts = (t, id, sc) => {
+      const fa = q('SELECT account_id, amtacctdr, amtacctcr FROM fact_acct WHERE ad_table_id=? AND record_id=? AND c_acctschema_id=?', [t, id, sc]);
+      const by = {}; for (const f of fa) { const a = f.account_id; by[a] = by[a] || { account_id: a, amtacctdr: 0, amtacctcr: 0 }; by[a].amtacctdr += Number(f.amtacctdr); by[a].amtacctcr += Number(f.amtacctcr); }
+      if (fa.length) return fmtPostings(Object.values(by));
+      return posted(t, id) === 'Y' ? 'none' : 'NO_FACT_ACCT_ROWS'; };
+    const books = (t, id) => posted(t, id) === 'E' ? ['REFUSED:Posted=E', 'REFUSED:Posted=E'] : [facts(t, id, SCHEMA), facts(t, id, SCHEMA2)];
+    const tax = (t, key, id) => q(`SELECT c_tax_id, taxbaseamt, taxamt FROM ${t} WHERE ${key}=?`, [id]).map(x => `${x.c_tax_id}:${cents(x.taxbaseamt)}:${cents(x.taxamt)}`).sort().join('|') || 'none';
+    return { facts, books, tax };
+  }
+  return { k, ML, q, ootb, commit, make, act, push, adopt, adoptProduct, syncBP, bpOf, readers, S, sha: (() => { try { return require('child_process').execFileSync('git', ['-C', ootb, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(); } catch (e) { return '?'; } })() };
 }
 module.exports = { open };

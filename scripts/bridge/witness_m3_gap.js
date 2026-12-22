@@ -957,6 +957,8 @@ const quirks = [
 (async () => {
   let fails = 0, incon = 0;
   const forkArms = [];   // §G6-SPEC: arms whose SQLite side is still the scripts/ fork (printed in the verdict)
+  // §G6-j M3 time watch: where the witness's wall time goes, per arm (the press allows 600 s per witness; a timeout blocks every ERP press, §G6-h)
+  const T0 = Date.now(); let tPrev = T0; const tick = n => { const now = Date.now(); log(`§M3_TIME arm=${n} s=${((now - tPrev) / 1000).toFixed(1)} total=${((now - T0) / 1000).toFixed(1)}`); tPrev = now; };
   const out = (tag, ok, msg) => { log(`${tag} ${ok === 'INCONCLUSIVE' ? 'INCONCLUSIVE' : ok ? 'PASS' : 'FAIL'} ${msg}`); if (ok === 'INCONCLUSIVE') incon++; else if (!ok) fails++; };
   let o2cNeg = null;   // §64 cycle negative control rows
 
@@ -991,26 +993,32 @@ const quirks = [
   if (process.env.M3_ONLY === 'S5') corpus.push(sc('S5-pos-sale-stray-acct-schema', { doctype: POSDT, lines: [{ product: 123, qty: 1 }] }));
   if (process.env.M3_ONLY) { const keep = corpus.filter(c => c.id.startsWith(process.env.M3_ONLY)); corpus.length = 0; corpus.push(...keep); }
   for (const c of corpus) META[c.id] = { table: descFor(c.facts).header.table, doctype: c.facts.doctype };
+  tick('setup');
   const rows = await R.run(corpus, spec, quirks, { log });
   const only = process.env.M3_ONLY, keepOnly = list => only ? list.filter(x => x.id.startsWith(only)) : list;
   const onlyExit = extra => { for (const r of rows.concat(extra || [])) { metaLine(r); } for (const r of rows.concat(extra || [])) log(`§SCN_DETAIL ${r.id} legacy=${JSON.stringify({ ...r.legacy, _order: undefined })} sqlite=${JSON.stringify(r.sqlite)}`); log('§M3_VERDICT ONLY ' + only); process.exit(0); };
+  tick('S-corpus');
   // S12 void (spec §33): product 136 (costed, reversal is cost-neutral), BP 112
   const vrows = await R.run(keepOnly([{ id: 'S12-void-pos-sale', facts: { doctype: POSDT, action: 'VO', lines: [{ product: 137, qty: 1 }] }, legacy: legacyVoid, local: localVoid(0) },
     { id: 'S12b-void-taxed-pos-sale', facts: { doctype: POSDT, action: 'VO', org: 12, wh: 104, deliveryVia: 'D', lines: [{ product: 137, qty: 1 }] }, legacy: legacyVoid, local: localVoid(0) }]), voidSpec, quirks, { log });
   rows.push(...vrows);
+  tick('S12-void');
   // MODEL Inventory Move (spec §56)
   const mrows = await R.run(keepOnly([{ id: 'MV1-move-inter-org', facts: { id: 'MV1', lines: [{ product: 137, qty: 1, from: 101, to: 102 }] }, legacy: legacyMove, local: localMove(0) },
     { id: 'MV-REJ-unknown-product', facts: { id: 'MVR', lines: [{ product: 999999, qty: 1, from: 101, to: 102 }] }, legacy: legacyMove, local: localMove(0) }]), moveSpec, quirks, { log });
   rows.push(...mrows);
+  tick('MOVE');
   // MODEL AR Receipt (spec §57)
   const prows = await R.run(keepOnly([{ id: 'PAY1-receipt-settles-invoice', facts: { id: 'PAY1', lines: [{ product: 137, qty: 1 }] }, legacy: legacyPay, local: localPay(0) },
     { id: 'PAY-REJ-unknown-invoice', facts: { id: 'PAYR', invoice: 999999999, amt: 1 }, legacy: legacyPay, local: localPay(0) }]), paySpec, quirks, { log });
   rows.push(...prows);
+  tick('PAY');
   // MODEL AR Invoice direct (spec §58)
   const irows = await R.run(keepOnly([{ id: 'INV1-ar-invoice-taxed-direct', facts: { id: 'INV1', org: 12, wh: 104, lines: [{ product: 137, qty: 2 }] }, legacy: legacyInvoice, local: localInvoice(0) },
     { id: 'INV2-ar-invoice-product-not-on-pricelist', facts: { id: 'INV2', org: 12, wh: 104, lines: [{ product: 122, qty: 1 }] }, legacy: legacyInvoice, local: localInvoice(0) },
     { id: 'INV-REJ-unknown-product', facts: { id: 'INVR', org: 12, wh: 104, lines: [{ product: 999999, qty: 1 }] }, legacy: legacyInvoice, local: localInvoice(0) }]), invSpec, quirks, { log });
   rows.push(...irows);
+  tick('INV');
   // MODEL Physical Inventory (spec §59): QtyBook = legacy on-hand at locator 101 now; the same book/count facts go to both sides
   const book137 = await locStock(137, 101);
   log(`§PI_FACTS product=137 locator=101 qtybook=${book137}`);
@@ -1018,11 +1026,14 @@ const quirks = [
     { id: 'PI2-physical-inventory-loss', facts: { id: 'PI2', lines: [{ product: 137, loc: 101, book: book137 + 2, count: book137 + 1 }] }, legacy: legacyInventory, local: localInventory(0) },
     { id: 'PI-REJ-unknown-product', facts: { id: 'PIR', lines: [{ product: 999999, loc: 101, book: 0, count: 1 }] }, legacy: legacyInventory, local: localInventory(0) }]), piSpec, quirks, { log });
   rows.push(...pirows);
+  tick('PI');
+  // §G6-j: ONE kernel instance for every arm that runs on the shipped engine (as one pilot DB serves every arm on legacy)
+  let _kernel = null; const kernelOnce = async () => _kernel || (_kernel = await require('./kernel_side').open({ ootb: OOTB, today: TODAY, log }));
   // FULL CYCLE Order-to-Cash (spec §64): six chained steps, legacy first, compared after EVERY step (each step its own key set)
   if (!only || 'O2C'.startsWith(only.slice(0, 3)) && only.startsWith('O2C')) {
     // §G6-SPEC slice 1: the O2C arm's SQLite side = the SHIPPED kernel (BRIDGE_OOTB) by default; M3_O2C_ENGINE=fork = the old scripts/ side. The opt-in guard (#1862) is lifted by §G6-c:
     //   the cost adoption is bounded to the rows the cost engine reads (510 ms, was > 10 min), the arm runs in < 4 min and all six steps MATCH (prompts/SQLiteIDEMPIERE.md §G6-c..f).
-    const kernel = process.env.M3_O2C_ENGINE === 'fork' ? null : await require('./kernel_side').open({ ootb: OOTB, today: TODAY, log });
+    const kernel = process.env.M3_O2C_ENGINE === 'fork' ? null : await kernelOnce();
     log(`§M3_ENGINE arm=O2C side=${kernel ? 'kernel ootb=' + kernel.sha : 'FORK (scripts/doc_poster.js + erp_engine.js)'}`); if (!kernel) forkArms.push('O2C');
     const O2C = require('./cycle_o2c')({ cfg, query, call: call_, createLink, gb, E, POS, DP, SCHEMA, SCHEMA2, TODAY, cents, lc, fmtPostings, legacyFactsOf, legacyCostQty, localCostQty, locStock, applyCostQty,
       pos, priceOfAt, taxOfFor, taxById, taxChildren, TAX_INCLUDED, dtOf, creditOf, periodCheck, acctSetupOf, PL_CURRENCY, log, kernel });
@@ -1033,6 +1044,7 @@ const quirks = [
     const nr = []; for (const [i, st] of ['SO', 'SHIP', 'INV'].entries()) nr.push(...await R.run([{ ...NEG.scenario(st, i), id: 'NEG-o2c-' + st }], { keys: NEG.KEYS[st], notCompared: {} }, quirks, { log }));
     o2cNeg = nr;
   }
+  tick('O2C');
   // F9 BACK-DATE COSTING (spec §78): CLEAN product 141 (Weeder, costed 30, no harness history). Receipt TODAY, then sales dated BEFORE it. Run alone: M3_ONLY=F9
   if (!only || only.startsWith('F9')) {
     const F9P = 141, ctxF = { cfg, query, createLink, gb, seed, E, DP, SCHEMA, SCHEMA2, TODAY, cents, lc, fmtPostings, legacyFactsOf, locStock, taxRows, taxById, taxChildren, log, product: F9P, qty: 2, price: 8, idBase: 94000 };
@@ -1062,10 +1074,14 @@ const quirks = [
     out('§F9_NEGATIVE_CONTROL', fneg[0].verdict === 'SQLITE-GAP' && ['postings_shipment', 'cost_state'].every(k => fneg[0].gaps.some(g => g.key === k)), `+0.01 on the SQLite history price ⇒ ${fneg[0].verdict} gaps=${fneg[0].gaps.map(g => g.key).join(',')}`);
     log(`§F9_STATE legacy_cost=${await costStateL()}`);
   }
+  tick('F9');
   // FULL CYCLE Purchase-to-Pay (spec §65)
   let p2pNeg = null;
   if (!only || only.startsWith('P2P')) {
-    const ctxP = { cfg, query, createLink, gb, seed, E, DP, SCHEMA, SCHEMA2, TODAY, cents, lc, fmtPostings, legacyFactsOf, locStock, taxRows, taxById, taxChildren, log };
+    // §G6-j slice 2: the P2P arm's SQLite side = the SHIPPED kernel by default; M3_P2P_ENGINE=fork = the old scripts/ side
+    const kernelP = process.env.M3_P2P_ENGINE === 'fork' ? null : await kernelOnce();
+    log(`§M3_ENGINE arm=P2P side=${kernelP ? 'kernel ootb=' + kernelP.sha : 'FORK (scripts/doc_poster.js + erp_engine.js)'}`); if (!kernelP) forkArms.push('P2P');
+    const ctxP = { cfg, query, createLink, gb, seed, E, DP, SCHEMA, SCHEMA2, TODAY, cents, lc, fmtPostings, legacyFactsOf, locStock, taxRows, taxById, taxChildren, log, kernel: kernelP };
     const P2P = require('./cycle_p2p')(ctxP);
     for (const [i, st] of P2P.STEPS.entries()) rows.push(...await R.run([P2P.scenario(st, i)], { keys: P2P.KEYS[st], notCompared: {} }, quirks, { log }));
     if (!only || only === 'P2P-NEG') { const NEG = require('./cycle_p2p')({ ...ctxP, log: () => {}, mut: 1, idBase: 95000 });
@@ -1075,11 +1091,13 @@ const quirks = [
     `+1¢ on the SQLite AP invoice price ⇒ PO=${p2pNeg[0].verdict} RCPT=${p2pNeg[1].verdict} INV=${p2pNeg[2].verdict} gaps=${p2pNeg[2].gaps.map(g => g.key).join(',')}`);
   if (o2cNeg) out('§M3_O2C_NEGATIVE_CONTROL', o2cNeg[0].verdict === 'MATCH' && o2cNeg[1].verdict === 'MATCH' && o2cNeg[2].verdict === 'SQLITE-GAP' && ['inv_lines', 'grand_total', 'books', 'bp_delta'].every(k => o2cNeg[2].gaps.some(g => g.key === k)),
     `+1¢ on the SQLite invoice price ⇒ SO=${o2cNeg[0].verdict} SHIP=${o2cNeg[1].verdict} INV=${o2cNeg[2].verdict} gaps=${o2cNeg[2].gaps.map(g => g.key).join(',')}`);
+  tick('P2P');
   // MODEL Purchase Requisition (spec §66)
   rows.push(...await R.run(keepOnly([{ id: 'REQ1-purchase-requisition', facts: { id: 'REQ1', lines: [{ product: 139, qty: 3 }] }, legacy: legacyReq, local: localReq(0) },
     { id: 'REQ-REJ-no-requester', facts: { id: 'REQR', noUser: true, lines: [{ product: 139, qty: 3 }] }, legacy: legacyReq, local: localReq(0) }]), reqSpec, quirks, { log }));
   if (!only) { const rneg = await R.run([{ id: 'NEG-req-control', facts: { id: 'REQN', lines: [{ product: 139, qty: 3 }] }, legacy: legacyReq, local: localReq(1) }], reqSpec, quirks, { log });
     out('§M3_REQ_NEGATIVE_CONTROL', rneg[0].verdict === 'SQLITE-GAP' && ['lines', 'total_cents'].every(k => rneg[0].gaps.some(g => g.key === k)), `+1¢ on the SQLite requisition price ⇒ verdict=${rneg[0].verdict} gaps=${rneg[0].gaps.map(g => g.key).join(',')}`); }
+  tick('REQ');
   // MODEL Cash Journal (spec §66)
   rows.push(...await R.run(keepOnly([{ id: 'CASH1-cash-journal-settles-invoice', facts: { id: 'CASH1', lines: [{ product: 137, qty: 1 }] }, legacy: legacyCash, local: localCash(0) },
     { id: 'CASH1c-cash-journal-composite-control', facts: { id: 'CASH1c', composite: true, lines: [{ product: 137, qty: 1 }] }, legacy: legacyCash, local: localCash(0) },
@@ -1092,22 +1110,26 @@ const quirks = [
     const cmode = await R.run([{ id: 'NEG-cash-mode-control', facts: { id: 'CASHM', composite: true, lines: [{ product: 137, qty: 1 }] }, legacy: legacyCash, local: localCash(0, 'Q') }], cashSpec, quirks, { log });
     out('§M3_CASH_MODE_CONTROL', mode === 'I' && cmode[0].verdict === 'SQLITE-GAP' && ['books_alloc', 'books_alloc_euro'].every(k => cmode[0].gaps.some(g => g.key === k)) && cmode[0].gaps.length === 2,
       `synced CLIENT_ACCOUNTING=${mode}; SQLite read as Q on the CASH1 shape ⇒ verdict=${cmode[0].verdict} gaps=${cmode[0].gaps.map(g => g.key).join(',')} (must be exactly the 2 allocation-book keys)`); }
+  tick('CASH');
   // MODEL GL Journal (spec §69)
   rows.push(...await R.run(keepOnly([{ id: 'GLJ1-gl-journal-balanced', facts: { id: 'GLJ1', lines: [{ account: 474, dr: 100, cr: 0 }, { account: 484, dr: 0, cr: 100 }] }, legacy: legacyGLJ, local: localGLJ(0) },
     { id: 'GLJ-UNBAL-suspense-balanced', facts: { id: 'GLJU', lines: [{ account: 474, dr: 100, cr: 0 }, { account: 484, dr: 0, cr: 90 }] }, legacy: legacyGLJ, local: localGLJ(0) },
     { id: 'GLJ-REJ-doc-controlled-account', facts: { id: 'GLJR', lines: [{ account: 508, dr: 100, cr: 0 }, { account: 484, dr: 0, cr: 100 }] }, legacy: legacyGLJ, local: localGLJ(0) }]), gljSpec, quirks, { log }));
   if (!only) { const gneg = await R.run([{ id: 'NEG-glj-control', facts: { id: 'GLJN', lines: [{ account: 474, dr: 100, cr: 0 }, { account: 484, dr: 0, cr: 100 }] }, legacy: legacyGLJ, local: localGLJ(1) }], gljSpec, quirks, { log });
     out('§M3_GLJ_NEGATIVE_CONTROL', gneg[0].verdict === 'SQLITE-GAP' && ['total_dr', 'lines', 'postings'].every(k => gneg[0].gaps.some(g => g.key === k)), `+1¢ on the SQLite journal line ⇒ verdict=${gneg[0].verdict} gaps=${gneg[0].gaps.map(g => g.key).join(',')}`); }
+  tick('GLJ');
   // MODEL Bank Statement (spec §70)
   rows.push(...await R.run(keepOnly([{ id: 'BS1-bank-statement-matches-receipt', facts: { id: 'BS1', amt: 7.77 }, legacy: legacyBS, local: localBS(0) },
     { id: 'BS-REJ-payment-already-reconciled', facts: { id: 'BSR', amt: 7.77, reusePayment: true }, legacy: legacyBS, local: localBS(0) }]), bsSpec, quirks, { log }));
   if (!only) { const bneg = await R.run([{ id: 'NEG-bs-control', facts: { id: 'BSN', amt: 7.77 }, legacy: legacyBS, local: localBS(1) }], bsSpec, quirks, { log });
     out('§M3_BS_NEGATIVE_CONTROL', bneg[0].verdict === 'SQLITE-GAP' && ['statement_diff', 'ending', 'postings'].every(k => bneg[0].gaps.some(g => g.key === k)), `+1¢ on the SQLite statement line ⇒ verdict=${bneg[0].verdict} gaps=${bneg[0].gaps.map(g => g.key).join(',')}`); }
+  tick('BS');
   // MODEL Project Issue (spec §71) — product 139 (replenished every run by the P2P receipt): issuing 137 drained the costed qty the O2C/S12 suites ship (§76)
   rows.push(...await R.run(keepOnly([{ id: 'PJI1-project-issue-stocked-item', facts: { id: 'PJI1', project: 100, product: 139, loc: 101, qty: 1 }, legacy: legacyPJI, local: localPJI(0) },
     { id: 'PJI-REJ-no-product', facts: { id: 'PJIR', project: 100, product: 139, loc: 101, qty: 1, noProduct: true }, legacy: legacyPJI, local: localPJI(0) }]), pjiSpec, quirks, { log }));
   if (!only) { const jneg = await R.run([{ id: 'NEG-pji-control', facts: { id: 'PJIN', project: 100, product: 139, loc: 101, qty: 1 }, legacy: legacyPJI, local: localPJI(1) }], pjiSpec, quirks, { log });
     out('§M3_PJI_NEGATIVE_CONTROL', jneg[0].verdict === 'SQLITE-GAP' && ['stock_delta', 'cost_qty_delta', 'postings'].every(k => jneg[0].gaps.some(g => g.key === k)), `+1 qty on the SQLite issue ⇒ verdict=${jneg[0].verdict} gaps=${jneg[0].gaps.map(g => g.key).join(',')}`); }
+  tick('PJI');
   // MODEL Distribution Order (spec §72)
   rows.push(...await R.run(keepOnly([{ id: 'DDO1-distribution-order-to-transit', facts: { id: 'DDO1', lines: [{ product: 137, qty: 2, from: 101, to: 50000 }] }, legacy: legacyDDO, local: localDDO(0) },
     { id: 'DDO-REJ-date-without-period', facts: { id: 'DDOR', date: '2000-06-01', lines: [{ product: 137, qty: 2, from: 101, to: 50000 }] }, legacy: legacyDDO, local: localDDO(0) }]), ddoSpec, quirks, { log }));
@@ -1118,6 +1140,7 @@ const quirks = [
   for (const r of rows) metaLine(r);
   for (const r of rows) log(`§SCN_DETAIL ${r.id} legacy=${JSON.stringify({ ...r.legacy, _order: undefined })} sqlite=${JSON.stringify(r.sqlite)}`);
 
+  tick('DDO');
   // ---- HARNESS checks
   out('§M3_NO_ERROR', rows.every(r => r.legacy.outcome !== 'ERROR' && r.sqlite.outcome !== 'ERROR'), `errors=${rows.filter(r => r.legacy.outcome === 'ERROR' || r.sqlite.outcome === 'ERROR').map(r => r.id + ':' + (r.legacy.error || r.sqlite.error)).join(',') || 'none'}`);
   const judged = rows.filter(r => r.legacy.outcome === 'COMPLETED').length;
@@ -1208,6 +1231,7 @@ const quirks = [
   if (incKeys.length) incon++;
   log(`§M3_INCONCLUSIVE_KEYS ${incKeys.join(',') || 'none'}`);
   log(`§M3_FINDINGS sqlite_gaps=${gaps.length} (${[...new Set(rows.filter(r => r.verdict === 'SQLITE-GAP').map(r => r.id))].join(',') || 'none'}) — these are the parallel-run product, not harness failures`);
-  log(`§M3_VERDICT HARNESS-${fails ? 'FAIL' : incon ? 'PASS-with-INCONCLUSIVE' : 'PASS'} fails=${fails} inconclusive=${incon} findings=${gaps.length} inconclusive_keys=${incKeys.length} kernel_arms=${['O2C'].filter(a => !forkArms.includes(a)).join(',') || 'none'} fork_arms=${forkArms.concat(['P2P', 'S-corpus', 'single-doc arms']).join(',')}`);
+  tick('harness-checks');
+  log(`§M3_VERDICT HARNESS-${fails ? 'FAIL' : incon ? 'PASS-with-INCONCLUSIVE' : 'PASS'} fails=${fails} inconclusive=${incon} findings=${gaps.length} inconclusive_keys=${incKeys.length} kernel_arms=${['O2C', 'P2P'].filter(a => !forkArms.includes(a)).join(',') || 'none'} fork_arms=${forkArms.concat(['F9', 'S-corpus', 'single-doc arms']).join(',')}`);
   process.exit(fails ? 1 : 0);
 })().catch(e => { log('§M3_VERDICT HARNESS-FAIL exception ' + e.stack); process.exit(2); });
