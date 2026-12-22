@@ -33,6 +33,10 @@ const REWORDED = [
   // 2026-12-22: the 506 run-output copies under build/scriptor/*/_kw_old/ were deleted (roadmap letter N, N5): three guide lines say so
   ['**⚠ Copies.** This repo still holds old copies of many bim-ootb files (under `build/scriptor/*/_kw_old/`, `deploy/live/`,', '**⚠ Copies.** This repo still holds old copies of many bim-ootb files (under `deploy/live/`, `deploy/sandbox/`, `deploy/dev/`).', 'the _kw_old copies are gone'],
   ['`deploy/sandbox/`, `deploy/dev/`). 329 of them differ from the real file. **bim-ootb is the source.** The committed', 'has not been recounted since (329 differed on 2026-11-13', 'the count is no longer current'],
+  // 2026-12-22, W-DOC-XREF review: two lines that pointed at a place by words now name its section
+  ['a terminal command (the end of this part, "The same facts in a terminal")', 'and a terminal command ([§3.4]', 'the text has its own section now'],
+  ['lists its verbs: `where <field>`', 'lists its verbs. The facts and the checks: `where <field>`', 'the list named 12 of the verbs as if it were all of them'],
+  ['`story <journal>`, `pure`, `bump …`. It runs the same code', '`story <journal>`, `pure`, `bump …`; the others are in [§2]', 'the rest of the sentence above'],
   ['| Opened the copy instead of the source | 329 stale copies in this repo |', '| Opened the copy instead of the source | old copies under `deploy/live/`', 'the same']
 ];
 

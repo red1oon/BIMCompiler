@@ -412,7 +412,7 @@ JASAD is our JavaScript described in an Application Dictionary: a dictionary, a 
 | [JASAD Developer Guide](JASADDeveloperGuide.md) | you are working: set up Code Facts, find things, ask the Code Dictionary, check a change, write, deploy, download |
 | [JASAD Technical Guide](JASADTechnicalGuide.md) | you want to know how it works inside, or to extend it: every table and column, how the code is read, the writers contract, the ratchets, the limits |
 
-*Until 2026-12-22 this guide held that text as its §4.1 (Code Facts), §4.4 (the Code Dictionary) and §4.5 (the cockpit). Old links to those sections land here.*
+*Until 2026-12-22 this guide held that text itself, as three sections: Code Facts, the Code Dictionary and the cockpit. They are now [§3](JASADDeveloperGuide.md#3-code-facts-the-repos-own-vs-code-extension-and-terminal-command), [§4](JASADDeveloperGuide.md#4-the-code-dictionary-the-code-as-tables-asked-with-query) and [§2](JASADDeveloperGuide.md#2-the-cockpit-which-seat-answers-which-question) of the JASAD Developer Guide. Old links to them land here.*
 
 ### 4.2 Working with an AI assistant in VS Code (optional)
 
