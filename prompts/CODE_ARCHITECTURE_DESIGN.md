@@ -11,31 +11,56 @@
 
 ## ▶▶ RESUME HERE FIRST
 
+### KEYWORDS (rebuild the context from these before thinking; each names a rule written elsewhere, none is new)
+
+**THE FRAME: RECOGNITION, NOT LEARNING.** For an iDempiere person this codebase is a PORT of a system already known, the Java class cited at
+each port. An outside read said so unprompted (DeepSeek on the Developer Guide, owner's paste 2026-12-22; each row below checked against the
+code the same day). A session that explains our code as a new framework has drifted.
+
+| iDempiere | Here | KEYWORD |
+|---|---|---|
+| Application Dictionary (`AD_Window / Tab / Field / Column`) | `erp/ad_parser.js` reads the same rows from SQLite | **DICTIONARY-DRIVEN** |
+| one generic window engine | AD-LAYER LAW: a `table === 'c_order'` branch is a defect | **NEVER PER-WINDOW** |
+| legacy behaviour, look and feel | the twin rule; the real iDempiere answers a doubt, cited file:line | **ORACLE = LEGACY** |
+| `#Date` in the context | `trx.env.date`; core code never asks the machine (W-CORE-PURE; the cost: bim-ootb #2996) | **CLOCK RULE** |
+| `org.compiere.model.Query` | `devtools/code-facts/query.js`, read-only, SELECT only, dev-side | **QUERY** |
+| the change log | `commitOp(…)` in `kernel_ops.js`: an op-log with a hash chain, replayable | **OP-LOG** |
+| Maven / OSGi / server restart | save the file, reload the page; no build step, no bundler, ever | **NO BUILD** |
+| JUnit | one witness script, `§` lines read from its log, a red control | **WITNESS** |
+| the type system + Find Usages | the Code Dictionary, Code Facts, the provenance hover | **FACTS REPLACE TYPES** |
+| hand-written model saves | `DictSave` (`common/dict_save.js`), read by the dictionary | **DICTIONARY SAVE** |
+
+**TWO REFLEXES THAT FIGHT THE CODE:** CLOCK RULE · NEVER PER-WINDOW.
+**THREE REAL FRICTIONS (keep them small with the tools; never hide them with a bundler or TypeScript):** LOAD ORDER is the dependency graph
+(`<app>/modules.json`, one list) · ONE OBJECT, TWO SPELLINGS (`A` / `APP`: ask `internal/APP_SURFACE.md` or Code Facts, grep does not find the
+writer) · NO STATIC TYPES (the dictionary answers what a type would).
+**JASAD'S OWN:** RATCHET (a count that may only fall) · WRITERS CONTRACT (`<app>/questions.json`) · FENCED (film / camera and 4D files: not
+touched) · THE TOOLING NEVER GUESSES · MINIMALISM (nothing new reaches the browser).
+
 **What JASAD is (owner, 2026-12-20):** *"a new DSL, a new way of editing JS peculiar to our project … Its objective is to give near AI assistance
 without AI"* · *"JASAD = JS in AD"*. Its strengths, in his words: the tooling, the Developer documentation, a tutorial film series of real
 screencasts. Honest wording: it is our JavaScript described in an Application Dictionary (a dictionary + a checker + a query language), not a new
 language; it becomes a compiler the day a declaration generates the access code (roadmap ⛔ G2, his decision).
 
-**State, 2026-12-20.** Parts A and B done. Part F (the VS Code add-on + terminal command **Code Facts**) and Part G (the **Code Dictionary**)
-built through G14, all merged on bim-ootb main `241a51d3c`. The guide text is live (since 2026-12-22 split into the JASAD Developer Guide and the JASAD Technical Guide). Films: CH 0 films 1 to 10 and the eight-episode
-JASAD tutorial series (`prompts/FILM_IMMERSIVE_SOFTWARE.md`).
+**STATE, 2026-12-22 (twenty-first session).** Parts A, B done. Part F (**Code Facts**: the VS Code add-on + terminal command) and Part G (the
+**Code Dictionary**) built through G14. The guides are three pages: `docs/DeveloperGuide.md` (the codebase), `docs/JASADDeveloperGuide.md` (use
+the tools), `docs/JASADTechnicalGuide.md` (how they work). Films: CH 0 films 1 to 10, the eight-episode tutorial (`prompts/FILM_IMMERSIVE_SOFTWARE.md`).
+Every READY item of the roadmap's letters A to L is ✅ (the roadmap's TRIAGE table says which PR).
+- **DICTIONARY SAVE:** G2a + **G2b B1 merged and live** (bim-ootb #4262, #4267 → main `fb5a95bf5`): `common/dict_save.js`, six verbs + `prepare`,
+  12 Viewer saves through it, W-DICT-SAVE 12/12. 200 hand-written row saves left (the ratchet `hand_written_row_saves` reports, gates in B3).
+- **NAMES AND THE COMB (roadmap letter O, owner 2026-12-22):** `code-facts broken` (what did my change break, as an editor lists compile errors)
+  and `code-facts unread` (fields set for nobody; `--reasons`, `--cut --write`) built, W-BROKEN PASS; a first cut of 18 never-read fields
+  (334 → 316). Merged: bim-ootb #4269 → main `f904b89cd`. The guides for it + a checker of the guides' cross-references: BIMCompiler #2104 (an Opus agent's draft).
+- **SDK (letter M):** no separate zip; the repository + the add-on file + the guides linked from each release (`JASAD.md`, bim-ootb #4264).
 
-**NEXT = `prompts/JASAD_ROADMAP.md`**: the roadmap as build specs; its TRIAGE table is the work list and each letter has its own STATUS
-block (read those first: they say what merged). **As of 2026-12-21 (nineteenth session):**
-- merged: A1 to A3, B1, B2, C1, C2, D1 (the dictionary windows read-only by `AD_Table.IsView`, a generic grid fix that also closed 12 seed tabs on views), D2, E1, F1 (live `/JASADQuickStart/`), F2, H1 to H4, I1, J1 to J3, K1, K2, L1 (`code-facts q @pset-flow <name>`: follow a property-set NAME); the Fable review is closed (`SCALE_SUSTAIN_RATCHETS.md` §RESULT);
-- I2 (`code-facts advise`, #4240) and I3 (`code-facts pattern`, #4242) merged too: **every READY roadmap item is ✅**;
-- **left:** the course's daily-drill row (a course-builder job) · the ⛔ owner items (G1 to G5, J4's three levers).
-- **2026-12-22 (twentieth session):** the owner said "Yes" to a G2 PILOT: **G2a, the dictionary save**, is merged and live (bim-ootb #4262:
-  `common/dict_save.js`, `DictSave.insert / replace / remove / clear`, the six saves of `saved_sections` in `viewer/grid_overlay.js`; the dictionary
-  reads a call through the engine's own `sqlOf()`; W-DICT-SAVE). The guides are split: `docs/JASADDeveloperGuide.md` (use) and
-  `docs/JASADTechnicalGuide.md` (how it works), `docs/DeveloperGuide.md` §4.1 only points to them. Letter **M, the JASAD SDK**, is a plan (roadmap).
-  Both were answered the same day: widen = yes (roadmap **G2b**, batch B1 dispatched to one Opus builder: **check its draft PR first**, roadmap
-  "STATUS — G2b"); the SDK = no separate zip, the repository + the add-on file + the guides LINKED from each release, with the owner's approved
-  text on why (`JASAD.md` in bim-ootb, appended to each release's notes: M3 merged, bim-ootb #4264). **▶ NEXT SESSION, in order:** (1) the B1 draft
-  PR (bim-ootb #4267): the roadmap's "FOR THE LEAD BEFORE A MERGE" list under STATUS — G2b, then verify, merge, record; (2) G2b B2, then B3; (3) M2, the fresh-copy check, with N1 (witnesses through `paths.js`: roadmap letter **N**, the outside review's debt list, fact-checked
-  2026-12-22) as its denominator; then N0, N3, N4 (small); (4) the three stale section references the guide split left
-  (bim-ootb `.github/workflows/ci.yml:122`, `devtools/code-facts/README.md:156`; bim-compiler `CLAUDE.md:385`). **Open with the owner:** none new
-  (G1, G4, G5, J4 L1, K3 stand as before) except N2 (phantom fields: offered to him as his own first job with the tools).
+**▶ NEXT SESSION, in order** (each is a build spec in `prompts/JASAD_ROADMAP.md`; read that letter's STATUS first):
+1. **Check first:** BIMCompiler #2104 (the guides) merged and PUBLISHED? Publish with `scripts/safe_gh_deploy.sh` (the trap below), fetch the
+   live JASAD Developer Guide back and find "What did my change break" in it.
+2. **O4 the VS Code button** "What did my change break?" (rows into the Problems list) · **O5** the `// KEEP: <why>` mark · **O1b** the two ratchets.
+3. **O3 next cuts:** the 25 functions nobody calls (a person reads each) · the 127 "named elsewhere" tied by the parse · the 9 functions defined twice.
+4. **G2b B2** (50 saves on 12 several-writer tables: measured, its decisions written under STATUS — G2b; one Opus builder), then **B3** the Modeller.
+5. **M2** the fresh-copy check with **N1** (witnesses through `witness_kit/paths.js`) as its denominator; then **N0, N3, N4** (small).
+**Open with the owner:** none new. Standing: G1, G4, G5, J4 L1, K3 (roadmap ⛔ list) · N2 (phantom fields: offered as his own first job with the tools).
 - **Docs deploy trap (2026-12-22):** the folder puppeteer keeps its Chrome in (`~/.cache/puppeteer`) was gone, so `scripts/safe_gh_deploy.sh` stopped
   at its PDF check (`§PRINT_VERDICT INCONCLUSIVE … Could not find Chrome`), before the guard, nothing published. Worked with the browser Playwright
   already has: `PUPPETEER_EXECUTABLE_PATH=$(ls ~/.cache/ms-playwright/chromium-*/*/chrome | tail -1)` in front of the script (both PDF checks PASS).
