@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// # ⚠ DO NOT REMOVE — SPEC (W-DOC-XREF). Scope: the five developer pages below, their nav lines, and nothing else. Read the log after every run: the exit
-//   code is not evidence.
+// # ⚠ DO NOT REMOVE — SPEC (W-DOC-XREF). Scope: the five developer pages below and their nav lines; with --site, every published page of docs/ (the SITE MODE block
+//   below). Read the log after every run: the exit code is not evidence.
 // ISSUE THIS PROVES OR DISPROVES: "a reference between the developer guides points at nothing, or at the wrong section". On 2026-12-22 the Developer
 //   Guide's §4 was split into the two JASAD guides and the section numbers moved; a link checker sees a broken #anchor, never a wrong "§4.4" in the text.
 // JUDGED, by reading the headings of each page (never by a list kept here):
@@ -16,6 +16,15 @@
 // RED CONTROL (every run, on copies in a temp folder): a wrong section number, a wrong anchor, a link to another section than its text says, a raw path
 //   without ../, a verb that does not exist: each must be reported, at its line. One missed = FAIL.
 // INCONCLUSIVE: a page is missing, no link or no section was judged, or R3 was not judged.
+// SITE MODE (--site), W-DOC-SITE. ISSUE: "a page of the public site links to a page, a heading or a picture that is not there", or is reachable from no menu.
+//   Pages = every docs/**/*.md and *.html that mkdocs.yml does not exclude (exclude_docs), language copies included; the nav gives in_nav, the rest are
+//   orphans, listed (a page on mkdocs.yml's own not_in_nav list is marked so, a language copy counts with its English page). Judged: markdown links, reference
+//   links, raw href / src (outside <script>), and our own absolute https links to this site. A link is resolved as mkdocs does (a source file beside the page),
+//   else as the browser does from the address the page is served at. A target that is excluded from the build is broken: the file is there, the page is not.
+//   A language copy is served at /<lang>/, where no picture is copied: a raw picture path that is right on the English page is a 404 there. In a translated page it is
+//   broken; in the English page shown in its place it is counted apart (§DOC_SITE_LANG), because only the build can mend it.
+//   Red control: a dead link, a dead #anchor, a dead picture, a link into an excluded folder, planted in temp copies. INCONCLUSIVE: no page or no link judged.
+// RUN: node scripts/code_arch/doc_xref.js --site | tee logs/doc_site.log
 // RUN: node scripts/code_arch/doc_xref.js --ootb <bim-ootb checkout> [--docs <dir>] | tee logs/doc_xref.log       exit 0 PASS · 1 FAIL · 2 INCONCLUSIVE
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
@@ -99,6 +108,75 @@ function helpVerbs(root) {
   const v = [...String(o.stdout).matchAll(/^ {2}([a-z]+) {2,}/gm)].map(m => m[1]);
   return v.length ? new Set(v.concat('help')) : null;
 }
+
+/** SITE MODE: see the header. */
+function site() {
+  const yml = fs.readFileSync(path.join(DOCS, '..', 'mkdocs.yml'), 'utf8'), HOME = (/^site_url:\s*(\S+)/m.exec(yml) || [])[1] || '\0';
+  const list = k => ((new RegExp('^' + k + ': \\|\\n((?:[ \\t]+.*\\n)+)', 'm').exec(yml) || [])[1] || '').split('\n').map(x => x.trim()).filter(Boolean);
+  const EXCL = list('exclude_docs'), OFF = list('not_in_nav'), LANGS = [...yml.matchAll(/^\s+- locale: (\w+)/gm)].map(m => m[1]).filter(l => l !== 'en');
+  const excluded = f => EXCL.some(e => e.endsWith('/') ? f.startsWith(e) : f === e) || /(^|\/)\./.test(f);
+  const all = []; (function walk(d) { for (const e of fs.readdirSync(path.join(DOCS, d), { withFileTypes: true })) { const f = path.posix.join(d, e.name); if (excluded(f + (e.isDirectory() ? '/' : ''))) continue; let st; try { st = fs.statSync(path.join(DOCS, f)); } catch (x) { continue; } if (st.isDirectory()) walk(f); else all.push(f); } })('');
+  const have = new Set(all), nav = new Set([...yml.replace(/^[\s\S]*?^nav:/m, '').split(/^plugins:/m)[0].matchAll(/:\s+(\S+\.(?:md|html))\s*$/gm)].map(m => m[1]));
+  const names = all.filter(f => /\.(md|html)$/.test(f)), langOf = f => (new RegExp('\\.(' + LANGS.join('|') + ')\\.md$').exec(f) || [])[1], english = f => langOf(f) ? f.replace(/\.\w+\.md$/, '.md') : f;
+  const texts = Object.fromEntries(names.map(f => [f, fs.readFileSync(path.join(DOCS, f), 'utf8')]));
+  const htmlIds = t => new Set([...t.matchAll(/\b(?:id|name)=["']([^"']+)["']/g)].map(m => m[1])), idsOf = (f, T) => /\.md$/.test(f) ? heads(T[f]).ids : htmlIds(T[f]);
+  /** The address a source file is served at, and back: '' -> index.md, 'X/' -> X.md, a file as it is; under /<lang>/ only pages exist. */
+  const servedAt = f => { const l = langOf(f), e = english(f); return (l ? l + '/' : '') + (/\.md$/.test(e) ? e.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '/') : e); };
+  const source = u => {
+    const m = new RegExp('^(' + LANGS.join('|') + ')/(.*)$').exec(u), lang = m && m[1], rest = m ? m[2] : u, base = rest.replace(/\/(?:index\.html)?$/, '').replace(/^index\.html$/, '');
+    if (rest === '' || rest === 'index.html' || !/\.\w+$/.test(base) || /\/$/.test(rest)) for (const c of base ? [base + '.md', base + '/index.md', base + '/index.html'] : ['index.md']) if (have.has(c)) { const tr = lang && c.replace(/\.md$/, '.' + lang + '.md'); return tr && have.has(tr) ? tr : c; }
+    return !lang && have.has(rest) ? rest : null;
+  };
+  const isPrint = u => /^[^/]+\.pdf$/.test(u) && /window\.print\(\)/.test(texts[u.replace(/pdf$/, 'md')] || '');   // safe_gh_deploy.sh step 2b makes it at deploy
+  function look(T, only) {
+    const r = { links: 0, links_ok: 0, images: 0, images_ok: 0, external: 0, own: 0, rows: [], lang: new Map() };
+    for (const f of only || Object.keys(T)) {
+      const md = /\.md$/.test(f), text = T[f], p = md ? prose(text) : text.replace(/<!--[\s\S]*?-->|<script(?![^>]*\bsrc=)[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<(pre|code)\b[\s\S]*?<\/\1>/g, blank), at = servedAt(f), dir = at.replace(/[^/]*$/, '');
+      const one = (i, href, image, raw) => {
+        href = href.replace(/&amp;/g, '&').replace(/^<|>$/g, ''); if (href.startsWith(HOME) || href + '/' === HOME) { r.own++; href = '/' + href.slice(HOME.length); }
+        else if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(href)) { r.external++; return; }
+        if (!raw && /[{}$]/.test(href) || raw && /\$\{|\{\{/.test(href)) return;   // a template's text, not a link
+        r[image ? 'images' : 'links']++; const bad = why => r.rows.push({ at: f + ':' + lineAt(text, i), ref: href, why });
+        let [u, anc] = href.split('#'); u = u.split('?')[0]; try { u = decodeURI(u); } catch (e) { /* as written */ }
+        const abs = u.startsWith('/'), beside = !raw && !abs && u && path.posix.normalize(path.posix.join(path.posix.dirname(f), u)), url = abs ? u.slice(1) : path.posix.normalize(path.posix.join(dir || '.', u)).replace(/^\.\/?$/, '');
+        let t = !u ? f : beside && have.has(beside) ? beside : source(url); if (!t && isPrint(url)) { r[image ? 'images_ok' : 'links_ok']++; return; }
+        if (t && beside === t && langOf(f) && have.has(t.replace(/\.md$/, '.' + langOf(f) + '.md'))) t = t.replace(/\.md$/, '.' + langOf(f) + '.md');   // the plugin sends the reader to the same language
+        if (!t) { const near = [beside, url, url.replace(/\/$/, '') + '.md'].find(x => x && excluded(x) && fs.existsSync(path.join(DOCS, x)));
+          bad(near ? 'excluded from the site (mkdocs.yml exclude_docs): docs/' + near : /^\.\./.test(url) ? 'leaves the site: ' + url : 'nothing at ' + (url || '/')); return; }
+        if (anc && T[t] != null && !/^(?:fn|fnref):|^__/.test(anc) && !idsOf(t, T).has(decodeURIComponent(anc))) { bad('no heading or id "' + anc + '" in ' + t); return; }
+        r[image ? 'images_ok' : 'links_ok']++;
+        if (raw && md && !langOf(f) && !abs && u && !/\.md$/.test(t) && !source(LANGS[0] + '/' + url)) r.lang.set(f, (r.lang.get(f) || 0) + 1);
+      };
+      if (md) {
+        for (const m of p.matchAll(/(!?)\[((?:[^\[\]]|\[[^\]]*\](?:\([^)]*\))?)*)\]\((<[^>]+>|[^)\s]+)(?:\s+"[^"]*")?\)/g)) { one(m.index, m[3], !!m[1], false); for (const n of m[2].matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)) one(m.index, n[1], true, false); }
+        for (const m of p.matchAll(/^\[(?!\^)[^\]]+\]:[ \t]*(\S+)/gm)) one(m.index, m[1], false, false);
+      }
+      for (const m of p.matchAll(/<(\w+)\b[^>]*?\s(href|src|data|poster)=["']([^"']+)["']/g)) if (m[2] !== 'data' || m[1] === 'object') one(m.index, m[3], m[1] === 'img' || m[1] === 'image', true);
+    }
+    return r;
+  }
+  const R = look(texts), orphan = names.filter(f => !nav.has(english(f))), pagesOf = names.length;
+  for (const f of nav) if (!have.has(f)) R.rows.push({ at: 'mkdocs.yml', ref: f, why: 'the nav names a page that is not there' });
+  R.rows.forEach(x => say('  BROKEN ' + x.at + '  ' + x.ref + '  ' + x.why));
+  const inbound = f => names.some(g => g !== f && english(g) !== english(f) && texts[g].includes(path.posix.basename(f).replace(/\.(md|html)$/, '')));
+  orphan.forEach(f => say('  ORPHAN ' + f + (OFF.includes(f) ? '  (on purpose: not_in_nav)' : '') + (inbound(f) ? '  (another page names it)' : '  (NO page names it)')));
+  const langRaw = [...R.lang.values()].reduce((a, b) => a + b, 0);
+  R.lang.forEach((n, f) => say('  LANG ' + f + ': ' + n + ' raw picture or file path(s), a 404 in the copy under each /<lang>/'));
+  say('  not judged: ' + R.external + ' http(s) links to other sites; links to our own site by full address, judged: ' + R.own);
+  const PLANT = [['a dead link', 'index.md', 'See [x](NoSuchPage.md).', 'nothing at'], ['a dead anchor', 'index.md', 'See [x](DeveloperGuide.md#no-such-heading).', 'no heading or id'],
+    ['a dead picture', 'DeveloperGuide.md', '<img src="../figs/none.png">', 'nothing at'], ['a link into an excluded folder', 'index.md', 'See [x](archive/DEVELOPER_GUIDE.md).', 'excluded from the site']];
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'doc_site_')); let caught = 0;
+  try { for (const [what, f, l, why] of PLANT) {
+    const file = path.join(tmp, f); fs.writeFileSync(file, texts[f].replace(/\n*$/, '\n\n') + l + '\n'); const text = fs.readFileSync(file, 'utf8'), at = f + ':' + (text.split('\n').length - 1);
+    const seen = look(Object.assign({}, texts, { [f]: text }), [f]).rows.some(x => x.at === at && x.why.includes(why)); if (seen) caught++; say('  red: ' + what + ' planted at ' + at + ': ' + (seen ? 'reported' : 'MISSED'));
+  } } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+  say('§DOC_SITE_RED planted=' + PLANT.length + ' caught=' + caught);
+  say('§DOC_SITE_LANG languages=' + LANGS.length + ' english_pages_with_raw_paths=' + R.lang.size + ' raw_paths=' + langRaw + ' (each a 404 under every /<lang>/ that shows the English page)');
+  const verdict = R.rows.length || caught !== PLANT.length ? 'FAIL' : !pagesOf || !R.links ? 'INCONCLUSIVE' : 'PASS';
+  say(`§DOC_SITE_W pages=${pagesOf} in_nav=${pagesOf - orphan.length} orphan=${orphan.length} orphan_on_purpose=${orphan.filter(f => OFF.includes(f)).length} links=${R.links} links_ok=${R.links_ok} images=${R.images} images_ok=${R.images_ok} broken=${R.rows.length} verdict=${verdict}`);
+  process.exit(verdict === 'PASS' ? 0 : verdict === 'FAIL' ? 1 : 2);
+}
+if (process.argv.includes('--site')) site();
 
 const missing = PAGES.filter(f => !fs.existsSync(path.join(DOCS, f)));
 if (missing.length) { say('§DOC_XREF_W files=' + (PAGES.length - missing.length) + ' links=0 links_ok=0 sections=0 sections_ok=0 verbs=0 verbs_ok=0 broken=0 verdict=INCONCLUSIVE (no ' + missing.join(', ') + ')'); process.exit(2); }

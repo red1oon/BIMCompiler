@@ -76,7 +76,7 @@ Aufgebaut auf den Konventionen des [iDempiere](https://idempiere.org/)-ERP und a
 ## Die Leitideen
 
 <figure style="float: right; margin: -8px 0 8px 20px; max-width: 280px; text-align: center;">
-  <img src="assets/images/GeneralTall.png" alt="Aus der BOM kompiliertes mehrgeschossiges Gebäude — 6 Disziplinen farbcodiert" width="280">
+  <img src="../assets/images/GeneralTall.png" alt="Aus der BOM kompiliertes mehrgeschossiges Gebäude — 6 Disziplinen farbcodiert" width="280">
   <figcaption style="font-size: 0.75em; color: #666; margin-top: 4px;">Aus der BOM kompiliert. Farbe = Disziplin (STR, ARC, ELEC, FP, ACMV, SP).</figcaption>
 </figure>
 

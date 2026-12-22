@@ -76,7 +76,7 @@ BOM を読み取り、検証済みの 3D 座標を出力します。[ERP シス�
 ## 主な考え方
 
 <figure style="float: right; margin: -8px 0 8px 20px; max-width: 280px; text-align: center;">
-  <img src="assets/images/GeneralTall.png" alt="BOM からコンパイルされた複数階の建物。6 つの分野を色分けしています" width="280">
+  <img src="../assets/images/GeneralTall.png" alt="BOM からコンパイルされた複数階の建物。6 つの分野を色分けしています" width="280">
   <figcaption style="font-size: 0.75em; color: #666; margin-top: 4px;">BOM からコンパイルされたものです。色は分野を表します（STR、ARC、ELEC、FP、ACMV、SP）。</figcaption>
 </figure>
 

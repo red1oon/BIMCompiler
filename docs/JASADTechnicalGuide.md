@@ -5,7 +5,7 @@ description: JASAD Technical Guide — how the Code Dictionary is built and how 
 # JASAD Technical Guide
 
 *For a developer who wants to know how JASAD works inside, or to extend it. To use it, read the [JASAD Developer Guide](JASADDeveloperGuide.md) first.
-Numbers marked "measured 2026-12-22" are from bim-ootb `main` @ `008c4c315`.*
+Numbers marked "measured 2026-12-22" are from a dictionary built on bim-ootb `main` @ `1cb007479` (`code-facts dict`).*
 
 ---
 
@@ -65,24 +65,24 @@ when it reads a statement. The coded columns are explained in [§3](#3-the-coded
 |---|---|---|
 | `CF_App` | 3 | `CF_App_ID`, `Name` |
 | `CF_Module` | 961 | `CF_Module_ID`, `CF_App_ID`, `Name`, `App`, `File`, `IsInManifest`, `LoadMode`, `Owner`, `DepsCount` |
-| `CF_Function` | 21,119 | `CF_Function_ID`, `CF_Module_ID`, `Name`, `Line`, `EndLine` |
+| `CF_Function` | 21,159 | `CF_Function_ID`, `CF_Module_ID`, `Name`, `Line`, `EndLine` |
 | `CF_Table` | 453 | `CF_Table_ID`, `Name`, `TableName`, `Apps`, `Source`, `Kind`, `Columns`, `Readers`, `Writers` |
-| `CF_TableAccess` | 5,514 | `CF_TableAccess_ID`, `CF_App_ID`, `CF_Table_ID`, `CF_Module_ID`, `CF_Function_ID`, `Name`, `Module`, `FunctionName`, `FunctionLine`, `TableName`, `Mode`, `File`, `Line`, `DbHandle`, `Certainty`, `Why`, `SqlText` |
-| `CF_ModuleTable` | 2,848 | `CF_ModuleTable_ID`, `CF_Module_ID`, `CF_Table_ID`, `Name`, `Mode`, `Sites` |
-| `CF_Field` | 2,057 | `CF_Field_ID`, `Name`, `Apps`, `Kind`, `Writers`, `Readers` |
-| `CF_FieldAccess` | 19,440 | `CF_FieldAccess_ID`, `CF_Field_ID`, `CF_Module_ID`, `Name`, `FieldName`, `Mode`, `File`, `Line`, `FunctionName`, `FunctionLine`, `Certainty` |
-| `CF_Tag` | 4,733 | `CF_Tag_ID`, `Name`, `Apps`, `Sites` |
-| `CF_TagSite` | 8,556 | `CF_TagSite_ID`, `CF_Tag_ID`, `CF_Module_ID`, `Name`, `TagName`, `File`, `Line`, `FunctionName`, `FunctionLine` |
+| `CF_TableAccess` | 5,513 | `CF_TableAccess_ID`, `CF_App_ID`, `CF_Table_ID`, `CF_Module_ID`, `CF_Function_ID`, `Name`, `Module`, `FunctionName`, `FunctionLine`, `TableName`, `Mode`, `File`, `Line`, `DbHandle`, `Certainty`, `Why`, `SqlText` |
+| `CF_ModuleTable` | 2,847 | `CF_ModuleTable_ID`, `CF_Module_ID`, `CF_Table_ID`, `Name`, `Mode`, `Sites` |
+| `CF_Field` | 2,039 | `CF_Field_ID`, `Name`, `Apps`, `Kind`, `Writers`, `Readers` |
+| `CF_FieldAccess` | 19,400 | `CF_FieldAccess_ID`, `CF_Field_ID`, `CF_Module_ID`, `Name`, `FieldName`, `Mode`, `File`, `Line`, `FunctionName`, `FunctionLine`, `Certainty` |
+| `CF_Tag` | 4,734 | `CF_Tag_ID`, `Name`, `Apps`, `Sites` |
+| `CF_TagSite` | 8,559 | `CF_TagSite_ID`, `CF_Tag_ID`, `CF_Module_ID`, `Name`, `TagName`, `File`, `Line`, `FunctionName`, `FunctionLine` |
 | `CF_Global` | 438 | `CF_Global_ID`, `Name`, `PublishedBy`, `Publishers`, `Apps`, `Uses` |
-| `CF_GlobalUse` | 4,178 | `CF_GlobalUse_ID`, `CF_Global_ID`, `CF_Module_ID`, `Name`, `GlobalName`, `Member`, `Mode`, `Via`, `File`, `Line`, `FunctionName`, `FunctionLine` |
-| `CF_Step` | 232,063 | `CF_Step_ID`, `CF_Function_ID`, `CF_Module_ID`, `Name`, `File`, `FunctionName`, `FunctionLine`, `Seq`, `Depth`, `Line`, `EndLine`, `Kind`, `Step`, `Calls`, `Touches` |
-| `CF_Call` | 45,952 | `CF_Call_ID`, `CF_Function_ID`, `CF_Module_ID`, `Name`, `File`, `Line`, `FunctionName`, `FunctionLine`, `Callee`, `How`, `Certainty`, `TargetFile`, `TargetFunction`, `TargetLine` |
+| `CF_GlobalUse` | 4,193 | `CF_GlobalUse_ID`, `CF_Global_ID`, `CF_Module_ID`, `Name`, `GlobalName`, `Member`, `Mode`, `Via`, `File`, `Line`, `FunctionName`, `FunctionLine` |
+| `CF_Step` | 232,467 | `CF_Step_ID`, `CF_Function_ID`, `CF_Module_ID`, `Name`, `File`, `FunctionName`, `FunctionLine`, `Seq`, `Depth`, `Line`, `EndLine`, `Kind`, `Step`, `Calls`, `Touches` |
+| `CF_Call` | 46,112 | `CF_Call_ID`, `CF_Function_ID`, `CF_Module_ID`, `Name`, `File`, `Line`, `FunctionName`, `FunctionLine`, `Callee`, `How`, `Certainty`, `TargetFile`, `TargetFunction`, `TargetLine` |
 | `CF_DataName` | 31 | `CF_DataName_ID`, `CF_Module_ID`, `Name`, `Kind`, `Of`, `File`, `Line`, `FunctionName`, `FunctionLine`, `Role`, `Certainty`, `Form`, `Gate`, `Stmt`, `TableName` |
-| `CF_Witness` | 1,916 | `CF_Witness_ID`, `Name`, `App`, `ProvesLines`, `InFastTier` |
-| `CF_WitnessProof` | 3,301 | `CF_WitnessProof_ID`, `CF_Witness_ID`, `CF_Module_ID`, `Name`, `WitnessFile`, `File`, `Rules`, `Strength` |
+| `CF_Witness` | 1,923 | `CF_Witness_ID`, `Name`, `App`, `ProvesLines`, `InFastTier` |
+| `CF_WitnessProof` | 3,330 | `CF_WitnessProof_ID`, `CF_Witness_ID`, `CF_Module_ID`, `Name`, `WitnessFile`, `File`, `Rules`, `Strength` |
 | `CF_Meta` | 5 | `Name`, `Value` |
-| `CF_Touch` | 37,637 | `What`, `Name`, `Mode`, `File`, `Line`, `FunctionName`, `FunctionLine`, `App` |
-| `CF_FunctionKind` | 6,261 | `File`, `FunctionName`, `FunctionLine`, `App`, `WritesTables`, `ReadsTables`, `SetsFields`, `ReadsFields`, `Tags`, `Modules`, `Kind` |
+| `CF_Touch` | 37,614 | `What`, `Name`, `Mode`, `File`, `Line`, `FunctionName`, `FunctionLine`, `App` |
+| `CF_FunctionKind` | 6,265 | `File`, `FunctionName`, `FunctionLine`, `App`, `WritesTables`, `ReadsTables`, `SetsFields`, `ReadsFields`, `Tags`, `Modules`, `Kind` |
 
 `CF_Touch` and `CF_FunctionKind` are views: they hold no rows of their own. `CF_Touch` joins four tables (`CF_TableAccess`, `CF_FieldAccess`, `CF_TagSite`,
 `CF_GlobalUse`), and `CF_FunctionKind` counts it per function. A column ending in `_ID` is a key, named the iDempiere way: `CF_Module_ID` points at
@@ -146,9 +146,9 @@ A coded value is written by the generator, never by hand. This table covers stat
 
 | Table | `EXACT` | Less than exact |
 |---|---|---|
-| `CF_TableAccess` | 4,432 | `PARTIAL` 139 · `DYNAMIC` 391 · `UNKNOWN` 552 · `DIFF` 0 |
-| `CF_FieldAccess` | 18,065 | `PROBABLE` 1,346 · `TEXT` 29 |
-| `CF_Call` | 43,793 | `PROBABLE` 976 · `AMBIGUOUS` 1,183 |
+| `CF_TableAccess` | 4,431 | `PARTIAL` 139 · `DYNAMIC` 391 · `UNKNOWN` 552 · `DIFF` 0 |
+| `CF_FieldAccess` | 18,025 | `PROBABLE` 1,346 · `TEXT` 29 |
+| `CF_Call` | 43,947 | `PROBABLE` 982 · `AMBIGUOUS` 1,183 |
 | `CF_DataName` | 22 | `PARTIAL` 9 |
 
 ---
@@ -176,12 +176,12 @@ An SQL function the app registers itself (`to_char`, `invoiceopen` …) gets a s
 | | |
 |---|---|
 | Files read | 961 |
-| Statements | 4,662 |
-| Judged by SQLite, all the same as SQLite | 3,853 (3,756 exact, 97 partial) |
+| Statements | 4,661 |
+| Judged by SQLite, all the same as SQLite | 3,852 (3,755 exact, 97 partial) |
 | Table name built at run time (`DYNAMIC`) | 360 |
 | Not judged (`UNKNOWN`) | 449 |
 | Tables | 442 |
-| Named functions | 21,119 |
+| Named functions | 21,159 |
 
 The number of `UNKNOWN` statements depends on which building databases your machine holds. The writers contract does not: it uses the tokenizer's names.
 

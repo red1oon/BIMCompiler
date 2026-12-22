@@ -34,7 +34,7 @@ own. Full walkthrough: **[Self-Host (DIY installer)](SYSTEMS_INSTALLER_GUIDE.md)
 ## BIM Viewer — proven offline behaviour
 
 - The Viewer and the ERP each ship their own service worker (`viewer/sw.js`, `erp/sw.js`) with their own
-  version and precache list — 173 assets for the Viewer (all JS modules, entry HTML, the web manifest),
+  version and precache list — 343 entries for the Viewer (counted 2026-12-22; JS modules, entry HTML, the web manifest),
   split into an auto-cached "shell" (THREE.js, sql.js/wasm, ~1.5 MB) and larger libraries fetched on
   first use (web-ifc, xlsx — a few MB each, cached after that).
 - Fetch strategy: pages/local scripts are network-first (fall back to cache when offline); libraries,
@@ -121,6 +121,7 @@ For a true air-gapped install where even the font request is unwanted, block or 
 | Gap | Effect | Owner doc |
 |---|---|---|
 | No service worker at the site root | Cold offline start at the front door fails; direct app bookmarks work | `prompts/OFFLINE_HUB_SW_SCOPE_GAP.md` |
+| The downloaded ZIP holds no service worker (since 2026-12-21 the three `sw.js` files are written at deploy, not kept in the repository) | Your self-hosted copy works while your own local server runs; the browser keeps no offline copy of it | Write them once in the unzipped folder, with Node: `npm ci`, then `node scripts/gen_manifest.js --sw` |
 | 80-entry building cache is LRU | Heavy multi-building offline use can evict older ones | `scene.js` cache layer |
 | SQL patches skip silently when offline | You get correct base data, not yet the latest patch | `scene.js _applyPendingPatch` |
 | 3 automated offline-mode tests are currently excluded from CI | Behaviour is manually witnessed, not yet CI-gated | `GH_DEPLOY_ISSUES.md` Issue 4 |

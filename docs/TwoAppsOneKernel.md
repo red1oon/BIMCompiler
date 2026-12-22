@@ -194,7 +194,7 @@ Bonsai — 235,365 Python LOC / 652 files, <code>src/bonsai/</code>,
 <a href="https://github.com/IfcOpenShell/IfcOpenShell">github.com/IfcOpenShell/IfcOpenShell</a>@v0.8.0,
 measured 2026-08-07 via sparse clone + <code>wc -l</code>. Our CAD fold — 52,267 LOC / 341 files,
 <code>bim-ootb:modeller/+common/+hr_bim_asset/+geomapping/</code> (origin/main), measured 2026-08-07.
-<code>MOrder.completeIt()</code> compare — <a href="MigrateComparisonPaper.md">Migrate &amp; Compare</a>,
+<code>MOrder.completeIt()</code> compare — <a href="../MigrateComparisonPaper/">Migrate &amp; Compare</a>,
 witness <code>W-FOLD-COMPLETE</code>. Bonsai gap analysis — <code>internal/BonsaiGapAnalysis.md</code>,
 prepared 2026-05-01. Not feature parity — delivery-and-definition size, measured and re-run-able, not a
 demo number.
