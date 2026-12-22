@@ -172,11 +172,65 @@ module.exports = function makeP2P(X) {
     }
     throw new Error('unknown step ' + step);
   }
+  // ================= SQLite ON THE SHIPPED KERNEL (§G6-j, slice 2): X.kernel = kernel_side.open(...) — the engine users run, fed the SAME descriptors as legacy =================
+  const KS = X.kernel, Kt = {};
+  const kq = (sql, p) => KS.q(sql, p);
+  const KR = KS ? KS.readers({ fmtPostings, cents, SCHEMA, SCHEMA2 }) : null;
+  const olK = () => kq('SELECT c_orderline_id, m_product_id, qtyordered, qtyreserved, qtydelivered, qtyinvoiced, priceactual, c_tax_id FROM c_orderline WHERE c_order_id=?', [Kt.order]);
+  const stockK = () => Number((kq('SELECT COALESCE(SUM(qtyonhand),0) s FROM m_storageonhand WHERE m_product_id=? AND m_locator_id=?', [PRODUCT, LOCATOR])[0] || {}).s || 0);
+  const costK = () => costFmt(kq('SELECT c_acctschema_id, currentcostprice, currentqty, cumulatedamt FROM m_cost WHERE m_product_id=? AND m_costelement_id=? AND c_acctschema_id IN (?,?) AND ad_org_id=0 AND m_attributesetinstance_id=0', [PRODUCT, AVG, SCHEMA, SCHEMA2]));
+  const matchPOK = () => kq('SELECT qty, m_inoutline_id, c_invoiceline_id FROM m_matchpo WHERE c_orderline_id IN (SELECT c_orderline_id FROM c_orderline WHERE c_order_id=?)', [Kt.order]).map(m => `${Number(m.qty)}:${m.m_inoutline_id ? 'rcpt' : '-'}:${m.c_invoiceline_id ? 'inv' : '-'}`).sort().join('|') || 'none';
+  const commonK = () => { const b = KS.bpOf(VBP); return { ol_qty: ordFmt(olK()), bp_delta: `${D(b.open, Kt.bp0.open)}/${D(b.credit, Kt.bp0.credit)}`, stock_delta: String(stockK() - Kt.stock0), cost: costK() }; };
+  const rej = r => ({ outcome: 'REJECTED', reason: String(r.error || '').slice(0, 120) });
+  async function kernelStep(step) {
+    if (step === 'PO') {
+      await KS.adoptProduct({ query, cfg, product: PRODUCT, client: C.client, locator: LOCATOR });   // the pilot's state for the product, so both sides start equal (§G6-SPEC State)
+      KS.syncBP(VBP);
+      Kt.bp0 = KS.bpOf(VBP); Kt.stock0 = stockK();
+      const r = KS.push(DESC.po, { date: TODAY + ' 00:00:00', lines: [{ product: PRODUCT, qty: QTY, price: PRICE }] }); if (!r.ok) return rej(r);
+      Kt.order = r.id; log(`§P2P_STEP kernel PO order=${Kt.order}`);
+      const h = kq('SELECT docstatus, grandtotal FROM c_order WHERE c_order_id=?', [Kt.order])[0], [b1, b2] = KR.books(259, Kt.order);
+      return { outcome: 'COMPLETED', docstatus: h.docstatus, lines: olK().map(l => `${l.m_product_id}:${Number(l.qtyordered)}:${cents(l.priceactual)}:${l.c_tax_id}`).sort().join('|'),
+        order_tax: KR.tax('c_ordertax', 'c_order_id', Kt.order), grand_total: cents(h.grandtotal), books: b1, books_euro: b2, ...commonK() };
+    }
+    if (!Kt.order) return { outcome: 'ERROR', error: 'no kernel order (step PO failed)' };
+    if (step === 'RCPT') {
+      const r = KS.push(DESC.rcpt, { order: Kt.order, date: (X.rcptDate || TODAY) + ' 00:00:00', lines: olK().map(l => ({ ol: l.c_orderline_id, product: l.m_product_id, qty: Number(l.qtyordered) })) });
+      if (!r.ok) return rej(r);
+      Kt.rcpt = r.id; log(`§P2P_STEP kernel RCPT inout=${Kt.rcpt}`);
+      const h = kq('SELECT docstatus FROM m_inout WHERE m_inout_id=?', [Kt.rcpt])[0]; Kt.rLines = kq('SELECT m_inoutline_id, c_orderline_id, m_product_id, movementqty FROM m_inoutline WHERE m_inout_id=?', [Kt.rcpt]);
+      const [b1, b2] = KR.books(319, Kt.rcpt);
+      return { outcome: 'COMPLETED', rcpt_status: h.docstatus, rcpt_lines: Kt.rLines.map(l => `${l.m_product_id}:${Number(l.movementqty)}`).sort().join('|'), books: b1, books_euro: b2, match_po: matchPOK(), ...commonK() };
+    }
+    if (step === 'INV') {
+      const price = Object.fromEntries(olK().map(l => [l.c_orderline_id, Number(l.priceactual) + (X.mut ? X.mut / 100 : 0)]));   // X.mut = negative-control cents (harness only)
+      const r = KS.push(DESC.inv, { order: Kt.order, date: TODAY + ' 00:00:00', lines: Kt.rLines.map(l => ({ ol: l.c_orderline_id, iol: l.m_inoutline_id, product: l.m_product_id, qty: Number(l.movementqty), price: price[l.c_orderline_id] })) });
+      if (!r.ok) return rej(r);
+      Kt.inv = r.id; log(`§P2P_STEP kernel INV invoice=${Kt.inv}`);
+      const h = kq('SELECT docstatus, grandtotal, ispaid FROM c_invoice WHERE c_invoice_id=?', [Kt.inv])[0], [b1, b2] = KR.books(318, Kt.inv);
+      const mi = kq('SELECT m_matchinv_id, qty FROM m_matchinv WHERE c_invoiceline_id IN (SELECT c_invoiceline_id FROM c_invoiceline WHERE c_invoice_id=?) ORDER BY m_matchinv_id', [Kt.inv]);
+      const [mb1, mb2] = mi.length ? KR.books(472, mi[0].m_matchinv_id) : ['none', 'none'];
+      return { outcome: 'COMPLETED', inv_status: h.docstatus, inv_lines: kq('SELECT m_product_id, qtyinvoiced, priceactual, c_tax_id FROM c_invoiceline WHERE c_invoice_id=?', [Kt.inv]).map(l => `${l.m_product_id}:${Number(l.qtyinvoiced)}:${cents(l.priceactual)}:${l.c_tax_id}`).sort().join('|'),
+        invoice_tax: KR.tax('c_invoicetax', 'c_invoice_id', Kt.inv), grand_total: cents(h.grandtotal), ispaid: yn(h.ispaid), books: b1, books_euro: b2, match_inv: mi.map(m => `${Number(m.qty)}`).sort().join('|') || 'none',
+        books_matchinv: mb1, books_matchinv_euro: mb2, match_po: matchPOK(), ...commonK() };
+    }
+    if (step === 'PAY') {
+      const inv = kq('SELECT grandtotal FROM c_invoice WHERE c_invoice_id=?', [Kt.inv])[0];
+      const r = KS.push(DESC.pay, { inv: Kt.inv, amt: Number(inv.grandtotal), date: TODAY + ' 00:00:00' }); if (!r.ok) return rej(r);
+      Kt.pay = r.id; log(`§P2P_STEP kernel PAY payment=${Kt.pay}`);
+      const p = kq('SELECT docstatus, isallocated FROM c_payment WHERE c_payment_id=?', [Kt.pay])[0], inv2 = kq('SELECT ispaid FROM c_invoice WHERE c_invoice_id=?', [Kt.inv])[0];
+      const al = kq('SELECT c_allocationhdr_id, amount, c_invoice_id FROM c_allocationline WHERE c_payment_id=?', [Kt.pay]), hid = al[0] && al[0].c_allocationhdr_id;
+      const [b1, b2] = KR.books(335, Kt.pay), [a1, a2] = hid ? KR.books(735, hid) : ['none', 'none'];
+      return { outcome: 'COMPLETED', pay_status: p.docstatus, isallocated: yn(p.isallocated), ispaid: yn(inv2.ispaid), allocations: al.map(a => `${cents(a.amount)}:${a.c_invoice_id === Kt.inv ? 'inv' : '-'}`).sort().join('|') || 'none',
+        books: b1, books_euro: b2, books_alloc: a1, books_alloc_euro: a2, ...commonK() };
+    }
+    throw new Error('unknown step ' + step);
+  }
   const KEYS = {
     PO: ['outcome', 'docstatus', 'lines', 'order_tax', 'grand_total', 'books', 'books_euro', 'ol_qty', 'bp_delta', 'stock_delta', 'cost'],
     RCPT: ['outcome', 'rcpt_status', 'rcpt_lines', 'books', 'books_euro', 'match_po', 'ol_qty', 'bp_delta', 'stock_delta', 'cost'],
     INV: ['outcome', 'inv_status', 'inv_lines', 'invoice_tax', 'grand_total', 'ispaid', 'books', 'books_euro', 'match_inv', 'books_matchinv', 'books_matchinv_euro', 'match_po', 'ol_qty', 'bp_delta', 'stock_delta', 'cost'],
     PAY: ['outcome', 'pay_status', 'isallocated', 'ispaid', 'allocations', 'books', 'books_euro', 'books_alloc', 'books_alloc_euro', 'ol_qty', 'bp_delta', 'stock_delta', 'cost'] };
   const STEPS = ['PO', 'RCPT', 'INV', 'PAY'];
-  return { STEPS, KEYS, scenario: (step, i) => ({ id: `P2P${i + 1}-${step}`, facts: { step }, legacy: f => legacyStep(f.step), local: f => localStep(f.step) }), S, L };
+  return { STEPS, KEYS, scenario: (step, i) => ({ id: `P2P${i + 1}-${step}`, facts: { step }, legacy: f => legacyStep(f.step), local: f => (KS ? kernelStep(f.step) : localStep(f.step)) }), S, L, Kt };
 };
