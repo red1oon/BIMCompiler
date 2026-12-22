@@ -184,7 +184,9 @@ module.exports = function makeP2P(X) {
   const rej = r => ({ outcome: 'REJECTED', reason: String(r.error || '').slice(0, 120) });
   async function kernelStep(step) {
     if (step === 'PO') {
-      await KS.adoptProduct({ query, cfg, product: PRODUCT, client: C.client, locator: LOCATOR });   // the pilot's state for the product, so both sides start equal (§G6-SPEC State)
+      // the pilot's state for the product, so both sides start equal (§G6-SPEC State). X.adopt (§G6-g): false = the kernel keeps the state it computed in the rows before (a chained arm adopts once);
+      //   { warehouse, dates } = every locator of the warehouse and the cost rows of those dates too (a back-dated document reads the cost history at ITS date)
+      if (X.adopt !== false) await KS.adoptProduct(Object.assign({ query, cfg, product: PRODUCT, client: C.client }, X.adopt && X.adopt.warehouse ? { warehouse: X.adopt.warehouse } : { locator: LOCATOR }, X.adopt && X.adopt.dates ? { dates: X.adopt.dates } : {}));
       KS.syncBP(VBP);
       Kt.bp0 = KS.bpOf(VBP); Kt.stock0 = stockK();
       const r = KS.push(DESC.po, { date: TODAY + ' 00:00:00', lines: [{ product: PRODUCT, qty: QTY, price: PRICE }] }); if (!r.ok) return rej(r);
