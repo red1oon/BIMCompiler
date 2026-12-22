@@ -24,7 +24,12 @@ const REWORDED = [
   ['Nothing here writes anything except', 'Nothing here changes a file of the code except', 'the same correction'],
   ['`bump --write` and `dict --declare`.', '`bump --write`, `dict --declare`, `new … --write`', 'the same correction'],
   ['`this.m()`, matched by name in the same file', '`this.m()`, matched by name in the same file | `PROBABLE`, or `AMBIGUOUS` |', 'the built dictionary holds such rows (47 on 2026-12-22)'],
-  ['a top-level function of another file of the app', 'a top-level function of another file of the app | `PROBABLE`, or `AMBIGUOUS` |', 'the built dictionary holds such rows (2 on 2026-12-22)']
+  ['a top-level function of another file of the app', 'a top-level function of another file of the app | `PROBABLE`, or `AMBIGUOUS` |', 'the built dictionary holds such rows (2 on 2026-12-22)'],
+  // 2026-12-22, later: four rows of the Developer Guide whose counts were stale (an outside review read them as current): bim-compiler prompts/JASAD_ROADMAP.md letter N
+  ['Its "phantom" list (107 fields read in production', 'Its "phantom" list (136 fields read in production', 'recounted 2026-12-22: phantom=136, untied=0'],
+  ['Many witnesses hard-code the author\'s home folder | Expect to adjust paths', '609 of 2,711 test and witness files hard-code a home folder', 'the shared resolver exists since 2026-11-18; the count measured'],
+  ['**Clear the phantom fields**: 107 `APP.x` fields', '**Clear the phantom fields**: 136 `APP.x` fields', 'the same recount'],
+  ['retire the duplicates the type generator lists (`ERPKernel` in two files;', 'retire the duplicates the type generator lists (`ERPKernel` and `CpmSchedule` in two files each;', 'the type generator lists four today']
 ];
 
 const read = p => fs.readFileSync(p, 'utf8');
