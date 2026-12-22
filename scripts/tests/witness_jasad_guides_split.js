@@ -29,7 +29,11 @@ const REWORDED = [
   ['Its "phantom" list (107 fields read in production', 'Its "phantom" list (136 fields read in production', 'recounted 2026-12-22: phantom=136, untied=0'],
   ['Many witnesses hard-code the author\'s home folder | Expect to adjust paths', '609 of 2,711 test and witness files hard-code a home folder', 'the shared resolver exists since 2026-11-18; the count measured'],
   ['**Clear the phantom fields**: 107 `APP.x` fields', '**Clear the phantom fields**: 136 `APP.x` fields', 'the same recount'],
-  ['retire the duplicates the type generator lists (`ERPKernel` in two files;', 'retire the duplicates the type generator lists (`ERPKernel` and `CpmSchedule` in two files each;', 'the type generator lists four today']
+  ['retire the duplicates the type generator lists (`ERPKernel` in two files;', 'retire the duplicates the type generator lists (`ERPKernel` and `CpmSchedule` in two files each;', 'the type generator lists four today'],
+  // 2026-12-22: the 506 run-output copies under build/scriptor/*/_kw_old/ were deleted (roadmap letter N, N5): three guide lines say so
+  ['**⚠ Copies.** This repo still holds old copies of many bim-ootb files (under `build/scriptor/*/_kw_old/`, `deploy/live/`,', '**⚠ Copies.** This repo still holds old copies of many bim-ootb files (under `deploy/live/`, `deploy/sandbox/`, `deploy/dev/`).', 'the _kw_old copies are gone'],
+  ['`deploy/sandbox/`, `deploy/dev/`). 329 of them differ from the real file. **bim-ootb is the source.** The committed', 'has not been recounted since (329 differed on 2026-11-13', 'the count is no longer current'],
+  ['| Opened the copy instead of the source | 329 stale copies in this repo |', '| Opened the copy instead of the source | old copies under `deploy/live/`', 'the same']
 ];
 
 const read = p => fs.readFileSync(p, 'utf8');

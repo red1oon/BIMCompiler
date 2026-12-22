@@ -161,3 +161,7 @@ docs/CapexUATGuide.pdf
 
 # JASAD course book: the full-window editor stills (cropped copies are committed under docs/img/jasad_course/)
 scripts/jasad_course/out/vsc/
+
+# Run-output copies of bim-ootb common/comm that scripts/witness_terms.js builds itself on every run (kwOldEnv: git archive 38499773^).
+# Removed from the repo 2026-12-22 (506 files, all byte-identical to the regenerated ones; prompts/JASAD_ROADMAP.md letter N, N5). Never commit them.
+build/scriptor/**/_kw_old/

@@ -46,7 +46,7 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | M | The JASAD SDK = the repository itself + the add-on file + the guides, LINKED from each release; no separate zip (owner 2026-12-22) | 5 Community | M2 READY (a fresh copy + one command gives working tools) · ⛔ M3 the release's JASAD section: the owner reads the README text first | the owner's read of the draft |
 | N0 N1 N3 N4 | The debt list of an outside review, fact-checked: guide numbers from the tools · witnesses through `paths.js` (609 hard-code a home path) · no fifth duplicate global · long functions counted by one rule | 2 Trust | READY (owner 2026-12-22), after G2b B1; N1 rides M2 | nothing |
 | N2 | Phantom fields down (136): the owner's own first job with the tools, one field per commit | 3 Write | READY, not for a builder first | the owner's time |
-| ⛔ N5 | The 506 old copies under `build/scriptor/*/_kw_old/` in BIMCompiler | 2 Trust | OWNER | "Delete them (after a check that no script reads them)? `deploy/live/` stays." |
+| N5 | The 506 old copies under `build/scriptor/*/_kw_old/` in BIMCompiler: DELETED | 2 Trust | ✅ 2026-12-22 (owner: "Ok proceed delete stale") | "Delete them (after a check that no script reads them)? `deploy/live/` stays." |
 | ⛔ G3 | The add-on as a released install file | 5 Community | ✅ #4249 (WAITING for the next release to carry the file) | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
 | ⛔ G4 | One loader for the viewer / modeller in place of the bookmarks | 4 One door | OWNER | changes shipped plugin files; "Do it now, or after the windows (D1) are in use?" |
 | ⛔ G5 | Tutorial languages | 5 Community | OWNER | "Which languages after English?" |
@@ -1055,14 +1055,34 @@ statements go through `db.prepare(…)` and a loop (the import writes thousands 
 6. **Loading.** The Modeller loads `common/dict_save.js` as the Viewer does (one `modeller/modules.json` row) in B3, not before.
 
 ### STATUS — G2b (the builder appends here)
-- **B1 DISPATCHED 2026-12-22 to ONE Opus builder; no result recorded here yet.** Its outcome, when it finished, is a DRAFT pull request of bim-ootb from
-  branch `feat/jasad-g2b-b1` (worktree `/tmp/wt-ootb-jasad-g2b`) and an issue titled "JASAD G2b B1: widen the dictionary save …". **The next session
-  checks that FIRST** (`gh pr list --repo red1oon/bim-ootb --head feat/jasad-g2b-b1`; if there is no PR, the builder was cut off: read the
-  worktree's state before anything, never `--force` it). The lead then: re-runs `node common/tests/witness_dict_save.js` and
-  `code-facts check --ci` on the branch, reads the PR's whole CI run, merges, re-runs the witness on main, fetches the changed files back from the
-  live site, and writes the RESULT here. B1's brief left out on purpose: the fenced files, the import path and the Revit files
-  (`viewer/import*.js`, `viewer/rvt_*.js`, `viewer/standin_box.js`: a live session works there; tell it once before a later batch touches them),
-  `modeller/`, `erp/`, CI wiring.
+- **B1 BUILT, DRAFT PR OPEN, NOT YET CHECKED BY THE LEAD (2026-12-22; bim-ootb #4265, PR #4267, branch `feat/jasad-g2b-b1` `b88240eca`, over main
+  `355986291`; worktree `/tmp/wt-ootb-jasad-g2b`, logs under its `logs/`). THE BUILDER'S REPORT, not re-run by the lead:** the engine has `update`,
+  `insertIgnore` and `prepare` (5,134 bytes, was 3,721); `scripts/dict_save_freeze.js` keeps each old statement by parse; W-DICT-SAVE is
+  table-driven: `§DICT_SAVE_W sites=12 files=3 tables=5 moved_proved=12/12 same_rows=12/12 binding_same=12/12 text_same=12/12 dict_exact=12/12 steps=54
+  calls_with_row=12/12 calls_in_dictionary=12/12 frozen_same_as_commit=12/12 hand_writes_left=0 contract=PASS(undeclared=0 lost=0) page_loads_engine=Y
+  fixtures=5/5 verbs_proved=6/6 engine_bytes=5134 planted=8/8 red=7/7 verdict=PASS`; `§CI_LOCAL steps=28 ran=24 passed=24 failed=0 skipped=4 … verdict=PASS`.
+  **Moved 6 of 23 candidates** (`issue_snags` in `viewer/helpers.js`; `cinema_path`, `scene_state`, `light_field_cache` ×3 in `viewer/scene.js`);
+  17 stay, each listed in the PR with its reason (no `CREATE` in the Viewer to prove against · a fixed value written in the SQL · values in a
+  variable · a `LIKE` where · insert from a select · columns at run time · a command-line tool on another SQLite library). No moved site uses
+  `update` or `insertIgnore` yet (proved on five fixtures): B2 is their first real use. +413 / −240.
+  **FOR THE LEAD BEFORE A MERGE (decided, or to decide):**
+  (1) the new ratchet `hand_written_row_saves` (206 → 200) arrives with `gate: true`: CI would fail any NEW hand-written row save in the Viewer or the
+  Modeller. **Decided by the lead: set `gate: false` in B1** (reported, not gating) and turn it on in B3, when the Modeller can load the engine;
+  tell the live lanes then, once. (2) `viewer/scene.js` saves `cinema_path`: the file is not on the fence list, but it is film-adjacent
+  (`prompts/CINEMA_PATH_EDITOR.md`): read those three sites yourself before the merge. (3) Three existing witnesses were changed to hand `DictSave`
+  to the slices of `scene.js` they run: read each diff (a witness changed to pass is the thing to distrust). (4) Two provable sites in
+  `viewer/foreign_schedule.js` were backed out because the manifest then re-stamps that file's `?v=` code inside the fenced
+  `viewer/tm_gantt_edit.js`. **Decided: a generated `?v=` code changing inside a fenced file is not an edit of that file's logic, but it does
+  re-publish it; leave those two sites out until the 4D lane says yes** (one line to that lane, not a question for the owner).
+  (5) Freeze B2's sites from a commit ON MAIN (a row frozen on a branch commit cannot be re-read after a squash merge). (6) The builder ran two
+  browser witnesses by mistake while taking a "before" reading (`witness_phone_axe.js`, `witness/witness_cpe_path_portable.js`), stopped them, and
+  uses neither as evidence: a later builder's brief names the witnesses it may run instead of "no browser" alone.
+  **Then:** re-run `node common/tests/witness_dict_save.js` and `code-facts check --ci` on the branch, read the PR's whole CI run, merge, re-run on
+  main, fetch `viewer/scene.js` and `viewer/helpers.js` back from the live site, write the RESULT here.
+  **Found, not this lane's:** `witness_film_path_vis.js` fails on main (fail=8) · `witness_tm_p6_interop_fold.js` stops because `viewer/sw.js` is no
+  longer in the tree (L3 moved it to deploy time).
+- (earlier the same day: B1 was dispatched to one Opus builder; its brief left out the fenced files, the import path and the Revit files
+  `viewer/import*.js`, `viewer/rvt_*.js`, `viewer/standin_box.js` (a live session works there), `modeller/`, `erp/`, and CI wiring.)
 
 ---
 
@@ -1219,6 +1239,12 @@ eight. The writers contract in CI. The dictionary save (G2a / G2b), which remove
   (`git grep _kw_old`), because a deletion in git is recoverable and the copies mislead every reader, human or model.
 
 ### STATUS — N (the builder appends here)
+- **N5 ✅ the 506 old copies are deleted (2026-12-22; owner: *"Ok proceed delete stale"*; BIMCompiler branch `chore/remove-kw-old-copies`).** They were run
+  OUTPUT, not sources: `scripts/witness_terms.js` `kwOldEnv()` builds the folder itself on every run (`git archive 38499773^ common/comm` of
+  bim-ootb). Checked before the delete, by git blob hash: `§KW_OLD_REGEN committed=506 same_as_regenerated=506 differ=0 not_regenerated=0
+  regenerated_files=23` (22 run folders × the same 23 files, 9.4 MB, 71,104 lines). No script reads a committed copy (`git grep _kw_old`: the
+  editor settings, two prompt files, the guide, and that one function, which writes before it reads). `.gitignore` now holds
+  `build/scriptor/**/_kw_old/`. `deploy/live/`, `deploy/dev/`, `deploy/sandbox/` untouched. The guide's "329 differ" is marked as not recounted.
 - 2026-12-22: the table above measured; Developer Guide rows corrected by hand (N0's first half). Nothing else built.
 
 ---
