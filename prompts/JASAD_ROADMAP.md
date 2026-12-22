@@ -1232,6 +1232,14 @@ about twenty witnesses) have no `DictSave` global. The handle it writes to takes
   (`NODE_PATH=<bim-compiler>/node_modules`) and the base tree `e0d1bc237` (the two files are the same there as on main):
   `witness_dxf_fullcircle` (`SUMMARY fail=0`) and `witness_sheet_grade` pass with the same log on both trees; three more stop for a
   missing input on both. `witness_space_record_open` on two files, the worker's own path in node: `judged=7 fail=0` both.
+  **THE REAL PAGE, THE REAL WORKER (W-DICT-SAVE-PAGE gained P6; `scripts/code_arch/dict_save_page_probe.js <bim-ootb root>`, headless, software
+  GL, one run per tree, before the push):** the Modeller's own IFC-open worker is posted `IFC/Duplex_ARC.ifc` as the page posts a dropped
+  file; a counter on the worker's `DictSave.prepare` names the tables; the database it returns is counted in the page by plain SQL. Branch:
+  `PASS P6 … {"type":"done","total":289,"kept":218 … "elements_meta":218,"element_transforms":215 … "project_metadata":10 …}
+  "prepares_through_engine":25,"tables":24` · `§DICT_SAVE_PAGE page_engine=Y rows_read_back=Y through_engine=Y chain_and_red=Y worker_engine=Y
+  worker_opens_ifc=Y worker_prepares=25 worker_tables=24 page_errors=0 judged=6 failed=0 verdict=PASS`. **Red, main `4b6862718` (B3 without
+  B3b):** the same answer and the same row counts, `"prepares_through_engine":2,"tables":2` (only `source_shape.js`) → `worker_opens_ifc=N …
+  verdict=FAIL`. 289 / 218 is also what the node path of the same open logs (`§IFC-OPEN-X elements=289 kept=218`).
   **Stay, 15:** `element_world_bbox` (a spread among its values: the freeze cannot pair six of seven) · `ifc_grid_axis` 2 (no schema) ·
   `viewer/proj_fold.js:348` and `viewer/find_erp_push.js:496` (columns added at run time) · 3 whose values are in a variable · 7 left to
   their lanes (`streaming` 3, `whatif` 2, `schedule_inject` 1, `foreign_schedule` 1). Ratchet `hand_written_row_saves` 121 → **95**
