@@ -1579,6 +1579,22 @@ first: how many of the 316 never-read fields gain a reader, and how many `broken
 fenced files are READ by the index, never edited.
 
 ### STATUS — O (the builder appends here)
+- **O6 + O3b BUILT (2026-12-22, twenty-third session, by the lead; bim-ootb #4288, branch `feat/jasad-o3-s23`; specs above).**
+  *O6.* `lib/ship.js` `check` writes the workers with the repo's own writer before the audit. Before, on a fresh tree: `§SHIP_CHECK verdict=FAIL
+  stopped_at=audit` (`ENOENT … viewer/sw.js`), `§CODEFACTS_ACTIVATE … checks_failed=5 verdict=FAIL`, `§SHIP_PANEL … real_check=N … verdict=FAIL`.
+  After: `§SHIP_SW verdict=PASS apps=3 written=3 fails=0` · `§SHIP_AUDIT verdict=PASS §SW_AUDIT_SUMMARY 343 found, 0 missing` · `§SHIP_PANEL …
+  sw_written=Y sw_red=Y real_run=Y real_check=Y real_live=not_run verdict=PASS` (planted: a stand-in writer that says PASS, FAIL, nothing) ·
+  `§CODEFACTS_ACTIVATE definition=2 hover=4 commands=25 fresh=Y checks_failed=0 inconclusive=1 verdict=PASS-WITH-INCONCLUSIVE` (the one
+  INCONCLUSIVE: "the hover names a reason when no stamped log holds the tag" cannot be judged while a real stamped log, the 4D cache's, holds
+  it). **This was a stranger's first failure:** the JASAD Quick Start's step 6 tells a new developer to press Check and expect `verdict PASS`;
+  W-QUICKSTART never ran that step (`steps=15 run=12`).
+  *O3b.* The comb's reasons by the parse; W-BROKEN `comb_classes=11/11 … verdict=PASS`, and with the old `comb.js` `comb_classes=9/11
+  verdict=FAIL`. The real tree (main `e0d1bc237`, `--also` bim-compiler `origin/master`): `§COMB set_never_read=316 cut_fields=2 … (named only
+  by a test or a test's baseline=105 · read by a test=94 · named in another repo=42 · a function nobody calls=26 · fenced=20 · named elsewhere
+  in this repo=17 · the value comes from a call=5 · a write the index does not tie exactly=4 · set in a page or a module file=1)`. The 2 that
+  can be cut (`_mepSpecificTrade`, `_mepProxyDisc`) are in `viewer/streaming.js`, the Revit lane's file: NOT cut. The 17 are the list to read;
+  11 of them are film / CPE reads through a local name (O7). **No app file changed.** Guides: Technical Guide §7 (the two rows), Developer
+  Guide (Check).
 - **O5 + O1b ✅ MERGED (2026-12-22, twenty-second session, by the lead; bim-ootb #4279, PR #4282 → main `698ff4ac0`; +66 / −13 in 7 files, all
   dev-side; `§CI_LOCAL steps=29 ran=25 passed=25 failed=0 … verdict=PASS` over the new main, the PR's three CI jobs green, `§RATCHET_GATE … worse=0 verdict=PASS`).**
   `devtools/code-facts/fields.js` `markKept` reads the mark with the parser (a line comment on the line of a write); `comb.js` gives the class
@@ -1627,12 +1643,22 @@ tables and steps, every command, tag and number kept (the split witness now prov
 
 **The four things that matter (the first is fixed in the pages; the rest are OPEN):**
 1. **Fixed:** six pages still told a developer to raise `CACHE_VERSION` in `sw.js` by hand; since bim-ootb #4243 the worker is written at deploy.
-2. **OPEN, an app decision:** a self-hosted ZIP now has no service worker (same cause). The offline guide names the command that writes them;
-   whether the DIY installer should do it by itself is not decided.
-3. **OPEN, a code fix (Modeller lane):** the Modeller hover index does not build on main: `§DXF_HOVER_INDEX REFUSED a key at more than one
-   line: dxf2bim_import:stair` (`modeller/dxf2bim_import.js:789` and `:803`).
-4. **OPEN, the build hook:** pictures are missing on all 7 language sites: 6 English pages carry raw HTML paths that give a 404 under every
-   `/<lang>/` (137 paths; the course page has 121). Only `hooks/i18n_pages.py` can mend it.
+2. **HANDED TO THE RELEASE LANE (2026-12-22, twenty-third session):** a self-hosted ZIP now has no service worker (same cause). The offline guide
+   names the command that writes them. Advice given to the owner (not yet answered): cut the release ZIP after the same "Write the service
+   workers" step the deploy runs. One dated section in `prompts/OFFLINE_GITHUB_RELEASE_BUNDLE.md`; not this lane's to build.
+3. **✅ FIXED (2026-12-22, twenty-third session; bim-ootb #4286, PR #4287):** the Modeller hover index did not build on main: `§DXF_HOVER_INDEX
+   REFUSED a key at more than one line: dxf2bim_import:stair` (`modeller/dxf2bim_import.js:789` and `:803`). The NEWER site (`:789`, the stair at
+   an `@STAIR` mark, added 2026-12-14) now has its own key, `dxf2bim_import:stair-mark`; no witness or file read either key. `§DXF_HOVER_INDEX
+   keys=33 defaults=106` · `§DXF_TRACE_W VERDICT PASS bodies=512 keys=12 fail=0` (T1 identical=Y, T3 stamp_sites=33; on a marked shed set found
+   under `/tmp`, the usual one under `~/Videos` is gone: without `SHED_MARKED` the witness SKIPS, it judges nothing) · `§DEVS-CHECK
+   key=DEV2-index-and-server OK` · `§CI_LOCAL steps=29 ran=25 passed=25 failed=0 verdict=PASS`; the PR's three CI jobs green. The browser witness
+   W-DXF-HOVER was not run.
+4. **✅ FIXED (2026-12-22, twenty-third session; spec and result `prompts/DOCS_I18N.md` §6h):** pictures were missing on all 7 language sites: 6
+   English pages carry raw HTML paths that gave a 404 under every `/<lang>/`. Measured on the BUILT site: 967 of 7,282 paths (the checker's 137
+   per language, less the six translated front pages, plus two print files). `hooks/i18n_pages.py` rule 4 rewrites such a path to the same file
+   of the English site. W-DOCS-I18N gained claim I12: before `broken=967 on_pages=43`, after `broken=0` (`reach_a_built_file=7268
+   print_file_made_at_deploy=14`), planted `broken=1`; the two builds differ in 43 files, all under a language folder. **Found, not this
+   item's:** W-DOCS-I18N I11 fails before and after (`USER_GUIDE`'s translations: `en=110 tr=107 at line 86`).
 
 **Noted, not edited (each needs its owner or its lane; the full table is in the PR's body):** 4 published pages no page names
 (`AbuDhabiResearchOpenings.html`, `grislab_proof_run.html`, `tm_competitive_brief.html`, `NinjaExcelReport_UserManual_designer_section.md`) ·
