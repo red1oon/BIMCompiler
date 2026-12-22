@@ -1106,6 +1106,11 @@ function kernelCash(mut = 0, mode = null) {
       const cr = KS.push(CASH_DESC[f.split ? 'cashSaved' : f.composite ? 'cashComposite' : 'cash'], { name: 'M3 ' + f.id + ' ' + Date.now().toString(36), date: d, note: 'M3 ' + f.id, lines: [{ inv: ir.id, amt: (cents(inv.grandtotal) + mut) / 100 }] }, null, COMP);
       if (!cr.ok) return kRej(cr);
       if (f.split) { const a = KS.act('c_cash', cr.id, 'CO'); if (!a.ok) return kRej(a); }
+      // §G6-n.4 the mode control: under Q nothing posts at Complete (DocumentEngine :349); the kernel's Tenant Accounting Processor (AD_Process 53187) posts the committed documents afterwards, as legacy's does.
+      //   It leaves a document completed under 2 s ago for its next run (ClientAcctProcessor :57), so it is run until the journal is posted (at most 5 times; the kernel's clock moves 1 s per call).
+      if (mode === 'Q') { let n = 0; const unposted = () => kq('SELECT posted FROM c_cash WHERE c_cash_id=?', [cr.id])[0].posted !== 'Y';
+        while (unposted() && n < 5) { n++; KS.runProcess(53187, { AD_Table_ID: 735 }); KS.runProcess(53187, { AD_Table_ID: 407 }); }
+        log(`§M3_KERNEL_ACCT_PROCESSOR cash=${cr.id} mode=Q runs=${n} posted=${!unposted()}`); }
       const h = kq('SELECT docstatus, statementdifference, posted FROM c_cash WHERE c_cash_id=?', [cr.id])[0];
       const al = kq('SELECT al.c_allocationhdr_id, al.amount, al.c_cashline_id, h.docstatus FROM c_allocationline al JOIN c_allocationhdr h ON h.c_allocationhdr_id=al.c_allocationhdr_id WHERE al.c_invoice_id=? ORDER BY al.c_allocationline_id', [ir.id]);
       const hid = al[0] && al[0].c_allocationhdr_id, inv2 = kq('SELECT ispaid FROM c_invoice WHERE c_invoice_id=?', [ir.id])[0], bp1 = KS.bpOf(BP);
