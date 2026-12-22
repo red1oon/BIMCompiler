@@ -15,17 +15,19 @@ async function open({ ootb, session, today, log }) {
   require(path.join(ERP, 'ad_callout.js')).bind((sql, p) => k.q(sql, p), { now: () => Date.now() });                              // the page's callout binding (crud_overlay.js), as W-DOCACTION-4
   const S = Object.assign({ clientId: 11, orgId: 11, userId: 101, roleId: 102, warehouseId: 103, actor: 'bridge:m3-kernel' }, session || {});
   const q = (sql, p) => k.q(sql, p || []);
+  // the session of one push: legacy logs in per scenario (org / warehouse of the row, witness_m3_gap.js cfgFor) — push(desc, payload, { orgId, warehouseId }) does the same here
+  let over = null; const sess = () => (over ? Object.assign({}, S, over) : S);
   function commit(fn, tag) {
-    const trx = new ML.Trx(k.q, Object.assign(k.env(S), { date: today + ' 00:00:00' }));
+    const trx = new ML.Trx(k.q, Object.assign(k.env(sess()), { date: today + ' 00:00:00' }));
     let r; try { r = fn(trx) || { ok: true }; } catch (e) { r = { ok: false, error: e && e.message }; }
     if (!r.ok) return r;   // not committed = rolled back
     const ops = trx.groupOps ? trx.groupOps() : [];
-    k.commit(S, ops, { ws: 'm3_kernel', tag });
+    k.commit(sess(), ops, { ws: 'm3_kernel', tag });
     return Object.assign(r, { ops });
   }
   function make(table, row) {
     let id = null;
-    const r = commit(trx => { const sv = ML.save(trx, table, null, ML.newPO(trx, table, Object.assign({ ad_client_id: S.clientId, ad_org_id: S.orgId }, row))); if (sv.ok && sv.row) id = sv.row[table + '_id']; return { ok: sv.ok, error: sv.error }; }, 'make ' + table);
+    const r = commit(trx => { const sv = ML.save(trx, table, null, ML.newPO(trx, table, Object.assign({ ad_client_id: sess().clientId, ad_org_id: sess().orgId }, row))); if (sv.ok && sv.row) id = sv.row[table + '_id']; return { ok: sv.ok, error: sv.error }; }, 'make ' + table);
     const cr = (r.ops || []).find(o => o.op_type === 'CRUD_CREATE' && o.table === table);
     return { ok: !!r.ok, error: r.error || null, id: cr ? cr.fields[table + '_id'] : id };
   }
@@ -36,7 +38,8 @@ async function open({ ootb, session, today, log }) {
   const val = (spec, src) => spec.const !== undefined ? spec.const : (spec.path ? src[spec.path] : undefined);
   function rowOf(fields, src) { const o = {}; for (const [col, spec] of Object.entries(fields || {})) { const v = val(spec, src); if (v !== undefined) o[col.toLowerCase()] = v; } return o; }
   // push(desc, payload): header -> lines -> doc action, as createLink's SyncOrder composite does on legacy
-  function push(desc, payload) {
+  function push(desc, payload, session) { const prev = over; over = session || null; try { return push1(desc, payload); } finally { over = prev; } }
+  function push1(desc, payload) {
     const t = desc.header.table.toLowerCase(), h = make(t, rowOf(desc.header.fields, payload));
     if (!h.ok) return { ok: false, error: h.error };
     if (desc.lines) {
@@ -62,21 +65,24 @@ async function open({ ootb, session, today, log }) {
       const o = {}; for (const [c, v] of Object.entries(r)) { const lc = ren[c.toLowerCase()] || c.toLowerCase(); if (cols.has(lc) && v !== undefined && (v === null || typeof v !== 'object')) o[lc] = typeof v === 'boolean' ? (v ? 'Y' : 'N') : v; }
       const ks = Object.keys(o); if (!ks.length) continue;
       if (needUU && o[uuc] == null) noUU++;
-      k.db.run(`INSERT INTO ${table} (${ks.join(',')}) VALUES (${ks.map(() => '?').join(',')})`, ks.map(x => o[x])); n++;
+      k.apply([{ op_type: 'CRUD_CREATE', table, fields: o }]); n++;   // the kernel's own replayed-op door (ws_kernel.js applier: an op that carries its id is `seen`), so the kernel's next id stays above every adopted legacy id — a raw INSERT left the cached counter behind and a later kernel row collided (§G6-j, NEG-p2p-INV UNIQUE m_costhistory)
     }
     if (log) log(`§M3_KERNEL_ADOPT table=${table} where="${where}" rows=${n} of legacy ${legacyRows.length}${needUU ? ' no_uu=' + noUU : ''}`);
     return n;
   }
   // §G6-j: the pilot's state of ONE product at one locator, so both sides start equal (§G6-SPEC State) — its m_cost rows, the cost rows the twin's cost engine reads at `today`
   // (§G6-c: model_cost.js historyByDate :140-149, cdSave :356-361, processProduct :552-568 — one WS read each, never the product's whole history) and its on-hand storage with its identity (§G6-d)
-  async function adoptProduct({ query, cfg, product, client, locator }) {
+  async function adoptProduct({ query, cfg, product, client, locator, warehouse, dates }) {
     const P = `M_Product_ID=${Number(product)} AND AD_Client_ID=${Number(client)}`, Pk = `m_product_id=${Number(product)} AND ad_client_id=${Number(client)}`;
     adopt('m_cost', Pk, await query(cfg, 'QueryMCost', P));
     const t0 = Date.now(), GRP = 'PARTITION BY h.AD_Org_ID, h.M_CostType_ID, COALESCE(h.M_CostElement_ID,0), h.M_AttributeSetInstance_ID, cd.C_AcctSchema_ID';
     const pick = process.env.M3_ADOPT_BREAK === 'oldest' ? 'h.M_CostHistory_ID ASC' : 'h.M_CostHistory_ID DESC';   // falsifier: the group's OLDEST row instead of the newest
-    const H = `SELECT x.id FROM (SELECT h.M_CostHistory_ID AS id, ROW_NUMBER() OVER (${GRP} ORDER BY CASE WHEN h.DateAcct < TO_DATE('${today}','YYYY-MM-DD')+1 THEN 0 ELSE 1 END, ${pick}) AS rn,`
+    // one pick per date a document of the scenario carries (today, and a back-date: MCostHistory.get reads the newest row at/before the DOCUMENT's DateAcct — §G6-k, S8a)
+    const Hof = d => `SELECT x.id FROM (SELECT h.M_CostHistory_ID AS id, ROW_NUMBER() OVER (${GRP} ORDER BY CASE WHEN h.DateAcct < TO_DATE('${d}','YYYY-MM-DD')+1 THEN 0 ELSE 1 END, ${pick}) AS rn,`
       + ` RANK() OVER (${GRP} ORDER BY TRUNC(h.DateAcct)) AS rk FROM M_CostHistory h JOIN M_CostDetail cd ON cd.M_CostDetail_ID=h.M_CostDetail_ID`
       + ` WHERE h.M_Product_ID=${Number(product)} AND h.AD_Client_ID=${Number(client)} AND cd.Processed='Y') x WHERE x.rn=1 OR x.rk=1`;
+    const ds = [...new Set([today].concat(dates || []).filter(Boolean).map(d => String(d).slice(0, 10)))];
+    const H = ds.map(Hof).join(' UNION ');
     const hist = await query(cfg, 'QueryMCostHistory', `M_CostHistory_ID IN (${H})`);
     const HD = `SELECT M_CostDetail_ID FROM M_CostHistory WHERE M_CostHistory_ID IN (${H})`;
     const det = await query(cfg, 'QueryMCostDetail', `${P} AND (M_CostDetail_ID IN (${HD}) OR M_CostDetail_ID IN (SELECT Ref_CostDetail_ID FROM M_CostDetail WHERE M_CostDetail_ID IN (${HD}))`
@@ -85,10 +91,11 @@ async function open({ ootb, session, today, log }) {
     adopt('m_costdetail', Pk, det);
     adopt('m_costhistory', Pk, hist);
     const groups = new Set(hist.map(h => [h.AD_Org_ID, h.M_CostType_ID, h.M_CostElement_ID, h.M_AttributeSetInstance_ID].join('/'))).size;
-    if (log) log(`§M3_KERNEL_ADOPT_BOUND product=${product} groups=${groups} hist=${hist.length} details=${det.length} ms=${Date.now() - t0}${pick.endsWith('ASC') ? ' BREAK=oldest' : ''}`);
+    if (log) log(`§M3_KERNEL_ADOPT_BOUND product=${product} groups=${groups} hist=${hist.length} details=${det.length} dates=${ds.join(',')} ms=${Date.now() - t0}${pick.endsWith('ASC') ? ' BREAK=oldest' : ''}`);
     // QueryStorage reads the VIEW M_Storage (on-hand UNION reservation rows; key = m_storageonhand_uu AS m_storage_uu) — on-hand rows only, identity mapped back
-    adopt('m_storageonhand', `m_product_id=${Number(product)} AND m_locator_id=${Number(locator)}`, await query(cfg, 'QueryStorage',
-      `M_Product_ID=${Number(product)} AND M_Locator_ID=${Number(locator)} AND M_Storage_UU IN (SELECT M_StorageOnHand_UU FROM M_StorageOnHand WHERE M_Product_ID=${Number(product)} AND M_Locator_ID=${Number(locator)})`), { rename: { M_Storage_UU: 'm_storageonhand_uu' } });
+    const LL = locator != null ? `M_Locator_ID=${Number(locator)}` : `M_Locator_ID IN (SELECT M_Locator_ID FROM M_Locator WHERE M_Warehouse_ID=${Number(warehouse)})`;   // one locator (the cycles) or a warehouse's (the order corpus sells from the warehouse)
+    adopt('m_storageonhand', `m_product_id=${Number(product)} AND ${LL.toLowerCase()}`, await query(cfg, 'QueryStorage',
+      `M_Product_ID=${Number(product)} AND ${LL} AND M_Storage_UU IN (SELECT M_StorageOnHand_UU FROM M_StorageOnHand WHERE M_Product_ID=${Number(product)} AND ${LL})`), { rename: { M_Storage_UU: 'm_storageonhand_uu' } });
   }
   // §G6-f: a partner's denormalised balance starts where its OWN documents say (the twin's MBPartner.setTotalOpenBalance, model_trade.js) — legacy's already does; no legacy value copied
   const bpOf = bp => { const b = q('SELECT totalopenbalance o, so_creditused c FROM c_bpartner WHERE c_bpartner_id=?', [bp])[0] || {}; return { open: b.o || 0, credit: b.c || 0 }; };

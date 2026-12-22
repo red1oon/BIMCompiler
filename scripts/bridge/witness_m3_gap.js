@@ -924,9 +924,45 @@ async function localDDO1(mut, f) {
   };
 }
 
+// ================= SQLite ON THE SHIPPED KERNEL (§G6-SPEC route A) =================
+// §G6-j: ONE kernel instance for every arm that runs on the shipped engine (as one pilot DB serves every arm on legacy)
+let _kernel = null; const kernelOnce = async () => _kernel || (_kernel = await require('./kernel_side').open({ ootb: OOTB, today: TODAY, log }));
+// §G6-k slice 3a: the order corpus. The row's OWN legacy descriptor (descFor) through kernel_side.push, as the session legacy logs in with (cfgFor); reads = plain SQL on the kernel in legacyRun's shapes.
+// mut = negative-control cents (harness only): the kernel's line is keyed 1¢ above the list price.
+const S_KERNEL = process.env.M3_S_ENGINE !== 'fork';
+// legacy's state of each product sold, taken BEFORE legacy's own push (a one-step scenario moves the cost and the stock in that push: adopted after it, the kernel would start one sale behind — S11),
+// with the cost rows of every date the row's documents carry (S8a: a back-dated sale)
+const kernelPre = async f => { const KS = await kernelOnce(); for (const p of new Set(f.lines.map(l => l.product))) await KS.adoptProduct({ query, cfg, product: p, client: C.client, warehouse: f.wh || C.wh, dates: [f.date] }); };
+const legacyRunK = async f => { await kernelPre(f); return legacyRun(f); };
+function kernelRun(mut = 0) {
+  return async f => {
+    const KS = await kernelOnce(), kq = KS.q, KR = KS.readers({ fmtPostings, cents, SCHEMA, SCHEMA2 });
+    const wh = f.wh || C.wh, prods = [...new Set(f.lines.map(l => l.product))];
+    const stockK = p => Number((kq('SELECT COALESCE(SUM(qtyonhand),0) s FROM m_storageonhand WHERE m_product_id=? AND m_locator_id IN (SELECT m_locator_id FROM m_locator WHERE m_warehouse_id=?)', [p, wh])[0] || {}).s || 0);
+    const cqK = p => { const r = kq('SELECT currentqty q FROM m_cost WHERE m_product_id=? AND c_acctschema_id=? AND m_costelement_id=? AND ad_org_id=0 AND m_attributesetinstance_id=0', [p, SCHEMA, AVG_EL])[0]; return r ? Number(r.q || 0) : 0; };
+    const before = {}, cqBefore = {}; for (const p of prods) { before[p] = stockK(p); cqBefore[p] = cqK(p); }
+    let ff = f; if (mut) { const pr = priceOfAt(f.lines[0].product, f.date); ff = { ...f, keyedPrice: Number(pr.pricestd) + mut / 100 }; }
+    const r = KS.push(descFor(ff), { lines: f.lines.map(l => ({ product: l.product, qty: l.qty, price: ff.keyedPrice })) }, { orgId: f.org || C.org, warehouseId: wh });
+    if (!r.ok) return { outcome: 'REJECTED', reason: String(r.error || '').slice(0, 90) };
+    const id = r.id, h = kq('SELECT docstatus, totallines, grandtotal FROM c_order WHERE c_order_id=?', [id])[0];
+    const ls = kq('SELECT m_product_id, qtyordered, priceactual, c_tax_id FROM c_orderline WHERE c_order_id=?', [id]);
+    const io = kq('SELECT m_inout_id, docstatus FROM m_inout WHERE c_order_id=?', [id]), inv = kq('SELECT c_invoice_id FROM c_invoice WHERE c_order_id=? ORDER BY c_invoice_id', [id]);
+    const stock = {}; for (const p of prods) { const d = stockK(p) - before[p]; if (d) stock[p] = d; }
+    const doneShip = io.find(x => x.docstatus === 'CO'), [sb1, sb2] = doneShip ? KR.books(319, doneShip.m_inout_id) : ['none', 'none'];
+    return { outcome: 'COMPLETED', docstatus: h.docstatus, _order: id,
+      lines: ls.map(l => `${l.m_product_id}:${Number(l.qtyordered)}:${cents(l.priceactual)}`).sort().join('|'),
+      total_cents: cents(h.totallines), shipments: io.length, shipments_completed: io.filter(x => x.docstatus === 'CO').length, invoices: inv.length,
+      stock_delta: JSON.stringify(stock), postings: inv.length ? KR.facts(318, inv[0].c_invoice_id, SCHEMA) : 'none', postings_shipment: sb1,
+      postings_euro: inv.length ? KR.facts(318, inv[0].c_invoice_id, SCHEMA2) : 'none', postings_shipment_euro: sb2,
+      line_tax: ls.map(l => `${l.m_product_id}:${l.c_tax_id}`).sort().join('|'), order_tax: KR.tax('c_ordertax', 'c_order_id', id), grand_total_cents: cents(h.grandtotal),
+      invoice_tax: inv.length ? KR.tax('c_invoicetax', 'c_invoice_id', inv[0].c_invoice_id) : 'none',
+      cost_qty_delta: deltaStr(Object.keys(cqBefore), cqBefore, p => cqK(Number(p))) };
+  };
+}
+
 // ================= corpus (spec §23) =================
 const POSDT = C.dt.pos, STDDT = C.dt.std;
-const sc = (id, facts) => ({ id, facts, legacy: legacyRun, local: localRun(0) });
+const sc = (id, facts) => ({ id, facts, legacy: S_KERNEL ? legacyRunK : legacyRun, local: S_KERNEL ? kernelRun(0) : localRun(0) });
 // VOCAB_MESSAGE_CATALOG §19.19 (derived how-to): per scenario, the table and document type its LEGACY push writes, read from the descriptor it pushes (descFor), never from the scenario's name
 const META = {};
 const metaOf = id => META[id] || (PUSHES[id] && PUSHES[id].length ? { ...PUSHES[id][PUSHES[id].length - 1], pushes: PUSHES[id].length } : null);
@@ -934,8 +970,8 @@ const metaLine = r => { const m = metaOf(r.id); return m ? log(`§SCN_META ${r.i
 const corpus = [
   sc('S1-pos-sale', { doctype: POSDT, lines: [{ product: 123, qty: 1 }] }),
   sc('S2-product-not-on-pricelist', { doctype: POSDT, lines: [{ product: 122, qty: 1 }] }),
-  { id: 'S3-client-keyed-price', facts: { doctype: POSDT, lines: [{ product: 123, qty: 1 }], keyedPrice: 10 }, legacy: legacyRun, local: localRunAD() },   // spec §39: the AD-window path is the twin of a keyed order
-  { id: 'S2b-keyed-price-product-not-on-pricelist', facts: { doctype: POSDT, lines: [{ product: 122, qty: 1 }], keyedPrice: 10 }, legacy: legacyRun, local: localRunAD() },
+  { id: 'S3-client-keyed-price', facts: { doctype: POSDT, lines: [{ product: 123, qty: 1 }], keyedPrice: 10 }, legacy: S_KERNEL ? legacyRunK : legacyRun, local: S_KERNEL ? kernelRun(0) : localRunAD() },   // spec §39: the AD-window path is the twin of a keyed order
+  { id: 'S2b-keyed-price-product-not-on-pricelist', facts: { doctype: POSDT, lines: [{ product: 122, qty: 1 }], keyedPrice: 10 }, legacy: S_KERNEL ? legacyRunK : legacyRun, local: S_KERNEL ? kernelRun(0) : localRunAD() },
   sc('S11-pos-sale-costed-product', { doctype: POSDT, lines: [{ product: 137, qty: 1 }] }),   // §48: was 136 (costed qty exhausted on the pilot)
   sc('S4-unknown-product', { doctype: POSDT, lines: [{ product: 999999, qty: 1 }] }),
   sc('S6-standard-order', { doctype: STDDT, lines: [{ product: 123, qty: 1 }] }),
@@ -994,6 +1030,7 @@ const quirks = [
   if (process.env.M3_ONLY) { const keep = corpus.filter(c => c.id.startsWith(process.env.M3_ONLY)); corpus.length = 0; corpus.push(...keep); }
   for (const c of corpus) META[c.id] = { table: descFor(c.facts).header.table, doctype: c.facts.doctype };
   tick('setup');
+  log(`§M3_ENGINE arm=S-corpus side=${S_KERNEL ? 'kernel ootb=' + (await kernelOnce()).sha : 'FORK (scripts/doc_poster.js + erp_engine.js)'}`); if (!S_KERNEL) forkArms.push('S-corpus');
   const rows = await R.run(corpus, spec, quirks, { log });
   const only = process.env.M3_ONLY, keepOnly = list => only ? list.filter(x => x.id.startsWith(only)) : list;
   const onlyExit = extra => { for (const r of rows.concat(extra || [])) { metaLine(r); } for (const r of rows.concat(extra || [])) log(`§SCN_DETAIL ${r.id} legacy=${JSON.stringify({ ...r.legacy, _order: undefined })} sqlite=${JSON.stringify(r.sqlite)}`); log('§M3_VERDICT ONLY ' + only); process.exit(0); };
@@ -1027,8 +1064,6 @@ const quirks = [
     { id: 'PI-REJ-unknown-product', facts: { id: 'PIR', lines: [{ product: 999999, loc: 101, book: 0, count: 1 }] }, legacy: legacyInventory, local: localInventory(0) }]), piSpec, quirks, { log });
   rows.push(...pirows);
   tick('PI');
-  // §G6-j: ONE kernel instance for every arm that runs on the shipped engine (as one pilot DB serves every arm on legacy)
-  let _kernel = null; const kernelOnce = async () => _kernel || (_kernel = await require('./kernel_side').open({ ootb: OOTB, today: TODAY, log }));
   // FULL CYCLE Order-to-Cash (spec §64): six chained steps, legacy first, compared after EVERY step (each step its own key set)
   if (!only || 'O2C'.startsWith(only.slice(0, 3)) && only.startsWith('O2C')) {
     // §G6-SPEC slice 1: the O2C arm's SQLite side = the SHIPPED kernel (BRIDGE_OOTB) by default; M3_O2C_ENGINE=fork = the old scripts/ side. The opt-in guard (#1862) is lifted by §G6-c:
@@ -1151,7 +1186,7 @@ const quirks = [
   const withEx = R.classify('x', d0, [{ scenario: 'x', key: 'k', evidence: 'e', exemption: 'user 2026-10-09: "<words>"' }])[0];
   out('§M3_QUIRK_NEEDS_EXEMPTION', noEx.verdict === 'SQLITE-GAP' && withEx.verdict === 'LEGACY-QUIRK', `no exemption ⇒ ${noEx.verdict}; with the user's exemption ⇒ ${withEx.verdict}`);
   // negative control: a SQLite side that is off by one cent MUST be reported as a gap
-  const neg = await R.run([{ id: 'NEG-control', facts: { doctype: POSDT, lines: [{ product: 123, qty: 1 }] }, legacy: legacyRun, local: localRun(1) }], spec, quirks, { log });
+  const neg = await R.run([{ id: 'NEG-control', facts: { doctype: POSDT, lines: [{ product: 123, qty: 1 }] }, legacy: S_KERNEL ? legacyRunK : legacyRun, local: S_KERNEL ? kernelRun(1) : localRun(1) }], spec, quirks, { log });
   out('§M3_NEGATIVE_CONTROL', neg[0].verdict === 'SQLITE-GAP' && neg[0].gaps.some(g => g.key === 'total_cents') && neg[0].gaps.some(g => g.key === 'postings'), `+1 cent on the SQLite side ⇒ verdict=${neg[0].verdict} (must be SQLITE-GAP on total_cents AND postings)`);
   // negative control for the void key set: +1 cent on the SQLite original invoice MUST surface as a gap on post_inv_orig
   const vneg = await R.run([{ id: 'NEG-void-control', facts: { doctype: POSDT, action: 'VO', lines: [{ product: 137, qty: 1 }] }, legacy: legacyVoid, local: localVoid(1) }], voidSpec, quirks, { log });
@@ -1232,6 +1267,6 @@ const quirks = [
   log(`§M3_INCONCLUSIVE_KEYS ${incKeys.join(',') || 'none'}`);
   log(`§M3_FINDINGS sqlite_gaps=${gaps.length} (${[...new Set(rows.filter(r => r.verdict === 'SQLITE-GAP').map(r => r.id))].join(',') || 'none'}) — these are the parallel-run product, not harness failures`);
   tick('harness-checks');
-  log(`§M3_VERDICT HARNESS-${fails ? 'FAIL' : incon ? 'PASS-with-INCONCLUSIVE' : 'PASS'} fails=${fails} inconclusive=${incon} findings=${gaps.length} inconclusive_keys=${incKeys.length} kernel_arms=${['O2C', 'P2P'].filter(a => !forkArms.includes(a)).join(',') || 'none'} fork_arms=${forkArms.concat(['F9', 'S-corpus', 'single-doc arms']).join(',')}`);
+  log(`§M3_VERDICT HARNESS-${fails ? 'FAIL' : incon ? 'PASS-with-INCONCLUSIVE' : 'PASS'} fails=${fails} inconclusive=${incon} findings=${gaps.length} inconclusive_keys=${incKeys.length} kernel_arms=${['S-corpus', 'O2C', 'P2P'].filter(a => !forkArms.includes(a)).join(',') || 'none'} fork_arms=${forkArms.concat(['F9', 'S12-void', 'single-doc arms']).join(',')}`);
   process.exit(fails ? 1 : 0);
 })().catch(e => { log('§M3_VERDICT HARNESS-FAIL exception ' + e.stack); process.exit(2); });
