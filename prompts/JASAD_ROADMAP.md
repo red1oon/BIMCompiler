@@ -1153,6 +1153,39 @@ You are the builder of ONE batch of an existing, specified lane. Do not redesign
 - Append your status to nothing: the lead writes the roadmap's STATUS from your report.
 
 ### STATUS — G2b (the builder appends here)
+- **B3 BUILT, DRAFT PR #4289 (2026-12-22, twenty-third session; bim-ootb #4285, branch `feat/jasad-g2b-b3` `97124c733` over main `e0d1bc237`; one
+  Opus builder, stopped once by the lead for a machine-side reason and resumed in the same worktree; +230 / −148 in 28 files). CHECKED BY THE
+  LEAD:** W-DICT-SAVE re-run on the branch, `§DICT_SAVE_W sites=91 files=24 tables=32 moved_proved=91/91 same_rows=91/91 binding_same=91/91
+  text_same=91/91 dict_exact=91/91 … calls_with_row=91/91 calls_in_dictionary=91/91 frozen_same_as_commit=91/91 hand_writes_left=0 stays=41
+  stays_in_tree=41 contract=PASS(undeclared=0 lost=0) page_loads_engine=Y(viewer,modeller,ifc_open_worker) fixtures=5/5 verbs_proved=6/6
+  engine_bytes=5249 planted=17/17 red=9/9 verdict=PASS` · the builder's `§MANIFEST_CHECK … order_check=PASS deps_declared=328 unreviewed=0 …
+  verdict=PASS` · `§BROKEN … lost_writer=0 … verdict=CLEAN` · `§CI_LOCAL steps=29 ran=25 passed=25 failed=0 skipped=4 … verdict=PASS` ·
+  `§RATCHET_GATE ratchets=9 … same=8 better=1 worse=0 … verdict=PASS`.
+  **Moved 56 of 90:** the Modeller 37 of 70 (`kernel_ops` 6 of 6, the `drawn_*` tables, `geom_assets`, `source_shape_line`,
+  `element_source_shape`, `project_metadata` 3 of 4 …) and 19 of the 20 Viewer saves that had waited for the Modeller (`c_projectphase` 6,
+  `c_projectline` 4, `c_order` 3, `c_project` 3, `c_orderline` 2, `c_projecttask` 1 of 2). The Modeller's page AND its IFC-open worker load
+  the engine. Ratchet `hand_written_row_saves` 177 → **121**, `gate: true`; the three live sessions (Revit, parity, one more) were told once
+  by the lead before the merge.
+  **Stay, 34, each a row with its reason:** 27 only because the freeze script pairs ONE array of values and these prepared statements get
+  theirs one by one, `run(a, b)` (25 in the shared IFC extractor `modeller/dxf2bim/ifc_extract_core.js`, 2 in `modeller/tools/extract_ifc2db.js`)
+  · 2 on `ifc_grid_axis` (its CREATE is text in `common/ifc_grid_read.js`: no schema to prove against) · 3 whose values are in a variable ·
+  `viewer/proj_fold.js:348` (columns added at run time) · `modeller/tools/mine_storey_floor.js:27` (a line of a generated SQL patch file, not
+  a database call: the ratchet counts it, the freeze script rightly refuses it).
+  **The lead's own check:** the three tool changes read line by line (the freeze script's `<file>:<line>#2` for a line with two saves; the
+  witness's schema rule skips an ALTER of a column the CREATE already has, the only error it swallows, with a planted case: all the
+  `kernel_ops` moves rest on it; the page check now covers both pages and the worker, with a red). The op-log writes of
+  `modeller/kernel_ops.js` (insert, the two hash-chain updates, the import insert, the delete) name the same columns as before. Page × file,
+  X of N by a script of the lead's: 20 of 21 (file, page) pairs have the engine before the file; the one without is the root `index.html` →
+  `viewer/vertex_weld.js`, known since B2 (that page never calls `weldDb`). `erp/write_capture.js` wraps the handle's `run` / `prepare`, which
+  the engine calls: W-POST-FOLD on the branch and on main, `§WITNESS_POST_FOLD pass=6 fail=0 inconclusive=0 verdict=PASS` both.
+  **⚠ The builder's mistake, repaired:** one `gen_code_dict.js --app modeller` without `CODE_FACTS_DICT` replaced the SHARED dictionary with a
+  Modeller-only one read from its worktree (`CF_Meta root=/tmp/wt-ootb-jasad-g2b-b3`, 182 modules). Rebuilt by the lead from the shared
+  checkout: `§CODE_DICT app=viewer+modeller+erp files=961 …`, `root=<the shared checkout>`. The trap is already in the resume block; a
+  builder's brief now says it in the "may NOT run" list, not only in Method.
+  **Not proved beyond W-DICT-SAVE (no browser was run):** the saves of `viewer_db_export.js`, `lod/lod_ui.js` and `storeRealGeometry`; the
+  worker by its import order, not by running it. 16 node witnesses fail on main and the same after (listed in the PR).
+  **NEXT in G2b, B3b (READY, small tool change first):** the freeze script reads a prepared statement whose values are given one by one
+  (`stmt.run(a, b)`); then the 27 sites, with the import timed before and after (Decided 5: slower by more than 3 % = not moved).
 - **B2b ✅ MERGED AND LIVE (bim-ootb #4280 → main `93551534f`; main's CI and the Pages deploy green on it; fetched back: the live
   `common/dict_save.js` is `(function(ROOT){…` (the deploy minifies it), the live Viewer page loads `dict_save.js?v=aebb7e3f`). The PR's CI run read whole: `fast-checks`, `live-json-editor`, `e2e-tests` green; on the runner
   `§DICT_SAVE_W … new_fixtures=3/3 gone=0 … frozen_same_as_commit=0/0(35 not in this clone) …`, `§RATCHET_GATE ratchets=8 … worse=0 verdict=PASS`,
