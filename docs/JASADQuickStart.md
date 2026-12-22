@@ -113,7 +113,7 @@ with a log line · select, then say "this" · rules live in CLAUDE.md · rewind,
 
 | # | Do | Expect | If not |
 |---|---|---|---|
-| 30 | `cf help` | four headings, *Ask the code / Ship safely / Look at data / This session*, about 19 verbs under them | an old checkout: `git pull`, then again |
+| 30 | `cf help` | four headings, *Ask the code / Ship safely / Look at data / This session*, about 25 verbs under them | an old checkout: `git pull`, then again |
 | 31 | `cf dict`, then read its end (`cf dict \| tail -8`) | a line `§CODE_DICT app=viewer+modeller+erp files=…` with `same_as_sqlite=N/N` (the two numbers equal) and the last line `§CODE_DICT_OUT file=…` (where it was written; set `CODE_FACTS_DICT=<file>` to build a private one) | "Cannot find module": run `node scripts/setup.js` first |
 | 32 | `cf q @` | about 19 saved questions, each with an example, from `@writers` to `@proves` | |
 | 33 | `cf q @writers element_transforms` | a table File / Line / FunctionName / Mode / Certainty and a last line "about 26 row(s)"; open one File at its Line | a line "stale": run step 31 again |
@@ -128,7 +128,7 @@ with a log line · select, then say "this" · rules live in CLAUDE.md · rewind,
 | 42 | Pack and install the add-on again (step 0b), Reload Window; in `viewer/grid_drag.js`, cursor inside `onPointerUp`, Ctrl+Shift+P → "Show what this function touches" | a panel beside the code: the rows of step 40's function, 20 tiles (one per kind of element, all lit orange "writes: moves": it writes `element_transforms`), its steps; a click on a row jumps there; the panel follows the cursor | nothing is run; rows with no place on the building are under "Not on the picture" |
 | 43 | The panel of step 42, cursor inside `onPointerUp` | a third picture, "On the app": one tile per FILE that sets a field this function uses (blue reads, orange sets, green calls), e.g. a tile `city.js` "reads: db" | "(2 by name only)" on a tile: tied by the name `A` alone, not by its declaration; a field no file sets is under "Not on the picture" |
 
-<!-- check step=30: cf help => lines(/^  [a-z]+ /)~19 has(/^Ask the code$/) has(/^Ship safely$/) has(/^Look at data$/) has(/^This session$/) -->
+<!-- check step=30: cf help => lines(/^  [a-z]+ /)~25 has(/^Ask the code$/) has(/^Ship safely$/) has(/^Look at data$/) has(/^This session$/) -->
 <!-- check step=31: cf dict => has(/^§CODE_DICT app=viewer\+modeller\+erp .*same_as_sqlite=(\d+)\/\1 /) has(/^§CODE_DICT_OUT file=/) -->
 <!-- check step=32: cf q @ => lines(/^  @/)~19 -->
 <!-- check step=33: cf q @writers element_transforms => rows~26 -->
@@ -141,5 +141,5 @@ with a log line · select, then say "this" · rules live in CLAUDE.md · rewind,
 <!-- check step=42: vscode -->
 <!-- check step=43: vscode -->
 
-**What these tools do not do yet:** Run & Ship does not commit, open a PR, merge or deploy; "Fetch back" is the only button that uses the
-network. Newer verbs (`cf impact`, `cf ratchet`, `cf new`) are in the [JASAD Developer Guide](JASADDeveloperGuide.md), §2 and §5.
+**What these tools do not do yet:** Run & Ship does not commit, open a PR or merge. It deploys only when you press "Deploy main now"; that button and
+"Fetch back" are the only two that use the network. Newer verbs (`cf impact`, `cf ratchet`, `cf new`) are in the [JASAD Developer Guide](JASADDeveloperGuide.md), §2 and §5.

@@ -1,5 +1,5 @@
 ---
-description: JASAD Technical Guide — how the Code Dictionary is built and how sure each row is; every CF_ table and column, the writers contract, the ratchets, the where-used chain, the save engine, the limits, how to extend it, the SDK pack plan.
+description: JASAD Technical Guide — how the Code Dictionary is built and how sure each row is; every CF_ table and column, the writers contract, the ratchets, the where-used chain, the save engine, the limits, how to extend it, what the SDK is.
 ---
 
 # JASAD Technical Guide
@@ -28,7 +28,7 @@ tools hold no knowledge of the code themselves: an answer is a row, or a named r
 | The baselines | `devtools/code-facts/ratchets.json` | the numbers that must not get worse |
 
 **One implementation per answer.** Each verb's logic is one file that returns rows; the terminal and the add-on both call it. Everything here is
-developer-side: no app page loads any of it. (The one planned exception is the save engine of [§8](#8-the-dictionary-saves-engine), which is app code.)
+developer-side: no app page loads any of it. (The one exception is the save engine of [§8](#8-the-dictionary-saves-engine), which is app code.)
 
 ---
 
@@ -255,12 +255,13 @@ A verdict is `SAME`, `BETTER` or `WORSE`. A command that prints no number is a F
 | `app_surface_untied` | files whose `A` / `APP` the parse cannot tie to the shared object | 0, down |
 | `code_dict_parse_errors` | app files the dictionary cannot parse | 0, down |
 | `code_dict_dynamic` | statements whose table name is built at run time | 360, down |
-| `code_dict_handles` | distinct database handle names that SQL is called through | 240, down |
+| `code_dict_handles` | distinct database handle names that SQL is called through | 245, down |
 | `code_dict_calls_ambiguous` | calls that land on more than one function | 385, down |
 | `functions_outlined_pct` | named functions with an outline, in percent | 95.78, up (tolerance 0.5) |
 | `table_contract_undeclared` | table writers not declared | 0, down |
 
-The others (start-up bytes, memory, file length, vendored copies …) are measured locally and do not stop a pull request. All of them on one page:
+The others (start-up bytes, memory, file length, vendored copies, the hand-written row saves of the Viewer and the Modeller: 200, down …) are measured locally and
+do not stop a pull request. All of them on one page:
 `code-facts ratchet --scorecard` ([Developer Guide §9.2](DeveloperGuide.md#92-changes-that-break-speed-or-memory)). What to do about a WORSE:
 [JASAD Developer Guide §5.4](JASADDeveloperGuide.md#54-when-the-gate-says-worse).
 
@@ -286,11 +287,44 @@ An editor follows names. Our code is coupled through tables and the shared objec
 - `impact --changed` takes the functions whose lines differ from `origin/main` and joins their `proved by` rows. It runs nothing, and it refuses a
   dictionary older than the change.
 
+### 7.1 What a change broke, and what may be cut
+
+*Arrives with bim-ootb #4268: `devtools/code-facts/fields.js` (`broken`, `unread`), `devtools/code-facts/comb.js` (`unread --reasons`, `--cut`). How to use them:
+[JASAD Developer Guide §5.5](JASADDeveloperGuide.md#55-what-did-my-change-break) and [§5.6](JASADDeveloperGuide.md#56-clean-a-field-nobody-reads). They ask the field index
+directly, so they need no built dictionary.*
+
+- **The sites file.** The field index (`scripts/gen_app_surface.js`) can also write every place that sets or reads a field, with file, line and how sure it is
+  (`APP_SITES.json`, asked for with `APPSURF_SITES=1`, only into a private folder). Both commands read that file. There is no second parser.
+- **The base index, once per commit.** `broken` needs the same file for the base commit. It unpacks that commit's `.js`, `.mjs` and `.html` files with `git archive`,
+  indexes them, and keeps the result in `~/.cache/bim_code_facts/sites/`. The key is the commit and the generator's own text, so a changed generator builds it
+  again. The line says `base_index=built` or `kept`.
+- **The own-write rule.** The index lists the place of a write as a read too. That place is not counted as a reader; if it were, no field would ever be unread.
+- **App or test.** A file with `test`, `witness`, `probe`, `spike` or `poc` in its path is a test. A test that sets a field is not a writer, and one that reads it gives
+  `TESTS-ONLY`, not `BROKEN`.
+- **The classes.** `--reasons` checks in a fixed order and gives the first reason that holds:
+
+| Class | The field stays because |
+|---|---|
+| `read by a test` | a test still reads it |
+| `set in a page or a module file` | a write is not in a `.js` file |
+| `fenced` · `skipped (--skip)` | the file is on the fences list, or you left it out |
+| `a write the index does not tie exactly` | the write is not proved to be on the shared object |
+| `named elsewhere in this repo` · `named in another repo` | the name stands somewhere else as `.name` or as a quoted word (`.md` and `.gen.json` files are not searched) |
+| `the write is inside a larger expression` · `the write is the whole body of an if or a loop` | taking it out would change something else |
+| `a function nobody calls` · `the value comes from a call` | the value is more than a plain one: a person decides |
+| `CUT` | none of the above |
+
+- **The fences file.** `devtools/code-facts/fences.json` names the files the tool lists and never edits: `name`, `match` (a regular expression over the path) and
+  `why`. Two today: the film family and the 4D schedule files. A fence is lifted by its owner, by removing its line in a reviewed pull request.
+- **The cut.** Whole statements are removed and the file is parsed again; one that no longer parses is left as it was and counted as `refused`.
+
+The witness is `devtools/code-facts/tests/witness_broken.js` (W-BROKEN).
+
 ---
 
 ## 8. The dictionary save's engine
 
-**State, 2026-12-22: merged and live (bim-ootb pull request #4262); a pilot on one table.** How to call it:
+**State, 2026-12-22: merged (bim-ootb pull requests #4262 and #4267); a pilot on five Viewer tables.** How to call it:
 [JASAD Developer Guide §6](JASADDeveloperGuide.md#6-saving-through-the-dictionary-a-pilot).
 
 **Why.** Hand-written save statements, tests left out, measured 2026-12-22:
@@ -303,7 +337,7 @@ An editor follows names. Our code is coupled through tables and the shared objec
 
 The apps also hold 4,195 read statements. Reads are free-form and are not in the dictionary save's scope.
 
-**The design: one text builder, used twice.** `sqlOf(verb, table, columns)` returns the SQL text. The app calls it to run a save; the generator calls it to read one.
+**The design: one text builder, used twice.** `sqlOf(verb, table, columns, where)` returns the SQL text (`where`: the condition's columns, for an update only). The app calls it to run a save; the generator calls it to read one.
 So, for a literal row, the dictionary judges exactly the statement the app will run.
 
 | Decision | Reason |
@@ -323,14 +357,16 @@ So, for a literal row, the dictionary judges exactly the statement the app will 
 | a literal table, a row built elsewhere | the table and the writer are kept; the columns are a run-time part |
 | a table name that is not a literal | `DYNAMIC` |
 
-**How it was proved.** The six old statements and the six new calls were run side by side on fresh databases and gave the same rows; each value still goes to the same
-column; the dictionary still names the writer; and planted mistakes were caught. The witness's own line, on the branch:
+**How it was proved.** Each old statement was kept before it moved (`common/tests/dict_save_sites.json`), then the old statement and the new call were run side by side on
+fresh databases: the same rows, and each value still goes to the same column. The dictionary reads each call as `EXACT`, and planted mistakes were caught. The witness's own
+line (W-DICT-SAVE), as pull request #4267 records it:
 
 ```
-§DICT_SAVE_W verbs=4 shapes=5 sites=6 steps=10 same_rows=6/6 site_binding_same=6/6 text_same=6/6 frozen_same_as_before=6/6 hand_writes_left=0 dict_exact=6/6 writer_kept=Y contract=PASS(undeclared=0) page_loads_engine=Y engine_bytes=3721 planted=4/4 red=4/4 verdict=PASS
+§DICT_SAVE_W sites=12 files=3 tables=5 moved_proved=12/12 same_rows=12/12 binding_same=12/12 text_same=12/12 dict_exact=12/12 steps=54 calls_with_row=12/12 calls_in_dictionary=12/12 frozen_same_as_commit=12/12 hand_writes_left=0 contract=PASS(undeclared=0 lost=0) page_loads_engine=Y fixtures=5/5 verbs_proved=6/6 engine_bytes=5134 planted=8/8 red=7/7 verdict=PASS
 ```
 
-**What it is not.** It is a pilot on one table. It has no update verb, and it is not joined to the ERP, which has its own save path with ids, stamps and a journal
+**What it is not.** It is a pilot on five tables, not the way every save works. No moved save uses `update` or `insertIgnore` yet: those two are proved on fixtures only. It is
+not joined to the ERP, which has its own save path with ids, stamps and a journal
 (`erp/ws_kernel.js`).
 
 ---
@@ -397,12 +433,12 @@ have been small (about 2 MB; 5.5 MB with the course book), but everything in it 
 | the guides and the course | this site |
 | the source of a release | GitHub attaches it to every release by itself |
 
-**Not a download:** the built dictionary (59.8 MB, 14.2 MB gzipped). It is built from a copy of the repository in about 30 seconds.
+**Not a download:** the built dictionary ([JASAD Developer Guide §8](JASADDeveloperGuide.md#8-download) says why).
 
 **What is still to do:**
 
 | Step | What | State |
 |---|---|---|
 | 1 | a check that a FRESH copy of the repository plus the one set-up command gives working tools, borrowing nothing from the developer's own machine | planned |
-| 2 | each release carries a short JASAD section that links to the parts above and says why JASAD exists | waits for the author's read of that text |
+| 2 | each release carries a short JASAD section that links to the parts above and says why JASAD exists | merged (`JASAD.md`, bim-ootb pull request #4264): it starts with the next release |
 | not planned yet | JASAD on another JavaScript codebase | only when an outside developer asks |
