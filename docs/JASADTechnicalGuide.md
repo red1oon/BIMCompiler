@@ -381,32 +381,28 @@ measured on that commit.
 
 ---
 
-## 11. The SDK: how it will be packed
+## 11. The SDK: the repository itself, no separate download
 
-**State, 2026-12-22: a plan. Nothing of it is built.** What you can download today is in the
-[JASAD Developer Guide §8](JASADDeveloperGuide.md#8-download).
+**State, 2026-12-22: decided, not yet proved by its own check.** An earlier plan packed a `jasad-sdk-<version>.zip`. It was withdrawn the same day: the zip would
+have been small (about 2 MB; 5.5 MB with the course book), but everything in it already has a home, so a link is enough.
 
-**The principle: the pack is made from rows.** `devtools/sdk/sdk.json` will list what goes in (`from`, `to`, `why`), and `devtools/sdk/pack.js` will write
-`jasad-sdk-<version>.zip` from it. The terminal command's own files are not listed by hand: they are traced while its verbs run, so a new file cannot be left out.
+| Part of the SDK | Where it already is |
+|---|---|
+| the terminal command and its files | the repository: `devtools/code-facts/` and the 34 files it loads (0.33 MB) |
+| its libraries (`espree`, `acorn`, `acorn-jsx`, `eslint-visitor-keys`, `sql.js`) | fetched by the one set-up command, `node scripts/setup.js` ([Developer Guide §3](DeveloperGuide.md#3-start-from-scratch-download-run-set-up-vs-code)) |
+| the VS Code add-on | `devtools/vscode/code-facts/`; packed as `code-facts-0.1.0.vsix` (82,926 bytes) on the releases page |
+| sample data | `devtools/code-facts/starter/` |
+| the witness kit | `witness_kit/` |
+| the save engine | `common/dict_save.js` ([§8](#8-the-dictionary-saves-engine)), merged 2026-12-22 |
+| the guides and the course | this site |
+| the source of a release | GitHub attaches it to every release by itself |
 
-| In the zip | From | Today |
+**Not a download:** the built dictionary (59.8 MB, 14.2 MB gzipped). It is built from a copy of the repository in about 30 seconds.
+
+**What is still to do:**
+
+| Step | What | State |
 |---|---|---|
-| `bin/`, `lib/`: the terminal command | `devtools/code-facts/` and the files it loads | 34 of our files, 0.33 MB |
-| `vendor/`: its libraries, with their licences | `espree`, `acorn`, `acorn-jsx`, `eslint-visitor-keys`, `sql.js` | taken from `node_modules` |
-| `addon/`: the VS Code add-on | `devtools/vscode/code-facts/` | 82,926 bytes, already on the releases page |
-| `starter/`: sample data | `devtools/code-facts/starter/` | in the repository |
-| `witness_kit/` | `witness_kit/` | in the repository |
-| `common/dict_save.js`: the save engine | [§8](#8-the-dictionary-saves-engine) | merged 2026-12-22 |
-| `docs/`: the hands-on sheet and the course book | this site | live |
-| `LICENSE` (MIT), `VERSION` | the repository; the add-on's version | |
-
-**Not in the zip:** the built dictionary (59.8 MB, 14.2 MB gzipped). The SDK's first command builds it from a clone, in about 30 seconds.
-
-**The order:**
-
-| Step | What | When |
-|---|---|---|
-| 1 | the pack, proved in an empty folder with no repository, no install and no network | after the save pilot is merged |
-| 2 | the unpacked SDK gives the same answers against a fresh clone as the commands inside the tree | after step 1 |
-| 3 | the zip attached to each release, beside the add-on | the author decides |
+| 1 | a check that a FRESH copy of the repository plus the one set-up command gives working tools, borrowing nothing from the developer's own machine | planned |
+| 2 | each release carries a short JASAD section that links to the parts above and says why JASAD exists | waits for the author's read of that text |
 | not planned yet | JASAD on another JavaScript codebase | only when an outside developer asks |

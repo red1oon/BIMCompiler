@@ -42,9 +42,8 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | L1 | `CF_DataName` + `q @pset-flow <name>`: follow a property-set NAME (found on the .rvt stand-in bug) | 1 Read | ✅ bim-ootb #4260 | nothing |
 | ⛔ G1 | The commit gate RUNS the impact's witnesses | 2 Trust | OWNER | "May the bump gate run the witnesses of files that read what a changed file writes, within the 10-minute budget?" |
 | G2a | The dictionary save: ONE generic save function (`common/dict_save.js`), pilot on `saved_sections` | 3 Write | ✅ bim-ootb #4262, live (owner's "Yes" 2026-12-22; W-DICT-SAVE PASS) | nothing |
-| ⛔ G2 | Widen the dictionary save beyond the pilot table | 3 Write | OWNER, after G2a's RESULT | "The pilot gave identical rows on one table. Move the Viewer's other single-writer tables to it?" |
-| M1 M2 | The JASAD SDK: `devtools/sdk/pack.js` + `sdk.json`, run outside the repo and against a fresh clone | 5 Community | PLANNED (owner 2026-12-22), READY after G2a | G2a |
-| ⛔ M3 | The SDK attached to every release | 5 Community | OWNER | "Attach `jasad-sdk-<version>.zip` to every bim-ootb release, next to the add-on file?" |
+| G2b | Widen the dictionary save: every ROW save of the Viewer (open files), then the Modeller; two more verbs + a prepared form | 3 Write | READY (owner 2026-12-22: "As SDK it's ok to be truly comprehensive right?"), one Opus builder, batches B1 to B3 | G2a (merged) |
+| M | The JASAD SDK = the repository itself + the add-on file + the guides, LINKED from each release; no separate zip (owner 2026-12-22) | 5 Community | M2 READY (a fresh copy + one command gives working tools) · ⛔ M3 the release's JASAD section: the owner reads the README text first | the owner's read of the draft |
 | ⛔ G3 | The add-on as a released install file | 5 Community | ✅ #4249 (WAITING for the next release to carry the file) | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
 | ⛔ G4 | One loader for the viewer / modeller in place of the bookmarks | 4 One door | OWNER | changes shipped plugin files; "Do it now, or after the windows (D1) are in use?" |
 | ⛔ G5 | Tutorial languages | 5 Community | OWNER | "Which languages after English?" |
@@ -1008,10 +1007,74 @@ written tables have exactly one writer file.
 
 ---
 
+## G2b — WIDEN THE DICTIONARY SAVE: every row save of the Viewer, then the Modeller   (owner 2026-12-22; READY, one Opus builder, batch by batch)
+
+**Owner, 2026-12-22**, asked whether to widen the save engine beyond the pilot table: ***"As SDK it's ok to be truly comprehensive right?"***
+Read by the session as his go to widen (said back to him in one line; he did not stop it). This closes ⛔ G2.
+
+**What "comprehensive" can honestly mean, measured 2026-12-22 on bim-ootb main `355986291`** (the dictionary's W rows, tests left out; the
+classifier is a text shape test over `CF_TableAccess.SqlText`, re-measure with the builder's own parse before quoting):
+
+| Shape of the hand-written save | Viewer, open files | Viewer, fenced files | Modeller | What it needs |
+|---|---|---|---|---|
+| insert / replace / remove / clear, columns named | 25 | 22 | 16 | nothing: the four verbs |
+| insert with NO column list (`INSERT INTO t VALUES (?,…)`) | 30 | 12 | 44 | the call must name the columns: taken from the table's own `CREATE`, proved by the same-rows check |
+| update, `SET a=?, b=? WHERE k=?` | 32 | 10 | 4 | a fifth verb, `update(db, table, set, where)` |
+| insert-or-ignore | 4 | 1 | 6 | a sixth verb, `insertIgnore` |
+| a save that COMPUTES in SQL (an expression, a sub-select, an upsert, a where that is not `=`) | 52 | 23 | 25 | **stays hand-written.** It is not a row save; the engine does not grow into a second SQL |
+| the table's name is known only at run time | 8 | 0 | 5 | stays; the dictionary already lists it as `DYNAMIC` |
+| already through the engine | 6 | 0 | 0 | done (G2a) |
+| **all** | **157** | **68** | **100** | |
+So the reachable part is 91 of the Viewer's 151 remaining open statements and 70 of the Modeller's 100; the rest stay, COUNTED and LISTED, never
+quietly dropped. **Fenced = not touched** without the owner lifting the fence: the film / camera families (`fx_*`, `effects*`, `cinema_path_editor*`,
+`maxq_*`, `cinema_maxq*`) and the 4D files (`schedule_gate`, `schedule_author`, `support_sweep`, `cpm_schedule`, `rates`, `tm_*`). About half the
+statements go through `db.prepare(…)` and a loop (the import writes thousands of rows): the engine needs a prepared form, or the import gets slower.
+
+### Decided (session; do not re-open)
+1. **The engine grows by exactly what the table above names:** `update(db, table, set, where)` (both objects must have a key; `where` is equality
+   joined by AND, as `remove`) · `insertIgnore(db, table, row)` · `prepare(db, verb, table, cols)` → the database's own prepared statement for
+   `sqlOf(verb, table, cols)` (the caller binds and frees it as it does today; a loop of thousands of rows keeps ONE statement). `sqlOf` stays the
+   one builder; `VERBS` lists every verb; the dictionary's call rule reads `DictSave.prepare(db, '<verb>', '<table>', ['a','b'])` the same way.
+2. **A site moves only when its proof passes; a site that cannot be said identically stays as it is**, with a row in the list of unmoved sites
+   (file, line, reason). No verb is invented to move one awkward site.
+3. **The proof is one table-driven witness, X of N.** `common/tests/dict_save_sites.json` holds, per moved site, the OLD statement text and its
+   argument expressions, written ONCE by a script from the tree BEFORE the move (`scripts/dict_save_freeze.js`, a parse; never hand-typed) and
+   committed with the batch. W-DICT-SAVE reads it: per site `same_rows` (old statement against the engine on a real SQLite database with the
+   table's schema), `binding_same` (old column → value pairing against the call's), `dict_exact`; N = the sites in the file, and a second N =
+   every engine call the dictionary finds (a call with no frozen row = FAIL: nothing moves unproved). The G2a six become the file's first rows.
+4. **A ratchet says how far it has gone:** `hand_written_row_saves` (viewer, modeller: the W rows of the four movable shapes whose handle is not
+   `DictSave.*`), direction down, in `ratchets.json`; it falls with each batch and can never rise unseen.
+5. **Batches, each ONE bim-ootb PR, read whole before merge, the live site fetched back after:**
+   B1 the engine's two verbs + `prepare` + the freeze script + the table-driven witness, and the Viewer's open single-writer tables ·
+   B2 the Viewer's open tables with several writers · B3 the Modeller · B4 (owner) the fenced files, only if he lifts the fence.
+   The import path (`viewer/import_db_builder.js`, `import_worker.js`) is timed before and after on one real import (`§IMPORT` time in the log,
+   stated in STATUS); slower by more than 3 % = that file is not moved.
+6. **Loading.** The Modeller loads `common/dict_save.js` as the Viewer does (one `modeller/modules.json` row) in B3, not before.
+
+### STATUS — G2b (the builder appends here)
+
+---
+
 ## M — THE JASAD SDK: one download for a developer   (owner 2026-12-22: *"Also plan for a JASAD SDK that developers can download. Update DeveloperGuide."*; a PLAN, nothing built)
 
-**What it is, in one line.** One file a developer downloads to read, check and extend our apps the JASAD way, without first learning
-where each tool lives in the repository.
+**▶ REVISED BY THE OWNER, 2026-12-22 (this block wins over M1 and M3 below).** Asked "Attach `jasad-sdk-<version>.zip` to every release?" he
+answered: *"Attaching zip? Won't that be heavy? Why not just link? And must all users who wishes local needs it? But as a suggestion with link is
+fine, the README in release can explain the vibe coded usage and why I am concerned of AI outage as free as in freedom not dependence."* and, on
+the README: *"Yes say free as in freedom begins with ability to change the code to fit what you want etc.."*
+- **No separate zip.** Measured, it would have been small (about 2 MB; 5.5 MB with the course PDF), but everything in it already has a home: the
+  tools are in the repository, GitHub itself attaches the source to every release, the add-on file is already an asset (G3), the guides and the
+  course are on the docs site. **M1 (the pack) is WITHDRAWN.**
+- **Nobody who only USES the apps needs it**, local and offline users included: the apps run from the site with nothing installed. The SDK is for
+  a person who wants to read or change the code.
+- **The SDK is therefore:** the repository at a release tag + ONE set-up command (`node scripts/setup.js`, Developer Guide §3) + the add-on file
+  + the JASAD Developer Guide, the JASAD Technical Guide and the course, **linked from each release** under a short JASAD section.
+- **M2 stays, revised:** the proof that a FRESH copy of the repository plus that one command gives working tools (below).
+- **M3 revised:** the release's JASAD section = the links + the README text on WHY (built with AI help, said openly; no dependence on an AI being
+  there; free as in freedom begins with the ability to change the code to fit what you want). It goes out in the owner's name: **he reads the
+  final text before it is public.** The draft is in his home folder beside his course sheet (`JASAD_README_draft.md`), shown to him in the
+  session of 2026-12-22; it is NOT in this file or any public page until he approves it.
+
+**What it is, in one line.** The way in for a developer who wants to read, check and extend our apps the JASAD way.
 
 **Who it is for (decided by the session, say so if wrong).** First: a developer who works on, or builds an add-on module for, the Viewer /
 Modeller / ERP. NOT yet: someone who wants JASAD on a different JavaScript codebase (M5 says what that would take).
@@ -1030,7 +1093,7 @@ Modeller / ERP. NOT yet: someone who wants JASAD on a different JavaScript codeb
 The tool names the three apps in five places (`new.js:15`, `pattern.js:45`, `gen_code_dict.js:539`, `sustain.js:29`, the help text) and
 finds its libraries through `witness_kit/paths.js` `nodeModule()` (the repo's, then the home checkout's).
 
-### M1 — `devtools/sdk/pack.js` + `devtools/sdk/sdk.json`: the pack, from rows   (READY after G2a merges; dev-side only)
+### M1 — WITHDRAWN 2026-12-22 (the owner: no separate zip; kept as the record of what was planned) — `devtools/sdk/pack.js` + `devtools/sdk/sdk.json`: the pack, from rows
 - `sdk.json` is the ONE list of what goes in (table-first): rows `{ "from": "<repo path or glob>", "to": "<path in the SDK>", "why": "…" }`.
   The command's own files are NOT listed by hand: `pack.js` takes them from a run-time trace of the verbs (the 34 files above came from
   such a trace; a static `require` scan finds only 1, the verbs load their libs late), so a new lib can never be left out.
@@ -1048,11 +1111,17 @@ finds its libraries through `witness_kit/paths.js` `nodeModule()` (the repo's, t
   counted 0, else INCONCLUSIVE for that claim); each vendored library carries its licence. **Planted:** a lib added to a verb and not to
   `sdk.json` is still packed (the trace). **Red:** a pack made from the static scan fails `traced_all_in`.
 
-### M2 — the SDK against a fresh clone   (READY after M1)
+### M2 — a fresh copy + one command gives working tools   (READY; revised 2026-12-22: no pack to unpack)
+`scripts/tests/witness_sdk_fresh.js`, `§SDK_FRESH_W setup= help= dict= contract_same= ratchet_same= addon_packs= no_home_checkout= verdict=`: a fresh
+`git clone --depth 1` of bim-ootb into a temp folder with an empty `HOME` (so nothing is borrowed from the developer's own checkout: the
+`paths.js` fallback to the home checkout must NOT be what makes it work), then `node scripts/setup.js`, then `code-facts help`, `dict`, `contract`
+×3, `ratchet`, `node devtools/vscode/pack.js`: each answers, and `contract` / `ratchet` print the same lines as inside the tree. Network is
+allowed for the clone and the set-up only. **Red:** the same run with the set-up step left out fails `dict` by name. The text below is the
+earlier form.
 From the unpacked SDK, with only a fresh clone of bim-ootb beside it: `dict --root <clone>` builds the three apps' dictionary; `contract`
 ×3 and `ratchet` print the SAME lines as the same commands run inside the tree (`§SDK_CLONE_W same_lines= verdict=`).
 
-### M3 — the SDK rides each release   (needs the owner's one answer below)
+### M3 — the release's JASAD section: links + the README on why   (revised 2026-12-22; needs the owner's read of the draft) — earlier form:
 `pack.js --attach <tag>` uploads `jasad-sdk-<version>.zip` next to the `.vsix` (the same step in `release-please.yml` /
 `auto-publish-release.yml` that G3 added); `§SDK_RELEASE_W` fetches the asset back and compares the hash.
 
@@ -1064,7 +1133,7 @@ that starts from the download. Until M3 is live the guide says plainly what can 
 The five places that name our apps become rows of one config file (apps, the shared object's name, the database handles' names); the
 field index and the late-binding rule assume our one shared object. Measure on one outside repository before promising it.
 
-### For the owner (one question, the only one that blocks M3)
+### For the owner — ANSWERED 2026-12-22 (the revised block at the top of this section); the question as it was asked:
 "Attach `jasad-sdk-<version>.zip` to every bim-ootb release, next to the add-on file?" Advice: yes; it is the tutorial's first step as
 one download, MIT, built from the tree by a witnessed pack.
 
@@ -1080,7 +1149,8 @@ one download, MIT, built from the tree by a witnessed pack.
   "§4.x" pointing at the wrong section would pass; those were read, not all of them. **Left with the old section numbers (listed, not edited):**
   bim-ootb `.github/workflows/ci.yml:122` and `devtools/code-facts/README.md:156`; bim-compiler `CLAUDE.md:385` (the old anchors still resolve).
   **A builder updating "the guide" now updates the JASAD Developer Guide or the JASAD Technical Guide, not `DeveloperGuide.md` §4.**
-- **M1 to M3: nothing built.** READY: M1, M2. ⛔ M3: the owner's one answer.
+- **2026-12-22, later: the owner revised the plan (top of this section): no zip, a link, a README on why.** M1 withdrawn; M2 READY in its revised
+  form; ⛔ M3 waits for his read of the README draft. Nothing built. The JASAD Developer Guide §8 and Technical Guide §11 say the same.
 
 ---
 
