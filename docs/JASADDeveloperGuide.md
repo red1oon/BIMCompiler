@@ -24,7 +24,7 @@ The tools of this guide have one name: **JASAD, "JS in AD"**: our JavaScript des
 | install it, and use it in the editor or a terminal | [§3](#3-code-facts-the-repos-own-vs-code-extension-and-terminal-command) |
 | ask which code reads or writes a table, a field, a name | [§4](#4-the-code-dictionary-the-code-as-tables-asked-with-query) |
 | check a change, or start new code | [§5](#5-check-a-change-write-a-change) |
-| save rows without writing SQL (a pilot, not live yet) | [§6](#6-saving-through-the-dictionary-a-pilot) |
+| save rows without writing SQL (a pilot on one table) | [§6](#6-saving-through-the-dictionary-a-pilot) |
 | put `main` on the live site | [§7](#7-deploying-from-vs-code-what-you-need) |
 | download something | [§8](#8-download) |
 
