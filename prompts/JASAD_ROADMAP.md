@@ -42,12 +42,12 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | L1 | `CF_DataName` + `q @pset-flow <name>`: follow a property-set NAME (found on the .rvt stand-in bug) | 1 Read | ✅ bim-ootb #4260 | nothing |
 | ⛔ G1 | The commit gate RUNS the impact's witnesses | 2 Trust | OWNER | "May the bump gate run the witnesses of files that read what a changed file writes, within the 10-minute budget?" |
 | G2a | The dictionary save: ONE generic save function (`common/dict_save.js`), pilot on `saved_sections` | 3 Write | ✅ bim-ootb #4262, live (owner's "Yes" 2026-12-22; W-DICT-SAVE PASS) | nothing |
-| G2b | Widen the dictionary save: every ROW save of the Viewer (open files), then the Modeller; two more verbs + a prepared form | 3 Write | B1 ✅ #4267 live · B2 ✅ #4276 (23 moved, 177 left) · B2b PR #4280 (a new save's row, W-DICT-SAVE in CI) · next B3 · READY (owner 2026-12-22: "As SDK it's ok to be truly comprehensive right?"), one Opus builder, batches B1 to B3 | G2a (merged) |
+| G2b | Widen the dictionary save: every ROW save of the Viewer (open files), then the Modeller; two more verbs + a prepared form | 3 Write | B1 ✅ #4267 live · B2 ✅ #4276 (23 moved, 177 left) · B2b ✅ #4280 live (a new save's row, W-DICT-SAVE in CI, the engine in the order check) · **next B3: the builder's brief is in section G2b** · READY (owner 2026-12-22: "As SDK it's ok to be truly comprehensive right?"), one Opus builder, batches B1 to B3 | G2a (merged) |
 | M | The JASAD SDK = the repository itself + the add-on file + the guides, LINKED from each release; no separate zip (owner 2026-12-22) | 5 Community | M2 READY (a fresh copy + one command gives working tools) · ⛔ M3 the release's JASAD section: the owner reads the README text first | the owner's read of the draft |
 | N0 N1 N3 N4 | The debt list of an outside review, fact-checked: guide numbers from the tools · witnesses through `paths.js` (609 hard-code a home path) · no fifth duplicate global · long functions counted by one rule | 2 Trust | READY (owner 2026-12-22), after G2b B1; N1 rides M2 | nothing |
 | N2 | Phantom fields down (136): the owner's own first job with the tools, one field per commit | 3 Write | READY, not for a builder first | the owner's time |
 | N5 | The 506 old copies under `build/scriptor/*/_kw_old/` in BIMCompiler: DELETED | 2 Trust | ✅ 2026-12-22 (owner: "Ok proceed delete stale") | "Delete them (after a check that no script reads them)? `deploy/live/` stays." |
-| O | NAMES and the comb: `code-facts broken` (what did my change break, as an editor lists compile errors) · `code-facts unread` (fields set for nobody) · a naming standard for NEW names | 1 Read / 3 Write | O1 ✅ O3 first cut ✅ (18 fields) · O2 guides ✅ · O4 the VS Code button ✅ · O5 the KEEP mark + O1b two ratchets BUILT (#4279) · **next: the next cuts (O3 a to e)** | nothing |
+| O | NAMES and the comb: `code-facts broken` (what did my change break, as an editor lists compile errors) · `code-facts unread` (fields set for nobody) · a naming standard for NEW names | 1 Read / 3 Write | O1 ✅ O3 first cut ✅ (18 fields) · O2 guides ✅ · O4 the VS Code button ✅ · O5 the KEEP mark + O1b two ratchets ✅ #4282 · **next: the next cuts (O3 a to e)** | nothing |
 | P | The online documentation reviewed by a script and a reader: a site-wide link checker, a second pass on the four developer pages | 5 Community | ✅ BIMCompiler #2108, published · 3 items OPEN (ZIP without a service worker, the Modeller hover index, pictures on the language sites) | their owners |
 | ⛔ G3 | The add-on as a released install file | 5 Community | ✅ #4249 (WAITING for the next release to carry the file) | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
 | ⛔ G4 | One loader for the viewer / modeller in place of the bookmarks | 4 One door | OWNER | changes shipped plugin files; "Do it now, or after the windows (D1) are in use?" |
@@ -1153,7 +1153,8 @@ You are the builder of ONE batch of an existing, specified lane. Do not redesign
 - Append your status to nothing: the lead writes the roadmap's STATUS from your report.
 
 ### STATUS — G2b (the builder appends here)
-- **B2b BUILT, PR #4280 a DRAFT held for the close; its CI run read whole: `fast-checks`, `live-json-editor`, `e2e-tests` green; on the runner
+- **B2b ✅ MERGED AND LIVE (bim-ootb #4280 → main `93551534f`; main's CI and the Pages deploy green on it; fetched back: the live
+  `common/dict_save.js` is `(function(ROOT){…` (the deploy minifies it), the live Viewer page loads `dict_save.js?v=aebb7e3f`). The PR's CI run read whole: `fast-checks`, `live-json-editor`, `e2e-tests` green; on the runner
   `§DICT_SAVE_W … new_fixtures=3/3 gone=0 … frozen_same_as_commit=0/0(35 not in this clone) …`, `§RATCHET_GATE ratchets=8 … worse=0 verdict=PASS`,
   `§CI_TIER_RESULT listed=45 green=45 red=0 … verdict=PASS`** (2026-12-22, twenty-second session, by the lead; bim-ootb #4278, PR #4280, branch `feat/jasad-g2b-b2b` `c65cf62ef`; +165 / −38 in 7 files).**
   (1) *The engine is in the order check.* `common/dict_save.js` takes the global object as its IIFE parameter (in a `window`, a `self` and a bare
@@ -1527,7 +1528,8 @@ object) are not fields and are not counted. Baselines are measured on the PR's t
 later, with one notice to the live lanes. Guide: JASAD Developer Guide §5.6 (one sentence on the mark), Technical Guide §7 (the two ratchets).
 
 ### STATUS — O (the builder appends here)
-- **O5 + O1b BUILT (2026-12-22, twenty-second session, by the lead; bim-ootb #4279, branch `feat/jasad-o5-keep`; +66 / −13 in 7 files, all dev-side).**
+- **O5 + O1b ✅ MERGED (2026-12-22, twenty-second session, by the lead; bim-ootb #4279, PR #4282 → main `698ff4ac0`; +66 / −13 in 7 files, all
+  dev-side; `§CI_LOCAL steps=29 ran=25 passed=25 failed=0 … verdict=PASS` over the new main, the PR's three CI jobs green, `§RATCHET_GATE … worse=0 verdict=PASS`).**
   `devtools/code-facts/fields.js` `markKept` reads the mark with the parser (a line comment on the line of a write); `comb.js` gives the class
   `kept` first of all, and `definedTwice`; `unread` prints `kept=` `unexplained=` `defined_twice=`, and `--twice` lists them; the add-on's hint
   leaves kept fields out. **Decided while building:** a `KEEP:` with no reason is its own class, `KEEP with no reason`: not kept, and NOT cut

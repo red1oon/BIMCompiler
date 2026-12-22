@@ -59,14 +59,19 @@ Every READY item of the roadmap's letters A to L is ✅ (the roadmap's TRIAGE ta
   the four developer pages; BIMCompiler #2104, #2108, published.
 - **SDK (letter M):** no separate zip; the repository + the add-on file + the guides linked from each release (`JASAD.md`, bim-ootb #4264).
 
-**▶ NEXT SESSION, in order** (each is a build spec in `prompts/JASAD_ROADMAP.md`; read that letter's STATUS first):
-1. **For the owner, first:** (a) the B2 builder left three test projects on the local iDempiere pilot (STATUS — G2b, "The builder's mistake"):
-   keep or remove? (b) letter P's three OPEN items, each with its lane. (c) install the button: `node devtools/vscode/pack.js --install`.
-2. **B2b** (small): a "new save" row in the freeze script, W-DICT-SAVE into CI, the engine declared in `modules.json` for the three files that
-   take it from the page. Then **B3** the Modeller (it also frees the 20 saves that stayed because the Modeller loads their files).
-3. **O5** the `// KEEP: <why>` mark · **O1b** the two ratchets · **O3 next cuts:** the 25 functions nobody calls (a person reads each), the 127
-   "named elsewhere" tied by the parse, the 9 functions defined twice · the button's third level (the real editor) · W-CODEFACTS-ACTIVATE's four stale checks.
-4. **M2** the fresh-copy check with **N1** (witnesses through `witness_kit/paths.js`) as its denominator; then **N0, N3, N4** (small).
+**▶ NEXT SESSION, in order** (each is a build spec in `prompts/JASAD_ROADMAP.md`; read that letter's STATUS first). **Merges are bunched at the
+close** (owner 2026-12-22; standing rule below): build and commit locally, merge together at the end.
+1. **For the owner, still open:** (a) the B2 builder left three test projects on the local iDempiere pilot (`C_Project` 1000033 to 1000035;
+   roadmap STATUS — G2b, "The builder's mistake"): keep or remove? (b) letter P's three OPEN items, each with its lane. (c) install the button:
+   `node devtools/vscode/pack.js --install`.
+2. **B3 the Modeller** (roadmap G2b, "B3 — THE BUILDER'S BRIEF": hand that text, as it stands, to ONE Opus builder; B2b is on main, so it can
+   start at once; the lead tells the live lanes before the ratchet `hand_written_row_saves` gates). Its PR is merged at the close.
+3. **O3 next cuts:** (a) a person reads the 25 functions nobody calls and marks the console helpers `// KEEP: <why>` (O5 is built), (b) the 127
+   "named elsewhere" tied by the parse, (d) the 6 functions defined twice, each with its lane told first · the button's third level (the real
+   editor) · W-CODEFACTS-ACTIVATE's four stale checks.
+4. **B5** (roadmap G2b, after "B2b"): the order check sees a local alias of the global object; 32 order-forcing edges to read one by one.
+   Then **N3** by the dependency tool's count (roadmap STATUS — N says why the specced way cannot gate).
+5. **M2** the fresh-copy check with **N1** (witnesses through `witness_kit/paths.js`) as its denominator; then **N0, N4** (small).
 **Open with the owner:** none new. Standing: G1, G4, G5, J4 L1, K3 (roadmap ⛔ list) · N2 (phantom fields: offered as his own first job with the tools).
 - **Docs deploy trap (2026-12-22):** the folder puppeteer keeps its Chrome in (`~/.cache/puppeteer`) was gone, so `scripts/safe_gh_deploy.sh` stopped
   at its PDF check (`§PRINT_VERDICT INCONCLUSIVE … Could not find Chrome`), before the guard, nothing published. Worked with the browser Playwright
