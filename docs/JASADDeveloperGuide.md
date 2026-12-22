@@ -24,7 +24,7 @@ The tools of this guide have one name: **JASAD, "JS in AD"**: our JavaScript des
 | install it, and use it in the editor or a terminal | [§3](#3-code-facts-the-repos-own-vs-code-extension-and-terminal-command) |
 | ask which code reads or writes a table, a field, a name | [§4](#4-the-code-dictionary-the-code-as-tables-asked-with-query) |
 | check a change, or start new code | [§5](#5-check-a-change-write-a-change) |
-| save rows without writing SQL (a pilot, not live yet) | [§6](#6-saving-through-the-dictionary-a-pilot) |
+| save rows without writing SQL (a pilot on one table) | [§6](#6-saving-through-the-dictionary-a-pilot) |
 | put `main` on the live site | [§7](#7-deploying-from-vs-code-what-you-need) |
 | download something | [§8](#8-download) |
 
@@ -578,10 +578,11 @@ for a merge made with the workflow's own token), so the live site stays on the l
 | **The VS Code add-on**, `code-facts-0.1.0.vsix` (82,926 bytes) | you can download it today | the *Assets* of bim-ootb release [`v1.99.4`](https://github.com/red1oon/bim-ootb/releases/tag/v1.99.4). Install steps: [§3.1](#31-set-up) |
 | **The code itself**, with the terminal command, the starter data and the witness kit | today | [Developer Guide §3](DeveloperGuide.md#3-start-from-scratch-download-run-set-up-vs-code): one `curl`, then `node scripts/setup.js` |
 | **The course book** | today | [JASAD course](JASADCourse.md): the page, and a PDF to print |
-| **The JASAD SDK**, `jasad-sdk-<version>.zip` | **planned, nothing built yet** | nowhere yet. What will be in it: [Technical Guide §11](JASADTechnicalGuide.md#11-the-sdk-how-it-will-be-packed) |
+| **The JASAD SDK** | it is the rows above, not one more file | each release will link to them under a short JASAD section ([Technical Guide §11](JASADTechnicalGuide.md#11-the-sdk-the-repository-itself-no-separate-download)) |
 
-**What the SDK is for.** One file for a developer who works on the three apps or builds an add-on module for them: the terminal command with its
-libraries, the add-on, the starter data, the witness kit, the save engine and the docs, without first learning where each lives in the repository.
+**What the SDK is, and who needs it.** There is no separate SDK download (decided 2026-12-22): the tools are in the repository, the add-on file is on
+the releases page, the guides and the course are on this site. Someone who only USES the apps needs none of it, local and offline use included.
+It is for a person who wants to read or change the code.
 
 **The dictionary is not a download, and will not be one.** Built, it is 59.8 MB (14.2 MB gzipped) and out of date as soon as the code moves. You build it
 from a clone in about 30 seconds: `node devtools/code-facts/code-facts.js dict`.
