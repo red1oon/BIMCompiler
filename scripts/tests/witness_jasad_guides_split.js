@@ -21,7 +21,6 @@ const PAGES = ['DeveloperGuide.md', 'JASADDeveloperGuide.md', 'JASADTechnicalGui
 const REWORDED = [
   ['The tools of this section have one name: **JASAD', 'The tools of this guide have one name: **JASAD', 'the paragraph moved: "this section" is now "this guide"'],
   ['It is read-only except `bump`, which is', 'It writes only when you tell it to', 'no longer true: new --write, advise --fix, ratchet --write also write'],
-  ['`scripts/bump.js`. No page loads it. A shorter way to type it', '`bump` is `scripts/bump.js`. No page loads it. A shorter way to type it', 'the rest of the sentence above'],
   ['The dictionary has four such coded columns; everything else is', 'The coded columns are explained in', 'there are more than four; the new page lists them'],
   ['Nothing here writes anything except', 'Nothing here changes a file of the code except', 'the same correction'],
   ['`bump --write` and `dict --declare`.', '`bump --write`, `dict --declare`, `new … --write`', 'the same correction'],
@@ -42,10 +41,32 @@ const REWORDED = [
   ['| A warning on line 1 after you save an edited file the offline cache serves', 'You no longer get it for the Viewer, the ERP or the Modeller:', '#4243'],
   ['It prints one `§DEV_*` line per step and ends with `§DEV steps=5', '`§DEV steps=6 gaps=0 verdict=PASS`', 'scripts/dev.js prints steps=6'],
   ['press again: the cache bump is written in a second', 'press again: the new `?v=` codes are written in a second', '#4243'],
+  // the second pass: counts and places read again on bim-ootb 1cb007479
+  ['*As of 2026-11-13 · for a developer who will read', '*First written 2026-11-13; counts read again on 2026-12-22', 'recounted'],
+  ['One production file uses ES modules.', 'Two app files do (`modeller/bonsai_kernel_worker.js`, `viewer/rvt_worker.js`).', 'recounted'],
+  ['1,676 fields, each with the', '2,097 fields, each with the', 'internal/APP_SURFACE.md'],
+  ['(`console.log(\'§CLASH_FILM …\')`); about 9,300 distinct tags.', 'the three apps print 4,734 different tags', '§CODE_DICT_STATE tags='],
+  ['About 1,350 witness files.', '1,691 files are named `witness_*.js`.', 'size_stack.sh'],
+  ['(`viewer/schedule_inject.js:259`)', '(the end of `viewer/schedule_inject.js`)', 'the line had moved'],
+  ['| Witness files | 1,403 named', '| Witness files | 1,691 named', 'recounted; the command named'],
+  ['| What a page caches up front |', 'viewer 343, ERP 466, Modeller 206 precache entries', 'recounted'],
+  ['with no witness beside it. Re-measure with', 'run `node scripts/gen_manifest.js --sw` in that tree first', 'the workers are not in git'],
+  ['**bim-ootb folders, by role** (file counts', '**bim-ootb folders, by role** (tracked files, 2026-12-22)', 'recounted'],
+  ['| `viewer/scene.js:8`, `:163` |', '| `viewer/scene.js`, `setupScene` |', 'line numbers drift: the name instead'],
+  ['| `viewer/cpm_schedule.js:44`', '| `viewer/cpm_schedule.js`, its first and last lines |', 'the same'],
+  ['| `viewer/db_resolve.js:6-14` |', '| the top of `viewer/db_resolve.js` |', 'the same'],
+  ['`console.log(\'§TAG key=value …\')`, about 9,300 distinct tags', '`console.log(\'§TAG key=value …\')` |', 'the count stands in section 0'],
+  ['\'find_erp_push.js?v=5\'', '\'find_erp_push.js?v=9e8580f7\'', 'a ?v= is a code now'],
+  ['| `erp/kernel_ops.js:79` |', '| `erp/kernel_ops.js`, `commitOp` |', 'the name instead of a line'],
+  ['| `viewer/scene.js:2111` |', '| `viewer/scene.js`, `_applyPendingPatch` |', 'the same'],
+  ['`modeller/element_defaults.json`.', '`§DXF_HOVER_INDEX REFUSED a key at more than one line: dxf2bim_import:stair`', 'measured 2026-12-22'],
+  ['400+ lines, for example `_cinemaPathPlan`', '400+ lines (counted 2026-11-13, not counted again), for example', 'the counting rule is not recorded'],
+  ['`scripts/lib/core_pure.js`, 125 files)', '`scripts/lib/core_pure.js`, 131 files on 2026-12-22)', '§CORE_PURE files='],
+  ['| `migration/` (186 files) |', '| `migration/` (382 files, 2026-12-22) |', 'git ls-files'],
+  ['long function (29 functions are 400+ lines)', 'long function (§5.5)', 'the count has one place'],
+  ['Counts were measured on 2026-11-13 (bim-ootb', 'Counts were first measured on 2026-11-13 (bim-ootb', 'recounted'],
   // 2026-12-22, W-DOC-XREF review: two lines that pointed at a place by words now name its section
   ['a terminal command (the end of this part, "The same facts in a terminal")', 'and a terminal command ([§3.4]', 'the text has its own section now'],
-  ['lists its verbs: `where <field>`', 'lists its verbs. The facts and the checks: `where <field>`', 'the list named 12 of the verbs as if it were all of them'],
-  ['`story <journal>`, `pure`, `bump …`. It runs the same code', '`story <journal>`, `pure`, `bump …`; the others are in [§2]', 'the rest of the sentence above'],
   ['| Opened the copy instead of the source | 329 stale copies in this repo |', '| Opened the copy instead of the source | old copies under `deploy/live/`', 'the same']
 ];
 
@@ -53,8 +74,20 @@ const REWORDED = [
 const REWRITTEN = [
   ['There are three service workers, each with its own `CACHE_VERSION`', 'and keep the number above main\'s. Comments between the tags stay yours.', '2026-12-22 site review: sw.js left git and its version is derived (bim-ootb #4243); the text still told the reader to raise it',
     ['vNNN', 'viewer/sw.js', 'erp/sw.js', 'modeller/sw.js', '2026-11-18', '2026-11-20', '11', '18', '20', 'sw.js']],
-  ['`capex/index.html` from `erp/modules.json`, the same way.', 'raise any `CACHE_VERSION`. `archive/gallery.html` is frozen', 'the same: no press raises a version', []]
+  ['`capex/index.html` from `erp/modules.json`, the same way.', 'raise any `CACHE_VERSION`. `archive/gallery.html` is frozen', 'the same: no press raises a version', []],
+  // the second pass (2026-12-22, owner: "make them more readable and accurate"): walls of text made into tables and lists
+  ['**The same facts in a terminal: `code-facts`.**', '**The SQL Doctor in your terminal and editor (read-only).**', 'two paragraphs made into a table, a list and a command block', []],
+  ['**The last three rows are first versions (2026-11-13).', 'merge, wait a minute or two and press it again.', '"the last three rows" pointed at a table that had moved; now a list that names its subjects', []],
+  ['**See it on a model: the touch panel.**', '`code --install-extension devtools/vscode/dist/code-facts-0.1.0.vsix`, then *Developer: Reload Window*.', 'one paragraph made into a table; db.js does not exist (helpers.js sets A.dbQuery), camera has four writers', ['db.js']],
+  ['terminal. After a pull, reinstall the add-on: `node devtools/vscode/pack.js --install`.', 'terminal. After a pull, reinstall the add-on: `node devtools/vscode/pack.js --install`.', 'section 3.1 owns the install steps', []],
+  ['question* (the list of `q @`; Enter on a row opens the place)', 'question* (the list of `q @`; Enter on a row opens the place)', 'the same lines, broken elsewhere', []],
+  ['**Size, measured 2026-11-13 (bim-ootb):**', 'not counted). You will not read it all;', 'one owner for the size: the table in section 0.1', ['2026-11-13', '856', '286,724', '11', '13']]
 ];
+// Lines whose NUMBERS were read again and whose words are the same (a piece of the old line that holds no number): the page must hold the line with other numbers.
+const RECOUNTED = ['A **witness** is this project\'s test', 'JS files in test folders<br/>', 'T["Dev tools<br/>', 'C["App code<br/>', 'V["Vendored libraries<br/>', 'D["Deploy (deploy-pages.yml)<br/>', 'P["Page load<br/>', '| App code |',
+  '| What the deploy ships of its own JS |', '| `§` lines that ship |', '| `viewer/` (', '| `erp/` (', '| `modeller/` (', '| `common/` (', '**Fetch the code** (no git', '| **Before** | ask an AI, or search', '**Split the longest functions** with the byte-identical method',
+  '**The whole picture: the dev side beside the deployed side**'];
+const masked = l => l.replace(/`[0-9a-f]{8,9}`/g, 'N').replace(/\d[\d,.]*/g, 'N');
 const facts = t => [...new Set([...t.matchAll(/`([^`\n]+)`/g)].map(m => m[1]).concat(t.replace(/\]\([^)]*\)/g, ']').match(/§[A-Z][\w-]+|\b\d[\d,.]*\d\b|#\d+/g) || []))];
 /** The old passages and what of them is gone. now = the three pages' text in one line. */
 function rewritten(before, now, list) {
@@ -78,10 +111,12 @@ const count = a => { const m = new Map(); a.forEach(l => m.set(l, (m.get(l) || 0
 function split(before, pages) {
   const b = lines(before), per = pages.map(p => count(lines(p))), all = count(pages.flatMap(lines)), flat = pages.map(p => p.replace(/\s+/g, ' ')).join('\n');
   const W = rewritten(before, pages.join('\n').replace(/\s+/g, ' '), REWRITTEN), r = { facts: W.judged, gone: W.gone, notFound: W.notFound, judged: b.length, moved: 0, same: 0, reworded: 0, lost: [], doubled: [], badReword: [] };
+  const flatMasked = new Set([...all.keys()].map(masked)); r.recounted = 0;
   for (const [l, n] of count(b)) {
     const now = all.get(l) || 0, rw = REWORDED.find(x => l.includes(norm(x[0])));
     if (now === 0 && rw) { r.reworded += n; if (!flat.includes(rw[1])) r.badReword.push(rw[1]); continue; }
     if (now < n && W.covered.has(l)) { r.reworded += n - now; r.same += now; continue; }
+    if (now < n && RECOUNTED.some(x => l.includes(norm(x))) && flatMasked.has(masked(l))) { r.reworded += n - now; r.recounted++; r.same += now; continue; }
     if (now < n) r.lost.push(l); else if (now > n && l.length > 40) r.doubled.push(l);   // a short line (a table heading, a command) may stand on two pages
     const kept = Math.min(now, n); r.same += kept; r.moved += Math.min(kept, (per[1].get(l) || 0) + (per[2].get(l) || 0));
   }
@@ -143,5 +178,5 @@ say('§JASAD_GUIDES_SPLIT_RED deleted_paragraph_lost=' + (r1 ? 'Y' : 'N') + ' se
 const judged = S.judged > 0 && S.moved > 0 && K.links > 0;
 const ok = !S.lost.length && !S.doubled.length && !S.badReword.length && !K.broken.length && !K.badAnchor.length && nav && !mp.length && oldKept === 3 && red === 5 && !S.gone.length && !S.notFound.length;
 const verdict = !judged ? 'INCONCLUSIVE' : ok ? 'PASS' : 'FAIL';
-say(`§JASAD_GUIDES_SPLIT moved_lines=${S.moved} kept_same=${S.same} lost=${S.lost.length} new_pages=${NEW.length} links_checked=${K.links} links_broken=${K.broken.length} anchors_checked=${K.anchors} anchors_broken=${K.badAnchor.length} nav=${nav ? 'Y' : 'N'} machine_paths=${mp.length} before=${REF.slice(0, 9)} judged=${S.judged} reworded=${S.reworded} doubled=${S.doubled.length} old_anchors=${oldKept}/3 rewritten_facts=${S.facts} facts_gone=${S.gone.length} red=${red}/5 verdict=${verdict}`);
+say(`§JASAD_GUIDES_SPLIT moved_lines=${S.moved} kept_same=${S.same} lost=${S.lost.length} new_pages=${NEW.length} links_checked=${K.links} links_broken=${K.broken.length} anchors_checked=${K.anchors} anchors_broken=${K.badAnchor.length} nav=${nav ? 'Y' : 'N'} machine_paths=${mp.length} before=${REF.slice(0, 9)} judged=${S.judged} reworded=${S.reworded} doubled=${S.doubled.length} old_anchors=${oldKept}/3 recounted=${S.recounted} rewritten_facts=${S.facts} facts_gone=${S.gone.length} red=${red}/5 verdict=${verdict}`);
 process.exit(verdict === 'PASS' ? 0 : verdict === 'FAIL' ? 1 : 2);

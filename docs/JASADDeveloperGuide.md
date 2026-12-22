@@ -144,13 +144,15 @@ For bim-compiler specs to show in a `§TAG` hover, keep the two clones side by s
 | `index stale`, and F12 does nothing | the line the index points at no longer mentions the field | hover again in a few seconds, or run **Code Facts: Rebuild indexes** |
 | `no spec found` on a `§TAG` | no file in `prompts/` or `docs/` names the tag | the code that prints it is all there is: read that |
 
-**The last three rows are first versions (2026-11-13). What they do not do yet:** Run & Ship does not commit, open a PR or merge; it
-deploys only when you press *Deploy main now*, and it runs no browser. Cost counts raw bytes (not minified), all of an app's pages together, with no budget. The grey value line appears only
-when the log names its commit and the file that prints the tag is unchanged since; otherwise it shows nothing, so expect few at first.
-It reads the checkout's `logs/` and the folders in the setting `bimDevtools.extraLogDirs` (default `~/.cache/bim4d`, where bake logs are
-kept; read-only). A bake log counts from the first bake after 2026-11-14, when the bake script began writing the `§LOG_STAMP` line.
-*Fetch back* answers INCONCLUSIVE when the live site carries no deploy stamp, and FAIL when a version or the commit differs: right after a
-merge, wait a minute or two and press it again.
+**What Run & Ship, the cost figures and the grey value line do not do yet** (first versions, 2026-11-13):
+
+- **Run & Ship** does not commit, open a PR or merge; it deploys only when you press *Deploy main now*, and it runs no browser.
+- **Cost** counts raw bytes (not minified), all of an app's pages together, with no budget.
+- **The grey value line** appears only when the log names its commit and the file that prints the tag is unchanged since. Otherwise it shows nothing, so expect few at
+  first. It reads the checkout's `logs/` and the folders in the setting `bimDevtools.extraLogDirs` (default `~/.cache/bim4d`, where bake logs are kept; read-only). A
+  bake log counts from the first bake after 2026-11-14, when the bake script began writing the `§LOG_STAMP` line.
+- ***Fetch back*** answers INCONCLUSIVE when the live site carries no deploy stamp, and FAIL when a version or the commit differs: right after a merge, wait a minute or
+  two and press it again.
 
 ### 3.3 What you see, step by step
 
@@ -218,12 +220,50 @@ It appears only when that can be proven.
 
 ### 3.4 In a terminal, and the SQL Doctor
 
-**The same facts in a terminal: `code-facts`.** `node devtools/code-facts/code-facts.js help` lists its verbs. The facts and the checks: `where <field>`, `uses <field>`, `tag <§TAG>`,
-`loaded <file>`, `cost [base]`, `last <file>`, `context <file>`, `check [base]`, `doctor <db>`, `story <journal>`, `pure`, `bump …`; the others are in [§2](#2-the-cockpit-which-seat-answers-which-question), [§4](#4-the-code-dictionary-the-code-as-tables-asked-with-query) and [§5](#5-check-a-change-write-a-change). It runs the same code as Code Facts and the
-code-facts server, so all three give the same answer (W-CODEFACTS-CLI checks each verb against the server). It writes only when you tell it to
-([§9](#9-practise) lists the ways); `bump` is `scripts/bump.js`. No page loads it. A shorter way to type it, optional (the repo adds no alias and puts nothing on your PATH): from inside `devtools/code-facts/`, `node code-facts.js where camera`; or add `alias code-facts='node devtools/code-facts/code-facts.js'` to your shell.
+**The same facts in a terminal: `code-facts`.** `node devtools/code-facts/code-facts.js help` lists its verbs. No page loads it.
 
-**The SQL Doctor in your terminal and editor (read-only).** `code-facts doctor <file.db> [--as-of YYYY-MM-DD] [--check ID,ID] [--limit N] [--legacy-root DIR]` runs the doctor's 15 invariant checks over any SQLite file that carries the AD dictionary (for example `erp/ad_seed.db`, or a tenant you saved). For each rule that found something it prints the findings, **the iDempiere source line the rule comes from** (with a `vscode://` link; the line is found by searching for the method, so it survives upstream edits), **the ERP code that owns the table** (the same registrations the field hover lists, from `devtools/hover/erp_index.json`: run `node scripts/dev.js` to write it), and the ERP process that repairs it. A check that had nothing to look at says `INCONCLUSIVE`, never clean; `DOC-STUCK` needs `--as-of` (the tool never reads the clock). `code-facts story <journal.jsonl> [--record table:key]` shows one record's transactions from a kernel journal (who, when as recorded, each column before -> after) and whether the hash chain verifies; it needs the journal only, no database. Both write nothing and use no network; the same answers come from the code-facts server (`doctor_findings`, `doctor_story`). The same checks run inside the ERP as **System Admin > General Rules > SQL Doctor** (enable the plugin as the System Administrator). Proved by `devtools/code-facts/tests/witness_doctor_verb.js` (W-DOCTOR-VERB: same answer as the library, 8 of 8 source links land on the cited symbol, every ERP code line equals the hover's own, the file is never written) and `witness_doctor_story.js` (W-DOCTOR-STORY: 97 of 97 stories equal an independent walk of the raw journal, tampering is seen); spec bim-compiler `prompts/SQL_DOCTOR.md` §D10.
+| To ask | Type |
+|---|---|
+| where a field is written, or every use of it | `where <field>` · `uses <field>` |
+| what a tag means, and its last logged value | `tag <§TAG>` · `last <file>` |
+| how a file reaches a user, or all that is known about it | `loaded <file>` · `context <file>` |
+| what a deploy would cost, and whether the change is safe to ship | `cost [base]` · `check [base]` · `pure` |
+| to write the new file codes | `bump …` (it is `scripts/bump.js`) |
+| about business data | `doctor <db>` · `story <journal>` (below) |
+
+The other verbs are in [§2](#2-the-cockpit-which-seat-answers-which-question), [§4](#4-the-code-dictionary-the-code-as-tables-asked-with-query) and
+[§5](#5-check-a-change-write-a-change).
+
+- It runs the same code as Code Facts and the code-facts server, so all three give the same answer (W-CODEFACTS-CLI checks each verb against the server).
+- It writes only when you tell it to ([§9](#9-practise) lists the ways).
+- A shorter way to type it, optional (the repo adds no alias and puts nothing on your PATH): from inside `devtools/code-facts/`, `node code-facts.js where camera`;
+  or add `alias code-facts='node devtools/code-facts/code-facts.js'` to your shell.
+
+**The SQL Doctor in your terminal and editor (read-only).** It looks at business data, not at code: is this database sound, and if not, which rule does it break?
+
+```
+code-facts doctor <file.db> [--as-of YYYY-MM-DD] [--check ID,ID] [--limit N] [--legacy-root DIR]
+```
+
+It runs 15 invariant checks over any SQLite file that carries the AD dictionary (for example `erp/ad_seed.db`, or a tenant you saved). For each rule that found
+something it prints:
+
+1. the findings;
+2. **the iDempiere source line the rule comes from**, with a `vscode://` link (the line is found by searching for the method, so it survives upstream edits);
+3. **the ERP code that owns the table**: the same registrations the field hover lists, from `devtools/hover/erp_index.json` (run `node scripts/dev.js` to write it);
+4. the ERP process that repairs it.
+
+A check that had nothing to look at says `INCONCLUSIVE`, never clean. `DOC-STUCK` needs `--as-of`, because the tool never reads the clock.
+
+**One record's history:** `code-facts story <journal.jsonl> [--record table:key]` shows its transactions from a kernel journal (who, when as recorded, each column
+before -> after) and whether the hash chain verifies. It needs the journal only, no database.
+
+Both write nothing and use no network. The same answers come from the code-facts server (`doctor_findings`, `doctor_story`), and the same checks run inside the ERP
+as **System Admin > General Rules > SQL Doctor** (enable the plugin as the System Administrator).
+
+*Proof:* `devtools/code-facts/tests/witness_doctor_verb.js` (W-DOCTOR-VERB: same answer as the library, 8 of 8 source links land on the cited symbol, every ERP code
+line equals the hover's own, the file is never written) and `witness_doctor_story.js` (W-DOCTOR-STORY: 97 of 97 stories equal an independent walk of the raw journal,
+tampering is seen). Spec: bim-compiler `prompts/SQL_DOCTOR.md` §D10.
 
 ---
 
@@ -236,7 +276,7 @@ generated database that holds, for every SQL statement in the code, which functi
 
 | The same question: "who writes element positions?" | |
 |---|---|
-| **Before** | ask an AI, or search 960 files by hand |
+| **Before** | ask an AI, or search 961 files by hand |
 | **Now** | one line in the terminal, or open the window *CF_Table* on `element_transforms` |
 
 **Build it** (about half a minute; do it again after a pull, the tool says `stale` when the code has moved):
@@ -341,26 +381,30 @@ How a call is followed, what `How` and `Certainty` say, and why an empty answer 
 
 ### 4.2 See it on a model, and in VS Code
 
-**See it on a model: the touch panel.** In VS Code run **Code Facts: Show what this function touches**. A side panel opens and follows the cursor. Top: the same
-rows as `q @touches`. Middle: a light model of a building, one tile for each element class of the Duplex sample (wall, slab, door, window, beam, pipe segment …).
-A tile lights when a table the function touches concerns it: orange when it writes, blue when it reads, with what that table means (`moves`, `shapes`,
-`identifies`, `relates`, `schedules` …). Bottom: the function's steps. A click on a row or a step opens its line. Nothing is run: the panel shows what the code
-would touch. When the SQL tests the class itself (`ifc_class = 'IfcDoor'`) only that tile lights, marked *named in the SQL*; a statement the text does not
-prove narrow (a `NOT`, a `CASE`, an outer join …) keeps the whole building lit. Below the building is a second picture for ERP tables: the documents of the trade cycle in order (requisition, order, shipment / receipt, invoice,
-matching, payment, inventory, posting, costing). A table lights the document its window belongs to, with the window's name on the tile (`c_order` lights
-*Order* as `Sales Order + Purchase Order`); the window is the one the dictionary gives the table (its Zoom window). A third picture, *On the app*, is for
-the fields of the shared object (`A.camera`, `A.dbQuery` …): a field lights the file that SETS it, its owner, as a column belongs to a table. Blue = the
-function reads it, orange = it sets it, green = the field holds a function and this function calls it. So one look says which parts of the app a function
-leans on (`scene.js` for the camera, `db.js` for the query). Nobody keeps that list: it is read from the dictionary's own rows. Rows that have no place on
-any picture (a field no file sets, a `§` line, a call into another module, a table of another ERP module) are listed under
-"Not on the picture", so nothing is hidden. What a table means is one hand-kept file, `devtools/code-facts/light_model.json`: add a line for a new table.
-After a pull, pack and install the add-on again to get new commands: `node devtools/vscode/pack.js`, then
-`code --install-extension devtools/vscode/dist/code-facts-0.1.0.vsix`, then *Developer: Reload Window*.
+**See it on a model: the touch panel.** In VS Code run **Code Facts: Show what this function touches**. A side panel opens and follows the cursor. Nothing is run: the
+panel shows what the code would touch. From top to bottom:
+
+| Part | What it shows |
+|---|---|
+| The rows | the same rows as `q @touches` |
+| Picture 1, *a light model of a building* | one tile for each element class of the Duplex sample (wall, slab, door, window, beam, pipe segment …). A tile lights when a table the function touches concerns it: orange when it writes, blue when it reads, with what that table means (`moves`, `shapes`, `identifies`, `relates`, `schedules` …) |
+| Picture 2, *the ERP tables* | the documents of the trade cycle in order (requisition, order, shipment / receipt, invoice, matching, payment, inventory, posting, costing). A table lights the document its window belongs to, with the window's name on the tile (`c_order` lights *Order* as `Sales Order + Purchase Order`); the window is the one the dictionary gives the table (its Zoom window) |
+| Picture 3, *On the app* | the fields of the shared object (`A.camera`, `A.dbQuery` …). A field lights the file that SETS it, its owner, as a column belongs to a table. Blue = the function reads it, orange = it sets it, green = the field holds a function and this function calls it |
+| *Not on the picture* | rows that have no place on any picture (a field no file sets, a `§` line, a call into another module, a table of another ERP module), so nothing is hidden |
+| The steps | the function's steps |
+
+- A click on a row or a step opens its line.
+- When the SQL tests the class itself (`ifc_class = 'IfcDoor'`) only that tile lights, marked *named in the SQL*. A statement the text does not prove narrow (a `NOT`,
+  a `CASE`, an outer join …) keeps the whole building lit.
+- One look at picture 3 says which parts of the app a function leans on (`helpers.js` for the query, `A.dbQuery`). Nobody keeps that list: it is read from the
+  dictionary's own rows.
+- What a table means is one hand-kept file, `devtools/code-facts/light_model.json`: add a line for a new table.
 
 **In VS Code.** With the Code Facts add-on ([§3](#3-code-facts-the-repos-own-vs-code-extension-and-terminal-command)), point at a table name inside SQL: the hover says which apps use the table and how many places write
 and read it, and links the first writers. **Shift+F12** lists every reading and writing place. From the command palette: *Code Facts: Ask a saved
-question* (the list of `q @`; Enter on a row opens the place), *Who touches this table*, *Build the Code Dictionary*. It reads the same file as the
-terminal. After a pull, reinstall the add-on: `node devtools/vscode/pack.js --install`.
+question* (the list of `q @`; Enter on a row opens the place), *Who touches this table*, *Build the Code Dictionary*. It reads the same file as the terminal.
+
+After a pull, install the add-on again to get new commands ([§3.1](#31-set-up)).
 
 ### 4.3 Ask a building, the ERP, or a live page
 
