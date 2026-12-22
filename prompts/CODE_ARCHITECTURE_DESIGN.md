@@ -42,27 +42,36 @@ without AI"* · *"JASAD = JS in AD"*. Its strengths, in his words: the tooling, 
 screencasts. Honest wording: it is our JavaScript described in an Application Dictionary (a dictionary + a checker + a query language), not a new
 language; it becomes a compiler the day a declaration generates the access code (roadmap ⛔ G2, his decision).
 
-**STATE, 2026-12-22 (twenty-first session, closed).** Parts A, B done. Part F (**Code Facts**: the VS Code add-on + terminal command) and Part G (the
+**STATE, 2026-12-22 (twenty-second session).** Parts A, B done. Part F (**Code Facts**: the VS Code add-on + terminal command) and Part G (the
 **Code Dictionary**) built through G14. The guides are three pages: `docs/DeveloperGuide.md` (the codebase), `docs/JASADDeveloperGuide.md` (use
 the tools), `docs/JASADTechnicalGuide.md` (how they work). Films: CH 0 films 1 to 10, the eight-episode tutorial (`prompts/FILM_IMMERSIVE_SOFTWARE.md`).
 Every READY item of the roadmap's letters A to L is ✅ (the roadmap's TRIAGE table says which PR).
 - **DICTIONARY SAVE:** G2a, **G2b B1 and B2 merged** (bim-ootb #4262, #4267, #4276): `common/dict_save.js`, six verbs + `prepare`, 35 Viewer
-  saves through it, W-DICT-SAVE 35/35 (run by hand, not in CI yet). 177 hand-written row saves left (the ratchet reports, gates in B3).
+  saves through it. **B2b** (bim-ootb #4278; roadmap G2b "B2b"): a save written new is declared (`node scripts/dict_save_freeze.js --new
+  <file>:<line>`; `--changed`, `--drop <file>`; a move said to be new is REFUSED), **W-DICT-SAVE is a CI step**, and the engine is in the
+  load-order check (12 edges). 177 hand-written row saves left (the ratchet reports, gates in B3).
 - **NAMES AND THE COMB (roadmap letter O):** `code-facts broken` (what did my change break, as an editor lists compile errors), `code-facts unread`
   (`--reasons`, `--cut --write`), a first cut of 18 never-read fields (334 → 316), and **the VS Code button** (*Code Facts: What did my change
   break?* → the Problems list). bim-ootb #4269, #4275. W-BROKEN PASS at two levels (the lib; the registered command through the stub).
+  **O5 + O1b** (bim-ootb #4279): `// KEEP: <why>` on the line of a write keeps a field (class `kept`, never cut); `unread --twice`; two
+  reported ratchets, `app_fields_set_never_read` 316 and `app_functions_defined_twice` 6.
 - **THE DOCUMENTATION (letter P):** the guides and the whole site checked by `scripts/code_arch/doc_xref.js` (0 broken links), a second pass on
   the four developer pages; BIMCompiler #2104, #2108, published.
 - **SDK (letter M):** no separate zip; the repository + the add-on file + the guides linked from each release (`JASAD.md`, bim-ootb #4264).
 
-**▶ NEXT SESSION, in order** (each is a build spec in `prompts/JASAD_ROADMAP.md`; read that letter's STATUS first):
-1. **For the owner, first:** (a) the B2 builder left three test projects on the local iDempiere pilot (STATUS — G2b, "The builder's mistake"):
-   keep or remove? (b) letter P's three OPEN items, each with its lane. (c) install the button: `node devtools/vscode/pack.js --install`.
-2. **B2b** (small): a "new save" row in the freeze script, W-DICT-SAVE into CI, the engine declared in `modules.json` for the three files that
-   take it from the page. Then **B3** the Modeller (it also frees the 20 saves that stayed because the Modeller loads their files).
-3. **O5** the `// KEEP: <why>` mark · **O1b** the two ratchets · **O3 next cuts:** the 25 functions nobody calls (a person reads each), the 127
-   "named elsewhere" tied by the parse, the 9 functions defined twice · the button's third level (the real editor) · W-CODEFACTS-ACTIVATE's four stale checks.
-4. **M2** the fresh-copy check with **N1** (witnesses through `witness_kit/paths.js`) as its denominator; then **N0, N3, N4** (small).
+**▶ NEXT SESSION, in order** (each is a build spec in `prompts/JASAD_ROADMAP.md`; read that letter's STATUS first). **Merges are bunched at the
+close** (owner 2026-12-22; standing rule below): build and commit locally, merge together at the end.
+1. **For the owner, still open:** (a) the B2 builder left three test projects on the local iDempiere pilot (`C_Project` 1000033 to 1000035;
+   roadmap STATUS — G2b, "The builder's mistake"): keep or remove? (b) letter P's three OPEN items, each with its lane. (c) install the button:
+   `node devtools/vscode/pack.js --install`.
+2. **B3 the Modeller** (roadmap G2b, "B3 — THE BUILDER'S BRIEF": hand that text, as it stands, to ONE Opus builder; B2b is on main, so it can
+   start at once; the lead tells the live lanes before the ratchet `hand_written_row_saves` gates). Its PR is merged at the close.
+3. **O3 next cuts:** (a) a person reads the 25 functions nobody calls and marks the console helpers `// KEEP: <why>` (O5 is built), (b) the 127
+   "named elsewhere" tied by the parse, (d) the 6 functions defined twice, each with its lane told first · the button's third level (the real
+   editor) · W-CODEFACTS-ACTIVATE's four stale checks.
+4. **B5** (roadmap G2b, after "B2b"): the order check sees a local alias of the global object; 32 order-forcing edges to read one by one.
+   Then **N3** by the dependency tool's count (roadmap STATUS — N says why the specced way cannot gate).
+5. **M2** the fresh-copy check with **N1** (witnesses through `witness_kit/paths.js`) as its denominator; then **N0, N4** (small).
 **Open with the owner:** none new. Standing: G1, G4, G5, J4 L1, K3 (roadmap ⛔ list) · N2 (phantom fields: offered as his own first job with the tools).
 - **Docs deploy trap (2026-12-22):** the folder puppeteer keeps its Chrome in (`~/.cache/puppeteer`) was gone, so `scripts/safe_gh_deploy.sh` stopped
   at its PDF check (`§PRINT_VERDICT INCONCLUSIVE … Could not find Chrome`), before the guard, nothing published. Worked with the browser Playwright
@@ -87,6 +96,9 @@ in two viewer files (4D lane) · Ninja staging shows key / UU / Created* / Updat
   questions as I am no such expert coder"*; bias: easy for BIM and ERP developers, table-first). Still his: money, shipped behaviour, the laws.
 - Push and merge (owner 2026-12-20: *"merge only when fully tested or more done"*): slices of one sitting go up as ONE PR, pushed once; no
   auto-merge at creation; read the whole branch run, every job; then merge and re-run the witness on main.
+  **Merges are bunched at the close** (owner 2026-12-22: *"remember our new rule to bunch merges as late in session"*): commit locally through
+  the session; at the close merge the session's PRs together, in dependency order, then publish once. A batch that needs an earlier slice on
+  main waits for the next session, or is kept local and rebased after the squash merge.
 - Before ANY push of a bim-ootb branch: `node scripts/gen_manifest.js --check`, the four
   `devtools/vscode/code-facts/tests/witness_codefacts_{isolation,lens,appdef,core_pure}.js`, `node scripts/gen_app_surface.js` when a
   viewer / modeller / erp line moved.
