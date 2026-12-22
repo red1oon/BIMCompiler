@@ -50,12 +50,12 @@ Every READY item of the roadmap's letters A to L is ✅ (the roadmap's TRIAGE ta
   12 Viewer saves through it, W-DICT-SAVE 12/12. 200 hand-written row saves left (the ratchet `hand_written_row_saves` reports, gates in B3).
 - **NAMES AND THE COMB (roadmap letter O, owner 2026-12-22):** `code-facts broken` (what did my change break, as an editor lists compile errors)
   and `code-facts unread` (fields set for nobody; `--reasons`, `--cut --write`) built, W-BROKEN PASS; a first cut of 18 never-read fields
-  (334 → 316). Merged: bim-ootb #4269 → main `f904b89cd`. The guides for it + a checker of the guides' cross-references: BIMCompiler #2104 (an Opus agent's draft).
+  (334 → 316). Merged: bim-ootb #4269 → main `f904b89cd`. The guides for it + a checker of the guides' cross-references (`scripts/code_arch/doc_xref.js`): BIMCompiler #2104, live.
 - **SDK (letter M):** no separate zip; the repository + the add-on file + the guides linked from each release (`JASAD.md`, bim-ootb #4264).
 
 **▶ NEXT SESSION, in order** (each is a build spec in `prompts/JASAD_ROADMAP.md`; read that letter's STATUS first):
-1. **Check first:** BIMCompiler #2104 (the guides) merged and PUBLISHED? Publish with `scripts/safe_gh_deploy.sh` (the trap below), fetch the
-   live JASAD Developer Guide back and find "What did my change break" in it.
+1. **Nothing is waiting:** the guides are merged and PUBLISHED (BIMCompiler #2104, #2105; fetched back 2026-12-22: the live JASAD Developer
+   Guide has §5.5 "What did my change break" and §5.6 "Clean a field nobody reads"). Start at 2.
 2. **O4 the VS Code button** "What did my change break?" (rows into the Problems list) · **O5** the `// KEEP: <why>` mark · **O1b** the two ratchets.
 3. **O3 next cuts:** the 25 functions nobody calls (a person reads each) · the 127 "named elsewhere" tied by the parse · the 9 functions defined twice.
 4. **G2b B2** (50 saves on 12 several-writer tables: measured, its decisions written under STATUS — G2b; one Opus builder), then **B3** the Modeller.
