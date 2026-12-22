@@ -1499,6 +1499,12 @@ const quirks = [
   let refused = false; try { R.classify('x', [{ key: 'k' }], [{ scenario: 'x', key: 'k' }]); } catch (e) { refused = true; }
   out('§M3_QUIRK_NEEDS_EVIDENCE', refused, 'a quirk entry with no evidence is refused');
 
+  // §G6-o: a transport refusal on a side judges nothing (INCONCLUSIVE); a document refusal still is a difference
+  { const sp1 = { keys: ['outcome', 'docstatus'], notCompared: {} }, quiet = { log: () => {} }, done = async () => ({ outcome: 'COMPLETED', docstatus: 'CO' });
+    const t1 = await R0.run([{ id: 'x-transport', facts: {}, legacy: async () => ({ outcome: 'REJECTED', reason: 'AMBIGUOUS: §AD_NET AbortError: This operation was aborted' }), local: done }], sp1, [], quiet);
+    const t2 = await R0.run([{ id: 'x-refusal', facts: {}, legacy: async () => ({ outcome: 'REJECTED', reason: 'Failed when processing document: Period Closed' }), local: done }], sp1, [], quiet);
+    out('§M3_TRANSPORT_IS_INCONCLUSIVE', t1[0].verdict === 'INCONCLUSIVE' && t1[0].gaps.length === 0 && t1[0].inconclusive.length === 2 && t2[0].verdict === 'SQLITE-GAP' && t2[0].gaps.length === 2,
+      `transport refusal => ${t1[0].verdict} gaps=${t1[0].gaps.length}; document refusal => ${t2[0].verdict} gaps=${t2[0].gaps.length}`); }
   const gaps = rows.flatMap(r => r.gaps).filter(g => g.verdict === 'SQLITE-GAP');
   const incKeys = rows.flatMap(r => r.inconclusive.map(i => r.id + '/' + i.key));
   if (incKeys.length) incon++;
