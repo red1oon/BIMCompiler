@@ -305,6 +305,8 @@ directly, so they need no built dictionary.*
 
 | Class | The field stays because |
 |---|---|
+| `kept` | a line comment `// KEEP: <why>` stands on the line of one of its writes (bim-ootb #4279). Read by the parser, so a `//` inside a string is not a mark; the Detail is the reason |
+| `KEEP with no reason` | the mark is there but empty: not kept, and not cut |
 | `read by a test` | a test still reads it |
 | `set in a page or a module file` | a write is not in a `.js` file |
 | `fenced` · `skipped (--skip)` | the file is on the fences list, or you left it out |
@@ -314,6 +316,9 @@ directly, so they need no built dictionary.*
 | `a function nobody calls` · `the value comes from a call` | the value is more than a plain one: a person decides |
 | `CUT` | none of the above |
 
+- **Two counts that may only fall** (`devtools/code-facts/ratchets.json`, reported, not gating yet): `app_fields_set_never_read` reads `§UNREAD unexplained=`
+  (the never-read fields less the kept ones; 316 on 2026-12-22), `app_functions_defined_twice` reads `§UNREAD defined_twice=` (a whole statement
+  `X.name = function …` at a write the index ties exactly, in two files of one app; 6 on 2026-12-22).
 - **The fences file.** `devtools/code-facts/fences.json` names the files the tool lists and never edits: `name`, `match` (a regular expression over the path) and
   `why`. Two today: the film family and the 4D schedule files. A fence is lifted by its owner, by removing its line in a reviewed pull request.
 - **The cut.** Whole statements are removed and the file is parsed again; one that no longer parses is left as it was and counted as `refused`.
@@ -365,8 +370,20 @@ line (W-DICT-SAVE), as pull request #4267 records it:
 §DICT_SAVE_W sites=12 files=3 tables=5 moved_proved=12/12 same_rows=12/12 binding_same=12/12 text_same=12/12 dict_exact=12/12 steps=54 calls_with_row=12/12 calls_in_dictionary=12/12 frozen_same_as_commit=12/12 hand_writes_left=0 contract=PASS(undeclared=0 lost=0) page_loads_engine=Y fixtures=5/5 verbs_proved=6/6 engine_bytes=5134 planted=8/8 red=7/7 verdict=PASS
 ```
 
-**What it is not.** It is a pilot on five tables, not the way every save works. No moved save uses `update` or `insertIgnore` yet: those two are proved on fixtures only. It is
-not joined to the ERP, which has its own save path with ids, stamps and a journal
+**The three lists of `common/tests/dict_save_sites.json`** (written only by `scripts/dict_save_freeze.js`, a parse; never by hand):
+
+| List | A row is | Written by | Judged by |
+|---|---|---|---|
+| `sites` | a save MOVED to the engine: its old statement and the source text of each value, as they stood at a commit | `<file>:<line>` before the move | `same_rows`, `binding_same`, `text_same`, `dict_exact` |
+| `new` | a save WRITTEN NEW: the call's table, verb and column names (there is no old statement) | `--new <file>:<line>` | `runs` (the engine against the witness's own hand-written text for that verb, on the table's schema; a step must change the table) and `dict_exact` |
+| `stays` | a hand-written save left beside a moved one, with its reason | `--stays "<reason>" <file>:<line>` | listed; it must still be in the tree |
+
+Every engine call pairs with one row: a `new` row by file, function, table, verb and the call's own column names; a `sites` row as the n-th call of the same file,
+function, table and verb. A call with no row, and a row with no call (`gone=`), both fail. `--new` refuses a move: when the same function at the base
+(`git merge-base HEAD origin/main`) held a hand-written save of that table and the tree no longer does. Since bim-ootb #4278 the witness is a step of CI's `fast-checks`.
+
+**What it is not.** It is not yet the way every save works: on 2026-12-22 it carries 35 saves of 12 Viewer files into 14 tables, and 177 hand-written row saves are left (the
+ratchet `hand_written_row_saves`). The Modeller does not load it yet. It is not joined to the ERP, which has its own save path with ids, stamps and a journal
 (`erp/ws_kernel.js`).
 
 ---

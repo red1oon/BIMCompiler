@@ -42,12 +42,12 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | L1 | `CF_DataName` + `q @pset-flow <name>`: follow a property-set NAME (found on the .rvt stand-in bug) | 1 Read | ✅ bim-ootb #4260 | nothing |
 | ⛔ G1 | The commit gate RUNS the impact's witnesses | 2 Trust | OWNER | "May the bump gate run the witnesses of files that read what a changed file writes, within the 10-minute budget?" |
 | G2a | The dictionary save: ONE generic save function (`common/dict_save.js`), pilot on `saved_sections` | 3 Write | ✅ bim-ootb #4262, live (owner's "Yes" 2026-12-22; W-DICT-SAVE PASS) | nothing |
-| G2b | Widen the dictionary save: every ROW save of the Viewer (open files), then the Modeller; two more verbs + a prepared form | 3 Write | B1 ✅ #4267 live · B2 ✅ #4276 (23 moved, 177 left) · next B2b, then B3 · READY (owner 2026-12-22: "As SDK it's ok to be truly comprehensive right?"), one Opus builder, batches B1 to B3 | G2a (merged) |
+| G2b | Widen the dictionary save: every ROW save of the Viewer (open files), then the Modeller; two more verbs + a prepared form | 3 Write | B1 ✅ #4267 live · B2 ✅ #4276 (23 moved, 177 left) · B2b PR #4280 (a new save's row, W-DICT-SAVE in CI) · next B3 · READY (owner 2026-12-22: "As SDK it's ok to be truly comprehensive right?"), one Opus builder, batches B1 to B3 | G2a (merged) |
 | M | The JASAD SDK = the repository itself + the add-on file + the guides, LINKED from each release; no separate zip (owner 2026-12-22) | 5 Community | M2 READY (a fresh copy + one command gives working tools) · ⛔ M3 the release's JASAD section: the owner reads the README text first | the owner's read of the draft |
 | N0 N1 N3 N4 | The debt list of an outside review, fact-checked: guide numbers from the tools · witnesses through `paths.js` (609 hard-code a home path) · no fifth duplicate global · long functions counted by one rule | 2 Trust | READY (owner 2026-12-22), after G2b B1; N1 rides M2 | nothing |
 | N2 | Phantom fields down (136): the owner's own first job with the tools, one field per commit | 3 Write | READY, not for a builder first | the owner's time |
 | N5 | The 506 old copies under `build/scriptor/*/_kw_old/` in BIMCompiler: DELETED | 2 Trust | ✅ 2026-12-22 (owner: "Ok proceed delete stale") | "Delete them (after a check that no script reads them)? `deploy/live/` stays." |
-| O | NAMES and the comb: `code-facts broken` (what did my change break, as an editor lists compile errors) · `code-facts unread` (fields set for nobody) · a naming standard for NEW names | 1 Read / 3 Write | O1 ✅ O3 first cut ✅ (18 fields) · O2 guides drafted · O4 the VS Code button ✅ · **next: O5 the KEEP mark, O1b the ratchets, the next cuts** | nothing |
+| O | NAMES and the comb: `code-facts broken` (what did my change break, as an editor lists compile errors) · `code-facts unread` (fields set for nobody) · a naming standard for NEW names | 1 Read / 3 Write | O1 ✅ O3 first cut ✅ (18 fields) · O2 guides ✅ · O4 the VS Code button ✅ · O5 the KEEP mark + O1b two ratchets BUILT (#4279) · **next: the next cuts (O3 a to e)** | nothing |
 | P | The online documentation reviewed by a script and a reader: a site-wide link checker, a second pass on the four developer pages | 5 Community | ✅ BIMCompiler #2108, published · 3 items OPEN (ZIP without a service worker, the Modeller hover index, pictures on the language sites) | their owners |
 | ⛔ G3 | The add-on as a released install file | 5 Community | ✅ #4249 (WAITING for the next release to carry the file) | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
 | ⛔ G4 | One loader for the viewer / modeller in place of the bookmarks | 4 One door | OWNER | changes shipped plugin files; "Do it now, or after the windows (D1) are in use?" |
@@ -1056,7 +1056,128 @@ statements go through `db.prepare(…)` and a loop (the import writes thousands 
    stated in STATUS); slower by more than 3 % = that file is not moved.
 6. **Loading.** The Modeller loads `common/dict_save.js` as the Viewer does (one `modeller/modules.json` row) in B3, not before.
 
+### B2b — BUILD SPEC (2026-12-22, twenty-second session; small, built by the lead; ONE bim-ootb PR)
+
+**Measured first (bim-ootb main `b6a17c340`).** W-DICT-SAVE takes 27 s (the fast tier's limit is 10 s). 12 Viewer files call the engine; **0**
+declare it in `viewer/modules.json`, because the dependency tool (`scripts/gen_deps_candidates.js`) reads a publish as `window.N =`, a top-level
+declaration, or an IIFE PARAMETER bound to the global object, and `common/dict_save.js` publishes through a LOCAL alias (`var ROOT = window or
+self`; `ROOT.DictSave = API`). So the order check was blind to the engine: three files read it WHEN THEY LOAD (`viewer/blue_fold.js:20`,
+`viewer/vertex_weld.js:7`, `viewer/find_erp_push.js:51`), nine at call time.
+
+1. **The engine's publish is one the order check reads.** `common/dict_save.js` takes the global object as its IIFE parameter (the shape the tool
+   already reads); same object, same behaviour. Then `viewer/modules.json`: `deps` for the three load-time readers, `uses` for the nine, the
+   review line. Witness: `§DEPS_CAND … to=common/dict_save.js` 12 rows · `§MANIFEST_SOURCE app=viewer … order_errors=0 unreviewed=0
+   review_sha=same` · W-DICT-SAVE unchanged. Red (run by hand, both sides recorded): the engine's tag moved after `blue_fold.js`: the old tree
+   says `order_errors=0` (blind), the new one names the page and the file.
+   **Not in this slice (measured, its own item below, "B5"):** the general rule (a local variable set once to the global object) finds 17 more
+   publishers in the Viewer: +134 candidate edges, 28 of them order-forcing (ERP +4, Modeller 0). Each forcing edge needs a read; too many for B2b.
+2. **A save written new has a row too.** `node scripts/dict_save_freeze.js --new <file>:<line>` writes, by parse of the ENGINE CALL on that line,
+   one row `{ file, line, commit, fn, table, verb, via, cols, where }` into a third list, `new`, of `common/tests/dict_save_sites.json`
+   ("there was no old statement"). It REFUSES:
+   - **a move said to be new:** the same function at the base (`git merge-base HEAD origin/main`, else `HEAD`) holds a hand-written row save of
+     that table which the tree no longer holds → *freeze the old statement first* (`--rev <base> <file>:<line>`). Decision 3 stands: nothing
+     moves unproved.
+   - a call that has a frozen row, unless `--changed` is given (the save was changed on purpose after its move: the frozen row is dropped, the
+     call is kept as a new save; the diff of the list shows it to the reviewer).
+   - a line with no engine call · a call already declared.
+   `--drop <file>` removes that file's rows (moved or new) whose call is gone from the tree (a deleted save). `--new` also drops the file's
+   `new` rows that no call matches any more (a new save whose columns changed is declared again).
+   **Pairing is ONE function** (`pairUp`, moved into the freeze script, read by the witness): `new` rows first, by file · function · table · verb ·
+   the call's own column names; then the moved rows, the n-th of the same file · function · table · verb, as before.
+3. **W-DICT-SAVE judges a new row by what can be judged without an old statement:** `runs` (the engine against the witness's OWN hand-written
+   text for that verb, on a real SQLite database with the table's schema, the same steps as a moved site; a step must change the table, so a
+   save that can never succeed, such as a NOT NULL column left out, is not proved) and `dict_exact`. Every engine call has a row (moved or new);
+   no row is without its call (`gone=0`). Each FAIL line prints the command that cures it. The verdict line gains
+   `new= new_proved=X/N gone= new_fixtures=`; with no new save in the tree the new-row judge is proved on fixtures only, and the line says so.
+   Planted: a new save and its row · one that leaves out a NOT NULL column · a new row whose call changed its columns (`gone=1`, one call
+   without a row) · `--new` on a move REFUSED · `--new` on a frozen call REFUSED, and retired with `--changed` · `--drop`. Red: an engine that
+   drops the last column fails the new row's `runs`.
+4. **W-DICT-SAVE in CI, its own step** in `ci.yml` `fast-checks` (as W-TABLE-CONTRACT: the FAIL lines, the verdict line, and the cure in the
+   error text). `code-facts check --ci` reads the step from `ci.yml`, so the local pre-push check runs it without another list.
+5. **The guide:** JASAD Developer Guide §5 (write a save): one sentence + the command; Technical Guide: the `new` list beside `sites` / `stays`.
+
+**B5 (new, READY, NOT small; a person reads each edge): the order check sees a local alias of the global object.** `gen_deps_candidates.js`:
+a local variable with ONE write, its initializer, that is the global object (`window`, `self`, `globalThis`, top-level `this`, or a `?:` / `||` of
+them) is an alias, as an IIFE parameter is. Measured with the rule tried and taken out again (main `b6a17c340`): Viewer candidates 910 → 1,044,
+order-forcing 99 → 127, published names 960 → 977; ERP order-forcing 239 → 243; Modeller 38 → 38. The 32 forcing edges are reviewed one by one
+(file:line each, B1-Q3), the call-time ones are recorded by `--write`. Until then the order check is scope-blind for those 17 publishers.
+Also seen, the Modeller's and not this item's: `§MANIFEST_SOURCE app=modeller … unrecorded_uses=3` on main (`modeller/arc_editable.js` →
+`viewer/standin_box.js`, `modeller/rvt_params.js` → `common/rvt_affirm.js`, `viewer/proj_order_state.js` → `viewer/rates.js`).
+
+### B3 — THE BUILDER'S BRIEF (written 2026-12-22; NOT dispatched: B3 needs B2b on main, and merges are bunched at a session's close. First item of the next session: hand this text, as it stands, to ONE Opus builder)
+
+You are the builder of ONE batch of an existing, specified lane. Do not redesign it. Work it to the end, or stop with the one question.
+
+#### Read first (in this order; these are the spec, not background)
+1. `git -C ~/bim-compiler fetch origin && git -C ~/bim-compiler show origin/master:prompts/JASAD_ROADMAP.md` — the section **"G2b — WIDEN THE DICTIONARY SAVE"** whole: "Decided" 1 to 6, "B2b — BUILD SPEC", and "STATUS — G2b" (B2b, B2, B1). Also "RULES FOR THE BUILDER" at the top of that file. (The checkout `~/bim-compiler` itself is on another branch: always read through `git show origin/master:…`.)
+2. In bim-ootb: `devtools/code-facts/README.md` section "The JASAD rule"; the header of `scripts/dict_save_freeze.js`; the header of `common/tests/witness_dict_save.js`; `common/dict_save.js`.
+
+#### Goal (roadmap G2b, Decided 5 "B3" and 6)
+- The Modeller loads `common/dict_save.js` as the Viewer does (one `modeller/modules.json` row; the tag before every file that reads `DictSave` when it loads; precached), written with the manifest tools, never by hand in the page.
+- Every hand-written ROW save of the Modeller that can be proved moves to the engine; each one that cannot stays, listed with `--stays "<reason>"`.
+- The 20 Viewer saves that stayed in B2 only because the Modeller loads their files (`viewer/proj_fold.js` 14, `viewer/proj_order_state.js` 5, `viewer/vo_fold.js` 1) move too; their `stays` rows are removed with `node scripts/dict_save_freeze.js --drop <file>`.
+- W-DICT-SAVE covers the Modeller (its "the page loads the engine" check, its PROVES line).
+- The ratchet `hand_written_row_saves` falls to the new count and gets `"gate": true` (its `why` of "reported, not gating" goes). The lead tells the live lanes; you do not.
+
+#### Method (fixed by the spec)
+- Issue first in red1oon/bim-ootb, PR `Fixes #N`.
+- `git -C ~/bim-ootb worktree list` first. Work in `/tmp/wt-ootb-jasad-g2b-b3` (create it from `origin/main` after `git -C ~/bim-ootb fetch origin`; branch `feat/jasad-g2b-b3`). Never edit `~/bim-ootb`. Never `git stash`. Never `--force` a worktree. Link the shared `node_modules` into the worktree (`ln -s ~/bim-ootb/node_modules node_modules`); remove the link before regenerating `internal/APP_SURFACE.md`.
+- `origin/main` must already hold B2b (the commit whose title starts "JASAD G2b B2b"). If it does not, stop and say so.
+- MEASURE FIRST with a PRIVATE dictionary (`CODE_FACTS_DICT=<a path under your worktree's logs/>`; never the shared `~/.cache/bim_code_facts/code_facts.db`): the Modeller's hand-written row saves by file and table, and which have a schema to prove against (the rule is `schemaOf` in the witness: the table's CREATE in the same file · else the ONE CREATE in the app's files · else `erp/ad_seed.db`; never a building database). Put that table in your report.
+- Freeze each site from a commit ON MAIN: `node scripts/dict_save_freeze.js --rev <main sha> <file>:<line> …`, BEFORE editing it. Then move it. A site that cannot be said identically stays as it is (`--stays "<reason>"`). No new verb, no change to `common/dict_save.js`.
+- A file the Modeller AND the Viewer both load must find the engine on EVERY page that loads it. Print that table in your report: each file that now calls `DictSave` × each page that loads it → the engine's tag is before it (or the file is lazy and the engine is a boot tag). This is the check that caught a real fault in B2.
+- After the moves: `node scripts/bump.js --changed --write`, `node scripts/gen_manifest.js --write modeller` (and `viewer` if its lists move), `node scripts/gen_manifest.js --check` must say `verdict=PASS` with `unreviewed=0` (a new order-forcing edge is put into `deps` and named in `depsReview.by`, as B2b did for the Viewer); `node scripts/gen_app_surface.js` if a line of a file that touches the shared object moved; `<app>/questions.json` if the contract asks.
+
+#### Files you do NOT touch (leave their saves; list them as stays with the reason "its lane has not said yes")
+- Fenced: film / camera families (`fx_*`, `effects*`, `cinema_path_editor*`, `maxq_*`, `cinema_maxq*`) and the 4D files (`schedule_gate`, `schedule_author`, `support_sweep`, `cpm_schedule`, `rates`, `tm_*`); `devtools/code-facts/fences.json` is the list.
+- A live session works on the Revit lane: `viewer/import*.js`, `viewer/rvt_*.js`, `viewer/standin_box.js`, `viewer/streaming.js`, `modeller/rvt_*.js`, anything under `tools/rvt-*`.
+- `viewer/whatif.js`, `viewer/schedule_inject.js`, `viewer/foreign_schedule.js` (4D lane).
+- Before moving saves in any other Modeller file: `git -C ~/bim-ootb log origin/main --since=2.days --oneline -- <file>` and `gh pr list --repo red1oon/bim-ootb --state open --json headRefName,files`. If an OPEN pull request touches the file, leave that file out and say so.
+- `erp/` is out of scope.
+
+#### What you may NOT run
+- No browser, no GPU, no puppeteer / playwright witness (grep a witness for `puppeteer|playwright|chromium` before you run it).
+- **No witness that writes to the iDempiere pilot** (anything that talks to `:8088` or the legacy web services; for example `capex/tests/witness_viewer_push_legacy.js`, `viewer/tests/witness_legacy_project_note.js`, the `scripts/bridge` runners). The last builder left test projects on it; do not repeat that.
+- No paid model calls. No `git push --force`. No auto-merge.
+
+#### What you may run (one heavy job at a time, each as `nice -n 19 ionice -c3 … < /dev/null > logs/<name>.log 2>&1`, then READ the log)
+- `node common/tests/witness_dict_save.js --log logs/dict_save.log`
+- `node scripts/gen_manifest.js --check`, `node scripts/tests/witness_table_contract.js --app modeller` (and `viewer`)
+- `node devtools/code-facts/code-facts.js broken` (must say `lost_writer=0`)
+- `node devtools/code-facts/code-facts.js check --ci` (CI's own fast checks, about 10 minutes; must end `verdict=PASS`) — once, at the end, before the one push
+- node-only witnesses of the changed files (`code-facts q @proofs-of <file>`), after the grep above.
+
+#### Done means
+- ONE pull request, opened as a **DRAFT** (the repository's bot turns auto-merge on otherwise), pushed ONCE after all of the above pass locally. Do not merge it.
+- Your final report (plain text, no praise, no summary of method): the issue and PR numbers; the `§DICT_SAVE_W`, `§MANIFEST_CHECK`, `§BROKEN`, `§CI_LOCAL` lines copied whole; moved X of N by table; every site that stays with its reason; the page × file table; the ratchet's old and new value; anything that failed BEFORE your change too (name it, do not fix it); anything you were unsure of. If something in this brief contradicts the roadmap section, the roadmap wins: say where.
+- Append your status to nothing: the lead writes the roadmap's STATUS from your report.
+
 ### STATUS — G2b (the builder appends here)
+- **B2b BUILT, PR #4280 a DRAFT held for the close; its CI run read whole: `fast-checks`, `live-json-editor`, `e2e-tests` green; on the runner
+  `§DICT_SAVE_W … new_fixtures=3/3 gone=0 … frozen_same_as_commit=0/0(35 not in this clone) …`, `§RATCHET_GATE ratchets=8 … worse=0 verdict=PASS`,
+  `§CI_TIER_RESULT listed=45 green=45 red=0 … verdict=PASS`** (2026-12-22, twenty-second session, by the lead; bim-ootb #4278, PR #4280, branch `feat/jasad-g2b-b2b` `c65cf62ef`; +165 / −38 in 7 files).**
+  (1) *The engine is in the order check.* `common/dict_save.js` takes the global object as its IIFE parameter (in a `window`, a `self` and a bare
+  context and under `require`: the same API). `§DEPS_CAND … to=common/dict_save.js` 12 rows (3 `load-guarded`, 9 call-time); `viewer/modules.json`
+  3 `deps` + 9 `uses`, the review line. `§MANIFEST_CHECK … order_check=PASS deps_declared=318 unreviewed=0 … verdict=PASS` (was 315). Red, by
+  hand, the engine's tag moved after `blue_fold.js`: old tree `order_errors=0` (blind); new tree `§MANIFEST_FAIL order: viewer/viewer.html:
+  common/dict_save.js loads after viewer/blue_fold.js, which depends on it` · `order_errors=1 … verdict=FAIL`.
+  (2) *A save written new has a row.* `scripts/dict_save_freeze.js --new <file>:<line>` [`--changed`] and `--drop <file>`; the pairing is the
+  freeze script's `pairUp`, read by the witness. (3) W-DICT-SAVE judges a new row by `runs` + `dict_exact`:
+  `§DICT_SAVE_W sites=35 files=12 tables=14 moved_proved=35/35 same_rows=35/35 binding_same=35/35 text_same=35/35 dict_exact=35/35 new=0
+  new_proved=0/0(none in the tree: judged on fixtures only) new_fixtures=3/3 gone=0 … calls_with_row=35/35 … stays=28 stays_in_tree=28 … planted=15/15 red=8/8 verdict=PASS` ·
+  `§CI_LOCAL steps=29 ran=25 passed=25 failed=0 skipped=4 … verdict=PASS`. `--drop <file>` also removes a `stays` row whose hand-written
+  statement is gone (B3 needs it for the 20 that stayed for the Modeller's sake); such a row left in the list now FAILS the witness.
+  **Tried on the real tree through the real commands, then put back** (the tree holds no new save, so the fixtures alone would be a vacuous
+  proof): a scratch `DictSave.update` in `viewer/helpers.js` → `FAIL an engine call with no row … Written new: node scripts/dict_save_freeze.js
+  --new viewer/helpers.js:515` · the command → `new=1 new_proved=1/1 … verdict=PASS` · its columns changed → `gone=1`, one call without a row,
+  `--new` again replaces the row · the line deleted → `gone=1`, `--drop` → the list byte-identical to main's · a `stays` save of
+  `viewer/proj_fold.js` turned into an engine call and said to be new → `REFUSED … a move, not a new save: at the base, _legacyProjectRules
+  held 1 hand-written save(s) of C_ProjectLine; the tree holds 0` · a frozen call said to be new → `REFUSED … add --changed`.
+  **That real run found a fault in the witness's own planted case** (it counted calls without the `new` rows, so one real new save made it
+  fail): fixed. (4) W-DICT-SAVE is its own step of `fast-checks` (27 s; `code-facts check --ci --list`: 29 steps, the step `WOULD RUN`).
+  (5) The guides: JASAD Developer Guide §5 (four rows: your change, the command, what is proved), Technical Guide (the three lists, the pairing,
+  the move guard; "What it is not" brought up to date); `§DOC_XREF_W … links_ok=276/276 sections_ok=125/125 verbs_ok=283/283 broken=0 verdict=PASS`.
+  **Not built here: B5** (the order check and a local alias of the global object; spec above).
 - **B2 ✅ MERGED (2026-12-22; bim-ootb #4274, PR #4276 → main `5efbc5705`; one Opus builder, checked by the lead).** Measured 51, not 50
   (`schedules` has 2). **Moved 23:** `elements_meta` 9 of 10 · `element_transforms` 5 of 6 · `kernel_ops` 2 · `c_project` 2 of 6 · one each of
   `c_projectphase` `c_projectline` `c_order` `c_orderline` `component_geometries`. The first real uses of `update` and `insertIgnore`.
@@ -1285,6 +1406,14 @@ eight. The writers contract in CI. The dictionary save (G2a / G2b), which remove
   (`git grep _kw_old`), because a deletion in git is recoverable and the copies mislead every reader, human or model.
 
 ### STATUS — N (the builder appends here)
+- **N3 NOT BUILT, the spec does not hold as written (2026-12-22, twenty-second session; read, nothing changed).** The count `multi_publisher=` is
+  printed by `scripts/gen_global_types.js` only on a run that REWRITES `types/globals.gen.d.ts` (`--check` prints `stale=` and no count), and the
+  generator needs TypeScript, which is neither in `package.json` nor on the CI runner (it finds VS Code's own copy on a developer machine). So a
+  GATED ratchet read from that line cannot run in CI today. Two ways, to decide before building: (a) `--check` also prints the count, and the
+  ratchet is REPORTED (`gate: false`), measured only where TypeScript is found (as the F-2 cost ratchets are); (b) the count comes from the
+  dependency tool instead (`scripts/gen_deps_candidates.js` already prints `published_by_2plus=` per app with no TypeScript: viewer 25, modeller 6,
+  erp 5 on main `b6a17c340`; a different, wider count than the type generator's 4), and can gate. Advice: (b), after B5, because B5 changes that
+  number (17 more publishers are seen).
 - **N5 ✅ the 506 old copies are deleted (2026-12-22; owner: *"Ok proceed delete stale"*; BIMCompiler branch `chore/remove-kw-old-copies`).** They were run
   OUTPUT, not sources: `scripts/witness_terms.js` `kwOldEnv()` builds the folder itself on every run (`git archive 38499773^ common/comm` of
   bim-ootb). Checked before the delete, by git blob hash: `§KW_OLD_REGEN committed=506 same_as_regenerated=506 differ=0 not_regenerated=0
@@ -1374,7 +1503,49 @@ about 9,300 against `CF_Tag` 4,733 · witness files 1,350 / 1,403 against `CF_Wi
 except bump" while `new --write`, `advise --fix`, `ratchet --accept`, `dict --declare`, `unread --cut --write` write · `docs/JASADCourse.md` is
 generated and its printed help is older than the tool.
 
+### O5 + O1b — BUILD SPEC (2026-12-22, twenty-second session; small; ONE bim-ootb PR; nothing a page loads changes)
+
+**O5, the `// KEEP: <why>` mark.** ISSUE: `unread` lists a field that is set on purpose for nobody in the code (a console probe, a hook a film
+script reads) beside the real leftovers, every time; a list with standing false alarms stops being read.
+- **The mark** is a comment on the SAME line as the write, after the statement: `// KEEP: <why>`, the reason not empty. One marked write keeps
+  the field (all its writes). It is read by `devtools/code-facts/comb.js` from the file's text at the line the index gives for the write: no new
+  index, no new file.
+- `unread --reasons`: the field's class is **`kept`**, its Detail the reason; a kept field is never CUT, whatever else holds. `KEEP:` with no
+  reason is not a mark: the field's class is `KEEP with no reason`: it stays in the count, and it is not cut either (decided while building).
+- `§COMB … kept=<n>` and `§UNREAD … kept=<n>` (the plain list and its `--json` carry a `Kept` column). The add-on's hint for the open file leaves
+  kept fields out.
+- No field is marked in this PR (which of the 25 functions nobody calls is a console helper is a person's read: O3 next cut (a)).
+- Witness, W-BROKEN's comb cases gain: a planted field with the mark → class `kept` with its reason, not CUT, `--cut --write` leaves its line ·
+  the same field without the mark → CUT (red: the mark is what kept it) · `KEEP:` with an empty reason → not kept · a mark on another line's
+  comment does not keep this line's field.
+
+**O1b, two ratchets, reported first (`gate: false`).** `app_fields_set_never_read` (down): `§UNREAD set_never_read=` minus `kept=`, so a field
+kept WITH its reason leaves the count and a new unexplained one raises it. `app_functions_defined_twice` (down): a function of the shared object
+defined in more than one file of one app, counted by the field index's own write sites (a write whose value is a function; two files of one
+app), printed as `§UNREAD … defined_twice=<n>`; event-handler names of DOM objects (`onclick` and the like on something that is not the shared
+object) are not fields and are not counted. Baselines are measured on the PR's tree and written with `ratchet --write`; the gate is turned on
+later, with one notice to the live lanes. Guide: JASAD Developer Guide §5.6 (one sentence on the mark), Technical Guide §7 (the two ratchets).
+
 ### STATUS — O (the builder appends here)
+- **O5 + O1b BUILT (2026-12-22, twenty-second session, by the lead; bim-ootb #4279, branch `feat/jasad-o5-keep`; +66 / −13 in 7 files, all dev-side).**
+  `devtools/code-facts/fields.js` `markKept` reads the mark with the parser (a line comment on the line of a write); `comb.js` gives the class
+  `kept` first of all, and `definedTwice`; `unread` prints `kept=` `unexplained=` `defined_twice=`, and `--twice` lists them; the add-on's hint
+  leaves kept fields out. **Decided while building:** a `KEEP:` with no reason is its own class, `KEEP with no reason`: not kept, and NOT cut
+  (a person flagged the line; the tool does not remove what somebody marked).
+  `§BROKEN_W cases=5 same_lines=5/5 verdicts=5/5 … comb_classes=8/8 comb_cut_clean=Y wrong_cut_caught=Y keep_classes=5/5 keep_mark=Y keep_red=Y
+  defined_twice_planted=Y cli_path_narrows=Y addon_problems=2/2 addon_cleared=Y … verdict=PASS` (planted: the mark keeps a plain value and a
+  function, with the reason; an empty mark, a mark on the line above, and `// KEEP:` inside a string do not; red: the same field without the mark is CUT).
+  **The real tree (main `b6a17c340`):** `§UNREAD fields=2097 set_never_read=316 of_those_read_by_a_test=94 kept=0 unexplained=316 defined_twice=6`.
+  The six: `_openRvtFiles` (rvt_open / scene) · `filterByGuids` (panels / parts_view) · `flyTo` (city / streaming) · `markDirty` (fx_still_refine /
+  main) · `openShareSheet` (import / share) · `toggleTheme` (grid_overlay / tools). **The hand count of the morning said 9:** the rule does not
+  count `_flyToClash` and `_revealClashes` (`viewer/find_talk.js` wraps the one `viewer/measure.js` defines: a wrapper, not a second definition)
+  nor `downloadSitePhoto` (`viewer/task_mission.js:349`, a chained assignment that swaps it for one mission and puts it back). Why the rule
+  leaves each out was read in the source, not traced through the index: NOT MEASURED.
+  Ratchets `app_fields_set_never_read` 316 and `app_functions_defined_twice` 6, both `gate: false`; read back through the ratchet lib: `SAME`, `SAME`.
+  No field is marked in this PR. Guides: Developer Guide §5.6 "Keep one on purpose", Technical Guide §7.1 (two classes, the two counts);
+  `§DOC_XREF_W … verbs_ok=284/284 broken=0 verdict=PASS`.
+  **Next cuts, unchanged:** (a) a person reads the 25 functions nobody calls and marks the console helpers `KEEP` · (b) the 127 "named
+  elsewhere" tied by the parse · (c) (d) (e) as listed under O3.
 - **O4 ✅ the VS Code button, MERGED 2026-12-22 (bim-ootb #4272, PR #4275 → main `43fa3cb7c`).** Commands **Code Facts: What did my change
   break?** (rows into the Problems list: error for app code, warning for a test; empty once put back; setting `codeFacts.brokenBase`) and **Code
   Facts: Fields this file sets that no app code reads** (hints). `broken` / `unread` gained `--json`. `§BROKEN_W … cli_path_narrows=Y
