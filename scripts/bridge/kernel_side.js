@@ -157,6 +157,9 @@ async function open({ ootb, session, today, log }) {
     const r = commit(trx => { T.setTotalOpenBalance(trx, bp); return { ok: true }; }, 'bp sync ' + bp), b1 = bpOf(bp);
     if (log) log(`§M3_KERNEL_BP_SYNC bp=${bp} stored=${b0.open}/${b0.credit} recomputed=${b1.open}/${b1.credit} ok=${!!r.ok}`);
   }
+  // §G6-n.4: an AD_Process port run on the kernel in its own transaction, as legacy runs a process. Used for 53187 (Tenant Accounting Processor): with CLIENT_ACCOUNTING = Q a completed document
+  //   is posted by it, later, from committed rows - the kernel's own queued path, no engine logic here.
+  function runProcess(id, params) { const AP = require(path.join(ERP, 'ad_process.js')); return commit(trx => { const r = AP.runInTrx(trx, id, { params: params || {} }); return { ok: !!(r && r.ok), error: r && r.summary }; }, 'process ' + id); }
   // the books of one document as the legacy readers print them (witness_m3_gap.js legacyFactsOf): per account sums, else 'none' (posted, no lines) / 'NO_FACT_ACCT_ROWS'; Posted=E = refused
   const HDR = { 259: ['c_order', 'c_order_id'], 318: ['c_invoice', 'c_invoice_id'], 319: ['m_inout', 'm_inout_id'], 335: ['c_payment', 'c_payment_id'], 472: ['m_matchinv', 'm_matchinv_id'], 473: ['m_matchpo', 'm_matchpo_id'], 735: ['c_allocationhdr', 'c_allocationhdr_id'],
     702: ['m_requisition', 'm_requisition_id'], 407: ['c_cash', 'c_cash_id'], 224: ['gl_journal', 'gl_journal_id'], 392: ['c_bankstatement', 'c_bankstatement_id'], 623: ['c_projectissue', 'c_projectissue_id'] };   // §G6-n: the tables legacy's own posted-without-lines check knows (witness_m3_gap.js legacyFactsOf); 323 M_Movement / 321 M_Inventory are not in it
@@ -171,6 +174,6 @@ async function open({ ootb, session, today, log }) {
     const tax = (t, key, id) => q(`SELECT c_tax_id, taxbaseamt, taxamt FROM ${t} WHERE ${key}=?`, [id]).map(x => `${x.c_tax_id}:${cents(x.taxbaseamt)}:${cents(x.taxamt)}`).sort().join('|') || 'none';
     return { facts, books, tax };
   }
-  return { k, ML, q, ootb, commit, make, act, push, adopt, adoptCols, startBundle, stopBundle, adoptProduct, syncBP, bpOf, readers, S, sha: (() => { try { return require('child_process').execFileSync('git', ['-C', ootb, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(); } catch (e) { return '?'; } })() };
+  return { k, ML, q, ootb, commit, make, act, push, runProcess, adopt, adoptCols, startBundle, stopBundle, adoptProduct, syncBP, bpOf, readers, S, sha: (() => { try { return require('child_process').execFileSync('git', ['-C', ootb, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(); } catch (e) { return '?'; } })() };
 }
 module.exports = { open };
