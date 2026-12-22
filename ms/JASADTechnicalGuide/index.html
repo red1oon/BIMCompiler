@@ -2153,10 +2153,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#11-the-sdk-how-it-will-be-packed" class="md-nav__link">
+  <a href="#11-the-sdk-the-repository-itself-no-separate-download" class="md-nav__link">
     <span class="md-ellipsis">
       
-        11. The SDK: how it will be packed
+        11. The SDK: the repository itself, no separate download
       
     </span>
   </a>
@@ -3674,10 +3674,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#11-the-sdk-how-it-will-be-packed" class="md-nav__link">
+  <a href="#11-the-sdk-the-repository-itself-no-separate-download" class="md-nav__link">
     <span class="md-ellipsis">
       
-        11. The SDK: how it will be packed
+        11. The SDK: the repository itself, no separate download
       
     </span>
   </a>
@@ -4635,87 +4635,71 @@ is the dictionary save (<a href="#8-the-dictionary-saves-engine">§8</a>): the c
 measured on that commit.</p>
 <p><strong>What a table means on the touch panel.</strong> Add a line to <code>devtools/code-facts/light_model.json</code>, kept by hand.</p>
 <hr />
-<h2 id="11-the-sdk-how-it-will-be-packed">11. The SDK: how it will be packed<a class="headerlink" href="#11-the-sdk-how-it-will-be-packed" title="Permanent link">&para;</a></h2>
-<p><strong>State, 2026-12-22: a plan. Nothing of it is built.</strong> What you can download today is in the
-<a href="../JASADDeveloperGuide/#8-download">JASAD Developer Guide §8</a>.</p>
-<p><strong>The principle: the pack is made from rows.</strong> <code>devtools/sdk/sdk.json</code> will list what goes in (<code>from</code>, <code>to</code>, <code>why</code>), and <code>devtools/sdk/pack.js</code> will write
-<code>jasad-sdk-&lt;version&gt;.zip</code> from it. The terminal command's own files are not listed by hand: they are traced while its verbs run, so a new file cannot be left out.</p>
+<h2 id="11-the-sdk-the-repository-itself-no-separate-download">11. The SDK: the repository itself, no separate download<a class="headerlink" href="#11-the-sdk-the-repository-itself-no-separate-download" title="Permanent link">&para;</a></h2>
+<p><strong>State, 2026-12-22: decided, not yet proved by its own check.</strong> An earlier plan packed a <code>jasad-sdk-&lt;version&gt;.zip</code>. It was withdrawn the same day: the zip would
+have been small (about 2 MB; 5.5 MB with the course book), but everything in it already has a home, so a link is enough.</p>
 <table>
 <thead>
 <tr>
-<th>In the zip</th>
-<th>From</th>
-<th>Today</th>
+<th>Part of the SDK</th>
+<th>Where it already is</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>bin/</code>, <code>lib/</code>: the terminal command</td>
-<td><code>devtools/code-facts/</code> and the files it loads</td>
-<td>34 of our files, 0.33 MB</td>
+<td>the terminal command and its files</td>
+<td>the repository: <code>devtools/code-facts/</code> and the 34 files it loads (0.33 MB)</td>
 </tr>
 <tr>
-<td><code>vendor/</code>: its libraries, with their licences</td>
-<td><code>espree</code>, <code>acorn</code>, <code>acorn-jsx</code>, <code>eslint-visitor-keys</code>, <code>sql.js</code></td>
-<td>taken from <code>node_modules</code></td>
+<td>its libraries (<code>espree</code>, <code>acorn</code>, <code>acorn-jsx</code>, <code>eslint-visitor-keys</code>, <code>sql.js</code>)</td>
+<td>fetched by the one set-up command, <code>node scripts/setup.js</code> (<a href="../DeveloperGuide/#3-start-from-scratch-download-run-set-up-vs-code">Developer Guide §3</a>)</td>
 </tr>
 <tr>
-<td><code>addon/</code>: the VS Code add-on</td>
-<td><code>devtools/vscode/code-facts/</code></td>
-<td>82,926 bytes, already on the releases page</td>
+<td>the VS Code add-on</td>
+<td><code>devtools/vscode/code-facts/</code>; packed as <code>code-facts-0.1.0.vsix</code> (82,926 bytes) on the releases page</td>
 </tr>
 <tr>
-<td><code>starter/</code>: sample data</td>
+<td>sample data</td>
 <td><code>devtools/code-facts/starter/</code></td>
-<td>in the repository</td>
 </tr>
 <tr>
+<td>the witness kit</td>
 <td><code>witness_kit/</code></td>
-<td><code>witness_kit/</code></td>
-<td>in the repository</td>
 </tr>
 <tr>
-<td><code>common/dict_save.js</code>: the save engine</td>
-<td><a href="#8-the-dictionary-saves-engine">§8</a></td>
-<td>merged 2026-12-22</td>
+<td>the save engine</td>
+<td><code>common/dict_save.js</code> (<a href="#8-the-dictionary-saves-engine">§8</a>), merged 2026-12-22</td>
 </tr>
 <tr>
-<td><code>docs/</code>: the hands-on sheet and the course book</td>
+<td>the guides and the course</td>
 <td>this site</td>
-<td>live</td>
 </tr>
 <tr>
-<td><code>LICENSE</code> (MIT), <code>VERSION</code></td>
-<td>the repository; the add-on's version</td>
-<td></td>
+<td>the source of a release</td>
+<td>GitHub attaches it to every release by itself</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Not in the zip:</strong> the built dictionary (59.8 MB, 14.2 MB gzipped). The SDK's first command builds it from a clone, in about 30 seconds.</p>
-<p><strong>The order:</strong></p>
+<p><strong>Not a download:</strong> the built dictionary (59.8 MB, 14.2 MB gzipped). It is built from a copy of the repository in about 30 seconds.</p>
+<p><strong>What is still to do:</strong></p>
 <table>
 <thead>
 <tr>
 <th>Step</th>
 <th>What</th>
-<th>When</th>
+<th>State</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td>the pack, proved in an empty folder with no repository, no install and no network</td>
-<td>after the save pilot is merged</td>
+<td>a check that a FRESH copy of the repository plus the one set-up command gives working tools, borrowing nothing from the developer's own machine</td>
+<td>planned</td>
 </tr>
 <tr>
 <td>2</td>
-<td>the unpacked SDK gives the same answers against a fresh clone as the commands inside the tree</td>
-<td>after step 1</td>
-</tr>
-<tr>
-<td>3</td>
-<td>the zip attached to each release, beside the add-on</td>
-<td>the author decides</td>
+<td>each release carries a short JASAD section that links to the parts above and says why JASAD exists</td>
+<td>waits for the author's read of that text</td>
 </tr>
 <tr>
 <td>not planned yet</td>

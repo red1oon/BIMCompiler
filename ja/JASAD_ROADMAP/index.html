@@ -3635,25 +3635,18 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>nothing</td>
 </tr>
 <tr>
-<td>⛔ G2</td>
-<td>Widen the dictionary save beyond the pilot table</td>
+<td>G2b</td>
+<td>Widen the dictionary save: every ROW save of the Viewer (open files), then the Modeller; two more verbs + a prepared form</td>
 <td>3 Write</td>
-<td>OWNER, after G2a's RESULT</td>
-<td>"The pilot gave identical rows on one table. Move the Viewer's other single-writer tables to it?"</td>
+<td>READY (owner 2026-12-22: "As SDK it's ok to be truly comprehensive right?"), one Opus builder, batches B1 to B3</td>
+<td>G2a (merged)</td>
 </tr>
 <tr>
-<td>M1 M2</td>
-<td>The JASAD SDK: <code>devtools/sdk/pack.js</code> + <code>sdk.json</code>, run outside the repo and against a fresh clone</td>
+<td>M</td>
+<td>The JASAD SDK = the repository itself + the add-on file + the guides, LINKED from each release; no separate zip (owner 2026-12-22)</td>
 <td>5 Community</td>
-<td>PLANNED (owner 2026-12-22), READY after G2a</td>
-<td>G2a</td>
-</tr>
-<tr>
-<td>⛔ M3</td>
-<td>The SDK attached to every release</td>
-<td>5 Community</td>
-<td>OWNER</td>
-<td>"Attach <code>jasad-sdk-&lt;version&gt;.zip</code> to every bim-ootb release, next to the add-on file?"</td>
+<td>M2 READY (a fresh copy + one command gives working tools) · ⛔ M3 the release's JASAD section: the owner reads the README text first</td>
+<td>the owner's read of the draft</td>
 </tr>
 <tr>
 <td>⛔ G3</td>
@@ -4654,9 +4647,150 @@ written tables have exactly one writer file.</p>
   move needs (57 Viewer UPDATE statements; the pilot table has none).</li>
 </ul>
 <hr />
+<h2 id="g2b-widen-the-dictionary-save-every-row-save-of-the-viewer-then-the-modeller-owner-2026-12-22-ready-one-opus-builder-batch-by-batch">G2b — WIDEN THE DICTIONARY SAVE: every row save of the Viewer, then the Modeller   (owner 2026-12-22; READY, one Opus builder, batch by batch)<a class="headerlink" href="#g2b-widen-the-dictionary-save-every-row-save-of-the-viewer-then-the-modeller-owner-2026-12-22-ready-one-opus-builder-batch-by-batch" title="Permanent link">&para;</a></h2>
+<p><strong>Owner, 2026-12-22</strong>, asked whether to widen the save engine beyond the pilot table: <strong><em>"As SDK it's ok to be truly comprehensive right?"</em></strong>
+Read by the session as his go to widen (said back to him in one line; he did not stop it). This closes ⛔ G2.</p>
+<p><strong>What "comprehensive" can honestly mean, measured 2026-12-22 on bim-ootb main <code>355986291</code></strong> (the dictionary's W rows, tests left out; the
+classifier is a text shape test over <code>CF_TableAccess.SqlText</code>, re-measure with the builder's own parse before quoting):</p>
+<table>
+<thead>
+<tr>
+<th>Shape of the hand-written save</th>
+<th>Viewer, open files</th>
+<th>Viewer, fenced files</th>
+<th>Modeller</th>
+<th>What it needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>insert / replace / remove / clear, columns named</td>
+<td>25</td>
+<td>22</td>
+<td>16</td>
+<td>nothing: the four verbs</td>
+</tr>
+<tr>
+<td>insert with NO column list (<code>INSERT INTO t VALUES (?,…)</code>)</td>
+<td>30</td>
+<td>12</td>
+<td>44</td>
+<td>the call must name the columns: taken from the table's own <code>CREATE</code>, proved by the same-rows check</td>
+</tr>
+<tr>
+<td>update, <code>SET a=?, b=? WHERE k=?</code></td>
+<td>32</td>
+<td>10</td>
+<td>4</td>
+<td>a fifth verb, <code>update(db, table, set, where)</code></td>
+</tr>
+<tr>
+<td>insert-or-ignore</td>
+<td>4</td>
+<td>1</td>
+<td>6</td>
+<td>a sixth verb, <code>insertIgnore</code></td>
+</tr>
+<tr>
+<td>a save that COMPUTES in SQL (an expression, a sub-select, an upsert, a where that is not <code>=</code>)</td>
+<td>52</td>
+<td>23</td>
+<td>25</td>
+<td><strong>stays hand-written.</strong> It is not a row save; the engine does not grow into a second SQL</td>
+</tr>
+<tr>
+<td>the table's name is known only at run time</td>
+<td>8</td>
+<td>0</td>
+<td>5</td>
+<td>stays; the dictionary already lists it as <code>DYNAMIC</code></td>
+</tr>
+<tr>
+<td>already through the engine</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>done (G2a)</td>
+</tr>
+<tr>
+<td><strong>all</strong></td>
+<td><strong>157</strong></td>
+<td><strong>68</strong></td>
+<td><strong>100</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>So the reachable part is 91 of the Viewer's 151 remaining open statements and 70 of the Modeller's 100; the rest stay, COUNTED and LISTED, never</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>quietly dropped. <strong>Fenced = not touched</strong> without the owner lifting the fence: the film / camera families (<code>fx_*</code>, <code>effects*</code>, <code>cinema_path_editor*</code>,</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>maxq_*</code>, <code>cinema_maxq*</code>) and the 4D files (<code>schedule_gate</code>, <code>schedule_author</code>, <code>support_sweep</code>, <code>cpm_schedule</code>, <code>rates</code>, <code>tm_*</code>). About half the</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>statements go through <code>db.prepare(…)</code> and a loop (the import writes thousands of rows): the engine needs a prepared form, or the import gets slower.</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="decided-session-do-not-re-open">Decided (session; do not re-open)<a class="headerlink" href="#decided-session-do-not-re-open" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>The engine grows by exactly what the table above names:</strong> <code>update(db, table, set, where)</code> (both objects must have a key; <code>where</code> is equality
+   joined by AND, as <code>remove</code>) · <code>insertIgnore(db, table, row)</code> · <code>prepare(db, verb, table, cols)</code> → the database's own prepared statement for
+   <code>sqlOf(verb, table, cols)</code> (the caller binds and frees it as it does today; a loop of thousands of rows keeps ONE statement). <code>sqlOf</code> stays the
+   one builder; <code>VERBS</code> lists every verb; the dictionary's call rule reads <code>DictSave.prepare(db, '&lt;verb&gt;', '&lt;table&gt;', ['a','b'])</code> the same way.</li>
+<li><strong>A site moves only when its proof passes; a site that cannot be said identically stays as it is</strong>, with a row in the list of unmoved sites
+   (file, line, reason). No verb is invented to move one awkward site.</li>
+<li><strong>The proof is one table-driven witness, X of N.</strong> <code>common/tests/dict_save_sites.json</code> holds, per moved site, the OLD statement text and its
+   argument expressions, written ONCE by a script from the tree BEFORE the move (<code>scripts/dict_save_freeze.js</code>, a parse; never hand-typed) and
+   committed with the batch. W-DICT-SAVE reads it: per site <code>same_rows</code> (old statement against the engine on a real SQLite database with the
+   table's schema), <code>binding_same</code> (old column → value pairing against the call's), <code>dict_exact</code>; N = the sites in the file, and a second N =
+   every engine call the dictionary finds (a call with no frozen row = FAIL: nothing moves unproved). The G2a six become the file's first rows.</li>
+<li><strong>A ratchet says how far it has gone:</strong> <code>hand_written_row_saves</code> (viewer, modeller: the W rows of the four movable shapes whose handle is not
+   <code>DictSave.*</code>), direction down, in <code>ratchets.json</code>; it falls with each batch and can never rise unseen.</li>
+<li><strong>Batches, each ONE bim-ootb PR, read whole before merge, the live site fetched back after:</strong>
+   B1 the engine's two verbs + <code>prepare</code> + the freeze script + the table-driven witness, and the Viewer's open single-writer tables ·
+   B2 the Viewer's open tables with several writers · B3 the Modeller · B4 (owner) the fenced files, only if he lifts the fence.
+   The import path (<code>viewer/import_db_builder.js</code>, <code>import_worker.js</code>) is timed before and after on one real import (<code>§IMPORT</code> time in the log,
+   stated in STATUS); slower by more than 3 % = that file is not moved.</li>
+<li><strong>Loading.</strong> The Modeller loads <code>common/dict_save.js</code> as the Viewer does (one <code>modeller/modules.json</code> row) in B3, not before.</li>
+</ol>
+<h3 id="status-g2b-the-builder-appends-here">STATUS — G2b (the builder appends here)<a class="headerlink" href="#status-g2b-the-builder-appends-here" title="Permanent link">&para;</a></h3>
+<hr />
 <h2 id="m-the-jasad-sdk-one-download-for-a-developer-owner-2026-12-22-also-plan-for-a-jasad-sdk-that-developers-can-download-update-developerguide-a-plan-nothing-built">M — THE JASAD SDK: one download for a developer   (owner 2026-12-22: <em>"Also plan for a JASAD SDK that developers can download. Update DeveloperGuide."</em>; a PLAN, nothing built)<a class="headerlink" href="#m-the-jasad-sdk-one-download-for-a-developer-owner-2026-12-22-also-plan-for-a-jasad-sdk-that-developers-can-download-update-developerguide-a-plan-nothing-built" title="Permanent link">&para;</a></h2>
-<p><strong>What it is, in one line.</strong> One file a developer downloads to read, check and extend our apps the JASAD way, without first learning
-where each tool lives in the repository.</p>
+<p><strong>▶ REVISED BY THE OWNER, 2026-12-22 (this block wins over M1 and M3 below).</strong> Asked "Attach <code>jasad-sdk-&lt;version&gt;.zip</code> to every release?" he
+answered: <em>"Attaching zip? Won't that be heavy? Why not just link? And must all users who wishes local needs it? But as a suggestion with link is
+fine, the README in release can explain the vibe coded usage and why I am concerned of AI outage as free as in freedom not dependence."</em> and, on
+the README: <em>"Yes say free as in freedom begins with ability to change the code to fit what you want etc.."</em>
+- <strong>No separate zip.</strong> Measured, it would have been small (about 2 MB; 5.5 MB with the course PDF), but everything in it already has a home: the
+  tools are in the repository, GitHub itself attaches the source to every release, the add-on file is already an asset (G3), the guides and the
+  course are on the docs site. <strong>M1 (the pack) is WITHDRAWN.</strong>
+- <strong>Nobody who only USES the apps needs it</strong>, local and offline users included: the apps run from the site with nothing installed. The SDK is for
+  a person who wants to read or change the code.
+- <strong>The SDK is therefore:</strong> the repository at a release tag + ONE set-up command (<code>node scripts/setup.js</code>, Developer Guide §3) + the add-on file
+  + the JASAD Developer Guide, the JASAD Technical Guide and the course, <strong>linked from each release</strong> under a short JASAD section.
+- <strong>M2 stays, revised:</strong> the proof that a FRESH copy of the repository plus that one command gives working tools (below).
+- <strong>M3 revised:</strong> the release's JASAD section = the links + the README text on WHY (built with AI help, said openly; no dependence on an AI being
+  there; free as in freedom begins with the ability to change the code to fit what you want). It goes out in the owner's name: <strong>he reads the
+  final text before it is public.</strong> The draft is in his home folder beside his course sheet (<code>JASAD_README_draft.md</code>), shown to him in the
+  session of 2026-12-22; it is NOT in this file or any public page until he approves it.</p>
+<p><strong>What it is, in one line.</strong> The way in for a developer who wants to read, check and extend our apps the JASAD way.</p>
 <p><strong>Who it is for (decided by the session, say so if wrong).</strong> First: a developer who works on, or builds an add-on module for, the Viewer /
 Modeller / ERP. NOT yet: someone who wants JASAD on a different JavaScript codebase (M5 says what that would take).</p>
 <p><strong>What exists today, measured 2026-12-22 on bim-ootb main <code>008c4c315</code>:</strong>
@@ -4672,7 +4806,7 @@ Modeller / ERP. NOT yet: someone who wants JASAD on a different JavaScript codeb
 | The dictionary save | <code>common/dict_save.js</code> | G2a | being built |
 The tool names the three apps in five places (<code>new.js:15</code>, <code>pattern.js:45</code>, <code>gen_code_dict.js:539</code>, <code>sustain.js:29</code>, the help text) and
 finds its libraries through <code>witness_kit/paths.js</code> <code>nodeModule()</code> (the repo's, then the home checkout's).</p>
-<h3 id="m1-devtoolssdkpackjs-devtoolssdksdkjson-the-pack-from-rows-ready-after-g2a-merges-dev-side-only">M1 — <code>devtools/sdk/pack.js</code> + <code>devtools/sdk/sdk.json</code>: the pack, from rows   (READY after G2a merges; dev-side only)<a class="headerlink" href="#m1-devtoolssdkpackjs-devtoolssdksdkjson-the-pack-from-rows-ready-after-g2a-merges-dev-side-only" title="Permanent link">&para;</a></h3>
+<h3 id="m1-withdrawn-2026-12-22-the-owner-no-separate-zip-kept-as-the-record-of-what-was-planned-devtoolssdkpackjs-devtoolssdksdkjson-the-pack-from-rows">M1 — WITHDRAWN 2026-12-22 (the owner: no separate zip; kept as the record of what was planned) — <code>devtools/sdk/pack.js</code> + <code>devtools/sdk/sdk.json</code>: the pack, from rows<a class="headerlink" href="#m1-withdrawn-2026-12-22-the-owner-no-separate-zip-kept-as-the-record-of-what-was-planned-devtoolssdkpackjs-devtoolssdksdkjson-the-pack-from-rows" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>sdk.json</code> is the ONE list of what goes in (table-first): rows <code>{ "from": "&lt;repo path or glob&gt;", "to": "&lt;path in the SDK&gt;", "why": "…" }</code>.
   The command's own files are NOT listed by hand: <code>pack.js</code> takes them from a run-time trace of the verbs (the 34 files above came from
@@ -4691,10 +4825,16 @@ finds its libraries through <code>witness_kit/paths.js</code> <code>nodeModule()
   counted 0, else INCONCLUSIVE for that claim); each vendored library carries its licence. <strong>Planted:</strong> a lib added to a verb and not to
   <code>sdk.json</code> is still packed (the trace). <strong>Red:</strong> a pack made from the static scan fails <code>traced_all_in</code>.</li>
 </ul>
-<h3 id="m2-the-sdk-against-a-fresh-clone-ready-after-m1">M2 — the SDK against a fresh clone   (READY after M1)<a class="headerlink" href="#m2-the-sdk-against-a-fresh-clone-ready-after-m1" title="Permanent link">&para;</a></h3>
-<p>From the unpacked SDK, with only a fresh clone of bim-ootb beside it: <code>dict --root &lt;clone&gt;</code> builds the three apps' dictionary; <code>contract</code>
+<h3 id="m2-a-fresh-copy-one-command-gives-working-tools-ready-revised-2026-12-22-no-pack-to-unpack">M2 — a fresh copy + one command gives working tools   (READY; revised 2026-12-22: no pack to unpack)<a class="headerlink" href="#m2-a-fresh-copy-one-command-gives-working-tools-ready-revised-2026-12-22-no-pack-to-unpack" title="Permanent link">&para;</a></h3>
+<p><code>scripts/tests/witness_sdk_fresh.js</code>, <code>§SDK_FRESH_W setup= help= dict= contract_same= ratchet_same= addon_packs= no_home_checkout= verdict=</code>: a fresh
+<code>git clone --depth 1</code> of bim-ootb into a temp folder with an empty <code>HOME</code> (so nothing is borrowed from the developer's own checkout: the
+<code>paths.js</code> fallback to the home checkout must NOT be what makes it work), then <code>node scripts/setup.js</code>, then <code>code-facts help</code>, <code>dict</code>, <code>contract</code>
+×3, <code>ratchet</code>, <code>node devtools/vscode/pack.js</code>: each answers, and <code>contract</code> / <code>ratchet</code> print the same lines as inside the tree. Network is
+allowed for the clone and the set-up only. <strong>Red:</strong> the same run with the set-up step left out fails <code>dict</code> by name. The text below is the
+earlier form.
+From the unpacked SDK, with only a fresh clone of bim-ootb beside it: <code>dict --root &lt;clone&gt;</code> builds the three apps' dictionary; <code>contract</code>
 ×3 and <code>ratchet</code> print the SAME lines as the same commands run inside the tree (<code>§SDK_CLONE_W same_lines= verdict=</code>).</p>
-<h3 id="m3-the-sdk-rides-each-release-needs-the-owners-one-answer-below">M3 — the SDK rides each release   (needs the owner's one answer below)<a class="headerlink" href="#m3-the-sdk-rides-each-release-needs-the-owners-one-answer-below" title="Permanent link">&para;</a></h3>
+<h3 id="m3-the-releases-jasad-section-links-the-readme-on-why-revised-2026-12-22-needs-the-owners-read-of-the-draft-earlier-form">M3 — the release's JASAD section: links + the README on why   (revised 2026-12-22; needs the owner's read of the draft) — earlier form:<a class="headerlink" href="#m3-the-releases-jasad-section-links-the-readme-on-why-revised-2026-12-22-needs-the-owners-read-of-the-draft-earlier-form" title="Permanent link">&para;</a></h3>
 <p><code>pack.js --attach &lt;tag&gt;</code> uploads <code>jasad-sdk-&lt;version&gt;.zip</code> next to the <code>.vsix</code> (the same step in <code>release-please.yml</code> /
 <code>auto-publish-release.yml</code> that G3 added); <code>§SDK_RELEASE_W</code> fetches the asset back and compares the hash.</p>
 <h3 id="m4-the-guide-and-the-course-rides-m1-to-m3">M4 — the guide and the course   (rides M1 to M3)<a class="headerlink" href="#m4-the-guide-and-the-course-rides-m1-to-m3" title="Permanent link">&para;</a></h3>
@@ -4703,7 +4843,7 @@ that starts from the download. Until M3 is live the guide says plainly what can 
 <h3 id="m5-jasad-on-another-javascript-codebase-not-ready-only-when-an-outside-developer-asks">M5 — JASAD on another JavaScript codebase   (NOT READY; only when an outside developer asks)<a class="headerlink" href="#m5-jasad-on-another-javascript-codebase-not-ready-only-when-an-outside-developer-asks" title="Permanent link">&para;</a></h3>
 <p>The five places that name our apps become rows of one config file (apps, the shared object's name, the database handles' names); the
 field index and the late-binding rule assume our one shared object. Measure on one outside repository before promising it.</p>
-<h3 id="for-the-owner-one-question-the-only-one-that-blocks-m3">For the owner (one question, the only one that blocks M3)<a class="headerlink" href="#for-the-owner-one-question-the-only-one-that-blocks-m3" title="Permanent link">&para;</a></h3>
+<h3 id="for-the-owner-answered-2026-12-22-the-revised-block-at-the-top-of-this-section-the-question-as-it-was-asked">For the owner — ANSWERED 2026-12-22 (the revised block at the top of this section); the question as it was asked:<a class="headerlink" href="#for-the-owner-answered-2026-12-22-the-revised-block-at-the-top-of-this-section-the-question-as-it-was-asked" title="Permanent link">&para;</a></h3>
 <p>"Attach <code>jasad-sdk-&lt;version&gt;.zip</code> to every bim-ootb release, next to the add-on file?" Advice: yes; it is the tutorial's first step as
 one download, MIT, built from the tree by a witnessed pack.</p>
 <h3 id="status-m-the-builder-appends-here">STATUS — M (the builder appends here)<a class="headerlink" href="#status-m-the-builder-appends-here" title="Permanent link">&para;</a></h3>
@@ -4719,7 +4859,8 @@ one download, MIT, built from the tree by a witnessed pack.</p>
   "§4.x" pointing at the wrong section would pass; those were read, not all of them. <strong>Left with the old section numbers (listed, not edited):</strong>
   bim-ootb <code>.github/workflows/ci.yml:122</code> and <code>devtools/code-facts/README.md:156</code>; bim-compiler <code>CLAUDE.md:385</code> (the old anchors still resolve).
   <strong>A builder updating "the guide" now updates the JASAD Developer Guide or the JASAD Technical Guide, not <code>DeveloperGuide.md</code> §4.</strong></li>
-<li><strong>M1 to M3: nothing built.</strong> READY: M1, M2. ⛔ M3: the owner's one answer.</li>
+<li><strong>2026-12-22, later: the owner revised the plan (top of this section): no zip, a link, a README on why.</strong> M1 withdrawn; M2 READY in its revised
+  form; ⛔ M3 waits for his read of the README draft. Nothing built. The JASAD Developer Guide §8 and Technical Guide §11 say the same.</li>
 </ul>
 <hr />
 <h2 id="owner-items-specced-so-that-a-yes-starts-the-work-nothing-is-built-before-the-answer">⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)<a class="headerlink" href="#owner-items-specced-so-that-a-yes-starts-the-work-nothing-is-built-before-the-answer" title="Permanent link">&para;</a></h2>
