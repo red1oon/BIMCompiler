@@ -228,8 +228,9 @@ compiler, the specs and the docs site.
 **Size, measured 2026-11-13 (bim-ootb):** 856 production `.js` files, 286,724 lines (vendored libraries, tests and witnesses
 not counted). You will not read it all; §6 says what to read first.
 
-**⚠ Copies.** This repo still holds old copies of many bim-ootb files (under `build/scriptor/*/_kw_old/`, `deploy/live/`,
-`deploy/sandbox/`, `deploy/dev/`). 329 of them differ from the real file. **bim-ootb is the source.** The committed
+**⚠ Copies.** This repo still holds old copies of many bim-ootb files (under `deploy/live/`, `deploy/sandbox/`, `deploy/dev/`).
+The 506 run-output copies under `build/scriptor/*/_kw_old/` were removed on 2026-12-22; how many of the remaining copies differ from the real
+file has not been recounted since (329 differed on 2026-11-13, with those 506 still in). **bim-ootb is the source.** The committed
 `.vscode/settings.json` hides most of these copies from search, and makes `deploy/live/` (the production snapshot) read-only.
 
 ---
@@ -736,7 +737,7 @@ The core idea still holds: **a building is a Bill of Materials.** One parent, N 
 |---|---|---|
 | A date taken from `toISOString().slice(0, 10)` or `new Date()` in ERP code | The UTC day, or today's wall clock: wrong near midnight, and a replay on another day gives other rows (#2996) | `trx.env.date`, `A.Env.nowStamp(trx.env)` (§5.6); test at 00:30 in a +08 zone |
 | Edited a precached file, reloaded, "nothing changed" | Service worker served the old file | `bump.js` (§5.1), or DevTools ▸ Application ▸ "Update on reload" while debugging |
-| Opened the copy instead of the source | 329 stale copies in this repo | Edit in bim-ootb. Check the path before you save |
+| Opened the copy instead of the source | old copies under `deploy/live/`, `deploy/sandbox/`, `deploy/dev/` (the 506 under `_kw_old/` were removed 2026-12-22) | Edit in bim-ootb. Check the path before you save |
 | Trusted a `file:line` from an old prompt | Lines moved in the 2026-10 splits | Search for the function name |
 | A grep count that looked like a finding | Comments and words inside words match too (`TODO` inside *METODOLOGI*) | Check that the hits are code before acting |
 | A green witness that judged nothing | Empty population reads as 0 = PASS | Make it print INCONCLUSIVE when nothing was judged |

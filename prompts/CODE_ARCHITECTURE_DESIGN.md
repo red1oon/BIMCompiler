@@ -32,10 +32,10 @@ block (read those first: they say what merged). **As of 2026-12-21 (nineteenth s
   Both were answered the same day: widen = yes (roadmap **G2b**, batch B1 dispatched to one Opus builder: **check its draft PR first**, roadmap
   "STATUS — G2b"); the SDK = no separate zip, the repository + the add-on file + the guides LINKED from each release, with the owner's approved
   text on why (`JASAD.md` in bim-ootb, appended to each release's notes: M3 merged, bim-ootb #4264). **▶ NEXT SESSION, in order:** (1) the B1 draft
-  PR: verify, merge, record; (2) G2b B2, then B3; (3) M2, the fresh-copy check, with N1 (witnesses through `paths.js`: roadmap letter **N**, the outside review's debt list, fact-checked
+  PR (bim-ootb #4267): the roadmap's "FOR THE LEAD BEFORE A MERGE" list under STATUS — G2b, then verify, merge, record; (2) G2b B2, then B3; (3) M2, the fresh-copy check, with N1 (witnesses through `paths.js`: roadmap letter **N**, the outside review's debt list, fact-checked
   2026-12-22) as its denominator; then N0, N3, N4 (small); (4) the three stale section references the guide split left
   (bim-ootb `.github/workflows/ci.yml:122`, `devtools/code-facts/README.md:156`; bim-compiler `CLAUDE.md:385`). **Open with the owner:** none new
-  (G1, G4, G5, J4 L1, K3 stand as before) except ⛔ N5 (delete the 506 old copies under `_kw_old/`?) and N2 (phantom fields: offered to him as his own first job with the tools).
+  (G1, G4, G5, J4 L1, K3 stand as before) except N2 (phantom fields: offered to him as his own first job with the tools).
 - **Docs deploy trap (2026-12-22):** the folder puppeteer keeps its Chrome in (`~/.cache/puppeteer`) was gone, so `scripts/safe_gh_deploy.sh` stopped
   at its PDF check (`§PRINT_VERDICT INCONCLUSIVE … Could not find Chrome`), before the guard, nothing published. Worked with the browser Playwright
   already has: `PUPPETEER_EXECUTABLE_PATH=$(ls ~/.cache/ms-playwright/chromium-*/*/chrome | tail -1)` in front of the script (both PDF checks PASS).
