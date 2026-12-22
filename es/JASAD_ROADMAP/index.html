@@ -3638,7 +3638,7 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>G2b</td>
 <td>Widen the dictionary save: every ROW save of the Viewer (open files), then the Modeller; two more verbs + a prepared form</td>
 <td>3 Write</td>
-<td>B1 ✅ #4267 live · B2 ✅ #4276 (23 moved, 177 left) · next B2b, then B3 · READY (owner 2026-12-22: "As SDK it's ok to be truly comprehensive right?"), one Opus builder, batches B1 to B3</td>
+<td>B1 ✅ #4267 live · B2 ✅ #4276 (23 moved, 177 left) · B2b ✅ #4280 live (a new save's row, W-DICT-SAVE in CI, the engine in the order check) · <strong>next B3: the builder's brief is in section G2b</strong> · READY (owner 2026-12-22: "As SDK it's ok to be truly comprehensive right?"), one Opus builder, batches B1 to B3</td>
 <td>G2a (merged)</td>
 </tr>
 <tr>
@@ -3673,7 +3673,7 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>O</td>
 <td>NAMES and the comb: <code>code-facts broken</code> (what did my change break, as an editor lists compile errors) · <code>code-facts unread</code> (fields set for nobody) · a naming standard for NEW names</td>
 <td>1 Read / 3 Write</td>
-<td>O1 ✅ O3 first cut ✅ (18 fields) · O2 guides drafted · O4 the VS Code button ✅ · <strong>next: O5 the KEEP mark, O1b the ratchets, the next cuts</strong></td>
+<td>O1 ✅ O3 first cut ✅ (18 fields) · O2 guides ✅ · O4 the VS Code button ✅ · O5 the KEEP mark + O1b two ratchets ✅ #4282 · <strong>next: the next cuts (O3 a to e)</strong></td>
 <td>nothing</td>
 </tr>
 <tr>
@@ -4806,8 +4806,133 @@ classifier is a text shape test over <code>CF_TableAccess.SqlText</code>, re-mea
    stated in STATUS); slower by more than 3 % = that file is not moved.</li>
 <li><strong>Loading.</strong> The Modeller loads <code>common/dict_save.js</code> as the Viewer does (one <code>modeller/modules.json</code> row) in B3, not before.</li>
 </ol>
+<h3 id="b2b-build-spec-2026-12-22-twenty-second-session-small-built-by-the-lead-one-bim-ootb-pr">B2b — BUILD SPEC (2026-12-22, twenty-second session; small, built by the lead; ONE bim-ootb PR)<a class="headerlink" href="#b2b-build-spec-2026-12-22-twenty-second-session-small-built-by-the-lead-one-bim-ootb-pr" title="Permanent link">&para;</a></h3>
+<p><strong>Measured first (bim-ootb main <code>b6a17c340</code>).</strong> W-DICT-SAVE takes 27 s (the fast tier's limit is 10 s). 12 Viewer files call the engine; <strong>0</strong>
+declare it in <code>viewer/modules.json</code>, because the dependency tool (<code>scripts/gen_deps_candidates.js</code>) reads a publish as <code>window.N =</code>, a top-level
+declaration, or an IIFE PARAMETER bound to the global object, and <code>common/dict_save.js</code> publishes through a LOCAL alias (<code>var ROOT = window or
+self</code>; <code>ROOT.DictSave = API</code>). So the order check was blind to the engine: three files read it WHEN THEY LOAD (<code>viewer/blue_fold.js:20</code>,
+<code>viewer/vertex_weld.js:7</code>, <code>viewer/find_erp_push.js:51</code>), nine at call time.</p>
+<ol>
+<li><strong>The engine's publish is one the order check reads.</strong> <code>common/dict_save.js</code> takes the global object as its IIFE parameter (the shape the tool
+   already reads); same object, same behaviour. Then <code>viewer/modules.json</code>: <code>deps</code> for the three load-time readers, <code>uses</code> for the nine, the
+   review line. Witness: <code>§DEPS_CAND … to=common/dict_save.js</code> 12 rows · <code>§MANIFEST_SOURCE app=viewer … order_errors=0 unreviewed=0
+   review_sha=same</code> · W-DICT-SAVE unchanged. Red (run by hand, both sides recorded): the engine's tag moved after <code>blue_fold.js</code>: the old tree
+   says <code>order_errors=0</code> (blind), the new one names the page and the file.
+   <strong>Not in this slice (measured, its own item below, "B5"):</strong> the general rule (a local variable set once to the global object) finds 17 more
+   publishers in the Viewer: +134 candidate edges, 28 of them order-forcing (ERP +4, Modeller 0). Each forcing edge needs a read; too many for B2b.</li>
+<li><strong>A save written new has a row too.</strong> <code>node scripts/dict_save_freeze.js --new &lt;file&gt;:&lt;line&gt;</code> writes, by parse of the ENGINE CALL on that line,
+   one row <code>{ file, line, commit, fn, table, verb, via, cols, where }</code> into a third list, <code>new</code>, of <code>common/tests/dict_save_sites.json</code>
+   ("there was no old statement"). It REFUSES:</li>
+<li><strong>a move said to be new:</strong> the same function at the base (<code>git merge-base HEAD origin/main</code>, else <code>HEAD</code>) holds a hand-written row save of
+     that table which the tree no longer holds → <em>freeze the old statement first</em> (<code>--rev &lt;base&gt; &lt;file&gt;:&lt;line&gt;</code>). Decision 3 stands: nothing
+     moves unproved.</li>
+<li>a call that has a frozen row, unless <code>--changed</code> is given (the save was changed on purpose after its move: the frozen row is dropped, the
+     call is kept as a new save; the diff of the list shows it to the reviewer).</li>
+<li>a line with no engine call · a call already declared.
+   <code>--drop &lt;file&gt;</code> removes that file's rows (moved or new) whose call is gone from the tree (a deleted save). <code>--new</code> also drops the file's
+   <code>new</code> rows that no call matches any more (a new save whose columns changed is declared again).
+   <strong>Pairing is ONE function</strong> (<code>pairUp</code>, moved into the freeze script, read by the witness): <code>new</code> rows first, by file · function · table · verb ·
+   the call's own column names; then the moved rows, the n-th of the same file · function · table · verb, as before.</li>
+<li><strong>W-DICT-SAVE judges a new row by what can be judged without an old statement:</strong> <code>runs</code> (the engine against the witness's OWN hand-written
+   text for that verb, on a real SQLite database with the table's schema, the same steps as a moved site; a step must change the table, so a
+   save that can never succeed, such as a NOT NULL column left out, is not proved) and <code>dict_exact</code>. Every engine call has a row (moved or new);
+   no row is without its call (<code>gone=0</code>). Each FAIL line prints the command that cures it. The verdict line gains
+   <code>new= new_proved=X/N gone= new_fixtures=</code>; with no new save in the tree the new-row judge is proved on fixtures only, and the line says so.
+   Planted: a new save and its row · one that leaves out a NOT NULL column · a new row whose call changed its columns (<code>gone=1</code>, one call
+   without a row) · <code>--new</code> on a move REFUSED · <code>--new</code> on a frozen call REFUSED, and retired with <code>--changed</code> · <code>--drop</code>. Red: an engine that
+   drops the last column fails the new row's <code>runs</code>.</li>
+<li><strong>W-DICT-SAVE in CI, its own step</strong> in <code>ci.yml</code> <code>fast-checks</code> (as W-TABLE-CONTRACT: the FAIL lines, the verdict line, and the cure in the
+   error text). <code>code-facts check --ci</code> reads the step from <code>ci.yml</code>, so the local pre-push check runs it without another list.</li>
+<li><strong>The guide:</strong> JASAD Developer Guide §5 (write a save): one sentence + the command; Technical Guide: the <code>new</code> list beside <code>sites</code> / <code>stays</code>.</li>
+</ol>
+<p><strong>B5 (new, READY, NOT small; a person reads each edge): the order check sees a local alias of the global object.</strong> <code>gen_deps_candidates.js</code>:
+a local variable with ONE write, its initializer, that is the global object (<code>window</code>, <code>self</code>, <code>globalThis</code>, top-level <code>this</code>, or a <code>?:</code> / <code>||</code> of
+them) is an alias, as an IIFE parameter is. Measured with the rule tried and taken out again (main <code>b6a17c340</code>): Viewer candidates 910 → 1,044,
+order-forcing 99 → 127, published names 960 → 977; ERP order-forcing 239 → 243; Modeller 38 → 38. The 32 forcing edges are reviewed one by one
+(file:line each, B1-Q3), the call-time ones are recorded by <code>--write</code>. Until then the order check is scope-blind for those 17 publishers.
+Also seen, the Modeller's and not this item's: <code>§MANIFEST_SOURCE app=modeller … unrecorded_uses=3</code> on main (<code>modeller/arc_editable.js</code> →
+<code>viewer/standin_box.js</code>, <code>modeller/rvt_params.js</code> → <code>common/rvt_affirm.js</code>, <code>viewer/proj_order_state.js</code> → <code>viewer/rates.js</code>).</p>
+<h3 id="b3-the-builders-brief-written-2026-12-22-not-dispatched-b3-needs-b2b-on-main-and-merges-are-bunched-at-a-sessions-close-first-item-of-the-next-session-hand-this-text-as-it-stands-to-one-opus-builder">B3 — THE BUILDER'S BRIEF (written 2026-12-22; NOT dispatched: B3 needs B2b on main, and merges are bunched at a session's close. First item of the next session: hand this text, as it stands, to ONE Opus builder)<a class="headerlink" href="#b3-the-builders-brief-written-2026-12-22-not-dispatched-b3-needs-b2b-on-main-and-merges-are-bunched-at-a-sessions-close-first-item-of-the-next-session-hand-this-text-as-it-stands-to-one-opus-builder" title="Permanent link">&para;</a></h3>
+<p>You are the builder of ONE batch of an existing, specified lane. Do not redesign it. Work it to the end, or stop with the one question.</p>
+<h4 id="read-first-in-this-order-these-are-the-spec-not-background">Read first (in this order; these are the spec, not background)<a class="headerlink" href="#read-first-in-this-order-these-are-the-spec-not-background" title="Permanent link">&para;</a></h4>
+<ol>
+<li><code>git -C ~/bim-compiler fetch origin &amp;&amp; git -C ~/bim-compiler show origin/master:prompts/JASAD_ROADMAP.md</code> — the section <strong>"G2b — WIDEN THE DICTIONARY SAVE"</strong> whole: "Decided" 1 to 6, "B2b — BUILD SPEC", and "STATUS — G2b" (B2b, B2, B1). Also "RULES FOR THE BUILDER" at the top of that file. (The checkout <code>~/bim-compiler</code> itself is on another branch: always read through <code>git show origin/master:…</code>.)</li>
+<li>In bim-ootb: <code>devtools/code-facts/README.md</code> section "The JASAD rule"; the header of <code>scripts/dict_save_freeze.js</code>; the header of <code>common/tests/witness_dict_save.js</code>; <code>common/dict_save.js</code>.</li>
+</ol>
+<h4 id="goal-roadmap-g2b-decided-5-b3-and-6">Goal (roadmap G2b, Decided 5 "B3" and 6)<a class="headerlink" href="#goal-roadmap-g2b-decided-5-b3-and-6" title="Permanent link">&para;</a></h4>
+<ul>
+<li>The Modeller loads <code>common/dict_save.js</code> as the Viewer does (one <code>modeller/modules.json</code> row; the tag before every file that reads <code>DictSave</code> when it loads; precached), written with the manifest tools, never by hand in the page.</li>
+<li>Every hand-written ROW save of the Modeller that can be proved moves to the engine; each one that cannot stays, listed with <code>--stays "&lt;reason&gt;"</code>.</li>
+<li>The 20 Viewer saves that stayed in B2 only because the Modeller loads their files (<code>viewer/proj_fold.js</code> 14, <code>viewer/proj_order_state.js</code> 5, <code>viewer/vo_fold.js</code> 1) move too; their <code>stays</code> rows are removed with <code>node scripts/dict_save_freeze.js --drop &lt;file&gt;</code>.</li>
+<li>W-DICT-SAVE covers the Modeller (its "the page loads the engine" check, its PROVES line).</li>
+<li>The ratchet <code>hand_written_row_saves</code> falls to the new count and gets <code>"gate": true</code> (its <code>why</code> of "reported, not gating" goes). The lead tells the live lanes; you do not.</li>
+</ul>
+<h4 id="method-fixed-by-the-spec">Method (fixed by the spec)<a class="headerlink" href="#method-fixed-by-the-spec" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Issue first in red1oon/bim-ootb, PR <code>Fixes #N</code>.</li>
+<li><code>git -C ~/bim-ootb worktree list</code> first. Work in <code>/tmp/wt-ootb-jasad-g2b-b3</code> (create it from <code>origin/main</code> after <code>git -C ~/bim-ootb fetch origin</code>; branch <code>feat/jasad-g2b-b3</code>). Never edit <code>~/bim-ootb</code>. Never <code>git stash</code>. Never <code>--force</code> a worktree. Link the shared <code>node_modules</code> into the worktree (<code>ln -s ~/bim-ootb/node_modules node_modules</code>); remove the link before regenerating <code>internal/APP_SURFACE.md</code>.</li>
+<li><code>origin/main</code> must already hold B2b (the commit whose title starts "JASAD G2b B2b"). If it does not, stop and say so.</li>
+<li>MEASURE FIRST with a PRIVATE dictionary (<code>CODE_FACTS_DICT=&lt;a path under your worktree's logs/&gt;</code>; never the shared <code>~/.cache/bim_code_facts/code_facts.db</code>): the Modeller's hand-written row saves by file and table, and which have a schema to prove against (the rule is <code>schemaOf</code> in the witness: the table's CREATE in the same file · else the ONE CREATE in the app's files · else <code>erp/ad_seed.db</code>; never a building database). Put that table in your report.</li>
+<li>Freeze each site from a commit ON MAIN: <code>node scripts/dict_save_freeze.js --rev &lt;main sha&gt; &lt;file&gt;:&lt;line&gt; …</code>, BEFORE editing it. Then move it. A site that cannot be said identically stays as it is (<code>--stays "&lt;reason&gt;"</code>). No new verb, no change to <code>common/dict_save.js</code>.</li>
+<li>A file the Modeller AND the Viewer both load must find the engine on EVERY page that loads it. Print that table in your report: each file that now calls <code>DictSave</code> × each page that loads it → the engine's tag is before it (or the file is lazy and the engine is a boot tag). This is the check that caught a real fault in B2.</li>
+<li>After the moves: <code>node scripts/bump.js --changed --write</code>, <code>node scripts/gen_manifest.js --write modeller</code> (and <code>viewer</code> if its lists move), <code>node scripts/gen_manifest.js --check</code> must say <code>verdict=PASS</code> with <code>unreviewed=0</code> (a new order-forcing edge is put into <code>deps</code> and named in <code>depsReview.by</code>, as B2b did for the Viewer); <code>node scripts/gen_app_surface.js</code> if a line of a file that touches the shared object moved; <code>&lt;app&gt;/questions.json</code> if the contract asks.</li>
+</ul>
+<h4 id="files-you-do-not-touch-leave-their-saves-list-them-as-stays-with-the-reason-its-lane-has-not-said-yes">Files you do NOT touch (leave their saves; list them as stays with the reason "its lane has not said yes")<a class="headerlink" href="#files-you-do-not-touch-leave-their-saves-list-them-as-stays-with-the-reason-its-lane-has-not-said-yes" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Fenced: film / camera families (<code>fx_*</code>, <code>effects*</code>, <code>cinema_path_editor*</code>, <code>maxq_*</code>, <code>cinema_maxq*</code>) and the 4D files (<code>schedule_gate</code>, <code>schedule_author</code>, <code>support_sweep</code>, <code>cpm_schedule</code>, <code>rates</code>, <code>tm_*</code>); <code>devtools/code-facts/fences.json</code> is the list.</li>
+<li>A live session works on the Revit lane: <code>viewer/import*.js</code>, <code>viewer/rvt_*.js</code>, <code>viewer/standin_box.js</code>, <code>viewer/streaming.js</code>, <code>modeller/rvt_*.js</code>, anything under <code>tools/rvt-*</code>.</li>
+<li><code>viewer/whatif.js</code>, <code>viewer/schedule_inject.js</code>, <code>viewer/foreign_schedule.js</code> (4D lane).</li>
+<li>Before moving saves in any other Modeller file: <code>git -C ~/bim-ootb log origin/main --since=2.days --oneline -- &lt;file&gt;</code> and <code>gh pr list --repo red1oon/bim-ootb --state open --json headRefName,files</code>. If an OPEN pull request touches the file, leave that file out and say so.</li>
+<li><code>erp/</code> is out of scope.</li>
+</ul>
+<h4 id="what-you-may-not-run">What you may NOT run<a class="headerlink" href="#what-you-may-not-run" title="Permanent link">&para;</a></h4>
+<ul>
+<li>No browser, no GPU, no puppeteer / playwright witness (grep a witness for <code>puppeteer|playwright|chromium</code> before you run it).</li>
+<li><strong>No witness that writes to the iDempiere pilot</strong> (anything that talks to <code>:8088</code> or the legacy web services; for example <code>capex/tests/witness_viewer_push_legacy.js</code>, <code>viewer/tests/witness_legacy_project_note.js</code>, the <code>scripts/bridge</code> runners). The last builder left test projects on it; do not repeat that.</li>
+<li>No paid model calls. No <code>git push --force</code>. No auto-merge.</li>
+</ul>
+<h4 id="what-you-may-run-one-heavy-job-at-a-time-each-as-nice-n-19-ionice-c3-devnull-logsnamelog-21-then-read-the-log">What you may run (one heavy job at a time, each as <code>nice -n 19 ionice -c3 … &lt; /dev/null &gt; logs/&lt;name&gt;.log 2&gt;&amp;1</code>, then READ the log)<a class="headerlink" href="#what-you-may-run-one-heavy-job-at-a-time-each-as-nice-n-19-ionice-c3-devnull-logsnamelog-21-then-read-the-log" title="Permanent link">&para;</a></h4>
+<ul>
+<li><code>node common/tests/witness_dict_save.js --log logs/dict_save.log</code></li>
+<li><code>node scripts/gen_manifest.js --check</code>, <code>node scripts/tests/witness_table_contract.js --app modeller</code> (and <code>viewer</code>)</li>
+<li><code>node devtools/code-facts/code-facts.js broken</code> (must say <code>lost_writer=0</code>)</li>
+<li><code>node devtools/code-facts/code-facts.js check --ci</code> (CI's own fast checks, about 10 minutes; must end <code>verdict=PASS</code>) — once, at the end, before the one push</li>
+<li>node-only witnesses of the changed files (<code>code-facts q @proofs-of &lt;file&gt;</code>), after the grep above.</li>
+</ul>
+<h4 id="done-means">Done means<a class="headerlink" href="#done-means" title="Permanent link">&para;</a></h4>
+<ul>
+<li>ONE pull request, opened as a <strong>DRAFT</strong> (the repository's bot turns auto-merge on otherwise), pushed ONCE after all of the above pass locally. Do not merge it.</li>
+<li>Your final report (plain text, no praise, no summary of method): the issue and PR numbers; the <code>§DICT_SAVE_W</code>, <code>§MANIFEST_CHECK</code>, <code>§BROKEN</code>, <code>§CI_LOCAL</code> lines copied whole; moved X of N by table; every site that stays with its reason; the page × file table; the ratchet's old and new value; anything that failed BEFORE your change too (name it, do not fix it); anything you were unsure of. If something in this brief contradicts the roadmap section, the roadmap wins: say where.</li>
+<li>Append your status to nothing: the lead writes the roadmap's STATUS from your report.</li>
+</ul>
 <h3 id="status-g2b-the-builder-appends-here">STATUS — G2b (the builder appends here)<a class="headerlink" href="#status-g2b-the-builder-appends-here" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>B2b ✅ MERGED AND LIVE (bim-ootb #4280 → main <code>93551534f</code>; main's CI and the Pages deploy green on it; fetched back: the live
+  <code>common/dict_save.js</code> is <code>(function(ROOT){…</code> (the deploy minifies it), the live Viewer page loads <code>dict_save.js?v=aebb7e3f</code>). The PR's CI run read whole: <code>fast-checks</code>, <code>live-json-editor</code>, <code>e2e-tests</code> green; on the runner
+  <code>§DICT_SAVE_W … new_fixtures=3/3 gone=0 … frozen_same_as_commit=0/0(35 not in this clone) …</code>, <code>§RATCHET_GATE ratchets=8 … worse=0 verdict=PASS</code>,
+  <code>§CI_TIER_RESULT listed=45 green=45 red=0 … verdict=PASS</code></strong> (2026-12-22, twenty-second session, by the lead; bim-ootb #4278, PR #4280, branch <code>feat/jasad-g2b-b2b</code> <code>c65cf62ef</code>; +165 / −38 in 7 files).<strong>
+  (1) <em>The engine is in the order check.</em> <code>common/dict_save.js</code> takes the global object as its IIFE parameter (in a <code>window</code>, a <code>self</code> and a bare
+  context and under <code>require</code>: the same API). <code>§DEPS_CAND … to=common/dict_save.js</code> 12 rows (3 <code>load-guarded</code>, 9 call-time); <code>viewer/modules.json</code>
+  3 <code>deps</code> + 9 <code>uses</code>, the review line. <code>§MANIFEST_CHECK … order_check=PASS deps_declared=318 unreviewed=0 … verdict=PASS</code> (was 315). Red, by
+  hand, the engine's tag moved after <code>blue_fold.js</code>: old tree <code>order_errors=0</code> (blind); new tree <code>§MANIFEST_FAIL order: viewer/viewer.html:
+  common/dict_save.js loads after viewer/blue_fold.js, which depends on it</code> · <code>order_errors=1 … verdict=FAIL</code>.
+  (2) <em>A save written new has a row.</em> <code>scripts/dict_save_freeze.js --new &lt;file&gt;:&lt;line&gt;</code> [<code>--changed</code>] and <code>--drop &lt;file&gt;</code>; the pairing is the
+  freeze script's <code>pairUp</code>, read by the witness. (3) W-DICT-SAVE judges a new row by <code>runs</code> + <code>dict_exact</code>:
+  <code>§DICT_SAVE_W sites=35 files=12 tables=14 moved_proved=35/35 same_rows=35/35 binding_same=35/35 text_same=35/35 dict_exact=35/35 new=0
+  new_proved=0/0(none in the tree: judged on fixtures only) new_fixtures=3/3 gone=0 … calls_with_row=35/35 … stays=28 stays_in_tree=28 … planted=15/15 red=8/8 verdict=PASS</code> ·
+  <code>§CI_LOCAL steps=29 ran=25 passed=25 failed=0 skipped=4 … verdict=PASS</code>. <code>--drop &lt;file&gt;</code> also removes a <code>stays</code> row whose hand-written
+  statement is gone (B3 needs it for the 20 that stayed for the Modeller's sake); such a row left in the list now FAILS the witness.
+  </strong>Tried on the real tree through the real commands, then put back<strong> (the tree holds no new save, so the fixtures alone would be a vacuous
+  proof): a scratch <code>DictSave.update</code> in <code>viewer/helpers.js</code> → <code>FAIL an engine call with no row … Written new: node scripts/dict_save_freeze.js
+  --new viewer/helpers.js:515</code> · the command → <code>new=1 new_proved=1/1 … verdict=PASS</code> · its columns changed → <code>gone=1</code>, one call without a row,
+  <code>--new</code> again replaces the row · the line deleted → <code>gone=1</code>, <code>--drop</code> → the list byte-identical to main's · a <code>stays</code> save of
+  <code>viewer/proj_fold.js</code> turned into an engine call and said to be new → <code>REFUSED … a move, not a new save: at the base, _legacyProjectRules
+  held 1 hand-written save(s) of C_ProjectLine; the tree holds 0</code> · a frozen call said to be new → <code>REFUSED … add --changed</code>.
+  </strong>That real run found a fault in the witness's own planted case<strong> (it counted calls without the <code>new</code> rows, so one real new save made it
+  fail): fixed. (4) W-DICT-SAVE is its own step of <code>fast-checks</code> (27 s; <code>code-facts check --ci --list</code>: 29 steps, the step <code>WOULD RUN</code>).
+  (5) The guides: JASAD Developer Guide §5 (four rows: your change, the command, what is proved), Technical Guide (the three lists, the pairing,
+  the move guard; "What it is not" brought up to date); <code>§DOC_XREF_W … links_ok=276/276 sections_ok=125/125 verbs_ok=283/283 broken=0 verdict=PASS</code>.
+  </strong>Not built here: B5** (the order check and a local alias of the global object; spec above).</li>
 <li><strong>B2 ✅ MERGED (2026-12-22; bim-ootb #4274, PR #4276 → main <code>5efbc5705</code>; one Opus builder, checked by the lead).</strong> Measured 51, not 50
   (<code>schedules</code> has 2). <strong>Moved 23:</strong> <code>elements_meta</code> 9 of 10 · <code>element_transforms</code> 5 of 6 · <code>kernel_ops</code> 2 · <code>c_project</code> 2 of 6 · one each of
   <code>c_projectphase</code> <code>c_projectline</code> <code>c_order</code> <code>c_orderline</code> <code>component_geometries</code>. The first real uses of <code>update</code> and <code>insertIgnore</code>.
@@ -5059,6 +5184,14 @@ eight. The writers contract in CI. The dictionary save (G2a / G2b), which remove
 </ul>
 <h3 id="status-n-the-builder-appends-here">STATUS — N (the builder appends here)<a class="headerlink" href="#status-n-the-builder-appends-here" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>N3 NOT BUILT, the spec does not hold as written (2026-12-22, twenty-second session; read, nothing changed).</strong> The count <code>multi_publisher=</code> is
+  printed by <code>scripts/gen_global_types.js</code> only on a run that REWRITES <code>types/globals.gen.d.ts</code> (<code>--check</code> prints <code>stale=</code> and no count), and the
+  generator needs TypeScript, which is neither in <code>package.json</code> nor on the CI runner (it finds VS Code's own copy on a developer machine). So a
+  GATED ratchet read from that line cannot run in CI today. Two ways, to decide before building: (a) <code>--check</code> also prints the count, and the
+  ratchet is REPORTED (<code>gate: false</code>), measured only where TypeScript is found (as the F-2 cost ratchets are); (b) the count comes from the
+  dependency tool instead (<code>scripts/gen_deps_candidates.js</code> already prints <code>published_by_2plus=</code> per app with no TypeScript: viewer 25, modeller 6,
+  erp 5 on main <code>b6a17c340</code>; a different, wider count than the type generator's 4), and can gate. Advice: (b), after B5, because B5 changes that
+  number (17 more publishers are seen).</li>
 <li><strong>N5 ✅ the 506 old copies are deleted (2026-12-22; owner: <em>"Ok proceed delete stale"</em>; BIMCompiler branch <code>chore/remove-kw-old-copies</code>).</strong> They were run
   OUTPUT, not sources: <code>scripts/witness_terms.js</code> <code>kwOldEnv()</code> builds the folder itself on every run (<code>git archive 38499773^ common/comm</code> of
   bim-ootb). Checked before the delete, by git blob hash: <code>§KW_OLD_REGEN committed=506 same_as_regenerated=506 differ=0 not_regenerated=0
@@ -5223,8 +5356,48 @@ It also corrected the guides where they still described the save as one table an
 about 9,300 against <code>CF_Tag</code> 4,733 · witness files 1,350 / 1,403 against <code>CF_Witness</code> 1,916 · the tool's help footer and README say "read-only
 except bump" while <code>new --write</code>, <code>advise --fix</code>, <code>ratchet --accept</code>, <code>dict --declare</code>, <code>unread --cut --write</code> write · <code>docs/JASADCourse.md</code> is
 generated and its printed help is older than the tool.</p>
+<h3 id="o5-o1b-build-spec-2026-12-22-twenty-second-session-small-one-bim-ootb-pr-nothing-a-page-loads-changes">O5 + O1b — BUILD SPEC (2026-12-22, twenty-second session; small; ONE bim-ootb PR; nothing a page loads changes)<a class="headerlink" href="#o5-o1b-build-spec-2026-12-22-twenty-second-session-small-one-bim-ootb-pr-nothing-a-page-loads-changes" title="Permanent link">&para;</a></h3>
+<p><strong>O5, the <code>// KEEP: &lt;why&gt;</code> mark.</strong> ISSUE: <code>unread</code> lists a field that is set on purpose for nobody in the code (a console probe, a hook a film
+script reads) beside the real leftovers, every time; a list with standing false alarms stops being read.
+- <strong>The mark</strong> is a comment on the SAME line as the write, after the statement: <code>// KEEP: &lt;why&gt;</code>, the reason not empty. One marked write keeps
+  the field (all its writes). It is read by <code>devtools/code-facts/comb.js</code> from the file's text at the line the index gives for the write: no new
+  index, no new file.
+- <code>unread --reasons</code>: the field's class is <strong><code>kept</code></strong>, its Detail the reason; a kept field is never CUT, whatever else holds. <code>KEEP:</code> with no
+  reason is not a mark: the field's class is <code>KEEP with no reason</code>: it stays in the count, and it is not cut either (decided while building).
+- <code>§COMB … kept=&lt;n&gt;</code> and <code>§UNREAD … kept=&lt;n&gt;</code> (the plain list and its <code>--json</code> carry a <code>Kept</code> column). The add-on's hint for the open file leaves
+  kept fields out.
+- No field is marked in this PR (which of the 25 functions nobody calls is a console helper is a person's read: O3 next cut (a)).
+- Witness, W-BROKEN's comb cases gain: a planted field with the mark → class <code>kept</code> with its reason, not CUT, <code>--cut --write</code> leaves its line ·
+  the same field without the mark → CUT (red: the mark is what kept it) · <code>KEEP:</code> with an empty reason → not kept · a mark on another line's
+  comment does not keep this line's field.</p>
+<p><strong>O1b, two ratchets, reported first (<code>gate: false</code>).</strong> <code>app_fields_set_never_read</code> (down): <code>§UNREAD set_never_read=</code> minus <code>kept=</code>, so a field
+kept WITH its reason leaves the count and a new unexplained one raises it. <code>app_functions_defined_twice</code> (down): a function of the shared object
+defined in more than one file of one app, counted by the field index's own write sites (a write whose value is a function; two files of one
+app), printed as <code>§UNREAD … defined_twice=&lt;n&gt;</code>; event-handler names of DOM objects (<code>onclick</code> and the like on something that is not the shared
+object) are not fields and are not counted. Baselines are measured on the PR's tree and written with <code>ratchet --write</code>; the gate is turned on
+later, with one notice to the live lanes. Guide: JASAD Developer Guide §5.6 (one sentence on the mark), Technical Guide §7 (the two ratchets).</p>
 <h3 id="status-o-the-builder-appends-here">STATUS — O (the builder appends here)<a class="headerlink" href="#status-o-the-builder-appends-here" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>O5 + O1b ✅ MERGED (2026-12-22, twenty-second session, by the lead; bim-ootb #4279, PR #4282 → main <code>698ff4ac0</code>; +66 / −13 in 7 files, all
+  dev-side; <code>§CI_LOCAL steps=29 ran=25 passed=25 failed=0 … verdict=PASS</code> over the new main, the PR's three CI jobs green, <code>§RATCHET_GATE … worse=0 verdict=PASS</code>).</strong>
+  <code>devtools/code-facts/fields.js</code> <code>markKept</code> reads the mark with the parser (a line comment on the line of a write); <code>comb.js</code> gives the class
+  <code>kept</code> first of all, and <code>definedTwice</code>; <code>unread</code> prints <code>kept=</code> <code>unexplained=</code> <code>defined_twice=</code>, and <code>--twice</code> lists them; the add-on's hint
+  leaves kept fields out. <strong>Decided while building:</strong> a <code>KEEP:</code> with no reason is its own class, <code>KEEP with no reason</code>: not kept, and NOT cut
+  (a person flagged the line; the tool does not remove what somebody marked).
+  <code>§BROKEN_W cases=5 same_lines=5/5 verdicts=5/5 … comb_classes=8/8 comb_cut_clean=Y wrong_cut_caught=Y keep_classes=5/5 keep_mark=Y keep_red=Y
+  defined_twice_planted=Y cli_path_narrows=Y addon_problems=2/2 addon_cleared=Y … verdict=PASS</code> (planted: the mark keeps a plain value and a
+  function, with the reason; an empty mark, a mark on the line above, and <code>// KEEP:</code> inside a string do not; red: the same field without the mark is CUT).
+  <strong>The real tree (main <code>b6a17c340</code>):</strong> <code>§UNREAD fields=2097 set_never_read=316 of_those_read_by_a_test=94 kept=0 unexplained=316 defined_twice=6</code>.
+  The six: <code>_openRvtFiles</code> (rvt_open / scene) · <code>filterByGuids</code> (panels / parts_view) · <code>flyTo</code> (city / streaming) · <code>markDirty</code> (fx_still_refine /
+  main) · <code>openShareSheet</code> (import / share) · <code>toggleTheme</code> (grid_overlay / tools). <strong>The hand count of the morning said 9:</strong> the rule does not
+  count <code>_flyToClash</code> and <code>_revealClashes</code> (<code>viewer/find_talk.js</code> wraps the one <code>viewer/measure.js</code> defines: a wrapper, not a second definition)
+  nor <code>downloadSitePhoto</code> (<code>viewer/task_mission.js:349</code>, a chained assignment that swaps it for one mission and puts it back). Why the rule
+  leaves each out was read in the source, not traced through the index: NOT MEASURED.
+  Ratchets <code>app_fields_set_never_read</code> 316 and <code>app_functions_defined_twice</code> 6, both <code>gate: false</code>; read back through the ratchet lib: <code>SAME</code>, <code>SAME</code>.
+  No field is marked in this PR. Guides: Developer Guide §5.6 "Keep one on purpose", Technical Guide §7.1 (two classes, the two counts);
+  <code>§DOC_XREF_W … verbs_ok=284/284 broken=0 verdict=PASS</code>.
+  <strong>Next cuts, unchanged:</strong> (a) a person reads the 25 functions nobody calls and marks the console helpers <code>KEEP</code> · (b) the 127 "named
+  elsewhere" tied by the parse · (c) (d) (e) as listed under O3.</li>
 <li><strong>O4 ✅ the VS Code button, MERGED 2026-12-22 (bim-ootb #4272, PR #4275 → main <code>43fa3cb7c</code>).</strong> Commands <strong>Code Facts: What did my change
   break?</strong> (rows into the Problems list: error for app code, warning for a test; empty once put back; setting <code>codeFacts.brokenBase</code>) and <strong>Code
   Facts: Fields this file sets that no app code reads</strong> (hints). <code>broken</code> / <code>unread</code> gained <code>--json</code>. <code>§BROKEN_W … cli_path_narrows=Y

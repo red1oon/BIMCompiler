@@ -4530,6 +4530,14 @@ directly, so they need no built dictionary.</em></p>
 </thead>
 <tbody>
 <tr>
+<td><code>kept</code></td>
+<td>a line comment <code>// KEEP: &lt;why&gt;</code> stands on the line of one of its writes (bim-ootb #4279). Read by the parser, so a <code>//</code> inside a string is not a mark; the Detail is the reason</td>
+</tr>
+<tr>
+<td><code>KEEP with no reason</code></td>
+<td>the mark is there but empty: not kept, and not cut</td>
+</tr>
+<tr>
 <td><code>read by a test</code></td>
 <td>a test still reads it</td>
 </tr>
@@ -4564,6 +4572,9 @@ directly, so they need no built dictionary.</em></p>
 </tbody>
 </table>
 <ul>
+<li><strong>Two counts that may only fall</strong> (<code>devtools/code-facts/ratchets.json</code>, reported, not gating yet): <code>app_fields_set_never_read</code> reads <code>§UNREAD unexplained=</code>
+  (the never-read fields less the kept ones; 316 on 2026-12-22), <code>app_functions_defined_twice</code> reads <code>§UNREAD defined_twice=</code> (a whole statement
+  <code>X.name = function …</code> at a write the index ties exactly, in two files of one app; 6 on 2026-12-22).</li>
 <li><strong>The fences file.</strong> <code>devtools/code-facts/fences.json</code> names the files the tool lists and never edits: <code>name</code>, <code>match</code> (a regular expression over the path) and
   <code>why</code>. Two today: the film family and the 4D schedule files. A fence is lifted by its owner, by removing its line in a reviewed pull request.</li>
 <li><strong>The cut.</strong> Whole statements are removed and the file is parsed again; one that no longer parses is left as it was and counted as <code>refused</code>.</li>
@@ -4669,8 +4680,42 @@ fresh databases: the same rows, and each value still goes to the same column. Th
 line (W-DICT-SAVE), as pull request #4267 records it:</p>
 <div class="highlight"><pre><span></span><code>§DICT_SAVE_W sites=12 files=3 tables=5 moved_proved=12/12 same_rows=12/12 binding_same=12/12 text_same=12/12 dict_exact=12/12 steps=54 calls_with_row=12/12 calls_in_dictionary=12/12 frozen_same_as_commit=12/12 hand_writes_left=0 contract=PASS(undeclared=0 lost=0) page_loads_engine=Y fixtures=5/5 verbs_proved=6/6 engine_bytes=5134 planted=8/8 red=7/7 verdict=PASS
 </code></pre></div>
-<p><strong>What it is not.</strong> It is a pilot on five tables, not the way every save works. No moved save uses <code>update</code> or <code>insertIgnore</code> yet: those two are proved on fixtures only. It is
-not joined to the ERP, which has its own save path with ids, stamps and a journal
+<p><strong>The three lists of <code>common/tests/dict_save_sites.json</code></strong> (written only by <code>scripts/dict_save_freeze.js</code>, a parse; never by hand):</p>
+<table>
+<thead>
+<tr>
+<th>List</th>
+<th>A row is</th>
+<th>Written by</th>
+<th>Judged by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sites</code></td>
+<td>a save MOVED to the engine: its old statement and the source text of each value, as they stood at a commit</td>
+<td><code>&lt;file&gt;:&lt;line&gt;</code> before the move</td>
+<td><code>same_rows</code>, <code>binding_same</code>, <code>text_same</code>, <code>dict_exact</code></td>
+</tr>
+<tr>
+<td><code>new</code></td>
+<td>a save WRITTEN NEW: the call's table, verb and column names (there is no old statement)</td>
+<td><code>--new &lt;file&gt;:&lt;line&gt;</code></td>
+<td><code>runs</code> (the engine against the witness's own hand-written text for that verb, on the table's schema; a step must change the table) and <code>dict_exact</code></td>
+</tr>
+<tr>
+<td><code>stays</code></td>
+<td>a hand-written save left beside a moved one, with its reason</td>
+<td><code>--stays "&lt;reason&gt;" &lt;file&gt;:&lt;line&gt;</code></td>
+<td>listed; it must still be in the tree</td>
+</tr>
+</tbody>
+</table>
+<p>Every engine call pairs with one row: a <code>new</code> row by file, function, table, verb and the call's own column names; a <code>sites</code> row as the n-th call of the same file,
+function, table and verb. A call with no row, and a row with no call (<code>gone=</code>), both fail. <code>--new</code> refuses a move: when the same function at the base
+(<code>git merge-base HEAD origin/main</code>) held a hand-written save of that table and the tree no longer does. Since bim-ootb #4278 the witness is a step of CI's <code>fast-checks</code>.</p>
+<p><strong>What it is not.</strong> It is not yet the way every save works: on 2026-12-22 it carries 35 saves of 12 Viewer files into 14 tables, and 177 hand-written row saves are left (the
+ratchet <code>hand_written_row_saves</code>). The Modeller does not load it yet. It is not joined to the ERP, which has its own save path with ids, stamps and a journal
 (<code>erp/ws_kernel.js</code>).</p>
 <hr />
 <h2 id="9-honest-limits">9. Honest limits<a class="headerlink" href="#9-honest-limits" title="Permanent link">&para;</a></h2>

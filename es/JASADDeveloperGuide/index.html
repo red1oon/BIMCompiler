@@ -4860,6 +4860,13 @@ schedule families) are listed, never cut. <code>--limit 200</code> shows more th
 </table>
 <p><strong>What neither command can see.</strong> A field name put together while the program runs. A field somebody reads only by typing it in the browser console.
 A function nobody calls is listed, but the tool never cuts it: that is your decision.</p>
+<p><strong>Keep one on purpose</strong> (arrives with bim-ootb #4279). A field you set for the console, or for a script outside the code, is not a leftover. Say so where
+it is set, with the reason, as a comment on the same line:</p>
+<div class="highlight"><pre><span></span><code>A.lastBakeStats = stats;   // KEEP: read from the console when a bake stalls
+</code></pre></div>
+<p><code>unread --reasons</code> then lists it as <code>kept</code> with your reason, and <code>--cut</code> never touches it. <code>KEEP:</code> with no reason keeps nothing: the field stays on the
+list as <code>KEEP with no reason</code> until you write one (it is not cut either). <code>code-facts unread --twice</code> also lists the functions that two files of one app
+both define, where the last file loaded wins.</p>
 <hr />
 <h2 id="6-saving-through-the-dictionary-a-pilot">6. Saving through the dictionary (a pilot)<a class="headerlink" href="#6-saving-through-the-dictionary-a-pilot" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -4926,6 +4933,41 @@ their position in two lists. With the dictionary save, the call names the table 
 </tbody>
 </table>
 <p>Reads stay ordinary SQL.</p>
+<p><strong>Every <code>DictSave</code> call has a row in one list.</strong> The list is <code>common/tests/dict_save_sites.json</code>. A check before a merge (W-DICT-SAVE) fails on a
+call with no row, and its FAIL line prints the command to run:</p>
+<table>
+<thead>
+<tr>
+<th>Your change</th>
+<th>The command</th>
+<th>What the check then proves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You wrote a save that was never there before</td>
+<td><code>node scripts/dict_save_freeze.js --new &lt;file&gt;:&lt;line&gt;</code></td>
+<td>the save runs on the table's own schema and changes the table; the dictionary reads it <code>EXACT</code></td>
+</tr>
+<tr>
+<td>You are moving an old hand-written save to <code>DictSave</code></td>
+<td>BEFORE the edit: <code>node scripts/dict_save_freeze.js &lt;file&gt;:&lt;line&gt;</code></td>
+<td>the old statement and your call save the same rows, value by value</td>
+</tr>
+<tr>
+<td>You changed a moved save on purpose (a new column, say)</td>
+<td><code>node scripts/dict_save_freeze.js --new &lt;file&gt;:&lt;line&gt; --changed</code></td>
+<td>as a new save; the old statement's row is dropped, and the reviewer sees that in the diff</td>
+</tr>
+<tr>
+<td>You deleted a save</td>
+<td><code>node scripts/dict_save_freeze.js --drop &lt;file&gt;</code></td>
+<td>nothing; the row is removed</td>
+</tr>
+</tbody>
+</table>
+<p><code>--new</code> is refused when the same function held a hand-written save of that table on main and no longer does: that is a move, and a move is
+proved against its old statement, never declared.</p>
 <p><strong>What the dictionary then shows.</strong> The writer is still the file that makes the call. This is the real answer on main after the first merge; the first two
 rows are the table's own <code>CREATE</code> and <code>ALTER</code>, the six <code>W</code> rows are <code>DictSave</code> calls:</p>
 <div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js q @writers saved_sections
