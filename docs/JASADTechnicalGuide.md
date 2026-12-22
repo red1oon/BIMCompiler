@@ -383,8 +383,21 @@ Every engine call pairs with one row: a `new` row by file, function, table, verb
 function, table and verb. A call with no row, and a row with no call (`gone=`), both fail. `--new` refuses a move: when the same function at the base
 (`git merge-base HEAD origin/main`) held a hand-written save of that table and the tree no longer does. Since bim-ootb #4278 the witness is a step of CI's `fast-checks`.
 
-**What it is not.** It is not yet the way every save works: on 2026-12-22 it carries 35 saves of 12 Viewer files into 14 tables, and 177 hand-written row saves are left (the
-ratchet `hand_written_row_saves`). The Modeller does not load it yet. It is not joined to the ERP, which has its own save path with ids, stamps and a journal
+**The runs of a prepared statement** (bim-ootb #4293). For `st = db.prepare('…')` the values are at `st.run(…)`, so the freeze reads every run of a statement that is kept in a
+plain variable, set once, and only run:
+
+| The run is written | The row keeps | |
+|---|---|---|
+| `st.run([a, b])` | `args` | one array literal |
+| `st.run(a, b)` | `args`, `each: true` | two or more plain values, one by one (the IFC extractor's database handle binds an array as ONE value, so the form is part of the save) |
+| the same statement run from several places | `args` = the first run, `more` = the later runs in source order | every run in the same form, each with as many values as the statement has `?` |
+
+Refused, each with its reason: a spread among the values (`st.run(id, ...box)`), a single value that is not an array literal (a value, or an array of values: the parse
+cannot tell), runs of two forms. `binding_same` judges the form and EVERY run: a value swapped at the second run of a statement fails it.
+
+**What it is not.** It is not yet the way every save works: on 2026-12-22 it carries 117 saves of 26 files (the Viewer, the Modeller, the shared IFC extractor and its
+command-line tool) into 49 tables, and 95 hand-written row saves are left (the ratchet `hand_written_row_saves`, which gates: a new hand-written row save fails CI). The
+Modeller's page and its IFC-open worker load the engine; the IFC extractor takes it when it is called. It is not joined to the ERP, which has its own save path with ids, stamps and a journal
 (`erp/ws_kernel.js`).
 
 ---

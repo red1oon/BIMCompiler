@@ -1691,6 +1691,47 @@ local that only ever receives the shared object (`setup(A)` → `function setup(
 first: how many of the 316 never-read fields gain a reader, and how many `broken` rows appear for a planted lost writer in the film files. The
 fenced files are READ by the index, never edited.
 
+### O7 — MEASURED, then BUILD SPEC (2026-12-22, twenty-fourth session; by the lead; the same bim-ootb PR as G2b B3b)
+
+**Measured first (bim-ootb main `4b6862718`; a scratch script: the binding lib opened to any name, over the 1,004 app files, all parsed; not kept).**
+A site is a member `X.f` where `X` is a name OTHER than `A` / `APP` / `app` that the parse judges to be the shared object, or a call with no
+argument of a same-file function whose every return is the object (`A().f`).
+
+| | |
+|---|---|
+| reads through such a name, judged EXACT | **455** (Viewer 451, ERP 4); writes 28 |
+| by form | a local 410 · a call 43 · a parameter that every call in the file gives the object 2 |
+| by name | `a` 288 · `A2` 99 · `A()` 42 · `_A` 11 · `_a` 7 · `_app` 5 · `_a2` 2 · `_A()` 1 |
+| by file | `viewer/cinema_path_editor.js` 255 · `viewer/maxq_hud_layers.js` 79 · `viewer/cpe_walk.js` 22 · `viewer/precision_cam.js` 22 · `viewer/cpe_xr.js` 15 … |
+| reads of a field the index already knows | 442, of 92 distinct fields |
+| of the 316 set-never-read fields, those that gain a reader | **29** (65 reads; 63 of them in the fenced film / 4D files) |
+| PROBABLE under another name (tied by a member's NAME only) | 75 reads, **not to be tied**: read one, `A2 = first.A` in `modeller/dxf2beams.js:72` is a point of a beam |
+
+So `unread` calls 29 fields dead that the films read, and `broken` is blind to 455 readers, most of them in the files where a lost writer
+costs a bake. Worth building.
+
+1. **`scripts/lib/shared_object_binding.js`: `aliasSites()`** on what `analyse()` returns: every member site, EXACT only, in two forms.
+   (L) the object is a name other than `A` / `APP` / `app` whose declaration is judged EXACT by the rule the lib already has (`var a =
+   window.APP`, `var A2 = A` inside a module, a holder then the object). (C) the object is a call with no argument of a same-file function
+   whose every return is EXACT. `A` / `APP` / `app` stay with rules R1 to R13 (no site is listed twice). **Not built:** the parameter form
+   (2 reads; a parameter's callers may be in another file) · any PROBABLE under another name.
+2. **`scripts/gen_app_surface.js`, rule R14.** A file that names the object at all is parsed (today: only one that holds `A.` or `app.`);
+   its alias sites are placed as EXACT, `as` = the local name as written (`a`, `A2`, `A()`). The `§APP_SURFACE` line gains
+   `alias=<sites>`. `APPSURF_NO_ALIAS=1` gives the index as it was (the falsifier). Nothing else of the sites file changes (v2).
+3. **W-APP-SURFACE gains C1 to C4.** C1 planted, one file: `var a = window.APP` read and written EXACT · `G().f` through `function G() {
+   return window.APP || window.A; }` EXACT · a holder then the object under another name EXACT · `var p = first.A; p.f` NOT a site ·
+   a name given the object and something else NOT a site · the same `a.f` inside a comment NOT a site. C1-RED: with `APPSURF_NO_ALIAS=1`
+   none of the planted sites is there. C2 real tree: every site of the index without the rule is still in the index with it (nothing lost),
+   and `alias>0`. C3 real tree: `viewer/cinema_path_editor.js` gains read sites; a named field of the 29 has a reader now and had none.
+   C4 the committed `internal/APP_SURFACE.md` is the one this rule writes.
+4. **W-BROKEN.** Its planted "local name of the shared object in app code" field (O3b: class `named elsewhere in this repo`) is now READ: it
+   leaves the never-read list. New planted case: the writer of a field read only through `a.` is removed → `broken` lists that reader;
+   red: with `APPSURF_NO_ALIAS=1` it lists none.
+5. **Numbers that move, each measured and written:** ratchets `app_fields_set_never_read` (316 → expected 287) and `app_surface_phantom`
+   (a write through a local name gives a phantom its writer); `internal/APP_SURFACE.md` regenerated. Any witness with a typed count of fields
+   or sites is read before it is changed (a count typed once is the thing to distrust).
+6. **Not in this slice (O7b):** F12 / hover on `a.x` in the editor (the add-on's own gate reads one line of text, not a parse).
+
 ### STATUS — O (the builder appends here)
 - **O6 + O3b ✅ MERGED (2026-12-22, twenty-third session, by the lead; bim-ootb #4288, PR #4290 → main `4b6862718`; +216 / −19 in 6 files, all dev-side; specs above; the PR's CI run read whole: three jobs, 0 steps failed; `§CI_LOCAL steps=29 ran=25 passed=25 failed=0 verdict=PASS` before the one push; the four witnesses re-run on main: W-BROKEN, W-CODEFACTS-ACTIVATE, W-CODEFACTS-SHIP PASS as below).**
   *O6.* `lib/ship.js` `check` writes the workers with the repo's own writer before the audit. Before, on a fresh tree: `§SHIP_CHECK verdict=FAIL
