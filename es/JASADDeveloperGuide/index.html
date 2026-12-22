@@ -4239,7 +4239,7 @@ folder its <code>extensions.json</code> does not list, so nothing loads and noth
 </tr>
 <tr>
 <td>Explorer side bar ▸ <strong>Run &amp; Ship</strong> (6 steps, also as commands)</td>
-<td><em>Run local</em>: the serve task plus each app's URL and cache version on disk. <em>Check</em>: <code>node --check</code> on the JS that differs from <code>origin/main</code>, the precache audit, and the bump rule. <em>Cost if deployed</em>: see next row. <em>Fetch back</em>: is the live site on <code>main</code>'s versions and commit? <em>Deploy main now</em>: publishes <code>main</code> to the live site with your own GitHub login (it asks first; see <em>Deploying from VS Code</em> below)</td>
+<td><em>Run local</em>: the serve task plus each app's URL and cache version on disk. <em>Check</em>: <code>node --check</code> on the JS that differs from <code>origin/main</code>, the precache audit (the service workers are written first, as the deploy writes them: <code>§SHIP_SW</code>), and the bump rule. <em>Cost if deployed</em>: see next row. <em>Fetch back</em>: is the live site on <code>main</code>'s versions and commit? <em>Deploy main now</em>: publishes <code>main</code> to the live site with your own GitHub login (it asks first; see <em>Deploying from VS Code</em> below)</td>
 <td>the repo's own scripts and git; Fetch back reads the live site and Deploy starts GitHub's Pages build (the only two steps that use the network)</td>
 </tr>
 <tr>

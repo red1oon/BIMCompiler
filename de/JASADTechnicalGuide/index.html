@@ -4555,7 +4555,11 @@ directly, so they need no built dictionary.</em></p>
 </tr>
 <tr>
 <td><code>named elsewhere in this repo</code> · <code>named in another repo</code></td>
-<td>the name stands somewhere else as <code>.name</code> or as a quoted word (<code>.md</code> and <code>.gen.json</code> files are not searched)</td>
+<td>the name stands somewhere else, in app code or in a page or data file, as <code>.name</code> or as a quoted word (<code>.md</code> and <code>.gen.json</code> files are not searched). A naming wholly inside a comment of a <code>.js</code> file does not count. In app code it is often a real read under a local name of the shared object that the field index does not tie (<code>a.</code>, <code>A2.</code>): read the line before deciding</td>
+</tr>
+<tr>
+<td><code>named only by a test or a test's baseline</code></td>
+<td>besides its writes, every naming is in a test file or a test's recorded baseline: the test is the only reader, decide per test</td>
 </tr>
 <tr>
 <td><code>the write is inside a larger expression</code> · <code>the write is the whole body of an if or a loop</code></td>

@@ -3638,14 +3638,14 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>G2b</td>
 <td>Widen the dictionary save: every ROW save of the Viewer (open files), then the Modeller; two more verbs + a prepared form</td>
 <td>3 Write</td>
-<td>B1 ✅ #4267 live · B2 ✅ #4276 (23 moved, 177 left) · B2b ✅ #4280 live (a new save's row, W-DICT-SAVE in CI, the engine in the order check) · <strong>next B3: the builder's brief is in section G2b</strong> · READY (owner 2026-12-22: "As SDK it's ok to be truly comprehensive right?"), one Opus builder, batches B1 to B3</td>
+<td>B1 ✅ #4267 live · B2 ✅ #4276 (23 moved, 177 left) · B2b ✅ #4280 live (a new save's row, W-DICT-SAVE in CI, the engine in the order check) · <strong>next B3: the builder's brief is in section G2b</strong> · READY (owner 2026-12-22: "As SDK it's ok to be truly comprehensive right?"), one Opus builder, batches B1 to B3 · <strong>B3 ✅ #4289</strong> (the Modeller: 91 saves through the engine, 121 hand-written left, the ratchet GATES) · B3b READY (27 sites wait for the freeze script to read <code>run(a, b)</code>)</td>
 <td>G2a (merged)</td>
 </tr>
 <tr>
 <td>M</td>
 <td>The JASAD SDK = the repository itself + the add-on file + the guides, LINKED from each release; no separate zip (owner 2026-12-22)</td>
 <td>5 Community</td>
-<td>M2 READY (a fresh copy + one command gives working tools) · ⛔ M3 the release's JASAD section: the owner reads the README text first</td>
+<td>M2 ✅ #4290 (W-SDK-FRESH PASS; a fresh copy judges 45 fewer Viewer statements: no reference databases) · ⛔ M3 the release's JASAD section: the owner reads the README text first</td>
 <td>the owner's read of the draft</td>
 </tr>
 <tr>
@@ -3673,14 +3673,14 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>O</td>
 <td>NAMES and the comb: <code>code-facts broken</code> (what did my change break, as an editor lists compile errors) · <code>code-facts unread</code> (fields set for nobody) · a naming standard for NEW names</td>
 <td>1 Read / 3 Write</td>
-<td>O1 ✅ O3 first cut ✅ (18 fields) · O2 guides ✅ · O4 the VS Code button ✅ · O5 the KEEP mark + O1b two ratchets ✅ #4282 · <strong>next: the next cuts (O3 a to e)</strong></td>
+<td>O1 ✅ O3 first cut ✅ (18 fields) · O2 guides ✅ · O4 the VS Code button ✅ · O5 the KEEP mark + O1b two ratchets ✅ #4282 · <strong>next: the next cuts (O3 a to e)</strong> · O6 ✅ + O3b ✅ #4290 (Check on a fresh checkout; the comb's reasons by the parse; the "tie by the parse" cut WITHDRAWN) · O7 READY (the index ties a local name of the shared object)</td>
 <td>nothing</td>
 </tr>
 <tr>
 <td>P</td>
 <td>The online documentation reviewed by a script and a reader: a site-wide link checker, a second pass on the four developer pages</td>
 <td>5 Community</td>
-<td>✅ BIMCompiler #2108, published · 3 items OPEN (ZIP without a service worker, the Modeller hover index, pictures on the language sites)</td>
+<td>✅ BIMCompiler #2108, published · the 3 open items closed 2026-12-22: the hover index ✅ bim-ootb #4287 · the language sites' pictures ✅ (<code>DOCS_I18N.md</code> §6h) · the ZIP without a service worker handed to the release lane</td>
 <td>their owners</td>
 </tr>
 <tr>
@@ -4907,6 +4907,52 @@ Also seen, the Modeller's and not this item's: <code>§MANIFEST_SOURCE app=model
 </ul>
 <h3 id="status-g2b-the-builder-appends-here">STATUS — G2b (the builder appends here)<a class="headerlink" href="#status-g2b-the-builder-appends-here" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>B3 ✅ MERGED AND LIVE (2026-12-22, twenty-third session; bim-ootb #4285, PR #4289 → main <code>727b424be</code>; branch <code>feat/jasad-g2b-b3</code> <code>97124c733</code> over main <code>e0d1bc237</code>; one
+  Opus builder, stopped once by the lead for a machine-side reason and resumed in the same worktree; +230 / −148 in 28 files). CHECKED BY THE
+  LEAD:</strong> W-DICT-SAVE re-run on the branch, <code>§DICT_SAVE_W sites=91 files=24 tables=32 moved_proved=91/91 same_rows=91/91 binding_same=91/91
+  text_same=91/91 dict_exact=91/91 … calls_with_row=91/91 calls_in_dictionary=91/91 frozen_same_as_commit=91/91 hand_writes_left=0 stays=41
+  stays_in_tree=41 contract=PASS(undeclared=0 lost=0) page_loads_engine=Y(viewer,modeller,ifc_open_worker) fixtures=5/5 verbs_proved=6/6
+  engine_bytes=5249 planted=17/17 red=9/9 verdict=PASS</code> · the builder's <code>§MANIFEST_CHECK … order_check=PASS deps_declared=328 unreviewed=0 …
+  verdict=PASS</code> · <code>§BROKEN … lost_writer=0 … verdict=CLEAN</code> · <code>§CI_LOCAL steps=29 ran=25 passed=25 failed=0 skipped=4 … verdict=PASS</code> ·
+  <code>§RATCHET_GATE ratchets=9 … same=8 better=1 worse=0 … verdict=PASS</code>.
+  <strong>Moved 56 of 90:</strong> the Modeller 37 of 70 (<code>kernel_ops</code> 6 of 6, the <code>drawn_*</code> tables, <code>geom_assets</code>, <code>source_shape_line</code>,
+  <code>element_source_shape</code>, <code>project_metadata</code> 3 of 4 …) and 19 of the 20 Viewer saves that had waited for the Modeller (<code>c_projectphase</code> 6,
+  <code>c_projectline</code> 4, <code>c_order</code> 3, <code>c_project</code> 3, <code>c_orderline</code> 2, <code>c_projecttask</code> 1 of 2). The Modeller's page AND its IFC-open worker load
+  the engine. Ratchet <code>hand_written_row_saves</code> 177 → <strong>121</strong>, <code>gate: true</code>; the three live sessions (Revit, parity, one more) were told once
+  by the lead before the merge.
+  <strong>Stay, 34, each a row with its reason:</strong> 27 only because the freeze script pairs ONE array of values and these prepared statements get
+  theirs one by one, <code>run(a, b)</code> (25 in the shared IFC extractor <code>modeller/dxf2bim/ifc_extract_core.js</code>, 2 in <code>modeller/tools/extract_ifc2db.js</code>)
+  · 2 on <code>ifc_grid_axis</code> (its CREATE is text in <code>common/ifc_grid_read.js</code>: no schema to prove against) · 3 whose values are in a variable ·
+  <code>viewer/proj_fold.js:348</code> (columns added at run time) · <code>modeller/tools/mine_storey_floor.js:27</code> (a line of a generated SQL patch file, not
+  a database call: the ratchet counts it, the freeze script rightly refuses it).
+  <strong>The lead's own check:</strong> the three tool changes read line by line (the freeze script's <code>&lt;file&gt;:&lt;line&gt;#2</code> for a line with two saves; the
+  witness's schema rule skips an ALTER of a column the CREATE already has, the only error it swallows, with a planted case: all the
+  <code>kernel_ops</code> moves rest on it; the page check now covers both pages and the worker, with a red). The op-log writes of
+  <code>modeller/kernel_ops.js</code> (insert, the two hash-chain updates, the import insert, the delete) name the same columns as before. Page × file,
+  X of N by a script of the lead's: 20 of 21 (file, page) pairs have the engine before the file; the one without is the root <code>index.html</code> →
+  <code>viewer/vertex_weld.js</code>, known since B2 (that page never calls <code>weldDb</code>). <code>erp/write_capture.js</code> wraps the handle's <code>run</code> / <code>prepare</code>, which
+  the engine calls: W-POST-FOLD on the branch and on main, <code>§WITNESS_POST_FOLD pass=6 fail=0 inconclusive=0 verdict=PASS</code> both.
+  <strong>⚠ The builder's mistake, repaired:</strong> one <code>gen_code_dict.js --app modeller</code> without <code>CODE_FACTS_DICT</code> replaced the SHARED dictionary with a
+  Modeller-only one read from its worktree (<code>CF_Meta root=/tmp/wt-ootb-jasad-g2b-b3</code>, 182 modules). Rebuilt by the lead from the shared
+  checkout: <code>§CODE_DICT app=viewer+modeller+erp files=961 …</code>, <code>root=&lt;the shared checkout&gt;</code>. The trap is already in the resume block; a
+  builder's brief now says it in the "may NOT run" list, not only in Method.
+  <strong>Not proved beyond W-DICT-SAVE (no browser was run):</strong> the saves of <code>viewer_db_export.js</code>, <code>lod/lod_ui.js</code> and <code>storeRealGeometry</code>; the
+  worker by its import order, not by running it. 16 node witnesses fail on main and the same after (listed in the PR).
+  <strong>Merged and proved at the end of the chain.</strong> The PR's CI run read whole (three jobs, 0 steps failed; on the runner <code>§DICT_SAVE_W sites=91
+  … verdict=PASS</code>, <code>§RATCHET_GATE ratchets=9 … same=8 better=1 worse=0 … verdict=PASS</code>, <code>§CI_TIER_RESULT listed=45 green=45 red=0 …
+  verdict=PASS</code>). The Pages deploy ran for <code>727b424b</code>; fetched back: the live <code>modeller/modeller.html</code> tags <code>dict_save.js?v=aebb7e3f</code> before
+  <code>kernel_ops.js</code>, the live <code>modeller/kernel_ops.js</code> holds 5 engine calls and no hand-written <code>INSERT INTO kernel_ops</code>, the live worker
+  imports <code>'../common/dict_save.js', 'source_shape.js'</code>, <code>erp/version.json</code> says <code>"sha":"727b424b","pr":4289</code>. Re-run on main <code>4b6862718</code>:
+  the same <code>§DICT_SAVE_W … 91/91 … verdict=PASS</code>.
+  <strong>THE REAL PAGE (new, W-DICT-SAVE-PAGE; bim-compiler <code>scripts/code_arch/dict_save_page_probe.js &lt;bim-ootb root&gt;</code>, headless, software GL,
+  one run):</strong> the Modeller page of merged main commits two ops through <code>KernelOps.commitOp</code>, they are read back by plain SQL, a counter put
+  on <code>DictSave</code> itself sees 2 inserts and the seal's 2 updates, the chain verifies, a row changed behind the log is caught, and the
+  IFC-open worker, asked inside itself, holds the engine: <code>§DICT_SAVE_PAGE page_engine=Y rows_read_back=Y through_engine=Y chain_and_red=Y
+  worker_engine=Y page_errors=0 judged=5 failed=0 verdict=PASS</code>. Red, the same probe on the tree before B3 (<code>e0d1bc237</code>): <code>page_engine=N …
+  worker_engine=N … verdict=FAIL</code>. This closes "the worker was checked by its import order" for the worker's LOAD; <code>viewer_db_export.js</code>,
+  <code>lod/lod_ui.js</code> and <code>storeRealGeometry</code> are still proved by W-DICT-SAVE alone.
+  <strong>NEXT in G2b, B3b (READY, small tool change first):</strong> the freeze script reads a prepared statement whose values are given one by one
+  (<code>stmt.run(a, b)</code>); then the 27 sites, with the import timed before and after (Decided 5: slower by more than 3 % = not moved).</li>
 <li><strong>B2b ✅ MERGED AND LIVE (bim-ootb #4280 → main <code>93551534f</code>; main's CI and the Pages deploy green on it; fetched back: the live
   <code>common/dict_save.js</code> is <code>(function(ROOT){…</code> (the deploy minifies it), the live Viewer page loads <code>dict_save.js?v=aebb7e3f</code>). The PR's CI run read whole: <code>fast-checks</code>, <code>live-json-editor</code>, <code>e2e-tests</code> green; on the runner
   <code>§DICT_SAVE_W … new_fixtures=3/3 gone=0 … frozen_same_as_commit=0/0(35 not in this clone) …</code>, <code>§RATCHET_GATE ratchets=8 … worse=0 verdict=PASS</code>,
@@ -5082,6 +5128,18 @@ field index and the late-binding rule assume our one shared object. Measure on o
 one download, MIT, built from the tree by a witnessed pack.</p>
 <h3 id="status-m-the-builder-appends-here">STATUS — M (the builder appends here)<a class="headerlink" href="#status-m-the-builder-appends-here" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>M2 ✅ MERGED (2026-12-22, twenty-third session, by the lead; bim-ootb #4288, PR #4290 → main <code>4b6862718</code>): <code>scripts/tests/witness_sdk_fresh.js</code>, W-SDK-FRESH</strong>
+  (local only: <code>npm ci</code> needs the network; about ten minutes). A shallow clone of the repository's own objects, <code>HOME</code> an empty folder for every
+  command: <code>§SDK_FRESH_W setup=Y help=Y dict=Y contract_same=Y ratchet_same=Y ratchets_not_compared=7 addon_packs=Y no_home_checkout=Y
+  red_before_setup=Y judged=8 failed=0 verdict=PASS</code>. Red, in the same run: before the set-up <code>dict</code> fails and names <code>espree</code> and every folder
+  it tried. <strong>Against the spec:</strong> the clone is made from the tree's own <code>.git</code> through the file transport (no network, no LFS download; the
+  spec allowed the network), and the ratchets are compared row by row where BOTH sides measured (22 of 22 the same); 7 read the machine
+  and are named with both reasons, not compared (3 need 90 days of git history, which a shallow clone has not; 4 read saved bake logs).
+  <strong>Two faults of the witness's own, found by its first run and fixed:</strong> it counted the combined <code>§CODE_DICT</code> line as a fourth app, and
+  its clone had no <code>origin/main</code> (it was taken from a feature branch), so the three cost ratchets stopped with "Not a valid object name".
+  <strong>Reported, not judged (a stranger's real difference):</strong> <code>§SDK_FRESH_DICT judged_by_sqlite fresh=3808 tree=3853 unknown fresh=494
+  tree=449</code>: 45 Viewer statements are judged here only because this machine holds reference databases (building files outside git) that a
+  fresh copy does not. F2's starter data does not cover them. <strong>Its denominator, N1 (witnesses through <code>paths.js</code>), is not started.</strong></li>
 <li><strong>M3 ✅ MERGED AND LIVE (2026-12-22; bim-ootb #4263, PR #4264 → main <code>de11d6222</code>).</strong> The owner read the draft and answered: <em>"Approved, the README is
   excellent"</em>. <code>JASAD.md</code> at the top of bim-ootb is the ONE copy of that text (one word changed from the draft he read, said to him: "attached to
   this release" → "attached to each release"); <code>scripts/release_jasad_note.js &lt;tag&gt;</code> appends it to a release's notes once; <code>release-please.yml</code> and
@@ -5340,7 +5398,7 @@ set in a page or a module file=1) written=10 lines_removed=13</code> · <code>§
 read_sites=0 (app=0 tests=0) set_never_read=334-&gt;316 … verdict=CLEAN</code> · <code>§APP_SURFACE … fields=2097 … phantom=136</code> (unchanged).
 The 18: <code>city.js</code> 4 · <code>cpe_resource_panel.js</code> 5 · <code>road_standards.js</code> 2 · one each in <code>gi_still</code> <code>measure</code> <code>nlp</code> <code>sky_portal</code> <code>still_fault</code> <code>tools</code> <code>walk</code>.
 <strong>Next cuts, in this order:</strong> (a) the 25 functions nobody calls (a person reads each: some are console helpers; O5's mark first) · (b) the 127
-"named elsewhere": most are a same-named member of ANOTHER object, so the text rule is too wide; tie them by the parse · (c) the 94 a test reads:
+"named elsewhere": ~~most are a same-named member of ANOTHER object, so the text rule is too wide; tie them by the parse~~ <strong>WITHDRAWN, measured: section O3b below</strong> · (c) the 94 a test reads:
 the test is the reader, decide per test · (d) the 9 functions defined twice, each with its owning lane told first · (e) the 20 fenced: listed only.</p>
 <h3 id="o4-the-button-the-owners-good-button-to-push-in-vsc-after-a-long-holiday-see-status">O4 ✅ — the button (the owner's "good button to push in VSC after a long holiday"; see STATUS)<a class="headerlink" href="#o4-the-button-the-owners-good-button-to-push-in-vsc-after-a-long-holiday-see-status" title="Permanent link">&para;</a></h3>
 <p>The add-on command <strong>Code Facts: What did my change break?</strong> runs <code>fields.js broken</code> against <code>origin/main</code> (or HEAD) and puts each row in the
@@ -5376,8 +5434,70 @@ defined in more than one file of one app, counted by the field index's own write
 app), printed as <code>§UNREAD … defined_twice=&lt;n&gt;</code>; event-handler names of DOM objects (<code>onclick</code> and the like on something that is not the shared
 object) are not fields and are not counted. Baselines are measured on the PR's tree and written with <code>ratchet --write</code>; the gate is turned on
 later, with one notice to the live lanes. Guide: JASAD Developer Guide §5.6 (one sentence on the mark), Technical Guide §7 (the two ratchets).</p>
+<h3 id="o6-build-spec-2026-12-22-twenty-third-session-small-by-the-lead-one-bim-ootb-pr-dev-side-only">O6 — BUILD SPEC (2026-12-22, twenty-third session; small, by the lead; ONE bim-ootb PR, dev-side only)<a class="headerlink" href="#o6-build-spec-2026-12-22-twenty-third-session-small-by-the-lead-one-bim-ootb-pr-dev-side-only" title="Permanent link">&para;</a></h3>
+<p><strong>Measured first (bim-ootb main <code>e0d1bc237</code>, a fresh worktree).</strong> <code>§CODEFACTS_ACTIVATE … checks_failed=5 verdict=FAIL</code> and W-CODEFACTS-SHIP
+<code>real_check=N … verdict=FAIL</code>. Read one by one (suspect the instrument first):
+- <strong>One is the tool's fault.</strong> The add-on's <strong>2 · Check</strong> (<code>lib/ship.js</code> <code>check</code>, step 2) runs <code>tests/audit_sw_precache.js</code>, which opens
+  <code>&lt;app&gt;/sw.js</code>; since J6-L3 (bim-ootb #4243) that file is written at deploy and is not in git, so on a fresh checkout the step ends
+  <code>§SHIP_AUDIT verdict=FAIL exit=1</code> (<code>ENOENT … viewer/sw.js</code>). CI writes the workers first (<code>node scripts/gen_manifest.js --sw</code>); the add-on did not.
+- <strong>Four are the witness's own.</strong> <code>(reg.actions).length === 1</code> and <code>reg.saves === 5</code> are fixed counts gone stale (the add-on registers 2 code-action
+  providers and more save listeners since letter I); the two "unstamped log" red controls look for <code>hostedTotal=7</code>, which also matches a REAL stamped
+  value <code>hostedTotal=725</code> from the 4D cache, and they assume no stamped log anywhere holds that tag.</p>
+<ol>
+<li><strong>Check writes the workers as CI does.</strong> Step 2 of <code>check</code>: when an app's worker is generated (<code>apps()</code> already says <code>generated</code>) and the repo has
+   <code>scripts/gen_manifest.js</code>, run it with <code>--sw</code> first; it must print <code>§MANIFEST_SW_DONE … verdict=PASS</code>, else <code>§SHIP_SW verdict=FAIL</code> and
+   <code>stopped_at=sw</code>. On success one line, <code>§SHIP_SW verdict=PASS written=&lt;n&gt;</code>, then the audit as before. The written files are git-ignored. No new
+   knowledge in the tool: the generator and the audit are the repo's own.</li>
+<li><strong>The witness counts from the source, not from a number typed once.</strong> Code-action providers and save listeners: the count the stub saw = the
+   count of <code>registerCodeActionsProvider(</code> / <code>onDidSaveTextDocument(</code> call sites in the add-on's <code>extension.js</code>, by a parse (a call site that did not
+   run is named). The bump quick fix is found by what it answers, not by position.</li>
+<li><strong>The red control owns its value.</strong> The probe writes a value no real log can hold (a number made from the run's own time); the unstamped control
+   asserts that THIS value is in no lens and no hover. When another stamped log holds the tag the hover may show that log's value: then the line says
+   so (<code>other_stamped_log=Y</code>) and the "names a reason" half is INCONCLUSIVE-counted, not failed.
+Witness lines wanted: <code>§CODEFACTS_ACTIVATE … checks_failed=0 verdict=PASS</code> · <code>§SHIP_PANEL … real_check=Y … verdict=PASS</code> · red, by hand, both sides
+recorded: the old <code>ship.js</code> on the same tree gives <code>stopped_at=audit</code>.</li>
+</ol>
+<h3 id="o3b-named-elsewhere-measured-the-plan-to-tie-them-by-the-parse-is-withdrawn-2026-12-22-twenty-third-session-build-spec-same-pr-as-o6">O3b — "named elsewhere", MEASURED: the plan to tie them by the parse is WITHDRAWN (2026-12-22, twenty-third session; build spec, same PR as O6)<a class="headerlink" href="#o3b-named-elsewhere-measured-the-plan-to-tie-them-by-the-parse-is-withdrawn-2026-12-22-twenty-third-session-build-spec-same-pr-as-o6" title="Permanent link">&para;</a></h3>
+<p><strong>Measured (bim-ootb main <code>e0d1bc237</code>; every mention of each of the 127 fields read with the parser, a scratch script, not kept).</strong> The note under
+O3 said "most are a same-named member of ANOTHER object, so the text rule is too wide; tie them by the parse". The data says otherwise:
+- <strong>54</strong> are named only in a test's baseline (<code>viewer/tests/baselines/split_surface_*.json</code>, the recorded surface a split must keep);
+- <strong>about 40</strong> only by a test the field index does not tie (a witness reads <code>A.x</code> inside a page, <code>F.x</code>, <code>AP.x</code>);
+- <strong>8</strong> only in a comment (5 in app code: <code>loadCityManual</code>, <code>cityClear</code>, <code>roomTitleBandSize</code>, <code>goBackStep</code>, <code>resetToStart</code>);
+- <strong>the rest (about 25)</strong> in app code, and of the ones read here EVERY "member of another object" was a REAL read of the shared object under another
+  name: <code>a.dayCounterLiveStart</code> (<code>viewer/cinema_path_editor.js:2935</code>, a local <code>a</code>), <code>A2.drawnServicesApply</code> (<code>viewer/maxq_start.js:2750</code>),
+  <code>A()._lastPickCenter</code> (<code>viewer/precision_cam.js:110</code>). <strong>Tying by the parse would have cut live film code.</strong> The text rule is the guard that works.
+<strong>What this also shows (a limit of the field index, NOT fixed here; its own item, "O7" below):</strong> <code>unread</code> and <code>broken</code> do not see a read made through
+a local name of the shared object that the index cannot tie (<code>a</code>, <code>A2</code>, a function that returns it). So <code>app_fields_set_never_read</code> 316 counts some
+fields that ARE read, and <code>code-facts broken</code> would not list those readers if the writer went.</p>
+<p><strong>Built instead: the comb says the true reason, by the parse.</strong>
+1. A naming that sits wholly inside a COMMENT of a <code>.js</code> file (the parser's own comment ranges) is not a reader: such a field goes on to the cut checks.
+2. A field whose every other naming is in a test or a test's baseline is class <strong><code>named only by a test or a test's baseline</code></strong> (it joins cut (c):
+   decide per test). <code>fields.js</code> <code>isProd</code> is the one rule for what a test file is.
+3. <code>named elsewhere in this repo</code> is left for a naming in APP code or in a page / data file: the ones a person must read.
+No cut is written in this PR. W-BROKEN gains three planted fields (a comment only, a baseline only, a local name of the shared object in app code)
+and a red: the comment-only field under the old rule is kept.</p>
+<p><strong>O7 (new, READY, NOT small): the field index ties a local name of the shared object.</strong> <code>scripts/lib/shared_object_binding.js</code>: a parameter or a
+local that only ever receives the shared object (<code>setup(A)</code> → <code>function setup(a)</code>, <code>var A2 = A</code>, a zero-argument function that returns it). Measure
+first: how many of the 316 never-read fields gain a reader, and how many <code>broken</code> rows appear for a planted lost writer in the film files. The
+fenced files are READ by the index, never edited.</p>
 <h3 id="status-o-the-builder-appends-here">STATUS — O (the builder appends here)<a class="headerlink" href="#status-o-the-builder-appends-here" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>O6 + O3b ✅ MERGED (2026-12-22, twenty-third session, by the lead; bim-ootb #4288, PR #4290 → main <code>4b6862718</code>; +216 / −19 in 6 files, all dev-side; specs above; the PR's CI run read whole: three jobs, 0 steps failed; <code>§CI_LOCAL steps=29 ran=25 passed=25 failed=0 verdict=PASS</code> before the one push; the four witnesses re-run on main: W-BROKEN, W-CODEFACTS-ACTIVATE, W-CODEFACTS-SHIP PASS as below).</strong>
+  <em>O6.</em> <code>lib/ship.js</code> <code>check</code> writes the workers with the repo's own writer before the audit. Before, on a fresh tree: <code>§SHIP_CHECK verdict=FAIL
+  stopped_at=audit</code> (<code>ENOENT … viewer/sw.js</code>), <code>§CODEFACTS_ACTIVATE … checks_failed=5 verdict=FAIL</code>, <code>§SHIP_PANEL … real_check=N … verdict=FAIL</code>.
+  After: <code>§SHIP_SW verdict=PASS apps=3 written=3 fails=0</code> · <code>§SHIP_AUDIT verdict=PASS §SW_AUDIT_SUMMARY 343 found, 0 missing</code> · <code>§SHIP_PANEL …
+  sw_written=Y sw_red=Y real_run=Y real_check=Y real_live=not_run verdict=PASS</code> (planted: a stand-in writer that says PASS, FAIL, nothing) ·
+  <code>§CODEFACTS_ACTIVATE definition=2 hover=4 commands=25 fresh=Y checks_failed=0 inconclusive=1 verdict=PASS-WITH-INCONCLUSIVE</code> (the one
+  INCONCLUSIVE: "the hover names a reason when no stamped log holds the tag" cannot be judged while a real stamped log, the 4D cache's, holds
+  it). <strong>This was a stranger's first failure:</strong> the JASAD Quick Start's step 6 tells a new developer to press Check and expect <code>verdict PASS</code>;
+  W-QUICKSTART never ran that step (<code>steps=15 run=12</code>).
+  <em>O3b.</em> The comb's reasons by the parse; W-BROKEN <code>comb_classes=11/11 … verdict=PASS</code>, and with the old <code>comb.js</code> <code>comb_classes=9/11
+  verdict=FAIL</code>. The real tree (main <code>e0d1bc237</code>, <code>--also</code> bim-compiler <code>origin/master</code>): <code>§COMB set_never_read=316 cut_fields=2 … (named only
+  by a test or a test's baseline=105 · read by a test=94 · named in another repo=42 · a function nobody calls=26 · fenced=20 · named elsewhere
+  in this repo=17 · the value comes from a call=5 · a write the index does not tie exactly=4 · set in a page or a module file=1)</code>. The 2 that
+  can be cut (<code>_mepSpecificTrade</code>, <code>_mepProxyDisc</code>) are in <code>viewer/streaming.js</code>, the Revit lane's file: NOT cut. The 17 are the list to read;
+  11 of them are film / CPE reads through a local name (O7). <strong>No app file changed.</strong> Guides: Technical Guide §7 (the two rows), Developer
+  Guide (Check).</li>
 <li><strong>O5 + O1b ✅ MERGED (2026-12-22, twenty-second session, by the lead; bim-ootb #4279, PR #4282 → main <code>698ff4ac0</code>; +66 / −13 in 7 files, all
   dev-side; <code>§CI_LOCAL steps=29 ran=25 passed=25 failed=0 … verdict=PASS</code> over the new main, the PR's three CI jobs green, <code>§RATCHET_GATE … worse=0 verdict=PASS</code>).</strong>
   <code>devtools/code-facts/fields.js</code> <code>markKept</code> reads the mark with the parser (a line comment on the line of a write); <code>comb.js</code> gives the class
@@ -5423,12 +5543,22 @@ The second pass (its own commit) on the four developer pages: about 76 statement
 tables and steps, every command, tag and number kept (the split witness now proves that: <code>rewritten_facts=104 facts_gone=0</code>).</p>
 <p><strong>The four things that matter (the first is fixed in the pages; the rest are OPEN):</strong>
 1. <strong>Fixed:</strong> six pages still told a developer to raise <code>CACHE_VERSION</code> in <code>sw.js</code> by hand; since bim-ootb #4243 the worker is written at deploy.
-2. <strong>OPEN, an app decision:</strong> a self-hosted ZIP now has no service worker (same cause). The offline guide names the command that writes them;
-   whether the DIY installer should do it by itself is not decided.
-3. <strong>OPEN, a code fix (Modeller lane):</strong> the Modeller hover index does not build on main: <code>§DXF_HOVER_INDEX REFUSED a key at more than one
-   line: dxf2bim_import:stair</code> (<code>modeller/dxf2bim_import.js:789</code> and <code>:803</code>).
-4. <strong>OPEN, the build hook:</strong> pictures are missing on all 7 language sites: 6 English pages carry raw HTML paths that give a 404 under every
-   <code>/&lt;lang&gt;/</code> (137 paths; the course page has 121). Only <code>hooks/i18n_pages.py</code> can mend it.</p>
+2. <strong>HANDED TO THE RELEASE LANE (2026-12-22, twenty-third session):</strong> a self-hosted ZIP now has no service worker (same cause). The offline guide
+   names the command that writes them. Advice given to the owner (not yet answered): cut the release ZIP after the same "Write the service
+   workers" step the deploy runs. One dated section in <code>prompts/OFFLINE_GITHUB_RELEASE_BUNDLE.md</code>; not this lane's to build.
+3. <strong>✅ FIXED, MERGED AND LIVE (2026-12-22, twenty-third session; bim-ootb #4286, PR #4287 → main <code>5e1d45a68</code>; the live <code>modeller/dxf2bim_import.js</code> holds one <code>dxf2bim_import:stair</code> and one <code>dxf2bim_import:stair-mark</code>):</strong> the Modeller hover index did not build on main: <code>§DXF_HOVER_INDEX
+   REFUSED a key at more than one line: dxf2bim_import:stair</code> (<code>modeller/dxf2bim_import.js:789</code> and <code>:803</code>). The NEWER site (<code>:789</code>, the stair at
+   an <code>@STAIR</code> mark, added 2026-12-14) now has its own key, <code>dxf2bim_import:stair-mark</code>; no witness or file read either key. <code>§DXF_HOVER_INDEX
+   keys=33 defaults=106</code> · <code>§DXF_TRACE_W VERDICT PASS bodies=512 keys=12 fail=0</code> (T1 identical=Y, T3 stamp_sites=33; on a marked shed set found
+   under <code>/tmp</code>, the usual one under <code>~/Videos</code> is gone: without <code>SHED_MARKED</code> the witness SKIPS, it judges nothing) · <code>§DEVS-CHECK
+   key=DEV2-index-and-server OK</code> · <code>§CI_LOCAL steps=29 ran=25 passed=25 failed=0 verdict=PASS</code>; the PR's three CI jobs green. The browser witness
+   W-DXF-HOVER was not run.
+4. <strong>✅ FIXED (2026-12-22, twenty-third session; spec and result <code>prompts/DOCS_I18N.md</code> §6h):</strong> pictures were missing on all 7 language sites: 6
+   English pages carry raw HTML paths that gave a 404 under every <code>/&lt;lang&gt;/</code>. Measured on the BUILT site: 967 of 7,282 paths (the checker's 137
+   per language, less the six translated front pages, plus two print files). <code>hooks/i18n_pages.py</code> rule 4 rewrites such a path to the same file
+   of the English site. W-DOCS-I18N gained claim I12: before <code>broken=967 on_pages=43</code>, after <code>broken=0</code> (<code>reach_a_built_file=7268
+   print_file_made_at_deploy=14</code>), planted <code>broken=1</code>; the two builds differ in 43 files, all under a language folder. <strong>Found, not this
+   item's:</strong> W-DOCS-I18N I11 fails before and after (<code>USER_GUIDE</code>'s translations: <code>en=110 tr=107 at line 86</code>).</p>
 <p><strong>Noted, not edited (each needs its owner or its lane; the full table is in the PR's body):</strong> 4 published pages no page names
 (<code>AbuDhabiResearchOpenings.html</code>, <code>grislab_proof_run.html</code>, <code>tm_competitive_brief.html</code>, <code>NinjaExcelReport_UserManual_designer_section.md</code>) ·
 <code>WhatsNew</code> stops at 2026-12-06 (release v1.99.4 is 2026-12-21) · the landing page's map has no row for the PDF page, <code>/xls</code>, the NL page, BIM Tools
