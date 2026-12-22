@@ -3638,7 +3638,7 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>G2b</td>
 <td>Widen the dictionary save: every ROW save of the Viewer (open files), then the Modeller; two more verbs + a prepared form</td>
 <td>3 Write</td>
-<td>B1 ✅ #4267 live · B2 ✅ #4276 (23 moved, 177 left) · B2b ✅ #4280 live (a new save's row, W-DICT-SAVE in CI, the engine in the order check) · <strong>next B3: the builder's brief is in section G2b</strong> · READY (owner 2026-12-22: "As SDK it's ok to be truly comprehensive right?"), one Opus builder, batches B1 to B3 · <strong>B3 ✅ #4289</strong> (the Modeller: 91 saves through the engine, 121 hand-written left, the ratchet GATES) · B3b READY (27 sites wait for the freeze script to read <code>run(a, b)</code>)</td>
+<td>B1 ✅ #4267 live · B2 ✅ #4276 (23 moved, 177 left) · B2b ✅ #4280 live (a new save's row, W-DICT-SAVE in CI, the engine in the order check) · <strong>next B3: the builder's brief is in section G2b</strong> · READY (owner 2026-12-22: "As SDK it's ok to be truly comprehensive right?"), one Opus builder, batches B1 to B3 · <strong>B3 ✅ #4289</strong> (the Modeller: 91 saves through the engine, 121 hand-written left, the ratchet GATES) · <strong>B3b ✅ #4296 live</strong> (the shared IFC extractor: 26 more, 117 through the engine, 95 hand-written left; the live worker opens an IFC through it) · what is left is B4, the owner's (the fenced files)</td>
 <td>G2a (merged)</td>
 </tr>
 <tr>
@@ -3673,7 +3673,7 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>O</td>
 <td>NAMES and the comb: <code>code-facts broken</code> (what did my change break, as an editor lists compile errors) · <code>code-facts unread</code> (fields set for nobody) · a naming standard for NEW names</td>
 <td>1 Read / 3 Write</td>
-<td>O1 ✅ O3 first cut ✅ (18 fields) · O2 guides ✅ · O4 the VS Code button ✅ · O5 the KEEP mark + O1b two ratchets ✅ #4282 · <strong>next: the next cuts (O3 a to e)</strong> · O6 ✅ + O3b ✅ #4290 (Check on a fresh checkout; the comb's reasons by the parse; the "tie by the parse" cut WITHDRAWN) · O7 READY (the index ties a local name of the shared object)</td>
+<td>O1 ✅ O3 first cut ✅ (18 fields) · O2 guides ✅ · O4 the VS Code button ✅ · O5 the KEEP mark + O1b two ratchets ✅ #4282 · <strong>next: the next cuts (O3 a to e)</strong> · O6 ✅ + O3b ✅ #4290 (Check on a fresh checkout; the comb's reasons by the parse; the "tie by the parse" cut WITHDRAWN) · <strong>O7 ✅ #4296</strong> (the index ties a local name of the shared object: 648 sites, never-read 316 → 288) · O7b READY, small (F12 on <code>a.x</code>; a parameter handed the object)</td>
 <td>nothing</td>
 </tr>
 <tr>
@@ -4905,8 +4905,148 @@ Also seen, the Modeller's and not this item's: <code>§MANIFEST_SOURCE app=model
 <li>Your final report (plain text, no praise, no summary of method): the issue and PR numbers; the <code>§DICT_SAVE_W</code>, <code>§MANIFEST_CHECK</code>, <code>§BROKEN</code>, <code>§CI_LOCAL</code> lines copied whole; moved X of N by table; every site that stays with its reason; the page × file table; the ratchet's old and new value; anything that failed BEFORE your change too (name it, do not fix it); anything you were unsure of. If something in this brief contradicts the roadmap section, the roadmap wins: say where.</li>
 <li>Append your status to nothing: the lead writes the roadmap's STATUS from your report.</li>
 </ul>
+<h3 id="b3b-build-spec-2026-12-22-twenty-fourth-session-by-the-lead-one-bim-ootb-pr">B3b — BUILD SPEC (2026-12-22, twenty-fourth session; by the lead; ONE bim-ootb PR)<a class="headerlink" href="#b3b-build-spec-2026-12-22-twenty-fourth-session-by-the-lead-one-bim-ootb-pr" title="Permanent link">&para;</a></h3>
+<p><strong>Measured first (bim-ootb main <code>4b6862718</code>; a scratch parse of the two files and a private dictionary, neither kept).</strong> The 27 saves that
+stayed "only for the one-by-one form" are 25 in <code>modeller/dxf2bim/ifc_extract_core.js</code> and 2 on line 93 of <code>modeller/tools/extract_ifc2db.js</code>.
+Each is <code>const st = db.prepare('&lt;text&gt;')</code>, set once, never used but by <code>st.run(…)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>How the statement is run</th>
+<th>Statements</th>
+<th>Can be paired by the parse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>once, its values as plain arguments (<code>st.run(a, b)</code>)</td>
+<td>23 (21 extractor, 2 tool)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>from several places, each run as plain arguments (<code>project_metadata</code> 6 runs, <code>spatial_structure</code> 2, <code>rel_aggregates</code> 2)</td>
+<td>3</td>
+<td>yes, run by run</td>
+</tr>
+<tr>
+<td>once, a spread among the values (<code>wbStmt.run(w.guid, ...w.b)</code>, <code>element_world_bbox</code>)</td>
+<td>1</td>
+<td><strong>no</strong>: six of its seven values are not written at the call. It stays, with that reason</td>
+</tr>
+<tr>
+<td>So <strong>26 can move, not 27.</strong> Schema: each of the extractor's 24 tables has its <code>CREATE</code> in the same file; the tool's two read the app's ONE</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>CREATE</code> (the extractor's). The extractor holds no engine call today and looks up no global for it; its node callers (the command-line tool,</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>about twenty witnesses) have no <code>DictSave</code> global. The handle it writes to takes values one by one (better-sqlite3 under node; in the page</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sqljsDb()</code> of the same file wraps sql.js into that shape), so the form of a run is part of what a move must keep.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong>The freeze script reads every run of a prepared statement</strong> (<code>scripts/dict_save_freeze.js</code> <code>runOf</code>, the ONE reader, used for the old
+   statement and for the engine call alike).</li>
+<li>A run is in one of two forms: ONE array literal (as today), or <strong>two or more plain arguments, none a spread</strong> (<code>each</code>). One argument
+     that is not an array literal stays REFUSED (a value, or an array of values: the parse cannot tell, and the tooling never guesses).</li>
+<li>A statement may be run from several places. Every run has the same form and as many values as the statement has <code>?</code>; else REFUSED,
+     naming the run's line.</li>
+<li>The row: <code>args</code> = the first run (as today) · <code>each: true</code> when the values come one by one · <code>more: [[…], …]</code> = the later runs, in
+     source order. A row of the old shape is written byte for byte as before (the 91 frozen rows must still read <code>frozen_same_as_commit=91/91</code>).</li>
+<li><strong>W-DICT-SAVE judges what was added.</strong> <code>binding_same</code> also needs the same form and every later run pairing the same names with the same
+   values. Fixtures (through the three judges, as the five there): a one-by-one statement run once; one run from two places.
+   Planted: a single non-array argument REFUSED · a spread REFUSED · two runs of different forms REFUSED · a run with too few values REFUSED,
+   its line named. Red: the SECOND run of the two-run fixture with two values swapped fails its pairing (a judge that reads the first run
+   only is scope-blind) · a move that turns <code>run(a, b)</code> into <code>run([a, b])</code> fails its pairing (on the extractor's handle that binds one value).
+   The worker check gains: a file the IFC-open worker imports that calls the engine at CALL time needs the engine among the imports (today
+   only a load-time reader is checked); red: the import taken out.</li>
+<li><strong>The extractor takes the engine at call time</strong>, by the chain <code>extractToDb</code> already uses for <code>GeorefFrame</code>: the global object's
+   <code>DictSave</code>, else under node <code>require('../../common/dict_save.js')</code>; a named error when there is none. <strong>No load order changes:</strong> the
+   Modeller page tags the engine at boot and the IFC-open worker imports it (both B3, live), before any message can run the extractor. The
+   command-line tool requires it for its own two saves. <em>(Decided: call time, not load time as its siblings: the worker imports the
+   extractor BEFORE the engine today; a load-time read would need that order changed and would fail on a cached old worker.)</em></li>
+<li><strong>The moves.</strong> Freeze the 26 from main with <code>--rev 4b6862718</code>, then move each to <code>DictSave.prepare(db, '&lt;verb&gt;', '&lt;table&gt;', [columns])</code>,
+   the columns of an insert that named none taken from the table's <code>CREATE</code> (the witness's <code>text_same</code> and <code>same_rows</code> prove the list);
+   every <code>st.run(…)</code> stays as written. <code>--drop</code> the two files' <code>stays</code> rows that moved; <code>element_world_bbox</code> is listed again with its true
+   reason. Not touched: <code>ifc_grid_axis</code> (2, no schema), <code>rel_fills_host</code> (a fixed value in the SQL: not a row save).
+   Ratchet <code>hand_written_row_saves</code> 121 → 95.</li>
+<li><strong>The end of the chain, W-EXTRACT-SAME</strong> (bim-compiler <code>scripts/code_arch/extract_same_probe.js &lt;root before&gt; &lt;root after&gt; &lt;file.ifc&gt; …</code>;
+   node only): each IFC is extracted by each tree's own command-line tool into a fresh database; every table's rows are compared through
+   <code>quote()</code>, and each table's <code>CREATE</code> text; the one clock value (<code>project_metadata.import_date</code>) is compared by presence. One more pair of
+   runs with <code>--federate</code> reaches the tool's own two saves. <strong>Which moved saves were exercised</strong> is counted from the rows the files
+   actually produced (a table left empty by every file proves nothing for its save: named, and it rests on W-DICT-SAVE alone). Time: the
+   two trees run in turn, N times, the best of each (Decided 5: slower by more than 3 % = the file is not moved).
+   <code>§EXTRACT_SAME files= tables= rows= same_tables=X/N schema_same=X/N saves_exercised=X/26 unexercised=[…] ms_before= ms_after= delta_pct=
+   red= verdict=</code>. Red: the after-tree copied to a scratch folder with two column names of one moved call swapped → that table differs.
+   INCONCLUSIVE when no file was read or no moved save was exercised.</li>
+<li><strong>Before the one push:</strong> <code>gen_manifest.js --check</code> (<code>unreviewed=0</code>; the engine goes into <code>modeller/modules.json</code> <code>uses</code> of the extractor
+   if the order tool asks), <code>code-facts broken</code> (<code>lost_writer=0</code>), the Modeller's writers contract, <code>code-facts check --ci</code>, and the node
+   witnesses that name the extractor, before and after (a failure there before too is named, not fixed). No browser witness is run by a
+   builder; the lead may run the page probe once at the close.</li>
+</ol>
 <h3 id="status-g2b-the-builder-appends-here">STATUS — G2b (the builder appends here)<a class="headerlink" href="#status-g2b-the-builder-appends-here" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>B3b ✅ MERGED AND LIVE (2026-12-22, twenty-fourth session, by the lead; bim-ootb #4293, PR #4296 → main <code>79351262c</code>; ONE PR with O7,
+  +327 / −200 in 15 files for both; spec above).</strong> <em>The tool.</em> <code>scripts/dict_save_freeze.js</code> <code>runOf</code> reads every run of a prepared statement: one array literal, or
+  two or more plain values one by one (<code>each: true</code>); a statement run from several places keeps its later runs (<code>more</code>). <code>--stays</code> said
+  again for a statement replaces its row (a reason changed). With the tool alone, on the unmoved tree: <code>§DICT_SAVE_W sites=91 …
+  moved_proved=91/91 … frozen_same_as_commit=91/91 … verdict=PASS</code> (no old row reads differently).
+  <em>The moves.</em> <strong>26 of the 27</strong> (24 in <code>modeller/dxf2bim/ifc_extract_core.js</code>, 2 in <code>modeller/tools/extract_ifc2db.js</code>), frozen from main
+  with <code>--rev 4b6862718</code>, written by a scratch script from the rows (columns of an insert that named none: the table's <code>CREATE</code>). The
+  extractor takes the engine at call time (<code>globalThis.DictSave</code>, else <code>require</code> under node; a named error when there is none): no load
+  order changed. <code>§DICT_SAVE_W sites=117 files=26 tables=49 moved_proved=117/117 same_rows=117/117 binding_same=117/117 text_same=117/117
+  dict_exact=117/117 … calls_with_row=117/117 calls_in_dictionary=117/117 frozen_same_as_commit=117/117 hand_writes_left=0 stays=15
+  stays_in_tree=15 contract=PASS(undeclared=0 lost=0) page_loads_engine=Y(viewer,modeller,ifc_open_worker) fixtures=7/7 verbs_proved=6/6
+  engine_bytes=5249 planted=19/19 red=12/12 verdict=PASS</code>. New red controls: two values swapped at the SECOND run of a two-run statement ·
+  <code>run(a, b)</code> turned into <code>run([a, b])</code> · a worker that imports a caller of the engine and never the engine.
+  <strong>THE END OF THE CHAIN, W-EXTRACT-SAME</strong> (bim-compiler <code>scripts/code_arch/extract_same_probe.js</code>; main's own tool against the branch's,
+  three tracked IFC files and one federate run): <code>§EXTRACT_SAME files=3 pairs=4 tables=93 rows=33916 same_tables=93/93 schema_same=93/93
+  saves_exercised=21/26 unexercised=[core:insertIgnore:schedules, core:insertIgnore:tasks, core:insertIgnore:task_sequences,
+  core:insertIgnore:task_elements, core:insertIgnore:element_dxf2bim] ms_before=1607 ms_after=1614 delta_pct=0.47 runs=5 red=1/1
+  verdict=PASS</code>. <strong>Five moved saves no file here exercises</strong> (no tracked IFC states a schedule; none carries the DXF2BIM evidence set):
+  they rest on W-DICT-SAVE alone. <strong>The extractor's own witnesses, read honestly:</strong> the 21 node witnesses that name it give the same
+  exit code and verdict line before and after, but 14 of the 21 judge nothing on this machine (5 stop at <code>Cannot find module 'web-ifc'</code>,
+  5 want a browser that is not installed, 4 lack an input): that comparison alone proves little. With the module path
+  (<code>NODE_PATH=&lt;bim-compiler&gt;/node_modules</code>) and the base tree <code>e0d1bc237</code> (the two files are the same there as on main):
+  <code>witness_dxf_fullcircle</code> (<code>SUMMARY fail=0</code>) and <code>witness_sheet_grade</code> pass with the same log on both trees; three more stop for a
+  missing input on both. <code>witness_space_record_open</code> on two files, the worker's own path in node: <code>judged=7 fail=0</code> both.
+  <strong>THE REAL PAGE, THE REAL WORKER (W-DICT-SAVE-PAGE gained P6; <code>scripts/code_arch/dict_save_page_probe.js &lt;bim-ootb root&gt;</code>, headless, software
+  GL, one run per tree, before the push):</strong> the Modeller's own IFC-open worker is posted <code>IFC/Duplex_ARC.ifc</code> as the page posts a dropped
+  file; a counter on the worker's <code>DictSave.prepare</code> names the tables; the database it returns is counted in the page by plain SQL. Branch:
+  <code>PASS P6 … {"type":"done","total":289,"kept":218 … "elements_meta":218,"element_transforms":215 … "project_metadata":10 …}
+  "prepares_through_engine":25,"tables":24</code> · <code>§DICT_SAVE_PAGE page_engine=Y rows_read_back=Y through_engine=Y chain_and_red=Y worker_engine=Y
+  worker_opens_ifc=Y worker_prepares=25 worker_tables=24 page_errors=0 judged=6 failed=0 verdict=PASS</code>. <strong>Red, main <code>4b6862718</code> (B3 without
+  B3b):</strong> the same answer and the same row counts, <code>"prepares_through_engine":2,"tables":2</code> (only <code>source_shape.js</code>) → <code>worker_opens_ifc=N …
+  verdict=FAIL</code>. 289 / 218 is also what the node path of the same open logs (<code>§IFC-OPEN-X elements=289 kept=218</code>).
+  <strong>Stay, 15:</strong> <code>element_world_bbox</code> (a spread among its values: the freeze cannot pair six of seven) · <code>ifc_grid_axis</code> 2 (no schema) ·
+  <code>viewer/proj_fold.js:348</code> and <code>viewer/find_erp_push.js:496</code> (columns added at run time) · 3 whose values are in a variable · 7 left to
+  their lanes (<code>streaming</code> 3, <code>whatif</code> 2, <code>schedule_inject</code> 1, <code>foreign_schedule</code> 1). Ratchet <code>hand_written_row_saves</code> 121 → <strong>95</strong>
+  (the rest are the fenced files' and the saves that compute in SQL; G2b's open part is now B4, the owner's).
+  <code>§MANIFEST_CHECK … order_check=PASS deps_declared=328 unreviewed=0 … verdict=PASS</code> (the extractor's <code>uses</code> gained the engine) ·
+  <code>§TABLE_CONTRACT app=modeller … declared=67/67 … undeclared=0 … verdict=PASS</code> · <code>§BROKEN … lost_writer=0 … verdict=CLEAN</code>. +111 / −73 in 9 files.
+  <strong>Merged and proved at the end of the chain.</strong> Before the one push, on the branch merged with main: <code>§CI_LOCAL steps=29 ran=25 passed=25
+  failed=0 skipped=4 … verdict=PASS</code>. The PR's CI run read whole (three jobs, 0 steps failed; on the runner <code>§DICT_SAVE_W sites=117 …
+  moved_proved=117/117 … verdict=PASS</code>, <code>§RATCHET_GATE ratchets=9 … same=9 better=0 worse=0 … verdict=PASS</code>, <code>§CI_TIER_RESULT listed=45
+  green=45 red=0 … verdict=PASS</code>). Re-run on main <code>79351262c</code>: W-DICT-SAVE <code>117/117 … frozen_same_as_commit=117/117 … planted=19/19
+  red=12/12 verdict=PASS</code>. The Pages deploy ran for <code>79351262</code>; fetched back: <code>erp/version.json</code> <code>"sha":"79351262","pr":4296</code>; the live
+  <code>modeller/dxf2bim/ifc_extract_core.js</code> holds 24 <code>DictSave.prepare(</code> calls and the engine's call-time lookup, its four hand-written
+  prepares left are the ones listed to stay (<code>ifc_grid_axis</code>, <code>element_world_bbox</code>, <code>rel_fills_host</code>, the run-time table of <code>mergeElements</code>);
+  the live <code>modeller/viewer_db_export.js</code> names it as <code>ifc_extract_core.js?v=d4bc87ba</code> = the file's own hash.
+  <strong>THE DEPLOYED PAGE</strong> (the probe now takes a site: <code>dict_save_page_probe.js https://red1oon.github.io/bim-ootb</code>; a visitor's load, nothing
+  written): <code>§DICT_SAVE_PAGE_START … head=79351262 pr=4296 page_ready=Y</code> · <code>PASS P6 … "total":289,"kept":218 …
+  "prepares_through_engine":25,"tables":24</code> · <code>§DICT_SAVE_PAGE page_engine=Y rows_read_back=Y through_engine=Y chain_and_red=Y worker_engine=Y
+  worker_opens_ifc=Y worker_prepares=25 worker_tables=24 page_errors=0 judged=6 failed=0 verdict=PASS</code>.</li>
 <li><strong>B3 ✅ MERGED AND LIVE (2026-12-22, twenty-third session; bim-ootb #4285, PR #4289 → main <code>727b424be</code>; branch <code>feat/jasad-g2b-b3</code> <code>97124c733</code> over main <code>e0d1bc237</code>; one
   Opus builder, stopped once by the lead for a machine-side reason and resumed in the same worktree; +230 / −148 in 28 files). CHECKED BY THE
   LEAD:</strong> W-DICT-SAVE re-run on the branch, <code>§DICT_SAVE_W sites=91 files=24 tables=32 moved_proved=91/91 same_rows=91/91 binding_same=91/91
@@ -5480,8 +5620,99 @@ and a red: the comment-only field under the old rule is kept.</p>
 local that only ever receives the shared object (<code>setup(A)</code> → <code>function setup(a)</code>, <code>var A2 = A</code>, a zero-argument function that returns it). Measure
 first: how many of the 316 never-read fields gain a reader, and how many <code>broken</code> rows appear for a planted lost writer in the film files. The
 fenced files are READ by the index, never edited.</p>
+<h3 id="o7-measured-then-build-spec-2026-12-22-twenty-fourth-session-by-the-lead-the-same-bim-ootb-pr-as-g2b-b3b">O7 — MEASURED, then BUILD SPEC (2026-12-22, twenty-fourth session; by the lead; the same bim-ootb PR as G2b B3b)<a class="headerlink" href="#o7-measured-then-build-spec-2026-12-22-twenty-fourth-session-by-the-lead-the-same-bim-ootb-pr-as-g2b-b3b" title="Permanent link">&para;</a></h3>
+<p><strong>Measured first (bim-ootb main <code>4b6862718</code>; a scratch script: the binding lib opened to any name, over the 1,004 app files, all parsed; not kept).</strong>
+A site is a member <code>X.f</code> where <code>X</code> is a name OTHER than <code>A</code> / <code>APP</code> / <code>app</code> that the parse judges to be the shared object, or a call with no
+argument of a same-file function whose every return is the object (<code>A().f</code>).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reads through such a name, judged EXACT</td>
+<td><strong>455</strong> (Viewer 451, ERP 4); writes 28</td>
+</tr>
+<tr>
+<td>by form</td>
+<td>a local 410 · a call 43 · a parameter that every call in the file gives the object 2</td>
+</tr>
+<tr>
+<td>by name</td>
+<td><code>a</code> 288 · <code>A2</code> 99 · <code>A()</code> 42 · <code>_A</code> 11 · <code>_a</code> 7 · <code>_app</code> 5 · <code>_a2</code> 2 · <code>_A()</code> 1</td>
+</tr>
+<tr>
+<td>by file</td>
+<td><code>viewer/cinema_path_editor.js</code> 255 · <code>viewer/maxq_hud_layers.js</code> 79 · <code>viewer/cpe_walk.js</code> 22 · <code>viewer/precision_cam.js</code> 22 · <code>viewer/cpe_xr.js</code> 15 …</td>
+</tr>
+<tr>
+<td>reads of a field the index already knows</td>
+<td>442, of 92 distinct fields</td>
+</tr>
+<tr>
+<td>of the 316 set-never-read fields, those that gain a reader</td>
+<td><strong>29</strong> (65 reads; 63 of them in the fenced film / 4D files)</td>
+</tr>
+<tr>
+<td>PROBABLE under another name (tied by a member's NAME only)</td>
+<td>75 reads, <strong>not to be tied</strong>: read one, <code>A2 = first.A</code> in <code>modeller/dxf2beams.js:72</code> is a point of a beam</td>
+</tr>
+</tbody>
+</table>
+<p>So <code>unread</code> calls 29 fields dead that the films read, and <code>broken</code> is blind to 455 readers, most of them in the files where a lost writer
+costs a bake. Worth building.</p>
+<ol>
+<li><strong><code>scripts/lib/shared_object_binding.js</code>: <code>aliasSites()</code></strong> on what <code>analyse()</code> returns: every member site, EXACT only, in two forms.
+   (L) the object is a name other than <code>A</code> / <code>APP</code> / <code>app</code> whose declaration is judged EXACT by the rule the lib already has (<code>var a =
+   window.APP</code>, <code>var A2 = A</code> inside a module, a holder then the object). (C) the object is a call with no argument of a same-file function
+   whose every return is EXACT. <code>A</code> / <code>APP</code> / <code>app</code> stay with rules R1 to R13 (no site is listed twice). <strong>Not built:</strong> the parameter form
+   (2 reads; a parameter's callers may be in another file) · any PROBABLE under another name.</li>
+<li><strong><code>scripts/gen_app_surface.js</code>, rule R14.</strong> A file that names the object at all is parsed (today: only one that holds <code>A.</code> or <code>app.</code>);
+   its alias sites are placed as EXACT, <code>as</code> = the local name as written (<code>a</code>, <code>A2</code>, <code>A()</code>). The <code>§APP_SURFACE</code> line gains
+   <code>alias=&lt;sites&gt;</code>. <code>APPSURF_NO_ALIAS=1</code> gives the index as it was (the falsifier). Nothing else of the sites file changes (v2).</li>
+<li><strong>W-APP-SURFACE gains C1 to C4.</strong> C1 planted, one file: <code>var a = window.APP</code> read and written EXACT · <code>G().f</code> through <code>function G() {
+   return window.APP || window.A; }</code> EXACT · a holder then the object under another name EXACT · <code>var p = first.A; p.f</code> NOT a site ·
+   a name given the object and something else NOT a site · the same <code>a.f</code> inside a comment NOT a site. C1-RED: with <code>APPSURF_NO_ALIAS=1</code>
+   none of the planted sites is there. C2 real tree: every site of the index without the rule is still in the index with it (nothing lost),
+   and <code>alias&gt;0</code>. C3 real tree: <code>viewer/cinema_path_editor.js</code> gains read sites; a named field of the 29 has a reader now and had none.
+   C4 the committed <code>internal/APP_SURFACE.md</code> is the one this rule writes.</li>
+<li><strong>W-BROKEN.</strong> Its planted "local name of the shared object in app code" field (O3b: class <code>named elsewhere in this repo</code>) is now READ: it
+   leaves the never-read list. New planted case: the writer of a field read only through <code>a.</code> is removed → <code>broken</code> lists that reader;
+   red: with <code>APPSURF_NO_ALIAS=1</code> it lists none.</li>
+<li><strong>Numbers that move, each measured and written:</strong> ratchets <code>app_fields_set_never_read</code> (316 → expected 287) and <code>app_surface_phantom</code>
+   (a write through a local name gives a phantom its writer); <code>internal/APP_SURFACE.md</code> regenerated. Any witness with a typed count of fields
+   or sites is read before it is changed (a count typed once is the thing to distrust).</li>
+<li><strong>Not in this slice (O7b):</strong> F12 / hover on <code>a.x</code> in the editor (the add-on's own gate reads one line of text, not a parse).</li>
+</ol>
 <h3 id="status-o-the-builder-appends-here">STATUS — O (the builder appends here)<a class="headerlink" href="#status-o-the-builder-appends-here" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>O7 ✅ MERGED (2026-12-22, twenty-fourth session, by the lead; bim-ootb #4294, PR #4296 → main <code>79351262c</code>, the same PR as G2b B3b; spec
+  above; the PR's CI run read whole, three jobs green; re-run on main: <code>§APP_SURFACE_W ALL PASS</code> with the committed index unchanged by
+  the run, <code>§BROKEN_W cases=6 … alias_reader_red=Y … verdict=PASS</code>). Dev-side only: nothing a page loads changed.</strong>
+  <code>scripts/lib/shared_object_binding.js</code> <code>aliasSites()</code> and rule R14 of <code>scripts/gen_app_surface.js</code>: a member reached through another
+  local name of the object, EXACT only, is a site (<code>as</code> = the name as written). Real tree: <code>§APP_SURFACE files=4336 fields=2105
+  alias_only=1854 phantom=133 untied=0 binding=parse parsed=2402 unparsed=26 alias=648 exact=20670 probable=1509 text=189 …</code>; against the
+  same tree with <code>APPSURF_NO_ALIAS=1</code> (<code>fields=2097 … phantom=136 … parsed=1127 unparsed=5 alias=0</code>, byte for byte the committed index but
+  for its stale file count): <strong>0 sites lost, 675 gained (648 reads, 27 writes), 8 fields that were in no index</strong> (set and read only as
+  <code>A2.</code> in <code>viewer/maxq_hud_layers.js</code>). By place: Viewer 503, ERP 70 (<code>App = window.APP || {}</code> in <code>erp/idempiere.html</code>), tests and
+  probes the rest. <strong>A gap the planted case found while building:</strong> a file that names the object only as <code>window.APP</code> was not parsed at
+  all (the first pre-test refused a name after a dot): 605 → 648 sites once fixed.
+  <code>§APP_SURFACE_W … ALL PASS</code> (36 checks; C1 planted, C1-RED <code>APPSURF_NO_ALIAS=1</code>, C2 <code>lost 0 … alias=648 · fields 2097→2105 · phantom
+  136→133</code>, C3 <code>viewer/cinema_path_editor.js read sites 1→173; 18 field(s) whose only "reads" were their own writes have a reader now</code>, C4).
+  <code>§BROKEN_W cases=6 same_lines=6/6 verdicts=6/6 unread_planted=Y alias_reader_red=Y … comb_classes=11/11 … verdict=PASS</code> (new case: the
+  writer of a field read only as <code>q.</code> after <code>var q = window.APP</code> is removed → <code>broken</code> lists that reader; red: without the rule the field
+  reads as never read and the lost writer reports nothing). <strong>Against the spec:</strong> W-BROKEN's older planted "aliased" field is a
+  PARAMETER (<code>function go(a) { return a.aliased; }</code>), the form this slice does not tie: it stays <code>named elsewhere in this repo</code>, rightly.
+  <strong>The numbers that moved:</strong> <code>§O7_UNREAD without_rule=316 with_rule=288 left_the_list=29 joined_the_list=1</code> (the 29 are the ones measured
+  first; the one that joined, <code>__cease3DProbe</code>, is set as <code>A2.</code> and read by nobody: it was invisible) · <code>§COMB set_never_read=288 …
+  named elsewhere in this repo=6</code> (was 17) · ratchets <code>app_fields_set_never_read</code> 316 → 288, <code>app_surface_phantom</code> 137 → 133.
+  The dictionary reads the same index: <code>§CODE_DICT_STATE_W … same_as_surface=Y … verdict=PASS</code> · <code>§CODEFACTS_PANEL … verdict=PASS</code>.
+  The add-on's reader of the index shows a field's local spelling as written (<code>A2._hudRegAlpha</code>), not <code>APP.</code>.
+  <strong>Not built (O7b, READY, small each):</strong> F12 / hover on <code>a.x</code> in the editor (its gate reads one line of text) · a parameter that every
+  call in the file hands the object (2 reads measured; <code>function go(a)</code>): the comb's text rule still guards those.</li>
 <li><strong>O6 + O3b ✅ MERGED (2026-12-22, twenty-third session, by the lead; bim-ootb #4288, PR #4290 → main <code>4b6862718</code>; +216 / −19 in 6 files, all dev-side; specs above; the PR's CI run read whole: three jobs, 0 steps failed; <code>§CI_LOCAL steps=29 ran=25 passed=25 failed=0 verdict=PASS</code> before the one push; the four witnesses re-run on main: W-BROKEN, W-CODEFACTS-ACTIVATE, W-CODEFACTS-SHIP PASS as below).</strong>
   <em>O6.</em> <code>lib/ship.js</code> <code>check</code> writes the workers with the repo's own writer before the audit. Before, on a fresh tree: <code>§SHIP_CHECK verdict=FAIL
   stopped_at=audit</code> (<code>ENOENT … viewer/sw.js</code>), <code>§CODEFACTS_ACTIVATE … checks_failed=5 verdict=FAIL</code>, <code>§SHIP_PANEL … real_check=N … verdict=FAIL</code>.
@@ -5558,7 +5789,10 @@ tables and steps, every command, tag and number kept (the split witness now prov
    per language, less the six translated front pages, plus two print files). <code>hooks/i18n_pages.py</code> rule 4 rewrites such a path to the same file
    of the English site. W-DOCS-I18N gained claim I12: before <code>broken=967 on_pages=43</code>, after <code>broken=0</code> (<code>reach_a_built_file=7268
    print_file_made_at_deploy=14</code>), planted <code>broken=1</code>; the two builds differ in 43 files, all under a language folder. <strong>Found, not this
-   item's:</strong> W-DOCS-I18N I11 fails before and after (<code>USER_GUIDE</code>'s translations: <code>en=110 tr=107 at line 86</code>).</p>
+   item's:</strong> W-DOCS-I18N I11 fails before and after (<code>USER_GUIDE</code>'s translations: <code>en=110 tr=107 at line 86</code>).
+   <strong>Published, fetched back (2026-12-22 09:57 UTC, master <code>ae312c520</code>):</strong> <code>§GUARD result=PASS</code> live=1329 new=1329, canaries 200;
+   <code>/ms/CLASH_DETECTION/</code> points at <code>../../assets/images/…</code> → 200 (the old path 404), <code>/ja/JASADCourse/</code> 121 pictures and its PDF 200, the
+   English page unchanged.</p>
 <p><strong>Noted, not edited (each needs its owner or its lane; the full table is in the PR's body):</strong> 4 published pages no page names
 (<code>AbuDhabiResearchOpenings.html</code>, <code>grislab_proof_run.html</code>, <code>tm_competitive_brief.html</code>, <code>NinjaExcelReport_UserManual_designer_section.md</code>) ·
 <code>WhatsNew</code> stops at 2026-12-06 (release v1.99.4 is 2026-12-21) · the landing page's map has no row for the PDF page, <code>/xls</code>, the NL page, BIM Tools

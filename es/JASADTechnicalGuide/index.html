@@ -3856,7 +3856,7 @@ when it reads a statement. The coded columns are explained in <a href="#3-the-co
 <tr>
 <td><code>CF_Field</code> / <code>CF_FieldAccess</code></td>
 <td>field of the shared object <code>APP</code> / place that sets or reads it</td>
-<td><code>FieldName</code>, <code>Mode</code> (<code>W</code> sets, <code>R</code> reads), <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>Certainty</code> (<code>EXACT</code>: the name is the shared object by its declaration; <code>PROBABLE</code>: by its name only, as a parameter <code>A</code> or <code>D.A</code>; <code>TEXT</code>: inside a string)</td>
+<td><code>FieldName</code>, <code>Mode</code> (<code>W</code> sets, <code>R</code> reads), <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>Certainty</code> (<code>EXACT</code>: the name is the shared object by its declaration, whatever the name: <code>A</code>, <code>APP</code>, <code>app</code>, or another local name the file gives the object, <code>var a = window.APP</code>, <code>A().x</code>; <code>PROBABLE</code>: by its name only, as a parameter <code>A</code> or <code>D.A</code>, and only under the names <code>A</code> / <code>app</code>; <code>TEXT</code>: inside a string)</td>
 </tr>
 <tr>
 <td><code>CF_Tag</code> / <code>CF_TagSite</code></td>
@@ -4555,7 +4555,7 @@ directly, so they need no built dictionary.</em></p>
 </tr>
 <tr>
 <td><code>named elsewhere in this repo</code> · <code>named in another repo</code></td>
-<td>the name stands somewhere else, in app code or in a page or data file, as <code>.name</code> or as a quoted word (<code>.md</code> and <code>.gen.json</code> files are not searched). A naming wholly inside a comment of a <code>.js</code> file does not count. In app code it is often a real read under a local name of the shared object that the field index does not tie (<code>a.</code>, <code>A2.</code>): read the line before deciding</td>
+<td>the name stands somewhere else, in app code or in a page or data file, as <code>.name</code> or as a quoted word (<code>.md</code> and <code>.gen.json</code> files are not searched). A naming wholly inside a comment of a <code>.js</code> file does not count. In app code it can be a real read under a name the field index does not tie: a parameter that is handed the object (<code>function go(a) { a.x }</code>). A local the file itself gives the object (<code>var a = window.APP</code>, <code>A().x</code>) IS tied since bim-ootb #4294. Read the line before deciding</td>
 </tr>
 <tr>
 <td><code>named only by a test or a test's baseline</code></td>
@@ -4577,7 +4577,7 @@ directly, so they need no built dictionary.</em></p>
 </table>
 <ul>
 <li><strong>Two counts that may only fall</strong> (<code>devtools/code-facts/ratchets.json</code>, reported, not gating yet): <code>app_fields_set_never_read</code> reads <code>§UNREAD unexplained=</code>
-  (the never-read fields less the kept ones; 316 on 2026-12-22), <code>app_functions_defined_twice</code> reads <code>§UNREAD defined_twice=</code> (a whole statement
+  (the never-read fields less the kept ones; 288 on 2026-12-22, after the index began to tie a local name of the object: 29 fields the films read were on the list before), <code>app_functions_defined_twice</code> reads <code>§UNREAD defined_twice=</code> (a whole statement
   <code>X.name = function …</code> at a write the index ties exactly, in two files of one app; 6 on 2026-12-22).</li>
 <li><strong>The fences file.</strong> <code>devtools/code-facts/fences.json</code> names the files the tool lists and never edits: <code>name</code>, <code>match</code> (a regular expression over the path) and
   <code>why</code>. Two today: the film family and the 4D schedule files. A fence is lifted by its owner, by removing its line in a reviewed pull request.</li>
@@ -4718,8 +4718,39 @@ line (W-DICT-SAVE), as pull request #4267 records it:</p>
 <p>Every engine call pairs with one row: a <code>new</code> row by file, function, table, verb and the call's own column names; a <code>sites</code> row as the n-th call of the same file,
 function, table and verb. A call with no row, and a row with no call (<code>gone=</code>), both fail. <code>--new</code> refuses a move: when the same function at the base
 (<code>git merge-base HEAD origin/main</code>) held a hand-written save of that table and the tree no longer does. Since bim-ootb #4278 the witness is a step of CI's <code>fast-checks</code>.</p>
-<p><strong>What it is not.</strong> It is not yet the way every save works: on 2026-12-22 it carries 35 saves of 12 Viewer files into 14 tables, and 177 hand-written row saves are left (the
-ratchet <code>hand_written_row_saves</code>). The Modeller does not load it yet. It is not joined to the ERP, which has its own save path with ids, stamps and a journal
+<p><strong>The runs of a prepared statement</strong> (bim-ootb #4293). For <code>st = db.prepare('…')</code> the values are at <code>st.run(…)</code>, so the freeze reads every run of a statement that is kept in a
+plain variable, set once, and only run:</p>
+<table>
+<thead>
+<tr>
+<th>The run is written</th>
+<th>The row keeps</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>st.run([a, b])</code></td>
+<td><code>args</code></td>
+<td>one array literal</td>
+</tr>
+<tr>
+<td><code>st.run(a, b)</code></td>
+<td><code>args</code>, <code>each: true</code></td>
+<td>two or more plain values, one by one (the IFC extractor's database handle binds an array as ONE value, so the form is part of the save)</td>
+</tr>
+<tr>
+<td>the same statement run from several places</td>
+<td><code>args</code> = the first run, <code>more</code> = the later runs in source order</td>
+<td>every run in the same form, each with as many values as the statement has <code>?</code></td>
+</tr>
+</tbody>
+</table>
+<p>Refused, each with its reason: a spread among the values (<code>st.run(id, ...box)</code>), a single value that is not an array literal (a value, or an array of values: the parse
+cannot tell), runs of two forms. <code>binding_same</code> judges the form and EVERY run: a value swapped at the second run of a statement fails it.</p>
+<p><strong>What it is not.</strong> It is not yet the way every save works: on 2026-12-22 it carries 117 saves of 26 files (the Viewer, the Modeller, the shared IFC extractor and its
+command-line tool) into 49 tables, and 95 hand-written row saves are left (the ratchet <code>hand_written_row_saves</code>, which gates: a new hand-written row save fails CI). The
+Modeller's page and its IFC-open worker load the engine; the IFC extractor takes it when it is called. It is not joined to the ERP, which has its own save path with ids, stamps and a journal
 (<code>erp/ws_kernel.js</code>).</p>
 <hr />
 <h2 id="9-honest-limits">9. Honest limits<a class="headerlink" href="#9-honest-limits" title="Permanent link">&para;</a></h2>
