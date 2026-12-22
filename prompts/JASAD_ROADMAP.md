@@ -42,12 +42,12 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | L1 | `CF_DataName` + `q @pset-flow <name>`: follow a property-set NAME (found on the .rvt stand-in bug) | 1 Read | ✅ bim-ootb #4260 | nothing |
 | ⛔ G1 | The commit gate RUNS the impact's witnesses | 2 Trust | OWNER | "May the bump gate run the witnesses of files that read what a changed file writes, within the 10-minute budget?" |
 | G2a | The dictionary save: ONE generic save function (`common/dict_save.js`), pilot on `saved_sections` | 3 Write | ✅ bim-ootb #4262, live (owner's "Yes" 2026-12-22; W-DICT-SAVE PASS) | nothing |
-| G2b | Widen the dictionary save: every ROW save of the Viewer (open files), then the Modeller; two more verbs + a prepared form | 3 Write | B1 ✅ #4267 live · B2 ✅ #4276 (23 moved, 177 left) · B2b ✅ #4280 live (a new save's row, W-DICT-SAVE in CI, the engine in the order check) · **next B3: the builder's brief is in section G2b** · READY (owner 2026-12-22: "As SDK it's ok to be truly comprehensive right?"), one Opus builder, batches B1 to B3 · **B3 ✅ #4289** (the Modeller: 91 saves through the engine, 121 hand-written left, the ratchet GATES) · B3b READY (27 sites wait for the freeze script to read `run(a, b)`) | G2a (merged) |
+| G2b | Widen the dictionary save: every ROW save of the Viewer (open files), then the Modeller; two more verbs + a prepared form | 3 Write | B1 ✅ #4267 live · B2 ✅ #4276 (23 moved, 177 left) · B2b ✅ #4280 live (a new save's row, W-DICT-SAVE in CI, the engine in the order check) · **next B3: the builder's brief is in section G2b** · READY (owner 2026-12-22: "As SDK it's ok to be truly comprehensive right?"), one Opus builder, batches B1 to B3 · **B3 ✅ #4289** (the Modeller: 91 saves through the engine, 121 hand-written left, the ratchet GATES) · **B3b ✅ #4296 live** (the shared IFC extractor: 26 more, 117 through the engine, 95 hand-written left; the live worker opens an IFC through it) · what is left is B4, the owner's (the fenced files) | G2a (merged) |
 | M | The JASAD SDK = the repository itself + the add-on file + the guides, LINKED from each release; no separate zip (owner 2026-12-22) | 5 Community | M2 ✅ #4290 (W-SDK-FRESH PASS; a fresh copy judges 45 fewer Viewer statements: no reference databases) · ⛔ M3 the release's JASAD section: the owner reads the README text first | the owner's read of the draft |
 | N0 N1 N3 N4 | The debt list of an outside review, fact-checked: guide numbers from the tools · witnesses through `paths.js` (609 hard-code a home path) · no fifth duplicate global · long functions counted by one rule | 2 Trust | READY (owner 2026-12-22), after G2b B1; N1 rides M2 | nothing |
 | N2 | Phantom fields down (136): the owner's own first job with the tools, one field per commit | 3 Write | READY, not for a builder first | the owner's time |
 | N5 | The 506 old copies under `build/scriptor/*/_kw_old/` in BIMCompiler: DELETED | 2 Trust | ✅ 2026-12-22 (owner: "Ok proceed delete stale") | "Delete them (after a check that no script reads them)? `deploy/live/` stays." |
-| O | NAMES and the comb: `code-facts broken` (what did my change break, as an editor lists compile errors) · `code-facts unread` (fields set for nobody) · a naming standard for NEW names | 1 Read / 3 Write | O1 ✅ O3 first cut ✅ (18 fields) · O2 guides ✅ · O4 the VS Code button ✅ · O5 the KEEP mark + O1b two ratchets ✅ #4282 · **next: the next cuts (O3 a to e)** · O6 ✅ + O3b ✅ #4290 (Check on a fresh checkout; the comb's reasons by the parse; the "tie by the parse" cut WITHDRAWN) · O7 READY (the index ties a local name of the shared object) | nothing |
+| O | NAMES and the comb: `code-facts broken` (what did my change break, as an editor lists compile errors) · `code-facts unread` (fields set for nobody) · a naming standard for NEW names | 1 Read / 3 Write | O1 ✅ O3 first cut ✅ (18 fields) · O2 guides ✅ · O4 the VS Code button ✅ · O5 the KEEP mark + O1b two ratchets ✅ #4282 · **next: the next cuts (O3 a to e)** · O6 ✅ + O3b ✅ #4290 (Check on a fresh checkout; the comb's reasons by the parse; the "tie by the parse" cut WITHDRAWN) · **O7 ✅ #4296** (the index ties a local name of the shared object: 648 sites, never-read 316 → 288) · O7b READY, small (F12 on `a.x`; a parameter handed the object) | nothing |
 | P | The online documentation reviewed by a script and a reader: a site-wide link checker, a second pass on the four developer pages | 5 Community | ✅ BIMCompiler #2108, published · the 3 open items closed 2026-12-22: the hover index ✅ bim-ootb #4287 · the language sites' pictures ✅ (`DOCS_I18N.md` §6h) · the ZIP without a service worker handed to the release lane | their owners |
 | ⛔ G3 | The add-on as a released install file | 5 Community | ✅ #4249 (WAITING for the next release to carry the file) | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
 | ⛔ G4 | One loader for the viewer / modeller in place of the bookmarks | 4 One door | OWNER | changes shipped plugin files; "Do it now, or after the windows (D1) are in use?" |
@@ -1208,8 +1208,8 @@ about twenty witnesses) have no `DictSave` global. The handle it writes to takes
    builder; the lead may run the page probe once at the close.
 
 ### STATUS — G2b (the builder appends here)
-- **B3b ✅ BUILT (2026-12-22, twenty-fourth session, by the lead; bim-ootb #4293; branch `feat/jasad-g2b-b3b` over main `4b6862718`; ONE PR
-  with O7; spec above).** *The tool.* `scripts/dict_save_freeze.js` `runOf` reads every run of a prepared statement: one array literal, or
+- **B3b ✅ MERGED AND LIVE (2026-12-22, twenty-fourth session, by the lead; bim-ootb #4293, PR #4296 → main `79351262c`; ONE PR with O7,
+  +327 / −200 in 15 files for both; spec above).** *The tool.* `scripts/dict_save_freeze.js` `runOf` reads every run of a prepared statement: one array literal, or
   two or more plain values one by one (`each: true`); a statement run from several places keeps its later runs (`more`). `--stays` said
   again for a statement replaces its row (a reason changed). With the tool alone, on the unmoved tree: `§DICT_SAVE_W sites=91 …
   moved_proved=91/91 … frozen_same_as_commit=91/91 … verdict=PASS` (no old row reads differently).
@@ -1246,6 +1246,18 @@ about twenty witnesses) have no `DictSave` global. The handle it writes to takes
   (the rest are the fenced files' and the saves that compute in SQL; G2b's open part is now B4, the owner's).
   `§MANIFEST_CHECK … order_check=PASS deps_declared=328 unreviewed=0 … verdict=PASS` (the extractor's `uses` gained the engine) ·
   `§TABLE_CONTRACT app=modeller … declared=67/67 … undeclared=0 … verdict=PASS` · `§BROKEN … lost_writer=0 … verdict=CLEAN`. +111 / −73 in 9 files.
+  **Merged and proved at the end of the chain.** Before the one push, on the branch merged with main: `§CI_LOCAL steps=29 ran=25 passed=25
+  failed=0 skipped=4 … verdict=PASS`. The PR's CI run read whole (three jobs, 0 steps failed; on the runner `§DICT_SAVE_W sites=117 …
+  moved_proved=117/117 … verdict=PASS`, `§RATCHET_GATE ratchets=9 … same=9 better=0 worse=0 … verdict=PASS`, `§CI_TIER_RESULT listed=45
+  green=45 red=0 … verdict=PASS`). Re-run on main `79351262c`: W-DICT-SAVE `117/117 … frozen_same_as_commit=117/117 … planted=19/19
+  red=12/12 verdict=PASS`. The Pages deploy ran for `79351262`; fetched back: `erp/version.json` `"sha":"79351262","pr":4296`; the live
+  `modeller/dxf2bim/ifc_extract_core.js` holds 24 `DictSave.prepare(` calls and the engine's call-time lookup, its four hand-written
+  prepares left are the ones listed to stay (`ifc_grid_axis`, `element_world_bbox`, `rel_fills_host`, the run-time table of `mergeElements`);
+  the live `modeller/viewer_db_export.js` names it as `ifc_extract_core.js?v=d4bc87ba` = the file's own hash.
+  **THE DEPLOYED PAGE** (the probe now takes a site: `dict_save_page_probe.js https://red1oon.github.io/bim-ootb`; a visitor's load, nothing
+  written): `§DICT_SAVE_PAGE_START … head=79351262 pr=4296 page_ready=Y` · `PASS P6 … "total":289,"kept":218 …
+  "prepares_through_engine":25,"tables":24` · `§DICT_SAVE_PAGE page_engine=Y rows_read_back=Y through_engine=Y chain_and_red=Y worker_engine=Y
+  worker_opens_ifc=Y worker_prepares=25 worker_tables=24 page_errors=0 judged=6 failed=0 verdict=PASS`.
 - **B3 ✅ MERGED AND LIVE (2026-12-22, twenty-third session; bim-ootb #4285, PR #4289 → main `727b424be`; branch `feat/jasad-g2b-b3` `97124c733` over main `e0d1bc237`; one
   Opus builder, stopped once by the lead for a machine-side reason and resumed in the same worktree; +230 / −148 in 28 files). CHECKED BY THE
   LEAD:** W-DICT-SAVE re-run on the branch, `§DICT_SAVE_W sites=91 files=24 tables=32 moved_proved=91/91 same_rows=91/91 binding_same=91/91
@@ -1771,7 +1783,9 @@ costs a bake. Worth building.
 6. **Not in this slice (O7b):** F12 / hover on `a.x` in the editor (the add-on's own gate reads one line of text, not a parse).
 
 ### STATUS — O (the builder appends here)
-- **O7 ✅ BUILT (2026-12-22, twenty-fourth session, by the lead; bim-ootb #4294; the same branch and PR as G2b B3b; spec above).**
+- **O7 ✅ MERGED (2026-12-22, twenty-fourth session, by the lead; bim-ootb #4294, PR #4296 → main `79351262c`, the same PR as G2b B3b; spec
+  above; the PR's CI run read whole, three jobs green; re-run on main: `§APP_SURFACE_W ALL PASS` with the committed index unchanged by
+  the run, `§BROKEN_W cases=6 … alias_reader_red=Y … verdict=PASS`). Dev-side only: nothing a page loads changed.**
   `scripts/lib/shared_object_binding.js` `aliasSites()` and rule R14 of `scripts/gen_app_surface.js`: a member reached through another
   local name of the object, EXACT only, is a site (`as` = the name as written). Real tree: `§APP_SURFACE files=4336 fields=2105
   alias_only=1854 phantom=133 untied=0 binding=parse parsed=2402 unparsed=26 alias=648 exact=20670 probable=1509 text=189 …`; against the

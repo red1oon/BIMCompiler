@@ -54,11 +54,14 @@ Every READY item of the roadmap's letters A to L is ✅ (the roadmap's TRIAGE ta
   sessions were told once). 34 stay with a reason each; 27 of them wait only for B3b. Merged and live (main `727b424be`), and proved on the
   REAL page: `scripts/code_arch/dict_save_page_probe.js <bim-ootb root>` (headless, software GL) → `§DICT_SAVE_PAGE … verdict=PASS`, red on
   the tree before B3.
-  **B3b** (bim-ootb #4293; roadmap G2b "B3b — BUILD SPEC" and STATUS): the freeze script reads every run of a prepared statement (one
+  **B3b, merged and live** (bim-ootb #4293, PR #4296 → main `79351262c`; roadmap G2b "B3b — BUILD SPEC" and STATUS): the freeze script reads every run of a prepared statement (one
   array literal, or values one by one; a statement run from several places); **26 more saves moved, the shared IFC extractor's** (117
   through the engine; ratchet `hand_written_row_saves` **95**; 15 stay, each with its reason). The extractor takes the engine at CALL
   time. End of the chain: bim-compiler `scripts/code_arch/extract_same_probe.js` (W-EXTRACT-SAME: main's extractor against the branch's
   on tracked IFC files: `same_tables=93/93 … saves_exercised=21/26 … delta_pct=0.47 … verdict=PASS`; the five it names rest on W-DICT-SAVE).
+  The page probe gained P6 and a site mode: `dict_save_page_probe.js https://red1oon.github.io/bim-ootb` → the DEPLOYED Modeller's own
+  worker opens `IFC/Duplex_ARC.ifc` with its statements prepared through the engine (`worker_opens_ifc=Y worker_prepares=25 … verdict=PASS`;
+  red on a tree before B3b: 2).
 - **NAMES AND THE COMB (roadmap letter O):** `code-facts broken` (what did my change break, as an editor lists compile errors), `code-facts unread`
   (`--reasons`, `--cut --write`), a first cut of 18 never-read fields (334 → 316), and **the VS Code button** (*Code Facts: What did my change
   break?* → the Problems list). bim-ootb #4269, #4275. W-BROKEN PASS at two levels (the lib; the registered command through the stub).
@@ -69,7 +72,7 @@ Every READY item of the roadmap's letters A to L is ✅ (the roadmap's TRIAGE ta
   baseline` 105 · `named elsewhere in this repo` 17 · a comment is no reader). **The plan to cut "members of another object" by the parse is
   WITHDRAWN:** each one read was a real read of the shared object under a local name (`a.`, `A2.`, `A()`), which the field index does not
   tie (roadmap O7).
-  **O7** (bim-ootb #4294; roadmap "O7 — MEASURED, then BUILD SPEC" and STATUS — O): **the field index ties a local name of the shared
+  **O7, merged** (bim-ootb #4294, PR #4296; roadmap "O7 — MEASURED, then BUILD SPEC" and STATUS — O): **the field index ties a local name of the shared
   object** the file itself gives it (`var a = window.APP`, `A2 = A`, `A().x`), EXACT only: rule R14, 648 sites, 0 lost, falsifier
   `APPSURF_NO_ALIAS=1`. Never-read fields 316 → **288** (29 the films read left the list), phantoms → 133, 8 fields that were in no index.
   `broken` now lists those readers. NOT tied: a parameter handed the object (`function go(a)`), a by-name-only tie under another name
