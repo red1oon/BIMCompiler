@@ -892,7 +892,8 @@ const DDO_DESC = { ddo: { composite: 'SyncOrder',
     DateOrdered: { path: 'date' }, DatePromised: { path: 'date' }, Description: { path: 'note' },
     IsInDispute: { const: 'N' }, IsInTransit: { const: 'N' }, IsApproved: { const: 'N' }, IsPrinted: { const: 'N' }, SendEMail: { const: 'N' } } },   // the window's Yes-No default (GridField.getDefault YesNo ⇒ N)
   lines: { serviceType: 'BridgeCreateDDOrderLine', table: 'DD_OrderLine', parent: 'DD_Order_ID', from: 'lines', lineNo: { col: 'Line', step: 10 },
-    fields: { AD_Org_ID: { const: C.org }, M_Product_ID: { path: 'product' }, M_Locator_ID: { path: 'from' }, M_LocatorTo_ID: { path: 'to' }, QtyEntered: { path: 'qty' }, QtyOrdered: { path: 'qty' }, IsInvoiced: { const: 'N' } } },
+    fields: { AD_Org_ID: { const: C.org }, M_Product_ID: { path: 'product' }, M_Locator_ID: { path: 'from' }, M_LocatorTo_ID: { path: 'to' }, QtyEntered: { path: 'qty' }, QtyOrdered: { path: 'qty' }, IsInvoiced: { const: 'N' },
+      DateOrdered: { path: 'date' }, DatePromised: { path: 'date' } } },   // §G6-n.3a: the window's line defaults (@DateOrdered@ / @DatePromised@ of the header)
   docAction: { serviceType: 'BridgeCompleteDDOrder', table: 'DD_Order', action: 'CO' } } };
 const ddoSpec = { keys: ['outcome', 'docstatus', 'lines', 'volume', 'weight', 'stock_delta', 'posted'], notCompared: {} };   // §G6-n: `posted` = the Posted button's state (§G6-l b)
 let ddoLink = null;
@@ -900,7 +901,7 @@ async function legacyDDO(f) {
   if (!ddoLink) { let bytes = null; ddoLink = await createLink({ cfg, persistence: { load: () => bytes, save: b => { bytes = Uint8Array.from(b); } }, descriptors: DDO_DESC }); }
   const locs = [...new Set(f.lines.flatMap(l => [l.from + ':' + l.product, l.to + ':' + l.product]))], s0 = {};
   for (const k of locs) { const [lo, p] = k.split(':'); s0[k] = await locStock(+p, +lo); }
-  const uid = ddoLink.submit('ddo', { date: (f.date || TODAY) + ' 00:00:00', note: 'M3 ' + f.id, lines: f.lines });
+  const dd = (f.date || TODAY) + ' 00:00:00', uid = ddoLink.submit('ddo', { date: dd, note: 'M3 ' + f.id, lines: f.lines.map(l => ({ ...l, date: dd })) });
   await ddoLink.drain(); const st = ddoLink.store.get(uid);
   if (st.state !== 'CONFIRMED' && /not allowed|No permission|Unknown web service/i.test(st.error || '')) throw new Error('§WS_CONFIG ' + st.error);
   if (st.state !== 'CONFIRMED') return { outcome: 'REJECTED', reason: (st.error || '').slice(0, 120) };
@@ -1169,7 +1170,7 @@ function kernelDDO(mut = 0) {
   return async f => {
     const { KS, kq } = await kx(), locs = [...new Set(f.lines.flatMap(l => [l.from + ':' + l.product, l.to + ':' + l.product]))], s0 = {};
     for (const k of locs) { const [lo, p] = k.split(':'); s0[k] = kLoc(kq, +p, +lo); }
-    const r = KS.push(DDO_DESC.ddo, { date: (f.date || TODAY) + ' 00:00:00', note: 'M3 ' + f.id, lines: f.lines.map((l, i) => ({ ...l, qty: l.qty + (i === 0 ? mut : 0) })) }, null, COMP);
+    const dd = (f.date || TODAY) + ' 00:00:00', r = KS.push(DDO_DESC.ddo, { date: dd, note: 'M3 ' + f.id, lines: f.lines.map((l, i) => ({ ...l, date: dd, qty: l.qty + (i === 0 ? mut : 0) })) }, null, COMP);
     if (!r.ok) return kRej(r);
     const h = kq('SELECT docstatus, volume, weight, posted FROM dd_order WHERE dd_order_id=?', [r.id])[0], ls = kq('SELECT m_product_id, qtyordered, qtyreserved, qtydelivered FROM dd_orderline WHERE dd_order_id=?', [r.id]);
     const sd = {}; for (const k of locs) { const [lo, p] = k.split(':'); const dlt = kLoc(kq, +p, +lo) - s0[k]; if (dlt) sd[k] = dlt; }
