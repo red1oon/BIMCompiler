@@ -1485,7 +1485,7 @@ set in a page or a module file=1) written=10 lines_removed=13` · `§BROKEN base
 read_sites=0 (app=0 tests=0) set_never_read=334->316 … verdict=CLEAN` · `§APP_SURFACE … fields=2097 … phantom=136` (unchanged).
 The 18: `city.js` 4 · `cpe_resource_panel.js` 5 · `road_standards.js` 2 · one each in `gi_still` `measure` `nlp` `sky_portal` `still_fault` `tools` `walk`.
 **Next cuts, in this order:** (a) the 25 functions nobody calls (a person reads each: some are console helpers; O5's mark first) · (b) the 127
-"named elsewhere": most are a same-named member of ANOTHER object, so the text rule is too wide; tie them by the parse · (c) the 94 a test reads:
+"named elsewhere": ~~most are a same-named member of ANOTHER object, so the text rule is too wide; tie them by the parse~~ **WITHDRAWN, measured: section O3b below** · (c) the 94 a test reads:
 the test is the reader, decide per test · (d) the 9 functions defined twice, each with its owning lane told first · (e) the 20 fenced: listed only.
 
 ### O4 ✅ — the button (the owner's "good button to push in VSC after a long holiday"; see STATUS)
@@ -1550,6 +1550,33 @@ later, with one notice to the live lanes. Guide: JASAD Developer Guide §5.6 (on
    so (`other_stamped_log=Y`) and the "names a reason" half is INCONCLUSIVE-counted, not failed.
 Witness lines wanted: `§CODEFACTS_ACTIVATE … checks_failed=0 verdict=PASS` · `§SHIP_PANEL … real_check=Y … verdict=PASS` · red, by hand, both sides
 recorded: the old `ship.js` on the same tree gives `stopped_at=audit`.
+
+### O3b — "named elsewhere", MEASURED: the plan to tie them by the parse is WITHDRAWN (2026-12-22, twenty-third session; build spec, same PR as O6)
+
+**Measured (bim-ootb main `e0d1bc237`; every mention of each of the 127 fields read with the parser, a scratch script, not kept).** The note under
+O3 said "most are a same-named member of ANOTHER object, so the text rule is too wide; tie them by the parse". The data says otherwise:
+- **54** are named only in a test's baseline (`viewer/tests/baselines/split_surface_*.json`, the recorded surface a split must keep);
+- **about 40** only by a test the field index does not tie (a witness reads `A.x` inside a page, `F.x`, `AP.x`);
+- **8** only in a comment (5 in app code: `loadCityManual`, `cityClear`, `roomTitleBandSize`, `goBackStep`, `resetToStart`);
+- **the rest (about 25)** in app code, and of the ones read here EVERY "member of another object" was a REAL read of the shared object under another
+  name: `a.dayCounterLiveStart` (`viewer/cinema_path_editor.js:2935`, a local `a`), `A2.drawnServicesApply` (`viewer/maxq_start.js:2750`),
+  `A()._lastPickCenter` (`viewer/precision_cam.js:110`). **Tying by the parse would have cut live film code.** The text rule is the guard that works.
+**What this also shows (a limit of the field index, NOT fixed here; its own item, "O7" below):** `unread` and `broken` do not see a read made through
+a local name of the shared object that the index cannot tie (`a`, `A2`, a function that returns it). So `app_fields_set_never_read` 316 counts some
+fields that ARE read, and `code-facts broken` would not list those readers if the writer went.
+
+**Built instead: the comb says the true reason, by the parse.**
+1. A naming that sits wholly inside a COMMENT of a `.js` file (the parser's own comment ranges) is not a reader: such a field goes on to the cut checks.
+2. A field whose every other naming is in a test or a test's baseline is class **`named only by a test or a test's baseline`** (it joins cut (c):
+   decide per test). `fields.js` `isProd` is the one rule for what a test file is.
+3. `named elsewhere in this repo` is left for a naming in APP code or in a page / data file: the ones a person must read.
+No cut is written in this PR. W-BROKEN gains three planted fields (a comment only, a baseline only, a local name of the shared object in app code)
+and a red: the comment-only field under the old rule is kept.
+
+**O7 (new, READY, NOT small): the field index ties a local name of the shared object.** `scripts/lib/shared_object_binding.js`: a parameter or a
+local that only ever receives the shared object (`setup(A)` → `function setup(a)`, `var A2 = A`, a zero-argument function that returns it). Measure
+first: how many of the 316 never-read fields gain a reader, and how many `broken` rows appear for a planted lost writer in the film files. The
+fenced files are READ by the index, never edited.
 
 ### STATUS — O (the builder appends here)
 - **O5 + O1b ✅ MERGED (2026-12-22, twenty-second session, by the lead; bim-ootb #4279, PR #4282 → main `698ff4ac0`; +66 / −13 in 7 files, all

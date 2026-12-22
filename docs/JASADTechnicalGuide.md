@@ -311,7 +311,8 @@ directly, so they need no built dictionary.*
 | `set in a page or a module file` | a write is not in a `.js` file |
 | `fenced` · `skipped (--skip)` | the file is on the fences list, or you left it out |
 | `a write the index does not tie exactly` | the write is not proved to be on the shared object |
-| `named elsewhere in this repo` · `named in another repo` | the name stands somewhere else as `.name` or as a quoted word (`.md` and `.gen.json` files are not searched) |
+| `named elsewhere in this repo` · `named in another repo` | the name stands somewhere else, in app code or in a page or data file, as `.name` or as a quoted word (`.md` and `.gen.json` files are not searched). A naming wholly inside a comment of a `.js` file does not count. In app code it is often a real read under a local name of the shared object that the field index does not tie (`a.`, `A2.`): read the line before deciding |
+| `named only by a test or a test's baseline` | besides its writes, every naming is in a test file or a test's recorded baseline: the test is the only reader, decide per test |
 | `the write is inside a larger expression` · `the write is the whole body of an if or a loop` | taking it out would change something else |
 | `a function nobody calls` · `the value comes from a call` | the value is more than a plain one: a person decides |
 | `CUT` | none of the above |
