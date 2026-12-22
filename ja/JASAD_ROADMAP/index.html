@@ -1804,6 +1804,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1920,6 +1924,62 @@
     
   
     JASAD course: student exercise guide (practice, with pictures; a PDF to print)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../JASADDeveloperGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JASAD Developer Guide (use the tools day to day)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../JASADTechnicalGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JASAD Technical Guide (how it works inside, and how to extend it)
   
 
     
@@ -3568,11 +3628,32 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>"May the bump gate run the witnesses of files that read what a changed file writes, within the 10-minute budget?"</td>
 </tr>
 <tr>
-<td>⛔ G2</td>
-<td>A declaration GENERATES the access code that runs</td>
+<td>G2a</td>
+<td>The dictionary save: ONE generic save function (<code>common/dict_save.js</code>), pilot on <code>saved_sections</code></td>
 <td>3 Write</td>
+<td>✅ bim-ootb #4262, live (owner's "Yes" 2026-12-22; W-DICT-SAVE PASS)</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>⛔ G2</td>
+<td>Widen the dictionary save beyond the pilot table</td>
+<td>3 Write</td>
+<td>OWNER, after G2a's RESULT</td>
+<td>"The pilot gave identical rows on one table. Move the Viewer's other single-writer tables to it?"</td>
+</tr>
+<tr>
+<td>M1 M2</td>
+<td>The JASAD SDK: <code>devtools/sdk/pack.js</code> + <code>sdk.json</code>, run outside the repo and against a fresh clone</td>
+<td>5 Community</td>
+<td>PLANNED (owner 2026-12-22), READY after G2a</td>
+<td>G2a</td>
+</tr>
+<tr>
+<td>⛔ M3</td>
+<td>The SDK attached to every release</td>
+<td>5 Community</td>
 <td>OWNER</td>
-<td>"May a row in the dictionary generate code a user's browser runs (today it only checks)?"</td>
+<td>"Attach <code>jasad-sdk-&lt;version&gt;.zip</code> to every bim-ootb release, next to the add-on file?"</td>
 </tr>
 <tr>
 <td>⛔ G3</td>
@@ -3615,7 +3696,7 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
   <code>devtools/vscode/code-facts/tests/witness_codefacts_{isolation,lens,appdef,core_pure}.js</code>, <code>node scripts/gen_app_surface.js</code> when
   a viewer / modeller / erp line moved, plus every witness the item names. <code>code-facts q</code> prints 50 rows unless <code>--limit</code>.</li>
 <li>Workers on Sonnet or Opus as launched; no paid model calls; one heavy job at a time under <code>nice -n 19 ionice -c3</code>.</li>
-<li>Add the guide line: each item names its Developer Guide (§4.4 / §4.5) sentence; publish docs only with
+<li>Add the guide line: each item names its sentence in the JASAD Developer Guide (<code>docs/JASADDeveloperGuide.md</code>: §2 the cockpit table, §3 Code Facts, §4 the dictionary, §5 check and write; split out of the Developer Guide §4.1 / §4.4 / §4.5 on 2026-12-22) or, for a table, a coded value, a ratchet or a limit, the JASAD Technical Guide (<code>docs/JASADTechnicalGuide.md</code>); publish docs only with
   <code>scripts/safe_gh_deploy.sh</code> (it aborts on <code>glassbowl_data.db</code>, live but untracked: copy the live file's bytes into <code>docs/</code> for
   the run, <code>git show origin/gh-pages:glassbowl_data.db &gt; docs/glassbowl_data.db</code>, and remove it after).</li>
 </ul>
@@ -3636,7 +3717,7 @@ reads it for one app as a report; nothing can JOIN it. Measured: 1,589 files nam
 W1 every <code>PROVES</code> row's <code>File</code> exists and stands in that witness's header (plain text read) · W2 for the modeller, the rows equal
 <code>gen_proof_map.js</code>'s (the independent run) · W3 planted tree: a witness with <code>// PROVES: a.js R1, b.js</code> → two rows with rules; a
 <code>PROVES:</code> in the BODY → no row (<strong>red</strong>) · W4 a path that does not exist is counted <code>bad_path</code>, not a row. INCONCLUSIVE with 0 witnesses.
-<strong>Guide line (§4.4 table):</strong> <code>CF_Witness</code> / <code>CF_WitnessProof</code> | a witness / a file it proves | <code>WitnessFile</code>, <code>File</code>, <code>Rules</code>, <code>Strength</code>.
+<strong>Guide line (JASAD Technical Guide §2 table):</strong> <code>CF_Witness</code> / <code>CF_WitnessProof</code> | a witness / a file it proves | <code>WitnessFile</code>, <code>File</code>, <code>Rules</code>, <code>Strength</code>.
 <strong>Done when:</strong> the three dictionary witnesses of PART G still pass, W-CODE-DICT-WITNESS passes, <code>q @proofs-of viewer/grid_drag.js</code> answers.</p>
 <h2 id="a2-code-facts-impact-file-function-the-where-used-chain-ready-needs-a1">A2 — <code>code-facts impact &lt;file&gt; &lt;function&gt;</code>: the where-used chain   (READY; needs A1)<a class="headerlink" href="#a2-code-facts-impact-file-function-the-where-used-chain-ready-needs-a1" title="Permanent link">&para;</a></h2>
 <p><strong>Issue (owner 2026-12-19):</strong> <em>"VSC must has its own dependency or impact of a code but are there better tooling or we can have
@@ -3706,7 +3787,7 @@ of the dictionary found again by hand SQL · I2 nothing dropped: the distinct le
 <code>b.js g()</code> reads <code>zz_t</code>, <code>c.js h()</code> reads <code>zz_other</code>, a witness <code>PROVES: b.js</code> → impact(a.js, f) holds <code>g</code> and that witness and
 NOT <code>h</code> (<strong>red</strong>: a version that follows every table of the file, not of the function, lists <code>h</code>) · I4 the add-on command
 posts the same rows as the terminal (through the shared vscode stub).
-<strong>Guide lines:</strong> §4.5 table: "what must I re-check if I change this function | terminal / VS Code | <code>code-facts impact &lt;file&gt; &lt;function&gt;</code>".
+<strong>Guide lines:</strong> JASAD Developer Guide §2 table: "what must I re-check if I change this function | terminal / VS Code | <code>code-facts impact &lt;file&gt; &lt;function&gt;</code>".
 <strong>Limits to print in the help:</strong> it follows what the text proves; a function passed as a value, an event handler, a table name built
 at run time have no row (the same limit as <code>@callers</code>).</p>
 <h2 id="a3-impact-changed-the-witnesses-a-change-should-run-as-a-list-ready-needs-a2">A3 — <code>impact --changed</code>: the witnesses a change should run, as a list   (READY; needs A2)<a class="headerlink" href="#a3-impact-changed-the-witnesses-a-change-should-run-as-a-list-ready-needs-a2" title="Permanent link">&para;</a></h2>
@@ -3800,7 +3881,7 @@ run-time-built statement → that ratchet WORSE, exit 1, the WHERE rows name the
 → caught, named · R3 <code>--accept</code> without <code>--why</code> refuses; with it the gate passes and the line holds the reason · R4 an unchanged tree
 = SAME, exit 0 · <strong>red:</strong> a gate that compares totals but skips the handle count lets R2 through · INCONCLUSIVE when no gated ratchet
 could be measured. Then the fast checks.
-<strong>Guide:</strong> Developer Guide §4.5 table: "did my change make the code harder to read for the tools | terminal | <code>code-facts ratchet --gate</code>";
+<strong>Guide:</strong> JASAD Developer Guide §2 table: "did my change make the code harder to read for the tools | terminal | <code>code-facts ratchet --gate</code>";
 §9 (breakers) one line.</p>
 <h2 id="d1-the-dictionary-windows-read-only-plain-titles-tabs-for-steps-calls-and-fields-ready">D1 — The dictionary windows: read-only, plain titles, tabs for steps, calls and fields   (READY)<a class="headerlink" href="#d1-the-dictionary-windows-read-only-plain-titles-tabs-for-steps-calls-and-fields-ready" title="Permanent link">&para;</a></h2>
 <p><strong>State.</strong> <code>code-facts dict --bundle</code> stages two windows through Ninja (<code>CF Table</code>, <code>CF Module</code>); a row can be typed over (it changes
@@ -3829,7 +3910,7 @@ staged windows open, each tab lists its rows with the parent id on every row, sw
 <code>readonly=</code> every field of every tab refuses an edit and no New / Delete is offered (<strong>red:</strong> one tab staged <code>IsReadOnly = N</code> is
 caught); the row counts per tab equal hand SQL on the dictionary. Headless browser allowed for this item, one run at a time,
 never beside a bake.
-<strong>Guide:</strong> §4.4 "the windows" paragraph and cheat sheet step 39 (new names).</p>
+<strong>Guide:</strong> JASAD Developer Guide §4.3 "the windows" paragraph and cheat sheet step 39 (new names).</p>
 <h2 id="d2-scriptsdevjs-builds-the-dictionary-ready-needs-b1">D2 — <code>scripts/dev.js</code> builds the dictionary   (READY; needs B1)<a class="headerlink" href="#d2-scriptsdevjs-builds-the-dictionary-ready-needs-b1" title="Permanent link">&para;</a></h2>
 <p><strong>Build.</strong> A step D2b after the hover indexes: build the dictionary when the file is missing or stale against <code>HEAD</code>
 (<code>lib/code_dict.js</code> already knows "stale"); <code>§DEV_DICT built|skipped=present|skipped=fresh ms=</code>; <code>--dry-run</code> changes nothing.
@@ -3884,7 +3965,7 @@ in a temp copy of a small tree: <code>new writer --write</code> → the writers 
 line is removed (<strong>red</strong>: the generated writer really is a writer) · <code>new field --write</code> → <code>gen_app_surface</code> lists the field with
 that file as its write site · <code>new field</code> on an existing name refuses and names the owner · a dry run changes no byte (hash of
 the tree) · a second <code>--write</code> never overwrites.
-<strong>Guide:</strong> a short §4.6 "Starting something new" in the Developer Guide; a tutorial episode after the owner has seen it.</p>
+<strong>Guide:</strong> JASAD Developer Guide §5.3 "Start something new from a row"; a tutorial episode after the owner has seen it.</p>
 <h2 id="f1-the-cheat-sheet-as-a-guide-page-in-the-repo-ready">F1 — The cheat sheet as a guide page in the repo   (READY)<a class="headerlink" href="#f1-the-cheat-sheet-as-a-guide-page-in-the-repo-ready" title="Permanent link">&para;</a></h2>
 <p><strong>Source.</strong> <code>~/VSCcheatsheet.txt</code> (the owner's hands-on sheet, outside both repos; refreshed 2026-12-20, steps 1-43).
 <strong>Build.</strong> <code>docs/JASADQuickStart.md</code> in bim-compiler, in the nav under the Developer Guide: the same steps, DO / EXPECT / IF NOT,
@@ -4001,7 +4082,7 @@ function; no seed = the day's date as the seed, so one drill a day. Nothing is w
 for 50 seeds the picked function obeys the rule (hand SQL) · <code>--answer</code>'s rows equal <code>@touches</code> / <code>@callers</code> asked directly ·
 the same seed twice gives the same function · <strong>red:</strong> a pick rule that ignores "at least one write" is caught · INCONCLUSIVE with an
 empty dictionary. Then the four fast checks and W-CODEFACTS-CLI (the help now lists one more verb: update its expected count).
-<strong>Guide:</strong> Developer Guide §4.5 table: "give me something to practise on | terminal | <code>code-facts drill</code>, then <code>--answer</code>"; the course
+<strong>Guide:</strong> JASAD Developer Guide §2 table: "give me something to practise on | terminal | <code>code-facts drill</code>, then <code>--answer</code>"; the course
 page's daily drill block names the verb (a one-row edit of <code>exercises.json</code>, regenerate).</p>
 <h3 id="h5-lesson-4-start-something-new-waits-on-e1-code-facts-new-not-ready">H5 — Lesson 4 "Start something new"   (WAITS on E1 <code>code-facts new</code>; not READY)<a class="headerlink" href="#h5-lesson-4-start-something-new-waits-on-e1-code-facts-new-not-ready" title="Permanent link">&para;</a></h3>
 <p>When E1 is on bim-ootb main: 4 to 6 rows (<code>new writer</code>, <code>new field</code>, <code>new witness</code>, <code>new question</code>; a dry run, then <code>--write</code>, then the
@@ -4154,7 +4235,7 @@ stale_said= addon_same= planted= red= verdict=</code>: population = 40 real curs
 <code>CF_TableAccess</code> lines, 10 field places, 10 tag places, 10 global places): the offered set equals a hand-SQL list written apart ·
 planted file: a cursor in a comment and in a plain string offer nothing (<strong>red:</strong> a line-regex version offers there) · the add-on
 provider (through the shared vscode stub) returns the same labels as the verb · INCONCLUSIVE with an empty dictionary.
-<strong>Guide:</strong> §4.1 list of what the add-on does; cheat sheet / Quick Start: one step "type FROM and pick a table".</p>
+<strong>Guide:</strong> JASAD Developer Guide §3.2 list of what the add-on does; cheat sheet / Quick Start: one step "type FROM and pick a table".</p>
 <h3 id="i2-warnings-as-you-type-the-rules-ci-will-apply-before-you-push-ready-b2-is-merged">I2 — Warnings as you type: the rules CI will apply, before you push   (READY; B2 is merged)<a class="headerlink" href="#i2-warnings-as-you-type-the-rules-ci-will-apply-before-you-push-ready-b2-is-merged" title="Permanent link">&para;</a></h3>
 <p><strong>Build.</strong> <code>devtools/code-facts/advise.js</code> <code>advise({ file, text, dict, questions })</code> → rows <code>Line | Col | Rule | Severity | Message | Fix</code>;
 the verb <code>code-facts advise &lt;file&gt;</code>; in the add-on ONE diagnostic collection <code>code-facts-advise</code> refreshed on save (not on every key).
@@ -4173,7 +4254,7 @@ Warning rule = 0 over every file · V2 the Information / Hint rules counted over
 fires on more than 3 % of files is too loud: lower it to off-by-default and say so) · V3 planted file per rule → caught at the right
 line · V4 the <code>undeclared-writer</code> quick fix makes the contract pass · <strong>red:</strong> a writer rule that ignores <code>questions.json</code> flags every
 writer · INCONCLUSIVE with no dictionary.
-<strong>Guide:</strong> §4.1; §5 (change flow) one line: "the editor shows what CI will say".</p>
+<strong>Guide:</strong> JASAD Developer Guide §5.1; Developer Guide §5 (change flow) one line: "the editor shows what CI will say".</p>
 <h3 id="i3-insert-the-house-pattern-a-read-or-a-write-of-a-table-copied-from-how-this-app-already-does-it-ready">I3 — Insert the house pattern: a read or a write of a table, copied from how this app already does it   (READY)<a class="headerlink" href="#i3-insert-the-house-pattern-a-read-or-a-write-of-a-table-copied-from-how-this-app-already-does-it-ready" title="Permanent link">&para;</a></h3>
 <p><strong>Why.</strong> The fastest way to keep new code in the shape the dictionary reads is to hand the developer that shape.
 <strong>Build.</strong> <code>devtools/code-facts/pattern.js</code> <code>pattern({ app, file, table, mode, dict })</code> → rows <code>Rank | Uses | Handle | SqlText | ExampleFile | ExampleLine</code>:
@@ -4189,7 +4270,7 @@ no_example_said= planted= red= verdict=</code>: for the 20 most-written tables t
 put into a scratch file and run through <code>gen_code_dict</code>, yields the SAME table, mode and <code>Certainty=EXACT</code> (the pattern is one the
 dictionary reads: the point of the item) · a table with no writer says so · <strong>red:</strong> a version that offers the most recent statement
 instead of the most used fails <code>rank_same</code>.
-<strong>Guide:</strong> §4.4 one paragraph "copy how the app already does it"; a course exercise (the course builder adds a row to lesson 4).</p>
+<strong>Guide:</strong> JASAD Developer Guide §5.2 one paragraph "copy how the app already does it"; a course exercise (the course builder adds a row to lesson 4).</p>
 <h3 id="for-the-owner-not-built-here-the-rule-for-ai-sessions">For the owner, not built here: the rule for AI sessions<a class="headerlink" href="#for-the-owner-not-built-here-the-rule-for-ai-sessions" title="Permanent link">&para;</a></h3>
 <p>The three lines proposed for <code>~/bim-compiler/CLAUDE.md</code> (use <code>context</code> / <code>impact</code> before a change, start code with <code>new</code>, no new shape
 without its dictionary rule) are the owner's to approve; the session lead holds the draft.</p>
@@ -4480,12 +4561,173 @@ not a table or a column, so no saved question reaches it.</p>
   <strong>Decided (the spec left these open):</strong> (1) a JS filter row is always <code>PARTIAL</code>; only SQL and <code>IFCPROPERTYSET</code> literals are <code>EXACT</code>. (2) A DROP for a name no file mentions is derived at ask time from a <em>closed</em> filter (a <code>KEEP</code> row with <code>Gate = 1</code>: <code>skip = … &amp;&amp; name !== 'A' &amp;&amp; name !== 'B'</code>, or a keep-list such as <code>_psOnly</code>) at the line of that statement; a name the code never spells gets <code>DROP</code> from every closed pset filter, and <code>NOT FOUND</code> only when the tree holds no such filter. (3) A list of names that is the branch of a <code>?:</code> whose test names a set is the property list OF that set (<code>Of</code>), so <code>q @pset-flow BodySource</code> says KEEP and READ with the set it belongs to. (4) The sense of a comparison is read from the name of the variable it is assigned to (<code>skip</code>, <code>drop</code> … / <code>only</code>, <code>keep</code> …), from an <code>if</code> whose body is <code>continue</code> / <code>return</code> / <code>break</code>, and never from the test of a <code>?:</code> (that is <code>TEST</code>). A bare <code>ps</code> is not a pset-like name.
   <strong>Limit, stated:</strong> a helper call such as <code>pset(db, guid, 'RvtElementRecordGeometry', 'BodySource')</code> (<code>modeller/rvt_delta.js:46</code>, before and after) is not one of the spec's forms, so <code>UNREAD</code> means "no SQL or filter reads it", and the output says so. Names built at run time are not followed. <strong>Found, not mine:</strong> <code>gen_code_dict.js</code> writeDb fails (<code>no such column: TableName</code>) on a tree whose apps hold no SQL statement at all (an empty <code>CF_TableAccess</code> has no column list in <code>EMPTY_COLS</code>); the witness's planted tree holds one statement for that reason.</li>
 </ul>
+<h2 id="g2a-the-dictionary-save-one-generic-save-function-pilot-on-one-table-owners-go-2026-12-22-bim-ootb-4261">G2a — THE DICTIONARY SAVE: one generic save function, pilot on one table   (owner's go 2026-12-22; bim-ootb #4261)<a class="headerlink" href="#g2a-the-dictionary-save-one-generic-save-function-pilot-on-one-table-owners-go-2026-12-22-bim-ootb-4261" title="Permanent link">&para;</a></h2>
+<p><strong>Owner, 2026-12-22:</strong> asked <em>"May I spec and build the G2 pilot: one generic save function in the Viewer, driven by the declaration row,
+proven on one single-writer table with identical saved rows?"</em> he answered <strong><em>"Yes"</em></strong>. That answers ⛔ G2 for the PILOT only; widening
+it to more tables is his next decision, taken on this section's RESULT.</p>
+<p><strong>Now / Ours.</strong> Now: a save is a hand-written SQL string in a JS file; the dictionary reads it afterwards. Ours: the call names the table
+and gives a row; ONE builder makes the SQL; the dictionary reads the call through the SAME builder. Measured on bim-ootb main <code>008c4c315</code>
+(a private dictionary of the three apps, tests left out): hand-written save statements viewer <strong>225</strong> over 47 tables in 36 files ·
+modeller <strong>100</strong> over 48 tables in 21 files · erp <strong>678</strong> over 71 tables in 59 files; reads 4,195 (free-form, NOT in scope). The ERP
+already has one generic save path (<code>erp/ws_kernel.js</code> <code>applier</code>, :146-152); the Viewer and the Modeller have none. 27 of the Viewer's 47
+written tables have exactly one writer file.</p>
+<h3 id="decided-session-under-the-owners-standing-line-do-not-re-open_1">Decided (session, under the owner's standing line; do not re-open)<a class="headerlink" href="#decided-session-under-the-owners-standing-line-do-not-re-open_1" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>ONE engine file, <code>common/dict_save.js</code></strong>: pure, dual-mode (browser global <code>DictSave</code>, node <code>module.exports</code>), no DOM, no state, no
+   fetch. Verbs: <code>insert(db, table, row)</code> · <code>replace(db, table, row)</code> (INSERT OR REPLACE) · <code>remove(db, table, where)</code> (equality on every
+   key of <code>where</code>; at least one key, else a named error) · <code>clear(db, table)</code> (every row: its own verb, so an empty <code>where</code> can never
+   empty a table). <code>sqlOf(verb, table, cols)</code> returns the SQL text: the ONE builder. <code>VERBS</code> is the exported list. No UPDATE verb until
+   a table needs one (nothing is added untested).</li>
+<li><strong>Names.</strong> A table or column name must match <code>^[A-Za-z_][A-Za-z0-9_]*$</code>, else a named error BEFORE any SQL runs; names are written
+   unquoted (a double-quoted unknown name can silently become a string in SQLite; unquoted, SQLite itself says "no such column").
+   Values are always bound (<code>?</code>). Column order = the row's own key order.</li>
+<li><strong>How the dictionary reads it.</strong> <code>scripts/gen_code_dict.js</code> <code>scanFile</code>: a call <code>DictSave.&lt;verb&gt;(…, '&lt;literal table&gt;', {literal keys})</code>
+   becomes a statement unit whose text is <code>sqlOf(…)</code> (the extractor <code>require</code>s the engine: no second builder, no second verb list); from
+   there the existing path judges it (tokenizer + SQLite's EXPLAIN on the reference schema) → <code>EXACT</code>, or <code>UNKNOWN no_column</code> for a
+   wrong column name: the typo is caught at dictionary build, before the push. A row that is not an object literal keeps the table and
+   the writer (columns at run time); a table that is not a literal is <code>DYNAMIC</code>, as any run-time table name.</li>
+<li><strong>The declaration.</strong> <code>&lt;app&gt;/questions.json</code> is unchanged and keeps its meaning: the line says WHO may save the table; CI's writers
+   contract judges it as today, because the dictionary still names the calling file as the writer. <strong>Honest wording:</strong> the row decides
+   who; the SQL comes from the engine + the names in the call; SQLite's schema judges the names. Nothing new is fetched at run time (a
+   run-time read of <code>questions.json</code> would cost a boot fetch or make a synchronous save asynchronous: measured against the boot-weight
+   ratchet, not taken).</li>
+<li><strong>The pilot table = <code>saved_sections</code></strong>, writer <code>viewer/grid_overlay.js</code> (not a fenced film / camera / 4D file): six save statements,
+   four shapes (main <code>008c4c315</code> lines 797 clear · 801 replace of 7 columns · 848 insert of 6 · 874 remove by id · 1178 and 1195 insert
+   of 5). The table's <code>CREATE</code> / <code>ALTER</code>, every read and <code>last_insert_rowid()</code> stay as they are.</li>
+<li><strong>Loading.</strong> <code>common/dict_save.js</code> is a boot module of the Viewer (its first caller is a boot module): one <code>viewer/modules.json</code>
+   row; pages and <code>sw.js</code> written by <code>gen_manifest.js</code>; the file's bytes and the boot-weight line are stated in RESULT.</li>
+<li><strong>Relation to the ERP.</strong> <code>erp/ws_kernel.js</code> <code>applier</code> stays the ERP's save (it carries ids, stamps and the journal). The two are not
+   merged in the pilot; whether Viewer saves should become journal ops is a later question, noted here so that nobody builds a third.</li>
+</ol>
+<h3 id="witness-w-dict-save-commontestswitness_dict_savejs-node-sqljs-no-browser">Witness W-DICT-SAVE (<code>common/tests/witness_dict_save.js</code>; node + sql.js; no browser)<a class="headerlink" href="#witness-w-dict-save-commontestswitness_dict_savejs-node-sqljs-no-browser" title="Permanent link">&para;</a></h3>
+<p><code>§DICT_SAVE_W verbs= shapes= same_rows= sites= site_binding_same= hand_writes_left= dict_exact= writer_kept= contract= planted= red= verdict=</code>
+- <strong>A, the engine against the old SQL (the independent side = the six old statements copied as text into the witness):</strong> per shape, two
+  fresh databases with the table's real schema (its <code>CREATE</code> + <code>ALTER</code> read from the BEFORE file), the old statement on one and the
+  <code>DictSave</code> call on the other with the same values, in a sequence that exercises replace-over-existing and remove; the full dumps are
+  equal (<code>same_rows=6/6</code>).
+- <strong>B, the real file before and after (parse, no run: the file needs a page):</strong> BEFORE = <code>git show origin/main:viewer/grid_overlay.js</code>,
+  AFTER = the tree. For each of the six sites, in order: the column → value-expression pairing of the old statement (column list × the
+  argument array, by position) equals the pairing of the new call (key → value expression), compared as source text
+  (<code>site_binding_same=6/6</code>); AFTER holds no SQL literal that writes the table (<code>hand_writes_left=0</code>).
+- <strong>C, the dictionary:</strong> built from the tree → six rows <code>viewer/grid_overlay.js</code> × <code>saved_sections</code>, mode W, <code>EXACT</code>; the table's writer
+  list is unchanged; <code>witness_table_contract.js --app viewer</code> PASS.
+- <strong>Planted:</strong> a scratch file with a <code>DictSave.insert</code> of a column the table does not have → the dictionary says <code>UNKNOWN no_column</code>;
+  a scratch file writing the table through <code>DictSave</code> without a declaration line → the contract says <code>undeclared=1</code>.
+- <strong>Red:</strong> an engine that drops the last column fails A · a swapped pair of values at one site fails B · the extractor without the
+  call rule fails C (the writer is lost). <strong>INCONCLUSIVE</strong> when no shape or no site was judged.
+- Then the lane's gate before the ONE push: <code>gen_manifest.js --check</code>, the four <code>witness_codefacts_*</code>, <code>gen_app_surface.js</code>,
+  <code>code-facts check --ci</code>, the three dictionary witnesses, <code>witness_table_contract.js</code> ×3, <code>code-facts ratchet</code>.</p>
+<p><strong>Deletion budget.</strong> The PR states lines + / − ; the six hand statements go.
+<strong>Guide:</strong> JASAD Developer Guide §6 "Saving through the dictionary" (Now / Ours, the four verbs, what the dictionary shows) and JASAD Technical Guide §8 (the engine).</p>
+<h3 id="status-g2a-the-builder-appends-here">STATUS — G2a (the builder appends here)<a class="headerlink" href="#status-g2a-the-builder-appends-here" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>G2a ✅ MERGED AND LIVE (2026-12-22; bim-ootb PR #4262 → main <code>355986291</code>).</strong> The whole branch run read: <code>fast-checks</code> 32 steps, <code>live-json-editor</code>,
+  <code>e2e-tests</code>: 0 failed, 0 skipped; in its log <code>§RATCHET_GATE … worse=0 … verdict=PASS</code>, <code>§TABLE_CONTRACT_CI apps=3 verdict=PASS</code>,
+  <code>§BOOT_WEIGHT_VERDICT PASS within 1% of baseline 4293506</code> (eager 4,302,155: + 8,649 bytes). Re-run on main: the same <code>§DICT_SAVE_W … verdict=PASS</code>
+  line as below. Fetched back from the live site after the deploy: <code>viewer/grid_overlay.js</code> holds 6 <code>DictSave</code> calls (1 clear, 1 replace, 3 insert,
+  1 remove) and 0 hand-written saves of the table; <code>viewer.html</code> tags <code>../common/dict_save.js?v=f43b80dc</code>; <code>sw.js</code> (<code>CACHE_VERSION v98a2acbb</code>) lists
+  it; <code>§DICT_SAVE_LIVE sqlOf_same=4/4 verbs=insert,replace,remove,clear bytes_live=1569</code> (the served, minified engine gives the source's SQL text).</li>
+<li><strong>G2a BUILT, PR OPEN (2026-12-22; bim-ootb #4261, PR #4262, branch <code>feat/jasad-g2-dict-save</code> <code>c85ad2c4b</code>, over main <code>008c4c315</code>).</strong>
+  <code>§DICT_SAVE_W verbs=4 shapes=5 sites=6 steps=10 same_rows=6/6 site_binding_same=6/6 text_same=6/6 frozen_same_as_before=6/6 hand_writes_left=0 dict_exact=6/6 writer_kept=Y contract=PASS(undeclared=0) page_loads_engine=Y engine_bytes=3721 planted=4/4 red=4/4 verdict=PASS</code>
+  Local gate: <code>code-facts check --ci</code> <code>§CI_LOCAL steps=28 ran=24 passed=23 failed=1</code> on the first run, the one fail = the ratchet below; after the accept
+  <code>§RATCHET_GATE ratchets=8 measured=8 … same=7 better=1 worse=0 … verdict=PASS</code>. <code>§TABLE_CONTRACT_ALL apps=3/3 … verdict=PASS</code>; the three dictionary
+  witnesses PASS; <code>§MANIFEST_CHECK … identical=72/72 … verdict=PASS</code>; the four <code>witness_codefacts_*</code> PASS; eslint clean. The dictionary's totals are
+  unchanged (4,662 statements, exact 3,756): six hand statements out, six engine statements in.
+  <strong>Lines:</strong> +276 / −30 in all; <code>viewer/grid_overlay.js</code> +14 / −21.
+  <strong>Against the spec.</strong> (1) Witness B's BEFORE side is the six old statements and their argument expressions kept AS TEXT in the witness, checked
+  against <code>git show 008c4c315:viewer/grid_overlay.js</code> when that commit is in the clone (<code>frozen_same_as_before=6/6</code>): a <code>git show origin/main:</code> side
+  would judge nothing the day after the merge. (2) A third measure, <code>text_same=6/6</code>: the engine's SQL text equals the old text but for one space
+  after <code>VALUES</code>. (3) Four planted cases, not two (a row and a table known only at run time are kept, not guessed: <code>UNKNOWN syntax</code> with the table
+  named, and <code>DYNAMIC</code>). (4) The red for C is "the six save rows read 0", not "the contract says stale" (next line).
+  <strong>Found.</strong> The writers contract counts a table's <code>CREATE</code> as a write (<code>writersOf</code>: mode W or DDL), so by itself it does NOT notice a file's saves
+  going missing while its <code>CREATE</code> stays; the witness's <code>dict_exact</code> does. <code>common/</code> is outside the dictionary's three apps (an existing limit): the
+  engine's own three text builders are not rows, the calls are.
+  <strong>Ratchet.</strong> <code>code_dict_handles</code> 240 → 244, accepted through <code>code-facts ratchet --accept</code> with its reason in <code>ratchets.json</code>: the four verbs are
+  four handle names by design; a table moved later adds no further name.
+  <strong>Not a CI step.</strong> The witness runs in 19 s (over the fast tier's 10 s); it carries a <code>PROVES:</code> line for the three files, so the bump touch gate
+  runs it when one of them changes. CI's own steps 20 (writers contract) and 21 (ratchet gate) guard the tree.
+  <strong>Found, not mine.</strong> <code>types/globals.gen.d.ts</code> is stale on main (<code>--check stale=1</code>; a regeneration adds 40 globals) · <code>tests/test_grid_modules.js</code>
+  reads paths that no longer exist (every T1 fails on main) · <code>code-facts ratchet</code> on main: <code>sustain_longest_own_file_lines</code> 4921 → 4938 WORSE (not
+  in the gate's eight) · the SHARED dictionary <code>~/.cache/bim_code_facts/code_facts.db</code> was last built from a worktree of another lane and holds
+  the Viewer only (the B1 trap again: a <code>dict</code> run there without <code>CODE_FACTS_DICT</code>).
+  <strong>Next (owner):</strong> ⛔ G2, widen or not. Candidates measured: 27 Viewer tables with one writer file; the UPDATE verb is the first thing a wider
+  move needs (57 Viewer UPDATE statements; the pilot table has none).</li>
+</ul>
+<hr />
+<h2 id="m-the-jasad-sdk-one-download-for-a-developer-owner-2026-12-22-also-plan-for-a-jasad-sdk-that-developers-can-download-update-developerguide-a-plan-nothing-built">M — THE JASAD SDK: one download for a developer   (owner 2026-12-22: <em>"Also plan for a JASAD SDK that developers can download. Update DeveloperGuide."</em>; a PLAN, nothing built)<a class="headerlink" href="#m-the-jasad-sdk-one-download-for-a-developer-owner-2026-12-22-also-plan-for-a-jasad-sdk-that-developers-can-download-update-developerguide-a-plan-nothing-built" title="Permanent link">&para;</a></h2>
+<p><strong>What it is, in one line.</strong> One file a developer downloads to read, check and extend our apps the JASAD way, without first learning
+where each tool lives in the repository.</p>
+<p><strong>Who it is for (decided by the session, say so if wrong).</strong> First: a developer who works on, or builds an add-on module for, the Viewer /
+Modeller / ERP. NOT yet: someone who wants JASAD on a different JavaScript codebase (M5 says what that would take).</p>
+<p><strong>What exists today, measured 2026-12-22 on bim-ootb main <code>008c4c315</code>:</strong>
+| Piece | Where | Size | State |
+|---|---|---|---|
+| The VS Code add-on | <code>devtools/vscode/code-facts/</code> → <code>code-facts-0.1.0.vsix</code> | 82,926 bytes | already attached to release <code>v1.99.4</code> (G3) |
+| The terminal command | <code>devtools/code-facts/code-facts.js</code> | loads 34 of our files, 0.33 MB (traced over ten verbs) | in the repo only |
+| Its libraries | <code>espree</code>, <code>acorn</code>, <code>acorn-jsx</code>, <code>eslint-visitor-keys</code>, <code>sql.js</code> | small, MIT / BSD | from the repo's <code>node_modules</code> |
+| Starter data | <code>devtools/code-facts/starter/</code> | 244 KB | in the repo (F2) |
+| The Code Dictionary, built | <code>code_facts.db</code>, three apps | 59.8 MB, 14.2 MB gzipped (steps + calls are 50 MB of it) | built per machine, about 30 s |
+| The witness kit | <code>witness_kit/</code> (<code>contract.js</code>, <code>paths.js</code>, <code>results.js</code>) | small | in the repo |
+| The course book | <code>/JASADCourse/</code> + PDF | 3.5 MB, 70 pages | live |
+| The dictionary save | <code>common/dict_save.js</code> | G2a | being built |
+The tool names the three apps in five places (<code>new.js:15</code>, <code>pattern.js:45</code>, <code>gen_code_dict.js:539</code>, <code>sustain.js:29</code>, the help text) and
+finds its libraries through <code>witness_kit/paths.js</code> <code>nodeModule()</code> (the repo's, then the home checkout's).</p>
+<h3 id="m1-devtoolssdkpackjs-devtoolssdksdkjson-the-pack-from-rows-ready-after-g2a-merges-dev-side-only">M1 — <code>devtools/sdk/pack.js</code> + <code>devtools/sdk/sdk.json</code>: the pack, from rows   (READY after G2a merges; dev-side only)<a class="headerlink" href="#m1-devtoolssdkpackjs-devtoolssdksdkjson-the-pack-from-rows-ready-after-g2a-merges-dev-side-only" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>sdk.json</code> is the ONE list of what goes in (table-first): rows <code>{ "from": "&lt;repo path or glob&gt;", "to": "&lt;path in the SDK&gt;", "why": "…" }</code>.
+  The command's own files are NOT listed by hand: <code>pack.js</code> takes them from a run-time trace of the verbs (the 34 files above came from
+  such a trace; a static <code>require</code> scan finds only 1, the verbs load their libs late), so a new lib can never be left out.</li>
+<li>Output <code>devtools/sdk/dist/jasad-sdk-&lt;version&gt;.zip</code> (the version = the add-on's <code>package.json</code>; the source hash from
+  <code>code-facts/lib/build_stamp.js</code>, the one stamp rule). Layout: <code>bin/code-facts.js</code> · <code>lib/</code> (our files, same relative paths) ·
+  <code>vendor/</code> (the five libraries with their licence files) · <code>addon/code-facts-&lt;version&gt;.vsix</code> · <code>starter/</code> · <code>witness_kit/</code> ·
+  <code>common/dict_save.js</code> · <code>docs/</code> (Quick Start, the course book PDF, this README) · <code>LICENSE</code> (MIT) · <code>VERSION</code>.</li>
+<li>The built dictionary is NOT inside (14 MB gzipped, stale the day after): the README's first command builds it from a clone
+  (<code>code-facts dict --root &lt;clone&gt;</code>), and <code>q --db starter/…</code> answers before that.</li>
+<li><code>paths.js</code> learns ONE more place for a library: the SDK's own <code>vendor/</code> (so the SDK needs no <code>npm install</code> and no home checkout).</li>
+<li><strong>Witness W-SDK-PACK</strong> <code>§SDK_PACK_W files= bytes= traced_all_in= runs_outside_repo= no_install= no_network= no_machine_path=
+  no_private_name= licences= planted= red= verdict=</code>: unpack into an empty folder outside any repository with an empty <code>HOME</code>; <code>help</code>,
+  <code>q --db starter/…</code>, <code>drill --db starter/…</code> answer; every traced file is in the zip; no <code>/home/</code>, no user name, no private project
+  name in any packed text (the lane's list); the run opens no socket (<code>unshare -n</code> where the kernel allows it, else <code>strace -e network</code>
+  counted 0, else INCONCLUSIVE for that claim); each vendored library carries its licence. <strong>Planted:</strong> a lib added to a verb and not to
+  <code>sdk.json</code> is still packed (the trace). <strong>Red:</strong> a pack made from the static scan fails <code>traced_all_in</code>.</li>
+</ul>
+<h3 id="m2-the-sdk-against-a-fresh-clone-ready-after-m1">M2 — the SDK against a fresh clone   (READY after M1)<a class="headerlink" href="#m2-the-sdk-against-a-fresh-clone-ready-after-m1" title="Permanent link">&para;</a></h3>
+<p>From the unpacked SDK, with only a fresh clone of bim-ootb beside it: <code>dict --root &lt;clone&gt;</code> builds the three apps' dictionary; <code>contract</code>
+×3 and <code>ratchet</code> print the SAME lines as the same commands run inside the tree (<code>§SDK_CLONE_W same_lines= verdict=</code>).</p>
+<h3 id="m3-the-sdk-rides-each-release-needs-the-owners-one-answer-below">M3 — the SDK rides each release   (needs the owner's one answer below)<a class="headerlink" href="#m3-the-sdk-rides-each-release-needs-the-owners-one-answer-below" title="Permanent link">&para;</a></h3>
+<p><code>pack.js --attach &lt;tag&gt;</code> uploads <code>jasad-sdk-&lt;version&gt;.zip</code> next to the <code>.vsix</code> (the same step in <code>release-please.yml</code> /
+<code>auto-publish-release.yml</code> that G3 added); <code>§SDK_RELEASE_W</code> fetches the asset back and compares the hash.</p>
+<h3 id="m4-the-guide-and-the-course-rides-m1-to-m3">M4 — the guide and the course   (rides M1 to M3)<a class="headerlink" href="#m4-the-guide-and-the-course-rides-m1-to-m3" title="Permanent link">&para;</a></h3>
+<p>JASAD Developer Guide §8 "Download" (three commands: unpack, install the add-on, first question) and JASAD Technical Guide §11 (the pack); the course book gains a lesson 0
+that starts from the download. Until M3 is live the guide says plainly what can be downloaded today (the add-on) and what is planned.</p>
+<h3 id="m5-jasad-on-another-javascript-codebase-not-ready-only-when-an-outside-developer-asks">M5 — JASAD on another JavaScript codebase   (NOT READY; only when an outside developer asks)<a class="headerlink" href="#m5-jasad-on-another-javascript-codebase-not-ready-only-when-an-outside-developer-asks" title="Permanent link">&para;</a></h3>
+<p>The five places that name our apps become rows of one config file (apps, the shared object's name, the database handles' names); the
+field index and the late-binding rule assume our one shared object. Measure on one outside repository before promising it.</p>
+<h3 id="for-the-owner-one-question-the-only-one-that-blocks-m3">For the owner (one question, the only one that blocks M3)<a class="headerlink" href="#for-the-owner-one-question-the-only-one-that-blocks-m3" title="Permanent link">&para;</a></h3>
+<p>"Attach <code>jasad-sdk-&lt;version&gt;.zip</code> to every bim-ootb release, next to the add-on file?" Advice: yes; it is the tutorial's first step as
+one download, MIT, built from the tree by a witnessed pack.</p>
+<h3 id="status-m-the-builder-appends-here">STATUS — M (the builder appends here)<a class="headerlink" href="#status-m-the-builder-appends-here" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>The plan is written (this section) and the guides are split (2026-12-22; BIMCompiler PR #2100, an Opus builder, checked by the lead).</strong> Owner:
+  <em>"There's already a tutorial exercise guide to kickstart JASAD and decide whether instead DeveloperGuide, a more dedicated JASAD Developer Guide
+  as well a JASAD Technical Guide. Developer guide can just link to them."</em> Decided: three JASAD documents, one job each: the course (learn by
+  doing, unchanged) · <code>docs/JASADDeveloperGuide.md</code> (use it day to day, 596 lines) · <code>docs/JASADTechnicalGuide.md</code> (how it works, how to extend
+  it, 412 lines); <code>docs/DeveloperGuide.md</code> 1,350 → 876 lines, §4.1 is the pointer (the three old anchors kept: film scripts link to them), §4.4 and
+  §4.5 gone, §4.2 / §4.3 / §5 onwards unchanged. MOVED, not copied:
+  <code>§JASAD_GUIDES_SPLIT moved_lines=341 kept_same=949 lost=0 new_pages=2 links_checked=97 links_broken=0 anchors_checked=61 anchors_broken=0 nav=Y machine_paths=0 before=c1d49bd18 judged=957 reworded=8 doubled=0 old_anchors=3/3 red=4/4 verdict=PASS</code>
+  (<code>scripts/tests/witness_jasad_guides_split.js</code>; the lead re-ran it). <strong>Its limit:</strong> it treats every cited section number as equal, so a moved
+  "§4.x" pointing at the wrong section would pass; those were read, not all of them. <strong>Left with the old section numbers (listed, not edited):</strong>
+  bim-ootb <code>.github/workflows/ci.yml:122</code> and <code>devtools/code-facts/README.md:156</code>; bim-compiler <code>CLAUDE.md:385</code> (the old anchors still resolve).
+  <strong>A builder updating "the guide" now updates the JASAD Developer Guide or the JASAD Technical Guide, not <code>DeveloperGuide.md</code> §4.</strong></li>
+<li><strong>M1 to M3: nothing built.</strong> READY: M1, M2. ⛔ M3: the owner's one answer.</li>
+</ul>
+<hr />
 <h2 id="owner-items-specced-so-that-a-yes-starts-the-work-nothing-is-built-before-the-answer">⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)<a class="headerlink" href="#owner-items-specced-so-that-a-yes-starts-the-work-nothing-is-built-before-the-answer" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>G1 the gate runs the impact's witnesses.</strong> Today <code>scripts/bump.js</code>'s touch gate runs the changed file's OWN witnesses, new
   failures only, 10-minute budget (§F.33). With A3 it could also run the witnesses of files that READ what the change WRITES.
   Cost: longer bumps for everybody. Proposal: <code>PROVES</code> witnesses only, inside the same budget, the rest listed as "not run".</li>
-<li><strong>G2 a declaration generates the code that runs.</strong> E1 writes a skeleton a person finishes. The next step is a declared table
+<li><strong>G2 — ANSWERED FOR THE PILOT (owner 2026-12-22: "Yes"): section G2a above; widening is the open part.</strong> Original text: a declaration generates the code that runs. E1 writes a skeleton a person finishes. The next step is a declared table
   access (<code>questions.json</code> line → the read / write function itself). It ships to users, so it is the owner's; it is also the day
   "DSL" is the plain word for JASAD (<code>CODE_ARCHITECTURE_DESIGN.md</code> PART G DECISIONS, "Is this a DSL compiler?").</li>
 <li><strong>G3 a released add-on.</strong> <code>node devtools/vscode/pack.js</code> already makes <code>code-facts-0.1.0.vsix</code>. A GitHub release makes

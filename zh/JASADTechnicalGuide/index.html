@@ -1,0 +1,4834 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="JASAD Technical Guide — how the Code Dictionary is built and how sure each row is; every CF_ table and column, the writers contract, the ratchets, the where-used chain, the save engine, the limits, how to extend it, the SDK pack plan.">
+      
+      
+        <meta name="author" content="Redhuan D. Oon">
+      
+      
+        <link rel="canonical" href="https://red1oon.github.io/BIMCompiler/JASADTechnicalGuide/">
+      
+      
+        <link rel="prev" href="../JASADDeveloperGuide/">
+      
+      
+        <link rel="next" href="../ArchitectureOverview/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>JASAD Technical Guide (how it works inside, and how to extend it) - BIM Intent Compiler</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  <script data-goatcounter="https://red1oon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  
+  <meta name="robots" content="noindex">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#jasad-technical-guide" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../" title="BIM Intent Compiler" class="md-header__button md-logo" aria-label="BIM Intent Compiler" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BIM Intent Compiler
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              JASAD Technical Guide (how it works inside, and how to extend it)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source md-header__source--stacked">
+        <a href="https://github.com/red1oon/bim-ootb" title="red1oon/bim-ootb on GitHub" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    OOTB
+  </div>
+</a>
+        <a href="https://github.com/red1oon/BIMCompiler" title="red1oon/BIMCompiler on GitHub" class="md-source" id="bim-compiler-source" target="_blank" rel="noopener">
+          <div class="md-source__icon md-icon">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+          </div>
+          <div class="md-source__repository" id="bim-compiler-repository">
+            Compiler
+          </div>
+        </a>
+        <span id="repo-totals" class="md-source-totals" title="Combined stars / forks across both repos"></span>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start Here
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../BIMUserGuide/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  The 3 Apps
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../DeveloperGuide/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Go Deeper
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../SpatialCompilationPaper/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Papers & Positioning
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../HalalTrace/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Prototypes & Demos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../PROJECT_CHRONOLOGY/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  History & Legacy
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="BIM Intent Compiler" class="md-nav__button md-logo" aria-label="BIM Intent Compiler" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    BIM Intent Compiler
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/red1oon/bim-ootb" title="red1oon/bim-ootb on GitHub" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    OOTB
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start Here
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start Here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📖 User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BIMToolsGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🧰 BIM Tools — User Manual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OFFLINE_INSTALL_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🔒 Fully Offline / Air-Gapped Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PostQuantumSecurity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🔐 Post Quantum Security? Checked!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NLGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🗣 Talk to your building and your books (NL tab)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../WhatsNew/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🆕 What's New
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AboutMore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About BIM OOTB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FeatureComparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature Comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MigrateComparisonPaper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrate & Compare (ERP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TwoAppsOneKernel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two Apps, One Kernel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../TwoAppsOneKernelInfographicLandscape.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One Page InfoGraphics - Landscape
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bench_suite.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmark Comparison (live)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../age_demo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Does Your ERP Age? (live)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MANIFESTO/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The ERP World View
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribute
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The 3 Apps
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The 3 Apps
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BIMUserGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BIM Viewer Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AskFirstSteps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewer Ask — First Steps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ModellerFirstSteps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modeller — First Steps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ModellerGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DAGeVu Modeller — User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ProposerGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Proposer Guide (propose an edit, get the proof)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FastScriptGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fast Script Guide (one door: commands and scripts)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FastScriptReference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fast Script Reference (every command with its output)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DXF2BIMGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2D Drawings → BIM (DXF2BIM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DXF2BIM_Yellow_List/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DXF2BIM — the yellow list (what you fill in, defaults used)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DXF2BIM_Prior_Art/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DXF2BIM — prior art (what is new, what we learned, cost of using others)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DXF2BIM_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DXF2BIM — format contract (marks, outputs, registry, codes; generated)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ERPUserGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kernel-ERP User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EInvoiceMalaysia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    e-Invoice Malaysia (MyInvois)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TillUserGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    uniCenta-style Till & Kitchen Screen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CapexDashboardGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BIM → ERP and CAPEX Dashboard — for iDempiere users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CapexUATGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAPEX UAT Guide — step-by-step test script
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ERP_FirstSetup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kernel-ERP — Your First Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MigrationGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration User Guide (Odoo · Business Central · SAP Business One)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OdooMigration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moving from Odoo — how it works, what is proven
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NinjaExcelReport_UserManual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NinjaExcel Report — User Manual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PdfPageGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The PDF page: change, check, organise, into the books
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../XlsPageGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The /xls page: change a number in your own spreadsheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HRBIMAssetGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HR / Tenancy / Operate Module
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CivilWorksGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Civil Works — Step by Step
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TeamsOverlayGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teams Overlay — Collaboration & Optics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Go Deeper
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Go Deeper
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DeveloperGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer Guide (read first if you will change the code)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../JASADQuickStart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JASAD hands-on: the developer tools in 43 steps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../JASADCourse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JASAD course: student exercise guide (practice, with pictures; a PDF to print)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../JASADDeveloperGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JASAD Developer Guide (use the tools day to day)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JASAD Technical Guide (how it works inside, and how to extend it)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JASAD Technical Guide (how it works inside, and how to extend it)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The parts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-coded-values-and-how-sure-a-row-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The coded values, and how sure a row is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-how-the-generator-reads-the-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. How the generator reads the code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-the-writers-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The writers contract
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-the-ratchets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The ratchets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-the-where-used-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. The where-used chain
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-the-dictionary-saves-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. The dictionary save's engine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-honest-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Honest limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-how-to-extend-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. How to extend it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-the-sdk-how-it-will-be-packed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. The SDK: how it will be packed
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ArchitectureOverview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Overview (for reviewers)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../FoldEngineBlackBook.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fold Engine Black Book (dev manual)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HolyGrail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Holy Grail (editable rules, live)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ERPConceptRosetta.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-ERP Rosetta Stone (concept + cost)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BIM_Modeller_OOTB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BIM Modeller OOTB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SpatialERP_OOTB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spatial ERP — Every Record Has a Place
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SpatialERPIntegration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spatial ERP × BIM × HR — One Building, One Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DistributedERP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed ERP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TermsHowToVerify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to verify the terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ERP_AI_ADVISORY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Letting an AI work on the ERP, safely
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SQLiteWasmArchitectureActual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the Database Works (big picture)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ViewerComponentModel.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewer Component Model (dev architecture)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CLASH_DETECTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clash Detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../JKR_SKATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset Classification & JKR/SKATA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IFC_ExportGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IFC Export Guide (for the BIM author)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TimeMachine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time Machine (4D Scheduling & Editing)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4D5DAnalysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4D/5D Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BIMtoProject/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BIM → Project Order (ERP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ModellerKernelFold/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometry as a Signed-Log Fold
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers & Positioning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Papers & Positioning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SpatialCompilationPaper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deterministic Spatial Compilation (academic paper)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AIProposerDefensiveDisclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Defensive Disclosure: an Outside AI Proposes, the App Decides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DXF2BIM_TechnicalNote/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DXF2BIM — Deterministic 2D ⇄ BIM Round Trip (technical note)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BrowserScaleBenchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser-Scale Benchmark (one tab, local first)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EnterpriseAuthentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enterprise Authentication (security)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../StrategicIndustryPositioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategic Positioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LocalFirstPriorArt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local-First Prior Art
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LegacyOracleAdapterSpec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Legacy-as-Oracle Adapter (migrate / test an ERP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ShipYard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beyond Buildings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RouteTemplate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Find & Navigate (wayfinding)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../halal/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prototypes & Demos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Prototypes & Demos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HalalTrace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Halalan Thayiban — halal track & trace (paper)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RetailScaleStory.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retail at Scale — two messages a day (benchmark story)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bim_architecture_viz.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How it works — interactive architecture tour
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    History & Legacy
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    History & Legacy
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROJECT_CHRONOLOGY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Chronology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../VibeProgramming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vibe Programming — AI + Domain Expertise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4DGenerator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The 4D Generator — Failure Catalogue & AI Findings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EnablingTechTimeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enabling-Tech Timeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RED_PILL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Red Pill — Design From Grammar (origin)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LAST_MILE_PROBLEM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Last Mile — drift tracking (Java era)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BIMERPPaper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Construction Economy / ERP Wave (Java era)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SYSTEMS_INSTALLER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Self-Host the Java toolchain (legacy installer)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The parts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-coded-values-and-how-sure-a-row-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The coded values, and how sure a row is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-how-the-generator-reads-the-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. How the generator reads the code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-the-writers-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The writers contract
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-the-ratchets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The ratchets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-the-where-used-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. The where-used chain
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-the-dictionary-saves-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. The dictionary save's engine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-honest-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Honest limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-how-to-extend-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. How to extend it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-the-sdk-how-it-will-be-packed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. The SDK: how it will be packed
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  <p class="i18n-note"><small>本页尚未翻译，以英文显示。<a href="https://red1oon.github.io/BIMCompiler/JASADTechnicalGuide/">英文页面</a>。</small></p>
+  
+                  
+
+
+  
+  
+
+
+<h1 id="jasad-technical-guide">JASAD Technical Guide<a class="headerlink" href="#jasad-technical-guide" title="Permanent link">&para;</a></h1>
+<p><em>For a developer who wants to know how JASAD works inside, or to extend it. To use it, read the <a href="../JASADDeveloperGuide/">JASAD Developer Guide</a> first.
+Numbers marked "measured 2026-12-22" are from bim-ootb <code>main</code> @ <code>008c4c315</code>.</em></p>
+<hr />
+<h2 id="1-the-parts">1. The parts<a class="headerlink" href="#1-the-parts" title="Permanent link">&para;</a></h2>
+<p><strong>The idea.</strong> Read the code once with a parser, write what it proves as rows of a small SQLite database, and let every tool ask that one database. The
+tools hold no knowledge of the code themselves: an answer is a row, or a named reason why there is none.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>File (bim-ootb)</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The generator</td>
+<td><code>scripts/gen_code_dict.js</code></td>
+<td>parses the three apps and writes the dictionary</td>
+</tr>
+<tr>
+<td>The field index</td>
+<td><code>scripts/gen_app_surface.js</code></td>
+<td>every write and read of the shared object <code>APP</code> / <code>A</code></td>
+</tr>
+<tr>
+<td>The dictionary</td>
+<td><code>~/.cache/bim_code_facts/code_facts.db</code>, or the file named in <code>$CODE_FACTS_DICT</code></td>
+<td>generated on your machine, never committed</td>
+</tr>
+<tr>
+<td>The query class</td>
+<td><code>devtools/code-facts/query.js</code></td>
+<td>a read-only port of iDempiere's <code>org.compiere.model.Query</code>; it builds <code>SELECT</code>s only</td>
+</tr>
+<tr>
+<td>The saved questions</td>
+<td><code>devtools/code-facts/queries.json</code>, read by <code>saved.js</code></td>
+<td>the <code>q @name</code> list</td>
+</tr>
+<tr>
+<td>The terminal command</td>
+<td><code>devtools/code-facts/code-facts.js</code></td>
+<td>the verbs</td>
+</tr>
+<tr>
+<td>The add-on</td>
+<td><code>devtools/vscode/code-facts/</code></td>
+<td>the same answers in VS Code</td>
+</tr>
+<tr>
+<td>The facts server</td>
+<td><code>devtools/mcp/code-facts/server.js</code></td>
+<td>the same answers for an AI assistant; off by default (<a href="../DeveloperGuide/#42-working-with-an-ai-assistant-in-vs-code-optional">Developer Guide §4.2</a>)</td>
+</tr>
+<tr>
+<td>The declarations</td>
+<td><code>viewer/questions.json</code>, <code>modeller/questions.json</code>, <code>erp/questions.json</code></td>
+<td>who may write which table</td>
+</tr>
+<tr>
+<td>The baselines</td>
+<td><code>devtools/code-facts/ratchets.json</code></td>
+<td>the numbers that must not get worse</td>
+</tr>
+</tbody>
+</table>
+<p><strong>One implementation per answer.</strong> Each verb's logic is one file that returns rows; the terminal and the add-on both call it. Everything here is
+developer-side: no app page loads any of it. (The one planned exception is the save engine of <a href="#8-the-dictionary-saves-engine">§8</a>, which is app code.)</p>
+<hr />
+<h2 id="2-the-tables">2. The tables<a class="headerlink" href="#2-the-tables" title="Permanent link">&para;</a></h2>
+<p><strong>The tables, and what their coded columns mean.</strong> <code>W</code> is not a switch you set: it is a VALUE of the column <code>Mode</code>, written by the generator
+when it reads a statement. The coded columns are explained in <a href="#3-the-coded-values-and-how-sure-a-row-is">§3</a>; everything else is a name, a number or text.</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>One row per</th>
+<th>Columns you will ask most</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CF_App</code></td>
+<td>app</td>
+<td><code>Name</code> (viewer, modeller, erp)</td>
+</tr>
+<tr>
+<td><code>CF_Module</code></td>
+<td>code file</td>
+<td><code>Name</code> / <code>File</code>, <code>App</code>, <code>IsInManifest</code>, <code>LoadMode</code>, <code>Owner</code>, <code>DepsCount</code></td>
+</tr>
+<tr>
+<td><code>CF_Function</code></td>
+<td>named function</td>
+<td><code>Name</code>, <code>Line</code>, <code>CF_Module_ID</code></td>
+</tr>
+<tr>
+<td><code>CF_Table</code></td>
+<td>table any statement names</td>
+<td><code>Name</code>, <code>Apps</code>, <code>Kind</code>, <code>Source</code>, <code>Columns</code>, <code>Readers</code>, <code>Writers</code></td>
+</tr>
+<tr>
+<td><code>CF_TableAccess</code></td>
+<td>place where a statement touches a table</td>
+<td><code>TableName</code>, <code>Mode</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>Certainty</code>, <code>Why</code>, <code>SqlText</code>, <code>DbHandle</code></td>
+</tr>
+<tr>
+<td><code>CF_ModuleTable</code></td>
+<td>file × table × mode</td>
+<td><code>Name</code>, <code>Mode</code>, <code>Sites</code> (how many places)</td>
+</tr>
+<tr>
+<td><code>CF_Field</code> / <code>CF_FieldAccess</code></td>
+<td>field of the shared object <code>APP</code> / place that sets or reads it</td>
+<td><code>FieldName</code>, <code>Mode</code> (<code>W</code> sets, <code>R</code> reads), <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>Certainty</code> (<code>EXACT</code>: the name is the shared object by its declaration; <code>PROBABLE</code>: by its name only, as a parameter <code>A</code> or <code>D.A</code>; <code>TEXT</code>: inside a string)</td>
+</tr>
+<tr>
+<td><code>CF_Tag</code> / <code>CF_TagSite</code></td>
+<td><code>§</code> tag / place that prints it</td>
+<td><code>TagName</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code></td>
+</tr>
+<tr>
+<td><code>CF_Global</code> / <code>CF_GlobalUse</code></td>
+<td>module a file publishes (<code>Bonsai</code>, <code>ModelTrade</code> …) / place another file uses it</td>
+<td><code>GlobalName</code>, <code>Member</code>, <code>Mode</code> (<code>C</code> calls, <code>R</code> reads, <code>W</code> sets), <code>File</code>, <code>Line</code>, <code>FunctionName</code></td>
+</tr>
+<tr>
+<td><code>CF_DataName</code></td>
+<td>place where a property-set or property NAME stands as a literal in a data role</td>
+<td><code>Name</code>, <code>Kind</code> (<code>pset</code>, <code>prop</code>), <code>Of</code>, <code>Role</code> (<code>WRITE</code>, <code>READ</code>, <code>KEEP</code>, <code>DROP</code>, <code>TEST</code>), <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>Certainty</code>, <code>Form</code>. Ask it with <code>q @pset-flow &lt;name&gt;</code></td>
+</tr>
+<tr>
+<td><code>CF_Witness</code> / <code>CF_WitnessProof</code></td>
+<td>a witness / a file it proves</td>
+<td><code>WitnessFile</code>, <code>File</code>, <code>Rules</code>, <code>Strength</code> (<code>PROVES</code>: its header says so; <code>NAMES</code>: its text names the file in a string). The last verdict is not stored: <code>code-facts q @proofs-of &lt;file&gt;</code> reads it live</td>
+</tr>
+<tr>
+<td><code>CF_Touch</code> (a view)</td>
+<td>anything a function touches</td>
+<td><code>What</code> (<code>table</code>, <code>field</code>, <code>tag</code>, <code>module</code>), <code>Name</code>, <code>Mode</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>App</code></td>
+</tr>
+<tr>
+<td><code>CF_FunctionKind</code> (a view)</td>
+<td>function that touches something</td>
+<td><code>Kind</code>, <code>WritesTables</code>, <code>ReadsTables</code>, <code>SetsFields</code>, <code>ReadsFields</code>, <code>Tags</code>, <code>Modules</code></td>
+</tr>
+<tr>
+<td><code>CF_Meta</code></td>
+<td>fact about this build</td>
+<td><code>head</code> (the commit it was built from), <code>generated</code>, <code>stats</code>, <code>refs</code></td>
+</tr>
+<tr>
+<td><code>CF_Step</code></td>
+<td>step of a named function, in order</td>
+<td><code>File</code>, <code>FunctionName</code>, <code>Seq</code>, <code>Depth</code>, <code>Line</code>, <code>Kind</code>, <code>Step</code> (the source text), <code>Calls</code>, <code>Touches</code>. Ask it with <code>q @outline &lt;file&gt; &lt;function&gt;</code></td>
+</tr>
+<tr>
+<td><code>CF_Call</code></td>
+<td>call whose target the text proves</td>
+<td><code>Callee</code>, <code>How</code>, <code>Certainty</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>TargetFile</code>, <code>TargetFunction</code>, <code>TargetLine</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>Readers</code> and <code>Writers</code> on <code>CF_Table</code> count places; <code>Writers</code> includes the <code>DDL</code> places. <code>Source</code> says where the table's shape was read from:
+<code>db:&lt;file&gt;</code> (a real database), <code>code:&lt;file:line&gt;</code> (the code creates it), or that no schema here has it.</p>
+<p><strong>Every column</strong> (read from the built database; rows measured 2026-12-22, the three apps):</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Rows</th>
+<th>Columns, in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CF_App</code></td>
+<td>3</td>
+<td><code>CF_App_ID</code>, <code>Name</code></td>
+</tr>
+<tr>
+<td><code>CF_Module</code></td>
+<td>961</td>
+<td><code>CF_Module_ID</code>, <code>CF_App_ID</code>, <code>Name</code>, <code>App</code>, <code>File</code>, <code>IsInManifest</code>, <code>LoadMode</code>, <code>Owner</code>, <code>DepsCount</code></td>
+</tr>
+<tr>
+<td><code>CF_Function</code></td>
+<td>21,119</td>
+<td><code>CF_Function_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>Line</code>, <code>EndLine</code></td>
+</tr>
+<tr>
+<td><code>CF_Table</code></td>
+<td>453</td>
+<td><code>CF_Table_ID</code>, <code>Name</code>, <code>TableName</code>, <code>Apps</code>, <code>Source</code>, <code>Kind</code>, <code>Columns</code>, <code>Readers</code>, <code>Writers</code></td>
+</tr>
+<tr>
+<td><code>CF_TableAccess</code></td>
+<td>5,514</td>
+<td><code>CF_TableAccess_ID</code>, <code>CF_App_ID</code>, <code>CF_Table_ID</code>, <code>CF_Module_ID</code>, <code>CF_Function_ID</code>, <code>Name</code>, <code>Module</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>TableName</code>, <code>Mode</code>, <code>File</code>, <code>Line</code>, <code>DbHandle</code>, <code>Certainty</code>, <code>Why</code>, <code>SqlText</code></td>
+</tr>
+<tr>
+<td><code>CF_ModuleTable</code></td>
+<td>2,848</td>
+<td><code>CF_ModuleTable_ID</code>, <code>CF_Module_ID</code>, <code>CF_Table_ID</code>, <code>Name</code>, <code>Mode</code>, <code>Sites</code></td>
+</tr>
+<tr>
+<td><code>CF_Field</code></td>
+<td>2,057</td>
+<td><code>CF_Field_ID</code>, <code>Name</code>, <code>Apps</code>, <code>Kind</code>, <code>Writers</code>, <code>Readers</code></td>
+</tr>
+<tr>
+<td><code>CF_FieldAccess</code></td>
+<td>19,440</td>
+<td><code>CF_FieldAccess_ID</code>, <code>CF_Field_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>FieldName</code>, <code>Mode</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>Certainty</code></td>
+</tr>
+<tr>
+<td><code>CF_Tag</code></td>
+<td>4,733</td>
+<td><code>CF_Tag_ID</code>, <code>Name</code>, <code>Apps</code>, <code>Sites</code></td>
+</tr>
+<tr>
+<td><code>CF_TagSite</code></td>
+<td>8,556</td>
+<td><code>CF_TagSite_ID</code>, <code>CF_Tag_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>TagName</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>FunctionLine</code></td>
+</tr>
+<tr>
+<td><code>CF_Global</code></td>
+<td>438</td>
+<td><code>CF_Global_ID</code>, <code>Name</code>, <code>PublishedBy</code>, <code>Publishers</code>, <code>Apps</code>, <code>Uses</code></td>
+</tr>
+<tr>
+<td><code>CF_GlobalUse</code></td>
+<td>4,178</td>
+<td><code>CF_GlobalUse_ID</code>, <code>CF_Global_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>GlobalName</code>, <code>Member</code>, <code>Mode</code>, <code>Via</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>FunctionLine</code></td>
+</tr>
+<tr>
+<td><code>CF_Step</code></td>
+<td>232,063</td>
+<td><code>CF_Step_ID</code>, <code>CF_Function_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>File</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>Seq</code>, <code>Depth</code>, <code>Line</code>, <code>EndLine</code>, <code>Kind</code>, <code>Step</code>, <code>Calls</code>, <code>Touches</code></td>
+</tr>
+<tr>
+<td><code>CF_Call</code></td>
+<td>45,952</td>
+<td><code>CF_Call_ID</code>, <code>CF_Function_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>Callee</code>, <code>How</code>, <code>Certainty</code>, <code>TargetFile</code>, <code>TargetFunction</code>, <code>TargetLine</code></td>
+</tr>
+<tr>
+<td><code>CF_DataName</code></td>
+<td>31</td>
+<td><code>CF_DataName_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>Kind</code>, <code>Of</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>Role</code>, <code>Certainty</code>, <code>Form</code>, <code>Gate</code>, <code>Stmt</code>, <code>TableName</code></td>
+</tr>
+<tr>
+<td><code>CF_Witness</code></td>
+<td>1,916</td>
+<td><code>CF_Witness_ID</code>, <code>Name</code>, <code>App</code>, <code>ProvesLines</code>, <code>InFastTier</code></td>
+</tr>
+<tr>
+<td><code>CF_WitnessProof</code></td>
+<td>3,301</td>
+<td><code>CF_WitnessProof_ID</code>, <code>CF_Witness_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>WitnessFile</code>, <code>File</code>, <code>Rules</code>, <code>Strength</code></td>
+</tr>
+<tr>
+<td><code>CF_Meta</code></td>
+<td>5</td>
+<td><code>Name</code>, <code>Value</code></td>
+</tr>
+<tr>
+<td><code>CF_Touch</code></td>
+<td>37,637</td>
+<td><code>What</code>, <code>Name</code>, <code>Mode</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>App</code></td>
+</tr>
+<tr>
+<td><code>CF_FunctionKind</code></td>
+<td>6,261</td>
+<td><code>File</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>App</code>, <code>WritesTables</code>, <code>ReadsTables</code>, <code>SetsFields</code>, <code>ReadsFields</code>, <code>Tags</code>, <code>Modules</code>, <code>Kind</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>CF_Touch</code> and <code>CF_FunctionKind</code> are views: they hold no rows of their own. <code>CF_Touch</code> joins four tables (<code>CF_TableAccess</code>, <code>CF_FieldAccess</code>, <code>CF_TagSite</code>,
+<code>CF_GlobalUse</code>), and <code>CF_FunctionKind</code> counts it per function. A column ending in <code>_ID</code> is a key, named the iDempiere way: <code>CF_Module_ID</code> points at
+<code>CF_Module</code>. <code>FunctionLine</code> tells two functions of one name in a file apart. Code outside every named function has the function name <code>(top level)</code>.
+<code>CF_Table</code> holds the 442 tables plus 11 stand-in rows: names built at run time, and <code>(none)</code> for statements that name no table.</p>
+<hr />
+<h2 id="3-the-coded-values-and-how-sure-a-row-is">3. The coded values, and how sure a row is<a class="headerlink" href="#3-the-coded-values-and-how-sure-a-row-is" title="Permanent link">&para;</a></h2>
+<p>A coded value is written by the generator, never by hand. This table covers statements and files:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mode</code></td>
+<td><code>R</code></td>
+<td>the statement reads the table (<code>SELECT … FROM</code>, a <code>JOIN</code>)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>W</code></td>
+<td>the statement changes its rows (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>REPLACE</code>)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>DDL</code></td>
+<td>the statement changes the table itself (<code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, an index on it)</td>
+</tr>
+<tr>
+<td><code>Certainty</code></td>
+<td><code>EXACT</code></td>
+<td>SQLite prepared the statement on a real schema and named the same tables</td>
+</tr>
+<tr>
+<td></td>
+<td><code>PARTIAL</code></td>
+<td>the same, with a run-time fragment left out to prepare it; the fragment may add tables</td>
+</tr>
+<tr>
+<td></td>
+<td><code>DYNAMIC</code></td>
+<td>the table's name is built while the program runs; listed, never guessed</td>
+</tr>
+<tr>
+<td></td>
+<td><code>UNKNOWN</code></td>
+<td>the tables were read from the text only; SQLite could not prepare it here (<code>Why</code> says why)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>DIFF</code></td>
+<td>SQLite and the reader disagree; the build's witness fails on any such row</td>
+</tr>
+<tr>
+<td><code>Why</code> (only when <code>UNKNOWN</code>)</td>
+<td><code>no_table</code></td>
+<td>no reference database on this machine has that table</td>
+</tr>
+<tr>
+<td></td>
+<td><code>no_column</code></td>
+<td>the table is known, a column the statement names is not</td>
+</tr>
+<tr>
+<td></td>
+<td><code>column_count</code></td>
+<td>an <code>INSERT … VALUES</code> with a number of values that fits no known shape of the table</td>
+</tr>
+<tr>
+<td></td>
+<td><code>syntax</code></td>
+<td>SQLite cannot parse it once the run-time parts are taken out</td>
+</tr>
+<tr>
+<td></td>
+<td><code>ambiguous_column</code></td>
+<td>a column name that two joined tables both have, used without its table</td>
+</tr>
+<tr>
+<td></td>
+<td><code>no_function</code> / <code>no_module</code> / <code>other</code></td>
+<td>an SQL function or module this SQLite build lacks; anything else</td>
+</tr>
+<tr>
+<td><code>Kind</code> (of a table)</td>
+<td><code>table</code> / <code>view</code></td>
+<td>found in a reference database or made by the code's own <code>CREATE</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>run-time name</code></td>
+<td>stands for names built while the program runs (shown as <code>${}</code>)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>none</code></td>
+<td>a statement that names no table at all</td>
+</tr>
+<tr>
+<td></td>
+<td>empty</td>
+<td>named in code, in no reference database here</td>
+</tr>
+<tr>
+<td><code>IsInManifest</code></td>
+<td><code>Y</code> / <code>N</code></td>
+<td>the file is listed in its app's <code>modules.json</code>, or not</td>
+</tr>
+<tr>
+<td><code>LoadMode</code></td>
+<td><code>boot</code> / <code>lazy</code> / empty</td>
+<td>loaded at start-up, on first use, or not in the manifest</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A call</strong> (<code>CF_Call</code>):</p>
+<table>
+<thead>
+<tr>
+<th><code>How</code></th>
+<th>the call</th>
+<th><code>Certainty</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>same file</code></td>
+<td><code>helper()</code>, a function visible from the call by scope</td>
+<td><code>EXACT</code></td>
+</tr>
+<tr>
+<td><code>module</code></td>
+<td><code>ModelTrade.post()</code>, a member of a published module</td>
+<td><code>EXACT</code>, or <code>AMBIGUOUS</code></td>
+</tr>
+<tr>
+<td><code>shared object</code></td>
+<td><code>A.markDirty()</code>, where <code>A.markDirty</code> is set to a function</td>
+<td><code>EXACT</code>, or <code>AMBIGUOUS</code> when several files set it</td>
+</tr>
+<tr>
+<td><code>this</code></td>
+<td><code>this.m()</code>, matched by name in the same file</td>
+<td><code>PROBABLE</code>, or <code>AMBIGUOUS</code></td>
+</tr>
+<tr>
+<td><code>global function</code></td>
+<td>a top-level function of another file of the app</td>
+<td><code>PROBABLE</code>, or <code>AMBIGUOUS</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>AMBIGUOUS</code> means 2 to 4 candidates, one row each. About one call in four gets a row. The rest are not followed: a method of an object (<code>list.push</code>,
+<code>Math.abs</code>), a parameter or variable that holds a function, a built-in, a chained callee. So an empty <code>@callers</code> means "no call the text proves", never
+"nobody calls it": a function handed over as a value or wired to an event has no row. In VS Code: <strong>Code Facts: Who calls the function under the cursor</strong>.</p>
+<p><strong>The other coded columns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CF_Field.Kind</code></td>
+<td><code>field</code> / <code>read, no writer found</code></td>
+<td>some code sets it / no writer was found (a phantom)</td>
+</tr>
+<tr>
+<td><code>CF_GlobalUse.Via</code></td>
+<td>a name, or empty</td>
+<td>the local name the file uses for that module (<code>var P = …</code>), or none</td>
+</tr>
+<tr>
+<td><code>CF_Witness.InFastTier</code></td>
+<td><code>Y</code> / <code>N</code></td>
+<td>listed in <code>tests/ci_fast_tier.json</code>, the witnesses CI runs on every pull request, or not</td>
+</tr>
+<tr>
+<td><code>CF_DataName.Gate</code></td>
+<td><code>1</code> / <code>0</code></td>
+<td>the name is one of a filter's whole list of what passes, so every other name of that kind is dropped there / not such a list</td>
+</tr>
+<tr>
+<td><code>CF_Touch.Mode</code></td>
+<td><code>P</code></td>
+<td>a <code>§</code> tag is printed (the other values are those of the table it comes from)</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>Certainty</code> is used by four tables.</strong> The word means how the row was proved, so the values differ (rows, measured 2026-12-22):</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th><code>EXACT</code></th>
+<th>Less than exact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CF_TableAccess</code></td>
+<td>4,432</td>
+<td><code>PARTIAL</code> 139 · <code>DYNAMIC</code> 391 · <code>UNKNOWN</code> 552 · <code>DIFF</code> 0</td>
+</tr>
+<tr>
+<td><code>CF_FieldAccess</code></td>
+<td>18,065</td>
+<td><code>PROBABLE</code> 1,346 · <code>TEXT</code> 29</td>
+</tr>
+<tr>
+<td><code>CF_Call</code></td>
+<td>43,793</td>
+<td><code>PROBABLE</code> 976 · <code>AMBIGUOUS</code> 1,183</td>
+</tr>
+<tr>
+<td><code>CF_DataName</code></td>
+<td>22</td>
+<td><code>PARTIAL</code> 9</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-how-the-generator-reads-the-code">4. How the generator reads the code<a class="headerlink" href="#4-how-the-generator-reads-the-code" title="Permanent link">&para;</a></h2>
+<p><strong>The principle: two readers that must agree.</strong> A small tokenizer names the tables of a statement from its text. SQLite itself is then asked the same
+question. A row is <code>EXACT</code> only when both say the same.</p>
+<ol>
+<li><strong>Which files.</strong> Every tracked <code>.js</code> / <code>.mjs</code> file of the three apps, without tests, bundled libraries, locales and <code>*.min.js</code>.</li>
+<li><strong>Parse.</strong> The parser <code>espree</code> reads each file. Comments are not code, and a table name inside a quoted value is not read as a table.</li>
+<li><strong>Find the statements.</strong> Each string, template or <code>+</code> chain that starts like an SQL statement. A part filled in at run time (<code>${…}</code>) is marked as such.</li>
+<li><strong>Name the tables.</strong> The tokenizer gives each table and its mode, <code>R</code>, <code>W</code> or <code>DDL</code>. When the table's own name is a run-time part, the row is <code>DYNAMIC</code> and
+   SQLite is not asked.</li>
+<li><strong>Ask SQLite.</strong> The statement is prepared with <code>EXPLAIN</code>, never run, on reference schemas: the building databases and the apps' own small databases
+   found on your machine, the ERP seed <code>erp/ad_seed.db</code>, and every table the code itself creates. The first schema that accepts it judges it. <code>EXPLAIN</code> lists which tables SQLite would
+   open for reading and for writing.</li>
+<li><strong>Compare.</strong> The same tables: <code>EXACT</code>, or <code>PARTIAL</code> when a run-time fragment had to be left out. Different: <code>DIFF</code>. Not accepted by any schema: <code>UNKNOWN</code>, with
+   the reason in <code>Why</code>. For a <code>CREATE</code> / <code>ALTER</code> / <code>DROP</code>, SQLite only confirms that the statement is sound; the tokenizer names the table.</li>
+</ol>
+<p>An SQL function the app registers itself (<code>to_char</code>, <code>invoiceopen</code> …) gets a stand-in, so its statement can still be prepared.</p>
+<p><strong>The result, measured 2026-12-22:</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Files read</td>
+<td>961</td>
+</tr>
+<tr>
+<td>Statements</td>
+<td>4,662</td>
+</tr>
+<tr>
+<td>Judged by SQLite, all the same as SQLite</td>
+<td>3,853 (3,756 exact, 97 partial)</td>
+</tr>
+<tr>
+<td>Table name built at run time (<code>DYNAMIC</code>)</td>
+<td>360</td>
+</tr>
+<tr>
+<td>Not judged (<code>UNKNOWN</code>)</td>
+<td>449</td>
+</tr>
+<tr>
+<td>Tables</td>
+<td>442</td>
+</tr>
+<tr>
+<td>Named functions</td>
+<td>21,119</td>
+</tr>
+</tbody>
+</table>
+<p>The number of <code>UNKNOWN</code> statements depends on which building databases your machine holds. The writers contract does not: it uses the tokenizer's names.</p>
+<p><strong>Fields, tags, modules, steps.</strong> The same parse gives the rest. The shared object's fields come from the field index, one implementation for the editor and the
+dictionary, and each site is judged by the declaration it stands under. A step holds a touch when it is the smallest step around that place.</p>
+<p><strong>Names of property sets</strong> (<code>CF_DataName</code>). A name counts only when it stands as a literal in one of these forms: SQL (<code>pset = '…'</code>, <code>pset IN (…)</code>), a comparison with a
+variable that looks like a set or property name, a list of such names, or an <code>IFCPROPERTYSET</code> literal.</p>
+<p><strong>The index looks after itself.</strong> The committed <code>internal/APP_SURFACE.md</code> is only a snapshot: about two merges in three move its line
+numbers (26 of 39, measured 2026-11-13). Code Facts runs the generator into VS Code's own storage folder when it starts, and again when
+a lookup misses after you saved a file. One run takes about 4 seconds in the background. It never writes inside the repo, so there is
+nothing to commit and nothing to conflict on. <strong>Do not regenerate and commit <code>APP_SURFACE.md</code> in an unrelated PR</strong> for Code Facts' sake.</p>
+<hr />
+<h2 id="5-the-writers-contract">5. The writers contract<a class="headerlink" href="#5-the-writers-contract" title="Permanent link">&para;</a></h2>
+<p><strong>The contract.</strong> <code>viewer/questions.json</code>, <code>modeller/questions.json</code> and <code>erp/questions.json</code> list, per table, the files allowed to write it.
+They were extracted from the code as it stood on 2026-12-19 and frozen. Check them with:</p>
+<div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js contract
+</code></pre></div>
+<p>It fails when a file that is not on a table's line starts writing that table, or when a new table has no line, and it prints the line to add. That
+one-line edit is what a reviewer then sees. A table name built at run time is listed, not judged (the ERP's generic engine writes most tables
+that way, on purpose).</p>
+<p><strong>One line per table</strong>, in <code>&lt;app&gt;/questions.json</code>:</p>
+<div class="highlight"><pre><span></span><code>{&quot;question&quot;:&quot;writes bom_tree&quot;,&quot;owners&quot;:[&quot;viewer/import_db_builder.js&quot;]}
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>You do</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a new file writes a declared table</td>
+<td><code>contract</code> fails and prints the file and the table. So does CI, for each of the three apps</td>
+</tr>
+<tr>
+<td><code>code-facts advise &lt;file&gt; --fix</code>, or the editor's quick fix</td>
+<td>the file is added to that table's line</td>
+</tr>
+<tr>
+<td><code>code-facts dict --declare</code></td>
+<td>every missing line and owner is added. It never removes one: a person removes</td>
+</tr>
+<tr>
+<td>an owner no longer writes the table</td>
+<td>it is listed as <code>stale</code>; that alone does not fail. An owner file that no longer exists does</td>
+</tr>
+</tbody>
+</table>
+<p>Several declared writers on one table are allowed. Only an undeclared one is red. The witness is <code>scripts/tests/witness_table_contract.js</code> (W-TABLE-CONTRACT); the
+editor's warning calls the same function, so the two cannot disagree.</p>
+<hr />
+<h2 id="6-the-ratchets">6. The ratchets<a class="headerlink" href="#6-the-ratchets" title="Permanent link">&para;</a></h2>
+<p><strong>The idea.</strong> A ratchet is a number that one of the repo's own commands prints, and that may move only one way. <code>code-facts ratchet</code> runs each command and compares it
+with ONE baseline file, <code>devtools/code-facts/ratchets.json</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Field of a line</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code>, <code>what</code></td>
+<td>what is counted</td>
+</tr>
+<tr>
+<td><code>how</code></td>
+<td>the command that prints it. One that starts <code>manual:</code> needs a browser run and is reported NOT MEASURED</td>
+</tr>
+<tr>
+<td><code>read</code></td>
+<td>the pattern that takes the number out of the command's output. <code>sum</code> adds every match; <code>ratio</code> makes a percentage of two</td>
+</tr>
+<tr>
+<td><code>value</code>, or <code>baseline</code></td>
+<td>the baseline here, or the file and key that already holds it</td>
+</tr>
+<tr>
+<td><code>direction</code>, <code>tolerance</code></td>
+<td><code>down</code> may only fall, <code>up</code> may only rise; by how much it may wobble</td>
+</tr>
+<tr>
+<td><code>measured_at</code></td>
+<td>the commit it was measured on</td>
+</tr>
+<tr>
+<td><code>gate</code></td>
+<td><code>true</code>: checked on every pull request</td>
+</tr>
+<tr>
+<td><code>why</code>, <code>accepted_at</code></td>
+<td>the reason and commit of a worse value somebody accepted</td>
+</tr>
+</tbody>
+</table>
+<p>A verdict is <code>SAME</code>, <code>BETTER</code> or <code>WORSE</code>. A command that prints no number is a FAIL, never a 0. <code>--write</code> moves a better value in, and never a worse one.</p>
+<p><strong>The gated ones</strong> say how much of the code the dictionary can read:</p>
+<table>
+<thead>
+<tr>
+<th>Ratchet</th>
+<th>Counts</th>
+<th>Baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app_surface_phantom</code></td>
+<td>fields of the shared object read somewhere, set nowhere</td>
+<td>137, down</td>
+</tr>
+<tr>
+<td><code>app_surface_untied</code></td>
+<td>files whose <code>A</code> / <code>APP</code> the parse cannot tie to the shared object</td>
+<td>0, down</td>
+</tr>
+<tr>
+<td><code>code_dict_parse_errors</code></td>
+<td>app files the dictionary cannot parse</td>
+<td>0, down</td>
+</tr>
+<tr>
+<td><code>code_dict_dynamic</code></td>
+<td>statements whose table name is built at run time</td>
+<td>360, down</td>
+</tr>
+<tr>
+<td><code>code_dict_handles</code></td>
+<td>distinct database handle names that SQL is called through</td>
+<td>240, down</td>
+</tr>
+<tr>
+<td><code>code_dict_calls_ambiguous</code></td>
+<td>calls that land on more than one function</td>
+<td>385, down</td>
+</tr>
+<tr>
+<td><code>functions_outlined_pct</code></td>
+<td>named functions with an outline, in percent</td>
+<td>95.78, up (tolerance 0.5)</td>
+</tr>
+<tr>
+<td><code>table_contract_undeclared</code></td>
+<td>table writers not declared</td>
+<td>0, down</td>
+</tr>
+</tbody>
+</table>
+<p>The others (start-up bytes, memory, file length, vendored copies …) are measured locally and do not stop a pull request. All of them on one page:
+<code>code-facts ratchet --scorecard</code> (<a href="../DeveloperGuide/#92-changes-that-break-speed-or-memory">Developer Guide §9.2</a>). What to do about a WORSE:
+<a href="../JASADDeveloperGuide/#54-when-the-gate-says-worse">JASAD Developer Guide §5.4</a>.</p>
+<hr />
+<h2 id="7-the-where-used-chain">7. The where-used chain<a class="headerlink" href="#7-the-where-used-chain" title="Permanent link">&para;</a></h2>
+<p>An editor follows names. Our code is coupled through tables and the shared object's fields: two files that never call each other can meet in a table.
+<code>code-facts impact &lt;file&gt; &lt;function&gt;</code> follows that chain over the dictionary's rows, one hop:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Row (<code>Kind</code>)</th>
+<th>From</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>function</code></td>
+<td><code>CF_Function</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>writes table</code>, <code>sets field</code>: what this function changes</td>
+<td><code>CF_TableAccess</code>, <code>CF_FieldAccess</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>reads that table</code>, <code>reads that field</code>: every other function that reads it</td>
+<td>the same two</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>called by</code></td>
+<td><code>CF_Call</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>proved by</code>: the witnesses of all those files, <code>PROVES</code> before <code>NAMES</code>, with their last verdict</td>
+<td><code>CF_WitnessProof</code>; the verdict is read live</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>reaches users as</code>: at start-up, on first use, or not in the manifest</td>
+<td><code>CF_Module</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>What the function only READS is not followed, and neither are the readers of readers.</li>
+<li>A name with more than 40 reader functions is one summary row; <code>--all</code> lists them.</li>
+<li>A table name built at run time is shown and not followed.</li>
+<li><code>impact --changed</code> takes the functions whose lines differ from <code>origin/main</code> and joins their <code>proved by</code> rows. It runs nothing, and it refuses a
+  dictionary older than the change.</li>
+</ul>
+<hr />
+<h2 id="8-the-dictionary-saves-engine">8. The dictionary save's engine<a class="headerlink" href="#8-the-dictionary-saves-engine" title="Permanent link">&para;</a></h2>
+<p><strong>State, 2026-12-22: merged and live (bim-ootb pull request #4262); a pilot on one table.</strong> How to call it:
+<a href="../JASADDeveloperGuide/#6-saving-through-the-dictionary-a-pilot">JASAD Developer Guide §6</a>.</p>
+<p><strong>Why.</strong> Hand-written save statements, tests left out, measured 2026-12-22:</p>
+<table>
+<thead>
+<tr>
+<th>App</th>
+<th>Save statements</th>
+<th>Tables</th>
+<th>Files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Viewer</td>
+<td>225</td>
+<td>47</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Modeller</td>
+<td>100</td>
+<td>48</td>
+<td>21</td>
+</tr>
+<tr>
+<td>ERP</td>
+<td>678</td>
+<td>71</td>
+<td>59</td>
+</tr>
+</tbody>
+</table>
+<p>The apps also hold 4,195 read statements. Reads are free-form and are not in the dictionary save's scope.</p>
+<p><strong>The design: one text builder, used twice.</strong> <code>sqlOf(verb, table, columns)</code> returns the SQL text. The app calls it to run a save; the generator calls it to read one.
+So, for a literal row, the dictionary judges exactly the statement the app will run.</p>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>common/dict_save.js</code> is one pure file: no page, no state, no fetch</td>
+<td>it loads in the browser and in Node, so a witness runs the file that ships</td>
+</tr>
+<tr>
+<td>A table or column name must be a plain identifier (<code>^[A-Za-z_][A-Za-z0-9_]*$</code>); anything else is a named error before any SQL runs</td>
+<td>no text from a value can become SQL</td>
+</tr>
+<tr>
+<td>Names are written without quotes</td>
+<td>SQLite can silently take a quoted unknown name for a string; unquoted, it says there is no such column</td>
+</tr>
+<tr>
+<td>Values are always bound (<code>?</code>), in the row's own key order</td>
+<td>a value and its column cannot slip apart</td>
+</tr>
+<tr>
+<td><code>clear</code> is a separate verb</td>
+<td>a forgotten <code>where</code> cannot empty a table</td>
+</tr>
+<tr>
+<td><code>questions.json</code> is not read at run time</td>
+<td>that would cost a fetch at start-up. It is checked before a merge</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How the dictionary reads a call:</strong></p>
+<table>
+<thead>
+<tr>
+<th>In the call</th>
+<th>The row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a literal table name and literal keys</td>
+<td>judged by SQLite like any statement: <code>EXACT</code>, or <code>UNKNOWN</code> with <code>no_column</code> for a wrong name</td>
+</tr>
+<tr>
+<td>a literal table, a row built elsewhere</td>
+<td>the table and the writer are kept; the columns are a run-time part</td>
+</tr>
+<tr>
+<td>a table name that is not a literal</td>
+<td><code>DYNAMIC</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>How it was proved.</strong> The six old statements and the six new calls were run side by side on fresh databases and gave the same rows; each value still goes to the same
+column; the dictionary still names the writer; and planted mistakes were caught. The witness's own line, on the branch:</p>
+<div class="highlight"><pre><span></span><code>§DICT_SAVE_W verbs=4 shapes=5 sites=6 steps=10 same_rows=6/6 site_binding_same=6/6 text_same=6/6 frozen_same_as_before=6/6 hand_writes_left=0 dict_exact=6/6 writer_kept=Y contract=PASS(undeclared=0) page_loads_engine=Y engine_bytes=3721 planted=4/4 red=4/4 verdict=PASS
+</code></pre></div>
+<p><strong>What it is not.</strong> It is a pilot on one table. It has no update verb, and it is not joined to the ERP, which has its own save path with ids, stamps and a journal
+(<code>erp/ws_kernel.js</code>).</p>
+<hr />
+<h2 id="9-honest-limits">9. Honest limits<a class="headerlink" href="#9-honest-limits" title="Permanent link">&para;</a></h2>
+<p><strong>What it cannot see.</strong> SQL put together from pieces while the program runs; writes that never pass through SQL (geometry buffers, the shared
+object's fields: for those use <em>Find All References</em> of <a href="../JASADDeveloperGuide/#3-code-facts-the-repos-own-vs-code-extension-and-terminal-command">JASAD Developer Guide §3</a>). The numbers behind this section: <code>prompts/CODE_ARCHITECTURE_DESIGN.md</code> PART G.</p>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>What you see instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A table name built while the program runs</td>
+<td>a <code>DYNAMIC</code> row, listed and not guessed. The ERP's generic engine writes most tables that way, on purpose</td>
+</tr>
+<tr>
+<td>A statement no reference schema accepts</td>
+<td>an <code>UNKNOWN</code> row with its reason</td>
+</tr>
+<tr>
+<td>A function passed as a value, or wired to an event</td>
+<td>no row: "not proven", never "nobody calls it"</td>
+</tr>
+<tr>
+<td>The body of an SQL trigger</td>
+<td>the trigger's own table only</td>
+</tr>
+<tr>
+<td>A property-set name built at run time, or passed to a helper such as <code>pset(db, guid, name)</code></td>
+<td>no row, and <code>q @pset-flow</code> says so</td>
+</tr>
+<tr>
+<td>A condition inside an expression (<code>a &amp;&amp; b()</code>, <code>x ? y : z</code>)</td>
+<td>it stays in the text of its step</td>
+</tr>
+<tr>
+<td>Code of another project</td>
+<td>not supported: the tools name our three apps and assume our one shared object</td>
+</tr>
+</tbody>
+</table>
+<p>JASAD is a dictionary, a checker and a query language. It gives the map and the question language; forming the hypothesis stays with the person.</p>
+<hr />
+<h2 id="10-how-to-extend-it">10. How to extend it<a class="headerlink" href="#10-how-to-extend-it" title="Permanent link">&para;</a></h2>
+<p>Open an issue first (<a href="../DeveloperGuide/#10-contributing-issue-first-then-a-pull-request">Developer Guide §10</a>). Every addition brings its witness, with a case that must fail.</p>
+<p><strong>A saved question.</strong> Add a line to <code>devtools/code-facts/queries.json</code>: <code>name</code>, <code>what</code>, <code>example</code>, <code>query</code>. <code>$1</code> to <code>$9</code> are its arguments; they are put in as quoted strings,
+never as code. For yourself only, use <code>code-facts new question</code>; in your own file your name wins over the repo's.</p>
+<p><strong>A verb of the terminal command.</strong></p>
+<ol>
+<li>Write the logic as ONE file beside <code>devtools/code-facts/code-facts.js</code> that returns rows with named columns. <code>impact.js</code> is a model to copy.</li>
+<li>In <code>code-facts.js</code>, add its help row to <code>EXTRA</code> (or to <code>VERBS</code>, when the facts server answers it too), and its name under exactly one heading in <code>GROUPS</code>.
+   W-CF-QUERY fails when a verb is in no group, or in two.</li>
+<li>If VS Code should have it, the add-on's command calls the same file.</li>
+</ol>
+<p><strong>A rule of <code>advise</code>.</strong> Add a row to <code>RULES</code> in <code>devtools/code-facts/advise.js</code>: <code>name</code>, <code>severity</code>, <code>on</code>, <code>ci</code>. A <code>Warning</code> is only for what CI would fail. A rule that fires on more
+than 3 % of files is off by default; W-ADVISE counts it.</p>
+<p><strong>A shape the generator does not read.</strong> Teach <code>scripts/gen_code_dict.js</code> the shape in the same pull request that first uses it, and say so in the text. The pattern to follow
+is the dictionary save (<a href="#8-the-dictionary-saves-engine">§8</a>): the call becomes a statement, and the existing judge does the rest.</p>
+<p><strong>A ratchet.</strong> Add a line to <code>ratchets.json</code> (<a href="#6-the-ratchets">§6</a>) whose <code>how</code> is a command that already prints the number. Never invent a ceiling: the first value is the one
+measured on that commit.</p>
+<p><strong>What a table means on the touch panel.</strong> Add a line to <code>devtools/code-facts/light_model.json</code>, kept by hand.</p>
+<hr />
+<h2 id="11-the-sdk-how-it-will-be-packed">11. The SDK: how it will be packed<a class="headerlink" href="#11-the-sdk-how-it-will-be-packed" title="Permanent link">&para;</a></h2>
+<p><strong>State, 2026-12-22: a plan. Nothing of it is built.</strong> What you can download today is in the
+<a href="../JASADDeveloperGuide/#8-download">JASAD Developer Guide §8</a>.</p>
+<p><strong>The principle: the pack is made from rows.</strong> <code>devtools/sdk/sdk.json</code> will list what goes in (<code>from</code>, <code>to</code>, <code>why</code>), and <code>devtools/sdk/pack.js</code> will write
+<code>jasad-sdk-&lt;version&gt;.zip</code> from it. The terminal command's own files are not listed by hand: they are traced while its verbs run, so a new file cannot be left out.</p>
+<table>
+<thead>
+<tr>
+<th>In the zip</th>
+<th>From</th>
+<th>Today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bin/</code>, <code>lib/</code>: the terminal command</td>
+<td><code>devtools/code-facts/</code> and the files it loads</td>
+<td>34 of our files, 0.33 MB</td>
+</tr>
+<tr>
+<td><code>vendor/</code>: its libraries, with their licences</td>
+<td><code>espree</code>, <code>acorn</code>, <code>acorn-jsx</code>, <code>eslint-visitor-keys</code>, <code>sql.js</code></td>
+<td>taken from <code>node_modules</code></td>
+</tr>
+<tr>
+<td><code>addon/</code>: the VS Code add-on</td>
+<td><code>devtools/vscode/code-facts/</code></td>
+<td>82,926 bytes, already on the releases page</td>
+</tr>
+<tr>
+<td><code>starter/</code>: sample data</td>
+<td><code>devtools/code-facts/starter/</code></td>
+<td>in the repository</td>
+</tr>
+<tr>
+<td><code>witness_kit/</code></td>
+<td><code>witness_kit/</code></td>
+<td>in the repository</td>
+</tr>
+<tr>
+<td><code>common/dict_save.js</code>: the save engine</td>
+<td><a href="#8-the-dictionary-saves-engine">§8</a></td>
+<td>merged 2026-12-22</td>
+</tr>
+<tr>
+<td><code>docs/</code>: the hands-on sheet and the course book</td>
+<td>this site</td>
+<td>live</td>
+</tr>
+<tr>
+<td><code>LICENSE</code> (MIT), <code>VERSION</code></td>
+<td>the repository; the add-on's version</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Not in the zip:</strong> the built dictionary (59.8 MB, 14.2 MB gzipped). The SDK's first command builds it from a clone, in about 30 seconds.</p>
+<p><strong>The order:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>the pack, proved in an empty folder with no repository, no install and no network</td>
+<td>after the save pilot is merged</td>
+</tr>
+<tr>
+<td>2</td>
+<td>the unpacked SDK gives the same answers against a fresh clone as the commands inside the tree</td>
+<td>after step 1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>the zip attached to each release, beside the add-on</td>
+<td>the author decides</td>
+</tr>
+<tr>
+<td>not planned yet</td>
+<td>JASAD on another JavaScript codebase</td>
+<td>only when an outside developer asks</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+
+
+                
+  <h2 id="__comments">Feedback and questions</h2>
+  <p><small>Anyone can read these. To write, sign in with GitHub.</small></p>
+  <script src="https://giscus.app/client.js" data-repo="red1oon/BIMCompiler" data-repo-id="R_kgDORA12Lg" data-category="Announcements" data-category-id="DIC_kwDORA12Ls4DL3LB"
+    data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme"
+    data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
+  
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/red1oon/bim-ootb" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.linkedin.com/in/red1oon/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "toc.follow", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/fold-footnotes.js"></script>
+      
+        <script src="../../javascripts/bim_compiler_source.js"></script>
+      
+    
+  </body>
+</html>
