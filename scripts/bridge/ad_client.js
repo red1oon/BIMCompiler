@@ -37,7 +37,8 @@ function postLong(cfg, path, payload, timeoutMs) {
     req.end(body);
   });
 }
-async function post(cfg, path, payload, timeoutMs = 30000) {
+// The limit of one call: the argument, else BRIDGE_WS_TIMEOUT_MS (a witness that judges DOCUMENTS on a busy pilot sets it, §G6-o.1), else 30 s (the pusher's rule: after it the outcome is AMBIGUOUS, the push is PARKED).
+async function post(cfg, path, payload, timeoutMs = Number(process.env.BRIDGE_WS_TIMEOUT_MS) || 30000) {
   if (timeoutMs > 300000) return postLong(cfg, path, payload, timeoutMs);
   const ac = new AbortController(); const t = setTimeout(() => ac.abort(), timeoutMs);
   let res, txt;

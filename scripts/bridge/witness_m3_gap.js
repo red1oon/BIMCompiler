@@ -5,6 +5,8 @@
 //            quirk must be classed LEGACY-QUIRK with evidence, no scenario may die with ERROR.
 //   FINDINGS (the product): §GAP lines — each is a real difference between SQLite and legacy, classified. They are reported, not asserted away.
 'use strict';
+// §G6-o.1: M3 judges documents, not the transport - one WebService call gets 120 s here (the pusher's own 30 s rule is judged by witness_m1_outbox / witness_d7_second_call). A call that still runs out reads INCONCLUSIVE (§G6-o).
+if (!process.env.BRIDGE_WS_TIMEOUT_MS) process.env.BRIDGE_WS_TIMEOUT_MS = '120000';
 const fs = require('fs'), os = require('os'), path = require('path');
 const { execFileSync } = require('child_process');
 const Database = process.env.M3_SQLJS === '1' ? require('./sqljs_better.js') : require('better-sqlite3');   // §45.15b: M3_SQLJS=1 = the SQLite side on sql.js (WebAssembly, the browser's engine); default native
@@ -892,7 +894,8 @@ const DDO_DESC = { ddo: { composite: 'SyncOrder',
     DateOrdered: { path: 'date' }, DatePromised: { path: 'date' }, Description: { path: 'note' },
     IsInDispute: { const: 'N' }, IsInTransit: { const: 'N' }, IsApproved: { const: 'N' }, IsPrinted: { const: 'N' }, SendEMail: { const: 'N' } } },   // the window's Yes-No default (GridField.getDefault YesNo ⇒ N)
   lines: { serviceType: 'BridgeCreateDDOrderLine', table: 'DD_OrderLine', parent: 'DD_Order_ID', from: 'lines', lineNo: { col: 'Line', step: 10 },
-    fields: { AD_Org_ID: { const: C.org }, M_Product_ID: { path: 'product' }, M_Locator_ID: { path: 'from' }, M_LocatorTo_ID: { path: 'to' }, QtyEntered: { path: 'qty' }, QtyOrdered: { path: 'qty' }, IsInvoiced: { const: 'N' } } },
+    fields: { AD_Org_ID: { const: C.org }, M_Product_ID: { path: 'product' }, M_Locator_ID: { path: 'from' }, M_LocatorTo_ID: { path: 'to' }, QtyEntered: { path: 'qty' }, QtyOrdered: { path: 'qty' }, IsInvoiced: { const: 'N' },
+      DateOrdered: { path: 'date' }, DatePromised: { path: 'date' } } },   // §G6-n.3a: the window's line defaults (@DateOrdered@ / @DatePromised@ of the header)
   docAction: { serviceType: 'BridgeCompleteDDOrder', table: 'DD_Order', action: 'CO' } } };
 const ddoSpec = { keys: ['outcome', 'docstatus', 'lines', 'volume', 'weight', 'stock_delta', 'posted'], notCompared: {} };   // §G6-n: `posted` = the Posted button's state (§G6-l b)
 let ddoLink = null;
@@ -900,7 +903,7 @@ async function legacyDDO(f) {
   if (!ddoLink) { let bytes = null; ddoLink = await createLink({ cfg, persistence: { load: () => bytes, save: b => { bytes = Uint8Array.from(b); } }, descriptors: DDO_DESC }); }
   const locs = [...new Set(f.lines.flatMap(l => [l.from + ':' + l.product, l.to + ':' + l.product]))], s0 = {};
   for (const k of locs) { const [lo, p] = k.split(':'); s0[k] = await locStock(+p, +lo); }
-  const uid = ddoLink.submit('ddo', { date: (f.date || TODAY) + ' 00:00:00', note: 'M3 ' + f.id, lines: f.lines });
+  const dd = (f.date || TODAY) + ' 00:00:00', uid = ddoLink.submit('ddo', { date: dd, note: 'M3 ' + f.id, lines: f.lines.map(l => ({ ...l, date: dd })) });
   await ddoLink.drain(); const st = ddoLink.store.get(uid);
   if (st.state !== 'CONFIRMED' && /not allowed|No permission|Unknown web service/i.test(st.error || '')) throw new Error('§WS_CONFIG ' + st.error);
   if (st.state !== 'CONFIRMED') return { outcome: 'REJECTED', reason: (st.error || '').slice(0, 120) };
@@ -1106,6 +1109,11 @@ function kernelCash(mut = 0, mode = null) {
       const cr = KS.push(CASH_DESC[f.split ? 'cashSaved' : f.composite ? 'cashComposite' : 'cash'], { name: 'M3 ' + f.id + ' ' + Date.now().toString(36), date: d, note: 'M3 ' + f.id, lines: [{ inv: ir.id, amt: (cents(inv.grandtotal) + mut) / 100 }] }, null, COMP);
       if (!cr.ok) return kRej(cr);
       if (f.split) { const a = KS.act('c_cash', cr.id, 'CO'); if (!a.ok) return kRej(a); }
+      // §G6-n.4 the mode control: under Q nothing posts at Complete (DocumentEngine :349); the kernel's Tenant Accounting Processor (AD_Process 53187) posts the committed documents afterwards, as legacy's does.
+      //   It leaves a document completed under 2 s ago for its next run (ClientAcctProcessor :57), so it is run until the journal is posted (at most 5 times; the kernel's clock moves 1 s per call).
+      if (mode === 'Q') { let n = 0; const unposted = () => kq('SELECT posted FROM c_cash WHERE c_cash_id=?', [cr.id])[0].posted !== 'Y';
+        while (unposted() && n < 5) { n++; KS.runProcess(53187, { AD_Table_ID: 735 }); KS.runProcess(53187, { AD_Table_ID: 407 }); }
+        log(`§M3_KERNEL_ACCT_PROCESSOR cash=${cr.id} mode=Q runs=${n} posted=${!unposted()}`); }
       const h = kq('SELECT docstatus, statementdifference, posted FROM c_cash WHERE c_cash_id=?', [cr.id])[0];
       const al = kq('SELECT al.c_allocationhdr_id, al.amount, al.c_cashline_id, h.docstatus FROM c_allocationline al JOIN c_allocationhdr h ON h.c_allocationhdr_id=al.c_allocationhdr_id WHERE al.c_invoice_id=? ORDER BY al.c_allocationline_id', [ir.id]);
       const hid = al[0] && al[0].c_allocationhdr_id, inv2 = kq('SELECT ispaid FROM c_invoice WHERE c_invoice_id=?', [ir.id])[0], bp1 = KS.bpOf(BP);
@@ -1164,7 +1172,7 @@ function kernelDDO(mut = 0) {
   return async f => {
     const { KS, kq } = await kx(), locs = [...new Set(f.lines.flatMap(l => [l.from + ':' + l.product, l.to + ':' + l.product]))], s0 = {};
     for (const k of locs) { const [lo, p] = k.split(':'); s0[k] = kLoc(kq, +p, +lo); }
-    const r = KS.push(DDO_DESC.ddo, { date: (f.date || TODAY) + ' 00:00:00', note: 'M3 ' + f.id, lines: f.lines.map((l, i) => ({ ...l, qty: l.qty + (i === 0 ? mut : 0) })) }, null, COMP);
+    const dd = (f.date || TODAY) + ' 00:00:00', r = KS.push(DDO_DESC.ddo, { date: dd, note: 'M3 ' + f.id, lines: f.lines.map((l, i) => ({ ...l, date: dd, qty: l.qty + (i === 0 ? mut : 0) })) }, null, COMP);
     if (!r.ok) return kRej(r);
     const h = kq('SELECT docstatus, volume, weight, posted FROM dd_order WHERE dd_order_id=?', [r.id])[0], ls = kq('SELECT m_product_id, qtyordered, qtyreserved, qtydelivered FROM dd_orderline WHERE dd_order_id=?', [r.id]);
     const sd = {}; for (const k of locs) { const [lo, p] = k.split(':'); const dlt = kLoc(kq, +p, +lo) - s0[k]; if (dlt) sd[k] = dlt; }
@@ -1305,32 +1313,70 @@ const quirks = [
   tick('O2C');
   // F9 BACK-DATE COSTING (spec §78): CLEAN product 141 (Weeder, costed 30, no harness history). Receipt TODAY, then sales dated BEFORE it. Run alone: M3_ONLY=F9
   if (!only || only.startsWith('F9')) {
-    const F9P = 141, ctxF = { cfg, query, createLink, gb, seed, E, DP, SCHEMA, SCHEMA2, TODAY, cents, lc, fmtPostings, legacyFactsOf, locStock, taxRows, taxById, taxChildren, log, product: F9P, qty: 2, price: 8, idBase: 94000 };
-    const P2F = require('./cycle_p2p')(ctxF);
-    for (const [i, st] of ['PO', 'RCPT'].entries()) rows.push(...await R.run([{ ...P2F.scenario(st, i), id: 'F9-' + st }], { keys: P2F.KEYS[st], notCompared: {} }, quirks, { log }));
-    const costFmtF = rs => rs.map(c => `${c.c_acctschema_id}:${Number(c.currentcostprice)}@${Number(c.currentqty)}/${Number(c.cumulatedamt)}`).sort().join('|') || 'none';
-    const costStateL = async () => costFmtF((await query(cfg, 'QueryMCost', `M_Product_ID=${F9P} AND C_AcctSchema_ID IN (${SCHEMA},${SCHEMA2}) AND AD_Org_ID=0 AND M_AttributeSetInstance_ID=0 AND M_CostElement_ID=${AVG_EL}`)).map(lc));
-    const costStateS = () => costFmtF(gb.prepare('SELECT c_acctschema_id, currentcostprice, currentqty, cumulatedamt FROM m_cost WHERE m_product_id=? AND m_costelement_id=? AND c_acctschema_id IN (?,?)').all(F9P, AVG_EL, SCHEMA, SCHEMA2));
-    const rcptL = async () => P2F.L.rcpt ? await legacyFactsOf(319, P2F.L.rcpt, SCHEMA) : 'none';
-    const f9Spec = { keys: [...spec.keys, 'cost_state', 'books_receipt_after'], notCompared: {} };
-    const f9sale = (id, date, qty) => ({ id, facts: { doctype: POSDT, date, lines: [{ product: F9P, qty }] },
-      legacy: async f => { const r = await legacyRun(f); if (r.outcome === 'COMPLETED') { r.cost_state = await costStateL(); r.books_receipt_after = await rcptL(); } return r; },
-      local: async f => { const r = await localRun(0)(f); if (r.outcome === 'COMPLETED') { r.cost_state = costStateS(); r.books_receipt_after = P2F.S.rcpt ? (fmtPostings(DP.derivePostings(gb, { table: 'M_InOut', id: P2F.S.rcpt }, SCHEMA).lines)) : 'none'; } return r; } });
-    // §F9_NOT_VACUOUS: the history price of the back-date must differ from the current m_cost price, else the scenario cannot tell history from current cost
-    { const mc = gb.prepare('SELECT currentcostprice p FROM m_cost WHERE m_product_id=? AND c_acctschema_id=? AND m_costelement_id=?').get(F9P, SCHEMA, AVG_EL), ct = gb.prepare('SELECT m_costtype_id t FROM c_acctschema WHERE c_acctschema_id=?').get(SCHEMA).t;
-      const h = DP.costHistoryAt(gb, F9P, SCHEMA, ct, AVG_EL, '2026-09-15');
-      out('§F9_NOT_VACUOUS', h && Number(h.newcostprice) !== Number(mc.p) ? true : 'INCONCLUSIVE', `history price at 2026-09-15 = ${h && h.newcostprice} (hid ${h && h.hid}) vs m_cost price now = ${mc.p}`); }
-    const f9rows = [];
-    for (const [id, date, qty] of [['F9a-sale-backdated-before-receipt', '2026-09-15', 1], ['F9b-second-sale-same-backdate', '2026-09-15', 1], ['F9c-sale-today-after-backdated', TODAY, 1], ['F9d-backdated-sale-beyond-history-qty', '2026-09-15', 1000]])
-      f9rows.push(...await R.run([f9sale(id, date, qty)], f9Spec, quirks, { log }));
-    rows.push(...f9rows);
-    out('§F9_COMPLETED', f9rows.slice(0, 3).every(r => r.legacy.outcome === 'COMPLETED' && r.legacy.postings_shipment !== 'REFUSED:Posted=E') && f9rows[3].legacy.postings_shipment === 'REFUSED:Posted=E' ? true : 'INCONCLUSIVE',
-      `legacy: a/b/c completed+posted, d refused ⇒ shipments ${f9rows.map(r => r.legacy.postings_shipment).join(' ; ')}`);
-    // negative control: perturb the SQLite history price (+0.01) — the SAME sale must surface as a SQLITE-GAP on the shipment books and the cost state
-    gb.prepare('UPDATE m_costhistory SET newcostprice = CAST(newcostprice AS REAL) + 0.01 WHERE m_product_id=?').run(F9P);
-    const fneg = await R.run([{ ...f9sale('NEG-f9-history-price', '2026-09-15', 1) }], f9Spec, quirks, { log });
-    out('§F9_NEGATIVE_CONTROL', fneg[0].verdict === 'SQLITE-GAP' && ['postings_shipment', 'cost_state'].every(k => fneg[0].gaps.some(g => g.key === k)), `+0.01 on the SQLite history price ⇒ ${fneg[0].verdict} gaps=${fneg[0].gaps.map(g => g.key).join(',')}`);
-    log(`§F9_STATE legacy_cost=${await costStateL()}`);
+    // §G6-g: the arm's SQLite side = the SHIPPED kernel by default; M3_F9_ENGINE=fork = the old scripts/ side (below, unchanged)
+    const kernelF = process.env.M3_F9_ENGINE === 'fork' ? null : await kernelOnce();
+    log(`§M3_ENGINE arm=F9 side=${kernelF ? 'kernel ootb=' + kernelF.sha : 'FORK (scripts/doc_poster.js + erp_engine.js)'}`); if (!kernelF) forkArms.push('F9');
+    if (kernelF) {
+      const F9P = 141, BACK = '2026-09-15', kq = kernelF.q, KR = kernelF.readers({ fmtPostings, cents, SCHEMA, SCHEMA2 });
+      const base = { cfg, query, createLink, gb, seed, E, DP, SCHEMA, SCHEMA2, TODAY, cents, lc, fmtPostings, legacyFactsOf, locStock, taxRows, taxById, taxChildren, log, product: F9P, kernel: kernelF };
+      // the back-date's own history quantity, both sides, every run: a receipt DATED AT THE BACK-DATE (4 @ 5.00), then the receipt of today (2 @ 8.00). ONE adoption (before F9-PO0's kernel push), the rest chains.
+      const P0 = require('./cycle_p2p')({ ...base, qty: 4, price: 5, rcptDate: BACK, idBase: 93000, adopt: { warehouse: C.wh, dates: [BACK] } });
+      const P2F = require('./cycle_p2p')({ ...base, qty: 2, price: 8, idBase: 94000, adopt: false });
+      for (const [i, st] of ['PO', 'RCPT'].entries()) rows.push(...await R.run([{ ...P0.scenario(st, i), id: 'F9-' + st + '0' }], { keys: P0.KEYS[st], notCompared: {} }, quirks, { log }));
+      for (const [i, st] of ['PO', 'RCPT'].entries()) rows.push(...await R.run([{ ...P2F.scenario(st, i), id: 'F9-' + st }], { keys: P2F.KEYS[st], notCompared: {} }, quirks, { log }));
+      const costFmtF = rs => rs.map(c => `${c.c_acctschema_id}:${Number(c.currentcostprice)}@${Number(c.currentqty)}/${Number(c.cumulatedamt)}`).sort().join('|') || 'none';
+      const costStateL = async () => costFmtF((await query(cfg, 'QueryMCost', `M_Product_ID=${F9P} AND C_AcctSchema_ID IN (${SCHEMA},${SCHEMA2}) AND AD_Org_ID=0 AND M_AttributeSetInstance_ID=0 AND M_CostElement_ID=${AVG_EL}`)).map(lc));
+      const costStateK = () => costFmtF(kq('SELECT c_acctschema_id, currentcostprice, currentqty, cumulatedamt FROM m_cost WHERE m_product_id=? AND m_costelement_id=? AND c_acctschema_id IN (?,?) AND ad_org_id=0 AND m_attributesetinstance_id=0', [F9P, AVG_EL, SCHEMA, SCHEMA2]));
+      const rcptL = async () => P2F.L.rcpt ? await legacyFactsOf(319, P2F.L.rcpt, SCHEMA) : 'none';
+      const f9Spec = { keys: [...spec.keys, 'cost_state', 'books_receipt_after'], notCompared: {} };
+      const f9sale = (id, date, qty) => ({ id, facts: { doctype: POSDT, date, lines: [{ product: F9P, qty }] },
+        legacy: async f => { const r = await legacyRun(f); if (r.outcome === 'COMPLETED') { r.cost_state = await costStateL(); r.books_receipt_after = await rcptL(); } return r; },
+        local: async f => { const r = await kernelRun(0)(f); if (r.outcome === 'COMPLETED') { r.cost_state = costStateK(); r.books_receipt_after = P2F.Kt.rcpt ? KR.facts(319, P2F.Kt.rcpt, SCHEMA) : 'none'; } return r; } });
+      // §F9_NOT_VACUOUS on the kernel's own rows: the history price the back-date reads (newest processed-detail history at/before it, schema of the detail) must differ from the cost row's price now
+      { const mc = kq('SELECT currentcostprice p FROM m_cost WHERE m_product_id=? AND c_acctschema_id=? AND m_costelement_id=? AND ad_org_id=0 AND m_attributesetinstance_id=0', [F9P, SCHEMA, AVG_EL])[0] || {};
+        const h = kq("SELECT h.m_costhistory_id hid, h.newcostprice p, h.newqty q FROM m_costhistory h JOIN m_costdetail cd ON cd.m_costdetail_id=h.m_costdetail_id WHERE h.m_product_id=? AND cd.c_acctschema_id=? AND h.m_costelement_id=? AND cd.processed='Y' AND substr(h.dateacct,1,10)<=? ORDER BY h.m_costhistory_id DESC LIMIT 1", [F9P, SCHEMA, AVG_EL, BACK])[0];
+        out('§F9_NOT_VACUOUS', h && Number(h.p) !== Number(mc.p) ? true : 'INCONCLUSIVE', `kernel history at ${BACK} = ${h && h.p}@${h && h.q} (hid ${h && h.hid}) vs kernel m_cost price now = ${mc.p}`); }
+      const f9rows = [];
+      for (const [id, date, qty] of [['F9a-sale-backdated-before-receipt', BACK, 1], ['F9b-second-sale-same-backdate', BACK, 1], ['F9c-sale-today-after-backdated', TODAY, 1], ['F9d-backdated-sale-beyond-history-qty', BACK, 1000]])
+        f9rows.push(...await R.run([f9sale(id, date, qty)], f9Spec, quirks, { log }));
+      rows.push(...f9rows);
+      out('§F9_COMPLETED', f9rows.slice(0, 3).every(r => r.legacy.outcome === 'COMPLETED' && r.legacy.postings_shipment !== 'REFUSED:Posted=E') && f9rows[3].legacy.postings_shipment === 'REFUSED:Posted=E' ? true : 'INCONCLUSIVE',
+        `legacy: a/b/c completed+posted, d refused ⇒ shipments ${f9rows.map(r => r.legacy.postings_shipment).join(' ; ')}`);
+      // negative control: +0.01 on the KERNEL's history price of the product — the SAME back-dated sale must surface as a SQLITE-GAP on the shipment books and the cost state
+      kernelF.k.db.run('UPDATE m_costhistory SET newcostprice = CAST(newcostprice AS REAL) + 0.01 WHERE m_product_id=?', [F9P]);
+      const fneg = await R.run([{ ...f9sale('NEG-f9-history-price', BACK, 1) }], f9Spec, quirks, { log });
+      out('§F9_NEGATIVE_CONTROL', fneg[0].legacy.outcome !== 'COMPLETED' || fneg[0].sqlite.outcome !== 'COMPLETED' ? 'INCONCLUSIVE' : fneg[0].verdict === 'SQLITE-GAP' && ['postings_shipment', 'cost_state'].every(k => fneg[0].gaps.some(g => g.key === k)),
+        `+0.01 on the kernel history price ⇒ ${fneg[0].verdict} gaps=${fneg[0].gaps.map(g => g.key).join(',')}`);
+      log(`§F9_STATE legacy_cost=${await costStateL()} kernel_cost=${costStateK()}`);
+    } else {
+      const F9P = 141, ctxF = { cfg, query, createLink, gb, seed, E, DP, SCHEMA, SCHEMA2, TODAY, cents, lc, fmtPostings, legacyFactsOf, locStock, taxRows, taxById, taxChildren, log, product: F9P, qty: 2, price: 8, idBase: 94000 };
+      const P2F = require('./cycle_p2p')(ctxF);
+      for (const [i, st] of ['PO', 'RCPT'].entries()) rows.push(...await R.run([{ ...P2F.scenario(st, i), id: 'F9-' + st }], { keys: P2F.KEYS[st], notCompared: {} }, quirks, { log }));
+      const costFmtF = rs => rs.map(c => `${c.c_acctschema_id}:${Number(c.currentcostprice)}@${Number(c.currentqty)}/${Number(c.cumulatedamt)}`).sort().join('|') || 'none';
+      const costStateL = async () => costFmtF((await query(cfg, 'QueryMCost', `M_Product_ID=${F9P} AND C_AcctSchema_ID IN (${SCHEMA},${SCHEMA2}) AND AD_Org_ID=0 AND M_AttributeSetInstance_ID=0 AND M_CostElement_ID=${AVG_EL}`)).map(lc));
+      const costStateS = () => costFmtF(gb.prepare('SELECT c_acctschema_id, currentcostprice, currentqty, cumulatedamt FROM m_cost WHERE m_product_id=? AND m_costelement_id=? AND c_acctschema_id IN (?,?)').all(F9P, AVG_EL, SCHEMA, SCHEMA2));
+      const rcptL = async () => P2F.L.rcpt ? await legacyFactsOf(319, P2F.L.rcpt, SCHEMA) : 'none';
+      const f9Spec = { keys: [...spec.keys, 'cost_state', 'books_receipt_after'], notCompared: {} };
+      const f9sale = (id, date, qty) => ({ id, facts: { doctype: POSDT, date, lines: [{ product: F9P, qty }] },
+        legacy: async f => { const r = await legacyRun(f); if (r.outcome === 'COMPLETED') { r.cost_state = await costStateL(); r.books_receipt_after = await rcptL(); } return r; },
+        local: async f => { const r = await localRun(0)(f); if (r.outcome === 'COMPLETED') { r.cost_state = costStateS(); r.books_receipt_after = P2F.S.rcpt ? (fmtPostings(DP.derivePostings(gb, { table: 'M_InOut', id: P2F.S.rcpt }, SCHEMA).lines)) : 'none'; } return r; } });
+      // §F9_NOT_VACUOUS: the history price of the back-date must differ from the current m_cost price, else the scenario cannot tell history from current cost
+      { const mc = gb.prepare('SELECT currentcostprice p FROM m_cost WHERE m_product_id=? AND c_acctschema_id=? AND m_costelement_id=?').get(F9P, SCHEMA, AVG_EL), ct = gb.prepare('SELECT m_costtype_id t FROM c_acctschema WHERE c_acctschema_id=?').get(SCHEMA).t;
+        const h = DP.costHistoryAt(gb, F9P, SCHEMA, ct, AVG_EL, '2026-09-15');
+        out('§F9_NOT_VACUOUS', h && Number(h.newcostprice) !== Number(mc.p) ? true : 'INCONCLUSIVE', `history price at 2026-09-15 = ${h && h.newcostprice} (hid ${h && h.hid}) vs m_cost price now = ${mc.p}`); }
+      const f9rows = [];
+      for (const [id, date, qty] of [['F9a-sale-backdated-before-receipt', '2026-09-15', 1], ['F9b-second-sale-same-backdate', '2026-09-15', 1], ['F9c-sale-today-after-backdated', TODAY, 1], ['F9d-backdated-sale-beyond-history-qty', '2026-09-15', 1000]])
+        f9rows.push(...await R.run([f9sale(id, date, qty)], f9Spec, quirks, { log }));
+      rows.push(...f9rows);
+      out('§F9_COMPLETED', f9rows.slice(0, 3).every(r => r.legacy.outcome === 'COMPLETED' && r.legacy.postings_shipment !== 'REFUSED:Posted=E') && f9rows[3].legacy.postings_shipment === 'REFUSED:Posted=E' ? true : 'INCONCLUSIVE',
+        `legacy: a/b/c completed+posted, d refused ⇒ shipments ${f9rows.map(r => r.legacy.postings_shipment).join(' ; ')}`);
+      // negative control: perturb the SQLite history price (+0.01) — the SAME sale must surface as a SQLITE-GAP on the shipment books and the cost state
+      gb.prepare('UPDATE m_costhistory SET newcostprice = CAST(newcostprice AS REAL) + 0.01 WHERE m_product_id=?').run(F9P);
+      const fneg = await R.run([{ ...f9sale('NEG-f9-history-price', '2026-09-15', 1) }], f9Spec, quirks, { log });
+      out('§F9_NEGATIVE_CONTROL', fneg[0].verdict === 'SQLITE-GAP' && ['postings_shipment', 'cost_state'].every(k => fneg[0].gaps.some(g => g.key === k)), `+0.01 on the SQLite history price ⇒ ${fneg[0].verdict} gaps=${fneg[0].gaps.map(g => g.key).join(',')}`);
+      log(`§F9_STATE legacy_cost=${await costStateL()}`);
+  
+    }
   }
   tick('F9');
   // FULL CYCLE Purchase-to-Pay (spec §65)
@@ -1493,12 +1539,18 @@ const quirks = [
   let refused = false; try { R.classify('x', [{ key: 'k' }], [{ scenario: 'x', key: 'k' }]); } catch (e) { refused = true; }
   out('§M3_QUIRK_NEEDS_EVIDENCE', refused, 'a quirk entry with no evidence is refused');
 
+  // §G6-o: a transport refusal on a side judges nothing (INCONCLUSIVE); a document refusal still is a difference
+  { const sp1 = { keys: ['outcome', 'docstatus'], notCompared: {} }, quiet = { log: () => {} }, done = async () => ({ outcome: 'COMPLETED', docstatus: 'CO' });
+    const t1 = await R0.run([{ id: 'x-transport', facts: {}, legacy: async () => ({ outcome: 'REJECTED', reason: 'AMBIGUOUS: §AD_NET AbortError: This operation was aborted' }), local: done }], sp1, [], quiet);
+    const t2 = await R0.run([{ id: 'x-refusal', facts: {}, legacy: async () => ({ outcome: 'REJECTED', reason: 'Failed when processing document: Period Closed' }), local: done }], sp1, [], quiet);
+    out('§M3_TRANSPORT_IS_INCONCLUSIVE', t1[0].verdict === 'INCONCLUSIVE' && t1[0].gaps.length === 0 && t1[0].inconclusive.length === 2 && t2[0].verdict === 'SQLITE-GAP' && t2[0].gaps.length === 2,
+      `transport refusal => ${t1[0].verdict} gaps=${t1[0].gaps.length}; document refusal => ${t2[0].verdict} gaps=${t2[0].gaps.length}`); }
   const gaps = rows.flatMap(r => r.gaps).filter(g => g.verdict === 'SQLITE-GAP');
   const incKeys = rows.flatMap(r => r.inconclusive.map(i => r.id + '/' + i.key));
   if (incKeys.length) incon++;
   log(`§M3_INCONCLUSIVE_KEYS ${incKeys.join(',') || 'none'}`);
   log(`§M3_FINDINGS sqlite_gaps=${gaps.length} (${[...new Set(rows.filter(r => r.verdict === 'SQLITE-GAP').map(r => r.id))].join(',') || 'none'}) — these are the parallel-run product, not harness failures`);
   tick('harness-checks');
-  log(`§M3_VERDICT HARNESS-${fails ? 'FAIL' : incon ? 'PASS-with-INCONCLUSIVE' : 'PASS'} fails=${fails} inconclusive=${incon} findings=${gaps.length} inconclusive_keys=${incKeys.length} kernel_arms=${['S-corpus', 'S12-void', 'O2C', 'P2P', 'MOVE', 'PAY', 'INV', 'PI', 'REQ', 'CASH', 'GLJ', 'BS', 'PJI', 'DDO'].filter(a => !forkArms.includes(a)).join(',') || 'none'} fork_arms=${forkArms.concat(['F9']).join(',')}`);
+  log(`§M3_VERDICT HARNESS-${fails ? 'FAIL' : incon ? 'PASS-with-INCONCLUSIVE' : 'PASS'} fails=${fails} inconclusive=${incon} findings=${gaps.length} inconclusive_keys=${incKeys.length} kernel_arms=${['S-corpus', 'S12-void', 'O2C', 'F9', 'P2P', 'MOVE', 'PAY', 'INV', 'PI', 'REQ', 'CASH', 'GLJ', 'BS', 'PJI', 'DDO'].filter(a => !forkArms.includes(a)).join(',') || 'none'} fork_arms=${forkArms.join(',') || 'none'}`);
   process.exit(fails ? 1 : 0);
 })().catch(e => { log('§M3_VERDICT HARNESS-FAIL exception ' + e.stack); process.exit(2); });

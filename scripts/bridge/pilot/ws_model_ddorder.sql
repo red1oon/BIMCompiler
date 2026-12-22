@@ -53,3 +53,15 @@ BEGIN
   FROM ad_column c WHERE c.ad_table_id=t AND c.columnname IN ('IsInvoiced')
     AND NOT EXISTS (SELECT 1 FROM ws_webservicefieldinput f WHERE f.ws_webservicetype_id=tid AND f.ad_column_id=c.ad_column_id);
 END $$;
+-- 2026-12-22 (spec §G6-n.3a): the window's line carries DateOrdered / DatePromised (AD_Column defaults @DateOrdered@ / @DatePromised@ of the header); with Libero's MFG_Validator awake a line
+-- without them is refused ("Fill mandatory fields: Date Ordered", PP_MRP) ⇒ the line type takes the two columns. Idempotent (adds only missing inputs).
+DO $$
+DECLARE tid int; t int;
+BEGIN
+  tid := (SELECT ws_webservicetype_id FROM ws_webservicetype WHERE value='BridgeCreateDDOrderLine');
+  t := (SELECT ad_table_id FROM ad_table WHERE tablename='DD_OrderLine');
+  INSERT INTO ws_webservicefieldinput(ad_client_id,ad_column_id,ad_org_id,created,createdby,isactive,updated,updatedby,ws_webservicefieldinput_id,ws_webservicetype_id,ws_webservicefieldinput_uu)
+  SELECT 11,c.ad_column_id,0,now(),100,'Y',now(),100,nextidfunc((SELECT ad_sequence_id FROM ad_sequence WHERE name='WS_WebServiceFieldInput')::int,'N'::varchar),tid,gen_random_uuid()
+  FROM ad_column c WHERE c.ad_table_id=t AND c.columnname IN ('DateOrdered','DatePromised')
+    AND NOT EXISTS (SELECT 1 FROM ws_webservicefieldinput f WHERE f.ws_webservicetype_id=tid AND f.ad_column_id=c.ad_column_id);
+END $$;

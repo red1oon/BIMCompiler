@@ -10,6 +10,7 @@
 // A side may report a key as 'INCONCLUSIVE:<reason>' when its own reference result cannot be obtained (e.g. legacy posting errored).
 // That is neither MATCH nor a gap — it is listed, never silently passed (witness law: INCONCLUSIVE, not PASS).
 const isInc = v => typeof v === 'string' && v.startsWith('INCONCLUSIVE:');
+const TRANSPORT = /^(AMBIGUOUS|NOT_SENT)\b|§AD_NET|§AD_HTTP/;   // ad_client.js bridgeError kinds as the pusher stores them (`AMBIGUOUS: §AD_NET AbortError: …`)
 function diff(a, b, spec) {
   const out = [];
   for (const k of spec.keys) {
@@ -41,6 +42,15 @@ async function run(scenarios, spec, quirks, opts = {}) {
       log(`§SCN_ERROR ${sc.id} legacy=${JSON.stringify(L.error || null)} sqlite=${JSON.stringify(S.error || null)}`);
       if (process.env.SHOPDAY_VERBOSE && (S.stack || L.stack)) log(`§SCN_ERROR_STACK ${sc.id} ${String(S.stack || L.stack).split('\n').slice(0, 4).join(' <- ').slice(0, 400)}`);
       rows.push({ id: sc.id, verdict: 'ERROR', gaps: [], inconclusive: [], legacy: L, sqlite: S }); continue;
+    }
+    // §G6-o (prompts/SQLiteIDEMPIERE.md): a side REFUSED by the TRANSPORT (timeout / reset / never sent: ad_client.js bridgeError kinds, text §AD_NET / §AD_HTTP) gave no answer about the document -
+    //   that is neither a MATCH nor a SQLITE-GAP. Every key of the row is INCONCLUSIVE and the row says so (witness law: nothing judged = INCONCLUSIVE, never a finding).
+    const tp = [L, S].map(x => x && x.outcome === 'REJECTED' && TRANSPORT.test(String(x.reason || '')) ? String(x.reason) : null);
+    if (tp[0] || tp[1]) {
+      const inc = spec.keys.map(k => ({ key: k, legacy: L[k], sqlite: S[k], inconclusive: true, verdict: 'INCONCLUSIVE' }));
+      log(`§SCN_TRANSPORT ${sc.id} legacy=${JSON.stringify(tp[0])} sqlite=${JSON.stringify(tp[1])} - no answer from that side, the row judges nothing`);
+      log(`§SCN ${sc.id} INCONCLUSIVE compared=0 inconclusive=${inc.length}`);
+      rows.push({ id: sc.id, verdict: 'INCONCLUSIVE', gaps: [], inconclusive: inc, legacy: L, sqlite: S }); continue;
     }
     const gaps = classify(sc.id, diff(L, S, spec), quirks);
     const real = gaps.filter(g => g.verdict !== 'INCONCLUSIVE'), inc = gaps.filter(g => g.verdict === 'INCONCLUSIVE');
