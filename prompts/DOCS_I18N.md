@@ -241,6 +241,8 @@ on_pages=43`. After: `§I18N raw-paths build=es pages=6 rewritten=138` (the same
 `… broken=1 on_pages=1 first=["es/4D5DAnalysis -> ../assets/images/zz_not_there.png"]`. The two builds differ in 43 files, all under a language folder: no
 English file changed. **Found, not this item's:** W-DOCS-I18N **I11 FAILS before and after** (`USER_GUIDE.de / .es / .fr … en=110 tr=107 at line 86`: an
 English edit of `USER_GUIDE.md` was not carried into its translations, §6g).
+**Published, fetched back (2026-12-22 09:57 UTC, master `ae312c520`):** `§GUARD result=PASS` live=1329 new=1329, canaries 200; `/ms/CLASH_DETECTION/`
+points at `../../assets/images/…` → 200 (the old path 404); `/ja/JASADCourse/` 121 pictures and its PDF 200; the English page unchanged.
 
 ## 7. Open, one question at a time (owner)
 1. ~~Reviewers~~: decided, none (§6b).

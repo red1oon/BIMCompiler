@@ -1152,6 +1152,61 @@ You are the builder of ONE batch of an existing, specified lane. Do not redesign
 - Your final report (plain text, no praise, no summary of method): the issue and PR numbers; the `§DICT_SAVE_W`, `§MANIFEST_CHECK`, `§BROKEN`, `§CI_LOCAL` lines copied whole; moved X of N by table; every site that stays with its reason; the page × file table; the ratchet's old and new value; anything that failed BEFORE your change too (name it, do not fix it); anything you were unsure of. If something in this brief contradicts the roadmap section, the roadmap wins: say where.
 - Append your status to nothing: the lead writes the roadmap's STATUS from your report.
 
+### B3b — BUILD SPEC (2026-12-22, twenty-fourth session; by the lead; ONE bim-ootb PR)
+
+**Measured first (bim-ootb main `4b6862718`; a scratch parse of the two files and a private dictionary, neither kept).** The 27 saves that
+stayed "only for the one-by-one form" are 25 in `modeller/dxf2bim/ifc_extract_core.js` and 2 on line 93 of `modeller/tools/extract_ifc2db.js`.
+Each is `const st = db.prepare('<text>')`, set once, never used but by `st.run(…)`.
+
+| How the statement is run | Statements | Can be paired by the parse |
+|---|---|---|
+| once, its values as plain arguments (`st.run(a, b)`) | 23 (21 extractor, 2 tool) | yes |
+| from several places, each run as plain arguments (`project_metadata` 6 runs, `spatial_structure` 2, `rel_aggregates` 2) | 3 | yes, run by run |
+| once, a spread among the values (`wbStmt.run(w.guid, ...w.b)`, `element_world_bbox`) | 1 | **no**: six of its seven values are not written at the call. It stays, with that reason |
+So **26 can move, not 27.** Schema: each of the extractor's 24 tables has its `CREATE` in the same file; the tool's two read the app's ONE
+`CREATE` (the extractor's). The extractor holds no engine call today and looks up no global for it; its node callers (the command-line tool,
+about twenty witnesses) have no `DictSave` global. The handle it writes to takes values one by one (better-sqlite3 under node; in the page
+`sqljsDb()` of the same file wraps sql.js into that shape), so the form of a run is part of what a move must keep.
+
+1. **The freeze script reads every run of a prepared statement** (`scripts/dict_save_freeze.js` `runOf`, the ONE reader, used for the old
+   statement and for the engine call alike).
+   - A run is in one of two forms: ONE array literal (as today), or **two or more plain arguments, none a spread** (`each`). One argument
+     that is not an array literal stays REFUSED (a value, or an array of values: the parse cannot tell, and the tooling never guesses).
+   - A statement may be run from several places. Every run has the same form and as many values as the statement has `?`; else REFUSED,
+     naming the run's line.
+   - The row: `args` = the first run (as today) · `each: true` when the values come one by one · `more: [[…], …]` = the later runs, in
+     source order. A row of the old shape is written byte for byte as before (the 91 frozen rows must still read `frozen_same_as_commit=91/91`).
+2. **W-DICT-SAVE judges what was added.** `binding_same` also needs the same form and every later run pairing the same names with the same
+   values. Fixtures (through the three judges, as the five there): a one-by-one statement run once; one run from two places.
+   Planted: a single non-array argument REFUSED · a spread REFUSED · two runs of different forms REFUSED · a run with too few values REFUSED,
+   its line named. Red: the SECOND run of the two-run fixture with two values swapped fails its pairing (a judge that reads the first run
+   only is scope-blind) · a move that turns `run(a, b)` into `run([a, b])` fails its pairing (on the extractor's handle that binds one value).
+   The worker check gains: a file the IFC-open worker imports that calls the engine at CALL time needs the engine among the imports (today
+   only a load-time reader is checked); red: the import taken out.
+3. **The extractor takes the engine at call time**, by the chain `extractToDb` already uses for `GeorefFrame`: the global object's
+   `DictSave`, else under node `require('../../common/dict_save.js')`; a named error when there is none. **No load order changes:** the
+   Modeller page tags the engine at boot and the IFC-open worker imports it (both B3, live), before any message can run the extractor. The
+   command-line tool requires it for its own two saves. *(Decided: call time, not load time as its siblings: the worker imports the
+   extractor BEFORE the engine today; a load-time read would need that order changed and would fail on a cached old worker.)*
+4. **The moves.** Freeze the 26 from main with `--rev 4b6862718`, then move each to `DictSave.prepare(db, '<verb>', '<table>', [columns])`,
+   the columns of an insert that named none taken from the table's `CREATE` (the witness's `text_same` and `same_rows` prove the list);
+   every `st.run(…)` stays as written. `--drop` the two files' `stays` rows that moved; `element_world_bbox` is listed again with its true
+   reason. Not touched: `ifc_grid_axis` (2, no schema), `rel_fills_host` (a fixed value in the SQL: not a row save).
+   Ratchet `hand_written_row_saves` 121 → 95.
+5. **The end of the chain, W-EXTRACT-SAME** (bim-compiler `scripts/code_arch/extract_same_probe.js <root before> <root after> <file.ifc> …`;
+   node only): each IFC is extracted by each tree's own command-line tool into a fresh database; every table's rows are compared through
+   `quote()`, and each table's `CREATE` text; the one clock value (`project_metadata.import_date`) is compared by presence. One more pair of
+   runs with `--federate` reaches the tool's own two saves. **Which moved saves were exercised** is counted from the rows the files
+   actually produced (a table left empty by every file proves nothing for its save: named, and it rests on W-DICT-SAVE alone). Time: the
+   two trees run in turn, N times, the best of each (Decided 5: slower by more than 3 % = the file is not moved).
+   `§EXTRACT_SAME files= tables= rows= same_tables=X/N schema_same=X/N saves_exercised=X/26 unexercised=[…] ms_before= ms_after= delta_pct=
+   red= verdict=`. Red: the after-tree copied to a scratch folder with two column names of one moved call swapped → that table differs.
+   INCONCLUSIVE when no file was read or no moved save was exercised.
+6. **Before the one push:** `gen_manifest.js --check` (`unreviewed=0`; the engine goes into `modeller/modules.json` `uses` of the extractor
+   if the order tool asks), `code-facts broken` (`lost_writer=0`), the Modeller's writers contract, `code-facts check --ci`, and the node
+   witnesses that name the extractor, before and after (a failure there before too is named, not fixed). No browser witness is run by a
+   builder; the lead may run the page probe once at the close.
+
 ### STATUS — G2b (the builder appends here)
 - **B3 ✅ MERGED AND LIVE (2026-12-22, twenty-third session; bim-ootb #4285, PR #4289 → main `727b424be`; branch `feat/jasad-g2b-b3` `97124c733` over main `e0d1bc237`; one
   Opus builder, stopped once by the lead for a machine-side reason and resumed in the same worktree; +230 / −148 in 28 files). CHECKED BY THE
@@ -1717,6 +1772,9 @@ tables and steps, every command, tag and number kept (the split witness now prov
    of the English site. W-DOCS-I18N gained claim I12: before `broken=967 on_pages=43`, after `broken=0` (`reach_a_built_file=7268
    print_file_made_at_deploy=14`), planted `broken=1`; the two builds differ in 43 files, all under a language folder. **Found, not this
    item's:** W-DOCS-I18N I11 fails before and after (`USER_GUIDE`'s translations: `en=110 tr=107 at line 86`).
+   **Published, fetched back (2026-12-22 09:57 UTC, master `ae312c520`):** `§GUARD result=PASS` live=1329 new=1329, canaries 200;
+   `/ms/CLASH_DETECTION/` points at `../../assets/images/…` → 200 (the old path 404), `/ja/JASADCourse/` 121 pictures and its PDF 200, the
+   English page unchanged.
 
 **Noted, not edited (each needs its owner or its lane; the full table is in the PR's body):** 4 published pages no page names
 (`AbuDhabiResearchOpenings.html`, `grislab_proof_run.html`, `tm_competitive_brief.html`, `NinjaExcelReport_UserManual_designer_section.md`) ·
