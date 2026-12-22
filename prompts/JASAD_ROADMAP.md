@@ -44,6 +44,9 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | G2a | The dictionary save: ONE generic save function (`common/dict_save.js`), pilot on `saved_sections` | 3 Write | ✅ bim-ootb #4262, live (owner's "Yes" 2026-12-22; W-DICT-SAVE PASS) | nothing |
 | G2b | Widen the dictionary save: every ROW save of the Viewer (open files), then the Modeller; two more verbs + a prepared form | 3 Write | READY (owner 2026-12-22: "As SDK it's ok to be truly comprehensive right?"), one Opus builder, batches B1 to B3 | G2a (merged) |
 | M | The JASAD SDK = the repository itself + the add-on file + the guides, LINKED from each release; no separate zip (owner 2026-12-22) | 5 Community | M2 READY (a fresh copy + one command gives working tools) · ⛔ M3 the release's JASAD section: the owner reads the README text first | the owner's read of the draft |
+| N0 N1 N3 N4 | The debt list of an outside review, fact-checked: guide numbers from the tools · witnesses through `paths.js` (609 hard-code a home path) · no fifth duplicate global · long functions counted by one rule | 2 Trust | READY (owner 2026-12-22), after G2b B1; N1 rides M2 | nothing |
+| N2 | Phantom fields down (136): the owner's own first job with the tools, one field per commit | 3 Write | READY, not for a builder first | the owner's time |
+| ⛔ N5 | The 506 old copies under `build/scriptor/*/_kw_old/` in BIMCompiler | 2 Trust | OWNER | "Delete them (after a check that no script reads them)? `deploy/live/` stays." |
 | ⛔ G3 | The add-on as a released install file | 5 Community | ✅ #4249 (WAITING for the next release to carry the file) | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
 | ⛔ G4 | One loader for the viewer / modeller in place of the bookmarks | 4 One door | OWNER | changes shipped plugin files; "Do it now, or after the windows (D1) are in use?" |
 | ⛔ G5 | Tutorial languages | 5 Community | OWNER | "Which languages after English?" |
@@ -1169,6 +1172,54 @@ one download, MIT, built from the tree by a witnessed pack.
   **A builder updating "the guide" now updates the JASAD Developer Guide or the JASAD Technical Guide, not `DeveloperGuide.md` §4.**
 - **2026-12-22, later: the owner revised the plan (top of this section): no zip, a link, a README on why.** M1 withdrawn; M2 READY in its revised
   form; ⛔ M3 waits for his read of the README draft. Nothing built. The JASAD Developer Guide §8 and Technical Guide §11 say the same.
+
+---
+
+## N — THE DEBT LIST, FACT-CHECKED: an outside review of the Developer Guide (owner 2026-12-22: *"Read DeepSeek analysis here and weigh to consolidate into prompt for new session"*)
+
+**What the review said.** An outside model read `docs/DeveloperGuide.md` and listed five debts as "acknowledged, quantified, not systematically fixed":
+witnesses that hard-code a home folder · 107 phantom `APP` fields · 329 stale copies of bim-ootb files in this repo · duplicate implementations ·
+29 functions of 400+ lines. Its overall reading: the project makes a debt visible and countable first, then clears it one file at a time; the bet is
+that the debts stay manageable. **That reading is fair and is the stated policy** (Developer Guide §11). It read the guide as of 2026-11; three of
+its five numbers were stale because the GUIDE was stale. Each claim against the code, measured 2026-12-22 (bim-ootb main `de11d6222`, bim-compiler
+master `58a530353`):
+
+| # | The review | Measured today | Weighed |
+|---|---|---|---|
+| 1 | no shared path resolver for witnesses | the resolver EXISTS since 2026-11-18 (`witness_kit/paths.js`, Part E0); of 2,711 test / witness files **27 use it**, **609 hard-code a `/home/<user>/` path**, 824 build a path from the home folder + the repo's name | half out of date: the tool is there, the move is 1 % done. It is the one debt that blocks the SDK's promise (a stranger cannot run the proofs) |
+| 2 | 107 phantom fields, cleanup pending | **136** (`§APP_SURFACE … phantom=136`; the index has changed since the 107 was counted); a GATED ratchet holds it (`app_surface_phantom`, baseline 137): it cannot grow unseen | true and not cleaned; the number in the guide was stale |
+| 3 | 329 stale copies, hidden not removed | still tracked in this repo: `build/scriptor/` 753 files (**506 under `_kw_old/`**), `deploy/dev/` 417, `deploy/live/` 104, `deploy/sandbox/` 27; the 329 "differ" count NOT re-measured | true. `deploy/live/` is the protected production snapshot (never edited, by rule): not a cleanup target. `_kw_old/` is the real candidate, and deleting it is the owner's call |
+| 4 | duplicates named, not retired | **4** globals with more than one publisher (the type generator's `multi_publisher=4`): `Bonsai` ×3, `ERP` ×4, `ERPKernel` ×2 and, not in the review, `CpmSchedule` ×2; `modeller/routewalker.js` and `viewer/routewalker.js` both exist and differ | true, and one more than it lists. Nothing stops a fifth today |
+| 5 | 29 functions of 400+ lines, not split | the guide's 29 NOT re-measured by its own rule; the dictionary counts 106 functions of 400+ lines INCLUDING whole-file wrapper functions (not the same count), 31 of them in fenced files; the ratchet `sustain_longest_own_file_lines` reads **4921 → 4938, WORSE**, on main | true, and moving the wrong way by 17 lines; the longest are fenced (film / camera, 4D) |
+
+**What the review could not see (built in 2026-12).** The ratchets (C1, C2, J1): debts 2 and 5 can no longer grow unseen through a merge of the gated
+eight. The writers contract in CI. The dictionary save (G2a / G2b), which removes a whole class of hand-written code instead of tidying it.
+
+### Decided (session): what goes into the lane, and in what order. This is NOT a debt sprint; G2b stays first.
+- **N0 — the guide's debt numbers come from the tools, not from a hand (READY, small; BIMCompiler only).** The cause of the stale review. The
+  Developer Guide's §8 / §9 / §11 rows that carry a count say where the count is read (`code-facts ratchet --scorecard`, J3) and carry the date;
+  the three stale rows were corrected by hand on 2026-12-22 (the resolver exists; 136; `CpmSchedule`). Witness: a check that every number in those
+  rows equals the scorecard's, `§GUIDE_DEBT_W rows= same= stale= verdict=`; red: one number changed by hand.
+- **N1 — witnesses find their files through `witness_kit/paths.js` (READY after G2b B1; bim-ootb; rides M2).** The SDK-blocking one. A codemod
+  (parse, not regex) that turns a hard-coded home path into the resolver's call, applied in batches; per batch each moved witness prints the SAME
+  verdict line before and after, and the batch's files run in a temp `HOME` (the proof that the path no longer matters). Order: the 87 of the CI
+  fast tier, then the witnesses with a `PROVES:` line, then the rest. A ratchet `witness_hard_coded_home` (609, down) so the count is seen
+  falling. M2's fresh-copy check then reports "X of N witnesses run on a fresh copy" as its denominator.
+- **N2 — phantom fields down (READY; bim-ootb; LOW risk per field; a good first job done WITHOUT an AI).** Advice to the owner: this is the debt
+  best suited to his own hands with the JASAD tools (hover says PHANTOM, `q` lists the readers, the gate shows the count fall, one field per
+  commit). A course exercise row for it (lesson 3's shape). Not for a builder first.
+- **N3 — no fifth duplicate (READY, small; bim-ootb).** A gated ratchet `globals_multi_publisher` (4, down) read from the type generator's own
+  line: the Part D item "W-OWNER-UNIQUE for globals" as a number. Retiring the four is NOT in it ("callers may rely on a copy's differences": each
+  is its own owned item; `CpmSchedule` is the 4D lane's).
+- **N4 — long functions: one count rule, then a ratchet (READY, small).** `CF_Function` gives lines per function; the count must leave out
+  whole-file wrapper functions (say the rule in the ratchet's `what`). Splitting stays `prompts/REFACTOR_FOR_READERS.md`'s job with the
+  byte-identical method; the fenced ones stay fenced. First: name what added 17 lines to the longest file (`git log` on it) and tell that lane.
+- **⛔ N5 — the old copies in this repo (OWNER).** "Delete `build/scriptor/*/_kw_old/` (506 tracked files, old copies of bim-ootb files) from
+  BIMCompiler? `deploy/live/` stays as it is." Advice: yes, as its own PR, after a check that no script reads from `_kw_old/`
+  (`git grep _kw_old`), because a deletion in git is recoverable and the copies mislead every reader, human or model.
+
+### STATUS — N (the builder appends here)
+- 2026-12-22: the table above measured; Developer Guide rows corrected by hand (N0's first half). Nothing else built.
 
 ---
 
