@@ -42,7 +42,7 @@ without AI"* · *"JASAD = JS in AD"*. Its strengths, in his words: the tooling, 
 screencasts. Honest wording: it is our JavaScript described in an Application Dictionary (a dictionary + a checker + a query language), not a new
 language; it becomes a compiler the day a declaration generates the access code (roadmap ⛔ G2, his decision).
 
-**STATE, 2026-12-22 (twenty-third session).** Parts A, B done. Part F (**Code Facts**: the VS Code add-on + terminal command) and Part G (the
+**STATE, 2026-12-22 (twenty-fourth session).** Parts A, B done. Part F (**Code Facts**: the VS Code add-on + terminal command) and Part G (the
 **Code Dictionary**) built through G14. The guides are three pages: `docs/DeveloperGuide.md` (the codebase), `docs/JASADDeveloperGuide.md` (use
 the tools), `docs/JASADTechnicalGuide.md` (how they work). Films: CH 0 films 1 to 10, the eight-episode tutorial (`prompts/FILM_IMMERSIVE_SOFTWARE.md`).
 Every READY item of the roadmap's letters A to L is ✅ (the roadmap's TRIAGE table says which PR).
@@ -54,6 +54,11 @@ Every READY item of the roadmap's letters A to L is ✅ (the roadmap's TRIAGE ta
   sessions were told once). 34 stay with a reason each; 27 of them wait only for B3b. Merged and live (main `727b424be`), and proved on the
   REAL page: `scripts/code_arch/dict_save_page_probe.js <bim-ootb root>` (headless, software GL) → `§DICT_SAVE_PAGE … verdict=PASS`, red on
   the tree before B3.
+  **B3b** (bim-ootb #4293; roadmap G2b "B3b — BUILD SPEC" and STATUS): the freeze script reads every run of a prepared statement (one
+  array literal, or values one by one; a statement run from several places); **26 more saves moved, the shared IFC extractor's** (117
+  through the engine; ratchet `hand_written_row_saves` **95**; 15 stay, each with its reason). The extractor takes the engine at CALL
+  time. End of the chain: bim-compiler `scripts/code_arch/extract_same_probe.js` (W-EXTRACT-SAME: main's extractor against the branch's
+  on tracked IFC files: `same_tables=93/93 … saves_exercised=21/26 … delta_pct=0.47 … verdict=PASS`; the five it names rest on W-DICT-SAVE).
 - **NAMES AND THE COMB (roadmap letter O):** `code-facts broken` (what did my change break, as an editor lists compile errors), `code-facts unread`
   (`--reasons`, `--cut --write`), a first cut of 18 never-read fields (334 → 316), and **the VS Code button** (*Code Facts: What did my change
   break?* → the Problems list). bim-ootb #4269, #4275. W-BROKEN PASS at two levels (the lib; the registered command through the stub).
@@ -64,6 +69,11 @@ Every READY item of the roadmap's letters A to L is ✅ (the roadmap's TRIAGE ta
   baseline` 105 · `named elsewhere in this repo` 17 · a comment is no reader). **The plan to cut "members of another object" by the parse is
   WITHDRAWN:** each one read was a real read of the shared object under a local name (`a.`, `A2.`, `A()`), which the field index does not
   tie (roadmap O7).
+  **O7** (bim-ootb #4294; roadmap "O7 — MEASURED, then BUILD SPEC" and STATUS — O): **the field index ties a local name of the shared
+  object** the file itself gives it (`var a = window.APP`, `A2 = A`, `A().x`), EXACT only: rule R14, 648 sites, 0 lost, falsifier
+  `APPSURF_NO_ALIAS=1`. Never-read fields 316 → **288** (29 the films read left the list), phantoms → 133, 8 fields that were in no index.
+  `broken` now lists those readers. NOT tied: a parameter handed the object (`function go(a)`), a by-name-only tie under another name
+  (measured false), the editor's F12 on `a.x` (O7b).
 - **THE DOCUMENTATION (letter P):** the guides and the whole site checked by `scripts/code_arch/doc_xref.js` (0 broken links), a second pass on
   the four developer pages; BIMCompiler #2104, #2108, published. Its open items: the Modeller hover index builds again (bim-ootb #4287) · the
   language sites' pictures reach the English site's files (`hooks/i18n_pages.py` rule 4, W-DOCS-I18N I12: 967 broken paths → 0;
@@ -75,19 +85,21 @@ Every READY item of the roadmap's letters A to L is ✅ (the roadmap's TRIAGE ta
 **▶ NEXT SESSION, in order** (each is a build spec in `prompts/JASAD_ROADMAP.md`; read that letter's STATUS first). **Merges are bunched at the
 close** (owner 2026-12-22; standing rule below): build and commit locally, merge together at the end.
 1. **For the owner, still open:** (a) the release ZIP: advice given, not answered (cut it after the "Write the service workers" step; the
-   release lane's file holds it). (b) after a pull: `node devtools/vscode/pack.js --install`, then *Developer: Reload Window* (O6 changed the
-   add-on's Check).
-2. **G2b B3b** (roadmap STATUS — G2b, last line): the freeze script reads a prepared statement whose values come one by one (`stmt.run(a, b)`),
-   then the 27 sites that stay only for that (25 in the shared IFC extractor), the import timed before and after.
-3. **O7** (roadmap, after O3b): the field index ties a local name of the shared object; MEASURE FIRST how many of the 316 gain a reader.
-   Until then `unread` over-counts and `broken` misses those readers, mostly in the film files.
-4. **O3 next cuts:** (a) a person reads the 26 functions nobody calls and marks the console helpers `// KEEP: <why>` · (c) the test-only
-   bucket (105 + 94), per test · (d) the 6 functions defined twice, each with its lane told first · two fields that can be cut in
-   `viewer/streaming.js` (`_mepSpecificTrade`, `_mepProxyDisc`): the Revit lane's file, tell it first · the button's third level (the real editor).
-5. **B5** (roadmap G2b, after "B2b"): the order check sees a local alias of the global object; 32 order-forcing edges to read one by one.
+   release lane's file holds it). (b) after a pull: `node devtools/vscode/pack.js --install`, then *Developer: Reload Window* (O7 changed the
+   add-on's reader of the field index).
+2. **O3 next cuts, now on the true list (288):** (a) a person reads the 39 functions nobody calls and marks the console helpers `// KEEP:
+   <why>` · (c) the test-only bucket (105 + 81), per test · (d) the 6 functions defined twice, each with its lane told first · the two
+   fields in `viewer/streaming.js` (the Revit lane's file: tell it first) · `__cease3DProbe`, set as `A2.` in `viewer/maxq_start.js` and
+   read by nobody (a fenced file: say it to the film lane, do not cut) · the button's third level (the real editor).
+3. **O7b** (roadmap STATUS — O, last line; small each): F12 / hover on `a.x` in the editor · a parameter that every call in the file hands
+   the object (2 reads measured).
+4. **B5** (roadmap G2b, after "B2b"): the order check sees a local alias of the global object; 32 order-forcing edges to read one by one.
    Then **N3** by the dependency tool's count (roadmap STATUS — N says why the specced way cannot gate).
-6. **M2's findings** (roadmap STATUS — M) and **N1** (witnesses through `witness_kit/paths.js`); then **N0, N4** (N0 has almost nothing to
+5. **M2's findings** (roadmap STATUS — M) and **N1** (witnesses through `witness_kit/paths.js`); then **N0, N4** (N0 has almost nothing to
    compare until N1 and N4 have their ratchets).
+6. **G2b, what is left:** B4 is the owner's (the fenced files). 15 saves stay with a reason each (roadmap STATUS — G2b, B3b). Five moved
+   saves have no tracked IFC that exercises them (a file that states a schedule; one with the DXF2BIM evidence set): W-EXTRACT-SAME names
+   them; a small tracked file of each kind would close it.
 **Open with the owner:** none new. Standing: G1, G4, G5, J4 L1, K3 (roadmap ⛔ list) · N2 (phantom fields: offered as his own first job with the tools).
 **The owner's three answers of 2026-12-22, done:** (1) the test projects a builder's "before" run left on the local iDempiere pilot: *"if the
 test projects are in use by ops such as CapexUAT, then save as a formal project script. Else may remove."* Checked (no order, invoice,
@@ -142,6 +154,9 @@ in two viewer files (4D lane) · Ninja staging shows key / UU / Created* / Updat
 - *Witnesses.* A witness that reads the tool's own output, or tries one case, is blind: give it an independent side (hand SQL, a plain text read),
   a planted case and a red control that FAILS on the old code. One that reads the database instead of what a ROLE sees is scope-blind (G2 passed
   with windows nobody could open). When a check fails, suspect the instrument first (it was the instrument about half the time).
+  A "node" witness may start a browser through a harness it requires (`modeller/tests/e2e_harness.js`): grep the harness too. The IFC
+  extractor's tool and five of its witnesses need `NODE_PATH=<bim-compiler>/node_modules` (web-ifc, better-sqlite3): without it they stop
+  before they judge anything, and a before / after of exit codes then proves nothing (2026-12-22: 14 of 21 judged nothing).
 - *Counting.* Parser, never regex over source; comments and strings are not code. `code-facts q` prints 50 rows unless `--limit`. A glob that
   matches a file twice inflates counts. Measure before quoting (§M).
 - *The dictionary.* `code-facts dict` AND `scripts/gen_code_dict.js` write the SHARED `~/.cache/bim_code_facts/code_facts.db` unless
@@ -154,7 +169,8 @@ in two viewer files (4D lane) · Ninja staging shows key / UU / Created* / Updat
   `scripts/lib/` file to its copy list. Never `git stash` (shared by all worktrees), never `--force` a worktree path; a dirty worktree is "live"
   only if `/proc/*/cwd` says so. The bim-compiler checkout is usually on another branch: read `git show origin/master:…`.
 - *Edits and shells.* `node --check` after every scripted edit (a `//` added mid-line swallows the rest). `rm` with a relative glob after a `cd`
-  blocks the whole command. `< /dev/null` on every `node` in a loop.
+  blocks the whole command. `< /dev/null` on every `node` in a loop. bim-ootb's `logs/` ignores `*.log` only: add files by name, never
+  `git add -A`. `code-facts ratchet --help` is not a help: it runs the whole measurement (about five minutes).
 - *CI and merges.* bim-ootb's bot turns auto-merge back on: hold a PR back as a DRAFT. Every push to an open BIMCompiler PR restarts
   `system-is-real` (~10 min). The docs guard aborts on `glassbowl_data.db` (live but untracked): copy the live bytes in for the run
   (`git show origin/gh-pages:glassbowl_data.db > docs/glassbowl_data.db`), remove after.
