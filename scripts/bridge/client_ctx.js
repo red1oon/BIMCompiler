@@ -59,7 +59,7 @@ const T = [   // [ctx path, builder(c, N) -> {type, where, col, note?}]
   ['pl.sales', (c, n) => ({ type: 'QueryMPriceList', where: `Name=${q(n.salesPL)} AND IsSOPriceList='Y' AND ${cl(c)}`, col: 'M_PriceList_ID' })],
   ['pl.purchase', (c, n) => ({ type: 'QueryMPriceList', where: `Name=${q(n.purchasePL)} AND IsSOPriceList='N' AND ${cl(c)}`, col: 'M_PriceList_ID' })],
   ['costElement.avgPO', c => ({ type: 'QueryMCostElement', where: `CostingMethod='A' AND ${cl(c)}`, col: 'M_CostElement_ID' })],
-  ['schema.primary', c => ({ type: 'QueryCAcctSchema', where: `${cl(c)} AND IsActive='Y' AND Name NOT LIKE 'Second%' AND Name NOT LIKE 'CP %'`, col: 'C_AcctSchema_ID', via: 'first active schema of the client that is not a Second*/copy schema (GardenWorld has 3 rows; a fresh client has 1)' })],
+  ['schema.primary', c => ({ type: 'QueryCAcctSchema', where: `${cl(c)} AND C_AcctSchema_ID IN (SELECT C_AcctSchema1_ID FROM AD_ClientInfo WHERE ${cl(c)})`, col: 'C_AcctSchema_ID', via: "the client's primary schema as legacy reads it: AD_ClientInfo.C_AcctSchema1_ID (MClientInfo.getC_AcctSchema1_ID)" })],
   ['schema.second', (c, n) => ({ type: 'QueryCAcctSchema', where: `${cl(c)} AND Name LIKE ${q(n.schema2Like)}`, col: 'C_AcctSchema_ID' })],
   ['cur', (c, n) => ({ type: 'QueryMPriceList', where: `Name=${q(n.salesPL)} AND IsSOPriceList='Y' AND ${cl(c)}`, col: 'C_Currency_ID', via: 'sales price list currency (no QueryCCurrency read type)' })],
   ['curSecond', c => ({ type: 'QueryCAcctSchema', where: `${cl(c)} AND Name LIKE ${q(N.schema2Like)}`, col: 'C_Currency_ID', via: 'second schema currency (no QueryCCurrency read type)' })],
