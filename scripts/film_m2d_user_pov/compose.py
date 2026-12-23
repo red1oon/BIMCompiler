@@ -21,7 +21,7 @@ def at(t, v, end=False):
     return t['marks'][v]
 plan, t0 = [], 0.0; keys, clicks, voices, subs = [], [], [], []
 for bi, b in enumerate(N.BEATS):
-    if b.get('alt') and not ALT: continue
+    if (b.get('alt') and not ALT) or b['id'] in os.environ.get('SKIP', '').split(','): continue   # SKIP=<beats> for a draft only
     seq, evs, tk = [], [], None; v = VO.get(str(bi)); vd = v['dur'] if v else 0; mk = {}
     for (tn, a, z, rate) in b.get('shot', []):
         t = take(tn); a, z = at(t, a), at(t, z); base = len(seq); tk = tn
@@ -55,7 +55,7 @@ def strip(im, p, i, tabs):
     elif ms:
         e = ms[-1]; hot = t - e['t'] < 0.3 and e['kind'] == 'click'; d.rounded_rectangle([44, 60, 90, 130], 22, fill=(30, 38, 54), outline=C.OFFW, width=3)
         if e['kind'] == 'wheel': d.rounded_rectangle([62, 72, 72, 96], 5, fill=C.CORAL)
-        else: d.pieslice([46, 62, 88, 106], 180, 270, fill=C.CORAL if (hot or e['kind'] == 'drag') else C.LINE)
+        else: d.pieslice([46, 62, 88, 106], *((270, 360) if e['label'] == 'slide' else (180, 270)), fill=C.CORAL if (hot or e['kind'] == 'drag') else C.LINE)
         d.text((112, 95), e['label'], font=C.F(30), fill=C.OFFW, anchor='lm')
     now_s = [s for s in tabs if s[0] - 0.05 <= p['t0'] + t < s[1] + 0.25]
     if now_s:
@@ -84,10 +84,13 @@ for p in plan:
             k = min(1, max(0, (i / FPS - 3.4) / 2.6)); k = k * k * (3 - 2 * k); xw = int(1920 * k); im.paste(A_, (0, SH)); im.paste(O_.crop((0, 0, xw, O_.height)), (0, SH)); d = ImageDraw.Draw(im)
             if 0 < xw < 1920: d.line([xw, SH, xw, 1080], fill=C.CORAL, width=5)
             d.text((1880, 1050), "the engineer's sheet, lines only", font=C.F(26, 1), fill=C.INK, anchor='rs') if xw < 1300 else None
-            if xw > 700: d.text((40, 1050), 'ours, from the IFC', font=C.F(26, 1), fill=C.OFFW, anchor='ls')
+            if xw > 700: d.text((110, 1050), 'ours, from the IFC', font=C.F(26, 1), fill=C.OFFW, anchor='ls')
             strip(im, p, i, subs)
         else:
-            tn, f = p['seq'][min(i, len(p['seq']) - 1)]; im.paste(pic(tn, f), (0, SH)); d = ImageDraw.Draw(im); x, y = take(tn)['frames'][f]; s = take(tn)['dsf']; cursor(d, x * s, y * s + SH); strip(im, p, i, subs)
+            tn, f = p['seq'][min(i, len(p['seq']) - 1)]; src = pic(tn, f); x, y = take(tn)['frames'][f]; s = take(tn)['dsf']; x, y = x * s, y * s; push = b.get('push')
+            if push:   # a still beat: the film's own slow move in on the held picture (cx, cy, how far)
+                z = 1 + (push[2] - 1) * i / p['nf']; w, h = src.width / z, src.height / z; ox, oy = (src.width - w) * push[0], (src.height - h) * push[1]; src = src.resize(src.size, Image.LANCZOS, box=(ox, oy, ox + w, oy + h)); x, y = (x - ox) * z, (y - oy) * z
+            im.paste(src, (0, SH)); d = ImageDraw.Draw(im); cursor(d, x, y + SH); strip(im, p, i, subs)
         ff.stdin.write(im.tobytes()); total += 1
 ff.stdin.close(); ff.wait()
 json.dump({'keys': keys, 'voice': voices, 'total': TOT}, open(W + '/compose_plan.json', 'w')); json.dump(keys, open(W + '/keys.json', 'w'))
