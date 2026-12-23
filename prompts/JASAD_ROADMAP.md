@@ -55,11 +55,11 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | R2 | A module global's local name tied by its declaration (well over a thousand of 3,196 alias-tied rows are wrong by an independent probe; the completion offers members that do not exist) | 1 Read | READY, after R1 | nothing |
 | R3 | `code-facts review`: the review of a branch as rows + the button *Review my branch* | 2 Trust | READY | R1 for the common rows |
 | R4 | The dictionary save in the editor: offered, checked, and *Move this save into the dictionary save* | 3 Write | READY | nothing |
-| R5 | `broken --tables`: the statements a table change broke, listed as compile errors | 2 Trust | READY | nothing |
+| R5 | `broken --tables`: the statements a table change broke, listed as compile errors | 2 Trust | ✅ built, draft PR bim-ootb #4317, CI green · R5b READY (a changed table judged against the code's own CREATE: 94 of 181 cannot be judged today) | nothing |
 | R6 | The legacy citation as a link and a table (`CF_Port`, `q @ports-of <JavaClass>`) | 1 Read | READY | nothing |
 | R7 | Run the witnesses of my change from the editor (fast tier only; gates nothing) | 2 Trust | READY | nothing |
 | R8 | The Quick Start as the editor's own walkthrough, generated from the page | 5 Community | READY, small | nothing |
-| R9 | Two small repairs: the field index reads git's list · the ERP reference schema (measure first) | 2 Trust | READY, small | nothing |
+| R9 | Small repairs: R9a the field index reads git's list ✅ · R9d the stale version code in the editor ✅ (both draft PR bim-ootb #4317) · R9c the freeze names `--rev HEAD` (dictionary lane, building) · R9b the ERP reference schema (measure first) | 2 Trust | a ✅ d ✅ · c building · b READY | nothing |
 | T0 | ASK FIRST: `code-facts about <word>` (one search of the dictionary, writers of the found tables included) + tip-offs at the absence, at the write, at the review, at the start | 1 Read | READY, before T1 | R1b for the room routine |
 | T1 | `@answers`: a Javadoc-style tag on a function that produces a FACT; the tool names the other producers from every side (lens, table hover, `context`, `q @answers`, a "likely related" hint) | 1 Read / 3 Write | READY (the tag's shape fixed 2026-12-23; the 2D lane plants the first five) | R1 for `common/questions.json` |
 | T2 | What a column MEANS and when that changed, on the fact's row | 1 Read | READY, rides T1 | T1 |
@@ -2263,6 +2263,36 @@ naming a command the add-on does not register FAILS.
     refused ("the statement ins is set 2x").
   - **Red on untouched main, not R1's:** W-CODEFACTS-CLI `check` verb (`same=9/10`: the server and the command differ by one
     character) · W-RATCHET's three reported numbers (letter Q, F7).
+- **R9a + R9d + R5 ✅ built, checked by the lead, HELD AS A DRAFT** (bim-ootb issue #4313, draft PR #4317, head `4818aa5fc`;
+  one Opus builder; CI three jobs green; 17 files, +394 / −76, dev-side only).
+  - *R9a:* the field index reads git's list (`scripts/lib/tracked_files.js` `workingFiles()`: tracked files on disk + new files
+    git does not ignore; rule R15; falsifier `APPSURF_WALK=1`). The shared checkout: `§APP_SURFACE … fields=2106 … phantom=134` →
+    `fields=2105 … phantom=133` (the field that left is `APP.type`, from the ignored report); `§BROKEN … fields=2105->2105 …
+    verdict=CLEAN`; on a clean checkout the index is byte-identical before and after.
+  - *R9d, the cause:* `needsBump` asked only whether an app's `CACHE_VERSION` stayed at the base's value, and since J6-L3 made
+    every `sw.js` generated it skipped every app (`if (cur && cur.generated) continue`): it could never warn, and the add-on's
+    own Check printed `verdict=PASS … nothing to raise` on a stale `?v=` code. Both now ask the manifest check's own rule
+    (`scripts/lib/manifest_source.js` `staleCodes()`, used by `gen_manifest.js --check` too): `§CODEFACTS_BUMP_CODE checks=6
+    failed=0 check_lines=2 warnings=1 same_text=Y unedited_quiet=Y check_step=Y quick_fix=Y verdict=PASS`; on main's add-on
+    `warnings=0 … verdict=FAIL`.
+  - *R5:* `code-facts broken --tables` (lib `devtools/code-facts/broken_tables.js`; the base dictionary built once per commit) and
+    the same button: `§BROKEN_W … table_cases=9/9 table_red_fields_only=CLEAN addon_tables=4/4 cli_tables=Y … verdict=PASS`. The
+    real tree unchanged: `§BROKEN_TABLES … prepared_at_base=3859 refused_now=0 … verdict=CLEAN`; one column renamed in a scratch
+    copy (`element_psets.value`): `refused_now=17 (app=17 …) ddl_changed=1 … verdict=BROKEN`, 17 statements in 9 files (not checked
+    against an independent count on the real tree; the planted cases are).
+  - **Against the spec:** `--tables` ADDS the table side to the field side (one command, one exit code) · a statement edited in
+    the same change and still refused IS listed · every SQLite reason counts (a run-time part turns a lost column into "syntax
+    error") · a new verdict INCONCLUSIVE with `not judged` rows · the add-on's Check step was repaired with R9d · the dictionary's
+    `listFiles` could not be reused for R9a (tracked only, no `.html`): the rule sits in the repo's one file-list module · the
+    real-editor run was not made (its expectation was updated).
+  - **R5b, NEW, for the dictionary lane (measured by the builder):** 94 of the 181 tables app code creates are ALSO held by a
+    reference database on this machine; SQLite then answers from that copy, so a changed CREATE of those cannot be judged
+    (`not judged`, INCONCLUSIVE). The cure: a changed table is judged against the code's own CREATE only. READY after R2.
+  - **Findings, not that builder's:** the dictionary reads tracked files only and may stop on a tracked file deleted from disk
+    (not run) · W-CODEFACTS-ACTIVATE shows 2 false failures on an uncommitted tree · a `PROVES:` line holding a comma splits
+    its file list and nothing says so until W-PROOF-MAP goes red (folded into the tools lane's second set).
+  - **Second set started on the same branch and PR:** R8, R7, T3 (T3's own witness may load ONE headless page, software
+    rendering, alone).
 - **S ✅ in the same PR** (its own commit): points 5 to 10 are in bim-ootb `devtools/code-facts/README.md` under "The JASAD rule"
   (owner 2026-12-23: *"Agree with it mostly. You have mandate to advice"*).
 - **Builders from here: Opus** (owner 2026-12-23: *"Organise Opus 5.6 agents to start doing the stack"*), two lanes, at most two
