@@ -767,8 +767,10 @@ from that same ledger.
 
 **Project Issue** posts like the documents above, and its books are compared with iDempiere's in the
 same way. **Fixed assets** (asset addition, transfer, revaluation, disposal and depreciation entries) are
-outside the core, which is the trade cycle and accounting. Like manufacturing and HR they are to arrive as
-a plugin, and the ERP you run here does not post them today. An earlier test engine reproduced their
+outside the core, which is the trade cycle and accounting. How a business handles its assets depends on
+its use case, so this part is not built ahead of need. Like manufacturing and HR it is to arrive as a plugin,
+and we look into it when someone raises it on the [issue tracker](https://github.com/red1oon/bim-ootb/issues).
+The ERP you run here does not post fixed-asset documents today. An earlier test engine reproduced their
 postings to the cent on a copy of GardenWorld; `docs/internal/ERP_COVERAGE_MATRIX.md` (B-3, W-POST-B3)
 has that detail. This guide's walkthrough stays with the trade cycle.
 
@@ -1237,7 +1239,9 @@ on both sides. Of the 31 kinds of document, 13 have been compared and complete t
 that post to the ledger, the books of 12 have been compared and judged equal to iDempiere's (12 of the 15 that
 belong to the core, the trade cycle and accounting); the rest are not judged yet. Of the 370 windows, 350 are identical. This is not full
 parity yet: every difference found is a gap to close on this side, and what no test reads is not claimed.
-Manufacturing, HR and fixed assets are outside the core and arrive as plugins.
+Manufacturing, HR and fixed assets are outside the core and arrive as plugins. Fixed assets depend on the
+use case: if you need them, raise it on the [issue tracker](https://github.com/red1oon/bim-ootb/issues) and
+it is looked into then.
 
 ### Data-gated (seed doesn't contain these yet)
 
