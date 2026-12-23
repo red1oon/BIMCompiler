@@ -4179,12 +4179,12 @@ yourself (share links, QR codes, the update check) call a public service and sen
 feature needs, never your data. The full wording is in the <a href="../USER_GUIDE/">User Guide</a>.</p>
 </div>
 <blockquote>
-<p><strong>How this page was checked.</strong> Every step below was carried out by an automated test that drives the
-real app in a browser and reads back the values it produced: record counts, field values, status text
-and the app's own log lines. It is called <strong>W-ERP-FIRST-SETUP</strong>. The numbers quoted here come from its
-run of <strong>3 October 2026</strong> on the live build (v808). Where a step does not work yet, this page says so in a <strong>Not yet</strong> box rather
-than describing a workaround as if it were the product. In that run every step worked. The screenshots are illustrations captured
-from the same kind of run. They are not the evidence; the logged values are.</p>
+<p><strong>How this page was checked.</strong> An automated test carried out every step below. It drives the real app
+in a browser and reads back what the app produced: record counts, field values and status text. The
+numbers quoted here come from its run of <strong>3 October 2026</strong> on the live build (v808). In that run every
+step worked. If a step ever stops working, this page will say so in a <strong>Not yet</strong> box; it will not
+describe a workaround as if it were the product. The screenshots are illustrations from the same kind of
+run. The evidence is the values the test read, not the pictures.</p>
 </blockquote>
 <hr />
 <h2 id="words-you-will-meet">Words you will meet<a class="headerlink" href="#words-you-will-meet" title="Permanent link">&para;</a></h2>
@@ -4264,10 +4264,10 @@ from the same kind of run. They are not the evidence; the logged values are.</p>
 <h2 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Desktop browser recommended.</strong> Chrome, Edge or Firefox on a laptop or desktop.</li>
-<li><strong>⚠ First open downloads about 26 MB.</strong> The first time you open the ERP it fetches its data file,
-  <code>ad_seed.db</code> (<strong>27,193,344 bytes, about 25.9 MiB</strong>, measured). The file holds the full iDempiere
-  dictionary and the demo companies. After that it is cached in your browser, so later visits start
-  from the cache. On a metered connection, open it on Wi-Fi.</li>
+<li><strong>⚠ First open downloads about 26 MB.</strong> The first time you open the ERP it fetches its data file
+  (<strong>27,193,344 bytes, about 25.9 MiB</strong>, measured). The file holds the full iDempiere dictionary and the
+  demo companies. Your browser then keeps it, so later visits start without the download. On a metered
+  connection, open it on Wi-Fi.</li>
 <li><strong>There is no password.</strong> The sign-in card says so: <em>"identity &amp; context selection (no password)"</em>.
   You choose who you are working as. This is a single-user, in-browser app. It is not a shared server
   with accounts.</li>
@@ -4282,7 +4282,7 @@ from the same kind of run. They are not the evidence; the logged values are.</p>
 <em>iDempiere</em>, <em>SAP Flights</em>, <em>Oracle Scott</em>, <em>Dynamics Cronus</em>).</p>
 <p><img alt="The sign-in card: pick a tenant, then a user, then a role and organization" src="../../figs/erp_fs_login_tenants.png" /></p>
 <p>Signing in has three steps: <strong>tenant → user → role and organization</strong>. This is the same as iDempiere's
-login. <em>(Verified: tenants=7; the third step shows ROLE, CLIENT and ORGANISATION.)</em></p>
+login. <em>(Verified: 7 tenants listed; the third step shows ROLE, CLIENT and ORGANISATION.)</em></p>
 <h3 id="step-2-sign-in-as-the-system-administrator">Step 2 · Sign in as the System Administrator<a class="headerlink" href="#step-2-sign-in-as-the-system-administrator" title="Permanent link">&para;</a></h3>
 <p>A new company is created by the system administrator, as it is in iDempiere.</p>
 <ol>
@@ -4321,9 +4321,10 @@ sales invoice. Everything is in the currency you chose.</p>
 <li>Click <strong>Enter FirstCo</strong>. The sign-in card now lists your administrator (<code>owner</code>). Pick it and log in.
    The new administrator's menu holds <strong>534</strong> entries.</li>
 </ol>
-<p><em>(Verified on the live build, 3 October 2026, choosing </em><em>MYR</em><em>: client=17, rows=530, persisted=true,
-C_ElementValue=311, C_DocType=42, 12 periods Jan-26 … Dec-26, the accounting schema and the price list in
-MYR, one tax category used by the sample product, one payment term </em>Immediate<em>.)</em></p>
+<p><em>(Verified on the live build, 3 October 2026, choosing </em><em>MYR</em><em>: the company became client 17, 530 rows
+were written and saved, with 311 accounts, 42 document types, 12 periods Jan-26 … Dec-26, the accounting
+schema and the price list in MYR, one tax category used by the sample product, and one payment term,
+</em>Immediate<em>.)</em></p>
 <h4 id="loading-your-own-chart-of-accounts">Loading your own chart of accounts<a class="headerlink" href="#loading-your-own-chart-of-accounts" title="Permanent link">&para;</a></h4>
 <p>Choose <strong>Chart of accounts → Load your own file</strong> and pick a CSV file in iDempiere's own format (the
 layout of iDempiere's <code>data/import/AccountingUS.csv</code>: Value, Name, Description, Type, Sign, Document,
@@ -4339,7 +4340,7 @@ Summary, <strong>Default_Account</strong>, …). As in iDempiere:</p>
 made a second company with </em><em>53 accounts</em><em>, each required key wired to the file's account (0 wrong); the
 same file without its <code>C_RECEIVABLE_ACCT</code> line was refused with that message and created no company.)</em></p>
 <p><strong>Sales Order → New</strong> in your own company offers its 7 sales document types (Standard Order, POS Order,
-Prepay Order and the others). <em>(Verified: <code>targetDocTypeOptions=7</code>, none from another company.)</em></p>
+Prepay Order and the others). <em>(Verified: 7 offered, none from another company.)</em></p>
 <hr />
 <h2 id="part-b-set-up-your-master-data-customers-vendors-products">Part B — Set up your master data (customers, vendors, products)<a class="headerlink" href="#part-b-set-up-your-master-data-customers-vendors-products" title="Permanent link">&para;</a></h2>
 <p>Log in as your new administrator (<code>owner</code>). Each window below opens from the menu, or straight from a
@@ -4352,16 +4353,15 @@ link such as <code>idempiere.html?login=owner&amp;window=123</code>.</p>
 <li><strong>Business Partner Group</strong>: pick <strong>Standard</strong>, the group the setup created for your company.</li>
 <li>Tick <strong>Customer</strong> and click <strong>Save</strong> on the toolbar.</li>
 </ol>
-<p><em>(Verified: <code>§CRUD validate key=c_bpartner verb=create ok</code>, then <code>§CRUD-PERSIST</code>. The list went from 1
-record (the sample partner the setup made) to 2. Each save is a signed entry in your browser and is still
-there after a reload.)</em></p>
+<p><em>(Verified: the new record was accepted and saved. The list went from 1 record (the sample partner the
+setup made) to 2. Each save is a signed entry in your browser and is still there after a reload.)</em></p>
 <p>Your company's <strong>HQ</strong> is in the Organization list, and the records the setup created show in their own
 windows: Price List, Calendar and Warehouse 1 record each, Business Partner 3 (the sample plus the two you
-make). <em>(Verified on the live build since 2 October 2026: <code>inOrgPicker=true</code>,
-<code>gridRecords={"PriceList":1,"Calendar":1,"Warehouse":1,"BPartner":3}</code>.)</em></p>
+make). <em>(Verified on the live build since 2 October 2026: HQ is offered in the Organization list; Price
+List 1 record, Calendar 1, Warehouse 1, Business Partner 3.)</em></p>
 <h3 id="step-5-create-a-vendor">Step 5 · Create a vendor<a class="headerlink" href="#step-5-create-a-vendor" title="Permanent link">&para;</a></h3>
 <p>Same window and steps as Step 4, with <strong>Vendor</strong> ticked instead of Customer, e.g. <code>V-001</code>
-<code>Kedai Bekalan Sdn Bhd</code>. <em>(Verified: <code>verb=create ok</code>, persisted. The list then shows each record once,
+<code>Kedai Bekalan Sdn Bhd</code>. <em>(Verified: accepted and saved. The list then shows each record once,
 3 in all, the same as after a reload.)</em></p>
 <h3 id="step-6-products-prices-tax-and-payment-terms">Step 6 · Products, prices, tax and payment terms<a class="headerlink" href="#step-6-products-prices-tax-and-payment-terms" title="Permanent link">&para;</a></h3>
 <ul>
@@ -4402,8 +4402,9 @@ once:</p>
 <li>On <strong>Order Line</strong>, <strong>New record</strong>, <strong>Product</strong>: <em>Standard Product</em>, <strong>Quantity</strong> <code>2</code>. The price
    (<strong>1.00</strong>), the UOM (<em>Each</em>) and the tax fill in. <strong>Save</strong>, then go back to the order and <strong>Complete</strong>.</li>
 </ol>
-<p><em>(Verified on the live build, 3 October 2026: price 1, UOM 100 and the company's own tax, each equal to an
-independent lookup; priced from your company's own price list; Complete → <code>to=CO verifyChain=ok</code>.)</em></p>
+<p><em>(Verified on the live build, 3 October 2026: the price (1), the UOM (Each) and the company's own tax each
+equal an independent lookup; the price comes from your company's own price list; Complete gave status
+Completed, and the check of the signed chain passed.)</em></p>
 <hr />
 <h2 id="part-c-a-sales-order-in-the-demo-company">Part C — A sales order in the demo company<a class="headerlink" href="#part-c-a-sales-order-in-the-demo-company" title="Permanent link">&para;</a></h2>
 <p>The demo company <strong>GardenWorld</strong> has many products, prices and partners, so the rest of this walk-through
@@ -4412,9 +4413,9 @@ uses it. Sign in as <strong>GardenAdmin</strong>, or open <code>idempiere.html?l
 <ol>
 <li>Open <strong>Sales Order</strong> (window 143) and click <strong>New record</strong>.</li>
 <li><strong>Business Partner</strong>: e.g. <em>Joe Block</em>. Choosing it fills <strong>Invoice Partner</strong> and <strong>Price List</strong>
-   automatically (<code>CalloutOrder.bPartner</code>, logged).</li>
+   automatically, as iDempiere does.</li>
 <li><strong>Target Document Type</strong>: <strong>Standard Order</strong>.</li>
-<li>Click <strong>Save</strong>. <em>(Verified: <code>§CRUD validate key=c_order verb=create ok</code>.)</em></li>
+<li>Click <strong>Save</strong>. <em>(Verified: the order header was accepted and saved.)</em></li>
 </ol>
 <h3 id="step-8-add-a-line">Step 8 · Add a line<a class="headerlink" href="#step-8-add-a-line" title="Permanent link">&para;</a></h3>
 <ol>
@@ -4422,24 +4423,24 @@ uses it. Sign in as <strong>GardenAdmin</strong>, or open <code>idempiere.html?l
    iDempiere, moving to another tab saves the record you were typing. If a required field is still empty, the header is
    not saved and you stay on it, with the field marked. The <strong>Order Line</strong> tab only ever lists the lines of the order you
    are on, including lines added during this session to other orders.
-   <em>(Verified 4 October 2026: an order typed and left unsaved is saved when the Line tab is clicked
-   (<code>§GT-NAV autosave … verdict=saved</code>). The second order's Line tab shows 0 rows before its line is added and 1 row
+   <em>(Verified 4 October 2026: an order typed and left unsaved is saved when the Line tab is clicked.
+   The second order's Line tab shows 0 rows before its line is added and 1 row
    after, and that row belongs to this order, even though an earlier order got a line in the same session.)</em></li>
 <li><strong>Product</strong>: e.g. <em>Oak Tree</em>. Choosing it fills the <strong>Price</strong> from the order's price list (<code>61.75</code>),
    the <strong>UOM</strong> (<em>Each</em>) and the <strong>Tax</strong> (<em>Standard</em>), as iDempiere does. <strong>Quantity</strong>: <code>2</code>.
    Line Net Amount becomes <strong>123.50</strong>.
-   <em>(Verified on the live build since 2 October 2026: price 61.75, UOM 100, tax 104, each equal to an
-   independent lookup of the price list, product and tax rules. A product with no price in that price
-   list fills no price, rather than a guessed one.)</em></li>
-<li>Click <strong>Save</strong>. <em>(Verified: <code>§CRUD validate key=c_orderline verb=create ok</code>.)</em></li>
+   <em>(Verified on the live build since 2 October 2026: the price (61.75), the UOM (Each) and the tax
+   (Standard) each equal an independent lookup of the price list, product and tax rules. A product with
+   no price in that price list fills no price, rather than a guessed one.)</em></li>
+<li>Click <strong>Save</strong>. <em>(Verified: the line was accepted and saved.)</em></li>
 </ol>
 <h3 id="step-9-complete-the-order">Step 9 · Complete the order<a class="headerlink" href="#step-9-complete-the-order" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Go back to the <strong>Order</strong> tab. Your order is still the selected record, so there is nothing to look up in the list.</li>
 <li>The form shows the actions that are allowed now: <strong>Complete · Prepare · Void</strong>. Click <strong>Complete</strong>.</li>
 </ol>
-<p>The status becomes <strong>Completed (CO)</strong>. The change is stored as a signed entry, and the chain check
-passes (<code>§CRUD process committed … to=CO verifyChain=ok</code>). <strong>Reload the page and it is still CO.</strong>
+<p>The status becomes <strong>Completed (CO)</strong>. The change is stored as a signed entry, and the check of the
+signed chain passes. <strong>Reload the page and it is still Completed.</strong>
 <em>(Verified: after a reload, the order's status reads CO.)</em></p>
 <p><strong>What Complete creates depends on the document type, exactly as in iDempiere.</strong> A <strong>Standard Order</strong>
 creates nothing else on Complete: its shipment and invoice come later (iDempiere's <em>Generate Shipments</em> /
@@ -4459,7 +4460,7 @@ product's average cost in iDempiere; each account equal to an independent lookup
 <h2 id="part-d-your-first-purchase-order-demo-company">Part D — Your first purchase order (demo company)<a class="headerlink" href="#part-d-your-first-purchase-order-demo-company" title="Permanent link">&para;</a></h2>
 <p>Same steps as Part C, in <strong>Purchase Order</strong> (window 181): vendor e.g. <em>Tree Farm Inc.</em>, document type
 <strong>Purchase Order</strong>, line tab <strong>PO Line</strong> (e.g. <em>Elm Tree</em> × 5 at 40.00), then <strong>Complete</strong>.
-<em>(Verified: header and line saved, <code>to=CO verifyChain=ok</code>.)</em> Like a Standard Order, a standard Purchase
+<em>(Verified: header and line saved, status Completed, signed chain intact.)</em> Like a Standard Order, a standard Purchase
 Order creates no receipt or vendor invoice on Complete (verified: 0 new documents); the receipt is entered
 separately.</p>
 <hr />
@@ -4467,7 +4468,7 @@ separately.</p>
 <h3 id="step-10-see-the-journal-a-document-posts">Step 10 · See the journal a document posts<a class="headerlink" href="#step-10-see-the-journal-a-document-posts" title="Permanent link">&para;</a></h3>
 <p>Open <strong>Sales Invoice</strong> (window 167) in GardenWorld. On a record, click the <strong>Posted</strong> button (the
 book icon in the <em>Posted</em> column). It opens the journal that the invoice posts, or would post if it is
-not posted yet. <em>(Verified on invoice 109: <code>§PREVIEW-LIVE … coverage=complete balanced=true</code>.)</em></p>
+not posted yet. <em>(Verified on invoice 109: the journal is complete and it balances.)</em></p>
 <h3 id="step-11-run-the-trial-balance">Step 11 · Run the Trial Balance<a class="headerlink" href="#step-11-run-the-trial-balance" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Open the <strong>Trial Balance</strong> report from the menu (or <code>idempiere.html?login=GardenAdmin&amp;process=310</code>).</li>
@@ -4496,10 +4497,10 @@ currency conversion is not offered yet; the form says so if you set them.)</em><
 <hr />
 <h2 id="part-f-bring-data-in-keep-it-safe">Part F — Bring data in, keep it safe<a class="headerlink" href="#part-f-bring-data-in-keep-it-safe" title="Permanent link">&para;</a></h2>
 <h3 id="step-12-bring-your-existing-erp-data-in">Step 12 · Bring your existing ERP data in<a class="headerlink" href="#step-12-bring-your-existing-erp-data-in" title="Permanent link">&para;</a></h3>
-<p>Open <strong>Help → Run it yourself (DIY)</strong>. It offers small download bundles ("agents") for <strong>Odoo,
+<p>Open <strong>Help → Run it yourself (DIY)</strong>. It offers small programs to download ("agents") for <strong>Odoo,
 iDempiere, SAP, Oracle and Dynamics</strong>. You run an agent on the machine that holds your ERP. It writes
-one file, which you then load back into this ERP. The bundle's README has the exact commands.
-<em>(Verified: the DIY tab lists odoo_agent.zip and the five systems.)</em></p>
+one file, which you then load back into this ERP. The download's README has the exact commands.
+<em>(Verified: the DIY tab lists the Odoo agent and the five systems.)</em></p>
 <h4 id="import-business-partners-from-a-spreadsheet-idempieres-import-loader">Import business partners from a spreadsheet (iDempiere's import loader)<a class="headerlink" href="#import-business-partners-from-a-spreadsheet-idempieres-import-loader" title="Permanent link">&para;</a></h4>
 <ol>
 <li>Save your list as CSV. With iDempiere's sample format <strong>Example BPartner</strong> the columns are: Key (used as
@@ -4711,11 +4712,12 @@ inconclusive, 0 page errors.</strong> Steps 16–24c were measured in the demo c
 in the new company.</p>
 <hr />
 <h2 id="where-the-gaps-are-tracked">Where the gaps are tracked<a class="headerlink" href="#where-the-gaps-are-tracked" title="Permanent link">&para;</a></h2>
-<p>Every <em>Not yet</em> this page used to carry was written up as a product item with its evidence, a specified fix
-and the test that proves it, and is now closed (<code>prompts/ERP_FIRST_SETUP_GUIDE.md §FS2j–§FS2p, §FS3.3</code>, in
-the project repository). The limits that remain are named where they apply (Aging with Account Date or
-currency conversion; the iDempiere import-loader formats beyond the ones in the dictionary). The step-by-step checklist with the Odoo and iDempiere references for each step is
-in <code>prompts/ERP_FIRST_SETUP_GUIDE.md</code>.</p>
+<p>This page used to carry several <em>Not yet</em> boxes. Each one was written up with its evidence, the fix and
+the test that proves the fix, and all are now closed (<code>prompts/ERP_FIRST_SETUP_GUIDE.md §FS2j–§FS2p, §FS3.3</code>,
+in the project repository). The limits that remain are named where they apply: Aging with Account Date or
+currency conversion, and the iDempiere import-loader formats beyond the ones in the dictionary. The
+step-by-step checklist, with the Odoo and iDempiere references for each step, is in
+<code>prompts/ERP_FIRST_SETUP_GUIDE.md</code>.</p>
 <p><strong>For developers: re-run the check yourself.</strong> From a bim-ootb checkout, run
 <code>cd erp &amp;&amp; node tests/poc_erp_first_setup_live.js</code>, then read <code>tests/poc_erp_first_setup_live.log</code>.
 It prints one <code>§FIRST-SETUP</code> line per step and ends in PASS only if every step still matches the

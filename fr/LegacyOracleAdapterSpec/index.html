@@ -3730,15 +3730,15 @@
 
 <h1 id="legacy-as-oracle-adapter-a-small-contract-for-migrating-testing-and-reverse-engineering-an-erp">Legacy-as-Oracle Adapter — a small contract for migrating, testing and reverse-engineering an ERP<a class="headerlink" href="#legacy-as-oracle-adapter-a-small-contract-for-migrating-testing-and-reverse-engineering-an-erp" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p><strong>Status: published draft, 2026-10-10 (v0.1).</strong> A specification and a first measured result, not a finished product — read §11 (limits) and §12 (prior art) before citing.
-Every number below was measured on a <strong>local pilot copy of iDempiere</strong> (GardenWorld seed), not on a customer system. Where something is not
-proven, it is said so in §11. Full working record: <code>prompts/SQLiteIDEMPIERE.md</code> (§-numbers cited below). Reference code: <code>scripts/bridge/</code>.</p>
+<p><strong>Status: published draft, first written 2026-10-10 (v0.1), measured results updated 2026-12-23.</strong> A specification with measured results, not a finished product. Read §11 (limits) and §12 (prior art) before citing.
+Every number below was measured on a <strong>local pilot copy of iDempiere</strong> (GardenWorld seed), not on a customer system. What is not proven is listed in §11.
+Full working record: <code>prompts/SQLiteIDEMPIERE.md</code> (§-numbers cited below). Reference code: <code>scripts/bridge/</code>.</p>
 </blockquote>
 <h2 id="1-the-idea-in-one-paragraph">1. The idea in one paragraph<a class="headerlink" href="#1-the-idea-in-one-paragraph" title="Permanent link">&para;</a></h2>
-<p>When you replace an ERP, the old system already knows the right answers — it has decades of business rules inside it. Instead of writing the new system's tests from
-your own expectations (which share your blind spots), <strong>feed the same facts to both systems and let the old one be the judge.</strong> The only piece you need per legacy
-system is a thin <strong>adapter</strong>: a way to submit documents <em>as a normal user</em> and read results back. The adapter is a fixed contract; a new business document is added
-as <strong>data</strong> (a descriptor plus web-service configuration), not as code. Every difference between the two systems is then a <strong>numbered, classified, reversible</strong> finding.</p>
+<p>When you replace an ERP, the old system already knows the right answers: decades of business rules are inside it. Tests written from your own expectations share your
+blind spots. So <strong>feed the same facts to both systems and let the old one be the judge.</strong> Per legacy system you need one thin piece, the <strong>adapter</strong>: a way to submit
+documents <em>as a normal user</em> and read the results back. The adapter is a fixed contract. A new business document is added as <strong>data</strong> (a descriptor plus web-service
+configuration), not as code. Every difference between the two systems then becomes a <strong>numbered, classified, reversible</strong> finding.</p>
 <h2 id="2-roles-and-the-one-rule">2. Roles and the one rule<a class="headerlink" href="#2-roles-and-the-one-rule" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3874,8 +3874,14 @@ a declared list of keys and classifies:</p>
 </tr>
 </tbody>
 </table>
-<p>Rules of evidence: a key not yet comparable is <strong>listed</strong> (<code>§SCN_NOT_COMPARED</code>), never skipped silently; every comparison has a <strong>negative control</strong> (a deliberately wrong new-system result must be caught);
-a run prints <code>INCONCLUSIVE</code>, not <code>PASS</code>, when nothing was judged.</p>
+<p>Rules of evidence:</p>
+<ul>
+<li>A key that cannot be compared yet is <strong>listed</strong> (<code>§SCN_NOT_COMPARED</code>), never skipped silently.</li>
+<li>Every comparison has a <strong>negative control</strong>: a deliberately wrong new-system result must be caught.</li>
+<li>A run prints <code>INCONCLUSIVE</code>, not <code>PASS</code>, when nothing was judged. A legacy call that timed out is <code>INCONCLUSIVE</code> too, never a finding.</li>
+<li><strong>The new-system side must be the engine users run, not a copy kept for the test.</strong> A copy drifts, and then the verdict is about the copy (measured: §11, "The judge ran a copy").</li>
+<li><strong>Every coverage claim carries its denominator, taken from the dictionary.</strong> "All scenarios match" says nothing about the documents no scenario touches (§11).</li>
+</ul>
 <h2 id="6-failure-semantics-what-makes-it-safe-to-re-run">6. Failure semantics (what makes it safe to re-run)<a class="headerlink" href="#6-failure-semantics-what-makes-it-safe-to-re-run" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3929,8 +3935,12 @@ without replaying history. Any ERP with a comparable feed (updated-since query, 
 <p>Most "differences" in a faithful rebuild are not rules but <strong>data</strong>: configuration rows, dictionary metadata, missing columns. <code>dict_diff</code> reads the same dictionary rows from legacy and from the new system
 and, from the <strong>legacy values</strong>, emits a reviewable patch: <code>INSERT … WHERE NOT EXISTS</code>, <code>UPDATE</code>, and <code>ALTER TABLE … ADD COLUMN</code> guarded by a schema check. It <strong>never deletes</strong>.
 Look and feel is treated the same way when the UI is generated from the dictionary: window / tab / field / column metadata is compared and counted as "X of N windows identical" — numbers, not screenshots.</p>
-<p>Triage after each run: <strong>DATA/SCHEMA</strong> gaps → generate and apply the patch, re-run; whatever remains is a <strong>RULE</strong> gap → a person decides nothing (the cardinal rule decides): extract the rule from the legacy source or
-documentation with a citation, implement, prove no regression (existing tests identical before and after), commit with a short decision record that can be reverted in one step.</p>
+<p>Triage after each run:</p>
+<ul>
+<li><strong>DATA / SCHEMA</strong> gaps: generate the patch, apply it, re-run.</li>
+<li>What remains is a <strong>RULE</strong> gap. Nobody decides whether to copy it; the cardinal rule already did. Extract the rule from the legacy source or documentation with a citation, implement it,
+  prove no regression (the existing tests read the same before and after), and commit with a short decision record that can be reverted in one step.</li>
+</ul>
 <h2 id="9-porting-the-adapter-to-another-erp">9. Porting the adapter to another ERP<a class="headerlink" href="#9-porting-the-adapter-to-another-erp" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3969,8 +3979,9 @@ documentation with a citation, implement, prove no regression (existing tests id
 <p>Everything else — queueing, parking, ordering, de-duplication, the runner, the classification, the logs, the patch generator — is reused unchanged.</p>
 <h2 id="10-reference-implementation">10. Reference implementation<a class="headerlink" href="#10-reference-implementation" title="Permanent link">&para;</a></h2>
 <p><code>scripts/bridge/</code> — <code>legacy_link.js</code> (the facade), <code>ad_client.js</code> (iDempiere ADInterface transport, composite = one server transaction), <code>store.js</code> (outbox, state, id map, inbox), <code>doc_writer.js</code> (descriptor → operations),
-<code>pusher.js</code>, <code>changelog_tracker.js</code>, <code>replay.js</code>, <code>reconcile.js</code>, <code>dict_diff.js</code>, <code>check_genericity.sh</code> (the layer files must contain no application words), <code>run_all.sh</code> (runs every witness, persists the log, prints the triage line).
-Pilot configuration SQL: <code>scripts/bridge/pilot/</code>. Run: <code>scripts/bridge/run_all.sh</code> against a local iDempiere copy; read the <code>§</code> lines, not the exit code.</p>
+<code>pusher.js</code>, <code>changelog_tracker.js</code>, <code>replay.js</code>, <code>reconcile.js</code>, <code>dict_diff.js</code>, <code>check_genericity.sh</code> (the layer files must contain no application words), <code>witness_m3_gap.js</code> (the gate: every scenario on both sides),
+<code>kernel_side.js</code> (drives the shipped engine as the new-system side), <code>coverage.js</code> (prints what the run covered as X of N, N read from the dictionary), <code>run_all.sh</code> (runs every witness, persists the log, prints the triage and coverage lines).
+Pilot configuration SQL: <code>scripts/bridge/pilot/</code>. Run: <code>scripts/bridge/run_all.sh</code> against a local iDempiere copy (about 30 minutes for the whole run); read the <code>§</code> lines, not the exit code.</p>
 <h2 id="11-what-has-been-measured-local-pilot-2026-10-0910-and-what-has-not">11. What has been measured (local pilot, 2026-10-09/10) — and what has not<a class="headerlink" href="#11-what-has-been-measured-local-pilot-2026-10-0910-and-what-has-not" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4005,14 +4016,34 @@ Pilot configuration SQL: <code>scripts/bridge/pilot/</code>. Run: <code>scripts/
 <td>A quirk without an exemption is refused (control both ways).</td>
 </tr>
 <tr>
+<td>The judge ran a copy <em>(found 2026-12-11, closed 2026-12-22)</em></td>
+<td>The new-system side of the gate was a copy of the engine kept in the test repository, not the engine the application ships. The two had drifted apart by hundreds of lines, so a passing gate described the copy. Every scenario family was moved onto the shipped engine, one at a time; each move exposed real gaps that were then fixed (order and invoice save rules, GL journal save rules, a missing Cash Journal document, a posting status). The gate now reports which engine judged each family and reads <code>fork_arms=none</code> (<code>SQLiteIDEMPIERE.md</code> §G6-FINDING to §G6-n RESULT).</td>
+</tr>
+<tr>
+<td>The gate on the shipped engine <em>(update 2026-12-23)</em></td>
+<td>65 scenario rows match legacy with nothing exempted. The 20 control rows behave as planned: a planted one-cent error is caught at every step it reaches (16 rows) and leaves the steps before it equal (4 rows). Scenario families: the order corpus, voids, order-to-cash, purchase-to-pay, back-dated costing, inventory move, payment, invoice, physical inventory, requisition, cash journal, GL journal, bank statement, project issue, distribution order (<code>run_20261223_074345.log</code>).</td>
+</tr>
+<tr>
+<td>Coverage with a denominator <em>(update 2026-12-23)</em></td>
+<td>N is read from the dictionary, X from the run's own log. Documents that complete equal on both sides: <strong>13 of 31</strong> document tables. Accountable tables (those legacy posts) whose books are judged equal: <strong>12 of 24</strong>; of the 15 that are core (trade and accounting), 12. Windows identical at dictionary level: 350 of 370. The uncovered tables are a named list, not a feeling (<code>SQLiteIDEMPIERE.md</code> §G6-p.4).</td>
+</tr>
+<tr>
+<td>Re-posting legacy's own documents <em>(update 2026-12-23)</em></td>
+<td>A second source of evidence beside the scenarios: documents already completed on the pilot are posted again by legacy's own posting engine (rolled back) and by the new system's poster, and the accounting lines are compared. Physical inventories 624 of 624 equal, inventory moves 534 of 534, purchase-order matches 37 of 37, invoice matches 18 of 18, invoices 8 of 8 (<code>SQLiteIDEMPIERE.md</code> §G6-p.1).</td>
+</tr>
+<tr>
+<td>Reading the legacy source still finds what no scenario reads <em>(2026-12-23)</em></td>
+<td>With the gate green, reading legacy's order-posting code showed that posting a purchase order also updates the vendor's last purchase price. No scenario read that value, so no row had failed. The pilot confirmed it (7.65 became 8), the rule was ported, and the purchase-order row now compares it (<code>SQLiteIDEMPIERE.md</code> §G5a RESULT).</td>
+</tr>
+<tr>
 <td>Fresh-client shop day <em>(update 2026-10-12)</em></td>
 <td>A throwaway client was set up on both systems, then a 25-step shop day was run (sales, POS cash sale, void, returns, count, cash journal, bank statement, back-dated sale, trial balance): <strong>25 of 25 steps MATCH</strong>, all four negative controls caught the planted 1-cent error; core corpus 20 of 20 scenarios MATCH (<code>SQLiteIDEMPIERE.md</code> §SHOPDAY-RUN-2, §SD16 RESULT).</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Not proven / limits (read these before relying on it):</strong>
-- The scenario corpus is small (about 20 scenarios; the pilot has 34 document tables plus masters and reports). Coverage is only as wide as the scenarios — <strong>unknown unknowns stay unknown</strong>.
-- Only what is reachable through the web services is tested: reports, print layouts and screen <em>runtime</em> behaviour (callouts, display logic, defaults) are not measured.
+- The scenario corpus is still small against the dictionary: 13 of 31 document tables and 12 of 24 accountable tables are judged <em>(2026-12-23; it was about 20 scenarios in October)</em>. Coverage is only as wide as the scenarios, and the last row of the table above shows it: <strong>unknown unknowns stay unknown</strong> until something reads them. This is not called full parity.
+- This adapter tests only what is reachable through the web services. Reports, print layouts and screen <em>runtime</em> behaviour (callouts, display logic, defaults) are not measured by it.
 - The oracle was a local copy of the demo dataset, not a production-sized or production-configured system. Volume, concurrency and performance are untested.
 - Following the cardinal rule means copying legacy's behaviour, <strong>including its defects</strong>, unless the owner exempts them.
 - Header-only masters and three-level documents (batch → journal → line) need small additions to the descriptor model; not built.
