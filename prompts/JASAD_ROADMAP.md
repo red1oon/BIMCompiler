@@ -2778,6 +2778,17 @@ developer names with `--db`. Left until V1 to V4 show what the pattern is worth.
   `code-facts ad C_Order.DocStatus` answers: the dictionary's row, its 12 list values, the 5 windows that show it, 16 code layers
   with their lines. W-AD-REF's first run: a staged module answers with nothing rebuilt (8/8), the red controls bite, the window
   to the code and back = hand SQL; two failures, both fixed after it, **the second run's log not read.**
+  **Second run, read (bim-ootb `301d3e09d`, the worktree's `logs/w_ad_ref.log`):** `§AD_REF_W … reference_columns=9971
+  same_as_hand_sql=9971/9971 staged_seen=8/8 window_to_code=(tabs=5/5 first=C_Order reads=37/37 writes=9/9 … leads_back=Y …)
+  copied_rows=0 no_ad_said=Y planted=1/1 red=2/2 failed=0 not_judged=0 verdict=PASS`. Still NOT run: W-ERP-HOVER (`stackFor`
+  changed), `witness_cf_query.js`, W-CODEFACTS-CLI, the pre-push set; no issue, no pull request, no guide line.
+- **The builders' reports at the stop (both branches pushed, `[skip ci]`, no pull request; rebased on main `9448a4aaf`, main is
+  now `b70642dc2`):** `feat/jasad-tools-2` head `4b57a2d86`: R7, R8, T3 PASS on the rebased tree, `ratchet --gate` PASS,
+  `check --ci` steps 04 to 21 PASS and 22 to 29 not judged, `witness_proof_map.js` timed out, pre-push set not run ·
+  `feat/jasad-dict-2` head `c5b817eba`: R2 PASS (33/33 planted, wrong=0), R9c PASS (W-DICT-SAVE 117 sites), `code_dict_calls_ambiguous`
+  385 → 380 accepted; the room walker's header is its own commit `a1683774e`, manifest check PASS, but the four-app dictionary
+  build and every dictionary witness were NOT run after it (three ratchets may rise: not measured). Each head commit body lists
+  its next commands.
   - **Against the spec, decided:** the default dictionary is the headless kernel's own (`erp/ws_kernel.js` `load()`: seed, patch
     file AND boot overlays, 1.6 s to start, one column's stack in 3 ms), not a cached patched copy · the two databases cannot be
     joined in SQL (the repo's sql.js has no file system, so no ATTACH): a question that needs both sides is one small function in
