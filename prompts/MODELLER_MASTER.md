@@ -633,6 +633,37 @@ Probes and logs (node, no page): `~/.cache/rvt_bridge/runs/modeller_2d/step_floo
 - Breaks: `RS_BREAK=nooutline` must fail RS9, RS10, RS12; `RS_BREAK=solid` (hidden drawn as seen) must fail RS10; `RS_BREAK=level` (every level figure 100 mm off) must fail RS11. The page engine is the judge. RS1 to RS8 stay as they are and must still pass.
 **Build rules:** any model opened from IFC, no per-model code; stated before inferred, a `§` line says which; outlines are one merged line object per style and plan, their vertex count in a `§` line, dropped when the view is left. Element sizes only where the sheet shows them and the model states them.
 
+**STEP 2, THE AUTHOR'S SIDE, MEASURED (nothing of ours read; logs `auth_*.log`, `pdf_style.log`, `pdf_dash.log` in the private folder).**
+| sheet (plan) | cut lines m | seen, solid m | hidden, dashed m | level figures, stated by the model | cut height |
+|---|---|---|---|---|---|
+| 1 columns, ground | 893 | 0 | 0 | 0 | −0.60 |
+| 2 columns, first level | 828 | 110 | 47 | 0 | +1.00 |
+| 3 foundation | 923 | 942 | 26 | 5 of 5 | −0.45 |
+| 4 ground framing | 915 | 3,485 | 40 | 21 of 22 | +1.00 |
+| 5 first level framing | 294 | 1,769 of 1,771 | 491 | 25 of 26 | +5.55 |
+| 6 roof framing (the topmost) | 5 | 2,559 of 3,016 | 544 | 23 of 38 | +14.05 |
+| 7 excavation | 970 | 870 | 27 | 0 of 2 | −0.45 |
+| 8 first level reinforcement | 456 | 2,121 of 2,126 | 507 | 0 | +5.55 |
+| **total** | 5,284 | **11,856 of 12,320** | **1,682** | **74 of 93** | |
+("of": what lies on an edge or a silhouette of a model element, 5 cm; the rest is drawing only. Layers counted: walls, structure, floors, generic models. The detail layers (annotation and 2D linework) are out.)
+- **How he draws it.** The DXF gives every layer the same line type and no pen; the PDF of the same set shows the print: cut 0.17 mm solid; seen 0.08 mm solid; hidden 0.08 mm in strokes of 15 cm with gaps of 7 cm at 1:100 (1.5 and 0.7 mm on paper). The layer name (`-MCUT`, `-OTLN`, `-HDLN`) carries the same three classes.
+- **What makes a line hidden, by position:** open to the eye from above = solid (walls 79 to 99 %, slabs 94 to 98 %, beams 93 to 97 %, stairs 93 to 100 %); under a floor slab = dashed on the suspended floors (beams 81 to 83 %, walls 93 %, the floor below seen through the roof slab 63 to 85 %). **On the ground and foundation sheets he does not dash:** what lies under a slab on the ground is drawn solid (ground beams 94 %, footings on the foundation sheet 93 %).
+- Footings are drawn on the foundation sheet and left out of the ground floor sheet (90 to 96 % not drawn).
+- **The roof sheet is not a cut:** its plane is 5 m above the level, over the whole roof; it cuts 5 m of line (one tower) and shows the framing from above, and the lower roofs beside it. That is the 6 % sheet: there is no cut linework on it to match.
+- **The 65 % sheet, explained:** 159 of its 456 m on the "cut" layers are BEAMS whose tops stand 0.55 m under the view's own cut plane (z 2.85 to 5.00, plane 5.55): drawn with the heavy pen for emphasis, not cut. Without them 297 of 297 m are in place. They join RS9 as what they are, seen from above.
+- **Level figures** stand at a spot symbol ON the slab and give the height of the surface under it, "TOC: ±0.000 m". Not stated by the model: 12 steel tops, 5 others, 2 excavation levels.
+- **Level names** are on the elevations, not on the plans: at each level line its name and "EL: ±0.000 m".
+- Thin round bars are drawn on two sheets and left out of a third with the same range: a choice of the view, not in the IFC.
+
+**RULES TAKEN FROM IT (before our side was measured).**
+- **G1** open to the eye below the cut: a thin solid line. **G2** under a slab: dashed, 1.5 : 0.7. **G3** a storey on the ground (no storey below it holds a slab or a beam): nothing is dashed. **G4** a footing only on the plan of its own storey. **G5** a line under a solid line is not drawn again.
+- **G6 how far down:** to the next lower floor that holds a slab, with the levels less than 2.5 m under it (a floor built in steps). The IFC does not state a view depth; the author's (2.0 to 6.0 m) differ by sheet.
+- **G7 the topmost plan:** the highest storey that holds a slab, when it holds more slabs than walls and columns together and no door, is a roof: its cut stands 1.2 m over its highest slab.
+- **G8 level figures** on each slab and footing the plan draws, at a point on it, the height of the surface there; **level lines on elevations** carry the storey's name and height.
+- **G9** the shaded model steps back behind the drawing (a veil in the background's colour): the author's sheet is line work on plain paper.
+- **RS11 in its place** means: on an element within 3 m of the author's point (as RS6). RS11 also counts the author's elevation levels: each name with its height that the IFC states, on our elevations.
+- **Reported, no bar:** metres of outline we draw that lie on no line of the author's.
+
 ## ▶ START HERE — "resume modeller" (the ONE entry point; consolidated 2026-12-12 evening)
 
 ### ▶ SWEEP 2026-12-20 — the roadmap against bim-ootb main `259146a28` (owner: *"check on resume Modeller as the other side of Revit killer, if its roadmap is in synch with latest dev"*)
