@@ -1,0 +1,11 @@
+$ node common/tests/witness_dict_save.js | grep -oE '^  FAIL.*|(sites|moved_proved|same_rows|text_same|hand_writes_left|verdict)=[^ ]*'
+  FAIL a hand-written row save is left beside a moved one: viewer/schedule_author_ui.js:180 UPDATE tasks SET schedule_start=?, schedule_finish=?, schedule_duration=? WHERE task_id=?
+  FAIL no hand-written row save is left beside a moved one, but for the listed ones, and every listed one is still in the tree
+sites=118
+moved_proved=118/118
+same_rows=118/118
+text_same=118/118
+hand_writes_left=1
+verdict=FAIL
+§EXIT 0
+§SECONDS 41.5

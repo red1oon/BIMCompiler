@@ -1,0 +1,32 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT a1 cue=12.22 room=11.23 dur=10.72 -> DETAIL slack=+0.51 words=33
+§NARR_TONE a1#0 F WH rose=0st endDelta=-7.1st want=fall OK "Where do I start?"
+§NARR_FIT a1b cue=29.38 room=5.70 dur=4.68 -> DETAIL slack=+1.02 words=14
+§NARR_FIT a2 cue=37.67 room=7.24 dur=6.22 -> DETAIL slack=+1.02 words=21
+§NARR_FIT b1 cue=49.26 room=10.77 dur=9.53 -> DETAIL slack=+1.24 words=29
+§NARR_TONE b1#0 F YN rose=5.0st endDelta=+4.0st want=rise OK "Before I touch it?"
+§NARR_FIT b2 cue=64.22 room=4.86 dur=3.88 -> DETAIL slack=+0.98 words=12
+§NARR_FIT c1 cue=73.34 room=8.24 dur=6.96 -> DETAIL slack=+1.28 words=19
+§NARR_FIT c2 cue=87.67 room=10.70 dur=9.44 -> DETAIL slack=+1.26 words=28
+§NARR_TONE c2#0 F WH rose=0st endDelta=-5.7st want=fall OK "What is it?"
+§NARR_FIT c3 cue=100.30 room=2.90 dur=2.39 -> DETAIL slack=+0.51 words=9
+§NARR_FIT d1 cue=111.22 room=11.77 dur=10.51 -> DETAIL slack=+1.26 words=31
+§NARR_FIT d2 cue=130.93 room=8.81 dur=7.82 -> DETAIL slack=+0.99 words=26
+§NARR_FIT d2b cue=148.34 room=6.32 dur=5.06 -> DETAIL slack=+1.26 words=14
+§NARR_FIT d3 cue=167.26 room=12.36 dur=11.09 -> DETAIL slack=+1.27 words=31
+§NARR_FIT d4 cue=184.38 room=5.45 dur=4.17 -> DETAIL slack=+1.28 words=9
+§NARR_FIT d5 cue=196.43 room=8.98 dur=7.73 -> DETAIL slack=+1.25 words=22
+§NARR_FIT e1 cue=211.59 room=10.53 dur=9.29 -> DETAIL slack=+1.24 words=28
+§NARR_FIT e1b cue=230.72 room=6.48 dur=5.48 -> DETAIL slack=+1.00 words=17
+§NARR_FIT e2 cue=242.80 room=4.78 dur=3.78 -> DETAIL slack=+1.00 words=11
+§NARR_TONE e2#0 F YN rose=5.0st endDelta=+3.9st want=rise OK "And my tree?"
+§NARR_FIT limits cue=248.68 room=9.65 dur=8.67 -> DETAIL slack=+0.98 words=24
+§NARR_FIT f1 cue=266.43 room=9.19 dur=8.19 -> DETAIL slack=+1.00 words=23
+§NARR_TONE f1#0 F WH rose=0st endDelta=-3.3st want=fall OK "Where do I practise this?"
+§NARR_FIT f2 cue=276.72 room=10.27 dur=9.03 -> DETAIL slack=+1.24 words=28
+§NARR_FIT f3 cue=288.09 room=11.82 dur=10.58 -> DETAIL slack=+1.24 words=26
+§NARR_FIT f4 cue=303.51 room=10.48 dur=9.47 -> DETAIL slack=+1.01 words=30
+§NARR_FIT f5 cue=315.09 room=5.40 dur=4.42 -> DETAIL slack=+0.98 words=16
+§NARR_FIT trial cue=321.59 room=2.86 dur=2.35 -> DETAIL slack=+0.51 words=6

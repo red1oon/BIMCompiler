@@ -1,0 +1,5 @@
+$ node scripts/dict_save_freeze.js viewer/schedule_author_ui.js:180
+  REFUSED viewer/schedule_author_ui.js:180: the file has uncommitted edits, so the row could not be checked against 335ae5921
+§DICT_SAVE_FREEZE commit=335ae5921 frozen=0 refused=1 sites_in_file=118 new_in_file=2 stays_in_file=15 wrote=nothing verdict=REFUSED
+§EXIT 1
+§SECONDS 0.2

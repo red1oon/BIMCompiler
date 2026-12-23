@@ -1,0 +1,48 @@
+§GUARD_FACT beat=a1 key=impact.writes voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=a1 key=impact.places voice=63 raw=63 words_in_text=Y OK
+§GUARD_FACT beat=a1b key=map.top voice=viewer/schedule_author.js raw=viewer/schedule_author.js words_in_text=Y OK
+§GUARD_FACT beat=a2 key=panel.orange voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=b1 key=freeze1.values voice=2 raw=2 words_in_text=Y OK
+§GUARD_FACT beat=b2 key=refused.y voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=c1 key=typed1.form voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=c2 key=advise.nocolumn voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=c3 key=fix.gone voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=d1 key=w1.left voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=d2 key=freeze2x.edited voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=d2 key=freeze2.values voice=4 raw=4 words_in_text=Y OK
+§GUARD_FACT beat=d2b key=typed2.cols voice=3+1 raw=3+1 words_in_text=Y OK
+§GUARD_FACT beat=d3 key=w2.sites voice=119 raw=119 words_in_text=Y OK
+§GUARD_FACT beat=d4 key=ratchet.now voice=93 raw=93 words_in_text=Y OK
+§GUARD_FACT beat=d5 key=panel.same voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=e1 key=manifest.stale voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=e1b key=bump.dry voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=e2 key=status.clean voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=f1 key=book.exercises voice=19 raw=19 words_in_text=Y OK
+§GUARD_FACT beat=f4 key=drill.real voice=Y raw=Y words_in_text=Y OK
+§GUARD_FACT beat=f5 key=book.lesson voice=out raw=out words_in_text=Y OK
+§GUARD_REAL beat=a1 real_shot=desk,impact_out illustration=I-MAP OK
+§GUARD_REAL beat=a1b real_shot=map_out illustration=I-MAP OK
+§GUARD_REAL beat=a2 real_shot=pal_touch,panel_before illustration=I-SAME OK
+§GUARD_REAL beat=b1 real_shot=freeze1_out illustration=I-KEEP,I-POSITION OK
+§GUARD_REAL beat=b2 real_shot=refused_out illustration=I-REFUSED OK
+§GUARD_REAL beat=c1 real_shot=typed1 illustration=I-POSITION OK
+§GUARD_REAL beat=c2 real_shot=problems1,advise_out illustration=I-NEAREST OK
+§GUARD_REAL beat=c3 real_shot=fix_typed,problems2 illustration=- OK
+§GUARD_REAL beat=d1 real_shot=w1_out illustration=I-HALF OK
+§GUARD_REAL beat=d2 real_shot=freeze2x_out,freeze2_out illustration=- OK
+§GUARD_REAL beat=d2b real_shot=old180,typed2 illustration=I-POSITION OK
+§GUARD_REAL beat=d3 real_shot=diff_out,w2_out illustration=I-PROOF OK
+§GUARD_REAL beat=d4 real_shot=ratchet_out illustration=I-RATCHET OK
+§GUARD_REAL beat=d5 real_shot=pal_dict,dict_done,panel_after illustration=I-SAME OK
+§GUARD_REAL beat=e1 real_shot=manifest_out illustration=I-VERSION OK
+§GUARD_REAL beat=e1b real_shot=pal_bump,bump_ask,bump_out illustration=- OK
+§GUARD_REAL beat=e2 real_shot=pre_status_out,status_out illustration=- OK
+§GUARD_CHECK the touch panel rows and lit tiles before the move equal those after OK
+§GUARD_CHECK the tree is clean after the take and the sites file unchanged OK
+§GUARD_CHECK the silent witness run used the same diff as the take OK
+§GUARD_CHECK c2 shows the tool's own row for the wrong column OK
+§GUARD_CHECK every command of the session is the one the log ran (no error in the shoot) OK
+§GUARD_GUIDE url=https://red1oon.github.io/BIMCompiler/JASADCourse/#ex-3-2 http=200 anchor=Y OK
+§GUARD_RED planted a changed number in a1: judge FAILED it (good)
+§GUARD_RED planted an illustrated story beat (d3) without its real shot: judge FAILED it (good)
+§GUARD case=01 facts=22 bad=0 story_beats=17 without_a_real_shot=0 checks_bad=0 guide=Y red=2/2 verdict=PASS

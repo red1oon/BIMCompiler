@@ -1,0 +1,5 @@
+$ node scripts/dict_save_freeze.js viewer/schedule_author_ui.js:211
+  FROZEN viewer/schedule_author_ui.js:211 [renamePhase] update via run :: UPDATE tasks SET name=? WHERE task_id=? <- 2 value(s)
+§DICT_SAVE_FREEZE commit=335ae5921 frozen=1 refused=0 sites_in_file=118 new_in_file=2 stays_in_file=15 wrote=common/tests/dict_save_sites.json verdict=OK
+§EXIT 0
+§SECONDS 0.2

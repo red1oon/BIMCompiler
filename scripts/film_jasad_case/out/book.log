@@ -1,0 +1,20 @@
+§BOOK_PAGE url=https://red1oon.github.io/BIMCompiler/JASADCourse/ http=200 source=live
+§BOOK_FACTS {"title":"JASAD course: student exercise guide (practice, with pictures; a PDF to print) - BIM Intent Compiler","exercises":19,"units":["Unit 1. Read: ask the code what it does","Unit 2. Trust a change: what must I re-check?","Unit 3. Change the code and put it back"],"revision":"2026-12-20 (a)"}
+§BOOK_SHOT name=cover {"title":"JASAD course: student exercise guide (practice, with pictures; a PDF to print) - BIM Intent Compiler"}
+§BOOK_BOXES name=cover {"doc":[530,433,1390,1161]}
+§BOOK_SHOT name=contents {"units":["Unit 1. Read: ask the code what it does","Unit 2. Trust a change: what must I re-check?","Unit 3. Change the code and put it back"],"exercises":19}
+§BOOK_BOXES name=contents {"u1":[568,280,911,304]}
+§BOOK_SHOT name=contents2 {"unit":2}
+§BOOK_BOXES name=contents2 {"u":[568,225,965,249]}
+§BOOK_SHOT name=contents3 {"unit":3}
+§BOOK_BOXES name=contents3 {"u":[568,225,915,249]}
+§BOOK_SHOT name=ex_head {"heading":"Exercise 3.2 — The writers contract goes red, then green"}
+§BOOK_BOXES name=ex_head {"head":[530,87,1390,125]}
+§BOOK_SHOT name=ex_step {"step":"☐5.","red_pixels":720}
+§BOOK_BOXES name=ex_step {"tick":[540,128,567,150],"stepbox":[530,112,857,461],"typed":[540,189,847,223],"see":[540,230,847,306],"pic":[867,126,1380,358],"red":[892,167,1014,185],"note":[867,386,1380,442]}
+§BOOK_SHOT name=sheet {"rows":19}
+§BOOK_BOXES name=sheet {"sheet":[530,235,1390,1987]}
+§BOOK_SHOT name=answers {"heading":"Appendix A. Answer key"}
+§BOOK_BOXES name=answers {"head":[530,87,1390,131]}
+§BOOK_PDF url=https://red1oon.github.io/BIMCompiler/JASADCourse.pdf http=200 bytes=3473470 pages=70
+§BOOK_DONE

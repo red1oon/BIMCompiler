@@ -1,0 +1,35 @@
+§FILM_VSC_TREE work=/tmp/wt-ootb-jasad-film11 head=335ae5921 dict=/home/red1/.cache/film_jasad_case/code_facts.db profile=/home/red1/.cache/film_jasad_case/vscode (throwaway) display=:93
+§FILM_VSC_WINDOW id=2097155 size=Window 2097155   Position: 0,0 (screen: 0)   Geometry: 1920x800 
+§FILM_CODEFACTS active=true version=0.1.0 dict_ok=true dict_stale=false dict_file=/home/red1/.cache/film_jasad_case/code_facts.db tables=443 vscode=1.151.0
+§FILM_SHOT name=alias_k00 {"kind":"type","typed":""}
+§FILM_SHOT name=alias_k01 {"kind":"type"}
+§FILM_SHOT name=alias_k02 {"kind":"type"}
+§FILM_SHOT name=alias_k03 {"kind":"type"}
+§FILM_SHOT name=alias_k04 {"kind":"type"}
+§FILM_SHOT name=alias_k05 {"kind":"type"}
+§FILM_SHOT name=alias_k06 {"kind":"type"}
+§FILM_SHOT name=alias_k07 {"kind":"type"}
+§FILM_SHOT name=alias_k08 {"kind":"type"}
+§FILM_SHOT name=alias_k09 {"kind":"type"}
+§FILM_SHOT name=alias_k10 {"kind":"type"}
+§FILM_SHOT name=alias_k11 {"kind":"type"}
+§FILM_SHOT name=alias_k12 {"kind":"type"}
+§FILM_SHOT name=alias_k13 {"kind":"type"}
+§FILM_SHOT name=alias_k14 {"kind":"type"}
+§FILM_SHOT name=alias_k15 {"kind":"type"}
+§FILM_SHOT name=alias_k16 {"kind":"type"}
+§FILM_SHOT name=alias_k17 {"kind":"type"}
+§FILM_SHOT name=alias_ret {"kind":"typed","typed":"alias cf='node devtools/code-facts/code-facts.js'","rows":["bim-ootb $ alias cf='node devtools/code-facts/code-facts.js'","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]}
+§FILM_CMD id=alias exit=0 seconds=0.2 lines=0
+§FILM_SHOT name=alias_out {"kind":"out","typed":"alias cf='node devtools/code-facts/code-facts.js'","exit":0,"seconds":0.2,"rows":["bim-ootb $ alias cf='node devtools/code-facts/code-facts.js'","bim-ootb $","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]}
+§FILM_SHOT name=drill_k00 {"kind":"type","typed":""}
+§FILM_SHOT name=drill_k01 {"kind":"type"}
+§FILM_SHOT name=drill_k02 {"kind":"type"}
+§FILM_SHOT name=drill_k03 {"kind":"type"}
+§FILM_SHOT name=drill_ret {"kind":"typed","typed":"cf drill","rows":["bim-ootb $ cf drill","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]}
+§FILM_CMD id=drill exit=0 seconds=0.6 lines=8
+§FILM_SHOT name=drill_out {"kind":"out","typed":"cf drill","exit":0,"seconds":0.6,"rows":["bim-ootb $ cf drill","Today's function: erp/erp_sync_fsm.js  rebase  (line 178)","","  1. Which tables does it write?","  2. Which tables does it read?","  3. Which shared-object fields does it set?","  4. How many steps has it (the outline)?","  5. Who calls it?","","Find each answer with the tools, then check: code-facts drill --answer","§DRILL seed=20261223 app=all file=erp/erp_sync_fsm.js function=rebase line=178 candidates=263","bim-ootb $","","","","","","","","","","","","","","","","","",""]}
+§FILM_BOXES name=drill_out {"head":[212,108,404,128],"q":[80,152,353,172]}
+§FILM_SESSION_END
+§FILM_VSC_DONE
+§FILM_VSC_SHOOT stills=26 errors=0 missing_boxes=0 done=Y tree_dirty=0

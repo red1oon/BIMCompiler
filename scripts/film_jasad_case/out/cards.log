@@ -1,0 +1,29 @@
+§CARD beat=cover entries=1 real= ill= overflow_px=0
+§CARD beat=a1 entries=43 real=desk,impact_out ill=I-MAP overflow_px=0
+§CARD beat=a1b entries=50 real=map_out ill=I-MAP overflow_px=0
+§CARD beat=a2 entries=4 real=pal_touch,panel_before ill=I-SAME overflow_px=0
+§CARD beat=b1 entries=29 real=freeze1_out ill=I-KEEP,I-POSITION overflow_px=0
+§CARD beat=b2 entries=25 real=refused_out ill=I-REFUSED overflow_px=0
+§CARD beat=c1 entries=26 real=typed1 ill=I-POSITION overflow_px=0
+§CARD beat=c2 entries=20 real=problems1,advise_out ill=I-NEAREST overflow_px=0
+§CARD beat=c3 entries=5 real=fix_typed,problems2 ill= overflow_px=0
+§CARD beat=d1 entries=51 real=w1_out ill=I-HALF overflow_px=0
+§CARD beat=d2 entries=54 real=freeze2x_out,freeze2_out ill= overflow_px=0
+§CARD beat=d2b entries=49 real=old180,typed2 ill=I-POSITION overflow_px=0
+§CARD beat=d3 entries=69 real=diff_out,w2_out ill=I-PROOF overflow_px=0
+§CARD beat=d4 entries=12 real=ratchet_out ill=I-RATCHET overflow_px=0
+§CARD beat=d5 entries=7 real=pal_dict,dict_done,panel_after ill=I-SAME overflow_px=0
+§CARD beat=e1 entries=32 real=manifest_out ill=I-VERSION overflow_px=0
+§CARD beat=e1b entries=29 real=pal_bump,bump_ask,bump_out ill= overflow_px=0
+§CARD beat=e2 entries=27 real=pre_status_out,status_out ill= overflow_px=0
+§CARD beat=limits entries=1 real= ill= overflow_px=0
+§CARD beat=recap entries=1 real= ill= overflow_px=0
+§CARD beat=f1 entries=5 real=contents ill= overflow_px=0
+§CARD beat=f2 entries=5 real=ex_step ill= overflow_px=0
+§CARD beat=f3 entries=3 real=ex_step ill=A book that is generated overflow_px=0
+§CARD beat=f4 entries=28 real=drill_out,sheet,answers ill= overflow_px=0
+§CARD beat=f5 entries=1 real= ill= overflow_px=0
+§CARD beat=trial entries=1 real= ill= overflow_px=0
+§CARD beat=close entries=1 real= ill= overflow_px=0
+§BOXCHECK boxes_on_real_screens=57 with_nothing_under_them=0 orange_pixels_on_the_writes_tile=666,666 OK
+§CARDS_DONE beats=27 stills=574 too_tall=0 key_cues=441 return_cues=27 lines_drawn=56 line_ends_missing=0 boxcheck=OK
