@@ -865,6 +865,7 @@ Planned total: kept stretches 417.042 s + series card 7 s + credits card 9 s = *
 | G disagreements | | empty bars gone; "biggest box" gone; scene.js gone; new SQL printed in the take; e1 order; check (c); `keepDraw` and `newPos` rewritten; §LABELCHECK |
 
 ## FILM 11 v2 BUILD STATUS (2026-12-23): BUILT, English, 376.5 s (6 min 16 s), `~/Videos/JASAD_Case_Study_01_Change_And_Prove_EN_AFTER_2026-12-23_v2.mp4` (19.9 MB, 1920x1080; `…_v2_mobile.mp4`, 720p, 10.7 MB). v1 is kept. Not reviewed by the owner.
+**Owner, 2026-12-23, on v2: *"film is ok"*.** The learning points of this film are in `prompts/FILM_NARRATION.md`, "▶ HOUSE STYLE — THE DEVELOPER'S STEP-THROUGH, ILLUSTRATED".
 **Rebuild** (bim-ootb `origin/main` worktree = OOTB with `node_modules` linked; `CODE_FACTS_DICT` private; every job under `flock ~/.cache/jasad_heavy.lock nice -n 19 ionice -c3 taskset -c 0-3` with `OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 NUMEXPR_NUM_THREADS=2`): `./take.sh` → `env -u DBUS_SESSION_BUS_ADDRESS node bookshot.js` → `node facts.js` → `env -u DBUS_SESSION_BUS_ADDRESS ./build.sh` (`FROM=measured` keeps the stills and the measured voice).
 **Checks:**
 - `§GUARD case=01 facts=35 bad=0 story_beats=27 without_a_real_shot=0 checks_bad=0 guide=Y red=2/2 verdict=PASS`
