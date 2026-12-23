@@ -65,6 +65,7 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | T2 | What a column MEANS and when that changed, on the fact's row | 1 Read | READY, rides T1 | T1 |
 | T3 | A witnessed building is served under its real name, so its patch reaches it (witness kit) | 2 Trust | READY | tell the witness lane once |
 | T4 | A `W-` name in a header resolves to a witness file; a test that cannot start is listed | 2 Trust | READY, small | nothing |
+| U | THINKING AHEAD: the map of an rvt / IFC twin (READ · HELD · IFC HOME · WRITE-BACK as rows; the SQL editor's twin summary; rvt-only names in the editor) | 1 Read | ADVICE, not READY | the rvt lane's overlay rows on main; its inventory kept as rows |
 | ⛔ S | Six lines proposed for the JASAD rule (how an AI-assisted session writes here) | 3 Write | OWNER | "Add points 5 to 10 of section S to the JASAD rule?" |
 | ⛔ G3 | The add-on as a released install file | 5 Community | ✅ #4249 (WAITING for the next release to carry the file) | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
 | ⛔ G4 | One loader for the viewer / modeller in place of the bookmarks | 4 One door | OWNER | changes shipped plugin files; "Do it now, or after the windows (D1) are in use?" |
@@ -2434,6 +2435,53 @@ counts prose.
   file, with no tag to read). Two `{derives}` with no reason yet after the dash is the first finding the ratchet will show.
   For T2: a third place states the old meaning of the compiled `STC_` rows, `viewer/lib/level_deriver.js` line 104 ("mid-wall,
   not a floor line"), beside the HHS patch header and a comment in `section_cut.js` that the same branch corrects.
+
+---
+
+## U — THINKING AHEAD: the map of an rvt / IFC twin, in the editor and the SQL editor   (owner 2026-12-23; ADVICE, nothing READY, nothing built)
+
+**Owner, 2026-12-23:** *"The rvt lane is also bringing in rich info that IFC cannot possess, as Revit withheld during export. Wonder
+how VSC/SQL editor can map out when we have both rvt/IFC twins, which the rvt lane will eventually unravel. We can think ahead once
+that happens, rvt can be a key artifact if not the most important one that we work on"*.
+**What exists to stand on (read 2026-12-23; bim-ootb `prompts/RVT_LANE.md`).** The twins: Revit's own IFC of 19 models beside our
+read of the same `.rvt` files, scored on the parity board. §RVT-RICH-DATA: an inventory of 13 data sets with a column "IFC4 can hold
+it?" (yes / partly / none) and one advised design for what IFC cannot hold: per-element facts as rows of `element_psets` under the
+reserved names `Rvt.<Set>`, file-level sets as `project_metadata` keys `rvt.*`, list-shaped definitions as tables `rvt_x_<set>`,
+each with provenance (`source`, `file_sha256`, `read_at`, `confidence`), never written over the IFC-derived tables. Already in the
+tree: `rvt_x_view` and `model_views` (views as rows), `rvt_write_capability.json`, `rvt_bridge_classes.json`, and in this lane
+`CF_DataName` (L1: a property-set NAME followed through the code, with who keeps, drops and gates on it).
+
+**The advice: the map is ONE table, and the tools only have to read it.** Four questions per data set, one row each:
+| Column | The question | Where the answer already lives |
+|---|---|---|
+| READ | does our reader get it from the `.rvt`, and how sure (read / partial / proven against the twin)? | the parity board; the `confidence` of the rows |
+| HELD | where is it in the database? | the three name conventions above: no guess, the NAME says it is rvt-borne |
+| IFC HOME | can an IFC carry it: yes / partly / none? (= what Revit's export withholds or IFC has no place for) | the inventory's last column |
+| WRITE-BACK | can we put it back into a `.rvt`? | `rvt_write_capability.json` |
+Today that table is prose in a prompt file. **The one thing worth doing before the rvt lane is further on: keep the inventory as
+ROWS in the repo** (a small JSON or SQL file the lane edits as it measures), because every tool below is a reading of it.
+
+**What the tools would then show (each a small reading of rows, none a new mechanism).**
+- **The SQL editor, on one building opened from both sides** (SQLite's own `ATTACH`: nothing but SQL): a generated view per shared
+  table that pairs the rvt-read row with the twin's row by element (ElementId ↔ GlobalId through `element_source_id`), and one
+  summary any person can run: per data set, *in both and the same · in both and different · rvt only · IFC only*. The parity
+  board, as a query on the file in front of you. Rows from the overlay names show as "rvt only: IFC has no home" rather than as a
+  difference.
+- **The editor, on the code:** the hover on a property-set or table name says its origin (IFC-borne / rvt-only / ours, computed)
+  and its IFC home; and on save, a hint on a function that READS an rvt-only name: "a model opened from IFC has no such rows:
+  what does this do then?" (`CF_DataName` already knows the readers and their gates). That is the question a twin forces on every
+  feature, asked at the line that needs it.
+- **The touch panel's picture of a function** gains the same split: what it reads that any model has, and what only an rvt-read
+  model has.
+- **One count that may only fall:** data sets READ but with no HELD row, and data sets HELD but shown nowhere. "Bijective, with no
+  fallback blocks" (the owner's objective for that lane) as a number.
+**If the `.rvt` becomes the main artifact** (his "if not the most important one"): the roles turn round. The rvt-read database is
+the full model and the IFC is one EXPORT of it that loses the rows whose IFC HOME is "none". The dictionary's reference schema is
+then the rvt-read one, and IFC HOME becomes the answer to "what will a receiver of our IFC not get", shown before an export.
+Nothing in today's tools blocks that turn; it needs the table above and R1 / R1b (the reader code lives partly in `common/` and
+`lib/`, which the dictionary does not read yet).
+**When.** Not before the rvt lane has its overlay rows on main for more than views. The first build step, when it comes, is the
+SQL editor's twin summary: it serves that lane's own measuring at once.
 
 ---
 
