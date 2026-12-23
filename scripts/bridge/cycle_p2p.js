@@ -35,6 +35,10 @@ module.exports = function makeP2P(X) {
   const postedWait = async (rt, col, id) => { let h; for (let i = 0; i < 10; i++) { h = (await query(cfg, rt, `${col}=${id}`))[0]; if (['Y', 'E'].includes(h.Posted) || h.Posted === true) break; await new Promise(r => setTimeout(r, 1500)); } return h; };
   const booksL = async (t, id, h) => (h && h.Posted === 'E') ? ['REFUSED:Posted=E', 'REFUSED:Posted=E'] : [await legacyFactsOf(t, id, SCHEMA), await legacyFactsOf(t, id, SCHEMA2)];
   const matchPOL = async () => (await query(cfg, 'QueryMMatchPO', `C_OrderLine_ID IN (SELECT C_OrderLine_ID FROM C_OrderLine WHERE C_Order_ID=${L.order})`)).map(m => `${Number(m.Qty)}:${m.M_InOutLine_ID ? 'rcpt' : '-'}:${m.C_InvoiceLine_ID ? 'inv' : '-'}`).sort().join('|') || 'none';
+  // §G5-SPEC G5a: M_Product_PO.PriceLastPO of (product, vendor) after the order posted (Doc_Order.updateProductPO :454-484). The kernel starts from the seed's value and legacy from the pilot's;
+  //   both must read the order's price afterwards. The fork side has no such code and says so.
+  const plpFmt = rows => (rows || []).map(r => String(Number(r.pricelastpo != null ? r.pricelastpo : r.PriceLastPO))).join('|') || 'none';
+  const plpL = async () => plpFmt(await query(cfg, 'QueryMProductPO', `M_Product_ID=${PRODUCT} AND C_BPartner_ID=${VBP}`));
   const commonL = async () => { const b = await bpL(); return { ol_qty: ordFmt(await olL()), bp_delta: `${D(b.open, L.bp0.open)}/${D(b.credit, L.bp0.credit)}`, stock_delta: String((await locStock(PRODUCT, LOCATOR)) - L.stock0), cost: await costL() }; };
   async function legacyStep(step) {
     if (step === 'PO') {
@@ -44,7 +48,7 @@ module.exports = function makeP2P(X) {
       const h = await postedWait('QueryCOrder', 'C_Order_ID', L.order), ls = await olL();
       const [b1, b2] = await booksL(259, L.order, h);
       return { outcome: 'COMPLETED', docstatus: h.DocStatus, lines: ls.map(l => `${l.m_product_id}:${Number(l.qtyordered)}:${cents(l.priceactual)}:${l.c_tax_id}`).sort().join('|'),
-        order_tax: (await query(cfg, 'QueryCOrderTax', `C_Order_ID=${L.order}`)).map(t => `${t.C_Tax_ID}:${cents(t.TaxBaseAmt)}:${cents(t.TaxAmt)}`).sort().join('|') || 'none', grand_total: cents(h.GrandTotal), books: b1, books_euro: b2, ...(await commonL()) };
+        order_tax: (await query(cfg, 'QueryCOrderTax', `C_Order_ID=${L.order}`)).map(t => `${t.C_Tax_ID}:${cents(t.TaxBaseAmt)}:${cents(t.TaxAmt)}`).sort().join('|') || 'none', grand_total: cents(h.GrandTotal), books: b1, books_euro: b2, price_last_po: await plpL(), ...(await commonL()) };
     }
     if (!L.order) return { outcome: 'ERROR', error: 'no legacy order (step PO failed)' };
     if (step === 'RCPT') {
@@ -117,7 +121,7 @@ module.exports = function makeP2P(X) {
       gb.prepare('INSERT INTO c_order(c_order_id,issotrx,c_bpartner_id,docstatus,ad_client_id,ad_org_id,c_currency_id,m_pricelist_id) VALUES(?,?,?,?,?,?,?,?)').run(S.order, 'N', VBP, st && st.doc_status, C.client, ORG, PLCUR, PL);   // MOrder currency = its price list's (MOrder.java:1292-1300)
       S.grand = tx.grandTotal;
       return { outcome: 'COMPLETED', docstatus: st && st.doc_status, lines: S.lines.map(l => `${l.m_product_id}:${l.qtyordered}:${cents(l.priceactual)}:${l.c_tax_id}`).join('|'),
-        order_tax: tx.rows.map(x => `${x.c_tax_id}:${x.taxbaseamt}:${x.taxamt}`).sort().join('|') || 'none', grand_total: tx.grandTotal, books: fold('C_Order', S.order, SCHEMA), books_euro: fold('C_Order', S.order, SCHEMA2), ...commonS() };
+        order_tax: tx.rows.map(x => `${x.c_tax_id}:${x.taxbaseamt}:${x.taxamt}`).sort().join('|') || 'none', grand_total: tx.grandTotal, books: fold('C_Order', S.order, SCHEMA), books_euro: fold('C_Order', S.order, SCHEMA2), price_last_po: 'not on the fork engine', ...commonS() };
     }
     if (!S.order) return { outcome: 'ERROR', error: 'no sqlite order' };
     if (step === 'RCPT') {
@@ -193,7 +197,7 @@ module.exports = function makeP2P(X) {
       Kt.order = r.id; log(`§P2P_STEP kernel PO order=${Kt.order}`);
       const h = kq('SELECT docstatus, grandtotal FROM c_order WHERE c_order_id=?', [Kt.order])[0], [b1, b2] = KR.books(259, Kt.order);
       return { outcome: 'COMPLETED', docstatus: h.docstatus, lines: olK().map(l => `${l.m_product_id}:${Number(l.qtyordered)}:${cents(l.priceactual)}:${l.c_tax_id}`).sort().join('|'),
-        order_tax: KR.tax('c_ordertax', 'c_order_id', Kt.order), grand_total: cents(h.grandtotal), books: b1, books_euro: b2, ...commonK() };
+        order_tax: KR.tax('c_ordertax', 'c_order_id', Kt.order), grand_total: cents(h.grandtotal), books: b1, books_euro: b2, price_last_po: plpFmt(kq('SELECT pricelastpo FROM m_product_po WHERE m_product_id=? AND c_bpartner_id=?', [PRODUCT, VBP])), ...commonK() };
     }
     if (!Kt.order) return { outcome: 'ERROR', error: 'no kernel order (step PO failed)' };
     if (step === 'RCPT') {
@@ -229,7 +233,7 @@ module.exports = function makeP2P(X) {
     throw new Error('unknown step ' + step);
   }
   const KEYS = {
-    PO: ['outcome', 'docstatus', 'lines', 'order_tax', 'grand_total', 'books', 'books_euro', 'ol_qty', 'bp_delta', 'stock_delta', 'cost'],
+    PO: ['outcome', 'docstatus', 'lines', 'order_tax', 'grand_total', 'books', 'books_euro', 'price_last_po', 'ol_qty', 'bp_delta', 'stock_delta', 'cost'],
     RCPT: ['outcome', 'rcpt_status', 'rcpt_lines', 'books', 'books_euro', 'match_po', 'ol_qty', 'bp_delta', 'stock_delta', 'cost'],
     INV: ['outcome', 'inv_status', 'inv_lines', 'invoice_tax', 'grand_total', 'ispaid', 'books', 'books_euro', 'match_inv', 'books_matchinv', 'books_matchinv_euro', 'match_po', 'ol_qty', 'bp_delta', 'stock_delta', 'cost'],
     PAY: ['outcome', 'pay_status', 'isallocated', 'ispaid', 'allocations', 'books', 'books_euro', 'books_alloc', 'books_alloc_euro', 'ol_qty', 'bp_delta', 'stock_delta', 'cost'] };
