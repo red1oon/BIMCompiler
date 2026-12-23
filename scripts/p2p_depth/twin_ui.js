@@ -21,11 +21,11 @@ function make(page, U, say, logs) {
   const tab = async (t) => { await click('#idmp-tabstrip .idmp-adtab[title="' + t + '"]', 1200); };
   const header = async (t) => { await tab(t); if (!(await page.$('#idmp-inline-mount [data-col]'))) await click('#idmp-toolbar [data-tb="toggle"]', 900); };
   const newRec = async () => { await click('#idmp-toolbar [data-tb="new"]', 1200); };
-  async function openWindow(win) {
+  // §LF-SHELL (bim-ootb #4323): a window is opened from the one search box (Alt+G, tab Menu), as on legacy - the name is typed, the row of that menu entry is picked.
+  async function openWindow(win, name) {
     const mid = await page.evaluate((id) => { const r = window.__idmpDb.exec("SELECT AD_Menu_ID FROM AD_Menu WHERE Action='W' AND AD_Window_ID=" + id + " AND IsActive='Y'"); return (r.length ? r[0].values.map((x) => x[0]) : []).find((i) => document.querySelector('#idmp-tree .idmp-row.leaf[data-menu-id="' + i + '"]')); }, win);
-    const chain = await page.evaluate((id) => { const leaf = document.querySelector('#idmp-tree .idmp-row.leaf[data-menu-id="' + id + '"]'); const out = []; let n = leaf.parentElement.parentElement; while (n && n.id !== 'idmp-tree') { if (n.classList.contains('idmp-node')) out.unshift(n.querySelector(':scope > .idmp-row').getAttribute('data-menu-id')); n = n.parentElement; } return out; }, mid);
-    for (const id of chain) { const open = await page.evaluate((i) => { const r = document.querySelector('#idmp-tree .idmp-row[data-menu-id="' + i + '"]'); return r && r.parentElement.classList.contains('open'); }, id); if (!open) await click('#idmp-tree .idmp-row[data-menu-id="' + id + '"]', 300); }
-    await click('#idmp-tree .idmp-row.leaf[data-menu-id="' + mid + '"]'); await page.waitForSelector('#idmp-toolbar [data-tb="new"]'); await w(900);
+    await U.type(L('#idmp-search'), name); await w(900);
+    await click('#idmp-gpop .gs-row[data-menu-id="' + mid + '"] .nm'); await page.waitForSelector('#idmp-toolbar [data-tb="new"]'); await w(900);
   }
   async function form() { return page.$$eval('#idmp-inline-mount [data-col]', (e) => e.filter((x) => x.offsetParent && /INPUT|SELECT|TEXTAREA/.test(x.tagName)).reduce((o, x) => { o[x.getAttribute('data-col')] = x.tagName === 'SELECT' ? (x.selectedOptions[0] || {}).text : x.type === 'checkbox' ? x.checked : x.value; return o; }, {})); }
   async function complete(table, pk) {
@@ -48,19 +48,19 @@ function make(page, U, say, logs) {
       await page.waitForFunction(() => document.querySelector('#idmp-tree') && document.querySelector('#idmp-tree').children.length > 0);
     },
     async po() {
-      await openWindow(181); await newRec(); await pick('c_doctypetarget_id', /^Purchase Order/); await pick('c_bpartner_id', VENDOR); await pick('ad_org_id', /^HQ/); await save();
+      await openWindow(181, 'Purchase Order'); await newRec(); await pick('c_doctypetarget_id', /^Purchase Order/); await pick('c_bpartner_id', VENDOR); await pick('ad_org_id', /^HQ/); await save();
       await tab('TabLevel 1 · C_OrderLine'); await newRec(); await pick('m_product_id', PRODUCT); await U.type(L(F('qtyentered')), QTY); await L(F('qtyentered')).blur(); await w(900); out.poLine = await form(); await save();
       await header('TabLevel 0 · C_Order'); out.poId = await complete('c_order');
       out.po = (await q('SELECT documentno AS d FROM c_order WHERE c_order_id=' + out.poId))[0].d; say('§P2P_UI twin PO documentno=' + out.po);
     },
     async receipt() {
-      await openWindow(184); await newRec(); await pick('ad_org_id', /^HQ/); await pick('c_bpartner_id', VENDOR); await pick('c_order_id', new RegExp(out.po)); await save();
+      await openWindow(184, 'Material Receipt'); await newRec(); await pick('ad_org_id', /^HQ/); await pick('c_bpartner_id', VENDOR); await pick('c_order_id', new RegExp(out.po)); await save();
       await tab('TabLevel 1 · M_InOutLine'); await newRec(); await pick('c_orderline_id', /./); out.rcLine = await form(); await save();
       await header('TabLevel 0 · M_InOut'); out.rcId = await complete('m_inout');
       out.receipt = (await q('SELECT documentno AS d FROM m_inout WHERE m_inout_id=' + out.rcId))[0].d; say('§P2P_UI twin RECEIPT documentno=' + out.receipt);
     },
     async invoice() {
-      await openWindow(183); await newRec(); await pick('ad_org_id', /^HQ/); await pick('c_bpartner_id', VENDOR); await w(600); await save();
+      await openWindow(183, 'Purchase Invoice'); await newRec(); await pick('ad_org_id', /^HQ/); await pick('c_bpartner_id', VENDOR); await w(600); await save();
       await click('#idmp-content [data-proc-btn="CreateLinesFrom"]', 600); await page.waitForSelector('#idmp-infowin');
       await U.select(L('#idmp-infowin select[data-col="M_InOut_ID"]'), String(out.rcId)); await w(600);
       if (await page.$('#idmp-infowin select[data-col="C_Order_ID"]')) await page.selectOption('#idmp-infowin select[data-col="C_Order_ID"]', '').catch(() => {});
@@ -73,7 +73,7 @@ function make(page, U, say, logs) {
       out.invoice = (await q('SELECT documentno AS d FROM c_invoice WHERE c_invoice_id=' + out.invId))[0].d; say('§P2P_UI twin INVOICE documentno=' + out.invoice);
     },
     async payment() {
-      await openWindow(195); await newRec(); await pick('ad_org_id', /^HQ/); await pick('c_doctype_id', /^AP Payment/); await w(900); await pick('c_invoice_id', new RegExp(out.invoice)); await w(1500);
+      await openWindow(195, 'Payment'); await newRec(); await pick('ad_org_id', /^HQ/); await pick('c_doctype_id', /^AP Payment/); await w(900); await pick('c_invoice_id', new RegExp(out.invoice)); await w(1500);
       out.payForm = await form(); say('§P2P_UI twin PAY form payamt=' + out.payForm.payamt + ' partner=' + out.payForm.c_bpartner_id); await save();
       out.payId = await complete('c_payment'); out.payment = (await q('SELECT documentno AS d FROM c_payment WHERE c_payment_id=' + out.payId))[0].d; say('§P2P_UI twin PAYMENT documentno=' + out.payment);
     },

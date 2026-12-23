@@ -831,3 +831,52 @@ Take kept in `~/Videos/p2p_work/take4` (values, log, cards).
 **Run:** `flock ~/.cache/bim_bridge/pilot.lock env OOTB=<bim-ootb tree> BEAT_MIN='{...}' node scripts/film_erp_p2pcycle.js <takeDir>` then
 `python3 prompts/film_p2p_assemble.py <takeDir> prompts/film_narration_erp_p2pcycle_dialogue.tsv <out.mp4>`.
 **Open for this film:** English only; the guide page covers the purchase flow but not this two-system proof.
+
+## §FILM-P2P v2 (planned 2026-12-24, NOT recorded yet) - the purchase-cycle film made anew
+**Owner, 2026-12-24:** *"Like film to be anew."* v1 departed from the lane's film rules; v2 does not.
+| Rule | v1 | v2 |
+|---|---|---|
+| Takes | server waits cut out (377 s -> 180 s) | ONE take, nothing cut or spliced; legacy's waits stay as they happen |
+| Cover card | added | none |
+| Cards | laid over held panels; two re-rendered later | appended after the take (books, verdict, cost, black method card last), rendered from this take's own values; none re-rendered |
+| Silence | longest 6.7 s after cutting | judged against the real waits: the assembler prints every silence over 7 s with whether a step was running (`§P2PASM waits`) |
+| Twin shell | before §LF-SHELL | §LF-SHELL (#4323) plus the click-only side panels (not merged yet at planning time: record only on that shell) |
+Unchanged: split screen (legacy left, twin right, typed at the same time), real key sounds with the voice after the return key, English, claims about the core of iDempiere only.
+Output `~/Videos/ERP_DepthCycle_Purchase_P2P_LegacyBesideTwin_EN_v2_2026-12-24.mp4` and `..._phone.mp4`; v1 stays.
+**Adapted for the new shell:** `scripts/p2p_depth/twin_ui.js` opens each window from the one search box (type the name, pick the menu row), as the legacy driver does.
+The recorder ends the screencast after the payment beat, then reads the books and draws the cards. The assembler no longer cuts or adds a cover.
+**Take:** `flock ~/.cache/bim_bridge/pilot.lock env OOTB=<tree> FILM_PRS=... BEAT_MIN=<measured+0.7> node scripts/film_erp_p2pcycle.js ~/Videos/p2p_work/v2_take1`, then
+`python3 prompts/film_p2p_assemble.py ~/Videos/p2p_work/v2_take1 prompts/film_narration_erp_p2pcycle_dialogue.tsv <out>`.
+**Stage 1 check (2026-12-24, on bim-ootb main `b70642dc2`, both sides typed once):** `§P2P_UI_VERDICT PASS rows=7/7 values=656/656` (log `~/Videos/p2p_work/evidence/v2_check1.log`).
+The named amount-scale limit is unchanged. Speech durations are unchanged (same narration rows): p1..p5 9.0 / 5.0 / 4.4 / 4.7 / 5.3 s, so `BEAT_MIN={"p1":9.7,"p2":5.7,"p3":5.1,"p4":5.5,"p5":6.0}`;
+cards p6..p9 are held for speech + 1.2 s by the assembler. The adapted recorder and assembler have NOT been run yet.
+
+## §FILM-P2P v2 RESULT (2026-12-24) - one uncut take, on the click-only shell (bim-ootb main `323674080`)
+**Files (not in git):** `~/Videos/ERP_DepthCycle_Purchase_P2P_LegacyBesideTwin_EN_v2_2026-12-24.mp4` (1920x1080, 24 fps, 346.0 s) and `..._phone.mp4` (1280x720). v1 is kept.
+Take: `~/Videos/p2p_work/v2_take1` (run.out, erp_film.log, take_values.json, cards, load.txt, assemble.log). The first take succeeded; no retake.
+**Check run before the take:** `§P2P_UI_VERDICT PASS rows=7/7 values=656/656` (`~/Videos/p2p_work/evidence/v2_check2.log`). **The take judged itself:** `§ERP_FILM_FACT verdict=PASS values=656/656`.
+**Film numbers:** clicks on target 109 of 109 (legacy 57/57, twin 52/52); page errors 0; narration 23 of 23 DETAIL, 0 wrong tone, 14 of 14 step lines placed; frames = master (8304);
+-16.9 LUFS; 210 real key sounds, `K2 keys_under_voice=0`; guide link http=200, anchor found.
+**Load:** 1-minute load 3.3 to 8.2 during the take (sampled every 20 s); 6.2 at start, 5.1 at end.
+**Take 306.2 s** (steps: order 80.2 s, receipt 59.1 s, invoice 85.1 s, payment 43.7 s) + 39.8 s of cards. Nothing cut.
+**Silences over 7 s** (start of silence in the film, length): all inside a running step. A step's waits are the server's answers AND the UI drivers' fixed pauses; the two were not measured apart.
+| at s | length s | step |
+|---|---|---|
+| 15.9 | 8.1 | order |
+| 49.4 | 12.2 | order |
+| 69.3 | 21.5 | order |
+| 102.0 | 13.7 | receipt |
+| 120.2 | 15.3 | receipt |
+| 137.5 | 8.9 | receipt |
+| 147.8 | 9.6 | receipt |
+| 168.9 | 17.4 | invoice |
+| 195.0 | 22.6 | invoice |
+| 219.7 | 13.4 | invoice |
+| 234.9 | 13.7 | invoice |
+| 258.6 | 10.7 | payment |
+| 270.8 | 7.8 | payment |
+| 285.4 | 13.4 | payment |
+**One card re-rendered** (method card): its line said "the waits are the server's own", which is not accurate (the drivers also pause). It now says "every pause of the run is in it". Same take, same numbers.
+**On screen and not spoken of:** legacy's Home shows its Donate gadget (legacy left as it is, by the coordinator's order).
+**Open (unchanged):** "Name (id)" labels against legacy's identifiers (said in the last line); "27" against "27.0" inside an identifier.
+
