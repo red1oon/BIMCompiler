@@ -370,7 +370,26 @@ His answer, verbatim: *"Agree and also can be chosen on the outlined detail line
   The 10 % is a witness tolerance, stated with its measurement: on five models a wrong floor leaves 0.0 to 5.3 % below the cut, a right one 20 % or more. Expected: Duplex, the public `.rvt` model and the Structure model PASS; **Hospital FAILS V9 by name until its stated storeys arrive** (that is the truth and the witness must say it).
   Break `MV_BREAK=lowfloor` (the page's storey list gives one storey a floor 10 m low) must fail V9.
 
-@@FILM@@
+**✅ M2D-STOREY-FLOOR BUILT (bim-ootb `fix/m2d-storey-floor`, PR #4307).**
+| model | floors stated / lowest | plans at the file's stated level + 1.2 m | every plan cuts through its storey (V9) | verdict |
+|---|---|---|---|---|
+| Duplex (states no storeys) | 0 / 5 | INCONCLUSIVE, said so | 5 of 5 (lowest share 26.8 %) | PASS 11 of 11; floors unchanged |
+| public `.rvt` model | 13 / 0 | 12 of 12 | 12 of 12 | PASS 12 of 12; 'Level 1' now cuts at 1.20 m (it was 1.00: the lowest element is a slab centre 0.2 m under the level) |
+| the Structure model | 7 / 1 | 6 of 6 judged | 7 of 7 | PASS 17 of 17 |
+| Hospital | @@HOSP@@ |
+- Breaks: `MV_BREAK=lowfloor` fails V9 on all three (exit 1); `MV_BREAK=flipup` still fails V2 and V3. `witness_plan_gf_preset.js` PASS on Duplex and the public model (now at the stated floors), `witness_elevation_edges.js` PASS. Local CI 25 of 25. Logs: `~/.cache/rvt_bridge/runs/modeller_2d/step_storey_floor/`.
+- **Two things the owner's ladder does not give a 2D storey list, found by V4 on the Structure model and handled in `detectStoreys`:** the ladder keeps ONE name per level, so a second storey the file states at the same level was left on its lowest element (a name the chosen source gives exactly one level now takes it);
+  and the owner's third candidate, `center_z`, is a compiled mean of element centres, the middle of a storey: chosen there, it changes nothing here.
+- **Lines, product code: +36 / −3** (`viewer/section_cut.js`). Add-only, because nothing is superseded: the lowest-element rule stays as the answer for a model that states no storeys.
+
+**THE FILM QUESTION, ANSWERED (measured 2026-12-23).**
+| | what a film could show today | what is missing |
+|---|---|---|
+| **Hospital (IFC, 64,150 elements, 21 storeys)** | the 2D panel opens with 26 views (21 plans, Top, 4 elevations); 26 of 26 reach their camera, size and cut; the four elevations draw 14,109 elements each (== an independent SQL count); the plan of the lowest storey with a door is 'Level 1', then 'Level 2' | **the plans cut at wrong heights on 7 of 21 storeys** until Hospital's stated storeys are in its DB (the 4D lane's gated step, block ready). With them: 'Level 1' to 'Level 7' cut inside their own storeys (30, 26, 28, 22, 29, 52, 100, 100 % of each storey's elements begin below the cut; computed, not yet run in the page) |
+| **Jebel Structure, "2D Outliner"** | 12 computed views (7 plans at the file's stated levels, Top, 4 elevations) | (1) its OWN 651 views are read but held: no product path brings a file's view list into the page (the reader's page build and the local helper have no views call); (2) no "Views" group in the Modeller's outliner (the list is the Viewer's 2D panel); (3) the turn-then-flatten motion (M2D-TURN) is not built; (4) the bubbles are our inferred grid, not the author's 285 axes (M2D-GRID-2) |
+- **Also measured:** the witnesses on Hospital take 25 minutes each in software rendering; the rasteriser is the cost (its process at 1,000 % CPU, the page's script at 7 %), not the view code. No timing of a plan or an elevation on a real GPU was taken (GPU runs need the owner's word).
+- **Recommended order for a film (NOT decided; it reorders the agreed NEXT list, so it is the owner's call):** 1 Hospital's stated storeys through the 4D gates · 2 M2D-TURN (the motion is the film's subject and needs no `.rvt`) · 3 M2D-GRID-2 (the author's bubbles on Jebel) · 4 a views call so Jebel's own list reaches the page (directions trusted, positions YELLOW) and the Modeller's "Views" group · M2D-CARDS after the film (nothing in a film depends on it).
+
 **⛔ Standing limits:** the Modeller is not an authoring tool (§STRATEGY-ASSEMBLE-HANDOFF); professional sheet output is the 2D lane's business, not this block's; one bounded task per session; a `.rvt` over 500 MB is read only in a capped scope
 (`systemd-run --user --scope -p MemoryMax=14G -p MemorySwapMax=0`, bim-ootb `prompts/RVT_LANE.md`); the team's view names and sheet names never enter the repo.
 
