@@ -63,6 +63,9 @@ loaded by a deployed page.
 | which witnesses my uncommitted change should run | terminal | `code-facts impact --changed` (a list; it runs nothing) |
 | who keeps, drops or reads a property-set NAME (a value inside a table) | terminal | `code-facts q @pset-flow <name>` ([§4.4](#44-ask-by-name), *Ask by name*) |
 | which witnesses prove this file | terminal | `code-facts q @proofs-of <file>` · `q @proves <witness>` |
+| what the ERP's dictionary says of a column, and what code runs on it | terminal | `code-facts ad <Table>.<Column>` ([§4.5](#45-ask-the-business-dictionary)) |
+| which code is behind a window; which windows a file serves | terminal | `code-facts q @code-of-window "<Window>"` · `q @window-of <file>` |
+| what the dictionary names that nothing is registered for | terminal | `code-facts q @unported` |
 | are the numbers that may only fall still falling (phantom fields, parse errors, boot bytes …) | terminal | `code-facts ratchet` (`--write` locks a gain in, never a loss) |
 | did I add a writer nobody declared | terminal | `code-facts contract` |
 | give me something to practise on | terminal | `code-facts drill` (one function a day, five questions), then `code-facts drill --answer` |
@@ -478,6 +481,84 @@ not followed, nor a helper call such as `pset(db, guid, name)`; a JS filter row 
 comparison stands, not proved.
 
 **See it in four minutes:** the film *When the AI stops, ask the code* (CH 0) walks these steps slowly, on the real page and in the real VS Code.
+
+### 4.5 Ask the business dictionary
+
+**The principle.** The Code Dictionary describes the code. The ERP's own Application Dictionary describes the business: what a column is
+called, what its reference holds, which windows show it. The tools ask that dictionary **at the moment of your question, and never keep a
+copy**. So what you stage later (a table, a column, a list value, a window, through Ninja or a plugin) answers at the next ask, with no tool
+code written for it. For an iDempiere person this is the same reflex as opening *Table and Column*, with the code attached.
+
+**One column: its dictionary row, then the code that runs on it.**
+
+```
+node devtools/code-facts/code-facts.js ad C_Order.DocStatus
+Step     Kind             Name                                     Owner     At                      Note
+field    dictionary       C_Order.DocStatus                        entity D                          List · mandatory · default DR · values ??,AP,CL,CO,DR,…
+field    name             Document Status                                                            The Document Status indicates the status of a document…
+field    value            CO                                                                         Completed
+field    value            DR                                                                         Drafted
+field    shown on         Sales Order > Order
+field    shown on         Purchase Order > Purchase Order
+on save  model            beforeSave,initialClock,initialDefaults  core@0    erp/model_order.js:57
+on save  doc action       C_Order                                  core@0    erp/model_order.js:789
+on save  model validator  MOrder.issotrxFromWindow (BEFORE_SAVE)   base      erp/ad_modelval.js:272
+36 row(s)
+```
+
+(Shortened here: the real answer lists all 12 values, the 5 windows and 16 layers, and has one more column, `Legacy`: the Java file a callout was ported from.)
+Read it top down, as the field lives: what it IS, where a user meets it, then what fires **on change** (callouts), in the **picker**
+(the validation rule), **on save** (model hooks, the document action, validators) and on its **button** (a process). Each code row
+carries its file and line. It is the answer the ERP page's own developer hover gives, from the terminal, for any column.
+
+**A whole table.** `code-facts ad C_Order` lists every column with its name, its reference and what that reference HOLDS (a list's values,
+or `-> C_BPartner` for the table it points at), then where a user meets the table:
+
+```
+Column                  Name                  Reference     Holds                   Mandatory  OnChange                   Rule
+C_BPartner_ID           Business Partner      Search        -> C_BPartner           Y          CalloutOrder.bPartner      C_BPartner (Trx)
+C_DocTypeTarget_ID      Target Document Type  Table         -> C_DocType            Y          CalloutOrder.docType       C_DocTypeTarget PO or SO
+…
+where a user meets it:
+Menu                   Window                 Tab             Level  ReadOnly
+Purchase Order         Purchase Order         Purchase Order  0      N
+Sales Order            Sales Order            Order           0      N
+```
+
+**From a window to the code.** You know the screen, not the file:
+
+```
+node devtools/code-facts/code-facts.js q @code-of-window "Sales Order"
+Tab               Level  Table               Reads  Writes  Files  TopWriter            OnChange  OnSave  Buttons
+Order             0      C_Order             37     9       24     viewer/blue_fold.js  8         17      3
+Order Line        1      C_OrderLine         14     4       14     viewer/blue_fold.js  7         1       2
+Order Tax         1      C_OrderTax          1      0       1                           0         0       0
+Payment Schedule  1      C_OrderPaySchedule  1      0       1                           0         0       0
+POS Payment       1      C_POSPayment        0      0       0                           1         0       0
+```
+
+Each tab, its table, how many statements of the code read and write that table and in how many files, and how much code is registered on
+its columns. Then `q @readers c_order`, `q @writers c_order` or `ad C_Order.<Column>` take you to the lines. (Reads and Writes count
+statements that NAME the table. The ERP's own generic engine saves a record by a table name it gets at run time, so its saves are not in
+that number: that is why the file with the most named writes here is a Viewer file.)
+
+**From a file to the business.** `code-facts q @window-of <file>` is the same road backwards: the dictionary tables the file touches
+(by a statement, or by a model hook, a validator or a callout it registers) and the windows and tabs that show them.
+
+**More questions of the same kind.** `q @list C_Order DocStatus` (a list's values, never typed from memory) · `q @columns <Table>` ·
+`q @windows-of <Table>` · `q @unported`: what the dictionary names and no JavaScript is registered for, counted against the dictionary
+(today: callouts 77 of 141 ported, button processes 49 of 166), then each missing name with a column that carries it.
+
+**Both dictionaries in one question.** On the Code Dictionary, a `Query` on a table that is not a `CF_` table goes to the Application
+Dictionary:
+
+```
+node devtools/code-facts/code-facts.js q '({ windows: new Query("AD_Window","Name LIKE ?").setParameters("Sales%").count(), code: new Query("CF_TableAccess","lower(TableName)=?").setParameters("c_order").count() })'
+```
+
+**Another dictionary.** `--ad <file>` asks a saved tenant instead of the app's own: that is how you ask about a module you staged.
+**Limits:** [JASAD Technical Guide §7.2](JASADTechnicalGuide.md#72-the-application-dictionary-asked-live). Not yet inside VS Code: the
+hover on a column and the list's values offered while you type are the next step.
 
 ---
 

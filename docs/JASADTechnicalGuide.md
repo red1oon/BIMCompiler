@@ -326,6 +326,43 @@ directly, so they need no built dictionary.*
 
 The witness is `devtools/code-facts/tests/witness_broken.js` (W-BROKEN).
 
+### 7.2 The Application Dictionary, asked live
+
+*Arrives with bim-ootb #4324: `devtools/code-facts/ad_ref.js`, the verb `ad`, seven saved questions. How to use them:
+[JASAD Developer Guide §4.5](JASADDeveloperGuide.md#45-ask-the-business-dictionary).*
+
+The Code Dictionary describes the CODE. The ERP's own Application Dictionary describes the BUSINESS: what a column is called, what its
+reference holds, which rule narrows its picker, which callout or process is named on it, which windows show it. The tools join the two,
+by one rule: **the Application Dictionary is asked, never copied.**
+
+| Part | What it does |
+|---|---|
+| `ad_ref.js` `open()` | starts the headless kernel (`erp/ws_kernel.js` `load()`): the seed, its patch file and the boot overlays, the same database the page loads. About 2 to 5 seconds, once per process. `--ad <file>` asks another dictionary (a saved tenant) with the same code |
+| `devtools/hover/erp_hover.js` `stackFor` | the ONE reader of what a column IS: its dictionary row, what its reference holds, and every layer of code registered on it, in the order it fires. The ERP page's hover and every answer here call it |
+| `devtools/hover/erp_sites.js` | the registration lines (models, validators, callouts, processes), parsed fresh at each ask |
+| `q` on the Code Dictionary | a `Query` on a table that is not a `CF_` table goes to the Application Dictionary; `AD.<name>(…)` are the questions that need both sides |
+
+No `CF_` table and no generated file holds a row of the Application Dictionary. So a table, a column, a list value or a window staged later
+answers at the next ask with no tool code and nothing rebuilt: the witness stages such rows into a scratch copy and asks.
+
+**What a reference holds** is read as legacy reads it: a List or Button with a reference value gives the list's active values; a Table or
+Search with a reference value gives the reference's table; a Table Direct, or a Search with no reference value, gives the column's name
+without `_ID` (`MLookupFactory.java:812-823`), and only when the dictionary has a table of that name. Otherwise no target is named.
+
+**Limits.**
+
+| Limit | What you see instead |
+|---|---|
+| The two databases cannot be joined in one SQL statement (the repo's sql.js has no file system, so no `ATTACH`) | a question that needs both sides is one small function in `ad_ref.js`; a typed expression may still hold one `Query` on each |
+| Rows a plugin stages in a browser session | not in the app's own answer: save the tenant and ask it with `--ad <file>` |
+| `@unported` counts against the dictionary alone | a class that legacy's own jars lack is counted too (legacy refuses it as well); the summary row says "the dictionary names" |
+| `@code-of-window`'s Reads and Writes are statements that NAME the table | the ERP's generic engine writes most tables by a name built at run time: those are `DYNAMIC` rows, not counted on a table |
+| Inside VS Code | not yet: a saved question that names `AD` says "ask it in a terminal" (roadmap V2 brings the hover and the completion) |
+| `devtools/code-facts/tests/witness_cf_query.js` run with `CODE_FACTS_DICT` set | its `dict --app viewer` case writes that file: run it without the variable (it keeps its own temporary folder) |
+
+The witness is `devtools/code-facts/tests/witness_ad_ref.js` (W-AD-REF): every list, table, table-direct and search column against hand
+SQL; the staged rows; `@unported` against the engine's own count (`erp/ad_callout.js` `coverageScan`); two red controls.
+
 ---
 
 ## 8. The dictionary save's engine

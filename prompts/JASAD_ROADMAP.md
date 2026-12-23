@@ -67,7 +67,7 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | T4 | A `W-` name in a header resolves to a witness file; a test that cannot start is listed | 2 Trust | READY, small | nothing |
 | U | THINKING AHEAD: the map of an rvt / IFC twin (READ · HELD · IFC HOME · WRITE-BACK as rows; the SQL editor's twin summary; rvt-only names in the editor) | 1 Read | ADVICE, not READY | the rvt lane's overlay rows on main; its inventory kept as rows |
 | V0 | THE AD ANSWERS, measured first: the app's AD against the seed file · list literals by the statement's own aliases · the cost of one ask | 1 Read | ✅ measured 2026-12-23 (STATUS — V); V0c (columns named outside SQL) rides V2 | nothing |
-| V1 | `q` joins the AD to the dictionary, ASKED NEVER COPIED: `code-facts ad`, `@column`, `@columns`, `@list`, `@windows-of`, `@code-of-window`, `@unported`; one reader (`stackFor`) | 1 Read | READY after V0, small | ask the parity lane about its coverage matrix |
+| V1 | The AD asked live, NEVER COPIED: `code-facts ad`, `q @column`, `@columns`, `@list`, `@windows-of`, `@code-of-window`, `@window-of`, `@unported`; one reader (`stackFor`); a staged module answers with nothing rebuilt | 1 Read | ✅ built, draft PR bim-ootb #4327 (W-AD-REF PASS, 9,971 / 9,971 columns = hand SQL) | nothing |
 | V2 | The AD in the editor: hover on a column (the AD's row + the code that runs on it), list values offered, F12 to a reference's table | 1 Read / 3 Write | READY after V1 and both parked branches | V1; R2 and R7 / R8 on main |
 | V3 | Two Information rules: a list value the AD does not hold · a mandatory column an INSERT leaves out | 2 Trust | WAITS: V0b found 0 wrong of 104 in SQL text; build only if V0c's population shows one | V0c, V2 |
 | V4 | Functional insight: `context` says which windows a file serves · `about` finds by a screen's word · the touch panel asks the AD (the generated copy deleted) | 1 Read | READY after V1 | T0 for the `about` rows |
@@ -2794,6 +2794,39 @@ developer names with `--db`. Left until V1 to V4 show what the pattern is worth.
     joined in SQL (the repo's sql.js has no file system, so no ATTACH): a question that needs both sides is one small function in
     `ad_ref.js`, a `Query` on a table that is not `CF_` goes to the AD · `ad_ref.js` reads `AD_Column` for a table's column NAMES
     and for which fields show a column; what a column IS stays `stackFor`'s alone · `q @unported` not built (the parity lane not asked).
+- **V1 ✅ BUILT, draft PR bim-ootb #4327 (issue #4324; 8 files, +415 / −13, dev-side only; by the lead, 2026-12-24).**
+  `§AD_REF_W ad="the app's own (seed + patch file + boot overlays)" reference_columns=9971 same_as_hand_sql=9971/9971 staged_seen=8/8
+  window_to_code=(tabs=5/5 first=C_Order reads=37/37 writes=9/9 top_writer=viewer/blue_fold.js registration_leads_to_window=Y
+  leads_back=Y unknown_window_empty=Y) copied_rows=0 unported=(callouts 77 of 141, processes 49 of 166) no_ad_said=Y planted=1/1
+  red=2/2 failed=0 not_judged=0 verdict=PASS`. Also read: `§ERP_HOVER_W VERDICT PASS fail=0` (`fields=12214 … wrong_line=0`,
+  `false_unported=0`; its page part not run, `WEH_PAGE=0`) · `§CF_QUERY … cli=7/7 cockpit=4/4 … verdict=PASS` · W-CODEFACTS-DICT,
+  -ISOLATION, -LENS, -APPDEF, -CORE-PURE PASS · `§MANIFEST_CHECK … verdict=PASS` · W-CODEFACTS-CLI `same=9/10` (the `check`
+  verb: red on main too, measured by the tools builder on `b70642dc2`).
+  - **What it gives:** `code-facts ad <Table>` / `<Table>.<Column>` · `q @column`, `@columns`, `@list`, `@windows-of`,
+    `@code-of-window`, `@window-of`, `@unported` · one typed expression may hold a `Query` on an `AD_` table and one on a `CF_`
+    table · `--ad <file>` asks a saved tenant.
+  - **`@unported` is built on `stackFor`** (the parity lane, asked 2026-12-24: it keeps no dictionary-wide count; W-FA-CHECK
+    counts the Fixed Assets surface only). Its callout number equals the engine's own (`erp/ad_callout.js` `coverageScan`): 77 of
+    141. N is the dictionary's alone: the parity lane's finding stands, a class that legacy's own jars lack is not "unported"
+    (9 of 14 asset processes), so the summary row says "the dictionary names". Its other trap is closed here: `ad_ref.js` loads
+    every file of `erp/callouts/` (the kernel alone loads 8 of 28).
+  - **Three faults the witness's first runs showed, each named in its header or the code:** the witness joined list values on
+    `|`, a character the Operation list holds (3 columns counted wrong: the instrument) · a second `open()` started a second
+    kernel and registered the validators twice (51 layers where the page shows 36: real, fixed: one kernel per process) · its
+    hand SQL for processes counted 3 classes on columns of no table (the instrument).
+  - **Two faults the real outputs showed:** the "top writer" of a table counted its CREATE as a write (now W rows only) · a file
+    whose only tie to a table is a registered model hook (`erp/model_order.js`) led to no window (now its registrations lead
+    there: Mode `on save` / `on change`).
+  - **A trap, for every lane:** `devtools/code-facts/tests/witness_cf_query.js` run with `CODE_FACTS_DICT` set overwrites that
+    file with a viewer-only dictionary (its `dict --app viewer` case) and fails Q7 / Q12: run it WITHOUT the variable.
+  - **Honest reading of one number:** `@code-of-window "Sales Order"` names `viewer/blue_fold.js` as the file with the most
+    writes on `C_Order`: true for statements that NAME the table; the ERP's generic engine saves by a run-time name (`DYNAMIC`).
+    A count of the engine's saves per table would need the op-log or the model layer, not the dictionary: not built.
+  - **Guides:** JASAD Developer Guide §4.5 "Ask the business dictionary" + three cockpit rows; Technical Guide §7.2 (the parts,
+    the reference rule with its legacy line, six limits). Not published.
+  - **Left of V1:** nothing. **Next is V2** (the editor: hover, list values offered, F12), after R2 and R7 / R8 are on main; its
+    first step is V0c. For the editor the kernel cannot start inside the add-on (`deps=0`): V2 asks the verb as a child process
+    and keeps the answers per (table, column) for the session; decide there.
 - **The two parked branches** were handed to two Opus builders the same session and told to stop cleanly at the limit: read each
   branch's head commit body (`feat/jasad-dict-2`, `feat/jasad-tools-2`) before anything else. The Modeller 2D lane agreed to the one
   header comment in `viewer/lib/room_walker.js` (it adds: since bim-ootb #4315 that file also exports `stampState`,
