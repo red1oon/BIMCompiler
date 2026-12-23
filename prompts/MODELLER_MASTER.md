@@ -88,6 +88,90 @@ is ours" ⇒ aligned; move it from ⛔ to the queue after the catalog rebind.
 **Queue impact:** C1+C2 join row 14 (catalog rebind) and move up — they are live no-box violations, ahead of §SLOPE-HANDLES.
 C3 lands with the REPLACE verb.
 
+## ▶ §MODELLER-2D — "resume modeller 2D" starts here (owner 2026-12-23, after seeing the Jebel Structure model in Revit)
+**Not "resume 2D".** That phrase is the drawings-IN lane (PDF / DXF → BIM, bim-ootb `prompts/PDF2BIM_VECTOR_PROBE.md`). THIS is the Modeller's own 2D: the views of a model on the canvas.
+It builds on objective **O16** and §2D-AND-PDF below (*"The 2D views ARE the architectural drawings ... 2D view is both output AND input surface"*); read those two after this block. Read the log after every run.
+
+### The owner's words (verbatim; nothing below may be read as more than these say)
+- On the Windows machine, looking at the Jebel Structure `.rvt` in Revit (2026-12-22, recorded by the Windows session): *"it seems that Revit has 2Ds and 3Ds of it in a same file?"* then
+  *"This is what we trying to do in our Modeller. So we can try to learn from this."*
+- 2026-12-23: *"Also the wealth of 2D structural info i sighted at Revit in JEBEL STR rvt, how will it affect Modeller 2D feature. I also see how Revit is organised in a left panel Outliner chooser to
+  see those views. Update the Modeller/2D prompts/#. But our Modeller can be more dynamic and impressive on canvas ie besides that outliner idea, also allow user to click on a side under 2D feature ON,
+  the 3D model rotates to the view and then flatten with all the bubbles, grids and measures clearly marked. While in 3D mode when the 2D feature is ON, those bubbles, grids, and measures can come on
+  but in a 3D perspective. Update this so a new session can also 'resume modeller 2D'"*
+
+**His direction, as three behaviours (his, not mine; the details under each are NOT decided, see "Not decided"):**
+- **B1 a view chooser in the outliner**, as Revit's left panel lists a project's views.
+- **B2 with the 2D feature ON, click a side: the 3D model turns to that view, then flattens, with bubbles, grids and measures clearly marked.** More alive than Revit's: the drawing is seen to come out of the model.
+- **B3 in 3D, with the 2D feature ON: the same bubbles, grids and measures, in perspective.**
+
+### What he saw, measured (2026-12-23; counts only, names private)
+Upstream's reader lists a file's views from its own records (`rvt-views`, rvt-rs at `10a3c6ae`, unpatched; `docs/views.md` there). Run on all seven Jebel models and two public samples; the Structure model took 2.9 s.
+Private outputs and logs: `~/.cache/rvt_bridge/runs/modeller_2d/` (`NOTE.txt`, `<model>.views.json`, `all.views.sum.log`, `S.views.sum.log`).
+| model | views | plans | sections | drafting (2D only) | schedules | 3D views | legends | sheets | views placed on sheets (viewports) |
+|---|---|---|---|---|---|---|---|---|---|
+| Jebel Structure | 651 | 79 | 192 | 191 | 100 | 30 | 11 | 48 | 263 |
+| Jebel Architecture | 1,940 | 175 | 1,141 | 247 | 153 | 65 | 41 | 115 | 536 |
+| Jebel Plumbing | 258 | 41 | 16 | 73 | 53 | 13 | 12 | 50 | 150 |
+| Jebel Electrical | 189 | 49 | 14 | 13 | 51 | 8 | 8 | 46 | 136 |
+| Jebel ELV | 95 | 27 | 4 | 6 | 22 | 10 | 5 | 21 | 54 |
+| Jebel Mechanical | 156 | 36 | 18 | 26 | 38 | 14 | 0 | 24 | 63 |
+| Jebel Signage | 580 | 72 | 189 | 110 | 82 | 38 | 3 | 83 | 132 |
+| **Jebel, seven models** | **3,869** | 479 | 1,574 | 666 | 499 | 178 | 80 | 387 | 1,334 |
+| public: Snowdon Towers Structural | 96 | 31 | 10 | 6 | 23 | 13 | 0 | 12 | 27 |
+| public: Snowdon Towers Architectural | 371 | 98 | 66 | 9 | 94 | 39 | 5 | 55 | 178 |
+
+(The view counts include the sheets; templates are left out.)
+- **Every view is DATA in the file, not a picture:** a name, a kind, a scale, and its plane (origin, right, up, looking direction). Every plan also carries its cut height and range (479 of 479). A 3D view carries its camera.
+  A sheet lists the views placed on it; on the Structure model 46 of 48 sheets hold 2 to 16 views each (median 5).
+- **The bubbles are in Revit's own export too:** the Structure twin holds 20 grids with 285 axes under 29 distinct labels; Architecture 24 grids, 222 axes. Our reader writes grids since the pin move of 2026-12-23,
+  with 8 fewer axes than Revit's on two models (bim-ootb `prompts/RVT_LANE.md` §RVT-PIN-10A3C6AE).
+- **NOT measured:** what is drawn INSIDE a view that is 2D only (dimension strings, text notes, tags, detail lines, filled regions). The 666 drafting views have no model behind them at all. Whether the reader
+  decodes any of it is the first thing to find out (step 2 below). Until then "the wealth of 2D" is proven for the LIST of views and their geometry of looking, not for their annotation.
+- **The tab cannot list views today:** the reader's browser build exposes no view call (`rvt-wasm/src/lib.rs` at `10a3c6ae`: 0 mentions); the listing ran natively. On a `.rvt`-opened model the views would have to come through the local instrument, or a wasm call would have to be added upstream.
+- Also on this machine and never used for this: the issued submission's 2D set (119 DWG, and 14 DXF sheets for Structures among 119 DXF by discipline, under `~/Projects/Jebel`): the author's finished drawings of the same model.
+
+### How it changes the Modeller's 2D (the answer to "how will it affect")
+1. **A view becomes a row, not a button.** Today's 2D is fixed presets (plan by storey, front / back / left / right). Revit's lesson is that a view = plane + scale + cut range + crop + name, and a project holds hundreds.
+   One row per view, in a table of the model's DB outside the IFC schema (the overlay rule of bim-ootb `prompts/RVT_LANE.md` §RVT-RICH-DATA), serves B1, B2 and B3 alike: the chooser lists rows, the camera goes to a row's plane.
+2. **On a `.rvt`-opened model the author's own views can fill the chooser**, beside the ones we compute. That is O16 said by the data: one model, every drawing a view of it.
+3. **Sheets come almost free:** a sheet is a list of views with a place on the page, and the product already composes sheets (`modeller/sheet_compose.js`, `modeller/dxf2bim/std2d.js`).
+4. **Schedules are views too** (499 on Jebel): the same chooser reaches the quantities side (BOM / ERP). Not asked for; noted.
+5. **What it does not give:** the annotation inside a view (see NOT measured). Bubbles, grids and measures on OUR canvas come from the model's grids and our own dimension chains, which exist; they do not depend on reading Revit's.
+
+### What exists today (read from bim-ootb `origin/main` file headers 2026-12-23; verify each by its witness before building on it, §PRIME LESSON)
+| piece | file | what its header says |
+|---|---|---|
+| grid lines over the 3D model | `viewer/grid_overlay.js` (1,925 lines; W-GRID-OVERLAY) | "architectural grid lines as Three.js scene objects overlaid on the 3D model" |
+| flat view presets | `viewer/grid_views.js` (W-GRID-VIEWS) | orthographic presets (elevation, roof, floor plan): save camera, swap to an orthographic one, floor clip, lock / unlock the view |
+| measures on the scene | `viewer/grid_dim_chains.js` | dimension chains (lines, ticks, labels) drawn in the scene from grid data |
+| door swings in plan | `viewer/grid_door_arcs.js` (W-DOOR-ARCS) | |
+| elevations | `viewer/elevation.js` | orthographic projection per face, hidden lines by depth sort |
+| a movable plane that writes sheets | `viewer/wing_2d.js` | the "2D wand": a plane on the model, `2D` writes that wing's sheets |
+| sheets with grids, dimensions, tags | `modeller/dxf2bim/std2d*.js`, `modeller/sheet_compose.js`, `modeller/sheet_pdf.js` | |
+- **All of the on-canvas 2D lives in the VIEWER.** Among the Modeller's top-level files only `modeller/section_plane.js` names these files. The outliner the owner means is the Modeller's. Where B1-B3 live is not decided (below).
+- **Two faults that stood in the way are recorded as FIXED** (this file, "§RVT-TOUR FIXES 2026-12-16", rows G8b and G8a): every elevation drew nothing (`viewer/elevation.js` asked for columns no DB has; bim-ootb #4057,
+  `viewer/tests/witness_elevation_edges.js`: Duplex 132 / 132, the public `.rvt` 834 / 834, the Structure model 3,987 / 3,987), and the plan preset picked the wrong storey (#4058, `viewer/tests/witness_plan_gf_preset.js`). Re-run both before relying on them.
+- So B3 is closest to existing (grids and measures are already 3D scene objects); B2's flat end state exists as presets, and the turn-then-flatten motion does not exist; B1 does not exist.
+
+### Not decided: the owner's to settle, ONE at a time (never decide these alone; ask the first, build nothing that depends on the rest)
+1. **What is "a side" that is clicked?** A face of the whole model (front, back, left, right, top), a grid line, a wall face, or a view's row in the chooser. It fixes what B2 can turn to.
+2. Viewer, Modeller, or both: the pieces are in the Viewer, the outliner in the Modeller.
+3. On a `.rvt`-opened model: show the author's views beside ours, instead of ours, or not at all.
+4. What "flatten" must show: O16 already demands ALL geometry on the view plane, no empty spaces, stairs read from every side. Does the flat view cut at the view's own plane and depth (as Revit's sections do) or show the whole model?
+5. Which measures: the grid-to-grid chains that exist, or also element sizes and levels.
+6. Drafting views and legends (2D only, no model): out of scope, or a later lane.
+
+### First steps for the session that resumes (each a witness with `§` lines; the owner's eyes are never the test)
+1. **Run what exists and count it:** W-GRID-OVERLAY, W-GRID-VIEWS, `witness_elevation_edges.js` and `witness_plan_gf_preset.js` on Duplex, the public sample and one `.rvt`-opened model. A red one is fixed first: nothing in B2 can be judged on a flat view that is empty or shows the wrong storey.
+2. **Measure the annotation question:** does the reader decode dimensions, text notes, tags or detail lines of a view? One count by class on the Structure model. It decides whether "bubbles and measures" can ever be the author's, or are always ours.
+3. **Spec the view row** (table, columns, where it is filled from: computed for every model; from `rvt-views` through the instrument for a `.rvt`) and its witness, before any UI.
+4. **B2's motion as numbers:** camera azimuth, tilt and projection over time, asserted against the target view's plane (looking direction within a stated angle, the last frame orthographic). No screenshot is evidence.
+5. Then ask the owner question 1 above, and only then the chooser.
+
+**⛔ Standing limits:** the Modeller is not an authoring tool (§STRATEGY-ASSEMBLE-HANDOFF); professional sheet output is the 2D lane's business, not this block's; one bounded task per session; a `.rvt` over 500 MB is read only in a capped scope
+(`systemd-run --user --scope -p MemoryMax=14G -p MemorySwapMax=0`, bim-ootb `prompts/RVT_LANE.md`); the team's view names and sheet names never enter the repo.
+
 ## ▶ START HERE — "resume modeller" (the ONE entry point; consolidated 2026-12-12 evening)
 
 ### ▶ SWEEP 2026-12-20 — the roadmap against bim-ootb main `259146a28` (owner: *"check on resume Modeller as the other side of Revit killer, if its roadmap is in synch with latest dev"*)
