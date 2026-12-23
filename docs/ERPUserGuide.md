@@ -1233,9 +1233,9 @@ needed if you see an old `CACHE_VERSION` number in the console.
 **Where the ERP stands against iDempiere (23 December 2026).** The aim is a twin: the same operations, the
 same results, the same books and the same look and feel as iDempiere. It is measured by running the same
 work on a real iDempiere beside it and comparing. On that date all 65 test scenarios gave the same result
-on both sides. Of the 31 kinds of document, 13 complete the same on both sides so far. Of the 24 tables
-that post to the ledger, the books of 12 have been judged equal to iDempiere's (12 of the 15 that belong
-to the core, the trade cycle and accounting). Of the 370 windows, 350 are identical. This is not full
+on both sides. Of the 31 kinds of document, 13 have been compared and complete the same on both sides; the other 18 are not compared yet. Of the 24 tables
+that post to the ledger, the books of 12 have been compared and judged equal to iDempiere's (12 of the 15 that
+belong to the core, the trade cycle and accounting); the rest are not judged yet. Of the 370 windows, 350 are identical. This is not full
 parity yet: every difference found is a gap to close on this side, and what no test reads is not claimed.
 Manufacturing, HR and fixed assets are outside the core and arrive as plugins.
 

@@ -176,7 +176,7 @@ return KernelOps.commitGroup(db, group);
 <li><b>Not full parity, either side.</b> The ERP side is built as a twin of iDempiere: the same operations,
 results, books and look and feel. It is measured by running the same work on a real iDempiere beside it.
 On 23 December 2026 all 65 test scenarios gave the same result on both sides; 13 of the 31 kinds of document
-complete the same on both; the books of 12 of the 24 tables that post to the ledger are judged equal (12 of
+have been compared and complete the same on both (the other 18 are not compared yet); the books of 12 of the 24 tables that post to the ledger are judged equal (12 of
 the 15 in the core, which is the trade cycle and accounting); 350 of the 370 windows are identical. The gaps
 that remain are closed on our side, one by one. Manufacturing, HR and fixed assets are outside the core and
 arrive as plugins. The ~1% figure above is the August 2026 measure (~205 lines of transactional verbs plus
