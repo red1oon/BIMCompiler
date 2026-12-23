@@ -66,6 +66,7 @@ function make(page, U, say, logs) {
       if (await page.$('#idmp-infowin select[data-col="C_Order_ID"]')) await page.selectOption('#idmp-infowin select[data-col="C_Order_ID"]', '').catch(() => {});
       await click('#idmp-infowin [data-act="refresh"]', 900);
       const rows = await page.$$eval('#idmp-infowin tbody tr', (e) => e.map((x) => x.innerText.replace(/\s+/g, ' ').trim())); say('§P2P_UI twin createfrom rows=' + rows.length + ' ' + JSON.stringify(rows));
+      out.createFromRow = rows[0];
       await U.click(L('#idmp-infowin input[data-pick="0"]')); await w(600); await U.pause(1200); await click('#idmp-infowin [data-infoproc]', 1500);
       if (await page.$('#idmp-procdlg')) { await click('#idmp-procdlg [data-proc-run]', 3500); if (await page.waitForSelector('#idmp-procdlg [data-procdlg-ok]', { timeout: 15000 }).then(() => true, () => false)) await click('#idmp-procdlg [data-procdlg-ok]'); }
       await w(1500); out.invId = await complete('c_invoice');

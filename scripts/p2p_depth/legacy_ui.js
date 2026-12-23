@@ -46,6 +46,7 @@ function make(page, U, say) {
     await U.click(page.locator('.z-combobox-popup:visible .z-comboitem').filter({ hasText: pick }).first()); await idle(3000);
     await U.click(d.locator('button:visible:has(i.z-icon-Refresh)').first()); await idle(9000);
     const rows = d.locator('tr.z-listitem'); say('§P2P_UI legacy createfrom rows=' + await rows.count() + ' ' + JSON.stringify((await rows.allInnerTexts()).map((t) => t.replace(/\s+/g, ' '))));
+    out.createFromRow = (await rows.first().innerText()).replace(/\s+/g, ' ').trim();
     await U.click(rows.first().locator('td').first()); await idle(2000); await U.pause(1200);
     await U.click(d.getByRole('button', { name: btn })); await idle(9000);
   }

@@ -99,6 +99,14 @@ function compare(L, T, only) {
     for (const f of ['currentqty', 'cumulatedqty', 'cumulatedamt']) add('P6', f + '_delta[' + sc + ']', canon(Number(c(L, 'after')[f]) - Number(c(L, 'before')[f])), canon(Number(c(T, 'after')[f]) - Number(c(T, 'before')[f])));
   }
   for (const sc of SCHEMAS) for (const w of ['before', 'after']) say('§P2P_UI cost[' + sc + '] ' + w + ' legacy=' + JSON.stringify((L[w].cost.find((x) => Number(x.c_acctschema_id) === sc) || {})) + ' twin=' + JSON.stringify((T[w].cost.find((x) => Number(x.c_acctschema_id) === sc) || {})));
+  // P7: the document identifiers the two screens print while the cycle is typed. Each side's own document numbers are tagged. NAMED LIMIT, printed and not hidden: an amount inside an identifier
+  //   keeps legacy's stored scale ('27.0'); SQLite keeps no numeric scale ('27'). The quantity of the Create Lines From row is an edit box on both and is left out.
+  for (const k of Object.keys(L.labels || {})) {
+    const tag = (s, side) => { let v = String(s == null ? '' : s); for (const [t, n] of Object.entries(side.documentno || {})) if (n) v = v.split(n).join('<' + t + '>'); return v.replace(/\s+/g, ' ').trim().replace(/^\d+\.\d\d /, ''); };
+    const a = tag(L.labels[k], L), b = tag((T.labels || {})[k], T), a2 = a.replace(/_(\d+)\.0(?!\d)/g, '_$1');
+    if (a2 !== a) say('§P2P_UI named_limit amount_scale ' + k + ' legacy=' + JSON.stringify(a) + ' twin=' + JSON.stringify(b));
+    add('P7', 'identifier ' + k, a2, b);
+  }
   return { rows, diffs, absent };
 }
 
@@ -117,6 +125,7 @@ async function run() {
   run_.twin.after = await state(t.q); run_.twin.pageErrors = errs.slice();
   say('§P2P_UI twin pageErrors=' + errs.length + (errs.length ? ' ' + errs.slice(0, 3).join(' | ') : ''));
   if (process.env.P2P_REUSE_LEGACY) { const prev = JSON.parse(fs.readFileSync(process.env.P2P_REUSE_LEGACY, 'utf8')); run_.legacy = prev.legacy; run_.twin.documentno = { po: t.out.po, receipt: t.out.receipt, invoice: t.out.invoice, payment: t.out.payment };
+    run_.twin.labels = { receipt_order_line: t.out.rcLine.c_orderline_id, create_lines_row: t.out.createFromRow, payment_invoice: t.out.payForm.c_invoice_id };
     say('§P2P_UI legacy half REUSED from ' + process.env.P2P_REUSE_LEGACY + ' documentno=' + JSON.stringify(run_.legacy.documentno)); await browser.close(); srv.close(); return run_; }
   // ── legacy
   const lp = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
@@ -130,12 +139,15 @@ async function run() {
   await new Promise((r) => setTimeout(r, 5000));   // legacy posts documents after completion
   run_.legacy.docs = await documents((s) => Promise.resolve(lq(s)), ids);
   run_.legacy.after = await state((s) => Promise.resolve(lq(s)));
+  run_.legacy.labels = { receipt_order_line: l.out.rcLine.C_OrderLine_ID, create_lines_row: l.out.createFromRow, payment_invoice: l.out.payForm.C_Invoice_ID };
+  run_.twin.labels = { receipt_order_line: t.out.rcLine.c_orderline_id, create_lines_row: t.out.createFromRow, payment_invoice: t.out.payForm.c_invoice_id };
   run_.legacy.documentno = l.out; run_.twin.documentno = { po: t.out.po, receipt: t.out.receipt, invoice: t.out.invoice, payment: t.out.payment };
   await browser.close(); srv.close();
   return run_;
 }
 
-(async () => {
+module.exports = { documents, state, compare, lq };
+if (require.main === module) (async () => {
   let r;
   try { r = process.env.P2P_REUSE ? JSON.parse(fs.readFileSync(process.env.P2P_REUSE, 'utf8')) : await run(); }
   catch (e) { say('§P2P_UI_VERDICT INCONCLUSIVE a step did not complete: ' + e.message.split('\n')[0]); process.exit(3); }
