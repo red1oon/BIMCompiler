@@ -51,6 +51,7 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | P | The online documentation reviewed by a script and a reader: a site-wide link checker, a second pass on the four developer pages | 5 Community | ✅ BIMCompiler #2108, published · the 3 open items closed 2026-12-22: the hover index ✅ bim-ootb #4287 · the language sites' pictures ✅ (`DOCS_I18N.md` §6h) · the ZIP without a service worker handed to the release lane | their owners |
 | Q | THE REVIEW of 2026-12-23: the 10 commits of other lanes since the last close, read with the lane's tools and by hand | 2 Trust | ✅ 2026-12-23 (section Q): behaviour in the frame; 7 findings, each an item of R | nothing |
 | R1 | `common/` in the dictionary: the fourth app (379 statements, 66 writes on 29 tables that no check sees today) | 2 Trust | READY, FIRST | tell live sessions once |
+| R1b | Our own code under a `lib/` folder is read by the dictionary (`viewer/lib/room_walker.js`, `level_deriver.js`: 0 rows today) | 1 Read | READY, small, after R1 | owners named in the manifest |
 | R2 | A module global's local name tied by its declaration (well over a thousand of 3,196 alias-tied rows are wrong by an independent probe; the completion offers members that do not exist) | 1 Read | READY, after R1 | nothing |
 | R3 | `code-facts review`: the review of a branch as rows + the button *Review my branch* | 2 Trust | READY | R1 for the common rows |
 | R4 | The dictionary save in the editor: offered, checked, and *Move this save into the dictionary save* | 3 Write | READY | nothing |
@@ -59,6 +60,7 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | R7 | Run the witnesses of my change from the editor (fast tier only; gates nothing) | 2 Trust | READY | nothing |
 | R8 | The Quick Start as the editor's own walkthrough, generated from the page | 5 Community | READY, small | nothing |
 | R9 | Two small repairs: the field index reads git's list · the ERP reference schema (measure first) | 2 Trust | READY, small | nothing |
+| T0 | ASK FIRST: `code-facts about <word>` (one search of the dictionary, writers of the found tables included) + tip-offs at the absence, at the write, at the review, at the start | 1 Read | READY, before T1 | R1b for the room routine |
 | T1 | `@answers`: a Javadoc-style tag on a function that produces a FACT; the tool names the other producers from every side (lens, table hover, `context`, `q @answers`, a "likely related" hint) | 1 Read / 3 Write | READY (the tag's shape fixed 2026-12-23; the 2D lane plants the first five) | R1 for `common/questions.json` |
 | T2 | What a column MEANS and when that changed, on the fact's row | 1 Read | READY, rides T1 | T1 |
 | T3 | A witnessed building is served under its real name, so its patch reaches it (witness kit) | 2 Trust | READY | tell the witness lane once |
@@ -2070,6 +2072,19 @@ common/model_views.js` no longer says "not a file of" · INCONCLUSIVE when the f
 once for the fourth app with its why. **Guide:** Technical Guide, the apps table and "What the dictionary does not read" (the limit
 is withdrawn); Developer Guide §4 one line.
 
+### R1b — Our own code in a `lib/` folder is read   (READY; small; rides R1's change to the file list; found 2026-12-23, letter T0 cause 2)
+**Why.** `gen_code_dict.js` `listFiles` drops every path under `lib/` as vendored. `viewer/lib/room_walker.js` (the room
+routine, loaded at start-up) and `viewer/lib/level_deriver.js` are ours: `CF_Module` holds 0 files under any `lib/`, so their
+tables, § tags and functions are in no row, no contract line, no `about`, no hover.
+**Decided.** No guess and no list kept in the tool: a `lib/` file is OURS when its app's `modules.json` entry names an `owner`
+(the field exists; `level_deriver.js` and `mp4_mux.js` have one today, `room_walker.js` has `""`). The builder lists the `lib/`
+files that look ours (no upstream licence or version in the header, not byte-identical to another copy) with the evidence for
+each; the lead names their owners in the manifest in the same PR (the room walker's lane is told). Moving such files out of
+`lib/` is their lanes' call, not this item's.
+**Witness:** in W-CODE-DICT-COMMON: `viewer/lib/room_walker.js` has module, function and tag rows (`§STOREY_DATUM_FLOOR` among
+them) and its writes are judged; a vendored file (`three`, `sql-wasm`) has none · **red:** today's file list gives 0 rows.
+**Expect:** the contract may show writers nobody declared: `--declare`, reviewed as a list.
+
 ### R2 — A module global's local name, tied by its declaration   (READY; after R1: one scan to change, not two)
 **Why.** Finding F2: well over a thousand of 3,196 alias-tied rows are wrong by an independent count (the probe says 1,401, with its
 doubt stated in F2); the completion offers members that do not exist. G13 did this for the shared object; module globals were left on the name match.
@@ -2258,6 +2273,49 @@ being built, with the `schemaOf` rule added to it · D (a witness that serves a 
 **Also coordinated:** W-DICT-SAVE's pilot leaves `saved_sections` / `viewer/grid_overlay.js` (the 2D lane's next step deletes that
 code): moved inside R1's pull request to a quiet Viewer save; deleting the old saves then costs that lane
 `dict_save_freeze.js --drop viewer/grid_overlay.js`.
+
+### T0 — ASK FIRST: `code-facts about <word>`, and three places that tip a person off without being asked   (READY; before T1: it needs no tag)
+**Owner, 2026-12-23:** *"How can that be missed? When that session says there is no storey, how will a search be done first that can
+be triggered by some practice or habit by devs? To get that instituted or tipped off?"*
+**How it was missed, measured the same hour (three causes, each closed by an item).**
+1. **The search was by a name in the text.** The room routine's storey floors are not under a name that says so: rows of the general
+   table `spatial_structure` (`guid` like `STC_*`), written through `viewer/nf_tree_lens.js` `_ensureRoomsCore`. A search for a
+   storey TABLE finds `storey_elevation` and stops. → this item.
+2. **Its producer sits in a folder the tools skip.** `viewer/lib/room_walker.js` and `viewer/lib/level_deriver.js` (two of the five
+   producers) are our own code in a `lib/` folder; the dictionary's file list drops every `lib/` path as vendored
+   (`gen_code_dict.js` `listFiles`): `CF_Module` holds 0 files under any `lib/`, so `§STOREY_DATUM_FLOOR` is no tag row and `stZ`'s
+   function no function row. A dictionary search would NOT have found it either. → **R1b**.
+3. **The absence looked real.** The witnessed page is served under an alias and never gets the building's patch, so its log said
+   `datum=INFERRED:NO_DECLARED_STOREYS` where the live building has storey rows. → **T3**.
+**Decided (session).** A habit holds only when one short thing does the looking and when the tool speaks first at the moments a
+person decides "there is none". So: ONE verb, and three tip-offs that need no habit.
+**Build — the verb.** `devtools/code-facts/about.js` `about({ words, app, dict })` → rows `Kind | Name | File | Line | Why | Uses`,
+a search of the DICTIONARY, not of the text (measured on "storey" today: 3 tables, 103 functions in 44 files, 87 § tags: the text
+has thousands of hits, the dictionary has rows that can be ranked). Words are matched on the pieces of a name (`storey_elevation`,
+`detectStoreys`, `§STOREY_DATUM_FLOOR` all hold "storey"; singular and plural as written in the dictionary, nothing guessed);
+two words narrow (`about storey floor`). Order: facts (T1) → tables and columns → **the functions that WRITE those tables, whatever
+their own name** (this is the row that names `_ensureRoomsCore`) → the § tags and the function that prints each → functions by
+name → the witnesses that name them. The last line counts what was not shown. `code-facts about <word> [<word>]`; in the editor
+*Code Facts: What do we already have about…* (the word under the cursor is offered).
+**Build — the tip-offs (each a Hint or an Information line; never a warning: none is a rule CI applies).**
+- **At the absence.** The § tag hover and `code-facts tag` gain a last line when the printing function answers a fact (T1) or its
+  tag shares a word pair with other producers: "before you read this as *none*: also produced by …". A § line is where a person
+  or a session concludes that something does not exist.
+- **At the write.** `advise` rule `ask-first`, on save: a function that is NEW against the base commit and whose name shares a word
+  pair with names in three or more OTHER files gets "N functions and M tables are already about *storey floor*: `about storey
+  floor`". Off for a file under `tests/`. Its noise is measured before it ships (I2's rule: over 3 % of files → off by default).
+- **At the review.** R3's rows gain kind `about`: the same line for each new function of the branch, so the reviewer sees it even
+  when the author's editor was closed.
+- **At the start.** `code-facts context <file>` ends with "Related by name", the five nearest rows of `about` for the file's own
+  main words. The JASAD rule's step 1 gains one line: *before you compute a thing, or write what to do when it is missing, ask
+  `about <the noun>`*.
+**Witness** `devtools/code-facts/tests/witness_about.js`, `§ABOUT_W words= rows= same_as_hand_sql= writers_of_named_tables= ranked=
+tipoffs= noise_pct= planted= red= verdict=`: for five word pairs the rows equal hand SQL on the `CF_` tables · **the real case, on a
+scratch copy of the tree before #4307 with R1b in:** `about storey floor` lists `_ensureRoomsCore` (a writer of a table the words
+never name) and `§STOREY_DATUM_FLOOR` within its first twenty rows, and the `ask-first` hint fires on a planted new
+`storeyFloorFromSlab` · the hint does not fire on a function with a unique name · **red:** a search of function names only (no
+"writers of the tables found") misses `_ensureRoomsCore`.
+**Guide:** JASAD Developer Guide §3, first verb of the "Ask the code" group; Quick Start step 1; a course exercise in unit 1.
 
 ### T1 — `@answers`: a fact names its producers   (READY; the tag's shape is FIXED today: the 2D lane plants the first five with it)
 **Decided (session, under the owner's standing line and his "similar to javadocs"; do not re-open).**
