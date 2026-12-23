@@ -484,14 +484,16 @@ The first convergence opened IFC in the browser. The second opened **Revit's own
 
 **Years, months, then days.** Read the dates in the table above as lead times, from the release we depend on to the day we first leaned on it:
 
-| What we leaned on | Its release | First leaned on | Lead time |
+| What we leaned on | Its release | The day we first stood on it | Lead time |
 |---|---|---|---|
-| Three.js instancing (r128) | 23 Apr 2021 | Oct 2025 | about 4½ years |
-| The R-tree in the browser (rtree-sql.js v1.7.0) | 3 Jun 2022 | Oct 2025 | about 3 years 4 months |
-| SQLite in the browser, stable for large files (sql.js v1.12.0) | 29 Oct 2024 | Oct 2025 | 12 months |
-| The IFC parser (web-ifc v0.0.72) | 2 Oct 2025 | Oct 2025 | the same month |
-| The Revit reader (rvt-rs v0.29.0) | 9 Dec 2026 | 15 Dec 2026 | **6 days** |
-| The Revit writer (RvtIO v0.9.0) | 15 Dec 2026 | 16 Dec 2026 | **1 day** |
+| Three.js instancing (r128) | 23 Apr 2021 | 20 Apr 2026, the first browser viewer | 5 years |
+| The R-tree in the browser (rtree-sql.js v1.7.0) | 3 Jun 2022 | 20 Apr 2026 at the earliest | at least 3 years 10 months |
+| SQLite in the browser, stable for large files (sql.js v1.12.0) | 29 Oct 2024 | 20 Apr 2026, the first browser viewer | about 18 months |
+| The IFC parser (web-ifc v0.0.72) | 2 Oct 2025 | 24 Apr 2026, IFC opened in the browser | about 6½ months |
+| The Revit reader (rvt-rs v0.29.0) | 9 Dec 2026 | 15 Dec 2026, the proof of concept | **6 days** |
+| The Revit writer (RvtIO v0.9.0) | 15 Dec 2026 | 16 Dec 2026, adopted as the write engine | **1 day** |
+
+The first-convergence days are this project's own dated milestones (see [Project Chronology](PROJECT_CHRONOLOGY.md)); the work began in Oct 2025 inside Bonsai, and reached the browser in Apr 2026.
 
 The first convergence stood on tools that had been ripening for years and months. The second stood on tools that were days old, which makes it the most uncanny of the four jumps. And it took a different road, in the owner's words (23 Dec 2026): it *"scales the steep wall from the other side, bypassing the front moat"*. The front moat is matching Revit's authoring feature for feature, the long march the film was about. The other side is the user's own file, opened where it lies.
 
