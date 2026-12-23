@@ -87,6 +87,14 @@ const uiRows = db => Object.fromEntries(['ad_window', 'ad_tab', 'ad_field', 'ad_
   for (const sp of specs) {
     legacy[sp.table] = await D.discover(cfg, sp);
     const r = D.compare(legacy[sp.table], db, sp); results[sp.table] = r;
+    // §LF-SOURCE finding 3: the legacy JSON answer returns "" for a text that contains markup, and a boolean for the strings 'true' / 'false' (pilot: AD_Message 200707 MsgText is 309 characters
+    //   in the database and "" over the WebService). Such a cell is NOT compared: it is counted apart (§LF_TRANSPORT_BLIND) and kept out of the patch, which would otherwise blank our text.
+    if (!r.missingTable) {
+      const blind = c => ((c.legacy === null || c.legacy === undefined || c.legacy === '') && typeof c.local === 'string' && /<[A-Za-z/][^>]*>/.test(c.local))
+        || (typeof c.legacy === 'boolean' && String(c.local).toLowerCase() === String(c.legacy));
+      const lost = r.changed.filter(blind); r.changed = r.changed.filter(c => !blind(c));
+      if (lost.length) { const by = {}; lost.forEach(c => { by[c.col] = (by[c.col] || 0) + 1; }); log(`§LF_TRANSPORT_BLIND ${sp.table} cells=${lost.length} by_col=${JSON.stringify(by)} (legacy's JSON answer drops a text with markup or turns 'true'/'false' into a boolean: not compared, not patched)`); }
+    }
     if (r.missingTable) log(`§LF_TABLE ${sp.table} MISSING-IN-SQLITE legacy=${r.legacy}`);
     else {
       const byCol = {}; r.changed.forEach(c => { byCol[c.col] = (byCol[c.col] || 0) + 1; });
