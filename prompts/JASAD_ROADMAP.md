@@ -50,16 +50,23 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | O | NAMES and the comb: `code-facts broken` (what did my change break, as an editor lists compile errors) · `code-facts unread` (fields set for nobody) · a naming standard for NEW names | 1 Read / 3 Write | O1 ✅ O3 first cut ✅ (18 fields) · O2 guides ✅ · O4 the VS Code button ✅ · O5 the KEEP mark + O1b two ratchets ✅ #4282 · **next: the next cuts (O3 a to e)** · O6 ✅ + O3b ✅ #4290 (Check on a fresh checkout; the comb's reasons by the parse; the "tie by the parse" cut WITHDRAWN) · **O7 ✅ #4296** (the index ties a local name of the shared object: 648 sites, never-read 316 → 288) · O7b READY, small (F12 on `a.x`; a parameter handed the object) | nothing |
 | P | The online documentation reviewed by a script and a reader: a site-wide link checker, a second pass on the four developer pages | 5 Community | ✅ BIMCompiler #2108, published · the 3 open items closed 2026-12-22: the hover index ✅ bim-ootb #4287 · the language sites' pictures ✅ (`DOCS_I18N.md` §6h) · the ZIP without a service worker handed to the release lane | their owners |
 | Q | THE REVIEW of 2026-12-23: the 10 commits of other lanes since the last close, read with the lane's tools and by hand | 2 Trust | ✅ 2026-12-23 (section Q): behaviour in the frame; 7 findings, each an item of R | nothing |
-| R1 | `common/` in the dictionary: the fourth app (379 statements, 66 writes on 29 tables that no check sees today) | 2 Trust | READY, FIRST | tell live sessions once |
+| R1 | `common/` in the dictionary: the fourth app (379 statements, 66 writes on 29 tables that no check saw) | 2 Trust | ✅ built, draft PR bim-ootb #4316, CI green; merges at the close | tell live sessions once |
+| R1b | Our own code under a `lib/` folder is read by the dictionary (`viewer/lib/room_walker.js`, `level_deriver.js`: 0 rows today) | 1 Read | READY, small, after R1 | owners named in the manifest |
 | R2 | A module global's local name tied by its declaration (well over a thousand of 3,196 alias-tied rows are wrong by an independent probe; the completion offers members that do not exist) | 1 Read | READY, after R1 | nothing |
 | R3 | `code-facts review`: the review of a branch as rows + the button *Review my branch* | 2 Trust | READY | R1 for the common rows |
 | R4 | The dictionary save in the editor: offered, checked, and *Move this save into the dictionary save* | 3 Write | READY | nothing |
-| R5 | `broken --tables`: the statements a table change broke, listed as compile errors | 2 Trust | READY | nothing |
+| R5 | `broken --tables`: the statements a table change broke, listed as compile errors | 2 Trust | ✅ built, draft PR bim-ootb #4317, CI green · R5b READY (a changed table judged against the code's own CREATE: 94 of 181 cannot be judged today) | nothing |
 | R6 | The legacy citation as a link and a table (`CF_Port`, `q @ports-of <JavaClass>`) | 1 Read | READY | nothing |
 | R7 | Run the witnesses of my change from the editor (fast tier only; gates nothing) | 2 Trust | READY | nothing |
 | R8 | The Quick Start as the editor's own walkthrough, generated from the page | 5 Community | READY, small | nothing |
-| R9 | Two small repairs: the field index reads git's list · the ERP reference schema (measure first) | 2 Trust | READY, small | nothing |
-| ⛔ S | Six lines proposed for the JASAD rule (how an AI-assisted session writes here) | 3 Write | OWNER | "Add points 5 to 10 of section S to the JASAD rule?" |
+| R9 | Small repairs: R9a the field index reads git's list ✅ · R9d the stale version code in the editor ✅ (both draft PR bim-ootb #4317) · R9c the freeze names `--rev HEAD` (dictionary lane, building) · R9b the ERP reference schema (measure first) | 2 Trust | a ✅ d ✅ · c building · b READY | nothing |
+| T0 | ASK FIRST: `code-facts about <word>` (one search of the dictionary, writers of the found tables included) + tip-offs at the absence, at the write, at the review, at the start | 1 Read | READY, before T1 | R1b for the room routine |
+| T1 | `@answers`: a Javadoc-style tag on a function that produces a FACT; the tool names the other producers from every side (lens, table hover, `context`, `q @answers`, a "likely related" hint) | 1 Read / 3 Write | READY (the tag's shape fixed 2026-12-23; the 2D lane plants the first five) | R1 for `common/questions.json` |
+| T2 | What a column MEANS and when that changed, on the fact's row | 1 Read | READY, rides T1 | T1 |
+| T3 | A witnessed building is served under its real name, so its patch reaches it (witness kit) | 2 Trust | READY | tell the witness lane once |
+| T4 | A `W-` name in a header resolves to a witness file; a test that cannot start is listed | 2 Trust | READY, small | nothing |
+| U | THINKING AHEAD: the map of an rvt / IFC twin (READ · HELD · IFC HOME · WRITE-BACK as rows; the SQL editor's twin summary; rvt-only names in the editor) | 1 Read | ADVICE, not READY | the rvt lane's overlay rows on main; its inventory kept as rows |
+| S | Six lines for the JASAD rule (how an AI-assisted session writes here) | 3 Write | ✅ in R1's PR (owner 2026-12-23: "Agree with it mostly") | nothing |
 | ⛔ G3 | The add-on as a released install file | 5 Community | ✅ #4249 (WAITING for the next release to carry the file) | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
 | ⛔ G4 | One loader for the viewer / modeller in place of the bookmarks | 4 One door | OWNER | changes shipped plugin files; "Do it now, or after the windows (D1) are in use?" |
 | ⛔ G5 | Tutorial languages | 5 Community | OWNER | "Which languages after English?" |
@@ -2066,6 +2073,19 @@ common/model_views.js` no longer says "not a file of" · INCONCLUSIVE when the f
 once for the fourth app with its why. **Guide:** Technical Guide, the apps table and "What the dictionary does not read" (the limit
 is withdrawn); Developer Guide §4 one line.
 
+### R1b — Our own code in a `lib/` folder is read   (READY; small; rides R1's change to the file list; found 2026-12-23, letter T0 cause 2)
+**Why.** `gen_code_dict.js` `listFiles` drops every path under `lib/` as vendored. `viewer/lib/room_walker.js` (the room
+routine, loaded at start-up) and `viewer/lib/level_deriver.js` are ours: `CF_Module` holds 0 files under any `lib/`, so their
+tables, § tags and functions are in no row, no contract line, no `about`, no hover.
+**Decided.** No guess and no list kept in the tool: a `lib/` file is OURS when its app's `modules.json` entry names an `owner`
+(the field exists; `level_deriver.js` and `mp4_mux.js` have one today, `room_walker.js` has `""`). The builder lists the `lib/`
+files that look ours (no upstream licence or version in the header, not byte-identical to another copy) with the evidence for
+each; the lead names their owners in the manifest in the same PR (the room walker's lane is told). Moving such files out of
+`lib/` is their lanes' call, not this item's.
+**Witness:** in W-CODE-DICT-COMMON: `viewer/lib/room_walker.js` has module, function and tag rows (`§STOREY_DATUM_FLOOR` among
+them) and its writes are judged; a vendored file (`three`, `sql-wasm`) has none · **red:** today's file list gives 0 rows.
+**Expect:** the contract may show writers nobody declared: `--declare`, reviewed as a list.
+
 ### R2 — A module global's local name, tied by its declaration   (READY; after R1: one scan to change, not two)
 **Why.** Finding F2: well over a thousand of 3,196 alias-tied rows are wrong by an independent count (the probe says 1,401, with its
 doubt stated in F2); the completion offers members that do not exist. G13 did this for the shared object; module globals were left on the name match.
@@ -2199,8 +2219,128 @@ naming a command the add-on does not register FAILS.
   most do: the reference becomes that file, cached per patch hash; `unknown` then joins the gated ratchets (it could not while its
   count depended on the machine). If they do not: say what they are and leave it.
 
+- **R9c. The freeze says the way through** (found by FILM 11's take, 2026-12-23): after ONE save of a file is moved, `node
+  scripts/dict_save_freeze.js <file>:<other line>` refuses with "the file has uncommitted edits"; the way through is `--rev HEAD`,
+  which the message does not name. The message names it; R4's move action passes it itself. Witness: in W-DICT-SAVE, a planted
+  file with one moved save and one to freeze: the refusal's text holds `--rev HEAD`, and with it the freeze is written.
+- **R9d. The stale version code in the editor: measure.** In the same take the Problems list showed NO cache-bump warning after
+  the file was saved, though `gen_manifest.js --check` named its stale `?v=` code on two lines. The add-on's rule (`lib/ship.js`
+  `needsBump`) predates content-hash codes (B4-HASH); read which of the two is right today, then make the editor say what the
+  check says. Witness: W-CODEFACTS for the bump diagnostic on a changed boot file: one warning, the check's own line.
+- **Noted, no item yet:** `advise`'s "nearest names" for `tasks` come from a reference database whose `tasks` has 7 columns and
+  none of the `schedule_*` ones, while W-DICT-SAVE proves the same table from the code's own CREATE and ALTERs: two schema
+  sources for one table (R9b's measurement covers the Viewer side too).
+
 ### STATUS — R (the builder appends here)
-- 2026-12-23: specced by the review's session; nothing built.
+- 2026-12-23: specced by the review's session.
+- **R1 ✅ built, checked by the lead, HELD AS A DRAFT for the close** (bim-ootb issue #4308, draft PR #4316, head `9ab0b033b`; one
+  Sonnet builder; CI green on `fast-checks`, `live-json-editor`, `e2e-tests`). `common/` is the fourth app:
+  `§CODE_DICT_COMMON files=88 with_sql=22 access_rows=430 writes=66 tables=29 same_as_hand=5/5 loaded_by_same=88/88 app_schema_knows=Y
+  contract=PASS advise_answers=Y planted=3/3 red=4/4 verdict=PASS`; on the old generator `files=0 … verdict=FAIL`.
+  - The contract has four lines: `§TABLE_CONTRACT app=common written_tables=29 writers=30 declared=30/30 … verdict=PASS`
+    (`common/questions.json`, written by `--declare`); the three apps' lines unchanged (108/108 · 67/67 · 203/203).
+  - A listed shared file's CREATE is known to the app: Modeller `exact` 492 → 496, `unknown` 37 → 33; Viewer and ERP identical,
+    `diff=0` everywhere. Total `files=963 → 1051`, `exact=3762 → 4062`.
+  - Baselines moved with their why: `code_dict_dynamic` 360 → 418 (common's 58 run-time table names) · `code_dict_handles` 245 →
+    257 (12 handle names only in common) · `hand_written_row_saves` 95 → 99 (`common/model_views.js` 3, `common/room_outline.js`
+    1; four `--stays "its lane has not said yes"` rows). `§RATCHET_GATE ratchets=9 … same=9 … verdict=PASS`.
+  - **W-DICT-SAVE takes the same rule** (the 2D lane's blind spot C): `gen_code_dict.js` exports `manifests(root).lists(app,
+    file)`; the witness's `schemaOf` asks it. **The pilot left `saved_sections`** for `issue_snags` / `viewer/helpers.js`:
+    `§DICT_SAVE_W sites=117 … moved_proved=117/117 … stays=19 … planted=20/20 red=13/13 verdict=PASS`. Proved on a scratch copy:
+    deleting the SIX `saved_sections` saves of `grid_overlay.js` then `dict_save_freeze.js --drop viewer/grid_overlay.js` →
+    `dropped=6 … sites=111 … verdict=PASS`.
+  - **Against the spec:** by the lead's ruling `common/model_views.js`, `viewer/grid_overlay.js`, `viewer/import_db_builder.js`,
+    `common/door/`, `common/comm/` are NOT edited (the second save and the restated CREATE stay for their lanes) ·
+    `common/pdfwriter/` is a bundled library: read for what it publishes, no rows (88 files, not 89) · "listed" = a module key
+    or a file named in a `deps` / `uses` list · a common CREATE is applied after the app's own (the app's wins) · W-COMPLETE's
+    sampler now takes only places whose SQL starts with an upper-case keyword (I1's own rule; it had picked a lower-case string
+    in `common/door/legacy_cli.js`) · `LoadedBy` is not yet a column of the ERP window bundle.
+  - **What the fourth app shows (for its lanes; not judged):** tables written from BOTH `common/` and an app: `model_views` ·
+    `ad_window` / `ad_tab` / `ad_field` / `ad_table` / `ad_column` / `ad_menu` (`common/door/erp_cli.js` beside
+    `erp/ninja_stage.js`) · `kernel_ops` (two door files beside 19 app files; `object_cli.js:220` a hand-written INSERT) ·
+    `spatial_structure`, `rel_contained_in_space`, `storey_walkable_raster`, `ifc_grid_axis`. Of the two `stays` rows on
+    `ifc_grid_axis`: `ifc_extract_core.js:1220` now freezes clean (its reason is out of date); `extract_ifc2db.js:80` is still
+    refused ("the statement ins is set 2x").
+  - **Red on untouched main, not R1's:** W-CODEFACTS-CLI `check` verb (`same=9/10`: the server and the command differ by one
+    character) · W-RATCHET's three reported numbers (letter Q, F7).
+- **R9a + R9d + R5 ✅ built, checked by the lead, HELD AS A DRAFT** (bim-ootb issue #4313, draft PR #4317, head `4818aa5fc`;
+  one Opus builder; CI three jobs green; 17 files, +394 / −76, dev-side only).
+  - *R9a:* the field index reads git's list (`scripts/lib/tracked_files.js` `workingFiles()`: tracked files on disk + new files
+    git does not ignore; rule R15; falsifier `APPSURF_WALK=1`). The shared checkout: `§APP_SURFACE … fields=2106 … phantom=134` →
+    `fields=2105 … phantom=133` (the field that left is `APP.type`, from the ignored report); `§BROKEN … fields=2105->2105 …
+    verdict=CLEAN`; on a clean checkout the index is byte-identical before and after.
+  - *R9d, the cause:* `needsBump` asked only whether an app's `CACHE_VERSION` stayed at the base's value, and since J6-L3 made
+    every `sw.js` generated it skipped every app (`if (cur && cur.generated) continue`): it could never warn, and the add-on's
+    own Check printed `verdict=PASS … nothing to raise` on a stale `?v=` code. Both now ask the manifest check's own rule
+    (`scripts/lib/manifest_source.js` `staleCodes()`, used by `gen_manifest.js --check` too): `§CODEFACTS_BUMP_CODE checks=6
+    failed=0 check_lines=2 warnings=1 same_text=Y unedited_quiet=Y check_step=Y quick_fix=Y verdict=PASS`; on main's add-on
+    `warnings=0 … verdict=FAIL`.
+  - *R5:* `code-facts broken --tables` (lib `devtools/code-facts/broken_tables.js`; the base dictionary built once per commit) and
+    the same button: `§BROKEN_W … table_cases=9/9 table_red_fields_only=CLEAN addon_tables=4/4 cli_tables=Y … verdict=PASS`. The
+    real tree unchanged: `§BROKEN_TABLES … prepared_at_base=3859 refused_now=0 … verdict=CLEAN`; one column renamed in a scratch
+    copy (`element_psets.value`): `refused_now=17 (app=17 …) ddl_changed=1 … verdict=BROKEN`, 17 statements in 9 files (not checked
+    against an independent count on the real tree; the planted cases are).
+  - **Against the spec:** `--tables` ADDS the table side to the field side (one command, one exit code) · a statement edited in
+    the same change and still refused IS listed · every SQLite reason counts (a run-time part turns a lost column into "syntax
+    error") · a new verdict INCONCLUSIVE with `not judged` rows · the add-on's Check step was repaired with R9d · the dictionary's
+    `listFiles` could not be reused for R9a (tracked only, no `.html`): the rule sits in the repo's one file-list module · the
+    real-editor run was not made (its expectation was updated).
+  - **R5b, NEW, for the dictionary lane (measured by the builder):** 94 of the 181 tables app code creates are ALSO held by a
+    reference database on this machine; SQLite then answers from that copy, so a changed CREATE of those cannot be judged
+    (`not judged`, INCONCLUSIVE). The cure: a changed table is judged against the code's own CREATE only. READY after R2.
+  - **Findings, not that builder's:** the dictionary reads tracked files only and may stop on a tracked file deleted from disk
+    (not run) · W-CODEFACTS-ACTIVATE shows 2 false failures on an uncommitted tree · a `PROVES:` line holding a comma splits
+    its file list and nothing says so until W-PROOF-MAP goes red (folded into the tools lane's second set).
+  - **Second set started on the same branch and PR:** R8, R7, T3 (T3's own witness may load ONE headless page, software
+    rendering, alone).
+- **R8 + R7 + T3 BUILT, NOT YET A PULL REQUEST (the session closed on the owner's word; 2026-12-23).** bim-ootb branch
+  `feat/jasad-tools-2`, ONE commit `900c51426` on top of `4818aa5fc`, pushed as a backup (`[skip ci]`), issue #4319, worktree
+  `/tmp/wt-ootb-jasad-tools1`. **Its commit body is the hand-over** (`git log -1 origin/feat/jasad-tools-2`): state per item,
+  design, the next commands in order. Lines read by the builder: R7 `§RUN_WITNESSES_W cases=6/6 … ranked_and_cut=Y … addon=6/6
+  lens=Y red_exit_code_says_pass=empty,mute verdict=PASS` (verb `code-facts impact --changed --run`, lib
+  `devtools/code-facts/run_witnesses.js`) · T3 `§SERVE_BUILDING_W checks=9 failed=0 kit=PASS count=PASS page=PASS verdict=PASS`
+  with the page's own `§PATCH_APPLY Duplex_extracted.db applied …` under its real name and `§PATCH_NONE __w.db (404)` under the
+  alias (`witness_kit/serve.js`) · R8 `§CODEFACTS_WALKTHROUGH steps=9 registered=9/9 red=2/2 … verdict=PASS` (generator
+  `devtools/vscode/gen_walkthrough.js`; 9 of the page's 45 rows happen inside the editor; read on the terminal, no log kept).
+  **Not run:** W-CODEFACTS-CLI, `ratchet --gate`, `check --ci`, `tests/witness_app_surface.js`; nothing seen in a real editor.
+  **To continue:** `git rebase --onto origin/main 4818aa5fc feat/jasad-tools-2`; one conflict expected with R1 in
+  `devtools/code-facts/code-facts.js` (two neighbouring help rows: keep R1's `dict` row and this branch's `impact` row).
+  - **T3's count, for the lanes** (`§SERVE_ALIAS witnesses=27 alias=13 of_a_patched_building=6 moved=0 left=6`): each of these
+    serves a PATCHED building under an alias, so it judges a page no user gets: `viewer/tests/witness_elevation_edges.js`,
+    `witness_plan_gf_preset.js`, `witness_model_views.js` (Duplex as `__w.db`) · `witness_bbox_ghost_per_bld.js` (Clinic) ·
+    `witness_merge_all_buildings.js` · `common/help/tests/witness_hq_guid.js`. A reported ratchet,
+    `witnesses_serving_an_alias_of_a_patched_building` = 6.
+  - **R7b, NEW (measured by the builder):** on a real change `§WITNESS_RUN witnesses=305 ran=0 … listed_not_run=2
+    more_that_only_name_the_file=303 verdict=INCONCLUSIVE`: the fast tier holds 45 witnesses, mostly DXF ones, so an ordinary
+    Viewer change runs NOTHING. The rule stays; the lanes' quick node witnesses enter the tier with `scripts/gen_ci_tier.js`.
+- **R1b + R2 + R9c BUILT IN PART, NOT YET A PULL REQUEST (same close).** bim-ootb branch `feat/jasad-dict-2`, head `70d68ecc5`,
+  pushed as a backup, issue #4318, worktree `/tmp/wt-ootb-jasad-r1`. **Its head commit's body is the hand-over.** Commits on
+  top of R1's `9ab0b033b`: `1524a9a96` (a merge of main), `b21fa3980` R9c, `d9484c78e` R1b + R2. **To continue:**
+  `git rebase --onto origin/main 1524a9a96 feat/jasad-dict-2`, then the hand-over's seven steps.
+  - *R2: built; proved one small edit before the close:* `§CODE_DICT_GLOBALS rows=2717 via_local=1611 right=1611 wrong=0
+    direct_wrong=0 not_judged=0 missed=0 untied_now=1862 (wrong_before=1828 right_by_shape=34) publishers_that_install=0
+    complete_same=Y planted=2/2 red=4/4 verdict=PASS`; `CF_GlobalUse` 4,387 → 2,765 rows; ambiguous calls 385 → 380;
+    `complete` after `DictSave.` now offers `clear, insert, insertIgnore, prepare, remove, replace, update` and nothing else.
+    New lib `scripts/lib/global_binding.js` (eslint-scope, G13's loader). The last edit (`typeof window !== 'undefined' ? window
+    : this` counts as the root object) is NOT re-proved: run the witness first.
+  - *R1b: the rule is built and proved* (`own_lib_files=2 lib_as_manifest=Y … red=5/5 verdict=PASS`), **but
+    `viewer/lib/room_walker.js` is still not read:** the manifest's `owner` is EXTRACTED from a file's header comment, a
+    hand-typed one is refused (`§MANIFEST_C15_MISS module=viewer/lib/room_walker.js field=owner … extractor=""`; W-MANIFEST-
+    ROUNDTRIP would fail at C15). So the owner path goes into that file's HEADER (a file pages load: a comment and its version
+    codes), then `gen_manifest --write`, and the same change declares it a writer of `rel_contained_in_space`, `rooms_meta`,
+    `spatial_structure` in `viewer/questions.json`. In a scratch copy with an owner named: 58 functions, 11 § tags
+    (`§STOREY_DATUM_FLOOR` among them), 7 writes; with none: 0 / 0 / 0. **Next session's decision, the lead's advice:** JASAD makes
+    that one-comment change itself with the bump, the room walker lane told first. Also ours by its header and in no manifest
+    entry: `viewer/lib/BloomPass.js` (film lane's call).
+  - *R9c: built, not proved* (W-DICT-SAVE not run since; `--root <tree>` added to `dict_save_freeze.js` for the planted case).
+  - **Found:** `scripts/gen_app_surface.js` skips every `/lib/` path too (line 53), so an owned `lib/` file has no shared-object
+    rows; `devtools/code-facts/sustain.js` counts every `lib/` file as vendored (line 14).
+- **S ✅ in the same PR** (its own commit): points 5 to 10 are in bim-ootb `devtools/code-facts/README.md` under "The JASAD rule"
+  (owner 2026-12-23: *"Agree with it mostly. You have mandate to advice"*).
+- **Builders from here: Opus** (owner 2026-12-23: *"Organise Opus 5.6 agents to start doing the stack"*), two lanes, at most two
+  at a time: the DICTIONARY lane continues on R1's branch and PR (R1b → R2 → R9c, then T0, T1 + T2, R6, T4: everything that
+  changes `gen_code_dict.js`); the TOOLS lane on `feat/jasad-tools-1` (R9a, R9d, R5, then R7, R8, T3). R3 and R4 after both
+  (they need R1 on main and both touch the add-on).
 
 ---
 
@@ -2228,6 +2368,261 @@ On his "yes" they go into that section as points 5 to 10 (one bim-ootb PR), and 
     weeks because every session treated the dictionary's answers as given; one odd completion row was the whole lead.*
 
 **For the session that only reads this file:** these are PROPOSED. Until the owner answers, the four points of the README are the rule.
+
+---
+
+## T — WHO ELSE ANSWERS THIS? Facts, their producers, and names that point at nothing   (owner 2026-12-23; specs, nothing built)
+
+**Owner, 2026-12-23, to the Modeller 2D session** (relayed with five blind spots, A to E; its text:
+`MODELLER_MASTER.md` §MODELLER-2D, the third block of that day): *"If such obvious info is missed, then we have to plant pointers
+in key model classes. Inform JASAD session of such blindspot that it has to close and coordinate or pass to it to close them."*
+**To this session, the same hour:** *"Think about how to resolve this elegantly perhaps as remarks or annotations similar to javadocs
+where the dev/AI can be informed likely corelation instead of possible reinventing or wasting time looking"*.
+**What was missed.** A fix to the 2D plans' storey floors (bim-ootb #4307) was written without knowing that the Find panel's room
+routine already writes each storey's floor. "A storey's floor level" is computed or stated in FIVE places, none naming the others
+(the 2D session's list: `viewer/section_cut.js` `detectStoreys` · `viewer/schedule_author.js` `_chooseStoreyDatum` and its two
+helpers · `viewer/lib/room_walker.js` `stZ` → `spatial_structure` rows `STC_*` · the table `storey_elevation`, three writers ·
+`viewer/lib/level_deriver.js` `buildGrid`). It found one by searching a table's name and one not at all. **The dictionary answers
+"who writes table X"; nothing answers "who computes FACT Z".** This is Part D of the lane (the owner table: question → owner,
+a second implementation is red), built so far only for the question "writes <table>".
+
+**The five, and where each goes.** A → **T1** · B (one column, two meanings: `spatial_structure.center_z` on compiled storey rows is
+wall mid-height in shipped patches and mean wall base from the current walker) → **T2** for the class; the data is the room walker
+lane's · C (`common/` unseen; W-DICT-SAVE's `schemaOf` reads a CREATE from the caller's own folder only) = letter Q's F1 → **R1**,
+being built, with the `schemaOf` rule added to it · D (a witness that serves a building under an alias never gets its patch) →
+**T3** · E (witness names in headers with no witness file; five node tests that stop at a missing file, in no CI step) → **T4**.
+**Also coordinated:** W-DICT-SAVE's pilot leaves `saved_sections` / `viewer/grid_overlay.js` (the 2D lane's next step deletes that
+code): moved inside R1's pull request to a quiet Viewer save; deleting the old saves then costs that lane
+`dict_save_freeze.js --drop viewer/grid_overlay.js`.
+
+### T0 — ASK FIRST: `code-facts about <word>`, and three places that tip a person off without being asked   (READY; before T1: it needs no tag)
+**Owner, 2026-12-23:** *"How can that be missed? When that session says there is no storey, how will a search be done first that can
+be triggered by some practice or habit by devs? To get that instituted or tipped off?"*
+**How it was missed, measured the same hour (three causes, each closed by an item).**
+1. **The search was by a name in the text.** The room routine's storey floors are not under a name that says so: rows of the general
+   table `spatial_structure` (`guid` like `STC_*`), written through `viewer/nf_tree_lens.js` `_ensureRoomsCore`. A search for a
+   storey TABLE finds `storey_elevation` and stops. → this item.
+2. **Its producer sits in a folder the tools skip.** `viewer/lib/room_walker.js` and `viewer/lib/level_deriver.js` (two of the five
+   producers) are our own code in a `lib/` folder; the dictionary's file list drops every `lib/` path as vendored
+   (`gen_code_dict.js` `listFiles`): `CF_Module` holds 0 files under any `lib/`, so `§STOREY_DATUM_FLOOR` is no tag row and `stZ`'s
+   function no function row. A dictionary search would NOT have found it either. → **R1b**.
+3. **The absence looked real.** The witnessed page is served under an alias and never gets the building's patch, so its log said
+   `datum=INFERRED:NO_DECLARED_STOREYS` where the live building has storey rows. → **T3**.
+**Decided (session).** A habit holds only when one short thing does the looking and when the tool speaks first at the moments a
+person decides "there is none". So: ONE verb, and three tip-offs that need no habit.
+**Build — the verb.** `devtools/code-facts/about.js` `about({ words, app, dict })` → rows `Kind | Name | File | Line | Why | Uses`,
+a search of the DICTIONARY, not of the text (measured on "storey" today: 3 tables, 103 functions in 44 files, 87 § tags: the text
+has thousands of hits, the dictionary has rows that can be ranked). Words are matched on the pieces of a name (`storey_elevation`,
+`detectStoreys`, `§STOREY_DATUM_FLOOR` all hold "storey"; singular and plural as written in the dictionary, nothing guessed);
+two words narrow (`about storey floor`). Order: facts (T1) → tables and columns → **the functions that WRITE those tables, whatever
+their own name** (this is the row that names `_ensureRoomsCore`) → the § tags and the function that prints each → functions by
+name → the witnesses that name them. The last line counts what was not shown. `code-facts about <word> [<word>]`; in the editor
+*Code Facts: What do we already have about…* (the word under the cursor is offered).
+**Build — the tip-offs (each a Hint or an Information line; never a warning: none is a rule CI applies).**
+- **At the absence.** The § tag hover and `code-facts tag` gain a last line when the printing function answers a fact (T1) or its
+  tag shares a word pair with other producers: "before you read this as *none*: also produced by …". A § line is where a person
+  or a session concludes that something does not exist.
+- **At the write.** `advise` rule `ask-first`, on save: a function that is NEW against the base commit and whose name shares a word
+  pair with names in three or more OTHER files gets "N functions and M tables are already about *storey floor*: `about storey
+  floor`". Off for a file under `tests/`. Its noise is measured before it ships (I2's rule: over 3 % of files → off by default).
+- **At the review.** R3's rows gain kind `about`: the same line for each new function of the branch, so the reviewer sees it even
+  when the author's editor was closed.
+- **At the start.** `code-facts context <file>` ends with "Related by name", the five nearest rows of `about` for the file's own
+  main words. The JASAD rule's step 1 gains one line: *before you compute a thing, or write what to do when it is missing, ask
+  `about <the noun>`*.
+**Witness** `devtools/code-facts/tests/witness_about.js`, `§ABOUT_W words= rows= same_as_hand_sql= writers_of_named_tables= ranked=
+tipoffs= noise_pct= planted= red= verdict=`: for five word pairs the rows equal hand SQL on the `CF_` tables · **the real case, on a
+scratch copy of the tree before #4307 with R1b in:** `about storey floor` lists `_ensureRoomsCore` (a writer of a table the words
+never name) and `§STOREY_DATUM_FLOOR` within its first twenty rows, and the `ask-first` hint fires on a planted new
+`storeyFloorFromSlab` · the hint does not fire on a function with a unique name · **red:** a search of function names only (no
+"writers of the tables found") misses `_ensureRoomsCore`.
+**Guide:** JASAD Developer Guide §3, first verb of the "Ask the code" group; Quick Start step 1; a course exercise in unit 1.
+
+### T1 — `@answers`: a fact names its producers   (READY; the tag's shape is FIXED today: the 2D lane plants the first five with it)
+**Decided (session, under the owner's standing line and his "similar to javadocs"; do not re-open).**
+1. **The remark is ONE tag in the doc block above the function, and it lists nobody.** The code already writes doc blocks (about
+   2,100 `/**` openers in 673 app files, a text count). Five functions that each list the other four rot the day a sixth appears,
+   and every such edit changes five shipped files. The function says only what IT does; the tool joins the rest.
+   ```js
+   /** The storeys of the model, lowest first, each with its floor level.
+    *  @answers {asks} storey floor level — the file's stated levels first, else the lowest element centre */
+   ```
+2. **Grammar:** `@answers {ROLE} <fact>[ — <note>]`. The fact's name: plain lower-case words, the same string in every tag.
+   ROLE, one of four: `{owner}` the one implementation others should call · `{asks}` takes the owner's answer (calls it, or reads
+   what it wrote) and uses its own rule only when the owner has none · `{states}` holds the value the source file states (read, not
+   computed) · `{derives}` computes the fact on its own, and the note says WHY it cannot ask the owner. Exactly one `{owner}` per
+   fact; none yet = the fact is listed "owner undecided", which is the finding, not an error.
+3. **ONE row per fact, in the owner table that exists** (`<app>/questions.json`, decision D-1; a fact several apps answer sits in
+   `common/questions.json`, R1): `{"question":"answers storey floor level","means":"<one sentence, with unit and frame>",
+   "owner":"<file> <function>","owners":["<file>", …],"data":[{"column":"storey_elevation.elevation","means":"…"},
+   {"column":"spatial_structure.center_z","where":"guid LIKE 'STC_%'","means":"…"}],"spec":"<prompt file and section>"}`.
+   The row is where a person reads what the fact IS; `spec` points at the prose that argued it (for 4D facts,
+   `4D_MODEL_INTEGRITY.md` §I, whose ownership table seeds the first rows: read it, do not re-derive it).
+4. **The contract is the writers' contract, one more question kind:** a function tagged `@answers X` in a file not on X's line is
+   UNDECLARED, CI red, and the message names the owner ("already answered by <file> <function>: call it, or add this file to
+   the line with its role"). `{derives}` rows are a reported ratchet, `facts_derived_independently`, that may only fall.
+5. **The correlation reaches a reader from every side they come from** (this is the owner's "informed likely corelation"):
+   | Coming from | What is shown | Certainty |
+   |---|---|---|
+   | the function (editor) | a lens line above it: "answers: storey floor level · 4 other producers · owner `<file>` `<function>`"; Enter lists them, each a jump | tagged |
+   | a TABLE or column that carries the fact (hover, `q @writers`, `q @readers`, the completion's detail) | "carries the fact *storey floor level*: owner …, N producers" and the column's `means` | from the row's `data` |
+   | the file (`code-facts context <file>`: step 1 of the JASAD rule, which sessions run) | an ANSWERS block: each fact its functions answer, with the other producers | tagged |
+   | a question (`q @answers <fact>`, `q @facts`, `q @facts-of <table>`) | the producers as rows: Fact, Role, File, Line, Function, Note | tagged |
+   | writing new code (`advise`, on save) | Hint on an UNTAGGED function that reads or writes a fact's `data`: "likely related to *storey floor level* (owner …): ask it, or tag this function" | LIKELY: said as likely, never as fact |
+   | `impact` | a fact's producers are rows of each other's impact ("answers the same fact") | tagged |
+6. **Nothing is generated into source files.** No "see also" block written by a tool: it would change shipped files (version
+   codes, caches) whenever a producer is added, and fenced files could not take it.
+**Build.** The parser's comment list (`espree`, `comment: true`), a doc block tied to the function it directly precedes →
+`CF_Answer` (`Fact | Role | Note | File | Line | FunctionName`) and `CF_Fact` (the rows of the four `questions.json`); the contract
+judge gains the question kind (the SAME `judgeWriters` path, not a second one); `devtools/code-facts/facts.js` (ONE lib: rows for
+the lens, the hover, `context`, `advise`'s `likely-answer` and `second-answer` rules, `impact`); saved questions `@answers`,
+`@facts`, `@facts-of`; the add-on's lens and hover call the lib; `new answer --fact "<name>" --file <f> --function <fn> --role
+<role>` writes the tag and the row (dry unless `--write`). Completion of a fact's name after `@answers {…} `.
+**Seed (in the same PR, a declaration of what is, reviewed as a list):** the five storey-floor producers as the 2D lane tagged them ·
+the rows of `4D_MODEL_INTEGRITY.md` §I whose owner function exists today (each checked by the parser: the function is there) ·
+nothing else: a fact enters when someone meets it, not by a sweep.
+**Witness** `scripts/tests/witness_code_dict_facts.js`, `§CODE_DICT_FACTS facts= tagged= owners= undecided= derives= same_as_hand=
+undeclared_caught= likely_rows= likely_false= lens_same= context_same= planted= red= verdict=`: the `CF_Answer` rows of the seed equal a
+hand list (file, line, role read from the text) · planted: a tag in a string or in a comment that precedes no function is no row; a
+second `{owner}` is refused; a tagged function in an undeclared file is caught and the message names the owner · `likely` judged on
+a fixed population: every function the dictionary shows touching `storey_elevation` is either tagged or gets the hint, and a
+function touching none of a fact's data gets none (`likely_false=0`) · the lens rows equal `q @answers` · **red:** a reader that takes
+tags by a regex over the whole text takes the one in the string; a contract that ignores the question kind passes the undeclared file.
+**The end of the chain, stated as the test:** on a scratch copy of the tree BEFORE #4307, `code-facts context viewer/section_cut.js`
+and the hover on `storey_elevation` both name `room_walker.js` `stZ`. That is the information the session lacked.
+**Guide:** JASAD Developer Guide §4 "Who else answers this?"; the JASAD rule gains one line: *a function that produces a fact other
+code also needs carries `@answers`; before writing one, ask `q @facts-of <table>`*. A course exercise (unit 1): find the five.
+
+### T2 — What a column MEANS, and when that changed   (READY; rides T1's row)
+**Why.** Blind spot B: `spatial_structure.center_z` on compiled storey rows means two things (measured by the 2D lane: Duplex patch
+`STC_Level_1` = 1.622 against a mean wall base of 0.473), and no row says which. The class: a column whose meaning changed with no
+marker.
+**Build.** The fact's `data` entries carry `means` (T1 point 3) and, when the meaning changed, `"was": [{"until":"<producer
+version>","means":"…"}]`; the table hover and `q @facts-of` show both; `advise` hints on a reader of such a column ("this column
+meant <was> in data made before <until>: is your data stamped?"). **Not built here:** a check of the DATA (rows stamped with a
+producer version newer than the one that computed them; `rooms_meta` stamped for patch rows; 'v2' in `scripts/compile_rooms.py`
+against 'v3' in the JS): that is the room walker lane's, as a rule of the SQL Doctor on a building file. Listed for that lane.
+**Witness:** in W-CODE-DICT-FACTS: a planted row with a `was` → the hover and the hint carry it; a column with none gets no hint.
+
+### T3 — A witnessed building is served under its REAL name   (READY; witness kit; tell the witness lane once)
+**Why.** Blind spot D: witnesses that serve a database as `/buildings/__w.db` never receive `buildings/patches/<dbfile>.sql`
+(the loader asks by the file's own name, `viewer/scene.js` `A._applyPendingPatch`), so for a patched building (Duplex, Hospital,
+HHS, Terminal, Clinic) the page a witness judges is not the page a user gets. Measured by the 2D lane: the witnessed Duplex logs
+`§SC_STOREYS … datum=INFERRED:NO_DECLARED_STOREYS` while the live Duplex gets its storey rows from the patch. A green witness there
+is scope-blind (PRIMAL LAW 4).
+**Build.** `witness_kit/serve.js` `serveBuilding(dbPath, { as })`: the default serves the file under its own name, patch and all;
+an alias is allowed only with `{ patch: true }` (the kit serves the building's patch under the alias too) or `{ patch: false,
+why: "<reason>" }` printed in the log. A count first, then the moves: `§SERVE_ALIAS witnesses= alias= of_a_patched_building=
+moved= left=`; the left ones a reported ratchet that may only fall. The witnesses themselves are their lanes' files: this item
+moves the ones that are JASAD's or the kit's, and LISTS the rest per lane.
+**Witness:** the kit's own: a served patched building, real name → the page's log shows the patch applied; alias without patch →
+the kit's line says so · **red:** today's alias serving shows no patch line. One headless page load, alone, under the lane's rule.
+
+### T4 — A name in a header resolves, and a test can start   (READY; small)
+**Why.** Blind spot E: `W-GRID-OVERLAY`, `W-DOOR-ARCS` (and `W-GRID-VIEWS` until #4306) are named in file headers and no witness
+file carries the name; five node tests under `tests/` stop at a missing file since their targets moved under `viewer/`, and no CI
+step runs them. A reader trusts a name that proves nothing.
+**Build.** In the proof map (`CF_Witness`, roadmap A1): `CF_WitnessName` (`Name | CitedIn | CitedLine | ResolvesTo`): every `W-…`
+name in an app file's header, resolved to the witness file whose own header declares it; and for every file under a `tests/`
+folder, each relative `require('…')` resolved by the parser. Two reported ratchets that may only fall: `witness_names_unresolved`,
+`tests_that_cannot_start`. `q @unproven` lists both. No test is deleted or repaired here: each is listed for its lane.
+**Witness:** the three names and five tests above are the first population (re-measured: a name fixed since is not counted);
+planted: a name in a string is not a citation; a `require` inside a `try` is still resolved · **red:** a text search for "W-"
+counts prose.
+
+### STATUS — T (the builder appends here)
+- 2026-12-23: specced. The tag's shape (T1 points 1 and 2) was given to the Modeller 2D session the same hour; it plants the five
+  storey-floor tags in its next pull request. R1's pull request carries the `schemaOf` rule and the pilot's move.
+- 2026-12-23, later: **the first five tags are planted** by the Modeller 2D session (bim-ootb branch `chore/m2d-storey-floor-answers`,
+  comments only; merged at that session's close: T1's seed reads them from main, it does not re-plant). Roles as that lane knows
+  them: `{owner}` `viewer/schedule_author.js` `_chooseStoreyDatum` (as `4D_MODEL_INTEGRITY.md` §I names it; `_storeyDatumCandidates`
+  is its reader, not tagged) · `{asks}` `viewer/section_cut.js` `detectStoreys` · `{derives}` `viewer/lib/room_walker.js`
+  `compileRooms` · `{derives}` `viewer/lib/level_deriver.js` `buildGrid` · `{states}` `viewer/ifc_declared_storeys.js` `read`.
+  Not tagged, rightly: `viewer/import_db_builder.js` `buildImportDBs` (it stores what `read()` returns; the dictionary lists it as
+  a writer of `storey_elevation`) and `tools/ifc_storeys_patch.py` (not JavaScript: T1's fact row may name it under `owners` as a
+  file, with no tag to read). Two `{derives}` with no reason yet after the dash is the first finding the ratchet will show.
+  For T2: a third place states the old meaning of the compiled `STC_` rows, `viewer/lib/level_deriver.js` line 104 ("mid-wall,
+  not a floor line"), beside the HHS patch header and a comment in `section_cut.js` that the same branch corrects.
+
+---
+
+## U — THINKING AHEAD: the map of an rvt / IFC twin, in the editor and the SQL editor   (owner 2026-12-23; ADVICE, nothing READY, nothing built)
+
+**Owner, 2026-12-23:** *"The rvt lane is also bringing in rich info that IFC cannot possess, as Revit withheld during export. Wonder
+how VSC/SQL editor can map out when we have both rvt/IFC twins, which the rvt lane will eventually unravel. We can think ahead once
+that happens, rvt can be a key artifact if not the most important one that we work on"*.
+**What exists to stand on (read 2026-12-23; bim-ootb `prompts/RVT_LANE.md`).** The twins: Revit's own IFC of 19 models beside our
+read of the same `.rvt` files, scored on the parity board. §RVT-RICH-DATA: an inventory of 13 data sets with a column "IFC4 can hold
+it?" (yes / partly / none) and one advised design for what IFC cannot hold: per-element facts as rows of `element_psets` under the
+reserved names `Rvt.<Set>`, file-level sets as `project_metadata` keys `rvt.*`, list-shaped definitions as tables `rvt_x_<set>`,
+each with provenance (`source`, `file_sha256`, `read_at`, `confidence`), never written over the IFC-derived tables. Already in the
+tree: `rvt_x_view` and `model_views` (views as rows), `rvt_write_capability.json`, `rvt_bridge_classes.json`, and in this lane
+`CF_DataName` (L1: a property-set NAME followed through the code, with who keeps, drops and gates on it).
+
+**The advice: the map is ONE table, and the tools only have to read it.** Four questions per data set, one row each:
+| Column | The question | Where the answer already lives |
+|---|---|---|
+| READ | does our reader get it from the `.rvt`, and how sure (read / partial / proven against the twin)? | the parity board; the `confidence` of the rows |
+| HELD | where is it in the database? | the three name conventions above: no guess, the NAME says it is rvt-borne |
+| IFC HOME | can an IFC carry it: yes / partly / none? (= what Revit's export withholds or IFC has no place for) | the inventory's last column |
+| WRITE-BACK | can we put it back into a `.rvt`? | `rvt_write_capability.json` |
+Today that table is prose in a prompt file. **The one thing worth doing before the rvt lane is further on: keep the inventory as
+ROWS in the repo** (a small JSON or SQL file the lane edits as it measures), because every tool below is a reading of it.
+
+**What the tools would then show (each a small reading of rows, none a new mechanism).**
+- **The SQL editor, on one building opened from both sides** (SQLite's own `ATTACH`: nothing but SQL): a generated view per shared
+  table that pairs the rvt-read row with the twin's row by element (ElementId ↔ GlobalId through `element_source_id`), and one
+  summary any person can run: per data set, *in both and the same · in both and different · rvt only · IFC only*. The parity
+  board, as a query on the file in front of you. Rows from the overlay names show as "rvt only: IFC has no home" rather than as a
+  difference.
+- **The editor, on the code:** the hover on a property-set or table name says its origin (IFC-borne / rvt-only / ours, computed)
+  and its IFC home; and on save, a hint on a function that READS an rvt-only name: "a model opened from IFC has no such rows:
+  what does this do then?" (`CF_DataName` already knows the readers and their gates). That is the question a twin forces on every
+  feature, asked at the line that needs it.
+- **The touch panel's picture of a function** gains the same split: what it reads that any model has, and what only an rvt-read
+  model has.
+- **One count that may only fall:** data sets READ but with no HELD row, and data sets HELD but shown nowhere. "Bijective, with no
+  fallback blocks" (the owner's objective for that lane) as a number.
+**If the `.rvt` becomes the main artifact** (his "if not the most important one"): the roles turn round. The rvt-read database is
+the full model and the IFC is one EXPORT of it that loses the rows whose IFC HOME is "none". The dictionary's reference schema is
+then the rvt-read one, and IFC HOME becomes the answer to "what will a receiver of our IFC not get", shown before an export.
+Nothing in today's tools blocks that turn; it needs the table above and R1 / R1b (the reader code lives partly in `common/` and
+`lib/`, which the dictionary does not read yet).
+**When.** Not before the rvt lane has its overlay rows on main for more than views. The first build step, when it comes, is the
+SQL editor's twin summary: it serves that lane's own measuring at once.
+
+### U2 — LENSES: the Viewer's layers, turned towards the code   (owner 2026-12-23, a thought, in his words "yet to exist or grasp conceptually … don't stretch yourself"; a NOTE, not a spec)
+**Owner:** *"ie the 4D, room, geometric frames, that can bring more layering to our VSC as a developer lens into it. I know that we
+turn our Viewer model into many layers such as Clash, Find, Structural, Baking - canvas-centric, but if we can lateral think out a
+IDE centric one."*
+**The idea in one line.** A Viewer layer decides which ELEMENTS are shown and how they are coloured. A lens does the same to the
+CODE: with the 4D lens on, the functions, tables and log lines that belong to the schedule are lit and the rest is dimmed, the
+searches answer inside it, and the picture beside the code is that concern's picture.
+**It is nearer than it sounds, because a lens is a row and most of its columns exist** (measured 2026-12-23): the touch panel
+already draws three pictures from `light_model.json`, which sorts every table into 11 effects (*moves, shapes, schedules, costs,
+relates* …); `viewer/modules.json` already groups files by feature (`fourd` 25 files, `grid2d` 18, `section`, `film`, `civil` …);
+T1 adds the facts a function answers. A lens = a name + its tables + its facts + its § tag family + its picture. A function is
+IN a lens when it touches one of those; nothing is tagged by hand for it.
+**The frame lens is the one with teeth.** Every number in this code lives in a frame (the database's metres with z up, the
+canvas's y up, a Revit file's feet, the screen's pixels) and nothing in plain JavaScript says which. But the places where the
+frame CHANGES are few and named: about 300 calls to `ifc2three` / `three2ifc` and their direction forms, in about 50 files
+(the dictionary's call rows, today). So without any new tag the tool can already list every frame boundary, and mark a function
+that hands a database value to the canvas with no boundary call on the way. That is the y / z swap, found by reading.
+**If it is ever built, the first step is small:** `code-facts lens <name>` listing a lens's functions, tables and log lines from
+the rows above (4D first: its files are fenced and its owners are already written down in `4D_MODEL_INTEGRITY.md` §I), then the
+frame-boundary list. The editor's dimming and the fourth picture come after people have used the list.
+**Not now.** It stands on T1 (facts) and R1 / R1b; it is recorded so the thought is not lost.
+**Prior art (owner: *"Any such prior in programming?"*; RECALLED by the session, NOT looked up: check each before it is quoted
+anywhere public).** The area-instead-of-a-pointer idea is old and never became everyday: program slicing (Weiser, about 1981: the
+part of a program that bears on one value) · concern graphs and ConcernMapper (Robillard, Eclipse, 2000s: code pieces assigned to a
+concern, seen across files) · Mylyn (Kersten, Eclipse: the editor dims what is outside the task, from what you touched) · CIDE
+(Kästner, about 2008: each feature a background colour, views of one feature) · Code Bubbles (Brown University, 2010: working sets
+of fragments side by side) · Doxygen's `@defgroup` / `@ingroup` (a doc tag that gathers functions into one page) · Glamorous
+Toolkit ("moldable" views made per domain) · iDempiere's own EntityType (every dictionary row marked with the module it belongs
+to). For the frame lens: Apps Hungarian (Simonyi; told again in Spolsky's "Making Wrong Code Look Wrong": a name prefix for the
+KIND of a number, window or layout coordinate), units-of-measure types (F#), named frames in robotics (ROS tf). **What ours would
+add:** membership is DERIVED from the data a function touches, judged by the database itself; the others are marked by hand, or
+follow one variable, or follow the person's clicks.
 
 ---
 
