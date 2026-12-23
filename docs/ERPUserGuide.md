@@ -30,7 +30,8 @@ appears at once: no password, just pick a client, a user and a role.
 > **The bubbles page and its two concept views are archived (2026-12-01).** The earlier front door `erp.html`
 > (a rotating constellation of bubbles, one per Application-Dictionary entity) and its two concept lenses,
 > **Glass** (`glassbowl.html`) and **Gravity** (`glassbowl_gravity.html`), were early experiments. Nothing links to them
-> any more. Their files stay in the repository unchanged, so they can still be opened by their own address.
+> any more. Their files stay in the bim-ootb repository unchanged. The copies of Glass and Gravity that this documentation site
+> used to carry were removed on 2026-12-23.
 
 ---
 
@@ -80,7 +81,7 @@ section of their own, so the table below is their documentation.
 
 | Lens | What you see | Open | More |
 |---|---|---|---|
-| **Data Globe · Glass · Gravity** *(archived prototypes, not linked)* | The former bubbles front door and its two concept views | by address only: erp.html, glassbowl.html, glassbowl_gravity.html | *Quick start*, above |
+| **Data Globe · Glass · Gravity** *(archived prototypes, not linked)* | The former bubbles front door and its two concept views | by address only, on the bim-ootb site: erp/erp.html, erp/glassbowl.html, erp/glassbowl_gravity.html | *Quick start*, above |
 | **Dashboard** | Any window's records grouped, as donuts, a list or a timeline | the Dashboard tab of a window | §2 |
 | **Kanban** | A board of the open window's records. Columns are the document statuses, or the values of any list field you choose; cards are the records; dragging a card changes the record, if the document allows it | the **Cards** tab of a window's Dashboard; the standalone page [kanban_lens.html](https://red1oon.github.io/bim-ootb/erp/kanban_lens.html) | §2 for the board in a window; the standalone page is a concept, demo data |
 | **Chat** | The log as a mobile-first conversation; each bubble is one real operation, and absent data is labelled *absent* | [chat_lens.html](https://red1oon.github.io/bim-ootb/erp/chat_lens.html) | concept, demo data |

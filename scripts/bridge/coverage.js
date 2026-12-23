@@ -20,10 +20,11 @@ const tables = {}, unmapped = [];
 for (const s of scn) { const p = prefixOf(s.id); if (!p) { unmapped.push(s.id); continue; } for (const t of DRIVES[p]) { tables[t] = tables[t] || { n: 0, match: 0 }; tables[t].n++; if (s.verdict === 'MATCH') tables[t].match++; } }
 const withScn = docTables.filter(t => tables[t]), allMatch = withScn.filter(t => tables[t].match === tables[t].n);
 const cyc = CYCLES.map(c => { const st = scn.filter(s => s.id.startsWith(c)); return { c, steps: st.length, ok: st.length > 0 && st.every(s => s.verdict === 'MATCH') }; });
+const lfs = log.map(l => /^§LF_WINDOWS_AS_SHOWN pass=(\d+) of N=(\d+)/.exec(l)).filter(Boolean)[0];   // the windows as a user is shown them (legacy's AD_Field_V filter), witness_lf_parity.js
 const lf = log.map(l => /^§LF_WINDOWS pass=(\d+) of N=(\d+)/.exec(l)).filter(Boolean)[0], lfp = log.map(l => /^§LF_PATCHED .*pass=(\d+) of N=(\d+)/.exec(l)).filter(Boolean)[0];
 console.log(`§COVERAGE models_with_scenarios=${withScn.length} of dictionary_doc_tables=${docTables.length} [${withScn.join(',')}] all_scenarios_MATCH=${allMatch.length} of ${withScn.length}` +
   ` · cycles_covered=${cyc.filter(x => x.ok).length} of ${CYCLES.length} [${cyc.map(x => `${x.c}:${x.steps ? (x.ok ? 'MATCH ' : 'GAP ') + x.steps + ' steps' : 'not run'}`).join(',')}]` +
-  ` · windows_identical=${lf ? lf[1] + ' of ' + lf[2] : 'not run'}${lfp ? ' (' + lfp[1] + ' of ' + lfp[2] + ' after the generated dict patches, scratch only)' : ''}` +
+  ` · windows_as_shown=${lfs ? lfs[1] + ' of ' + lfs[2] : 'not run'} · windows_identical=${lf ? lf[1] + ' of ' + lf[2] : 'not run'}${lfp ? ' (' + lfp[1] + ' of ' + lfp[2] + ' after the generated dict patches, scratch only)' : ''}` +
   `${unmapped.length ? ' · UNMAPPED scenarios (not counted): ' + unmapped.join(',') : ''}`);
 console.log(`§COVERAGE_NOT_COVERED ${docTables.filter(t => !tables[t]).join(',')}`);
 
