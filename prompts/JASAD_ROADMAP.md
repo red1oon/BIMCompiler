@@ -2483,6 +2483,28 @@ Nothing in today's tools blocks that turn; it needs the table above and R1 / R1b
 **When.** Not before the rvt lane has its overlay rows on main for more than views. The first build step, when it comes, is the
 SQL editor's twin summary: it serves that lane's own measuring at once.
 
+### U2 — LENSES: the Viewer's layers, turned towards the code   (owner 2026-12-23, a thought, in his words "yet to exist or grasp conceptually … don't stretch yourself"; a NOTE, not a spec)
+**Owner:** *"ie the 4D, room, geometric frames, that can bring more layering to our VSC as a developer lens into it. I know that we
+turn our Viewer model into many layers such as Clash, Find, Structural, Baking - canvas-centric, but if we can lateral think out a
+IDE centric one."*
+**The idea in one line.** A Viewer layer decides which ELEMENTS are shown and how they are coloured. A lens does the same to the
+CODE: with the 4D lens on, the functions, tables and log lines that belong to the schedule are lit and the rest is dimmed, the
+searches answer inside it, and the picture beside the code is that concern's picture.
+**It is nearer than it sounds, because a lens is a row and most of its columns exist** (measured 2026-12-23): the touch panel
+already draws three pictures from `light_model.json`, which sorts every table into 11 effects (*moves, shapes, schedules, costs,
+relates* …); `viewer/modules.json` already groups files by feature (`fourd` 25 files, `grid2d` 18, `section`, `film`, `civil` …);
+T1 adds the facts a function answers. A lens = a name + its tables + its facts + its § tag family + its picture. A function is
+IN a lens when it touches one of those; nothing is tagged by hand for it.
+**The frame lens is the one with teeth.** Every number in this code lives in a frame (the database's metres with z up, the
+canvas's y up, a Revit file's feet, the screen's pixels) and nothing in plain JavaScript says which. But the places where the
+frame CHANGES are few and named: about 300 calls to `ifc2three` / `three2ifc` and their direction forms, in about 50 files
+(the dictionary's call rows, today). So without any new tag the tool can already list every frame boundary, and mark a function
+that hands a database value to the canvas with no boundary call on the way. That is the y / z swap, found by reading.
+**If it is ever built, the first step is small:** `code-facts lens <name>` listing a lens's functions, tables and log lines from
+the rows above (4D first: its files are fenced and its owners are already written down in `4D_MODEL_INTEGRITY.md` §I), then the
+frame-boundary list. The editor's dimming and the fourth picture come after people have used the list.
+**Not now.** It stands on T1 (facts) and R1 / R1b; it is recorded so the thought is not lost.
+
 ---
 
 ## ⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)
