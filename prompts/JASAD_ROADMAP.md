@@ -2504,6 +2504,17 @@ that hands a database value to the canvas with no boundary call on the way. That
 the rows above (4D first: its files are fenced and its owners are already written down in `4D_MODEL_INTEGRITY.md` §I), then the
 frame-boundary list. The editor's dimming and the fourth picture come after people have used the list.
 **Not now.** It stands on T1 (facts) and R1 / R1b; it is recorded so the thought is not lost.
+**Prior art (owner: *"Any such prior in programming?"*; RECALLED by the session, NOT looked up: check each before it is quoted
+anywhere public).** The area-instead-of-a-pointer idea is old and never became everyday: program slicing (Weiser, about 1981: the
+part of a program that bears on one value) · concern graphs and ConcernMapper (Robillard, Eclipse, 2000s: code pieces assigned to a
+concern, seen across files) · Mylyn (Kersten, Eclipse: the editor dims what is outside the task, from what you touched) · CIDE
+(Kästner, about 2008: each feature a background colour, views of one feature) · Code Bubbles (Brown University, 2010: working sets
+of fragments side by side) · Doxygen's `@defgroup` / `@ingroup` (a doc tag that gathers functions into one page) · Glamorous
+Toolkit ("moldable" views made per domain) · iDempiere's own EntityType (every dictionary row marked with the module it belongs
+to). For the frame lens: Apps Hungarian (Simonyi; told again in Spolsky's "Making Wrong Code Look Wrong": a name prefix for the
+KIND of a number, window or layout coordinate), units-of-measure types (F#), named frames in robotics (ROS tf). **What ours would
+add:** membership is DERIVED from the data a function touches, judged by the database itself; the others are marked by hand, or
+follow one variable, or follow the person's clicks.
 
 ---
 
