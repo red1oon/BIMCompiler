@@ -17,12 +17,12 @@ their own system: [iDempiere add-on for the How To panel](https://github.com/red
     yourself (share links, QR codes, the update check) call a public service and send it only what that
     feature needs, never your data. The full wording is in the [User Guide](USER_GUIDE.md).
 
-> **How this page was checked.** Every step below was carried out by an automated test that drives the
-> real app in a browser and reads back the values it produced: record counts, field values, status text
-> and the app's own log lines. It is called **W-ERP-FIRST-SETUP**. The numbers quoted here come from its
-> run of **3 October 2026** on the live build (v808). Where a step does not work yet, this page says so in a **Not yet** box rather
-> than describing a workaround as if it were the product. In that run every step worked. The screenshots are illustrations captured
-> from the same kind of run. They are not the evidence; the logged values are.
+> **How this page was checked.** An automated test carried out every step below. It drives the real app
+> in a browser and reads back what the app produced: record counts, field values and status text. The
+> numbers quoted here come from its run of **3 October 2026** on the live build (v808). In that run every
+> step worked. If a step ever stops working, this page will say so in a **Not yet** box; it will not
+> describe a workaround as if it were the product. The screenshots are illustrations from the same kind of
+> run. The evidence is the values the test read, not the pictures.
 
 ---
 
@@ -46,10 +46,10 @@ their own system: [iDempiere add-on for the How To panel](https://github.com/red
 ## Before you start
 
 - **Desktop browser recommended.** Chrome, Edge or Firefox on a laptop or desktop.
-- **⚠ First open downloads about 26 MB.** The first time you open the ERP it fetches its data file,
-  `ad_seed.db` (**27,193,344 bytes, about 25.9 MiB**, measured). The file holds the full iDempiere
-  dictionary and the demo companies. After that it is cached in your browser, so later visits start
-  from the cache. On a metered connection, open it on Wi-Fi.
+- **⚠ First open downloads about 26 MB.** The first time you open the ERP it fetches its data file
+  (**27,193,344 bytes, about 25.9 MiB**, measured). The file holds the full iDempiere dictionary and the
+  demo companies. Your browser then keeps it, so later visits start without the download. On a metered
+  connection, open it on Wi-Fi.
 - **There is no password.** The sign-in card says so: *"identity & context selection (no password)"*.
   You choose who you are working as. This is a single-user, in-browser app. It is not a shared server
   with accounts.
@@ -70,7 +70,7 @@ The card lists every **tenant** already installed. In the measured run there wer
 ![The sign-in card: pick a tenant, then a user, then a role and organization](figs/erp_fs_login_tenants.png)
 
 Signing in has three steps: **tenant → user → role and organization**. This is the same as iDempiere's
-login. *(Verified: tenants=7; the third step shows ROLE, CLIENT and ORGANISATION.)*
+login. *(Verified: 7 tenants listed; the third step shows ROLE, CLIENT and ORGANISATION.)*
 
 ### Step 2 · Sign in as the System Administrator
 
@@ -111,9 +111,10 @@ sales invoice. Everything is in the currency you chose.
 4. Click **Enter FirstCo**. The sign-in card now lists your administrator (`owner`). Pick it and log in.
    The new administrator's menu holds **534** entries.
 
-*(Verified on the live build, 3 October 2026, choosing **MYR**: client=17, rows=530, persisted=true,
-C_ElementValue=311, C_DocType=42, 12 periods Jan-26 … Dec-26, the accounting schema and the price list in
-MYR, one tax category used by the sample product, one payment term *Immediate*.)*
+*(Verified on the live build, 3 October 2026, choosing **MYR**: the company became client 17, 530 rows
+were written and saved, with 311 accounts, 42 document types, 12 periods Jan-26 … Dec-26, the accounting
+schema and the price list in MYR, one tax category used by the sample product, and one payment term,
+*Immediate*.)*
 
 #### Loading your own chart of accounts
 
@@ -132,7 +133,7 @@ made a second company with **53 accounts**, each required key wired to the file'
 same file without its `C_RECEIVABLE_ACCT` line was refused with that message and created no company.)*
 
 **Sales Order → New** in your own company offers its 7 sales document types (Standard Order, POS Order,
-Prepay Order and the others). *(Verified: `targetDocTypeOptions=7`, none from another company.)*
+Prepay Order and the others). *(Verified: 7 offered, none from another company.)*
 
 ---
 
@@ -149,19 +150,18 @@ link such as `idempiere.html?login=owner&window=123`.
 4. **Business Partner Group**: pick **Standard**, the group the setup created for your company.
 5. Tick **Customer** and click **Save** on the toolbar.
 
-*(Verified: `§CRUD validate key=c_bpartner verb=create ok`, then `§CRUD-PERSIST`. The list went from 1
-record (the sample partner the setup made) to 2. Each save is a signed entry in your browser and is still
-there after a reload.)*
+*(Verified: the new record was accepted and saved. The list went from 1 record (the sample partner the
+setup made) to 2. Each save is a signed entry in your browser and is still there after a reload.)*
 
 Your company's **HQ** is in the Organization list, and the records the setup created show in their own
 windows: Price List, Calendar and Warehouse 1 record each, Business Partner 3 (the sample plus the two you
-make). *(Verified on the live build since 2 October 2026: `inOrgPicker=true`,
-`gridRecords={"PriceList":1,"Calendar":1,"Warehouse":1,"BPartner":3}`.)*
+make). *(Verified on the live build since 2 October 2026: HQ is offered in the Organization list; Price
+List 1 record, Calendar 1, Warehouse 1, Business Partner 3.)*
 
 ### Step 5 · Create a vendor
 
 Same window and steps as Step 4, with **Vendor** ticked instead of Customer, e.g. `V-001`
-`Kedai Bekalan Sdn Bhd`. *(Verified: `verb=create ok`, persisted. The list then shows each record once,
+`Kedai Bekalan Sdn Bhd`. *(Verified: accepted and saved. The list then shows each record once,
 3 in all, the same as after a reload.)*
 
 ### Step 6 · Products, prices, tax and payment terms
@@ -207,8 +207,9 @@ once:
 3. On **Order Line**, **New record**, **Product**: *Standard Product*, **Quantity** `2`. The price
    (**1.00**), the UOM (*Each*) and the tax fill in. **Save**, then go back to the order and **Complete**.
 
-*(Verified on the live build, 3 October 2026: price 1, UOM 100 and the company's own tax, each equal to an
-independent lookup; priced from your company's own price list; Complete → `to=CO verifyChain=ok`.)*
+*(Verified on the live build, 3 October 2026: the price (1), the UOM (Each) and the company's own tax each
+equal an independent lookup; the price comes from your company's own price list; Complete gave status
+Completed, and the check of the signed chain passed.)*
 
 ---
 
@@ -221,9 +222,9 @@ uses it. Sign in as **GardenAdmin**, or open `idempiere.html?login=GardenAdmin&w
 
 1. Open **Sales Order** (window 143) and click **New record**.
 2. **Business Partner**: e.g. *Joe Block*. Choosing it fills **Invoice Partner** and **Price List**
-   automatically (`CalloutOrder.bPartner`, logged).
+   automatically, as iDempiere does.
 3. **Target Document Type**: **Standard Order**.
-4. Click **Save**. *(Verified: `§CRUD validate key=c_order verb=create ok`.)*
+4. Click **Save**. *(Verified: the order header was accepted and saved.)*
 
 ### Step 8 · Add a line
 
@@ -231,24 +232,24 @@ uses it. Sign in as **GardenAdmin**, or open `idempiere.html?login=GardenAdmin&w
    iDempiere, moving to another tab saves the record you were typing. If a required field is still empty, the header is
    not saved and you stay on it, with the field marked. The **Order Line** tab only ever lists the lines of the order you
    are on, including lines added during this session to other orders.
-   *(Verified 4 October 2026: an order typed and left unsaved is saved when the Line tab is clicked
-   (`§GT-NAV autosave … verdict=saved`). The second order's Line tab shows 0 rows before its line is added and 1 row
+   *(Verified 4 October 2026: an order typed and left unsaved is saved when the Line tab is clicked.
+   The second order's Line tab shows 0 rows before its line is added and 1 row
    after, and that row belongs to this order, even though an earlier order got a line in the same session.)*
 2. **Product**: e.g. *Oak Tree*. Choosing it fills the **Price** from the order's price list (`61.75`),
    the **UOM** (*Each*) and the **Tax** (*Standard*), as iDempiere does. **Quantity**: `2`.
    Line Net Amount becomes **123.50**.
-   *(Verified on the live build since 2 October 2026: price 61.75, UOM 100, tax 104, each equal to an
-   independent lookup of the price list, product and tax rules. A product with no price in that price
-   list fills no price, rather than a guessed one.)*
-4. Click **Save**. *(Verified: `§CRUD validate key=c_orderline verb=create ok`.)*
+   *(Verified on the live build since 2 October 2026: the price (61.75), the UOM (Each) and the tax
+   (Standard) each equal an independent lookup of the price list, product and tax rules. A product with
+   no price in that price list fills no price, rather than a guessed one.)*
+4. Click **Save**. *(Verified: the line was accepted and saved.)*
 
 ### Step 9 · Complete the order
 
 1. Go back to the **Order** tab. Your order is still the selected record, so there is nothing to look up in the list.
 2. The form shows the actions that are allowed now: **Complete · Prepare · Void**. Click **Complete**.
 
-The status becomes **Completed (CO)**. The change is stored as a signed entry, and the chain check
-passes (`§CRUD process committed … to=CO verifyChain=ok`). **Reload the page and it is still CO.**
+The status becomes **Completed (CO)**. The change is stored as a signed entry, and the check of the
+signed chain passes. **Reload the page and it is still Completed.**
 *(Verified: after a reload, the order's status reads CO.)*
 
 **What Complete creates depends on the document type, exactly as in iDempiere.** A **Standard Order**
@@ -273,7 +274,7 @@ product's average cost in iDempiere; each account equal to an independent lookup
 
 Same steps as Part C, in **Purchase Order** (window 181): vendor e.g. *Tree Farm Inc.*, document type
 **Purchase Order**, line tab **PO Line** (e.g. *Elm Tree* × 5 at 40.00), then **Complete**.
-*(Verified: header and line saved, `to=CO verifyChain=ok`.)* Like a Standard Order, a standard Purchase
+*(Verified: header and line saved, status Completed, signed chain intact.)* Like a Standard Order, a standard Purchase
 Order creates no receipt or vendor invoice on Complete (verified: 0 new documents); the receipt is entered
 separately.
 
@@ -285,7 +286,7 @@ separately.
 
 Open **Sales Invoice** (window 167) in GardenWorld. On a record, click the **Posted** button (the
 book icon in the *Posted* column). It opens the journal that the invoice posts, or would post if it is
-not posted yet. *(Verified on invoice 109: `§PREVIEW-LIVE … coverage=complete balanced=true`.)*
+not posted yet. *(Verified on invoice 109: the journal is complete and it balances.)*
 
 ### Step 11 · Run the Trial Balance
 
@@ -321,10 +322,10 @@ currency conversion is not offered yet; the form says so if you set them.)*
 
 ### Step 12 · Bring your existing ERP data in
 
-Open **Help → Run it yourself (DIY)**. It offers small download bundles ("agents") for **Odoo,
+Open **Help → Run it yourself (DIY)**. It offers small programs to download ("agents") for **Odoo,
 iDempiere, SAP, Oracle and Dynamics**. You run an agent on the machine that holds your ERP. It writes
-one file, which you then load back into this ERP. The bundle's README has the exact commands.
-*(Verified: the DIY tab lists odoo_agent.zip and the five systems.)*
+one file, which you then load back into this ERP. The download's README has the exact commands.
+*(Verified: the DIY tab lists the Odoo agent and the five systems.)*
 
 #### Import business partners from a spreadsheet (iDempiere's import loader)
 
@@ -406,11 +407,12 @@ in the new company.
 
 ## Where the gaps are tracked
 
-Every *Not yet* this page used to carry was written up as a product item with its evidence, a specified fix
-and the test that proves it, and is now closed (`prompts/ERP_FIRST_SETUP_GUIDE.md §FS2j–§FS2p, §FS3.3`, in
-the project repository). The limits that remain are named where they apply (Aging with Account Date or
-currency conversion; the iDempiere import-loader formats beyond the ones in the dictionary). The step-by-step checklist with the Odoo and iDempiere references for each step is
-in `prompts/ERP_FIRST_SETUP_GUIDE.md`.
+This page used to carry several *Not yet* boxes. Each one was written up with its evidence, the fix and
+the test that proves the fix, and all are now closed (`prompts/ERP_FIRST_SETUP_GUIDE.md §FS2j–§FS2p, §FS3.3`,
+in the project repository). The limits that remain are named where they apply: Aging with Account Date or
+currency conversion, and the iDempiere import-loader formats beyond the ones in the dictionary. The
+step-by-step checklist, with the Odoo and iDempiere references for each step, is in
+`prompts/ERP_FIRST_SETUP_GUIDE.md`.
 
 **For developers: re-run the check yourself.** From a bim-ootb checkout, run
 `cd erp && node tests/poc_erp_first_setup_live.js`, then read `tests/poc_erp_first_setup_live.log`.
