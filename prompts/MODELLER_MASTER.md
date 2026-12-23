@@ -597,7 +597,7 @@ Probes and logs (node, no page): `~/.cache/rvt_bridge/runs/modeller_2d/step_floo
 4. One sheet's cut lines at 65 % (the reinforcement plan of the first level); not explained.
 5. A plan is still offered for 'Unknown' (elements on no storey).
 
-**OWNER QUESTIONS that block a gap (open since the first block; my recommendation beside each):**
+**OWNER QUESTIONS that blocked a gap (CLOSED the same night by "Follow parity rule", part 2 below; the recommendations are superseded):**
 - **Question 4, what the flat view shows:** recommend: cut as now, draw the outlines of the structure below the cut in a thin line (dashed where a slab covers it), and show the topmost framing storey uncut, from above.
 - **Question 5, which measures:** recommend: add levels (name and height on each elevation line, slab top heights on plans), and no element sizes beyond the type marks.
 
@@ -681,6 +681,52 @@ Probes and logs (node, no page): `~/.cache/rvt_bridge/runs/modeller_2d/step_floo
 - **P3.3 tag words:** N = the words the IFC does not say. Explained when the word equals a saved parameter's value of an element near the tag, or of its type.
 - **P3.4 level figures and names:** against the stated storey elevations and the surfaces they sit on.
 - **P3.5 notes:** N = the note texts. Repeats the model when its words hold a type name, a mark or a storey name of an element near it; else free text. Counted, never quoted.
+
+- **G16 (added while building):** an ordinary plan dashes only what hangs within 2.0 m under its floor (the depth the author looks under his first level); the topmost plan dashes what lies under its floor however deep, as his roof sheet does. Without it a building of many storeys has the whole floor below dashed through every slab.
+- **RS13, RS8:** nothing of the drawing may lie under the veil (the second page run showed the grid greyed by it: the group order of the two layers).
+
+**RESULT, PART 2 (2026-12-23 night): the four new kinds of thing are drawn as the author draws them, and the frame is kept, measured in the REAL page.**
+| item (Structure model) | N, the author's | before (part 1) | after (the page) |
+|---|---|---|---|
+| RS9 seen below the cut, solid, in place | 11,533 m | 0 m | **11,317 m (98.1 %)** |
+| RS10 hidden under a floor, dashed, in place | 1,635 m | 143 m (cut lines that happen to lie there) | **1,554 m (95.1 %)**, 324 of them where his own solid line lies on his dash and ours is solid |
+| RS11 level figures and storey levels | 74 | 0 | **71** (62 of 65 figures; 9 of 9 levels on elevations) |
+| RS12 the topmost plan | 3,075 m | 46 m | **2,939 m (95.6 %)** |
+| RS13 the frame | 581 bubbles and figures, 7 plans | not fitted | **581 of 581** in the clear; every plan fills 97 % of the free side that binds, 0.0 % off the middle |
+- The eight items of part 1 still pass, unchanged as items: RS1 217 of 217, RS2 217 of 217, RS3 172 of 173, RS5 453 of 453, **RS6 350 of 361** (its N grew by 38: part 3 found that 38 "words the IFC cannot say" are the type names of bracing members; they are marked now; on the old N it stood at 312 of 323), RS7 8 of 8, RS8 all. **RS4 fell from 4,716 to 4,635 of 4,823 m (96 %)**: G14 takes the ground floor's beams off the foundation plan, and the author does cut about 80 m of them there; he leaves the other 75 % out. RS5 has fewer fills for the same reason (the cable net's and those beams' cut faces are gone).
+- Verdict: `§W_RS_VERDICT PASS engine=page sheets=8 matched=8 judged=13 fail=0`. Breaks, each exit 1: `noframe` in the page (560 of 581, all 7 plans off); `nooutline` RS9, RS10, RS11, RS12; `solid` RS10 (and RS12); `level` RS11; `nogrid` RS1 to RS3; `mirror` RS5 (these five in node).
+- W-MODEL-VIEWS in the page: PASS on this database (12 judged; V9 5 of 5, the 2 raised plans not judged, no door) and on Duplex (13 judged). V4 now also expects the roof's cut, counted there by SQL.
+- **Changed after seeing our numbers, with the figure before the change:** (1) RS10 counts a dash that lies within 5 cm of his own solid line as met by our solid line: 1,183 of 1,682 m before. (2) A line of his counts as "held by the model" only when an element of the kind his layer names (or a proxy) has the edge: RS9 11,848 of 12,089 and RS10 1,563 of 1,682 before. (3) Two of his sheets that disagree about one level: 497 m left RS9 (the cable net, on the reinforcement sheet only); with them RS9 stood at 11,842 of 12,030 while we drew the net on that plan. (4) The drawing rules G10 to G13 below were read off the misses: before them RS9 90.5 %, RS10 60.7 %, RS11 64 of 74, RS12 82.4 %. (5) G6 goes 1.2 m further down than first written. (6) The height field went from 5 to 2.5 cm (RS10 94.9 to 95.5 %).
+- **Rules read off the misses, each checked on his sheets:** G10 a stair, and an object with no cut face, that the plan crosses is drawn whole · G11 bracing is never dashed · G12 the flush joint of two slabs, or of a beam or wall flush with a slab, is no edge; a fold is · G13 a raft or footing under the footing that stands on it is dashed, also on the ground.
+
+**What an IFC does not hold (counted, not invented):** 19 of his 93 level figures (12 steel tops, 5 others, 2 excavation levels) · 457 m of the roof sheet's lines on no model edge · which of two sheets of a level shows the cable net · his view depths.
+**Reported, no bar: 2,976 of the 17,053 m of outline we draw on those sheets lie on no line of his (17.5 %)**: mostly thin bars he leaves out and edges he drops where two lines nearly meet.
+**Left:** at the opening zoom 33 of our level figures near his are shown and 6 of 9 level names on an elevation (levels 0.1 to 0.8 m apart cannot all be written side by side; he staggers them) · grid bubbles on an elevation still stand on the ground line, not at the top · RS10 and RS12 stand close to their bar.
+
+**Cost** (CLAUDE.md "PERF BUDGET"): 1,400 to 60,200 vertices per plan (up to 0.7 MB), dropped when the view is left. Work 3 to 8 s a plan in software rendering, in slices of 40 ms (one slice up to 0.46 s on a large body). On the local Hospital file, in node, a storey of 3,300 to 8,600 elements takes 6 to 11 s and about 0.4 GB for the time of the work. No Hospital page run was made for part 2.
+
+**Hospital, part 1's code, the coordinating session's page run** (W-MODEL-VIEWS on the building as served, log `verify/mv_hospital_live.log`): 8 of 21 storeys take the room routine's floor, 214 rooms; after it answers ONE plan has a raised cut ('Unknown', 166.48 → 177.56), and V9 judges it by its doors: 6 of 7 cut, under the 90 % bar: FAIL 1 of 13, by name, as before (20 of 21 plans pass); after a reload the stale test fires (214 stamped, 142 present) and all 21 plans cut where they did. **V9 as that session changed it (commit `e4739d66b`):** a plan with a raised cut is judged by its storey's doors, since the raise makes the 10 % share true by itself.
+
+**NEXT (replaces the list above): 1 M2D-TURN · 2 M2D-FLOOR-REDRAW and the 'Unknown' plan · 3 a Hospital page run of part 2 (time and heap of the outlines) · 4 the file's own view list in the page · 5 M2D-CARDS.** Owner questions 4 and 5 are closed by "Follow parity rule".
+
+**RESULT, PART 3 (measured in node, nothing built; logs `p3_dims.log`, `p3_refs.log`, `p3_tags.log`): the author's 2D is mostly NOT free drawing.** "Chance" is the same test with the annotation (or the view) moved aside.
+| annotation on the 8 plan sheets | N | points at the model | at what | by chance | free 2D or not explained |
+|---|---|---|---|---|---|
+| dimensions, axis to axis | 174 | 174 | two grid axes | | 0 |
+| dimensions, the rest | 364 | **341 (94 %)** | an axis to an element's edge 200, one element's own size, opening or step 120, element to element 15, an axis to an element's centre 6 | 5 | 23 (17 with both ends on model things but not at that distance, 6 with one end on none) |
+| section marks | 38 | **37 name a view of the file; 32 are model sections and all 32 lie on that view's plane** | another view | 0 | 5 name drafting views (no place in the model), 1 carries no number |
+| callouts | 20 | **20 name a view; 19 lie on that view's crop** | another view | | 1 names a drafting view |
+| type tags the IFC says | 361 | 361 | the element's type name | | |
+| the other tag words | 85 | 29 equal a saved parameter of an element within 3 m (type mark, mark, comments, a shared parameter) | a parameter | up to 13 of the 123 words first counted | 28 are the type marks of foundations: the value is in the file, our reader does not tie it to its footing; 28 not explained (27 share a piece of a value, as many as chance gives) |
+| level figures | 93 | **74** | the surface under the spot | | 19 |
+| level names on elevations | 9 | 9 | a storey | | |
+| notes | 335 | at most 98, and chance alone gives 60 | a type name or a parameter near | 60 | **237 or more are free text** |
+- **The numbers of part 1 corrected:** the "155 view references" were symbols of every kind: 38 section heads, 35 section tails, 20 callouts, 59 symbols of columns, beams and bracing, 3 drafting symbols. The "123 words" are 85 once the bracing's type names are taken out. "365 dimensions" are 364.
+- **He prints rounded to 5 mm:** 532 of 538 printed figures are multiples of 5 mm, all within 2.5 mm of what they measure (4022 is printed 4020). RS3 compares with what the dimension MEASURES; our figures print the millimetre. The rounding is a setting of his project, not in the IFC; it is not copied, and it is said here.
+- **The frame of the file's view rows is PROVEN in position:** 32 of 32 model sections lie on their mark's line within 0.01 mm and 0.1°, and the view's origin is the middle of the mark: no shift, constant or other. The YELLOW of a section row's origin (since the second block) can be lifted for this model; the test needs sheets, so for a file without them it stays an inference.
+- **So the story:** a dimension is two references and a computed figure; a tag is an element and one of its parameters; a section mark is another view seen from here; a level is a datum. The export to a sheet keeps the picture and drops the reference, and the IFC carries neither; the model still explains them. Free by nature: notes, drafting views, detail lines.
+- **What a row of annotation would hold, so that our canvas draws it live (a note, NOT a spec; nothing built):** (1) `id`, `view_id` (a row of `model_views`), `kind` (dimension, tag, view mark, level, note) · (2) what it points at: one to n references, each {element guid or axis tag or view_id; which part: edge, centre, opening side, top surface; a hint of direction and offset to find that part again} · (3) for a tag, the parameter's name and whether it is the element's or its type's · (4) where the label sits, relative to what it points at, so it follows · (5) for a note, the text, and nothing it points at · (6) `source` (computed, rvt, user), `confidence`, the source file's hash · (7) no stored figure: the value is computed when drawn; the author's printed figure may be kept beside it as a check, and a difference is a finding · (8) a reference that no longer resolves is shown as broken, never as the old number.
+- **Limit:** the reader decodes no annotation from the `.rvt`, so these rows would come from the sheets (as measured here) or from an upstream decoder, not from the `.rvt` today.
 
 ## ▶ START HERE — "resume modeller" (the ONE entry point; consolidated 2026-12-12 evening)
 
