@@ -392,7 +392,7 @@ His answer, verbatim: *"Agree and also can be chosen on the outlined detail line
 - **Also measured:** the witnesses on Hospital take 25 minutes each in software rendering; the rasteriser is the cost (its process at 1,000 % CPU, the page's script at 7 %), not the view code. No timing of a plan or an elevation on a real GPU was taken (GPU runs need the owner's word).
 - **Recommended order for a film (NOT decided; it reorders the agreed NEXT list, so it is the owner's call):** 1 Hospital's stated storeys through the 4D gates, with the two left-over plans settled there (a name the files state at two levels; a plan for 'Unknown') · 2 M2D-TURN (the motion is the film's subject and needs no `.rvt`) · 3 M2D-GRID-2 (the author's bubbles on Jebel) · 4 a views call so Jebel's own list reaches the page (directions trusted, positions YELLOW) and the Modeller's "Views" group · M2D-CARDS after the film (nothing in a film depends on it).
 
-### ▶ SESSION 2026-12-23 (third), CLOSE — the owner's three directions after the film answer; READ THIS BLOCK FIRST on "resume modeller 2D"
+### ▶ SESSION 2026-12-23 (third), CLOSE — the owner's three directions after the film answer (read it, then the FOURTH session block below, which corrects its Hospital numbers)
 **The owner's words (verbatim, in order):**
 - *"1. Isn't Hospital levels and rooms able to be injected by Find panel routine? 2. As long as film luxuriously shows clear 2D layout plans of both models"*
 - *"agents have to be Sonnet from now on whenever needed"* (it replaces this lane's Fable-only note of the morning; every agent is `model: sonnet`)
@@ -432,6 +432,52 @@ A a fact with several producers has no pointer between them ("a storey's floor l
 
 **⛔ Standing limits:** the Modeller is not an authoring tool (§STRATEGY-ASSEMBLE-HANDOFF); professional sheet output is the 2D lane's business, not this block's; one bounded task per session; a `.rvt` over 500 MB is read only in a capped scope
 (`systemd-run --user --scope -p MemoryMax=14G -p MemorySwapMax=0`, bim-ootb `prompts/RVT_LANE.md`); the team's view names and sheet names never enter the repo.
+
+### ▶ SESSION 2026-12-23 (fourth) — M2D-FLOOR-FROM-ROOMS (SPEC written before code; the result is below it). READ THIS BLOCK FIRST on "resume modeller 2D"
+**Which Hospital. The third session measured a file no live user opens** (the standing pre-flight of `prompts/Viewer/ROOM_INJECTOR_NEEDLE.md` §META-GEO-SPLIT, missed).
+A live user gets `Hospital_meta.db` + `Hospital_geo.db` and the SERVED patch `patches/Hospital_meta.db.sql`; the third session's table came from `Hospital_extracted.db`, unpatched.
+Everything below is re-measured on the served bytes (fetched 2026-12-23: meta 23,339,008 bytes unpacked, md5 `31340596a770`; patch 2,594,859 bytes, md5 `27116deb11cc`, the upload recorded in bim-ootb `buildings/patches/README.md`).
+Probes and logs (node, no page): `~/.cache/rvt_bridge/runs/modeller_2d/step_floor_rooms/` (`live_hospital.js`, `cut_doors.js`, their `.log`).
+- **What the live page holds before anyone asks for rooms.** The served meta has no `spatial_structure` at all; the patch makes it on EVERY load (`DROP TABLE` + `CREATE`, the §S21 block): 56 real storey rows with the file's `elevation` (0 to 34 m, the file's own frame; the model sits at 165.8 m, so the owner says `OUT_OF_FRAME`),
+  7 compiled storey rows at wall MID-height (`STC_Level_1` 168.735 …), 142 compiled rooms, no `room_guid` column, no `rooms_meta`. The owner answers `DECLARED source=center_z` on those 7 rungs (4D bands on them today). The 2D list refuses them, so all 21 storeys are on their lowest element and the same 7 plans are wrong (Level 1 5.3 %, Level 2 0.0 %, Level 4 0.2 %, Level 5 0.0 %, Level 6 0.1 %, Level 7 3.6 %, Unknown 3.2 %).
+- **What the room routine gives on that DB** (its own `§STOREY_DATUM_FLOOR` lines; 931 ms in node; 214 rooms; 8 storey rows):
+  | storey | walls it reads | floor it writes (mean wall base) | the file's stated level | difference | elements beginning below floor + 1.2 m | doors the cut passes through, its floor / the stated level |
+  |---|---|---|---|---|---|---|
+  | Level 1 | 712 | 166.063 | 165.811 | +0.25 | 30.4 % | 114 of 114 / 114 |
+  | Level 2 | 531 | 171.937 | 171.811 | +0.13 | 26.1 % | 56 of 56 / 56 |
+  | Level 3 | 1,387 | 177.337 | 176.811 | +0.53 | 30.2 % | 96 of 96 / 96 |
+  | Level 4 | 1,605 | 182.381 | 181.811 | +0.57 | 23.9 % | 88 of 88 / 88 |
+  | Level 5 | 1,506 | 187.536 | 186.811 | +0.73 | 31.2 % | 70 of 73 / 73 |
+  | Level 6 | 325 | 192.159 | 191.811 | +0.35 | 59.5 % | 5 of 5 / 5 |
+  | Level 7A | 38 | 196.470 | 196.811 | −0.34 | 100 % | 0 of 0 |
+  | Level 7 | 9 | 199.814 | 199.811 | 0.00 | 100 % | 1 of 1 / 1 |
+  So its floors are up to 0.73 m off the stated level (the third session's table said 0.4 m, on the other file), and the plan cut still passes through **430 of 433 doors** (the stated levels: 433). Good enough for a plan; the three doors of Level 5 are the cost of the MEAN (curtain-wall members that start high pull it up).
+  The finding for the owner of `§STOREY_DATUM_FLOOR` stands (a median would sit closer); nothing here changes that number.
+- **FOUND: on the live Hospital the routine's result lasts ONE visit.** The routine saves the patched DB with its rows and its stamp (`rooms_meta`: version, 214 rooms). On the next load the patch runs again (`viewer/streaming.js`, the split path: *"Raw bytes stay in IDB"* is no longer true once the needle has saved),
+  drops `spatial_structure` and puts back its 142 rooms and 7 mid-height storeys; the stamp is a separate table and still says "v3, 214", so `A.ensureRooms` answers `present` and the walker never runs again. Shown by reading `_ensureRoomsCore` (`viewer/nf_tree_lens.js`) and by applying the served patch over the saved DB (`sqlite3`): 142 rooms, 7 storeys at mid-height, stamp 214.
+  Not yet seen in a page (witness below). It is older than this lane (the §S21 block, 2026-08-17) and touches every caller of the routine (Find, Fly tour, cinema), not only 2D.
+
+**SPEC M2D-FLOOR-FROM-ROOMS. Implementing MODELLER_MASTER §MODELLER-2D, M2D-FLOOR-FROM-ROOMS. Witnesses: W-FLOOR-FROM-ROOMS (new, node), W-MODEL-VIEWS V10 / V11.**
+- **S1 the row says what its number is.** `RoomWalker.writeRooms` writes its storey rows with `predefined_type = 'WALL_BASE_MEAN'` (NULL until now). `ROOM_WALKER_V` becomes v4, so a building walked before today is walked once more and its rows get the mark (the needle's own version check; one walk per building per browser).
+  `scripts/compile_rooms.py` (bim-compiler) is NOT changed: it is already two steps behind the JS (it says v2 and still writes the mean wall CENTRE, line 1255), so a patch it generates carries unmarked rows, which is the truth about them.
+- **S2 the 2D storey list: stated, then compiled, then lowest.** `SectionCut.detectStoreys`: as today when the owner's choice is a stated source. When the owner's choice is `center_z`, a storey takes a compiled row's value only when that row carries the mark (`floorSource: 'compiled'`); an unmarked row is refused as today.
+  Log: `§SC_STOREYS count=N stated=S compiled=C lowest=L datum=…`. The owner function is not touched and 4D reads the same rows and numbers as before.
+- **S3 the 2D panel asks the Find panel's routine.** After the panel is drawn, when EVERY storey is on its lowest element: `A.loadNavigate()` then `A.ensureRooms({})` (the one shared core; no second room path). When compiled floors arrive the computed rows are rewritten and the panel relisted. `§M2D_FLOORS ask=<yes|no:reason> status=<…> source=<…> compiled=C of N ms=T relisted=<Y|N>`.
+  A model that states its storeys is not asked (Duplex live, the public `.rvt` model, the Structure model, HHS, LTU: unchanged).
+- **S4 the stamp must describe the rows that are there** (the fault found above; in the needle's file, because S3 is false on every visit but the first without it). In `_ensureRoomsCore`, where a compiled set is trusted: when the stamped `room_count` differs from the rooms present (the same count expression the stamp uses), the set is stale and the existing fall-through runs (patch, then the walker when the patch carries no compiled rooms). `§NEEDLE_COUNT_STALE stamped=A present=B`.
+  Equal counts: nothing changes. A patch that carries its own rooms with `room_guid` (HHS, Terminal, Duplex) wins as before; after one more pass its stamp says its own count. Cost on Hospital: one walk (about 1 s) and one save per page load that asks for rooms, which is what the first visit already pays.
+  Known limit, stated: a patch that happens to restore the same NUMBER of rooms is not seen; the 2D log then says `compiled=0` and W-MODEL-VIEWS V9 fails that model by name.
+- **Not in this step:** the plan of 'Unknown' (10,192 elements the file put on no storey; still cut at their lowest element + 1.2 m); room names or outlines on a plan (NEXT step 2 counts first); the patch itself (a regenerated §S21 block without the 149 old rows would remove the cause; that is an upload through the gate, the owner's go); the 4D lane's `storey_elevation` block for Hospital.
+- **Witnesses.**
+  **W-FLOOR-FROM-ROOMS** (`viewer/tests/witness_floor_from_rooms.js`, node, the shipped `section_cut.js` + `schedule_author.js` + `lib/room_walker.js` on a DB file; `FR_DB`, `FR_PATCH` optional). Issue: does the 2D storey list take the room routine's floors, only when the rows say they are floors, and are those floors where a plan must cut?
+  F1 before the routine, a DB whose only ladder in frame is unmarked compiled rows gives `compiled=0` (the refusal) · F2 after `RoomWalker.walk(write)`: every storey row it wrote carries the mark, and every such storey is `compiled` at that row's value · F3 a storey the routine did not walk stays `lowest` ·
+  F4 for every compiled storey the cut (floor + 1.2 m) passes through at least 90 % of that storey's doors (base < cut < top, SQL here; the tolerance with its measurement: 430 of 433 on Hospital with the routine's floors, and a mid-height floor cuts above every door) and at least 10 % of its elements begin below it (V9's measure) ·
+  F5 the owner's choice (`mode`, `source`, rung values) is the same before and after the mark (4D reads what it read) · F6 with `FR_PATCH`: the patch applied again over the walked DB, then the needle's stale test (the shipped function, not a copy) says STALE when the counts differ.
+  INCONCLUSIVE: no DB; a model that states its storeys in frame (nothing to compile: says so); no door on any compiled storey (F4 not judged). Break `FR_BREAK=midheight` (the routine's rows carry the mark but hold wall mid-height) must fail F4; `FR_BREAK=nomark` must fail F2.
+  **W-MODEL-VIEWS** gains: `MV_SERVE=<dir>` + `MV_URL=<db url>` (the building under its REAL name with its patch and its split files, so the witnessed page is the live page: blind spot D for this witness) ·
+  V10 when the first storey list is all `lowest` and the routine writes floors: `§M2D_FLOORS` shows the ask, and every plan row of a compiled storey cuts at that storey's marked row + 1.2 m (the row read HERE from the page's exported DB) ·
+  V11 after a RELOAD of the same page (same browser storage): the same plans cut at the same floors (S4), and the log says whether the stale test fired. V9 stays the judge that does not trust the page.
+  Expected: Duplex as a bare DB (no patch) V10 PASS by the walker, V11 NO-OP said so (nothing replaced the rows); the public `.rvt` model and the Structure model `ask=no` (stated), unchanged; **Hospital served as live: the 8 walked levels cut inside their storeys on the first visit AND after a reload; 'Unknown' still fails V9 by name.**
 
 ## ▶ START HERE — "resume modeller" (the ONE entry point; consolidated 2026-12-12 evening)
 
