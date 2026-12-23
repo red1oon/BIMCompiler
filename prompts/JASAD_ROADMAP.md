@@ -66,6 +66,11 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | T3 | A witnessed building is served under its real name, so its patch reaches it (witness kit) | 2 Trust | READY | tell the witness lane once |
 | T4 | A `W-` name in a header resolves to a witness file; a test that cannot start is listed | 2 Trust | READY, small | nothing |
 | U | THINKING AHEAD: the map of an rvt / IFC twin (READ · HELD · IFC HOME · WRITE-BACK as rows; the SQL editor's twin summary; rvt-only names in the editor) | 1 Read | ADVICE, not READY | the rvt lane's overlay rows on main; its inventory kept as rows |
+| V0 | THE AD ANSWERS, measured first: the app's AD against the seed file · list literals by the statement's own aliases · the cost of one ask | 1 Read | ✅ measured 2026-12-23 (STATUS — V); V0c (columns named outside SQL) rides V2 | nothing |
+| V1 | `q` joins the AD to the dictionary, ASKED NEVER COPIED: `code-facts ad`, `@column`, `@columns`, `@list`, `@windows-of`, `@code-of-window`, `@unported`; one reader (`stackFor`) | 1 Read | READY after V0, small | ask the parity lane about its coverage matrix |
+| V2 | The AD in the editor: hover on a column (the AD's row + the code that runs on it), list values offered, F12 to a reference's table | 1 Read / 3 Write | READY after V1 and both parked branches | V1; R2 and R7 / R8 on main |
+| V3 | Two Information rules: a list value the AD does not hold · a mandatory column an INSERT leaves out | 2 Trust | WAITS: V0b found 0 wrong of 104 in SQL text; build only if V0c's population shows one | V0c, V2 |
+| V4 | Functional insight: `context` says which windows a file serves · `about` finds by a screen's word · the touch panel asks the AD (the generated copy deleted) | 1 Read | READY after V1 | T0 for the `about` rows |
 | S | Six lines for the JASAD rule (how an AI-assisted session writes here) | 3 Write | ✅ in R1's PR (owner 2026-12-23: "Agree with it mostly") | nothing |
 | ⛔ G3 | The add-on as a released install file | 5 Community | ✅ #4249 (WAITING for the next release to carry the file) | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
 | ⛔ G4 | One loader for the viewer / modeller in place of the bookmarks | 4 One door | OWNER | changes shipped plugin files; "Do it now, or after the windows (D1) are in use?" |
@@ -2623,6 +2628,151 @@ to). For the frame lens: Apps Hungarian (Simonyi; told again in Spolsky's "Makin
 KIND of a number, window or layout coordinate), units-of-measure types (F#), named frames in robotics (ROS tf). **What ours would
 add:** membership is DERIVED from the data a function touches, judged by the database itself; the others are marked by hand, or
 follow one variable, or follow the person's clicks.
+
+---
+
+## V — THE AD ANSWERS: the business dictionary asked live, beside the code dictionary   (owner 2026-12-23; V0 measured, V1 to V4 specs, nothing built)
+
+**Owner, 2026-12-23 (twenty-sixth session):** *"i wonder if we can make things more dynamic ie using the AD metadata to be more useful in
+giving code assist and functional insight. I know it is used somewhat, but u would know the power of having dynamic reference"*.
+**The session's reading (not his words):** "dynamic reference" = the tools ASK the Application Dictionary at the moment of the question,
+as an iDempiere window does, instead of reading a copy generated earlier; and the AD's own Reference, List, Validation, Callout and
+Process rows are the content of the assist.
+
+**Measured, 2026-12-23** (bim-ootb main `b43ff0492`, `erp/ad_seed.db`, the shared dictionary of that head; python `sqlite3`, read-only).
+| What | Count |
+|---|---|
+| the AD | 1,004 tables · 26,161 columns · 604 references · 1,500 list values · 243 table references · 332 validation rules · 375 windows · 1,135 tabs · 20,988 fields · 476 processes · 1,208 process parameters |
+| what a column row states | Help 18,639 · a list or a table reference 4,726 · a validation rule 2,359 · a default 5,580 · mandatory 12,403 · a callout 277 · read-only logic 282 · a process 221 |
+| the code on those tables | 3,086 statements (R 2,365 · W 632 · DDL 89) in 235 files, on 287 of the 1,004 tables (`CF_TableAccess` joined to `AD_Table` by name) |
+| a literal compared with a List column | 104 places judged, **0 not in the AD's list**, 5 not judged (a run-time or an empty value): V0b, by the statement's own aliases. A first regex on the statement's first table said 252 and 6 doubtful: the instrument's fault (`ImportGLJournal.js:188` `'AC'` is right for the JOINED table) |
+
+**What reads the AD today, and where it stops.**
+1. `scripts/gen_code_dict.js:377` opens the seed for its CREATE statements only: `CF_Table.Columns` holds the physical names. None of
+   the 26,161 column rows (name, help, reference, list, rule, callout) reaches `complete`, `advise`, `q`, the editor's hover.
+2. `scripts/gen_erp_model.js` → `devtools/code-facts/erp_model.gen.json`: a generated COPY of table → window names (373 windows, 710
+   tables) for the touch panel. A copy: a module staged after it was written is not in it.
+3. `devtools/hover/erp_hover.js` `stackFor(table, column, ctx)`: PURE, reads `AD_Column` + `AD_Reference` + `AD_Val_Rule` live and
+   joins them to the registries' index (`devtools/hover/erp_index.json`: 324 registered sites, 188 legacy citations): every layer
+   that fires on a field, in order, with file:line and the Java file. **This is the functional insight, already built, and it is
+   reachable only by hovering a field on the RUNNING ERP page.** The editor never calls it.
+4. `code-facts q --db erp/ad_seed.db 'new Query("AD_Column", …)'` works today, but the AD and the dictionary are two separate asks:
+   no join, no saved question.
+
+### Decided (session, under the owner's standing line; do not re-open)
+- **ASKED, NEVER COPIED.** No AD row is copied into a `CF_` table or a generated JSON. The AD file is opened read-only when the
+  question is asked and joined to the dictionary there. A table, column, list value, window or process staged through Ninja answers
+  at the next ask with zero tool code and no rebuild: the AD-LAYER LAW applied to the tooling (NEVER PER-WINDOW → never per-table
+  tooling). This is what "dynamic" means here.
+- **Which AD.** `--ad <file>` / `$CODE_FACTS_AD` / the add-on setting `codeFacts.adDatabase`; with none, `<root>/erp/ad_seed.db` as
+  the app loads it (V0a says whether the patch file must be applied to a cached copy keyed on both files' content). A saved tenant
+  file is a valid AD: that is how a staged module is asked about.
+- **ONE reader.** `stackFor` is the one function that answers "what is this column, and what runs on it". The verb, the saved
+  questions and the editor call it with `ctx.q` over the AD file; what it lacks (Name, Help, the list's values, the reference's
+  target table, the windows that show the column) is added THERE, so the in-page hover gains it too. No second SELECT on `AD_Column`
+  anywhere under `devtools/`.
+- **Never a guess.** A column the AD does not hold says "not in the AD (a BIM or a tool table)"; a column the statement does not
+  tie to ONE table says "which table? <a>, <b>" and offers nothing.
+- **Quiet.** Everything here is a hover, a completion, or an Information line. Nothing is a Warning: CI applies none of it.
+- **Minimalism.** Dev-side only; nothing a page loads changes, except `erp_hover.js`, which no shipped page loads.
+
+### V0 — MEASURE FIRST (the lead; no code shipped; the numbers go into this section)
+a. **The AD the app runs against the seed file.** `erp/patches/ad_seed.db.sql` (12,261 lines, 350 naming an AD table) is applied at
+   load; `erp/ninja_stage.js` and `common/door/erp_cli.js` write AD rows at run time. Count the rows of `AD_Table / Column / Tab /
+   Field / Ref_List / Val_Rule / Process` that differ between the seed and the seed with its patch applied. 0 → read the seed as it
+   is. More → the default AD is a cached patched copy, keyed on the content of both files.
+b. **The list-literal count by the statement's own aliases**, not a regex on the first table: for each `alias.col <op> 'literal'`
+   and each unqualified `col` that ONE table of the statement holds, is the literal in `AD_Ref_List`? Report judged / not judged /
+   not in the list, each not-in-the-list read by hand.
+c. **Where a column is named outside SQL.** String literals in `erp/` that are a column of a table the same call names (the model
+   layer's get / set shapes): count the shapes and the places. It bounds what V2 can light outside SQL strings.
+d. **The cost of one ask** (open the AD, one `stackFor`): milliseconds, cold and warm. Over 200 ms warm → the editor keeps the file
+   open for the session.
+
+### V1 — `q` joins the two dictionaries: the AD beside `CF_`   (READY after V0; small; ONE bim-ootb PR; by the lead)
+**Build.** `devtools/code-facts/ad_ref.js` `open({ root, ad })` → `{ q, file, why }` (the one place that finds and opens the AD) and
+`column({ table, column, ctx })` → `stackFor`'s rows as a table `Step | Kind | Name | Owner | At | Legacy | Note`. `code-facts q`
+attaches the AD so a `Query` on an `AD_` table and on a `CF_` table can meet in one question; `code-facts ad <table>[.<column>]` is
+the short verb. Saved questions (rows, in `devtools/code-facts/queries.json`; each is a join, no JS per question):
+| Question | Rows |
+|---|---|
+| `@column <table> <column>` | the AD's row in plain words (Name · Reference · Mandatory · Default · Help), then every layer that fires on it with file:line and the Java file (`stackFor`) |
+| `@columns <table>` | each column: Name · Reference (a List: its values; a Table: its target) · Mandatory · Callout · Rule, AND `Reads` / `Writes` = the statements of `CF_TableAccess` on that table |
+| `@list <table> <column>` | Value · Name of the list, and the places in the code that compare or set each value (V0b's rows) |
+| `@windows-of <table>` | Menu path › Window › Tab (level, read-only) that show the table: where a user meets it |
+| `@code-of-window <window>` | Tab · Table · the functions that read / write it · its callouts and processes · the witnesses that prove those files: from the menu to the code |
+| `@window-of <file>` | the reverse: the windows a file serves, through the tables it touches |
+| `@unported [kind]` | a callout, process or validator the AD names with no registered JS: X of N per kind, N from the AD (the AD-layer law's invariant × denominator). **First ask the parity lane whether `erp/ad_process.js`'s coverage matrix already answers it: reuse, never a second count.** |
+**Witness** `devtools/code-facts/tests/witness_ad_ref.js`, `§AD_REF_W ad= fields= same_as_page_hover= same_as_hand_sql= staged_seen=
+copied_rows= no_ad_said= planted= red= verdict=`:
+- *one reader:* for every field W-ERP-HOVER judges, the verb's rows equal `stackFor` called as that witness calls it;
+- *independent side:* 30 columns' Name / Reference / list values equal hand SQL written apart;
+- **dynamic, the point of the letter:** into a scratch COPY of the AD, plain INSERTs add a table, two columns and a three-value list
+  (the rows a staged module leaves); with nothing rebuilt, `@columns`, `@list` and `@windows-of` answer for it. **Red:** a reader
+  that answers from `erp_model.gen.json` does not see it;
+- `copied_rows=0`: no `CF_` table and no file under `devtools/` holds an AD row after the run (a count, not a promise);
+- no AD file → every question says so and the verdict is INCONCLUSIVE.
+**Deletion budget:** none yet (V4 deletes the generated copy). **Guide:** JASAD Developer Guide §4, "Ask the business dictionary";
+Technical Guide: `--ad`, the one reader, what is not in the AD.
+
+### V2 — The AD in the editor: hover, completion, F12   (READY after V1 AND after both parked branches are on main: it edits `complete.js` and the add-on)
+**Build.** In `complete.js` and the add-on's hover provider, each only where the PARSER places the cursor (I1's rule):
+| Where | Offered or shown | From |
+|---|---|---|
+| a column name in a SQL string, its table tied by the statement | hover = `@column`'s rows; the completion's Detail = AD Name · reference | `stackFor` |
+| after `<List column> = '` in a SQL string | the list's values, `Value — Name` | `AD_Ref_List` |
+| a column whose reference is a Table / Table Direct / Search | F12 goes to the target table's rows (`@columns <target>`) | `AD_Ref_Table`, the `_ID` rule as `stackFor` reads it |
+| a table name (G7's hover, already there) | gains one line: the windows that show it | `@windows-of` |
+| a callout / process / validator layer in the hover | a link to its file:line, and the Java file when `bimDevtools.legacyRoot` is set | `erp_index.json` (R6 makes the citation a row) |
+| V0c's shapes outside SQL, if they are worth it | the same hover | V0c decides |
+**Witness** `§AD_EDITOR_W places= hover_same= values_same= f12_same= offered_untied= addon_same= staged_seen= planted= red= verdict=`: 40 real
+cursor places from `CF_TableAccess` (10 per row above) · an untied column offers nothing (**red:** a version that takes the
+statement's first table offers the wrong list at `ImportGLJournal.js:188`) · the add-on through the stub returns the verb's labels ·
+the staged module's column completes with no rebuild.
+**Guide:** JASAD Developer Guide §3.2; Quick Start, one step: "hover a column: the AD's row and the code that runs on it".
+
+### V3 — What the AD would have refused: two Information rules   (READY after V2; measure the noise before shipping, I2's 3 % rule)
+`advise` rules, both Information, both off for `tests/`: **`unknown-list-value`** (a literal compared with or written to a List
+column and not in `AD_Ref_List`; V0b's judged set; quick fix = the list) · **`mandatory-not-set`** (an INSERT into an AD table that
+names its columns and leaves out a mandatory one with no default in the AD: legacy `PO.save` refuses that row). Each rule ships
+only with its count over the whole tree stated and its rows read by hand first.
+**Witness** `§AD_ADVISE_W rules= judged= not_judged= fired= false_alarms= planted= red= verdict=`; `false_alarms` is counted by hand
+on every fired row at the first run, and that list is the red control's population.
+
+### V4 — Functional insight where the developer already looks   (READY after V1; `about` rows need T0)
+- `code-facts context <file>` ends with **"Serves"**: the windows and processes this file's tables and registrations belong to
+  (`@window-of`), so a file opens with its place in the business.
+- `code-facts about <word>` (T0) searches window, tab, field and process NAMES and the column Help too: a developer who knows the
+  screen's word ("Payment Term") lands on the table, then on the code, without knowing a file name.
+- The touch panel's ERP picture asks the AD through `ad_ref.js`. **Deletion:** `scripts/gen_erp_model.js` and
+  `devtools/code-facts/erp_model.gen.json` go, with their line in the generators' list (W-CODEFACTS-PANEL re-run: the picture's
+  rows identical before and after on the seed, and a staged window appears).
+**Witness** rides W-AD-REF (`context_serves_same= about_finds_by_screen_word= panel_same= generated_copy_gone=`).
+
+### V5 — NOTE, not READY: the same for a building
+A building has no AD, but its own rows play the part: the IFC classes and property-set names it holds (`CF_DataName`, letter L) and
+letter U's twin map. "Asked, never copied" would mean: completion and hover on a property-set name answer from the building file the
+developer names with `--db`. Left until V1 to V4 show what the pattern is worth.
+
+### STATUS — V (the builder appends here)
+- 2026-12-23: the idea measured and specced by the lead (twenty-sixth session). Nothing built.
+- **V0 MEASURED, 2026-12-23** (the lead; python `sqlite3` on a scratch copy; bim-ootb main `b43ff0492`).
+  - **V0a, the app's AD against the seed file.** The patch file applied statement by statement (3,839 statements, 3,836 taken,
+    3 refused: `ALTER … ADD COLUMN` of a column the seed already has): `AD_Ref_List` 1,500 → 1,546 (+46), `AD_Tab` 1,135 → 1,136
+    (+1); `AD_Table / Column / Field / Window / Reference / Ref_Table / Val_Rule / Process / Process_Para / Menu / Element`
+    unchanged in count, and 0 rows changed in place on the columns V reads (reference, list, rule, callout, mandatory, default,
+    display logic, class name, active). **Decided:** the default AD is the seed with its patch file applied, a cached copy keyed on
+    the content of both files (46 list values would otherwise be called unknown). **Not in the default answer, said on its last
+    line:** the rows the 15 boot overlays (`erp/ad_*overlay*.js`) and a Ninja stage write when the app starts; a saved tenant
+    file holds them (`--ad <file>`). How many rows that is was NOT measured (it needs the app booted): V1's first step.
+  - **V0b, list literals:** 5,064 distinct statements read, 104 literals judged against `AD_Ref_List`, **0 not in the list**, 5
+    not judged. Still a regex over `SqlText` (aliases from FROM / JOIN / UPDATE / INTO), not SQLite's own resolution; NOT counted:
+    `IN (…)` lists, and a value handed as a `?` parameter or set on a JS object (most of the code: V0c). **So V3's
+    `unknown-list-value` has nothing to catch in SQL text today: V3 is built only if V0c's population shows a wrong value, or as
+    a guard the owner asks for.** The assist (V2: the values OFFERED while typing) does not depend on that.
+  - **V0d, the cost of one ask:** `code-facts q --db erp/ad_seed.db` one `Query`: 0.31 to 0.33 s, 131 MB (sql.js reads the 27 MB
+    file's bytes). Fine for a verb; the editor opens the AD once per session, as it does the dictionary.
+  - **V0c NOT measured** (columns named outside SQL: a parser job): the first step of V2.
 
 ---
 
