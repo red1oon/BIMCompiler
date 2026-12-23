@@ -1,0 +1,12 @@
+# films are never committed; stills, frames, audio, the editor noise and the raw terminal recording stay local
+out/stills/
+out/drill/stills/
+out/book/
+out/cards/
+out/rec/
+out/work/
+out/**/vsc_stdout.log
+out/**/session.typescript
+out/**/deskrc
+__pycache__/
+out/**/done.vsc

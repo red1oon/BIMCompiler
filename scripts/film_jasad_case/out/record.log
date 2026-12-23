@@ -1,0 +1,111 @@
+§FILM_CUE beat=cover t=0.000 frames=72 typing=0 answer_hold_frames=72 x1
+§FILM_CUE beat=a0 t=3.000 frames=279 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=a0 line=0 t=3.000 tag=real:desk
+§FILM_STAGE beat=a0 line=1 t=11.250 tag=real:desk
+§FILM_CUE beat=a1 t=14.625 frames=368 typing=114 answer_hold_frames=999 x0
+§FILM_STAGE beat=a1 line=0 t=19.375 tag=real:impact_out
+§FILM_STAGE beat=a1 line=1 t=23.458 tag=real:impact_out
+§FILM_STAGE beat=a1 line=2 t=27.333 tag=draw:I-MAP
+§FILM_CUE beat=a1b t=29.958 frames=291 typing=120 answer_hold_frames=999 x0
+§FILM_STAGE beat=a1b line=0 t=34.958 tag=real:map_out
+§FILM_STAGE beat=a1b line=1 t=37.625 tag=draw:I-MAP2
+§FILM_CUE beat=a2 t=42.083 frames=246 typing=40 answer_hold_frames=999 x0
+§FILM_STAGE beat=a2 line=0 t=43.750 tag=real:panel_before
+§FILM_STAGE beat=a2 line=1 t=48.833 tag=draw:I-SAME
+§FILM_CUE beat=b1 t=52.333 frames=478 typing=76 answer_hold_frames=999 x0
+§FILM_STAGE beat=b1 line=0 t=55.500 tag=real:freeze1_out
+§FILM_STAGE beat=b1 line=1 t=57.208 tag=real:freeze1_out
+§FILM_STAGE beat=b1 line=2 t=62.250 tag=draw:I-KEEP
+§FILM_STAGE beat=b1 line=3 t=67.125 tag=draw:I-SWAP
+§FILM_CUE beat=c0 t=72.250 frames=241 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=c0 line=0 t=72.250 tag=real:desk
+§FILM_STAGE beat=c0 line=1 t=77.208 tag=real:desk
+§FILM_CUE beat=c1 t=82.292 frames=257 typing=68 answer_hold_frames=999 x0
+§FILM_STAGE beat=c1 line=0 t=85.125 tag=real:typed1
+§FILM_STAGE beat=c1 line=1 t=90.000 tag=draw:I-POSITION
+§FILM_CUE beat=c2 t=93.000 frames=212 typing=36 answer_hold_frames=999 x0
+§FILM_STAGE beat=c2 line=0 t=94.500 tag=real:problems1
+§FILM_STAGE beat=c2 line=1 t=98.500 tag=real:problems1
+§FILM_CUE beat=c2b t=101.833 frames=213 typing=58 answer_hold_frames=999 x0
+§FILM_STAGE beat=c2b line=0 t=104.250 tag=real:advise_out
+§FILM_STAGE beat=c2b line=1 t=108.750 tag=draw:I-NEAREST
+§FILM_CUE beat=c3 t=110.708 frames=108 typing=30 answer_hold_frames=999 x0
+§FILM_STAGE beat=c3 line=0 t=111.958 tag=real:problems2
+§FILM_CUE beat=d1 t=115.208 frames=481 typing=142 answer_hold_frames=999 x0
+§FILM_STAGE beat=d1 line=0 t=121.125 tag=real:w1_out
+§FILM_STAGE beat=d1 line=1 t=122.333 tag=real:w1_out
+§FILM_STAGE beat=d1 line=2 t=126.625 tag=real:w1_out
+§FILM_STAGE beat=d1 line=3 t=131.833 tag=draw:I-HALF
+§FILM_CUE beat=d2 t=135.250 frames=176 typing=76 answer_hold_frames=999 x0
+§FILM_STAGE beat=d2 line=0 t=138.417 tag=real:freeze2x_out
+§FILM_CUE beat=d2r t=142.583 frames=204 typing=84 answer_hold_frames=999 x0
+§FILM_STAGE beat=d2r line=0 t=146.083 tag=real:freeze2_out
+§FILM_CUE beat=d2b t=151.083 frames=308 typing=158 answer_hold_frames=999 x0
+§FILM_STAGE beat=d2b line=0 t=157.667 tag=draw:I-BEFORE
+§FILM_STAGE beat=d2b line=1 t=160.875 tag=draw:I-AFTER
+§FILM_CUE beat=d2c t=163.917 frames=99 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=d2c line=0 t=163.917 tag=real:line188
+§FILM_CUE beat=d2d t=168.042 frames=249 typing=80 answer_hold_frames=999 x0
+§FILM_STAGE beat=d2d line=0 t=171.375 tag=real:dry188_out
+§FILM_CUE beat=d3a t=178.417 frames=138 typing=60 answer_hold_frames=999 x0
+§FILM_STAGE beat=d3a line=0 t=180.917 tag=real:diff_out
+§FILM_CUE beat=d3b t=184.167 frames=185 typing=142 answer_hold_frames=999 x0
+§FILM_STAGE beat=d3b line=0 t=190.083 tag=real:w2_out
+§FILM_CUE beat=d3s t=191.875 frames=271 typing=176 answer_hold_frames=999 x0
+§FILM_STAGE beat=d3s line=0 t=199.208 tag=real:sqlprint_out
+§FILM_CUE beat=d3c t=203.167 frames=498 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=d3c line=0 t=203.167 tag=draw:P1
+§FILM_STAGE beat=d3c line=1 t=206.250 tag=draw:P2
+§FILM_STAGE beat=d3c line=2 t=208.625 tag=draw:P3
+§FILM_STAGE beat=d3c line=3 t=214.833 tag=draw:P4
+§FILM_STAGE beat=d3c line=4 t=218.250 tag=real:w2_out
+§FILM_CUE beat=d4 t=223.917 frames=323 typing=64 answer_hold_frames=999 x0
+§FILM_STAGE beat=d4 line=0 t=226.583 tag=real:ratchet_out
+§FILM_STAGE beat=d4 line=1 t=232.583 tag=real:ratchet_out
+§FILM_STAGE beat=d4 line=2 t=234.208 tag=draw:I-RATCHET
+§FILM_CUE beat=d5a t=237.375 frames=136 typing=30 answer_hold_frames=999 x0
+§FILM_STAGE beat=d5a line=0 t=238.625 tag=real:pal_dict
+§FILM_CUE beat=d5b t=243.042 frames=159 typing=46 answer_hold_frames=999 x0
+§FILM_STAGE beat=d5b line=0 t=244.958 tag=real:panel_after
+§FILM_STAGE beat=d5b line=1 t=247.125 tag=draw:I-SAME2
+§FILM_CUE beat=e1 t=249.667 frames=370 typing=104 answer_hold_frames=999 x0
+§FILM_STAGE beat=e1 line=0 t=254.000 tag=real:manifest_out
+§FILM_STAGE beat=e1 line=1 t=256.667 tag=draw:I-VERSION
+§FILM_STAGE beat=e1 line=2 t=262.333 tag=real:manifest_out
+§FILM_CUE beat=e1b t=265.083 frames=320 typing=108 answer_hold_frames=999 x0
+§FILM_STAGE beat=e1b line=0 t=269.583 tag=real:bump_ask
+§FILM_STAGE beat=e1b line=1 t=274.167 tag=real:bump_out
+§FILM_CUE beat=e2a t=278.417 frames=81 typing=44 answer_hold_frames=999 x0
+§FILM_STAGE beat=e2a line=0 t=280.250 tag=real:pre_status_out
+§FILM_CUE beat=e2b t=281.792 frames=271 typing=70 answer_hold_frames=999 x0
+§FILM_STAGE beat=e2b line=0 t=284.708 tag=real:status_out
+§FILM_STAGE beat=e2b line=1 t=290.958 tag=real:status_out
+§FILM_CUE beat=answer t=293.083 frames=445 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=answer line=0 t=293.083 tag=card:answer
+§FILM_STAGE beat=answer line=1 t=296.167 tag=card:answer
+§FILM_STAGE beat=answer line=2 t=302.250 tag=card:answer
+§FILM_STAGE beat=answer line=3 t=306.458 tag=card:answer
+§FILM_CUE beat=limits t=311.625 frames=211 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=limits line=0 t=311.625 tag=card:limits
+§FILM_STAGE beat=limits line=1 t=316.125 tag=card:limits
+§FILM_CUE beat=recap1 t=320.417 frames=108 typing=0 answer_hold_frames=108 x1
+§FILM_CUE beat=recap2 t=324.917 frames=108 typing=0 answer_hold_frames=108 x1
+§FILM_CUE beat=f1 t=329.417 frames=225 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=f1 line=0 t=329.417 tag=book:cover
+§FILM_STAGE beat=f1 line=1 t=331.917 tag=book:contents
+§FILM_STAGE beat=f1 line=2 t=334.917 tag=book:contents3
+§FILM_CUE beat=f2 t=338.792 frames=199 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=f2 line=0 t=338.792 tag=book:ex_step
+§FILM_STAGE beat=f2 line=1 t=344.833 tag=book:ex_step
+§FILM_CUE beat=f3 t=347.083 frames=144 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=f3 line=0 t=347.083 tag=draw:BOOK
+§FILM_CUE beat=f4 t=353.083 frames=97 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=f4 line=0 t=353.083 tag=book:pdf
+§FILM_CUE beat=f5 t=357.125 frames=212 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=f5 line=0 t=357.125 tag=card:next
+§FILM_STAGE beat=f5 line=1 t=362.625 tag=card:next
+§FILM_CUE beat=trial t=365.958 frames=85 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=trial line=0 t=365.958 tag=card:trial
+§FILM_CUE beat=close t=369.500 frames=168 typing=0 answer_hold_frames=168 x1
+§FILM_KEYS typed=497 returns=26
+§FILM_DONE dur=376.500 frames=9036 planned=9036

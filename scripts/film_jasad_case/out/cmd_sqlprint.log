@@ -1,0 +1,5 @@
+$ node -e "const s=require('./common/dict_save.js').sqlOf; console.log(s('update','tasks',['name'],['task_id'])); console.log(s('update','tasks',['schedule_start','schedule_finish','schedule_duration'],['task_id']))"
+UPDATE tasks SET name=? WHERE task_id=?
+UPDATE tasks SET schedule_start=?,schedule_finish=?,schedule_duration=? WHERE task_id=?
+§EXIT 0
+§SECONDS 0.2
