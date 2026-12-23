@@ -1,0 +1,6 @@
+$ node scripts/gen_manifest.js --check | grep -E 'MANIFEST_FAIL|MANIFEST_CHECK'
+§MANIFEST_FAIL viewer/schedule_author_ui.js changed but viewer/viewer.html:138 still says ?v=fd0e2d74; run: node scripts/bump.js viewer/schedule_author_ui.js --write
+§MANIFEST_FAIL viewer/schedule_author_ui.js changed but viewer/viewer.html:1030 still says ?v=fd0e2d74; run: node scripts/bump.js viewer/schedule_author_ui.js --write
+§MANIFEST_CHECK apps=3 files=72 identical=72/72 sites=1124 tag=658 asset=0 inline=55 desk=119 hint=119 lazy=173 precache=1019 order_check=PASS deps_declared=330 unreviewed=0 source=viewer,erp,modeller written=0 verdict=FAIL
+§EXIT 0
+§SECONDS 14.8

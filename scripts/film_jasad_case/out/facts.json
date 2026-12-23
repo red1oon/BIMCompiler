@@ -1,0 +1,77 @@
+{
+ "head": "b22f01fd8617de602920d5402aaac4ee643f6b27",
+ "cols": [
+  "task_id",
+  "schedule_id",
+  "name",
+  "start_date",
+  "finish_date",
+  "duration_days",
+  "status"
+ ],
+ "colsSource": "db:Clinic_meta.db",
+ "codeCols": [
+  "task_id",
+  "schedule_id",
+  "wbs_parent",
+  "name",
+  "predefined_type",
+  "is_summary",
+  "schedule_start",
+  "schedule_finish",
+  "schedule_duration",
+  "early_start",
+  "early_finish",
+  "late_start",
+  "late_finish",
+  "free_float",
+  "total_float",
+  "is_critical",
+  "resource",
+  "status"
+ ],
+ "gate": {
+  "direction": "down",
+  "gate": true,
+  "what": "hand-written statements of the Viewer and the Modeller that save plain rows, the"
+ },
+ "fileLines": 536,
+ "history": [
+  200,
+  177,
+  121,
+  95
+ ],
+ "book": {
+  "exercises": 19,
+  "units": [
+   "Read: ask the code what it does",
+   "Trust a change: what must I re-check?",
+   "Change the code and put it back"
+  ],
+  "measured": "c46d63a97",
+  "hasCase": false,
+  "step": {
+   "do": "Run the writers contract.",
+   "type": "cf contract --app viewer",
+   "expect": "A line `UNDECLARED writer: viewer/scratch_writer.js writes c_invoice`, and a FAIL.",
+   "check": {
+    "kind": "contains",
+    "value": [
+     "UNDECLARED writer: viewer/scratch_writer.js writes c_invoice"
+    ]
+   },
+   "mark": "UNDECLARED writer",
+   "note": {
+    "kind": "note",
+    "text": "The same exit code, 1, tells a script it failed. Read the line, not only the code."
+   }
+  }
+ },
+ "clean": "",
+ "guide": {
+  "url": "https://red1oon.github.io/BIMCompiler/JASADCourse/#ex-3-2",
+  "http": 200,
+  "anchor": "Y"
+ }
+}

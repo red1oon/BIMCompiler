@@ -1,0 +1,9 @@
+$ node common/tests/witness_dict_save.js | grep -oE '^  FAIL.*|(sites|moved_proved|same_rows|text_same|hand_writes_left|verdict)=[^ ]*'
+sites=119
+moved_proved=119/119
+same_rows=119/119
+text_same=119/119
+hand_writes_left=0
+verdict=PASS
+§EXIT 0
+§SECONDS 37.3

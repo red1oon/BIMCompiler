@@ -1,0 +1,78 @@
+§CUE beat=a0 line=0 t=3.80-11.21 declared=real:desk on_screen=real:desk|real:desk|real:desk OK
+§CUE beat=a0 line=1 t=11.23-14.57 declared=real:desk on_screen=real:desk|real:desk|real:desk OK
+§CUE beat=a1 line=0 t=19.68-23.46 declared=real:impact_out on_screen=real:impact_out|real:impact_out|real:impact_out OK
+§CUE beat=a1 line=1 t=23.48-27.32 declared=real:impact_out on_screen=real:impact_out|real:impact_out|real:impact_out OK
+§CUE beat=a1 line=2 t=27.34-29.90 declared=draw:I-MAP on_screen=draw:I-MAP|draw:I-MAP|draw:I-MAP OK
+§CUE beat=a1b line=0 t=35.26-37.61 declared=real:map_out on_screen=real:map_out|real:map_out|real:map_out OK
+§CUE beat=a1b line=1 t=37.63-42.02 declared=draw:I-MAP2 on_screen=draw:I-MAP2|draw:I-MAP2|draw:I-MAP2 OK
+§CUE beat=a2 line=0 t=44.05-48.82 declared=real:panel_before on_screen=real:panel_before|real:panel_before|real:panel_before OK
+§CUE beat=a2 line=1 t=48.84-52.29 declared=draw:I-SAME on_screen=draw:I-SAME|draw:I-SAME|draw:I-SAME OK
+§CUE beat=b1 line=0 t=55.80-57.17 declared=real:freeze1_out on_screen=real:freeze1_out|real:freeze1_out|real:freeze1_out OK
+§CUE beat=b1 line=1 t=57.22-62.25 declared=real:freeze1_out on_screen=real:freeze1_out|real:freeze1_out|real:freeze1_out OK
+§CUE beat=b1 line=2 t=62.27-67.11 declared=draw:I-KEEP on_screen=draw:I-KEEP|draw:I-KEEP|draw:I-KEEP OK
+§CUE beat=b1 line=3 t=67.13-72.19 declared=draw:I-SWAP on_screen=draw:I-SWAP|draw:I-SWAP|draw:I-SWAP OK
+§CUE beat=c0 line=0 t=73.05-77.17 declared=real:desk on_screen=real:desk|real:desk|real:desk OK
+§CUE beat=c0 line=1 t=77.19-82.25 declared=real:desk on_screen=real:desk|real:desk|real:desk OK
+§CUE beat=c1 line=0 t=85.43-89.97 declared=real:typed1 on_screen=real:typed1|real:typed1|real:typed1 OK
+§CUE beat=c1 line=1 t=89.99-92.94 declared=draw:I-POSITION on_screen=draw:I-POSITION|draw:I-POSITION|draw:I-POSITION OK
+§CUE beat=c2 line=0 t=94.80-98.47 declared=real:problems1 on_screen=real:problems1|real:problems1|real:problems1 OK
+§CUE beat=c2 line=1 t=98.52-101.80 declared=real:problems1 on_screen=real:problems1|real:problems1|real:problems1 OK
+§CUE beat=c2b line=0 t=104.55-108.74 declared=real:advise_out on_screen=real:advise_out|real:advise_out|real:advise_out OK
+§CUE beat=c2b line=1 t=108.76-110.64 declared=draw:I-NEAREST on_screen=draw:I-NEAREST|draw:I-NEAREST|draw:I-NEAREST OK
+§CUE beat=c3 line=0 t=112.26-115.15 declared=real:problems2 on_screen=real:problems2|real:problems2|real:problems2 OK
+§CUE beat=d1 line=0 t=121.42-122.31 declared=real:w1_out on_screen=real:w1_out|real:w1_out|real:w1_out OK
+§CUE beat=d1 line=1 t=122.33-126.59 declared=real:w1_out on_screen=real:w1_out|real:w1_out|real:w1_out OK
+§CUE beat=d1 line=2 t=126.61-131.80 declared=real:w1_out on_screen=real:w1_out|real:w1_out|real:w1_out OK
+§CUE beat=d1 line=3 t=131.82-135.18 declared=draw:I-HALF on_screen=draw:I-HALF|draw:I-HALF|draw:I-HALF OK
+§CUE beat=d2 line=0 t=138.72-142.55 declared=real:freeze2x_out on_screen=real:freeze2x_out|real:freeze2x_out|real:freeze2x_out OK
+§CUE beat=d2r line=0 t=146.38-151.01 declared=real:freeze2_out on_screen=real:freeze2_out|real:freeze2_out|real:freeze2_out OK
+§CUE beat=d2b line=0 t=157.97-160.85 declared=draw:I-BEFORE on_screen=draw:I-BEFORE|draw:I-BEFORE|draw:I-BEFORE OK
+§CUE beat=d2b line=1 t=160.87-163.86 declared=draw:I-AFTER on_screen=draw:I-AFTER|draw:I-AFTER|draw:I-AFTER OK
+§CUE beat=d2c line=0 t=164.72-168.00 declared=real:line188 on_screen=real:line188|real:line188|real:line188 OK
+§CUE beat=d2d line=0 t=171.68-178.39 declared=real:dry188_out on_screen=real:dry188_out|real:dry188_out|real:dry188_out OK
+§CUE beat=d3a line=0 t=181.22-184.13 declared=real:diff_out on_screen=real:diff_out|real:diff_out|real:diff_out OK
+§CUE beat=d3b line=0 t=190.38-191.81 declared=real:w2_out on_screen=real:w2_out|real:w2_out|real:w2_out OK
+§CUE beat=d3s line=0 t=199.51-203.11 declared=real:sqlprint_out on_screen=real:sqlprint_out|real:sqlprint_out|real:sqlprint_out OK
+§CUE beat=d3c line=0 t=203.97-206.22 declared=draw:P1 on_screen=draw:P1|draw:P1|draw:P1 OK
+§CUE beat=d3c line=1 t=206.24-208.62 declared=draw:P2 on_screen=draw:P2|draw:P2|draw:P2 OK
+§CUE beat=d3c line=2 t=208.64-214.83 declared=draw:P3 on_screen=draw:P3|draw:P3|draw:P3 OK
+§CUE beat=d3c line=3 t=214.85-218.24 declared=draw:P4 on_screen=draw:P4|draw:P4|draw:P4 OK
+§CUE beat=d3c line=4 t=218.26-223.87 declared=real:w2_out on_screen=real:w2_out|real:w2_out|real:w2_out OK
+§CUE beat=d4 line=0 t=226.88-232.56 declared=real:ratchet_out on_screen=real:ratchet_out|real:ratchet_out|real:ratchet_out OK
+§CUE beat=d4 line=1 t=232.58-234.19 declared=real:ratchet_out on_screen=real:ratchet_out|real:ratchet_out|real:ratchet_out OK
+§CUE beat=d4 line=2 t=234.21-237.30 declared=draw:I-RATCHET on_screen=draw:I-RATCHET|draw:I-RATCHET|draw:I-RATCHET OK
+§CUE beat=d5a line=0 t=238.93-242.99 declared=real:pal_dict on_screen=real:pal_dict|real:pal_dict|real:pal_dict OK
+§CUE beat=d5b line=0 t=245.26-247.12 declared=real:panel_after on_screen=real:panel_after|real:panel_after|real:panel_after OK
+§CUE beat=d5b line=1 t=247.14-249.62 declared=draw:I-SAME2 on_screen=draw:I-SAME2|draw:I-SAME2|draw:I-SAME2 OK
+§CUE beat=e1 line=0 t=254.30-256.64 declared=real:manifest_out on_screen=real:manifest_out|real:manifest_out|real:manifest_out OK
+§CUE beat=e1 line=1 t=256.66-262.30 declared=draw:I-VERSION on_screen=draw:I-VERSION|draw:I-VERSION|draw:I-VERSION OK
+§CUE beat=e1 line=2 t=262.32-265.03 declared=real:manifest_out on_screen=real:manifest_out|real:manifest_out|real:manifest_out OK
+§CUE beat=e1b line=0 t=269.88-274.15 declared=real:bump_ask on_screen=real:bump_ask|real:bump_ask|real:bump_ask OK
+§CUE beat=e1b line=1 t=274.17-278.36 declared=real:bump_out on_screen=real:bump_out|real:bump_out|real:bump_out OK
+§CUE beat=e2a line=0 t=280.55-281.75 declared=real:pre_status_out on_screen=real:pre_status_out|real:pre_status_out|real:pre_status_out OK
+§CUE beat=e2b line=0 t=285.01-290.92 declared=real:status_out on_screen=real:status_out|real:status_out|real:status_out OK
+§CUE beat=e2b line=1 t=290.94-293.05 declared=real:status_out on_screen=real:status_out|real:status_out|real:status_out OK
+§CUE beat=answer line=0 t=293.88-296.11 declared=card:answer on_screen=card:answer|card:answer|card:answer OK
+§CUE beat=answer line=1 t=296.16-302.23 declared=card:answer on_screen=card:answer|card:answer|card:answer OK
+§CUE beat=answer line=2 t=302.25-306.43 declared=card:answer on_screen=card:answer|card:answer|card:answer OK
+§CUE beat=answer line=3 t=306.45-311.58 declared=card:answer on_screen=card:answer|card:answer|card:answer OK
+§CUE beat=limits line=0 t=312.43-316.10 declared=card:limits on_screen=card:limits|card:limits|card:limits OK
+§CUE beat=limits line=1 t=316.12-320.37 declared=card:limits on_screen=card:limits|card:limits|card:limits OK
+§CUE beat=f1 line=0 t=330.22-331.86 declared=book:cover on_screen=book:cover|book:cover|book:cover OK
+§CUE beat=f1 line=1 t=331.91-334.91 declared=book:contents on_screen=book:contents|book:contents|book:contents OK
+§CUE beat=f1 line=2 t=334.93-338.74 declared=book:contents3 on_screen=book:contents3|book:contents3|book:contents3 OK
+§CUE beat=f2 line=0 t=339.59-344.82 declared=book:ex_step on_screen=book:ex_step|book:ex_step|book:ex_step OK
+§CUE beat=f2 line=1 t=344.84-347.04 declared=book:ex_step on_screen=book:ex_step|book:ex_step|book:ex_step OK
+§CUE beat=f3 line=0 t=347.88-353.01 declared=draw:BOOK on_screen=draw:BOOK|draw:BOOK|draw:BOOK OK
+§CUE beat=f4 line=0 t=353.88-357.07 declared=book:pdf on_screen=book:pdf|book:pdf|book:pdf OK
+§CUE beat=f5 line=0 t=357.93-362.60 declared=card:next on_screen=card:next|card:next|card:next OK
+§CUE beat=f5 line=1 t=362.62-365.90 declared=card:next on_screen=card:next|card:next|card:next OK
+§CUE beat=trial line=0 t=366.76-368.48 declared=card:trial on_screen=card:trial|card:trial|card:trial OK
+§CUE_RESULT "It failed" spoken over real:w1_out must be real:w1_out OK
+§CUE_RESULT "Now it passes" spoken over real:w2_out must be real:w2_out OK
+§CUE_RESULT "already edited" spoken over real:freeze2x_out must be real:freeze2x_out OK
+§CUE_RESULT "written inside" spoken over real:dry188_out must be real:dry188_out OK
+§CUE_RESULT "Read what changed first" spoken over real:diff_out must be real:diff_out OK
+§CUE_RESULT "rebuild it first" spoken over real:pal_dict must be real:pal_dict OK
+§CUE_RED planted d1 with its pictures swapped: FAILED it (good)
+§CUECHECK lines_and_results=76 bad=0 red=1/1 PASS

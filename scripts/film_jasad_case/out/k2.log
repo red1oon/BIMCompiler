@@ -1,0 +1,24 @@
+§K2 OK   beat=a1 return=18.29 voice_start=19.68 ass_start=19.68 | voice-only track in typing window -180.0 dB vs in voice -16.1 dB (gap 163.9) | mixed in typing: peak -7.6 dBFS rms -35.7 dB
+§K2 OK   beat=a1b return=33.88 voice_start=35.26 ass_start=35.26 | voice-only track in typing window -180.0 dB vs in voice -16.7 dB (gap 163.3) | mixed in typing: peak -7.1 dBFS rms -34.7 dB
+§K2 OK   beat=a2 return=42.50 voice_start=44.05 ass_start=44.05 | voice-only track in typing window -180.0 dB vs in voice -16.7 dB (gap 163.3) | mixed in typing: peak -8.7 dBFS rms -30.4 dB
+§K2 OK   beat=b1 return=54.42 voice_start=55.80 ass_start=55.80 | voice-only track in typing window -180.0 dB vs in voice -16.4 dB (gap 163.6) | mixed in typing: peak -8.5 dBFS rms -35.1 dB
+§K2 OK   beat=c1 return=83.12 voice_start=85.43 ass_start=85.43 | voice-only track in typing window -180.0 dB vs in voice -16.5 dB (gap 163.5) | mixed in typing: peak -8.7 dBFS rms -30.4 dB
+§K2 OK   beat=c2 return=93.00 voice_start=94.80 ass_start=94.80 | voice-only track in typing window -180.0 dB vs in voice -16.7 dB (gap 163.3) | mixed in typing: peak -8.7 dBFS rms -30.4 dB
+§K2 OK   beat=c2b return=103.17 voice_start=104.55 ass_start=104.55 | voice-only track in typing window -180.0 dB vs in voice -16.4 dB (gap 163.6) | mixed in typing: peak -7.1 dBFS rms -34.1 dB
+§K2 OK   beat=c3 return=111.62 voice_start=112.26 ass_start=112.26 | voice-only track in typing window -180.0 dB vs in voice -15.9 dB (gap 164.1) | mixed in typing: peak -8.7 dBFS rms -36.3 dB
+§K2 OK   beat=d1 return=119.21 voice_start=121.42 ass_start=121.42 | voice-only track in typing window -180.0 dB vs in voice -16.5 dB (gap 163.5) | mixed in typing: peak -6.8 dBFS rms -34.2 dB
+§K2 OK   beat=d2 return=137.33 voice_start=138.72 ass_start=138.72 | voice-only track in typing window -180.0 dB vs in voice -15.0 dB (gap 165.0) | mixed in typing: peak -6.9 dBFS rms -34.5 dB
+§K2 OK   beat=d2r return=145.00 voice_start=146.38 ass_start=146.38 | voice-only track in typing window -180.0 dB vs in voice -16.3 dB (gap 163.7) | mixed in typing: peak -8.1 dBFS rms -34.3 dB
+§K2 OK   beat=d2b return=157.00 voice_start=157.97 ass_start=157.97 | voice-only track in typing window -180.0 dB vs in voice -16.5 dB (gap 163.5) | mixed in typing: peak -8.0 dBFS rms -35.0 dB
+§K2 OK   beat=d2d return=170.29 voice_start=171.68 ass_start=171.68 | voice-only track in typing window -180.0 dB vs in voice -16.8 dB (gap 163.2) | mixed in typing: peak -7.4 dBFS rms -35.3 dB
+§K2 OK   beat=d3a return=179.83 voice_start=181.22 ass_start=181.22 | voice-only track in typing window -180.0 dB vs in voice -15.5 dB (gap 164.5) | mixed in typing: peak -7.6 dBFS rms -33.6 dB
+§K2 OK   beat=d3b return=188.17 voice_start=190.38 ass_start=190.38 | voice-only track in typing window -180.0 dB vs in voice -15.3 dB (gap 164.7) | mixed in typing: peak -6.9 dBFS rms -35.3 dB
+§K2 OK   beat=d3s return=198.12 voice_start=199.51 ass_start=199.51 | voice-only track in typing window -180.0 dB vs in voice -15.9 dB (gap 164.1) | mixed in typing: peak -7.3 dBFS rms -35.0 dB
+§K2 OK   beat=d4 return=224.67 voice_start=226.88 ass_start=226.88 | voice-only track in typing window -180.0 dB vs in voice -16.7 dB (gap 163.3) | mixed in typing: peak -6.9 dBFS rms -33.9 dB
+§K2 OK   beat=d5a return=237.79 voice_start=238.93 ass_start=238.93 | voice-only track in typing window -180.0 dB vs in voice -16.0 dB (gap 164.0) | mixed in typing: peak -8.7 dBFS rms -30.4 dB
+§K2 OK   beat=e1 return=252.08 voice_start=254.30 ass_start=254.30 | voice-only track in typing window -180.0 dB vs in voice -16.5 dB (gap 163.5) | mixed in typing: peak -7.8 dBFS rms -35.1 dB
+§K2 OK   beat=e1b return=268.75 voice_start=269.88 ass_start=269.88 | voice-only track in typing window -180.0 dB vs in voice -16.5 dB (gap 163.5) | mixed in typing: peak -8.2 dBFS rms -37.0 dB
+§K2 OK   beat=e2a return=279.17 voice_start=280.55 ass_start=280.55 | voice-only track in typing window -180.0 dB vs in voice -13.9 dB (gap 166.1) | mixed in typing: peak -8.3 dBFS rms -33.4 dB
+§K2 OK   beat=e2b return=283.62 voice_start=285.01 ass_start=285.01 | voice-only track in typing window -180.0 dB vs in voice -16.2 dB (gap 163.8) | mixed in typing: peak -8.6 dBFS rms -35.3 dB
+§K2_LEVEL keys (mixed, typing windows) mean rms -34.1 dB, mean peak -7.8 dBFS; voice mean rms -16.1 dB -> keys are 17.9 dB under the voice rms
+§K2_VERDICT PASS beats=22 bad=0 audible=True

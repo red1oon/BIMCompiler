@@ -1,0 +1,5 @@
+$ git status --short
+ M common/tests/dict_save_sites.json
+ M viewer/schedule_author_ui.js
+§EXIT 0
+§SECONDS 0.2

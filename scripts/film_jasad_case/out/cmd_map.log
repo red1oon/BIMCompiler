@@ -1,0 +1,16 @@
+$ cf impact viewer/schedule_author_ui.js renamePhase --all --limit 400 | grep 'reads that table' | awk '{print $6}' | sort | uniq -c
+      2 viewer/foreign_schedule.js
+      1 viewer/lp_chain.js
+      1 viewer/nf_trees.js
+      1 viewer/panels.js
+      1 viewer/plan_view.js
+      2 viewer/proj_fold.js
+     33 viewer/schedule_author.js
+      4 viewer/schedule_author_ui.js
+      1 viewer/schedule_diff.js
+      5 viewer/schedule_read_4d.js
+      3 viewer/tm_gantt_build.js
+      5 viewer/tm_gantt_edit.js
+      4 viewer/tm_lifecycle_api.js
+§EXIT 0
+§SECONDS 0.4

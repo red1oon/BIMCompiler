@@ -1,0 +1,48 @@
+§F0_SELFTEST flat200 endDelta=+0.0st expected=+0.0st OK
+§F0_SELFTEST rise200-280 endDelta=+2.7st expected=+2.8st OK
+§F0_SELFTEST fall220-160 endDelta=-2.8st expected=-2.9st OK
+§NARR_FIT a0 cue=3.80 room=10.53 dur=10.42 -> DETAIL slack=+0.11 words=35
+§NARR_FIT a1 cue=19.68 room=9.98 dur=9.87 -> DETAIL slack=+0.11 words=28
+§NARR_FIT a1b cue=35.26 room=6.52 dur=6.41 -> DETAIL slack=+0.11 words=19
+§NARR_FIT a2 cue=44.05 room=7.98 dur=7.89 -> DETAIL slack=+0.09 words=24
+§NARR_FIT b1 cue=55.80 room=16.15 dur=16.04 -> DETAIL slack=+0.11 words=47
+§NARR_TONE b1#0 F YN rose=5.0st endDelta=+4.0st want=rise OK "Before I touch it?"
+§NARR_TONE b1#3 M WH rose=0st endDelta=-2.2st want=fall OK "What could go wrong?"
+§NARR_FIT c0 cue=73.05 room=8.94 dur=8.85 -> DETAIL slack=+0.09 words=27
+§NARR_FIT c1 cue=85.43 room=7.27 dur=7.16 -> DETAIL slack=+0.11 words=22
+§NARR_FIT c2 cue=94.80 room=6.73 dur=6.65 -> DETAIL slack=+0.08 words=24
+§NARR_TONE c2#0 F WH rose=0st endDelta=-5.7st want=fall OK "What is it?"
+§NARR_FIT c2b cue=104.55 room=5.86 dur=5.74 -> DETAIL slack=+0.12 words=17
+§NARR_FIT c3 cue=112.26 room=2.65 dur=2.54 -> DETAIL slack=+0.11 words=9
+§NARR_FIT d1 cue=121.42 room=13.53 dur=13.41 -> DETAIL slack=+0.12 words=39
+§NARR_TONE d1#2 M WH rose=0st endDelta=-2.7st want=fall OK "Why?"
+§NARR_FIT d2 cue=138.72 room=3.56 dur=3.48 -> DETAIL slack=+0.08 words=14
+§NARR_FIT d2r cue=146.38 room=4.40 dur=4.28 -> DETAIL slack=+0.12 words=13
+§NARR_FIT d2b cue=157.97 room=5.65 dur=5.54 -> DETAIL slack=+0.11 words=15
+§NARR_FIT d2c cue=164.72 room=3.02 dur=2.93 -> DETAIL slack=+0.09 words=11
+§NARR_TONE d2c#0 F YN rose=8.0st endDelta=+1.4st want=rise OK "And the statement a few lines below?"
+§NARR_TONE d2c#0 F YN rose=5.0st endDelta=+3.6st want=rise OK "Does it move too?"
+§NARR_FIT d2d cue=171.68 room=6.44 dur=6.36 -> DETAIL slack=+0.08 words=19
+§NARR_FIT d3a cue=181.22 room=2.65 dur=2.56 -> DETAIL slack=+0.09 words=7
+§NARR_FIT d3b cue=190.38 room=1.20 dur=1.08 -> DETAIL slack=+0.12 words=3
+§NARR_FIT d3s cue=199.51 room=3.36 dur=3.25 -> DETAIL slack=+0.11 words=11
+§NARR_TONE d3s#0 M WH rose=0st endDelta=-5.6st want=fall OK "What did the engine write?"
+§NARR_FIT d3c cue=203.97 room=19.65 dur=19.55 -> DETAIL slack=+0.10 words=57
+§NARR_FIT d4 cue=226.88 room=10.20 dur=10.07 -> DETAIL slack=+0.13 words=29
+§NARR_FIT d5a cue=238.93 room=3.81 dur=3.71 -> DETAIL slack=+0.10 words=12
+§NARR_FIT d5b cue=245.26 room=4.11 dur=4.01 -> DETAIL slack=+0.10 words=11
+§NARR_FIT e1 cue=254.30 room=10.48 dur=10.38 -> DETAIL slack=+0.10 words=32
+§NARR_FIT e1b cue=269.88 room=8.24 dur=8.13 -> DETAIL slack=+0.11 words=25
+§NARR_FIT e2a cue=280.55 room=0.94 dur=0.85 -> DETAIL slack=+0.09 words=3
+§NARR_TONE e2a#0 F YN rose=5.0st endDelta=+2.6st want=rise OK "And my edits?"
+§NARR_FIT e2b cue=285.01 room=7.77 dur=7.69 -> DETAIL slack=+0.08 words=20
+§NARR_FIT answer cue=293.88 room=17.45 dur=17.35 -> DETAIL slack=+0.10 words=51
+§NARR_TONE answer#0 F WH rose=0st endDelta=-0.1st want=fall OK "So how do I know nothing else moved?"
+§NARR_FIT limits cue=312.43 room=7.69 dur=7.59 -> DETAIL slack=+0.10 words=22
+§NARR_FIT f1 cue=330.22 room=8.27 dur=8.17 -> DETAIL slack=+0.10 words=23
+§NARR_TONE f1#0 F WH rose=0st endDelta=-3.3st want=fall OK "Where do I practise this?"
+§NARR_FIT f2 cue=339.59 room=7.19 dur=7.10 -> DETAIL slack=+0.09 words=22
+§NARR_FIT f3 cue=347.88 room=4.90 dur=4.78 -> DETAIL slack=+0.12 words=14
+§NARR_FIT f4 cue=353.88 room=2.95 dur=2.84 -> DETAIL slack=+0.11 words=11
+§NARR_FIT f5 cue=357.93 room=7.73 dur=7.62 -> DETAIL slack=+0.11 words=22
+§NARR_FIT trial cue=366.76 room=2.44 dur=2.35 -> DETAIL slack=+0.09 words=6

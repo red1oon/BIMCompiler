@@ -1,0 +1,8 @@
+§FACT_COLUMNS table=tasks n=7 source=db:Clinic_meta.db cols=task_id,schedule_id,name,start_date,finish_date,duration_days,status
+§FACT_CODE_COLUMNS viewer/schedule_author.js n=18 task_id,schedule_id,wbs_parent,name,predefined_type,is_summary,schedule_start,schedule_finish,schedule_duration,early_start,early_finish,late_start,late_finish,free_float,total_float,is_critical,resource,status
+§FACT_GATE {"direction":"down","gate":true,"what":"hand-written statements of the Viewer and the Modeller that save plain rows, the"}
+§FACT_RATCHET_HISTORY file=prompts/JASAD_ROADMAP.md lines=1352,1286,1256 values=200>177>121>95
+§FACT_BOOK exercises=19 units=3 case_study_exercise_in_book=N book_measured_on=c46d63a97
+§FACT_CLEAN tree after the take and this run: clean (git status prints nothing) · the take's own last `git status --short` printed 0 lines
+§FILM_GUIDE url=https://red1oon.github.io/BIMCompiler/JASADCourse/#ex-3-2 http=200 anchor=Y
+§FACTS head=b22f01fd8
