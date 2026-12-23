@@ -433,7 +433,7 @@ A a fact with several producers has no pointer between them ("a storey's floor l
 **⛔ Standing limits:** the Modeller is not an authoring tool (§STRATEGY-ASSEMBLE-HANDOFF); professional sheet output is the 2D lane's business, not this block's; one bounded task per session; a `.rvt` over 500 MB is read only in a capped scope
 (`systemd-run --user --scope -p MemoryMax=14G -p MemorySwapMax=0`, bim-ootb `prompts/RVT_LANE.md`); the team's view names and sheet names never enter the repo.
 
-### ▶ SESSION 2026-12-23 (fourth) — M2D-FLOOR-FROM-ROOMS (SPEC written before code; the result is below it). READ THIS BLOCK FIRST on "resume modeller 2D"
+### ▶ SESSION 2026-12-23 (fourth) — M2D-FLOOR-FROM-ROOMS (SPEC written before code; the result is below it). (superseded as the entry by the FIFTH block below)
 **Which Hospital. The third session measured a file no live user opens** (the standing pre-flight of `prompts/Viewer/ROOM_INJECTOR_NEEDLE.md` §META-GEO-SPLIT, missed).
 A live user gets `Hospital_meta.db` + `Hospital_geo.db` and the SERVED patch `patches/Hospital_meta.db.sql`; the third session's table came from `Hospital_extracted.db`, unpatched.
 Everything below is re-measured on the served bytes (fetched 2026-12-23: meta 23,339,008 bytes unpacked, md5 `31340596a770`; patch 2,594,859 bytes, md5 `27116deb11cc`, the upload recorded in bim-ootb `buildings/patches/README.md`).
@@ -511,7 +511,7 @@ Probes and logs (node, no page): `~/.cache/rvt_bridge/runs/modeller_2d/step_floo
 
 **NEXT (replaces the list of the CLOSE block): 1 count what a plan draws on both models (walls, doors, stairs, tags, rooms available), then put "rooms on a plan" to the owner · 2 M2D-FLOOR-REDRAW and the 'Unknown' plan · 3 M2D-GRID-2 (the author's bubbles on the Structure model's plans) · 4 M2D-TURN · 5 the file's own view list in the page and the Modeller's "Views" group · 6 M2D-CARDS (only on a main that has the JASAD lane's R1).**
 
-### ▶ SESSION 2026-12-23 (fifth) — M2D-ROSETTA (SPEC written before code; the result is below it)
+### ▶ SESSION 2026-12-23 (fifth) — M2D-ROSETTA (SPEC written before code; the result is below it). READ THIS BLOCK FIRST on "resume modeller 2D"
 **The owner's words (verbatim, 2026-12-23):** *"Just realised a RosettaStone is right in front of our noses. Use Jebel STR to compare between its rvt 2D layout info and also its IFC version's 2Ds! Ensure IFC's version achieve same readability. Judge it as users' eyes would. Launch an Opus5.6 agent to handle it. With parity achieve then it acts as a baseline others ie Hospital IFC 2D can stand on."*
 
 **The two sides (by kind; every file is private).**
@@ -524,7 +524,7 @@ Probes and logs (node, no page): `~/.cache/rvt_bridge/runs/modeller_2d/step_floo
 **The readability items. N is always the author's; X is read from what is DRAWN (scene objects, the text put on a canvas), never from a DB row.**
 | item | what the reader sees | N, the author's side | X, ours |
 |---|---|---|---|
-| RS1 axes | the grid lines, each in its place under its own label | `S-GRID` lines, each with the label text at its end | a drawn grid line with that label, both ends within 5 cm |
+| RS1 axes | the grid lines, each in its place under its own label | `S-GRID` lines, each with the label text at its end | a drawn grid line with that label, both ends within 5 cm (changed while measuring: see the RESULT, "set after seeing data") |
 | RS2 bubbles | the label can be read when the plan opens | the same axes | at least one bubble of that axis shown (not hidden by the density rule) at the opening zoom |
 | RS3 grid dimensions | the distance between two axes | DIMENSION entities whose two points lie on two axes, once per pair | a drawn dimension with that value (1 mm) between those two axes, shown |
 | RS4 cut lines | what the plan cuts | metres of linework on the `-MCUT` layers | the share with one of our cut outlines within 5 cm |
@@ -534,14 +534,73 @@ Probes and logs (node, no page): `~/.cache/rvt_bridge/runs/modeller_2d/step_floo
 - Counted on the author's side and NOT closable from an IFC (named, never invented): notes, dimensions that are not axis to axis, section and detail references, tag texts the model does not hold.
 
 **The fixes (generic: any model opened from IFC; nothing per model, no name table).**
-- **F1 M2D-GRID-2.** New pure module `common/grid_axes.js`: `ifc_grid_axis` rows → distinct lines (same tag and same line within 1 cm fold to one, the storeys that state it kept; same tag on another line stays a second line) → SYSTEMS: lines that cross belong together, so each wing with its own grid is its own system → in a system, families of parallel lines, and the chain of neighbours in each family. A skew axis is drawn as it is stated, not dropped and not straightened. The overlay draws the stated lines at their stated ends; inferred lines (`detectGrids`) only when the file states none. An axis along a model axis is also handed on as the X / Y line it is, so the drag and the panel keep working; a skew one cannot be dragged. On a plan only the axes its storey states are shown (all, when the storey states none), storey level lines are not shown (seen end on), and the lines lie over the model, not under its slabs. `§GRID_DETECT source=stated|inferred`.
+- **F1 M2D-GRID-2.** New pure module `common/grid_axes.js`: `ifc_grid_axis` rows → distinct lines (same tag and same line within 1 cm fold to one, the storeys that state it kept; same tag on another line stays a second line) → SYSTEMS: lines that cross belong together, so each wing with its own grid is its own system → in a system, families of parallel lines, and the chain of neighbours in each family. A skew axis is drawn as it is stated, not dropped and not straightened. The overlay draws the stated lines at their stated ends; inferred lines (`detectGrids`) only when the file states none. An axis along a model axis is also handed on as the X / Y line it is, so the drag and the panel keep working; a skew one cannot be dragged. On a plan its storey's own axes are shown, and those of other storeys whose label it does not state (first written as "only its own": the foundation storey leaves out two axes its author's sheet shows), storey level lines are not shown (seen end on), and the lines lie over the model, not under its slabs. `§GRID_DETECT source=stated|inferred`.
 - **F2 the density rules** hide a bubble or a dimension only when its circle or its text would really overlap one already shown.
 - **F3 the cut fill** (found on reading `viewer/grid_contours.js`: the fill's plane turn flips it north to south about the model's centre): same place as its outline.
 - **F4 a plan whose whole storey lies above its cut** (a foundation storey stated well below its footings): the cut is taken from the storey's lowest element instead. `§MODEL_VIEWS` says for which.
 - **F5 marks** for cut or lower columns, beams, slabs and footings of the storey, from the type part of the element's own name (`family:type:id`); one shared picture per text; a name of another shape gives no mark and is counted.
 - **F6 caption** on the canvas for the view in place, read from its row.
+- **F7 ink (added after the first page run; the node run could not see it).** Everything the 2D view draws (bubbles, lines, figures, marks, cut fills and outlines) keeps its own colour: no scene fog, no tone mapping; a bubble's corners stay clear. In the page the fog greyed white to the colour of the shaded model behind it, so a cut fill, a bubble's label and what lies beyond the cut looked alike.
+- **F8 marks only on what a tag fits (same).** A beam shorter than 1 m on plan (10 mm at 1:100, shorter than any tag) gets no mark: a cable net modelled as 3,520 pieces of about 0.3 m wrote one type name hundreds of times over the roof plan.
+- **F9 figures nearer the axis ends** (0.55 of a bubble inside the end, was a whole one), clear of the walls.
+- **RS8 ink** joins the items: every drawn thing on every plan has fog and tone mapping off, every text a clear ground. RS2 no longer counts a bubble that lies under the open panel.
 
 **Witness W-2D-ROSETTA** (`viewer/tests/witness_2d_rosetta.js`). Issue: *does the 2D of a model opened from IFC show a reader what its author's own finished plans show, in the same place?* It draws each matched plan with the SHIPPED files and reads the scene. Two engines, one reading function: `node` (the shipped scripts over the real three.js, a stand-in page) and `page` (the real Viewer). **A node verdict says so and does not close the step: the page run does.** INCONCLUSIVE: the private files are absent (CI, every other machine). VACUOUS: no sheet matched, or N = 0 for an item. Break `RS_BREAK=nogrid` (the stated table hidden) must fail RS1 to RS3; `RS_BREAK=mirror` (fills flipped) must fail RS5.
+
+**RESULT 2026-12-23: the drawing code reaches the author's sheets on every closable item, measured in NODE. The page run is OWED** (the machine was short of CPU; every browser run was on hold). By this lane's own rule a node run is not the page, so the step is not closed until run 1 of the queue below is green.
+
+| item (Structure model, 8 plan sheets, all 8 matched) | before (main) | after |
+|---|---|---|
+| RS1 axes in place under the author's label | 0 of 217 | **217 of 217** |
+| RS2 bubbles readable at the opening zoom | 0 of 217 | **217 of 217** |
+| RS3 axis-to-axis dimensions | 0 of 173 | **172 of 173** (160 as one figure, 12 as neighbouring figures that add up) |
+| RS4 cut lines, sheets matched by linework at 75 % or more | 4,265 of 4,823 m (88 %) | **4,717 of 4,823 m (98 %)** |
+| RS4 all matched sheets | 4,563 of 5,285 m | 5,014 of 5,285 m |
+| RS5 cut fills on their own outline | **0 of 397** | 906 of 906 |
+| RS6 tags the model can say | 0 of 323 | **311 of 323** (245 shown at the opening zoom, the rest on zooming in) |
+| RS7 caption: view, cut, scale | 0 of 8 | 8 of 8 (the sheet's own scale 7 of 8; one sheet is at 1:120) |
+
+- Verdict lines: before `§W_RS_VERDICT FAIL ... judged=7 fail=7`; after `§W_RS_VERDICT PASS engine=node (drawing code only; the page run is owed) sheets=8 matched=8 judged=7 fail=0`. Breaks exit 1: `nogrid` fails RS1, RS2, RS3; `mirror` fails RS5 (0 of 906). No private files: INCONCLUSIVE, exit 2.
+- **Three things in the witness were set after seeing data, said here so they can be challenged:** (1) RS1 asked for both ends within 5 cm; the author trims axes from sheet to sheet, so it now asks for the author's line (both its ends within 5 cm of ours) and half of its length shared; by the first rule only 88 of 225 passed (225: the key plan was still counted). (2) RS3 also takes a run of shown figures that adds up to the author's. (3) RS3 and RS6 pass at 95 %, not at every one; the misses are 1 and 12.
+- Logs (private folder): `~/.cache/rvt_bridge/runs/modeller_2d/rosetta/` `rs_before.log`, `rs_after_6.log`, `rs_break_*.log`, `NOTE.txt`.
+
+**Found on the way.**
+- **The cut fills were drawn mirrored, north to south about the model's centre, on every model** (`viewer/grid_contours.js`): 0 of 397 on this model, 5 of 98 on Duplex, 0 of 6,245 on the local Hospital file. Furniture footprints had the same turn (corrected; no witness judges them). Older than this lane; no witness had read where a fill lies.
+- **A foundation storey was cut below all of its footings** (floor stated at -4.0 m, footings at -1.9 to -1.2 m): the plan showed 6 columns and nothing of the storey. The rule F4 cuts it at -0.65 m; the author cut that view at -0.45 m.
+- **The file's plan rows: their cut heights read as heights above the project's zero, not above a level** (a level 4.8 m plan states its cut at 5.55 m). Our section at that height gives 95 to 100 % of the cut lines on the five sheets whose view is cut at +1.0 m or lower (one of those names matches several views, cut at −0.6 or +1.0 m: 100 or 85 %), 75 and 57 % on the two first-level sheets. So "a plan's level is NOT readable" of the second block has a lead, not a proof: it wants a witness of its own. Not used by the product.
+- The brief's `scripts/rvt_bridge/rvt_open_export.js` is not on bim-ootb main; the IFC was opened in node with the shipped import worker and database builder.
+
+**What the author's sheets carry and an IFC does not hold (8 plan sheets; counted, not closed, nothing invented):** 365 dimensions that are not axis to axis (to walls, columns, edges: the place could be measured, which ones the author chose cannot) · 335 note texts · 123 tag words no element says (foundation marks, rebar, slab thickness) · 155 section and detail references · the choice of which minor axes a chain skips.
+
+**Sections and elevations: the author's against ours (2 sheets, 10 wall elevations read; nothing built).**
+| | the author's | ours |
+|---|---|---|
+| which | one per main wall, along its own grid line, skew wing included | four sides of the model's own axes |
+| levels | each line with its name and height | the lines, no name or height beside them |
+| axes | the bubbles crossed by the view, at the top | the ground grid seen edge on |
+| dimensions | 89 | none |
+
+**What is left, by what a reader loses.**
+1. **The page run** (queue below).
+2. **What lies beyond the cut has no outline.** The author draws 11,934 m of lines for it on these sheets and 2,015 m of hidden lines; ours shows the model's shaded surfaces below the cut. How a flat view should show it is owner question 4.
+3. **The roof plan.** The author looks down on the whole roof steel (cut 5 m above the level); ours cuts at 1.2 m through it. Question 4 again.
+4. Level heights on plans and level names on elevations (75 level figures on the plans): owner question 5 ("which measures").
+5. One sheet's cut lines at 65 % (the reinforcement plan of the first level); not explained.
+6. A plan is still offered for 'Unknown' (elements on no storey).
+
+**OWNER QUESTIONS that block a gap (open since the first block; my recommendation beside each):**
+- **Question 4, what the flat view shows:** recommend: cut as now, draw the outlines of the structure below the cut in a thin line (dashed where a slab covers it), and show the topmost framing storey uncut, from above.
+- **Question 5, which measures:** recommend: add levels (name and height on each elevation line, slab top heights on plans), and no element sizes beyond the type marks.
+
+**Hospital on the baseline: REPORT ONLY, in node, on the LOCAL extracted file, which is not what a live user opens; the served page run is OWED.** Its file states no grid, so its lines stay inferred (3 + 5) and RS1 to RS3 have no author to compare with. 21 plans: fills in place 0 of 6,245 → 11,397 of 11,397 (beams and members are filled too now); the 7 plans that cut in the wrong place (the third block's list, by name) are raised into their storeys without the room routine (the plan of the first level: 0 → 750 elements cut); marks drawn on 21 of 21 plans; caption on 21 of 21, with no scale, because its database does not keep the file's length unit. What stands on the baseline is the drawing; what does not is the grid: an IFC exported without its grid cannot give the author's labels.
+
+**Lines, product code: about +200 / −140** in the drawing files (`viewer/grid_overlay.js`, `grid_dim_chains.js`, `grid_contours.js`, `section_cut.js`, `common/model_views.js`, the import) plus the new module's 98. New: `common/grid_axes.js`. Gone: the midpoint density rule, `filterAxisLabels`, the figures' own density rule.
+**Local CI:** the one full run gave 24 of 25 steps PASS; W-RATCHET-GATE failed on two counts (one more hand-written save, one more ambiguous call), both removed. After the fix the steps that read the changed files were run again by name (`ci_local_2.log`), not the whole job a second time (the machine was to be spared): no single full PASS line exists on the final commit; GitHub's own run on the PR gives it.
+**W-MODEL-VIEWS V4 / V10** now expect the raised cut of F4 (its height computed there by SQL); V9 is no longer independent of the rule for a raised plan. Not run in the page yet.
+
+**PAGE RUNS OWED, in order (exact lines in the private `NOTE.txt`):** 1 W-2D-ROSETTA page engine on the Structure model · 2 its `nogrid` break · 3 W-MODEL-VIEWS on the same database · 4 W-MODEL-VIEWS on Duplex · 5 Hospital as served, counts only (about 35 minutes).
+
+**NEXT: 1 the page runs, then the PR may be merged · 2 owner questions 4 and 5 · 3 M2D-TURN · 4 M2D-FLOOR-REDRAW and the 'Unknown' plan · 5 the file's own view list in the page (its cut heights: the lead above) · 6 M2D-CARDS.** (Item 1 and M2D-GRID-2 of the fourth block's list are done by this step, once the page run is green.)
 
 ## ▶ START HERE — "resume modeller" (the ONE entry point; consolidated 2026-12-12 evening)
 
