@@ -2773,6 +2773,20 @@ developer names with `--db`. Left until V1 to V4 show what the pattern is worth.
   - **V0d, the cost of one ask:** `code-facts q --db erp/ad_seed.db` one `Query`: 0.31 to 0.33 s, 131 MB (sql.js reads the 27 MB
     file's bytes). Fine for a verb; the editor opens the AD once per session, as it does the dictionary.
   - **V0c NOT measured** (columns named outside SQL: a parser job): the first step of V2.
+- **V1 BUILT IN PART, NOT YET A PULL REQUEST (the session stopped at its usage limit, 2026-12-23).** bim-ootb branch
+  `feat/jasad-v1-ad-ref` (worktree `/tmp/wt-ootb-jasad-ad`), pushed as a backup; **its head commit's body is the hand-over.**
+  `code-facts ad C_Order.DocStatus` answers: the dictionary's row, its 12 list values, the 5 windows that show it, 16 code layers
+  with their lines. W-AD-REF's first run: a staged module answers with nothing rebuilt (8/8), the red controls bite, the window
+  to the code and back = hand SQL; two failures, both fixed after it, **the second run's log not read.**
+  - **Against the spec, decided:** the default dictionary is the headless kernel's own (`erp/ws_kernel.js` `load()`: seed, patch
+    file AND boot overlays, 1.6 s to start, one column's stack in 3 ms), not a cached patched copy · the two databases cannot be
+    joined in SQL (the repo's sql.js has no file system, so no ATTACH): a question that needs both sides is one small function in
+    `ad_ref.js`, a `Query` on a table that is not `CF_` goes to the AD · `ad_ref.js` reads `AD_Column` for a table's column NAMES
+    and for which fields show a column; what a column IS stays `stackFor`'s alone · `q @unported` not built (the parity lane not asked).
+- **The two parked branches** were handed to two Opus builders the same session and told to stop cleanly at the limit: read each
+  branch's head commit body (`feat/jasad-dict-2`, `feat/jasad-tools-2`) before anything else. The Modeller 2D lane agreed to the one
+  header comment in `viewer/lib/room_walker.js` (it adds: since bim-ootb #4315 that file also exports `stampState`,
+  `presentRoomCount`, `STOREY_FLOOR_MARK`).
 
 ---
 
