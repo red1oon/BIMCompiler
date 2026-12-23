@@ -1,0 +1,9 @@
+p1	en	§ERP_FILM_FACT sides.open · vendor, product, quantity typed in both windows	F: Can the twin buy like legacy?	F: Two systems, side by side. Legacy iDempiere on the left, our SQLite twin on the right. | M: One real purchase, typed into both, from order to payment.
+p2	en	§ERP_FILM_FACT po.status · po.total	F: Order placed.	F: Ten bags of mulch, ordered from Seed Farm. | M: Completed on both, twenty-seven dollars.
+p3	en	§ERP_FILM_FACT receipt.status · onhand.delta	F: The goods arrive.	F: Now the goods arrive, against the order line. | M: Stock goes up by ten, on both.
+p4	en	§ERP_FILM_FACT invoice.status · createfrom rows	F: The bill.	F: The vendor invoice takes its line from the receipt. | M: So order, receipt and invoice are matched.
+p5	en	§ERP_FILM_FACT payment.form PayAmt · payment.status	F: Pay it.	F: And paying? Pick the invoice. | M: The amount fills itself in, twenty-seven. Paid, on both.
+p6	en	§ERP_FILM_FACT books (Fact_Acct per document, schema 101)	F: And the books?	F: Now the books, document by document. | M: The receipt, the invoice, the matching, the payment and the allocation. Same accounts, same debit, same credit.
+p7	en	§ERP_FILM_FACT verdict · before_fix	F: All equal.	F: How much was compared? | M: Every column of the documents, the books and the average cost. All equal. | F: Always? | M: No. The first run had twenty-five values that differed.
+p8	en	§ERP_FILM_FACT before_fix.cost · card	F: One mattered.	F: The one that mattered? | M: On the twin, the invoice was quietly rolling the cost record back. Now it holds, like legacy.
+p9	en	closing card	F: Your turn.	F: One gap still shows. A product reads as name and number here, code and name in legacy. That is next. | M: Suggest a task, and we will run it side by side.
