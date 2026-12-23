@@ -851,3 +851,32 @@ The recorder ends the screencast after the payment beat, then reads the books an
 The named amount-scale limit is unchanged. Speech durations are unchanged (same narration rows): p1..p5 9.0 / 5.0 / 4.4 / 4.7 / 5.3 s, so `BEAT_MIN={"p1":9.7,"p2":5.7,"p3":5.1,"p4":5.5,"p5":6.0}`;
 cards p6..p9 are held for speech + 1.2 s by the assembler. The adapted recorder and assembler have NOT been run yet.
 
+## §FILM-P2P v2 RESULT (2026-12-24) - one uncut take, on the click-only shell (bim-ootb main `323674080`)
+**Files (not in git):** `~/Videos/ERP_DepthCycle_Purchase_P2P_LegacyBesideTwin_EN_v2_2026-12-24.mp4` (1920x1080, 24 fps, 346.0 s) and `..._phone.mp4` (1280x720). v1 is kept.
+Take: `~/Videos/p2p_work/v2_take1` (run.out, erp_film.log, take_values.json, cards, load.txt, assemble.log). The first take succeeded; no retake.
+**Check run before the take:** `§P2P_UI_VERDICT PASS rows=7/7 values=656/656` (`~/Videos/p2p_work/evidence/v2_check2.log`). **The take judged itself:** `§ERP_FILM_FACT verdict=PASS values=656/656`.
+**Film numbers:** clicks on target 109 of 109 (legacy 57/57, twin 52/52); page errors 0; narration 23 of 23 DETAIL, 0 wrong tone, 14 of 14 step lines placed; frames = master (8304);
+-16.9 LUFS; 210 real key sounds, `K2 keys_under_voice=0`; guide link http=200, anchor found.
+**Load:** 1-minute load 3.3 to 8.2 during the take (sampled every 20 s); 6.2 at start, 5.1 at end.
+**Take 306.2 s** (steps: order 80.2 s, receipt 59.1 s, invoice 85.1 s, payment 43.7 s) + 39.8 s of cards. Nothing cut.
+**Silences over 7 s** (start of silence in the film, length): all inside a running step. A step's waits are the server's answers AND the UI drivers' fixed pauses; the two were not measured apart.
+| at s | length s | step |
+|---|---|---|
+| 15.9 | 8.1 | order |
+| 49.4 | 12.2 | order |
+| 69.3 | 21.5 | order |
+| 102.0 | 13.7 | receipt |
+| 120.2 | 15.3 | receipt |
+| 137.5 | 8.9 | receipt |
+| 147.8 | 9.6 | receipt |
+| 168.9 | 17.4 | invoice |
+| 195.0 | 22.6 | invoice |
+| 219.7 | 13.4 | invoice |
+| 234.9 | 13.7 | invoice |
+| 258.6 | 10.7 | payment |
+| 270.8 | 7.8 | payment |
+| 285.4 | 13.4 | payment |
+**One card re-rendered** (method card): its line said "the waits are the server's own", which is not accurate (the drivers also pause). It now says "every pause of the run is in it". Same take, same numbers.
+**On screen and not spoken of:** legacy's Home shows its Donate gadget (legacy left as it is, by the coordinator's order).
+**Open (unchanged):** "Name (id)" labels against legacy's identifiers (said in the last line); "27" against "27.0" inside an identifier.
+

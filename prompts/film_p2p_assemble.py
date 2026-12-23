@@ -82,7 +82,7 @@ print(f'§P2PASM out frames={nframes(out)} master={nframes(silent)} dur={dur(out
 e = subprocess.run(['ffmpeg', '-hide_banner', '-i', out, '-af', 'ebur128,silencedetect=n=-40dB:d=2', '-f', 'null', '-'], capture_output=True, text=True).stderr
 print('§P2PASM loudness', (re.findall(r'I:\s+(-[\d.]+) LUFS', e) or ['?'])[-1], 'LUFS  silences', re.findall(r'silence_duration: ([\d.]+)', e))
 ev = sorted((float(a) - float(d), float(a)) for a, d in re.findall(r'silence_end: ([\d.]+) \| silence_duration: ([\d.]+)', e))
-long_ = [(round(a, 1), round(b - a, 1), 'in a step (server wait, nothing cut)' if a < V else 'on a card') for a, b in ev if b - a > 7]
+long_ = [(round(a, 1), round(b - a, 1), 'in a step (server answers and the driver\'s fixed pauses; nothing cut)' if a < V else 'on a card') for a, b in ev if b - a > 7]
 steps = dict(re.findall(r'§P2P_FILM step=(\w+) secs=([\d.]+)', log))
 print(f'§P2PASM waits steps_secs={steps} take={V:.1f}s silences_over_7s={long_}')
 # K2: no voice over the typing
