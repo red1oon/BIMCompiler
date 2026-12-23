@@ -831,3 +831,23 @@ Take kept in `~/Videos/p2p_work/take4` (values, log, cards).
 **Run:** `flock ~/.cache/bim_bridge/pilot.lock env OOTB=<bim-ootb tree> BEAT_MIN='{...}' node scripts/film_erp_p2pcycle.js <takeDir>` then
 `python3 prompts/film_p2p_assemble.py <takeDir> prompts/film_narration_erp_p2pcycle_dialogue.tsv <out.mp4>`.
 **Open for this film:** English only; the guide page covers the purchase flow but not this two-system proof.
+
+## §FILM-P2P v2 (planned 2026-12-24, NOT recorded yet) - the purchase-cycle film made anew
+**Owner, 2026-12-24:** *"Like film to be anew."* v1 departed from the lane's film rules; v2 does not.
+| Rule | v1 | v2 |
+|---|---|---|
+| Takes | server waits cut out (377 s -> 180 s) | ONE take, nothing cut or spliced; legacy's waits stay as they happen |
+| Cover card | added | none |
+| Cards | laid over held panels; two re-rendered later | appended after the take (books, verdict, cost, black method card last), rendered from this take's own values; none re-rendered |
+| Silence | longest 6.7 s after cutting | judged against the real waits: the assembler prints every silence over 7 s with whether a step was running (`§P2PASM waits`) |
+| Twin shell | before §LF-SHELL | §LF-SHELL (#4323) plus the click-only side panels (not merged yet at planning time: record only on that shell) |
+Unchanged: split screen (legacy left, twin right, typed at the same time), real key sounds with the voice after the return key, English, claims about the core of iDempiere only.
+Output `~/Videos/ERP_DepthCycle_Purchase_P2P_LegacyBesideTwin_EN_v2_2026-12-24.mp4` and `..._phone.mp4`; v1 stays.
+**Adapted for the new shell:** `scripts/p2p_depth/twin_ui.js` opens each window from the one search box (type the name, pick the menu row), as the legacy driver does.
+The recorder ends the screencast after the payment beat, then reads the books and draws the cards. The assembler no longer cuts or adds a cover.
+**Take:** `flock ~/.cache/bim_bridge/pilot.lock env OOTB=<tree> FILM_PRS=... BEAT_MIN=<measured+0.7> node scripts/film_erp_p2pcycle.js ~/Videos/p2p_work/v2_take1`, then
+`python3 prompts/film_p2p_assemble.py ~/Videos/p2p_work/v2_take1 prompts/film_narration_erp_p2pcycle_dialogue.tsv <out>`.
+**Stage 1 check (2026-12-24, on bim-ootb main `b70642dc2`, both sides typed once):** `§P2P_UI_VERDICT PASS rows=7/7 values=656/656` (log `~/Videos/p2p_work/evidence/v2_check1.log`).
+The named amount-scale limit is unchanged. Speech durations are unchanged (same narration rows): p1..p5 9.0 / 5.0 / 4.4 / 4.7 / 5.3 s, so `BEAT_MIN={"p1":9.7,"p2":5.7,"p3":5.1,"p4":5.5,"p5":6.0}`;
+cards p6..p9 are held for speech + 1.2 s by the assembler. The adapted recorder and assembler have NOT been run yet.
+
