@@ -2218,6 +2218,18 @@ naming a command the add-on does not register FAILS.
   most do: the reference becomes that file, cached per patch hash; `unknown` then joins the gated ratchets (it could not while its
   count depended on the machine). If they do not: say what they are and leave it.
 
+- **R9c. The freeze says the way through** (found by FILM 11's take, 2026-12-23): after ONE save of a file is moved, `node
+  scripts/dict_save_freeze.js <file>:<other line>` refuses with "the file has uncommitted edits"; the way through is `--rev HEAD`,
+  which the message does not name. The message names it; R4's move action passes it itself. Witness: in W-DICT-SAVE, a planted
+  file with one moved save and one to freeze: the refusal's text holds `--rev HEAD`, and with it the freeze is written.
+- **R9d. The stale version code in the editor: measure.** In the same take the Problems list showed NO cache-bump warning after
+  the file was saved, though `gen_manifest.js --check` named its stale `?v=` code on two lines. The add-on's rule (`lib/ship.js`
+  `needsBump`) predates content-hash codes (B4-HASH); read which of the two is right today, then make the editor say what the
+  check says. Witness: W-CODEFACTS for the bump diagnostic on a changed boot file: one warning, the check's own line.
+- **Noted, no item yet:** `advise`'s "nearest names" for `tasks` come from a reference database whose `tasks` has 7 columns and
+  none of the `schedule_*` ones, while W-DICT-SAVE proves the same table from the code's own CREATE and ALTERs: two schema
+  sources for one table (R9b's measurement covers the Viewer side too).
+
 ### STATUS — R (the builder appends here)
 - 2026-12-23: specced by the review's session; nothing built.
 
