@@ -6144,12 +6144,15 @@ from that same ledger.</p>
 <h3 id="also-in-the-books-fixed-assets-and-projects">Also in the books: fixed assets and projects<a class="headerlink" href="#also-in-the-books-fixed-assets-and-projects" title="Permanent link">&para;</a></h3>
 <p><strong>Project Issue</strong> posts like the documents above, and its books are compared with iDempiere's in the
 same way. <strong>Fixed assets</strong> (asset addition, transfer, revaluation, disposal and depreciation entries) are
-outside the core, which is the trade cycle and accounting. How a business handles its assets depends on
-its use case, so this part is not built ahead of need. Like manufacturing and HR it is to arrive as a plugin,
-and we look into it when someone raises it on the <a href="https://github.com/red1oon/bim-ootb/issues">issue tracker</a>.
-The ERP you run here does not post fixed-asset documents today. An earlier test engine reproduced their
-postings to the cent on a copy of GardenWorld; <code>docs/internal/ERP_COVERAGE_MATRIX.md</code> (B-3, W-POST-B3)
-has that detail. This guide's walkthrough stays with the trade cycle.</p>
+outside the core, which is the trade cycle and accounting. Like manufacturing and HR they arrive as a
+plugin. iDempiere has these basic processes, so the twin must have them too: the plugin is being built now,
+slice by slice, each slice judged against a real iDempiere. Today (23 December 2026) an asset and its
+documents can be entered and saved. They cannot yet be completed, posted or depreciated here: measured
+against iDempiere's own list, none of its 5 asset documents completes, none posts, and none of its 5 asset
+processes runs. An earlier test engine reproduced their postings to the cent on a copy of GardenWorld, and
+its rules agree with iDempiere on 13 of the 15 cases compared (the other 2 had no answer from iDempiere on
+that run); <code>docs/internal/ERP_COVERAGE_MATRIX.md</code> (B-3, W-POST-B3) has that detail. It is the starting
+material for the plugin. This guide's walkthrough stays with the trade cycle.</p>
 <hr />
 <h2 id="7-pos-point-of-sale">7. POS — Point of Sale<a class="headerlink" href="#7-pos-point-of-sale" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -6815,11 +6818,10 @@ same results, the same books and the same look and feel as iDempiere. It is meas
 work on a real iDempiere beside it and comparing. On that date all 65 test scenarios gave the same result
 on both sides. Of the 31 kinds of document, 13 have been compared and complete the same on both sides; the other 18 are not compared yet. Of the 24 tables
 that post to the ledger, the books of 12 have been compared and judged equal to iDempiere's (12 of the 15 that
-belong to the core, the trade cycle and accounting); the rest are not judged yet. Of the 370 windows, 350 are identical. This is not full
+belong to the core, the trade cycle and accounting); the rest are not judged yet. All 370 windows are identical as a user is shown them. This is not full
 parity yet: every difference found is a gap to close on this side, and what no test reads is not claimed.
-Manufacturing, HR and fixed assets are outside the core and arrive as plugins. Fixed assets depend on the
-use case: if you need them, raise it on the <a href="https://github.com/red1oon/bim-ootb/issues">issue tracker</a> and
-it is looked into then.</p>
+Manufacturing, HR and fixed assets are outside the core and arrive as plugins. The fixed assets plugin is
+being built now: until it lands, assets can be entered here but not completed, posted or depreciated.</p>
 <h3 id="data-gated-seed-doesnt-contain-these-yet">Data-gated (seed doesn't contain these yet)<a class="headerlink" href="#data-gated-seed-doesnt-contain-these-yet" title="Permanent link">&para;</a></h3>
 <table>
 <thead>

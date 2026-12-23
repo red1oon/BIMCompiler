@@ -3684,6 +3684,83 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>their owners</td>
 </tr>
 <tr>
+<td>Q</td>
+<td>THE REVIEW of 2026-12-23: the 10 commits of other lanes since the last close, read with the lane's tools and by hand</td>
+<td>2 Trust</td>
+<td>✅ 2026-12-23 (section Q): behaviour in the frame; 7 findings, each an item of R</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>R1</td>
+<td><code>common/</code> in the dictionary: the fourth app (379 statements, 66 writes on 29 tables that no check sees today)</td>
+<td>2 Trust</td>
+<td>READY, FIRST</td>
+<td>tell live sessions once</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>A module global's local name tied by its declaration (well over a thousand of 3,196 alias-tied rows are wrong by an independent probe; the completion offers members that do not exist)</td>
+<td>1 Read</td>
+<td>READY, after R1</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>R3</td>
+<td><code>code-facts review</code>: the review of a branch as rows + the button <em>Review my branch</em></td>
+<td>2 Trust</td>
+<td>READY</td>
+<td>R1 for the common rows</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>The dictionary save in the editor: offered, checked, and <em>Move this save into the dictionary save</em></td>
+<td>3 Write</td>
+<td>READY</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>R5</td>
+<td><code>broken --tables</code>: the statements a table change broke, listed as compile errors</td>
+<td>2 Trust</td>
+<td>READY</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>The legacy citation as a link and a table (<code>CF_Port</code>, <code>q @ports-of &lt;JavaClass&gt;</code>)</td>
+<td>1 Read</td>
+<td>READY</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>Run the witnesses of my change from the editor (fast tier only; gates nothing)</td>
+<td>2 Trust</td>
+<td>READY</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>The Quick Start as the editor's own walkthrough, generated from the page</td>
+<td>5 Community</td>
+<td>READY, small</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>R9</td>
+<td>Two small repairs: the field index reads git's list · the ERP reference schema (measure first)</td>
+<td>2 Trust</td>
+<td>READY, small</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>⛔ S</td>
+<td>Six lines proposed for the JASAD rule (how an AI-assisted session writes here)</td>
+<td>3 Write</td>
+<td>OWNER</td>
+<td>"Add points 5 to 10 of section S to the JASAD rule?"</td>
+</tr>
+<tr>
 <td>⛔ G3</td>
 <td>The add-on as a released install file</td>
 <td>5 Community</td>
@@ -5043,6 +5120,9 @@ Each is <code>const st = db.prepare('&lt;text&gt;')</code>, set once, never used
   <code>modeller/dxf2bim/ifc_extract_core.js</code> holds 24 <code>DictSave.prepare(</code> calls and the engine's call-time lookup, its four hand-written
   prepares left are the ones listed to stay (<code>ifc_grid_axis</code>, <code>element_world_bbox</code>, <code>rel_fills_host</code>, the run-time table of <code>mergeElements</code>);
   the live <code>modeller/viewer_db_export.js</code> names it as <code>ifc_extract_core.js?v=d4bc87ba</code> = the file's own hash.
+  <strong>The docs, published and fetched back (2026-12-22 12:07 UTC, master <code>7483f3bdd</code>, gh-pages <code>521156c00</code>):</strong> <code>§GUARD result=PASS</code>
+  live=1329 new=1329, canaries 200; <code>/JASADTechnicalGuide/</code> holds "The runs of a prepared statement" and "117 saves of 26 files"
+  (recorded 2026-12-23 from the twenty-fourth session's close note: it came after that session's last PR).
   <strong>THE DEPLOYED PAGE</strong> (the probe now takes a site: <code>dict_save_page_probe.js https://red1oon.github.io/bim-ootb</code>; a visitor's load, nothing
   written): <code>§DICT_SAVE_PAGE_START … head=79351262 pr=4296 page_ready=Y</code> · <code>PASS P6 … "total":289,"kept":218 …
   "prepares_through_engine":25,"tables":24</code> · <code>§DICT_SAVE_PAGE page_engine=Y rows_read_back=Y through_engine=Y chain_and_red=Y worker_engine=Y
@@ -5802,6 +5882,344 @@ or the JASAD guides (any edit marks 6 translations out of date) · <code>CLAUDE.
 <code>node scripts/jasad_course/gen_course.js --root &lt;checkout&gt; --write</code>, it also rewrites rows and pictures) · "29 functions over 400 lines" has no
 recorded counting rule (N4) · the tool's help and README still say "read-only except bump".
 <strong>Not read end to end:</strong> the pages beyond the four developer pages and the nav's top level (searched for "planned / not yet / TODO" only).</p>
+<hr />
+<h2 id="q-the-review-of-2026-12-23-do-the-recent-changes-keep-to-the-frame-owner-2026-12-23-twenty-fifth-session-a-review-nothing-built">Q — THE REVIEW OF 2026-12-23: do the recent changes keep to the frame?   (owner 2026-12-23; twenty-fifth session; a review, nothing built)<a class="headerlink" href="#q-the-review-of-2026-12-23-do-the-recent-changes-keep-to-the-frame-owner-2026-12-23-twenty-fifth-session-a-review-nothing-built" title="Permanent link">&para;</a></h2>
+<p><strong>Owner, 2026-12-23:</strong> <em>"review recent code changes, if they may deviate from JASAD framework to edit them easily and extend further in
+VSC. Look at how VSC can have better tooling to makes coding more intuitive without AI assistance. But look at JASAD roadmap first in
+case it is already planned. Also look at making a follow up film that showcase JASAD best capability more closely. Pick a tough topic
+that JASAD coursework might refer to later"</em> · the same day: <em>"If u think the vibe assisted coding sessions should heed some
+guidelines, do propose"</em>. This letter is the review; letter R the tooling; letter S the guidelines; the film is FILM 11 in
+<code>prompts/FILM_IMMERSIVE_SOFTWARE.md</code>.</p>
+<p><strong>What was read.</strong> bim-ootb main since the last JASAD close: <code>79351262c..335ae5921</code>, 10 commits of other lanes (RVT reader pin,
+ERP parity: Doc_Order / cost history / Matching form / routing overlay, the IFC grid reader, Modeller 2D: <code>model_views</code>), 75 files
+outside <code>prompts/</code> and <code>logs/</code>, +1,164 / −511. Read twice: with the lane's own tools on the shared checkout at that main, and by hand (every app-code hunk).
+The logs are not kept in a repo (a review's scratch); every line below is the tool's own. The two probes written for the day are
+kept: <code>scripts/code_arch/common_sql_probe.js</code>, <code>global_alias_probe.js</code> (bim-compiler).</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Line read</th>
+<th>Says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code-facts dict</code></td>
+<td><code>§CODE_DICT app=viewer+modeller+erp files=963 parse_errors=0 … same_as_sqlite=3858/3858 … diff=0 dynamic=360 unknown=461 (… no_table=295 …) … handles=245 hand_row_saves=95</code></td>
+<td>the dictionary still reads all of it; <code>unknown</code> 448 → 461 (F5)</td>
+</tr>
+<tr>
+<td><code>code-facts broken --base 79351262c</code></td>
+<td><code>§BROKEN … fields=2105-&gt;2106 gone=0 lost_writer=0 new_no_writer=1 read_sites=1 (app=0 tests=1) set_never_read=288-&gt;288 … verdict=TESTS-ONLY</code></td>
+<td>no app line reads a field nothing sets; the one row is not code (F6)</td>
+</tr>
+<tr>
+<td><code>code-facts contract</code></td>
+<td><code>§TABLE_CONTRACT_ALL apps=3/3 viewer=PASS modeller=PASS erp=PASS</code> (108/108 · 67/67 · 203/203)</td>
+<td>every writer the dictionary SEES is declared (F1 is what it does not see)</td>
+</tr>
+<tr>
+<td><code>code-facts pure</code></td>
+<td><code>§CORE_PURE files=132 parse_fail=0 forbidden=0 red_control=detected verdict=PASS</code></td>
+<td>CLOCK RULE kept</td>
+</tr>
+<tr>
+<td><code>code-facts advise &lt;file&gt; --rules all</code>, the 20 changed app files</td>
+<td>warning=0 · information=27 (all <code>unknown-table</code>, F5) · hint=0 · 2 files answered <em>"is not a file of viewer / modeller / erp"</em></td>
+<td>nothing CI would fail; two files it cannot judge (F1)</td>
+</tr>
+<tr>
+<td><code>code-facts unread --twice</code></td>
+<td><code>§UNREAD fields=2106 set_never_read=288 … defined_twice=6</code></td>
+<td>both reported ratchets unchanged</td>
+</tr>
+<tr>
+<td>W-DICT-SAVE</td>
+<td><code>§DICT_SAVE_W sites=117 … moved_proved=117/117 … text_same=117/117 … new=2 new_proved=2/2 … stays=15 … planted=19/19 red=12/12 verdict=PASS</code></td>
+<td>the two new saves of <code>model_views</code> are declared and proved</td>
+</tr>
+<tr>
+<td><code>code-facts ratchet</code> (all 29, not only the gate)</td>
+<td><code>§RATCHET ratchets=29 measured=25 not_measured=4 same=18 better=3 worse=4 … verdict=FAIL</code></td>
+<td>four WORSE, none gated (F7)</td>
+</tr>
+<tr>
+<td><code>code-facts cost 79351262c</code></td>
+<td><code>§DEPLOY_COST app=erp … boot_delta=+24502 … new_boot=1</code> (<code>erp/ad_mfg_routing_overlay.js</code>) · modeller <code>boot_delta=0</code> · viewer <code>boot_delta=-108</code></td>
+<td>the range's own start-up cost: one new ERP boot file</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict by change (by hand).</strong>
+- <strong>ERP parity (<code>model_post.js</code> <code>Doc_Order</code> + <code>updateProductPOOrder</code>, <code>model_cost.js</code> <code>histRows</code>, <code>model_banktransfer.js</code>, <code>model_order.js</code>,
+  the Matching form line in <code>idempiere.html</code>): in the frame.</strong> Each hunk cites its Java <code>file:line</code>, reads and writes through <code>trx</code>,
+  takes no clock; <code>DOC.c_order</code> is legacy's own Doc factory keyed by table, not a per-window branch. Nothing to do.
+- <strong><code>erp/ad_mfg_routing_overlay.js</code> (new): in the frame</strong>, declared on its two lines of <code>erp/questions.json</code>. Its 13 statements are
+  <code>UNKNOWN no_table</code> in the dictionary (F5).
+- <strong>Modeller 2D (<code>viewer/grid_overlay.js</code>, <code>grid_views.js</code>, <code>grid_config.js</code>, new <code>common/model_views.js</code>): the direction is the
+  frame's own</strong> (seven presets and a door-counting rule in code became ROWS of a table: the three viewer files +139 / −283, the new shared file
+  +117; the save goes through
+  <code>DictSave</code>, declared with <code>dict_save_freeze.js --new</code>, the writer is on its <code>questions.json</code> line). <strong>Two deviations, both forced by
+  ONE hole in the tooling (F1):</strong> a second, hand-written save of the table in the shared file, and the table's CREATE restated in the viewer.
+- <strong>RVT pin, IFC grid reader, witnesses:</strong> no dictionary-visible change.</p>
+<p><strong>Findings (each becomes an item of letter R; none is a defect of behaviour: no witness was red).</strong>
+- <strong>F1. <code>common/</code> is in no app, so the dictionary, the contract, <code>advise</code> and the save ratchet never see it.</strong> Known as "an existing
+  limit" (G2a STATUS) and never specced. MEASURED today with the dictionary's own reader pointed at the folder (<code>build({app:'common'})</code>
+  over the three apps' reference schemas; <code>scripts/code_arch/common_sql_probe.js &lt;bim-ootb root&gt;</code>): <code>§COMMON_SQL files_scanned=89 files_with_sql=22 access_rows=430 … stats statements=379
+  static=302 dynamic=58</code> · <code>§COMMON_SQL_WRITES rows=66 tables=29</code>. Ten of the 22 files are loaded by a page (<code>viewer/modules.json</code> lists
+  all ten, <code>modeller/modules.json</code> three of them); the other twelve are on no app's manifest (ten door / comm files, a tool, a witness). What it has already cost:
+  (a) <code>common/model_views.js</code> says it is "the ONE owner" of <code>model_views</code>, and holds a second, hand-written save of it (<code>writeRows</code>: a
+  column list joined at run time; <code>writeRaw</code> into <code>rvt_x_view</code>) that no app file calls, beside the <code>DictSave</code> one in
+  <code>viewer/grid_overlay.js</code>; (b) the table's CREATE is restated in <code>viewer/grid_overlay.js:66</code> "so the Code Dictionary knows the columns"
+  (a witness, W-MODEL-VIEWS V5, guards the two texts), as <code>viewer/import_db_builder.js</code> restates <code>ifc_grid_axis</code>; (c) 2 of the 15 saves
+  that stay hand-written stay for this reason alone ("the table's CREATE is <code>common/ifc_grid_read.js</code>'s text"); (d)
+  <code>common/room_outline.js</code> writes <code>spatial_structure</code> and <code>rel_contained_in_space</code>, <code>common/storey_raster_build.js</code> writes
+  <code>storey_walkable_raster</code>, on no contract line. → <strong>R1</strong>.
+- <strong>F2. The dictionary ties a local name to a module global by a FILE-WIDE NAME MATCH, and guesses.</strong> Found through the editor's own
+  answer: <code>code-facts complete</code> after <code>DictSave.</code> offers <code>loadStack</code>, <code>openBuildingRules</code>, <code>walkLive</code>, <code>summarize</code> (members of
+  <code>modeller/tools/walk_node.js</code>, which since B3 sets <code>global.DictSave = require(…)</code> and is therefore read as the PUBLISHER of
+  <code>DictSave</code>). Wider: <code>gen_code_dict.js</code> <code>scanFile</code> marks a variable as "stands for a global" when the first 400 characters of its
+  initialiser MENTION <code>&lt;root&gt;.Name</code> or a <code>require('./…')</code> (a regex over source text), and keeps that by NAME for the whole file.
+  MEASURED by an independent probe (the declarator's AST shape, per function; <code>scripts/code_arch/global_alias_probe.js &lt;bim-ootb
+  root&gt;</code>): <code>§ALIAS_PROBE2 global_use_rows=4228
+  via_a_local_name=3196 right=707 wrong=1401 (of which a_parameter=82) not_judged=1088 … globals_with_a_wrong_member=118</code>. Examples:
+  <code>r = A.db.exec(…)</code> counted 86 times as <code>SurfaceR10</code> (<code>viewer/streaming.js</code>), <code>res = SA.materializeZones(…)</code> 50 times as
+  <code>ScheduleGate</code>, <code>g = new window.THREE.Group()</code> 33 times as <code>Bonsai</code>, <code>d = window.BimDecoder.decode(q, ctx)</code> (the RESULT) 22 times as
+  <code>BimDecoder</code>. It feeds the completion list after a global's name, <code>CF_GlobalUse</code>, and the calls the dictionary follows through a
+  module. <strong>The probe's own doubt, said:</strong> 1,088 rows it does not judge (the name is bound in an enclosing function), and at least one
+  group of 24 it calls wrong is right (a guarded <code>globalThis.DictSave || require(…)</code> beside a second declarator of the name): read the
+  count as "well over a thousand"; R2's witness settles every row. This is G13's defect (the shared object tied by name, 1,611 wrong
+  sites → 0) left standing for module globals. <strong>The
+  tooling never guesses: this is the lane's own rule broken, and the lane's own B3 line exposed it.</strong> → <strong>R2</strong>.
+- <strong>F3. The review itself was hand work.</strong> Four verbs, one loop over the changed files, two scripts written for the day. The
+  questions are the same at every review. → <strong>R3</strong>.
+- <strong>F4. Where the frame held, the session had to know the ritual</strong> (freeze <code>--new</code>, the <code>questions.json</code> line, the restated CREATE):
+  nothing in the editor says "this is a save, write it this way" while the line is typed. → <strong>R4</strong>.
+- <strong>F5. <code>unknown</code> rose 448 → 461 and nothing gates it</strong>: the ERP's reference schema is the bare seed, so the routing overlay's 13
+  statements on <code>ad_workflow</code> / <code>ad_wf_node</code> (and 282 older ones: <code>ad_message</code>, <code>m_costdetail</code>, <code>ad_sysconfig</code>, <code>c_cash</code> …) read "no
+  such table". The code plainly uses these tables at run time; where each is created (a patch, an overlay, the boot) is R9b's first
+  measurement, not a claim of this review. → <strong>R9b</strong> (measure first).
+- <strong>F6. The field index walks the folder, not git's list</strong>: an ignored Playwright report from May (<code>test-results/index.html</code>) is read
+  as code; <code>broken</code> printed <code>verdict=TESTS-ONLY</code> where the true answer is CLEAN (a fresh worktree of the same main reads <code>fields=2105</code>,
+  and its gate <code>app_surface_phantom 133 133 SAME</code>). → <strong>R9a</strong>.
+- <strong>F7. The reported ratchets move and nobody is told.</strong> The full <code>ratchet</code> (about five minutes) is in no gate and no review. Today,
+  against baselines of 2026-12-20 / 21: <code>app_surface_phantom</code> 133 → 134 (it IS gated, and CI reads 133: the extra one is F6's ignored
+  file, so on a developer's machine the gate can fail for a file git does not hold) · <code>f2_boot_bytes_erp</code> 6,304,373 → 6,376,490
+  (+1.14 %, over its 1 % margin; +24,502 of it in this range, the rest before) · <code>f2_boot_bytes_modeller</code> 2,136,747 → 2,160,692
+  (+1.12 %, all before this range) · <code>sustain_longest_own_file_lines</code> 4,921 → 4,938 (<code>viewer/streaming.js</code>, 2026-12-21, before this
+  range). Better: <code>witnesses_with_proves</code> 33 → 48, <code>functions_outlined</code> 20,217 → 20,335, <code>sustain_cochanged_pairs</code> 16 → 15.
+  The baselines were NOT moved by this review (a worse number is accepted with a why, by its lane). → <strong>R3</strong> (its <code>ratchet</code> rows);
+  the three numbers are on the resume block's "handed to other lanes as information" list: RVT (<code>streaming.js</code>), ERP / Mfg (the
+  routing overlay is 24.5 KB at every ERP start for 13 rows), the Modeller's start-up bytes.</p>
+<p><strong>STATUS — Q.</strong> ✅ review done 2026-12-23 (this section). The fixes are letter R's items; the two lanes whose files F1 names
+(Modeller 2D: <code>common/model_views.js</code>, <code>viewer/grid_overlay.js</code>; the room walker: <code>common/room_outline.js</code>) are told when R1's builder
+starts, not before: nothing of theirs is wrong today.</p>
+<hr />
+<h2 id="r-the-editor-next-what-would-make-writing-here-more-intuitive-without-an-assistant-owner-2026-12-23-specs-nothing-built">R — THE EDITOR, NEXT: what would make writing here more intuitive without an assistant   (owner 2026-12-23; specs, nothing built)<a class="headerlink" href="#r-the-editor-next-what-would-make-writing-here-more-intuitive-without-an-assistant-owner-2026-12-23-specs-nothing-built" title="Permanent link">&para;</a></h2>
+<p><strong>Checked against this file first</strong> (the owner's order). Already built, so NOT proposed again: hover / F12 / references on the shared
+object's fields and on table names · the § tag lens with the last logged value · outline, callers, impact of the function under the
+cursor · the touch panel (three pictures) · completions from the dictionary (I1) · warnings on save (I2) · insert the house pattern
+(I3) · <code>new</code> (E1) · the <em>What did my change break?</em> button (O4) · the drill (H4) · Run and Ship, the Bump button. Already planned:
+F12 / hover on a local alias of the shared object (O7b) · the gate runs the impact's witnesses (⛔ G1, the owner's) · one loader for
+the browser seat (⛔ G4). <strong>Not in this file before today:</strong> every item below (searched: <code>common/</code> as a limit only; no line on a
+review verb, on <code>DictSave</code> in the editor, on a table-side <code>broken</code>, on legacy citations, on running witnesses from the editor, on a
+walkthrough).</p>
+<p><strong>The thread.</strong> An assistant is asked four things: <em>what is this, how do I write it here, what did I break, is it reviewed.</em> Letters
+A to O answer the first and the third for what the dictionary reads. R1 and R2 make what it reads TRUE and WHOLE (an editor that
+offers a wrong member teaches distrust faster than an empty list does); R3 to R8 put the remaining answers under the cursor.
+<strong>Order: R1 → R2 → R3 → R4; R5 to R9 in any order.</strong> Rules as every letter: dev-side only, ONE lib per verb that the terminal and the
+add-on both call, rows first, a witness with an independent side, a planted case and a red control, INCONCLUSIVE on an empty
+population, one bim-ootb PR per item, tracker issue first.</p>
+<h3 id="r1-common-in-the-dictionary-the-fourth-app-ready-first-tell-the-live-sessions-once-before-the-merge">R1 — <code>common/</code> in the dictionary: the fourth app   (READY; first; tell the live sessions once, before the merge)<a class="headerlink" href="#r1-common-in-the-dictionary-the-fourth-app-ready-first-tell-the-live-sessions-once-before-the-merge" title="Permanent link">&para;</a></h3>
+<p><strong>Why.</strong> Finding F1: 379 statements, 66 writes on 29 tables, outside every check; a shared file cannot be written "through the
+dictionary" at all today, so sessions restate DDL and write a second save.
+<strong>Decided (session, table-first; do not re-open).</strong> (1) <code>common</code> is a fourth <code>CF_App</code>: every <code>common/**/*.js</code> outside <code>tests/</code> and
+<code>lib/</code> gets its <code>CF_Module</code> row and its statements their <code>CF_TableAccess</code> rows, judged against the UNION of the three apps'
+reference schemas plus the folder's own static DDL. (2) <code>CF_Module</code> gains <code>LoadedBy</code>: the apps whose <code>modules.json</code> lists the file
+(the manifest is the one list); empty = a command-line or door file. (3) An app's reference schema takes the static DDL of the
+common files its manifest lists, so a table a shared file creates is KNOWN to the app without a restated CREATE. (4) The contract:
+a writer is declared ONCE, where it lives: <code>common/questions.json</code>, written by <code>--declare</code> at the first build (a declaration of what
+is, reviewed as a list, not a fix), and <code>W-TABLE-CONTRACT --app common</code> is the fourth CI line. (5) <code>hand_written_row_saves</code> counts
+the common files a Viewer or Modeller manifest lists (the shapes <code>DictSave</code> writes); the number RISES by what is found: moved in the
+same PR where the freeze script can pair them, else <code>--stays "&lt;reason&gt;"</code>, the baseline moved with <code>--accept … --why</code>. (6) <code>advise</code>,
+<code>pattern</code>, <code>complete</code>, <code>impact</code>, <code>q</code> work on a common file as on any other. (7) The door and comm files are READ and listed; none is
+edited (their lanes).
+<strong>Build.</strong> <code>scripts/gen_code_dict.js</code>: <code>APPS</code> gains <code>common</code> (<code>listFiles</code> already takes it; line 405's "read for what it publishes"
+branch becomes the app itself for G8 and G10: one scan, not two); <code>defaultRefs('common')</code> = the union; <code>LoadedBy</code> from the three
+manifests; <code>ddlUnits</code> of an app += its listed common files'. <code>devtools/code-facts/advise.js</code>, <code>ratchet.js</code> (<code>isHandRowSave</code> scope),
+<code>scripts/tests/witness_table_contract.js</code> (<code>--app common</code>), <code>.github/workflows/ci.yml</code> (the fourth line, inside the same step).
+Then, in the SAME PR, the two things the new sight makes possible: <code>common/model_views.js</code> <code>writeRows</code> / <code>writeRaw</code> go through
+<code>DictSave</code> (the Modeller 2D lane told first; <code>ModelViews.writeRows</code> is called only by W-MODEL-VIEWS today), and the restated CREATE
+in <code>viewer/grid_overlay.js</code> is removed with W-MODEL-VIEWS V5 kept green (its two texts become one). <code>ifc_grid_axis</code> follows only if
+its two <code>stays</code> rows then freeze cleanly; else they keep a new reason.
+<strong>Witness</strong> <code>scripts/tests/witness_code_dict_common.js</code>, <code>§CODE_DICT_COMMON files= with_sql= access_rows= writes= tables= same_as_hand=
+loaded_by_same= app_schema_knows= contract= advise_answers= planted= red= verdict=</code>: C1 the rows of five named files equal a hand list
+written apart (file, line, table, mode read from the text: <code>model_views.js</code> 7 rows, <code>room_outline.js</code>, <code>storey_raster_build.js</code>,
+<code>ifc_grid_read.js</code>, <code>comm/comm_store.js</code> first ten) · C2 <code>LoadedBy</code> equals a plain read of the three <code>modules.json</code> · C3 a Viewer
+statement on <code>model_views</code> is <code>EXACT</code> with the CREATE in <code>grid_overlay.js</code> REMOVED in a scratch copy (<strong>red:</strong> on today's generator it
+is <code>UNKNOWN no_table</code>) · C4 a planted <code>common/zz_writer.js</code> (<code>git add</code>ed) is <code>UNDECLARED</code> for <code>--app common</code> · C5 <code>advise
+common/model_views.js</code> no longer says "not a file of" · INCONCLUSIVE when the folder has no SQL. Before / after: the three apps'
+<code>§CODE_DICT</code> lines keep <code>diff=0</code> and their <code>exact</code> may only rise.
+<strong>Expect, and say in the PR:</strong> <code>code_dict_handles</code> rises (new handle names live in common: <code>O.db.run</code>, <code>pk.run</code>, <code>b.run</code>, <code>s.run</code>):
+<code>--accept</code> with the list as its why; <code>dynamic</code> rises by common's 58: the gate compares like with like, so the baseline is re-taken
+once for the fourth app with its why. <strong>Guide:</strong> Technical Guide, the apps table and "What the dictionary does not read" (the limit
+is withdrawn); Developer Guide §4 one line.</p>
+<h3 id="r2-a-module-globals-local-name-tied-by-its-declaration-ready-after-r1-one-scan-to-change-not-two">R2 — A module global's local name, tied by its declaration   (READY; after R1: one scan to change, not two)<a class="headerlink" href="#r2-a-module-globals-local-name-tied-by-its-declaration-ready-after-r1-one-scan-to-change-not-two" title="Permanent link">&para;</a></h3>
+<p><strong>Why.</strong> Finding F2: well over a thousand of 3,196 alias-tied rows are wrong by an independent count (the probe says 1,401, with its
+doubt stated in F2); the completion offers members that do not exist. G13 did this for the shared object; module globals were left on the name match.
+<strong>Decided.</strong> A local name stands for a global ONLY when the declarator that binds it for that use holds the global itself: <code>NAME</code>,
+<code>&lt;root&gt;.NAME</code>, <code>require('&lt;path&gt;')</code> whose file publishes it, or a <code>&amp;&amp;</code> / <code>||</code> / <code>?:</code> of those with null-ish or <code>typeof</code> guards, and
+nothing else. Bound per scope by the parse (the G13 machinery: <code>eslint-scope</code>, with its known pooling for a script's top-level
+<code>var</code>), never by a slice of source text. A call's RESULT, a member of the global (<code>window.Bonsai.oplog</code>), a parameter, a <code>new</code>
+are NOT the global: no row. A file PUBLISHES a name only when it assigns its OWN object: <code>&lt;root&gt;.NAME = require('&lt;other file&gt;')</code>
+installs another file's global and publishes nothing (the <code>walk_node.js</code> case). A use that was tied before and is not now is not
+lost silently: it is counted (<code>untied_now=</code>) and the ten largest groups printed, as G13 printed its wrong-function sites.
+<strong>Build.</strong> <code>scripts/gen_code_dict.js</code> <code>scanFile</code> (the <code>aliases</code> map becomes per binding; the <code>rootPubs</code> rule), the copy of the
+binding gate in the add-on if it reads one (<code>lib/app_surface_index.js</code> holds G13's; check which the completion reads).
+<strong>Witness</strong> <code>scripts/tests/witness_code_dict_globals.js</code>, <code>§CODE_DICT_GLOBALS rows= via_local= right= wrong= not_judged= untied_now=
+publishers_that_install=0 complete_same= planted= red= verdict=</code>: the independent side is THIS review's probe, moved into the witness
+as written (<code>scripts/code_arch/global_alias_probe.js</code>: the declarator's AST shape per function; it shares no code with the generator): <code>wrong=0</code> · planted file: a result,
+a member, a parameter, a <code>new</code>, an installer, and one true alias of each allowed form → rows for the true ones only · <code>complete</code>
+after <code>DictSave.</code> offers exactly the engine's verbs in use (hand list from <code>common/dict_save.js</code>'s export) · <strong>red:</strong> today's
+generator fails <code>wrong=0</code> by more than a thousand rows and offers <code>loadStack</code>. The probe's own false alarm (the guarded <code>||
+require(…)</code> form beside a second declarator) is fixed in the witness FIRST, with a planted case of it. <code>not_judged</code> (bound in an enclosing function) must fall to 0 or be listed.
+<strong>Expect:</strong> <code>CF_GlobalUse</code> shrinks by about a third; <code>code_dict_ambiguous_calls</code> can only fall. <strong>Guide:</strong> Technical Guide "How a
+name is tied" gains the module-global rule beside R14.</p>
+<h3 id="r3-code-facts-review-the-review-of-a-branch-as-rows-and-a-button-ready-needs-r1-for-the-common-rows">R3 — <code>code-facts review</code>: the review of a branch as rows, and a button   (READY; needs R1 for the common rows)<a class="headerlink" href="#r3-code-facts-review-the-review-of-a-branch-as-rows-and-a-button-ready-needs-r1-for-the-common-rows" title="Permanent link">&para;</a></h3>
+<p><strong>Why.</strong> Finding F3. A reviewer (and the author before the push) asks the same questions every time; today that is four verbs, a
+loop and judgement about which ratchet moved why. An assistant would be asked "review my branch": this is that answer from facts.
+<strong>Build.</strong> <code>devtools/code-facts/review.js</code> <code>review({ root, base })</code> → rows <code>Kind | File | Line | What | Verdict | Do</code>, from TWO
+dictionaries (the base's, built once per commit and cached where <code>broken</code> already keeps its base index; the tree's), no new
+measurement of its own:
+| Kind | Row when | Verdict |
+|---|---|---|
+| <code>table</code> | a table is created, or first written / first read by this change | INFO; DECLARE when the contract lacks the line |
+| <code>writer</code> | a file writes a table it did not write at the base | OK (declared) / DECLARE |
+| <code>save</code> | a row save added: through <code>DictSave</code> (OK, with its freeze row) or hand-written (MOVE, or its <code>stays</code> reason) | OK / MOVE / STAYS |
+| <code>sql</code> | a statement that is <code>DYNAMIC</code>, <code>UNKNOWN</code> or <code>PARTIAL</code> and was not at the base | LOOK, with SQLite's own message |
+| <code>field</code> | a shared-object field first set / first read; a read with no writer (<code>broken</code>'s rows) | OK / BROKEN / UNREAD |
+| <code>global</code> | a new published global; a function now defined twice | INFO / TWICE |
+| <code>tag</code> | a § tag added or no longer printed (who read it: the witnesses that name it) | INFO / LOOK |
+| <code>witness</code> | a witness added or changed: has it a <code>PROVES:</code> line, is it in the fast tier, does it hard-code a home path | OK / LOOK |
+| <code>ratchet</code> | each gated or reported ratchet whose value differs from the base | BETTER / WORSE with <code>--where</code> rows |
+| <code>unseen</code> | a changed file the dictionary cannot read (not an app's file, a parse error) | LOOK: said, never silent |
+The verb <code>code-facts review [--base origin/main] [--md]</code> (<code>--md</code> = the same rows as a table for a pull request's text); the add-on
+command <em>Code Facts: Review my branch</em> → the rows in the Problems list (MOVE / DECLARE / BROKEN as warnings, the rest as
+information), each with its file and line. It runs nothing but the two dictionary builds; it never edits.
+<strong>Witness</strong> <code>devtools/code-facts/tests/witness_review.js</code>, <code>§REVIEW_W kinds= rows= same_as_parts= planted= caught= md_same= addon_same=
+quiet_on_main= red= verdict=</code>: on a temp git repo with one planted change per kind → one row each at the right line · the <code>field</code> rows
+equal <code>broken</code>'s, the <code>writer</code> rows equal the contract's undeclared list, the <code>ratchet</code> rows equal <code>ratchet --gate</code>'s (the parts are
+IMPORTED, the witness proves the sum equals them) · on main against itself: 0 rows · the range of THIS review
+(<code>79351262c..335ae5921</code>) gives at least the rows of letter Q's table (a recorded population: 2 <code>save</code> OK in <code>grid_overlay.js</code>, 3
+<code>writer</code> rows, 13 <code>sql</code> LOOK in <code>erp/ad_mfg_routing_overlay.js</code>, 2 <code>unseen</code> before R1) · <strong>red:</strong> a version that diffs file lists only reports nothing for a
+changed statement inside an unchanged function name.
+<strong>Guide:</strong> JASAD Developer Guide §5 "Before you ask for a review"; bim-ootb <code>.github/PULL_REQUEST_TEMPLATE.md</code> gains one line: paste <code>review --md</code>.</p>
+<h3 id="r4-the-dictionary-save-in-the-editor-offered-checked-moved-ready">R4 — The dictionary save in the editor: offered, checked, moved   (READY)<a class="headerlink" href="#r4-the-dictionary-save-in-the-editor-offered-checked-moved-ready" title="Permanent link">&para;</a></h3>
+<p><strong>Why.</strong> Finding F4. <code>DictSave</code> is the house way to save a row and the only shape the editor says nothing about: I1 completes
+inside SQL strings, I2 judges SQL literals, the freeze ritual lives in a README.
+<strong>Build (three parts, one PR; each part is rows from ONE lib <code>devtools/code-facts/save_assist.js</code>).</strong>
+- <strong>Offered.</strong> In <code>DictSave.&lt;verb&gt;(db, '|'</code> the table names (as I1's <code>FROM</code> place: this app's, most written first); in the object
+  literal of the values and of the where, the table's columns not yet named, with type and NOT NULL from the reference schema
+  (<code>CF_Table.Columns</code> holds names only today: the lib asks SQLite <code>PRAGMA table_info</code> on the reference, as G0 does).
+- <strong>Checked (rule <code>save-shape</code> of <code>advise</code>, on save).</strong> Warning where CI's W-DICT-SAVE would fail: a <code>DictSave</code> call with no row in
+  <code>common/tests/dict_save_sites.json</code> (quick fix: run <code>dict_save_freeze.js --new &lt;file&gt;:&lt;line&gt;</code>, or freeze-first when it is a move);
+  Information: a column the table does not have, a NOT NULL column without a default that an <code>insert</code> leaves out. Hint on a
+  hand-written row save (the ratchet's own <code>isHandRowSave</code>): "a row save: <em>Move it into the dictionary save</em>".
+- <strong>Moved (code action <em>Code Facts: Move this save into the dictionary save</em>).</strong> On a hand-written row save: (1) the freeze, dry;
+  refused → the reason shown, nothing changes; (2) the freeze written; (3) the statement replaced by the <code>DictSave</code> call built from
+  the frozen row itself (<code>verb</code>, the column list of the SQL paired with the <code>args</code> source texts: the same pairing W-DICT-SAVE
+  proves); (4) W-DICT-SAVE run for that one site, its line shown. One undo step restores the line; the freeze row is dropped by
+  <code>--drop</code> if the person undoes. It writes one line of one file and one row of the sites file, after showing both.
+<strong>Witness</strong> <code>devtools/code-facts/tests/witness_save_assist.js</code>, <code>§SAVE_ASSIST_W places= offered_same= rules= caught= moves= proved= refused_said=
+undo_clean= addon_same= planted= red= verdict=</code>: offered columns at 20 real <code>DictSave</code> places equal <code>PRAGMA table_info</code> minus the keys
+written · each rule caught on a planted file, 0 warnings on main (<code>false_alarms=0</code> over every file) · the move applied in a scratch
+copy to every hand-written save the freeze accepts dry (a measured population; <code>viewer/schedule_author_ui.js:211</code> is one) → each
+<code>moved_proved</code>, text same · a refused site (<code>viewer/scene.js:801</code>: values not an array literal) changes nothing and says why ·
+<strong>red:</strong> a move that builds the call from the SQL alone (not the frozen args) mispairs a statement whose values are reordered.
+<strong>Not built here:</strong> moving a fenced file's save for real (B4, the owner's); the action refuses a fenced file with the fence's own why.
+<strong>Guide:</strong> JASAD Developer Guide §5.2; the JASAD rule's <code>DictSave</code> bullet shrinks to "press the action; it freezes, moves and proves".</p>
+<h3 id="r5-code-facts-broken-tables-what-did-my-table-change-break-ready">R5 — <code>code-facts broken --tables</code>: what did my table change break   (READY)<a class="headerlink" href="#r5-code-facts-broken-tables-what-did-my-table-change-break-ready" title="Permanent link">&para;</a></h3>
+<p><strong>Why.</strong> <code>broken</code> lists reads of a FIELD nothing sets, "as an editor lists compile errors". The other half of what a type system
+would catch here is a table or column changed under its readers. The dictionary already lets SQLite prepare every statement.
+<strong>Build.</strong> <code>devtools/code-facts/broken.js</code> gains the table side: every statement that was <code>EXACT</code> or <code>PARTIAL</code> at the base and is
+<code>UNKNOWN</code> now (no such table, no such column, column count), as <code>file:line · the statement · SQLite's message · the DDL line that
+changed</code>; and each <code>DictSave</code> call whose column is gone. Same exit rule (1 when app code is in the list), same button (O4's command
+shows both lists). A statement that was already UNKNOWN is not listed (it is not this change's).
+<strong>Witness</strong> in W-BROKEN: a temp repo where a CREATE loses a column three statements name → the three, at their lines; a renamed
+table → its readers; a statement fixed in the same change → not listed · <strong>red:</strong> the field-only <code>broken</code> reports CLEAN.
+<strong>Guide:</strong> JASAD Developer Guide §4 beside <code>broken</code>. A course exercise: lesson 3, "rename a column and read the list".</p>
+<h3 id="r6-the-legacy-citation-as-a-link-and-a-table-cf_port-ready">R6 — The legacy citation as a link and a table: <code>CF_Port</code>   (READY)<a class="headerlink" href="#r6-the-legacy-citation-as-a-link-and-a-table-cf_port-ready" title="Permanent link">&para;</a></h3>
+<p><strong>Why.</strong> THE FRAME is recognition: an iDempiere person knows <code>MInvoice.completeIt</code>, not our file names. The ERP code already
+cites its Java source at each port (about 1,100 comment lines in 250 files naming 499 Java files, by a text count: re-measure by
+the parser's comment list). Nothing reads those lines: a person cannot ask "where is <code>Doc_Order.updateProductPO</code> here?" nor click
+a citation.
+<strong>Decided.</strong> A citation is a comment the dictionary reads, as <code>PROVES:</code> and <code>// KEEP:</code> are: <code>&lt;Class&gt;.java:&lt;line&gt;[-&lt;line&gt;]</code> (the
+path optional) inside a comment, tied to the function it sits in or directly above. <code>CF_Port</code>: <code>File | Line | FunctionName | JavaClass
+| JavaLine | JavaEndLine</code>. Saved questions <code>q @ports-of &lt;JavaClass&gt;[.&lt;method&gt;]</code> (the method through the legacy source when
+<code>bimDevtools.legacyRoot</code> points at a checkout: the line range → the Java method that holds it; without the checkout the class only,
+and it says so) and <code>q @port &lt;file&gt; &lt;function&gt;</code>. In the editor: the citation is a link (a <code>DocumentLinkProvider</code>; with no legacy
+checkout the link is absent and the hover says which setting to fill); <em>Code Facts: Find the port of a Java class…</em>.
+<strong>Witness</strong> <code>§CODE_DICT_PORTS citations= tied= classes= no_function= links_same= bad_line= planted= red= verdict=</code>: the rows of 30 citations
+equal a hand list · with a legacy checkout, <code>bad_line</code> = citations whose line is beyond the Java file's end (a stale citation is a
+finding, listed, not failed) · planted: a citation in a string is not one · <strong>red:</strong> a regex over the whole text takes it.
+<strong>Guide:</strong> Developer Guide, the KEYWORDS frame: "ask for the Java name".</p>
+<h3 id="r7-run-the-witnesses-of-my-change-from-the-editor-ready-it-gates-nothing-g1-stays-the-owners">R7 — Run the witnesses of my change, from the editor   (READY; it gates nothing: ⛔ G1 stays the owner's)<a class="headerlink" href="#r7-run-the-witnesses-of-my-change-from-the-editor-ready-it-gates-nothing-g1-stays-the-owners" title="Permanent link">&para;</a></h3>
+<p><strong>Why (measured 2026-12-23, FILM 11's rehearsal).</strong> Two lines changed in one file (<code>viewer/schedule_author_ui.js</code>), and <code>impact
+--changed</code> answers <code>§IMPACT_CHANGED functions=2 witnesses=96 proves=0 names=96 never_run=90 verdict=LISTED</code>: ninety-six tests name the
+file, none states what it proves, ninety have no recorded run. A list that long is not an instruction. So the rows are RANKED and the
+list cut: a <code>PROVES</code> row first, then a NAMES row whose last verdict is a recorded PASS, then the fast tier; the rest counted in one
+line ("and N more that only name the file"), <code>--all</code> prints them.
+<strong>Build.</strong> <em>Code Facts: Run the witnesses of my change</em>: the rows of <code>impact --changed</code>, those that are in
+<code>tests/ci_fast_tier.json</code> (node only, under its <code>limit_s</code> of 10) run one at a time in the terminal under <code>nice</code>, each verdict line
+(PASS / FAIL / INCONCLUSIVE, read from the § log, never from the exit code alone) written to the Problems list at the witness's
+<code>PROVES</code> target and to <code>~/.cache/bim_witness/</code>; every other row is LISTED with why it was not run (a browser, the pilot, over the
+limit). The lens above a function gains "proved by N · last PASS <date>" from <code>CF_WitnessProof</code> and that cache.
+<strong>Witness:</strong> a temp repo with one passing, one failing, one empty-population witness → three verdicts at the right targets; a
+witness outside the fast tier is listed, not run · <strong>red:</strong> a runner that trusts exit codes calls the empty one PASS.</p>
+<h3 id="r8-the-quick-start-as-the-editors-own-walkthrough-ready-small">R8 — The Quick Start as the editor's own walkthrough   (READY; small)<a class="headerlink" href="#r8-the-quick-start-as-the-editors-own-walkthrough-ready-small" title="Permanent link">&para;</a></h3>
+<p><strong>Build.</strong> <code>contributes.walkthroughs</code> in the add-on's <code>package.json</code>, GENERATED from <code>docs/JASADQuickStart.md</code>'s step tables by a
+script (one source: the page), each step completing on the command it names (<code>onCommand:codeFacts.dictBuild</code> …). VS Code shows it on
+first install: the first hour needs no browser tab. <strong>Witness:</strong> W-QUICKSTART-DOC gains <code>walkthrough_steps= same_as_page=</code>; a step
+naming a command the add-on does not register FAILS.</p>
+<h3 id="r9-two-small-repairs-ready-small-one-pr">R9 — Two small repairs   (READY; small; one PR)<a class="headerlink" href="#r9-two-small-repairs-ready-small-one-pr" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>R9a. The field index reads git's list</strong> (tracked + untracked-not-ignored), as the dictionary does: <code>scripts/gen_app_surface.js</code>
+  walks with <code>readdirSync</code> and read an ignored Playwright report (F6). Witness: W-BROKEN on this tree says CLEAN; a planted ignored
+  file with <code>APP.zzz</code> adds no field · <strong>red:</strong> today's walker adds it.</li>
+<li><strong>R9b. The ERP's reference schema: measure first.</strong> 295 statements read "no such table" (F5). Count how many prepare against the
+  BOOTED database (seed + <code>erp/patches/*.sql</code> + the overlays' <code>ensure</code>, built headless in node as the parity witnesses boot it). If
+  most do: the reference becomes that file, cached per patch hash; <code>unknown</code> then joins the gated ratchets (it could not while its
+  count depended on the machine). If they do not: say what they are and leave it.</li>
+</ul>
+<h3 id="status-r-the-builder-appends-here">STATUS — R (the builder appends here)<a class="headerlink" href="#status-r-the-builder-appends-here" title="Permanent link">&para;</a></h3>
+<ul>
+<li>2026-12-23: specced by the review's session; nothing built.</li>
+</ul>
+<hr />
+<h2 id="s-for-the-owner-lines-proposed-for-the-jasad-rule-how-an-ai-assisted-session-writes-here-owner-2026-12-23-do-propose-proposed-not-applied">S — FOR THE OWNER: lines proposed for the JASAD rule (how an AI-assisted session writes here)   (owner 2026-12-23: <em>"do propose"</em>; PROPOSED, not applied)<a class="headerlink" href="#s-for-the-owner-lines-proposed-for-the-jasad-rule-how-an-ai-assisted-session-writes-here-owner-2026-12-23-do-propose-proposed-not-applied" title="Permanent link">&para;</a></h2>
+<p>The rule lives in bim-ootb <code>devtools/code-facts/README.md</code> §"The JASAD rule" (one link line in each <code>CLAUDE.md</code>). Its four
+points stand. Each line below comes from something a session did in the reviewed range or in this lane's last week; none is taste.
+On his "yes" they go into that section as points 5 to 10 (one bim-ootb PR), and lines 5 and 6 become checks as R3 lands.</p>
+<ol>
+<li><strong>Ask before you write, and paste the answer.</strong> A pull request that changes app code carries the rows of <code>code-facts review --md</code>
+   (until R3: <code>broken</code>, <code>contract</code>, <code>advise</code> of each changed file). <em>Why: the reviewed range passed every gate; what it missed was
+   in no gate's sight, and nobody was shown that.</em></li>
+<li><strong>A file the tools cannot read is said, not worked around.</strong> If <code>advise</code> answers "not a file of …", or a statement is <code>UNKNOWN</code> /
+   <code>DYNAMIC</code>, the pull request says so in one line and names the roadmap item; it does not restate a CREATE or keep a second save
+   to satisfy a tool. <em>Why: <code>model_views</code> (F1).</em></li>
+<li><strong>One owner, one save.</strong> A table's save is written once. A helper that "also can write" the table is a second implementation
+   until something calls it; do not ship it. <em>Why: <code>ModelViews.writeRows</code>, called only by its witness.</em></li>
+<li><strong>Rules become rows, and the PR counts what it deleted.</strong> When a change replaces cases in code by data (a preset, a per-class
+   branch), its text gives lines + / − and names the special cases gone. <em>Why: the Modeller 2D change did exactly this (its three viewer
+   files lost 283 lines and gained 139); it is the standard, said so the next session copies it.</em></li>
+<li><strong>Cite the oracle at the line, in the form the dictionary will read:</strong> <code>&lt;Class&gt;.java:&lt;line&gt;</code> in the comment of the function that
+   ports it. <em>Why: the ERP hunks all did; R6 turns the habit into navigation.</em></li>
+<li><strong>A tool that surprises you is a finding.</strong> A wrong completion, a hover that names the wrong file, a count that moved for no
+    reason: stop and write it in the lane's file with the command that showed it, before working around it. <em>Why: F2 stood for
+    weeks because every session treated the dictionary's answers as given; one odd completion row was the whole lead.</em></li>
+</ol>
+<p><strong>For the session that only reads this file:</strong> these are PROPOSED. Until the owner answers, the four points of the README are the rule.</p>
 <hr />
 <h2 id="owner-items-specced-so-that-a-yes-starts-the-work-nothing-is-built-before-the-answer">⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)<a class="headerlink" href="#owner-items-specced-so-that-a-yes-starts-the-work-nothing-is-built-before-the-answer" title="Permanent link">&para;</a></h2>
 <ul>
