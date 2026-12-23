@@ -6,7 +6,7 @@
 
 # ERP OOTB — iDempiere Application Dictionary in a Browser
 
-> **New here?** Start with the one-page evaluator companion — **[Migrate & Compare (ERP)](MigrateComparisonPaper.md)** — legacy ERP vs the WASM event-sourced browser, at a glance. This page is the full blueprint.
+> **New here?** Start with the one-page evaluator companion — **[Migrate & Compare (ERP)](../MigrateComparisonPaper.md)** — legacy ERP vs the WASM event-sourced browser, at a glance. This page is the full blueprint.
 >
 > **Retail at scale:** the animated one-pager **[Two messages a day → books to the penny](../RetailScaleStory.html)** proves this engine at 10,000 tills (benchmark `W-POS-WAN-SCALE`, runnable + footnoted).
 
@@ -22,7 +22,7 @@ exported from a live iDempiere PostgreSQL instance, loaded into SQLite through
 [sql.js](https://sql.js.org) (SQLite compiled to WebAssembly), and rendered
 by one generic JavaScript AD engine. No JVM, PostgreSQL, OSGi or server
 process is needed. The construction-project bridge (`C_Project`, see
-[SpatialERP_OOTB.md](SpatialERP_OOTB.md)) is one menu node within the full
+[SpatialERP_OOTB.md](../SpatialERP_OOTB.md)) is one menu node within the full
 AD tree.
 
 **State today (2026-12-23).** The SQLite ERP is a twin of legacy iDempiere: it
@@ -36,7 +36,7 @@ were written from May 2026 onward, as the design was derived. Where a dated
 section has been overtaken, a short note starting **Now** says what holds
 today. Scope, limits and the measured parity with legacy are in
 [§10](#10-scope-and-status); the prior-art comparison is in
-[DistributedERP.md §10](DistributedERP.md#10-comparison-with-related-systems).
+[DistributedERP.md §10](../DistributedERP.md#10-comparison-with-related-systems).
 
 ---
 
@@ -46,21 +46,21 @@ The secured and distributed design, and its proofs, live in their own documents.
 
 | Doc | What it holds |
 |---|---|
-| **[DistributedERP.md](DistributedERP.md)** | The contention map — the **two truths** + *server→serverless* mapping (§0), normal multi-POS day (§3), the guard set (§4), the one real-time op-class (§5), the **dumb facilitator** (§6), determinism (§7), accounting-as-reconciler (§8), the **edge-scenario adversarial suite** (§9), **how we differ on this turf** (§10), and **[sharding the engine by gravity](DistributedERP.md#13-sharding-the-engine-by-gravity-what-arrives-and-when-2026-06-01-spec)** (§13 — op-log mass as the LOD metric; what arrives, and when). |
-| **[LocalFirstPriorArt.md](LocalFirstPriorArt.md)** | How Replicache / ElectricSQL / PowerSync / LiveStore / CRDTs do it — their documented weaknesses, our deterministic-verbs-both-sides lever, the honest shared pain. |
-| **[EnablingTechTimeline.md](EnablingTechTimeline.md)** | The cited technology timeline — what made this possible when; the two compasses. |
-| **[SpatialERP_OOTB.md](SpatialERP_OOTB.md)** | Spatial ERP — the browser-only ERP replacing iDempiereOOTB; §11.5 market timing. |
+| **[DistributedERP.md](../DistributedERP.md)** | The contention map — the **two truths** + *server→serverless* mapping (§0), normal multi-POS day (§3), the guard set (§4), the one real-time op-class (§5), the **dumb facilitator** (§6), determinism (§7), accounting-as-reconciler (§8), the **edge-scenario adversarial suite** (§9), **how we differ on this turf** (§10), and **[sharding the engine by gravity](../DistributedERP.md#13-sharding-the-engine-by-gravity-what-arrives-and-when-2026-06-01-spec)** (§13 — op-log mass as the LOD metric; what arrives, and when). |
+| **[LocalFirstPriorArt.md](../LocalFirstPriorArt.md)** | How Replicache / ElectricSQL / PowerSync / LiveStore / CRDTs do it — their documented weaknesses, our deterministic-verbs-both-sides lever, the honest shared pain. |
+| **[EnablingTechTimeline.md](../EnablingTechTimeline.md)** | The cited technology timeline — what made this possible when; the two compasses. |
+| **[SpatialERP_OOTB.md](../SpatialERP_OOTB.md)** | Spatial ERP — the browser-only ERP replacing iDempiereOOTB; §11.5 market timing. |
 | **[BOM_ENGINE_SPEC.md](BOM_ENGINE_SPEC.md)** · **[DATA_MODEL.md](DATA_MODEL.md)** | The BOM recipe engine (the verb that compiles a building *and* backflushes a POS sale) + the 5-table bridge. |
 | **[IDEMPIERE_2.md](IDEMPIERE_2.md)** · **[PLUGIN_ARCHITECTURE.md](PLUGIN_ARCHITECTURE.md)** · **[ENGINE_CONTRACT.md](ENGINE_CONTRACT.md)** | iDempiere 2.0 — the engine-as-data **model**, the **metadata-first plugin/manifest** (charge-model DR/CR→Acct + masters; no new skill to author), and the **engine↔UI seam** (`read`/`dispatch`/`manifest`/`verbs`/`verify` + role context — where owner/role-of-client is enforced). |
 
 **The twin's current state is kept outside this blueprint.** Read `prompts/SQLiteIDEMPIERE.md` for the parallel run against legacy (its CARDINAL RULE, then the block `▶ NEXT SESSION STARTS HERE`), `docs/LegacyOracleAdapterSpec.md` for the method, `prompts/ERP_MODEL_LAYER.md` for the model layer, `prompts/ERP_IDEMPIERE_UX_PARITY.md` for window behaviour, and `docs/ERPUserGuide.md` for the user guide.
 
 **Proofs.** A *witness* is a script that asserts a tagged log line (a `§` line) and fails when the value is wrong. Each witness below was specified before its code and asserts `replay-hash == live-hash` against a browser sql.js binding:
-- **Witnesses.** Six in-process witnesses pass: W-CHAIN, Merge/G-IDENTITY, W-OWNER/CAS, W-SIGN, W-PERSIST/email-recovery, lease-expiry/value-tiering. Each corresponds to one of the scripts listed below; the secured/durable phase frame is in [§0.20](#020-next-phase--the-secureddurable-axis-ui-poc-frozen-2026-05-31-spec--no-code-yet).
+- **Witnesses.** Six in-process witnesses pass: W-CHAIN, Merge/G-IDENTITY, W-OWNER/CAS, W-SIGN, W-PERSIST/email-recovery, lease-expiry/value-tiering. Each corresponds to one of the scripts listed below; the secured/durable phase frame is in [§0.20](#020-next-phase--the-secureddurable-axis-ui-poc-frozen-2026-05-31-spec--first-witnesses-have-since-landed-see-021).
 - **[scripts/erp_kernel.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/erp_kernel.js)** — the deterministic kernel; exercised by [poc_kernel.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_kernel.js) and [poc_longtail.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_longtail.js).
 - The §9 witnesses, each doubling as the spec for its production change: [poc_chain.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_chain.js), [poc_distributed.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_distributed.js), [poc_sign.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_sign.js), [poc_persist.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_persist.js), [poc_policy.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_policy.js), [poc_identity.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_identity.js). W-CHAIN is implemented in bim-ootb `erp/kernel_ops.js` (`sealChain`/`verifyChain`/`setSigner`, v5). W-SIGN and W-PERSIST have shipped modules beside it (`erp/erp_signer.js`, `erp/erp_persist.js`).
 
-See [§0.20](#020-next-phase--the-secureddurable-axis-ui-poc-frozen-2026-05-31-spec--no-code-yet) for the phase frame (witnesses W-CHAIN/W-SIGN/W-PERSIST/W-OWNER) and [§0.21](#021-g-identity-wired-into-the-kernel--identity-is-an-input-never-computed-2026-06-01-spec--identity) for the landed G-IDENTITY change.
+See [§0.20](#020-next-phase--the-secureddurable-axis-ui-poc-frozen-2026-05-31-spec--first-witnesses-have-since-landed-see-021) for the phase frame (witnesses W-CHAIN/W-SIGN/W-PERSIST/W-OWNER) and [§0.21](#021-g-identity-wired-into-the-kernel--identity-is-an-input-never-computed-2026-06-01-spec--identity) for the landed G-IDENTITY change.
 
 ---
 
@@ -132,7 +132,7 @@ server), but it is not the main merit. The main merit is that the engine can be
 
 That last step turns the map of the engine into the *console you run the engine from*.
 
-[^grail]: **The elusive Holy Grail this project is after.** See [HolyGrail.md](HolyGrail.md) — the author's account (as ADempiere's founding leader) of why editable-rules-live was structurally out of reach inside a code-engine ERP, and why this paradigm reaches it.
+[^grail]: **The elusive Holy Grail this project is after.** See [HolyGrail.md](../HolyGrail.md) — the author's account (as ADempiere's founding leader) of why editable-rules-live was structurally out of reach inside a code-engine ERP, and why this paradigm reaches it.
 
 ### Verification discipline (extract-only)
 The same principle the AD embodies — declare rather than hand-write — is applied here
@@ -779,7 +779,7 @@ holds the full iDempiere corpus. Those long-tail rows sit dormant in the runtime
 gravity (tier 0 = the prefetched settlement spine; cold cells at the tail, fetched on touch).
 Because gravity is a fold over op-log *traversal*, a hot table's walked FK neighbours **co-rank
 and arrive with it** — the closure self-bundles, no banding needed; an unresolved FK draws a
-*stub*, never an invention. Full spec: **[DistributedERP.md §13 — Sharding the engine by gravity](DistributedERP.md#13-sharding-the-engine-by-gravity-what-arrives-and-when-2026-06-01-spec)**.
+*stub*, never an invention. Full spec: **[DistributedERP.md §13 — Sharding the engine by gravity](../DistributedERP.md#13-sharding-the-engine-by-gravity-what-arrives-and-when-2026-06-01-spec)**.
 
 **Reporting too — the "set ones."** iDempiere's preset reports are housed: `AD_PrintFormat`
 / `ad_printformatitem` (present in `ad_seed.db`) + the `RV_*` reporting views (correctly
@@ -2055,10 +2055,10 @@ window `C_Project` as the worked example, three windows wired end to end) is rep
 by the numbers above.
 
 For the prototype's proven-vs-parked record, see [§0.17](#017-p3b-breadth--the-contained-set-thesis-diff-verified-across-o2cp2pgl-2026-05-29-oracle-suite-56--gravity-pass),
-[§0.20](#020-next-phase--the-secureddurable-axis-ui-poc-frozen-2026-05-31-spec--no-code-yet), and the
+[§0.20](#020-next-phase--the-secureddurable-axis-ui-poc-frozen-2026-05-31-spec--first-witnesses-have-since-landed-see-021), and the
 witness scripts ([scripts/](https://github.com/red1oon/BIMCompiler/tree/full/scripts) — `poc_*.js`, each
 asserting `replay-hash == live-hash`). This is not the first SQLite-WASM or local-first system; the prior-art
-floor is in [DistributedERP.md §10](DistributedERP.md#10-comparison-with-related-systems).
+floor is in [DistributedERP.md §10](../DistributedERP.md#10-comparison-with-related-systems).
 
 ---
 
@@ -2484,7 +2484,7 @@ The ~13MB Application Dictionary is compiled to a compact manifest
 ([§13](#13-the-compiled-manifest--ad-as-compiler-input)) that drives rendering;
 the full AD is retained as the source for reference and recompilation, but is
 not loaded wholesale at runtime (it streams by gravity rank,
-[DistributedERP.md §13](DistributedERP.md#13-sharding-the-engine-by-gravity-what-arrives-and-when-2026-06-01-spec)).
+[DistributedERP.md §13](../DistributedERP.md#13-sharding-the-engine-by-gravity-what-arrives-and-when-2026-06-01-spec)).
 The enforcement surface is small: ~150 lines of kernel, five tables, one write
 path (`commitOp`), one audit trail (`kernel_ops`), one accounting projection
 (`journal`).
