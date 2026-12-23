@@ -59,6 +59,10 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | R7 | Run the witnesses of my change from the editor (fast tier only; gates nothing) | 2 Trust | READY | nothing |
 | R8 | The Quick Start as the editor's own walkthrough, generated from the page | 5 Community | READY, small | nothing |
 | R9 | Two small repairs: the field index reads git's list · the ERP reference schema (measure first) | 2 Trust | READY, small | nothing |
+| T1 | `@answers`: a Javadoc-style tag on a function that produces a FACT; the tool names the other producers from every side (lens, table hover, `context`, `q @answers`, a "likely related" hint) | 1 Read / 3 Write | READY (the tag's shape fixed 2026-12-23; the 2D lane plants the first five) | R1 for `common/questions.json` |
+| T2 | What a column MEANS and when that changed, on the fact's row | 1 Read | READY, rides T1 | T1 |
+| T3 | A witnessed building is served under its real name, so its patch reaches it (witness kit) | 2 Trust | READY | tell the witness lane once |
+| T4 | A `W-` name in a header resolves to a witness file; a test that cannot start is listed | 2 Trust | READY, small | nothing |
 | ⛔ S | Six lines proposed for the JASAD rule (how an AI-assisted session writes here) | 3 Write | OWNER | "Add points 5 to 10 of section S to the JASAD rule?" |
 | ⛔ G3 | The add-on as a released install file | 5 Community | ✅ #4249 (WAITING for the next release to carry the file) | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
 | ⛔ G4 | One loader for the viewer / modeller in place of the bookmarks | 4 One door | OWNER | changes shipped plugin files; "Do it now, or after the windows (D1) are in use?" |
@@ -2228,6 +2232,128 @@ On his "yes" they go into that section as points 5 to 10 (one bim-ootb PR), and 
     weeks because every session treated the dictionary's answers as given; one odd completion row was the whole lead.*
 
 **For the session that only reads this file:** these are PROPOSED. Until the owner answers, the four points of the README are the rule.
+
+---
+
+## T — WHO ELSE ANSWERS THIS? Facts, their producers, and names that point at nothing   (owner 2026-12-23; specs, nothing built)
+
+**Owner, 2026-12-23, to the Modeller 2D session** (relayed with five blind spots, A to E; its text:
+`MODELLER_MASTER.md` §MODELLER-2D, the third block of that day): *"If such obvious info is missed, then we have to plant pointers
+in key model classes. Inform JASAD session of such blindspot that it has to close and coordinate or pass to it to close them."*
+**To this session, the same hour:** *"Think about how to resolve this elegantly perhaps as remarks or annotations similar to javadocs
+where the dev/AI can be informed likely corelation instead of possible reinventing or wasting time looking"*.
+**What was missed.** A fix to the 2D plans' storey floors (bim-ootb #4307) was written without knowing that the Find panel's room
+routine already writes each storey's floor. "A storey's floor level" is computed or stated in FIVE places, none naming the others
+(the 2D session's list: `viewer/section_cut.js` `detectStoreys` · `viewer/schedule_author.js` `_chooseStoreyDatum` and its two
+helpers · `viewer/lib/room_walker.js` `stZ` → `spatial_structure` rows `STC_*` · the table `storey_elevation`, three writers ·
+`viewer/lib/level_deriver.js` `buildGrid`). It found one by searching a table's name and one not at all. **The dictionary answers
+"who writes table X"; nothing answers "who computes FACT Z".** This is Part D of the lane (the owner table: question → owner,
+a second implementation is red), built so far only for the question "writes <table>".
+
+**The five, and where each goes.** A → **T1** · B (one column, two meanings: `spatial_structure.center_z` on compiled storey rows is
+wall mid-height in shipped patches and mean wall base from the current walker) → **T2** for the class; the data is the room walker
+lane's · C (`common/` unseen; W-DICT-SAVE's `schemaOf` reads a CREATE from the caller's own folder only) = letter Q's F1 → **R1**,
+being built, with the `schemaOf` rule added to it · D (a witness that serves a building under an alias never gets its patch) →
+**T3** · E (witness names in headers with no witness file; five node tests that stop at a missing file, in no CI step) → **T4**.
+**Also coordinated:** W-DICT-SAVE's pilot leaves `saved_sections` / `viewer/grid_overlay.js` (the 2D lane's next step deletes that
+code): moved inside R1's pull request to a quiet Viewer save; deleting the old saves then costs that lane
+`dict_save_freeze.js --drop viewer/grid_overlay.js`.
+
+### T1 — `@answers`: a fact names its producers   (READY; the tag's shape is FIXED today: the 2D lane plants the first five with it)
+**Decided (session, under the owner's standing line and his "similar to javadocs"; do not re-open).**
+1. **The remark is ONE tag in the doc block above the function, and it lists nobody.** The code already writes doc blocks (about
+   2,100 `/**` openers in 673 app files, a text count). Five functions that each list the other four rot the day a sixth appears,
+   and every such edit changes five shipped files. The function says only what IT does; the tool joins the rest.
+   ```js
+   /** The storeys of the model, lowest first, each with its floor level.
+    *  @answers {asks} storey floor level — the file's stated levels first, else the lowest element centre */
+   ```
+2. **Grammar:** `@answers {ROLE} <fact>[ — <note>]`. The fact's name: plain lower-case words, the same string in every tag.
+   ROLE, one of four: `{owner}` the one implementation others should call · `{asks}` takes the owner's answer (calls it, or reads
+   what it wrote) and uses its own rule only when the owner has none · `{states}` holds the value the source file states (read, not
+   computed) · `{derives}` computes the fact on its own, and the note says WHY it cannot ask the owner. Exactly one `{owner}` per
+   fact; none yet = the fact is listed "owner undecided", which is the finding, not an error.
+3. **ONE row per fact, in the owner table that exists** (`<app>/questions.json`, decision D-1; a fact several apps answer sits in
+   `common/questions.json`, R1): `{"question":"answers storey floor level","means":"<one sentence, with unit and frame>",
+   "owner":"<file> <function>","owners":["<file>", …],"data":[{"column":"storey_elevation.elevation","means":"…"},
+   {"column":"spatial_structure.center_z","where":"guid LIKE 'STC_%'","means":"…"}],"spec":"<prompt file and section>"}`.
+   The row is where a person reads what the fact IS; `spec` points at the prose that argued it (for 4D facts,
+   `4D_MODEL_INTEGRITY.md` §I, whose ownership table seeds the first rows: read it, do not re-derive it).
+4. **The contract is the writers' contract, one more question kind:** a function tagged `@answers X` in a file not on X's line is
+   UNDECLARED, CI red, and the message names the owner ("already answered by <file> <function>: call it, or add this file to
+   the line with its role"). `{derives}` rows are a reported ratchet, `facts_derived_independently`, that may only fall.
+5. **The correlation reaches a reader from every side they come from** (this is the owner's "informed likely corelation"):
+   | Coming from | What is shown | Certainty |
+   |---|---|---|
+   | the function (editor) | a lens line above it: "answers: storey floor level · 4 other producers · owner `<file>` `<function>`"; Enter lists them, each a jump | tagged |
+   | a TABLE or column that carries the fact (hover, `q @writers`, `q @readers`, the completion's detail) | "carries the fact *storey floor level*: owner …, N producers" and the column's `means` | from the row's `data` |
+   | the file (`code-facts context <file>`: step 1 of the JASAD rule, which sessions run) | an ANSWERS block: each fact its functions answer, with the other producers | tagged |
+   | a question (`q @answers <fact>`, `q @facts`, `q @facts-of <table>`) | the producers as rows: Fact, Role, File, Line, Function, Note | tagged |
+   | writing new code (`advise`, on save) | Hint on an UNTAGGED function that reads or writes a fact's `data`: "likely related to *storey floor level* (owner …): ask it, or tag this function" | LIKELY: said as likely, never as fact |
+   | `impact` | a fact's producers are rows of each other's impact ("answers the same fact") | tagged |
+6. **Nothing is generated into source files.** No "see also" block written by a tool: it would change shipped files (version
+   codes, caches) whenever a producer is added, and fenced files could not take it.
+**Build.** The parser's comment list (`espree`, `comment: true`), a doc block tied to the function it directly precedes →
+`CF_Answer` (`Fact | Role | Note | File | Line | FunctionName`) and `CF_Fact` (the rows of the four `questions.json`); the contract
+judge gains the question kind (the SAME `judgeWriters` path, not a second one); `devtools/code-facts/facts.js` (ONE lib: rows for
+the lens, the hover, `context`, `advise`'s `likely-answer` and `second-answer` rules, `impact`); saved questions `@answers`,
+`@facts`, `@facts-of`; the add-on's lens and hover call the lib; `new answer --fact "<name>" --file <f> --function <fn> --role
+<role>` writes the tag and the row (dry unless `--write`). Completion of a fact's name after `@answers {…} `.
+**Seed (in the same PR, a declaration of what is, reviewed as a list):** the five storey-floor producers as the 2D lane tagged them ·
+the rows of `4D_MODEL_INTEGRITY.md` §I whose owner function exists today (each checked by the parser: the function is there) ·
+nothing else: a fact enters when someone meets it, not by a sweep.
+**Witness** `scripts/tests/witness_code_dict_facts.js`, `§CODE_DICT_FACTS facts= tagged= owners= undecided= derives= same_as_hand=
+undeclared_caught= likely_rows= likely_false= lens_same= context_same= planted= red= verdict=`: the `CF_Answer` rows of the seed equal a
+hand list (file, line, role read from the text) · planted: a tag in a string or in a comment that precedes no function is no row; a
+second `{owner}` is refused; a tagged function in an undeclared file is caught and the message names the owner · `likely` judged on
+a fixed population: every function the dictionary shows touching `storey_elevation` is either tagged or gets the hint, and a
+function touching none of a fact's data gets none (`likely_false=0`) · the lens rows equal `q @answers` · **red:** a reader that takes
+tags by a regex over the whole text takes the one in the string; a contract that ignores the question kind passes the undeclared file.
+**The end of the chain, stated as the test:** on a scratch copy of the tree BEFORE #4307, `code-facts context viewer/section_cut.js`
+and the hover on `storey_elevation` both name `room_walker.js` `stZ`. That is the information the session lacked.
+**Guide:** JASAD Developer Guide §4 "Who else answers this?"; the JASAD rule gains one line: *a function that produces a fact other
+code also needs carries `@answers`; before writing one, ask `q @facts-of <table>`*. A course exercise (unit 1): find the five.
+
+### T2 — What a column MEANS, and when that changed   (READY; rides T1's row)
+**Why.** Blind spot B: `spatial_structure.center_z` on compiled storey rows means two things (measured by the 2D lane: Duplex patch
+`STC_Level_1` = 1.622 against a mean wall base of 0.473), and no row says which. The class: a column whose meaning changed with no
+marker.
+**Build.** The fact's `data` entries carry `means` (T1 point 3) and, when the meaning changed, `"was": [{"until":"<producer
+version>","means":"…"}]`; the table hover and `q @facts-of` show both; `advise` hints on a reader of such a column ("this column
+meant <was> in data made before <until>: is your data stamped?"). **Not built here:** a check of the DATA (rows stamped with a
+producer version newer than the one that computed them; `rooms_meta` stamped for patch rows; 'v2' in `scripts/compile_rooms.py`
+against 'v3' in the JS): that is the room walker lane's, as a rule of the SQL Doctor on a building file. Listed for that lane.
+**Witness:** in W-CODE-DICT-FACTS: a planted row with a `was` → the hover and the hint carry it; a column with none gets no hint.
+
+### T3 — A witnessed building is served under its REAL name   (READY; witness kit; tell the witness lane once)
+**Why.** Blind spot D: witnesses that serve a database as `/buildings/__w.db` never receive `buildings/patches/<dbfile>.sql`
+(the loader asks by the file's own name, `viewer/scene.js` `A._applyPendingPatch`), so for a patched building (Duplex, Hospital,
+HHS, Terminal, Clinic) the page a witness judges is not the page a user gets. Measured by the 2D lane: the witnessed Duplex logs
+`§SC_STOREYS … datum=INFERRED:NO_DECLARED_STOREYS` while the live Duplex gets its storey rows from the patch. A green witness there
+is scope-blind (PRIMAL LAW 4).
+**Build.** `witness_kit/serve.js` `serveBuilding(dbPath, { as })`: the default serves the file under its own name, patch and all;
+an alias is allowed only with `{ patch: true }` (the kit serves the building's patch under the alias too) or `{ patch: false,
+why: "<reason>" }` printed in the log. A count first, then the moves: `§SERVE_ALIAS witnesses= alias= of_a_patched_building=
+moved= left=`; the left ones a reported ratchet that may only fall. The witnesses themselves are their lanes' files: this item
+moves the ones that are JASAD's or the kit's, and LISTS the rest per lane.
+**Witness:** the kit's own: a served patched building, real name → the page's log shows the patch applied; alias without patch →
+the kit's line says so · **red:** today's alias serving shows no patch line. One headless page load, alone, under the lane's rule.
+
+### T4 — A name in a header resolves, and a test can start   (READY; small)
+**Why.** Blind spot E: `W-GRID-OVERLAY`, `W-DOOR-ARCS` (and `W-GRID-VIEWS` until #4306) are named in file headers and no witness
+file carries the name; five node tests under `tests/` stop at a missing file since their targets moved under `viewer/`, and no CI
+step runs them. A reader trusts a name that proves nothing.
+**Build.** In the proof map (`CF_Witness`, roadmap A1): `CF_WitnessName` (`Name | CitedIn | CitedLine | ResolvesTo`): every `W-…`
+name in an app file's header, resolved to the witness file whose own header declares it; and for every file under a `tests/`
+folder, each relative `require('…')` resolved by the parser. Two reported ratchets that may only fall: `witness_names_unresolved`,
+`tests_that_cannot_start`. `q @unproven` lists both. No test is deleted or repaired here: each is listed for its lane.
+**Witness:** the three names and five tests above are the first population (re-measured: a name fixed since is not counted);
+planted: a name in a string is not a citation; a `require` inside a `try` is still resolved · **red:** a text search for "W-"
+counts prose.
+
+### STATUS — T (the builder appends here)
+- 2026-12-23: specced. The tag's shape (T1 points 1 and 2) was given to the Modeller 2D session the same hour; it plants the five
+  storey-floor tags in its next pull request. R1's pull request carries the `schemaOf` rule and the pilot's move.
 
 ---
 
