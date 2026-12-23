@@ -1,0 +1,18 @@
+beat	cut	shot	spoken	evidence
+cover	both	cover	F: They sent me a model. What I needed... was a plan.	
+model	both	S1	F: It is a fine model. I can turn it round all day. But where do I put my tape measure? | M: No drawings came with it? | F: None. Just the IFC file.	rosetta/NOTE.txt: the DB is the IFC (Reference View) through the normal import route
+grid	both	S2	M: One key. Two, for 2D. | F: Oh! Labels, all round the building. | M: That is the engineer's own grid. The file was carrying it all along.	S2/take.log §GRID_DETECT source=stated lines=29
+plan	both	S3	F: G, for ground floor. And there it is. A proper plan! | M: Cut a little above the floor, the way a draughtsman would. The title says where.	S3/take.log §VIEW_LOCK, §PLAN_CAPTION
+dim	both	S4	F: So, from C one across to C two... | M: Nine metres forty. | F: I can set out from that. And those are the names the engineer uses.	rs_page_final.log RS1 217 of 217, RS3 172 of 173; the figure 9400 is drawn on the take
+cut	both	S5	F: What is solid white, I would walk into. | M: Walls and columns, right where the cut goes through. And in yellow, each piece says what it is. | F: So I can read a beam, without asking anyone.	rs_page_final.log RS5 906 of 906, RS6 311 of 323
+author	alternate	author	F: But is it right? | M: This is the engineer's own sheet. And this... is ours, cut from the file. | F: The same grid. The same walls. In the same place.	rs_page_final.log RS1, RS4 4716 of 4823 m
+basement	both	S6	M: The basement.	
+level1	both	S6	F: The first floor.	
+roof	both	S6	F: The roof. Who drew all these? | M: Nobody. Each one is cut from the model, the moment you ask.	S6/take.log one §PLAN_CAPTION per plan
+hosp	both	H1	F: All right. That one was tidy. Now try this! | M: A whole hospital. Sixty-four thousand pieces.	H1/take.log the page status: element count
+hplan	both	H1	F: Level three. The whole floor, on one sheet.	
+hzoom	both	H1	F: And I can walk my finger down the corridor. Rooms, walls, and which way every door swings.	rs_page_hospital.log plan 8: 102 doors in the cut
+honest	both	H1	M: One thing. This file never stated a grid. These few lines are worked out from the building. They are not the designer's. | F: Good to know. Next time, I ask for the grid with the model.	H1/take.log §GRID_DETECT source=inferred; MODELLER_MASTER: no Hospital source IFC holds an IfcGrid
+close	both	S3	F: They sent me a model. | M: And? | F: And I have my plans.	
+trial	both	trial	M: Still on trial. Testers are welcome.	
+last	both	last		
