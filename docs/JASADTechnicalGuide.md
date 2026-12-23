@@ -158,7 +158,9 @@ A coded value is written by the generator, never by hand. This table covers stat
 **The principle: two readers that must agree.** A small tokenizer names the tables of a statement from its text. SQLite itself is then asked the same
 question. A row is `EXACT` only when both say the same.
 
-1. **Which files.** Every tracked `.js` / `.mjs` file of the three apps, without tests, bundled libraries, locales and `*.min.js`.
+1. **Which files.** Every tracked `.js` / `.mjs` file of the three apps and of `common/` (the fourth app, since bim-ootb #4316), without tests, bundled
+   libraries, locales and `*.min.js`. A file in a `lib/` folder is bundled code unless its entry in `<app>/modules.json` names an **owner**: then it is ours and
+   is read (`viewer/lib/room_walker.js`, `level_deriver.js`, `mp4_mux.js`; bim-ootb #4328). The owner is taken from the file's own header, never typed into the list.
 2. **Parse.** The parser `espree` reads each file. Comments are not code, and a table name inside a quoted value is not read as a table.
 3. **Find the statements.** Each string, template or `+` chain that starts like an SQL statement. A part filled in at run time (`${…}`) is marked as such.
 4. **Name the tables.** The tokenizer gives each table and its mode, `R`, `W` or `DDL`. When the table's own name is a run-time part, the row is `DYNAMIC` and
@@ -187,6 +189,12 @@ The number of `UNKNOWN` statements depends on which building databases your mach
 
 **Fields, tags, modules, steps.** The same parse gives the rest. The shared object's fields come from the field index, one implementation for the editor and the
 dictionary, and each site is judged by the declaration it stands under. A step holds a touch when it is the smallest step around that place.
+
+**How a module's local name is tied** (`CF_GlobalUse.Via`). A file often gives a module a short name (`var P = Dxf2Prep`). The use `P.x` is tied to that module
+only by the **declaration** of `P`: every value it is given must be that one module (its name, `<root>.NAME`, a `require` of the file that publishes it, or one of
+those behind `&&`, `||` or `?:` with an empty other side). A name the parse cannot tie stays untied; it is never matched by a same name elsewhere in the file. Before
+this rule (bim-ootb #4328) a file-wide name match made more than a thousand wrong rows, and the editor offered members a module does not have: `CF_GlobalUse`
+went from 4,387 rows to 2,785, with 0 wrong of the 1,617 tied through a local name (`scripts/tests/witness_code_dict_globals.js`).
 
 **Names of property sets** (`CF_DataName`). A name counts only when it stands as a literal in one of these forms: SQL (`pset = '…'`, `pset IN (…)`), a comparison with a
 variable that looks like a set or property name, a list of such names, or an `IFCPROPERTYSET` literal.

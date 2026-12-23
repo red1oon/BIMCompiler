@@ -51,19 +51,19 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | P | The online documentation reviewed by a script and a reader: a site-wide link checker, a second pass on the four developer pages | 5 Community | ✅ BIMCompiler #2108, published · the 3 open items closed 2026-12-22: the hover index ✅ bim-ootb #4287 · the language sites' pictures ✅ (`DOCS_I18N.md` §6h) · the ZIP without a service worker handed to the release lane | their owners |
 | Q | THE REVIEW of 2026-12-23: the 10 commits of other lanes since the last close, read with the lane's tools and by hand | 2 Trust | ✅ 2026-12-23 (section Q): behaviour in the frame; 7 findings, each an item of R | nothing |
 | R1 | `common/` in the dictionary: the fourth app (379 statements, 66 writes on 29 tables that no check saw) | 2 Trust | ✅ built, draft PR bim-ootb #4316, CI green; merges at the close | tell live sessions once |
-| R1b | Our own code under a `lib/` folder is read by the dictionary (`viewer/lib/room_walker.js`, `level_deriver.js`: 0 rows today) | 1 Read | READY, small, after R1 | owners named in the manifest |
-| R2 | A module global's local name tied by its declaration (well over a thousand of 3,196 alias-tied rows are wrong by an independent probe; the completion offers members that do not exist) | 1 Read | READY, after R1 | nothing |
+| R1b | Our own code under a `lib/` folder is read by the dictionary (`viewer/lib/room_walker.js`, `level_deriver.js`: 0 rows today) | 1 Read | ✅ PR bim-ootb #4328 (the room routine is read: 58 functions, 11 § tags, 7 writes) | owners named in the manifest |
+| R2 | A module global's local name tied by its declaration (well over a thousand of 3,196 alias-tied rows are wrong by an independent probe; the completion offers members that do not exist) | 1 Read | ✅ PR bim-ootb #4328 (W-CODE-DICT-GLOBALS: 0 wrong of 1,617 tied through a local name) | nothing |
 | R3 | `code-facts review`: the review of a branch as rows + the button *Review my branch* | 2 Trust | READY | R1 for the common rows |
 | R4 | The dictionary save in the editor: offered, checked, and *Move this save into the dictionary save* | 3 Write | READY | nothing |
 | R5 | `broken --tables`: the statements a table change broke, listed as compile errors | 2 Trust | ✅ built, draft PR bim-ootb #4317, CI green · R5b READY (a changed table judged against the code's own CREATE: 94 of 181 cannot be judged today) | nothing |
 | R6 | The legacy citation as a link and a table (`CF_Port`, `q @ports-of <JavaClass>`) | 1 Read | READY | nothing |
-| R7 | Run the witnesses of my change from the editor (fast tier only; gates nothing) | 2 Trust | READY | nothing |
-| R8 | The Quick Start as the editor's own walkthrough, generated from the page | 5 Community | READY, small | nothing |
+| R7 | Run the witnesses of my change from the editor (fast tier only; gates nothing) | 2 Trust | ✅ bim-ootb #4325 (W-RUN-WITNESSES PASS) · R7b READY (the fast tier holds almost no Viewer witness) | nothing |
+| R8 | The Quick Start as the editor's own walkthrough, generated from the page | 5 Community | ✅ bim-ootb #4325 (W-CODEFACTS-WALKTHROUGH PASS, a CI step) | nothing |
 | R9 | Small repairs: R9a the field index reads git's list ✅ · R9d the stale version code in the editor ✅ (both draft PR bim-ootb #4317) · R9c the freeze names `--rev HEAD` (dictionary lane, building) · R9b the ERP reference schema (measure first) | 2 Trust | a ✅ d ✅ · c building · b READY | nothing |
 | T0 | ASK FIRST: `code-facts about <word>` (one search of the dictionary, writers of the found tables included) + tip-offs at the absence, at the write, at the review, at the start | 1 Read | READY, before T1 | R1b for the room routine |
 | T1 | `@answers`: a Javadoc-style tag on a function that produces a FACT; the tool names the other producers from every side (lens, table hover, `context`, `q @answers`, a "likely related" hint) | 1 Read / 3 Write | READY (the tag's shape fixed 2026-12-23; the 2D lane plants the first five) | R1 for `common/questions.json` |
 | T2 | What a column MEANS and when that changed, on the fact's row | 1 Read | READY, rides T1 | T1 |
-| T3 | A witnessed building is served under its real name, so its patch reaches it (witness kit) | 2 Trust | READY | tell the witness lane once |
+| T3 | A witnessed building is served under its real name, so its patch reaches it (witness kit) | 2 Trust | ✅ bim-ootb #4325 (W-SERVE-BUILDING PASS; 6 witnesses still serve a patched building under an alias: their lanes) | tell the witness lane once |
 | T4 | A `W-` name in a header resolves to a witness file; a test that cannot start is listed | 2 Trust | READY, small | nothing |
 | U | THINKING AHEAD: the map of an rvt / IFC twin (READ · HELD · IFC HOME · WRITE-BACK as rows; the SQL editor's twin summary; rvt-only names in the editor) | 1 Read | ADVICE, not READY | the rvt lane's overlay rows on main; its inventory kept as rows |
 | V0 | THE AD ANSWERS, measured first: the app's AD against the seed file · list literals by the statement's own aliases · the cost of one ask | 1 Read | ✅ measured 2026-12-23 (STATUS — V); V0c (columns named outside SQL) rides V2 | nothing |
@@ -2342,6 +2342,37 @@ naming a command the add-on does not register FAILS.
     rows; `devtools/code-facts/sustain.js` counts every `lib/` file as vendored (line 14).
 - **S ✅ in the same PR** (its own commit): points 5 to 10 are in bim-ootb `devtools/code-facts/README.md` under "The JASAD rule"
   (owner 2026-12-23: *"Agree with it mostly. You have mandate to advice"*).
+- **R8 + R7 + T3 ✅ MERGED, 2026-12-24** (bim-ootb PR #4325 → main `601a1c8c0`; issue #4319; 30 files, +717 / −22; one Opus builder,
+  resumed; CI three jobs green; the lead read the diff of the runner, the kit and the CI step). On the PR commit: `§RUN_WITNESSES_W
+  cases=6/6 … ranked_and_cut=Y … addon=6/6 lens=Y red_exit_code_says_pass=empty,mute verdict=PASS` · `§CODEFACTS_WALKTHROUGH steps=9
+  registered=9/9 red=2/2 checks_failed=0 page_part=PASS verdict=PASS` (a CI step now; in CI `page_part=INCONCLUSIVE`: no
+  bim-compiler checkout there) · `§SERVE_BUILDING_W checks=8 failed=0 kit=PASS count=PASS page=NOT-JUDGED verdict=PASS`, its page
+  part PASS on `9448a4aaf` (the one page load; nothing it loads changed after) · `§PROOF_MAP_W checks=9/9 verdict=PASS` · `§CI_LOCAL
+  … failed=0 … verdict=PASS`.
+  - `internal/APP_SURFACE.md` is behind main since bim-ootb #4310 and #4323 (10 lines, all `erp/idempiere.html`): left alone, as the
+    Technical Guide says; told to the ERP lane as information.
+  - **W-CODEFACTS-CLI `same=9/10` is red on main `b70642dc2` too** (the `check` verb). The recorded cause ("one character") is
+    WRONG: the nine passing verbs differ by one character as well. The cause is not known: a small item for this lane.
+  - Not seen in a real editor: the walkthrough and the *Run the witnesses of my change* command (the stub only).
+- **R1b + R2 + R9c ✅ BUILT, PR bim-ootb #4328** (issue #4318; 18 files, +386 / −52; one Opus builder, resumed; the lead synced it
+  with main after #4325 and re-measured: `§RATCHET_GATE ratchets=9 … same=9 … worse=0 … verdict=PASS`, manifest check PASS).
+  - *R2:* `§CODE_DICT_GLOBALS rows=2785 via_local=1617 right=1617 wrong=0 direct_wrong=0 not_judged=0 missed=0 untied_now=1863
+    (wrong_before=1829 right_by_shape=34) publishers_that_install=0 complete_same=Y planted=2/2 red=4/4 verdict=PASS`;
+    `code_dict_calls_ambiguous` 385 → 380 accepted.
+  - *R9c:* `§DICT_SAVE_W sites=117 … moved_proved=117/117 … new=2 new_proved=2/2 … stays=22 … planted=21/21 red=13/13 verdict=PASS`.
+  - *R1b, the room routine is read:* `viewer/lib/room_walker.js` names its owner in its header (a comment; the Modeller 2D lane
+    agreed first), the manifest extracts it; the built dictionary holds its 58 functions, 11 § tags (`§STOREY_DATUM_FLOOR` among
+    them) and 7 writes, all in `writeRooms` (`spatial_structure` 4, `rel_contained_in_space` 2, `rooms_meta` 1), declared in
+    `viewer/questions.json`. `§CODE_DICT_COMMON … own_lib_files=3 lib_as_manifest=Y … red=5/5 verdict=PASS`.
+    `hand_written_row_saves` 99 → 102 accepted (its three hand-written saves, each a `--stays "its lane has not said yes"` row).
+    The manifest writer also recorded a use main had missed: `viewer/section_cut.js` uses `viewer/schedule_author.js`.
+  - The whole dictionary set PASS on the branch (STATE, OUTLINE, CALLS, IMPACT, the four contracts 111 / 67 / 207 / 30 declared,
+    ADVISE `false_alarms=0`, COMPLETE 40/40, PATTERN 20/20); `§CI_LOCAL steps=29 ran=25 passed=25 failed=0 … verdict=PASS`.
+  - **Found:** W-MANIFEST-ROUNDTRIP run WHOLE is INCONCLUSIVE (`claims=50/53`): claim C9 reads nine files at the November switch
+    commits that did not exist then; CI runs it with `--skip-c7 --skip-c9` and passes. C9 should skip a file newer than the
+    switch commit (small, this lane) · `scripts/gen_app_surface.js:53` and `devtools/code-facts/sustain.js:14` still treat every
+    `lib/` path as bundled, the owned ones included (R1b's rule is not in them yet) · `viewer/lib/BloomPass.js` is ours and in no
+    manifest entry (the film lane's call).
 - **Builders from here: Opus** (owner 2026-12-23: *"Organise Opus 5.6 agents to start doing the stack"*), two lanes, at most two
   at a time: the DICTIONARY lane continues on R1's branch and PR (R1b → R2 → R9c, then T0, T1 + T2, R6, T4: everything that
   changes `gen_code_dict.js`); the TOOLS lane on `feat/jasad-tools-1` (R9a, R9d, R5, then R7, R8, T3). R3 and R4 after both
