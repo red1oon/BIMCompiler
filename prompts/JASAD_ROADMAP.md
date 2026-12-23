@@ -2293,6 +2293,48 @@ naming a command the add-on does not register FAILS.
     its file list and nothing says so until W-PROOF-MAP goes red (folded into the tools lane's second set).
   - **Second set started on the same branch and PR:** R8, R7, T3 (T3's own witness may load ONE headless page, software
     rendering, alone).
+- **R8 + R7 + T3 BUILT, NOT YET A PULL REQUEST (the session closed on the owner's word; 2026-12-23).** bim-ootb branch
+  `feat/jasad-tools-2`, ONE commit `900c51426` on top of `4818aa5fc`, pushed as a backup (`[skip ci]`), issue #4319, worktree
+  `/tmp/wt-ootb-jasad-tools1`. **Its commit body is the hand-over** (`git log -1 origin/feat/jasad-tools-2`): state per item,
+  design, the next commands in order. Lines read by the builder: R7 `§RUN_WITNESSES_W cases=6/6 … ranked_and_cut=Y … addon=6/6
+  lens=Y red_exit_code_says_pass=empty,mute verdict=PASS` (verb `code-facts impact --changed --run`, lib
+  `devtools/code-facts/run_witnesses.js`) · T3 `§SERVE_BUILDING_W checks=9 failed=0 kit=PASS count=PASS page=PASS verdict=PASS`
+  with the page's own `§PATCH_APPLY Duplex_extracted.db applied …` under its real name and `§PATCH_NONE __w.db (404)` under the
+  alias (`witness_kit/serve.js`) · R8 `§CODEFACTS_WALKTHROUGH steps=9 registered=9/9 red=2/2 … verdict=PASS` (generator
+  `devtools/vscode/gen_walkthrough.js`; 9 of the page's 45 rows happen inside the editor; read on the terminal, no log kept).
+  **Not run:** W-CODEFACTS-CLI, `ratchet --gate`, `check --ci`, `tests/witness_app_surface.js`; nothing seen in a real editor.
+  **To continue:** `git rebase --onto origin/main 4818aa5fc feat/jasad-tools-2`; one conflict expected with R1 in
+  `devtools/code-facts/code-facts.js` (two neighbouring help rows: keep R1's `dict` row and this branch's `impact` row).
+  - **T3's count, for the lanes** (`§SERVE_ALIAS witnesses=27 alias=13 of_a_patched_building=6 moved=0 left=6`): each of these
+    serves a PATCHED building under an alias, so it judges a page no user gets: `viewer/tests/witness_elevation_edges.js`,
+    `witness_plan_gf_preset.js`, `witness_model_views.js` (Duplex as `__w.db`) · `witness_bbox_ghost_per_bld.js` (Clinic) ·
+    `witness_merge_all_buildings.js` · `common/help/tests/witness_hq_guid.js`. A reported ratchet,
+    `witnesses_serving_an_alias_of_a_patched_building` = 6.
+  - **R7b, NEW (measured by the builder):** on a real change `§WITNESS_RUN witnesses=305 ran=0 … listed_not_run=2
+    more_that_only_name_the_file=303 verdict=INCONCLUSIVE`: the fast tier holds 45 witnesses, mostly DXF ones, so an ordinary
+    Viewer change runs NOTHING. The rule stays; the lanes' quick node witnesses enter the tier with `scripts/gen_ci_tier.js`.
+- **R1b + R2 + R9c BUILT IN PART, NOT YET A PULL REQUEST (same close).** bim-ootb branch `feat/jasad-dict-2`, head `70d68ecc5`,
+  pushed as a backup, issue #4318, worktree `/tmp/wt-ootb-jasad-r1`. **Its head commit's body is the hand-over.** Commits on
+  top of R1's `9ab0b033b`: `1524a9a96` (a merge of main), `b21fa3980` R9c, `d9484c78e` R1b + R2. **To continue:**
+  `git rebase --onto origin/main 1524a9a96 feat/jasad-dict-2`, then the hand-over's seven steps.
+  - *R2: built; proved one small edit before the close:* `§CODE_DICT_GLOBALS rows=2717 via_local=1611 right=1611 wrong=0
+    direct_wrong=0 not_judged=0 missed=0 untied_now=1862 (wrong_before=1828 right_by_shape=34) publishers_that_install=0
+    complete_same=Y planted=2/2 red=4/4 verdict=PASS`; `CF_GlobalUse` 4,387 → 2,765 rows; ambiguous calls 385 → 380;
+    `complete` after `DictSave.` now offers `clear, insert, insertIgnore, prepare, remove, replace, update` and nothing else.
+    New lib `scripts/lib/global_binding.js` (eslint-scope, G13's loader). The last edit (`typeof window !== 'undefined' ? window
+    : this` counts as the root object) is NOT re-proved: run the witness first.
+  - *R1b: the rule is built and proved* (`own_lib_files=2 lib_as_manifest=Y … red=5/5 verdict=PASS`), **but
+    `viewer/lib/room_walker.js` is still not read:** the manifest's `owner` is EXTRACTED from a file's header comment, a
+    hand-typed one is refused (`§MANIFEST_C15_MISS module=viewer/lib/room_walker.js field=owner … extractor=""`; W-MANIFEST-
+    ROUNDTRIP would fail at C15). So the owner path goes into that file's HEADER (a file pages load: a comment and its version
+    codes), then `gen_manifest --write`, and the same change declares it a writer of `rel_contained_in_space`, `rooms_meta`,
+    `spatial_structure` in `viewer/questions.json`. In a scratch copy with an owner named: 58 functions, 11 § tags
+    (`§STOREY_DATUM_FLOOR` among them), 7 writes; with none: 0 / 0 / 0. **Next session's decision, the lead's advice:** JASAD makes
+    that one-comment change itself with the bump, the room walker lane told first. Also ours by its header and in no manifest
+    entry: `viewer/lib/BloomPass.js` (film lane's call).
+  - *R9c: built, not proved* (W-DICT-SAVE not run since; `--root <tree>` added to `dict_save_freeze.js` for the planted case).
+  - **Found:** `scripts/gen_app_surface.js` skips every `/lib/` path too (line 53), so an owned `lib/` file has no shared-object
+    rows; `devtools/code-facts/sustain.js` counts every `lib/` file as vendored (line 14).
 - **S ✅ in the same PR** (its own commit): points 5 to 10 are in bim-ootb `devtools/code-facts/README.md` under "The JASAD rule"
   (owner 2026-12-23: *"Agree with it mostly. You have mandate to advice"*).
 - **Builders from here: Opus** (owner 2026-12-23: *"Organise Opus 5.6 agents to start doing the stack"*), two lanes, at most two
