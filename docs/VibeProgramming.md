@@ -506,6 +506,8 @@ The fourth did not begin as a plan to read Revit files. It began as an old itch,
 | 16 to 17 Dec | The work gets its own lane. RvtIO is adopted as the write engine, and Revit opens a file we edited. |
 | 22 to 23 Dec | Revit's own export of 19 models (7 of a real project, 12 public Autodesk samples) becomes the referee: every element of ours against Revit's, one row each. The first score counts 13,125 of the project's 14,286 elements right within 50 mm. Judged again at each part's own scale and by volume, it is 9,571, and 8,100 by both measures: one cause, 3,432 round bars drawn as square boxes, had hidden inside the 50 mm bar. |
 
+**Chance, and timing.** Nobody here was looking for a reader. The step itself was the audacious part: a film that dared to walk into Revit's moat, with a study that weighed three ways in and found none that opened the file. The reader's name arrived by chance, in a pasted review, in the same hour. And it could not have arrived much earlier: the rvt-rs release we pinned was six days old on the day of the proof of concept (its repository dates from April 2026), and RvtIO's first release was six weeks old. A few weeks sooner, the same daring step would have met a closed door.
+
 **What this chain teaches that the first one does not.** The first Discovery Chain (below) is the AI finding what a search engine could not. This one ran the other way round: the lead came from the owner and from another AI's review, and the work here was to check it before repeating it, to say plainly which door it opened, and then to keep measuring until our own first score was corrected by a harder one.
 
 ### Giving Back — How We Talk to Upstream (Dec 2026)
