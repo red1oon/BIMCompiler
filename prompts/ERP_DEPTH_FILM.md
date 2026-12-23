@@ -816,3 +816,18 @@ quantity and amount added are compared directly.
 "Mulch_Mulch 10#"); changing it relabels every lookup of every window: its own slice. (b) An amount inside an identifier prints "27" where legacy prints "27.0" (SQLite keeps no numeric scale).
 (c) Seen, not traced: in the legacy web UI the receipt's "Create lines from" returns 0 rows with "All" ticked for this order (2024 rows with "Any"), so both sides typed the receipt line by
 its Purchase Order Line field; what the twin's dialog does with the same choice was not compared.
+(d) Seen in the take, not traced: the twin's "Create lines from" lists rows as soon as it opens; legacy's waits for the query.
+
+## §FILM-P2P (2026-12-23) - "Purchase to Payment", English, split screen (legacy left, SQLite twin right)
+**Files (not in git):** `~/Videos/ERP_DepthCycle_Purchase_P2P_LegacyBesideTwin_EN_v1_2026-12-23.mp4` (1920x1080, 24 fps, 184.4 s) and `..._phone.mp4` (1280x720).
+**Source:** `scripts/film_erp_p2pcycle.js` (one take, both systems typed at the same time), `prompts/film_p2p_assemble.py`, `prompts/film_narration_erp_p2pcycle_dialogue.tsv`.
+Take kept in `~/Videos/p2p_work/take4` (values, log, cards).
+**The take judged itself:** `§ERP_FILM_FACT verdict=PASS values=656/656`, rows P1..P7 all equal. Spoken numbers are facts of this take; "twenty-five" is the first witness run re-judged
+(`before_fix`: 25 of 653; cost quantity added legacy +10, twin +0).
+**Film numbers:** clicks on target 107 of 107; page errors 0; narration 23 of 23 DETAIL, 0 wrong tone; frames = master (4425); -17.0 LUFS; longest silence 6.7 s; 157 real key sounds,
+`K2 keys_under_voice=0`; guide link http=200, anchor found.
+**Said on the film's last card:** waiting for the server is cut from both sides together (recorded 377.5 s, kept 180.4 s; one cut list for both screens, so they stay in step).
+**Two cards (verdict, method) were re-rendered after the take** to fix a row label and an overlap; their numbers come from `take_values.json` of the same take.
+**Run:** `flock ~/.cache/bim_bridge/pilot.lock env OOTB=<bim-ootb tree> BEAT_MIN='{...}' node scripts/film_erp_p2pcycle.js <takeDir>` then
+`python3 prompts/film_p2p_assemble.py <takeDir> prompts/film_narration_erp_p2pcycle_dialogue.tsv <out.mp4>`.
+**Open for this film:** English only; the guide page covers the purchase flow but not this two-system proof.

@@ -12,7 +12,7 @@ const OOTB = process.env.OOTB || path.join(HOME, 'bim-ootb');
 const OUT = path.resolve(process.argv[2] || '.'); fs.mkdirSync(OUT, { recursive: true });
 const BEFORE = process.env.BEFORE_LOG || path.join(__dirname, '..', 'build', 'erp', 'logs_p2p_ui', 'before_fix_rejudged.log');
 const VIEW = { width: 1280, height: 1066 };                       // each side is scaled to 960 x 800
-const LOG = [], PAGELOG = [], KEYS = [];
+const LOG = [], PAGELOG = [], KEYS = [], ACTS = [];   // ACTS = every pointer / key action on either side (the assembler cuts the server waits between them)
 const say = (s) => { LOG.push(s); console.log(s); };
 const fact = (k, v) => say('§ERP_FILM_FACT ' + k + '=' + String(v).replace(/\s+/g, ' ').slice(0, 400));
 const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc') || !document.documentElement) return;
@@ -29,6 +29,7 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc') 
 // visible pointer + typed keys (each key press is timed: the key sounds are laid on those instants)
 function actor(page, tally) {
   async function glide(loc) {
+    ACTS.push(Date.now() / 1000);
     await loc.scrollIntoViewIfNeeded().catch(() => {});
     const b = await loc.boundingBox(); if (!b) return;
     await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 16 }); await sleep(140);
@@ -36,10 +37,10 @@ function actor(page, tally) {
     tally.n++; if (c && Math.abs(c[0] - (b.x + b.width / 2)) < 3 && Math.abs(c[1] - (b.y + b.height / 2)) < 3) tally.ok++;
   }
   return {
-    async click(loc) { await glide(loc); await loc.click(); },
+    async click(loc) { await glide(loc); await loc.click(); ACTS.push(Date.now() / 1000); },
     async type(loc, text) { await glide(loc); await loc.click(); await loc.fill(''); for (const ch of String(text)) { KEYS.push(Date.now() / 1000); await page.keyboard.type(ch); await sleep(95); } },
     async key(p, k) { KEYS.push(Date.now() / 1000); await p.keyboard.press(k); },
-    async select(loc, value) { await glide(loc); await loc.selectOption(value); },
+    async select(loc, value) { await glide(loc); await loc.selectOption(value); ACTS.push(Date.now() / 1000); },
     async beat() {}, async pause(ms) { await sleep(ms || 0); },
   };
 }
@@ -71,12 +72,12 @@ function actor(page, tally) {
       await s.cdp.send('Page.startScreencast', { format: 'jpeg', quality: 90, maxWidth: VIEW.width, maxHeight: VIEW.height, everyNthFrame: 1 });
       await s.page.mouse.move(700, 600); await s.page.mouse.move(640, 533);
     }
-    T0 = Date.now() / 1000; KEYS.length = 0;
+    T0 = Date.now() / 1000; KEYS.length = 0; ACTS.length = 0;
     const now = () => Date.now() / 1000 - T0;
     const MIN = JSON.parse(process.env.BEAT_MIN || '{}');
     const beat = async (id, note) => { const t0 = now(); say('§ERP_FILM_BEAT id=' + id + ' t=' + t0.toFixed(2) + ' ' + note); const hold = (MIN[id] || 6) - (now() - t0); await sleep(Math.max(0, hold) * 1000);
       say('§ERP_FILM_BEAT id=q_' + id + ' t=' + now().toFixed(2) + ' (silent: the keys are typed)'); };
-    const both = async (name) => { const t0 = now(); const n0 = KEYS.length; await Promise.all([l[name](), t[name]()]); say('§P2P_FILM step=' + name + ' secs=' + (now() - t0).toFixed(1) + ' keys=' + (KEYS.length - n0)); await sleep(700); };
+    const both = async (name) => { const t0 = now(); const n0 = KEYS.length; await Promise.all([l[name](), t[name]()]); ACTS.push(Date.now() / 1000); say('§P2P_FILM step=' + name + ' secs=' + (now() - t0).toFixed(1) + ' keys=' + (KEYS.length - n0)); await sleep(700); };
 
     fact('sides.open', 'legacy=iDempiere(pilot) twin=SQLite; vendor=' + LEG.VENDOR + ' product=' + LEG.PRODUCT + ' quantity=' + LEG.QTY);
     await beat('p1', 'both logged in');
@@ -127,7 +128,7 @@ function actor(page, tally) {
       fact('books.' + k, 'legacy=' + JSON.stringify(A) + ' twin=' + JSON.stringify(B));
     }
     await shot('card_books', head('THE BOOKS · SCHEMA IN US DOLLARS', 'Legacy iDempiere | SQLite twin') + '<style>td{padding:5px 22px;font-size:28px}.n{text-align:right;width:130px}th{font-size:22px;color:#4fc3f7;padding:4px 22px;text-align:left}</style><table style="border-collapse:collapse;width:100%"><tr><th>Document</th><th>Account</th><th>Debit</th><th>Credit</th><th style="padding-left:30px">Account</th><th>Debit</th><th>Credit</th></tr>' + tr + '</table></div>');
-    const NAMES = { P1: 'Purchase order, line, tax', P2: 'Receipt, line, books', P3: 'Invoice, line, tax, matching, books', P4: 'Payment, allocation, books', P5: 'Stock, partner balance, last price', P6: 'Average cost', P7: 'Document names on screen' };
+    const NAMES = { P1: 'Purchase order, line, tax', P2: 'Receipt, line, books', P3: 'Invoice, line, tax, matching, books', P4: 'Payment, allocation, books', P5: 'Stock, partner balance, last price', P6: 'Average cost', P7: 'Order, line and invoice identifiers' };
     await shot('card_verdict', head('SAME DOCUMENTS, SAME BOOKS', (total - c.diffs.length) + ' of ' + total + ' values equal') + '<style>td{padding:9px 40px 9px 0;font-size:32px}</style><table>' + rows.map((r) => '<tr><td>' + NAMES[r] + '</td><td style="text-align:right">' + c.rows[r].n + '</td><td style="color:#7bd88f">' + (c.rows[r].bad ? c.rows[r].bad + ' differ' : 'all equal') + '</td></tr>').join('') + '</table><div style="margin-top:26px;color:#9aa4ad;font-size:27px">Columns of every document, match row and accounting line; two accounting schemas. Before the fixes: ' + (Number(bm[2]) - Number(bm[1])) + ' of ' + bm[2] + ' differed.</div></div>');
     await shot('card_cost', head('THE ONE THAT MATTERED', 'Average cost: quantity added by this purchase') + '<style>td,th{padding:16px 70px 16px 0;font-size:44px;text-align:left}th{color:#4fc3f7;font-size:28px}</style><table><tr><th>Legacy iDempiere</th><th>SQLite twin, before</th><th>SQLite twin, now</th></tr><tr><td style="color:#4fc3f7">+' + bq[1] + '</td><td style="color:#ff6b78">+' + bq[2] + '</td><td style="color:#7bd88f">+' + (Number(run.twin.after.cost[0].currentqty) - Number(run.twin.before.cost[0].currentqty)) + '</td></tr></table><div style="margin-top:40px;color:#c9d1d9;font-size:30px;max-width:1500px">Completing the vendor invoice read the cost history from before the receipt and wrote the old quantity back.<br>Records made in this session carry negative ids, and the history was sorted by id.</div></div>');
     const PRS = process.env.FILM_PRS || '';
@@ -135,8 +136,8 @@ function actor(page, tally) {
     const guide = 'https://red1oon.github.io/BIMCompiler/ERPUserGuide/#6-purchase-order-receipt-vendor-invoice-match';
     const g = cp.execFileSync('curl', ['-s', '-m', '30', '-w', '\n%{http_code}', guide.split('#')[0]]).toString();
     say('§FILM_GUIDE url=' + guide + ' http=' + g.trim().split('\n').pop() + ' anchor=' + (g.includes('id="' + guide.split('#')[1] + '"') ? 'Y' : 'N'));
-    await shot('card_method', head('HOW THIS FILM IS MADE', '') + '<div style="margin-top:-46px">' + steps.map((s, i) => '<div style="display:flex;gap:28px;align-items:baseline;margin:6px 0"><span style="color:#4fc3f7;font-size:48px;font-weight:700;width:50px">' + (i + 1) + '</span><span style="font-size:36px">' + s + '</span></div>').join('') +
-      '</div><div style="margin-top:26px;font-size:23px;color:#aeb8c2;line-height:1.55">Learned from iDempiere source: PO.setProcessedOn, MPayment.beforeSave, Doc_MatchInv.createMatchInvCostDetail, MLookupFactory.getDisplayColumn, X_C_InvoiceLine.setAD_OrgTrx_ID.<br>Proof: W-P2P-UI PASS ' + (total - c.diffs.length) + '/' + total + (PRS ? ' · ' + PRS : '') + '.<br>Guide: ' + guide + '<br>MIT licensed, github.com/red1oon · red1org@gmail.com<br>Key sounds: eklee, OpenGameArt, CC BY 3.0 · Voices: AI-generated (Kokoro, local)</div></div>');
+    await shot('card_method', head('HOW THIS FILM IS MADE', '') + '<div style="margin-top:-8px">' + steps.map((s, i) => '<div style="display:flex;gap:28px;align-items:baseline;margin:6px 0"><span style="color:#4fc3f7;font-size:48px;font-weight:700;width:50px">' + (i + 1) + '</span><span style="font-size:36px">' + s + '</span></div>').join('') +
+      '</div><div style="margin-top:26px;font-size:23px;color:#aeb8c2;line-height:1.55">Learned from iDempiere source: PO.setProcessedOn, MPayment.beforeSave, Doc_MatchInv.createMatchInvCostDetail, MLookupFactory.getDisplayColumn, X_C_InvoiceLine.setAD_OrgTrx_ID.<br>Proof: W-P2P-UI PASS ' + (total - c.diffs.length) + '/' + total + (PRS ? ' · ' + PRS : '') + '.<br>Waiting for the server is cut from both sides together.<br>Guide: ' + guide + '<br>MIT licensed, github.com/red1oon · red1org@gmail.com<br>Key sounds: eklee, OpenGameArt, CC BY 3.0 · Voices: AI-generated (Kokoro, local)</div></div>');
     await beat('p6', 'books card'); await beat('p7', 'verdict card'); await beat('p8', 'cost card'); await beat('p9', 'method card');
     await sleep(800);
     say('§ERP_FILM_BEAT id=end t=' + now().toFixed(2) + ' ');
@@ -147,6 +148,7 @@ function actor(page, tally) {
   for (const k of ['legacy', 'twin']) if (sides[k].cdp) await sides[k].cdp.send('Page.stopScreencast').catch(() => {});
   const endTs = Date.now() / 1000; await sleep(300);
   fs.writeFileSync(path.join(OUT, 'keys.json'), JSON.stringify(KEYS.map((k) => +(k - T0).toFixed(3))));
+  fs.writeFileSync(path.join(OUT, 'acts.json'), JSON.stringify(ACTS.map((a) => +(a - T0).toFixed(3))));
   fs.writeFileSync(path.join(OUT, 'erp_film.page.log'), PAGELOG.join('\n') + '\n');
   if (T0 !== null) for (const k of ['legacy', 'twin']) {
     const all = sides[k].frames, before = all.filter((f) => f.ts <= T0), fr = [before[before.length - 1] || all[0], ...all.filter((f) => f.ts > T0)];
