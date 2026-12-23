@@ -10,7 +10,7 @@ function make(page, U, say) {
   const inst = (n) => page.locator('[instancename="' + n + '"]:visible').first();
   const inp = (n) => page.locator('[instancename="' + n + '"]:visible input, input[instancename="' + n + '"]:visible').first();
   const tbtn = (t) => page.locator('[title^="' + t + '"]:visible').first();
-  async function idle(ms) { await sleep(ms || 700); await page.waitForFunction(() => { const m = document.querySelector('.z-loading, .z-apply-loading-indicator, .z-loading-indicator'); return !m || !m.offsetParent; }, null, { timeout: 90000 }).catch(() => {}); await sleep(400); }
+  async function idle(ms) { await sleep(ms || 700); await page.waitForFunction(() => !/Processing \.\.\. Please wait/.test(document.body.innerText) && ![...document.querySelectorAll('.z-loading, .z-apply-loading-indicator, .z-loading-indicator, .z-apply-mask')].some((m) => m.getBoundingClientRect().width), null, { timeout: 120000 }).catch(() => {}); await sleep(400); }
   async function values(prefix) { return page.evaluate((pre) => { const o = {}; for (const e of document.querySelectorAll('[instancename^="' + pre + '"]')) { if (!e.offsetParent) continue; const i = e.matches('input,textarea') ? e : e.querySelector('input,textarea'); o[e.getAttribute('instancename').slice(pre.length)] = i ? (i.type === 'checkbox' ? i.checked : i.value) : (e.innerText || '').trim(); } return o; }, prefix); }
   async function status() { return page.evaluate(() => [...document.querySelectorAll('.adwindow-status, .adwindow-statusbar, .z-south')].filter(e => e.offsetParent).map(e => e.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean)[0] || ''); }
   async function problems() { return page.evaluate(() => [...document.querySelectorAll('.z-window-highlighted, .z-messagebox-window, .z-notification')].filter(e => e.getBoundingClientRect().width).map(e => e.innerText.replace(/\s+/g, ' ').slice(0, 300))); }
@@ -34,7 +34,9 @@ function make(page, U, say) {
   async function complete(prefix) {
     await U.click(inst(prefix + 'DocAction')); await idle(2000); await U.pause(1200);
     await U.click(page.locator('button[title="OK"]:visible, button.btn-ok:visible').last()); await idle(6000);
-    const v = await values(prefix); say('§P2P_UI legacy ' + prefix + ' DocStatus=' + v.DocStatus + ' status="' + (await status()) + '"');
+    let v = await values(prefix);
+    for (let i = 0; i < 60 && v.DocStatus !== 'Completed'; i++) { await sleep(2000); await idle(200); v = await values(prefix); }   // a busy server answers late: wait for the status, not for a fixed time
+    say('§P2P_UI legacy ' + prefix + ' DocStatus=' + v.DocStatus + ' status="' + (await status()) + '"');
     if (v.DocStatus !== 'Completed') throw new Error(prefix + ' not completed: ' + (await problems()).join(' | ') + ' ' + (await status()));
     return v;
   }
