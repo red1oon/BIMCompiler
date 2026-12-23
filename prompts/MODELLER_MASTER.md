@@ -619,6 +619,20 @@ Probes and logs (node, no page): `~/.cache/rvt_bridge/runs/modeller_2d/step_floo
 
 **NEXT: 1 owner questions 4 and 5 · 2 M2D-TURN · 3 M2D-FLOOR-REDRAW and the 'Unknown' plan · 4 the file's own view list in the page (its cut heights: the lead above) · 5 M2D-CARDS.** (Item 1 and M2D-GRID-2 of the fourth block's list are done by this step.)
 
+### ▶ SESSION 2026-12-23 (fifth, continued) — M2D-ROSETTA, PART 2: PARITY WITH THE AUTHOR'S SHEET (SPEC written before our side was measured for any new item)
+**The owner's words (verbatim, 2026-12-23), the answer to "Not decided" items 4 and 5, given when asked "Shall the flat plan also show what lies below the cut, drawn that way?":** *"Follow parity rule"*.
+- **The coordinating session's reading of it (not his words):** the author's own sheet is the oracle. Where the author's plan shows a thing and the IFC model can state it, our plan shows it, drawn the way the AUTHOR draws it. No divergence is put to him for approval and no question is asked per gap. Where part 1's recommendations differ from what the sheets do, the sheets win.
+- So questions 4 and 5 are CLOSED; the recommendations under part 1 are superseded by the measurement below.
+
+**Tolerances and bars, fixed here before our numbers are seen** (all from the items already in W-2D-ROSETTA): a line is in place within 5 cm, sampled every 10 cm; a level figure is right within 1 mm of the author's, in its place within 3 m (the tag distance of RS6); lengths are counted on the author's side; bar 95 % (`RS_BAR`). A sheet's second view drawn elsewhere is outside the axes' box + 5 m, as before.
+**New items (N from the author's sheets):**
+- **RS9 seen below the cut:** metres of the author's not-cut, not-hidden linework of structural and floor layers that lie on an edge of a model element (what the model does not hold is counted apart, never as our miss) · X: metres with one of our SEEN outlines within 5 cm.
+- **RS10 hidden:** the same for the author's hidden lines · X: one of our HIDDEN (dashed) outlines within 5 cm. A line drawn in the other style is a miss, and is reported.
+- **RS11 level figures and names:** the author's level texts whose value the model states (a storey's level, or the top or underside of an element at that place, 1 mm) · X: a drawn figure with that value in place.
+- **RS12 the topmost plan:** RS4, RS9, RS10 of that sheet on its own.
+- Breaks: `RS_BREAK=nooutline` must fail RS9, RS10, RS12; `RS_BREAK=solid` (hidden drawn as seen) must fail RS10; `RS_BREAK=level` (every level figure 100 mm off) must fail RS11. The page engine is the judge. RS1 to RS8 stay as they are and must still pass.
+**Build rules:** any model opened from IFC, no per-model code; stated before inferred, a `§` line says which; outlines are one merged line object per style and plan, their vertex count in a `§` line, dropped when the view is left. Element sizes only where the sheet shows them and the model states them.
+
 ## ▶ START HERE — "resume modeller" (the ONE entry point; consolidated 2026-12-12 evening)
 
 ### ▶ SWEEP 2026-12-20 — the roadmap against bim-ootb main `259146a28` (owner: *"check on resume Modeller as the other side of Revit killer, if its roadmap is in synch with latest dev"*)
