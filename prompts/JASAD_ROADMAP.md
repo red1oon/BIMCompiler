@@ -50,7 +50,7 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | O | NAMES and the comb: `code-facts broken` (what did my change break, as an editor lists compile errors) · `code-facts unread` (fields set for nobody) · a naming standard for NEW names | 1 Read / 3 Write | O1 ✅ O3 first cut ✅ (18 fields) · O2 guides ✅ · O4 the VS Code button ✅ · O5 the KEEP mark + O1b two ratchets ✅ #4282 · **next: the next cuts (O3 a to e)** · O6 ✅ + O3b ✅ #4290 (Check on a fresh checkout; the comb's reasons by the parse; the "tie by the parse" cut WITHDRAWN) · **O7 ✅ #4296** (the index ties a local name of the shared object: 648 sites, never-read 316 → 288) · O7b READY, small (F12 on `a.x`; a parameter handed the object) | nothing |
 | P | The online documentation reviewed by a script and a reader: a site-wide link checker, a second pass on the four developer pages | 5 Community | ✅ BIMCompiler #2108, published · the 3 open items closed 2026-12-22: the hover index ✅ bim-ootb #4287 · the language sites' pictures ✅ (`DOCS_I18N.md` §6h) · the ZIP without a service worker handed to the release lane | their owners |
 | Q | THE REVIEW of 2026-12-23: the 10 commits of other lanes since the last close, read with the lane's tools and by hand | 2 Trust | ✅ 2026-12-23 (section Q): behaviour in the frame; 7 findings, each an item of R | nothing |
-| R1 | `common/` in the dictionary: the fourth app (379 statements, 66 writes on 29 tables that no check sees today) | 2 Trust | READY, FIRST | tell live sessions once |
+| R1 | `common/` in the dictionary: the fourth app (379 statements, 66 writes on 29 tables that no check saw) | 2 Trust | ✅ built, draft PR bim-ootb #4316, CI green; merges at the close | tell live sessions once |
 | R1b | Our own code under a `lib/` folder is read by the dictionary (`viewer/lib/room_walker.js`, `level_deriver.js`: 0 rows today) | 1 Read | READY, small, after R1 | owners named in the manifest |
 | R2 | A module global's local name tied by its declaration (well over a thousand of 3,196 alias-tied rows are wrong by an independent probe; the completion offers members that do not exist) | 1 Read | READY, after R1 | nothing |
 | R3 | `code-facts review`: the review of a branch as rows + the button *Review my branch* | 2 Trust | READY | R1 for the common rows |
@@ -66,7 +66,7 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | T3 | A witnessed building is served under its real name, so its patch reaches it (witness kit) | 2 Trust | READY | tell the witness lane once |
 | T4 | A `W-` name in a header resolves to a witness file; a test that cannot start is listed | 2 Trust | READY, small | nothing |
 | U | THINKING AHEAD: the map of an rvt / IFC twin (READ · HELD · IFC HOME · WRITE-BACK as rows; the SQL editor's twin summary; rvt-only names in the editor) | 1 Read | ADVICE, not READY | the rvt lane's overlay rows on main; its inventory kept as rows |
-| ⛔ S | Six lines proposed for the JASAD rule (how an AI-assisted session writes here) | 3 Write | OWNER | "Add points 5 to 10 of section S to the JASAD rule?" |
+| S | Six lines for the JASAD rule (how an AI-assisted session writes here) | 3 Write | ✅ in R1's PR (owner 2026-12-23: "Agree with it mostly") | nothing |
 | ⛔ G3 | The add-on as a released install file | 5 Community | ✅ #4249 (WAITING for the next release to carry the file) | "Publish `code-facts-<version>.vsix` as a GitHub release of bim-ootb?" |
 | ⛔ G4 | One loader for the viewer / modeller in place of the bookmarks | 4 One door | OWNER | changes shipped plugin files; "Do it now, or after the windows (D1) are in use?" |
 | ⛔ G5 | Tutorial languages | 5 Community | OWNER | "Which languages after English?" |
@@ -2232,7 +2232,43 @@ naming a command the add-on does not register FAILS.
   sources for one table (R9b's measurement covers the Viewer side too).
 
 ### STATUS — R (the builder appends here)
-- 2026-12-23: specced by the review's session; nothing built.
+- 2026-12-23: specced by the review's session.
+- **R1 ✅ built, checked by the lead, HELD AS A DRAFT for the close** (bim-ootb issue #4308, draft PR #4316, head `9ab0b033b`; one
+  Sonnet builder; CI green on `fast-checks`, `live-json-editor`, `e2e-tests`). `common/` is the fourth app:
+  `§CODE_DICT_COMMON files=88 with_sql=22 access_rows=430 writes=66 tables=29 same_as_hand=5/5 loaded_by_same=88/88 app_schema_knows=Y
+  contract=PASS advise_answers=Y planted=3/3 red=4/4 verdict=PASS`; on the old generator `files=0 … verdict=FAIL`.
+  - The contract has four lines: `§TABLE_CONTRACT app=common written_tables=29 writers=30 declared=30/30 … verdict=PASS`
+    (`common/questions.json`, written by `--declare`); the three apps' lines unchanged (108/108 · 67/67 · 203/203).
+  - A listed shared file's CREATE is known to the app: Modeller `exact` 492 → 496, `unknown` 37 → 33; Viewer and ERP identical,
+    `diff=0` everywhere. Total `files=963 → 1051`, `exact=3762 → 4062`.
+  - Baselines moved with their why: `code_dict_dynamic` 360 → 418 (common's 58 run-time table names) · `code_dict_handles` 245 →
+    257 (12 handle names only in common) · `hand_written_row_saves` 95 → 99 (`common/model_views.js` 3, `common/room_outline.js`
+    1; four `--stays "its lane has not said yes"` rows). `§RATCHET_GATE ratchets=9 … same=9 … verdict=PASS`.
+  - **W-DICT-SAVE takes the same rule** (the 2D lane's blind spot C): `gen_code_dict.js` exports `manifests(root).lists(app,
+    file)`; the witness's `schemaOf` asks it. **The pilot left `saved_sections`** for `issue_snags` / `viewer/helpers.js`:
+    `§DICT_SAVE_W sites=117 … moved_proved=117/117 … stays=19 … planted=20/20 red=13/13 verdict=PASS`. Proved on a scratch copy:
+    deleting the SIX `saved_sections` saves of `grid_overlay.js` then `dict_save_freeze.js --drop viewer/grid_overlay.js` →
+    `dropped=6 … sites=111 … verdict=PASS`.
+  - **Against the spec:** by the lead's ruling `common/model_views.js`, `viewer/grid_overlay.js`, `viewer/import_db_builder.js`,
+    `common/door/`, `common/comm/` are NOT edited (the second save and the restated CREATE stay for their lanes) ·
+    `common/pdfwriter/` is a bundled library: read for what it publishes, no rows (88 files, not 89) · "listed" = a module key
+    or a file named in a `deps` / `uses` list · a common CREATE is applied after the app's own (the app's wins) · W-COMPLETE's
+    sampler now takes only places whose SQL starts with an upper-case keyword (I1's own rule; it had picked a lower-case string
+    in `common/door/legacy_cli.js`) · `LoadedBy` is not yet a column of the ERP window bundle.
+  - **What the fourth app shows (for its lanes; not judged):** tables written from BOTH `common/` and an app: `model_views` ·
+    `ad_window` / `ad_tab` / `ad_field` / `ad_table` / `ad_column` / `ad_menu` (`common/door/erp_cli.js` beside
+    `erp/ninja_stage.js`) · `kernel_ops` (two door files beside 19 app files; `object_cli.js:220` a hand-written INSERT) ·
+    `spatial_structure`, `rel_contained_in_space`, `storey_walkable_raster`, `ifc_grid_axis`. Of the two `stays` rows on
+    `ifc_grid_axis`: `ifc_extract_core.js:1220` now freezes clean (its reason is out of date); `extract_ifc2db.js:80` is still
+    refused ("the statement ins is set 2x").
+  - **Red on untouched main, not R1's:** W-CODEFACTS-CLI `check` verb (`same=9/10`: the server and the command differ by one
+    character) · W-RATCHET's three reported numbers (letter Q, F7).
+- **S ✅ in the same PR** (its own commit): points 5 to 10 are in bim-ootb `devtools/code-facts/README.md` under "The JASAD rule"
+  (owner 2026-12-23: *"Agree with it mostly. You have mandate to advice"*).
+- **Builders from here: Opus** (owner 2026-12-23: *"Organise Opus 5.6 agents to start doing the stack"*), two lanes, at most two
+  at a time: the DICTIONARY lane continues on R1's branch and PR (R1b → R2 → R9c, then T0, T1 + T2, R6, T4: everything that
+  changes `gen_code_dict.js`); the TOOLS lane on `feat/jasad-tools-1` (R9a, R9d, R5, then R7, R8, T3). R3 and R4 after both
+  (they need R1 on main and both touch the add-on).
 
 ---
 
