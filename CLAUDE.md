@@ -150,7 +150,7 @@ of iDempiere, to be read as RECOGNITION, never explained as a new framework: DIC
 (core code asks `trx.env.date`, never `new Date()`; bim-ootb #2996) · QUERY · OP-LOG · NO BUILD · WITNESS · FACTS REPLACE TYPES · DICTIONARY SAVE.
 
 ## ERP Blueprint
-ERP / secured-distributed / serverless work → **`docs/ERP.md`** is the overarching blueprint; its Companion-docs map fans out to `docs/DistributedERP.md` (the doctrine + edge suite) + the `scripts/poc_*.js` witnesses. Read it first for ERP-side sessions.
+ERP / secured-distributed / serverless work → **`docs/internal/ERP.md`** is the overarching blueprint; its Companion-docs map fans out to `docs/DistributedERP.md` (the doctrine + edge suite) + the `scripts/poc_*.js` witnesses. Read it first for ERP-side sessions.
 
 ## ⚖ NL LAW — the app asks, the person answers yes / no (2026-12-09, user directive)
 > *"Ensure the main NL principles are hardened or noted so further sessions won't drift."*
