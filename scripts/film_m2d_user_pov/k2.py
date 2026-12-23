@@ -1,4 +1,4 @@
-# ⚠ DO NOT REMOVE — film M2D user POV (copied from film_jebel_rvt), check K2 (house style 2: no voice over the typing, the key track audible), adapted from
+# ⚠ DO NOT REMOVE — film M2D user POV (copied from an earlier film builder), check K2 (house style 2: no voice over the typing, the key track audible), adapted from
 # scripts/film_cli_in_action/k2.py to a film whose keys are typed into the app's own fields. Can say FAIL / INCONCLUSIVE.
 # Typed runs = the film's key cues grouped by gaps < 1.0 s (compose_plan.json, the take's own key times). For each run: (a) no voice line is placed over
 # [first key, last key + 0.1 s] (compose.py §VOICE_AT); (b) on the VOICE-ONLY track the run's window is >= 30 dB under the voice's own level; (c) on the

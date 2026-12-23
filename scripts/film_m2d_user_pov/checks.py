@@ -4,7 +4,8 @@
 #  PRIVACY: every second of the film read by OCR against the private deny-list (~/.cache/film_m2d/deny.txt + the words given here apart), coordinates, home paths; the same words in every committed file
 #  TRACE: each beat's evidence line is really in its take's log
 # usage: ~/.local/share/film_narration/venv/bin/python checks.py <work> <film.mp4> <compose.log>
-import sys, os, re, json, subprocess, tempfile, glob
+import os; os.environ['HF_HUB_OFFLINE'] = '1'
+import sys, re, json, subprocess, tempfile, glob
 import numpy as np
 W, F, CL = sys.argv[1], sys.argv[2], open(sys.argv[3]).read(); H = os.path.dirname(os.path.abspath(__file__)); fails = 0
 def v(n, ok, d):
@@ -20,7 +21,13 @@ o = run(['ffmpeg', '-i', F, '-af', 'silencedetect=n=-45dB:d=2', '-vn', '-f', 'nu
 runs = [(round(a, 1), round(z, 1)) for a, z in zip(ss, se)]; bad = [r for r in runs if r[1] - r[0] > 7 and r[0] < seg[-1][2] - 1.5]; v('SILENCE', not bad, f'runs over 2 s={runs} over 7 s in the story={bad}')
 from faster_whisper import WhisperModel
 a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', W + '/voice_only.mp4', '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True).stdout, np.int16).astype(np.float32) / 32768
-m = WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=6); cue = {c['id']: c['say'] for c in json.load(open(W + '/cues.json'))['beats']}; nm = lambda s: set(re.sub(r"[^a-z ]", '', s.lower().replace('-', ' ')).split()); low = []
+m = WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=6); cue = {c['id']: c['say'] for c in json.load(open(W + '/cues.json'))['beats']}
+SAY = [('63,000', 'sixty three thousand'), ('alright', 'all right'), ('c1', 'c one'), ('c2', 'c two'), ('9 meters 40', 'nine metres forty'), ('level 3', 'level three'), ('draftsman', 'draughtsman')]   # the listener's own spelling of the same words
+def nm(s):
+    s = s.lower()
+    for x, y in SAY: s = s.replace(x, y)
+    return set(re.sub(r"[^a-z ]", '', s.replace('-', ' ')).split())
+low = []
 for bid, kd, s0, D in seg:
     if not cue.get(bid): continue
     want = nm(' '.join(x.split(':', 1)[1] for x in cue[bid])); h = ' '.join(s.text for s in m.transcribe(a[int(s0 * 16000):int((s0 + D) * 16000)], beam_size=5, condition_on_previous_text=False)[0]); r = len(want & nm(h)) / len(want); low += [(bid, round(r, 2))] if r < 0.7 else []; print(f'§CHK_ASR beat={bid} words_heard={r:.2f} | {h.strip()}', flush=True)
@@ -29,10 +36,14 @@ T = tempfile.mkdtemp(dir=W); subprocess.run(['ffmpeg', '-nostdin', '-v', 'error'
 txt = [(i, run(['tesseract', p, '-', '--psm', '11']).stdout) for i, p in enumerate(fr)]; open(W + '/ocr.txt', 'w').write('\n'.join(f'{i} ' + ' '.join(t.split()) for i, t in txt)); subprocess.run(['rm', '-r', T])
 dl = os.path.expanduser('~/.cache/film_m2d/deny.txt'); deny = [w.strip() for w in open(dl) if w.strip()] if os.path.exists(dl) else []; deny += ['pj' + 'am', 'mos' + 'que', 'res' + 'ave', 'mina' + 'ret', 'mine' + 'rat', 'jela' + 'pang', 'jebe' + 'l', 'j' + 'kr']
 P = re.compile(r'/home/|\bS-\d{3}\b|\.(rvt|dxf|ifc)\b|' + '|'.join(r'\b' + re.escape(w) + r'\b' for w in sorted(set(deny))), re.I); CO = re.compile(r'\b\d{6,7}\b|\b\d{2,3}\.\d{4,}\b')
-hit = [(i, mm[0]) for i, t in txt for mm in P.finditer(t)] + [(i, mm[0]) for i, t in txt for mm in CO.finditer(t)]; open(W + '/privacy_hits_private.txt', 'w').write('\n'.join(map(str, hit)))
+hit = [(i, mm[0]) for i, t in txt for mm in P.finditer(t)] + [(i, mm[0]) for i, t in txt for mm in CO.finditer(t)]
+# a run of 6 or 7 digits is a leak only when it is one of the private model's own numbers (its element ids, its site place); any other run is the listener gluing a drawn size such as 300x600: counted, not a leak
+import sqlite3; db = sqlite3.connect('file:%s?mode=ro' % os.path.expanduser(os.environ.get('PRIV_DB', '~/.cache/rvt_bridge/runs/modeller_2d/rosetta/S_after.db')), uri=True)
+own = {x for q in ('select element_name from elements_meta', 'select value from project_metadata') for (r,) in db.execute(q) for x in re.findall(r'\d{5,}', r or '')}; num = [h for h in hit if re.fullmatch(r'[\d.]+', h[1])]; leak = [h for h in num if any(h[1].replace('.', '')[:6] in o or o[:7] in h[1] for o in own)]; print(f'§CHK_NUMBERS digit_runs={len(num)} private_numbers={len(own)} runs_that_are_private={len(leak)}'); hit = [h for h in hit if h not in num] + leak
+open(W + '/privacy_hits_private.txt', 'w').write('\n'.join(map(str, hit)))
 fh = [(os.path.basename(f), i + 1) for f in glob.glob(H + '/*') + [H + '/../../prompts/FILM_M2D_USER_POV.md'] if os.path.isfile(f) and not f.endswith(('checks.py', 'author_lines.js')) for i, ln in enumerate(open(f, errors='replace')) if re.search('|'.join(r'\b' + re.escape(w) + r'\b' for w in sorted(set(deny))), ln, re.I)]
 v('PRIVACY', None if len(deny) < 20 or not txt else not hit and not fh, f'frames_read={len(txt)} deny_words={len(set(deny))} on_screen_hits={len(hit)} (listed in the private work folder) file_hits={fh}')
-lg = lambda t: open(f'{W}/take_{t}/take.log', errors='replace').read(); need = [('S2', r'§GRID_DETECT source=stated lines=29'), ('S3', r'§PLAN_CAPTION view=c:plan:GROUND FLOOR'), ('S6', r'§PLAN_CAPTION view=c:plan:BASEMENT'), ('S6', r'§PLAN_CAPTION view=c:plan:LEVEL 01'), ('S6', r'§PLAN_CAPTION view=c:plan:ROOF')]
+lg = lambda t: open(f'{W}/take_{t}/take.log', errors='replace').read(); need = [('S2', r'§GRID_DETECT source=stated lines=29'), ('S3', r'§PLAN_CAPTION view=c:plan:GROUND FLOOR'), ('S6', r'§PLAN_CAPTION view=c:plan:BASEMENT'), ('S6', r'§PLAN_CAPTION view=c:plan:LEVEL 01'), ('S6', r'§PLAN_CAPTION view=c:plan:ROOF'), ('S8', r'§PLAN_CAPTION view=c:front'), ('S5', r'§PLAN_OUTLINE_DRAWN view=c:plan:GROUND FLOOR')]
 if 'beat=hosp ' in CL: need += [('H1', r'§GRID_DETECT source=inferred'), ('H1', r'§PLAN_CAPTION view=c:plan:Level 3')]
 miss = [x for x in need if not re.search(x[1], lg(x[0]))]; v('TRACE', not miss, f'{len(need) - len(miss)} of {len(need)} missing={miss}')
 print('§FILM_CHECKS ' + ('PASS' if not fails else 'FAIL') + f' not_passed={fails}')

@@ -1,6 +1,6 @@
 #!/bin/bash
 # ⚠ DO NOT REMOVE — film M2D user POV ("The plan inside the model"; spec prompts/FILM_M2D_USER_POV.md). The whole route, each step re-runnable alone; READ each log, the exit code is not evidence. No GPU, no paid or network speech.
-#  0 the product tree filmed: git -C ~/bim-ootb worktree add --detach /tmp/wt-film-m2d e4739d66b        (feat/m2d-rosetta's local head on 2026-12-23; TREE=<path> for another commit)
+#  0 the product tree filmed: git -C ~/bim-ootb worktree add --detach /tmp/wt-film-m2d 5ff4df4f6        (feat/m2d-rosetta with part 2, 2026-12-24; v1 was shot on e4739d66b; TREE=<path> for another commit)
 #  1 the names-only copy of the private model:  python3 -I mk_db.py <S_after.db> ~/.cache/film_m2d/Structure.db         the hospital as served:  sh fetch_live_hospital.sh ~/.cache/film_m2d/hosp
 #  2 the takes, one at a time:  sh run.sh takes_structure.js S1 S2 S3 S4 S5 S6 S7      sh run.sh takes_hospital.js H1       (re-shoot one: name only that one)
 #  3 private helpers: python3 -I mk_deny.py <DXF folder> <ifc or -> ~/.cache/film_m2d/deny.txt     (alternate cut only) node author_lines.js <sheet.dxf> ~/.cache/film_m2d/work/author.json

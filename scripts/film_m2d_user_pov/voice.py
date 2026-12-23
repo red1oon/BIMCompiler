@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# ⚠ DO NOT REMOVE — Scope: film M2D user POV (copied from film_jebel_rvt). Voices each card's dialogue ("say": ["F: …", "M: …"]) with Kokoro v1.0 on the CPU,
+# ⚠ DO NOT REMOVE — Scope: film M2D user POV (copied from an earlier film builder). Voices each card's dialogue ("say": ["F: …", "M: …"]) with Kokoro v1.0 on the CPU,
 # house voices af_heart (F) / am_michael (M) as in FILM_NARRATION.md PLAYBOOK. One wav per card + its turn timings (json) for subtitles.
 # Run with the narration venv: ~/.local/share/film_narration/venv/bin/python voice.py <cues.json> <workdir>   — read the §VOICE lines after every run.
 import sys, os, json, hashlib, numpy as np, soundfile as sf

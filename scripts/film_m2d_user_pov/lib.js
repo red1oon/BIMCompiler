@@ -1,12 +1,12 @@
 // ⚠ DO NOT REMOVE — film M2D user POV (prompts/FILM_M2D_USER_POV.md): the frame-stepped take kit. Real page, real key and mouse input, SOFTWARE rendering only (no GPU, no headed window).
 // A take writes frames (JPEG) + take.json: every frame's mouse place, every key / click with the frame it happened on, and the page's own § lines. READ take.log after every run.
-// The product tree filmed is a fixed commit: TREE (default /tmp/wt-film-m2d, detached at bim-ootb e4739d66b). Nothing in it is written.
+// The product tree filmed is a fixed commit: TREE (default /tmp/wt-film-m2d, detached at bim-ootb 5ff4df4f6). Nothing in it is written.
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), http = require('http');
 const { chromium } = require(os.homedir() + '/bim-ootb/tests/node_modules/playwright');
 const TREE = process.env.TREE || '/tmp/wt-film-m2d', WORK = process.env.WORK || os.homedir() + '/.cache/film_m2d/work', VW = 1280, VH = 608, DSF = 1.5;
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png' };
-async function open(name, { db, serve, url, vw = VW, vh = VH, dsf = DSF }) {   // vw / vh / dsf: a smaller window at a higher density = the same picture size, the page's own figures larger (the close-ups)
+async function open(name, { db, serve, url, quiet, vw = VW, vh = VH, dsf = DSF }) {   // vw / vh / dsf: a smaller window at a higher density = the same picture size, the page's own figures larger (the close-ups)
   const dir = path.join(WORK, 'take_' + name); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
   const srv = http.createServer((q, r) => {
     const u = decodeURIComponent(q.url.split('?')[0]); let f = path.join(TREE, path.normalize(u));
@@ -23,7 +23,9 @@ async function open(name, { db, serve, url, vw = VW, vh = VH, dsf = DSF }) {   /
   let mx = vw * 0.62, my = vh * 0.62, n = 0; const t0 = Date.now();
   const K = { pg, LOG, T, dir,
     settle: () => pg.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))),
-    async shot() { await K.settle(); await pg.screenshot({ path: path.join(dir, String(n).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: 96, timeout: 900e3 }); T.frames.push([Math.round(mx * 10) / 10, Math.round(my * 10) / 10]); n++; },
+    async shot() { await K.settle(); await pg.screenshot({ path: path.join(dir, String(n).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: 96, timeout: 900e3 }); T.frames.push([Math.round(mx * 10) / 10, Math.round(my * 10) / 10]); if (K.anchor) (T.cam = T.cam || {})[n] = await K.px(K.anchor[0], K.anchor[1], K.anchor[2]).then(async a => a.concat(await K.px(K.anchor[0] + 10, K.anchor[1], K.anchor[2]))); n++; },
+    // a costly page (40 s a drawn frame): the input runs with the drawing held, the page's own glide comes to rest, then ONE frame is drawn and shot
+    async quietly(fn) { await pg.evaluate(() => { window.__draw = APP.renderer.render; APP.renderer.render = function () {}; }); await fn(); await pg.evaluate(() => new Promise(r => { let i = 0; (function f() { if (++i > 90) return r(); requestAnimationFrame(f); })(); })); await pg.evaluate(() => { APP.renderer.render = window.__draw; APP.markDirty(); }); await K.shot(); },
     mark(k) { T.marks[k] = n; console.log('§TAKE_MARK ' + name + ' ' + k + ' frame=' + n + ' wall=' + ((Date.now() - t0) / 1000).toFixed(0) + 's'); },
     ev(kind, label) { T.events.push({ f: n, kind, label }); },
     async key(k, label, kind) { K.ev(kind || 'key', label || k); await pg.keyboard.press(k); },
@@ -40,9 +42,11 @@ async function open(name, { db, serve, url, vw = VW, vh = VH, dsf = DSF }) {   /
     wing: (a, b, at) => pg.evaluate(p => { const g = APP._gridOverlayState.gridGroup.children, mid = t => { const e = g.filter(o => o.isSprite && o.userData.gridLabel && !o.userData.isDimChain && (o.userData.gridText || o.userData.gridLabel) === t).map(o => o.position); if (e.length < 2) throw new Error('axis ' + t + ' has ' + e.length + ' ends'); const n = e[0].z < e[1].z ? [e[0], e[1]] : [e[1], e[0]]; return n[0].clone().lerp(n[1], p[2]); }, v = mid(p[0]).lerp(mid(p[1]), 0.5); APP.camera.updateMatrixWorld(); v.project(APP.camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }, [a, b, at]),
     async done() { fs.writeFileSync(path.join(dir, 'take.json'), JSON.stringify(T)); lf.end(); await br.close(); srv.close(); console.log('§TAKE_DONE ' + name + ' frames=' + n + ' events=' + T.events.length + ' pageerr=' + LOG.filter(l => /^PAGEERR/.test(l)).length + ' wall=' + ((Date.now() - t0) / 1000).toFixed(0) + 's'); } };
   await pg.goto('http://127.0.0.1:' + srv.address().port + '/viewer/viewer.html?db=' + url);
+  // quiet: nothing is drawn while a big model loads (13 to 20 s a frame in software, 126 frames); the page's own drawing is put back before the first frame of the take
+  if (quiet) { await pg.waitForFunction(() => window.APP && APP.renderer && APP.renderer.render, null, { timeout: 600e3 }); await pg.evaluate(() => { const r = APP.renderer; window.__draw = r.render; r.render = function () {}; }); }
   await pg.waitForFunction(() => window.APP && APP.db && APP.streaming === false && window.ModelViews && window.GridContours, null, { timeout: 1800000 });
   await pg.waitForFunction(() => /^DONE/.test((document.getElementById('status') || {}).textContent || ''), null, { timeout: 3600e3, polling: 1000 });   // the whole model is drawn, not its boxes
-  console.log('§TAKE_STATUS ' + await pg.evaluate(() => document.getElementById('status').textContent)); await pg.waitForTimeout(3000);
+  console.log('§TAKE_STATUS ' + await pg.evaluate(() => document.getElementById('status').textContent)); if (quiet) await pg.evaluate(() => { APP.renderer.render = window.__draw; APP.markDirty(); }); await pg.waitForTimeout(3000);
   pg.setDefaultTimeout(900e3); await pg.mouse.move(mx, my); console.log('§TAKE_OPEN ' + name + ' wall=' + ((Date.now() - t0) / 1000).toFixed(0) + 's');
   return K;
 }

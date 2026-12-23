@@ -5,7 +5,7 @@ const L = require('./lib.js'), DB = process.env.SDB || process.env.HOME + '/.cac
 const start = n => L.open(n, { db: DB, url: '/buildings/Structure.db' });
 const closer = n => L.open(n, { db: DB, url: '/buildings/Structure.db', vw: 800, vh: 380, dsf: 2.4 });
 const hold = async (K, n) => { for (let i = 0; i < n; i++) await K.shot(); };
-const cap = K => K.waitLog(/§PLAN_CAPTION/, 120000);
+const cap = K => K.waitLog(/§PLAN_OUTLINE_DRAWN/, 300000);   // the plan with its outlines below the cut: they follow the first drawing by some seconds (that wait is cut)
 const near = async K => { for (let i = 0; i < 10; i++) { await K.pg.mouse.wheel(0, -120); await K.settle(); } await K.pg.waitForTimeout(1200); };   // before the first frame: the user has come closer to the model
 const plan = async K => { K.from(); await K.pg.keyboard.press('2'); await K.waitLog(/§PANEL_FOCUS id=grid/, 120000); await K.pg.waitForTimeout(700); await K.pg.keyboard.press('g'); await K.waitLog(/§LISTNAV_TYPEAHEAD buf="g" matches/, 60000); await K.pg.waitForTimeout(700); await K.pg.keyboard.press('Enter'); await cap(K); await K.pg.waitForTimeout(900); };
 const fold = K => K.pg.evaluate(() => { const b = document.querySelector('#grid-overlay-panel b').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; });
@@ -33,6 +33,8 @@ const TAKES = {
   async S6() { const K = await start('S6'); await plan(K); await hold(K, 10);
     const go = async (keys, m) => { for (const k of keys) { await K.key(k, k === 'ArrowUp' ? '↑' : '↓'); await K.pg.waitForTimeout(80); await hold(K, 5); } K.from(); await K.key('Enter', 'return', 'return'); await cap(K); await K.pg.waitForTimeout(700); K.mark(m); await hold(K, 52); };
     await go(['ArrowUp'], 'basement'); await go(['ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowDown'], 'level1'); await go(['ArrowDown'], 'roof'); await K.done(); },
+  // from the side: the front elevation, its levels named with their heights
+  async S8() { const K = await start('S8'); await plan(K); await hold(K, 8); const p = await K.at('#grid-overlay-panel .grid-view-btn[data-view="c:front"]'); await K.glide(p[0], p[1], 14); K.from(); await K.click('Front'); await K.waitLog(/§PLAN_CAPTION view=c:front/, 120000); await K.pg.waitForTimeout(900); K.mark('front'); await hold(K, 40); await K.done(); },
   // the clean opening view for the ALTERNATE cut (the author's linework beside ours); prints where two model points fall on the picture
   async S7() { const K = await start('S7'); await plan(K); const p = await fold(K); await K.pg.mouse.click(p[0], p[1]); await K.pg.waitForTimeout(500); K.mark('plan'); await hold(K, 3); K.T.map = { p0: await K.px(0, 0, 1.2), p1: await K.px(10, 10, 1.2) }; console.log('§TAKE_MAP ' + JSON.stringify(K.T.map)); await K.done(); }
 };

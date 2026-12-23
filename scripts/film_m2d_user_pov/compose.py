@@ -25,7 +25,7 @@ for bi, b in enumerate(N.BEATS):
     seq, evs, tk = [], [], None; v = VO.get(str(bi)); vd = v['dur'] if v else 0; mk = {}
     for (tn, a, z, rate) in b.get('shot', []):
         t = take(tn); a, z = at(t, a), at(t, z); base = len(seq); tk = tn
-        for f in range(a, z): seq += [(tn, f)] * rate
+        for f in range(a, z): seq += [(tn, f, u / rate if b.get('carry') and str(f + 1) in t.get('cam', {}) and str(f) in t['cam'] and f + 1 < t['n'] else 0) for u in range(rate)]
         for e in t['events']:
             if a <= e['f'] < z or (e['f'] == z and z == t['n']): evs.append(dict(e, t=(base + (e['f'] - a) * rate) / FPS))
         for m, f in t['marks'].items():
@@ -69,6 +69,19 @@ def pic(tn, f):
         if len(cache) > 3: cache.clear()
         cache[(tn, f)] = Image.open(f'{W}/take_{tn}/{f:05d}.jpg').convert('RGB'); assert cache[(tn, f)].size == (1920, 1080 - SH), cache[(tn, f)].size
     return cache[(tn, f)]
+UI = [(16, 8, 278, 47), (533, 504, 747, 546), (549, 559, 731, 594), (6, 562, 46, 602), (1214, 542, 1266, 594)]   # the page's own panels over the canvas: they do not move with the drawing
+def carried(tn, f, u):
+    """between two real frames of a slow take: the real frame f carried towards f + 1 along the take's own camera (T.cam: two model points on the screen); what it uncovers is filled from the real frame f + 1"""
+    A = pic(tn, f)
+    if not u: return A
+    B = pic(tn, f + 1); t = take(tn); s = t['dsf']; a, z = t['cam'][str(f)], t['cam'][str(f + 1)]; r = (z[2] - z[0]) / (a[2] - a[0]); k = r ** u; w = (k - 1) / (r - 1) if abs(r - 1) > 1e-6 else u
+    cx, cy = a[0] + (z[0] - a[0]) * w, a[1] + (z[1] - a[1]) * w; out = None
+    for im, c, q in ((B, z, k / r), (A, a, k)):   # screen = (cx, cy) + q * (source - c)
+        x0, y0 = (c[0] - cx / q) * s, (c[1] - cy / q) * s; m0 = Image.new('L', A.size, 255); [m0.paste(0, tuple(int(v * s) + e for v, e in zip(q4, (-4, -4, 4, 4)))) for q4 in UI]; m = m0.transform(A.size, Image.AFFINE, (1 / q, 0, x0, 0, 1 / q, y0), Image.NEAREST); g = im.transform(A.size, Image.AFFINE, (1 / q, 0, x0, 0, 1 / q, y0), Image.BICUBIC)
+        if out is None: out = A.copy()
+        out.paste(g, (0, 0), m)
+    for x, y, X, Y in UI: bx = tuple(int(v * s) for v in (x, y, X, Y)); out.paste(A.crop(bx), bx[:2])
+    return out
 for p in plan:
     b = p['b']; kind = b.get('card')
     if kind in ('cover', 'trial', 'last'): base = getattr(C, kind)()
@@ -87,7 +100,7 @@ for p in plan:
             if xw > 700: d.text((110, 1050), 'ours, from the IFC', font=C.F(26, 1), fill=C.OFFW, anchor='ls')
             strip(im, p, i, subs)
         else:
-            tn, f = p['seq'][min(i, len(p['seq']) - 1)]; src = pic(tn, f); x, y = take(tn)['frames'][f]; s = take(tn)['dsf']; x, y = x * s, y * s; push = b.get('push')
+            tn, f, u = p['seq'][min(i, len(p['seq']) - 1)]; src = carried(tn, f, u); x, y = take(tn)['frames'][f]; s = take(tn)['dsf']; x, y = x * s, y * s; push = b.get('push')
             if push:   # a still beat: the film's own slow move in on the held picture (cx, cy, how far)
                 z = 1 + (push[2] - 1) * i / p['nf']; w, h = src.width / z, src.height / z; ox, oy = (src.width - w) * push[0], (src.height - h) * push[1]; src = src.resize(src.size, Image.LANCZOS, box=(ox, oy, ox + w, oy + h)); x, y = (x - ox) * z, (y - oy) * z
             im.paste(src, (0, SH)); d = ImageDraw.Draw(im); cursor(d, x, y + SH); strip(im, p, i, subs)

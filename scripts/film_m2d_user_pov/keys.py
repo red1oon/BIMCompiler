@@ -1,4 +1,4 @@
-# ⚠ DO NOT REMOVE — film M2D user POV (copied from film_jebel_rvt) (copied from scripts/film_german_house/keys.py, itself from film_cli_in_action): the keyboard track. One REAL recorded key press at each cue
+# ⚠ DO NOT REMOVE — film M2D user POV (copied from an earlier film builder) (copied from scripts/film_german_house/keys.py, itself from film_cli_in_action): the keyboard track. One REAL recorded key press at each cue
 # return key), real recorded presses chosen by a fixed seed (the same track on every build). Check K: the sounds placed equal the cues,
 # the track is as long as the film. Usage: python keys.py <keys.json> <film seconds> <out.wav>. READ THE LOG.
 import json, sys, wave, os
