@@ -156,7 +156,7 @@ Private outputs and logs: `~/.cache/rvt_bridge/runs/modeller_2d/` (`NOTE.txt`, `
 
 ### Not decided: the owner's to settle, ONE at a time (never decide these alone; ask the first, build nothing that depends on the rest)
 1. ✅ ANSWERED 2026-12-23 (the LATER block below, "OWNER QUESTION 1 ANSWERED"). **What is "a side" that is clicked?** A face of the whole model (front, back, left, right, top), a grid line, a wall face, or a view's row in the chooser. It fixes what B2 can turn to.
-2. Viewer, Modeller, or both: the pieces are in the Viewer, the outliner in the Modeller.
+2. ✅ ANSWERED 2026-12-23: BOTH (the LATER block below, "OWNER QUESTION 2"). Viewer, Modeller, or both: the pieces are in the Viewer, the outliner in the Modeller.
 3. On a `.rvt`-opened model: show the author's views beside ours, instead of ours, or not at all.
 4. What "flatten" must show: O16 already demands ALL geometry on the view plane, no empty spaces, stairs read from every side. Does the flat view cut at the view's own plane and depth (as Revit's sections do) or show the whole model?
 5. Which measures: the grid-to-grid chains that exist, or also element sizes and levels.
@@ -254,7 +254,17 @@ Logs (private folder, counts only here): `~/.cache/rvt_bridge/runs/modeller_2d/s
 (1) a face of the whole model (front, back, left, right, top), and the same rows in the chooser; (2) a grid line, by clicking its bubble: the model turns to the section along that line (needs M2D-GRID-2 first); (3) a wall face: not now (a click on a wall already selects the element, and a wall face is only a section parallel to it).
 His answer, verbatim: *"Agree and also can be chosen on the outlined detail line for 2D"*.
 - **Decided by that:** the row is the one mechanism behind the chooser, the click and the 3D marks; picking by model face and by chooser row first, by grid bubble second, no wall face now.
-- **His addition, as read (the reading is this session's, not his words):** a 2D view is also chosen on its own line in the outliner, as Revit's left panel lists each view on a line; that is B1 and is already a row. The other possible reading, the section or detail line drawn ON a 2D view (click it and go to that view, as Revit's section marks do), is also a row being picked and fits the same mechanism; it was put to him to say which he meant. Build nothing that depends on the second reading until he says.
+- **His addition, settled by him the same day:** asked which he meant, verbatim: *"*Outliner .. panel similar to Revit. Figure out also how Viewer also likewise but I forgot if we delegate 2D to only Mideller"*. So "the outlined detail line" = a view's own line in the OUTLINER PANEL, as Revit's left panel has it (B1). The mark drawn on a 2D view was not what he meant; nothing is built on it.
+
+**OWNER QUESTION 2 (Viewer, Modeller or both) — ANSWERED BY THE SAME WORDS: BOTH. And the record he asked about, extracted:**
+- **2D was NOT delegated to the Modeller only.** The recorded rule is a split by direction, bim-ootb `prompts/DXF2BIM_FOUNDATION_LANE.md` "F7 PLACEMENT AND FLOW (owner 2026-10-20)": *"Modeller = constructs, so it IMPORTS 2D. Viewer = handover, so it EXPORTS 2D."* The writer and the importer are shared modules with no UI.
+  Since then the Modeller also got Export ▸ 2D set (this file, 2026-12-14, "by sheets, aren't those our 2Ds?"). LOOKING at a model in 2D on the canvas is neither import nor export and was never assigned: today all of it is in the Viewer (its 2D panel, key `2`: seven preset buttons and the saved cards, `#grid-overlay-panel`).
+  The Modeller's own `2D Drawings` button (`#b-2d`) is the drawings-IN panel (the imported sheets), not views; its only view tool is the section cut (`modeller/section_plane.js`: plan / X / Y, the Viewer's clip mechanism).
+- **PROPOSAL for "how the Viewer likewise" (this session's advice, NOT yet agreed; put to him):** ONE list, TWO panels. `common/model_views.js` is already outside both apps, so both read the same rows.
+  (a) **Viewer:** its existing 2D panel becomes the list: the seven buttons give way to the rows, grouped as Revit's browser groups them (Plans, Elevations, Sections, 3D, then Sheets and Schedules when they have something to show). The flat views, bubbles, measures and elevations already live there, so the turn-and-flatten is whole in the Viewer first.
+  (b) **Modeller:** a "Views" group in its outliner (`modeller/bonsai_outliner.js`: categories are REGISTERED through `Bonsai.outliner.addCategory`, so the group slots in with no rewrite). A click on a plan row can use the section cut it has today.
+  (c) **What the Modeller lacks and must not get as a copy:** the orthographic camera, the bubbles and the dimension chains are Viewer files. For the Modeller to turn and flatten, that code moves to `common/` and both apps load it (one implementation per responsibility); a second copy in `modeller/` is the defect to avoid.
+  (d) **To check before (b):** the Modeller keeps its own copy of an opened model; whether `model_views` (and `ifc_grid_axis`) reach that copy on every open route is not yet read from the code.
 
 **⛔ Standing limits:** the Modeller is not an authoring tool (§STRATEGY-ASSEMBLE-HANDOFF); professional sheet output is the 2D lane's business, not this block's; one bounded task per session; a `.rvt` over 500 MB is read only in a capped scope
 (`systemd-run --user --scope -p MemoryMax=14G -p MemorySwapMax=0`, bim-ootb `prompts/RVT_LANE.md`); the team's view names and sheet names never enter the repo.
