@@ -110,17 +110,17 @@ Every READY item of the roadmap's letters A to L is ✅ (the roadmap's TRIAGE ta
   58 functions / 11 § tags / 7 writes; a module's local name tied by its declaration, 0 wrong of 1,617; the freeze names
   `--rev HEAD`). **Letter V, the owner's idea of the day** (*"using the AD metadata to be more useful in giving code assist and
   functional insight … the power of having dynamic reference"*): the tools ASK the ERP's Application Dictionary at the moment of
-  the question and never copy it. **V0 measured, V1 built** (bim-ootb PR #4327): `code-facts ad C_Order.DocStatus` (the AD's row,
+  the question and never copy it. **V0 measured, V1 built and MERGED** (bim-ootb #4327 → `6c85f7e43`): `code-facts ad C_Order.DocStatus` (the AD's row,
   its list values, the windows that show it, every code layer on it with its line), `q @code-of-window`, `@window-of`,
   `@unported`, `--ad <saved tenant>`; `§AD_REF_W … same_as_hand_sql=9971/9971 staged_seen=8/8 … copied_rows=0 … red=2/2 …
   verdict=PASS`. Guides: JASAD Developer Guide §4.5, Technical Guide §7.2 and two lines of §4.
 
 **▶ NEXT SESSION, in order** (each is a build spec in `prompts/JASAD_ROADMAP.md`; read that letter's STATUS first). **Merges are bunched at the
 close** (owner 2026-12-22; standing rule below): build and commit locally, merge together at the end.
-1. **Check first what the close left:** `gh pr view 4327 --repo red1oon/bim-ootb` (V1) and the BIMCompiler pull request of branch
-   `prompts/jasad-letter-v` (the roadmap, the guides, this block). Whatever is not MERGED: read its run, merge it. Then
-   fast-forward `~/bim-ootb`, rebuild the shared dictionary there (`code-facts dict`), `node devtools/vscode/pack.js --install`
-   (the owner reloads the window).
+1. **Check first what the close left:** the three bim-ootb pull requests are MERGED (#4325, #4328, #4327; main `6c85f7e43`),
+   `~/bim-ootb` is fast-forwarded, the shared dictionary rebuilt and the add-on reinstalled for it (the owner reloads the window).
+   Open: the BIMCompiler pull request of branch `prompts/jasad-letter-v` (the roadmap, the guides, this block): if it is not
+   MERGED, read its run and merge it.
 2. **For the owner, still open:** (a) THE DOCS ARE NOT PUBLISHED since BIMCompiler #2135 (two sessions of guide text wait): it
    needs his plain yes (`scripts/safe_gh_deploy.sh` from master; the `PUPPETEER_EXECUTABLE_PATH` trap below). (b) may the 4D
    schedule files' saves be moved for real (G2b B4)? (c) FILM 11: other languages, where it is posted. (d) the release ZIP.

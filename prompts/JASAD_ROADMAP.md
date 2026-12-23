@@ -51,8 +51,8 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | P | The online documentation reviewed by a script and a reader: a site-wide link checker, a second pass on the four developer pages | 5 Community | ✅ BIMCompiler #2108, published · the 3 open items closed 2026-12-22: the hover index ✅ bim-ootb #4287 · the language sites' pictures ✅ (`DOCS_I18N.md` §6h) · the ZIP without a service worker handed to the release lane | their owners |
 | Q | THE REVIEW of 2026-12-23: the 10 commits of other lanes since the last close, read with the lane's tools and by hand | 2 Trust | ✅ 2026-12-23 (section Q): behaviour in the frame; 7 findings, each an item of R | nothing |
 | R1 | `common/` in the dictionary: the fourth app (379 statements, 66 writes on 29 tables that no check saw) | 2 Trust | ✅ built, draft PR bim-ootb #4316, CI green; merges at the close | tell live sessions once |
-| R1b | Our own code under a `lib/` folder is read by the dictionary (`viewer/lib/room_walker.js`, `level_deriver.js`: 0 rows today) | 1 Read | ✅ PR bim-ootb #4328 (the room routine is read: 58 functions, 11 § tags, 7 writes) | owners named in the manifest |
-| R2 | A module global's local name tied by its declaration (well over a thousand of 3,196 alias-tied rows are wrong by an independent probe; the completion offers members that do not exist) | 1 Read | ✅ PR bim-ootb #4328 (W-CODE-DICT-GLOBALS: 0 wrong of 1,617 tied through a local name) | nothing |
+| R1b | Our own code under a `lib/` folder is read by the dictionary (`viewer/lib/room_walker.js`, `level_deriver.js`: 0 rows today) | 1 Read | ✅ bim-ootb #4328 → `7a17b8f19` (the room routine is read: 58 functions, 11 § tags, 7 writes) | owners named in the manifest |
+| R2 | A module global's local name tied by its declaration (well over a thousand of 3,196 alias-tied rows are wrong by an independent probe; the completion offers members that do not exist) | 1 Read | ✅ bim-ootb #4328 → `7a17b8f19` (W-CODE-DICT-GLOBALS: 0 wrong of 1,617 tied through a local name) | nothing |
 | R3 | `code-facts review`: the review of a branch as rows + the button *Review my branch* | 2 Trust | READY | R1 for the common rows |
 | R4 | The dictionary save in the editor: offered, checked, and *Move this save into the dictionary save* | 3 Write | READY | nothing |
 | R5 | `broken --tables`: the statements a table change broke, listed as compile errors | 2 Trust | ✅ built, draft PR bim-ootb #4317, CI green · R5b READY (a changed table judged against the code's own CREATE: 94 of 181 cannot be judged today) | nothing |
@@ -67,7 +67,7 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | T4 | A `W-` name in a header resolves to a witness file; a test that cannot start is listed | 2 Trust | READY, small | nothing |
 | U | THINKING AHEAD: the map of an rvt / IFC twin (READ · HELD · IFC HOME · WRITE-BACK as rows; the SQL editor's twin summary; rvt-only names in the editor) | 1 Read | ADVICE, not READY | the rvt lane's overlay rows on main; its inventory kept as rows |
 | V0 | THE AD ANSWERS, measured first: the app's AD against the seed file · list literals by the statement's own aliases · the cost of one ask | 1 Read | ✅ measured 2026-12-23 (STATUS — V); V0c (columns named outside SQL) rides V2 | nothing |
-| V1 | The AD asked live, NEVER COPIED: `code-facts ad`, `q @column`, `@columns`, `@list`, `@windows-of`, `@code-of-window`, `@window-of`, `@unported`; one reader (`stackFor`); a staged module answers with nothing rebuilt | 1 Read | ✅ built, draft PR bim-ootb #4327 (W-AD-REF PASS, 9,971 / 9,971 columns = hand SQL) | nothing |
+| V1 | The AD asked live, NEVER COPIED: `code-facts ad`, `q @column`, `@columns`, `@list`, `@windows-of`, `@code-of-window`, `@window-of`, `@unported`; one reader (`stackFor`); a staged module answers with nothing rebuilt | 1 Read | ✅ bim-ootb #4327 → `6c85f7e43` (W-AD-REF PASS, 9,971 / 9,971 columns = hand SQL) | nothing |
 | V2 | The AD in the editor: hover on a column (the AD's row + the code that runs on it), list values offered, F12 to a reference's table | 1 Read / 3 Write | READY after V1 and both parked branches | V1; R2 and R7 / R8 on main |
 | V3 | Two Information rules: a list value the AD does not hold · a mandatory column an INSERT leaves out | 2 Trust | WAITS: V0b found 0 wrong of 104 in SQL text; build only if V0c's population shows one | V0c, V2 |
 | V4 | Functional insight: `context` says which windows a file serves · `about` finds by a screen's word · the touch panel asks the AD (the generated copy deleted) | 1 Read | READY after V1 | T0 for the `about` rows |
@@ -2354,7 +2354,7 @@ naming a command the add-on does not register FAILS.
   - **W-CODEFACTS-CLI `same=9/10` is red on main `b70642dc2` too** (the `check` verb). The recorded cause ("one character") is
     WRONG: the nine passing verbs differ by one character as well. The cause is not known: a small item for this lane.
   - Not seen in a real editor: the walkthrough and the *Run the witnesses of my change* command (the stub only).
-- **R1b + R2 + R9c ✅ BUILT, PR bim-ootb #4328** (issue #4318; 18 files, +386 / −52; one Opus builder, resumed; the lead synced it
+- **R1b + R2 + R9c ✅ MERGED, 2026-12-24** (bim-ootb PR #4328 → main `7a17b8f19`; CI three jobs green on the synced head; issue #4318; 18 files, +386 / −52; one Opus builder, resumed; the lead synced it
   with main after #4325 and re-measured: `§RATCHET_GATE ratchets=9 … same=9 … worse=0 … verdict=PASS`, manifest check PASS).
   - *R2:* `§CODE_DICT_GLOBALS rows=2785 via_local=1617 right=1617 wrong=0 direct_wrong=0 not_judged=0 missed=0 untied_now=1863
     (wrong_before=1829 right_by_shape=34) publishers_that_install=0 complete_same=Y planted=2/2 red=4/4 verdict=PASS`;
@@ -2825,7 +2825,7 @@ developer names with `--db`. Left until V1 to V4 show what the pattern is worth.
     joined in SQL (the repo's sql.js has no file system, so no ATTACH): a question that needs both sides is one small function in
     `ad_ref.js`, a `Query` on a table that is not `CF_` goes to the AD · `ad_ref.js` reads `AD_Column` for a table's column NAMES
     and for which fields show a column; what a column IS stays `stackFor`'s alone · `q @unported` not built (the parity lane not asked).
-- **V1 ✅ BUILT, draft PR bim-ootb #4327 (issue #4324; 8 files, +415 / −13, dev-side only; by the lead, 2026-12-24).**
+- **V1 ✅ MERGED, bim-ootb PR #4327 → main `6c85f7e43` (issue #4324; 8 files, +415 / −13, dev-side only; by the lead, 2026-12-24; CI three jobs green; re-proved on the tree merged with #4325 and #4328 before the push).**
   `§AD_REF_W ad="the app's own (seed + patch file + boot overlays)" reference_columns=9971 same_as_hand_sql=9971/9971 staged_seen=8/8
   window_to_code=(tabs=5/5 first=C_Order reads=37/37 writes=9/9 top_writer=viewer/blue_fold.js registration_leads_to_window=Y
   leads_back=Y unknown_window_empty=Y) copied_rows=0 unported=(callouts 77 of 141, processes 49 of 166) no_ad_said=Y planted=1/1
