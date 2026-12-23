@@ -880,3 +880,50 @@ Take: `~/Videos/p2p_work/v2_take1` (run.out, erp_film.log, take_values.json, car
 **On screen and not spoken of:** legacy's Home shows its Donate gadget (legacy left as it is, by the coordinator's order).
 **Open (unchanged):** "Name (id)" labels against legacy's identifiers (said in the last line); "27" against "27.0" inside an identifier.
 
+
+## §FILM-P2P v3 (2026-12-24) - opening card CH 0 and two closing cards around v2, no recut
+**Owner, verbatim:** *"Prepend a card before it CH 0 - iDempiere Is Now A Kernel - We migrating completely a bloated ERP to a lightweight serverless PWA. Append closing prior art/credentials. Need not recut the whole film"*
+**Files (not in git):** `~/Videos/ERP_DepthCycle_Purchase_P2P_LegacyBesideTwin_EN_v3_2026-12-24.mp4` (1920x1080, 24 fps, 371.583 s) and `..._phone.mp4` (1280x720). v2 is untouched (sha256 checked after the build).
+**Script:** `python3 prompts/film_p2p_v3_splice.py <v2> <v2_phone> <out> <out_phone> <workdir>`; log `~/Videos/p2p_work/v3/splice.log`.
+**Layout:** opening card 86 frames (3.58 s, silent, fade in and out) + v2 8304 frames (346.0 s; its black method card stays last) + "What this project stands on" 264 frames (11.0 s) + "Credentials" 264 frames (11.0 s).
+**Card style:** the house chapter card (FILM_NARRATION PLAYBOOK C and HOUSE STYLE 4): dark ground, coral and off-white, silent, 3.6 s as `scripts/film_cli_in_action` holds its cover. The closing cards are voiced (Kokoro, the film's fitter and subtitle style), as the Civil Works final card is (731159bc8).
+
+**Opening card lines** (source: the owner's words above; grammar fixed in the third): `CH 0` · `iDempiere Is Now A Kernel` · `We are migrating a bloated ERP completely to a lightweight serverless PWA`
+
+**Closing card 1 lines and sources** (CW = `731159bc8 scripts/film_cw/cards_plan4d.py` prior card; OOTB = bim-ootb `origin/main`):
+| Line | Source |
+|---|---|
+| What this project stands on · Stands on · Licensing · (table form) | CW |
+| What it gives · Licence | CW column heads ("What it gives this film", shortened) |
+| iDempiere · the ERP: its dictionary, windows and processes · GPL-2.0 | CW row 1 |
+| Compiere → ADempiere · the open ERP line: 1999, community fork 2006 · GPL-2.0 | `docs/archive/ADHistory.md:35,37`; licence CW row 3 |
+| Application Dictionary · metadata that defines the system itself · GPL-2.0 | `docs/MANIFESTO.md:340-341`; licence OOTB `README.md:289-290` (`erp/ad_seed.db`) |
+| sql.js (SQLite, WebAssembly) · a real database inside the browser tab · MIT · public domain | OOTB `THIRD_PARTY_NOTICES.md:13`; `prompts/FILM_HOLY_GRAIL.md:63` |
+| Service Worker · IndexedDB · works offline, installs; storage in the tab · web standards | `prompts/FILM_HOLY_GRAIL.md:62-63`; `docs/TwoAppsOneKernel.md:118`; `docs/ERPUserGuide.md:606` |
+| Local-first (Ink & Switch, 2019) · "the network is optional" · prior art, credited | `prompts/FILM_HOLY_GRAIL.md:34,78` |
+| BIM OOTB (this project) · the kernel and the SQLite twin · MIT | CW row 5; OOTB `README.md:287` |
+| MIT for this project's own code. · The ERP parts ported from iDempiere stay GPL-2.0, as their origin requires. | CW (Libero dropped: not in this film) |
+| github.com/red1oon/bim-ootb (LICENSE) · red1org@gmail.com | FILM_NARRATION HOUSE STYLE "email on the licence block" |
+
+**Closing card 2 lines and sources:**
+| Line | Source |
+|---|---|
+| Credentials | owner's words above |
+| Redhuan D. Oon (red1) · Kuala Lumpur, Malaysia | `README.md:149` |
+| Led ADempiere (2006), paved the way for iDempiere (2010) | `README.md:150-151` |
+| Author, Open Source ERP (Pearson Malaysia, 2010) | `README.md:151-153` |
+| Two decades of ERP manufacturing BOM expertise | `README.md:153` |
+| Red1's three lines · Information is free — you have to know. · People are not — you have to pay. · Contributors are priceless — you have to be. | CW |
+| Guide: red1oon.github.io/BIMCompiler/ERPUserGuide/#6-purchase-order-receipt-vendor-invoice-match | take `v2_take1/erp_film.log` `§FILM_GUIDE http=200 anchor=Y` |
+| Voices: AI-generated (Kokoro, local) | the v2 method card |
+
+**Voice on the closing cards** (CW `beats_plan4d.py` prior beat, shortened): "F: And what does all this stand on? | M: Open source, named on screen." · "M: And three lines he has kept since the ADempiere days. Information is free. People are not. Contributors are priceless."
+
+**Proof (`§P2PV3`), both cuts:**
+- Video packets joined by stream copy. The cards' H.264 headers are byte-equal to v2's.
+- `framemd5`: the 8304 frames from frame 86 of v3 equal v2's 8304 frames, 8304/8304 (whole span).
+- Frames 8918 = 86 + 8304 + 264 + 264. Video 371.583333 s, audio 371.583000 s. Decode errors 0.
+- Audio was encoded once more (AAC, 192k main, 96k phone) so the joins are sample-exact. v2's decoded audio had 256 samples past 346.0 s, trimmed. Lag against v2 is 0 samples; difference -46.0 dB (main), -26.3 dB (phone, from its low-rate source).
+- Loudness: v2 -16.9; v3 -16.9 (phone -17.0); the film's span -16.9 (-17.0); closing cards -17.2 and -17.1; opening card silent.
+
+**Left off for lack of a source or a clash:** a year for iDempiere on the lineage row (`ADHistory.md:39` says 2011, `README.md:151` says 2010); a GPL version or project link for Compiere itself beyond the CW row; a first-ship date for Service Worker (not sourced, `FILM_HOLY_GRAIL.md:86`).
