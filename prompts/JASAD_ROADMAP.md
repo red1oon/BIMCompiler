@@ -2412,6 +2412,16 @@ counts prose.
 ### STATUS — T (the builder appends here)
 - 2026-12-23: specced. The tag's shape (T1 points 1 and 2) was given to the Modeller 2D session the same hour; it plants the five
   storey-floor tags in its next pull request. R1's pull request carries the `schemaOf` rule and the pilot's move.
+- 2026-12-23, later: **the first five tags are planted** by the Modeller 2D session (bim-ootb branch `chore/m2d-storey-floor-answers`,
+  comments only; merged at that session's close: T1's seed reads them from main, it does not re-plant). Roles as that lane knows
+  them: `{owner}` `viewer/schedule_author.js` `_chooseStoreyDatum` (as `4D_MODEL_INTEGRITY.md` §I names it; `_storeyDatumCandidates`
+  is its reader, not tagged) · `{asks}` `viewer/section_cut.js` `detectStoreys` · `{derives}` `viewer/lib/room_walker.js`
+  `compileRooms` · `{derives}` `viewer/lib/level_deriver.js` `buildGrid` · `{states}` `viewer/ifc_declared_storeys.js` `read`.
+  Not tagged, rightly: `viewer/import_db_builder.js` `buildImportDBs` (it stores what `read()` returns; the dictionary lists it as
+  a writer of `storey_elevation`) and `tools/ifc_storeys_patch.py` (not JavaScript: T1's fact row may name it under `owners` as a
+  file, with no tag to read). Two `{derives}` with no reason yet after the dash is the first finding the ratchet will show.
+  For T2: a third place states the old meaning of the compiled `STC_` rows, `viewer/lib/level_deriver.js` line 104 ("mid-wall,
+  not a floor line"), beside the HHS patch header and a comment in `section_cut.js` that the same branch corrects.
 
 ---
 
