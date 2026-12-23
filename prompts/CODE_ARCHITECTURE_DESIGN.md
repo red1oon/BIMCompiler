@@ -42,7 +42,7 @@ without AI"* · *"JASAD = JS in AD"*. Its strengths, in his words: the tooling, 
 screencasts. Honest wording: it is our JavaScript described in an Application Dictionary (a dictionary + a checker + a query language), not a new
 language; it becomes a compiler the day a declaration generates the access code (roadmap ⛔ G2, his decision).
 
-**STATE, 2026-12-22 (twenty-fourth session).** Parts A, B done. Part F (**Code Facts**: the VS Code add-on + terminal command) and Part G (the
+**STATE, 2026-12-23 (twenty-fifth session: a review, the last bullet; the build state is the twenty-fourth's).** Parts A, B done. Part F (**Code Facts**: the VS Code add-on + terminal command) and Part G (the
 **Code Dictionary**) built through G14. The guides are three pages: `docs/DeveloperGuide.md` (the codebase), `docs/JASADDeveloperGuide.md` (use
 the tools), `docs/JASADTechnicalGuide.md` (how they work). Films: CH 0 films 1 to 10, the eight-episode tutorial (`prompts/FILM_IMMERSIVE_SOFTWARE.md`).
 Every READY item of the roadmap's letters A to L is ✅ (the roadmap's TRIAGE table says which PR).
@@ -84,26 +84,40 @@ Every READY item of the roadmap's letters A to L is ✅ (the roadmap's TRIAGE ta
 - **SDK (letter M):** no separate zip; the repository + the add-on file + the guides linked from each release (`JASAD.md`, bim-ootb #4264).
   **M2 W-SDK-FRESH** (bim-ootb #4290): a fresh clone with an empty home folder + `node scripts/setup.js` gives working tools (8 of 8); a
   stranger's dictionary judges 45 fewer Viewer statements (this machine's reference databases are not in a fresh copy).
+- **THE REVIEW OF 2026-12-23** (twenty-fifth session; roadmap letters **Q, R, S**; a review and specs, nothing built). The 10 commits other
+  lanes merged since the last close keep to the frame in behaviour: `contract` 3/3 PASS, `pure` PASS, `broken` no app row, W-DICT-SAVE
+  117/117 + 2 new. **Two holes in the TOOLING, both measured:** `common/` is in no app (379 statements, 66 writes on 29 tables that no
+  check sees; it forced a restated CREATE and a second save of `model_views`) · the dictionary ties a module global's local name by a
+  file-wide name match (well over a thousand of 3,196 such rows wrong by an independent probe; `complete` after `DictSave.` offers four
+  members that are not the engine's).
+  Nine tooling specs (R1 to R9), six lines proposed for the JASAD rule (S, the owner's), **FILM 11** specced and rehearsed
+  (`prompts/FILM_IMMERSIVE_SOFTWARE.md`, its last section: JASAD case study 1, *Change it, and prove it*).
 
 **▶ NEXT SESSION, in order** (each is a build spec in `prompts/JASAD_ROADMAP.md`; read that letter's STATUS first). **Merges are bunched at the
 close** (owner 2026-12-22; standing rule below): build and commit locally, merge together at the end.
 1. **For the owner, still open:** (a) the release ZIP: advice given, not answered (cut it after the "Write the service workers" step; the
    release lane's file holds it). (b) after a pull: `node devtools/vscode/pack.js --install`, then *Developer: Reload Window* (O7 changed the
-   add-on's reader of the field index).
-2. **O3 next cuts, now on the true list (288):** (a) a person reads the 39 functions nobody calls and marks the console helpers `// KEEP:
+   add-on's reader of the field index). (c) roadmap **S**: six lines proposed for the JASAD rule (how an AI-assisted session writes
+   here): yes, no, or which. (d) **FILM 11**: the go to build it (one Sonnet builder; the spec and its rehearsal are written).
+2. **R1, then R2** (roadmap letter R, 2026-12-23; each section is its builder's brief as written; ONE Opus builder; the Modeller 2D
+   and room-walker lanes told once before R1 merges): `common/` becomes the dictionary's fourth app · a module global's local name is
+   tied by its declaration. Until both are merged: `advise` answers "not a file of …" on a `common/` file, the contract cannot see a
+   writer there, and a module global's member list (`complete` after a global's name, `CF_GlobalUse`) is NOT to be trusted.
+3. **R3, R4** (the review of a branch as rows; the dictionary save in the editor), then R5 to R9 in any order.
+4. **O3 next cuts, now on the true list (288):** (a) a person reads the 39 functions nobody calls and marks the console helpers `// KEEP:
    <why>` · (c) the test-only bucket (105 + 81), per test · (d) the 6 functions defined twice, each with its lane told first · the two
    fields in `viewer/streaming.js` (the Revit lane's file: tell it first) · `__cease3DProbe`, set as `A2.` in `viewer/maxq_start.js` and
    read by nobody (a fenced file: say it to the film lane, do not cut) · the button's third level (the real editor).
-3. **O7b** (roadmap STATUS — O, last line; small each): F12 / hover on `a.x` in the editor · a parameter that every call in the file hands
+5. **O7b** (roadmap STATUS — O, last line; small each): F12 / hover on `a.x` in the editor · a parameter that every call in the file hands
    the object (2 reads measured).
-4. **B5** (roadmap G2b, after "B2b"): the order check sees a local alias of the global object; 32 order-forcing edges to read one by one.
+6. **B5** (roadmap G2b, after "B2b"): the order check sees a local alias of the global object; 32 order-forcing edges to read one by one.
    Then **N3** by the dependency tool's count (roadmap STATUS — N says why the specced way cannot gate).
-5. **M2's findings** (roadmap STATUS — M) and **N1** (witnesses through `witness_kit/paths.js`); then **N0, N4** (N0 has almost nothing to
+7. **M2's findings** (roadmap STATUS — M) and **N1** (witnesses through `witness_kit/paths.js`); then **N0, N4** (N0 has almost nothing to
    compare until N1 and N4 have their ratchets).
-6. **G2b, what is left:** B4 is the owner's (the fenced files). 15 saves stay with a reason each (roadmap STATUS — G2b, B3b). Five moved
+8. **G2b, what is left:** B4 is the owner's (the fenced files). 15 saves stay with a reason each (roadmap STATUS — G2b, B3b). Five moved
    saves have no tracked IFC that exercises them (a file that states a schedule; one with the DXF2BIM evidence set): W-EXTRACT-SAME names
    them; a small tracked file of each kind would close it.
-**Open with the owner:** none new. Standing: G1, G4, G5, J4 L1, K3 (roadmap ⛔ list) · N2 (phantom fields: offered as his own first job with the tools).
+**Open with the owner:** item 1 (c) and (d) above. Standing: G1, G4, G5, J4 L1, K3 (roadmap ⛔ list) · N2 (phantom fields: offered as his own first job with the tools).
 **The owner's three answers of 2026-12-22, done:** (1) the test projects a builder's "before" run left on the local iDempiere pilot: *"if the
 test projects are in use by ops such as CapexUAT, then save as a formal project script. Else may remove."* Checked (no order, invoice,
 request, posting or note; no repo file names them) and REMOVED with their own rows: `C_Project` 1000033 to 1000035, then, on his "yes",
@@ -126,6 +140,12 @@ C-2 rename `A` to `APP` while moving: advised yes).
 **Open, no owner needed (older, re-measure first).** W-CODEFACTS-ACTIVATE's red-control check fails on main (unstamped log) · eight dev files
 hard-require `<root>/node_modules/…` instead of `witness_kit/paths.js` `nodeModule()` (so some witnesses fail in a bare worktree) · 11 `PHANTOM?`
 fields (a Part C question) · the F-1 headless Fetch-back button, unbuilt · B-4's own step (7 ERP plugin `.mjs` not precached).
+**Handed to other lanes as information (2026-12-23, the review; roadmap letter Q):** three reported ratchets read WORSE against their
+baselines of 2026-12-20 / 21 and no gate says so: `viewer/streaming.js` 4,921 → 4,938 lines (RVT lane) · the ERP's start-up bytes
++1.14 %, of which `erp/ad_mfg_routing_overlay.js` is +24,502 at every start for 13 rows (ERP / Mfg lane: a row patch costs no start-up
+bytes) · the Modeller's start-up bytes +1.12 %. `common/model_views.js` holds a second save of `model_views` that only its witness
+calls, and `viewer/grid_overlay.js:66` restates its CREATE for the dictionary's sake (Modeller 2D lane: nothing to do now; roadmap R1
+removes the cause and will tell you before it merges). `impact --changed` on a 4D file lists 96 witnesses, 90 never run (4D lane).
 **Handed to other lanes as information (2026-12-22, twenty-third session):** `modeller/tests/witness_dxf_trace.js` is in the CI fast tier
 and prints `§SKIP` with exit 0 when its marked shed set is missing (the default folder under `~/Videos` is gone here too; it judged 512
 bodies only with `SHED_MARKED` pointed at a copy found under `/tmp`): a green that judges nothing (DXF2BIM lane) · W-DOCS-I18N **I11 fails**
