@@ -7,9 +7,9 @@
 > - **[Two messages a day](RetailScaleStory.html)** — the same idea told for a shop owner: 10,000 tills, books to the penny, animated.
 > - **[Flow Row patterns](ReplicationFlowRows.md)** — the generated reference of the replication rows the Scriptor compiles (for engineers).
 >
-> This page is the complete argument and the adversarial edge cases. The guards described here are benchmarked at fleet scale in **POS WAN-Scale** (`W-POS-WAN-SCALE`).
+> This page is the full argument, with the edge cases an attacker or an accident would try. The guards described here are measured at fleet scale in **POS WAN-Scale** (`W-POS-WAN-SCALE`).
 
-> **The spine of this thesis — the Replication Scriptor (specified 2026-10-25; since built and measured — the engine emits the team plans and runs under witnesses, e.g. the 100-user SME run, `prompts/TEAMWORK_FRAMEWORK.md` §45.14).** A relay can carry signed events, but two questions are still answered by hand in every local-first system we found: *which device holds which data*, and *how a device asks for data it does not hold*. The scriptor is a standalone, serverless compiler: it reads the Application Dictionary (tables, references, roles, windows) and the declared needs of each device, and emits **signed per-device plans** (what to send, what to read, and when), a **signed catalog of deferred queries** (a query for data on another device becomes a request with a reply schedule — end of day, periodic — answered by the device that holds the data), and **owner assignments** for the few scarce resources that need one arbiter. Plans are simulated for completeness and leakage before any device sees them. To our knowledge no existing system combines these (prior art: see the 2026-10-25 update in [Local-First Prior Art](LocalFirstPriorArt.md)). Full spec: **`prompts/TEAMWORK_FRAMEWORK.md` §16**.
+> **The spine of this thesis — the Replication Scriptor (specified 2026-10-25; since built and measured: the engine emits the team plans and runs under automated tests, for example the 100-user SME run, `prompts/TEAMWORK_FRAMEWORK.md` §45.14).** A relay can carry signed events. Two questions are still answered by hand in every local-first system we found: *which device holds which data*, and *how a device asks for data it does not hold*. The Scriptor answers both. It is a standalone compiler that needs no server. It reads the Application Dictionary (iDempiere's description of its tables, references, roles and windows) and the declared needs of each device. It emits three things: **signed plans per device** (what to send, what to read, and when); a **signed catalog of deferred queries** (a query for data on another device becomes a request with a reply schedule, such as end of day, answered by the device that holds the data); and **owner assignments** for the few scarce resources that need one arbiter. Each plan is simulated before any device sees it, to check that nothing is missing and nothing leaks. To our knowledge no existing system combines these (prior art: see the 2026-10-25 update in [Local-First Prior Art](LocalFirstPriorArt.md)). Full spec: **`prompts/TEAMWORK_FRAMEWORK.md` §16**.
 
 ## In one minute
 
@@ -21,13 +21,13 @@ The claim that makes it work is small but load-bearing:
 
 > **A fact is a sum over a signed list of events — never a number you store and guard.**
 
-`QtyOnHand` is not a cell you overwrite; it is the sum of stock movements, the same way a bank balance is the sum of journal entries. Once you stop storing the number and start *deriving* it, most of the "hard distributed-systems problem" simply disappears — because the contention you were fighting was something the storage design invented.
+`QtyOnHand` (stock on hand) is not a cell you overwrite. It is the sum of the stock movements, the same way a bank balance is the sum of its journal entries. Stop storing the number and *derive* it instead, and most of the "hard distributed-systems problem" goes away: the contention you were fighting was created by the storage design.
 
 What's left after that move is small and bounded:
 
-- **~90% of ERP** has a single owner (one rep owns an order, one worker owns a pick). No concurrency at all.
-- **~10%** is the "100 branches roll up to head office" case — a once-a-day, one-direction pipeline, not live multi-master sync.
-- **One** genuinely real-time case remains: a single thing claimed in two places at once (a loyalty prize, a credit balance). That is *one operation class*, not a property of the whole system.
+- **~90% of ERP** has a single owner (one rep owns an order, one worker owns a pick). Nobody else writes to it.
+- **~10%** is the "100 branches roll up to head office" case. It runs once a day, in one direction. It is not live sync between many masters.
+- **One** case is truly real-time: a single thing claimed in two places at once (a loyalty prize, a credit balance). That is *one class of operation*, not a property of the whole system.
 
 None of it needs a fat, always-on server.
 
@@ -35,17 +35,17 @@ None of it needs a fat, always-on server.
 
 ## Why the instinct is disbelief
 
-The honest first reaction to this document is skepticism — *ERP without a server sounds like a category error.* That reaction is worth naming, because it's the whole point: everyone "knows" an ERP needs a fat, always-on server, so a serverless one reads as impossible until the model shifts. The disbelief comes from a **mental model**, not a missing feature.
+The first reaction to this document is usually doubt: *an ERP without a server sounds like a contradiction.* The doubt is worth naming, because it is the point. Everyone "knows" an ERP needs a fat, always-on server, so one without it reads as impossible until the model in your head changes. The disbelief comes from a **mental model**, not from a missing feature.
 
 Two things make it real now, and only now:
 
-- **The browser quietly became able to hold the whole engine.** None of the underlying pieces is new on its own — the doc is scrupulous about that (§10: SQLite-in-WASM dates to 2012, official WASM/OPFS to 2022; local-first, op-logs, hash-chains are all prior art). What is recent is the *assembly*: `sql.js` (SQLite-in-WASM) running in-memory, durability carried by the **signed log** rather than the database file (OPFS/IndexedDB serve only as an optional local-cache speed-up, where the host's headers allow it), plus PWA install, Web Crypto for signing and hash-chaining, and `BarcodeDetector` for the scan-is-the-op gesture — all dependable enough *in the same tab, at once* to run an entire ERP **and** a BIM kernel with no backend. For this project the decisive event is concrete: **the browser port landed in April 2026.** Before that, this argument was a thesis; after it, it runs.
+- **The browser became able to hold the whole engine.** No single piece is new, and §10 says so: SQLite-in-WASM dates to 2012, the official WASM/OPFS build to 2022, and local-first, op-logs and hash-chains are all prior art. What is recent is the *assembly*. `sql.js` (SQLite compiled to WASM) runs in memory. Durability is carried by the **signed log**, not by the database file (OPFS and IndexedDB serve only as an optional local cache, where the host's headers allow it). Around it sit PWA install, Web Crypto for signing and hash-chaining, and `BarcodeDetector` for scanning. All of these are now dependable enough *in the same tab, at once* to run a whole ERP **and** a BIM kernel with no backend. For this project the turning point has a date: **the browser port landed in April 2026.** Before it, this argument was a thesis. Since then, it runs.
 
 > **The dated timeline** — exactly when each enabling technology landed, the *one* that was the genuine near-miss (three.js `BatchedMesh.addInstance`, r166, 2 Jul 2024), how the 2024–2026 SQLite/Turso ferment is **routed around** rather than depended on, and what an LLM got *wrong* when asked to harvest those dates — is kept in the **[Enabling-Tech Timeline](EnablingTechTimeline.md)** (see [The Turso / core-SQLite ferment](EnablingTechTimeline.md#the-turso-core-sqlite-ferment-20242026-parallel-mostly-routed-around)), to keep this architecture doc free of version-by-version detail.
 
-- **The unlock is conceptual, not hardware.** *A fact is a fold; delete the stored scalar.* Once a quantity is derived from a signed, append-only log instead of guarded in a mutable cell, the contention you were fighting turns out to be something the storage design invented — and the always-on server you were defending turns out to have been optional all along. That is why the git analogy lands: no central machine owns your code history, yet every clone can verify and rebuild it. This does the same for ERP transactions and BIM geometry.
+- **What changed is the idea, not the hardware.** *A fact is a fold* (a running sum over a list of events); *delete the stored number.* Derive a quantity from a signed, append-only log instead of guarding it in a cell that can be overwritten. The contention you were fighting then turns out to have been created by the storage design, and the always-on server you were defending turns out to have been optional. That is why the git analogy fits: no central machine owns your code history, yet every clone can verify and rebuild it. This project does the same for ERP transactions and BIM geometry.
 
-So the skepticism is the correct starting point. The rest of this document is the work of converting it — claim by claim, each with a witness and an honest residual.
+So doubt is the right place to start. The rest of this document answers it claim by claim. Each claim has a witness (an automated test that proves it) and names the residual (what honestly remains unsolved).
 
 ---
 
@@ -54,50 +54,50 @@ So the skepticism is the correct starting point. The rest of this document is th
 - **§0** is the foundation: the one root idea and the four working truths everything else falls out of.
 - **§1–§3** show the reframe in action: why most ERP isn't a concurrency problem, and a normal multi-till day end to end.
 - **§4–§8** are the mechanics: the guard set, the one real-time case, how little central infrastructure is actually needed, and why accounting is the reconciliation engine.
-- **§9** is the adversarial suite — every edge case, the witness that proves it, and the *honest* residual that remains.
+- **§9** is the adversarial suite: every edge case, the witness that proves it, and the *honest* residual that remains.
 - **§10–§15** place the work against related systems, blockchain, and the streaming/recovery/custody extensions.
 
-Companion docs: ERP.md §0.20 (the secured/durable phase) and [LocalFirstPriorArt.md](LocalFirstPriorArt.md) (how this compares to related systems). This is a SPEC, 2026-05-31 (consolidated revision). Every scenario below was worked against the residuals in §8, which the ledger reconciles.
+Companion docs: ERP.md §0.20 (the secured/durable phase) and [LocalFirstPriorArt.md](LocalFirstPriorArt.md) (how this compares to related systems). This page was written as a specification on 2026-05-31 (consolidated revision); what was built or measured later is marked with its date where it applies. Every scenario below was worked against the residuals in §8, which the ledger reconciles.
 
 ---
 
 ## 0. The two truths — and the root beneath them
 
-This document is the *mechanics*. None of it is assumed; all of it was derived. Each section below is one truth at work.
+This document is the *mechanics*. Nothing in it is assumed; all of it is derived. Each section below shows one truth at work.
 
 ### The root truth
 
 **A fact is a fold over a signed sequence — never a stored, guarded scalar.**
 
-`QtyOnHand` is not a cell you mutate. It is the sum (`Σ`) of movements (`M_Transaction`), exactly as a trial balance is the sum of journal entries. The authoritative number is **derived**, never held.
+A fold is a running sum over an ordered list. `QtyOnHand` is not a cell you change. It is the sum (`Σ`) of the stock movements (`M_Transaction`), exactly as a trial balance is the sum of journal entries. The number you trust is **derived**, never held.
 
-The moment you model a derived quantity as a shared, mutable cell — `UPDATE qty = qty - 1` — you *invent* the contention you then have to solve. Delete the cell, keep the sum, and the contention was never real.
+Model a derived quantity as a shared cell that anyone can overwrite (`UPDATE qty = qty - 1`) and you *create* the contention you then have to solve. Delete the cell and keep the sum, and that contention never exists.
 
 ### The four working truths
 
 From that root come four working truths (candidate mantras; wording for `CLAUDE.md` is pending ratification, §11):
 
 **1. Deterministic. Non-invent. Extract.** *(computation)*
-State is a pure function of the recorded, ordered inputs. Nothing is computed that can't be replayed. This is what makes *who holds the data* irrelevant: any replica replays to the same number. (This is the existing prime directive — here it acts as *infrastructure*, §7.)
+State is a pure function of the recorded, ordered inputs. Nothing is computed that cannot be replayed. So it does not matter *who holds the data*: any copy replays to the same number. (This is the project's existing prime directive. Here it acts as *infrastructure*, §7.)
 
 **2. Not real-time — business-time.** *(cadence)*
-The sum reconciles at the cadence the business actually runs: close-of-day, overnight, next-day — not microseconds. The business sets the clock, not the system. Real-time is the *degenerate case* (the one indivisible operation class, §5), reserved for when the business genuinely demands instant.
+The sum is reconciled at the pace the business really runs: close of day, overnight, next day. Not microseconds. The business sets the clock, not the system. Real-time is the *special case* (the one class of operation that cannot be split, §5), kept for when the business truly needs an instant answer.
 
 **3. Secure the fact, not the container.** *(trust)*
-A fact signed at its point of origin is authentic *anywhere*, so it needs no trusted store. Durability attaches to something the user already keeps — their email or social account (§5.2b). The "back up the backup of the backup…" regress *terminates*, because every durable thing is either the user's own existing channel or rebuildable from self-securing facts.
+A fact signed where it was created is authentic *anywhere*, so it needs no trusted store. Durability rides on something the user already keeps: their email or social account (§5.2b). The chain of "back up the backup of the backup…" *ends*, because every durable thing is either the user's own existing channel or can be rebuilt from facts that secure themselves.
 Since 2026-12-04 the facts that must stay provable for years, the closed periods, carry a second, hash-based seal, and the relay's keys are locked twice: [Post Quantum Security? Checked!](PostQuantumSecurity.md).
 
 **4. The system can't prevent — only witness.** *(the floor)*
-Fraud and overspend are **not solvable** (a CAP partition; the offline witness; the bearer token; the lying insider — these are impossibilities, not bugs). Every system that claims to "solve" fraud is quietly doing record-and-consequence and charging you for the costume. So we don't pay to prevent the unpreventable. We **witness** it cheaply (a signed chain), **record** it permanently (the ledger), and **consequence** it (blacklist, receivable). *We reduced the cost of a non-solution.*
+Fraud and overspend **cannot be solved**. A network split (the CAP theorem), a witness who is offline, a token that anyone holding it can spend, an insider who lies: these are impossibilities, not bugs. Every system that claims to "solve" fraud in fact records it and applies a consequence, and charges you for the appearance of prevention. So we do not pay to prevent what cannot be prevented. We **witness** it cheaply (a signed chain), **record** it permanently (the ledger), and apply a **consequence** (blacklist, receivable). *We reduced the cost of a non-solution.*
 
 ### Two keystones bind them
 
-- **Determinism earns business-time.** Because each site is deterministically exact *locally*, deferring the *global* sum to close-of-day loses nothing — the total is identical whenever you compute it. (Truth 1 makes Truth 2 safe.)
-- **Self-securing facts terminate the regress.** Determinism makes a fact's *value* portable; signing makes its *authenticity* portable. So a fact can live anywhere durable, and no server of record is needed. (Truths 1 + 3.)
+- **Determinism earns business-time.** Each site is exact *locally*, by replay. So putting off the *global* sum until close of day loses nothing: the total is the same whenever you compute it. (Truth 1 makes Truth 2 safe.)
+- **Facts that secure themselves end the chain of backups.** Determinism makes a fact's *value* portable; signing makes its *authenticity* portable. So a fact can live anywhere durable, and no server of record is needed. (Truths 1 + 3.)
 
 ### From server to serverless — what moved where
 
-"Serverless" is **not** "no machine ever talks to another." It is **no server of record** — no machine that *owns the truth*. Every job a classic ERP server used to do still happens. Each one just moved off the server onto one of four things: the **signed log**, the **deterministic kernel running on each client**, the **user's own channel**, or a **dumb facilitator** that owns nothing.
+"Serverless" does **not** mean "no machine ever talks to another." It means **no server of record**: no machine that *owns the truth*. Every job a classic ERP server did still gets done. Each one moved off the server onto one of four things: the **signed log**, the **deterministic kernel running on each client**, the **user's own channel**, or a **dumb facilitator** that owns nothing.
 
 Here is the full mapping, each line with its proof:
 
@@ -115,11 +115,11 @@ Here is the full mapping, each line with its proof:
 | Reconcile discrepancies | the **ledger** (double-entry, 1494) — the fact is a fold here too | §8 |
 | Be always-on | **nothing** — work offline; sync at business-time | Truth 2 |
 
-**The analogy that grounds it: git.** No central machine owns your code history — every clone holds all of it, can verify it, can rebuild from it. GitHub is a *convenience*, not the truth: lose it and you push to a new host from any clone, having lost nothing. Commits are **hash-chained** (= W-CHAIN) and can be **signed** (= W-SIGN). Git is a serverless-*of-record* distributed system that millions use daily.
+**The analogy that grounds it: git.** No central machine owns your code history. Every clone holds all of it, can verify it and can rebuild from it. GitHub is a *convenience*, not the truth: lose it, push to a new host from any clone, and nothing is lost. Commits are **hash-chained** (= W-CHAIN) and can be **signed** (= W-SIGN). Git is a distributed system with no server *of record*, and millions use it daily.
 
-**This project does to ERP transactions what git did to source code:** the log is the truth, the host is disposable, history is chained and signable. The one thing git lacks that we add — *invariant enforcement* (no double-spend) — is the owner-gate plus the single CAS operation class. Everything else, git already proves is possible.
+**This project does to ERP transactions what git did to source code:** the log is the truth, the host is disposable, history is chained and can be signed. Git lacks one thing that we add: *enforcing invariants* (no double-spend). That is the owner-gate plus the single CAS class of operation (CAS = compare-and-set: write only if nobody wrote first). Git already proves the rest is possible.
 
-**Measured witness:** DepreciationPerf.md puts numbers on this mapping using a real iDempiere batch (40-year asset depreciation): where the server's ~20 minutes actually goes (per-row `saveEx` = ~1M round-trips, *not* the maths), a four-tier comparison, and the honest counter-hype — *most* of the speedup is a server-side SQL rewrite; SQLite-WASM's real edge is **no server + local reads**, not raw throughput.
+**Measured witness:** DepreciationPerf.md puts numbers on this mapping, using a real iDempiere batch (40 years of asset depreciation). It shows where the server's ~20 minutes go (per-row `saveEx`, about 1M round-trips, *not* the maths) and compares four tiers. It also says plainly what the speedup is not: *most* of it is a server-side SQL rewrite. The real advantage of SQLite-WASM is **no server and local reads**, not raw throughput.
 
 The rest of this document is these truths meeting concrete scenarios: the normal multi-POS day (§3), the adversarial edges (§9), and the comparison to related systems (§10).
 
@@ -127,8 +127,8 @@ The rest of this document is these truths meeting concrete scenarios: the normal
 
 ## 1. The 90/10 reframe
 
-- **~90% of ERP is single-writer / owned.** A sales order belongs to a rep, a PO to a buyer, a pick to a worker. There is no concurrency challenge at all — real businesses *dispatch* work to exactly one person.
-- **~10% is the "100 branches → central" case** — and it is **not** multi-master concurrency. It is a **one-way circle**: branches → central (sales and orders flow up) → `QtyOnHand` and replenishment computed → branches (stock and POS flow down). Overnight, directed. An op-log handles this natively as **deterministic fan-in → deterministic fan-out**: push the branch logs up, total-order and replay them to exact state, derive replenishment ops, push them down. No conflict resolution.
+- **~90% of ERP has one writer, its owner.** A sales order belongs to a rep, a PO to a buyer, a pick to a worker. Nobody competes to write it: real businesses *dispatch* each piece of work to exactly one person.
+- **~10% is the "100 branches → central" case**, and it is **not** many masters writing at once. It is a **one-way circle**: branches → central (sales and orders flow up) → `QtyOnHand` and replenishment are computed → branches (stock and POS data flow down). It runs overnight, in one direction. An op-log (the log of operations) handles this directly: push the branch logs up, put them in one total order, replay them to the exact state, derive the replenishment operations, push those down. There is no conflict to resolve.
 - **The only genuine all-round-sync need** is a single, indivisible thing claimed in real time across sites — for example a loyalty prize claimed at two branches on the same day. That is **one operation class** (§5), not a property of the whole system.
 
 ---
@@ -143,7 +143,7 @@ Contention over goods isn't solved by an algorithm. It's solved by **atoms havin
 | **Van** (DSD / van-sales) | the salesperson | each van is loaded at the depot in the morning (fan-out); its stock is physically the salesperson's |
 | **Box-in-hand** | whoever holds it | **you cannot scan a box that isn't physically there** — the scan *is* proof of possession and the commit; two people can't scan the same physical unit |
 
-**Cadence matches physics.** Goods move next-day at the fastest, so the data only needs **daily** consistency. Real-time global inventory sync solves a problem physics doesn't pose: you can't get a unit from another branch faster than a transfer anyway. Overnight batch is therefore the *correct* cadence, not a tolerated limitation — the book catches up with the atoms at the rate the atoms travel.
+**The pace of the data matches the pace of the goods.** Goods move next-day at the fastest, so the data only needs to be consistent **daily**. Syncing global inventory in real time solves a problem that physics does not pose: you cannot get a unit from another branch faster than a transfer anyway. An overnight batch is therefore the *correct* pace, not a limit to put up with. The books catch up with the goods at the speed the goods travel.
 
 **The scan is the operation.** `SCAN(unit_SSCC → customer, qty, ts)` — the barcode/SSCC is the unit's natural **UUID** (a global identity handed out by GS1; foreign keys reference it). Scan data is captured as an *input* to the op, never recomputed, so replay stays deterministic.
 
@@ -151,7 +151,7 @@ Contention over goods isn't solved by an algorithm. It's solved by **atoms havin
 
 ## 3. Normal operation — a multi-POS day, end to end
 
-Edge cases (§9) are the minority. The **common** case is handled natively by single-writer-by-physics (§2), deterministic backflush, and the one-way circle — with no special machinery. Here is a real day:
+Edge cases (§9) are the minority. The **common** case needs no special machinery. Three things carry it: one writer per thing, by physics (§2); deterministic backflush (consuming components by replaying the recipe); and the one-way circle. Here is a real day:
 
 **One till, one shop (the 90%).** A sale is one op — `SELL(item, qty, ts)` — committed locally, with the projection updating at 0ms. Component consumption is **backflushed**: the BOM recipe is exploded *deterministically* (`SELL burger → −1 bun, −1 patty, …`), never recorded line by line. `QtyOnHand` is the sum over `M_Transaction`. Entirely offline-capable — the device is the whole system.
 *(Backflush **is** deterministic replay of the recipe — the same BOM verb that compiles a building, run at the point of sale. Truth 1.)*
@@ -163,7 +163,7 @@ Edge cases (§9) are the minority. The **common** case is handled natively by si
 
 **Van / DSD.** Loaded at the depot in the morning (fan-out); its stock is physically the salesperson's (single-writer by possession). Each `SCAN(SSCC → customer)` is the commit op (you can't scan a box you don't hold); settlement at end of day reconciles the van.
 
-In every normal flow the pattern is identical: **append a signed op where you physically stand; the sum computes the number; reconcile at business cadence.** Nobody writes a shared scalar, nothing blocks on the network, and the post office only sequences and relays. The edges in §9 are exactly the residue this leaves — bounded, named, and ledger-backed.
+Every normal flow has the same pattern: **append a signed op where you physically stand; the sum gives the number; reconcile at the pace of the business.** Nobody writes a shared number, nothing waits on the network, and the post office only orders and relays. The edge cases in §9 are exactly what this leaves over: bounded, named, and backed by the ledger.
 
 > **Worked examples — the Lens Family.** This doctrine made concrete, extracted from my iDempiere + Unicenta POS plus plugins and ported to browser lenses over the one model: POS (in-person sale) · WMS / Logistics / Robots (movement) · Social Platform (on-the-move) · Credit Ledger (receivables) · Workforce (attendance/tasks) · Guaranteed Channels (transport/payment pipes). Hub: **LensFamily**. One source act, the rest a fold, no central control — a business run from a phone. These are the smallest complete proofs of the doctrine above.
 
@@ -171,7 +171,7 @@ In every normal flow the pattern is identical: **append a signed op where you ph
 
 ## 4. The fundamental guard set
 
-These are the invariants the system enforces so that, for the common case, contention is structurally impossible:
+A guard is a rule the system always enforces. These are the guards that make contention impossible, by construction, in the common case:
 
 | Guard | Invariant | What it kills |
 |---|---|---|
@@ -183,13 +183,13 @@ These are the invariants the system enforces so that, for the common case, conte
 | **G-LEASE-EXPIRY** | unexercised ownership/reservation expires after N and returns to the pool; the expiry is itself an ordered op | a device offline for a week locking resources forever |
 | **G-READ-ANYWHERE-WRITE-OWNER** | reads replicate freely (stale snapshots are fine); writes are owner-gated | read/write coupling |
 
-**The architecture is belt-and-suspenders.** *Avoid by ownership (primary):* G-EXCLUSIVE-DISPATCH + G-SINGLE-WRITER + physical location cover almost all normal flow, so there's no contention and no rollback. *Resolve by total order (fallback):* the dumb async broker (§6) handles only the rare, uncontainable edge.
+**The architecture has two layers of safety.** *First, avoid by ownership:* G-EXCLUSIVE-DISPATCH, G-SINGLE-WRITER and physical location cover almost all normal flow, so there is no contention and no rollback. *Second, resolve by total order:* the dumb asynchronous broker (§6) handles only the rare edge that ownership cannot contain.
 
 ---
 
 ## 5. The one real-time operation class — customer-global entitlements
 
-The *customer* is the only entity that can be "in two branches at once." So loyalty prizes, gift balances, coupons, and **credit** are the single operation class that needs more than ownership plus daily cadence. Here is the full lifecycle, in pure out-of-the-box terms (no fat server):
+The *customer* is the only entity that can be "in two branches at once." So loyalty prizes, gift balances, coupons and **credit** are the one class of operation that needs more than ownership and a daily pace. Here is the full life cycle, with nothing but what ships out of the box (no fat server):
 
 **1. Issue = a URL.** Mint a merchant-**signed** token (customer, limit, validity), encode it as a URL or QR code, and deliver it (SMS, WhatsApp, QR). The customer's browser persists it as a wallet entry (their op-log). This reuses existing `share.js` / QR (`BarcodeDetector`) / PWA machinery. *Already proven: our `?tm=play` share-URL replays an instance on any device — a server effect with no server. Add a signature and it carries credit, not just a view.* Two flavors:
 
@@ -202,7 +202,7 @@ The *customer* is the only entity that can be "in two branches at once." So loya
 
    **Recovery:** lost phone or wiped PWA → the new PWA reads the customer's **latest email** and restores the count. No server owns the data — *the user's own channel does* (Truth 3). The email is an **untrusted pipe**: a forged body simply fails signature verification, so the pipe needs zero trust. (Caveats: pick the chain tip by signed `seq`/`prev_hash`, not arrival order; send a **full signed snapshot per email** so a single email is enough to recover; encrypt-to-user for privacy. "Email receipt" is an old idea — "**inbox as the recoverable signed state-log**" is the fresh framing.)
 
-   **Witnessed live (2026-06-14, bim-ootb PR #300):** POS "deliver later" serialises the committed op group to a compact base64 blob, copies it to the clipboard, and the user pastes it into WhatsApp, email, or SMS. On any device, the warehouse-walk user pastes it into the receive box and hits Apply — the ops replay into the IndexedDB sidecar, the pending shipment surfaces in the selector, and the pick walk proceeds. The social channel *is* the relay. No server, no sync protocol, no polling. The dumb `erp_relay_server.js` is the upgrade path — same op format, different pipe. Witness: `scripts/poc_oplog_clipboard.js` (`§CL-SERIAL` + `§CL-UUID` idempotency + `§CL-DELTA`).
+   **Witnessed live (2026-06-14, bim-ootb PR #300):** POS "deliver later" turned the committed group of ops into a compact base64 text and copied it to the clipboard; the user pasted it into WhatsApp, email or SMS. On any device, the warehouse-walk user pasted it into the receive box and pressed Apply. The ops replayed into local storage, the pending shipment appeared in the selector, and the pick walk went ahead. The social channel *was* the relay: no server, no sync protocol, no polling. The dumb relay (§6; `erp_relay_server.js`) is the other pipe for the same op format, and the ERP's **Sync** now runs over a relay ([ERP User Guide](ERPUserGuide.md), *Working at the same time*). Witness: `scripts/poc_oplog_clipboard.js` (`§CL-SERIAL` + `§CL-UUID` idempotency + `§CL-DELTA`).
 
 **3. Claim / spend:**
 
@@ -229,7 +229,7 @@ The *customer* is the only entity that can be "in two branches at once." So loya
 
 ## 6. How much central persistence? — a dumb async post office
 
-Because clients **deterministically replay** the ordered log to identical state, the central thing runs **no business logic.** It is a **facilitator, not an actor.** It does three things (the ActiveMQ job): **accept** ops (append-only), **assign a total order** (the one thing that genuinely must be centralised), and **persist durably + fan out**. It's a Kafka/ActiveMQ-class **log broker**, not a server-side ERP. It doesn't know what an invoice *is*. It never re-runs business logic, never validates semantics, and never signs — *signing happens at the edge (the merchant's key), and enforcement is the deterministic kernel on every client (non-owner ops are rejected on replay).*
+Clients **replay** the ordered log, deterministically, to the same state. So the central piece runs **no business logic.** It is a **facilitator, not an actor.** It does three things (the job ActiveMQ does): it **accepts** ops (append-only), **assigns one total order** (the one thing that truly must be central), and **stores them durably and passes them on**. It is a **log broker** of the Kafka/ActiveMQ kind, not a server-side ERP. It does not know what an invoice *is*. It never re-runs business logic, never checks meaning, and never signs. *Signing happens at the edge (the merchant's key). Enforcement is the deterministic kernel on every client, which rejects on replay any op that did not come from the owner.*
 
 | Mode | Central post office needed? |
 |---|---|
@@ -239,7 +239,7 @@ Because clients **deterministically replay** the ordered log to identical state,
 
 The post office wears a second hat for the entitlement operation class: a **sub-second matchmaker** for the online CAS (a compare-and-set register over an opaque token — still facilitation, not business logic). That is the *only* always-fast online need; everything else is daily.
 
-**Even the post office is disposable — with one named caveat.** Because every op is signed and hash-chained, the *net result* is reproducible from the collected signed logs: the disjoint per-branch sums **commute**, so re-collecting the union in any order replays to identical books (witnessed `maxDiff=0c` across a 50-branch blackout rebuilt from the edges alone — `scripts/poc_blackout_resume.js` `§ORDER-HONEST`). What is **not** reconstructible from the signed logs alone is the **cross-branch CAS arbitration order** for the one contended operation class: a rebuild from the edges can pick a different winner than the lost real-time arbitration (`§CAS-SLIVER`). That sliver is bounded and routed to the ledger (loser → receivable), never silently corrupted. When minimising it matters, the contended CAS is committed to a **quorum** of owns-nothing replicas *before* ack, so the live decision survives broker loss within a **measured quorum-RTT window** (independent of fleet size — `scripts/poc_quorum_cas.js` `§INTERSECTION-NO-SPLIT` / `§WINDOW-NUMBER`).
+**Even the post office is disposable, with one named caveat.** Every op is signed and hash-chained, so the *net result* can be rebuilt from the collected signed logs. The per-branch sums do not overlap, so they **commute**: collect the union again in any order and it replays to identical books (witnessed `maxDiff=0c` across a 50-branch blackout rebuilt from the edges alone, `scripts/poc_blackout_resume.js` `§ORDER-HONEST`). One thing **cannot** be rebuilt from the signed logs alone: the **order in which the CAS was decided across branches**, for the one contended class of operation. A rebuild from the edges can pick a different winner than the real-time decision that was lost (`§CAS-SLIVER`). That sliver is bounded and goes to the ledger (the loser becomes a receivable); it is never silently corrupted. Where it matters to keep it small, the contended CAS is committed to a **quorum** of replicas that own nothing *before* it is acknowledged. The live decision then survives the loss of the broker within a **measured window of one quorum round trip**, whatever the size of the fleet (`scripts/poc_quorum_cas.js` `§INTERSECTION-NO-SPLIT` / `§WINDOW-NUMBER`).
 
 ### 6.1 The centralized-ID problem, in one place
 
@@ -255,7 +255,7 @@ So the only centralised function is sequencing, and even that is rebuildable off
 
 ## 7. Determinism is load-bearing (not just nice)
 
-The dumb-broker model only works if **clients converge from the ordered log.** So *any* nondeterministic verb — a live FX/rate lookup, an uncaptured clock read, a re-rolled random number — breaks it. That turns the prime directive (deterministic, non-invent, extract-or-compile-only) from a virtue into **infrastructure**: determinism is *what lets the server be dumb and the clients agree.*
+The dumb-broker model works only if **clients reach the same state from the ordered log.** *Any* verb that is not deterministic breaks it: a live exchange-rate lookup, a clock read that was not recorded, a random number rolled again. That turns the prime directive (deterministic, non-invent, extract-or-compile-only) from a virtue into **infrastructure**: determinism is *what lets the server be dumb and the clients agree.*
 
 The practical rule (already enforced in our runtime): nondeterministic values — UUIDs, timestamps, scanned codes, external rates — are **generated at the edge and recorded as inputs in the op.** The kernel only ever *reads* them, never computes them. Use **UUIDv7** for identity (timestamp-sortable + collision-safe via the random tail; a millisecond alone is *not* a uniqueness guarantee). *Witness: `replay-hash == live-hash` — proven in `scripts/erp_kernel.js` / `poc_kernel.js` / `poc_longtail.js` on the sql.js (browser) binding.*
 
@@ -263,9 +263,9 @@ The practical rule (already enforced in our runtime): nondeterministic values �
 
 ## 8. Capstone — accounting *is* the reconciliation engine
 
-We don't need perfect real-time distributed consistency, because **accounting was invented to reconcile imperfection.** Double-entry bookkeeping (Pacioli, 1494) is the original eventually-consistent log — five centuries of provisions for shrinkage, bad debt, overages, disputed claims, and double-payouts.
+We do not need perfect real-time consistency across sites, because **accounting was invented to reconcile imperfection.** Double-entry bookkeeping (Pacioli, 1494) is the original eventually-consistent log, with five centuries of provisions for shrinkage, bad debt, overages, disputed claims and double payouts.
 
-So a local-first ERP's job is **not** to prevent every discrepancy in real time (CAP says you can't). It is to **feed clean, ordered, signed ops into the system already designed to reconcile discrepancy.** The op-log and the ledger are the same instinct, 500 years apart — both are *folds over an append-only log*: `OnHand = Σ M_Transaction` is the same shape as `Balance = Σ journal`. **Accounting reconciles because it never stored a balance either.**
+So the job of a local-first ERP is **not** to prevent every discrepancy in real time (the CAP theorem says you cannot). It is to **feed clean, ordered, signed ops into the system that was already designed to reconcile discrepancy.** The op-log and the ledger are the same idea, 500 years apart. Both are *folds over an append-only log*: `OnHand = Σ M_Transaction` has the same shape as `Balance = Σ journal`. **Accounting reconciles because it never stored a balance either.**
 
 Every residual in this doc resolves there: a double-claim → flagged at month-end, expensed as promo; a credit overspend → a receivable; a phantom scan → a van shortage the salesperson is liable for. **Common in the real world, provisioned for, not a showstopper.** And our ordered, hash-chained log makes every such case *more* auditable than a centralised system — full lineage, deterministic first-wins, no quiet overwrite.
 
@@ -273,7 +273,7 @@ Every residual in this doc resolves there: a double-claim → flagged at month-e
 
 ## 9. Edge scenarios — the adversarial suite
 
-The normal day (§3) leaves a bounded residue. Each row below names the issue it proves or disproves, the truth/guard that carries it, the acceptance witness, and the **honest residual** that remains. (This consolidates the former "residuals" list — every item below is on the list, and none of them is a blocker.)
+The normal day (§3) leaves a bounded set of edge cases. Each row below names the issue it proves or disproves, the truth or guard that carries it, the witness that must pass, and the **honest residual** that remains. (This replaces the former "residuals" list. Every item from that list is below, and none of them blocks.)
 
 > **From residual to production-proof.** This section names the residuals; the **Production Readiness — Risk Register & Test Plan** turns each into a remedy plus a test with an honest status (✅ exists / 🟡 partial / 🔴 to build). We left the *devil we knew* (Postgres/JVM/Docker); the angel that replaces it must be **tested to failure first** — that companion doc is where the gaps are surfaced and worked to zero before any tenant.
 
@@ -379,18 +379,18 @@ The full detail is in [LocalFirstPriorArt.md](LocalFirstPriorArt.md); here is th
 
 ### 11.1 The Disposable-Host paradigm — what it actually costs to run
 
-A standard corporate ERP install is **three always-on tiers, per tenant, 24/7**: an application server (ZK/OSGi/JVM), a database server (Postgres), and the surrounding cache / load-balancer / standby. That fleet is the dominant hosting line item, and it runs whether anyone is clicking or not.
+A standard corporate ERP install is **three always-on tiers, per tenant, 24/7**: an application server (ZK/OSGi/JVM), a database server (Postgres), and the cache, load balancer and standby around them. That fleet is the largest line of the hosting bill, and it runs whether anyone is clicking or not.
 
-This architecture *deletes* that tier rather than renting it more cheaply. The compute moves *into the client* — the deterministic kernel over SQLite-WASM (§7, §0; **[the big picture, plainly](SQLiteWasmArchitectureActual.html)**) — so the server side reduces to two things, both of which the doc has already shown are *disposable* (reconstructible from the signed logs, §6/§11):
+This architecture *removes* that tier instead of renting it more cheaply. The computing moves *into the client*: the deterministic kernel over SQLite-WASM (§7, §0; **[the big picture, plainly](SQLiteWasmArchitectureActual.html)**). The server side shrinks to two things, and this page has already shown that both are *disposable* (they can be rebuilt from the signed logs, §6/§11):
 
 1. **Static object storage** for the signed-log snapshot — a CDN/bucket object. Near-zero marginal cost, scales for free, no process to keep alive. *(Witnessed live: the same signed snapshot served interchangeably from GitHub raw, an OCI bucket, and localhost — `build/erp/replica_poc.html`, `scripts/test_kernel_replica.js`; any reachable host replays to an identical, controller-signed chain tip, so the host is genuinely interchangeable.)*
 2. **A thin "dumb post office" relay** (§6) — order + persist + relay only, no business logic — run *intermittently*, not 24/7, and itself reconstructible from the logs. *(Witnessed: `build/erp/erp_relay_server.js`, `scripts/test_kernel_relay.js` — idempotent ingest, convergence over HTTP, durable restart.)*
 
-**Where the saving comes from — stated so a reader can check it, not just asserted.** The reduction is bounded by *how much of a given bill is the always-on app+DB compute tier* — usually the majority. Eliminating it leaves static storage plus an intermittent relay, so an **order-of-magnitude (up to ~90%) cut is an architectural claim about removing that tier**, not a measured invoice — quote it as such. The saving is largest for the **~90% single-writer workload** (§1), which needs **no server at all** (one device, offline-first); it shrinks for the **~10%** that needs the relay and the *one* customer-global CAS touch (§5). What remains to pay: cheap static hosting, the intermittent relay, and that sub-second CAS for high-value global ops.
+**Where the saving comes from, stated so that a reader can check it.** The saving is limited by *how much of a given bill is the always-on application and database tier*, which is usually most of it. Remove that tier and what is left is static storage and a relay that runs now and then. So a cut of **an order of magnitude (up to ~90%) is a claim about the architecture, about removing that tier**. It is not a measured invoice, and should be quoted as such. The saving is largest for the **~90% single-writer workload** (§1), which needs **no server at all** (one device, offline first). It is smaller for the **~10%** that needs the relay and the *one* customer-global CAS (§5). What remains to pay: cheap static hosting, the relay when it runs, and that sub-second CAS for high-value global operations.
 
 **The interactive-speed half is a separate axis — don't conflate them.** Near-instant UI comes from two real removals: no per-interaction network round-trip (the kernel answers locally) and no server-rendered widget tree (HTML-native UI replaces the ZK round-trip "click tax", ERP.md §4b). **Honest caveat (carried from §19.6 / the measured A-B):** our ~100× local-throughput figure is *almost entirely the asynchronous-durability trade* (instant local append vs synchronous fsync/commit), **not** server-removal — server-removal only wins over a *network*. So: the **cost** win is the disposed compute tier; the **latency** win is local compute + no click tax; the **throughput** number is the durability trade. Three distinct claims, kept distinct.
 
-**The trade is priced in, not hidden:** durability is *asynchronous* (Truth 2) — a write is durable when the log reaches a replica, not at keystroke. That is the one honest cost of having no always-on server of record, and the signed log + multi-replica publish (§5.2b, and the 3-host replica above) is how it is made safe.
+**The cost of this is stated, not hidden:** durability is *asynchronous* (Truth 2). A write is durable when the log reaches a replica, not at the keystroke. That is the one real cost of having no always-on server of record. The signed log and publishing to several replicas (§5.2b, and the three-host replica above) are what make it safe.
 
 ---
 

@@ -4,8 +4,9 @@
 *[← Back to the **User Guide**](USER_GUIDE.md) · [Home](index.md)*
 
 
-*The browser kernel renders the full iDempiere Application Dictionary from SQLite — no Java, no server,
-no install. This guide walks from first load to POS sale to financial report.*
+*Kernel-ERP runs iDempiere's Application Dictionary (the tables that describe every window, field and
+process) in your browser, over SQLite. There is no Java, no server and nothing to install. This guide
+goes from the first load to a sale and on to the financial reports.*
 
 > **New here?** Start at the [BIM OOTB User Guide](USER_GUIDE.md) for the full picture.
 
@@ -35,8 +36,8 @@ appears at once: no password, just pick a client, a user and a role.
 
 ## The lay of the land
 
-Before the window-by-window detail, here is the map: what's where, and why. Every box below is a real
-surface with its own section later in this guide — this is navigation only, not a feature tour.
+Here is the map before the detail: what is where, and why. Every box below is a real screen with its
+own section later in this guide.
 
 ```mermaid
 flowchart TD
@@ -50,39 +51,38 @@ flowchart TD
 
 **How to read it, left to right:**
 
-- **The front door** (§Quick start above): its ERP icon opens `idempiere.html`, the classic renderer described below.
-- **Login (§1)** picks the *role* — GardenUser, Admin, WebService — and the menu you see next is pruned
-  live by that role's real `AD_Window_Access`/`AD_Process_Access` grants, not a mock.
-- **The Bottom Pill Bar (§3)** is the one control surface you return to for everything else: opening the
-  menu (⌂), finding a record (🔍), the process/plugin/history tools, and Help. Everything past this
-  point is reached FROM the pill bar, not around it.
-- **Windows → Tabs → Fields (§4, §5)** is the drill-down: a role-pruned window list, a record list per
-  window, a detail form per record, tabs/fields on that form driven by real `AD_Tab`/`AD_Field` rows
-  (DisplayLogic, mandatory flags — nothing hand-styled).
-- **The Process Button (§6)** is how a document *moves* — Complete, Void, Close, whatever the current
-  `AD_Docfsm` state legally allows. This is the same button whether you're on a Sales Order, a Purchase
-  Order, a Payment, or a GL Journal — one dispatch spine, not one-off per window.
-- **Where documents live** is simply "which window": Sales Order, Purchase Order, Shipment (`M_InOut`),
-  Invoice (`C_Invoice`), Payment (`C_Payment`) — each a normal AD window reached via ⌂, nothing special
-  about its URL or location.
-- **Where the books live** is the destination every document eventually posts to: open **Posting
-  Preview** on any completed document to see its journal before/after it posts, or jump straight to
-  **Trial Balance**/the **Financial Reports** (§8) to see the ledger as a whole. **"The standard
-  flow"** section below walks this entire left-to-right path as one continuous story, with the demo data.
+- **The front door** (Quick start, above): its ERP icon opens `idempiere.html`, the ERP itself.
+- **Login (§1)**: you pick a tenant (a company), a user, then a role and an organization. The role decides
+  which windows and processes the menu shows, by the access the dictionary grants that role.
+- **The ERP screen** looks and works like classic iDempiere: the menu tree on the left, window tabs, and
+  the toolbar (New, Save, Undo Changes and the rest). You open windows from the menu.
+- **The Bottom Pill Bar (§3)** carries only the extras iDempiere does not have: Reports, Dashboard, Team,
+  the Plugin Engine, History, Help, Share and Exit.
+- **Windows → Tabs → Fields (§4, §5)**: a window lists its records, a record opens as a form, and the
+  form's tabs and fields are drawn from the dictionary (which fields show, which are mandatory).
+- **The Process Button (§6)** moves a document: Complete, Void, Close, whichever actions its current
+  status allows. It is the same button on a Sales Order, a Purchase Order, a Payment or a GL Journal.
+- **Where documents live**: each kind of document has its own window, opened from the menu: Sales Order,
+  Purchase Order, Shipment, Invoice, Payment.
+- **Where the books live**: every completed document posts to the ledger. Open **Posting Preview** on a
+  document to see its journal, or go to **Trial Balance** and the **Financial Reports** (§8) for the
+  ledger as a whole. **"The standard flow"** below walks this whole path once, with the demo data.
 
 ---
 
 ## Other views of the same log — the lens family
 
-Every surface in this table reads the **same signed op-log** the windows write to; none keeps data of its own. A lens
-changes how you *see* the log, not what it says. **Kanban, Chat and Pivot are concept lenses:** they read the demo data
-and have no section of their own yet, so the table below is their documentation.
+A lens is another way to look at the same records. Every lens in this table reads the **same signed op-log**
+(the signed, chained list of every change) that the windows write to; none keeps data of its own. A lens changes
+how you *see* the log, not what it says. **The Kanban board is part of every window** (the Cards tab of its
+Dashboard, §2). **The standalone Kanban, Chat and Pivot pages are concept pages:** they read demo data and have no
+section of their own, so the table below is their documentation.
 
 | Lens | What you see | Open | More |
 |---|---|---|---|
 | **Data Globe · Glass · Gravity** *(archived prototypes, not linked)* | The former bubbles front door and its two concept views | by address only: erp.html, glassbowl.html, glassbowl_gravity.html | *Quick start*, above |
 | **Dashboard** | Any window's records grouped, as donuts, a list or a timeline | the Dashboard tab of a window | §2 |
-| **Kanban** | Columns are document states; cards are real documents; dragging a card sends a status change, and only the moves that document's workflow allows are offered | [kanban_lens.html](https://red1oon.github.io/bim-ootb/erp/kanban_lens.html) | concept, demo data |
+| **Kanban** | A board of the open window's records. Columns are the document statuses, or the values of any list field you choose; cards are the records; dragging a card changes the record, if the document allows it | the **Cards** tab of a window's Dashboard; the standalone page [kanban_lens.html](https://red1oon.github.io/bim-ootb/erp/kanban_lens.html) | §2 for the board in a window; the standalone page is a concept, demo data |
 | **Chat** | The log as a mobile-first conversation; each bubble is one real operation, and absent data is labelled *absent* | [chat_lens.html](https://red1oon.github.io/bim-ootb/erp/chat_lens.html) | concept, demo data |
 | **Pivot** | A read-only cross-tab; a cell opens its records; the result can be exported | [pivot_lens.html](https://red1oon.github.io/bim-ootb/erp/pivot_lens.html) | concept, demo data |
 | **Till & Kitchen** (the uniCenta twin) | A cash-register screen, a kitchen screen and a branch admin page; head office imports the sales and closes the day | [till.html](https://red1oon.github.io/bim-ootb/erp/till.html) · [kitchen.html](https://red1oon.github.io/bim-ootb/erp/kitchen.html) · [branch_admin.html](https://red1oon.github.io/bim-ootb/erp/branch_admin.html) | **[Till & Kitchen User Guide](TillUserGuide.md)**, §7 |
@@ -97,24 +97,25 @@ and have no section of their own yet, so the table below is their documentation.
 ## Initial Tenant Setup — born a new client *(LIVE)*
 
 This is iDempiere's **Initial Client Setup**, on our engine. Open **genesis.html**, give the new
-tenant a name, a currency, and an admin user — three inputs — then press **⚡ Birth tenant**.
+tenant a name, a currency and an admin user (three inputs), then press **⚡ Birth tenant**.
+The same setup is also in the ERP's own menu, with more choices (country, your own chart of accounts):
+see [Your First Setup](ERP_FirstSetup.md), Step 3.
 
 ![Initial Tenant Setup — three inputs birth a complete tenant: 6 signed op-groups, the 311-account default chart, and a test sales invoice that posts to the cent (DR 12110 / CR 41000 / CR 21610). The "Install as resident tenant" button makes it real.](figs/genesis_born.png)
 
 What you get, instantly:
 
-- **A complete, postable tenant** expressed as a *signed op-log* (git-for-a-tenant) — 6 op-groups
-  (identity, calendar, the full **311-account** default chart, acctschema + default-account wiring,
-  doctypes, base masters). No migration import.
-- **Proof before it's permanent** — a test sales invoice is posted through the *same* shipped
-  `doc_poster` + `post_resolver` verbs the live Posting-Preview uses, and the journal matches the
-  iDempiere oracle **to the cent** (DR 12110 Receivable / CR 41000 Revenue / CR 21610 Tax-due, balanced).
-- The whole birth is **replayable, branchable, reversible** — and ECDSA-signed.
+- **A complete tenant that can post**, written as a *signed op-log* in 6 groups: identity, calendar,
+  the full **311-account** default chart, the accounting schema with its default accounts, document
+  types and base master data. Nothing is imported.
+- **Proof before it is permanent**: a test sales invoice is posted, and its journal matches iDempiere's
+  **to the cent** (DR 12110 Receivable / CR 41000 Revenue / CR 21610 Tax-due, balanced).
+- The whole setup can be **replayed, branched and reversed**, and it is signed (ECDSA).
 
-Press **⬇ Install as resident tenant** to make it real: the tenant is re-banded into a free client
-slot, merged into the live dictionary (sharing the System AD), its admin role granted the standard
-windows, and persisted. You're dropped at the login switcher — the new tenant is now listed and
-**you log in to it and work** (its windows, its data). It survives a reload.
+Press **⬇ Install as resident tenant** to keep it. The tenant gets a free client number, joins the
+dictionary the other tenants share, its admin role is given the standard windows, and it is saved.
+You land on the login card, where the new tenant is now listed: **log in to it and work** (its
+windows, its data). It is still there after a reload.
 
 ![The login switcher after install — the born tenant "AcmeCo" (1 user · client 17) is now a resident client right beside GardenWorld and the demos, with zero cross-leak](figs/genesis_resident_switcher.png)
 
@@ -122,7 +123,9 @@ windows, and persisted. You're dropped at the login switcher — the new tenant 
 
 ## 1. Login
 
-The login card lists all AD roles in the seed. Pick one and tap it:
+Login has three steps, as in iDempiere: pick a **tenant**, then a **user**, then a **role and
+organization**, and press **Log In ›**. There is no password: you choose who you work as. In the
+GardenWorld demo tenant:
 
 | Role | Use |
 |---|---|
@@ -130,8 +133,8 @@ The login card lists all AD roles in the seed. Pick one and tap it:
 | **Admin** (GardenAdmin) | Full menu (294 / 332 windows); sees all process / form leaves |
 | **WebService** | 0 windows — confirms the access-gate works (empty menu is correct) |
 
-The menu is pruned immediately by real `AD_Window_Access` / `AD_Process_Access` grants from the seed —
-if a window is absent for your role, that is correct, not a bug.
+The menu shows only what the role may open, by the window and process access the dictionary grants it.
+If a window is missing for your role, that is correct, not a bug.
 
 ---
 
@@ -140,11 +143,12 @@ if a window is absent for your role, that is correct, not a bug.
 > **Moving your company in?** The step-by-step guide for every source (Odoo · Business Central · SAP Business One) is the
 > **[Migration User Guide](MigrationGuide.md)**. This section is the overview.
 
-Migration is **delegate-to-install**: the browser never connects to your database. The **Help pill**
-opens one **About / Run it yourself (DIY)** box. On the DIY tab you **pick your source ERP → download
-its self-contained agent zip → run the commands its README gives you, in your own terminal → load the
-one file it writes back here**. Your credentials never leave your machine; every value is a recorded
-row (nothing is faked). The README is the single "what to run" — you copy-paste from it, not from the UI.
+The browser never connects to your database. You run a small program (an "agent") on your own machine,
+and it writes one file that you load here. Open **Help** (the **?** pill) and choose **About / Run it
+yourself**. On the DIY tab you **pick your source ERP → download its agent zip → run the commands its
+README gives you, in your own terminal → load the one file it writes back here**. Your credentials never
+leave your machine, and every value loaded is a row the agent read from your system. The README is the
+one place that says what to run: copy the commands from it.
 
 | Source | Agent (extract YOUR data) | Resident demo tenant (login front door) |
 |---|---|---|
@@ -183,8 +187,22 @@ surface with five tabs — **Graph · Cards · Pivot · List · Timeline** — a
   answer in a sentence.
 - **Pivot** cross-tabs any two dimensions by a measure (count / amount / qty); foreign-key columns read their
   real names (e.g. *Manufacturing Order*, *Business Partner*) and a cell lists its records.
-- **List** is the grid distilled; **Timeline** scrubs the records along their dates (a date-less window such as
-  Business Partner falls back to *Created / Updated*).
+- **Cards** is the **Kanban board**. In a window whose records have a Document Status, the columns are the
+  statuses and each card is a record. Drag a card to another column and the document action that leads to that
+  status runs, as the Kanban board on iDempiere does. The card stays only if the action succeeds. If it is refused, the
+  card goes back and you are told *This status transition is not allowed.*, with the reason.
+- **A board on any list field.** When the window has more than one field to group by, a **Group by** list
+  appears above the board. The fields marked ✦ give a board you can drag: Document Status, any list field
+  (for example Priority or Invoice Rule) and any field that points to another table. A list field has one column
+  for each active value of its list, empty columns included; a table field has a column for each value the
+  records hold. Dropping a card sets that field to the column's value, through the same checks and the same
+  signed save as typing it in the form. The other fields in the list give a heat map of counts, with nothing to
+  drag. A window with no Document Status opens on its first ✦ field.
+- **A completed card stays where it is.** On a field board, a document that is Completed, Voided, Reversed or
+  Closed cannot be moved. The card goes back and you are told *This card can't be moved to that status because
+  it was already Completed.* The Kanban board on iDempiere has the same rule.
+- **List** is the grid in short form; **Timeline** lays the records along their dates (a window without dates,
+  such as Business Partner, uses *Created / Updated*).
 - **Export** (top-right, plus the ⤓ on each donut) writes the real folds out as **CSV**, or a donut as
   **SVG / PNG** — nothing invented, just the numbers on screen.
 
@@ -227,14 +245,14 @@ resident list (System, GardenWorld, and every installed tenant). Each tenant is 
 
 ## Working at the same time — many tabs, many people  *(LIVE)*
 
-Most ERPs put a database server between you and everyone else, so every save waits on the network and
-the server referees who wins. This one has **no server in the middle**. Each browser holds its own
-**signed op-log** — a tamper-evident chain of every change — and works at local speed whether you are
-online, on a plane, or on hospital Wi‑Fi. Your work is yours, on your device, immediately.
+Most ERPs put a database server between you and everyone else. Every save waits on the network, and
+the server decides who wins. This one has **no server in the middle**. Each browser holds its own
+**signed op-log**, a chain of every change in which any tampering shows, and works at local speed
+whether you are online, on a plane, or on hospital Wi‑Fi. Your work is on your device at once.
 
-That design invites the honest question: *if two of us — or two of my own windows — edit the same order
-at once, whose change wins, and does anyone's work quietly disappear?* Here is the answer, and you can
-see it for yourself.
+So the fair question is: *if two of us, or two of my own windows, edit the same order at once, whose
+change wins, and is anyone's work lost without notice?* Here is the answer, and you can check it
+yourself.
 
 ### Your work is never silently lost
 
@@ -424,31 +442,41 @@ on-model Occupancy lens.
 
 ## 3. The Bottom Pill Bar (cheat sheet)
 
-The pill is the single entry point for every tool. Left-to-right:
+The ERP screen itself is classic iDempiere: the menu, the window tabs and the toolbar do the navigating
+and the editing. The pill bar holds only the extras that iDempiere does not have. (An earlier build could
+hide the classic screen and work from the pills alone, the "red pill" mode; that mode was retired in June
+2026.) The pills:
 
 | Icon | Pill ID | What it opens |
 |---|---|---|
-| ⌂ | `home` | Top-level AD menu (window list, role-pruned) |
-| ⊙ | `toggle` / `settings` | Settings panel (language, theme) |
-| 🔍 | `search` (red circle) | Record find / filter across the current window |
-| 🔴 (ring) | `redpill` | "Just the pill" ⟷ classic iDempiere look — master toggle (key `,`) |
-| 🔌 | `plugin` | Plugin Engine — Install (PackIn) / Create (PackOut) your own models (§9) |
-| **W** | `history` | World history overlay — scrub the op-log timeline (‹ dots ›) |
-| ❔ | `showme` | **Help** — opens the shared **About / Run it yourself (DIY)** box (§2): the project at a glance + self-host + bring-your-data-in agents |
-| ⋯ | `more` | About · Tour · Read/Compare paper · help badges |
+| document | `reports` | **Reports**: the financial reports menu (§8) |
+| red pill | `zoomacross` | **Zoom Across** (key `,`): from the open record to a related screen, for example from a project to its building in the BIM viewer. Shown only when the open record has somewhere to go |
+| bar chart | `dashboard` | **Dashboard**: the open window's records as Graph, Cards, Pivot, List and Timeline (§2) |
+| people | `team` | **Team**: set up team mode. Opening it changes nothing until you turn team mode on |
+| scale | `rule` | **Rule**: the rules panel (a document's life cycle kept as data) |
+| route | `warehouse` | **Warehouse Walk** (§10) |
+| ▦ | `ninja` | **Excel Report** (§8). This pill comes with the Ninja Excel Report plugin |
+| ❔ | `showme` | **Help**: opens the Help panel on the right, with the link to this guide, the tour and **About / Run it yourself** (§2) |
+| share | `share` | **Share this page**: a link to the open window and record |
+| ⌂ | `home` | **Exit**: leaves the ERP for the landing page |
+| 🔌 | `plugin` | **Plugin Engine**: Install (PackIn) / Create (PackOut) your own models (§9) |
+| **W** | `worldhist` | **World History** (key `w`): the history overlay across pages |
+| ⋯ | (overflow) | Folds and unfolds the bar; pills that do not fit sit behind it |
 
-**Tip:** long-press the **W** pill to open the Z+bomb drawer (undo / fold-back to a past state).
-Long-press a history **dot** inside the W overlay to fork a **Blue Future** speculative branch — the
-built-in pre-release test harness (§15).
+**Tip:** long-press the **W** pill for a small drawer with two chips: **Z** opens this page's own timeline
+bar, and the bomb clears the history (it asks first).
+Long-press a history **dot** to start a **Blue Future** trial branch, the built-in rehearsal before
+go-live (§15).
 
 ---
 
 ## 4. Navigating Windows
 
-1. Tap **⌂** — the menu tree opens (role-pruned).
-2. Browse by category (Sales, Purchasing, Inventory, …) or use the search leaf.
-3. Tap a window — the record list loads from the seed db.
-4. Tap a record row — the detail form opens with all AD tabs.
+1. The **menu tree** is on the left (on a phone it slides in as a drawer). It shows what your role may open.
+2. Open the folders (Quote-to-Invoice (Sales), Requisition-to-Invoice (Purchasing), Material Management
+   and Pricing, …), or type in the filter box at the top of the menu.
+3. Click a window: its record list loads.
+4. Click a record row: the form opens, with the window's tabs.
 5. Breadcrumb at the top shows `Window › Record`. Tap any crumb to go back.
 
 **Keyboard shortcuts** (desktop):
@@ -462,13 +490,18 @@ built-in pre-release test harness (§15).
 
 ## 5. Forms, Tabs, and Fields
 
-- **DisplayLogic** is live: fields hide/show based on real `AD_Field.DisplayLogic` expressions (27 of
-  60 Sales-Order fields hidden by the evaluator — `ad_evaluator.js`).
-- **DocAction bar**: when a document is open the action chips at the top are the *legal* next actions
-  for its current DocStatus, derived from `ad_docfsm.js`. Completed orders show Close / Void — never
-  ReActivate unless the DocType allows it.
-- **Editable fields**: tap a field to edit. Changes are staged in a CRUD overlay. Hit **Save** to
-  commit as a signed sidecar op.
+- **Fields show and hide by the dictionary's display rules** (iDempiere's *Display Logic*), as in iDempiere.
+  A field that does not apply to the record in front of you is not shown.
+- **Document actions**: when a document is open, the actions offered are the ones its current status
+  allows, then cut down to what your role may do, as in iDempiere. A Completed order offers Close and Void;
+  it offers Re-activate only where the document type allows it.
+- **The period decides too.** Some actions are offered only while the accounting period of the document's
+  date is open for that kind of document. The period is looked up in your organization's calendar, and in
+  your company's calendar when the organization has none. Another company's periods play no part. A company
+  with no calendar has no period, so its documents are treated as being in a period that is not open. For
+  example, a completed invoice offers Reverse - Correct only while its own period is open.
+- **Editing**: click a field and type. Nothing is kept until you press **Save** on the toolbar; **Undo
+  Changes** puts the old values back. Each save is stored as a signed entry.
 
 ### Help on every field, and a question box *(LIVE)*
 
@@ -486,7 +519,8 @@ built-in pre-release test harness (§15).
   the statuses it is allowed from, the command line that does it where one is offered, and the guide
   section. Every part is read from the dictionary; there is no AI inside.
 - **In your language:** choose it in the header (or at login). Field help comes from the published iDempiere
-  language packs: French, German, Chinese and Japanese today. A field the pack does not cover stays in
+  language packs. Packs are in for French, German, Spanish, Portuguese (Brazil), Indonesian, Thai, Arabic,
+  Chinese and Japanese; Malay and Korean have only a small one so far. A field the pack does not cover stays in
   English, as in legacy. Questions can be asked in that language too, e.g. *如何关闭销售订单？*. The How To
   steps are in Chinese as well; they were translated by the build, not by a native speaker, and say so. The
   pack's own words are shown unchanged, even where they read oddly (the Chinese pack calls Void 空白).
@@ -588,33 +622,33 @@ builder; for a translation, add a row to `help_howto_<lang>.json`. Spec and resu
 
 ## 6. The Process Button
 
-When a menu leaf or a form has a **▶ Process** button (type P/R in the menu), tapping it:
+A process is a job the ERP runs for you: complete a document, generate shipments, print a report. It
+starts from a menu entry (a process or a report) or from the **▶ Process** button on a form. When you
+press it:
 
-1. The `ad_process.js` dispatch spine resolves `AD_Process.classname` → a registered handler.
-2. If the process has `AD_Process_Para` rows, a **parameter dialog** appears first — fields are
-   validated (`§PROC_PARAM_VALIDATE`) before the handler fires.
-3. The handler returns an op-group; `kernel_ops.commitGroup` writes it as a **signed op** to IDB.
-4. The form re-reads and shows the updated status.
+1. If the process has parameters, a **parameter dialog** appears first. Its fields are checked before
+   anything runs.
+2. The process runs, and everything it changes is saved together as one signed group.
+3. The form reads the record again and shows the new status.
 
-**Does the record persist?** Yes — every committed op is written to IDB as a signed op-log entry.
-The op-log is append-only: every change has a timestamp, a hash chain, and a reversible trail.
-No traditional row-update happens; the current state is the fold of all ops on that record.
+**Is the result kept?** Yes. Every change is added to the signed op-log in this browser's storage. The
+log is only ever added to: each entry has a time and a link to the entry before it, so the trail can be
+checked and walked back. A record's current state is the sum of the entries about it.
 
-**Unregistered classnames** show an honest "absent handler" card (the 333-falsifier) — 454 of the
-476 `SvrProcess` handlers are named-deferred; the 5 registered ones cover the demo flows.
+**A process that has not been ported yet says so.** The dictionary lists all of iDempiere's processes.
+Running one whose code is not in this ERP yet reports that it could not run, in iDempiere's own words;
+it never pretends to have run.
 
 ---
 
 ## The standard flow — order to cash, procure to pay, books to reports
 
-Everything above (§3-§6) is *mechanism* — the pill bar, the menu, the form, the process button. This
-section is the *trade cycle itself*, told once as a continuous story over the GardenWorld demo data:
-one sale pulls stock down, stock falling triggers a purchase, the purchase brings stock back, and every
-step along the way lands in the books. Each step below is already **live and oracle-proven** — the
-aside after each one names the witness that proves it, so this walkthrough inherits that credibility
-instead of re-arguing it. (Addon lenses — POS, Kitchen, Warehouse Walk, Tenancy, BIM-4D scheduling,
-Ninja mode — ride this SAME cycle from a friendlier surface; they are documented in their own sections
-and are not repeated here.)
+Sections §3 to §6 explain the tools: the pill bar, the menu, the form, the process button. This section
+is the *trade cycle itself*, told once over the GardenWorld demo data: a sale takes stock out, low stock
+leads to a purchase, the purchase brings stock back, and every step lands in the books. Each step runs
+today. The aside after each step names the automated test that checks it against iDempiere's own figures.
+(The add-on screens, Till, Kitchen, Warehouse Walk, Tenancy, BIM 4D scheduling and Ninja mode, work on
+this same cycle; they have their own sections and are not repeated here.)
 
 ```mermaid
 flowchart LR
@@ -633,19 +667,20 @@ flowchart LR
 
 ### 1 · Sales Order
 
-Open **Sales Order** from the menu (⌂ → Sales), create a line or two, and press the **Process** button
-(§6) → **Complete**. Completion is not just a status flip: `completeIt` fans out into the shipment and
-invoice that follow it, in the SAME signed op-group.
+Open **Sales Order** from the menu (the *Sales Orders* folder), add a line or two, and press the
+**Process** button (§6) → **Complete**. What Complete creates depends on the document type, as in
+iDempiere. A **Standard Order** reserves the stock; its shipment and invoice come later, from *Generate
+Shipments* and *Generate Invoices*. A **POS Order** also creates its shipment and its invoice, and all
+three are saved together as one signed group.
 
 > *Proven by* **W-FOLD-COMPLETE** (`poc_fold_complete.js`) — the whole Order→Ship→Invoice fan-out folds
 > against the real `m_inoutline`/`c_invoiceline`/`fact_acct` rows, `maxDiff=0c`.
 
 ### 2 · Shipment
 
-The **Shipment** (`M_InOut`) that Complete generated is a real window of its own (⌂ → Inventory →
-Shipment) — open it to see the same document from the warehouse side. On-hand for every shipped product
-drops immediately; the shipment also carries its own GL leg (Cost of Goods Sold against Inventory), not
-just a paper movement.
+The shipment has a window of its own, **Shipment (Customer)** (the *Shipments* folder of the menu).
+Open it to see the same sale from the warehouse side. On-hand of every shipped product drops at once.
+The shipment also posts to the ledger: Cost of Goods Sold against Inventory.
 
 > *Proven by* **W-FOLD-QTYONHAND** (on-hand = the signed movement ledger, 28/28 real movements
 > reconstructed, `maxDiff=0`) and **W-FOLD-INOUTGL** (the shipment's COGS/Inventory posting, folded as
@@ -653,10 +688,9 @@ just a paper movement.
 
 ### 3 · Customer Invoice → AR
 
-The **Invoice** the same Complete generated posts DR **Receivable** / CR **Revenue** (per line) / CR
-**Tax Due**. Open **Posting Preview** on the invoice (any completed document has this) to see that exact
-journal before you take our word for it — it is the SAME derivation the guide's Posting-Preview panel
-runs live, not a separate report-only calculation.
+The **Invoice** posts DR **Receivable** / CR **Revenue** (per line) / CR **Tax Due**. Open **Posting
+Preview** on the invoice (every completed document has it) to see that journal for yourself. The preview
+is worked out by the same code that posts, not by a separate report.
 
 > *Proven by* **W-POST-HARDEN** (4/4 sales invoices resolve iDempiere's exact accounts, 3/4 to the cent —
 > the 4th is a named post-posting source edit, not a derivation gap) and **W-DOC-POSTER** (the shipped
@@ -664,9 +698,10 @@ runs live, not a separate report-only calculation.
 
 ### 4 · Receipt & Allocation
 
-Record the customer's **Payment** (⌂ → Sales → Payment) against the invoice, then run **Allocation**
-to match payment to invoice. A real allocation is rarely an exact match — it can carry a discount, a
-write-off, and (because tax rides the discounted portion too) a VAT correction, all in the same posting.
+Record the customer's **Payment** against the invoice, then run **Allocation** to match payment to
+invoice. An allocation is rarely an exact match. It can carry a
+discount and a write-off, and because the discount also reduces the tax, a tax correction, all in the
+same posting.
 
 > *Proven by* **W-FOLD-PAYMENT** (`Doc_Payment` receipt, `fact_acct(335)` `maxDiff=0c`) and
 > **W-FOLD-ALLOC** / **W-FOLD-ALLOC-FX** (the allocation incl. discount/write-off + the proportional
@@ -675,27 +710,32 @@ write-off, and (because tax rides the discounted portion too) a VAT correction, 
 
 ### 5 · Replenishment
 
-The sale just dropped on-hand. Rather than reorder on every sale, **Replenishment** is the staged,
-reviewable action that watches on-hand against each product's stock policy and proposes what to order —
-walked in detail in the POS section's **§P-4** (the same engine, reached from a friendlier panel there;
-not repeated here).
+The sale lowered on-hand. Nothing is reordered automatically. **Replenishment** compares on-hand with
+each product's stock policy and proposes what to order, for you to review. The steps are in the POS
+section's **§P-4** and are not repeated here.
 
 > *Proven by* **W-FOLD-REPLENISH** (the proposal == iDempiere's own `ReplenishReport` formula-SQL,
 > 8/8 products, `maxDiff=0`).
 
 ### 6 · Purchase Order → Receipt → Vendor Invoice → Match
 
-Accepting a replenishment proposal (or creating one by hand, ⌂ → Purchasing → Purchase Order) and
-completing it is the buy-side mirror of step 1. It flows the same way in reverse:
+Accept a replenishment proposal, or enter a **Purchase Order** by hand (the *Requisition-to-Invoice
+(Purchasing)* folder of the menu), and complete it. This is the buying side of step 1, and it runs the
+same way in reverse:
 
-- **Purchase Order** — completes; under this seed's configuration (commitment accounting off) it posts
-  no commitment/reservation entry — an honest, config-derived ∅, not a gap.
-- **Receipt** (`M_InOut`, incoming) — stock arrives, on-hand rises.
-- **Vendor Invoice** — posts DR **Inventory Clearing** / CR **Vendor Liability**.
-- **Match** (`M_MatchInv`) — clears the Inventory-Clearing/Not-Invoiced-Receipts pair the receipt and
-  invoice each opened, including any invoice-price-variance split against on-hand at match time.
-  `M_MatchPO`'s own leg stays an honest ∅ under this seed's Average costing (the variance-posting branch
-  only fires under Standard costing) — a config fact, proven by flipping it in the witness, not assumed.
+- **Purchase Order**: completes. GardenWorld's accounting schemas have commitment accounting switched
+  off, so the order posts no entry, as in iDempiere. (For a schema that switches commitment accounting
+  on, the order's commitment entries are not ported yet.)
+- **Receipt** (Material Receipt): stock arrives, on-hand rises.
+- **Vendor Invoice**: posts DR **Inventory Clearing** / CR **Vendor Liability**.
+- **Match**: clears the two entries that the receipt and the invoice each opened (Not-Invoiced Receipts
+  and Inventory Clearing), and books any difference between invoice price and cost. The match of receipt
+  to order posts nothing under GardenWorld's Average costing; it would post a variance under Standard
+  costing, as in iDempiere.
+- **The Matching form** (*Matching PO-Receipt-Invoice*, in the same folder) lists what is matched and
+  what is still open, by direction: invoice to receipt, order to receipt, receipt to invoice or order.
+  It lists the documents of the company you are logged into, and of the organizations your role may
+  see, as iDempiere does. Another company's orders, receipts and invoices never appear in it.
 
 > *Proven by* **W-MORDER-POST** (the PO's zero-set is config-derived, the order-posting chain diffs per
 > fact line against the real oracle), **W-FOLD-AP-INVOICE** (4/4 vendor invoices, exact accounts,
@@ -705,11 +745,11 @@ completing it is the buy-side mirror of step 1. It flows the same way in reverse
 
 ### 7 · Final accounts
 
-Two more postings close the period: a **GL Journal** for anything that isn't a document (a manual
-accrual, an inter-org transfer) and a **Bank Statement** reconciling the bank's own records against
-what the ledger expects. Once every document for the period is posted, the period's `fact_acct` **is**
-the ledger — there is no separate "close" step that recomputes anything; Trial Balance is a live fold
-of the same rows, and it balances to the cent.
+Two more postings finish the period: a **GL Journal** for anything that is not a document (a manual
+accrual, a transfer between organizations) and a **Bank Statement**, which reconciles the bank's records
+with what the ledger expects. When every document of the period is posted, those postings **are** the
+ledger. No separate step recomputes anything: Trial Balance adds up the same postings, and it balances
+to the cent.
 
 > *Proven by* **W-FOLD-GLJOURNAL** (manual journal incl. per-org intercompany balancing, both schemas,
 > `maxDiff=0c`) and **W-POST-TAIL**'s `C_BankStatement` band (the real 13-row statement, `maxDiff=0c`
@@ -718,19 +758,19 @@ of the same rows, and it balances to the cent.
 
 ### 8 · Financial reporting
 
-From here, everything is read-only fold: **Balance Sheet**, **Income Statement**, **Cash Flow**, and
-**Trial Balance** are all oracle-equivalent to the real ledger (§8 *Financial Reporting*, below, has the
-per-report cell counts), and the same ledger is what the **NinjaExcel** workbook lens (§8, "Excel
-Report") binds into your own spreadsheet layout.
+From here everything only reads the ledger. **Balance Sheet**, **Income Statement**, **Cash Flow** and
+**Trial Balance** give the same figures as iDempiere on the same ledger (§8 *Financial Reporting*, below,
+has the count of cells compared per report). The **Excel Report** (§8) fills your own spreadsheet layout
+from that same ledger.
 
 ### Also in the books: fixed assets and projects
 
-Six more document classes — asset addition, transfer, revaluation, and disposal, plus depreciation
-entries and project-issue postings — fold to the cent against the real compiled posters the same way
-(oracle-generated on a scratch clone over a GardenWorld-model seed, since this demo tenant carries no
-source documents for them out of the box). They ride the same Posting-Preview/Trial-Balance surfaces as
-everything above; see `docs/internal/ERP_COVERAGE_MATRIX.md` (B-3, W-POST-B3) for the per-class detail —
-this guide's walkthrough stays the trade cycle.
+**Project Issue** posts like the documents above, and its books are compared with iDempiere's in the
+same way. **Fixed assets** (asset addition, transfer, revaluation, disposal and depreciation entries) are
+outside the core, which is the trade cycle and accounting. Like manufacturing and HR they are to arrive as
+a plugin, and the ERP you run here does not post them today. An earlier test engine reproduced their
+postings to the cent on a copy of GardenWorld; `docs/internal/ERP_COVERAGE_MATRIX.md` (B-3, W-POST-B3)
+has that detail. This guide's walkthrough stays with the trade cycle.
 
 ---
 
@@ -768,7 +808,8 @@ Replenishment is a **staged, reviewable action** — nothing reorders automatica
 
 ## 8. Financial Reporting
 
-Tap **⌂ → Performance Analysis → Financial Report** (or use the Statements pill from the Dictionary):
+Open the **Reports** pill, or the *Financial Reporting* folder of the menu (**Financial Report**,
+**Trial Balance**):
 
 | Report | Status | Notes |
 |---|---|---|
@@ -783,10 +824,10 @@ The **⎙ Print** button on an invoice form opens a single-page print view gener
 
 ### Excel Report — your workbook is the report (NinjaExcel)
 
-Tap the **Excel Report** pill (grid icon ▦) on the iDempiere bottom bar. This lens turns any Excel
-workbook into a live report over the open tenant — Excel stays the designer (layout, formatting,
-subtotals, charts: zero learning curve, it *is* Excel); the lens is only the **binder** that fills
-the data cells from the database. No Jasper, no print-format authoring, no server.
+Tap the **Excel Report** pill (grid icon ▦) on the bottom bar. It turns any Excel workbook into a live
+report over the open tenant. You design the report in Excel (layout, formatting, subtotals, charts), so
+there is nothing new to learn. The pill only fills the data cells from the database. No Jasper, no
+print formats to write, no server.
 The full walk-through for report authors is the **[NinjaExcel Report — User Manual](NinjaExcelReport_UserManual.md)**.
 
 One workbook, three sheets:
@@ -825,10 +866,10 @@ silently skipped.
 
 ## 9. Extending the ERP — Ninja mode (a friendlier Red1 Ninja)
 
-This is **Red1 Ninja** — define an entire ERP module in one Excel sheet, no code — brought into the
-browser and made friendlier: no JVM, no 2Pack zip, no server restart; it installs **live**. The
-**Plugin Engine** pill (🔌 plug) is its home. Two faces, which map to iDempiere's PackIn / PackOut
-*in spirit* — but it's more than that: a spreadsheet becomes a running module.
+This is **Red1 Ninja**: you define a whole ERP module in one Excel sheet, without code. Here it runs in
+the browser, with no JVM, no 2Pack zip and no server restart; the module installs **live**. Its home is
+the **Plugin Engine** pill (🔌 plug). It has two sides, close to iDempiere's PackIn and PackOut, with
+one difference: a spreadsheet becomes a running module.
 
 - **Install (≈ PackIn)** — paste a bundle URL → one click → the model is live and navigable.
 - **Create (≈ PackOut)** — turn a model into a shareable, editable artifact: a `.foldbundle`.
@@ -848,9 +889,9 @@ shows any warnings, and **Emit & Install** stages them into the live tenant — 
 in the menu immediately. Don't know the grammar? **Download starter template** gives you a filled
 two-table shell to learn from and edit.
 
-**Reverse — export an existing window (✅ live).** In the Ninja pill, pick a window already in the AD
-from the list and press **Export**: its definition is written *back* into the same sheet format, you edit it
-in Excel, and re-emit. This is the literal **PackOut** — most customizations start as "a window like Business
+**Reverse — export an existing window (✅ live).** In the Plugin Engine pill, pick a window that is already
+in the dictionary and press **Export**: its definition is written *back* into the same sheet format, you edit
+it in Excel, and emit it again. This is the literal **PackOut** — most customizations start as "a window like Business
 Partner, plus three fields," not a blank sheet.
 
 ### One bundle = structure + behavior
@@ -909,7 +950,8 @@ backup**, and a **teaching sample** — versionable in git, not a DB dump or an 
 | ✅ LIVE | **Install (PackIn)** — paste a raw ES-module bundle URL → ACTIVE. |
 | ✅ LIVE | **Create (PackOut, forward)** — drop sheet → preview → Emit & Install through the live writable handle. |
 | ✅ Verified | the **behavior sample** fires through `AdCallout` via the `AD_Column.Callout` seam |
-| 🔧 Proposed | **reverse-export** (`extractModel`) existing window → sheet; and a grammar token so the sheet itself can set `AD_Column.Callout` (today the bundle wires that one line by hand — the mechanism is proven, the live forward-path auto-wiring is the open gap) |
+| ✅ LIVE | **Create (PackOut, reverse)**: pick an existing window → **Export** → the sheet. |
+| 🔧 Proposed | a grammar token so the sheet itself can set `AD_Column.Callout` (today the bundle wires that one line by hand — the mechanism is proven, the live forward-path auto-wiring is the open gap) |
 | ⚠ Caveat | the round-trip is *structural* — the grammar has tokens for table/column/ref-type/master-detail, not for the full behavioral richness of a real iDempiere window. Export reproduces the skeleton faithfully; behavior travels as the JS you craft, not as auto-extracted logic |
 
 > Not to be confused with the **Excel Report** lens (§8) — that's the *reporting* Ninja (a workbook
@@ -944,6 +986,9 @@ Install, Start, Stop and Uninstall buttons (log in as *SuperUser / System*). Oth
 | Migrate from Odoo | installed, stopped | Start *Ninja data migration* first, then Start this one |
 | Migrate from Business Central (alpha) | installed, stopped | same: *Ninja data migration* first |
 | Migrate from SAP Business One (alpha) | installed, stopped | same: *Ninja data migration* first |
+| Migrate from iDempiere (opening balances) | installed, stopped | Start it when you bring opening balances over from an iDempiere |
+| e-Invoice Malaysia | installed, stopped | Start it if you issue e-invoices (§16) |
+| SQL Doctor | installed, stopped | Start it to run the read-only check of the books |
 | Web Services (ADInterface) | installed, stopped | Start it when you want the web service endpoints |
 | POS integration (head office) | installed, stopped | Start it at head office only |
 | Micro Finance lens (home page) | installed, stopped | Start it if you use it |
@@ -997,16 +1042,16 @@ that fails undoes itself completely and names the reason in the browser console 
   the tools that read the dictionary. The witness W-PLUGIN-AD-ACTIONS fails a bundle that registers
   actions any other way.
 - **A process that produces a file** hands it back with `this.processUI.download(name, bytes, mime)`.
-- **Which plugins start by themselves** is two lists in `erp/plugin_overlay.js`: `BUILTINS` (installed
-  and started once) and `INSTALL_ONLY` (installed, left stopped). Offers shown in the list are
+- **Which plugins start by themselves** is two lists in `erp/plugins/builtins.json`: `builtin` (installed
+  and started once) and `installOnly` (installed, left stopped). Offers shown in the list are
   `PluginOffers` in `erp/osgi_console.js`.
 - **Prove it in a page.** Start your plugin in a real browser run and read the log. A plugin can pass
   every headless check and still fail to start in the page.
 
 ## 10. Warehouse Walk
 
-The **Warehouse** pill (box icon ◫) on the iDempiere bottom bar opens the GardenWorld warehouse
-as a live 3D spatial model — a new tab pointing at the short GH Pages URL
+The **Warehouse Walk** pill on the bottom bar opens the GardenWorld warehouse
+as a live 3D model, in a new tab at the short GH Pages URL
 (`viewer/viewer.html?db=../buildings/warehouse_gardenworld.db`). No login required for the viewer;
 the ⌂ home button in the top-left flies you back to iDempiere.
 
@@ -1061,9 +1106,13 @@ Any other building → the pill stays off the bar.
 | **§S-3** ✅ | Walk UI | Phone-first fly-to strip; depth model (ghost/rack/bin); step strip + camera easing |
 | **§S-4** ✅ | QR scan | `BarcodeDetector` + typed fallback; wrong-bin refusal gate |
 | **§S-5** ✅ | Signed op | `M_Movement CO` via `KernelOps.commitGroup`; on-hand folded from op-log |
-| **§S-2b** ✅ LIVE | POS→pick loop | Sell **deliver-later** at the POS → the walk offers that open shipment → pick it to completion (on-hand moves at the pick). See §7 → *Deliver later*. |
+| **§S-2b** ✅ | POS→pick loop | Sell **deliver-later** at the POS → the walk offers that open shipment → pick it to completion (on-hand moves at the pick). The option was on the in-ERP POS pill, removed on 2026-11-03 (§7). See *Deliver later*, below. |
 
 ### Deliver later → pick at the warehouse (§S-2b)
+
+> **Read this first.** The *Deliver later* option was on the in-ERP POS pill, which was removed on 2026-11-03
+> (§7). The till screens that replaced it do not offer it. The description below is how the flow worked from
+> that pill.
 
 The POS and the Warehouse Walk are **one ledger, two lenses**. When you ring a sale and choose
 **Deliver later · pick at warehouse** (in the ⋯ dock — shown only when the tenant has a deliver-later
@@ -1149,14 +1198,18 @@ stamped deterministically so the row always tells the truth.)
 
 ## 11. Clearing Cache / Resetting Demo Data
 
-The app state lives in **IndexedDB** (key `bim_erp_db`, version 14). To reset to a clean demo:
+Everything the ERP keeps is in this browser's storage for the site (IndexedDB), in more than one
+database. Clearing it **deletes your work**: take a backup first if you want to keep it ([First Setup,
+step 13](ERP_FirstSetup.md#step-13-where-your-work-is-kept-and-backups)). To reset to a clean demo:
 
 **Chrome / Edge / Firefox:**
-1. Open DevTools (`F12`) → **Application** (Chrome) or **Storage** (Firefox).
-2. Find **IndexedDB → bim_erp_db** → right-click → **Delete database**.
-3. Reload the page → the Install flow runs again from the bundled seed.
+1. Open DevTools (`F12`) → **Application** (Chrome, Edge) or **Storage** (Firefox).
+2. Clear the site's data (in Chrome and Edge: **Storage → Clear site data**), or delete every database
+   listed under **IndexedDB**.
+3. Reload the page. The ERP starts again from the seed it ships with.
 
-**Quick reset via the browser console:**
+**Quick reset via the browser console** (the database name below is from an earlier build and no longer
+exists; use the steps above):
 
 ```js
 indexedDB.deleteDatabase('bim_erp_db');
@@ -1177,11 +1230,19 @@ needed if you see an old `CACHE_VERSION` number in the console.
 
 ## 12. Pending Roadmap — known gaps and on-demand conditions
 
+**Where the ERP stands against iDempiere (23 December 2026).** The aim is a twin: the same operations, the
+same results, the same books and the same look and feel as iDempiere. It is measured by running the same
+work on a real iDempiere beside it and comparing. On that date all 65 test scenarios gave the same result
+on both sides. Of the 31 kinds of document, 13 have been compared and complete the same on both sides; the other 18 are not compared yet. Of the 24 tables
+that post to the ledger, the books of 12 have been compared and judged equal to iDempiere's (12 of the 15 that
+belong to the core, the trade cycle and accounting); the rest are not judged yet. Of the 370 windows, 350 are identical. This is not full
+parity yet: every difference found is a gap to close on this side, and what no test reads is not claimed.
+Manufacturing, HR and fixed assets are outside the core and arrive as plugins.
+
 ### Data-gated (seed doesn't contain these yet)
 
 | Gap | Condition | Fix |
 |---|---|---|
-| **Posting Preview** empty | Same — acct linkage absent in default seed | Same fix |
 | **POS live ring to the cent** | posting-config needed for the live ring | `MIGRATE_POSTING_CONFIG.md` |
 | **T_ReportStatement** and the other `T_*` temp-table folds | not yet built. Aging is: it runs from the menu ([First Setup, step 11b](ERP_FirstSetup.md#step-11b-aging-who-owes-you-and-since-when)) | Phase B §H-7..§H-11 (future) |
 | **Warehouse viewer: "Failed to fetch …oraclecloud…"** on a bare open | OCI-era `pwa_last_db` resumed the retired bucket URL | Fixed — self-heals to the landing; or clear site data once |
@@ -1192,11 +1253,14 @@ needed if you see an old `CACHE_VERSION` number in the console.
 |---|---|---|
 | `AD_Callout` derived fields on field-change | ✅ engine ready | ✅ wired to field changes |
 | `AD_Val_Rule` picklist filter | ✅ engine ready | ✅ reaches the live pickers |
-| `AD_Workflow` node-walk | 🟡 `ad_workflow.js` built, no seed activity oracle | Parked |
+| `AD_Workflow` document workflows | ✅ run on Complete, with approval steps (a Purchase Requisition completes from its window) | ✅ |
 | Column-level / Record-level access | `AD_Column_Access` / `AD_Record_Access` empty in seed | n/a |
-| 454 SvrProcess handlers | 5 registered, 454 named-deferred | Honest absent-handler card shown |
+| Processes not ported yet | the dictionary lists 476 processes; a part of them is ported (bim-ootb `erp/processes/`) | The process reports that it could not run |
 
 ### Coverage matrix summary (2026-06-12)
+
+This count is from June 2026 and is kept as history. The current measure is the comparison with iDempiere
+at the top of this section.
 
 ```
 ✅  7  (live UI witnesses)
@@ -1210,6 +1274,9 @@ the remaining work is wiring headless-proven engines into live DOM.
 ---
 
 ## 13. Pill Quick-Reference (cheat sheet)
+
+This sheet was drawn for an earlier bar. The current pills are in the table of §3; the *History* and
+*Inside a record form* parts below still apply.
 
 ```
 Bottom bar
@@ -1242,8 +1309,8 @@ History (W pill)
 
 ## 14. Testing & Verification
 
-Two pills in the bottom bar prove the system works. Show them during demos — they signal a serious,
-verifiable foundation, not a mock.
+Two pills let you check the system yourself. They are on the earlier bubbles page (`erp.html`, archived:
+see *Quick start*), not on the bar of the ERP forms page.
 
 ### Verify Ledger (`checkList` icon)
 

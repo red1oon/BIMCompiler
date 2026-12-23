@@ -61,7 +61,7 @@ details.tak-fold .bd{padding:2px 15px 14px;font-size:.92em}
 <p class="tak-lede">An ERP (iDempiere, Java) and a BIM/CAD authoring tool (Bonsai, the Blender IFC add-on,
 Python) are two independent, community-built, million-line-class stacks. We fold the working parts of
 <b>both</b> onto one SQLite-WASM + Three.js kernel, in one browser tab, with no server underneath either
-one. Here's the arithmetic — measured today, sourced below, not asserted.</p>
+one. Here is the arithmetic: measured on the dates given under Sources below, not asserted.</p>
 
 <div class="tak-glance">
   <div class="tak-gcard erp"><div class="x">~26×</div><div class="lbl">ERP fold</div><div class="d">1,427,147 Java LOC (iDempiere) → 55,283 JS LOC</div></div>
@@ -125,10 +125,13 @@ one. Here's the arithmetic — measured today, sourced below, not asserted.</p>
 <details class="tak-fold" markdown="1"><summary>Code, side by side — a fold we've actually shipped (<code>MOrder.completeIt()</code>)</summary>
 <div class="bd" markdown="1">
 
-Not a rewrite-from-scratch guess — the same order-completion decision tree. The line drop is
-`getX()`/`setX()`/`saveEx()`/SQL/try-catch boilerplate falling away; the same four business decisions
-remain in both columns. Witness `W-FOLD-COMPLETE`, `maxDiff=0c`. Full block-for-block listing: [ERP Rosetta
-Stone §3](MigrateComparisonPaper.md#gap-in-code).
+Both columns are the same order-completion decision tree; neither is a guess at a rewrite. The lines
+that drop out are the `getX()`/`setX()`/`saveEx()`/SQL/try-catch boilerplate. The same four business
+decisions remain in both columns. Witness `W-FOLD-COMPLETE`, `maxDiff=0c`. Full block-for-block listing:
+[ERP Rosetta Stone §3](MigrateComparisonPaper.md#gap-in-code). The JS column is the fold as first shipped.
+Since October 2026 the trade-cycle classes (MOrder, MInOut, MInvoice, MPayment and the rest) are also
+ported class by class from iDempiere into a model layer (bim-ootb `erp/model_trade.js`); that layer is
+what the comparison with iDempiere under *What this is not* measures.
 
 <div class="tak-cmp">
 <div class="leg">
@@ -170,17 +173,23 @@ return KernelOps.commitGroup(db, group);
 <div class="bd" markdown="1">
 
 <ul class="tak-caveats">
-<li><b>Not feature parity, either side.</b> Only ~1% of iDempiere's M-class business logic (104,940 LOC) is
-actually ported — ~205 lines of transactional verbs plus ~830 lines of cited <code>beforeSave</code> hooks.
-The win is delivery/definition, not a full re-implementation of the transactional server.</li>
+<li><b>Not full parity, either side.</b> The ERP side is built as a twin of iDempiere: the same operations,
+results, books and look and feel. It is measured by running the same work on a real iDempiere beside it.
+On 23 December 2026 all 65 test scenarios gave the same result on both sides; 13 of the 31 kinds of document
+have been compared and complete the same on both (the other 18 are not compared yet); the books of 12 of the 24 tables that post to the ledger are judged equal (12 of
+the 15 in the core, which is the trade cycle and accounting); 350 of the 370 windows are identical. The gaps
+that remain are closed on our side, one by one. Manufacturing, HR and fixed assets are outside the core and
+arrive as plugins. The ~1% figure above is the August 2026 measure (~205 lines of transactional verbs plus
+~830 lines of cited <code>beforeSave</code> hooks, against 104,940 LOC of M-class business logic). The model
+layer ported since October 2026 is not in that figure, nor in the LOC counts on this page.</li>
 <li><b>Bonsai still wins on authoring.</b> Manual IFC entity creation, arbitrary section planes, full PBR
-rendering, BCF export, structural/energy links — the 52,267-line number is the logic footprint for what's
-actually built (extract/view/query), not a claim of replacing Bonsai's authoring surface.</li>
-<li><b>Neither number counts the engine underneath.</b> The browser's JS engine is pre-installed and free
-for us; Blender's C++ core is pre-installed and free for Bonsai. This compares add-on/application logic to
-add-on/application logic, not silicon to silicon.</li>
+rendering, BCF export, structural/energy links: the 52,267-line number is the size of the logic for what is
+actually built (extract/view/query). It is not a claim to replace Bonsai's authoring tools.</li>
+<li><b>Neither number counts the engine underneath.</b> The browser's JS engine is already installed and
+free for us; Blender's C++ core is already installed and free for Bonsai. This compares application logic
+with application logic, not one runtime with another.</li>
 <li><b>LOC is a proxy, not a verdict.</b> Every count came from a real clone or checkout and a real
-<code>wc -l</code>, dated and sourced below — but fewer lines isn't automatically better lines.</li>
+<code>wc -l</code>, dated and sourced below. Fewer lines are not automatically better lines.</li>
 </ul>
 
 </div>
