@@ -155,8 +155,8 @@ Private outputs and logs: `~/.cache/rvt_bridge/runs/modeller_2d/` (`NOTE.txt`, `
 - So B3 is closest to existing (grids and measures are already 3D scene objects); B2's flat end state exists as presets, and the turn-then-flatten motion does not exist; B1 does not exist.
 
 ### Not decided: the owner's to settle, ONE at a time (never decide these alone; ask the first, build nothing that depends on the rest)
-1. **What is "a side" that is clicked?** A face of the whole model (front, back, left, right, top), a grid line, a wall face, or a view's row in the chooser. It fixes what B2 can turn to.
-2. Viewer, Modeller, or both: the pieces are in the Viewer, the outliner in the Modeller.
+1. ✅ ANSWERED 2026-12-23 (the LATER block below, "OWNER QUESTION 1 ANSWERED"). **What is "a side" that is clicked?** A face of the whole model (front, back, left, right, top), a grid line, a wall face, or a view's row in the chooser. It fixes what B2 can turn to.
+2. ✅ ANSWERED 2026-12-23: BOTH (the LATER block below, "OWNER QUESTION 2"). Viewer, Modeller, or both: the pieces are in the Viewer, the outliner in the Modeller.
 3. On a `.rvt`-opened model: show the author's views beside ours, instead of ours, or not at all.
 4. What "flatten" must show: O16 already demands ALL geometry on the view plane, no empty spaces, stairs read from every side. Does the flat view cut at the view's own plane and depth (as Revit's sections do) or show the whole model?
 5. Which measures: the grid-to-grid chains that exist, or also element sizes and levels.
@@ -165,11 +165,11 @@ Private outputs and logs: `~/.cache/rvt_bridge/runs/modeller_2d/` (`NOTE.txt`, `
 ### First steps for the session that resumes (each a witness with `§` lines; the owner's eyes are never the test)
 1. ✅ DONE 2026-12-23 (table below). **Run what exists and count it:** W-GRID-OVERLAY, W-GRID-VIEWS, `witness_elevation_edges.js` and `witness_plan_gf_preset.js` on Duplex, the public sample and one `.rvt`-opened model. A red one is fixed first: nothing in B2 can be judged on a flat view that is empty or shows the wrong storey.
 2. ✅ DONE 2026-12-23 (none of it is decoded; below). **Measure the annotation question:** does the reader decode dimensions, text notes, tags or detail lines of a view? One count by class on the Structure model. It decides whether "bubbles and measures" can ever be the author's, or are always ours.
-3. SPECIFIED 2026-12-23 (SPEC M2D-VIEW-ROW below), not built. **Spec the view row** (table, columns, where it is filled from: computed for every model; from `rvt-views` through the instrument for a `.rvt`) and its witness, before any UI.
+3. ✅ DONE 2026-12-23 (SPEC M2D-VIEW-ROW below; built and witnessed the same day, bim-ootb #4301). **Spec the view row** (table, columns, where it is filled from: computed for every model; from `rvt-views` through the instrument for a `.rvt`) and its witness, before any UI.
 4. SPECIFIED 2026-12-23 (SPEC M2D-TURN below), not built. **B2's motion as numbers:** camera azimuth, tilt and projection over time, asserted against the target view's plane (looking direction within a stated angle, the last frame orthographic). No screenshot is evidence.
 5. Then ask the owner question 1 above, and only then the chooser.
 
-### ▶ SESSION 2026-12-23 (second) — steps 1 and 2 DONE, one fault found and fixed (the author's grid), steps 3 and 4 SPECIFIED not built. NEXT: build M2D-VIEW-ROW, then M2D-GRID-2
+### ▶ SESSION 2026-12-23 (second) — steps 1 and 2 DONE, one fault found and fixed (the author's grid, MERGED bim-ootb #4299), step 3 BUILT later the same day (block below), step 4 specified. The NEXT list to follow is in the LATER block below
 Logs (private folder, counts only here): `~/.cache/rvt_bridge/runs/modeller_2d/step1/`. bim-ootb main at `b4ec4c94d`.
 
 **✅ Step 1, run what exists and count it.**
@@ -200,7 +200,7 @@ Logs (private folder, counts only here): `~/.cache/rvt_bridge/runs/modeller_2d/s
 3. **M2D-TURN**, spec below, after the view row (the motion goes to a row).
 4. Then owner question 1 ("what is a side that is clicked") and only then the chooser.
 
-**SPEC M2D-VIEW-ROW (step 3; not built).** A view is a row; the presets become rows; one table serves B1, B2 and B3.
+**SPEC M2D-VIEW-ROW (step 3; BUILT, see the LATER block below for what was built and what is still owed).** A view is a row; the presets become rows; one table serves B1, B2 and B3.
 - **Table `model_views`** in the building's DB, outside the IFC-derived tables (the overlay rule of bim-ootb `prompts/RVT_LANE.md` §RVT-RICH-DATA): `view_id` TEXT primary key (`c:<name>` computed, `rvt:<the view's id in the file>`, `u:<n>` saved by the user) ·
   `name` · `kind` (plan, elevation, section, three_d, drafting, schedule, legend, sheet: the reader's kinds as measured, plus elevation for ours) · `source` (computed, rvt, user) · `scale` (drawing over real, 0.01 = 1:100; NULL when not stated: a computed view states none) ·
   the plane as twelve numbers in the DB's own frame (metres, z up, the frame of `element_transforms`): origin `ox oy oz`, `rx ry rz` (right), `ux uy uz` (up), `lx ly lz` (the direction the eye looks; right × up = −look) ·
@@ -219,6 +219,55 @@ Logs (private folder, counts only here): `~/.cache/rvt_bridge/runs/modeller_2d/s
   (c) the last frame is the orthographic camera `lockView` gives for that row, and the bubbles, grids and measures of that view come on. Unlock gives back the camera that was saved, exactly. Pure function `turnPath(from, row, env, t)` beside the view rows; the Viewer only plays it.
 - **Witness W-M2D-TURN** (camera state read per frame from the running page, numbers only): T1 the angle between the camera's direction and the row's look falls frame by frame and ends under 0.1° (same for up) · T2 during FLATTEN the on-screen size at the centre plane (2 · distance · tan(fov / 2)) stays within 1 % · T3 the last frame is orthographic and equal to `lockView`'s camera for that row ·
   T4 unlock restores position, target, up and fov exactly · T5 every one of the model's computed rows is reached (X of N, N from `model_views`). A start already on the target says NO-OP, not PASS. Break `TURN_BREAK=fliplook` must fail T1 and T3.
+
+### ▶ SESSION 2026-12-23 (second), LATER THE SAME DAY — M2D-VIEW-ROW BUILT on the Structure model; the owner's two directions; READ THIS BLOCK'S "NEXT" (it replaces the NEXT list above)
+**The owner's words (verbatim, 2026-12-23, during the session):**
+- *"Do you think you need to pause until the rvt session fully decipher the shapes or you can work on the scaffolding first?"* Answered and acted on: no pause. A view is a plane, a scale, a cut range and a name; the bubbles and measures are our own grid code; the turn is camera numbers. The shapes only change how a flat view of a `.rvt`-opened model looks, and that improves as they land.
+- *"I think you can work with Jebel STR which is where I seen the 2D outline views in detail. Where rvt figuring out you can avoid. You may ask rvt session or checks it's prompt or file activities."* So the Structure model is this lane's working model, and its own view list feeds the chooser.
+  **This is the answer to the rvt lane's open owner call (b)** (bim-ootb `prompts/RVT_LANE.md` §RVT-RICH-DATA: *"build `rvt_x_view / _sheet / _schedule` when the 2D slice needs them?"*): the 2D slice needs the views now; `rvt_x_view` is built here in the shape that lane proposed. Sheets and schedules are not built.
+- The rvt session, asked (its reply, 2026-12-23): no view reading exists or is planned in the instrument or the wasm, so the reading side is this lane's (a tool over upstream's own `rvt-views` output, same commit as the product reader, `10a3c6ae`); the table shape stands; the level of a plan view is not known there either.
+  Its news: on the Structure model 3,432 short round bars are drawn as square boxes, so a section through them shows squares where Revit shows circles (the rvt lane's item, not this one's). The stale "Grid: not read by the reader" words come from a whole stale table (`viewer/lib/rvt-0.29.0/rvt_bridge_classes.json`); that lane regenerates it.
+
+**✅ M2D-VIEW-ROW BUILT (bim-ootb `feat/model-views`, PR #4301; not wired into any UI).** `common/model_views.js` + `viewer/tests/witness_model_views.js` (the module is loaded into the real Viewer page and judged against the page's own preset buttons and the DB file).
+| model | computed rows | each preset button's camera == its row | the file's own views | verdict |
+|---|---|---|---|---|
+| Duplex | 10 (5 + 5 plans) | 7 of 7 | not given | PASS 7 of 7 checks |
+| public `.rvt` model | 17 (5 + 12 plans) | 7 of 7 | not given | PASS 7 of 7 |
+| the Structure model | 12 (5 + 7 plans) | 7 of 7 | **651 rows** (192 sections, 191 drafting, 100 schedules, 79 plans, 48 sheets, 30 3D, 11 legends); 695 records kept in `rvt_x_view` (44 templates not listed) | PASS 11 of 11 |
+- Break `MV_BREAK=flipup` (a plan row's up reversed) fails V2 and V3, exit 1. Written, exported, reopened: the same rows. `elements_meta` and `element_transforms` are unchanged by the writes.
+- **Measured on the Structure model's list:** the file's `plane.look` equals right × up on 651 of 651 views, and the eye looks the other way (the record's own `viewer.frame.look`, 651 of 651). So a row's look = −`plane.look`.
+- **A plan's level is NOT readable from the listing:** the plane origin z is 0 on 59 of 79 plans, and the cut heights mix small values (3.28 ft on 21) with what look like absolute heights (18.21 ft on 15, 37.89 ft on 5). A file plan row is written with no `cut_z`.
+- **The frame between the file and the DB is NOT proven:** feet × 0.3048 with no shift puts 182 of 192 section origins within the model's extent + 20 m (114 inside it), which is support, not proof. So EVERY file row is `confidence=partial` (YELLOW) and the witness says so (R3).
+- **The plan preset is poor on the Structure model**, by its own log: "GF" is a storey at −0.75 m and "L1" is a storey named 'Unknown' at −0.35 m. The rows give that model 7 plans, one per storey.
+- One number in the witness is the page's, not ours: a straight-down camera is held 1e-6 rad off the vertical by the orbit control; V3's limit is 2e-6 rad for that reason.
+- **Not done from the spec, on purpose (next PRs):** `GridViews.lockView` does not take a row yet and `VIEW_DEFS` still stands (so the deletion budget is +213 / −0 today and is owed); `crop` and `camera` of a file row are kept only in `rvt_x_view.json`; the cards (`saved_sections`) are not folded in.
+- **There is no product path yet that brings a file's view list into the tab.** The witness passes the listing in. Upstream's `rvt-views` runs natively only; the instrument has no views call. How the list reaches the user (the instrument gains a call, or a wasm call is asked for upstream) belongs with owner question 3 below, not decided here.
+
+**NEXT (in this order; replaces the list above; the order of 1 and 6 is the owner's, agreed 2026-12-23).**
+1. **M2D-LOCK-ROW, in the Viewer first:** `GridViews.lockView` takes a row; `VIEW_DEFS`, and the door-count rule that picks GF / L1, are deleted; the Viewer's 2D panel lists the rows of `model_views`, grouped (Plans, Elevations, Sections, 3D) in place of its seven buttons; the cards fold in as `source=user` rows and their own load / save code goes.
+   Witness: W-MODEL-VIEWS V3 re-run with the panel driven BY rows (X of N rows of the model reach their camera, N from the table), plus `witness_plan_gf_preset.js` and `witness_elevation_edges.js` unchanged in result. State the lines + / −.
+2. **M2D-GRID-2** (above): the bubbles and chains from `ifc_grid_axis` when the file states a grid.
+3. **Prove the frame of the file's rows, then lift YELLOW:** a section drawn on a grid line must contain that grid axis in the DB's frame (285 axes now exist in the DB to test against). Count: sections whose plane holds an axis within 5 cm and 0.1°. And the lead for a plan's level (a guess to test, from the rvt session): cut height = a storey's elevation + about 1.2 m, against Revit's own IFC of the same model.
+4. **M2D-TURN** (spec above), in the Viewer, picked by a row of the panel and by a face of the whole model; by a grid bubble after item 2; to a file's section once item 3 holds.
+5. **Ask the owner, ONE question, before item 4's click is built:** how a face of the whole model is clicked (not decided; never decide it alone). The panel row needs no answer and can be built first.
+6. **The Modeller, second:** read first whether `model_views` and `ifc_grid_axis` reach the Modeller's own copy of the model on every open route ((d) below); then the "Views" group in its outliner; then the camera, bubbles and chains move to `common/` so the Modeller turns and flattens with the SAME code.
+7. The rest of "Not decided" (3 to 6 above), one at a time, as each is reached.
+
+**OWNER QUESTION 1 ANSWERED (2026-12-23).** Asked for advice (*"What do you advice?"*), the advice given was: a "side" is always a ROW of the view list, and there is more than one way to pick a row, brought in this order:
+(1) a face of the whole model (front, back, left, right, top), and the same rows in the chooser; (2) a grid line, by clicking its bubble: the model turns to the section along that line (needs M2D-GRID-2 first); (3) a wall face: not now (a click on a wall already selects the element, and a wall face is only a section parallel to it).
+His answer, verbatim: *"Agree and also can be chosen on the outlined detail line for 2D"*.
+- **Decided by that:** the row is the one mechanism behind the chooser, the click and the 3D marks; picking by model face and by chooser row first, by grid bubble second, no wall face now.
+- **His addition, settled by him the same day:** asked which he meant, verbatim: *"*Outliner .. panel similar to Revit. Figure out also how Viewer also likewise but I forgot if we delegate 2D to only Mideller"*. So "the outlined detail line" = a view's own line in the OUTLINER PANEL, as Revit's left panel has it (B1). The mark drawn on a 2D view was not what he meant; nothing is built on it.
+
+**OWNER QUESTION 2 (Viewer, Modeller or both) — ANSWERED BY THE SAME WORDS: BOTH. And the record he asked about, extracted:**
+- **2D was NOT delegated to the Modeller only.** The recorded rule is a split by direction, bim-ootb `prompts/DXF2BIM_FOUNDATION_LANE.md` "F7 PLACEMENT AND FLOW (owner 2026-10-20)": *"Modeller = constructs, so it IMPORTS 2D. Viewer = handover, so it EXPORTS 2D."* The writer and the importer are shared modules with no UI.
+  Since then the Modeller also got Export ▸ 2D set (this file, 2026-12-14, "by sheets, aren't those our 2Ds?"). LOOKING at a model in 2D on the canvas is neither import nor export and was never assigned: today all of it is in the Viewer (its 2D panel, key `2`: seven preset buttons and the saved cards, `#grid-overlay-panel`).
+  The Modeller's own `2D Drawings` button (`#b-2d`) is the drawings-IN panel (the imported sheets), not views; its only view tool is the section cut (`modeller/section_plane.js`: plan / X / Y, the Viewer's clip mechanism).
+- **AGREED by the owner 2026-12-23** (asked "one list in both apps, the Viewer's 2D panel first and the Modeller's outliner group second?", verbatim: *"Agree fully"*). **How the Viewer does likewise:** ONE list, TWO panels. `common/model_views.js` is already outside both apps, so both read the same rows.
+  (a) **Viewer:** its existing 2D panel becomes the list: the seven buttons give way to the rows, grouped as Revit's browser groups them (Plans, Elevations, Sections, 3D, then Sheets and Schedules when they have something to show). The flat views, bubbles, measures and elevations already live there, so the turn-and-flatten is whole in the Viewer first.
+  (b) **Modeller:** a "Views" group in its outliner (`modeller/bonsai_outliner.js`: categories are REGISTERED through `Bonsai.outliner.addCategory`, so the group slots in with no rewrite). A click on a plan row can use the section cut it has today.
+  (c) **What the Modeller lacks and must not get as a copy:** the orthographic camera, the bubbles and the dimension chains are Viewer files. For the Modeller to turn and flatten, that code moves to `common/` and both apps load it (one implementation per responsibility); a second copy in `modeller/` is the defect to avoid.
+  (d) **To check before (b):** the Modeller keeps its own copy of an opened model; whether `model_views` (and `ifc_grid_axis`) reach that copy on every open route is not yet read from the code.
 
 **⛔ Standing limits:** the Modeller is not an authoring tool (§STRATEGY-ASSEMBLE-HANDOFF); professional sheet output is the 2D lane's business, not this block's; one bounded task per session; a `.rvt` over 500 MB is read only in a capped scope
 (`systemd-run --user --scope -p MemoryMax=14G -p MemorySwapMax=0`, bim-ootb `prompts/RVT_LANE.md`); the team's view names and sheet names never enter the repo.
