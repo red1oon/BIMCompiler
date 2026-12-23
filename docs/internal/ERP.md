@@ -12,39 +12,53 @@
 
 ## Overview
 
-iDempiere's Application Dictionary (AD) is a metadata-driven UI framework:
-windows, tabs, fields, menus, validation rules, and display logic are stored
-as database rows rather than code. Editing a row in `AD_Field` changes the
-rendered UI with no recompilation.
+iDempiere's Application Dictionary (AD) describes the application as data.
+Windows, tabs, fields, menus, validation rules and display logic are database
+rows, not code. Editing a row in `AD_Field` changes the screen with no
+recompilation.
 
-This document describes running the AD client-side. The AD metadata is
-exported from a live iDempiere PostgreSQL instance, loaded into SQLite via
+This document describes running the AD in a browser. The AD metadata is
+exported from a live iDempiere PostgreSQL instance, loaded into SQLite through
 [sql.js](https://sql.js.org) (SQLite compiled to WebAssembly), and rendered
-by a JavaScript AD interpreter — with no JVM, PostgreSQL, OSGi, or server
-process. The construction-project bridge (`C_Project`, see
+by one generic JavaScript AD engine. No JVM, PostgreSQL, OSGi or server
+process is needed. The construction-project bridge (`C_Project`, see
 [SpatialERP_OOTB.md](SpatialERP_OOTB.md)) is one menu node within the full
-AD tree. Scope and limits are stated in [§10](#10-scope-and-status) and the
-prior-art comparison in [DistributedERP.md §10](DistributedERP.md#10-comparison-with-related-systems).
+AD tree.
+
+**State today (2026-12-23).** The SQLite ERP is a twin of legacy iDempiere: it
+must equal legacy in operations, results, books and look and feel, and a
+difference found against legacy is fixed on the SQLite side. The engine users
+run lives in the sibling repo bim-ootb, under `erp/`: the kernel
+(`ws_kernel.js`), the model layer ported from iDempiere's PO and document
+engine (`model_layer.js`), posting (`model_post.js`) and costing
+(`model_cost.js`). The window UI is `erp/idempiere.html`. The sections below
+were written from May 2026 onward, as the design was derived. Where a dated
+section has been overtaken, a short note starting **Now** says what holds
+today. Scope, limits and the measured parity with legacy are in
+[§10](#10-scope-and-status); the prior-art comparison is in
+[DistributedERP.md §10](DistributedERP.md#10-comparison-with-related-systems).
 
 ---
 
 ## Companion documents (the ERP map)
 
-The secured/distributed thinking and its proofs live in dedicated sub-docs — read in this order:
+The secured and distributed design, and its proofs, live in their own documents. Read them in this order:
 
 | Doc | What it holds |
 |---|---|
 | **[DistributedERP.md](DistributedERP.md)** | The contention map — the **two truths** + *server→serverless* mapping (§0), normal multi-POS day (§3), the guard set (§4), the one real-time op-class (§5), the **dumb facilitator** (§6), determinism (§7), accounting-as-reconciler (§8), the **edge-scenario adversarial suite** (§9), **how we differ on this turf** (§10), and **[sharding the engine by gravity](DistributedERP.md#13-sharding-the-engine-by-gravity-what-arrives-and-when-2026-06-01-spec)** (§13 — op-log mass as the LOD metric; what arrives, and when). |
 | **[LocalFirstPriorArt.md](LocalFirstPriorArt.md)** | How Replicache / ElectricSQL / PowerSync / LiveStore / CRDTs do it — their documented weaknesses, our deterministic-verbs-both-sides lever, the honest shared pain. |
 | **[EnablingTechTimeline.md](EnablingTechTimeline.md)** | The cited technology timeline — what made this possible when; the two compasses. |
-| **[SpatialERP_OOTB.md](SpatialERP_OOTB.md)** | Spatial ERP — the browser-only ERP replacing iDempiereOOTB; §11.5 inventory/movement model. |
+| **[SpatialERP_OOTB.md](SpatialERP_OOTB.md)** | Spatial ERP — the browser-only ERP replacing iDempiereOOTB; §11.5 market timing. |
 | **[BOM_ENGINE_SPEC.md](BOM_ENGINE_SPEC.md)** · **[DATA_MODEL.md](DATA_MODEL.md)** | The BOM recipe engine (the verb that compiles a building *and* backflushes a POS sale) + the 5-table bridge. |
 | **[IDEMPIERE_2.md](IDEMPIERE_2.md)** · **[PLUGIN_ARCHITECTURE.md](PLUGIN_ARCHITECTURE.md)** · **[ENGINE_CONTRACT.md](ENGINE_CONTRACT.md)** | iDempiere 2.0 — the engine-as-data **model**, the **metadata-first plugin/manifest** (charge-model DR/CR→Acct + masters; no new skill to author), and the **engine↔UI seam** (`read`/`dispatch`/`manifest`/`verbs`/`verify` + role context — where owner/role-of-client is enforced). |
 
-**Proofs (spec-first, witness-led; each witness asserts `replay-hash == live-hash` against a browser sql.js binding):**
+**The twin's current state is kept outside this blueprint.** Read `prompts/SQLiteIDEMPIERE.md` for the parallel run against legacy (its CARDINAL RULE, then the block `▶ NEXT SESSION STARTS HERE`), `docs/LegacyOracleAdapterSpec.md` for the method, `prompts/ERP_MODEL_LAYER.md` for the model layer, `prompts/ERP_IDEMPIERE_UX_PARITY.md` for window behaviour, and `docs/ERPUserGuide.md` for the user guide.
+
+**Proofs.** A *witness* is a script that asserts a tagged log line (a `§` line) and fails when the value is wrong. Each witness below was specified before its code and asserts `replay-hash == live-hash` against a browser sql.js binding:
 - **Witnesses.** Six in-process witnesses pass: W-CHAIN, Merge/G-IDENTITY, W-OWNER/CAS, W-SIGN, W-PERSIST/email-recovery, lease-expiry/value-tiering. Each corresponds to one of the scripts listed below; the secured/durable phase frame is in [§0.20](#020-next-phase--the-secureddurable-axis-ui-poc-frozen-2026-05-31-spec--no-code-yet).
 - **[scripts/erp_kernel.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/erp_kernel.js)** — the deterministic kernel; exercised by [poc_kernel.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_kernel.js) and [poc_longtail.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_longtail.js).
-- The §9 witnesses, each doubling as the spec for its production change: [poc_chain.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_chain.js), [poc_distributed.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_distributed.js), [poc_sign.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_sign.js), [poc_persist.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_persist.js), [poc_policy.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_policy.js), [poc_identity.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_identity.js). W-CHAIN is implemented in `bim-ootb/viewer/kernel_ops.js` (`sealChain`/`verifyChain`/`setSigner`, v5).
+- The §9 witnesses, each doubling as the spec for its production change: [poc_chain.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_chain.js), [poc_distributed.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_distributed.js), [poc_sign.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_sign.js), [poc_persist.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_persist.js), [poc_policy.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_policy.js), [poc_identity.js](https://github.com/red1oon/BIMCompiler/blob/full/scripts/poc_identity.js). W-CHAIN is implemented in bim-ootb `erp/kernel_ops.js` (`sealChain`/`verifyChain`/`setSigner`, v5). W-SIGN and W-PERSIST have shipped modules beside it (`erp/erp_signer.js`, `erp/erp_persist.js`).
 
 See [§0.20](#020-next-phase--the-secureddurable-axis-ui-poc-frozen-2026-05-31-spec--no-code-yet) for the phase frame (witnesses W-CHAIN/W-SIGN/W-PERSIST/W-OWNER) and [§0.21](#021-g-identity-wired-into-the-kernel--identity-is-an-input-never-computed-2026-06-01-spec--identity) for the landed G-IDENTITY change.
 
@@ -60,25 +74,23 @@ Read top-to-bottom for the argument, or jump by the band you need:
 | **Orientation** | Overview · Companion documents · [Underlying structure](#underlying-structure-for-readers-familiar-with-idempiere) · [Views](#views-seeing-the-underlying-model) | What this is and why it's more than a port | the one-sentence thesis and the proven-vs-parked line |
 | **The model** | [§0](#0-storage-model-decision-2026-05-29-chosen-path-c-the-bridge) and its subsections §0.1–§0.21 | The storage decision (the 5-table bridge), the rules engine, the op-log, the two spines, the diff-verified verticals, the long-tail seam, identity | the heart of the design — how a thousand tables become five and an engine becomes data |
 | **The build** | §1–§9 | Concrete pipeline: AD→SQLite mapping, PostgreSQL export, the parser, the card-first renderer, HTML-native UI, the construction bridge, analytics, the channel, the landing page, the phases | to reproduce or extend the toolchain |
-| **Scope & architecture** | §10–§17 | Honest scope/status, the three-layer split, the 5-table foundation, the compiled manifest, kernel gravity, the known monsters, schema coverage, the architecture summary | the boundaries and the risk register |
+| **Scope & architecture** | §10–§17 | Scope and status, the three-layer split, the 5-table foundation, the compiled manifest, kernel gravity, the known monsters, schema coverage, the architecture summary | the boundaries and the risk register |
 | **The unified model** | §18 | BOM + WfMC on one log; document-as-event; the oracle that validates handlers | the theoretical spine that ties it together |
 | **Performance** | §19 | Transaction cost vs iDempiere — analytical, apples-to-apples; the side-by-side win/trade/extra table | where it wins, where it trades, and the extra it pays |
-| **Status** | [§20 Addendum](#20-addendum-prototype-status-and-the-role-of-the-ui-views-2026-06-01) | Prototype status; the three UI views as fast POCs; the roadmap | a plain statement of how finished this is |
+| **Status** | [§20 Addendum](#20-addendum-prototype-status-and-the-role-of-the-ui-views-2026-06-01) | Prototype status on 2026-06-01; the three UI views as fast POCs; the roadmap of that date | how finished the prototype was then (today's state is in the Overview and §10) |
 
-> **§0 has 21 subsections** because it is where the design was actually derived,
-> dated and witnessed in sequence. It reads as a worklog: each `§0.N` records one
-> decision and the witness that closed it. Skim the headers first; descend only into
-> the ones you need.
+> **§0 has 21 subsections** because it is where the design was derived, dated and
+> witnessed in sequence. It reads as a worklog: each `§0.N` records one decision and
+> the witness that closed it. Skim the headers first and open only the ones you need.
 
 ---
 
 ## Underlying structure (for readers familiar with iDempiere)
 
-> For readers from an iDempiere background, the premise is already familiar. The AD
-> demonstrates it: a window, tab, field, validation rule, and menu are not code — they
-> are rows. "The application is data" is iDempiere's design, not a claim of this
-> project. What follows is an account of what this project does differently, the
-> reasoning, and what is proven versus parked.
+> Readers who know iDempiere already know the premise. In the AD a window, tab, field,
+> validation rule and menu are rows, not code. "The application is data" is iDempiere's
+> design, not a claim of this project. What follows says what this project does
+> differently, why, and what is proven versus parked.
 
 ### The one-sentence thesis
 iDempiere made the **UI** data and left the **engine** as code (the `M*` model
@@ -89,26 +101,36 @@ work concentrates* — extracted into a structure small enough to render, run, r
 and explain **itself** in a browser, with **zero hand-authored glue** (the
 extract-only rule, §0.1). Glassbowl is that structure made visible.
 
+**Now (2026-12-23):** the prototype of May–June 2026 (§0) carried this thesis furthest.
+The engine users run today ports iDempiere's model classes as code (bim-ootb
+`erp/model_*.js`, each block citing its Java source), so that a completed document
+writes what iDempiere writes (`prompts/ERP_MODEL_LAYER.md`). The UI stays
+dictionary-driven.
+
 ### What actually collapses (and why an AD veteran should care)
 
 | In iDempiere you know… | …here it becomes | The merit |
 |---|---|---|
 | **~a thousand tables**, each an `M*` class | a **5-table runtime** (`containers`, `items`, `documents`, `document_lines`, `journal`) + a `doc_type` discriminator (§0) | one storage shape the whole catalogue maps onto — **98.4 % of business edges mappable, hub `C_Order` still #1** (witness §5TBL). The schema stops growing with the feature list. |
-| **`completeIt()` across dozens of models** | a handful of **pure verbs** `(doc,ctx)→ops[]` — `completeOrder`, `createShipment`, `createInvoice`, `allocate`, `match` | the O2C / P2P verticals reproduce the **GardenWorld oracle exactly** (§VERTICAL, §ORACLE-SUITE); GL is structurally mapped but not yet data-verified (§0.17) — and the long-tail document ships **matcher-free**, the matcher *composing in* only at the buyer-reconciliation gate (§0.19). Less engine, not more. |
-| **Modules you install & activate** | **hot vs. cold cells** of a `(doc_type × doc_status)` grid; 155 stay dormant | "the whole platform is already here, dormant — it turns on the moment you use it." Nothing to install; **op-log gravity self-ranks** where the work really is (`C_Invoice` #1 = the settlement spine, §0.13/§14). |
+| **`completeIt()` across dozens of models** | a handful of **pure verbs** `(doc,ctx)→ops[]` — `completeOrder`, `createShipment`, `createInvoice`, `allocate`, `match` | the O2C / P2P verticals reproduce the **GardenWorld oracle exactly** (§VERTICAL, §ORACLE-SUITE; an *oracle* is the reference whose results count as correct). GL had no data in that suite (§0.17); posting is now ported and judged against legacy's books (§10). The long-tail document ships **matcher-free**, the matcher *composing in* only at the buyer-reconciliation gate (§0.19). Less engine, not more. |
+| **Modules you install & activate** | **hot vs. cold cells** of a `(doc_type × doc_status)` grid; 155 stay dormant | "the whole platform is already here, dormant — it turns on the moment you use it." Nothing to install; **op-log gravity** (the weight of recent activity, counted from the op-log) **self-ranks** where the work really is (`C_Invoice` #1 = the settlement spine, §0.13/§14). |
 | **thousands of foreign keys** | **4 structural roles** — containment / derivation / settlement / reference (the "two spines") | the map reads at a glance: green **derivation** = the easy everyday O2C flow; red **settlement** = matching & reconciliation, where money — and mistakes — concentrate. Classification is **derived, 0 hand-authored** (witness §GLASSBOWL). |
-| **AD_ChangeLog + an audit trail bolted on** | **`kernel_ops`** — every state change a rich op (payload + actor + **before/after** + lineage), replayable | the audit log **is** the source of truth: replay rebuilds the projection from the op-log alone (hash-match). History, undo-preview, and the future write-loop all read the *same* log. |
+| **AD_ChangeLog + an audit trail bolted on** | **`kernel_ops`** — every state change a rich op (payload + actor + **before/after** + lineage), replayable | the audit log **is** the source of truth: replay rebuilds the projection from the op-log alone (hash-match). History, undo-preview and the write path all read the *same* log. |
 | **Two logins** — System Admin (the dictionary) vs. a client like GardenWorld (the rows) | **one canvas** — the §0.18b duality fused | click the `C_Invoice` *type-cell* (admin view) and its real invoices (`#200001 = $100.70`) surface right there (operator view). The **trace** is where the two layers meet: a type-level FK spine lit by one instance's journey. No tab-switching, no second login. |
 
 ### Why this is more than a port
-A port would re-skin those ~thousand tables in a browser. This **re-bases** them. The merit
-is not "iDempiere without a JVM" (though it is also that — SQLite WASM, sql.js, no
-PostgreSQL/OSGi/server); it is that the engine is now **inspectable as data**, so it
-can do the things a code-engine structurally resists: surface *everything about one
-entity in one place*; ship *dormant and self-activating*; **draw its own map** of
-where value and risk pool; and — the parked endgame — let you **edit a rule and watch
-the affected records flip on that map** (the diff-oracle in the browser, §2d-3).[^grail] That
-last step turns the map of the engine into the *console you run the engine from*.
+A port would re-skin those roughly thousand tables in a browser. This project **re-bases**
+them. "iDempiere without a JVM" is true (SQLite WASM, sql.js, no PostgreSQL, OSGi or
+server), but it is not the main merit. The main merit is that the engine can be
+**inspected as data**, so it can do what an engine written as code resists:
+
+- show *everything about one entity in one place*;
+- ship *dormant and self-activating*;
+- **draw its own map** of where value and risk pool;
+- and, as the parked endgame, let you **edit a rule and watch the affected records flip
+  on that map** (the diff-oracle in the browser, §2d-3).[^grail]
+
+That last step turns the map of the engine into the *console you run the engine from*.
 
 [^grail]: **The elusive Holy Grail this project is after.** See [HolyGrail.md](HolyGrail.md) — the author's account (as ADempiere's founding leader) of why editable-rules-live was structurally out of reach inside a code-engine ERP, and why this paradigm reaches it.
 
@@ -118,18 +140,30 @@ as **extract or compile only**: every node, edge, rule, row, op, and rendering
 parameter is read from `ad_full.db` / `erp_rules.db` / `kernel_ops`, not invented. A
 value with no source is recorded as a finding rather than guessed (for example, with
 GL `fact_acct=0` the Accounting view reports "not posted in this dataset" instead of
-synthesising a posting). Consequently the running views render from the source data
-directly rather than from a separate mock dataset.
+synthesising a posting). So the running views render from the source data itself,
+not from a separate mock dataset.
 
 ### Proven vs. parked (no overclaim)
-- **Proven, witnessed:** AD→manifest compile; the 5-table bridge (§5TBL); the
-  diff-verified O2C/P2P/GL verticals + matcher-free long-tail (§0.17–§0.19); the
-  runtime kernel + replay (§0.16); Glassbowl rendering the engine from data alone,
-  with the lifecycle trace, dossier, real rows, and op-log History (§GLASSBOWL).
-- **Parked behind T3 (write-loop, `push=live`, explicit go):** editing rules/records
-  in place, the live rule-impact preview, the on-screen keyboard / view-back input.
-  Today's surface is **read-only**; the greyed CRUD and the History undo-preview are
-  the honest *seam* to that next step, not the step itself.
+- **Proven by the prototype (May–June 2026), witnessed:** AD→manifest compile; the
+  5-table bridge (§5TBL); the diff-verified O2C/P2P verticals and the matcher-free
+  long tail (§0.17–§0.19; the GL cell had no data in that suite); the prototype kernel
+  and replay (§0.16); Glassbowl rendering the engine from data alone, with the
+  lifecycle trace, dossier, real rows, and op-log History (§GLASSBOWL).
+- **Proven on the engine users run (2026-12-23), against legacy iDempiere:** parity is
+  measured by the legacy gate M3, which runs the same scenarios on the SQLite twin and
+  on a local pilot iDempiere (through its stock WebServices) and compares the rows.
+  The gate passes: `§M3_VERDICT HARNESS-PASS fails=0 inconclusive=0 findings=0 … fork_arms=none`,
+  65 scenario rows match. Documents that complete equal on both sides: 13 of 31 document
+  tables. Accountable tables whose books are judged equal to legacy: 12 of 24 (12 of
+  the 15 that are core). Windows identical in the shipped dictionary: 350 of 370.
+  This is **not** full parity; the open list is in `prompts/SQLiteIDEMPIERE.md`,
+  block `▶ NEXT SESSION STARTS HERE`.
+- **No longer parked: the write loop (T3).** Records are created, saved and completed
+  through the model layer (bim-ootb `erp/model_layer.js`); each save or document
+  action is sealed in the op-log as one group.
+- **Listed as parked when this was written, not re-checked since:** editing rules in
+  place, the live rule-impact preview, and the on-screen keyboard / view-back input
+  of the Glassbowl views.
 
 *Read on for the storage decision (§0), the cell model, the kernel, and the
 diff-oracle that holds it all to the GardenWorld truth.*
@@ -139,17 +173,19 @@ diff-oracle that holds it all to the GardenWorld truth.*
 ## Views — seeing the underlying model
 
 The model below (the 5-table cells, the FK spines, the kernel op-log, the rule
-tables) is not just storage — it is **the thing the views render**. Each view is a
+tables) is more than storage: it is **what the views render**. Each view is a
 different *projection of the same extracted structure*; none carries its own data.
-Two are built today, both **read-only, extract-only, 0 hand-authored**, both in
-`bim-compiler` and served from the BIMCompiler Pages site (they touch nothing in
-`bim-ootb`/live). They are how an iDempiere mind *looks at* the §0.18b duality.
+Two were built in `bim-compiler`, both **read-only, extract-only, 0 hand-authored**,
+and are served from the BIMCompiler Pages site. bim-ootb now ships its own copies
+(`erp/glassbowl.html`, `erp/glassbowl_gravity.html`), and its `glassbowl.html` loads
+the edit overlay `crud_overlay.js`. The views are how someone who knows iDempiere
+*looks at* the §0.18b duality: the dictionary layer and the record layer, seen together.
 
 ### View 1 — Glassbowl (`docs/glassbowl.html`) — the engine, mapped
 **What it is:** the engine rendered *from itself* — bubbles are the **cells**
 (§12 5-table foundation, §0.7 self-graphing), the lines between them are the **FK
 spines** (§0.13 the two spines — derivation green, settlement amber, reference
-behind). Spec: `docs/GLASSBOWL_DOSSIER.md`; prior art `docs/GLASSBOWL.md`.
+behind). Spec: `docs/internal/GLASSBOWL_DOSSIER.md`; prior art `docs/internal/GLASSBOWL.md`.
 
 **How it uses the model — every surface traces to a model section:**
 - **The map** = the FK graph of `ad_full` collapsed onto the cell layer (§0.7). A
@@ -172,7 +208,7 @@ behind). Spec: `docs/GLASSBOWL_DOSSIER.md`; prior art `docs/GLASSBOWL.md`.
 **What it is:** a focused companion view that distils ONE claim — *legacy ERP makes
 you build a report; this engine presents itself.* Three knobs, every number a **live
 `GROUP BY` over the 8 real GardenWorld orders** (extracted from `glassbowl_data.db`,
-0 invented). Built as a separate file precisely so the loved Glassbowl stays untouched.
+0 invented). It is a separate file so that Glassbowl itself stays untouched.
 
 **How it uses the model — the three knobs ARE three model facets:**
 - **Pivot (lens)** = the analytical substrate (§0.6 op-log as analytical store, §0.7
@@ -200,15 +236,20 @@ A BI/OLAP tool (PowerBI and similar) performs the same operations — slice, piv
 drill — but over a decoupled copy that must be modelled first, and the drill path
 terminates at detail rows. The Glassbowl views operate directly on the live engine
 tables: the drill terminates at the operational document together with its rules,
-workflow, and lineage (editing is parked, T3), and every displayed value is read
+workflow, and lineage (editing was parked as T3 when this was written; see below), and every displayed value is read
 from the system's own structure rather than a separate analytical model. The
 distinction is the data source (live engine vs. modelled copy), not the set of
 operations.
 
-**Parked (T3):** both views are read-only. Editing rules/records in place, the live
-rule-impact preview (§0.4, §2d-3 in the Glassbowl spec), and writing through the depth
-dial open with the write-loop (`push=live`, explicit go) — the greyed CRUD and the
-History undo-preview are the honest seam, not the step.
+**Parked (T3) when written:** both views are read-only. Editing rules/records in place,
+the live rule-impact preview (§0.4, §2d-3 in the Glassbowl spec), and writing through
+the depth dial open with the write-loop (`push=live`, explicit go). The greyed CRUD and
+the History undo-preview are the seam to that step, not the step.
+
+**Now (2026-12-23):** the write loop has landed in the window UI (bim-ootb
+`erp/idempiere.html`, writing through `erp/model_layer.js`). The bim-ootb copy of
+Glassbowl loads the same edit overlay, `erp/crud_overlay.js`; that file's header still
+describes the Glassbowl form as a dry run that logs the op it would apply.
 
 ---
 
@@ -220,14 +261,25 @@ runtime never touches `C_Order` etc. directly. `ad_data.js` is the **explicit sw
 layer**, mapping every AD window to its 5-table slot via an `ad_table_map`
 (e.g. `C_Order → {storage:'documents', docType:'PURCHASE_ORDER', fk_map:{…}}`).
 
+**Now (2026-12-23):** the shipped twin does not run on the 5-table bridge. In bim-ootb
+`erp/ad_data.js` the bridge is off by default, and reads and writes go to the
+legacy-named tables (`C_Order`, `Fact_Acct`, …). The bridge and its map
+(`erp/ad_table_map.js`) remain as the prototype's result. The write path of the
+shipped engine is in `prompts/ERP_MODEL_LAYER.md` §DESIGN.
+
 **Why:** `Doc = Event` (§18.8) wants a `documents` table whose rows ARE the
 event-bearing entities; the AD-faithful compiler (proven by §BOM_TEST) becomes
 the front-end that feeds it. The bridge keeps the pivot auditable and reversible.
 
-**Costs (recorded, not hidden):** storage schema rebuilt; `ad_data` CRUD rewritten
+**Costs:** storage schema rebuilt; `ad_data` CRUD rewritten
 (<200 lines); the already-shipped real-table `erp.html` needs a one-time data
 migration (not a UI rewrite); P0's manifest compiler **survives**, P0's wire-in is
 partially redone.
+
+*Phase labels used from here on* (from `prompts/archive/ERP_KERNEL_BUILD.md`): **P0** the
+AD→manifest compile, **PB** the bridge and 5-table storage, **PV** its validation gate,
+**P2** the state machine per DocType (WfMC), **P3** kernel enforcement, **P3b** the
+handler registry, **P4** kernel gravity, **P5** user-to-user sync, **P6** the rule console.
 
 **Validation GATE (discipline — do before any 5-table build):**
 `scripts/test_5table_bom.js` must show the `ad_table_map` is **expressive enough**
@@ -338,6 +390,12 @@ nothing more. So:
   `(C_Payment,CO)`+allocation, journal-on-complete, `M_InOut,CO`→`StorageOnHand`.
   This is exactly the hub-first ordering, now bounded.
 
+**Now:** the owner's scope rule of 2026-10-04 keeps the same core, the trade cycle plus
+accounting (orders, purchasing, inventory, invoices, payments, posting, costing), and
+says how the rest arrives: manufacturing, HR and fixed assets come as plugins through
+Ninja and the plugin host (bim-ootb `erp/plugin_registry.js`), with no host code. See
+`CLAUDE.md`, AD-LAYER LAW, item 6.
+
 **Adopted for free from the BIM viewer (shared, not rebuilt):** the **main pill** of
 icons, and the **Settings JSON editor** (another session builds it — JSONs edited in
 the standard accordion-table format). ERP's config (`manifest`, `clash`-style rules,
@@ -348,10 +406,10 @@ editor **share the same table/accordion methods**.
 ### §0.4 Editable business rules — the SystemAdmin role (the differentiator)
 
 **The pain in normal ERP:** business logic is hardcoded in compiled server code
-(iDempiere's ~15k lines). Changing a rule needs a developer + redeploy; the change is
-unaudited, irreversible, and can't be tried safely. We push as much as possible from
-*code* into *editable metadata* a **SystemAdmin role** edits via the shared Settings
-JSON accordion editor (§0.3). The split (this is §18.6/§18.7 made concrete):
+(iDempiere's ~15k lines). Changing a rule needs a developer and a redeploy, and the
+change is unaudited, irreversible and cannot be tried safely. Here as much as possible
+moves from *code* into *editable metadata*, which a **SystemAdmin role** edits in the
+shared Settings JSON accordion editor (§0.3). The split (this is §18.6/§18.7 made concrete):
 
 | Layer | Where it lives | Editable by SystemAdmin? |
 |---|---|---|
@@ -361,13 +419,13 @@ JSON accordion editor (§0.3). The split (this is §18.6/§18.7 made concrete):
 | **Conditional flags** — `autoCreateShipment`, `creditCheck`, match `tolerance`, downstream-protection | a **policy JSON** (`scope:"global"` marked, §18.5) | Yes (JSON) |
 | **Effect *shape*** — "Complete order ⇒ emit shipment + lines" | a P3b **handler** (`(doc,ctx)→ops[]`) | No — code, parameterized by the policy above |
 
-**The honest boundary:** parameters, mappings, conditions, and which-action-when become
-metadata; the *shape* of a novel procedural effect stays a handler. Trying to
-metadata-ize arbitrary procedural logic rebuilds the complexity as a DSL (the classic
-"configurable rules engine that's harder than code" anti-pattern). So handlers stay
-small code; **everything around them is editable knobs.** Rule: a P3b handler must read
-its knobs from the policy JSON, never hardcode them — so editability is built-in, not
-retrofitted.
+**The boundary:** parameters, mappings, conditions and which-action-when become
+metadata. The *shape* of a new procedural effect stays a handler (a small function).
+Turning arbitrary procedural logic into metadata only rebuilds the complexity as a
+DSL, the classic "configurable rules engine that's harder than code" anti-pattern. So
+handlers stay small code, and **everything around them is an editable setting (a
+knob).** Rule: a P3b handler reads its knobs from the policy JSON and never hardcodes
+them, so editability is built in, not retrofitted.
 
 **Why ours is safe where normal ERP isn't:** because the op-log is the truth (event
 sourcing), a SystemAdmin rule change is *itself a `kernel_ops` op* — auditable,
@@ -413,10 +471,10 @@ incremental, not a prerequisite.
 
 ### §0.5 The rules engine — per-cell decision tables
 
-The concrete shape of §0.4's editable policy. NOT Rete/DSL/inference — a **decision
-table per `(DocType, status, action)` cell**. The cell decomposition already removed
-the hard part (ordering/conflict/salience): within a cell there is no rule graph, just
-rows. Each cell has:
+This is the concrete shape of §0.4's editable policy. It is not Rete, a DSL or an
+inference engine. It is a **decision table per `(DocType, status, action)` cell**.
+Splitting by cell already removed the hard part (ordering, conflict, salience): within
+a cell there is no rule graph, only rows. Each cell has:
 - a **fixed menu of named effects** — *code* handlers (`createShipment`, `postJournal`,
   `allocatePayment`, `creditHold`, `matchThreeWay`; ~6–10 for the whole §0.3 spine).
   Users pick from it, never write it.
@@ -438,11 +496,11 @@ stays a named handler the table calls.
 
 ### §0.6 The op-log as analytical + rule-feedback substrate (the keystone)
 
-`kernel_ops` is already audit + undo + sync substrate + gravity (§14). It is *also* the
-**analytical store** — no bolt-on warehouse/ETL (the normal-ERP analytics pain). Every
-action is a timestamped, typed, parameterized event with actor + input/output GUIDs
-(`commitOp` already carries `timestamp, op_type, parameters, input_guids, output_guid`).
-So in-browser over `kernel_ops`:
+`kernel_ops` already serves audit, undo, sync and gravity (§14). It is *also* the
+**analytical store**, so no warehouse or ETL has to be bolted on (the usual ERP
+analytics pain). Every action is a timestamped, typed, parameterized event with its
+actor and its input and output GUIDs (`commitOp` already carries `timestamp, op_type,
+parameters, input_guids, output_guid`). So, in the browser, over `kernel_ops`:
 - **Optics** — frequency per `(DocType, action)`, where users hesitate or **undo** (undo
   is an op), who does what.
 - **Flow / cycle-time** — order→ship latency, receipt lateness, approval lag = timestamp
@@ -500,7 +558,9 @@ cell→handler wiring.
 **FULL-WIDTH** (`prompts/IDMP_FULLWIDTH_SEED.md`, bim-ootb PR #265 — every exported
 table carries ALL columns, so `AD_Column.Callout` ships in the browser seed);
 `AD_ModelValidator` remains un-exported (the declarative validator engine
-`ad_modelval.js` is proven against `ad_full.db`). Compiled, the Callout/Validator strings
+`ad_modelval.js` is proven against `ad_full.db`). **Now:** the seed carries an
+`ad_modelvalidator` table (3 rows in bim-ootb `erp/ad_seed.db`), and
+`prompts/IDMP_FULLWIDTH_SEED.md` has moved to `prompts/archive/`. Compiled, the Callout/Validator strings
 are simultaneously **(a)** the cell→handler wiring, **(b)** the P3b backlog (*where
 logic exists* — cross-referenced with op-log gravity §0.6 for *where it matters*), and
 **(c)** the §18.10 oracle pointers (*which Java to port*). What survived the strip and
@@ -567,6 +627,8 @@ src/org/compiere/model/` (`MOrder`/`MInvoice`/`MInOut`/`MPayment`/`MMatchInv`,
 `MRule`). P3b extracts presets from here (§18.10). **Extraction TODO grows:** re-export
 `AD_Rule` + `AD_Val_Rule` + `Callout` (+ the `C_DocType` policy flags) from the source
 PostgreSQL — currently stripped from `ad_seed.db` (only dangling FK ids survived).
+**Now:** `AD_Val_Rule` (332 rows) and `AD_Column.Callout` (set on 277 columns) are in
+bim-ootb `erp/ad_seed.db`; an `AD_Rule` table is not in that base seed file.
 
 ### §0.10 Building it — raw migration first, then the Rule Compiler
 
@@ -623,7 +685,7 @@ the presets; the Settings editor edits them; every edit is a `kernel_ops` op (§
 
 ### §0.10a Master-data first-mile — the migrate ShowMe (master/metadata only)
 
-*Spec for `prompts/MIGRATE_SHOWME_OVERLAY.md` — the THINNEST adoption step: take an
+*Spec for `prompts/MIGRATE_SHOWME_OVERLAY.md` (now in `prompts/archive/`) — the THINNEST adoption step: take an
 iDempiere operator from "my data is locked in a Docker Postgres" to "my master data is
 in my browser." A LATER ShowMe handles plugin **logic**, transactions, posting, and the
 cent-perfect oracle-gate (§0.17). This section is master/metadata only.*
@@ -634,7 +696,7 @@ Postgres:5432. So there are two touches:
   operator with their own creds. It reads their PG and writes a master/metadata-only
   SQLite + a progress file.
 - **The overlay (browser, `bim-ootb/viewer/`):** reuses the existing ShowMe/help layer
-  (`docs/ReadMeShowMe.md`, `docs/HelpO2C.md`). It *guides* the user to the agent and
+  (`docs/ReadMeShowMe.md`, `docs/HelpO2C.md`; both now under `docs/internal/`). It *guides* the user to the agent and
   *reflects* the agent's progress file. "Watch it stream in" = the overlay mirrors the
   agent's per-table log, not a live socket.
 
@@ -709,8 +771,8 @@ This resolves the apparent tension with §0.3 (narrow scope). **Two distinct thi
   models, all rules, and the **set reports**, as streamable metadata in `erp_rules.db`
   — dormant but **callable**. The long tail isn't *excluded*, it's *not loaded yet*.
 
-**This vindicates PB.** Mapping the *entire* dictionary — every table and edge, incl. the `PP_/MP_/HR_/A_`
-long tail) was not scope-creep — it is the **housing**: PB *proved* the 5-table model
+**This vindicates PB.** Mapping the *entire* dictionary (every table and edge, including the `PP_/MP_/HR_/A_`
+long tail) was not scope creep. It is the **housing**: PB *proved* the 5-table model
 holds the full iDempiere corpus. Those long-tail rows sit dormant in the runtime /
 `erp_rules.db` and stream in when touched (§0.10 lazy-fetch + gravity cache). **How they stream
 — smart per-table, ranked by gravity:** each table is a shard; the manifest is sorted by op-log
@@ -728,11 +790,10 @@ iDempiere managed with its legacy Java/ZK surface.
 
 **The UX is progressive disclosure: "when an iDempiere user walks in."** A new user sees
 the clean narrow ERP. A seasoned iDempiere user reaches for manufacturing, a specific
-validator, or a standard report — and **it's there**, streamed and activated on demand,
-familiar. The bulk is *hidden* (not in the instant payload, not cluttering the UI) yet
-*callable* (lazy-stream + gravity-cache). **Narrow product, full platform** — the same
-graceful-degradation shape as everywhere: minimal/clean by default, full depth on
-demand.
+validator or a standard report, and **it is there**: streamed and activated on demand,
+and familiar. The bulk is *hidden* (not in the first payload, not cluttering the UI) yet
+*callable* (lazy stream plus gravity cache). **Narrow product, full platform**: minimal
+by default, full depth on demand.
 
 ### §0.12 Empirical validation — the Sales→Ship POC (2026-05-29, §POC PASS)
 
@@ -743,6 +804,8 @@ oracle. Witnesses: `build/erp/{migrate,verify,compile_rules,verify_rules,probe,p
 transactions, so the `M_InOut` / `C_Invoice` / `M_MatchPO` / `M_MatchInv` rows already in
 `ad_full.db` **are** the oracle's output. We replay our logic on the *inputs* and compare to
 those rows. (Live iDempiere is only needed to oracle *ambiguous* cases we don't have data for.)
+(**Now:** parity is measured against a live pilot iDempiere; see §10 and
+`docs/LegacyOracleAdapterSpec.md`.)
 
 What is now **proven**, not asserted:
 - **Derivation** (`completeOrder` fan-out) reproduces the oracle's shipment/invoice lines
@@ -845,7 +908,17 @@ still passed as JS opts in the harness — **not yet LOADED from `erp_rules` pol
 the returned ops to `kernel_ops` (handlers return ops; they're diff-compared, not yet
 committed/replayed through the log); (3) the engine lives in `bim-compiler/scripts` and must
 **move to `bim-ootb` as the shared module** both BIM and ERP import, when wired. See
-`prompts/ERP_RUNTIME_ENGINE.md`.
+`prompts/ERP_RUNTIME_ENGINE.md` (now in `prompts/archive/`).
+
+**Now (2026-12-23):** debts 1 and 2 were closed in §0.16 and the move (debt 3) came
+later. `scripts/erp_engine.js` is no longer the engine users run. That engine is the
+kernel and model layer in bim-ootb `erp/` (`ws_kernel.js`, `model_layer.js`,
+`model_post.js`, `model_cost.js`).
+`scripts/erp_engine.js` and `scripts/doc_poster.js` are the old fork: no arm of the
+legacy gate runs on them any more (`fork_arms=none`), the Fixed Assets bridge witness
+(`scripts/bridge/witness_fa_gap.js`) still does, and both files are due to be deleted
+(`prompts/SQLiteIDEMPIERE.md`, block `▶ NEXT SESSION STARTS HERE`, item 5). bim-ootb
+keeps a browser subset of the engine as `erp/erp_engine.js`.
 
 ### §0.16 The wire + the kernel — data-driven evaluator and op-log kernel (2026-05-29, §WIRE/§KERNEL PASS)
 
@@ -884,6 +957,10 @@ The prototype's `commitOp` shape is exactly what `bim-ootb/viewer/kernel_ops.js`
 `erp_kernel.js` still live in `bim-compiler/scripts/`. Moving them into `bim-ootb/viewer/` as the
 shared module erp.html imports (with `kernel_ops.js` NOT forking) is **T3 — push=live, no deploy
 without explicit go.**
+
+**Now:** the relocation has happened. `erp_kernel.js` and a browser subset of
+`erp_engine.js` are in bim-ootb `erp/`, and the op-log module is `erp/kernel_ops.js`
+(there is no `viewer/kernel_ops.js` on bim-ootb main).
 
 ### §0.17 P3b BREADTH — the contained-set thesis, diff-verified across O2C/P2P/GL (2026-05-29, §ORACLE-SUITE 5/6 + §GRAVITY PASS)
 
@@ -926,6 +1003,9 @@ logged `oracle=NO-DATA(docker-fallback)`, never silently skipped.
    works when the FK is absent (invoice-before-receipt). It needs an **input-scoping** refinement
    (MMR match restricted to order-linked receipts, else 2 false positives from no-PO receipts that
    coincidentally share partner+product+qty) — that is caller *structure*, not a matcher change.
+   **Now:** no divergence from legacy stands (TWIN CARDINAL RULE, 2026-10-09). The shipped
+   engine does not use this generic matcher for the match rows: bim-ootb
+   `erp/model_match.js` ports `MMatchPO` and `MMatchInv` from the Java.
 2. **Allocation is NOT the matcher class** (this REFINES §0.14, which had listed it there).
    Payment 100 (`PayAmt` 98.5) settles invoice 101 (`GrandTotal` 100.7) — a **partial, user-directed**
    settlement. The qty-equality constraint does not apply; it is reproduced by **following
@@ -943,6 +1023,10 @@ baselines (`§POC`/`§POCMATCH`/`§WIRE`/`§KERNEL`) all still PASS — no regre
 also round-trips through **replay** (live-hash == replay-hash, 39 match rows reproduced). GL posting
 (`Fact_Acct`) is the one genuinely unwritten effect; it is dataless in this snapshot (async posting
 not run) and routes to the Docker fallback — the honest edge of the static-oracle method.
+
+**Now:** GL posting is written. bim-ootb `erp/model_post.js` ports iDempiere's `Doc`
+classes and writes `Fact_Acct` in the same op group as the completion. The books are
+judged against a live pilot iDempiere, not the static snapshot (results in §10).
 
 ### §0.18 Stepping back — what P3b means for the PRODUCT (not just the verification)
 
@@ -985,6 +1069,7 @@ needing a new verb** (that is the gravity-backlog path, §18.6 — write it when
 (`GLJ:CO → Fact_Acct`) is asserted, not tested (the static oracle has no posted facts); and the
 settlement cells dispatch the *universe* in one synthetic event rather than per-document (the count
 is faithful only because partitioning is clean — a per-document dispatch would test isolation).
+(The per-document dispatch was done in §0.19; the GL leg is now built, see the note that closes §0.17.)
 
 **(d) Enabling-tech timing — what gave us the edge, and when (so "are we too early?" is answered).**
 The *market-timing* statement is canonical in `SpatialERP_OOTB.md §11.5` ("three technologies matured
@@ -1056,12 +1141,18 @@ the matcher **composes IN**: the *same* cheap status op is emitted, with the set
 pro-gate-cell=(C_Invoice,CO 3-way) composes=Y data-gated=Y`. **Open edge:** the capability flag lives in
 memory in the POC; persisting it as a `CAPABILITY` rule in `erp_rules.db` (alongside `ACCESS`/`DOCPOLICY`)
 is the one-line next step. No `bim-ootb`, no Docker — T3 relocation still parked.
+(**Now:** the relocation has happened; see the note under §0.16 (3).)
 
 ### §0.20 NEXT PHASE — the secured/durable axis (UI POC frozen) (2026-05-31, SPEC — first witnesses have since landed; see §0.21)
 
 **Pivot.** The UI POC is proven: §0.19 drives the full O2C/P2P/GL chain through the kernel,
 matcher-gated, `replay-hash == live-hash`. **No further UI work** — the next phase tackles the
 *weak axes* §0.18(d) named (security, tamper-evidence, durability, multi-user) instead.
+
+**Now:** the UI did not stay frozen. The ERP UI has since become one generic AD engine
+held to legacy look and feel (`CLAUDE.md`, AD-LAYER LAW and TWIN CARDINAL RULE;
+`prompts/ERP_IDEMPIERE_UX_PARITY.md`). The security and durability work below went
+ahead; see the note after the phase tasks.
 
 **State of the art — has anyone solved these? Yes, and they all solved it the *same way*** (researched
 2026-05-31; sources below; **per-system mechanism / weakness / our-workaround deep-dive in
@@ -1140,6 +1231,9 @@ transactional-ERP under a single local-first op-log with an instant-UI / async-s
 - **W-OWNER** *(multi-user, later)* — designated-owner-node reconcile at document-handoff seams (§18.7).
   *Witness:* two peers each allocate the same invoice → owner rejects the second, no money lost.
 
+**Now:** W-CHAIN, W-SIGN and W-PERSIST each have a shipped module in bim-ootb:
+`erp/kernel_ops.js`, `erp/erp_signer.js` and `erp/erp_persist.js`.
+
 UI is frozen at the proven POC; this phase touches only `kernel_ops` integrity + persistence + (later) the
 trust anchor. **The full distributed-contention design — physics-partitions-data (branch→van→box), the
 guard set, the 90/10 + one-way-circle, the single customer-entitlement op-class with its URL-issued →
@@ -1151,7 +1245,7 @@ in `docs/DistributedERP.md`** (stress-tested end-to-end: gapless DocNo, two-clie
 
 The Merge/G-IDENTITY POC (`scripts/poc_distributed.js`, §0.20 ledger #2) proved the property in a
 throwaway harness; this section ports it into the real prototype kernel `scripts/erp_kernel.js`. It is
-Phase-A item #2 of `prompts/ERP_DEPLOY_AND_TOUR.md`. **Witness:** `build/erp/poc_identity.log`
+Phase-A item #2 of `prompts/ERP_DEPLOY_AND_TOUR.md` (now in `prompts/archive/`). **Witness:** `build/erp/poc_identity.log`
 (`§IDENTITY PASS`), driving the *actual* `Kernel.apply`/`Kernel.replay` — not a model of them.
 
 **The defect being fixed (two conflated identities, both computed).**
@@ -1190,6 +1284,10 @@ Phase-A item #2 of `prompts/ERP_DEPLOY_AND_TOUR.md`. **Witness:** `build/erp/poc
 **Scope discipline.** All edits land in **`scripts/erp_kernel.js` only** — op generators (`erp_engine.js`
 verbs, inline handlers) emit *logical* ops with no guid, so `apply` is the single stamping chokepoint; no
 verb/handler/UI change, no `bim-ootb`, no deploy. T3 relocation (§0.16(3)) still parked.
+
+**Now:** T3 has landed. New, Save and the document actions run through bim-ootb
+`erp/model_layer.js` (`save`, `processIt`). The shared log (`erp/kernel_ops.js`) keeps
+`op_uuid` as a column beside an integer `id` primary key, which gives the local order.
 
 **Witnesses (W-IDENTITY-LIVE — must hold AND no regression):**
 - `§IDENTITY merge devices=2 ops=N` — two kernels apply disjoint op groups; union of their `kernel_ops`
@@ -1236,6 +1334,11 @@ All tables use `CREATE TABLE IF NOT EXISTS` — safe to add to any existing DB.
 Each AD table has ~30-60 columns. Many are unused by the UI renderer
 (CreatedBy, UpdatedBy, AD_Client_ID, AD_Org_ID for multi-tenant). We export
 a focused subset:
+
+**Now:** the column subset is retired. Since 2026-06-11 the seed is full-width: every
+exported table carries all of its columns (§16.1). The row counts above and the trimmed
+`CREATE TABLE` statements below record the first export of May 2026. Today's counts
+are in §10.
 
 **AD_Menu:**
 ```sql
@@ -1428,7 +1531,8 @@ For each table: `COPY (SELECT columns FROM table WHERE IsActive='Y') TO STDOUT C
 
 ## §3. AD Parser Design — `ad_parser.js`
 
-Pure data reader. No UI. No side effects except §-log.
+Pure data reader. No UI. No side effects except §-log. It now lives in bim-ootb as
+`erp/ad_parser.js`.
 
 ### API
 
@@ -1492,6 +1596,11 @@ ADParser.getTableName(db, tableId)
 ## §4. Card-First AD Renderer — `ad_ui.js`
 
 Mobile-first. Dark theme. Same visual language as BIM OOTB.
+
+**Now:** `ad_ui.js` (bim-ootb `erp/ad_ui.js`) renders only the home screen of
+`erp/erp.html`. Window screens moved to `erp/idempiere.html`, which rebuilds the
+iDempiere desktop from the dictionary, as the twin rule requires (same look and feel
+as legacy). The card layouts below are the first design, kept as a record.
 
 ### Menu — hamburger sidebar
 
@@ -1589,6 +1698,11 @@ function evaluateDisplayLogic(logic, record) {
 ## §4b. HTML-Native UI — Replacing ZK Patterns
 
 > **Principle:** iDempiere uses ZK Framework (server-side Java → HTML widget rendering, ~2006 architecture). Every click is a server round-trip. HTML Living Standard (2024+) provides native equivalents that are faster, offline-capable, and GPU-accelerated — no framework needed.
+
+**Now:** this section is the design direction of May 2026. Since the TWIN CARDINAL RULE
+(2026-10-09) the shipped window UI must look and behave as legacy does, and that rule
+outranks the replacements proposed here. The timings in the comparison table further
+down cite no witness in this document.
 
 ### Accordion Data Panels — `<details>` + CSS
 
@@ -1858,6 +1972,9 @@ Following the existing `bim_4d` pattern in `main.js` line 154.
 3. Footer "ERP — GOD MODE" becomes "ERP OOTB" linking to `sandbox/erp.html`
 4. Tab tracker shows ERP tabs alongside 3D tabs
 
+**Now:** neither `SYSNOVA/index.html` nor `sandbox/erp.html` exists on bim-ootb main.
+The ERP pages are `erp/erp.html` (the launcher) and `erp/idempiere.html` (the windows).
+
 ### Standalone mode
 
 `erp.html` with no `?db=` parameter → loads `ad_seed.sql` with full AD metadata
@@ -1869,6 +1986,11 @@ bootstraps containers from BIM elements_meta storeys.
 ---
 
 ## §9. Implementation Phases
+
+These are the three phases as planned in May 2026, kept as a record. The code
+deliverables of Phases 1 and 2 exist and now live in bim-ootb `erp/` (`ad_parser.js`,
+`ad_ui.js`, `ad_data.js`, `ad_charts.js`, `erp.html`), not under `deploy/dev/`. The
+items of Phase 3 were not re-checked for this revision.
 
 ### Phase 1 — This session (spec + export + parser)
 
@@ -1903,17 +2025,36 @@ bootstraps containers from BIM elements_meta storeys.
 
 ## §10. Scope and status
 
-The Application Dictionary in this build comprises 826 menu nodes, 458 windows,
-1167 tabs, and 21,432 fields, served from a ~12MB SQLite file loaded via
-WebAssembly, with no server process and offline operation. The AD metadata is
-not modified — it is extracted from a live iDempiere instance and reinterpreted
-client-side.
+**The dictionary.** The first export (May 2026) comprised 826 menu nodes, 458 windows,
+1167 tabs and 21,432 fields in a ~12MB SQLite file. The base seed that ships today
+(bim-ootb `erp/ad_seed.db`, before its boot patches) holds 590 menu rows, 375 windows,
+1,135 tabs and 20,988 fields in a 27 MB file. It loads through WebAssembly, needs no
+server process and works offline. The AD metadata is extracted from a live iDempiere
+instance and interpreted in the browser; later changes to it ship as SQL patches
+applied at load (`erp/patches/ad_seed.db.sql`).
 
-Status, stated without overclaim: the construction-project window (`C_Project`)
-is the worked example, three windows are wired end-to-end, and the remaining
-menu tree is present as metadata but not every cell is handler-backed (the
-housed-vs-active distinction, [§0.11](#011-housed-vs-active--the-full-extent-hidden-but-callable)).
-For proven-vs-parked, see [§0.17](#017-p3b-breadth--the-contained-set-thesis-diff-verified-across-o2cp2pgl-2026-05-29-oracle-suite-56--gravity-pass),
+**Scope (owner's rule).** Core is the trade cycle plus accounting: orders, purchasing,
+inventory, invoices, payments, posting, costing. Manufacturing, HR and fixed assets are
+not core; they arrive as plugins (the housed-vs-active distinction,
+[§0.11](#011-housed-vs-active--the-full-extent-hidden-but-callable)). The ERP UI is one
+generic AD engine, never code written per window.
+
+**Status on 2026-12-23.** Parity is measured against a local pilot iDempiere through
+its stock WebServices (the legacy gate, M3):
+
+- The gate passes on the engine users run:
+  `§M3_VERDICT HARNESS-PASS fails=0 inconclusive=0 findings=0 … fork_arms=none`, 65 scenario rows match legacy.
+- Documents that complete equal on both sides: 13 of 31 document tables.
+- Accountable tables whose books are judged equal to legacy: 12 of 24, which is 12 of
+  the 15 that are core.
+- Windows identical to legacy in the shipped dictionary: 350 of 370.
+
+This is **not** full parity. The open list is in `prompts/SQLiteIDEMPIERE.md`, block
+`▶ NEXT SESSION STARTS HERE`. The first status written here (the construction-project
+window `C_Project` as the worked example, three windows wired end to end) is replaced
+by the numbers above.
+
+For the prototype's proven-vs-parked record, see [§0.17](#017-p3b-breadth--the-contained-set-thesis-diff-verified-across-o2cp2pgl-2026-05-29-oracle-suite-56--gravity-pass),
 [§0.20](#020-next-phase--the-secureddurable-axis-ui-poc-frozen-2026-05-31-spec--no-code-yet), and the
 witness scripts ([scripts/](https://github.com/red1oon/BIMCompiler/tree/full/scripts) — `poc_*.js`, each
 asserting `replay-hash == live-hash`). This is not the first SQLite-WASM or local-first system; the prior-art
@@ -1923,10 +2064,10 @@ floor is in [DistributedERP.md §10](DistributedERP.md#10-comparison-with-relate
 
 ## §11. The three-layer architecture
 
-§1–§10 establish that the AD can run in a browser. Running it unchanged,
-however — roughly a thousand tables and tens of thousands of field definitions — carries
-the full server-side footprint into a client-side runtime that does not need
-it. The architecture separates the ERP into three layers:
+§1–§10 establish that the AD can run in a browser. Run unchanged, though, it brings
+roughly a thousand tables and tens of thousands of field definitions: the full
+server-side footprint, carried into a client-side runtime that does not need it.
+The architecture separates the ERP into three layers:
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -1953,6 +2094,11 @@ it. The architecture separates the ERP into three layers:
 - Data → Presentation: SQL queries are the ONLY read path
 - No layer reaches into another's internals
 
+**Now:** in the shipped engine the logic layer is not a `rules/` folder. It is the
+model layer ported from iDempiere (bim-ootb `erp/model_layer.js` with the `model_*.js`
+files). Its one write path is the unit of work `Trx`, whose writes are sealed as one
+op group by `KernelOps.commitGroup`.
+
 ### §11.1 Why separation matters
 
 In iDempiere, logic is scattered across 6 extension points:
@@ -1961,10 +2107,10 @@ A developer changing "what happens when an invoice completes" must check
 all six. This is the real ERP monster — not the data model, not the UI,
 but the logic spaghetti.
 
-In ERP OOTB, logic lives in ONE place: rule functions. Each is a pure
-function that takes a database handle and a document ID, reads what it
-needs, and produces kernel_ops. No framework. No base class. No interface
-to implement. Just: data in, ops out.
+In ERP OOTB, logic lives in ONE place: rule functions. Each is a pure function. It
+takes a database handle and a document ID, reads what it needs, and produces
+kernel_ops. There is no framework, base class or interface to implement: data in,
+ops out.
 
 ```javascript
 // rules/allocation.js — pure function, testable, readable
@@ -1988,13 +2134,20 @@ This function is:
 - **Reversible** — undo the commitOps, the allocation unwinds
 - **Auditable** — kernel_ops records which rule fired and why
 
+**Now:** the twin ports iDempiere's own extension points instead of replacing them:
+model validators (bim-ootb `erp/ad_modelval.js`), callouts (`erp/ad_callout.js`),
+processes (`erp/ad_process.js`) and document actions (`registerDocAction` in
+`erp/model_layer.js`). A plugin registers into the same points. What stays from this
+section is the single write path.
+
 ---
 
 ## §12. The 5-Table Foundation
 
-iDempiere has on the order of a thousand tables because it grew organically over 20 years —
-each module adding its own tables. The 5-table design (from SpatialERP
-POC §3.1) says: **a document is a document.**
+iDempiere has about a thousand tables because it grew over 20 years, each module
+adding its own. The 5-table design (from SpatialERP POC §3.1) says: **a document is a
+document.** (This is the prototype's storage; the shipped twin keeps the legacy tables,
+see the note at the top of §0.)
 
 | Table | What | Replaces in iDempiere |
 |---|---|---|
@@ -2005,8 +2158,8 @@ POC §3.1) says: **a document is a document.**
 | `journal` | Auto-posted double-entry accounting | GL_Journal, Fact_Acct |
 | + `kernel_ops` | Event log, undo/redo, audit trail | AD_ChangeLog (no undo equivalent) |
 
-A Purchase Order, an Invoice, a Lead, a Credit Memo — they're all rows
-in `documents` with different `doc_type`. The structure is identical.
+A Purchase Order, an Invoice, a Lead and a Credit Memo are all rows in
+`documents`, each with its own `doc_type`. The structure is identical.
 Only the business rules differ, and those live in the logic layer, not
 the schema.
 
@@ -2039,8 +2192,8 @@ commitOp time. But the table schema never changes.
 ## §13. The Compiled Manifest — AD as Compiler Input
 
 The full AD (roughly a thousand tables, tens of thousands of fields) is **compile-time input**,
-not a runtime dependency. A build script reads ad_seed.db and outputs a
-slim manifest:
+not a runtime dependency. A build script reads ad_seed.db and writes a
+slim manifest (a small JSON file that lists only what the browser needs):
 
 ```
 ad_seed.db (13MB)  →  compile_manifest.js  →  manifest.json (~2KB)
@@ -2089,15 +2242,19 @@ The AD stays on the shelf as the reference — the source code. The manifest
 is the compiled binary. The browser runs the binary. You edit the source
 when you need to change the UI structure, then recompile.
 
+**Now:** the window UI (bim-ootb `erp/idempiere.html`) is built from the dictionary rows
+in `ad_seed.db` at run time, through `ad_parser.js` and `ad_data.js`. `erp/manifest.json`
+is still shipped.
+
 ---
 
 ## §14. Kernel Gravity — The Op Log as Constellation Driver
 
-Traditional ERP dashboards query data volume: `SELECT COUNT(*) FROM C_Order`.
-This tells you how much data exists, not what matters right now.
+A traditional ERP dashboard counts data: `SELECT COUNT(*) FROM C_Order`.
+That shows how much data exists, not what matters right now.
 
-kernel_ops provides **activity gravity**: what's being worked on, by whom,
-how recently. One query replaces N per-table counts:
+`kernel_ops` gives **activity gravity** instead: what is being worked on, by whom,
+and how recently. One query replaces N per-table counts:
 
 ```sql
 SELECT json_extract(parameters, '$.table') AS tbl,
@@ -2131,7 +2288,7 @@ Op type weighting prevents noise (20 typo edits ≠ 20 meaningful actions):
 Replacing a server-mediated ERP with browser-only storage creates three
 known failure modes. Each is bounded and solvable.
 
-**Full analysis:** `prompts/ERP_KERNEL_MONSTERS.md`
+**Full analysis:** `prompts/ERP_KERNEL_MONSTERS.md` (now in `prompts/archive/`)
 
 | Monster | Risk | Core mitigation |
 |---|---|---|
@@ -2160,11 +2317,20 @@ AD field settings become optional structural metadata.
 ~150 lines total for all 10. iDempiere uses ~15,000 lines for the same
 invariants plus 200 others that single-user browser ERP doesn't need.
 
+**Now:** for row 5, the shipped engine takes document numbers from `AD_Sequence`
+(iDempiere's `MSequence`), written in the same unit of work as the document (bim-ootb
+`erp/model_layer.js`).
+
 ### §15.2 What we deliberately don't solve (yet)
 
-- Multi-device sync → only if users need phone + laptop simultaneously
-- Multi-currency conversion → only if users operate across currencies
-- Full AD runtime loading → compiled manifest replaces it
+This list was written for the single-user prototype. Three of its four items have
+since been taken up:
+
+- Multi-device sync → relay and rebase modules now ship in bim-ootb
+  (`erp/erp_sync_relay.js`, `erp/erp_sync_fsm.js`); the design is `docs/DistributedERP.md`.
+- Multi-currency conversion → posting now reads `C_Conversion_Rate` and books
+  foreign-currency gain and loss (`erp/model_post.js`).
+- Full AD runtime loading → the window UI now reads the dictionary itself (note in §13).
 - Server-side locking → single-user browser makes it unnecessary
 
 ---
@@ -2175,7 +2341,10 @@ invariants plus 200 others that single-user browser ERP doesn't need.
 
 ad_seed.db contains 380 of iDempiere's 927 table definitions (~41%) — and since 2026-06-11 it is
 **full-width**: every exported table carries all of its columns (`prompts/IDMP_FULLWIDTH_SEED.md`,
-bim-ootb PR #265; the old hand-picked column slice is retired).
+bim-ootb PR #265; the old hand-picked column slice is retired; that prompt file is now
+in `prompts/archive/`). The counts in this section (380, 356, 12.1MB, 84,134 rows) were
+taken earlier and have not been recomputed. Measured 2026-12-23: the base seed file
+bim-ootb `erp/ad_seed.db` holds 402 tables and is 27 MB.
 
 | Category | Missing | Examples |
 |---|---|---|
@@ -2233,9 +2402,8 @@ IndexedDB quotas (where the SQLite file is cached):
 A medium business with 100K documents would produce ~50MB in SQLite.
 A 256GB phone allows ~150GB in IndexedDB. Storage is not the constraint.
 
-Transfer time is the constraint: 12MB on 3G = ~30 seconds. This is why
-the architecture uses lazy fetch — load only the tables the user drills
-into. The manifest (2KB) + initbubble.json (2KB) + a single table
+Transfer time is the constraint: 12MB on 3G = ~30 seconds. So the architecture
+fetches lazily and loads only the tables the user drills into. The manifest (2KB) + initbubble.json (2KB) + a single table
 fetch (~3KB for 18 partners) = under 10KB for first interaction.
 
 ### §16.4 Metadata JSON queryability
@@ -2248,10 +2416,10 @@ Measured bounds:
 - Over 84K rows (full ad_seed.db): <50ms
 - Acceptable for interactive drill; insufficient for batch reporting
 
-Mitigation: fields that become frequent query targets are promoted to
-real columns via `ALTER TABLE ADD COLUMN` (SQLite supports this without
-table rebuild). The JSON column is a staging area for schemaless fields,
-not the permanent home for high-frequency analytics.
+Mitigation: a field that is queried often is promoted to a real column with
+`ALTER TABLE ADD COLUMN` (SQLite does this without rebuilding the table). The JSON
+column is a staging area for schemaless fields, not the permanent home of
+high-frequency analytics.
 
 ### §16.5 Manifest override mechanism
 
@@ -2297,6 +2465,10 @@ AND could be stored in items) are not migrated. Legacy data stays in
 legacy tables. New data created by the user goes to the 5-table model.
 The manifest tells the UI which table to query for each window.
 
+**Now:** in the shipped twin new records go to the legacy-named tables too: in bim-ootb
+`erp/ad_data.js` the 5-table bridge is off by default. `doc_engine.js`, named in the
+table above, was retired in §0.2.
+
 ---
 
 ## §17. Architecture summary (extends §10)
@@ -2317,14 +2489,22 @@ The enforcement surface is small: ~150 lines of kernel, five tables, one write
 path (`commitOp`), one audit trail (`kernel_ops`), one accounting projection
 (`journal`).
 
+**Now (2026-12-23):** this summary describes the prototype of May–June 2026. The engine
+users run keeps its principles (one write path, one op-log, deterministic replay) but
+not its shape. It works on the legacy-named tables. Its logic is the model layer ported
+from iDempiere's classes. Its windows rebuild the iDempiere desktop
+(`erp/idempiere.html`), with the bubble view kept as the launcher (`erp/erp.html`). The
+"~150 lines" figure was the estimate for the ten invariants of §15.1; bim-ootb
+`erp/model_layer.js` alone is 1,075 lines.
+
 ---
 
 ## §18. The Unified Model — BOM + WfMC on One Log (empirically validated)
 
-This section is not theory. Every claim below was tested against the WHOLE
-iDempiere dictionary (roughly a thousand tables and thousands of FK columns) by
+Every claim in this section was tested against the WHOLE iDempiere dictionary
+(roughly a thousand tables and thousands of FK columns) by
 `scripts/test_bom_theory.js` (in the bim-compiler repo). The §BOM_TEST log is
-the witness. Re-run it to reproduce.
+the witness; re-run the script to reproduce it.
 
 ### §18.1 Every relationship is one of two edges
 
@@ -2338,7 +2518,7 @@ Strip the labels off iDempiere's schema and only two relationship kinds remain:
 2. **Component citation** — a leaf names independently-existing master/reference
    data by quantity (`OrderLine→Product`, `Invoice→Partner`). Cited, not composed.
 
-This is the BOM principle (`docs/BOMBasedCompilation.md`) applied to business
+This is the BOM principle (`docs/BOMBasedCompilation.md`, now in `docs/archive/`) applied to business
 documents. **There is one compiler.** A building is a BOM; a purchase order is a
 BOM; the AD window hierarchy is a BOM. BIM and ERP are the same recursion over
 different leaves. The op-log (`kernel_ops`) is the BOM's composition history.
@@ -2407,6 +2587,8 @@ engine.** The workflow engine and the replication engine were never separate.
 **per `C_DocType`** (from the DocAction set + transition rules), NOT hardcoded per
 table — because one `C_Order` table behaves differently by DocType. The current
 `compile_manifest.js` §4 hardcoding is a placeholder, replaced in the build plan.
+(**Now:** `scripts/compile_manifest.js` has since gained the per-DocType WfMC compile,
+`buildWfmc`.)
 
 ### §18.5 Local-first mesh — no one node holds the whole
 
@@ -2422,7 +2604,7 @@ else citation), not the full FK tangle.
 
 **Build order is therefore hub-first** — `C_Order → C_Invoice → C_Payment → M_RMA
 → PP_Order` — because the derivation hubs are where usage, money, WfMC richness, and
-gravity all concentrate. See `prompts/ERP_KERNEL_BUILD.md` for the phased plan.
+gravity all concentrate. See `prompts/ERP_KERNEL_BUILD.md` (now in `prompts/archive/`) for the phased plan.
 
 ### §18.6 Scaffold vs business logic — the handler registry
 
@@ -2514,10 +2696,10 @@ exactly P3b's handler contract (`handler → ops[]`). In the 5-table model, each
 
 ### §18.9 Aggregates are checkpointed projections (precise rule)
 
-Not "no mutable aggregates." The authoritative state is the log; aggregates
-(`StorageOnHand`, `OrderLine.Price`) are **rebuildable projections**, never sources of
-truth. But a naive JOIN-over-all-history is O(history) and won't scale — so they MAY
-be **materialised as checkpoints**: `StorageOnHand = checkpoint_at_cursor_N +
+The rule is not "no mutable aggregates". The log is the authoritative state, and
+aggregates (`StorageOnHand`, `OrderLine.Price`) are **rebuildable projections**, never
+sources of truth. A plain JOIN over all history costs O(history) and will not scale, so
+they MAY be **materialised as checkpoints**: `StorageOnHand = checkpoint_at_cursor_N +
 Σ(mutations since N)`. The kernel treats them as a cache the log can always
 regenerate. This is the same snapshot+delta needed for mesh compaction/bootstrap.
 
@@ -2549,6 +2731,15 @@ This is EXTRACT-don't-invent applied to behaviour (the §18.6 "hell").
 - **Don't copy:** concurrency locking, server round-trips, OSGi/plugins, the framework.
   The ~150-line kernel + per-cell handlers replace ~15,000 lines.
 
+**Now (2026-12-23):** the diff against a real iDempiere is the method in use. The
+parallel run (`scripts/bridge/run_all.sh`, `prompts/SQLiteIDEMPIERE.md`) drives a local
+pilot iDempiere through its stock WebServices and compares it with the twin. Two things
+in this section no longer hold. First, under the TWIN CARDINAL RULE (2026-10-09) a
+mismatch is always fixed on the SQLite side; a "documented intentional divergence" is
+not an outcome. Second, the shipped engine does port the model classes: bim-ootb
+`erp/model_layer.js` and the `model_*.js` files follow the Java, each block citing its
+source.
+
 ---
 
 *Copyright (c) 2025-2026 Redhuan D. Oon. MIT Licensed.*
@@ -2559,10 +2750,16 @@ This is EXTRACT-don't-invent applied to behaviour (the §18.6 "hell").
 
 This section is an **analytical cost model, not a benchmark.** Where a mechanism is
 proven it cites the witness; the GL case is an explicit projection. The comparison is
-held **apples-to-apples**: iDempiere is multi-user by construction, so it is compared
+like for like: iDempiere is multi-user by design, so it is compared
 against *this architecture in its secured/multi-user configuration* (§0.20 — local kernel
 + asynchronous facilitator + W-CHAIN/W-SIGN), **not** the bare single-user mode. The
 single-user/offline mode is the lower bound, noted for contrast.
+
+**Now (2026-12-23):** this model describes the prototype of June 2026, and its figures
+were not re-measured for this revision. Two of its premises have changed. GL posting,
+called "not yet implemented" below, is ported (bim-ootb `erp/model_post.js`). The
+settlement rows describe the prototype's generic matcher; the shipped engine ports
+`MMatchPO` and `MMatchInv` (`erp/model_match.js`).
 
 ### §19.1 Two latencies, decoupled
 
@@ -2657,9 +2854,9 @@ implemented or verified**, §0.17).
 
 ### §19.6 Side-by-side summary — where this wins, and the extra it requires
 
-Order-of-magnitude, analytical (see §19.5 envelope). "Better" is stated honestly —
-some rows favour iDempiere, some are a deliberate trade. The last column is the **extra
-work this architecture must do** to reach the stated position (the cost of the win).
+Order-of-magnitude and analytical (see the §19.5 envelope). Some rows favour iDempiere
+and some are a deliberate trade. The last column is the **extra work this architecture
+must do** to reach the stated position (the cost of the win).
 
 | Dimension | iDempiere (multi-user server) | This architecture | Better? | Extra needed here |
 |---|---|---|---|---|
@@ -2676,13 +2873,13 @@ work this architecture must do** to reach the stated position (the cost of the w
 | **Identity / sequence** | server DB sequence (a round-trip) | edge-minted UUID, recorded (§0.21) | **This** (no round-trip) | record `op_uuid` + `seq` per op |
 | **Infrastructure footprint** | JVM + OSGi + PostgreSQL + app server | single HTML + sql.js, no server | **This** | for multi-user, one thin **async** facilitator (not a compute authority) |
 
-**Reading it in one line:** this architecture wins decisively on **interactive latency, footprint,
-audit, tamper-evidence, replay, and analytics**; it deliberately **trades** synchronous
-multi-user durability/visibility/enforcement for asynchronous convergence (re-added by the
-§0.20 facilitator), and pays a small **extra** per-op cost (rich snapshot + hash, occasionally
-re-derivation) to get the audit/replay/sync substrate "for free" downstream. The only row where
-it does genuinely *more compute* than iDempiere is settlement matching — and that buys
-FK-absent robustness.
+**In one line:** on this model the architecture is ahead on **interactive latency,
+footprint, audit, tamper-evidence, replay and analytics**. It **trades** synchronous
+multi-user durability, visibility and enforcement for asynchronous convergence (added
+back by the §0.20 facilitator). It pays a small **extra** cost per op (a rich snapshot
+and a hash, sometimes a re-derivation) for the audit, replay and sync substrate. The
+only row where it does *more compute* than iDempiere is settlement matching, which
+buys robustness when the FK is absent.
 
 ---
 
@@ -2694,6 +2891,9 @@ FK-absent robustness.
 (§Views), and W-CHAIN live in `kernel_ops.js` — demonstrate the architecture end-to-end on a
 *contained* data set. They are not a deployment covering an organisation's full document set,
 and the write-loop (T3) is still parked.
+
+**Now (2026-12-23):** the write loop has landed and the engine is measured against
+legacy iDempiere. The figures are in §10.
 
 **The premise it rests on — absorbing iDempiere's inherent model.** iDempiere's Application
 Dictionary already encodes the inherent model of an ERP: the windows, tabs, fields, references,
@@ -2709,11 +2909,11 @@ concerns" a structural goal rather than a backlog.
 
 **The three UI views are fast POCs, not the product surface.** Glassbowl (the engine *mapped*,
 View 1), Glassbowl Gravity (the engine *weighed*, View 2), and the ReadMe/ShowMe help-tour (the
-engine *guided* — `docs/ReadMeShowMe.md`, added today) are each a quick, read-only response to
+engine *guided* — `docs/ReadMeShowMe.md`, now `docs/internal/ReadMeShowMe.md`, added today) are each a quick, read-only response to
 **one scenario a tail user might bring**: *"show me the structure" · "show me where value and
 risk pool" · "show me where the control is, and do it for me."* They are deliberately cheap to
 stand up — the same `createElementNS` SVG, the same keyed-overlay governance
-(`UI_OVERLAY_GOVERNANCE.md`), 0 hand-authored, generated from the extracted data — precisely so
+(`UI_OVERLAY_GOVERNANCE.md`, now in `prompts/archive/`), 0 hand-authored, generated from the extracted data — precisely so
 that **whatever scenario a given tail entails, a matching view can be built the same way**: a
 thin projection of the already-extracted model, not a new application.
 
@@ -2726,3 +2926,7 @@ existing extract-only discipline. Mirrored in the UI doc's addendum (`docs/ReadM
 - **A thin POC view per tail scenario** — each new need (a particular trade, a compliance
   regime, an operator's daily flow) gets its own read-only view over the extracted model first,
   editable once T3 lands. The roadmap is *extend the model + project a view*, not *build N apps*.
+
+**Now (2026-12-23):** the first two items have landed: GL posting (bim-ootb
+`erp/model_post.js`) and the write loop (`erp/model_layer.js`). What is open today is
+the parity list in `prompts/SQLiteIDEMPIERE.md`, block `▶ NEXT SESSION STARTS HERE`.
