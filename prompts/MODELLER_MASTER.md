@@ -672,6 +672,16 @@ Probes and logs (node, no page): `~/.cache/rvt_bridge/runs/modeller_2d/step_floo
 - **The long white bar** under the left wing on the ground floor is a wall, and it is on the author's sheet at that place, cut.
 - **Two sheets of one level that disagree:** his first level reinforcement sheet does show the cable net, the framing sheet of the same level does not. Where several of his sheets find the same plan of ours, the one whose cut lines agree best (among those that show what lies below) is the oracle; what another sheet shows and that one leaves out is reported in metres and is not counted in RS9 and RS10.
 
+### ▶ SESSION 2026-12-23 (fifth, continued) — M2D-ROSETTA, PART 3: WHAT THE AUTHOR'S ANNOTATION POINTS AT (MEASURE only; tolerances written before measuring)
+**The owner's words (verbatim, 2026-12-23):** *"rvt 2d drawn by hands - are they disparate from the connected 3D? How are they actually transisted over at Revit. Hope u see what i am getting at and can lay the whole story out rather than i do more cliche Q&A"*
+- **The coordinating session's reading (not his words):** most of what parts 1 and 2 filed as "the author's only" is not free drawing: in Revit a dimension is references into the model with a computed value, a tag is an element and a parameter, a section mark is another view showing itself, a level figure is a datum. Only text notes, detail lines, filled regions and drafting views are 2D with no link. The sheet flattens the links; the model may still explain them.
+**Tolerances, before measuring.** Place 5 cm; direction 0.1°; a figure 1 mm, or half the sheet's own rounding step when its printed figures are rounded coarser (the step is read from the printed texts first and stated). "Near" a tag: 3 m, as RS6.
+- **P3.1 dimensions:** N = the DIMENSION entities of the judged views that are not axis to axis. Explained when BOTH ends lie on something the model has (an edge or face line of an element seen in plan, an element's centre line, a grid axis: 5 cm, and running square to the dimension within 0.1° where it is a line) and the distance between those two things equals the measured value. Chance is measured beside it: the same test with every dimension moved by 0.37 m along itself.
+- **P3.2 view references:** N = the section, callout and elevation marks. Explained when the mark's head lies on the plane of a section view of the `.rvt`'s own list (feet to metres) within 5 cm and the view's direction agrees with the mark's within 0.1°. Chance: every view moved by 0.37 m. A constant shift, if one appears, is reported.
+- **P3.3 tag words:** N = the words the IFC does not say. Explained when the word equals a saved parameter's value of an element near the tag, or of its type.
+- **P3.4 level figures and names:** against the stated storey elevations and the surfaces they sit on.
+- **P3.5 notes:** N = the note texts. Repeats the model when its words hold a type name, a mark or a storey name of an element near it; else free text. Counted, never quoted.
+
 ## ▶ START HERE — "resume modeller" (the ONE entry point; consolidated 2026-12-12 evening)
 
 ### ▶ SWEEP 2026-12-20 — the roadmap against bim-ootb main `259146a28` (owner: *"check on resume Modeller as the other side of Revit killer, if its roadmap is in synch with latest dev"*)
