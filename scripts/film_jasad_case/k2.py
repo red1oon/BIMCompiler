@@ -5,7 +5,7 @@
 import json, re, subprocess, sys, os
 import numpy as np
 od, voice, mixed, ass = sys.argv[1:5]; SR = 16000
-def pcm(f): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout, dtype='<i2').astype(np.float64) / 32768
+def pcm(f): return np.frombuffer(subprocess.run(['ffmpeg', '-threads', '2', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout, dtype='<i2').astype(np.float64) / 32768
 keys = json.load(open(os.path.join(od, 'rec/keys.json'))); rec = open(os.path.join(od, 'record.log')).read(); fit = open(os.path.join(od, 'fit.log')).read()
 cue = {m[0]: float(m[1]) for m in re.findall(r'§FILM_CUE beat=(\S+) t=([\d.]+)', rec)}; order = list(cue); film = float(re.search(r'§FILM_DONE dur=([\d.]+)', rec).group(1))
 vs = {m[0]: (float(m[1]), float(m[3])) for m in re.findall(r'§NARR_FIT (\S+) cue=([\d.]+) room=([\d.]+) dur=([\d.]+)', fit)}   # id -> (voice start, dur)

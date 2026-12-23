@@ -24,6 +24,8 @@ exports.run = async X => {
     for (let i = 0; i < text.length; i += 3) { for (const ch of text.slice(i, i + 3)) await vscode.commands.executeCommand('type', { text: ch }); await sleep(60); const n = id + '_k' + String(++k).padStart(2, '0'); await still(n); log(SEC + 'FILM_SHOT name=' + n + ' {"kind":"type"}'); }
     log(SEC + 'FILM_TYPED id=' + id + ' lines=' + JSON.stringify((await openFile()).doc.getText().split('\n').slice(a - 1, a - 1 + text.split('\n').length)));
   };
+  /** wait until the editor's own diagnostics stop changing (the language service marks half-typed code) */
+  const settle = async () => { let last = '', same = 0; for (let i = 0; i < 80 && same < 6; i++) { await sleep(500); const now = JSON.stringify(diags().map(d => d.line + d.code + d.msg)); same = now === last ? same + 1 : 0; last = now; } };
   const save = async () => { await cmd('workbench.action.files.save'); await sleep(1500); };
 
   // ---- the desk: the file open, a terminal below ----------------------------------------------------------------------------------------------------------------------------------
@@ -45,20 +47,19 @@ exports.run = async X => {
 
   // ---- Keep --------------------------------------------------------------------------------------------------------------------------------------------------------------------
   await run('freeze1', 'node scripts/dict_save_freeze.js viewer/schedule_author_ui.js:211', { finds: { frozen: ['term', 'FROZEN .*'], sql: ['term', 'UPDATE tasks SET name=\\? WHERE task_id=\\?'], values: ['term', '<- \\d+ value\\(s\\)'] } });
-  await run('refused', 'node scripts/dict_save_freeze.js --dry viewer/scene.js:801', { finds: { refused: ['term', 'REFUSED viewer/scene\\.js:801.*'], why: ['term', 'is not given one array literal.*'] } });
 
   // ---- Write: the first save, typed by hand, with the typo a developer really makes -------------------------------------------------------------------------------------------------
   await quiet(); await at(211, 4);
   await retype('type1', 211, 211, 'd.run', "DictSave.update(d, 'tasks', { nam: name }, { task_id: tid });");
-  await shoot('typed1', { kind: 'editor', line: await lineText(211) }, { call: ['editor', 'DictSave\\.update'], table: ['editor', "'tasks'"], cols: ['editor', '\\{ nam: name \\}'], key: ['editor', '\\{ task_id: tid \\}'], word: ['editor', 'nam(?=:)'] });
+  await settle(); await shoot('typed1', { kind: 'editor', line: await lineText(211), diags: diags() }, { call: ['editor', 'DictSave\\.update'], table: ['editor', "'tasks'"], cols: ['editor', '\\{ nam: name \\}'], key: ['editor', '\\{ task_id: tid \\}'], word: ['editor', 'nam(?=:)'] });
   await save(); await waitDiag(d => d.some(x => /advise\.unknown-column/.test(x.code)));
   await cmd('workbench.actions.view.problems'); await sleep(1500); await quiet(); await sleep(500);
-  await shoot('problems1', { kind: 'problems', diags: diags() }, { row: ['.markers-panel .monaco-list-row', 'nam is not a column of tasks.*'], word: ['editor', 'nam(?=:)'], bump: ['.markers-panel .monaco-list-row', 'served from the .* offline cache.*'] });
+  await shoot('problems1', { kind: 'problems', diags: diags() }, { row: ['.markers-panel .monaco-list-row', 'nam is not a column of tasks.*'], word: ['editor', 'nam(?=:)'] });
   await run('advise', CF + ' advise viewer/schedule_author_ui.js', { finds: { row: ['term', 'unknown-column.*'], msg: ['term', 'the column nam is not a column of tasks'], nearest: ['term', 'nearest: .*'] } });
   await quiet(); { const t = await lineText(211), c = t.indexOf('nam:') + 3; await at(211, c); await still('fix_before'); log(SEC + 'FILM_SHOT name=fix_before {"kind":"editor"}'); await vscode.commands.executeCommand('type', { text: 'e' }); await sleep(300); await shoot('fix_typed', { kind: 'editor', line: await lineText(211) }, { cols: ['editor', '\\{ name: name \\}'] }); }
   await save(); await waitDiag(d => !d.some(x => /advise\./.test(x.code)));
   await cmd('workbench.actions.view.problems'); await sleep(1500); await quiet(); await sleep(500);
-  await shoot('problems2', { kind: 'problems', diags: diags() }, { bump: ['.markers-panel .monaco-list-row', 'served from the .* offline cache.*'] });
+  await shoot('problems2', { kind: 'problems', diags: diags() });
 
   // ---- Prove: one save moved, the other still by hand -------------------------------------------------------------------------------------------------------------------------------
   await maximize(true);
@@ -68,11 +69,15 @@ exports.run = async X => {
   await maximize(false); await cmd('workbench.action.closePanel'); await at(180, 6); await quiet();
   await shoot('old180', { kind: 'editor', line180: await lineText(180), line181: await lineText(181) }, { sql: ['editor', 'd\\.run\\(.*'], vals: ['editor', "\\[s, f, .*\\]"] });
   await retype('type2', 180, 181, 'd.run', "DictSave.update(d, 'tasks', { schedule_start: s, schedule_finish: f, schedule_duration: 'P' + dur + 'D' },\n  { task_id: tid });");
-  await shoot('typed2', { kind: 'editor', line180: await lineText(180), line181: await lineText(181) }, { c1: ['editor', 'schedule_start: s'], c2: ['editor', 'schedule_finish: f'], c3: ['editor', "schedule_duration: 'P' \\+ dur \\+ 'D'"], key: ['editor', '\\{ task_id: tid \\}'] });
+  await settle(); await shoot('typed2', { kind: 'editor', diags: diags(), line180: await lineText(180), line181: await lineText(181) }, { c1: ['editor', 'schedule_start: s'], c2: ['editor', 'schedule_finish: f'], c3: ['editor', "schedule_duration: 'P' \\+ dur \\+ 'D'"], key: ['editor', '\\{ task_id: tid \\}'] });
   await save(); await sleep(2500);
+  await maximize(false); await cmd('workbench.action.closePanel'); await at(184, 4); await settle(); await quiet();
+  await shoot('line188', { kind: 'editor', line188: await lineText(188), line189: await lineText(189), diags: diags() });
+  await run('dry188', 'node scripts/dict_save_freeze.js --dry viewer/schedule_author_ui.js:188');
   await maximize(true);
   await run('diff', 'git diff -U0 viewer/schedule_author_ui.js', { finds: { old1: ['term', '^- +d\\.run\\("UPDATE tasks SET schedule_start.*'], new2: ['term', "^\\+ +DictSave\\.update\\(d, 'tasks', \\{ name: name \\}.*"] } });
   await run('w2', W, { finds: { moved: ['term', 'moved_proved=\\S+'], rows: ['term', 'same_rows=\\S+'], text: ['term', 'text_same=\\S+'], verdict: ['term', 'verdict=PASS'] } });
+  await run('sqlprint', "node -e \"const s=require('./common/dict_save.js').sqlOf; console.log(s('update','tasks',['name'],['task_id'])); console.log(s('update','tasks',['schedule_start','schedule_finish','schedule_duration'],['task_id']))\"");
   await run('ratchet', CF + ' ratchet --gate', { finds: { row: ['term', 'hand_written_row_saves +\\d+ +\\d+ +BETTER'], gate: ['term', 'verdict=PASS'] } });
 
   // ---- the picture again: the dictionary must read the new lines first ------------------------------------------------------------------------------------------------------------
@@ -88,7 +93,7 @@ exports.run = async X => {
 
   // ---- what is left: the page's version code ------------------------------------------------------------------------------------------------------------------------------------------
   await cmd('workbench.actions.view.problems'); await sleep(1500); await quiet(); await sleep(500);
-  await shoot('problems3', { kind: 'problems', diags: diags() }, { bump: ['.markers-panel .monaco-list-row', 'served from the .* offline cache.*'] });
+  await shoot('problems3', { kind: 'problems', diags: diags() });
   fire('workbench.action.quickOpen', '>Code Facts: Bump the cache version for this file'); await sleep(2000);
   await shoot('pal_bump', { kind: 'palette', typed: 'Code Facts: Bump the cache version for this file' }, { item: ['.quick-input-list .monaco-list-row', 'Bump the cache version for this file'] });
   await cmd('workbench.action.closeQuickOpen'); await openFile();

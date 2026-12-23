@@ -4,4 +4,4 @@ $ node scripts/bump.js viewer/schedule_author_ui.js | grep BUMP
 §BUMP_CODE file=viewer/schedule_author_ui.js code=506992bb sites=2 stale=2
 §BUMP_DONE targets=1 pages=1 loaders=0 sw=0 sw_local=0 mode=dry-run written=0
 §EXIT 0
-§SECONDS 1
+§SECONDS 0.8

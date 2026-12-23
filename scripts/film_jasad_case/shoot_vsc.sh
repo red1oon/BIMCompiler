@@ -9,12 +9,12 @@ BIN="${VSCODE_BIN:-/snap/code/current/usr/share/code/code}"; [ -x "$BIN" ] || { 
 [ -z "$(git -C "$WORK" status --short)" ] || { echo "§FILM_VSC REFUSED: $WORK is not clean before the take"; exit 2; }
 rm -rf "$PROF"; mkdir -p "$PROF/user/User/globalStorage" "$PROF/ext" "$OUT/stills"; rm -f "$OUT/shots_vsc.log" "$OUT/done.vsc" "$OUT/shoot.req" "$OUT/session.typescript" "$OUT"/stills/*.png "$OUT"/cmd_*.log
 cat > "$PROF/user/User/settings.json" <<J
-{ "window.zoomLevel": 1, "editor.fontSize": 15, "editor.fontFamily": "'DejaVu Sans Mono'", "editor.minimap.enabled": false, "breadcrumbs.enabled": false, "workbench.startupEditor": "none", "workbench.activityBar.location": "hidden",
+{ "window.zoomLevel": 1, "editor.fontSize": 17, "editor.fontFamily": "'DejaVu Sans Mono'", "editor.minimap.enabled": false, "breadcrumbs.enabled": false, "workbench.startupEditor": "none", "workbench.activityBar.location": "hidden",
   "workbench.statusBar.visible": false, "window.menuBarVisibility": "hidden", "window.commandCenter": false, "workbench.layoutControl.enabled": false, "editor.stickyScroll.enabled": false,
   "security.workspace.trust.enabled": false, "telemetry.telemetryLevel": "off", "update.mode": "none", "extensions.autoUpdate": false, "git.enabled": false, "workbench.tips.enabled": false,
   "editor.wordWrap": "off", "editor.lineNumbers": "on", "workbench.colorTheme": "Default Dark Modern", "chat.commandCenter.enabled": false, "editor.codeLens": false, "editor.inlayHints.enabled": "off",
   "editor.quickSuggestions": { "other": "off", "comments": "off", "strings": "off" }, "editor.suggestOnTriggerCharacters": false, "editor.parameterHints.enabled": false, "editor.autoClosingBrackets": "never", "editor.autoClosingQuotes": "never", "editor.autoIndent": "keep", "editor.formatOnType": false,
-  "terminal.integrated.gpuAcceleration": "off", "terminal.integrated.fontFamily": "'DejaVu Sans Mono'", "terminal.integrated.fontSize": 14, "terminal.integrated.shellIntegration.enabled": false, "terminal.integrated.tabs.enabled": false, "terminal.integrated.enableVisualBell": false, "terminal.integrated.stickyScroll.enabled": false, "files.saveConflictResolution": "overwriteFileOnDisk" }
+  "terminal.integrated.gpuAcceleration": "off", "terminal.integrated.fontFamily": "'DejaVu Sans Mono'", "terminal.integrated.fontSize": 17, "terminal.integrated.shellIntegration.enabled": false, "terminal.integrated.tabs.enabled": false, "terminal.integrated.enableVisualBell": false, "terminal.integrated.stickyScroll.enabled": false, "files.saveConflictResolution": "overwriteFileOnDisk" }
 J
 node -e "const fs=require('fs');fs.writeFileSync(process.argv[1]+'/user/User/globalStorage/storage.json',JSON.stringify({windowsState:{lastActiveWindow:{folder:'file://'+process.argv[2],uiState:{mode:1,x:0,y:0,width:1920,height:800}},openedWindows:[]}}));" "$PROF" "$WORK"
 Xvfb $DISP -screen 0 1920x800x24 -nolisten tcp >/dev/null 2>&1 & XPID=$!; sleep 2

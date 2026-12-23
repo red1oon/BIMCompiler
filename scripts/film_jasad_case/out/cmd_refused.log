@@ -1,5 +1,0 @@
-$ node scripts/dict_save_freeze.js --dry viewer/scene.js:801
-  REFUSED viewer/scene.js:801: stmt.run(…) on line 802 is not given one array literal, or two or more plain values
-§DICT_SAVE_FREEZE commit=335ae5921 frozen=0 refused=1 sites_in_file=118 new_in_file=2 stays_in_file=15 wrote=nothing verdict=REFUSED
-§EXIT 1
-§SECONDS 0.4

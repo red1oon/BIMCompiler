@@ -816,3 +816,73 @@ Planned total: kept stretches 417.042 s + series card 7 s + credits card 9 s = *
 5. The course book has no lesson 4 yet (19 exercises, 3 units, measured on `c46d63a97`, 2026-12-20); the film says so.
 6. The VS Code "Build the Code Dictionary" command honours `CODE_FACTS_DICT`; good.
 **Open with the owner:** review of v1; other languages; the items above under Findings; whether the schedule files' saves may be moved for real (roadmap G2b B4).
+
+## FILM 11 v1 REVIEW (2026-12-23)
+**The owner, watching v1:** *"Film, at 2:48, the old and new statements, are they supposed to be the same?"* then *"Get a Sonnet agent to go thru the script and film screenplay"*. An independent reviewer read v1 beat by beat (stills and text, not the audio).
+**Verdict in short:** v1 met direction 3 in its material and direction 2 in outline, not yet direction 1: drawings contradicted or outran what they explained, the save engine that writes the new SQL was never introduced, the voice played over other pictures than the ones it spoke of, and the cover's question was never answered.
+**The lead's rulings (binding):** (1) fix every BLOCKS and CONFUSES row; fix POLISH rows that need no new shoot, list the rest. (2) Rewrite the script first, as words, for a developer who knows JavaScript and SQL and none of these tools; open with why the line changes and into what, a practice copy; say what `DictSave` is before the first edit; SPEAK the pass. (3) Every tool word explained or replaced; "row" means a row of a database table only; the kept statement is "a record", the Problems entry "the warning". (4) The voice sits on the screen it talks about; FAIL, PASS, refusal and diff held and spoken over; no line over a picture of something else. (5) The 2:48 panel as three stills: deleted line beside typed line (no SQL on the right) → arrow through "DictSave writes the SQL" to both SQL texts, each labelled with who wrote it → green equals; row tables only with real rows, else none; the second save's pair too; never "character for character". (6) Say what "119" is; name line 188 and show the tool's refusal of it. (7) Cut the `scene.js:801` side trip. (8) An ANSWER card before the limits. (9) True order (new version code only after the dry run; "read what changed" on the diff; "rebuild" on the palette). (10) Label `git checkout -- .`; recap puts back the two files by name. (11) Tour: f3 says what the generator does; f5 ends on what to do; "units". (12) Phone: terminal answers zoomed; recap two cards. (13) About six minutes at most. (14) Three new failing checks: a label may not cover text; text drawn as quoted equals its source; each voice line is heard while its own picture is on screen; each with a planted failure. (15) The first brief's rules still bind.
+
+| review row (v1 time) | wt | fixed how / left why |
+|---|---|---|
+| 0:12 "This line" over the answer, question after the command | C | new beat a0: the question is asked over the editor, line 211 boxed, before anything is typed |
+| 0:13 label over the `reads that table` row | P | no labels on printed rows; enlarged rows with bars under the words |
+| 0:12 no goal said | B | a0 says it: the line builds its own SQL with question marks; name the columns, do not change what is saved |
+| 0:29 "biggest box" | C | "Most of them are in a single file: the schedule author file", that box lit |
+| 0:42 BEFORE crop lost the Mode column | P | crop takes the whole panel; large words under it: `tasks · written (W)`, `the schedule tile: orange` |
+| 0:49 no values column; unrelated records | B | one record only, drawn with `values: name, tid` |
+| 0:56 swap picture under "the proof is made against this" | B | the swap is headed "WHAT COULD GO WRONG · not run" and spoken as that; the "against this" line was dropped for length |
+| 1:04 jump to `scene.js:801` | C | cut (ruling 7) |
+| 1:13 `DictSave` never introduced; 23 problems, borders over parentheses | B | beat c0 before the edit says what it is; the still is taken after the editor's diagnostics settle; bars under words, not boxes |
+| 1:16 drawn `name ← name` over `nam` | B | drawn from the typed line (`nam ← name`); check (b) holds it |
+| 1:34 chips without the schedule columns | C | chips are the 18 columns of the code's own `CREATE TABLE` (`viewer/schedule_author.js`) |
+| 1:33 "SQLite offers names", green | C | SQLite says no such column; "it also offers the nearest names" (the check); neutral highlight |
+| 1:40 "the row is gone" | P | "the warning is gone" |
+| 1:49 FAIL one silent second | C | the FAIL screen is held and spoken over (three lines) before the drawing |
+| 1:51 third statement at line 188; "row save" undefined | B | "a single row" said plainly; line 188 shown in the editor and asked of the tool (`--dry`), refusal spoken |
+| the lead's correction on the 188 reason | | used: a condition written inside the SQL |
+| 2:11 "will not keep" over the success screen | B | split: refusal (d2) and `--rev HEAD` success (d2r), each spoken over its own screen |
+| 2:09 labels over output | P | labels sit under the crops; §LABELCHECK |
+| 2:29 old and new mixed, crop cut | C | BEFORE (old lines, question marks to values) then AFTER |
+| 2:39 diff silent, order backwards | C | "Read what changed first" spoken on the diff, the two pairs labelled by function |
+| 2:45 PASS never said | C | "Now it passes." on the real PASS screen |
+| 2:48 the proof panel | B | four stills: deleted beside typed → "DictSave writes the SQL" → each SQL labelled with its writer → equals; then line 180's pair, "spacing aside". The SQL texts are on screen in the take (the engine prints them when asked). No row tables: the check prints no row values |
+| 2:55 "119" unexplained | B | "Your two, and every save moved before them" over `sites=119` |
+| 3:04 95/93 unlabelled, gear | C | the header row is kept; no gear; "in the viewer and the modeller" (the count covers those two only) |
+| 3:16 voice after the rebuild; "dictionary" | C | spoken on the palette: "the panel reads an index of the code, so rebuild it first" (see build note 3) |
+| 3:30 labels collide on the FAIL | P | enlarged rows, labels below |
+| 3:32 new code before the dry run | B | e1 ends on the command; the new code appears only after the bump was asked (e1b) |
+| 3:32 why the old code matters | C | "so a browser would keep using its cached copy" |
+| 3:51 "practice" learned late | C | said in a0 |
+| 3:58 `git checkout -- .` | C | labelled "discards ALL uncommitted edits / only ever in a scratch copy"; the recap puts back the two files by name |
+| 4:08 "computes inside its SQL" never shown | C | the limits card cites the two refusals shown |
+| 4:19 no answer | B | ANSWER card before the limits |
+| 4:47 a typed `expect` under "nobody types the answers" | C | "A person writes the line to expect, once. A script checks it still appears"; neutral boxes |
+| 5:00 drill comes and goes | P | the drill is cut from the tour (length) |
+| 5:14 ends on "not yet"; "lessons" | C | "Start at exercise three point two ..." then "not written yet"; "units" |
+| D terms | | cover says what JASAD is; `cf`, check script, record, save engine, single row, count that may only fall, index, version code are said or captioned where met; `bump` and `dry run` are said as "without the write flag ... a dry run" |
+| E claims without support | | "computes inside SQL" gone; "nobody types" reworded |
+| F phone | | terminal answers enlarged to the lines that matter; recap two cards. NOT fully fixed: see v2 note 2 |
+| G disagreements | | empty bars gone; "biggest box" gone; scene.js gone; new SQL printed in the take; e1 order; check (c); `keepDraw` and `newPos` rewritten; §LABELCHECK |
+
+## FILM 11 v2 BUILD STATUS (2026-12-23): BUILT, English, 376.5 s (6 min 16 s), `~/Videos/JASAD_Case_Study_01_Change_And_Prove_EN_AFTER_2026-12-23_v2.mp4` (19.9 MB, 1920x1080; `…_v2_mobile.mp4`, 720p, 10.7 MB). v1 is kept. Not reviewed by the owner.
+**Rebuild** (bim-ootb `origin/main` worktree = OOTB with `node_modules` linked; `CODE_FACTS_DICT` private; every job under `flock ~/.cache/jasad_heavy.lock nice -n 19 ionice -c3 taskset -c 0-3` with `OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 NUMEXPR_NUM_THREADS=2`): `./take.sh` → `env -u DBUS_SESSION_BUS_ADDRESS node bookshot.js` → `node facts.js` → `env -u DBUS_SESSION_BUS_ADDRESS ./build.sh` (`FROM=measured` keeps the stills and the measured voice).
+**Checks:**
+- `§GUARD case=01 facts=35 bad=0 story_beats=27 without_a_real_shot=0 checks_bad=0 guide=Y red=2/2 verdict=PASS`
+- `§CARDS_DONE beats=39 stills=672 too_tall=0 key_cues=497 return_cues=26 lines_drawn=19 line_ends_missing=0 boxcheck=OK labelcheck=OK quotecheck=OK`
+- `§BOXCHECK marks_on_real_screens=41 with_nothing_under_them=0 orange_pixels_on_the_writes_tile=666,666 OK`
+- `§LABELCHECK labels_on_real_screens=19 covering_text=0 planted_label_on_text_reads=0.1755 (FAILED it, good) red=1/1 OK`
+- `§QUOTECHECK quoted_texts=77 not_in_their_source=0 planted_name_over_nam=FAILED it (good) red=1/1 OK`
+- `§CUECHECK lines_and_results=76 bad=0 red=1/1 PASS`
+- `§FILM_DONE dur=376.500 frames=9036 planned=9036`
+- `§FIT detail=35 short_or_skip=0 tone_wrong=0`
+- `§K2_VERDICT PASS beats=22 bad=0 audible=True`
+- `§KEYS typed=497 of 497 returns=26 of 26 track_s=376.500 film_s=376.500` · `§KEYS_VERDICT PASS`
+- `§AUDIO longest_silence_s=10.3081 integrated_lufs=-16.5`
+- `§PROBE 376.500000 s; streams: video audio`
+- `§FRAMES samples=753 blank=0 changed=147 of 752 longest_still_s=8.0 verdict=PASS`
+- `§ASS_NOVERLAP events=71 clamped=32 max_overlap_s=0.96 overlaps_left=0 PASS`
+- `§ONSET turns=71 with_an_onset_near=71 median_abs_s=0.05 max_abs_s=0.57` (caption starts against the voice track's own onsets, so check (c) stands on real times)
+- `§FILM_VSC_SHOOT stills=576 errors=0 missing_boxes=1 done=Y tree_dirty=0` (the one box is the wrapped "63 places" text; no picture uses it) · `§FACT_CLEAN … clean` · `§FILM_GUIDE … http=200 anchor=Y`
+**Take:** bim-ootb `origin/main` `b22f01fd8` (moved since v1's `335ae5921`; same numbers: 63 readers, FROZEN 2 and 4, FAIL on `:180`, 119/119, 95 → 93, `v=fd0e2d74` → `506992bb` dry). Line 188: `REFUSED … not a plain row save (a value or a condition is written in the SQL)`. Waits: check 37 s, counts 3.3 min, index 30 s. The shared dictionary was not written; the bim-ootb worktree was clean and is removed.
+**Notes.** (1) 6 min 16 s: a first v2 build ran 7 min 24 s; the tour (drill, sheet and PDF split, contents steps), holds and some lines were cut; no explanation of the change was dropped except b1's "later the new code is checked against this record". (2) Phone: the course book frames are the real page at its own type size (small on a phone); only the boxed labels are large. Nobody has watched it on a phone. (3) "rebuild it first" is spoken over the palette with the command typed, a beat after Enter. (4) The wrong-column warning is in the Problems list's proportional font, shown whole, so smaller than the other zooms. (5) Ruling 6 asked "two lines below": line 188 is seven lines below; the voice says "a few lines below". Ruling 8 asked "one stale page tag": the check names two places; the card says 2 places and the voice "an old version code". (6) Set for the take, not shown: completion list, auto-closing brackets and quotes off; terminal cleared before each command; text size 17. (7) The narration fit of this build was pinned to four cores while running; the later steps ran capped.
+**Open with the owner:** review of v2; other languages; whether the schedule files' saves may be moved for real (roadmap G2b B4).

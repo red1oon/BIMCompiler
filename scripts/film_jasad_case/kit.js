@@ -22,18 +22,61 @@ const CSS = `*{box-sizing:border-box;margin:0;padding:0} body{width:1920px;heigh
 const STEPS = ['Look', 'Keep', 'Write', 'Prove'];
 const page = inner => `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>${inner}</body></html>`;
 const frame = (stage, o) => page(`<div class="hd"><span class="tag">${o.tag}</span>${o.step ? '<div class="steps">' + STEPS.map(s => `<span class="st${s === o.step ? ' on' : ''}">${s}</span>`).join('') + '</div>' : ''}</div><div class="stage" id="stage">${stage}</div><div class="bar">${o.bar || ''}</div>`);
-const TAG = { vsc: 'THE REAL VS CODE', book: 'THE REAL COURSE BOOK', draw: 'A DRAWN PANEL · over the real screen', card: 'A CARD' };
-const rect = (b, c, pad, w, dash) => { pad = pad == null ? 5 : pad; return `<rect x="${b[0] - pad}" y="${b[1] - pad}" width="${b[2] - b[0] + 2 * pad}" height="${b[3] - b[1] + 2 * pad}" rx="7" fill="none" stroke="${c}" stroke-width="${w || 4}"/>`; };
-const chip = (x, y, text, c) => { const w = text.length * 11.6 + 26; return `<rect x="${x}" y="${y}" width="${w}" height="30" rx="15" fill="${c}"/><text x="${x + 13}" y="${y + 21}" font-size="18" font-weight="700" fill="#0b0f17" font-family="DejaVu Sans">${esc(text)}</text>`; };
-/** The real screen: a still 1:1 with boxes placed from the DOM's own layout. ann = [{ box:[l,t,r,b] in still pixels, c, label, at: 'right'|'left'|'above'|'below' }] */
+const TAG = { vsc: 'THE REAL VS CODE', book: 'THE REAL COURSE BOOK', draw: 'A DRAWN PANEL · over the real screen', drawOnly: 'A DRAWN PANEL · its words are the diff\'s, the record\'s and the engine\'s', card: 'A CARD' };
+const rect = (b, c, pad, w) => { pad = pad == null ? 4 : pad; return `<rect x="${b[0] - pad}" y="${b[1] - pad}" width="${b[2] - b[0] + 2 * pad}" height="${b[3] - b[1] + 2 * pad}" rx="7" fill="none" stroke="${c}" stroke-width="${w || 4}"/>`; };
+// ---- where a label may stand: only where the still's own pixels hold no text -----------------------------------------------------------------------------------------------------
+const gray = new Map(), grayOf = f => { if (!gray.has(f)) { const b = fs.readFileSync(f), w = b.readUInt32BE(16), h = b.readUInt32BE(20); gray.set(f, { w, h, p: require('child_process').execFileSync('convert', [f, '-colorspace', 'gray', '-depth', '8', 'gray:-'], { maxBuffer: 1 << 26 }) }); } return gray.get(f); };
+/** share of the rectangle's pixels that differ from its own most common shade: 0 = empty background, text raises it */
+function ink(f, r) { const g = grayOf(f), hist = new Array(256).fill(0); let n = 0; for (let y = Math.max(0, r[1] | 0); y < Math.min(g.h, r[3]); y++) for (let x = Math.max(0, r[0] | 0); x < Math.min(g.w, r[2]); x++) { hist[g.p[y * g.w + x]]++; n++; } if (!n) return 1; let m = 0; for (let v = 1; v < 256; v++) if (hist[v] > hist[m]) m = v; let off = 0; for (let v = 0; v < 256; v++) if (Math.abs(v - m) > 28) off += hist[v]; return off / n; }
+const INK = 0.004, overlaps = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+const labels = [], quotes = [];
+function place(f, box, w, at, cut, taken) {
+  const h = 36, cx = (box[0] + box[2]) / 2, cy = (box[1] + box[3]) / 2, around = { right: [box[2] + 16, cy - h / 2], left: [box[0] - w - 16, cy - h / 2], below: [box[0], box[3] + 14], above: [box[0], box[1] - h - 14] };
+  const cand = [at, 'right', 'below', 'above', 'left'].filter(Boolean).map(k => around[k]);
+  const far = []; for (let y = cut + 6; y < cut + STAGE - h - 6; y += 22) for (let x = 8; x < 1912 - w; x += 40) far.push([x, y]);
+  far.sort((p, q) => Math.hypot(p[0] + w / 2 - cx, (p[1] + h / 2 - cy) * 2) - Math.hypot(q[0] + w / 2 - cx, (q[1] + h / 2 - cy) * 2));
+  for (const [x, y] of cand.concat(far)) { const r = [Math.round(x), Math.round(y), Math.round(x + w), Math.round(y + h)]; if (r[0] < 4 || r[2] > 1916 || r[1] < cut + 2 || r[3] > cut + STAGE - 2) continue; if (taken.some(t => overlaps(r, t))) continue; if (ink(f, [r[0] - 3, r[1] - 3, r[2] + 3, r[3] + 3]) < INK) return r; }
+  throw new Error('no empty place for a label beside ' + JSON.stringify(box) + ' on ' + path.basename(f));
+}
+const chipSvg = (x, y, text, c) => `<rect x="${x}" y="${y}" width="${Math.round(text.length * 13.2 + 30)}" height="36" rx="18" fill="${c}"/><text x="${x + 15}" y="${y + 25}" font-size="22" font-weight="700" fill="#0b0f17" font-family="DejaVu Sans">${esc(text)}</text>`;
 const used = [];
+/** The real screen: a still 1:1 with marks placed from the screen's own layout. ann = [{ box:[l,t,r,b] in still pixels, c, label, at, under }] — `under` = a bar below the words (covers no character) */
 function real(o) {
   const cut = o.file ? 0 : CUT, f = o.file || stillPath(o.still, o.dir);
-  let svg = '';
-  (o.ann || []).forEach(a => { used.push({ file: f, box: a.box }); const b = [a.box[0], a.box[1] - cut, a.box[2], a.box[3] - cut], c = a.c || W; svg += rect(b, c, a.pad, a.w);
-    if (a.label) { const w = a.label.length * 11.6 + 26, at = a.at || 'right'; let x = at === 'right' ? b[2] + 14 : at === 'left' ? b[0] - w - 14 : b[0], y = at === 'above' ? b[1] - 42 : at === 'below' ? b[3] + 12 : (b[1] + b[3]) / 2 - 15; x = Math.max(6, Math.min(1914 - w, x)); svg += chip(x, y, a.label, c); } });
+  let svg = ''; const taken = (o.ann || []).map(a => { if (!a.box) throw new Error('a mark with no place on ' + path.basename(f)); return a.box; });
+  (o.ann || []).forEach(a => { used.push({ file: f, box: a.box }); const c = a.c || W, b = a.box;
+    svg += a.under ? `<rect x="${b[0]}" y="${b[3] - cut - 2}" width="${b[2] - b[0]}" height="5" fill="${c}"/>` : rect([b[0], b[1] - cut, b[2], b[3] - cut], c, a.pad, a.w);
+    if (a.label) { const w = Math.round(a.label.length * 13.2 + 30), r = place(f, b, w, a.at, cut, taken); taken.push(r); labels.push({ file: f, rect: r, text: a.label });
+      const mx = Math.max(b[0], Math.min(b[2], (r[0] + r[2]) / 2)), my = Math.max(b[1], Math.min(b[3], (r[1] + r[3]) / 2)); if (Math.hypot(mx - (r[0] + r[2]) / 2, my - (r[1] + r[3]) / 2) > w / 2 + 40) svg += `<line x1="${(r[0] + r[2]) / 2}" y1="${(r[1] + r[3]) / 2 - cut}" x2="${mx}" y2="${my - cut}" stroke="${c}" stroke-width="3" stroke-dasharray="7 6"/>`;
+      svg += chipSvg(r[0], r[1] - cut, a.label, c); } });
   return frame(`<img src="${img(f)}" style="top:${-cut}px;width:1920px"><svg width="1920" height="${STAGE}" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`, { tag: o.tag || TAG.vsc, step: o.step, bar: o.bar });
 }
+/** a text drawn in an illustration as coming from the screen or a log: cards.js checks it really stands in that source */
+function quote(text, source) { quotes.push({ text: String(text), source: String(source) }); return String(text); }
+/** the full screen grown towards the rows that matter (k = 0..1) */
+function growStill(o) { const f = stillPath(o.still, o.dir), t = o.target, sT = Math.min(1.9, 1880 / (t[2] - t[0] + 40), 700 / (t[3] - t[1] + 40)), s = 1 + (Math.max(1, sT) - 1) * o.k;
+  const cx = (t[0] + t[2]) / 2, cy = (t[1] + t[3]) / 2, tx = (960 - cx) * o.k, ty = (STAGE / 2 + CUT - cy) * o.k, x = 960 - 960 * s + tx - (s - 1) * (cx - 960) * o.k, y = -CUT;
+  const left = Math.min(0, Math.max(1920 - 1920 * s, (1 - o.k) * 0 + o.k * (960 - cx * s))), top = Math.min(0, Math.max(STAGE - 800 * s, -CUT * (1 - o.k) + o.k * (STAGE / 2 - cy * s)));
+  return frame(`<img src="${img(f)}" style="left:${left}px;top:${top}px;width:${1920 * s}px">`, { tag: TAG.vsc, step: o.step, bar: 'the lines that matter' }); }
+/** the rows that matter, enlarged: each screen row cut into pieces that fit, stacked, with bars under the words being spoken about. rows = [{t, r}] from the still's own screen text */
+function zoomRows(o) {
+  const f = stillPath(o.still, o.dir), MAXC = o.maxc || 82, pieces = [];
+  o.rows.forEach((row, ri) => { const t = row.t, cw = (row.r[2] - row.r[0]) / t.length; let a = 0;
+    while (a < t.length) { let b = row.whole ? t.length : Math.min(t.length, a + MAXC); if (b < t.length) { const sp = Math.max(t.lastIndexOf(' ', b), t.lastIndexOf('|', b)); if (sp > a + 30) b = sp + 1; } pieces.push({ ri, a, b, cw, row }); a = b; } });
+  const maxPx = Math.max(...pieces.map(p => (p.b - p.a) * p.cw)) + 16, rh = o.rows[0].r[3] - o.rows[0].r[1], need = (o.labels || []).length * 62 + 40;
+  const s = Math.min(2.4, 1810 / maxPx, (STAGE - need - 60) / (pieces.length * (rh + 7))), H = rh * s, gap = 7 * s;
+  const total = pieces.length * (H + gap); let y = Math.max(24, (STAGE - total - need) / 2), html = '';
+  const x0 = Math.round((1920 - maxPx * s) / 2);
+  pieces.forEach(p => { const w = (p.b - p.a) * p.cw + 2, left = p.row.r[0] + p.a * p.cw - 1, cont = p.a > 0;
+    html += (cont ? `<div class="t" style="left:${x0 - 44}px;top:${y + 2}px;font-size:${Math.round(H * 0.6)}px;color:${DIM}">↳</div>` : '') + `<div style="position:absolute;left:${x0}px;top:${y}px;width:${w * s}px;height:${H}px;overflow:hidden;background:#181818"><img src="${img(f)}" style="position:absolute;max-width:none;left:${-left * s}px;top:${-p.row.r[1] * s}px;width:${1920 * s}px"></div>`;
+    (o.marks || []).forEach(m => { if (!m.row.test(p.row.t)) return; const g = m.re.exec(p.row.t); if (!g) return; const i = Math.max(p.a, g.index), j = Math.min(p.b, g.index + g[0].length); if (j <= i) return; html += `<div style="position:absolute;left:${x0 + (1 + (i - p.a) * p.cw) * s}px;top:${y + H - 1}px;width:${(j - i) * p.cw * s}px;height:6px;background:${m.c}"></div>`; });
+    y += H + gap; });
+  (o.marks || []).forEach(m => { if (!o.rows.some(r => m.row.test(r.t) && m.re.test(r.t))) throw new Error('mark ' + m.re + ' finds nothing on ' + o.still); });
+  y += 26; (o.labels || []).forEach(l => { html += `<div class="t" style="left:${x0}px;top:${y}px;font-size:34px;font-weight:700;color:#0b0f17;background:${l[1]};padding:4px 22px;border-radius:26px">${esc(l[0])}</div>`; y += 62; });
+  return frame(html, { tag: 'THE REAL VS CODE · enlarged', step: o.step, bar: o.bar });
+}
+/** the same rows as an enlarged crop at the top of a drawn panel */
+function rowsZoom(still, rows, o) { o = o || {}; const u = union(...rows.map(r => r.r)); return Object.assign({ still, region: [u[0] - 6, u[1] - 4, u[2] + 10, u[3] + 4], hl: [] }, o); }
 /**
  * A drawn illustration anchored to the real screen: zoom = [{ still|file, dir, region:[x0,y0,x1,y1] in still pixels, hl:[{id, box, c}], max (scale), y }] enlarged crops stacked at the top,
  * then the drawing (absolute html in stage coordinates), then lines from id to id: links = [[from, to, colour, 'down'|'side'|'up']].
@@ -60,4 +103,4 @@ n++;svg.innerHTML+='<path d="'+d+'" fill="none" stroke="'+k[2]+'" stroke-width="
 const union = (...bs) => { bs = bs.filter(Boolean); return [Math.min(...bs.map(b => b[0])), Math.min(...bs.map(b => b[1])), Math.max(...bs.map(b => b[2])), Math.max(...bs.map(b => b[3]))]; };
 const grow = (b, x, y) => [Math.max(0, b[0] - x), Math.max(0, b[1] - (y == null ? x : y)), Math.min(1920, b[2] + x), b[3] + (y == null ? x : y)];
 const full = inner => page(inner);
-module.exports = { used, OUT, O, B, G, R, W, DIM, MONO, HEAD, STAGE, CUT, esc, real, illus, union, grow, full, page, stillPath, bookPath, TAG };
+module.exports = { used, labels, quotes, quote, ink, INK, growStill, zoomRows, rowsZoom, OUT, O, B, G, R, W, DIM, MONO, HEAD, STAGE, CUT, esc, real, illus, union, grow, full, page, stillPath, bookPath, TAG };

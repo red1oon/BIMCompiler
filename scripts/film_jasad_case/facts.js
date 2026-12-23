@@ -14,14 +14,11 @@ const F = { head: git('rev-parse', 'HEAD').trim() };
   // the reference columns of tasks, as the dictionary holds them
   const q = cp.spawnSync('node', ['devtools/code-facts/code-facts.js', 'q', 'new Query("CF_Table","Name=?").setParameters("tasks").setSelectColumns("Columns","Source").list()', '--json'], { cwd: ROOT, encoding: 'utf8' });
   const row = JSON.parse(q.stdout)[0]; F.cols = row.Columns.split(', '); F.colsSource = row.Source; say('§FACT_COLUMNS table=tasks n=' + F.cols.length + ' source=' + F.colsSource + ' cols=' + F.cols.join(','));
-  // the engine's own text for the two calls of the take
-  const DS = require(path.join(ROOT, 'common', 'dict_save.js'));
-  F.newSql1 = DS.sqlOf('update', 'tasks', ['name'], ['task_id']); F.newSql2 = DS.sqlOf('update', 'tasks', ['schedule_start', 'schedule_finish', 'schedule_duration'], ['task_id']); say('§FACT_ENGINE_SQL first=' + JSON.stringify(F.newSql1) + ' second=' + JSON.stringify(F.newSql2));
-  F.refusedSrc = fs.readFileSync(path.join(ROOT, 'viewer/scene.js'), 'utf8').split('\n').slice(800, 802).map(l => l.trim()); say('§FACT_REFUSED_SRC viewer/scene.js:801-802 ' + JSON.stringify(F.refusedSrc));
-  F.pageTag = fs.readFileSync(path.join(ROOT, 'viewer/viewer.html'), 'utf8').split('\n')[137].trim(); say('§FACT_PAGE_TAG viewer/viewer.html:138 ' + JSON.stringify(F.pageTag));
+  // the columns of tasks as the code itself creates the table
+  const ddl = /CREATE TABLE IF NOT EXISTS tasks \(([^']*)\)'/.exec(fs.readFileSync(path.join(ROOT, 'viewer/schedule_author.js'), 'utf8')); F.codeCols = ddl[1].split(', ').map(x => x.split(' ')[0]); say('§FACT_CODE_COLUMNS viewer/schedule_author.js n=' + F.codeCols.length + ' ' + F.codeCols.join(','));
+  // the count the film calls "may only fall": its own line in ratchets.json
+  const RT = JSON.parse(fs.readFileSync(path.join(ROOT, 'devtools/code-facts/ratchets.json'), 'utf8')).ratchets.find(r => r.name === 'hand_written_row_saves'); F.gate = { direction: RT.direction, gate: RT.gate, what: RT.what.slice(0, 80) }; say('§FACT_GATE ' + JSON.stringify(F.gate));
   F.fileLines = fs.readFileSync(path.join(ROOT, FILE), 'utf8').split('\n').length;
-  // the sites file as committed: its last two rows (what a row looks like)
-  const sites = JSON.parse(git('show', 'HEAD:common/tests/dict_save_sites.json')).sites; F.sitesBefore = sites.length; F.sitesTail = sites.slice(-2).map(s => ({ file: s.file, line: s.line, fn: s.fn, table: s.table, verb: s.verb, sql: s.sql })); say('§FACT_SITES rows_at_head=' + F.sitesBefore);
   // the recorded ratchet steps
   const RM = fs.readFileSync(path.join(REPO, 'prompts', 'JASAD_ROADMAP.md'), 'utf8').split('\n'), steps = [];
   RM.forEach((l, i) => { const m = /`hand_written_row_saves` (\d+) → \*\*(\d+)\*\*/.exec(l); if (m) steps.push({ from: +m[1], to: +m[2], line: i + 1 }); });
@@ -29,19 +26,6 @@ const F = { head: git('rev-parse', 'HEAD').trim() };
   // the course
   const X = JSON.parse(fs.readFileSync(path.join(REPO, 'scripts', 'jasad_course', 'exercises.json'), 'utf8')); F.book = { exercises: X.exercises.length, units: X.units.map(u => u.title), measured: X.meta.commit, hasCase: X.exercises.some(e => /move a save/i.test(e.title)) };
   F.book.step = X.exercises.find(e => e.id === '3.2').steps[4]; say('§FACT_BOOK exercises=' + F.book.exercises + ' units=' + F.book.units.length + ' case_study_exercise_in_book=' + (F.book.hasCase ? 'Y' : 'N') + ' book_measured_on=' + F.book.measured);
-  // W-DICT-SAVE once more, silently, on the two edits exactly as typed in the take, for its per-site rows
-  const sv = P.rd('shots_vsc.log'), typed = id => JSON.parse(new RegExp('^§FILM_TYPED id=' + id + ' lines=(.*)$', 'm').exec(sv)[1]);
-  const edit = (from, lines) => { const f = path.join(ROOT, FILE), L = fs.readFileSync(f, 'utf8').split('\n'); L.splice(from - 1, lines.length, ...lines); fs.writeFileSync(f, L.join('\n')); };
-  try {
-    const run = a => cp.spawnSync('node', a, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 });
-    run(['scripts/dict_save_freeze.js', FILE + ':211']); edit(211, typed('type1').map(l => l.replace('nam: name', 'name: name')));
-    run(['scripts/dict_save_freeze.js', '--rev', 'HEAD', FILE + ':180']); edit(180, typed('type2'));
-    F.sameDiff = P.cmd('diff').body.join('\n').replace(/^index .*$/m, '').trim() === git('diff', '-U0', FILE).replace(/^index .*$/m, '').trim();
-    const lf = path.join(OUT, 'w_full.log'), w = run(['common/tests/witness_dict_save.js', '--log', lf]); const full = fs.readFileSync(lf, 'utf8').split('\n');
-    const site = at => JSON.parse(full.filter(l => l.includes('"at":"' + at + '"') && l.trim().startsWith('site ')).pop().trim().slice(5));
-    F.site211 = site(FILE + ':211'); F.site180 = site(FILE + ':180'); F.witnessLine = (full.filter(l => /^§DICT_SAVE_W /.test(l)).pop() || ''); fs.writeFileSync(lf, full.filter(l => /^§DICT_SAVE_W |schedule_author_ui\.js:(180|211)"/.test(l)).join('\n') + '\n');
-    say('§FACT_WITNESS_ROWS exit=' + w.status + ' same_diff_as_the_take=' + F.sameDiff + ' site211=' + JSON.stringify(F.site211)); say('§FACT_WITNESS_ROWS site180=' + JSON.stringify(F.site180)); say('§FACT_WITNESS_LINE ' + F.witnessLine.slice(0, 600));
-  } finally { git('checkout', '-q', '--', '.'); }
   F.clean = git('status', '--short').trim(); say('§FACT_CLEAN tree after the take and this run: ' + (F.clean || 'clean (git status prints nothing)') + ' · the take\'s own last `git status --short` printed ' + P.cmd('status').body.length + ' lines');
   // the guide link: the course book, the exercise the tour shows
   const URL_ = 'https://red1oon.github.io/BIMCompiler/JASADCourse/';

@@ -9,7 +9,7 @@ import glob, subprocess
 # Not in the repo: the folder holds the FLACs and their license.txt (set KEY_SAMPLES to move it). Six presses for the typed characters, the seventh (a longer press) for the return key. No synthesis: a missing folder fails.
 SAMP = os.path.expanduser(os.environ.get('KEY_SAMPLES', '~/.local/share/film_narration/keys_eklee'))
 def load(f, cut):
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', '48000', '-t', str(cut), '-f', 'f32le', '-'], capture_output=True).stdout
+    raw = subprocess.run(['ffmpeg', '-threads', '2', '-v', 'error', '-i', f, '-ac', '1', '-ar', '48000', '-t', str(cut), '-f', 'f32le', '-'], capture_output=True).stdout
     a = np.frombuffer(raw, dtype='<f4').astype(np.float64); n = int(0.01 * 48000); a[-n:] *= np.linspace(1, 0, n); return a
 files = sorted(glob.glob(SAMP + '/eklee-KeyPressMac0*.flac'))
 if len(files) != 7: print('§KEYS_FAIL the folder %s holds %d key samples, not 7 (real recordings are required; nothing is synthesised)' % (SAMP, len(files))); sys.exit(1)

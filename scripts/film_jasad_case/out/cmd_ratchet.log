@@ -12,4 +12,4 @@ table_contract_undeclared  0         0     SAME
 9 row(s)
 §RATCHET_GATE ratchets=9 measured=9 not_measured=0 same=8 better=1 worse=0 failed=0 no_baseline=0 verdict=PASS
 §EXIT 0
-§SECONDS 217.6
+§SECONDS 200.3

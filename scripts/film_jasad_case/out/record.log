@@ -1,85 +1,111 @@
-§FILM_CUE beat=cover t=0.000 frames=108 typing=0 answer_hold_frames=108 x1
-§FILM_CUE beat=a1 t=4.500 frames=462 typing=178 answer_hold_frames=999 x0
-§FILM_STAGE beat=a1 n=0 t=11.917 phrase="Not with the line"
-§FILM_STAGE beat=a1 n=1 t=19.125 phrase="With the table it writes"
-§FILM_STAGE beat=a1 n=2 t=21.500 phrase="places read that table"
-§FILM_CUE beat=a1b t=23.750 frames=279 typing=128 answer_hold_frames=999 x0
-§FILM_STAGE beat=a1b n=0 t=29.083 phrase="who reads it"
-§FILM_STAGE beat=a1b n=1 t=30.583 phrase="file by file"
-§FILM_STAGE beat=a1b n=2 t=31.500 phrase="The biggest box"
-§FILM_CUE beat=a2 t=35.375 frames=236 typing=48 answer_hold_frames=999 x0
-§FILM_STAGE beat=a2 n=0 t=37.375 phrase="Orange"
-§FILM_STAGE beat=a2 n=1 t=41.000 phrase="Keep this picture"
-§FILM_CUE beat=b1 t=45.208 frames=363 typing=90 answer_hold_frames=999 x0
-§FILM_STAGE beat=b1 n=0 t=48.958 phrase="Keep the old statement"
-§FILM_STAGE beat=b1 n=1 t=52.750 phrase="its text"
-§FILM_STAGE beat=b1 n=2 t=55.042 phrase="question marks was given"
-§FILM_STAGE beat=b1 n=3 t=56.750 phrase="The proof is made against this"
-§FILM_CUE beat=b2 t=60.333 frames=217 typing=86 answer_hold_frames=999 x0
-§FILM_STAGE beat=b2 n=0 t=63.917 phrase="Some saves it refuses"
-§FILM_STAGE beat=b2 n=1 t=65.958 phrase="says why"
-§FILM_CUE beat=c1 t=69.375 frames=300 typing=88 answer_hold_frames=999 x0
-§FILM_STAGE beat=c1 n=0 t=73.042 phrase="Now the save names its table"
-§FILM_STAGE beat=c1 n=1 t=75.625 phrase="each column beside its value"
-§FILM_CUE beat=c2 t=81.875 frames=403 typing=132 answer_hold_frames=999 x0
-§FILM_STAGE beat=c2 n=0 t=87.375 phrase="S Q Lite itself was asked"
-§FILM_STAGE beat=c2 n=1 t=93.792 phrase="no such column"
-§FILM_STAGE beat=c2 n=2 t=96.167 phrase="nearest names"
-§FILM_CUE beat=c3 t=98.667 frames=116 typing=32 answer_hold_frames=999 x0
-§FILM_STAGE beat=c3 n=0 t=100.000 phrase="Put it right"
-§FILM_STAGE beat=c3 n=1 t=101.750 phrase="the row is gone"
-§FILM_CUE beat=d1 t=103.500 frames=475 typing=178 answer_hold_frames=999 x0
-§FILM_STAGE beat=d1 n=0 t=110.917 phrase="it says why"
-§FILM_STAGE beat=d1 n=1 t=116.958 phrase="A file moves all its row saves"
-§FILM_CUE beat=d2 t=123.292 frames=402 typing=176 answer_hold_frames=999 x0
-§FILM_STAGE beat=d2 n=0 t=130.625 phrase="So read the old line"
-§FILM_CUE beat=d2b t=140.042 frames=358 typing=192 answer_hold_frames=999 x0
-§FILM_STAGE beat=d2b n=0 t=148.042 phrase="paired only by their position"
-§FILM_STAGE beat=d2b n=1 t=150.917 phrase="Now each column"
-§FILM_CUE beat=d3 t=154.958 frames=599 typing=288 answer_hold_frames=999 x0
-§FILM_STAGE beat=d3 n=0 t=166.958 phrase="the check runs the old statement"
-§FILM_STAGE beat=d3 n=1 t=174.042 phrase="compares the text"
-§FILM_STAGE beat=d3 n=2 t=176.958 phrase="saves, each the same"
-§FILM_CUE beat=d4 t=179.917 frames=245 typing=100 answer_hold_frames=999 x0
-§FILM_STAGE beat=d4 n=0 t=184.083 phrase="Hand-written saves left"
-§FILM_STAGE beat=d4 n=1 t=187.667 phrase="may only fall"
-§FILM_CUE beat=d5 t=190.125 frames=374 typing=144 answer_hold_frames=999 x0
-§FILM_STAGE beat=d5 n=0 t=196.125 phrase="so build it again"
-§FILM_STAGE beat=d5 n=1 t=200.708 phrase="The same picture"
-§FILM_CUE beat=e1 t=205.708 frames=401 typing=134 answer_hold_frames=999 x0
-§FILM_STAGE beat=e1 n=0 t=211.292 phrase="still names the old version"
-§FILM_STAGE beat=e1 n=1 t=218.583 phrase="names the command"
-§FILM_CUE beat=e1b t=222.417 frames=362 typing=192 answer_hold_frames=999 x0
-§FILM_STAGE beat=e1b n=0 t=230.417 phrase="shows the change first"
-§FILM_STAGE beat=e1b n=1 t=233.583 phrase="We do not apply it"
-§FILM_CUE beat=e2 t=237.500 frames=249 typing=120 answer_hold_frames=999 x0
-§FILM_STAGE beat=e2 n=0 t=242.500 phrase="Put it back"
-§FILM_STAGE beat=e2 n=1 t=245.583 phrase="prints nothing"
-§FILM_CUE beat=limits t=247.875 frames=258 typing=0 answer_hold_frames=258 x1
-§FILM_CUE beat=recap t=258.625 frames=168 typing=0 answer_hold_frames=168 x1
-§FILM_CUE beat=f1 t=265.625 frames=247 typing=0 answer_hold_frames=999 x0
-§FILM_STAGE beat=f1 n=0 t=265.625 phrase="Where do I practise this"
-§FILM_STAGE beat=f1 n=1 t=268.167 phrase="In the course book"
-§FILM_STAGE beat=f1 n=2 t=270.833 phrase="read the code"
-§FILM_STAGE beat=f1 n=3 t=271.833 phrase="trust a change"
-§FILM_STAGE beat=f1 n=4 t=272.875 phrase="change it and put it back"
-§FILM_CUE beat=f2 t=275.917 frames=273 typing=0 answer_hold_frames=999 x0
-§FILM_STAGE beat=f2 n=0 t=275.917 phrase="Every exercise"
-§FILM_STAGE beat=f2 n=1 t=279.542 phrase="On the left"
-§FILM_STAGE beat=f2 n=2 t=280.417 phrase="what to type"
-§FILM_STAGE beat=f2 n=3 t=281.583 phrase="what you should see"
-§FILM_STAGE beat=f2 n=4 t=282.958 phrase="On the right"
-§FILM_CUE beat=f3 t=287.292 frames=310 typing=0 answer_hold_frames=999 x0
-§FILM_STAGE beat=f3 n=0 t=287.292 phrase="Nobody types the answers"
-§FILM_STAGE beat=f3 n=1 t=291.750 phrase="A script runs"
-§FILM_STAGE beat=f3 n=2 t=294.208 phrase="draws its picture"
-§FILM_CUE beat=f4 t=300.208 frames=338 typing=72 answer_hold_frames=999 x0
-§FILM_STAGE beat=f4 n=0 t=303.208 phrase="Tick the sheet"
-§FILM_STAGE beat=f4 n=1 t=305.250 phrase="The answers are at the back"
-§FILM_STAGE beat=f4 n=2 t=307.208 phrase="It prints as a book"
-§FILM_STAGE beat=f4 n=3 t=309.667 phrase="a command sets a new exercise"
-§FILM_CUE beat=f5 t=314.292 frames=156 typing=0 answer_hold_frames=156 x1
-§FILM_CUE beat=trial t=320.792 frames=95 typing=0 answer_hold_frames=95 x1
-§FILM_CUE beat=close t=324.750 frames=240 typing=0 answer_hold_frames=240 x1
-§FILM_KEYS typed=441 returns=27
-§FILM_DONE dur=334.750 frames=8034 planned=8034
+§FILM_CUE beat=cover t=0.000 frames=72 typing=0 answer_hold_frames=72 x1
+§FILM_CUE beat=a0 t=3.000 frames=279 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=a0 line=0 t=3.000 tag=real:desk
+§FILM_STAGE beat=a0 line=1 t=11.250 tag=real:desk
+§FILM_CUE beat=a1 t=14.625 frames=368 typing=114 answer_hold_frames=999 x0
+§FILM_STAGE beat=a1 line=0 t=19.375 tag=real:impact_out
+§FILM_STAGE beat=a1 line=1 t=23.458 tag=real:impact_out
+§FILM_STAGE beat=a1 line=2 t=27.333 tag=draw:I-MAP
+§FILM_CUE beat=a1b t=29.958 frames=291 typing=120 answer_hold_frames=999 x0
+§FILM_STAGE beat=a1b line=0 t=34.958 tag=real:map_out
+§FILM_STAGE beat=a1b line=1 t=37.625 tag=draw:I-MAP2
+§FILM_CUE beat=a2 t=42.083 frames=246 typing=40 answer_hold_frames=999 x0
+§FILM_STAGE beat=a2 line=0 t=43.750 tag=real:panel_before
+§FILM_STAGE beat=a2 line=1 t=48.833 tag=draw:I-SAME
+§FILM_CUE beat=b1 t=52.333 frames=478 typing=76 answer_hold_frames=999 x0
+§FILM_STAGE beat=b1 line=0 t=55.500 tag=real:freeze1_out
+§FILM_STAGE beat=b1 line=1 t=57.208 tag=real:freeze1_out
+§FILM_STAGE beat=b1 line=2 t=62.250 tag=draw:I-KEEP
+§FILM_STAGE beat=b1 line=3 t=67.125 tag=draw:I-SWAP
+§FILM_CUE beat=c0 t=72.250 frames=241 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=c0 line=0 t=72.250 tag=real:desk
+§FILM_STAGE beat=c0 line=1 t=77.208 tag=real:desk
+§FILM_CUE beat=c1 t=82.292 frames=257 typing=68 answer_hold_frames=999 x0
+§FILM_STAGE beat=c1 line=0 t=85.125 tag=real:typed1
+§FILM_STAGE beat=c1 line=1 t=90.000 tag=draw:I-POSITION
+§FILM_CUE beat=c2 t=93.000 frames=212 typing=36 answer_hold_frames=999 x0
+§FILM_STAGE beat=c2 line=0 t=94.500 tag=real:problems1
+§FILM_STAGE beat=c2 line=1 t=98.500 tag=real:problems1
+§FILM_CUE beat=c2b t=101.833 frames=213 typing=58 answer_hold_frames=999 x0
+§FILM_STAGE beat=c2b line=0 t=104.250 tag=real:advise_out
+§FILM_STAGE beat=c2b line=1 t=108.750 tag=draw:I-NEAREST
+§FILM_CUE beat=c3 t=110.708 frames=108 typing=30 answer_hold_frames=999 x0
+§FILM_STAGE beat=c3 line=0 t=111.958 tag=real:problems2
+§FILM_CUE beat=d1 t=115.208 frames=481 typing=142 answer_hold_frames=999 x0
+§FILM_STAGE beat=d1 line=0 t=121.125 tag=real:w1_out
+§FILM_STAGE beat=d1 line=1 t=122.333 tag=real:w1_out
+§FILM_STAGE beat=d1 line=2 t=126.625 tag=real:w1_out
+§FILM_STAGE beat=d1 line=3 t=131.833 tag=draw:I-HALF
+§FILM_CUE beat=d2 t=135.250 frames=176 typing=76 answer_hold_frames=999 x0
+§FILM_STAGE beat=d2 line=0 t=138.417 tag=real:freeze2x_out
+§FILM_CUE beat=d2r t=142.583 frames=204 typing=84 answer_hold_frames=999 x0
+§FILM_STAGE beat=d2r line=0 t=146.083 tag=real:freeze2_out
+§FILM_CUE beat=d2b t=151.083 frames=308 typing=158 answer_hold_frames=999 x0
+§FILM_STAGE beat=d2b line=0 t=157.667 tag=draw:I-BEFORE
+§FILM_STAGE beat=d2b line=1 t=160.875 tag=draw:I-AFTER
+§FILM_CUE beat=d2c t=163.917 frames=99 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=d2c line=0 t=163.917 tag=real:line188
+§FILM_CUE beat=d2d t=168.042 frames=249 typing=80 answer_hold_frames=999 x0
+§FILM_STAGE beat=d2d line=0 t=171.375 tag=real:dry188_out
+§FILM_CUE beat=d3a t=178.417 frames=138 typing=60 answer_hold_frames=999 x0
+§FILM_STAGE beat=d3a line=0 t=180.917 tag=real:diff_out
+§FILM_CUE beat=d3b t=184.167 frames=185 typing=142 answer_hold_frames=999 x0
+§FILM_STAGE beat=d3b line=0 t=190.083 tag=real:w2_out
+§FILM_CUE beat=d3s t=191.875 frames=271 typing=176 answer_hold_frames=999 x0
+§FILM_STAGE beat=d3s line=0 t=199.208 tag=real:sqlprint_out
+§FILM_CUE beat=d3c t=203.167 frames=498 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=d3c line=0 t=203.167 tag=draw:P1
+§FILM_STAGE beat=d3c line=1 t=206.250 tag=draw:P2
+§FILM_STAGE beat=d3c line=2 t=208.625 tag=draw:P3
+§FILM_STAGE beat=d3c line=3 t=214.833 tag=draw:P4
+§FILM_STAGE beat=d3c line=4 t=218.250 tag=real:w2_out
+§FILM_CUE beat=d4 t=223.917 frames=323 typing=64 answer_hold_frames=999 x0
+§FILM_STAGE beat=d4 line=0 t=226.583 tag=real:ratchet_out
+§FILM_STAGE beat=d4 line=1 t=232.583 tag=real:ratchet_out
+§FILM_STAGE beat=d4 line=2 t=234.208 tag=draw:I-RATCHET
+§FILM_CUE beat=d5a t=237.375 frames=136 typing=30 answer_hold_frames=999 x0
+§FILM_STAGE beat=d5a line=0 t=238.625 tag=real:pal_dict
+§FILM_CUE beat=d5b t=243.042 frames=159 typing=46 answer_hold_frames=999 x0
+§FILM_STAGE beat=d5b line=0 t=244.958 tag=real:panel_after
+§FILM_STAGE beat=d5b line=1 t=247.125 tag=draw:I-SAME2
+§FILM_CUE beat=e1 t=249.667 frames=370 typing=104 answer_hold_frames=999 x0
+§FILM_STAGE beat=e1 line=0 t=254.000 tag=real:manifest_out
+§FILM_STAGE beat=e1 line=1 t=256.667 tag=draw:I-VERSION
+§FILM_STAGE beat=e1 line=2 t=262.333 tag=real:manifest_out
+§FILM_CUE beat=e1b t=265.083 frames=320 typing=108 answer_hold_frames=999 x0
+§FILM_STAGE beat=e1b line=0 t=269.583 tag=real:bump_ask
+§FILM_STAGE beat=e1b line=1 t=274.167 tag=real:bump_out
+§FILM_CUE beat=e2a t=278.417 frames=81 typing=44 answer_hold_frames=999 x0
+§FILM_STAGE beat=e2a line=0 t=280.250 tag=real:pre_status_out
+§FILM_CUE beat=e2b t=281.792 frames=271 typing=70 answer_hold_frames=999 x0
+§FILM_STAGE beat=e2b line=0 t=284.708 tag=real:status_out
+§FILM_STAGE beat=e2b line=1 t=290.958 tag=real:status_out
+§FILM_CUE beat=answer t=293.083 frames=445 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=answer line=0 t=293.083 tag=card:answer
+§FILM_STAGE beat=answer line=1 t=296.167 tag=card:answer
+§FILM_STAGE beat=answer line=2 t=302.250 tag=card:answer
+§FILM_STAGE beat=answer line=3 t=306.458 tag=card:answer
+§FILM_CUE beat=limits t=311.625 frames=211 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=limits line=0 t=311.625 tag=card:limits
+§FILM_STAGE beat=limits line=1 t=316.125 tag=card:limits
+§FILM_CUE beat=recap1 t=320.417 frames=108 typing=0 answer_hold_frames=108 x1
+§FILM_CUE beat=recap2 t=324.917 frames=108 typing=0 answer_hold_frames=108 x1
+§FILM_CUE beat=f1 t=329.417 frames=225 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=f1 line=0 t=329.417 tag=book:cover
+§FILM_STAGE beat=f1 line=1 t=331.917 tag=book:contents
+§FILM_STAGE beat=f1 line=2 t=334.917 tag=book:contents3
+§FILM_CUE beat=f2 t=338.792 frames=199 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=f2 line=0 t=338.792 tag=book:ex_step
+§FILM_STAGE beat=f2 line=1 t=344.833 tag=book:ex_step
+§FILM_CUE beat=f3 t=347.083 frames=144 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=f3 line=0 t=347.083 tag=draw:BOOK
+§FILM_CUE beat=f4 t=353.083 frames=97 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=f4 line=0 t=353.083 tag=book:pdf
+§FILM_CUE beat=f5 t=357.125 frames=212 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=f5 line=0 t=357.125 tag=card:next
+§FILM_STAGE beat=f5 line=1 t=362.625 tag=card:next
+§FILM_CUE beat=trial t=365.958 frames=85 typing=0 answer_hold_frames=999 x0
+§FILM_STAGE beat=trial line=0 t=365.958 tag=card:trial
+§FILM_CUE beat=close t=369.500 frames=168 typing=0 answer_hold_frames=168 x1
+§FILM_KEYS typed=497 returns=26
+§FILM_DONE dur=376.500 frames=9036 planned=9036

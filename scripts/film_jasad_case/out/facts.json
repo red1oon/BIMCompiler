@@ -1,5 +1,5 @@
 {
- "head": "335ae5921b113f9b18deed712fdec7cdfef74578",
+ "head": "b22f01fd8617de602920d5402aaac4ee643f6b27",
  "cols": [
   "task_id",
   "schedule_id",
@@ -10,33 +10,32 @@
   "status"
  ],
  "colsSource": "db:Clinic_meta.db",
- "newSql1": "UPDATE tasks SET name=? WHERE task_id=?",
- "newSql2": "UPDATE tasks SET schedule_start=?,schedule_finish=?,schedule_duration=? WHERE task_id=?",
- "refusedSrc": [
-  "var stmt = db.prepare(\"INSERT INTO staffage_instances VALUES (?,?,?,?,?,?)\");",
-  "rows.forEach(function(r) { stmt.run(r); });"
+ "codeCols": [
+  "task_id",
+  "schedule_id",
+  "wbs_parent",
+  "name",
+  "predefined_type",
+  "is_summary",
+  "schedule_start",
+  "schedule_finish",
+  "schedule_duration",
+  "early_start",
+  "early_finish",
+  "late_start",
+  "late_finish",
+  "free_float",
+  "total_float",
+  "is_critical",
+  "resource",
+  "status"
  ],
- "pageTag": "<link rel=\"preload\" as=\"script\" href=\"schedule_author_ui.js?v=fd0e2d74\" media=\"(min-device-width: 1024px)\">",
+ "gate": {
+  "direction": "down",
+  "gate": true,
+  "what": "hand-written statements of the Viewer and the Modeller that save plain rows, the"
+ },
  "fileLines": 536,
- "sitesBefore": 117,
- "sitesTail": [
-  {
-   "file": "modeller/tools/extract_ifc2db.js",
-   "line": 93,
-   "fn": "main",
-   "table": "storey_elevation",
-   "verb": "insertIgnore",
-   "sql": "INSERT OR IGNORE INTO storey_elevation VALUES (?,?,?,?)"
-  },
-  {
-   "file": "modeller/tools/extract_ifc2db.js",
-   "line": 93,
-   "fn": "main",
-   "table": "spatial_structure",
-   "verb": "insertIgnore",
-   "sql": "INSERT OR IGNORE INTO spatial_structure (guid,type,name,parent_guid,object_type,predefined_type,elevation) VALUES (?,?,?,?,?,?,?)"
-  }
- ],
  "history": [
   200,
   177,
@@ -69,38 +68,6 @@
    }
   }
  },
- "sameDiff": true,
- "site211": {
-  "site": 118,
-  "at": "viewer/schedule_author_ui.js:211",
-  "fn": "renamePhase",
-  "table": "tasks",
-  "verb": "update",
-  "via": "run",
-  "schema": "viewer/import_db_builder.js:174 = viewer/schedule_author.js:632 = viewer/schedule_author.js:647",
-  "steps": 4,
-  "changed": 3,
-  "same_rows": true,
-  "binding_same": true,
-  "text_same": true,
-  "dict_exact": true
- },
- "site180": {
-  "site": 119,
-  "at": "viewer/schedule_author_ui.js:180",
-  "fn": "applyDates",
-  "table": "tasks",
-  "verb": "update",
-  "via": "run",
-  "schema": "viewer/import_db_builder.js:174 = viewer/schedule_author.js:632 = viewer/schedule_author.js:647",
-  "steps": 4,
-  "changed": 3,
-  "same_rows": true,
-  "binding_same": true,
-  "text_same": true,
-  "dict_exact": true
- },
- "witnessLine": "§DICT_SAVE_W sites=119 files=27 tables=49 moved_proved=119/119 same_rows=119/119 binding_same=119/119 text_same=119/119 dict_exact=119/119 new=2 new_proved=2/2 new_fixtures=3/3 gone=0 steps=502 calls_with_row=121/121 calls_in_dictionary=121/121 frozen_same_as_commit=119/119 hand_writes_left=0 stays=15 stays_in_tree=15 contract=PASS(undeclared=0 lost=0) page_loads_engine=Y(viewer,modeller,ifc_open_worker) fixtures=7/7 verbs_proved=6/6 engine_bytes=5249 planted=19/19 red=12/12 verdict=PASS",
  "clean": "",
  "guide": {
   "url": "https://red1oon.github.io/BIMCompiler/JASADCourse/#ex-3-2",

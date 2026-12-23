@@ -1,29 +1,43 @@
-§CARD beat=cover entries=1 real= ill= overflow_px=0
-§CARD beat=a1 entries=43 real=desk,impact_out ill=I-MAP overflow_px=0
-§CARD beat=a1b entries=50 real=map_out ill=I-MAP overflow_px=0
-§CARD beat=a2 entries=4 real=pal_touch,panel_before ill=I-SAME overflow_px=0
-§CARD beat=b1 entries=29 real=freeze1_out ill=I-KEEP,I-POSITION overflow_px=0
-§CARD beat=b2 entries=25 real=refused_out ill=I-REFUSED overflow_px=0
-§CARD beat=c1 entries=26 real=typed1 ill=I-POSITION overflow_px=0
-§CARD beat=c2 entries=20 real=problems1,advise_out ill=I-NEAREST overflow_px=0
-§CARD beat=c3 entries=5 real=fix_typed,problems2 ill= overflow_px=0
-§CARD beat=d1 entries=51 real=w1_out ill=I-HALF overflow_px=0
-§CARD beat=d2 entries=54 real=freeze2x_out,freeze2_out ill= overflow_px=0
-§CARD beat=d2b entries=49 real=old180,typed2 ill=I-POSITION overflow_px=0
-§CARD beat=d3 entries=69 real=diff_out,w2_out ill=I-PROOF overflow_px=0
-§CARD beat=d4 entries=12 real=ratchet_out ill=I-RATCHET overflow_px=0
-§CARD beat=d5 entries=7 real=pal_dict,dict_done,panel_after ill=I-SAME overflow_px=0
-§CARD beat=e1 entries=32 real=manifest_out ill=I-VERSION overflow_px=0
-§CARD beat=e1b entries=29 real=pal_bump,bump_ask,bump_out ill= overflow_px=0
-§CARD beat=e2 entries=27 real=pre_status_out,status_out ill= overflow_px=0
-§CARD beat=limits entries=1 real= ill= overflow_px=0
-§CARD beat=recap entries=1 real= ill= overflow_px=0
-§CARD beat=f1 entries=5 real=contents ill= overflow_px=0
-§CARD beat=f2 entries=5 real=ex_step ill= overflow_px=0
-§CARD beat=f3 entries=3 real=ex_step ill=A book that is generated overflow_px=0
-§CARD beat=f4 entries=28 real=drill_out,sheet,answers ill= overflow_px=0
-§CARD beat=f5 entries=1 real= ill= overflow_px=0
-§CARD beat=trial entries=1 real= ill= overflow_px=0
-§CARD beat=close entries=1 real= ill= overflow_px=0
-§BOXCHECK boxes_on_real_screens=57 with_nothing_under_them=0 orange_pixels_on_the_writes_tile=666,666 OK
-§CARDS_DONE beats=27 stills=574 too_tall=0 key_cues=441 return_cues=27 lines_drawn=56 line_ends_missing=0 boxcheck=OK
+§CARD beat=cover entries=1 lines=0 real= ill= overflow_px=0
+§CARD beat=a0 entries=2 lines=2 real=desk ill= overflow_px=0
+§CARD beat=a1 entries=45 lines=3 real=impact_out ill=I-MAP overflow_px=0
+§CARD beat=a1b entries=52 lines=2 real=map_out ill=I-MAP2 overflow_px=0
+§CARD beat=a2 entries=4 lines=2 real=pal_touch,panel_before ill=I-SAME overflow_px=0
+§CARD beat=b1 entries=32 lines=4 real=freeze1_out ill=I-KEEP,I-SWAP overflow_px=0
+§CARD beat=c0 entries=2 lines=2 real=desk ill= overflow_px=0
+§CARD beat=c1 entries=25 lines=2 real=typed1 ill=I-POSITION overflow_px=0
+§CARD beat=c2 entries=4 lines=2 real=problems1 ill= overflow_px=0
+§CARD beat=c2b entries=21 lines=2 real=advise_out ill=I-NEAREST overflow_px=0
+§CARD beat=c3 entries=4 lines=1 real=fix_typed,problems2 ill= overflow_px=0
+§CARD beat=d1 entries=56 lines=4 real=w1_out ill=I-HALF overflow_px=0
+§CARD beat=d2 entries=29 lines=1 real=freeze2x_out ill= overflow_px=0
+§CARD beat=d2r entries=33 lines=1 real=freeze2_out ill= overflow_px=0
+§CARD beat=d2b entries=49 lines=2 real=old180,typed2 ill=I-BEFORE,I-AFTER overflow_px=0
+§CARD beat=d2c entries=1 lines=1 real=line188 ill= overflow_px=0
+§CARD beat=d2d entries=31 lines=1 real=dry188_out ill= overflow_px=0
+§CARD beat=d3a entries=21 lines=1 real=diff_out ill= overflow_px=0
+§CARD beat=d3b entries=53 lines=1 real=w2_out ill= overflow_px=0
+§CARD beat=d3s entries=79 lines=1 real=sqlprint_out ill= overflow_px=0
+§CARD beat=d3c entries=5 lines=5 real=diff_out,freeze1_out,sqlprint_out,w2_out ill=I-PROOF overflow_px=0
+§CARD beat=d4 entries=16 lines=3 real=ratchet_out ill=I-RATCHET overflow_px=0
+§CARD beat=d5a entries=3 lines=1 real=pal_dict ill= overflow_px=0
+§CARD beat=d5b entries=4 lines=2 real=dict_done,panel_after ill=I-SAME2 overflow_px=0
+§CARD beat=e1 entries=36 lines=3 real=manifest_out ill=I-VERSION overflow_px=0
+§CARD beat=e1b entries=28 lines=2 real=pal_bump,bump_ask,bump_out ill= overflow_px=0
+§CARD beat=e2a entries=13 lines=1 real=pre_status_out ill= overflow_px=0
+§CARD beat=e2b entries=22 lines=2 real=putback_out,status_out ill= overflow_px=0
+§CARD beat=answer entries=4 lines=4 real= ill= overflow_px=0
+§CARD beat=limits entries=2 lines=2 real= ill= overflow_px=0
+§CARD beat=recap1 entries=1 lines=0 real= ill= overflow_px=0
+§CARD beat=recap2 entries=1 lines=0 real= ill= overflow_px=0
+§CARD beat=f1 entries=3 lines=3 real=contents ill= overflow_px=0
+§CARD beat=f2 entries=2 lines=2 real=ex_step ill= overflow_px=0
+§CARD beat=f3 entries=1 lines=1 real=ex_step ill=BOOK overflow_px=0
+§CARD beat=f4 entries=1 lines=1 real= ill= overflow_px=0
+§CARD beat=f5 entries=2 lines=2 real= ill= overflow_px=0
+§CARD beat=trial entries=1 lines=1 real= ill= overflow_px=0
+§CARD beat=close entries=1 lines=0 real= ill= overflow_px=0
+§BOXCHECK marks_on_real_screens=41 with_nothing_under_them=0 orange_pixels_on_the_writes_tile=666,666 OK
+§LABELCHECK labels_on_real_screens=19 covering_text=0 planted_label_on_text_reads=0.1755 (FAILED it, good) red=1/1 OK
+§QUOTECHECK quoted_texts=77 not_in_their_source=0 planted_name_over_nam=FAILED it (good) red=1/1 OK
+§CARDS_DONE beats=39 stills=672 too_tall=0 key_cues=497 return_cues=26 lines_drawn=19 line_ends_missing=0 boxcheck=OK labelcheck=OK quotecheck=OK

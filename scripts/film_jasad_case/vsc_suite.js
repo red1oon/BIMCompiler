@@ -33,11 +33,16 @@ const boxOf = async sel => { const f = await pageFrame(); return f.evaluate(sel 
 const TERMROWS = '.terminal-wrapper.active .xterm-rows > div', EDROWS = '.editor-group-container.active .view-line, .editor-instance .view-line';
 async function termRows() { const f = await pageFrame(); return f.evaluate(sel => [...document.querySelectorAll(sel)].map(d => d.textContent.replace(/\u00a0/g, ' ').replace(/\s+$/, '')), TERMROWS); }
 
+/** every text row on the screen now, with the rectangle of its own text (device pixels of the still): terminal rows, editor lines, Problems rows */
+async function screenText() { const f = await pageFrame(); return f.evaluate((T, E) => { const d = devicePixelRatio, one = sel => [...document.querySelectorAll(sel)].map(row => { if (!row.getBoundingClientRect().width) return null; const t = row.textContent.replace(/\u00a0/g, ' ').replace(/\s+$/, ''); if (!t.trim()) return null; const r = document.createRange(); r.selectNodeContents(row); const rs = [...r.getClientRects()].filter(x => x.width); if (!rs.length) return null; const b = row.getBoundingClientRect(); const w = document.createTreeWalker(row, NodeFilter.SHOW_TEXT); let n, last = null, len = 0; while ((n = w.nextNode())) { const s = n.textContent.replace(/\u00a0/g, ' '); if (len + s.length >= t.length) { last = [n, t.length - len]; break; } len += s.length; } const end = document.createRange(); if (last) { const first = document.createTreeWalker(row, NodeFilter.SHOW_TEXT).nextNode(); end.setStart(first, 0); end.setEnd(last[0], Math.min(last[1], last[0].textContent.length)); } const x = last ? end.getBoundingClientRect() : b; return { t, r: [x.left * d, b.top * d, x.right * d, b.bottom * d].map(Math.round) }; }).filter(Boolean);
+  return { term: one(T), ed: one(E), problems: one('.markers-panel .monaco-list-row') }; }, TERMROWS, EDROWS); }
+
 // ---- the stills -------------------------------------------------------------------------------------------------------------------------------------------------------------
 async function still(name) { const req = path.join(OUT, 'shoot.req'); fs.writeFileSync(req, name); for (let i = 0; i < 200 && fs.existsSync(req); i++) await sleep(50); if (fs.existsSync(req)) throw new Error('no still ' + name); }
 /** A still with its facts. finds = { boxName: [rowSelector | 'term' | 'editor', regex] | [null, cssSelector] } */
 async function shoot(name, facts, finds) {
   const f = Object.assign({}, facts); await still(name);
+  f.screen = await screenText();
   const boxes = {}; for (const [k, v] of Object.entries(finds || {})) boxes[k] = v[0] === null ? await boxOf(v[1]) : await find(v[0] === 'term' ? TERMROWS : v[0] === 'editor' ? EDROWS : v[0], v[1], v[2]);
   log(SEC + 'FILM_SHOT name=' + name + ' ' + JSON.stringify(f)); if (finds) log(SEC + 'FILM_BOXES name=' + name + ' ' + JSON.stringify(boxes));
   const miss = Object.entries(boxes).filter(([, b]) => !b).map(([k]) => k); if (miss.length) log(SEC + 'FILM_BOX_MISSING name=' + name + ' ' + miss.join(','));
@@ -64,16 +69,16 @@ async function run(id, typed, opt) {
   const n0 = marks(), at = session().length; let k = 0;
   await shoot(id + '_k00', { kind: 'type', typed: '' });
   for (let i = 0; i < typed.length; i += 3) { term.sendText(typed.slice(i, i + 3), false); await sleep(90); await still(id + '_k' + String(++k).padStart(2, '0')); log(SEC + 'FILM_SHOT name=' + id + '_k' + String(k).padStart(2, '0') + ' {"kind":"type"}'); }
-  await sleep(300); await shoot(id + '_ret', { kind: 'typed', typed, rows: await termRows() });
+  await sleep(300); await shoot(id + '_ret', { kind: 'typed', typed });
   const t0 = Date.now(); term.sendText('', true); let waited = false;
-  while (marks() <= n0) { await sleep(200); if (!waited && Date.now() - t0 > 3000) { waited = true; await shoot(id + '_wait', { kind: 'wait', after_s: +((Date.now() - t0) / 1000).toFixed(1), rows: await termRows() }); } if (Date.now() - t0 > (opt.timeout || 900000)) throw new Error(id + ' did not finish'); }
+  while (marks() <= n0) { await sleep(200); if (!waited && Date.now() - t0 > 3000) { waited = true; await shoot(id + '_wait', { kind: 'wait', after_s: +((Date.now() - t0) / 1000).toFixed(1) }); } if (Date.now() - t0 > (opt.timeout || 900000)) throw new Error(id + ' did not finish'); }
   const secs = +((Date.now() - t0) / 1000).toFixed(1); await sleep(900);
   const chunk = session().slice(at), exit = +(new RegExp('\\u001b\\]777;M;(\\d+)\\u0007').exec(chunk) || [0, -1])[1];
   const plain = chunk.split(MARK)[0].replace(/\u001b\][^\u0007]*\u0007/g, '').replace(/\u001b\[[0-9;?]*[ -\/]*[@-~]/g, '').replace(/\r\n/g, '\n').replace(/\r/g, '');
   const body = plain.indexOf('\n') >= 0 ? plain.slice(plain.indexOf('\n') + 1) : '';   // the first line is the echo of what was typed
   fs.writeFileSync(path.join(OUT, 'cmd_' + id + '.log'), '$ ' + typed + '\n' + body + '§EXIT ' + exit + '\n§SECONDS ' + secs + '\n');
   log(SEC + 'FILM_CMD id=' + id + ' exit=' + exit + ' seconds=' + secs + ' lines=' + body.split('\n').filter(Boolean).length);
-  await shoot(id + '_out', { kind: 'out', typed, exit, seconds: secs, rows: await termRows() }, opt.finds);
+  await shoot(id + '_out', { kind: 'out', typed, exit, seconds: secs }, opt.finds);
   return { exit, secs, body };
 }
 const maximize = async on => { const f = await pageFrame(), h = await f.evaluate(() => { const p = document.querySelector('.part.panel'); return p && p.getBoundingClientRect().height; }), big = h > 500; if (on !== big) { await vscode.commands.executeCommand('workbench.action.toggleMaximizedPanel'); await sleep(900); } };
@@ -92,7 +97,7 @@ async function panelBoxes() {
   const conv = v => v && [(v[0] + x) * dpr, (v[1] + y) * dpr, (v[2] + x) * dpr, (v[3] + y) * dpr].map(Math.round);
   const o = {}; for (const k of Object.keys(raw)) o[k] = conv(raw[k]); return o;
 }
-async function panelShot(name, extra) { const fa = await panelFacts(), bx = await panelBoxes(); await still(name); log(SEC + 'FILM_SHOT name=' + name + ' ' + JSON.stringify(Object.assign({ kind: 'panel' }, fa, extra || {}))); log(SEC + 'FILM_BOXES name=' + name + ' ' + JSON.stringify(bx)); return fa; }
+async function panelShot(name, extra) { const fa = await panelFacts(), bx = await panelBoxes(); await still(name); fa.screen = await screenText(); log(SEC + 'FILM_SHOT name=' + name + ' ' + JSON.stringify(Object.assign({ kind: 'panel' }, fa, extra || {}))); log(SEC + 'FILM_BOXES name=' + name + ' ' + JSON.stringify(bx)); return fa; }
 
 exports.run = async function () {
   try {

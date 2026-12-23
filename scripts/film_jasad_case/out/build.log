@@ -1,8 +1,9 @@
-§K2_LEVEL keys (mixed, typing windows) mean rms -34.6 dB, mean peak -7.5 dBFS; voice mean rms -16.6 dB -> keys are 18.0 dB under the voice rms
-§K2_VERDICT PASS beats=18 bad=0 audible=True
-§AUDIO longest_silence_s=10.7781 integrated_lufs=-16.6
-§FIT detail=24 short_or_skip=0 tone_wrong=0
-§PROBE 334.750000 s; streams: video audio 
-§FRAMES samples=670 blank=0 changed=140 of 669 longest_still_s=10.0 verdict=PASS
-§MOBILE /home/red1/Videos/JASAD_Case_Study_01_Change_And_Prove_EN_AFTER_2026-12-23_v1_mobile.mp4 bytes=8362190
-§BUILD_DONE /home/red1/Videos/JASAD_Case_Study_01_Change_And_Prove_EN_AFTER_2026-12-23_v1.mp4
+§CUECHECK lines_and_results=76 bad=0 red=1/1 PASS
+§K2_LEVEL keys (mixed, typing windows) mean rms -34.1 dB, mean peak -7.8 dBFS; voice mean rms -16.1 dB -> keys are 17.9 dB under the voice rms
+§K2_VERDICT PASS beats=22 bad=0 audible=True
+§AUDIO longest_silence_s=10.3081 integrated_lufs=-16.5
+§FIT detail=35 short_or_skip=0 tone_wrong=0
+§PROBE 376.500000 s; streams: video audio 
+§FRAMES samples=753 blank=0 changed=147 of 752 longest_still_s=8.0 verdict=PASS
+§MOBILE /home/red1/Videos/JASAD_Case_Study_01_Change_And_Prove_EN_AFTER_2026-12-23_v2_mobile.mp4 bytes=10680566
+§BUILD_DONE /home/red1/Videos/JASAD_Case_Study_01_Change_And_Prove_EN_AFTER_2026-12-23_v2.mp4

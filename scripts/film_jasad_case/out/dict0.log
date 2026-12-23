@@ -1,6 +1,6 @@
-§CODE_DICT_OUTLINE app=viewer functions=8495 outlined=7966 empty=529 steps=100877 touches=27489 placed=27489 own_line=0 unplaced=0 untouched_outlined=4577
+§CODE_DICT_OUTLINE app=viewer functions=8501 outlined=7972 empty=529 steps=101000 touches=27513 placed=27513 own_line=0 unplaced=0 untouched_outlined=4582
 §CODE_DICT_OUTLINE app=modeller functions=4488 outlined=4316 empty=172 steps=55194 touches=3408 placed=3408 own_line=0 unplaced=0 untouched_outlined=3527
 §CODE_DICT_OUTLINE app=erp functions=8244 outlined=8053 empty=191 steps=76978 touches=5850 placed=5850 own_line=0 unplaced=0 untouched_outlined=5909
-§CODE_DICT app=viewer+modeller+erp files=963 parse_errors=0 literals=4668 statements=4679 static=3858 judged_by_sqlite=3858 same_as_sqlite=3858/3858 (exact=3761 partial=97) diff=0 dynamic=360 unknown=461 (no_column=47 no_table=295 syntax=106 ambiguous_column=1 column_count=11 other=1) control=207 not_sql=57 app_functions=14 tables=443 functions=21227 access_rows=5540 handles=245 hand_row_saves=95
-§CODE_DICT_OUTLINE app=viewer+modeller+erp functions=21227 outlined=20335 empty=892 steps=233049 touches=36747 placed=36747 own_line=0 unplaced=0 untouched_outlined=14013
-§CODE_DICT_OUT file=/home/red1/.cache/film_jasad_case/code_facts.db bytes=60198912
+§CODE_DICT app=viewer+modeller+erp files=963 parse_errors=0 literals=4669 statements=4680 static=3859 judged_by_sqlite=3859 same_as_sqlite=3859/3859 (exact=3762 partial=97) diff=0 dynamic=360 unknown=461 (no_column=47 no_table=295 syntax=106 ambiguous_column=1 column_count=11 other=1) control=206 not_sql=57 app_functions=14 tables=443 functions=21233 access_rows=5541 handles=245 hand_row_saves=95
+§CODE_DICT_OUTLINE app=viewer+modeller+erp functions=21233 outlined=20341 empty=892 steps=233172 touches=36771 placed=36771 own_line=0 unplaced=0 untouched_outlined=14018
+§CODE_DICT_OUT file=/home/red1/.cache/film_jasad_case/code_facts.db bytes=60235776

@@ -4,7 +4,7 @@
 import subprocess, sys
 import numpy as np
 f = sys.argv[1]; W, H = 96, 54
-raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-vf', 'fps=2,scale=%d:%d,format=gray' % (W, H), '-f', 'rawvideo', '-'], capture_output=True).stdout
+raw = subprocess.run(['ffmpeg', '-threads', '2', '-v', 'error', '-i', f, '-vf', 'fps=2,scale=%d:%d,format=gray' % (W, H), '-f', 'rawvideo', '-'], capture_output=True).stdout
 a = np.frombuffer(raw, dtype=np.uint8); n = len(a) // (W * H)
 if n < 10: print('§FRAMES INCONCLUSIVE samples=%d' % n); sys.exit(2)
 a = a[:n * W * H].reshape(n, W * H).astype(np.float64)

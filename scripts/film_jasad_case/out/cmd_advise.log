@@ -3,6 +3,6 @@ Line  Col  Rule            Severity     Message                                 
 211   35   unknown-column  Information  the column nam is not a column of tasks (SQLite: no such co…  nearest: name, status, task_id
 1 row(s)
 off: unknown-table (--rules all turns them on)
-§ADVISE file=viewer/schedule_author_ui.js rows=1 warning=0 information=1 hint=0 rules_on=5 ms=1480
+§ADVISE file=viewer/schedule_author_ui.js rows=1 warning=0 information=1 hint=0 rules_on=5 ms=1404
 §EXIT 0
-§SECONDS 1.8
+§SECONDS 1.6
