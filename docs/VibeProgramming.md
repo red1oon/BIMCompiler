@@ -482,6 +482,19 @@ The first convergence opened IFC in the browser. The second opened **Revit's own
 2. **RvtIO** — its first release (v0.1.0) is dated **31 Oct 2026**. The version we pinned (v0.9.0) was released on **15 Dec 2026, one day before we adopted it** as our write engine (16 Dec 2026). On **17 Dec 2026** Revit 2026.1 opened a file it had edited for us and the edited Marks read back: **47 days** from RvtIO's first release to a Revit-accepted write-back. For comparison, the IFC parser of the first convergence (web-ifc v0.0.72) was released in the same month the project started.
 3. **NwcIO** (10 Nov 2026, same main author) — the Navisworks side, read the same way.
 
+**Years, months, then days.** Read the dates in the table above as lead times, from the release we depend on to the day we first leaned on it:
+
+| What we leaned on | Its release | First leaned on | Lead time |
+|---|---|---|---|
+| Three.js instancing (r128) | 23 Apr 2021 | Oct 2025 | about 4½ years |
+| The R-tree in the browser (rtree-sql.js v1.7.0) | 3 Jun 2022 | Oct 2025 | about 3 years 4 months |
+| SQLite in the browser, stable for large files (sql.js v1.12.0) | 29 Oct 2024 | Oct 2025 | 12 months |
+| The IFC parser (web-ifc v0.0.72) | 2 Oct 2025 | Oct 2025 | the same month |
+| The Revit reader (rvt-rs v0.29.0) | 9 Dec 2026 | 15 Dec 2026 | **6 days** |
+| The Revit writer (RvtIO v0.9.0) | 15 Dec 2026 | 16 Dec 2026 | **1 day** |
+
+The first convergence stood on tools that had been ripening for years and months. The second stood on tools that were days old, which makes it the most uncanny of the four jumps. And it took a different road, in the owner's words (23 Dec 2026): it *"scales the steep wall from the other side, bypassing the front moat"*. The front moat is matching Revit's authoring feature for feature, the long march the film was about. The other side is the user's own file, opened where it lies.
+
 What this enabled: a licensed Revit user's own file read, edited and handed back as a `.rvt`, proven without Revit by two independent readers (rvt-rs and RvtIO) judging every write. The legal basis is interoperability (the RVT lane's decision 6). Credit for the format work is theirs. Our part is the change file, the control table that decides what may be written, the witnesses, and the writers for move / retype / delete built on RvtIO's public writer.
 
 #### How it was found — turning points at a glance (12 to 23 Dec 2026)
