@@ -790,3 +790,29 @@ side or a compared set is empty on both sides (nothing judged). **Negative contr
 **Method:** legacy values read by read-only psql from the ids of the documents the UI run made; twin values read from the page's tip-shadowed reader.
 Any difference is fixed on the twin side in the generic layer (Java file:line cited). Then the film (split screen, legacy beside twin).
 
+## §P2P-DEPTH RESULT (2026-12-23) - equal after fixes: `§P2P_UI_VERDICT PASS rows=7/7 values=656/656`
+**Witness** `scripts/p2p_depth/witness_p2p_ui.js` (drivers `legacy_ui.js`, `twin_ui.js`). Full run `build/erp/logs_p2p_ui/run6_full.log` (local, git-ignored): rows P1 165, P2 124, P3 195,
+P4 158, P5 3, P6 8, P7 3 values, all equal. Negative control `P2P_BREAK=cent` -> FAIL (`neg_cent.log`). First run (before any fix), re-judged by the same rules: 25 of 653 values differed
+(`before_fix_rejudged.log`; no P7 then). `P1.books_order` and `P2.books_matchpo` are empty on both sides (orders and MatchPO post no lines here): equal, but nothing judged.
+**Run:** `flock ~/.cache/bim_bridge/pilot.lock env OOTB=<bim-ootb tree> node scripts/p2p_depth/witness_p2p_ui.js`
+**P6 rule changed from the spec, said here:** the two sides start from different cost history, so the running price is judged by legacy's own weighted-average rule from each side's own start;
+quantity and amount added are compared directly.
+**Twin gaps found and fixed (bim-ootb `fix/p2p-depth-ui`):**
+| # | Legacy (Java) | Twin did | Fix |
+|---|---|---|---|
+| 1 | `ORDER BY ..._ID` reads creation order (MCost.getCostInfo history, MCostDetail) | session rows carry negative ids, so the invoice took the cost history from BEFORE the receipt and wrote the old Average PO / Material quantity back (60 -> 50) | `model_cost.js` seqCmp |
+| 2 | `Doc_MatchInv.createMatchInvCostDetail` :729-739 converts to the schema currency | EUR invoice cost stored as the USD number (200, the seed's own legacy row holds 170) | `model_post.js` |
+| 3 | `PO.set_Value` -> `setProcessedOn` :1108-1141 | ProcessedOn empty on receipt, invoice, payment, allocation | `model_layer.js` Trx.update |
+| 4 | `MInvoice.completeIt` saveEx (PO numbers it) | M_MatchInv without DocumentNo | `model_invoice.js` |
+| 5 | `PO.saveNew` leaves null columns to the DB default | window New+Save stored empty where legacy holds 'N' / 0 | `crud_overlay.js` `_fillDdlDefaults` |
+| 6 | `MPayment.beforeSave` :828-893 | check payment kept card type M, month 1, year 3, rate 0 | `model_invoice.js`, `ad_modelval.js` |
+| 7 | GridField default stage 5 on every field | hidden `C_CashBook_ID` not defaulted | `crud_core.js` |
+| 8 | a callout's value stays on a field hidden by display logic (measured: AD_OrgTrx_ID 0 on the receipt) | cleared by the lookup refresh | `crud_overlay.js` |
+| 9 | `X_C_InvoiceLine.setAD_OrgTrx_ID` :186-192: below 1 is NULL | the 0 copied onto the invoice | `model_ctor.js` |
+| 10 | `MLookupFactory.getDisplayColumn`: all identifier columns joined by `_` | a document line made this session read "-6 (-9)"; Create Lines From showed raw ids | `ad_data.js` identifier, `crud_overlay.js`, `ad_infowin.js` |
+**Press:** first run BLOCKED, correctly: four witnesses that hold other documents to an older `model_post` saw fix 2. They now apply that one legacy rule to their pinned baseline
+(`erp/tests/baseline_fx.js`), and pass.
+**Still open (named, not judged as equal):** (a) a table WITH a Name column shows "Name (id)" in the twin and the dictionary identifier in legacy (product: "Mulch 10# (137)" vs
+"Mulch_Mulch 10#"); changing it relabels every lookup of every window: its own slice. (b) An amount inside an identifier prints "27" where legacy prints "27.0" (SQLite keeps no numeric scale).
+(c) Seen, not traced: in the legacy web UI the receipt's "Create lines from" returns 0 rows with "All" ticked for this order (2024 rows with "Any"), so both sides typed the receipt line by
+its Purchase Order Line field; what the twin's dialog does with the same choice was not compared.
