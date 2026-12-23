@@ -163,11 +163,62 @@ Private outputs and logs: `~/.cache/rvt_bridge/runs/modeller_2d/` (`NOTE.txt`, `
 6. Drafting views and legends (2D only, no model): out of scope, or a later lane.
 
 ### First steps for the session that resumes (each a witness with `§` lines; the owner's eyes are never the test)
-1. **Run what exists and count it:** W-GRID-OVERLAY, W-GRID-VIEWS, `witness_elevation_edges.js` and `witness_plan_gf_preset.js` on Duplex, the public sample and one `.rvt`-opened model. A red one is fixed first: nothing in B2 can be judged on a flat view that is empty or shows the wrong storey.
-2. **Measure the annotation question:** does the reader decode dimensions, text notes, tags or detail lines of a view? One count by class on the Structure model. It decides whether "bubbles and measures" can ever be the author's, or are always ours.
-3. **Spec the view row** (table, columns, where it is filled from: computed for every model; from `rvt-views` through the instrument for a `.rvt`) and its witness, before any UI.
-4. **B2's motion as numbers:** camera azimuth, tilt and projection over time, asserted against the target view's plane (looking direction within a stated angle, the last frame orthographic). No screenshot is evidence.
+1. ✅ DONE 2026-12-23 (table below). **Run what exists and count it:** W-GRID-OVERLAY, W-GRID-VIEWS, `witness_elevation_edges.js` and `witness_plan_gf_preset.js` on Duplex, the public sample and one `.rvt`-opened model. A red one is fixed first: nothing in B2 can be judged on a flat view that is empty or shows the wrong storey.
+2. ✅ DONE 2026-12-23 (none of it is decoded; below). **Measure the annotation question:** does the reader decode dimensions, text notes, tags or detail lines of a view? One count by class on the Structure model. It decides whether "bubbles and measures" can ever be the author's, or are always ours.
+3. SPECIFIED 2026-12-23 (SPEC M2D-VIEW-ROW below), not built. **Spec the view row** (table, columns, where it is filled from: computed for every model; from `rvt-views` through the instrument for a `.rvt`) and its witness, before any UI.
+4. SPECIFIED 2026-12-23 (SPEC M2D-TURN below), not built. **B2's motion as numbers:** camera azimuth, tilt and projection over time, asserted against the target view's plane (looking direction within a stated angle, the last frame orthographic). No screenshot is evidence.
 5. Then ask the owner question 1 above, and only then the chooser.
+
+### ▶ SESSION 2026-12-23 (second) — steps 1 and 2 DONE, one fault found and fixed (the author's grid), steps 3 and 4 SPECIFIED not built. NEXT: build M2D-VIEW-ROW, then M2D-GRID-2
+Logs (private folder, counts only here): `~/.cache/rvt_bridge/runs/modeller_2d/step1/`. bim-ootb main at `b4ec4c94d`.
+
+**✅ Step 1, run what exists and count it.**
+| model | how opened | `witness_elevation_edges.js` (4 faces; elements == an independent SQL count) | `witness_plan_gf_preset.js` |
+|---|---|---|---|
+| Duplex | shipped DB | PASS 132 / 132 on every face | PASS, GF = 'Level 1', L1 = 'Level 2', cut = floor + 1.2 m |
+| public `.rvt` (2024 Core Interior, 834 elements) | opened today in the tab, 11.6 s | PASS 834 / 834 on every face | PASS, GF = 'Level 1' (1 door), L1 = the next storey with a door |
+| the Structure model (4,038 elements) | opened today through the instrument, 25.0 s | PASS 3,987 / 3,987 on every face | INCONCLUSIVE, said so: no door in a structure file, so "the lowest storey with a door" has nothing to rank |
+- **W-GRID-OVERLAY, W-GRID-VIEWS and W-DOOR-ARCS are names only.** The three file headers cite them; no witness file of those names exists (`viewer/tests`, `modeller/tests`, `tests`). `tests/specs/29-3d-grid-kernel.spec.js` only reads the source text for function names.
+  The overlay and the presets are judged today by the two witnesses above and by `scripts/rvt_bridge/rvt_tour_probe.js plan2d`, nothing else. M2D-VIEW-ROW's witness below is where the presets get their first judge of behaviour.
+- **The plan preset has no answer on a structure model** (its rule needs doors). One plan row per storey (M2D-VIEW-ROW) removes the question; it is not patched on its own.
+- `scripts/rvt_bridge/rvt_open_export.js` hung on main (the consent box of §RVT-AFFIRM came after it was written): fixed in the same commit as this block, the witnesses' own two lines.
+
+**✅ Step 2, the annotation question: the bubbles and measures are OURS, never the author's, as the reader stands.** `rvt-elements --counts` on the Structure model (upstream `10a3c6ae`, 12.3 s): 4,349 elements in 13 classes,
+0 of them dimensions, text notes, tags or detail lines. Upstream says the same in its own words (`docs/compatibility.md`: the four annotation classes *"decode as generic field lists, with no typed view"*). So what is drawn INSIDE a view is not readable; the view LIST and each view's plane are.
+
+**✅ M2D-GRID-1, found on the way and fixed: a `.rvt`-opened model lost every grid line its author drew.** (bim-ootb branch `fix/ifc-grid-indexed-polycurve`.)
+- Measured: the reader writes the grids into the IFC (Structure 20 grids / 285 axes; public 3 / 30), each axis as an `IfcIndexedPolyCurve` over an `IfcCartesianPointList2D`. `common/ifc_grid_read.js` read `IfcPolyline` and trimmed `IfcLine` only, so the open logged
+  `§IFC-GRID grids=20 axes=0 tagged=0 skippedCurves=285` and wrote no `ifc_grid_axis` table at all. The open's own YELLOW line still says "Grid: not read by the reader"; that text is the rvt lane's and is now stale on both counts.
+- Fix: the one reader also reads an indexed curve made of straight runs (first and last point of its walk). One with an arc is skipped and counted, never drawn as its chord.
+- Witness `modeller/tests/witness_ifc_grid.js` gains G6 (a written grid: one line segment, no Segments, two segments over three points, an arc, a polyline; both routes): 31 PASS, 0 FAIL; its red control runs the reader as it stood at `b4ec4c94d` on the same file and keeps 1 axis of 5.
+- The end of the chain, on the real files: Structure **0 → 285 axes, 29 distinct labels** (Revit's own export of that model: 285 axes under 29 labels); public **0 → 30 axes, 10 labels**, and the public model opened in the Viewer with the fix holds `ifc_grid_axis` = 30 rows (`§IFC-GRID_TABLE rows=30`).
+
+**NEXT (in this order).**
+1. **M2D-VIEW-ROW**, spec below: build `common/model_views.js` + its witness. No UI.
+2. **M2D-GRID-2, the bubbles do not show the author's grid even when the DB holds it.** Nothing on the canvas reads `ifc_grid_axis` (its readers are `modeller/tools/mains_to_db.js` and the extractors). The overlay draws what `GridDims.detectGrids` infers from the elements:
+   8 × 8 lines on the Structure model, numbered by us, where the author drew 285 axes under 29 labels. Rule to build (extract before infer): when `ifc_grid_axis` holds rows for the storey in view, the bubbles and the dimension chains are those axes with their own labels; the inferred grid stays for a model that states none, and the `§GRID_DETECT` line says which source was used. Witness: on the public model opened with M2D-GRID-1, the bubble labels drawn == the DB's labels for that storey; on Duplex (no stated grid) unchanged.
+3. **M2D-TURN**, spec below, after the view row (the motion goes to a row).
+4. Then owner question 1 ("what is a side that is clicked") and only then the chooser.
+
+**SPEC M2D-VIEW-ROW (step 3; not built).** A view is a row; the presets become rows; one table serves B1, B2 and B3.
+- **Table `model_views`** in the building's DB, outside the IFC-derived tables (the overlay rule of bim-ootb `prompts/RVT_LANE.md` §RVT-RICH-DATA): `view_id` TEXT primary key (`c:<name>` computed, `rvt:<the view's id in the file>`, `u:<n>` saved by the user) ·
+  `name` · `kind` (plan, elevation, section, three_d, drafting, schedule, legend, sheet: the reader's kinds as measured, plus elevation for ours) · `source` (computed, rvt, user) · `scale` (drawing over real, 0.01 = 1:100; NULL when not stated: a computed view states none) ·
+  the plane as twelve numbers in the DB's own frame (metres, z up, the frame of `element_transforms`): origin `ox oy oz`, `rx ry rz` (right), `ux uy uz` (up), `lx ly lz` (the direction the eye looks; right × up = −look) ·
+  `cut_z`, `depth` (plans and sections; NULL = the whole model) · `crop` and `camera` as JSON text (NULL when not stated) · `storey` · `source_sha`, `read_at`, `confidence` for rows read from a file.
+- **Why a new table and not `saved_sections`** (decided, one line): `saved_sections` (the Viewer's view cards, `viewer/grid_overlay.js` `ensureSavedSectionsTable`) keeps one cut value and an axis letter, and browser storage is its master copy; hundreds of rows read from a file cannot live there.
+  The cards fold into `model_views` as `source=user` rows in the PR that ships the chooser, and that PR deletes the cards' own load / save code (one owner per responsibility; add-only is not done).
+- **Computed rows, every model:** front, rear, left, right, roof (the five of `GridViews.VIEW_DEFS`) + ONE PLAN PER STOREY that `SectionCut.detectStoreys` returns with 5 elements or more (the rule `§GRID_STOREY` already uses), cut at floor + 1.2 m (`CUT_ABOVE`). Count = 5 + storeys. `floor` / `floor1` are then two of those rows, not a rule about doors.
+- **Rows from a `.rvt`:** from upstream's `rvt-views` through the instrument (the tab build has no view call). Feet to metres, and the open route's own offset. NOT yet measured, so not specified: which level a plan row belongs to (the reader gives the cut heights relative to a level, and the sample row's plane origin is 0, 0, 0), and whether the file's "look" is the eye's direction or its opposite. Measure both on the public sample before filling; a row whose frame cannot be proven is written `confidence=YELLOW`.
+- **One pure module, `common/model_views.js`** (no THREE, no DOM; node and browser): `computeRows(env, storeys)`, `ensureTable(db)`, `writeRows(db, rows, source)` (replaces that source's rows only), `readRows(db)`, `toCamera(row, ifc2three)`. `GridViews.lockView` then takes a row; its `VIEW_DEFS` table goes.
+- **Witness W-MODEL-VIEWS** (Duplex, the public `.rvt` model, the Structure model): V1 rows == 5 + the storeys counted here by SQL from the DB file · V2 every frame is orthonormal and right × up = −look (1e-9) · V3 driving the camera from a row gives the camera the preset button gives today (direction and up within 1e-6 rad, same frustum) for the seven presets:
+  the row carries all the preset did · V4 a plan row's `cut_z` == that storey's floor + 1.2 m, and the GF / L1 rows equal what `§GRID_STOREY` logs where it has an answer · V5 written, the DB exported, reopened, read back: equal · V6 the Structure model gets its plan rows (the preset could not be judged there).
+  INCONCLUSIVE when the model has no storey. Break `MV_BREAK=flipup` (a plan row's up reversed) must fail V2 and V3.
+
+**SPEC M2D-TURN (step 4; not built). B2's motion as numbers.**
+- **The motion** (details decided here, constants in one place): (a) TURN: the perspective camera goes round the model's centre on the shortest arc from where it looks now to the row's look, its up turning with it, distance kept; (b) FLATTEN: the field of view narrows while the camera backs away so that the model's size on screen at the centre plane does not change;
+  (c) the last frame is the orthographic camera `lockView` gives for that row, and the bubbles, grids and measures of that view come on. Unlock gives back the camera that was saved, exactly. Pure function `turnPath(from, row, env, t)` beside the view rows; the Viewer only plays it.
+- **Witness W-M2D-TURN** (camera state read per frame from the running page, numbers only): T1 the angle between the camera's direction and the row's look falls frame by frame and ends under 0.1° (same for up) · T2 during FLATTEN the on-screen size at the centre plane (2 · distance · tan(fov / 2)) stays within 1 % · T3 the last frame is orthographic and equal to `lockView`'s camera for that row ·
+  T4 unlock restores position, target, up and fov exactly · T5 every one of the model's computed rows is reached (X of N, N from `model_views`). A start already on the target says NO-OP, not PASS. Break `TURN_BREAK=fliplook` must fail T1 and T3.
 
 **⛔ Standing limits:** the Modeller is not an authoring tool (§STRATEGY-ASSEMBLE-HANDOFF); professional sheet output is the 2D lane's business, not this block's; one bounded task per session; a `.rvt` over 500 MB is read only in a capped scope
 (`systemd-run --user --scope -p MemoryMax=14G -p MemorySwapMax=0`, bim-ootb `prompts/RVT_LANE.md`); the team's view names and sheet names never enter the repo.

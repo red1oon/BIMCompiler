@@ -11,6 +11,7 @@ const MIME={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript'
  const browser=await chromium.launch({headless:true,args:['--disable-gpu','--use-angle=swiftshader']});
  const ctx=await browser.newContext({serviceWorkers:'block'});
  await ctx.addInitScript(()=>{try{delete window.showOpenFilePicker}catch(e){}});
+ await ctx.addInitScript(h=>{try{localStorage.setItem('bimootb_rvt_affirm_v1',JSON.stringify({v:1,textHash:h,at:'witness'}))}catch(e){}},require(ROOT+'/common/rvt_affirm.js').TEXT_HASH);   // §RVT-AFFIRM: this tool tests the open, not the box (as viewer/tests/witness_rvt_open.js does)
  const page=await ctx.newPage();const lines=[];
  page.on('console',m=>{const t=m.text();if(t.includes('§'))lines.push(t)});
  page.on('filechooser',fc=>fc.setFiles(RVT));
