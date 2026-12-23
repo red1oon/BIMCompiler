@@ -175,8 +175,10 @@ diff-oracle that holds it all to the GardenWorld truth.*
 The model below (the 5-table cells, the FK spines, the kernel op-log, the rule
 tables) is more than storage: it is **what the views render**. Each view is a
 different *projection of the same extracted structure*; none carries its own data.
-Two were built in `bim-compiler`, both **read-only, extract-only, 0 hand-authored**,
-and are served from the BIMCompiler Pages site. bim-ootb now ships its own copies
+Two were built in `bim-compiler`, both **read-only, extract-only, 0 hand-authored**.
+**Now (2026-12-23):** both were retired from the BIMCompiler docs site on the owner's word
+(`prompts/DOCS_DEPLOY_POLICY.md`, "Glassbowl retired from this site"); the paths `docs/glassbowl*.html`
+below are a record. bim-ootb ships its own copies
 (`erp/glassbowl.html`, `erp/glassbowl_gravity.html`), and its `glassbowl.html` loads
 the edit overlay `crud_overlay.js`. The views are how someone who knows iDempiere
 *looks at* the §0.18b duality: the dictionary layer and the record layer, seen together.

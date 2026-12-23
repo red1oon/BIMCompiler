@@ -177,7 +177,7 @@ rung is climbed; the date above is the date it was last re-measured, not the dat
 | Rung | What it is | State (2026-09-03) |
 |---|---|---|
 | **R0** | Rules extracted to data (`build/erp/erp_rules.db`, `rules` table = **746 rows**, verified) | **done — witnessed** |
-| **R1** | The engine renders itself from that data, read-only (Glassbowl) | **done — live** |
+| **R1** | The engine renders itself from that data, read-only (first shown on the Glassbowl prototype, since retired) | **done** |
 | **E2** | The write *seam* — CRUD ring + DocAction state machine as keyed data | **done — no longer dry-run** |
 | **E3** | The seam live — `commitOp`/`sealChain`, `verifyChain` after each, projection re-folds | **done** — `commitCrud` is the one signed chokepoint |
 | **E4** | Owner-gate + CAS + record-level org/client scope on the write path | **done** — bim-ootb #1499 |

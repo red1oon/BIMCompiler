@@ -505,9 +505,9 @@ What this enabled: a licensed Revit user's own file read, edited and handed back
 
 | # | The jump | Its subtext | When |
 |---|---|---|---|
-| 1 | IFC becomes a queryable SQLite database, while the work still lived inside Bonsai | The R-tree: space itself becomes something you query | Oct 2025; the R-tree federation Apr 2026 |
+| 1 | IFC became a queryable SQLite database, while the work still lived inside Bonsai | The R-tree: space itself becomes something you query | Oct 2025; the R-tree federation Apr 2026 |
 | 2 | The whole viewer in a browser tab: WebAssembly, an installable app that works offline | No server | Apr 2026 |
-| 3 | Convergence with ERP: one kernel under the model and the books | Parity with the legacy system, the bridge across a moat: a twin has to match what it replaces before anyone will cross. The BOM compiler and the Rosetta Stone gates were the same idea earlier, output judged against a reference | from May 2026; the parity rule Oct 2026 |
+| 3 | Convergence with ERP: one kernel under the model and the books | Parity with the legacy system, the bridge across a moat: a twin has to match what it replaces before anyone will cross. The BOM compiler and the Rosetta Stone gates were the same idea earlier: output judged against a reference | from May 2026; the parity rule Oct 2026 |
 | 4 | Native Revit files | Parity again: every element of ours against Revit's own export | Dec 2026 |
 
 The fourth did not begin as a plan to read Revit files. It began as an old itch, the Modeller closing the authoring gap with Revit, and as a side chat during a film build.
