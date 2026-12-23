@@ -140,22 +140,27 @@ const inconclusive = why => { log(`§FA_CHECK_VERDICT INCONCLUSIVE ${why}`); pro
         const want = l.off ? bySource : (l.saved ? l.keys : null), eq = t.saved && want != null && t.keys === want;
         log(`§FA_V1_RUN product=${pr[0]} keys=a_createasset/a_asset_group_id/isfixedassetinvoice|header legacy=${show(l)} rule_by_source=${bySource} twin=${show(t)} => ${eq ? 'EQUAL' : 'DIFFERENT'}${l.off ? ' (against the source rule; legacy not run)' : ''}`);
         if (!eq && tally.validator && tally.validator.x > 0) { tally.validator.x--; log('§FA_V1_RUN the registry names the hook but the rule does not give legacy\'s values: the validator count is lowered by one'); } }
-      // V1B: the same line with quantity 0 -> line amount 0 -> refused (ModelValidator.java:181-183)
+      // V1B: the same line with quantity 0 -> line amount 0. The source reads as a refusal (ModelValidator.java:181-183) but that block sits under `m instanceof MInvoiceLine` (:173), false for the wrapper
+      //   modelChange passes (SetGetUtil.wrap :665-689): legacy SAVES the line (first measured 2026-12-23, C_Invoice 1015780). Both sides are run; the oracle is legacy's answer, not the reading.
+      let blockDead = null;
       { const payload = Object.assign({}, base, { note: 'FA-CHECK V1B', lines: [{ product: +pr[0], qty: 0, org: C.org }] }), t = twinCase(DESC.inv, payload), l = await legacyCase(payload);
-        const both = !t.saved && !l.off && !l.saved, textEq = both && l.why.indexOf(t.why.replace(/^@FillMandatory@ /, '')) >= 0;
-        log(`§FA_V1B_RUN zero-amount line legacy=${show(l)} twin=${show(t)} => ${l.off ? (t.saved ? 'DIFFERENT from the source rule (twin accepts; legacy not run)' : 'twin refuses as the source rule says (legacy not run)') : both ? (textEq ? 'EQUAL (both refuse, legacy\'s text carries the twin\'s field names)' : 'EQUAL OUTCOME, TEXT DIFFERS') : 'DIFFERENT'}`); }
-      // kernel-only, against the source lines (no data for them on the pilot; the invoice-line WebService type does not carry A_CapvsExp): Expense without an asset (:176-178), a stocked asset product (:186-189)
-      { const dExp = JSON.parse(JSON.stringify(DESC.inv)); dExp.lines.fields.A_CapvsExp = { const: 'Exp' };
+        blockDead = l.off ? null : !!l.saved;
+        const eq = !l.off && ((l.saved && t.saved && l.keys === t.keys) || (!l.saved && !t.saved));
+        log(`§FA_V1B_RUN zero-amount line legacy=${show(l)} twin=${show(t)} => ${l.off ? 'INCONCLUSIVE (legacy not run)' : eq ? 'EQUAL' : 'DIFFERENT'}${blockDead ? ' (legacy saves it: the refusals of :173-190 do not run from the validator)' : ''}`);
+        if (!l.off && !eq && tally.validator && tally.validator.x > 0) { tally.validator.x--; log('§FA_V1B_RUN the twin answers a zero-amount asset line differently from legacy: the validator count is lowered by one'); } }
+      // kernel-only (no data for them on the pilot; the invoice-line WebService type does not carry A_CapvsExp): the two other checks of the SAME block, :176-178 and :186-189. What legacy does with the block
+      //   is V1B's measured answer; these two say whether the twin treats the whole block the same way. Not a legacy match by themselves.
+      { const expect = blockDead == null ? null : (blockDead ? 'saved' : 'refused');
+        const dExp = JSON.parse(JSON.stringify(DESC.inv)); dExp.lines.fields.A_CapvsExp = { const: 'Exp' };
         const t = twinCase(dExp, Object.assign({}, base, { note: 'FA-CHECK V1C', lines: [{ product: +pr[0], qty: 1, org: C.org }] }));
-        log(`§FA_V1C_KERNEL Expense line without an asset: source rule = refuse "@FillMandatory@ @A_Asset_ID@" (ModelValidator.java:176-178) twin=${show(t)} => ${!t.saved && /Asset/.test(t.why) ? 'AS THE SOURCE RULE' : 'NOT AS THE SOURCE RULE'} (legacy not run)`);
+        log(`§FA_V1C_KERNEL Expense line without an asset (:176-178, same block as V1B) twin=${show(t)} => ${expect == null ? 'INCONCLUSIVE (V1B has no legacy answer)' : (t.saved ? 'saved' : 'refused') === expect ? 'AS LEGACY TREATS THE BLOCK (' + expect + ')' : 'NOT AS LEGACY TREATS THE BLOCK (legacy: ' + expect + ')'}`);
         const st = KS.q("SELECT p.m_product_id id, p.name, p.m_product_category_id pc FROM m_product p JOIN m_productprice pp ON pp.m_product_id=p.m_product_id JOIN m_pricelist_version v ON v.m_pricelist_version_id=pp.m_pricelist_version_id WHERE p.ad_client_id=11 AND p.isactive='Y' AND p.isstocked='Y' AND p.producttype='I' AND v.m_pricelist_id=? ORDER BY p.m_product_id LIMIT 1", [C.pl.sales])[0];
         if (!st) log('§FA_V1D_KERNEL INCONCLUSIVE no stocked item on the sales price list in the twin');
         else { const was = KS.q('SELECT a_asset_group_id g FROM m_product_category WHERE m_product_category_id=?', [st.pc])[0].g;
           KS.k.db.run('UPDATE m_product_category SET a_asset_group_id=? WHERE m_product_category_id=?', [+pr[1], st.pc]);   // test state in the in-memory twin only: this category now carries an asset group
           const t2 = twinCase(DESC.inv, Object.assign({}, base, { note: 'FA-CHECK V1D', lines: [{ product: st.id, qty: 1, org: C.org }] }));
           KS.k.db.run('UPDATE m_product_category SET a_asset_group_id=? WHERE m_product_category_id=?', [was, st.pc]);
-          const want = `Product ${st.name} is the asset type, but is stocked!`;
-          log(`§FA_V1D_KERNEL stocked asset product ${st.id}: source rule = refuse "${want}" (AssetProductStockedException.java:44) twin=${show(t2)} => ${!t2.saved && t2.why.indexOf(want) >= 0 ? 'AS THE SOURCE RULE' : 'NOT AS THE SOURCE RULE'} (legacy not run)`); } }
+          log(`§FA_V1D_KERNEL stocked asset product ${st.id} (:186-189, same block as V1B) twin=${show(t2)} => ${expect == null ? 'INCONCLUSIVE (V1B has no legacy answer)' : (t2.saved ? 'saved' : 'refused') === expect ? 'AS LEGACY TREATS THE BLOCK (' + expect + ')' : 'NOT AS LEGACY TREATS THE BLOCK (legacy: ' + expect + ')'}`); } }
     }
   }
   // C: the method, and the twin's own binding of it
