@@ -657,7 +657,7 @@ Probes and logs (node, no page): `~/.cache/rvt_bridge/runs/modeller_2d/step_floo
 
 **RULES TAKEN FROM IT (before our side was measured).**
 - **G1** open to the eye below the cut: a thin solid line. **G2** under a slab: dashed, 1.5 : 0.7. **G3** a storey on the ground (no storey below it holds a slab or a beam): nothing is dashed. **G4** a footing only on the plan of its own storey. **G5** a line under a solid line is not drawn again.
-- **G6 how far down:** to the next lower floor that holds a slab, with the levels less than 2.5 m under it (a floor built in steps). The IFC does not state a view depth; the author's (2.0 to 6.0 m) differ by sheet.
+- **G6 how far down:** to the next lower floor that holds a slab, with the levels less than 2.5 m under it (a floor built in steps). A plan above the ground never goes down into the ground floor's own plan (below that plan's cut): on all three upper sheets the author stops above it. The IFC does not state a view depth; the author's (2.0 to 6.0 m) differ by sheet.
 - **G7 the topmost plan:** the highest storey that holds a slab, when it holds more slabs than walls and columns together and no door, is a roof: its cut stands 1.2 m over its highest slab.
 - **G8 level figures** on each slab and footing the plan draws, at a point on it, the height of the surface there; **level lines on elevations** carry the storey's name and height.
 - **G9** the shaded model steps back behind the drawing (a veil in the background's colour): the author's sheet is line work on plain paper.
