@@ -41,7 +41,7 @@ Behaviour (each step logs to `build/docs_deploy.log` — read it before concludi
    - print the exact offending paths + old→new sizes. Exit non-zero. Do **not** deploy.
 5. Only if the guard passes: `mkdocs gh-deploy` (or `ghp-import` of `/tmp/site_new`).
 6. Post-deploy: poll the live URLs of the changed pages + a fixed canary set (MigrateComparisonPaper,
-   DistributedERP, HolyGrail, ERP, RetailScaleStory, glassbowl, POS_WAN_SCALE_BENCH) → all must be HTTP 200.
+   DistributedERP, HolyGrail, ERP, POS_WAN_SCALE_BENCH) → all must be HTTP 200. (RetailScaleStory and glassbowl left this list: the first lives on the bim-ootb site, the second was retired 2026-12-23; the script's own `CANARIES` line is the list in force.)
 
 `SHRINK_TOL` is an env knob; legitimate big deletions (rare) are done by re-running with
 `ALLOW_SHRINK=1 paths="a,b"` naming exactly what may shrink — so an intentional removal is **explicit**,
